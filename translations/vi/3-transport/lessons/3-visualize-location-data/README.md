@@ -1,42 +1,42 @@
-# Hình dung dữ liệu vị trí
+# Trực quan hóa dữ liệu vị trí
 
-![Tóm tắt bài học bằng sketchnote](../../../../../translated_images/vi/lesson-13.a259db1485021be7.webp)
+![Tổng quan bài học bằng hình phác thảo](../../../../../translated_images/vi/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote bởi [Nitya Narasimhan](https://github.com/nitya). Nhấn vào hình ảnh để xem phiên bản lớn hơn.
+> Hình phác thảo của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình để xem phiên bản lớn hơn.
 
-Video này cung cấp tổng quan về Azure Maps với IoT, một dịch vụ sẽ được đề cập trong bài học này.
+Video này giới thiệu tổng quan về Azure Maps với IoT, một dịch vụ sẽ được đề cập trong bài học này.
 
-[![Azure Maps - Nền tảng vị trí doanh nghiệp của Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps - Nền tảng vị trí dành cho doanh nghiệp của Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Nhấn vào hình ảnh trên để xem video
+> 🎥 Nhấp vào hình bên trên để xem video
 
-## Câu hỏi trước bài học
+## Bài kiểm tra trước bài học
 
-[Câu hỏi trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Bài kiểm tra trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Giới thiệu
 
-Trong bài học trước, bạn đã học cách lấy dữ liệu GPS từ cảm biến và lưu trữ vào đám mây trong một container lưu trữ bằng mã serverless. Bây giờ, bạn sẽ khám phá cách hình dung các điểm đó trên bản đồ Azure. Bạn sẽ học cách tạo một bản đồ trên trang web, tìm hiểu về định dạng dữ liệu GeoJSON và cách sử dụng nó để vẽ tất cả các điểm GPS đã thu thập trên bản đồ của bạn.
+Trong bài học trước, bạn đã tìm hiểu cách lấy dữ liệu GPS từ cảm biến và lưu dữ liệu lên đám mây trong vùng chứa lưu trữ bằng mã không máy chủ. Bây giờ, bạn sẽ khám phá cách trực quan hóa những điểm đó trên bản đồ Azure. Bạn sẽ tìm hiểu cách tạo bản đồ trên trang web, tìm hiểu về định dạng dữ liệu GeoJSON và cách dùng định dạng này để vẽ tất cả các điểm GPS đã thu thập lên bản đồ.
 
-Trong bài học này, chúng ta sẽ đề cập đến:
+Trong bài học này, chúng ta sẽ tìm hiểu:
 
-* [Hình dung dữ liệu là gì](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Dịch vụ bản đồ](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Tạo tài nguyên Azure Maps](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Hiển thị bản đồ trên trang web](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Định dạng GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Vẽ dữ liệu GPS trên bản đồ bằng GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Trực quan hóa dữ liệu là gì](#what-is-data-visualization)
+* [Dịch vụ bản đồ](#map-services)
+* [Tạo tài nguyên Azure Maps](#create-an-azure-maps-resource)
+* [Hiển thị bản đồ trên trang web](#show-a-map-on-a-web-page)
+* [Định dạng GeoJSON](#the-geojson-format)
+* [Vẽ dữ liệu GPS trên bản đồ bằng GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Bài học này sẽ bao gồm một lượng nhỏ HTML và JavaScript. Nếu bạn muốn tìm hiểu thêm về phát triển web bằng HTML và JavaScript, hãy xem [Phát triển web cho người mới bắt đầu](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Bài học này sẽ có một lượng nhỏ HTML và JavaScript. Nếu bạn muốn tìm hiểu thêm về phát triển web bằng HTML và JavaScript, hãy xem [Phát triển web cho người mới bắt đầu](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Hình dung dữ liệu là gì
+## Trực quan hóa dữ liệu là gì
 
-Hình dung dữ liệu, như tên gọi, là việc biểu diễn dữ liệu theo cách giúp con người dễ hiểu hơn. Nó thường liên quan đến biểu đồ và đồ thị, nhưng thực chất là bất kỳ cách nào biểu diễn dữ liệu bằng hình ảnh để giúp con người không chỉ hiểu rõ hơn mà còn đưa ra quyết định.
+Đúng như tên gọi, trực quan hóa dữ liệu là việc biểu diễn dữ liệu theo những cách giúp con người dễ hiểu hơn. Việc này thường gắn liền với biểu đồ và đồ thị, nhưng thực chất là bất kỳ cách biểu diễn dữ liệu bằng hình ảnh nào giúp con người không chỉ hiểu dữ liệu tốt hơn mà còn đưa ra quyết định.
 
-Lấy một ví dụ đơn giản - trong dự án nông trại, bạn đã thu thập các chỉ số độ ẩm đất. Một bảng dữ liệu độ ẩm đất được thu thập mỗi giờ vào ngày 1 tháng 6 năm 2021 có thể trông như sau:
+Lấy một ví dụ đơn giản: trong dự án trang trại trước đây, bạn đã thu thập các chỉ số độ ẩm đất. Bảng dữ liệu độ ẩm đất được thu thập mỗi giờ vào ngày 1 tháng 6 năm 2021 có thể trông như sau:
 
-| Ngày              | Chỉ số |
-| ----------------- | ------: |
+| Ngày             | Chỉ số |
+| ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
 | 01/06/2021 02:00 |     295 |
@@ -62,47 +62,47 @@ Lấy một ví dụ đơn giản - trong dự án nông trại, bạn đã thu 
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Đối với con người, việc hiểu dữ liệu này có thể khó khăn. Nó chỉ là một bức tường số liệu không mang ý nghĩa gì. Bước đầu tiên để hình dung dữ liệu này là vẽ nó trên biểu đồ đường:
+Đối với con người, việc hiểu dữ liệu đó có thể khó khăn. Đó chỉ là một dãy số dài không có ý nghĩa. Bước đầu tiên để trực quan hóa dữ liệu này là biểu diễn nó trên biểu đồ đường:
 
 ![Biểu đồ đường của dữ liệu trên](../../../../../translated_images/vi/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Điều này có thể được cải thiện thêm bằng cách thêm một đường chỉ ra khi hệ thống tưới tự động được bật ở mức độ ẩm đất là 450:
+Có thể cải thiện biểu đồ này hơn nữa bằng cách thêm một đường biểu thị thời điểm hệ thống tưới nước tự động được bật khi chỉ số độ ẩm đất đạt 450:
 
-![Biểu đồ đường của độ ẩm đất với một đường ở mức 450](../../../../../translated_images/vi/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Biểu đồ đường về độ ẩm đất với đường tại mức 450](../../../../../translated_images/vi/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Biểu đồ này nhanh chóng cho thấy không chỉ mức độ ẩm đất mà còn các điểm mà hệ thống tưới được bật.
+Biểu đồ này nhanh chóng cho thấy không chỉ mức độ ẩm của đất mà còn cả những thời điểm hệ thống tưới nước được bật.
 
-Biểu đồ không phải là công cụ duy nhất để hình dung dữ liệu. Các thiết bị IoT theo dõi thời tiết có thể có ứng dụng web hoặc di động để hình dung điều kiện thời tiết bằng các biểu tượng, chẳng hạn như biểu tượng đám mây cho ngày nhiều mây, biểu tượng mưa cho ngày mưa, v.v. Có rất nhiều cách để hình dung dữ liệu, từ nghiêm túc đến vui nhộn.
+Biểu đồ không phải là công cụ duy nhất để trực quan hóa dữ liệu. Các thiết bị IoT theo dõi thời tiết có thể có ứng dụng web hoặc ứng dụng di động để trực quan hóa điều kiện thời tiết bằng các biểu tượng, chẳng hạn như biểu tượng đám mây cho ngày nhiều mây, mây mưa cho ngày mưa, v.v. Có vô số cách để trực quan hóa dữ liệu, một số nghiêm túc, một số thú vị.
 
-✅ Hãy nghĩ về những cách bạn đã thấy dữ liệu được hình dung. Phương pháp nào rõ ràng nhất và giúp bạn đưa ra quyết định nhanh nhất?
+✅ Hãy nghĩ về những cách bạn từng thấy dữ liệu được trực quan hóa. Phương pháp nào rõ ràng nhất và giúp bạn đưa ra quyết định nhanh nhất?
 
-Những hình dung tốt nhất cho phép con người đưa ra quyết định nhanh chóng. Ví dụ, có một bức tường đồng hồ đo hiển thị tất cả các chỉ số từ máy móc công nghiệp rất khó xử lý, nhưng một đèn đỏ nhấp nháy khi có sự cố sẽ giúp con người đưa ra quyết định. Đôi khi, hình dung tốt nhất chỉ là một đèn nhấp nháy!
+Những hình thức trực quan hóa tốt nhất giúp con người đưa ra quyết định nhanh chóng. Ví dụ, một dãy đồng hồ hiển thị đủ loại chỉ số của máy móc công nghiệp rất khó theo dõi, nhưng đèn đỏ nhấp nháy khi có sự cố sẽ giúp con người đưa ra quyết định. Đôi khi, hình thức trực quan hóa tốt nhất chỉ là một đèn nhấp nháy!
 
-Khi làm việc với dữ liệu GPS, cách hình dung rõ ràng nhất có thể là vẽ dữ liệu trên bản đồ. Một bản đồ hiển thị các xe tải giao hàng, chẳng hạn, có thể giúp nhân viên tại nhà máy xử lý biết khi nào xe tải sẽ đến. Nếu bản đồ này hiển thị không chỉ hình ảnh của các xe tải tại vị trí hiện tại mà còn cung cấp thông tin về nội dung của xe, thì nhân viên tại nhà máy có thể lên kế hoạch phù hợp - nếu họ thấy một xe tải đông lạnh gần đó, họ biết cần chuẩn bị không gian trong tủ lạnh.
+Khi làm việc với dữ liệu GPS, cách trực quan hóa rõ ràng nhất có thể là vẽ dữ liệu lên bản đồ. Chẳng hạn, bản đồ hiển thị xe tải giao hàng có thể giúp nhân viên tại nhà máy chế biến biết khi nào xe tải sẽ đến. Nếu bản đồ không chỉ hiển thị hình ảnh xe tải tại vị trí hiện tại mà còn cho biết hàng hóa trên xe, nhân viên tại nhà máy có thể lên kế hoạch phù hợp — nếu thấy một xe tải đông lạnh đang ở gần, họ sẽ biết cần chuẩn bị chỗ trong kho lạnh.
 
 ## Dịch vụ bản đồ
 
-Làm việc với bản đồ là một bài tập thú vị, và có rất nhiều dịch vụ để lựa chọn như Bing Maps, Leaflet, Open Street Maps, và Google Maps. Trong bài học này, bạn sẽ tìm hiểu về [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) và cách chúng có thể hiển thị dữ liệu GPS của bạn.
+Làm việc với bản đồ là một trải nghiệm thú vị và có nhiều lựa chọn như Bing Maps, Leaflet, Open Street Maps và Google Maps. Trong bài học này, bạn sẽ tìm hiểu về [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) và cách dịch vụ này có thể hiển thị dữ liệu GPS của bạn.
 
 ![Logo Azure Maps](../../../../../translated_images/vi/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps là "một tập hợp các dịch vụ không gian địa lý và SDK sử dụng dữ liệu bản đồ mới nhất để cung cấp ngữ cảnh địa lý cho các ứng dụng web và di động." Các nhà phát triển được cung cấp các công cụ để tạo ra các bản đồ đẹp, tương tác có thể làm những việc như cung cấp tuyến đường giao thông được đề xuất, thông tin về sự cố giao thông, điều hướng trong nhà, khả năng tìm kiếm, thông tin độ cao, dịch vụ thời tiết và nhiều hơn nữa.
+Azure Maps là “tập hợp các dịch vụ không gian địa lý và SDK sử dụng dữ liệu bản đồ mới nhất để cung cấp ngữ cảnh địa lý cho các ứng dụng web và di động”. Các nhà phát triển được cung cấp công cụ để tạo bản đồ đẹp mắt, có tính tương tác, với các chức năng như đề xuất lộ trình tránh ùn tắc, cung cấp thông tin về sự cố giao thông, chỉ đường trong nhà, khả năng tìm kiếm, thông tin độ cao, dịch vụ thời tiết và hơn thế nữa.
 
-✅ Thử nghiệm với một số [mẫu mã bản đồ](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Hãy thử một số [mẫu mã bản đồ](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Bạn có thể hiển thị bản đồ dưới dạng canvas trống, ô, hình ảnh vệ tinh, hình ảnh vệ tinh với đường chồng lên, các loại bản đồ xám khác nhau, bản đồ với bóng để hiển thị độ cao, bản đồ chế độ ban đêm, và bản đồ có độ tương phản cao. Bạn có thể nhận cập nhật thời gian thực trên bản đồ của mình bằng cách tích hợp chúng với [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Bạn có thể kiểm soát hành vi và giao diện của bản đồ bằng cách kích hoạt các điều khiển khác nhau để cho phép bản đồ phản ứng với các sự kiện như chụm, kéo và nhấp. Để kiểm soát giao diện của bản đồ, bạn có thể thêm các lớp bao gồm bong bóng, đường, đa giác, bản đồ nhiệt và nhiều hơn nữa. Loại bản đồ bạn triển khai phụ thuộc vào lựa chọn SDK của bạn.
+Bạn có thể hiển thị bản đồ dưới dạng nền trống, ô bản đồ, ảnh vệ tinh, ảnh vệ tinh có chồng đường giao thông, nhiều kiểu bản đồ thang độ xám, bản đồ tô bóng địa hình để thể hiện độ cao, bản đồ chế độ ban đêm và bản đồ có độ tương phản cao. Bạn có thể nhận thông tin cập nhật theo thời gian thực trên bản đồ bằng cách tích hợp bản đồ với [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Bạn có thể kiểm soát hành vi và diện mạo của bản đồ bằng cách bật các điều khiển khác nhau để bản đồ phản hồi những thao tác như chụm, kéo và nhấp. Để kiểm soát diện mạo bản đồ, bạn có thể thêm các lớp gồm bong bóng, đường, đa giác, bản đồ nhiệt và nhiều thành phần khác. Kiểu bản đồ bạn triển khai tùy thuộc vào SDK bạn chọn.
 
-Bạn có thể truy cập các API Azure Maps bằng cách sử dụng [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), hoặc, nếu bạn đang xây dựng ứng dụng di động, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Bạn có thể truy cập API Azure Maps thông qua [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)hoặc, nếu đang xây dựng ứng dụng di động, thông qua [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Trong bài học này, bạn sẽ sử dụng Web SDK để vẽ bản đồ và hiển thị đường đi của vị trí GPS từ cảm biến của bạn.
+Trong bài học này, bạn sẽ dùng Web SDK để vẽ bản đồ và hiển thị lộ trình vị trí GPS của cảm biến.
 
 ## Tạo tài nguyên Azure Maps
 
-Bước đầu tiên của bạn là tạo một tài khoản Azure Maps.
+Bước đầu tiên là tạo tài khoản Azure Maps.
 
-### Nhiệm vụ - tạo tài nguyên Azure Maps
+### Bài tập - tạo tài nguyên Azure Maps
 
-1. Chạy lệnh sau từ Terminal hoặc Command Prompt để tạo tài nguyên Azure Maps trong nhóm tài nguyên `gps-sensor`:
+1. Chạy lệnh sau trong Terminal hoặc Command Prompt để tạo tài nguyên Azure Maps trong `gps-sensor` nhóm tài nguyên của bạn:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Bước đầu tiên của bạn là tạo một tài khoản Azure Maps.
                            --sku S1
     ```
 
-    Điều này sẽ tạo một tài nguyên Azure Maps có tên `gps-sensor`. Tầng được sử dụng là `S1`, một tầng trả phí bao gồm nhiều tính năng, nhưng với số lượng cuộc gọi miễn phí hào phóng.
+    Lệnh này sẽ tạo một tài nguyên Azure Maps có tên `gps-sensor`. Cấp dịch vụ được sử dụng là `S1`, đây là cấp trả phí bao gồm nhiều tính năng nhưng vẫn có một lượng lớn lượt gọi miễn phí.
 
-    > 💁 Để xem chi phí sử dụng Azure Maps, hãy xem [trang giá Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Bạn sẽ cần một khóa API cho tài nguyên bản đồ. Sử dụng lệnh sau để lấy khóa này:
+1. Bạn sẽ cần khóa API cho tài nguyên bản đồ. Dùng lệnh sau để lấy khóa này:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Bước đầu tiên của bạn là tạo một tài khoản Azure Maps.
                               --output table
     ```
 
-    Sao chép giá trị `PrimaryKey`.
+    Sao chép `PrimaryKey` giá trị.
 
 ## Hiển thị bản đồ trên trang web
 
-Bây giờ bạn có thể thực hiện bước tiếp theo là hiển thị bản đồ trên trang web. Chúng ta sẽ chỉ sử dụng một tệp `html` cho ứng dụng web nhỏ của bạn; hãy nhớ rằng trong môi trường sản xuất hoặc làm việc nhóm, ứng dụng web của bạn có thể có nhiều phần phức tạp hơn!
+Bây giờ bạn có thể thực hiện bước tiếp theo là hiển thị bản đồ trên trang web. Chúng ta sẽ chỉ sử dụng một `html` tệp cho ứng dụng web nhỏ của bạn; hãy nhớ rằng trong môi trường sản xuất hoặc làm việc theo nhóm, ứng dụng web của bạn nhiều khả năng sẽ có nhiều thành phần hơn!
 
-### Nhiệm vụ - hiển thị bản đồ trên trang web
+### Bài tập - hiển thị bản đồ trên trang web
 
-1. Tạo một tệp có tên index.html trong một thư mục nào đó trên máy tính của bạn. Thêm mã HTML để chứa bản đồ:
+1. Tạo một tệp có tên index.html trong một thư mục bất kỳ trên máy tính của bạn. Thêm mã đánh dấu HTML để chứa bản đồ:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Bây giờ bạn có thể thực hiện bước tiếp theo là hiển thị b�
     </html>
     ```
 
-    Bản đồ sẽ được tải trong `div` có tên `myMap`. Một vài kiểu dáng cho phép nó chiếm toàn bộ chiều rộng và chiều cao của trang.
+    Bản đồ sẽ được tải vào `myMap` `div`. Một vài kiểu cho phép bản đồ chiếm toàn bộ chiều rộng và chiều cao của trang.
 
-    > 🎓 Một `div` là một phần của trang web có thể được đặt tên và định kiểu.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Dưới thẻ `<head>` mở, thêm một tệp style sheet bên ngoài để kiểm soát hiển thị bản đồ và một script bên ngoài từ Web SDK để quản lý hành vi của nó:
+1. Bên dưới thẻ mở `<head>` , hãy thêm một bảng định kiểu bên ngoài để kiểm soát cách hiển thị bản đồ và một tập lệnh bên ngoài từ Web SDK để quản lý hành vi của bản đồ:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Tệp style sheet này chứa các cài đặt cho cách bản đồ hiển thị, và tệp script chứa mã để tải bản đồ. Thêm mã này tương tự như việc bao gồm các tệp header trong C++ hoặc nhập các module trong Python.
+    Bảng định kiểu này chứa các thiết lập về giao diện bản đồ, còn tệp tập lệnh chứa mã để tải bản đồ. Việc thêm mã này tương tự như đưa các tệp tiêu đề C++ vào hoặc nhập mô-đun Python.
 
-1. Dưới script đó, thêm một khối script để khởi chạy bản đồ.
+1. Bên dưới tập lệnh đó, hãy thêm một khối tập lệnh để khởi chạy bản đồ.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,21 +181,21 @@ Bây giờ bạn có thể thực hiện bước tiếp theo là hiển thị b�
     </script>
     ```
 
-    Thay `<subscription_key>` bằng khóa API cho tài khoản Azure Maps của bạn.
+    Thay thế `<subscription_key>` bằng khóa API của tài khoản Azure Maps của bạn.
 
-    Nếu bạn mở tệp `index.html` trong trình duyệt web, bạn sẽ thấy một bản đồ được tải và tập trung vào khu vực Seattle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Bản đồ hiển thị Seattle, một thành phố ở bang Washington, Mỹ](../../../../../translated_images/vi/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/vi/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Thử nghiệm với các tham số zoom và center để thay đổi hiển thị bản đồ. Bạn có thể thêm các tọa độ khác tương ứng với vĩ độ và kinh độ của dữ liệu để tái định tâm bản đồ.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Một cách tốt hơn để làm việc với ứng dụng web cục bộ là cài đặt [http-server](https://www.npmjs.com/package/http-server). Bạn sẽ cần cài đặt [node.js](https://nodejs.org/) và [npm](https://www.npmjs.com/) trước khi sử dụng công cụ này. Sau khi các công cụ này được cài đặt, bạn có thể điều hướng đến vị trí của tệp `index.html` và gõ `http-server`. Ứng dụng web sẽ mở trên một máy chủ web cục bộ [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Một cách tốt hơn để làm việc với ứng dụng web trên máy cục bộ là cài đặt [http-server](https://www.npmjs.com/package/http-server). Bạn cần có [node.js](https://nodejs.org/) và [npm](https://www.npmjs.com/) được cài đặt trước khi sử dụng công cụ này. Sau khi cài đặt các công cụ đó, bạn có thể điều hướng đến vị trí của `index.html` tệp và nhập `http-server`. Ứng dụng web sẽ mở trên máy chủ web cục bộ [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Định dạng GeoJSON
 
-Bây giờ bạn đã có ứng dụng web của mình với bản đồ hiển thị, bạn cần trích xuất dữ liệu GPS từ tài khoản lưu trữ và hiển thị nó trong một lớp các điểm đánh dấu trên bản đồ. Trước khi làm điều đó, hãy xem định dạng [GeoJSON](https://wikipedia.org/wiki/GeoJSON) được yêu cầu bởi Azure Maps.
+Giờ đây, khi ứng dụng web đã sẵn sàng và bản đồ đang hiển thị, bạn cần trích xuất dữ liệu GPS từ tài khoản lưu trữ và hiển thị dữ liệu đó dưới dạng một lớp điểm đánh dấu trên bản đồ. Trước khi làm vậy, hãy cùng tìm hiểu [GeoJSON](https://wikipedia.org/wiki/GeoJSON) định dạng mà Azure Maps yêu cầu.
 
-[GeoJSON](https://geojson.org/) là một tiêu chuẩn JSON mở với định dạng đặc biệt được thiết kế để xử lý dữ liệu địa lý cụ thể. Bạn có thể tìm hiểu về nó bằng cách thử nghiệm dữ liệu mẫu sử dụng [geojson.io](https://geojson.io), đây cũng là một công cụ hữu ích để gỡ lỗi các tệp GeoJSON.
+[GeoJSON](https://geojson.org/) là một đặc tả JSON tiêu chuẩn mở có định dạng đặc biệt được thiết kế để xử lý dữ liệu địa lý. Bạn có thể tìm hiểu về định dạng này bằng cách thử nghiệm dữ liệu mẫu qua [geojson.io](https://geojson.io), đây cũng là một công cụ hữu ích để gỡ lỗi các tệp GeoJSON.
 
 Dữ liệu GeoJSON mẫu trông như sau:
 
@@ -217,22 +217,23 @@ Dữ liệu GeoJSON mẫu trông như sau:
 }
 ```
 
-Điều đặc biệt quan trọng là cách dữ liệu được lồng vào như một `Feature` trong một `FeatureCollection`. Bên trong đối tượng đó có thể tìm thấy `geometry` với `coordinates` chỉ định vĩ độ và kinh độ.
+Điều đặc biệt đáng chú ý là cách dữ liệu được lồng bên trong một đối tượng `Feature` trong `FeatureCollection`. Bên trong đối tượng đó có thể tìm thấy `geometry` với `coordinates` biểu thị vĩ độ và kinh độ.
 
-✅ Khi xây dựng GeoJSON của bạn, hãy chú ý đến thứ tự của `latitude` và `longitude` trong đối tượng, nếu không các điểm của bạn sẽ không xuất hiện đúng vị trí! GeoJSON yêu cầu dữ liệu theo thứ tự `lon,lat` cho các điểm, không phải `lat,lon`.
+✅ Khi tạo GeoJSON, hãy chú ý đến thứ tự của `latitude` và `longitude` trong đối tượng, nếu không các điểm sẽ không xuất hiện ở đúng vị trí! GeoJSON yêu cầu dữ liệu theo thứ tự `lon,lat` đối với các điểm, chứ không phải `lat,lon`.
 
-`Geometry` có thể có các loại khác nhau, chẳng hạn như một điểm đơn lẻ hoặc một đa giác. Trong ví dụ này, nó là một điểm với hai tọa độ được chỉ định, kinh độ và vĩ độ.
-✅ Azure Maps hỗ trợ GeoJSON tiêu chuẩn cùng với một số [tính năng mở rộng](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), bao gồm khả năng vẽ các hình tròn và các hình học khác.
+`Geometry` có thể có nhiều loại khác nhau, chẳng hạn như một điểm đơn lẻ hoặc một đa giác. Trong ví dụ này, đó là một điểm có hai tọa độ được chỉ định: kinh độ và vĩ độ.
+
+✅ Azure Maps hỗ trợ GeoJSON tiêu chuẩn cùng với một số [tính năng nâng cao](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) bao gồm khả năng vẽ hình tròn và các hình dạng khác.
 
 ## Vẽ dữ liệu GPS trên bản đồ bằng GeoJSON
 
-Bây giờ bạn đã sẵn sàng sử dụng dữ liệu từ bộ lưu trữ mà bạn đã xây dựng trong bài học trước. Như đã nhắc lại, dữ liệu này được lưu trữ dưới dạng một số tệp trong blob storage, vì vậy bạn sẽ cần truy xuất các tệp và phân tích chúng để Azure Maps có thể sử dụng dữ liệu.
+Bây giờ bạn đã sẵn sàng sử dụng dữ liệu từ kho lưu trữ mà bạn đã xây dựng trong bài học trước. Xin nhắc lại, dữ liệu được lưu dưới dạng nhiều tệp trong bộ lưu trữ blob, vì vậy bạn cần truy xuất các tệp và phân tích cú pháp để Azure Maps có thể sử dụng dữ liệu.
 
-### Nhiệm vụ - cấu hình bộ lưu trữ để truy cập từ trang web
+### Bài tập - cấu hình để trang web có thể truy cập bộ lưu trữ
 
-Nếu bạn thực hiện một yêu cầu đến bộ lưu trữ của mình để lấy dữ liệu, bạn có thể ngạc nhiên khi thấy các lỗi xuất hiện trong bảng điều khiển của trình duyệt. Đó là vì bạn cần thiết lập quyền cho [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) trên bộ lưu trữ này để cho phép các ứng dụng web bên ngoài đọc dữ liệu của nó.
+Nếu bạn gọi đến bộ nhớ để tải dữ liệu, có thể bạn sẽ ngạc nhiên khi thấy lỗi xuất hiện trong bảng điều khiển của trình duyệt. Đó là vì bạn cần thiết lập quyền [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) cho bộ nhớ này để các ứng dụng web bên ngoài có thể đọc dữ liệu của nó.
 
-> 🎓 CORS là viết tắt của "Chia sẻ tài nguyên giữa các nguồn" và thường cần được thiết lập rõ ràng trong Azure vì lý do bảo mật. Nó ngăn các trang web mà bạn không mong đợi truy cập vào dữ liệu của bạn.
+> 🎓 CORS là viết tắt của "Chia sẻ tài nguyên giữa các nguồn gốc" và thường cần được thiết lập rõ ràng trong Azure vì lý do bảo mật. CORS ngăn các trang web mà bạn không mong muốn truy cập dữ liệu của mình.
 
 1. Chạy lệnh sau để bật CORS:
 
@@ -244,13 +245,13 @@ Nếu bạn thực hiện một yêu cầu đến bộ lưu trữ của mình đ
                         --account-key <key1>
     ```
 
-    Thay thế `<storage_name>` bằng tên tài khoản lưu trữ của bạn. Thay thế `<key1>` bằng khóa tài khoản cho tài khoản lưu trữ của bạn.
+    Thay `<storage_name>` bằng tên tài khoản lưu trữ của bạn. Thay `<key1>` bằng khóa tài khoản lưu trữ của bạn.
 
-    Lệnh này cho phép bất kỳ trang web nào (ký tự đại diện `*` có nghĩa là bất kỳ) thực hiện yêu cầu *GET*, tức là lấy dữ liệu, từ tài khoản lưu trữ của bạn. Tham số `--services b` có nghĩa là chỉ áp dụng cài đặt này cho blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Nhiệm vụ - tải dữ liệu GPS từ bộ lưu trữ
+### Bài tập - tải dữ liệu GPS từ bộ nhớ
 
-1. Thay thế toàn bộ nội dung của hàm `init` bằng đoạn mã sau:
+1. Thay toàn bộ nội dung của hàm `init` bằng đoạn mã sau:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Nếu bạn thực hiện một yêu cầu đến bộ lưu trữ của mình đ
     })
     ```
 
-    Thay thế `<storage_name>` bằng tên tài khoản lưu trữ của bạn. Thay thế `<subscription_key>` bằng khóa API cho tài khoản Azure Maps của bạn.
+    Thay `<storage_name>` bằng tên tài khoản lưu trữ của bạn. Thay `<subscription_key>` bằng khóa API cho tài khoản Azure Maps của bạn.
 
-    Có một số điều đang diễn ra ở đây. Đầu tiên, đoạn mã lấy dữ liệu GPS của bạn từ blob container bằng cách sử dụng một URL endpoint được xây dựng bằng tên tài khoản lưu trữ của bạn. URL này truy xuất từ `gps-data`, chỉ ra rằng loại tài nguyên là một container (`restype=container`), và liệt kê thông tin về tất cả các blobs. Danh sách này sẽ không trả về chính các blobs, mà sẽ trả về một URL cho mỗi blob có thể được sử dụng để tải dữ liệu blob.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Bạn có thể đặt URL này vào trình duyệt của mình để xem chi tiết của tất cả các blobs trong container của bạn. Mỗi mục sẽ có thuộc tính `Url` mà bạn cũng có thể tải trong trình duyệt để xem nội dung của blob.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Đoạn mã này sau đó tải từng blob, gọi hàm `loadJSON`, mà bạn sẽ tạo tiếp theo. Sau đó, nó tạo điều khiển bản đồ và thêm mã vào sự kiện `ready`. Sự kiện này được gọi khi bản đồ được hiển thị trên trang web.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Sự kiện ready tạo một nguồn dữ liệu Azure Maps - một container chứa dữ liệu GeoJSON sẽ được điền sau. Nguồn dữ liệu này sau đó được sử dụng để tạo một lớp bong bóng - tức là một tập hợp các vòng tròn trên bản đồ tập trung tại mỗi điểm trong GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Thêm hàm `loadJSON` vào khối script của bạn, bên dưới hàm `init`:
+1. Thêm hàm `loadJSON` vào khối script, bên dưới hàm `init` :
 
     ```javascript
     var map, features;
@@ -314,31 +315,31 @@ Nếu bạn thực hiện một yêu cầu đến bộ lưu trữ của mình đ
     }    
     ```
 
-    Hàm này được gọi bởi quy trình fetch để phân tích dữ liệu JSON và chuyển đổi nó thành tọa độ kinh độ và vĩ độ dưới dạng GeoJSON. 
-    Sau khi được phân tích, dữ liệu được đặt thành một `Feature` GeoJSON. Bản đồ sẽ được khởi tạo và các vòng tròn nhỏ sẽ xuất hiện xung quanh đường đi mà dữ liệu của bạn đang vẽ:
+    Hàm này được quy trình fetch gọi để phân tích dữ liệu JSON và chuyển đổi dữ liệu thành tọa độ kinh độ và vĩ độ có thể đọc được dưới dạng geoJSON.
+    Sau khi phân tích cú pháp, dữ liệu được đặt làm một phần của geoJSON `Feature`. Bản đồ sẽ được khởi tạo và các bong bóng nhỏ sẽ xuất hiện dọc theo đường đi mà dữ liệu của bạn vẽ ra:
 
-1. Tải trang HTML trong trình duyệt của bạn. Nó sẽ tải bản đồ, sau đó tải tất cả dữ liệu GPS từ bộ lưu trữ và vẽ nó trên bản đồ.
+1. Mở trang HTML trong trình duyệt. Trang sẽ tải bản đồ, sau đó tải toàn bộ dữ liệu GPS từ bộ nhớ và vẽ dữ liệu lên bản đồ.
 
-    ![Bản đồ Công viên Bang Saint Edward gần Seattle, với các vòng tròn hiển thị một đường đi xung quanh rìa công viên](../../../../../translated_images/vi/map-path.896832e72dc696ff.webp)
+    ![Bản đồ Công viên Tiểu bang Saint Edward gần Seattle, với các vòng tròn thể hiện đường đi quanh rìa công viên](../../../../../translated_images/vi/map-path.896832e72dc696ff.webp)
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong [thư mục mã](../../../../../3-transport/lessons/3-visualize-location-data/code).
+> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [mã](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Thử thách
 
-Thật tuyệt khi có thể hiển thị dữ liệu tĩnh trên bản đồ dưới dạng các điểm đánh dấu. Bạn có thể nâng cấp ứng dụng web này để thêm hoạt ảnh và hiển thị đường đi của các điểm đánh dấu theo thời gian, sử dụng các tệp json có dấu thời gian không? Đây là [một số mẫu](https://azuremapscodesamples.azurewebsites.net/) về cách sử dụng hoạt ảnh trong bản đồ.
+Thật hữu ích khi có thể hiển thị dữ liệu tĩnh trên bản đồ dưới dạng điểm đánh dấu. Bạn có thể cải tiến ứng dụng web này để thêm hiệu ứng hoạt ảnh và hiển thị đường đi của các điểm đánh dấu theo thời gian, bằng cách sử dụng các tệp json có dấu thời gian không? Dưới đây là [một vài ví dụ](https://azuremapscodesamples.azurewebsites.net/) về cách sử dụng hoạt ảnh trong bản đồ.
 
-## Câu đố sau bài giảng
+## Câu hỏi ôn tập sau bài học
 
-[Câu đố sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Câu hỏi ôn tập sau bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
 Azure Maps đặc biệt hữu ích khi làm việc với các thiết bị IoT.
 
-* Nghiên cứu một số ứng dụng trong [tài liệu Azure Maps trên Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Đào sâu kiến thức về tạo bản đồ và điểm dừng với [học phần tự hướng dẫn tạo ứng dụng tìm đường đầu tiên với Azure Maps trên Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Tìm hiểu một số ứng dụng trong [tài liệu Azure Maps trên Microsoft Docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Mở rộng kiến thức về tạo bản đồ và điểm tham chiếu với [mô-đun học tập có hướng dẫn trên Microsoft Learn: tạo ứng dụng tìm đường đầu tiên với Azure Maps](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Bài tập
 
@@ -346,5 +347,7 @@ Azure Maps đặc biệt hữu ích khi làm việc với các thiết bị IoT.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

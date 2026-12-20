@@ -2,17 +2,19 @@
 
 ## Instrucciones
 
-Tu dispositivo ha clasificado imágenes y tiene los valores de las predicciones. Tu dispositivo podría usar esta información para realizar alguna acción: podría enviarla a IoT Hub para que otros sistemas la procesen, o podría controlar un actuador, como encender un LED cuando la fruta está inmadura.
+Tu dispositivo ha clasificado imágenes y tiene los valores de las predicciones. Tu dispositivo podría usar esta información para hacer algo: podría enviarla a IoT Hub para que otros sistemas la procesen, o podría controlar un actuador, como un LED que se encienda cuando la fruta no esté madura.
 
-Añade código a tu dispositivo para responder de la manera que elijas: ya sea enviando datos a un IoT Hub, controlando un actuador, o combinando ambas opciones y enviando datos a un IoT Hub con algún código sin servidor que determine si la fruta está madura o no y envíe un comando para controlar un actuador.
+Añade código a tu dispositivo para que responda de la manera que prefieras: enviando datos a IoT Hub, controlando un actuador, o combinando ambas opciones y enviando datos a IoT Hub junto con código sin servidor que determine si la fruta está madura y envíe de vuelta un comando para controlar un actuador.
 
-## Rúbrica
+## Criterios de evaluación
 
-| Criterios | Ejemplar | Adecuado | Necesita Mejorar |
-| --------- | --------- | -------- | ---------------- |
-| Responder a las predicciones | Fue capaz de implementar una respuesta a las predicciones que funciona de manera consistente con predicciones del mismo valor. | Fue capaz de implementar una respuesta que no depende de las predicciones, como simplemente enviar datos sin procesar a un IoT Hub. | No fue capaz de programar el dispositivo para responder a las predicciones. |
+| Criterios | Sobresaliente | Adecuado | Necesita mejorar |
+| -------- | --------- | -------- | ----------------- |
+| Responder a las predicciones | Pudo implementar una respuesta a las predicciones que funciona de manera coherente con predicciones del mismo valor. | Pudo implementar una respuesta que no depende de las predicciones, como simplemente enviar datos sin procesar a IoT Hub. | No pudo programar el dispositivo para que respondiera a las predicciones. |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

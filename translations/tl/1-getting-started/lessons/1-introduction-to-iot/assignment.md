@@ -1,18 +1,20 @@
-# Mag-imbestiga ng isang IoT na proyekto
+# Siyasatin ang isang proyektong IoT
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Maraming malalaki at maliliit na IoT na proyekto ang inilulunsad sa buong mundo, mula sa mga smart farm hanggang sa mga smart city, sa pag-monitor ng kalusugan, transportasyon, at paggamit ng mga pampublikong lugar.
+Maraming malalaki at maliliit na proyektong IoT ang isinasagawa sa buong mundo, mula sa mga matalinong sakahan hanggang sa mga matatalinong lungsod, para sa pagsubaybay sa kalusugan, transportasyon, at paggamit ng mga pampublikong lugar.
 
-Maghanap sa web ng mga detalye tungkol sa isang proyekto na interesado ka, mas maganda kung malapit ito sa lugar kung saan ka nakatira. Ipaliwanag ang mga benepisyo at mga hamon ng proyekto, tulad ng kung anong pakinabang ang hatid nito, anumang problema na dulot nito, at kung paano isinasaalang-alang ang privacy.
+Maghanap sa web ng mga detalye tungkol sa isang proyektong interesado ka, mas mabuti kung malapit ito sa tirahan mo. Ipaliwanag ang mga pakinabang at di-pakinabang ng proyekto, gaya ng mga benepisyong dulot nito, anumang problemang idinudulot nito, at kung paano isinasaalang-alang ang privacy.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ----------------- | ------------------------ |
-| Ipaliwanag ang mga benepisyo at mga hamon | Nagbigay ng malinaw na paliwanag tungkol sa mga benepisyo at mga hamon ng proyekto | Nagbigay ng maikling paliwanag tungkol sa mga benepisyo at mga hamon | Hindi ipinaliwanag ang mga benepisyo o mga hamon |
+| Pamantayan | Napakahusay | Katanggap-tanggap | Nangangailangan ng Pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| Ipaliwanag ang mga pakinabang at di-pakinabang | Nagbigay ng malinaw na paliwanag sa mga pakinabang at di-pakinabang ng proyekto | Nagbigay ng maikling paliwanag sa mga pakinabang at di-pakinabang | Hindi ipinaliwanag ang mga pakinabang o di-pakinabang |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

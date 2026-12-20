@@ -1,14 +1,14 @@
-# Chuyển đổi văn bản thành giọng nói - Wio Terminal
+# Chuyển văn bản thành giọng nói - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ chuyển đổi văn bản thành giọng nói để cung cấp phản hồi bằng lời nói.
+Trong phần này của bài học, bạn sẽ chuyển văn bản thành giọng nói để cung cấp phản hồi bằng lời.
 
-## Chuyển đổi văn bản thành giọng nói
+## Chuyển văn bản thành giọng nói
 
-SDK dịch vụ giọng nói mà bạn đã sử dụng trong bài học trước để chuyển đổi giọng nói thành văn bản cũng có thể được sử dụng để chuyển đổi văn bản thành giọng nói.
+SDK dịch vụ giọng nói mà bạn đã dùng trong bài học trước để chuyển giọng nói thành văn bản cũng có thể được dùng để chuyển văn bản trở lại thành giọng nói.
 
-## Lấy danh sách các giọng nói
+## Lấy danh sách giọng nói
 
-Khi yêu cầu giọng nói, bạn cần cung cấp giọng nói để sử dụng vì giọng nói có thể được tạo ra bằng nhiều giọng khác nhau. Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạn có thể lấy danh sách các giọng nói được hỗ trợ cho mỗi ngôn ngữ từ SDK dịch vụ giọng nói. Tuy nhiên, hạn chế của vi điều khiển xuất hiện ở đây - việc gọi để lấy danh sách các giọng nói được hỗ trợ bởi dịch vụ chuyển đổi văn bản thành giọng nói là một tài liệu JSON có kích thước hơn 77KB, quá lớn để được xử lý bởi Wio Terminal. Tại thời điểm viết, danh sách đầy đủ chứa 215 giọng nói, mỗi giọng được định nghĩa bởi một tài liệu JSON như sau:
+Khi yêu cầu tạo giọng nói, bạn cần chỉ định giọng sẽ dùng, vì giọng nói có thể được tạo bằng nhiều giọng khác nhau. Mỗi ngôn ngữ hỗ trợ một loạt giọng nói khác nhau; bạn có thể lấy danh sách các giọng được hỗ trợ cho từng ngôn ngữ từ SDK dịch vụ giọng nói. Những hạn chế của vi điều khiển bắt đầu trở thành vấn đề ở đây - lệnh gọi để lấy danh sách giọng nói được dịch vụ chuyển văn bản thành giọng nói hỗ trợ trả về một tài liệu JSON có kích thước hơn 77KB, quá lớn để Wio Terminal xử lý. Tại thời điểm viết bài, danh sách đầy đủ có 215 giọng nói, mỗi giọng được định nghĩa bằng một tài liệu JSON như sau:
 
 ```json
 {
@@ -33,32 +33,32 @@ Khi yêu cầu giọng nói, bạn cần cung cấp giọng nói để sử dụ
 }
 ```
 
-JSON này dành cho giọng **Aria**, có nhiều phong cách giọng nói. Tất cả những gì cần thiết khi chuyển đổi văn bản thành giọng nói là tên ngắn, `en-US-AriaNeural`.
+JSON này dành cho giọng nói **Aria** có nhiều kiểu giọng khác nhau. Khi chuyển văn bản thành giọng nói, tất cả những gì cần thiết là tên ngắn, `en-US-AriaNeural`.
 
-Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điều khiển của bạn, bạn sẽ cần viết một số mã serverless để lấy danh sách các giọng nói cho ngôn ngữ bạn đang sử dụng, và gọi điều này từ Wio Terminal của bạn. Mã của bạn sau đó có thể chọn một giọng nói phù hợp từ danh sách, chẳng hạn như giọng đầu tiên mà nó tìm thấy.
+Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điều khiển, bạn sẽ cần viết thêm một ít mã không máy chủ để lấy danh sách giọng nói cho ngôn ngữ bạn đang dùng, rồi gọi mã này từ Wio Terminal. Sau đó, mã của bạn có thể chọn một giọng nói phù hợp trong danh sách, chẳng hạn như giọng đầu tiên tìm thấy.
 
-### Nhiệm vụ - tạo một hàm serverless để lấy danh sách các giọng nói
+### Tác vụ - tạo hàm không máy chủ để lấy danh sách giọng nói
 
-1. Mở dự án `smart-timer-trigger` của bạn trong VS Code, và mở terminal đảm bảo môi trường ảo đã được kích hoạt. Nếu không, hãy tắt và tạo lại terminal.
+1. Mở `smart-timer-trigger` dự án trong VS Code và mở terminal, đảm bảo môi trường ảo đã được kích hoạt. Nếu chưa, hãy đóng rồi tạo lại terminal.
 
-1. Mở tệp `local.settings.json` và thêm các thiết lập cho khóa API dịch vụ giọng nói và vị trí:
+1. Mở tệp `local.settings.json` và thêm cài đặt cho khóa API giọng nói và vị trí:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Thay thế `<key>` bằng khóa API cho tài nguyên dịch vụ giọng nói của bạn. Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo tài nguyên dịch vụ giọng nói.
+    Thay `<key>` bằng khóa API của tài nguyên dịch vụ giọng nói của bạn. Thay `<location>` bằng vị trí bạn đã dùng khi tạo tài nguyên dịch vụ giọng nói.
 
-1. Thêm một HTTP trigger mới vào ứng dụng này có tên `get-voices` bằng lệnh sau từ bên trong terminal của VS Code trong thư mục gốc của dự án ứng dụng functions:
+1. Thêm một HTTP trigger mới vào ứng dụng này với tên `get-voices` bằng lệnh sau trong terminal VS Code, tại thư mục gốc của dự án ứng dụng functions:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Điều này sẽ tạo một HTTP trigger có tên `get-voices`.
+    Lệnh này sẽ tạo một HTTP trigger có tên `get-voices`.
 
-1. Thay thế nội dung của tệp `__init__.py` trong thư mục `get-voices` bằng nội dung sau:
+1. Thay nội dung của tệp `__init__.py` trong thư mục `get-voices` bằng nội dung sau:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Mã này thực hiện một yêu cầu HTTP đến endpoint để lấy danh sách các giọng nói. Danh sách giọng nói này là một khối JSON lớn với các giọng nói cho tất cả các ngôn ngữ, vì vậy các giọng nói cho ngôn ngữ được truyền trong nội dung yêu cầu sẽ được lọc ra, sau đó tên ngắn được trích xuất và trả về dưới dạng danh sách JSON. Tên ngắn là giá trị cần thiết để chuyển đổi văn bản thành giọng nói, vì vậy chỉ giá trị này được trả về.
+    Mã này gửi một yêu cầu HTTP đến điểm cuối để lấy danh sách giọng nói. Danh sách giọng nói này là một khối JSON lớn, chứa giọng nói cho tất cả ngôn ngữ, vì vậy các giọng nói dành cho ngôn ngữ được truyền trong phần thân yêu cầu sẽ được lọc ra, sau đó tên ngắn được trích xuất và trả về dưới dạng danh sách JSON. Tên ngắn là giá trị cần thiết để chuyển văn bản thành giọng nói, vì vậy chỉ giá trị này được trả về.
 
-    > 💁 Bạn có thể thay đổi bộ lọc nếu cần để chọn chỉ các giọng nói bạn muốn.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Điều này giảm kích thước dữ liệu từ 77KB (tại thời điểm viết) xuống một tài liệu JSON nhỏ hơn nhiều. Ví dụ, đối với các giọng nói tiếng Mỹ, kích thước này là 408 byte.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Chạy ứng dụng functions của bạn cục bộ. Sau đó, bạn có thể gọi nó bằng một công cụ như curl theo cách tương tự như bạn đã thử nghiệm HTTP trigger `text-to-timer`. Đảm bảo truyền ngôn ngữ của bạn dưới dạng nội dung JSON:
+1. Chạy ứng dụng function cục bộ. Sau đó, bạn có thể gọi ứng dụng bằng công cụ như curl theo cách tương tự như khi kiểm thử HTTP trigger `text-to-timer` . Hãy nhớ truyền ngôn ngữ dưới dạng phần thân JSON:
 
     ```json
     {
@@ -103,23 +103,23 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     }
     ```
 
-    Thay thế `<language>` bằng ngôn ngữ của bạn, chẳng hạn như `en-GB`, hoặc `zh-CN`.
+    Thay `<language>` bằng ngôn ngữ của bạn, chẳng hạn như `en-GB`, hoặc `zh-CN`.
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Nhiệm vụ - lấy giọng nói từ Wio Terminal của bạn
+### Tác vụ - lấy giọng nói từ Wio Terminal
 
-1. Mở dự án `smart-timer` của bạn trong VS Code nếu nó chưa được mở.
+1. Mở `smart-timer` dự án trong VS Code nếu dự án chưa được mở.
 
-1. Mở tệp tiêu đề `config.h` và thêm URL cho ứng dụng functions của bạn:
+1. Mở tệp `config.h` header và thêm URL cho ứng dụng function của bạn:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Thay thế `<URL>` bằng URL cho HTTP trigger `get-voices` trên ứng dụng functions của bạn. Điều này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên hàm là `get-voices` thay vì `text-to-timer`.
+    Thay `<URL>` bằng URL của HTTP trigger `get-voices` trong ứng dụng function của bạn. Giá trị này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên hàm là `get-voices` thay vì `text-to-timer`.
 
-1. Tạo một tệp mới trong thư mục `src` có tên `text_to_speech.h`. Tệp này sẽ được sử dụng để định nghĩa một lớp chuyển đổi từ văn bản thành giọng nói.
+1. Tạo một tệp mới trong thư mục `src` có tên là `text_to_speech.h`. Tệp này sẽ được dùng để định nghĩa lớp chuyển văn bản thành giọng nói.
 
 1. Thêm các chỉ thị include sau vào đầu tệp `text_to_speech.h` mới:
 
@@ -138,7 +138,7 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     #include "speech_to_text.h"
     ```
 
-1. Thêm mã sau bên dưới để khai báo lớp `TextToSpeech`, cùng với một instance có thể được sử dụng trong phần còn lại của ứng dụng:
+1. Thêm đoạn mã sau bên dưới để khai báo lớp `TextToSpeech` , cùng với một đối tượng có thể dùng trong phần còn lại của ứng dụng:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     TextToSpeech textToSpeech;
     ```
 
-1. Để gọi ứng dụng functions của bạn, bạn cần khai báo một WiFi client. Thêm đoạn mã sau vào phần `private` của lớp:
+1. Để gọi ứng dụng functions, bạn cần khai báo một WiFi client. Thêm nội dung sau vào phần `private` của lớp:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Trong phần `private`, thêm một trường cho giọng nói đã chọn:
+1. Trong phần `private` , thêm một trường cho giọng nói được chọn:
 
     ```cpp
     String _voice;
     ```
 
-1. Trong phần `public`, thêm một hàm `init` để lấy giọng nói đầu tiên:
+1. Trong phần `public` , thêm một hàm `init` để lấy giọng nói đầu tiên:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     }
     ```
 
-1. Để lấy các giọng nói, một tài liệu JSON cần được gửi đến ứng dụng functions với ngôn ngữ. Thêm đoạn mã sau vào hàm `init` để tạo tài liệu JSON này:
+1. Để lấy danh sách giọng nói, cần gửi một tài liệu JSON chứa ngôn ngữ đến ứng dụng function. Thêm đoạn mã sau vào hàm `init` để tạo tài liệu JSON này:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     serializeJson(doc, body);
     ```
 
-1. Tiếp theo, tạo một `HTTPClient`, sau đó sử dụng nó để gọi ứng dụng functions để lấy các giọng nói, gửi tài liệu JSON:
+1. Tiếp theo, tạo một `HTTPClient`, sau đó dùng nó để gọi ứng dụng functions và lấy danh sách giọng nói bằng cách gửi tài liệu JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Bên dưới đoạn mã này, thêm mã để kiểm tra mã phản hồi, và nếu là 200 (thành công), thì trích xuất danh sách các giọng nói, lấy giọng đầu tiên từ danh sách:
+1. Bên dưới đoạn này, thêm mã để kiểm tra mã phản hồi và nếu mã là 200 (thành công), hãy trích xuất danh sách giọng nói và lấy giọng đầu tiên trong danh sách:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -219,21 +219,21 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     httpClient.end();
     ```
 
-1. Mở tệp `main.cpp`, và thêm chỉ thị include sau vào đầu để bao gồm tệp tiêu đề mới này:
+1. Mở tệp `main.cpp` và thêm chỉ thị include sau ở đầu tệp để đưa tệp header mới này vào:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Trong hàm `setup`, bên dưới lệnh gọi đến `speechToText.init();`, thêm đoạn mã sau để khởi tạo lớp `TextToSpeech`:
+1. Trong hàm `setup` , bên dưới lệnh gọi đến `speechToText.init();`, thêm nội dung sau để khởi tạo lớp `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Biên dịch mã này, tải nó lên Wio Terminal của bạn và kiểm tra thông qua serial monitor. Đảm bảo ứng dụng functions của bạn đang chạy.
+1. Biên dịch mã này, tải lên Wio Terminal và kiểm tra qua màn hình nối tiếp. Đảm bảo ứng dụng function đang chạy.
 
-    Bạn sẽ thấy danh sách các giọng nói có sẵn được trả về từ ứng dụng functions, cùng với giọng nói đã chọn.
+    Bạn sẽ thấy danh sách giọng nói hiện có được trả về từ ứng dụng function, cùng với giọng nói đã chọn.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Thay vì tải xuống và giải mã toàn bộ danh sách này trên vi điề
     Ready.
     ```
 
-## Chuyển đổi văn bản thành giọng nói
+## Chuyển văn bản thành giọng nói
 
-Khi bạn đã có một giọng nói để sử dụng, nó có thể được sử dụng để chuyển đổi văn bản thành giọng nói. Các hạn chế về bộ nhớ tương tự với các giọng nói cũng áp dụng khi chuyển đổi giọng nói thành văn bản, vì vậy bạn sẽ cần ghi giọng nói vào thẻ SD để phát qua ReSpeaker.
+Sau khi có giọng nói để sử dụng, bạn có thể dùng nó để chuyển văn bản thành giọng nói. Các giới hạn bộ nhớ tương tự như với danh sách giọng nói cũng áp dụng khi chuyển văn bản thành giọng nói, vì vậy bạn sẽ cần ghi âm thanh vào thẻ SD để sẵn sàng phát qua ReSpeaker.
 
-> 💁 Trong các bài học trước của dự án này, bạn đã sử dụng bộ nhớ flash để lưu trữ giọng nói được thu từ micro. Bài học này sử dụng thẻ SD vì nó dễ dàng hơn để phát âm thanh từ đó bằng cách sử dụng thư viện âm thanh Seeed.
+> 💁 Trong các bài học trước của dự án này, bạn đã dùng bộ nhớ flash để lưu giọng nói thu từ micrô. Bài học này dùng thẻ SD vì phát âm thanh từ thẻ dễ dàng hơn bằng các thư viện âm thanh Seeed.
 
-Ngoài ra còn có một hạn chế khác cần xem xét, đó là dữ liệu âm thanh có sẵn từ dịch vụ giọng nói và các định dạng mà Wio Terminal hỗ trợ. Không giống như máy tính đầy đủ, các thư viện âm thanh cho vi điều khiển có thể rất hạn chế trong các định dạng âm thanh mà chúng hỗ trợ. Ví dụ, thư viện Seeed Arduino Audio có thể phát âm thanh qua ReSpeaker chỉ hỗ trợ âm thanh ở tần số mẫu 44.1KHz. Dịch vụ giọng nói Azure có thể cung cấp âm thanh ở một số định dạng, nhưng không định dạng nào sử dụng tần số mẫu này, chúng chỉ cung cấp 8KHz, 16KHz, 24KHz và 48KHz. Điều này có nghĩa là âm thanh cần được chuyển đổi lại thành 44.1KHz, điều mà sẽ cần nhiều tài nguyên hơn Wio Terminal có, đặc biệt là bộ nhớ.
+Cũng cần cân nhắc một hạn chế khác: dữ liệu âm thanh mà dịch vụ giọng nói cung cấp và các định dạng mà Wio Terminal hỗ trợ. Không giống máy tính thông thường, thư viện âm thanh dành cho vi điều khiển có thể bị hạn chế đáng kể về các định dạng âm thanh được hỗ trợ. Ví dụ, thư viện Seeed Arduino Audio có thể phát âm thanh qua ReSpeaker chỉ hỗ trợ tốc độ lấy mẫu 44.1KHz. Dịch vụ giọng nói Azure có thể cung cấp âm thanh ở nhiều định dạng, nhưng không định dạng nào sử dụng tốc độ lấy mẫu này; chúng chỉ cung cấp 8KHz, 16KHz, 24KHz và 48KHz. Điều này có nghĩa là âm thanh cần được lấy mẫu lại về 44.1KHz, một việc đòi hỏi nhiều tài nguyên hơn mức Wio Terminal có, đặc biệt là bộ nhớ.
 
-Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử dụng mã serverless, đặc biệt nếu dữ liệu được lấy thông qua một cuộc gọi web. Wio Terminal có thể gọi một hàm serverless, truyền văn bản để chuyển đổi, và hàm serverless có thể vừa gọi dịch vụ giọng nói để chuyển đổi văn bản thành giọng nói, vừa chuyển đổi lại âm thanh thành tần số mẫu cần thiết. Sau đó, nó có thể trả về âm thanh dưới dạng mà Wio Terminal cần để lưu trữ trên thẻ SD và phát qua ReSpeaker.
+Khi cần xử lý dữ liệu theo cách này, thường nên dùng mã không máy chủ, nhất là khi dữ liệu được lấy qua một lệnh gọi web. Wio Terminal có thể gọi một hàm không máy chủ và truyền vào văn bản cần chuyển đổi; hàm không máy chủ vừa có thể gọi dịch vụ giọng nói để chuyển văn bản thành giọng nói, vừa lấy mẫu lại âm thanh về tốc độ lấy mẫu cần thiết. Sau đó, hàm có thể trả về âm thanh theo định dạng mà Wio Terminal cần để lưu vào thẻ SD và phát qua ReSpeaker.
 
-### Nhiệm vụ - tạo một hàm serverless để chuyển đổi văn bản thành giọng nói
+### Tác vụ - tạo hàm không máy chủ để chuyển văn bản thành giọng nói
 
-1. Mở dự án `smart-timer-trigger` của bạn trong VS Code, và mở terminal đảm bảo môi trường ảo đã được kích hoạt. Nếu không, hãy tắt và tạo lại terminal.
+1. Mở `smart-timer-trigger` dự án trong VS Code và mở terminal, đảm bảo môi trường ảo đã được kích hoạt. Nếu chưa, hãy đóng rồi tạo lại terminal.
 
-1. Thêm một HTTP trigger mới vào ứng dụng này có tên `text-to-speech` bằng lệnh sau từ bên trong terminal của VS Code trong thư mục gốc của dự án ứng dụng functions:
+1. Thêm một HTTP trigger mới vào ứng dụng này với tên `text-to-speech` bằng lệnh sau trong terminal VS Code, tại thư mục gốc của dự án ứng dụng functions:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Điều này sẽ tạo một HTTP trigger có tên `text-to-speech`.
+    Lệnh này sẽ tạo một HTTP trigger có tên `text-to-speech`.
 
-1. Gói Pip [librosa](https://librosa.org) có các hàm để chuyển đổi lại âm thanh, vì vậy hãy thêm nó vào tệp `requirements.txt`:
+1. Gói [librosa](https://librosa.org) Pip có các hàm để lấy mẫu lại âm thanh, vì vậy hãy thêm gói này vào tệp `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Sau khi đã thêm, cài đặt các gói Pip bằng lệnh sau từ terminal của VS Code:
+    Sau khi thêm xong, hãy cài đặt các gói Pip bằng lệnh sau trong terminal VS Code:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Nếu bạn đang sử dụng Linux, bao gồm Raspberry Pi OS, bạn có thể cần cài đặt `libsndfile` bằng lệnh sau:
+    > ⚠️ Nếu đang dùng Linux, bao gồm cả Raspberry Pi OS, bạn có thể cần cài đặt `libsndfile` bằng lệnh sau:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Để chuyển đổi văn bản thành giọng nói, bạn không thể sử dụng trực tiếp khóa API dịch vụ giọng nói, thay vào đó bạn cần yêu cầu một access token, sử dụng khóa API để xác thực yêu cầu access token. Mở tệp `__init__.py` từ thư mục `text-to-speech` và thay thế toàn bộ mã trong đó bằng nội dung sau:
+1. Để chuyển văn bản thành giọng nói, bạn không thể dùng trực tiếp khóa API giọng nói; thay vào đó, bạn cần yêu cầu mã thông báo truy cập và dùng khóa API để xác thực yêu cầu mã thông báo truy cập. Mở tệp `__init__.py` trong thư mục `text-to-speech` và thay toàn bộ mã trong đó bằng nội dung sau:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
         return str(response.text)
     ```
 
-    Điều này định nghĩa các hằng số cho vị trí và khóa dịch vụ giọng nói sẽ được đọc từ các thiết lập. Sau đó, nó định nghĩa hàm `get_access_token` để lấy access token cho dịch vụ giọng nói.
+    Đoạn mã này định nghĩa các hằng số cho vị trí và khóa giọng nói, được đọc từ phần cài đặt. Sau đó, đoạn mã định nghĩa hàm `get_access_token` để lấy mã thông báo truy cập cho dịch vụ giọng nói.
 
 1. Bên dưới đoạn mã này, thêm nội dung sau:
 
@@ -352,11 +352,11 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Điều này định nghĩa HTTP trigger chuyển đổi văn bản thành giọng nói. Nó trích xuất văn bản để chuyển đổi, ngôn ngữ và giọng nói từ nội dung JSON được gửi đến yêu cầu, xây dựng một số SSML để yêu cầu giọng nói, sau đó gọi REST API liên quan xác thực bằng access token. Cuộc gọi REST API này trả về âm thanh được mã hóa dưới dạng tệp WAV mono 16-bit, 48KHz, được định nghĩa bởi giá trị `playback_format`, được gửi đến cuộc gọi REST API.
+    Đoạn mã này định nghĩa HTTP trigger chuyển văn bản thành giọng nói. Mã trích xuất văn bản cần chuyển đổi, ngôn ngữ và giọng nói từ phần thân JSON của yêu cầu, tạo SSML để yêu cầu tạo giọng nói, sau đó gọi REST API thích hợp và xác thực bằng mã thông báo truy cập. Lệnh gọi REST API này trả về âm thanh được mã hóa dưới dạng tệp WAV mono 16-bit, 48KHz, được xác định bởi giá trị `playback_format`, giá trị này được gửi trong lệnh gọi REST API.
 
-    Sau đó, âm thanh này được chuyển đổi lại bởi `librosa` từ tần số mẫu 48KHz thành tần số mẫu 44.1KHz, sau đó âm thanh này được lưu vào một bộ đệm nhị phân và được trả về.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Chạy ứng dụng functions của bạn cục bộ, hoặc triển khai nó lên cloud. Sau đó, bạn có thể gọi nó bằng một công cụ như curl theo cách tương tự như bạn đã thử nghiệm HTTP trigger `text-to-timer`. Đảm bảo truyền ngôn ngữ, giọng nói và văn bản dưới dạng nội dung JSON:
+1. Chạy ứng dụng function cục bộ hoặc triển khai ứng dụng lên đám mây. Sau đó, bạn có thể gọi ứng dụng bằng công cụ như curl theo cách tương tự như khi kiểm thử HTTP trigger `text-to-timer` . Hãy nhớ truyền ngôn ngữ, giọng nói và văn bản dưới dạng phần thân JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
     }
     ```
 
-    Thay thế `<language>` bằng ngôn ngữ của bạn, chẳng hạn như `en-GB`, hoặc `zh-CN`. Thay thế `<voice>` bằng giọng nói bạn muốn sử dụng. Thay thế `<text>` bằng văn bản bạn muốn chuyển đổi thành giọng nói. Bạn có thể lưu đầu ra vào một tệp và phát nó bằng bất kỳ trình phát âm thanh nào có thể phát tệp WAV.
+    Thay `<language>` bằng ngôn ngữ của bạn, chẳng hạn như `en-GB`, hoặc `zh-CN`. Thay `<voice>` bằng giọng nói bạn muốn dùng. Thay `<text>` bằng văn bản bạn muốn chuyển thành giọng nói. Bạn có thể lưu đầu ra vào tệp và phát bằng bất kỳ trình phát âm thanh nào có thể phát tệp WAV.
 
-    Ví dụ, để chuyển đổi "Hello" thành giọng nói sử dụng tiếng Anh Mỹ với giọng Jenny Neural, với ứng dụng functions chạy cục bộ, bạn có thể sử dụng lệnh curl sau:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
          }'
     ```
 
-    Điều này sẽ lưu âm thanh vào `hello.wav` trong thư mục hiện tại.
+    Lệnh này sẽ lưu âm thanh vào `hello.wav` trong thư mục hiện tại.
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Nhiệm vụ - lấy giọng nói từ Wio Terminal của bạn
+### Tác vụ - lấy giọng nói từ Wio Terminal
 
-1. Mở dự án `smart-timer` của bạn trong VS Code nếu nó chưa được mở.
+1. Mở `smart-timer` dự án trong VS Code nếu dự án chưa được mở.
 
-1. Mở tệp tiêu đề `config.h` và thêm URL cho ứng dụng functions của bạn:
+1. Mở tệp `config.h` header và thêm URL cho ứng dụng function của bạn:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Thay thế `<URL>` bằng URL cho HTTP trigger `text-to-speech` trên ứng dụng functions của bạn. Điều này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên hàm là `text-to-speech` thay vì `text-to-timer`.
+    Thay `<URL>` bằng URL của HTTP trigger `text-to-speech` trong ứng dụng function của bạn. Giá trị này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên hàm là `text-to-speech` thay vì `text-to-timer`.
 
-1. Mở tệp tiêu đề `text_to_speech.h`, và thêm phương thức sau vào phần `public` của lớp `TextToSpeech`:
+1. Mở tệp `text_to_speech.h` header và thêm phương thức sau vào phần `public` của lớp `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
     }
     ```
 
-1. Trong phương thức `convertTextToSpeech`, thêm đoạn mã sau để tạo JSON gửi đến ứng dụng functions:
+1. Trong phương thức `convertTextToSpeech` , thêm đoạn mã sau để tạo JSON gửi đến ứng dụng function:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
     serializeJson(doc, body);
     ```
 
-    Điều này ghi ngôn ngữ, giọng nói và văn bản vào tài liệu JSON, sau đó tuần tự hóa nó thành một chuỗi.
+    Đoạn mã này ghi ngôn ngữ, giọng nói và văn bản vào tài liệu JSON, sau đó tuần tự hóa tài liệu thành chuỗi.
 
-1. Bên dưới đoạn mã này, thêm đoạn mã sau để gọi ứng dụng functions:
+1. Bên dưới đoạn này, thêm mã sau để gọi ứng dụng function:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Điều này tạo một HTTPClient, sau đó thực hiện yêu cầu POST sử dụng tài liệu JSON đến HTTP trigger chuyển đổi văn bản thành giọng nói.
+    Đoạn mã này tạo một HTTPClient, sau đó gửi yêu cầu POST bằng tài liệu JSON đến HTTP trigger chuyển văn bản thành giọng nói.
 
-1. Nếu cuộc gọi thành công, dữ liệu nhị phân thô được trả về từ cuộc gọi ứng dụng functions có thể được truyền trực tiếp vào một tệp trên thẻ SD. Thêm đoạn mã sau để thực hiện điều này:
+1. Nếu lệnh gọi thành công, dữ liệu nhị phân thô được trả về từ ứng dụng function có thể được truyền vào tệp trên thẻ SD. Thêm đoạn mã sau để thực hiện việc này:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,32 +446,33 @@ Khi cần xử lý dữ liệu như thế này, thường tốt hơn là sử d�
     }
     ```
 
-    Đoạn mã này kiểm tra phản hồi, và nếu là 200 (thành công), dữ liệu nhị phân được truyền vào một tệp trong thư mục gốc của thẻ SD có tên `SPEECH.WAV`.
+    Đoạn mã này kiểm tra phản hồi và nếu mã là 200 (thành công), dữ liệu nhị phân sẽ được truyền vào một tệp ở thư mục gốc của thẻ SD có tên là `SPEECH.WAV`.
 
-1. Ở cuối phương thức này, đóng kết nối HTTP:
+1. Ở cuối phương thức này, hãy đóng kết nối HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Văn bản cần được nói bây giờ có thể được chuyển đổi thành âm thanh. Trong tệp `main.cpp`, thêm dòng sau vào cuối hàm `say` để chuyển đổi văn bản cần nói thành âm thanh:
-```cpp
+1. Văn bản cần đọc giờ đây có thể được chuyển thành âm thanh. Trong `main.cpp` tệp, hãy thêm dòng sau vào cuối hàm `say` để chuyển văn bản cần đọc thành âm thanh:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Nhiệm vụ - phát âm thanh từ Wio Terminal của bạn
+### Nhiệm vụ - phát âm thanh từ Wio Terminal
 
 **Sắp ra mắt**
 
-## Triển khai ứng dụng chức năng của bạn lên đám mây
+## Triển khai ứng dụng Functions của bạn lên đám mây
 
-Lý do để chạy ứng dụng chức năng cục bộ là vì gói Pip `librosa` trên Linux có một phụ thuộc vào một thư viện không được cài đặt mặc định, và cần phải được cài đặt trước khi ứng dụng chức năng có thể chạy. Ứng dụng chức năng là serverless - không có máy chủ nào bạn có thể tự quản lý, vì vậy không có cách nào để cài đặt thư viện này trước.
+Lý do chạy ứng dụng Functions cục bộ là vì `librosa` gói Pip trên Linux phụ thuộc vào một thư viện không được cài đặt theo mặc định và cần được cài đặt trước khi ứng dụng Functions có thể chạy. Ứng dụng Functions là ứng dụng không máy chủ - bạn không thể tự quản lý máy chủ nào, vì vậy không có cách nào để cài đặt trước thư viện này.
 
-Cách để làm điều này là triển khai ứng dụng chức năng của bạn bằng cách sử dụng một Docker container. Container này sẽ được đám mây triển khai bất cứ khi nào cần khởi động một phiên bản mới của ứng dụng chức năng của bạn (chẳng hạn khi nhu cầu vượt quá tài nguyên sẵn có, hoặc nếu ứng dụng chức năng không được sử dụng trong một thời gian và bị đóng lại).
+Thay vào đó, cách thực hiện là triển khai ứng dụng Functions của bạn bằng một vùng chứa Docker. Đám mây sẽ triển khai vùng chứa này bất cứ khi nào cần khởi chạy một phiên bản mới của ứng dụng Functions (chẳng hạn như khi nhu cầu vượt quá tài nguyên hiện có, hoặc khi ứng dụng Functions không được sử dụng trong một thời gian và bị tắt).
 
-Bạn có thể tìm thấy hướng dẫn để thiết lập ứng dụng chức năng và triển khai qua Docker trong [tài liệu tạo chức năng trên Linux bằng hình ảnh tùy chỉnh trên Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Bạn có thể tìm thấy hướng dẫn thiết lập ứng dụng Functions và triển khai qua Docker trong tài liệu [tạo hàm trên Linux bằng vùng chứa tùy chỉnh trên Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Sau khi đã triển khai, bạn có thể chuyển mã Wio Terminal của mình để truy cập chức năng này:
+Sau khi triển khai xong, bạn có thể chuyển mã Wio Terminal của mình để truy cập hàm này:
 
 1. Thêm chứng chỉ Azure Functions vào `config.h`:
 
@@ -510,12 +511,11 @@ Sau khi đã triển khai, bạn có thể chuyển mã Wio Terminal của mình
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Thay đổi tất cả các lần bao gồm `
-<WiFiClient.h>` thành `<WiFiClientSecure.h>`.
+1. Thay tất cả các câu lệnh include của `<WiFiClient.h>` thành `<WiFiClientSecure.h>`.
 
-1. Thay đổi tất cả các trường `WiFiClient` thành `WiFiClientSecure`.
+1. Thay đổi tất cả `WiFiClient` trường thành `WiFiClientSecure`.
 
-1. Trong mỗi lớp có trường `WiFiClientSecure`, thêm một constructor và đặt chứng chỉ trong constructor đó:
+1. Trong mọi lớp có `WiFiClientSecure` trường, hãy thêm hàm khởi tạo và thiết lập chứng chỉ trong hàm khởi tạo đó:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Sau khi đã triển khai, bạn có thể chuyển mã Wio Terminal của mình
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

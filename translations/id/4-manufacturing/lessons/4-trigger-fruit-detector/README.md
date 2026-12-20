@@ -1,141 +1,142 @@
-# Memicu Deteksi Kualitas Buah dari Sensor
+# Memicu deteksi kualitas buah dari sensor
 
-![Gambaran sketchnote dari pelajaran ini](../../../../../translated_images/id/lesson-18.92c32ed1d354caa5.webp)
+![Gambaran umum pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/id/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk melihat versi yang lebih besar.
 
-## Kuis Pra-Pelajaran
+## Kuis pra-pelajaran
 
-[Kuis Pra-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Kuis pra-pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Pendahuluan
 
-Aplikasi IoT bukan hanya satu perangkat yang menangkap data dan mengirimkannya ke cloud, tetapi sering kali melibatkan banyak perangkat yang bekerja bersama untuk menangkap data dari dunia fisik menggunakan sensor, membuat keputusan berdasarkan data tersebut, dan berinteraksi kembali dengan dunia fisik melalui aktuator atau visualisasi.
+Aplikasi IoT bukan hanya satu perangkat yang menangkap data dan mengirimkannya ke cloud; lebih sering, aplikasi terdiri dari beberapa perangkat yang bekerja sama untuk menangkap data dari dunia fisik menggunakan sensor, mengambil keputusan berdasarkan data tersebut, dan berinteraksi kembali dengan dunia fisik melalui aktuator atau visualisasi.
 
-Dalam pelajaran ini, Anda akan mempelajari lebih lanjut tentang merancang aplikasi IoT yang kompleks, mengintegrasikan beberapa sensor, beberapa layanan cloud untuk menganalisis dan menyimpan data, serta menunjukkan respons melalui aktuator. Anda akan belajar bagaimana merancang prototipe sistem kontrol kualitas buah, termasuk penggunaan sensor jarak untuk memicu aplikasi IoT, dan seperti apa arsitektur prototipe ini.
+Dalam pelajaran ini, Anda akan mempelajari lebih lanjut tentang perancangan arsitektur aplikasi IoT yang kompleks, yang menggabungkan beberapa sensor dan layanan cloud untuk menganalisis serta menyimpan data, lalu menampilkan respons melalui aktuator. Anda akan belajar merancang prototipe sistem kendali kualitas buah, termasuk menggunakan sensor jarak untuk memicu aplikasi IoT dan memahami arsitektur prototipe tersebut.
 
 Dalam pelajaran ini, kita akan membahas:
 
-* [Merancang aplikasi IoT yang kompleks](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Merancang sistem kontrol kualitas buah](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Memicu pemeriksaan kualitas buah dari sensor](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Data yang digunakan untuk detektor kualitas buah](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Menggunakan perangkat pengembang untuk mensimulasikan beberapa perangkat IoT](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Berpindah ke produksi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Merancang arsitektur aplikasi IoT yang kompleks](#architect-complex-iot-applications)
+* [Merancang sistem kendali kualitas buah](#design-a-fruit-quality-control-system)
+* [Memicu pemeriksaan kualitas buah dari sensor](#trigger-fruit-quality-checking-from-a-sensor)
+* [Data yang digunakan untuk pendeteksi kualitas buah](#data-used-for-a-fruit-quality-detector)
+* [Menggunakan perangkat pengembang untuk menyimulasikan beberapa perangkat IoT](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Beralih ke produksi](#moving-to-production)
 
-> 🗑 Ini adalah pelajaran terakhir dalam proyek ini, jadi setelah menyelesaikan pelajaran dan tugas ini, jangan lupa untuk membersihkan layanan cloud Anda. Anda akan membutuhkan layanan tersebut untuk menyelesaikan tugas, jadi pastikan untuk menyelesaikannya terlebih dahulu.
+> 🗑 Ini adalah pelajaran terakhir dalam proyek ini. Setelah menyelesaikan pelajaran dan tugas ini, jangan lupa membersihkan layanan cloud Anda. Anda masih memerlukan layanan tersebut untuk menyelesaikan tugas, jadi pastikan untuk menyelesaikannya terlebih dahulu.
 >
-> Lihat [panduan membersihkan proyek Anda](../../../clean-up.md) jika diperlukan untuk instruksi tentang cara melakukannya.
+> Lihat [panduan membersihkan proyek Anda](../../../clean-up.md) jika diperlukan untuk mengetahui cara melakukannya.
 
-## Merancang Aplikasi IoT yang Kompleks
+## Merancang arsitektur aplikasi IoT yang kompleks
 
-Aplikasi IoT terdiri dari banyak komponen. Ini mencakup berbagai hal dan berbagai layanan internet.
+Aplikasi IoT terdiri dari banyak komponen. Komponen tersebut mencakup beragam perangkat dan layanan internet.
 
-Aplikasi IoT dapat digambarkan sebagai *things* (perangkat) yang mengirimkan data yang menghasilkan *insights*. *Insights* ini menghasilkan *actions* untuk meningkatkan bisnis atau proses. Contohnya adalah mesin (thing) yang mengirimkan data suhu. Data ini digunakan untuk mengevaluasi apakah mesin bekerja sesuai harapan (*insight*). *Insight* ini digunakan untuk memprioritaskan jadwal perawatan mesin secara proaktif (*action*).
+Aplikasi IoT dapat dijelaskan sebagai *perangkat* (perangkat) yang mengirimkan data sehingga menghasilkan *wawasan*. Wawasan *ini* menghasilkan *tindakan* untuk meningkatkan bisnis atau proses. Contohnya adalah mesin (perangkat) yang mengirimkan data suhu. Data ini digunakan untuk mengevaluasi apakah mesin beroperasi sesuai harapan (wawasan). Wawasan tersebut digunakan untuk memprioritaskan jadwal pemeliharaan mesin secara proaktif (tindakan).
 
 * Perangkat yang berbeda mengumpulkan potongan data yang berbeda.
-* Layanan IoT memberikan wawasan atas data tersebut, terkadang melengkapinya dengan data dari sumber tambahan.
-* Wawasan ini mendorong tindakan, termasuk mengontrol aktuator di perangkat, atau memvisualisasikan data.
+* Layanan IoT menghasilkan wawasan dari data tersebut, terkadang dengan menambahkan data dari sumber lain.
+* Wawasan ini mendorong tindakan, termasuk mengendalikan aktuator dalam perangkat atau memvisualisasikan data.
 
-### Arsitektur Referensi IoT
+### Arsitektur referensi IoT
 
 ![Arsitektur referensi IoT](../../../../../translated_images/id/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
 Diagram di atas menunjukkan arsitektur referensi IoT.
 
-> 🎓 *Arsitektur referensi* adalah contoh arsitektur yang dapat Anda gunakan sebagai acuan saat merancang sistem baru. Dalam hal ini, jika Anda membangun sistem IoT baru, Anda dapat mengikuti arsitektur referensi, mengganti perangkat dan layanan Anda sendiri sesuai kebutuhan.
+> 🎓 Sebuah *arsitektur referensi* adalah contoh arsitektur yang dapat Anda jadikan acuan saat merancang sistem baru. Dalam hal ini, jika Anda membangun sistem IoT baru, Anda dapat mengikuti arsitektur referensi tersebut dan mengganti perangkat serta layanan dengan yang sesuai.
 
-* **Things** adalah perangkat yang mengumpulkan data dari sensor, mungkin berinteraksi dengan layanan edge untuk menafsirkan data tersebut, seperti pengklasifikasi gambar untuk menafsirkan data gambar. Data dari perangkat dikirim ke layanan IoT.
-* **Insights** berasal dari aplikasi tanpa server, atau dari analisis yang dijalankan pada data yang disimpan.
-* **Actions** dapat berupa perintah yang dikirim ke perangkat, atau visualisasi data yang memungkinkan manusia membuat keputusan.
+* **Perangkat** adalah perangkat yang mengumpulkan data dari sensor, dan mungkin berinteraksi dengan layanan edge untuk menafsirkan data tersebut, misalnya pengklasifikasi gambar untuk menafsirkan data gambar. Data dari perangkat dikirim ke layanan IoT.
+* **Wawasan** diperoleh dari aplikasi tanpa server atau dari analitik yang dijalankan pada data tersimpan.
+* **Tindakan** dapat berupa perintah yang dikirim ke perangkat atau visualisasi data yang membantu manusia mengambil keputusan.
 
-![Arsitektur referensi IoT di Azure](../../../../../translated_images/id/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Arsitektur referensi IoT](../../../../../translated_images/id/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Diagram di atas menunjukkan beberapa komponen dan layanan yang telah dibahas sejauh ini dalam pelajaran ini dan bagaimana mereka terhubung dalam arsitektur referensi IoT.
+Diagram di atas menunjukkan beberapa komponen dan layanan yang telah dibahas dalam pelajaran sebelumnya, serta bagaimana semuanya terhubung dalam arsitektur referensi IoT.
 
-* **Things** - Anda telah menulis kode perangkat untuk menangkap data dari sensor, dan menganalisis gambar menggunakan Custom Vision yang berjalan baik di cloud maupun di perangkat edge. Data ini dikirim ke IoT Hub.
-* **Insights** - Anda telah menggunakan Azure Functions untuk merespons pesan yang dikirim ke IoT Hub, dan menyimpan data untuk analisis lebih lanjut di Azure Storage.
-* **Actions** - Anda telah mengontrol aktuator berdasarkan keputusan yang dibuat di cloud dan perintah yang dikirim ke perangkat, serta memvisualisasikan data menggunakan Azure Maps.
+* **Perangkat** - Anda telah menulis kode perangkat untuk menangkap data dari sensor dan menganalisis gambar menggunakan Custom Vision, baik yang berjalan di cloud maupun di perangkat edge. Data ini dikirim ke IoT Hub.
+* **Wawasan** - Anda telah menggunakan Azure Functions untuk merespons pesan yang dikirim ke IoT Hub dan menyimpan data untuk dianalisis nanti di Azure Storage.
+* **Tindakan** - Anda telah mengendalikan aktuator berdasarkan keputusan yang dibuat di cloud dan perintah yang dikirim ke perangkat, serta memvisualisasikan data menggunakan Azure Maps.
 
-✅ Pikirkan tentang perangkat IoT lain yang pernah Anda gunakan, seperti peralatan rumah pintar. Apa saja *things*, *insights*, dan *actions* yang terlibat dalam perangkat dan perangkat lunaknya?
 
-Pola ini dapat diskalakan sebesar atau sekecil yang Anda butuhkan, dengan menambahkan lebih banyak perangkat dan layanan.
+✅ Pikirkan perangkat IoT lain yang pernah Anda gunakan, seperti peralatan rumah pintar. Apa saja perangkat, wawasan, dan tindakan yang terlibat dalam perangkat dan perangkat lunaknya?
 
-### Data dan Keamanan
+Pola ini dapat diperluas sesuai kebutuhan, baik dalam skala besar maupun kecil, dengan menambahkan lebih banyak perangkat dan layanan.
 
-Saat Anda mendefinisikan arsitektur sistem Anda, Anda perlu terus mempertimbangkan data dan keamanan.
+### Data dan keamanan
+
+Saat menentukan arsitektur sistem, Anda harus terus mempertimbangkan data dan keamanan.
 
 * Data apa yang dikirim dan diterima perangkat Anda?
-* Bagaimana data tersebut harus diamankan dan dilindungi?
-* Bagaimana akses ke perangkat dan layanan cloud harus dikontrol?
+* Bagaimana data tersebut sebaiknya diamankan dan dilindungi?
+* Bagaimana akses ke perangkat dan layanan cloud sebaiknya dikendalikan?
 
-✅ Pikirkan tentang keamanan data dari perangkat IoT yang Anda miliki. Seberapa banyak data tersebut bersifat pribadi dan harus dijaga kerahasiaannya, baik saat dikirim maupun saat disimpan? Data apa yang tidak boleh disimpan?
+✅ Pikirkan keamanan data dari perangkat IoT yang Anda miliki. Seberapa banyak data tersebut bersifat pribadi dan harus dijaga kerahasiaannya, baik saat dikirim maupun disimpan? Data apa yang sebaiknya tidak disimpan?
 
-## Merancang Sistem Kontrol Kualitas Buah
+## Merancang sistem kendali kualitas buah
 
-Sekarang mari kita terapkan konsep *things*, *insights*, dan *actions* ini pada detektor kualitas buah untuk merancang aplikasi ujung-ke-ujung yang lebih besar.
+Sekarang, mari terapkan gagasan tentang perangkat, wawasan, dan tindakan ini pada pendeteksi kualitas buah kita untuk merancang aplikasi menyeluruh yang lebih besar.
 
-Bayangkan Anda diberi tugas untuk membangun detektor kualitas buah yang akan digunakan di pabrik pengolahan. Buah bergerak di atas sistem ban berjalan di mana saat ini karyawan memeriksa buah secara manual dan mengeluarkan buah yang belum matang saat tiba. Untuk mengurangi biaya, pemilik pabrik menginginkan sistem otomatis.
+Bayangkan Anda mendapat tugas membuat pendeteksi kualitas buah untuk digunakan di pabrik pengolahan. Buah bergerak di atas sistem ban berjalan. Saat ini, karyawan menghabiskan waktu untuk memeriksa buah dengan tangan dan menyingkirkan buah yang belum matang saat buah itu tiba. Untuk mengurangi biaya, pemilik pabrik menginginkan sistem otomatis.
 
-✅ Salah satu tren dengan meningkatnya IoT (dan teknologi secara umum) adalah pekerjaan manual digantikan oleh mesin. Lakukan penelitian: Berapa banyak pekerjaan yang diperkirakan akan hilang karena IoT? Berapa banyak pekerjaan baru yang akan tercipta untuk membangun perangkat IoT?
+✅ Salah satu tren seiring meningkatnya penggunaan IoT (dan teknologi secara umum) adalah pekerjaan manual yang digantikan oleh mesin. Lakukan riset: Berapa banyak pekerjaan yang diperkirakan akan hilang akibat IoT? Berapa banyak pekerjaan baru yang akan tercipta untuk membuat perangkat IoT?
 
-Anda perlu membangun sistem di mana buah terdeteksi saat tiba di ban berjalan, kemudian difoto dan diperiksa menggunakan model AI yang berjalan di perangkat edge. Hasilnya kemudian dikirim ke cloud untuk disimpan, dan jika buah belum matang, notifikasi diberikan agar buah yang belum matang dapat dikeluarkan.
+Anda perlu membangun sistem yang mendeteksi buah saat tiba di ban berjalan, lalu memotretnya dan memeriksanya menggunakan model AI yang berjalan di edge. Hasilnya kemudian dikirim ke cloud untuk disimpan. Jika buah belum matang, notifikasi akan diberikan agar buah tersebut dapat disingkirkan.
 
 |   |   |
 | - | - |
-| **Things** | Detektor untuk mendeteksi buah yang tiba di ban berjalan<br>Kamera untuk memotret dan mengklasifikasikan buah<br>Perangkat edge yang menjalankan pengklasifikasi<br>Perangkat untuk memberi notifikasi tentang buah yang belum matang |
-| **Insights** | Memutuskan untuk memeriksa kematangan buah<br>Menyimpan hasil klasifikasi kematangan<br>Menentukan apakah perlu memberi peringatan tentang buah yang belum matang |
-| **Actions** | Mengirim perintah ke perangkat untuk memotret buah dan memeriksanya dengan pengklasifikasi gambar<br>Mengirim perintah ke perangkat untuk memberi peringatan bahwa buah belum matang |
+| **Perangkat** | Pendeteksi buah yang tiba di ban berjalan<br>Kamera untuk memotret dan mengklasifikasikan buah<br>Perangkat edge yang menjalankan pengklasifikasi<br>Perangkat untuk memberi tahu bahwa ada buah yang belum matang |
+| **Wawasan** | Memutuskan untuk memeriksa kematangan buah<br>Menyimpan hasil klasifikasi tingkat kematangan<br>Menentukan apakah perlu memberi peringatan tentang buah yang belum matang |
+| **Tindakan** | Mengirim perintah ke perangkat untuk memotret buah dan memeriksanya dengan pengklasifikasi gambar<br>Mengirim perintah ke perangkat untuk memberi tahu bahwa buah belum matang |
 
-### Membuat Prototipe Aplikasi Anda
+### Membuat prototipe aplikasi
 
 ![Arsitektur referensi IoT untuk pemeriksaan kualitas buah](../../../../../translated_images/id/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
 Diagram di atas menunjukkan arsitektur referensi untuk aplikasi prototipe ini.
 
-* Perangkat IoT dengan sensor jarak mendeteksi kedatangan buah. Ini mengirim pesan ke cloud untuk memberi tahu bahwa buah telah terdeteksi.
+* Perangkat IoT dengan sensor jarak mendeteksi kedatangan buah. Perangkat ini mengirim pesan ke cloud untuk memberi tahu bahwa buah telah terdeteksi.
 * Aplikasi tanpa server di cloud mengirim perintah ke perangkat lain untuk mengambil foto dan mengklasifikasikan gambar.
-* Perangkat IoT dengan kamera mengambil gambar dan mengirimkannya ke pengklasifikasi gambar yang berjalan di perangkat edge. Hasilnya kemudian dikirim ke cloud.
-* Aplikasi tanpa server di cloud menyimpan informasi ini untuk dianalisis nanti untuk melihat persentase buah yang belum matang. Jika buah belum matang, aplikasi mengirim perintah ke perangkat IoT lain untuk memberi tahu pekerja pabrik melalui LED bahwa ada buah yang belum matang.
+* Perangkat IoT dengan kamera mengambil gambar dan mengirimkannya ke pengklasifikasi gambar yang berjalan di edge. Hasilnya kemudian dikirim ke cloud.
+* Aplikasi tanpa server di cloud menyimpan informasi ini untuk dianalisis nanti guna mengetahui persentase buah yang belum matang. Jika buah belum matang, aplikasi mengirim perintah ke perangkat IoT lain untuk memberi tahu pekerja pabrik melalui LED.
 
-> 💁 Seluruh aplikasi IoT ini dapat diimplementasikan sebagai satu perangkat, dengan semua logika untuk memulai klasifikasi gambar dan mengontrol LED yang terintegrasi. Perangkat ini dapat menggunakan IoT Hub hanya untuk melacak jumlah buah yang belum matang yang terdeteksi dan mengonfigurasi perangkat. Dalam pelajaran ini, aplikasi diperluas untuk mendemonstrasikan konsep untuk aplikasi IoT skala besar.
+> 💁 Seluruh aplikasi IoT ini dapat diterapkan pada satu perangkat, dengan semua logika untuk memulai klasifikasi gambar dan mengendalikan LED terpasang di dalamnya. IoT Hub dapat digunakan hanya untuk melacak jumlah buah yang belum matang yang terdeteksi dan mengonfigurasi perangkat. Dalam pelajaran ini, aplikasi diperluas untuk mendemonstrasikan konsep aplikasi IoT berskala besar.
 
-Untuk prototipe, Anda akan mengimplementasikan semua ini pada satu perangkat. Jika Anda menggunakan mikrokontroler, maka Anda akan menggunakan perangkat edge terpisah untuk menjalankan pengklasifikasi gambar. Anda telah mempelajari sebagian besar hal yang Anda perlukan untuk membangun ini.
+Untuk prototipe ini, Anda akan menerapkan semuanya pada satu perangkat. Jika menggunakan mikrokontroler, Anda akan memakai perangkat edge terpisah untuk menjalankan pengklasifikasi gambar. Anda sudah mempelajari sebagian besar hal yang diperlukan untuk membuatnya.
 
-## Memicu Pemeriksaan Kualitas Buah dari Sensor
+## Memicu pemeriksaan kualitas buah dari sensor
 
-Perangkat IoT memerlukan semacam pemicu untuk menunjukkan kapan buah siap diklasifikasikan. Salah satu pemicu untuk ini adalah mengukur kapan buah berada di lokasi yang tepat di ban berjalan dengan mengukur jarak ke sensor.
+Perangkat IoT memerlukan semacam pemicu untuk menunjukkan kapan buah siap diklasifikasikan. Salah satu pemicunya adalah mengukur kapan buah berada di posisi yang tepat pada ban berjalan dengan mengukur jaraknya dari sensor.
 
-![Sensor jarak mengirimkan sinar laser ke objek seperti pisang dan mengukur waktu hingga sinar dipantulkan kembali](../../../../../translated_images/id/proximity-sensor.f5cd752c77fb62fe.webp)
+![Sensor jarak memancarkan sinar laser ke benda seperti pisang dan mengukur waktu hingga sinar tersebut dipantulkan kembali](../../../../../translated_images/id/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Sensor jarak dapat digunakan untuk mengukur jarak dari sensor ke suatu objek. Biasanya, sensor ini memancarkan sinar radiasi elektromagnetik seperti sinar laser atau cahaya infra-merah, lalu mendeteksi radiasi yang dipantulkan dari objek. Waktu antara sinar laser yang dikirim dan sinyal yang dipantulkan kembali dapat digunakan untuk menghitung jarak ke sensor.
+Sensor jarak dapat digunakan untuk mengukur jarak antara sensor dan benda. Biasanya sensor memancarkan berkas radiasi elektromagnetik seperti sinar laser atau cahaya inframerah, lalu mendeteksi radiasi yang dipantulkan oleh benda. Waktu antara pemancaran sinar laser dan pantulan sinyal dapat digunakan untuk menghitung jarak benda dari sensor.
 
-> 💁 Anda mungkin pernah menggunakan sensor jarak tanpa menyadarinya. Sebagian besar ponsel pintar akan mematikan layar saat Anda mendekatkannya ke telinga untuk mencegah Anda secara tidak sengaja mengakhiri panggilan dengan daun telinga Anda. Ini bekerja menggunakan sensor jarak, yang mendeteksi objek dekat layar selama panggilan dan menonaktifkan kemampuan sentuh hingga ponsel berada pada jarak tertentu.
+> 💁 Anda mungkin pernah menggunakan sensor jarak tanpa menyadarinya. Sebagian besar ponsel cerdas akan mematikan layar saat didekatkan ke telinga agar daun telinga tidak sengaja mengakhiri panggilan. Fitur ini bekerja dengan sensor jarak yang mendeteksi benda di dekat layar selama panggilan dan menonaktifkan kemampuan sentuh hingga ponsel berada pada jarak tertentu.
 
-### Tugas - Memicu Deteksi Kualitas Buah dari Sensor Jarak
+### Tugas - memicu deteksi kualitas buah menggunakan sensor jarak
 
-Ikuti panduan yang relevan untuk menggunakan sensor jarak untuk mendeteksi objek menggunakan perangkat IoT Anda:
+Ikuti panduan yang sesuai untuk menggunakan sensor jarak pada perangkat IoT Anda guna mendeteksi benda:
 
 * [Arduino - Wio Terminal](wio-terminal-proximity.md)
 * [Komputer papan tunggal - Raspberry Pi](pi-proximity.md)
-* [Komputer papan tunggal - Perangkat virtual](virtual-device-proximity.md)
+* [Komputer papan tunggal - perangkat virtual](virtual-device-proximity.md)
 
-## Data yang Digunakan untuk Detektor Kualitas Buah
+## Data yang digunakan untuk pendeteksi kualitas buah
 
-Prototipe detektor buah memiliki beberapa komponen yang saling berkomunikasi.
+Prototipe pendeteksi buah memiliki beberapa komponen yang saling berkomunikasi.
 
-![Komponen yang saling berkomunikasi](../../../../../translated_images/id/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Komponen-komponen yang saling berkomunikasi](../../../../../translated_images/id/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Sensor jarak mengukur jarak ke buah dan mengirimkannya ke IoT Hub
-* Perintah untuk mengontrol kamera berasal dari IoT Hub ke perangkat kamera
-* Hasil klasifikasi gambar dikirim ke IoT Hub
-* Perintah untuk mengontrol LED untuk memberi tahu saat buah belum matang dikirim dari IoT Hub ke perangkat dengan LED
+* Sensor jarak yang mengukur jarak ke buah dan mengirimkan hasilnya ke IoT Hub
+* Perintah dari IoT Hub ke perangkat kamera untuk mengendalikan kamera
+* Hasil klasifikasi gambar yang dikirim ke IoT Hub
+* Perintah dari IoT Hub ke perangkat dengan LED untuk mengendalikan LED sebagai peringatan bahwa buah belum matang
 
-Sebaiknya definisikan struktur pesan ini terlebih dahulu, sebelum Anda membangun aplikasi.
+Sebaiknya tentukan struktur pesan-pesan ini sejak awal, sebelum Anda mengembangkan aplikasi.
 
-> 💁 Hampir setiap pengembang berpengalaman pernah menghabiskan waktu berjam-jam, berhari-hari, atau bahkan berminggu-minggu mengejar bug yang disebabkan oleh perbedaan antara data yang dikirim dan yang diharapkan.
+> 💁 Hampir setiap pengembang berpengalaman pernah menghabiskan waktu berjam-jam, berhari-hari, atau bahkan berminggu-minggu untuk mencari bug yang disebabkan oleh perbedaan antara data yang dikirim dan data yang diharapkan.
 
-Sebagai contoh - jika Anda mengirim informasi suhu, bagaimana Anda akan mendefinisikan JSON-nya? Anda bisa memiliki field bernama `temperature`, atau menggunakan singkatan umum `temp`.
+Misalnya - jika Anda mengirim informasi suhu, bagaimana Anda menentukan format JSON-nya? Anda dapat memiliki bidang bernama `temperature`atau menggunakan singkatan umum `temp`.
 
 ```json
 {
@@ -151,74 +152,78 @@ dibandingkan dengan:
 }
 ```
 
-Anda juga harus mempertimbangkan satuan - apakah suhu dalam °C atau °F? Jika Anda mengukur suhu menggunakan perangkat konsumen dan mereka mengubah satuan tampilan, Anda perlu memastikan satuan yang dikirim ke cloud tetap konsisten.
+Anda juga harus mempertimbangkan satuan - apakah suhu dinyatakan dalam °C atau °F? Jika Anda mengukur suhu menggunakan perangkat konsumen dan satuan tampilannya diubah, Anda harus memastikan satuan yang dikirim ke cloud tetap konsisten.
 
-✅ Lakukan penelitian: Bagaimana masalah satuan menyebabkan Mars Climate Orbiter senilai $125 juta mengalami kegagalan?
+✅ Cari tahu: Bagaimana masalah satuan menyebabkan $125 juta Mars Climate Orbiter jatuh?
 
-Pikirkan tentang data yang dikirim untuk detektor kualitas buah. Bagaimana Anda akan mendefinisikan setiap pesan? Di mana Anda akan menganalisis data dan membuat keputusan tentang data apa yang akan dikirim?
+Pikirkan data yang dikirim untuk pendeteksi kualitas buah. Bagaimana Anda akan menentukan format setiap pesan? Di mana Anda akan menganalisis data dan memutuskan data apa yang akan dikirim?
 
-Sebagai contoh - memicu klasifikasi gambar menggunakan sensor jarak. Perangkat IoT mengukur jarak, tetapi di mana keputusan dibuat? Apakah perangkat memutuskan bahwa buah sudah cukup dekat dan mengirim pesan untuk memberi tahu IoT Hub untuk memicu klasifikasi? Atau apakah perangkat mengirimkan pengukuran jarak dan membiarkan IoT Hub yang memutuskan?
+Misalnya - memicu klasifikasi gambar menggunakan sensor jarak. Perangkat IoT mengukur jarak, tetapi di mana keputusan dibuat? Apakah perangkat memutuskan bahwa buah sudah cukup dekat lalu mengirim pesan untuk meminta IoT Hub memicu klasifikasi? Atau perangkat mengirim pengukuran jarak dan membiarkan IoT Hub mengambil keputusan?
 
-Jawaban untuk pertanyaan seperti ini adalah - tergantung. Setiap kasus penggunaan berbeda, itulah sebabnya sebagai pengembang IoT Anda perlu memahami sistem yang Anda bangun, bagaimana sistem tersebut digunakan, dan data yang terdeteksi.
+Jawaban atas pertanyaan seperti ini adalah - tergantung. Setiap kasus penggunaan berbeda. Karena itu, sebagai pengembang IoT, Anda perlu memahami sistem yang sedang dibangun, cara penggunaannya, dan data yang dideteksi.
 
 * Jika keputusan dibuat oleh IoT Hub, Anda perlu mengirim beberapa pengukuran jarak.
-* Jika Anda mengirim terlalu banyak pesan, ini akan meningkatkan biaya IoT Hub, dan jumlah bandwidth yang dibutuhkan oleh perangkat IoT Anda (terutama di pabrik dengan jutaan perangkat). Ini juga dapat memperlambat perangkat Anda.
-* Jika Anda membuat keputusan di perangkat, Anda perlu menyediakan cara untuk mengonfigurasi perangkat agar dapat menyetel mesin dengan lebih baik.
+* Jika Anda mengirim terlalu banyak pesan, biaya IoT Hub dan jumlah bandwidth yang dibutuhkan perangkat IoT Anda akan meningkat (terutama di pabrik dengan jutaan perangkat). Hal ini juga dapat memperlambat perangkat Anda.
+* Jika keputusan dibuat pada perangkat, Anda perlu menyediakan cara untuk mengonfigurasi perangkat agar dapat menyetel mesin dengan tepat.
 
-## Menggunakan Perangkat Pengembang untuk Mensimulasikan Beberapa Perangkat IoT
+## Menggunakan perangkat pengembang untuk menyimulasikan beberapa perangkat IoT
 
-Untuk membangun prototipe Anda, Anda perlu perangkat pengembang IoT Anda untuk bertindak seperti beberapa perangkat, mengirim telemetri dan merespons perintah.
+Untuk membuat prototipe, Anda memerlukan kit pengembangan IoT agar dapat berfungsi seperti beberapa perangkat, mengirim telemetri dan merespons perintah.
 
-### Mensimulasikan Beberapa Perangkat IoT pada Raspberry Pi atau Perangkat IoT Virtual
+### Menyimulasikan beberapa perangkat IoT di Raspberry Pi atau perangkat keras IoT virtual
 
-Saat menggunakan komputer papan tunggal seperti Raspberry Pi, Anda dapat menjalankan beberapa aplikasi sekaligus. Ini berarti Anda dapat mensimulasikan beberapa perangkat IoT dengan membuat beberapa aplikasi, satu untuk setiap 'perangkat IoT'. Sebagai contoh, Anda dapat mengimplementasikan setiap perangkat sebagai file Python terpisah dan menjalankannya di sesi terminal yang berbeda.
+Saat menggunakan komputer papan tunggal seperti Raspberry Pi, Anda dapat menjalankan beberapa aplikasi sekaligus. Artinya, Anda dapat menyimulasikan beberapa perangkat IoT dengan membuat beberapa aplikasi, satu untuk setiap 'perangkat IoT'. Misalnya, Anda dapat menerapkan setiap perangkat sebagai file Python terpisah dan menjalankannya di sesi terminal yang berbeda.
+
 > 💁 Perlu diketahui bahwa beberapa perangkat keras tidak akan berfungsi jika diakses oleh beberapa aplikasi yang berjalan secara bersamaan.
-### Mensimulasikan beberapa perangkat pada mikrokontroler
 
-Mikrokontroler lebih rumit untuk mensimulasikan beberapa perangkat. Tidak seperti komputer papan tunggal, Anda tidak dapat menjalankan beberapa aplikasi sekaligus; Anda harus memasukkan semua logika untuk setiap perangkat IoT dalam satu aplikasi.
+### Menyimulasikan beberapa perangkat di mikrokontroler
 
-Beberapa saran untuk mempermudah proses ini adalah:
+Mikrokontroler lebih sulit digunakan untuk menyimulasikan beberapa perangkat. Berbeda dengan komputer papan tunggal, mikrokontroler tidak dapat menjalankan beberapa aplikasi sekaligus. Anda harus menyertakan semua logika untuk setiap perangkat IoT terpisah dalam satu aplikasi.
 
-* Buat satu atau lebih kelas untuk setiap perangkat IoT - misalnya kelas bernama `DistanceSensor`, `ClassifierCamera`, `LEDController`. Masing-masing dapat memiliki metode `setup` dan `loop` sendiri yang dipanggil oleh fungsi `setup` dan `loop` utama.
-* Tangani perintah di satu tempat, dan arahkan ke kelas perangkat yang relevan sesuai kebutuhan.
-* Dalam fungsi `loop` utama, Anda perlu mempertimbangkan waktu untuk setiap perangkat yang berbeda. Misalnya, jika Anda memiliki satu kelas perangkat yang perlu diproses setiap 10 detik, dan yang lain setiap 1 detik, maka dalam fungsi `loop` utama gunakan penundaan 1 detik. Setiap panggilan `loop` memicu kode yang relevan untuk perangkat yang perlu diproses setiap detik, dan gunakan penghitung untuk menghitung setiap loop, memproses perangkat lain saat penghitung mencapai 10 (mengatur ulang penghitung setelahnya).
+Beberapa saran untuk mempermudah proses ini:
+
+* Buat satu kelas atau lebih untuk setiap perangkat IoT—misalnya kelas yang disebut `DistanceSensor`, `ClassifierCamera`, `LEDController`. Masing-masing dapat memiliki `setup` dan `loop` metode yang dipanggil oleh fungsi utama `setup` dan `loop` fungsi.
+* Tangani perintah di satu tempat, lalu arahkan perintah tersebut ke kelas perangkat yang sesuai sesuai kebutuhan.
+* Dalam fungsi utama `loop` , Anda perlu mempertimbangkan waktu untuk setiap perangkat yang berbeda. Misalnya, jika Anda memiliki satu kelas perangkat yang perlu memproses setiap 10 detik dan kelas perangkat lainnya yang perlu memproses setiap 1 detik, maka dalam fungsi utama `loop` pemanggilan `loop` memicu kode terkait untuk perangkat yang perlu memproses setiap detik. Gunakan penghitung untuk menghitung setiap perulangan, lalu proses perangkat lainnya saat penghitung mencapai 10 (kemudian atur ulang penghitung).
 
 ## Beralih ke produksi
 
-Prototipe akan menjadi dasar sistem produksi akhir. Beberapa perbedaan saat Anda beralih ke produksi adalah:
+Prototipe akan menjadi dasar sistem produksi akhir. Beberapa perbedaan saat beralih ke produksi antara lain:
 
-* Komponen yang diperkuat - menggunakan perangkat keras yang dirancang untuk tahan terhadap kebisingan, panas, getaran, dan tekanan di pabrik.
-* Menggunakan komunikasi internal - beberapa komponen akan berkomunikasi langsung tanpa perlu mengirim data ke cloud, hanya mengirim data ke cloud untuk disimpan. Bagaimana ini dilakukan tergantung pada pengaturan pabrik, baik melalui komunikasi langsung, atau dengan menjalankan sebagian layanan IoT di edge menggunakan perangkat gateway.
-* Opsi konfigurasi - setiap pabrik dan kasus penggunaan berbeda, sehingga perangkat keras perlu dapat dikonfigurasi. Misalnya, sensor jarak mungkin perlu mendeteksi buah yang berbeda pada jarak yang berbeda. Daripada mengkodekan jarak untuk memicu klasifikasi, Anda ingin ini dapat dikonfigurasi melalui cloud, misalnya menggunakan device twin.
-* Penghapusan buah otomatis - alih-alih LED untuk memberi tahu bahwa buah belum matang, perangkat otomatis akan menghapusnya.
+* Komponen yang tangguh — menggunakan perangkat keras yang dirancang agar tahan terhadap gangguan, panas, getaran, dan tekanan di pabrik.
+* Menggunakan komunikasi internal — beberapa komponen akan berkomunikasi secara langsung sehingga tidak perlu melewati cloud, dan hanya mengirimkan data ke cloud untuk disimpan. Cara penerapannya bergantung pada pengaturan pabrik, baik melalui komunikasi langsung maupun dengan menjalankan sebagian layanan IoT di edge menggunakan perangkat gateway.
+* Opsi konfigurasi — setiap pabrik dan kasus penggunaan berbeda, sehingga perangkat keras perlu dapat dikonfigurasi. Misalnya, sensor jarak mungkin perlu mendeteksi buah yang berbeda pada jarak yang berbeda. Alih-alih menetapkan jarak pemicu klasifikasi secara permanen di dalam kode, Anda sebaiknya membuatnya dapat dikonfigurasi melalui cloud, misalnya dengan menggunakan device twin.
+* Pengeluaran buah secara otomatis — alih-alih menggunakan LED untuk memberi tahu bahwa buah belum matang, perangkat otomatis akan mengeluarkannya.
 
-✅ Lakukan penelitian: Dalam cara apa lagi perangkat produksi berbeda dari kit pengembang?
+✅ Lakukan riset: Dalam hal apa lagi perangkat produksi akan berbeda dari kit pengembang?
 
 ---
 
 ## 🚀 Tantangan
 
-Dalam pelajaran ini, Anda telah mempelajari beberapa konsep yang perlu Anda ketahui tentang cara merancang sistem IoT. Ingat kembali proyek sebelumnya. Bagaimana mereka cocok dengan arsitektur referensi yang ditunjukkan di atas?
+Dalam pelajaran ini, Anda telah mempelajari beberapa konsep yang perlu diketahui untuk merancang arsitektur sistem IoT. Ingat kembali proyek-proyek sebelumnya. Bagaimana proyek-proyek tersebut sesuai dengan arsitektur referensi yang ditampilkan di atas?
 
-Pilih salah satu proyek sejauh ini dan pikirkan desain solusi yang lebih rumit dengan menggabungkan beberapa kemampuan di luar yang telah dibahas dalam proyek. Gambarlah arsitekturnya dan pikirkan semua perangkat dan layanan yang Anda perlukan.
+Pilih salah satu proyek sejauh ini dan pikirkan rancangan solusi yang lebih rumit, yang menggabungkan beberapa kemampuan di luar yang dibahas dalam proyek-proyek tersebut. Gambarlah arsitekturnya dan pikirkan semua perangkat serta layanan yang akan Anda perlukan.
 
-Sebagai contoh - perangkat pelacak kendaraan yang menggabungkan GPS dengan sensor untuk memantau hal-hal seperti suhu di truk berpendingin, waktu mesin menyala dan mati, serta identitas pengemudi. Apa saja perangkat yang terlibat, layanan yang terlibat, data yang dikirimkan, dan pertimbangan keamanan serta privasi?
+Contohnya — perangkat pelacak kendaraan yang menggabungkan GPS dengan sensor untuk memantau hal-hal seperti suhu di truk berpendingin, waktu mesin menyala dan mati, serta identitas pengemudi. Perangkat apa saja yang terlibat, layanan apa saja yang terlibat, data apa yang dikirimkan, serta apa saja pertimbangan keamanan dan privasinya?
 
 ## Kuis setelah kuliah
 
 [Kuis setelah kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-* Baca lebih lanjut tentang arsitektur IoT di [dokumentasi arsitektur referensi Azure IoT di Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Baca lebih lanjut tentang device twin di [pahami dan gunakan device twin dalam dokumentasi IoT Hub di Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Baca tentang OPC-UA, protokol komunikasi mesin-ke-mesin yang digunakan dalam otomatisasi industri di [halaman OPC-UA di Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Baca lebih lanjut tentang arsitektur IoT di [dokumentasi arsitektur referensi Azure IoT di Microsoft Docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Baca lebih lanjut tentang device twin di [dokumentasi memahami dan menggunakan device twin di IoT Hub di Microsoft Docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Baca tentang OPC-UA, protokol komunikasi mesin-ke-mesin yang digunakan dalam otomasi industri, di [halaman OPC-UA di Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Tugas
 
-[Bangun detektor kualitas buah](assignment.md)
+[Buat pendeteksi kualitas buah](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

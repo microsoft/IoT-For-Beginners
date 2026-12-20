@@ -1,45 +1,47 @@
-# Daha Verimli Bir Sulama Döngüsü Oluşturun
+# Daha verimli bir sulama döngüsü oluşturun
 
 ## Talimatlar
 
-Bu ders, bir röleyi sensör verileriyle nasıl kontrol edeceğinizi ele aldı ve bu röle, bir sulama sistemi için bir pompayı kontrol edebilir. Belirli bir toprak alanı için, pompanın sabit bir süre çalıştırılması, her zaman toprak nemi üzerinde aynı etkiye sahip olmalıdır. Bu, belirli bir toprak nemi düşüşüne karşılık gelen sulama süresini saniye cinsinden tahmin etmenizi sağlar. Bu verileri kullanarak daha kontrollü bir sulama sistemi oluşturabilirsiniz.
+Bu derste, sensör verileri aracılığıyla bir rölenin nasıl kontrol edileceğini ve bu rölenin de bir sulama sistemi için pompayı nasıl kontrol edebileceğini öğrendiniz. Belirli miktardaki bir toprak için pompayı sabit bir süre çalıştırmak, toprak nemini her zaman aynı ölçüde etkilemelidir. Bu, toprak nemi ölçümündeki belirli bir düşüşün kaç saniyelik sulamaya karşılık geldiğini belirleyebileceğiniz anlamına gelir. Bu verileri kullanarak daha kontrollü bir sulama sistemi oluşturabilirsiniz.
 
-Bu ödevde, toprak neminde belirli bir artış için pompanın ne kadar süre çalışması gerektiğini hesaplayacaksınız.
+Bu ödevde, toprak nemindeki belirli bir artış için pompanın ne kadar süre çalışması gerektiğini hesaplayacaksınız.
 
-> ⚠️ Sanal IoT donanımı kullanıyorsanız, bu süreci uygulayabilirsiniz, ancak röle açıkken toprak nemi okumasını saniyede sabit bir miktar artırarak sonuçları simüle edin.
+> ⚠️ Sanal IoT donanımı kullanıyorsanız bu süreci uygulayabilirsiniz; ancak sonuçları, rölenin açık kaldığı her saniye toprak nemi ölçümünü sabit bir miktarda artırarak elle simüle edin.
 
 1. Kuru toprakla başlayın. Toprak nemini ölçün.
 
-1. Sabit bir miktarda su ekleyin, ya pompayı 1 saniye çalıştırarak ya da sabit bir miktar su dökerek.
+1. Pompayı 1 saniye çalıştırarak veya sabit miktarda su dökerek belirli miktarda su ekleyin.
 
-    > Pompa her zaman sabit bir hızda çalışmalıdır, bu nedenle pompa her saniye çalıştığında aynı miktarda su sağlamalıdır.
+    > Pompa her zaman sabit bir hızda çalışmalıdır; dolayısıyla pompanın çalıştığı her saniyede aynı miktarda su vermelidir.
 
-1. Toprak nem seviyesi sabitlenene kadar bekleyin ve bir ölçüm alın.
+1. Toprak nemi düzeyi sabitlenene kadar bekleyin ve ölçüm alın.
 
-1. Bu işlemi birkaç kez tekrarlayın ve sonuçların bir tablosunu oluşturun. Aşağıda bu tabloya bir örnek verilmiştir.
+1. Bunu birkaç kez tekrarlayın ve sonuçların bir tablosunu oluşturun. Bu tablonun bir örneği aşağıda verilmiştir.
 
-    | Toplam Pompa Süresi | Toprak Nemi | Azalma |
+    | Toplam pompa çalışma süresi | Toprak nemi | Azalma |
     | --- | --: | -: |
     | Kuru | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | 1 sn  | 621 | 22 |
+    | 2 sn  | 601 | 20 |
+    | 3 sn  | 579 | 22 |
+    | 4 sn  | 560 | 19 |
+    | 5 sn  | 539 | 21 |
+    | 6 sn  | 521 | 18 |
 
-1. Toprak neminde, suyun her saniyesinde meydana gelen ortalama artışı hesaplayın. Yukarıdaki örnekte, suyun her saniyesi okuma değerini ortalama 20.3 azaltmaktadır.
+1. Her saniyelik su için toprak nemindeki ortalama artışı hesaplayın. Yukarıdaki örnekte, su verilen her saniyede ölçüm ortalama 20,3 azalıyor.
 
-1. Bu verileri, sunucu kodunuzun verimliliğini artırmak için kullanın ve pompayı, toprak nemini istenen seviyeye getirmek için gereken süre boyunca çalıştırın.
+1. Pompayı toprak nemini gereken düzeye getirecek süre boyunca çalıştırarak sunucu kodunuzun verimliliğini artırmak için bu verileri kullanın.
 
-## Değerlendirme Kriterleri
+## Değerlendirme Ölçütleri
 
-| Kriter | Mükemmel | Yeterli | Geliştirme Gerekli |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
 | -------- | --------- | -------- | ----------------- |
-| Toprak nemi verilerini toplama | Sabit miktarlarda su ekledikten sonra birden fazla ölçüm alabilir | Sabit miktarlarda su ile bazı ölçümler alabilir | Sadece bir veya iki ölçüm alabilir ya da sabit miktarlarda su kullanamaz |
-| Sunucu kodunu kalibre etme | Toprak nemi okumasındaki ortalama azalmayı hesaplayabilir ve sunucu kodunu buna göre güncelleyebilir | Ortalama bir azalma hesaplayabilir, ancak sunucu kodunu güncelleyemez ya da ortalama bir azalmayı doğru şekilde hesaplayamaz, ancak bu değeri kullanarak sunucu kodunu doğru şekilde günceller | Ortalama bir azalmayı hesaplayamaz ya da sunucu kodunu güncelleyemez |
+| Toprak nemi verilerini toplama | Sabit miktarlarda su ekledikten sonra birden fazla ölçüm alabiliyor | Sabit miktarlarda su ekleyerek bazı ölçümler alabiliyor | Yalnızca bir veya iki ölçüm alabiliyor ya da sabit miktarlarda su kullanamıyor |
+| Sunucu kodunu kalibre etme | Toprak nemi ölçümündeki ortalama düşüşü hesaplayabiliyor ve sunucu kodunu bunu kullanacak şekilde güncelleyebiliyor | Ortalama düşüşü hesaplayabiliyor ancak sunucu kodunu güncelleyemiyor ya da ortalamayı doğru hesaplayamıyor ancak bu değeri kullanarak sunucu kodunu doğru şekilde güncelliyor | Ortalama düşüşü hesaplayamıyor veya sunucu kodunu güncelleyemiyor |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

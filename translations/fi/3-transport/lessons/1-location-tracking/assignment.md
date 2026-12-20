@@ -2,19 +2,21 @@
 
 ## Ohjeet
 
-GPS-anturin lähettämät NMEA-lauseet sisältävät sijainnin lisäksi myös muita tietoja. Tutki näitä lisätietoja ja hyödynnä niitä IoT-laitteessasi.
+GPS-anturin lähettämät NMEA-lauseet sisältävät sijaintitietojen lisäksi muutakin dataa. Tutki näitä lisätietoja ja hyödynnä niitä IoT-laitteessasi.
 
-Esimerkiksi - voitko saada nykyisen päivämäärän ja kellonajan? Jos käytät mikrokontrolleria, voitko asettaa kellonajan GPS-datan avulla samalla tavalla kuin teit sen NTP-signaalien avulla edellisessä projektissa? Voitko saada korkeuden (korkeutesi merenpinnan yläpuolella) tai nykyisen nopeutesi?
+Saatko esimerkiksi selville nykyisen päivämäärän ja kellonajan? Jos käytät mikro-ohjainta, voitko asettaa kellon GPS-tietojen avulla samalla tavalla kuin edellisessä projektissa NTP-signaaleilla? Saatko selville korkeuden (korkeutesi merenpinnasta), tai nykyisen nopeutesi?
 
-Jos käytät virtuaalista IoT-laitetta, voit saada osan näistä tiedoista lähettämällä NMEA-lauseita, jotka on luotu työkaluilla, kuten [nmeagen.org](https://www.nmeagen.org).
+Jos käytät virtuaalista IoT-laitetta, voit saada osan näistä tiedoista lähettämällä työkaluilla luotuja NMEA-lauseita [nmeagen.org](https://www.nmeagen.org).
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Hanki lisää GPS-tietoja | Osaa hankkia ja hyödyntää lisää GPS-tietoja joko telemetriassa tai IoT-laitteen asetuksissa | Osaa hankkia lisää GPS-tietoja, mutta ei osaa hyödyntää niitä | Ei osaa hankkia lisää GPS-tietoja |
+| Kriteerit | Erinomainen | Tyydyttävä | Kehitettävää |
+| -------- | --------- | -------- | ----------------- |
+| Lisää GPS-tietoja | Pystyy hakemaan ja käyttämään lisää GPS-tietoja joko telemetriatietoina tai IoT-laitteen asetusten määrittämiseen | Pystyy hakemaan lisää GPS-tietoja, mutta ei pysty käyttämään niitä | Ei pysty hakemaan lisää GPS-tietoja |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

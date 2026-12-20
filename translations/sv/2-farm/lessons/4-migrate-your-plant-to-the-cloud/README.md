@@ -1,168 +1,170 @@
-# Migrera din växt till molnet
+# Flytta din växt till molnet
 
-![En sketchnote-översikt av denna lektion](../../../../../translated_images/sv/lesson-8.3f21f3c11159e6a0.webp)
+![En översikt över lektionen som sketchnote](../../../../../translated_images/sv/lesson-8.3f21f3c11159e6a0.webp)
 
 > Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klicka på bilden för en större version.
 
-Denna lektion ingick i [IoT för nybörjare Projekt 2 - Digital Agriculture-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) från [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Den här lektionen hölls som en del av [IoT for Beginners Project 2 - Digital Agriculture-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) från [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Anslut din enhet till molnet med Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Anslut enheten till molnet med Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Quiz före föreläsningen
+## Quiz före lektionen
 
-[Quiz före föreläsningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Quiz före lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Introduktion
 
-I den förra lektionen lärde du dig hur du ansluter din växt till en MQTT-broker och styrde ett relä från serverkod som kördes lokalt. Detta utgör kärnan i den typ av internetanslutna automatiska bevattningssystem som används från enskilda växter hemma till kommersiella gårdar.
+I den förra lektionen lärde du dig hur du ansluter din växt till en MQTT-broker och styr ett relä från serverkod som körs lokalt. Det här utgör grunden för den typ av internetanslutna, automatiserade bevattningssystem som används för allt från enskilda växter i hemmet till kommersiella jordbruk.
 
-IoT-enheten kommunicerade med en offentlig MQTT-broker som ett sätt att demonstrera principerna, men detta är inte det mest pålitliga eller säkra sättet. I denna lektion kommer du att lära dig om molnet och IoT-funktionerna som erbjuds av offentliga molntjänster. Du kommer också att lära dig hur du migrerar din växt till en av dessa molntjänster från den offentliga MQTT-brokern.
+IoT-enheten kommunicerade med en offentlig MQTT-broker för att demonstrera principerna, men det här är inte det mest tillförlitliga eller säkra sättet. I den här lektionen får du lära dig om molnet och de IoT-funktioner som offentliga molntjänster erbjuder. Du får också lära dig hur du flyttar din växt från den offentliga MQTT-brokern till en av dessa molntjänster.
 
-I denna lektion kommer vi att täcka:
+I den här lektionen går vi igenom:
 
-* [Vad är molnet?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Skapa ett molnabonnemang](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Moln-IoT-tjänster](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Skapa en IoT-tjänst i molnet](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Kommunicera med IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Anslut din enhet till IoT-tjänsten](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Vad är molnet?](#what-is-the-cloud)
+* [Skapa en molnprenumeration](#create-a-cloud-subscription)
+* [Molnbaserade IoT-tjänster](#cloud-iot-services)
+* [Skapa en IoT-tjänst i molnet](#create-an-iot-service-in-the-cloud)
+* [Kommunicera med IoT Hub](#communicate-with-iot-hub)
+* [Anslut enheten till IoT-tjänsten](#connect-your-device-to-the-iot-service)
 
 ## Vad är molnet?
 
-Innan molnet, när ett företag ville tillhandahålla tjänster till sina anställda (som databaser eller filhantering) eller till allmänheten (som webbplatser), byggde och drev de ett datacenter. Detta kunde vara allt från ett rum med ett fåtal datorer till en byggnad med många datorer. Företaget ansvarade för allt, inklusive:
+Innan molnet, när ett företag ville tillhandahålla tjänster till sina anställda (som databaser eller fillagring), eller till allmänheten (som webbplatser), byggde och drev företaget ett datacenter. Det kunde vara allt från ett rum med ett fåtal datorer till en byggnad med många datorer. Företaget hanterade allt, inklusive:
 
-* Köpa datorer
-* Underhåll av hårdvara
-* Ström och kylning
+* Inköp av datorer
+* Underhåll av maskinvara
+* El och kylning
 * Nätverk
-* Säkerhet, inklusive att säkra byggnaden och mjukvaran på datorerna
-* Installation och uppdatering av mjukvara
+* Säkerhet, inklusive att säkra byggnaden och programvaran på datorerna
+* Installation och uppdatering av programvara
 
-Detta kunde vara mycket dyrt, kräva en bred kompetens hos anställda och vara mycket långsamt att förändra vid behov. Till exempel, om en onlinebutik behövde planera för en hektisk julhandel, skulle de behöva planera månader i förväg för att köpa mer hårdvara, konfigurera den, installera den och installera mjukvaran för att hantera försäljningsprocessen. Efter julhandeln, när försäljningen minskade, skulle de ha datorer som de betalat för som står oanvända tills nästa hektiska period.
+Det här kunde bli mycket dyrt, kräva en bred uppsättning kompetenta medarbetare och vara mycket långsamt att anpassa vid behov. Om en nätbutik till exempel behövde planera inför en hektisk julhandel, var den tvungen att planera flera månader i förväg för att köpa mer maskinvara, konfigurera den, installera den och installera programvaran som skulle hantera försäljningen. När julhandeln var över och försäljningen sjönk igen stod företaget kvar med datorer som det hade betalat för, men som stod oanvända fram till nästa högsäsong.
 
-✅ Tror du att detta skulle göra det möjligt för företag att agera snabbt? Om en onlinebutik för kläder plötsligt blev populär på grund av att en kändis sågs bära deras kläder, skulle de kunna öka sin datorkapacitet tillräckligt snabbt för att hantera den plötsliga ökningen av beställningar?
+✅ Tror du att det här skulle göra det möjligt för företag att agera snabbt? Om en nätbutik för kläder plötsligt blev populär för att en kändis syntes i deras kläder, skulle de då kunna öka sin datorkapacitet tillräckligt snabbt för att hantera den plötsliga ökningen av beställningar?
 
 ### Någon annans dator
 
-Molnet kallas ofta skämtsamt för "någon annans dator". Den ursprungliga idén var enkel - istället för att köpa datorer, hyr du någon annans dator. Någon annan, en molnleverantör, skulle hantera enorma datacenter. De skulle ansvara för att köpa och installera hårdvaran, hantera ström och kylning, nätverk, byggnadssäkerhet, hårdvaru- och mjukvaruuppdateringar, allt. Som kund hyr du de datorer du behöver, hyr fler när efterfrågan ökar och minskar antalet du hyr när efterfrågan sjunker. Dessa molndatacenter finns över hela världen.
+Molnet beskrivs ofta skämtsamt som ”någon annans dator”. Grundidén var enkel – i stället för att köpa datorer hyr du någon annans dator. Någon annan, en molntjänstleverantör, skulle hantera enorma datacenter. De ansvarade för att köpa och installera maskinvaran, hantera el och kylning, nätverk, byggnadssäkerhet, uppdateringar av maskinvara och programvara – allt. Som kund hyr du de datorer du behöver, hyr fler när efterfrågan ökar och minskar sedan antalet du hyr när efterfrågan sjunker. Dessa molndatacenter finns över hela världen.
 
-![Ett Microsoft-molndatacenter](../../../../../translated_images/sv/azure-region-existing.73f704604f2aa6cb.webp)
-![Planerad expansion av ett Microsoft-molndatacenter](../../../../../translated_images/sv/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Ett datacenter i Microsofts moln](../../../../../translated_images/sv/azure-region-existing.73f704604f2aa6cb.webp)
+![En planerad utbyggnad av ett datacenter i Microsofts moln](../../../../../translated_images/sv/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Dessa datacenter kan vara flera kvadratkilometer stora. Bilderna ovan togs för några år sedan vid ett Microsoft-molndatacenter och visar den ursprungliga storleken, tillsammans med en planerad expansion. Det område som röjts för expansionen är över 5 kvadratkilometer.
+Dessa datacenter kan vara flera kvadratkilometer stora. Bilderna ovan togs för några år sedan vid ett datacenter i Microsofts moln och visar den ursprungliga storleken samt en planerad utbyggnad. Området som röjts för utbyggnaden är över 5 kvadratkilometer stort.
 
-> 💁 Dessa datacenter kräver så stora mängder energi att vissa har egna kraftverk. På grund av sin storlek och investeringarna från molnleverantörerna är de vanligtvis mycket miljövänliga. De är mer effektiva än ett stort antal små datacenter, de drivs mestadels med förnybar energi, och molnleverantörer arbetar hårt för att minska avfall, minska vattenanvändning och återplantera skogar för att kompensera för de som skövlats för att ge plats åt datacenter. Du kan läsa mer om hur en molnleverantör arbetar med hållbarhet på [Azure hållbarhetssida](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Dessa datacenter kräver så mycket el att vissa har egna kraftverk. Tack vare sin storlek och molnleverantörernas stora investeringar är de vanligtvis mycket miljövänliga. De är effektivare än ett stort antal små datacenter, drivs till största delen med förnybar energi och molnleverantörerna arbetar hårt för att minska avfall och vattenförbrukning samt plantera nya skogar som kompensation för dem som fälls för att ge plats åt datacenter. Du kan läsa mer om hur en molnleverantör arbetar med hållbarhet på [Azures webbplats om hållbarhet](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Gör lite research: Läs om de stora molntjänsterna som [Azure från Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) eller [GCP från Google](https://cloud.google.com). Hur många datacenter har de, och var finns de i världen?
+✅ Gör lite efterforskningar: Läs på om de stora molnplattformarna, till exempel [Azure från Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) eller [GCP från Google](https://cloud.google.com). Hur många datacenter har de, och var i världen finns de?
 
-Att använda molnet håller kostnaderna nere för företag och gör det möjligt för dem att fokusera på det de gör bäst, medan molnexpertisen lämnas i leverantörens händer. Företag behöver inte längre hyra eller köpa datacenterutrymme, betala olika leverantörer för anslutning och ström eller anställa experter. Istället kan de betala en månatlig faktura till molnleverantören för att få allt skött.
+Genom att använda molnet kan företag hålla kostnaderna nere och fokusera på det de gör bäst, samtidigt som de överlåter expertisen inom molntjänster till leverantören. Företag behöver inte längre hyra eller köpa plats i datacenter, betala olika leverantörer för anslutning och el eller anställa experter. I stället kan de betala en enda månadsfaktura till molnleverantören för att få allt omhändertaget.
 
-Molnleverantören kan sedan använda stordriftsfördelar för att sänka kostnaderna, köpa datorer i bulk till lägre priser, investera i verktyg för att minska arbetsbelastningen för underhåll, och till och med designa och bygga sin egen hårdvara för att förbättra sitt molnerbjudande.
+Molnleverantören kan sedan dra nytta av stordriftsfördelar för att sänka kostnaderna: köpa datorer i stora mängder till lägre priser, investera i verktyg för att minska arbetsbördan för underhåll och till och med utforma och bygga egen maskinvara för att förbättra sitt molnerbjudande.
 
 ### Microsoft Azure
 
-Azure är utvecklarmolnet från Microsoft, och det är det moln du kommer att använda i dessa lektioner. Videon nedan ger en kort översikt av Azure:
+Azure är Microsofts molnplattform för utvecklare, och det är den molnplattform du kommer att använda i de här lektionerna. Videon nedan ger en kort översikt över Azure:
 
-[![Översikt av Azure-video](../../../../../translated_images/sv/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Video med en översikt över Azure](../../../../../translated_images/sv/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Skapa ett molnabonnemang
+## Skapa en molnprenumeration
 
-För att använda tjänster i molnet behöver du registrera dig för ett abonnemang hos en molnleverantör. För denna lektion kommer du att registrera dig för ett Microsoft Azure-abonnemang. Om du redan har ett Azure-abonnemang kan du hoppa över denna uppgift. Abonnemangsdetaljerna som beskrivs här är korrekta vid tidpunkten för skrivandet, men kan ändras.
+För att använda molntjänster måste du registrera dig för en prenumeration hos en molnleverantör. I den här lektionen registrerar du dig för en Microsoft Azure-prenumeration. Om du redan har en Azure-prenumeration kan du hoppa över den här uppgiften. Prenumerationsinformationen som beskrivs här stämmer när detta skrivs, men kan ändras.
 
-> 💁 Om du har tillgång till dessa lektioner via din skola kan du redan ha ett Azure-abonnemang tillgängligt för dig. Kontrollera med din lärare.
+> 💁 Om du går de här lektionerna via din skola kanske du redan har tillgång till en Azure-prenumeration. Fråga din lärare.
 
-Det finns två olika typer av gratis Azure-abonnemang du kan registrera dig för:
+Det finns två olika typer av kostnadsfria Azure-prenumerationer som du kan registrera dig för:
 
-* **Azure för studenter** - Detta är ett abonnemang utformat för studenter 18+. Du behöver inte ett kreditkort för att registrera dig, och du använder din skolmailadress för att verifiera att du är student. När du registrerar dig får du 100 USD att spendera på molnresurser, tillsammans med gratis tjänster inklusive en gratis version av en IoT-tjänst. Detta varar i 12 månader, och du kan förnya varje år så länge du förblir student.
+* **Azure for Students** – Det här är en prenumeration för studenter som är 18 år eller äldre. Du behöver inget kreditkort för att registrera dig, och du använder din e-postadress från skolan för att bekräfta att du är student. När du registrerar dig får du US$$100 att använda på molnresurser, samt kostnadsfria tjänster, däribland en kostnadsfri version av en IoT-tjänst. Prenumerationen gäller i 12 månader och du kan förnya den varje år så länge du är student.
 
-* **Azure gratis abonnemang** - Detta är ett abonnemang för alla som inte är studenter. Du behöver ett kreditkort för att registrera dig för abonnemanget, men ditt kort kommer inte att debiteras, det används bara för att verifiera att du är en riktig människa, inte en bot. Du får 200 USD i kredit att använda under de första 30 dagarna på vilken tjänst som helst, tillsammans med gratis nivåer av Azure-tjänster. När din kredit har använts kommer ditt kort inte att debiteras om du inte konverterar till ett betalabonnemang.
+* **Kostnadsfri Azure-prenumeration** – Det här är en prenumeration för alla som inte är studenter. Du behöver ett kreditkort för att registrera dig för prenumerationen, men kortet debiteras inte. Det används bara för att verifiera att du är en riktig person och inte en bot. Du får $200 i tillgodohavande att använda för valfri tjänst under de första 30 dagarna, samt kostnadsfria nivåer av Azure-tjänster. När tillgodohavandet är förbrukat debiteras inte kortet, såvida du inte byter till en prenumeration med betalning efter användning.
 
-> 💁 Microsoft erbjuder ett Azure för Studenter Starter-abonnemang för studenter under 18 år, men vid tidpunkten för skrivandet stöder detta inte några IoT-tjänster.
+> 💁 Microsoft erbjuder en Azure for Students Starter-prenumeration för studenter under 18 år, men när detta skrivs stöder den inte några IoT-tjänster.
 
-### Uppgift - registrera dig för ett gratis molnabonnemang
+### Uppgift – registrera dig för en kostnadsfri molnprenumeration
 
-Om du är student och 18 år eller äldre kan du registrera dig för ett Azure för Studenter-abonnemang. Du behöver verifiera med en skolmailadress. Du kan göra detta på två sätt:
+Om du är student och är 18 år eller äldre kan du registrera dig för en Azure for Students-prenumeration. Du måste verifiera dig med en e-postadress från skolan. Du kan göra det på ett av två sätt:
 
-* Registrera dig för ett GitHub Student Developer Pack på [education.github.com/pack](https://education.github.com/pack). Detta ger dig tillgång till en rad verktyg och erbjudanden, inklusive GitHub och Microsoft Azure. När du registrerar dig för utvecklarpaketet kan du sedan aktivera Azure för Studenter-erbjudandet.
+* Registrera dig för GitHubs Student Developer Pack på [education.github.com/pack](https://education.github.com/pack). Det ger dig tillgång till en rad verktyg och erbjudanden, däribland GitHub och Microsoft Azure. När du har registrerat dig för Developer Pack kan du aktivera erbjudandet Azure for Students.
 
-* Registrera dig direkt för ett Azure för Studenter-konto på [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Registrera dig direkt för ett Azure for Students-konto på [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Om din skolmailadress inte känns igen, skapa ett [ärende i detta repo](https://github.com/Microsoft/IoT-For-Beginners/issues) så ser vi om den kan läggas till i Azure för Studenter tillåtna lista.
+> ⚠️ Om din e-postadress från skolan inte känns igen kan du skapa ett [ärende i det här repot](https://github.com/Microsoft/IoT-For-Beginners/issues) så undersöker vi om den kan läggas till i tillåtelselistan för Azure for Students.
 
-Om du inte är student eller inte har en giltig skolmailadress kan du registrera dig för ett Azure Gratis-abonnemang.
+Om du inte är student eller inte har en giltig e-postadress från skolan kan du registrera dig för en kostnadsfri Azure-prenumeration.
 
-* Registrera dig för ett Azure Gratis-abonnemang på [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Registrera dig för en kostnadsfri Azure-prenumeration på [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Moln-IoT-tjänster
+## Molnbaserade IoT-tjänster
 
-Den offentliga test-MQTT-brokern du har använt är ett utmärkt verktyg när du lär dig, men har ett antal nackdelar som ett verktyg att använda i en kommersiell miljö:
+Den offentliga MQTT-testbroker som du har använt är ett utmärkt verktyg när du lär dig, men den har flera nackdelar om den används kommersiellt:
 
-* Tillförlitlighet - det är en gratis tjänst utan garantier och kan stängas av när som helst
-* Säkerhet - den är offentlig, så vem som helst kan lyssna på din telemetri eller skicka kommandon för att styra din hårdvara
-* Prestanda - den är utformad för endast några få testmeddelanden och skulle inte klara av en stor mängd meddelanden som skickas
-* Upptäckt - det finns inget sätt att veta vilka enheter som är anslutna
+* Tillförlitlighet – det är en kostnadsfri tjänst utan garantier, och den kan stängas av när som helst
+* Säkerhet – den är offentlig, så vem som helst kan lyssna på din telemetri eller skicka kommandon för att styra din maskinvara
+* Prestanda – den är utformad för bara ett fåtal testmeddelanden och skulle därför inte klara av att hantera ett stort antal meddelanden
+* Identifiering – det finns inget sätt att veta vilka enheter som är anslutna
 
-IoT-tjänster i molnet löser dessa problem. De underhålls av stora molnleverantörer som investerar mycket i tillförlitlighet och är redo att åtgärda eventuella problem som kan uppstå. De har säkerhet inbyggd för att hindra hackare från att läsa din data eller skicka falska kommandon. De är också högpresterande och kan hantera många miljoner meddelanden varje dag, med hjälp av molnet för att skala efter behov.
+Molnbaserade IoT-tjänster löser dessa problem. De underhålls av stora molnleverantörer som investerar kraftigt i tillförlitlighet och kan snabbt åtgärda eventuella problem. De har inbyggda säkerhetsfunktioner som hindrar hackare från att läsa dina data eller skicka skadliga kommandon. De har också hög prestanda och kan hantera många miljoner meddelanden varje dag genom att utnyttja molnet för att skala efter behov.
 
-> 💁 Även om du betalar för dessa fördelar med en månadsavgift, erbjuder de flesta molnleverantörer en gratis version av sin IoT-tjänst med ett begränsat antal meddelanden per dag eller enheter som kan ansluta. Denna gratis version är vanligtvis mer än tillräcklig för en utvecklare att lära sig om tjänsten. I denna lektion kommer du att använda en gratis version.
+> 💁 Även om du betalar en månadsavgift för dessa fördelar erbjuder de flesta molnleverantörer en kostnadsfri version av sin IoT-tjänst med ett begränsat antal meddelanden per dag eller ett begränsat antal anslutna enheter. Den kostnadsfria versionen räcker vanligtvis mer än väl för att en utvecklare ska kunna lära sig tjänsten. I den här lektionen använder du en kostnadsfri version.
 
-IoT-enheter ansluter till en molntjänst antingen med hjälp av ett enhets-SDK (ett bibliotek som tillhandahåller kod för att arbeta med tjänstens funktioner) eller direkt via ett kommunikationsprotokoll som MQTT eller HTTP. Enhets-SDK är vanligtvis den enklaste vägen att ta eftersom det hanterar allt åt dig, såsom att veta vilka ämnen som ska publiceras eller prenumereras på och hur man hanterar säkerhet.
+IoT-enheter ansluter till en molntjänst antingen med hjälp av ett enhets-SDK (ett bibliotek med kod för att använda tjänstens funktioner), eller direkt via ett kommunikationsprotokoll som MQTT eller HTTP. Enhets-SDK:t är vanligtvis det enklaste alternativet, eftersom det hanterar allt åt dig, till exempel vilka ämnen du ska publicera eller prenumerera på och hur säkerheten ska hanteras.
 
-![Enheter ansluter till en tjänst med hjälp av ett enhets-SDK. Serverkod ansluter också till tjänsten via ett SDK](../../../../../translated_images/sv/iot-service-connectivity.7e873847921a5d6f.webp)
+![Enheter ansluter till en tjänst med ett enhets-SDK. Serverkod ansluter också till tjänsten via ett SDK](../../../../../translated_images/sv/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Din enhet kommunicerar sedan med andra delar av din applikation via denna tjänst - liknande hur du skickade telemetri och tog emot kommandon via MQTT. Detta görs vanligtvis med hjälp av ett tjänst-SDK eller ett liknande bibliotek. Meddelanden kommer från din enhet till tjänsten där andra komponenter i din applikation kan läsa dem, och meddelanden kan sedan skickas tillbaka till din enhet.
+Din enhet kommunicerar sedan med andra delar av programmet via den här tjänsten – ungefär som när du skickade telemetri och tog emot kommandon via MQTT. Vanligtvis används ett tjänste-SDK eller ett liknande bibliotek. Meddelanden skickas från enheten till tjänsten, där andra programkomponenter kan läsa dem, och meddelanden kan sedan skickas tillbaka till enheten.
 
 ![Enheter utan en giltig hemlig nyckel kan inte ansluta till IoT-tjänsten](../../../../../translated_images/sv/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Dessa tjänster implementerar säkerhet genom att känna till alla enheter som kan ansluta och skicka data, antingen genom att ha enheterna förregistrerade med tjänsten eller genom att ge enheterna hemliga nycklar eller certifikat som de kan använda för att registrera sig själva med tjänsten första gången de ansluter. Okända enheter kan inte ansluta; om de försöker avvisar tjänsten anslutningen och ignorerar meddelanden som skickas av dem.
+Dessa tjänster skyddar sig genom att känna till alla enheter som får ansluta och skicka data. Enheterna kan antingen förregistreras hos tjänsten eller få hemliga nycklar eller certifikat som de kan använda för att registrera sig hos tjänsten första gången de ansluter. Okända enheter kan inte ansluta. Om de försöker avvisar tjänsten anslutningen och ignorerar meddelanden från dem.
 
-✅ Gör lite research: Vad är nackdelen med att ha en öppen IoT-tjänst där vilken enhet eller kod som helst kan ansluta? Kan du hitta specifika exempel på hackare som utnyttjat detta?
+✅ Gör lite efterforskningar: Vad är nackdelen med att ha en öppen IoT-tjänst där vilken enhet eller kod som helst kan ansluta? Kan du hitta konkreta exempel på hackare som utnyttjat detta?
 
-Andra komponenter i din applikation kan ansluta till IoT-tjänsten och få information om alla enheter som är anslutna eller registrerade, och kommunicera med dem direkt, antingen individuellt eller i bulk.
-💁 IoT-tjänster implementerar också ytterligare funktioner, och molnleverantörerna har extra tjänster och applikationer som kan kopplas till tjänsten. Till exempel, om du vill lagra alla telemetrimeddelanden som skickas av alla enheter i en databas, är det vanligtvis bara några få klick i molnleverantörens konfigurationsverktyg för att ansluta tjänsten till en databas och strömma in data.
+Andra komponenter i programmet kan ansluta till IoT-tjänsten, ta reda på vilka enheter som är anslutna eller registrerade och kommunicera direkt med dem, antingen alla på en gång eller en i taget.
+
+> 💁 IoT-tjänster har också ytterligare funktioner, och molnleverantörerna erbjuder fler tjänster och program som kan anslutas till tjänsten. Om du till exempel vill lagra alla telemetrimeddelanden från alla enheter i en databas krävs det vanligtvis bara några klick i molnleverantörens konfigurationsverktyg för att ansluta tjänsten till en databas och strömma in data.
+
 ## Skapa en IoT-tjänst i molnet
 
-Nu när du har en Azure-prenumeration kan du registrera dig för en IoT-tjänst. IoT-tjänsten från Microsoft kallas Azure IoT Hub.
+Nu när du har en Azure-prenumeration kan du registrera dig för en IoT-tjänst. Microsofts IoT-tjänst heter Azure IoT Hub.
 
-![Azure IoT Hub-logotypen](../../../../../translated_images/sv/azure-iot-hub-logo.28a19de76d0a1932.webp)
+![Logotypen för Azure IoT Hub](../../../../../translated_images/sv/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Videon nedan ger en kort översikt av Azure IoT Hub:
+Videon nedan ger en kort översikt över Azure IoT Hub:
 
-[![Översikt av Azure IoT Hub-video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Video med en översikt över Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Klicka på bilden ovan för att titta på videon
+> 🎥 Klicka på bilden ovan för att titta på en video
 
-✅ Ta en stund och gör lite research genom att läsa översikten av IoT Hub i [Microsoft IoT Hub-dokumentationen](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Ta dig en stund att läsa på och läsa översikten över IoT Hub i [Microsofts dokumentation om IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-De molntjänster som finns tillgängliga i Azure kan konfigureras via en webbaserad portal eller via ett kommandoradsgränssnitt (CLI). För denna uppgift kommer du att använda CLI.
+Molntjänsterna i Azure kan konfigureras via en webbaserad portal eller via ett kommandoradsgränssnitt (CLI). I den här uppgiften använder du CLI.
 
-### Uppgift - installera Azure CLI
+### Uppgift – installera Azure CLI
 
 För att använda Azure CLI måste det först installeras på din PC eller Mac.
 
 1. Följ instruktionerna i [Azure CLI-dokumentationen](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) för att installera CLI.
 
-1. Azure CLI stöder ett antal tillägg som lägger till funktioner för att hantera ett brett utbud av Azure-tjänster. Installera IoT-tillägget genom att köra följande kommando från din kommandorad eller terminal:
+1. Azure CLI har stöd för flera tillägg som ger funktioner för att hantera ett brett utbud av Azure-tjänster. Installera IoT-tillägget genom att köra följande kommando från kommandoraden eller terminalen:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Från din kommandorad eller terminal, kör följande kommando för att logga in på din Azure-prenumeration via Azure CLI.
+1. Kör följande kommando från kommandoraden eller terminalen för att logga in på din Azure-prenumeration med Azure CLI.
 
     ```sh
     az login
     ```
 
-    En webbsida kommer att öppnas i din standardwebbläsare. Logga in med det konto du använde för att registrera dig för din Azure-prenumeration. När du har loggat in kan du stänga webbläsarfliken.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Om du har flera Azure-prenumerationer, till exempel en som tillhandahålls av skolan och din egen Azure för Studenter-prenumeration, måste du välja vilken du vill använda. Kör följande kommando för att lista alla prenumerationer du har tillgång till:
+1. Om du har flera Azure-prenumerationer, till exempel en som tillhandahållits av en skola och en egen Azure for Students-prenumeration, måste du välja vilken du vill använda. Kör följande kommando för att visa alla prenumerationer du har åtkomst till:
 
     ```sh
     az account list --output table
     ```
 
-    I utdata kommer du att se namnet på varje prenumeration tillsammans med dess `SubscriptionId`.
+    I utdata ser du namnet på varje prenumeration tillsammans med dess `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ För att använda Azure CLI måste det först installeras på din PC eller Mac.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    För att välja den prenumeration du vill använda, använd följande kommando:
+    Använd följande kommando för att välja den prenumeration du vill använda:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Ersätt `<SubscriptionId>` med Id för den prenumeration du vill använda. Efter att ha kört detta kommando, kör kommandot för att lista dina konton igen. Du kommer att se att kolumnen `IsDefault` är markerad som `True` för den prenumeration du just har valt.
+    Ersätt `<SubscriptionId>` med ID:t för den prenumeration du vill använda. När du har kört det här kommandot kör du kommandot för att visa dina konton igen. Du ser att kolumnen `IsDefault` kommer att vara markerad som `True` för den prenumeration du just har valt.
 
-### Uppgift - skapa en resursgrupp
+### Uppgift – skapa en resursgrupp
 
-Azure-tjänster, såsom IoT Hub-instanser, virtuella maskiner, databaser eller AI-tjänster, kallas **resurser**. Varje resurs måste finnas i en **resursgrupp**, en logisk gruppering av en eller flera resurser.
+Azure-tjänster, till exempel IoT Hub-instanser, virtuella datorer, databaser eller AI-tjänster, kallas **resurser**. Varje resurs måste finnas i en **resursgrupp**, en logisk gruppering av en eller flera resurser.
 
-> 💁 Genom att använda resursgrupper kan du hantera flera tjänster samtidigt. Till exempel, när du har avslutat alla lektioner för detta projekt kan du ta bort resursgruppen, och alla resurser i den kommer att tas bort automatiskt.
+> 💁 Med resursgrupper kan du hantera flera tjänster samtidigt. När du till exempel har slutfört alla lektioner i det här projektet kan du ta bort resursgruppen, så tas alla resurser i den bort automatiskt.
 
-1. Det finns flera Azure-datacenter runt om i världen, uppdelade i regioner. När du skapar en Azure-resurs eller resursgrupp måste du ange var du vill att den ska skapas. Kör följande kommando för att få listan över platser:
+1. Det finns flera Azure-datacenter runt om i världen, indelade i regioner. När du skapar en Azure-resurs eller resursgrupp måste du ange var du vill att den ska skapas. Kör följande kommando för att få en lista över platser:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Du kommer att se en lista över platser. Denna lista kommer att vara lång.
+    Du ser en lista över platser. Listan är lång.
 
-    > 💁 Vid tidpunkten för skrivandet finns det 65 platser du kan distribuera till.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,20 +208,20 @@ Azure-tjänster, såsom IoT Hub-instanser, virtuella maskiner, databaser eller A
     ...
     ```
 
-    Notera värdet från kolumnen `Name` för den region som är närmast dig. Du kan hitta regionerna på en karta på [Azure geographies-sidan](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Anteckna värdet från `Name` kolumnen för den region som ligger närmast dig. Du hittar regionerna på en karta på sidan [Azure-geografier](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Kör följande kommando för att skapa en resursgrupp som heter `soil-moisture-sensor`. Namn på resursgrupper måste vara unika i din prenumeration.
+1. Kör följande kommando för att skapa en resursgrupp med namnet `soil-moisture-sensor`. Resursgruppens namn måste vara unikt i din prenumeration.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Ersätt `<location>` med platsen du valde i föregående steg.
+    Ersätt `<location>` med den plats du valde i föregående steg.
 
-### Uppgift - skapa en IoT Hub
+### Uppgift – skapa en IoT Hub
 
-Du kan nu skapa en IoT Hub-resurs i din resursgrupp.
+Nu kan du skapa en IoT Hub-resurs i din resursgrupp.
 
 1. Använd följande kommando för att skapa din IoT Hub-resurs:
 
@@ -230,49 +232,49 @@ Du kan nu skapa en IoT Hub-resurs i din resursgrupp.
                       --name <hub_name>
     ```
 
-    Ersätt `<hub_name>` med ett namn för din hub. Detta namn måste vara globalt unikt - det vill säga att ingen annan IoT Hub skapad av någon annan kan ha samma namn. Detta namn används i en URL som pekar på hubben, så det måste vara unikt. Använd något som `soil-moisture-sensor-` och lägg till en unik identifierare i slutet, som några slumpmässiga ord eller ditt namn.
+    Ersätt `<hub_name>` med ett namn för din hubb. Namnet måste vara unikt globalt – det får alltså inte finnas någon annan IoT Hub som skapats av någon annan med samma namn. Namnet används i en URL som pekar på hubben, så det måste vara unikt. Använd något i stil med `soil-moisture-sensor-` och lägg till en unik identifierare i slutet, till exempel några slumpmässiga ord eller ditt namn.
 
-    Alternativet `--sku F1` anger att det ska använda en gratisnivå. Gratisnivån stöder 8 000 meddelanden per dag tillsammans med de flesta funktionerna i de fullständiga betalnivåerna.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Olika prisnivåer för Azure-tjänster kallas nivåer. Varje nivå har olika kostnader och erbjuder olika funktioner eller datavolymer.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Om du vill lära dig mer om prissättning kan du kolla in [Azure IoT Hub-prisguiden](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Alternativet `--partition-count 2` definierar hur många dataströmmar IoT Hub stöder. Fler partitioner minskar dataspärrar när flera enheter läser och skriver från IoT Hub. Partitioner ligger utanför omfattningen av dessa lektioner, men detta värde måste ställas in för att skapa en gratisnivå IoT Hub.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Du kan bara ha en gratisnivå IoT Hub per prenumeration.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub kommer att skapas. Det kan ta en minut eller så för att slutföra detta.
+IoT Hub skapas. Det kan ta någon minut innan det är klart.
 
 ## Kommunicera med IoT Hub
 
-I föregående lektion använde du MQTT och skickade meddelanden fram och tillbaka på olika ämnen, där de olika ämnena hade olika syften. Istället för att skicka meddelanden över olika ämnen har IoT Hub ett antal definierade sätt för enheten att kommunicera med hubben, eller för hubben att kommunicera med enheten.
+I föregående lektion använde du MQTT och skickade meddelanden fram och tillbaka på olika ämnen, där de olika ämnena hade olika syften. I stället för att skicka meddelanden via olika ämnen har IoT Hub ett antal definierade sätt för enheten att kommunicera med hubben, eller för hubben att kommunicera med enheten.
 
-> 💁 Under ytan kan denna kommunikation mellan IoT Hub och din enhet använda MQTT, HTTPS eller AMQP.
+> 💁 Under huven kan kommunikationen mellan IoT Hub och din enhet använda MQTT, HTTPS eller AMQP.
 
-* Enhet-till-moln (D2C) meddelanden - dessa är meddelanden som skickas från en enhet till IoT Hub, såsom telemetri. De kan sedan läsas av IoT Hub av din applikationskod.
+* Enhet till moln (D2C) meddelanden – det här är meddelanden som skickas från en enhet till IoT Hub, till exempel telemetri. Programkoden kan sedan läsa dem från IoT Hub.
 
-    > 🎓 Under ytan använder IoT Hub en Azure-tjänst som heter [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). När du skriver kod för att läsa meddelanden som skickas till hubben kallas dessa ofta för händelser.
+    > 🎓 Under huven använder IoT Hub en Azure-tjänst som heter [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). När du skriver kod för att läsa meddelanden som skickas till hubben kallas de ofta för händelser.
 
-* Moln-till-enhet (C2D) meddelanden - dessa är meddelanden som skickas från applikationskod, via en IoT Hub till en IoT-enhet.
+* Moln till enhet (C2D) meddelanden – det här är meddelanden som skickas från programkod via en IoT Hub till en IoT-enhet
 
-* Direktmetodsförfrågningar - dessa är meddelanden som skickas från applikationskod via en IoT Hub till en IoT-enhet för att begära att enheten gör något, såsom att styra en aktuator. Dessa meddelanden kräver ett svar så att din applikationskod kan avgöra om det bearbetades framgångsrikt.
+* Begäranden om direktmetoder – det här är meddelanden som skickas från programkod via en IoT Hub till en IoT-enhet för att be enheten att göra något, till exempel styra ett ställdon. Dessa meddelanden kräver ett svar så att programkoden kan avgöra om begäran behandlades korrekt.
 
-* Enhetstvillingar - dessa är JSON-dokument som hålls synkroniserade mellan enheten och IoT Hub, och används för att lagra inställningar eller andra egenskaper som antingen rapporteras av enheten eller ska ställas in på enheten (kallas önskade) av IoT Hub.
+* Enhetstvillingar – det här är JSON-dokument som hålls synkroniserade mellan enheten och IoT Hub och används för att lagra inställningar eller andra egenskaper som antingen rapporteras av enheten eller ska ställas in på enheten (som kallas önskade) av IoT Hub.
 
-IoT Hub kan lagra meddelanden och direktmetodsförfrågningar under en konfigurerbar tidsperiod (standard är en dag), så om en enhet eller applikationskod tappar anslutningen kan den fortfarande hämta meddelanden som skickades medan den var offline efter att den återansluter. Enhetstvillingar hålls permanent i IoT Hub, så när som helst kan en enhet återansluta och få den senaste enhetstvillingen.
+IoT Hub kan lagra meddelanden och begäranden om direktmetoder under en konfigurerbar tidsperiod (som standard en dag), så om en enhet eller programkod tappar anslutningen kan den ändå hämta meddelanden som skickades medan den var offline när den ansluter igen. Enhetstvillingar lagras permanent i IoT Hub, så en enhet kan när som helst ansluta igen och hämta den senaste enhetstvillingen.
 
-✅ Gör lite research: Läs mer om dessa meddelandetyper i [Vägledning för enhet-till-moln-kommunikation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) och [Vägledning för moln-till-enhet-kommunikation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) i IoT Hub-dokumentationen.
+✅ Ta reda på mer: Läs mer om dessa meddelandetyper i [vägledningen om kommunikation från enhet till moln](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), och i [vägledningen om kommunikation från moln till enhet](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) i dokumentationen för IoT Hub.
 
 ## Anslut din enhet till IoT-tjänsten
 
-När hubben är skapad kan din IoT-enhet ansluta till den. Endast registrerade enheter kan ansluta till en tjänst, så du måste registrera din enhet först. När du registrerar den kan du få tillbaka en anslutningssträng som enheten kan använda för att ansluta. Denna anslutningssträng är enhetsspecifik och innehåller information om IoT Hub, enheten och en hemlig nyckel som gör att denna enhet kan ansluta.
+När hubben har skapats kan din IoT-enhet ansluta till den. Endast registrerade enheter kan ansluta till en tjänst, så du måste först registrera enheten. När du registrerar den får du en anslutningssträng som enheten kan använda för att ansluta. Anslutningssträngen är specifik för enheten och innehåller information om IoT Hub, enheten och en hemlig nyckel som gör att enheten kan ansluta.
 
-> 🎓 En anslutningssträng är en generell term för en textbit som innehåller anslutningsdetaljer. Dessa används vid anslutning till IoT Hubs, databaser och många andra tjänster. De består vanligtvis av en identifierare för tjänsten, såsom en URL, och säkerhetsinformation såsom en hemlig nyckel. Dessa skickas till SDK:er för att ansluta till tjänsten.
+> 🎓 Anslutningssträng är en generell benämning på en text som innehåller anslutningsinformation. Sådana strängar används vid anslutning till IoT Hub, databaser och många andra tjänster. De består vanligtvis av en identifierare för tjänsten, till exempel en URL, och säkerhetsinformation, till exempel en hemlig nyckel. Dessa skickas till SDK:er för att ansluta till tjänsten.
 
-> ⚠️ Anslutningssträngar bör hållas säkra! Säkerhet kommer att behandlas mer detaljerat i en framtida lektion.
+> ⚠️ Anslutningssträngar ska hållas hemliga! Säkerhet behandlas mer ingående i en kommande lektion.
 
-### Uppgift - registrera din IoT-enhet
+### Uppgift – registrera din IoT-enhet
 
 IoT-enheten kan registreras med din IoT Hub med hjälp av Azure CLI.
 
@@ -285,9 +287,9 @@ IoT-enheten kan registreras med din IoT Hub med hjälp av Azure CLI.
 
     Ersätt `<hub_name>` med namnet du använde för din IoT Hub.
 
-    Detta kommer att skapa en enhet med ett ID av `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. När din IoT-enhet ansluter till din IoT Hub med hjälp av SDK måste den använda en anslutningssträng som ger URL:en till hubben, tillsammans med en hemlig nyckel. Kör följande kommando för att få anslutningssträngen:
+1. När din IoT-enhet ansluter till din IoT Hub med hjälp av SDK:n måste den använda en anslutningssträng som innehåller hubbens URL och en hemlig nyckel. Kör följande kommando för att hämta anslutningssträngen:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -297,22 +299,22 @@ IoT-enheten kan registreras med din IoT Hub med hjälp av Azure CLI.
 
     Ersätt `<hub_name>` med namnet du använde för din IoT Hub.
 
-1. Spara anslutningssträngen som visas i utdata eftersom du kommer att behöva den senare.
+1. Spara anslutningssträngen som visas i utdata, eftersom du behöver den senare.
 
-### Uppgift - anslut din IoT-enhet till molnet
+### Uppgift – anslut din IoT-enhet till molnet
 
 Följ den relevanta guiden för att ansluta din IoT-enhet till molnet:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Enkorts-dator - Raspberry Pi/Virtual IoT-enhet](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Enkortsdator – Raspberry Pi/Virtuell IoT-enhet](single-board-computer-connect-hub.md)
 
-### Uppgift - övervaka händelser
+### Uppgift – övervaka händelser
 
-För tillfället kommer du inte att uppdatera din serverkod. Istället kan du använda Azure CLI för att övervaka händelser från din IoT-enhet.
+Just nu behöver du inte uppdatera serverkoden. I stället kan du använda Azure CLI för att övervaka händelser från din IoT-enhet.
 
-1. Se till att din IoT-enhet körs och skickar telemetrivärden för jordfuktighet.
+1. Kontrollera att din IoT-enhet körs och skickar telemetrivärden för markfuktighet
 
-1. Kör följande kommando i din kommandorad eller terminal för att övervaka meddelanden som skickas till din IoT Hub:
+1. Kör följande kommando i kommandotolken eller terminalen för att övervaka meddelanden som skickas till din IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
@@ -320,7 +322,7 @@ För tillfället kommer du inte att uppdatera din serverkod. Istället kan du an
 
     Ersätt `<hub_name>` med namnet du använde för din IoT Hub.
 
-    Du kommer att se meddelanden dyka upp i konsolutdata när de skickas av din IoT-enhet.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,11 +346,11 @@ För tillfället kommer du inte att uppdatera din serverkod. Istället kan du an
     }
     ```
 
-    Innehållet i `payload` kommer att matcha meddelandet som skickas av din IoT-enhet.
+    Innehållet i `payload` motsvarar meddelandet som skickades av din IoT-enhet.
 
-    > Vid tidpunkten för skrivandet fungerar inte tillägget `az iot` fullt ut på Apple Silicon. Om du använder en Apple Silicon-enhet måste du övervaka meddelandena på ett annat sätt, såsom med [Azure IoT Tools för Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Dessa meddelanden har ett antal egenskaper som automatiskt bifogas dem, såsom tidsstämpeln när de skickades. Dessa kallas *annoteringar*. För att visa alla meddelandeannoteringar, använd följande kommando:
+1. Dessa meddelanden får automatiskt flera egenskaper, till exempel tidsstämpeln då de skickades. Dessa kallas *kommentarer*. Använd följande kommando för att visa alla meddelandekommentarer:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
@@ -356,7 +358,7 @@ För tillfället kommer du inte att uppdatera din serverkod. Istället kan du an
 
     Ersätt `<hub_name>` med namnet du använde för din IoT Hub.
 
-    Du kommer att se meddelanden dyka upp i konsolutdata när de skickas av din IoT-enhet.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ För tillfället kommer du inte att uppdatera din serverkod. Istället kan du an
     }
     ```
 
-    Tidsvärdena i annoteringarna är i [UNIX-tid](https://wikipedia.org/wiki/Unix_time), vilket representerar antalet sekunder sedan midnatt den 1<sup>a</sup> januari 1970.
+    Tidsvärdena i kommentarerna anges i [UNIX-tid](https://wikipedia.org/wiki/Unix_time), vilket anger antalet sekunder sedan midnatt den 1<sup>:a</sup> januari 1970.
 
-    Avsluta händelseövervakningen när du är klar.
+    Exit the event monitor when you are done.
 
-### Uppgift - kontrollera din IoT-enhet
+### Uppgift – styr din IoT-enhet
 
 Du kan också använda Azure CLI för att anropa direktmetoder på din IoT-enhet.
 
-1. Kör följande kommando i din kommandorad eller terminal för att anropa metoden `relay_on` på IoT-enheten:
+1. Kör följande kommando i kommandotolken eller terminalen för att anropa metoden `relay_on` på IoT-enheten:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,19 +401,17 @@ Du kan också använda Azure CLI för att anropa direktmetoder på din IoT-enhet
                                     --hub-name <hub_name>
     ```
 
-    Ersätt `
-<hub_name>
-` med namnet du använde för din IoT Hub.
+    Ersätt `<hub_name>` med namnet du använde för din IoT Hub.
 
-    Detta skickar en direkt metodförfrågan för den metod som anges av `method-name`. Direkta metoder kan ta en nyttolast som innehåller data för metoden, och detta kan anges i parametern `method-payload` som JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Du kommer att se reläet slå på och motsvarande output från din IoT-enhet:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Upprepa steget ovan, men ställ in `--method-name` till `relay_off`. Du kommer att se reläet stängas av och motsvarande output från IoT-enheten.
+1. Upprepa steget ovan, men ange `--method-name` till `relay_off`. Du ser att reläet stängs av och motsvarande utdata från IoT-enheten.
 
 ---
 
@@ -419,24 +419,26 @@ Du kan också använda Azure CLI för att anropa direktmetoder på din IoT-enhet
 
 Den kostnadsfria nivån för IoT Hub tillåter 8 000 meddelanden per dag. Koden du skrev skickar telemetrimeddelanden var tionde sekund. Hur många meddelanden per dag blir det om ett meddelande skickas var tionde sekund?
 
-Fundera på hur ofta mätningar av jordfuktighet bör skickas? Hur kan du ändra din kod för att hålla dig inom den kostnadsfria nivån och kontrollera så ofta som behövs men inte för ofta? Vad händer om du vill lägga till en andra enhet?
+Fundera på hur ofta mätningar av markfuktighet bör skickas. Hur kan du ändra koden så att du håller dig inom den kostnadsfria nivån och kontrollerar så ofta som behövs, men inte för ofta? Vad händer om du vill lägga till en andra enhet?
 
-## Quiz efter föreläsningen
+## Kunskapskontroll efter lektionen
 
-[Quiz efter föreläsningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Kunskapskontroll efter lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-IoT Hub SDK är öppen källkod för både Arduino och Python. I kodarkiven på GitHub finns ett antal exempel som visar hur man arbetar med olika funktioner i IoT Hub.
+IoT Hub SDK är öppen källkod för både Arduino och Python. I kodarkiven på GitHub finns flera exempel som visar hur du arbetar med olika IoT Hub-funktioner.
 
-* Om du använder en Wio Terminal, kolla in [Arduino-exemplen på GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Om du använder en Raspberry Pi eller virtuell enhet, kolla in [Python-exemplen på GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Om du använder en Wio Terminal kan du titta på [Arduino-exempel på GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Om du använder en Raspberry Pi eller en virtuell enhet kan du titta på [Python-exempel på GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Uppgift
 
-[Lär dig om molntjänster](assignment.md)
+[Läs om molntjänster](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

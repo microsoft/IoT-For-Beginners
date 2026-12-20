@@ -1,24 +1,24 @@
 # Kvízy
 
-Jde o kvízy před přednáškou a po ní pro [IoT for Beginners](https://aka.ms/iot-beginners). Aplikace používá Vue 3, Vue Router 4 a Vue I18n 11; pro vývojová a produkční sestavení používá Vite.
+Toto jsou kvízy před přednáškou a po ní pro [IoT for Beginners](https://aka.ms/iot-beginners). Aplikace používá Vue 3, Vue Router 4 a Vue I18n 11; pro vývoj a produkční sestavení používá Vite.
 
-Otázky kvízu se načítají z `src/assets/translations`. Při úpravách otázek zachovejte jejich stávající formát JSON; text otázek se zobrazuje jako prostý text, nikoli jako HTML nebo výrazy překladových zpráv.
+Otázky v kvízu jsou součástí balíčku z `src/assets/translations`. Při úpravách otázek zachovejte jejich stávající formát JSON; text otázek se zobrazuje jako prostý text, nikoli jako HTML nebo výrazy překladových zpráv.
 
 ## Nastavení projektu
 
-Nainstalujte Node.js 22.12 nebo novější z řady Node 22, případně Node 24 nebo novější. Ve složce `quiz-app` nainstalujte přesné verze zaznamenané v souboru lock:
+Nainstalujte Node.js 22.12 nebo novější z řady Node 22, případně Node 24 nebo novější. Z adresáře `quiz-app` nainstalujte přesné verze zaznamenané v souboru lock:
 
 ```sh
 npm ci
 ```
 
-Spusťte vývojový server a poté otevřete adresu localhost vypsanou v terminálu:
+Spusťte vývojový server a otevřete adresu localhost vypsanou v terminálu:
 
 ```sh
 npm run serve
 ```
 
-Vývojový server naslouchá na adrese `127.0.0.1`. Používejte jej pouze lokálně: nejde o produkční server a neměl by být vystaven internetu.
+Vývojový server naslouchá na `127.0.0.1`. Používejte ho pouze lokálně: nejde o produkční server a neměl by být přístupný z internetu.
 
 ## Sestavení a kontrola
 
@@ -31,7 +31,7 @@ npm run lint
 
 Chcete-li místně vyzkoušet produkční sestavení, spusťte `npm run preview`. Příkazy pro vývoj i náhled jsou určeny pouze pro místní použití.
 
-Testy regresí v prohlížeči pokrývají všechny čtyři podporované jazyky, odpovědi a dokončení kvízu, navigaci i nepodporované vstupy pro jazyk. Po sestavení aplikace kvízu výše spusťte tyto příkazy z kořene repozitáře, abyste nainstalovali závislosti pro testy a prohlížeč a poté spustili testy:
+Regresní testy v prohlížeči pokrývají všechna čtyři podporovaná národní prostředí, odpovědi a dokončení kvízů, navigaci a nepodporované vstupy pro národní prostředí. Po sestavení kvízové aplikace výše spusťte z kořenového adresáře repozitáře tyto příkazy, které nainstalují závislosti pro testy a prohlížeč, a poté spusťte testy:
 
 ```sh
 npm ci
@@ -41,20 +41,20 @@ npm run test:quiz
 
 ## Nasazení do Azure
 
-Nasaďte obsah složky `quiz-app/dist`, nikoli zdrojový strom ani vývojový server. Ve službě [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)připojte svůj fork a použijte tato nastavení sestavení:
+Nasaďte obsah adresáře `quiz-app/dist`, nikoli zdrojový strom ani vývojový server. V [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)připojte svůj fork a použijte tato nastavení sestavení:
 
 | Nastavení | Hodnota |
 | --- | --- |
 | Umístění aplikace | `quiz-app` |
 | Umístění API | Ponechte prázdné |
 | Umístění výstupu | `dist` |
-| Node.js | Verze podporovaná službou `package.json` |
+| Node.js | Verze podporovaná `package.json` |
 
-Nechte Azure vygenerovat pracovní postup nasazení a uložte jeho token nasazení jako tajný klíč GitHub Actions. Nikdy nevkládejte token do zdrojového kódu.
+Nechte Azure vygenerovat pracovní postup nasazení a uložte jeho token nasazení jako tajný klíč v GitHub Actions. Token nikdy nevkládejte do zdrojového kódu.
 
-Přiložený soubor `public/staticwebapp.config.json` přepisuje klientské trasy, například `/quiz/1` na `index.html`, takže obnovení stránky s adresou kvízu funguje. Ostatní statické hostingové služby potřebují stejné záložní přesměrování pro historii. Chcete-li nasadit do podadresáře, nastavte ve Vite možnost `base` v souboru `vite.config.mjs`; router tuto základní cestu použije automaticky.
+Přiložený soubor `public/staticwebapp.config.json` přepisuje trasy na straně klienta, například `/quiz/1` na `index.html`, takže po obnovení stránky s adresou kvízu vše funguje. Ostatní statické hostingy potřebují stejné přesměrování historie. Chcete-li nasazovat do podadresáře, nastavte možnost `base` v `vite.config.mjs`; směrovač tuto základní cestu použije automaticky.
 
-Poděkování: Vychází z projektu [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+Poděkování: Založeno na [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 

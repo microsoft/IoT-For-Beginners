@@ -1,12 +1,12 @@
-# Pokrenite svoj detektor voća na rubu
+# Pokrenite detektor voća na rubnom uređaju
 
-![Pregled lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-17.bc333c3c35ba8e42.webp)
+![Ilustrirani pregled ove lekcije](../../../../../translated_images/hr/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Ilustraciju izradila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veći prikaz.
 
-Ovaj video daje pregled pokretanja klasifikatora slika na IoT uređajima, tema koja se obrađuje u ovoj lekciji.
+Ovaj video daje pregled pokretanja klasifikatora slika na IoT uređajima, što je tema ove lekcije.
 
-[![Custom Vision AI na Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Custom Vision AI na Azure IoT Edgeu](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
 ## Kviz prije predavanja
 
@@ -14,108 +14,108 @@ Ovaj video daje pregled pokretanja klasifikatora slika na IoT uređajima, tema k
 
 ## Uvod
 
-U prošloj lekciji koristili ste svoj klasifikator slika za klasifikaciju zrelog i nezrelog voća, šaljući sliku snimljenu kamerom na vašem IoT uređaju putem interneta na uslugu u oblaku. Takvi pozivi zahtijevaju vrijeme, koštaju novac, a ovisno o vrsti podataka koje koristite, mogu imati implikacije na privatnost.
+U prethodnoj ste lekciji upotrijebili svoj klasifikator slika za klasifikaciju zrelog i nezrelog voća, tako što ste sliku snimljenu kamerom na IoT uređaju poslali putem interneta u uslugu u oblaku. Ti pozivi traju, koštaju, a ovisno o vrsti slikovnih podataka koje upotrebljavate, mogu imati i posljedice za privatnost.
 
-U ovoj lekciji naučit ćete kako pokretati modele strojnog učenja (ML) na rubu - na IoT uređajima koji rade na vašoj vlastitoj mreži, a ne u oblaku. Naučit ćete prednosti i nedostatke rubnog računalstva u usporedbi s računalstvom u oblaku, kako implementirati svoj AI model na rubu i kako mu pristupiti s vašeg IoT uređaja.
+U ovoj ćete lekciji naučiti kako pokretati modele strojnog učenja (ML) na rubnim uređajima – na IoT uređajima koji rade u vašoj mreži, a ne u oblaku. Naučit ćete koje su prednosti i nedostaci rubnog računalstva u usporedbi s računalstvom u oblaku, kako implementirati AI model na rubni uređaj i kako mu pristupiti s IoT uređaja.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Rubno računalstvo](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Registracija IoT Edge uređaja](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Postavljanje IoT Edge uređaja](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Izvoz vašeg modela](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Priprema vašeg kontejnera za implementaciju](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Implementacija vašeg kontejnera](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Korištenje vašeg IoT Edge uređaja](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Rubno računalstvo](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Registriranje IoT Edge uređaja](#register-an-iot-edge-device)
+* [Postavljanje IoT Edge uređaja](#set-up-an-iot-edge-device)
+* [Izvoz modela](#export-your-model)
+* [Priprema spremnika za implementaciju](#prepare-your-container-for-deployment)
+* [Implementacija spremnika](#deploy-your-container)
+* [Upotreba IoT Edge uređaja](#use-your-iot-edge-device)
 
 ## Rubno računalstvo
 
-Rubno računalstvo uključuje korištenje računala koja obrađuju IoT podatke što bliže mjestu gdje se ti podaci generiraju. Umjesto da se obrada odvija u oblaku, ona se premješta na rub oblaka - vašu internu mrežu.
+Rubno računalstvo obuhvaća obradu IoT podataka na računalima koja su što bliže mjestu na kojem se podaci generiraju. Umjesto obrade u oblaku, ona se premješta na rub oblaka – u vašu internu mrežu.
 
 ![Dijagram arhitekture koji prikazuje internetske usluge u oblaku i IoT uređaje na lokalnoj mreži](../../../../../translated_images/hr/cloud-without-edge.b4da641f6022c95e.webp)
 
-U dosadašnjim lekcijama, imali ste uređaje koji prikupljaju podatke i šalju ih u oblak na analizu, pokrećući funkcije bez poslužitelja ili AI modele u oblaku.
+U dosadašnjim ste lekcijama imali uređaje koji prikupljaju podatke i šalju ih u oblak na analizu, gdje se izvršavaju funkcije bez poslužitelja ili AI modeli.
 
-![Dijagram arhitekture koji prikazuje IoT uređaje na lokalnoj mreži povezane s rubnim uređajima, a ti rubni uređaji povezani su s oblakom](../../../../../translated_images/hr/cloud-with-edge.1e26462c62c126fe.webp)
+![Dijagram arhitekture koji prikazuje IoT uređaje na lokalnoj mreži povezane s rubnim uređajima, koji su pak povezani s oblakom](../../../../../translated_images/hr/cloud-with-edge.1e26462c62c126fe.webp)
 
-Rubno računalstvo uključuje premještanje nekih usluga iz oblaka na računala koja rade na istoj mreži kao i IoT uređaji, komunicirajući s oblakom samo kada je to potrebno. Na primjer, možete pokretati AI modele na rubnim uređajima za analizu zrelosti voća, a u oblak slati samo analitiku, poput broja zrelih i nezrelih komada voća.
+Rubno računalstvo podrazumijeva premještanje nekih usluga iz oblaka na računala koja rade na istoj mreži kao i IoT uređaji te komuniciraju s oblakom samo kada je to potrebno. Primjerice, na rubnim uređajima možete pokretati AI modele za analizu zrelosti voća, a u oblak slati samo analitičke podatke, kao što je broj komada zrelog voća u odnosu na nezrelo.
 
-✅ Razmislite o IoT aplikacijama koje ste dosad izgradili. Koji dijelovi njih bi se mogli premjestiti na rub?
+✅ Razmislite o IoT aplikacijama koje ste dosad izradili. Koje biste njihove dijelove mogli premjestiti na rub?
 
 ### Prednosti
 
 Prednosti rubnog računalstva su:
 
-1. **Brzina** - rubno računalstvo idealno je za podatke osjetljive na vrijeme jer se radnje obavljaju na istoj mreži kao i uređaj, umjesto da se pozivi obavljaju putem interneta. To omogućuje veće brzine jer interne mreže mogu raditi znatno brže od internetskih veza, s podacima koji putuju mnogo kraće udaljenosti.
+1. **Brzina** – rubno računalstvo idealno je za vremenski osjetljive podatke jer se radnje izvršavaju na istoj mreži kao i uređaj, umjesto da se šalju zahtjevi putem interneta. To omogućuje veće brzine jer interne mreže mogu raditi znatno brže od internetskih veza, a podaci pritom prelaze mnogo kraću udaljenost.
 
-    > 💁 Iako se optički kablovi koriste za internetske veze omogućujući podatcima da putuju brzinom svjetlosti, podacima može trebati vremena da putuju diljem svijeta do pružatelja usluga u oblaku. Na primjer, ako šaljete podatke iz Europe u oblak u SAD-u, potrebno je najmanje 28 ms da podaci prijeđu Atlantik optičkim kabelom, a to ne uključuje vrijeme potrebno za prijenos podataka do transatlantskog kabela, pretvorbu iz električnih u svjetlosne signale i obrnuto na drugoj strani, te prijenos od optičkog kabela do pružatelja usluga u oblaku.
+    > 💁 Iako optički kabeli koji se upotrebljavaju za internetske veze omogućuju prijenos podataka brzinom svjetlosti, podacima može trebati vremena da stignu do pružatelja usluga u oblaku diljem svijeta. Primjerice, ako šaljete podatke iz Europe u usluge u oblaku u SAD-u, potrebno je najmanje 28 ms da podaci optičkim kabelom prijeđu Atlantik. Pritom ne računamo vrijeme potrebno da podaci stignu do transatlantskog kabela, pretvore se iz električnih u svjetlosne signale i natrag na drugoj strani te zatim optičkim kabelom stignu do pružatelja usluga u oblaku.
 
-    Rubno računalstvo također zahtijeva manje mrežnog prometa, smanjujući rizik od usporavanja podataka zbog zagušenja na ograničenoj propusnosti dostupnoj za internetsku vezu.
+    Rubno računalstvo zahtijeva i manje mrežnog prometa, čime se smanjuje rizik od usporavanja prijenosa podataka zbog zagušenja ograničene propusnosti internetske veze.
 
-1. **Pristup u udaljenim područjima** - rubno računalstvo funkcionira kada imate ograničenu ili nikakvu povezanost, ili kada je povezanost preskupa za kontinuirano korištenje. Na primjer, u humanitarnim kriznim područjima gdje je infrastruktura ograničena ili u zemljama u razvoju.
+1. **Pristup na udaljenim lokacijama** – rubno računalstvo funkcionira i kada imate ograničenu ili nikakvu povezivost, odnosno kada je neprestana povezivost preskupa. Primjerice, pri radu u područjima humanitarnih katastrofa s ograničenom infrastrukturom ili u zemljama u razvoju.
 
-1. **Niži troškovi** - prikupljanje, pohrana, analiza podataka i pokretanje radnji na rubnim uređajima smanjuje korištenje usluga u oblaku, što može smanjiti ukupne troškove vaše IoT aplikacije. Nedavno je zabilježen porast uređaja dizajniranih za rubno računalstvo, poput AI akceleratorskih ploča kao što je [Jetson Nano od NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), koji mogu pokretati AI radne zadatke koristeći GPU hardver na uređajima koji koštaju manje od 100 USD.
+1. **Niži troškovi** – prikupljanje i pohrana podataka, njihova analiza te pokretanje radnji na rubnom uređaju smanjuju upotrebu usluga u oblaku, što može sniziti ukupne troškove vaše IoT aplikacije. U posljednje vrijeme sve je više uređaja namijenjenih rubnom računalstvu, primjerice ploča s AI akceleratorima poput [Jetson Nano tvrtke NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), koji mogu izvršavati AI zadatke pomoću hardvera temeljenog na GPU-u na uređajima koji koštaju manje od 100 američkih dolara.$100.
 
-1. **Privatnost i sigurnost** - s rubnim računalstvom, podaci ostaju na vašoj mreži i ne prenose se u oblak. To je često poželjno za osjetljive i osobno identificirajuće informacije, posebno jer podaci ne moraju biti pohranjeni nakon analize, što značajno smanjuje rizik od curenja podataka. Primjeri uključuju medicinske podatke i snimke sigurnosnih kamera.
+1. **Privatnost i sigurnost** – uz rubno računalstvo podaci ostaju u vašoj mreži i ne prenose se u oblak. To je često poželjno za osjetljive podatke i podatke koji otkrivaju identitet, osobito zato što podatke nakon analize nije potrebno pohranjivati, čime se znatno smanjuje rizik od curenja podataka. Primjeri su medicinski podaci i snimke sigurnosnih kamera.
 
-1. **Rukovanje nesigurnim uređajima** - ako imate uređaje s poznatim sigurnosnim nedostacima koje ne želite izravno povezati s vašom mrežom ili internetom, možete ih povezati na zasebnu mrežu s gateway IoT Edge uređajem. Taj rubni uređaj može također imati vezu s vašom širim mrežom ili internetom i upravljati protokom podataka.
+1. **Upravljanje nezaštićenim uređajima** – ako imate uređaje s poznatim sigurnosnim nedostacima koje ne želite izravno povezati s mrežom ili internetom, možete ih povezati s odvojenom mrežom i pristupnikom IoT Edge. Taj se rubni uređaj zatim može povezati s vašom širom mrežom ili internetom i upravljati protokom podataka u oba smjera.
 
-1. **Podrška za nekompatibilne uređaje** - ako imate uređaje koji se ne mogu povezati s IoT Hubom, na primjer uređaje koji se mogu povezati samo putem HTTP veza ili uređaje koji imaju samo Bluetooth za povezivanje, možete koristiti IoT Edge uređaj kao gateway uređaj koji prosljeđuje poruke IoT Hubu.
+1. **Podrška za nekompatibilne uređaje** – ako imate uređaje koji se ne mogu povezati s IoT Hubom, primjerice uređaje koji se mogu povezati samo putem HTTP-a ili uređaje koji za povezivanje imaju samo Bluetooth, kao pristupnik možete upotrijebiti IoT Edge uređaj koji prosljeđuje poruke u IoT Hub.
 
-✅ Istražite: Koje bi još prednosti mogle postojati za rubno računalstvo?
+✅ Istražite: Koje bi još prednosti moglo imati rubno računalstvo?
 
 ### Nedostaci
 
-Postoje nedostaci rubnog računalstva, gdje oblak može biti preferirana opcija:
+Rubno računalstvo ima i nedostatke zbog kojih bi oblak mogao biti bolji izbor:
 
-1. **Skalabilnost i fleksibilnost** - računalstvo u oblaku može se prilagoditi mrežnim i podatkovnim potrebama u stvarnom vremenu dodavanjem ili smanjenjem poslužitelja i drugih resursa. Dodavanje više rubnih računala zahtijeva ručno dodavanje više uređaja.
+1. **Skaliranje i fleksibilnost** – računalstvo u oblaku može prilagoditi mrežne i podatkovne potrebe u stvarnom vremenu dodavanjem ili smanjivanjem broja poslužitelja i drugih resursa. Za dodavanje novih rubnih računala potrebno je ručno dodati nove uređaje.
 
-1. **Pouzdanost i otpornost** - računalstvo u oblaku pruža više poslužitelja često na više lokacija za redundanciju i oporavak od katastrofa. Da biste imali istu razinu redundancije na rubu, potrebna su velika ulaganja i puno konfiguracijskog rada.
+1. **Pouzdanost i otpornost** – računalstvo u oblaku nudi više poslužitelja, često na više lokacija, radi redundancije i oporavka od katastrofa. Postizanje jednake razine redundancije na rubu zahtijeva velika ulaganja i mnogo konfiguracijskog posla.
 
-1. **Održavanje** - pružatelji usluga u oblaku pružaju održavanje sustava i ažuriranja.
+1. **Održavanje** – pružatelji usluga u oblaku brinu se o održavanju sustava i ažuriranjima.
 
-✅ Istražite: Koji bi još nedostaci mogli postojati za rubno računalstvo?
+✅ Istražite: Koje bi još nedostatke moglo imati rubno računalstvo?
 
-Nedostaci su zapravo suprotnosti prednostima korištenja oblaka - morate sami izgraditi i upravljati tim uređajima, umjesto da se oslanjate na stručnost i skalabilnost pružatelja usluga u oblaku.
+Nedostaci su zapravo suprotnost prednostima upotrebe oblaka – te uređaje morate sami izraditi i njima upravljati, umjesto da se oslonite na stručnost i kapacitete pružatelja usluga u oblaku.
 
-Neki od rizika ublaženi su samom prirodom rubnog računalstva. Na primjer, ako imate rubni uređaj koji radi u tvornici prikupljajući podatke s strojeva, ne morate razmišljati o nekim scenarijima oporavka od katastrofa. Ako nestane struje u tvornici, ne trebate rezervni rubni uređaj jer strojevi koji generiraju podatke koje rubni uređaj obrađuje također neće imati struju.
+Neki se rizici ublažavaju samom prirodom rubnog računalstva. Primjerice, ako rubni uređaj u tvornici prikuplja podatke sa strojeva, ne morate razmišljati o nekim scenarijima oporavka od katastrofe. Ako u tvornici nestane struje, ne treba vam rezervni rubni uređaj jer ni strojevi koji generiraju podatke koje rubni uređaj obrađuje neće imati napajanje.
 
-Za IoT sustave, često ćete željeti kombinaciju računalstva u oblaku i na rubu, koristeći svaku uslugu na temelju potreba sustava, njegovih korisnika i njegovih održavatelja.
+Za IoT sustave često ćete htjeti kombinirati računalstvo u oblaku i rubno računalstvo, koristeći svaku uslugu u skladu s potrebama sustava, njegovih korisnika i osoba koje ga održavaju.
 
 ## Azure IoT Edge
 
-![Logotip Azure IoT Edge](../../../../../translated_images/hr/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Logotip servisa Azure IoT Edge](../../../../../translated_images/hr/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge je usluga koja vam može pomoći da premjestite radne zadatke iz oblaka na rub. Postavljate uređaj kao rubni uređaj, a iz oblaka možete implementirati kod na taj rubni uređaj. To vam omogućuje kombiniranje mogućnosti oblaka i ruba.
+Azure IoT Edge usluga je koja vam može pomoći premjestiti radna opterećenja iz oblaka na rub. Jedan uređaj postavite kao rubni uređaj, a zatim mu iz oblaka možete implementirati kod. Tako možete kombinirati mogućnosti oblaka i rubnog računalstva.
 
-> 🎓 *Radni zadaci* je pojam za bilo koju uslugu koja obavlja neki posao, poput AI modela, aplikacija ili funkcija bez poslužitelja.
+> 🎓 *Radna opterećenja* izraz je za svaku uslugu koja obavlja neku vrstu posla, kao što su AI modeli, aplikacije ili funkcije bez poslužitelja.
 
-Na primjer, možete trenirati klasifikator slika u oblaku, a zatim ga iz oblaka implementirati na rubni uređaj. Vaš IoT uređaj tada šalje slike rubnom uređaju na klasifikaciju, umjesto da šalje slike putem interneta. Ako trebate implementirati novu iteraciju modela, možete ga trenirati u oblaku i koristiti IoT Edge za ažuriranje modela na rubnom uređaju na novu iteraciju.
+Primjerice, klasifikator slika možete istrenirati u oblaku, a zatim ga iz oblaka implementirati na rubni uređaj. Vaš IoT uređaj potom šalje slike rubnom uređaju na klasifikaciju, umjesto da ih šalje putem interneta. Ako trebate implementirati novu inačicu modela, možete ga istrenirati u oblaku i uz IoT Edge ažurirati model na rubnom uređaju novom inačicom.
 
-> 🎓 Softver koji se implementira na IoT Edge poznat je kao *moduli*. Prema zadanim postavkama IoT Edge pokreće module koji komuniciraju s IoT Hubom, poput modula `edgeAgent` i `edgeHub`. Kada implementirate klasifikator slika, on se implementira kao dodatni modul.
+> 🎓 Softver koji se implementira na IoT Edge naziva se *modulima*. IoT Edge prema zadanim postavkama pokreće module koji komuniciraju s IoT Hubom, primjerice module `edgeAgent` i `edgeHub` . Kada implementirate klasifikator slika, on se implementira kao dodatni modul.
 
-IoT Edge je ugrađen u IoT Hub, tako da možete upravljati rubnim uređajima koristeći istu uslugu koju biste koristili za upravljanje IoT uređajima, s istom razinom sigurnosti.
+IoT Edge ugrađen je u IoT Hub, pa rubnim uređajima možete upravljati putem iste usluge kojom upravljate IoT uređajima, uz jednaku razinu sigurnosti.
 
-IoT Edge pokreće kod iz *kontejnera* - samostalnih aplikacija koje se pokreću izolirano od ostatka aplikacija na vašem računalu. Kada pokrenete kontejner, on djeluje kao zasebno računalo koje radi unutar vašeg računala, sa svojim vlastitim softverom, uslugama i aplikacijama. Većinu vremena kontejneri ne mogu pristupiti ničemu na vašem računalu osim ako ne odlučite dijeliti stvari poput mape s kontejnerom. Kontejner tada izlaže usluge putem otvorenog porta kojem možete pristupiti ili ga izložiti svojoj mreži.
+IoT Edge pokreće kod iz *spremnika* – samostalnih aplikacija koje se izvršavaju izolirano od ostalih aplikacija na računalu. Kada pokrenete spremnik, on se ponaša poput zasebnog računala unutar vašeg računala, s vlastitim softverom, uslugama i aplikacijama. Spremnici većinu vremena ne mogu pristupiti ničemu na vašem računalu, osim ako ne odlučite dijeliti sadržaj, primjerice mapu, sa spremnikom. Spremnik zatim izlaže usluge putem otvorenog priključka s kojim se možete povezati ili ga izložiti svojoj mreži.
 
-![Web zahtjev preusmjeren na kontejner](../../../../../translated_images/hr/container-web-browser.4ee81dd4f0d8838c.webp)
+![Web-zahtjev preusmjeren u spremnik](../../../../../translated_images/hr/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Na primjer, možete imati kontejner s web stranicom koja radi na portu 80, zadani HTTP port, i možete ga izložiti sa svog računala također na portu 80.
+Primjerice, možete imati spremnik u kojem se web-mjesto izvodi na priključku 80, zadanom HTTP priključku, a zatim ga možete izložiti s računala, također na priključku 80.
 
-✅ Istražite: Pročitajte o kontejnerima i uslugama poput Dockera ili Mobyja.
+✅ Istražite: Saznajte više o spremnicima i uslugama kao što su Docker ili Moby.
 
-Možete koristiti Custom Vision za preuzimanje klasifikatora slika i implementaciju kao kontejnera, bilo direktno na uređaj ili putem IoT Edgea. Kada se pokreću u kontejneru, mogu se pristupiti koristeći isti REST API kao i verziji u oblaku, ali s krajnjom točkom koja pokazuje na rubni uređaj koji pokreće kontejner.
+Uz Custom Vision možete preuzeti klasifikatore slika i implementirati ih kao spremnike, bilo da se izravno izvode na uređaju ili se implementiraju putem IoT Edgea. Kada se izvode u spremniku, može im se pristupiti putem istog REST API-ja kao i verziji u oblaku, ali krajnja točka upućuje na rubni uređaj na kojem se spremnik izvodi.
 
-## Registracija IoT Edge uređaja
+## Registriranje IoT Edge uređaja
 
-Da biste koristili IoT Edge uređaj, potrebno ga je registrirati u IoT Hubu.
+Da biste upotrebljavali IoT Edge uređaj, morate ga registrirati u IoT Hubu.
 
-### Zadatak - registracija IoT Edge uređaja
+### Zadatak – registrirajte IoT Edge uređaj
 
-1. Kreirajte IoT Hub u resursnoj grupi `fruit-quality-detector`. Dajte mu jedinstveno ime bazirano na `fruit-quality-detector`.
+1. Stvorite IoT Hub u grupi resursa `fruit-quality-detector` i dodijelite mu jedinstven naziv koji se temelji na `fruit-quality-detector`.
 
-1. Registrirajte IoT Edge uređaj nazvan `fruit-quality-detector-edge` u svom IoT Hubu. Naredba za to je slična onoj koja se koristi za registraciju uređaja koji nije rubni, osim što dodajete zastavicu `--edge-enabled`.
+1. Registrirajte IoT Edge uređaj pod nazivom `fruit-quality-detector-edge` u svom IoT Hubu. Naredba za to slična je naredbi za registriranje uređaja koji nije rubni, osim što prosljeđujete oznaku `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Da biste koristili IoT Edge uređaj, potrebno ga je registrirati u IoT Hubu.
                                       --hub-name <hub_name>
     ```
 
-    Zamijenite `<hub_name>` imenom vašeg IoT Huba.
+    Zamijenite `<hub_name>` nazivom svojeg IoT Huba.
 
-1. Dobijte vezni niz za svoj uređaj koristeći sljedeću naredbu:
+1. Dohvatite niz za povezivanje uređaja sljedećom naredbom:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,89 +133,90 @@ Da biste koristili IoT Edge uređaj, potrebno ga je registrirati u IoT Hubu.
                                                       --hub-name <hub_name>
     ```
 
-    Zamijenite `<hub_name>` imenom vašeg IoT Huba.
+    Zamijenite `<hub_name>` nazivom svojeg IoT Huba.
 
-    Kopirajte vezni niz prikazan u izlazu.
+    Take a copy of the connection string that is shown in the output.
 
 ## Postavljanje IoT Edge uređaja
 
-Nakon što ste kreirali registraciju rubnog uređaja u svom IoT Hubu, možete postaviti rubni uređaj.
+Nakon što registrirate rubni uređaj u IoT Hubu, možete ga postaviti.
 
-### Zadatak - Instalacija i pokretanje IoT Edge Runtimea
+### Zadatak – instalirajte i pokrenite IoT Edge Runtime
 
-**IoT Edge Runtime pokreće samo Linux kontejnere.** Može se pokrenuti na Linuxu ili na Windowsu koristeći Linux virtualne strojeve.
+**IoT Edge Runtime pokreće samo Linux spremnike.** Može se pokrenuti na Linuxu ili u Linuxovim virtualnim računalima na sustavu Windows.
 
-* Ako koristite Raspberry Pi kao svoj IoT uređaj, on pokreće podržanu verziju Linuxa i može ugostiti IoT Edge Runtime. Slijedite [vodič za instalaciju Azure IoT Edge za Linux na Microsoft dokumentaciji](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) za instalaciju IoT Edgea i postavljanje veznog niza.
+* Ako kao IoT uređaj upotrebljavate Raspberry Pi, on pokreće podržanu verziju Linuxa i može hostirati IoT Edge Runtime. Slijedite upute iz vodiča [Instalacija Azure IoT Edgea za Linux na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) da biste instalirali IoT Edge i postavili niz za povezivanje.
 
-    > 💁 Zapamtite, Raspberry Pi OS je varijanta Debian Linuxa.
+    > 💁 Imajte na umu da je Raspberry Pi OS inačica sustava Debian Linux.
 
-* Ako ne koristite Raspberry Pi, ali imate Linux računalo, možete pokrenuti IoT Edge Runtime. Slijedite [vodič za instalaciju Azure IoT Edge za Linux na Microsoft dokumentaciji](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) za instalaciju IoT Edgea i postavljanje veznog niza.
+* Ako ne upotrebljavate Raspberry Pi, ali imate računalo sa sustavom Linux, na njemu možete pokrenuti IoT Edge Runtime. Slijedite upute iz vodiča [Instalacija Azure IoT Edgea za Linux na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) da biste instalirali IoT Edge i postavili niz za povezivanje.
 
-* Ako koristite Windows, možete instalirati IoT Edge Runtime u Linux virtualni stroj slijedeći [sekciju za instalaciju i pokretanje IoT Edge Runtimea u vodiču za brzo pokretanje na Microsoft dokumentaciji](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Možete stati kada dođete do sekcije *Implementacija modula*.
+* Ako upotrebljavate Windows, možete instalirati IoT Edge Runtime na virtualno računalo sa sustavom Linux tako da slijedite odjeljak [Instalacija i pokretanje IoT Edge Runtimea u vodiču za brzi početak implementacije prvog modula IoT Edge na uređaj sa sustavom Windows na Microsoftovoj dokumentaciji](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Možete stati kada dođete do odjeljka *Implementacija modula* .
 
-* Ako koristite macOS, možete kreirati virtualni stroj (VM) u oblaku za korištenje kao svoj IoT Edge uređaj. To su računala koja možete kreirati u oblaku i pristupiti im putem interneta. Možete kreirati Linux VM koji ima instaliran IoT Edge. Slijedite [vodič za kreiranje virtualnog stroja koji pokreće IoT Edge](vm-iotedge.md) za upute kako to učiniti.
+* Ako upotrebljavate macOS, možete izraditi virtualno računalo (VM) u oblaku koje ćete upotrebljavati kao IoT Edge uređaj. To su računala koja možete izraditi u oblaku i kojima možete pristupiti putem interneta. Možete izraditi VM sa sustavom Linux na kojem je instaliran IoT Edge. Slijedite upute iz vodiča [Izrada virtualnog računala sa sustavom IoT Edge](vm-iotedge.md) za upute o tome kako to učiniti.
 
-## Izvoz vašeg modela
+## Izvoz modela
 
-Da biste pokrenuli klasifikator na rubu, potrebno ga je izvesti iz Custom Visiona. Custom Vision može generirati dvije vrste modela - standardne modele i kompaktne modele. Kompaktni modeli koriste razne tehnike za smanjenje veličine modela, čineći ga dovoljno malim za preuzimanje i implementaciju na IoT uređajima.
+Da biste pokrenuli klasifikator na rubnom uređaju, morate ga izvesti iz usluge Custom Vision. Custom Vision može generirati dvije vrste modela – standardne i kompaktne. Kompaktni modeli koriste se raznim tehnikama za smanjenje veličine modela kako bi ga bilo moguće preuzeti i implementirati na IoT uređajima.
 
-Kada ste kreirali klasifikator slika, koristili ste *Food* domenu, verziju modela koja je optimizirana za treniranje na slikama hrane. U Custom Visionu, možete promijeniti domenu svog projekta, koristeći svoje podatke za treniranje novog modela s novom domenom. Sve domene koje podržava Custom Vision dostupne su kao standardne i kompaktne.
+Kada ste izradili klasifikator slika, upotrijebili ste domenu *Hrana* , odnosno inačicu modela optimiziranu za treniranje na slikama hrane. U usluzi Custom Vision možete promijeniti domenu projekta i upotrijebiti podatke za treniranje kako biste istrenirali novi model s novom domenom. Sve domene koje podržava Custom Vision dostupne su u standardnoj i kompaktnoj inačici.
 
-### Zadatak - treniranje vašeg modela koristeći Food (compact) domenu
-1. Pokrenite Custom Vision portal na [CustomVision.ai](https://customvision.ai) i prijavite se ako već nije otvoren. Zatim otvorite svoj projekt `fruit-quality-detector`.
+### Zadatak – istrenirajte model pomoću kompaktne domene (kompaktne) Hrana
 
-1. Odaberite gumb **Settings** (ikona ⚙).
+1. Otvorite portal Custom Vision na adresi [CustomVision.ai](https://customvision.ai) i prijavite se ako već niste prijavljeni. Zatim otvorite svoj `fruit-quality-detector` projekt.
 
-1. Na popisu *Domains* odaberite *Food (compact)*.
+1. Odaberite gumb **Postavke** (ikonu (⚙))
 
-1. Pod *Export Capabilities*, provjerite je li odabrano *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. Na popisu *Domene* odaberite *Hrana (kompaktna)*
 
-1. Na dnu stranice Settings odaberite **Save Changes**.
+1. U odjeljku *Mogućnosti izvoza*, provjerite je li *Osnovne platforme (Tensorflow, CoreML, ONNX, ...)* odabrano.
 
-1. Ponovno trenirajte model pomoću gumba **Train**, odabirom *Quick training*.
+1. Pri dnu stranice Settings odaberite **Spremi promjene**.
 
-### Zadatak - izvoz modela
+1. Ponovno trenirajte model pomoću gumba **Treniraj** , odabirom opcije *Brzo treniranje*.
 
-Nakon što je model treniran, potrebno ga je izvesti kao kontejner.
+### Zadatak – izvezite svoj model
 
-1. Odaberite karticu **Performance** i pronađite najnoviju iteraciju koja je trenirana koristeći compact domain.
+Nakon treniranja modela potrebno ga je izvesti kao spremnik.
 
-1. Kliknite gumb **Export** na vrhu.
+1. Odaberite karticu **Performanse** i pronađite posljednju iteraciju treniranu pomoću kompaktne domene.
 
-1. Odaberite **DockerFile**, zatim odaberite verziju koja odgovara vašem edge uređaju:
+1. Odaberite gumb **Izvezi** pri vrhu.
 
-    * Ako koristite IoT Edge na Linux računalu, Windows računalu ili virtualnom stroju, odaberite verziju *Linux*.
-    * Ako koristite IoT Edge na Raspberry Pi, odaberite verziju *ARM (Raspberry Pi 3)*.
+1. Odaberite **DockerFile**, , a zatim odaberite verziju koja odgovara vašem rubnom uređaju:
 
-> 🎓 Docker je jedan od najpopularnijih alata za upravljanje kontejnerima, a DockerFile je skup uputa za postavljanje kontejnera.
+    * Ako koristite IoT Edge na računalu sa sustavom Linux ili Windows ili na virtualnom računalu, odaberite verziju za *Linux* .
+    * Ako koristite IoT Edge na Raspberry Piju, odaberite verziju za *ARM (Raspberry Pi 3)* .
 
-1. Kliknite **Export** kako bi Custom Vision kreirao relevantne datoteke, zatim **Download** za preuzimanje u zip datoteci.
+    > 🎓 Docker je jedan od najpopularnijih alata za upravljanje spremnicima, a DockerFile je skup uputa za postavljanje spremnika.
 
-1. Spremite datoteke na svoje računalo, zatim raspakirajte mapu.
+1. Odaberite **Izvezi** kako bi Custom Vision stvorio odgovarajuće datoteke, a zatim **Preuzmi** da biste ih preuzeli u ZIP datoteci.
 
-## Priprema kontejnera za implementaciju
+1. Spremite datoteke na računalo, a zatim raspakirajte mapu.
 
-![Kontejneri se kreiraju, zatim šalju u registry kontejnera, a potom se implementiraju na edge uređaj koristeći IoT Edge](../../../../../translated_images/hr/container-edge-flow.c246050dd60ceefd.webp)
+## Priprema spremnika za implementaciju
 
-Nakon što ste preuzeli svoj model, potrebno ga je izgraditi u kontejner, a zatim poslati u registry kontejnera - online lokaciju za pohranu kontejnera. IoT Edge može zatim preuzeti kontejner iz registryja i poslati ga na vaš uređaj.
+![Spremnici se sastavljaju i zatim šalju u registar spremnika, a potom se iz registra spremnika implementiraju na rubni uređaj pomoću servisa IoT Edge](../../../../../translated_images/hr/container-edge-flow.c246050dd60ceefd.webp)
 
-![Logo Azure Container Registry](../../../../../translated_images/hr/azure-container-registry-logo.09494206991d4b29.webp)
+Nakon preuzimanja modela potrebno ga je izgraditi u spremnik, a zatim poslati u registar spremnika – mrežno mjesto na koje možete pohraniti spremnike. IoT Edge zatim može preuzeti spremnik iz registra i poslati ga na vaš uređaj.
 
-Registry kontejnera koji ćete koristiti za ovu lekciju je Azure Container Registry. Ovo nije besplatna usluga, pa kako biste uštedjeli novac, pobrinite se da [očistite svoj projekt](../../../clean-up.md) nakon što završite.
+![Logotip servisa Azure Container Registry](../../../../../translated_images/hr/azure-container-registry-logo.09494206991d4b29.webp)
 
-> 💁 Troškove korištenja Azure Container Registry možete vidjeti na [stranici s cijenama Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+Registar spremnika koji ćete upotrebljavati u ovoj lekciji jest Azure Container Registry. Ta se usluga naplaćuje, pa radi uštede svakako [očistite svoj projekt](../../../clean-up.md) kad završite.
 
-### Zadatak - instalacija Dockera
+> 💁 Troškove upotrebe servisa Azure Container Registry možete vidjeti na stranici [Cijene servisa Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-Za izgradnju i implementaciju klasifikatora, možda ćete trebati instalirati [Docker](https://www.docker.com/).
+### Zadatak – instalirajte Docker
 
-To ćete trebati učiniti samo ako planirate izgraditi svoj kontejner na drugom uređaju od onog na kojem ste instalirali IoT Edge - kao dio instalacije IoT Edge, Docker se automatski instalira.
+Da biste izgradili i implementirali klasifikator, možda ćete morati instalirati [Docker](https://www.docker.com/).
 
-1. Ako gradite Docker kontejner na drugom uređaju od vašeg IoT Edge uređaja, slijedite upute za instalaciju Dockera na [stranici za instalaciju Dockera](https://www.docker.com/products/docker-desktop) kako biste instalirali Docker Desktop ili Docker engine. Provjerite da je pokrenut nakon instalacije.
+To ćete morati učiniti samo ako spremnik planirate izgraditi na drugom uređaju, a ne na onom na koji ste instalirali IoT Edge – Docker se instalira prilikom instalacije IoT Edgea.
 
-### Zadatak - kreiranje resursa registryja kontejnera
+1. Ako Dockerov spremnik gradite na uređaju koji nije vaš IoT Edge uređaj, slijedite upute za instalaciju Dockera na stranici [Instalacija Dockera](https://www.docker.com/products/docker-desktop) kako biste instalirali Docker Desktop ili Dockerov mehanizam. Nakon instalacije provjerite je li pokrenut.
 
-1. Pokrenite sljedeću naredbu iz terminala ili command prompta kako biste kreirali resurs Azure Container Registry:
+### Zadatak – stvorite resurs registra spremnika
+
+1. U terminalu ili naredbenom retku pokrenite sljedeću naredbu da biste stvorili resurs Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ To ćete trebati učiniti samo ako planirate izgraditi svoj kontejner na drugom 
                   --name <Container registry name>
     ```
 
-    Zamijenite `<Container registry name>` jedinstvenim nazivom za vaš registry kontejnera, koristeći samo slova i brojeve. Bazirajte naziv na `fruitqualitydetector`. Ovaj naziv postaje dio URL-a za pristup registryju kontejnera, pa mora biti globalno jedinstven.
+    Zamijenite `<Container registry name>` jedinstvenim nazivom registra spremnika, koristeći samo slova i brojke. Naziv oblikujte prema `fruitqualitydetector`. Taj naziv postaje dio URL-a za pristup registru spremnika, pa mora biti jedinstven na globalnoj razini.
 
-1. Prijavite se u Azure Container Registry pomoću sljedeće naredbe:
+1. Prijavite se u Azure Container Registry sljedećom naredbom:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Zamijenite `<Container registry name>` nazivom koji ste upotrijebili za registar spremnika.
 
-1. Postavite registry kontejnera u admin način rada kako biste mogli generirati lozinku pomoću sljedeće naredbe:
+1. Postavite registar spremnika u administratorski način da biste mogli generirati lozinku, pomoću sljedeće naredbe:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Zamijenite `<Container registry name>` nazivom koji ste upotrijebili za registar spremnika.
 
-1. Generirajte lozinke za vaš registry kontejnera pomoću sljedeće naredbe:
+1. Generirajte lozinke za registar spremnika sljedećom naredbom:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ To ćete trebati učiniti samo ako planirate izgraditi svoj kontejner na drugom 
                              --name <Container registry name>
     ```
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Zamijenite `<Container registry name>` nazivom koji ste upotrijebili za registar spremnika.
 
-    Zabilježite vrijednost `PASSWORD`, jer će vam trebati kasnije.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Zadatak - izgradnja kontejnera
+### Zadatak – izgradite spremnik
 
-Ono što ste preuzeli iz Custom Visiona bio je DockerFile koji sadrži upute o tome kako kontejner treba biti izgrađen, zajedno s aplikacijskim kodom koji će se pokrenuti unutar kontejnera za hostanje vašeg modela Custom Vision, zajedno s REST API-jem za pozivanje.
+Ono što ste preuzeli iz servisa Custom Vision bio je DockerFile s uputama za izgradnju spremnika, zajedno s kodom aplikacije koji će se pokretati unutar spremnika radi posluživanja vašeg prilagođenog modela za prepoznavanje slika i REST API-ja za njegovo pozivanje. Dockerom možete izgraditi označeni spremnik iz DockerFilea, a zatim ga poslati u registar spremnika.
 
-> 🎓 Kontejnerima se dodjeljuje oznaka koja definira naziv i verziju. Kada trebate ažurirati kontejner, možete ga izgraditi s istom oznakom, ali novijom verzijom.
+> 🎓 Spremnicima se dodjeljuje oznaka koja određuje njihov naziv i verziju. Kada trebate ažurirati spremnik, možete ga izgraditi s istom oznakom, ali novijom verzijom.
 
-1. Otvorite terminal ili command prompt i navigirajte do raspakiranog modela koji ste preuzeli iz Custom Visiona.
+1. Otvorite terminal ili naredbeni redak i idite u raspakiranu mapu modela koji ste preuzeli iz servisa Custom Vision.
 
-1. Pokrenite sljedeću naredbu za izgradnju i označavanje slike:
+1. Pokrenite sljedeću naredbu da biste izgradili sliku i dodijelili joj oznaku:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Zamijenite `<platform>` platformom na kojoj će ovaj kontejner biti pokrenut. Ako koristite IoT Edge na Raspberry Pi, postavite ovo na `linux/armhf`, inače postavite na `linux/amd64`.
+    Zamijenite `<platform>` platformom na kojoj će se ovaj spremnik izvoditi. Ako koristite IoT Edge na Raspberry Piju, postavite je na `linux/armhf`, a u suprotnom je postavite na `linux/amd64`.
 
-    > 💁 Ako pokrećete ovu naredbu s uređaja na kojem koristite IoT Edge, kao što je Raspberry Pi, možete izostaviti dio `--platform <platform>` jer se automatski postavlja na trenutnu platformu.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Ako koristite Linux ili Raspberry Pi OS, možda ćete trebati koristiti `sudo` za pokretanje ove naredbe.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker će izgraditi sliku, konfigurirajući sav potreban softver. Slika će zatim biti označena kao `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Ono što ste preuzeli iz Custom Visiona bio je DockerFile koji sadrži upute o t
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Zadatak - slanje kontejnera u registry kontejnera
+### Zadatak – pošaljite spremnik u registar spremnika
 
-1. Koristite sljedeću naredbu za slanje vašeg kontejnera u registry kontejnera:
+1. Upotrijebite sljedeću naredbu da biste poslali spremnik u registar spremnika:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Zamijenite `<Container registry name>` nazivom koji ste upotrijebili za registar spremnika.
 
-    > 💁 Ako koristite Linux, možda ćete trebati koristiti `sudo` za pokretanje ove naredbe.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontejner će biti poslan u registry kontejnera.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Ono što ste preuzeli iz Custom Visiona bio je DockerFile koji sadrži upute o t
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Za provjeru slanja, možete popisati kontejnere u vašem registryju pomoću sljedeće naredbe:
+1. Da biste provjerili je li slanje uspjelo, možete navesti spremnike u registru pomoću sljedeće naredbe:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Zamijenite `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera.
+    Zamijenite `<Container registry name>` nazivom koji ste upotrijebili za registar spremnika.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,17 +361,17 @@ Ono što ste preuzeli iz Custom Visiona bio je DockerFile koji sadrži upute o t
     classifier
     ```
 
-    Vidjet ćete vaš klasifikator na popisu u izlazu.
+    U izlazu će se prikazati vaš klasifikator.
 
-## Implementacija kontejnera
+## Implementirajte spremnik
 
-Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implementaciju trebate definirati manifest implementacije - JSON dokument koji navodi module koji će biti implementirani na edge uređaj.
+Spremnik sada možete implementirati na svoj IoT Edge uređaj. Da biste ga implementirali, morate definirati manifest implementacije – JSON dokument u kojem su navedeni moduli koji će se implementirati na rubni uređaj.
 
-### Zadatak - kreiranje manifesta implementacije
+### Zadatak – izradite manifest implementacije
 
-1. Kreirajte novu datoteku nazvanu `deployment.json` negdje na vašem računalu.
+1. Stvorite novu datoteku pod nazivom `deployment.json` negdje na računalu.
 
-1. Dodajte sljedeće u ovu datoteku:
+1. Dodajte u tu datoteku sljedeće:
 
     ```json
     {
@@ -441,13 +442,13 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
     }
     ```
 
-    > 💁 Ovu datoteku možete pronaći u mapi [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Tu datoteku možete pronaći u mapi [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Zamijenite tri instance `<Container registry name>` nazivom koji ste koristili za vaš registry kontejnera. Jedna je u sekciji `ImageClassifier` modula, a druge dvije su u sekciji `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Zamijenite `<Container registry password>` u sekciji `registryCredentials` vašom lozinkom registryja kontejnera.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Iz mape koja sadrži vaš manifest implementacije, pokrenite sljedeću naredbu:
+1. U mapi koja sadrži manifest implementacije pokrenite sljedeću naredbu:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -455,17 +456,17 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
                             --hub-name <hub_name>
     ```
 
-    Zamijenite `<hub_name>` nazivom vašeg IoT Hub-a.
+    Zamijenite `<hub_name>` nazivom svojeg IoT Huba.
 
-    Modul klasifikatora slika bit će implementiran na vaš edge uređaj.
+    The image classifier module will be deployed to your edge device.
 
-### Zadatak - provjera rada klasifikatora
+### Zadatak – provjerite radi li klasifikator
 
 1. Povežite se s IoT Edge uređajem:
 
-    * Ako koristite Raspberry Pi za pokretanje IoT Edge-a, povežite se putem ssh-a iz vašeg terminala ili putem udaljene SSH sesije u VS Code-u.
-    * Ako pokrećete IoT Edge u Linux kontejneru na Windowsu, slijedite korake u [vodiču za provjeru uspješne konfiguracije](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) za povezivanje s IoT Edge uređajem.
-    * Ako pokrećete IoT Edge na virtualnom stroju, možete se povezati putem SSH-a koristeći `adminUsername` i `password` koje ste postavili prilikom kreiranja VM-a, koristeći IP adresu ili DNS ime:
+    * Ako za pokretanje IoT Edgea koristite Raspberry Pi, povežite se putem SSH-a iz terminala ili putem udaljene SSH sesije u VS Codeu
+    * Ako koristite IoT Edge u spremniku sa sustavom Linux na Windowsu, slijedite korake u vodiču [za provjeru uspješne konfiguracije](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) da biste se povezali s IoT Edge uređajem.
+    * Ako koristite IoT Edge na virtualnom računalu, možete se povezati s njim putem SSH-a koristeći `adminUsername` i `password` koje ste postavili prilikom stvaranja virtualnog računala te IP adresu ili naziv DNS-a:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Unesite svoju lozinku kada se to zatraži.
+        Kada se to zatraži, unesite lozinku
 
-1. Kada ste povezani, pokrenite sljedeću naredbu za dobivanje popisa IoT Edge modula:
+1. Nakon povezivanja pokrenite sljedeću naredbu da biste dobili popis modula IoT Edgea:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Možda ćete trebati pokrenuti ovu naredbu s `sudo`.
+    > 💁 Možda ćete ovu naredbu morati pokrenuti pomoću `sudo`.
 
-    Vidjet ćete pokrenute module:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Provjerite logove za modul klasifikatora slika pomoću sljedeće naredbe:
+1. Provjerite zapisnike modula Image classifier sljedećom naredbom:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Možda ćete trebati pokrenuti ovu naredbu s `sudo`.
+    > 💁 Možda ćete ovu naredbu morati pokrenuti pomoću `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Zadatak - testiranje klasifikatora slika
+### Zadatak – testirajte klasifikator slika
 
-1. Možete koristiti CURL za testiranje klasifikatora slika koristeći IP adresu ili naziv hosta računala koje pokreće IoT Edge agent. Pronađite IP adresu:
+1. Klasifikator slika možete testirati pomoću CURL-a te IP adrese ili naziva računala na kojem se izvodi agent IoT Edge. Pronađite IP adresu:
 
-    * Ako ste na istom računalu na kojem se pokreće IoT Edge, možete koristiti `localhost` kao naziv hosta.
-    * Ako koristite VM, možete koristiti IP adresu ili DNS ime VM-a.
-    * Inače možete dobiti IP adresu računala koje pokreće IoT Edge:
-      * Na Windows 10, slijedite [vodič za pronalaženje IP adrese](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Na macOS, slijedite [vodič za pronalaženje IP adrese na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Na Linuxu, slijedite sekciju o pronalaženju privatne IP adrese u [vodiču za pronalaženje IP adrese u Linuxu](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Ako se nalazite na istom računalu na kojem se izvodi IoT Edge, kao naziv glavnog računala možete upotrijebiti `localhost` .
+    * Ako koristite virtualno računalo, možete upotrijebiti njegovu IP adresu ili naziv DNS-a
+    * U suprotnom možete dohvatiti IP adresu računala na kojem se izvodi IoT Edge:
+      * U sustavu Windows 10 slijedite vodič [za pronalaženje IP adrese](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * U sustavu macOS slijedite vodič [o pronalaženju IP adrese na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * U sustavu Linux u vodiču [za pronalaženje IP adrese u Linuxu slijedite odjeljak o pronalaženju privatne IP adrese](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Možete testirati kontejner s lokalnom datotekom pokretanjem sljedeće CURL naredbe:
+1. Spremnik možete testirati lokalnom datotekom tako da pokrenete sljedeću naredbu curl:
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
          --data-binary '@<file_Name>' 
     ```
 
-    Zamijenite `<IP address or name>` IP adresom ili nazivom hosta računala koje pokreće IoT Edge. Zamijenite `<file_Name>` nazivom datoteke za testiranje.
+    Zamijenite `<IP address or name>` IP adresom ili nazivom računala na kojem se izvodi IoT Edge. Zamijenite `<file_Name>` nazivom datoteke koju želite testirati.
 
-    Vidjet ćete rezultate predikcije u izlazu:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Vaš kontejner sada može biti implementiran na vaš IoT Edge uređaj. Za implem
     }
     ```
 
-    > 💁 Ovdje nije potrebno pružiti ključ za predikciju, jer se ne koristi Azure resurs. Umjesto toga, sigurnost bi bila konfigurirana na internoj mreži na temelju internih sigurnosnih potreba, umjesto oslanjanja na javnu endpoint i API ključ.
+    > 💁 Ovdje ne morate navesti ključ za predviđanje jer se ne koristi resurs Azure. Umjesto toga, sigurnost bi se konfigurirala na internoj mreži u skladu s njezinim sigurnosnim potrebama, a ne oslanjanjem na javnu krajnju točku i ključ API-ja.
 
-## Korištenje vašeg IoT Edge uređaja
+## Upotrijebite svoj IoT Edge uređaj
 
-Sada kada je vaš klasifikator slika implementiran na IoT Edge uređaj, možete ga koristiti s vašeg IoT uređaja.
+Sada kada je klasifikator slika implementiran na IoT Edge uređaj, možete ga upotrebljavati sa svog IoT uređaja.
 
-### Zadatak - korištenje vašeg IoT Edge uređaja
+### Zadatak – upotrijebite svoj IoT Edge uređaj
 
-Prođite kroz relevantni vodič za klasifikaciju slika koristeći IoT Edge klasifikator:
+Slijedite odgovarajući vodič za klasifikaciju slika pomoću klasifikatora IoT Edge:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Jednoplano računalo - Raspberry Pi/Virtualni IoT uređaj](single-board-computer.md)
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Jednoplatično računalo – Raspberry Pi/Virtualni IoT uređaj](single-board-computer.md)
 
 ### Ponovno treniranje modela
 
-Jedan od nedostataka pokretanja klasifikatora slika na IoT Edge-u je taj što nisu povezani s vašim Custom Vision projektom. Ako pogledate karticu **Predictions** u Custom Visionu, nećete vidjeti slike koje su klasificirane koristeći klasifikator baziran na Edge-u.
+Jedan od nedostataka pokretanja klasifikatora slika na IoT Edgeu jest to što nisu povezani s vašim projektom u servisu Custom Vision. Ako pogledate karticu **Predviđanja** u servisu Custom Vision, nećete vidjeti slike klasificirane pomoću klasifikatora koji se izvodi na rubnom uređaju.
 
-Ovo je očekivano ponašanje - slike se ne šalju u cloud na klasifikaciju, pa neće biti dostupne u cloudu. Jedna od prednosti korištenja IoT Edge-a je privatnost, osiguravajući da slike ne napuštaju vašu mrežu, druga je mogućnost rada offline, bez oslanjanja na učitavanje slika kada uređaj nema internetsku vezu. Nedostatak je poboljšanje vašeg modela - trebali biste implementirati drugi način pohrane slika koje se mogu ručno re-klasificirati za poboljšanje i ponovno treniranje klasifikatora slika.
+Takvo se ponašanje očekuje – slike se ne šalju u oblak radi klasifikacije, pa ondje neće biti dostupne. Jedna od prednosti upotrebe IoT Edgea jest privatnost jer slike ne napuštaju vašu mrežu; druga je mogućnost rada izvan mreže, pa ne morate slati slike kada uređaj nema internetsku vezu. Nedostatak se odnosi na poboljšavanje modela – morali biste osmisliti drugi način pohrane slika kako bi se one mogle ručno ponovno klasificirati radi poboljšanja i ponovnog treniranja klasifikatora slika.
 
-✅ Razmislite o načinima za učitavanje slika za ponovno treniranje klasifikatora.
+✅ Razmislite o načinima prijenosa slika radi ponovnog treniranja klasifikatora.
 
 ---
 
 ## 🚀 Izazov
 
-Pokretanje AI modela na edge uređajima može biti brže nego u cloudu - mrežni skok je kraći. Također može biti sporije jer hardver koji pokreće model možda nije tako moćan kao cloud.
+Pokretanje modela umjetne inteligencije na rubnim uređajima može biti brže nego u oblaku – mrežna udaljenost je manja. Može biti i sporije jer hardver na kojem se model izvodi možda nije jednako snažan kao oblak.
 
-Napravite mjerenja vremena i usporedite je li poziv vašem edge uređaju brži ili sporiji od poziva cloudu? Razmislite o razlozima za objašnjenje razlike ili nedostatka razlike. Istražite načine za brže pokretanje AI modela na edge-u koristeći specijalizirani hardver.
+Izmjerite vrijeme i usporedite je li poziv vašem rubnom uređaju brži ili sporiji od poziva oblaku. Razmislite o razlozima koji objašnjavaju razliku ili njezin izostanak. Istražite načine ubrzavanja modela umjetne inteligencije na rubu pomoću specijaliziranog hardvera.
 
 ## Kviz nakon predavanja
 
 [Kviz nakon predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-* Pročitajte više o kontejnerima na [stranici o virtualizaciji na razini OS-a na Wikipediji](https://wikipedia.org/wiki/OS-level_virtualization).
-* Pročitajte više o edge računalstvu, s naglaskom na to kako 5G može pomoći u širenju edge računalstva u [članku "Što je edge računalstvo i zašto je važno?" na NetworkWorldu](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Saznajte više o pokretanju AI usluga na IoT Edgeu gledajući [epizodu "Naučite kako koristiti Azure IoT Edge na unaprijed izgrađenoj AI usluzi na Edgeu za detekciju jezika" serijala Learn Live na Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Pročitajte više o spremnicima na stranici [virtualizacije na razini operacijskog sustava na Wikipediji](https://wikipedia.org/wiki/OS-level_virtualization)
+* Pročitajte više o rubnom računarstvu, osobito o tome kako 5G može pomoći u njegovu širenju, u članku [Što je rubno računarstvo i zašto je važno? na NetworkWorldu](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Saznajte više o pokretanju usluga umjetne inteligencije u IoT Edgeu gledajući epizodu [Naučite upotrebljavati Azure IoT Edge s unaprijed izgrađenom uslugom umjetne inteligencije na rubu za prepoznavanje jezika](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Zadatak
 
-[Pokrenite druge usluge na edgeu](assignment.md)
+[Pokrenite druge usluge na rubu](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

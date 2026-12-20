@@ -1,12 +1,12 @@
-# IoT Edgeを実行する仮想マシンを作成する
+# IoT Edge を実行する仮想マシンを作成する
 
-Azureでは、仮想マシンを作成できます。これはクラウド上のコンピュータで、自由に設定を変更し、自分のソフトウェアを実行することができます。
+Azure では、仮想マシンを作成できます。仮想マシンとは、クラウド上のコンピューターで、自由に構成して独自のソフトウェアを実行できます。
 
-> 💁 仮想マシンについて詳しくは、[Wikipediaの仮想マシンページ](https://wikipedia.org/wiki/Virtual_machine)をご覧ください。
+> 仮想マシンについて詳しくは、 [Wikipedia の「仮想マシン」のページ](https://wikipedia.org/wiki/Virtual_machine).
 
-## タスク - IoT Edge仮想マシンをセットアップする
+## タスク - IoT Edge 仮想マシンをセットアップする
 
-1. 以下のコマンドを実行して、Azure IoT Edgeが事前にインストールされた仮想マシンを作成します:
+1. 次のコマンドを実行して、Azure IoT Edge があらかじめインストールされた VM を作成します。
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azureでは、仮想マシンを作成できます。これはクラウド上の
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    `<vm_name>`を仮想マシンの名前に置き換えてください。この名前はグローバルで一意である必要があるため、例えば`fruit-quality-detector-vm-`の後に自分の名前や他の値を付け加えると良いでしょう。
+    次の `<vm_name>` を、この仮想マシンの名前に置き換えます。名前はグローバルに一意である必要があるため、 `fruit-quality-detector-vm-` のように、自分の名前や別の値を末尾に付けてください。
 
-    `<username>`と`<password>`を仮想マシンにログインするためのユーザー名とパスワードに置き換えてください。これらは比較的安全なものである必要があり、admin/passwordのような簡単なものは使用できません。
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    `<connection_string>`を`fruit-quality-detector-edge` IoT Edgeデバイスの接続文字列に置き換えてください。
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    このコマンドは、`DS1 v2`カテゴリの仮想マシンとしてVMを作成します。このカテゴリはマシンの性能を示しており、それに応じてコストが変わります。このVMには1つのCPUと3.5GBのRAMが搭載されています。
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 現在のVMの価格については、[Azure Virtual Machine価格ガイド](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)をご覧ください。
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    VMが作成されると、IoT Edgeランタイムが自動的にインストールされ、`fruit-quality-detector-edge`デバイスとしてIoT Hubに接続するように設定されます。
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. 画像分類器をVMから呼び出すには、VMのIPアドレスまたはDNS名が必要です。以下のコマンドを実行して取得してください:
+1. イメージ分類器を呼び出すには、VM の IP アドレスまたは DNS 名が必要です。次のコマンドを実行して確認します。
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azureでは、仮想マシンを作成できます。これはクラウド上の
                --show-details
     ```
 
-    `PublicIps`フィールドまたは`Fqdns`フィールドの値をコピーしてください。
+    「 `PublicIps` フィールドまたは「 `Fqdns` フィールドの値をコピーします。
 
-1. 仮想マシンは費用がかかります。執筆時点では、DS1 VMは約$0.06/時間の費用がかかります。コストを抑えるために、使用していないときはVMをシャットダウンし、このプロジェクトが終了したら削除してください。
+1. VM の利用には料金がかかります。執筆時点では、DS1 VM の料金は約 $0.06/時間です。コストを抑えるには、使用していないときは VM をシャットダウンし、このプロジェクトが終わったら削除してください。
 
-    VMを毎日特定の時間に自動的にシャットダウンするように設定できます。これにより、シャットダウンを忘れても、自動シャットダウンまでの時間分しか請求されません。以下のコマンドを使用して設定してください:
+    毎日決まった時刻に VM が自動的にシャットダウンするように設定できます。シャットダウンを忘れた場合でも、自動シャットダウンまでの時間を超えて課金されることはありません。次のコマンドを使って設定します。
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ Azureでは、仮想マシンを作成できます。これはクラウド上の
                         --time <shutdown_time_utc>
     ```
 
-    `<vm_name>`を仮想マシンの名前に置き換えてください。
+    次の `<vm_name>` を仮想マシンの名前に置き換えます。
 
-    `<shutdown_time_utc>`をUTC時間でシャットダウンしたい時間に置き換えてください。4桁のHHMM形式で指定します。例えば、UTCの午前0時にシャットダウンしたい場合は`0000`を設定します。アメリカ西海岸の午後7時30分の場合は`0230`（アメリカ西海岸の午後7時30分はUTCの午前2時30分）を使用します。
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. このエッジデバイス上で画像分類器がポート80（標準HTTPポート）で動作します。デフォルトでは、仮想マシンのインバウンドポートはブロックされています。そのため、ポート80を有効にする必要があります。ポートはネットワークセキュリティグループで有効化されるため、まず以下のコマンドを使用してVMのネットワークセキュリティグループ名を確認してください:
+1. イメージ分類器はこのエッジデバイス上で実行され、ポート 80 (標準の HTTP ポート)をリッスンします。既定では、仮想マシンのインバウンドポートはブロックされているため、ポート 80 を有効にする必要があります。ポートはネットワーク セキュリティ グループで有効にするため、まず次のコマンドで VM のネットワーク セキュリティ グループ名を確認します。
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    `Name`フィールドの値をコピーしてください。
+    「 `Name` フィールドの値をコピーします。
 
-1. 以下のコマンドを実行して、ネットワークセキュリティグループにポート80を開くルールを追加してください:
+1. 次のコマンドを実行して、ネットワーク セキュリティ グループにポート 80 を開放するルールを追加します。
 
     ```sh
     az network nsg rule create \
@@ -76,29 +76,33 @@ Azureでは、仮想マシンを作成できます。これはクラウド上の
                         --nsg-name <nsg name>
     ```
 
-    `<nsg name>`を前のステップで取得したネットワークセキュリティグループ名に置き換えてください。
+    次の `<nsg name>` を前の手順で確認したネットワーク セキュリティ グループ名に置き換えます。
 
-### タスク - コストを削減するためのVM管理
+### タスク - コストを削減するために VM を管理する
 
-1. VMを使用していないときはシャットダウンするべきです。以下のコマンドを使用してVMをシャットダウンしてください:
+1. VM を使用していないときは、シャットダウンしてください。VM をシャットダウンするには、次のコマンドを使います。
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    `<vm_name>`を仮想マシンの名前に置き換えてください。
+    次の `<vm_name>` を仮想マシンの名前に置き換えます。
 
-    > 💁 `az vm stop`コマンドもありますが、このコマンドはVMを停止するだけで、コンピュータが割り当てられたままになるため、実行中と同じ料金が発生します。
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. VMを再起動するには、以下のコマンドを使用してください:
+1. VM を再起動するには、次のコマンドを使います。
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    `<vm_name>`を仮想マシンの名前に置き換えてください。
+    次の `<vm_name>` を仮想マシンの名前に置き換えます。
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてお考えください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当社は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

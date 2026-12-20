@@ -1,12 +1,12 @@
-# Kontrol lampu malam Anda melalui Internet - Perangkat Keras IoT Virtual dan Raspberry Pi
+# Kendalikan lampu malam Anda melalui Internet - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Perangkat IoT perlu diprogram agar dapat berkomunikasi dengan *test.mosquitto.org* menggunakan MQTT untuk mengirim nilai telemetri dari pembacaan sensor cahaya, dan menerima perintah untuk mengontrol LED.
+Perangkat IoT perlu diprogram agar dapat berkomunikasi dengan *test.mosquitto.org* menggunakan MQTT untuk mengirim nilai telemetri berupa pembacaan sensor cahaya, dan menerima perintah untuk mengendalikan LED.
 
 Pada bagian pelajaran ini, Anda akan menghubungkan Raspberry Pi atau perangkat IoT virtual ke broker MQTT.
 
 ## Instal paket klien MQTT
 
-Untuk berkomunikasi dengan broker MQTT, Anda perlu menginstal paket pustaka MQTT pip di Pi, atau di lingkungan virtual jika menggunakan perangkat virtual.
+Untuk berkomunikasi dengan broker MQTT, Anda perlu menginstal paket pustaka MQTT pip di Pi atau di lingkungan virtual jika menggunakan perangkat virtual.
 
 ### Tugas
 
@@ -14,7 +14,7 @@ Instal paket pip
 
 1. Buka proyek lampu malam di VS Code.
 
-1. Jika Anda menggunakan perangkat IoT virtual, pastikan terminal menjalankan lingkungan virtual. Jika Anda menggunakan Raspberry Pi, Anda tidak akan menggunakan lingkungan virtual.
+1. Jika menggunakan perangkat IoT virtual, pastikan terminal menjalankan lingkungan virtual. Jika menggunakan Raspberry Pi, Anda tidak akan menggunakan lingkungan virtual.
 
 1. Jalankan perintah berikut untuk menginstal paket MQTT pip:
 
@@ -30,7 +30,7 @@ Perangkat siap diprogram.
 
 Tulis kode perangkat.
 
-1. Tambahkan import berikut di bagian atas `app.py` file:
+1. Tambahkan impor berikut di bagian atas `app.py` file:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -63,9 +63,9 @@ Tulis kode perangkat.
     print("MQTT connected!")
     ```
 
-    Kode ini membuat objek klien menggunakan API callback versi 2 dari Paho, dengan `client_id` diatur ke nama klien unik Anda. Kode ini terhubung ke broker MQTT publik dan memulai loop pemrosesan yang berjalan di thread latar belakang untuk mendengarkan pesan pada topik apa pun yang dilanggani. Paho 2 memerlukan Python 3.7 atau yang lebih baru; gunakan versi Python yang masih didukung.
+    Kode ini membuat objek klien menggunakan API callback versi 2 dari Paho, dengan `client_id` diatur ke nama klien unik Anda. Kode ini terhubung ke broker MQTT publik dan memulai loop pemrosesan yang berjalan di thread latar belakang untuk mendengarkan pesan pada topik yang dilanggani. Paho 2 memerlukan Python 3.7 atau yang lebih baru; gunakan versi Python yang masih didukung.
 
-1. Jalankan kode dengan cara yang sama seperti saat menjalankan kode pada bagian tugas sebelumnya. Jika menggunakan perangkat IoT virtual, pastikan aplikasi CounterFit sedang berjalan dan sensor cahaya serta LED telah dibuat pada pin yang benar.
+1. Jalankan kode dengan cara yang sama seperti saat menjalankan kode dari bagian tugas sebelumnya. Jika Anda menggunakan perangkat IoT virtual, pastikan aplikasi CounterFit berjalan dan sensor cahaya serta LED telah dibuat pada pin yang benar.
 
     ```output
     (.venv) ➜  nightlight python app.py 

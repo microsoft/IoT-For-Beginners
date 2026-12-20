@@ -1,25 +1,27 @@
-# Maloprodaja - korištenje IoT-a za upravljanje razinama zaliha
+# Maloprodaja – korištenje IoT-a za upravljanje zalihama
 
-Posljednja faza prije nego što hrana stigne do potrošača je maloprodaja - tržnice, voćarnice, supermarketi i trgovine koje prodaju proizvode potrošačima. Ove trgovine žele osigurati da imaju proizvode na policama kako bi ih potrošači mogli vidjeti i kupiti.
+Posljednja faza puta hrane do potrošača jest maloprodaja – tržnice, trgovine voćem i povrćem, supermarketi i trgovine koje prodaju svježe namirnice potrošačima. Te trgovine žele osigurati da na policama budu izložene namirnice koje potrošači mogu vidjeti i kupiti.
 
-Jedan od najzahtjevnijih i najdugotrajnijih zadataka u prehrambenim trgovinama, posebno u velikim supermarketima, je osigurati da su police opskrbljene. Provjeravanje pojedinačnih polica kako bi se osiguralo da su praznine popunjene proizvodima iz skladišta.
+Jedan od najzahtjevnijih i najdugotrajnijih ručnih zadataka u trgovinama prehrambenim proizvodima, osobito u velikim supermarketima, jest pobrinuti se da su police opskrbljene. Potrebno je provjeravati pojedinačne police kako bi se praznine popunile namirnicama iz skladišta.
 
-IoT može pomoći u tome, koristeći AI modele koji se pokreću na IoT uređajima za brojanje zaliha, koristeći modele strojnog učenja koji ne samo da klasificiraju slike, već mogu otkriti pojedinačne objekte i brojati ih.
+IoT može pomoći u tome: modeli umjetne inteligencije koji rade na IoT uređajima mogu brojiti zalihe pomoću modela strojnog učenja koji ne samo da klasificiraju slike, nego mogu prepoznati i prebrojiti pojedinačne objekte.
 
-U ove 2 lekcije naučit ćete kako trenirati AI modele temeljene na slikama za brojanje zaliha i pokretati te modele na IoT uređajima.
+U ove ćete 2 lekcije naučiti kako trenirati modele umjetne inteligencije koji broje zalihe na temelju slika te kako ih pokretati na IoT uređajima.
 
-> 💁 Ove lekcije koristit će neke resurse u oblaku. Ako ne završite sve lekcije u ovom projektu, pobrinite se da [očistite svoj projekt](../clean-up.md).
+> 💁 U ovim će se lekcijama upotrebljavati neki resursi u oblaku. Ako ne dovršite sve lekcije u ovom projektu, svakako [počistite svoj projekt](../clean-up.md).
 
 ## Teme
 
-1. [Trenirajte detektor zaliha](./lessons/1-train-stock-detector/README.md)
-1. [Provjerite zalihe s IoT uređaja](./lessons/2-check-stock-device/README.md)
+1. [Treniranje detektora zaliha](./lessons/1-train-stock-detector/README.md)
+1. [Provjera zaliha s IoT uređaja](./lessons/2-check-stock-device/README.md)
 
-## Zasluge
+## Zahvale
 
-Sve lekcije napisane su s ♥️ od strane [Jim Bennett](https://GitHub.com/JimBobBennett)
+Sve je lekcije s ♥️ napisao [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

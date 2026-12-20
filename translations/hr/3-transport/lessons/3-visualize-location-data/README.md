@@ -1,14 +1,14 @@
 # Vizualizacija podataka o lokaciji
 
-![Sketchnote pregled ove lekcije](../../../../../translated_images/hr/lesson-13.a259db1485021be7.webp)
+![Ilustrirani pregled ove lekcije](../../../../../translated_images/hr/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote autorice [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Ilustraciju izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veći prikaz.
 
-Ovaj video pruža pregled Azure Maps s IoT-om, usluge koja će biti obrađena u ovoj lekciji.
+Ovaj video daje pregled usluge Azure Maps s IoT-om, koja će biti obrađena u ovoj lekciji.
 
-[![Azure Maps - Microsoft Azure Enterprise Location Platform](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – Microsoftova platforma za lokacijske usluge za poduzeća](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Kliknite na sliku iznad za gledanje videa
+> 🎥 Kliknite sliku iznad da biste pogledali videozapis
 
 ## Kviz prije predavanja
 
@@ -16,93 +16,93 @@ Ovaj video pruža pregled Azure Maps s IoT-om, usluge koja će biti obrađena u 
 
 ## Uvod
 
-U prethodnoj lekciji naučili ste kako dobiti GPS podatke sa svojih senzora i spremiti ih u oblak u spremnik za pohranu koristeći serverless kod. Sada ćete otkriti kako vizualizirati te točke na Azure karti. Naučit ćete kako stvoriti kartu na web stranici, upoznati se s GeoJSON formatom podataka i kako ga koristiti za iscrtavanje svih prikupljenih GPS točaka na vašoj karti.
+U prethodnoj ste lekciji naučili kako dohvatiti GPS podatke sa senzora i pohraniti ih u spremnik u oblaku pomoću koda bez poslužitelja. Sada ćete otkriti kako vizualizirati te točke na karti Azure. Naučit ćete kako izraditi kartu na web-stranici, upoznati se s formatom podataka GeoJSON i saznati kako ga upotrijebiti za iscrtavanje svih prikupljenih GPS točaka na karti.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Što je vizualizacija podataka](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Usluge karata](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kreiranje Azure Maps resursa](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Prikaz karte na web stranici](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON format](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Iscrtavanje GPS podataka na karti koristeći GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Što je vizualizacija podataka](#what-is-data-visualization)
+* [Kartografske usluge](#map-services)
+* [Stvaranje resursa Azure Maps](#create-an-azure-maps-resource)
+* [Prikaz karte na web-stranici](#show-a-map-on-a-web-page)
+* [Format GeoJSON](#the-geojson-format)
+* [Iscrtavanje GPS podataka na karti pomoću formata GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Ova lekcija uključuje malu količinu HTML-a i JavaScripta. Ako želite naučiti više o web razvoju koristeći HTML i JavaScript, pogledajte [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 U ovoj će lekciji biti potrebno malo HTML-a i JavaScripta. Ako želite saznati više o web-razvoju pomoću HTML-a i JavaScripta, pogledajte tečaj [Web-razvoj za početnike](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Što je vizualizacija podataka
 
-Vizualizacija podataka, kako i samo ime sugerira, odnosi se na prikazivanje podataka na način koji ljudima olakšava razumijevanje. Obično se povezuje s grafikonima i dijagramima, ali zapravo uključuje bilo koji način slikovitog prikazivanja podataka kako bi se ljudima omogućilo bolje razumijevanje i donošenje odluka.
+Vizualizacija podataka, kao što i samo ime govori, podrazumijeva prikaz podataka na načine koji ljudima olakšavaju njihovo razumijevanje. Obično se povezuje s grafikonima i dijagramima, ali obuhvaća svaki slikovni prikaz podataka koji ljudima pomaže ne samo da ih bolje razumiju nego i da donose odluke.
 
-Uzmimo jednostavan primjer - u projektu farme prikupljali ste podatke o vlažnosti tla. Tablica podataka o vlažnosti tla prikupljenih svakog sata za 1. lipnja 2021. mogla bi izgledati ovako:
+Uzmimo jednostavan primjer: u projektu s poljoprivrednim gospodarstvom zabilježili ste postavke vlažnosti tla. Tablica s podacima o vlažnosti tla prikupljenima svakog sata 1. lipnja 2021. mogla bi izgledati ovako:
 
-| Datum            | Očitavanje |
-| ---------------- | ---------: |
-| 01/06/2021 00:00 |       257 |
-| 01/06/2021 01:00 |       268 |
-| 01/06/2021 02:00 |       295 |
-| 01/06/2021 03:00 |       305 |
-| 01/06/2021 04:00 |       325 |
-| 01/06/2021 05:00 |       359 |
-| 01/06/2021 06:00 |       398 |
-| 01/06/2021 07:00 |       410 |
-| 01/06/2021 08:00 |       429 |
-| 01/06/2021 09:00 |       451 |
-| 01/06/2021 10:00 |       460 |
-| 01/06/2021 11:00 |       452 |
-| 01/06/2021 12:00 |       420 |
-| 01/06/2021 13:00 |       408 |
-| 01/06/2021 14:00 |       431 |
-| 01/06/2021 15:00 |       462 |
-| 01/06/2021 16:00 |       432 |
-| 01/06/2021 17:00 |       402 |
-| 01/06/2021 18:00 |       387 |
-| 01/06/2021 19:00 |       360 |
-| 01/06/2021 20:00 |       358 |
-| 01/06/2021 21:00 |       354 |
-| 01/06/2021 22:00 |       356 |
-| 01/06/2021 23:00 |       362 |
+| Datum             | Očitanje |
+| ---------------- | ------: |
+| 01/06/2021 00:00 |     257 |
+| 01/06/2021 01:00 |     268 |
+| 01/06/2021 02:00 |     295 |
+| 01/06/2021 03:00 |     305 |
+| 01/06/2021 04:00 |     325 |
+| 01/06/2021 05:00 |     359 |
+| 01/06/2021 06:00 |     398 |
+| 01/06/2021 07:00 |     410 |
+| 01/06/2021 08:00 |     429 |
+| 01/06/2021 09:00 |     451 |
+| 01/06/2021 10:00 |     460 |
+| 01/06/2021 11:00 |     452 |
+| 01/06/2021 12:00 |     420 |
+| 01/06/2021 13:00 |     408 |
+| 01/06/2021 14:00 |     431 |
+| 01/06/2021 15:00 |     462 |
+| 01/06/2021 16:00 |     432 |
+| 01/06/2021 17:00 |     402 |
+| 01/06/2021 18:00 |     387 |
+| 01/06/2021 19:00 |     360 |
+| 01/06/2021 20:00 |     358 |
+| 01/06/2021 21:00 |     354 |
+| 01/06/2021 22:00 |     356 |
+| 01/06/2021 23:00 |     362 |
 
-Kao ljudima, razumijevanje ovih podataka može biti teško. To je zid brojeva bez ikakvog značenja. Kao prvi korak u vizualizaciji ovih podataka, mogu se iscrtati na linijskom grafikonu:
+Ljudima može biti teško razumjeti te podatke. To je hrpa brojeva bez ikakvog značenja. Kao prvi korak u vizualizaciji tih podataka možemo ih prikazati na linijskom grafikonu:
 
-![Linijski grafikon gore navedenih podataka](../../../../../translated_images/hr/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Linijski grafikon prethodnih podataka](../../../../../translated_images/hr/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Ovo se može dodatno poboljšati dodavanjem linije koja označava kada je automatski sustav za zalijevanje uključen pri očitanju vlažnosti tla od 450:
+Ovaj se prikaz može dodatno poboljšati dodavanjem crte koja označava kada se automatski sustav za zalijevanje uključio pri očitanju vlažnosti tla od 450:
 
-![Linijski grafikon vlažnosti tla s linijom na 450](../../../../../translated_images/hr/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Linijski grafikon vlažnosti tla s crtom na vrijednosti 450](../../../../../translated_images/hr/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Ovaj grafikon vrlo brzo pokazuje ne samo razine vlažnosti tla, već i točke kada je sustav za zalijevanje uključen.
+Ovaj grafikon odmah pokazuje ne samo kolika je bila vlažnost tla nego i točke u kojima se uključio sustav za zalijevanje.
 
-Grafikoni nisu jedini alat za vizualizaciju podataka. IoT uređaji koji prate vremenske uvjete mogu imati web ili mobilne aplikacije koje vizualiziraju vremenske uvjete koristeći simbole, poput simbola oblaka za oblačne dane, simbola kišnog oblaka za kišne dane i slično. Postoji ogroman broj načina za vizualizaciju podataka, neki ozbiljni, neki zabavni.
+Grafikoni nisu jedini alat za vizualizaciju podataka. IoT uređaji koji prate vremenske prilike mogu imati web-aplikacije ili mobilne aplikacije koje prikazuju vremenske uvjete pomoću simbola, primjerice simbola oblaka za oblačne dane, kišnog oblaka za kišne dane i tako dalje. Podatke je moguće vizualizirati na bezbroj načina, neki su ozbiljni, a neki zabavni.
 
 ✅ Razmislite o načinima na koje ste vidjeli vizualizirane podatke. Koje su metode bile najjasnije i omogućile vam najbrže donošenje odluka?
 
-Najbolje vizualizacije omogućuju ljudima brzo donošenje odluka. Na primjer, zid s mnoštvom mjerača koji prikazuju razne očitanja industrijskih strojeva teško je obraditi, ali trepćuće crveno svjetlo kada nešto pođe po zlu omogućuje čovjeku donošenje odluke. Ponekad je najbolja vizualizacija trepćuće svjetlo!
+Najbolje vizualizacije omogućuju ljudima brzo donošenje odluka. Primjerice, teško je obraditi sve pokazivače na ploči koji prikazuju različita očitanja industrijskih strojeva, no trepćuće crveno svjetlo koje se upali kada nešto pođe po zlu omogućuje čovjeku da donese odluku. Ponekad je trepćuće svjetlo najbolji način vizualizacije!
 
-Kada radite s GPS podacima, najjasnija vizualizacija može biti iscrtavanje podataka na karti. Karta koja prikazuje dostavna vozila, na primjer, može pomoći radnicima u pogonu da vide kada će vozila stići. Ako ta karta prikazuje više od samih slika vozila na njihovim trenutnim lokacijama, već daje i informacije o sadržaju vozila, tada radnici u pogonu mogu planirati u skladu s tim - ako vide rashladno vozilo u blizini, znaju da trebaju pripremiti prostor u hladnjaku.
+Pri radu s GPS podacima najjasniji prikaz može biti njihovo iscrtavanje na karti. Primjerice, karta s dostavnim kamionima može radnicima u pogonu za preradu pokazati kada će kamioni stići. Ako karta prikazuje više od samih slika kamiona na njihovim trenutačnim lokacijama i daje i predodžbu o sadržaju kamiona, radnici u pogonu mogu se pripremiti u skladu s tim – ako vide da je kamion hladnjača u blizini, znaju da trebaju osloboditi prostor u hladnjaku.
 
-## Usluge karata
+## Kartografske usluge
 
-Rad s kartama je zanimljiv zadatak, a postoji mnogo opcija poput Bing Maps, Leaflet, Open Street Maps i Google Maps. U ovoj lekciji naučit ćete o [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) i kako oni mogu prikazati vaše GPS podatke.
+Rad s kartama zanimljiv je zadatak, a na raspolaganju je velik izbor usluga kao što su Bing Maps, Leaflet, Open Street Maps i Google Maps. U ovoj ćete lekciji upoznati [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) i način na koji može prikazati vaše GPS podatke.
 
-![Azure Maps logo](../../../../../translated_images/hr/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Logotip usluge Azure Maps](../../../../../translated_images/hr/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps je "zbirka geoprostornih usluga i SDK-ova koji koriste svježe podatke o kartama kako bi pružili geografski kontekst za web i mobilne aplikacije." Programerima su dostupni alati za stvaranje lijepih, interaktivnih karata koje mogu, primjerice, pružiti preporučene prometne rute, informacije o prometnim incidentima, unutarnju navigaciju, mogućnosti pretraživanja, informacije o nadmorskoj visini, vremenske usluge i još mnogo toga.
+Azure Maps je „zbirka geoprostornih usluga i SDK-ova koji upotrebljavaju aktualne kartografske podatke za pružanje geografskog konteksta web-aplikacijama i mobilnim aplikacijama”. Razvojni inženjeri dobivaju alate za izradu lijepih interaktivnih karata koje mogu, primjerice, ponuditi preporučene rute u prometu, pružiti informacije o prometnim incidentima, unutarnju navigaciju, mogućnosti pretraživanja, podatke o nadmorskoj visini i vremenske usluge.
 
-✅ Eksperimentirajte s nekim [primjerima koda za karte](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Isprobajte neke [primjere koda za karte](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Možete prikazati karte kao prazno platno, pločice, satelitske slike, satelitske slike s ucrtanim cestama, razne vrste sivih karata, karte s osjenčanim reljefom za prikaz nadmorske visine, karte noćnog prikaza i karte visokog kontrasta. Možete dobiti ažuriranja u stvarnom vremenu na svojim kartama integrirajući ih s [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Možete kontrolirati ponašanje i izgled svojih karata omogućavanjem raznih kontrola koje omogućuju karti da reagira na događaje poput štipanja, povlačenja i klikanja. Kako biste kontrolirali izgled svoje karte, možete dodati slojeve koji uključuju mjehuriće, linije, poligone, toplinske karte i još mnogo toga. Koji stil karte implementirati ovisi o vašem izboru SDK-a.
+Karte možete prikazivati kao prazno platno, pločice, satelitske snimke, satelitske snimke s ucrtanim cestama, različite vrste karata u sivim tonovima, karte s reljefnim sjenčanjem za prikaz nadmorske visine, karte s noćnim prikazom i karte visokog kontrasta. Ažuriranja karata u stvarnom vremenu možete dobivati njihovom integracijom s uslugom [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Ponašanje i izgled karata možete kontrolirati omogućivanjem različitih kontrola koje karti omogućuju reagiranje na događaje kao što su štipanje, povlačenje i klik. Da biste upravljali izgledom karte, možete dodati slojeve s kružićima, crtama, poligonima, toplinskim kartama i drugim elementima. Odabir stila karte ovisi o SDK-u koji odaberete.
 
-Azure Maps API-je možete koristiti putem [REST API-ja](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK-a](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) ili, ako gradite mobilnu aplikaciju, [Android SDK-a](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Azure Maps API-jima možete pristupiti pomoću [REST API-ja](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK-a](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)ili, ako izrađujete mobilnu aplikaciju, pomoću [Android SDK-a](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-U ovoj lekciji koristit ćete web SDK za crtanje karte i prikazivanje puta GPS lokacija vašeg senzora.
+U ovoj ćete lekciji upotrijebiti web SDK za iscrtavanje karte i prikaz putanje GPS lokacije senzora.
 
-## Kreiranje Azure Maps resursa
+## Stvaranje resursa Azure Maps
 
-Prvi korak je kreiranje Azure Maps računa.
+Prvi je korak stvaranje računa za Azure Maps.
 
-### Zadatak - kreiranje Azure Maps resursa
+### Zadatak – stvaranje resursa Azure Maps
 
-1. Pokrenite sljedeću naredbu iz svog Terminala ili Command Prompt-a kako biste kreirali Azure Maps resurs u svojoj `gps-sensor` grupi resursa:
+1. Pokrenite sljedeću naredbu u terminalu ili naredbenom retku da biste stvorili resurs Azure Maps u svojoj `gps-sensor` grupi resursa:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Prvi korak je kreiranje Azure Maps računa.
                            --sku S1
     ```
 
-    Ovo će kreirati Azure Maps resurs nazvan `gps-sensor`. Korišteni sloj je `S1`, koji je plaćeni sloj koji uključuje niz značajki, ali s velikodušnim brojem besplatnih poziva.
+    Time će se stvoriti resurs Azure Maps pod nazivom `gps-sensor`. Upotrijebljena je razina `S1`, plaćena razina koja obuhvaća niz značajki, ali uključuje i velik broj besplatnih poziva.
 
-    > 💁 Za pregled troškova korištenja Azure Maps, pogledajte [stranicu s cijenama Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Trebat će vam API ključ za resurs karata. Koristite sljedeću naredbu za dobivanje ovog ključa:
+1. Trebat će vam API ključ za resurs karata. Upotrijebite sljedeću naredbu da biste dohvatili taj ključ:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Prvi korak je kreiranje Azure Maps računa.
                               --output table
     ```
 
-    Zabilježite vrijednost `PrimaryKey`.
+    Kopirajte `PrimaryKey` vrijednost.
 
-## Prikaz karte na web stranici
+## Prikaz karte na web-stranici
 
-Sada možete prijeći na sljedeći korak, a to je prikazivanje karte na web stranici. Koristit ćemo samo jednu `html` datoteku za vašu malu web aplikaciju; imajte na umu da će u produkcijskom ili timskom okruženju vaša web aplikacija vjerojatno imati više dijelova!
+Sada možete prijeći na sljedeći korak, a to je prikaz karte na web-stranici. Upotrijebit ćemo samo jednu `html` datoteku za vašu malu web-aplikaciju; imajte na umu da će vaša web-aplikacija u produkcijskom ili timskom okruženju vjerojatno imati više komponenti!
 
-### Zadatak - prikaz karte na web stranici
+### Zadatak – prikaz karte na web-stranici
 
-1. Kreirajte datoteku pod nazivom `index.html` u nekoj mapi na svom lokalnom računalu. Dodajte HTML oznake za prikaz karte:
+1. Na računalu stvorite datoteku pod nazivom index.html. Dodajte HTML oznake za prikaz karte:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Sada možete prijeći na sljedeći korak, a to je prikazivanje karte na web stra
     </html>
     ```
 
-    Karta će se učitati u `myMap` `div`. Nekoliko stilova omogućuje joj da zauzme širinu i visinu stranice.
+    Karta će se učitati u elementu `myMap` `div`. Nekoliko stilova omogućuje joj da zauzme širinu i visinu stranice.
 
-    > 🎓 `div` je dio web stranice koji se može imenovati i stilizirati.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Ispod otvarajuće `<head>` oznake, dodajte vanjski stilopis za kontrolu prikaza karte i vanjsku skriptu iz Web SDK-a za upravljanje njenim ponašanjem:
+1. Ispod početne oznake `<head>` dodajte vanjsku tablicu stilova za upravljanje prikazom karte i vanjsku skriptu iz web SDK-a za upravljanje njezinim ponašanjem:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Ovaj stilopis sadrži postavke za izgled karte, a datoteka sa skriptom sadrži kod za učitavanje karte. Dodavanje ovog koda slično je uključivanju C++ zaglavnih datoteka ili uvozu Python modula.
+    Ova tablica stilova sadrži postavke izgleda karte, a datoteka skripte sadrži kod za učitavanje karte. Dodavanje ovog koda slično je uključivanju datoteka zaglavlja C++-a ili uvozu modula Pythona.
 
-1. Ispod te skripte, dodajte blok skripte za pokretanje karte.
+1. Ispod te skripte dodajte blok skripte za pokretanje karte.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Sada možete prijeći na sljedeći korak, a to je prikazivanje karte na web stra
     </script>
     ```
 
-    Zamijenite `<subscription_key>` s API ključem za vaš Azure Maps račun.
+    Zamijenite `<subscription_key>` API ključem za svoj račun za Azure Maps.
 
-    Ako otvorite svoju `index.html` stranicu u web pregledniku, trebali biste vidjeti kartu učitanu i fokusiranu na područje Seattlea.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Karta koja prikazuje Seattle, grad u saveznoj državi Washington, SAD](../../../../../translated_images/hr/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/hr/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Eksperimentirajte s parametrima za zumiranje i centriranje kako biste promijenili prikaz karte. Možete dodati različite koordinate koje odgovaraju širini i dužini vaših podataka kako biste ponovno centrirali kartu.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Bolji način za rad s web aplikacijama lokalno je instalacija [http-server](https://www.npmjs.com/package/http-server). Trebat će vam [node.js](https://nodejs.org/) i [npm](https://www.npmjs.com/) instalirani prije korištenja ovog alata. Nakon što su ti alati instalirani, možete navigirati do lokacije svoje `index.html` datoteke i upisati `http-server`. Web aplikacija će se otvoriti na lokalnom web poslužitelju [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Bolji način lokalnog rada s web-aplikacijama jest instalirati [http-server](https://www.npmjs.com/package/http-server). Trebat će vam [node.js](https://nodejs.org/) i [npm](https://www.npmjs.com/) instalirani prije upotrebe tog alata. Nakon instaliranja tih alata možete otvoriti lokaciju svoje `index.html` datoteke i upisati `http-server`. Web-aplikacija otvorit će se na lokalnom web-poslužitelju [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## GeoJSON format
+## Format GeoJSON
 
-Sada kada imate svoju web aplikaciju s prikazanom kartom, trebate izvući GPS podatke iz svog spremnika za pohranu i prikazati ih u sloju markera na vrhu karte. Prije nego što to učinimo, pogledajmo [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format koji zahtijeva Azure Maps.
+Sada kada ste pripremili web-aplikaciju i prikazali kartu, trebate izdvojiti GPS podatke iz računa za pohranu i prikazati ih na sloju oznaka iznad karte. Prije nego što to učinimo, pogledajmo format [GeoJSON](https://wikipedia.org/wiki/GeoJSON) koji je potreban za Azure Maps.
 
-[GeoJSON](https://geojson.org/) je otvoreni standard JSON specifikacije s posebnim formatiranjem dizajniranim za rukovanje geografskim podacima. Možete ga proučiti testiranjem uzoraka podataka koristeći [geojson.io](https://geojson.io), koji je također koristan alat za otklanjanje pogrešaka u GeoJSON datotekama.
+[GeoJSON](https://geojson.org/) otvorena je standardna specifikacija JSON-a s posebnim oblikovanjem namijenjenim obradi geografskih podataka. Možete se upoznati s njom testiranjem oglednih podataka na stranici [geojson.io](https://geojson.io), koja je također koristan alat za otklanjanje pogrešaka u datotekama GeoJSON.
 
-Uzorak GeoJSON podataka izgleda ovako:
+Ogledni podaci GeoJSON izgledaju ovako:
 
 ```json
 {
@@ -217,24 +217,25 @@ Uzorak GeoJSON podataka izgleda ovako:
 }
 ```
 
-Posebno je zanimljiv način na koji su podaci ugniježđeni kao `Feature` unutar `FeatureCollection`. Unutar tog objekta nalazi se `geometry` s `coordinates` koji označavaju geografsku dužinu i širinu.
+Posebno je zanimljiv način na koji su podaci ugniježđeni kao `Feature` unutar `FeatureCollection`. Unutar tog objekta nalaze se `geometry` s `coordinates` koji označavaju geografsku širinu i dužinu.
 
-✅ Kada gradite svoj GeoJSON, obratite pažnju na redoslijed `latitude` i `longitude` u objektu, inače se vaše točke neće pojaviti na pravom mjestu! GeoJSON očekuje podatke u redoslijedu `lon,lat` za točke, a ne `lat,lon`.
+✅ Pri izradi GeoJSON-a obratite pozornost na redoslijed `latitude` i `longitude` u objektu jer se u suprotnom vaše točke neće prikazati na pravom mjestu! GeoJSON za točke očekuje podatke ovim redoslijedom: `lon,lat` a ne ovim: `lat,lon`.
 
-`Geometry` može imati različite tipove, poput jedne točke ili poligona. U ovom primjeru, to je točka s dvije specificirane koordinate, geografskom dužinom i širinom.
-✅ Azure Maps podržava standardni GeoJSON uz neke [napredne značajke](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), uključujući mogućnost crtanja krugova i drugih geometrijskih oblika.
+`Geometry` može imati različite vrste geometrije, kao što su jedna točka ili poligon. U ovom je primjeru riječ o točki s navedenim dvjema koordinatama: dužinom i širinom.
 
-## Prikaz GPS podataka na karti koristeći GeoJSON
+✅ Azure Maps podržava standardni GeoJSON, ali i neke [dodatne značajke](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) uključujući mogućnost iscrtavanja krugova i drugih geometrijskih oblika.
 
-Sada ste spremni koristiti podatke iz pohrane koju ste izgradili u prethodnoj lekciji. Podsjetimo, podaci su pohranjeni kao niz datoteka u blob pohrani, pa ćete morati dohvatiti te datoteke i obraditi ih kako bi Azure Maps mogao koristiti te podatke.
+## Iscrtavanje GPS podataka na karti pomoću formata GeoJSON
 
-### Zadatak - konfiguriranje pohrane za pristup s web stranice
+Sada ste spremni dohvatiti podatke iz pohrane koju ste postavili u prethodnoj lekciji. Podsjetimo, podaci su pohranjeni u više datoteka u spremištu blobova, pa ćete morati dohvatiti datoteke i raščlaniti ih kako bi Azure Maps mogao upotrijebiti podatke.
 
-Ako pokušate pristupiti svojoj pohrani kako biste dohvatili podatke, mogli biste se iznenaditi kada vidite pogreške u konzoli vašeg preglednika. To je zato što trebate postaviti dozvole za [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) na ovoj pohrani kako biste omogućili vanjskim web aplikacijama da čitaju njezine podatke.
+### Zadatak – konfiguriranje pohrane za pristup s web-stranice
 
-> 🎓 CORS označava "Cross-Origin Resource Sharing" i obično ga je potrebno eksplicitno postaviti u Azureu iz sigurnosnih razloga. Sprječava neželjene stranice da pristupe vašim podacima.
+Ako uputite poziv svojoj pohrani da biste dohvatili podatke, možda ćete se iznenaditi kad u konzoli preglednika vidite pogreške. To je zato što morate postaviti dopuštenja za [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) u toj pohrani kako biste vanjskim web-aplikacijama omogućili čitanje njezinih podataka.
 
-1. Pokrenite sljedeću naredbu kako biste omogućili CORS:
+> 🎓 CORS je kratica za „dijeljenje resursa s različitih izvora” (Cross-Origin Resource Sharing) i obično ga je potrebno izričito postaviti u Azureu iz sigurnosnih razloga. Time se sprječava pristup vašim podacima sa stranica kojima to ne želite omogućiti.
+
+1. Pokrenite sljedeću naredbu da biste omogućili CORS:
 
     ```sh
     az storage cors add --methods GET \
@@ -244,11 +245,11 @@ Ako pokušate pristupiti svojoj pohrani kako biste dohvatili podatke, mogli bist
                         --account-key <key1>
     ```
 
-    Zamijenite `<storage_name>` nazivom vašeg računa za pohranu. Zamijenite `<key1>` ključem računa za vašu pohranu.
+    Zamijenite `<storage_name>` nazivom svojeg računa za pohranu. Zamijenite `<key1>` ključem računa za pohranu.
 
-    Ova naredba omogućuje bilo kojoj web stranici (zvjezdica `*` označava bilo koju) da napravi *GET* zahtjev, odnosno da dobije podatke iz vašeg računa za pohranu. `--services b` znači da se ovo postavljanje primjenjuje samo na blobove.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Zadatak - učitavanje GPS podataka iz pohrane
+### Zadatak – učitajte GPS podatke iz pohrane
 
 1. Zamijenite cijeli sadržaj funkcije `init` sljedećim kodom:
 
@@ -281,17 +282,17 @@ Ako pokušate pristupiti svojoj pohrani kako biste dohvatili podatke, mogli bist
     })
     ```
 
-    Zamijenite `<storage_name>` nazivom vašeg računa za pohranu. Zamijenite `<subscription_key>` API ključem za vaš Azure Maps račun.
+    Zamijenite `<storage_name>` nazivom svojeg računa za pohranu. Zamijenite `<subscription_key>` API ključem svojeg računa za Azure Maps.
 
-    Ovdje se događa nekoliko stvari. Prvo, kod dohvaća vaše GPS podatke iz vašeg blob spremnika koristeći URL endpoint koji se gradi pomoću naziva vašeg računa za pohranu. Ovaj URL dohvaća podatke iz `gps-data`, što označava da je vrsta resursa spremnik (`restype=container`), i navodi informacije o svim blobovima. Ovaj popis neće vratiti same blobove, već će vratiti URL za svaki blob koji se može koristiti za učitavanje podataka iz bloba.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Ovaj URL možete staviti u svoj preglednik kako biste vidjeli detalje o svim blobovima u vašem spremniku. Svaka stavka imat će svojstvo `Url` koje također možete učitati u pregledniku kako biste vidjeli sadržaj bloba.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Kod zatim učitava svaki blob, pozivajući funkciju `loadJSON`, koju ćete kreirati u sljedećem koraku. Zatim kreira kontrolu karte i dodaje kod u događaj `ready`. Ovaj događaj se poziva kada se karta prikaže na web stranici.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Događaj `ready` kreira izvor podataka za Azure Maps - spremnik koji sadrži GeoJSON podatke koji će kasnije biti popunjeni. Ovaj izvor podataka se zatim koristi za kreiranje sloja mjehurića - to jest skupa krugova na karti centriranih oko svake točke u GeoJSON-u.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Dodajte funkciju `loadJSON` u svoj blok skripte, ispod funkcije `init`:
+1. Dodajte funkciju `loadJSON` u blok skripte, ispod funkcije `init` :
 
     ```javascript
     var map, features;
@@ -314,37 +315,39 @@ Ako pokušate pristupiti svojoj pohrani kako biste dohvatili podatke, mogli bist
     }    
     ```
 
-    Ova funkcija se poziva od strane rutine za dohvaćanje kako bi obradila JSON podatke i pretvorila ih u format koji se čita kao geografske koordinate (dužina i širina) u GeoJSON-u. 
-    Nakon obrade, podaci se postavljaju kao dio GeoJSON `Feature`. Karta će se inicijalizirati i mali mjehurići će se pojaviti duž puta koji vaši podaci prikazuju:
+    Ovu funkciju poziva rutina fetch da bi obradila JSON podatke i pretvorila ih u koordinate zemljopisne dužine i širine u obliku geoJSON.
+    Nakon raščlambe podaci se postavljaju kao dio geoJSON `Feature`. Karta će se inicijalizirati, a male će se mjehuriće pojaviti duž putanje koju prikazuju vaši podaci:
 
-1. Učitajte HTML stranicu u svoj preglednik. Stranica će učitati kartu, zatim učitati sve GPS podatke iz pohrane i prikazati ih na karti.
+1. Učitajte HTML stranicu u pregledniku. Učitat će se karta, zatim svi GPS podaci iz pohrane, koji će se ucrtati na kartu.
 
-    ![Karta Saint Edward State Parka blizu Seattlea, s krugovima koji prikazuju put oko ruba parka](../../../../../translated_images/hr/map-path.896832e72dc696ff.webp)
+    ![Karta državnog parka Saint Edward u blizini Seattlea s kružićima koji prikazuju putanju oko ruba parka](../../../../../translated_images/hr/map-path.896832e72dc696ff.webp)
 
-> 💁 Ovaj kod možete pronaći u [code](../../../../../3-transport/lessons/3-visualize-location-data/code) mapi.
+> 💁 Ovaj kod možete pronaći u mapi [koda](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Izazov
 
-Lijepo je moći prikazati statične podatke na karti kao oznake. Možete li unaprijediti ovu web aplikaciju kako biste dodali animaciju i prikazali put oznaka tijekom vremena, koristeći JSON datoteke s vremenskim oznakama? Evo [nekih primjera](https://azuremapscodesamples.azurewebsites.net/) korištenja animacije unutar karata.
+Lijepo je moći prikazati statične podatke na karti kao oznake. Možete li poboljšati ovu web-aplikaciju dodavanjem animacije i prikazom putanje oznaka tijekom vremena pomoću JSON datoteka s vremenskim oznakama? Evo [nekoliko primjera](https://azuremapscodesamples.azurewebsites.net/) upotrebe animacije na kartama.
 
 ## Kviz nakon predavanja
 
 [Kviz nakon predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Azure Maps je posebno koristan za rad s IoT uređajima.
+Azure Maps osobito je koristan za rad s IoT uređajima.
 
-* Istražite neke od primjena u [dokumentaciji Azure Maps na Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Produbite svoje znanje o izradi karata i točkama puta s [modulom za samostalno učenje "create your first route finding app with Azure Maps" na Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Istražite neke od primjena u [dokumentaciji za Azure Maps na Microsoft Learn](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Produbite svoje znanje o izradi karata i međutočkama uz [modul za samostalno učenje na Microsoft Learn: izradite svoju prvu aplikaciju za pronalaženje ruta pomoću Azure Maps](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Zadatak
 
-[Postavite svoju aplikaciju](assignment.md)
+[Implementirajte svoju aplikaciju](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

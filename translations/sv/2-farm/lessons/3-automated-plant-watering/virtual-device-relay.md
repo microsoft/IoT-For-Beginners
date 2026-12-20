@@ -1,66 +1,66 @@
-# Styr ett relä - Virtuell IoT-hårdvara
+# Styr ett relä – virtuell IoT-maskinvara
 
-I den här delen av lektionen kommer du att lägga till ett relä till din virtuella IoT-enhet, utöver fuktighetssensorn för jord, och styra det baserat på jordens fuktighetsnivå.
+I den här delen av lektionen lägger du till ett relä till din virtuella IoT-enhet, utöver jordfuktighetssensorn, och styr det utifrån jordfuktighetsnivån.
 
-## Virtuell hårdvara
+## Virtuell maskinvara
 
-Den virtuella IoT-enheten kommer att använda ett simulerat Grove-relä. Detta gör att labbet liknar användningen av en Raspberry Pi med ett fysiskt Grove-relä.
+Den virtuella IoT-enheten använder ett simulerat Grove-relä. Det innebär att det här labbmomentet fungerar på samma sätt som med en Raspberry Pi och ett fysiskt Grove-relä.
 
-På en fysisk IoT-enhet skulle reläet vara ett normalt öppet relä (vilket innebär att utgångskretsen är öppen eller frånkopplad när ingen signal skickas till reläet). Ett sådant relä kan hantera utgångskretsar upp till 250V och 10A.
+I en fysisk IoT-enhet skulle reläet vara ett normalt öppet relä (vilket innebär att utgångskretsen är öppen eller frånkopplad när ingen signal skickas till reläet). Ett sådant relä kan hantera utgångskretsar på upp till 250 V och 10 A.
 
 ### Lägg till reläet i CounterFit
 
-För att använda ett virtuellt relä behöver du lägga till det i CounterFit-appen.
+Om du vill använda ett virtuellt relä måste du lägga till det i CounterFit-appen
 
 #### Uppgift
 
 Lägg till reläet i CounterFit-appen.
 
-1. Öppna projektet `soil-moisture-sensor` från förra lektionen i VS Code om det inte redan är öppet. Du kommer att lägga till detta projekt.
+1. Öppna `soil-moisture-sensor` projektet från den förra lektionen i VS Code om det inte redan är öppet. Du kommer att lägga till kod i det här projektet.
 
-1. Se till att CounterFit-webbappen körs.
+1. Kontrollera att CounterFit-webbappen körs
 
 1. Skapa ett relä:
 
-    1. I rutan *Create actuator* i panelen *Actuators*, öppna rullgardinsmenyn *Actuator type* och välj *Relay*.
+    1. I rutan *Skapa ställdon* i rutan *Ställdon* panelen öppnar du rullgardinsmenyn *Typ av ställdon* och väljer *Relä*.
 
-    1. Ställ in *Pin* till *5*.
+    1. Ställ in *stiftet* på *5*
 
-    1. Välj knappen **Add** för att skapa reläet på Pin 5.
+    1. Välj knappen **Lägg till** för att skapa reläet på stift 5
 
     ![Reläinställningarna](../../../../../translated_images/sv/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Reläet kommer att skapas och visas i listan över aktuatorer.
+    Reläet skapas och visas i listan över ställdon.
 
-    ![Reläet skapat](../../../../../translated_images/sv/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![Det skapade reläet](../../../../../translated_images/sv/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## Programmera reläet
 
-Appen för jordfuktighetssensorn kan nu programmeras för att använda det virtuella reläet.
+Jordfuktighetssensorappen kan nu programmeras att använda det virtuella reläet.
 
 ### Uppgift
 
 Programmera den virtuella enheten.
 
-1. Öppna projektet `soil-moisture-sensor` från förra lektionen i VS Code om det inte redan är öppet. Du kommer att lägga till detta projekt.
+1. Öppna `soil-moisture-sensor` projektet från den förra lektionen i VS Code om det inte redan är öppet. Du kommer att lägga till kod i det här projektet.
 
-1. Lägg till följande kod i filen `app.py` under de befintliga importerna:
+1. Lägg till följande kod i `app.py` filen efter de befintliga importerna:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Denna rad importerar `GroveRelay` från Grove Python-shim-biblioteken för att interagera med det virtuella Grove-reläet.
+    Den här satsen importerar `GroveRelay` från Grove Python shim-biblioteken för att kommunicera med det virtuella Grove-reläet.
 
-1. Lägg till följande kod under deklarationen av klassen `ADC` för att skapa en instans av `GroveRelay`:
+1. Lägg till följande kod efter deklarationen av `ADC` klassen för att skapa en instans av `GroveRelay` klassen:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Detta skapar ett relä som använder pin **5**, den pin du anslöt reläet till.
+    Det här skapar ett relä med stift **5**, , det stift som du anslöt reläet till.
 
-1. För att testa att reläet fungerar, lägg till följande kod i loopen `while True:`:
+1. Om du vill testa att reläet fungerar lägger du till följande i `while True:` loopen:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Programmera den virtuella enheten.
     relay.off()
     ```
 
-    Koden slår på reläet, väntar 0,5 sekunder och stänger sedan av reläet.
+    Koden slår på reläet, väntar 0,5 sekunder och slår sedan av reläet.
 
-1. Kör Python-appen. Reläet kommer att slå på och av var 10:e sekund, med en halv sekunds fördröjning mellan att slå på och av. Du kommer att se det virtuella reläet i CounterFit-appen stängas och öppnas när reläet slås på och av.
+1. Kör Python-appen. Reläet slås på och av var tionde sekund, med en halv sekunds fördröjning mellan påslagning och avstängning. Du ser hur det virtuella reläet i CounterFit stängs och öppnas när reläet slås på och av.
 
     ![Det virtuella reläet slås på och av](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Styr reläet med jordfuktighet
+## Styr reläet utifrån jordfuktigheten
 
-Nu när reläet fungerar kan det styras baserat på avläsningar från jordfuktighetssensorn.
+Nu när reläet fungerar kan det styras utifrån avläsningarna av jordfuktigheten.
 
 ### Uppgift
 
 Styr reläet.
 
-1. Ta bort de 3 raderna kod som du lade till för att testa reläet. Ersätt dem med följande kod på samma plats:
+1. Ta bort de tre kodrader som du lade till för att testa reläet. Ersätt dem med följande kod:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Styr reläet.
         relay.off()
     ```
 
-    Denna kod kontrollerar jordfuktighetsnivån från jordfuktighetssensorn. Om den är över 450 slår den på reläet, och stänger av det om den går under 450.
+    Den här koden kontrollerar jordfuktighetsnivån från jordfuktighetssensorn. Om nivån är över 450 slår den på reläet, och om den sjunker under 450 slår den av reläet.
 
-    > 💁 Kom ihåg att den kapacitiva jordfuktighetssensorn läser av: ju lägre jordfuktighetsnivå, desto mer fukt finns det i jorden och vice versa.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Kör Python-appen. Du kommer att se reläet slå på eller av beroende på jordfuktighetsnivåerna. Ändra inställningarna *Value* eller *Random* för jordfuktighetssensorn för att se värdet ändras.
+1. Kör Python-appen. Du ser att reläet slås på eller av beroende på jordfuktighetsnivån. Ändra *Värde* eller *Slumpmässig* inställningarna för jordfuktighetssensorn för att se hur värdet ändras.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Styr reläet.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Du hittar den här koden i mappen [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Ditt program för att styra ett relä med en virtuell jordfuktighetssensor blev en framgång!
+😀 Programmet där din virtuella jordfuktighetssensor styr ett relä fungerar!.!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

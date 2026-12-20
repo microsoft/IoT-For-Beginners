@@ -1,10 +1,10 @@
 # Obrázky
 
-Některá schémata používají ikony z [Noun Project](https://thenounproject.com). Jejich autoři a informace o autorství jsou uvedeny v [Uvedení autorství obrázků](../attributions.md). Neexistuje samostatná `icons` složka v tomto repozitáři; jako výchozí bod pro konzistentní obrázky použijte stávající [Diagrams.sketch](../../../images/Diagrams.sketch) dokument a při opětovném použití ikony zachovejte požadované údaje o autorství.
+Některá schémata používají ikony z projektu [Noun Project](https://thenounproject.com). Jejich autoři a zdroje jsou uvedeni v [Uvedení autorství obrázků](../attributions.md). V tomto repozitáři není samostatná `icons` složka; jako výchozí bod pro jednotný vzhled obrázků použijte existující [Diagrams.sketch](../../../images/Diagrams.sketch) dokument a při opětovném použití ikony zachovejte požadované údaje o autorství.
 
-Soubor [Diagrams.sketch](../../../images/Diagrams.sketch) je dokumentem aplikace [Sketch](https://www.sketch.com) obsahujícím všechna schémata použitá v lekcích a projektech. Pokud se podílíte na překladu, přeložte prosím také tato schémata, a to buď zkopírováním a aktualizací dokumentu, nebo uvedením seznamu slov, která potřebujete přeložit, jako issue na GitHubu.
+Soubor [Diagrams.sketch](../../../images/Diagrams.sketch) je dokument ve formátu [Sketch](https://www.sketch.com) obsahující všechna schémata použitá v lekcích a projektech. Pokud se podílíte na překladu, přeložte prosím také tato schémata, a to buď zkopírováním a úpravou dokumentu, nebo uvedením slov, která je třeba přeložit, v požadavku na GitHubu.
 
-Zbývající obrázky se používají v lekcích a projektech.
+Ostatní obrázky se používají v lekcích a projektech.
 
 ---
 

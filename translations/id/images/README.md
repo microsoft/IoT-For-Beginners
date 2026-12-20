@@ -1,8 +1,8 @@
 # Gambar
 
-Beberapa diagram menggunakan ikon dari [Noun Project](https://thenounproject.com). Pencipta dan kreditnya tercantum dalam [Atribusi gambar](../attributions.md). Tidak ada folder `icons` tersendiri di repositori ini; gunakan dokumen yang sudah ada [Diagrams.sketch](../../../images/Diagrams.sketch) sebagai titik awal untuk menjaga konsistensi visual, dan cantumkan kredit yang diwajibkan saat menggunakan kembali ikon.
+Beberapa diagram menggunakan ikon dari [Noun Project](https://thenounproject.com). Kreator dan atribusinya tercantum dalam [Atribusi gambar](../attributions.md). Tidak ada `icons` folder terpisah di repositori ini; gunakan dokumen yang sudah ada [Diagrams.sketch](../../../images/Diagrams.sketch) sebagai titik awal untuk menjaga konsistensi gambar, dan sertakan atribusi yang diwajibkan saat menggunakan kembali ikon.
 
-File [Diagrams.sketch](../../../images/Diagrams.sketch) merupakan sebuah [Sketch](https://www.sketch.com) yang memuat semua diagram yang digunakan dalam pelajaran dan proyek. Jika Anda terlibat dalam penerjemahan, harap terjemahkan juga diagram-diagram ini dengan menyalin dan memperbarui dokumennya, atau dengan memberikan daftar kata yang perlu diterjemahkan melalui issue GitHub.
+File [Diagrams.sketch](../../../images/Diagrams.sketch) adalah dokumen [Sketch](https://www.sketch.com) yang berisi semua diagram yang digunakan dalam pelajaran dan proyek. Jika Anda terlibat dalam penerjemahan, harap terjemahkan diagram-diagram ini juga dengan menyalin dan memperbarui dokumen, atau dengan mencantumkan kata-kata yang perlu diterjemahkan dalam issue GitHub.
 
 Gambar lainnya digunakan di seluruh pelajaran dan proyek.
 

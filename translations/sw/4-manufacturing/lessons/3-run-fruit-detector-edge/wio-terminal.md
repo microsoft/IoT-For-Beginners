@@ -1,42 +1,42 @@
-# Tambua picha ukitumia kionyesha picha cha IoT Edge - Wio Terminal
+# ainisha picha kwa kutumia kiainishaji picha kinachotumia IoT Edge - Wio Terminal
 
-Katika sehemu hii ya somo, utatumia Kionyesha Picha kinachoendesha kwenye kifaa cha IoT Edge.
+Katika sehemu hii ya somo, utatumia Kiainishaji Picha kinachoendeshwa kwenye kifaa cha IoT Edge.
 
-## Tumia kionyesha picha cha IoT Edge
+## Tumia kiainishaji cha IoT Edge
 
-Kifaa cha IoT kinaweza kuelekezwa kutumia kionyesha picha cha IoT Edge. URL ya Kionyesha Picha ni `http://<IP address or name>/image`, ukibadilisha `<IP address or name>` na anwani ya IP au jina la mwenyeji wa kompyuta inayoendesha IoT Edge.
+Kifaa cha IoT kinaweza kuelekezwa upya ili kitumie kiainishaji picha cha IoT Edge. URL ya Kiainishaji Picha ni `http://<IP address or name>/image`, ikibadilisha `<IP address or name>` kwa anwani ya IP au jina la seva pangishi la kompyuta inayoendesha IoT Edge.
 
-### Kazi - tumia kionyesha picha cha IoT Edge
+### Kazi - tumia kiainishaji cha IoT Edge
 
-1. Fungua mradi wa programu ya `fruit-quality-detector` ikiwa haujafunguliwa tayari.
+1. Fungua `fruit-quality-detector` mradi wa programu ikiwa bado haujaufungua.
 
-1. Kionyesha picha kinaendesha kama REST API kwa kutumia HTTP, si HTTPS, kwa hivyo simu inahitaji kutumia mteja wa WiFi anayefanya kazi na simu za HTTP pekee. Hii inamaanisha cheti hakihitajiki. Futa `CERTIFICATE` kutoka kwenye faili ya `config.h`.
+1. Kiainishaji picha kinaendeshwa kama REST API kwa kutumia HTTP, si HTTPS, kwa hivyo simu inahitaji kutumia kiteja cha WiFi kinachotumia simu za HTTP pekee. Hii inamaanisha kuwa cheti hakihitajiki. Futa `CERTIFICATE` kutoka kwenye `config.h` faili.
 
-1. URL ya utabiri katika faili ya `config.h` inahitaji kusasishwa na URL mpya. Unaweza pia kufuta `PREDICTION_KEY` kwani hii haitahitajika.
+1. URL ya utabiri katika faili ya `config.h` inahitaji kusasishwa ili itumie URL mpya. Unaweza pia kufuta `PREDICTION_KEY` kwa kuwa haihitajiki.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Badilisha `<URL>` na URL ya kionyesha picha chako.
+    Badilisha `<URL>` kwa URL ya kiainishaji chako.
 
-1. Katika `main.cpp`, badilisha agizo la kujumuisha kwa WiFi Client Secure ili kuingiza toleo la kawaida la HTTP:
+1. Katika `main.cpp`, badilisha agizo la kujumuisha la WiFi Client Secure ili kuleta toleo la kawaida la HTTP:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. Badilisha tamko la `WiFiClient` kuwa toleo la HTTP:
+1. Badilisha tamko la `WiFiClient` liwe toleo la HTTP:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. Chagua mstari unaoweka cheti kwenye mteja wa WiFi. Ondoa mstari `client.setCACert(CERTIFICATE);` kutoka kwenye kazi ya `connectWiFi`.
+1. Chagua mstari unaoweka cheti kwenye kiteja cha WiFi. Ondoa mstari `client.setCACert(CERTIFICATE);` kutoka kwenye `connectWiFi` kazi.
 
-1. Katika kazi ya `classifyImage`, ondoa mstari `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` unaoweka ufunguo wa utabiri kwenye kichwa.
+1. Katika `classifyImage` kazi, ondoa mstari wa `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` unaoweka ufunguo wa utabiri kwenye kichwa.
 
-1. Pakia na endesha msimbo wako. Elekeza kamera kwenye tunda fulani na bonyeza kitufe cha C. Utaona matokeo kwenye mfuatiliaji wa serial:
+1. Pakia na uendeshe msimbo wako. Elekeza kamera kwenye tunda fulani na ubonyeze kitufe cha C. Utaona matokeo kwenye kifuatiliaji cha mfululizo:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ Kifaa cha IoT kinaweza kuelekezwa kutumia kionyesha picha cha IoT Edge. URL ya K
     unripe: 43.16%
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) folda.
 
-😀 Programu yako ya kutambua ubora wa matunda imefanikiwa!
+😀 Programu yako ya kiainishaji ubora wa matunda imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

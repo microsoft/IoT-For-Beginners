@@ -1,55 +1,55 @@
-# Salvestage heli - Raspberry Pi
+# Heli salvestamine – Raspberry Pi
 
-Selles õppetunni osas kirjutate koodi, et salvestada heli oma Raspberry Pi-ga. Helisalvestust juhitakse nupu abil.
+Selles tunni osas kirjutad koodi, et Raspberry Pi abil heli salvestada. Heli salvestamist juhitakse nupuga.
 
 ## Riistvara
 
-Raspberry Pi vajab nuppu, et juhtida helisalvestust.
+Raspberry Pi vajab heli salvestamise juhtimiseks nuppu.
 
-Nupp, mida kasutate, on Grove nupp. See on digitaalne sensor, mis lülitab signaali sisse või välja. Need nupud saab seadistada saatma kõrget signaali, kui nuppu vajutatakse, ja madalat, kui seda ei vajutata, või madalat, kui vajutatakse, ja kõrget, kui ei vajutata.
+Kasutad Grove'i nuppu. See on digitaalne andur, mis lülitab signaali sisse või välja. Nuppe saab seadistada saatma vajutamisel kõrget signaali ja muul ajal madalat signaali või vajutamisel madalat ja muul ajal kõrget signaali.
 
-Kui kasutate ReSpeaker 2-Mics Pi HAT-i mikrofonina, siis pole vaja nuppu ühendada, kuna sellel HAT-il on nupp juba olemas. Jätkake järgmise jaotisega.
+Kui kasutad mikrofonina ReSpeaker 2-Mics Pi HAT-i, pole nuppu vaja ühendada, sest see HAT on juba nupuga varustatud. Jäta järgmise jaotise juurde.
 
-### Ühendage nupp
+### Nupu ühendamine
 
-Nuppu saab ühendada Grove base hat-iga.
+Nupu saab ühendada Grove'i baas-HAT-iga.
 
-#### Ülesanne - ühendage nupp
+#### Ülesanne – nupu ühendamine
 
-![Grove nupp](../../../../../translated_images/et/grove-button.a70cfbb809a85636.webp)
+![Grove'i nupp](../../../../../translated_images/et/grove-button.a70cfbb809a85636.webp)
 
-1. Sisestage Grove kaabli üks ots nupumooduli pistikusse. See läheb sisse ainult ühel viisil.
+1. Ühenda Grove'i kaabli üks ots nupumooduli pesasse. Kaabli saab sisestada ainult ühtpidi.
 
-1. Kui Raspberry Pi on välja lülitatud, ühendage Grove kaabli teine ots Grove Base hat-i digitaalse pistikuga, mis on märgitud **D5**. See pistik on GPIO pin-ide kõrval olevate pistikute reas vasakult teine.
+1. Kui Raspberry Pi on välja lülitatud, ühenda Grove'i kaabli teine ots digitaalsesse pesasse, millel on märge **D5** Pi külge kinnitatud Grove Base HAT-il. See pesa on GPIO-viikude kõrval asuvas pesareas vasakult teine.
 
-![Grove nupp ühendatud pistikuga D5](../../../../../translated_images/et/pi-button.c7a1a4f55943341c.webp)
+![Grove'i nupp ühendatuna pesasse D5](../../../../../translated_images/et/pi-button.c7a1a4f55943341c.webp)
 
-## Helisalvestus
+## Heli salvestamine
 
-Mikrofonist heli salvestamiseks saate kasutada Python koodi.
+Mikrofonist saab heli salvestada Pythoni koodiga.
 
-### Ülesanne - salvestage heli
+### Ülesanne – heli salvestamine
 
-1. Lülitage Pi sisse ja oodake, kuni see käivitub.
+1. Lülita Pi sisse ja oota, kuni see käivitub
 
-1. Käivitage VS Code, kas otse Pi-l või ühendage Remote SSH laienduse kaudu.
+1. Käivita VS Code otse Pi-s või loo ühendus Remote SSH laienduse kaudu.
 
-1. PyAudio Pip pakett sisaldab funktsioone heli salvestamiseks ja taasesitamiseks. See pakett sõltub mõnest heliraamatukogust, mis tuleb esmalt installida. Käivitage terminalis järgmised käsud, et need installida:
+1. PyAudio Pipi paketis on heli salvestamise ja taasesitamise funktsioonid. See pakett sõltub mõnest heliteegist, mis tuleb esmalt installida. Käivita nende installimiseks terminalis järgmised käsud:
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. Installige PyAudio Pip pakett.
+1. Installi PyAudio Pipi pakett.
 
     ```sh
     pip3 install pyaudio
     ```
 
-1. Looge uus kaust nimega `smart-timer` ja lisage sellele kaustale fail nimega `app.py`.
+1. Loo uus kaust nimega `smart-timer` ja lisa sellesse kausta fail nimega `app.py` .
 
-1. Lisage faili algusesse järgmised impordid:
+1. Lisa selle faili algusesse järgmised impordilaused:
 
     ```python
     import io
@@ -60,59 +60,59 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
     from grove.factory import Factory
     ```
 
-    See impordib `pyaudio` mooduli, mõned standardse Python moodulid WAV-failide käsitlemiseks ja `grove.factory` mooduli, et importida `Factory`, mis loob nupuklassi.
+    See impordib `pyaudio` mooduli, mõned Pythoni standardmoodulid WAV-failide käsitlemiseks ja `grove.factory` mooduli, et importida `Factory` nupuklassi loomiseks.
 
-1. Lisage selle alla kood Grove nupu loomiseks.
+1. Lisa selle alla kood Grove'i nupu loomiseks.
 
-    Kui kasutate ReSpeaker 2-Mics Pi HAT-i, kasutage järgmist koodi:
+    Kui kasutad ReSpeaker 2-Mics Pi HAT-i, kasuta järgmist koodi:
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    See loob nupu pordil **D17**, millele on ühendatud ReSpeaker 2-Mics Pi HAT-i nupp. See nupp on seadistatud saatma madalat signaali, kui seda vajutatakse.
+    See loob nupu pordile **D17**, mis on port, millega on ühendatud ReSpeaker 2-Mics Pi HAT-i nupp. Nupp on seadistatud vajutamisel madalat signaali saatma.
 
-    Kui te ei kasuta ReSpeaker 2-Mics Pi HAT-i ja kasutate Grove nuppu, mis on ühendatud base hat-iga, kasutage seda koodi.
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    See loob nupu pordil **D5**, mis on seadistatud saatma kõrget signaali, kui seda vajutatakse.
+    See loob nupu pordile **D5** mis on seadistatud vajutamisel kõrget signaali saatma.
 
-1. Lisage selle alla PyAudio klassi eksemplar, et hallata heli:
+1. Loo selle alla PyAudio klassi eksemplar heli käsitlemiseks:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Määrake mikrofonile ja kõlarile riistvarakaardi number. See on kaardi number, mille leidsite, kui käivitasite `arecord -l` ja `aplay -l` varem selles õppetunnis.
+1. Määra mikrofoni ja kõlari riistvarakaardi number. Selle numbri leidsid selle tunni varasemas osas käsu `arecord -l` ja `aplay -l` käivitamisel.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Asendage `<microphone card number>` oma mikrofoni kaardi numbriga.
+    Asenda `<microphone card number>` mikrofonikaardi numbriga.
 
-    Asendage `<speaker card number>` oma kõlari kaardi numbriga, sama numbriga, mille määrasite `alsa.conf` failis.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Määrake selle alla helisalvestuse ja taasesituse jaoks kasutatav näidissagedus. Võimalik, et peate seda muutma sõltuvalt kasutatavast riistvarast.
+1. Määra selle alla heli salvestamiseks ja taasesitamiseks kasutatav diskreetimissagedus. Olenevalt kasutatavast riistvarast võib olla vaja seda muuta.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Kui saate hiljem koodi käivitamisel näidissageduse vigu, muutke see väärtus `44100` või `16000`. Mida suurem väärtus, seda parem heli kvaliteet.
+    Kui koodi hiljem käivitades ilmnevad diskreetimissageduse vead, muuda see väärtuseks `44100` või `16000`. Mida suurem väärtus, seda parem helikvaliteet.
 
-1. Looge selle alla uus funktsioon nimega `capture_audio`. Seda kutsutakse mikrofonist heli salvestamiseks:
+1. Loo selle alla uus funktsioon nimega `capture_audio`. Seda kutsutakse mikrofonist heli salvestamiseks:
 
     ```python
     def capture_audio():
     ```
 
-1. Lisage selle funktsiooni sisse järgmine kood heli salvestamiseks:
+1. Lisa selle funktsiooni sisse heli salvestamiseks järgmine kood:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
     stream.close()
     ```
 
-    See kood avab PyAudio objekti abil helisisendi voo. See voog salvestab heli mikrofonist sagedusel 16KHz, salvestades selle 4096-baidistes puhvrites.
+    See kood avab PyAudio objekti abil heli sisendvoo. Voog salvestab mikrofonist heli sagedusel 16 kHz ja salvestab selle 4096-baidistesse puhvritesse.
 
-    Kood kordab tsüklit, kuni Grove nuppu vajutatakse, lugedes iga kord need 4096-baidised puhvrid massiivi.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Lisateavet `open` meetodile edastatavate valikute kohta leiate [PyAudio dokumentatsioonist](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Kui nupp vabastatakse, voog peatatakse ja suletakse.
+    Once the button is released, the stream is stopped and closed.
 
-1. Lisage selle funktsiooni lõppu järgmine kood:
+1. Lisa selle funktsiooni lõppu järgmine kood:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
     return wav_buffer
     ```
 
-    See kood loob binaarse puhvri ja kirjutab kogu salvestatud heli sellesse kui [WAV-fail](https://wikipedia.org/wiki/WAV). See on standardne viis tihendamata heli faili kirjutamiseks. See puhver tagastatakse.
+    See kood loob binaarpuhvri ja kirjutab kogu salvestatud heli sellesse [WAV-failina](https://wikipedia.org/wiki/WAV). See on standardne viis pakkimata heli faili kirjutamiseks. Seejärel tagastatakse puhver.
 
-1. Lisage järgmine `play_audio` funktsioon, et taasesitada helipuhvrit:
+1. Lisa järgmine `play_audio` funktsioon helipuhvri taasesitamiseks:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
             stream.close()
     ```
 
-    See funktsioon avab teise helivoo, seekord väljundiks - heli taasesitamiseks. See kasutab samu seadeid nagu sisendvoog. Puhver avatakse WAV-failina ja kirjutatakse väljundvoogu 4096-baidistes tükkides, taasesitades heli. Voog suletakse.
+    See funktsioon avab veel ühe helivoo, seekord väljundi jaoks, et heli esitada. See kasutab samu sätteid nagu sisendvoog. Seejärel avatakse puhver WAV-failina ja kirjutatakse heli esitamiseks 4096-baidiste tükkidena väljundvoogu. Lõpuks voog suletakse.
 
-1. Lisage järgmine kood `capture_audio` funktsiooni alla, et tsüklitada, kuni nuppu vajutatakse. Kui nuppu vajutatakse, salvestatakse heli ja seejärel taasesitatakse.
+1. Lisa järgmine kood `capture_audio` funktsiooni alla, et käivitada tsükkel, kuni nuppu vajutatakse. Kui nuppu vajutatakse, salvestatakse heli ja esitatakse see seejärel ette.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
         play_audio(buffer)
     ```
 
-1. Käivitage kood. Vajutage nuppu ja rääkige mikrofoni. Vabastage nupp, kui olete valmis, ja kuulete salvestust.
+1. Käivita kood. Vajuta nuppu ja räägi mikrofoni. Kui oled lõpetanud, vabasta nupp – kuuled oma salvestist.
 
-    Võite saada mõned ALSA vead, kui PyAudio eksemplar luuakse. See on tingitud Pi konfiguratsioonist heliseadmete jaoks, mida teil pole. Võite neid vigu ignoreerida.
+    PyAudio eksemplari loomisel võib ilmneda mõningaid ALSA vigu. Need tulenevad Pi heliseadmete konfiguratsioonist seadmete jaoks, mida sul pole. Võid neid vigu eirata.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,21 @@ Mikrofonist heli salvestamiseks saate kasutada Python koodi.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Kui saate järgmise vea:
+    Kui ilmneb järgmine viga:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    siis muutke `rate` väärtuseks kas 44100 või 16000.
+    muuda siis `rate` väärtuseks kas 44100 või 16000.
 
-> 💁 Selle koodi leiate kaustast [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Selle koodi leiad kaustast [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Teie helisalvestusprogramm oli edukas!
+😀 Sinu heli salvestamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

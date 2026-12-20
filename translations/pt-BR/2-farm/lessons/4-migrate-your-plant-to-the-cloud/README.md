@@ -1,12 +1,12 @@
 # Migre sua planta para a nuvem
 
-![Uma visão geral ilustrada desta lição](../../../../../translated_images/pt-BR/lesson-8.3f21f3c11159e6a0.webp)
+![Visão geral desta lição em sketchnote](../../../../../translated_images/pt-BR/lesson-8.3f21f3c11159e6a0.webp)
 
-> Ilustração por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para uma versão maior.
+> Ilustração em sketchnote por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para vê-la em tamanho maior.
 
-Esta lição foi ensinada como parte da série [IoT para Iniciantes - Agricultura Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) do [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Esta lição foi ensinada como parte da série [IoT para Iniciantes, Projeto 2 - Agricultura Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) do [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Conecte seu dispositivo à nuvem com Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Conecte seu dispositivo à nuvem com o Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
 ## Questionário pré-aula
 
@@ -14,149 +14,151 @@ Esta lição foi ensinada como parte da série [IoT para Iniciantes - Agricultur
 
 ## Introdução
 
-Na última lição, você aprendeu como conectar sua planta a um broker MQTT e controlar um relé a partir de um código de servidor executado localmente. Isso forma o núcleo de um sistema automatizado de irrigação conectado à internet, usado desde plantas individuais em casa até fazendas comerciais.
+Na última lição, você aprendeu a conectar sua planta a um broker MQTT e a controlar um relé usando código de servidor executado localmente. Isso constitui o núcleo de um sistema automatizado de irrigação conectado à Internet, usado tanto em plantas individuais em casa quanto em fazendas comerciais.
 
-O dispositivo IoT se comunicou com um broker MQTT público para demonstrar os princípios, mas essa não é a forma mais confiável ou segura. Nesta lição, você aprenderá sobre a nuvem e as capacidades de IoT oferecidas por serviços de nuvem pública. Também aprenderá como migrar sua planta de um broker MQTT público para um desses serviços de nuvem.
+O dispositivo IoT se comunicava com um broker MQTT público para demonstrar os princípios, mas essa não é a maneira mais confiável nem segura. Nesta lição, você aprenderá sobre a nuvem e os recursos de IoT oferecidos pelos serviços de nuvem pública. Você também aprenderá a migrar sua planta do broker MQTT público para um desses serviços de nuvem.
 
 Nesta lição, abordaremos:
 
-* [O que é a nuvem?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Criar uma assinatura de nuvem](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Serviços de IoT na nuvem](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Criar um serviço de IoT na nuvem](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Comunicar-se com o IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Conectar seu dispositivo ao serviço de IoT](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [O que é a nuvem?](#what-is-the-cloud)
+* [Criar uma assinatura de nuvem](#create-a-cloud-subscription)
+* [Serviços de IoT na nuvem](#cloud-iot-services)
+* [Criar um serviço de IoT na nuvem](#create-an-iot-service-in-the-cloud)
+* [Comunicar-se com o IoT Hub](#communicate-with-iot-hub)
+* [Conectar seu dispositivo ao serviço de IoT](#connect-your-device-to-the-iot-service)
 
 ## O que é a nuvem?
 
-Antes da nuvem, quando uma empresa queria oferecer serviços aos seus funcionários (como bancos de dados ou armazenamento de arquivos) ou ao público (como sites), ela construía e operava um data center. Isso podia variar de uma sala com poucos computadores até um prédio com muitos computadores. A empresa gerenciava tudo, incluindo:
+Antes da nuvem, quando uma empresa queria oferecer serviços a seus funcionários (como bancos de dados ou armazenamento de arquivos), ou ao público (como sites), ela construía e operava um data center. Isso podia variar de uma sala com poucos computadores a um prédio com muitos computadores. A empresa gerenciava tudo, incluindo:
 
 * Compra de computadores
 * Manutenção de hardware
 * Energia e refrigeração
 * Rede
-* Segurança, incluindo proteger o prédio e o software nos computadores
-* Instalação e atualização de software
+* Segurança, incluindo a proteção do prédio e dos softwares nos computadores
+* Instalação e atualização de softwares
 
-Isso podia ser muito caro, exigir uma ampla gama de funcionários qualificados e ser muito lento para mudanças quando necessário. Por exemplo, se uma loja online precisasse se preparar para uma temporada de férias movimentada, teria que planejar meses antes para comprar mais hardware, configurá-lo, instalá-lo e instalar o software para gerenciar as vendas. Após a temporada de férias, com a queda nas vendas, os computadores comprados ficariam ociosos até a próxima temporada movimentada.
+Isso podia ser muito caro, exigir uma grande variedade de profissionais qualificados e tornar muito lentas as mudanças necessárias. Por exemplo, se uma loja online precisasse se preparar para uma temporada de festas movimentada, teria que planejar com meses de antecedência a compra de mais hardware, configurá-lo, instalá-lo e instalar o software para executar o processo de vendas. Depois que a temporada de festas terminasse e as vendas caíssem novamente, ficaria com computadores pelos quais pagou, parados até a próxima temporada movimentada.
 
-✅ Você acha que isso permitiria que as empresas se adaptassem rapidamente? Se uma loja de roupas online ficasse popular de repente porque uma celebridade foi vista usando suas roupas, ela conseguiria aumentar sua capacidade computacional rapidamente para lidar com o aumento repentino de pedidos?
+✅ Você acha que isso permitiria que as empresas agissem rapidamente? Se uma loja online de roupas de repente se tornasse popular porque uma celebridade fosse vista usando suas roupas, ela conseguiria aumentar sua capacidade computacional com rapidez suficiente para dar conta do aumento repentino de pedidos?
 
 ### O computador de outra pessoa
 
-A nuvem é frequentemente chamada de "o computador de outra pessoa" como uma brincadeira. A ideia inicial era simples: em vez de comprar computadores, você aluga o computador de outra pessoa. Essa "outra pessoa", um provedor de computação em nuvem, gerenciaria enormes data centers. Eles seriam responsáveis por comprar e instalar o hardware, gerenciar energia e refrigeração, rede, segurança do prédio, atualizações de hardware e software, tudo. Como cliente, você alugaria os computadores necessários, alugando mais conforme a demanda aumentasse e reduzindo o número alugado se a demanda diminuísse. Esses data centers estão espalhados pelo mundo.
+A nuvem costuma ser chamada, em tom de brincadeira, de “computador de outra pessoa”. A ideia inicial era simples: em vez de comprar computadores, você aluga o computador de outra pessoa. Essa outra pessoa, um provedor de computação em nuvem, administraria enormes data centers. Ela seria responsável por comprar e instalar o hardware, gerenciar energia e refrigeração, redes, segurança do prédio, atualizações de hardware e software — tudo. Como cliente, você alugaria os computadores de que precisa, alugando mais quando a demanda aumentasse e reduzindo a quantidade alugada quando ela caísse. Esses data centers na nuvem estão espalhados pelo mundo.
 
 ![Um data center da nuvem da Microsoft](../../../../../translated_images/pt-BR/azure-region-existing.73f704604f2aa6cb.webp)
 ![Expansão planejada de um data center da nuvem da Microsoft](../../../../../translated_images/pt-BR/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Esses data centers podem ter vários quilômetros quadrados de tamanho. As imagens acima foram tiradas há alguns anos em um data center da nuvem da Microsoft e mostram o tamanho inicial, junto com uma expansão planejada. A área limpa para a expansão tem mais de 5 quilômetros quadrados.
+Esses data centers podem ter vários quilômetros quadrados. As imagens acima foram tiradas há alguns anos em um data center da nuvem da Microsoft e mostram o tamanho inicial, além de uma expansão planejada. A área desmatada para a expansão tem mais de 5 quilômetros quadrados.
 
-> 💁 Esses data centers exigem quantidades tão grandes de energia que alguns possuem suas próprias usinas. Por causa de seu tamanho e do nível de investimento dos provedores de nuvem, eles geralmente são muito ecológicos. São mais eficientes do que inúmeros pequenos data centers, operam principalmente com energia renovável e os provedores de nuvem trabalham arduamente para reduzir o desperdício, cortar o uso de água e replantar florestas para compensar as áreas desmatadas para construir os data centers. Você pode ler mais sobre como um provedor de nuvem está trabalhando em sustentabilidade no [site de sustentabilidade do Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Esses data centers exigem tanta energia que alguns têm suas próprias usinas. Por causa do tamanho e do nível de investimento dos provedores de nuvem, eles geralmente são muito eficientes em termos ambientais. São mais eficientes do que um grande número de data centers pequenos, funcionam principalmente com energia renovável e os provedores de nuvem trabalham para reduzir o desperdício, diminuir o consumo de água e replantar florestas para compensar as áreas desmatadas para construir data centers. Você pode ler mais sobre como um provedor de nuvem está trabalhando pela sustentabilidade no [site de sustentabilidade do Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Faça uma pesquisa: Leia sobre as principais nuvens, como [Azure da Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) ou [GCP do Google](https://cloud.google.com). Quantos data centers eles possuem e onde estão localizados no mundo?
+✅ Pesquise um pouco: informe-se sobre as principais nuvens, como o [Azure da Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) ou o [GCP do Google](https://cloud.google.com). Quantos data centers eles têm e onde estão no mundo?
 
-Usar a nuvem reduz os custos para as empresas e permite que elas se concentrem no que fazem de melhor, deixando a expertise em computação em nuvem nas mãos do provedor. As empresas não precisam mais alugar ou comprar espaço em data centers, pagar diferentes fornecedores por conectividade e energia ou contratar especialistas. Em vez disso, podem pagar uma única fatura mensal ao provedor de nuvem para cuidar de tudo.
+Usar a nuvem reduz os custos das empresas e permite que elas se concentrem no que fazem de melhor, deixando a especialização em computação em nuvem nas mãos do provedor. As empresas não precisam mais alugar ou comprar espaço em data centers, pagar a diferentes provedores por conectividade e energia nem contratar especialistas. Em vez disso, podem pagar uma única conta mensal ao provedor de nuvem para cuidar de tudo.
 
-O provedor de nuvem pode então usar economias de escala para reduzir os custos, comprando computadores em grandes quantidades a preços mais baixos, investindo em ferramentas para reduzir o trabalho de manutenção e até projetando e construindo seu próprio hardware para melhorar sua oferta de nuvem.
+O provedor de nuvem pode então aproveitar as economias de escala para reduzir custos, comprando computadores em grandes quantidades a preços menores e investindo em ferramentas para reduzir o trabalho de manutenção; pode até projetar e construir seu próprio hardware para aprimorar sua oferta de nuvem.
 
 ### Microsoft Azure
 
-Azure é a nuvem para desenvolvedores da Microsoft, e é a nuvem que você usará nestas lições. O vídeo abaixo oferece uma breve visão geral do Azure:
+O Azure é a nuvem para desenvolvedores da Microsoft, e é a nuvem que você usará nestas lições. O vídeo abaixo apresenta uma breve visão geral do Azure:
 
-[![Vídeo de visão geral do Azure](../../../../../translated_images/pt-BR/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Vídeo com visão geral do Azure](../../../../../translated_images/pt-BR/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Criar uma assinatura de nuvem
 
-Para usar serviços na nuvem, você precisará se inscrever em uma assinatura com um provedor de nuvem. Para esta lição, você se inscreverá em uma assinatura do Microsoft Azure. Se você já possui uma assinatura do Azure, pode pular esta tarefa. Os detalhes da assinatura descritos aqui estão corretos no momento da escrita, mas podem mudar.
+Para usar serviços na nuvem, você precisará se inscrever em uma assinatura de um provedor de nuvem. Nesta lição, você se inscreverá em uma assinatura do Microsoft Azure. Se já tiver uma assinatura do Azure, pode pular esta tarefa. Os detalhes da assinatura descritos aqui estavam corretos no momento da redação, mas podem mudar.
 
-> 💁 Se você estiver acessando estas lições por meio de sua escola, pode já ter uma assinatura do Azure disponível. Verifique com seu professor.
+> 💁 Se você estiver acessando estas lições pela sua escola, talvez já tenha uma assinatura do Azure disponível. Consulte seu professor.
 
-Existem dois tipos diferentes de assinatura gratuita do Azure que você pode se inscrever:
+Há dois tipos diferentes de assinatura gratuita do Azure em que você pode se inscrever:
 
-* **Azure para Estudantes** - Esta é uma assinatura projetada para estudantes com 18 anos ou mais. Você não precisa de um cartão de crédito para se inscrever e usa seu endereço de e-mail escolar para validar que é estudante. Ao se inscrever, você recebe US$100 para gastar em recursos de nuvem, além de serviços gratuitos, incluindo uma versão gratuita de um serviço de IoT. Isso dura 12 meses e pode ser renovado a cada ano enquanto você permanecer estudante.
+* **Azure para Estudantes** - Esta é uma assinatura destinada a estudantes com 18 anos ou mais. Você não precisa de cartão de crédito para se inscrever e usa o endereço de e-mail da sua escola para comprovar que é estudante. Ao se inscrever, você recebe US$100 para gastar em recursos de nuvem, além de serviços gratuitos, incluindo uma versão gratuita de um serviço de IoT. A assinatura dura 12 meses e pode ser renovada a cada ano em que você continuar sendo estudante.
 
-* **Assinatura gratuita do Azure** - Esta é uma assinatura para qualquer pessoa que não seja estudante. Você precisará de um cartão de crédito para se inscrever, mas seu cartão não será cobrado, sendo usado apenas para verificar que você é uma pessoa real, não um robô. Você recebe US$200 de crédito para usar nos primeiros 30 dias em qualquer serviço, além de níveis gratuitos de serviços do Azure. Depois que seu crédito for usado, seu cartão não será cobrado, a menos que você converta para uma assinatura paga conforme o uso.
+* **Assinatura gratuita do Azure** - Esta é uma assinatura para quem não é estudante. Você precisará de um cartão de crédito para se inscrever, mas ele não será cobrado; ele serve apenas para confirmar que você é uma pessoa de verdade, não um bot. Você recebe $200 de crédito para usar em qualquer serviço nos primeiros 30 dias, além de níveis gratuitos dos serviços do Azure. Depois que seu crédito acabar, seu cartão não será cobrado, a menos que você mude para uma assinatura paga conforme o uso.
 
-> 💁 A Microsoft oferece uma assinatura Azure para Estudantes Starter para estudantes menores de 18 anos, mas no momento da escrita isso não suporta serviços de IoT.
+> 💁 A Microsoft oferece uma assinatura Azure for Students Starter para estudantes menores de 18 anos, mas, no momento da redação, ela não oferece suporte a serviços de IoT.
 
 ### Tarefa - inscreva-se em uma assinatura gratuita de nuvem
 
-Se você é estudante com 18 anos ou mais, pode se inscrever em uma assinatura Azure para Estudantes. Você precisará validar com um endereço de e-mail escolar. Isso pode ser feito de duas maneiras:
+Se você é estudante e tem 18 anos ou mais, pode se inscrever em uma assinatura Azure for Students. Será necessário validar sua inscrição com um endereço de e-mail escolar. Você pode fazer isso de uma destas duas maneiras:
 
-* Inscreva-se no pacote de desenvolvedor estudantil do GitHub em [education.github.com/pack](https://education.github.com/pack). Isso dá acesso a uma variedade de ferramentas e ofertas, incluindo GitHub e Microsoft Azure. Depois de se inscrever no pacote de desenvolvedor, você pode ativar a oferta Azure para Estudantes.
+* Inscreva-se no pacote GitHub Student Developer Pack em [education.github.com/pack](https://education.github.com/pack). Isso dá acesso a diversas ferramentas e ofertas, incluindo GitHub e Microsoft Azure. Depois de se inscrever no Developer Pack, você poderá ativar a oferta Azure for Students.
 
-* Inscreva-se diretamente em uma conta Azure para Estudantes em [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Inscreva-se diretamente para obter uma conta Azure for Students em [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Se seu endereço de e-mail escolar não for reconhecido, abra uma [issue neste repositório](https://github.com/Microsoft/IoT-For-Beginners/issues) e verificaremos se ele pode ser adicionado à lista de permissões do Azure para Estudantes.
+> ⚠️ Se seu endereço de e-mail escolar não for reconhecido, abra uma [solicitação neste repositório](https://github.com/Microsoft/IoT-For-Beginners/issues) e veremos se ele pode ser adicionado à lista de permissões do Azure for Students.
 
-Se você não é estudante ou não possui um endereço de e-mail escolar válido, pode se inscrever em uma assinatura gratuita do Azure.
+Se você não é estudante ou não tem um endereço de e-mail escolar válido, pode se inscrever em uma assinatura gratuita do Azure.
 
-* Inscreva-se em uma assinatura gratuita do Azure em [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Inscreva-se para obter uma assinatura gratuita do Azure em [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
 ## Serviços de IoT na nuvem
 
-O broker MQTT público que você tem usado é uma ótima ferramenta para aprendizado, mas possui várias desvantagens como ferramenta para uso comercial:
+O broker MQTT público de teste que você vem usando é uma ótima ferramenta para aprender, mas tem várias desvantagens para uso em um ambiente comercial:
 
 * Confiabilidade - é um serviço gratuito sem garantias e pode ser desativado a qualquer momento
 * Segurança - é público, então qualquer pessoa pode ouvir sua telemetria ou enviar comandos para controlar seu hardware
-* Desempenho - foi projetado para apenas algumas mensagens de teste, então não suportaria um grande volume de mensagens sendo enviadas
+* Desempenho - foi projetado para poucas mensagens de teste e não daria conta de um grande volume de mensagens
 * Descoberta - não há como saber quais dispositivos estão conectados
 
-Os serviços de IoT na nuvem resolvem esses problemas. Eles são mantidos por grandes provedores de nuvem que investem fortemente em confiabilidade e estão disponíveis para corrigir quaisquer problemas que possam surgir. Eles possuem segurança integrada para impedir que hackers leiam seus dados ou enviem comandos maliciosos. Além disso, são de alto desempenho, capazes de lidar com muitos milhões de mensagens todos os dias, aproveitando a escalabilidade da nuvem conforme necessário.
+Os serviços de IoT na nuvem resolvem esses problemas. Eles são mantidos por grandes provedores de nuvem, que investem bastante em confiabilidade e estão disponíveis para corrigir qualquer problema que possa surgir. A segurança já vem integrada para impedir que hackers leiam seus dados ou enviem comandos maliciosos. Eles também têm alto desempenho, podendo lidar com muitos milhões de mensagens todos os dias e aproveitando a nuvem para aumentar a capacidade conforme necessário.
 
-> 💁 Embora você pague por essas vantagens com uma taxa mensal, a maioria dos provedores de nuvem oferece uma versão gratuita de seus serviços de IoT com um número limitado de mensagens por dia ou dispositivos que podem se conectar. Essa versão gratuita geralmente é mais do que suficiente para um desenvolvedor aprender sobre o serviço. Nesta lição, você usará uma versão gratuita.
+> 💁 Embora essas vantagens tenham um custo mensal, a maioria dos provedores de nuvem oferece uma versão gratuita de seu serviço de IoT, com um limite de mensagens por dia ou de dispositivos que podem se conectar. Essa versão gratuita geralmente é mais do que suficiente para um desenvolvedor aprender sobre o serviço. Nesta lição, você usará uma versão gratuita.
 
-Dispositivos IoT se conectam a um serviço de nuvem usando um SDK de dispositivo (uma biblioteca que fornece código para trabalhar com os recursos do serviço) ou diretamente via um protocolo de comunicação como MQTT ou HTTP. O SDK de dispositivo geralmente é a rota mais fácil, pois lida com tudo para você, como saber quais tópicos publicar ou assinar e como gerenciar a segurança.
+Os dispositivos IoT se conectam a um serviço de nuvem usando um SDK de dispositivo (uma biblioteca que fornece código para trabalhar com os recursos do serviço), ou diretamente por meio de um protocolo de comunicação, como MQTT ou HTTP. O SDK de dispositivo costuma ser a opção mais fácil, pois cuida de tudo para você, como saber em quais tópicos publicar ou assinar e como lidar com a segurança.
 
-![Dispositivos se conectam a um serviço usando um SDK de dispositivo. Código de servidor também se conecta ao serviço via um SDK](../../../../../translated_images/pt-BR/iot-service-connectivity.7e873847921a5d6f.webp)
+![Os dispositivos se conectam a um serviço usando um SDK de dispositivo. O código do servidor também se conecta ao serviço por meio de um SDK](../../../../../translated_images/pt-BR/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Seu dispositivo então se comunica com outras partes de sua aplicação por meio desse serviço - semelhante à forma como você enviou telemetria e recebeu comandos via MQTT. Isso geralmente é feito usando um SDK de serviço ou uma biblioteca semelhante. As mensagens vêm do seu dispositivo para o serviço, onde outros componentes da sua aplicação podem lê-las, e mensagens podem ser enviadas de volta ao seu dispositivo.
+Seu dispositivo então se comunica com outras partes do seu aplicativo por meio desse serviço — de forma semelhante a como você enviou telemetria e recebeu comandos via MQTT. Isso geralmente é feito usando um SDK de serviço ou uma biblioteca semelhante. As mensagens vão do seu dispositivo para o serviço, onde outros componentes do aplicativo podem lê-las; em seguida, mensagens podem ser enviadas de volta ao dispositivo.
 
-![Dispositivos sem uma chave secreta válida não podem se conectar ao serviço de IoT](../../../../../translated_images/pt-BR/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Dispositivos sem uma chave secreta válida não conseguem se conectar ao serviço de IoT](../../../../../translated_images/pt-BR/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Esses serviços implementam segurança conhecendo todos os dispositivos que podem se conectar e enviar dados, seja registrando os dispositivos previamente no serviço ou fornecendo aos dispositivos chaves secretas ou certificados que podem usar para se registrar no serviço na primeira vez que se conectarem. Dispositivos desconhecidos não conseguem se conectar; se tentarem, o serviço rejeita a conexão e ignora as mensagens enviadas por eles.
+Esses serviços implementam a segurança mantendo informações sobre todos os dispositivos que podem se conectar e enviar dados. Para isso, os dispositivos podem ser pré-registrados no serviço ou receber chaves secretas ou certificados que podem usar para se registrar no serviço na primeira vez que se conectarem. Dispositivos desconhecidos não conseguem se conectar; se tentarem, o serviço rejeita a conexão e ignora as mensagens enviadas por eles.
 
-✅ Faça uma pesquisa: Qual é a desvantagem de ter um serviço de IoT aberto onde qualquer dispositivo ou código pode se conectar? Você consegue encontrar exemplos específicos de hackers aproveitando essa situação?
+✅ Pesquise um pouco: qual é a desvantagem de ter um serviço de IoT aberto ao qual qualquer dispositivo ou código pode se conectar? Você consegue encontrar exemplos específicos de hackers que se aproveitaram disso?
 
-Outros componentes da sua aplicação podem se conectar ao serviço de IoT e aprender sobre todos os dispositivos conectados ou registrados, além de se comunicar diretamente com eles, seja em massa ou individualmente.
-💁 Os serviços de IoT também implementam capacidades adicionais, e os provedores de nuvem possuem serviços e aplicativos extras que podem ser conectados ao serviço. Por exemplo, se você quiser armazenar todas as mensagens de telemetria enviadas por todos os dispositivos em um banco de dados, geralmente basta alguns cliques na ferramenta de configuração do provedor de nuvem para conectar o serviço a um banco de dados e transmitir os dados.
+Outros componentes do seu aplicativo podem se conectar ao serviço de IoT, descobrir todos os dispositivos conectados ou registrados e se comunicar diretamente com eles, em grupo ou individualmente.
+
+> 💁 Os serviços de IoT também oferecem recursos adicionais, e os provedores de nuvem têm outros serviços e aplicativos que podem ser conectados ao serviço. Por exemplo, se você quiser armazenar em um banco de dados todas as mensagens de telemetria enviadas por todos os dispositivos, geralmente bastam alguns cliques na ferramenta de configuração do provedor de nuvem para conectar o serviço a um banco de dados e transmitir os dados.
+
 ## Criar um serviço de IoT na nuvem
 
-Agora que você tem uma assinatura do Azure, pode se inscrever em um serviço de IoT. O serviço de IoT da Microsoft é chamado Azure IoT Hub.
+Agora que você tem uma assinatura do Azure, pode se inscrever em um serviço de IoT. O serviço de IoT da Microsoft se chama Azure IoT Hub.
 
 ![O logotipo do Azure IoT Hub](../../../../../translated_images/pt-BR/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-O vídeo abaixo oferece uma breve visão geral do Azure IoT Hub:
+O vídeo abaixo apresenta uma breve visão geral do Azure IoT Hub:
 
-[![Visão geral do vídeo do Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Vídeo com visão geral do Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Clique na imagem acima para assistir ao vídeo
+> 🎥 Clique na imagem acima para assistir a um vídeo
 
-✅ Reserve um momento para fazer uma pesquisa e leia a visão geral do IoT Hub na [documentação do Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Reserve um momento para pesquisar e ler a visão geral do IoT Hub na [documentação do Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Os serviços de nuvem disponíveis no Azure podem ser configurados por meio de um portal baseado na web ou por meio de uma interface de linha de comando (CLI). Para esta tarefa, você usará o CLI.
+Os serviços de nuvem disponíveis no Azure podem ser configurados por meio de um portal baseado na Web ou de uma interface de linha de comando (CLI). Nesta tarefa, você usará a CLI.
 
-### Tarefa - instalar o Azure CLI
+### Tarefa - instalar a CLI do Azure
 
-Para usar o Azure CLI, primeiro ele deve ser instalado no seu PC ou Mac.
+Para usar a CLI do Azure, primeiro ela precisa ser instalada no seu PC ou Mac.
 
-1. Siga as instruções na [documentação do Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) para instalar o CLI.
+1. Siga as instruções na [documentação da CLI do Azure](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) para instalar a CLI.
 
-1. O Azure CLI suporta várias extensões que adicionam capacidades para gerenciar uma ampla gama de serviços do Azure. Instale a extensão IoT executando o seguinte comando na sua linha de comando ou terminal:
+1. A CLI do Azure oferece suporte a várias extensões que adicionam recursos para gerenciar uma grande variedade de serviços do Azure. Instale a extensão de IoT executando o seguinte comando na linha de comando ou no terminal:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Na sua linha de comando ou terminal, execute o seguinte comando para fazer login na sua assinatura do Azure a partir do Azure CLI.
+1. Na linha de comando ou no terminal, execute o seguinte comando para entrar na sua assinatura do Azure pela CLI do Azure.
 
     ```sh
     az login
     ```
 
-    Uma página da web será aberta no seu navegador padrão. Faça login usando a conta que você usou para se inscrever na sua assinatura do Azure. Depois de fazer login, você pode fechar a aba do navegador.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Se você tiver várias assinaturas do Azure, como uma fornecida pela escola e sua própria assinatura do Azure para Estudantes, será necessário selecionar a que deseja usar. Execute o seguinte comando para listar todas as assinaturas às quais você tem acesso:
+1. Se você tiver várias assinaturas do Azure, como uma fornecida pela escola e sua própria assinatura do Azure para Estudantes, será necessário selecionar aquela que deseja usar. Execute o comando a seguir para listar todas as assinaturas às quais você tem acesso:
 
     ```sh
     az account list --output table
@@ -172,29 +174,29 @@ Para usar o Azure CLI, primeiro ele deve ser instalado no seu PC ou Mac.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Para selecionar a assinatura que deseja usar, utilize o seguinte comando:
+    Para selecionar a assinatura que deseja usar, utilize o comando a seguir:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Substitua `<SubscriptionId>` pelo Id da assinatura que deseja usar. Após executar este comando, execute novamente o comando para listar suas contas. Você verá que a coluna `IsDefault` estará marcada como `True` para a assinatura que acabou de definir.
+    Substitua `<SubscriptionId>` pelo ID da assinatura que deseja usar. Depois de executar esse comando, execute novamente o comando para listar suas contas. Você verá que a `IsDefault` coluna estará marcada como `True` para a assinatura que você acabou de definir.
 
 ### Tarefa - criar um grupo de recursos
 
-Os serviços do Azure, como instâncias do IoT Hub, máquinas virtuais, bancos de dados ou serviços de IA, são chamados de **recursos**. Todo recurso precisa estar dentro de um **Grupo de Recursos**, uma agrupação lógica de um ou mais recursos.
+Os serviços do Azure, como instâncias do IoT Hub, máquinas virtuais, bancos de dados ou serviços de IA, são chamados de **recursos**. Todo recurso precisa estar dentro de um **Grupo de Recursos**, um agrupamento lógico de um ou mais recursos.
 
-> 💁 Usar grupos de recursos significa que você pode gerenciar vários serviços de uma vez. Por exemplo, depois de concluir todas as lições deste projeto, você pode excluir o grupo de recursos, e todos os recursos nele serão excluídos automaticamente.
+> 💁 Usar grupos de recursos permite gerenciar vários serviços de uma só vez. Por exemplo, depois de concluir todas as lições deste projeto, você pode excluir o grupo de recursos, e todos os recursos nele serão excluídos automaticamente.
 
-1. Existem vários data centers do Azure ao redor do mundo, divididos em regiões. Quando você cria um recurso ou grupo de recursos no Azure, precisa especificar onde deseja que ele seja criado. Execute o seguinte comando para obter a lista de locais:
+1. Há vários datacenters do Azure ao redor do mundo, divididos em regiões. Ao criar um recurso ou grupo de recursos do Azure, você precisa especificar onde deseja criá-lo. Execute o comando a seguir para obter a lista de locais:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Você verá uma lista de locais. Esta lista será longa.
+    Você verá uma lista de locais. Essa lista será longa.
 
-    > 💁 No momento da redação, existem 65 locais onde você pode implantar.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,9 +208,9 @@ Os serviços do Azure, como instâncias do IoT Hub, máquinas virtuais, bancos d
     ...
     ```
 
-    Anote o valor da coluna `Name` da região mais próxima de você. Você pode encontrar as regiões em um mapa na [página de geografias do Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Anote o valor da `Name` coluna da região mais próxima de você. Você pode encontrar as regiões em um mapa na [página de regiões geográficas do Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Execute o seguinte comando para criar um grupo de recursos chamado `soil-moisture-sensor`. Os nomes dos grupos de recursos precisam ser exclusivos na sua assinatura.
+1. Execute o comando a seguir para criar um grupo de recursos chamado `soil-moisture-sensor`. Os nomes dos grupos de recursos precisam ser exclusivos na sua assinatura.
 
     ```sh
     az group create --name soil-moisture-sensor \
@@ -219,9 +221,9 @@ Os serviços do Azure, como instâncias do IoT Hub, máquinas virtuais, bancos d
 
 ### Tarefa - criar um IoT Hub
 
-Agora você pode criar um recurso IoT Hub no seu grupo de recursos.
+Agora você pode criar um recurso do IoT Hub no seu grupo de recursos.
 
-1. Use o seguinte comando para criar seu recurso IoT Hub:
+1. Use o comando a seguir para criar seu recurso do IoT Hub:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,53 +232,53 @@ Agora você pode criar um recurso IoT Hub no seu grupo de recursos.
                       --name <hub_name>
     ```
 
-    Substitua `<hub_name>` por um nome para o seu hub. Este nome precisa ser globalmente único - ou seja, nenhum outro IoT Hub criado por qualquer pessoa pode ter o mesmo nome. Este nome é usado em uma URL que aponta para o hub, então precisa ser único. Use algo como `soil-moisture-sensor-` e adicione um identificador único no final, como algumas palavras aleatórias ou seu nome.
+    Substitua `<hub_name>` por um nome para seu hub. Esse nome precisa ser globalmente exclusivo — ou seja, nenhum outro IoT Hub criado por qualquer pessoa pode ter o mesmo nome. Esse nome é usado em uma URL que aponta para o hub, por isso precisa ser exclusivo. Use algo como `soil-moisture-sensor-` e adicione um identificador exclusivo no final, como algumas palavras aleatórias ou seu nome.
 
-    A opção `--sku F1` indica que será usado um nível gratuito. O nível gratuito suporta 8.000 mensagens por dia, juntamente com a maioria dos recursos dos níveis pagos.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Diferentes níveis de preços dos serviços do Azure são chamados de tiers. Cada tier tem um custo diferente e oferece diferentes recursos ou volumes de dados.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Se você quiser saber mais sobre preços, pode conferir o [guia de preços do Azure IoT Hub](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    A opção `--partition-count 2` define quantos fluxos de dados o IoT Hub suporta. Mais partições reduzem o bloqueio de dados quando várias coisas leem e escrevem no IoT Hub. Partições estão fora do escopo destas lições, mas este valor precisa ser definido para criar um IoT Hub de nível gratuito.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Você só pode ter um IoT Hub de nível gratuito por assinatura.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-O IoT Hub será criado. Pode levar um minuto ou mais para concluir.
+O IoT Hub será criado. A conclusão pode levar cerca de um minuto.
 
 ## Comunicar-se com o IoT Hub
 
-Na lição anterior, você usou MQTT e enviou mensagens de ida e volta em diferentes tópicos, com os diferentes tópicos tendo diferentes propósitos. Em vez de enviar mensagens por diferentes tópicos, o IoT Hub tem várias maneiras definidas para o dispositivo se comunicar com o Hub ou para o Hub se comunicar com o dispositivo.
+Na lição anterior, você usou MQTT e enviou mensagens de um lado para o outro em tópicos diferentes, cada um com uma finalidade. Em vez de enviar mensagens por tópicos diferentes, o IoT Hub oferece várias formas definidas para o dispositivo se comunicar com o Hub ou para o Hub se comunicar com o dispositivo.
 
-> 💁 Por trás das cenas, essa comunicação entre o IoT Hub e seu dispositivo pode usar MQTT, HTTPS ou AMQP.
+> 💁 Nos bastidores, essa comunicação entre o IoT Hub e seu dispositivo pode usar MQTT, HTTPS ou AMQP.
 
-* Mensagens de dispositivo para nuvem (D2C) - são mensagens enviadas de um dispositivo para o IoT Hub, como telemetria. Elas podem ser lidas do IoT Hub pelo código do seu aplicativo.
+* Do dispositivo para a nuvem (D2C) — mensagens enviadas de um dispositivo para o IoT Hub, como dados de telemetria. Em seguida, elas podem ser lidas do IoT Hub pelo código do seu aplicativo.
 
-    > 🎓 Por trás das cenas, o IoT Hub usa um serviço do Azure chamado [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Quando você escreve código para ler mensagens enviadas ao hub, elas geralmente são chamadas de eventos.
+    > 🎓 Nos bastidores, o IoT Hub usa um serviço do Azure chamado [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Quando você escreve código para ler as mensagens enviadas ao hub, elas costumam ser chamadas de eventos.
 
-* Mensagens de nuvem para dispositivo (C2D) - são mensagens enviadas do código do aplicativo, via IoT Hub, para um dispositivo IoT.
+* Da nuvem para o dispositivo (C2D) — mensagens enviadas pelo código do aplicativo, por meio de um IoT Hub, para um dispositivo IoT
 
-* Solicitações de método direto - são mensagens enviadas do código do aplicativo via IoT Hub para um dispositivo IoT para solicitar que o dispositivo faça algo, como controlar um atuador. Essas mensagens exigem uma resposta para que o código do aplicativo possa saber se foram processadas com sucesso.
+* Solicitações de método direto — mensagens enviadas pelo código do aplicativo, por meio de um IoT Hub, para um dispositivo IoT, solicitando que o dispositivo execute uma ação, como controlar um atuador. Essas mensagens exigem uma resposta para que o código do aplicativo possa verificar se foram processadas com sucesso.
 
-* Gêmeos de dispositivos - são documentos JSON mantidos sincronizados entre o dispositivo e o IoT Hub, usados para armazenar configurações ou outras propriedades relatadas pelo dispositivo ou que devem ser definidas no dispositivo (conhecidas como desejadas) pelo IoT Hub.
+* Gêmeos de dispositivo — documentos JSON mantidos sincronizados entre o dispositivo e o IoT Hub, usados para armazenar configurações ou outras propriedades informadas pelo dispositivo ou que devem ser definidas no dispositivo (conhecidas como desejadas) pelo IoT Hub.
 
-O IoT Hub pode armazenar mensagens e solicitações de método direto por um período de tempo configurável (padrão de um dia), então, se um dispositivo ou código de aplicativo perder a conexão, ele ainda poderá recuperar mensagens enviadas enquanto estava offline após reconectar. Os gêmeos de dispositivos são mantidos permanentemente no IoT Hub, então, a qualquer momento, um dispositivo pode se reconectar e obter o gêmeo de dispositivo mais recente.
+O IoT Hub pode armazenar mensagens e solicitações de método direto por um período configurável (com o padrão de um dia), então, se um dispositivo ou o código do aplicativo perder a conexão, ainda será possível recuperar as mensagens enviadas enquanto estava desconectado após reconectar. Os gêmeos de dispositivo são mantidos permanentemente no IoT Hub, para que um dispositivo possa se reconectar a qualquer momento e obter o gêmeo de dispositivo mais recente.
 
-✅ Faça uma pesquisa: Leia mais sobre esses tipos de mensagens na [orientação de comunicações de dispositivo para nuvem](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) e na [orientação de comunicações de nuvem para dispositivo](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) na documentação do IoT Hub.
+✅ Pesquise: leia mais sobre esses tipos de mensagem nas orientações de [comunicação do dispositivo para a nuvem](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)e nas orientações de [comunicação da nuvem para o dispositivo](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) na documentação do IoT Hub.
 
-## Conectar seu dispositivo ao serviço de IoT
+## Conectar seu dispositivo ao serviço IoT
 
-Depois que o hub for criado, seu dispositivo IoT poderá se conectar a ele. Apenas dispositivos registrados podem se conectar a um serviço, então você precisará registrar seu dispositivo primeiro. Quando você registra, pode obter uma string de conexão que o dispositivo pode usar para se conectar. Essa string de conexão é específica do dispositivo e contém informações sobre o IoT Hub, o dispositivo e uma chave secreta que permitirá que este dispositivo se conecte.
+Depois que o hub for criado, seu dispositivo IoT poderá se conectar a ele. Somente dispositivos registrados podem se conectar a um serviço, então você precisará registrar seu dispositivo primeiro. Ao registrá-lo, você poderá obter uma cadeia de conexão que o dispositivo pode usar para se conectar. Essa cadeia de conexão é específica do dispositivo e contém informações sobre o IoT Hub, o dispositivo e uma chave secreta que permitirá que esse dispositivo se conecte.
 
-> 🎓 Uma string de conexão é um termo genérico para um texto que contém detalhes de conexão. Elas são usadas ao conectar-se a IoT Hubs, bancos de dados e muitos outros serviços. Geralmente consistem em um identificador para o serviço, como uma URL, e informações de segurança, como uma chave secreta. Elas são passadas para SDKs para conectar-se ao serviço.
+> 🎓 Cadeia de conexão é um termo genérico para um trecho de texto que contém detalhes de conexão. Elas são usadas para se conectar a IoT Hubs, bancos de dados e muitos outros serviços. Geralmente consistem em um identificador do serviço, como uma URL, e informações de segurança, como uma chave secreta. Esses dados são passados aos SDKs para estabelecer a conexão com o serviço.
 
-> ⚠️ Strings de conexão devem ser mantidas seguras! A segurança será abordada em mais detalhes em uma lição futura.
+> ⚠️ As cadeias de conexão devem ser mantidas em segurança! A segurança será abordada com mais detalhes em uma lição futura.
 
 ### Tarefa - registrar seu dispositivo IoT
 
-O dispositivo IoT pode ser registrado no seu IoT Hub usando o Azure CLI.
+O dispositivo IoT pode ser registrado no seu IoT Hub usando a CLI do Azure.
 
-1. Execute o seguinte comando para registrar um dispositivo:
+1. Execute o comando a seguir para registrar um dispositivo:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
@@ -285,9 +287,9 @@ O dispositivo IoT pode ser registrado no seu IoT Hub usando o Azure CLI.
 
     Substitua `<hub_name>` pelo nome que você usou para seu IoT Hub.
 
-    Isso criará um dispositivo com um ID de `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Quando seu dispositivo IoT se conectar ao seu IoT Hub usando o SDK, ele precisará usar uma string de conexão que fornece a URL do hub, juntamente com uma chave secreta. Execute o seguinte comando para obter a string de conexão:
+1. Quando seu dispositivo IoT se conecta ao IoT Hub usando o SDK, ele precisa usar uma cadeia de conexão que forneça a URL do hub e uma chave secreta. Execute o comando a seguir para obter a cadeia de conexão:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -297,22 +299,22 @@ O dispositivo IoT pode ser registrado no seu IoT Hub usando o Azure CLI.
 
     Substitua `<hub_name>` pelo nome que você usou para seu IoT Hub.
 
-1. Armazene a string de conexão exibida na saída, pois você precisará dela mais tarde.
+1. Armazene a cadeia de conexão exibida na saída, pois você precisará dela mais tarde.
 
 ### Tarefa - conectar seu dispositivo IoT à nuvem
 
-Siga o guia relevante para conectar seu dispositivo IoT à nuvem:
+Siga o guia correspondente para conectar seu dispositivo IoT à nuvem:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Computador de placa única - Raspberry Pi/Dispositivo IoT Virtual](single-board-computer-connect-hub.md)
+* [Computador de placa única - Raspberry Pi/Dispositivo IoT virtual](single-board-computer-connect-hub.md)
 
 ### Tarefa - monitorar eventos
 
-Por enquanto, você não atualizará o código do servidor. Em vez disso, pode usar o Azure CLI para monitorar eventos do seu dispositivo IoT.
+Por enquanto, você não atualizará o código do servidor. Em vez disso, pode usar a CLI do Azure para monitorar eventos do seu dispositivo IoT.
 
-1. Certifique-se de que seu dispositivo IoT está funcionando e enviando valores de telemetria de umidade do solo.
+1. Verifique se seu dispositivo IoT está em execução e enviando valores de telemetria de umidade do solo
 
-1. Execute o seguinte comando no seu prompt de comando ou terminal para monitorar mensagens enviadas ao seu IoT Hub:
+1. Execute o comando a seguir no prompt de comando ou terminal para monitorar as mensagens enviadas ao seu IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
@@ -320,7 +322,7 @@ Por enquanto, você não atualizará o código do servidor. Em vez disso, pode u
 
     Substitua `<hub_name>` pelo nome que você usou para seu IoT Hub.
 
-    Você verá mensagens aparecerem na saída do console à medida que são enviadas pelo seu dispositivo IoT.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,11 +346,11 @@ Por enquanto, você não atualizará o código do servidor. Em vez disso, pode u
     }
     ```
 
-    O conteúdo do `payload` corresponderá à mensagem enviada pelo seu dispositivo IoT.
+    O conteúdo de `payload` corresponderá à mensagem enviada pelo seu dispositivo IoT.
 
-    > No momento da redação, a extensão `az iot` não está funcionando totalmente em dispositivos Apple Silicon. Se você estiver usando um dispositivo Apple Silicon, precisará monitorar as mensagens de outra forma, como usando o [Azure IoT Tools para Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Essas mensagens têm várias propriedades anexadas automaticamente, como o timestamp em que foram enviadas. Essas propriedades são conhecidas como *anotações*. Para visualizar todas as anotações de mensagens, use o seguinte comando:
+1. Essas mensagens têm várias propriedades anexadas automaticamente, como o registro de data e hora em que foram enviadas. Elas são conhecidas como *anotações*. Para ver todas as anotações da mensagem, use o comando a seguir:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
@@ -356,7 +358,7 @@ Por enquanto, você não atualizará o código do servidor. Em vez disso, pode u
 
     Substitua `<hub_name>` pelo nome que você usou para seu IoT Hub.
 
-    Você verá mensagens aparecerem na saída do console à medida que são enviadas pelo seu dispositivo IoT.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Por enquanto, você não atualizará o código do servidor. Em vez disso, pode u
     }
     ```
 
-    Os valores de tempo nas anotações estão em [tempo UNIX](https://wikipedia.org/wiki/Unix_time), representando o número de segundos desde a meia-noite de 1º de janeiro de 1970.
+    Os valores de horário nas anotações estão no formato de [horário UNIX](https://wikipedia.org/wiki/Unix_time), que representa o número de segundos desde a meia-noite de 1º de<sup>º</sup> janeiro de 1970.
 
-    Saia do monitor de eventos quando terminar.
+    Exit the event monitor when you are done.
 
 ### Tarefa - controlar seu dispositivo IoT
 
-Você também pode usar o Azure CLI para chamar métodos diretos no seu dispositivo IoT.
+Você também pode usar a CLI do Azure para chamar métodos diretos no seu dispositivo IoT.
 
-1. Execute o seguinte comando no seu prompt de comando ou terminal para invocar o método `relay_on` no dispositivo IoT:
+1. Execute o comando a seguir no prompt de comando ou terminal para invocar o método `relay_on` no dispositivo IoT:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Você também pode usar o Azure CLI para chamar métodos diretos no seu disposit
                                     --hub-name <hub_name>
     ```
 
-    Substitua `
-<hub_name>
-` com o nome que você usou para o seu IoT Hub.
+    Substitua `<hub_name>` pelo nome que você usou para seu IoT Hub.
 
-Isso envia uma solicitação de método direto para o método especificado por `method-name`. Métodos diretos podem receber um payload contendo dados para o método, e isso pode ser especificado no parâmetro `method-payload` como JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-Você verá o relé ligar e a saída correspondente do seu dispositivo IoT:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
-```output
+    ```output
     Direct method received -  relay_on
     ```
 
-1. Repita o passo acima, mas defina o `--method-name` como `relay_off`. Você verá o relé desligar e a saída correspondente do dispositivo IoT.
+1. Repita a etapa anterior, mas defina `--method-name` como `relay_off`. Você verá o relé desligar e a saída correspondente do dispositivo IoT.
 
 ---
 
 ## 🚀 Desafio
 
-O nível gratuito do IoT Hub permite 8.000 mensagens por dia. O código que você escreveu envia mensagens de telemetria a cada 10 segundos. Quantas mensagens por dia são enviadas com uma mensagem a cada 10 segundos?
+O nível gratuito do IoT Hub permite 8.000 mensagens por dia. O código que você escreveu envia mensagens de telemetria a cada 10 segundos. Quantas mensagens por dia são enviadas quando se envia uma mensagem a cada 10 segundos?
 
-Pense em com que frequência as medições de umidade do solo devem ser enviadas. Como você pode alterar seu código para permanecer dentro do nível gratuito e verificar com a frequência necessária, mas sem exagerar? E se você quisesse adicionar um segundo dispositivo?
+Pense na frequência com que as medições de umidade do solo devem ser enviadas. Como você pode alterar seu código para permanecer dentro do nível gratuito e verificar com a frequência necessária, mas não excessivamente? E se você quisesse adicionar um segundo dispositivo?
 
 ## Questionário pós-aula
 
 [Questionário pós-aula](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Revisão e Autoestudo
+## Revisão e estudo autônomo
 
-O SDK do IoT Hub é de código aberto tanto para Arduino quanto para Python. Nos repositórios de código no GitHub, há vários exemplos mostrando como trabalhar com diferentes recursos do IoT Hub.
+O SDK do IoT Hub é de código aberto tanto para Arduino quanto para Python. Nos repositórios de código no GitHub, há vários exemplos que mostram como trabalhar com diferentes recursos do IoT Hub.
 
 * Se você estiver usando um Wio Terminal, confira os [exemplos de Arduino no GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Se você estiver usando um Raspberry Pi ou dispositivo virtual, confira os [exemplos de Python no GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Se você estiver usando um Raspberry Pi ou um dispositivo virtual, confira os [exemplos de Python no GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Tarefa
 
-[Aprenda sobre serviços em nuvem](assignment.md)
+[Aprenda sobre serviços de nuvem](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

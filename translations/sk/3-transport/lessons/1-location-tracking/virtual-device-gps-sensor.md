@@ -1,69 +1,69 @@
-# Čítanie GPS údajov - Virtuálny IoT hardvér
+# Čítanie údajov GPS – virtuálny hardvér IoT
 
-V tejto časti lekcie pridáte GPS senzor do vášho virtuálneho IoT zariadenia a prečítate z neho hodnoty.
+V tejto časti lekcie pridáte do virtuálneho zariadenia IoT snímač GPS a budete z neho čítať hodnoty.
 
 ## Virtuálny hardvér
 
-Virtuálne IoT zariadenie bude používať simulovaný GPS senzor, ktorý je prístupný cez UART prostredníctvom sériového portu.
+Virtuálne zariadenie IoT bude používať simulovaný snímač GPS, ku ktorému sa pristupuje cez UART prostredníctvom sériového portu.
 
-Fyzický GPS senzor má anténu na zachytávanie rádiových vĺn zo satelitov GPS a prevádza GPS signály na GPS údaje. Virtuálna verzia to simuluje tým, že vám umožňuje buď nastaviť zemepisnú šírku a dĺžku, posielať surové NMEA vety, alebo nahrať GPX súbor s viacerými lokalitami, ktoré sa môžu vracať postupne.
+Fyzický snímač GPS má anténu na zachytávanie rádiových vĺn zo satelitov GPS a prevádza signály GPS na údaje GPS. Virtuálna verzia to simuluje tak, že umožňuje nastaviť zemepisnú šírku a dĺžku, odosielať nespracované vety NMEA alebo nahrať súbor GPX s viacerými polohami, ktoré možno postupne vracať.
 
-> 🎓 NMEA vety budú vysvetlené neskôr v tejto lekcii
+> 🎓 Vety NMEA sa preberú neskôr v tejto lekcii
 
-### Pridanie senzora do CounterFit
+### Pridanie snímača do CounterFit
 
-Na použitie virtuálneho GPS senzora je potrebné pridať ho do aplikácie CounterFit.
+Ak chcete používať virtuálny snímač GPS, musíte ho pridať do aplikácie CounterFit
 
-#### Úloha - pridanie senzora do CounterFit
+#### Úloha – pridanie snímača do CounterFit
 
-Pridajte GPS senzor do aplikácie CounterFit.
+Pridajte snímač GPS do aplikácie CounterFit.
 
-1. Vytvorte novú Python aplikáciu na vašom počítači v priečinku `gps-sensor` s jediným súborom `app.py` a Python virtuálnym prostredím, a pridajte CounterFit pip balíčky.
+1. Vytvorte v počítači novú aplikáciu Python v priečinku s názvom `gps-sensor` s jediným súborom s názvom `app.py` a virtuálnym prostredím Python a pridajte balíky CounterFit pip.
 
-    > ⚠️ Môžete sa odvolať na [inštrukcie na vytvorenie a nastavenie CounterFit Python projektu v lekcii 1, ak je to potrebné](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ V prípade potreby si môžete pozrieť [pokyny na vytvorenie a nastavenie projektu CounterFit Python v lekcii 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Nainštalujte ďalší Pip balíček na inštaláciu CounterFit shim, ktorý dokáže komunikovať so senzormi na báze UART cez sériové pripojenie. Uistite sa, že inštalujete z terminálu s aktivovaným virtuálnym prostredím.
+1. Nainštalujte ďalší balík Pip, ktorý pridá vrstvu CounterFit shim umožňujúcu komunikáciu so snímačmi založenými na UART cez sériové pripojenie. Uistite sa, že ho inštalujete v termináli s aktivovaným virtuálnym prostredím.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Uistite sa, že webová aplikácia CounterFit je spustená.
+1. Uistite sa, že webová aplikácia CounterFit je spustená
 
-1. Vytvorte GPS senzor:
+1. Vytvorte snímač GPS:
 
-    1. V poli *Create sensor* v paneli *Sensors* rozbaľte pole *Sensor type* a vyberte *UART GPS*.
+    1. V poli *Vytvoriť snímač* na table *Snímače* rozbaľovacom zozname *Typ snímača* vyberte *UART GPS*.
 
-    1. Nechajte *Port* nastavený na */dev/ttyAMA0*.
+    1. Ponechajte *Port* nastavený na */dev/ttyAMA0*
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili GPS senzor na porte `/dev/ttyAMA0`.
+    1. Vyberte tlačidlo **Pridať** a vytvorte snímač GPS na porte `/dev/ttyAMA0`
 
-    ![Nastavenia GPS senzora](../../../../../translated_images/sk/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
+    ![Nastavenia snímača GPS](../../../../../translated_images/sk/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    GPS senzor bude vytvorený a zobrazí sa v zozname senzorov.
+    Snímač GPS sa vytvorí a zobrazí v zozname snímačov.
 
-    ![Vytvorený GPS senzor](../../../../../translated_images/sk/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![Vytvorený snímač GPS](../../../../../translated_images/sk/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Naprogramovanie GPS senzora
+## Programovanie snímača GPS
 
-Virtuálne IoT zariadenie je teraz pripravené na naprogramovanie pre použitie virtuálneho GPS senzora.
+Virtuálne zariadenie IoT možno teraz naprogramovať tak, aby používalo virtuálny snímač GPS.
 
-### Úloha - naprogramovanie GPS senzora
+### Úloha – naprogramovanie snímača GPS
 
-Naprogramujte aplikáciu pre GPS senzor.
+Naprogramujte aplikáciu snímača GPS.
 
-1. Uistite sa, že aplikácia `gps-sensor` je otvorená vo VS Code.
+1. Uistite sa, že je aplikácia `gps-sensor` otvorená vo VS Code
 
-1. Otvorte súbor `app.py`.
+1. Otvorte súbor `app.py` súbor
 
-1. Pridajte nasledujúci kód na začiatok súboru `app.py`, aby ste pripojili aplikáciu k CounterFit:
+1. Pridajte na začiatok súboru `app.py` nasledujúci kód na pripojenie aplikácie k CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pridajte nasledujúci kód pod tento, aby ste importovali potrebné knižnice, vrátane knižnice pre CounterFit sériový port:
+1. Nižšie pridajte nasledujúci kód na importovanie potrebných knižníc vrátane knižnice pre sériový port CounterFit:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Naprogramujte aplikáciu pre GPS senzor.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Tento kód importuje modul `serial` z Pip balíčka `counterfit_shims_serial`. Potom sa pripojí k sériovému portu `/dev/ttyAMA0` - to je adresa sériového portu, ktorý používa virtuálny GPS senzor pre svoj UART port.
+    Tento kód importuje modul `serial` z modulu `counterfit_shims_serial` balík Pip. Potom sa pripojí k `/dev/ttyAMA0` sériovému portu – ide o adresu sériového portu, ktorý virtuálny snímač GPS používa pre svoj port UART.
 
-1. Pridajte nasledujúci kód pod tento, aby ste čítali zo sériového portu a vypisovali hodnoty do konzoly:
+1. Nižšie pridajte nasledujúci kód na čítanie zo sériového portu a vypisovanie hodnôt do konzoly:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Naprogramujte aplikáciu pre GPS senzor.
         time.sleep(1)
     ```
 
-    Funkcia `print_gps_data` je definovaná na vypisovanie riadku, ktorý jej bol odovzdaný, do konzoly.
+    Je definovaná funkcia s názvom `print_gps_data` ktorá vypíše do konzoly riadok, ktorý jej bol odovzdaný.
 
-    Následne kód beží v nekonečnej slučke, čítajúc čo najviac riadkov textu zo sériového portu v každej iterácii. Pre každý riadok volá funkciu `print_gps_data`.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Po prečítaní všetkých údajov slučka spí 1 sekundu a potom sa pokúsi znova.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Spustite tento kód, pričom sa uistite, že používate iný terminál ako ten, v ktorom beží aplikácia CounterFit, aby aplikácia CounterFit zostala spustená.
+1. Spustite tento kód a uistite sa, že používate iný terminál než ten, v ktorom beží aplikácia CounterFit, aby aplikácia CounterFit zostala spustená.
 
-1. V aplikácii CounterFit zmeňte hodnotu GPS senzora. Môžete to urobiť jedným z týchto spôsobov:
+1. V aplikácii CounterFit zmeňte hodnotu snímača GPS. Môžete to urobiť jedným z týchto spôsobov:
 
-    * Nastavte **Source** na `Lat/Lon` a zadajte konkrétnu zemepisnú šírku, dĺžku a počet satelitov použitých na získanie GPS fixu. Táto hodnota bude odoslaná iba raz, takže zaškrtnite políčko **Repeat**, aby sa údaje opakovali každú sekundu.
+    * Nastavte **Zdroj** na `Lat/Lon`, nastavte konkrétnu zemepisnú šírku a dĺžku a počet satelitov použitých na určenie polohy GPS. Táto hodnota sa odošle iba raz, preto začiarknite políčko **Opakovať** a údaje sa budú opakovať každú sekundu.
 
-      ![GPS senzor s nastavenou zemepisnou šírkou a dĺžkou](../../../../../translated_images/sk/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![Snímač GPS s vybranou možnosťou zemepisnej šírky a dĺžky](../../../../../translated_images/sk/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Nastavte **Source** na `NMEA` a pridajte niekoľko NMEA viet do textového poľa. Všetky tieto hodnoty budú odoslané, s oneskorením 1 sekundy pred každou novou GGA (pozícia fixu) vetou.
+    * Nastavte **Zdroj** na `NMEA` a do textového poľa pridajte vety NMEA. Odošlú sa všetky tieto hodnoty, pričom pred každou novou vetou GGA bude oneskorenie 1 sekundu (určenie polohy) možno prečítať.
 
-      ![GPS senzor s nastavenými NMEA vetami](../../../../../translated_images/sk/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![Snímač GPS s nastavenými vetami NMEA](../../../../../translated_images/sk/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Môžete použiť nástroj ako [nmeagen.org](https://www.nmeagen.org) na generovanie týchto viet kreslením na mape. Tieto hodnoty budú odoslané iba raz, takže zaškrtnite políčko **Repeat**, aby sa údaje opakovali sekundu po ich odoslaní.
+      Na generovanie týchto viet môžete použiť nástroj, napríklad [nmeagen.org](https://www.nmeagen.org) tak, že ich vytvoríte na mape. Tieto hodnoty sa odošlú iba raz, preto začiarknite políčko **Opakovať** a údaje sa budú opakovať sekundu po odoslaní všetkých hodnôt.
 
-    * Nastavte **Source** na GPX súbor a nahrajte GPX súbor s trasovými lokalitami. GPX súbory môžete stiahnuť z viacerých populárnych máp a turistických stránok, ako napríklad [AllTrails](https://www.alltrails.com/). Tieto súbory obsahujú viacero GPS lokalít ako trasu a GPS senzor vráti každú novú lokalitu v intervale 1 sekundy.
+    * Nastavte **Zdroj** na súbor GPX a nahrajte súbor GPX s polohami trasy. Súbory GPX si môžete stiahnuť z mnohých obľúbených stránok s mapami a turistickými trasami, napríklad z [AllTrails](https://www.alltrails.com/). Tieto súbory obsahujú viacero polôh GPS usporiadaných do trasy a snímač GPS bude každú novú polohu vracať v intervaloch 1 sekundy.
 
-      ![GPS senzor s nastaveným GPX súborom](../../../../../translated_images/sk/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![Snímač GPS s nastaveným súborom GPX](../../../../../translated_images/sk/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Tieto hodnoty budú odoslané iba raz, takže zaškrtnite políčko **Repeat**, aby sa údaje opakovali sekundu po ich odoslaní.
+      Tieto hodnoty sa odošlú iba raz, preto začiarknite políčko **Opakovať** a údaje sa budú opakovať sekundu po odoslaní všetkých hodnôt.
 
-    Po nakonfigurovaní nastavení GPS kliknite na tlačidlo **Set**, aby ste tieto hodnoty uložili do senzora.
+    Po nakonfigurovaní nastavení GPS vyberte tlačidlo **Nastaviť** a potvrďte tieto hodnoty pre snímač.
 
-1. Uvidíte surový výstup z GPS senzora, niečo ako nasledujúce:
+1. Zobrazí sa nespracovaný výstup zo snímača GPS, napríklad takýto:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 Tento kód nájdete v priečinku [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Vaša aplikácia pre GPS senzor bola úspešne dokončená!
+😀 Program snímača GPS funguje úspešne!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

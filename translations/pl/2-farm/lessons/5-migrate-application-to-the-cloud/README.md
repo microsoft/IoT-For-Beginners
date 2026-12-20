@@ -1,12 +1,13 @@
-# Przenieś logikę swojej aplikacji do chmury
+# Przenieś logikę aplikacji do chmury
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-9.dfe99c8e891f48e1.webp)
+![Przegląd lekcji w formie sketchnotki](../../../../../translated_images/pl/lesson-9.dfe99c8e891f48e1.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Sketchnotka autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby wyświetlić go w większym rozmiarze.
 
-Ta lekcja była częścią [Projektu IoT dla początkujących 2 - Cykl o cyfrowym rolnictwie](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) organizowanego przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Steruj swoim urządzeniem IoT za pomocą kodu bezserwerowego](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Ta lekcja została poprowadzona w ramach serii [Projekt IoT dla początkujących 2 — Rolnictwo cyfrowe](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) organizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+
+[![Steruj urządzeniem IoT za pomocą kodu bezserwerowego](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
 ## Quiz przed lekcją
 
@@ -14,87 +15,87 @@ Ta lekcja była częścią [Projektu IoT dla początkujących 2 - Cykl o cyfrowy
 
 ## Wprowadzenie
 
-W poprzedniej lekcji nauczyłeś się, jak połączyć monitorowanie wilgotności gleby i sterowanie przekaźnikiem z usługą IoT w chmurze. Kolejnym krokiem jest przeniesienie kodu serwera, który kontroluje czas działania przekaźnika, do chmury. W tej lekcji dowiesz się, jak to zrobić za pomocą funkcji bezserwerowych.
+W poprzedniej lekcji dowiedziałeś się, jak połączyć monitorowanie wilgotności gleby w doniczce i sterowanie przekaźnikiem z opartą na chmurze usługą IoT. Następnym krokiem jest przeniesienie do chmury kodu serwera sterującego czasem działania przekaźnika. W tej lekcji dowiesz się, jak to zrobić za pomocą funkcji bezserwerowych.
 
 W tej lekcji omówimy:
 
-* [Czym jest bezserwerowość?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Tworzenie aplikacji bezserwerowej](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Tworzenie wyzwalacza zdarzeń IoT Hub](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Wysyłanie żądań metod bezpośrednich z kodu bezserwerowego](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Wdrażanie kodu bezserwerowego w chmurze](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Czym jest przetwarzanie bezserwerowe?](#what-is-serverless)
+* [Tworzenie aplikacji bezserwerowej](#create-a-serverless-application)
+* [Tworzenie wyzwalacza zdarzeń usługi IoT Hub](#create-an-iot-hub-event-trigger)
+* [Wysyłanie żądań metod bezpośrednich z kodu bezserwerowego](#send-direct-method-requests-from-serverless-code)
+* [Wdrażanie kodu bezserwerowego w chmurze](#deploy-your-serverless-code-to-the-cloud)
 
-## Czym jest bezserwerowość?
+## Czym jest przetwarzanie bezserwerowe?
 
-Bezserwerowość, czyli przetwarzanie bezserwerowe, polega na tworzeniu małych bloków kodu, które są uruchamiane w chmurze w odpowiedzi na różne zdarzenia. Gdy zdarzenie wystąpi, Twój kod jest uruchamiany i otrzymuje dane dotyczące tego zdarzenia. Zdarzenia te mogą pochodzić z różnych źródeł, takich jak żądania sieciowe, wiadomości umieszczone w kolejce, zmiany danych w bazie danych czy wiadomości wysyłane do usługi IoT przez urządzenia IoT.
+Przetwarzanie bezserwerowe polega na tworzeniu niewielkich fragmentów kodu uruchamianych w chmurze w odpowiedzi na różne rodzaje zdarzeń. Gdy wystąpi zdarzenie, uruchamiany jest kod, któremu przekazywane są dane o tym zdarzeniu. Źródłem tych zdarzeń mogą być różne rzeczy, między innymi żądania internetowe, wiadomości umieszczane w kolejce, zmiany danych w bazie danych lub wiadomości wysyłane do usługi IoT przez urządzenia IoT.
 
-![Zdarzenia wysyłane z usługi IoT do usługi bezserwerowej, przetwarzane jednocześnie przez wiele funkcji](../../../../../translated_images/pl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Zdarzenia przesyłane z usługi IoT do usługi bezserwerowej, przetwarzane jednocześnie przez wiele funkcji](../../../../../translated_images/pl/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Jeśli wcześniej korzystałeś z wyzwalaczy w bazach danych, możesz to porównać do tego samego mechanizmu — kod jest uruchamiany w odpowiedzi na zdarzenie, takie jak wstawienie wiersza.
+> 💁 Jeśli korzystałeś wcześniej z wyzwalaczy baz danych, możesz pomyśleć o tym jak o podobnym rozwiązaniu: kod jest uruchamiany przez zdarzenie, takie jak wstawienie wiersza.
 
-![Gdy wiele zdarzeń występuje jednocześnie, usługa bezserwerowa skaluje się, aby obsłużyć je wszystkie w tym samym czasie](../../../../../translated_images/pl/serverless-scaling.f8c769adf0413fd1.webp)
+![Gdy wiele zdarzeń jest wysyłanych jednocześnie, usługa bezserwerowa skaluje się, aby obsłużyć je wszystkie równocześnie](../../../../../translated_images/pl/serverless-scaling.f8c769adf0413fd1.webp)
 
-Twój kod jest uruchamiany tylko wtedy, gdy wystąpi zdarzenie, a w innych momentach nie jest aktywny. Zdarzenie występuje, Twój kod jest ładowany i uruchamiany. Dzięki temu bezserwerowość jest bardzo skalowalna — jeśli wiele zdarzeń wystąpi jednocześnie, dostawca chmury może uruchomić Twoją funkcję tyle razy, ile potrzeba, na dostępnych serwerach. Wadą tego podejścia jest to, że jeśli musisz udostępniać informacje między zdarzeniami, musisz je zapisać w miejscu takim jak baza danych, zamiast przechowywać je w pamięci.
+Kod jest uruchamiany tylko wtedy, gdy wystąpi zdarzenie; w pozostałym czasie nic nie podtrzymuje jego działania. Występuje zdarzenie, kod jest ładowany i uruchamiany. Dzięki temu rozwiązanie bezserwerowe jest bardzo skalowalne — jeśli wiele zdarzeń wystąpi jednocześnie, dostawca chmury może uruchomić funkcję tyle razy, ile potrzeba, na dostępnych serwerach. Wadą jest to, że jeśli potrzebujesz udostępniać informacje między zdarzeniami, musisz zapisać je w jakimś miejscu, na przykład w bazie danych, zamiast przechowywać je w pamięci.
 
-Twój kod jest pisany jako funkcja, która przyjmuje szczegóły dotyczące zdarzenia jako parametr. Możesz używać szerokiej gamy języków programowania do pisania tych funkcji bezserwerowych.
+Kod jest zapisany jako funkcja, która jako parametr przyjmuje szczegóły dotyczące zdarzenia. Do tworzenia takich funkcji bezserwerowych możesz używać wielu różnych języków programowania.
 
-> 🎓 Bezserwerowość jest również nazywana Funkcjami jako Usługa (FaaS), ponieważ każdy wyzwalacz zdarzenia jest implementowany jako funkcja w kodzie.
+> 🎓 Przetwarzanie bezserwerowe jest również nazywane funkcjami jako usługą (FaaS) ponieważ każdy wyzwalacz zdarzenia jest zaimplementowany w kodzie jako funkcja.
 
-Pomimo nazwy, bezserwerowość faktycznie korzysta z serwerów. Nazwa pochodzi stąd, że jako programista nie musisz martwić się o serwery potrzebne do uruchomienia Twojego kodu — interesuje Cię tylko to, że Twój kod jest uruchamiany w odpowiedzi na zdarzenie. Dostawca chmury posiada środowisko uruchomieniowe bezserwerowe, które zarządza przydzielaniem serwerów, siecią, pamięcią masową, procesorem, pamięcią RAM i wszystkim innym potrzebnym do uruchomienia Twojego kodu. W tym modelu nie płacisz za serwer, ponieważ nie ma serwera. Zamiast tego płacisz za czas, w którym Twój kod jest uruchamiany, oraz za ilość użytej pamięci.
+Pomimo nazwy przetwarzanie bezserwerowe faktycznie korzysta z serwerów. Nazwa wynika z tego, że jako programista nie musisz przejmować się serwerami potrzebnymi do uruchomienia kodu — liczy się tylko to, że kod jest uruchamiany w odpowiedzi na zdarzenie. Dostawca chmury udostępnia środowisko bezserwerowe *uruchomieniowe* które zarządza przydzielaniem serwerów, sieci, pamięci masowej, procesora, pamięci i wszystkich pozostałych zasobów potrzebnych do uruchomienia kodu. W tym modelu nie płacisz za serwer, ponieważ nie ma przypisanego serwera. Zamiast tego płacisz za czas działania kodu i ilość użytej pamięci.
 
-> 💰 Bezserwerowość to jeden z najtańszych sposobów uruchamiania kodu w chmurze. Na przykład, w momencie pisania tego tekstu, jeden z dostawców chmury pozwala na wykonanie wszystkich Twoich funkcji bezserwerowych łącznie 1 000 000 razy miesięcznie, zanim zacznie naliczać opłaty, a po tym nalicza 0,20 USD za każde 1 000 000 wykonanych funkcji. Gdy Twój kod nie działa, nie płacisz.
+> 💰 Przetwarzanie bezserwerowe to jeden z najtańszych sposobów uruchamiania kodu w chmurze. Na przykład w chwili pisania tego tekstu jeden z dostawców chmury pozwala na łącznie 1 000 000 uruchomień wszystkich funkcji bezserwerowych miesięcznie, zanim zacznie naliczać opłaty. Potem pobiera$0,20 USD za każde 1 000 000 uruchomień. Gdy kod nie działa, nie ponosisz żadnych kosztów.
 
-Jako programista IoT, model bezserwerowy jest idealny. Możesz napisać funkcję, która jest wywoływana w odpowiedzi na wiadomości wysyłane przez dowolne urządzenie IoT podłączone do Twojej usługi IoT hostowanej w chmurze. Twój kod obsłuży wszystkie wysłane wiadomości, ale będzie działał tylko wtedy, gdy będzie to potrzebne.
+Model bezserwerowy idealnie sprawdza się w pracy programisty IoT. Możesz napisać funkcję wywoływaną w odpowiedzi na wiadomości wysyłane z dowolnego urządzenia IoT połączonego z hostowaną w chmurze usługą IoT. Kod będzie obsługiwać wszystkie wysyłane wiadomości, ale będzie działać tylko wtedy, gdy będzie to potrzebne.
 
-✅ Spójrz na kod, który napisałeś jako kod serwera nasłuchujący wiadomości przez MQTT. Jak mógłby on działać w chmurze, korzystając z bezserwerowości? Jak myślisz, jakie zmiany byłyby potrzebne, aby dostosować kod do przetwarzania bezserwerowego?
+✅ Wróć do kodu serwera, który napisałeś, aby nasłuchiwał wiadomości przez MQTT. Jak mógłby on działać w chmurze w modelu bezserwerowym? Jak sądzisz, co należałoby zmienić w kodzie, aby obsługiwał przetwarzanie bezserwerowe?
 
-> 💁 Model bezserwerowy jest również wdrażany w innych usługach chmurowych, oprócz uruchamiania kodu. Na przykład, w chmurze dostępne są bazy danych bezserwerowe, które korzystają z modelu cenowego bezserwerowego, gdzie płacisz za każde żądanie wykonane wobec bazy danych, takie jak zapytanie czy wstawienie danych. Koszty są zwykle oparte na ilości pracy potrzebnej do obsługi żądania. Na przykład, pojedyncze zapytanie o jeden wiersz na podstawie klucza głównego będzie kosztować mniej niż skomplikowana operacja łącząca wiele tabel i zwracająca tysiące wierszy.
+> 💁 Model bezserwerowy obejmuje coraz więcej usług chmurowych, nie tylko uruchamianie kodu. Na przykład w chmurze dostępne są bezserwerowe bazy danych z bezserwerowym modelem rozliczeń, w którym płaci się za każde żądanie do bazy, takie jak zapytanie lub wstawienie danych. Opłaty są zwykle zależne od nakładu pracy potrzebnego do obsługi żądania. Na przykład pojedyncze zapytanie zwracające jeden wiersz na podstawie klucza głównego kosztuje mniej niż złożona operacja łącząca wiele tabel i zwracająca tysiące wierszy.
 
 ## Tworzenie aplikacji bezserwerowej
 
-Usługa przetwarzania bezserwerowego od Microsoftu nazywa się Azure Functions.
+Usługa firmy Microsoft do przetwarzania bezserwerowego nosi nazwę Azure Functions.
 
 ![Logo Azure Functions](../../../../../translated_images/pl/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Krótki film poniżej przedstawia przegląd Azure Functions.
+Poniższy krótki film przedstawia Azure Functions
 
-[![Film o Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Film przedstawiający Azure Functions](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Kliknij obraz powyżej, aby obejrzeć film.
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film
 
-✅ Poświęć chwilę na zbadanie i przeczytanie przeglądu Azure Functions w [dokumentacji Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Poświęć chwilę na zapoznanie się z omówieniem Azure Functions w [dokumentacji Microsoft Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Aby napisać Azure Functions, zaczynasz od aplikacji Azure Functions w wybranym przez siebie języku. Domyślnie Azure Functions obsługuje Python, JavaScript, TypeScript, C#, F#, Java i Powershell. W tej lekcji nauczysz się, jak napisać aplikację Azure Functions w Pythonie.
+Aby tworzyć funkcje Azure Functions, zacznij od aplikacji Azure Functions w wybranym języku. Domyślnie Azure Functions obsługuje języki Python, JavaScript, TypeScript, C#, F#, Java i PowerShell. W tej lekcji dowiesz się, jak napisać aplikację Azure Functions w języku Python.
 
-> 💁 Azure Functions obsługuje również niestandardowe obsługiwacze, dzięki czemu możesz pisać swoje funkcje w dowolnym języku, który obsługuje żądania HTTP, w tym w starszych językach, takich jak COBOL.
+> 💁 Azure Functions obsługuje również niestandardowe programy obsługi, dzięki czemu możesz pisać funkcje w dowolnym języku obsługującym żądania HTTP, także w starszych językach, takich jak COBOL.
 
-Aplikacje funkcji składają się z jednego lub więcej *wyzwalaczy* — funkcji, które reagują na zdarzenia. Możesz mieć wiele wyzwalaczy w jednej aplikacji funkcji, które współdzielą wspólną konfigurację. Na przykład w pliku konfiguracyjnym Twojej aplikacji funkcji możesz mieć szczegóły połączenia z IoT Hub, a wszystkie funkcje w aplikacji mogą z tego korzystać, aby się połączyć i nasłuchiwać zdarzeń.
+Aplikacje Functions składają się z co najmniej jednego *wyzwalacza* — funkcji reagujących na zdarzenia. W jednej aplikacji Functions możesz mieć wiele wyzwalaczy współdzielących wspólną konfigurację. Na przykład w pliku konfiguracyjnym aplikacji Functions możesz umieścić dane połączenia z usługą IoT Hub, a wszystkie funkcje w aplikacji mogą ich używać do nawiązywania połączenia i nasłuchiwania zdarzeń.
 
-### Zadanie - zainstaluj narzędzia Azure Functions
+### Zadanie — instalacja narzędzi Azure Functions
 
-> W momencie pisania tego tekstu narzędzia do kodowania Azure Functions nie działają w pełni na komputerach Apple Silicon z projektami w Pythonie. Będziesz musiał użyć komputera Mac z procesorem Intel, komputera z systemem Windows lub komputera z systemem Linux.
+> W chwili pisania tego tekstu narzędzia Azure Functions nie działają w pełni z projektami Python na komputerach Apple Silicon. Zamiast tego musisz użyć komputera Mac z procesorem Intel, komputera z systemem Windows lub komputera z systemem Linux.
 
-Jedną z wielkich zalet Azure Functions jest to, że możesz je uruchamiać lokalnie. To samo środowisko uruchomieniowe, które jest używane w chmurze, może być uruchamiane na Twoim komputerze, co pozwala na pisanie kodu reagującego na wiadomości IoT i jego lokalne uruchamianie. Możesz nawet debugować swój kod podczas obsługi zdarzeń. Gdy będziesz zadowolony z kodu, możesz go wdrożyć w chmurze.
+Jedną z zalet Azure Functions jest możliwość uruchamiania funkcji lokalnie. To samo środowisko uruchomieniowe, które działa w chmurze, można uruchomić na komputerze, co pozwala pisać kod reagujący na wiadomości IoT i uruchamiać go lokalnie. Możesz nawet debugować kod podczas obsługi zdarzeń. Gdy kod będzie gotowy, możesz wdrożyć go w chmurze.
 
-Narzędzia Azure Functions są dostępne jako interfejs wiersza poleceń, znany jako Azure Functions Core Tools.
+Narzędzia Azure Functions są dostępne jako interfejs wiersza poleceń o nazwie Azure Functions Core Tools.
 
-1. Zainstaluj narzędzia Azure Functions Core Tools, postępując zgodnie z instrukcjami w [dokumentacji Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Zainstaluj podstawowe narzędzia Azure Functions, postępując zgodnie z instrukcjami w [dokumentacji Azure Functions Core Tools](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Zainstaluj rozszerzenie Azure Functions dla VS Code. To rozszerzenie zapewnia wsparcie dla tworzenia, debugowania i wdrażania funkcji Azure. Zapoznaj się z [dokumentacją rozszerzenia Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions), aby uzyskać instrukcje dotyczące instalacji tego rozszerzenia w VS Code.
+1. Zainstaluj rozszerzenie Azure Functions dla VS Code. Rozszerzenie to umożliwia tworzenie, debugowanie i wdrażanie funkcji Azure. Instrukcje znajdziesz w [dokumentacji rozszerzenia Azure Functions](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) zawierającej instrukcje instalacji tego rozszerzenia w VS Code.
 
-Podczas wdrażania aplikacji Azure Functions w chmurze potrzebuje ona niewielkiej ilości pamięci w chmurze do przechowywania takich rzeczy jak pliki aplikacji i pliki dziennika. Podczas lokalnego uruchamiania aplikacji Functions nadal musisz połączyć się z pamięcią w chmurze, ale zamiast korzystać z rzeczywistej pamięci w chmurze, możesz użyć emulatora pamięci o nazwie [Azurite](https://github.com/Azure/Azurite). Działa on lokalnie, ale zachowuje się jak pamięć w chmurze.
+Po wdrożeniu aplikacji Azure Functions w chmurze potrzebuje ona niewielkiej ilości pamięci masowej w chmurze do przechowywania takich elementów jak pliki aplikacji i pliki dziennika. Podczas lokalnego uruchamiania aplikacji Functions nadal musisz łączyć się z pamięcią masową w chmurze, ale zamiast korzystać z rzeczywistej pamięci masowej w chmurze, możesz użyć emulatora o nazwie [Azurite](https://github.com/Azure/Azurite). Działa on lokalnie, ale zachowuje się jak pamięć masowa w chmurze.
 
-> 🎓 W Azure pamięć używana przez Azure Functions to konto magazynu Azure. Konta te mogą przechowywać pliki, bloby, dane w tabelach lub dane w kolejkach. Możesz współdzielić jedno konto magazynu między wieloma aplikacjami, takimi jak aplikacja Functions i aplikacja internetowa.
+> 🎓 Na platformie Azure pamięć masowa używana przez Azure Functions to konto Azure Storage. Na takich kontach można przechowywać pliki, obiekty blob, dane w tabelach lub dane w kolejkach. Jedno konto pamięci masowej może być współdzielone przez wiele aplikacji, na przykład aplikację Functions i aplikację internetową.
 
-1. Azurite to aplikacja Node.js, więc musisz zainstalować Node.js. Możesz znaleźć instrukcje dotyczące pobierania i instalacji na [stronie Node.js](https://nodejs.org/). Jeśli używasz Maca, możesz również zainstalować go za pomocą [Homebrew](https://formulae.brew.sh/formula/node).
+1. Azurite to aplikacja Node.js, więc musisz zainstalować Node.js. Instrukcje pobierania i instalacji znajdziesz na [witrynie Node.js](https://nodejs.org/). Jeśli korzystasz z komputera Mac, możesz również zainstalować go za pomocą [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Zainstaluj Azurite za pomocą następującego polecenia (`npm` to narzędzie instalowane razem z Node.js):
+1. Zainstaluj Azurite za pomocą następującego polecenia (`npm` to narzędzie instalowane wraz z Node.js):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Utwórz folder o nazwie `azurite`, który Azurite będzie używać do przechowywania danych:
+1. Utwórz folder o nazwie `azurite` do przechowywania danych przez Azurite:
 
     ```sh
     mkdir azurite
@@ -106,7 +107,7 @@ Podczas wdrażania aplikacji Azure Functions w chmurze potrzebuje ona niewielkie
     azurite --location azurite
     ```
 
-    Emulator pamięci Azurite zostanie uruchomiony i będzie gotowy do połączenia z lokalnym środowiskiem uruchomieniowym Functions.
+    Emulator pamięci masowej Azurite uruchomi się i będzie gotowy do połączenia z lokalnym środowiskiem uruchomieniowym Functions.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,33 +119,33 @@ Podczas wdrażania aplikacji Azure Functions w chmurze potrzebuje ona niewielkie
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Zadanie - utwórz projekt Azure Functions
+### Zadanie — utworzenie projektu Azure Functions
 
-Interfejs wiersza poleceń Azure Functions może być używany do tworzenia nowej aplikacji funkcji.
+Interfejs wiersza poleceń Azure Functions umożliwia utworzenie nowej aplikacji Functions.
 
-1. Utwórz folder dla swojej aplikacji funkcji i przejdź do niego. Nazwij go `soil-moisture-trigger`.
+1. Utwórz folder dla aplikacji Functions i przejdź do niego. Nazwij go `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Utwórz wirtualne środowisko Pythona w tym folderze:
+1. Utwórz środowisko wirtualne Python w tym folderze:
 
     ```sh
     python3 -m venv .venv
     ```
 
-1. Aktywuj wirtualne środowisko:
+1. Aktywuj środowisko wirtualne:
 
     * W systemie Windows:
-        * Jeśli używasz Wiersza Poleceń lub Wiersza Poleceń przez Windows Terminal, uruchom:
+        * Jeśli używasz wiersza polecenia lub wiersza polecenia w terminalu Windows, uruchom:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Jeśli używasz PowerShell, uruchom:
+        * Jeśli używasz programu PowerShell, uruchom:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
@@ -156,41 +157,41 @@ Interfejs wiersza poleceń Azure Functions może być używany do tworzenia nowe
         source ./.venv/bin/activate
         ```
 
-    > 💁 Te polecenia powinny być uruchamiane z tej samej lokalizacji, w której uruchomiłeś polecenie tworzenia wirtualnego środowiska. Nigdy nie musisz przechodzić do folderu `.venv`, zawsze uruchamiaj polecenie aktywacji i inne polecenia instalacji pakietów lub uruchamiania kodu z folderu, w którym utworzyłeś wirtualne środowisko.
+    > 💁 Te polecenia należy uruchamiać z tego samego miejsca, w którym uruchomiono polecenie tworzące środowisko wirtualne. Nigdy nie musisz przechodzić do folderu `.venv` — zawsze uruchamiaj polecenie aktywacji oraz polecenia instalowania pakietów lub uruchamiania kodu z folderu, w którym utworzono środowisko wirtualne.
 
-1. Uruchom następujące polecenie, aby utworzyć aplikację funkcji w tym folderze:
+1. Uruchom następujące polecenie, aby utworzyć w tym folderze aplikację Functions:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    To polecenie utworzy trzy pliki w bieżącym folderze:
+    W bieżącym folderze zostaną utworzone trzy pliki:
 
-    * `host.json` - ten dokument JSON zawiera ustawienia Twojej aplikacji funkcji. Nie będziesz musiał modyfikować tych ustawień.
-    * `local.settings.json` - ten dokument JSON zawiera ustawienia, których Twoja aplikacja używa podczas lokalnego uruchamiania, takie jak ciągi połączeń do Twojego IoT Hub. Te ustawienia są tylko lokalne i nie powinny być dodawane do systemu kontroli wersji. Podczas wdrażania aplikacji w chmurze te ustawienia nie są wdrażane, zamiast tego Twoje ustawienia są ładowane z ustawień aplikacji. To zostanie omówione później w tej lekcji.
-    * `requirements.txt` - to [plik wymagań Pip](https://pip.pypa.io/en/stable/user_guide/#requirements-files), który zawiera pakiety Pip potrzebne do uruchomienia Twojej aplikacji funkcji.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. Plik `local.settings.json` zawiera ustawienie dla konta magazynu, które aplikacja funkcji będzie używać. Domyślnie jest ono puste, więc musi zostać ustawione. Aby połączyć się z lokalnym emulatorem pamięci Azurite, ustaw tę wartość na następującą:
+1. Plik `local.settings.json` zawiera ustawienie konta pamięci masowej używanego przez aplikację Functions. Domyślnie to ustawienie jest puste, więc należy je skonfigurować. Aby połączyć się z lokalnym emulatorem pamięci masowej Azurite, ustaw tę wartość na:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Zainstaluj niezbędne pakiety Pip za pomocą pliku wymagań:
+1. Zainstaluj wymagane pakiety Pip, korzystając z pliku requirements:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Wymagane pakiety Pip muszą znajdować się w tym pliku, aby podczas wdrażania aplikacji funkcji w chmurze środowisko uruchomieniowe mogło upewnić się, że zainstalowano odpowiednie pakiety.
+    > 💁 Wymagane pakiety Pip muszą znajdować się w tym pliku, aby po wdrożeniu aplikacji Functions w chmurze środowisko uruchomieniowe mogło zainstalować właściwe pakiety.
 
-1. Aby sprawdzić, czy wszystko działa poprawnie, możesz uruchomić środowisko uruchomieniowe funkcji. Uruchom następujące polecenie:
+1. Aby sprawdzić, czy wszystko działa poprawnie, możesz uruchomić środowisko uruchomieniowe Functions. W tym celu uruchom następujące polecenie:
 
     ```sh
     func start
     ```
 
-    Zobaczysz, jak środowisko uruchomieniowe się uruchamia i zgłasza, że nie znalazło żadnych funkcji zadaniowych (wyzwalaczy).
+    Zobaczysz, że środowisko uruchomieniowe uruchamia się i informuje, że nie znaleziono żadnych wyzwalaczy funkcji (zdarzeń).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ Interfejs wiersza poleceń Azure Functions może być używany do tworzenia nowe
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Jeśli pojawi się powiadomienie o zaporze, udziel dostępu, ponieważ aplikacja `func` musi mieć możliwość odczytu i zapisu w Twojej sieci.
-> ⚠️ Jeśli używasz macOS, w wynikach mogą pojawić się ostrzeżenia:
->
-> ```output
+
+    > ⚠️ Jeśli pojawi się powiadomienie zapory, zezwól na dostęp, ponieważ `func` aplikacja musi mieć możliwość odczytu i zapisu w sieci.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,18 +220,18 @@ Interfejs wiersza poleceń Azure Functions może być używany do tworzenia nowe
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Możesz je zignorować, o ile aplikacja Functions uruchamia się poprawnie i wyświetla działające funkcje. Jak wspomniano w [tym pytaniu na Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), można je zignorować.
+    >
+    > Możesz zignorować te komunikaty, o ile aplikacja Functions uruchomi się poprawnie i wyświetli listę działających funkcji. Jak wspomniano w [tym pytaniu w witrynie Microsoft Docs Q&A](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) można je zignorować.
 
 1. Zatrzymaj aplikację Functions, naciskając `ctrl+c`.
 
-1. Otwórz bieżący folder w VS Code, albo uruchamiając VS Code i otwierając ten folder, albo uruchamiając następujące polecenie:
+1. Otwórz bieżący folder w VS Code, uruchamiając VS Code i otwierając ten folder albo wykonując następujące polecenie:
 
     ```sh
     code .
     ```
 
-    VS Code wykryje Twój projekt Functions i wyświetli powiadomienie:
+    VS Code wykryje projekt Functions i wyświetli powiadomienie o treści:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ Interfejs wiersza poleceń Azure Functions może być używany do tworzenia nowe
 
     ![Powiadomienie](../../../../../translated_images/pl/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Wybierz **Yes** w tym powiadomieniu.
+    Select **Yes** from this notification.
 
-1. Upewnij się, że w terminalu VS Code działa wirtualne środowisko Python. Jeśli to konieczne, zakończ je i uruchom ponownie.
+1. Upewnij się, że środowisko wirtualne Pythona jest uruchomione w terminalu VS Code. W razie potrzeby zakończ je i uruchom ponownie.
 
-## Utwórz wyzwalacz zdarzeń IoT Hub
+## Utwórz wyzwalacz zdarzeń usługi IoT Hub
 
-Aplikacja Functions jest powłoką dla Twojego kodu serwerless. Aby reagować na zdarzenia IoT Hub, możesz dodać wyzwalacz IoT Hub do tej aplikacji. Wyzwalacz musi połączyć się ze strumieniem wiadomości wysyłanych do IoT Hub i na nie reagować. Aby uzyskać ten strumień wiadomości, Twój wyzwalacz musi połączyć się z *kompatybilnym punktem końcowym Event Hub* IoT Hub.
+Aplikacja Functions to szkielet bezserwerowego kodu. Aby reagować na zdarzenia IoT Hub, możesz dodać do niej wyzwalacz IoT Hub. Wyzwalacz musi połączyć się ze strumieniem komunikatów wysyłanych do punktu końcowego IoT Hub zgodnego z *Event Hubs*.
 
-IoT Hub opiera się na innej usłudze Azure zwanej Azure Event Hubs. Event Hubs to usługa umożliwiająca wysyłanie i odbieranie wiadomości, a IoT Hub rozszerza ją o funkcje dla urządzeń IoT. Sposób, w jaki łączysz się, aby odczytać wiadomości z IoT Hub, jest taki sam, jak w przypadku korzystania z Event Hubs.
+Usługa IoT Hub bazuje na innej usłudze Azure o nazwie Azure Event Hubs. Event Hubs to usługa umożliwiająca wysyłanie i odbieranie komunikatów. IoT Hub rozszerza jej funkcje o możliwości dla urządzeń IoT. Sposób łączenia się z IoT Hub w celu odczytywania komunikatów jest taki sam jak w przypadku Event Hubs.
 
-✅ Zrób trochę badań: Przeczytaj przegląd Event Hubs w [dokumentacji Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Jak podstawowe funkcje porównują się z IoT Hub?
+✅ Poszukaj informacji: Przeczytaj omówienie usługi Event Hubs w [dokumentacji usługi Azure Event Hubs](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Jak podstawowe funkcje wypadają w porównaniu z IoT Hub?
 
-Aby urządzenie IoT mogło połączyć się z IoT Hub, musi używać klucza tajnego, który zapewnia, że tylko dozwolone urządzenia mogą się połączyć. To samo dotyczy połączenia w celu odczytu wiadomości – Twój kod będzie potrzebował ciągu połączenia zawierającego klucz tajny oraz szczegóły IoT Hub.
+Aby urządzenie IoT mogło połączyć się z IoT Hub, musi użyć tajnego klucza, który gwarantuje, że mogą łączyć się tylko dozwolone urządzenia. Ta sama zasada obowiązuje przy łączeniu się w celu odczytywania komunikatów: kod będzie potrzebował parametrów połączenia zawierających tajny klucz oraz szczegóły usługi IoT Hub.
 
-> 💁 Domyślny ciąg połączenia, który otrzymujesz, ma uprawnienia **iothubowner**, co daje każdemu kodowi, który go używa, pełne uprawnienia do IoT Hub. Idealnie powinieneś łączyć się z najniższym poziomem wymaganych uprawnień. Zostanie to omówione w następnej lekcji.
+> 💁 Domyślne parametry połączenia, które otrzymujesz, mają uprawnienia **iothubowner** , które zapewniają każdemu używającemu ich kodowi pełne uprawnienia do usługi IoT Hub. Najlepiej łączyć się z najniższym wymaganym poziomem uprawnień. Zostanie to omówione w następnej lekcji.
 
-Po nawiązaniu połączenia przez wyzwalacz, kod wewnątrz funkcji będzie wywoływany dla każdej wiadomości wysłanej do IoT Hub, niezależnie od tego, które urządzenie ją wysłało. Wyzwalacz przekaże wiadomość jako parametr.
+Po nawiązaniu połączenia przez wyzwalacz kod wewnątrz funkcji będzie wywoływany dla każdego komunikatu wysłanego do IoT Hub, niezależnie od tego, które urządzenie go wysłało. Komunikat zostanie przekazany do wyzwalacza jako parametr.
 
-### Zadanie - uzyskaj ciąg połączenia kompatybilnego punktu końcowego Event Hub
+### Zadanie — pobranie parametrów połączenia punktu końcowego zgodnego z Event Hubs
 
-1. W terminalu VS Code uruchom następujące polecenie, aby uzyskać ciąg połączenia dla kompatybilnego punktu końcowego Event Hub IoT Hub:
+1. Uruchom w terminalu VS Code następujące polecenie, aby pobrać parametry połączenia punktu końcowego IoT Hub zgodnego z Event Hubs:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,31 +268,31 @@ Po nawiązaniu połączenia przez wyzwalacz, kod wewnątrz funkcji będzie wywo�
                                       --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę, której użyłeś dla swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą używaną dla usługi IoT Hub.
 
-1. W VS Code otwórz plik `local.settings.json`. Dodaj następującą wartość w sekcji `Values`:
+1. W VS Code otwórz plik `local.settings.json` . Dodaj następującą dodatkową wartość wewnątrz sekcji `Values` :
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Zamień `<connection string>` na wartość z poprzedniego kroku. Musisz dodać przecinek po poprzedniej linii, aby plik był poprawnym JSON-em.
+    Zastąp `<connection string>` wartością z poprzedniego kroku. Aby uzyskać prawidłowy kod JSON, musisz dodać przecinek na końcu poprzedniego wiersza.
 
-### Zadanie - utwórz wyzwalacz zdarzeń
+### Zadanie — utworzenie wyzwalacza zdarzeń
 
-Teraz możesz utworzyć wyzwalacz zdarzeń.
+Możesz teraz utworzyć wyzwalacz zdarzeń.
 
-1. W terminalu VS Code uruchom następujące polecenie z folderu `soil-moisture-trigger`:
+1. W terminalu VS Code uruchom następujące polecenie z poziomu folderu `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    To polecenie tworzy nową funkcję o nazwie `iot-hub-trigger`. Wyzwalacz połączy się z kompatybilnym punktem końcowym Event Hub w IoT Hub, więc możesz użyć wyzwalacza Event Hub. Nie ma specyficznego wyzwalacza IoT Hub.
+    Spowoduje to utworzenie nowej funkcji o nazwie `iot-hub-trigger`. Wyzwalacz połączy się z punktem końcowym IoT Hub zgodnym z Event Hubs, więc możesz użyć wyzwalacza Event Hub. Nie ma osobnego wyzwalacza IoT Hub.
 
-To utworzy folder w folderze `soil-moisture-trigger` o nazwie `iot-hub-trigger`, który zawiera tę funkcję. W tym folderze znajdą się następujące pliki:
+Spowoduje to utworzenie folderu wewnątrz folderu `soil-moisture-trigger` o nazwie `iot-hub-trigger` , który będzie zawierał tę funkcję. W folderze znajdą się następujące pliki:
 
-* `__init__.py` - plik kodu Python zawierający wyzwalacz, używający standardowej konwencji nazewnictwa plików Python, aby przekształcić ten folder w moduł Python.
+* `__init__.py` — to plik kodu Pythona zawierający wyzwalacz. Zgodnie ze standardową konwencją nazewnictwa plików Pythona folder zostaje w ten sposób modułem Pythona.
 
     Ten plik będzie zawierał następujący kod:
 
@@ -304,58 +307,58 @@ To utworzy folder w folderze `soil-moisture-trigger` o nazwie `iot-hub-trigger`,
                     event.get_body().decode('utf-8'))
     ```
 
-    Główna część wyzwalacza to funkcja `main`. To właśnie ta funkcja jest wywoływana z wydarzeniami z IoT Hub. Funkcja ma parametr `event`, który zawiera `EventHubEvent`. Za każdym razem, gdy wiadomość jest wysyłana do IoT Hub, funkcja jest wywoływana, przekazując tę wiadomość jako `event`, wraz z właściwościami, które są takie same jak adnotacje, które widziałeś w poprzedniej lekcji.
+    Podstawowym elementem wyzwalacza jest funkcja `main` . To właśnie ta funkcja jest wywoływana w odpowiedzi na zdarzenia z IoT Hub. Funkcja ma parametr o nazwie `event` , który zawiera `EventHubEvent`. Za każdym razem, gdy komunikat jest wysyłany do IoT Hub, wywoływana jest ta funkcja, a komunikat jest przekazywany jako `event`, wraz z właściwościami odpowiadającymi adnotacjom omówionym w poprzedniej lekcji.
 
-    Główna część tej funkcji loguje zdarzenie.
+    The core of this function logs the event.
 
-* `function.json` - zawiera konfigurację dla wyzwalacza. Główna konfiguracja znajduje się w sekcji `bindings`. Binding to termin określający połączenie między Azure Functions a innymi usługami Azure. Ta funkcja ma binding wejściowy do Event Hub - łączy się z Event Hub i odbiera dane.
+* `function.json` — zawiera konfigurację wyzwalacza. Główna konfiguracja znajduje się w sekcji o nazwie `bindings`. Powiązanie to połączenie między usługą Azure Functions a innymi usługami Azure. Ta funkcja ma powiązanie wejściowe z event hubem — łączy się z nim i odbiera dane.
 
-    > 💁 Możesz także mieć bindingi wyjściowe, dzięki którym dane wyjściowe funkcji są wysyłane do innej usługi. Na przykład możesz dodać binding wyjściowy do bazy danych i zwrócić zdarzenie IoT Hub z funkcji, a zostanie ono automatycznie wstawione do bazy danych.
+    > 💁 Możesz też mieć powiązania wyjściowe, które wysyłają wynik funkcji do innej usługi. Możesz na przykład dodać powiązanie wyjściowe z bazą danych i zwrócić zdarzenie IoT Hub z funkcji, a zostanie ono automatycznie dodane do bazy danych.
 
-    ✅ Zrób trochę badań: Przeczytaj o bindingach w [dokumentacji koncepcji wyzwalaczy i bindingów Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Poszukaj informacji: Przeczytaj o powiązaniach w dokumentacji [pojęć związanych z wyzwalaczami i powiązaniami Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Sekcja `bindings` zawiera konfigurację dla bindingu. Interesujące wartości to:
+    Sekcja `bindings` zawiera konfigurację powiązania. Interesujące wartości to:
 
-  * `"type": "eventHubTrigger"` - informuje funkcję, że musi nasłuchiwać zdarzeń z Event Hub
-  * `"name": "events"` - to nazwa parametru używanego dla zdarzeń Event Hub. Odpowiada nazwie parametru w funkcji `main` w kodzie Python.
-  * `"direction": "in"` - to binding wejściowy, dane z Event Hub trafiają do funkcji
-  * `"connection": ""` - definiuje nazwę ustawienia, z którego odczytywany jest ciąg połączenia. Podczas uruchamiania lokalnie, ustawienie to zostanie odczytane z pliku `local.settings.json`.
+  * `"type": "eventHubTrigger"` — informuje funkcję, że ma nasłuchiwać zdarzeń z event hubu
+  * `"name": "events"` — to nazwa parametru używana dla zdarzeń event hubu. Jest zgodna z nazwą parametru w `main` funkcji w kodzie Pythona.
+  * `"direction": "in"` — to powiązanie wejściowe; dane z event hubu trafiają do funkcji
+  * `"connection": ""` — określa nazwę ustawienia, z którego należy odczytać parametry połączenia. Podczas lokalnego uruchamiania wartość ustawienia zostanie odczytana z pliku `local.settings.json` .
 
-    > 💁 Ciąg połączenia nie może być przechowywany w pliku `function.json`, musi być odczytywany z ustawień. Ma to na celu zapobieżenie przypadkowemu ujawnieniu ciągu połączenia.
+    > 💁 Parametrów połączenia nie można przechowywać w pliku `function.json` , trzeba je odczytywać z ustawień. Dzięki temu nie ujawnisz ich przypadkowo.
 
-1. Z powodu [błędu w szablonie Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), pole `cardinality` w pliku `function.json` ma nieprawidłową wartość. Zaktualizuj tę wartość z `many` na `one`:
+1. Z powodu [błędu w szablonie Azure Functions](https://github.com/Azure/azure-functions-templates/issues/1250), pole `function.json` ma nieprawidłową wartość dla pola `cardinality` . Zmień wartość tego pola z `many` na `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Zaktualizuj wartość `"connection"` w pliku `function.json`, aby wskazywała na nową wartość dodaną do pliku `local.settings.json`:
+1. Zmień wartość `"connection"` w pliku `function.json` , aby wskazywała nową wartość dodaną do pliku `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Pamiętaj - musi to wskazywać na ustawienie, a nie zawierać rzeczywisty ciąg połączenia.
+    > 💁 Pamiętaj — musi wskazywać ustawienie, a nie zawierać rzeczywiste parametry połączenia.
 
-1. Ciąg połączenia zawiera wartość `eventHubName`, więc wartość dla tego pola w pliku `function.json` musi być wyczyszczona. Zaktualizuj tę wartość do pustego ciągu:
+1. Parametry połączenia zawierają wartość `eventHubName` , więc wartość tego pola w pliku `function.json` należy wyczyścić. Zmień ją na pusty ciąg:
 
     ```json
     "eventHubName": "",
     ```
 
-### Zadanie - uruchom wyzwalacz zdarzeń
+### Zadanie — uruchomienie wyzwalacza zdarzeń
 
-1. Upewnij się, że nie uruchamiasz monitora zdarzeń IoT Hub. Jeśli działa on jednocześnie z aplikacją Functions, aplikacja Functions nie będzie mogła się połączyć i konsumować zdarzeń.
+1. Upewnij się, że monitor zdarzeń IoT Hub nie jest uruchomiony. Jeśli działa jednocześnie z aplikacją Functions, aplikacja Functions nie będzie mogła nawiązać połączenia i odbierać zdarzeń.
 
-    > 💁 Wiele aplikacji może łączyć się z punktami końcowymi IoT Hub, używając różnych *grup konsumentów*. Zostanie to omówione w późniejszej lekcji.
+    > 💁 Wiele aplikacji może łączyć się z punktami końcowymi IoT Hub, używając różnych *grup odbiorców*. Zostaną one omówione w późniejszej lekcji.
 
-1. Aby uruchomić aplikację Functions, uruchom następujące polecenie w terminalu VS Code:
+1. Aby uruchomić aplikację Functions, wykonaj w terminalu VS Code następujące polecenie
 
     ```sh
     func start
     ```
 
-    Aplikacja Functions uruchomi się, wykryje funkcję `iot-hub-trigger` i przetworzy wszystkie zdarzenia, które zostały już wysłane do IoT Hub w ciągu ostatniego dnia.
+    Aplikacja Functions uruchomi się i wykryje funkcję `iot-hub-trigger` . Następnie przetworzy wszystkie zdarzenia wysłane do IoT Hub w ciągu ostatniego dnia.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,49 +381,49 @@ To utworzy folder w folderze `soil-moisture-trigger` o nazwie `iot-hub-trigger`,
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Każde wywołanie funkcji będzie otoczone blokiem `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` w wynikach, dzięki czemu zobaczysz, ile wiadomości zostało przetworzonych w każdym wywołaniu funkcji.
+    Każde wywołanie funkcji zostanie otoczone blokiem `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` w danych wyjściowych, dzięki czemu zobaczysz, ile komunikatów przetworzono podczas każdego wywołania funkcji.
 
-1. Upewnij się, że Twoje urządzenie IoT działa. Zobaczysz nowe wiadomości o wilgotności gleby pojawiające się w aplikacji Functions.
+1. Upewnij się, że urządzenie IoT jest uruchomione. W aplikacji Functions zobaczysz nowe komunikaty o wilgotności gleby.
 
-1. Zatrzymaj i ponownie uruchom aplikację Functions. Zobaczysz, że nie przetworzy ponownie poprzednich wiadomości, przetworzy tylko nowe wiadomości.
+1. Zatrzymaj i uruchom ponownie aplikację Functions. Zobaczysz, że nie przetworzy ponownie wcześniejszych komunikatów — przetworzy tylko nowe.
 
-> 💁 VS Code obsługuje również debugowanie Twoich funkcji. Możesz ustawić punkty przerwania, klikając na marginesie przy początku każdej linii kodu, lub umieszczając kursor na linii kodu i wybierając *Run -> Toggle breakpoint*, lub naciskając `F9`. Możesz uruchomić debuger, wybierając *Run -> Start debugging*, naciskając `F5`, lub wybierając panel *Run and debug* i klikając przycisk **Start debugging**. Dzięki temu możesz zobaczyć szczegóły przetwarzanych zdarzeń.
+> 💁 VS Code obsługuje również debugowanie aplikacji Functions. Możesz ustawiać punkty przerwania, klikając margines obok początku wiersza kodu albo umieszczając kursor w wierszu kodu i wybierając *Uruchom —> Przełącz punkt przerwania*, lub naciskając `F9`. Debuger możesz uruchomić, wybierając *Uruchom —> Rozpocznij debugowanie*, naciskając `F5`lub wybierając panel *Uruchamianie i debugowanie* i klikając przycisk **Rozpocznij debugowanie** . Dzięki temu możesz zobaczyć szczegóły przetwarzanych zdarzeń.
 
 #### Rozwiązywanie problemów
 
-* Jeśli otrzymasz następujący błąd:
+* Jeśli pojawi się następujący błąd:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Sprawdź, czy Azurite działa i czy ustawiłeś `AzureWebJobsStorage` w pliku `local.settings.json` na `UseDevelopmentStorage=true`.
+    Sprawdź, czy Azurite jest uruchomiony i czy w pliku `AzureWebJobsStorage` ustawiono wartość `local.settings.json` . `UseDevelopmentStorage=true`.
 
-* Jeśli otrzymasz następujący błąd:
+* Jeśli pojawi się następujący błąd:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Sprawdź, czy ustawiłeś `cardinality` w pliku `function.json` na `one`.
+    Sprawdź, czy w pliku `cardinality` ustawiono wartość `function.json` . `one`.
 
-* Jeśli otrzymasz następujący błąd:
+* Jeśli pojawi się następujący błąd:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Sprawdź, czy ustawiłeś `eventHubName` w pliku `function.json` na pusty ciąg.
+    Sprawdź, czy w pliku `eventHubName` ustawiono wartość `function.json` na pusty ciąg.
 
-## Wysyłanie żądań metod bezpośrednich z kodu serwerless
+## Wysyłanie żądań metod bezpośrednich z kodu bezserwerowego
 
-Do tej pory Twoja aplikacja Functions nasłuchuje wiadomości z IoT Hub, używając kompatybilnego punktu końcowego Event Hub. Teraz musisz wysyłać polecenia do urządzenia IoT. Odbywa się to za pomocą innego połączenia z IoT Hub przez *Registry Manager*. Registry Manager to narzędzie, które pozwala zobaczyć, jakie urządzenia są zarejestrowane w IoT Hub, i komunikować się z tymi urządzeniami, wysyłając wiadomości z chmury do urządzenia, żądania metod bezpośrednich lub aktualizując bliźniaka urządzenia. Możesz również używać go do rejestrowania, aktualizowania lub usuwania urządzeń IoT z IoT Hub.
+Dotychczas aplikacja Functions nasłuchiwała komunikatów z IoT Hub za pomocą punktu końcowego zgodnego z Event Hubs. Teraz musisz wysyłać polecenia do urządzenia IoT. W tym celu używa się innego połączenia z IoT Hub za pośrednictwem *Registry Manager*. Registry Manager to narzędzie, które pozwala sprawdzić, jakie urządzenia są zarejestrowane w IoT Hub, oraz komunikować się z nimi przez wysyłanie komunikatów z chmury do urządzenia, żądań metod bezpośrednich lub aktualizowanie bliźniaka urządzenia. Możesz też używać go do rejestrowania, aktualizowania i usuwania urządzeń IoT w IoT Hub.
 
-Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
+Aby połączyć się z Registry Manager, potrzebujesz parametrów połączenia.
 
-### Zadanie - uzyskaj ciąg połączenia Registry Manager
+### Zadanie — pobranie parametrów połączenia Registry Manager
 
-1. Aby uzyskać ciąg połączenia, uruchom następujące polecenie:
+1. Aby pobrać parametry połączenia, uruchom następujące polecenie:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,35 +431,35 @@ Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
                                       --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę, której użyłeś dla swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą używaną dla usługi IoT Hub.
 
-    Ciąg połączenia jest żądany dla polityki *ServiceConnect* za pomocą parametru `--policy-name service`. Podczas żądania ciągu połączenia możesz określić, jakie uprawnienia ten ciąg połączenia będzie umożliwiał. Polityka ServiceConnect pozwala Twojemu kodowi na połączenie i wysyłanie wiadomości do urządzeń IoT.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Zrób trochę badań: Przeczytaj o różnych politykach w [dokumentacji uprawnień IoT Hub](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. W VS Code otwórz plik `local.settings.json`. Dodaj następującą wartość w sekcji `Values`:
+1. W VS Code otwórz plik `local.settings.json` . Dodaj następującą dodatkową wartość wewnątrz sekcji `Values` :
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Zamień `<connection string>` na wartość z poprzedniego kroku. Musisz dodać przecinek po poprzedniej linii, aby plik był poprawnym JSON-em.
+    Zastąp `<connection string>` wartością z poprzedniego kroku. Aby uzyskać prawidłowy kod JSON, musisz dodać przecinek na końcu poprzedniego wiersza.
 
-### Zadanie - wyślij żądanie metody bezpośredniej do urządzenia
+### Zadanie — wysłanie żądania metody bezpośredniej do urządzenia
 
-1. SDK dla Registry Manager jest dostępne jako pakiet Pip. Dodaj następującą linię do pliku `requirements.txt`, aby dodać zależność od tego pakietu:
+1. Zestaw SDK dla Registry Manager jest dostępny jako pakiet Pip. Dodaj następujący wiersz do pliku `requirements.txt` , aby dodać zależność od tego pakietu:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Upewnij się, że terminal VS Code ma aktywowane wirtualne środowisko, i uruchom następujące polecenie, aby zainstalować pakiety Pip:
+1. Upewnij się, że środowisko wirtualne jest aktywne w terminalu VS Code, i uruchom następujące polecenie, aby zainstalować pakiety Pip:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Dodaj następujące importy do pliku `__init__.py`:
+1. Dodaj następujące instrukcje importu do pliku `__init__.py` :
 
     ```python
     import json
@@ -465,9 +468,9 @@ Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    To importuje niektóre biblioteki systemowe, a także biblioteki do interakcji z Registry Manager i wysyłania żądań metod bezpośrednich.
+    Importuje to niektóre biblioteki systemowe, a także biblioteki służące do komunikacji z Registry Manager i wysyłania żądań metod bezpośrednich.
 
-1. Usuń kod z wnętrza metody `main`, ale zachowaj samą metodę.
+1. Usuń kod z wnętrza metody `main` , ale pozostaw samą metodę.
 
 1. W metodzie `main` dodaj następujący kod:
 
@@ -478,13 +481,13 @@ Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Ten kod wyodrębnia treść zdarzenia, która zawiera wiadomość JSON wysłaną przez urządzenie IoT.
+    Ten kod pobiera treść zdarzenia zawierającą komunikat JSON wysłany przez urządzenie IoT.
 
-    Następnie pobiera identyfikator urządzenia z adnotacji przekazanych z wiadomością. Treść zdarzenia zawiera wiadomość wysłaną jako telemetria, a słownik `iothub_metadata` zawiera właściwości ustawione przez IoT Hub, takie jak identyfikator urządzenia nadawcy i czas wysłania wiadomości.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Te informacje są następnie logowane. Zobaczysz to logowanie w terminalu podczas lokalnego uruchamiania aplikacji Functions.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Poniżej tego dodaj następujący kod:
+1. Poniżej dodaj następujący kod:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -495,9 +498,9 @@ Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Ten kod pobiera wilgotność gleby z wiadomości. Następnie sprawdza wilgotność gleby i w zależności od wartości tworzy klasę pomocniczą dla żądania metody bezpośredniej dla metody `relay_on` lub `relay_off`. Żądanie metody nie wymaga ładunku, więc wysyłany jest pusty dokument JSON.
+    Ten kod pobiera z komunikatu poziom wilgotności gleby. Następnie sprawdza tę wartość i, w zależności od niej, tworzy klasę pomocniczą dla żądania metody bezpośredniej `relay_on` lub `relay_off` . Żądanie metody nie wymaga ładunku, więc wysyłany jest pusty dokument JSON.
 
-1. Poniżej tego dodaj następujący kod:
+1. Poniżej dodaj następujący kod:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -505,11 +508,12 @@ Aby połączyć się z Registry Manager, potrzebujesz ciągu połączenia.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Ten kod ładuje `REGISTRY_MANAGER_CONNECTION_STRING` z pliku `local.settings.json`. Wartości w tym pliku są udostępniane jako zmienne środowiskowe i można je odczytać za pomocą funkcji `os.environ`, która zwraca słownik wszystkich zmiennych środowiskowych.
 
-> 💁 Gdy ten kod zostanie wdrożony w chmurze, wartości z pliku `local.settings.json` zostaną ustawione jako *Application Settings* i można je odczytać ze zmiennych środowiskowych.
+    Ten kod wczytuje `REGISTRY_MANAGER_CONNECTION_STRING` z pliku `local.settings.json` . Wartości z tego pliku są udostępniane jako zmienne środowiskowe i można je odczytać za pomocą funkcji `os.environ` , która zwraca słownik zawierający wszystkie zmienne środowiskowe.
 
-Kod następnie tworzy instancję pomocniczej klasy Registry Manager, używając ciągu połączenia.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
+
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
 1. Poniżej dodaj następujący kod:
 
@@ -519,21 +523,21 @@ Kod następnie tworzy instancję pomocniczej klasy Registry Manager, używając 
     logging.info('Direct method request sent!')
     ```
 
-    Ten kod instruuje menedżera rejestru, aby wysłał żądanie metody bezpośredniej do urządzenia, które wysłało telemetrię.
+    Ten kod informuje menedżera rejestru, aby wysłał żądanie metody bezpośredniej do urządzenia, które wysłało dane telemetryczne.
 
-    > 💁 W wersjach aplikacji, które stworzyłeś w poprzednich lekcjach, używając MQTT, polecenia sterowania przekaźnikiem były wysyłane do wszystkich urządzeń. Kod zakładał, że będziesz mieć tylko jedno urządzenie. Ta wersja kodu wysyła żądanie metody do pojedynczego urządzenia, dzięki czemu działa, jeśli masz wiele zestawów czujników wilgotności i przekaźników, wysyłając odpowiednie żądanie metody do właściwego urządzenia.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Uruchom aplikację Functions i upewnij się, że Twoje urządzenie IoT wysyła dane. Zobaczysz przetwarzane wiadomości i wysyłane żądania metod bezpośrednich. Przesuwaj czujnik wilgotności gleby w i poza glebę, aby zobaczyć zmieniające się wartości i włączanie/wyłączanie przekaźnika.
+1. Uruchom aplikację Functions i upewnij się, że urządzenie IoT wysyła dane. Zobaczysz przetwarzane wiadomości i wysyłane żądania metod bezpośrednich. Wkładaj czujnik wilgotności gleby do ziemi i wyjmuj go z niej, aby obserwować zmiany wartości oraz włączanie i wyłączanie przekaźnika
 
-> 💁 Ten kod znajdziesz w folderze [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+> 💁 Ten kod znajdziesz w folderze [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
-## Wdróż swój kod bezserwerowy w chmurze
+## Wdróż kod bezserwerowy w chmurze
 
-Twój kod działa teraz lokalnie, więc następnym krokiem jest wdrożenie aplikacji Functions w chmurze.
+Kod działa już lokalnie, więc następnym krokiem jest wdrożenie aplikacji Functions w chmurze.
 
-### Zadanie - utwórz zasoby w chmurze
+### Zadanie — utwórz zasoby w chmurze
 
-Twoja aplikacja Functions musi zostać wdrożona w zasobie Functions App w Azure, znajdującym się w grupie zasobów, którą utworzyłeś dla swojego IoT Hub. Będziesz także potrzebować konta magazynu utworzonego w Azure, aby zastąpić emulowane konto działające lokalnie.
+Aplikację Functions należy wdrożyć do zasobu Functions App na platformie Azure, w utworzonej dla usługi IoT Hub grupie zasobów. Musisz też utworzyć na platformie Azure konto magazynu, które zastąpi emulowane konto używane lokalnie.
 
 1. Uruchom następujące polecenie, aby utworzyć konto magazynu:
 
@@ -543,13 +547,13 @@ Twoja aplikacja Functions musi zostać wdrożona w zasobie Functions App w Azure
                               --name <storage_name> 
     ```
 
-    Zamień `<storage_name>` na nazwę swojego konta magazynu. Musi być ona globalnie unikalna, ponieważ stanowi część adresu URL używanego do uzyskania dostępu do konta magazynu. Możesz używać tylko małych liter i cyfr, bez innych znaków, a nazwa jest ograniczona do 24 znaków. Użyj czegoś w rodzaju `sms` i dodaj unikalny identyfikator na końcu, na przykład losowe słowa lub swoje imię.
+    Zastąp `<storage_name>` nazwą swojego konta magazynu. Musi być ona unikatowa globalnie, ponieważ stanowi część adresu URL używanego do uzyskiwania dostępu do konta magazynu. Nazwa może zawierać wyłącznie małe litery i cyfry, bez innych znaków, i może mieć maksymalnie 24 znaki. Użyj na przykład `sms` i dodaj na końcu unikatowy identyfikator, na przykład losowe słowa lub swoje imię.
 
-    Opcja `--sku Standard_LRS` wybiera poziom cenowy, wybierając najtańsze konto ogólnego przeznaczenia. Nie ma darmowego poziomu magazynu, a płacisz za to, co wykorzystasz. Koszty są stosunkowo niskie, a najdroższy magazyn kosztuje mniej niż 0,05 USD miesięcznie za gigabajt przechowywanych danych.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Przeczytaj więcej o cenach na stronie [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Uruchom następujące polecenie, aby utworzyć aplikację Functions:
+1. Uruchom następujące polecenie, aby utworzyć aplikację Function App:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Twoja aplikacja Functions musi zostać wdrożona w zasobie Functions App w Azure
                           --name <functions_app_name>
     ```
 
-    Zamień `<location>` na lokalizację, której użyłeś podczas tworzenia grupy zasobów w poprzedniej lekcji.
+    Zastąp `<location>` lokalizacją używaną podczas tworzenia grupy zasobów w poprzedniej lekcji.
 
-    Zamień `<storage_name>` na nazwę konta magazynu, które utworzyłeś w poprzednim kroku.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Zamień `<functions_app_name>` na unikalną nazwę dla swojej aplikacji Functions. Musi być ona globalnie unikalna, ponieważ stanowi część adresu URL, który może być używany do uzyskania dostępu do aplikacji Functions. Użyj czegoś w rodzaju `soil-moisture-sensor-` i dodaj unikalny identyfikator na końcu, na przykład losowe słowa lub swoje imię.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    Opcja `--functions-version 3` ustawia wersję Azure Functions do użycia. Wersja 3 to najnowsza wersja.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    Opcja `--os-type Linux` informuje środowisko uruchomieniowe Functions, aby używało systemu Linux jako systemu operacyjnego do hostowania tych funkcji. Funkcje mogą być hostowane na systemach Linux lub Windows, w zależności od używanego języka programowania. Aplikacje Python są obsługiwane tylko na systemie Linux.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Zadanie - prześlij ustawienia aplikacji
+### Zadanie — prześlij ustawienia aplikacji
 
-Podczas tworzenia aplikacji Functions przechowywałeś pewne ustawienia w pliku `local.settings.json` dla ciągów połączeń do swojego IoT Hub. Te ustawienia muszą zostać zapisane jako Application Settings w Twojej aplikacji Functions w Azure, aby mogły być używane przez Twój kod.
+Podczas tworzenia aplikacji Functions zapisano niektóre ustawienia w pliku `local.settings.json` z parametrami połączenia z usługą IoT Hub. Należy je zapisać w ustawieniach aplikacji w aplikacji Function App na platformie Azure, aby kod mógł z nich korzystać.
 
-> 🎓 Plik `local.settings.json` jest przeznaczony wyłącznie do ustawień lokalnych i nie powinien być dodawany do systemu kontroli wersji, takiego jak GitHub. Po wdrożeniu w chmurze używane są Application Settings. Application Settings to pary klucz/wartość hostowane w chmurze i odczytywane ze zmiennych środowiskowych w kodzie lub przez środowisko uruchomieniowe podczas łączenia kodu z IoT Hub.
+> 🎓 Plik `local.settings.json` służy wyłącznie do lokalnych ustawień programistycznych i nie należy umieszczać go w systemie kontroli kodu źródłowego, takim jak GitHub. Po wdrożeniu w chmurze używa się ustawień aplikacji. Ustawienia aplikacji to pary klucz/— wartość przechowywane w chmurze i odczytywane ze zmiennych środowiskowych przez kod albo środowisko uruchomieniowe podczas łączenia kodu z usługą IoT Hub.
 
-1. Uruchom następujące polecenie, aby ustawić ustawienie `IOT_HUB_CONNECTION_STRING` w Application Settings aplikacji Functions:
+1. Uruchom następujące polecenie, aby ustawić ustawienie `IOT_HUB_CONNECTION_STRING` w ustawieniach aplikacji aplikacji Functions:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Podczas tworzenia aplikacji Functions przechowywałeś pewne ustawienia w pliku 
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Zamień `<functions_app_name>` na nazwę, której użyłeś dla swojej aplikacji Functions.
+    Zastąp `<functions_app_name>` nazwą wybraną dla aplikacji Functions.
 
-    Zamień `<connection string>` na wartość `IOT_HUB_CONNECTION_STRING` z pliku `local.settings.json`.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Powtórz powyższy krok, ale ustaw wartość `REGISTRY_MANAGER_CONNECTION_STRING` na odpowiednią wartość z pliku `local.settings.json`.
+1. Powtórz powyższy krok, ale ustaw wartość `REGISTRY_MANAGER_CONNECTION_STRING` na odpowiednią wartość z pliku `local.settings.json` .
 
-Po uruchomieniu tych poleceń zostanie również wyświetlona lista wszystkich Application Settings dla aplikacji Functions. Możesz użyć tej listy, aby sprawdzić, czy wartości zostały ustawione poprawnie.
+Po uruchomieniu tych poleceń zostanie również wyświetlona lista wszystkich ustawień aplikacji dla aplikacji Function App. Możesz jej użyć, aby sprawdzić, czy wartości zostały ustawione poprawnie.
 
-> 💁 Zobaczysz wartość już ustawioną dla `AzureWebJobsStorage`. W pliku `local.settings.json` była ona ustawiona na wartość używającą lokalnego emulatora magazynu. Podczas tworzenia aplikacji Functions przekazujesz konto magazynu jako parametr, a wartość ta jest ustawiana automatycznie w tym ustawieniu.
+> 💁 Zobaczysz, że wartość dla `AzureWebJobsStorage`jest już ustawiona. W pliku `local.settings.json` ustawiono wartość umożliwiającą korzystanie z lokalnego emulatora magazynu. Podczas tworzenia aplikacji Functions przekazano konto magazynu jako parametr, a ta wartość została automatycznie ustawiona w tym ustawieniu.
 
-### Zadanie - wdroż swoją aplikację Functions w chmurze
+### Zadanie — wdróż aplikację Functions w chmurze
 
-Teraz, gdy aplikacja Functions jest gotowa, Twój kod może zostać wdrożony.
+Aplikacja Functions jest już gotowa, więc można wdrożyć kod.
 
-1. Uruchom następujące polecenie z terminala VS Code, aby opublikować swoją aplikację Functions:
+1. Uruchom następujące polecenie z terminala VS Code, aby opublikować aplikację Functions:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Zamień `<functions_app_name>` na nazwę, której użyłeś dla swojej aplikacji Functions.
+    Zastąp `<functions_app_name>` nazwą wybraną dla aplikacji Functions.
 
-Kod zostanie spakowany i wysłany do aplikacji Functions, gdzie zostanie wdrożony i uruchomiony. Na konsoli pojawi się wiele komunikatów, kończących się potwierdzeniem wdrożenia i listą wdrożonych funkcji. W tym przypadku lista będzie zawierać tylko wyzwalacz.
+Kod zostanie spakowany i wysłany do aplikacji Functions, gdzie zostanie wdrożony i uruchomiony. Pojawi się wiele komunikatów w konsoli, a na końcu potwierdzenie wdrożenia i lista wdrożonych funkcji. W tym przypadku lista będzie zawierać tylko wyzwalacz.
 
 ```output
 Deployment successful.
@@ -617,29 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Upewnij się, że Twoje urządzenie IoT działa. Zmieniaj poziomy wilgotności, dostosowując wilgotność gleby lub przesuwając czujnik w i poza glebę. Zobaczysz, jak przekaźnik włącza się i wyłącza w zależności od zmian wilgotności gleby.
+Upewnij się, że urządzenie IoT jest uruchomione. Zmień poziom wilgotności, regulując wilgotność gleby albo wkładając czujnik do ziemi i wyjmując go z niej. Zobaczysz, że przekaźnik włącza się i wyłącza wraz ze zmianą wilgotności gleby.
 
 ---
 
 ## 🚀 Wyzwanie
 
-W poprzedniej lekcji zarządzałeś czasem działania przekaźnika, rezygnując z subskrypcji wiadomości MQTT, gdy przekaźnik był włączony, i przez krótki czas po jego wyłączeniu. Nie możesz użyć tej metody tutaj - nie możesz zrezygnować z subskrypcji wyzwalacza IoT Hub.
+W poprzedniej lekcji kontrolowano czas działania przekaźnika, rezygnując z subskrypcji wiadomości MQTT, gdy przekaźnik był włączony, a także przez krótki czas po jego wyłączeniu. Nie możesz tutaj zastosować tej metody — nie możesz zrezygnować z subskrypcji wyzwalacza IoT Hub.
 
-Zastanów się nad różnymi sposobami, w jakie możesz to obsłużyć w swojej aplikacji Functions.
+Zastanów się nad różnymi sposobami rozwiązania tego problemu w aplikacji Functions.
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Przeczytaj o obliczeniach bezserwerowych na stronie [Serverless Computing na Wikipedii](https://wikipedia.org/wiki/Serverless_computing)
-* Przeczytaj o używaniu rozwiązań bezserwerowych w Azure, w tym więcej przykładów, na blogu [Go serverless for your IoT needs Azure](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Dowiedz się więcej o Azure Functions na [kanale YouTube Azure Functions](https://www.youtube.com/c/AzureFunctions)
+* Przeczytaj o przetwarzaniu bezserwerowym na stronie [Przetwarzanie bezserwerowe w Wikipedii](https://wikipedia.org/wiki/Serverless_computing)
+* Przeczytaj o korzystaniu z rozwiązań bezserwerowych na platformie Azure, w tym o dodatkowych przykładach, w artykule [Przejdź na rozwiązania bezserwerowe dla IoT — wpis na blogu Azure](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Dowiedz się więcej o Azure Functions na kanale [Azure Functions w YouTube](https://www.youtube.com/c/AzureFunctions)
 
 ## Zadanie
 
 [Dodaj ręczne sterowanie przekaźnikiem](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić precyzję, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Kurekodi sauti - Raspberry Pi
+# Nasa sauti - Raspberry Pi
 
-Katika sehemu hii ya somo, utaandika msimbo wa kurekodi sauti kwenye Raspberry Pi yako. Kurekodi sauti kutadhibitiwa na kitufe.
+Katika sehemu hii ya somo, utaandika msimbo wa kunasa sauti kwenye Raspberry Pi yako. Kunasa sauti kutadhibitiwa kwa kitufe.
 
 ## Vifaa
 
-Raspberry Pi inahitaji kitufe cha kudhibiti kurekodi sauti.
+Raspberry Pi inahitaji kitufe cha kudhibiti kunasa sauti.
 
-Kitufe utakachotumia ni kitufe cha Grove. Hiki ni kihisi cha kidijitali kinachowasha au kuzima ishara. Vifungo hivi vinaweza kusanidiwa kutuma ishara ya juu wakati kitufe kinapobanwa, na ya chini wakati hakibaniwi, au ya chini wakati kinabanwa na ya juu wakati hakibaniwi.
+Kitufe utakachotumia ni kitufe cha Grove. Hiki ni kihisi cha kidijitali kinachowasha au kuzima ishara. Vitufe hivi vinaweza kusanidiwa kutuma ishara ya juu kitufe kinapobonyezwa, na ya chini kisipobonyezwa, au ishara ya chini kinapobonyezwa na ya juu kisipobonyezwa.
 
-Ikiwa unatumia ReSpeaker 2-Mics Pi HAT kama kipaza sauti, basi hakuna haja ya kuunganisha kitufe kwani HAT hii tayari ina kitufe kilichowekwa. Ruka hadi sehemu inayofuata.
+Ikiwa unatumia ReSpeaker 2-Mics Pi HAT kama maikrofoni, huhitaji kuunganisha kitufe kwa sababu HAT hii tayari ina kitufe kilichowekwa. Ruka hadi sehemu inayofuata.
 
 ### Unganisha kitufe
 
@@ -18,38 +18,38 @@ Kitufe kinaweza kuunganishwa kwenye Grove base hat.
 
 ![Kitufe cha Grove](../../../../../translated_images/sw/grove-button.a70cfbb809a85636.webp)
 
-1. Ingiza mwisho mmoja wa kebo ya Grove kwenye soketi ya moduli ya kitufe. Itaingia kwa njia moja tu.
+1. Chomeka ncha moja ya kebo ya Grove kwenye soketi ya moduli ya kitufe. Inaweza kuchomekwa kwa mwelekeo mmoja tu.
 
-1. Ukiwa na Raspberry Pi imezimwa, unganisha mwisho mwingine wa kebo ya Grove kwenye soketi ya kidijitali iliyoandikwa **D5** kwenye Grove Base hat iliyounganishwa na Pi. Soketi hii ni ya pili kutoka kushoto, kwenye safu ya soketi karibu na pini za GPIO.
+1. Raspberry Pi ikiwa imezimwa, unganisha ncha nyingine ya kebo ya Grove kwenye soketi ya dijitali iliyoandikwa **D5** kwenye Grove Base hat iliyounganishwa na Pi. Soketi hii ni ya pili kutoka kushoto, katika safu ya soketi zilizo karibu na pini za GPIO.
 
-![Kitufe cha Grove kimeunganishwa kwenye soketi D5](../../../../../translated_images/sw/pi-button.c7a1a4f55943341c.webp)
+![Kitufe cha Grove kimeunganishwa kwenye soketi ya D5](../../../../../translated_images/sw/pi-button.c7a1a4f55943341c.webp)
 
-## Kurekodi sauti
+## Nasa sauti
 
-Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
+Unaweza kunasa sauti kutoka kwa maikrofoni kwa kutumia msimbo wa Python.
 
-### Kazi - kurekodi sauti
+### Kazi - nasa sauti
 
-1. Washa Pi na subiri ianze.
+1. Washa Pi na usubiri iwake
 
-1. Fungua VS Code, moja kwa moja kwenye Pi, au unganisha kupitia kiendelezi cha Remote SSH.
+1. Fungua VS Code moja kwa moja kwenye Pi, au uunganishe kupitia kiendelezi cha Remote SSH.
 
-1. Kipeto cha PyAudio Pip kina kazi za kurekodi na kucheza sauti. Kipeto hiki kinategemea baadhi ya maktaba za sauti ambazo zinahitaji kusakinishwa kwanza. Endesha amri zifuatazo kwenye terminal ili kusakinisha hizi:
+1. Kifurushi cha PyAudio Pip kina vitendaji vya kurekodi na kucheza sauti. Kifurushi hiki kinategemea baadhi ya maktaba za sauti zinazohitaji kusakinishwa kwanza. Tekeleza amri zifuatazo kwenye terminal ili kuzisakinisha:
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. Sakinisha kipeto cha PyAudio Pip.
+1. Sakinisha kifurushi cha PyAudio Pip.
 
     ```sh
     pip3 install pyaudio
     ```
 
-1. Unda folda mpya inayoitwa `smart-timer` na ongeza faili inayoitwa `app.py` kwenye folda hii.
+1. Unda folda mpya inayoitwa `smart-timer` na uongeze faili inayoitwa `app.py` kwenye folda hii.
 
-1. Ongeza uingizaji ufuatao juu ya faili hii:
+1. Ongeza sehemu zifuatazo za import mwanzoni mwa faili hii:
 
     ```python
     import io
@@ -60,7 +60,7 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
     from grove.factory import Factory
     ```
 
-    Hii inaingiza moduli ya `pyaudio`, baadhi ya moduli za kawaida za Python za kushughulikia faili za mawimbi, na moduli ya `grove.factory` kuingiza `Factory` ya kuunda darasa la kitufe.
+    Hii inaagiza `pyaudio` moduli, baadhi ya moduli za kawaida za Python za kushughulikia faili za wave, na `grove.factory` moduli ya kuagiza `Factory` ili kuunda darasa la kitufe.
 
 1. Chini ya hii, ongeza msimbo wa kuunda kitufe cha Grove.
 
@@ -71,48 +71,48 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Hii inaunda kitufe kwenye bandari **D17**, bandari ambayo kitufe kwenye ReSpeaker 2-Mics Pi HAT kimeunganishwa. Kitufe hiki kimewekwa kutuma ishara ya chini wakati kinabanwa.
+    Hii huunda kitufe kwenye porti **D17**, porti ambayo kitufe kwenye ReSpeaker 2-Mics Pi HAT kimeunganishwa. Kitufe hiki kimewekwa kutuma ishara ya chini kinapobonyezwa.
 
-    Ikiwa hutumii ReSpeaker 2-Mics Pi HAT, na unatumia kitufe cha Grove kilichounganishwa kwenye base hat, tumia msimbo huu.
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Hii inaunda kitufe kwenye bandari **D5** ambacho kimewekwa kutuma ishara ya juu wakati kinabanwa.
+    Hii huunda kitufe kwenye porti **D5** ambacho kimewekwa kutuma ishara ya juu kinapobonyezwa.
 
-1. Chini ya hii, unda mfano wa darasa la PyAudio kushughulikia sauti:
+1. Chini ya hii, unda kielelezo cha darasa la PyAudio ili kushughulikia sauti:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Tangaza namba ya kadi ya vifaa vya kipaza sauti na spika. Hii itakuwa namba ya kadi uliyopata kwa kuendesha `arecord -l` na `aplay -l` mapema katika somo hili.
+1. Tangaza nambari ya kadi ya maunzi ya maikrofoni na spika. Hii itakuwa nambari ya kadi uliyopata kwa kutekeleza `arecord -l` na `aplay -l` mapema katika somo hili.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Badilisha `<microphone card number>` na namba ya kadi ya kipaza sauti chako.
+    Badilisha `<microphone card number>` kwa nambari ya kadi ya maikrofoni yako.
 
-    Badilisha `<speaker card number>` na namba ya kadi ya spika zako, namba ile ile uliyoweka kwenye faili ya `alsa.conf`.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Chini ya hii, tangaza kiwango cha sampuli cha kutumia kwa kurekodi na kucheza sauti. Unaweza kuhitaji kubadilisha hii kulingana na vifaa unavyotumia.
+1. Chini ya hii, tangaza kiwango cha sampuli kitakachotumika kunasa na kucheza sauti. Huenda ukahitaji kukibadilisha kulingana na maunzi unayotumia.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Ikiwa unapata makosa ya kiwango cha sampuli wakati wa kuendesha msimbo huu baadaye, badilisha thamani hii kuwa `44100` au `16000`. Thamani ya juu zaidi, ubora wa sauti ni bora zaidi.
+    Ukipata hitilafu za kiwango cha sampuli unapoendesha msimbo huu baadaye, badilisha thamani hii iwe `44100` au `16000`. Kadiri thamani inavyokuwa kubwa, ndivyo ubora wa sauti unavyokuwa bora.
 
-1. Chini ya hii, unda kazi mpya inayoitwa `capture_audio`. Hii itaitwa kurekodi sauti kutoka kwa kipaza sauti:
+1. Chini ya hii, unda kitendaji kipya kinachoitwa `capture_audio`. Kitendaji hiki kitaitwa ili kunasa sauti kutoka kwa maikrofoni:
 
     ```python
     def capture_audio():
     ```
 
-1. Ndani ya kazi hii, ongeza yafuatayo ili kurekodi sauti:
+1. Ndani ya kitendaji hiki, ongeza yafuatayo ili kunasa sauti:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
     stream.close()
     ```
 
-    Msimbo huu unafungua mkondo wa sauti wa kuingiza kwa kutumia kitu cha PyAudio. Mkondo huu utarekodi sauti kutoka kwa kipaza sauti kwa 16KHz, ukirekodi katika buffers za ukubwa wa byte 4096.
+    Msimbo huu hufungua mtiririko wa ingizo la sauti kwa kutumia kitu cha PyAudio. Mtiririko huu utanasa sauti kutoka kwa maikrofoni kwa 16KHz, na kuichukua katika bafa zenye ukubwa wa baiti 4096.
 
-    Msimbo kisha unazunguka wakati kitufe cha Grove kinabanwa, ukisoma buffers hizi za byte 4096 kwenye safu kila wakati.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Unaweza kusoma zaidi kuhusu chaguo zinazopitishwa kwa njia ya `open` katika [hati za PyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Mara kitufe kinapoachiliwa, mkondo unazimwa na kufungwa.
+    Once the button is released, the stream is stopped and closed.
 
-1. Ongeza yafuatayo mwishoni mwa kazi hii:
+1. Ongeza yafuatayo mwishoni mwa kitendaji hiki:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
     return wav_buffer
     ```
 
-    Msimbo huu unaunda buffer ya binary, na kuandika sauti yote iliyorekodiwa ndani yake kama [faili ya WAV](https://wikipedia.org/wiki/WAV). Hii ni njia ya kawaida ya kuandika sauti isiyobanwa kwenye faili. Buffer hii kisha inarejeshwa.
+    Msimbo huu huunda bafa ya jozi, na kuandika sauti yote iliyonaswa ndani yake kama faili ya [WAV](https://wikipedia.org/wiki/WAV). Hii ni njia ya kawaida ya kuandika sauti isiyobanwa kwenye faili. Kisha bafa hii hurejeshwa.
 
-1. Ongeza kazi ifuatayo ya `play_audio` ili kucheza buffer ya sauti:
+1. Ongeza ifuatayo `play_audio` kitendaji cha kucheza bafa ya sauti:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
             stream.close()
     ```
 
-    Kazi hii inafungua mkondo mwingine wa sauti, wakati huu kwa ajili ya kutoa - kucheza sauti. Inatumia mipangilio sawa na mkondo wa kuingiza. Buffer kisha inafunguliwa kama faili ya mawimbi na kuandikwa kwenye mkondo wa kutoa katika vipande vya byte 4096, ikicheza sauti. Mkondo kisha unafungwa.
+    Kitendaji hiki hufungua mtiririko mwingine wa sauti, safari hii kwa ajili ya kutoa sauti na kuicheza. Hutumia mipangilio ileile kama mtiririko wa ingizo. Kisha bafa hufunguliwa kama faili ya wave na kuandikwa kwenye mtiririko wa towe katika vipande vya baiti 4096, na hivyo kucheza sauti. Kisha mtiririko hufungwa.
 
-1. Ongeza msimbo ufuatao chini ya kazi ya `capture_audio` ili kuzunguka hadi kitufe kinabanwa. Mara kitufe kinapobanwa, sauti inarekodiwa, kisha inachezwa.
+1. Ongeza msimbo ufuatao chini ya kitendaji cha `capture_audio` ili kuendelea kurudia hadi kitufe kibonyezwe. Kitufe kinapobonyezwa, sauti hunaswa kisha kuchezwa.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
         play_audio(buffer)
     ```
 
-1. Endesha msimbo. Bana kitufe na zungumza kwenye kipaza sauti. Achilia kitufe unapomaliza, na utasikia rekodi.
+1. Endesha msimbo. Bonyeza kitufe na uzungumze kwenye maikrofoni. Achia kitufe ukimaliza, na utasikia rekodi.
 
-    Unaweza kupata baadhi ya makosa ya ALSA wakati kitu cha PyAudio kinaundwa. Hii ni kutokana na usanidi kwenye Pi kwa vifaa vya sauti ambavyo huna. Unaweza kupuuza makosa haya.
+    Huenda ukapata baadhi ya hitilafu za ALSA wakati kielelezo cha PyAudio kinapoundwa. Hii inasababishwa na usanidi wa vifaa vya sauti kwenye Pi ambavyo huna. Unaweza kupuuza hitilafu hizi.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,21 @@ Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa Python.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Ikiwa unapata kosa lifuatalo:
+    Ukipata hitilafu ifuatayo:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    basi badilisha `rate` kuwa aidha 44100 au 16000.
+    basi badilisha `rate` iwe 44100 au 16000.
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Programu yako ya kurekodi sauti imefanikiwa!
+😀 Programu yako ya kurekodi sauti imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,171 +1,173 @@
-# IoT Cihazıyla Konuşmayı Tanıma
+# IoT cihazıyla konuşmayı tanıma
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-21.e34de51354d6606f.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-Bu video, bu derste ele alınacak olan Azure konuşma hizmetine genel bir bakış sunar:
+Bu video, bu derste ele alınacak bir konu olan Azure konuşma hizmetine genel bir bakış sunuyor:
 
-[![Microsoft Azure YouTube kanalından Cognitive Services Speech kaynağınızı kullanmaya nasıl başlayacağınızı öğrenin](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Microsoft Azure YouTube kanalından Bilişsel Hizmetler Konuşma kaynağınızı kullanmaya nasıl başlayacağınız](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
 > 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
 
 ## Giriş
 
-'Alexa, 12 dakikalık bir zamanlayıcı ayarla'
+'Alexa, 12 dakikalık bir zamanlayıcı kur'
 
-'Alexa, zamanlayıcı durumu'
+'Alexa, zamanlayıcının durumunu söyle'
 
-'Alexa, buharda brokoli için 8 dakikalık bir zamanlayıcı ayarla'
+'Alexa, brokoli buharda pişirmek için 8 dakikalık bir zamanlayıcı kur'
 
-Akıllı cihazlar giderek daha yaygın hale geliyor. Sadece HomePod, Echo ve Google Home gibi akıllı hoparlörler olarak değil, aynı zamanda telefonlarımıza, saatlerimize ve hatta ışık armatürlerimize ve termostatlarımıza entegre ediliyorlar.
+Akıllı cihazlar giderek daha yaygın hale geliyor. Bunlar yalnızca HomePod, Echo ve Google Home gibi akıllı hoparlörler değil; telefonlarımıza, saatlerimize, hatta ışık armatürlerimize ve termostatlarımıza da yerleşiyorlar.
 
-> 💁 Evimde sesli asistanı olan en az 19 cihaz var ve bu sadece bildiklerim!
+> 💁 Evimde sesli asistanı olan en az 19 cihaz var ve bu yalnızca bildiklerim!
 
-Sesli kontrol, sınırlı hareket kabiliyetine sahip kişilerin cihazlarla etkileşim kurmasını kolaylaştırarak erişilebilirliği artırır. Bu, kolları olmadan doğmak gibi kalıcı bir engelden, kırık kollar gibi geçici engellere veya ellerinizin alışveriş torbaları ya da küçük çocuklarla dolu olmasına kadar değişebilir. Evlerimizi ellerimiz yerine sesimizle kontrol edebilmek, erişim dünyasının kapılarını açar. Bir bebek bezi değiştirirken ve yaramaz bir çocuğu idare ederken 'Hey Siri, garaj kapımı kapat' diye bağırmak, hayatı küçük ama etkili bir şekilde kolaylaştırabilir.
+Sesle kontrol, hareket kabiliyeti sınırlı kişilerin cihazlarla etkileşim kurmasını sağlayarak erişilebilirliği artırır. Kolları olmadan doğmak gibi kalıcı bir engelden, kolların kırılması gibi geçici engellere ya da ellerin alışveriş poşetleriyle veya küçük çocuklarla dolu olmasına kadar, evlerimizi ellerimiz yerine sesimizle kontrol edebilmek erişim olanaklarını büyük ölçüde artırır. Bebeğin altını değiştirirken ve söz dinlemeyen bir yaramazla uğraşırken “Hey Siri, garaj kapımı kapat” diye seslenmek, hayatı küçük ama etkili bir şekilde kolaylaştırabilir.
 
-Sesli asistanların en popüler kullanım alanlarından biri zamanlayıcı ayarlamaktır, özellikle de mutfak zamanlayıcıları. Sadece sesinizle birden fazla zamanlayıcı ayarlayabilmek mutfakta büyük bir kolaylık sağlar - hamur yoğurmayı, çorba karıştırmayı bırakmanıza ya da ellerinizi temizlemenize gerek kalmaz.
+Sesli asistanların en popüler kullanım alanlarından biri, özellikle mutfak zamanlayıcıları olmak üzere zamanlayıcı kurmaktır. Yalnızca sesinizi kullanarak birden fazla zamanlayıcı kurabilmek mutfakta çok işe yarar; hamur yoğurmayı, çorbayı karıştırmayı durdurmanız veya fiziksel bir zamanlayıcı kullanmak için ellerinizdeki mantı içini temizlemeniz gerekmez.
 
-Bu derste, IoT cihazlarına ses tanıma özelliği eklemeyi öğreneceksiniz. Mikrofonları birer sensör olarak kullanmayı, bir IoT cihazına bağlı mikrofondan ses yakalamayı ve duyulanları metne dönüştürmek için yapay zekayı nasıl kullanacağınızı öğreneceksiniz. Projenin geri kalanında, birden fazla dilde sesle zamanlayıcı ayarlayabilen akıllı bir mutfak zamanlayıcısı oluşturacaksınız.
+Bu derste IoT cihazlarına ses tanıma özelliği eklemeyi öğreneceksiniz. Mikrofonların sensör olarak nasıl çalıştığını, IoT cihazına bağlı bir mikrofondan sesin nasıl kaydedileceğini ve duyulanları metne dönüştürmek için yapay zekânın nasıl kullanılacağını öğreneceksiniz. Bu projenin geri kalanında, birden çok dilde sesinizi kullanarak zamanlayıcı kurabilen akıllı bir mutfak zamanlayıcısı geliştireceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Mikrofonlar](../../../../../6-consumer/lessons/1-speech-recognition)
-* [IoT cihazınızdan ses yakalama](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Konuşmadan metne](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Konuşmayı metne dönüştürme](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mikrofonlar](#microphones)
+* [IoT cihazınızdan ses kaydetme](#capture-audio-from-your-iot-device)
+* [Konuşmadan metne](#speech-to-text)
+* [Konuşmayı metne dönüştürme](#convert-speech-to-text)
 
 ## Mikrofonlar
 
-Mikrofonlar, ses dalgalarını elektrik sinyallerine dönüştüren analog sensörlerdir. Havadaki titreşimler, mikrofondaki bileşenlerin çok küçük miktarlarda hareket etmesine neden olur ve bu da elektrik sinyallerinde küçük değişikliklere yol açar. Bu değişiklikler daha sonra elektriksel bir çıkış üretmek için yükseltilir.
+Mikrofonlar, ses dalgalarını elektrik sinyallerine dönüştüren analog sensörlerdir. Havadaki titreşimler mikrofondaki bileşenlerin çok küçük miktarlarda hareket etmesine neden olur ve bunlar elektrik sinyallerinde küçük değişiklikler oluşturur. Bu değişiklikler daha sonra yükseltilerek elektrik çıkışı elde edilir.
 
-### Mikrofon Türleri
+### Mikrofon türleri
 
-Mikrofonlar çeşitli türlerde gelir:
+Mikrofonlar çeşitli türlerde bulunur:
 
-* Dinamik - Dinamik mikrofonlarda, bir tel bobinin içinde hareket eden bir diyaframa bağlı bir mıknatıs bulunur ve bu, bir elektrik akımı oluşturur. Bu, çoğu hoparlörün tam tersidir; hoparlörler, bir tel bobininde bir mıknatısı hareket ettirmek için elektrik akımı kullanır ve bir diyaframı hareket ettirerek ses oluşturur. Bu, hoparlörlerin dinamik mikrofonlar olarak kullanılabileceği ve dinamik mikrofonların hoparlör olarak kullanılabileceği anlamına gelir. Örneğin, bir kullanıcının ya dinlediği ya da konuştuğu, ancak her ikisini birden yapmadığı interkom gibi cihazlarda, bir cihaz hem hoparlör hem de mikrofon olarak işlev görebilir.
+* Dinamik — Dinamik mikrofonlarda, bir tel bobininin içinde hareket eden ve elektrik akımı oluşturan bir diyaframa bağlı mıknatıs bulunur. Bu, çoğu hoparlörün çalışma biçiminin tersidir: Hoparlörlerde elektrik akımı, tel bobininin içindeki mıknatısı hareket ettirir; mıknatıs da diyaframı hareket ettirerek ses oluşturur. Bu nedenle hoparlörler dinamik mikrofon, dinamik mikrofonlar da hoparlör olarak kullanılabilir. Kullanıcının aynı anda hem dinlemediği hem de konuşmadığı, sırayla dinleyip konuştuğu interkomlar gibi cihazlarda tek bir aygıt hem hoparlör hem mikrofon işlevi görebilir.
 
-    Dinamik mikrofonların çalışması için güce ihtiyaç yoktur, elektrik sinyali tamamen mikrofon tarafından üretilir.
+    Dinamik mikrofonların çalışması için güce ihtiyacı yoktur; elektrik sinyali tamamen mikrofonun kendisi tarafından oluşturulur.
 
-    ![Patti Smith, bir Shure SM58 (dinamik kardioid türü) mikrofona şarkı söylüyor](../../../../../translated_images/tr/dynamic-mic.8babac890a2d80df.webp)
+    ![Shure SM58'e şarkı söyleyen Patti Smith (dinamik kardioid türü) mikrofon](../../../../../translated_images/tr/dynamic-mic.8babac890a2d80df.webp)
 
-* Şerit - Şerit mikrofonlar, dinamik mikrofonlara benzer, ancak bir diyafram yerine metal bir şerit kullanır. Bu şerit, bir manyetik alan içinde hareket ederek bir elektrik akımı üretir. Dinamik mikrofonlar gibi, şerit mikrofonların çalışması için güce ihtiyaç yoktur.
+* Şerit — Şerit mikrofonlar dinamik mikrofonlara benzer; ancak diyafram yerine metal bir şerit kullanırlar. Bu şerit manyetik alan içinde hareket ederek elektrik akımı üretir. Dinamik mikrofonlar gibi şerit mikrofonların da çalışmak için güce ihtiyacı yoktur.
 
-    ![Edmund Lowe, Amerikan aktör, bir radyo mikrofonunun (NBC Blue Network olarak etiketlenmiş) önünde, elinde senaryo ile, 1942](../../../../../translated_images/tr/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Radyo mikrofonunun önünde duran Amerikalı oyuncu Edmund Lowe (şu ibareyle etiketlenmiş (NBC) Blue Network), elinde senaryo, 1942](../../../../../translated_images/tr/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Kondansatör - Kondansatör mikrofonlarda ince bir metal diyafram ve sabit bir metal arka plaka bulunur. Her ikisine de elektrik uygulanır ve diyafram titreştikçe plakalar arasındaki statik yük değişerek bir sinyal oluşturur. Kondansatör mikrofonların çalışması için güce ihtiyaç vardır - buna *Phantom power* denir.
+* Kondenser — Kondenser mikrofonlarda ince bir metal diyafram ve sabit bir metal arka plaka bulunur. Her ikisine de elektrik uygulanır ve diyafram titreştikçe plakalar arasındaki statik yük değişerek bir sinyal oluşturur. Kondenser mikrofonların çalışması için, adı *Fantome gücü*.
 
-    ![AKG Acoustics tarafından üretilen C451B küçük diyaframlı kondansatör mikrofon](../../../../../translated_images/tr/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![AKG Acoustics tarafından üretilen C451B küçük diyaframlı kondenser mikrofon](../../../../../translated_images/tr/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS - Mikroelektromekanik sistem mikrofonları veya MEMS, bir çip üzerindeki mikrofonlardır. Silikon bir çip üzerine kazınmış bir basınca duyarlı diyaframa sahiptirler ve bir kondansatör mikrofonuna benzer şekilde çalışırlar. Bu mikrofonlar çok küçük olabilir ve devrelere entegre edilebilir.
+* MEMS — Mikroelektromekanik sistem mikrofonları veya MEMS, bir çip üzerindeki mikrofonlardır. Silikon bir çipin üzerine aşındırılarak oluşturulmuş, basınca duyarlı bir diyaframları vardır ve kondenser mikrofonlara benzer şekilde çalışırlar. Bu mikrofonlar çok küçük olabilir ve devrelere entegre edilebilir.
 
-    ![Bir devre kartı üzerinde bir MEMS mikrofon](../../../../../translated_images/tr/mems-microphone.80574019e1f5e4d9.webp)
+    ![Devre kartı üzerindeki bir MEMS mikrofon](../../../../../translated_images/tr/mems-microphone.80574019e1f5e4d9.webp)
 
-    Yukarıdaki görselde, **LEFT** olarak etiketlenmiş çip bir MEMS mikrofondur ve bir milimetreden daha küçük bir diyaframa sahiptir.
+    Yukarıdaki görselde, şu ibareyle etiketlenmiş çip **LEFT** bir MEMS mikrofonudur ve genişliği bir milimetreden küçücük bir diyaframa sahiptir.
 
-✅ Araştırma yapın: Çevrenizde hangi mikrofonlar var - bilgisayarınızda, telefonunuzda, kulaklığınızda veya diğer cihazlarda? Bunlar hangi tür mikrofonlar?
+✅ Biraz araştırma yapın: Bilgisayarınızda, telefonunuzda, kulaklığınızda veya diğer cihazlarınızda hangi mikrofonlar var? Bunlar ne tür mikrofonlar?
 
-### Dijital Ses
+### Dijital ses
 
-Ses, çok ince ayrıntılı bilgileri taşıyan bir analog sinyaldir. Bu sinyali dijitale dönüştürmek için, sesin saniyede binlerce kez örneklenmesi gerekir.
+Ses, çok ince ayrıntılı bilgi taşıyan analog bir sinyaldir. Bu sinyali dijitale dönüştürmek için sesin saniyede binlerce kez örneklenmesi gerekir.
 
-> 🎓 Örnekleme, ses sinyalini belirli bir anda temsil eden dijital bir değere dönüştürmektir.
+> 🎓 Örnekleme, ses sinyalini o andaki hâlini temsil eden dijital bir değere dönüştürme işlemidir.
 
-![Bir sinyali gösteren bir çizgi grafiği, sabit aralıklarla ayrık noktalar](../../../../../translated_images/tr/sampling.6f4fadb3f2d9dfe7.webp)
+![Sabit aralıklarla alınmış ayrık noktaları gösteren bir sinyal çizgi grafiği](../../../../../translated_images/tr/sampling.6f4fadb3f2d9dfe7.webp)
 
-Dijital ses, Darbe Kod Modülasyonu (Pulse Code Modulation - PCM) kullanılarak örneklenir. PCM, sinyalin voltajını okuyup, bu voltaja en yakın ayrık değeri tanımlı bir boyut kullanarak seçmeyi içerir.
+Dijital ses, Darbe Kodu Modülasyonu veya PCM kullanılarak örneklenir. PCM'de sinyalin voltajı okunur ve tanımlı bir boyut kullanılarak bu voltaja en yakın ayrık değer seçilir.
 
-> 💁 PCM'yi, darbe genişlik modülasyonunun (PWM) sensör versiyonu olarak düşünebilirsiniz (PWM, [başlangıç projesinin 3. dersinde](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation) ele alınmıştı). PCM, analog bir sinyali dijitale dönüştürmeyi içerirken, PWM dijital bir sinyali analoğa dönüştürmeyi içerir.
+> 💁 PCM'yi, sensörler için Darbe Genişliği Modülasyonu veya PWM gibi düşünebilirsiniz (PWM, daha önce [başlangıç projesinin 3. dersinde](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation))ele alınmıştı. PCM analog sinyali dijitale, PWM ise dijital sinyali analoğa dönüştürür.
 
-Örneğin, çoğu müzik akış hizmeti 16-bit veya 24-bit ses sunar. Bu, voltajı 16-bitlik bir tam sayı veya 24-bitlik bir tam sayıya sığacak bir değere dönüştürdükleri anlamına gelir. 16-bit ses, değeri -32,768 ile 32,767 arasında bir sayıya sığdırır, 24-bit ise −8,388,608 ile 8,388,607 arasında bir değere sığdırır. Bit sayısı arttıkça, örnekleme kulağımızın duyduğuna daha yakın olur.
+Örneğin, çoğu müzik akışı hizmeti 16 bit veya 24 bit ses sunar. Bu, voltajı 16 bitlik ya da 24 bitlik bir tam sayıya sığacak bir değere dönüştürdükleri anlamına gelir. 16 bitlik ses, değeri -32.768 ile 32.767 arasında değişen bir sayıya sığdırır; 24 bitlik ses için aralık −8.388.608 ile 8.388.607 arasındadır. Bit sayısı arttıkça örnek, kulaklarımızın gerçekte duyduğuna daha çok yaklaşır.
 
-> 💁 8-bit ses hakkında duymuş olabilirsiniz, genellikle LoFi olarak adlandırılır. Bu, yalnızca 8-bit kullanılarak örneklenen sestir, yani -128 ile 127 arasında. İlk bilgisayar sesleri, donanım sınırlamaları nedeniyle 8-bit ile sınırlıydı, bu nedenle retro oyunlarda sıkça görülür.
+> 💁 LoFi olarak da bilinen 8 bitlik sesi duymuş olabilirsiniz. Bu ses yalnızca 8 bit kullanılarak örneklenir; dolayısıyla değerler -128 ile 127 arasındadır. İlk bilgisayarların ses kapasitesi donanım kısıtlamaları nedeniyle 8 bit ile sınırlıydı; bu nedenle bu ses türüne eski video oyunlarında sıkça rastlanır.
 
-Bu örnekler, saniyede binlerce kez alınır ve KHz (saniyede binlerce okuma) cinsinden ölçülen iyi tanımlanmış örnekleme hızları kullanılır. Çoğu müzik akış hizmeti, ses için 48KHz kullanır, ancak bazı 'kayıpsız' sesler 96KHz veya hatta 192KHz'e kadar çıkar. Örnekleme hızı ne kadar yüksekse, ses orijinaline o kadar yakın olur, ancak bir noktaya kadar. İnsanların 48KHz'in üzerindeki farkı anlayıp anlayamayacağı konusunda tartışmalar vardır.
+Bu örnekler, KHz cinsinden ölçülen ve iyi tanımlanmış örnekleme hızlarıyla saniyede binlerce kez alınır (saniyede binlerce okuma). Müzik akışı hizmetleri çoğu ses için 48 KHz kullanır; ancak bazı “kayıpsız” seslerde 96 KHz, hatta 192 KHz'ye kadar çıkılır. Örnekleme hızı ne kadar yüksek olursa ses, belli bir noktaya kadar orijinaline o kadar yaklaşır. İnsanların 48 KHz'nin üzerindeki farkı anlayıp anlayamayacağı tartışmalıdır.
 
-✅ Araştırma yapın: Bir müzik akış hizmeti kullanıyorsanız, hangi örnekleme hızını ve boyutunu kullanıyor? CD kullanıyorsanız, CD sesinin örnekleme hızı ve boyutu nedir?
+✅ Biraz araştırma yapın: Müzik akışı hizmeti kullanıyorsanız hangi örnekleme hızını ve boyutunu kullanıyor? CD kullanıyorsanız CD sesinin örnekleme hızı ve boyutu nedir?
 
-Birçok farklı ses veri formatı vardır. Muhtemelen mp3 dosyalarını duymuşsunuzdur - kalite kaybı olmadan sıkıştırılmış ses verisi. Sıkıştırılmamış ses genellikle bir WAV dosyası olarak saklanır - bu, 44 baytlık başlık bilgisi ve ardından ham ses verisi içeren bir dosyadır. Başlık, örnekleme hızı (örneğin 16000 için 16KHz), örnekleme boyutu (16 için 16-bit) ve kanal sayısı gibi bilgileri içerir. Başlıktan sonra, WAV dosyası ham ses verilerini içerir.
+Ses verileri için çeşitli biçimler vardır. Muhtemelen kalite kaybı olmadan boyutu küçültmek için sıkıştırılmış ses verileri olan mp3 dosyalarını duymuşsunuzdur. Sıkıştırılmamış ses çoğunlukla WAV dosyası olarak saklanır. Bu dosyada 44 baytlık üstbilgi bilgisinin ardından ham ses verileri bulunur. Üstbilgi, örnekleme hızı gibi bilgileri içerir ((örneğin, 16 KHz için 16000)) ve örnek boyutunu ((16 bit için 16))ve kanal sayısını. Üstbilginin ardından WAV dosyasında ham ses verileri bulunur.
 
-> 🎓 Kanallar, sesi oluşturan farklı ses akışlarının sayısını ifade eder. Örneğin, sol ve sağ için stereo ses, 2 kanal olurdu. Ev sinema sistemi için 7.1 surround ses, 8 kanal olurdu.
+> 🎓 Kanallar, sesi oluşturan farklı ses akışlarının sayısını ifade eder. Örneğin, sol ve sağ kanallı stereo seste 2 kanal bulunur. Ev sineması sistemlerindeki 7.1 surround seste ise 8 kanal vardır.
 
-### Ses Verisi Boyutu
+### Ses verisi boyutu
 
-Ses verisi nispeten büyüktür. Örneğin, sıkıştırılmamış 16-bit sesi 16KHz'de yakalamak (konuşmadan metne modeli için yeterince iyi bir oran), her saniye için 32KB veri alır:
+Ses verileri oldukça büyüktür. Örneğin, 16 KHz'de sıkıştırılmamış 16 bit ses kaydetmek (konuşmadan metne dönüştürme modeli için yeterince iyi bir hızdır), sesin her saniyesi için 32 KB veri gerektirir:
 
-* 16-bit, örnek başına 2 bayt anlamına gelir (1 bayt 8 bittir).
-* 16KHz, saniyede 16.000 örnek anlamına gelir.
-* 16.000 x 2 bayt = 32.000 bayt/saniye.
+* 16 bit, örnek başına 2 bayt demektir (1 bayt 8 bittir).
+* 16 KHz, saniyede 16.000 örnek demektir.
+* 16.000 x 2 bayt = saniyede 32.000 bayt.
 
-Bu küçük bir veri miktarı gibi görünebilir, ancak sınırlı belleğe sahip bir mikrodenetleyici kullanıyorsanız, bu çok olabilir. Örneğin, Wio Terminal'in 192KB belleği vardır ve bu, program kodunu ve değişkenleri depolamak için gereklidir. Program kodunuz çok küçük olsa bile, 5 saniyeden fazla ses yakalayamazsınız.
+Bu, az miktarda veri gibi görünebilir; ancak belleği kısıtlı bir mikrodenetleyici kullanıyorsanız bu miktar çok büyük olabilir. Örneğin Wio Terminal'in 192 KB belleği vardır ve bu bellekte program kodu ile değişkenlerin de saklanması gerekir. Program kodunuz küçücük olsa bile 5 saniyeden fazla ses kaydedemezsiniz.
 
-Mikrodenetleyiciler, SD kartlar veya flash bellek gibi ek depolama alanlarına erişebilir. Ses yakalayan bir IoT cihazı oluştururken, yalnızca ek depolama alanına sahip olduğunuzdan değil, aynı zamanda kodunuzun mikrofondan yakalanan sesi doğrudan bu depolamaya yazdığından ve buluta gönderirken depolamadan web isteğine aktardığından emin olmanız gerekir. Bu şekilde, tüm ses verilerini aynı anda bellekte tutmaya çalışarak belleğin tükenmesini önleyebilirsiniz.
+Mikrodenetleyiciler SD kartlar veya flaş bellek gibi ek depolama alanlarına erişebilir. Ses kaydeden bir IoT cihazı geliştirirken yalnızca ek depolama alanına sahip olduğunuzdan değil, kodunuzun mikrofondan kaydedilen sesi doğrudan bu depolama alanına yazdığından ve buluta gönderirken depolama alanından web isteğine aktardığından da emin olmanız gerekir. Böylece tüm ses verisi bloğunu aynı anda bellekte tutmaya çalışarak belleğin tükenmesini önleyebilirsiniz.
 
-## IoT Cihazınızdan Ses Yakalama
+## IoT cihazınızdan ses kaydetme
 
-IoT cihazınız, ses yakalamak için bir mikrofona bağlanabilir ve metne dönüştürülmeye hazır hale getirilebilir. Ayrıca, ses çıkışı için hoparlörlere bağlanabilir. İlerleyen derslerde bu, sesli geri bildirim sağlamak için kullanılacaktır, ancak mikrofonu test etmek için hoparlörleri şimdi kurmak faydalı olacaktır.
+IoT cihazınız, metne dönüştürülmeye hazır ses kaydetmek için bir mikrofona bağlanabilir. Ses çıkışı vermek için hoparlörlere de bağlanabilir. Sonraki derslerde hoparlörler sesli geri bildirim sağlamak için kullanılacak; ancak mikrofonu test edebilmek için hoparlörleri şimdiden kurmak faydalıdır.
 
-### Görev - Mikrofonunuzu ve Hoparlörlerinizi Yapılandırın
+### Görev — mikrofonunuzu ve hoparlörlerinizi yapılandırın
 
-IoT cihazınız için mikrofon ve hoparlörleri yapılandırmak üzere ilgili kılavuzu takip edin:
+IoT cihazınızın mikrofonunu ve hoparlörlerini yapılandırmak için ilgili kılavuzu izleyin:
 
-* [Arduino - Wio Terminal](wio-terminal-microphone.md)
-* [Tek kartlı bilgisayar - Raspberry Pi](pi-microphone.md)
-* [Tek kartlı bilgisayar - Sanal cihaz](virtual-device-microphone.md)
+* [Arduino — Wio Terminal](wio-terminal-microphone.md)
+* [Tek kartlı bilgisayar — Raspberry Pi](pi-microphone.md)
+* [Tek kartlı bilgisayar — Sanal cihaz](virtual-device-microphone.md)
 
-### Görev - Ses Yakalama
+### Görev — ses kaydedin
 
-IoT cihazınızda ses yakalamak için ilgili kılavuzu takip edin:
+IoT cihazınızda ses kaydetmek için ilgili kılavuzu izleyin:
 
-* [Arduino - Wio Terminal](wio-terminal-audio.md)
-* [Tek kartlı bilgisayar - Raspberry Pi](pi-audio.md)
-* [Tek kartlı bilgisayar - Sanal cihaz](virtual-device-audio.md)
+* [Arduino — Wio Terminal](wio-terminal-audio.md)
+* [Tek kartlı bilgisayar — Raspberry Pi](pi-audio.md)
+* [Tek kartlı bilgisayar — Sanal cihaz](virtual-device-audio.md)
 
-## Konuşmadan Metne
+## Konuşmadan metne
 
-Konuşmadan metne, ya da konuşma tanıma, bir ses sinyalindeki kelimeleri yapay zeka kullanarak metne dönüştürmeyi içerir.
+Konuşmadan metne dönüştürme veya konuşma tanıma, bir ses sinyalindeki sözcükleri metne dönüştürmek için yapay zekâ kullanmayı içerir.
 
-### Konuşma Tanıma Modelleri
+### Konuşma tanıma modelleri
 
-Konuşmayı metne dönüştürmek için, ses sinyalinden alınan örnekler gruplandırılır ve bir Tekrarlayan Sinir Ağı (Recurrent Neural Network - RNN) tabanlı bir makine öğrenimi modeline beslenir. Bu, önceki verileri kullanarak gelen veriler hakkında karar verebilen bir tür makine öğrenimi modelidir. Örneğin, RNN bir ses örneği bloğunu 'Hel' sesi olarak algılayabilir ve bir diğerini 'lo' sesi olarak algıladığında, bunu önceki sesle birleştirip 'Hello'nun geçerli bir kelime olduğunu bulabilir ve sonucu buna göre seçebilir.
+Konuşmayı metne dönüştürmek için ses sinyalindeki örnekler gruplandırılır ve Tekrarlayan Sinir Ağı tabanlı bir makine öğrenmesi modeline aktarılır (RNN). Bu, gelen veriler hakkında karar vermek için önceki verileri kullanabilen bir makine öğrenmesi modeli türüdür. Örneğin RNN, bir ses örneği bloğunu “Hel” sesi olarak algılayabilir. Ardından “lo” sesi olduğunu düşündüğü başka bir blok aldığında bunu önceki sesle birleştirebilir, “Hello”nun geçerli bir sözcük olduğunu belirleyebilir ve sonuç olarak bunu seçebilir.
 
-ML modelleri her zaman aynı boyutta veri kabul eder. Daha önceki bir derste oluşturduğunuz görüntü sınıflandırıcı, görüntüleri sabit bir boyuta yeniden boyutlandırır ve işlerdi. Konuşma modelleri için de aynı durum geçerlidir; sabit boyutlu ses parçalarını işlemeleri gerekir. Konuşma modelleri, birden fazla tahminin çıktısını birleştirebilmelidir, böylece 'Hi' ve 'Highway' ya da 'flock' ve 'floccinaucinihilipilification' gibi kelimeleri ayırt edebilirler.
+ML modelleri her seferinde aynı boyuttaki verileri kabul eder. Önceki bir derste oluşturduğunuz görüntü sınıflandırıcı, görüntüleri sabit bir boyuta yeniden boyutlandırır ve işler. Konuşma modelleri de sabit boyutlu ses parçalarını işlemek zorundadır. Konuşma modelleri, “Hi” ile “Highway” ya da “flock” ile “floccinaucinihilipilification” sözcüklerini ayırt edebilmek için birden çok tahminin çıktılarını birleştirerek sonuca ulaşabilmelidir.
 
-Konuşma modelleri ayrıca bağlamı anlayacak kadar gelişmiştir ve işlenen daha fazla sesle algıladıkları kelimeleri düzeltebilirler. Örneğin, "Mağazalara gittim ve iki muz ve bir elma da aldım" dediğinizde, üç kelime aynı şekilde telaffuz edilir ancak farklı yazılır - to, two ve too. Konuşma modelleri, bağlamı anlayabilir ve kelimenin uygun yazımını kullanabilir.
-💁 Bazı konuşma hizmetleri, fabrikalar gibi gürültülü ortamlarda veya kimyasal isimler gibi sektöre özgü kelimelerle daha iyi çalışmaları için özelleştirme yapılmasına olanak tanır. Bu özelleştirmeler, örnek ses ve bir transkripsiyon sağlanarak eğitilir ve transfer öğrenimi kullanılarak çalışır; tıpkı önceki bir derste yalnızca birkaç görüntü kullanarak bir görüntü sınıflandırıcıyı eğittiğiniz gibi.
+Konuşma modelleri, bağlamı anlayabilecek ve daha fazla ses işlendikçe algıladıkları sözcükleri düzeltebilecek kadar gelişmiştir. Örneğin, “I went to the shops to get two bananas and an apple too” derseniz, kulağa aynı gelen ancak yazılışları farklı olan üç sözcük kullanmış olursunuz: to, two ve too. Konuşma modelleri bağlamı anlayabilir ve sözcüğün uygun yazımını kullanabilir.
+
+> 💁 Bazı konuşma hizmetleri, fabrikalar gibi gürültülü ortamlarda veya kimyasal adlar gibi sektöre özgü sözcüklerle daha iyi çalışmaları için özelleştirilebilir. Bu özelleştirmeler, örnek ses ve yazıya döküm sunularak eğitilir ve önceki bir derste yalnızca birkaç görüntü kullanarak görüntü sınıflandırıcısını eğittiğiniz yönteme benzer şekilde aktarım öğrenmesini kullanır.
+
 ### Gizlilik
 
-Tüketici IoT cihazlarında konuşmayı metne dönüştürme kullanıldığında, gizlilik son derece önemlidir. Bu cihazlar sürekli olarak ses dinler, bu yüzden bir tüketici olarak söylediğiniz her şeyin buluta gönderilip metne dönüştürülmesini istemezsiniz. Bu sadece çok fazla internet bant genişliği kullanmakla kalmaz, aynı zamanda büyük gizlilik sorunlarına yol açar, özellikle bazı akıllı cihaz üreticilerinin [modellerini geliştirmek için oluşturulan metne karşı sesleri rastgele seçip insanlar tarafından doğrulamasına izin verdiği durumlarda](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+Tüketici IoT cihazında konuşmayı metne dönüştürme özelliği kullanılırken gizlilik son derece önemlidir. Bu cihazlar sürekli ses dinler; bu nedenle bir tüketici olarak söylediklerinizin tamamının buluta gönderilip metne dönüştürülmesini istemezsiniz. Bu yalnızca çok fazla internet bant genişliği kullanmakla kalmaz, aynı zamanda büyük gizlilik sorunlarına da yol açar; özellikle bazı akıllı cihaz üreticileri, modellerini iyileştirmeye yardımcı olmak amacıyla ses kayıtlarını rastgele seçip [oluşturulan metinle karşılaştırarak doğrulama yapmaları için insanlara](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Akıllı cihazınızın yalnızca siz onu kullanırken sesi işlemek için buluta göndermesini istersiniz, evinizde duyduğu sesleri değil; bu sesler özel toplantılar veya samimi etkileşimler içerebilir. Çoğu akıllı cihazın çalışma şekli bir *uyandırma kelimesi* ile olur, "Alexa", "Hey Siri" veya "OK Google" gibi bir anahtar ifade cihazın 'uyanmasını' ve konuşmanızda bir duraklama algılayana kadar söylediklerinizi dinlemesini sağlar, bu da cihazla konuşmayı bitirdiğinizi gösterir.
+gönderdiğinde. Akıllı cihazınızın, evinizdeki sesleri duyduğunda değil, yalnızca onu kullandığınız sırada işlenmek üzere buluta ses göndermesini istersiniz; çünkü bu sesler özel toplantıları veya mahrem etkileşimleri içerebilir. Çoğu akıllı cihazın çalışma biçimi, bir *uyandırma sözcüğü*, kullanır: “Alexa”, “Hey Siri” veya “OK Google” gibi, cihazı “uyandırıp” konuşmanızda bir ara algılayana kadar söylediklerinizi dinlemesini sağlayan bir anahtar ifade.
 
-> 🎓 Uyandırma kelimesi algılama, *Anahtar kelime tespiti* veya *Anahtar kelime tanıma* olarak da adlandırılır.
+> Uyandırma sözcüğü algılama, başka bir deyişle *anahtar sözcük tespiti* veya *anahtar sözcük tanıma*.
 
-Bu uyandırma kelimeleri cihazda algılanır, bulutta değil. Bu akıllı cihazlar, uyandırma kelimesini dinleyen ve algılandığında sesi tanıma için buluta göndermeye başlayan küçük AI modellerine sahiptir. Bu modeller çok özelleşmiştir ve sadece uyandırma kelimesini dinler.
+Bu uyandırma sözcükleri bulutta değil, cihazda algılanır. Bu akıllı cihazlarda, cihaz üzerinde çalışan ve uyandırma sözcüğünü dinleyen küçük yapay zekâ modelleri bulunur. Sözcük algılandığında, tanınması için ses buluta aktarılmaya başlanır. Bu modeller son derece özelleşmiştir ve yalnızca uyandırma sözcüğünü dinler.
 
-> 💁 Bazı teknoloji şirketleri cihazlarına daha fazla gizlilik ekliyor ve konuşmayı metne dönüştürme işlemini cihaz üzerinde gerçekleştiriyor. Apple, 2021 iOS ve macOS güncellemelerinin bir parçası olarak konuşmayı metne dönüştürme işlemini cihaz üzerinde destekleyeceğini ve birçok isteği bulutu kullanmadan işleyebileceğini duyurdu. Bu, cihazlarında ML modellerini çalıştırabilecek güçlü işlemciler bulunması sayesinde mümkün oluyor.
+> 💁 Bazı teknoloji şirketleri cihazlarına daha fazla gizlilik özelliği ekliyor ve konuşmayı metne dönüştürme işleminin bir kısmını cihaz üzerinde gerçekleştiriyor. Apple, 2021 iOS ve macOS güncellemelerinin bir parçası olarak konuşmayı metne dönüştürme işlemini cihaz üzerinde destekleyeceğini ve bulutu kullanmadan birçok isteği işleyebileceğini duyurdu. Bu, cihazlarında makine öğrenimi modellerini çalıştırabilen güçlü işlemciler bulunması sayesinde mümkün oluyor.
 
-✅ Sizce buluta gönderilen seslerin saklanmasının gizlilik ve etik sonuçları nelerdir? Bu sesler saklanmalı mı, saklanacaksa nasıl? Kayıtların kolluk kuvvetleri tarafından kullanılması, gizlilik kaybı karşısında iyi bir takas mı?
+✅ Buluta gönderilen ses kayıtlarının saklanmasının gizlilik ve etik açısından ne gibi sonuçları olduğunu düşünüyorsunuz? Bu ses kayıtları saklanmalı mı, saklanacaksa nasıl? Kayıtların kolluk kuvvetleri tarafından kullanılmasının, gizlilik kaybına değdiğini düşünüyor musunuz?
 
-Uyandırma kelimesi algılama genellikle TinyML olarak bilinen bir teknik kullanır, bu da ML modellerini mikrodenetleyicilerde çalışabilecek hale dönüştürmektir. Bu modeller küçük boyutludur ve çalıştırmak için çok az güç tüketir.
+Uyandırma sözcüğü algılama genellikle TinyML olarak bilinen bir tekniği kullanır. Bu teknikte makine öğrenimi modelleri, mikrodenetleyicilerde çalışabilecek şekilde dönüştürülür. Bu modeller küçük boyutludur ve çalışmak için çok az güç tüketir.
 
-Bir uyandırma kelimesi modeli eğitme ve kullanma karmaşıklığından kaçınmak için, bu derste inşa ettiğiniz akıllı zamanlayıcı konuşma tanımayı açmak için bir düğme kullanacaktır.
+Uyandırma sözcüğü modeli eğitmenin ve kullanmanın karmaşıklığından kaçınmak için bu derste oluşturacağınız akıllı zamanlayıcı, konuşma tanımayı başlatmak için bir düğme kullanacak.
 
-> 💁 Wio Terminal veya Raspberry Pi üzerinde çalıştırmak için bir uyandırma kelimesi algılama modeli oluşturmayı denemek isterseniz, Edge Impulse'un [sesinize yanıt verme eğitimine](https://docs.edgeimpulse.com/docs/responding-to-your-voice) göz atabilirsiniz. Bunu bilgisayarınızda yapmak isterseniz, Microsoft Docs'taki [Özel Anahtar Kelime hızlı başlangıç rehberine](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn) göz atabilirsiniz.
+> 💁 Wio Terminal veya Raspberry Pi üzerinde çalışacak bir uyandırma sözcüğü algılama modeli oluşturmayı denemek isterseniz, Edge Impulse'ın şu eğitimine göz atın: [Sesinize yanıt verme eğitimi](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Bunu yapmak için bilgisayarınızı kullanmak isterseniz, Microsoft belgelerindeki [Özel Anahtar Sözcük hızlı başlangıç kılavuzuyla çalışmaya başlayabilirsiniz](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
-## Konuşmayı Metne Dönüştürme
+## Konuşmayı metne dönüştürme
 
-![Konuşma hizmetleri logosu](../../../../../translated_images/tr/azure-speech-logo.a1f08c4befb0159f.webp)
+![Speech hizmetleri logosu](../../../../../translated_images/tr/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Daha önceki bir projede görüntü sınıflandırmada olduğu gibi, konuşmayı bir ses dosyası olarak alıp metne dönüştürebilen önceden oluşturulmuş AI hizmetleri vardır. Bu hizmetlerden biri, uygulamalarınızda kullanabileceğiniz önceden oluşturulmuş AI hizmetleri olan Cognitive Services'ın bir parçası olan Konuşma Hizmeti'dir.
+Önceki bir projedeki görüntü sınıflandırmada olduğu gibi, bir ses dosyasındaki konuşmayı alıp metne dönüştürebilen önceden oluşturulmuş yapay zekâ hizmetleri vardır. Bu hizmetlerden biri, uygulamalarınızda kullanabileceğiniz önceden oluşturulmuş yapay zekâ hizmetleri olan Bilişsel Hizmetler'in bir parçası Speech Service'tir.
 
-### Görev - konuşma AI kaynağını yapılandırma
+### Görev - bir konuşma yapay zekâ kaynağı yapılandırma
 
-1. Bu proje için `smart-timer` adlı bir Kaynak Grubu oluşturun.
+1. Bu proje için adlı bir Kaynak Grubu oluşturun: `smart-timer`
 
 1. Ücretsiz bir konuşma kaynağı oluşturmak için aşağıdaki komutu kullanın:
 
@@ -178,7 +180,7 @@ Daha önceki bir projede görüntü sınıflandırmada olduğu gibi, konuşmayı
                                         --location <location>
     ```
 
-    `<location>` ifadesini Kaynak Grubu oluştururken kullandığınız konumla değiştirin.
+    Şunun yerine `<location>` Kaynak Grubu'nu oluştururken kullandığınız konumu yazın.
 
 1. Kodunuzdan konuşma kaynağına erişmek için bir API anahtarına ihtiyacınız olacak. Anahtarı almak için aşağıdaki komutu çalıştırın:
 
@@ -188,11 +190,11 @@ Daha önceki bir projede görüntü sınıflandırmada olduğu gibi, konuşmayı
                                            --output table
     ```
 
-    Anahtarlardan birinin bir kopyasını alın.
+    Anahtarlardan birini kopyalayın.
 
 ### Görev - konuşmayı metne dönüştürme
 
-IoT cihazınızda konuşmayı metne dönüştürmek için ilgili rehberi takip edin:
+IoT cihazınızda konuşmayı metne dönüştürmek için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-speech-to-text.md)
@@ -200,21 +202,21 @@ IoT cihazınızda konuşmayı metne dönüştürmek için ilgili rehberi takip e
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Konuşma tanıma uzun zamandır var ve sürekli olarak gelişiyor. Mevcut yetenekleri araştırın ve bunların zaman içinde nasıl evrildiğini, makine transkripsiyonlarının insanlara kıyasla ne kadar doğru olduğunu karşılaştırın.
+Konuşma tanıma uzun zamandır kullanılıyor ve sürekli gelişiyor. Günümüzdeki yeteneklerini araştırın ve zaman içinde nasıl değiştiklerini karşılaştırın. Buna, makine tarafından oluşturulan yazıya dökümlerin doğruluğunu insan tarafından yapılanlarla karşılaştırmak da dahil olsun.
 
-Konuşma tanımanın geleceği hakkında ne düşünüyorsunuz?
+Sizce konuşma tanımanın geleceğinde neler var?
 
-## Ders Sonrası Test
+## Ders sonrası sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* Farklı mikrofon türleri ve nasıl çalıştıkları hakkında bilgi edinmek için [Musician's HQ'daki dinamik ve kondansatör mikrofonlar arasındaki farklar makalesini](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/) okuyun.
-* Microsoft Docs'taki [konuşma hizmeti belgelerinde](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn) Cognitive Services konuşma hizmeti hakkında daha fazla bilgi edinin.
-* Microsoft Docs'taki [anahtar kelime tanıma belgelerinde](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn) anahtar kelime tespiti hakkında bilgi edinin.
+* Farklı mikrofon türleri ve nasıl çalıştıkları hakkında şu yazıyı okuyun: [Musician's HQ'daki dinamik ve kondenser mikrofonlar arasındaki farklar](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Bilişsel Hizmetler'in konuşma hizmeti hakkında daha fazla bilgi için şu kaynağı okuyun: [Microsoft Docs'taki konuşma hizmeti belgeleri](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Anahtar sözcük algılama hakkında şu kaynağı okuyun: [Microsoft Docs'taki anahtar sözcük tanıma belgeleri](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Ödev
 
@@ -222,5 +224,7 @@ Konuşma tanımanın geleceği hakkında ne düşünüyorsunuz?
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

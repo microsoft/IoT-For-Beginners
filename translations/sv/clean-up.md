@@ -1,46 +1,48 @@
-# Rensa upp ditt projekt
+# Rensa upp i projektet
 
-När du har avslutat varje projekt är det bra att ta bort dina molnresurser.
+När du har slutfört varje projekt är det bra att ta bort dina molnresurser.
 
-Under lektionerna för varje projekt kan du ha skapat några av följande:
+I lektionerna för varje projekt kan du ha skapat några av följande resurser:
 
 * En resursgrupp
 * En IoT Hub
 * IoT-enhetsregistreringar
 * Ett lagringskonto
-* En Functions App
+* En Functions-app
 * Ett Azure Maps-konto
-* Ett projekt för anpassad vision
+* Ett Custom Vision-projekt
 * Ett Azure Container Registry
-* En resurs för kognitiva tjänster
+* En Cognitive Services-resurs
 
-De flesta av dessa resurser har ingen kostnad – antingen är de helt gratis, eller så använder du en gratisnivå. För tjänster som kräver en betald nivå har du använt dem på en nivå som ingår i gratisutrymmet, eller som bara kostar några ören.
+De flesta av dessa resurser kostar inget – antingen är de helt kostnadsfria eller så använder du en kostnadsfri nivå. För tjänster som kräver en betald nivå har du använt dem på en nivå som ingår i den kostnadsfria användningen, eller så kostar de bara några ören.
 
-Även med de relativt låga kostnaderna är det värt att ta bort dessa resurser när du är klar. Du kan till exempel bara ha en IoT Hub som använder gratisnivån, så om du vill skapa en till måste du använda en betald nivå.
+Även om kostnaderna är relativt låga är det värt att ta bort resurserna när du är klar. Du kan till exempel bara ha en IoT Hub på den kostnadsfria nivån, så om du vill skapa en till måste du använda en betald nivå.
 
-Alla dina tjänster skapades inom resursgrupper, vilket gör det enklare att hantera. Du kan ta bort resursgruppen, och alla tjänster i den resursgruppen kommer att tas bort samtidigt.
+Alla dina tjänster skapades i resursgrupper, vilket gör dem enklare att hantera. Du kan ta bort resursgruppen, så tas alla tjänster i den resursgruppen också bort.
 
-För att ta bort resursgruppen, kör följande kommando i din terminal eller kommandotolk:
+Om du vill ta bort resursgruppen kör du följande kommando i terminalen eller kommandotolken:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Ersätt `<resource-group-name>` med namnet på den resursgrupp du är intresserad av.
+Ersätt `<resource-group-name>` med namnet på den resursgrupp du vill använda.
 
-En bekräftelse kommer att visas:
+En bekräftelse visas:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Skriv `y` för att bekräfta och ta bort resursgruppen.
+Ange `y` för att bekräfta och ta bort resursgruppen.
 
-Det kommer att ta en stund att ta bort alla tjänster.
+Det tar en stund att ta bort alla tjänster.
 
-> 💁 Du kan läsa mer om att ta bort resursgrupper i [dokumentationen om borttagning av resursgrupper och resurser för Azure Resource Manager på Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Du kan läsa mer om hur du tar bort resursgrupper i [dokumentationen om borttagning av resursgrupper och resurser i Azure Resource Manager på Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
-# Steruj swoją lampką nocną przez Internet - Wio Terminal
+# Sterowanie lampką nocną przez Internet — Wio Terminal
 
-W tej części lekcji wyślesz dane telemetryczne dotyczące poziomu światła z Wio Terminal do brokera MQTT.
+W tej części lekcji wyślesz dane telemetryczne dotyczące poziomu natężenia światła z urządzenia Wio Terminal do brokera MQTT.
 
-## Zainstaluj biblioteki JSON dla Arduino
+## Instalowanie bibliotek JSON dla Arduino
 
-Popularnym sposobem przesyłania wiadomości przez MQTT jest użycie JSON. Istnieje biblioteka Arduino dla JSON, która ułatwia odczytywanie i zapisywanie dokumentów JSON.
+Popularnym sposobem wysyłania wiadomości przez MQTT jest użycie JSON. Dostępna jest biblioteka JSON dla Arduino, która ułatwia odczytywanie i zapisywanie dokumentów JSON.
 
 ### Zadanie
 
@@ -12,39 +12,39 @@ Zainstaluj bibliotekę Arduino JSON.
 
 1. Otwórz projekt lampki nocnej w VS Code.
 
-1. Dodaj następującą linię do listy `lib_deps` w pliku `platformio.ini`:
+1. Dodaj poniższy wiersz jako dodatkowy wpis do `lib_deps` listy w pliku `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    To importuje [ArduinoJson](https://arduinojson.org), bibliotekę JSON dla Arduino.
+    Importuje to [ArduinoJson](https://arduinojson.org), bibliotekę JSON dla Arduino.
 
 ## Publikowanie danych telemetrycznych
 
-Kolejnym krokiem jest utworzenie dokumentu JSON z danymi telemetrycznymi i wysłanie go do brokera MQTT.
+Następnym krokiem jest utworzenie dokumentu JSON z danymi telemetrycznymi i wysłanie go do brokera MQTT.
 
-### Zadanie - publikowanie danych telemetrycznych
+### Zadanie — publikowanie danych telemetrycznych
 
-Publikuj dane telemetryczne do brokera MQTT.
+Opublikuj dane telemetryczne w brokerze MQTT.
 
-1. Dodaj poniższy kod na końcu pliku `config.h`, aby zdefiniować nazwę tematu telemetrycznego dla brokera MQTT:
+1. Dodaj poniższy kod na końcu `config.h` pliku, aby zdefiniować nazwę tematu telemetrycznego dla brokera MQTT:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` to temat, na który urządzenie będzie publikować poziomy światła.
+    Nazwa `CLIENT_TELEMETRY_TOPIC` to temat, na który urządzenie będzie publikować poziomy natężenia światła.
 
-1. Otwórz plik `main.cpp`.
+1. Otwórz `main.cpp` plik
 
-1. Dodaj następującą dyrektywę `#include` na początku pliku:
+1. Dodaj poniższą `#include` dyrektywę na początku pliku:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Dodaj poniższy kod wewnątrz funkcji `loop`, tuż przed `delay`:
+1. Dodaj poniższy kod wewnątrz `loop` funkcji, tuż przed `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Publikuj dane telemetryczne do brokera MQTT.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Ten kod odczytuje poziom światła i tworzy dokument JSON za pomocą ArduinoJson, który zawiera ten poziom. Następnie jest on serializowany do ciągu znaków i publikowany na temacie telemetrycznym MQTT przez klienta MQTT.
+    Ten kod odczytuje poziom natężenia światła i tworzy za pomocą ArduinoJson dokument JSON zawierający tę wartość. Następnie dokument jest serializowany do ciągu znaków i publikowany w temacie telemetrycznym MQTT przez klienta MQTT.
 
-1. Wgraj kod na swój Wio Terminal i użyj Monitora Szeregowego, aby zobaczyć poziomy światła wysyłane do brokera MQTT.
+1. Wgraj kod na urządzenie Wio Terminal i użyj monitora portu szeregowego, aby zobaczyć poziomy natężenia światła wysyłane do brokera MQTT.
 
     ```output
     Connecting to WiFi..
@@ -74,9 +74,13 @@ Publikuj dane telemetryczne do brokera MQTT.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Udało Ci się pomyślnie wysłać dane telemetryczne z urządzenia.
+😀 Udało Ci się wysłać dane telemetryczne z urządzenia.
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

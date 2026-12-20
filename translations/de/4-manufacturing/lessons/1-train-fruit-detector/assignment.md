@@ -1,19 +1,23 @@
-# Trainieren Sie Ihren Klassifikator für mehrere Obst- und Gemüsesorten
+# Trainiere deinen Klassifikator für mehrere Obst- und Gemüsesorten
 
-## Anweisungen
+## Anleitung
 
-In dieser Lektion haben Sie einen Bildklassifikator trainiert, um zwischen reifen und unreifen Früchten zu unterscheiden, jedoch nur mit einer Fruchtsorte. Ein Klassifikator kann darauf trainiert werden, mehrere Früchte zu erkennen, wobei die Erfolgsrate je nach Fruchttyp und dem Unterschied zwischen reif und unreif variiert.
+In dieser Lektion hast du einen Bildklassifikator trainiert, damit er reife von unreifen Früchten unterscheiden kann, allerdings nur bei einer Obstsorte. Ein Klassifikator kann darauf trainiert werden, mehrere Obstsorten zu erkennen. Wie gut das gelingt, hängt von der jeweiligen Obstsorte und dem Unterschied zwischen reif und unreif ab.
 
-Zum Beispiel: Bei Früchten, die ihre Farbe ändern, wenn sie reifen, könnten Bildklassifikatoren weniger effektiv sein als ein Farbsensor, da sie normalerweise mit Graustufenbildern arbeiten und nicht mit Farbbildern.
+Bei Früchten, die beim Reifen ihre Farbe ändern, sind Bildklassifikatoren möglicherweise weniger effektiv als ein Farbsensor, da sie meist mit Graustufenbildern statt mit Vollfarbbildern arbeiten.
 
-Trainieren Sie Ihren Klassifikator mit anderen Früchten, um zu sehen, wie gut er funktioniert, insbesondere wenn die Früchte ähnlich aussehen. Zum Beispiel Äpfel und Tomaten.
+Trainiere deinen Klassifikator mit anderen Obstsorten, um zu sehen, wie gut er funktioniert, besonders wenn Früchte ähnlich aussehen. Zum Beispiel Äpfel und Tomaten.
 
 ## Bewertungskriterien
 
-| Kriterium | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Klassifikator für mehrere Früchte trainieren | War in der Lage, den Klassifikator für mehrere Früchte zu trainieren | War in der Lage, den Klassifikator für eine zusätzliche Frucht zu trainieren | War nicht in der Lage, den Klassifikator für weitere Früchte zu trainieren |
-| Bestimmen, wie gut der Klassifikator funktioniert | War in der Lage, korrekt zu kommentieren, wie gut der Klassifikator mit verschiedenen Früchten funktioniert hat | War in der Lage, Beobachtungen zu machen und Vorschläge zu geben, wie gut er funktioniert hat | War nicht in der Lage, zu kommentieren, wie gut der Klassifikator funktioniert hat |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Den Klassifikator für mehrere Obstsorten trainieren | Konnte den Klassifikator für mehrere Obstsorten trainieren | Konnte den Klassifikator für eine weitere Obstsorte trainieren | Konnte den Klassifikator nicht für weitere Obstsorten trainieren |
+| Bewerten, wie gut der Klassifikator funktioniert | Konnte zutreffend beurteilen, wie gut der Klassifikator mit verschiedenen Obstsorten funktionierte | Konnte beobachten und Vorschläge dazu machen, wie gut er funktionierte | Konnte nicht beurteilen, wie gut der Klassifikator funktionierte |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

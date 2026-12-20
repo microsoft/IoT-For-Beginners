@@ -1,51 +1,51 @@
-# Wykrywanie bliskości - Wio Terminal
+# Wykrywanie zbliżenia — Wio Terminal
 
-W tej części lekcji dodasz czujnik bliskości do swojego Wio Terminal i odczytasz z niego odległość.
+W tej części lekcji dodasz czujnik zbliżeniowy do Wio Terminal i odczytasz z niego odległość.
 
 ## Sprzęt
 
-Wio Terminal potrzebuje czujnika bliskości.
+Wio Terminal wymaga czujnika zbliżeniowego.
 
-Czujnik, którego użyjesz, to [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Ten czujnik wykorzystuje moduł laserowy do pomiaru odległości. Zakres pomiaru wynosi od 10 mm do 2000 mm (1 cm - 2 m) i w tym zakresie czujnik raportuje wartości z dużą dokładnością. Dla odległości powyżej 1000 mm czujnik zwraca wartość 8109 mm.
+Używany czujnik to [czujnik odległości Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Czujnik ten wykorzystuje laserowy moduł pomiaru odległości. Jego zakres wynosi od 10 mm do 2000 mm (1 cm–2 m), a wartości z tego zakresu są podawane z dużą dokładnością; odległości powyżej 1000 mm są raportowane jako 8109 mm.
 
-Dalekomierz laserowy znajduje się na tylnej stronie czujnika, po przeciwnej stronie niż gniazdo Grove.
+Dalmierz laserowy znajduje się z tyłu czujnika, po stronie przeciwnej do gniazda Grove.
 
-Jest to czujnik I²C.
+To czujnik I<sup>2</sup>C.
 
-### Podłączanie czujnika Time of Flight
+### Podłącz czujnik czasu przelotu
 
-Czujnik Grove Time of Flight można podłączyć do Wio Terminal.
+Czujnik czasu przelotu Grove można podłączyć do Wio Terminal.
 
-#### Zadanie - podłącz czujnik Time of Flight
+#### Zadanie — podłącz czujnik czasu przelotu
 
-Podłącz czujnik Time of Flight.
+Podłącz czujnik czasu przelotu.
 
-![Czujnik Grove Time of Flight](../../../../../translated_images/pl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Czujnik czasu przelotu Grove](../../../../../translated_images/pl/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda w czujniku Time of Flight. Kabel pasuje tylko w jedną stronę.
+1. Włóż jeden koniec kabla Grove do gniazda czujnika czasu przelotu. Można go włożyć tylko w jeden sposób.
 
-1. Gdy Wio Terminal jest odłączony od komputera lub innego źródła zasilania, podłącz drugi koniec kabla Grove do lewego gniazda Grove w Wio Terminal, patrząc na ekran. Jest to gniazdo najbliżej przycisku zasilania. Jest to gniazdo cyfrowe i I²C.
+1. Gdy Wio Terminal jest odłączony od komputera lub innego źródła zasilania, podłącz drugi koniec kabla Grove do lewego gniazda Grove w Wio Terminal, patrząc na ekran. To gniazdo znajduje się najbliżej przycisku zasilania. Jest to gniazdo obsługujące sygnały cyfrowe i I<sup>2</sup>C.
 
-![Czujnik Grove Time of Flight podłączony do lewego gniazda](../../../../../translated_images/pl/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Czujnik czasu przelotu Grove podłączony do lewego gniazda](../../../../../translated_images/pl/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Teraz możesz podłączyć Wio Terminal do komputera.
+1. Możesz teraz podłączyć Wio Terminal do komputera.
 
-## Programowanie czujnika Time of Flight
+## Zaprogramuj czujnik czasu przelotu
 
-Wio Terminal można teraz zaprogramować do korzystania z podłączonego czujnika Time of Flight.
+Teraz można zaprogramować Wio Terminal tak, aby korzystał z podłączonego czujnika czasu przelotu.
 
-### Zadanie - zaprogramuj czujnik Time of Flight
+### Zadanie — zaprogramuj czujnik czasu przelotu
 
-1. Utwórz nowy projekt Wio Terminal w PlatformIO. Nazwij ten projekt `distance-sensor`. Dodaj kod w funkcji `setup`, aby skonfigurować port szeregowy.
+1. Utwórz zupełnie nowy projekt Wio Terminal w PlatformIO. Nazwij ten projekt `distance-sensor`. Dodaj kod w funkcji `setup` aby skonfigurować port szeregowy.
 
-1. Dodaj zależność biblioteki dla czujnika odległości Seeed Grove Time of Flight do pliku `platformio.ini` projektu:
+1. Dodaj zależność biblioteki czujnika odległości Seeed Grove Time of Flight do pliku projektu `platformio.ini` pliku:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. W pliku `main.cpp` dodaj poniższy kod pod istniejącymi dyrektywami `include`, aby zadeklarować instancję klasy `Seeed_vl53l0x` do interakcji z czujnikiem Time of Flight:
+1. W `main.cpp`, dodaj poniższy kod pod istniejącymi dyrektywami include, aby zadeklarować instancję klasy `Seeed_vl53l0x` służącej do obsługi czujnika czasu przelotu:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -53,7 +53,7 @@ Wio Terminal można teraz zaprogramować do korzystania z podłączonego czujnik
     Seeed_vl53l0x VL53L0X;
     ```
 
-1. Dodaj poniższy kod na końcu funkcji `setup`, aby zainicjalizować czujnik:
+1. Dodaj poniższy kod na końcu funkcji `setup` aby zainicjować czujnik:
 
     ```cpp
     VL53L0X.VL53L0X_common_init();
@@ -69,9 +69,9 @@ Wio Terminal można teraz zaprogramować do korzystania z podłączonego czujnik
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Ten kod inicjalizuje strukturę danych do odczytu danych, a następnie przekazuje ją do metody `PerformSingleRangingMeasurement`, gdzie zostanie wypełniona pomiarem odległości.
+    Ten kod inicjuje strukturę danych, do której będą odczytywane dane, a następnie przekazuje ją do metody `PerformSingleRangingMeasurement` która wypełni ją pomiarem odległości.
 
-1. Pod tym kodem wypisz wynik pomiaru odległości, a następnie wprowadź opóźnienie 1 sekundy:
+1. Poniżej wypisz zmierzoną odległość, a następnie wstrzymaj działanie na 1 sekundę:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal można teraz zaprogramować do korzystania z podłączonego czujnik
     delay(1000);
     ```
 
-1. Zbuduj, wgraj i uruchom ten kod. Będziesz mógł zobaczyć pomiary odległości w monitorze szeregowym. Umieść obiekty w pobliżu czujnika, a zobaczysz wynik pomiaru odległości:
+1. Skompiluj, wgraj i uruchom ten kod. Za pomocą monitora portu szeregowego zobaczysz pomiary odległości. Umieść przedmioty w pobliżu czujnika, a zobaczysz pomiar odległości:
 
     ```output
     Distance = 29 mm
@@ -90,13 +90,17 @@ Wio Terminal można teraz zaprogramować do korzystania z podłączonego czujnik
     Distance = 151 mm
     ```
 
-    Dalekomierz znajduje się na tylnej stronie czujnika, więc upewnij się, że używasz właściwej strony podczas pomiaru odległości.
+    Dalmierz znajduje się z tyłu czujnika, więc podczas pomiaru odległości pamiętaj, aby skierować właściwą stronę.
 
-    ![Dalekomierz na tylnej stronie czujnika Time of Flight skierowany na banana](../../../../../translated_images/pl/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/pl/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Kod ten znajdziesz w folderze [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Twój program z czujnikiem bliskości zakończył się sukcesem!
+😀 Program czujnika zbliżeniowego działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

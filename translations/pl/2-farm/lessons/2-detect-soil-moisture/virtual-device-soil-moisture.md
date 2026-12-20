@@ -1,38 +1,38 @@
-# Pomiar wilgotności gleby - Wirtualny sprzęt IoT
+# Pomiar wilgotności gleby — wirtualny sprzęt IoT
 
-W tej części lekcji dodasz pojemnościowy czujnik wilgotności gleby do swojego wirtualnego urządzenia IoT i odczytasz z niego wartości.
+W tej części lekcji dodasz pojemnościowy czujnik wilgotności gleby do wirtualnego urządzenia IoT i odczytasz z niego wartości.
 
 ## Wirtualny sprzęt
 
-Wirtualne urządzenie IoT będzie korzystać z symulowanego pojemnościowego czujnika wilgotności gleby Grove. Dzięki temu laboratorium pozostaje takie samo, jak w przypadku użycia Raspberry Pi z fizycznym pojemnościowym czujnikiem wilgotności gleby Grove.
+Wirtualne urządzenie IoT będzie korzystać z symulowanego pojemnościowego czujnika wilgotności gleby Grove. Dzięki temu to laboratorium będzie przebiegać tak samo jak w przypadku użycia Raspberry Pi z fizycznym pojemnościowym czujnikiem wilgotności gleby Grove.
 
-W fizycznym urządzeniu IoT czujnik wilgotności gleby byłby pojemnościowym czujnikiem, który mierzy wilgotność gleby poprzez wykrywanie jej pojemności, właściwości zmieniającej się wraz ze zmianą wilgotności gleby. Wraz ze wzrostem wilgotności gleby napięcie maleje.
+W fizycznym urządzeniu IoT czujnikiem wilgotności gleby byłby czujnik pojemnościowy, który mierzy wilgotność gleby, wykrywając jej pojemność — właściwość zmieniającą się wraz ze zmianą wilgotności gleby. Wraz ze wzrostem wilgotności gleby napięcie maleje.
 
-Jest to czujnik analogowy, który wykorzystuje symulowany 10-bitowy przetwornik ADC do raportowania wartości w zakresie od 1 do 1 023.
+To czujnik analogowy, więc do raportowania wartości z zakresu 1–1023 używa symulowanego 10-bitowego przetwornika ADC.
 
-### Dodanie czujnika wilgotności gleby do CounterFit
+### Dodawanie czujnika wilgotności gleby do CounterFit
 
-Aby użyć wirtualnego czujnika wilgotności gleby, musisz dodać go do aplikacji CounterFit.
+Aby używać wirtualnego czujnika wilgotności gleby, musisz dodać go do aplikacji CounterFit
 
-#### Zadanie - Dodanie czujnika wilgotności gleby do CounterFit
+#### Zadanie — dodawanie czujnika wilgotności gleby do CounterFit
 
 Dodaj czujnik wilgotności gleby do aplikacji CounterFit.
 
-1. Utwórz nową aplikację Python na swoim komputerze w folderze o nazwie `soil-moisture-sensor` z jednym plikiem o nazwie `app.py` oraz wirtualnym środowiskiem Python, a następnie dodaj pakiety pip CounterFit.
+1. Utwórz na komputerze nową aplikację Python w folderze o nazwie `soil-moisture-sensor` zawierającą jeden plik o nazwie `app.py` oraz środowisko wirtualne Python, a następnie dodaj pakiety pip CounterFit.
 
-    > ⚠️ Możesz odwołać się do [instrukcji tworzenia i konfigurowania projektu Python w CounterFit w lekcji 1, jeśli to konieczne](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia i konfigurowania projektu Python CounterFit z lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Upewnij się, że aplikacja internetowa CounterFit jest uruchomiona.
+1. Upewnij się, że aplikacja internetowa CounterFit jest uruchomiona
 
 1. Utwórz czujnik wilgotności gleby:
 
-    1. W polu *Create sensor* w panelu *Sensors* rozwiń pole *Sensor type* i wybierz *Soil Moisture*.
+    1. W polu *Utwórz czujnik* w panelu *Czujniki* rozwiń listę *Typ czujnika* i wybierz *Wilgotność gleby*.
 
-    1. Pozostaw *Units* ustawione na *NoUnits*.
+    1. Pozostaw *Jednostki* ustawione na *Brak jednostek*
 
-    1. Upewnij się, że *Pin* jest ustawiony na *0*.
+    1. Upewnij się, że *Pin* jest ustawiony na *0*
 
-    1. Wybierz przycisk **Add**, aby utworzyć czujnik *Soil Moisture* na pinie 0.
+    1. Wybierz **Dodaj** aby utworzyć czujnik *Wilgotność gleby* na pinie 0
 
     ![Ustawienia czujnika wilgotności gleby](../../../../../translated_images/pl/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
@@ -42,41 +42,41 @@ Dodaj czujnik wilgotności gleby do aplikacji CounterFit.
 
 ## Programowanie aplikacji czujnika wilgotności gleby
 
-Teraz możesz zaprogramować aplikację czujnika wilgotności gleby, korzystając z czujników CounterFit.
+Aplikację czujnika wilgotności gleby można teraz zaprogramować przy użyciu czujników CounterFit.
 
-### Zadanie - Programowanie aplikacji czujnika wilgotności gleby
+### Zadanie — programowanie aplikacji czujnika wilgotności gleby
 
 Zaprogramuj aplikację czujnika wilgotności gleby.
 
-1. Upewnij się, że aplikacja `soil-moisture-sensor` jest otwarta w VS Code.
+1. Upewnij się, że aplikacja `soil-moisture-sensor` jest otwarta w VS Code
 
-1. Otwórz plik `app.py`.
+1. Otwórz plik `app.py` plik
 
-1. Dodaj następujący kod na początku pliku `app.py`, aby połączyć aplikację z CounterFit:
+1. Dodaj poniższy kod na początku pliku `app.py` aby połączyć aplikację z CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodaj następujący kod do pliku `app.py`, aby zaimportować wymagane biblioteki:
+1. Dodaj poniższy kod do pliku `app.py` aby zaimportować wymagane biblioteki:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    Instrukcja `import time` importuje moduł `time`, który będzie używany później w tym zadaniu.
+    Instrukcja `import time` importuje `time` moduł, który zostanie użyty w dalszej części tego zadania.
 
-    Instrukcja `from counterfit_shims_grove.adc import ADC` importuje klasę `ADC`, aby umożliwić interakcję z wirtualnym przetwornikiem analogowo-cyfrowym, który może być połączony z czujnikiem CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Dodaj poniżej następujący kod, aby utworzyć instancję klasy `ADC`:
+1. Dodaj poniższy kod, aby utworzyć instancję klasy `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Dodaj nieskończoną pętlę, która odczytuje dane z tego przetwornika ADC na pinie 0 i zapisuje wynik w konsoli. Pętla ta może następnie usypiać na 10 sekund między odczytami.
+1. Dodaj nieskończoną pętlę, która odczytuje dane z tego przetwornika ADC na pinie 0 i zapisuje wynik w konsoli. Następnie pętla może odczekać 10 sekund przed kolejnym odczytem.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Zaprogramuj aplikację czujnika wilgotności gleby.
         time.sleep(10)
     ```
 
-1. W aplikacji CounterFit zmień wartość czujnika wilgotności gleby, która będzie odczytywana przez aplikację. Możesz to zrobić na dwa sposoby:
+1. W aplikacji CounterFit zmień wartość czujnika wilgotności gleby, którą odczyta aplikacja. Możesz to zrobić na jeden z dwóch sposobów:
 
-    * Wpisz liczbę w polu *Value* dla czujnika wilgotności gleby, a następnie wybierz przycisk **Set**. Liczba, którą wpiszesz, będzie wartością zwracaną przez czujnik.
+    * Wpisz liczbę w polu *Wartość* czujnika wilgotności gleby, a następnie wybierz przycisk **Ustaw** . Wpisana liczba będzie wartością zwracaną przez czujnik.
 
-    * Zaznacz pole *Random* i wpisz wartości *Min* oraz *Max*, a następnie wybierz przycisk **Set**. Za każdym razem, gdy czujnik odczyta wartość, będzie to losowa liczba z zakresu *Min* i *Max*.
+    * Zaznacz pole wyboru *Losowo* i wpisz wartości *Min* i *Maks* a następnie wybierz przycisk **Ustaw** . Przy każdym odczycie czujnik zwróci losową liczbę z zakresu od *Min* do *Maks*.
 
-1. Uruchom aplikację Python. Zobaczysz pomiary wilgotności gleby wypisywane w konsoli. Zmień wartość w polu *Value* lub ustawienia *Random*, aby zobaczyć zmieniające się wartości.
+1. Uruchom aplikację Python. Zobaczysz pomiary wilgotności gleby zapisywane w konsoli. Zmień ustawienie *Wartość* lub *Losowo* , aby zobaczyć zmianę wartości.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,9 +104,13 @@ Zaprogramuj aplikację czujnika wilgotności gleby.
     Soil Moisture: 388
     ```
 
-> 💁 Kod ten znajdziesz w folderze [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Ten kod znajdziesz w folderze [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Twój program czujnika wilgotności gleby zakończył się sukcesem!
+😀 Program czujnika wilgotności gleby działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

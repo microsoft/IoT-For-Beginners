@@ -1,8 +1,8 @@
 # 理解語言
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-TW/lesson-22.6148ea28500d9e00.webp)
+![本課程的手繪筆記概覽](../../../../../translated_images/zh-TW/lesson-22.6148ea28500d9e00.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大的版本。
+> 手繪筆記由 [Nitya Narasimhan 繪製](https://github.com/nitya)。點選圖片可查看較大的版本。
 
 ## 課前測驗
 
@@ -10,51 +10,51 @@
 
 ## 簡介
 
-在上一課中，你已經將語音轉換為文字。若要將其用於編程智能計時器，你的程式碼需要理解所說的內容。你可以假設使用者會說固定的短語，例如「設置一個3分鐘的計時器」，並解析該表達式以獲取計時器的時間，但這樣的方式對使用者來說並不友好。如果使用者說「設置一個計時器，時間為3分鐘」，你或我能理解他們的意思，但你的程式碼無法理解，因為它只會期待固定的短語。
+在上一課中，你將語音轉換成了文字。若要用程式編寫智慧計時器，就需要讓程式理解說話的內容。你可以假設使用者會說固定的句子，例如「設定 3 分鐘的計時器」，再解析這句話來取得計時器的時間長度，但這樣對使用者來說並不方便。如果使用者說「設定一個 3 分鐘的計時器」，你或我都能理解他們的意思，但程式無法理解，因為它會預期使用者說出固定的句子。
 
-這就是語言理解的作用所在，利用人工智慧模型來解釋文字並返回所需的細節。例如，它能夠理解「設置一個3分鐘的計時器」和「設置一個計時器，時間為3分鐘」都表示需要一個3分鐘的計時器。
+這時就需要語言理解，利用 AI 模型解讀文字並傳回所需的詳細資訊。例如，無論說的是「設定 3 分鐘的計時器」或「設定一個 3 分鐘的計時器」，都能理解需要設定一個 3 分鐘的計時器。
 
-在本課中，你將學習語言理解模型，如何創建、訓練並在程式碼中使用它們。
+在本課程中，你將了解語言理解模型，以及如何建立、訓練模型，並在程式碼中使用模型。
 
-本課將涵蓋：
+本課程將涵蓋：
 
-* [語言理解](../../../../../6-consumer/lessons/2-language-understanding)
-* [創建語言理解模型](../../../../../6-consumer/lessons/2-language-understanding)
-* [意圖和實體](../../../../../6-consumer/lessons/2-language-understanding)
-* [使用語言理解模型](../../../../../6-consumer/lessons/2-language-understanding)
+* [語言理解](#language-understanding)
+* [建立語言理解模型](#create-a-language-understanding-model)
+* [意圖與實體](#intents-and-entities)
+* [使用語言理解模型](#use-the-language-understanding-model)
 
 ## 語言理解
 
-人類已經使用語言進行溝通數十萬年。我們通過文字、聲音或行動進行交流並理解所說的內容，不僅理解文字、聲音或行動的含義，還理解它們的上下文。我們能理解真誠和諷刺，讓相同的文字因語氣不同而表達不同的意思。
+人類使用語言溝通已經有數十萬年了。我們透過文字、聲音或動作溝通，並理解所說的內容，包括文字、聲音或動作的意思及其脈絡。我們能理解真誠與諷刺，因此同樣的字詞會因說話的語氣而有不同的意思。
 
-✅ 想想你最近的一些對話。有多少對話因需要上下文而難以讓電腦理解？
+✅ 想想你最近進行過的一些對話。對電腦而言，有多少對話內容會因為需要脈絡而難以理解？
 
-語言理解，也稱為自然語言理解，是人工智慧的一個領域，屬於自然語言處理（NLP），主要研究閱讀理解，試圖理解文字或句子的細節。如果你使用過像 Alexa 或 Siri 這樣的語音助手，那麼你已經使用過語言理解服務。這些服務是幕後的人工智慧技術，能將「Alexa，播放 Taylor Swift 的最新專輯」轉化為我女兒在客廳裡隨著她最喜歡的音樂跳舞。
+語言理解，也稱為自然語言理解，是人工智慧領域「自然語言處理」的一部分 (或簡稱 NLP)，其涉及閱讀理解，嘗試了解字詞或句子的細節。如果你使用過 Alexa 或 Siri 等語音助理，就曾使用過語言理解服務。這些幕後的 AI 服務會將「Alexa，播放 Taylor Swift 最新的專輯」轉換成我女兒在客廳裡隨著她最喜歡的歌曲翩翩起舞。
 
-> 💁 儘管電腦技術已經取得了巨大進步，但在真正理解文字方面仍有很長的路要走。當我們提到電腦的語言理解時，並不是指像人類交流那樣高級，而是指從一些文字中提取關鍵細節。
+> 💁 儘管電腦已有許多進步，要真正理解文字仍有很長的路要走。當我們提到電腦的語言理解時，指的並不是接近人類溝通那麼進階的能力，而是從一些字詞中擷取關鍵詳細資訊。
 
-作為人類，我們幾乎不需要思考就能理解語言。如果我請另一個人「播放 Taylor Swift 的最新專輯」，他們會本能地知道我的意思。對於電腦來說，這就困難得多。它需要將語音轉換為文字，並解析以下信息：
+身為人類，我們無須特別思考就能理解語言。如果我請另一個人「播放 Taylor Swift 最新的專輯」，對方自然就會知道我的意思。對電腦來說，這就比較困難。它必須處理從語音轉換而來的文字，並找出以下資訊：
 
 * 需要播放音樂
-* 音樂是由歌手 Taylor Swift 演唱的
-* 具體的音樂是一整張專輯，包含多首按順序排列的曲目
-* Taylor Swift 有很多專輯，因此需要按時間順序排列，最新發行的專輯是所需的
+* 音樂是由 Taylor Swift 演唱
+* 指定的音樂是一張包含多首曲目的完整專輯，且曲目有順序
+* Taylor Swift 有許多張專輯，因此需要依發行時間排序，並選出最新發行的專輯
 
-✅ 想想你在提出請求時說過的一些句子，例如點咖啡或請家人幫忙遞東西。試著將這些句子分解成電腦需要提取的信息。
+✅ 想想你提出要求時說過的其他句子，例如點咖啡，或請家人遞東西給你。試著將句子拆解成電腦需要擷取的資訊，才能理解句子的意思。
 
-語言理解模型是人工智慧模型，訓練用於從語言中提取特定細節，並通過遷移學習針對特定任務進行訓練，就像你使用少量圖片訓練自定義視覺模型一樣。你可以使用模型，然後用你希望理解的文字進行訓練。
+語言理解模型是經過訓練、能從語言中擷取特定詳細資訊的 AI 模型，接著會以遷移式學習針對特定工作進行訓練，就像你使用少量圖片訓練 Custom Vision 模型一樣。你可以取得一個模型，再用你想讓它理解的文字訓練它。
 
-## 創建語言理解模型
+## 建立語言理解模型
 
 ![LUIS 標誌](../../../../../translated_images/zh-TW/luis-logo.5cb4f3e88c020ee6.webp)
 
-你可以使用 LUIS（Language Understanding Intelligent Service），這是 Microsoft 的一項語言理解服務，屬於 Cognitive Services。
+你可以使用 LUIS 建立語言理解模型。LUIS 是 Microsoft 的語言理解服務，屬於 Cognitive Services 的一部分。
 
-### 任務 - 創建編輯資源
+### 工作：建立撰寫資源
 
-要使用 LUIS，你需要創建一個編輯資源。
+若要使用 LUIS，你需要建立撰寫資源。
 
-1. 使用以下命令在你的 `smart-timer` 資源組中創建一個編輯資源：
+1. 使用下列命令，在你的 `smart-timer` 資源群組中建立撰寫資源：
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,136 +65,137 @@
                                         --location <location>
     ```
 
-    將 `<location>` 替換為創建資源組時使用的位置。
+    將 `<location>` 替換為你建立資源群組時使用的位置。
 
-    > ⚠️ LUIS 並非在所有地區都可用，如果你收到以下錯誤：
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > 請選擇其他地區。
+    > 請選擇其他區域。
 
-    這將創建一個免費層的 LUIS 編輯資源。
+    This will create a free-tier LUIS authoring resource.
 
-### 任務 - 創建語言理解應用
+### 工作：建立語言理解應用程式
 
-1. 在瀏覽器中打開 LUIS 入口網站 [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn)，並使用你在 Azure 上使用的相同帳戶登錄。
+1. 在瀏覽器中前往 LUIS 入口網站 [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) ，並使用你一直用來登入 Azure 的相同帳戶登入。
 
-1. 按照對話框中的指示選擇你的 Azure 訂閱，然後選擇剛剛創建的 `smart-timer-luis-authoring` 資源。
+1. 依照對話方塊中的指示選取 Azure 訂用帳戶，然後選取你剛建立的 `smart-timer-luis-authoring` 資源。
 
-1. 從 *Conversation apps* 列表中，選擇 **New app** 按鈕以創建新應用。將新應用命名為 `smart-timer`，並將 *Culture* 設置為你的語言。
+1. 從 <em>對話應用程式</em> 清單中，選取 <strong>新增應用程式</strong> 按鈕以建立新的應用程式。為新應用程式命名 `smart-timer`，並將 <em>文化特性</em> 設為你的語言。
 
-    > 💁 預測資源字段可以創建一個單獨的資源用於預測，但免費的編輯資源每月允許 1,000 次預測，足夠用於開發，因此可以留空。
+    > 💁 預測資源欄位可以留白。你可以另外建立一個資源專供預測使用，不過免費的撰寫資源每月允許進行 1,000 次預測，應足以用於開發，因此可以不填寫此欄位。
 
-1. 閱讀創建應用後出現的指南，了解訓練語言理解模型所需的步驟。完成後關閉該指南。
+1. 建立應用程式後，請閱讀顯示的指南，以了解訓練語言理解模型所需的步驟。閱讀完畢後，關閉指南。
 
-## 意圖和實體
+## 意圖與實體
 
-語言理解基於 *意圖* 和 *實體*。意圖是文字的目的，例如播放音樂、設置計時器或訂購食物。實體是意圖所指的內容，例如專輯、計時器的時間或食物的種類。模型解釋的每個句子應至少有一個意圖，並且可以選擇性地包含一個或多個實體。
+語言理解以 <em>意圖</em> 和 <em>實體</em>. 為基礎。意圖是字詞所表達的目的，例如播放音樂、設定計時器或訂購食物。實體則是意圖所指涉的內容，例如專輯、計時器的時間長度或食物種類。模型解讀的每個句子都應至少有一個意圖，也可以有一個或多個實體。
 
-一些例子：
+以下是一些範例：
 
-| 句子                                                | 意圖             | 實體                                       |
+| 句子                                            | 意圖           | 實體                                   |
 | --------------------------------------------------- | ---------------- | ------------------------------------------ |
-| 「播放 Taylor Swift 的最新專輯」                   | *播放音樂*       | *Taylor Swift 的最新專輯*                  |
-| 「設置一個3分鐘的計時器」                          | *設置計時器*     | *3分鐘*                                    |
-| 「取消我的計時器」                                 | *取消計時器*     | 無                                         |
-| 「訂購3個大號菠蘿披薩和一份凱撒沙拉」              | *訂購食物*       | *3個大號菠蘿披薩*，*凱撒沙拉*              |
+| 「播放 Taylor Swift 最新的專輯」             | <em>播放音樂</em>     | *Taylor Swift 最新的專輯*         |
+| 「設定 3 分鐘的計時器」                              | <em>設定計時器</em>    | *3 分鐘*                                |
+| 「取消我的計時器」                                   | <em>取消計時器</em> | 無                                       |
+| 「訂購 3 個大尺寸鳳梨披薩和一份凱薩沙拉」 | <em>訂購食物</em>     | *3 個大尺寸鳳梨披薩*, <em>凱薩沙拉</em> |
 
-✅ 回想你之前想到的句子，這些句子的意圖和實體會是什麼？
+✅ 想想你先前提到的句子，其中的意圖是什麼？有哪些實體？
 
-要訓練 LUIS，首先需要設置實體。這些可以是固定的術語列表，也可以從文字中學習。例如，你可以提供菜單上的固定食物列表，並為每個詞提供變體（或同義詞），例如 *egg plant* 和 *aubergine* 作為 *aubergine* 的變體。LUIS 也有一些預設的實體可以使用，例如數字和地點。
+若要訓練 LUIS，首先要設定實體。這些實體可以是固定的詞彙清單，也可以從文字中學習。例如，你可以提供菜單上販售的固定食物清單，並列出每個詞的不同寫法 (或同義詞) ，例如 *egg plant* 和 *aubergine* 都是 *aubergine*. 的不同寫法。LUIS 也有可供使用的預先建置實體，例如數字和位置。
 
-對於設置計時器，你可以使用預設的數字實體來表示時間，並創建另一個實體來表示單位，例如分鐘和秒。每個單位可以有多個變體以涵蓋單數和複數形式，例如 minute 和 minutes。
+若要設定計時器，你可以使用預先建置的數字實體來代表時間，並建立另一個實體代表單位，例如分鐘和秒。每個單位都可以有多種寫法，以涵蓋單數和複數形式，例如 minute 和 minutes。
 
-設置好實體後，你需要創建意圖。意圖是根據你提供的示例句子（稱為語句）由模型學習的。例如，對於 *設置計時器* 意圖，你可以提供以下句子：
+定義實體後，就可以建立意圖。模型會根據你提供的範例句子學習這些意圖 (這些句子稱為話語)。例如，對於 <em>設定計時器</em> 意圖，你可以提供以下句子：
 
-* `設置一個1秒的計時器`
-* `設置一個計時器，時間為1分12秒`
-* `設置一個3分鐘的計時器`
-* `設置一個9分30秒的計時器`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-然後告訴 LUIS 這些句子的哪些部分對應於實體：
+接著告訴 LUIS，這些句子的哪些部分對應到實體：
 
-![句子「設置一個計時器，時間為1分12秒」分解為實體](../../../../../translated_images/zh-TW/sentence-as-intent-entities.301401696f992259.webp)
+![將「設定 1 分 12 秒的計時器」這個句子拆解成實體](../../../../../translated_images/zh-TW/sentence-as-intent-entities.301401696f992259.webp)
 
-句子 `設置一個計時器，時間為1分12秒` 的意圖是 `設置計時器`。它還有兩個實體，每個實體有兩個值：
+這個句子 `set a timer for 1 minute and 12 seconds` 的意圖是 `set timer`。其中也有 2 個實體，各包含 2 個值：
 
 |            | 時間 | 單位   |
 | ---------- | ---: | ------ |
-| 1 分鐘     | 1    | 分鐘   |
-| 12 秒      | 12   | 秒     |
+| 1 分鐘   | 1    | 分鐘 |
+| 12 秒 | 12   | 秒 |
 
-要訓練一個好的模型，你需要提供多種不同的示例句子，以涵蓋人們可能用來表達相同意思的多種方式。
+若要訓練出良好的模型，你需要提供各種不同的範例句子，涵蓋人們要求同一件事的多種說法。
 
-> 💁 與任何人工智慧模型一樣，訓練時使用的數據越多且越準確，模型效果越好。
+> 💁 和任何 AI 模型一樣，用來訓練的資料越多、越準確，模型的表現就越好。
 
-✅ 想想你可能用來表達相同意思的不同方式，並期望人類能理解。
+✅ 想想你可能會如何用不同的方式提出同一個要求，並期待人類能理解。
 
-### 任務 - 向語言理解模型添加實體
+### 工作：在語言理解模型中新增實體
 
-對於計時器，你需要添加兩個實體——一個表示時間單位（分鐘或秒），另一個表示分鐘或秒的數量。
+對於計時器，你需要新增 2 個實體：一個代表時間單位 (分鐘或秒)，另一個代表分鐘或秒的數量。
 
-你可以在 Microsoft Docs 的 [快速入門：在 LUIS 入口網站中構建應用](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn) 文檔中找到使用 LUIS 入口網站的指導。
+你可以在 [Microsoft 文件上的快速入門：在 LUIS 入口網站中建置應用程式文件](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. 在 LUIS 入口網站中，選擇 *Entities* 標籤，並通過選擇 **Add prebuilt entity** 按鈕添加 *number* 預設實體，然後從列表中選擇 *number*。
+1. LUIS 入口網站中，選取 <em>實體</em> 索引標籤，然後透過選取 <em>數字</em> 預先建置實體旁的 <strong>新增預先建置實體</strong> 按鈕，再從清單中選取 <em>數字</em> ，以新增此實體。
 
-1. 使用 **Create** 按鈕創建一個新的實體來表示時間單位。將實體命名為 `time unit`，並將類型設置為 *List*。在 *Normalized values* 列表中添加 `minute` 和 `second` 的值，並在 *synonyms* 列表中添加單數和複數形式的變體。每添加一個同義詞後按 `return` 鍵將其添加到列表中。
+1. 使用 <strong>建立</strong> 按鈕建立時間單位的新實體。將實體命名為 `time unit` ，並將類型設為 <em>清單</em>. 將 `minute` 和 `second` 新增至 <em>標準化值</em> 清單，並將單數和複數形式新增至 <em>同義詞</em> 清單。每新增一個同義詞後，按下 `return` 即可將它新增至清單。
 
-    | 標準化值       | 同義詞            |
-    | -------------- | ----------------- |
-    | minute         | minute, minutes   |
-    | second         | second, seconds   |
+    | 標準化值 | 同義詞        |
+    | ---------------- | --------------- |
+    | 分鐘           | minute、minutes |
+    | 秒           | second、seconds |
 
-### 任務 - 向語言理解模型添加意圖
+### 工作：在語言理解模型中新增意圖
 
-1. 在 *Intents* 標籤中，選擇 **Create** 按鈕以創建新意圖。將此意圖命名為 `set timer`。
+1. 從 <em>意圖</em> 索引標籤中，選取 <strong>建立</strong> 按鈕以建立新的意圖。將此意圖命名為 `set timer`.
 
-1. 在示例中，輸入使用分鐘、秒以及分鐘和秒組合設置計時器的不同方式。示例可以包括：
+1. 在範例中，輸入不同的計時器設定方式，使用分鐘、秒，或同時使用分鐘和秒。範例可以是：
 
-    * `設置一個1秒的計時器`
-    * `設置一個4分鐘的計時器`
-    * `設置一個四分鐘六秒的計時器`
-    * `設置一個9分30秒的計時器`
-    * `設置一個計時器，時間為1分12秒`
-    * `設置一個計時器，時間為3分鐘`
-    * `設置一個計時器，時間為3分1秒`
-    * `設置一個計時器，時間為三分一秒`
-    * `設置一個計時器，時間為1分1秒`
-    * `設置一個計時器，時間為30秒`
-    * `設置一個計時器，時間為1秒`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    混合使用數字的文字形式和數字形式，讓模型學會處理兩者。
+    混用文字和數字表示的數值，讓模型學會處理這兩種形式。
 
-1. 當你輸入每個示例時，LUIS 會開始檢測實體，並將找到的實體用下劃線標記並標籤。
+1. 輸入每個範例時，LUIS 會開始偵測實體，並將找到的實體加上底線及標籤。
 
-    ![示例中數字和時間單位被 LUIS 用下劃線標記](../../../../../translated_images/zh-TW/luis-intent-examples.25716580b2d2723c.webp)
+    ![LUIS 將數字和時間單位加上底線的範例](../../../../../translated_images/zh-TW/luis-intent-examples.25716580b2d2723c.webp)
 
-### 任務 - 訓練和測試模型
+### 工作：訓練及測試模型
 
-1. 配置好實體和意圖後，可以使用頂部菜單中的 **Train** 按鈕訓練模型。選擇此按鈕，模型應在幾秒鐘內完成訓練。訓練期間按鈕會變灰，完成後會重新啟用。
+1. 設定好實體和意圖後，你可以使用頂端功能表中的 <strong>訓練</strong> 按鈕訓練模型。選取此按鈕後，模型應會在幾秒內完成訓練。訓練期間按鈕會呈現灰色，完成後則會重新啟用。
 
-1. 從頂部菜單中選擇 **Test** 按鈕以測試語言理解模型。輸入文字，例如 `設置一個計時器，時間為5分4秒`，然後按回車鍵。句子會出現在你輸入文字的文本框下方，下面會顯示 *top intent*，即以最高概率檢測到的意圖。這應該是 `set timer`。意圖名稱後面會顯示檢測到的意圖正確的概率。
+1. 選取頂端功能表中的 <strong>測試</strong> 按鈕以測試語言理解模型。輸入例如 `set a timer for 5 minutes and 4 seconds` 的文字，然後按下 Enter。句子會顯示在你輸入文字的文字方塊下方，再往下則會顯示 <em>最高分意圖</em>, ，也就是偵測到的機率最高的意圖。這應該是 `set timer`。意圖名稱後面會顯示偵測結果正確的機率。
 
-1. 選擇 **Inspect** 選項以查看結果的詳細信息。你會看到最高分的意圖及其百分比概率，以及檢測到的實體列表。
+1. 選取 <strong>檢查</strong> 選項以查看結果明細。你會看到得分最高的意圖及其機率百分比，以及偵測到的實體清單。
 
-1. 完成測試後，關閉 *Test* 面板。
+1. 測試完成後，關閉 <em>測試</em> 窗格。
 
-### 任務 - 發佈模型
+### 工作：發佈模型
 
-要從程式碼中使用此模型，你需要發佈它。從 LUIS 發佈時，可以選擇發佈到測試環境或正式環境。本課中，測試環境即可。
+若要在程式碼中使用此模型，你需要先發佈模型。從 LUIS 發佈時，可以發佈至用於測試的預備環境，或用於正式發行的正式環境。本課程使用預備環境即可。
 
-1. 在 LUIS 入口網站中，選擇頂部菜單中的 **Publish** 按鈕。
+1. 在 LUIS 入口網站中，選取頂端功能表中的 <strong>發佈</strong> 按鈕。
 
-1. 確保選擇了 *Staging slot*，然後選擇 **Done**。發佈應用後會顯示通知。
+1. 確認已選取 <em>預備位置</em> ，然後選取 <strong>完成</strong>. 應用程式發佈後，你會看到通知。
 
-1. 你可以使用 curl 測試此模型。要構建 curl 命令，你需要三個值——端點、應用程式 ID（App ID）和 API 密鑰。這些可以從頂部菜單中選擇 **MANAGE** 標籤後的 *Settings* 部分中獲取。
+1. 你可以使用 curl 進行測試。若要組建 curl 命令，需要三個值：端點、應用程式識別碼 (App ID) 和 API 金鑰。你可以在頂端功能表中選取 <strong>管理</strong> 索引標籤來取得這些值。
 
-    1. 從 *Settings* 部分中複製 App ID
-1. 從 *Azure 資源* 區域中選擇 *Authoring Resource*，並複製 *Primary Key* 和 *Endpoint URL*
+    1. 在 <em>設定</em> 區段中，複製 App ID
 
-1. 在命令提示符或終端中執行以下 curl 命令：
+    1. 在 *Azure 資源* 區段中，選取 <em>撰寫資源</em>, 並複製 <em>主要金鑰</em> 和 *端點 URL*
+
+1. 在命令提示字元或終端機中執行下列 curl 命令：
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@
           --data-urlencode "query=<sentence>"
     ```
 
-    將 `<endpoint url>` 替換為 *Azure 資源* 區域中的 Endpoint URL。
+    將 `<endpoint url>` 替換為 *Azure 資源* 區段中的端點 URL。
 
-    將 `<app id>` 替換為 *設定* 區域中的 App ID。
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    將 `<primary key>` 替換為 *Azure 資源* 區域中的 Primary Key。
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    將 `<sentence>` 替換為您想測試的句子。
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. 此呼叫的輸出將是一個 JSON 文件，詳細說明查詢、最高意圖以及按類型劃分的實體列表。
+1. 此呼叫的輸出會是一份 JSON 文件，詳細列出查詢內容、最上層意圖，以及依類型分類的實體清單。
 
     ```JSON
     {
@@ -247,35 +248,35 @@
     }
     ```
 
-    上述 JSON 是使用 `set a timer for 45 minutes and 12 seconds` 查詢的結果：
+    上述 JSON 是透過查詢 `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` 是最高意圖，機率為 97%。
-    * 偵測到兩個 *number* 實體，分別是 `45` 和 `12`。
-    * 偵測到兩個 *time-unit* 實體，分別是 `minute` 和 `second`。
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
 ## 使用語言理解模型
 
-一旦發佈後，LUIS 模型可以從程式碼中呼叫。在之前的課程中，您已使用 IoT Hub 處理與雲端服務的通訊，發送遙測數據並接收指令。這種方式非常非同步——一旦遙測數據發送出去，您的程式碼不會等待回應，如果雲端服務無法使用，您也不會知道。
+發佈後，即可從程式碼呼叫 LUIS 模型。在先前的課程中，您曾使用 IoT Hub 處理與雲端服務的通訊、傳送遙測資料並接收命令。這種方式非常非同步：傳送遙測資料後，程式碼不會等待回應；如果雲端服務停機，您也不會知道。
 
-對於智慧計時器，我們希望能立即獲得回應，這樣我們可以告訴使用者計時器已設置，或者提醒他們雲端服務無法使用。為此，我們的 IoT 裝置將直接呼叫一個網路端點，而不是依賴 IoT Hub。
+智慧計時器需要立即取得回應，才能告知使用者計時器已設定，或提醒他們雲端服務無法使用。為此，IoT 裝置會直接呼叫 Web 端點，而不是依賴 IoT Hub。
 
-與其從 IoT 裝置直接呼叫 LUIS，您可以使用無伺服器程式碼搭配不同類型的觸發器——例如 HTTP 觸發器。這允許您的函數應用程式監聽 REST 請求並回應它們。此函數將成為您的裝置可以呼叫的 REST 端點。
+不必從 IoT 裝置呼叫 LUIS，也可以使用具有不同觸發程序類型的無伺服器程式碼，也就是 HTTP 觸發程序。如此一來，您的函式應用程式便能接聽 REST 要求並回應。此函式會是一個裝置可呼叫的 REST 端點。
 
-> 💁 雖然您可以直接從 IoT 裝置呼叫 LUIS，但使用無伺服器程式碼會更好。這樣當您想更改呼叫的 LUIS 應用程式時，例如訓練了一個更好的模型或用不同語言訓練模型時，您只需更新雲端程式碼，而不需要重新部署到可能成千上萬甚至數百萬的 IoT 裝置。
+> 💁 雖然您可以直接從 IoT 裝置呼叫 LUIS，但最好使用無伺服器程式碼之類的方式。這樣一來，當您想變更呼叫的 LUIS 應用程式時，例如訓練更好的模型，或訓練不同語言的模型，只需更新雲端程式碼，不必重新部署程式碼到可能數千或數百萬台 IoT 裝置。
 
-### 任務 - 建立無伺服器函數應用程式
+### 工作 - 建立無伺服器函式應用程式
 
-1. 建立一個名為 `smart-timer-trigger` 的 Azure Functions 應用程式，並在 VS Code 中開啟它。
+1. 建立名為 `smart-timer-trigger`的 Azure Functions 應用程式，並在 VS Code 中開啟
 
-1. 使用以下命令在 VS Code 終端中為此應用程式新增一個名為 `speech-trigger` 的 HTTP 觸發器：
+1. 將名為 `speech-trigger` 的 HTTP 觸發程序新增至此應用程式，方法是在 VS Code 終端機中執行以下命令：
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    這將建立一個名為 `text-to-timer` 的 HTTP 觸發器。
+    這會建立名為 `text-to-timer`.
 
-1. 執行函數應用程式以測試 HTTP 觸發器。執行後，您將在輸出中看到列出的端點：
+1. 執行函式應用程式來測試 HTTP 觸發程序。執行時，您會在輸出中看到列出的端點：
 
     ```output
     Functions:
@@ -283,33 +284,33 @@
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    在瀏覽器中載入 [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL 進行測試。
+    請載入 [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL，在瀏覽器中測試。
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
     ```
 
-### 任務 - 使用語言理解模型
+### 工作 - 使用語言理解模型
 
-1. LUIS 的 SDK 可透過 Pip 套件獲得。將以下行新增到 `requirements.txt` 文件中以新增對此套件的依賴：
+1. LUIS 的 SDK 可透過 Pip 套件取得。將以下這一行新增至 `requirements.txt` 檔案，以新增此套件的相依性：
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. 確保 VS Code 終端已啟用虛擬環境，並執行以下命令以安裝 Pip 套件：
+1. 確認 VS Code 終端機已啟用虛擬環境，然後執行以下命令來安裝 Pip 套件：
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 如果出現錯誤，您可能需要使用以下命令升級 pip：
+    > 💁 如果發生錯誤，您可能需要使用以下命令升級 pip：
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. 在 **MANAGE** 標籤的 LUIS 入口網站中，為您的 LUIS API Key、Endpoint URL 和 App ID 新增新條目到 `local.settings.json` 文件中：
+1. 將新項目新增至 `local.settings.json` 檔案，填入 LUIS API 金鑰、端點 URL 和應用程式識別碼，這些資訊可在 LUIS 入口網站的 <strong>管理</strong> 索引標籤中找到：
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@
     "LUIS_APP_ID": "<app id>"
     ```
 
-    將 `<endpoint url>` 替換為 **MANAGE** 標籤中 *Azure 資源* 區域的 Endpoint URL。這將是 `https://<location>.api.cognitive.microsoft.com/`。
+    將 `<endpoint url>` 替換為 *Azure 資源* 區段中的 <strong>管理</strong> 索引標籤的端點 URL。此值會是 `https://<location>.api.cognitive.microsoft.com/`.
 
-    將 `<app id>` 替換為 **MANAGE** 標籤中 *設定* 區域的 App ID。
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    將 `<primary key>` 替換為 **MANAGE** 標籤中 *Azure 資源* 區域的 Primary Key。
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. 將以下匯入新增到 `__init__.py` 文件中：
+1. 將以下匯入項目新增至 `__init__.py` 檔案：
 
     ```python
     import json
@@ -332,7 +333,7 @@
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    這將匯入一些系統庫以及與 LUIS 互動的庫。
+    這會匯入一些系統程式庫，以及與 LUIS 互動所需的程式庫。
 
 1. 刪除 `main` 方法的內容，並新增以下程式碼：
 
@@ -345,9 +346,9 @@
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    這將載入您在 `local.settings.json` 文件中為 LUIS 應用程式新增的值，使用您的 API 金鑰建立憑證物件，然後建立一個 LUIS 客戶端物件以與您的 LUIS 應用程式互動。
+    這會載入您為 LUIS 應用程式新增至 `local.settings.json` 檔案的值，使用 API 金鑰建立認證物件，接著建立 LUIS 用戶端物件，以便與 LUIS 應用程式互動。
 
-1. 此 HTTP 觸發器將以 JSON 格式傳遞要理解的文字，文字位於名為 `text` 的屬性中。以下程式碼從 HTTP 請求的主體中提取該值，並將其記錄到控制台。將此程式碼新增到 `main` 函數中：
+1. 呼叫此 HTTP 觸發程序時，會以 JSON 傳入要理解的文字，文字位於名為 `text`的屬性中。以下程式碼會從 HTTP 要求本文擷取值，並將其記錄到主控台。將此程式碼新增至 `main` 函式：
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@
     logging.info(f'Request - {text}')
     ```
 
-1. 可以透過發送預測請求來向 LUIS 請求預測——一個包含要預測文字的 JSON 文件。使用以下程式碼建立此請求：
+1. 向 LUIS 要求預測時，需傳送預測要求，也就是包含待預測文字的 JSON 文件。使用以下程式碼建立此要求：
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. 然後可以使用應用程式發佈到的 staging 插槽將此請求發送到 LUIS：
+1. 接著可將此要求傳送至 LUIS，並使用應用程式發佈到的預備位置：
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. 預測回應包含最高意圖——具有最高預測分數的意圖，以及實體。如果最高意圖是 `set timer`，則可以讀取實體以獲取計時器所需的時間：
+1. 預測回應包含最上層意圖（預測分數最高的意圖）以及實體。如果最上層意圖是 `set timer`，即可讀取實體以取得計時器所需的時間：
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@
         total_seconds = 0
     ```
 
-    `number` 實體將是一個數字陣列。例如，如果您說 *"Set a four minute 17 second timer."*，則 `number` 陣列將包含兩個整數——4 和 17。
+    此 `number` 實體會是一個數字陣列。例如，如果您說 *"設定一個四分鐘十七秒的計時器."*, ，那麼 `number` 陣列會包含 2 個整數：4 和 17。
 
-    `time unit` 實體將是一個字串陣列的陣列，每個時間單位作為陣列中的一個字串。例如，如果您說 *"Set a four minute 17 second timer."*，則 `time unit` 陣列將包含兩個單值陣列——`['minute']` 和 `['second']`。
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    *"Set a four minute 17 second timer."* 的這些實體的 JSON 版本為：
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@
     }
     ```
 
-    此程式碼還定義了一個計時器總時間（以秒為單位）的計數。這將由實體的值填充。
+    此程式碼也會定義計時器的總秒數計數值。此值會由實體中的數值填入。
 
-1. 實體之間沒有連結，但我們可以對它們做一些假設。它們將按照說出的順序排列，因此可以使用陣列中的位置來確定哪個數字對應於哪個時間單位。例如：
+1. 實體彼此並未連結，但我們可以對它們做一些假設。它們會依照說話順序排列，因此可以利用陣列中的位置判斷各數字對應哪個時間單位。例如：
 
-    * *"Set a 30 second timer"* - 這將有一個數字 `30` 和一個時間單位 `second`，因此單個數字將匹配單個時間單位。
-    * *"Set a 2 minute and 30 second timer"* - 這將有兩個數字 `2` 和 `30`，以及兩個時間單位 `minute` 和 `second`，因此第一個數字將對應於第一個時間單位（2 分鐘），第二個數字對應於第二個時間單位（30 秒）。
+    * *"設定一個 30 秒的計時器"* - 這會有一個數字， `30`，以及一個時間單位， `second` 因此這個數字會對應這個時間單位。
+    * *"設定一個 2 分 30 秒的計時器"* - 這會有兩個數字， `2` 和 `30`，以及兩個時間單位， `minute` 和 `second` ，因此第一個數字會對應第一個時間單位 (2 分鐘)，第二個數字則會對應第二個時間單位 (30 秒).
 
-    以下程式碼獲取 `number` 實體中的項目數，並使用該數量從每個陣列中提取第一個項目，然後是第二個，依此類推。將此程式碼新增到 `if` 區塊內。
+    以下程式碼會取得數字實體中的項目數量，並用它從每個陣列擷取第一個項目，接著依序擷取第二個項目等。將此程式碼新增至 `if` 區塊內。
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@
         time_unit = time_units[i][0]
     ```
 
-    對於 *"Set a four minute 17 second timer."*，此程式碼將迴圈兩次，給出以下值：
+    以 *"設定一個四分鐘十七秒的計時器."*, 為例，此迴圈會執行兩次，產生以下數值：
 
-    | 迴圈次數 | `number` | `time_unit` |
+    | loop count | `number` | `time_unit` |
     | ---------: | -------: | ----------- |
     | 0          | 4        | minute      |
     | 1          | 17       | second      |
 
-1. 在此迴圈內，使用數字和時間單位計算計時器的總時間，為每分鐘新增 60 秒，並為每秒新增相應的秒數。
+1. 在此迴圈中，使用數字和時間單位計算計時器的總時間：每分鐘加上 60 秒，並加上秒數。
 
     ```python
     if time_unit == 'minute':
@@ -429,7 +430,7 @@
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. 計時器的秒數需要作為 HTTP 回應從函數返回。在 `if` 區塊的末尾新增以下程式碼：
+1. 必須將秒數作為 HTTP 回應從函式傳回。在 `if` 區塊結尾新增以下內容：
 
     ```python
     payload = {
@@ -438,17 +439,17 @@
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    此程式碼建立一個包含計時器總秒數的有效負載，將其轉換為 JSON 字串，並以狀態碼 200（表示呼叫成功）作為 HTTP 結果返回。
+    此程式碼會建立包含計時器總秒數的承載資料，將其轉換為 JSON 字串，並以狀態碼 200 的 HTTP 結果傳回，表示呼叫成功。
 
-1. 最後，在 `if` 區塊之外，處理未識別意圖的情況，返回錯誤碼：
+1. 最後，在 `if` 區塊之外，處理意圖無法辨識的情況，並傳回錯誤碼：
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    404 是 *未找到* 的狀態碼。
+    404 是 <em>找不到</em>.
 
-1. 執行函數應用程式並使用 curl 測試。
+1. 執行函式應用程式，並使用 curl 測試。
 
     ```sh
     curl --request POST 'http://localhost:7071/api/text-to-timer' \
@@ -457,9 +458,9 @@
          --data '{"text":"<text>"}'
     ```
 
-    將 `<text>` 替換為您的請求文字，例如 `set a 2 minutes 27 second timer`。
+    將 `<text>` 替換為要求文字，例如 `set a 2 minutes 27 second timer`.
 
-    您將在函數應用程式的輸出中看到以下內容：
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    curl 的呼叫將返回以下內容：
+    curl 呼叫會傳回以下內容：
 
     ```output
     HTTP/1.1 200 OK
@@ -490,22 +491,22 @@
 
 > 💁 您可以在 [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) 資料夾中找到此程式碼。
 
-### 任務 - 讓您的函數可供 IoT 裝置使用
+### 工作 - 讓 IoT 裝置可以使用您的函式
 
-1. 為了讓您的 IoT 裝置呼叫您的 REST 端點，它需要知道 URL。當您之前訪問它時，您使用了 `localhost`，這是訪問本地機器上 REST 端點的快捷方式。要讓您的 IoT 裝置能夠訪問，您需要將其發佈到雲端，或者獲取您的 IP 地址以在本地訪問。
+1. IoT 裝置若要呼叫您的 REST 端點，就必須知道 URL。稍早存取端點時，您使用了 `localhost`，這是存取本機電腦 REST 端點的捷徑。若要讓 IoT 裝置能夠存取，您必須將函式發佈至雲端，或取得 IP 位址以便在本機存取。
 
-    > ⚠️ 如果您使用的是 Wio Terminal，建議在本地執行函數應用程式，因為可能存在依賴庫的問題，導致您無法像之前那樣部署函數應用程式。如果您希望部署到雲端，稍後的課程將提供相關資訊。
+    > ⚠️ 如果您使用 Wio Terminal，在本機執行函式應用程式會比較容易，因為它依賴一些程式庫，導致您無法像先前那樣部署函式應用程式。請在本機執行函式應用程式，並透過您電腦的 IP 位址存取。如果您確實想部署至雲端，稍後的課程會提供相關做法。
 
-    * 發佈函數應用程式 - 按照之前課程中的指示將函數應用程式發佈到雲端。發佈後，URL 將是 `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`，其中 `<APP_NAME>` 是您的函數應用程式名稱。確保也發佈您的本地設定。
+    * 發佈 Functions 應用程式 - 遵循先前課程中的指示，將 Functions 應用程式發佈至雲端。發佈後，URL 會是 `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`，其中 `<APP_NAME>` 是您的函式應用程式名稱。也請務必發佈本機設定。
 
-      使用 HTTP 觸發器時，預設情況下它們會使用函數應用程式金鑰進行保護。要獲取此金鑰，執行以下命令：
+      使用 HTTP 觸發程序時，預設會以函式應用程式金鑰保護。若要取得此金鑰，請執行以下命令：
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      從 `functionKeys` 區段中複製 `default` 條目的值。
+      複製 `default` 區段中的 `functionKeys` 項目值。
 
       ```output
       {
@@ -517,47 +518,49 @@
       }
       ```
 
-      此金鑰需要作為查詢參數新增到 URL 中，因此最終的 URL 將是 `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`，其中 `<APP_NAME>` 是您的函數應用程式名稱，`<FUNCTION_KEY>` 是您的預設函數金鑰。
+      必須將此金鑰新增為 URL 的查詢參數，因此最後的 URL 會是 `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`，其中 `<APP_NAME>` 是您的函式應用程式名稱，而  `<FUNCTION_KEY>` 是您的預設函式金鑰。
 
-      > 💁 您可以使用 `function.json` 文件中的 `authlevel` 設定更改 HTTP 觸發器的授權類型。您可以在 [Microsoft Docs 上的 Azure Functions HTTP 觸發器文件的配置部分](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration) 中閱讀更多相關資訊。
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * 在本地執行函數應用程式，並使用 IP 地址訪問 - 您可以獲取電腦在本地網路上的 IP 地址，並使用該地址構建 URL。
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      找到您的 IP 地址：
+      Find your IP address:
 
-      * 在 Windows 10 上，請參考 [查找您的 IP 地址指南](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)。
-      * 在 macOS 上，請參考 [如何在 Mac 上查找 IP 地址指南](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)。
-      * 在 Linux 上，請參考 [如何在 Linux 中查找 IP 地址指南](https://opensource.com/article/18/5/how-find-ip-address-linux) 中的查找私人 IP 地址部分。
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      一旦獲取到您的 IP 地址，您將能夠通過 `http://`
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`，其中 `<IP_ADDRESS>` 是您的 IP 位址，例如 `http://192.168.1.10:7071/api/text-to-timer`。
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 請注意這裡使用的是 7071 埠，因此在 IP 位址後需要加上 `:7071`。
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 這僅在您的 IoT 裝置與電腦位於同一網路時才會有效。
-
-1. 使用 curl 測試該端點。
+1. 使用 curl 存取端點來進行測試。
 
 ---
 
 ## 🚀 挑戰
 
-有許多方式可以請求相同的事情，例如設定一個計時器。試著想出不同的方式來完成這件事，並將它們作為範例加入您的 LUIS 應用程式中。測試這些範例，看看您的模型能多好地處理多種請求計時器的方式。
+有許多方法可以提出相同的要求，例如設定計時器。請想出不同的方法，並在 LUIS 應用程式中以這些方法為例進行測試，看看您的模型如何處理多種設定計時器的要求。
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## 回顧與自學
+## 複習與自學
 
-* 在 [Microsoft Docs 的 Language Understanding (LUIS) 文件頁面](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn) 閱讀更多關於 LUIS 及其功能的資訊  
-* 在 [維基百科的自然語言理解頁面](https://wikipedia.org/wiki/Natural-language_understanding) 閱讀更多關於語言理解的資訊  
-* 在 [Microsoft Docs 的 Azure Functions HTTP 觸發器文件頁面](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python) 閱讀更多關於 HTTP 觸發器的資訊  
+* 深入了解 LUIS 及其功能，請參閱 [語言理解 (LUIS) Microsoft Docs 上的文件頁面](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* 在維基百科的 [自然語言理解頁面](https://wikipedia.org/wiki/Natural-language_understanding)
+* 如需進一步了解 HTTP 觸發程序，請參閱 [Microsoft Docs 上的 Azure Functions HTTP 觸發程序文件](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## 作業
 
 [取消計時器](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

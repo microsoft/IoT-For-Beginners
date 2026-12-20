@@ -1,44 +1,44 @@
-# Meet temperatuur - Raspberry Pi
+# Temperatuur meten - Raspberry Pi
 
 In dit deel van de les voeg je een temperatuursensor toe aan je Raspberry Pi.
 
 ## Hardware
 
-De sensor die je gaat gebruiken is een [DHT11 vochtigheids- en temperatuursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), die twee sensoren in één pakket combineert. Deze sensor is vrij populair en er zijn veel commercieel verkrijgbare sensoren die temperatuur, vochtigheid en soms ook luchtdruk combineren. Het temperatuuronderdeel van de sensor is een negatieve temperatuurcoëfficiënt (NTC) thermistor, een thermistor waarbij de weerstand afneemt naarmate de temperatuur stijgt.
+De sensor die je gaat gebruiken is een [DHT11-vochtigheids- en temperatuursensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), die 2 sensoren in één behuizing combineert. Dit type is vrij populair; er zijn verschillende commercieel verkrijgbare sensoren die temperatuur, vochtigheid en soms ook atmosferische druk meten. Het onderdeel voor de temperatuursensor is een negatieve temperatuurcoëfficiënt- (NTC) thermistor: een thermistor waarvan de weerstand afneemt naarmate de temperatuur stijgt.
 
-Dit is een digitale sensor en heeft een ingebouwde ADC om een digitaal signaal te genereren met de temperatuur- en vochtigheidsgegevens die de microcontroller kan uitlezen.
+Dit is een digitale sensor, met een ingebouwde ADC die een digitaal signaal met temperatuur- en vochtigheidsgegevens genereert dat de microcontroller kan uitlezen.
 
-### Verbind de temperatuursensor
+### De temperatuursensor aansluiten
 
-De Grove-temperatuursensor kan worden aangesloten op de Raspberry Pi.
+De Grove-temperatuursensor kan op de Raspberry Pi worden aangesloten.
 
 #### Taak
 
-Verbind de temperatuursensor
+Sluit de temperatuursensor aan
 
 ![Een Grove-temperatuursensor](../../../../../translated_images/nl/grove-dht11.07f8eafceee17004.webp)
 
-1. Steek één uiteinde van een Grove-kabel in de aansluiting op de vochtigheids- en temperatuursensor. De kabel past maar op één manier.
+1. Steek het ene uiteinde van een Grove-kabel in de aansluiting op de vochtigheids- en temperatuursensor. De stekker past er maar op één manier in.
 
-1. Schakel de Raspberry Pi uit en verbind het andere uiteinde van de Grove-kabel met de digitale aansluiting gemarkeerd als **D5** op de Grove Base Hat die op de Pi is aangesloten. Deze aansluiting is de tweede van links, in de rij aansluitingen naast de GPIO-pinnen.
+1. Sluit, terwijl de Raspberry Pi is uitgeschakeld, het andere uiteinde van de Grove-kabel aan op de digitale aansluiting met de markering **D5** op de Grove Base Hat die op de Pi is aangesloten. Deze aansluiting is de tweede van links, op de rij aansluitingen naast de GPIO-pinnen.
 
 ![De Grove-temperatuursensor aangesloten op aansluiting A0](../../../../../translated_images/nl/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Programmeer de temperatuursensor
+## De temperatuursensor programmeren
 
-Het apparaat kan nu worden geprogrammeerd om de aangesloten temperatuursensor te gebruiken.
+Je kunt het apparaat nu programmeren om de aangesloten temperatuursensor te gebruiken.
 
 ### Taak
 
-Programmeur het apparaat.
+Programmeer het apparaat.
 
-1. Zet de Pi aan en wacht tot deze is opgestart.
+1. Zet de Pi aan en wacht tot deze is opgestart
 
-1. Start VS Code, direct op de Pi of via de Remote SSH-extensie.
+1. Start VS Code rechtstreeks op de Pi of maak verbinding via de Remote SSH-extensie.
 
-    > ⚠️ Je kunt [de instructies voor het instellen en starten van VS Code in les 1 raadplegen indien nodig](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Je kunt zo nodig de [instructies voor het instellen en starten van VS Code in les 1 raadplegen](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Maak vanuit de terminal een nieuwe map in de home-directory van de gebruiker `pi` genaamd `temperature-sensor`. Maak in deze map een bestand aan genaamd `app.py`:
+1. Maak vanuit de terminal een nieuwe map aan in de `pi` thuismap van de gebruiker met de naam `temperature-sensor`. Maak in deze map een bestand aan met de naam `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Programmeur het apparaat.
     touch app.py
     ```
 
-1. Open deze map in VS Code.
+1. Open deze map in VS Code
 
-1. Om de temperatuur- en vochtigheidssensor te gebruiken, moet een extra Pip-pakket worden geïnstalleerd. Voer vanuit de terminal in VS Code het volgende commando uit om dit Pip-pakket op de Pi te installeren:
+1. Om de vochtigheids- en temperatuursensor te gebruiken, moet een extra Pip-pakket worden geïnstalleerd. Voer in de terminal van VS Code de volgende opdracht uit om dit Pip-pakket op de Pi te installeren:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Voeg de volgende code toe aan het bestand `app.py` om de benodigde bibliotheken te importeren:
+1. Voeg de volgende code toe aan het `app.py` bestand om de benodigde bibliotheken te importeren:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    De instructie `from seeed_dht import DHT` importeert de `DHT`-sensorclass om te communiceren met een Grove-temperatuursensor uit de module `seeed_dht`.
+    De `from seeed_dht import DHT` instructie importeert de `DHT` sensorclass om met een Grove-temperatuursensor te communiceren vanuit de `seeed_dht` module.
 
-1. Voeg de volgende code toe na de bovenstaande code om een instantie te maken van de class die de temperatuursensor beheert:
+1. Voeg de volgende code toe na de bovenstaande code om een instantie te maken van de klasse die de temperatuursensor beheert:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Dit declareert een instantie van de `DHT`-class die de **D**igitale **H**umidity en **T**emperature-sensor beheert. De eerste parameter geeft aan dat de gebruikte sensor de *DHT11*-sensor is - de bibliotheek die je gebruikt ondersteunt andere varianten van deze sensor. De tweede parameter geeft aan dat de sensor is aangesloten op digitale poort `D5` op de Grove Base Hat.
+    Hiermee wordt een instantie gedeclareerd van de `DHT` klasse die de **D**igitale **H**umiditeits- en **T**emperatuursensor. De eerste parameter geeft aan de code door dat de gebruikte sensor een *DHT11* sensor is - de bibliotheek die je gebruikt, ondersteunt ook andere varianten van deze sensor. De tweede parameter geeft aan de code door dat de sensor is aangesloten op digitale poort `D5` op de Grove Base Hat.
 
-    > ✅ Onthoud dat alle aansluitingen unieke pinnummers hebben. Pinnen 0, 2, 4 en 6 zijn analoge pinnen, pinnen 5, 16, 18, 22, 24 en 26 zijn digitale pinnen.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Voeg een oneindige lus toe na de bovenstaande code om de waarde van de temperatuursensor op te vragen en deze naar de console te printen:
+1. Voeg na de bovenstaande code een oneindige lus toe om de temperatuurwaarde van de sensor uit te lezen en af te drukken in de console:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Programmeur het apparaat.
         print(f'Temperature {temp}°C')
     ```
 
-    De aanroep van `sensor.read()` retourneert een tuple met vochtigheid en temperatuur. Je hebt alleen de temperatuurwaarde nodig, dus de vochtigheid wordt genegeerd. De temperatuurwaarde wordt vervolgens naar de console geprint.
+    De aanroep van `sensor.read()` levert een tuple met de vochtigheid en temperatuur op. Je hebt alleen de temperatuurwaarde nodig, dus de vochtigheid wordt genegeerd. Vervolgens wordt de temperatuurwaarde afgedrukt in de console.
 
-1. Voeg een korte pauze van tien seconden toe aan het einde van de `loop`, omdat de temperatuurwaarden niet continu hoeven te worden gecontroleerd. Een pauze vermindert het stroomverbruik van het apparaat.
+1. Voeg aan het einde van de `loop` een korte pauze van tien seconden toe, omdat de temperatuur niet voortdurend hoeft te worden gecontroleerd. Een pauze verlaagt het stroomverbruik van het apparaat.
 
     ```python
     time.sleep(10)
     ```
 
-1. Voer vanuit de VS Code-terminal het volgende uit om je Python-app te starten:
+1. Voer vanuit de terminal van VS Code de volgende opdracht uit om je Python-app te starten:
 
     ```sh
     python3 app.py
     ```
 
-    Je zou temperatuurwaarden in de console moeten zien verschijnen. Gebruik iets om de sensor op te warmen, zoals je duim erop drukken of een ventilator gebruiken, om te zien hoe de waarden veranderen:
+    Je zou temperatuurwaarden in de console moeten zien verschijnen. Verwarm de sensor bijvoorbeeld door je duim erop te drukken of gebruik een ventilator om de waarden te zien veranderen:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Programmeur het apparaat.
     Temperature 32°C
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Je vindt deze code in de map [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Je programma voor de temperatuursensor is een succes!
+😀 Je programma voor de temperatuursensor werkt!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen om nauwkeurigheid te garanderen, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

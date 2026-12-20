@@ -1,141 +1,142 @@
-# I-trigger ang pagtukoy ng kalidad ng prutas mula sa isang sensor
+# Mag-trigger ng pagtukoy sa kalidad ng prutas gamit ang sensor
 
-![Isang sketchnote na buod ng araling ito](../../../../../translated_images/tl/lesson-18.92c32ed1d354caa5.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Panimula
 
-Ang isang IoT application ay hindi lamang isang solong device na kumukuha ng data at nagpapadala nito sa cloud. Kadalasan, ito ay binubuo ng maraming device na nagtutulungan upang kumuha ng data mula sa pisikal na mundo gamit ang mga sensor, gumawa ng mga desisyon batay sa data na iyon, at makipag-ugnayan pabalik sa pisikal na mundo sa pamamagitan ng mga actuator o visualizations.
+Hindi lang iisang device na kumukuha ng data at nagpapadala nito sa cloud ang isang IoT application. Mas madalas, binubuo ito ng maraming device na nagtutulungan upang kumuha ng data mula sa pisikal na mundo gamit ang mga sensor, gumawa ng mga pagpapasya batay sa data na iyon, at makipag-ugnayan muli sa pisikal na mundo sa pamamagitan ng mga actuator o visualization.
 
-Sa araling ito, matututo ka nang higit pa tungkol sa pagdidisenyo ng masalimuot na IoT applications, pagsasama ng maraming sensor, iba't ibang cloud services para sa pagsusuri at pag-iimbak ng data, at pagpapakita ng tugon sa pamamagitan ng isang actuator. Matututo ka ring magdisenyo ng prototype para sa isang sistema ng kontrol sa kalidad ng prutas, kabilang ang paggamit ng mga proximity sensor upang i-trigger ang IoT application, at kung ano ang magiging arkitektura ng prototype na ito.
+Sa araling ito, higit mong matututuhan ang tungkol sa pagdidisenyo ng mga kumplikadong IoT application, pagsasama ng maraming sensor at cloud service para suriin at mag-imbak ng data, at pagpapakita ng tugon sa pamamagitan ng actuator. Matututuhan mo kung paano magdisenyo ng prototype ng sistema para sa pagkontrol sa kalidad ng prutas, kabilang ang paggamit ng mga proximity sensor para mag-trigger ng IoT application at ang magiging arkitektura ng prototype na ito.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Pagdidisenyo ng masalimuot na IoT applications](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Pagdidisenyo ng sistema ng kontrol sa kalidad ng prutas](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Pag-trigger ng pagsusuri ng kalidad ng prutas mula sa isang sensor](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Data na ginagamit para sa isang fruit quality detector](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Paggamit ng developer devices upang gayahin ang maraming IoT devices](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Paglipat sa produksyon](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Pagdidisenyo ng mga kumplikadong IoT application](#architect-complex-iot-applications)
+* [Pagdidisenyo ng sistema para sa pagkontrol sa kalidad ng prutas](#design-a-fruit-quality-control-system)
+* [Pag-trigger ng pagsusuri sa kalidad ng prutas gamit ang sensor](#trigger-fruit-quality-checking-from-a-sensor)
+* [Data na ginagamit para sa tagatukoy ng kalidad ng prutas](#data-used-for-a-fruit-quality-detector)
+* [Paggamit ng mga device ng developer para gayahin ang maraming IoT device](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Paglipat sa produksiyon](#moving-to-production)
 
-> 🗑 Ito ang huling aralin sa proyektong ito, kaya pagkatapos makumpleto ang aralin at ang assignment, huwag kalimutang linisin ang iyong cloud services. Kakailanganin mo ang mga serbisyo upang makumpleto ang assignment, kaya tiyaking tapusin muna iyon.
+> 🗑 Ito ang huling aralin sa proyektong ito, kaya pagkatapos makumpleto ang araling ito at ang takdang-aralin, huwag kalimutang linisin ang iyong mga cloud service. Kakailanganin mo ang mga service para makumpleto ang takdang-aralin, kaya tiyaking tapusin muna iyon.
 >
-> Sumangguni sa [ang gabay sa paglilinis ng iyong proyekto](../../../clean-up.md) kung kinakailangan para sa mga tagubilin kung paano ito gawin.
+> Sumangguni sa [gabay sa paglilinis ng iyong proyekto](../../../clean-up.md) kung kailangan mo ng mga tagubilin kung paano ito gawin.
 
-## Pagdidisenyo ng masalimuot na IoT applications
+## Pagdidisenyo ng mga kumplikadong IoT application
 
-Ang mga IoT application ay binubuo ng maraming bahagi. Kasama rito ang iba't ibang bagay at iba't ibang internet services.
+Binubuo ang mga IoT application ng maraming bahagi. Kabilang dito ang iba't ibang bagay at iba't ibang serbisyo sa internet.
 
-Ang mga IoT application ay maaaring ilarawan bilang *mga bagay* (devices) na nagpapadala ng data na bumubuo ng *mga insight*. Ang mga *insight* na ito ay bumubuo ng *mga aksyon* upang mapabuti ang isang negosyo o proseso. Halimbawa, isang makina (ang bagay) na nagpapadala ng data ng temperatura. Ang data na ito ay ginagamit upang suriin kung ang makina ay gumagana nang maayos (ang insight). Ang insight ay ginagamit upang maagap na unahin ang iskedyul ng maintenance para sa makina (ang aksyon).
+Mailalarawan ang mga IoT application bilang *mga bagay* (mga device) na nagpapadala ng data na lumilikha ng *mga kabatiran*. Ang mga *kabatirang ito* ay lumilikha ng *mga pagkilos* upang mapahusay ang isang negosyo o proseso. Halimbawa nito ang isang makina (ang bagay) na nagpapadala ng data tungkol sa temperatura. Ginagamit ang data na ito para tasahin kung gumagana ang makina ayon sa inaasahan (ang kabatiran). Ginagamit ang kabatiran upang maagap na bigyang-priyoridad ang iskedyul ng pagpapanatili ng makina (ang pagkilos).
 
-* Iba't ibang bagay ang kumukuha ng iba't ibang piraso ng data.
-* Ang mga IoT services ay nagbibigay ng mga insight mula sa data na iyon, minsan ay pinapalawak ito gamit ang data mula sa karagdagang mga mapagkukunan.
-* Ang mga insight na ito ay nagtutulak ng mga aksyon, kabilang ang pagkontrol sa mga actuator sa mga device, o pag-visualize ng data.
+* Iba't ibang bahagi ng data ang kinokolekta ng iba't ibang bagay.
+* Nagbibigay ang mga IoT service ng mga kabatiran mula sa data na iyon, at kung minsan ay dinaragdagan ito ng data mula sa iba pang pinagmumulan.
+* Nagbibigay-daan ang mga kabatirang ito sa mga pagkilos, kabilang ang pagkontrol sa mga actuator sa mga device o pagpapakita ng data.
 
-### Reference IoT architecture
+### Sanggunian na arkitektura ng IoT
 
-![Isang reference na IoT architecture](../../../../../translated_images/tl/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Sanggunian na arkitektura ng IoT](../../../../../translated_images/tl/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Ang diagram sa itaas ay nagpapakita ng isang reference na IoT architecture.
+Ipinapakita ng diagram sa itaas ang isang sanggunian na arkitektura ng IoT.
 
-> 🎓 Ang *reference architecture* ay isang halimbawa ng arkitektura na maaari mong gamitin bilang gabay kapag nagdidisenyo ng mga bagong sistema. Sa kasong ito, kung ikaw ay gumagawa ng bagong IoT system, maaari mong sundin ang reference architecture, pinapalitan ang iyong sariling mga device at serbisyo kung kinakailangan.
+> 🎓 Ang isang *sanggunian na arkitektura* ay halimbawang arkitektura na magagamit mong sanggunian kapag nagdidisenyo ng mga bagong sistema. Sa kasong ito, kung gagawa ka ng bagong IoT system, maaari mong sundin ang sanggunian na arkitektura at palitan ang mga device at service nito ng sarili mong mga angkop na device at service.
 
-* **Mga Bagay** ay mga device na kumukuha ng data mula sa mga sensor, maaaring nakikipag-ugnayan sa mga edge services upang bigyang-kahulugan ang data na iyon, tulad ng mga image classifier upang bigyang-kahulugan ang data ng imahe. Ang data mula sa mga device ay ipinapadala sa isang IoT service.
-* **Mga Insight** ay nagmumula sa mga serverless applications, o mula sa analytics na tumatakbo sa nakaimbak na data.
-* **Mga Aksyon** ay maaaring mga utos na ipinapadala sa mga device, o visualization ng data na nagpapahintulot sa mga tao na gumawa ng mga desisyon.
+* **Mga bagay** ay mga device na kumukuha ng data mula sa mga sensor at posibleng nakikipag-ugnayan sa mga edge service upang bigyang-kahulugan ang data na iyon, gaya ng mga image classifier para bigyang-kahulugan ang data ng larawan. Ipinapadala ang data mula sa mga device sa isang IoT service.
+* **Nagmumula ang mga kabatiran** sa mga serverless application o sa analytics na isinasagawa sa nakaimbak na data.
+* **Maaaring kabilang sa mga pagkilos** ang mga command na ipinapadala sa mga device o ang pagpapakita ng data upang makapagpasya ang mga tao.
 
-![Isang reference na IoT architecture](../../../../../translated_images/tl/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Sanggunian na arkitektura ng IoT](../../../../../translated_images/tl/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Ang diagram sa itaas ay nagpapakita ng ilan sa mga bahagi at serbisyo na natalakay na sa mga araling ito at kung paano sila nag-uugnay sa isang reference na IoT architecture.
+Ipinapakita ng diagram sa itaas ang ilan sa mga component at service na natalakay sa mga araling ito at kung paano nagkakaugnay ang mga ito sa isang sanggunian na arkitektura ng IoT.
 
-* **Mga Bagay** - nagsulat ka ng device code upang kumuha ng data mula sa mga sensor, at suriin ang mga imahe gamit ang Custom Vision na tumatakbo sa cloud at sa isang edge device. Ang data na ito ay ipinadala sa IoT Hub.
-* **Mga Insight** - gumamit ka ng Azure Functions upang tumugon sa mga mensaheng ipinadala sa isang IoT Hub, at nag-imbak ng data para sa karagdagang pagsusuri sa Azure Storage.
-* **Mga Aksyon** - kinontrol mo ang mga actuator batay sa mga desisyong ginawa sa cloud at mga utos na ipinadala sa mga device, at nag-visualize ng data gamit ang Azure Maps.
+* **Mga bagay** — sumulat ka ng code para sa mga device upang kumuha ng data mula sa mga sensor at magsuri ng mga larawan gamit ang Custom Vision na tumatakbo kapwa sa cloud at sa isang edge device. Ipinadala ang data na ito sa IoT Hub.
+* **Mga kabatiran** — gumamit ka ng Azure Functions upang tumugon sa mga mensaheng ipinadala sa IoT Hub, at nag-imbak ka ng data sa Azure Storage para masuri sa ibang pagkakataon.
+* **Mga pagkilos** — kinontrol mo ang mga actuator batay sa mga pagpapasyang ginawa sa cloud at mga command na ipinadala sa mga device, at ipinakita mo ang data gamit ang Azure Maps.
 
-✅ Isipin ang iba pang IoT devices na nagamit mo, tulad ng mga smart home appliances. Ano ang mga bagay, insight, at aksyon na kasangkot sa device na iyon at sa software nito?
 
-Ang pattern na ito ay maaaring palakihin nang malaki o maliit ayon sa iyong pangangailangan, nagdaragdag ng mas maraming device at mas maraming serbisyo.
+✅ Pag-isipan ang iba pang IoT device na nagamit mo, gaya ng mga smart home appliance. Ano ang mga bagay, kabatiran, at pagkilos na kasama sa device na iyon at sa software nito?
+
+Maaaring palakihin o paliitin ang ganitong padron ayon sa pangangailangan mo, sa pamamagitan ng pagdaragdag ng mga device at service.
 
 ### Data at seguridad
 
-Habang tinutukoy mo ang arkitektura ng iyong sistema, kailangan mong patuloy na isaalang-alang ang data at seguridad.
+Habang binubuo mo ang arkitektura ng iyong sistema, palagi mong kailangang isaalang-alang ang data at seguridad.
 
-* Anong data ang ipinapadala at natatanggap ng iyong device?
-* Paano dapat ma-secure at maprotektahan ang data na iyon?
-* Paano dapat kontrolin ang access sa device at cloud service?
+* Anong data ang ipinapadala at tinatanggap ng iyong device?
+* Paano dapat tiyakin ang seguridad at protektahan ang data na iyon?
+* Paano dapat kontrolin ang pag-access sa device at sa cloud service?
 
-✅ Isipin ang seguridad ng data ng anumang IoT devices na pagmamay-ari mo. Gaano karami sa data na iyon ang personal at dapat panatilihing pribado, parehong habang ipinapadala o kapag nakaimbak? Anong data ang hindi dapat iimbak?
+✅ Pag-isipan ang seguridad ng data ng alinman sa mga IoT device na pag-aari mo. Gaano karami sa data na iyon ang personal at dapat panatilihing pribado, habang ipinapadala man o iniimbak? Anong data ang hindi dapat iimbak?
 
-## Pagdidisenyo ng sistema ng kontrol sa kalidad ng prutas
+## Pagdidisenyo ng sistema para sa pagkontrol sa kalidad ng prutas
 
-Ngayon, ilapat natin ang ideya ng mga bagay, insight, at aksyon sa ating fruit quality detector upang magdisenyo ng mas malaking end-to-end na application.
+Gamitin natin ngayon ang ideyang ito tungkol sa mga bagay, kabatiran, at pagkilos sa ating tagatukoy ng kalidad ng prutas upang magdisenyo ng mas malawak na end-to-end na application.
 
-Isipin na binigyan ka ng gawain na bumuo ng isang fruit quality detector na gagamitin sa isang processing plant. Ang mga prutas ay dumadaan sa isang conveyor belt system kung saan kasalukuyang sinusuri ng mga empleyado ang mga prutas nang mano-mano at inaalis ang mga hindi pa hinog na prutas habang dumarating ang mga ito. Upang mabawasan ang gastos, nais ng may-ari ng planta ng isang automated na sistema.
+Ipagpalagay na inatasan kang gumawa ng tagatukoy ng kalidad ng prutas para gamitin sa isang planta ng pagproseso. Dumadaan ang mga prutas sa isang conveyor belt, kung saan kasalukuyang gumugugol ng oras ang mga empleyado sa manu-manong pagsusuri sa mga ito at pag-aalis sa bawat hilaw na prutas pagdating nito. Nais ng may-ari ng planta na magkaroon ng awtomatikong sistema upang mabawasan ang mga gastos.
 
-✅ Isa sa mga trend sa pag-usbong ng IoT (at teknolohiya sa pangkalahatan) ay ang pagpapalit ng mga manual na trabaho ng mga makina. Mag-research: Ilang trabaho ang tinatayang mawawala dahil sa IoT? Ilang bagong trabaho ang malilikha sa paggawa ng IoT devices?
+✅ Isa sa mga kalakarang kasabay ng pag-usbong ng IoT (at ng teknolohiya sa pangkalahatan) ay ang pagpapalit sa mga trabahong mano-mano ng mga makina. Magsaliksik: Ilang trabaho ang tinatayang mawawala dahil sa IoT? Ilang bagong trabaho ang malilikha sa paggawa ng mga IoT device?
 
-Kailangan mong bumuo ng isang sistema kung saan ang prutas ay natutukoy habang dumarating ito sa conveyor belt, ito ay kinukunan ng larawan at sinusuri gamit ang isang AI model na tumatakbo sa edge. Ang mga resulta ay ipinapadala sa cloud upang maimbak, at kung ang prutas ay hindi pa hinog, isang abiso ang ibinibigay upang maalis ang hindi pa hinog na prutas.
+Kailangan mong gumawa ng sistemang tutukoy sa prutas pagdating nito sa conveyor belt, kukunan ito ng larawan, at susuriin gamit ang AI model na tumatakbo sa edge. Ipapadala ang mga resulta sa cloud para maiimbak, at kung hilaw ang prutas, magbibigay ng abiso upang maalis ito.
 
 |   |   |
 | - | - |
-| **Mga Bagay** | Detector para sa prutas na dumarating sa conveyor belt<br>Camera para kunan ng larawan at i-classify ang prutas<br>Edge device na nagpapatakbo ng classifier<br>Device para magbigay ng abiso sa hindi pa hinog na prutas |
-| **Mga Insight** | Magdesisyon na suriin ang hinog na prutas<br>Mag-imbak ng mga resulta ng ripeness classification<br>Tukuyin kung may pangangailangan na mag-abiso tungkol sa hindi pa hinog na prutas |
-| **Mga Aksyon** | Magpadala ng utos sa isang device upang kunan ng larawan ang prutas at suriin ito gamit ang isang image classifier<br>Magpadala ng utos sa isang device upang mag-abiso na ang prutas ay hindi pa hinog |
+| **Mga bagay** | Tagatukoy sa prutas na dumarating sa conveyor belt<br>Kamera para kunan ng larawan at uriin ang prutas<br>Edge device na nagpapatakbo sa classifier<br>Device na mag-aabiso tungkol sa hilaw na prutas |
+| **Mga kabatiran** | Pagpapasyang suriin kung hinog na ang prutas<br>Pag-iimbak ng mga resulta ng pag-uuri ayon sa pagkahinog<br>Pagtukoy kung kailangang magbigay ng alerto tungkol sa hilaw na prutas |
+| **Mga pagkilos** | Pagpapadala ng command sa isang device upang kunan ng larawan ang prutas at suriin ito gamit ang image classifier<br>Pagpapadala ng command sa isang device upang magbigay ng alertong hilaw ang prutas |
 
-### Pag-prototype ng iyong application
+### Pagbuo ng prototype ng iyong application
 
-![Isang reference na IoT architecture para sa pagsusuri ng kalidad ng prutas](../../../../../translated_images/tl/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Sanggunian na arkitektura ng IoT para sa pagsusuri ng kalidad ng prutas](../../../../../translated_images/tl/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Ang diagram sa itaas ay nagpapakita ng isang reference na arkitektura para sa prototype application na ito.
+Ipinapakita ng diagram sa itaas ang sanggunian na arkitektura para sa prototype application na ito.
 
-* Isang IoT device na may proximity sensor ang nakakakita ng pagdating ng prutas. Nagpapadala ito ng mensahe sa cloud upang ipaalam na may prutas na natukoy.
-* Isang serverless application sa cloud ang nagpapadala ng utos sa isa pang device upang kunan ng larawan at i-classify ang imahe.
-* Isang IoT device na may camera ang kumukuha ng larawan at ipinapadala ito sa isang image classifier na tumatakbo sa edge. Ang mga resulta ay ipinapadala sa cloud.
-* Isang serverless application sa cloud ang nag-iimbak ng impormasyong ito upang masuri sa hinaharap kung ilang porsyento ng prutas ang hindi pa hinog. Kung ang prutas ay hindi pa hinog, nagpapadala ito ng utos sa isa pang IoT device upang mag-abiso sa mga manggagawa sa pabrika sa pamamagitan ng isang LED.
+* Tinutukoy ng IoT device na may proximity sensor ang pagdating ng prutas. Nagpapadala ito ng mensahe sa cloud upang ipaalam na may natukoy na prutas.
+* Nagpapadala ang isang serverless application sa cloud ng command sa isa pang device upang kumuha ng larawan at uriin ito.
+* Kumukuha ng larawan ang IoT device na may kamera at ipinapadala ito sa image classifier na tumatakbo sa edge. Pagkatapos, ipinapadala ang mga resulta sa cloud.
+* Iniimbak ng isang serverless application sa cloud ang impormasyong ito upang masuri sa ibang pagkakataon at malaman kung ilang porsiyento ng prutas ang hilaw. Kung hilaw ang prutas, nagpapadala ito ng command sa isa pang IoT device upang abisuhan ang mga manggagawa sa pabrika sa pamamagitan ng LED.
 
-> 💁 Ang buong IoT application na ito ay maaaring ipatupad bilang isang solong device, na may lahat ng lohika upang simulan ang image classification at kontrolin ang LED na nakapaloob. Maaari itong gumamit ng IoT Hub upang subaybayan lamang ang bilang ng mga hindi pa hinog na prutas na natukoy at i-configure ang device. Sa araling ito, pinalawak ito upang ipakita ang mga konsepto para sa malakihang IoT applications.
+> 💁 Maaaring ipatupad ang buong IoT application na ito bilang iisang device, na may nakapaloob na lohika para simulan ang pag-uuri ng larawan at kontrolin ang LED. Maaari itong gumamit ng IoT Hub para lang subaybayan ang bilang ng mga natukoy na hilaw na prutas at i-configure ang device. Pinalawak ito sa araling ito upang maipakita ang mga konsepto para sa malakihang IoT application.
 
-Para sa prototype, ipapatupad mo ang lahat ng ito sa isang solong device. Kung gumagamit ka ng microcontroller, gagamit ka ng hiwalay na edge device upang patakbuhin ang image classifier. Natutunan mo na ang karamihan sa mga bagay na kakailanganin mo upang mabuo ito.
+Para sa prototype, ipatutupad mo ang lahat ng ito sa iisang device. Kung gumagamit ka ng microcontroller, gagamit ka ng hiwalay na edge device para patakbuhin ang image classifier. Natutuhan mo na ang karamihan sa mga kakailanganin mo para magawa ito.
 
-## Pag-trigger ng pagsusuri ng kalidad ng prutas mula sa isang sensor
+## Pag-trigger ng pagsusuri sa kalidad ng prutas gamit ang sensor
 
-Ang IoT device ay nangangailangan ng isang uri ng trigger upang ipahiwatig kung kailan handa na ang prutas na ma-classify. Ang isang trigger para dito ay ang pagsukat kung kailan ang prutas ay nasa tamang lokasyon sa conveyor belt sa pamamagitan ng pagsukat ng distansya sa isang sensor.
+Kailangan ng IoT device ng isang uri ng trigger upang ipahiwatig kung handa nang uriin ang prutas. Isang paraan para mag-trigger nito ay sukatin kung kailan nasa tamang lokasyon ang prutas sa conveyor belt, sa pamamagitan ng pagsukat sa distansya nito mula sa isang sensor.
 
-![Ang mga proximity sensor ay nagpapadala ng laser beams sa mga bagay tulad ng saging at sinusukat ang oras bago bumalik ang beam](../../../../../translated_images/tl/proximity-sensor.f5cd752c77fb62fe.webp)
+![Nagpapadala ang mga proximity sensor ng mga sinag ng laser sa mga bagay gaya ng saging at sinusukat kung gaano katagal bago bumalik ang sinag](../../../../../translated_images/tl/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Ang mga proximity sensor ay maaaring gamitin upang sukatin ang distansya mula sa sensor patungo sa isang bagay. Karaniwan silang nagpapadala ng isang beam ng electromagnetic radiation tulad ng laser beam o infra-red light, pagkatapos ay natutukoy ang radiation na bumabalik mula sa isang bagay. Ang oras sa pagitan ng pagpapadala ng laser beam at pagbabalik ng signal ay maaaring gamitin upang kalkulahin ang distansya sa sensor.
+Maaaring gamitin ang mga proximity sensor upang sukatin ang distansya mula sa sensor papunta sa isang bagay. Karaniwan silang nagpapadala ng sinag ng electromagnetic radiation, gaya ng sinag ng laser o infrared na liwanag, at pagkatapos ay tinutukoy ang radiation na tumalbog mula sa isang bagay. Magagamit ang tagal sa pagitan ng pagpapadala ng sinag ng laser at pagbalik ng signal upang kalkulahin ang distansya mula sa sensor.
 
-> 💁 Malamang na nagamit mo na ang mga proximity sensor nang hindi mo namamalayan. Karamihan sa mga smartphone ay pinapatay ang screen kapag inilapit mo ito sa iyong tainga upang maiwasan ang aksidenteng pagputol ng tawag gamit ang iyong earlobe. Ginagawa ito gamit ang isang proximity sensor, na natutukoy ang isang bagay na malapit sa screen habang nasa tawag at pinapatay ang touch capabilities hanggang ang telepono ay nasa isang tiyak na distansya.
+> 💁 Malamang na nakagamit ka na ng mga proximity sensor nang hindi mo namamalayan. Pinapatay ng karamihan sa mga smartphone ang screen kapag inilapit mo ang mga ito sa tainga mo upang hindi mo aksidenteng maputol ang tawag gamit ang iyong tainga. Gumagana ito sa pamamagitan ng proximity sensor na tumutukoy ng bagay na malapit sa screen habang may tawag at nagdi-disable sa mga kakayahan ng touch hanggang sa lumayo ang telepono nang sapat.
 
-### Gawain - i-trigger ang pagtukoy ng kalidad ng prutas gamit ang isang distance sensor
+### Gawain - mag-trigger ng pagtukoy sa kalidad ng prutas gamit ang distance sensor
 
-Sundin ang kaukulang gabay upang gumamit ng proximity sensor upang matukoy ang isang bagay gamit ang iyong IoT device:
+Sundin ang nauugnay na gabay upang gumamit ng proximity sensor sa pagtukoy ng bagay gamit ang iyong IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-proximity.md)
 * [Single-board computer - Raspberry Pi](pi-proximity.md)
 * [Single-board computer - Virtual device](virtual-device-proximity.md)
 
-## Data na ginagamit para sa isang fruit quality detector
+## Data na ginagamit para sa tagatukoy ng kalidad ng prutas
 
-Ang prototype fruit detector ay may maraming bahagi na nakikipag-ugnayan sa isa't isa.
+Maraming component ang prototype na tagatukoy ng prutas, at nakikipag-ugnayan ang mga ito sa isa't isa.
 
-![Ang mga bahagi na nakikipag-ugnayan sa isa't isa](../../../../../translated_images/tl/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Mga component na nakikipag-ugnayan sa isa't isa](../../../../../translated_images/tl/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Isang proximity sensor na sumusukat sa distansya sa isang piraso ng prutas at nagpapadala nito sa IoT Hub
-* Ang utos upang kontrolin ang camera na nagmumula sa IoT Hub patungo sa camera device
-* Ang mga resulta ng image classification na ipinapadala sa IoT Hub
-* Ang utos upang kontrolin ang isang LED upang mag-abiso kapag ang prutas ay hindi pa hinog na ipinapadala mula sa IoT Hub patungo sa device na may LED
+* Proximity sensor na sumusukat sa distansya papunta sa isang piraso ng prutas at nagpapadala nito sa IoT Hub
+* Command para kontrolin ang kamera na ipinapadala mula IoT Hub papunta sa camera device
+* Mga resulta ng pag-uuri ng larawan na ipinapadala sa IoT Hub
+* Command para kontrolin ang LED at magbigay ng alerto kapag hilaw ang prutas na ipinapadala mula IoT Hub papunta sa device na may LED
 
-Magandang ideya na tukuyin ang istruktura ng mga mensaheng ito bago mo buuin ang application.
+Makabubuting tukuyin nang maaga ang estruktura ng mga mensaheng ito bago buuin ang application.
 
-> 💁 Halos lahat ng bihasang developer ay sa isang punto ng kanilang karera ay gumugol ng oras, araw, o kahit linggo sa paghahanap ng mga bug na dulot ng pagkakaiba sa data na ipinapadala kumpara sa inaasahan.
+> 💁 Halos lahat ng bihasang developer ay gumugol na sa isang punto ng kanilang karera ng ilang oras, araw, o kahit linggo sa pagsubaybay sa mga bug na dulot ng pagkakaiba ng ipinadalang data at ng inaasahang data.
 
-Halimbawa - kung nagpapadala ka ng impormasyon sa temperatura, paano mo ito tutukuyin sa JSON? Maaari kang magkaroon ng field na tinatawag na `temperature`, o maaari mong gamitin ang karaniwang abbreviation na `temp`.
+Halimbawa, kung nagpapadala ka ng impormasyon tungkol sa temperatura, paano mo tutukuyin ang JSON? Maaari kang magkaroon ng field na tinatawag na `temperature`, o maaari mong gamitin ang karaniwang daglat na `temp`.
 
 ```json
 {
@@ -151,74 +152,78 @@ kumpara sa:
 }
 ```
 
-Kailangan mo ring isaalang-alang ang mga unit - ang temperatura ba ay nasa °C o °F? Kung sinusukat mo ang temperatura gamit ang isang consumer device at binago nila ang display units, kailangan mong tiyakin na ang mga unit na ipinapadala sa cloud ay nananatiling pare-pareho.
+Kailangan mo ring isaalang-alang ang mga yunit—nasa °C ba o °F ang temperatura? Kung sumusukat ka ng temperatura gamit ang consumer device at binabago nila ang mga yunit ng ipinapakita, kailangan mong tiyaking hindi nagbabago ang mga yunit na ipinapadala sa cloud.
 
-✅ Mag-research: Paano nagdulot ng problema sa $125 million Mars Climate Orbiter ang mga isyu sa unit?
+✅ Magsaliksik: Paano naging sanhi ng problema sa mga yunit ang pagbagsak ng $125 million Mars Climate Orbiter?
 
-Isipin ang data na ipinapadala para sa fruit quality detector. Paano mo tutukuyin ang bawat mensahe? Saan mo susuriin ang data at gagawa ng mga desisyon tungkol sa kung anong data ang ipapadala?
+Pag-isipan ang data na ipinapadala para sa tagatukoy ng kalidad ng prutas. Paano mo tutukuyin ang bawat mensahe? Saan mo susuriin ang data at magpapasya kung anong data ang ipapadala?
 
-Halimbawa - pag-trigger ng image classification gamit ang proximity sensor. Ang IoT device ay sumusukat sa distansya, ngunit saan ginagawa ang desisyon? Ang device ba ang nagdedesisyon na ang prutas ay sapat na malapit at nagpapadala ng mensahe upang sabihin sa IoT Hub na i-trigger ang classification? O nagpapadala ba ito ng mga sukat ng distansya at hinahayaan ang IoT Hub na magdesisyon?
+Halimbawa, pag-trigger sa pag-uuri ng larawan gamit ang proximity sensor. Sinusukat ng IoT device ang distansya, pero saan ginagawa ang pagpapasya? Nagpapasya ba ang device na sapat nang malapit ang prutas at nagpapadala ng mensahe para sabihan ang IoT Hub na simulan ang pag-uuri? O nagpapadala ba ito ng mga sukat ng kalapitan at hinahayaang magpasya ang IoT Hub?
 
-Ang sagot sa mga tanong na ito ay - depende. Ang bawat use case ay iba, kaya bilang isang IoT developer, kailangan mong maunawaan ang sistema na iyong binubuo, kung paano ito ginagamit, at ang data na natutukoy.
+Ang sagot sa mga tanong na tulad nito ay: depende. Iba-iba ang bawat sitwasyon, kaya bilang developer ng IoT, kailangan mong maunawaan ang sistemang ginagawa mo, kung paano ito ginagamit, at ang data na natutukoy.
 
-* Kung ang desisyon ay ginagawa ng IoT Hub, kailangan mong magpadala ng maraming sukat ng distansya.
-* Kung magpapadala ka ng masyadong maraming mensahe, tataas ang gastos ng IoT Hub, at ang dami ng bandwidth na kinakailangan ng iyong IoT devices (lalo na sa isang pabrika na may milyun-milyong device). Maaari rin nitong pabagalin ang iyong device.
-* Kung gagawin mo ang desisyon sa device, kakailanganin mong magbigay ng paraan upang i-configure ang device upang ma-fine tune ang makina.
+* Kung IoT Hub ang magpapasya, kailangan mong magpadala ng maraming sukat ng distansya.
+* Kung napakaraming mensahe ang ipapadala mo, tataas ang gastos sa IoT Hub at ang dami ng bandwidth na kailangan ng iyong mga IoT device (lalo na sa pabrikang may milyun-milyong device). Maaari rin nitong pabagalin ang iyong device.
+* Kung sa device ka magpapasya, kakailanganin mong magbigay ng paraan para i-configure ang device at maiayos ang pag-tono sa makina.
 
-## Paggamit ng developer devices upang gayahin ang maraming IoT devices
+## Paggamit ng mga device ng developer para gayahin ang maraming IoT device
 
-Upang mabuo ang iyong prototype, kakailanganin mong gamitin ang iyong IoT dev kit upang kumilos na parang maraming device, nagpapadala ng telemetry at tumutugon sa mga utos.
+Para buuin ang iyong prototype, kakailanganin mong gawing parang maraming device ang iyong IoT dev kit—magpapadala ito ng telemetry at tutugon sa mga command.
 
-### Paggaya ng maraming IoT devices sa isang Raspberry Pi o virtual na IoT hardware
+### Paggaya sa maraming IoT device sa Raspberry Pi o virtual na IoT hardware
 
-Kapag gumagamit ng single-board computer tulad ng Raspberry Pi, maaari kang magpatakbo ng maraming application nang sabay-sabay. Nangangahulugan ito na maaari kang gumaya ng maraming IoT devices sa pamamagitan ng paggawa ng maraming application, isa bawat 'IoT device'. Halimbawa, maaari mong ipatupad ang bawat device bilang isang hiwalay na Python file at patakbuhin ang mga ito sa iba't ibang terminal sessions.
-> 💁 Tandaan na may ilang hardware na hindi gagana kapag ina-access ng maraming application na sabay-sabay na tumatakbo.
-### Pagsasabay ng maraming device sa isang microcontroller
+Kapag gumagamit ng single-board computer gaya ng Raspberry Pi, maaari kang magpatakbo ng maraming application nang sabay-sabay. Nangangahulugan ito na maaari mong gayahin ang maraming IoT device sa pamamagitan ng paggawa ng maraming application, tig-isa para sa bawat 'IoT device'. Halimbawa, maaari mong ipatupad ang bawat device bilang hiwalay na Python file at patakbuhin ang mga ito sa magkakaibang terminal session.
 
-Mas mahirap magsabay ng maraming device sa microcontrollers. Hindi tulad ng single board computers, hindi ka maaaring magpatakbo ng maraming application nang sabay-sabay. Kailangan mong isama ang lahat ng lohika para sa bawat hiwalay na IoT device sa isang application.
+> 💁 Tandaan na maaaring hindi gumana ang ilang hardware kapag ina-access ito ng maraming application na sabay-sabay na tumatakbo.
 
-Narito ang ilang mga mungkahi upang gawing mas madali ang prosesong ito:
+### Paggaya sa maraming device sa microcontroller
 
-* Gumawa ng isa o higit pang klase para sa bawat IoT device - halimbawa, mga klase na tinatawag na `DistanceSensor`, `ClassifierCamera`, `LEDController`. Ang bawat isa ay maaaring magkaroon ng sariling `setup` at `loop` na mga method na tinatawag ng pangunahing `setup` at `loop` na mga function.
-* Pamahalaan ang mga utos sa isang lugar, at idirekta ang mga ito sa kaukulang klase ng device kung kinakailangan.
-* Sa pangunahing `loop` na function, kailangan mong isaalang-alang ang timing para sa bawat iba't ibang device. Halimbawa, kung mayroon kang isang klase ng device na kailangang magproseso tuwing 10 segundo, at isa pang kailangang magproseso tuwing 1 segundo, sa pangunahing `loop` na function gumamit ng 1 segundo na delay. Ang bawat tawag sa `loop` ay nagti-trigger ng kaukulang code para sa device na kailangang magproseso tuwing isang segundo, at gumamit ng counter upang bilangin ang bawat loop, pinoproseso ang ibang device kapag umabot ang counter sa 10 (at i-reset ang counter pagkatapos).
+Mas mahirap gayahin ang maraming device gamit ang mga microcontroller. Hindi tulad ng mga single-board computer, hindi ka makakapagpatakbo ng maraming application nang sabay-sabay; kailangan mong isama sa iisang application ang lahat ng lohika para sa magkakahiwalay na IoT device.
+
+Narito ang ilang mungkahi para mapadali ang prosesong ito:
+
+* Gumawa ng isa o higit pang klase para sa bawat IoT device—halimbawa, mga klaseng tinatawag na `DistanceSensor`, `ClassifierCamera`, `LEDController`. Bawat isa ay maaaring magkaroon ng sarili nitong `setup` at `loop` mga method na tinatawag ng pangunahing `setup` at `loop` mga function.
+* Pangasiwaan ang mga command sa iisang lugar, at ipadala ang mga ito sa nauugnay na klase ng device kung kinakailangan.
+* Sa pangunahing `loop` function, kailangan mong isaalang-alang ang timing para sa bawat magkakaibang device. Halimbawa, kung mayroon kang isang klase ng device na kailangang magproseso kada 10 segundo, at isa pa na kailangang magproseso kada 1 segundo, gumamit ng 1 segundong pagkaantala sa iyong pangunahing `loop` function. Bawat `loop` tawag ay magpapatakbo sa nauugnay na code para sa device na kailangang magproseso bawat segundo. Gumamit ng counter para bilangin ang bawat loop at iproseso ang isa pang device kapag umabot sa 10 ang counter (pagkatapos ay i-reset ang counter).
 
 ## Paglipat sa produksyon
 
-Ang prototype ang magiging batayan ng panghuling production system. Ang ilang mga pagkakaiba kapag lumipat ka sa produksyon ay:
+Magsisilbing batayan ang prototype para sa pinal na sistemang pangproduksyon. Narito ang ilan sa mga pagkakaiba kapag lumipat ka na sa produksyon:
 
-* Mas matibay na mga bahagi - paggamit ng hardware na dinisenyo upang makayanan ang ingay, init, panginginig, at stress sa isang pabrika.
-* Paggamit ng internal na komunikasyon - ang ilang mga bahagi ay direktang magkokonekta nang hindi dumadaan sa cloud, magpapadala lamang ng data sa cloud para maimbak. Kung paano ito gagawin ay depende sa setup ng pabrika, maaaring sa pamamagitan ng direktang komunikasyon, o sa pamamagitan ng pagpapatakbo ng bahagi ng IoT service sa edge gamit ang isang gateway device.
-* Mga opsyon sa configuration - bawat pabrika at use case ay naiiba, kaya ang hardware ay kailangang ma-configure. Halimbawa, ang proximity sensor ay maaaring kailangang makakita ng iba't ibang prutas sa iba't ibang distansya. Sa halip na i-hard code ang distansya para mag-trigger ng classification, mas mainam na gawing configurable ito sa cloud, halimbawa gamit ang device twin.
-* Awtomatikong pagtanggal ng prutas - sa halip na LED para mag-alerto na ang prutas ay hindi pa hinog, awtomatikong tatanggalin ito ng mga device.
+* Matitibay na component — gumamit ng hardware na idinisenyong makatiis sa ingay, init, panginginig at puwersa sa isang pabrika.
+* Gumamit ng panloob na komunikasyon — direktang mag-uusap ang ilan sa mga component para maiwasan ang pagdaan sa cloud; sa cloud lamang ipapadala ang datos para itago. Nakasalalay sa setup ng pabrika kung paano ito gagawin: maaaring direktang komunikasyon, o pagpapatakbo ng bahagi ng serbisyo ng IoT sa edge gamit ang gateway device.
+* Mga opsyon sa configuration — magkakaiba ang bawat pabrika at gamit, kaya kailangang ma-configure ang hardware. Halimbawa, maaaring kailangang makadetekta ang proximity sensor ng iba't ibang prutas sa iba't ibang distansya. Sa halip na i-hard-code ang distansyang magti-trigger sa pag-uuri, dapat itong ma-configure sa pamamagitan ng cloud, halimbawa gamit ang device twin
+* Awtomatikong pagtanggal ng prutas — sa halip na LED na mag-aalerto na hilaw pa ang prutas, awtomatikong aalisin ito ng mga device.
 
-✅ Mag-research: Sa anong iba pang paraan maaaring magkaiba ang production devices mula sa developer kits?
+✅ Magsaliksik: Sa anu-ano pang paraan naiiba ang mga device na ginagamit sa produksyon sa mga developer kit?
 
 ---
 
 ## 🚀 Hamon
 
-Sa araling ito, natutunan mo ang ilang mga konsepto na kailangan mong malaman tungkol sa pagdidisenyo ng IoT system. Balikan ang mga nakaraang proyekto. Paano sila magkasya sa reference architecture na ipinakita sa itaas?
+Sa araling ito, natutuhan mo ang ilan sa mga konseptong kailangan mong malaman tungkol sa pagdidisenyo ng arkitektura ng sistemang IoT. Balikan ang mga naunang proyekto. Paano nauugnay ang mga ito sa reference architecture na ipinakita sa itaas?
 
-Pumili ng isa sa mga proyekto at mag-isip ng disenyo ng mas komplikadong solusyon na pinagsasama ang maraming kakayahan na lampas sa saklaw ng mga proyekto. Gumuhit ng architecture at isipin ang lahat ng mga device at serbisyo na kakailanganin mo.
+Pumili ng isa sa mga proyektong nagawa mo sa ngayon at pag-isipan ang disenyo ng mas masalimuot na solusyon na pinagsasama ang maraming kakayahan, lampas sa mga natalakay sa mga proyekto. Iguhit ang arkitektura at pag-isipan ang lahat ng device at serbisyong kakailanganin mo.
 
-Halimbawa - isang device para sa pagsubaybay sa sasakyan na pinagsasama ang GPS sa mga sensor upang subaybayan ang mga bagay tulad ng temperatura sa isang refrigerated truck, ang oras ng pag-on at pag-off ng makina, at ang pagkakakilanlan ng driver. Ano ang mga device na kasangkot, ang mga serbisyo na ginagamit, ang data na ipinapadala, at ang mga konsiderasyon sa seguridad at privacy?
+Halimbawa — isang device para sa pagsubaybay ng sasakyan na pinagsasama ang GPS at mga sensor para subaybayan ang mga bagay gaya ng temperatura sa isang refrigerated truck, mga oras ng pag-andar at paghinto ng makina, at pagkakakilanlan ng drayber. Anu-anong device at serbisyo ang kasama? Anong datos ang ipinapadala? Ano ang mga dapat isaalang-alang tungkol sa seguridad at privacy?
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng lektura
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Pagsusulit pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Review at Pag-aaral ng Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-* Magbasa pa tungkol sa IoT architecture sa [Azure IoT reference architecture documentation sa Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Magbasa pa tungkol sa device twins sa [understand and use device twins in IoT Hub documentation sa Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Magbasa tungkol sa OPC-UA, isang machine-to-machine communication protocol na ginagamit sa industrial automation sa [OPC-UA page sa Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Magbasa pa tungkol sa arkitektura ng IoT sa [dokumentasyon ng reference architecture ng Azure IoT sa Microsoft Docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Magbasa pa tungkol sa mga device twin sa [dokumentasyon ng pag-unawa at paggamit ng mga device twin sa IoT Hub sa Microsoft Docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Magbasa tungkol sa OPC-UA, isang protocol para sa komunikasyon ng makina sa makina na ginagamit sa industriyal na automation, sa [pahina ng OPC-UA sa Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
-## Takdang Aralin
+## Takdang-Aralin
 
-[Build a fruit quality detector](assignment.md)
+[Bumuo ng detector para sa kalidad ng prutas](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

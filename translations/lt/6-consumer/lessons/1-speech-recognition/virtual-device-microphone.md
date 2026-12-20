@@ -1,17 +1,19 @@
-# Konfigūruokite savo mikrofoną ir garsiakalbius - Virtuali IoT Aparatūra
+# Mikrofono ir garsiakalbių konfigūravimas – virtualioji IoT aparatinė įranga
 
-Virtuali IoT aparatinė įranga naudos prie jūsų kompiuterio prijungtą mikrofoną ir garsiakalbius.
+Virtualioji IoT aparatinė įranga naudos prie kompiuterio prijungtą mikrofoną ir garsiakalbius.
 
-Jei jūsų kompiuteryje nėra įmontuoto mikrofono ir garsiakalbių, turėsite prijungti juos naudodami pasirinktą įrangą, pavyzdžiui:
+Jei kompiuteryje nėra integruoto mikrofono ir garsiakalbių, turėsite prijungti pasirinktą aparatinę įrangą, pavyzdžiui:
 
 * USB mikrofoną
 * USB garsiakalbius
-* Garsiakalbius, įmontuotus jūsų monitoriuje ir prijungtus per HDMI
-* „Bluetooth“ ausines
+* į monitorių integruotus garsiakalbius, prijungtus per HDMI
+* Bluetooth ausines
 
-Vadovaukitės savo įrangos gamintojo instrukcijomis, kad įdiegtumėte ir sukonfigūruotumėte šią įrangą.
+Šią aparatinę įrangą įdiekite ir sukonfigūruokite vadovaudamiesi jos gamintojų instrukcijomis.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

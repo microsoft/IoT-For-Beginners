@@ -1,60 +1,60 @@
-# Ymmärrä kieli
+# Ymmärrä kieltä
 
-![Tämän oppitunnin yhteenveto sketchnotena](../../../../../translated_images/fi/lesson-22.6148ea28500d9e00.webp)
+![Yleiskatsaus oppituntiin sketchnote-kuvana](../../../../../translated_images/fi/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvan tekijä: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Johdanto
 
-Edellisessä oppitunnissa muunsit puheen tekstiksi. Jotta tätä voidaan käyttää älykkään ajastimen ohjelmointiin, koodisi täytyy ymmärtää, mitä sanottiin. Voisit olettaa, että käyttäjä sanoo ennalta määrätyn lauseen, kuten "Aseta 3 minuutin ajastin", ja jäsentää sen saadaksesi selville ajastimen keston. Tämä ei kuitenkaan ole kovin käyttäjäystävällistä. Jos käyttäjä sanoisi "Aseta ajastin 3 minuutiksi", sinä tai minä ymmärtäisimme, mitä hän tarkoittaa, mutta koodisi ei ymmärtäisi, koska se odottaisi ennalta määrättyä lausetta.
+Edellisessä oppitunnissa muunsit puheen tekstiksi. Jotta tätä voitaisiin käyttää älykkään ajastimen ohjelmointiin, koodisi täytyy ymmärtää, mitä sanottiin. Voisit olettaa käyttäjän sanovan vakiomuotoisen lauseen, kuten ”Aseta 3 minuutin ajastin”, ja jäsentää sen selvittääksesi ajastimen keston. Tämä ei kuitenkaan olisi kovin käyttäjäystävällistä. Jos käyttäjä sanoisi ”Aseta ajastin 3 minuutiksi”, sinä tai minä ymmärtäisimme, mitä hän tarkoittaa, mutta koodisi ei ymmärtäisi, sillä se odottaisi vakiomuotoista lausetta.
 
-Tässä kohtaa kielentunnistus astuu kuvaan. Se käyttää tekoälymalleja tekstin tulkitsemiseen ja palauttaa tarvittavat tiedot, esimerkiksi ymmärtäen sekä "Aseta 3 minuutin ajastin" että "Aseta ajastin 3 minuutiksi" tarkoittavan, että tarvitaan ajastin 3 minuutiksi.
+Tässä kohtaa tarvitaan kielen ymmärtämistä: tekoälymallit tulkitsevat tekstiä ja palauttavat tarvittavat tiedot. Esimerkiksi ne pystyvät käsittelemään sekä lauseen ”Aseta 3 minuutin ajastin” että lauseen ”Aseta ajastin 3 minuutiksi” ja ymmärtämään, että ajastimeen tarvitaan 3 minuuttia.
 
-Tässä oppitunnissa opit kielentunnistusmalleista, niiden luomisesta, kouluttamisesta ja käyttämisestä koodissasi.
+Tässä oppitunnissa opit kielen ymmärtämisen malleista sekä niiden luomisesta, kouluttamisesta ja käyttämisestä koodissasi.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [Kielentunnistus](../../../../../6-consumer/lessons/2-language-understanding)
-* [Kielentunnistusmallin luominen](../../../../../6-consumer/lessons/2-language-understanding)
-* [Aikomukset ja entiteetit](../../../../../6-consumer/lessons/2-language-understanding)
-* [Kielentunnistusmallin käyttäminen](../../../../../6-consumer/lessons/2-language-understanding)
+* [Kielen ymmärtäminen](#language-understanding)
+* [Kielen ymmärtämismallin luominen](#create-a-language-understanding-model)
+* [Tarkoitteet ja entiteetit](#intents-and-entities)
+* [Kielen ymmärtämismallin käyttäminen](#use-the-language-understanding-model)
 
-## Kielentunnistus
+## Kielen ymmärtäminen
 
-Ihmiset ovat käyttäneet kieltä viestintään satoja tuhansia vuosia. Viestimme sanoilla, äänillä tai toimilla ja ymmärrämme, mitä sanotaan, sekä sanojen, äänien tai toimien merkityksen että niiden kontekstin. Ymmärrämme vilpittömyyden ja sarkasmin, jolloin samat sanat voivat tarkoittaa eri asioita riippuen äänen sävystä.
+Ihmiset ovat käyttäneet kieltä viestintään satojatuhansia vuosia. Viestimme sanoilla, äänillä tai teoilla ja ymmärrämme sanotun: sekä sanojen, äänten tai tekojen merkityksen että niiden asiayhteyden. Ymmärrämme vilpittömyyden ja sarkasmin, joten samat sanat voivat tarkoittaa eri asioita äänensävystämme riippuen.
 
-✅ Mieti joitakin viimeaikaisia keskustelujasi. Kuinka suuri osa keskustelusta olisi vaikeaa tietokoneelle ymmärtää, koska se vaatii kontekstia?
+✅ Mieti viimeaikaisia keskustelujasi. Kuinka suuri osa keskustelusta olisi tietokoneelle vaikea ymmärtää, koska se edellyttää asiayhteyden tuntemista?
 
-Kielentunnistus, jota kutsutaan myös luonnollisen kielen ymmärtämiseksi, on osa tekoälyn alaa nimeltä luonnollisen kielen käsittely (NLP). Se käsittelee lukemisen ymmärtämistä ja pyrkii ymmärtämään sanojen tai lauseiden yksityiskohtia. Jos käytät ääniavustajaa, kuten Alexaa tai Siriä, olet käyttänyt kielentunnistuspalveluita. Nämä ovat taustalla toimivia tekoälypalveluita, jotka muuntavat "Alexa, soita Taylor Swiftin uusin albumi" tyttäreni tanssimiseksi olohuoneessa hänen suosikkikappaleidensa tahdissa.
+Kielen ymmärtäminen, jota kutsutaan myös luonnollisen kielen ymmärtämiseksi, on osa tekoälyn alaa, jota kutsutaan luonnollisen kielen käsittelyksi (eli NLP:ksi), ja siinä keskitytään luetun ymmärtämiseen eli sanojen ja lauseiden yksityiskohtien ymmärtämiseen. Jos käytät ääniavustajaa, kuten Alexaa tai Siriä, olet käyttänyt kielen ymmärtämisen palveluita. Nämä taustalla toimivat tekoälypalvelut muuntavat lauseen ”Alexa, soita Taylor Swiftin uusin albumi” siihen, että tyttäreni tanssii olohuoneessa lempikappaleidensa tahtiin.
 
-> 💁 Tietokoneet, kaikista edistyksistään huolimatta, ovat vielä kaukana tekstin todellisesta ymmärtämisestä. Kun puhumme kielentunnistuksesta tietokoneiden kanssa, emme tarkoita mitään lähellekään ihmisen viestinnän tasoa, vaan yksinkertaisesti sanojen ottamista ja keskeisten tietojen poimimista.
+> 💁 Tietokoneilla on kaikesta kehityksestään huolimatta vielä pitkä matka siihen, että ne todella ymmärtäisivät tekstiä. Kun puhumme kielen ymmärtämisestä tietokoneiden yhteydessä, emme tarkoita mitään lähellekään ihmisten viestinnän tasoista. Tarkoitamme joidenkin sanojen käsittelyä ja keskeisten tietojen poimimista niistä.
 
-Ihmisenä ymmärrämme kielen ajattelematta sitä sen kummemmin. Jos pyytäisin toista ihmistä "soittamaan Taylor Swiftin uusimman albumin", hän ymmärtäisi vaistomaisesti, mitä tarkoitan. Tietokoneelle tämä on vaikeampaa. Sen täytyisi ottaa sanat, jotka on muunnettu puheesta tekstiksi, ja selvittää seuraavat tiedot:
+Ihmisinä ymmärrämme kieltä juuri ajattelematta asiaa. Jos pyytäisin toista ihmistä ”soittamaan Taylor Swiftin uusimman albumin”, hän ymmärtäisi vaistomaisesti, mitä tarkoitan. Tietokoneelle tämä on vaikeampaa. Sen pitäisi käsitellä puheesta tekstiksi muunnetut sanat ja selvittää niistä seuraavat tiedot:
 
-* Musiikkia täytyy soittaa
-* Musiikki on artistilta Taylor Swift
-* Musiikki on kokonainen albumi, jossa on useita kappaleita järjestyksessä
-* Taylor Swiftillä on useita albumeja, joten ne täytyy järjestää kronologisesti, ja viimeksi julkaistu on se, jota tarvitaan
+* Musiikkia pitää soittaa
+* Musiikin esittäjä on Taylor Swift
+* Kyseessä on useita kappaleita sisältävä kokonainen albumi, jonka kappaleet ovat tietyssä järjestyksessä
+* Taylor Swiftillä on useita albumeita, joten ne täytyy järjestää julkaisujärjestykseen ja valita niistä uusin
 
-✅ Mieti joitakin muita lauseita, joita olet sanonut tehdessäsi pyyntöjä, kuten kahvin tilaamista tai pyytämistä perheenjäseneltä ojentamaan jotain. Yritä jakaa ne osiin, jotka tietokoneen täytyisi poimia ymmärtääkseen lauseen.
+✅ Mieti muita pyyntöjä, joita olet esittänyt, esimerkiksi kahvia tilatessasi tai pyytäessäsi perheenjäsentä ojentamaan jotakin. Yritä jakaa ne tietoihin, jotka tietokoneen pitäisi poimia ymmärtääkseen lauseen.
 
-Kielentunnistusmallit ovat tekoälymalleja, jotka on koulutettu poimimaan tiettyjä yksityiskohtia kielestä ja sitten koulutettu tiettyihin tehtäviin siirto-oppimisen avulla, samalla tavalla kuin koulutit Custom Vision -mallin pienellä joukolla kuvia. Voit ottaa mallin ja kouluttaa sen tekstillä, jonka haluat sen ymmärtävän.
+Kielen ymmärtämismallit ovat tekoälymalleja, jotka koulutetaan poimimaan kielestä tiettyjä tietoja ja sitten tiettyjä tehtäviä varten siirto-oppimisen avulla. Tämä tapahtuu samalla tavalla kuin koulutit Custom Vision -mallin pienellä kuvajoukolla. Voit ottaa mallin ja kouluttaa sitä sitten käyttämällä tekstiä, jonka haluat sen ymmärtävän.
 
-## Kielentunnistusmallin luominen
+## Kielen ymmärtämismallin luominen
 
 ![LUIS-logo](../../../../../translated_images/fi/luis-logo.5cb4f3e88c020ee6.webp)
 
-Voit luoda kielentunnistusmalleja LUIS-palvelulla, joka on Microsoftin kielentunnistuspalvelu ja osa Cognitive Services -palveluita.
+Voit luoda kielen ymmärtämismalleja Microsoftin LUIS-palvelulla. Se on Cognitive Services -palvelukokonaisuuteen kuuluva kielen ymmärtämisen palvelu.
 
-### Tehtävä - luo kirjoitusresurssi
+### Tehtävä – luo luontiresurssi
 
-LUIS-palvelun käyttämiseksi sinun täytyy luoda kirjoitusresurssi.
+LUIS-palvelun käyttämiseksi sinun täytyy luoda luontiresurssi.
 
-1. Käytä seuraavaa komentoa luodaksesi kirjoitusresurssin `smart-timer`-resurssiryhmääsi:
+1. Luo luontiresurssi seuraavalla komennolla omassa `smart-timer` resurssiryhmässäsi:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -65,134 +65,135 @@ LUIS-palvelun käyttämiseksi sinun täytyy luoda kirjoitusresurssi.
                                         --location <location>
     ```
 
-    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmän luomiseen.
+    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmää luodessasi.
 
-    > ⚠️ LUIS ei ole saatavilla kaikilla alueilla, joten jos saat seuraavan virheen:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
     > ```
     >
-    > valitse toinen alue.
+    > valitse jokin muu alue.
 
-    Tämä luo ilmaisen LUIS-kirjoitusresurssin.
+    This will create a free-tier LUIS authoring resource.
 
-### Tehtävä - luo kielentunnistussovellus
+### Tehtävä – luo kielen ymmärtämissovellus
 
-1. Avaa LUIS-portaali osoitteessa [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) selaimessasi ja kirjaudu sisään samalla tilillä, jota olet käyttänyt Azureen.
+1. Avaa selaimessasi LUIS-portaali osoitteessa [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) ja kirjaudu sisään samalla tilillä, jota olet käyttänyt Azuren kanssa.
 
-1. Seuraa dialogin ohjeita valitaksesi Azure-tilauksesi ja valitse sitten juuri luomasi `smart-timer-luis-authoring`-resurssi.
+1. Valitse valintaikkunan ohjeiden mukaisesti Azure-tilauksesi ja valitse sitten `smart-timer-luis-authoring` juuri luomasi resurssi.
 
-1. *Keskustelusovellukset*-listasta valitse **Uusi sovellus** -painike luodaksesi uuden sovelluksen. Nimeä uusi sovellus `smart-timer` ja aseta *Kulttuuri* kieleksesi.
+1. Valitse *Conversation apps* -luettelosta **New app** -painike luodaksesi uuden sovelluksen. Anna uudelle sovellukselle nimeksi `smart-timer`ja aseta *Culture* kieleksesi.
 
-    > 💁 Ennustamisresurssille on kenttä. Voit luoda toisen resurssin pelkästään ennustamista varten, mutta ilmainen kirjoitusresurssi sallii 1 000 ennustetta kuukaudessa, mikä riittää kehitykseen, joten voit jättää tämän kentän tyhjäksi.
+    > 💁 Tässä on kenttä ennusteresurssia varten. Voit luoda toisen resurssin pelkästään ennustamista varten, mutta maksuton luontiresurssi sallii 1 000 ennustetta kuukaudessa, minkä pitäisi riittää kehitystyöhön, joten voit jättää kentän tyhjäksi.
 
-1. Lue opas, joka ilmestyy sovelluksen luomisen jälkeen, saadaksesi käsityksen vaiheista, jotka sinun täytyy tehdä kielentunnistusmallin kouluttamiseksi. Sulje opas, kun olet valmis.
+1. Lue sovelluksen luomisen jälkeen näkyviin tuleva opas, jotta ymmärrät kielen ymmärtämismallin kouluttamiseen tarvittavat vaiheet. Sulje opas, kun olet valmis.
 
-## Aikomukset ja entiteetit
+## Tarkoitteet ja entiteetit
 
-Kielentunnistus perustuu *aikomuksiin* ja *entiteetteihin*. Aikomukset ovat sanojen tarkoitus, esimerkiksi musiikin soittaminen, ajastimen asettaminen tai ruoan tilaaminen. Entiteetit ovat se, mihin aikomus viittaa, kuten albumi, ajastimen kesto tai ruoan tyyppi. Jokaisella mallin tulkitsemalla lauseella tulisi olla vähintään yksi aikomus ja mahdollisesti yksi tai useampi entiteetti.
+Kielen ymmärtäminen perustuu *tarkoitteisiin* ja *entiteetteihin*. Tarkoitteet kuvaavat sanojen tarkoitusta, kuten musiikin soittamista, ajastimen asettamista tai ruoan tilaamista. Entiteetit ovat asioita, joihin tarkoitteessa viitataan, kuten albumi, ajastimen kesto tai ruoan tyyppi. Jokaisella mallin tulkitsemalla lauseella pitäisi olla vähintään yksi tarkoite ja haluttaessa yksi tai useampi entiteetti.
 
 Esimerkkejä:
 
-| Lause                                                | Aikomus          | Entiteetit                                 |
-| ---------------------------------------------------- | ---------------- | ------------------------------------------ |
-| "Soita Taylor Swiftin uusin albumi"                 | *soita musiikkia* | *Taylor Swiftin uusin albumi*              |
-| "Aseta 3 minuutin ajastin"                          | *aseta ajastin*   | *3 minuuttia*                              |
-| "Peruuta ajastimeni"                                | *peruuta ajastin* | Ei mitään                                  |
-| "Tilaa 3 suurta ananaspizzaa ja caesar-salaatti"    | *tilaa ruokaa*    | *3 suurta ananaspizzaa*, *caesar-salaatti* |
+| Lause                                            | Tarkoite           | Entiteetit                                   |
+| --------------------------------------------------- | ---------------- | ------------------------------------------ |
+| ”Soita Taylor Swiftin uusin albumi”             | *soita musiikkia*     | *Taylor Swiftin uusin albumi*         |
+| ”Aseta 3 minuutin ajastin”                              | *aseta ajastin*    | *3 minuuttia*                                |
+| ”Peruuta ajastimeni”                                   | *peruuta ajastin* | Ei mitään                                       |
+| ”Tilaa 3 isoa ananaspizzaa ja caesarsalaatti” | *tilaa ruokaa*     | *3 isoa ananaspizzaa*, *caesarsalaatti* |
 
-✅ Lauseiden, joita mietit aiemmin, mitä olisi niiden aikomus ja entiteetit?
+✅ Mitä aiemmin miettimiesi lauseiden tarkoite ja mahdolliset entiteetit olisivat?
 
-LUIS-mallin kouluttamiseksi ensin määritetään entiteetit. Nämä voivat olla ennalta määrätty lista termejä tai opittuja tekstistä. Esimerkiksi voit tarjota ennalta määrätyn listan ruokia valikostasi, jossa on variaatioita (tai synonyymejä) jokaiselle sanalle, kuten *munakoiso* ja *aubergine* synonyymeinä *aubergine*-sanalle. LUIS sisältää myös valmiita entiteettejä, joita voidaan käyttää, kuten numerot ja sijainnit.
+LUIS-mallin kouluttamiseksi määrität ensin entiteetit. Ne voivat olla kiinteä termiluettelo tai ne voidaan oppia tekstistä. Voit esimerkiksi antaa kiinteän luettelon ruokalistasi ruoista ja niiden muunnelmista (eli synonyymeistä) kuten *munakoiso* ja *aubergine* sanan *aubergine*. LUIS sisältää myös valmiita entiteettejä, joita voi käyttää, kuten lukuja ja sijainteja.
 
-Ajastimen asettamiseksi voisit käyttää yhtä entiteettiä, joka hyödyntää valmiita numeroentiteettejä ajan määrittämiseen, ja toista entiteettiä yksiköille, kuten minuutit ja sekunnit. Jokaisella yksiköllä olisi useita variaatioita kattamaan yksikkö- ja monikkomuodot - kuten minuutti ja minuutit.
+Ajastimen asettamista varten voisit käyttää yhtä entiteettiä, joka hyödyntää ajan ilmaisemiseen valmista luku-entiteettiä, ja toista entiteettiä yksiköille, kuten minuuteille ja sekunneille. Jokaisella yksiköllä olisi useita muunnelmia yksikkö- ja monikkomuotojen kattamiseksi, kuten minute ja minutes.
 
-Kun entiteetit on määritelty, luodaan aikomukset. Nämä opitaan mallin avulla esimerkkilauseiden perusteella, joita tarjoat (tunnetaan nimellä *utterances*). Esimerkiksi *aseta ajastin* -aikomukselle voisit tarjota seuraavat lauseet:
+Kun entiteetit on määritetty, luot tarkoitteet. Malli oppii ne antamiesi esimerkkilauseiden perusteella. Näitä lauseita kutsutaan (ilmauksiksi). Esimerkiksi *aseta ajastin* -tarkoitteelle voisit antaa seuraavat lauseet:
 
-* `aseta 1 sekunnin ajastin`
-* `aseta ajastin 1 minuutiksi ja 12 sekunniksi`
-* `aseta ajastin 3 minuutiksi`
-* `aseta 9 minuutin 30 sekunnin ajastin`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Sitten kerrot LUIS:lle, mitkä osat näistä lauseista vastaavat entiteettejä:
+Määritä sen jälkeen LUIS-palvelussa, mitkä näiden lauseiden osat vastaavat entiteettejä:
 
-![Lause "aseta ajastin 1 minuutiksi ja 12 sekunniksi" jaettuna entiteetteihin](../../../../../translated_images/fi/sentence-as-intent-entities.301401696f992259.webp)
+![Lause ”aseta ajastin 1 minuutiksi ja 12 sekunniksi” jaettuna entiteetteihin](../../../../../translated_images/fi/sentence-as-intent-entities.301401696f992259.webp)
 
-Lause `aseta ajastin 1 minuutiksi ja 12 sekunniksi` sisältää aikomuksen `aseta ajastin`. Siinä on myös 2 entiteettiä, joilla on 2 arvoa:
+Lauseella `set a timer for 1 minute and 12 seconds` on tarkoite `set timer`. Siinä on myös 2 entiteettiä, joilla kummallakin on 2 arvoa:
 
-|            | aika | yksikkö |
-| ---------- | ---: | ------- |
-| 1 minuutti | 1    | minuutti |
+|            | aika | yksikkö   |
+| ---------- | ---: | ------ |
+| 1 minuutti   | 1    | minuutti |
 | 12 sekuntia | 12   | sekunti |
 
-Hyvän mallin kouluttamiseksi tarvitset monipuolisen joukon erilaisia esimerkkilauseita kattamaan monet eri tavat, joilla joku voisi pyytää samaa asiaa.
+Hyvän mallin kouluttamiseksi tarvitset erilaisia esimerkkilauseita, jotka kattavat ne monet eri tavat, joilla joku saattaa pyytää samaa asiaa.
 
-> 💁 Kuten minkä tahansa tekoälymallin kohdalla, mitä enemmän dataa ja mitä tarkempaa dataa käytät koulutukseen, sitä parempi malli.
+> 💁 Kuten minkä tahansa tekoälymallin kohdalla, mitä enemmän ja mitä tarkempaa dataa käytät kouluttamiseen, sitä parempi malli on.
 
-✅ Mieti eri tapoja, joilla voisit pyytää samaa asiaa ja odottaa ihmisen ymmärtävän.
+✅ Mieti erilaisia tapoja pyytää samaa asiaa niin, että odotat ihmisen ymmärtävän pyyntösi.
 
-### Tehtävä - lisää entiteetit kielentunnistusmalleihin
+### Tehtävä – lisää entiteettejä kielen ymmärtämismalleihin
 
-Ajastinta varten sinun täytyy lisätä 2 entiteettiä - yksi ajan yksikölle (minuutit tai sekunnit) ja yksi minuuttien tai sekuntien määrälle.
+Ajastinta varten sinun täytyy lisätä 2 entiteettiä: yksi ajan yksikölle (minuuteille tai sekunneille)ja toinen minuuttien tai sekuntien määrälle.
 
-Voit löytää ohjeet LUIS-portaalin käyttämiseen [Microsoft Docsin LUIS-portaalin pikaoppaasta](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Ohjeet LUIS-portaalin käyttämiseen löytyvät [Microsoft Learnin dokumentaatiosta: Quickstart: Build your app in LUIS portal](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. LUIS-portaalista valitse *Entiteetit*-välilehti ja lisää *numero*-valmiiksi rakennettu entiteetti valitsemalla **Lisää valmiiksi rakennettu entiteetti** -painike ja valitsemalla *numero* listasta.
+1. Valitse LUIS-portaalissa *Entities* -välilehti ja lisää *number* valmis entiteetti valitsemalla **Add prebuilt entity** -painike ja valitsemalla sitten *number* luettelosta.
 
-1. Luo uusi entiteetti ajan yksikölle käyttämällä **Luo**-painiketta. Nimeä entiteetti `ajan yksikkö` ja aseta tyyppi *Lista*. Lisää arvot `minuutti` ja `sekunti` *Normalisoidut arvot* -listaan ja lisää yksikkö- ja monikkomuodot *synonyymit*-listaan. Paina `return` jokaisen synonyymin lisäämisen jälkeen lisätäksesi sen listaan.
+1. Luo ajan yksikölle uusi entiteetti käyttämällä **Create** -painiketta. Anna entiteetille nimeksi `time unit` ja määritä sen tyypiksi *List*. Lisää arvot `minute` ja `second` luetteloon *Normalized values* ja lisää yksikkö- ja monikkomuodot *synonyms* -luetteloon. Lisää synonyymi luetteloon painamalla `return` kunkin synonyymin lisäämisen jälkeen.
 
     | Normalisoitu arvo | Synonyymit        |
-    | ----------------- | ----------------- |
-    | minuutti          | minuutti, minuutit |
+    | ---------------- | --------------- |
+    | minuutti           | minuutti, minuutit |
     | sekunti           | sekunti, sekunnit |
 
-### Tehtävä - lisää aikomukset kielentunnistusmalleihin
+### Tehtävä – lisää tarkoitteita kielen ymmärtämismalleihin
 
-1. *Aikomukset*-välilehdeltä valitse **Luo**-painike luodaksesi uuden aikomuksen. Nimeä tämä aikomus `aseta ajastin`.
+1. Valitse *Intents* -välilehdeltä **Create** -painike luodaksesi uuden tarkoitteen. Anna tarkoitteelle nimeksi `set timer`.
 
-1. Esimerkeissä syötä erilaisia tapoja asettaa ajastin käyttäen sekä minuutteja, sekunteja että minuutteja ja sekunteja yhdistettynä. Esimerkkejä voisivat olla:
+1. Kirjoita esimerkkeihin erilaisia tapoja asettaa ajastin minuuteilla, sekunneilla tai niiden yhdistelmillä. Esimerkkejä:
 
-    * `aseta 1 sekunnin ajastin`
-    * `aseta 4 minuutin ajastin`
-    * `aseta neljän minuutin kuuden sekunnin ajastin`
-    * `aseta 9 minuutin 30 sekunnin ajastin`
-    * `aseta ajastin 1 minuutiksi ja 12 sekunniksi`
-    * `aseta ajastin 3 minuutiksi`
-    * `aseta ajastin 3 minuutiksi ja 1 sekunniksi`
-    * `aseta ajastin kolmeksi minuutiksi ja yhdeksi sekunniksi`
-    * `aseta ajastin 1 minuutiksi ja 1 sekunniksi`
-    * `aseta ajastin 30 sekunniksi`
-    * `aseta ajastin 1 sekunniksi`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Vaihtele numerot sanoina ja numeromuotoina, jotta malli oppii käsittelemään molempia.
+    Käytä vuorotellen sanoina kirjoitettuja ja numeroin ilmaistuja lukuja, jotta malli oppii käsittelemään molempia.
 
-1. Kun syötät jokaisen esimerkin, LUIS alkaa tunnistaa entiteettejä ja alleviivaa ja merkitsee ne.
+1. Kun lisäät esimerkkejä, LUIS alkaa tunnistaa entiteettejä ja alleviivaa sekä merkitsee löytämänsä entiteetit.
 
-    ![Esimerkit, joissa numerot ja ajan yksiköt alleviivattu LUIS:n toimesta](../../../../../translated_images/fi/luis-intent-examples.25716580b2d2723c.webp)
+    ![Esimerkkejä, joissa LUIS on alleviivannut luvut ja ajan yksiköt](../../../../../translated_images/fi/luis-intent-examples.25716580b2d2723c.webp)
 
-### Tehtävä - kouluta ja testaa malli
+### Tehtävä – kouluta ja testaa malli
 
-1. Kun entiteetit ja aikomukset on määritetty, voit kouluttaa mallin käyttämällä **Kouluta**-painiketta ylävalikossa. Valitse tämä painike, ja mallin pitäisi kouluttautua muutamassa sekunnissa. Painike on harmaana koulutuksen aikana ja aktivoituu uudelleen, kun koulutus on valmis.
+1. Kun entiteetit ja tarkoitteet on määritetty, voit kouluttaa mallin ylävalikon **Train** -painikkeella. Napsauta painiketta, niin malli koulutetaan muutamassa sekunnissa. Painike näkyy harmaana koulutuksen aikana ja aktivoituu uudelleen, kun koulutus on valmis.
 
-1. Valitse **Testaa**-painike ylävalikosta testataksesi kielentunnistusmallia. Syötä teksti, kuten `aseta ajastin 5 minuutiksi ja 4 sekunniksi`, ja paina return. Lause ilmestyy laatikkoon tekstikentän alle, johon kirjoitit sen, ja sen alapuolella näkyy *paras aikomus*, eli aikomus, joka tunnistettiin suurimmalla todennäköisyydellä. Tämän pitäisi olla `aseta ajastin`. Aikomuksen nimi seuraa todennäköisyysprosenttia siitä, että tunnistettu aikomus oli oikea.
+1. Valitse ylävalikosta **Test** -painike testataksesi kielen ymmärtämismallia. Kirjoita esimerkiksi `set a timer for 5 minutes and 4 seconds` ja paina rivinvaihtonäppäintä. Lause näkyy kirjoituskentän alapuolella olevassa ruudussa, ja sen alla näkyy *paras tarkoite*, eli todennäköisimmin tunnistettu tarkoite. Sen pitäisi olla `set timer`. Tarkoitteen nimen perässä näkyy todennäköisyys sille, että tunnistettu tarkoite on oikea.
 
-1. Valitse **Tarkastele**-vaihtoehto nähdäksesi tulosten erittelyn. Näet parhaan aikomuksen todennäköisyysprosentin sekä listat tunnistetuista entiteeteistä.
+1. Valitse **Inspect** -vaihtoehto nähdäksesi tulosten erittelyn. Näet parhaan pistemäärän saaneen tarkoitteen ja sen prosentuaalisen todennäköisyyden sekä luettelot tunnistetuista entiteeteistä.
 
-1. Sulje *Testaa*-paneeli, kun olet valmis testaamaan.
+1. Sulje *Test* -ruutu, kun olet suorittanut testauksen.
 
-### Tehtävä - julkaise malli
+### Tehtävä – julkaise malli
 
-Jotta voit käyttää tätä mallia koodista, sinun täytyy julkaista se. Julkaistaessa LUIS:sta voit julkaista joko testausympäristöön tai tuotantoympäristöön. Tässä oppitunnissa testausympäristö riittää.
+Jotta voit käyttää tätä mallia koodista, sinun täytyy julkaista se. Kun julkaiset mallin LUIS-palvelusta, voit julkaista sen joko testaukseen tarkoitettuun esiversioympäristöön tai täysimääräiseen julkaisuun tarkoitettuun tuotantoympäristöön. Tässä oppitunnissa esiversioympäristö riittää.
 
-1. LUIS-portaalista valitse **Julkaise**-painike ylävalikosta.
+1. Valitse LUIS-portaalissa **Publish** -painike ylävalikosta.
 
-1. Varmista, että *Testauspaikka* on valittuna, ja valitse **Valmis**. Näet ilmoituksen, kun sovellus on julkaistu.
+1. Varmista, että *Staging slot* on valittuna, ja valitse sitten **Done**. Näet ilmoituksen, kun sovellus on julkaistu.
 
-1. Voit testata tätä käyttämällä curl-komentoa. Curl-komennon rakentamiseen tarvitset kolme arvoa - päätepisteen, sovelluksen tunnuksen (App ID) ja API-avaimen. Nämä löytyvät **HALLINTA**-välilehdeltä, jonka voit valita ylävalikosta.
+1. Voit testata tätä curl-komennolla. Curl-komennon muodostamiseen tarvitset kolme arvoa: päätepisteen, sovelluksen tunnuksen (App ID) ja API-avaimen. Nämä löytyvät ylävalikosta valittavalta **MANAGE** -välilehdeltä.
 
-    1. *Asetukset*-osiosta kopioi sovelluksen tunnus
-1. Valitse *Azure Resources* -osiosta *Authoring Resource* ja kopioi *Primary Key* ja *Endpoint URL*.
+    1. Kopioi *Settings* -osiosta App ID
+
+    1. Valitse *Azure Resources* -osiosta *Authoring Resource*, ja kopioi *Primary Key* ja *Endpoint URL*
 
 1. Suorita seuraava curl-komento komentokehotteessa tai terminaalissa:
 
@@ -206,15 +207,15 @@ Jotta voit käyttää tätä mallia koodista, sinun täytyy julkaista se. Julkai
           --data-urlencode "query=<sentence>"
     ```
 
-    Korvaa `<endpoint url>` *Azure Resources* -osiosta kopioidulla Endpoint URL:lla.
+    Korvaa `<endpoint url>` Azure Resources *-osion Endpoint URL -arvolla* .
 
-    Korvaa `<app id>` *Settings*-osiosta löytyvällä App ID:llä.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Korvaa `<primary key>` *Azure Resources* -osiosta kopioidulla Primary Key:llä.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Korvaa `<sentence>` lauseella, jota haluat testata.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Tämän kutsun tuloksena saadaan JSON-dokumentti, joka sisältää kyselyn, parhaan intentin ja listan entiteeteistä tyypeittäin jaoteltuna.
+1. Tämän kutsun tulosteena on JSON-asiakirja, jossa kuvataan kysely, tärkein intentio ja tyypin mukaan jaoteltu entiteettiluettelo.
 
     ```JSON
     {
@@ -247,35 +248,35 @@ Jotta voit käyttää tätä mallia koodista, sinun täytyy julkaista se. Julkai
     }
     ```
 
-    Yllä oleva JSON saatiin kyselyllä `set a timer for 45 minutes and 12 seconds`:
+    Yllä oleva JSON saatiin tekemällä kysely käyttäen `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` oli paras intentti 97 % todennäköisyydellä.
-    * Kaksi *number*-entiteettiä havaittiin: `45` ja `12`.
-    * Kaksi *time-unit*-entiteettiä havaittiin: `minute` ja `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
-## Kielen ymmärtämismallin käyttö
+## Käytä luonnollisen kielen ymmärtämismallia
 
-Kun LUIS-malli on julkaistu, sitä voidaan kutsua koodista. Aiemmissa oppitunneissa olet käyttänyt IoT Hubia pilvipalveluiden kanssa viestimiseen, telemetrian lähettämiseen ja komentojen vastaanottamiseen. Tämä on hyvin asynkronista – kun telemetria lähetetään, koodi ei odota vastausta, ja jos pilvipalvelu on alhaalla, et tiedä siitä.
+Julkaisemisen jälkeen LUIS-mallia voidaan kutsua koodista. Aiemmissa oppitunneissa olet käyttänyt IoT Hubia viestintään pilvipalveluiden kanssa: telemetrian lähettämiseen ja komentojen kuuntelemiseen. Tämä on hyvin asynkronista – telemetrian lähettämisen jälkeen koodisi ei odota vastausta, etkä tietäisi, jos pilvipalvelu ei ole käytettävissä.
 
-Älykkäälle ajastimelle haluamme vastauksen heti, jotta voimme kertoa käyttäjälle, että ajastin on asetettu, tai ilmoittaa, että pilvipalvelut eivät ole käytettävissä. Tätä varten IoT-laitteemme kutsuu verkkopäätettä suoraan sen sijaan, että luottaisi IoT Hubiin.
+Älykkään ajastimen tapauksessa haluamme vastauksen heti, jotta voimme kertoa käyttäjälle, että ajastin on asetettu, tai ilmoittaa, etteivät pilvipalvelut ole käytettävissä. Tätä varten IoT-laitteemme kutsuu suoraan verkon päätepistettä sen sijaan, että käyttäisi IoT Hubia.
 
-Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta koodia eri tyyppisellä laukaisimella – HTTP-laukaisulla. Tämä mahdollistaa sen, että funktiosovelluksesi kuuntelee REST-pyyntöjä ja vastaa niihin. Tämä funktio toimii REST-päätteenä, jota laitteesi voi kutsua.
+Sen sijaan, että kutsuisit LUISia IoT-laitteesta, voit käyttää palvelimetonta koodia, jossa on toisenlainen käynnistin – HTTP-käynnistin. Näin funktiosovelluksesi voi kuunnella REST-pyyntöjä ja vastata niihin. Tämä funktio toimii REST-päätepisteenä, jota laitteesi voi kutsua.
 
-> 💁 Vaikka voit kutsua LUIS:ia suoraan IoT-laitteestasi, on parempi käyttää esimerkiksi palvelutonta koodia. Näin, kun haluat vaihtaa kutsuttavaa LUIS-sovellusta, esimerkiksi kun koulutat paremman mallin tai koulutat mallin eri kielellä, sinun tarvitsee päivittää vain pilvikoodisi, eikä uudelleenasentaa koodia mahdollisesti tuhansiin tai miljooniin IoT-laitteisiin.
+> 💁 Vaikka voit kutsua LUISia suoraan IoT-laitteestasi, on parempi käyttää esimerkiksi palvelimetonta koodia. Näin sinun tarvitsee päivittää vain pilvikoodisi, kun haluat vaihtaa kutsuttavaa LUIS-sovellusta – esimerkiksi koulutettuasi paremman mallin tai mallin toisella kielellä. Koodia ei tarvitse ottaa uudelleen käyttöön mahdollisesti tuhansissa tai miljoonissa IoT-laitteissa.
 
-### Tehtävä – luo palveluton funktiosovellus
+### Tehtävä – luo palvelimeton funktiosovellus
 
-1. Luo Azure Functions -sovellus nimeltä `smart-timer-trigger` ja avaa se VS Codessa.
+1. Luo Azure Functions -sovellus nimeltä `smart-timer-trigger`ja avaa se VS Codessa
 
-1. Lisää tähän sovellukseen HTTP-laukaisin nimeltä `speech-trigger` käyttämällä seuraavaa komentoa VS Coden terminaalissa:
+1. Lisää tähän sovellukseen HTTP-käynnistin nimeltä `speech-trigger` suorittamalla seuraava komento VS Coden päätteen sisältä:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Tämä luo HTTP-laukaisimen nimeltä `text-to-timer`.
+    Tämä luo HTTP-käynnistimen nimeltä `text-to-timer`.
 
-1. Testaa HTTP-laukaisinta suorittamalla funktiosovellus. Kun se suoritetaan, näet päätteen luettelossa:
+1. Testaa HTTP-käynnistin suorittamalla funktiosovellus. Kun se on käynnissä, näet päätepisteen tulosteessa:
 
     ```output
     Functions:
@@ -283,33 +284,33 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Testaa tätä lataamalla [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) selaimessasi.
+    Testaa tämä avaamalla [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-osoite selaimessasi.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
     ```
 
-### Tehtävä – käytä kielen ymmärtämismallia
+### Tehtävä – käytä luonnollisen kielen ymmärtämismallia
 
-1. LUIS:n SDK on saatavilla Pip-pakettina. Lisää seuraava rivi `requirements.txt`-tiedostoon lisätäksesi riippuvuuden tähän pakettiin:
+1. LUISin SDK on saatavilla Pip-pakettina. Lisää seuraava rivi `requirements.txt` tiedostoon lisätäksesi riippuvuuden tähän pakettiin:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Varmista, että VS Coden terminaalissa on aktivoitu virtuaaliympäristö, ja suorita seuraava komento Pip-pakettien asentamiseksi:
+1. Varmista, että VS Coden päätteessä on virtuaaliympäristö aktivoituna, ja asenna Pip-paketit seuraavalla komennolla:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Jos saat virheitä, saatat joutua päivittämään pipin seuraavalla komennolla:
+    > 💁 Jos saat virheitä, sinun on ehkä päivitettävä pip seuraavalla komennolla:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Lisää uusia merkintöjä `local.settings.json`-tiedostoon LUIS API Key:lle, Endpoint URL:lle ja App ID:lle, jotka löytyvät LUIS-portaalin **MANAGE**-välilehdeltä:
+1. Lisää uusia merkintöjä tiedostoon `local.settings.json` LUISin API-avaimelle, päätepisteen URL-osoitteelle ja sovellustunnukselle, jotka löydät LUIS-portaalin **HALLINTA** -välilehdeltä:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Korvaa `<endpoint url>` *Azure Resources* -osion Endpoint URL:lla **MANAGE**-välilehdeltä. Tämä on muotoa `https://<location>.api.cognitive.microsoft.com/`.
+    Korvaa `<endpoint url>` päätepisteen URL-osoitteella, joka löytyy *Azure-resurssit* -osiosta **HALLINTA** -välilehdeltä. Tämä on `https://<location>.api.cognitive.microsoft.com/`.
 
-    Korvaa `<app id>` *Settings*-osion App ID:llä **MANAGE**-välilehdeltä.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Korvaa `<primary key>` *Azure Resources* -osion Primary Key:llä **MANAGE**-välilehdeltä.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Lisää seuraavat tuonnit `__init__.py`-tiedostoon:
+1. Lisää seuraavat tuonnit tiedostoon `__init__.py` :
 
     ```python
     import json
@@ -332,9 +333,9 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Tämä tuo joitakin järjestelmäkirjastoja sekä kirjastot LUIS:n kanssa vuorovaikuttamiseen.
+    Tämä tuo joitakin järjestelmäkirjastoja sekä LUISin kanssa vuorovaikuttamiseen tarvittavat kirjastot.
 
-1. Poista `main`-metodin sisältö ja lisää seuraava koodi:
+1. Poista tiedoston `main` metodin sisältö ja lisää seuraava koodi:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Tämä lataa `local.settings.json`-tiedostoon lisäämäsi arvot LUIS-sovelluksellesi, luo tunnistetieto-olion API-avaimellasi ja sitten LUIS-asiakasolion vuorovaikuttamiseen LUIS-sovelluksesi kanssa.
+    Tämä lataa LUIS-sovelluksesi arvot `local.settings.json` tiedostosta, luo tunnistetieto-olion API-avaimellasi ja luo sitten LUIS-asiakasolion, jolla voit käyttää LUIS-sovellustasi.
 
-1. Tämä HTTP-laukaisin kutsutaan JSON-muotoisella tekstillä, jossa teksti on ominaisuudessa nimeltä `text`. Seuraava koodi hakee arvon HTTP-pyynnön rungosta ja kirjaa sen konsoliin. Lisää tämä koodi `main`-funktioon:
+1. Tätä HTTP-käynnistintä kutsutaan välittämällä ymmärrettävä teksti JSON-muodossa, ominaisuudessa nimeltä `text`. Seuraava koodi poimii arvon HTTP-pyynnön rungosta ja kirjaa sen konsoliin. Lisää tämä koodi `main` funktioon:
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     logging.info(f'Request - {text}')
     ```
 
-1. Ennusteita pyydetään LUIS:lta lähettämällä ennustepyyntö – JSON-dokumentti, joka sisältää ennustettavan tekstin. Luo tämä seuraavalla koodilla:
+1. LUISilta pyydetään ennusteita lähettämällä ennustepyyntö – JSON-asiakirja, joka sisältää ennustettavan tekstin. Luo pyyntö seuraavalla koodilla:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Tämä pyyntö voidaan sitten lähettää LUIS:lle käyttämällä sovelluksesi julkaistua staging-paikkaa:
+1. Pyyntö voidaan sitten lähettää LUISille käyttämällä esituotantopaikkaa, johon sovelluksesi julkaistiin:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Ennustevastaus sisältää parhaan intentin – intentin, jolla on korkein ennustepistemäärä, sekä entiteetit. Jos paras intentti on `set timer`, entiteeteistä voidaan lukea ajastimen tarvitsema aika:
+1. Ennustevastaus sisältää tärkeimmän intention eli intention, jolla on suurin ennustepistemäärä, sekä entiteetit. Jos tärkein intentio on `set timer`, entiteeteistä voidaan selvittää ajastimeen tarvittava aika:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
         total_seconds = 0
     ```
 
-    `number`-entiteetit ovat kokonaislukujen taulukko. Esimerkiksi, jos sanoit *"Set a four minute 17 second timer."*, `number`-taulukko sisältää kaksi kokonaislukua – 4 ja 17.
+    Entiteetit `number` ovat numeroita sisältävä taulukko. Jos esimerkiksi sanoit *"Aseta neljän minuutin ja 17 sekunnin ajastin."*, niin `number` -taulukossa on kaksi kokonaislukua: 4 ja 17.
 
-    `time unit` -entiteetit ovat merkkijonojen taulukoiden taulukko, jossa jokainen aikayksikkö on yksittäisenä taulukkona. Esimerkiksi, jos sanoit *"Set a four minute 17 second timer."*, `time unit` -taulukko sisältää kaksi yksittäistä arvoa sisältävää taulukkoa – `['minute']` ja `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    JSON-versio näistä entiteeteistä lauseelle *"Set a four minute 17 second timer."* on:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     }
     ```
 
-    Tämä koodi määrittelee myös kokonaisajan ajastimelle sekunteina. Tämä täytetään entiteettien arvoilla.
+    Tässä koodissa määritetään myös ajastimen kokonaisaika sekunteina. Se muodostetaan entiteettien arvoista.
 
-1. Entiteetit eivät ole linkitettyjä, mutta voimme tehdä niistä joitakin oletuksia. Ne ovat puheessa esiintymisjärjestyksessä, joten taulukon sijaintia voidaan käyttää määrittämään, mikä numero vastaa mitäkin aikayksikköä. Esimerkiksi:
+1. Entiteetit eivät ole yhteydessä toisiinsa, mutta voimme tehdä niistä joitakin oletuksia. Ne ovat puhujan sanomassa järjestyksessä, joten taulukon sijainnin avulla voidaan päätellä, mikä luku vastaa mitäkin aikayksikköä. Esimerkiksi:
 
-    * *"Set a 30 second timer"* – tässä on yksi numero, `30`, ja yksi aikayksikkö, `second`, joten yksittäinen numero vastaa yksittäistä aikayksikköä.
-    * *"Set a 2 minute and 30 second timer"* – tässä on kaksi numeroa, `2` ja `30`, ja kaksi aikayksikköä, `minute` ja `second`, joten ensimmäinen numero vastaa ensimmäistä aikayksikköä (2 minuuttia) ja toinen numero toista aikayksikköä (30 sekuntia).
+    * *"Aseta 30 sekunnin ajastin"* – siinä on yksi luku, `30`ja yksi aikayksikkö, `second` joten yksittäinen luku vastaa yksittäistä aikayksikköä.
+    * *"Aseta 2 minuutin ja 30 sekunnin ajastin"* – siinä on kaksi lukua, `2` ja `30`sekä kaksi aikayksikköä, `minute` ja `second` joten ensimmäinen luku vastaa ensimmäistä aikayksikköä (2 minuuttia)ja toinen luku toista aikayksikköä (30 sekuntia).
 
-    Seuraava koodi hakee `number`-entiteettien määrän ja käyttää sitä poimiakseen ensimmäisen kohteen jokaisesta taulukosta, sitten toisen ja niin edelleen. Lisää tämä `if`-lohkon sisään.
+    Seuraava koodi selvittää lukuentiteettien alkioiden määrän ja poimii sen avulla jokaisesta taulukosta ensin ensimmäisen alkion, sitten toisen ja niin edelleen. Lisää tämä `if` lohkon sisään.
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
         time_unit = time_units[i][0]
     ```
 
-    Lauseelle *"Set a four minute 17 second timer."* tämä silmukka suoritetaan kahdesti, antaen seuraavat arvot:
+    Kun sanot *"Aseta neljän minuutin ja 17 sekunnin ajastin."*, silmukka suoritetaan kahdesti, ja arvot ovat seuraavat:
 
-    | silmukkakerta | `number` | `time_unit` |
-    | -------------: | -------: | ----------- |
-    | 0              | 4        | minute      |
-    | 1              | 17       | second      |
+    | loop count | `number` | `time_unit` |
+    | ---------: | -------: | ----------- |
+    | 0          | 4        | minute      |
+    | 1          | 17       | second      |
 
-1. Tämän silmukan sisällä käytä numeroa ja aikayksikköä ajastimen kokonaisajan laskemiseen lisäämällä 60 sekuntia jokaisesta minuutista ja sekuntien määrä sekunneista.
+1. Laske tässä silmukassa luku- ja aikayksikköarvojen avulla ajastimen kokonaisaika. Lisää jokaista minuuttia kohti 60 sekuntia ja sekunneiksi annettu määrä sekunteja.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
         total_seconds += number
     ```
 
-1. Tämän entiteettien läpikäyntisilmukan ulkopuolella kirjaa ajastimen kokonaisaika:
+1. Kirjaa entiteettien läpikäyvän silmukan ulkopuolella ajastimen kokonaisaika:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Sekuntien määrä täytyy palauttaa funktiosta HTTP-vastauksena. Lisää tämä `if`-lohkon loppuun:
+1. Sekuntimäärä on palautettava funktiosta HTTP-vastauksena. Lisää seuraava koodi `if` lohkon loppuun:
 
     ```python
     payload = {
@@ -438,15 +439,15 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Tämä koodi luo hyötykuorman, joka sisältää ajastimen kokonaissekuntien määrän, muuntaa sen JSON-merkkijonoksi ja palauttaa sen HTTP-tuloksena tilakoodilla 200, mikä tarkoittaa, että kutsu onnistui.
+    Tämä koodi luo hyötykuorman, joka sisältää ajastimen kokonaissekuntimäärän, muuntaa sen JSON-merkkijonoksi ja palauttaa sen HTTP-tuloksena tilakoodilla 200, mikä tarkoittaa, että kutsu onnistui.
 
-1. Lopuksi, `if`-lohkon ulkopuolella, käsittele tilanne, jossa intenttiä ei tunnistettu, palauttamalla virhekoodi:
+1. Käsittele lopuksi `if` lohkon ulkopuolella tilanne, jossa intentiota ei tunnistettu, palauttamalla virhekoodi:
 
     ```python
     return func.HttpResponse(status_code=404)
     ```
 
-    404 on tilakoodi, joka tarkoittaa *ei löydy*.
+    404 on tilakoodi tilanteelle *ei löydy*.
 
 1. Suorita funktiosovellus ja testaa sitä curl-komennolla.
 
@@ -459,7 +460,7 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
 
     Korvaa `<text>` pyyntösi tekstillä, esimerkiksi `set a 2 minutes 27 second timer`.
 
-    Näet seuraavan tulosteen funktiosovelluksesta:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Curl-komennon tulos on seuraava:
+    curl-kutsu palauttaa seuraavan tulosteen:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
     {"seconds": 147}
     ```
 
-    Ajastimen sekuntien määrä on `"seconds"`-arvossa.
+    Ajastimen sekuntimäärä on `"seconds"` arvossa.
 
-> 💁 Löydät tämän koodin [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) -kansiosta.
+> 💁 Löydät tämän koodin [koodin/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) -kansiosta.
 
-### Tehtävä – tee funktiosi saataville IoT-laitteellesi
+### Tehtävä – ota funktio IoT-laitteesi käyttöön
 
-1. Jotta IoT-laitteesi voi kutsua REST-päätettäsi, sen täytyy tietää URL-osoite. Kun käytit sitä aiemmin, käytit `localhost`-osoitetta, joka on pikakuvake REST-päätteiden käyttämiseen paikallisessa koneessasi. Jotta IoT-laitteesi pääsee siihen käsiksi, sinun täytyy joko julkaista se pilveen tai hankkia IP-osoitteesi paikallista käyttöä varten.
+1. Jotta IoT-laitteesi voi kutsua REST-päätepistettäsi, sen on tiedettävä URL-osoite. Kun käytit sitä aiemmin, käytit `localhost`, joka on pikakuvake paikallisen koneesi REST-päätepisteisiin. Jotta IoT-laitteesi pääsee siihen, sinun on joko julkaistava funktio pilveen tai hankittava IP-osoitteesi, jotta siihen voi muodostaa yhteyden paikallisesti.
 
-    > ⚠️ Jos käytät Wio Terminalia, on helpompaa suorittaa funktiosovellus paikallisesti, sillä siinä on riippuvuuksia kirjastoihin, jotka estävät funktiosovelluksen käyttöönoton samalla tavalla kuin aiemmin. Suorita funktiosovellus paikallisesti ja käytä sitä tietokoneesi IP-osoitteen kautta. Jos haluat julkaista sen pilveen, myöhemmässä oppitunnissa annetaan ohjeet tämän tekemiseen.
+    > ⚠️ Jos käytät Wio Terminalia, funktiosovellus kannattaa suorittaa paikallisesti, sillä siinä käytetään kirjastoja, joiden riippuvuudet estävät sovelluksen julkaisemisen samalla tavalla kuin aiemmin. Suorita funktiosovellus paikallisesti ja käytä sitä tietokoneesi IP-osoitteen kautta. Jos haluat julkaista sen pilveen, myöhemmällä oppitunnilla annetaan ohjeet siihen.
 
-    * Julkaise funktiosovellus – seuraa aiemmissa oppitunneissa annettuja ohjeita funktiosovelluksen julkaisemiseksi pilveen. Kun se on julkaistu, URL-osoite on `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, missä `<APP_NAME>` on funktiosovelluksesi nimi. Muista myös julkaista paikalliset asetuksesi.
+    * Julkaise Functions-sovellus – noudata aiempien oppituntien ohjeita ja julkaise funktiosovelluksesi pilveen. Julkaisemisen jälkeen URL-osoite on `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, jossa `<APP_NAME>` on funktiosovelluksesi nimi. Muista julkaista myös paikalliset asetuksesi.
 
-      HTTP-laukaisimet ovat oletuksena suojattuja funktiosovellusavaimella. Hanki tämä avain suorittamalla seuraava komento:
+      HTTP-käynnistimet on oletusarvoisesti suojattu funktiosovelluksen avaimella. Hanki tämä avain suorittamalla seuraava komento:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Kopioi `default`-merkinnän arvo `functionKeys`-osiosta.
+      Kopioi `default` -osion `functionKeys` merkinnän arvo.
 
       ```output
       {
@@ -517,43 +518,41 @@ Sen sijaan, että kutsuisit LUIS:ia IoT-laitteesta, voit käyttää palvelutonta
       }
       ```
 
-      Tämä avain täytyy lisätä URL-osoitteeseen kyselyparametrina, joten lopullinen URL-osoite on `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, missä `<APP_NAME>` on funktiosovelluksesi nimi ja `<FUNCTION_KEY>` on oletusfunktioavaimesi.
+      Tämä avain on lisättävä URL-osoitteeseen kyselyparametrina, joten lopullinen URL-osoite on `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, jossa `<APP_NAME>` on funktiosovelluksesi nimi ja  `<FUNCTION_KEY>` on oletusarvoinen funktioavaimesi.
 
-      > 💁 Voit muuttaa HTTP-laukaisimen valtuutustyyppiä käyttämällä `authlevel`-asetusta `function.json`-tiedostossa. Voit lukea lisää tästä [Azure Functions HTTP -laukaisimen dokumentaation konfigurointiosasta Microsoftin sivustolla](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Suorita funktiosovellus paikallisesti ja käytä sitä IP-osoitteen kautta – voit hankkia tietokoneesi IP-osoitteen paikallisessa verkossa ja käyttää sitä URL-osoitteen rakentamiseen.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Hanki IP-osoitteesi:
+      Find your IP address:
 
-      * Windows 10:ssä seuraa [IP-osoitteen löytämisopasta](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS:ssä seuraa [ohjetta IP-osoitteen löytämiseksi Macilla](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linuxissa seuraa osaa yksityisen IP-osoitteen löytämisestä [Linuxin IP-osoitteen löytämisoppaassa](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Kun sinulla on IP-osoitteesi, voit käyttää funktiota osoitteessa `http://`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, jossa `<IP_ADDRESS>` on IP-osoitteesi, esimerkiksi `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Huomaa, että tämä käyttää porttia 7071, joten IP-osoitteen jälkeen sinun tulee lisätä `:7071`.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Tämä toimii vain, jos IoT-laitteesi on samassa verkossa kuin tietokoneesi.
-
-1. Testaa päätepistettä käyttämällä curl-komentoa.
+1. Testaa päätepiste käyttämällä sitä curl-komennolla.
 
 ---
 
 ## 🚀 Haaste
 
-On olemassa monia tapoja pyytää samaa asiaa, kuten ajastimen asettamista. Mieti erilaisia tapoja tehdä tämä ja käytä niitä esimerkkeinä LUIS-sovelluksessasi. Testaa näitä nähdäksesi, kuinka hyvin mallisi pystyy käsittelemään useita tapoja pyytää ajastinta.
+Saman asian voi pyytää monella eri tavalla, esimerkiksi asettamalla ajastimen. Mieti erilaisia tapoja tehdä tämä ja käytä niitä esimerkkeinä LUIS-sovelluksessasi. Testaa niitä nähdäksesi, kuinka hyvin mallisi pystyy käsittelemään ajastimen asettamista koskevia erilaisia pyyntöjä.
 
-## Luentojälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Katsaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää LUIS:sta ja sen ominaisuuksista [Microsoftin dokumentaation Language Understanding (LUIS) -sivulta](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Lue lisää kielen ymmärtämisestä [Wikipedia-sivulta luonnollisen kielen ymmärtämisestä](https://wikipedia.org/wiki/Natural-language_understanding)
-* Lue lisää HTTP-liipaisimista [Microsoftin dokumentaation Azure Functions HTTP trigger -sivulta](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Lue lisää LUISista ja sen ominaisuuksista [Kielen ymmärtäminen (LUIS) -dokumentaatiosivulta Microsoft Docsissa](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Lue lisää kielen ymmärtämisestä Wikipedian [luonnollisen kielen ymmärtämistä käsittelevältä sivulta](https://wikipedia.org/wiki/Natural-language_understanding)
+* Lue lisää HTTP-triggerien käytöstä [Azure Functionsin HTTP-triggerien dokumentaatiosta Microsoft Docsissa](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Tehtävä
 
@@ -561,5 +560,7 @@ On olemassa monia tapoja pyytää samaa asiaa, kuten ajastimen asettamista. Miet
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

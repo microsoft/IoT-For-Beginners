@@ -1,182 +1,184 @@
-# Preverjanje zalog z IoT napravo
+# Preverjanje zaloge z napravo IoT
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-20.0211df9551a8abb3.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnot je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Preverjanje pred predavanjem
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Preverjanje pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Uvod
 
-V prejšnji lekciji ste se naučili o različnih uporabah prepoznavanja objektov v maloprodaji. Prav tako ste se naučili, kako trenirati model za prepoznavanje objektov, da identificira zaloge. V tej lekciji se boste naučili, kako uporabiti vaš model za prepoznavanje objektov na IoT napravi za štetje zalog.
+V prejšnji lekciji ste spoznali različne načine uporabe zaznavanja predmetov v maloprodaji. Naučili ste se tudi, kako usposobiti zaznavalnik predmetov za prepoznavanje zaloge. V tej lekciji se boste naučili, kako zaznavalnik predmetov uporabiti v napravi IoT za štetje zaloge.
 
 V tej lekciji bomo obravnavali:
 
-* [Štetje zalog](../../../../../5-retail/lessons/2-check-stock-device)
-* [Klicanje modela za prepoznavanje objektov z IoT naprave](../../../../../5-retail/lessons/2-check-stock-device)
-* [Omejevalni okvirji](../../../../../5-retail/lessons/2-check-stock-device)
-* [Ponovno treniranje modela](../../../../../5-retail/lessons/2-check-stock-device)
-* [Štetje zalog](../../../../../5-retail/lessons/2-check-stock-device)
+* [Štetje zaloge](#stock-counting)
+* [Klicanje zaznavalnika predmetov iz naprave IoT](#call-your-object-detector-from-your-iot-device)
+* [Omejitveni okvirji](#bounding-boxes)
+* [Ponovno usposabljanje modela](#retrain-the-model)
+* [Štetje zaloge](#count-stock)
 
-> 🗑 To je zadnja lekcija v tem projektu, zato po zaključku te lekcije in naloge ne pozabite počistiti svojih storitev v oblaku. Te storitve boste potrebovali za dokončanje naloge, zato se prepričajte, da jo najprej dokončate.
+> 🗑 To je zadnja lekcija v tem projektu, zato po končani lekciji in nalogi ne pozabite počistiti svojih storitev v oblaku. Storitve boste potrebovali za dokončanje naloge, zato jo najprej dokončajte.
 >
-> Če potrebujete navodila, si oglejte [vodnik za čiščenje projekta](../../../clean-up.md).
+> Po potrebi si oglejte [vodnik za čiščenje projekta](../../../clean-up.md) za navodila, kako to storiti.
 
-## Štetje zalog
+## Štetje zaloge
 
-Modeli za prepoznavanje objektov se lahko uporabljajo za preverjanje zalog, bodisi za štetje zalog ali za zagotavljanje, da so zaloge na pravem mestu. IoT naprave s kamerami se lahko namestijo po celotni trgovini za spremljanje zalog, začenši z vročimi točkami, kjer je pomembno, da so izdelki ponovno založeni, kot so območja z majhnim številom dragocenih izdelkov.
+Zaznavalnike predmetov lahko uporabite za preverjanje zaloge, bodisi s štetjem zaloge bodisi s preverjanjem, ali je zaloga na pričakovanem mestu. Naprave IoT s kamerami lahko namestite po vsej trgovini za spremljanje zaloge, najprej na kritičnih mestih, kjer je pomembno, da so izdelki ponovno založeni, na primer tam, kjer so na zalogi manjše količine izdelkov visoke vrednosti.
 
-Na primer, če kamera kaže na police, ki lahko držijo 8 pločevink paradižnikovega koncentrata, in model za prepoznavanje objektov zazna le 7 pločevink, potem ena manjka in jo je treba ponovno založiti.
+Če je na primer kamera usmerjena proti policam, na katere lahko postavite 8 pločevink paradižnikove mezge, zaznavalnik predmetov pa zazna samo 7 pločevink, potem ena manjka in jo je treba dodati na zalogo.
 
-![7 pločevink paradižnikovega koncentrata na polici, 4 na zgornji vrsti, 3 na spodnji](../../../../../translated_images/sl/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 pločevink paradižnikove mezge na polici, 4 v zgornji vrsti in 3 na vrhu](../../../../../translated_images/sl/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Na zgornji sliki je model za prepoznavanje objektov zaznal 7 pločevink paradižnikovega koncentrata na polici, ki lahko drži 8 pločevink. IoT naprava ne samo da lahko pošlje obvestilo o potrebi po ponovnem založenju, ampak lahko celo poda informacijo o lokaciji manjkajočega izdelka, kar je pomemben podatek, če uporabljate robote za ponovno založenje polic.
+Na zgornji sliki je zaznavalnik predmetov na polici, na katero lahko postavite 8 pločevink, zaznal 7 pločevink paradižnikove mezge. Naprava IoT lahko pošlje obvestilo, da je treba zalogo dopolniti, lahko pa tudi navede lokacijo manjkajočega izdelka. To so pomembni podatki, če za polnjenje polic uporabljate robote.
 
-> 💁 Odvisno od trgovine in priljubljenosti izdelka, ponovno založenje verjetno ne bi bilo potrebno, če manjka le ena pločevinka. Potrebno bi bilo zgraditi algoritem, ki določa, kdaj ponovno založiti na podlagi vaših izdelkov, strank in drugih kriterijev.
+> 💁 Glede na trgovino in priljubljenost izdelka verjetno ne bi dopolnjevali zaloge, če bi manjkala samo ena pločevinka. Ustvariti bi morali algoritem, ki glede na vaše izdelke, stranke in druga merila določi, kdaj je treba dopolniti zalogo.
 
-✅ V katerih drugih scenarijih bi lahko kombinirali prepoznavanje objektov in robote?
+✅ V katerih drugih primerih bi lahko združili zaznavanje predmetov in robote?
 
-Včasih so na policah napačne zaloge. To je lahko posledica človeške napake pri ponovnem založenju ali strank, ki si premislijo glede nakupa in izdelek postavijo nazaj na prvo razpoložljivo mesto. Ko gre za ne-pokvarljive izdelke, kot so konzervirani izdelki, je to le nadloga. Če pa gre za pokvarljive izdelke, kot so zamrznjeni ali ohlajeni izdelki, to lahko pomeni, da izdelka ni več mogoče prodati, saj je nemogoče ugotoviti, kako dolgo je bil izdelek zunaj zamrzovalnika.
+Včasih so na policah napačni izdelki. Do tega lahko pride zaradi človeške napake pri dopolnjevanju zaloge ali ker si stranke premislijo in izdelek odložijo na prvo prosto mesto. Če gre za nepokvarljiv izdelek, kot je konzervirana hrana, je to le nevšečnost. Če pa gre za pokvarljiv izdelek, kot so zamrznjena ali ohlajena živila, to lahko pomeni, da izdelka ni več mogoče prodati, saj morda ni mogoče ugotoviti, koliko časa je bil zunaj zamrzovalnika.
 
-Prepoznavanje objektov se lahko uporabi za zaznavanje nepričakovanih predmetov, kar omogoča IoT napravi, da opozori človeka ali robota, da izdelek čim prej vrne na pravo mesto.
+Zaznavanje predmetov lahko uporabite za zaznavanje nepričakovanih izdelkov in tako opozorite človeka ali robota, naj izdelek vrne na pravo mesto, takoj ko ga zazna.
 
-![Nepovabljena pločevinka baby koruze na polici s paradižnikovim koncentratom](../../../../../translated_images/sl/stock-rogue-corn.be1f3ada8c457854.webp)
+![Zablodela pločevinka mlade koruze na polici s paradižnikovo mezgo](../../../../../translated_images/sl/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Na zgornji sliki je pločevinka baby koruze postavljena na polico poleg paradižnikovega koncentrata. Model za prepoznavanje objektov je to zaznal, kar omogoča IoT napravi, da obvesti človeka ali robota, da pločevinko vrne na pravo mesto.
+Na zgornji sliki je bila pločevinka mlade koruze odložena na polico poleg paradižnikove mezge. Zaznavalnik predmetov jo je zaznal, zato lahko naprava IoT obvesti človeka ali robota, naj pločevinko vrne na pravo mesto.
 
-## Klicanje modela za prepoznavanje objektov z IoT naprave
+## Klicanje zaznavalnika predmetov iz naprave IoT
 
-Model za prepoznavanje objektov, ki ste ga trenirali v prejšnji lekciji, lahko pokličete z vaše IoT naprave.
+Zaznavalnik predmetov, ki ste ga usposobili v prejšnji lekciji, lahko pokličete iz naprave IoT.
 
-### Naloga - objavite iteracijo vašega modela za prepoznavanje objektov
+### Naloga – objavite iteracijo zaznavalnika predmetov
 
-Iteracije se objavijo iz portala Custom Vision.
+Iteracije objavljate na portalu Custom Vision.
 
-1. Odprite portal Custom Vision na [CustomVision.ai](https://customvision.ai) in se prijavite, če ga še nimate odprtega. Nato odprite vaš projekt `stock-detector`.
+1. Odprite portal Custom Vision na naslovu [CustomVision.ai](https://customvision.ai) in se prijavite, če še niste prijavljeni. Nato odprite svoj `stock-detector` projekt.
 
-1. Izberite zavihek **Performance** med možnostmi na vrhu.
+1. Med možnostmi na vrhu izberite zavihek **Učinkovitost** .
 
-1. Izberite najnovejšo iteracijo s seznama *Iterations* na strani.
+1. Na seznamu ob strani izberite najnovejšo iteracijo v razdelku *Iteracije* .
 
-1. Kliknite gumb **Publish** za iteracijo.
+1. Za iteracijo kliknite gumb **Objavi** .
 
     ![Gumb za objavo](../../../../../translated_images/sl/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. V pogovornem oknu *Publish Model* nastavite *Prediction resource* na vir `stock-detector-prediction`, ki ste ga ustvarili v prejšnji lekciji. Ime pustite kot `Iteration2` in kliknite gumb **Publish**.
+1. V pogovornem oknu *Objavi model* nastavite *vir za napovedovanje* na `stock-detector-prediction` vir, ki ste ga ustvarili v prejšnji lekciji. Ime pustite nespremenjeno `Iteration2`, nato izberite gumb **Objavi** .
 
-1. Ko je iteracija objavljena, kliknite gumb **Prediction URL**. To bo prikazalo podrobnosti o API-ju za napovedovanje, ki jih boste potrebovali za klicanje modela z vaše IoT naprave. Spodnji del je označen *If you have an image file*, in to so podrobnosti, ki jih potrebujete. Kopirajte prikazani URL, ki bo nekaj takega:
+1. Ko je objava končana, kliknite gumb **URL za napovedovanje** . Prikazale se bodo podrobnosti API-ja za napovedovanje, ki jih boste potrebovali za klic modela iz naprave IoT. Spodnji razdelek je označen z naslovom *Če imate slikovno datoteko*, in to so podrobnosti, ki jih potrebujete. Kopirajte prikazani URL, ki bo podoben temu:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Kjer bo `<location>` lokacija, ki ste jo uporabili pri ustvarjanju vira Custom Vision, in `<id>` bo dolga ID sestavljena iz črk in številk.
+    Pri čemer `<location>` označuje lokacijo, ki ste jo uporabili pri ustvarjanju vira Custom Vision, `<id>` pa je dolg ID, sestavljen iz črk in številk.
 
-    Prav tako kopirajte vrednost *Prediction-Key*. To je varnostni ključ, ki ga morate posredovati, ko kličete model. Samo aplikacije, ki posredujejo ta ključ, lahko uporabljajo model, vse druge aplikacije so zavrnjene.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Pogovorno okno API za napovedovanje, ki prikazuje URL in ključ](../../../../../translated_images/sl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Ko je objavljena nova iteracija, bo imela drugačno ime. Kako mislite, da bi spremenili iteracijo, ki jo uporablja IoT naprava?
+✅ Ko objavite novo iteracijo, bo imela drugačno ime. Kako bi spremenili iteracijo, ki jo uporablja naprava IoT?
 
-### Naloga - klicanje modela za prepoznavanje objektov z IoT naprave
+### Naloga – uporabite zaznavalnik predmetov iz naprave IoT
 
-Sledite ustreznemu vodniku spodaj, da uporabite model za prepoznavanje objektov z vaše IoT naprave:
+Upoštevajte ustrezna navodila spodaj za uporabo zaznavalnika predmetov iz naprave IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Enokartični računalnik - Raspberry Pi/Virtualna naprava](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava](single-board-computer-object-detector.md)
 
-## Omejevalni okvirji
+## Omejitveni okvirji
 
-Ko uporabljate model za prepoznavanje objektov, ne dobite le zaznanih objektov z njihovimi oznakami in verjetnostmi, ampak tudi omejevalne okvirje objektov. Ti določajo, kje je model zaznal objekt z dano verjetnostjo.
+Ko uporabite zaznavalnik predmetov, prejmete zaznane predmete z njihovimi oznakami in verjetnostmi, pa tudi omejitvene okvirje predmetov. Ti določajo, kje je zaznavalnik predmetov zaznal predmet z določeno verjetnostjo.
 
-> 💁 Omejevalni okvir je okvir, ki določa območje, ki vsebuje zaznani objekt, okvir, ki določa mejo za objekt.
+> 💁 Omejitveni okvir je okvir, ki določa območje, v katerem je zaznani predmet, oziroma meje predmeta.
 
-Rezultati napovedi v zavihku **Predictions** v Custom Vision imajo omejevalne okvirje narisane na sliki, ki je bila poslana za napovedovanje.
+Rezultati napovedovanja na zavihku **Napovedi** v storitvi Custom Vision prikazujejo omejitvene okvirje, narisane na sliki, poslani v napovedovanje.
 
-![4 pločevinke paradižnikovega koncentrata na polici z napovedmi za 4 zaznave z verjetnostmi 35.8%, 33.5%, 25.7% in 16.6%](../../../../../translated_images/sl/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 pločevinke paradižnikove mezge na polici z napovedmi za 4 zaznave: 35,8 %, 33,5 %, 25,7 % in 16,6 %](../../../../../translated_images/sl/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Na zgornji sliki so bile zaznane 4 pločevinke paradižnikovega koncentrata. V rezultatih je rdeč kvadrat prekril vsak zaznani objekt na sliki, kar označuje omejevalni okvir za sliko.
+Na zgornji sliki so bile zaznane 4 pločevinke paradižnikove mezge. V rezultatih je okoli vsakega zaznanega predmeta narisan rdeč kvadrat, ki označuje omejitveni okvir predmeta na sliki.
 
-✅ Odprite napovedi v Custom Vision in si oglejte omejevalne okvirje.
+✅ Odprite napovedi v storitvi Custom Vision in si oglejte omejitvene okvirje.
 
-Omejevalni okvirji so določeni s 4 vrednostmi - zgoraj, levo, višina in širina. Te vrednosti so na lestvici od 0-1, kar predstavlja položaje kot odstotek velikosti slike. Izvor (položaj 0,0) je zgornji levi del slike, zato je zgornja vrednost razdalja od vrha, spodnji del omejevalnega okvirja pa je zgornji del plus višina.
+Omejitveni okvirji so določeni s 4 vrednostmi: zgornjim robom, levim robom, višino in širino. Te vrednosti so na lestvici od 0 do 1 in predstavljajo položaje kot delež velikosti slike. Izhodišče (položaj 0,0) je v zgornjem levem kotu slike, zato vrednost za zgornji rob pomeni razdaljo od vrha, spodnji rob omejitvenega okvirja pa je vsota zgornjega roba in višine.
 
-![Omejevalni okvir okoli pločevinke paradižnikovega koncentrata](../../../../../translated_images/sl/bounding-box.1420a7ea0d3d15f7.webp)
+![Omejitveni okvir okoli pločevinke paradižnikove mezge](../../../../../translated_images/sl/bounding-box.1420a7ea0d3d15f7.webp)
 
-Zgornja slika je široka 600 slikovnih pik in visoka 800 slikovnih pik. Omejevalni okvir se začne 320 slikovnih pik navzdol, kar daje zgornjo koordinato 0.4 (800 x 0.4 = 320). Od leve se omejevalni okvir začne 240 slikovnih pik čez, kar daje levo koordinato 0.4 (600 x 0.4 = 240). Višina omejevalnega okvirja je 240 slikovnih pik, kar daje vrednost višine 0.3 (800 x 0.3 = 240). Širina omejevalnega okvirja je 120 slikovnih pik, kar daje vrednost širine 0.2 (600 x 0.2 = 120).
+Zgornja slika je široka 600 slikovnih pik in visoka 800 slikovnih pik. Omejitveni okvir se začne 320 slikovnih pik od vrha, zato je koordinata zgornjega roba 0,4 (800 × 0,4 = 320). Od levega roba se omejitveni okvir začne 240 slikovnih pik v desno, zato je koordinata levega roba 0,4 (600 × 0,4 = 240). Višina omejitvenega okvirja je 240 slikovnih pik, zato je vrednost višine 0,3 (800 × 0,3 = 240). Širina omejitvenega okvirja je 120 slikovnih pik, zato je vrednost širine 0,2 (600 × 0,2 = 120).
 
 | Koordinata | Vrednost |
-| ---------- | -------: |
-| Zgoraj     | 0.4      |
-| Levo       | 0.4      |
-| Višina     | 0.3      |
-| Širina     | 0.2      |
+| ---------- | ----: |
+| Zgornji rob        | 0.4   |
+| Levi rob       | 0.4   |
+| Višina     | 0.3   |
+| Širina      | 0.2   |
 
-Uporaba odstotkovnih vrednosti od 0-1 pomeni, da ne glede na to, na kakšno velikost je slika skalirana, omejevalni okvir začne 0.4 poti vzdolž in navzdol ter je 0.3 višine in 0.2 širine.
+Uporaba odstotnih vrednosti od 0 do 1 pomeni, da se ne glede na velikost slike omejitveni okvir začne 0,4 poti od levega in zgornjega roba ter meri 0,3 višine in 0,2 širine slike.
 
-Omejevalne okvirje lahko uporabite v kombinaciji z verjetnostmi za oceno, kako natančno je zaznavanje. Na primer, model za prepoznavanje objektov lahko zazna več objektov, ki se prekrivajo, na primer zazna eno pločevinko znotraj druge. Vaša koda lahko pregleda omejevalne okvirje, razume, da je to nemogoče, in ignorira vse objekte, ki se znatno prekrivajo z drugimi objekti.
+Omejitvene okvirje lahko skupaj z verjetnostmi uporabite za oceno natančnosti zaznave. Zaznavalnik predmetov lahko na primer zazna več predmetov, ki se prekrivajo, denimo pločevinko znotraj druge pločevinke. Vaša koda lahko pregleda omejitvene okvirje, ugotovi, da to ni mogoče, in prezre predmete, ki se znatno prekrivajo z drugimi.
 
-![Dva omejevalna okvirja, ki se prekrivata pločevinko paradižnikovega koncentrata](../../../../../translated_images/sl/overlap-object-detection.d431e03cae75072a.webp)
+![Dva prekrivajoča se omejitvena okvirja okoli pločevinke paradižnikove mezge](../../../../../translated_images/sl/overlap-object-detection.d431e03cae75072a.webp)
 
-V zgornjem primeru en omejevalni okvir označuje napovedano pločevinko paradižnikovega koncentrata z verjetnostjo 78.3%. Drugi omejevalni okvir je nekoliko manjši in je znotraj prvega omejevalnega okvirja z verjetnostjo 64.3%. Vaša koda lahko preveri omejevalne okvirje, vidi, da se popolnoma prekrivajo, in ignorira nižjo verjetnost, saj ni mogoče, da bi bila ena pločevinka znotraj druge.
+V zgornjem primeru je en omejitveni okvir označeval napovedano pločevinko paradižnikove mezge z verjetnostjo 78,3 %. Drugi omejitveni okvir je nekoliko manjši in je znotraj prvega; njegova verjetnost je 64,3 %. Vaša koda lahko preveri omejitvena okvirja, ugotovi, da se popolnoma prekrivata, in prezre nižjo verjetnost, saj ena pločevinka ne more biti znotraj druge.
 
-✅ Ali lahko pomislite na situacijo, kjer je veljavno zaznati en objekt znotraj drugega?
+✅ Se lahko spomnite primera, v katerem je smiselno zaznati en predmet znotraj drugega?
 
-## Ponovno treniranje modela
+## Ponovno usposabljanje modela
 
-Tako kot pri klasifikatorju slik lahko ponovno trenirate svoj model z uporabo podatkov, zajetih z vašo IoT napravo. Uporaba teh podatkov iz resničnega sveta bo zagotovila, da vaš model dobro deluje, ko ga uporabljate z IoT napravo.
+Tako kot pri klasifikatorju slik lahko model ponovno usposobite s podatki, zajetimi z napravo IoT. Z uporabo podatkov iz resničnega okolja boste zagotovili, da model dobro deluje, ko ga uporabljate v napravi IoT.
 
-Za razliko od klasifikatorja slik ne morete preprosto označiti slike. Namesto tega morate pregledati vsak omejevalni okvir, ki ga je model zaznal. Če je okvir okoli napačne stvari, ga je treba izbrisati, če je na napačnem mestu, ga je treba prilagoditi.
+V nasprotju s klasifikatorjem slik slike ne morete zgolj označiti. Pregledati morate vsak omejitveni okvir, ki ga zazna model. Če okvir obdaja napačen predmet, ga je treba izbrisati; če je na napačnem mestu, ga je treba prilagoditi.
 
-### Naloga - ponovno treniranje modela
+### Naloga – ponovno usposobite model
 
-1. Prepričajte se, da ste zajeli vrsto slik z vašo IoT napravo.
+1. Z napravo IoT zajemite različne slike.
 
-1. V zavihku **Predictions** izberite sliko. Videli boste rdeče okvirje, ki označujejo omejevalne okvirje zaznanih objektov.
+1. Na zavihku **Napovedi** izberite sliko. Rdeči okvirji označujejo omejitvene okvirje zaznanih predmetov.
 
-1. Preglejte vsak omejevalni okvir. Najprej ga izberite in videli boste pojavno okno z oznako. Uporabite ročice na vogalih omejevalnega okvirja, da prilagodite velikost, če je potrebno. Če je oznaka napačna, jo odstranite z gumbom **X** in dodajte pravilno oznako. Če omejevalni okvir ne vsebuje objekta, ga izbrišite z gumbom za smetnjak.
+1. Preglejte vsak omejitveni okvir. Najprej ga izberite; prikazalo se bo pojavno okno z oznako. Po potrebi z ročicami na vogalih omejitvenega okvirja prilagodite njegovo velikost. Če je oznaka napačna, jo odstranite z gumbom **X** in dodajte pravilno oznako. Če omejitveni okvir ne vsebuje predmeta, ga izbrišite z gumbom koša.
 
-1. Zaprite urejevalnik, ko končate, in slika se bo premaknila iz zavihka **Predictions** v zavihek **Training Images**. Postopek ponovite za vse napovedi.
+1. Ko končate, zaprite urejevalnik in slika se bo premaknila z zavihka **Napovedi** na zavihek **Učne slike** . Postopek ponovite za vse napovedi.
 
-1. Uporabite gumb **Train**, da ponovno trenirate svoj model. Ko je treniranje končano, objavite iteracijo in posodobite svojo IoT napravo, da uporablja URL nove iteracije.
+1. Za ponovno usposabljanje modela uporabite gumb **Uči** . Ko je usposabljanje končano, objavite iteracijo in posodobite napravo IoT, da bo uporabljala URL nove iteracije.
 
-1. Ponovno namestite svojo kodo in preizkusite svojo IoT napravo.
+1. Znova namestite kodo in preizkusite napravo IoT.
 
-## Štetje zalog
+## Štetje zaloge
 
-Z uporabo kombinacije števila zaznanih objektov in omejevalnih okvirjev lahko štejete zaloge na polici.
+S kombinacijo števila zaznanih predmetov in omejitvenih okvirjev lahko preštejete zalogo na polici.
 
-### Naloga - štetje zalog
+### Naloga – preštejte zalogo
 
-Sledite ustreznemu vodniku spodaj, da štejete zaloge z uporabo rezultatov modela za prepoznavanje objektov z vaše IoT naprave:
+Upoštevajte ustrezna navodila spodaj za štetje zaloge z rezultati zaznavalnika predmetov v napravi IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Enokartični računalnik - Raspberry Pi/Virtualna naprava](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Enoploščni računalnik – Raspberry Pi/Navidezna naprava](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Izziv
 
-Ali lahko zaznate napačne zaloge? Trenirajte svoj model na več objektih, nato posodobite svojo aplikacijo, da vas opozori, če so zaznane napačne zaloge.
+Ali lahko zaznate napačno zalogo? Usposobite model na več predmetih, nato posodobite aplikacijo, da vas opozori, če zazna napačno zalogo.
 
-Morda pojdite še korak dlje in zaznajte zaloge, ki so postavljene ena ob drugi na isti polici, ter preverite, ali je kaj postavljeno na napačno mesto, tako da določite omejitve na omejevalnih okvirjih.
+Lahko greste še korak dlje: zaznavajte zalogo, postavljeno drugo ob drugi na isti polici, in z določanjem meja omejitvenih okvirjev preverite, ali je bil kak izdelek odložen na napačno mesto.
 
-## Kviz po predavanju
+## Preverjanje po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Preverjanje po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Več o tem, kako zasnovati celovit sistem za zaznavanje zalog, si preberite v [vodniku o vzorcu zaznavanja pomanjkanja zalog na robu na Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn).
-* Spoznajte druge načine za gradnjo celovitih rešitev za maloprodajo, ki združujejo različne IoT in oblačne storitve, tako da si ogledate [video "Behind the scenes of a retail solution - Hands On!" na YouTubu](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Več o načrtovanju celovitega sistema za zaznavanje zaloge preberite v vodniku z vzorcem [Zaznavanje pomanjkanja zaloge na robu v dokumentaciji Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Oglejte si še druge načine za izdelavo celovitih maloprodajnih rešitev, ki združujejo različne storitve IoT in oblaka, v tem videoposnetku: [V zakulisju maloprodajne rešitve – praktični prikaz! na YouTubu](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Naloga
 
-[Uporabite svoj model za prepoznavanje objektov na robu](assignment.md)
+[Uporabite zaznavalnik predmetov na robu](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

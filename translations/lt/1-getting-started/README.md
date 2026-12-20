@@ -1,21 +1,23 @@
-# Pradžia su IoT
+# Darbo su IoT pradžia
 
-Šioje mokymo programos dalyje būsite supažindinti su daiktų internetu (IoT) ir išmoksite pagrindines sąvokas, įskaitant savo pirmojo „Hello World“ IoT projekto kūrimą, jungiantis prie debesijos. Šis projektas yra naktinė lemputė, kuri įsijungia, kai jutiklis užfiksuoja mažėjantį šviesos lygį.
+Šioje mokymo programos dalyje susipažinsite su daiktų internetu ir išmoksite pagrindinių sąvokų, įskaitant tai, kaip sukurti pirmąjį „Hello World“ IoT projektą, prijungtą prie debesijos. Šiame projekte naudojama naktinė lemputė, kuri įsižiebia, kai jutiklio išmatuotas apšvietimo lygis sumažėja.
 
-![LED, prijungtas prie WIO, įsijungia ir išsijungia keičiantis šviesos lygiui](../../../images/wio-running-assignment-1-1.gif)
+![Prie WIO prijungtas šviesos diodas įsijungia ir išsijungia kintant apšvietimo lygiui](../../../images/wio-running-assignment-1-1.gif)
 
 ## Temos
 
-1. [Įvadas į IoT](lessons/1-introduction-to-iot/README.md)
-1. [Gilesnis IoT pažinimas](lessons/2-deeper-dive/README.md)
-1. [Sąveika su fiziniu pasauliu naudojant jutiklius ir pavaras](lessons/3-sensors-and-actuators/README.md)
-1. [Įrenginio prijungimas prie interneto](lessons/4-connect-internet/README.md)
+1. [Įvadas į daiktų internetą](lessons/1-introduction-to-iot/README.md)
+1. [Išsamiau apie IoT](lessons/2-deeper-dive/README.md)
+1. [Sąveikaukite su fiziniu pasauliu naudodami jutiklius ir vykdiklius](lessons/3-sensors-and-actuators/README.md)
+1. [Prijunkite savo įrenginį prie interneto](lessons/4-connect-internet/README.md)
 
-## Kreditas
+## Padėkos
 
-Visos pamokos buvo parašytos su ♥️ [Jim Bennett](https://GitHub.com/JimBobBennett)
+Visas pamokas su ♥️ parašė [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

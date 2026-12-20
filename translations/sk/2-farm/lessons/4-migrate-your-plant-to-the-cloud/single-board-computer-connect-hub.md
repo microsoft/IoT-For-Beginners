@@ -1,44 +1,44 @@
-# Pripojte svoje IoT zariadenie do cloudu - Virtuálny IoT hardvér a Raspberry Pi
+# Pripojte svoje zariadenie IoT ku cloudu – virtuálny hardvér IoT a Raspberry Pi
 
-V tejto časti lekcie pripojíte svoje virtuálne IoT zariadenie alebo Raspberry Pi k IoT Hubu, aby ste mohli odosielať telemetriu a prijímať príkazy.
+V tejto časti lekcie pripojíte svoje virtuálne zariadenie IoT alebo Raspberry Pi k službe IoT Hub, aby ste mohli odosielať telemetriu a prijímať príkazy.
 
-## Pripojenie zariadenia k IoT Hubu
+## Pripojenie zariadenia k službe IoT Hub
 
-Ďalším krokom je pripojenie vášho zariadenia k IoT Hubu.
+Ďalším krokom je pripojenie zariadenia k službe IoT Hub.
 
-### Úloha - pripojenie k IoT Hubu
+### Úloha – pripojenie k službe IoT Hub
 
-1. Otvorte priečinok `soil-moisture-sensor` vo VS Code. Uistite sa, že virtuálne prostredie beží v termináli, ak používate virtuálne IoT zariadenie.
+1. Otvorte priečinok `soil-moisture-sensor` vo VS Code. Ak používate virtuálne zariadenie IoT, skontrolujte, či je v termináli spustené virtuálne prostredie.
 
-1. Nainštalujte niektoré ďalšie balíky Pip:
+1. Nainštalujte niekoľko ďalších balíkov Pip:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` je knižnica na komunikáciu s vaším IoT Hubom.
+    `azure-iot-device` je knižnica na komunikáciu so službou IoT Hub.
 
-1. Pridajte nasledujúce importy na začiatok súboru `app.py`, pod existujúce importy:
+1. Na začiatok súboru `app.py` pridajte nasledujúce importy, pod existujúce importy:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Tento kód importuje SDK na komunikáciu s vaším IoT Hubom.
+    Tento kód importuje súpravu SDK na komunikáciu so službou IoT Hub.
 
-1. Odstráňte riadok `import paho.mqtt.client as mqtt`, pretože táto knižnica už nie je potrebná. Odstráňte všetok kód MQTT vrátane názvov tém, všetok kód, ktorý používa `mqtt_client` a `handle_command`. Zachovajte slučku `while True:`, len odstráňte riadok `mqtt_client.publish` z tejto slučky.
+1. Odstráňte `import paho.mqtt.client as mqtt` riadok, pretože táto knižnica už nie je potrebná. Odstráňte všetok kód MQTT vrátane názvov tém a všetok kód, ktorý používa `mqtt_client` a `handle_command`. Ponechajte slučku `while True:` , iba z nej odstráňte riadok `mqtt_client.publish` .
 
-1. Pridajte nasledujúci kód pod importy:
+1. Pod príkazy importu pridajte nasledujúci kód:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Nahraďte `<connection string>` reťazcom pripojenia, ktorý ste získali pre zariadenie skôr v tejto lekcii.
+    Nahraďte `<connection string>` reťazcom pripojenia, ktorý ste pre zariadenie získali skôr v tejto lekcii.
 
-    > 💁 Toto nie je najlepšia prax. Reťazce pripojenia by nikdy nemali byť uložené v zdrojovom kóde, pretože môžu byť zahrnuté do systému na kontrolu zdrojového kódu a nájdené kýmkoľvek. Robíme to tu kvôli jednoduchosti. Ideálne by ste mali použiť niečo ako premenné prostredia a nástroj ako [`python-dotenv`](https://pypi.org/project/python-dotenv/). Viac sa o tom dozviete v nadchádzajúcej lekcii.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Pod tento kód pridajte nasledujúci kód na vytvorenie objektu klienta zariadenia, ktorý môže komunikovať s IoT Hubom, a pripojte ho:
+1. Pod tento kód pridajte nasledujúci kód, ktorý vytvorí objekt klienta zariadenia schopný komunikovať so službou IoT Hub a pripojí ho:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ V tejto časti lekcie pripojíte svoje virtuálne IoT zariadenie alebo Raspberry
     print('Connected')
     ```
 
-1. Spustite tento kód. Uvidíte, že vaše zariadenie sa pripojí.
+1. Spustite tento kód. Zariadenie sa pripojí.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,26 +59,26 @@ V tejto časti lekcie pripojíte svoje virtuálne IoT zariadenie alebo Raspberry
 
 ## Odosielanie telemetrie
 
-Teraz, keď je vaše zariadenie pripojené, môžete odosielať telemetriu do IoT Hubu namiesto MQTT brokeru.
+Keď je teraz vaše zariadenie pripojené, môžete odosielať telemetriu do služby IoT Hub namiesto sprostredkovateľa MQTT.
 
-### Úloha - odosielanie telemetrie
+### Úloha – odoslanie telemetrie
 
-1. Pridajte nasledujúci kód do slučky `while True`, tesne pred príkaz sleep:
+1. Do slučky `while True` pridajte nasledujúci kód, tesne pred príkaz na uspatie:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Tento kód vytvorí IoT Hub `Message`, ktorý obsahuje hodnotu vlhkosti pôdy ako JSON reťazec, a odošle ho do IoT Hubu ako správu zo zariadenia do cloudu.
+    Tento kód vytvorí správu IoT Hub `Message` obsahujúcu údaj o vlhkosti pôdy vo forme reťazca JSON a potom ju odošle do služby IoT Hub ako správu zo zariadenia do cloudu.
 
 ## Spracovanie príkazov
 
-Vaše zariadenie musí spracovať príkaz zo serverového kódu na ovládanie relé. Tento príkaz je odoslaný ako požiadavka na priamu metódu.
+Zariadenie musí spracovať príkaz z kódu servera na ovládanie relé. Tento príkaz sa odosiela ako požiadavka na priamu metódu.
 
-## Úloha - spracovanie požiadavky na priamu metódu
+## Úloha – spracovanie požiadavky na priamu metódu
 
-1. Pridajte nasledujúci kód pred slučku `while True`:
+1. Pred slučku `while True` pridajte nasledujúci kód:
 
     ```python
     def handle_method_request(request):
@@ -90,32 +90,34 @@ Vaše zariadenie musí spracovať príkaz zo serverového kódu na ovládanie re
             relay.off()    
     ```
 
-    Tento kód definuje metódu `handle_method_request`, ktorá bude volaná, keď IoT Hub zavolá priamu metódu. Každá priama metóda má názov a tento kód očakáva metódu nazvanú `relay_on` na zapnutie relé a `relay_off` na vypnutie relé.
+    Týmto sa definuje metóda `handle_method_request`, ktorá sa zavolá, keď služba IoT Hub vyvolá priamu metódu. Každá priama metóda má názov a tento kód očakáva metódu s názvom `relay_on` na zapnutie relé a `relay_off` na jeho vypnutie.
 
-    > 💁 Toto by mohlo byť implementované aj v jednej požiadavke na priamu metódu, kde by sa požadovaný stav relé odovzdal ako payload, ktorý môže byť odovzdaný s požiadavkou na metódu a dostupný z objektu `request`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Priame metódy vyžadujú odpoveď, ktorá informuje volajúci kód, že boli spracované. Pridajte nasledujúci kód na koniec funkcie `handle_method_request`, aby ste vytvorili odpoveď na požiadavku:
+1. Priame metódy vyžadujú odpoveď, ktorá volajúcemu kódu oznámi, že boli spracované. Na koniec funkcie `handle_method_request` pridajte nasledujúci kód, ktorý vytvorí odpoveď na požiadavku:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Tento kód odošle odpoveď na požiadavku na priamu metódu s HTTP status kódom 200 a odošle ju späť do IoT Hubu.
+    Tento kód odošle odpoveď na požiadavku priamej metódy s kódom stavu HTTP 200 a pošle ju späť do služby IoT Hub.
 
-1. Pridajte nasledujúci kód pod definíciu tejto funkcie:
+1. Pod definíciu tejto funkcie pridajte nasledujúci kód:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Tento kód informuje klienta IoT Hubu, aby zavolal funkciu `handle_method_request`, keď je volaná priama metóda.
+    Tento kód nastaví klienta služby IoT Hub tak, aby zavolal funkciu `handle_method_request` pri vyvolaní priamej metódy.
 
-> 💁 Tento kód nájdete v priečinku [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) alebo [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device).
+> 💁 Tento kód nájdete v priečinku [kódu/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) alebo v priečinku [kódu/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) .
 
-😀 Program vášho senzora vlhkosti pôdy je pripojený k vášmu IoT Hubu!
+😀 Program snímača vlhkosti pôdy je pripojený k službe IoT Hub!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

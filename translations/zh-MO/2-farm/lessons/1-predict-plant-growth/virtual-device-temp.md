@@ -1,104 +1,104 @@
-# 測量溫度 - 虛擬物聯網硬體
+# 測量溫度 - 虛擬 IoT 硬件
 
-在本課程中，您將為虛擬物聯網設備添加一個溫度感測器。
+在本課程的這部分，你會在虛擬 IoT 裝置中加入溫度感應器。
 
-## 虛擬硬體
+## 虛擬硬件
 
-虛擬物聯網設備將使用模擬的 Grove 數位濕度與溫度感測器。這樣的設置與使用搭載實體 Grove DHT11 感測器的 Raspberry Pi 相同。
+虛擬 IoT 裝置會使用模擬的 Grove 數碼濕度及溫度感應器。這樣一來，這個實驗與使用配備實體 Grove DHT11 感應器的 Raspberry Pi 相同。
 
-該感測器結合了一個**溫度感測器**和一個**濕度感測器**，但在本實驗中，您只需關注溫度感測器的部分。在實體物聯網設備中，溫度感測器通常是一個[熱敏電阻](https://wikipedia.org/wiki/Thermistor)，通過感應電阻隨溫度變化的改變來測量溫度。溫度感測器通常是數位感測器，內部會將測量到的電阻轉換為攝氏度（或開氏度、華氏度）的溫度。
+這個感應器結合了 <strong>溫度感應器</strong> 和 <strong>濕度感應器</strong>, 但在這個實驗中，你只會用到溫度感應器的部分。在實體 IoT 裝置中，溫度感應器會是 [熱敏電阻](https://wikipedia.org/wiki/Thermistor) 它透過感測溫度變化時電阻的變化來測量溫度。溫度感應器通常是數碼感應器，會在內部將測得的電阻轉換為攝氏溫度 (或開爾文、華氏溫度).
 
-### 將感測器添加到 CounterFit
+### 將感應器加入 CounterFit
 
-要使用虛擬濕度和溫度感測器，您需要將這兩個感測器添加到 CounterFit 應用中。
+如要使用虛擬濕度及溫度感應器，你需要在 CounterFit 應用程式中加入這兩個感應器
 
-#### 任務 - 將感測器添加到 CounterFit
+#### 任務 - 將感應器加入 CounterFit
 
-將濕度和溫度感測器添加到 CounterFit 應用中。
+將濕度及溫度感應器加入 CounterFit 應用程式。
 
-1. 在您的電腦上建立一個名為 `temperature-sensor` 的資料夾，並在其中創建一個名為 `app.py` 的單一檔案，設置 Python 虛擬環境，並添加 CounterFit 的 pip 套件。
+1. 在電腦上於名為 `temperature-sensor` 的資料夾中建立一個新的 Python 應用程式，並建立一個名為 `app.py` 的檔案和 Python 虛擬環境，然後加入 CounterFit pip 套件。
 
-    > ⚠️ 如果需要，您可以參考[第 1 課中有關創建和設置 CounterFit Python 專案的指導](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md)。
+    > ⚠️ 如有需要，你可以參閱 [第 1 課中建立和設定 CounterFit Python 專案的指示](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. 安裝一個額外的 Pip 套件，用於安裝 DHT11 感測器的 CounterFit shim。確保您是在啟用虛擬環境的終端中進行安裝。
+1. 安裝額外的 Pip 套件，以安裝 DHT11 感應器的 CounterFit shim。請確保你在已啟用虛擬環境的終端機中進行安裝。
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. 確保 CounterFit 網頁應用正在運行。
+1. 確保 CounterFit 網頁應用程式正在運行
 
-1. 創建一個濕度感測器：
+1. 建立濕度感應器：
 
-    1. 在 *Sensors* 面板的 *Create sensor* 框中，展開 *Sensor type* 下拉框並選擇 *Humidity*。
+    1. 在 <em>建立感應器</em> 方框中，在 <em>感應器</em> 窗格內展開 <em>感應器類型</em> 方框並選擇 <em>濕度</em>.
 
-    1. 將 *Units* 保持為 *Percentage*。
+    1. 保持 <em>單位</em> 設定為 <em>百分比</em>
 
-    1. 確保 *Pin* 設置為 *5*。
+    1. 確保 <em>引腳</em> 設定為 *5*
 
-    1. 點擊 **Add** 按鈕，在 Pin 5 上創建濕度感測器。
+    1. 選擇 <strong>新增</strong> 按鈕，以在引腳 5 上建立濕度感應器
 
-    ![濕度感測器設置](../../../../../translated_images/zh-MO/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
+    ![濕度感應器設定](../../../../../translated_images/zh-MO/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    濕度感測器將被創建並顯示在感測器列表中。
+    濕度感應器將會建立，並顯示在感應器清單中。
 
-    ![已創建的濕度感測器](../../../../../translated_images/zh-MO/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![已建立的濕度感應器](../../../../../translated_images/zh-MO/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
-1. 創建一個溫度感測器：
+1. 建立溫度感應器：
 
-    1. 在 *Sensors* 面板的 *Create sensor* 框中，展開 *Sensor type* 下拉框並選擇 *Temperature*。
+    1. 在 <em>建立感應器</em> 方框中，在 <em>感應器</em> 窗格內展開 <em>感應器類型</em> 方框並選擇 <em>溫度</em>.
 
-    1. 將 *Units* 保持為 *Celsius*。
+    1. 保持 <em>單位</em> 設定為 <em>攝氏</em>
 
-    1. 確保 *Pin* 設置為 *6*。
+    1. 確保 <em>引腳</em> 設定為 *6*
 
-    1. 點擊 **Add** 按鈕，在 Pin 6 上創建溫度感測器。
+    1. 選擇 <strong>新增</strong> 按鈕，以在引腳 6 上建立溫度感應器
 
-    ![溫度感測器設置](../../../../../translated_images/zh-MO/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
+    ![溫度感應器設定](../../../../../translated_images/zh-MO/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    溫度感測器將被創建並顯示在感測器列表中。
+    溫度感應器將會建立，並顯示在感應器清單中。
 
-    ![已創建的溫度感測器](../../../../../translated_images/zh-MO/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![已建立的溫度感應器](../../../../../translated_images/zh-MO/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## 編寫溫度感測器應用程式
+## 編寫溫度感應器應用程式
 
-現在可以使用 CounterFit 感測器來編寫溫度感測器應用程式。
+現在可以使用 CounterFit 感應器為溫度感應器應用程式編寫程式。
 
-### 任務 - 編寫溫度感測器應用程式
+### 任務 - 為溫度感應器應用程式編寫程式
 
-編寫溫度感測器應用程式。
+為溫度感應器應用程式編寫程式。
 
-1. 確保 `temperature-sensor` 應用已在 VS Code 中打開。
+1. 確保 `temperature-sensor` 應用程式已在 VS Code 中開啟
 
-1. 打開 `app.py` 檔案。
+1. 開啟 `app.py` 檔案
 
-1. 在 `app.py` 的頂部添加以下程式碼，將應用連接到 CounterFit：
+1. 在 `app.py` 頂部加入以下程式碼，以將應用程式連接至 CounterFit：
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. 在 `app.py` 檔案中添加以下程式碼以匯入所需的函式庫：
+1. 在 `app.py` 檔案中加入以下程式碼，以匯入所需的程式庫：
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    `from seeed_dht import DHT` 語句匯入了 `DHT` 感測器類，用於通過 `counterfit_shims_seeed_python_dht` 模組的 shim 與虛擬 Grove 溫度感測器進行互動。
+    這個 `from seeed_dht import DHT` 陳述式會匯入 `DHT` 感應器類別，讓你透過 `counterfit_shims_seeed_python_dht` 模組中的 shim 與虛擬 Grove 溫度感應器互動。
 
-1. 在上述程式碼之後添加以下程式碼，創建一個管理虛擬濕度和溫度感測器的類別實例：
+1. 在上述程式碼之後加入以下程式碼，以建立管理虛擬濕度及溫度感應器的類別執行個體：
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    這聲明了一個 `DHT` 類的實例，用於管理虛擬的**數位濕度與溫度感測器**。第一個參數告訴程式使用的是虛擬 *DHT11* 感測器。第二個參數告訴程式感測器連接到埠 `5`。
+    這會宣告 `DHT` 類別的執行個體，用來管理虛擬的 <strong>數碼</strong>式 <strong>濕</strong>度及 <strong>溫</strong>度感應器。第一個參數會告訴程式，使用的感應器是虛擬 *DHT11* 感應器。第二個參數會告訴程式感應器連接到連接埠 `5`.
 
-    > 💁 CounterFit 通過連接兩個感測器來模擬這個結合的濕度與溫度感測器，一個濕度感測器連接到創建 `DHT` 類時指定的埠，另一個溫度感測器運行在下一個埠。如果濕度感測器在埠 5 上，shim 預期溫度感測器在埠 6 上。
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. 在上述程式碼之後添加一個無限迴圈，用於輪詢溫度感測器的值並將其打印到控制台：
+1. 在上述程式碼之後加入無限迴圈，以輪詢溫度感應器的數值並將其輸出到主控台：
 
     ```python
     while True:
@@ -106,27 +106,27 @@
         print(f'Temperature {temp}°C')
     ```
 
-    調用 `sensor.read()` 會返回一個包含濕度和溫度的元組。您只需要溫度值，因此可以忽略濕度值。然後將溫度值打印到控制台。
+    對 `sensor.read()` 的呼叫會傳回一個包含濕度和溫度的 tuple。你只需要溫度值，因此會忽略濕度。然後，溫度值會輸出到主控台。
 
-1. 在 `loop` 的末尾添加一個 10 秒的小延遲，因為不需要連續檢查溫度水平。延遲可以減少設備的功耗。
+1. 在 `loop` 結尾加入 10 秒的短暫休眠，因為無需持續檢查溫度水平。休眠可降低裝置的耗電量。
 
     ```python
     time.sleep(10)
     ```
 
-1. 在啟用虛擬環境的 VS Code 終端中，運行以下命令來執行您的 Python 應用程式：
+1. 在已啟用虛擬環境的 VS Code 終端機中，執行以下指令來運行 Python 應用程式：
 
     ```sh
     python app.py
     ```
 
-1. 在 CounterFit 應用中更改溫度感測器的值，該值將被應用程式讀取。您可以通過以下兩種方式進行更改：
+1. 在 CounterFit 應用程式中，變更應用程式將讀取的溫度感應器數值。你可以透過以下其中一種方法進行：
 
-    * 在溫度感測器的 *Value* 框中輸入一個數字，然後點擊 **Set** 按鈕。您輸入的數字將成為感測器返回的值。
+    <em> 在溫度感應器的 </em>數值* 方框中輸入數字，然後選擇 <strong>設定</strong> 按鈕。你輸入的數字就是感應器傳回的數值。
 
-    * 勾選 *Random* 選框，並輸入 *Min* 和 *Max* 值，然後點擊 **Set** 按鈕。每次感測器讀取值時，將讀取一個介於 *Min* 和 *Max* 之間的隨機數。
+    <em> 勾選 </em>隨機<em> 核取方塊，並輸入 </em>最小值<em> 和 </em>最大值<em> 然後選擇 <strong>設定</strong> 按鈕。每次感應器讀取數值時，都會讀取介乎 </em>最小值<em> 和 </em>最大值*.
 
-    您應該能在控制台中看到您設置的值。更改 *Value* 或 *Random* 設置以查看值的變化。
+    之間的隨機數字。 *你應該會看到你設定的數值出現在主控台中。變更* 數值 <em>或</em> 隨機
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@
     Temperature 25.17°C
     ```
 
-> 💁 您可以在 [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) 資料夾中找到此程式碼。
+> 設定，以查看數值變化。 [💁 你可以在/code-temperature](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) virtual-device
 
-😀 恭喜！您的溫度感測器程式成功運行！
+資料夾中找到這段程式碼。😀 你的溫度感應器程式已成功運作!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

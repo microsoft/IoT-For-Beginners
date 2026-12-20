@@ -1,20 +1,20 @@
-# Magklasipika ng Imahe - Wio Terminal
+# Pag&#45;uuri ng larawan &#45; Wio Terminal
 
-Sa bahaging ito ng aralin, ipapadala mo ang imahe na kinunan ng camera sa Custom Vision service upang ma-klasipika ito.
+Sa bahaging ito ng aralin, ipapadala mo sa serbisyo ng Custom Vision ang larawang nakunan ng camera upang maiuri ito&#46;
 
-## Magklasipika ng Imahe
+## Pag&#45;uuri ng larawan
 
-Ang Custom Vision service ay may REST API na maaaring tawagan mula sa Wio Terminal upang magklasipika ng mga imahe. Ang REST API na ito ay ina-access gamit ang HTTPS connection - isang secure na HTTP connection.
+May REST API ang serbisyo ng Custom Vision na maaari mong tawagin mula sa Wio Terminal upang mag&#45;uri ng mga larawan&#46; Ina&#45;access ang REST API na ito sa pamamagitan ng koneksiyong HTTPS &#45; isang ligtas na koneksiyong HTTP&#46;
 
-Kapag nakikipag-ugnayan sa HTTPS endpoints, kailangang humiling ang client code ng pampublikong key certificate mula sa server na ina-access, at gamitin ito upang i-encrypt ang traffic na ipinapadala. Ginagawa ito ng iyong web browser nang awtomatiko, ngunit hindi ito ginagawa ng mga microcontroller. Kailangan mong manu-manong humiling ng certificate at gamitin ito upang lumikha ng secure na koneksyon sa REST API. Ang mga certificate na ito ay hindi nagbabago, kaya kapag mayroon ka na nito, maaari itong i-hard code sa iyong application.
+Kapag nakikipag&#45;ugnayan sa mga HTTPS endpoint, kailangang hilingin ng client code ang sertipiko ng pampublikong susi mula sa server na ina&#45;access, at gamitin ito upang i&#45;encrypt ang trapikong ipinapadala nito&#46; Awtomatikong ginagawa ito ng web browser mo, pero hindi ito nagagawa ng mga microcontroller&#46; Kakailanganin mong hilingin nang manu&#45;mano ang sertipikong ito at gamitin ito upang gumawa ng ligtas na koneksiyon sa REST API&#46; Hindi nagbabago ang mga sertipikong ito, kaya kapag mayroon ka na nito, maaari mo itong ilagay nang direkta sa application code mo&#46;
 
-Ang mga certificate na ito ay naglalaman ng mga pampublikong key, at hindi kailangang panatilihing ligtas. Maaari mo itong gamitin sa iyong source code at ibahagi ito sa publiko sa mga lugar tulad ng GitHub.
+Naglalaman ang mga sertipikong ito ng mga pampublikong susi at hindi kailangang panatilihing lihim&#46; Magagamit mo ang mga ito sa source code mo at maibabahagi sa publiko sa mga lugar tulad ng GitHub&#46;
 
-### Gawain - I-set up ang SSL client
+### Gawain &#45; mag&#45;set up ng SSL client
 
-1. Buksan ang proyekto ng `fruit-quality-detector` app kung hindi pa ito bukas.
+1. Buksan ang `fruit-quality-detector` proyektong app kung hindi pa ito nakabukas&#46;
 
-1. Buksan ang `config.h` header file, at idagdag ang sumusunod:
+1. Buksan ang `config.h` header file, at idagdag ang sumusunod&#58;
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,56 +54,56 @@ Ang mga certificate na ito ay naglalaman ng mga pampublikong key, at hindi kaila
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ito ang *Microsoft Azure DigiCert Global Root G2 certificate* - isa ito sa mga certificate na ginagamit ng maraming Azure services sa buong mundo.
+    Ito ang *Microsoft Azure DigiCert Global Root G2 certificate* &#45; isa ito sa mga sertipikong ginagamit ng maraming serbisyo ng Azure sa buong mundo&#46;
 
-    > 💁 Upang makita na ito ang certificate na gagamitin, patakbuhin ang sumusunod na command sa macOS o Linux. Kung gumagamit ka ng Windows, maaari mong patakbuhin ang command na ito gamit ang [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Ang output ay magpapakita ng DigiCert Global Root G2 certificate.
+    > Ililista sa output ang DigiCert Global Root G2 certificate&#46;
 
-1. Buksan ang `main.cpp` at idagdag ang sumusunod na include directive:
+1. Buksan ang `main.cpp` at idagdag ang sumusunod na include directive&#58;
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Sa ibaba ng mga include directives, ideklara ang isang instance ng `WifiClientSecure`:
+1. Sa ibaba ng mga include directive, magdeklara ng instance ng `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Ang class na ito ay naglalaman ng code upang makipag-ugnayan sa mga web endpoint gamit ang HTTPS.
+    Naglalaman ang klaseng ito ng code para makipag&#45;ugnayan sa mga web endpoint gamit ang HTTPS&#46;
 
-1. Sa `connectWiFi` method, i-set ang WiFiClientSecure upang gamitin ang DigiCert Global Root G2 certificate:
+1. Sa pamamaraang `connectWiFi` itakda ang WiFiClientSecure upang gamitin ang DigiCert Global Root G2 certificate&#58;
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Gawain - Magklasipika ng Imahe
+### Gawain &#45; mag&#45;uri ng larawan
 
-1. Idagdag ang sumusunod bilang karagdagang linya sa `lib_deps` list sa `platformio.ini` file:
+1. Idagdag ang sumusunod bilang karagdagang linya sa `lib_deps` listahan sa `platformio.ini` file:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ina-import nito ang [ArduinoJson](https://arduinojson.org), isang Arduino JSON library, na gagamitin upang i-decode ang JSON response mula sa REST API.
+    Ini&#45;import nito ang [ArduinoJson](https://arduinojson.org), isang Arduino JSON library, na gagamitin upang i&#45;decode ang tugon na JSON mula sa REST API&#46;
 
-1. Sa `config.h`, magdagdag ng constants para sa prediction URL at Key mula sa Custom Vision service:
+1. Sa `config.h`magdagdag ng mga constant para sa prediction URL at Key mula sa serbisyo ng Custom Vision&#58;
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Palitan ang `<PREDICTION_URL>` ng prediction URL mula sa Custom Vision. Palitan ang `<PREDICTION_KEY>` ng prediction key.
+    Palitan ang `<PREDICTION_URL>` ng prediction URL mula sa Custom Vision&#46; Palitan ang `<PREDICTION_KEY>` ng prediction key&#46;
 
-1. Sa `main.cpp`, magdagdag ng include directive para sa ArduinoJson library:
+1. Sa `main.cpp`magdagdag ng include directive para sa ArduinoJson library&#58;
 
     ```cpp
     #include <ArduinoJSON.h>
@@ -146,19 +146,19 @@ Ang mga certificate na ito ay naglalaman ng mga pampublikong key, at hindi kaila
     }
     ```
 
-    Nagsisimula ang code sa pagdeklara ng `HTTPClient` - isang class na naglalaman ng mga method upang makipag-ugnayan sa REST APIs. Pagkatapos, ikinokonekta nito ang client sa prediction URL gamit ang `WiFiClientSecure` instance na na-set up gamit ang Azure public key.
+    Nagsisimula ang code na ito sa pagdedeklara ng isang `HTTPClient` &#45; isang klaseng naglalaman ng mga method para makipag&#45;ugnayan sa mga REST API&#46; Pagkatapos, ikinokonekta nito ang client sa prediction URL gamit ang instance ng `WiFiClientSecure` na na&#45;set up gamit ang pampublikong susi ng Azure&#46;
 
-    Kapag nakakonekta na, nagpapadala ito ng headers - impormasyon tungkol sa paparating na request na gagawin laban sa REST API. Ang `Content-Type` header ay nagpapahiwatig na ang API call ay magpapadala ng raw binary data, ang `Prediction-Key` header ay nagpapasa ng Custom Vision prediction key.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Susunod, isang POST request ang ginagawa sa HTTP client, ina-upload ang byte array. Ito ay maglalaman ng JPEG image na kinunan mula sa camera kapag tinawag ang function na ito.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Ang POST request ay para sa pagpapadala ng data, at pagkuha ng response. May iba pang uri ng request tulad ng GET requests na kumukuha ng data. Ang GET requests ay ginagamit ng iyong web browser upang mag-load ng mga web page.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    Ang POST request ay nagbabalik ng response status code. Ang mga ito ay well-defined values, kung saan ang 200 ay nangangahulugang **OK** - matagumpay ang POST request.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Makikita mo ang lahat ng response status codes sa [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Kung ang 200 ay naibalik, binabasa ang resulta mula sa HTTP client. Ito ay isang text response mula sa REST API na may mga resulta ng prediction bilang isang JSON document. Ang JSON ay nasa sumusunod na format:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Ang mga certificate na ito ay naglalaman ng mga pampublikong key, at hindi kaila
     }
     ```
 
-    Ang mahalagang bahagi dito ay ang `predictions` array. Naglalaman ito ng mga prediction, na may isang entry para sa bawat tag na naglalaman ng tag name at probability. Ang probabilities na ibinabalik ay floating point numbers mula 0-1, kung saan ang 0 ay nangangahulugang 0% chance na tumugma sa tag, at ang 1 ay nangangahulugang 100% chance.
+    Ang mahalagang bahagi rito ay ang `predictions` array&#46; Naglalaman ito ng mga prediction, na may isang entry para sa bawat tag na naglalaman ng pangalan ng tag at probabilidad&#46; Mga floating&#45;point na numero mula 0 hanggang 1 ang mga ibinabalik na probabilidad; ang 0 ay nangangahulugang 0% ang posibilidad na tumugma sa tag, at ang 1 ay nangangahulugang 100% ang posibilidad&#46;
 
-    > 💁 Ang mga image classifier ay magbabalik ng percentages para sa lahat ng tag na ginamit. Ang bawat tag ay magkakaroon ng probability na ang imahe ay tumutugma sa tag na iyon.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Ang JSON ay na-decode, at ang probabilities para sa bawat tag ay ipinapadala sa serial monitor.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Sa `buttonPressed` function, palitan ang code na nagse-save sa SD card ng tawag sa `classifyImage`, o idagdag ito pagkatapos ng imahe ay naisulat, ngunit **bago** ang buffer ay na-delete:
+1. Sa `buttonPressed` function, palitan ang code na nagse&#45;save sa SD card ng pagtawag sa `classifyImage`, o idagdag ito pagkatapos maisulat ang larawan, ngunit **&#42;&#42;bago&#42;&#42;** matanggal ang buffer&#58;
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Kung papalitan mo ang code na nagse-save sa SD card, maaari mong linisin ang iyong code sa pamamagitan ng pag-alis ng `setupSDCard` at `saveToSDCard` functions.
+    > 💁 Kung papalitan mo ang code na nagse&#45;save sa SD card, maaari mong pasimplehin ang code mo sa pamamagitan ng pag&#45;alis sa mga function na `setupSDCard` at `saveToSDCard` &#46;
 
-1. I-upload at patakbuhin ang iyong code. Itutok ang camera sa ilang prutas at pindutin ang C button. Makikita mo ang output sa serial monitor:
+1. I&#45;upload at patakbuhin ang code mo&#46; Itutok ang camera sa ilang prutas at pindutin ang C button&#46; Makikita mo ang output sa serial monitor&#58;
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Ang mga certificate na ito ay naglalaman ng mga pampublikong key, at hindi kaila
     unripe: 43.16%
     ```
 
-    Makikita mo ang imahe na kinunan, at ang mga values na ito sa **Predictions** tab sa Custom Vision.
+    Makikita mo ang nakuhang larawan at ang mga halagang ito sa tab na **&#42;&#42;Predictions&#42;&#42;** sa Custom Vision&#46;
 
-    ![Isang saging sa custom vision na na-predict na hinog sa 56.8% at hilaw sa 43.1%](../../../../../translated_images/tl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/tl/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Makikita mo ang code na ito sa [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) &#46;
 
-😀 Tagumpay ang iyong fruit quality classifier program!
+😀 Tagumpay ang programa mo sa pag&#45;uuri ng kalidad ng prutas!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

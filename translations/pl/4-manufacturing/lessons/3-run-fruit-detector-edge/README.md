@@ -1,121 +1,121 @@
-# Uruchom swój detektor owoców na urządzeniach brzegowych
+# Uruchom wykrywanie owoców na urządzeniu brzegowym
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-17.bc333c3c35ba8e42.webp)
+![Przegląd tej lekcji w formie szkicu](../../../../../translated_images/pl/lesson-17.bc333c3c35ba8e42.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby wyświetlić go w większym rozmiarze.
 
-Ten film przedstawia przegląd klasyfikatorów obrazów uruchamianych na urządzeniach IoT, co jest tematem tej lekcji.
+Ten film przedstawia omówienie uruchamiania klasyfikatorów obrazów na urządzeniach IoT — temat ten jest poruszany w tej lekcji.
 
-[![Custom Vision AI na Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Custom Vision AI na platformie Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Quiz przed wykładem
+## Test przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Test przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Wprowadzenie
 
-W poprzedniej lekcji użyłeś swojego klasyfikatora obrazów do rozróżniania dojrzałych i niedojrzałych owoców, przesyłając obraz z kamery na urządzeniu IoT przez internet do usługi w chmurze. Takie operacje zajmują czas, generują koszty, a w zależności od rodzaju danych obrazowych mogą mieć konsekwencje związane z prywatnością.
+W poprzedniej lekcji użyto klasyfikatora obrazów do klasyfikowania dojrzałych i niedojrzałych owoców. W tym celu obraz zarejestrowany przez kamerę urządzenia IoT był wysyłany przez internet do usługi w chmurze. Takie wywołania zajmują czas, kosztują pieniądze i — w zależności od używanego rodzaju danych obrazu — mogą mieć wpływ na prywatność.
 
-W tej lekcji dowiesz się, jak uruchamiać modele uczenia maszynowego (ML) na urządzeniach brzegowych – na urządzeniach IoT działających w Twojej własnej sieci, a nie w chmurze. Poznasz korzyści i wady obliczeń brzegowych w porównaniu z obliczeniami w chmurze, nauczysz się wdrażać model AI na urządzeniach brzegowych oraz uzyskiwać do niego dostęp z urządzenia IoT.
+W tej lekcji dowiesz się, jak uruchamiać modele uczenia maszynowego (ML) na urządzeniach brzegowych — urządzeniach IoT działających w Twojej sieci, a nie w chmurze. Poznasz zalety i wady przetwarzania brzegowego w porównaniu z przetwarzaniem w chmurze, dowiesz się, jak wdrożyć model AI na urządzeniu brzegowym oraz jak uzyskać do niego dostęp z urządzenia IoT.
 
 W tej lekcji omówimy:
 
-* [Obliczenia brzegowe](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Rejestracja urządzenia IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konfiguracja urządzenia IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Eksportowanie modelu](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Przygotowanie kontenera do wdrożenia](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Wdrożenie kontenera](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Użycie urządzenia IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Przetwarzanie brzegowe](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Rejestrowanie urządzenia IoT Edge](#register-an-iot-edge-device)
+* [Konfigurowanie urządzenia IoT Edge](#set-up-an-iot-edge-device)
+* [Eksportowanie modelu](#export-your-model)
+* [Przygotowywanie kontenera do wdrożenia](#prepare-your-container-for-deployment)
+* [Wdrażanie kontenera](#deploy-your-container)
+* [Korzystanie z urządzenia IoT Edge](#use-your-iot-edge-device)
 
-## Obliczenia brzegowe
+## Przetwarzanie brzegowe
 
-Obliczenia brzegowe polegają na przetwarzaniu danych IoT jak najbliżej miejsca ich generowania. Zamiast przetwarzać dane w chmurze, operacje te są przenoszone na krawędź chmury – do Twojej wewnętrznej sieci.
+Przetwarzanie brzegowe polega na przetwarzaniu danych IoT przez komputery znajdujące się jak najbliżej miejsca ich generowania. Zamiast przetwarzać dane w chmurze, przenosi się je na jej brzeg — do sieci wewnętrznej.
 
-![Schemat architektury pokazujący usługi internetowe w chmurze i urządzenia IoT w lokalnej sieci](../../../../../translated_images/pl/cloud-without-edge.b4da641f6022c95e.webp)
+![Diagram architektury przedstawiający usługi internetowe w chmurze i urządzenia IoT w sieci lokalnej](../../../../../translated_images/pl/cloud-without-edge.b4da641f6022c95e.webp)
 
-W dotychczasowych lekcjach urządzenia zbierały dane i przesyłały je do chmury w celu analizy, uruchamiając funkcje bezserwerowe lub modele AI w chmurze.
+W dotychczasowych lekcjach urządzenia zbierały dane i wysyłały je do chmury w celu analizy, uruchamiania funkcji bezserwerowych lub modeli AI.
 
-![Schemat architektury pokazujący urządzenia IoT w lokalnej sieci łączące się z urządzeniami brzegowymi, które z kolei łączą się z chmurą](../../../../../translated_images/pl/cloud-with-edge.1e26462c62c126fe.webp)
+![Diagram architektury przedstawiający urządzenia IoT w sieci lokalnej połączone z urządzeniami brzegowymi, które z kolei łączą się z chmurą](../../../../../translated_images/pl/cloud-with-edge.1e26462c62c126fe.webp)
 
-Obliczenia brzegowe polegają na przeniesieniu części usług chmurowych na komputery działające w tej samej sieci co urządzenia IoT, komunikując się z chmurą tylko w razie potrzeby. Na przykład można uruchamiać modele AI na urządzeniach brzegowych, aby analizować dojrzałość owoców, a do chmury przesyłać jedynie dane analityczne, takie jak liczba dojrzałych i niedojrzałych owoców.
+Przetwarzanie brzegowe polega na przeniesieniu niektórych usług chmurowych poza chmurę, na komputery działające w tej samej sieci co urządzenia IoT, i komunikowaniu się z chmurą tylko w razie potrzeby. Można na przykład uruchamiać modele AI na urządzeniach brzegowych, aby analizować dojrzałość owoców, a do chmury wysyłać tylko wyniki analizy, takie jak liczba dojrzałych owoców w porównaniu z niedojrzałymi.
 
-✅ Zastanów się nad aplikacjami IoT, które stworzyłeś do tej pory. Które ich części mogłyby zostać przeniesione na urządzenia brzegowe?
+✅ Zastanów się nad aplikacjami IoT, które do tej pory udało Ci się zbudować. Które ich elementy można przenieść na urządzenia brzegowe?
 
 ### Zalety
 
-Zalety obliczeń brzegowych to:
+Zalety przetwarzania brzegowego to:
 
-1. **Szybkość** – obliczenia brzegowe są idealne dla danych wymagających szybkiej reakcji, ponieważ operacje są wykonywane w tej samej sieci co urządzenie, zamiast przesyłać dane przez internet. Dzięki temu osiąga się wyższe prędkości, ponieważ sieci wewnętrzne mogą działać znacznie szybciej niż połączenia internetowe, a dane pokonują znacznie krótsze odległości.
+1. **Szybkość** — przetwarzanie brzegowe sprawdza się doskonale w przypadku danych wrażliwych na czas, ponieważ działania są wykonywane w tej samej sieci co urządzenie, zamiast wymagać komunikacji przez internet. Umożliwia to szybsze działanie, ponieważ sieci wewnętrzne mogą być znacznie szybsze od połączeń internetowych, a dane pokonują znacznie krótszą drogę.
 
-    > 💁 Mimo że połączenia internetowe wykorzystują kable optyczne, które pozwalają na przesyłanie danych z prędkością światła, przesyłanie danych na całym świecie do dostawców chmurowych zajmuje czas. Na przykład przesyłanie danych z Europy do usług chmurowych w USA zajmuje co najmniej 28 ms, aby pokonać Atlantyk w kablu optycznym, nie uwzględniając czasu potrzebnego na przesłanie danych do kabla transatlantyckiego, konwersję sygnałów elektrycznych na świetlne i odwrotnie po drugiej stronie, a następnie przesłanie danych z kabla optycznego do dostawcy chmurowego.
+    > 💁 Mimo że w połączeniach internetowych wykorzystuje się światłowody, które umożliwiają przesyłanie danych z prędkością światła, dotarcie danych do dostawców usług chmurowych na całym świecie może zająć trochę czasu. Na przykład wysłanie danych z Europy do usług chmurowych w USA wymaga co najmniej 28 ms na pokonanie przez nie Atlantyku w światłowodzie — nie uwzględnia to czasu potrzebnego na dotarcie danych do transatlantyckiego kabla, konwersję sygnału elektrycznego na świetlny i z powrotem po drugiej stronie oceanu, a następnie przesłanie danych ze światłowodu do dostawcy usług chmurowych.
 
-    Obliczenia brzegowe również wymagają mniej ruchu sieciowego, zmniejszając ryzyko spowolnienia danych z powodu przeciążenia ograniczonej przepustowości dostępnej dla połączenia internetowego.
+    Przetwarzanie brzegowe wymaga również mniejszego ruchu sieciowego, co ogranicza ryzyko spowolnienia przesyłania danych z powodu przeciążenia ograniczonej przepustowości połączenia internetowego.
 
-1. **Dostępność w odległych lokalizacjach** – obliczenia brzegowe działają w przypadku ograniczonej lub braku łączności, albo gdy łączność jest zbyt kosztowna, aby używać jej ciągle. Na przykład w obszarach dotkniętych katastrofami humanitarnymi, gdzie infrastruktura jest ograniczona, lub w krajach rozwijających się.
+1. **Dostępność zdalna** — przetwarzanie brzegowe sprawdza się przy ograniczonym lub braku połączenia, a także wtedy, gdy korzystanie z niego przez cały czas jest zbyt kosztowne. Dotyczy to na przykład pracy na obszarach dotkniętych katastrofami humanitarnymi, gdzie infrastruktura jest ograniczona, lub w krajach rozwijających się.
 
-1. **Niższe koszty** – zbieranie, przechowywanie, analizowanie danych i wyzwalanie działań na urządzeniach brzegowych zmniejsza wykorzystanie usług chmurowych, co może obniżyć całkowity koszt aplikacji IoT. W ostatnim czasie pojawiły się urządzenia zaprojektowane do obliczeń brzegowych, takie jak akceleratory AI, np. [Jetson Nano od NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), które mogą uruchamiać obciążenia AI na sprzęcie GPU w urządzeniach kosztujących mniej niż 100 USD.
+1. **Niższe koszty** — zbieranie, przechowywanie i analizowanie danych oraz wyzwalanie działań na urządzeniu brzegowym ogranicza korzystanie z usług chmurowych, co może obniżyć całkowity koszt aplikacji IoT. Ostatnio wzrosła liczba urządzeń przeznaczonych do przetwarzania brzegowego, takich jak płytki akceleratorów AI, na przykład [Jetson Nano firmy NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), które mogą uruchamiać obciążenia AI przy użyciu sprzętu opartego na procesorach GPU w urządzeniach kosztujących mniej niż$100.
 
-1. **Prywatność i bezpieczeństwo** – w przypadku obliczeń brzegowych dane pozostają w Twojej sieci i nie są przesyłane do chmury. Jest to często preferowane w przypadku danych wrażliwych i umożliwiających identyfikację osób, zwłaszcza że dane nie muszą być przechowywane po ich analizie, co znacznie zmniejsza ryzyko wycieku danych. Przykłady obejmują dane medyczne i nagrania z kamer bezpieczeństwa.
+1. **Prywatność i bezpieczeństwo** — w przypadku przetwarzania brzegowego dane pozostają w Twojej sieci i nie są przesyłane do chmury. Często jest to preferowane w przypadku danych wrażliwych i umożliwiających identyfikację osoby, zwłaszcza że po ich przeanalizowaniu nie trzeba ich przechowywać, co znacznie ogranicza ryzyko wycieku. Przykłady takich danych to dane medyczne i nagrania z kamer monitoringu.
 
-1. **Obsługa niebezpiecznych urządzeń** – jeśli masz urządzenia z znanymi lukami w zabezpieczeniach, których nie chcesz podłączać bezpośrednio do swojej sieci lub internetu, możesz podłączyć je do oddzielnej sieci za pomocą brzegowego urządzenia IoT Edge. To urządzenie brzegowe może mieć również połączenie z szerszą siecią lub internetem i zarządzać przepływem danych w obie strony.
+1. **Obsługa niezabezpieczonych urządzeń** — jeśli masz urządzenia z rozpoznanymi lukami w zabezpieczeniach, których nie chcesz podłączać bezpośrednio do swojej sieci ani internetu, możesz połączyć je z oddzielną siecią, do której podłączone jest bramowe urządzenie IoT Edge. To urządzenie brzegowe może być również połączone z szerszą siecią lub internetem i zarządzać przepływem danych w obie strony.
 
-1. **Obsługa niekompatybilnych urządzeń** – jeśli masz urządzenia, które nie mogą łączyć się z IoT Hub, na przykład urządzenia, które mogą łączyć się tylko za pomocą połączeń HTTP lub urządzenia, które mają tylko Bluetooth, możesz użyć urządzenia IoT Edge jako urządzenia brzegowego, które przekazuje wiadomości do IoT Hub.
+1. **Obsługa niezgodnych urządzeń** — jeśli masz urządzenia, które nie mogą łączyć się z IoT Hub, na przykład urządzenia obsługujące tylko połączenia HTTP lub urządzenia łączące się wyłącznie przez Bluetooth, możesz użyć urządzenia brzegowego IoT jako bramy przekazującej komunikaty do IoT Hub.
 
-✅ Zrób badania: Jakie inne zalety mogą mieć obliczenia brzegowe?
+✅ Poszukaj informacji: jakie inne zalety może mieć przetwarzanie brzegowe?
 
 ### Wady
 
-Obliczenia brzegowe mają również wady, które mogą sprawić, że chmura będzie preferowaną opcją:
+Przetwarzanie brzegowe ma również wady, przez które chmura może być lepszym rozwiązaniem:
 
-1. **Skalowalność i elastyczność** – obliczenia w chmurze mogą dostosowywać się do potrzeb sieci i danych w czasie rzeczywistym, dodając lub redukując serwery i inne zasoby. Dodanie większej liczby komputerów brzegowych wymaga ręcznego dodawania kolejnych urządzeń.
+1. **Skalowalność i elastyczność** — przetwarzanie w chmurze może dostosowywać się do bieżących potrzeb sieciowych i ilości danych przez dodawanie lub zmniejszanie liczby serwerów i innych zasobów. Dodanie kolejnych komputerów brzegowych wymaga ręcznego instalowania dodatkowych urządzeń.
 
-1. **Niezawodność i odporność** – obliczenia w chmurze zapewniają wiele serwerów, często w wielu lokalizacjach, dla redundancji i odzyskiwania danych po awarii. Aby osiągnąć ten sam poziom redundancji na urządzeniach brzegowych, potrzebne są duże inwestycje i wiele pracy konfiguracyjnej.
+1. **Niezawodność i odporność** — przetwarzanie w chmurze zapewnia wiele serwerów, często w różnych lokalizacjach, co umożliwia nadmiarowość i odzyskiwanie po awarii. Zapewnienie takiego samego poziomu nadmiarowości na urządzeniach brzegowych wymaga dużych nakładów i wielu prac konfiguracyjnych.
 
-1. **Konserwacja** – dostawcy usług chmurowych zapewniają konserwację systemów i aktualizacje.
+1. **Konserwacja** — dostawcy usług chmurowych zajmują się konserwacją i aktualizacjami systemu.
 
-✅ Zrób badania: Jakie inne wady mogą mieć obliczenia brzegowe?
+✅ Poszukaj informacji: jakie inne wady może mieć przetwarzanie brzegowe?
 
-Wady są w zasadzie przeciwieństwem zalet korzystania z chmury – musisz samodzielnie budować i zarządzać tymi urządzeniami, zamiast polegać na wiedzy i skali dostawców chmurowych.
+Wady te są w gruncie rzeczy przeciwieństwem zalet korzystania z chmury — trzeba samodzielnie budować urządzenia i zarządzać nimi, zamiast korzystać z wiedzy i możliwości dostawców usług chmurowych.
 
-Niektóre ryzyka są łagodzone przez samą naturę obliczeń brzegowych. Na przykład, jeśli masz urządzenie brzegowe działające w fabryce, które zbiera dane z maszyn, nie musisz myśleć o niektórych scenariuszach odzyskiwania danych po awarii. Jeśli w fabryce zabraknie prądu, nie potrzebujesz zapasowego urządzenia brzegowego, ponieważ maszyny generujące dane, które urządzenie brzegowe przetwarza, również będą pozbawione zasilania.
+Niektóre zagrożenia łagodzi sama specyfika przetwarzania brzegowego. Jeśli na przykład urządzenie brzegowe w fabryce zbiera dane z maszyn, nie trzeba uwzględniać niektórych scenariuszy odzyskiwania po awarii. W razie awarii zasilania w fabryce nie jest potrzebne zapasowe urządzenie brzegowe, ponieważ maszyny generujące przetwarzane przez nie dane również nie będą zasilane.
 
-W przypadku systemów IoT często będziesz chciał połączyć obliczenia w chmurze i na urządzeniach brzegowych, wykorzystując każdą usługę w zależności od potrzeb systemu, jego użytkowników i osób odpowiedzialnych za jego utrzymanie.
+W systemach IoT często warto łączyć przetwarzanie w chmurze i na urządzeniach brzegowych, korzystając z poszczególnych rozwiązań w zależności od potrzeb systemu, jego klientów i osób nim zarządzających.
 
 ## Azure IoT Edge
 
 ![Logo Azure IoT Edge](../../../../../translated_images/pl/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge to usługa, która może pomóc w przeniesieniu obciążeń z chmury na urządzenia brzegowe. Konfigurujesz urządzenie jako urządzenie brzegowe, a z chmury możesz wdrażać kod na to urządzenie brzegowe. Pozwala to na połączenie możliwości chmury i urządzeń brzegowych.
+Azure IoT Edge to usługa, która pomaga przenosić obciążenia z chmury na urządzenia brzegowe. Konfigurujesz urządzenie jako urządzenie brzegowe, a następnie wdrażasz na nim kod z chmury. Pozwala to łączyć możliwości chmury i urządzeń brzegowych.
 
-> 🎓 *Obciążenia* to termin określający każdą usługę wykonującą jakąś pracę, taką jak modele AI, aplikacje czy funkcje bezserwerowe.
+> 🎓 *Obciążenia* to termin określający każdą usługę wykonującą jakąś pracę, na przykład modele AI, aplikacje lub funkcje bezserwerowe.
 
-Na przykład możesz wytrenować klasyfikator obrazów w chmurze, a następnie wdrożyć go z chmury na urządzenie brzegowe. Twoje urządzenie IoT przesyła wtedy obrazy do urządzenia brzegowego w celu klasyfikacji, zamiast przesyłać je przez internet. Jeśli potrzebujesz wdrożyć nową wersję modelu, możesz wytrenować ją w chmurze i użyć IoT Edge do zaktualizowania modelu na urządzeniu brzegowym.
+Możesz na przykład wytrenować klasyfikator obrazów w chmurze, a następnie wdrożyć go z chmury na urządzeniu brzegowym. Urządzenie IoT będzie wtedy wysyłać obrazy do urządzenia brzegowego w celu ich klasyfikacji, zamiast przesyłać je przez internet. Jeśli trzeba wdrożyć nową wersję modelu, można wytrenować ją w chmurze, a następnie użyć IoT Edge, aby zaktualizować model na urządzeniu brzegowym.
 
-> 🎓 Oprogramowanie wdrażane na IoT Edge jest nazywane *modułami*. Domyślnie IoT Edge uruchamia moduły komunikujące się z IoT Hub, takie jak moduły `edgeAgent` i `edgeHub`. Gdy wdrażasz klasyfikator obrazów, jest on wdrażany jako dodatkowy moduł.
+> 🎓 Oprogramowanie wdrażane w IoT Edge jest nazywane *modułami*. Domyślnie IoT Edge uruchamia moduły komunikujące się z IoT Hub, takie jak moduł `edgeAgent` oraz `edgeHub` moduły. Po wdrożeniu klasyfikator obrazów jest wdrażany jako dodatkowy moduł.
 
-IoT Edge jest wbudowany w IoT Hub, więc możesz zarządzać urządzeniami brzegowymi za pomocą tej samej usługi, której używasz do zarządzania urządzeniami IoT, z tym samym poziomem bezpieczeństwa.
+IoT Edge jest wbudowane w IoT Hub, więc urządzeniami brzegowymi można zarządzać za pomocą tej samej usługi, której używa się do zarządzania urządzeniami IoT, z takim samym poziomem bezpieczeństwa.
 
-IoT Edge uruchamia kod z *kontenerów* – samodzielnych aplikacji uruchamianych w izolacji od reszty aplikacji na Twoim komputerze. Gdy uruchamiasz kontener, działa on jak oddzielny komputer wewnątrz Twojego komputera, z własnym oprogramowaniem, usługami i aplikacjami. Większość czasu kontenery nie mają dostępu do niczego na Twoim komputerze, chyba że zdecydujesz się udostępnić im coś, na przykład folder. Kontener udostępnia wtedy usługi za pomocą otwartego portu, do którego możesz się podłączyć lub udostępnić go w swojej sieci.
+IoT Edge uruchamia kod z *kontenerów* — samodzielnych aplikacji uruchamianych w izolacji od pozostałych aplikacji na komputerze. Uruchomiony kontener działa jak oddzielny komputer wewnątrz Twojego komputera, z własnym oprogramowaniem, usługami i aplikacjami. Zazwyczaj kontenery nie mają dostępu do niczego na komputerze, chyba że zdecydujesz się udostępnić im na przykład folder. Kontener udostępnia następnie usługi przez otwarty port, z którym można się połączyć lub udostępnić go w sieci.
 
-![Żądanie sieciowe przekierowane do kontenera](../../../../../translated_images/pl/container-web-browser.4ee81dd4f0d8838c.webp)
+![Żądanie internetowe przekierowane do kontenera](../../../../../translated_images/pl/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Na przykład możesz mieć kontener z witryną internetową działającą na porcie 80, domyślnym porcie HTTP, i możesz go udostępnić ze swojego komputera również na porcie 80.
+Możesz na przykład uruchomić witrynę internetową w kontenerze na porcie 80, domyślnym porcie HTTP, a następnie udostępnić ją z komputera również na porcie 80.
 
-✅ Zrób badania: Przeczytaj o kontenerach i usługach takich jak Docker czy Moby.
+✅ Poszukaj informacji: dowiedz się więcej o kontenerach i usługach takich jak Docker lub Moby.
 
-Możesz użyć Custom Vision, aby pobrać klasyfikatory obrazów i wdrożyć je jako kontenery, uruchamiane bezpośrednio na urządzeniu lub wdrażane za pomocą IoT Edge. Gdy działają w kontenerze, można uzyskać do nich dostęp za pomocą tego samego API REST, co w wersji chmurowej, ale z punktem końcowym wskazującym na urządzenie brzegowe uruchamiające kontener.
+Za pomocą Custom Vision można pobierać klasyfikatory obrazów i wdrażać je jako kontenery — uruchamiane bezpośrednio na urządzeniu lub wdrażane za pośrednictwem IoT Edge. Po uruchomieniu w kontenerze można uzyskiwać do nich dostęp za pomocą tego samego interfejsu API REST co w przypadku wersji chmurowej, ale z punktem końcowym wskazującym urządzenie brzegowe, na którym działa kontener.
 
-## Rejestracja urządzenia IoT Edge
+## Rejestrowanie urządzenia IoT Edge
 
-Aby używać urządzenia IoT Edge, musi ono zostać zarejestrowane w IoT Hub.
+Aby używać urządzenia IoT Edge, należy je zarejestrować w IoT Hub.
 
-### Zadanie – rejestracja urządzenia IoT Edge
+### Zadanie — rejestrowanie urządzenia IoT Edge
 
-1. Utwórz IoT Hub w grupie zasobów `fruit-quality-detector`. Nadaj mu unikalną nazwę opartą na `fruit-quality-detector`.
+1. Utwórz usługę IoT Hub w `fruit-quality-detector` grupie zasobów. Nadaj jej unikatową nazwę opartą na `fruit-quality-detector`.
 
-1. Zarejestruj urządzenie IoT Edge o nazwie `fruit-quality-detector-edge` w swoim IoT Hub. Polecenie do tego jest podobne do polecenia używanego do rejestracji urządzenia niebrzegowego, z wyjątkiem użycia flagi `--edge-enabled`.
+1. Zarejestruj w IoT Hub urządzenie IoT Edge o nazwie `fruit-quality-detector-edge` Polecenie, które to umożliwia, jest podobne do polecenia używanego do rejestrowania urządzenia innego niż brzegowe, z tą różnicą, że należy przekazać flagę `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Aby używać urządzenia IoT Edge, musi ono zostać zarejestrowane w IoT Hub.
                                       --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą swojej usługi IoT Hub.
 
-1. Pobierz ciąg połączenia dla swojego urządzenia, używając następującego polecenia:
+1. Pobierz parametry połączenia urządzenia za pomocą następującego polecenia:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,89 +133,90 @@ Aby używać urządzenia IoT Edge, musi ono zostać zarejestrowane w IoT Hub.
                                                       --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą swojej usługi IoT Hub.
 
-    Skopiuj ciąg połączenia wyświetlony w wyniku.
+    Take a copy of the connection string that is shown in the output.
 
-## Konfiguracja urządzenia IoT Edge
+## Konfigurowanie urządzenia IoT Edge
 
-Po utworzeniu rejestracji urządzenia brzegowego w IoT Hub możesz skonfigurować urządzenie brzegowe.
+Po utworzeniu rejestracji urządzenia brzegowego w IoT Hub można skonfigurować to urządzenie.
 
-### Zadanie – Instalacja i uruchomienie środowiska IoT Edge
+### Zadanie — instalowanie i uruchamianie środowiska uruchomieniowego IoT Edge
 
-**Środowisko IoT Edge obsługuje tylko kontenery Linux.** Może być uruchamiane na Linuxie lub na Windowsie za pomocą maszyn wirtualnych Linux.
+**Środowisko uruchomieniowe IoT Edge obsługuje wyłącznie kontenery systemu Linux.** Można je uruchamiać w systemie Linux lub w systemie Windows za pomocą maszyn wirtualnych z systemem Linux.
 
-* Jeśli używasz Raspberry Pi jako swojego urządzenia IoT, to działa ono na wspieranej wersji Linuxa i może hostować środowisko IoT Edge. Postępuj zgodnie z [instrukcją instalacji Azure IoT Edge dla Linuxa w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), aby zainstalować IoT Edge i ustawić ciąg połączenia.
+* Jeśli używasz Raspberry Pi jako urządzenia IoT, działa ono na obsługiwanej wersji systemu Linux i może hostować środowisko uruchomieniowe IoT Edge. Postępuj zgodnie z instrukcjami [instalowania Azure IoT Edge dla systemu Linux w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) aby zainstalować IoT Edge i ustawić parametry połączenia.
 
-    > 💁 Pamiętaj, Raspberry Pi OS to wariant Linuxa Debian.
+    > 💁 Pamiętaj, że Raspberry Pi OS jest odmianą systemu Debian Linux.
 
-* Jeśli nie używasz Raspberry Pi, ale masz komputer z Linuxem, możesz uruchomić środowisko IoT Edge. Postępuj zgodnie z [instrukcją instalacji Azure IoT Edge dla Linuxa w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), aby zainstalować IoT Edge i ustawić ciąg połączenia.
+* Jeśli nie używasz Raspberry Pi, ale masz komputer z systemem Linux, możesz uruchomić środowisko IoT Edge. Postępuj zgodnie z instrukcjami [instalowania Azure IoT Edge dla systemu Linux w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) aby zainstalować IoT Edge i ustawić parametry połączenia.
 
-* Jeśli używasz Windowsa, możesz zainstalować środowisko IoT Edge w maszynie wirtualnej Linux, postępując zgodnie z [sekcją instalacji i uruchomienia środowiska IoT Edge w szybkim starcie wdrożenia pierwszego modułu IoT Edge na urządzeniu z Windows w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Możesz zatrzymać się, gdy dojdziesz do sekcji *Wdrożenie modułu*.
+* Jeśli używasz systemu Windows, możesz zainstalować środowisko uruchomieniowe IoT Edge na maszynie wirtualnej z systemem Linux, postępując zgodnie z sekcją [instalowanie i uruchamianie środowiska uruchomieniowego IoT Edge w przewodniku Szybki start dotyczącym wdrażania pierwszego modułu IoT Edge na urządzeniu z systemem Windows w dokumentacji Microsoft](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Możesz zakończyć, gdy dojdziesz do sekcji *Wdrażanie modułu* .
 
-* Jeśli używasz macOS, możesz utworzyć maszynę wirtualną (VM) w chmurze do użycia jako swoje urządzenie IoT Edge. Są to komputery, które możesz utworzyć w chmurze i uzyskać do nich dostęp przez internet. Możesz utworzyć maszynę wirtualną Linux z zainstalowanym IoT Edge. Postępuj zgodnie z [instrukcją tworzenia maszyny wirtualnej z IoT Edge](vm-iotedge.md), aby uzyskać szczegółowe instrukcje.
+* Jeśli używasz systemu macOS, możesz utworzyć maszynę wirtualną (VM) w chmurze i użyć jej jako urządzenia IoT Edge. Są to komputery, które można utworzyć w chmurze i uzyskiwać do nich dostęp przez internet. Możesz utworzyć maszynę wirtualną z systemem Linux i zainstalowanym IoT Edge. Postępuj zgodnie z instrukcjami [tworzenia maszyny wirtualnej z uruchomionym IoT Edge](vm-iotedge.md) , aby dowiedzieć się, jak to zrobić.
 
 ## Eksportowanie modelu
 
-Aby uruchomić klasyfikator na urządzeniu brzegowym, musi on zostać wyeksportowany z Custom Vision. Custom Vision może generować dwa typy modeli – standardowe i kompaktowe. Modele kompaktowe wykorzystują różne techniki, aby zmniejszyć rozmiar modelu, dzięki czemu jest on wystarczająco mały, aby można go było pobrać i wdrożyć na urządzeniach IoT.
+Aby uruchomić klasyfikator na urządzeniu brzegowym, trzeba go wyeksportować z Custom Vision. Custom Vision może wygenerować dwa rodzaje modeli — standardowe i kompaktowe. Modele kompaktowe korzystają z różnych technik zmniejszania rozmiaru, dzięki czemu można je pobrać i wdrożyć na urządzeniach IoT.
 
-Podczas tworzenia klasyfikatora obrazów użyłeś domeny *Food*, wersji modelu zoptymalizowanej do trenowania na obrazach jedzenia. W Custom Vision możesz zmienić domenę swojego projektu, używając swoich danych treningowych do wytrenowania nowego modelu w nowej domenie. Wszystkie domeny obsługiwane przez Custom Vision są dostępne zarówno jako standardowe, jak i kompaktowe.
+Podczas tworzenia klasyfikatora obrazów użyto domeny *Food* , czyli wersji modelu zoptymalizowanej pod kątem trenowania na obrazach żywności. W Custom Vision można zmienić domenę projektu, a następnie użyć danych treningowych do wytrenowania nowego modelu w nowej domenie. Wszystkie domeny obsługiwane przez Custom Vision są dostępne w wersji standardowej i kompaktowej.
 
-### Zadanie – wytrenuj swój model,
-1. Uruchom portal Custom Vision na stronie [CustomVision.ai](https://customvision.ai) i zaloguj się, jeśli nie masz go już otwartego. Następnie otwórz swój projekt `fruit-quality-detector`.
+### Zadanie — wytrenuj model w domenie Food (compact) (kompaktowej)
 
-1. Wybierz przycisk **Settings** (ikona ⚙).
+1. Otwórz portal Custom Vision pod adresem [CustomVision.ai](https://customvision.ai) i zaloguj się, jeśli nie masz go już otwartego. Następnie otwórz swój `fruit-quality-detector` projekt.
 
-1. Na liście *Domains* wybierz *Food (compact)*.
+1. Wybierz przycisk **Ustawienia** — (ikonę ⚙)
 
-1. W sekcji *Export Capabilities* upewnij się, że wybrano *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. Na liście *Domeny* wybierz *Food (compact)*
 
-1. Na dole strony ustawień wybierz **Save Changes**.
+1. W sekcji *Eksportuj możliwości*, upewnij się, że *Podstawowe platformy (Tensorflow, CoreML, ONNX, ...)* jest zaznaczona.
 
-1. Przeprowadź ponowne trenowanie modelu, klikając przycisk **Train** i wybierając opcję *Quick training*.
+1. U dołu strony Ustawienia wybierz **Zapisz zmiany**.
 
-### Zadanie - eksportuj swój model
+1. Ponownie wytrenuj model za pomocą przycisku **Trenuj** wybierając opcję *Szybkie trenowanie*.
 
-Po przetrenowaniu modelu należy go wyeksportować jako kontener.
+### Zadanie — eksportowanie modelu
 
-1. Wybierz zakładkę **Performance** i znajdź najnowszą iterację, która została przetrenowana przy użyciu kompaktowej domeny.
+Po wytrenowaniu modelu należy wyeksportować go jako kontener.
 
-1. Kliknij przycisk **Export** u góry.
+1. Wybierz kartę **Wydajność** i znajdź najnowszą iterację wytrenowaną przy użyciu domeny kompaktowej.
 
-1. Wybierz **DockerFile**, a następnie wybierz wersję pasującą do Twojego urządzenia brzegowego:
+1. Wybierz przycisk **Eksportuj** u góry strony.
 
-    * Jeśli używasz IoT Edge na komputerze z systemem Linux, Windows lub maszynie wirtualnej, wybierz wersję *Linux*.
-    * Jeśli używasz IoT Edge na Raspberry Pi, wybierz wersję *ARM (Raspberry Pi 3)*.
+1. Wybierz **DockerFile**, a następnie wybierz wersję zgodną z urządzeniem brzegowym:
 
-> 🎓 Docker to jedno z najpopularniejszych narzędzi do zarządzania kontenerami, a DockerFile to zestaw instrukcji dotyczących konfiguracji kontenera.
+    * Jeśli uruchamiasz IoT Edge na komputerze z systemem Linux lub Windows albo na maszynie wirtualnej, wybierz wersję *Linux* .
+    * Jeśli uruchamiasz IoT Edge na urządzeniu Raspberry Pi, wybierz wersję *ARM (Raspberry Pi 3)* .
 
-1. Kliknij **Export**, aby Custom Vision utworzył odpowiednie pliki, a następnie **Download**, aby pobrać je w formie pliku zip.
+    > 🎓 Docker to jedno z najpopularniejszych narzędzi do zarządzania kontenerami, a plik DockerFile zawiera instrukcje dotyczące konfigurowania kontenera.
 
-1. Zapisz pliki na swoim komputerze, a następnie rozpakuj folder.
+1. Wybierz **Eksportuj** aby usługa Custom Vision utworzyła odpowiednie pliki, a następnie wybierz **Pobierz** aby pobrać je w pliku ZIP.
+
+1. Zapisz pliki na komputerze, a następnie rozpakuj folder.
 
 ## Przygotowanie kontenera do wdrożenia
 
-![Kontenery są budowane, a następnie przesyłane do rejestru kontenerów, skąd są wdrażane na urządzenie brzegowe za pomocą IoT Edge](../../../../../translated_images/pl/container-edge-flow.c246050dd60ceefd.webp)
+![Kontenery są tworzone, a następnie przesyłane do rejestru kontenerów. Następnie są wdrażane z rejestru kontenerów na urządzenie brzegowe przy użyciu IoT Edge](../../../../../translated_images/pl/container-edge-flow.c246050dd60ceefd.webp)
 
-Po pobraniu modelu należy go zbudować jako kontener, a następnie przesłać do rejestru kontenerów - miejsca online, w którym można przechowywać kontenery. IoT Edge może następnie pobrać kontener z rejestru i przesłać go na Twoje urządzenie.
+Po pobraniu modelu należy utworzyć z niego kontener, a następnie przesłać go do rejestru kontenerów — lokalizacji online, w której można przechowywać kontenery. IoT Edge może następnie pobrać kontener z rejestru i przesłać go na urządzenie.
 
-![Logo Azure Container Registry](../../../../../translated_images/pl/azure-container-registry-logo.09494206991d4b29.webp)
+![Logo usługi Azure Container Registry](../../../../../translated_images/pl/azure-container-registry-logo.09494206991d4b29.webp)
 
-Rejestr kontenerów, którego użyjesz w tej lekcji, to Azure Container Registry. Nie jest to usługa darmowa, więc aby zaoszczędzić pieniądze, upewnij się, że [posprzątasz swój projekt](../../../clean-up.md) po zakończeniu pracy.
+Rejestrem kontenerów używanym w tej lekcji będzie Azure Container Registry. Ta usługa nie jest bezpłatna, dlatego aby ograniczyć koszty, pamiętaj o [wyczyszczeniu projektu](../../../clean-up.md) po zakończeniu pracy.
 
-> 💁 Koszty korzystania z Azure Container Registry można sprawdzić na stronie [cennika Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Koszty korzystania z usługi Azure Container Registry możesz sprawdzić na [stronie z cennikiem usługi Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Zadanie - zainstaluj Docker
+### Zadanie — instalowanie platformy Docker
 
-Aby zbudować i wdrożyć klasyfikator, może być konieczne zainstalowanie [Docker](https://www.docker.com/).
+Aby utworzyć i wdrożyć klasyfikator, może być konieczne zainstalowanie [platformy Docker](https://www.docker.com/).
 
-Musisz to zrobić tylko wtedy, gdy planujesz zbudować kontener na innym urządzeniu niż to, na którym zainstalowano IoT Edge - podczas instalacji IoT Edge Docker jest instalowany automatycznie.
+Musisz to zrobić tylko wtedy, gdy planujesz utworzyć kontener na innym urządzeniu niż to, na którym zainstalowano IoT Edge — podczas instalowania IoT Edge platforma Docker jest instalowana automatycznie.
 
-1. Jeśli budujesz kontener Docker na innym urządzeniu niż Twoje urządzenie IoT Edge, postępuj zgodnie z instrukcjami instalacji Docker na stronie [Docker install page](https://www.docker.com/products/docker-desktop), aby zainstalować Docker Desktop lub silnik Docker. Upewnij się, że działa po instalacji.
+1. Jeśli tworzysz kontener Docker na urządzeniu innym niż urządzenie IoT Edge, postępuj zgodnie z instrukcjami instalacji platformy Docker na stronie [instalacji platformy Docker](https://www.docker.com/products/docker-desktop) aby zainstalować Docker Desktop lub aparat Docker. Po instalacji upewnij się, że działa.
 
-### Zadanie - utwórz zasób rejestru kontenerów
+### Zadanie — tworzenie zasobu rejestru kontenerów
 
-1. Uruchom następujące polecenie w terminalu lub wierszu poleceń, aby utworzyć zasób Azure Container Registry:
+1. Uruchom następujące polecenie w terminalu lub wierszu polecenia, aby utworzyć zasób Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Musisz to zrobić tylko wtedy, gdy planujesz zbudować kontener na innym urządz
                   --name <Container registry name>
     ```
 
-    Zastąp `<Container registry name>` unikalną nazwą dla swojego rejestru kontenerów, używając tylko liter i cyfr. Opartą na `fruitqualitydetector`. Ta nazwa stanie się częścią URL do dostępu do rejestru kontenerów, więc musi być globalnie unikalna.
+    Zastąp `<Container registry name>` unikatową nazwą rejestru kontenerów, używając wyłącznie liter i cyfr. Utwórz ją na podstawie `fruitqualitydetector`. Ta nazwa stanie się częścią adresu URL służącego do uzyskiwania dostępu do rejestru kontenerów, dlatego musi być unikatowa globalnie.
 
-1. Zaloguj się do Azure Container Registry za pomocą następującego polecenia:
+1. Zaloguj się do usługi Azure Container Registry za pomocą następującego polecenia:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Zastąp `<Container registry name>` nazwą używaną dla rejestru kontenerów.
 
-1. Włącz tryb administratora dla rejestru kontenerów, aby móc wygenerować hasło, za pomocą następującego polecenia:
+1. Ustaw tryb administratora dla rejestru kontenerów, aby można było wygenerować hasło, używając następującego polecenia:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Zastąp `<Container registry name>` nazwą używaną dla rejestru kontenerów.
 
-1. Wygeneruj hasła dla swojego rejestru kontenerów za pomocą następującego polecenia:
+1. Wygeneruj hasła dla rejestru kontenerów za pomocą następującego polecenia:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Musisz to zrobić tylko wtedy, gdy planujesz zbudować kontener na innym urządz
                              --name <Container registry name>
     ```
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Zastąp `<Container registry name>` nazwą używaną dla rejestru kontenerów.
 
-    Skopiuj wartość `PASSWORD`, ponieważ będzie Ci potrzebna później.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Zadanie - zbuduj swój kontener
+### Zadanie — tworzenie kontenera
 
-To, co pobrałeś z Custom Vision, to DockerFile zawierający instrukcje dotyczące budowy kontenera, wraz z kodem aplikacji, który będzie uruchamiany wewnątrz kontenera, aby obsługiwać Twój model Custom Vision oraz REST API do jego wywoływania. Możesz użyć Docker, aby zbudować oznaczony kontener z DockerFile, a następnie przesłać go do rejestru kontenerów.
+Pobrany z usługi Custom Vision plik DockerFile zawierał instrukcje tworzenia kontenera oraz kod aplikacji, który będzie w nim uruchamiany. Kod ten udostępnia niestandardowy model Custom Vision i interfejs API REST do jego wywoływania. Za pomocą platformy Docker możesz utworzyć oznaczony tagiem kontener na podstawie pliku DockerFile, a następnie przesłać go do rejestru kontenerów.
 
-> 🎓 Kontenery są oznaczane tagiem, który definiuje ich nazwę i wersję. Gdy musisz zaktualizować kontener, możesz zbudować go z tym samym tagiem, ale nowszą wersją.
+> 🎓 Kontenery otrzymują tag określający ich nazwę i wersję. Gdy trzeba zaktualizować kontener, można utworzyć go ponownie z tym samym tagiem, ale z nowszą wersją.
 
-1. Otwórz terminal lub wiersz poleceń i przejdź do rozpakowanego modelu, który pobrałeś z Custom Vision.
+1. Otwórz terminal lub wiersz polecenia i przejdź do rozpakowanego modelu pobranego z usługi Custom Vision.
 
-1. Uruchom następujące polecenie, aby zbudować i oznaczyć obraz:
+1. Uruchom następujące polecenie, aby utworzyć obraz i przypisać mu tag:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Zastąp `<platform>` platformą, na której będzie działał ten kontener. Jeśli używasz IoT Edge na Raspberry Pi, ustaw to na `linux/armhf`, w przeciwnym razie ustaw to na `linux/amd64`.
+    Zastąp `<platform>` platformą, na której będzie działać ten kontener. Jeśli uruchamiasz IoT Edge na urządzeniu Raspberry Pi, ustaw wartość `linux/armhf`, w przeciwnym razie ustaw wartość `linux/amd64`.
 
-    > 💁 Jeśli uruchamiasz to polecenie z urządzenia, na którym działa IoT Edge, na przykład z Raspberry Pi, możesz pominąć część `--platform <platform>`, ponieważ domyślnie używana jest bieżąca platforma.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Jeśli używasz systemu Linux lub Raspberry Pi OS, może być konieczne użycie `sudo`, aby uruchomić to polecenie.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker zbuduje obraz, konfigurując całe potrzebne oprogramowanie. Obraz zostanie oznaczony jako `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ To, co pobrałeś z Custom Vision, to DockerFile zawierający instrukcje dotycz�
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Zadanie - prześlij swój kontener do rejestru kontenerów
+### Zadanie — przesyłanie kontenera do rejestru kontenerów
 
-1. Użyj następującego polecenia, aby przesłać swój kontener do rejestru kontenerów:
+1. Użyj następującego polecenia, aby przesłać kontener do rejestru kontenerów:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Zastąp `<Container registry name>` nazwą używaną dla rejestru kontenerów.
 
-    > 💁 Jeśli używasz systemu Linux, może być konieczne użycie `sudo`, aby uruchomić to polecenie.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontener zostanie przesłany do rejestru kontenerów.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ To, co pobrałeś z Custom Vision, to DockerFile zawierający instrukcje dotycz�
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Aby zweryfikować przesłanie, możesz wyświetlić listę kontenerów w swoim rejestrze za pomocą następującego polecenia:
+1. Aby sprawdzić, czy przesyłanie się powiodło, wyświetl listę kontenerów w rejestrze za pomocą następującego polecenia:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Zastąp `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów.
+    Zastąp `<Container registry name>` nazwą używaną dla rejestru kontenerów.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,17 +361,17 @@ To, co pobrałeś z Custom Vision, to DockerFile zawierający instrukcje dotycz�
     classifier
     ```
 
-    W wynikach zobaczysz swój klasyfikator.
+    Na wyjściu zobaczysz swój klasyfikator.
 
-## Wdrożenie kontenera
+## Wdrażanie kontenera
 
-Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdrożyć, musisz zdefiniować manifest wdrożenia - dokument JSON, który zawiera listę modułów, które zostaną wdrożone na urządzeniu brzegowym.
+Kontener można teraz wdrożyć na urządzeniu IoT Edge. W tym celu należy zdefiniować manifest wdrożenia — dokument JSON zawierający listę modułów, które zostaną wdrożone na urządzeniu brzegowym.
 
-### Zadanie - utwórz manifest wdrożenia
+### Zadanie — tworzenie manifestu wdrożenia
 
-1. Utwórz nowy plik o nazwie `deployment.json` gdzieś na swoim komputerze.
+1. Utwórz nowy plik o nazwie `deployment.json` w dowolnym miejscu na komputerze.
 
-1. Dodaj do tego pliku następujący kod:
+1. Dodaj do tego pliku następującą zawartość:
 
     ```json
     {
@@ -441,13 +442,13 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
     }
     ```
 
-    > 💁 Ten plik można znaleźć w folderze [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Ten plik znajdziesz w folderze [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Zastąp trzy wystąpienia `<Container registry name>` nazwą, którą użyłeś dla swojego rejestru kontenerów. Jedno znajduje się w sekcji modułu `ImageClassifier`, a dwa pozostałe w sekcji `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Zastąp `<Container registry password>` w sekcji `registryCredentials` hasłem do swojego rejestru kontenerów.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Z folderu zawierającego manifest wdrożenia uruchom następujące polecenie:
+1. W folderze zawierającym manifest wdrożenia uruchom następujące polecenie:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -455,17 +456,17 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
                             --hub-name <hub_name>
     ```
 
-    Zastąp `<hub_name>` nazwą swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą centrum IoT.
 
-    Moduł klasyfikatora obrazów zostanie wdrożony na Twoje urządzenie brzegowe.
+    The image classifier module will be deployed to your edge device.
 
-### Zadanie - zweryfikuj działanie klasyfikatora
+### Zadanie — sprawdzanie, czy klasyfikator działa
 
 1. Połącz się z urządzeniem IoT Edge:
 
-    * Jeśli używasz Raspberry Pi do uruchamiania IoT Edge, połącz się za pomocą ssh z terminala lub zdalnej sesji SSH w VS Code.
-    * Jeśli uruchamiasz IoT Edge w kontenerze Linux na Windows, postępuj zgodnie z krokami w przewodniku [verify successful configuration guide](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration), aby połączyć się z urządzeniem IoT Edge.
-    * Jeśli uruchamiasz IoT Edge na maszynie wirtualnej, możesz połączyć się z maszyną za pomocą ssh, używając `adminUsername` i `password`, które ustawiłeś podczas tworzenia VM, oraz używając adresu IP lub nazwy DNS:
+    * Jeśli używasz urządzenia Raspberry Pi do uruchamiania IoT Edge, połącz się przez SSH z terminala lub zdalnej sesji SSH w programie VS Code
+    * Jeśli uruchamiasz IoT Edge w kontenerze systemu Linux w systemie Windows, wykonaj czynności opisane w [przewodniku weryfikacji poprawności konfiguracji](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) aby połączyć się z urządzeniem IoT Edge.
+    * Jeśli uruchamiasz IoT Edge na maszynie wirtualnej, możesz połączyć się z nią przez SSH, używając `adminUsername` oraz `password` ustawionych podczas tworzenia maszyny wirtualnej, a także adresu IP lub nazwy DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Wprowadź swoje hasło, gdy zostaniesz o to poproszony.
+        Po wyświetleniu monitu wprowadź hasło
 
-1. Po połączeniu uruchom następujące polecenie, aby uzyskać listę modułów IoT Edge:
+1. Po nawiązaniu połączenia uruchom następujące polecenie, aby wyświetlić listę modułów IoT Edge:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Może być konieczne uruchomienie tego polecenia z `sudo`.
+    > 💁 Być może trzeba będzie uruchomić to polecenie z użyciem `sudo`.
 
-    Zobaczysz działające moduły:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Sprawdź logi modułu klasyfikatora obrazów za pomocą następującego polecenia:
+1. Sprawdź dzienniki modułu klasyfikatora obrazów za pomocą następującego polecenia:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Może być konieczne uruchomienie tego polecenia z `sudo`.
+    > 💁 Być może trzeba będzie uruchomić to polecenie z użyciem `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Zadanie - przetestuj klasyfikator obrazów
+### Zadanie — testowanie klasyfikatora obrazów
 
-1. Możesz użyć CURL, aby przetestować klasyfikator obrazów, używając adresu IP lub nazwy hosta komputera, na którym działa agent IoT Edge. Znajdź adres IP:
+1. Możesz przetestować klasyfikator obrazów za pomocą CURL, używając adresu IP lub nazwy hosta komputera, na którym działa agent IoT Edge. Znajdź adres IP:
 
-    * Jeśli jesteś na tym samym urządzeniu, na którym działa IoT Edge, możesz użyć `localhost` jako nazwy hosta.
-    * Jeśli używasz maszyny wirtualnej, możesz użyć adresu IP lub nazwy DNS maszyny wirtualnej.
-    * W przeciwnym razie możesz uzyskać adres IP urządzenia, na którym działa IoT Edge:
-      * Na Windows 10, postępuj zgodnie z przewodnikiem [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Na macOS, postępuj zgodnie z przewodnikiem [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Na Linux, postępuj zgodnie z sekcją dotyczącą znajdowania prywatnego adresu IP w przewodniku [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Jeśli używasz tego samego komputera, na którym działa IoT Edge, możesz użyć `localhost` jako nazwy hosta.
+    * Jeśli używasz maszyny wirtualnej, możesz użyć jej adresu IP lub nazwy DNS
+    * W przeciwnym razie możesz uzyskać adres IP komputera, na którym działa IoT Edge:
+      * W systemie Windows 10 postępuj zgodnie z instrukcjami w przewodniku [znajdowania adresu IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * W systemie macOS postępuj zgodnie z instrukcjami w przewodniku [jak znaleźć adres IP na komputerze Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * W systemie Linux zapoznaj się z sekcją dotyczącą znajdowania prywatnego adresu IP w przewodniku [jak znaleźć adres IP w systemie Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Możesz przetestować kontener za pomocą lokalnego pliku, uruchamiając następujące polecenie curl:
+1. Możesz przetestować kontener z plikiem lokalnym, uruchamiając następujące polecenie curl:
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
          --data-binary '@<file_Name>' 
     ```
 
-    Zastąp `<IP address or name>` adresem IP lub nazwą hosta komputera, na którym działa IoT Edge. Zastąp `<file_Name>` nazwą pliku do testowania.
+    Zastąp `<IP address or name>` adresem IP lub nazwą hosta komputera, na którym działa IoT Edge. Zastąp `<file_Name>` nazwą pliku do przetestowania.
 
-    W wynikach zobaczysz wyniki predykcji:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,48 +569,52 @@ Twój kontener może teraz zostać wdrożony na urządzeniu IoT Edge. Aby go wdr
     }
     ```
 
-    > 💁 Nie ma potrzeby podawania klucza predykcji, ponieważ nie korzystasz z zasobu Azure. Zamiast tego bezpieczeństwo byłoby skonfigurowane w sieci wewnętrznej na podstawie wewnętrznych potrzeb bezpieczeństwa, a nie polegało na publicznym punkcie końcowym i kluczu API.
+    > 💁 Nie trzeba tu podawać klucza predykcji, ponieważ nie korzystamy z zasobu platformy Azure. Zamiast tego zabezpieczenia należy skonfigurować w sieci wewnętrznej zgodnie z jej potrzebami, zamiast polegać na publicznym punkcie końcowym i kluczu interfejsu API.
 
-## Użyj swojego urządzenia IoT Edge
+## Korzystanie z urządzenia IoT Edge
 
-Teraz, gdy Twój klasyfikator obrazów został wdrożony na urządzeniu IoT Edge, możesz go używać z urządzenia IoT.
+Po wdrożeniu klasyfikatora obrazów na urządzeniu IoT Edge możesz korzystać z niego za pośrednictwem urządzenia IoT.
 
-### Zadanie - użyj swojego urządzenia IoT Edge
+### Zadanie — korzystanie z urządzenia IoT Edge
 
-Przejdź przez odpowiedni przewodnik, aby klasyfikować obrazy za pomocą klasyfikatora IoT Edge:
+Wykonaj odpowiednie instrukcje, aby klasyfikować obrazy za pomocą klasyfikatora IoT Edge:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Komputer jednopłytkowy - Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer.md)
+* [Arduino — Wio Terminal](wio-terminal.md)
+* [Komputer jednopłytkowy — Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer.md)
 
 ### Ponowne trenowanie modelu
 
-Jednym z minusów uruchamiania klasyfikatorów obrazów na IoT Edge jest brak połączenia z projektem Custom Vision. Jeśli spojrzysz na zakładkę **Predictions** w Custom Vision, nie zobaczysz obrazów, które zostały sklasyfikowane za pomocą klasyfikatora Edge.
+Jedną z wad uruchamiania klasyfikatorów obrazów na IoT Edge jest brak połączenia z projektem Custom Vision. Jeśli sprawdzisz kartę **Predykcje** w usłudze Custom Vision, nie zobaczysz obrazów sklasyfikowanych za pomocą klasyfikatora działającego na urządzeniu brzegowym.
 
-To oczekiwane zachowanie - obrazy nie są wysyłane do chmury w celu klasyfikacji, więc nie będą dostępne w chmurze. Jednym z plusów korzystania z IoT Edge jest prywatność, zapewniając, że obrazy nie opuszczają Twojej sieci, innym jest możliwość pracy offline, bez konieczności przesyłania obrazów, gdy urządzenie nie ma połączenia z internetem. Minusem jest poprawa modelu - musiałbyś wdrożyć inny sposób przechowywania obrazów, które można ręcznie sklasyfikować, aby poprawić i ponownie przetrenować klasyfikator obrazów.
+Takie działanie jest oczekiwane — obrazy nie są wysyłane do chmury w celu klasyfikacji, więc nie będą tam dostępne. Jedną z zalet korzystania z IoT Edge jest prywatność — obrazy nie opuszczają sieci. Kolejną zaletą jest możliwość pracy w trybie offline, bez konieczności przesyłania obrazów, gdy urządzenie nie ma połączenia z internetem. Wadą jest utrudnione ulepszanie modelu — trzeba wdrożyć inny sposób przechowywania obrazów, aby można je było ręcznie ponownie sklasyfikować i wykorzystać do ulepszenia oraz ponownego trenowania klasyfikatora obrazów.
 
-✅ Zastanów się nad sposobami przesyłania obrazów w celu ponownego trenowania klasyfikatora.
+✅ Zastanów się, jak przesyłać obrazy w celu ponownego trenowania klasyfikatora.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Uruchamianie modeli AI na urządzeniach brzegowych może być szybsze niż w chmurze - skok sieciowy jest krótszy. Mogą być również wolniejsze, ponieważ sprzęt, na którym działa model, może nie być tak wydajny jak chmura.
+Uruchamianie modeli AI na urządzeniach brzegowych może być szybsze niż w chmurze — opóźnienie związane z transmisją sieciową jest mniejsze. Może też być wolniejsze, ponieważ sprzęt uruchamiający model może być mniej wydajny niż infrastruktura chmurowa.
 
-Zrób pomiary czasu i porównaj, czy wywołanie urządzenia brzegowego jest szybsze czy wolniejsze niż wywołanie chmury? Zastanów się nad powodami różnicy lub jej braku. Zbadaj sposoby szybszego uruchamiania modeli AI na urządzeniach brzegowych, korzystając ze specjalistycznego sprzętu.
+Zmierz czas i porównaj, czy wywołanie urządzenia brzegowego jest szybsze czy wolniejsze niż wywołanie chmury. Zastanów się, jakie są przyczyny różnicy lub jej braku. Poszukaj informacji o sposobach przyspieszania uruchamiania modeli AI na urządzeniach brzegowych za pomocą specjalistycznego sprzętu.
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Przeczytaj więcej o kontenerach na stronie [OS-level virtualization na Wikipedii](https://wikipedia.org/wiki/OS-level_virtualization).
-* Przeczytaj więcej o edge computing, ze szczególnym uwzględnieniem tego, jak technologia 5G może pomóc w rozwoju edge computing, w artykule [czym jest edge computing i dlaczego ma znaczenie? na stronie NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Dowiedz się więcej o uruchamianiu usług AI w IoT Edge, oglądając odcinek [dowiedz się, jak używać Azure IoT Edge na gotowej usłudze AI na Edge do wykrywania języka w serii Learn Live na Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Przeczytaj więcej o kontenerach na stronie [Wirtualizacja na poziomie systemu operacyjnego w Wikipedii](https://wikipedia.org/wiki/OS-level_virtualization)
+* Dowiedz się więcej o przetwarzaniu brzegowym, ze szczególnym uwzględnieniem tego, jak 5G może przyczynić się do jego rozwoju, w artykule [Czym jest przetwarzanie brzegowe i dlaczego ma znaczenie? w serwisie NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Dowiedz się więcej o uruchamianiu usług AI w IoT Edge, oglądając odcinek [Dowiedz się, jak używać Azure IoT Edge z gotową usługą AI działającą na urządzeniu brzegowym do wykrywania języka, z serii Learn Live w Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Zadanie
 
-[Uruchamianie innych usług na edge](assignment.md)
+[Uruchamianie innych usług na urządzeniu brzegowym](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

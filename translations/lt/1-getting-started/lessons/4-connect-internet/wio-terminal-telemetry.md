@@ -1,50 +1,50 @@
-# Valdykite savo naktinę lemputę internetu - Wio Terminal
+# Valdykite naktinę lemputę internetu – Wio Terminal
 
-Šioje pamokos dalyje siųsite telemetriją su šviesos lygiais iš savo Wio Terminal į MQTT brokerį.
+Šioje pamokos dalyje siųsite telemetrijos duomenis apie šviesos lygį iš savo Wio Terminal į MQTT brokerį.
 
-## Įdiekite JSON Arduino bibliotekas
+## Įdiekite JSON bibliotekas, skirtas Arduino
 
-Populiarus būdas siųsti pranešimus per MQTT yra naudojant JSON. Yra Arduino biblioteka JSON, kuri palengvina JSON dokumentų skaitymą ir rašymą.
+Populiarus būdas siųsti pranešimus per MQTT – naudoti JSON. Yra Arduino skirta JSON biblioteka, kuri palengvina JSON dokumentų skaitymą ir rašymą.
 
 ### Užduotis
 
 Įdiekite Arduino JSON biblioteką.
 
-1. Atidarykite naktinės lemputės projektą VS Code.
+1. Atidarykite naktinės lemputės projektą naudodami VS Code.
 
-1. Pridėkite šią eilutę kaip papildomą įrašą į `lib_deps` sąrašą `platformio.ini` faile:
+1. Pridėkite toliau pateiktą eilutę kaip papildomą eilutę į `lib_deps` sąrašą `platformio.ini` faile:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Tai importuoja [ArduinoJson](https://arduinojson.org), Arduino JSON biblioteką.
+    Taip įtraukiama [ArduinoJson](https://arduinojson.org), Arduino JSON biblioteka.
 
-## Telemetrijos publikavimas
+## Paskelbkite telemetrijos duomenis
 
-Kitas žingsnis yra sukurti JSON dokumentą su telemetrija ir išsiųsti jį MQTT brokeriui.
+Kitas žingsnis – sukurti JSON dokumentą su telemetrijos duomenimis ir išsiųsti jį į MQTT brokerį.
 
-### Užduotis - telemetrijos publikavimas
+### Užduotis – paskelbti telemetrijos duomenis
 
-Publikuokite telemetriją MQTT brokeriui.
+Paskelbkite telemetrijos duomenis MQTT brokeriui.
 
-1. Pridėkite šį kodą į `config.h` failo apačią, kad apibrėžtumėte telemetrijos temos pavadinimą MQTT brokeriui:
+1. Pridėkite toliau pateiktą kodą į failo `config.h` failą, kad apibrėžtumėte MQTT brokerio telemetrijos temos pavadinimą:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` yra tema, kurioje įrenginys publikuos šviesos lygius.
+    Pavadinimas `CLIENT_TELEMETRY_TOPIC` nurodo temą, į kurią įrenginys skelbs šviesos lygio duomenis.
 
-1. Atidarykite `main.cpp` failą.
+1. Atidarykite `main.cpp` failą
 
-1. Pridėkite šią `#include` direktyvą failo viršuje:
+1. Pridėkite toliau pateiktą `#include` direktyvą failo pradžioje:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Pridėkite šį kodą į `loop` funkciją, tiesiai prieš `delay`:
+1. Įtraukite toliau pateiktą kodą į `loop` funkciją, prieš pat `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Publikuokite telemetriją MQTT brokeriui.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Šis kodas nuskaito šviesos lygį, sukuria JSON dokumentą naudojant ArduinoJson, kuriame yra šis lygis. Tada jis serializuojamas į eilutę ir publikuojamas telemetrijos MQTT temoje per MQTT klientą.
+    Šis kodas nuskaito šviesos lygį ir naudodamas ArduinoJson sukuria JSON dokumentą, kuriame pateikiamas šis lygis. Tada MQTT klientas jį serializuoja į eilutę ir paskelbia MQTT telemetrijos temoje.
 
-1. Įkelkite kodą į savo Wio Terminal ir naudokite Serial Monitor, kad pamatytumėte, kaip šviesos lygiai siunčiami į MQTT brokerį.
+1. Įkelkite kodą į savo Wio Terminal ir naudodami nuosekliojo prievado monitorių stebėkite į MQTT brokerį siunčiamus šviesos lygio duomenis.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Publikuokite telemetriją MQTT brokeriui.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Šį kodą galite rasti [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) aplanke.
+> 💁 Šį kodą galite rasti aplanke [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Jūs sėkmingai išsiuntėte telemetriją iš savo įrenginio.
+😀 Sėkmingai išsiuntėte telemetrijos duomenis iš savo įrenginio.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

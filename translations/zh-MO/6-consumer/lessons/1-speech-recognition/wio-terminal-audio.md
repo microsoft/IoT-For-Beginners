@@ -1,26 +1,26 @@
-# 捕捉音頻 - Wio Terminal
+# 擷取音訊 - Wio Terminal
 
-在這部分課程中，您將撰寫程式碼來在 Wio Terminal 上捕捉音頻。音頻捕捉將由 Wio Terminal 頂部的一個按鈕控制。
+在本部分課程中，你會編寫程式碼，在 Wio Terminal 上擷取音訊。音訊擷取會由 Wio Terminal 頂部其中一個按鈕控制。
 
-## 將設備編程為捕捉音頻
+## 設定裝置以擷取音訊
 
-您可以使用 C++ 程式碼從麥克風捕捉音頻。Wio Terminal 只有 192KB 的 RAM，這不足以捕捉超過幾秒鐘的音頻。它還有 4MB 的快閃記憶體，因此可以改用快閃記憶體來儲存捕捉的音頻。
+你可以使用 C++ 程式碼透過麥克風擷取音訊。Wio Terminal 只有 192KB RAM，不足以擷取超過幾秒的音訊。它亦有 4MB 快閃記憶體，因此可以改用快閃記憶體，將擷取的音訊儲存其中。
 
-內建的麥克風捕捉的是類比信號，該信號會被轉換為 Wio Terminal 可用的數位信號。在捕捉音頻時，數據需要以正確的時間間隔進行捕捉——例如，要以 16KHz 捕捉音頻，則需要每秒準確捕捉 16,000 次，且每次取樣之間的間隔相等。與其使用您的程式碼來完成這項工作，您可以使用直接記憶體存取控制器（DMAC）。這是一種電路，可以從某處捕捉信號並寫入記憶體，而不會中斷處理器上正在執行的程式碼。
+內置麥克風會擷取模擬訊號，並將其轉換成 Wio Terminal 可使用的數碼訊號。擷取音訊時，必須在正確的時間擷取資料，例如要以 16KHz 擷取音訊，就必須每秒準確擷取 16,000 次，而且每次取樣之間的間隔要相同。你可以使用直接記憶體存取控制器，而不是用程式碼完成這項工作 (DMAC)。這是一種電路，可以從某處擷取訊號並寫入記憶體，而不會中斷處理器上執行的程式碼。
 
-✅ 在 [維基百科的直接記憶體存取頁面](https://wikipedia.org/wiki/Direct_memory_access) 上閱讀更多關於 DMA 的資訊。
+✅ 進一步了解 DMA，請參閱 [維基百科上的直接記憶體存取頁面](https://wikipedia.org/wiki/Direct_memory_access).
 
-![音頻從麥克風進入 ADC，然後進入 DMAC。這會寫入一個緩衝區。當這個緩衝區滿了之後，它會被處理，DMAC 會寫入第二個緩衝區](../../../../../translated_images/zh-MO/dmac-adc-buffers.4509aee49145c90b.webp)
+![麥克風的音訊會傳送至 ADC，再到 DMAC。DMAC 會將音訊寫入其中一個緩衝區。當緩衝區填滿時，便會進行處理，而 DMAC 會改為寫入第二個緩衝區](../../../../../translated_images/zh-MO/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以捕捉 16KHz 的音頻。它可以將捕捉到的數據寫入預先分配的記憶體緩衝區，當緩衝區滿了時，通知您的程式碼進行處理。使用這些記憶體可能會延遲音頻捕捉，但您可以設置多個緩衝區。DMAC 先寫入緩衝區 1，當緩衝區 1 滿了時，通知您的程式碼處理緩衝區 1，然後 DMAC 開始寫入緩衝區 2。當緩衝區 2 滿了時，它會通知您的程式碼，然後回到寫入緩衝區 1。這樣，只要您在填滿一個緩衝區的時間內處理完每個緩衝區，就不會丟失任何數據。
+DMAC 可以按固定間隔從 ADC 擷取音訊，例如為 16KHz 音訊每秒擷取 16,000 次。它可以將擷取的資料寫入預先配置的記憶體緩衝區；緩衝區填滿時，便會讓程式碼處理資料。使用這種記憶體可能會延遲音訊擷取，但你可以設定多個緩衝區。DMAC 會寫入緩衝區 1；緩衝區填滿後，便會通知程式碼處理緩衝區 1，同時 DMAC 會寫入緩衝區 2。緩衝區 2 填滿後，它會通知程式碼，然後返回緩衝區 1 繼續寫入。只要你能在填滿一個緩衝區所需的時間內處理完每個緩衝區，就不會遺失任何資料。
 
-每當捕捉到一個緩衝區後，它可以被寫入快閃記憶體。快閃記憶體需要使用定義的地址進行寫入，指定寫入的位置和大小，類似於更新記憶體中的字節陣列。快閃記憶體具有粒度，這意味著擦除和寫入操作不僅需要固定大小，還需要對齊到該大小。例如，如果粒度是 4096 字節，而您請求在地址 4200 處擦除，它可能會擦除從地址 4096 到 8192 的所有數據。因此，當您將音頻數據寫入快閃記憶體時，必須以正確大小的塊進行寫入。
+每個緩衝區擷取完成後，都可以寫入快閃記憶體。寫入快閃記憶體時，必須使用指定的地址，並指明寫入位置和資料大小，這與更新記憶體中的位元組陣列相似。快閃記憶體的操作具有粒度限制，這表示抹除和寫入操作不但必須符合固定大小，亦必須按該大小對齊。例如，若粒度為 4096 位元組，而你要求在地址 4200 抹除資料，便可能會抹除地址 4096 至 8192 的所有資料。因此，將音訊資料寫入快閃記憶體時，必須分成大小正確的區塊。
 
-### 任務 - 配置快閃記憶體
+### 任務 - 設定快閃記憶體
 
-1. 使用 PlatformIO 創建一個全新的 Wio Terminal 專案。將此專案命名為 `smart-timer`。在 `setup` 函數中添加程式碼以配置序列埠。
+1. 使用 PlatformIO 建立全新的 Wio Terminal 專案。將此專案命名為 `smart-timer`。在 `setup` 函式中加入設定序列埠的程式碼。
 
-1. 在 `platformio.ini` 文件中添加以下庫依賴項，以提供對快閃記憶體的訪問：
+1. 在 `platformio.ini` 檔案中加入以下程式庫依賴項，以便存取快閃記憶體：
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. 打開 `main.cpp` 文件，並在文件頂部添加以下包含指令以使用快閃記憶體庫：
+1. 開啟 `main.cpp` 檔案，並在檔案頂部加入以下程式庫 include 指示，載入快閃記憶體程式庫：
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD 代表 Serial Flash Universal Driver，是一個設計用於所有快閃記憶體晶片的庫。
+    > 🎓 SFUD 是 Serial Flash Universal Driver（序列快閃記憶體通用驅動程式）的縮寫，是一個專為支援所有快閃記憶體晶片而設計的程式庫
 
-1. 在 `setup` 函數中，添加以下程式碼以設置快閃儲存庫：
+1. 在 `setup` 函式中加入以下程式碼，以設定快閃記憶體儲存程式庫：
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    這段程式碼會循環直到 SFUD 庫初始化完成，然後啟用快速讀取。內建的快閃記憶體可以通過隊列式序列周邊介面（QSPI）訪問，這是一種 SPI 控制器，允許通過隊列以最小的處理器使用量進行連續訪問。這使得讀取和寫入快閃記憶體的速度更快。
+    這會不斷嘗試，直至 SFUD 程式庫初始化完成，然後啟用快速讀取。內置快閃記憶體可以透過佇列式序列周邊介面 (QSPI)存取；這是一種 SPI 控制器，可透過佇列連續存取，並只需佔用極少處理器資源，因此讀寫快閃記憶體的速度更快。
 
-1. 在 `src` 資料夾中創建一個名為 `flash_writer.h` 的新文件。
+1. 在 `src` 資料夾中建立新檔案，並命名為 `flash_writer.h`.
 
-1. 在此文件頂部添加以下內容：
+1. 在此檔案頂部加入以下內容：
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     #include <sfud.h>
     ```
 
-    這包括了一些必要的標頭文件，包括與快閃記憶體交互的 SFUD 庫的標頭文件。
+    這會引入一些所需的標頭檔案，包括用來與快閃記憶體互動的 SFUD 程式庫標頭檔案
 
-1. 在這個新標頭文件中定義一個名為 `FlashWriter` 的類：
+1. 在這個新的標頭檔案中定義一個名為 `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     };
     ```
 
-1. 在 `private` 區域中，添加以下程式碼：
+1. 的類別 `private` 在
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     const sfud_flash *_flash;
     ```
 
-    這定義了一些用於在寫入快閃記憶體之前儲存數據的緩衝區欄位。有一個字節陣列 `_sfudBuffer` 用於寫入數據，當它滿了時，數據會被寫入快閃記憶體。`_sfudBufferPos` 欄位儲存當前在此緩衝區中寫入的位置，`_sfudBufferWritePos` 儲存寫入快閃記憶體的位置。`_flash` 是一個指向要寫入的快閃記憶體的指標——某些微控制器有多個快閃記憶體晶片。
+    部分加入以下程式碼： `_sfudBuffer`，用來寫入資料；當它填滿時，資料便會寫入快閃記憶體。 `_sfudBufferPos` 欄位會儲存目前在此緩衝區中的寫入位置，而 `_sfudBufferWritePos` 則會儲存快閃記憶體中的寫入位置。 `_flash` 是指向要寫入的快閃記憶體的指標；部分微控制器具有多個快閃記憶體晶片。
 
-1. 在 `public` 區域中添加以下方法以初始化此類：
+1. 在 `public` 部分加入以下方法，以初始化此類別：
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    這會配置 Wio Terminal 上的快閃記憶體以進行寫入，並根據快閃記憶體的粒度設置緩衝區。這是在 `init` 方法中完成的，而不是在構造函數中，因為這需要在 `setup` 函數中設置快閃記憶體後調用。
+    這會設定 Wio Terminal 上要寫入的快閃記憶體，並根據快閃記憶體的粒度設定緩衝區。這是在 `init` 方法中設定，而不是在建構函式中，因為必須先在 `setup` 函式中設定快閃記憶體，然後才能呼叫此方法。
 
-1. 在 `public` 區域中添加以下程式碼：
+1. 在 `public` 部分加入以下程式碼：
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    這段程式碼定義了將字節寫入快閃儲存系統的方法。它通過寫入與快閃記憶體大小相符的記憶體緩衝區來工作，當緩衝區滿了時，這些數據會被寫入快閃記憶體，並擦除該位置的任何現有數據。還有一個 `flushSfudBuffer` 方法，用於寫入不完整的緩衝區，因為捕捉的數據不會是粒度大小的整數倍，因此需要寫入數據的末尾部分。
+    這段程式碼定義了將位元組寫入快閃記憶體儲存系統的方法。它會先將資料寫入大小符合快閃記憶體要求的記憶體內緩衝區；緩衝區填滿後，便會將資料寫入快閃記憶體，並抹除該位置原有的資料。此外，亦有一個 `flushSfudBuffer` 方法可用來寫入未填滿的緩衝區，因為所擷取的資料不會剛好是粒度大小的整數倍，所以必須寫入資料的最後一部分。
 
-    > 💁 數據的末尾部分會寫入一些額外的無用數據，但這沒關係，因為只會讀取需要的數據。
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### 任務 - 設置音頻捕捉
+### 任務 - 設定音訊擷取
 
-1. 在 `src` 資料夾中創建一個名為 `config.h` 的新文件。
+1. 在 `src` 資料夾中建立新檔案，並命名為 `config.h`.
 
-1. 在此文件頂部添加以下內容：
+1. 在此檔案頂部加入以下內容：
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     #define ADC_BUF_LEN 1600
     ```
 
-    這段程式碼設置了一些音頻捕捉的常數。
+    這段程式碼為音訊擷取設定一些常數。
 
-    | 常數                  | 值     | 描述 |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | 音頻的取樣率。16,000 即 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | 要捕捉的音頻長度。此處設置為 4 秒。若要錄製更長的音頻，請增加此值。 |
-    | SAMPLES               | 64000  | 將捕捉的音頻取樣總數。設置為取樣率 * 秒數 |
-    | BUFFER_SIZE           | 128044 | 捕捉音頻的緩衝區大小。音頻將以 WAV 文件格式捕捉，其中 44 字節為標頭，128,000 字節為音頻數據（每個取樣為 2 字節） |
-    | ADC_BUF_LEN           | 1600   | 用於從 DMAC 捕捉音頻的緩衝區大小 |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 如果您發現 4 秒太短無法完成計時器請求，可以增加 `SAMPLE_LENGTH_SECONDS` 的值，其他值將自動重新計算。
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. 在 `src` 資料夾中創建一個名為 `mic.h` 的新文件。
+1. 在 `src` 資料夾中建立新檔案，並命名為 `mic.h`.
 
-1. 在此文件頂部添加以下內容：
+1. 在此檔案頂部加入以下內容：
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     #include "flash_writer.h"
     ```
 
-    這包括了一些必要的標頭文件，包括 `config.h` 和 `FlashWriter` 標頭文件。
+    這會引入一些所需的標頭檔案，包括 `config.h` 和 `FlashWriter` 標頭檔案。
 
-1. 添加以下內容以定義一個可以從麥克風捕捉音頻的 `Mic` 類：
+1. 加入以下內容，定義一個 `Mic` 類別，以便從麥克風擷取音訊：
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     Mic mic;
     ```
 
-    目前此類只有幾個欄位，用於追蹤錄音是否已開始，以及錄音是否已準備好使用。當 DMAC 被設置後，它會持續寫入記憶體緩衝區，因此 `_isRecording` 標誌決定這些緩衝區是否應該被處理或忽略。當捕捉到所需的 4 秒音頻時，`_isRecordingReady` 標誌將被設置。`_writer` 欄位用於將音頻數據儲存到快閃記憶體。
+    此類別目前只有幾個欄位，用來追蹤錄音是否已開始，以及錄音是否已準備好供使用。設定 DMAC 後，它會持續寫入記憶體緩衝區，因此 `_isRecording` 旗標會決定是否處理這些資料，或忽略它們。擷取到所需的 4 秒音訊後，便會設定 `_isRecordingReady` 旗標。 `_writer` 欄位用來將音訊資料儲存至快閃記憶體。
 
-    然後宣告一個全域變數作為 `Mic` 類的實例。
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. 在 `Mic` 類的 `private` 區域中添加以下程式碼：
+1. 在 `private` 的 `Mic` 類別中的
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    這段程式碼定義了一個 `configureDmaAdc` 方法，用於配置 DMAC，將其連接到 ADC，並設置為填充兩個不同的交替緩衝區 `_adc_buf_0` 和 `_adc_buf_1`。
+    部分加入以下程式碼： `configureDmaAdc` 這段程式碼定義了一個 `_adc_buf_0` 方法，用來設定 DMAC、將其連接至 ADC，並設定為交替填入兩個不同的緩衝區，即 `_adc_buf_0`.
 
-    > 💁 微控制器開發的一個缺點是與硬體交互所需的程式碼非常複雜，因為您的程式碼在非常低的層級上直接與硬體交互。這段程式碼比您為單板電腦或桌面電腦撰寫的程式碼更複雜，因為沒有作業系統提供幫助。雖然有一些庫可以簡化這個過程，但仍然存在很多複雜性。
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. 在此程式碼下方添加以下程式碼：
+1. 和
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    這段程式碼將 WAV 標頭定義為一個佔用 44 字節記憶體的結構。它將音頻文件的取樣率、大小和通道數等詳細資訊寫入標頭，然後將該標頭寫入快閃記憶體。
+    在下方加入以下程式碼：
 
-1. 在此程式碼下方添加以下內容以宣告一個方法，該方法在音頻緩衝區準備好處理時被調用：
+1. 這段程式碼將 WAV 標頭定義為一個佔用 44 位元組記憶體的 struct，並在其中寫入音訊檔案的取樣率、大小和聲道數等資料。之後會將此標頭寫入快閃記憶體
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    音頻緩衝區是包含來自 ADC 的音頻的 16 位整數陣列。ADC 返回的是 12 位無符號值（0-1023），因此需要將其轉換為 16 位有符號值，然後轉換為 2 個字節以作為原始二進位數據儲存。
+    在這段程式碼下方加入以下內容，宣告一個在音訊緩衝區準備好處理時呼叫的方法： (0-1023)音訊緩衝區是包含 ADC 音訊資料的 16 位元整數陣列。ADC 會傳回 12 位元無號值
 
-    這些字節被寫入快閃記憶體緩衝區。寫入從索引 44 開始——這是 WAV 文件標頭的 44 字節偏移量。一旦捕捉到所需長度的所有字節，剩餘的數據將被寫入快閃記憶體。
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. 在 `Mic` 類的 `public` 區域中添加以下程式碼：
+1. ，因此必須將這些值轉換成 16 位元有號值，再轉換為 2 個位元組，以原始二進制資料的形式儲存。 `public` 在 `Mic` 類別的
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    這段程式碼將由 DMAC 調用，以通知您的程式碼處理緩衝區。它檢查是否有數據需要處理，並調用 `audioCallback` 方法處理相關緩衝區。
+    部分加入以下程式碼： `audioCallback` DMAC 會呼叫這段程式碼，通知程式碼處理緩衝區。它會檢查是否有資料需要處理，並呼叫
 
-1. 在類外部，在 `Mic mic;` 宣告之後添加以下程式碼：
+1. 方法，傳入相關的緩衝區。 `Mic mic;` 在類別外、
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    `DMAC_1_Handler` 將由 DMAC 調用，當緩衝區準備好處理時。此函數通過名稱找到，因此只需存在即可被調用。
+    宣告之後加入以下程式碼： `DMAC_1_Handler` 當緩衝區準備好處理時，DMAC 會呼叫
 
-1. 在 `Mic` 類的 `public` 區域中添加以下兩個方法：
+1. 。此函式會按名稱尋找，因此只需存在即可供呼叫。 `public` 在 `Mic` 類別的
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    `init` 方法包含初始化 `Mic` 類的程式碼。此方法設置麥克風引腳的正確電壓，設置快閃記憶體寫入器，寫入 WAV 文件標頭，並配置 DMAC。`reset` 方法在音頻捕捉並使用後重置快閃記憶體並重新寫入標頭。
+    部分加入以下兩個方法： `init` 方法包含初始化 `Mic` 類別的程式碼。此方法會為 Mic 接腳設定正確的電壓、設定快閃記憶體寫入器、寫入 WAV 檔案標頭，並設定 DMAC。 `reset` 方法會在音訊擷取及使用完畢後重設快閃記憶體，並重新寫入標頭。
 
-### 任務 - 捕捉音頻
+### 任務 - 擷取音訊
 
-1. 在 `main.cpp` 文件中，添加一個包含 `mic.h` 標頭文件的指令：
+1. 在 `main.cpp` 檔案中，加入一個 include 指示以載入 `mic.h` 標頭檔案：
 
     ```cpp
     #include "mic.h"
     ```
 
-1. 在 `setup` 函數中，初始化 C 按鈕。當按下此按鈕時，將開始音頻捕捉，並持續 4 秒：
+1. 在 `setup` 函式中初始化 C 按鈕。按下此按鈕時便會開始擷取音訊，並持續 4 秒：
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. 在此程式碼下方，初始化麥克風，然後在控制台中打印音頻已準備好捕捉的訊息：
+1. 在下方初始化麥克風，然後在主控台輸出提示，表示已準備好擷取音訊：
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     Serial.println("Ready.");
     ```
 
-1. 在 `loop` 函數上方，定義一個函數來處理捕捉的音頻。目前此函數不執行任何操作，但稍後在本課程中，它將用於將語音轉換為文字：
+1. 在 `loop` 函式上方，定義一個用來處理所擷取音訊的函式。目前此函式不會執行任何操作，但在本課稍後部分，它會將語音傳送出去以轉換成文字：
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-1. 在 `loop` 函數中添加以下程式碼：
+1. 在 `loop` 函式中加入以下內容：
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     }
     ```
 
-    這段程式碼檢查 C 按鈕，如果按下且錄音尚未開始，則將 `Mic` 類的 `_isRecording` 欄位設置為 true。這將導致 `Mic` 類的 `audioCallback` 方法儲存音頻，直到捕捉到 4 秒的音頻。當捕捉到 4 秒的音頻後，`_isRecording` 欄位將設置為 false，`_isRecordingReady` 欄位將設置為 true。然後在 `loop` 函數中檢查此標誌，當為 true 時，調用 `processAudio` 函數，然後重置 `Mic` 類。
+    這段程式碼會檢查 C 按鈕；如果按鈕已按下而錄音尚未開始，便會將 `_isRecording` 類別中的 `Mic` 欄位設為 true。這會令 `audioCallback` 類別的 `Mic` 方法儲存音訊，直至擷取到 4 秒音訊為止。擷取到 4 秒音訊後，便會將 `_isRecording` 欄位設為 false，並將 `_isRecordingReady` 欄位設為 true。之後會在 `loop` 函式中檢查此欄位；若其值為 true，便會呼叫 `processAudio` 函式，然後重設麥克風類別。
 
-1. 編譯此程式碼，將其上傳到您的 Wio Terminal，並通過序列監視器進行測試。按下 C 按鈕（左側靠近電源開關的按鈕），然後說話。將捕捉 4 秒的音頻。
+1. 建置此程式碼，將其上載至 Wio Terminal，並透過序列監視器進行測試。按下 C 按鈕 (即左側、最靠近電源開關的按鈕)，然後說話。裝置會擷取 4 秒音訊。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ DMAC 可以以固定的間隔從 ADC 捕捉音頻，例如每秒 16,000 次以�
     Starting recording...
     Finished recording
     ```
-💁 您可以在 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 資料夾中找到此程式碼。
-😀 你的音訊錄製程式大功告成！
+
+> 💁 你可以在 [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) 資料夾。
+
+😀 你的錄音程式大功告成!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
 # 画像
 
-一部の図では、 [Noun Project](https://thenounproject.com)のアイコンを使用しています。制作者とクレジットは [画像のクレジット](../attributions.md)。専用の `icons` フォルダーはこのリポジトリにはありません。既存の [Diagrams.sketch](../../../images/Diagrams.sketch) ドキュメントを、一貫した画像を作成するための出発点として使用し、アイコンを再利用する際は必要なクレジットを保持してください。
+図の一部では、 [Noun Project](https://thenounproject.com)のアイコンを使用しています。作成者とクレジットは [画像のクレジット表記](../attributions.md)に記載されています。専用の `icons` フォルダーはこのリポジトリにはありません。既存の [Diagrams.sketch](../../../images/Diagrams.sketch) ドキュメントを一貫した画像表現の出発点として使用し、アイコンを再利用する際は必要なクレジット表記を残してください。
 
-「 [Diagrams.sketch](../../../images/Diagrams.sketch) 」ファイルは [Sketch](https://www.sketch.com) 形式のドキュメントで、レッスンやプロジェクトで使用されているすべての図が含まれています。翻訳に参加する場合は、ドキュメントをコピーして更新するか、翻訳が必要な単語の一覧をGitHubのissueとして投稿して、これらの図も翻訳してください。
+その [Diagrams.sketch](../../../images/Diagrams.sketch) ファイルは [Sketch](https://www.sketch.com) ドキュメントで、レッスンやプロジェクトで使用するすべての図が含まれています。翻訳に携わる場合は、このドキュメントをコピーして更新するか、翻訳が必要な語句の一覧をGitHubのissueとして投稿して、これらの図も翻訳してください。
 
 その他の画像は、レッスンやプロジェクト全体で使用されています。
 

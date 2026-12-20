@@ -1,14 +1,14 @@
 # Kouluta varastontunnistin
 
-![Tämän oppitunnin yleiskatsaus sketchnotena](../../../../../translated_images/fi/lesson-19.cf6973cecadf080c.webp)
+![Tämän oppitunnin yleiskatsaus sketchnote-muodossa](../../../../../translated_images/fi/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvitus: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-Tämä video antaa yleiskatsauksen Azure Custom Vision -palvelun objektintunnistuksesta, joka käsitellään tässä oppitunnissa.
+Tällä videolla esitellään objektintunnistusta Azure Custom Vision -palvelulla, jota käsitellään tällä oppitunnilla.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – objektintunnistus helposti | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa
 
 ## Ennakkokysely
 
@@ -16,175 +16,176 @@ Tämä video antaa yleiskatsauksen Azure Custom Vision -palvelun objektintunnist
 
 ## Johdanto
 
-Edellisessä projektissa käytit tekoälyä kouluttaaksesi kuvien luokittelijan - mallin, joka osaa kertoa, sisältääkö kuva jotain, kuten kypsää tai raakaa hedelmää. Toinen kuvien kanssa käytettävä tekoälymalli on objektintunnistus. Nämä mallit eivät luokittele kuvaa tunnisteiden perusteella, vaan ne koulutetaan tunnistamaan esineitä ja löytämään ne kuvista. Ne eivät vain havaitse, että kuva sisältää esineen, vaan myös sen, missä kohtaa kuvaa esine sijaitsee. Tämä mahdollistaa esineiden laskemisen kuvista.
+Edellisessä projektissa käytit tekoälyä kuv luokittelijan kouluttamiseen – mallin, joka osaa kertoa, sisältääkö kuva jotakin, kuten kypsiä tai raakoja hedelmiä. Toinen kuvien kanssa käytettävä tekoälymalli on objektintunnistin. Nämä mallit eivät luokittele kuvaa tunnisteiden perusteella, vaan ne koulutetaan tunnistamaan objekteja ja löytämään ne kuvista. Ne eivät siis ainoastaan havaitse, että objekti on kuvassa, vaan myös sen, missä kohtaa kuvaa se sijaitsee. Näin voit laskea kuvissa olevat objektit.
 
-Tässä oppitunnissa opit objektintunnistuksesta ja sen käytöstä vähittäiskaupassa. Opit myös kouluttamaan objektintunnistimen pilvessä.
+Tällä oppitunnilla opit objektintunnistuksesta, muun muassa siitä, miten sitä voidaan käyttää vähittäiskaupassa. Opit myös kouluttamaan objektintunnistimen pilvessä.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Objektintunnistus](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektintunnistuksen käyttö vähittäiskaupassa](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektintunnistimen kouluttaminen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektintunnistimen testaaminen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objektintunnistimen uudelleenkoulutus](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objektintunnistus](#object-detection)
+* [Objektintunnistuksen käyttö vähittäiskaupassa](#use-object-detection-in-retail)
+* [Objektintunnistimen kouluttaminen](#train-an-object-detector)
+* [Objektintunnistimen testaaminen](#test-your-object-detector)
+* [Objektintunnistimen uudelleenkouluttaminen](#retrain-your-object-detector)
 
 ## Objektintunnistus
 
-Objektintunnistus tarkoittaa esineiden havaitsemista kuvista tekoälyn avulla. Toisin kuin edellisessä projektissa kouluttamasi kuvien luokittelija, objektintunnistus ei keskity ennustamaan parasta tunnistetta koko kuvalle, vaan löytämään yhden tai useamman esineen kuvasta.
+Objektintunnistuksessa tekoälyä käytetään objektien havaitsemiseen kuvista. Toisin kuin edellisessä projektissa kouluttamasi kuv luokittelija, objektintunnistus ei pyri ennustamaan koko kuvan parasta tunnistetta, vaan löytämään kuvasta yhden tai useamman objektin.
 
-### Objektintunnistus vs kuvien luokittelu
+### Objektintunnistus ja kuvien luokittelu
 
-Kuvien luokittelu keskittyy koko kuvan luokitteluun - mitkä ovat todennäköisyydet, että koko kuva vastaa kutakin tunnistetta. Saat takaisin todennäköisyydet kaikille mallin koulutuksessa käytetyille tunnisteille.
+Kuvien luokittelussa kuva luokitellaan kokonaisuutena: millä todennäköisyydellä koko kuva vastaa kutakin tunnistetta. Saat todennäköisyydet jokaiselle tunnisteelle, jota käytettiin mallin kouluttamiseen.
 
-![Kuvien luokittelu cashewpähkinöistä ja tomaattipyreestä](../../../../../translated_images/fi/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Cashewpähkinöiden ja tomaattipyreen kuvien luokittelu](../../../../../translated_images/fi/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Yllä olevassa esimerkissä kaksi kuvaa luokitellaan mallilla, joka on koulutettu luokittelemaan cashewpähkinöiden purkkeja tai tomaattipyreen tölkkejä. Ensimmäinen kuva on cashewpähkinöiden purkki, ja kuvien luokittelija antaa seuraavat tulokset:
+Yllä olevassa esimerkissä kaksi kuvaa luokitellaan mallilla, joka on koulutettu luokittelemaan cashewpähkinärasioita ja tomaattipyreetölkkejä. Ensimmäisessä kuvassa on rasia cashewpähkinöitä, ja kuv luokittelija antaa kaksi tulosta:
 
-| Tunniste        | Todennäköisyys |
-| --------------- | -------------: |
-| `cashewpähkinät` | 98.4%         |
-| `tomaattipyree`  | 1.6%          |
+| Tunniste            | Todennäköisyys |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Toinen kuva on tomaattipyreen tölkki, ja tulokset ovat:
+Toisessa kuvassa on tomaattipyreetölkki, ja tulokset ovat seuraavat:
 
-| Tunniste        | Todennäköisyys |
-| --------------- | -------------: |
-| `cashewpähkinät` | 0.7%          |
-| `tomaattipyree`  | 99.3%         |
+| Tunniste            | Todennäköisyys |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Voit käyttää näitä arvoja ja kynnysprosenttia ennustaaksesi, mitä kuvassa on. Mutta entä jos kuvassa olisi useita tomaattipyreen tölkkejä tai sekä cashewpähkinöitä että tomaattipyrettä? Tulokset eivät todennäköisesti antaisi haluamaasi tietoa. Tässä kohtaa objektintunnistus tulee avuksi.
+Näitä arvoja voisi käyttää yhdessä kynnysprosentin kanssa kuvan sisällön ennustamiseen. Mutta entä jos kuvassa olisi useita tomaattipyreetölkkejä tai sekä cashewpähkinöitä että tomaattipyreetä? Tulokset eivät luultavasti vastaisi tarpeitasi. Tässä objektintunnistus on hyödyllinen.
 
-Objektintunnistus tarkoittaa mallin kouluttamista tunnistamaan esineitä. Sen sijaan, että annat mallille kuvia, joissa on esine, ja kerrot, että jokainen kuva vastaa yhtä tunnistetta, korostat kuvan osan, joka sisältää tietyn esineen, ja annat sille tunnisteen. Voit merkitä yhden esineen kuvaan tai useita. Näin malli oppii, miltä esine itsessään näyttää, ei vain miltä kuvat, joissa esine esiintyy, näyttävät.
+Objektintunnistuksessa malli koulutetaan tunnistamaan objekteja. Sen sijaan, että sille annettaisiin kuvia, joissa objekti esiintyy, ja kerrottaisiin, että kukin kuva kuuluu yhteen tunnisteryhmään, kuvasta rajataan tiettyä objektia sisältävä alue ja merkitään se tunnisteella. Kuvassa voi merkitä yhden tai useita objekteja. Näin malli oppii, miltä objekti itsessään näyttää, eikä vain sitä, miltä objektia sisältävät kuvat näyttävät.
 
-Kun käytät mallia ennustamiseen, et saa takaisin tunnisteiden ja prosenttien listaa, vaan listan havaituista esineistä, niiden rajauslaatikoista ja todennäköisyydestä, että rajauslaatikko sisältää annetun tunnisteen mukaisen esineen.
+Kun käytät mallia kuvien ennustamiseen, et saa tunnisteiden ja prosenttiosuuksien luetteloa, vaan luettelon havaituista objekteista, niiden rajauslaatikoista ja todennäköisyydestä, jolla objekti vastaa sille annettua tunnistetta.
 
-> 🎓 *Rajauslaatikot* ovat laatikoita esineen ympärillä.
+> 🎓 *Rajauslaatikot* ovat objektia ympäröiviä laatikoita.
 
-![Objektintunnistus cashewpähkinöistä ja tomaattipyreestä](../../../../../translated_images/fi/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Cashewpähkinöiden ja tomaattipyreen objektintunnistus](../../../../../translated_images/fi/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Yllä olevassa kuvassa on sekä cashewpähkinöiden purkki että kolme tomaattipyreen tölkkiä. Objektintunnistin havaitsi cashewpähkinät ja palautti rajauslaatikon, joka sisältää cashewpähkinät, sekä todennäköisyyden, että rajauslaatikko sisältää esineen, tässä tapauksessa 97.6%. Objektintunnistin havaitsi myös kolme tomaattipyreen tölkkiä ja antoi kolme erillistä rajauslaatikkoa, yhden jokaiselle havaitulle tölkille, ja jokaiselle prosentuaalisen todennäköisyyden, että rajauslaatikko sisältää tomaattipyreen tölkin.
+Yllä olevassa kuvassa on sekä rasia cashewpähkinöitä että kolme tomaattipyreetölkkiä. Objektintunnistin havaitsi cashewpähkinät ja palautti niitä ympäröivän rajauslaatikon sekä prosenttiosuuden, jolla laatikko sisältää kyseisen objektin – tässä tapauksessa 97,6 %. Objektintunnistin havaitsi myös kolme tomaattipyreetölkkiä ja palautti niille kolme erillistä rajauslaatikkoa, yhden kullekin havaitulle tölkille. Kunkin laatikon yhteydessä on todennäköisyysprosentti sille, että laatikko sisältää tomaattipyreetölkin.
 
-✅ Mieti erilaisia skenaarioita, joissa voisit käyttää kuvapohjaisia tekoälymalleja. Mitkä niistä tarvitsisivat luokittelua ja mitkä objektintunnistusta?
+✅ Mieti erilaisia tilanteita, joissa haluaisit käyttää kuvapohjaisia tekoälymalleja. Missä tarvittaisiin luokittelua ja missä objektintunnistusta?
 
 ### Miten objektintunnistus toimii
 
-Objektintunnistus käyttää monimutkaisia koneoppimismalleja. Nämä mallit toimivat jakamalla kuvan useisiin soluihin ja tarkistamalla, vastaako rajauslaatikon keskipiste kuvaa, joka vastaa yhtä mallin koulutuksessa käytetyistä kuvista. Voit ajatella tätä ikään kuin suorittaisit kuvien luokittelua eri osissa kuvaa etsiäksesi osumia.
+Objektintunnistuksessa käytetään monimutkaisia ML-malleja. Nämä mallit jakavat kuvan useisiin soluihin ja tarkistavat sitten, onko rajauslaatikon keskipiste sellaisen kuvan keskipiste, joka vastaa jotakin mallin kouluttamiseen käytettyä kuvaa. Voit ajatella tätä ikään kuin kuv luokittelijana, jota ajetaan kuvan eri osissa vastaavuuksien etsimiseksi.
 
-> 💁 Tämä on suuri yksinkertaistus. Objektintunnistukseen on olemassa monia tekniikoita, ja voit lukea niistä lisää [Wikipedian objektintunnistussivulta](https://wikipedia.org/wiki/Object_detection).
+> 💁 Tämä on karkea yksinkertaistus. Objektintunnistukseen on monia tekniikoita, ja voit lukea niistä lisää [Wikipedian objektintunnistussivulta](https://wikipedia.org/wiki/Object_detection).
 
-On olemassa useita erilaisia malleja, jotka voivat suorittaa objektintunnistusta. Yksi erityisen tunnettu malli on [YOLO (You Only Look Once)](https://pjreddie.com/darknet/yolo/), joka on erittäin nopea ja voi tunnistaa 20 erilaista esineluokkaa, kuten ihmisiä, koiria, pulloja ja autoja.
+Objektintunnistukseen on useita erilaisia malleja. Erityisen tunnettu malli on [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), joka on erittäin nopea ja pystyy tunnistamaan 20 eri objekt luokkaa, kuten ihmisiä, koiria, pulloja ja autoja.
 
-✅ Lue lisää YOLO-mallista osoitteessa [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Lue YOLO-mallista osoitteessa [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objektintunnistusmalleja voidaan kouluttaa uudelleen käyttämällä siirto-oppimista tunnistamaan mukautettuja esineitä.
+Objektintunnistusmalleja voidaan kouluttaa uudelleen siirto-oppimisen avulla tunnistamaan mukautettuja objekteja.
 
 ## Objektintunnistuksen käyttö vähittäiskaupassa
 
-Objektintunnistuksella on monia käyttötarkoituksia vähittäiskaupassa. Näitä ovat esimerkiksi:
+Objektintunnistuksella on monia käyttötarkoituksia vähittäiskaupassa. Esimerkkejä:
 
-* **Varaston tarkistus ja laskenta** - tunnistaa, kun hyllyillä oleva varasto on vähissä. Jos varasto on liian vähissä, voidaan lähettää ilmoituksia henkilökunnalle tai roboteille hyllyjen täyttämiseksi.
-* **Maskin tunnistus** - kaupoissa, joissa on maskipolitiikka julkisten terveyshaasteiden aikana, objektintunnistus voi tunnistaa maskia käyttävät ja maskittomat henkilöt.
-* **Automaattinen laskutus** - tunnistaa hyllyiltä otetut tuotteet automaattisissa kaupoissa ja laskuttaa asiakkaita oikein.
-* **Vaarojen tunnistus** - tunnistaa lattialla olevat rikkoutuneet esineet tai läikkyneet nesteet ja hälyttää siivoushenkilökunnan.
+* **Varaston tarkistaminen ja laskeminen** – hyllyjen vähäisen varastotilanteen tunnistaminen. Jos varastoa on liian vähän, henkilökunnalle tai hyllyjä täydentäville roboteille voidaan lähettää ilmoituksia.
+* **Maskien tunnistaminen** – kansanterveystilanteissa kaupoissa, joissa maskien käyttöä edellytetään, objektintunnistus voi tunnistaa maskia käyttävät ja käyttämättömät ihmiset.
+* **Automaattinen laskutus** – automaattikaupoissa hyllyiltä otettujen tuotteiden tunnistaminen ja asiakkaiden laskuttaminen asianmukaisesti.
+* **Vaarojen tunnistaminen** – lattialla olevien rikkoutuneiden tuotteiden tai läikkyneiden nesteiden havaitseminen ja siivoushenkilökunnan hälyttäminen.
 
-✅ Tee tutkimusta: Mitä muita käyttötapauksia objektintunnistukselle voisi olla vähittäiskaupassa?
+✅ Selvitä lisää: Mitä muita objektintunnistuksen käyttötapauksia vähittäiskaupassa on?
 
 ## Objektintunnistimen kouluttaminen
 
-Voit kouluttaa objektintunnistimen Custom Vision -palvelussa samalla tavalla kuin koulutit kuvien luokittelijan.
+Voit kouluttaa objektintunnistimen Custom Visionilla samalla tavalla kuin koulutit kuv luokittelijan.
 
-### Tehtävä - luo objektintunnistin
+### Tehtävä – luo objektintunnistin
 
-1. Luo tämän projektin resurssiryhmä nimeltä `stock-detector`.
+1. Luo tätä projektia varten resurssiryhmä nimeltä `stock-detector`
 
-1. Luo ilmainen Custom Vision -koulutusresurssi ja ilmainen Custom Vision -ennustamisresurssi `stock-detector`-resurssiryhmään. Nimeä ne `stock-detector-training` ja `stock-detector-prediction`.
+1. Luo maksuton Custom Vision -koulutusresurssi ja maksuton Custom Vision -ennusteresurssi `stock-detector` resurssiryhmään. Anna niille nimet `stock-detector-training` ja `stock-detector-prediction`.
 
-    > 💁 Voit luoda vain yhden ilmaisen koulutus- ja ennustamisresurssin, joten varmista, että olet poistanut aiempien oppituntien projektit.
+    > 💁 Sinulla voi olla vain yksi maksuton koulutus- ja ennusteresurssi, joten varmista, että olet poistanut aiempien oppituntien projektin resurssit.
 
-    > ⚠️ Voit viitata [ohjeisiin koulutus- ja ennustamisresurssien luomisesta projektin 4, oppitunnin 1 kohdasta tarvittaessa](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Voit tarvittaessa katsoa [projektin 4 oppitunnin 1 ohjeet koulutus- ja ennusteresurssien luomiseen](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään Microsoft-tililläsi, jota käytit Azure-tilisi kanssa.
+1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai)ja kirjaudu sisään Azure-tilisi Microsoft-tilillä.
 
-1. Seuraa [Microsoft-dokumentaation objektintunnistimen luomisen pikaohjeen Luo uusi projekti -osaa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) luodaksesi uuden Custom Vision -projektin. Käyttöliittymä voi muuttua, ja nämä dokumentit ovat aina ajantasaisin viite.
+1. Seuraa ohjeen [Create a new Project -osaa Microsoft Docsin pikaoppaasta Build an object detector](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) uuden Custom Vision -projektin luomiseksi. Käyttöliittymä voi muuttua, ja nämä ohjeet ovat aina ajantasaisin viite.
 
     Nimeä projektisi `stock-detector`.
 
-    Kun luot projektisi, varmista, että käytät aiemmin luomaasi `stock-detector-training`-resurssia. Valitse *Object Detection* -projektityyppi ja *Products on Shelves* -toimialue.
+    Kun luot projektin, muista käyttää aiemmin luomaasi `stock-detector-training` resurssia. Valitse *Object Detection* projektityypiksi ja *Products on Shelves* toimialueeksi.
 
-    ![Custom Vision -projektin asetukset, joissa nimi on asetettu "fruit-quality-detector", ei kuvausta, resurssi on "fruit-quality-detector-training", projektityyppi on "classification", luokittelutyypit ovat "multi class" ja toimialue on "food"](../../../../../translated_images/fi/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Custom Vision -projektin asetukset: nimeksi on asetettu fruit-quality-detector, kuvausta ei ole, resurssiksi on asetettu fruit-quality-detector-training, projektityypiksi on asetettu luokittelu, luokittelutyypiksi moniluokkainen ja toimialueeksi ruoka](../../../../../translated_images/fi/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ *Products on Shelves* -toimialue on erityisesti suunniteltu hyllyillä olevien tuotteiden tunnistamiseen. Lue lisää eri toimialueista [Microsoft-dokumentaation toimialueen valinta -osiosta](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection).
+    ✅ Products on Shelves -toimialue on suunniteltu erityisesti myymälähyllyjen varastotilanteen tunnistamiseen. Lue eri toimialueista lisää Microsoft Docsin ohjeesta [Select a domain](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Käytä hetki aikaa tutustuaksesi Custom Vision -käyttöliittymään objektintunnistimellesi.
+✅ Tutustu rauhassa objektintunnistimesi Custom Vision -käyttöliittymään.
 
-### Tehtävä - kouluta objektintunnistin
+### Tehtävä – kouluta objektintunnistimesi
 
-Kouluttaaksesi mallisi tarvitset joukon kuvia, jotka sisältävät tunnistettavia esineitä.
+Mallin kouluttamiseen tarvitset joukon kuvia, joissa on objekteja, jotka haluat tunnistaa.
 
-1. Kerää kuvia, jotka sisältävät tunnistettavan esineen. Tarvitset vähintään 15 kuvaa, joissa on jokainen tunnistettava esine eri kulmista ja valaistusolosuhteista, mutta mitä enemmän, sen parempi. Tämä objektintunnistin käyttää *Products on Shelves* -toimialuetta, joten yritä asetella esineet ikään kuin ne olisivat kaupan hyllyllä. Tarvitset myös muutamia kuvia mallin testaamista varten. Jos tunnistat useampaa kuin yhtä esinettä, haluat joitakin testikuvia, jotka sisältävät kaikki esineet.
+1. Kerää kuvia, joissa on tunnistettava objekti. Tarvitset kustakin tunnistettavasta objektista vähintään 15 kuvaa eri kulmista ja erilaisissa valaistusolosuhteissa, mutta mitä enemmän, sen parempi. Tämä objektintunnistin käyttää *Products on Shelves* -toimialuetta, joten yritä asetella objektit ikään kuin ne olisivat kaupan hyllyllä. Tarvitset myös muutamia kuvia mallin testaamiseen. Jos tunnistat useampaa kuin yhtä objektia, testikuvissa kannattaa olla kaikki objektit.
 
-    > 💁 Kuvat, joissa on useita eri esineitä, lasketaan mukaan 15 kuvan vähimmäismäärään kaikkien kuvassa olevien esineiden osalta.
+    > 💁 Kuvissa, joissa on useita eri objekteja, jokainen kuvassa oleva objekti lasketaan mukaan kyseisen objektin 15 kuvan vähimmäismäärään.
 
-    Kuviesi tulisi olla png- tai jpeg-muodossa, kooltaan alle 6 MB. Jos luot ne esimerkiksi iPhonella, ne voivat olla korkearesoluutioisia HEIC-kuvia, joten ne täytyy muuntaa ja mahdollisesti pienentää. Mitä enemmän kuvia, sen parempi, ja sinulla tulisi olla saman verran kypsiä ja raakoja esineitä.
+    Kuvien tulee olla PNG- tai JPEG-tiedostoja ja kooltaan alle 6 Mt. Jos esimerkiksi otat kuvat iPhonella, ne voivat olla suuritarkkuuksisia HEIC-kuvia, jotka täytyy muuntaa ja mahdollisesti pienentää. Mitä enemmän kuvia, sen parempi. Kypsiä ja raakoja hedelmiä sisältäviä kuvia tulisi olla suunnilleen yhtä paljon.
 
-    Malli on suunniteltu hyllyillä oleville tuotteille, joten yritä ottaa kuvat esineistä hyllyillä.
+    Malli on suunniteltu hyllyillä oleville tuotteille, joten yritä ottaa kuvat objekteista hyllyillä.
 
-    Löydät esimerkkikuvia, joita voit käyttää, [images](../../../../../5-retail/lessons/1-train-stock-detector/images)-kansiosta, jossa on kuvia cashewpähkinöistä ja tomaattipyreestä.
+    Esimerkkikuvia, joita voit käyttää, löytyy [images](../../../../../5-retail/lessons/1-train-stock-detector/images) -kansiosta. Siellä on kuvia cashewpähkinöistä ja tomaattipyreestä.
 
-1. Seuraa [Microsoft-dokumentaation objektintunnistimen luomisen pikaohjeen Lataa ja merkitse kuvat -osaa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) ladataksesi koulutuskuvasi. Luo asiaankuuluvat tunnisteet esineiden tyypin mukaan, joita haluat tunnistaa.
+1. Seuraa Microsoft Docsin pikaoppaan Build an object detector osion [Upload and tag images](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) ohjeita koulutuskuvien lataamiseen. Luo sopivat tunnisteet sen mukaan, millaisia objekteja haluat tunnistaa.
 
-    ![Latausikkunat, joissa ladataan kypsien ja raakojen banaanien kuvia](../../../../../translated_images/fi/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Valintaikkunat, joissa ladataan kuvia kypsistä ja raaoista banaaneista](../../../../../translated_images/fi/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Kun piirrät rajauslaatikoita esineille, pidä ne tiukasti esineen ympärillä. Kuvien merkitseminen voi viedä aikaa, mutta työkalu tunnistaa, mitä se uskoo olevan rajauslaatikot, mikä nopeuttaa prosessia.
+    Piirrä objektien rajauslaatikot tiiviisti objektin ympärille. Kaikkien kuvien rajaaminen voi kestää hetken, mutta työkalu tunnistaa ehdottamansa rajauslaatikot, mikä nopeuttaa työtä.
 
-    ![Tomaattipyreen merkitseminen](../../../../../translated_images/fi/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Tomaattipyreen merkitseminen tunnisteella](../../../../../translated_images/fi/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Jos sinulla on yli 15 kuvaa kutakin esinettä varten, voit kouluttaa mallin 15 kuvan jälkeen ja käyttää **Ehdotetut tunnisteet** -ominaisuutta. Tämä käyttää koulutettua mallia tunnistamaan esineet merkitsemättömistä kuvista. Voit sitten vahvistaa havaitut esineet tai hylätä ja piirtää rajauslaatikot uudelleen. Tämä voi säästää *paljon* aikaa.
+    > 💁 Jos sinulla on kustakin objektista yli 15 kuvaa, voit kouluttaa mallin 15 kuvan jälkeen ja käyttää sitten **Suggested tags** -ominaisuutta. Se käyttää koulutettua mallia objektien tunnistamiseen kuvissa, joita ei ole vielä merkitty tunnisteilla. Voit sitten vahvistaa havaitut objektit tai hylätä ne ja piirtää rajauslaatikot uudelleen. Tämä voi säästää *paljon* aikaa.
 
-1. Seuraa [Microsoft-dokumentaation objektintunnistimen luomisen pikaohjeen Kouluta tunnistin -osaa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) kouluttaaksesi objektintunnistimen merkittyjen kuviesi avulla.
+1. Seuraa Microsoft Docsin pikaoppaan Build an object detector osion [Train the detector](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) ohjeita objektintunnistimen kouluttamiseen tunnisteilla merkityillä kuvillasi.
 
-    Sinulle annetaan valinta koulutustyypistä. Valitse **Pikakoulutus**.
+    Sinulle annetaan vaihtoehtoja koulutustyypiksi. Valitse **Quick Training**.
 
-Objektintunnistin alkaa kouluttautua. Koulutus kestää muutaman minuutin.
+Tämän jälkeen objektintunnistin koulutetaan. Koulutuksen valmistuminen kestää muutaman minuutin.
 
-## Testaa objektintunnistin
+## Objektintunnistimen testaaminen
 
-Kun objektintunnistin on koulutettu, voit testata sitä antamalla sille uusia kuvia, joista se tunnistaa esineitä.
+Kun objektintunnistimesi on koulutettu, voit testata sitä antamalla sille uusia kuvia, joista se tunnistaa objekteja.
 
-### Tehtävä - testaa objektintunnistin
+### Tehtävä – testaa objektintunnistimesi
 
-1. Käytä **Pikatesti**-painiketta ladataksesi testikuvia ja varmistaaksesi, että esineet tunnistetaan. Käytä aiemmin luomiasi testikuvia, älä mitään koulutuksessa käytettyjä kuvia.
+1. Käytä **Quick Test** -painiketta testikuvien lataamiseen ja objektien tunnistuksen tarkistamiseen. Käytä aiemmin luomiasi testikuvia, älä koulutuksessa käyttämiäsi kuvia.
 
-    ![3 tomaattipyreen tölkkiä havaittu todennäköisyyksillä 38%, 35.5% ja 34.6%](../../../../../translated_images/fi/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Kolme tomaattipyreetölkkiä tunnistettu todennäköisyyksillä 38 %, 35,5 % ja 34,6 %](../../../../../translated_images/fi/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
 1. Kokeile kaikkia käytettävissäsi olevia testikuvia ja tarkkaile todennäköisyyksiä.
 
-## Kouluta objektintunnistin uudelleen
+## Objektintunnistimen uudelleenkouluttaminen
 
-Kun testaat objektintunnistinta, se ei välttämättä anna odottamiasi tuloksia, kuten kuvien luokittelijoiden kanssa edellisessä projektissa. Voit parantaa objektintunnistinta kouluttamalla sen uudelleen kuvilla, joissa se tekee virheitä.
+Testatessasi objektintunnistinta et ehkä saa odottamiasi tuloksia, aivan kuten edellisen projektin kuv luokittelijoiden kanssa. Voit parantaa objektintunnistinta kouluttamalla sen uudelleen kuvilla, joiden tunnistuksessa se epäonnistui.
 
-Joka kerta, kun teet ennusteen pikatestivaihtoehdolla, kuva ja tulokset tallennetaan. Voit käyttää näitä kuvia mallin uudelleenkoulutukseen.
+Aina kun teet ennusteen pikatestillä, kuva ja tulokset tallennetaan. Voit käyttää näitä kuvia mallisi uudelleenkouluttamiseen.
 
-1. Käytä **Ennusteet**-välilehteä löytääksesi testauksessa käyttämäsi kuvat.
+1. Avaa **Predictions** -välilehti löytääksesi testaukseen käyttämäsi kuvat
 
-1. Vahvista kaikki tarkat havainnot, poista virheelliset ja lisää puuttuvat esineet.
+1. Vahvista oikeat tunnistukset, poista virheelliset ja lisää puuttuvat objektit.
 
-1. Kouluta ja testaa malli uudelleen.
+1. Kouluta malli uudelleen ja testaa se uudestaan.
 
 ---
 
 ## 🚀 Haaste
 
-Mitä tapahtuisi, jos käyttäisit objektintunnistinta samannäköisillä esineillä, kuten saman merkin tomaattipyreen ja tomaattimurskan tölkeillä?
+Mitä tapahtuisi, jos käyttäisit objektintunnistinta samankaltaisiin tuotteisiin, kuten saman tuotemerkin tomaattipyree- ja tomaattimurskatölkkeihin?
 
-Jos sinulla on samannäköisiä esineitä, testaa lisäämällä niiden kuvia objektintunnistimeesi.
+Jos sinulla on samankaltaisia tuotteita, kokeile niiden tunnistamista lisäämällä kuvia niistä objektintunnistimeesi.
 
-## Jälkikysely
-[Luennon jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Lopputentti
 
-## Kertaus ja itseopiskelu
+[Lopputentti](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Kun koulutit objektintunnistinta, näit arvoja kuten *Precision*, *Recall* ja *mAP*, jotka arvioivat luotua mallia. Lue lisää näistä arvoista käyttämällä [Microsoft-dokumentaation objektintunnistimen arviointiosuutta Build an object detector -pikaoppaassa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+## Kertaus ja itsenäinen opiskelu
+
+* Objektintunnistinta kouluttaessasi näit arvoja nimeltä *Precision*, *Recall*, ja *mAP* joilla arvioidaan luotua mallia. Lue näistä arvoista lisää Microsoft Docsin pikaoppaan Build an object detector osiosta [Evaluate the detector](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
 * Lue lisää objektintunnistuksesta [Wikipedian objektintunnistussivulta](https://wikipedia.org/wiki/Object_detection)
 
 ## Tehtävä
@@ -193,5 +194,7 @@ Jos sinulla on samannäköisiä esineitä, testaa lisäämällä niiden kuvia ob
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

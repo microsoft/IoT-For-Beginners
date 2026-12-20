@@ -1,16 +1,16 @@
 # Úvod do IoT
 
-![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-1.2606670fa61ee904.webp)
+![Prehľad lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote vytvoril [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-Táto lekcia bola súčasťou série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcia bola prezentovaná vo forme dvoch videí – hodinovej lekcie a hodinovej konzultácie, kde sa podrobnejšie rozoberali časti lekcie a odpovedalo sa na otázky.
+Táto lekcia bola súčasťou série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcia bola rozdelená na 2 videá – hodinovú lekciu a hodinovú konzultačnú hodinu, ktorá sa podrobnejšie venovala častiam lekcie a odpovedala na otázky.
 
 [![Lekcia 1: Úvod do IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Lekcia 1: Úvod do IoT - Konzultácie](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Lekcia 1: Úvod do IoT – konzultačná hodina](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
-> 🎥 Kliknite na obrázky vyššie pre sledovanie videí
+> 🎥 Kliknutím na obrázky vyššie si pozriete videá
 
 ## Kvíz pred lekciou
 
@@ -18,216 +18,220 @@ Táto lekcia bola súčasťou série [Hello IoT](https://youtube.com/playlist?li
 
 ## Úvod
 
-Táto lekcia pokrýva niektoré základné témy týkajúce sa Internetu vecí (IoT) a pomôže vám začať s nastavovaním vášho hardvéru.
+Táto lekcia sa venuje niektorým úvodným témam z oblasti internetu vecí a pomôže vám začať s nastavením hardvéru.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Čo je to 'Internet vecí'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT zariadenia](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Nastavenie vášho zariadenia](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Aplikácie IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Príklady IoT zariadení vo vašom okolí](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Čo je „internet vecí“?](#what-is-the-internet-of-things)
+* [Zariadenia IoT](#iot-devices)
+* [Nastavenie zariadenia](#set-up-your-device)
+* [Aplikácie IoT](#applications-of-iot)
+* [Príklady zariadení IoT, ktoré môžete mať vo svojom okolí](#examples-of-iot-devices-you-may-have-around-you)
 
-## Čo je to 'Internet vecí'?
+## Čo je „internet vecí“?
 
-Termín 'Internet vecí' (Internet of Things) zaviedol [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) v roku 1999, aby označil prepojenie internetu s fyzickým svetom prostredníctvom senzorov. Odvtedy sa tento termín používa na opis akéhokoľvek zariadenia, ktoré interaguje s fyzickým svetom okolo seba, buď zhromažďovaním údajov zo senzorov, alebo poskytovaním interakcií v reálnom svete prostredníctvom aktuátorov (zariadení, ktoré vykonávajú činnosti, ako napríklad zapnutie vypínača alebo rozsvietenie LED), pričom sú zvyčajne pripojené k iným zariadeniam alebo internetu.
+Pojem „internet vecí“ vytvoril [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) v roku 1999 na označenie pripojenia internetu k fyzickému svetu prostredníctvom senzorov. Odvtedy sa tento pojem používa na opis akéhokoľvek zariadenia, ktoré interaguje s fyzickým svetom okolo seba, či už zhromažďovaním údajov zo senzorov, alebo sprostredkovaním interakcií s reálnym svetom pomocou akčných členov (zariadení, ktoré vykonávajú nejakú činnosť, napríklad zapnú vypínač alebo rozsvietia LED diódu), ktoré sú zvyčajne pripojené k iným zariadeniam alebo k internetu.
 
 > **Senzory** zhromažďujú informácie zo sveta, napríklad merajú rýchlosť, teplotu alebo polohu.
 >
-> **Aktuátory** premieňajú elektrické signály na interakcie v reálnom svete, ako je spustenie vypínača, zapnutie svetiel, vydávanie zvukov alebo odosielanie riadiacich signálov inému hardvéru, napríklad na zapnutie elektrickej zásuvky.
+> **Akčné členy** premieňajú elektrické signály na interakcie s reálnym svetom, napríklad aktivujú vypínač, rozsvietia svetlá, vydávajú zvuky alebo odosielajú riadiace signály do iného hardvéru, napríklad na zapnutie elektrickej zásuvky.
 
-IoT ako technologická oblasť zahŕňa viac než len zariadenia – zahŕňa aj cloudové služby, ktoré dokážu spracovávať údaje zo senzorov alebo odosielať požiadavky aktuátorom pripojeným k IoT zariadeniam. Zahŕňa tiež zariadenia, ktoré nemajú alebo nepotrebujú pripojenie na internet, často označované ako edge zariadenia. Tieto zariadenia dokážu samy spracovávať a reagovať na údaje zo senzorov, zvyčajne pomocou AI modelov trénovaných v cloude.
+IoT ako technologická oblasť zahŕňa viac než len zariadenia – patrí sem aj cloudová služba, ktorá dokáže spracúvať údaje zo senzorov alebo odosielať požiadavky akčným členom pripojeným k zariadeniam IoT. Zahŕňa aj zariadenia, ktoré nemajú alebo nepotrebujú pripojenie na internet a často sa označujú ako okrajové zariadenia. Dokážu samy spracúvať údaje zo senzorov a reagovať na ne, zvyčajne pomocou modelov AI natrénovaných v cloude.
 
-IoT je rýchlo rastúca technologická oblasť. Odhaduje sa, že do konca roku 2020 bolo nasadených a pripojených na internet 30 miliárd IoT zariadení. Do roku 2025 sa očakáva, že IoT zariadenia budú zhromažďovať takmer 80 zettabajtov údajov, čo je 80 biliónov gigabajtov. To je obrovské množstvo údajov!
+IoT je rýchlo rastúca technologická oblasť. Odhaduje sa, že do konca roka 2020 bolo nasadených a pripojených na internet 30 miliárd zariadení IoT. Do budúcnosti sa odhaduje, že do roku 2025 budú zariadenia IoT zhromažďovať takmer 80 zettabajtov údajov, teda 80 biliónov gigabajtov. To je poriadne veľa údajov!
 
-![Graf zobrazujúci počet aktívnych IoT zariadení v čase, s rastúcim trendom z menej ako 5 miliárd v roku 2015 na viac ako 30 miliárd v roku 2025](../../../../../images/connected-iot-devices.svg)
+![Graf znázorňujúci počet aktívnych zariadení IoT v priebehu času, s rastúcim trendom z menej ako 5 miliárd v roku 2015 na viac ako 30 miliárd v roku 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Urobte si malý prieskum: Koľko údajov generovaných IoT zariadeniami sa skutočne využíva a koľko sa ignoruje? Prečo sa toľko údajov nevyužíva?
+✅ Urobte si malý prieskum: Aká časť údajov vytvorených zariadeniami IoT sa skutočne využíva a aká časť sa premrhá? Prečo sa toľko údajov ignoruje?
 
-Tieto údaje sú kľúčom k úspechu IoT. Aby ste boli úspešným IoT vývojárom, musíte pochopiť, aké údaje potrebujete zhromažďovať, ako ich zhromažďovať, ako na ich základe robiť rozhodnutia a ako tieto rozhodnutia použiť na interakciu s fyzickým svetom, ak je to potrebné.
+Tieto údaje sú kľúčom k úspechu IoT. Ak chcete byť úspešným vývojárom IoT, musíte rozumieť tomu, aké údaje potrebujete zhromažďovať, ako ich zhromažďovať, ako sa na ich základe rozhodovať a ako tieto rozhodnutia v prípade potreby využiť na interakciu s fyzickým svetom.
 
-## IoT zariadenia
+## Zariadenia IoT
 
-**T** v IoT znamená **Things** (veci) – zariadenia, ktoré interagujú s fyzickým svetom okolo seba buď zhromažďovaním údajov zo senzorov, alebo poskytovaním interakcií v reálnom svete prostredníctvom aktuátorov.
+Písmeno **T** v skratke IoT znamená **Things (veci)** – zariadenia, ktoré interagujú s fyzickým svetom okolo seba buď zhromažďovaním údajov zo senzorov, alebo sprostredkovaním interakcií s reálnym svetom pomocou akčných členov.
 
-Zariadenia určené na výrobu alebo komerčné použitie, ako napríklad spotrebiteľské fitness náramky alebo priemyselné riadiace jednotky strojov, sú zvyčajne vyrobené na mieru. Používajú vlastné obvodové dosky, možno aj vlastné procesory, navrhnuté tak, aby splnili požiadavky konkrétnej úlohy, či už ide o to, aby boli dostatočne malé na nosenie na zápästí, alebo dostatočne odolné na prácu vo vysokoteplotnom, vysoko namáhanom alebo vibračnom prostredí továrne.
+Zariadenia určené na výrobu alebo komerčné použitie, napríklad fitness náramky pre spotrebiteľov alebo priemyselné riadiace jednotky strojov, sa zvyčajne vyrábajú na mieru. Používajú dosky plošných spojov a niekedy aj procesory navrhnuté na mieru, ktoré spĺňajú požiadavky konkrétnej úlohy – či už musia byť dostatočne malé, aby sa zmestili na zápästie, alebo dostatočne odolné, aby fungovali v továrenskom prostredí s vysokou teplotou, záťažou či vibráciami.
 
-Ako vývojár, ktorý sa učí o IoT alebo vytvára prototyp zariadenia, budete potrebovať vývojovú sadu. Tieto sady sú univerzálne IoT zariadenia navrhnuté pre vývojárov, často s funkciami, ktoré by ste na produkčnom zariadení nemali, ako napríklad sada externých pinov na pripojenie senzorov alebo aktuátorov, hardvér na podporu ladenia alebo ďalšie zdroje, ktoré by pri veľkovýrobe zbytočne zvyšovali náklady.
+Ak ste vývojár a učíte sa o IoT alebo vytvárate prototyp zariadenia, mali by ste začať s vývojovou súpravou. Ide o univerzálne zariadenia IoT určené pre vývojárov, ktoré často obsahujú funkcie, aké by ste vo výrobnom zariadení nemali, napríklad sadu externých pinov na pripájanie senzorov alebo akčných členov, hardvér na podporu ladenia či ďalšie zdroje, ktoré by pri veľkosériovej výrobe zbytočne zvyšovali náklady.
 
-Tieto vývojové sady zvyčajne spadajú do dvoch kategórií – mikrokontroléry a jednodeskové počítače. Tieto budú predstavené tu a podrobnejšie sa im budeme venovať v ďalšej lekcii.
+Tieto vývojové súpravy zvyčajne patria do jednej z dvoch kategórií – mikrokontroléry a jednodeskové počítače. Predstavíme si ich tu a podrobnejšie sa im budeme venovať v nasledujúcej lekcii.
 
-> 💁 Váš telefón možno tiež považovať za univerzálne IoT zariadenie, s integrovanými senzormi a aktuátormi, pričom rôzne aplikácie využívajú senzory a aktuátory rôznymi spôsobmi s rôznymi cloudovými službami. Nájdete dokonca aj niektoré IoT návody, ktoré používajú aplikáciu v telefóne ako IoT zariadenie.
+> 💁 Aj váš telefón možno považovať za univerzálne zariadenie IoT, ktoré má zabudované senzory a akčné členy. Rôzne aplikácie ich využívajú rôznymi spôsobmi a spolupracujú s rôznymi cloudovými službami. Nájdete dokonca aj niektoré návody na IoT, ktoré používajú aplikáciu v telefóne ako zariadenie IoT.
 
 ### Mikrokontroléry
 
-Mikrokontrolér (tiež označovaný ako MCU, skratka pre microcontroller unit) je malý počítač pozostávajúci z:
+Mikrokontrolér (označovaný aj skratkou MCU, čo je skratka pre microcontroller unit) je malý počítač, ktorý pozostáva z:
 
-🧠 Jedného alebo viacerých centrálnych procesorových jednotiek (CPU) – „mozgu“ mikrokontroléra, ktorý spúšťa váš program
+🧠 jednej alebo viacerých centrálnych procesorových jednotiek (CPU) – „mozgu“ mikrokontroléra, ktorý spúšťa váš program
 
-💾 Pamäte (RAM a pamäte programu) – kde sú uložené váš program, údaje a premenné
+💾 pamäte (RAM a pamäte programu) – v nej sa ukladajú váš program, údaje a premenné
 
-🔌 Programovateľných vstupno-výstupných (I/O) pripojení – na komunikáciu s externými perifériami (pripojenými zariadeniami), ako sú senzory a aktuátory
+🔌 programovateľných vstupných/a výstupných (I/O) pripojení na komunikáciu s externými periférnymi zariadeniami (pripojenými zariadeniami,) ako sú senzory a akčné členy
 
-Mikrokontroléry sú zvyčajne lacné výpočtové zariadenia, pričom priemerné ceny tých, ktoré sa používajú vo vlastnom hardvéri, klesajú na približne 0,50 USD, a niektoré zariadenia sú lacné až 0,03 USD. Vývojové sady môžu začínať na cene 4 USD, pričom náklady rastú s pridaním ďalších funkcií. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), vývojová sada mikrokontroléra od [Seeed studios](https://www.seeedstudio.com), ktorá má senzory, aktuátory, WiFi a obrazovku, stojí približne 30 USD.
+Mikrokontroléry sú zvyčajne lacné výpočtové zariadenia a priemerná cena tých, ktoré sa používajú v hardvéri vyrábanom na mieru, klesla približne na$0,50 USD; niektoré zariadenia stoja len 0,03 USD. Cena vývojových súprav sa môže začínať už na$4 USD a zvyšuje sa podľa toho, koľko funkcií pridáte. Súprava$pre vývojárov s mikrokontrolérom od spoločnosti [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), vývojová súprava s mikrokontrolérom od spoločnosti [Seeed studios](https://www.seeedstudio.com) , ktorá obsahuje senzory, akčné členy, Wi-Fi a obrazovku, stojí približne$30.
 
-![Wio Terminal](../../../../../translated_images/sk/wio-terminal.b8299ee16587db9a.webp)
+![Zariadenie Wio Terminal](../../../../../translated_images/sk/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Pri hľadaní mikrokontrolérov na internete buďte opatrní pri vyhľadávaní termínu **MCU**, pretože vám môže priniesť veľa výsledkov týkajúcich sa Marvel Cinematic Universe, nie mikrokontrolérov.
+> 💁 Pri hľadaní informácií o mikrokontroléroch na internete si dajte pozor pri vyhľadávaní výrazu **MCU** , pretože sa vám zobrazí veľa výsledkov o filmovom univerze Marvel, nie o mikrokontroléroch.
 
-Mikrokontroléry sú navrhnuté tak, aby boli naprogramované na vykonávanie obmedzeného počtu veľmi špecifických úloh, namiesto toho, aby boli univerzálnymi počítačmi ako PC alebo Mac. Okrem veľmi špecifických scenárov k nim nemôžete pripojiť monitor, klávesnicu a myš a používať ich na všeobecné úlohy.
+Mikrokontroléry sú navrhnuté tak, aby sa dali naprogramovať na obmedzený počet veľmi konkrétnych úloh, nie ako univerzálne počítače, napríklad PC alebo Mac. Okrem veľmi špecifických prípadov k nim nemôžete pripojiť monitor, klávesnicu a myš a používať ich na všeobecné úlohy.
 
-Vývojové sady mikrokontrolérov zvyčajne obsahujú ďalšie senzory a aktuátory na palube. Väčšina dosiek bude mať jeden alebo viac programovateľných LED, spolu s ďalšími zariadeniami, ako sú štandardné konektory na pridanie ďalších senzorov alebo aktuátorov pomocou rôznych ekosystémov výrobcov alebo vstavané senzory (zvyčajne tie najpopulárnejšie, ako sú teplotné senzory). Niektoré mikrokontroléry majú zabudovanú bezdrôtovú konektivitu, ako je Bluetooth alebo WiFi, alebo majú na doske ďalšie mikrokontroléry na pridanie tejto konektivity.
+Vývojové súpravy s mikrokontrolérmi zvyčajne obsahujú ďalšie zabudované senzory a akčné členy. Väčšina dosiek má jednu alebo viac LED diód, ktoré možno naprogramovať, ako aj ďalšie zariadenia, napríklad štandardné konektory na pridávanie ďalších senzorov alebo akčných členov z rôznych ekosystémov výrobcov, prípadne zabudované senzory (zvyčajne tie najobľúbenejšie, napríklad teplotné senzory). Niektoré mikrokontroléry majú zabudované bezdrôtové pripojenie, napríklad Bluetooth alebo Wi-Fi, prípadne majú na doske ďalšie mikrokontroléry, ktoré toto pripojenie zabezpečujú.
 
-> 💁 Mikrokontroléry sa zvyčajne programujú v jazykoch C/C++.
+> 💁 Mikrokontroléry sa zvyčajne programujú v jazyku C/C++.
 
 ### Jednodeskové počítače
 
-Jednodeskový počítač je malé výpočtové zariadenie, ktoré obsahuje všetky prvky kompletného počítača na jednej malej doske. Tieto zariadenia majú špecifikácie blízke stolným alebo prenosným počítačom, bežia na plnohodnotnom operačnom systéme, ale sú malé, spotrebúvajú menej energie a sú podstatne lacnejšie.
+Jednodeskový počítač je malé výpočtové zariadenie, ktoré má všetky súčasti kompletného počítača umiestnené na jednej malej doske. Jeho parametre sa približujú stolnému alebo prenosnému počítaču PC či Mac a používa plnohodnotný operačný systém, no je menší, spotrebuje menej energie a je podstatne lacnejší.
 
 ![Raspberry Pi 4](../../../../../translated_images/sk/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi je jeden z najpopulárnejších jednodeskových počítačov.
+Raspberry Pi patrí medzi najobľúbenejšie jednodeskové počítače.
 
-Podobne ako mikrokontrolér, jednodeskové počítače majú CPU, pamäť a vstupno-výstupné piny, ale majú aj ďalšie funkcie, ako je grafický čip na pripojenie monitorov, zvukové výstupy a USB porty na pripojenie klávesníc, myší a ďalších štandardných USB zariadení, ako sú webkamery alebo externé úložiská. Programy sú uložené na SD kartách alebo pevných diskoch spolu s operačným systémom, namiesto pamäťového čipu zabudovaného do dosky.
+Podobne ako mikrokontroléry majú jednodeskové počítače CPU, pamäť a vstupné/a výstupné piny, no majú aj ďalšie funkcie, napríklad grafický čip na pripojenie monitorov, zvukové výstupy a porty USB na pripojenie klávesníc, myší a ďalších štandardných zariadení USB, ako sú webkamery alebo externé úložiská. Programy sa spolu s operačným systémom ukladajú na SD karty alebo pevné disky, nie na pamäťový čip zabudovaný na doske.
 
-> 🎓 Jednodeskový počítač si môžete predstaviť ako menšiu, lacnejšiu verziu PC alebo Macu, na ktorom čítate tento text, s pridaním GPIO (všeobecných vstupno-výstupných) pinov na interakciu so senzormi a aktuátormi.
+> 🎓 Jednodeskový počítač si môžete predstaviť ako menšiu a lacnejšiu verziu počítača PC alebo Mac, na ktorom práve čítate tento text, doplnenú o GPIO (všeobecné vstupné/a výstupné) piny na interakciu so senzormi a akčnými členmi.
 
-Jednodeskové počítače sú plnohodnotné počítače, takže ich možno programovať v akomkoľvek jazyku. IoT zariadenia sa zvyčajne programujú v jazyku Python.
+Jednodeskové počítače sú plnohodnotné počítače, takže sa dajú programovať v akomkoľvek jazyku. Zariadenia IoT sa zvyčajne programujú v jazyku Python.
 
-### Výber hardvéru pre ďalšie lekcie
+### Výber hardvéru na zvyšok lekcií
 
-Všetky nasledujúce lekcie obsahujú úlohy, ktoré využívajú IoT zariadenie na interakciu s fyzickým svetom a komunikáciu s cloudom. Každá lekcia podporuje 3 možnosti zariadení – Arduino (s použitím Seeed Studios Wio Terminal), alebo jednodeskový počítač, buď fyzické zariadenie (Raspberry Pi 4), alebo virtuálny jednodeskový počítač bežiaci na vašom PC alebo Macu.
+Všetky nasledujúce lekcie obsahujú zadania, v ktorých sa zariadenie IoT používa na interakciu s fyzickým svetom a komunikáciu s cloudom. Každá lekcia podporuje 3 možnosti zariadenia – Arduino (s použitím zariadenia Seeed Studios Wio Terminal), alebo jednodeskový počítač, a to buď fyzické zariadenie (Raspberry Pi 4) alebo virtuálny jednodeskový počítač spustený na vašom PC či Macu.
 
-Môžete si prečítať o hardvéri potrebnom na splnenie všetkých úloh v [hardvérovom sprievodcovi](../../../hardware.md).
+O hardvéri potrebnom na splnenie všetkých zadaní si môžete prečítať v [sprievodcovi hardvérom](../../../hardware.md).
 
-> 💁 Na splnenie úloh si nemusíte kupovať žiadny IoT hardvér, všetko môžete urobiť pomocou virtuálneho jednodeskového počítača.
+> 💁 Na splnenie zadaní nemusíte kupovať žiadny hardvér IoT – všetko môžete robiť pomocou virtuálneho jednodeskového počítača.
 
-Výber hardvéru závisí od toho, čo máte k dispozícii doma alebo v škole, a aký programovací jazyk ovládate alebo sa plánujete naučiť. Obe hardvérové varianty budú používať rovnaký ekosystém senzorov, takže ak začnete s jednou cestou, môžete prejsť na druhú bez nutnosti výmeny väčšiny súpravy. Virtuálny jednodeskový počítač bude ekvivalentom učenia sa na Raspberry Pi, pričom väčšina kódu bude prenosná na Pi, ak si neskôr zaobstaráte zariadenie a senzory.
+Výber hardvéru je na vás – závisí od toho, čo máte k dispozícii doma alebo v škole a aký programovací jazyk poznáte alebo sa plánujete naučiť. Obe hardvérové možnosti používajú rovnaký ekosystém senzorov, takže ak začnete s jednou, môžete prejsť na druhú bez toho, aby ste museli vymeniť väčšinu súpravy. Virtuálny jednodeskový počítač vám umožní učiť sa podobne ako na zariadení Raspberry Pi a väčšinu kódu budete môcť preniesť na Pi, ak si neskôr zaobstaráte zariadenie a senzory.
 
-### Arduino vývojová sada
+### Vývojová súprava Arduino
 
-Ak máte záujem o vývoj mikrokontrolérov, môžete splniť úlohy pomocou zariadenia Arduino. Budete potrebovať základné znalosti programovania v jazykoch C/C++, pretože lekcie budú učiť iba kód relevantný pre Arduino framework, senzory a aktuátory, ktoré sa používajú, a knižnice, ktoré interagujú s cloudom.
+Ak sa chcete naučiť vyvíjať pre mikrokontroléry, môžete zadania plniť pomocou zariadenia Arduino. Budete potrebovať základné znalosti programovania v jazyku C/a C++, pretože v lekciách sa budeme venovať iba kódu súvisiacemu s frameworkom Arduino, používanými senzormi a akčnými členmi a knižnicami, ktoré komunikujú s cloudom.
 
-Úlohy budú používať [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) s [PlatformIO rozšírením pre vývoj mikrokontrolérov](https://platformio.org). Ak máte skúsenosti s Arduino IDE, môžete ho použiť, ale inštrukcie nebudú poskytované.
+V zadaniach sa bude používať [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) s rozšírením [PlatformIO na vývoj pre mikrokontroléry](https://platformio.org). Ak už máte skúsenosti s nástrojom Arduino IDE, môžete používať aj ten, ale pokyny k nemu nebudú k dispozícii.
 
-### Vývojová sada jednodeskového počítača
+### Vývojová súprava s jednodeskovým počítačom
 
-Ak máte záujem o vývoj IoT pomocou jednodeskových počítačov, môžete splniť úlohy pomocou Raspberry Pi alebo virtuálneho zariadenia bežiaceho na vašom PC alebo Macu.
+Ak sa chcete naučiť vyvíjať aplikácie IoT pomocou jednodeskových počítačov, môžete zadania plniť na zariadení Raspberry Pi alebo na virtuálnom zariadení spustenom na vašom PC či Macu.
 
-Budete potrebovať základné znalosti programovania v jazyku Python, pretože lekcie budú učiť iba kód relevantný pre senzory a aktuátory, ktoré sa používajú, a knižnice, ktoré interagujú s cloudom.
+Budete potrebovať základné znalosti programovania v jazyku Python, pretože v lekciách sa budeme venovať iba kódu súvisiacemu s používanými senzormi a akčnými členmi a knižnicami, ktoré komunikujú s cloudom.
 
-> 💁 Ak sa chcete naučiť programovať v jazyku Python, pozrite si nasledujúce dve video série:
+> 💁 Ak sa chcete naučiť programovať v jazyku Python, pozrite si nasledujúce dve série videí:
 >
 > * [Python pre začiatočníkov](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Viac Pythonu pre začiatočníkov](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Ďalšie videá o Pythone pre začiatočníkov](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Úlohy budú používať [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+V zadaniach sa bude používať [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Ak používate Raspberry Pi, môžete buď spustiť Pi s plnou desktopovou verziou Raspberry Pi OS a robiť všetko kódovanie priamo na Pi pomocou [verzie VS Code pre Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), alebo spustiť Pi ako zariadenie bez hlavy a kódovať z vášho PC alebo Macu pomocou VS Code s [Remote SSH rozšírením](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), ktoré vám umožní pripojiť sa k Pi a upravovať, ladiť a spúšťať kód, akoby ste kódovali priamo na ňom.
+Ak používate Raspberry Pi, môžete ho spustiť v plnej desktopovej verzii systému Raspberry Pi OS a programovať priamo na Pi pomocou [verzie VS Code pre Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), prípadne môžete Pi spustiť ako zariadenie bez monitora a programovať z počítača PC alebo Macu pomocou VS Code s rozšírením [Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) , ktoré vám umožní pripojiť sa k Pi a upravovať, ladiť a spúšťať kód, akoby ste programovali priamo na ňom.
 
-Ak použijete možnosť virtuálneho zariadenia, budete kódovať priamo na vašom počítači. Namiesto prístupu k senzorom a aktuátorom použijete nástroj na simuláciu tohto hardvéru, ktorý poskytuje hodnoty senzorov, ktoré môžete definovať, a zobrazuje výsledky aktuátorov na obrazovke.
+Ak si vyberiete virtuálne zariadenie, budete programovať priamo na svojom počítači. Namiesto prístupu k senzorom a akčným členom použijete nástroj, ktorý simuluje tento hardvér, poskytuje hodnoty senzorov, ktoré môžete nastaviť, a zobrazuje výsledky činnosti akčných členov na obrazovke.
 
-## Nastavenie vášho zariadenia
+## Nastavenie zariadenia
 
-Predtým, než začnete programovať vaše IoT zariadenie, budete musieť vykonať malé množstvo nastavení. Postupujte podľa príslušných pokynov nižšie v závislosti od toho, ktoré zariadenie budete používať.
-💁 Ak ešte nemáte zariadenie, pozrite si [príručku k hardvéru](../../../hardware.md), ktorá vám pomôže rozhodnúť sa, ktoré zariadenie budete používať a aký ďalší hardvér je potrebné zakúpiť. Nemusíte kupovať hardvér, pretože všetky projekty je možné spustiť na virtuálnom hardvéri.
-Tieto pokyny zahŕňajú odkazy na webové stránky tretích strán od tvorcov hardvéru alebo nástrojov, ktoré budete používať. Cieľom je zabezpečiť, aby ste vždy mali najaktuálnejšie pokyny pre rôzne nástroje a hardvér.
+Skôr než začnete programovať svoje zariadenie IoT, budete ho musieť trochu nastaviť. Postupujte podľa príslušných pokynov uvedených nižšie podľa toho, ktoré zariadenie budete používať.
 
-Prejdite si príslušného sprievodcu, nastavte svoje zariadenie a dokončite projekt „Hello World“. Toto bude prvý krok pri vytváraní IoT nočného svetla počas štyroch lekcií v tejto úvodnej časti.
+> 💁 Ak ešte nemáte zariadenie, pozrite si [sprievodcu hardvérom](../../../hardware.md) a zistite, ktoré zariadenie chcete používať a aký ďalší hardvér si potrebujete kúpiť. Hardvér kupovať nemusíte, pretože všetky projekty možno spustiť na virtuálnom hardvéri.
 
-* [Arduino - Wio Terminal](wio-terminal.md)  
-* [Jednodoskový počítač - Raspberry Pi](pi.md)  
-* [Jednodoskový počítač - Virtuálne zariadenie](virtual-device.md)  
+Tieto pokyny obsahujú odkazy na webové stránky tretích strán od tvorcov hardvéru alebo nástrojov, ktoré budete používať. Vďaka tomu budete mať vždy k dispozícii najaktuálnejšie pokyny pre rôzne nástroje a hardvér.
 
-✅ Budete používať VS Code pre Arduino aj jednodoskové počítače. Ak ste ho ešte nepoužívali, prečítajte si viac na [stránke VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Postupujte podľa príslušného sprievodcu, nastavte zariadenie a dokončite projekt „Hello World“. Bude to prvý krok pri vytváraní nočného svetla IoT v rámci 4 lekcií tejto úvodnej časti.
+
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Jednodeskový počítač – Raspberry Pi](pi.md)
+* [Jednodeskový počítač – virtuálne zariadenie](virtual-device.md)
+
+✅ Na prácu s Arduinom aj jednodeskovými počítačmi budete používať VS Code. Ak ste ho ešte nepoužívali, viac sa o ňom dočítate na [stránke VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Aplikácie IoT
 
-IoT pokrýva širokú škálu prípadov použitia, ktoré možno rozdeliť do niekoľkých hlavných skupín:
+IoT zahŕňa množstvo rôznych prípadov použitia, ktoré možno rozdeliť do niekoľkých širokých skupín:
 
-* Spotrebiteľský IoT  
-* Komerčný IoT  
-* Priemyselný IoT  
-* IoT pre infraštruktúru  
+* IoT pre spotrebiteľov
+* Komerčné IoT
+* Priemyselné IoT
+* Infraštruktúrne IoT
 
-✅ Urobte si malý prieskum: Pre každú z nižšie opísaných oblastí nájdite jeden konkrétny príklad, ktorý nie je uvedený v texte.
+✅ Urobte si malý prieskum: Pre každú z nižšie opísaných oblastí nájdite jeden konkrétny príklad, ktorý sa v texte neuvádza.
 
 ### Spotrebiteľský IoT
 
-Spotrebiteľský IoT sa týka IoT zariadení, ktoré si spotrebitelia kupujú a používajú doma. Niektoré z týchto zariadení sú mimoriadne užitočné, ako napríklad inteligentné reproduktory, inteligentné vykurovacie systémy a robotické vysávače. Iné sú otázne, čo sa týka ich užitočnosti, napríklad hlasom ovládané vodovodné kohútiky, ktoré potom nemôžete vypnúť, pretože hlasové ovládanie vás nepočuje cez zvuk tečúcej vody.
+Spotrebiteľský IoT označuje zariadenia internetu vecí, ktoré si spotrebitelia kupujú a používajú doma. Niektoré z týchto zariadení sú nesmierne užitočné, napríklad inteligentné reproduktory, inteligentné vykurovacie systémy a robotické vysávače. Užitočnosť iných je otázna, napríklad vodovodné batérie ovládané hlasom, ktoré potom nemožno vypnúť, pretože hlasové ovládanie cez zvuk tečúcej vody nepočuje.
 
-Spotrebiteľské IoT zariadenia umožňujú ľuďom dosiahnuť viac vo svojom prostredí, najmä 1 miliarde ľudí so zdravotným postihnutím. Robotické vysávače môžu zabezpečiť čisté podlahy pre ľudí s obmedzenou pohyblivosťou, ktorí si nemôžu sami povysávať. Hlasom ovládané rúry umožňujú ľuďom s obmedzeným zrakom alebo motorickou kontrolou zapnúť rúru iba hlasom. Zdravotné monitory umožňujú pacientom sledovať chronické ochorenia s pravidelnejšími a podrobnejšími aktualizáciami ich stavu. Tieto zariadenia sa stávajú tak bežnými, že ich používajú aj malé deti ako súčasť svojho každodenného života, napríklad študenti počas virtuálneho vzdelávania počas pandémie COVID nastavovali časovače na inteligentných domácich zariadeniach na sledovanie školských úloh alebo budíky na pripomenutie nadchádzajúcich hodín.
+Zariadenia spotrebiteľského IoT umožňujú ľuďom dosiahnuť viac v ich okolí, a to najmä jednej miliarde ľudí so zdravotným postihnutím. Robotické vysávače dokážu zabezpečiť čisté podlahy ľuďom s obmedzenou pohyblivosťou, ktorí sami vysávať nedokážu. Rúry ovládané hlasom umožňujú ľuďom so zhoršeným zrakom alebo obmedzenou motorikou zohrievať rúru iba hlasom. Zdravotné monitory umožňujú pacientom samostatne sledovať chronické ochorenia a získavať pravidelnejšie a podrobnejšie informácie o svojom zdravotnom stave. Tieto zariadenia sa stávajú natoľko všadeprítomnými, že ich v každodennom živote používajú aj malé deti. Napríklad počas virtuálneho vyučovania v čase pandémie COVID si žiaci nastavovali časovače na zariadeniach inteligentnej domácnosti, aby sledovali čas venovaný školským úlohám, alebo budíky, ktoré im pripomínali blížiace sa online hodiny.
 
-✅ Aké spotrebiteľské IoT zariadenia máte pri sebe alebo doma?
+✅ Aké zariadenia spotrebiteľského IoT máte pri sebe alebo doma?
 
 ### Komerčný IoT
 
-Komerčný IoT zahŕňa použitie IoT v pracovnom prostredí. V kancelárii môžu byť senzory obsadenosti a pohybové detektory na riadenie osvetlenia a vykurovania, aby sa svetlá a kúrenie zapínali iba vtedy, keď je to potrebné, čím sa znižujú náklady a emisie uhlíka. Vo fabrike môžu IoT zariadenia monitorovať bezpečnostné riziká, ako napríklad pracovníkov bez ochranných prilieb alebo hluk, ktorý dosiahol nebezpečné úrovne. V maloobchode môžu IoT zariadenia merať teplotu chladiacich zariadení a upozorniť majiteľa obchodu, ak je chladnička alebo mraznička mimo požadovaného teplotného rozsahu, alebo môžu monitorovať položky na regáloch a nasmerovať zamestnancov na doplnenie vypredaného tovaru. Dopravný priemysel čoraz viac využíva IoT na monitorovanie polohy vozidiel, sledovanie najazdených kilometrov pre cestné poplatky, sledovanie dodržiavania pracovných hodín vodičov a prestávok alebo upozorňovanie personálu, keď sa vozidlo blíži k depu, aby sa pripravili na nakládku alebo vykládku.
+Komerčný IoT zahŕňa využívanie IoT na pracovisku. V kancelárii môžu snímače obsadenosti a pohybové detektory regulovať osvetlenie a vykurovanie tak, aby sa svetlá a kúrenie používali len v prípade potreby, čím sa znižujú náklady aj emisie uhlíka. V továrni môžu zariadenia IoT sledovať bezpečnostné riziká, napríklad či pracovníci nenosia ochranné prilby alebo či hluk nedosiahol nebezpečnú úroveň. V maloobchode môžu zariadenia IoT merať teplotu chladiacich priestorov a upozorniť majiteľa obchodu, ak je teplota v chladničke alebo mrazničke mimo požadovaného rozsahu. Môžu tiež sledovať tovar na regáloch a nasmerovať zamestnancov, aby doplnili vypredané výrobky. Dopravný priemysel sa čoraz viac spolieha na IoT pri sledovaní polohy vozidiel, počtu kilometrov najazdených po cestách na účely spoplatnenia ich používania, dodržiavania pracovného času a prestávok vodičov alebo pri upozorňovaní zamestnancov, že sa vozidlo blíži k depu a treba pripraviť jeho nakládku či vykládku.
 
-✅ Aké komerčné IoT zariadenia máte vo svojej škole alebo na pracovisku?
+✅ Aké zariadenia komerčného IoT máte v škole alebo na pracovisku?
 
 ### Priemyselný IoT (IIoT)
 
-Priemyselný IoT, alebo IIoT, je použitie IoT zariadení na riadenie a správu strojov vo veľkom meradle. To zahŕňa širokú škálu prípadov použitia, od tovární po digitálne poľnohospodárstvo.
+Priemyselný IoT alebo IIoT je využívanie zariadení IoT na riadenie a správu strojov vo veľkom rozsahu. Zahŕňa široké spektrum využití, od tovární až po digitálne poľnohospodárstvo.
 
-Továrne používajú IoT zariadenia rôznymi spôsobmi. Stroje môžu byť monitorované viacerými senzormi na sledovanie vecí, ako je teplota, vibrácie a rýchlosť otáčania. Tieto údaje môžu byť monitorované, aby sa umožnilo zastavenie stroja, ak sa dostane mimo určitých tolerancií – napríklad ak sa prehrieva, môže byť vypnutý. Tieto údaje môžu byť tiež zhromažďované a analyzované v priebehu času na prediktívnu údržbu, kde AI modely analyzujú údaje predchádzajúce poruche a používajú ich na predpovedanie ďalších porúch skôr, ako sa stanú.
+Továrne využívajú zariadenia IoT mnohými rôznymi spôsobmi. Stroje možno monitorovať pomocou viacerých snímačov, ktoré sledujú napríklad teplotu, vibrácie a rýchlosť otáčania. Tieto údaje možno priebežne sledovať a stroj zastaviť, ak prekročí určité limity — napríklad keď sa príliš zahreje. Údaje možno tiež zhromažďovať a analyzovať v priebehu času na účely prediktívnej údržby. Modely umelej inteligencie skúmajú údaje predchádzajúce poruche a na ich základe predpovedajú ďalšie poruchy ešte predtým, než nastanú.
 
-Digitálne poľnohospodárstvo je dôležité, ak má planéta uživiť rastúcu populáciu, najmä pre 2 miliardy ľudí v 500 miliónoch domácností, ktoré prežívajú na [subsistenčnom poľnohospodárstve](https://wikipedia.org/wiki/Subsistence_agriculture). Digitálne poľnohospodárstvo môže zahŕňať od niekoľkých lacných senzorov až po obrovské komerčné systémy. Farmár môže začať monitorovaním teplôt a používaním [stupňov rastu](https://wikipedia.org/wiki/Growing_degree-day) na predpovedanie, kedy bude úroda pripravená na zber. Môžu pripojiť monitorovanie vlhkosti pôdy k automatizovaným zavlažovacím systémom, aby poskytli rastlinám toľko vody, koľko potrebujú, ale nie viac, čím zabezpečia, že ich plodiny nevyschnú a zároveň neplytvajú vodou. Farmári idú ešte ďalej a používajú drony, satelitné údaje a AI na monitorovanie rastu plodín, chorôb a kvality pôdy na obrovských plochách poľnohospodárskej pôdy.
+aby uživili rastúcu populáciu planéty, najmä dve miliardy ľudí v 500 miliónoch domácností, ktoré sú závislé od [samozásobiteľského poľnohospodárstva](https://wikipedia.org/wiki/Subsistence_agriculture). Digitálne poľnohospodárstvo môže využívať niekoľko lacných snímačov, ale aj rozsiahle komerčné systémy. Farmár môže začať monitorovaním teploty a využívaním [sumy efektívnych teplôt](https://wikipedia.org/wiki/Growing_degree-day) na predpovedanie toho, kedy bude úroda pripravená na zber. Môže prepojiť snímače pôdnej vlhkosti s automatizovaným zavlažovacím systémom, aby rastlinám dodával toľko vody, koľko potrebujú, a nie viac, čím zabráni vyschnutiu plodín bez plytvania vodou. Farmári zachádzajú ešte ďalej a pomocou dronov, satelitných údajov a umelej inteligencie sledujú rast plodín, choroby a kvalitu pôdy na rozsiahlych poľnohospodárskych plochách.
 
-✅ Aké ďalšie IoT zariadenia by mohli pomôcť farmárom?
+✅ Aké ďalšie zariadenia IoT by mohli pomôcť farmárom?
 
-### IoT pre infraštruktúru
+### IoT v infraštruktúre
 
-IoT pre infraštruktúru monitoruje a riadi miestnu a globálnu infraštruktúru, ktorú ľudia používajú každý deň.
+IoT v infraštruktúre slúži na monitorovanie a riadenie miestnej aj globálnej infraštruktúry, ktorú ľudia každodenne využívajú.
 
-[Smart Cities](https://wikipedia.org/wiki/Smart_city) sú mestské oblasti, ktoré používajú IoT zariadenia na zhromažďovanie údajov o meste a ich využitie na zlepšenie fungovania mesta. Tieto mestá sú zvyčajne riadené spoluprácou medzi miestnymi vládami, akademickou obcou a miestnymi podnikmi, pričom sledujú a riadia rôzne aspekty, ako je doprava, parkovanie a znečistenie. Napríklad v Kodani, Dánsko, je znečistenie ovzdušia dôležité pre miestnych obyvateľov, takže sa meria a údaje sa používajú na poskytovanie informácií o najčistejších trasách pre cyklistov a bežcov.
+[Inteligentné mestá](https://wikipedia.org/wiki/Smart_city) sú mestské oblasti, ktoré pomocou zariadení IoT zhromažďujú údaje o meste a využívajú ich na zlepšenie jeho fungovania. Spravidla ich riadia miestne samosprávy v spolupráci s akademickou obcou a miestnymi podnikmi. Sledujú a spravujú rôzne oblasti, od dopravy až po parkovanie a znečistenie. Napríklad v Kodani v Dánsku je znečistenie ovzdušia pre miestnych obyvateľov dôležitou témou, preto sa meria a údaje sa využívajú na poskytovanie informácií o najčistejších trasách na bicyklovanie a beh.
 
-[Inteligentné elektrické siete](https://wikipedia.org/wiki/Smart_grid) umožňujú lepšiu analýzu dopytu po elektrine zhromažďovaním údajov o spotrebe na úrovni jednotlivých domácností. Tieto údaje môžu usmerňovať rozhodnutia na úrovni krajiny, ako napríklad kde stavať nové elektrárne, a na osobnej úrovni poskytovaním prehľadov o tom, koľko elektriny používajú, kedy ju používajú a dokonca návrhy na zníženie nákladov, napríklad nabíjaním elektrických áut v noci.
+[Inteligentné elektrické siete](https://wikipedia.org/wiki/Smart_grid) umožňujú lepšie analyzovať dopyt po elektrine zhromažďovaním údajov o spotrebe jednotlivých domácností. Tieto údaje môžu usmerňovať rozhodnutia na úrovni štátu vrátane toho, kde postaviť nové elektrárne, aj na osobnej úrovni — používateľom ukazujú, koľko elektriny spotrebúvajú, kedy ju spotrebúvajú, a dokonca navrhujú, ako znížiť náklady, napríklad nabíjaním elektromobilov v noci.
 
-✅ Ak by ste mohli pridať IoT zariadenia na meranie čohokoľvek vo vašom okolí, čo by to bolo?
+✅ Keby ste mohli pridať zariadenia IoT na meranie čohokoľvek v mieste, kde žijete, čo by to bolo?
 
-## Príklady IoT zariadení, ktoré môžete mať okolo seba
+## Príklady zariadení IoT vo vašom okolí
 
-Boli by ste prekvapení, koľko IoT zariadení máte okolo seba. Píšem toto z domu a mám nasledujúce zariadenia pripojené na internet s inteligentnými funkciami, ako je ovládanie cez aplikáciu, hlasové ovládanie alebo schopnosť posielať údaje na môj telefón:
+Boli by ste prekvapení, koľko zariadení IoT máte okolo seba. Píšem to doma a k internetu mám pripojené tieto zariadenia s inteligentnými funkciami, ako je ovládanie cez aplikáciu alebo hlasom, prípadne možnosť posielať mi údaje do telefónu:
 
-* Viacero inteligentných reproduktorov  
-* Chladnička, umývačka riadu, rúra a mikrovlnka  
-* Monitor elektriny pre solárne panely  
-* Inteligentné zásuvky  
-* Videovrátnik a bezpečnostné kamery  
-* Inteligentný termostat s viacerými senzormi pre miestnosti  
-* Otvárač garážových dverí  
-* Domáce zábavné systémy a hlasom ovládané televízory  
-* Svetlá  
-* Fitness a zdravotné trackery  
+* Niekoľko inteligentných reproduktorov
+* Chladnička, umývačka riadu, rúra a mikrovlnná rúra
+* Monitor spotreby elektriny pre solárne panely
+* Inteligentné zásuvky
+* Videovrátnik a bezpečnostné kamery
+* Inteligentný termostat s viacerými inteligentnými izbovými snímačmi
+* Otvárač garážovej brány
+* Domáce zábavné systémy a televízory ovládané hlasom
+* Svetlá
+* Fitness a zdravotné monitory
 
-Všetky tieto typy zariadení majú senzory a/alebo akčné členy a komunikujú cez internet. Na telefóne môžem zistiť, či sú moje garážové dvere otvorené, a požiadať inteligentný reproduktor, aby ich zatvoril. Dokonca ich môžem nastaviť na časovač, aby sa v noci automaticky zatvorili, ak zostanú otvorené. Keď niekto zazvoní na zvonček, môžem cez telefón vidieť, kto je pri dverách, nech som kdekoľvek na svete, a rozprávať sa s nimi cez reproduktor a mikrofón zabudovaný v zvončeku. Môžem monitorovať svoju hladinu cukru v krvi, srdcovú frekvenciu a spánkové vzorce, hľadať vzory v údajoch na zlepšenie svojho zdravia. Môžem ovládať svetlá cez cloud a sedieť v tme, keď vypadne internetové pripojenie.
+Všetky tieto typy zariadení majú snímače a/alebo akčné členy a komunikujú s internetom. V telefóne vidím, či je garážová brána otvorená, a môžem požiadať inteligentný reproduktor, aby ju zatvoril. Môžem tiež nastaviť časovač, aby sa brána zatvorila automaticky, ak zostane v noci otvorená. Keď niekto zazvoní, môžem na telefóne vidieť, kto to je, nech som kdekoľvek na svete, a rozprávať sa s ním cez reproduktor a mikrofón zabudované vo zvončeku. Môžem sledovať hladinu glukózy v krvi, srdcovú frekvenciu a spánkový režim a hľadať v údajoch vzorce, ktoré mi pomôžu zlepšiť zdravie. Svetlá môžem ovládať cez cloud — a keď mi vypadne internet, sedieť potme.
 
 ---
 
 ## 🚀 Výzva
 
-Vypíšte čo najviac IoT zariadení, ktoré máte doma, v škole alebo na pracovisku – môže ich byť viac, než si myslíte!
+Vymenujte čo najviac zariadení IoT, ktoré máte doma, v škole alebo na pracovisku — možno ich je viac, než si myslíte!
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
-Prečítajte si o výhodách a zlyhaniach spotrebiteľských IoT projektov. Prezrite si spravodajské stránky a hľadajte články o prípadoch, keď sa niečo pokazilo, ako napríklad problémy s ochranou súkromia, hardvérové problémy alebo problémy spôsobené nedostatkom konektivity.
+Zistite viac o prínosoch a zlyhaniach projektov spotrebiteľského IoT. Vyhľadajte na spravodajských weboch články o prípadoch, keď sa niečo pokazilo, napríklad o problémoch so súkromím, hardvérových problémoch alebo problémoch spôsobených chýbajúcim pripojením.
 
 Niekoľko príkladov:
 
-* Pozrite si Twitter účet **[Internet of Sh*t](https://twitter.com/internetofshit)** *(upozornenie na vulgarizmy)* pre dobré príklady zlyhaní spotrebiteľského IoT.  
-* [c|net - Môj Apple Watch mi zachránil život: 5 ľudí zdieľa svoje príbehy](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)  
-* [c|net - Technik ADT sa priznal k špehovaniu zákazníckych kamier počas rokov](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(upozornenie na citlivý obsah - nežiaduce špehovanie)*  
+* Pozrite si účet na Twitteri **[Internet of Sh*t](https://twitter.com/internetofshit)** *(upozornenie na vulgarizmy)* — nájdete tam dobré príklady zlyhaní spotrebiteľského IoT.
+* [c|net — Moje hodinky Apple Watch mi zachránili život: o svoje príbehy sa delí 5 ľudí](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net — Technik spoločnosti ADT sa priznal k dlhoročnému špehovaniu prenosov z kamier zákazníkov](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(upozornenie na citlivý obsah — voyeurizmus bez súhlasu)*
 
 ## Zadanie
 
-[Preskúmajte IoT projekt](assignment.md)  
+[Preskúmajte projekt IoT](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za záväzný zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

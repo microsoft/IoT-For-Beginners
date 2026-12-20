@@ -1,66 +1,66 @@
-# Valdykite relę - Virtuali IoT įranga
+# Relės valdymas – virtualioji daiktų interneto aparatinė įranga
 
-Šioje pamokos dalyje pridėsite relę prie savo virtualaus IoT įrenginio, be dirvožemio drėgmės jutiklio, ir valdysite ją pagal dirvožemio drėgmės lygį.
+Šioje pamokos dalyje prie virtualiojo daiktų interneto įrenginio pridėsite relę ir dirvožemio drėgmės jutiklį, o relę valdysite pagal dirvožemio drėgmės lygį.
 
-## Virtuali įranga
+## Virtualioji aparatinė įranga
 
-Virtualus IoT įrenginys naudos simuliuotą Grove relę. Tai leidžia šį laboratorinį darbą išlaikyti tokį patį, kaip naudojant Raspberry Pi su fizine Grove rele.
+Virtualiajame daiktų interneto įrenginyje bus naudojama imituojama Grove relė. Taip šis praktinis darbas bus toks pat, kaip naudojant „Raspberry Pi“ su fizine Grove rele.
 
-Fiziniame IoT įrenginyje relė būtų paprastai atvira relė (tai reiškia, kad išėjimo grandinė yra atvira arba atjungta, kai relei nėra siunčiamas signalas). Tokia relė gali valdyti išėjimo grandines iki 250V ir 10A.
+Fiziniame daiktų interneto įrenginyje relė būtų normaliai atvira relė (tai reiškia, kad išvesties grandinė yra atvira arba atjungta, kai relei nesiunčiamas signalas). Tokia relė gali valdyti iki 250 V ir 10 A išvesties grandines.
 
 ### Pridėkite relę prie CounterFit
 
-Norėdami naudoti virtualią relę, turite ją pridėti prie CounterFit programos.
+Norėdami naudoti virtualiąją relę, turite ją pridėti prie CounterFit programėlės
 
 #### Užduotis
 
-Pridėkite relę prie CounterFit programos.
+Pridėkite relę prie CounterFit programėlės.
 
-1. Atidarykite `soil-moisture-sensor` projektą iš paskutinės pamokos VS Code, jei jis dar neatidarytas. Jūs papildysite šį projektą.
+1. Atidarykite `soil-moisture-sensor` ankstesnės pamokos projektą programoje „VS Code“, jei jis dar neatidarytas. Šį projektą papildysite.
 
-1. Įsitikinkite, kad CounterFit internetinė programa veikia.
+1. Įsitikinkite, kad veikia CounterFit žiniatinklio programėlė
 
 1. Sukurkite relę:
 
-    1. *Create actuator* laukelyje, esančiame *Actuators* skydelyje, išskleiskite *Actuator type* laukelį ir pasirinkite *Relay*.
+    1. Lauke *Create actuator* srityje *Actuators* išskleidžiamajame lauke *Actuator type* pasirinkite *Relė*.
 
-    1. Nustatykite *Pin* į *5*.
+    1. Nustatykite *Pin* į reikšmę *5*
 
-    1. Paspauskite **Add** mygtuką, kad sukurtumėte relę ant 5 kaiščio.
+    1. Pasirinkite **Add** mygtuką, kad sukurtumėte relę 5-ame kontakte
 
     ![Relės nustatymai](../../../../../translated_images/lt/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Relė bus sukurta ir pasirodys aktuatorių sąraše.
+    Relė bus sukurta ir rodoma vykdiklių sąraše.
 
     ![Sukurta relė](../../../../../translated_images/lt/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## Programuokite relę
+## Užprogramuokite relę
 
-Dabar dirvožemio drėgmės jutiklio programą galima programuoti naudoti virtualią relę.
+Dirvožemio drėgmės jutiklio programėlę dabar galima užprogramuoti naudoti virtualiąją relę.
 
 ### Užduotis
 
-Programuokite virtualų įrenginį.
+Užprogramuokite virtualųjį įrenginį.
 
-1. Atidarykite `soil-moisture-sensor` projektą iš paskutinės pamokos VS Code, jei jis dar neatidarytas. Jūs papildysite šį projektą.
+1. Atidarykite `soil-moisture-sensor` ankstesnės pamokos projektą programoje „VS Code“, jei jis dar neatidarytas. Šį projektą papildysite.
 
-1. Pridėkite šį kodą prie `app.py` failo, po esamais importais:
+1. Pridėkite šį kodą prie `app.py` failo, po esamų importavimo eilučių:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Šis teiginys importuoja `GroveRelay` iš Grove Python shim bibliotekų, kad galėtumėte sąveikauti su virtualia Grove rele.
+    Šis sakinys importuoja `GroveRelay` iš „Grove“ Python shim bibliotekų, kad būtų galima sąveikauti su virtualiąja „Grove“ rele.
 
-1. Pridėkite šį kodą po `ADC` klasės deklaracijos, kad sukurtumėte `GroveRelay` instanciją:
+1. Pridėkite šį kodą po deklaracijos `ADC` klasės, kad sukurtumėte `GroveRelay` egzempliorių:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Tai sukuria relę, naudojant **5** kaištį, prie kurio prijungėte relę.
+    Taip sukuriama relė, naudojanti kontaktą **5**, – kontaktą, prie kurio prijungėte relę.
 
-1. Norėdami patikrinti, ar relė veikia, pridėkite šį kodą prie `while True:` ciklo:
+1. Norėdami patikrinti, ar relė veikia, pridėkite šį kodą į `while True:` ciklą:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Programuokite virtualų įrenginį.
     relay.off()
     ```
 
-    Kodas įjungia relę, laukia 0,5 sekundės, tada ją išjungia.
+    Kodas įjungia relę, palaukia 0,5 sekundės ir tada ją išjungia.
 
-1. Paleiskite Python programą. Relė įsijungs ir išsijungs kas 10 sekundžių, su pusės sekundės pertrauka tarp įjungimo ir išjungimo. CounterFit programoje matysite, kaip virtuali relė užsidaro ir atsidaro, kai relė įjungiama ir išjungiama.
+1. Paleiskite Python programėlę. Relė įsijungs ir išsijungs kas 10 sekundžių, tarp įjungimo ir išjungimo palaukdama pusę sekundės. CounterFit programėlėje matysite, kaip virtualiosios relės kontaktai užsidaro ir atsidaro, kai relė įjungiama ir išjungiama.
 
-    ![Virtuali relė įsijungia ir išsijungia](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Virtualioji relė įsijungia ir išsijungia](../../../../../images/virtual-relay-turn-on-off.gif)
 
 ## Valdykite relę pagal dirvožemio drėgmę
 
-Dabar, kai relė veikia, ją galima valdyti reaguojant į dirvožemio drėgmės rodmenis.
+Dabar, kai relė veikia, ją galima valdyti pagal dirvožemio drėgmės rodmenis.
 
 ### Užduotis
 
 Valdykite relę.
 
-1. Ištrinkite 3 kodo eilutes, kurias pridėjote norėdami patikrinti relę. Pakeiskite jas šiuo kodu:
+1. Ištrinkite 3 kodo eilutes, kurias pridėjote relei išbandyti. Vietoj jų įterpkite šį kodą:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Valdykite relę.
         relay.off()
     ```
 
-    Šis kodas tikrina dirvožemio drėgmės lygį iš dirvožemio drėgmės jutiklio. Jei jis viršija 450, relė įjungiama, o jei nukrenta žemiau 450, ji išjungiama.
+    Šis kodas tikrina dirvožemio drėgmės jutiklio rodmenis. Jei reikšmė viršija 450, relė įjungiama, o jai nukritus žemiau 450 – išjungiama.
 
-    > 💁 Atminkite, kad talpinis dirvožemio drėgmės jutiklis rodo: kuo mažesnis dirvožemio drėgmės lygis, tuo daugiau drėgmės yra dirvožemyje, ir atvirkščiai.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Paleiskite Python programą. Matysite, kaip relė įsijungia arba išsijungia, priklausomai nuo dirvožemio drėgmės lygio. Pakeiskite *Value* arba *Random* nustatymus dirvožemio drėgmės jutikliui, kad pamatytumėte, kaip keičiasi reikšmė.
+1. Paleiskite Python programėlę. Matysite, kaip relė įsijungia arba išsijungia priklausomai nuo dirvožemio drėgmės lygio. Pakeiskite dirvožemio drėgmės jutiklio nustatymus *Value* arba *Random* ir stebėkite, kaip keičiasi reikšmė.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Valdykite relę.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Šį kodą galite rasti [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) aplanke.
+> 💁 Šį kodą rasite aplanke [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Jūsų virtualus dirvožemio drėgmės jutiklis, valdantis relę, buvo sėkmingas!
+😀 Puikiai pavyko sukurti programą, kurioje virtualusis dirvožemio drėgmės jutiklis valdo relę!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

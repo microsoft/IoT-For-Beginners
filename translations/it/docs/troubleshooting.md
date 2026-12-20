@@ -1,7 +1,7 @@
 # Guida alla risoluzione dei problemi di Raspberry Pi
 
-Questa guida fornisce soluzioni ai problemi comuni riscontrati durante l'esecuzione di progetti IoT sui dispositivi Raspberry Pi.  
-È pensata per i principianti che seguono il programma IoT-For-Beginners, ma è utile anche per lo sviluppo generico su Pi.
+Questa guida offre soluzioni ai problemi più comuni che si verificano quando si eseguono progetti IoT su dispositivi Raspberry Pi.  
+È pensata per chi è alle prime armi e segue il programma IoT-For-Beginners, ma è utile anche per lo sviluppo generico su Pi.
 
 ---
 
@@ -15,8 +15,8 @@ Succede quando i moduli Python necessari non sono installati.
 pip3 install <module_name>
 ```
 
-### ❗ Accesso negato durante l'esecuzione degli script
-Spesso è causato dall'accesso a GPIO, I2C o all'hardware di sistema senza privilegi elevati.
+### ❗ Autorizzazione negata durante l'esecuzione degli script
+Spesso è dovuto all'accesso a GPIO, I2C o all'hardware di sistema senza privilegi elevati.
 
 **Soluzione rapida:**
 ```bash
@@ -31,7 +31,7 @@ sudo reboot
 
 ---
 
-## 2. GPIO / I2C / SPI non funziona
+## 2. GPIO / I2C / SPI non funzionanti
 
 ### ❗ `RuntimeError: No access to GPIO`
 
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Dispositivi SPI non rilevati
+❗ Dispositivi I2C / SPI non rilevati
 
 1. Abilita le interfacce:
    ```bash
@@ -50,7 +50,7 @@ sudo reboot
    → **Opzioni interfaccia**
    
    → **Abilita I2C** / **Abilita SPI**
-2. Verifica che il dispositivo I2C venga visualizzato:
+2. Verifica se il dispositivo I2C viene rilevato:
    ```bash
    i2cdetect -y 1
    ```
@@ -69,7 +69,7 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. Verifica che la fotocamera sia visibile:
+3. Verifica se la fotocamera è visibile:
    ```bash
    vcgencmd get_camera
    ```
@@ -81,23 +81,23 @@ sudo reboot
 | Connessione SSH rifiutata           | `sudo raspi-config → Interface Options → SSH` |
 | Dispositivo non visibile in rete    | Verifica l'indirizzo IP con: `hostname -I`                 |
 | Wi-Fi lento / connessione instabile | Preferisci la banda a 2,4 GHz e aggiorna il sistema operativo                |
-| Impossibile accedere al Pi senza monitor e tastiera     | Aggiungi `ssh` file alla partizione di avvio              |
+| Impossibile accedere al Pi senza monitor     | Aggiungi `ssh` file alla partizione di avvio              |
 
 ---
 
 ## 5. Problemi di prestazioni
 
-### ❗ Raspberry Pi lento / con rallentamenti
+### ❗ Raspberry Pi lento / con ritardi
 
-Chiudi le applicazioni non utilizzate
+Chiudi le applicazioni inutilizzate
 
 Riduci i servizi in background
 
-Usa il sistema operativo Lite se non serve un ambiente desktop
+Usa il sistema operativo Lite se non serve l'ambiente desktop
 
-Assicurati che l'alimentatore fornisca potenza sufficiente (5 V/3 A o superiore)
+Assicurati che l'alimentazione sia sufficiente (5 V/3 A o superiore)
 
-* **CPU / Carico della memoria:** 
+* **Controlla CPU / carico della memoria:** 
   ```bash
   top
   htop

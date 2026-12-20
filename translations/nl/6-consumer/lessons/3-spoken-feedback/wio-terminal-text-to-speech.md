@@ -1,14 +1,14 @@
 # Tekst naar spraak - Wio Terminal
 
-In dit deel van de les ga je tekst omzetten naar spraak om gesproken feedback te geven.
+In dit deel van de les zet je tekst om naar spraak om gesproken feedback te geven.
 
 ## Tekst naar spraak
 
-De spraakservices SDK die je in de vorige les hebt gebruikt om spraak naar tekst om te zetten, kan ook worden gebruikt om tekst terug om te zetten naar spraak.
+De Speech Services SDK die je in de vorige les hebt gebruikt om spraak naar tekst om te zetten, kan ook worden gebruikt om tekst weer naar spraak om te zetten.
 
 ## Een lijst met stemmen ophalen
 
-Bij het aanvragen van spraak moet je de stem opgeven die gebruikt moet worden, omdat spraak kan worden gegenereerd met verschillende stemmen. Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met ondersteunde stemmen voor elke taal ophalen via de spraakservices SDK. Hier komen de beperkingen van microcontrollers om de hoek kijken - de oproep om de lijst met stemmen op te halen die door de tekst-naar-spraakservices wordt ondersteund, is een JSON-document van meer dan 77KB groot, veel te groot om door de Wio Terminal te worden verwerkt. Op het moment van schrijven bevat de volledige lijst 215 stemmen, elk gedefinieerd door een JSON-document zoals het volgende:
+Wanneer je spraak aanvraagt, moet je de te gebruiken stem opgeven, omdat spraak met allerlei verschillende stemmen kan worden gegenereerd. Elke taal ondersteunt verschillende stemmen. Je kunt de lijst met ondersteunde stemmen voor elke taal ophalen via de Speech Services SDK. Hier spelen de beperkingen van microcontrollers een rol: de aanvraag om de lijst met stemmen op te halen die door de tekst-naar-spraakservices worden ondersteund, levert een JSON-document van meer dan 77 KB op. Dat is veel te groot om door de Wio Terminal te worden verwerkt. Op het moment van schrijven bevat de volledige lijst 215 stemmen, die elk zijn gedefinieerd door een JSON-document zoals het volgende:
 
 ```json
 {
@@ -33,32 +33,32 @@ Bij het aanvragen van spraak moet je de stem opgeven die gebruikt moet worden, o
 }
 ```
 
-Deze JSON is voor de **Aria**-stem, die meerdere stemstijlen heeft. Het enige dat nodig is bij het omzetten van tekst naar spraak is de shortname, `en-US-AriaNeural`.
+Deze JSON is voor de **Aria** -stem, die meerdere stemstijlen heeft. Om tekst naar spraak om te zetten, is alleen de korte naam nodig: `en-US-AriaNeural`.
 
-In plaats van deze hele lijst te downloaden en te decoderen op je microcontroller, moet je wat extra serverloze code schrijven om de lijst met stemmen voor de taal die je gebruikt op te halen en deze aanroepen vanaf je Wio Terminal. Je code kan dan een geschikte stem uit de lijst kiezen, zoals de eerste die wordt gevonden.
+In plaats van deze hele lijst op je microcontroller te downloaden en te decoderen, moet je wat meer serverloze code schrijven om de lijst met stemmen voor de taal die je gebruikt op te halen en deze vanuit je Wio Terminal aan te roepen. Je code kan vervolgens een geschikte stem uit de lijst kiezen, bijvoorbeeld de eerste die wordt gevonden.
 
 ### Taak - maak een serverloze functie om een lijst met stemmen op te halen
 
-1. Open je `smart-timer-trigger`-project in VS Code en open de terminal, zorg ervoor dat de virtuele omgeving is geactiveerd. Zo niet, sluit en herstart de terminal.
+1. Open je `smart-timer-trigger` project in VS Code en open de terminal. Zorg ervoor dat de virtuele omgeving is geactiveerd. Is dat niet het geval, sluit de terminal dan af en maak deze opnieuw aan.
 
-1. Open het bestand `local.settings.json` en voeg instellingen toe voor de spraak-API-sleutel en locatie:
+1. Open het `local.settings.json` bestand en voeg instellingen toe voor de API-sleutel en locatie van de spraakservice:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Vervang `<key>` door de API-sleutel voor je spraakservicebron. Vervang `<location>` door de locatie die je hebt gebruikt bij het aanmaken van de spraakservicebron.
+    Vervang `<key>` door de API-sleutel van de resource voor je spraakservice. Vervang `<location>` door de locatie die je hebt gebruikt toen je de resource voor de spraakservice hebt gemaakt.
 
-1. Voeg een nieuwe HTTP-trigger toe aan deze app genaamd `get-voices` met behulp van het volgende commando in de VS Code-terminal in de hoofdmap van het functies-app-project:
+1. Voeg aan deze app een nieuwe HTTP-trigger toe met de naam `get-voices` met de volgende opdracht in de VS Code-terminal, vanuit de hoofdmap van het project van de functions-app:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Dit maakt een HTTP-trigger genaamd `get-voices`.
+    Hiermee wordt een HTTP-trigger gemaakt met de naam `get-voices`.
 
-1. Vervang de inhoud van het bestand `__init__.py` in de map `get-voices` door het volgende:
+1. Vervang de inhoud van het `__init__.py` bestand in de map `get-voices` door het volgende:
 
     ```python
     import json
@@ -89,13 +89,13 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Deze code maakt een HTTP-verzoek naar het eindpunt om de stemmen op te halen. Deze lijst met stemmen is een groot JSON-blok met stemmen voor alle talen, dus de stemmen voor de taal die in de request body wordt doorgegeven, worden eruit gefilterd, waarna de shortname wordt geëxtraheerd en als een JSON-lijst wordt geretourneerd. De shortname is de waarde die nodig is om tekst naar spraak om te zetten, dus alleen deze waarde wordt geretourneerd.
+    Deze code stuurt een HTTP-aanvraag naar het eindpunt om de stemmen op te halen. De lijst met stemmen is een groot JSON-blok met stemmen voor alle talen. Daarom worden de stemmen voor de taal die in de aanvraagbody is doorgegeven eruit gefilterd. Vervolgens wordt de korte naam opgehaald en als een JSON-lijst teruggestuurd. De korte naam is de waarde die nodig is om tekst naar spraak om te zetten, dus alleen deze waarde wordt teruggestuurd.
 
-    > 💁 Je kunt het filter indien nodig aanpassen om alleen de stemmen te selecteren die je wilt.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Dit verkleint de grootte van de gegevens van 77KB (op het moment van schrijven) naar een veel kleiner JSON-document. Voor bijvoorbeeld Amerikaanse stemmen is dit 408 bytes.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Voer je functies-app lokaal uit. Je kunt dit vervolgens aanroepen met een tool zoals curl, op dezelfde manier als je de `text-to-timer` HTTP-trigger hebt getest. Zorg ervoor dat je je taal doorgeeft als een JSON-body:
+1. Voer je function-app lokaal uit. Vervolgens kun je deze aanroepen met een programma zoals curl, op dezelfde manier als waarop je je `text-to-timer` HTTP-trigger hebt getest. Geef je taal mee als JSON-body:
 
     ```json
     {
@@ -103,25 +103,25 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     }
     ```
 
-    Vervang `<language>` door je taal, zoals `en-GB` of `zh-CN`.
+    Vervang `<language>` door je taal, zoals `en-GB`, of `zh-CN`.
 
-> 💁 Je kunt deze code vinden in de map [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Je vindt deze code in de map [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Taak - haal de stem op vanaf je Wio Terminal
+### Taak - haal de stem op vanuit je Wio Terminal
 
-1. Open het `smart-timer`-project in VS Code als het nog niet open is.
+1. Open het `smart-timer` project in VS Code als dat nog niet geopend is.
 
-1. Open het headerbestand `config.h` en voeg de URL toe voor je functies-app:
+1. Open het `config.h` headerbestand en voeg de URL van je function-app toe:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Vervang `<URL>` door de URL voor de `get-voices` HTTP-trigger van je functies-app. Dit zal hetzelfde zijn als de waarde voor `TEXT_TO_TIMER_FUNCTION_URL`, behalve dat de functienaam `get-voices` is in plaats van `text-to-timer`.
+    Vervang `<URL>` door de URL van de `get-voices` HTTP-trigger in je function-app. Deze is hetzelfde als de waarde voor `TEXT_TO_TIMER_FUNCTION_URL`, maar dan met de functienaam `get-voices` in plaats van `text-to-timer`.
 
-1. Maak een nieuw bestand in de map `src` genaamd `text_to_speech.h`. Dit wordt gebruikt om een klasse te definiëren die tekst naar spraak converteert.
+1. Maak een nieuw bestand in de map `src` met de naam `text_to_speech.h`. Dit bestand wordt gebruikt om een klasse te definiëren die tekst naar spraak omzet.
 
-1. Voeg de volgende include-directieven toe aan de bovenkant van het nieuwe bestand `text_to_speech.h`:
+1. Voeg de volgende include-instructies toe bovenaan het nieuwe `text_to_speech.h` bestand:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     #include "speech_to_text.h"
     ```
 
-1. Voeg hieronder de volgende code toe om de `TextToSpeech`-klasse te declareren, samen met een instantie die in de rest van de applicatie kan worden gebruikt:
+1. Voeg hieronder de volgende code toe om de klasse `TextToSpeech` te declareren, samen met een instantie die in de rest van de toepassing kan worden gebruikt:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     TextToSpeech textToSpeech;
     ```
 
-1. Om je functies-app aan te roepen, moet je een WiFi-client declareren. Voeg het volgende toe aan het `private`-gedeelte van de klasse:
+1. Om je functions-app aan te roepen, moet je een WiFi-client declareren. Voeg het volgende toe aan het `private` gedeelte van de klasse:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Voeg in het `private`-gedeelte een veld toe voor de geselecteerde stem:
+1. Voeg in het `private` gedeelte een veld toe voor de geselecteerde stem:
 
     ```cpp
     String _voice;
     ```
 
-1. Voeg aan het `public`-gedeelte een `init`-functie toe die de eerste stem ophaalt:
+1. Voeg aan het `public` gedeelte een functie `init` toe waarmee de eerste stem wordt opgehaald:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     }
     ```
 
-1. Om de stemmen op te halen, moet een JSON-document naar de functies-app worden verzonden met de taal. Voeg de volgende code toe aan de `init`-functie om dit JSON-document te maken:
+1. Om de stemmen op te halen, moet een JSON-document met de taal naar de function-app worden gestuurd. Voeg de volgende code toe aan de `init` functie om dit JSON-document te maken:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     serializeJson(doc, body);
     ```
 
-1. Maak vervolgens een `HTTPClient` en gebruik deze om de functies-app aan te roepen om de stemmen op te halen, waarbij je het JSON-document post:
+1. Maak vervolgens een `HTTPClient`en gebruik deze om de function-app aan te roepen en de stemmen op te halen door het JSON-document te versturen:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Voeg hieronder code toe om de response code te controleren, en als deze 200 (succes) is, de lijst met stemmen te extraheren en de eerste uit de lijst op te halen:
+1. Voeg hieronder code toe om de antwoordcode te controleren en, als deze 200 is (succes), de lijst met stemmen op te halen en de eerste stem uit de lijst te selecteren:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     }
     ```
 
-1. Sluit na dit alles de HTTP-clientverbinding:
+1. Sluit daarna de HTTP-clientverbinding:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Open het bestand `main.cpp` en voeg de volgende include-directive toe aan de bovenkant om dit nieuwe headerbestand op te nemen:
+1. Open het `main.cpp` bestand en voeg bovenaan de volgende include-instructie toe om dit nieuwe headerbestand op te nemen:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Voeg in de `setup`-functie, onder de aanroep van `speechToText.init();`, het volgende toe om de `TextToSpeech`-klasse te initialiseren:
+1. Voeg in de functie `setup` onder de aanroep van `speechToText.init();`de volgende code toe om de klasse `TextToSpeech` te initialiseren:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Bouw deze code, upload deze naar je Wio Terminal en test het via de seriële monitor. Zorg ervoor dat je functies-app actief is.
+1. Bouw deze code, upload deze naar je Wio Terminal en test hem via de seriële monitor. Zorg ervoor dat je function-app actief is.
 
-    Je ziet de lijst met beschikbare stemmen die door de functies-app wordt geretourneerd, samen met de geselecteerde stem.
+    Je ziet de lijst met beschikbare stemmen die door de function-app wordt teruggestuurd, samen met de geselecteerde stem.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ In plaats van deze hele lijst te downloaden en te decoderen op je microcontrolle
     Ready.
     ```
 
-## Tekst omzetten naar spraak
+## Tekst naar spraak omzetten
 
-Zodra je een stem hebt om te gebruiken, kan deze worden gebruikt om tekst om te zetten naar spraak. Dezelfde geheugenbeperkingen met stemmen gelden ook bij het omzetten van spraak naar tekst, dus je moet de spraak opslaan op een SD-kaart om deze af te spelen via de ReSpeaker.
+Zodra je een stem hebt gekozen, kun je die gebruiken om tekst naar spraak om te zetten. Dezelfde geheugenbeperkingen die gelden voor stemmen gelden ook wanneer je spraak naar tekst omzet. Daarom moet je de spraak opslaan op een SD-kaart, zodat deze via de ReSpeaker kan worden afgespeeld.
 
-> 💁 In eerdere lessen in dit project heb je flashgeheugen gebruikt om spraak op te slaan die is vastgelegd met de microfoon. Deze les gebruikt een SD-kaart omdat het eenvoudiger is om audio ervan af te spelen met behulp van de Seeed-audiobibliotheken.
+> 💁 In eerdere lessen van dit project heb je flashgeheugen gebruikt om spraak op te slaan die met de microfoon was opgenomen. In deze les wordt een SD-kaart gebruikt, omdat audio hieruit gemakkelijker kan worden afgespeeld met de Seeed-audiobibliotheken.
 
-Er is ook een andere beperking om rekening mee te houden: de beschikbare audiogegevens van de spraakservice en de formaten die de Wio Terminal ondersteunt. In tegenstelling tot volledige computers kunnen audiobibliotheken voor microcontrollers zeer beperkt zijn in de audioformaten die ze ondersteunen. Bijvoorbeeld, de Seeed Arduino Audio-bibliotheek die geluid kan afspelen via de ReSpeaker ondersteunt alleen audio met een samplefrequentie van 44,1 kHz. De Azure-spraakservices kunnen audio leveren in een aantal formaten, maar geen van deze gebruikt deze samplefrequentie; ze bieden alleen 8 kHz, 16 kHz, 24 kHz en 48 kHz. Dit betekent dat de audio opnieuw moet worden gesampled naar 44,1 kHz, iets wat meer middelen vereist dan de Wio Terminal heeft, vooral qua geheugen.
+Er is nog een beperking om rekening mee te houden: de beschikbare audiogegevens van de spraakservice en de indelingen die de Wio Terminal ondersteunt. In tegenstelling tot volwaardige computers hebben audiobibliotheken voor microcontrollers vaak zeer beperkte ondersteuning voor audio-indelingen. De Seeed Arduino Audio-bibliotheek, waarmee geluid via de ReSpeaker kan worden afgespeeld, ondersteunt bijvoorbeeld alleen audio met een samplefrequentie van 44,1 kHz. De Azure Speech Services kunnen audio in verschillende indelingen leveren, maar geen daarvan gebruikt deze samplefrequentie: ze leveren alleen 8, 16, 24 en 48 kHz. Dit betekent dat de audio opnieuw gesampled moet worden naar 44,1 kHz. Daarvoor zijn meer resources nodig dan de Wio Terminal heeft, met name geheugen.
 
-Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze code te gebruiken, vooral als de gegevens via een weboproep worden verkregen. De Wio Terminal kan een serverloze functie aanroepen, de tekst doorgeven om te converteren, en de serverloze functie kan zowel de spraakservice aanroepen om tekst naar spraak om te zetten als de audio opnieuw samplen naar de vereiste samplefrequentie. Vervolgens kan het de audio teruggeven in de vorm die de Wio Terminal nodig heeft om op de SD-kaart op te slaan en af te spelen via de ReSpeaker.
+Wanneer gegevens zoals deze moeten worden bewerkt, is het vaak beter om serverloze code te gebruiken, vooral als de gegevens via een webaanroep worden opgehaald. De Wio Terminal kan een serverloze functie aanroepen en de om te zetten tekst meegeven. De serverloze functie kan vervolgens zowel de spraakservice aanroepen om tekst naar spraak om te zetten als de audio opnieuw samplen naar de vereiste samplefrequentie. Daarna kan de functie de audio retourneren in de vorm die de Wio Terminal nodig heeft om deze op de SD-kaart op te slaan en via de ReSpeaker af te spelen.
 
-### Taak - maak een serverloze functie om tekst naar spraak te converteren
+### Taak - maak een serverloze functie om tekst naar spraak om te zetten
 
-1. Open je `smart-timer-trigger`-project in VS Code en open de terminal, zorg ervoor dat de virtuele omgeving is geactiveerd. Zo niet, sluit en herstart de terminal.
+1. Open je `smart-timer-trigger` project in VS Code en open de terminal. Zorg ervoor dat de virtuele omgeving is geactiveerd. Is dat niet het geval, sluit de terminal dan af en maak deze opnieuw aan.
 
-1. Voeg een nieuwe HTTP-trigger toe aan deze app genaamd `text-to-speech` met behulp van het volgende commando in de VS Code-terminal in de hoofdmap van het functies-app-project:
+1. Voeg aan deze app een nieuwe HTTP-trigger toe met de naam `text-to-speech` met de volgende opdracht in de VS Code-terminal, vanuit de hoofdmap van het project van de functions-app:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Dit maakt een HTTP-trigger genaamd `text-to-speech`.
+    Hiermee wordt een HTTP-trigger gemaakt met de naam `text-to-speech`.
 
-1. Het [librosa](https://librosa.org) Pip-pakket heeft functies om audio opnieuw te samplen, dus voeg dit toe aan het bestand `requirements.txt`:
+1. Het [librosa](https://librosa.org) Pip-pakket bevat functies om audio opnieuw te samplen. Voeg daarom dit pakket toe aan het `requirements.txt` bestand:
 
     ```sh
     librosa
     ```
 
-    Zodra dit is toegevoegd, installeer je de Pip-pakketten met het volgende commando in de VS Code-terminal:
+    Nadat je dit hebt toegevoegd, installeer je de Pip-pakketten met de volgende opdracht in de VS Code-terminal:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Als je Linux gebruikt, inclusief Raspberry Pi OS, moet je mogelijk `libsndfile` installeren met het volgende commando:
+    > ⚠️ Als je Linux gebruikt, waaronder Raspberry Pi OS, moet je mogelijk `libsndfile` installeren met de volgende opdracht:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Om tekst naar spraak te converteren, kun je de spraak-API-sleutel niet direct gebruiken. In plaats daarvan moet je een toegangstoken aanvragen, waarbij je de API-sleutel gebruikt om de toegangstokenaanvraag te verifiëren. Open het bestand `__init__.py` uit de map `text-to-speech` en vervang alle code erin door het volgende:
+1. Om tekst naar spraak om te zetten, kun je de API-sleutel voor spraak niet rechtstreeks gebruiken. Je moet eerst een toegangstoken aanvragen en de API-sleutel gebruiken om de aanvraag voor het toegangstoken te verifiëren. Open het `__init__.py` bestand in de map `text-to-speech` en vervang alle code daarin door het volgende:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
         return str(response.text)
     ```
 
-    Dit definieert constanten voor de locatie en spraaksleutel die worden gelezen uit de instellingen. Vervolgens definieert het de functie `get_access_token` die een toegangstoken voor de spraakservice ophaalt.
+    Hiermee worden constanten gedefinieerd voor de locatie en de spraaksleutel, die uit de instellingen worden gelezen. Vervolgens wordt de functie `get_access_token` gedefinieerd waarmee een toegangstoken voor de spraakservice wordt opgehaald.
 
 1. Voeg onder deze code het volgende toe:
 
@@ -352,11 +352,11 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Dit definieert de HTTP-trigger die tekst naar spraak converteert. Het haalt de tekst op om te converteren, de taal en de stem uit de JSON-body die naar het verzoek is verzonden, bouwt wat SSML om de spraak aan te vragen, en roept vervolgens de relevante REST API aan waarbij het toegangstoken wordt gebruikt voor authenticatie. Deze REST API-aanroep retourneert de audio gecodeerd als een 16-bit, 48 kHz mono WAV-bestand, gedefinieerd door de waarde van `playback_format`, die wordt verzonden naar de REST API-aanroep.
+    Hiermee wordt de HTTP-trigger gedefinieerd die tekst naar spraak omzet. De trigger haalt de om te zetten tekst, de taal en de stem op uit de JSON-body van de aanvraag. Vervolgens wordt SSML samengesteld om de spraak aan te vragen en wordt de relevante REST API aangeroepen met het toegangstoken voor verificatie. Deze REST API-aanroep retourneert de audio als een mono-WAV-bestand van 16 bits en 48 kHz, zoals aangegeven door de waarde van `playback_format`, die naar de REST API-aanroep wordt verzonden.
 
-    Vervolgens wordt deze audio opnieuw gesampled door `librosa` van een samplefrequentie van 48 kHz naar een samplefrequentie van 44,1 kHz. Daarna wordt deze audio opgeslagen in een binair buffer dat vervolgens wordt geretourneerd.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Voer je functies-app lokaal uit of implementeer deze in de cloud. Je kunt dit vervolgens aanroepen met een tool zoals curl, op dezelfde manier als je de `text-to-timer` HTTP-trigger hebt getest. Zorg ervoor dat je de taal, stem en tekst doorgeeft als de JSON-body:
+1. Voer je function-app lokaal uit of implementeer deze in de cloud. Vervolgens kun je de app aanroepen met een programma zoals curl, op dezelfde manier als waarop je je `text-to-timer` HTTP-trigger hebt getest. Geef de taal, stem en tekst mee als JSON-body:
 
     ```json
     {
@@ -366,9 +366,9 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
     }
     ```
 
-    Vervang `<language>` door je taal, zoals `en-GB` of `zh-CN`. Vervang `<voice>` door de stem die je wilt gebruiken. Vervang `<text>` door de tekst die je wilt omzetten naar spraak. Je kunt de uitvoer opslaan in een bestand en afspelen met elke audioplayer die WAV-bestanden kan afspelen.
+    Vervang `<language>` door je taal, zoals `en-GB`, of `zh-CN`. Vervang `<voice>` door de stem die je wilt gebruiken. Vervang `<text>` door de tekst die je naar spraak wilt omzetten. Je kunt de uitvoer opslaan in een bestand en afspelen met elke audiospeler die WAV-bestanden kan afspelen.
 
-    Bijvoorbeeld, om "Hello" om te zetten naar spraak in het Amerikaans-Engels met de Jenny Neural-stem, met de functies-app lokaal draaiend, kun je het volgende curl-commando gebruiken:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
          }'
     ```
 
-    Dit slaat de audio op als `hello.wav` in de huidige map.
+    Hiermee wordt de audio opgeslagen in `hello.wav` in de huidige map.
 
-> 💁 Je kunt deze code vinden in de map [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Je vindt deze code in de map [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Taak - haal de spraak op vanaf je Wio Terminal
+### Taak - haal de spraak op vanuit je Wio Terminal
 
-1. Open het `smart-timer`-project in VS Code als het nog niet open is.
+1. Open het `smart-timer` project in VS Code als dat nog niet geopend is.
 
-1. Open het headerbestand `config.h` en voeg de URL toe voor je functies-app:
+1. Open het `config.h` headerbestand en voeg de URL van je function-app toe:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Vervang `<URL>` door de URL voor de `text-to-speech` HTTP-trigger van je functies-app. Dit zal hetzelfde zijn als de waarde voor `TEXT_TO_TIMER_FUNCTION_URL`, behalve dat de functienaam `text-to-speech` is in plaats van `text-to-timer`.
+    Vervang `<URL>` door de URL van de `text-to-speech` HTTP-trigger in je function-app. Deze is hetzelfde als de waarde voor `TEXT_TO_TIMER_FUNCTION_URL`, maar dan met de functienaam `text-to-speech` in plaats van `text-to-timer`.
 
-1. Open het headerbestand `text_to_speech.h` en voeg de volgende methode toe aan het `public`-gedeelte van de `TextToSpeech`-klasse:
+1. Open het `text_to_speech.h` headerbestand en voeg de volgende methode toe aan het `public` gedeelte van de `TextToSpeech` klasse:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
     }
     ```
 
-1. Voeg aan de methode `convertTextToSpeech` de volgende code toe om de JSON te maken die naar de functies-app wordt verzonden:
+1. Voeg aan de methode `convertTextToSpeech` de volgende code toe om de JSON te maken die naar de function-app wordt verstuurd:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
     serializeJson(doc, body);
     ```
 
-    Dit schrijft de taal, stem en tekst naar het JSON-document en serialiseert het vervolgens naar een string.
+    Hiermee worden de taal, stem en tekst naar het JSON-document geschreven. Vervolgens wordt het document naar een tekenreeks geserialiseerd.
 
-1. Voeg hieronder de volgende code toe om de functies-app aan te roepen:
+1. Voeg hieronder de volgende code toe om de function-app aan te roepen:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Dit maakt een HTTPClient en doet een POST-verzoek met het JSON-document naar de tekst-naar-spraak HTTP-trigger.
+    Hiermee wordt een HTTPClient gemaakt en vervolgens wordt met het JSON-document een POST-aanvraag naar de HTTP-trigger voor tekst naar spraak verstuurd.
 
-1. Als de oproep werkt, kunnen de ruwe binaire gegevens die door de functies-app worden geretourneerd, worden gestreamd naar een bestand op de SD-kaart. Voeg de volgende code toe om dit te doen:
+1. Als de aanroep slaagt, kunnen de onbewerkte binaire gegevens die door de function-app worden geretourneerd, naar een bestand op de SD-kaart worden gestreamd. Voeg de volgende code toe om dit te doen:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,32 +446,33 @@ Wanneer je gegevens zoals deze moet manipuleren, is het vaak beter om serverloze
     }
     ```
 
-    Deze code controleert de response, en als deze 200 (succes) is, worden de binaire gegevens gestreamd naar een bestand in de root van de SD-kaart genaamd `SPEECH.WAV`.
+    Deze code controleert het antwoord en als dit 200 is (succes), worden de binaire gegevens gestreamd naar een bestand in de hoofdmap van de SD-kaart met de naam `SPEECH.WAV`.
 
-1. Sluit aan het einde van deze methode de HTTP-verbinding:
+1. Sluit aan het einde van deze methode de HTTP-verbinding af:
 
     ```cpp
     httpClient.end();
     ```
 
-1. De tekst die moet worden uitgesproken, kan nu worden omgezet in audio. Voeg in het bestand `main.cpp` de volgende regel toe aan het einde van de `say`-functie om de tekst om te zetten naar audio:
-```cpp
+1. De tekst die moet worden uitgesproken, kan nu worden omgezet naar audio. Voeg in het `main.cpp` bestand de volgende regel toe aan het einde van de `say` functie om de uit te spreken tekst om te zetten naar audio:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Taak - audio afspelen met je Wio Terminal
+### Taak - audio afspelen vanaf je Wio Terminal
 
 **Binnenkort beschikbaar**
 
-## Je functions-app naar de cloud implementeren
+## Je functies-app implementeren in de cloud
 
-De reden om de functions-app lokaal uit te voeren, is dat het `librosa` Pip-pakket op Linux een afhankelijkheid heeft van een bibliotheek die niet standaard is geïnstalleerd en die moet worden geïnstalleerd voordat de functions-app kan draaien. Functions-apps zijn serverloos - er zijn geen servers die je zelf kunt beheren, dus er is geen manier om deze bibliotheek vooraf te installeren.
+De reden om de functies-app lokaal uit te voeren, is dat het `librosa` Pip-pakket op Linux afhankelijk is van een bibliotheek die niet standaard is geïnstalleerd en die moet worden geïnstalleerd voordat de functies-app kan worden uitgevoerd. Functies-apps zijn serverloos: er zijn geen servers die je zelf kunt beheren, dus je kunt deze bibliotheek niet vooraf installeren.
 
-De manier om dit te doen is door je functions-app te implementeren met behulp van een Docker-container. Deze container wordt door de cloud ingezet telkens wanneer een nieuwe instantie van je functions-app moet worden opgestart (bijvoorbeeld wanneer de vraag groter is dan de beschikbare middelen, of als de functions-app een tijdje niet is gebruikt en is afgesloten).
+Je kunt dit in plaats daarvan doen door je functies-app te implementeren met behulp van een Docker-container. Deze container wordt door de cloud geïmplementeerd wanneer er een nieuwe instantie van je functies-app moet worden gestart (bijvoorbeeld wanneer de vraag groter is dan de beschikbare resources, of wanneer de functies-app een tijdje niet is gebruikt en wordt afgesloten).
 
-Je kunt de instructies vinden om een functions-app in te stellen en te implementeren via Docker in de [documentatie over het maken van een functie op Linux met een aangepaste container op Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Je vindt de instructies voor het instellen van een functies-app en de implementatie ervan via Docker in de [documentatie over het maken van een functie op Linux met behulp van een aangepaste container op Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Zodra dit is geïmplementeerd, kun je je Wio Terminal-code aanpassen om toegang te krijgen tot deze functie:
+Nadat dit is geïmplementeerd, kun je je Wio Terminal-code aanpassen om toegang te krijgen tot deze functie:
 
 1. Voeg het Azure Functions-certificaat toe aan `config.h`:
 
@@ -510,11 +511,11 @@ Zodra dit is geïmplementeerd, kun je je Wio Terminal-code aanpassen om toegang 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Vervang alle vermeldingen van `<WiFiClient.h>` door `<WiFiClientSecure.h>`.
+1. Wijzig alle include-vermeldingen van `<WiFiClient.h>` in `<WiFiClientSecure.h>`.
 
-1. Vervang alle `WiFiClient`-velden door `WiFiClientSecure`.
+1. Wijzig alle `WiFiClient` velden in `WiFiClientSecure`.
 
-1. Voeg in elke klasse met een `WiFiClientSecure`-veld een constructor toe en stel het certificaat in die constructor in:
+1. Voeg in elke klasse met een `WiFiClientSecure` veld een constructor toe en stel het certificaat in die constructor in:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -522,5 +523,7 @@ Zodra dit is geïmplementeerd, kun je je Wio Terminal-code aanpassen om toegang 
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

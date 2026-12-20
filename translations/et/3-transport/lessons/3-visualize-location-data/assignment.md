@@ -1,16 +1,19 @@
-# Rakenda oma rakendus
+# Juuruta oma rakendus
 
 ## Juhised
 
-Oma rakenduse jagamiseks maailmaga on mitmeid viise, sealhulgas GitHub Pages'i kasutamine või mõne teenusepakkuja valimine. Väga hea viis selleks on kasutada Azure Static Web Apps'i. Selles ülesandes loo oma veebirakendus ja paiguta see pilve, järgides [neid juhiseid](https://github.com/Azure/static-web-apps-cli) või vaadates [neid videoid](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3). Azure Static Web Apps'i kasutamise eeliseks on see, et saad peita kõik API võtmed portaalis. Kasuta seda võimalust, et refaktoreerida oma subscriptionKey muutujaks ja salvestada see pilve.
+Rakenduse maailmaga jagamiseks saab selle juurutada mitmel viisil, sealhulgas kasutada GitHub Pagesi või üht paljudest teenusepakkujatest. Väga hea viis selleks on kasutada Azure Static Web Appsi. Selles ülesandes loo oma veebirakendus ja juuruta see pilve, järgides [neid juhiseid](https://github.com/Azure/static-web-apps-cli) või vaadates [neid videoid](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).
+Azure Static Web Appsi kasutamise eelis on see, et saad portaalis peita kõik API-võtmed. Kasuta seda võimalust, et muuta oma subscriptionKey muutujaks ja salvestada see pilve.
 
-## Hindamiskriteeriumid
+## Hindamisrubriik
 
-| Kriteerium | Näidislik                                                                                                                               | Piisav                                                                                                             | Vajab parandamist                                   |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-|            | Töötav veebirakendus on esitatud dokumenteeritud GitHubi repos, kus subscriptionKey on pilves salvestatud ja muutuja kaudu kutsutud     | Töötav veebirakendus on esitatud dokumenteeritud GitHubi repos, kuid subscriptionKey ei ole pilves salvestatud     | Veebirakendus sisaldab vigu või ei tööta korralikult |
+| Kriteeriumid | Suurepärane                                                                                                                               | Piisav                                                                                                            | Vajab parandamist                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+|          | Töötav veebirakendus on esitatud dokumenteeritud GitHubi hoidlas; selle subscriptionKey on salvestatud pilve ja sellele viidatakse muutuja kaudu | Töötav veebirakendus on esitatud dokumenteeritud GitHubi hoidlas, kuid selle subscriptionKey pole pilve salvestatud | Veebirakenduses on vigu või see ei tööta korralikult |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

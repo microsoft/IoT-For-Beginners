@@ -1,18 +1,18 @@
 # テキスト読み上げ - Raspberry Pi
 
-このレッスンのこの部分では、音声サービスを使用してテキストを音声に変換するコードを書きます。
+このレッスンでは、音声サービスを使ってテキストを音声に変換するコードを作成します。
 
-## 音声サービスを使用してテキストを音声に変換する
+## 音声サービスを使ってテキストを音声に変換する
 
-テキストはREST APIを使用して音声サービスに送信され、IoTデバイスで再生可能な音声ファイルとして取得できます。音声をリクエストする際には、使用する声を指定する必要があります。音声はさまざまな声で生成することができます。
+テキストを音声ファイルとして取得するには、REST API を使って音声サービスに送信し、IoT デバイスで再生できます。音声をリクエストする際には、さまざまな声で音声を生成できるため、使用する音声を指定する必要があります。
 
-各言語にはさまざまな声がサポートされており、音声サービスに対してRESTリクエストを送信することで、各言語でサポートされている声のリストを取得できます。
+各言語ではさまざまな音声がサポートされています。また、音声サービスに REST リクエストを送信して、各言語でサポートされている音声の一覧を取得できます。
 
-### タスク - 声を取得する
+### タスク - 音声を取得する
 
-1. VS Codeで`smart-timer`プロジェクトを開きます。
+1. 次の `smart-timer` プロジェクトを VS Code で開きます。
 
-1. 言語の声のリストをリクエストするために、`say`関数の上に次のコードを追加します:
+1. 次のコードを `say` 関数の上に追加して、言語の音声一覧をリクエストします。
 
     ```python
     def get_voice():
@@ -32,11 +32,11 @@
     print(f'Using voice {voice}')
     ```
 
-    このコードは、音声サービスを使用して声のリストを取得する`get_voice`という関数を定義します。そして、使用されている言語に一致する最初の声を見つけます。
+    このコードでは、 `get_voice` という関数を定義しています。この関数は音声サービスを使って音声の一覧を取得し、使用中の言語に一致する最初の音声を見つけます。
 
-    この関数は最初の声を保存するために呼び出され、声の名前がコンソールに出力されます。この声は一度リクエストして、その値をテキストを音声に変換するすべての呼び出しで使用できます。
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 サポートされている声の完全なリストは、[Microsoft Docsの言語と声のサポートドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech)で確認できます。特定の声を使用したい場合は、この関数を削除して、ドキュメントから声の名前をハードコードすることができます。例えば:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
@@ -44,21 +44,21 @@
 
 ### タスク - テキストを音声に変換する
 
-1. この下に、音声サービスから取得するオーディオ形式の定数を定義します。オーディオをリクエストする際には、さまざまな形式で取得できます。
+1. この下に、音声サービスから取得する音声形式の定数を定義します。音声をリクエストするときには、さまざまな形式を指定できます。
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    使用する形式はハードウェアによって異なります。オーディオを再生する際に`Invalid sample rate`エラーが発生した場合は、これを別の値に変更してください。サポートされている値のリストは、[Microsoft Docsのテキスト読み上げREST APIドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs)で確認できます。`riff`形式のオーディオを使用する必要があり、試すべき値は`riff-16khz-16bit-mono-pcm`、`riff-24khz-16bit-mono-pcm`、`riff-48khz-16bit-mono-pcm`です。
+    使用できる形式はハードウェアによって異なります。 `Invalid sample rate` 音声を再生するときにエラーが発生した場合は、別の値に変更してください。サポートされている値の一覧は、 [Microsoft Docs の Text to speech REST API ドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs)で確認できます。 `riff` audio 形式を使用する必要があり、試す値は `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` と `riff-48khz-16bit-mono-pcm`.
 
-1. この下に、音声サービスREST APIを使用してテキストを音声に変換する`get_speech`という関数を宣言します:
+1. この下に、 `get_speech` という関数を宣言します。この関数は、音声サービスの REST API を使ってテキストを音声に変換します。
 
     ```python
     def get_speech(text):
     ```
 
-1. `get_speech`関数内で、呼び出すURLと渡すヘッダーを定義します:
+1. 関数内で、呼び出す URL と渡すヘッダーを定義します。 `get_speech` ：
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@
         }
     ```
 
-    これにより、生成されたアクセストークンを使用し、コンテンツをSSMLとして設定し、必要なオーディオ形式を定義します。
+    この設定では、生成したアクセストークンを使うようにヘッダーを設定し、コンテンツを SSML に指定して、必要な音声形式を定義しています。
 
-1. この下に、REST APIに送信するSSMLを定義します:
+1. この下に、REST API に送信する SSML を定義します。
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,24 +82,24 @@
     ssml += '</speak>'
     ```
 
-    このSSMLは、使用する言語と声を設定し、変換するテキストを指定します。
+    この SSML では、言語と使用する音声に加えて、変換するテキストを設定します。
 
-1. 最後に、この関数内でRESTリクエストを実行し、バイナリオーディオデータを返すコードを追加します:
+1. 最後に、この関数に REST リクエストを実行してバイナリ音声データを返すコードを追加します。
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### タスク - オーディオを再生する
+### タスク - 音声を再生する
 
-1. `get_speech`関数の下に、REST API呼び出しで返されたオーディオを再生する新しい関数を定義します:
+1. 関数の下に、 `get_speech` REST API 呼び出しから返された音声を再生する新しい関数を定義します。
 
     ```python
     def play_speech(speech):
     ```
 
-1. この関数に渡される`speech`は、REST APIから返されたバイナリオーディオデータです。次のコードを使用してこれを波形ファイルとして開き、PyAudioを使用してオーディオを再生します:
+1. この関数に渡される `speech` は、REST API から返されたバイナリ音声データです。次のコードを使って WAV ファイルとして開き、PyAudio に渡して音声を再生します。
 
     ```python
     def play_speech(speech):
@@ -120,26 +120,30 @@
             stream.close()
     ```
 
-    このコードはPyAudioストリームを使用します。音声をキャプチャする場合と同様ですが、ここではストリームが出力ストリームとして設定され、オーディオデータから読み取られたデータがストリームに送られます。
+    このコードでは、音声のキャプチャと同じく PyAudio ストリームを使用します。ここではストリームが出力ストリームとして設定されており、音声データを読み込んでストリームに送る点が異なります。
 
-    ストリームの詳細（サンプルレートなど）をハードコードする代わりに、オーディオデータから読み取ります。
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. `say`関数の内容を次のコードに置き換えます:
+1. 関数の内容を次のように `say` 置き換えます。
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    このコードは、テキストをバイナリオーディオデータとして音声に変換し、そのオーディオを再生します。
+    このコードはテキストをバイナリ音声データに変換し、その音声を再生します。
 
-1. アプリを実行し、関数アプリも実行されていることを確認します。いくつかのタイマーを設定すると、タイマーが設定されたことを知らせる音声応答が聞こえ、タイマーが完了すると別の音声応答が聞こえます。
+1. アプリを実行し、関数アプリも実行されていることを確認します。タイマーをいくつか設定すると、タイマーが設定されたことを伝える音声が聞こえ、タイマーの終了時にも別の音声が聞こえます。
 
-    `Invalid sample rate`エラーが発生した場合は、上記の説明に従って`playback_format`を変更してください。
+    エラーが発生した場合は、 `Invalid sample rate` 上記の説明に従って、 `playback_format` を変更してください。
 
-> 💁 このコードは[code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi)フォルダーにあります。
+> このコードは [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) フォルダーにあります。
 
-😀 タイマーアプリは成功しました！
+😀 タイマープログラムは成功しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

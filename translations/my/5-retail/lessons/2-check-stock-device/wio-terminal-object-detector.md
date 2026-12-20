@@ -1,46 +1,46 @@
-# သင့် IoT စက်ပစ္စည်းမှ Object Detector ကို ခေါ်သုံးခြင်း - Wio Terminal
+# သင်၏ IoT စက်မှ object detector ကို ခေါ်ယူခြင်း - Wio Terminal
 
-Object detector ကို ထုတ်ဝေပြီးပါက သင့် IoT စက်ပစ္စည်းမှ အသုံးပြုနိုင်ပါသည်။
+သင်၏ object detector ကို ထုတ်ဝေပြီးသည်နှင့် IoT စက်မှ အသုံးပြုနိုင်ပါသည်။
 
-## Image Classifier Project ကို မိတ္တူကူးခြင်း
+## image classifier ပရောဂျက်ကို ကူးယူပါ
 
-သင့် stock detector ၏ အများစုသည် ယခင်သင်ခန်းစာတွင် ဖန်တီးခဲ့သော image classifier နှင့် တူညီပါသည်။
+သင်၏ stock detector အများစုသည် ယခင်သင်ခန်းစာတစ်ခုတွင် ဖန်တီးခဲ့သော image classifier နှင့် တူညီပါသည်။
 
-### လုပ်ငန်းစဉ် - Image Classifier Project ကို မိတ္တူကူးခြင်း
+### လုပ်ငန်း - image classifier ပရောဂျက်ကို ကူးယူပါ
 
-1. သင့် Wio Terminal နှင့် ArduCam ကို [ထုတ်လုပ်မှုစီမံကိန်း၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera) တွင် ဖော်ပြထားသည့် အဆင့်များအတိုင်း ချိတ်ဆက်ပါ။
+1. အောက်ပါအဆင့်များအတိုင်း ArduCam ကို သင်၏ Wio Terminal နှင့် ချိတ်ဆက်ပါ - [manufacturing ပရောဂျက်၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    ကင်မရာကို တစ်နေရာတည်းတွင် တည်ငြိမ်စေလိုပါက၊ ဥပမာ၊ ကြောင့်ကြိုးကို သေတ္တာ သို့မဟုတ် သံဗူးပေါ်တွင် ချိတ်ထားခြင်း၊ သို့မဟုတ် ကင်မရာကို သေတ္တာပေါ်တွင် နှစ်ဖက်ကပ်ကပ်တိပ်ဖြင့် ကပ်ထားခြင်းတို့ကို စဉ်းစားနိုင်ပါသည်။
+    ကင်မရာကို နေရာတစ်ခုတည်းတွင် တပ်ဆင်ထားလိုပါက ကေဘယ်ကို ဘူး သို့မဟုတ် သံဘူးပေါ်မှ ချိတ်ထားခြင်း၊ သို့မဟုတ် ကင်မရာကို နှစ်ဖက်ကပ်တိပ်ဖြင့် ဘူးတစ်ခုတွင် ကပ်ထားခြင်းတို့ ပြုလုပ်နိုင်ပါသည်။
 
-1. PlatformIO ကို အသုံးပြု၍ Wio Terminal Project အသစ်တစ်ခု ဖန်တီးပါ။ Project ကို `stock-counter` ဟု အမည်ပေးပါ။
+1. PlatformIO ကို အသုံးပြုပြီး Wio Terminal ပရောဂျက်အသစ်တစ်ခု ဖန်တီးပါ။ ဤပရောဂျက်ကို အမည်ပေးပါ `stock-counter`.
 
-1. [ထုတ်လုပ်မှုစီမံကိန်း၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) တွင် ဖော်ပြထားသည့် အဆင့်များကို ထပ်မံလုပ်ဆောင်ပြီး ကင်မရာမှ ပုံရိပ်များကို ဖမ်းယူပါ။
+1. အောက်ပါအဆင့်များကို ပြန်လည်လုပ်ဆောင်ပါ - [manufacturing ပရောဂျက်၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) ကင်မရာမှ ပုံများကို ရယူရန်။
 
-1. [ထုတ်လုပ်မှုစီမံကိန်း၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) တွင် ဖော်ပြထားသည့် အဆင့်များကို ထပ်မံလုပ်ဆောင်ပြီး image classifier ကို ခေါ်သုံးပါ။ ဤ code ၏ အများစုကို object detection အတွက် ပြန်လည်အသုံးပြုမည်ဖြစ်သည်။
+1. အောက်ပါအဆင့်များကို ပြန်လည်လုပ်ဆောင်ပါ - [manufacturing ပရောဂျက်၏ သင်ခန်းစာ ၂](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) image classifier ကို ခေါ်ယူရန်။ ဤကုဒ်အများစုကို အရာဝတ္ထုများကို ရှာဖွေသိရှိရန် ပြန်လည်အသုံးပြုပါမည်။
 
-## Code ကို Classifier မှ Image Detector သို့ ပြောင်းလဲခြင်း
+## ကုဒ်ကို classifier မှ image detector သို့ ပြောင်းလဲပါ
 
-Image classification အတွက် အသုံးပြုခဲ့သော code သည် object detection အတွက် အသုံးပြုရမည့် code နှင့် အလွန်ဆင်တူပါသည်။ အဓိကကွာခြားချက်မှာ Custom Vision မှ ရရှိသော URL နှင့် call ၏ ရလဒ်များဖြစ်သည်။
+ပုံများကို ခွဲခြားသတ်မှတ်ရန် သင်အသုံးပြုခဲ့သော ကုဒ်သည် အရာဝတ္ထုများကို ရှာဖွေသိရှိရန် အသုံးပြုသည့် ကုဒ်နှင့် အလွန်ဆင်တူပါသည်။ အဓိကကွာခြားချက်မှာ Custom Vision မှ ရရှိထားသော ခေါ်ယူသည့် URL နှင့် ခေါ်ယူမှု၏ ရလဒ်များဖြစ်ပါသည်။
 
-### လုပ်ငန်းစဉ် - Code ကို Classifier မှ Image Detector သို့ ပြောင်းလဲခြင်း
+### လုပ်ငန်း - ကုဒ်ကို classifier မှ image detector သို့ ပြောင်းလဲပါ
 
-1. `main.cpp` ဖိုင်၏ အပေါ်ပိုင်းတွင် အောက်ပါ include directive ကို ထည့်ပါ။
+1. အောက်ပါ include ညွှန်ကြားချက်ကို `main.cpp` ဖိုင်၏ အပေါ်ဆုံးတွင် ထည့်ပါ -
 
     ```cpp
     #include <vector>
     ```
 
-1. `classifyImage` function ကို `detectStock` ဟု ပြောင်းလဲပါ၊ function အမည်နှင့် `buttonPressed` function အတွင်းရှိ call ကိုလည်း ပြောင်းပါ။
+1. အမည်ပြောင်းပါ `classifyImage` လုပ်ဆောင်ချက်ကို `detectStock`လုပ်ဆောင်ချက်အမည်နှင့် `buttonPressed` လုပ်ဆောင်ချက်အတွင်းရှိ ခေါ်ယူမှု နှစ်ခုစလုံးကို။
 
-1. `detectStock` function အထက်တွင် အောက်ပါ threshold ကို ကြေညာပါ၊ ဤ threshold သည် အနိမ့်ဆုံး probability ရှိသော detection များကို ဖယ်ထုတ်ရန် အသုံးပြုမည်ဖြစ်သည်။
+1. အပေါ်တွင် `detectStock` လုပ်ဆောင်ချက်တွင်၊ ဖြစ်နိုင်ခြေနည်းသော ရှာဖွေတွေ့ရှိမှုများကို စစ်ထုတ်ရန် threshold တစ်ခုကို ကြေညာပါ -
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Image classifier သည် tag တစ်ခုစီအတွက် ရလဒ်တစ်ခုသာ ပြန်ပေးသော်လည်း၊ object detector သည် ရလဒ်များစွာ ပြန်ပေးမည်ဖြစ်သည်။ ထို့ကြောင့် အနိမ့်ဆုံး probability ရှိသော detection များကို ဖယ်ထုတ်ရန် လိုအပ်ပါသည်။
+    tag တစ်ခုစီအတွက် ရလဒ်တစ်ခုသာ ပြန်ပေးသော image classifier နှင့် မတူဘဲ၊ object detector သည် ရလဒ်များစွာကို ပြန်ပေးပါမည်။ ထို့ကြောင့် ဖြစ်နိုင်ခြေနည်းသော ရလဒ်များကို စစ်ထုတ်ရန် လိုအပ်ပါသည်။
 
-1. `detectStock` function အထက်တွင် prediction များကို process ပြုလုပ်ရန် function တစ်ခု ကြေညာပါ။
+1. အပေါ်တွင် `detectStock` လုပ်ဆောင်ချက်တွင်၊ ခန့်မှန်းရလဒ်များကို စီမံရန် လုပ်ဆောင်ချက်တစ်ခုကို ကြေညာပါ -
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Image classification အတွက် အသုံးပြုခဲ့သော 
     }
     ```
 
-    ဤ function သည် prediction များ၏ စာရင်းကို ယူပြီး serial monitor တွင် ပြသပါမည်။
+    ဤလုပ်ဆောင်ချက်သည် ခန့်မှန်းရလဒ်များစာရင်းကို ယူပြီး serial monitor တွင် ပြသပေးပါသည်။
 
-1. `detectStock` function အတွင်းရှိ `for` loop ၏ အကြောင်းအရာကို အောက်ပါ code ဖြင့် အစားထိုးပါ။
+1. ရှိ `detectStock` လုပ်ဆောင်ချက်တွင်၊ `for` ခန့်မှန်းရလဒ်များကို လှည့်ပတ်စစ်ဆေးသည့် loop ၏ အကြောင်းအရာကို အောက်ပါအတိုင်း အစားထိုးပါ -
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Image classification အတွက် အသုံးပြုခဲ့သော 
     processPredictions(passed_predictions);
     ```
 
-    ဤ loop သည် prediction များကို threshold နှင့် နှိုင်းယှဉ်ပြီး၊ threshold ထက် မြင့်မားသော probability ရှိသော prediction များကို `list` ထဲသို့ ထည့်ပြီး `processPredictions` function သို့ ပေးပို့ပါမည်။
+    ဤသည် ခန့်မှန်းရလဒ်များကို လှည့်ပတ်စစ်ဆေးပြီး ဖြစ်နိုင်ခြေကို threshold နှင့် နှိုင်းယှဉ်ပါသည်။ threshold ထက် ဖြစ်နိုင်ခြေပိုများသော ခန့်မှန်းရလဒ်အားလုံးကို `list` ထဲသို့ ထည့်ပြီး `processPredictions` လုပ်ဆောင်ချက်သို့ ပေးပို့ပါသည်။
 
-1. သင့် code ကို upload ပြုလုပ်ပြီး run လုပ်ပါ။ ကင်မရာကို စင်ထဲရှိ ပစ္စည်းများကို ညွှန်းပြီး C ခလုတ်ကို နှိပ်ပါ။ Serial monitor တွင် output ကို ကြည့်ရှုနိုင်ပါမည်။
+1. သင်၏ကုဒ်ကို အပ်လုဒ်လုပ်ပြီး လုပ်ဆောင်ပါ။ စင်ပေါ်ရှိ အရာဝတ္ထုများကို ကင်မရာဖြင့် ချိန်ပြီး C ခလုတ်ကို နှိပ်ပါ။ serial monitor တွင် အထွက်ကို တွေ့ရပါမည် -
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Image classification အတွက် အသုံးပြုခဲ့သော 
     tomato paste:   35.16%
     ```
 
-    > 💁 သင့်ပုံရိပ်များအတွက် သင့်တော်သော `threshold` တန်ဖိုးကို ချိန်ညှိရန် လိုအပ်နိုင်ပါသည်။
+    > 💁 သင့်ပုံများအတွက် သင့်လျော်သောတန်ဖိုးဖြစ်စေရန် `threshold` ကို ချိန်ညှိရန် လိုအပ်နိုင်ပါသည်။
 
-    ဖမ်းယူထားသော ပုံရိပ်ကို ကြည့်ရှုနိုင်ပြီး၊ ဤတန်ဖိုးများကို Custom Vision ၏ **Predictions** tab တွင် တွေ့နိုင်ပါမည်။
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![စင်ပေါ်ရှိ ခရမ်းချဉ်သီးပူစီ ၄ ကန်နှင့် ၄ ခု၏ detection တန်ဖိုးများ - 35.8%, 33.5%, 25.7% နှင့် 16.6%](../../../../../translated_images/my/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/my/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 ဤ code ကို [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) ဖိုလ်ဒါတွင် ရှာနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) ဖိုလ်ဒါတွင် တွေ့နိုင်ပါသည်။
 
-😀 သင့် stock counter program အောင်မြင်ပါပြီ!
+😀 သင်၏ stock counter ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

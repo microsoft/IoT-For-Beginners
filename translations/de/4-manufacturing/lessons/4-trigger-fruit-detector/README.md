@@ -1,141 +1,142 @@
-# Auslösen der Obstqualitätsprüfung durch einen Sensor
+# Fruchterkennung zur Qualitätsprüfung durch einen Sensor auslösen
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-18.92c32ed1d354caa5.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version anzuzeigen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Einführung
 
-Eine IoT-Anwendung besteht nicht nur aus einem einzelnen Gerät, das Daten erfasst und in die Cloud sendet. Häufig arbeiten mehrere Geräte zusammen, um Daten aus der physischen Welt mit Sensoren zu erfassen, Entscheidungen auf Basis dieser Daten zu treffen und über Aktoren oder Visualisierungen wieder mit der physischen Welt zu interagieren.
+Eine IoT-Anwendung besteht nicht nur aus einem einzelnen Gerät, das Daten erfasst und an die Cloud sendet. Häufiger arbeiten mehrere Geräte zusammen, um mithilfe von Sensoren Daten aus der physischen Welt zu erfassen, auf Grundlage dieser Daten Entscheidungen zu treffen und über Aktoren oder Visualisierungen auf die physische Welt einzuwirken.
 
-In dieser Lektion lernen Sie mehr über die Architektur komplexer IoT-Anwendungen, die Integration mehrerer Sensoren und Cloud-Dienste zur Analyse und Speicherung von Daten sowie die Anzeige einer Reaktion über einen Aktor. Sie erfahren, wie Sie einen Prototyp für ein Obstqualitätskontrollsystem entwerfen, einschließlich der Verwendung von Näherungssensoren zur Auslösung der IoT-Anwendung und der Architektur dieses Prototyps.
+In dieser Lektion erfährst du mehr über die Architektur komplexer IoT-Anwendungen, die mehrere Sensoren und Cloud-Dienste zur Analyse und Speicherung von Daten einbeziehen und über einen Aktor eine Reaktion auslösen. Du lernst, wie du einen Prototyp für ein System zur Qualitätskontrolle von Früchten entwirfst. Dazu gehört auch, wie Näherungssensoren die IoT-Anwendung auslösen und wie die Architektur dieses Prototyps aussehen könnte.
 
 In dieser Lektion behandeln wir:
 
-* [Komplexe IoT-Anwendungen entwerfen](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Ein Obstqualitätskontrollsystem entwerfen](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Obstqualitätsprüfung durch einen Sensor auslösen](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Daten für einen Obstqualitätsdetektor verwenden](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Entwicklergeräte zur Simulation mehrerer IoT-Geräte verwenden](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Übergang zur Produktion](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Architektur komplexer IoT-Anwendungen](#architect-complex-iot-applications)
+* [Entwurf eines Systems zur Qualitätskontrolle von Früchten](#design-a-fruit-quality-control-system)
+* [Fruchtqualitätsprüfung durch einen Sensor auslösen](#trigger-fruit-quality-checking-from-a-sensor)
+* [Daten für einen Fruchtqualitätssensor](#data-used-for-a-fruit-quality-detector)
+* [Entwicklergeräte zur Simulation mehrerer IoT-Geräte verwenden](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Übergang zur Produktion](#moving-to-production)
 
-> 🗑 Dies ist die letzte Lektion in diesem Projekt. Vergessen Sie nach Abschluss dieser Lektion und der Aufgabe nicht, Ihre Cloud-Dienste aufzuräumen. Sie benötigen die Dienste, um die Aufgabe abzuschließen. Stellen Sie daher sicher, dass Sie diese zuerst abschließen.
+> 🗑 Dies ist die letzte Lektion in diesem Projekt. Vergiss also nicht, nach Abschluss dieser Lektion und der Aufgabe deine Cloud-Dienste aufzuräumen. Du benötigst die Dienste, um die Aufgabe abzuschließen. Erledige sie also zuerst.
 >
-> Falls erforderlich, finden Sie Anweisungen im [Leitfaden zur Projektbereinigung](../../../clean-up.md).
+> Sieh dir bei Bedarf die Anleitung [zum Aufräumen deines Projekts](../../../clean-up.md) an, um zu erfahren, wie das geht.
 
-## Komplexe IoT-Anwendungen entwerfen
+## Architektur komplexer IoT-Anwendungen
 
-IoT-Anwendungen bestehen aus vielen Komponenten, darunter eine Vielzahl von Geräten und Internetdiensten.
+IoT-Anwendungen bestehen aus vielen Komponenten. Dazu gehören vielfältige Dinge und verschiedene Internetdienste.
 
-IoT-Anwendungen können als *Dinge* (Geräte) beschrieben werden, die Daten senden, die *Erkenntnisse* generieren. Diese *Erkenntnisse* führen zu *Aktionen*, die ein Geschäft oder einen Prozess verbessern. Ein Beispiel ist ein Motor (das Ding), der Temperaturdaten sendet. Diese Daten werden verwendet, um zu bewerten, ob der Motor wie erwartet funktioniert (die Erkenntnis). Die Erkenntnis wird genutzt, um den Wartungsplan des Motors proaktiv zu priorisieren (die Aktion).
+IoT-Anwendungen lassen sich als *Dinge* (Geräte) beschreiben, die Daten senden, aus denen *Erkenntnisse*. gewonnen werden. Diese *Erkenntnisse* führen zu *Maßnahmen* , die ein Unternehmen oder einen Prozess verbessern. Ein Beispiel ist ein Motor (– das Ding –) , der Temperaturdaten sendet. Anhand dieser Daten wird beurteilt, ob der Motor erwartungsgemäß funktioniert (– die Erkenntnis). Mithilfe dieser Erkenntnis wird der Wartungsplan für den Motor proaktiv priorisiert (– die Maßnahme).
 
 * Verschiedene Dinge erfassen unterschiedliche Daten.
-* IoT-Dienste liefern Erkenntnisse über diese Daten, manchmal ergänzt durch Daten aus zusätzlichen Quellen.
-* Diese Erkenntnisse treiben Aktionen an, einschließlich der Steuerung von Aktoren in Geräten oder der Visualisierung von Daten.
+* IoT-Dienste liefern Erkenntnisse aus diesen Daten und ergänzen sie manchmal durch Daten aus zusätzlichen Quellen.
+* Diese Erkenntnisse führen zu Maßnahmen, etwa zur Steuerung von Aktoren in Geräten oder zur Visualisierung von Daten.
 
-### Referenz-IoT-Architektur
+### Referenzarchitektur für IoT
 
-![Eine Referenz-IoT-Architektur](../../../../../translated_images/de/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Eine Referenzarchitektur für IoT](../../../../../translated_images/de/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Das obige Diagramm zeigt eine Referenz-IoT-Architektur.
+Das obige Diagramm zeigt eine Referenzarchitektur für IoT.
 
-> 🎓 Eine *Referenzarchitektur* ist eine Beispielarchitektur, die Sie als Vorlage beim Entwerfen neuer Systeme verwenden können. In diesem Fall können Sie beim Aufbau eines neuen IoT-Systems der Referenzarchitektur folgen und Ihre eigenen Geräte und Dienste entsprechend ersetzen.
+> 🎓 Eine *Referenzarchitektur* ist eine beispielhafte Architektur, an der du dich beim Entwurf neuer Systeme orientieren kannst. Wenn du in diesem Fall ein neues IoT-System entwickelst, kannst du der Referenzarchitektur folgen und die Geräte und Dienste dort durch eigene ersetzen, wo es sinnvoll ist.
 
-* **Dinge** sind Geräte, die Daten von Sensoren erfassen und möglicherweise mit Edge-Diensten interagieren, um diese Daten zu interpretieren, wie z. B. Bildklassifikatoren zur Interpretation von Bilddaten. Die Daten der Geräte werden an einen IoT-Dienst gesendet.
+* **Dinge** sind Geräte, die Daten von Sensoren erfassen und möglicherweise mit Edge-Diensten zusammenarbeiten, um diese Daten zu interpretieren, etwa mit Bildklassifikatoren zur Interpretation von Bilddaten. Die Daten der Geräte werden an einen IoT-Dienst gesendet.
 * **Erkenntnisse** stammen aus serverlosen Anwendungen oder aus Analysen gespeicherter Daten.
-* **Aktionen** können Befehle sein, die an Geräte gesendet werden, oder die Visualisierung von Daten, die es Menschen ermöglichen, Entscheidungen zu treffen.
+* **Maßnahmen** können Befehle an Geräte oder die Visualisierung von Daten sein, damit Menschen Entscheidungen treffen können.
 
-![Eine Referenz-IoT-Architektur](../../../../../translated_images/de/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Eine Referenzarchitektur für IoT](../../../../../translated_images/de/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Das obige Diagramm zeigt einige der bisher behandelten Komponenten und Dienste und wie sie in einer Referenz-IoT-Architektur miteinander verbunden sind.
+Das obige Diagramm zeigt einige der Komponenten und Dienste, die in diesen Lektionen behandelt wurden, und wie sie in einer Referenzarchitektur für IoT miteinander verbunden sind.
 
-* **Dinge** - Sie haben Gerätecode geschrieben, um Daten von Sensoren zu erfassen und Bilder mit Custom Vision sowohl in der Cloud als auch auf einem Edge-Gerät zu analysieren. Diese Daten wurden an IoT Hub gesendet.
-* **Erkenntnisse** - Sie haben Azure Functions verwendet, um auf Nachrichten zu reagieren, die an einen IoT Hub gesendet wurden, und Daten zur späteren Analyse in Azure Storage gespeichert.
-* **Aktionen** - Sie haben Aktoren basierend auf Entscheidungen gesteuert, die in der Cloud getroffen und als Befehle an die Geräte gesendet wurden, und Sie haben Daten mit Azure Maps visualisiert.
+* **Dinge** – Du hast Gerätecode geschrieben, um Daten von Sensoren zu erfassen und Bilder mit Custom Vision zu analysieren, das sowohl in der Cloud als auch auf einem Edge-Gerät ausgeführt wird. Diese Daten wurden an IoT Hub gesendet.
+* **Erkenntnisse** – Du hast Azure Functions verwendet, um auf Nachrichten zu reagieren, die an einen IoT Hub gesendet wurden, und Daten zur späteren Analyse in Azure Storage gespeichert.
+* **Maßnahmen** – Du hast Aktoren auf Grundlage von Entscheidungen aus der Cloud und an die Geräte gesendeten Befehlen gesteuert und Daten mit Azure Maps visualisiert.
 
-✅ Denken Sie an andere IoT-Geräte, die Sie verwendet haben, wie z. B. intelligente Haushaltsgeräte. Was sind die Dinge, Erkenntnisse und Aktionen, die mit diesem Gerät und seiner Software verbunden sind?
 
-Dieses Muster kann je nach Bedarf skaliert werden, indem mehr Geräte und Dienste hinzugefügt werden.
+✅ Denk an andere IoT-Geräte, die du verwendet hast, zum Beispiel Haushaltsgeräte im Smart Home. Welche Dinge, Erkenntnisse und Maßnahmen spielen bei diesen Geräten und ihrer Software eine Rolle?
+
+Dieses Muster lässt sich je nach Bedarf beliebig skalieren, indem weitere Geräte und Dienste hinzugefügt werden.
 
 ### Daten und Sicherheit
 
-Während Sie die Architektur Ihres Systems definieren, müssen Sie ständig Daten und Sicherheit berücksichtigen.
+Bei der Festlegung der Architektur deines Systems musst du Daten und Sicherheit stets berücksichtigen.
 
-* Welche Daten sendet und empfängt Ihr Gerät?
+* Welche Daten sendet und empfängt dein Gerät?
 * Wie sollten diese Daten gesichert und geschützt werden?
 * Wie sollte der Zugriff auf das Gerät und den Cloud-Dienst kontrolliert werden?
 
-✅ Denken Sie an die Datensicherheit von IoT-Geräten, die Sie besitzen. Wie viele dieser Daten sind persönlich und sollten sowohl während der Übertragung als auch bei der Speicherung privat bleiben? Welche Daten sollten nicht gespeichert werden?
+✅ Denk an die Datensicherheit deiner IoT-Geräte. Wie viele dieser Daten sind personenbezogen und sollten sowohl bei der Übertragung als auch bei der Speicherung vertraulich bleiben? Welche Daten sollten nicht gespeichert werden?
 
-## Ein Obstqualitätskontrollsystem entwerfen
+## Entwurf eines Systems zur Qualitätskontrolle von Früchten
 
-Wenden wir nun die Idee von Dingen, Erkenntnissen und Aktionen auf unseren Obstqualitätsdetektor an, um eine größere End-to-End-Anwendung zu entwerfen.
+Wenden wir nun die Idee der Dinge, Erkenntnisse und Maßnahmen auf unseren Fruchtqualitätssensor an, um eine umfassendere End-to-End-Anwendung zu entwerfen.
 
-Stellen Sie sich vor, Sie haben die Aufgabe erhalten, einen Obstqualitätsdetektor für eine Verarbeitungsanlage zu entwickeln. Obst wird auf einem Förderbandsystem transportiert, wo derzeit Mitarbeiter Zeit damit verbringen, das Obst von Hand zu überprüfen und unreifes Obst zu entfernen, sobald es ankommt. Um die Kosten zu senken, möchte der Anlagenbesitzer ein automatisiertes System.
+Stell dir vor, du sollst einen Fruchtqualitätssensor für eine Verarbeitungsanlage entwickeln. Die Früchte laufen über ein Förderbandsystem. Derzeit verbringen Mitarbeitende ihre Zeit damit, die Früchte von Hand zu prüfen und unreife Früchte beim Eintreffen auszusortieren. Um Kosten zu senken, möchte der Anlagenbesitzer ein automatisiertes System.
 
-✅ Eine der Trends mit dem Aufstieg des IoT (und der Technologie im Allgemeinen) ist, dass manuelle Arbeiten durch Maschinen ersetzt werden. Recherchieren Sie: Wie viele Arbeitsplätze werden voraussichtlich durch IoT verloren gehen? Wie viele neue Arbeitsplätze werden durch die Entwicklung von IoT-Geräten geschaffen?
+✅ Einer der Trends, die mit dem Aufstieg des IoT (und der Technologie allgemein) einhergehen, ist, dass Maschinen manuelle Tätigkeiten ersetzen. Recherchiere: Wie viele Arbeitsplätze gehen Schätzungen zufolge durch das IoT verloren? Wie viele neue Arbeitsplätze entstehen durch die Entwicklung von IoT-Geräten?
 
-Sie müssen ein System entwickeln, bei dem Obst erkannt wird, sobald es auf dem Förderband ankommt. Es wird dann fotografiert und mit einem KI-Modell am Edge überprüft. Die Ergebnisse werden in die Cloud gesendet und, falls das Obst unreif ist, wird eine Benachrichtigung ausgegeben, damit das unreife Obst entfernt werden kann.
+Du musst ein System entwickeln, das Früchte erkennt, sobald sie auf dem Förderband eintreffen, sie fotografiert und mithilfe eines auf dem Edge-Gerät ausgeführten KI-Modells prüft. Die Ergebnisse werden dann zur Speicherung an die Cloud gesendet. Ist die Frucht unreif, wird eine Benachrichtigung ausgegeben, damit sie aussortiert werden kann.
 
 |   |   |
 | - | - |
-| **Dinge** | Detektor für Obst, das auf dem Förderband ankommt<br>Kamera zum Fotografieren und Klassifizieren des Obstes<br>Edge-Gerät, das den Klassifikator ausführt<br>Gerät zur Benachrichtigung über unreifes Obst |
-| **Erkenntnisse** | Entscheidung, die Reife des Obstes zu überprüfen<br>Speichern der Ergebnisse der Reifeklassifikation<br>Feststellen, ob eine Benachrichtigung über unreifes Obst erforderlich ist |
-| **Aktionen** | Senden eines Befehls an ein Gerät, um das Obst zu fotografieren und mit einem Bildklassifikator zu überprüfen<br>Senden eines Befehls an ein Gerät, um zu benachrichtigen, dass das Obst unreif ist |
+| **Dinge** | Detektor für Früchte, die auf dem Förderband eintreffen<br>Kamera zum Fotografieren und Klassifizieren der Früchte<br>Edge-Gerät, auf dem der Klassifikator ausgeführt wird<br>Gerät, das vor unreifen Früchten warnt |
+| **Erkenntnisse** | Entscheiden, ob die Frucht auf ihre Reife geprüft werden soll<br>Ergebnisse der Reifeklassifizierung speichern<br>Feststellen, ob vor unreifen Früchten gewarnt werden muss |
+| **Maßnahmen** | Einen Befehl an ein Gerät senden, um die Frucht zu fotografieren und mit einem Bildklassifikator zu prüfen<br>Einen Befehl an ein Gerät senden, damit es vor der unreifen Frucht warnt |
 
-### Prototyping Ihrer Anwendung
+### Prototyp deiner Anwendung erstellen
 
-![Eine Referenz-IoT-Architektur für die Obstqualitätsprüfung](../../../../../translated_images/de/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Eine Referenzarchitektur für die Qualitätsprüfung von Früchten](../../../../../translated_images/de/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
 Das obige Diagramm zeigt eine Referenzarchitektur für diese Prototypanwendung.
 
-* Ein IoT-Gerät mit einem Näherungssensor erkennt das Eintreffen von Obst. Es sendet eine Nachricht an die Cloud, dass Obst erkannt wurde.
-* Eine serverlose Anwendung in der Cloud sendet einen Befehl an ein anderes Gerät, um ein Foto zu machen und das Bild zu klassifizieren.
-* Ein IoT-Gerät mit einer Kamera macht ein Foto und sendet es an einen Bildklassifikator, der am Edge läuft. Die Ergebnisse werden dann an die Cloud gesendet.
-* Eine serverlose Anwendung in der Cloud speichert diese Informationen zur späteren Analyse, um zu sehen, welcher Prozentsatz des Obstes unreif ist. Wenn das Obst unreif ist, sendet es einen Befehl an ein anderes IoT-Gerät, um Fabrikarbeiter über unreifes Obst über eine LED zu benachrichtigen.
+* Ein IoT-Gerät mit einem Näherungssensor erkennt, wenn eine Frucht eintrifft. Es sendet eine Nachricht an die Cloud, um mitzuteilen, dass eine Frucht erkannt wurde.
+* Eine serverlose Anwendung in der Cloud sendet einen Befehl an ein anderes Gerät, ein Foto aufzunehmen und das Bild zu klassifizieren.
+* Ein IoT-Gerät mit Kamera nimmt ein Bild auf und sendet es an einen auf dem Edge-Gerät ausgeführten Bildklassifikator. Die Ergebnisse werden anschließend an die Cloud gesendet.
+* Eine serverlose Anwendung in der Cloud speichert diese Informationen zur späteren Analyse, damit der Anteil unreifer Früchte ermittelt werden kann. Ist die Frucht unreif, sendet sie einen Befehl an ein anderes IoT-Gerät, das die Fabrikmitarbeitenden über eine LED vor der unreifen Frucht warnt.
 
-> 💁 Diese gesamte IoT-Anwendung könnte als einzelnes Gerät implementiert werden, mit der gesamten Logik zum Starten der Bildklassifikation und Steuern der LED integriert. Es könnte einen IoT Hub nur verwenden, um die Anzahl der erkannten unreifen Früchte zu verfolgen und das Gerät zu konfigurieren. In dieser Lektion wird es erweitert, um die Konzepte für groß angelegte IoT-Anwendungen zu demonstrieren.
+> 💁 Diese gesamte IoT-Anwendung ließe sich auf einem einzigen Gerät implementieren, in das die gesamte Logik zum Starten der Bildklassifizierung und zur Steuerung der LED integriert ist. Ein IoT Hub könnte lediglich dazu dienen, die Anzahl der erkannten unreifen Früchte zu erfassen und das Gerät zu konfigurieren. In dieser Lektion wird die Anwendung erweitert, um die Konzepte für umfangreiche IoT-Anwendungen zu veranschaulichen.
 
-Für den Prototyp werden Sie all dies auf einem einzigen Gerät implementieren. Wenn Sie einen Mikrocontroller verwenden, verwenden Sie ein separates Edge-Gerät, um den Bildklassifikator auszuführen. Sie haben bereits die meisten Dinge gelernt, die Sie benötigen, um dies zu bauen.
+Für den Prototyp implementierst du all dies auf einem einzigen Gerät. Wenn du einen Mikrocontroller verwendest, brauchst du ein separates Edge-Gerät, auf dem der Bildklassifikator ausgeführt wird. Du hast bereits die meisten Kenntnisse erworben, die du für die Entwicklung benötigst.
 
-## Obstqualitätsprüfung durch einen Sensor auslösen
+## Fruchtqualitätsprüfung durch einen Sensor auslösen
 
-Das IoT-Gerät benötigt eine Art Auslöser, um anzuzeigen, wann Obst bereit ist, klassifiziert zu werden. Ein möglicher Auslöser wäre, zu messen, wann das Obst an der richtigen Position auf dem Förderband ist, indem der Abstand zu einem Sensor gemessen wird.
+Das IoT-Gerät benötigt einen Auslöser, der signalisiert, wann eine Frucht zur Klassifizierung bereit ist. Ein möglicher Auslöser wäre, zu messen, wann sich die Frucht an der richtigen Stelle auf dem Förderband befindet, indem der Abstand zu einem Sensor ermittelt wird.
 
-![Näherungssensoren senden Laserstrahlen zu Objekten wie Bananen und messen die Zeit, bis der Strahl zurückgeworfen wird](../../../../../translated_images/de/proximity-sensor.f5cd752c77fb62fe.webp)
+![Näherungssensoren senden Laserstrahlen zu Objekten wie Bananen und messen, wie lange es dauert, bis der Strahl zurückgeworfen wird](../../../../../translated_images/de/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Näherungssensoren können verwendet werden, um den Abstand vom Sensor zu einem Objekt zu messen. Sie senden normalerweise einen Strahl elektromagnetischer Strahlung wie einen Laserstrahl oder Infrarotlicht aus und erkennen dann die Strahlung, die von einem Objekt reflektiert wird. Die Zeit zwischen dem Senden des Laserstrahls und dem Zurückkommen des Signals kann verwendet werden, um den Abstand zum Sensor zu berechnen.
+Mit Näherungssensoren lässt sich der Abstand zwischen dem Sensor und einem Objekt messen. Sie senden üblicherweise einen Strahl elektromagnetischer Strahlung aus, etwa einen Laserstrahl oder Infrarotlicht, und erkennen dann die von einem Objekt zurückgeworfene Strahlung. Anhand der Zeit zwischen dem Aussenden des Laserstrahls und dem Eintreffen des zurückgeworfenen Signals lässt sich der Abstand zum Sensor berechnen.
 
-> 💁 Sie haben wahrscheinlich Näherungssensoren verwendet, ohne es zu wissen. Die meisten Smartphones schalten den Bildschirm aus, wenn Sie sie an Ihr Ohr halten, um zu verhindern, dass Sie versehentlich einen Anruf mit Ihrem Ohrläppchen beenden. Dies funktioniert mit einem Näherungssensor, der ein Objekt in der Nähe des Bildschirms während eines Anrufs erkennt und die Touch-Funktionen deaktiviert, bis das Telefon einen bestimmten Abstand entfernt ist.
+> 💁 Wahrscheinlich hast du schon Näherungssensoren verwendet, ohne es zu wissen. Bei den meisten Smartphones schaltet sich der Bildschirm aus, wenn du das Gerät ans Ohr hältst, damit du nicht versehentlich mit deinem Ohrläppchen einen Anruf beendest. Möglich macht das ein Näherungssensor: Während eines Anrufs erkennt er ein Objekt in der Nähe des Bildschirms und deaktiviert die Touch-Funktion, bis das Telefon wieder einen bestimmten Abstand entfernt ist.
 
-### Aufgabe - Obstqualitätsprüfung durch einen Abstandssensor auslösen
+### Aufgabe – Fruchtqualitätserkennung mithilfe eines Abstandssensors auslösen
 
-Arbeiten Sie die entsprechende Anleitung durch, um mit Ihrem IoT-Gerät ein Objekt mit einem Näherungssensor zu erkennen:
+Arbeite die passende Anleitung durch, um mit einem Näherungssensor und deinem IoT-Gerät ein Objekt zu erkennen:
 
-* [Arduino - Wio Terminal](wio-terminal-proximity.md)
-* [Einplatinencomputer - Raspberry Pi](pi-proximity.md)
-* [Einplatinencomputer - Virtuelles Gerät](virtual-device-proximity.md)
+* [Arduino – Wio Terminal](wio-terminal-proximity.md)
+* [Einplatinencomputer – Raspberry Pi](pi-proximity.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-proximity.md)
 
-## Daten für einen Obstqualitätsdetektor verwenden
+## Daten für einen Fruchtqualitätssensor
 
-Der Prototyp-Obstdetektor hat mehrere Komponenten, die miteinander kommunizieren.
+Der Prototyp des Fruchtsensors besteht aus mehreren Komponenten, die miteinander kommunizieren.
 
 ![Die Komponenten kommunizieren miteinander](../../../../../translated_images/de/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Ein Näherungssensor misst den Abstand zu einem Stück Obst und sendet dies an IoT Hub
-* Der Befehl zur Steuerung der Kamera kommt von IoT Hub zum Kameragerät
-* Die Ergebnisse der Bildklassifikation werden an IoT Hub gesendet
-* Der Befehl zur Steuerung einer LED zur Benachrichtigung über unreifes Obst wird von IoT Hub an das Gerät mit der LED gesendet
+* Ein Näherungssensor misst den Abstand zu einer Frucht und sendet diesen Wert an IoT Hub
+* Der Befehl zur Steuerung der Kamera wird von IoT Hub an das Kameragerät gesendet
+* Die Ergebnisse der Bildklassifizierung werden an IoT Hub gesendet
+* Der Befehl zur Steuerung einer LED, die bei unreifen Früchten warnt, wird von IoT Hub an das Gerät mit der LED gesendet
 
-Es ist sinnvoll, die Struktur dieser Nachrichten im Voraus zu definieren, bevor Sie die Anwendung entwickeln.
+Es ist sinnvoll, die Struktur dieser Nachrichten vorab festzulegen, bevor du mit der Entwicklung der Anwendung beginnst.
 
-> 💁 So ziemlich jeder erfahrene Entwickler hat irgendwann in seiner Karriere Stunden, Tage oder sogar Wochen damit verbracht, Fehler zu suchen, die durch Unterschiede in den gesendeten Daten im Vergleich zu den erwarteten Daten verursacht wurden.
+> 💁 Fast alle erfahrenen Entwicklerinnen und Entwickler haben irgendwann im Laufe ihrer Karriere Stunden, Tage oder sogar Wochen damit verbracht, Fehler zu suchen, die durch Abweichungen zwischen den gesendeten und den erwarteten Daten verursacht wurden.
 
-Zum Beispiel - wenn Sie Temperaturinformationen senden, wie würden Sie das JSON definieren? Sie könnten ein Feld namens `temperature` haben oder die übliche Abkürzung `temp` verwenden.
+Wenn du beispielsweise Temperaturdaten sendest, wie würdest du das JSON definieren? Du könntest ein Feld mit dem Namen `temperature`verwenden oder die übliche Abkürzung `temp`.
 
 ```json
 {
@@ -151,72 +152,78 @@ im Vergleich zu:
 }
 ```
 
-Sie müssen auch Einheiten berücksichtigen - ist die Temperatur in °C oder °F? Wenn Sie die Temperatur mit einem Verbrauchergerät messen und die Anzeigeeinheiten ändern, müssen Sie sicherstellen, dass die Einheiten, die an die Cloud gesendet werden, konsistent bleiben.
+Du musst auch die Einheiten berücksichtigen: Wird die Temperatur in °C oder °F angegeben? Wenn du die Temperatur mit einem Verbrauchergerät misst und dort die Anzeigeeinheiten geändert werden, musst du sicherstellen, dass die an die Cloud gesendeten Einheiten einheitlich bleiben.
 
-✅ Recherchieren Sie: Wie haben Probleme mit Einheiten dazu geführt, dass der $125 Millionen teure Mars Climate Orbiter abgestürzt ist?
+✅ Recherchiere: Wie führten Einheitenprobleme zum Absturz des $125 Millionen Dollar teuren Mars Climate Orbiters?
 
-Denken Sie über die Daten nach, die für den Obstqualitätsdetektor gesendet werden. Wie würden Sie jede Nachricht definieren? Wo würden Sie die Daten analysieren und Entscheidungen darüber treffen, welche Daten gesendet werden sollen?
+Überlege, welche Daten für den Fruchtqualitätssensor gesendet werden. Wie würdest du die einzelnen Nachrichten definieren? Wo würdest du die Daten analysieren und entscheiden, welche Daten gesendet werden sollen?
 
-Zum Beispiel - das Auslösen der Bildklassifikation mit dem Näherungssensor. Das IoT-Gerät misst den Abstand, aber wo wird die Entscheidung getroffen? Entscheidet das Gerät, dass das Obst nah genug ist, und sendet eine Nachricht, um IoT Hub zu sagen, dass die Klassifikation ausgelöst werden soll? Oder sendet es Näherungsmessungen und lässt IoT Hub entscheiden?
+Zum Beispiel: Auslösen der Bildklassifizierung mithilfe des Näherungssensors. Das IoT-Gerät misst den Abstand. Aber wo wird die Entscheidung getroffen? Entscheidet das Gerät, dass die Frucht nah genug ist, und sendet eine Nachricht, die IoT Hub zur Auslösung der Klassifizierung auffordert? Oder sendet es Abstandsmessungen, und IoT Hub trifft die Entscheidung?
 
-Die Antwort auf solche Fragen lautet: Es kommt darauf an. Jeder Anwendungsfall ist anders, weshalb Sie als IoT-Entwickler das System, das Sie entwickeln, verstehen müssen, wie es verwendet wird und welche Daten erfasst werden.
+Die Antwort auf solche Fragen lautet: Es kommt darauf an. Jeder Anwendungsfall ist anders. Deshalb musst du als IoT-Entwickler das System verstehen, das du entwickelst, wissen, wie es verwendet wird, und die erfassten Daten kennen.
 
-* Wenn die Entscheidung von IoT Hub getroffen wird, müssen Sie mehrere Abstandsmessungen senden.
-* Wenn Sie zu viele Nachrichten senden, erhöht dies die Kosten für IoT Hub und die benötigte Bandbreite Ihrer IoT-Geräte (insbesondere in einer Fabrik mit Millionen von Geräten). Es kann auch Ihr Gerät verlangsamen.
-* Wenn Sie die Entscheidung auf dem Gerät treffen, müssen Sie eine Möglichkeit zur Konfiguration des Geräts bereitstellen, um die Maschine fein abzustimmen.
+* Wenn die Entscheidung von IoT Hub getroffen wird, musst du mehrere Abstandsmessungen senden.
+* Wenn du zu viele Nachrichten sendest, steigen die Kosten für IoT Hub und der Bandbreitenbedarf deiner IoT-Geräte (insbesondere in einer Fabrik mit Millionen von Geräten). Außerdem kann sich dadurch dein Gerät verlangsamen.
+* Wenn du die Entscheidung auf dem Gerät triffst, musst du eine Möglichkeit bereitstellen, das Gerät zu konfigurieren und die Maschine fein abzustimmen.
 
 ## Entwicklergeräte zur Simulation mehrerer IoT-Geräte verwenden
 
-Um Ihren Prototyp zu erstellen, müssen Sie Ihr IoT-Entwicklungskit so verwenden, dass es wie mehrere Geräte funktioniert, Telemetrie sendet und auf Befehle reagiert.
+Für die Entwicklung deines Prototyps muss dein IoT-Entwicklungskit mehrere Geräte simulieren, Telemetriedaten senden und auf Befehle reagieren.
 
-### Simulation mehrerer IoT-Geräte auf einem Raspberry Pi oder virtueller IoT-Hardware
+### Mehrere IoT-Geräte auf einem Raspberry Pi oder einer virtuellen IoT-Hardware simulieren
 
-Wenn Sie einen Einplatinencomputer wie einen Raspberry Pi verwenden, können Sie mehrere Anwendungen gleichzeitig ausführen. Das bedeutet, dass Sie mehrere IoT-Geräte simulieren können, indem Sie mehrere Anwendungen erstellen, eine pro 'IoT-Gerät'. Beispielsweise können Sie jedes Gerät als separate Python-Datei implementieren und sie in verschiedenen Terminal-Sitzungen ausführen.
-💁 Beachten Sie, dass einige Hardware nicht funktioniert, wenn sie gleichzeitig von mehreren Anwendungen genutzt wird.
-### Simulation mehrerer Geräte auf einem Mikrocontroller
+Wenn du einen Einplatinencomputer wie einen Raspberry Pi verwendest, kannst du mehrere Anwendungen gleichzeitig ausführen. So kannst du mehrere IoT-Geräte simulieren, indem du mehrere Anwendungen erstellst, eine pro „IoT-Gerät“. Du kannst beispielsweise jedes Gerät als separate Python-Datei implementieren und die Dateien in verschiedenen Terminalsitzungen ausführen.
 
-Mikrocontroller sind komplizierter, wenn es darum geht, mehrere Geräte zu simulieren. Im Gegensatz zu Einplatinencomputern können Sie nicht mehrere Anwendungen gleichzeitig ausführen. Stattdessen müssen Sie die gesamte Logik für alle separaten IoT-Geräte in einer einzigen Anwendung integrieren.
+> 💁 Beachte, dass manche Hardware nicht funktioniert, wenn mehrere Anwendungen gleichzeitig darauf zugreifen.
 
-Einige Vorschläge, um diesen Prozess zu erleichtern, sind:
+### Mehrere Geräte auf einem Mikrocontroller simulieren
 
-* Erstellen Sie eine oder mehrere Klassen pro IoT-Gerät – zum Beispiel Klassen wie `DistanceSensor`, `ClassifierCamera`, `LEDController`. Jede Klasse kann ihre eigenen `setup`- und `loop`-Methoden haben, die von den Hauptfunktionen `setup` und `loop` aufgerufen werden.
+Mehrere Geräte auf Mikrocontrollern zu simulieren ist komplizierter. Anders als bei Einplatinencomputern kannst du nicht mehrere Anwendungen gleichzeitig ausführen. Stattdessen musst du die gesamte Logik für alle einzelnen IoT-Geräte in einer einzigen Anwendung unterbringen.
+
+Einige Vorschläge, um diesen Prozess zu vereinfachen:
+
+* Erstellen Sie eine oder mehrere Klassen pro IoT-Gerät – zum Beispiel Klassen mit den Namen `DistanceSensor`, `ClassifierCamera`, `LEDController`. Jede kann eigene `setup` und `loop` -Methoden haben, die von der Haupt- `setup` und `loop` -Funktionen aufgerufen werden.
 * Verarbeiten Sie Befehle an einer zentralen Stelle und leiten Sie sie bei Bedarf an die entsprechende Geräteklasse weiter.
-* In der Haupt-`loop`-Funktion müssen Sie das Timing für jedes Gerät berücksichtigen. Wenn Sie beispielsweise eine Geräteklasse haben, die alle 10 Sekunden verarbeitet werden muss, und eine andere, die jede Sekunde verarbeitet werden muss, verwenden Sie in Ihrer Haupt-`loop`-Funktion eine Verzögerung von 1 Sekunde. Jeder `loop`-Aufruf löst den relevanten Code für das Gerät aus, das jede Sekunde verarbeitet werden muss. Verwenden Sie einen Zähler, um jede Schleife zu zählen, und verarbeiten Sie das andere Gerät, wenn der Zähler 10 erreicht (und setzen Sie den Zähler danach zurück).
+* In der Haupt- `loop` Funktion müssen Sie die Zeitsteuerung für jedes einzelne Gerät berücksichtigen. Wenn Sie beispielsweise eine Geräteklasse haben, die alle 10 Sekunden etwas verarbeiten muss, und eine andere, die alle 1 Sekunde etwas verarbeiten muss, verwenden Sie in Ihrer Haupt- `loop` Funktion eine Verzögerung von 1 Sekunde. Jeder `loop` -Aufruf löst den entsprechenden Code für das Gerät aus, das jede Sekunde etwas verarbeiten muss. Verwenden Sie einen Zähler, um jede Schleife mitzuzählen, und verarbeiten Sie das andere Gerät, sobald der Zähler 10 erreicht (und setzen Sie den Zähler anschließend zurück).
 
-## Übergang zur Produktion
+## Übergang zum Produktivbetrieb
 
-Der Prototyp bildet die Grundlage für ein endgültiges Produktionssystem. Einige der Unterschiede, wenn Sie in die Produktion übergehen, wären:
+Der Prototyp bildet die Grundlage für ein fertiges Produktionssystem. Zu den möglichen Änderungen beim Übergang zum Produktivbetrieb gehören:
 
-* Robuste Komponenten – Verwendung von Hardware, die für die Belastungen in einer Fabrik wie Lärm, Hitze, Vibrationen und Stress ausgelegt ist.
-* Interne Kommunikation – Einige Komponenten würden direkt miteinander kommunizieren, um den Umweg über die Cloud zu vermeiden, und nur Daten zur Speicherung in die Cloud senden. Wie dies umgesetzt wird, hängt von der Fabrikstruktur ab, entweder durch direkte Kommunikation oder durch Ausführung eines Teils des IoT-Dienstes am Edge mithilfe eines Gateway-Geräts.
-* Konfigurationsoptionen – Jede Fabrik und jeder Anwendungsfall ist unterschiedlich, daher muss die Hardware konfigurierbar sein. Beispielsweise muss der Näherungssensor möglicherweise verschiedene Früchte in unterschiedlichen Entfernungen erkennen. Anstatt die Entfernung, die die Klassifizierung auslöst, fest zu codieren, sollte dies über die Cloud konfigurierbar sein, beispielsweise mithilfe eines Device Twin.
-* Automatisierte Fruchtentfernung – Anstelle einer LED, die anzeigt, dass eine Frucht unreif ist, würden automatisierte Geräte diese entfernen.
+* Robuste Komponenten – Verwendung von Hardware, die dafür ausgelegt ist, Lärm, Hitze, Vibrationen und Belastungen in einer Fabrik standzuhalten.
+* Interne Kommunikation – Einige Komponenten würden direkt miteinander kommunizieren und so den Umweg über die Cloud vermeiden. Daten würden nur zur Speicherung an die Cloud gesendet. Wie dies umgesetzt wird, hängt von der Einrichtung der Fabrik ab: entweder durch direkte Kommunikation oder indem ein Teil des IoT-Dienstes mithilfe eines Gateway-Geräts am Netzwerkrand ausgeführt wird.
+* Konfigurationsoptionen – Jede Fabrik und jeder Anwendungsfall ist anders, daher müsste die Hardware konfigurierbar sein. Beispielsweise muss der Näherungssensor möglicherweise verschiedene Früchte in unterschiedlichen Entfernungen erkennen. Anstatt die Entfernung, bei der die Klassifizierung ausgelöst wird, fest im Code zu hinterlegen, sollte sie beispielsweise über die Cloud konfigurierbar sein, etwa mithilfe eines Gerätezwillings.
+* Automatisierte Entfernung von Früchten – Anstatt mit einer LED anzuzeigen, dass eine Frucht unreif ist, würden automatisierte Geräte sie entfernen.
 
-✅ Recherchieren Sie: In welchen anderen Aspekten würden sich Produktionsgeräte von Entwicklerkits unterscheiden?
+✅ Recherchieren Sie: Worin unterscheiden sich Produktionsgeräte sonst noch von Entwicklerkits?
 
 ---
 
 ## 🚀 Herausforderung
 
-In dieser Lektion haben Sie einige der Konzepte gelernt, die Sie benötigen, um ein IoT-System zu entwerfen. Denken Sie an die vorherigen Projekte zurück. Wie passen diese in die oben gezeigte Referenzarchitektur?
+In dieser Lektion haben Sie einige Konzepte kennengelernt, die Sie für die Architektur eines IoT-Systems benötigen. Denken Sie an die vorherigen Projekte zurück. Wie würden sie in die oben gezeigte Referenzarchitektur passen?
 
-Wählen Sie eines der bisherigen Projekte aus und überlegen Sie sich das Design einer komplexeren Lösung, die mehrere Fähigkeiten zusammenführt, die über das hinausgehen, was in den Projekten behandelt wurde. Zeichnen Sie die Architektur und denken Sie an alle Geräte und Dienste, die Sie benötigen würden.
+Wählen Sie eines der bisherigen Projekte aus und überlegen Sie, wie eine komplexere Lösung aussehen könnte, die mehrere Funktionen vereint, die über die in den Projekten behandelten hinausgehen. Zeichnen Sie die Architektur und überlegen Sie, welche Geräte und Dienste Sie benötigen würden.
 
-Beispiel: Ein Fahrzeugverfolgungsgerät, das GPS mit Sensoren kombiniert, um Dinge wie Temperaturen in einem Kühltransporter, Motor-Ein- und Ausschaltzeiten und die Identität des Fahrers zu überwachen. Welche Geräte sind beteiligt, welche Dienste werden benötigt, welche Daten werden übertragen und welche Sicherheits- und Datenschutzaspekte müssen berücksichtigt werden?
+Zum Beispiel ein Fahrzeugortungsgerät, das GPS mit Sensoren kombiniert, um Dinge wie die Temperatur in einem Kühlfahrzeug, die Betriebszeiten des Motors und die Identität des Fahrers zu überwachen. Welche Geräte und Dienste sind beteiligt, welche Daten werden übertragen und welche Sicherheits- und Datenschutzaspekte sind zu berücksichtigen?
 
-## Quiz nach der Vorlesung
+## Quiz nach der Lektion
 
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Überprüfung & Selbststudium
+## Wiederholung und Selbststudium
 
-* Lesen Sie mehr über IoT-Architekturen in der [Azure IoT Referenzarchitektur-Dokumentation auf Microsoft Docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Lesen Sie mehr über Device Twins in der [Dokumentation zu Device Twins in IoT Hub auf Microsoft Docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Lesen Sie über OPC-UA, ein Kommunikationsprotokoll für Maschinen in der industriellen Automatisierung, auf der [OPC-UA-Seite auf Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Lesen Sie mehr über IoT-Architektur in der [Dokumentation zur Azure-IoT-Referenzarchitektur auf Microsoft Learn](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Lesen Sie mehr über Gerätezwillinge in der Dokumentation [„Gerätezwillinge in IoT Hub verstehen und verwenden“ auf Microsoft Learn](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Lesen Sie auf der folgenden Seite mehr über OPC-UA, ein Maschinenkommunikationsprotokoll für die industrielle Automatisierung: [OPC-UA-Seite auf Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Aufgabe
 
-[Erstellen Sie einen Fruchtqualitätsdetektor](assignment.md)
+[Erstellen Sie einen Qualitätsdetektor für Früchte](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

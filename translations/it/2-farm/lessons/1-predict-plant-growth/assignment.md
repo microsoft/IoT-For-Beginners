@@ -1,22 +1,22 @@
-# Visualizza i dati GDD utilizzando un Jupyter Notebook
+# Visualizzare i dati GDD usando un Jupyter Notebook
 
 ## Istruzioni
 
-In questa lezione hai raccolto dati GDD utilizzando un sensore IoT. Per ottenere buoni dati GDD, è necessario raccogliere dati per più giorni. Per aiutarti a visualizzare i dati sulla temperatura e calcolare i GDD, puoi utilizzare strumenti come [Jupyter Notebooks](https://jupyter.org) per analizzare i dati.
+In questa lezione hai raccolto dati GDD usando un sensore IoT. Per ottenere dati GDD affidabili, devi raccogliere dati per più giorni. Per visualizzare i dati della temperatura e calcolare i GDD, puoi usare strumenti come [Jupyter Notebooks](https://jupyter.org) per analizzare i dati.
 
-Inizia raccogliendo dati per alcuni giorni. Dovrai assicurarti che il codice del tuo server sia in esecuzione per tutto il tempo in cui il tuo dispositivo IoT è attivo, regolando le impostazioni di gestione dell'alimentazione o utilizzando qualcosa come [questo script Python per mantenere attivo il sistema](https://github.com/jaqsparow/keep-system-active).
+Inizia raccogliendo dati per alcuni giorni. Dovrai assicurarti che il codice del server sia sempre in esecuzione mentre il dispositivo IoT è attivo, modificando le impostazioni di gestione dell'alimentazione oppure eseguendo qualcosa come [questo script Python per mantenere attivo il sistema](https://github.com/jaqsparow/keep-system-active).
 
-Una volta che hai i dati sulla temperatura, puoi utilizzare il Jupyter Notebook in questo repository per visualizzarli e calcolare i GDD. I Jupyter Notebook combinano codice e istruzioni in blocchi chiamati *celle*, spesso con codice in Python. Puoi leggere le istruzioni, quindi eseguire ogni blocco di codice, uno alla volta. Puoi anche modificare il codice. In questo notebook, ad esempio, puoi modificare la temperatura base utilizzata per calcolare i GDD per la tua pianta.
+Una volta raccolti i dati sulla temperatura, puoi usare il Jupyter Notebook in questo repository per visualizzarli e calcolare i GDD. I notebook Jupyter combinano codice e istruzioni in blocchi chiamati *celle*, spesso contenenti codice Python. Puoi leggere le istruzioni e poi eseguire ogni blocco di codice, uno alla volta. Puoi anche modificare il codice. Per esempio, in questo notebook puoi modificare la temperatura di base usata per calcolare i GDD della tua pianta.
 
 1. Crea una cartella chiamata `gdd-calculation`
 
-1. Scarica il file [gdd.ipynb](../../../../../2-farm/lessons/1-predict-plant-growth/code-notebook/gdd.ipynb) e copialo nella cartella `gdd-calculation`.
+1. Scarica il [gdd.ipynb](./code-notebook/gdd.ipynb) file e copialo nella `gdd-calculation` cartella.
 
-1. Copia il file `temperature.csv` creato dal server MQTT.
+1. Copia il `temperature.csv` file creato dal server MQTT
 
-1. Crea un nuovo ambiente virtuale Python nella cartella `gdd-calculation`.
+1. Crea un nuovo ambiente virtuale Python nella `gdd-calculation` cartella.
 
-1. Installa alcuni pacchetti pip per i Jupyter Notebook, insieme alle librerie necessarie per gestire e rappresentare graficamente i dati:
+1. Installa alcuni pacchetti pip per i notebook Jupyter, insieme alle librerie necessarie per gestire e tracciare i dati:
 
     ```sh
     pip install --upgrade pip
@@ -25,22 +25,26 @@ Una volta che hai i dati sulla temperatura, puoi utilizzare il Jupyter Notebook 
     pip install jupyter
     ```
 
-1. Esegui il notebook in Jupyter:
+1. Avvia il notebook in Jupyter:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter si avvierà e aprirà il notebook nel tuo browser. Segui le istruzioni nel notebook per visualizzare le temperature misurate e calcolare i gradi giorno di crescita.
+    Jupyter si avvierà e aprirà il notebook nel browser. Segui le istruzioni nel notebook per visualizzare le temperature misurate e calcolare i gradi giorno di crescita.
 
-    ![Il jupyter notebook](../../../../../translated_images/it/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/it/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Rubrica
+## Criteri di valutazione
 
-| Criteri | Esemplare | Adeguato | Da Migliorare |
-| -------- | --------- | -------- | ------------- |
-| Raccolta dati | Raccogli almeno 2 giorni completi di dati | Raccogli almeno 1 giorno completo di dati | Raccogli alcuni dati |
-| Calcolo GDD | Esegui con successo il notebook e calcola i GDD | Esegui con successo il notebook | Non riesci a eseguire il notebook |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Acquisizione dei dati | Acquisire almeno 2 giorni completi di dati | Acquisire almeno 1 giorno completo di dati | Acquisire alcuni dati |
+| Calcolo dei GDD | Eseguire correttamente il notebook e calcolare i GDD | Eseguire correttamente il notebook | Impossibile eseguire il notebook |
 
-**Disclaimer (Avviso di esclusione di responsabilità)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

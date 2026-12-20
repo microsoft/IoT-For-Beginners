@@ -1,36 +1,36 @@
-# Bedien je nachtlampje via het internet - Virtuele IoT-hardware en Raspberry Pi
+# Bedien je nachtlampje via internet - virtuele IoT-hardware en Raspberry Pi
 
-In dit deel van de les stuur je telemetrie met lichtniveaus van je Raspberry Pi of virtuele IoT-apparaat naar een MQTT-broker.
+In dit deel van de les verstuur je telemetrie met lichtniveaus vanaf je Raspberry Pi of virtuele IoT-apparaat naar een MQTT-broker.
 
 ## Telemetrie publiceren
 
-De volgende stap is om een JSON-document met telemetrie te maken en dit naar de MQTT-broker te sturen.
+De volgende stap is een JSON-document met telemetrie maken en dit naar de MQTT-broker versturen.
 
-### Taak
+### Opdracht
 
 Publiceer telemetrie naar de MQTT-broker.
 
-1. Open het nachtlampproject in VS Code.
+1. Open het nachtlampjesproject in VS Code.
 
-1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving uitvoert. Als je een Raspberry Pi gebruikt, werk je niet met een virtuele omgeving.
+1. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de terminal de virtuele omgeving uitvoert. Als je een Raspberry Pi gebruikt, gebruik je geen virtuele omgeving.
 
-1. Voeg de volgende import toe aan de bovenkant van het bestand `app.py`:
+1. Voeg de volgende import toe bovenaan het `app.py` bestand:
 
     ```python
     import json
     ```
 
-    De bibliotheek `json` wordt gebruikt om de telemetrie te coderen als een JSON-document.
+    De `json` bibliotheek wordt gebruikt om de telemetrie als een JSON-document te coderen.
 
-1. Voeg het volgende toe na de declaratie van `client_name`:
+1. Voeg het volgende toe na de `client_name` declaratie:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    De `client_telemetry_topic` is het MQTT-topic waar het apparaat lichtniveaus naar zal publiceren.
+    Het `client_telemetry_topic` is het MQTT-onderwerp waarop het apparaat lichtniveaus publiceert.
 
-1. Vervang de inhoud van de `while True:`-lus aan het einde van het bestand door het volgende:
+1. Vervang de inhoud van de `while True:` lus aan het einde van het bestand door het volgende:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Publiceer telemetrie naar de MQTT-broker.
         time.sleep(5)
     ```
 
-    Deze code verpakt het lichtniveau in een JSON-document en publiceert het naar de MQTT-broker. Vervolgens wordt er een pauze ingelast om de frequentie van de verzonden berichten te verminderen.
+    Deze code verpakt het lichtniveau in een JSON-document en publiceert dit naar de MQTT-broker. Daarna wacht de code even om de frequentie waarmee berichten worden verstuurd te verlagen.
 
-1. Voer de code uit op dezelfde manier als je de code uit het vorige deel van de opdracht hebt uitgevoerd. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en LED op de juiste pinnen zijn aangemaakt.
+1. Voer de code op dezelfde manier uit als de code uit het vorige deel van de opdracht. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de lichtsensor en led op de juiste pinnen zijn aangemaakt.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Publiceer telemetrie naar de MQTT-broker.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) of de map [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi).
+> 💁 Je vindt deze code in de map [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) of in de map [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) .
 
-😀 Je hebt met succes telemetrie vanaf je apparaat verzonden.
+😀 Je hebt met succes telemetrie vanaf je apparaat verstuurd.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

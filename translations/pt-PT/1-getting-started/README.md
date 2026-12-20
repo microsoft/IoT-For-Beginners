@@ -1,19 +1,23 @@
-# Introdução ao IoT
+# Introdução à IoT
 
-Nesta secção do currículo, será introduzido ao Internet das Coisas (IoT) e aprenderá os conceitos básicos, incluindo a criação do seu primeiro projeto 'Hello World' de IoT conectado à nuvem. Este projeto é uma luz noturna que se acende à medida que os níveis de luz medidos por um sensor diminuem.
+Nesta secção do currículo, ficará a conhecer a Internet das Coisas e aprenderá os conceitos básicos, incluindo a criação do seu primeiro projeto de IoT «Hello World», ligado à nuvem. Este projeto é uma luz de presença que se acende quando os níveis de luz medidos por um sensor diminuem.
 
-![O LED conectado ao WIO a ligar e desligar conforme os níveis de luz mudam](../../../images/wio-running-assignment-1-1.gif)
+![O LED ligado ao WIO a acender-se e a apagar-se à medida que o nível de luz muda](../../../images/wio-running-assignment-1-1.gif)
 
 ## Tópicos
 
-1. [Introdução ao IoT](lessons/1-introduction-to-iot/README.md)
-1. [Uma análise mais aprofundada do IoT](lessons/2-deeper-dive/README.md)
-1. [Interagir com o mundo físico usando sensores e atuadores](lessons/3-sensors-and-actuators/README.md)
-1. [Conectar o seu dispositivo à Internet](lessons/4-connect-internet/README.md)
+1. [Introdução à IoT](lessons/1-introduction-to-iot/README.md)
+1. [Uma análise mais aprofundada da IoT](lessons/2-deeper-dive/README.md)
+1. [Interaja com o mundo físico através de sensores e atuadores](lessons/3-sensors-and-actuators/README.md)
+1. [Ligue o seu dispositivo à Internet](lessons/4-connect-internet/README.md)
 
 ## Créditos
 
 Todas as lições foram escritas com ♥️ por [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

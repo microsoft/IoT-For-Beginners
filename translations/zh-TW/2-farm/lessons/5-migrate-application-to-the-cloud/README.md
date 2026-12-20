@@ -1,12 +1,13 @@
-# 將您的應用程式邏輯遷移到雲端
+# 將應用程式邏輯遷移至雲端
 
-![本課程的手繪筆記概覽](../../../../../translated_images/zh-TW/lesson-9.dfe99c8e891f48e1.webp)
+![本課程的圖解筆記總覽](../../../../../translated_images/zh-TW/lesson-9.dfe99c8e891f48e1.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 圖解筆記由 [Nitya Narasimhan 繪製](https://github.com/nitya)。點擊圖片可檢視較大版本。
 
-本課程是 [IoT for Beginners Project 2 - Digital Agriculture 系列](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) 的一部分，由 [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) 提供。
 
-[![使用無伺服器代碼控制您的 IoT 設備](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+本課程是以下系列課程的一部分 [IoT for Beginners 專案 2：數位農業系列](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) ，由 [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+
+[![使用無伺服器程式碼控制 IoT 裝置](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
 ## 課前測驗
 
@@ -14,99 +15,99 @@
 
 ## 簡介
 
-在上一課中，您學習了如何將植物土壤濕度監測和繼電器控制連接到基於雲端的 IoT 服務。下一步是將控制繼電器定時的伺服器代碼移至雲端。在本課中，您將學習如何使用無伺服器函數來完成此操作。
+在上一課中，你學會如何將植物土壤濕度監測和繼電器控制連線至雲端 IoT 服務。接下來要將控制繼電器計時的伺服器程式碼移至雲端。在本課中，你將學習如何使用無伺服器函式來完成這項工作。
 
-本課將涵蓋以下內容：
+本課將涵蓋：
 
-* [什麼是無伺服器？](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [建立無伺服器應用程式](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [建立 IoT Hub 事件觸發器](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [從無伺服器代碼發送直接方法請求](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [將您的無伺服器代碼部署到雲端](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [什麼是無伺服器？](#what-is-serverless)
+* [建立無伺服器應用程式](#create-a-serverless-application)
+* [建立 IoT Hub 事件觸發程序](#create-an-iot-hub-event-trigger)
+* [從無伺服器程式碼傳送直接方法要求](#send-direct-method-requests-from-serverless-code)
+* [將無伺服器程式碼部署至雲端](#deploy-your-serverless-code-to-the-cloud)
 
 ## 什麼是無伺服器？
 
-無伺服器，或稱無伺服器計算，是指在雲端中創建小型代碼塊，這些代碼會根據不同類型的事件執行。當事件發生時，您的代碼會被執行，並接收有關該事件的數據。這些事件可以來自多種來源，包括網頁請求、放入佇列的消息、數據庫中數據的變更，或 IoT 設備發送到 IoT 服務的消息。
+無伺服器（或稱無伺服器運算）是指建立小型程式碼區塊，並在雲端中因應不同類型的事件執行。事件發生時，程式碼便會執行，並取得事件的相關資料。事件可能來自各種來源，包括 Web 要求、佇列中的訊息、資料庫中的資料變更，或 IoT 裝置傳送至 IoT 服務的訊息。
 
-![事件從 IoT 服務發送到無伺服器服務，所有事件同時由多個函數處理](../../../../../translated_images/zh-TW/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![從 IoT 服務傳送至無伺服器服務的事件，會由多個函式同時處理](../../../../../translated_images/zh-TW/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 如果您之前使用過數據庫觸發器，可以將其視為類似的概念，即代碼因事件（如插入一行）而觸發。
+> 💁 如果你之前用過資料庫觸發程序，可以把它想成類似的概念：程式碼會因插入資料列等事件而觸發。
 
-![當多個事件同時發生時，無伺服器服務會擴展以同時處理所有事件](../../../../../translated_images/zh-TW/serverless-scaling.f8c769adf0413fd1.webp)
+![同時傳送大量事件時，無伺服器服務會擴充規模，讓所有事件都能同時處理](../../../../../translated_images/zh-TW/serverless-scaling.f8c769adf0413fd1.webp)
 
-您的代碼僅在事件發生時執行，其他時間不會保持活躍。事件發生時，您的代碼會被加載並執行。這使得無伺服器具有很高的可擴展性——如果同時發生多個事件，雲端提供商可以根據需要同時運行多個函數，分配到可用的伺服器上。其缺點是，如果需要在事件之間共享信息，則需要將其存儲在數據庫等地方，而不是內存中。
+只有在事件發生時才會執行程式碼，其他時間不會讓程式碼持續運作。事件發生後，程式碼會載入並執行。這讓無伺服器架構具有高度擴充性：如果許多事件同時發生，雲端供應商就能在可用的伺服器上，依需求同時執行多個函式。缺點是，如果你需要在不同事件之間共用資訊，就必須將資訊儲存在資料庫等位置，而不是存在記憶體中。
 
-您的代碼以函數的形式編寫，並將事件的詳細信息作為參數傳遞。您可以使用多種程式語言來編寫這些無伺服器函數。
+你的程式碼會撰寫成函式，並以事件詳細資料作為參數。你可以使用多種程式語言撰寫這些無伺服器函式。
 
-> 🎓 無伺服器也被稱為「函數即服務」（Functions as a Service，FaaS），因為每個事件觸發器都以代碼中的函數形式實現。
+> 🎓 無伺服器也稱為函式即服務 (FaaS) 因為每個事件觸發程序都是以程式碼中的函式實作。
 
-儘管名稱是「無伺服器」，但實際上仍然使用伺服器。這個名稱的由來是因為作為開發者，您不需要關心運行代碼所需的伺服器，您只需關心代碼是否能根據事件執行。雲端提供商有一個無伺服器*運行時*，負責管理伺服器分配、網絡、存儲、CPU、內存以及運行代碼所需的一切。這種模式意味著您無法按伺服器付費，因為並沒有特定的伺服器。相反，您按代碼運行的時間和使用的內存量付費。
+儘管名稱如此，無伺服器架構實際上仍會使用伺服器。之所以這樣命名，是因為身為開發人員，你不必在意執行程式碼所需的伺服器，只需關注程式碼能否因應事件執行。雲端供應商會提供無伺服器 <em>執行階段</em> 負責管理伺服器、網路、儲存空間、CPU、記憶體，以及執行程式碼所需的一切資源。採用這種模式時，你無法依伺服器付費，因為沒有專屬伺服器。取而代之的是，你只需依程式碼執行時間和使用的記憶體量付費。
 
-> 💰 無伺服器是運行雲端代碼最便宜的方式之一。例如，在撰寫本文時，一家雲端提供商允許所有無伺服器函數每月執行總計 1,000,000 次，超過後每 1,000,000 次執行收費 0.20 美元。當您的代碼未運行時，您不需要支付任何費用。
+> 💰 無伺服器是雲端中最便宜的程式碼執行方式之一。例如，在撰寫本文時，某家雲端供應商每月允許所有無伺服器函式合計執行 1,000,000 次，超過後才開始收費，費用為 US$每執行 1,000,000 次收取 0.20 美元。程式碼未執行時，你不必付費。
 
-作為 IoT 開發者，無伺服器模型非常理想。您可以編寫一個函數，當任何連接到雲端 IoT 服務的 IoT 設備發送消息時，該函數會被調用。您的代碼將處理所有發送的消息，但僅在需要時運行。
+對 IoT 開發人員來說，無伺服器模式非常理想。你可以撰寫一個函式，在連線至雲端 IoT 服務的任何 IoT 裝置傳送訊息時呼叫。程式碼會處理所有傳送的訊息，但只會在需要時執行。
 
-✅ 回顧您之前編寫的伺服器代碼，該代碼通過 MQTT 接收消息。這段代碼如何在雲端使用無伺服器運行？您認為需要如何修改代碼以支持無伺服器計算？
+✅ 回想一下你撰寫的伺服器端程式碼，它會透過 MQTT 接聽訊息。這段程式碼如何在雲端以無伺服器方式執行？你認為要如何修改程式碼才能支援無伺服器運算？
 
-> 💁 無伺服器模型正在擴展到其他雲端服務，不僅僅是運行代碼。例如，雲端中有無伺服器數據庫，使用無伺服器定價模型，按對數據庫的請求次數（如查詢或插入）付費，通常基於完成請求所需的工作量定價。例如，根據主鍵選擇一行的操作成本低於執行多表聯接並返回數千行的複雜操作。
+> 💁 除了執行程式碼，無伺服器模式也逐漸應用於其他雲端服務。例如，雲端提供無伺服器資料庫，採用無伺服器計價模式，依對資料庫執行的要求付費，例如查詢或插入資料，通常依處理要求所需的工作量計價。例如，使用主索引鍵選取單一資料列的費用，會低於連接多個資料表並傳回數千筆資料的複雜作業。
 
 ## 建立無伺服器應用程式
 
-Microsoft 的無伺服器計算服務稱為 Azure Functions。
+Microsoft 的無伺服器運算服務稱為 Azure Functions。
 
 ![Azure Functions 標誌](../../../../../translated_images/zh-TW/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-以下短片概述了 Azure Functions：
+下方的短片介紹了 Azure Functions
 
-[![Azure Functions 概述影片](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Azure Functions 介紹影片](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
 > 🎥 點擊上方圖片觀看影片
 
-✅ 花點時間研究並閱讀 [Microsoft Azure Functions 文件](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn)中的 Azure Functions 概述。
+✅ 花點時間研究並閱讀 [Microsoft Azure Functions 文件](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-要編寫 Azure Functions，您需要選擇一種程式語言來創建 Azure Functions 應用程式。Azure Functions 原生支持 Python、JavaScript、TypeScript、C#、F#、Java 和 Powershell。在本課中，您將學習如何使用 Python 編寫 Azure Functions 應用程式。
+Azure Functions 概觀。若要撰寫 Azure Functions，請先使用你選擇的語言建立 Azure Functions 應用程式。Azure Functions 預設支援 Python、JavaScript、TypeScript、C#、F#、Java 和 Powershell。本課將教你如何使用 Python 撰寫 Azure Functions 應用程式。
 
-> 💁 Azure Functions 還支持自定義處理器，因此您可以使用任何支持 HTTP 請求的語言編寫函數，包括像 COBOL 這樣的舊語言。
+> 💁 Azure Functions 也支援自訂處理常式，因此你可以使用任何支援 HTTP 要求的語言撰寫函式，包括 COBOL 等較舊的語言。
 
-Functions 應用程式由一個或多個*觸發器*組成——這些觸發器是響應事件的函數。您可以在一個 Functions 應用程式中包含多個觸發器，這些觸發器共享通用的配置。例如，您的 Functions 應用程式的配置文件中可以包含 IoT Hub 的連接詳細信息，應用程式中的所有函數都可以使用這些詳細信息來連接並監聽事件。
+Functions 應用程式由一或多個 <em>觸發程序</em> 組成，也就是會因應事件的函式。一個 Functions 應用程式中可以有多個觸發程序，並共用相同的設定。例如，在 Functions 應用程式的設定檔中，你可以加入 IoT Hub 的連線詳細資料，讓應用程式中的所有函式都能使用這些資料來連線並接聽事件。
 
-### 任務 - 安裝 Azure Functions 工具
+### 工作 - 安裝 Azure Functions 工具
 
-> 在撰寫本文時，Azure Functions 的代碼工具在 Apple Silicon 上對 Python 專案的支持尚不完全。您需要使用基於 Intel 的 Mac、Windows PC 或 Linux PC。
+> 撰寫本文時，Azure Functions 程式碼工具尚未完全支援搭配 Python 專案在 Apple Silicon 上運作。你需要改用 Intel 處理器的 Mac、Windows 電腦或 Linux 電腦。
 
-Azure Functions 的一大特點是您可以在本地運行它們。與雲端中使用的運行時相同的運行時可以在您的電腦上運行，允許您編寫響應 IoT 消息的代碼並在本地運行。您甚至可以在處理事件時調試代碼。一旦您對代碼感到滿意，就可以將其部署到雲端。
+Azure Functions 的一項優點是可以在本機執行。雲端使用的相同執行階段也能在你的電腦上執行，讓你撰寫可回應 IoT 訊息的程式碼，並在本機執行。你甚至可以在處理事件時偵錯程式碼。程式碼確認沒問題後，就可以部署至雲端。
 
-Azure Functions 工具以 CLI 的形式提供，稱為 Azure Functions Core Tools。
+Azure Functions 工具以 CLI 形式提供，稱為 Azure Functions Core Tools。
 
-1. 按照 [Azure Functions Core Tools 文件](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)中的說明安裝 Azure Functions Core Tools。
+1. 請依照以下文件中的指示安裝 Azure Functions Core Tools： [Azure Functions Core Tools 文件](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. 安裝 VS Code 的 Azure Functions 擴展。此擴展提供創建、調試和部署 Azure Functions 的支持。請參考 [Azure Functions 擴展文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions)了解如何在 VS Code 中安裝此擴展。
+1. 安裝 VS Code 的 Azure Functions 擴充功能。此擴充功能提供建立、偵錯及部署 Azure Functions 的支援。請參閱 [Azure Functions 擴充功能文件](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) 以瞭解如何在 VS Code 中安裝此擴充功能。
 
-當您將 Azure Functions 應用程式部署到雲端時，它需要使用少量雲端存儲來存儲應用程式文件和日誌文件等內容。當您在本地運行 Functions 應用程式時，仍然需要連接到雲端存儲，但可以使用名為 [Azurite](https://github.com/Azure/Azurite) 的存儲模擬器代替實際的雲端存儲。這個模擬器在本地運行，但表現得像雲端存儲。
+將 Azure Functions 應用程式部署至雲端時，需要使用少量的雲端儲存空間來存放應用程式檔案和記錄檔等資料。在本機執行 Functions 應用程式時，你仍需要連線至雲端儲存空間，但可以改用名為 [Azurite](https://github.com/Azure/Azurite)的儲存體模擬器，而非實際的雲端儲存空間。它會在本機執行，但運作方式與雲端儲存空間相同。
 
-> 🎓 在 Azure 中，Azure Functions 使用的存儲是一個 Azure Storage 帳戶。這些帳戶可以存儲文件、Blob、表中的數據或佇列中的數據。您可以在多個應用程式之間共享一個存儲帳戶，例如 Functions 應用程式和 Web 應用程式。
+> 🎓 在 Azure 中，Azure Functions 使用的儲存體是 Azure Storage 帳戶。這些帳戶可以儲存檔案、Blob、資料表中的資料或佇列中的資料。多個應用程式可以共用一個儲存體帳戶，例如 Functions 應用程式和 Web 應用程式。
 
-1. Azurite 是一個 Node.js 應用程式，因此您需要安裝 Node.js。您可以在 [Node.js 官網](https://nodejs.org/)上找到下載和安裝說明。如果您使用的是 Mac，也可以從 [Homebrew](https://formulae.brew.sh/formula/node) 安裝。
+1. Azurite 是 Node.js 應用程式，因此你需要安裝 Node.js。你可以在以下網站找到下載和安裝指示： [Node.js 網站](https://nodejs.org/)。如果你使用 Mac，也可以透過 [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. 使用以下命令安裝 Azurite（`npm` 是安裝 Node.js 時附帶的工具）：
+1. 使用以下命令安裝 Azurite (`npm` 是安裝 Node.js 時一併安裝的工具):
 
     ```sh
     npm install -g azurite
     ```
 
-1. 創建一個名為 `azurite` 的資料夾，供 Azurite 用於存儲數據：
+1. 建立一個名為 `azurite` 的資料夾，供 Azurite 儲存資料：
 
     ```sh
     mkdir azurite
     ```
 
-1. 運行 Azurite，並將新建的資料夾作為參數傳遞：
+1. 執行 Azurite，並將這個新資料夾傳入：
 
     ```sh
     azurite --location azurite
     ```
 
-    Azurite 存儲模擬器將啟動，並準備好供本地 Functions 運行時連接。
+    Azurite 儲存體模擬器將會啟動，並準備好讓本機 Functions 執行階段連線。
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,18 +119,18 @@ Azure Functions 工具以 CLI 的形式提供，稱為 Azure Functions Core Tool
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### 任務 - 創建 Azure Functions 專案
+### 工作 - 建立 Azure Functions 專案
 
-Azure Functions CLI 可用於創建新的 Functions 應用程式。
+Azure Functions CLI 可用來建立新的 Functions 應用程式。
 
-1. 為您的 Functions 應用程式創建一個資料夾並進入該資料夾。將其命名為 `soil-moisture-trigger`：
+1. 為 Functions 應用程式建立資料夾並切換至該資料夾。將資料夾命名為 `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. 在此資料夾中創建一個 Python 虛擬環境：
+1. 在此資料夾中建立 Python 虛擬環境：
 
     ```sh
     python3 -m venv .venv
@@ -138,59 +139,59 @@ Azure Functions CLI 可用於創建新的 Functions 應用程式。
 1. 啟用虛擬環境：
 
     * 在 Windows 上：
-        * 如果您使用的是命令提示符或 Windows Terminal 中的命令提示符，運行：
+        * 如果你使用命令提示字元，或透過 Windows Terminal 開啟的命令提示字元，請執行：
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * 如果您使用的是 PowerShell，運行：
+        * 如果你使用 PowerShell，請執行：
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * 在 macOS 或 Linux 上，運行：
+    * 在 macOS 或 Linux 上，請執行：
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 這些命令應在您創建虛擬環境的同一位置運行。您永遠不需要進入 `.venv` 資料夾，應始終從創建虛擬環境的資料夾運行啟用命令以及任何安裝套件或運行代碼的命令。
+    > 💁 這些命令應在你建立虛擬環境時所在的位置執行。你不需要切換至 `.venv` 資料夾；啟用虛擬環境的命令，以及安裝套件或執行程式碼的命令，都應在建立虛擬環境時所在的資料夾中執行。
 
-1. 運行以下命令，在此資料夾中創建一個 Functions 應用程式：
+1. 執行以下命令，在此資料夾中建立 Functions 應用程式：
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    這將在當前資料夾中創建三個文件：
+    這會在目前資料夾中建立三個檔案：
 
-    * `host.json` - 此 JSON 文件包含您的 Functions 應用程式的設置。您無需修改這些設置。
-    * `local.settings.json` - 此 JSON 文件包含應用程式在本地運行時使用的設置，例如 IoT Hub 的連接字串。這些設置僅限本地使用，不應添加到源代碼控制中。當您將應用程式部署到雲端時，這些設置不會被部署，而是從應用程式設置中加載。稍後在本課中將介紹這一點。
-    * `requirements.txt` - 這是一個 [Pip requirements 文件](https://pip.pypa.io/en/stable/user_guide/#requirements-files)，其中包含運行 Functions 應用程式所需的 Pip 套件。
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. `local.settings.json` 文件中有一個設置，用於指定 Functions 應用程式將使用的存儲帳戶。默認情況下，該設置為空，因此需要設置。要連接到 Azurite 本地存儲模擬器，將該值設置為以下內容：
+1. 此 `local.settings.json` 檔案包含 Functions 應用程式將使用的儲存體帳戶設定。此設定預設為空白，因此必須設定。若要連線至 Azurite 本機儲存體模擬器，請將此值設為：
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. 使用 requirements 文件安裝必要的 Pip 套件：
+1. 使用 requirements 檔案安裝必要的 Pip 套件：
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 必需的 Pip 套件需要在此文件中，這樣當 Functions 應用程式部署到雲端時，運行時可以確保安裝正確的套件。
+    > 💁 必要的 Pip 套件必須列在此檔案中，如此一來，Functions 應用程式部署至雲端時，執行階段才能確保安裝正確的套件。
 
-1. 為測試一切是否正常運行，您可以啟動 Functions 運行時。運行以下命令啟動：
+1. 若要測試一切是否正常運作，可以啟動 Functions 執行階段。請執行以下命令：
 
     ```sh
     func start
     ```
 
-    您將看到運行時啟動並報告未找到任何作業函數（觸發器）。
+    你會看到執行階段啟動，並顯示找不到任何作業函式 (觸發程序).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ Azure Functions CLI 可用於創建新的 Functions 應用程式。
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ 如果您收到防火牆通知，請授予訪問權限，因為 `func` 應用程式需要能夠讀取和寫入您的網路。
-> ⚠️ 如果您使用 macOS，輸出中可能會出現警告：
->
-> ```output
+
+    > ⚠️ 如果收到防火牆通知，請授予存取權，因為 `func` 應用程式需要讀取和寫入網路的權限。
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,47 +220,47 @@ Azure Functions CLI 可用於創建新的 Functions 應用程式。
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> 只要 Functions 應用程式能正確啟動並列出正在執行的函數，您可以忽略這些警告。如 [Microsoft Docs Q&A 上的這個問題](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) 所述，這些警告可以忽略。
+    >
+    > 只要 Functions 應用程式正常啟動並列出執行中的函式，就可以忽略這些訊息。如 [Microsoft Docs 問答區的這個問題](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) 所述，這些訊息可以忽略。
 
-1. 按下 `ctrl+c` 停止 Functions 應用程式。
+1. 按下 `ctrl+c`.
 
-1. 在 VS Code 中打開當前資料夾，可以直接打開 VS Code 並選擇此資料夾，或者執行以下命令：
+1. 開啟 VS Code 中的目前資料夾：你可以先開啟 VS Code，再開啟此資料夾；也可以執行以下命令：
 
     ```sh
     code .
     ```
 
-    VS Code 會檢測到您的 Functions 專案，並顯示以下通知：
+    VS Code 會偵測到你的 Functions 專案，並顯示通知：
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
     VS Code. Initialize for optimal use with VS Code?
     ```
 
-    ![通知](../../../../../translated_images/zh-TW/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
+    ![此通知](../../../../../translated_images/zh-TW/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    從通知中選擇 **Yes**。
+    Select **Yes** from this notification.
 
-1. 確保 Python 虛擬環境在 VS Code 的終端中正在運行。如有必要，終止並重新啟動。
+1. 請確認 VS Code 終端機中的 Python 虛擬環境正在執行。必要時，請將其終止並重新啟動。
 
-## 建立 IoT Hub 事件觸發器
+## 建立 IoT Hub 事件觸發程序
 
-Functions 應用程式是無伺服器代碼的外殼。為了響應 IoT Hub 的事件，您可以向此應用程式添加 IoT Hub 觸發器。此觸發器需要連接到 IoT Hub 發送的消息流並對其進行響應。要獲取此消息流，您的觸發器需要連接到 IoT Hub 的 *事件中心兼容端點*。
+Functions 應用程式是無伺服器程式碼的外殼。若要回應 IoT Hub 事件，可以在此應用程式中新增 IoT Hub 觸發程序。此觸發程序需要連線至傳送到 IoT Hub 的訊息串流，並對這些訊息做出回應。若要取得此訊息串流，觸發程序必須連線至 IoT Hub 的 <em>事件中樞相容端點</em>.
 
-IoT Hub 是基於另一個 Azure 服務 Azure Event Hubs 的。Event Hubs 是一項允許發送和接收消息的服務，而 IoT Hub 擴展了此功能以支持 IoT 設備。連接到 IoT Hub 以讀取消息的方式與使用 Event Hubs 的方式相同。
+IoT Hub 是以另一項名為 Azure Event Hubs 的 Azure 服務為基礎。Event Hubs 是一項可讓您傳送和接收訊息的服務，而 IoT Hub 則在此基礎上擴充了 IoT 裝置功能。連線至 IoT Hub 以讀取訊息的方式，與使用 Event Hubs 時相同。
 
-✅ 做一些研究：閱讀 [Azure Event Hubs 文件](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn) 中的概述。基本功能與 IoT Hub 有何不同？
+✅ 請自行研究：閱讀 [Azure Event Hubs 文件](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn)中的 Event Hubs 概觀。其基本功能與 IoT Hub 有何異同？
 
-IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權的設備可以連接。同樣，當連接以讀取消息時，您的代碼需要一個包含密鑰的連接字串以及 IoT Hub 的詳細信息。
+IoT 裝置若要連線至 IoT Hub，必須使用密鑰，以確保只有獲准的裝置才能連線。連線以讀取訊息時也是如此，您的程式碼需要一個包含密鑰及 IoT Hub 詳細資料的連接字串。
 
-> 💁 預設的連接字串具有 **iothubowner** 權限，這使得使用它的任何代碼都擁有 IoT Hub 的完全權限。理想情況下，您應該使用最低必要權限進行連接。這將在下一課中介紹。
+> 💁 您取得的預設連接字串具有 **iothubowner** 權限，任何使用它的程式碼都能取得 IoT Hub 的完整權限。理想情況下，您應使用所需的最低權限進行連線。下一課將介紹這部分內容。
 
-一旦觸發器連接成功，函數中的代碼將會對 IoT Hub 發送的每條消息進行響應，無論是哪個設備發送的。觸發器會將消息作為參數傳遞。
+觸發程序連線後，無論訊息是由哪個裝置傳送，函式中的程式碼都會針對傳送到 IoT Hub 的每則訊息執行。訊息會作為參數傳遞給觸發程序。
 
-### 任務 - 獲取事件中心兼容端點的連接字串
+### 工作 - 取得事件中樞相容端點的連接字串
 
-1. 從 VS Code 的終端執行以下命令以獲取 IoT Hub 事件中心兼容端點的連接字串：
+1. 在 VS Code 終端機中執行下列命令，以取得 IoT Hub 事件中樞相容端點的連接字串：
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -267,31 +270,31 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
 
     將 `<hub_name>` 替換為您用於 IoT Hub 的名稱。
 
-1. 在 VS Code 中打開 `local.settings.json` 文件。在 `Values` 部分中添加以下值：
+1. 在 VS Code 中，開啟 `local.settings.json` 檔案。在 `Values` 區段中新增下列值：
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    將 `<connection string>` 替換為上一步中的值。您需要在上一行後添加逗號以使其成為有效的 JSON。
+    將 `<connection string>` 替換為上一步的值。您需要在上一行後面加上逗號，才能讓這段內容成為有效的 JSON。
 
-### 任務 - 創建事件觸發器
+### 工作 - 建立事件觸發程序
 
-現在您可以創建事件觸發器了。
+現在可以建立事件觸發程序了。
 
-1. 從 VS Code 的終端，在 `soil-moisture-trigger` 資料夾中執行以下命令：
+1. 在 VS Code 終端機中，從 `soil-moisture-trigger` 資料夾內執行下列命令：
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    這將創建一個名為 `iot-hub-trigger` 的新函數。此觸發器將連接到 IoT Hub 的事件中心兼容端點，因此您可以使用事件中心觸發器。沒有特定的 IoT Hub 觸發器。
+    這會建立名為 `iot-hub-trigger`的新函式。觸發程序會連線至 IoT Hub 上的事件中樞相容端點，因此您可以使用事件中樞觸發程序。沒有專用的 IoT Hub 觸發程序。
 
-這將在 `soil-moisture-trigger` 資料夾中創建一個名為 `iot-hub-trigger` 的資料夾，其中包含此函數。此資料夾內包含以下文件：
+這會在 `soil-moisture-trigger` 資料夾中建立一個名為 `iot-hub-trigger` 的資料夾，其中包含此函式。此資料夾中會有下列檔案：
 
-* `__init__.py` - 這是包含觸發器的 Python 代碼文件，使用標準的 Python 文件命名規則將此資料夾轉換為 Python 模組。
+* `__init__.py` - 這是包含觸發程序的 Python 程式碼檔案，並使用標準 Python 檔名慣例將此資料夾轉換為 Python 模組。
 
-    此文件包含以下代碼：
+    此檔案會包含下列程式碼：
 
     ```python
     import logging
@@ -304,56 +307,58 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
                     event.get_body().decode('utf-8'))
     ```
 
-    觸發器的核心是 `main` 函數。每當 IoT Hub 發送消息時，此函數都會被調用，並將消息作為 `event` 參數傳遞。此函數的核心是記錄事件。
+    觸發程序的核心是 `main` 函式。IoT Hub 的事件會傳遞給此函式。此函式有一個名為 `event` 的參數，其中包含一個 `EventHubEvent`。每當有訊息傳送至 IoT Hub，此函式就會收到該訊息並以 `event`作為參數呼叫，並同時傳入屬性；這些屬性與您在上一課中看到的註釋相同。
 
-* `function.json` - 此文件包含觸發器的配置。主要配置位於名為 `bindings` 的部分中。綁定是 Azure Functions 與其他 Azure 服務之間的連接術語。此函數有一個輸入綁定到事件中心 - 它連接到事件中心並接收數據。
+    The core of this function logs the event.
 
-    > 💁 您也可以有輸出綁定，將函數的輸出發送到其他服務。例如，您可以添加一個輸出綁定到數據庫，並將 IoT Hub 的事件從函數返回，這樣它會自動插入到數據庫中。
+* `function.json` - 其中包含觸發程序的設定。主要設定位於名為 `bindings`的區段。繫結是指 Azure Functions 與其他 Azure 服務之間的連線。此函式具有事件中樞的輸入繫結，也就是連線至事件中樞並接收資料。
 
-    ✅ 做一些研究：閱讀 [Azure Functions 觸發器和綁定概念文件](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python) 中的綁定相關內容。
+    > 💁 您也可以設定輸出繫結，將函式的輸出傳送至其他服務。例如，您可以新增資料庫的輸出繫結，並從函式傳回 IoT Hub 事件，系統就會自動將事件插入資料庫。
 
-    `bindings` 部分包含綁定的配置。以下值值得注意：
+    ✅ 請自行研究：閱讀 [Azure Functions 觸發程序和繫結概念文件](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-  * `"type": "eventHubTrigger"` - 指定函數需要監聽來自事件中心的事件
-  * `"name": "events"` - 事件中心事件的參數名稱。這與 Python 代碼中 `main` 函數的參數名稱匹配。
-  * `"direction": "in"` - 這是一個輸入綁定，事件中心的數據進入函數
-  * `"connection": ""` - 定義要從設置中讀取連接字串的名稱。當本地運行時，將從 `local.settings.json` 文件中讀取此設置。
+    的 `bindings` 區段包含繫結的設定。需要注意的值如下：
 
-    > 💁 連接字串不能存儲在 `function.json` 文件中，必須從設置中讀取。這是為了防止意外暴露您的連接字串。
+  * `"type": "eventHubTrigger"` - 這會告訴函式，它需要接聽來自事件中樞的事件
+  * `"name": "events"` - 這是事件中樞事件所使用的參數名稱。此名稱會與 Python 程式碼中 `main` 函式的參數名稱相符。
+  * `"direction": "in"` - 這是輸入繫結，事件中樞的資料會傳入函式
+  * `"connection": ""` - 這會定義讀取連接字串的設定名稱。在本機執行時，系統會從 `local.settings.json` 檔案讀取此設定。
 
-1. 由於 [Azure Functions 模板中的一個錯誤](https://github.com/Azure/azure-functions-templates/issues/1250)，`function.json` 文件中的 `cardinality` 字段值不正確。將此字段的值從 `many` 更新為 `one`：
+    > 💁 連接字串不能儲存在 `function.json` 檔案中，必須從設定讀取。這樣可避免您不小心公開連接字串。
+
+1. 由於 [Azure Functions 範本中有一個錯誤](https://github.com/Azure/azure-functions-templates/issues/1250)， `function.json` 的 `cardinality` 欄位值不正確。請將此欄位從 `many` 更新為 `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. 更新 `function.json` 文件中 `"connection"` 的值，使其指向您在 `local.settings.json` 文件中添加的新值：
+1. 更新 `"connection"` 在 `function.json` 檔案中的值，讓它指向您在 `local.settings.json` 檔案中新增的新值：
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 請記住 - 這需要指向設置，而不是包含實際的連接字串。
+    > 💁 請記住 - 此處必須指向設定，而不是包含實際的連接字串。
 
-1. 連接字串包含 `eventHubName` 值，因此 `function.json` 文件中的此值需要清空。將此值更新為空字串：
+1. 連接字串包含 `eventHubName` 值，因此 `function.json` 檔案中的此值需要清除。請將此值更新為空字串：
 
     ```json
     "eventHubName": "",
     ```
 
-### 任務 - 運行事件觸發器
+### 工作 - 執行事件觸發程序
 
-1. 確保您未運行 IoT Hub 事件監視器。如果此監視器與 Functions 應用程式同時運行，Functions 應用程式將無法連接並消耗事件。
+1. 請確認您沒有執行 IoT Hub 事件監視器。如果它與 Functions 應用程式同時執行，Functions 應用程式將無法連線及取用事件。
 
-    > 💁 多個應用程式可以使用不同的 *消費者組* 連接到 IoT Hub 的端點。這些內容將在後續課程中介紹。
+    > 💁 多個應用程式可以使用不同的 <em>取用者群組</em>. 這些內容會在後續課程中介紹。
 
-1. 要運行 Functions 應用程式，請從 VS Code 的終端執行以下命令：
+1. 若要執行 Functions 應用程式，請在 VS Code 終端機中執行下列命令
 
     ```sh
     func start
     ```
 
-    Functions 應用程式將啟動，並發現 `iot-hub-trigger` 函數。它將處理過去一天內已發送到 IoT Hub 的所有事件。
+    Functions 應用程式會啟動，並探索 `iot-hub-trigger` 函式。接著，它會處理過去一天內已傳送至 IoT Hub 的所有事件。
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -376,49 +381,49 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    每次函數調用的輸出都會被 `Executing 'Functions.iot-hub-trigger'` 和 `Executed 'Functions.iot-hub-trigger'` 塊包圍，您可以看到每次函數調用處理了多少消息。
+    每次呼叫函式時，輸出內容都會以 `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` 區塊括住，讓您查看每次函式呼叫處理了多少則訊息。
 
-1. 確保您的 IoT 設備正在運行，您將在 Functions 應用程式中看到新的土壤濕度消息。
+1. 請確認 IoT 裝置正在執行。您會看到新的土壤濕度訊息出現在 Functions 應用程式中。
 
-1. 停止並重新啟動 Functions 應用程式。您會看到它不會再次處理之前的消息，只會處理新的消息。
+1. 停止並重新啟動 Functions 應用程式。您會看到它不會再次處理先前的訊息，只會處理新訊息。
 
-> 💁 VS Code 也支持調試您的 Functions。您可以通過點擊代碼行開頭的邊框設置斷點，或者將光標放在代碼行上並選擇 *Run -> Toggle breakpoint*，或者按下 `F9`。您可以通過選擇 *Run -> Start debugging*，按下 `F5`，或者選擇 *Run and debug* 面板並點擊 **Start debugging** 按鈕啟動調試器。通過這樣做，您可以查看正在處理的事件的詳細信息。
+> 💁 VS Code 也支援對 Functions 進行偵錯。您可以按一下每行程式碼開頭旁的邊框來設定中斷點，或將游標放在程式碼行上並選取 *執行 -> 切換中斷點*, 或按下 `F9`。您可以選取 *執行 -> 開始偵錯*, 按下 `F5`，或選取 <em>執行和偵錯</em> 窗格，再選取 <strong>開始偵錯</strong> 按鈕來啟動偵錯工具。如此一來，您就能查看正在處理的事件詳細資料。
 
 #### 疑難排解
 
-* 如果您收到以下錯誤：
+* 如果您遇到下列錯誤：
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    檢查 Azurite 是否正在運行，並且您已在 `local.settings.json` 文件中將 `AzureWebJobsStorage` 設置為 `UseDevelopmentStorage=true`。
+    請確認 Azurite 正在執行，且您已在 `AzureWebJobsStorage` 檔案中將 `local.settings.json` 設定為 `UseDevelopmentStorage=true`.
 
-* 如果您收到以下錯誤：
+* 如果您遇到下列錯誤：
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    檢查您是否已將 `function.json` 文件中的 `cardinality` 設置為 `one`。
+    請確認您已將 `cardinality` 檔案中的 `function.json` 設定為 `one`.
 
-* 如果您收到以下錯誤：
+* 如果您遇到下列錯誤：
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    檢查您是否已將 `function.json` 文件中的 `eventHubName` 設置為空字串。
+    請確認您已將 `eventHubName` 檔案中的 `function.json` 設定為空字串。
 
-## 從無伺服器代碼發送直接方法請求
+## 從無伺服器程式碼傳送直接方法要求
 
-到目前為止，您的 Functions 應用程式正在使用事件中心兼容端點監聽來自 IoT Hub 的消息。現在您需要向 IoT 設備發送命令。這是通過使用 *Registry Manager* 連接到 IoT Hub 來完成的。Registry Manager 是一個工具，允許您查看註冊到 IoT Hub 的設備，並通過發送雲到設備消息、直接方法請求或更新設備雙向數據進行通信。您還可以使用它來註冊、更新或刪除 IoT Hub 中的設備。
+目前為止，您的 Functions 應用程式會使用事件中樞相容端點接聽來自 IoT Hub 的訊息。現在，您需要將命令傳送至 IoT 裝置。這需要透過 <em>登錄管理員</em>. 登錄管理員是一項工具，可讓您查看已向 IoT Hub 註冊的裝置，並透過傳送雲端對裝置訊息、直接方法要求或更新裝置對應項，與這些裝置通訊。您也可以使用它在 IoT Hub 中註冊、更新或刪除 IoT 裝置。
 
-要連接到 Registry Manager，您需要一個連接字串。
+若要連線至登錄管理員，您需要一個連接字串。
 
-### 任務 - 獲取 Registry Manager 連接字串
+### 工作 - 取得登錄管理員連接字串
 
-1. 要獲取連接字串，請執行以下命令：
+1. 若要取得連接字串，請執行下列命令：
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,33 +433,33 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
 
     將 `<hub_name>` 替換為您用於 IoT Hub 的名稱。
 
-    連接字串是為 *ServiceConnect* 策略請求的，使用 `--policy-name service` 參數。當您請求連接字串時，可以指定此連接字串允許的權限。ServiceConnect 策略允許您的代碼連接並向 IoT 設備發送消息。
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ 做一些研究：閱讀 [IoT Hub 權限文件](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn) 中的不同策略。
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. 在 VS Code 中打開 `local.settings.json` 文件。在 `Values` 部分中添加以下值：
+1. 在 VS Code 中，開啟 `local.settings.json` 檔案。在 `Values` 區段中新增下列值：
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    將 `<connection string>` 替換為上一步中的值。您需要在上一行後添加逗號以使其成為有效的 JSON。
+    將 `<connection string>` 替換為上一步的值。您需要在上一行後面加上逗號，才能讓這段內容成為有效的 JSON。
 
-### 任務 - 向設備發送直接方法請求
+### 工作 - 向裝置傳送直接方法要求
 
-1. Registry Manager 的 SDK 可通過 Pip 套件獲得。向 `requirements.txt` 文件添加以下行以添加此套件的依賴：
+1. 登錄管理員的 SDK 可透過 Pip 套件取得。請在 `requirements.txt` 檔案中新增下列行，以新增此套件的相依性：
 
     ```sh
     azure-iot-hub
     ```
 
-1. 確保 VS Code 終端已激活虛擬環境，並執行以下命令以安裝 Pip 套件：
+1. 請確認 VS Code 終端機已啟用虛擬環境，然後執行下列命令來安裝 Pip 套件：
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. 向 `__init__.py` 文件添加以下導入：
+1. 在 `__init__.py` 檔案中新增下列匯入項目：
 
     ```python
     import json
@@ -463,11 +468,11 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    這些導入包括一些系統庫，以及與 Registry Manager 交互並發送直接方法請求的庫。
+    這會匯入一些系統程式庫，以及用於與登錄管理員互動並傳送直接方法要求的程式庫。
 
-1. 移除 `main` 方法中的代碼，但保留方法本身。
+1. 移除 `main` 方法內的程式碼，但保留方法本身。
 
-1. 在 `main` 方法中添加以下代碼：
+1. 在 `main` 方法中新增下列程式碼：
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -476,13 +481,13 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    此代碼提取事件的主體，其中包含 IoT 設備發送的 JSON 消息。
+    此程式碼會擷取事件本文，其中包含 IoT 裝置傳送的 JSON 訊息。
 
-    然後從消息的註解中獲取設備 ID。事件的主體包含作為遙測發送的消息，`iothub_metadata` 字典包含 IoT Hub 設置的屬性，例如發送者的設備 ID 和消息發送的時間。
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    此信息隨後被記錄。當您在本地運行 Functions 應用程式時，您將在終端中看到此記錄。
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. 在此代碼下方添加以下代碼：
+1. 在下方新增下列程式碼：
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -493,9 +498,9 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    此代碼從消息中獲取土壤濕度。然後檢查土壤濕度，根據值創建一個幫助類，用於 `relay_on` 或 `relay_off` 直接方法。方法請求不需要有效負載，因此發送一個空的 JSON 文檔。
+    此程式碼會從訊息中取得土壤濕度，接著檢查土壤濕度，並依據其值建立直接方法要求的輔助類別，以執行 `relay_on` 或 `relay_off` 直接方法。方法要求不需要承載，因此會傳送空的 JSON 文件。
 
-1. 在此代碼下方添加以下代碼：
+1. 在下方新增下列程式碼：
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -503,13 +508,14 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-此程式碼從 `local.settings.json` 檔案中載入 `REGISTRY_MANAGER_CONNECTION_STRING`。此檔案中的值會作為環境變數提供，並可透過 `os.environ` 函數讀取，該函數會返回所有環境變數的字典。
 
-> 💁 當此程式碼部署到雲端時，`local.settings.json` 檔案中的值將被設置為 *應用程式設定*，並可從環境變數中讀取。
+    此程式碼會從 `REGISTRY_MANAGER_CONNECTION_STRING` 檔案載入 `local.settings.json` 。此檔案中的值會以環境變數的形式提供，您可以使用 `os.environ` 函式讀取這些值；此函式會傳回所有環境變數的字典。
 
-接著，程式碼使用連接字串建立 Registry Manager 輔助類別的實例。
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-1. 在下方新增以下程式碼：
+    The code then creates an instance of the Registry Manager helper class using the connection string.
+
+1. 在這段程式碼下方加入以下程式碼：
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -517,23 +523,23 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
     logging.info('Direct method request sent!')
     ```
 
-    此程式碼指示 Registry Manager 將直接方法請求發送至傳送遙測資料的裝置。
+    這段程式碼會指示登錄管理員，將直接方法要求傳送給傳送遙測資料的裝置。
 
-    > 💁 在之前課程中使用 MQTT 建立的應用程式版本中，繼電器控制指令會發送至所有裝置。程式碼假設您只有一個裝置。此版本的程式碼僅向單一裝置發送方法請求，因此即使您有多個濕度感測器和繼電器的設置，也能向正確的裝置發送正確的直接方法請求。
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. 執行 Functions 應用程式，並確保您的 IoT 裝置正在傳送資料。您將看到訊息被處理以及直接方法請求被發送。將土壤濕度感測器移入和移出土壤，觀察值的變化以及繼電器的開啟和關閉。
+1. 執行 Functions 應用程式，並確認 IoT 裝置正在傳送資料。您會看到訊息正在處理，且直接方法要求正在傳送。將土壤濕度感測器移入和移出土壤，觀察數值變化以及繼電器的開啟和關閉。
 
-> 💁 您可以在 [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) 資料夾中找到此程式碼。
+> 💁 您可以在 [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) 資料夾中找到這段程式碼。
 
-## 將無伺服器程式碼部署到雲端
+## 將無伺服器程式碼部署至雲端
 
-您的程式碼現在已在本地運行，下一步是將 Functions 應用程式部署到雲端。
+您的程式碼現在已可在本機正常運作，接下來要將 Functions App 部署至雲端。
 
-### 任務 - 建立雲端資源
+### 工作 - 建立雲端資源
 
-您的 Functions 應用程式需要部署到 Azure 中的 Functions App 資源，該資源位於您為 IoT Hub 建立的資源群組內。您還需要在 Azure 中建立一個儲存帳戶，以取代您本地運行的模擬儲存。
+您的 Functions App 必須部署至 Azure 中的 Functions App 資源，並位於您為 IoT Hub 建立的資源群組內。您也需要在 Azure 中建立儲存體帳戶，以取代目前在本機執行的模擬儲存體帳戶。
 
-1. 執行以下指令以建立儲存帳戶：
+1. 執行以下命令以建立儲存體帳戶：
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -541,13 +547,13 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
                               --name <storage_name> 
     ```
 
-    將 `<storage_name>` 替換為您的儲存帳戶名稱。此名稱必須是全球唯一的，因為它是用於存取儲存帳戶的 URL 的一部分。此名稱只能使用小寫字母和數字，不能包含其他字元，且限制為 24 個字元。可以使用類似 `sms` 的名稱，並在末尾添加唯一識別碼，例如隨機字詞或您的名字。
+    將 `<storage_name>` 替換為儲存體帳戶名稱。這個名稱必須是全域唯一的，因為它會成為用來存取儲存體帳戶之 URL 的一部分。名稱只能使用小寫字母和數字，不得包含其他字元，且長度上限為 24 個字元。可以使用類似 `sms` 的名稱，並在結尾加上唯一識別碼，例如幾個隨機單字或您的姓名。
 
-    `--sku Standard_LRS` 選擇定價層，選擇最低成本的一般用途帳戶。儲存帳戶沒有免費層，您需支付使用費用。成本相對較低，最昂貴的儲存每月每 GB 不超過 0.05 美元。
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ 在 [Azure 儲存帳戶定價頁面](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn) 上了解定價。
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. 執行以下指令以建立 Functions App：
+1. 執行以下命令以建立 Function App：
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -559,23 +565,23 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
                           --name <functions_app_name>
     ```
 
-    將 `<location>` 替換為您在上一課程中建立資源群組時使用的位置。
+    將 `<location>` 替換為您在上一課建立資源群組時使用的位置。
 
-    將 `<storage_name>` 替換為您在上一步中建立的儲存帳戶名稱。
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    將 `<functions_app_name>` 替換為您的 Functions App 的唯一名稱。此名稱必須是全球唯一的，因為它是用於存取 Functions App 的 URL 的一部分。可以使用類似 `soil-moisture-sensor-` 的名稱，並在末尾添加唯一識別碼，例如隨機字詞或您的名字。
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    `--functions-version 3` 選項設置 Azure Functions 的版本。版本 3 是最新版本。
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    `--os-type Linux` 指示 Functions 執行環境使用 Linux 作為操作系統來托管這些函數。函數可以托管在 Linux 或 Windows 上，具體取決於使用的程式語言。Python 應用程式僅支援 Linux。
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### 任務 - 上傳您的應用程式設定
+### 工作 - 上傳應用程式設定
 
-在開發 Functions App 時，您將一些設定存儲在 `local.settings.json` 檔案中，用於 IoT Hub 的連接字串。這些設定需要寫入 Azure 中的 Functions App 的應用程式設定，以便您的程式碼使用。
+開發 Functions App 時，您將一些設定儲存在 `local.settings.json` 檔案中，用來存放 IoT Hub 的連接字串。這些設定需要寫入 Azure 中 Functions App 的應用程式設定，程式碼才能使用它們。
 
-> 🎓 `local.settings.json` 檔案僅用於本地開發設定，不應提交到版本控制系統（例如 GitHub）。部署到雲端時，應用程式設定會被使用。應用程式設定是託管在雲端的鍵值對，可以在程式碼中或執行環境中通過環境變數讀取。
+> 🎓 `local.settings.json` 檔案僅供本機開發設定使用，不應簽入 GitHub 等原始程式碼控管系統。部署至雲端後，則會使用應用程式設定。應用程式設定是索引鍵/值組，儲存在雲端，並由程式碼或執行階段從環境變數讀取，以連線至 IoT Hub。
 
-1. 執行以下指令以在 Functions App 的應用程式設定中設置 `IOT_HUB_CONNECTION_STRING`：
+1. 執行以下命令，在 Functions App 的應用程式設定中設定 `IOT_HUB_CONNECTION_STRING` 設定：
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -583,29 +589,29 @@ IoT 設備要連接到 IoT Hub，必須使用一個密鑰來確保只有授權�
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    將 `<functions_app_name>` 替換為您為 Functions App 使用的名稱。
+    將 `<functions_app_name>` 替換為您用於 Functions App 的名稱。
 
-    將 `<connection string>` 替換為 `local.settings.json` 檔案中的 `IOT_HUB_CONNECTION_STRING` 值。
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. 重複上述步驟，但將 `REGISTRY_MANAGER_CONNECTION_STRING` 的值設置為 `local.settings.json` 檔案中的相應值。
+1. 重複上述步驟，但將 `REGISTRY_MANAGER_CONNECTION_STRING` 的值設為 `local.settings.json` 檔案中對應的值。
 
-執行這些指令時，還會輸出 Functions App 的所有應用程式設定列表。您可以使用此列表檢查值是否正確設置。
+執行這些命令時，也會輸出函式應用程式的所有應用程式設定清單。您可以藉此確認設定值是否正確。
 
-> 💁 您會看到已設置的 `AzureWebJobsStorage` 值。在您的 `local.settings.json` 檔案中，此值設置為使用本地儲存模擬器。當您建立 Functions App 時，您將儲存帳戶作為參數傳遞，此值會自動設置。
+> 💁 您會看到 `AzureWebJobsStorage`已經有一個設定值。在您的 `local.settings.json` 檔案中，這項設定原本設為使用本機儲存體模擬器。建立 Functions App 時，您將儲存體帳戶做為參數傳入，系統便會自動設定此項設定。
 
-### 任務 - 將 Functions App 部署到雲端
+### 工作 - 將 Functions App 部署至雲端
 
-現在 Functions App 已準備好，您的程式碼可以部署。
+現在 Functions App 已準備就緒，可以部署程式碼了。
 
-1. 從 VS Code 的終端執行以下指令以發布 Functions App：
+1. 在 VS Code 終端機中執行以下命令，以發佈 Functions App：
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    將 `<functions_app_name>` 替換為您為 Functions App 使用的名稱。
+    將 `<functions_app_name>` 替換為您用於 Functions App 的名稱。
 
-程式碼將被打包並發送到 Functions App，然後進行部署並啟動。終端會輸出大量資訊，最後確認部署完成並列出已部署的函數。在此情況下，列表中僅包含觸發器。
+程式碼會封裝後傳送至 Functions App，接著在其中部署並啟動。終端機會輸出大量內容，最後顯示部署確認訊息和已部署函式的清單。在此情況下，清單中只會有觸發程序。
 
 ```output
 Deployment successful.
@@ -615,29 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-確保您的 IoT 裝置正在運行。通過調整土壤濕度或將感測器移入和移出土壤來改變濕度水平。您將看到繼電器隨著土壤濕度的變化而開啟和關閉。
+確認 IoT 裝置正在運作。調整土壤濕度，或將感測器移入和移出土壤，以改變濕度值。土壤濕度變化時，您會看到繼電器開啟和關閉。
 
 ---
 
 ## 🚀 挑戰
 
-在上一課程中，您透過在繼電器開啟時取消訂閱 MQTT 訊息，以及在繼電器關閉後短暫時間內取消訂閱，來管理繼電器的時間。此方法在此處無法使用——您無法取消訂閱 IoT Hub 觸發器。
+在上一課中，您透過在繼電器開啟時，以及關閉後的一小段時間內取消訂閱 MQTT 訊息，來控制繼電器的計時。您無法在這裡使用這種方法，因為您不能取消訂閱 IoT Hub 觸發程序。
 
-思考在 Functions App 中處理此問題的不同方法。
+思考一下，您可以在 Functions App 中如何處理這種情況。
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## 回顧與自學
+## 複習與自學
 
-* 在 [維基百科的無伺服器計算頁面](https://wikipedia.org/wiki/Serverless_computing) 閱讀有關無伺服器計算的內容
-* 閱讀 Azure 上使用無伺服器的相關內容，包括更多範例：[Azure 部落格文章 - 為您的 IoT 需求選擇無伺服器](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* 在 [Azure Functions YouTube 頻道](https://www.youtube.com/c/AzureFunctions) 學習更多有關 Azure Functions 的知識
+* 在以下頁面閱讀無伺服器運算的相關資訊： [維基百科上的無伺服器運算頁面](https://wikipedia.org/wiki/Serverless_computing)
+* 閱讀 Azure 中使用無伺服器架構的相關資訊，以及以下頁面中的更多範例： [Azure 部落格文章：以無伺服器架構滿足 IoT 需求](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* 在以下頻道深入了解 Azure Functions： [Azure Functions YouTube 頻道](https://www.youtube.com/c/AzureFunctions)
 
 ## 作業
 
 [新增手動繼電器控制](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -12,6 +12,7 @@
   - [9](../2-farm/lessons/5-migrate-application-to-the-cloud/README.md)
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
+
 - Transport
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
@@ -23,6 +24,7 @@
   - [16](../4-manufacturing/lessons/2-check-fruit-from-device/README.md)
   - [17](../4-manufacturing/lessons/3-run-fruit-detector-edge/README.md)
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
+
   
 - Einzelhandel
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
@@ -34,5 +36,9 @@
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
   - [24](../6-consumer/lessons/4-multiple-language-support/README.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

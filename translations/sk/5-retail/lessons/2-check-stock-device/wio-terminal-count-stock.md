@@ -1,26 +1,26 @@
-# Počítanie zásob pomocou IoT zariadenia - Wio Terminal
+# Počítajte zásoby pomocou zariadenia IoT – Wio Terminal
 
-Kombinácia predpovedí a ich ohraničujúcich rámčekov môže byť použitá na počítanie zásob na obrázku.
+Kombináciu predikcií a ich ohraničujúcich rámčekov možno použiť na počítanie zásob na obrázku.
 
 ## Počítanie zásob
 
-![4 konzervy paradajkového pretlaku s ohraničujúcimi rámčekmi okolo každej konzervy](../../../../../translated_images/sk/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 plechovky paradajkového pretlaku, každá s ohraničujúcim rámčekom](../../../../../translated_images/sk/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tento presah oveľa väčší, rámčeky by mohli označovať ten istý objekt. Aby ste objekty spočítali správne, musíte ignorovať rámčeky s výrazným presahom.
+Na obrázku vyššie sa ohraničujúce rámčeky mierne prekrývajú. Ak by bolo toto prekrytie oveľa väčšie, mohlo by to znamenať, že rámčeky označujú ten istý objekt. Ak chcete objekty počítať správne, musíte ignorovať rámčeky s výrazným prekrytím.
 
-### Úloha - počítanie zásob ignorovaním presahu
+### Úloha – počítanie zásob bez zohľadnenia prekrytia
 
-1. Otvorte svoj projekt `stock-counter`, ak už nie je otvorený.
+1. Otvorte svoj `stock-counter` projekt, ak ešte nie je otvorený.
 
-1. Nad funkciu `processPredictions` pridajte nasledujúci kód:
+1. Nad `processPredictions` funkciu pridajte nasledujúci kód:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Tento kód definuje percentuálny presah, ktorý je povolený predtým, než sa ohraničujúce rámčeky považujú za ten istý objekt. Hodnota 0.20 definuje 20% presah.
+    Týmto sa definuje povolené percento prekrytia, pri ktorom sa ohraničujúce rámčeky považujú za označenia toho istého objektu. Hodnota 0.20 označuje prekrytie 20 %.
 
-1. Pod tento kód, a nad funkciu `processPredictions`, pridajte nasledujúci kód na výpočet presahu medzi dvoma obdĺžnikmi:
+1. Pod tento kód a nad `processPredictions` funkciu pridajte nasledujúci kód na výpočet prekrytia dvoch obdĺžnikov:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     }
     ```
 
-    Tento kód definuje štruktúru `Point` na uloženie bodov na obrázku a štruktúru `Rect` na definovanie obdĺžnika pomocou súradníc horného ľavého a dolného pravého rohu. Potom definuje funkciu `area`, ktorá vypočíta plochu obdĺžnika zo súradníc horného ľavého a dolného pravého rohu.
+    Tento kód definuje štruktúru `Point` na ukladanie bodov na obrázku a štruktúru `Rect` na definovanie obdĺžnika pomocou súradníc ľavého horného a pravého dolného rohu. Potom definuje funkciu `area` na výpočet plochy obdĺžnika zo súradníc ľavého horného a pravého dolného rohu.
 
-    Ďalej definuje funkciu `overlappingArea`, ktorá vypočíta plochu presahu dvoch obdĺžnikov. Ak sa neprekrývajú, vráti hodnotu 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Pod funkciu `overlappingArea` deklarujte funkciu na konverziu ohraničujúceho rámčeka na `Rect`:
+1. Pod `overlappingArea` funkciu deklarujte funkciu na prevod ohraničujúceho rámčeka na `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,9 +76,9 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     }
     ```
 
-    Táto funkcia vezme predpoveď z detektora objektov, extrahuje ohraničujúci rámček a použije hodnoty z rámčeka na definovanie obdĺžnika. Pravá strana sa vypočíta ako ľavá plus šírka. Spodná strana sa vypočíta ako horná plus výška.
+    Táto funkcia prevezme predikciu z detektora objektov, extrahuje ohraničujúci rámček a pomocou jeho hodnôt definuje obdĺžnik. Pravá strana sa vypočíta ako súčet ľavej strany a šírky. Spodná strana sa vypočíta ako súčet hornej strany a výšky.
 
-1. Predpovede musia byť porovnané medzi sebou, a ak majú dve predpovede presah väčší ako prahovú hodnotu, jedna z nich musí byť odstránená. Prahová hodnota presahu je percentuálna, takže musí byť vynásobená veľkosťou najmenšieho ohraničujúceho rámčeka, aby sa skontrolovalo, či presah presahuje dané percento rámčeka, nie dané percento celého obrázka. Začnite tým, že vymažete obsah funkcie `processPredictions`.
+1. Predikcie treba navzájom porovnať a ak sa dve predikcie prekrývajú viac, než povoľuje prahová hodnota, jednu z nich treba odstrániť. Prahová hodnota prekrytia je percentuálna, preto ju treba vynásobiť plochou najmenšieho ohraničujúceho rámčeka, aby sa overilo, či prekrytie presahuje zadané percento plochy rámčeka, a nie zadané percento celého obrázka. Najprv odstráňte obsah `processPredictions` funkcie.
 
 1. Do prázdnej funkcie `processPredictions` pridajte nasledujúci kód:
 
@@ -113,15 +113,15 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     }
     ```
 
-    Tento kód deklaruje vektor na uloženie predpovedí, ktoré sa neprekrývajú. Potom prechádza všetky predpovede a vytvára `Rect` z ohraničujúceho rámčeka.
+    Tento kód deklaruje vektor na ukladanie predikcií, ktoré sa neprekrývajú. Potom prechádza všetky predikcie a vytvára objekt `Rect` z ohraničujúceho rámčeka.
 
-    Ďalej tento kód prechádza zostávajúce predpovede, začínajúc od tej, ktorá nasleduje po aktuálnej predpovedi. Tým sa zabráni tomu, aby sa predpovede porovnávali viackrát - keď sa porovnajú predpovede 1 a 2, nie je potrebné porovnávať 2 s 1, iba s 3, 4, atď.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Pre každú dvojicu predpovedí sa vypočíta plocha presahu. Tá sa potom porovná s plochou najmenšieho ohraničujúceho rámčeka - ak presah presahuje prahové percento najmenšieho rámčeka, predpoveď sa označí ako neprešla. Ak po porovnaní všetkých presahov predpoveď prejde kontrolami, pridá sa do kolekcie `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Toto je veľmi jednoduchý spôsob odstránenia presahov, jednoducho odstránením prvej predpovede v dvojici s presahom. Pre produkčný kód by ste chceli pridať viac logiky, napríklad zohľadnenie presahov medzi viacerými objektmi alebo ak je jeden ohraničujúci rámček obsiahnutý v druhom.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Po tomto pridajte nasledujúci kód na odoslanie detailov predpovedí, ktoré prešli, do sériového monitora:
+1. Potom pridajte nasledujúci kód, ktorý odošle podrobnosti o úspešných predikciách do sériového monitora:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,7 +136,7 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     }
     ```
 
-    Tento kód prechádza predpovede, ktoré prešli, a vypisuje ich detaily do sériového monitora.
+    Tento kód prechádza úspešné predikcie a vypisuje ich podrobnosti do sériového monitora.
 
 1. Pod tento kód pridajte kód na vypísanie počtu spočítaných položiek do sériového monitora:
 
@@ -146,9 +146,9 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     Serial.println(" stock items.");
     ```
 
-    Tento počet môže byť následne odoslaný do IoT služby na upozornenie, ak sú zásoby nízke.
+    Potom by sa tieto údaje mohli odoslať do služby IoT, ktorá upozorní na nízky stav zásob.
 
-1. Nahrajte a spustite svoj kód. Namierte kameru na objekty na polici a stlačte tlačidlo C. Skúste upraviť hodnotu `overlap_threshold`, aby ste videli, ako sa predpovede ignorujú.
+1. Nahrajte a spustite svoj kód. Namierte kameru na objekty na polici a stlačte tlačidlo C. Skúste upraviť hodnotu `overlap_threshold` a sledujte, ktoré predikcie sa ignorujú.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Na obrázku vyššie majú ohraničujúce rámčeky malý presah. Ak by bol tent
     Counted 4 stock items.
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Váš program na počítanie zásob bol úspešný!
+😀 Váš program na počítanie zásob úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,28 +1,28 @@
-# Tetapkan Pemasa - Wio Terminal
+# Tetapkan pemasa - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan memanggil kod tanpa pelayan anda untuk memahami ucapan, dan menetapkan pemasa pada Wio Terminal berdasarkan hasilnya.
+Dalam bahagian pelajaran ini, anda akan memanggil kod tanpa pelayan untuk memahami pertuturan dan menetapkan pemasa pada Wio Terminal berdasarkan hasilnya.
 
-## Tetapkan Pemasa
+## Tetapkan pemasa
 
-Teks yang kembali daripada panggilan ucapan ke teks perlu dihantar ke kod tanpa pelayan anda untuk diproses oleh LUIS, mendapatkan kembali bilangan saat untuk pemasa. Bilangan saat ini boleh digunakan untuk menetapkan pemasa.
+Teks yang diterima daripada panggilan pertuturan kepada teks perlu dihantar kepada kod tanpa pelayan anda untuk diproses oleh LUIS, yang akan mengembalikan bilangan saat bagi pemasa. Bilangan saat ini boleh digunakan untuk menetapkan pemasa.
 
-Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi tiada kelas pemasa standard seperti yang mungkin anda temui semasa menulis kod dalam Python atau bahasa tahap tinggi lain. Sebaliknya, anda boleh menggunakan perpustakaan pemasa yang berfungsi dengan mengukur masa yang berlalu dalam fungsi `loop`, dan memanggil fungsi apabila masa tamat.
+Pengawal mikro tidak mempunyai sokongan natif untuk berbilang bebenang dalam Arduino, jadi tiada kelas pemasa standard seperti yang mungkin anda temui apabila menulis kod dalam Python atau bahasa aras tinggi yang lain. Sebaliknya, anda boleh menggunakan pustaka pemasa yang berfungsi dengan mengukur masa berlalu dalam `loop` fungsi, dan memanggil fungsi apabila masa tamat.
 
-### Tugas - hantar teks ke fungsi tanpa pelayan
+### Tugasan - hantar teks kepada fungsi tanpa pelayan
 
-1. Buka projek `smart-timer` dalam VS Code jika ia belum dibuka.
+1. Buka `smart-timer` projek dalam VS Code jika belum dibuka.
 
-1. Buka fail header `config.h` dan tambahkan URL untuk aplikasi fungsi anda:
+1. Buka `config.h` fail pengepala dan tambahkan URL untuk aplikasi fungsi anda:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Gantikan `<URL>` dengan URL untuk aplikasi fungsi anda yang diperoleh dalam langkah terakhir pelajaran sebelumnya, menunjuk kepada alamat IP mesin tempatan anda yang menjalankan aplikasi fungsi.
+    Gantikan `<URL>` dengan URL untuk aplikasi fungsi anda yang diperoleh dalam langkah terakhir pelajaran sebelumnya, yang menghala ke alamat IP mesin setempat anda yang menjalankan aplikasi fungsi.
 
-1. Buat fail baru dalam folder `src` bernama `language_understanding.h`. Fail ini akan digunakan untuk mendefinisikan kelas bagi menghantar ucapan yang dikenali ke aplikasi fungsi anda untuk ditukar kepada saat menggunakan LUIS.
+1. Cipta fail baharu dalam folder `src` bernama `language_understanding.h`. Fail ini akan digunakan untuk mentakrifkan kelas bagi menghantar pertuturan yang dikenal pasti kepada aplikasi fungsi anda untuk ditukarkan kepada saat menggunakan LUIS.
 
-1. Tambahkan perkara berikut di bahagian atas fail ini:
+1. Tambahkan kod berikut di bahagian atas fail ini:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     #include "config.h"
     ```
 
-    Ini termasuk beberapa fail header yang diperlukan.
+    Ini menyertakan beberapa fail pengepala yang diperlukan.
 
-1. Definisikan kelas bernama `LanguageUnderstanding`, dan isytiharkan satu instans kelas ini:
+1. Takrifkan kelas bernama `LanguageUnderstanding`, dan isytiharkan satu tika kelas ini:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Untuk memanggil aplikasi fungsi anda, anda perlu mengisytiharkan klien WiFi. Tambahkan perkara berikut ke bahagian `private` dalam kelas:
+1. Untuk memanggil aplikasi fungsi anda, anda perlu mengisytiharkan klien WiFi. Tambahkan yang berikut pada `private` bahagian kelas:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Dalam bahagian `public`, isytiharkan kaedah bernama `GetTimerDuration` untuk memanggil aplikasi fungsi:
+1. Dalam bahagian `public` , isytiharkan kaedah bernama `GetTimerDuration` untuk memanggil aplikasi fungsi:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     }
     ```
 
-1. Dalam kaedah `GetTimerDuration`, tambahkan kod berikut untuk membina JSON yang akan dihantar ke aplikasi fungsi:
+1. Dalam kaedah `GetTimerDuration` , tambahkan kod berikut untuk membina JSON yang akan dihantar kepada aplikasi fungsi:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     serializeJson(doc, body);
     ```
 
-    Ini menukar teks yang dihantar ke kaedah `GetTimerDuration` menjadi JSON berikut:
+    Ini menukarkan teks yang dihantar kepada kaedah `GetTimerDuration` kepada JSON berikut:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     }
     ```
 
-    di mana `<text>` adalah teks yang dihantar ke fungsi.
+    dengan `<text>` ialah teks yang dihantar kepada fungsi.
 
-1. Di bawah ini, tambahkan kod berikut untuk membuat panggilan aplikasi fungsi:
+1. Di bawahnya, tambahkan kod berikut untuk membuat panggilan kepada aplikasi fungsi:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ini membuat permintaan POST ke aplikasi fungsi, menghantar badan JSON dan mendapatkan kod respons.
+    Ini membuat permintaan POST kepada aplikasi fungsi, menghantar isi JSON dan mendapatkan kod respons.
 
-1. Tambahkan kod berikut di bawah ini:
+1. Tambahkan kod berikut di bawahnya:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     }
     ```
 
-    Kod ini memeriksa kod respons. Jika ia adalah 200 (berjaya), maka bilangan saat untuk pemasa diambil daripada badan respons. Jika tidak, ralat dihantar ke monitor serial dan bilangan saat ditetapkan kepada 0.
+    Kod ini menyemak kod respons. Jika kodnya 200 (berjaya), bilangan saat bagi pemasa akan diambil daripada isi respons. Jika tidak, ralat akan dihantar kepada monitor bersiri dan bilangan saat ditetapkan kepada 0.
 
-1. Tambahkan kod berikut ke akhir kaedah ini untuk menutup sambungan HTTP dan mengembalikan bilangan saat:
+1. Tambahkan kod berikut pada penghujung kaedah ini untuk menutup sambungan HTTP dan mengembalikan bilangan saat:
 
     ```cpp
     httpClient.end();
@@ -126,37 +126,37 @@ Mikrokontroler tidak secara asli menyokong pelbagai benang dalam Arduino, jadi t
     return seconds;
     ```
 
-1. Dalam fail `main.cpp`, sertakan header baru ini:
+1. Dalam fail `main.cpp` , sertakan pengepala baharu ini:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Pada akhir fungsi `processAudio`, panggil kaedah `GetTimerDuration` untuk mendapatkan tempoh pemasa:
+1. Pada penghujung fungsi `processAudio` , panggil kaedah `GetTimerDuration` untuk mendapatkan tempoh pemasa:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Ini menukar teks daripada panggilan ke kelas `SpeechToText` menjadi bilangan saat untuk pemasa.
+    Ini menukarkan teks daripada panggilan kepada kelas `SpeechToText` kepada bilangan saat bagi pemasa.
 
-### Tugas - tetapkan pemasa
+### Tugasan - tetapkan pemasa
 
 Bilangan saat boleh digunakan untuk menetapkan pemasa.
 
-1. Tambahkan kebergantungan perpustakaan berikut ke fail `platformio.ini` untuk menambahkan perpustakaan bagi menetapkan pemasa:
+1. Tambahkan kebergantungan pustaka berikut pada fail `platformio.ini` untuk menambah pustaka bagi menetapkan pemasa:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Tambahkan arahan sertakan untuk perpustakaan ini ke fail `main.cpp`:
+1. Tambahkan arahan include untuk pustaka ini pada fail `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Di atas fungsi `processAudio`, tambahkan kod berikut:
+1. Di atas fungsi `processAudio` , tambahkan kod berikut:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
 
     Kod ini mengisytiharkan pemasa bernama `timer`.
 
-1. Di bawah ini, tambahkan kod berikut:
+1. Di bawahnya, tambahkan kod berikut:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     }
     ```
 
-    Fungsi `say` ini akhirnya akan menukar teks kepada ucapan, tetapi buat masa ini ia hanya akan menulis teks yang dihantar ke monitor serial.
+    Fungsi `say` ini akhirnya akan menukarkan teks kepada pertuturan, tetapi buat masa ini ia hanya akan menulis teks yang dihantar kepada monitor bersiri.
 
-1. Di bawah fungsi `say`, tambahkan kod berikut:
+1. Di bawah fungsi `say` , tambahkan kod berikut:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     }
     ```
 
-    Ini adalah fungsi panggilan balik yang akan dipanggil apabila pemasa tamat. Ia dihantar mesej untuk diucapkan apabila pemasa tamat. Pemasa boleh berulang, dan ini boleh dikawal oleh nilai pulangan fungsi panggilan balik ini - ini mengembalikan `false`, untuk memberitahu pemasa agar tidak berjalan lagi.
+    Ini ialah fungsi panggil balik yang akan dipanggil apabila pemasa tamat. Fungsi ini menerima mesej untuk disebut apabila pemasa tamat. Pemasa boleh berulang, dan perkara ini boleh dikawal oleh nilai pulangan fungsi panggil balik ini - fungsi ini mengembalikan `false`, untuk memberitahu pemasa supaya tidak berjalan lagi.
 
-1. Tambahkan kod berikut ke akhir fungsi `processAudio`:
+1. Tambahkan kod berikut pada penghujung fungsi `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     int seconds = total_seconds % 60;
     ```
 
-    Kod ini memeriksa jumlah bilangan saat, dan jika ia adalah 0, kembali daripada panggilan fungsi supaya tiada pemasa ditetapkan. Ia kemudian menukar jumlah bilangan saat menjadi minit dan saat.
+    Kod ini menyemak jumlah bilangan saat dan, jika nilainya 0, keluar daripada panggilan fungsi supaya tiada pemasa ditetapkan. Kemudian, kod ini menukarkan jumlah bilangan saat kepada minit dan saat.
 
-1. Di bawah kod ini, tambahkan perkara berikut untuk mencipta mesej untuk diucapkan apabila pemasa dimulakan:
+1. Di bawah kod ini, tambahkan yang berikut untuk mencipta mesej yang menyatakan bahawa pemasa telah dimulakan:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     begin_message += "timer started.";
     ```
 
-1. Di bawah ini, tambahkan kod serupa untuk mencipta mesej untuk diucapkan apabila pemasa tamat:
+1. Di bawahnya, tambahkan kod serupa untuk mencipta mesej yang menyatakan bahawa pemasa telah tamat:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     end_message += "timer.";
     ```
 
-1. Selepas ini, ucapkan mesej pemasa dimulakan:
+1. Selepas itu, sebut mesej pemasa dimulakan:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Pada akhir fungsi ini, mulakan pemasa:
+1. Pada penghujung fungsi ini, mulakan pemasa:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Ini mencetuskan pemasa. Pemasa ditetapkan menggunakan milisaat, jadi jumlah bilangan saat didarabkan dengan 1,000 untuk ditukar kepada milisaat. Fungsi `timerExpired` dihantar sebagai panggilan balik, dan `end_message` dihantar sebagai argumen untuk dihantar ke panggilan balik. Panggilan balik ini hanya mengambil argumen `void *`, jadi string ditukar dengan sewajarnya.
+    Ini mencetuskan pemasa. Pemasa ditetapkan menggunakan milisaat, jadi jumlah bilangan saat didarab dengan 1,000 untuk menukarkannya kepada milisaat. Fungsi `timerExpired` dihantar sebagai fungsi panggil balik, dan `end_message` dihantar sebagai argumen untuk diberikan kepada fungsi panggil balik. Fungsi panggil balik ini hanya menerima `void *` argumen, jadi rentetan itu ditukarkan dengan sewajarnya.
 
-1. Akhir sekali, pemasa perlu *berdetik*, dan ini dilakukan dalam fungsi `loop`. Tambahkan kod berikut di akhir fungsi `loop`:
+1. Akhir sekali, pemasa perlu *berdetik*, dan ini dilakukan dalam fungsi `loop` . Tambahkan kod berikut pada penghujung fungsi `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor serial. Sebaik sahaja anda melihat `Ready` dalam monitor serial, tekan butang C (yang di sebelah kiri, paling dekat dengan suis kuasa), dan bercakap. 4 saat audio akan ditangkap, ditukar kepada teks, kemudian dihantar ke aplikasi fungsi anda, dan pemasa akan ditetapkan. Pastikan aplikasi fungsi anda berjalan secara tempatan.
+1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor bersiri. Setelah anda melihat `Ready` dalam monitor bersiri, tekan butang C (butang di sebelah kiri, paling hampir dengan suis kuasa), dan bercakap. Audio selama 4 saat akan dirakam, ditukarkan kepada teks, kemudian dihantar kepada aplikasi fungsi anda, lalu pemasa akan ditetapkan. Pastikan aplikasi fungsi anda sedang berjalan secara setempat.
 
-    Anda akan melihat apabila pemasa dimulakan, dan apabila ia tamat.
+    Anda akan melihat masa pemasa bermula dan masa pemasa tamat.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Bilangan saat boleh digunakan untuk menetapkan pemasa.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
 😀 Program pemasa anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

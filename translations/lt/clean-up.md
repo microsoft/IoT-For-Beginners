@@ -1,46 +1,48 @@
-# Išvalykite savo projektą
+# Išvalykite projektą
 
-Baigę kiekvieną projektą, verta ištrinti debesų išteklius.
+Baigus kiekvieną projektą, verta ištrinti debesijos išteklius.
 
-Pamokose, skirtose kiekvienam projektui, galėjote sukurti kai kuriuos iš šių išteklių:
+Kiekvieno projekto pamokose galėjote sukurti kai kuriuos iš šių išteklių:
 
-* Išteklių grupę
-* IoT centrą
-* IoT įrenginių registracijas
-* Saugyklos paskyrą
-* Funkcijų programą
-* Azure Maps paskyrą
-* Individualų vaizdų atpažinimo projektą
-* Azure konteinerių registrą
-* Kognityvinių paslaugų išteklių
+* Išteklių grupė
+* IoT Hub
+* IoT įrenginių registracijos
+* Saugyklos paskyra
+* Functions programa
+* Azure Maps paskyra
+* „Custom Vision“ projektas
+* Azure Container Registry
+* „Cognitive Services“ išteklius
 
-Dauguma šių išteklių nekainuos - jie arba visiškai nemokami, arba naudojate nemokamą planą. Paslaugoms, kurioms reikalingas mokamas planas, greičiausiai naudojote lygį, kuris įtrauktas į nemokamą kvotą, arba jos kainuos tik kelis centus.
+Dauguma šių išteklių nieko nekainuos – jie yra visiškai nemokami arba naudojate nemokamą paslaugų lygį. Už paslaugas, kurioms taikomas mokamas lygis, mokėsite tik pagal nemokamo naudojimo limitą arba vos kelis centus.
 
-Net ir esant palyginti mažoms išlaidoms, verta ištrinti šiuos išteklius, kai baigiate darbą. Pavyzdžiui, galite turėti tik vieną IoT centrą, naudojantį nemokamą planą, todėl, jei norėsite sukurti kitą, turėsite naudoti mokamą planą.
+Net ir atsižvelgiant į palyginti mažas išlaidas, baigus darbą verta šiuos išteklius ištrinti. Pavyzdžiui, nemokamu lygiu galite turėti tik vieną IoT Hub, todėl norėdami sukurti kitą turėsite naudoti mokamą lygį.
 
-Visi jūsų paslaugos buvo sukurtos išteklių grupėse, ir tai palengvina valdymą. Galite ištrinti išteklių grupę, ir visi tos grupės ištekliai bus ištrinti kartu su ja.
+Visos paslaugos buvo sukurtos išteklių grupėse, todėl jas lengviau tvarkyti. Galite ištrinti išteklių grupę – kartu su ja bus ištrintos ir visos joje esančios paslaugos.
 
-Norėdami ištrinti išteklių grupę, terminale arba komandų eilutėje paleiskite šią komandą:
+Norėdami ištrinti išteklių grupę, terminale arba komandų eilutėje vykdykite šią komandą:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Pakeiskite `<resource-group-name>` į jus dominančios išteklių grupės pavadinimą.
+Pakeiskite `<resource-group-name>` jus dominančios išteklių grupės pavadinimu.
 
-Pasirodys patvirtinimas:
+Bus pateiktas patvirtinimo raginimas:
 
 ```output
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Įveskite `y`, kad patvirtintumėte ir ištrintumėte išteklių grupę.
+Įveskite `y` ir patvirtinkite išteklių grupės ištrynimą.
 
-Visų paslaugų ištrynimas užtruks šiek tiek laiko.
+Visų paslaugų ištrynimas šiek tiek užtruks.
 
-> 💁 Daugiau apie išteklių grupių ištrynimą galite perskaityti [Azure Resource Manager išteklių grupių ir išteklių ištrynimo dokumentacijoje Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 Daugiau apie išteklių grupių ištrynimą galite perskaityti [„Microsoft Docs“ dokumentacijoje apie „Azure Resource Manager“ išteklių grupių ir išteklių ištrynimą](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

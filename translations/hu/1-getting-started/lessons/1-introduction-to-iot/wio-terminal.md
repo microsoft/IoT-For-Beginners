@@ -1,89 +1,89 @@
 # Wio Terminal
 
-A [Seeed Studios Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) egy Arduino-kompatibilis mikrokontroller, beépített WiFi-vel, néhány érzékelővel és aktuátorral, valamint portokkal, amelyek lehetővé teszik további érzékelők és aktuátorok csatlakoztatását a [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) nevű hardveres ökoszisztéma segítségével.
+A [a Seeed Studios Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) Arduino-kompatibilis mikrokontroller, amely beépített WiFi-vel, érzékelőkkel és működtetőelemekkel, valamint további érzékelők és működtetőelemek csatlakoztatására szolgáló portokkal rendelkezik, egy úgynevezett [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![A Seeed studios Wio Terminal](../../../../../translated_images/hu/wio-terminal.b8299ee16587db9a.webp)
+![Egy Seeed Studios Wio Terminal](../../../../../translated_images/hu/wio-terminal.b8299ee16587db9a.webp)
 
 ## Beállítás
 
-A Wio Terminal használatához telepítened kell néhány ingyenes szoftvert a számítógépedre. Emellett frissítened kell a Wio Terminal firmware-jét, mielőtt csatlakoztatnád WiFi-hez.
+A Wio Terminal használatához néhány ingyenes szoftvert kell telepítened a számítógépedre. A firmware-t is frissítened kell, mielőtt csatlakozhatnál a WiFi-hez.
 
-### Feladat - beállítás
+### Feladat – beállítás
 
-Telepítsd a szükséges szoftvereket és frissítsd a firmware-t.
+Telepítsd a szükséges szoftvert, és frissítsd a firmware-t.
 
-1. Telepítsd a Visual Studio Code (VS Code) programot. Ez lesz az a szerkesztő, amelyben a készülékedhez C/C++ kódot fogsz írni. A telepítési útmutatóért tekintsd meg a [VS Code dokumentációját](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Telepítsd a Visual Studio Code-ot (VS Code). Ez az a szerkesztő, amelyben C/C++ nyelven írhatod az eszköz kódját. A telepítéssel kapcsolatos útmutatásért tekintsd meg a [VS Code dokumentációját](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Egy másik népszerű IDE az Arduino fejlesztéshez az [Arduino IDE](https://www.arduino.cc/en/software). Ha már ismered ezt az eszközt, akkor használhatod a VS Code és PlatformIO helyett, de a leckék a VS Code használatára vonatkozó utasításokat tartalmaznak.
+    > 💁 Az Arduino-fejlesztéshez egy másik népszerű IDE az [Arduino IDE](https://www.arduino.cc/en/software). Ha már ismered ezt az eszközt, használhatod a VS Code és a PlatformIO helyett. A leckék azonban a VS Code használatát mutatják be.
 
-1. Telepítsd a VS Code PlatformIO bővítményt. Ez egy olyan bővítmény, amely támogatja a mikrokontrollerek programozását C/C++ nyelven. A telepítési útmutatóért tekintsd meg a [PlatformIO bővítmény dokumentációját](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide). Ez a bővítmény a Microsoft C/C++ bővítményre támaszkodik, amely automatikusan települ a PlatformIO telepítésekor.
+1. Telepítsd a VS Code PlatformIO-bővítményét. Ez a VS Code olyan bővítménye, amely támogatja a mikrokontrollerek programozását C/C++ nyelven. A bővítmény VS Code-ba történő telepítésével kapcsolatos útmutatásért tekintsd meg a [PlatformIO-bővítmény dokumentációját](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) . A bővítmény működéséhez szükség van a Microsoft C/C++ bővítményére a C és C++ kód kezeléséhez; a C/C++ bővítmény automatikusan települ a PlatformIO telepítésekor.
 
-1. Csatlakoztasd a Wio Terminalt a számítógépedhez. A Wio Terminal alján található egy USB-C port, amelyet egy USB porthoz kell csatlakoztatni a számítógépen. A Wio Terminalhoz tartozik egy USB-C - USB-A kábel, de ha a számítógépeden csak USB-C portok vannak, akkor szükséged lesz egy USB-C kábelre vagy egy USB-A - USB-C adapterre.
+1. Csatlakoztasd a Wio Terminalt a számítógépedhez. A Wio Terminal alján USB-C-port található, ezt kell csatlakoztatnod a számítógép egyik USB-portjához. A Wio Terminalhoz USB-C–USB-A-kábel tartozik, de ha a számítógépeden csak USB-C-portok vannak, USB-C-kábelre vagy USB-A–USB-C-átalakítóra lesz szükséged.
 
-1. Kövesd a [Wio Terminal Wiki WiFi Overview dokumentációjában](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) található utasításokat a Wio Terminal beállításához és a firmware frissítéséhez.
+1. Kövesd az alábbi útmutató lépéseit: [Wio Terminal Wiki WiFi Overview dokumentáció](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) a Wio Terminal beállításához és a firmware frissítéséhez.
 
-## Hello World
+## Hello world
 
-Hagyományosan, amikor egy új programozási nyelvet vagy technológiát kezdünk el használni, létrehozunk egy 'Hello World' alkalmazást - egy kis alkalmazást, amely például a `"Hello World"` szöveget jeleníti meg, hogy megbizonyosodjunk arról, hogy minden eszköz megfelelően van konfigurálva.
+Új programozási nyelv vagy technológia használatának kezdetén hagyományosan egy „Hello World” alkalmazást készítünk – ez egy kis alkalmazás, amely például a következő szöveget írja ki: `"Hello World"` annak jelzésére, hogy minden eszköz megfelelően van beállítva.
 
-A Wio Terminal Hello World alkalmazása biztosítja, hogy a Visual Studio Code megfelelően telepítve van PlatformIO-val, és be van állítva mikrokontroller fejlesztéshez.
+A Wio Terminal Hello World alkalmazásával ellenőrizheted, hogy a Visual Studio Code megfelelően van-e telepítve, és a PlatformIO-val együtt készen áll-e a mikrokontroller-fejlesztésre.
 
-### PlatformIO projekt létrehozása
+### PlatformIO-projekt létrehozása
 
-Az első lépés egy új projekt létrehozása PlatformIO-val, amely a Wio Terminalhoz van konfigurálva.
+Első lépésként hozz létre egy új, a Wio Terminalhoz konfigurált projektet a PlatformIO használatával.
 
-#### Feladat - PlatformIO projekt létrehozása
+#### Feladat – PlatformIO-projekt létrehozása
 
-Hozd létre a PlatformIO projektet.
+Hozd létre a PlatformIO-projektet.
 
-1. Csatlakoztasd a Wio Terminalt a számítógépedhez.
+1. Csatlakoztasd a Wio Terminalt a számítógépedhez
 
-1. Indítsd el a VS Code-ot.
+1. Indítsd el a VS Code-ot
 
-1. A PlatformIO ikon a bal oldali menüsávon található:
+1. A PlatformIO ikon az oldalsó menüsávon jelenik meg:
 
-    ![A Platform IO menü opció](../../../../../translated_images/hu/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![A PlatformIO menüpont](../../../../../translated_images/hu/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Válaszd ki ezt a menüpontot, majd válaszd a *PIO Home -> Open* lehetőséget.
+    Válaszd ki ezt a menüpontot, majd válaszd a *PIO Home –> Open lehetőséget*
 
-    ![A Platform IO open opció](../../../../../translated_images/hu/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![A PlatformIO megnyitási lehetősége](../../../../../translated_images/hu/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. A kezdőképernyőn válaszd ki a **+ New Project** gombot.
+1. Az üdvözlőképernyőn válaszd az **+ New Project** gombot
 
     ![Az új projekt gomb](../../../../../translated_images/hu/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Konfiguráld a projektet a *Project Wizard*-ban:
+1. Állítsd be a projektet a *Project Wizardban*:
 
-    1. Nevezd el a projektet `nightlight`.
+    1. Adj nevet a projektednek `nightlight`
 
-    1. A *Board* legördülő menüben írd be, hogy `WIO`, hogy szűkítsd a listát, majd válaszd ki a *Seeeduino Wio Terminal*-t.
+    1. A *Board* legördülő menüben írd be a `WIO` kifejezést az alaplapok szűréséhez, majd válaszd a *Seeeduino Wio Terminalt*
 
-    1. Hagyd a *Framework*-ot *Arduino*-ként.
+    1. Hagyd a *Framework* mezőt *Arduino*
 
-    1. Hagyd bejelölve a *Use default location* jelölőnégyzetet, vagy töröld a jelölést, és válassz egy helyet a projekt számára.
+    1. értéken. A *Use default location* jelölőnégyzetet hagyd bejelölve, vagy töröld a jelölést, és válassz egy helyet a projekted számára.
 
-    1. Kattints a **Finish** gombra.
+    1. Válaszd a **Finish** gombot
 
-    ![A kitöltött projekt varázsló](../../../../../translated_images/hu/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![A beállított projektvarázsló](../../../../../translated_images/hu/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    A PlatformIO letölti a szükséges komponenseket a Wio Terminal kódjának fordításához, és létrehozza a projektet. Ez néhány percet igénybe vehet.
+    A PlatformIO letölti a Wio Terminalhoz szükséges, kódfordításhoz használt összetevőket, és létrehozza a projektet. Ez néhány percig is eltarthat.
 
-### PlatformIO projekt vizsgálata
+### A PlatformIO-projekt megismerése
 
-A VS Code felfedezője megjeleníti a PlatformIO varázsló által létrehozott fájlokat és mappákat.
+A VS Code Intézője megjeleníti a PlatformIO varázslója által létrehozott fájlokat és mappákat.
 
 #### Mappák
 
-* `.pio` - ez a mappa ideiglenes adatokat tartalmaz, amelyeket a PlatformIO használ, például könyvtárakat vagy lefordított kódot. Automatikusan újra létrejön, ha törlöd, és nem kell hozzáadnod a forráskód vezérléshez, ha megosztod a projektet például a GitHubon.
-* `.vscode` - ez a mappa a PlatformIO és a VS Code által használt konfigurációt tartalmazza. Automatikusan újra létrejön, ha törlöd, és nem kell hozzáadnod a forráskód vezérléshez, ha megosztod a projektet például a GitHubon.
-* `include` - ez a mappa külső fejlécfájlok számára van, amelyeket további könyvtárak hozzáadásakor használsz a kódodban. Ebben a leckében nem fogod használni ezt a mappát.
-* `lib` - ez a mappa külső könyvtárak számára van, amelyeket a kódodban szeretnél meghívni. Ebben a leckében nem fogod használni ezt a mappát.
-* `src` - ez a mappa tartalmazza az alkalmazásod fő forráskódját. Kezdetben egyetlen fájlt tartalmaz - `main.cpp`.
-* `test` - ez a mappa az egységtesztek számára van, amelyeket a kódodhoz írsz.
+* `.pio` – ez a mappa a PlatformIO által használt ideiglenes adatokat, például könyvtárakat vagy lefordított kódot tartalmazza. Törlés esetén automatikusan újra létrejön, ezért nem kell hozzáadnod a forráskód-kezeléshez, ha például a GitHubhoz hasonló webhelyen osztod meg a projektedet.
+* `.vscode` – ez a mappa a PlatformIO és a VS Code konfigurációját tartalmazza. Törlés esetén automatikusan újra létrejön, ezért nem kell hozzáadnod a forráskód-kezeléshez, ha például a GitHubhoz hasonló webhelyen osztod meg a projektedet.
+* `include` – ebbe a mappába kerülnek a kódodhoz további könyvtárak hozzáadásakor szükséges külső fejlécfájlok. Ezekben a leckékben nem fogod használni ezt a mappát.
+* `lib` – ebbe a mappába kerülnek azok a külső könyvtárak, amelyeket a kódodból szeretnél meghívni. Ezekben a leckékben nem fogod használni ezt a mappát.
+* `src` – ez a mappa tartalmazza az alkalmazásod fő forráskódját. Kezdetben egyetlen fájl lesz benne: `main.cpp`.
+* `test` – ebbe a mappába kerülnek a kódodhoz írt egységtesztek
 
 #### Fájlok
 
-* `main.cpp` - ez a fájl a `src` mappában található, és az alkalmazás belépési pontját tartalmazza. Nyisd meg ezt a fájlt, és a következő kódot fogja tartalmazni:
+* `main.cpp` – ez a fájl a `src` mappában tartalmazza az alkalmazásod belépési pontját. Nyisd meg a fájlt; a következő kódot fogod látni benne:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ A VS Code felfedezője megjeleníti a PlatformIO varázsló által létrehozott 
     }
     ```
 
-    Amikor az eszköz elindul, az Arduino keretrendszer egyszer futtatja a `setup` függvényt, majd folyamatosan futtatja a `loop` függvényt, amíg az eszköz ki nem kapcsol.
+    Az eszköz indításakor az Arduino keretrendszer egyszer futtatja a `setup` függvényt, majd ismételten futtatja a `loop` függvényt, amíg ki nem kapcsolod az eszközt.
 
-* `.gitignore` - ez a fájl felsorolja azokat a fájlokat és mappákat, amelyeket figyelmen kívül kell hagyni, amikor a kódot hozzáadod a git forráskód vezérléshez, például egy GitHubon lévő tárolóba való feltöltéskor.
+* `.gitignore` – ez a fájl felsorolja azokat a fájlokat és könyvtárakat, amelyeket figyelmen kívül kell hagyni a kód git forráskód-kezeléséhez adásakor, például GitHub-tárhelyre történő feltöltéskor.
 
-* `platformio.ini` - ez a fájl tartalmazza az eszköz és az alkalmazás konfigurációját. Nyisd meg ezt a fájlt, és a következő kódot fogja tartalmazni:
+* `platformio.ini` – ez a fájl az eszköz és az alkalmazás konfigurációját tartalmazza. Nyisd meg a fájlt; a következő kódot fogod látni benne:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,23 +110,23 @@ A VS Code felfedezője megjeleníti a PlatformIO varázsló által létrehozott 
     framework = arduino
     ```
 
-    A `[env:seeed_wio_terminal]` szekció tartalmazza a Wio Terminal konfigurációját. Több `env` szekciót is létrehozhatsz, hogy a kódod több táblára is lefordítható legyen.
+    A `[env:seeed_wio_terminal]` szakasz a Wio Terminal konfigurációját tartalmazza. Több `env` szakaszt is megadhatsz, így a kód többféle alaplaphoz is lefordítható.
 
-    A többi érték megegyezik a projekt varázslóban megadott konfigurációval:
+    The other values match the configuration from the project wizard:
 
   * `platform = atmelsam` meghatározza a Wio Terminal által használt hardvert (egy ATSAMD51-alapú mikrokontroller)
-  * `board = seeed_wio_terminal` meghatározza a mikrokontroller típusát (a Wio Terminal)
+  * `board = seeed_wio_terminal` meghatározza a mikrokontroller-alaplap típusát (a Wio Terminal)
   * `framework = arduino` meghatározza, hogy ez a projekt az Arduino keretrendszert használja.
 
-### Írd meg a Hello World alkalmazást
+### A Hello World alkalmazás megírása
 
-Most készen állsz arra, hogy megírd a Hello World alkalmazást.
+Most már készen állsz a Hello World alkalmazás megírására.
 
-#### Feladat - Hello World alkalmazás írása
+#### Feladat – a Hello World alkalmazás megírása
 
 Írd meg a Hello World alkalmazást.
 
-1. Nyisd meg a `main.cpp` fájlt a VS Code-ban.
+1. Nyisd meg a `main.cpp` fájlt a VS Code-ban
 
 1. Módosítsd a kódot az alábbiak szerint:
 
@@ -150,45 +150,45 @@ Most készen állsz arra, hogy megírd a Hello World alkalmazást.
     }
     ```
 
-    A `setup` függvény inicializálja a kapcsolatot a soros porttal - ebben az esetben az USB porttal, amelyet a Wio Terminal csatlakoztatására használsz a számítógépedhez. A `9600` paraméter a [baud rate](https://wikipedia.org/wiki/Symbol_rate) (más néven szimbólumsebesség), vagyis az adatátvitel sebessége a soros porton másodpercenkénti bitekben. Ez a beállítás azt jelenti, hogy másodpercenként 9,600 bit (0 és 1) adat kerül továbbításra. Ezután várja, hogy a soros port készen álljon.
+    A `setup` függvény inicializálja a soros porttal létesített kapcsolatot – ebben az esetben azt az USB-portot, amely a Wio Terminalt a számítógéphez csatlakoztatja. A paraméter `9600` a [baudráta](https://wikipedia.org/wiki/Symbol_rate) (más néven szimbólumsebesség), vagyis az a sebesség, amellyel az adatokat bit/másodpercben továbbítja a soros port. Ez a beállítás másodpercenként 9600 bitet jelent ( (0-t és 1-et) ) küldünk. Ezután megvárja, amíg a soros port készen áll.
 
-    A `loop` függvény elküldi a `Hello World!` sort a soros porton keresztül, így a `Hello World!` karakterek egy új sor karakterrel együtt továbbítódnak. Ezután 5,000 milliszekundumig, azaz 5 másodpercig várakozik. Miután a `loop` véget ér, újra és újra fut, amíg a mikrokontroller be van kapcsolva.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
 1. Állítsd a Wio Terminalt feltöltési módba. Ezt minden alkalommal meg kell tenned, amikor új kódot töltesz fel az eszközre:
 
-    1. Kétszer gyorsan húzd le a bekapcsoló kapcsolót - az vissza fog ugrani az "on" pozícióba minden alkalommal.
+    1. Húzd le gyorsan kétszer a bekapcsológombot – az mindkét alkalommal visszaugrik bekapcsolt állásba.
 
-    1. Ellenőrizd a kék állapotjelző LED-et az USB port jobb oldalán. Pulzálnia kell.
+    1. Ellenőrizd az USB-port jobb oldalán lévő kék állapotjelző LED-et. Pulzálnia kell.
     
-    [![Egy videó, amely bemutatja, hogyan állítsd feltöltési módba a Wio Terminalt](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Videó arról, hogyan állítható a Wio Terminal feltöltési módba](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    Kattints a fenti képre, hogy megnézd a videót.
+    A műveletet bemutató videó megtekintéséhez kattints a fenti képre.
 
-1. Fordítsd le és töltsd fel a kódot a Wio Terminalra.
+1. Fordítsd le és töltsd fel a kódot a Wio Terminalra
 
-    1. Nyisd meg a VS Code parancspalettáját.
+    1. Nyisd meg a VS Code parancspalettáját
 
-    1. Írd be, hogy `PlatformIO Upload`, hogy megkeresd a feltöltési opciót, majd válaszd a *PlatformIO: Upload* lehetőséget.
+    1. Írd be a `PlatformIO Upload` kifejezést a feltöltési lehetőség megkereséséhez, majd válaszd a *PlatformIO: Upload*
 
-        ![A PlatformIO feltöltési opció a parancspalettán](../../../../../translated_images/hu/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![A PlatformIO feltöltési lehetősége a parancspalettán](../../../../../translated_images/hu/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        A PlatformIO automatikusan lefordítja a kódot, ha szükséges, mielőtt feltölti.
+        A PlatformIO szükség esetén automatikusan lefordítja a kódot a feltöltés előtt.
 
-    1. A kód lefordításra kerül, majd feltöltődik a Wio Terminalra.
+    1. A kód lefordul, majd feltöltődik a Wio Terminalra
 
-        > 💁 Ha macOS-t használsz, egy értesítés jelenik meg a *DISK NOT EJECTED PROPERLY* üzenettel. Ez azért van, mert a Wio Terminal meghajtóként csatlakozik a villogási folyamat részeként, és lecsatlakozik, amikor a lefordított kódot az eszközre írják. Ezt az értesítést figyelmen kívül hagyhatod.
+        > 💁 Ha macOS-t használsz, egy értesítés jelenik meg arról, hogy a *LEMEZ NEM LETT MEGFELELŐEN KIADVA* . Ez azért történik, mert a Wio Terminal a programozás során meghajtóként csatlakozik, majd a lefordított kód eszközre írásakor leválik. Ezt az értesítést figyelmen kívül hagyhatod.
 
-    ⚠️ Ha hibát kapsz arról, hogy a feltöltési port nem elérhető, először győződj meg arról, hogy a Wio Terminal csatlakoztatva van a számítógépedhez, és be van kapcsolva a képernyő bal oldalán lévő kapcsolóval, valamint feltöltési módba van állítva. Az alsó zöld fénynek világítania kell, és a kék fénynek pulzálnia kell. Ha továbbra is hibát kapsz, húzd le kétszer gyorsan a be-/kikapcsoló kapcsolót, hogy kényszerítsd a Wio Terminalt feltöltési módba, majd próbáld újra a feltöltést.
+    ⚠️ Ha a feltöltési port nem elérhető hibát kapsz, először ellenőrizd, hogy a Wio Terminal csatlakozik-e a számítógéphez, be van-e kapcsolva a képernyő bal oldalán lévő kapcsolóval, és feltöltési módban van-e. Az alsó zöld fénynek világítania, a kéknek pedig pulzálnia kell. Ha továbbra is hibát kapsz, húzd le ismét a be-//kikapcsolót kétszer gyors egymásutánban, hogy a Wio Terminal feltöltési módba kényszerüljön, majd próbáld újra a feltöltést.
 
-A PlatformIO rendelkezik egy Soros Monitorral, amely figyelheti az USB kábelen keresztül a Wio Terminal által küldött adatokat. Ez lehetővé teszi, hogy figyeld a `Serial.println("Hello World");` parancs által küldött adatokat.
+A PlatformIO rendelkezik soros monitorral, amely figyeli a Wio Terminalról az USB-kábelen keresztül küldött adatokat. Így nyomon követheted az alábbi parancs által küldött adatokat: `Serial.println("Hello World");` .
 
-1. Nyisd meg a VS Code parancspalettáját.
+1. Nyisd meg a VS Code parancspalettáját
 
-1. Írd be, hogy `PlatformIO Serial`, hogy megkeresd a Soros Monitor opciót, majd válaszd a *PlatformIO: Serial Monitor* lehetőséget.
+1. Írd be a `PlatformIO Serial` kifejezést a soros monitor lehetőség megkereséséhez, majd válaszd a *PlatformIO: Serial Monitor*
 
-    ![A PlatformIO Soros Monitor opció a parancspalettán](../../../../../translated_images/hu/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![A PlatformIO soros monitorának lehetősége a parancspalettán](../../../../../translated_images/hu/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Egy új terminál nyílik meg, és a soros porton keresztül küldött adatok ebbe a terminálba kerülnek:
+    Megnyílik egy új terminál, és a soros porton küldött adatok folyamatosan megjelennek benne:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ A PlatformIO rendelkezik egy Soros Monitorral, amely figyelheti az USB kábelen 
     Hello World
     ```
 
-    A `Hello World` minden 5 másodpercben megjelenik a soros monitoron.
+    `Hello World` 5 másodpercenként kiírja az adatokat a soros monitorra.
 
-> 💁 Ezt a kódot megtalálod a [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) mappában.
+> 💁 Ezt a kódot a következő mappában találod: [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) mappa.
 
-😀 A 'Hello World' programod sikeres volt!
+😀 Sikeresen elkészítetted a „Hello World” programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,197 +1,200 @@
-# Mag-train ng stock detector
+# Magsanay ng object detector
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-19.cf6973cecadf080c.webp)
+![Pangkalahatang sketchnote ng araling ito](../../../../../translated_images/tl/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para sa mas malaking bersyon.
 
-Ang video na ito ay nagbibigay ng overview ng Object Detection gamit ang Azure Custom Vision service, isang serbisyo na tatalakayin sa araling ito.
+Nagbibigay ang video na ito ng pangkalahatang-ideya tungkol sa Object Detection ng serbisyo ng Azure Custom Vision, isang serbisyong tatalakayin sa araling ito.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Pinadali ang Object Detection | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 I-click ang imahe sa itaas para panoorin ang video
+> 🎥 I-click ang larawan sa itaas para panoorin ang video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Panimula
 
-Sa nakaraang proyekto, gumamit ka ng AI upang mag-train ng isang image classifier - isang modelo na maaaring magsabi kung ang isang imahe ay naglalaman ng isang bagay, tulad ng hinog na prutas o hindi hinog na prutas. Ang isa pang uri ng AI model na maaaring gamitin sa mga imahe ay object detection. Ang mga modelong ito ay hindi nagka-classify ng imahe gamit ang mga tag, sa halip ay sinasanay sila upang makilala ang mga bagay, at mahanap ang mga ito sa mga imahe, hindi lamang natutukoy kung ang imahe ay naroroon, kundi natutukoy kung saan sa imahe ito naroroon. Pinapayagan ka nitong bilangin ang mga bagay sa mga imahe.
+Sa nakaraang proyekto, gumamit ka ng AI para sanayin ang isang image classifier—isang modelo na nakakatukoy kung may laman ang isang larawan, gaya ng hinog o hilaw na prutas. Isa pang uri ng AI model na magagamit sa mga larawan ay ang object detection. Hindi inuuri ng mga modelong ito ang larawan batay sa mga tag; sa halip, sinasanay ang mga ito na makakilala ng mga object at mahanap ang mga ito sa mga larawan. Hindi lang nito natutukoy kung naroon ang object sa larawan, natutukoy din nito kung saan ito naroroon. Dahil dito, mabibilang mo ang mga object sa mga larawan.
 
-Sa araling ito, matututunan mo ang tungkol sa object detection, kabilang kung paano ito magagamit sa retail. Matututunan mo rin kung paano mag-train ng object detector sa cloud.
+Sa araling ito, matututuhan mo ang tungkol sa object detection, pati na kung paano ito magagamit sa retail. Matututuhan mo rin kung paano magsanay ng object detector sa cloud.
 
-Sa araling ito, tatalakayin natin:
+Tatalakayin natin sa araling ito ang:
 
-* [Object detection](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Paggamit ng object detection sa retail](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Mag-train ng object detector](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Subukan ang iyong object detector](../../../../../5-retail/lessons/1-train-stock-detector)
-* [I-retrain ang iyong object detector](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Object detection](#object-detection)
+* [Paggamit ng object detection sa retail](#use-object-detection-in-retail)
+* [Pagsasanay ng object detector](#train-an-object-detector)
+* [Pagsubok sa object detector mo](#test-your-object-detector)
+* [Muling pagsasanay sa object detector mo](#retrain-your-object-detector)
 
 ## Object detection
 
-Ang object detection ay tumutukoy sa pag-detect ng mga bagay sa mga imahe gamit ang AI. Hindi tulad ng image classifier na na-train mo sa nakaraang proyekto, ang object detection ay hindi tungkol sa pag-predict ng pinakamahusay na tag para sa buong imahe, kundi sa paghahanap ng isa o higit pang mga bagay sa isang imahe.
+Kasama sa object detection ang pagtukoy ng mga object sa mga larawan gamit ang AI. Di-gaya ng image classifier na sinanay mo sa nakaraang proyekto, hindi layunin ng object detection na hulaan ang pinakamainam na tag para sa buong larawan; sa halip, hinahanap nito ang isa o higit pang object sa isang larawan.
 
-### Object detection vs image classification
+### Object detection kumpara sa image classification
 
-Ang image classification ay tungkol sa pag-classify ng buong imahe - ano ang mga posibilidad na ang buong imahe ay tumutugma sa bawat tag. Makakakuha ka ng mga probabilities para sa bawat tag na ginamit upang i-train ang modelo.
+Inuuri ng image classification ang buong larawan—kung gaano kalamang na tumutugma ang buong larawan sa bawat tag. Makakakuha ka ng mga posibilidad para sa bawat tag na ginamit sa pagsasanay ng modelo.
 
-![Image classification ng cashew nuts at tomato paste](../../../../../translated_images/tl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Image classification ng kasuy at tomato paste](../../../../../translated_images/tl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Sa halimbawa sa itaas, dalawang imahe ang na-classify gamit ang isang modelong na-train upang i-classify ang mga tub ng cashew nuts o mga lata ng tomato paste. Ang unang imahe ay isang tub ng cashew nuts, at may dalawang resulta mula sa image classifier:
+Sa halimbawa sa itaas, inuuri ang dalawang larawan gamit ang modelong sinanay na kumilala sa mga lalagyan ng kasuy o mga lata ng tomato paste. Ang unang larawan ay lalagyan ng kasuy, at may dalawang resulta mula sa image classifier:
 
-| Tag            | Probability |
+| Tag            | posibilidad |
 | -------------- | ----------: |
 | `cashew nuts`  | 98.4%       |
 | `tomato paste` | 1.6%        |
 
-Ang pangalawang imahe ay isang lata ng tomato paste, at ang mga resulta ay:
+Lata ng tomato paste ang nasa ikalawang larawan, at ganito ang mga resulta:
 
-| Tag            | Probability |
+| Tag            | Posibilidad |
 | -------------- | ----------: |
 | `cashew nuts`  | 0.7%        |
 | `tomato paste` | 99.3%       |
 
-Maaari mong gamitin ang mga value na ito gamit ang threshold percentage upang i-predict kung ano ang nasa imahe. Ngunit paano kung ang isang imahe ay naglalaman ng maraming lata ng tomato paste, o parehong cashew nuts at tomato paste? Malamang na hindi ibibigay ng mga resulta ang gusto mo. Dito pumapasok ang object detection.
+Magagamit mo ang mga halagang ito kasama ng isang porsiyento bilang threshold para hulaan kung ano ang nasa larawan. Pero paano kung maraming lata ng tomato paste, o parehong kasuy at tomato paste, ang nasa larawan? Malamang na hindi mo makukuha ang mga resultang kailangan mo. Dito pumapasok ang object detection.
 
-Ang object detection ay tumutukoy sa pag-train ng isang modelo upang makilala ang mga bagay. Sa halip na bigyan ito ng mga imahe na naglalaman ng bagay at sabihin na ang bawat imahe ay isang tag o iba pa, i-highlight mo ang bahagi ng imahe na naglalaman ng partikular na bagay, at i-tag iyon. Maaari kang mag-tag ng isang bagay sa isang imahe o marami. Sa ganitong paraan, natututo ang modelo kung ano ang hitsura ng mismong bagay, hindi lamang kung ano ang hitsura ng mga imahe na naglalaman ng bagay.
+Kasama sa object detection ang pagsasanay ng modelo para makakilala ng mga object. Sa halip na bigyan ito ng mga larawang may object at sabihing kabilang ang bawat larawan sa isang tag o sa iba pa, itinatampok mo ang bahagi ng larawang may partikular na object at nilalagyan ito ng tag. Maaari kang mag-tag ng iisang object o maraming object sa isang larawan. Sa ganitong paraan, natututuhan ng modelo kung ano ang hitsura ng object mismo, hindi lang kung ano ang hitsura ng mga larawang may ganoong object.
 
-Kapag ginamit mo ito upang mag-predict ng mga imahe, sa halip na makakuha ng listahan ng mga tag at porsyento, makakakuha ka ng listahan ng mga na-detect na bagay, kasama ang kanilang bounding box at ang posibilidad na ang bagay ay tumutugma sa na-assign na tag.
+Kapag ginamit mo ito para manghula batay sa mga larawan, sa halip na listahan ng mga tag at porsiyento ang makukuha mo, makakakuha ka ng listahan ng mga natukoy na object, kasama ang bounding box ng mga ito at ang posibilidad na tumutugma ang object sa itinalagang tag.
 
-> 🎓 *Bounding boxes* ay ang mga kahon sa paligid ng isang bagay.
+> 🎓 *Mga bounding box* ang mga kahon sa paligid ng isang object.
 
-![Object detection ng cashew nuts at tomato paste](../../../../../translated_images/tl/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Object detection ng kasuy at tomato paste](../../../../../translated_images/tl/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Ang imahe sa itaas ay naglalaman ng parehong tub ng cashew nuts at tatlong lata ng tomato paste. Na-detect ng object detector ang cashew nuts, na nagbalik ng bounding box na naglalaman ng cashew nuts kasama ang porsyento ng posibilidad na ang bounding box ay naglalaman ng bagay, sa kasong ito 97.6%. Na-detect din ng object detector ang tatlong lata ng tomato paste, at nagbibigay ng tatlong magkakahiwalay na bounding boxes, isa para sa bawat na-detect na lata, at bawat isa ay may porsyento ng posibilidad na ang bounding box ay naglalaman ng lata ng tomato paste.
+May lalagyan ng kasuy at tatlong lata ng tomato paste ang larawan sa itaas. Natukoy ng object detector ang kasuy at ibinalik nito ang bounding box na sumasaklaw dito, kasama ang porsiyentong posibilidad na naglalaman ng object ang bounding box—97.6% sa kasong ito. Natukoy rin ng object detector ang tatlong lata ng tomato paste at nagbigay ito ng magkakahiwalay na bounding box para sa bawat natukoy na lata. May porsiyentong posibilidad ang bawat isa na naglalaman ito ng lata ng tomato paste.
 
-✅ Mag-isip ng ilang iba't ibang sitwasyon kung saan maaaring gusto mong gumamit ng mga image-based AI models. Alin sa mga ito ang mangangailangan ng classification, at alin ang mangangailangan ng object detection?
+✅ Mag-isip ng ilang sitwasyong maaaring paggamitan mo ng mga AI model na nakabatay sa larawan. Alin sa mga ito ang mangangailangan ng classification, at alin ang mangangailangan ng object detection?
 
 ### Paano gumagana ang object detection
 
-Ang object detection ay gumagamit ng mga kumplikadong ML models. Ang mga modelong ito ay gumagana sa pamamagitan ng paghahati ng imahe sa maraming cells, pagkatapos ay sinusuri kung ang sentro ng bounding box ay ang sentro ng isang imahe na tumutugma sa isa sa mga imahe na ginamit upang i-train ang modelo. Maaari mong isipin ito na parang nagpapatakbo ng isang image classifier sa iba't ibang bahagi ng imahe upang maghanap ng mga tugma.
+Gumagamit ang object detection ng mga komplikadong ML model. Gumagana ang mga modelong ito sa pamamagitan ng paghahati ng larawan sa maraming cell, at pagkatapos ay sinusuri kung ang gitna ng bounding box ay nasa gitna ng isang larawang tumutugma sa isa sa mga larawang ginamit sa pagsasanay ng modelo. Maiisip mo ito na parang pagpapatakbo ng image classifier sa iba't ibang bahagi ng larawan para maghanap ng mga tugma.
 
-> 💁 Ito ay isang labis na pag-simplify. Maraming mga teknik para sa object detection, at maaari mong basahin ang higit pa tungkol sa mga ito sa [Object detection page sa Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Napakalaking pagpapasimple nito. Maraming pamamaraan para sa object detection, at mababasa mo pa ang tungkol sa mga ito sa [pahina tungkol sa Object detection sa Wikipedia](https://wikipedia.org/wiki/Object_detection).
 
-Mayroong iba't ibang mga modelo na maaaring gumawa ng object detection. Ang isa sa mga kilalang modelo ay [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), na napakabilis at maaaring mag-detect ng 20 iba't ibang klase ng mga bagay, tulad ng tao, aso, bote, at kotse.
+May iba't ibang modelong kayang magsagawa ng object detection. Isang kilalang modelo ay ang [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), na napakabilis at kayang tumukoy ng 20 iba't ibang klase ng object, gaya ng mga tao, aso, bote at kotse.
 
-✅ Basahin ang tungkol sa YOLO model sa [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Magbasa pa tungkol sa YOLO model sa [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Ang mga object detection models ay maaaring ma-retrain gamit ang transfer learning upang mag-detect ng custom na mga bagay.
+Maaaring sanayin muli ang mga object detection model gamit ang transfer learning para makatukoy ng mga custom na object.
 
 ## Paggamit ng object detection sa retail
 
-Ang object detection ay may maraming gamit sa retail. Ilan sa mga ito ay:
+Maraming gamit ang object detection sa retail. Kabilang dito ang:
 
-* **Pag-check at pagbibilang ng stock** - pagkilala kung kailan mababa ang stock sa mga shelves. Kung mababa ang stock, maaaring magpadala ng mga notification sa mga staff o robot upang mag-restock ng shelves.
-* **Pag-detect ng mask** - sa mga tindahan na may mask policies sa panahon ng mga pampublikong health events, maaaring makilala ng object detection ang mga tao na may suot na mask at ang mga wala.
-* **Automated billing** - pag-detect ng mga item na kinuha mula sa mga shelves sa automated stores at pagbibigay ng tamang bayarin sa mga customer.
-* **Pag-detect ng hazard** - pagkilala sa mga sirang bagay sa sahig, o mga natapon na likido, at pag-alerto sa mga cleaning crew.
+* **Pagsusuri at pagbibilang ng stock** — pagtukoy kapag kakaunti na ang stock sa mga estante. Kung masyadong kaunti ang stock, maaaring magpadala ng mga abiso sa mga kawani o robot para mag-restock ng mga estante.
+* **Pagtukoy ng mask** — sa mga tindahang may patakarang magsuot ng mask sa panahon ng mga pangyayaring may kinalaman sa kalusugan ng publiko, makikilala ng object detection ang mga taong may mask at wala nito.
+* **Awtomatikong pagsingil** — pagtukoy sa mga produktong kinukuha sa mga estante sa mga awtomatikong tindahan at pagsingil nang naaangkop sa mga customer.
+* **Pagtukoy ng panganib** — pagkilala sa mga sirang bagay sa sahig o mga natapong likido, at pagbibigay-alam sa mga tagalinis.
 
-✅ Mag-research: Ano pa ang ibang mga gamit ng object detection sa retail?
+✅ Magsaliksik: Ano pa ang mga gamit ng object detection sa retail?
 
-## Mag-train ng object detector
+## Magsanay ng object detector
 
-Maaari kang mag-train ng object detector gamit ang Custom Vision, sa katulad na paraan kung paano ka nag-train ng isang image classifier.
+Maaari kang magsanay ng object detector gamit ang Custom Vision, sa paraang katulad ng ginamit mo sa pagsasanay ng image classifier.
 
 ### Gawain - gumawa ng object detector
 
 1. Gumawa ng Resource Group para sa proyektong ito na tinatawag na `stock-detector`
 
-1. Gumawa ng libreng Custom Vision training resource, at isang libreng Custom Vision prediction resource sa `stock-detector` resource group. Pangalanan ang mga ito `stock-detector-training` at `stock-detector-prediction`.
+1. Gumawa ng libreng Custom Vision training resource at libreng Custom Vision prediction resource sa `stock-detector` resource group. Pangalanan ang mga ito ng `stock-detector-training` at `stock-detector-prediction`.
 
-    > 💁 Maaari ka lamang magkaroon ng isang libreng training at prediction resource, kaya siguraduhing nalinis mo ang iyong proyekto mula sa mga naunang aralin.
+    > 💁 Isang libreng training at prediction resource lang ang maaari mong magkaroon, kaya tiyaking nalinis mo na ang proyekto mo mula sa mga naunang aralin.
 
-    > ⚠️ Maaari mong tingnan ang [mga instruksyon para sa paggawa ng training at prediction resources mula sa project 4, lesson 1 kung kinakailangan](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa paggawa ng training at prediction resource mula sa proyekto 4, aralin 1 kung kinakailangan](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. I-launch ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai), at mag-sign in gamit ang Microsoft account na ginamit mo para sa iyong Azure account.
+1. Buksan ang Custom Vision portal sa [CustomVision.ai](https://customvision.ai), at mag-sign in gamit ang Microsoft account na ginamit mo para sa Azure account mo.
 
-1. Sundin ang [Create a new Project section ng Build an object detector quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) upang gumawa ng bagong Custom Vision project. Ang UI ay maaaring magbago at ang mga docs na ito ay palaging ang pinaka-up-to-date na reference.
+1. Sundin ang seksyong [Gumawa ng bagong Project sa gabay na Mabilisang pagsisimula sa paggawa ng object detector sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) para gumawa ng bagong Custom Vision project. Maaaring magbago ang UI, at ang dokumentasyong ito ang palaging pinakabagong sanggunian.
 
-    Tawagin ang iyong proyekto na `stock-detector`.
+    Pangalanan ang proyekto mo na `stock-detector`.
 
-    Kapag ginawa mo ang iyong proyekto, siguraduhing gamitin ang `stock-detector-training` resource na ginawa mo kanina. Gamitin ang *Object Detection* project type, at ang *Products on Shelves* domain.
+    Kapag ginagawa mo ang proyekto, tiyaking gamitin ang `stock-detector-training` resource na ginawa mo kanina. Gamitin ang *Object Detection* na uri ng proyekto, at ang *Products on Shelves* na domain.
 
-    ![Ang mga setting para sa custom vision project na may pangalan na fruit-quality-detector, walang description, ang resource ay nakatakda sa fruit-quality-detector-training, ang project type ay nakatakda sa classification, ang classification types ay nakatakda sa multi class at ang domains ay nakatakda sa food](../../../../../translated_images/tl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Mga setting ng Custom Vision project na may pangalang fruit-quality-detector, walang paglalarawan, fruit-quality-detector-training bilang resource, classification bilang uri ng proyekto, multi class bilang uri ng classification at food bilang domain](../../../../../translated_images/tl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Ang products on shelves domain ay partikular na nakatuon para sa pag-detect ng stock sa mga store shelves. Basahin ang higit pa tungkol sa iba't ibang domains sa [Select a domain documentation sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Partikular na idinisenyo ang domain na products on shelves para tumukoy ng stock sa mga estante ng tindahan. Magbasa pa tungkol sa iba't ibang domain sa [dokumentasyong Select a domain sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Maglaan ng oras upang galugarin ang Custom Vision UI para sa iyong object detector.
+✅ Maglaan ng oras para tuklasin ang Custom Vision UI para sa object detector mo.
 
-### Gawain - i-train ang iyong object detector
+### Gawain - sanayin ang object detector mo
 
-Upang i-train ang iyong modelo, kakailanganin mo ng set ng mga imahe na naglalaman ng mga bagay na nais mong i-detect.
+Para sanayin ang modelo mo, kakailanganin mo ng hanay ng mga larawang naglalaman ng mga object na gusto mong matukoy.
 
-1. Magtipon ng mga imahe na naglalaman ng bagay na i-detect. Kakailanganin mo ng hindi bababa sa 15 imahe na naglalaman ng bawat bagay na i-detect mula sa iba't ibang anggulo at sa iba't ibang kondisyon ng ilaw, ngunit mas marami, mas maganda. Ang object detector na ito ay gumagamit ng *Products on shelves* domain, kaya subukang i-set up ang mga bagay na parang nasa store shelf. Kakailanganin mo rin ng ilang mga imahe upang i-test ang modelo. Kung ikaw ay nag-detect ng higit sa isang bagay, kakailanganin mo ng ilang testing images na naglalaman ng lahat ng mga bagay.
+1. Magtipon ng mga larawang naglalaman ng object na tutukuyin. Kakailanganin mo ng hindi bababa sa 15 larawang nagpapakita sa bawat object na tutukuyin, mula sa iba't ibang anggulo at kundisyon ng ilaw. Mas marami, mas mabuti. Gumagamit ang object detector na ito ng domain na *Products on shelves* , kaya subukang ayusin ang mga object na parang nasa estante ng tindahan ang mga ito. Kakailanganin mo rin ng ilang larawan para subukan ang modelo. Kung mahigit sa isang object ang tutukuyin mo, dapat may mga test image kang naglalaman ng lahat ng object.
 
-    > 💁 Ang mga imahe na may maraming iba't ibang bagay ay binibilang patungo sa 15 image minimum para sa lahat ng mga bagay sa imahe.
+    > 💁 Kasama sa minimum na 15 larawan para sa lahat ng object na nasa larawan ang mga larawang may maraming magkakaibang object.
 
-    Ang iyong mga imahe ay dapat png o jpegs, mas maliit sa 6MB. Kung ginawa mo ang mga ito gamit ang isang iPhone halimbawa, maaaring sila ay high-resolution HEIC images, kaya kakailanganin silang i-convert at posibleng paliitin. Mas marami ang mga imahe, mas maganda, at dapat kang magkaroon ng katulad na bilang ng hinog at hindi hinog.
+    Dapat PNG o JPEG ang mga larawan mo at mas maliit sa 6 MB. Halimbawa, kung gagamit ka ng iPhone sa paggawa ng mga ito, maaaring HEIC ang mga larawang may mataas na resolusyon, kaya kakailanganin mong i-convert at posibleng paliitin ang mga ito. Mas marami, mas mabuti, at dapat halos magkapantay ang bilang ng hinog at hilaw.
 
-    Ang modelo ay dinisenyo para sa mga produkto sa shelves, kaya subukang kunan ng larawan ang mga bagay sa shelves.
+    Idinisenyo ang modelo para sa mga produktong nasa estante, kaya subukang kunan ng larawan ang mga object habang nasa estante ang mga ito.
 
-    Maaari kang makahanap ng ilang mga halimbawa ng imahe na maaari mong gamitin sa [images](../../../../../5-retail/lessons/1-train-stock-detector/images) folder ng cashew nuts at tomato paste na maaari mong gamitin.
+    Makakakita ka ng ilang halimbawang larawang magagamit mo sa [images](../../../../../5-retail/lessons/1-train-stock-detector/images) na folder ng mga kasuy at tomato paste na magagamit mo.
 
-1. Sundin ang [Upload and tag images section ng Build an object detector quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) upang i-upload ang iyong mga training images. Gumawa ng mga kaugnay na tag depende sa mga uri ng mga bagay na nais mong i-detect.
+1. Sundin ang seksyong [Mag-upload at mag-tag ng mga larawan sa gabay na Mabilisang pagsisimula sa paggawa ng object detector sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) para i-upload ang mga training image mo. Gumawa ng mga angkop na tag batay sa mga uri ng object na gusto mong matukoy.
 
-    ![Ang upload dialogs na nagpapakita ng pag-upload ng ripe at unripe banana pictures](../../../../../translated_images/tl/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Mga dialog ng pag-upload na nagpapakita ng pag-upload ng mga larawan ng hinog at hilaw na saging](../../../../../translated_images/tl/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Kapag nag-draw ka ng bounding boxes para sa mga bagay, panatilihin itong masikip sa paligid ng bagay. Maaaring tumagal ng ilang oras upang i-outline ang lahat ng mga imahe, ngunit ang tool ay mag-detect kung ano ang sa tingin nito ay ang mga bounding boxes, na ginagawang mas mabilis.
+    Kapag gumuguhit ka ng mga bounding box sa paligid ng mga object, tiyaking masikip at malapit ang mga ito sa object. Maaaring magtagal ang pagbalangkas sa lahat ng larawan, pero tutukuyin ng tool ang mga inaakala nitong bounding box para mas mapabilis ang proseso.
 
-    ![Pag-tag ng ilang tomato paste](../../../../../translated_images/tl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Paglalagay ng tag sa ilang tomato paste](../../../../../translated_images/tl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Kung mayroon kang higit sa 15 imahe para sa bawat bagay, maaari kang mag-train pagkatapos ng 15 at gamitin ang **Suggested tags** feature. Gagamitin nito ang na-train na modelo upang i-detect ang mga bagay sa untagged image. Maaari mong kumpirmahin ang mga na-detect na bagay, o tanggihan at muling i-draw ang mga bounding boxes. Ito ay maaaring makatipid ng *maraming* oras.
+    > 💁 Kung mayroon kang mahigit 15 larawan para sa bawat object, maaari kang magsanay pagkatapos ng 15 larawan at gamitin ang feature na **Mga iminungkahing tag** Pagagamitin nito ang sinanay na modelo para tukuyin ang mga object sa larawang wala pang tag. Pagkatapos, maaari mong kumpirmahin ang mga natukoy na object, o tanggihan ang mga ito at iguhit muli ang mga bounding box. Makakatipid ito ng *maraming* oras.
 
-1. Sundin ang [Train the detector section ng Build an object detector quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) upang i-train ang object detector sa iyong mga tagged images.
+1. Sundin ang seksyong [Sanayin ang detector sa gabay na Mabilisang pagsisimula sa paggawa ng object detector sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) para sanayin ang object detector gamit ang mga larawang nilagyan mo ng tag.
 
-    Bibigyan ka ng pagpipilian ng training type. Piliin ang **Quick Training**.
+    Pagpipilian ka ng uri ng pagsasanay. Piliin ang **Mabilisang Pagsasanay**.
 
-Ang object detector ay magta-train. Aabutin ng ilang minuto para makumpleto ang training.
+Sasanayin na ang object detector. Aabutin ng ilang minuto bago matapos ang pagsasanay.
 
-## Subukan ang iyong object detector
+## Subukan ang object detector mo
 
-Kapag na-train na ang iyong object detector, maaari mo itong subukan sa pamamagitan ng pagbibigay ng mga bagong imahe upang i-detect ang mga bagay.
+Kapag nasanay na ang object detector mo, maaari mo itong subukan sa pamamagitan ng pagbibigay rito ng mga bagong larawang pagtutukuyan ng mga object.
 
-### Gawain - subukan ang iyong object detector
+### Gawain - subukan ang object detector mo
 
-1. Gamitin ang **Quick Test** button upang i-upload ang mga testing images at i-verify kung na-detect ang mga bagay. Gamitin ang mga testing images na ginawa mo kanina, hindi ang anumang mga imahe na ginamit mo para sa training.
+1. Gamitin ang button na **Mabilisang Pagsubok** para mag-upload ng mga test image at tiyaking natukoy ang mga object. Gamitin ang mga test image na ginawa mo kanina, hindi ang mga larawang ginamit mo sa pagsasanay.
 
-    ![3 lata ng tomato paste na na-detect na may probabilities na 38%, 35.5% at 34.6%](../../../../../translated_images/tl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Natukoy ang 3 lata ng tomato paste na may mga posibilidad na 38%, 35.5% at 34.6%](../../../../../translated_images/tl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Subukan ang lahat ng testing images na mayroon ka at obserbahan ang mga probabilities.
+1. Subukan ang lahat ng test image na mayroon ka at obserbahan ang mga posibilidad.
 
-## I-retrain ang iyong object detector
+## Muling sanayin ang object detector mo
 
-Kapag sinubukan mo ang iyong object detector, maaaring hindi ito magbigay ng mga resulta na inaasahan mo, katulad ng sa mga image classifiers sa nakaraang proyekto. Maaari mong pagbutihin ang iyong object detector sa pamamagitan ng pag-retrain nito gamit ang mga imahe na mali ang resulta.
+Kapag sinusubukan mo ang object detector mo, maaaring hindi nito ibigay ang mga resultang inaasahan mo, gaya rin ng nangyari sa mga image classifier sa nakaraang proyekto. Mapapahusay mo ang object detector mo sa pamamagitan ng muling pagsasanay dito gamit ang mga larawang mali ang pagkakatukoy nito.
 
-Tuwing gagawa ka ng prediction gamit ang quick test option, ang imahe at mga resulta ay naka-store. Maaari mong gamitin ang mga imahe na ito upang i-retrain ang iyong modelo.
+Sa tuwing gagawa ka ng hula gamit ang opsyong quick test, ise-save ang larawan at mga resulta. Magagamit mo ang mga larawang ito para sanayin muli ang modelo mo.
 
-1. Gamitin ang **Predictions** tab upang hanapin ang mga imahe na ginamit mo para sa testing.
+1. Gamitin ang tab na **Mga Hula** para hanapin ang mga larawang ginamit mo sa pagsubok
 
-1. Kumpirmahin ang anumang tamang detections, tanggalin ang mga maling resulta, at idagdag ang anumang nawawalang mga bagay.
+1. Kumpirmahin ang mga tamang pagtukoy, burahin ang mga maling pagtukoy at idagdag ang anumang nawawalang object.
 
-1. I-retrain at muling i-test ang modelo.
+1. Sanayin muli at subukang muli ang modelo.
 
 ---
 
 ## 🚀 Hamon
 
-Ano ang mangyayari kung ginamit mo ang object detector sa mga item na magkamukha, tulad ng parehong brand ng lata ng tomato paste at chopped tomatoes?
+Ano kaya ang mangyayari kung gagamitin mo ang object detector sa mga magkakahawig na produkto, gaya ng mga lata ng tomato paste at tinadtad na kamatis na pareho ang brand?
 
-Kung mayroon kang mga item na magkamukha, subukan ito sa pamamagitan ng pagdaragdag ng mga imahe ng mga ito sa iyong object detector.
+Kung mayroon kang mga magkakahawig na produkto, subukan ito sa pamamagitan ng pagdaragdag ng mga larawan ng mga ito sa object detector mo.
 
-## Post-lecture quiz
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Pagsusulit pagkatapos ng aralin
 
-## Review & Pag-aaral sa Sarili
+[Pagsusulit pagkatapos ng aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Kapag sinanay mo ang iyong object detector, makikita mo ang mga halaga para sa *Precision*, *Recall*, at *mAP* na nagre-rate sa modelong ginawa. Magbasa tungkol sa kung ano ang mga halagang ito gamit ang [Evaluate the detector section ng Build an object detector quickstart sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Magbasa pa tungkol sa object detection sa [Object detection page sa Wikipedia](https://wikipedia.org/wiki/Object_detection)
+## Pagbabalik-aral at Sariling Pag-aaral
 
-## Takdang Aralin
+* Noong sinanay mo ang object detector mo, malamang na nakakita ka ng mga halaga para sa *Precision*, *Recall*, at *mAP* na sumusukat sa modelong ginawa. Magbasa pa tungkol sa mga halagang ito sa pamamagitan ng paggamit sa [seksyon na Evaluate the detector ng gabay na Mabilisang pagsisimula sa paggawa ng object detector sa Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Magbasa pa tungkol sa object detection sa [pahina tungkol sa Object detection sa Wikipedia](https://wikipedia.org/wiki/Object_detection)
 
-[Compare domains](assignment.md)
+## Takdang-Aralin
+
+[Paghambingin ang mga domain](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

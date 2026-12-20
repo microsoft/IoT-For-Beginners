@@ -1,22 +1,24 @@
-# Výskum senzorov a akčných členov
+# Výskum snímačov a akčných členov
 
 ## Pokyny
 
-Táto lekcia sa zaoberala senzormi a akčnými členmi. Preskúmajte a opíšte jeden senzor a jeden akčný člen, ktoré je možné použiť s IoT vývojovou súpravou, vrátane:
+Táto lekcia sa venovala snímačom a akčným členom. Preskúmajte a opíšte jeden snímač a jeden akčný člen, ktoré možno použiť s vývojovou súpravou IoT, vrátane:
 
 * Čo robí
 * Elektronika/hardvér použitý vo vnútri
 * Či je analógový alebo digitálny
-* Aké sú jednotky a rozsah vstupov alebo meraní
+* Jednotky a rozsah vstupov alebo meraní
 
-## Hodnotiace kritériá
+## Hodnotiaca tabuľka
 
-| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
-| --------- | ---------- | ---------- | ------------------ |
-| Opísať senzor | Senzor bol opísaný vrátane podrobných informácií o všetkých 4 sekciách uvedených vyššie. | Senzor bol opísaný, ale obsahoval iba 2-3 z uvedených sekcií. | Senzor bol opísaný, ale obsahoval iba 1 z uvedených sekcií. |
-| Opísať akčný člen | Akčný člen bol opísaný vrátane podrobných informácií o všetkých 4 sekciách uvedených vyššie. | Akčný člen bol opísaný, ale obsahoval iba 2-3 z uvedených sekcií. | Akčný člen bol opísaný, ale obsahoval iba 1 z uvedených sekcií. |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Opíšte snímač | Opísal snímač a uviedol podrobnosti vo všetkých 4 vyššie uvedených častiach. | Opísal snímač, ale dokázal uviesť iba 2 – 3 vyššie uvedené časti. | Opísal snímač, ale dokázal uviesť iba 1 z vyššie uvedených častí. |
+| Opíšte akčný člen | Opísal akčný člen a uviedol podrobnosti vo všetkých 4 vyššie uvedených častiach. | Opísal akčný člen, ale dokázal uviesť iba 2 – 3 vyššie uvedené časti. | Opísal akčný člen, ale dokázal uviesť iba 1 z vyššie uvedených častí. |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
 # Tekst naar spraak - Raspberry Pi
 
-In dit deel van de les schrijf je code om tekst om te zetten naar spraak met behulp van de spraakservice.
+In dit deel van de les schrijf je code om tekst met de spraakservice om te zetten naar spraak.
 
-## Tekst omzetten naar spraak met behulp van de spraakservice
+## Tekst naar spraak omzetten met de spraakservice
 
-De tekst kan naar de spraakservice worden gestuurd via de REST API om spraak te verkrijgen als een audiobestand dat kan worden afgespeeld op je IoT-apparaat. Bij het aanvragen van spraak moet je de stem opgeven die gebruikt moet worden, aangezien spraak kan worden gegenereerd met verschillende stemmen.
+Je kunt de tekst via de REST API naar de spraakservice sturen om spraak als audiobestand te ontvangen dat op je IoT-apparaat kan worden afgespeeld. Wanneer je spraak aanvraagt, moet je de stem opgeven die je wilt gebruiken, omdat spraak met verschillende stemmen kan worden gegenereerd.
 
-Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzoek sturen naar de spraakservice om de lijst met ondersteunde stemmen voor elke taal op te halen.
+Elke taal ondersteunt verschillende stemmen. Je kunt een REST-aanvraag naar de spraakservice sturen om de lijst met ondersteunde stemmen voor elke taal op te halen.
 
 ### Taak - een stem ophalen
 
-1. Open het `smart-timer`-project in VS Code.
+1. Open het `smart-timer` project in VS Code.
 
-1. Voeg de volgende code toe boven de `say`-functie om de lijst met stemmen voor een taal op te vragen:
+1. Voeg de volgende code toe boven de `say` functie om de lijst met stemmen voor een taal op te vragen:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzo
     print(f'Using voice {voice}')
     ```
 
-    Deze code definieert een functie genaamd `get_voice` die de spraakservice gebruikt om een lijst met stemmen op te halen. Vervolgens wordt de eerste stem gevonden die overeenkomt met de gebruikte taal.
+    Deze code definieert een functie met de naam `get_voice` die de spraakservice gebruikt om een lijst met stemmen op te halen. Vervolgens zoekt de functie de eerste stem die overeenkomt met de gebruikte taal.
 
-    Deze functie wordt vervolgens aangeroepen om de eerste stem op te slaan, en de naam van de stem wordt afgedrukt in de console. Deze stem kan één keer worden opgevraagd en de waarde kan worden gebruikt voor elke oproep om tekst om te zetten naar spraak.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Je kunt de volledige lijst met ondersteunde stemmen vinden in de [documentatie over taal- en stemondersteuning op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Als je een specifieke stem wilt gebruiken, kun je deze functie verwijderen en de stemnaam hard coderen op basis van de documentatie. Bijvoorbeeld:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Taak - tekst omzetten naar spraak
+### Taak - tekst naar spraak omzetten
 
-1. Definieer hieronder een constante voor het audioformaat dat moet worden opgehaald van de spraakservice. Wanneer je audio aanvraagt, kun je dit doen in verschillende formaten.
+1. Definieer hieronder een constante voor de audio-indeling die je van de spraakservices wilt ophalen. Wanneer je audio aanvraagt, kun je kiezen uit verschillende indelingen.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Het formaat dat je kunt gebruiken, hangt af van je hardware. Als je fouten krijgt zoals `Invalid sample rate` bij het afspelen van de audio, wijzig dit dan naar een andere waarde. Je kunt de lijst met ondersteunde waarden vinden in de [REST API-documentatie voor tekst naar spraak op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Je moet gebruik maken van audio in het `riff`-formaat, en de waarden die je kunt proberen zijn `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` en `riff-48khz-16bit-mono-pcm`.
+    De indeling die je kunt gebruiken, is afhankelijk van je hardware. Als je `Invalid sample rate` fouten krijgt bij het afspelen van de audio, wijzig dit dan in een andere waarde. Je vindt de lijst met ondersteunde waarden in de [documentatie over de REST API voor tekst-naar-spraak op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Je moet `riff` audio-indeling gebruiken. De waarden die je kunt proberen, zijn `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` en `riff-48khz-16bit-mono-pcm`.
 
-1. Declareer hieronder een functie genaamd `get_speech` die tekst omzet naar spraak met behulp van de REST API van de spraakservice:
+1. Declareer hieronder een functie met de naam `get_speech` die tekst naar spraak omzet met behulp van de REST API van de spraakservice:
 
     ```python
     def get_speech(text):
     ```
 
-1. Definieer in de `get_speech`-functie de URL die moet worden aangeroepen en de headers die moeten worden meegegeven:
+1. Definieer in de `get_speech` functie de URL die moet worden aangeroepen en de headers die moeten worden doorgegeven:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzo
         }
     ```
 
-    Hiermee worden de headers ingesteld om een gegenereerde toegangstoken te gebruiken, de inhoud in SSML te zetten en het benodigde audioformaat te definiëren.
+    Hiermee worden de headers ingesteld om een gegenereerd toegangstoken te gebruiken, wordt de inhoud ingesteld op SSML en wordt de gewenste audio-indeling opgegeven.
 
-1. Definieer hieronder de SSML die naar de REST API moet worden gestuurd:
+1. Definieer hieronder de SSML die naar de REST API moet worden verzonden:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,9 +82,9 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzo
     ssml += '</speak>'
     ```
 
-    Deze SSML stelt de taal en de stem in die moet worden gebruikt, samen met de tekst die moet worden omgezet.
+    Deze SSML stelt de taal en de te gebruiken stem in, samen met de tekst die moet worden omgezet.
 
-1. Voeg tot slot code toe in deze functie om het REST-verzoek uit te voeren en de binaire audiodata terug te geven:
+1. Voeg ten slotte code toe aan deze functie om de REST-aanvraag uit te voeren en de binaire audiogegevens terug te geven:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
@@ -93,13 +93,13 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzo
 
 ### Taak - de audio afspelen
 
-1. Definieer onder de `get_speech`-functie een nieuwe functie om de audio af te spelen die is geretourneerd door de REST API-aanroep:
+1. Definieer onder de `get_speech` functie een nieuwe functie om de audio af te spelen die door de REST API-aanroep wordt teruggegeven:
 
     ```python
     def play_speech(speech):
     ```
 
-1. De `speech` die aan deze functie wordt doorgegeven, is de binaire audiodata die is geretourneerd door de REST API. Gebruik de volgende code om dit te openen als een wave-bestand en door te geven aan PyAudio om de audio af te spelen:
+1. De `speech` die aan deze functie wordt doorgegeven, zijn de binaire audiogegevens die door de REST API worden teruggegeven. Gebruik de volgende code om deze als wave-bestand te openen en aan PyAudio door te geven om de audio af te spelen:
 
     ```python
     def play_speech(speech):
@@ -120,28 +120,30 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt een REST-verzo
             stream.close()
     ```
 
-    Deze code gebruikt een PyAudio-stream, net zoals bij het opnemen van audio. Het verschil hier is dat de stream is ingesteld als een uitvoerstream, en data wordt gelezen uit de audiodata en naar de stream gestuurd.
+    Deze code gebruikt een PyAudio-stream, net als bij het opnemen van audio. Het verschil is dat de stream hier is ingesteld als uitvoerstream en dat gegevens uit de audiogegevens worden gelezen en naar de stream worden gestuurd.
 
-    In plaats van de streamdetails zoals de samplefrequentie hard te coderen, worden deze gelezen uit de audiodata.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
-1. Vervang de inhoud van de `say`-functie door het volgende:
+1. Vervang de inhoud van de `say` functie door het volgende:
 
     ```python
     speech = get_speech(text)
     play_speech(speech)
     ```
 
-    Deze code zet de tekst om naar spraak als binaire audiodata en speelt de audio af.
+    Deze code zet de tekst om naar binaire audiogegevens en speelt de audio af.
 
-1. Voer de app uit en zorg ervoor dat de functie-app ook draait. Stel enkele timers in, en je hoort een gesproken reactie die zegt dat je timer is ingesteld, gevolgd door een andere gesproken reactie wanneer de timer voltooid is.
+1. Voer de app uit en controleer of de functie-app ook actief is. Stel enkele timers in. Je hoort dan een gesproken reactie die meldt dat je timer is ingesteld, en daarna nog een gesproken reactie wanneer de timer is afgelopen.
 
-    Als je fouten krijgt zoals `Invalid sample rate`, wijzig dan de `playback_format` zoals hierboven beschreven.
+    Als je `Invalid sample rate` fouten krijgt, wijzig dan de `playback_format` zoals hierboven beschreven.
 
-> 💁 Je kunt deze code vinden in de map [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi).
+> 💁 Je vindt deze code in de map [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) .
 
-😀 Je timerprogramma is een succes!
+😀 Je timerprogramma is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

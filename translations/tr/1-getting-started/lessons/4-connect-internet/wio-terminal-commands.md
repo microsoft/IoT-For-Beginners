@@ -1,32 +1,32 @@
 # Gece lambanızı İnternet üzerinden kontrol edin - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize bir MQTT brokerından gönderilen komutlara abone olacaksınız.
+Bu ders bölümünde, MQTT aracısından Wio Terminal'inize gönderilen komutlara abone olacaksınız.
 
-## Komutlara Abone Olun
+## Komutlara abone olma
 
-Bir sonraki adım, MQTT brokerından gönderilen komutlara abone olmak ve bunlara yanıt vermektir.
+Sonraki adım, MQTT aracısından gönderilen komutlara abone olmak ve bunlara yanıt vermektir.
 
 ### Görev
 
 Komutlara abone olun.
 
-1. Gece lambası projesini VS Code'da açın.
+1. VS Code'da gece lambası projesini açın.
 
-1. Komutlar için konu adını tanımlamak üzere `config.h` dosyasının en altına aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `config.h` dosyasının en altına ekleyerek komutlar için konu adını tanımlayın:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC`, cihazın LED komutlarını almak için abone olacağı konudur.
+    Bu `SERVER_COMMAND_TOPIC` cihazın LED komutlarını almak için abone olacağı konu başlığıdır.
 
-1. MQTT istemcisi yeniden bağlandığında komut konusuna abone olmak için `reconnectMQTTClient` fonksiyonunun sonuna aşağıdaki satırı ekleyin:
+1. Aşağıdaki satırı `reconnectMQTTClient` fonksiyonunun sonuna ekleyerek MQTT istemcisi yeniden bağlandığında komut konusuna abone olun:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. `reconnectMQTTClient` fonksiyonunun altına aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `reconnectMQTTClient` fonksiyonunun altına ekleyin.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Komutlara abone olun.
     }
     ```
 
-    Bu fonksiyon, MQTT istemcisinin sunucudan bir mesaj aldığında çağıracağı geri çağırma (callback) olacaktır.
+    Bu işlev, istemci sunucudan bir ileti aldığında MQTT istemcisinin çağıracağı geri çağırım işlevi olacaktır.
 
-    Mesaj, bir dizi 8-bitlik işaretsiz tamsayı olarak alınır, bu nedenle metin olarak işlenebilmesi için bir karakter dizisine dönüştürülmesi gerekir.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Mesaj bir JSON belgesi içerir ve ArduinoJson kütüphanesi kullanılarak çözülür. JSON belgesinin `led_on` özelliği okunur ve değere bağlı olarak LED açılır veya kapatılır.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. `createMQTTClient` fonksiyonuna aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `createMQTTClient` fonksiyonuna ekleyin:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Bu kod, MQTT brokerından bir mesaj alındığında çağrılacak geri çağırmayı `clientCallback` olarak ayarlar.
+    Bu kod, `clientCallback` öğesini MQTT aracısından bir ileti alındığında çağrılacak geri çağırım olarak ayarlar.
 
-    > 💁 `clientCallback` işleyicisi, abone olunan tüm konular için çağrılır. Daha sonra birden fazla konuyu dinleyen kod yazarsanız, geri çağırma fonksiyonuna iletilen `topic` parametresinden mesajın gönderildiği konuyu alabilirsiniz.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Kodu Wio Terminal'inize yükleyin ve Seri Monitör'ü kullanarak ışık seviyelerinin MQTT brokerına gönderildiğini görün.
+1. Kodu Wio Terminal'inize yükleyin ve MQTT aracısına gönderilen ışık düzeylerini görmek için Seri Monitör'ü kullanın.
 
-1. Fiziksel veya sanal cihazınız tarafından algılanan ışık seviyelerini ayarlayın. Terminalde mesajların alındığını ve komutların gönderildiğini göreceksiniz. Ayrıca ışık seviyesine bağlı olarak LED'in açılıp kapandığını göreceksiniz.
+1. Fiziksel veya sanal cihazınızın algıladığı ışık düzeylerini ayarlayın. Terminalde iletilerin alındığını ve komutların gönderildiğini göreceksiniz. Ayrıca ışık düzeyine bağlı olarak LED'in açılıp kapandığını da göreceksiniz.
 
-> 💁 Bu kodu [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) klasöründe bulabilirsiniz.
+> Bu kodu şu konumda bulabilirsiniz: [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) klasöründe.
 
-😀 Cihazınızı bir MQTT brokerından gelen komutlara yanıt verecek şekilde başarıyla kodladınız.
+😀 Cihazınızı MQTT aracısından gelen komutlara yanıt verecek şekilde başarıyla kodladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

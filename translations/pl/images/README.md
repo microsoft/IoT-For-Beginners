@@ -1,8 +1,8 @@
 # Obrazy
 
-Niektóre diagramy wykorzystują ikony z projektu [Noun Project](https://thenounproject.com). Ich autorzy i informacje o źródłach są wymienieni w [Informacje o źródłach obrazów](../attributions.md). Nie ma osobnego `icons` folderu w tym repozytorium; użyj istniejącego [Diagrams.sketch](../../../images/Diagrams.sketch) dokumentu jako punktu wyjścia, aby zachować spójność ilustracji, i pamiętaj o wymaganych informacjach o źródłach, gdy ponownie używasz ikony.
+Niektóre diagramy wykorzystują ikony z serwisu [Noun Project](https://thenounproject.com). Ich twórcy i źródła są wymienieni w [Informacje o autorach obrazów](../attributions.md). W tym repozytorium nie ma osobnego `icons` folderu; wykorzystaj istniejący dokument [Diagrams.sketch](../../../images/Diagrams.sketch) jako punkt wyjścia do uzyskania spójnych ilustracji i zachowaj wymagane informacje o autorach przy ponownym użyciu ikony.
 
-Plik [Diagrams.sketch](../../../images/Diagrams.sketch) to dokument programu [Sketch](https://www.sketch.com) zawierający wszystkie diagramy używane w lekcjach i projektach. Jeśli uczestniczysz w tłumaczeniu, przetłumacz również te diagramy, kopiując i aktualizując dokument albo publikując zgłoszenie GitHub z listą słów, które należy przetłumaczyć.
+Plik [Diagrams.sketch](../../../images/Diagrams.sketch) to dokument [Sketch](https://www.sketch.com) zawierający wszystkie diagramy używane w lekcjach i projektach. Jeśli uczestniczysz w tłumaczeniu, przetłumacz je również, kopiując i aktualizując dokument albo przesyłając w zgłoszeniu GitHub listę słów do przetłumaczenia.
 
 Pozostałe obrazy są używane w lekcjach i projektach.
 

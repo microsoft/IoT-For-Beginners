@@ -2,31 +2,31 @@
 
 ## Instrukcijos
 
-Serverless kodas gali būti paleidžiamas įvairiais būdais, įskaitant HTTP užklausas. Naudodami HTTP trigerius, galite pridėti rankinį relės valdymą, leidžiantį kažkam įjungti arba išjungti relę per interneto užklausą.
+Serverless kodą gali suaktyvinti daugybė skirtingų įvykių, įskaitant HTTP užklausas. Naudodami HTTP aktyviklius galite pridėti rankinį relės valdymo būdą, kad relę būtų galima įjungti arba išjungti pateikus žiniatinklio užklausą.
 
-Šiai užduočiai reikia pridėti du HTTP trigerius prie jūsų Functions App, kad būtų galima įjungti ir išjungti relę, panaudojant tai, ką išmokote šioje pamokoje, norint siųsti komandas į įrenginį.
+Atlikdami šią užduotį, turite į savo Functions App įtraukti du HTTP aktyviklius, kurie įjungtų ir išjungtų relę. Pakartotinai panaudokite tai, ką išmokote šioje pamokoje, kad galėtumėte siųsti komandas įrenginiui.
 
-Keletas užuominų:
+Keletas patarimų:
 
-* Galite pridėti HTTP trigerį prie esamos Functions App naudodami šią komandą:
+* Esamoje Functions App galite pridėti HTTP aktyviklį naudodami šią komandą:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Pakeiskite `<trigger name>` į savo HTTP trigerio pavadinimą. Naudokite, pavyzdžiui, `relay_on` ir `relay_off`.
+    Pakeiskite `<trigger name>` savo pasirinktu HTTP aktyviklio pavadinimu. Pavyzdžiui, naudokite `relay_on` ir `relay_off`
 
-* HTTP trigeriai gali turėti prieigos kontrolę. Pagal numatymą jie reikalauja funkcijai specifinio API rakto, kuris turi būti perduotas kartu su URL, kad funkcija būtų paleista. Šiai užduočiai galite pašalinti šį apribojimą, kad bet kas galėtų paleisti funkciją. Norėdami tai padaryti, atnaujinkite `authLevel` nustatymą `function.json` faile HTTP trigeriams į šį:
+* HTTP aktyvikliai gali turėti prieigos valdiklį. Pagal numatytuosius nustatymus, norint juos paleisti, URL turi būti pateiktas konkrečiai funkcijai skirtas API raktas. Atlikdami šią užduotį, galite pašalinti šį apribojimą, kad funkciją galėtų paleisti bet kas. Tam atnaujinkite `authLevel` parametrą `function.json` HTTP aktyviklių faile taip:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Daugiau apie šią prieigos kontrolę galite perskaityti [Funkcijų prieigos raktų dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Daugiau apie šį prieigos valdiklį galite sužinoti [funkcijų prieigos raktų dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP trigeriai pagal numatymą palaiko GET ir POST užklausas. Tai reiškia, kad juos galite iškviesti naudodami savo interneto naršyklę – interneto naršyklės siunčia GET užklausas.
+* Pagal numatytuosius nustatymus HTTP aktyvikliai palaiko GET ir POST užklausas. Tai reiškia, kad galite juos iškviesti naudodami žiniatinklio naršyklę – naršyklės siunčia GET užklausas.
 
-    Kai paleidžiate savo Functions App lokaliai, pamatysite trigerio URL:
+    Paleidę Functions App vietoje, pamatysite aktyviklio URL:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Keletas užuominų:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Nukopijuokite URL į savo naršyklę ir paspauskite `Enter`, arba `Ctrl+spustelėkite` (`Cmd+spustelėkite` macOS sistemoje) nuorodą terminalo lange VS Code, kad atidarytumėte ją numatytojoje naršyklėje. Tai paleis trigerį.
+    Įklijuokite URL į naršyklę ir paspauskite `return`, arba `Ctrl+click` (`Cmd+click` sistemoje macOS) spustelėkite nuorodą VS Code terminalo lange, kad ją atidarytumėte numatytojoje naršyklėje. Taip paleisite aktyviklį.
 
-    > 💁 Atkreipkite dėmesį, kad URL turi `/api` – HTTP trigeriai pagal numatymą yra `api` subdomeno dalyje.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Kai įdiegsite Functions App, HTTP trigerio URL bus toks:
+* Įdiegus Functions App, HTTP aktyviklio URL bus toks:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Kur `<functions app name>` yra jūsų Functions App pavadinimas, o `<trigger name>` yra jūsų trigerio pavadinimas.
+    Kur `<functions app name>` yra jūsų Functions App pavadinimas, o `<trigger name>` yra aktyviklio pavadinimas.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
-| ---------- | ------- | ---------- | ------------------- |
-| Sukurti HTTP trigerius | Sukurti 2 trigeriai relės įjungimui ir išjungimui su tinkamais pavadinimais | Sukurtas vienas trigeris su tinkamu pavadinimu | Nepavyko sukurti trigerių |
-| Valdyti relę per HTTP trigerius | Abu trigeriai sėkmingai prijungti prie IoT Hub ir tinkamai valdo relę | Vienas trigeris sėkmingai prijungtas prie IoT Hub ir tinkamai valdo relę | Nepavyko prijungti trigerių prie IoT Hub |
+| Kriterijai | Puikiai | Patenkinamai | Reikia tobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Sukurti HTTP aktyviklius | Sukurti 2 aktyvikliai, turintys tinkamus pavadinimus, relės įjungimui ir išjungimui | Sukurtas vienas tinkamą pavadinimą turintis aktyviklis | Nepavyko sukurti nė vieno aktyviklio |
+| Valdyti relę naudojant HTTP aktyviklius | Pavyko prijungti abu aktyviklius prie IoT Hub ir tinkamai valdyti relę | Pavyko prijungti vieną aktyviklį prie IoT Hub ir tinkamai valdyti relę | Nepavyko prijungti aktyviklių prie IoT Hub |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,100 +1,100 @@
 # Palaikykite kelias kalbas
 
-![Šios pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-24.4246968ed058510a.webp)
+![Šios pamokos apžvalga piešiniais](../../../../../translated_images/lt/lesson-24.4246968ed058510a.webp)
 
-> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Piešinį sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-Šiame vaizdo įraše pateikiama „Azure“ kalbos paslaugų apžvalga, apimanti kalbos pavertimą tekstu ir teksto pavertimą kalba iš ankstesnių pamokų, taip pat kalbos vertimą – tema, aptariama šioje pamokoje:
+Šiame vaizdo įraše apžvelgiamos „Azure“ kalbos paslaugos: kalbos vertimas į tekstą ir teksto vertimas į kalbą, aptarti ankstesnėse pamokose, taip pat kalbos vertimas – tema, nagrinėjama šioje pamokoje:
 
-[![Kalbos atpažinimas naudojant kelias „Python“ kodo eilutes iš „Microsoft Build 2020“](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Kalbos atpažinimas naudojant kelias Python kodo eilutes iš „Microsoft Build 2020“](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą
 
-## Prieš pamoką – testas
+## Testas prieš pamoką
 
-[Prieš pamoką – testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
 
 ## Įvadas
 
-Per pastarąsias 3 pamokas sužinojote apie kalbos pavertimą tekstu, kalbos supratimą ir teksto pavertimą kalba, viskas paremta dirbtiniu intelektu. Kita žmogaus komunikacijos sritis, kurioje dirbtinis intelektas gali padėti, yra kalbos vertimas – pavertimas iš vienos kalbos į kitą, pavyzdžiui, iš anglų į prancūzų.
+Per pastarąsias 3 pamokas sužinojote, kaip naudojant DI kalbą paversti tekstu, suprasti kalbą ir tekstą paversti kalba. Kita žmonių bendravimo sritis, kuriai gali padėti DI, yra kalbų vertimas – teksto vertimas iš vienos kalbos į kitą, pavyzdžiui, iš anglų į prancūzų.
 
-Šioje pamokoje sužinosite, kaip naudoti dirbtinį intelektą tekstui versti, leidžiant jūsų išmaniam laikmačiui bendrauti su vartotojais įvairiomis kalbomis.
+Šioje pamokoje sužinosite, kaip naudojant DI versti tekstą, kad išmanusis laikmatis galėtų bendrauti su naudotojais keliomis kalbomis.
 
 Šioje pamokoje aptarsime:
 
-* [Teksto vertimas](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Vertimo paslaugos](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Vertėjo resurso sukūrimas](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Palaikykite kelias kalbas programose su vertimais](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Teksto vertimas naudojant dirbtinio intelekto paslaugą](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Versti tekstą](#translate-text)
+* [Vertimo paslaugos](#translation-services)
+* [Sukurti vertimo išteklių](#create-a-translator-resource)
+* [Palaikyti kelias kalbas programose naudojant vertimus](#support-multiple-languages-in-applications-with-translations)
+* [Versti tekstą naudojant DI paslaugą](#translate-text-using-an-ai-service)
 
-> 🗑 Tai paskutinė pamoka šiame projekte, todėl baigę pamoką ir užduotį nepamirškite išvalyti savo debesų paslaugų. Jums reikės paslaugų užduočiai atlikti, todėl pirmiausia įsitikinkite, kad ją atlikote.
+> 🗑 Tai paskutinė šio projekto pamoka, todėl baigę ją ir atlikę užduotį nepamirškite išvalyti debesijos paslaugų. Šių paslaugų reikės užduočiai atlikti, todėl pirmiausia būtinai ją atlikite.
 >
-> Jei reikia, kreipkitės į [projekto valymo vadovą](../../../clean-up.md), kad gautumėte instrukcijas, kaip tai padaryti.
+> Jei reikia instrukcijų, kaip tai padaryti, žr. [projekto išvalymo vadovą](../../../clean-up.md) .
 
-## Teksto vertimas
+## Versti tekstą
 
-Teksto vertimas buvo kompiuterių mokslo problema, kuri buvo tyrinėjama daugiau nei 70 metų, ir tik dabar, dėka dirbtinio intelekto ir kompiuterių galios pažangos, jis yra beveik išspręstas iki tokio lygio, kad yra beveik toks pat geras kaip žmogaus vertėjų.
+Teksto vertimas yra informatikos problema, tyrinėjama jau daugiau nei 70 metų. Tik dabar, dėl DI ir kompiuterių galios pažangos, jos sprendimas beveik prilygsta vertimui, kurį atlieka žmogus.
 
-> 💁 Šaknys siekia dar toliau – iki [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), IX amžiaus arabų kriptografo, kuris sukūrė kalbos vertimo technikas.
+> 💁 Ištakos siekia dar senesnius laikus – net iki [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), IX a. arabų kriptografo, sukūrusio kalbų vertimo metodus
 
-### Mašininiai vertimai
+### Mašininis vertimas
 
-Teksto vertimas prasidėjo kaip technologija, vadinama mašininiu vertimu (MT), kuri gali versti tarp skirtingų kalbų porų. MT veikia pakeičiant žodžius iš vienos kalbos į kitą, pridedant technikas, kurios parenka tinkamus būdus versti frazes ar sakinių dalis, kai paprastas žodis po žodžio vertimas neturi prasmės.
+Teksto vertimas iš pradžių buvo vadinamas mašininiu vertimu (MT), kuriuo galima versti iš vienos kalbos į kitą. MT veikia pakeisdamas vienos kalbos žodžius kitos kalbos žodžiais ir taikydamas papildomus metodus, padedančius parinkti tinkamą frazių ar sakinių dalių vertimą, kai paprastas vertimas pažodžiui netinka.
 
-> 🎓 Kai vertėjai palaiko vertimą tarp vienos kalbos ir kitos, tai vadinama *kalbų poromis*. Skirtingi įrankiai palaiko skirtingas kalbų poras, ir jos gali būti ne pilnos. Pavyzdžiui, vertėjas gali palaikyti anglų į ispanų kaip kalbų porą, ir ispanų į italų kaip kalbų porą, bet ne anglų į italų.
+> 🎓 Vertimo įrankiuose palaikomas vertimas iš vienos kalbos į kitą; tokios kalbų kombinacijos vadinamos *kalbų poromis*. Skirtingi įrankiai palaiko skirtingas kalbų poras, o jų palaikymas gali būti ribotas. Pavyzdžiui, vertyklė gali palaikyti anglų–ispanų ir ispanų–italų kalbų poras, bet nepalaikyti anglų–italų kalbų poros.
 
-Pavyzdžiui, verčiant „Hello world“ iš anglų į prancūzų kalbą galima atlikti pakeitimą – „Bonjour“ vietoj „Hello“ ir „le monde“ vietoj „world“, gaunant teisingą vertimą „Bonjour le monde“.
+Pavyzdžiui, frazę „Hello world“ iš anglų kalbos į prancūzų kalbą galima išversti pakeičiant „Hello“ į „Bonjour“, o „world“ į „le monde“. Taip gaunamas taisyklingas vertimas „Bonjour le monde“.
 
-Pakeitimai neveikia, kai skirtingos kalbos naudoja skirtingus būdus pasakyti tą patį dalyką. Pavyzdžiui, angliškas sakinys „My name is Jim“ verčiamas į „Je m'appelle Jim“ prancūzų kalba – pažodžiui „Aš vadinuosi Jim“. „Je“ yra prancūziškai „aš“, „moi“ yra „mane“, bet yra sujungtas su veiksmažodžiu, nes prasideda balsiu, todėl tampa „m'“, „appelle“ reiškia „vadinti“, o „Jim“ nėra verčiamas, nes tai vardas, o ne žodis, kurį galima išversti. Žodžių tvarka taip pat tampa problema – paprastas „Je m'appelle Jim“ pakeitimas tampa „Aš save vadinu Jim“, su kitokia žodžių tvarka nei anglų kalboje.
+Žodžių pakeitimas neveikia, kai skirtingose kalbose tas pats dalykas išreiškiamas skirtingai. Pavyzdžiui, angliškas sakinys „My name is Jim“ prancūziškai verčiamas „Je m'appelle Jim“ – pažodžiui „Aš vadinu save Jimu“. „Je“ prancūziškai reiškia „aš“, „moi“ – „mane“, tačiau šis žodis susilieja su veiksmažodžiu, nes pastarasis prasideda balse, todėl gaunama „m'“. „Appelle“ reiškia „vadinti“, o „Jim“ neverčiamas, nes tai vardas, o ne verčiamas žodis. Problema tampa ir žodžių tvarka: paprastai pakeitus žodžius, „Je m'appelle Jim“ taptų „Aš save vadinu Jimu“, o žodžių tvarka skirtųsi nuo angliškos.
 
-> 💁 Kai kurie žodžiai niekada nėra verčiami – mano vardas yra Jim, nepriklausomai nuo to, kokia kalba aš prisistatau. Verčiant į kalbas, kurios naudoja skirtingus alfabetus arba skirtingas raides skirtingiems garsams, žodžiai gali būti *transliteruojami*, tai yra parenkami raidės ar simboliai, kurie suteikia tinkamą garsą, kad skambėtų taip pat kaip duotas žodis.
+> 💁 Kai kurie žodžiai niekada neverčiami – mano vardas yra Jim, kad ir kokia kalba mane pristatytumėte. Verčiant į kalbas, kuriose naudojamos kitos abėcėlės arba skirtingi garsai žymimi kitomis raidėmis, žodžiai gali būti *perrašomi kita rašto sistema*, t. y. parenkamos raidės ar simboliai, kurie atitinka tinkamą tarimą ir skamba panašiai kaip duotas žodis.
 
-Idiomos taip pat yra problema vertimui. Tai frazės, kurios turi suprantamą reikšmę, skirtingą nuo tiesioginio žodžių interpretavimo. Pavyzdžiui, angliška idioma „I've got ants in my pants“ tiesiogiai nereiškia, kad jūsų drabužiuose yra skruzdėlių, bet kad esate neramus. Jei tai išverstumėte į vokiečių kalbą, klausytojas būtų sutrikęs, nes vokiečių versija yra „Aš turiu kamanes užpakalyje“.
+Vertimui problemų kelia ir idiomos. Tai frazės, kurių nusistovėjusi reikšmė skiriasi nuo tiesioginės žodžių interpretacijos. Pavyzdžiui, angliška idioma „I've got ants in my pants“ pažodžiui nereiškia, kad drabužiuose yra skruzdėlių – ji reiškia neramumą. Išvertus ją į vokiečių kalbą, klausytojas sutriktų, nes vokiška versija reiškia „Man užpakalyje yra kamanės“.
 
-> 💁 Skirtingi regionai prideda skirtingus sudėtingumus. Su idioma „ants in your pants“, amerikietiškoje anglų kalboje „pants“ reiškia viršutinius drabužius, britų anglų kalboje „pants“ yra apatiniai drabužiai.
+> 💁 Skirtingose vietovėse atsiranda papildomų keblumų. Idiomoje „ants in your pants“ amerikiečių anglų kalbos žodis „pants“ reiškia viršutinius drabužius, o britų anglų kalboje – apatinius.
 
-✅ Jei kalbate keliomis kalbomis, pagalvokite apie frazes, kurios tiesiogiai neišverčiamos.
+✅ Jei mokate kelias kalbas, pagalvokite apie frazes, kurių negalima išversti tiesiogiai
 
-Mašininio vertimo sistemos remiasi didelėmis taisyklių duomenų bazėmis, kurios aprašo, kaip versti tam tikras frazes ir idiomas, kartu su statistiniais metodais, kurie parenka tinkamus vertimus iš galimų variantų. Šie statistiniai metodai naudoja didžiules žmonių išverstų darbų duomenų bazes į kelias kalbas, kad parinktų labiausiai tikėtiną vertimą, techniką, vadinamą *statistiniu mašininiu vertimu*. Kai kurie iš jų naudoja tarpinį kalbos atvaizdavimą, leidžiantį vieną kalbą išversti į tarpinę, o tada iš tarpinės į kitą kalbą. Tokiu būdu pridėti daugiau kalbų reiškia vertimus į ir iš tarpinės, o ne į ir iš visų kitų kalbų.
+Mašininio vertimo sistemos remiasi didelėmis taisyklių duomenų bazėmis, kuriose aprašyta, kaip versti tam tikras frazes ir idiomas, taip pat statistiniais metodais, padedančiais iš galimų variantų parinkti tinkamus vertimus. Taikant šiuos statistinius metodus naudojamos didžiulės žmonių į kelias kalbas išverstų tekstų duomenų bazės, kad būtų parinktas labiausiai tikėtinas vertimas. Šis metodas vadinamas *statistiniu mašininiu vertimu*. Kai kuriuose iš šių metodų naudojami tarpiniai kalbos atvaizdai: iš vienos kalbos tekstas verčiamas į tarpinę kalbą, o iš jos – į kitą kalbą. Taip įtraukiant naujas kalbas reikia versti į tarpinę kalbą ir iš jos, o ne iš kiekvienos kalbos į visas kitas ir atvirkščiai.
 
-### Neuroniniai vertimai
+### Neuroninis vertimas
 
-Neuroniniai vertimai apima dirbtinio intelekto galią versti, paprastai verčiant visus sakinius naudojant vieną modelį. Šie modeliai yra mokomi naudojant didžiulius duomenų rinkinius, kuriuos išvertė žmonės, pavyzdžiui, tinklalapius, knygas ir Jungtinių Tautų dokumentus.
+Neuroniniame vertime naudojamos DI galimybės, o paprastai visas sakinys verčiamas vienu modeliu. Šie modeliai mokomi naudojant didžiulius žmonių išverstų duomenų rinkinius, pavyzdžiui, tinklalapius, knygas ir Jungtinių Tautų dokumentus.
 
-Neuroniniai vertimo modeliai paprastai yra mažesni nei mašininio vertimo modeliai, nes jiems nereikia didžiulių frazių ir idiomų duomenų bazių. Šiuolaikinės dirbtinio intelekto paslaugos, teikiančios vertimus, dažnai derina kelias technikas, maišydamos statistinį mašininį vertimą ir neuroninį vertimą.
+Neuroninio vertimo modeliai paprastai yra mažesni už mašininio vertimo modelius, nes jiems nereikia didžiulių frazių ir idiomų duomenų bazių. Šiuolaikinės DI paslaugos, teikiančios vertimo funkcijas, dažnai derina kelis metodus – statistinį mašininį ir neuroninį vertimą.
 
-Nėra 1:1 vertimo jokiai kalbų porai. Skirtingi vertimo modeliai pateiks šiek tiek skirtingus rezultatus, priklausomai nuo duomenų, naudotų modelio mokymui. Vertimai ne visada yra simetriški – tai reiškia, kad jei išversite sakinį iš vienos kalbos į kitą, o tada atgal į pirmąją kalbą, galite gauti šiek tiek kitokį sakinį kaip rezultatą.
+Nėra tobulo vertimo tarp jokios kalbų poros. Skirtingi vertimo modeliai pateiks šiek tiek skirtingus rezultatus, atsižvelgiant į jų mokymui naudotus duomenis. Vertimai ne visada yra simetriški: išvertus sakinį iš vienos kalbos į kitą, o paskui atgal į pirmąją, rezultatas gali šiek tiek skirtis nuo pradinio sakinio.
 
-✅ Išbandykite skirtingus internetinius vertėjus, tokius kaip [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com) arba „Apple“ vertimo programėlę. Palyginkite kelių sakinių vertimo versijas. Taip pat pabandykite išversti viename, o tada kitame išversti atgal.
+✅ Išbandykite įvairias internetines vertykles, pavyzdžiui, [„Bing Translate“](https://www.bing.com/translator), [„Google Translate“](https://translate.google.com), arba „Apple Translate“ programėlę. Palyginkite kelių sakinių vertimus. Taip pat pabandykite išversti tekstą viena vertykle, o tada – kita atgal į pradinę kalbą.
 
 ## Vertimo paslaugos
 
-Yra keletas dirbtinio intelekto paslaugų, kurias galima naudoti jūsų programose kalbai ir tekstui versti.
+Yra nemažai DI paslaugų, kurias galima naudoti programose kalbai ir tekstui versti.
 
 ### „Cognitive Services“ kalbos paslauga
 
 ![Kalbos paslaugos logotipas](../../../../../translated_images/lt/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Kalbos paslauga, kurią naudojote per pastarąsias pamokas, turi vertimo galimybes kalbos atpažinimui. Kai atpažįstate kalbą, galite prašyti ne tik kalbos teksto ta pačia kalba, bet ir kitomis kalbomis.
+Per pastarąsias kelias pamokas naudota kalbos paslauga turi kalbos atpažinimo vertimo funkcijas. Atpažindami kalbą galite gauti ne tik jos tekstą ta pačia kalba, bet ir kitomis kalbomis.
 
-> 💁 Tai galima tik naudojant kalbos SDK, REST API neturi integruotų vertimų.
+> 💁 Ši funkcija pasiekiama tik naudojant kalbos SDK; REST API neturi integruotų vertimo funkcijų.
 
-### „Cognitive Services“ vertėjo paslauga
+### „Cognitive Services“ vertimo paslauga
 
-![Vertėjo paslaugos logotipas](../../../../../translated_images/lt/azure-translator-logo.c6ed3a4a433edfd2.webp)
+![Vertimo paslaugos logotipas](../../../../../translated_images/lt/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Vertėjo paslauga yra specializuota vertimo paslauga, kuri gali versti tekstą iš vienos kalbos į vieną ar daugiau tikslinių kalbų. Be vertimo, ji palaiko daugybę papildomų funkcijų, įskaitant keiksmažodžių maskavimą. Ji taip pat leidžia jums pateikti konkretų vertimą tam tikram žodžiui ar sakiniui, kad galėtumėte dirbti su terminais, kurių nenorite versti, arba turėti konkretų gerai žinomą vertimą.
+„Translator“ yra specializuota vertimo paslauga, galinti versti tekstą iš vienos kalbos į vieną ar kelias tikslines kalbas. Be vertimo, ji palaiko daugybę papildomų funkcijų, įskaitant necenzūrinių žodžių maskavimą. Taip pat galite nurodyti konkretų žodžio ar sakinio vertimą – tai naudinga dirbant su terminais, kurių nenorite versti, arba kai reikia konkretaus, plačiai žinomo vertimo.
 
-Pavyzdžiui, verčiant sakinį „Aš turiu Raspberry Pi“, nurodant vieno plokštės kompiuterį, į kitą kalbą, pavyzdžiui, prancūzų, norėtumėte palikti pavadinimą „Raspberry Pi“ tokį, koks yra, ir neversti jo, gaunant „J’ai un Raspberry Pi“ vietoj „J’ai une pi aux framboises“.
+Pavyzdžiui, verčiant sakinį „I have a Raspberry Pi“ į kitą kalbą, tarkime, prancūzų, norėtųsi, kad vienplokštis kompiuteris „Raspberry Pi“ liktų nepakeistas. Taigi būtų verčiama „J’ai un Raspberry Pi“, o ne „J’ai une pi aux framboises“.
 
-## Vertėjo resurso sukūrimas
+## Sukurti vertimo išteklių
 
-Šiai pamokai jums reikės vertėjo resurso. Naudosite REST API tekstui versti.
+Šiai pamokai reikės „Translator“ ištekliaus. Tekstui versti naudosite REST API.
 
-### Užduotis – sukurti vertėjo resursą
+### Užduotis – sukurti vertimo išteklių
 
-1. Iš savo terminalo arba komandų eilutės paleiskite šią komandą, kad sukurtumėte vertėjo resursą savo `smart-timer` resursų grupėje.
+1. Terminale arba komandų eilutėje įvykdykite šią komandą, kad savo `smart-timer` išteklių grupėje sukurtumėte vertimo išteklių.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -105,9 +105,9 @@ Pavyzdžiui, verčiant sakinį „Aš turiu Raspberry Pi“, nurodant vieno plok
                                         --location <location>
     ```
 
-    Pakeiskite `<location>` vieta, kurią naudojote kurdami resursų grupę.
+    Pakeiskite `<location>` vietos pavadinimu, kurį naudojote kurdami išteklių grupę.
 
-1. Gaukite vertėjo paslaugos raktą:
+1. Gaukite vertimo paslaugos raktą:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -117,58 +117,65 @@ Pavyzdžiui, verčiant sakinį „Aš turiu Raspberry Pi“, nurodant vieno plok
 
     Nukopijuokite vieną iš raktų.
 
-## Palaikykite kelias kalbas programose su vertimais
+## Palaikyti kelias kalbas programose naudojant vertimus
 
-Idealiame pasaulyje visa jūsų programa turėtų suprasti kuo daugiau skirtingų kalbų – nuo kalbos klausymo iki kalbos supratimo ir atsakymo kalba. Tai reikalauja daug darbo, todėl vertimo paslaugos gali pagreitinti jūsų programos pristatymo laiką.
+Idealiu atveju visa jūsų programa turėtų suprasti kuo daugiau skirtingų kalbų: nuo kalbos klausymosi ir supratimo iki atsakymo balsu. Tam reikia daug darbo, todėl vertimo paslaugos gali paspartinti programos kūrimą ir pateikimą naudotojams.
 
-![Išmaniojo laikmačio architektūra, verčianti japonų kalbą į anglų, apdorojanti anglų kalba, o tada verčianti atgal į japonų](../../../../../translated_images/lt/translated-smart-timer.08ac20057fdc5c37.webp)
+![Išmaniojo laikmačio architektūra: japonų kalba verčiama į anglų, apdorojama anglų kalba, o tada išverčiama atgal į japonų](../../../../../translated_images/lt/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Įsivaizduokite, kad kuriate išmanųjį laikmatį, kuris naudoja anglų kalbą nuo pradžios iki pabaigos, supranta sakomą anglų kalbą ir paverčia ją tekstu, vykdo kalbos supratimą anglų kalba, kuria atsakymus anglų kalba ir atsako anglų kalbos kalba. Jei norėtumėte pridėti japonų kalbos palaikymą, galėtumėte pradėti nuo sakomos japonų kalbos vertimo į anglų tekstą, tada palikti pagrindinę programos dalį tokią pačią, o tada išversti atsakymo tekstą į japonų kalbą prieš sakant atsakymą. Tai leistų greitai pridėti japonų kalbos palaikymą, o vėliau galėtumėte išplėsti iki pilno japonų kalbos palaikymo nuo pradžios iki pabaigos.
+Įsivaizduokite, kad kuriate išmanųjį laikmatį, kuris visą darbą atlieka anglų kalba: supranta šnekamąją anglų kalbą ir paverčia ją tekstu, anglų kalba apdoroja kalbą, rengia atsakymus anglų kalba ir atsako anglišku balsu. Jei norėtumėte pridėti japonų kalbos palaikymą, galėtumėte pradėti nuo šnekamosios japonų kalbos vertimo į anglišką tekstą, palikti pagrindinę programos dalį nepakeistą, o prieš ištariant atsakymą išversti jo tekstą į japonų kalbą. Taip galėtumėte greitai pridėti japonų kalbos palaikymą, o vėliau išplėsti jį iki viso proceso japonų kalba.
 
-> 💁 Neigiama mašininio vertimo pusė yra ta, kad skirtingos kalbos ir kultūros turi skirtingus būdus pasakyti tuos pačius dalykus, todėl vertimas gali neatitikti jūsų tikėtinos išraiškos.
+> 💁 Mašininio vertimo trūkumas tas, kad skirtingose kalbose ir kultūrose tie patys dalykai išreiškiami skirtingai, todėl vertimas gali neatitikti tikėtinos formuluotės.
 
-Mašininiai vertimai taip pat atveria galimybes programoms ir įrenginiams, kurie gali versti vartotojo sukurtą turinį, kai jis yra kuriamas. Mokslinė fantastika dažnai vaizduoja „universalius vertėjus“, įrenginius, kurie gali versti iš ateivių kalbų į (dažniausiai) amerikietišką anglų kalbą. Šie įrenginiai yra mažiau mokslinė fantastika, daugiau mokslinis faktas, jei ignoruosime ateivių dalį. Jau yra programų ir įrenginių, kurie teikia realaus laiko kalbos ir rašytinio teksto vertimą, naudojant kalbos ir vertimo paslaugų derinius.
+Mašininis vertimas taip pat atveria galimybių kurti programėles ir įrenginius, kurie verčia naudotojų kuriamą turinį jam atsirandant. Mokslinėje fantastikoje dažnai vaizduojami „universalūs vertėjai“ – įrenginiai, galintys versti iš ateivių kalbų į (paprastai vartojamą) amerikiečių anglų kalbą. Jei nekreipsime dėmesio į ateivius, šie įrenginiai jau yra nebe mokslinė fantastika, o tikrovė. Jau yra programėlių ir įrenginių, kurie, derindami kalbos ir vertimo paslaugas, realiuoju laiku verčia sakytinį ir rašytinį tekstą.
 
-Vienas pavyzdys yra [„Microsoft Translator“](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) mobiliojo telefono programėlė, pademonstruota šiame vaizdo įraše:
+Vienas iš pavyzdžių – [„Microsoft Translator“](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) programėlė mobiliesiems telefonams, pristatoma šiame vaizdo įraše:
 
-[![„Microsoft Translator“ tiesioginio funkcionalumo demonstracija](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![„Microsoft Translator“ tiesioginės vertimo funkcijos demonstracija](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą
 
-Įsivaizduokite, kad turite tokį įrenginį, ypač keliaudami ar bendraudami su žmonėmis, kurių kalbos nemokate. Automatinio vertimo įrenginiai oro uostuose ar ligoninėse suteiktų labai reikalingus prieinamumo patobulinimus.
+Įsivaizduokite, kad tokį įrenginį turite, ypač keliaudami arba bendraudami su žmonėmis, kurių kalbos nemokate. Automatinio vertimo įrenginiai oro uostuose ar ligoninėse gerokai pagerintų prieinamumą.
 
-✅ Atlikite tyrimą: Ar yra komerciškai prieinamų vertimo IoT įrenginių? O kaip dėl vertimo galimybių, integruotų į išmaniuosius įrenginius?
+✅ Pasidomėkite: ar galima įsigyti komercinių daiktų interneto įrenginių, kurie verčia tekstą? O kaip dėl vertimo funkcijų, integruotų į išmaniuosius įrenginius?
 
-> 👽 Nors nėra tikrų universalių vertėjų, leidžiančių mums kalbėtis su ateiviais, [„Microsoft Translator“ palaiko klingonų kalbą](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Nors tikrų universalių vertėjų, leidžiančių kalbėtis su ateiviais, nėra, [„Microsoft Translator“ palaiko klingonų kalbą](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
-## Teksto vertimas naudojant dirbtinio intelekto paslaugą
+## Versti tekstą naudojant DI paslaugą
 
-Galite naudoti dirbtinio intelekto paslaugą, kad pridėtumėte šią vertimo funkciją prie savo išmaniojo laikmačio.
+Šią vertimo funkciją savo išmaniajam laikmačiui galite suteikti naudodami DI paslaugą.
 
-### Užduotis – teksto vertimas naudojant dirbtinio intelekto paslaugą
+### Užduotis – versti tekstą naudojant DI paslaugą
 
-Atlikite atitinkamą vadovą, kad išmoktumėte versti tekstą savo IoT įrenginyje:
+Atlikite atitinkamame vadove nurodytus veiksmus, kad išverstume tekstą jūsų daiktų interneto įrenginyje:
 
-* [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi](pi-translate-speech.md)
-* [Vieno plokštės kompiuteris - Virtualus įrenginys](virtual-device-translate-speech.md)
+* [„Arduino“ – „Wio Terminal“](wio-terminal-translate-speech.md)
+* [Vienplokštis kompiuteris – „Raspberry Pi“](pi-translate-speech.md)
+* [Vienplokštis kompiuteris – virtualus įrenginys](virtual-device-translate-speech.md)
 
 ---
 
 ## 🚀 Iššūkis
 
-Kaip mašininiai vertimai gali būti naudingi kitoms IoT programoms, ne tik išmaniesiems įrenginiams? Pagalvokite apie skirtingus būdus, kaip vertimai gali padėti, ne tik su sakomais žodžiais, bet ir su tekstu.
+Kaip mašininis vertimas gali būti naudingas ne tik išmaniesiems įrenginiams, bet ir kitoms daiktų interneto programoms? Pagalvokite, kaip vertimas gali padėti ne tik verčiant sakytinę kalbą, bet ir tekstą.
 
-## Po pamokos – testas
+## Testas po pamokos
 
-[Po pamokos – testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
+[Testas po pamokos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite daugiau apie mašininį vertimą [mašininio vertimo puslapyje „Wikipedia“](https://wikipedia.org/wiki/Machine_translation)
-* Ska
+* Daugiau apie mašininį vertimą skaitykite [Vikipedijos puslapyje apie mašininį vertimą](https://wikipedia.org/wiki/Machine_translation)
+* Daugiau apie neuroninį mašininį vertimą skaitykite [Vikipedijos puslapyje apie neuroninį mašininį vertimą](https://wikipedia.org/wiki/Neural_machine_translation)
+* Peržiūrėkite „Microsoft“ kalbos paslaugų palaikomų kalbų sąrašą [„Microsoft Docs“ dokumentacijoje apie kalbos paslaugos kalbų ir balso palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
+
+## Užduotis
+
+[Sukurkite universalų vertėją](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

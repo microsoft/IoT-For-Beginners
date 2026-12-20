@@ -1,21 +1,25 @@
-# Enviar notificações usando Twilio
+# Enviar notificações utilizando Twilio
 
 ## Instruções
 
-No teu código até agora, apenas registaste a distância até à geofence. Nesta tarefa, precisarás de adicionar uma notificação, seja uma mensagem de texto ou um email, quando as coordenadas GPS estiverem dentro da geofence.
+Até agora, no seu código, limitou-se a registar a distância até à geocerca. Nesta tarefa, terá de adicionar uma notificação, por mensagem de texto ou por e-mail, quando as coordenadas GPS estiverem dentro da geocerca.
 
-O Azure Functions oferece várias opções para bindings, incluindo serviços de terceiros como o Twilio, uma plataforma de comunicações.
+O Azure Functions disponibiliza muitas opções de associações, incluindo a serviços de terceiros, como o Twilio, uma plataforma de comunicações.
 
-* Cria uma conta gratuita em [Twilio.com](https://www.twilio.com)
-* Lê a documentação sobre como ligar Azure Functions ao Twilio SMS na [página de bindings Twilio para Azure Functions nos documentos da Microsoft](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lê a documentação sobre como ligar Azure Functions ao Twilio SendGrid para enviar emails na [página de bindings SendGrid para Azure Functions nos documentos da Microsoft](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Adiciona o binding à tua aplicação Functions para seres notificado sobre as coordenadas GPS estarem dentro ou fora da geofence - mas não ambas.
+* Crie uma conta gratuita em [Twilio.com](https://www.twilio.com)
+* Leia a documentação sobre a associação do Azure Functions ao Twilio SMS na [página da documentação da Microsoft sobre a associação do Twilio ao Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Leia a documentação sobre a associação do Azure Functions ao Twilio SendGrid para enviar e-mails na [página da documentação da Microsoft sobre as associações do SendGrid ao Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Adicione a associação à sua aplicação Functions para receber uma notificação quando as coordenadas GPS estiverem dentro ou fora da geocerca — não em ambas as situações.
 
-## Critérios de Avaliação
+## Grelha de avaliação
 
-| Critérios | Exemplar | Adequado | Necessita de Melhorias |
-| --------- | -------- | -------- | ---------------------- |
-| Configurar os bindings das funções e receber um email ou SMS | Foi capaz de configurar os bindings das funções e receber um email ou SMS quando dentro ou fora da geofence, mas não ambas | Foi capaz de configurar os bindings, mas não conseguiu enviar o email ou SMS, ou apenas conseguiu enviar quando as coordenadas estavam tanto dentro como fora | Não conseguiu configurar os bindings nem enviar um email ou SMS |
+| Critérios | Excelente | Adequado | A melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Configurar as associações das funções e receber um e-mail ou SMS | Conseguiu configurar as associações das funções e receber um e-mail ou SMS quando as coordenadas estavam dentro ou fora da geocerca, mas não em ambas as situações | Conseguiu configurar as associações, mas não conseguiu enviar o e-mail ou SMS, ou só conseguiu enviar quando as coordenadas estavam dentro e fora da geocerca | Não conseguiu configurar as associações nem enviar um e-mail ou SMS |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

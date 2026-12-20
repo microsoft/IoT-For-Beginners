@@ -13,7 +13,7 @@
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
 
-- Transport
+- Prevoz
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
   - [13](../3-transport/lessons/3-visualize-location-data/README.md)
@@ -30,7 +30,7 @@
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
   - [20](../5-retail/lessons/2-check-stock-device/README.md)
   
-- Potrošniki
+- Potrošnik
   - [21](../6-consumer/lessons/1-speech-recognition/README.md)
   - [22](../6-consumer/lessons/2-language-understanding/README.md)
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
@@ -38,5 +38,7 @@
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

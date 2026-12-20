@@ -1,14 +1,14 @@
-# 建造夜燈 - Raspberry Pi
+# 製作夜燈 - Raspberry Pi
 
-在這部分課程中，你將在 Raspberry Pi 上添加一個 LED，並用它來製作一個夜燈。
+在本部分課程中，你會在 Raspberry Pi 加入 LED，並用它製作夜燈。
 
 ## 硬件
 
 夜燈現在需要一個執行器。
 
-執行器是一個 **LED**，即[發光二極管](https://wikipedia.org/wiki/Light-emitting_diode)，當電流通過時會發光。這是一個數字執行器，具有兩種狀態：開和關。發送值 1 會打開 LED，發送值 0 則會關閉 LED。LED 是一個外部 Grove 執行器，需要連接到 Raspberry Pi 上的 Grove Base hat。
+這個執行器是 **LED**, 即 [發光二極管](https://wikipedia.org/wiki/Light-emitting_diode) ，電流流過時便會發光。這是一個有兩種狀態（開和關）的數碼執行器。傳送數值 1 會開啟 LED，而 0 則會將它關閉。LED 是外置的 Grove 執行器，需要連接到 Raspberry Pi 上的 Grove Base Hat。
 
-夜燈邏輯的伪代码如下：
+夜燈的偽代碼如下：
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### 連接 LED
 
-Grove LED 是一個模塊，包含多種顏色的 LED，讓你可以選擇喜歡的顏色。
+Grove LED 是一個模組，內有多種 LED 可供選擇顏色。
 
 #### 任務 - 連接 LED
 
 連接 LED。
 
-![一個 Grove LED](../../../../../translated_images/zh-HK/grove-led.6c853be93f473cf2.webp)
+![Grove LED](../../../../../translated_images/zh-HK/grove-led.6c853be93f473cf2.webp)
 
-1. 選擇你喜歡的 LED，並將 LED 的腳插入 LED 模塊上的兩個孔中。
+1. 選擇你喜歡的 LED，並將引腳插入 LED 模組上的兩個孔。
 
-    LED 是發光二極管，而二極管是一種只能單向導電的電子元件。這意味著 LED 必須以正確的方向連接，否則無法工作。
+    LED 是發光二極管，而二極管是一種只容許電流單向流動的電子元件。這表示 LED 必須以正確方向連接，否則便無法運作。
 
-    LED 的其中一隻腳是正極，另一隻是負極。LED 並不是完全圓形的，其中一側稍微平坦一些。稍微平坦的一側是負極。當你將 LED 連接到模塊時，確保圓形一側的腳連接到模塊外側標記為 **+** 的插座，而平坦一側的腳連接到模塊中間附近的插座。
+    LED 的其中一隻引腳是正極，另一隻是負極。LED 並非完全呈圓形，其中一邊會稍為扁平。較扁平的一邊是負極。將 LED 連接到模組時，請確保圓弧一邊的引腳連接到標示 **+** 的插座，而較扁平一邊則連接到較靠近模組中央的插座。
 
-1. LED 模塊有一個旋轉按鈕，可以用來控制亮度。首先用小型十字螺絲刀將其逆時針旋轉到最大亮度。
+1. LED 模組有一個旋鈕，可用來控制亮度。開始時將亮度調至最高：用小型十字螺絲批將旋鈕盡量逆時針轉動。
 
-1. 將 Grove 電纜的一端插入 LED 模塊上的插座。電纜只能以一種方向插入。
+1. 將 Grove 電線的一端插入 LED 模組上的插座。電線只有一個方向可以插入。
 
-1. 在 Raspberry Pi 關閉電源的情況下，將 Grove 電纜的另一端連接到 Grove Base hat 上標記為 **D5** 的數字插座。這個插座位於 GPIO 插針旁邊的一排插座中，從左數第二個。
+1. 關閉 Raspberry Pi 電源，然後將 Grove 電線的另一端連接到標示 **D5** 的數碼插座上，該插座位於連接到 Pi 的 Grove Base Hat 上。這個插座是 GPIO 引腳旁邊那排插座中，由左數第二個。
 
-![Grove LED 連接到 D5 插座](../../../../../translated_images/zh-HK/pi-led.97f1d474981dc35d.webp)
+![連接到插座 D5 的 Grove LED](../../../../../translated_images/zh-HK/pi-led.97f1d474981dc35d.webp)
 
-## 編程夜燈
+## 編寫夜燈程式
 
-現在可以使用 Grove 光線感測器和 Grove LED 來編程夜燈。
+現在可以使用 Grove 光線感應器和 Grove LED 編寫夜燈程式。
 
-### 任務 - 編程夜燈
+### 任務 - 編寫夜燈程式
 
-編程夜燈。
+編寫夜燈程式。
 
-1. 啟動 Raspberry Pi，並等待其完成啟動。
+1. 開啟 Pi 電源，並等待它啟動
 
-1. 在 VS Code 中打開你在上一部分作業中創建的夜燈項目，可以直接在 Raspberry Pi 上運行，也可以通過 Remote SSH 擴展連接。
+1. 在 VS Code 中開啟你在本作業上一部分建立的夜燈專案。你可以直接在 Pi 上執行 VS Code，或使用 Remote SSH 擴充功能連線。
 
-1. 在 `app.py` 文件中添加以下代碼以導入所需的庫。這段代碼應該添加到其他 `import` 行的下方。
+1. 在 `app.py` 檔案中加入以下程式碼，以匯入所需的程式庫。請將它加在頂部，並放在其他 `import` 行之下。
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    `from grove.grove_led import GroveLed` 語句從 Grove Python 庫中導入了 `GroveLed`。這個庫包含與 Grove LED 交互的代碼。
+    這個 `from grove.grove_led import GroveLed` 陳述式會從 Grove Python 程式庫匯入 `GroveLed` 。這個程式庫包含與 Grove LED 互動的程式碼。
 
-1. 在 `light_sensor` 聲明之後添加以下代碼，以創建管理 LED 的類的實例：
+1. 在 `light_sensor` 宣告之後加入以下程式碼，以建立管理 LED 的類別實例：
 
     ```python
     led = GroveLed(5)
     ```
 
-    `led = GroveLed(5)` 這一行創建了一個 `GroveLed` 類的實例，並連接到 **D5** 插針——即 LED 所連接的 Grove 數字插針。
+    這行 `led = GroveLed(5)` 會建立一個 `GroveLed` 類別的實例，並連接到引腳 **D5** - 即 LED 所連接的 Grove 數碼引腳。
 
-    > 💁 每個插座都有唯一的插針號碼。插針 0、2、4 和 6 是模擬插針，插針 5、16、18、22、24 和 26 是數字插針。
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. 在 `while` 循環內部，並在 `time.sleep` 之前添加一個檢查光線水平的代碼，用於控制 LED 的開啟或關閉：
+1. 在 `while` 迴圈內，並在 `time.sleep` 之前加入檢查，以檢查光線強度並開啟或關閉 LED：
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Grove LED 是一個模塊，包含多種顏色的 LED，讓你可以選擇喜歡
         led.off()
     ```
 
-    這段代碼檢查 `light` 值。如果該值小於 300，則調用 `GroveLed` 類的 `on` 方法，向 LED 發送數字值 1，打開 LED。如果光線值大於或等於 300，則調用 `off` 方法，向 LED 發送數字值 0，關閉 LED。
+    這段程式碼會檢查 `light` 數值。如果數值小於 300，便會呼叫 `on` 類別的函式，向 LED 傳送數碼值 1，將它開啟。如果光線數值大於或等於 300，便會呼叫 `GroveLed` 函式，向 LED 傳送數碼值 0，將它關閉。 `off` 函式，向 LED 傳送數碼值 0，將它關閉。
 
-    > 💁 這段代碼應該與 `print('Light level:', light)` 行保持相同的縮進級別，以確保它在 while 循環內部！
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 當向執行器發送數字值時，值 0 表示 0V，值 1 表示設備的最大電壓。對於 Raspberry Pi 使用的 Grove 感測器和執行器，值 1 的電壓為 3.3V。
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. 在 VS Code 的終端中運行以下命令以運行你的 Python 應用：
+1. 在 VS Code 終端機中執行以下指令，以執行你的 Python 應用程式：
 
     ```sh
     python3 app.py
     ```
 
-    光線值將輸出到控制台。
+    光線數值會輸出到主控台。
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ Grove LED 是一個模塊，包含多種顏色的 LED，讓你可以選擇喜歡
     Light level: 290
     ```
 
-1. 遮住和移開光線感測器。注意當光線水平小於或等於 300 時，LED 會亮起；當光線水平大於 300 時，LED 會熄滅。
+1. 遮住和揭開光線感應器。留意當光線強度為 300 或以下時，LED 會亮起；當光線強度大於 300 時，LED 便會熄滅。
 
-    > 💁 如果 LED 沒有亮起，請確保它的連接方向正確，並且旋轉按鈕已設置為最大亮度。
+    > 💁 如果 LED 沒有亮起，請確保它的連接方向正確，並將旋鈕調至最亮。
 
-![LED 連接到 Raspberry Pi，隨光線水平變化而亮起和熄滅](../../../../../images/pi-running-assignment-1-1.gif)
+![連接到 Pi 的 LED 隨光線強度變化而亮起和熄滅](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 你可以在 [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) 文件夾中找到這段代碼。
+> 💁 你可以在 [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) 資料夾中找到這段程式碼。
 
-😀 你的夜燈程式成功了！
+😀 你的夜燈程式成功運作了!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

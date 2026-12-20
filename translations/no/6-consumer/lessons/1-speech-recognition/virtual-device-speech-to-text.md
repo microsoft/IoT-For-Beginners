@@ -1,16 +1,16 @@
-# Tale til tekst - Virtuell IoT-enhet
+# Tale til tekst – virtuell IoT-enhet
 
-I denne delen av leksjonen skal du skrive kode for å konvertere tale fra mikrofonen din til tekst ved hjelp av taleservicen.
+I denne delen av leksjonen skriver du kode for å konvertere tale som fanges opp av mikrofonen, til tekst ved hjelp av taletjenesten.
 
 ## Konverter tale til tekst
 
-På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte til mikrofonen din og konvertere oppdaget tale til tekst. Den lytter kontinuerlig, registrerer lydnivåene og sender talen for konvertering til tekst når lydnivået faller, for eksempel ved slutten av en taleperiode.
+På Windows, Linux og macOS kan Python-SDK-en for taletjenester brukes til å lytte til mikrofonen din og konvertere registrert tale til tekst. Den lytter kontinuerlig, registrerer lydnivåene og sender talen til konvertering til tekst når lydnivået synker, for eksempel på slutten av en taleblokk.
 
-### Oppgave - konverter tale til tekst
+### Oppgave – konverter tale til tekst
 
-1. Opprett en ny Python-app på datamaskinen din i en mappe kalt `smart-timer` med en enkelt fil kalt `app.py` og et Python-virtuelt miljø.
+1. Opprett en ny Python-app på datamaskinen din i en mappe kalt `smart-timer` med én enkelt fil kalt `app.py` og et virtuelt Python-miljø.
 
-1. Installer Pip-pakken for taleservicen. Sørg for at du installerer dette fra en terminal med det virtuelle miljøet aktivert.
+1. Installer Pip-pakken for taletjenestene. Pass på at du installerer den fra en terminal der det virtuelle miljøet er aktivert.
 
     ```sh
     pip install azure-cognitiveservices-speech
@@ -23,13 +23,13 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Du må oppdatere Pip. Gjør dette med følgende kommando, og prøv deretter å installere pakken på nytt:
+    > Må du oppdatere Pip. Gjør dette med følgende kommando, og prøv deretter å installere pakken på nytt
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Legg til følgende imports i `app.py`-filen:
+1. Legg til følgende importer i `app.py` filen:
 
     ```python
     import requests
@@ -39,7 +39,7 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
 
     Dette importerer noen klasser som brukes til å gjenkjenne tale.
 
-1. Legg til følgende kode for å deklarere noe konfigurasjon:
+1. Legg til følgende kode for å deklarere konfigurasjon:
 
     ```python
     speech_api_key = '<key>'
@@ -51,11 +51,11 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
                                      speech_recognition_language=language)
     ```
 
-    Erstatt `<key>` med API-nøkkelen for taleservicen din. Erstatt `<location>` med plasseringen du brukte da du opprettet taleserviceressursen.
+    Erstatt `<key>` med API-nøkkelen for taletjenesten din. Erstatt `<location>` med plasseringen du brukte da du opprettet taletjenesteressursen.
 
-    Erstatt `<language>` med lokalitetsnavnet for språket du skal snakke, for eksempel `en-GB` for engelsk eller `zn-HK` for kantonesisk. Du finner en liste over støttede språk og deres lokalitetsnavn i [dokumentasjonen for språk- og stemmestøtte på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Denne konfigurasjonen brukes deretter til å opprette et `SpeechConfig`-objekt som vil bli brukt til å konfigurere taleservicen.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
 1. Legg til følgende kode for å opprette en talegjenkjenner:
 
@@ -63,7 +63,7 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Talegjenkjenneren kjører på en bakgrunnstråd, lytter etter lyd og konverterer eventuell tale til tekst. Du kan hente teksten ved hjelp av en callback-funksjon - en funksjon du definerer og sender til gjenkjenneren. Hver gang tale oppdages, kalles callback-funksjonen. Legg til følgende kode for å definere en callback og sende denne til gjenkjenneren, samt definere en funksjon for å behandle teksten og skrive den til konsollen:
+1. Talegjenkjenneren kjører i en bakgrunnstråd, lytter etter lyd og konverterer eventuell tale i den til tekst. Du kan hente teksten ved hjelp av en tilbakekallsfunksjon – en funksjon du definerer og sender til gjenkjenneren. Hver gang tale registreres, kalles tilbakekallsfunksjonen. Legg til følgende kode for å definere en tilbakekallsfunksjon og sende den til gjenkjenneren, samt for å definere en funksjon som behandler teksten og skriver den til konsollen:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
     recognizer.recognized.connect(recognized)
     ```
 
-1. Gjenkjenneren begynner bare å lytte når du eksplisitt starter den. Legg til følgende kode for å starte gjenkjenningen. Dette kjører i bakgrunnen, så applikasjonen din trenger også en uendelig løkke som sover for å holde applikasjonen i gang.
+1. Gjenkjenneren begynner ikke å lytte før du starter den uttrykkelig. Legg til følgende kode for å starte gjenkjenningen. Den kjører i bakgrunnen, så appen må også ha en uendelig løkke som venter, slik at appen fortsetter å kjøre.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
         time.sleep(1)
     ```
 
-1. Kjør denne appen. Snakk inn i mikrofonen din, og lyden som konverteres til tekst vil bli skrevet ut i konsollen.
+1. Kjør denne appen. Snakk inn i mikrofonen, så vises lyden som er konvertert til tekst, i konsollen.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ På Windows, Linux og macOS kan Python SDK for taleservicen brukes til å lytte 
     Welcome to IoT for beginners.
     ```
 
-    Prøv forskjellige typer setninger, sammen med setninger der ord høres like ut, men har forskjellige betydninger. For eksempel, hvis du snakker engelsk, si "I want to buy two bananas and an apple too", og legg merke til hvordan den bruker riktig "to", "two" og "too" basert på konteksten til ordet, ikke bare lyden.
+    Prøv ulike typer setninger, inkludert setninger der ord høres like ut, men har ulik betydning. Hvis du for eksempel snakker engelsk, kan du si «I want to buy two bananas and an apple too» og legge merke til at den bruker riktig «to», «two» og «too» ut fra sammenhengen, ikke bare hvordan ordene høres ut.
 
-> 💁 Du finner denne koden i [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device)-mappen.
+> 💁 Du finner denne koden i [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) -mappen.
 
-😀 Programmet ditt for tale til tekst var en suksess!
+😀 Tale-til-tekst-programmet ditt fungerte!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

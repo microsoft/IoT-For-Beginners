@@ -1,18 +1,18 @@
 # クイズ
 
-これらは、 [IoT for Beginners](https://aka.ms/iot-beginners)の講義前および講義後のクイズです。このアプリは Vue 3、Vue Router 4、Vue I18n 11 を使用し、開発および本番ビルドには Vite を使用しています。
+これは、 [IoT入門](https://aka.ms/iot-beginners)の講義前・講義後クイズです。このアプリはVue 3、Vue Router 4、Vue I18n 11を使用し、開発ビルドと本番ビルドにはViteを使用しています。
 
-クイズの質問は `src/assets/translations`からバンドルされています。質問を編集する際は、既存の JSON 形式を維持してください。質問文はプレーンテキストとして表示され、HTML や翻訳メッセージ式としては扱われません。
+クイズの質問は `src/assets/translations`からまとめて読み込まれます。質問を編集する際は、既存のJSON形式を維持してください。質問文はプレーンテキストとして表示され、HTMLや翻訳メッセージ式としては扱われません。
 
 ## プロジェクトのセットアップ
 
-Node.js 22 系の 22.12 以降、または Node.js 24 以降をインストールします。 `quiz-app` フォルダーから、ロックファイルに記録された正確なバージョンをインストールします：
+Node.js 22系の22.12以降、またはNode.js 24以降をインストールしてください。 `quiz-app` フォルダーから、ロックファイルに記録された正確なバージョンをインストールします。
 
 ```sh
 npm ci
 ```
 
-開発サーバーを起動し、ターミナルに表示された localhost の URL を開きます：
+開発サーバーを起動し、ターミナルに表示されたlocalhostのURLを開きます。
 
 ```sh
 npm run serve
@@ -22,16 +22,16 @@ npm run serve
 
 ## ビルドと確認
 
-で静的な本番用ファイルをビルドし、その後 ESLint でソースをチェックします： `dist`で静的な本番用ファイルをビルドし、その後 ESLint でソースをチェックします：
+静的な本番用ファイルを `dist`にビルドし、次にESLintでソースをチェックします。
 
 ```sh
 npm run build
 npm run lint
 ```
 
-本番ビルドをローカルで試すには、 `npm run preview`を実行します。開発用とプレビュー用のコマンドは、どちらもローカルでのみ使用します。
+本番ビルドをローカルで試すには、次を実行します `npm run preview`。開発用コマンドとプレビュー用コマンドは、どちらもローカル環境でのみ使用してください。
 
-ブラウザーの回帰テストでは、サポート対象の4つのロケール、クイズの回答と完了、ナビゲーション、サポート対象外のロケール入力をすべて網羅しています。上記のクイズアプリをビルドした後、リポジトリのルートから次のコマンドを実行して、テスト依存関係とブラウザーをインストールし、テストを実行します：
+ブラウザーの回帰テストでは、サポート対象の4つのロケール、クイズの回答と完了、ナビゲーション、サポート対象外のロケール入力をすべて検証します。上記のクイズアプリをビルドした後、リポジトリのルートから次のコマンドを実行して、テストの依存関係とブラウザーをインストールし、テストを実行してください。
 
 ```sh
 npm ci
@@ -39,22 +39,22 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Azure へのデプロイ
+## Azureへのデプロイ
 
-ソースツリーや開発サーバーではなく、 `quiz-app/dist`の内容をデプロイします。 [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)では、フォークを接続し、次のビルド設定を使用します：
+次の内容をデプロイしてください： `quiz-app/dist`。ソースツリーや開発サーバーではありません。 [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)では、フォークを接続し、次のビルド設定を使用します。
 
 | 設定 | 値 |
 | --- | --- |
 | アプリの場所 | `quiz-app` |
-| API の場所 | 空欄のままにする |
-| 出力先の場所 | `dist` |
-| Node.js | がサポートするバージョン `package.json` |
+| APIの場所 | 空欄のままにする |
+| 出力先 | `dist` |
+| Node.js | サポート対象のバージョン `package.json` |
 
-Azure にデプロイワークフローを生成させ、デプロイトークンを GitHub Actions のシークレットとして保存します。トークンをソースコードに記述しないでください。
+Azureにデプロイワークフローを生成させ、デプロイトークンをGitHub Actionsのシークレットとして保存してください。トークンをソースコードに記載しないでください。
 
-同梱の `public/staticwebapp.config.json` は、 `/quiz/1` に書き換えるため `index.html`、クイズの URL を再読み込みしても機能します。他の静的ホストでも同じ履歴フォールバックが必要です。サブディレクトリにデプロイするには、Vite の `base` オプションを `vite.config.mjs`で設定します。ルーターはそのベースを自動的に使用します。
+同梱の `public/staticwebapp.config.json` は、たとえば次のようなクライアント側ルートを `/quiz/1` から `index.html`へ書き換えるため、クイズのURLを再読み込みしても正しく動作します。他の静的ホストでも同じ履歴フォールバックが必要です。サブディレクトリにデプロイするには、Viteの `base` オプションを `vite.config.mjs`で設定してください。ルーターはそのベースを自動的に使用します。
 
-クレジット：以下をベースにしています： [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
+クレジット：ベースにしたのは [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 
 ---
 

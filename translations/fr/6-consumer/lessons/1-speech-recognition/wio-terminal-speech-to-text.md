@@ -1,16 +1,16 @@
-# Reconnaissance vocale - Wio Terminal
+# Conversion de la parole en texte - Wio Terminal
 
-Dans cette partie de la leçon, vous allez écrire du code pour convertir la parole captée dans l'audio en texte à l'aide du service de reconnaissance vocale.
+Dans cette partie de la leçon, vous allez écrire du code pour convertir en texte la parole contenue dans l’audio capturé à l’aide du service vocal.
 
-## Envoyer l'audio au service de reconnaissance vocale
+## Envoyer l’audio au service vocal
 
-L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'API REST. Pour utiliser ce service, vous devez d'abord demander un jeton d'accès, puis utiliser ce jeton pour accéder à l'API REST. Ces jetons d'accès expirent après 10 minutes, donc votre code doit les demander régulièrement pour s'assurer qu'ils sont toujours à jour.
+L’audio peut être envoyé au service vocal à l’aide de l’API REST. Pour utiliser le service vocal, vous devez d’abord demander un jeton d’accès, puis utiliser ce jeton pour accéder à l’API REST. Ces jetons d’accès expirent au bout de 10 minutes ; votre code doit donc les demander régulièrement pour qu’ils soient toujours à jour.
 
-### Tâche - Obtenir un jeton d'accès
+### Tâche - obtenir un jeton d’accès
 
-1. Ouvrez le projet `smart-timer` s'il n'est pas déjà ouvert.
+1. Ouvrez le `smart-timer` projet s’il n’est pas déjà ouvert.
 
-1. Ajoutez les dépendances de bibliothèque suivantes au fichier `platformio.ini` pour accéder au WiFi et gérer le JSON :
+1. Ajoutez les dépendances de bibliothèque suivantes au `platformio.ini` fichier pour accéder au Wi-Fi et gérer le JSON :
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Ajoutez le code suivant au fichier d'en-tête `config.h` :
+1. Ajoutez le code suivant au `config.h` fichier d’en-tête :
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Remplacez `<SSID>` et `<PASSWORD>` par les valeurs correspondantes pour votre WiFi.
+    Remplacez `<SSID>` et `<PASSWORD>` par les valeurs correspondant à votre Wi-Fi.
 
-    Remplacez `<API_KEY>` par la clé API de votre ressource de service de reconnaissance vocale. Remplacez `<LOCATION>` par l'emplacement que vous avez utilisé lors de la création de la ressource de service de reconnaissance vocale.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Remplacez `<LANGUAGE>` par le nom de la langue que vous utiliserez, par exemple `en-GB` pour l'anglais ou `zn-HK` pour le cantonais. Vous pouvez trouver une liste des langues prises en charge et leurs noms de paramètres régionaux dans la [documentation sur le support des langues et des voix sur Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    La constante `TOKEN_URL` est l'URL de l'émetteur de jetons sans l'emplacement. Cet URL sera combiné avec l'emplacement plus tard pour obtenir l'URL complète.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Comme pour la connexion à Custom Vision, vous devrez utiliser une connexion HTTPS pour vous connecter au service d'émission de jetons. Ajoutez le code suivant à la fin de `config.h` :
+1. Comme pour la connexion à Custom Vision, vous devez utiliser une connexion HTTPS pour vous connecter au service qui émet les jetons. À la fin de `config.h`, ajoutez le code suivant :
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Il s'agit du même certificat que vous avez utilisé pour vous connecter à Custom Vision.
+    Il s’agit du même certificat que celui utilisé pour la connexion à Custom Vision.
 
-1. Ajoutez une inclusion pour le fichier d'en-tête WiFi et le fichier d'en-tête de configuration en haut du fichier `main.cpp` :
+1. Ajoutez une directive d’inclusion pour le fichier d’en-tête WiFi et le fichier d’en-tête de configuration au début du `main.cpp` fichier :
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     #include "config.h"
     ```
 
-1. Ajoutez du code pour vous connecter au WiFi dans `main.cpp` avant la fonction `setup` :
+1. Ajoutez le code de connexion au Wi-Fi dans `main.cpp` au-dessus de la `setup` fonction :
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Appelez cette fonction depuis la fonction `setup` après que la connexion série a été établie :
+1. Appelez cette fonction depuis la `setup` fonction, une fois la connexion série établie :
 
     ```cpp
     connectWiFi();
     ```
 
-1. Créez un nouveau fichier d'en-tête dans le dossier `src` appelé `speech_to_text.h`. Dans ce fichier d'en-tête, ajoutez le code suivant :
+1. Créez un nouveau fichier d’en-tête dans le `src` dossier et appelez-le `speech_to_text.h`. Dans ce fichier d’en-tête, ajoutez le code suivant :
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     SpeechToText speechToText;
     ```
 
-    Cela inclut certains fichiers d'en-tête nécessaires pour une connexion HTTP, la configuration et le fichier d'en-tête `mic.h`, et définit une classe appelée `SpeechToText`, avant de déclarer une instance de cette classe qui pourra être utilisée plus tard.
+    Cela inclut quelques fichiers d’en-tête nécessaires pour une connexion HTTP et la configuration, ainsi que le fichier d’en-tête `mic.h` , et définit une classe appelée `SpeechToText`, avant de déclarer une instance de cette classe qui pourra être utilisée ultérieurement.
 
-1. Ajoutez les 2 champs suivants à la section `private` de cette classe :
+1. Ajoutez les 2 champs suivants à la `private` section de cette classe :
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    Le `_token_client` est un client WiFi qui utilise HTTPS et sera utilisé pour obtenir le jeton d'accès. Ce jeton sera ensuite stocké dans `_access_token`.
+    Le `_token_client` est un client WiFi qui utilise HTTPS et qui servira à obtenir le jeton d’accès. Ce jeton sera ensuite stocké dans `_access_token`.
 
-1. Ajoutez la méthode suivante à la section `private` :
+1. Ajoutez la méthode suivante à la `private` section :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-    Ce code construit l'URL pour l'API de l'émetteur de jetons en utilisant l'emplacement de la ressource de reconnaissance vocale. Il crée ensuite un `HTTPClient` pour effectuer la requête web, en le configurant pour utiliser le client WiFi avec le certificat des points de terminaison du jeton. Il définit la clé API comme en-tête pour l'appel. Il effectue ensuite une requête POST pour obtenir le certificat, en réessayant en cas d'erreurs. Enfin, le jeton d'accès est retourné.
+    Ce code construit l’URL de l’API d’émission de jetons à partir de l’emplacement de la ressource vocale. Il crée ensuite un `HTTPClient` pour effectuer la requête Web, en le configurant pour utiliser le client WiFi associé au certificat des points de terminaison des jetons. Il définit la clé API comme en-tête de la requête. Il envoie ensuite une requête POST pour obtenir le certificat, en réessayant en cas d’erreur. Enfin, le jeton d’accès est renvoyé.
 
-1. Dans la section `public`, ajoutez une méthode pour obtenir le jeton d'accès. Cela sera nécessaire dans les leçons suivantes pour convertir le texte en parole.
+1. Dans la `public` section, ajoutez une méthode pour obtenir le jeton d’accès. Elle sera nécessaire dans les prochaines leçons pour convertir du texte en parole.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Dans la section `public`, ajoutez une méthode `init` qui configure le client de jetons :
+1. Dans la `public` section, ajoutez une méthode `init` qui configure le client de jetons :
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-    Cela configure le certificat sur le client WiFi, puis obtient le jeton d'accès.
+    Cette méthode définit le certificat sur le client WiFi, puis obtient le jeton d’accès.
 
-1. Dans `main.cpp`, ajoutez ce nouveau fichier d'en-tête aux directives d'inclusion :
+1. Dans `main.cpp`, ajoutez ce nouveau fichier d’en-tête aux directives d’inclusion :
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Initialisez la classe `SpeechToText` à la fin de la fonction `setup`, après l'appel à `mic.init` mais avant que `Ready` ne soit écrit dans le moniteur série :
+1. Initialisez la classe `SpeechToText` à la fin de la fonction `setup` , après l’appel à `mic.init` mais avant que `Ready` soit écrit sur le moniteur série :
 
     ```cpp
     speechToText.init();
     ```
 
-### Tâche - Lire l'audio depuis la mémoire flash
+### Tâche - lire l’audio depuis la mémoire flash
 
-1. Dans une partie précédente de cette leçon, l'audio a été enregistré dans la mémoire flash. Cet audio devra être envoyé à l'API REST des services de reconnaissance vocale, il doit donc être lu depuis la mémoire flash. Il ne peut pas être chargé dans un tampon en mémoire car il serait trop volumineux. La classe `HTTPClient` qui effectue les appels REST peut diffuser des données en utilisant un flux Arduino - une classe qui peut charger des données en petits morceaux, en envoyant les morceaux un par un dans la requête. Chaque fois que vous appelez `read` sur un flux, il retourne le prochain bloc de données. Un flux Arduino peut être créé pour lire depuis la mémoire flash. Créez un nouveau fichier appelé `flash_stream.h` dans le dossier `src`, et ajoutez-y le code suivant :
+1. Dans une partie précédente de cette leçon, l’audio a été enregistré dans la mémoire flash. Cet audio doit être envoyé à l’API REST Speech Services ; il faut donc le lire depuis la mémoire flash. Il ne peut pas être chargé dans un tampon en mémoire, car il serait trop volumineux. La classe `HTTPClient` qui effectue les appels REST peut diffuser des données à l’aide d’un flux Arduino, une classe qui peut charger des données par petits blocs et envoyer ces blocs un par un dans le cadre de la requête. Chaque fois que vous appelez `read` sur un flux, le bloc de données suivant est renvoyé. Il est possible de créer un flux Arduino qui lit les données depuis la mémoire flash. Créez un nouveau fichier appelé `flash_stream.h` dans le `src` dossier, puis ajoutez-y le code suivant :
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     };
     ```
 
-    Cela déclare la classe `FlashStream`, dérivée de la classe `Stream` d'Arduino. Il s'agit d'une classe abstraite - les classes dérivées doivent implémenter quelques méthodes avant que la classe puisse être instanciée, et ces méthodes sont définies dans cette classe.
+    Cela déclare la classe `FlashStream` , qui hérite de la classe Arduino `Stream` . Il s’agit d’une classe abstraite : les classes dérivées doivent implémenter quelques méthodes avant de pouvoir être instanciées, et ces méthodes sont définies dans cette classe.
 
-    ✅ En savoir plus sur les flux Arduino dans la [documentation Arduino Stream](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Ajoutez les champs suivants à la section `private` :
+1. Ajoutez les champs suivants à la `private` section :
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Cela définit un tampon temporaire pour stocker les données lues depuis la mémoire flash, ainsi que des champs pour stocker la position actuelle lors de la lecture depuis le tampon, l'adresse actuelle pour lire depuis la mémoire flash, et le périphérique de mémoire flash.
+    Cela définit un tampon temporaire pour stocker les données lues depuis la mémoire flash, ainsi que des champs pour stocker la position actuelle lors de la lecture du tampon, l’adresse actuelle de lecture dans la mémoire flash et le périphérique de mémoire flash.
 
-1. Dans la section `private`, ajoutez la méthode suivante :
+1. Dans la `private` section, ajoutez la méthode suivante :
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-    Ce code lit depuis la mémoire flash à l'adresse actuelle et stocke les données dans un tampon. Il incrémente ensuite l'adresse, de sorte que le prochain appel lise le prochain bloc de mémoire. Le tampon est dimensionné en fonction du plus grand morceau que le `HTTPClient` enverra à l'API REST en une seule fois.
+    Ce code lit les données dans la mémoire flash à l’adresse actuelle et les stocke dans un tampon. Il incrémente ensuite l’adresse afin que l’appel suivant lise le bloc de mémoire suivant. La taille du tampon est déterminée par la taille maximale des blocs que le `HTTPClient` enverra à l’API REST en une seule fois.
 
-    > 💁 Effacer la mémoire flash doit être fait en utilisant la taille de grain, mais la lecture n'a pas cette contrainte.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Dans la section `public` de cette classe, ajoutez un constructeur :
+1. Dans la `public` section de cette classe, ajoutez un constructeur :
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-    Ce constructeur configure tous les champs pour commencer à lire depuis le début du bloc de mémoire flash, et charge le premier morceau de données dans le tampon.
+    Ce constructeur configure tous les champs pour commencer la lecture au début du bloc de mémoire flash, puis charge le premier bloc de données dans le tampon.
 
-1. Implémentez la méthode `write`. Ce flux ne fera que lire des données, donc cette méthode peut ne rien faire et retourner 0 :
+1. Implémentez la méthode `write` . Ce flux ne lira que des données ; cette méthode peut donc ne rien faire et renvoyer 0 :
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Implémentez la méthode `peek`. Cela retourne les données à la position actuelle sans avancer dans le flux. Appeler `peek` plusieurs fois retournera toujours les mêmes données tant qu'aucune donnée n'est lue depuis le flux.
+1. Implémentez la méthode `peek` . Elle renvoie les données à la position actuelle sans faire avancer le flux. Plusieurs appels à `peek` renverront toujours les mêmes données, tant qu’aucune donnée n’est lue depuis le flux.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Implémentez la fonction `available`. Cela retourne combien d'octets peuvent être lus depuis le flux, ou -1 si le flux est terminé. Pour cette classe, le maximum disponible ne dépassera jamais la taille de morceau du `HTTPClient`. Lorsque ce flux est utilisé dans le client HTTP, il appelle cette fonction pour voir combien de données sont disponibles, puis demande cette quantité de données à envoyer à l'API REST. Nous ne voulons pas que chaque morceau dépasse la taille de morceau du client HTTP, donc si plus que cela est disponible, la taille de morceau est retournée. Si moins, alors ce qui est disponible est retourné. Une fois que toutes les données ont été diffusées, -1 est retourné.
+1. Implémentez la fonction `available` . Elle renvoie le nombre d’octets lisibles dans le flux, ou -1 si le flux est terminé. Pour cette classe, le nombre maximal d’octets disponibles ne dépassera pas la taille des blocs de HTTPClient. Lorsque ce flux est utilisé dans le client HTTP, celui-ci appelle cette fonction pour connaître la quantité de données disponible, puis demande cette quantité pour l’envoyer à l’API REST. Nous ne voulons pas que chaque bloc dépasse la taille des blocs du client HTTP ; si une quantité supérieure est disponible, la taille des blocs est renvoyée. Sinon, la quantité disponible est renvoyée. Une fois toutes les données diffusées, -1 est renvoyé.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Implémentez la méthode `read` pour retourner le prochain octet depuis le tampon, en incrémentant la position. Si la position dépasse la taille du tampon, il remplit le tampon avec le prochain bloc depuis la mémoire flash et réinitialise la position.
+1. Implémentez la méthode `read` pour renvoyer l’octet suivant du tampon et incrémenter la position. Si la position dépasse la taille du tampon, celui-ci est rempli avec le bloc suivant de la mémoire flash et la position est réinitialisée.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Dans le fichier d'en-tête `speech_to_text.h`, ajoutez une directive d'inclusion pour ce nouveau fichier d'en-tête :
+1. Dans le fichier d’en-tête `speech_to_text.h` , ajoutez une directive d’inclusion pour ce nouveau fichier d’en-tête :
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Tâche - Convertir la parole en texte
+### Tâche - convertir la parole en texte
 
-1. La parole peut être convertie en texte en envoyant l'audio au service de reconnaissance vocale via une API REST. Cette API REST a un certificat différent de celui de l'émetteur de jetons, donc ajoutez le code suivant au fichier `config.h` pour définir ce certificat :
+1. La parole peut être convertie en texte en envoyant l’audio au service vocal via une API REST. Cette API REST utilise un certificat différent de celui du service d’émission de jetons ; ajoutez donc le code suivant au fichier d’en-tête `config.h` pour définir ce certificat :
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Ajoutez une constante à ce fichier pour l'URL de reconnaissance vocale sans l'emplacement. Cela sera combiné avec l'emplacement et la langue plus tard pour obtenir l'URL complète.
+1. Ajoutez à ce fichier une constante correspondant à l’URL vocale sans l’emplacement. Elle sera combinée ultérieurement à l’emplacement et à la langue pour obtenir l’URL complète.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Dans le fichier d'en-tête `speech_to_text.h`, dans la section `private` de la classe `SpeechToText`, définissez un champ pour un client WiFi utilisant le certificat de reconnaissance vocale :
+1. Dans le fichier d’en-tête `speech_to_text.h` , dans la `private` section de la classe `SpeechToText` , définissez un champ pour un client WiFi utilisant le certificat vocal :
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Dans la méthode `init`, configurez le certificat sur ce client WiFi :
+1. Dans la `init` méthode, définissez le certificat sur ce client WiFi :
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Ajoutez le code suivant à la section `public` de la classe `SpeechToText` pour définir une méthode permettant de convertir la parole en texte :
+1. Ajoutez le code suivant à la `public` section de la classe `SpeechToText` pour définir une méthode qui convertit la parole en texte :
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-1. Ajoutez le code suivant à cette méthode pour créer un client HTTP utilisant le client WiFi configuré avec le certificat de reconnaissance vocale, et en utilisant l'URL de reconnaissance vocale définie avec l'emplacement et la langue :
+1. Ajoutez le code suivant à cette méthode pour créer un client HTTP utilisant le client WiFi configuré avec le certificat vocal et l’URL vocale définie avec l’emplacement et la langue :
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     httpClient.begin(_speech_client, url);
     ```
 
-1. Certains en-têtes doivent être définis sur la connexion :
+1. Certains en-têtes doivent être définis pour la connexion :
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Cela définit des en-têtes pour l'autorisation en utilisant le jeton d'accès, le format audio en utilisant la fréquence d'échantillonnage, et indique que le client attend le résultat au format JSON.
+    Cela définit les en-têtes d’autorisation à l’aide du jeton d’accès, le format audio à l’aide de la fréquence d’échantillonnage et indique que le client attend un résultat au format JSON.
 
-1. Après cela, ajoutez le code suivant pour effectuer l'appel à l'API REST :
+1. Ajoutez ensuite le code suivant pour effectuer l’appel à l’API REST :
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     Serial.println("Speech sent!");
     ```
 
-    Cela crée un `FlashStream` et l'utilise pour diffuser des données vers l'API REST.
+    Cela crée un `FlashStream` et l’utilise pour diffuser les données vers l’API REST.
 
-1. En dessous, ajoutez le code suivant :
+1. Ajoutez le code suivant en dessous :
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
 
     Ce code vérifie le code de réponse.
 
-    Si c'est 200, le code pour le succès, alors le résultat est récupéré, décodé depuis le JSON, et la propriété `DisplayText` est définie dans la variable `text`. C'est la propriété où la version texte de la parole est retournée.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Si le code de réponse est 401, alors le jeton d'accès a expiré (ces jetons ne durent que 10 minutes). Un nouveau jeton d'accès est demandé, et l'appel est refait.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Sinon, une erreur est envoyée au moniteur série, et le `text` reste vide.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Ajoutez le code suivant à la fin de cette méthode pour fermer le client HTTP et retourner le texte :
+1. Ajoutez le code suivant à la fin de cette méthode pour fermer le client HTTP et renvoyer le texte :
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     return text;
     ```
 
-1. Dans `main.cpp`, appelez cette nouvelle méthode `convertSpeechToText` dans la fonction `processAudio`, puis affichez la parole dans le moniteur série :
+1. Dans `main.cpp` , appelez cette nouvelle méthode `convertSpeechToText` dans la fonction `processAudio` , puis affichez la parole sur le moniteur série :
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Compilez ce code, téléversez-le sur votre Wio Terminal et testez-le via le moniteur série. Une fois que vous voyez `Ready` dans le moniteur série, appuyez sur le bouton C (celui sur le côté gauche, le plus proche de l'interrupteur d'alimentation), et parlez. 4 secondes d'audio seront capturées, puis converties en texte.
+1. Compilez ce code, téléversez-le sur votre Wio Terminal et testez-le à l’aide du moniteur série. Lorsque vous voyez `Ready` sur le moniteur série, appuyez sur le bouton C (celui de gauche, le plus proche de l’interrupteur d’alimentation), puis parlez. 4 secondes d’audio seront capturées, puis converties en texte.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,9 +525,13 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Vous trouverez ce code dans le dossier [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Votre programme de reconnaissance vocale a été un succès !
+😀 Votre programme de conversion de la parole en texte a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,19 +1,23 @@
-# Trenuj swój klasyfikator dla wielu owoców i warzyw
+# Wytrenuj swój klasyfikator do rozpoznawania wielu owoców i warzyw
 
 ## Instrukcje
 
-W tej lekcji nauczyłeś się trenować klasyfikator obrazów, aby rozróżniać między dojrzałymi a niedojrzałymi owocami, ale tylko dla jednego rodzaju owocu. Klasyfikator można wytrenować tak, aby rozpoznawał wiele owoców, z różnym poziomem skuteczności w zależności od rodzaju owocu i różnicy między dojrzałym a niedojrzałym.
+W tej lekcji wytrenowano klasyfikator obrazów, aby potrafił odróżniać dojrzałe owoce od niedojrzałych, ale tylko jednego rodzaju. Klasyfikator można wytrenować do rozpoznawania wielu owoców, z różnym skutkiem w zależności od rodzaju owocu oraz różnicy między owocami dojrzałymi i niedojrzałymi.
 
-Na przykład, w przypadku owoców, które zmieniają kolor podczas dojrzewania, klasyfikatory obrazów mogą być mniej skuteczne niż czujnik koloru, ponieważ zazwyczaj działają na obrazach w skali szarości zamiast w pełnym kolorze.
+Na przykład w przypadku owoców, które zmieniają kolor podczas dojrzewania, klasyfikatory obrazów mogą działać mniej skutecznie niż czujnik koloru, ponieważ zwykle przetwarzają obrazy w skali szarości, a nie w pełnym kolorze.
 
-Wytrenuj swój klasyfikator z innymi owocami, aby zobaczyć, jak dobrze działa, zwłaszcza gdy owoce wyglądają podobnie. Na przykład jabłka i pomidory.
+Wytrenuj klasyfikator na innych owocach, aby sprawdzić, jak dobrze działa, zwłaszcza gdy owoce wyglądają podobnie. Na przykład na jabłkach i pomidorach.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe | Wystarczające | Wymaga poprawy |
-| --------- | ------- | ------------- | -------------- |
-| Wytrenowanie klasyfikatora dla wielu owoców | Udało się wytrenować klasyfikator dla wielu owoców | Udało się wytrenować klasyfikator dla jednego dodatkowego owocu | Nie udało się wytrenować klasyfikatora dla większej liczby owoców |
-| Określenie skuteczności klasyfikatora | Udało się poprawnie skomentować, jak dobrze klasyfikator działał z różnymi owocami | Udało się zaobserwować i zaproponować sugestie dotyczące jego działania | Nie udało się skomentować, jak dobrze klasyfikator działał |
+| Kryteria | Wyróżniająco | Zadowalająco | Wymaga poprawy |
+| -------- | --------- | -------- | ----------------- |
+| Wytrenowanie klasyfikatora do rozpoznawania wielu owoców | Udało się wytrenować klasyfikator do rozpoznawania wielu owoców | Udało się wytrenować klasyfikator do rozpoznawania jeszcze jednego owocu | Nie udało się wytrenować klasyfikatora do rozpoznawania większej liczby owoców |
+| Określenie, jak dobrze działa klasyfikator | Udało się poprawnie ocenić, jak dobrze klasyfikator działał w przypadku różnych owoców | Udało się zaobserwować działanie klasyfikatora i zaproponować, jak ocenić jego skuteczność | Nie udało się ocenić, jak dobrze działał klasyfikator |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

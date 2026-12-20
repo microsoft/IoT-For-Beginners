@@ -1,26 +1,26 @@
-# Capture audio - Wio Terminal
+# Record audio - Wio Terminal
 
-For dis part of di lesson, you go write code wey go capture audio for your Wio Terminal. Di audio capture go dey control by one of di buttons wey dey di top of di Wio Terminal.
+For dis part of di lesson, you go write code to record audio for your Wio Terminal. One of di buttons for top of di Wio Terminal go control di audio recording.
 
-## Program di device to capture audio
+## Set up di device to record audio
 
-You fit capture audio from di microphone using C++ code. Di Wio Terminal get only 192KB RAM, e no go fit capture pass few seconds of audio. E also get 4MB flash memory, so you fit use am instead, save di captured audio for di flash memory.
+You fit record audio from di microphone with C++ code. Di Wio Terminal get only 192KB of RAM, wey no reach to record more than small seconds of audio. E still get 4MB of flash memory, so you fit use am instead, save di audio wey you record to di flash memory.
 
-Di microphone wey dey inside di Wio Terminal dey capture analog signal, wey dem go convert to digital signal wey di Wio Terminal fit use. Wen you dey capture audio, di data need to dey capture for di correct time - for example, to capture audio for 16KHz, di audio need to dey capture exactly 16,000 times per second, with equal time gap between each sample. Instead make your code dey do dis one, you fit use di direct memory access controller (DMAC). Dis na hardware wey fit capture signal from somewhere and write am go memory, e no go disturb your code wey dey run for di processor.
+Di microphone wey dey inside di device dey capture analog signal, wey go change to digital signal wey di Wio Terminal fit use. When you dey record audio, you need capture di data at di correct time - for example, to record audio at 16KHz, you need capture di audio exactly 16,000 times every second, with equal time between each sample. Instead of using your code to do dis, you fit use di direct memory access controller (DMAC). Dis na circuitry wey fit capture signal from somewhere and write am to memory, without interrupting di code wey dey run for di processor.
 
-✅ Read more about DMA for di [direct memory access page for Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Read more about DMA for di [direct memory access page on Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Audio from di mic dey go ADC then DMAC. DMAC dey write to one buffer. Wen di buffer don full, e go process am and DMAC go write to di second buffer](../../../../../translated_images/dmac-adc-buffers.4509aee49145c90bc2e1be472b8ed2ddfcb2b6a81ad3e559114aca55f5fff759.pcm.png)
+![Audio from di mic dey go to ADC, then to di DMAC. Dis one dey write am to one buffer. When dis buffer full, dem go process am and di DMAC go write to another buffer](../../../../../translated_images/pcm/dmac-adc-buffers.4509aee49145c90b.webp)
 
-Di DMAC fit capture audio from di ADC for fixed time gap, like 16,000 times per second for 16KHz audio. E fit write di captured data go pre-allocated memory buffer, and wen di buffer don full, e go make am available for your code to process. Using dis memory fit delay di audio capture, but you fit set up multiple buffers. Di DMAC go write to buffer 1, wen e don full, e go notify your code to process buffer 1, while di DMAC dey write to buffer 2. Wen buffer 2 don full, e go notify your code, and e go go back to write for buffer 1. Dis way, as long as you dey process each buffer before di time wey e go take fill one, you no go lose any data.
+Di DMAC fit capture audio from di ADC at fixed intervals, like 16,000 times every second for 16KHz audio. E fit write di captured data to memory buffer wey dem don allocate before, and when dis buffer full, e go make am available for your code to process. Using dis memory fit delay audio recording, but you fit set up plenty buffers. Di DMAC dey write to buffer 1, then when e full, e go notify your code to process buffer 1, while di DMAC dey write to buffer 2. When buffer 2 full, e go notify your code, then e go start writing to buffer 1 again. So as long as you process each buffer faster than di time e take to fill one, you no go lose any data.
 
-Wen each buffer don capture, e fit write am go di flash memory. Flash memory need make you write am using defined addresses, specify where to write and how big to write, e dey similar to updating array of bytes for memory. Flash memory get granularity, meaning erase and write operations dey depend not only on fixed size, but e need align to dat size. For example, if di granularity na 4096 bytes and you request erase for address 4200, e fit erase all di data from address 4096 to 8192. Dis mean say wen you dey write di audio data go flash memory, e need dey for di correct chunk size.
+After dem capture each buffer, dem fit write am to di flash memory. You need write to flash memory using addresses wey dem don define, to show where to write and how much data to write, just like when you dey update array of bytes for memory. Flash memory get granularity, wey mean say erase and write operations no just need fixed size, dem must also line up with dat size. For example, if di granularity na 4096 bytes and you request to erase at address 4200, e fit erase all di data from address 4096 reach 8192. Dis mean say when you write di audio data to flash memory, you must write am in chunks wey get di correct size.
 
-### Task - configure flash memory
+### Task - set up flash memory
 
-1. Create new Wio Terminal project using PlatformIO. Call di project `smart-timer`. Add code for di `setup` function to configure di serial port.
+1. Create brand new Wio Terminal project using PlatformIO. Call dis project `smart-timer`. Add code inside di `setup` function to set up di serial port.
 
-1. Add di following library dependencies for di `platformio.ini` file to give access to di flash memory:
+1. Add dis library dependencies to di `platformio.ini` file so you fit access di flash memory:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Open di `main.cpp` file and add di following include directive for di flash memory library for di top of di file:
+1. Open di `main.cpp` file and add dis include directive for di flash memory library for di top of di file:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD mean Serial Flash Universal Driver, na library wey dem design to work with all flash memory chips.
+    > 🎓 SFUD mean Serial Flash Universal Driver, and e na library wey dem design to work with all flash memory chips
 
-1. For di `setup` function, add di following code to set up di flash storage library:
+1. Inside di `setup` function, add dis code to set up di flash storage library:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Dis code dey loop until di SFUD library don initialize, then e go turn on fast reads. Di flash memory wey dey inside fit dey access using Queued Serial Peripheral Interface (QSPI), na type of SPI controller wey dey allow continuous access through queue with small processor usage. Dis one dey make am fast to read and write to flash memory.
+    Dis one go continue looping until di SFUD library don initialize, then e go turn on fast reads. You fit access di flash memory wey dey inside with Queued Serial Peripheral Interface (QSPI), wey be one type of SPI controller wey allow continuous access through queue, while using small amount of processor power. Dis one make am faster to read and write to flash memory.
 
-1. Create new file for di `src` folder wey you go call `flash_writer.h`.
+1. Create new file inside di `src` folder and call am `flash_writer.h`.
 
-1. Add di following for di top of dis file:
+1. Add dis to di top of di file:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     #include <sfud.h>
     ```
 
-    Dis one dey include some header files wey you need, including di header file for di SFUD library to interact with flash memory.
+    Dis one include some header files wey you need, including di header file for SFUD library to work with flash memory
 
-1. Define class for dis new header file wey you go call `FlashWriter`:
+1. Define class inside dis new header file and call am `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     };
     ```
 
-1. For di `private` section, add di following code:
+1. Inside di `private` section, add dis code:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     const sfud_flash *_flash;
     ```
 
-    Dis one dey define some fields for di buffer wey you go use to store data before you write am go di flash memory. E get byte array, `_sfudBuffer`, to write data to, and wen e don full, di data go dey write go flash memory. Di `_sfudBufferPos` field dey store di current location to write to for dis buffer, and `_sfudBufferWritePos` dey store di location for flash memory to write to. `_flash` na pointer to di flash memory wey you go write to - some microcontrollers get multiple flash memory chips.
+    Dis one define some fields for di buffer wey go store data before dem write am to flash memory. E get byte array, `_sfudBuffer`, to write data to, and when e full, dem go write di data to flash memory. Di `_sfudBufferPos` field dey store di current place to write to inside dis buffer, and di `_sfudBufferWritePos` dey store di place inside flash memory wey dem go write to. `_flash` na pointer to di flash memory wey dem go write to - some microcontrollers get more than one flash memory chip.
 
-1. Add di following method for di `public` section to initialize dis class:
+1. Add dis method to di `public` section to initialize dis class:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Dis one dey configure di flash memory for di Wio Terminal to write to, and e dey set up di buffers based on di grain size of di flash memory. Dis one dey for `init` method, e no dey for constructor because e need dey call after di flash memory don set up for di `setup` function.
+    Dis one set up di flash memory for di Wio Terminal to write to, and set up di buffers based on di grain size of di flash memory. Dis dey inside one `init` method, instead of constructor, because dem need to call am after dem don set up di flash memory inside di `setup` function.
 
-1. Add di following code for di `public` section:
+1. Add dis code to di `public` section:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Dis code dey define methods to write bytes to di flash storage system. E dey work by writing to in-memory buffer wey dey di correct size for di flash memory, and wen e don full, e go write am go di flash memory, erase any existing data for dat location. E also get `flushSfudBuffer` to write incomplete buffer, because di data wey you dey capture no go dey exact multiples of di grain size, so di end part of di data need dey write.
+    Dis code define methods to write bytes to di flash storage system. E work by writing to buffer inside memory wey get di correct size for di flash memory, and when dis buffer full, dem go write am to di flash memory, after dem don erase any data wey dey there before. E still get one `flushSfudBuffer` to write buffer wey no full, because di data wey dem dey record no go get exact multiples of di grain size, so dem need write di last part of di data.
 
-    > 💁 Di end part of di data go write extra data wey no dey needed, but e dey ok because na only di data wey you need go dey read.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Task - set up audio capture
+### Task - set up audio recording
 
-1. Create new file for di `src` folder wey you go call `config.h`.
+1. Create new file inside di `src` folder and call am `config.h`.
 
-1. Add di following for di top of dis file:
+1. Add dis to di top of di file:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     #define ADC_BUF_LEN 1600
     ```
 
-    Dis code dey set up some constants for di audio capture.
+    Dis code dey set up some constants for audio recording.
 
     | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Di sample rate for di audio. 16,000 na 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Di length of audio to capture. Dis one dey set to 4 seconds. To record longer audio, increase dis one. |
-    | SAMPLES               | 64000  | Di total number of audio samples wey dem go capture. Set am to di sample rate * di number of seconds |
-    | BUFFER_SIZE           | 128044 | Di size of di audio buffer to capture. Audio go dey capture as WAV file, wey be 44 bytes of header, then 128,000 bytes of audio data (each sample na 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | Di size of di buffers to use to capture audio from di DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 If you feel say 4 seconds dey too short to request timer, you fit increase di `SAMPLE_LENGTH_SECONDS` value, and all di other values go recalculate.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Create new file for di `src` folder wey you go call `mic.h`.
+1. Create new file inside di `src` folder and call am `mic.h`.
 
-1. Add di following for di top of dis file:
+1. Add dis to di top of di file:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     #include "flash_writer.h"
     ```
 
-    Dis one dey include some header files wey you need, including di `config.h` and `FlashWriter` header files.
+    Dis one include some header files wey you need, including di `config.h` and di `FlashWriter` header files.
 
-1. Add di following to define `Mic` class wey fit capture from di microphone:
+1. Add dis to define one `Mic` class wey fit record from di microphone:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     Mic mic;
     ```
 
-    Dis class get small fields to track if recording don start, and if recording don ready to use. Wen di DMAC don set up, e dey write to memory buffers continuously, so di `_isRecording` flag dey determine if dem go process am or ignore am. Di `_isRecordingReady` flag go dey set wen di required 4 seconds of audio don capture. Di `_writer` field dey save di audio data go flash memory.
+    For now, dis class get only some fields to track whether recording don start and whether recording don ready to use. When dem don set up di DMAC, e dey write to memory buffers continuously, so di `_isRecording` flag dey show whether dem suppose process these buffers or ignore dem. Di `_isRecordingReady` flag go become set when di required 4 seconds of audio don record. Di `_writer` field dey save di audio data to flash memory.
 
-    Global variable go dey declare for one instance of di `Mic` class.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Add di following code for di `private` section of di `Mic` class:
+1. Add dis code to di `private` section of di `Mic` class:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Dis code dey define `configureDmaAdc` method wey dey configure di DMAC, connect am to di ADC and set am to dey populate two different alternating buffers, `_adc_buf_0` and `_adc_buf_1`.
+    Dis code define one `configureDmaAdc` method wey dey set up di DMAC, connect am to di ADC, and set am to fill two different buffers one after another, `_adc_buf_0` and `_adc_buf_0`.
 
-    > 💁 One downside of microcontroller development na di complexity of di code wey you need to interact with hardware, because your code dey run for very low level dey interact with hardware directly. Dis code dey more complex pass wetin you go write for single-board computer or desktop computer because e no get operating system to help. Some libraries dey wey fit simplify dis one, but e still get plenty complexity.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Below dis, add di following code:
+1. Add dis code underneath:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Dis code dey define di WAV header as struct wey dey take 44 bytes of memory. E dey write details about di audio file rate, size, and number of channels. Dis header go dey write go di flash memory.
+    Dis code define di WAV header as struct wey use 44 bytes of memory. E write details inside am about di audio file rate, size, and number of channels. Dem go write dis header to di flash memory
 
-1. Below dis code, add di following to declare method wey dem go call wen di audio buffers don ready to process:
+1. Under dis code, add dis one to declare method wey dem go call when di audio buffers ready for processing:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Di audio buffers na arrays of 16-bit integers wey dey contain di audio from di ADC. Di ADC dey return 12-bit unsigned values (0-1023), so dem need convert am to 16-bit signed values, and then convert am to 2 bytes to store as raw binary data.
+    Di audio buffers na arrays of 16-bit integers wey get audio from di ADC. Di ADC dey return 12-bit unsigned values (0-1023), so dem need change these to 16-bit signed values, then change dem to 2 bytes so dem fit store dem as raw binary data.
 
-    Dis bytes go dey write go di flash memory buffers. Di write go start for index 44 - dis na di offset from di 44 bytes wey dem don write as di WAV file header. Wen dem don capture all di bytes wey dem need for di required audio length, di remaining data go dey write go di flash memory.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. For di `public` section of di `Mic` class, add di following code:
+1. Inside di `public` section of di `Mic` class, add dis code:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Dis code go dey call by di DMAC to tell your code to process di buffers. E dey check say data dey to process, and e go call di `audioCallback` method with di correct buffer.
+    Di DMAC go call dis code to tell your code to process di buffers. E go check say data dey to process, then e go call di `audioCallback` method with di correct buffer.
 
-1. Outside di class, after di `Mic mic;` declaration, add di following code:
+1. Outside di class, after di `Mic mic;` declaration, add dis code:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Di `DMAC_1_Handler` go dey call by di DMAC wen di buffers don ready to process. Dis function dey find by name, so e just need dey exist to dey call.
+    Di `DMAC_1_Handler` go be called by di DMAC when di buffers ready for processing. Dem go find dis function by name, so e just need to dey there for dem to call am.
 
-1. Add di following two methods for di `public` section of di `Mic` class:
+1. Add dis two methods to di `public` section of di `Mic` class:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Di `init` method get code to initialize di `Mic` class. Dis method dey set di correct voltage for di Mic pin, set up di flash memory writer, write di WAV file header, and configure di DMAC. Di `reset` method dey reset di flash memory and re-write di header after di audio don capture and use.
+    Di `init` method get code to initialize di `Mic` class. Dis method set di correct voltage for di Mic pin, set up di flash memory writer, write di WAV file header, and set up di DMAC. Di `reset` method dey reset di flash memory and write di header again after dem don record and use di audio.
 
-### Task - capture audio
+### Task - record audio
 
-1. For di `main.cpp` file, add include directive for di `mic.h` header file:
+1. Inside di `main.cpp` file, add include directive for di `mic.h` header file:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. For di `setup` function, initialize di C button. Audio capture go start wen dis button dey press, and e go continue for 4 seconds:
+1. Inside di `setup` function, initialize di C button. Audio recording go start when you press dis button, and e go continue for 4 seconds:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Below dis, initialize di microphone, then print for di console say audio don ready to capture:
+1. Under dis, initialize di microphone, then print for di console say audio don ready to record:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     Serial.println("Ready.");
     ```
 
-1. Above di `loop` function, define function to process di captured audio. For now e no dey do anything, but later for dis lesson e go send di speech to convert am to text:
+1. Before di `loop` function, define function to process di audio wey dem record. For now, e no dey do anything, but later for dis lesson e go send di speech make dem change am to text:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-1. Add di following for di `loop` function:
+1. Add dis to di `loop` function:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
     }
     ```
 
-    Dis code dey check di C button, and if dem press am and recording never start, di `_isRecording` field of di `Mic` class go dey set to true. Dis one go make di `audioCallback` method of di `Mic` class dey store audio until 4 seconds don capture. Wen dem don capture 4 seconds of audio, di `_isRecording` field go dey set to false, and di `_isRecordingReady` field go dey set to true. Dis one go dey check for di `loop` function, and wen e true di `processAudio` function go dey call, then di mic class go reset.
+    Dis code dey check di C button, and if you press am and recording never start, dem go set di `_isRecording` field of di `Mic` class to true. Dis go make di `audioCallback` method of di `Mic` class store audio until dem don record 4 seconds. When dem don record 4 seconds of audio, dem go set di `_isRecording` field to false, and dem go set di `_isRecordingReady` field to true. Dem go check dis inside di `loop` function, and when e true, dem go call di `processAudio` function, then dem go reset di mic class.
 
-1. Build dis code, upload am go your Wio Terminal and test am through di serial monitor. Press di C button (di one wey dey left-hand side, close to di power switch), and talk. Dem go capture 4 seconds of audio.
+1. Build dis code, upload am to your Wio Terminal, then test am with di serial monitor. Press di C button (di one for di left side, wey dey closest to di power switch), then talk. Dem go record 4 seconds of audio.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -533,11 +533,11 @@ Wen each buffer don capture, e fit write am go di flash memory. Flash memory nee
 
 > 💁 You fit find dis code for di [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) folder.
 
-😀 Your audio recording program work well!
+😀 Your audio recording program don succeed!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

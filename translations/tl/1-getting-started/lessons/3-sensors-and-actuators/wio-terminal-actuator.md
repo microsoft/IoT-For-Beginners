@@ -1,14 +1,14 @@
 # Gumawa ng nightlight - Wio Terminal
 
-Sa bahaging ito ng aralin, magdadagdag ka ng LED sa iyong Wio Terminal at gagamitin ito upang lumikha ng nightlight.
+Sa bahaging ito ng aralin, magdaragdag ka ng LED sa iyong Wio Terminal at gagamitin ito para gumawa ng nightlight.
 
 ## Hardware
 
-Ang nightlight ngayon ay nangangailangan ng actuator.
+Kailangan na ngayon ng nightlight ng actuator.
 
-Ang actuator ay isang **LED**, isang [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy ang kuryente dito. Ito ay isang digital actuator na may 2 estado, bukas at sarado. Ang pagpapadala ng halaga na 1 ay magpapailaw sa LED, at 0 ay magpapapatay dito. Ito ay isang panlabas na Grove actuator at kailangang ikonekta sa Wio Terminal.
+Ang actuator ay isang **LED**, isang [diyodong naglalabas ng liwanag](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy dito ang kuryente. Isa itong digital actuator na may 2 estado: bukas at patay. Kapag nagpadala ng halagang 1, bubukas ang LED; kapag 0 naman, mamamatay ito. Isa itong panlabas na Grove actuator at kailangang ikonekta sa Wio Terminal.
 
-Ang lohika ng nightlight sa pseudo-code ay:
+Ganito ang lohika ng nightlight sa pseudo-code:
 
 ```output
 Check the light level.
@@ -20,7 +20,7 @@ Otherwise
 
 ### Ikonekta ang LED
 
-Ang Grove LED ay may module na may iba't ibang LED, na nagbibigay-daan sa iyo na pumili ng kulay.
+May kasamang iba’t ibang LED ang Grove LED module, kaya maaari mong piliin ang kulay.
 
 #### Gawain - ikonekta ang LED
 
@@ -28,41 +28,41 @@ Ikonekta ang LED.
 
 ![Isang Grove LED](../../../../../translated_images/tl/grove-led.6c853be93f473cf2.webp)
 
-1. Pumili ng paborito mong LED at ipasok ang mga paa nito sa dalawang butas sa LED module.
+1. Piliin ang paborito mong LED at ipasok ang mga paa nito sa dalawang butas ng LED module.
 
-    Ang mga LED ay light-emitting diodes, at ang mga diode ay mga elektronikong aparato na maaaring magdala ng kuryente sa isang direksyon lamang. Nangangahulugan ito na ang LED ay kailangang ikonekta nang tama, kung hindi, hindi ito gagana.
+    Ang mga LED ay mga diyodong naglalabas ng liwanag, at ang mga diode ay mga elektronikong aparatong dinadaluyan lang ng kuryente sa iisang direksiyon. Ibig sabihin, kailangang ikonekta ang LED sa tamang direksiyon; kung hindi, hindi ito gagana.
 
-    Ang isa sa mga paa ng LED ay ang positibong pin, ang isa naman ay ang negatibong pin. Ang LED ay hindi perpektong bilog, at medyo patag sa isang gilid. Ang medyo patag na gilid ay ang negatibong pin. Kapag ikinonekta mo ang LED sa module, tiyaking ang pin sa bilog na gilid ay konektado sa socket na may markang **+** sa labas ng module, at ang patag na gilid ay konektado sa socket na mas malapit sa gitna ng module.
+    Positibo ang isang paa ng LED, at negatibo naman ang isa pa. Hindi eksaktong bilog ang LED at bahagya itong mas patag sa isang panig. Ang bahagyang mas patag na panig ang negatibong paa. Kapag ikinonekta mo ang LED sa module, tiyaking nakakonekta ang paa sa may bilugang panig sa socket na may markang **+** sa panlabas na bahagi ng module, at nakakonekta naman ang patag na panig sa socket na mas malapit sa gitna ng module.
 
-1. Ang LED module ay may spin button na nagbibigay-daan sa iyo na kontrolin ang liwanag. I-turn ito nang todo pataas sa simula sa pamamagitan ng pag-ikot nito pakanan gamit ang maliit na Phillips head screwdriver.
+1. May spin button ang LED module na nagbibigay-daan para makontrol mo ang liwanag nito. Para magsimula, itaas ito nang husto sa pamamagitan ng pagpihit nito nang pakaliwa hanggang sa dulo gamit ang maliit na Phillips screwdriver.
 
-1. Ipasok ang isang dulo ng Grove cable sa socket ng LED module. Ito ay papasok lamang sa isang direksyon.
+1. Ipasok ang isang dulo ng Grove cable sa socket ng LED module. Iisang direksiyon lang ang puwedeng pagpasukan nito.
 
-1. Kapag ang Wio Terminal ay hindi nakakonekta sa iyong computer o iba pang power supply, ikonekta ang kabilang dulo ng Grove cable sa kanang bahagi ng Grove socket sa Wio Terminal habang tinitingnan mo ang screen. Ito ang socket na pinakamalayo sa power button.
+1. Habang hindi nakakonekta ang Wio Terminal sa iyong computer o sa iba pang pinagmumulan ng kuryente, ikonekta ang kabilang dulo ng Grove cable sa kanang Grove socket ng Wio Terminal kapag nakaharap ka sa screen. Ito ang socket na pinakamalayo sa power button.
 
-    > 💁 Ang kanang Grove socket ay maaaring gamitin sa analog o digital sensors at actuators. Ang kaliwang socket ay para sa I2C at digital sensors at actuators lamang. Ang I2C ay tatalakayin sa susunod na aralin.
+    > 💁 Maaaring gamitin ang kanang Grove socket para sa mga analog o digital sensor at actuator. Ang kaliwang socket ay para sa I<sup>2</sup>C at mga digital sensor at actuator lang. Tatalakayin ang I<sup>2</sup>C sa susunod na aralin.
 
-![Ang Grove LED na nakakonekta sa kanang socket](../../../../../translated_images/tl/wio-led.265a1897e72d7f21.webp)
+![Nakakonekta ang Grove LED sa kanang socket](../../../../../translated_images/tl/wio-led.265a1897e72d7f21.webp)
 
 ## I-program ang nightlight
 
-Ang nightlight ay maaari nang i-program gamit ang built-in na light sensor at ang Grove LED.
+Maaari nang i-program ang nightlight gamit ang built-in na light sensor at Grove LED.
 
 ### Gawain - i-program ang nightlight
 
 I-program ang nightlight.
 
-1. Buksan ang nightlight project sa VS Code na ginawa mo sa nakaraang bahagi ng assignment.
+1. Buksan sa VS Code ang nightlight project na ginawa mo sa naunang bahagi ng gawaing ito
 
-1. Idagdag ang sumusunod na linya sa ibaba ng `setup` function:
+1. Idagdag ang sumusunod na linya sa dulo ng `setup` function:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Ang linyang ito ay nagko-configure sa pin na ginagamit upang makipag-ugnayan sa LED sa pamamagitan ng Grove port.
+    Kinokontrol ng linyang ito ang pin na ginagamit para makipag-ugnayan sa LED sa pamamagitan ng Grove port.
 
-    Ang `D0` pin ay ang digital pin para sa kanang Grove socket. Ang pin na ito ay itinakda sa `OUTPUT`, nangangahulugang ito ay konektado sa actuator at ang data ay isusulat sa pin.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
 1. Idagdag ang sumusunod na code kaagad bago ang `delay` sa loop function:
 
@@ -77,13 +77,13 @@ I-program ang nightlight.
     }
     ```
 
-    Ang code na ito ay sinusuri ang `light` value. Kung ito ay mas mababa sa 300, nagpapadala ito ng `HIGH` value sa `D0` digital pin. Ang `HIGH` ay may halagang 1, na nagpapailaw sa LED. Kung ang liwanag ay mas mataas o katumbas ng 300, isang `LOW` value na 0 ang ipinapadala sa pin, na nagpapapatay sa LED.
+    Sinusuri ng code na ito ang halaga ng `light` value. Kung mas mababa ito sa 300, nagpapadala ito ng halagang `HIGH` sa `D0` digital pin. Ang `HIGH` ay halagang 1 na nagbubukas sa LED. Kung ang liwanag ay katumbas o mas mataas sa 300, ipinapadala sa pin ang halagang `LOW` 0, na pinapatay ang LED.
 
-    > 💁 Kapag nagpapadala ng digital values sa actuators, ang LOW value ay 0v, at ang HIGH value ay ang max na boltahe para sa device. Para sa Wio Terminal, ang HIGH voltage ay 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Ikonekta muli ang Wio Terminal sa iyong computer, at i-upload ang bagong code tulad ng ginawa mo dati.
+1. Ikonekta muli ang Wio Terminal sa iyong computer at i-upload ang bagong code gaya ng ginawa mo kanina.
 
-1. Ikonekta ang Serial Monitor. Ang mga light values ay ipapakita sa terminal.
+1. Ikonekta ang Serial Monitor. Ipapakita sa terminal ang mga halaga ng liwanag.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ I-program ang nightlight.
     Light value: 344
     ```
 
-1. Takpan at alisin ang takip sa light sensor. Mapapansin mo kung paano iilaw ang LED kapag ang light level ay 300 o mas mababa, at mamamatay kapag ang light level ay mas mataas sa 300.
+1. Takpan at alisan ng takip ang light sensor. Pansinin kung paano umiilaw ang LED kapag 300 o mas mababa ang antas ng liwanag, at namamatay kapag higit sa 300 ang antas ng liwanag.
 
-![Ang LED na nakakonekta sa WIO na nagbubukas at nagsasara habang nagbabago ang light level](../../../../../images/wio-running-assignment-1-1.gif)
+![Nakakonekta ang LED sa WIO at bumubukas at namamatay ito habang nagbabago ang antas ng liwanag](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Makikita mo ang code na ito sa [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Tagumpay ang iyong nightlight program!
+😀 Matagumpay ang iyong nightlight program!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

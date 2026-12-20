@@ -1,29 +1,29 @@
-# Luokittele kuva - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Luokittele kuva – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Tässä oppitunnin osassa lähetät kameran ottaman kuvan Custom Vision -palveluun luokiteltavaksi.
+Tässä oppitunnin osassa lähetät kameralla otetun kuvan Custom Vision -palveluun luokiteltavaksi.
 
-## Lähetä kuvia Custom Vision -palveluun
+## Kuvien lähettäminen Custom Visioniin
 
-Custom Vision -palvelulla on Python SDK, jota voit käyttää kuvien luokitteluun.
+Custom Vision -palvelussa on Python-SDK, jonka avulla voit luokitella kuvia.
 
-### Tehtävä - lähetä kuvia Custom Vision -palveluun
+### Tehtävä – kuvien lähettäminen Custom Visioniin
 
-1. Avaa `fruit-quality-detector`-kansio VS Codessa. Jos käytät virtuaalista IoT-laitetta, varmista, että virtuaaliympäristö on käynnissä terminaalissa.
+1. Avaa `fruit-quality-detector` kansio VS Codessa. Jos käytät virtuaalista IoT-laitetta, varmista, että virtuaaliympäristö on käynnissä päätteessä.
 
-1. Python SDK kuvien lähettämiseen Custom Vision -palveluun on saatavilla Pip-pakettina. Asenna se seuraavalla komennolla:
+1. Python-SDK kuvien lähettämiseen Custom Visioniin on saatavilla Pip-pakettina. Asenna se seuraavalla komennolla:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Lisää seuraavat import-lauseet `app.py`-tiedoston alkuun:
+1. Lisää seuraavat import-lauseet tiedoston `app.py` yläosaan:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Tämä tuo mukaan joitakin moduuleja Custom Vision -kirjastoista: yhden autentikointia varten ennusteen avaimella ja toisen, joka tarjoaa ennusteklienssin luokan Custom Vision -kutsuja varten.
+    Tämä tuo käyttöön joitakin Custom Vision -kirjastojen moduuleja: yhden ennusteavaimella tunnistautumiseen ja toisen ennusteasiakasluokan tarjoamiseen, jolla voidaan kutsua Custom Visionia.
 
 1. Lisää seuraava koodi tiedoston loppuun:
 
@@ -32,9 +32,9 @@ Custom Vision -palvelulla on Python SDK, jota voit käyttää kuvien luokitteluu
     prediction_key = '<prediction key>'
     ```
 
-    Korvaa `<prediction_url>` URL-osoitteella, jonka kopioit aiemmin tämän oppitunnin *Prediction URL* -valintaikkunasta. Korvaa `<prediction key>` ennusteen avaimella, jonka kopioit samasta valintaikkunasta.
+    Korvaa `<prediction_url>` URL-osoitteella, jonka kopioit aiemmin tämän oppitunnin *Ennusteen URL-osoite* -valintaikkunasta. Korvaa `<prediction key>` samasta valintaikkunasta kopioimallasi ennusteavaimella.
 
-1. *Prediction URL* -valintaikkunan antama ennusteen URL on suunniteltu käytettäväksi suoraan REST-päätepistettä kutsuttaessa. Python SDK käyttää URL-osoitteen osia eri paikoissa. Lisää seuraava koodi hajottaaksesi URL-osoitteen tarvittaviin osiin:
+1. Ennusteen URL-osoite, joka annettiin *Ennusteen URL-osoite* -valintaikkunassa, on tarkoitettu käytettäväksi suoraan REST-päätepistettä kutsuttaessa. Python-SDK käyttää URL-osoitteen osia eri kohdissa. Lisää seuraava koodi URL-osoitteen jakamiseksi tarvittaviin osiin:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,25 +43,25 @@ Custom Vision -palvelulla on Python SDK, jota voit käyttää kuvien luokitteluu
     iteration_name = parts[9]
     ```
 
-    Tämä jakaa URL-osoitteen, poimien päätepisteen `https://<location>.api.cognitive.microsoft.com`, projektin tunnuksen ja julkaistun iteraation nimen.
+    Tämä jakaa URL-osoitteen osiin ja poimii päätepisteen `https://<location>.api.cognitive.microsoft.com`, projektitunnuksen ja julkaistun iteraation nimen.
 
-1. Luo ennustekohde suorittamaan ennuste seuraavalla koodilla:
+1. Luo ennusteen suorittava ennustajaolio seuraavalla koodilla:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` käärii ennusteen avaimen. Näitä käytetään sitten luomaan ennusteklienssi-objekti, joka osoittaa päätepisteeseen.
+    Luokka `prediction_credentials` kapseloi ennusteavaimen. Näitä käytetään sitten päätepisteeseen osoittavan ennusteasiakasolion luomiseen.
 
-1. Lähetä kuva Custom Vision -palveluun seuraavalla koodilla:
+1. Lähetä kuva Custom Visioniin seuraavalla koodilla:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Tämä palauttaa kuvan alkuun ja lähettää sen ennusteklienssille.
+    Tämä siirtää kuvan takaisin alkuun ja lähettää sen sitten ennusteasiakkaalle.
 
 1. Näytä lopuksi tulokset seuraavalla koodilla:
 
@@ -70,11 +70,11 @@ Custom Vision -palvelulla on Python SDK, jota voit käyttää kuvien luokitteluu
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Tämä käy läpi kaikki palautetut ennusteet ja näyttää ne terminaalissa. Palautetut todennäköisyydet ovat liukulukuja välillä 0-1, missä 0 tarkoittaa 0 %:n mahdollisuutta täsmätä tunnisteeseen ja 1 tarkoittaa 100 %:n mahdollisuutta.
+    Tämä käy läpi kaikki palautetut ennusteet ja näyttää ne päätteessä. Palautetut todennäköisyydet ovat liukulukuja väliltä 0–1: arvo 0 tarkoittaa 0 prosentin ja arvo 1 100 prosentin todennäköisyyttä sille, että kuva vastaa tunnistetta.
 
-    > 💁 Kuvanluokittelijat palauttavat prosenttiosuudet kaikille käytetyille tunnisteille. Jokaisella tunnisteella on todennäköisyys, että kuva vastaa kyseistä tunnistetta.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Suorita koodisi, kun kamerasi osoittaa hedelmään, sopivaan kuvaan tai hedelmään, joka näkyy verkkokamerassasi, jos käytät virtuaalista IoT-laitteistoa. Näet tulosteen konsolissa:
+1. Suorita koodi niin, että kamerasi osoittaa hedelmiä tai sopivaa kuvajoukkoa. Jos käytät virtuaalista IoT-laitteistoa, voit myös näyttää hedelmiä verkkokameralle. Tulokset näkyvät konsolissa:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Custom Vision -palvelulla on Python SDK, jota voit käyttää kuvien luokitteluu
     unripe: 43.16%
     ```
 
-    Voit nähdä otetun kuvan ja nämä arvot **Predictions**-välilehdellä Custom Vision -palvelussa.
+    Näet otetun kuvan ja nämä arvot Custom Visionin **Ennusteet** -välilehdellä.
 
-    ![Banaani Custom Vision -palvelussa, ennustettu kypsäksi 56,8 % ja raaksi 43,1 %](../../../../../translated_images/fi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/fi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
 > 💁 Löydät tämän koodin [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) tai [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) -kansiosta.
 
-😀 Hedelmän laadun luokittelijaohjelmasi onnistui!
+😀 Hedelmän laatua luokitteleva ohjelmasi toimii onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

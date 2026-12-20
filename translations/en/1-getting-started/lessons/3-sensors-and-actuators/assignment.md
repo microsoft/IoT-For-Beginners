@@ -6,17 +6,12 @@ This lesson covered sensors and actuators. Research and describe one sensor and 
 
 * What it does
 * The electronics/hardware used inside
-* Whether it is analog or digital
-* The units and range of inputs or measurements
+* Is it analog or digital
+* What the units and range of inputs or measurements is
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Describe a sensor | Described a sensor with detailed information for all 4 sections listed above. | Described a sensor, but only provided details for 2-3 of the sections above. | Described a sensor, but only provided details for 1 of the sections above. |
-| Describe an actuator | Described an actuator with detailed information for all 4 sections listed above. | Described an actuator, but only provided details for 2-3 of the sections above. | Described an actuator, but only provided details for 1 of the sections above. |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Describe a sensor | Described a sensor including with details for all 4 sections listed above. | Described a sensor, but was only able to provide 2-3 of the sections above | Described a sensor, but was only able to provide 1 of the sections above |
+| Describe an actuator | Described an actuator including with details for all 4 sections listed above. | Described an actuator, but was only able to provide 2-3 of the sections above | Described an actuator, but was only able to provide 1 of the sections above |

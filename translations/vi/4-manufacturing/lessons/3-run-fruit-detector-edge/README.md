@@ -1,121 +1,121 @@
-# Chạy trình phát hiện trái cây của bạn trên thiết bị biên
+# Chạy trình phát hiện trái cây của bạn ở biên
 
-![Tóm tắt bài học bằng sketchnote](../../../../../translated_images/vi/lesson-17.bc333c3c35ba8e42.webp)
+![Tổng quan bài học bằng hình vẽ ghi chú](../../../../../translated_images/vi/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote bởi [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
+> Hình vẽ ghi chú của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
 
-Video này cung cấp cái nhìn tổng quan về việc chạy các bộ phân loại hình ảnh trên các thiết bị IoT, chủ đề được đề cập trong bài học này.
+Video này tổng quan về cách chạy bộ phân loại hình ảnh trên các thiết bị IoT, chủ đề được đề cập trong bài học này.
 
 [![Custom Vision AI trên Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Câu hỏi trước bài giảng
+## Bài trắc nghiệm trước bài học
 
-[Câu hỏi trước bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Bài trắc nghiệm trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Giới thiệu
 
-Trong bài học trước, bạn đã sử dụng bộ phân loại hình ảnh của mình để phân loại trái cây chín và chưa chín, gửi một hình ảnh được chụp bởi camera trên thiết bị IoT của bạn qua internet đến một dịch vụ đám mây. Những cuộc gọi này mất thời gian, tốn chi phí và tùy thuộc vào loại dữ liệu hình ảnh bạn đang sử dụng, có thể gây ra các vấn đề về quyền riêng tư.
+Trong bài học trước, bạn đã dùng bộ phân loại hình ảnh để phân loại trái cây chín và chưa chín, gửi hình ảnh được camera trên thiết bị IoT của bạn chụp qua Internet đến một dịch vụ đám mây. Những lần gọi này mất thời gian, tốn tiền và tùy thuộc vào loại dữ liệu hình ảnh bạn sử dụng, có thể ảnh hưởng đến quyền riêng tư.
 
-Trong bài học này, bạn sẽ học cách chạy các mô hình học máy (ML) trên thiết bị biên - trên các thiết bị IoT hoạt động trong mạng nội bộ của bạn thay vì trên đám mây. Bạn sẽ tìm hiểu lợi ích và hạn chế của điện toán biên so với điện toán đám mây, cách triển khai mô hình AI của bạn lên thiết bị biên và cách truy cập nó từ thiết bị IoT của bạn.
+Trong bài học này, bạn sẽ tìm hiểu cách chạy các mô hình học máy (ML) ở biên — trên các thiết bị IoT chạy trong mạng riêng của bạn thay vì trên đám mây. Bạn sẽ tìm hiểu những lợi ích và hạn chế của điện toán biên so với điện toán đám mây, cách triển khai mô hình AI của bạn lên biên và cách truy cập mô hình đó từ thiết bị IoT.
 
 Trong bài học này, chúng ta sẽ đề cập đến:
 
-* [Điện toán biên](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Đăng ký một thiết bị IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Cài đặt một thiết bị IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Xuất mô hình của bạn](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Chuẩn bị container của bạn để triển khai](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Triển khai container của bạn](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sử dụng thiết bị IoT Edge của bạn](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Điện toán biên](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Đăng ký thiết bị IoT Edge](#register-an-iot-edge-device)
+* [Thiết lập thiết bị IoT Edge](#set-up-an-iot-edge-device)
+* [Xuất mô hình của bạn](#export-your-model)
+* [Chuẩn bị vùng chứa để triển khai](#prepare-your-container-for-deployment)
+* [Triển khai vùng chứa](#deploy-your-container)
+* [Sử dụng thiết bị IoT Edge](#use-your-iot-edge-device)
 
 ## Điện toán biên
 
-Điện toán biên liên quan đến việc sử dụng các máy tính để xử lý dữ liệu IoT gần nhất có thể với nơi dữ liệu được tạo ra. Thay vì xử lý dữ liệu trên đám mây, nó được chuyển đến biên của đám mây - mạng nội bộ của bạn.
+Điện toán biên là việc xử lý dữ liệu IoT bằng máy tính ở gần nơi dữ liệu được tạo ra nhất có thể. Thay vì xử lý trên đám mây, việc xử lý được chuyển đến biên của đám mây — mạng nội bộ của bạn.
 
-![Sơ đồ kiến trúc hiển thị các dịch vụ internet trên đám mây và các thiết bị IoT trên mạng nội bộ](../../../../../translated_images/vi/cloud-without-edge.b4da641f6022c95e.webp)
+![Sơ đồ kiến trúc thể hiện các dịch vụ Internet trên đám mây và các thiết bị IoT trong mạng cục bộ](../../../../../translated_images/vi/cloud-without-edge.b4da641f6022c95e.webp)
 
-Trong các bài học trước, bạn đã có các thiết bị thu thập dữ liệu và gửi dữ liệu đến đám mây để phân tích, chạy các hàm serverless hoặc mô hình AI trên đám mây.
+Trong các bài học trước, bạn đã có các thiết bị thu thập dữ liệu và gửi dữ liệu lên đám mây để phân tích, chạy các hàm không máy chủ hoặc mô hình AI trên đám mây.
 
-![Sơ đồ kiến trúc hiển thị các thiết bị IoT trên mạng nội bộ kết nối với các thiết bị biên, và các thiết bị biên này kết nối với đám mây](../../../../../translated_images/vi/cloud-with-edge.1e26462c62c126fe.webp)
+![Sơ đồ kiến trúc thể hiện các thiết bị IoT trong mạng cục bộ kết nối với các thiết bị biên, và các thiết bị biên đó kết nối với đám mây](../../../../../translated_images/vi/cloud-with-edge.1e26462c62c126fe.webp)
 
-Điện toán biên liên quan đến việc chuyển một số dịch vụ đám mây ra khỏi đám mây và lên các máy tính chạy trên cùng mạng với các thiết bị IoT, chỉ giao tiếp với đám mây khi cần thiết. Ví dụ, bạn có thể chạy các mô hình AI trên các thiết bị biên để phân tích độ chín của trái cây, và chỉ gửi phân tích trở lại đám mây, chẳng hạn như số lượng trái cây chín so với chưa chín.
+Điện toán biên là việc chuyển một số dịch vụ đám mây khỏi đám mây sang các máy tính chạy trên cùng mạng với thiết bị IoT, chỉ giao tiếp với đám mây khi cần. Ví dụ: bạn có thể chạy các mô hình AI trên thiết bị biên để phân tích độ chín của trái cây và chỉ gửi dữ liệu phân tích trở lại đám mây, chẳng hạn như số lượng trái cây chín so với chưa chín.
 
-✅ Hãy suy nghĩ về các ứng dụng IoT mà bạn đã xây dựng cho đến nay. Những phần nào của chúng có thể được chuyển đến thiết bị biên?
+✅ Hãy nghĩ về các ứng dụng IoT bạn đã xây dựng cho đến nay. Những phần nào của chúng có thể được chuyển ra biên?
 
 ### Ưu điểm
 
-Các ưu điểm của điện toán biên bao gồm:
+Ưu điểm của điện toán biên là:
 
-1. **Tốc độ** - điện toán biên lý tưởng cho dữ liệu nhạy cảm về thời gian vì các hành động được thực hiện trên cùng mạng với thiết bị, thay vì thực hiện các cuộc gọi qua internet. Điều này cho phép tốc độ cao hơn vì mạng nội bộ có thể chạy nhanh hơn đáng kể so với kết nối internet, với dữ liệu di chuyển khoảng cách ngắn hơn nhiều.
+1. **Tốc độ** - điện toán biên phù hợp với dữ liệu nhạy cảm về thời gian vì các hành động được thực hiện trên cùng mạng với thiết bị, thay vì phải gọi qua Internet. Điều này giúp đạt tốc độ cao hơn, vì mạng nội bộ có thể chạy nhanh hơn đáng kể so với kết nối Internet và dữ liệu chỉ phải di chuyển một quãng đường ngắn hơn nhiều.
 
-    > 💁 Mặc dù cáp quang được sử dụng cho kết nối internet cho phép dữ liệu di chuyển với tốc độ ánh sáng, dữ liệu vẫn cần thời gian để di chuyển vòng quanh thế giới đến các nhà cung cấp đám mây. Ví dụ, nếu bạn gửi dữ liệu từ châu Âu đến các dịch vụ đám mây ở Mỹ, sẽ mất ít nhất 28ms để dữ liệu vượt qua Đại Tây Dương qua cáp quang, chưa kể thời gian để đưa dữ liệu đến cáp quang, chuyển đổi từ tín hiệu điện sang ánh sáng và ngược lại ở phía bên kia, sau đó từ cáp quang đến nhà cung cấp đám mây.
+    > 💁 Mặc dù cáp quang được sử dụng cho kết nối Internet cho phép dữ liệu truyền đi với tốc độ ánh sáng, dữ liệu vẫn có thể mất thời gian để đi vòng quanh thế giới đến các nhà cung cấp dịch vụ đám mây. Ví dụ: nếu bạn gửi dữ liệu từ châu Âu đến các dịch vụ đám mây ở Hoa Kỳ, dữ liệu cần ít nhất 28ms để đi qua Đại Tây Dương trong cáp quang, chưa tính thời gian để dữ liệu đến cáp xuyên Đại Tây Dương, chuyển đổi từ tín hiệu điện sang tín hiệu ánh sáng rồi chuyển ngược lại ở đầu bên kia, sau đó đi từ cáp quang đến nhà cung cấp dịch vụ đám mây.
 
-    Điện toán biên cũng yêu cầu ít lưu lượng mạng hơn, giảm nguy cơ dữ liệu của bạn bị chậm lại do tắc nghẽn trên băng thông hạn chế của kết nối internet.
+    Điện toán biên cũng cần ít lưu lượng mạng hơn, giảm nguy cơ dữ liệu của bạn bị chậm lại do tắc nghẽn trên băng thông hạn chế của kết nối Internet.
 
-1. **Khả năng truy cập từ xa** - điện toán biên hoạt động khi bạn có kết nối hạn chế hoặc không có kết nối, hoặc kết nối quá đắt để sử dụng liên tục. Ví dụ, khi làm việc trong các khu vực thảm họa nhân đạo nơi cơ sở hạ tầng bị hạn chế, hoặc ở các quốc gia đang phát triển.
+1. **Khả năng truy cập từ xa** - điện toán biên hoạt động khi bạn có kết nối hạn chế hoặc không có kết nối, hoặc khi chi phí kết nối liên tục quá cao. Ví dụ: khi làm việc ở những khu vực xảy ra thảm họa nhân đạo, nơi cơ sở hạ tầng còn hạn chế, hoặc ở các quốc gia đang phát triển.
 
-1. **Chi phí thấp hơn** - việc thu thập, lưu trữ, phân tích dữ liệu và kích hoạt hành động trên thiết bị biên giảm việc sử dụng các dịch vụ đám mây, điều này có thể giảm chi phí tổng thể của ứng dụng IoT của bạn. Gần đây đã có sự gia tăng các thiết bị được thiết kế cho điện toán biên, chẳng hạn như các bảng tăng tốc AI như [Jetson Nano từ NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), có thể chạy các khối lượng công việc AI bằng phần cứng dựa trên GPU trên các thiết bị có giá dưới 100 USD.
+1. **Chi phí thấp hơn** - thực hiện việc thu thập, lưu trữ và phân tích dữ liệu cũng như kích hoạt hành động trên thiết bị biên giúp giảm mức sử dụng dịch vụ đám mây, từ đó có thể giảm tổng chi phí cho ứng dụng IoT của bạn. Gần đây, các thiết bị được thiết kế cho điện toán biên ngày càng phổ biến, chẳng hạn như các bo mạch tăng tốc AI như [Jetson Nano của NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), có thể chạy các tác vụ AI bằng phần cứng dựa trên GPU trên những thiết bị có giá dưới$100.
 
-1. **Quyền riêng tư và bảo mật** - với điện toán biên, dữ liệu ở lại trên mạng của bạn và không được tải lên đám mây. Điều này thường được ưu tiên cho thông tin nhạy cảm và nhận dạng cá nhân, đặc biệt vì dữ liệu không cần được lưu trữ sau khi đã được phân tích, điều này giảm đáng kể nguy cơ rò rỉ dữ liệu. Ví dụ bao gồm dữ liệu y tế và cảnh quay từ camera an ninh.
+1. **Quyền riêng tư và bảo mật** - với điện toán biên, dữ liệu vẫn nằm trong mạng của bạn và không được tải lên đám mây. Cách này thường được ưu tiên đối với thông tin nhạy cảm và thông tin nhận dạng cá nhân, đặc biệt vì dữ liệu không cần được lưu trữ sau khi phân tích, giúp giảm đáng kể nguy cơ rò rỉ dữ liệu. Ví dụ gồm dữ liệu y tế và cảnh quay từ camera an ninh.
 
-1. **Xử lý các thiết bị không an toàn** - nếu bạn có các thiết bị với các lỗ hổng bảo mật đã biết mà bạn không muốn kết nối trực tiếp với mạng hoặc internet của mình, bạn có thể kết nối chúng với một mạng riêng biệt thông qua một thiết bị IoT Edge làm cổng. Thiết bị biên này sau đó cũng có thể có kết nối với mạng rộng hơn của bạn hoặc internet, và quản lý luồng dữ liệu qua lại.
+1. **Xử lý các thiết bị không an toàn** - nếu bạn có các thiết bị có lỗ hổng bảo mật đã biết mà bạn không muốn kết nối trực tiếp với mạng hoặc Internet, bạn có thể kết nối chúng với một mạng riêng, cùng với một thiết bị IoT Edge cổng kết nối. Thiết bị biên này cũng có thể kết nối với mạng rộng hơn hoặc Internet, đồng thời quản lý luồng dữ liệu theo cả hai chiều.
 
-1. **Hỗ trợ các thiết bị không tương thích** - nếu bạn có các thiết bị không thể kết nối với IoT Hub, ví dụ như các thiết bị chỉ có thể kết nối bằng kết nối HTTP hoặc chỉ có Bluetooth, bạn có thể sử dụng một thiết bị IoT Edge làm thiết bị cổng, chuyển tiếp các tin nhắn đến IoT Hub.
+1. **Hỗ trợ các thiết bị không tương thích** - nếu bạn có các thiết bị không thể kết nối với IoT Hub, chẳng hạn như thiết bị chỉ có thể kết nối bằng HTTP hoặc chỉ có Bluetooth để kết nối, bạn có thể dùng thiết bị IoT Edge làm thiết bị cổng kết nối để chuyển tiếp thông báo đến IoT Hub.
 
-✅ Nghiên cứu thêm: Những ưu điểm khác của điện toán biên có thể là gì?
+✅ Hãy tìm hiểu thêm: Điện toán biên còn có những ưu điểm nào khác?
 
 ### Nhược điểm
 
-Có những nhược điểm của điện toán biên, nơi mà đám mây có thể là lựa chọn ưu tiên:
+Điện toán biên cũng có những nhược điểm khiến đám mây có thể là lựa chọn phù hợp hơn:
 
-1. **Quy mô và tính linh hoạt** - điện toán đám mây có thể điều chỉnh theo nhu cầu mạng và dữ liệu trong thời gian thực bằng cách thêm hoặc giảm các máy chủ và tài nguyên khác. Để thêm nhiều máy tính biên yêu cầu thêm thiết bị thủ công.
+1. **Khả năng mở rộng và tính linh hoạt** - điện toán đám mây có thể điều chỉnh theo nhu cầu mạng và dữ liệu theo thời gian thực bằng cách tăng hoặc giảm số lượng máy chủ và các tài nguyên khác. Để bổ sung thêm máy tính biên, bạn cần tự thêm thiết bị theo cách thủ công.
 
-1. **Độ tin cậy và khả năng phục hồi** - điện toán đám mây cung cấp nhiều máy chủ thường ở nhiều địa điểm để dự phòng và khôi phục thảm họa. Để có cùng mức độ dự phòng trên thiết bị biên yêu cầu đầu tư lớn và nhiều công việc cấu hình.
+1. **Độ tin cậy và khả năng phục hồi** - điện toán đám mây cung cấp nhiều máy chủ, thường ở nhiều địa điểm, để dự phòng và khôi phục sau thảm họa. Để đạt mức dự phòng tương tự ở biên cần đầu tư lớn và thực hiện nhiều công việc cấu hình.
 
-1. **Bảo trì** - các nhà cung cấp dịch vụ đám mây cung cấp bảo trì hệ thống và cập nhật.
+1. **Bảo trì** - các nhà cung cấp dịch vụ đám mây đảm nhiệm việc bảo trì và cập nhật hệ thống.
 
-✅ Nghiên cứu thêm: Những nhược điểm khác của điện toán biên có thể là gì?
+✅ Hãy tìm hiểu thêm: Điện toán biên còn có những nhược điểm nào khác?
 
-Những nhược điểm thực sự là đối lập với các ưu điểm của việc sử dụng đám mây - bạn phải tự xây dựng và quản lý các thiết bị này, thay vì dựa vào chuyên môn và quy mô của các nhà cung cấp đám mây.
+Nhược điểm của điện toán biên thực sự trái ngược với ưu điểm của việc sử dụng đám mây — bạn phải tự xây dựng và quản lý các thiết bị này thay vì dựa vào chuyên môn và quy mô của các nhà cung cấp dịch vụ đám mây.
 
-Một số rủi ro được giảm thiểu bởi chính bản chất của điện toán biên. Ví dụ, nếu bạn có một thiết bị biên chạy trong một nhà máy thu thập dữ liệu từ máy móc, bạn không cần phải nghĩ về một số kịch bản khôi phục thảm họa. Nếu nhà máy mất điện, bạn không cần một thiết bị biên dự phòng vì các máy móc tạo ra dữ liệu mà thiết bị biên xử lý cũng sẽ không có điện.
+Một số rủi ro được giảm thiểu nhờ chính đặc tính của điện toán biên. Ví dụ: nếu bạn có một thiết bị biên trong nhà máy để thu thập dữ liệu từ máy móc, bạn không cần cân nhắc một số tình huống khôi phục sau thảm họa. Nếu nhà máy bị mất điện thì bạn không cần thiết bị biên dự phòng, vì các máy móc tạo ra dữ liệu mà thiết bị biên xử lý cũng sẽ mất điện.
 
-Đối với các hệ thống IoT, bạn thường muốn một sự kết hợp giữa điện toán đám mây và điện toán biên, tận dụng từng dịch vụ dựa trên nhu cầu của hệ thống, khách hàng và người bảo trì.
+Đối với các hệ thống IoT, bạn thường sẽ muốn kết hợp điện toán đám mây và điện toán biên, tận dụng từng dịch vụ tùy theo nhu cầu của hệ thống, khách hàng và những người bảo trì hệ thống.
 
 ## Azure IoT Edge
 
 ![Logo Azure IoT Edge](../../../../../translated_images/vi/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge là một dịch vụ có thể giúp bạn chuyển các khối lượng công việc ra khỏi đám mây và đến thiết bị biên. Bạn thiết lập một thiết bị làm thiết bị biên, và từ đám mây bạn có thể triển khai mã lên thiết bị biên đó. Điều này cho phép bạn kết hợp khả năng của đám mây và thiết bị biên.
+Azure IoT Edge là một dịch vụ có thể giúp bạn chuyển khối lượng công việc từ đám mây ra biên. Bạn thiết lập một thiết bị làm thiết bị biên, rồi triển khai mã lên thiết bị biên đó từ đám mây. Điều này cho phép bạn kết hợp các khả năng của đám mây và biên.
 
-> 🎓 *Khối lượng công việc* là thuật ngữ chỉ bất kỳ dịch vụ nào thực hiện một loại công việc nào đó, chẳng hạn như các mô hình AI, ứng dụng hoặc các hàm serverless.
+> 🎓 *Khối lượng công việc* là thuật ngữ chỉ bất kỳ dịch vụ nào thực hiện một loại công việc nào đó, chẳng hạn như mô hình AI, ứng dụng hoặc hàm không máy chủ.
 
-Ví dụ, bạn có thể huấn luyện một bộ phân loại hình ảnh trên đám mây, sau đó từ đám mây triển khai nó lên một thiết bị biên. Thiết bị IoT của bạn sau đó gửi hình ảnh đến thiết bị biên để phân loại, thay vì gửi hình ảnh qua internet. Nếu bạn cần triển khai một phiên bản mới của mô hình, bạn có thể huấn luyện nó trên đám mây và sử dụng IoT Edge để cập nhật mô hình trên thiết bị biên với phiên bản mới của bạn.
+Ví dụ: bạn có thể huấn luyện bộ phân loại hình ảnh trên đám mây, rồi triển khai bộ phân loại đó từ đám mây lên một thiết bị biên. Sau đó, thiết bị IoT gửi hình ảnh đến thiết bị biên để phân loại, thay vì gửi hình ảnh qua Internet. Nếu cần triển khai phiên bản mới của mô hình, bạn có thể huấn luyện mô hình trên đám mây rồi dùng IoT Edge để cập nhật mô hình trên thiết bị biên lên phiên bản mới.
 
-> 🎓 Phần mềm được triển khai lên IoT Edge được gọi là *module*. Theo mặc định, IoT Edge chạy các module giao tiếp với IoT Hub, chẳng hạn như các module `edgeAgent` và `edgeHub`. Khi bạn triển khai một bộ phân loại hình ảnh, nó được triển khai như một module bổ sung.
+> 🎓 Phần mềm được triển khai lên IoT Edge được gọi là *mô-đun*. Theo mặc định, IoT Edge chạy các mô-đun giao tiếp với IoT Hub, chẳng hạn như mô-đun `edgeAgent` và `edgeHub` . Khi bạn triển khai bộ phân loại hình ảnh, bộ phân loại này sẽ được triển khai dưới dạng một mô-đun bổ sung.
 
-IoT Edge được tích hợp vào IoT Hub, vì vậy bạn có thể quản lý các thiết bị biên bằng cùng một dịch vụ mà bạn sẽ sử dụng để quản lý các thiết bị IoT, với cùng mức độ bảo mật.
+IoT Edge được tích hợp vào IoT Hub, vì vậy bạn có thể quản lý các thiết bị biên bằng cùng dịch vụ dùng để quản lý thiết bị IoT, với cùng mức độ bảo mật.
 
-IoT Edge chạy mã từ *container* - các ứng dụng tự chứa được chạy cách ly với các ứng dụng khác trên máy tính của bạn. Khi bạn chạy một container, nó hoạt động như một máy tính riêng biệt chạy bên trong máy tính của bạn, với phần mềm, dịch vụ và ứng dụng riêng của nó. Hầu hết thời gian, các container không thể truy cập bất cứ thứ gì trên máy tính của bạn trừ khi bạn chọn chia sẻ, chẳng hạn như một thư mục với container. Container sau đó cung cấp các dịch vụ thông qua một cổng mở mà bạn có thể kết nối hoặc cung cấp cho mạng của mình.
+IoT Edge chạy mã từ *các vùng chứa* - các ứng dụng độc lập chạy tách biệt với những ứng dụng khác trên máy tính của bạn. Khi chạy một vùng chứa, nó hoạt động như một máy tính riêng bên trong máy tính của bạn, với phần mềm, dịch vụ và ứng dụng riêng. Phần lớn thời gian, các vùng chứa không thể truy cập bất kỳ thứ gì trên máy tính của bạn, trừ khi bạn chọn chia sẻ những thứ như một thư mục với vùng chứa. Sau đó, vùng chứa cung cấp các dịch vụ thông qua một cổng mở để bạn có thể kết nối hoặc mở cổng đó cho mạng của mình.
 
-![Một yêu cầu web được chuyển hướng đến một container](../../../../../translated_images/vi/container-web-browser.4ee81dd4f0d8838c.webp)
+![Yêu cầu web được chuyển hướng đến một vùng chứa](../../../../../translated_images/vi/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Ví dụ, bạn có thể có một container với một trang web chạy trên cổng 80, cổng HTTP mặc định, và sau đó bạn có thể cung cấp nó từ máy tính của mình cũng trên cổng 80.
+Ví dụ: bạn có thể chạy một trang web trong vùng chứa trên cổng 80, cổng HTTP mặc định, rồi mở cổng 80 trên máy tính của mình để truy cập trang web đó.
 
-✅ Nghiên cứu thêm: Đọc thêm về container và các dịch vụ như Docker hoặc Moby.
+✅ Hãy tìm hiểu thêm: Đọc về vùng chứa và các dịch vụ như Docker hoặc Moby.
 
-Bạn có thể sử dụng Custom Vision để tải xuống các bộ phân loại hình ảnh và triển khai chúng dưới dạng container, hoặc chạy trực tiếp trên thiết bị hoặc triển khai qua IoT Edge. Khi chúng đang chạy trong một container, chúng có thể được truy cập bằng cùng REST API như phiên bản đám mây, nhưng với endpoint trỏ đến thiết bị biên đang chạy container.
+Bạn có thể dùng Custom Vision để tải các bộ phân loại hình ảnh xuống và triển khai chúng dưới dạng vùng chứa, chạy trực tiếp trên thiết bị hoặc triển khai thông qua IoT Edge. Khi chạy trong vùng chứa, chúng có thể được truy cập bằng cùng REST API như phiên bản đám mây, nhưng điểm cuối sẽ trỏ đến thiết bị Edge đang chạy vùng chứa.
 
-## Đăng ký một thiết bị IoT Edge
+## Đăng ký thiết bị IoT Edge
 
-Để sử dụng một thiết bị IoT Edge, nó cần được đăng ký trong IoT Hub.
+Để sử dụng thiết bị IoT Edge, thiết bị đó cần được đăng ký trong IoT Hub.
 
-### Nhiệm vụ - đăng ký một thiết bị IoT Edge
+### Tác vụ - đăng ký thiết bị IoT Edge
 
-1. Tạo một IoT Hub trong nhóm tài nguyên `fruit-quality-detector`. Đặt cho nó một tên duy nhất dựa trên `fruit-quality-detector`.
+1. Tạo một IoT Hub trong nhóm tài nguyên `fruit-quality-detector` resource group. Đặt cho nó một tên duy nhất dựa trên `fruit-quality-detector`.
 
-1. Đăng ký một thiết bị IoT Edge có tên `fruit-quality-detector-edge` trong IoT Hub của bạn. Lệnh để làm điều này tương tự như lệnh được sử dụng để đăng ký một thiết bị không phải biên, ngoại trừ bạn cần thêm cờ `--edge-enabled`.
+1. Đăng ký một thiết bị IoT Edge có tên `fruit-quality-detector-edge` trong IoT Hub của bạn. Lệnh thực hiện việc này tương tự lệnh dùng để đăng ký thiết bị không phải Edge, ngoại trừ việc bạn truyền cờ `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Bạn có thể sử dụng Custom Vision để tải xuống các bộ phân lo
                                       --hub-name <hub_name>
     ```
 
-    Thay `<hub_name>` bằng tên của IoT Hub của bạn.
+    Thay `<hub_name>` bằng tên IoT Hub của bạn.
 
-1. Lấy chuỗi kết nối cho thiết bị của bạn bằng lệnh sau:
+1. Lấy chuỗi kết nối của thiết bị bằng lệnh sau:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,90 +133,90 @@ Bạn có thể sử dụng Custom Vision để tải xuống các bộ phân lo
                                                       --hub-name <hub_name>
     ```
 
-    Thay `<hub_name>` bằng tên của IoT Hub của bạn.
+    Thay `<hub_name>` bằng tên IoT Hub của bạn.
 
-    Sao chép chuỗi kết nối được hiển thị trong đầu ra.
+    Take a copy of the connection string that is shown in the output.
 
-## Cài đặt một thiết bị IoT Edge
+## Thiết lập thiết bị IoT Edge
 
-Khi bạn đã tạo đăng ký thiết bị biên trong IoT Hub, bạn có thể cài đặt thiết bị biên.
+Sau khi tạo đăng ký thiết bị biên trong IoT Hub, bạn có thể thiết lập thiết bị biên.
 
-### Nhiệm vụ - Cài đặt và khởi động IoT Edge Runtime
+### Tác vụ - Cài đặt và khởi động IoT Edge Runtime
 
-**IoT Edge runtime chỉ chạy các container Linux.** Nó có thể chạy trên Linux hoặc trên Windows sử dụng các máy ảo Linux.
+**IoT Edge runtime chỉ chạy các vùng chứa Linux.** Có thể chạy IoT Edge runtime trên Linux hoặc trên Windows bằng máy ảo Linux.
 
-* Nếu bạn đang sử dụng Raspberry Pi làm thiết bị IoT của mình, thì nó chạy một phiên bản Linux được hỗ trợ và có thể lưu trữ IoT Edge runtime. Làm theo [hướng dẫn cài đặt Azure IoT Edge cho Linux trên tài liệu Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) để cài đặt IoT Edge và thiết lập chuỗi kết nối.
+* Nếu bạn dùng Raspberry Pi làm thiết bị IoT, thiết bị này chạy phiên bản Linux được hỗ trợ và có thể lưu trữ IoT Edge runtime. Hãy làm theo hướng dẫn [cài đặt Azure IoT Edge cho Linux trên Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) để cài đặt IoT Edge và thiết lập chuỗi kết nối.
 
-    > 💁 Nhớ rằng, Raspberry Pi OS là một biến thể của Debian Linux.
+    > 💁 Hãy nhớ rằng Raspberry Pi OS là một biến thể của Debian Linux.
 
-* Nếu bạn không sử dụng Raspberry Pi, nhưng có một máy tính Linux, bạn có thể chạy IoT Edge runtime. Làm theo [hướng dẫn cài đặt Azure IoT Edge cho Linux trên tài liệu Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) để cài đặt IoT Edge và thiết lập chuỗi kết nối.
+* Nếu không dùng Raspberry Pi mà có máy tính Linux, bạn có thể chạy IoT Edge runtime. Hãy làm theo hướng dẫn [cài đặt Azure IoT Edge cho Linux trên Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) để cài đặt IoT Edge và thiết lập chuỗi kết nối.
 
-* Nếu bạn đang sử dụng Windows, bạn có thể cài đặt IoT Edge runtime trong một máy ảo Linux bằng cách làm theo [phần cài đặt và khởi động IoT Edge runtime trong hướng dẫn triển khai module IoT Edge đầu tiên của bạn lên thiết bị Windows trên tài liệu Microsoft](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Bạn có thể dừng lại khi đến phần *Triển khai một module*.
+* Nếu dùng Windows, bạn có thể cài đặt IoT Edge runtime trong máy ảo Linux bằng cách làm theo phần [cài đặt và khởi động IoT Edge runtime trong hướng dẫn bắt đầu nhanh triển khai mô-đun IoT Edge đầu tiên lên thiết bị Windows trên Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Bạn có thể dừng khi đến phần *Triển khai mô-đun* .
 
-* Nếu bạn đang sử dụng macOS, bạn có thể tạo một máy ảo (VM) trên đám mây để sử dụng làm thiết bị IoT Edge của mình. Đây là các máy tính bạn có thể tạo trên đám mây và truy cập qua internet. Bạn có thể tạo một VM Linux có cài đặt IoT Edge. Làm theo [hướng dẫn tạo một máy ảo chạy IoT Edge](vm-iotedge.md) để biết cách thực hiện điều này.
+* Nếu dùng macOS, bạn có thể tạo một máy ảo (VM) trên đám mây để dùng làm thiết bị IoT Edge. Đây là những máy tính bạn có thể tạo trên đám mây và truy cập qua Internet. Bạn có thể tạo một máy ảo Linux đã cài đặt IoT Edge. Hãy làm theo hướng dẫn [tạo máy ảo chạy IoT Edge](vm-iotedge.md) để biết cách thực hiện.
 
 ## Xuất mô hình của bạn
 
-Để chạy bộ phân loại trên thiết bị biên, nó cần được xuất từ Custom Vision. Custom Vision có thể tạo hai loại mô hình - mô hình tiêu chuẩn và mô hình nhỏ gọn. Mô hình nhỏ gọn sử dụng các kỹ thuật khác nhau để giảm kích thước của mô hình, làm cho nó đủ nhỏ để tải xuống và triển khai trên các thiết bị IoT.
+Để chạy bộ phân loại ở biên, bạn cần xuất bộ phân loại đó từ Custom Vision. Custom Vision có thể tạo hai loại mô hình — mô hình tiêu chuẩn và mô hình gọn nhẹ. Mô hình gọn nhẹ sử dụng nhiều kỹ thuật khác nhau để giảm kích thước, giúp mô hình đủ nhỏ để tải xuống và triển khai trên các thiết bị IoT.
 
-Khi bạn tạo bộ phân loại hình ảnh, bạn đã sử dụng miền *Food*, một phiên bản của mô hình được tối ưu hóa để huấn luyện trên hình ảnh thực phẩm. Trong Custom Vision, bạn thay đổi miền của dự án của mình, sử dụng dữ liệu huấn luyện của bạn để huấn luyện một mô hình mới với miền mới. Tất cả các miền được Custom Vision hỗ trợ đều có sẵn dưới dạng tiêu chuẩn và nhỏ gọn.
+Khi tạo bộ phân loại hình ảnh, bạn đã dùng miền *Food* , một phiên bản mô hình được tối ưu hóa để huấn luyện bằng hình ảnh thực phẩm. Trong Custom Vision, bạn có thể thay đổi miền của dự án, dùng dữ liệu huấn luyện để huấn luyện một mô hình mới với miền mới. Tất cả các miền được Custom Vision hỗ trợ đều có phiên bản tiêu chuẩn và gọn nhẹ.
 
-### Nhiệm vụ - huấn luyện mô hình của bạn bằng miền Food (compact)
-1. Mở cổng Custom Vision tại [CustomVision.ai](https://customvision.ai) và đăng nhập nếu bạn chưa mở. Sau đó, mở dự án `fruit-quality-detector` của bạn.
+### Tác vụ - huấn luyện mô hình bằng miền Food (gọn nhẹ) domain
 
-1. Chọn nút **Settings** (biểu tượng ⚙).
+1. Mở cổng Custom Vision tại [CustomVision.ai](https://customvision.ai) và đăng nhập nếu bạn chưa mở sẵn. Sau đó mở `fruit-quality-detector` dự án của bạn.
 
-1. Trong danh sách *Domains*, chọn *Food (compact)*.
+1. Chọn nút **Settings** biểu tượng (biểu tượng ⚙)
 
-1. Dưới mục *Export Capabilities*, đảm bảo đã chọn *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. Trong danh sách *Domains* , chọn *Food (gọn nhẹ)*
 
-1. Ở cuối trang Settings, chọn **Save Changes**.
+1. Trong *Khả năng xuất*, đảm bảo *Các nền tảng cơ bản (Tensorflow, CoreML, ONNX, ...)* được chọn.
 
-1. Huấn luyện lại mô hình bằng nút **Train**, chọn *Quick training*.
+1. Ở cuối trang Settings, chọn **Lưu thay đổi**.
 
-### Nhiệm vụ - xuất mô hình của bạn
+1. Huấn luyện lại mô hình bằng nút **Train** và chọn *Huấn luyện nhanh*.
 
-Sau khi mô hình đã được huấn luyện, cần xuất nó dưới dạng container.
+### Nhiệm vụ - xuất mô hình
 
-1. Chọn tab **Performance**, và tìm phiên bản mới nhất của bạn đã được huấn luyện bằng compact domain.
+Sau khi mô hình được huấn luyện, cần xuất mô hình dưới dạng một container.
 
-1. Chọn nút **Export** ở trên cùng.
+1. Chọn thẻ **Hiệu suất** và tìm phiên bản mới nhất được huấn luyện bằng miền compact.
+
+1. Chọn nút **Xuất** ở phía trên.
 
 1. Chọn **DockerFile**, sau đó chọn phiên bản phù hợp với thiết bị edge của bạn:
 
-    * Nếu bạn đang chạy IoT Edge trên máy tính Linux, máy tính Windows hoặc máy ảo, chọn phiên bản *Linux*.
-    * Nếu bạn đang chạy IoT Edge trên Raspberry Pi, chọn phiên bản *ARM (Raspberry Pi 3)*.
+    * Nếu đang chạy IoT Edge trên máy tính Linux, máy tính Windows hoặc Máy ảo, hãy chọn phiên bản *Linux* .
+    * Nếu đang chạy IoT Edge trên Raspberry Pi, hãy chọn phiên bản *ARM (Raspberry Pi 3)* .
 
-    
-> 🎓 Docker là một trong những công cụ phổ biến nhất để quản lý container, và DockerFile là tập hợp các hướng dẫn về cách thiết lập container.
+    > 🎓 Docker là một trong những công cụ phổ biến nhất để quản lý container, còn DockerFile là tập hợp các hướng dẫn về cách thiết lập container.
 
-1. Chọn **Export** để Custom Vision tạo các tệp liên quan, sau đó chọn **Download** để tải chúng về dưới dạng tệp zip.
+1. Chọn **Xuất** để Custom Vision tạo các tệp phù hợp, sau đó **Tải xuống** để tải chúng xuống dưới dạng tệp zip.
 
-1. Lưu các tệp vào máy tính của bạn, sau đó giải nén thư mục.
+1. Lưu các tệp vào máy tính, sau đó giải nén thư mục.
 
-## Chuẩn bị container của bạn để triển khai
+## Chuẩn bị container để triển khai
 
-![Containers được xây dựng sau đó đẩy lên container registry, rồi triển khai từ container registry đến thiết bị edge bằng IoT Edge](../../../../../translated_images/vi/container-edge-flow.c246050dd60ceefd.webp)
+![Container được tạo rồi đẩy lên một sổ đăng ký container, sau đó được triển khai từ sổ đăng ký container đến thiết bị edge bằng IoT Edge](../../../../../translated_images/vi/container-edge-flow.c246050dd60ceefd.webp)
 
-Sau khi bạn đã tải xuống mô hình của mình, nó cần được xây dựng thành container, sau đó đẩy lên container registry - một vị trí trực tuyến nơi bạn có thể lưu trữ container. IoT Edge sau đó có thể tải container từ registry và đẩy nó đến thiết bị của bạn.
+Sau khi tải mô hình xuống, bạn cần đóng gói mô hình thành container rồi đẩy container lên sổ đăng ký container — một địa điểm trực tuyến để lưu trữ container. IoT Edge sau đó có thể tải container từ sổ đăng ký xuống và đưa lên thiết bị của bạn.
 
 ![Logo Azure Container Registry](../../../../../translated_images/vi/azure-container-registry-logo.09494206991d4b29.webp)
 
-Container registry mà bạn sẽ sử dụng cho bài học này là Azure Container Registry. Đây không phải là dịch vụ miễn phí, vì vậy để tiết kiệm chi phí, hãy đảm bảo [dọn dẹp dự án của bạn](../../../clean-up.md) sau khi hoàn thành.
+Sổ đăng ký container bạn sẽ dùng trong bài học này là Azure Container Registry. Đây không phải dịch vụ miễn phí, vì vậy để tiết kiệm chi phí, hãy nhớ [dọn dẹp dự án](../../../clean-up.md) khi hoàn tất.
 
-> 💁 Bạn có thể xem chi phí sử dụng Azure Container Registry trên [trang giá Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Bạn có thể xem chi phí sử dụng Azure Container Registry trên [trang định giá Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### Nhiệm vụ - cài đặt Docker
 
-Để xây dựng và triển khai bộ phân loại, bạn có thể cần cài đặt [Docker](https://www.docker.com/).
+Để tạo và triển khai bộ phân loại, bạn có thể cần cài đặt [Docker](https://www.docker.com/).
 
-Bạn chỉ cần làm điều này nếu bạn dự định xây dựng container từ một thiết bị khác với thiết bị mà bạn đã cài đặt IoT Edge - vì khi cài đặt IoT Edge, Docker đã được cài đặt cho bạn.
+Bạn chỉ cần làm việc này nếu định tạo container trên một thiết bị khác với thiết bị đã cài IoT Edge — Docker đã được cài đặt trong quá trình cài IoT Edge.
 
-1. Nếu bạn xây dựng container Docker trên một thiết bị khác với thiết bị IoT Edge của bạn, hãy làm theo hướng dẫn cài đặt Docker trên [trang cài đặt Docker](https://www.docker.com/products/docker-desktop) để cài đặt Docker Desktop hoặc Docker engine. Đảm bảo nó đang chạy sau khi cài đặt.
+1. Nếu tạo container Docker trên một thiết bị khác với thiết bị IoT Edge, hãy làm theo hướng dẫn cài đặt Docker trên [trang cài đặt Docker](https://www.docker.com/products/docker-desktop) để cài Docker Desktop hoặc Docker Engine. Đảm bảo Docker đang chạy sau khi cài đặt.
 
-### Nhiệm vụ - tạo tài nguyên container registry
+### Nhiệm vụ - tạo tài nguyên sổ đăng ký container
 
-1. Chạy lệnh sau từ Terminal hoặc command prompt để tạo tài nguyên Azure Container Registry:
+1. Chạy lệnh sau từ Terminal hoặc dấu nhắc lệnh để tạo tài nguyên Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -224,7 +224,7 @@ Bạn chỉ cần làm điều này nếu bạn dự định xây dựng contain
                   --name <Container registry name>
     ```
 
-    Thay thế `<Container registry name>` bằng một tên duy nhất cho container registry của bạn, chỉ sử dụng chữ cái và số. Dựa vào `fruitqualitydetector`. Tên này sẽ trở thành một phần của URL để truy cập container registry, vì vậy cần phải là duy nhất trên toàn cầu.
+    Thay `<Container registry name>` bằng một tên duy nhất cho sổ đăng ký container, chỉ dùng chữ cái và chữ số. Tên này có thể dựa trên `fruitqualitydetector`. Tên này sẽ trở thành một phần của URL dùng để truy cập sổ đăng ký container, nên phải là duy nhất trên toàn cầu.
 
 1. Đăng nhập vào Azure Container Registry bằng lệnh sau:
 
@@ -232,18 +232,18 @@ Bạn chỉ cần làm điều này nếu bạn dự định xây dựng contain
     az acr login --name <Container registry name>
     ```
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Thay `<Container registry name>` bằng tên bạn đã dùng cho sổ đăng ký container.
 
-1. Đặt container registry vào chế độ admin để bạn có thể tạo mật khẩu bằng lệnh sau:
+1. Đặt sổ đăng ký container ở chế độ quản trị để có thể tạo mật khẩu bằng lệnh sau:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Thay `<Container registry name>` bằng tên bạn đã dùng cho sổ đăng ký container.
 
-1. Tạo mật khẩu cho container registry của bạn bằng lệnh sau:
+1. Tạo mật khẩu cho sổ đăng ký container bằng lệnh sau:
 
     ```sh
      az acr credential renew --password-name password \
@@ -251,33 +251,33 @@ Bạn chỉ cần làm điều này nếu bạn dự định xây dựng contain
                              --name <Container registry name>
     ```
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Thay `<Container registry name>` bằng tên bạn đã dùng cho sổ đăng ký container.
 
-    Sao chép giá trị của `PASSWORD`, vì bạn sẽ cần nó sau này.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Nhiệm vụ - xây dựng container của bạn
+### Nhiệm vụ - tạo container
 
-Những gì bạn tải xuống từ Custom Vision là một DockerFile chứa các hướng dẫn về cách container nên được xây dựng, cùng với mã ứng dụng sẽ chạy bên trong container để lưu trữ mô hình Custom Vision của bạn, cùng với REST API để gọi nó. Bạn có thể sử dụng Docker để xây dựng một container được gắn thẻ từ DockerFile, sau đó đẩy nó lên container registry.
+Thứ bạn tải xuống từ Custom Vision là một DockerFile chứa các hướng dẫn về cách tạo container, cùng với mã ứng dụng sẽ chạy bên trong container để lưu trữ mô hình Custom Vision của bạn và một REST API để gọi mô hình. Bạn có thể dùng Docker để tạo container có thẻ từ DockerFile, sau đó đẩy container lên sổ đăng ký container.
 
-> 🎓 Container được gắn thẻ để xác định tên và phiên bản của chúng. Khi bạn cần cập nhật container, bạn có thể xây dựng nó với cùng thẻ nhưng phiên bản mới hơn.
+> 🎓 Container được gắn thẻ để xác định tên và phiên bản. Khi cần cập nhật container, bạn có thể tạo lại container với cùng thẻ nhưng phiên bản mới hơn.
 
-1. Mở terminal hoặc command prompt của bạn và điều hướng đến mô hình đã giải nén mà bạn đã tải xuống từ Custom Vision.
+1. Mở terminal hoặc dấu nhắc lệnh và chuyển đến thư mục mô hình đã giải nén mà bạn tải xuống từ Custom Vision.
 
-1. Chạy lệnh sau để xây dựng và gắn thẻ hình ảnh:
+1. Chạy lệnh sau để tạo và gắn thẻ cho image:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Thay thế `<platform>` bằng nền tảng mà container này sẽ chạy trên đó. Nếu bạn đang chạy IoT Edge trên Raspberry Pi, đặt giá trị này là `linux/armhf`, nếu không thì đặt là `linux/amd64`.
+    Thay `<platform>` bằng nền tảng mà container này sẽ chạy trên đó. Nếu chạy IoT Edge trên Raspberry Pi, hãy đặt giá trị này thành `linux/armhf`, nếu không thì đặt thành `linux/amd64`.
 
-    > 💁 Nếu bạn đang chạy lệnh này từ thiết bị mà bạn đang chạy IoT Edge, chẳng hạn như chạy từ Raspberry Pi của bạn, bạn có thể bỏ qua phần `--platform <platform>` vì nó mặc định là nền tảng hiện tại.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Nếu bạn đang chạy trên Linux hoặc Raspberry Pi OS, bạn có thể cần sử dụng `sudo` để chạy lệnh này.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker sẽ xây dựng hình ảnh, cấu hình tất cả phần mềm cần thiết. Hình ảnh sau đó sẽ được gắn thẻ là `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -315,19 +315,19 @@ Những gì bạn tải xuống từ Custom Vision là một DockerFile chứa c
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Nhiệm vụ - đẩy container của bạn lên container registry
+### Nhiệm vụ - đẩy container lên sổ đăng ký container
 
-1. Sử dụng lệnh sau để đẩy container của bạn lên container registry:
+1. Dùng lệnh sau để đẩy container lên sổ đăng ký container:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Thay `<Container registry name>` bằng tên bạn đã dùng cho sổ đăng ký container.
 
-    > 💁 Nếu bạn đang chạy Linux, bạn có thể cần sử dụng `sudo` để chạy lệnh này.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Container sẽ được đẩy lên container registry.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -345,14 +345,14 @@ Những gì bạn tải xuống từ Custom Vision là một DockerFile chứa c
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Để xác minh việc đẩy, bạn có thể liệt kê các container trong registry của mình bằng lệnh sau:
+1. Để xác minh thao tác đẩy, bạn có thể liệt kê các container trong sổ đăng ký bằng lệnh sau:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Thay thế `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình.
+    Thay `<Container registry name>` bằng tên bạn đã dùng cho sổ đăng ký container.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -363,9 +363,9 @@ Những gì bạn tải xuống từ Custom Vision là một DockerFile chứa c
 
     Bạn sẽ thấy bộ phân loại của mình được liệt kê trong kết quả.
 
-## Triển khai container của bạn
+## Triển khai container
 
-Container của bạn bây giờ có thể được triển khai đến thiết bị IoT Edge của bạn. Để triển khai, bạn cần định nghĩa một deployment manifest - một tài liệu JSON liệt kê các module sẽ được triển khai đến thiết bị edge.
+Giờ đây, container của bạn có thể được triển khai lên thiết bị IoT Edge. Để triển khai, bạn cần xác định một deployment manifest — tài liệu JSON liệt kê các mô-đun sẽ được triển khai lên thiết bị edge.
 
 ### Nhiệm vụ - tạo deployment manifest
 
@@ -442,13 +442,13 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
     }
     ```
 
-    > 💁 Bạn có thể tìm thấy tệp này trong thư mục [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Bạn có thể tìm thấy tệp này trong thư mục [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Thay thế ba trường hợp của `<Container registry name>` bằng tên bạn đã sử dụng cho container registry của mình. Một trường nằm trong phần module `ImageClassifier`, hai trường còn lại nằm trong phần `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Thay thế `<Container registry password>` trong phần `registryCredentials` bằng mật khẩu container registry của bạn.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Từ thư mục chứa deployment manifest của bạn, chạy lệnh sau:
+1. Từ thư mục chứa deployment manifest, chạy lệnh sau:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -456,17 +456,17 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
                             --hub-name <hub_name>
     ```
 
-    Thay thế `<hub_name>` bằng tên của IoT Hub của bạn.
+    Thay `<hub_name>` bằng tên IoT Hub của bạn.
 
-    Module bộ phân loại hình ảnh sẽ được triển khai đến thiết bị edge của bạn.
+    The image classifier module will be deployed to your edge device.
 
 ### Nhiệm vụ - xác minh bộ phân loại đang chạy
 
 1. Kết nối với thiết bị IoT Edge:
 
-    * Nếu bạn đang sử dụng Raspberry Pi để chạy IoT Edge, kết nối bằng ssh từ terminal của bạn hoặc qua phiên SSH từ xa trong VS Code.
-    * Nếu bạn đang chạy IoT Edge trong container Linux trên Windows, làm theo các bước trong [hướng dẫn xác minh cấu hình thành công](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) để kết nối với thiết bị IoT Edge.
-    * Nếu bạn đang chạy IoT Edge trên máy ảo, bạn có thể SSH vào máy bằng `adminUsername` và `password` bạn đã đặt khi tạo VM, và sử dụng địa chỉ IP hoặc tên DNS:
+    * Nếu dùng Raspberry Pi để chạy IoT Edge, hãy kết nối bằng SSH từ terminal hoặc qua phiên SSH từ xa trong VS Code
+    * Nếu chạy IoT Edge trong container Linux trên Windows, hãy làm theo các bước trong [hướng dẫn xác minh cấu hình thành công](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) để kết nối với thiết bị IoT Edge.
+    * Nếu chạy IoT Edge trên máy ảo, bạn có thể SSH vào máy bằng `adminUsername` và `password` mà bạn đã thiết lập khi tạo máy ảo, đồng thời dùng địa chỉ IP hoặc tên DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -478,17 +478,17 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Nhập mật khẩu của bạn khi được yêu cầu.
+        Nhập mật khẩu khi được yêu cầu
 
-1. Sau khi bạn đã kết nối, chạy lệnh sau để lấy danh sách các module IoT Edge:
+1. Sau khi kết nối, chạy lệnh sau để lấy danh sách các mô-đun IoT Edge:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Bạn có thể cần chạy lệnh này với `sudo`.
+    > 💁 Có thể bạn cần chạy lệnh này bằng `sudo`.
 
-    Bạn sẽ thấy các module đang chạy:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -498,13 +498,13 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Kiểm tra nhật ký cho module bộ phân loại hình ảnh bằng lệnh sau:
+1. Kiểm tra nhật ký của mô-đun Image classifier bằng lệnh sau:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Bạn có thể cần chạy lệnh này với `sudo`.
+    > 💁 Có thể bạn cần chạy lệnh này bằng `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -522,18 +522,18 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Nhiệm vụ - kiểm tra bộ phân loại hình ảnh
+### Nhiệm vụ - kiểm thử bộ phân loại hình ảnh
 
-1. Bạn có thể sử dụng CURL để kiểm tra bộ phân loại hình ảnh bằng địa chỉ IP hoặc tên máy của máy tính đang chạy IoT Edge agent. Tìm địa chỉ IP:
+1. Bạn có thể dùng CURL để kiểm thử bộ phân loại hình ảnh bằng địa chỉ IP hoặc tên máy chủ của máy tính đang chạy tác tử IoT Edge. Tìm địa chỉ IP:
 
-    * Nếu bạn đang trên cùng máy mà IoT Edge đang chạy, bạn có thể sử dụng `localhost` làm tên máy.
-    * Nếu bạn đang sử dụng VM, bạn có thể sử dụng địa chỉ IP hoặc tên DNS của VM.
+    * Nếu bạn đang dùng cùng máy tính chạy IoT Edge, bạn có thể dùng `localhost` làm tên máy chủ.
+    * Nếu đang dùng máy ảo, bạn có thể dùng địa chỉ IP hoặc tên DNS của máy ảo
     * Nếu không, bạn có thể lấy địa chỉ IP của máy đang chạy IoT Edge:
-      * Trên Windows 10, làm theo [hướng dẫn tìm địa chỉ IP của bạn](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Trên macOS, làm theo [hướng dẫn cách tìm địa chỉ IP trên Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Trên Linux, làm theo phần tìm địa chỉ IP riêng trong [hướng dẫn cách tìm địa chỉ IP trên Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * Trên Windows 10, hãy làm theo [hướng dẫn tìm địa chỉ IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Trên macOS, hãy làm theo [hướng dẫn tìm địa chỉ IP trên máy Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Trên Linux, hãy xem phần tìm địa chỉ IP riêng trong [hướng dẫn tìm địa chỉ IP trên Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Bạn có thể kiểm tra container với một tệp cục bộ bằng cách chạy lệnh curl sau:
+1. Bạn có thể kiểm thử container bằng một tệp cục bộ bằng cách chạy lệnh curl sau:
 
     ```sh
     curl --location \
@@ -542,9 +542,9 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
          --data-binary '@<file_Name>' 
     ```
 
-    Thay thế `<IP address or name>` bằng địa chỉ IP hoặc tên máy của máy tính đang chạy IoT Edge. Thay thế `<file_Name>` bằng tên của tệp để kiểm tra.
+    Thay `<IP address or name>` bằng địa chỉ IP hoặc tên máy chủ của máy tính đang chạy IoT Edge. Thay `<file_Name>` bằng tên tệp cần kiểm thử.
 
-    Bạn sẽ thấy kết quả dự đoán trong đầu ra:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -569,50 +569,52 @@ Container của bạn bây giờ có thể được triển khai đến thiết 
     }
     ```
 
-    > 💁 Không cần cung cấp khóa dự đoán ở đây, vì điều này không sử dụng tài nguyên Azure. Thay vào đó, bảo mật sẽ được cấu hình trên mạng nội bộ dựa trên nhu cầu bảo mật nội bộ, thay vì dựa vào endpoint công cộng và khóa API.
+    > 💁 Ở đây không cần cung cấp khóa dự đoán, vì thao tác này không sử dụng tài nguyên Azure. Thay vào đó, bảo mật sẽ được thiết lập trên mạng nội bộ dựa theo nhu cầu bảo mật nội bộ, thay vì dựa vào điểm cuối công khai và khóa API.
 
-## Sử dụng thiết bị IoT Edge của bạn
+## Sử dụng thiết bị IoT Edge
 
-Bây giờ bộ phân loại hình ảnh của bạn đã được triển khai đến thiết bị IoT Edge, bạn có thể sử dụng nó từ thiết bị IoT của mình.
+Giờ đây Image Classifier đã được triển khai lên thiết bị IoT Edge, bạn có thể sử dụng nó từ thiết bị IoT của mình.
 
-### Nhiệm vụ - sử dụng thiết bị IoT Edge của bạn
+### Nhiệm vụ - sử dụng thiết bị IoT Edge
 
 Làm theo hướng dẫn phù hợp để phân loại hình ảnh bằng bộ phân loại IoT Edge:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Máy tính đơn bảng - Raspberry Pi/Thiết bị IoT ảo](single-board-computer.md)
+* [Máy tính bo mạch đơn - Raspberry Pi/Thiết bị IoT ảo](single-board-computer.md)
 
 ### Huấn luyện lại mô hình
 
-Một trong những hạn chế của việc chạy bộ phân loại hình ảnh trên IoT Edge là chúng không được kết nối với dự án Custom Vision của bạn. Nếu bạn xem tab **Predictions** trong Custom Vision, bạn sẽ không thấy các hình ảnh đã được phân loại bằng bộ phân loại dựa trên Edge.
+Một nhược điểm của việc chạy bộ phân loại hình ảnh trên IoT Edge là chúng không được kết nối với dự án Custom Vision của bạn. Nếu xem thẻ **Dự đoán** trong Custom Vision, bạn sẽ không thấy những hình ảnh đã được phân loại bằng bộ phân loại chạy trên Edge.
 
-Đây là hành vi mong đợi - hình ảnh không được gửi lên cloud để phân loại, vì vậy chúng sẽ không có sẵn trên cloud. Một trong những lợi ích của việc sử dụng IoT Edge là quyền riêng tư, đảm bảo rằng hình ảnh không rời khỏi mạng của bạn, lợi ích khác là khả năng làm việc offline, không phụ thuộc vào việc tải lên hình ảnh khi thiết bị không có kết nối internet. Hạn chế là cải thiện mô hình của bạn - bạn sẽ cần triển khai một cách khác để lưu trữ hình ảnh có thể được phân loại lại thủ công để cải thiện và huấn luyện lại bộ phân loại hình ảnh.
+Đây là hành vi được mong đợi — hình ảnh không được gửi lên đám mây để phân loại, vì vậy chúng sẽ không có sẵn trên đám mây. Một ưu điểm của IoT Edge là quyền riêng tư, đảm bảo hình ảnh không rời khỏi mạng của bạn; một ưu điểm khác là có thể làm việc ngoại tuyến, không cần tải hình ảnh lên khi thiết bị không có kết nối Internet. Nhược điểm là việc cải thiện mô hình — bạn cần triển khai một cách khác để lưu trữ hình ảnh, sau đó có thể phân loại lại chúng theo cách thủ công nhằm cải thiện và huấn luyện lại bộ phân loại hình ảnh.
 
-✅ Hãy suy nghĩ về cách tải lên hình ảnh để huấn luyện lại bộ phân loại.
+✅ Hãy nghĩ cách tải hình ảnh lên để huấn luyện lại bộ phân loại.
 
 ---
 
 ## 🚀 Thử thách
 
-Chạy các mô hình AI trên thiết bị edge có thể nhanh hơn so với trên cloud - khoảng cách mạng ngắn hơn. Tuy nhiên, chúng cũng có thể chậm hơn vì phần cứng chạy mô hình có thể không mạnh bằng cloud.
+Chạy mô hình AI trên thiết bị edge có thể nhanh hơn chạy trên đám mây vì chặng truyền qua mạng ngắn hơn. Tuy nhiên, cũng có thể chậm hơn vì phần cứng chạy mô hình có thể không mạnh bằng đám mây.
 
-Hãy thực hiện một số phép đo thời gian và so sánh xem việc gọi đến thiết bị edge của bạn nhanh hơn hay chậm hơn so với gọi đến cloud? Hãy suy nghĩ về các lý do giải thích sự khác biệt, hoặc không có sự khác biệt. Nghiên cứu các cách để chạy mô hình AI nhanh hơn trên edge bằng phần cứng chuyên dụng.
+Hãy đo thời gian và so sánh xem lời gọi đến thiết bị edge nhanh hay chậm hơn lời gọi đến đám mây. Hãy nghĩ về các lý do giải thích sự khác biệt, hoặc việc không có khác biệt. Tìm hiểu các cách chạy mô hình AI trên edge nhanh hơn bằng phần cứng chuyên dụng.
 
-## Câu hỏi sau bài giảng
+## Câu đố sau bài học
 
-[Câu hỏi sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Câu đố sau bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Ôn tập & Tự học
+## Ôn tập & tự học
 
-* Đọc thêm về container trên [trang ảo hóa cấp hệ điều hành trên Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Tìm hiểu thêm về điện toán biên, với trọng tâm là cách 5G có thể giúp mở rộng điện toán biên trong [bài viết về điện toán biên là gì và tại sao nó quan trọng? trên NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Tìm hiểu thêm về việc chạy các dịch vụ AI trên IoT Edge bằng cách xem [tập học cách sử dụng Azure IoT Edge trên một dịch vụ AI được xây dựng sẵn trên Edge để phát hiện ngôn ngữ trong Learn Live trên Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Đọc thêm về container trên [trang ảo hóa cấp hệ điều hành trên Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization)
+* Đọc thêm về điện toán edge, đặc biệt là cách 5G có thể giúp mở rộng điện toán edge trong [bài viết Điện toán edge là gì và tại sao nó quan trọng? trên NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Tìm hiểu thêm về cách chạy dịch vụ AI trong IoT Edge qua tập [tìm hiểu cách dùng Azure IoT Edge với dịch vụ AI dựng sẵn trên Edge để nhận diện ngôn ngữ trong chương trình Learn Live trên Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Bài tập
 
-[Chạy các dịch vụ khác trên biên](assignment.md)
+[Chạy các dịch vụ khác trên edge](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

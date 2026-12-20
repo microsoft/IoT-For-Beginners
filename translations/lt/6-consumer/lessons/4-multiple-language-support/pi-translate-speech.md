@@ -1,49 +1,49 @@
-# Išversti kalbą - Raspberry Pi
+# Kalbos vertimas – Raspberry Pi
 
-Šioje pamokos dalyje rašysite kodą, skirtą tekstui versti naudojant vertimo paslaugą.
+Šioje pamokos dalyje parašysite kodą, kuris verčia tekstą naudodamas vertimo paslaugą.
 
-## Konvertuokite tekstą į kalbą naudodami vertimo paslaugą
+## Teksto vertimas naudojant vertimo paslaugą
 
-Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudoti Vertėjo paslaugą, kad išverstumėte tekstą, sugeneruotą kalbos į tekstą paslaugos, ir atsakymo tekstą. Ši paslauga turi REST API, kurią galite naudoti tekstui versti.
+Kalbos paslaugos REST API nepalaiko tiesioginio vertimo. Vietoj to galite naudoti vertimo paslaugą, kad išverstumėte kalbos pavertimo tekstu paslaugos sugeneruotą tekstą ir ištarto atsakymo tekstą. Ši paslauga turi REST API, kurią galite naudoti tekstui versti.
 
-### Užduotis - naudokite vertėjo išteklius tekstui versti
+### Užduotis – naudokite vertimo išteklių tekstui versti
 
-1. Jūsų išmanusis laikmatis turės nustatytas 2 kalbas - serverio kalbą, kuri buvo naudojama LUIS mokymui (ta pati kalba taip pat naudojama pranešimams vartotojui kurti), ir vartotojo kalbą. Atnaujinkite `language` kintamąjį, kad jis atitiktų kalbą, kuria kalbės vartotojas, ir pridėkite naują kintamąjį, pavadintą `server_language`, kuris nurodys kalbą, naudotą LUIS mokymui:
+1. Jūsų išmaniajame laikmatyje bus nustatytos 2 kalbos – serverio, kuri buvo naudota LUIS mokyti (ta pati kalba taip pat naudojama pranešimams, kuriuos sakysite naudotojui, kurti), ir naudotojo kalba. Atnaujinkite `language` kintamąjį, kad jame būtų nurodyta naudotojo kalba, ir pridėkite naują kintamąjį, pavadintą `server_language` kalbai, kuria buvo mokytas LUIS, nurodyti:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Pakeiskite `<user language>` į kalbos lokalės pavadinimą, kuria kalbėsite, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
+    Pakeiskite `<user language>` kalbos, kuria kalbėsite, lokalės pavadinimu, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
 
-    Pakeiskite `<server language>` į lokalės pavadinimą, naudotą LUIS mokymui.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Palaikomų kalbų ir jų lokalės pavadinimų sąrašą galite rasti [Microsoft dokumentacijoje apie kalbų ir balsų palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jei nekalbate keliomis kalbomis, galite naudoti tokias paslaugas kaip [Bing Translate](https://www.bing.com/translator) arba [Google Translate](https://translate.google.com), kad išverstumėte iš savo pageidaujamos kalbos į pasirinktą kalbą. Šios paslaugos taip pat gali atkurti išverstą tekstą kaip garsą.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Pavyzdžiui, jei LUIS mokote anglų kalba, bet norite naudoti prancūzų kalbą kaip vartotojo kalbą, galite išversti sakinius, tokius kaip „nustatykite 2 minučių ir 27 sekundžių laikmatį“, iš anglų į prancūzų kalbą naudodami Bing Translate, tada naudokite mygtuką **Klausyti vertimo**, kad įrašytumėte vertimą į mikrofoną.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Mygtukas „Klausyti vertimo“ Bing Translate](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
 
-1. Pridėkite vertėjo API raktą po `speech_api_key`:
+1. Po `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Pakeiskite `<key>` į savo vertėjo paslaugos ištekliaus API raktą.
+    Pakeiskite `<key>` savo vertimo paslaugos ištekliaus API raktu.
 
-1. Virš `say` funkcijos apibrėžkite `translate_text` funkciją, kuri išvers tekstą iš serverio kalbos į vartotojo kalbą:
+1. Virš `say` funkcijos apibrėžkite `translate_text` funkciją, kuri išvers tekstą iš serverio kalbos į naudotojo kalbą:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Šiai funkcijai perduodamos pradinė ir tikslinė kalbos - jūsų programa turi konvertuoti iš vartotojo kalbos į serverio kalbą, kai atpažįstama kalba, ir iš serverio kalbos į vartotojo kalbą, kai pateikiamas atsakymas.
+    Kalbos, iš kurios verčiama, ir kalbos, į kurią verčiama, pavadinimai perduodami šiai funkcijai. Atpažindama kalbą jūsų programa turi versti iš naudotojo kalbos į serverio kalbą, o pateikdama sakytinį atsakymą – iš serverio kalbos į naudotojo kalbą.
 
-1. Šios funkcijos viduje apibrėžkite URL ir antraštes REST API užklausai:
+1. Šios funkcijos viduje apibrėžkite REST API iškvietimo URL ir antraštes:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
     }
     ```
 
-    Šios API URL nėra specifinis vietovei, vietovė perduodama kaip antraštė. API raktas naudojamas tiesiogiai, todėl, skirtingai nei kalbos paslaugoje, nereikia gauti prieigos žetono iš žetonų išdavimo API.
+    Šios API URL nepriklauso nuo vietos – vieta perduodama antraštėje. API raktas naudojamas tiesiogiai, todėl, kitaip nei naudojant kalbos paslaugą, nereikia gauti prieigos rakto iš prieigos raktų išdaviklio API.
 
-1. Po to apibrėžkite parametrus ir užklausos turinį:
+1. Po tuo apibrėžkite iškvietimo parametrus ir turinį:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
     }]
     ```
 
-    `params` apibrėžia parametrus, perduodamus API užklausai, nurodant pradinę ir tikslinę kalbas. Ši užklausa išvers tekstą iš pradinės kalbos į tikslinę kalbą.
+    Elementas `params` apibrėžia API iškvietimui perduodamus parametrus – kalbas, iš kurių ir į kurias verčiama. Šis iškvietimas išvers tekstą iš `from` kalbos į `to` kalbą.
 
-    `body` nurodo tekstą, kurį reikia išversti. Tai yra masyvas, nes vienoje užklausoje galima išversti kelis teksto blokus.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Atlikite REST API užklausą ir gaukite atsakymą:
+1. Iškvieskite REST API ir gaukite atsakymą:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Atsakymas yra JSON masyvas, kuriame yra vienas elementas su vertimais. Šis elementas turi masyvą su visų `body` perduotų elementų vertimais.
+    Gautas atsakymas yra JSON masyvas, kurio viename elemente pateikti vertimai. Šiame elemente yra masyvas su visų turinyje perduotų elementų vertimais.
 
     ```json
     [
@@ -95,13 +95,13 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
     ]
     ```
 
-1. Grąžinkite pirmojo masyvo elemento pirmojo vertimo `test` savybę:
+1. Grąžinkite `test` savybę iš pirmojo masyvo elemento pirmojo vertimo:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Atnaujinkite `while True` ciklą, kad išverstų tekstą iš `convert_speech_to_text` funkcijos iš vartotojo kalbos į serverio kalbą:
+1. Atnaujinkite `while True` ciklą, kad iškvietimo tekstas būtų išverstas į `convert_speech_to_text` iš naudotojo kalbos į serverio kalbą:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
         device_client.send_message(message)
     ```
 
-    Šis kodas taip pat išspausdina pradinę ir išverstą teksto versijas konsolėje.
+    Šis kodas konsolėje taip pat išveda pradinę ir išverstą teksto versijas.
 
-1. Atnaujinkite `say` funkciją, kad išverstų tekstą iš serverio kalbos į vartotojo kalbą:
+1. Atnaujinkite `say` funkciją, kad sakomas tekstas būtų išverstas iš serverio kalbos į naudotojo kalbą:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
         play_speech(speech)
     ```
 
-    Šis kodas taip pat išspausdina pradinę ir išverstą teksto versijas konsolėje.
+    Šis kodas konsolėje taip pat išveda pradinę ir išverstą teksto versijas.
 
-1. Paleiskite savo kodą. Įsitikinkite, kad jūsų funkcijų programa veikia, ir paprašykite laikmačio vartotojo kalba, kalbėdami ta kalba patys arba naudodami vertimo programėlę.
+1. Paleiskite kodą. Įsitikinkite, kad jūsų funkcijų programa veikia, ir paprašykite nustatyti laikmatį naudotojo kalba – patys kalbėkite ta kalba arba naudokite vertimo programėlę.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ Kalbos paslaugos REST API nepalaiko tiesioginių vertimų, tačiau galite naudot
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Dėl skirtingų sakinių formuluočių skirtingomis kalbomis galite gauti vertimus, kurie šiek tiek skiriasi nuo pavyzdžių, kuriuos pateikėte LUIS. Jei taip nutinka, pridėkite daugiau pavyzdžių į LUIS, pertreniruokite ir vėl paskelbkite modelį.
+    > 💁 Kadangi skirtingose kalbose tą patį dalyką galima pasakyti skirtingai, vertimai gali šiek tiek skirtis nuo LUIS pateiktų pavyzdžių. Jei taip nutiktų, pridėkite daugiau pavyzdžių prie LUIS, iš naujo išmokykite modelį ir paskelbkite jį iš naujo.
 
-> 💁 Šį kodą galite rasti [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) aplanke.
+> 💁 Šį kodą rasite aplanke [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Jūsų daugiakalbis laikmatis buvo sėkmingas!
+😀 Jūsų daugiakalbė laikmačio programa sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,37 @@
-# Publiceer temperatuur - Wio Terminal
+# Temperatuur publiceren - Wio Terminal
 
-In dit deel van de les ga je de temperatuurwaarden die door de Wio Terminal worden gedetecteerd publiceren via MQTT, zodat ze later kunnen worden gebruikt om GDD te berekenen.
+In dit deel van de les publiceer je de temperatuurwaarden die door de Wio Terminal zijn gedetecteerd via MQTT, zodat je ze later kunt gebruiken om GDD te berekenen.
 
-## Publiceer de temperatuur
+## De temperatuur publiceren
 
-Zodra de temperatuur is gemeten, kan deze via MQTT worden gepubliceerd naar een 'server'-code die de waarden leest en opslaat, klaar om te worden gebruikt voor een GDD-berekening. Microcontrollers lezen standaard geen tijd van het internet en houden de tijd niet bij met een real-time klok. Het apparaat moet hiervoor worden geprogrammeerd, ervan uitgaande dat het over de benodigde hardware beschikt.
+Zodra de temperatuur is uitgelezen, kan deze via MQTT worden gepubliceerd naar code op een 'server'. Die code leest de waarden en slaat ze op, zodat ze klaarstaan voor een GDD-berekening. Microcontrollers halen niet standaard de tijd van internet op en houden de tijd niet bij met een realtimeklok. Het apparaat moet hiervoor worden geprogrammeerd, ervan uitgaande dat het over de benodigde hardware beschikt.
 
-Om het eenvoudiger te maken voor deze les, wordt de tijd niet samen met de sensorgegevens verzonden. In plaats daarvan kan de tijd later door de servercode worden toegevoegd wanneer deze de berichten ontvangt.
+Om het voor deze les eenvoudig te houden, wordt de tijd niet met de sensorgegevens meegestuurd. De servercode kan de tijd later toevoegen wanneer deze de berichten ontvangt.
 
-### Taak
+### Opdracht
 
 Programmeer het apparaat om de temperatuurgegevens te publiceren.
 
-1. Open het `temperature-sensor` Wio Terminal-project.
+1. Open het `temperature-sensor` Wio Terminal-project
 
-1. Herhaal de stappen die je in les 4 hebt uitgevoerd om verbinding te maken met MQTT en telemetrie te verzenden. Je zult dezelfde openbare Mosquitto-broker gebruiken.
+1. Herhaal de stappen uit les 4 om verbinding te maken met MQTT en telemetrie te verzenden. Je gebruikt dezelfde openbare Mosquitto-broker.
 
     De stappen hiervoor zijn:
 
-    - Voeg de Seeed WiFi- en MQTT-bibliotheken toe aan het `.ini`-bestand.
-    - Voeg het configuratiebestand en de code toe om verbinding te maken met WiFi.
-    - Voeg de code toe om verbinding te maken met de MQTT-broker.
-    - Voeg de code toe om telemetrie te publiceren.
+    - Voeg de Seeed WiFi- en MQTT-bibliotheken toe aan het `.ini` bestand
+    - Voeg het configuratiebestand en de code toe om verbinding te maken met WiFi
+    - Voeg de code toe om verbinding te maken met de MQTT-broker
+    - Voeg de code toe om telemetrie te publiceren
 
-    > ⚠️ Raadpleeg de [instructies voor verbinding maken met MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) en de [instructies voor het verzenden van telemetrie](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) uit les 4 indien nodig.
+    > ⚠️ Raadpleeg indien nodig de [instructies voor verbinding maken met MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) en de [instructies voor het verzenden van telemetrie](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) uit les 4.
 
-1. Zorg ervoor dat de `CLIENT_NAME` in het `config.h`-headerbestand dit project weerspiegelt:
+1. Zorg ervoor dat de `CLIENT_NAME` in het `config.h` headerbestand dit project weerspiegelt:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Voor de telemetrie, in plaats van een lichtwaarde te verzenden, stuur je de temperatuurwaarde die is gemeten door de DHT-sensor in een eigenschap in het JSON-document genaamd `temperature` door de `loop`-functie in `main.cpp` te wijzigen:
+1. Verzend voor de telemetrie niet langer een lichtwaarde, maar verzend de temperatuurwaarde die van de DHT-sensor is uitgelezen in een eigenschap van het JSON-document met de naam `temperature` door de `loop` functie in `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,13 +41,13 @@ Programmeer het apparaat om de temperatuurgegevens te publiceren.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. De temperatuurwaarde hoeft niet vaak te worden gemeten - deze verandert niet veel in korte tijd. Stel daarom de `delay` in de `loop`-functie in op 10 minuten:
+1. De temperatuur hoeft niet vaak te worden uitgelezen: in korte tijd verandert deze niet veel. Stel daarom de `delay` in de `loop` functie in op 10 minuten:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 De `delay`-functie neemt de tijd in milliseconden, dus om het gemakkelijker te maken wordt de waarde doorgegeven als het resultaat van een berekening. 1.000ms in een seconde, 60s in een minuut, dus 10 x (60s in een minuut) x (1000ms in een seconde) geeft een vertraging van 10 minuten.
+    > 💁 De `delay` functie gebruikt tijd in milliseconden. Om de waarde gemakkelijker af te lezen, wordt deze daarom als resultaat van een berekening doorgegeven. Er zijn 1.000 ms in een seconde en 60 s in een minuut, dus 10 x (60 s in een minuut) x (1.000 ms in een seconde) geeft een vertraging van 10 minuten.
 
 1. Upload dit naar je Wio Terminal en gebruik de seriële monitor om te zien hoe de temperatuur naar de MQTT-broker wordt verzonden.
 
@@ -63,11 +63,13 @@ Programmeer het apparaat om de temperatuurgegevens te publiceren.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Je kunt deze code vinden in de [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) map.
+> 💁 Je vindt deze code in de map [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Je hebt de temperatuur succesvol gepubliceerd als telemetrie vanaf je apparaat.
+😀 Je hebt de temperatuur met succes als telemetrie vanaf je apparaat gepubliceerd.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

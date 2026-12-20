@@ -1,62 +1,62 @@
 # 控制繼電器 - Raspberry Pi
 
-在本課程中，您將在 Raspberry Pi 上添加一個繼電器，並根據土壤濕度的水平來控制它，除了土壤濕度傳感器之外。
+在本課程的這個部分，除了土壤濕度感測器之外，您還會將繼電器新增至 Raspberry Pi，並根據土壤濕度控制它。
 
 ## 硬體
 
 Raspberry Pi 需要一個繼電器。
 
-您將使用的是 [Grove 繼電器](https://www.seeedstudio.com/Grove-Relay.html)，這是一個常開型繼電器（意味著當沒有信號發送到繼電器時，輸出電路是開路或斷開的），可以處理高達 250V 和 10A 的輸出電路。
+您將使用的繼電器是 [Grove 繼電器](https://www.seeedstudio.com/Grove-Relay.html)，這是一種常開繼電器 (（表示輸出電路在沒有訊號傳送至繼電器時會保持開路或斷線）) ，可處理最高 250V 和 10A 的輸出電路。
 
-這是一個數位執行器，因此需要連接到 Grove Base Hat 上的數位引腳。
+這是數位致動器，因此要連接至 Grove Base Hat 上的數位腳位。
 
 ### 連接繼電器
 
-Grove 繼電器可以連接到 Raspberry Pi。
+Grove 繼電器可以連接至 Raspberry Pi。
 
 #### 任務
 
 連接繼電器。
 
-![一個 Grove 繼電器](../../../../../translated_images/zh-TW/grove-relay.d426958ca210fbd0.webp)
+![Grove 繼電器](../../../../../translated_images/zh-TW/grove-relay.d426958ca210fbd0.webp)
 
-1. 將 Grove 電纜的一端插入繼電器上的插座。它只能以一種方式插入。
+1. 將 Grove 纜線的一端插入繼電器上的插槽。它只能以一個方向插入。
 
-1. 在 Raspberry Pi 關機的情況下，將 Grove 電纜的另一端連接到 Pi 上 Grove Base Hat 上標記為 **D5** 的數位插座。這個插座位於 GPIO 引腳旁邊那排插座的第二個位置。保持土壤濕度傳感器連接到 **A0** 插座。
+1. 在 Raspberry Pi 電源關閉時，將 Grove 纜線的另一端連接至標示 **D5** 的數位插槽，該插槽位於連接到 Pi 的 Grove Base Hat 上。這個插槽是靠近 GPIO 針腳那排插槽中由左數來第二個。讓土壤濕度感測器繼續連接至 **A0** 插槽。
 
-![Grove 繼電器連接到 D5 插座，土壤濕度傳感器連接到 A0 插座](../../../../../translated_images/zh-TW/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![連接至 D5 插槽的 Grove 繼電器，以及連接至 A0 插槽的土壤濕度感測器](../../../../../translated_images/zh-TW/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. 如果土壤濕度傳感器還沒有插入土壤，請將其插入土壤中（如果您在上一課中已經插入，則無需重複操作）。
+1. 如果上一課中尚未將土壤濕度感測器插入土壤，請現在插入。
 
-## 編程繼電器
+## 撰寫繼電器程式
 
-現在可以對 Raspberry Pi 進行編程，以使用已連接的繼電器。
+現在可以為 Raspberry Pi 撰寫程式，使用已連接的繼電器。
 
 ### 任務
 
-編程設備。
+為裝置撰寫程式。
 
-1. 啟動 Raspberry Pi，並等待其完成啟動。
+1. 開啟 Pi 電源並等候它啟動
 
-1. 在 VS Code 中打開上一課的 `soil-moisture-sensor` 專案（如果尚未打開）。您將在此專案中進行添加。
+1. 開啟 `soil-moisture-sensor` 如果上一課的專案尚未在 VS Code 中開啟，請開啟它。您將在這個專案中新增內容。
 
-1. 在現有的匯入語句下方，將以下代碼添加到 `app.py` 文件中：
+1. 將下列程式碼新增至 `app.py` 檔案中，放在現有匯入項目下方：
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    這條語句從 Grove Python 庫中匯入 `GroveRelay`，以與 Grove 繼電器進行互動。
+    這個陳述式會從 `GroveRelay` Grove Python 程式庫匯入項目，以便與 Grove 繼電器互動。
 
-1. 在 `ADC` 類的聲明下方，添加以下代碼以創建一個 `GroveRelay` 實例：
+1. 在以下宣告下方新增下列程式碼： `ADC` 類別，以建立一個 `GroveRelay` 執行個體：
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    這段代碼使用引腳 **D5**（您連接繼電器的數位引腳）創建了一個繼電器。
+    這會使用針腳 **D5**, 建立繼電器，也就是您連接繼電器的數位針腳。
 
-1. 為了測試繼電器是否正常工作，將以下代碼添加到 `while True:` 迴圈中：
+1. 若要測試繼電器是否正常運作，請將下列內容新增至 `while True:` 迴圈：
 
     ```python
     relay.on()
@@ -64,21 +64,21 @@ Grove 繼電器可以連接到 Raspberry Pi。
     relay.off()
     ```
 
-    這段代碼會打開繼電器，等待 0.5 秒，然後關閉繼電器。
+    程式碼會開啟繼電器、等待 0.5 秒，然後關閉繼電器。
 
-1. 運行 Python 應用程式。繼電器將每 10 秒打開和關閉一次，打開和關閉之間有 0.5 秒的延遲。您將聽到繼電器點擊聲，並且當繼電器打開時，Grove 板上的 LED 會亮起，關閉時則熄滅。
+1. 執行 Python 應用程式。繼電器每隔 10 秒會開啟和關閉一次，開啟與關閉之間會延遲半秒。您會聽到繼電器先喀噠一聲開啟，再喀噠一聲關閉。繼電器開啟時，Grove 板上的 LED 會亮起；繼電器關閉時，LED 會熄滅。
 
-    ![繼電器打開和關閉](../../../../../images/relay-turn-on-off.gif)
+    ![繼電器開啟和關閉](../../../../../images/relay-turn-on-off.gif)
 
 ## 根據土壤濕度控制繼電器
 
-現在繼電器已經可以正常工作，您可以根據土壤濕度讀數來控制它。
+現在繼電器已正常運作，可以根據土壤濕度讀數控制它。
 
 ### 任務
 
 控制繼電器。
 
-1. 刪除您為測試繼電器而添加的 3 行代碼。用以下代碼替換它們：
+1. 刪除您新增用來測試繼電器的 3 行程式碼，並以以下程式碼取代：
 
     ```python
     if soil_moisture > 450:
@@ -89,11 +89,11 @@ Grove 繼電器可以連接到 Raspberry Pi。
         relay.off()
     ```
 
-    這段代碼會檢查來自土壤濕度傳感器的土壤濕度水平。如果濕度值高於 450，則打開繼電器；如果低於 450，則關閉繼電器。
+    這段程式碼會檢查土壤濕度感測器的土壤濕度。如果數值高於 450，就會開啟繼電器；低於 450 時則會關閉繼電器。
 
-    > 💁 請記住，電容式土壤濕度傳感器的讀數越低，土壤中的濕度越高，反之亦然。
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. 運行 Python 應用程式。您將看到繼電器根據土壤濕度水平打開或關閉。嘗試在乾燥的土壤中測試，然後添加水進行測試。
+1. 執行 Python 應用程式。您會看到繼電器依土壤濕度而開啟或關閉。先在乾燥的土壤中試試，再加水。
 
     ```output
     Soil Moisture: 638
@@ -104,9 +104,13 @@ Grove 繼電器可以連接到 Raspberry Pi。
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 您可以在 [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) 資料夾中找到這段代碼。
+> 💁 您可以在 [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) 資料夾中找到這段程式碼。
 
-😀 恭喜！您的土壤濕度傳感器成功控制了繼電器！
+😀 您成功完成了土壤濕度感測器控制繼電器的程式!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

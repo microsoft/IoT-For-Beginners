@@ -1,24 +1,24 @@
-# Hotuba kwa maandishi - Raspberry Pi
+# Hotuba kuwa maandishi - Raspberry Pi
 
 Katika sehemu hii ya somo, utaandika msimbo wa kubadilisha hotuba katika sauti iliyorekodiwa kuwa maandishi kwa kutumia huduma ya hotuba.
 
-## Tuma sauti kwa huduma ya hotuba
+## Tuma sauti kwenye huduma ya hotuba
 
-Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia huduma ya hotuba, kwanza unahitaji kuomba tokeni ya ufikiaji, kisha utumie tokeni hiyo kufikia REST API. Tokeni hizi za ufikiaji huisha baada ya dakika 10, kwa hivyo msimbo wako unapaswa kuziomba mara kwa mara ili kuhakikisha zinabaki kuwa za kisasa.
+Sauti inaweza kutumwa kwenye huduma ya hotuba kwa kutumia REST API. Ili kutumia huduma ya hotuba, kwanza unahitaji kuomba tokeni ya ufikiaji, kisha utumie tokeni hiyo kufikia REST API. Tokeni hizi za ufikiaji huisha muda wake baada ya dakika 10, kwa hivyo msimbo wako unapaswa kuziomba mara kwa mara ili kuhakikisha kuwa zinasasishwa kila wakati.
 
 ### Kazi - pata tokeni ya ufikiaji
 
-1. Fungua mradi wa `smart-timer` kwenye Pi yako.
+1. Fungua `smart-timer` mradi kwenye Pi yako.
 
-1. Ondoa kazi ya `play_audio`. Hii haitahitajika tena kwa sababu hutaki kipima muda chako cha kisasa kurudia kile ulichosema.
+1. Ondoa `play_audio` function. Hii haihitajiki tena kwa kuwa hutaki kipima muda mahiri kirudie kwako ulichosema.
 
-1. Ongeza uingizaji ufuatao juu ya faili ya `app.py`:
+1. Ongeza import ifuatayo juu ya `app.py` faili:
 
     ```python
     import requests
     ```
 
-1. Ongeza msimbo ufuatao juu ya kitanzi cha `while True` ili kutangaza mipangilio fulani ya huduma ya hotuba:
+1. Ongeza msimbo ufuatao juu ya `while True` loop ili kutangaza baadhi ya mipangilio ya huduma ya hotuba:
 
     ```python
     speech_api_key = '<key>'
@@ -28,9 +28,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
 
     Badilisha `<key>` na ufunguo wa API wa rasilimali yako ya huduma ya hotuba. Badilisha `<location>` na eneo ulilotumia ulipounda rasilimali ya huduma ya hotuba.
 
-    Badilisha `<language>` na jina la eneo la lugha utakayozungumza, kwa mfano `en-GB` kwa Kiingereza, au `zn-HK` kwa Kantonese. Unaweza kupata orodha ya lugha zinazoungwa mkono na majina yao ya eneo katika [Nyaraka za msaada wa lugha na sauti kwenye Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Chini ya hii, ongeza kazi ifuatayo ili kupata tokeni ya ufikiaji:
+1. Chini ya hapa, ongeza function ifuatayo ili kupata tokeni ya ufikiaji:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
         return str(response.text)
     ```
 
-    Hii inaita sehemu ya kutoa tokeni, ikipitisha ufunguo wa API kama kichwa. Simu hii inarudisha tokeni ya ufikiaji ambayo inaweza kutumika kuita huduma za hotuba.
+    Hii hupiga endpoint ya kutoa tokeni, huku ikipitisha ufunguo wa API kama kichwa. Pigo hili hurejesha tokeni ya ufikiaji inayoweza kutumiwa kupiga huduma za hotuba.
 
-1. Chini ya hii, tangaza kazi ya kubadilisha hotuba katika sauti iliyorekodiwa kuwa maandishi kwa kutumia REST API:
+1. Chini ya hapa, tangaza function ya kubadilisha hotuba katika sauti iliyorekodiwa kuwa maandishi kwa kutumia REST API:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Ndani ya kazi hii, weka URL ya REST API na vichwa:
+1. Ndani ya function hii, sanidi URL na vichwa vya REST API:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     }
     ```
 
-    Hii inajenga URL kwa kutumia eneo la rasilimali ya huduma za hotuba. Kisha inajaza vichwa na tokeni ya ufikiaji kutoka kwa kazi ya `get_access_token`, pamoja na kiwango cha sampuli kilichotumika kurekodi sauti. Hatimaye inafafanua vigezo fulani vya kupitishwa na URL vinavyohusiana na lugha katika sauti.
+    Hii huunda URL kwa kutumia eneo la rasilimali ya huduma za hotuba. Kisha hujaza vichwa kwa tokeni ya ufikiaji kutoka kwenye `get_access_token` function, pamoja na kiwango cha sampuli kilichotumika kurekodi sauti. Mwishowe, hufafanua baadhi ya vigezo vya kupitishwa pamoja na URL, vilivyo na lugha iliyotumika katika sauti.
 
-1. Chini ya hii, ongeza msimbo ufuatao wa kuita REST API na kurudisha maandishi:
+1. Chini ya hapa, ongeza msimbo ufuatao ili kupiga REST API na kupata maandishi:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
         return ''
     ```
 
-    Hii inaita URL na kufafanua thamani ya JSON inayokuja katika majibu. Thamani ya `RecognitionStatus` katika majibu inaonyesha ikiwa simu iliweza kubadilisha hotuba kuwa maandishi kwa mafanikio, na ikiwa ni `Success` basi maandishi yanarudishwa kutoka kwa kazi, vinginevyo maandishi tupu yanarudishwa.
+    Hii hupiga URL na kusimbua thamani ya JSON inayokuja kwenye jibu. Thamani ya `RecognitionStatus` katika jibu huonyesha kama pigo hilo lilifanikiwa kutoa hotuba na kuibadilisha kuwa maandishi, na ikiwa hii ni `Success` ndivyo, maandishi hurejeshwa kutoka kwenye function; la sivyo, mfuatano tupu hurejeshwa.
 
-1. Juu ya kitanzi cha `while True:`, fafanua kazi ya kushughulikia maandishi yaliyorejeshwa kutoka huduma ya hotuba hadi maandishi. Kazi hii kwa sasa itachapisha tu maandishi kwenye koni.
+1. Juu ya `while True:` loop, fafanua function ya kuchakata maandishi yaliyorejeshwa na huduma ya kubadilisha hotuba kuwa maandishi. Kwa sasa, function hii itachapisha tu maandishi kwenye dashibodi.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Hatimaye badilisha simu ya `play_audio` katika kitanzi cha `while True` na simu ya kazi ya `convert_speech_to_text`, ukipitisha maandishi kwa kazi ya `process_text`:
+1. Mwishowe, badilisha mwito wa `play_audio` katika `while True` loop kwa mwito wa `convert_speech_to_text` function, ukipitisha maandishi kwenye `process_text` function:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Endesha msimbo. Bonyeza kitufe na zungumza kwenye kipaza sauti. Achilia kitufe unapomaliza, na sauti itabadilishwa kuwa maandishi na kuchapishwa kwenye koni.
+1. Endesha msimbo. Bonyeza kitufe na uzungumze kwenye maikrofoni. Achia kitufe ukimaliza, na sauti itabadilishwa kuwa maandishi na kuchapishwa kwenye dashibodi.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Sauti inaweza kutumwa kwa huduma ya hotuba kwa kutumia REST API. Ili kutumia hud
     Welcome to IoT for beginners.
     ```
 
-    Jaribu aina tofauti za sentensi, pamoja na sentensi ambapo maneno yana sauti sawa lakini yana maana tofauti. Kwa mfano, ikiwa unazungumza kwa Kiingereza, sema 'I want to buy two bananas and an apple too', na angalia jinsi itakavyotumia to, two na too kwa usahihi kulingana na muktadha wa neno, si sauti yake tu.
+    Jaribu sentensi za aina mbalimbali, pamoja na sentensi zenye maneno yanayosikika sawa lakini yenye maana tofauti. Kwa mfano, ikiwa unazungumza Kiingereza, sema 'I want to buy two bananas and an apple too', na uangalie jinsi itakavyotumia kwa usahihi maneno to, two na too kulingana na muktadha wa neno, wala si sauti yake tu.
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Programu yako ya kubadilisha hotuba kuwa maandishi imefanikiwa!
+😀 Programu yako ya kubadilisha hotuba kuwa maandishi imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

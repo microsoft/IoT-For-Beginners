@@ -2,20 +2,22 @@
 
 ## Instruktioner
 
-I den här lektionen tränade du en bildklassificerare för att kunna skilja mellan mogna och omogna frukter, men endast med en typ av frukt. En klassificerare kan tränas för att känna igen flera frukter, med varierande framgång beroende på frukttyp och skillnaden mellan mogen och omogen.
+I den här lektionen tränade du en bildklassificerare så att den kunde skilja mellan mogna och omogna frukter, men bara med en typ av frukt. En klassificerare kan tränas att känna igen flera frukter, med varierande framgång beroende på frukttypen och skillnaden mellan mogen och omogen.
 
-Till exempel, för frukter som ändrar färg när de mognar, kan bildklassificerare vara mindre effektiva än en färgsensor eftersom de vanligtvis arbetar med gråskalebilder istället för fullfärgsbilder.
+Bildklassificerare kan till exempel vara mindre effektiva än en färgsensor för frukter som ändrar färg när de mognar, eftersom bildklassificerare vanligtvis arbetar med gråskalebilder i stället för bilder i fullfärg.
 
-Träna din klassificerare med andra frukter för att se hur bra den fungerar, särskilt när frukterna ser lika ut. Till exempel, äpplen och tomater.
+Träna din klassificerare med andra frukter för att se hur bra den fungerar, särskilt när frukterna liknar varandra. Till exempel äpplen och tomater.
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt | Tillräckligt | Behöver förbättras |
-| --------- | ------------ | ------------ | ------------------ |
-| Träna klassificeraren för flera frukter | Kunde träna klassificeraren för flera frukter | Kunde träna klassificeraren för en ytterligare frukt | Kunde inte träna klassificeraren för fler frukter |
-| Bedöma hur bra klassificeraren fungerar | Kunde korrekt kommentera hur bra klassificeraren fungerade med olika frukter | Kunde observera och ge förslag på hur bra den fungerade | Kunde inte kommentera hur bra klassificeraren fungerade |
+| Kriterier | Utmärkt | Godtagbart | Behöver förbättras |
+| -------- | --------- | -------- | ----------------- |
+| Träna klassificeraren för flera frukter | Kunde träna klassificeraren för flera frukter | Kunde träna klassificeraren för ytterligare en frukt | Kunde inte träna klassificeraren för fler frukter |
+| Bedöm hur bra klassificeraren fungerar | Kunde ge en korrekt kommentar om hur bra klassificeraren fungerade med olika frukter | Kunde observera och ge förslag på hur bra den fungerade | Kunde inte kommentera hur bra klassificeraren fungerade |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

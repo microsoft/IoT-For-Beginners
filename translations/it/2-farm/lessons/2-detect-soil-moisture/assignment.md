@@ -1,52 +1,54 @@
-# Calibra il tuo sensore
+# Calibra il sensore
 
 ## Istruzioni
 
-In questa lezione hai raccolto letture del sensore di umidità del suolo, misurate come valori da 0 a 1023. Per convertirle in letture effettive di umidità del suolo, devi calibrare il tuo sensore. Puoi farlo prendendo letture da campioni di terreno e calcolando il contenuto di umidità gravimetrica del suolo da questi campioni.
+In questa lezione hai raccolto le letture del sensore di umidità del terreno, espresse come valori da 0 a 1023. Per convertirle in valori effettivi di umidità del terreno, devi calibrare il sensore. Puoi farlo raccogliendo letture da campioni di terreno e calcolando poi il contenuto gravimetrico di umidità del terreno di questi campioni.
 
-Dovrai ripetere questi passaggi più volte per ottenere le letture necessarie, con diversi livelli di umidità del suolo ogni volta.
+Dovrai ripetere questi passaggi più volte per ottenere le letture necessarie, usando ogni volta terreno con un diverso grado di umidità.
 
-1. Prendi una lettura di umidità del suolo utilizzando il sensore di umidità del suolo. Annota questa lettura.
+1. Rileva l’umidità del terreno con il sensore e annota il valore.
 
-1. Prendi un campione di terreno e pesalo. Annota questo peso.
+1. Preleva un campione di terreno e pesalo. Annota il peso.
 
-1. Asciuga il terreno - un forno caldo a 110°C (230°F) per alcune ore è il metodo migliore, puoi farlo alla luce del sole o posizionarlo in un luogo caldo e asciutto fino a quando il terreno è completamente asciutto. Dovrebbe essere polveroso e sciolto.
+1. Asciuga il terreno: il metodo migliore è usare un forno caldo a 110 °C (230 °F) per alcune ore. Puoi farlo anche alla luce del sole oppure lasciare il campione in un luogo caldo e asciutto finché il terreno non è completamente asciutto. Dovrebbe essere polveroso e friabile.
 
-    > 💁 In un laboratorio, per ottenere risultati più accurati, dovresti asciugare il terreno in un forno per 48-72 ore. Se nella tua scuola ci sono forni per essiccazione, verifica se puoi usarli per un periodo più lungo. Più lungo è il tempo di essiccazione, più asciutto sarà il campione e più accurati saranno i risultati.
+    > 💁 In laboratorio, per ottenere i risultati più accurati, lo asciugheresti in forno per 48-72 ore. Se nella tua scuola ci sono forni di essiccazione, chiedi se puoi usarli per lasciarlo asciugare più a lungo. Più a lungo si asciuga il campione, più sarà secco e più accurati saranno i risultati.
 
 1. Pesa di nuovo il terreno.
 
-    > 🔥 Se lo hai asciugato in un forno, assicurati che si sia raffreddato prima!
+    > 🔥 Se lo hai asciugato in forno, assicurati prima che si sia raffreddato!
 
-L'umidità gravimetrica del suolo si calcola come:
+Il contenuto gravimetrico di umidità del terreno si calcola così:
 
-![% di umidità del suolo è il peso del terreno bagnato meno il peso del terreno asciutto, diviso per il peso del terreno asciutto, moltiplicato per 100](../../../../../translated_images/it/gsm-calculation.6da38c6201eec14e.webp)
+![umidità del terreno % = (peso del terreno umido meno peso del terreno secco) diviso per il peso del terreno secco, moltiplicato per 100](../../../../../translated_images/it/gsm-calculation.6da38c6201eec14e.webp)
 
-* W  
-- il peso del terreno bagnato  
-* W  
-- il peso del terreno asciutto  
+* W<sub>umido</sub> - il peso del terreno umido
+* W<sub>secco</sub> - il peso del terreno secco
 
-Ad esempio, supponiamo di avere un campione di terreno che pesa 212g bagnato e 197g asciutto.
+Per esempio, supponiamo che un campione di terreno pesi 212 g da umido e 197 g da secco.
 
-![Calcolo compilato](../../../../../translated_images/it/gsm-calculation-example.99f9803b4f29e976.webp)
+![Il calcolo completato](../../../../../translated_images/it/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212g  
-* W = 197g  
-* 212 - 197 = 15  
-* 15 / 197 = 0,076  
-* 0,076 * 100 = 7,6%
+* W<sub>umido</sub> = 212 g
+* W<sub>secco</sub> = 197 g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-In questo esempio, il terreno ha un'umidità gravimetrica del suolo del 7,6%.
+In questo esempio, il contenuto gravimetrico di umidità del terreno è del 7,6%.
 
-Una volta ottenute le letture di almeno 3 campioni, traccia un grafico della % di umidità del suolo rispetto alla lettura del sensore di umidità del suolo e aggiungi una linea che meglio si adatta ai punti. Puoi quindi utilizzare questa linea per calcolare il contenuto di umidità gravimetrica del suolo per una determinata lettura del sensore leggendo il valore dalla linea.
+Una volta raccolte le letture di almeno 3 campioni, traccia un grafico dell’umidità del terreno in % rispetto alla lettura del sensore di umidità e aggiungi la retta che meglio approssima i punti. Potrai quindi usarlo per calcolare il contenuto gravimetrico di umidità del terreno corrispondente a una data lettura del sensore, ricavando il valore dalla retta.
 
-## Rubrica
+## Rubrica di valutazione
 
-| Criteri | Esemplare | Adeguato | Necessita miglioramenti |
-| -------- | --------- | -------- | ----------------------- |
-| Raccogli dati di calibrazione | Raccogli almeno 3 campioni di calibrazione | Raccogli almeno 2 campioni di calibrazione | Raccogli almeno 1 campione di calibrazione |
-| Effettua una lettura calibrata | Traccia con successo il grafico di calibrazione e effettua una lettura dal sensore, convertendola in contenuto di umidità gravimetrica del suolo | Traccia con successo il grafico di calibrazione | Non riesce a tracciare il grafico |
+| Criteri | Eccellente | Adeguato | Da migliorare |
+| -------- | --------- | -------- | ----------------- |
+| Raccogliere i dati di calibrazione | Raccogliere almeno 3 campioni per la calibrazione | Raccogliere almeno 2 campioni per la calibrazione |Raccogliere almeno 1 campione per la calibrazione |
+| Effettuare una lettura calibrata | Tracciare correttamente il grafico di calibrazione, effettuare una lettura dal sensore e convertirla nel contenuto gravimetrico di umidità del terreno | Tracciare correttamente il grafico di calibrazione | Non riuscire a tracciare il grafico |
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

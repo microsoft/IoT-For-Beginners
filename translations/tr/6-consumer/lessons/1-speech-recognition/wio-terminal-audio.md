@@ -1,26 +1,26 @@
-# Ses Kaydetme - Wio Terminal
+# Ses yakalama - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inizde ses kaydetmek için kod yazacaksınız. Ses kaydı, Wio Terminal'in üst kısmındaki düğmelerden biriyle kontrol edilecektir.
+Dersin bu bölümünde, Wio Terminal'inizde ses yakalamak için kod yazacaksınız. Ses yakalama, Wio Terminal'in üstündeki düğmelerden biriyle kontrol edilecek.
 
-## Cihazı ses kaydetmek için programlama
+## Cihazı ses yakalayacak şekilde programlama
 
-Mikrofondan ses kaydetmek için C++ kodu kullanabilirsiniz. Wio Terminal yalnızca 192KB RAM'e sahiptir, bu da birkaç saniyeden fazla ses kaydetmek için yeterli değildir. Ancak 4MB flash belleği vardır, bu nedenle kaydedilen ses flash belleğe kaydedilebilir.
+C++ kodunu kullanarak mikrofondan ses yakalayabilirsiniz. Wio Terminal'de yalnızca 192 KB RAM bulunur; bu da birkaç saniyeden uzun ses yakalamak için yeterli değildir. Ayrıca 4 MB flash belleği vardır; bu nedenle yakalanan ses flash belleğe kaydedilerek bunun yerine kullanılabilir.
 
-Dahili mikrofon, analog bir sinyal yakalar ve bu sinyal, Wio Terminal'in kullanabileceği dijital bir sinyale dönüştürülür. Ses kaydederken, verilerin doğru zamanda yakalanması gerekir - örneğin, 16KHz'de ses kaydetmek için sesin saniyede tam olarak 16.000 kez, her örnek arasında eşit aralıklarla yakalanması gerekir. Bunu yapmak için kodunuzu kullanmak yerine, doğrudan bellek erişim denetleyicisini (DMAC) kullanabilirsiniz. Bu, bir sinyali bir yerden yakalayıp belleğe yazabilen ve işlemcide çalışan kodunuzu kesintiye uğratmayan bir devredir.
+Dahili mikrofon, Wio Terminal'in kullanabileceği bir dijital sinyale dönüştürülen analog bir sinyal yakalar. Ses yakalanırken verilerin doğru zamanda yakalanması gerekir. Örneğin 16 KHz ses yakalamak için sesin saniyede tam 16.000 kez ve her örnek arasında eşit aralıklar olacak şekilde yakalanması gerekir. Bunu kodunuzla yapmak yerine doğrudan bellek erişimi denetleyicisini (DMAC)kullanabilirsiniz. Bu devre, işlemcide çalışan kodunuzu kesintiye uğratmadan bir yerden sinyal yakalayıp belleğe yazabilir.
 
-✅ DMA hakkında daha fazla bilgi için [Wikipedia'daki doğrudan bellek erişimi sayfasını](https://wikipedia.org/wiki/Direct_memory_access) okuyun.
+✅ DMA hakkında daha fazla bilgi için şu sayfayı okuyun: [Wikipedia'daki doğrudan bellek erişimi sayfası](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Mikrofondan gelen ses ADC'ye, ardından DMAC'ye gider. Bu, bir arabelleğe yazar. Bu arabellek dolduğunda işlenir ve DMAC ikinci bir arabelleğe yazar](../../../../../translated_images/tr/dmac-adc-buffers.4509aee49145c90b.webp)
+![Mikrofondan gelen ses bir ADC'ye, ardından DMAC'ye gider. Bu, verileri bir arabelleğe yazar. Arabellek dolduğunda işlenir ve DMAC ikinci bir arabelleğe yazmaya başlar](../../../../../translated_images/tr/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC, ADC'den sabit aralıklarla ses yakalayabilir, örneğin 16KHz ses için saniyede 16.000 kez. Bu yakalanan verileri önceden ayrılmış bir bellek arabelleğine yazabilir ve bu dolduğunda, işlenmesi için kodunuza sunabilir. Bu belleği kullanmak ses kaydını geciktirebilir, ancak birden fazla arabellek ayarlayabilirsiniz. DMAC, arabellek 1'e yazar, ardından bu dolduğunda, kodunuza arabellek 1'i işlemesi için bildirimde bulunur ve DMAC arabellek 2'ye yazar. Arabellek 2 dolduğunda, kodunuza bildirimde bulunur ve tekrar arabellek 1'e yazmaya başlar. Bu şekilde, her bir arabelleği doldurmak için geçen süreden daha kısa sürede işlerseniz, hiçbir veri kaybetmezsiniz.
+DMAC, ADC'den sabit aralıklarla, örneğin 16 KHz ses için saniyede 16.000 kez ses yakalayabilir. Yakalanan bu verileri önceden ayrılmış bir bellek arabelleğine yazabilir ve arabellek dolduğunda işlenmesi için kodunuza sunabilir. Bu belleği kullanmak ses yakalamayı geciktirebilir, ancak birden fazla arabellek ayarlayabilirsiniz. DMAC, 1. arabelleğe yazar; arabellek dolduğunda kodunuza 1. arabelleği işlemesi için bildirim gönderirken 2. arabelleğe yazmaya devam eder. 2. arabellek dolduğunda kodunuza bildirim gönderir ve 1. arabelleğe yazmaya geri döner. Böylece her arabelleği dolması için gereken süreden daha kısa sürede işlediğiniz sürece hiçbir veriyi kaybetmezsiniz.
 
-Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belleğe, nereye yazılacağını ve ne kadar yazılacağını belirten tanımlı adresler kullanılarak yazılması gerekir; bu, bellekte bir bayt dizisini güncellemeye benzer. Flash belleğin granülerliği vardır, bu da silme ve yazma işlemlerinin yalnızca sabit bir boyutta olmasına değil, aynı zamanda bu boyuta hizalanmasına bağlı olduğu anlamına gelir. Örneğin, granülerlik 4096 bayt ise ve adres 4200'de bir silme işlemi isterseniz, bu 4096 ile 8192 adresleri arasındaki tüm verileri silebilir. Bu, ses verilerini flash belleğe yazarken doğru boyuttaki parçalara bölünmesi gerektiği anlamına gelir.
+Her arabellek yakalandıktan sonra flash belleğe yazılabilir. Flash belleğe yazmak için tanımlı adresler kullanılmalı, nereye ve ne kadar veri yazılacağı belirtilmelidir; bu, bellekteki bir bayt dizisini güncellemeye benzer. Flash belleğin bir granülerliği vardır; yani silme ve yazma işlemleri yalnızca sabit boyutta olmakla kalmayıp bu boyuta hizalanmalıdır. Örneğin granülerlik 4096 baytsa ve 4200 adresinde silme işlemi isterseniz 4096 ile 8192 arasındaki tüm veriler silinebilir. Bu, ses verilerini flash belleğe yazarken doğru boyuttaki parçalar hâlinde yazmanız gerektiği anlamına gelir.
 
-### Görev - Flash belleği yapılandırma
+### Görev - flash belleği yapılandırma
 
-1. PlatformIO kullanarak yeni bir Wio Terminal projesi oluşturun. Bu projeye `smart-timer` adını verin. `setup` fonksiyonuna seri portu yapılandırmak için kod ekleyin.
+1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Bu projeye şu adı verin: `smart-timer`dosyasına `setup` işlevinde seri bağlantı noktasını yapılandırmak için kod ekleyin.
 
-1. Flash belleğe erişim sağlamak için aşağıdaki kütüphane bağımlılıklarını `platformio.ini` dosyasına ekleyin:
+1. Flash belleğe erişim sağlamak için aşağıdaki kitaplık bağımlılıklarını `platformio.ini` dosyasına ekleyin:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. `main.cpp` dosyasını açın ve dosyanın en üstüne flash bellek kütüphanesi için aşağıdaki include yönergesini ekleyin:
+1. dosyasını açın ve flash bellek kitaplığı için aşağıdaki include yönergesini dosyanın en üstüne ekleyin: `main.cpp` dosyasını açın ve flash bellek kitaplığı için aşağıdaki include yönergesini dosyanın en üstüne ekleyin:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD, Seri Flash Evrensel Sürücü anlamına gelir ve tüm flash bellek çipleriyle çalışmak üzere tasarlanmış bir kütüphanedir.
+    > 🎓 SFUD, Serial Flash Universal Driver (Seri Flash Evrensel Sürücüsü) ifadesinin kısaltmasıdır ve tüm flash bellek yongalarıyla çalışmak üzere tasarlanmış bir kitaplıktır
 
-1. `setup` fonksiyonunda, flash depolama kütüphanesini ayarlamak için aşağıdaki kodu ekleyin:
+1. dosyasındaki `setup` işlevine flash depolama kitaplığını ayarlamak için aşağıdaki kodu ekleyin:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Bu, SFUD kütüphanesi başlatılana kadar döngü yapar, ardından hızlı okuma işlemlerini etkinleştirir. Dahili flash bellek, bir Kuyruklu Seri Çevresel Arayüz (QSPI) kullanılarak erişilebilir; bu, bir kuyruğu kullanarak sürekli erişime izin veren ve işlemci kullanımını en aza indiren bir SPI denetleyicisidir. Bu, flash belleği okumayı ve yazmayı daha hızlı hale getirir.
+    Bu işlem, SFUD kitaplığı başlatılana kadar döngüye girer ve ardından hızlı okumaları etkinleştirir. Dahili flash belleğe, Sıralı Çevre Birimi Arayüzü (QSPI)kullanılarak erişilebilir. Bu, işlemci kullanımını en aza indirerek kuyruk aracılığıyla kesintisiz erişim sağlayan bir SPI denetleyici türüdür. Böylece flash bellekten okuma ve belleğe yazma işlemleri hızlanır.
 
-1. `src` klasöründe `flash_writer.h` adında yeni bir dosya oluşturun.
+1. klasöründe `src` adlı yeni bir dosya oluşturun `flash_writer.h`.
 
 1. Bu dosyanın en üstüne aşağıdakileri ekleyin:
 
@@ -59,9 +59,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     #include <sfud.h>
     ```
 
-    Bu, flash bellekle etkileşim kurmak için SFUD kütüphanesi için başlık dosyası da dahil olmak üzere bazı gerekli başlık dosyalarını içerir.
+    Buna, flash bellekle etkileşim kurmak için gereken SFUD kitaplığının başlık dosyası da dâhil olmak üzere bazı gerekli başlık dosyaları eklenir
 
-1. Bu yeni başlık dosyasında `FlashWriter` adında bir sınıf tanımlayın:
+1. Bu yeni başlık dosyasında şu adlı bir sınıf tanımlayın: `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     };
     ```
 
-1. `private` bölümüne aşağıdaki kodu ekleyin:
+1. bölümüne `private` aşağıdaki kodu ekleyin:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,7 +83,7 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     const sfud_flash *_flash;
     ```
 
-    Bu, flash belleğe yazmadan önce verileri depolamak için kullanılacak arabellek için bazı alanları tanımlar. `_sfudBuffer` adlı bir bayt dizisi, verileri yazmak için kullanılır ve bu dolduğunda, veriler flash belleğe yazılır. `_sfudBufferPos` alanı, bu arabellekte yazılacak mevcut konumu saklar ve `_sfudBufferWritePos` flash bellekte yazılacak konumu saklar. `_flash`, yazılacak flash belleğe işaret eden bir işaretçidir - bazı mikrodenetleyiciler birden fazla flash bellek çipine sahiptir.
+    Bu kod, verileri flash belleğe yazmadan önce depolamak için kullanılacak arabellek alanlarından bazılarını tanımlar. Verilerin yazılacağı bir bayt dizisi, `_sfudBuffer`bulunur. Bu dizi dolduğunda veriler flash belleğe yazılır. `_sfudBufferPos` alanı, bu arabellekte yazılacak geçerli konumu; `_sfudBufferWritePos` ise flash bellekte yazılacak konumu depolar. `_flash` yazılacak flash belleğe yönelik bir işaretçidir; bazı mikrodenetleyicilerde birden fazla flash bellek yongası bulunur.
 
 1. Bu sınıfı başlatmak için `public` bölümüne aşağıdaki yöntemi ekleyin:
 
@@ -98,9 +98,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Bu, Wio Terminal'deki flash belleği yazmak için yapılandırır ve flash belleğin tane boyutuna göre arabellekleri ayarlar. Bu, bir kurucu yerine bir `init` yöntemi olarak yapılır çünkü bu, flash bellek `setup` fonksiyonunda ayarlandıktan sonra çağrılmalıdır.
+    Bu işlem, Wio Terminal'deki yazılacak flash belleği yapılandırır ve arabellekleri flash belleğin granülerlik boyutuna göre ayarlar. Bu bir `init` yöntemidir; kurucu değildir, çünkü bu yöntemin flash bellek ayarlandıktan sonra `setup` işlevinde çağrılması gerekir.
 
-1. `public` bölümüne aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `public` bölümüne ekleyin:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Bu kod, baytları flash depolama sistemine yazmak için yöntemler tanımlar. Bu, flash bellek için doğru boyutta olan bir bellek arabelleğine yazılarak çalışır ve bu dolduğunda, bu flash belleğe yazılır ve o konumdaki mevcut veriler silinir. Ayrıca, eksik bir arabelleği yazmak için bir `flushSfudBuffer` yöntemi vardır, çünkü yakalanan veriler tane boyutunun tam katları olmayacaktır, bu nedenle verilerin son kısmı yazılmalıdır.
+    Bu kod, flash depolama sistemine bayt yazmak için yöntemler tanımlar. Flash belleğe uygun boyuttaki bir bellek içi arabelleğe yazar; arabellek dolduğunda konumdaki mevcut verileri silerek flash belleğe yazar. Ayrıca tamamlanmamış bir arabelleği yazmak için bir `flushSfudBuffer` yöntemi de vardır; çünkü yakalanan veriler granülerlik boyutunun tam katları olmayacaktır ve bu nedenle verilerin son kısmının da yazılması gerekir.
 
-    > 💁 Verilerin son kısmı, istenmeyen ek veriler yazacaktır, ancak bu sorun değildir çünkü yalnızca gereken veriler okunacaktır.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Görev - Ses kaydını ayarlama
+### Görev - ses yakalamayı ayarlama
 
-1. `src` klasöründe `config.h` adında yeni bir dosya oluşturun.
+1. klasöründe `src` adlı yeni bir dosya oluşturun `config.h`.
 
 1. Bu dosyanın en üstüne aşağıdakileri ekleyin:
 
@@ -153,19 +153,19 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     #define ADC_BUF_LEN 1600
     ```
 
-    Bu kod, ses kaydı için bazı sabitleri ayarlar.
+    Bu kod, ses yakalama için bazı sabitleri ayarlar.
 
-    | Sabit                | Değer  | Açıklama |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Ses için örnekleme oranı. 16.000, 16KHz'dir |
-    | SAMPLE_LENGTH_SECONDS | 4      | Kaydedilecek sesin uzunluğu. Bu, 4 saniye olarak ayarlanmıştır. Daha uzun ses kaydetmek için bunu artırabilirsiniz. |
-    | SAMPLES               | 64000  | Kaydedilecek toplam ses örneği sayısı. Örnekleme oranı * saniye sayısı olarak ayarlanır |
-    | BUFFER_SIZE           | 128044 | Sesin yakalanacağı arabellek boyutu. Ses bir WAV dosyası olarak yakalanacaktır, bu da 44 bayt başlık ve ardından 128.000 bayt ses verisi (her örnek 2 bayttır) içerir |
-    | ADC_BUF_LEN           | 1600   | DMAC'den ses yakalamak için kullanılacak arabelleklerin boyutu |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Eğer 4 saniye bir zamanlayıcı istemek için çok kısa gelirse, `SAMPLE_LENGTH_SECONDS` değerini artırabilirsiniz ve diğer tüm değerler yeniden hesaplanacaktır.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. `src` klasöründe `mic.h` adında yeni bir dosya oluşturun.
+1. klasöründe `src` adlı yeni bir dosya oluşturun `mic.h`.
 
 1. Bu dosyanın en üstüne aşağıdakileri ekleyin:
 
@@ -178,9 +178,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     #include "flash_writer.h"
     ```
 
-    Bu, bazı gerekli başlık dosyalarını içerir, bunlar arasında `config.h` ve `FlashWriter` başlık dosyaları da vardır.
+    Buna, gerekli bazı başlık dosyaları; `config.h` ve `FlashWriter` başlık dosyaları da dâhildir.
 
-1. Mikrofondan yakalama yapabilen bir `Mic` sınıfını tanımlamak için aşağıdakileri ekleyin:
+1. Mikrofondan ses yakalayabilen bir `Mic` sınıfı tanımlamak için aşağıdakileri ekleyin:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     Mic mic;
     ```
 
-    Bu sınıf şu anda yalnızca kaydın başlatılıp başlatılmadığını ve bir kaydın kullanıma hazır olup olmadığını izlemek için birkaç alana sahiptir. DMAC ayarlandığında, sürekli olarak bellek arabelleklerine yazar, bu nedenle `_isRecording` bayrağı, bunların işlenip işlenmeyeceğini belirler. `_isRecordingReady` bayrağı, gerekli 4 saniyelik ses kaydedildiğinde ayarlanır. `_writer` alanı, ses verilerini flash belleğe kaydetmek için kullanılır.
+    Bu sınıfta şu anda yalnızca kaydın başlayıp başlamadığını ve bir kaydın kullanılmaya hazır olup olmadığını izleyen birkaç alan bulunur. DMAC ayarlandığında bellek arabelleklerine sürekli yazar; bu nedenle `_isRecording` bayrağı, bu arabelleklerin işlenip işlenmeyeceğini belirler. Gerekli 4 saniyelik ses yakalandığında `_isRecordingReady` bayrağı ayarlanır. `_writer` alanı, ses verilerini flash belleğe kaydetmek için kullanılır.
 
-    Daha sonra `Mic` sınıfının bir örneği için bir global değişken tanımlanır.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. `Mic` sınıfının `private` bölümüne aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `private` bölümüne, `Mic` sınıfının içine ekleyin:
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Bu kod, DMAC'yi yapılandıran bir `configureDmaAdc` yöntemi tanımlar, bunu ADC'ye bağlar ve `_adc_buf_0` ve `_adc_buf_1` adlı iki farklı alternatif arabelleği dolduracak şekilde ayarlar.
+    Bu kod, DMAC'yi yapılandıran bir `configureDmaAdc` yöntem tanımlar; DMAC'yi ADC'ye bağlar ve sırayla kullanılan iki farklı arabelleği dolduracak şekilde ayarlar: `_adc_buf_0` ve `_adc_buf_0`.
 
-    > 💁 Mikrodenetleyici geliştirme, donanımla doğrudan etkileşim kuran kod yazmayı gerektirdiği için karmaşıktır. Bu kod, bir tek kartlı bilgisayar veya masaüstü bilgisayar için yazacağınızdan daha karmaşıktır çünkü yardımcı olacak bir işletim sistemi yoktur. Bu süreci basitleştiren bazı kütüphaneler mevcuttur, ancak yine de karmaşıklık vardır.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Bunun altına aşağıdaki kodu ekleyin:
 
@@ -363,9 +363,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Bu kod, 44 baytlık bir bellek alanı kaplayan bir WAV başlığını bir yapı olarak tanımlar. Ses dosyası oranı, boyutu ve kanal sayısı gibi ayrıntıları bu başlığa yazar. Bu başlık daha sonra flash belleğe yazılır.
+    Bu kod, 44 bayt bellek kullanan bir yapı olarak WAV başlığını tanımlar. Ses dosyasının hızı, boyutu ve kanal sayısıyla ilgili bilgileri bu yapıya yazar. Ardından bu başlık flash belleğe yazılır
 
-1. Bu kodun altına, ses arabellekleri işlenmeye hazır olduğunda çağrılacak bir yöntemi bildirmek için aşağıdakileri ekleyin:
+1. Bu kodun altına, ses arabellekleri işlenmeye hazır olduğunda çağrılacak bir yöntem tanımlamak için aşağıdakileri ekleyin:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Ses arabellekleri, ADC'den gelen sesi içeren 16 bitlik tamsayı dizileridir. ADC, 12 bitlik işaretsiz değerler (0-1023) döndürür, bu nedenle bunların 16 bitlik işaretli değerlere dönüştürülmesi ve ardından ham ikili veri olarak saklanacak 2 bayta dönüştürülmesi gerekir.
+    Ses arabellekleri, ADC'den gelen sesi içeren 16 bitlik tamsayı dizileridir. ADC, 12 bitlik işaretsiz değerler döndürür (0-1023); bu nedenle bunların 16 bitlik işaretli değerlere, ardından da ham ikili veri olarak saklanabilmeleri için 2 bayta dönüştürülmeleri gerekir.
 
-    Bu baytlar, flash bellek arabelleklerine yazılır. Yazma işlemi, WAV dosyası başlığı olarak yazılan 44 baytlık ofsetten başlar. Gerekli ses uzunluğu için gereken tüm baytlar yakalandığında, kalan veriler flash belleğe yazılır.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. `Mic` sınıfının `public` bölümüne aşağıdaki kodu ekleyin:
+1. bölümüne, `public` sınıfının `Mic` aşağıdaki kodu ekleyin:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Bu kod, DMAC tarafından arabelleklerin işlenmesi için kodunuza bilgi vermek için çağrılır. İşlenecek veri olup olmadığını kontrol eder ve ilgili arabellekle `audioCallback` yöntemini çağırır.
+    Bu kod, DMAC tarafından arabellekleri işlemesi için kodunuza bildirim göndermek üzere çağrılır. İşlenecek veri olup olmadığını kontrol eder ve ilgili arabellekle `audioCallback` yöntemini çağırır.
 
-1. Sınıfın dışında, `Mic mic;` bildiriminin ardından aşağıdaki kodu ekleyin:
+1. Sınıfın dışında, `Mic mic;` bildiriminden sonra aşağıdaki kodu ekleyin:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    `DMAC_1_Handler`, arabelleklerin işlenmeye hazır olduğu durumlarda DMAC tarafından çağrılacaktır. Bu işlev, adıyla bulunur, bu nedenle yalnızca var olması yeterlidir.
+    DMAC, arabellekler işlenmeye hazır olduğunda `DMAC_1_Handler` öğesini çağırır. Bu işlev adına göre bulunur; dolayısıyla çağrılabilmesi için yalnızca var olması yeterlidir.
 
-1. `Mic` sınıfının `public` bölümüne aşağıdaki iki yöntemi ekleyin:
+1. Aşağıdaki iki yöntemi `public` bölümüne, `Mic` sınıfının içine ekleyin:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    `init` yöntemi, `Mic` sınıfını başlatmak için kod içerir. Bu yöntem, Mic pininin doğru voltajını ayarlar, flash bellek yazıcısını ayarlar, WAV dosyası başlığını yazar ve DMAC'yi yapılandırır. `reset` yöntemi, ses kaydedilip kullanıldıktan sonra flash belleği sıfırlar ve başlığı yeniden yazar.
+    yöntemindeki kod, `init` sınıfını başlatır. Bu yöntem, Mic pin'i için doğru voltajı ayarlar, flash bellek yazıcısını yapılandırır, WAV dosyası başlığını yazar ve DMAC'yi yapılandırır. `Mic` yöntemi, ses yakalanıp kullanıldıktan sonra flash belleği sıfırlar ve başlığı yeniden yazar. `reset` yöntemi, ses yakalanıp kullanıldıktan sonra flash belleği sıfırlar ve başlığı yeniden yazar.
 
-### Görev - Ses kaydetme
+### Görev - ses yakalama
 
-1. `main.cpp` dosyasında, `mic.h` başlık dosyası için bir include yönergesi ekleyin:
+1. dosyasına `main.cpp` başlık dosyası için bir include yönergesi ekleyin: `mic.h` başlık dosyası için bir include yönergesi ekleyin:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. `setup` fonksiyonunda, C düğmesini başlatın. Ses kaydı, bu düğmeye basıldığında başlayacak ve 4 saniye boyunca devam edecektir:
+1. işlevinde C düğmesini başlatın. Bu düğmeye basıldığında ses yakalama başlayacak ve 4 saniye boyunca devam edecektir: `setup` işlevinde C düğmesini başlatın. Bu düğmeye basıldığında ses yakalama başlayacak ve 4 saniye boyunca devam edecektir:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Bunun altına, mikrofonu başlatın ve ardından sesin kaydedilmeye hazır olduğunu konsola yazdırın:
+1. Bunun altına mikrofonu başlatın, ardından konsola sesin yakalanmaya hazır olduğunu yazdırın:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     Serial.println("Ready.");
     ```
 
-1. `loop` fonksiyonunun üstüne, yakalanan sesi işlemek için bir işlev tanımlayın. Şimdilik bu işlev hiçbir şey yapmaz, ancak bu dersin ilerleyen bölümlerinde konuşmayı metne dönüştürmek için kullanılacaktır:
+1. işlevinin üstünde, yakalanan sesi işlemek için bir işlev tanımlayın. Şimdilik bu işlev hiçbir şey yapmıyor; ancak dersin ilerleyen bölümlerinde konuşmayı metne dönüştürmek üzere gönderecek: `loop` işlevinin üstünde, yakalanan sesi işlemek için bir işlev tanımlayın. Şimdilik bu işlev hiçbir şey yapmıyor; ancak dersin ilerleyen bölümlerinde konuşmayı metne dönüştürmek üzere gönderecek:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-1. `loop` fonksiyonuna aşağıdakileri ekleyin:
+1. Aşağıdakileri `loop` işlevine ekleyin:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     }
     ```
 
-    Bu kod, C düğmesini kontrol eder ve bu düğmeye basılmışsa ve kayıt başlamamışsa, `Mic` sınıfının `_isRecording` alanını true olarak ayarlar. Bu, `Mic` sınıfının `audioCallback` yönteminin 4 saniye boyunca ses depolamasına neden olur. 4 saniyelik ses kaydedildiğinde, `_isRecording` alanı false olarak ayarlanır ve `_isRecordingReady` alanı true olarak ayarlanır. Bu, `loop` fonksiyonunda kontrol edilir ve true olduğunda `processAudio` işlevi çağrılır, ardından mic sınıfı sıfırlanır.
+    Bu kod C düğmesini kontrol eder. Düğmeye basılmışsa ve kayıt başlamamışsa, `_isRecording` alanı `Mic` sınıfında true olarak ayarlanır. Böylece `audioCallback` yöntemi `Mic` sınıfında, 4 saniyelik ses yakalanana kadar sesi depolar. 4 saniyelik ses yakalandığında `_isRecording` alanı false, `_isRecordingReady` alanı ise true olarak ayarlanır. Bu durum daha sonra `loop` işlevinde kontrol edilir ve true olduğunda `processAudio` işlevi çağrılır; ardından mikrofon sınıfı sıfırlanır.
 
-1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden test edin. C düğmesine (sol tarafta, güç anahtarına en yakın olan düğme) basın ve konuşun. 4 saniyelik ses kaydedilecektir.
+1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden test edin. C düğmesine basın (güç anahtarına en yakın, sol taraftaki düğme)ve konuşun. 4 saniyelik ses yakalanacaktır.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Her bir arabellek yakalandıktan sonra, flash belleğe yazılabilir. Flash belle
     Starting recording...
     Finished recording
     ```
-💁 Bu kodu [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) klasöründe bulabilirsiniz.
-😀 Ses kaydı programınız başarılı oldu!
+
+> 💁 Bu kodu şu [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) klasöründe bulabilirsiniz.
+
+😀 Ses kaydı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

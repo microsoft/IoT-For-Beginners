@@ -1,44 +1,44 @@
-# Konfigurer din mikrofon og dine højttalere - Raspberry Pi
+# Konfigurer din mikrofon og dine højttalere – Raspberry Pi
 
-I denne del af lektionen vil du tilføje en mikrofon og højttalere til din Raspberry Pi.
+I denne del af lektionen føjer du en mikrofon og højttalere til din Raspberry Pi.
 
 ## Hardware
 
-Raspberry Pi har brug for en mikrofon.
+Raspberry Pi'en har brug for en mikrofon.
 
-Pi'en har ikke en indbygget mikrofon, så du skal tilføje en ekstern mikrofon. Der er flere måder at gøre dette på:
+Pi'en har ikke en indbygget mikrofon, så du skal tilslutte en ekstern mikrofon. Det kan du gøre på flere måder:
 
 * USB-mikrofon
 * USB-headset
-* USB alt-i-en speakerphone
-* USB-lydadapter og mikrofon med en 3,5 mm jack
+* USB-højttalertelefon med alt-i-en-funktion
+* USB-lydadapter og mikrofon med et 3,5 mm jackstik
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth-mikrofoner understøttes ikke alle på Raspberry Pi, så hvis du har en Bluetooth-mikrofon eller et headset, kan du opleve problemer med at parre eller optage lyd.
+> 💁 Bluetooth-mikrofoner understøttes ikke alle på Raspberry Pi, så hvis du har en Bluetooth-mikrofon eller et Bluetooth-headset, kan du få problemer med at parre det eller optage lyd.
 
-Raspberry Pi'er har en 3,5 mm hovedtelefonudgang. Du kan bruge denne til at tilslutte hovedtelefoner, et headset eller en højttaler. Du kan også tilføje højttalere ved hjælp af:
+Raspberry Pi-enheder har et 3,5 mm hovedtelefonstik. Du kan bruge det til at tilslutte hovedtelefoner, et headset eller en højttaler. Du kan også tilslutte højttalere ved hjælp af:
 
-* HDMI-lyd via en skærm eller et TV
+* HDMI-lyd gennem en skærm eller et tv
 * USB-højttalere
 * USB-headset
-* USB alt-i-en speakerphone
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) med en tilsluttet højttaler, enten til 3,5 mm jackstikket eller JST-porten
+* USB-højttalertelefon med alt-i-en-funktion
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) med en tilsluttet højttaler, enten til 3,5 mm-stikket eller JST-porten
 
 ## Tilslut og konfigurer mikrofonen og højttalerne
 
 Mikrofonen og højttalerne skal tilsluttes og konfigureres.
 
-### Opgave - tilslut og konfigurer mikrofonen
+### Opgave – tilslut og konfigurer mikrofonen
 
-1. Tilslut mikrofonen ved hjælp af den passende metode. For eksempel, tilslut den via en af USB-portene.
+1. Tilslut mikrofonen på den passende måde. Tilslut den f.eks. via en af USB-portene.
 
-1. Hvis du bruger ReSpeaker 2-Mics Pi HAT, kan du fjerne Grove-basen og derefter montere ReSpeaker-hatten i stedet.
+1. Hvis du bruger ReSpeaker 2-Mics Pi HAT, kan du fjerne Grove base HAT og sætte ReSpeaker HAT'en på dens plads.
 
-    ![En Raspberry Pi med en ReSpeaker-hat](../../../../../translated_images/da/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![En Raspberry Pi med en ReSpeaker HAT](../../../../../translated_images/da/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Du får brug for en Grove-knap senere i denne lektion, men en er indbygget i denne hat, så Grove-basen er ikke nødvendig.
+    Du får brug for en Grove-knap senere i denne lektion, men der er indbygget en knap i denne HAT, så Grove base HAT er ikke nødvendig.
 
-    Når hatten er monteret, skal du installere nogle drivere. Se [Seeeds introduktionsvejledning](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) for instruktioner om installation af drivere.
+    Når HAT'en er monteret, skal du installere nogle drivere. Se [Seeeds vejledning til at komme i gang](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) for instruktioner om driverinstallation.
 
     > ⚠️ Instruktionerne bruger `git` til at klone et repository. Hvis du ikke har `git` installeret på din Pi, kan du installere det ved at køre følgende kommando:
     >
@@ -46,13 +46,13 @@ Mikrofonen og højttalerne skal tilsluttes og konfigureres.
     > sudo apt install git --yes
     > ```
 
-1. Kør følgende kommando i din Terminal enten på Pi'en eller via en fjern-SSH-session i VS Code for at se information om den tilsluttede mikrofon:
+1. Kør følgende kommando i Terminal på Pi'en eller ved at oprette forbindelse via VS Code og en ekstern SSH-session for at få vist oplysninger om den tilsluttede mikrofon:
 
     ```sh
     arecord -l
     ```
 
-    Du vil se en liste over tilsluttede mikrofoner. Det vil se nogenlunde sådan ud:
+    Du får vist en liste over tilsluttede mikrofoner. Den vil ligne følgende:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Mikrofonen og højttalerne skal tilsluttes og konfigureres.
       Subdevice #0: subdevice #0
     ```
 
-    Hvis du kun har én mikrofon, bør du kun se én post. Konfiguration af mikrofoner kan være kompliceret på Linux, så det er nemmest kun at bruge én mikrofon og frakoble eventuelle andre.
+    Hvis du kun har én mikrofon, bør du kun se én post. Det kan være vanskeligt at konfigurere mikrofoner i Linux, så det er nemmest kun at bruge én mikrofon og frakoble eventuelle andre.
 
-    Notér kortnummeret, da du får brug for det senere. I outputtet ovenfor er kortnummeret 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Opgave - tilslut og konfigurer højttaleren
+### Opgave – tilslut og konfigurer højttaleren
 
-1. Tilslut højttalerne ved hjælp af den passende metode.
+1. Tilslut højttalerne på den passende måde.
 
-1. Kør følgende kommando i din Terminal enten på Pi'en eller via en fjern-SSH-session i VS Code for at se information om de tilsluttede højttalere:
+1. Kør følgende kommando i Terminal på Pi'en eller ved at oprette forbindelse via VS Code og en ekstern SSH-session for at få vist oplysninger om de tilsluttede højttalere:
 
     ```sh
     aplay -l
     ```
 
-    Du vil se en liste over tilsluttede højttalere. Det vil se nogenlunde sådan ud:
+    Du får vist en liste over tilsluttede højttalere. Den vil ligne følgende:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,39 +96,39 @@ Mikrofonen og højttalerne skal tilsluttes og konfigureres.
       Subdevice #0: subdevice #0
     ```
 
-    Du vil altid se `card 0: Headphones`, da dette er den indbyggede hovedtelefonudgang. Hvis du har tilføjet ekstra højttalere, såsom en USB-højttaler, vil dette også blive vist.
+    Du vil altid se `card 0: Headphones` da dette er det indbyggede hovedtelefonstik. Hvis du har tilsluttet flere højttalere, f.eks. en USB-højttaler, vil den også blive vist her.
 
-1. Hvis du bruger en ekstra højttaler og ikke en højttaler eller hovedtelefoner tilsluttet den indbyggede hovedtelefonudgang, skal du konfigurere den som standard. For at gøre dette skal du køre følgende kommando:
+1. Hvis du bruger en ekstra højttaler og ikke en højttaler eller hovedtelefoner, der er tilsluttet det indbyggede hovedtelefonstik, skal du indstille den som standard. Det gør du ved at køre følgende kommando:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Dette åbner en konfigurationsfil i `nano`, en terminalbaseret teksteditor. Rul ned ved hjælp af piletasterne på dit tastatur, indtil du finder følgende linje:
+    Dette åbner en konfigurationsfil i `nano`, en terminalbaseret teksteditor. Rul ned med piletasterne på tastaturet, indtil du finder følgende linje:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Ændr værdien fra `0` til kortnummeret for det kort, du vil bruge, fra listen, der kom tilbage fra kaldet til `aplay -l`. For eksempel, i outputtet ovenfor er der et andet lydkort kaldet `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, som bruger kort 1. For at bruge dette ville jeg opdatere linjen til:
+    Skift værdien fra `0` til kortnummeret på det kort, du vil bruge, fra listen, der blev vist efter kaldet til `aplay -l`. For eksempel er der i outputtet ovenfor et andet lydkort med navnet `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, som bruger kort 1. Hvis jeg ville bruge dette kort, ville jeg ændre linjen til:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Indstil denne værdi til det passende kortnummer. Du kan navigere til nummeret ved hjælp af piletasterne på dit tastatur og derefter slette og skrive det nye nummer som normalt, når du redigerer tekstfiler.
+    Indstil denne værdi til det relevante kortnummer. Du kan navigere til nummeret med piletasterne på tastaturet og derefter slette og indtaste det nye nummer, som du normalt gør, når du redigerer tekstfiler.
 
-1. Gem ændringerne og luk filen ved at trykke på `Ctrl+x`. Tryk på `y` for at gemme filen, og derefter `return` for at vælge filnavnet.
+1. Gem ændringerne, og luk filen ved at trykke på `Ctrl+x`. Tryk på `y` for at gemme filen, og derefter på `return` for at vælge filnavnet.
 
-### Opgave - test mikrofonen og højttaleren
+### Opgave – test mikrofonen og højttaleren
 
-1. Kør følgende kommando for at optage 5 sekunders lyd gennem mikrofonen:
+1. Kør følgende kommando for at optage 5 sekunders lyd via mikrofonen:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Mens denne kommando kører, skal du lave støj i mikrofonen, f.eks. ved at tale, synge, beatboxe, spille et instrument eller hvad du nu har lyst til.
+    Mens kommandoen kører, skal du lave lyd i mikrofonen, f.eks. ved at tale, synge, beatboxe, spille på et instrument eller gøre, hvad du har lyst til.
 
 1. Efter 5 sekunder stopper optagelsen. Kør følgende kommando for at afspille lyden:
 
@@ -136,13 +136,15 @@ Mikrofonen og højttalerne skal tilsluttes og konfigureres.
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Du vil høre lyden blive afspillet gennem højttalerne. Juster lydstyrken på din højttaler efter behov.
+    Du vil høre lyden blive afspillet gennem højttalerne. Juster højttalerens lydstyrke efter behov.
 
-1. Hvis du har brug for at justere lydstyrken på den indbyggede mikrofonport eller justere mikrofonens forstærkning, kan du bruge værktøjet `alsamixer`. Du kan læse mere om dette værktøj på [Linux alsamixer man-siden](https://linux.die.net/man/1/alsamixer).
+1. Hvis du har brug for at justere lydstyrken for den indbyggede mikrofonport eller mikrofonens forstærkning, kan du bruge `alsamixer` værktøjet. Du kan læse mere om dette værktøj på [manualsiden for Linux alsamixer](https://linux.die.net/man/1/alsamixer)
 
-1. Hvis du får fejl ved afspilning af lyden, skal du kontrollere det kort, du har indstillet som `defaults.pcm.card` i `alsa.conf`-filen.
+1. Hvis du får fejl under afspilning af lyden, skal du kontrollere det kort, du har angivet som `defaults.pcm.card` i filen `alsa.conf` .
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Visualiseer GDD-gegevens met een Jupyter Notebook
+# GDD-gegevens visualiseren met een Jupyter Notebook
 
 ## Instructies
 
-In deze les heb je GDD-gegevens verzameld met een IoT-sensor. Om goede GDD-gegevens te verkrijgen, moet je gegevens verzamelen over meerdere dagen. Om temperatuurgegevens te visualiseren en GDD te berekenen, kun je tools zoals [Jupyter Notebooks](https://jupyter.org) gebruiken om de gegevens te analyseren.
+In deze les heb je GDD-gegevens verzameld met een IoT-sensor. Om goede GDD-gegevens te krijgen, moet je meerdere dagen gegevens verzamelen. Om temperatuurgegevens te visualiseren en GDD te berekenen, kun je tools zoals [Jupyter Notebooks](https://jupyter.org) gebruiken om de gegevens te analyseren.
 
-Begin met het verzamelen van gegevens over een paar dagen. Je moet ervoor zorgen dat je servercode continu draait terwijl je IoT-apparaat actief is, door bijvoorbeeld je energiebeheerinstellingen aan te passen of iets te gebruiken zoals [dit Python-script om het systeem actief te houden](https://github.com/jaqsparow/keep-system-active).
+Begin met het verzamelen van gegevens gedurende een paar dagen. Je moet ervoor zorgen dat de code op je server blijft draaien zolang je IoT-apparaat aanstaat. Pas hiervoor je instellingen voor energiebeheer aan of voer iets uit zoals [dit Python-script dat het systeem actief houdt](https://github.com/jaqsparow/keep-system-active).
 
-Zodra je temperatuurgegevens hebt, kun je het Jupyter Notebook in deze repository gebruiken om ze te visualiseren en GDD te berekenen. Jupyter Notebooks combineren code en instructies in blokken die *cells* worden genoemd, vaak met code in Python. Je kunt de instructies lezen en vervolgens elk codeblok één voor één uitvoeren. Je kunt de code ook aanpassen. In dit notebook kun je bijvoorbeeld de basistemperatuur aanpassen die wordt gebruikt om de GDD voor jouw plant te berekenen.
+Zodra je temperatuurgegevens hebt, kun je de Jupyter Notebook in deze repo gebruiken om de gegevens te visualiseren en GDD te berekenen. Jupyter Notebooks combineren code en instructies in blokken die *cellen*, worden genoemd. Vaak bevatten die code in Python. Je kunt de instructies lezen en vervolgens elk codeblok afzonderlijk uitvoeren. Je kunt de code ook bewerken. In deze notebook kun je bijvoorbeeld de basistemperatuur aanpassen die wordt gebruikt om de GDD voor je plant te berekenen.
 
-1. Maak een map genaamd `gdd-calculation`
+1. Maak een map met de naam `gdd-calculation`
 
-1. Download het bestand [gdd.ipynb](./code-notebook/gdd.ipynb) en kopieer het naar de map `gdd-calculation`.
+1. Download het bestand [gdd.ipynb](./code-notebook/gdd.ipynb) en kopieer het naar de `gdd-calculation` map.
 
-1. Kopieer het bestand `temperature.csv` dat is aangemaakt door de MQTT-server.
+1. Kopieer het bestand `temperature.csv` dat door de MQTT-server is aangemaakt
 
-1. Maak een nieuwe Python virtuele omgeving in de map `gdd-calculation`.
+1. Maak een nieuwe virtuele Python-omgeving in de `gdd-calculation` map.
 
-1. Installeer enkele pip-pakketten voor Jupyter Notebooks, samen met bibliotheken die nodig zijn om de gegevens te beheren en te plotten:
+1. Installeer enkele pip-pakketten voor Jupyter Notebooks, samen met bibliotheken die nodig zijn om de gegevens te beheren en in een grafiek weer te geven:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Zodra je temperatuurgegevens hebt, kun je het Jupyter Notebook in deze repositor
     pip install jupyter
     ```
 
-1. Start het notebook in Jupyter:
+1. Voer de notebook uit in Jupyter:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter zal starten en het notebook openen in je browser. Doorloop de instructies in het notebook om de gemeten temperaturen te visualiseren en de groeigraaddagen te berekenen.
+    Jupyter wordt gestart en opent de notebook in je browser. Volg de instructies in de notebook om de gemeten temperaturen te visualiseren en de groeigraaddagen te berekenen.
 
-    ![Het Jupyter Notebook](../../../../../translated_images/nl/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/nl/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Rubriek
+## Beoordelingscriteria
 
-| Criteria | Uitmuntend | Voldoende | Verbetering nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Gegevens verzamelen | Verzamel minstens 2 volledige dagen aan gegevens | Verzamel minstens 1 volledige dag aan gegevens | Verzamel enkele gegevens |
-| GDD berekenen | Voer het notebook succesvol uit en bereken GDD | Voer het notebook succesvol uit | Niet in staat om het notebook uit te voeren |
+| Criteria | Uitstekend | Voldoende | Verbetering nodig |
+| -------- | --------- | -------- | ----------------- |
+| Gegevens vastleggen | Leg gegevens vast voor minstens 2 volledige dagen | Leg gegevens vast voor minstens 1 volledige dag | Leg wat gegevens vast |
+| GDD berekenen | Voer de notebook succesvol uit en bereken de GDD | Voer de notebook succesvol uit | Kan de notebook niet uitvoeren |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

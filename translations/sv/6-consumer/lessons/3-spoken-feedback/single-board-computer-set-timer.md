@@ -1,30 +1,30 @@
-# Ställ in en timer - Virtuell IoT-hårdvara och Raspberry Pi
+# Ställ in en timer – virtuell IoT-maskinvara och Raspberry Pi
 
-I den här delen av lektionen kommer du att anropa din serverlösa kod för att förstå talet och ställa in en timer på din virtuella IoT-enhet eller Raspberry Pi baserat på resultaten.
+I den här delen av lektionen anropar du din serverlösa kod för att tolka talet och ställa in en timer på din virtuella IoT-enhet eller Raspberry Pi utifrån resultatet.
 
 ## Ställ in en timer
 
-Texten som kommer tillbaka från tal-till-text-anropet behöver skickas till din serverlösa kod för att bearbetas av LUIS, som returnerar antalet sekunder för timern. Detta antal sekunder kan användas för att ställa in en timer.
+Texten som returneras från tal-till-text-anropet måste skickas till din serverlösa kod för att bearbetas av LUIS, som returnerar antalet sekunder för timern. Det här antalet sekunder kan användas för att ställa in en timer.
 
-Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klass tar en fördröjningstid och en funktion, och efter fördröjningstiden körs funktionen.
+Timerfunktioner kan ställas in med Pythons `threading.Timer` klass. Den här klassen tar en fördröjningstid och en funktion, och när fördröjningstiden har gått körs funktionen.
 
-### Uppgift - skicka texten till den serverlösa funktionen
+### Uppgift – skicka texten till den serverlösa funktionen
 
-1. Öppna projektet `smart-timer` i VS Code och se till att den virtuella miljön är laddad i terminalen om du använder en virtuell IoT-enhet.
+1. Öppna projektet `smart-timer` i VS Code och kontrollera att den virtuella miljön är aktiverad i terminalen om du använder en virtuell IoT-enhet.
 
-1. Ovanför funktionen `process_text`, deklarera en funktion som heter `get_timer_time` för att anropa REST-endpunkten du skapade:
+1. Ovanför `process_text` funktionen deklarerar du en funktion med namnet `get_timer_time` som anropar REST-slutpunkten som du skapade:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Lägg till följande kod i denna funktion för att definiera URL:en som ska anropas:
+1. Lägg till följande kod i den här funktionen för att ange URL:en som ska anropas:
 
     ```python
     url = '<URL>'
     ```
 
-    Ersätt `<URL>` med URL:en till din REST-endpunkt som du byggde i den senaste lektionen, antingen på din dator eller i molnet.
+    Ersätt `<URL>` med URL:en till REST-slutpunkten som du skapade i föregående lektion, antingen på datorn eller i molnet.
 
 1. Lägg till följande kod för att ange texten som en egenskap som skickas som JSON i anropet:
 
@@ -36,7 +36,7 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
     response = requests.post(url, json=body)
     ```
 
-1. Nedanför detta, hämta `seconds` från svarspayloaden och returnera 0 om anropet misslyckades:
+1. Nedanför hämtar du `seconds` från svarsdatan och returnerar 0 om anropet misslyckades:
 
     ```python
     if response.status_code != 200:
@@ -46,9 +46,9 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
     return payload['seconds']
     ```
 
-    Lyckade HTTP-anrop returnerar en statuskod i 200-serien, och din serverlösa kod returnerar 200 om texten bearbetades och identifierades som en "set timer"-intention.
+    Lyckade HTTP-anrop returnerar en statuskod i intervallet 200, och din serverlösa kod returnerar 200 om texten bearbetades och identifierades som avsikten att ställa in en timer.
 
-### Uppgift - ställ in en timer i en bakgrundstråd
+### Uppgift – ställ in en timer i en bakgrundstråd
 
 1. Lägg till följande import-sats högst upp i filen för att importera Pythons threading-bibliotek:
 
@@ -56,14 +56,14 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
     import threading
     ```
 
-1. Ovanför funktionen `process_text`, lägg till en funktion för att ge ett svar. För tillfället kommer detta bara att skriva till konsolen, men senare i lektionen kommer detta att läsa upp texten.
+1. Ovanför `process_text` funktionen lägger du till en funktion som läser upp ett svar. För tillfället skriver den bara ut texten i konsolen, men senare i lektionen kommer den att läsa upp texten.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Nedanför detta, lägg till en funktion som kommer att anropas av en timer för att meddela att timern är klar:
+1. Nedanför lägger du till en funktion som anropas av en timer för att meddela att timern har löpt ut:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
         say(announcement)
     ```
 
-    Denna funktion tar antalet minuter och sekunder för timern och bygger en mening som säger att timern är klar. Den kommer att kontrollera antalet minuter och sekunder och endast inkludera varje tidsenhet om den har ett värde. Till exempel, om antalet minuter är 0, inkluderas endast sekunder i meddelandet. Denna mening skickas sedan till funktionen `say`.
+    Den här funktionen tar timerns antal minuter och sekunder och bygger en mening som meddelar att timern har löpt ut. Den kontrollerar antalet minuter och sekunder och inkluderar bara varje tidsenhet om den har ett värde. Om antalet minuter till exempel är 0 inkluderas bara sekunder i meddelandet. Meningen skickas sedan till `say` funktionen.
 
-1. Nedanför detta, lägg till följande funktion `create_timer` för att skapa en timer:
+1. Nedanför lägger du till följande `create_timer` funktion för att skapa en timer:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Denna funktion tar det totala antalet sekunder för timern som skickas i kommandot och konverterar detta till minuter och sekunder. Den skapar och startar sedan ett timer-objekt med det totala antalet sekunder, och skickar in funktionen `announce_timer` och en lista som innehåller minuter och sekunder. När timern löper ut kommer den att anropa funktionen `announce_timer` och skicka innehållet i denna lista som parametrar - så det första objektet i listan skickas som parametern `minutes` och det andra objektet som parametern `seconds`.
+    Den här funktionen tar det totala antalet sekunder för timern som skickas i kommandot och omvandlar det till minuter och sekunder. Sedan skapar och startar den ett timerobjekt med det totala antalet sekunder och skickar med `announce_timer` funktionen och en lista som innehåller minuterna och sekunderna. När timern löper ut anropar den `announce_timer` funktionen och skickar innehållet i listan som parametrar – det första objektet i listan skickas alltså som `minutes` parametern och det andra objektet som `seconds` parametern.
 
-1. I slutet av funktionen `create_timer`, lägg till lite kod för att bygga ett meddelande som ska läsas upp för användaren för att meddela att timern startar:
+1. Lägg till i slutet av `create_timer` funktionen kod som bygger ett meddelande att läsa upp för användaren för att meddela att timern startar:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
     say(announcement)
     ```
 
-    Återigen, detta inkluderar endast tidsenheten som har ett värde. Denna mening skickas sedan till funktionen `say`.
+    Även här inkluderas bara den tidsenhet som har ett värde. Meningen skickas sedan till `say` funktionen.
 
-1. Lägg till följande i slutet av funktionen `process_text` för att hämta tiden för timern från texten och sedan skapa timern:
+1. Lägg till följande i slutet av `process_text` funktionen för att hämta tiden för timern från texten och sedan skapa timern:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
         create_timer(seconds)
     ```
 
-    Timern skapas endast om antalet sekunder är större än 0.
+    Timern skapas bara om antalet sekunder är större än 0.
 
-1. Kör appen och se till att funktionsappen också körs. Ställ in några timers, och utdata kommer att visa att timern ställs in och sedan visa när den löper ut:
+1. Kör appen och kontrollera att funktionsappen också körs. Ställ in några timer och utdata visar att timern ställs in och sedan när den löper ut:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Timers kan ställas in med hjälp av Pythons `threading.Timer`-klass. Denna klas
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Du hittar denna kod i mappen [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) eller [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Du hittar den här koden i mappen [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) eller [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) .
 
-😀 Ditt timerprogram blev en framgång!
+😀 Timerprogrammet fungerade!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

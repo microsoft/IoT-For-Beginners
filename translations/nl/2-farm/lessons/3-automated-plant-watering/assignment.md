@@ -1,45 +1,47 @@
-# Bouw een efficiëntere bewateringscyclus
+# Een efficiëntere bewateringscyclus opbouwen
 
 ## Instructies
 
-In deze les hebben we besproken hoe je een relais kunt aansturen met behulp van sensorgegevens. Dat relais kan op zijn beurt een pomp aansturen voor een irrigatiesysteem. Voor een bepaald stuk grond heeft het draaien van een pomp gedurende een vaste tijd altijd dezelfde invloed op het bodemvocht. Dit betekent dat je een idee kunt krijgen van hoeveel seconden irrigatie overeenkomen met een bepaalde daling in de bodemvochtmeting. Met deze gegevens kun je een beter gecontroleerd irrigatiesysteem bouwen.
+In deze les heb je geleerd hoe je een relais aanstuurt met sensorgegevens. Dat relais kan op zijn beurt een pomp voor een irrigatiesysteem aansturen. Bij een bepaalde hoeveelheid grond zou een pomp die een vaste tijd draait altijd hetzelfde effect op het bodemvocht moeten hebben. Dat betekent dat je kunt bepalen hoeveel seconden irrigeren overeenkomen met een bepaalde daling van de bodemvochtmeting. Met deze gegevens kun je een beter gecontroleerd irrigatiesysteem bouwen.
 
-Voor deze opdracht bereken je hoe lang de pomp moet draaien om een specifieke stijging in het bodemvocht te bereiken.
+Voor deze opdracht bereken je hoelang de pomp moet draaien voor een bepaalde stijging van het bodemvocht.
 
-> ⚠️ Als je virtuele IoT-hardware gebruikt, kun je dit proces doorlopen, maar simuleer de resultaten door de bodemvochtmeting handmatig met een vaste hoeveelheid per seconde te verhogen terwijl het relais aan staat.
+> ⚠️ Als je virtuele IoT-hardware gebruikt, kun je deze stappen doorlopen, maar simuleer je de resultaten door de bodemvochtmeting handmatig met een vaste hoeveelheid per seconde dat het relais aanstaat te verhogen.
 
 1. Begin met droge grond. Meet het bodemvocht.
 
-1. Voeg een vaste hoeveelheid water toe, ofwel door de pomp 1 seconde te laten draaien of door een vaste hoeveelheid water te gieten.
+1. Voeg een vaste hoeveelheid water toe door de pomp 1 seconde te laten draaien of door een vaste hoeveelheid water te gieten.
 
-    > De pomp moet altijd met een constante snelheid werken, zodat elke seconde dat de pomp draait dezelfde hoeveelheid water wordt geleverd.
+    > De pomp moet altijd met een constante snelheid draaien, zodat hij elke seconde dat hij draait dezelfde hoeveelheid water levert.
 
-1. Wacht tot het bodemvochtgehalte stabiliseert en neem een meting.
+1. Wacht tot het bodemvochtgehalte stabiel is en meet het opnieuw.
 
-1. Herhaal dit meerdere keren en maak een tabel van de resultaten. Een voorbeeld van zo'n tabel is hieronder gegeven.
+1. Herhaal dit meerdere keren en maak een tabel met de resultaten. Hieronder staat een voorbeeld van zo'n tabel.
 
     | Totale pomptijd | Bodemvocht | Daling |
     | --- | --: | -: |
     | Droog | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | 1 s  | 621 | 22 |
+    | 2 s  | 601 | 20 |
+    | 3 s  | 579 | 22 |
+    | 4 s  | 560 | 19 |
+    | 5 s  | 539 | 21 |
+    | 6 s  | 521 | 18 |
 
-1. Bereken een gemiddelde stijging in bodemvocht per seconde water. In het bovenstaande voorbeeld verlaagt elke seconde water de meting gemiddeld met 20,3.
+1. Bereken de gemiddelde stijging van het bodemvocht per seconde water geven. In het bovenstaande voorbeeld daalt de meting per seconde water geven gemiddeld met 20,3.
 
-1. Gebruik deze gegevens om de efficiëntie van je servercode te verbeteren door de pomp de benodigde tijd te laten draaien om het bodemvocht naar het gewenste niveau te brengen.
+1. Gebruik deze gegevens om de efficiëntie van je servercode te verbeteren en de pomp zo lang te laten draaien als nodig is om het bodemvocht op het gewenste niveau te brengen.
 
-## Beoordelingscriteria
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering Nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Vastleggen van bodemvochtgegevens | Kan meerdere metingen vastleggen na het toevoegen van vaste hoeveelheden water | Kan enkele metingen vastleggen met vaste hoeveelheden water | Kan slechts één of twee metingen vastleggen, of kan geen vaste hoeveelheden water gebruiken |
-| Kalibreren van de servercode | Kan een gemiddelde daling in bodemvocht berekenen en de servercode hiermee bijwerken | Kan een gemiddelde daling berekenen, maar kan de servercode niet bijwerken, of kan geen gemiddelde correct berekenen, maar gebruikt deze waarde wel om de servercode correct bij te werken | Kan geen gemiddelde berekenen of de servercode bijwerken |
+| Criteria | Uitstekend | Voldoende | Voor verbetering vatbaar |
+| -------- | --------- | -------- | ----------------- |
+| Bodemvochtgegevens vastleggen | Kan meerdere metingen vastleggen nadat vaste hoeveelheden water zijn toegevoegd | Kan enkele metingen vastleggen met vaste hoeveelheden water | Kan slechts één of twee metingen vastleggen of kan geen vaste hoeveelheden water gebruiken |
+| De servercode kalibreren | Kan de gemiddelde daling van de bodemvochtmeting berekenen en de servercode hierop aanpassen | Kan de gemiddelde daling berekenen, maar kan de servercode niet aanpassen, of kan het gemiddelde niet correct berekenen maar gebruikt deze waarde wel om de servercode correct aan te passen | Kan geen gemiddelde berekenen of de servercode aanpassen |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

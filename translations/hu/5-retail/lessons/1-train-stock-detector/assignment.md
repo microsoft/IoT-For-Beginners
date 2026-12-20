@@ -1,19 +1,21 @@
-# Hasonlítsd össze a domaineket
+# Tartományok összehasonlítása
 
-## Útmutató
+## Utasítások
 
-Amikor létrehoztad az objektumdetektorodat, több domain közül választhattál. Hasonlítsd össze, hogy ezek közül melyik működik a legjobban a készleted detektorához, és írd le, melyik ad jobb eredményeket.
+Az objektumdetektor létrehozásakor több tartomány közül választhatott. Hasonlítsa össze, mennyire jól működnek a saját készletdetektorával, és írja le, melyik ad jobb eredményt.
 
-A domain megváltoztatásához válaszd ki a **Beállítások** gombot a felső menüben, válassz egy új domaint, kattints a **Változtatások mentése** gombra, majd tanítsd újra a modellt. Ügyelj arra, hogy az új domainnel betanított modell új iterációját teszteld.
+A tartomány módosításához válassza a **Beállítások** gombot a felső menüben, válasszon egy új tartományt, majd válassza a **Módosítások mentése** gombot, majd tanítsa be újra a modellt. Tesztelje a modell új tartománnyal betanított új változatát.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| A modell betanítása egy másik domainnel | Sikerült megváltoztatni a domaint és újra betanítani a modellt | Sikerült megváltoztatni a domaint és újra betanítani a modellt | Nem sikerült megváltoztatni a domaint vagy újra betanítani a modellt |
-| A modell tesztelése és az eredmények összehasonlítása | Sikerült a modellt különböző domainekkel tesztelni, az eredményeket összehasonlítani, és leírni, melyik a jobb | Sikerült a modellt különböző domainekkel tesztelni, de nem sikerült az eredményeket összehasonlítani és leírni, melyik a jobb | Nem sikerült a modellt különböző domainekkel tesztelni |
+| Szempontok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| A modell betanítása másik tartománnyal | Sikerült módosítani a tartományt és újratanítani a modellt | Sikerült módosítani a tartományt és újratanítani a modellt | Nem sikerült módosítani a tartományt vagy újratanítani a modellt |
+| A modell tesztelése és az eredmények összehasonlítása | Sikerült különböző tartományokkal tesztelni a modellt, összehasonlítani az eredményeket, és leírni, melyik a jobb | Sikerült különböző tartományokkal tesztelni a modellt, de nem sikerült összehasonlítani az eredményeket és leírni, melyik a jobb | Nem sikerült különböző tartományokkal tesztelni a modellt |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

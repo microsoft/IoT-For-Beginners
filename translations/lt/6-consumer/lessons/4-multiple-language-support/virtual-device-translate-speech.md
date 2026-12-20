@@ -1,16 +1,16 @@
-# Išversti kalbą – Virtualus IoT įrenginys
+# Kalbos vertimas – virtualusis IoT įrenginys
 
-Šioje pamokos dalyje rašysite kodą, kuris išvers kalbą konvertuojant ją į tekstą naudojant kalbos paslaugą, o tada išvers tekstą naudodami Translator paslaugą prieš sugeneruodami garsinį atsakymą.
+Šioje pamokos dalyje parašysite kodą, kuris, naudojant kalbos tarnybą, pavers kalbą tekstu ir ją išvers, tada išvers tekstą naudodamas vertimo tarnybą, o galiausiai sugeneruos ištartą atsakymą.
 
-## Naudokite kalbos paslaugą kalbos vertimui
+## Kalbos vertimas naudojant kalbos tarnybą
 
-Kalbos paslauga gali ne tik konvertuoti kalbą į tekstą ta pačia kalba, bet ir išversti rezultatą į kitas kalbas.
+Kalbos tarnyba gali ne tik paversti kalbą tekstu ta pačia kalba, bet ir išversti rezultatą į kitas kalbas.
 
-### Užduotis – naudokite kalbos paslaugą kalbos vertimui
+### Užduotis – versti kalbą naudojant kalbos tarnybą
 
-1. Atidarykite `smart-timer` projektą VS Code ir įsitikinkite, kad terminale įjungta virtuali aplinka.
+1. Atidarykite `smart-timer` projektą VS Code ir įsitikinkite, kad terminale įkelta virtualioji aplinka.
 
-1. Pridėkite šiuos importo sakinius po esamais importais:
+1. Po esamais importais pridėkite šias importavimo instrukcijas:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Kalbos paslauga gali ne tik konvertuoti kalbą į tekstą ta pačia kalba, bet i
     import requests
     ```
 
-    Tai importuoja klases, naudojamas kalbos vertimui, ir `requests` biblioteką, kuri bus naudojama vėliau šioje pamokoje skambinant į Translator paslaugą.
+    Taip importuojamos klasės, naudojamos kalbai versti, ir `requests` biblioteka, kuri bus naudojama vėliau šioje pamokoje iškviesti vertimo tarnybą.
 
-1. Jūsų išmanusis laikmatis turės nustatytas 2 kalbas – serverio kalbą, kuri buvo naudojama LUIS mokymui (ta pati kalba taip pat naudojama pranešimams, skirtiems vartotojui), ir vartotojo kalbą. Atnaujinkite `language` kintamąjį, kad jis atitiktų vartotojo kalbą, ir pridėkite naują kintamąjį `server_language`, kuris nurodys kalbą, naudotą LUIS mokymui:
+1. Jūsų išmaniajame laikmatyje bus nustatytos 2 kalbos – kalba, kuria buvo apmokytas LUIS serveris (ta pati kalba taip pat naudojama kuriant naudotojui ištariamus pranešimus), ir naudotojo vartojama kalba. Atnaujinkite `language` kintamąjį, kad jis nurodytų naudotojo vartojamą kalbą, ir pridėkite naują kintamąjį, pavadintą `server_language` LUIS apmokyti naudojamai kalbai:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Pakeiskite `<user language>` į kalbos lokalės pavadinimą, kuria kalbėsite, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
+    Pakeiskite `<user language>` vietovės pavadinimu, atitinkančiu kalbą, kuria kalbėsite, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
 
-    Pakeiskite `<server language>` į lokalės pavadinimą, naudotą LUIS mokymui.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Palaikomų kalbų ir jų lokalės pavadinimų sąrašą galite rasti [Microsoft dokumentacijoje apie kalbų ir balsų palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jei nekalbate keliomis kalbomis, galite naudoti tokias paslaugas kaip [Bing Translate](https://www.bing.com/translator) arba [Google Translate](https://translate.google.com), kad išverstų iš jūsų pageidaujamos kalbos į pasirinktą kalbą. Šios paslaugos taip pat gali atkurti išversto teksto garsą. Atkreipkite dėmesį, kad kalbos atpažinimo įrankis gali ignoruoti kai kuriuos jūsų įrenginio garso išvesties signalus, todėl gali prireikti papildomo įrenginio išverstam tekstui atkurti.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Pavyzdžiui, jei LUIS mokote anglų kalba, bet norite naudoti prancūzų kalbą kaip vartotojo kalbą, galite išversti sakinius, tokius kaip „set a 2 minute and 27 second timer“, iš anglų į prancūzų kalbą naudodami Bing Translate, tada naudoti **Listen translation** mygtuką, kad ištartumėte vertimą į mikrofoną.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate klausymo vertimo mygtukas](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
 
-1. Pakeiskite `recognizer_config` ir `recognizer` deklaracijas į šias:
+1. Pakeiskite `recognizer_config` ir `recognizer` deklaracijas šiomis:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Kalbos paslauga gali ne tik konvertuoti kalbą į tekstą ta pačia kalba, bet i
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Tai sukuria vertimo konfigūraciją, kad būtų atpažįstama kalba vartotojo kalba ir sukuriami vertimai vartotojo ir serverio kalbomis. Tada ši konfigūracija naudojama vertimo atpažinimo įrankiui sukurti – kalbos atpažinimo įrankiui, kuris gali išversti kalbos atpažinimo rezultatą į kelias kalbas.
+    Taip sukuriama vertimo konfigūracija, kuri atpažįsta naudotojo kalbą ir kuria vertimus naudotojo bei serverio kalbomis. Tada pagal šią konfigūraciją sukuriamas vertimo atpažintuvas – kalbos atpažintuvas, galintis išversti kalbos atpažinimo rezultatą į kelias kalbas.
 
-    > 💁 Pradinė kalba turi būti nurodyta `target_languages`, kitaip negausite jokių vertimų.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Atnaujinkite `recognized` funkciją, pakeisdami visą funkcijos turinį šiuo:
+1. Atnaujinkite `recognized` funkciją – pakeiskite visą jos turinį šiuo kodu:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Kalbos paslauga gali ne tik konvertuoti kalbą į tekstą ta pačia kalba, bet i
             device_client.send_message(message)
     ```
 
-    Šis kodas patikrina, ar atpažinimo įvykis buvo suaktyvintas dėl to, kad kalba buvo išversta (šis įvykis gali būti suaktyvintas ir kitais atvejais, pavyzdžiui, kai kalba atpažįstama, bet neišverčiama). Jei kalba buvo išversta, ji suranda vertimą `args.result.translations` žodyne, kuris atitinka serverio kalbą.
+    Šis kodas patikrina, ar atpažintas įvykis buvo suaktyvintas dėl išverstos kalbos (šis įvykis gali būti suaktyvintas ir kitais atvejais, pavyzdžiui, kai kalba atpažįstama, bet neišverčiama). Jei kalba buvo išversta, jis suranda vertimą `args.result.translations` žodyne, atitinkantį serverio kalbą.
 
-    `args.result.translations` žodynas yra pagrįstas kalbos dalimi iš lokalės nustatymo, o ne visu nustatymu. Pavyzdžiui, jei prašote vertimo į `fr-FR` prancūzų kalbai, žodyne bus įrašas `fr`, o ne `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Išverstas tekstas tada siunčiamas į IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Paleiskite šį kodą, kad išbandytumėte vertimus. Įsitikinkite, kad jūsų funkcijų programa veikia, ir paprašykite laikmačio vartotojo kalba, kalbėdami ta kalba patys arba naudodami vertimo programėlę.
+1. Paleiskite šį kodą ir išbandykite vertimus. Įsitikinkite, kad veikia jūsų funkcijų programa, ir paprašykite nustatyti laikmatį naudotojo kalba – patys kalbėkite ta kalba arba naudokite vertimo programą.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@ Kalbos paslauga gali ne tik konvertuoti kalbą į tekstą ta pačia kalba, bet i
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Išverskite tekstą naudodami Translator paslaugą
+## Teksto vertimas naudojant vertimo tarnybą
 
-Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti Translator paslaugą tekstui išversti. Ši paslauga turi REST API, kurią galite naudoti tekstui išversti.
+Kalbos tarnyba nepalaiko teksto vertimo atgal į kalbą, todėl tekstui versti galite naudoti vertimo tarnybą. Ši tarnyba turi REST API, kurią galite naudoti tekstui versti.
 
-### Užduotis – naudokite Translator resursą tekstui išversti
+### Užduotis – versti tekstą naudojant vertimo išteklių
 
-1. Pridėkite Translator API raktą po `speech_api_key`:
+1. Po `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Pakeiskite `<key>` į jūsų Translator paslaugos resurso API raktą.
+    Pakeiskite `<key>` vertimo tarnybos ištekliaus API raktu.
 
-1. Virš `say` funkcijos apibrėžkite `translate_text` funkciją, kuri išvers tekstą iš serverio kalbos į vartotojo kalbą:
+1. Virš `say` funkcijos apibrėžkite `translate_text` funkciją, kuri išvers tekstą iš serverio kalbos į naudotojo kalbą:
 
     ```python
     def translate_text(text):
     ```
 
-1. Šioje funkcijoje apibrėžkite URL ir antraštes REST API skambučiui:
+1. Šios funkcijos viduje apibrėžkite REST API iškvietimo URL ir antraštes:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti 
     }
     ```
 
-    Šios API URL nėra specifinis vietovei, vietovė perduodama kaip antraštė. API raktas naudojamas tiesiogiai, todėl, skirtingai nei kalbos paslaugoje, nereikia gauti prieigos rakto iš rakto išdavėjo API.
+    Šios API URL nepriklauso nuo vietos – vieta nurodoma antraštėje. API raktas naudojamas tiesiogiai, todėl, kitaip nei kalbos tarnybos atveju, nereikia gauti prieigos žetono iš žetonų išdavimo API.
 
-1. Po to apibrėžkite parametrus ir užklausos turinį:
+1. Po šio apibrėžkite iškvietimo parametrus ir turinį:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti 
     }]
     ```
 
-    `params` apibrėžia parametrus, perduodamus API skambučiui, nurodant iš ir į kalbas. Šis skambutis išvers tekstą iš `from` kalbos į `to` kalbą.
+    Parametras `params` apibrėžia API iškvietimui perduodamus parametrus – kalbas, iš kurios ir į kurią verčiama. Šiuo iškvietimu tekstas bus išverstas iš `from` kalbos į `to` kalbą.
 
-    `body` nurodo tekstą, kurį reikia išversti. Tai yra masyvas, nes vienu skambučiu galima išversti kelis teksto blokus.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Atlikite REST API skambutį ir gaukite atsakymą:
+1. Iškvieskite REST API ir gaukite atsakymą:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Atsakymas, kuris grįžta, yra JSON masyvas, kuriame yra vienas elementas su vertimais. Šis elementas turi masyvą su visų `body` perduotų elementų vertimais.
+    Grąžinamas atsakymas yra JSON masyvas, kuriame yra vienas vertimus turintis elementas. Šiame elemente yra masyvas su visų užklausoje perduotų elementų vertimais.
 
     ```json
     [
@@ -154,13 +154,13 @@ Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti 
     ]
     ```
 
-1. Grąžinkite `text` savybę iš pirmojo vertimo pirmame masyvo elemente:
+1. Grąžinkite `test` pirmojo masyvo elemento pirmojo vertimo savybę:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Atnaujinkite `say` funkciją, kad išverstų tekstą prieš sugeneruojant SSML:
+1. Atnaujinkite `say` funkciją, kad ji išverstų tekstą, kuris bus ištariamas prieš sugeneruojant SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti 
     print('Translated:', text)
     ```
 
-    Šis kodas taip pat išspausdina originalią ir išverstą teksto versijas konsolėje.
+    Šis kodas taip pat išveda į konsolę pradinį ir išverstą teksto variantus.
 
-1. Paleiskite savo kodą. Įsitikinkite, kad jūsų funkcijų programa veikia, ir paprašykite laikmačio vartotojo kalba, kalbėdami ta kalba patys arba naudodami vertimo programėlę.
+1. Paleiskite kodą. Įsitikinkite, kad veikia jūsų funkcijų programa, ir paprašykite nustatyti laikmatį naudotojo kalba – patys kalbėkite ta kalba arba naudokite vertimo programą.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Kalbos paslauga nepalaiko teksto vertimo atgal į kalbą, todėl galite naudoti 
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Dėl skirtingų būdų, kaip galima pasakyti tą patį skirtingomis kalbomis, galite gauti vertimus, kurie šiek tiek skiriasi nuo pavyzdžių, kuriuos pateikėte LUIS. Jei taip nutinka, pridėkite daugiau pavyzdžių į LUIS, pertreniruokite ir vėl paskelbkite modelį.
+    > 💁 Kadangi skirtingose kalbose tas pats dalykas pasakomas skirtingai, vertimai gali šiek tiek skirtis nuo pavyzdžių, kuriuos pateikėte LUIS. Jei taip nutiktų, pridėkite daugiau pavyzdžių prie LUIS, iš naujo apmokykite modelį ir paskelbkite jį iš naujo.
 
-> 💁 Šį kodą galite rasti [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) aplanke.
+> 💁 Šį kodą rasite aplanke [kodas/virtualus-iot-įrenginys](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 Jūsų daugiakalbis laikmačio programa buvo sėkminga!
+😀 Jūsų daugiakalbė laikmačio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

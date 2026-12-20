@@ -1,93 +1,93 @@
 # Siirrä kasvisi pilveen
 
-![Tämän oppitunnin yhteenveto sketchnotena](../../../../../translated_images/fi/lesson-8.3f21f3c11159e6a0.webp)
+![Tämän oppitunnin kuvallinen yleiskatsaus](../../../../../translated_images/fi/lesson-8.3f21f3c11159e6a0.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Kuvalliset muistiinpanot: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi sen suurempana.
 
-Tämä oppitunti oli osa [IoT for Beginners Project 2 - Digital Agriculture -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx), jonka tuotti [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Tämä oppitunti oli osa sarjaa [IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) osoitteessa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Yhdistä laitteesi pilveen Azure IoT Hubin avulla](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Johdanto
 
-Edellisessä oppitunnissa opit yhdistämään kasvisi MQTT-välityspalvelimeen ja ohjaamaan relettä paikallisesti toimivalla palvelinkoodilla. Tämä muodostaa perustan internetiin yhdistetylle automaattiselle kastelujärjestelmälle, jota voidaan käyttää yksittäisistä kotikasveista aina kaupallisiin maatiloihin asti.
+Edellisellä oppitunnilla opit yhdistämään kasvisi MQTT-välittäjään ja ohjaamaan relettä paikallisesti suoritettavan palvelinkoodin avulla. Tämä muodostaa ytimen internetiin yhdistetylle automaattiselle kastelujärjestelmälle, jota käytetään niin yksittäisten kotikasvien kuin kaupallisten maatilojenkin kasteluun.
 
-IoT-laite kommunikoi julkisen MQTT-välityspalvelimen kanssa periaatteiden havainnollistamiseksi, mutta tämä ei ole luotettavin tai turvallisin tapa. Tässä oppitunnissa opit pilvipalveluista ja IoT-ominaisuuksista, joita julkiset pilvipalvelut tarjoavat. Lisäksi opit, kuinka voit siirtää kasvisi julkisesta MQTT-välityspalvelimesta yhteen näistä pilvipalveluista.
+IoT-laite viesti julkisen MQTT-välittäjän kanssa periaatteiden havainnollistamiseksi, mutta tämä ei ole luotettavin tai turvallisin tapa. Tällä oppitunnilla opit pilvestä ja julkisten pilvipalvelujen tarjoamista IoT-ominaisuuksista. Opit myös siirtämään kasvisi julkiselta MQTT-välittäjältä johonkin näistä pilvipalveluista.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Mikä on pilvi?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Luo pilvitilaus](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Pilven IoT-palvelut](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Luo IoT-palvelu pilvessä](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Kommunikoi IoT Hubin kanssa](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Yhdistä laitteesi IoT-palveluun](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Mikä pilvi on?](#what-is-the-cloud)
+* [Luo pilvitilaus](#create-a-cloud-subscription)
+* [Pilven IoT-palvelut](#cloud-iot-services)
+* [Luo IoT-palvelu pilveen](#create-an-iot-service-in-the-cloud)
+* [Viestintä IoT Hubin kanssa](#communicate-with-iot-hub)
+* [Yhdistä laitteesi IoT-palveluun](#connect-your-device-to-the-iot-service)
 
-## Mikä on pilvi?
+## Mikä pilvi on?
 
-Ennen pilvipalveluita yritykset, jotka halusivat tarjota palveluita työntekijöilleen (esim. tietokantoja tai tiedostojen tallennusta) tai yleisölle (esim. verkkosivustoja), rakensivat ja ylläpitivät omia datakeskuksiaan. Tämä vaihteli pienestä huoneesta, jossa oli muutama tietokone, aina kokonaisiin rakennuksiin, joissa oli satoja tietokoneita. Yritykset vastasivat kaikesta, mukaan lukien:
+Ennen pilvipalveluja yritys, joka halusi tarjota palveluja työntekijöilleen (kuten tietokantoja tai tiedostojen tallennustilaa), tai yleisölle (kuten verkkosivustoja), rakensi ja ylläpiti datakeskuksen. Se saattoi olla pieni huone, jossa oli muutama tietokone, tai rakennus, jossa oli paljon tietokoneita. Yritys hallinnoi kaikkea, muun muassa seuraavia:
 
 * Tietokoneiden hankinta
 * Laitteiston ylläpito
 * Sähkö ja jäähdytys
-* Verkkoyhteydet
-* Turvallisuus, mukaan lukien rakennuksen ja ohjelmistojen suojaaminen
+* Verkottuminen
+* Tietoturva, mukaan lukien rakennuksen ja tietokoneiden ohjelmistojen suojaaminen
 * Ohjelmistojen asennus ja päivitykset
 
-Tämä oli usein erittäin kallista, vaati laajaa osaamista ja oli hidasta muuttaa tarpeiden mukaan. Esimerkiksi, jos verkkokauppa halusi valmistautua kiireiseen joulusesonkiin, sen piti suunnitella kuukausia etukäteen hankkiakseen lisää laitteistoa, konfiguroidakseen sen ja asentaakseen tarvittavat ohjelmistot. Kun sesonki oli ohi ja myynti laski, yritykselle jäi käyttämättömiä tietokoneita odottamaan seuraavaa kiireistä kautta.
+Tämä saattoi olla hyvin kallista, vaatia monenlaista osaavaa henkilöstöä ja tehdä muutosten toteuttamisesta hyvin hidasta. Jos esimerkiksi verkkokauppa halusi varautua kiireiseen lomakauteen, sen olisi pitänyt suunnitella kuukausia etukäteen lisälaitteiston hankkimista, määritystä ja asennusta sekä myyntiprosessin suorittamiseen tarvittavan ohjelmiston asentamista. Lomakauden jälkeen, kun myynti taas väheni, yritykselle jäisi tietokoneita, joista se oli maksanut ja jotka seisoisivat käyttämättöminä seuraavaan sesonkiin asti.
 
-✅ Uskotko, että tämä mahdollisti yritysten nopean reagoinnin? Jos esimerkiksi verkkovaateliike nousisi yhtäkkiä suosioon julkkiksen käyttämien vaatteiden ansiosta, pystyisikö se lisäämään laskentatehoaan riittävän nopeasti vastatakseen tilauspiikkiin?
+✅ Luuletko, että tämä mahdollistaisi yritysten nopean toiminnan? Jos julkkis nähtäisiin yhtäkkiä verkkovaatekaupan vaatteissa ja kauppa nousisi suosioon, pystyisikö se kasvattamaan laskentatehoaan riittävän nopeasti vastatakseen äkilliseen tilaustulvaan?
 
 ### Jonkun toisen tietokone
 
-Pilveä kutsutaan usein vitsikkäästi "jonkun toisen tietokoneeksi". Alkuperäinen idea oli yksinkertainen – tietokoneiden ostamisen sijaan vuokrataan jonkun toisen tietokone. Pilvipalveluntarjoaja hallinnoi valtavia datakeskuksia ja vastaa kaikesta: laitteiston hankinnasta ja asennuksesta, sähkön ja jäähdytyksen hallinnasta, verkkoyhteyksistä, rakennusten turvallisuudesta sekä laitteiston ja ohjelmistojen päivityksistä. Asiakkaana vuokraat tarvitsemasi tietokoneet, lisäät kapasiteettia kysynnän kasvaessa ja vähennät sitä kysynnän laskiessa. Näitä pilvidatakeskuksia on ympäri maailmaa.
+Pilveä kutsutaan usein leikillisesti ”jonkun toisen tietokoneeksi”. Alkuperäinen ajatus oli yksinkertainen: tietokoneiden ostamisen sijaan vuokraat jonkun toisen tietokonetta. Joku toinen eli pilvipalveluntarjoaja hallinnoi valtavia datakeskuksia. Se vastaisi laitteiston hankinnasta ja asennuksesta, sähköstä ja jäähdytyksestä, verkottumisesta, rakennuksen tietoturvasta sekä laitteiston ja ohjelmistojen päivityksistä – kaikesta. Asiakkaana vuokraisit tarvitsemasi tietokoneet, vuokraisit lisää kysynnän kasvaessa ja vähentäisit vuokraamiesi tietokoneiden määrää kysynnän laskiessa. Näitä pilvidatakeskuksia on ympäri maailmaa.
 
 ![Microsoftin pilvidatakeskus](../../../../../translated_images/fi/azure-region-existing.73f704604f2aa6cb.webp)
 ![Microsoftin pilvidatakeskuksen suunniteltu laajennus](../../../../../translated_images/fi/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Nämä datakeskukset voivat olla useiden neliökilometrien kokoisia. Yllä olevat kuvat on otettu muutama vuosi sitten Microsoftin pilvidatakeskuksesta, ja ne näyttävät keskuksen alkuperäisen koon sekä suunnitellun laajennuksen. Laajennusta varten raivattu alue on yli 5 neliökilometriä.
+Nämä datakeskukset voivat olla pinta-alaltaan useita neliökilometrejä. Yllä olevat kuvat otettiin muutama vuosi sitten Microsoftin pilvidatakeskuksessa, ja niissä näkyvät alkuperäinen koko sekä suunniteltu laajennus. Laajennusta varten raivattu alue on yli 5 neliökilometriä.
 
-> 💁 Nämä datakeskukset kuluttavat niin paljon energiaa, että joillakin on omat voimalaitoksensa. Suuren kokonsa ja pilvipalveluntarjoajien investointien ansiosta ne ovat yleensä erittäin ympäristöystävällisiä. Ne ovat tehokkaampia kuin lukuisat pienet datakeskukset, toimivat pääosin uusiutuvalla energialla, ja pilvipalveluntarjoajat pyrkivät vähentämään jätettä, säästämään vettä ja istuttamaan uusia metsiä korvaamaan rakennustöiden vuoksi kaadetut metsät. Voit lukea lisää pilvipalveluntarjoajien kestävän kehityksen toimista [Azure Sustainability -sivustolta](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Nämä datakeskukset tarvitsevat niin paljon sähköä, että joillakin niistä on omat voimalaitokset. Kokonsa ja pilvipalveluntarjoajien tekemien suurten investointien ansiosta ne ovat yleensä hyvin ympäristöystävällisiä. Ne ovat tehokkaampia kuin suuri määrä pieniä datakeskuksia, toimivat pääosin uusiutuvalla energialla, ja pilvipalveluntarjoajat tekevät kovasti töitä jätteen vähentämiseksi, vedenkulutuksen pienentämiseksi ja metsien uudelleenistuttamiseksi niiden tilalle, jotka on kaadettu datakeskusten rakentamista varten. Voit lukea lisää yhden pilvipalveluntarjoajan kestävän kehityksen työstä [Azuren kestävän kehityksen sivustolta](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Tee tutkimusta: Lue suurista pilvipalveluista, kuten [Microsoftin Azure](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) tai [Googlen GCP](https://cloud.google.com). Kuinka monta datakeskusta niillä on ja missä ne sijaitsevat?
+✅ Tee hieman taustatutkimusta: tutustu suuriin pilvipalveluihin, kuten [Microsoftin Azureen](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) ja [Googlen GCP:hen](https://cloud.google.com). Kuinka monta datakeskusta niillä on, ja missä päin maailmaa ne sijaitsevat?
 
-Pilven käyttö alentaa yritysten kustannuksia ja antaa niiden keskittyä ydinosaamiseensa, jättäen pilvipalveluiden asiantuntemuksen palveluntarjoajalle. Yritysten ei enää tarvitse vuokrata tai ostaa datakeskustilaa, maksaa eri palveluntarjoajille yhteyksistä ja sähköstä tai palkata asiantuntijoita. Sen sijaan ne voivat maksaa yhden kuukausilaskun pilvipalveluntarjoajalle, joka huolehtii kaikesta.
+Pilven käyttö pitää yritysten kustannukset kurissa ja antaa niiden keskittyä siihen, mitä ne osaavat parhaiten, kun taas pilvipalvelujen asiantuntemus jää palveluntarjoajan vastuulle. Yritysten ei enää tarvitse vuokrata tai ostaa tilaa datakeskuksesta, maksaa yhteyksistä ja sähköstä eri palveluntarjoajille tai palkata asiantuntijoita. Sen sijaan ne voivat maksaa pilvipalveluntarjoajalle yhden kuukausilaskun, joka kattaa kaiken tarvittavan.
 
-Pilvipalveluntarjoajat voivat hyödyntää mittakaavaetuja alentamaan kustannuksia, ostamalla laitteistoa suurissa erissä halvemmalla, investoimalla työkaluihin ylläpitotyön vähentämiseksi ja jopa suunnittelemalla ja rakentamalla omaa laitteistoaan parantaakseen pilvipalveluitaan.
+Pilvipalveluntarjoaja voi hyödyntää mittakaavaetuja kustannusten alentamiseksi: se voi ostaa tietokoneita suuria määriä halvemmalla, investoida ylläpitotyötä vähentäviin työkaluihin ja jopa suunnitella ja rakentaa omaa laitteistoaan pilvipalvelujensa parantamiseksi.
 
 ### Microsoft Azure
 
-Azure on Microsoftin kehittäjille suunnattu pilvipalvelu, ja tätä pilvipalvelua käytät näissä oppitunneissa. Alla oleva video antaa lyhyen yleiskatsauksen Azuresta:
+Azure on Microsoftin kehittäjille suunnattu pilvipalvelu, jota käytät näillä oppitunneilla. Alla olevassa videossa esitellään lyhyesti Azure:
 
-[![Azure yleiskatsausvideo](../../../../../translated_images/fi/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Yleiskatsaus Azureen -video](../../../../../translated_images/fi/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Luo pilvitilaus
 
-Jotta voit käyttää pilvipalveluita, sinun on rekisteröidyttävä pilvipalveluntarjoajan tilaukseen. Tässä oppitunnissa rekisteröidyt Microsoft Azuren tilaukseen. Jos sinulla on jo Azure-tilaus, voit ohittaa tämän tehtävän. Alla kuvatut tilausvaihtoehdot ovat ajankohtaisia kirjoitushetkellä, mutta ne voivat muuttua.
+Jotta voit käyttää pilvipalveluja, sinun on rekisteröidyttävä pilvipalveluntarjoajan tilaukseen. Tätä oppituntia varten rekisteröidyt Microsoft Azure -tilaukseen. Jos sinulla on jo Azure-tilaus, voit ohittaa tämän tehtävän. Tässä kuvatut tilaustiedot pitivät paikkansa kirjoitushetkellä, mutta ne saattavat muuttua.
 
-> 💁 Jos käytät näitä oppitunteja koulusi kautta, sinulla saattaa jo olla käytössä Azure-tilaus. Tarkista asia opettajaltasi.
+> 💁 Jos käyt oppitunteja koulusi kautta, sinulla saattaa jo olla käytössäsi Azure-tilaus. Tarkista asia opettajaltasi.
 
-On olemassa kaksi erilaista ilmaista Azure-tilausta, joihin voit rekisteröityä:
+Voit rekisteröityä kahdentyyppiseen ilmaiseen Azure-tilaukseen:
 
-* **Azure for Students** - Tämä tilaus on suunnattu yli 18-vuotiaille opiskelijoille. Rekisteröitymiseen ei tarvita luottokorttia, ja koulun sähköpostiosoitetta käytetään opiskelijastatuksen vahvistamiseen. Rekisteröityessäsi saat 100 Yhdysvaltain dollaria käytettäväksi pilvipalveluihin sekä ilmaisia palveluita, kuten ilmaisen version IoT-palvelusta. Tämä kestää 12 kuukautta, ja voit uusia sen vuosittain niin kauan kuin olet opiskelija.
+* **Azure for Students** - Tämä on yli 18-vuotiaille opiskelijoille tarkoitettu tilaus. Rekisteröitymiseen ei tarvita luottokorttia, ja opiskelijastatus vahvistetaan koulun sähköpostiosoitteella. Rekisteröityessäsi saat US$100 käytettäväksi pilviresursseihin sekä maksuttomia palveluja, kuten IoT-palvelun ilmaisen version. Tilaus on voimassa 12 kuukautta, ja voit uusia sen vuosittain niin kauan kuin olet opiskelija.
 
-* **Azure Free Subscription** - Tämä tilaus on tarkoitettu kaikille, jotka eivät ole opiskelijoita. Rekisteröitymiseen tarvitaan luottokortti, mutta korttia ei veloiteta, vaan sitä käytetään vain henkilöllisyyden vahvistamiseen. Saat 200 dollaria luottoa käytettäväksi ensimmäisten 30 päivän aikana mihin tahansa palveluun sekä ilmaisia Azure-palveluiden tasoja. Kun luotto on käytetty, korttiasi ei veloiteta, ellei tilausta muuteta maksulliseksi.
+* **Azure Free -tilaus** - Tämä tilaus on tarkoitettu kaikille, jotka eivät ole opiskelijoita. Tarvitset tilauksen rekisteröitymiseen luottokortin, mutta kortiltasi ei veloiteta mitään. Sitä käytetään vain sen varmistamiseen, että olet oikea ihminen etkä botti. Saat käyttöösi $200 krediittiä, joita voit käyttää mihin tahansa palveluun ensimmäisten 30 päivän aikana, sekä Azuren palvelujen ilmaisversiot. Kun krediitti on käytetty, kortiltasi ei veloiteta mitään, ellet siirry käytön mukaan laskutettavaan tilaukseen.
 
-> 💁 Microsoft tarjoaa myös Azure for Students Starter -tilauksen alle 18-vuotiaille opiskelijoille, mutta kirjoitushetkellä tämä ei tue IoT-palveluita.
+> 💁 Microsoft tarjoaa myös alle 18-vuotiaille opiskelijoille tarkoitettua Azure for Students Starter -tilausta, mutta kirjoitushetkellä se ei tue IoT-palveluja.
 
-### Tehtävä - rekisteröidy ilmaiseen pilvitilaukseen
+### Tehtävä – rekisteröidy ilmaiseen pilvitilaukseen
 
-Jos olet yli 18-vuotias opiskelija, voit rekisteröityä Azure for Students -tilaukseen. Sinun on vahvistettava koulun sähköpostiosoitteesi. Tämä voidaan tehdä kahdella tavalla:
+Jos olet vähintään 18-vuotias opiskelija, voit rekisteröityä Azure for Students -tilaukseen. Sinun on vahvistettava opiskelijastatuksesi koulun sähköpostiosoitteella. Voit tehdä tämän kahdella tavalla:
 
-* Rekisteröidy GitHubin opiskelijakehittäjäpakettiin osoitteessa [education.github.com/pack](https://education.github.com/pack). Tämä antaa sinulle pääsyn useisiin työkaluihin ja tarjouksiin, mukaan lukien GitHub ja Microsoft Azure. Kun olet rekisteröitynyt kehittäjäpakettiin, voit aktivoida Azure for Students -tarjouksen.
+* Rekisteröidy GitHub Student Developer Packiin osoitteessa [education.github.com/pack](https://education.github.com/pack). Saat käyttöösi monenlaisia työkaluja ja etuja, kuten GitHubin ja Microsoft Azuren. Kun olet rekisteröitynyt Developer Packiin, voit ottaa käyttöön Azure for Students -tarjouksen.
 
 * Rekisteröidy suoraan Azure for Students -tilaukseen osoitteessa [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Jos koulun sähköpostiosoitettasi ei tunnisteta, luo [ongelma tähän repoihin](https://github.com/Microsoft/IoT-For-Beginners/issues), niin yritämme lisätä sen Azure for Students -sallittujen listalle.
+> ⚠️ Jos koulusi sähköpostiosoitetta ei tunnisteta, tee [ilmoitus tässä repositoriossa](https://github.com/Microsoft/IoT-For-Beginners/issues) niin selvitämme, voidaanko osoite lisätä Azure for Students -sallittujen listalle.
 
 Jos et ole opiskelija tai sinulla ei ole voimassa olevaa koulun sähköpostiosoitetta, voit rekisteröityä Azure Free -tilaukseen.
 
@@ -95,74 +95,76 @@ Jos et ole opiskelija tai sinulla ei ole voimassa olevaa koulun sähköpostiosoi
 
 ## Pilven IoT-palvelut
 
-Käyttämäsi julkinen testikäyttöön tarkoitettu MQTT-välityspalvelin on loistava työkalu oppimiseen, mutta sillä on useita haittoja kaupallisessa käytössä:
+Käyttämäsi julkinen MQTT-testivälittäjä on hyvä apuväline opiskeluun, mutta kaupallisessa käytössä sillä on useita haittoja:
 
-* Luotettavuus - se on ilmainen palvelu ilman takuita, ja se voidaan sulkea milloin tahansa
-* Turvallisuus - se on julkinen, joten kuka tahansa voi kuunnella telemetriatietojasi tai lähettää komentoja laitteidesi ohjaamiseksi
-* Suorituskyky - se on suunniteltu vain muutamille testiviesteille, joten se ei kestä suurta viestimäärää
-* Löydettävyys - ei ole keinoa tietää, mitkä laitteet ovat yhteydessä
+* Luotettavuus – palvelu on maksuton eikä sen toimivuutta taata, ja se voidaan sulkea milloin tahansa
+* Tietoturva – palvelu on julkinen, joten kuka tahansa voi kuunnella telemetriatietojasi tai lähettää komentoja laitteistosi ohjaamiseksi
+* Suorituskyky – palvelu on suunniteltu vain muutamien testiviestien käsittelyyn, eikä se selviäisi suuresta viestimäärästä
+* Laitteiden tunnistaminen – ei ole mahdollista tietää, mitkä laitteet ovat yhteydessä
 
-Pilven IoT-palvelut ratkaisevat nämä ongelmat. Niitä ylläpitävät suuret pilvipalveluntarjoajat, jotka investoivat voimakkaasti luotettavuuteen ja ovat valmiina korjaamaan mahdolliset ongelmat. Niissä on sisäänrakennettu turvallisuus, joka estää hakkereita lukemasta tietojasi tai lähettämästä vääriä komentoja. Ne ovat myös erittäin suorituskykyisiä, pystyvät käsittelemään miljoonia viestejä päivittäin ja hyödyntävät pilven skaalautuvuutta tarpeen mukaan.
+Pilven IoT-palvelut ratkaisevat nämä ongelmat. Niitä ylläpitävät suuret pilvipalveluntarjoajat, jotka investoivat voimakkaasti luotettavuuteen ja ovat valmiina korjaamaan mahdolliset ongelmat. Palveluihin sisältyy tietoturva, joka estää hakkereita lukemasta tietojasi tai lähettämästä luvattomia komentoja. Ne ovat myös tehokkaita ja pystyvät käsittelemään miljoonia viestejä päivittäin. Pilven ansiosta kapasiteettia voidaan kasvattaa tarpeen mukaan.
 
-> 💁 Vaikka näistä eduista maksetaan kuukausimaksu, useimmat pilvipalveluntarjoajat tarjoavat ilmaisen version IoT-palvelustaan, jossa on rajoitettu määrä viestejä päivässä tai laitteita, jotka voivat yhdistää. Tämä ilmainen versio on yleensä enemmän kuin tarpeeksi kehittäjälle palvelun oppimiseen. Tässä oppitunnissa käytät ilmaista versiota.
+> 💁 Näistä eduista maksetaan kuukausimaksua, mutta useimmat pilvipalveluntarjoajat tarjoavat IoT-palvelustaan ilmaisen version, jossa viestien päivittäistä määrää tai yhdistettävien laitteiden määrää on rajoitettu. Ilmainen versio riittää yleensä mainiosti siihen, että kehittäjä voi tutustua palveluun. Tällä oppitunnilla käytät ilmaista versiota.
 
-IoT-laitteet yhdistävät pilvipalveluun joko laite-SDK:n (kirjasto, joka tarjoaa koodia palvelun ominaisuuksien hyödyntämiseen) avulla tai suoraan viestintäprotokollan, kuten MQTT:n tai HTTP:n, kautta. Laite-SDK on yleensä helpoin tapa, koska se hoitaa kaiken puolestasi, kuten tietää, mitä aiheita julkaista tai tilata, ja miten käsitellä turvallisuutta.
+IoT-laitteet yhdistetään pilvipalveluun joko laitteen SDK:n avulla (kirjaston, joka tarjoaa koodia palvelun ominaisuuksien käyttöön), tai suoraan viestintäprotokollalla, kuten MQTT:llä tai HTTP:llä. Laitteen SDK on yleensä helpoin tapa, sillä se hoitaa kaiken puolestasi. Se tietää esimerkiksi, mitä aiheita julkaista tai tilata ja miten tietoturvaa käsitellään.
 
-![Laitteet yhdistävät palveluun laite-SDK:n avulla. Palvelinkoodi yhdistää palveluun myös SDK:n kautta](../../../../../translated_images/fi/iot-service-connectivity.7e873847921a5d6f.webp)
+![Laitteet yhdistetään palveluun laitteen SDK:n avulla. Myös palvelinkoodi yhdistetään palveluun SDK:n kautta](../../../../../translated_images/fi/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Laitteesi kommunikoi sitten sovelluksesi muiden osien kanssa tämän palvelun kautta – samalla tavalla kuin lähetit telemetriatietoja ja vastaanotit komentoja MQTT:n kautta. Tämä tapahtuu yleensä palvelu-SDK:n tai vastaavan kirjaston avulla. Viestit tulevat laitteeltasi palveluun, jossa sovelluksesi muut osat voivat lukea ne, ja viestit voidaan lähettää takaisin laitteellesi.
+Laite viestii tämän palvelun kautta sovelluksesi muiden osien kanssa – samalla tavalla kuin lähetit telemetriatietoja ja vastaanotit komentoja MQTT:n kautta. Tähän käytetään yleensä palvelun SDK:ta tai vastaavaa kirjastoa. Viestit kulkevat laitteeltasi palveluun, josta sovelluksesi muut osat voivat lukea ne, ja viestejä voidaan lähettää takaisin laitteellesi.
 
-![Laitteet, joilla ei ole voimassa olevaa salaisuutta, eivät voi yhdistää IoT-palveluun](../../../../../translated_images/fi/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Laitteet, joilla ei ole kelvollista salaista avainta, eivät voi yhdistää IoT-palveluun](../../../../../translated_images/fi/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Nämä palvelut toteuttavat turvallisuuden tietämällä kaikista laitteista, jotka voivat yhdistää ja lähettää tietoja, joko rekisteröimällä laitteet etukäteen palveluun tai antamalla laitteille salaisia avaimia tai varmenteita, joita ne voivat käyttää rekisteröityessään palveluun ensimmäistä kertaa. Tuntemattomat laitteet eivät voi yhdistää; jos ne yrittävät, palvelu hylkää yhteyden ja jättää niiden lähettämät viestit huomiotta.
+Palvelut toteuttavat tietoturvan pitämällä kirjaa kaikista laitteista, jotka voivat yhdistää ja lähettää tietoja. Laitteet voidaan joko rekisteröidä palveluun etukäteen tai niille voidaan antaa salaisia avaimia tai varmenteita, joiden avulla ne voivat rekisteröityä palveluun ensimmäisellä yhteydenottokerralla. Tuntemattomat laitteet eivät voi muodostaa yhteyttä. Jos ne yrittävät, palvelu hylkää yhteyden ja sivuuttaa niiden lähettämät viestit.
 
-✅ Tee tutkimusta: Mitä haittoja on avoimessa IoT-palvelussa, johon mikä tahansa laite tai koodi voi yhdistää? Löydätkö esimerkkejä hakkereista, jotka ovat hyödyntäneet tällaisia palveluita?
+✅ Tee hieman taustatutkimusta: mitä haittaa on avoimesta IoT-palvelusta, johon mikä tahansa laite tai koodi voi yhdistää? Löydätkö konkreettisia esimerkkejä hakkereista, jotka ovat käyttäneet tätä hyväkseen?
 
-Sovelluksesi muut osat voivat yhdistää IoT-palveluun ja saada tietoa kaikista yhdistetyistä tai rekisteröidyistä laitteista sekä kommunikoida niiden kanssa suoraan joko yksittäin tai massana.
-💁 IoT-palvelut toteuttavat myös lisäominaisuuksia, ja pilvipalveluntarjoajilla on lisäpalveluita ja sovelluksia, jotka voidaan yhdistää palveluun. Esimerkiksi, jos haluat tallentaa kaikki laitteiden lähettämät telemetriaviestit tietokantaan, pilvipalveluntarjoajan asetustyökalussa on yleensä vain muutama klikkaus, jotta palvelu voidaan yhdistää tietokantaan ja dataa voidaan alkaa siirtää sinne.
+Myös sovelluksesi muut osat voivat yhdistää IoT-palveluun, nähdä kaikki siihen yhdistetyt tai rekisteröidyt laitteet sekä viestiä niiden kanssa suoraan joko ryhmissä tai yksitellen.
+
+> 💁 IoT-palveluissa on myös muita toimintoja, ja pilvipalveluntarjoajilla on muita palveluja ja sovelluksia, jotka voidaan yhdistää niihin. Jos esimerkiksi haluat tallentaa kaikkien laitteiden lähettämät telemetriaviestit tietokantaan, palvelun yhdistäminen tietokantaan ja tietojen virran käynnistäminen onnistuu yleensä muutamalla napsautuksella pilvipalveluntarjoajan määritystyökalussa.
+
 ## Luo IoT-palvelu pilveen
 
-Nyt kun sinulla on Azure-tilaus, voit rekisteröityä IoT-palveluun. Microsoftin IoT-palvelu tunnetaan nimellä Azure IoT Hub.
+Nyt kun sinulla on Azure-tilaus, voit rekisteröityä IoT-palveluun. Microsoftin IoT-palvelun nimi on Azure IoT Hub.
 
-![Azure IoT Hub -logo](../../../../../translated_images/fi/azure-iot-hub-logo.28a19de76d0a1932.webp)
+![Azure IoT Hubin logo](../../../../../translated_images/fi/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Alla oleva video antaa lyhyen yleiskatsauksen Azure IoT Hubista:
+Alla olevassa videossa esitellään lyhyesti Azure IoT Hub:
 
-[![Azure IoT Hub -yleiskatsausvideo](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Yleiskatsaus Azure IoT Hubiin -video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video klikkaamalla yllä olevaa kuvaa
 
-✅ Käytä hetki aikaa tutkiaksesi ja lue IoT Hubin yleiskatsaus [Microsoft IoT Hub -dokumentaatiosta](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Käytä hetki taustatutkimukseen ja lue IoT Hubin yleiskuvaus [Microsoft IoT Hubin dokumentaatiosta](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Azure-pilvipalvelut voidaan määrittää joko verkkopohjaisen portaalin kautta tai komentorivikäyttöliittymän (CLI) avulla. Tässä tehtävässä käytät CLI:tä.
+Azuren pilvipalveluja voi määrittää verkkopohjaisen portaalin tai komentorivikäyttöliittymän kautta (CLI). Tässä tehtävässä käytät CLI:tä.
 
-### Tehtävä - asenna Azure CLI
+### Tehtävä – asenna Azure CLI
 
-Jotta voit käyttää Azure CLI:tä, se on ensin asennettava tietokoneellesi tai Macillesi.
+Jotta voit käyttää Azure CLI:tä, se on ensin asennettava PC- tai Mac-tietokoneellesi.
 
-1. Seuraa ohjeita [Azure CLI -dokumentaatiossa](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) asentaaksesi CLI:n.
+1. Asenna CLI noudattamalla ohjeita [Azure CLI:n dokumentaatiossa](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) .
 
-1. Azure CLI tukee useita laajennuksia, jotka lisäävät ominaisuuksia monenlaisten Azure-palveluiden hallintaan. Asenna IoT-laajennus suorittamalla seuraava komento komentoriviltäsi tai terminaalistasi:
+1. Azure CLI tukee useita laajennuksia, jotka lisäävät ominaisuuksia monenlaisten Azure-palvelujen hallintaan. Asenna IoT-laajennus suorittamalla komentorivillä tai päätteessä seuraava komento:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Suorita seuraava komento komentoriviltäsi tai terminaalistasi kirjautuaksesi Azure-tilaukseesi Azure CLI:n kautta.
+1. Kirjaudu Azure-tilaukseesi Azure CLI:ssä suorittamalla komentorivillä tai päätteessä seuraava komento.
 
     ```sh
     az login
     ```
 
-    Oletusselaimessasi avautuu verkkosivu. Kirjaudu sisään käyttämällä tiliä, jolla rekisteröidyit Azure-tilaukseen. Kun olet kirjautunut sisään, voit sulkea selainvälilehden.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Jos sinulla on useita Azure-tilauksia, kuten koulun tarjoama ja oma Azure for Students -tilaus, sinun on valittava, mitä haluat käyttää. Suorita seuraava komento nähdäksesi kaikki tilaukset, joihin sinulla on pääsy:
+1. Jos sinulla on useita Azure-tilauksia, esimerkiksi koulun tarjoama tilaus ja oma Azure for Students -tilauksesi, sinun on valittava, mitä niistä haluat käyttää. Suorita seuraava komento, jotta näet kaikki tilaukset, joihin sinulla on käyttöoikeus:
 
     ```sh
     az account list --output table
     ```
 
-    Tulosteessa näet jokaisen tilauksen nimen ja sen `SubscriptionId`-tunnuksen.
+    Tulosteessa näet kunkin tilauksen nimen sekä sen `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Jotta voit käyttää Azure CLI:tä, se on ensin asennettava tietokoneellesi tai
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Valitse haluamasi tilaus seuraavalla komennolla:
+    Valitse käytettävä tilaus seuraavalla komennolla:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Korvaa `<SubscriptionId>` sen tilauksen tunnuksella, jota haluat käyttää. Suoritettuasi tämän komennon, suorita komento uudelleen nähdäksesi tilisi. Näet, että `IsDefault`-sarake on merkitty `True`:ksi valitsemallesi tilaukselle.
+    Korvaa `<SubscriptionId>` sen tilauksen tunnuksella, jota haluat käyttää. Kun olet suorittanut tämän komennon, suorita tilien luettelointikomento uudelleen. Näet, että `IsDefault` sarake on merkitty arvolla `True` äsken valitsemasi tilauksen kohdalla.
 
-### Tehtävä - luo resurssiryhmä
+### Tehtävä – luo resurssiryhmä
 
-Azure-palvelut, kuten IoT Hub -instanssit, virtuaalikoneet, tietokannat tai tekoälypalvelut, tunnetaan nimellä **resurssit**. Jokaisen resurssin on kuuluttava **resurssiryhmään**, joka on looginen ryhmä yhdelle tai useammalle resurssille.
+Azure-palveluita, kuten IoT Hub -instansseja, virtuaalikoneita, tietokantoja tai tekoälypalveluita, kutsutaan **resursseiksi**. Jokaisen resurssin on sijaittava **resurssiryhmässä**, joka on yhden tai useamman resurssin looginen ryhmittely.
 
-> 💁 Resurssiryhmien käyttö mahdollistaa useiden palveluiden hallinnan kerralla. Esimerkiksi, kun olet suorittanut kaikki tämän projektin oppitunnit, voit poistaa resurssiryhmän, jolloin kaikki sen sisältämät resurssit poistetaan automaattisesti.
+> 💁 Resurssiryhmien avulla voit hallita useita palveluita kerralla. Kun olet esimerkiksi suorittanut kaikki tämän projektin oppitunnit, voit poistaa resurssiryhmän, jolloin kaikki sen sisältämät resurssit poistetaan automaattisesti.
 
-1. Azurella on useita datakeskuksia ympäri maailmaa, ja ne on jaettu alueisiin. Kun luot Azure-resurssin tai resurssiryhmän, sinun on määritettävä, mihin haluat sen luotavan. Suorita seuraava komento saadaksesi luettelon sijainneista:
+1. Ympäri maailmaa on useita Azure-konesaleja, jotka on jaettu alueisiin. Kun luot Azure-resurssin tai resurssiryhmän, sinun on määritettävä, minne se luodaan. Suorita seuraava komento saadaksesi luettelon sijainneista:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Näet pitkän luettelon sijainneista.
+    Näet luettelon sijainneista. Luettelo on pitkä.
 
-    > 💁 Tämän kirjoitushetkellä on 65 sijaintia, joihin voit sijoittaa resursseja.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Azure-palvelut, kuten IoT Hub -instanssit, virtuaalikoneet, tietokannat tai teko
     ...
     ```
 
-    Kirjoita muistiin lähimmän alueen `Name`-sarakkeen arvo. Voit tarkastella alueita kartalla [Azure geographies -sivulla](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Merkitse muistiin `Name` sarakkeessa näkyvä arvo sinua lähimpänä olevalta alueelta. Löydät alueet kartalta [Azure-maantiede-sivulta](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Suorita seuraava komento luodaksesi resurssiryhmän nimeltä `soil-moisture-sensor`. Resurssiryhmän nimien on oltava yksilöllisiä tilauksessasi.
+1. Luo seuraavalla komennolla resurssiryhmä nimeltä `soil-moisture-sensor`. Resurssiryhmien nimien on oltava tilauksessasi yksilöllisiä.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Korvaa `<location>` valitsemallasi sijainnilla edellisessä vaiheessa.
+    Korvaa `<location>` edellisessä vaiheessa valitsemallasi sijainnilla.
 
-### Tehtävä - luo IoT Hub
+### Tehtävä – luo IoT Hub
 
-Nyt voit luoda IoT Hub -resurssin resurssiryhmääsi.
+Voit nyt luoda IoT Hub -resurssin resurssiryhmääsi.
 
-1. Käytä seuraavaa komentoa luodaksesi IoT Hub -resurssisi:
+1. Luo IoT Hub -resurssi seuraavalla komennolla:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Nyt voit luoda IoT Hub -resurssin resurssiryhmääsi.
                       --name <hub_name>
     ```
 
-    Korvaa `<hub_name>` hubillesi valitsemallasi nimellä. Nimen on oltava maailmanlaajuisesti yksilöllinen – toisin sanoen, mikään muu IoT Hub ei voi käyttää samaa nimeä. Tätä nimeä käytetään URL-osoitteessa, joka osoittaa hubiin, joten sen on oltava ainutlaatuinen. Käytä esimerkiksi `soil-moisture-sensor-` ja lisää loppuun yksilöllinen tunniste, kuten satunnaisia sanoja tai nimesi.
+    Korvaa `<hub_name>` keskittimellesi antamallasi nimellä. Nimen on oltava maailmanlaajuisesti yksilöllinen, eli kukaan muu ei saa olla luonut samannimistä IoT Hubia. Nimeä käytetään keskittimeen osoittavassa URL-osoitteessa, joten sen on oltava yksilöllinen. Voit käyttää esimerkiksi nimeä `soil-moisture-sensor-` ja lisätä sen loppuun yksilöllisen tunnisteen, kuten satunnaisia sanoja tai oman nimesi.
 
-    `--sku F1` -vaihtoehto määrittää ilmaisen tason käytettäväksi. Ilmainen taso tukee 8 000 viestiä päivässä ja sisältää suurimman osan maksullisten tasojen ominaisuuksista.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Eri Azure-palveluiden hinnoittelutasot tunnetaan nimellä tierit. Jokaisella tasolla on eri kustannukset ja ne tarjoavat erilaisia ominaisuuksia tai datamääriä.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Jos haluat oppia lisää hinnoittelusta, voit tutustua [Azure IoT Hub -hinnoitteluoppaaseen](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    `--partition-count 2` -vaihtoehto määrittää, kuinka monta datavirtaa IoT Hub tukee. Useammat osiot vähentävät datan tukkeutumista, kun useat tahot lukevat ja kirjoittavat IoT Hubiin. Osioiden käsittely on tämän oppitunnin ulkopuolella, mutta tämä arvo on asetettava ilmaisen tason IoT Hubin luomiseksi.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Voit luoda vain yhden ilmaisen tason IoT Hubin per tilaus.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub luodaan. Tämä voi kestää minuutin tai kaksi.
+IoT Hub luodaan. Tämä voi kestää noin minuutin.
 
-## Kommunikoi IoT Hubin kanssa
+## Viestintä IoT Hubin kanssa
 
-Edellisessä oppitunnissa käytit MQTT:tä ja lähetit viestejä eri aiheisiin, joilla oli eri tarkoituksia. Sen sijaan, että viestit lähetettäisiin eri aiheiden kautta, IoT Hubilla on useita määriteltyjä tapoja, joilla laite voi kommunikoida hubin kanssa tai hubi laitteen kanssa.
+Edellisessä oppitunnissa käytit MQTT:tä ja lähetit viestejä edestakaisin eri aiheissa, joilla kullakin oli oma käyttötarkoituksensa. Sen sijaan, että viestit lähetettäisiin eri aiheissa, IoT Hubissa on useita määriteltyjä tapoja, joilla laite voi viestiä keskittimen kanssa tai keskitin laitteen kanssa.
 
-> 💁 IoT Hubin ja laitteen välinen viestintä voi käyttää taustalla MQTT:tä, HTTPS:ää tai AMQP:tä.
+> 💁 Kulissien takana IoT Hubin ja laitteen välinen viestintä voi käyttää MQTT:tä, HTTPS:ää tai AMQP:tä.
 
-* Laitteesta pilveen (D2C) -viestit – nämä ovat viestejä, jotka lähetetään laitteesta IoT Hubiin, kuten telemetriatietoja. Sovelluskoodisi voi lukea ne IoT Hubista.
+* Laitteesta pilveen (D2C) -viestit – laitteesta IoT Hubiin lähetettyjä viestejä, kuten telemetriatietoja. Sovelluskoodisi voi sitten lukea ne IoT Hubista.
 
-    > 🎓 Taustalla IoT Hub käyttää Azure-palvelua nimeltä [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kun kirjoitat koodia lukemaan hubiin lähetettyjä viestejä, niitä kutsutaan usein tapahtumiksi.
+    > 🎓 Kulissien takana IoT Hub käyttää Azure-palvelua nimeltä [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kun kirjoitat koodia keskittimeen lähetettyjen viestien lukemiseen, niistä käytetään usein nimitystä tapahtumat.
 
-* Pilvestä laitteeseen (C2D) -viestit – nämä ovat viestejä, jotka lähetetään sovelluskoodista IoT Hubin kautta IoT-laitteelle.
+* Pilvestä laitteeseen (C2D) -viestit – sovelluskoodista IoT Hubin kautta IoT-laitteeseen lähetettyjä viestejä
 
-* Suorat metodipyynnöt – nämä ovat viestejä, jotka lähetetään sovelluskoodista IoT Hubin kautta IoT-laitteelle pyytämään laitteen suorittamaan jokin toiminto, kuten aktuaattorin ohjaaminen. Näihin viesteihin vaaditaan vastaus, jotta sovelluskoodi voi varmistaa, että pyyntö käsiteltiin onnistuneesti.
+* Suoran menetelmän pyynnöt – sovelluskoodista IoT Hubin kautta IoT-laitteeseen lähetettyjä viestejä, joilla pyydetään laitetta tekemään jotakin, kuten ohjaamaan toimilaitetta. Nämä viestit edellyttävät vastausta, jotta sovelluskoodisi voi tietää, käsiteltiinkö pyyntö onnistuneesti.
 
-* Laitetwin – nämä ovat JSON-dokumentteja, jotka synkronoidaan laitteen ja IoT Hubin välillä. Niitä käytetään tallentamaan asetuksia tai muita ominaisuuksia, jotka joko laite raportoi tai jotka IoT Hubin tulisi asettaa laitteelle (kutsutaan halutuiksi ominaisuuksiksi).
+* Laitekaksoset – JSON-asiakirjoja, jotka pidetään synkronoituina laitteen ja IoT Hubin välillä. Niitä käytetään asetusten tai muiden ominaisuuksien tallentamiseen, joko laitteen ilmoittamina tai laitteeseen asetettavina (joita kutsutaan halutuiksi) IoT Hubin toimesta.
 
-IoT Hub voi tallentaa viestejä ja suoria metodipyyntöjä määritettävissä olevan ajan (oletuksena yksi päivä), joten jos laite tai sovelluskoodi menettää yhteyden, se voi silti noutaa viestit, jotka lähetettiin sen ollessa offline-tilassa, kun se yhdistää uudelleen. Laitetwin tallennetaan pysyvästi IoT Hubiin, joten laite voi milloin tahansa yhdistää uudelleen ja saada viimeisimmän laitetwinin.
+IoT Hub voi tallentaa viestejä ja suoran menetelmän pyyntöjä määritettävän ajan (oletusarvon ollessa yksi päivä), joten jos laitteen tai sovelluskoodin yhteys katkeaa, se voi yhteyden palauduttua noutaa myös sen ollessa offline-tilassa lähetetyt viestit. Laitekaksoset säilytetään IoT Hubissa pysyvästi, joten laite voi milloin tahansa muodostaa yhteyden uudelleen ja saada uusimman laitekaksosen.
 
-✅ Tee tutkimusta: Lue lisää näistä viestityypeistä [Laitteesta pilveen -viestintäohjeista](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) ja [Pilvestä laitteeseen -viestintäohjeista](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) IoT Hub -dokumentaatiossa.
+✅ Tutki aihetta: Lue lisää näistä viestityypeistä IoT Hubin dokumentaation ohjeista [laitteesta pilveen tapahtuvasta viestinnästä](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)ja ohjeista [pilvestä laitteeseen tapahtuvasta viestinnästä](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) .
 
 ## Yhdistä laitteesi IoT-palveluun
 
-Kun hubi on luotu, IoT-laitteesi voi yhdistää siihen. Vain rekisteröidyt laitteet voivat yhdistää palveluun, joten sinun on ensin rekisteröitävä laitteesi. Rekisteröinnin yhteydessä saat yhteysmerkkijonon, jota laite voi käyttää yhdistämiseen. Tämä yhteysmerkkijono on laitekohtainen ja sisältää tietoja IoT Hubista, laitteesta ja salaisen avaimen, joka mahdollistaa laitteen yhdistämisen.
+Kun keskitin on luotu, IoT-laitteesi voi muodostaa siihen yhteyden. Palveluun voivat muodostaa yhteyden vain rekisteröidyt laitteet, joten sinun on ensin rekisteröitävä laitteesi. Rekisteröinnin yhteydessä saat yhteysmerkkijonon, jonka avulla laite voi muodostaa yhteyden. Tämä yhteysmerkkijono on laitekohtainen, ja se sisältää IoT Hubia ja laitetta koskevia tietoja sekä salaisen avaimen, jonka avulla kyseinen laite voi muodostaa yhteyden.
 
-> 🎓 Yhteysmerkkijono on yleinen termi tekstille, joka sisältää yhteystiedot. Näitä käytetään yhdistettäessä IoT Hubeihin, tietokantoihin ja moniin muihin palveluihin. Ne sisältävät yleensä palvelun tunnisteen, kuten URL-osoitteen, ja turvallisuustiedot, kuten salaisen avaimen. Näitä välitetään SDK:ille palveluun yhdistämistä varten.
+> 🎓 Yhteysmerkkijono on yleisnimitys tekstille, joka sisältää yhteyden muodostamiseen tarvittavat tiedot. Niitä käytetään yhteyden muodostamiseen IoT Hubiin, tietokantoihin ja moniin muihin palveluihin. Ne koostuvat yleensä palvelun tunnisteesta, kuten URL-osoitteesta, ja suojaustiedoista, kuten salaisesta avaimesta. Nämä välitetään SDK:ille, jotta ne voivat muodostaa yhteyden palveluun.
 
-> ⚠️ Yhteysmerkkijonot on pidettävä turvassa! Turvallisuutta käsitellään tarkemmin tulevassa oppitunnissa.
+> ⚠️ Yhteysmerkkijonot on pidettävä suojattuina! Tietoturvaa käsitellään tarkemmin myöhemmässä oppitunnissa.
 
-### Tehtävä - rekisteröi IoT-laitteesi
+### Tehtävä – rekisteröi IoT-laitteesi
 
-IoT-laite voidaan rekisteröidä IoT Hubiisi Azure CLI:n avulla.
+Voit rekisteröidä IoT-laitteesi IoT Hubiin Azure CLI:n avulla.
 
-1. Suorita seuraava komento rekisteröidäksesi laitteen:
+1. Rekisteröi laite suorittamalla seuraava komento:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubillesi valitsemallasi nimellä.
+    Korvaa `<hub_name>` nimellä, jota käytit IoT Hubille.
 
-    Tämä luo laitteen, jonka tunnus on `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Kun IoT-laitteesi yhdistää IoT Hubiisi SDK:n avulla, sen on käytettävä yhteysmerkkijonoa, joka antaa hubin URL-osoitteen ja salaisen avaimen. Suorita seuraava komento saadaksesi yhteysmerkkijonon:
+1. Kun IoT-laitteesi muodostaa yhteyden IoT Hubiin SDK:n avulla, sen on käytettävä yhteysmerkkijonoa, joka sisältää keskittimen URL-osoitteen ja salaisen avaimen. Hae yhteysmerkkijono suorittamalla seuraava komento:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ IoT-laite voidaan rekisteröidä IoT Hubiisi Azure CLI:n avulla.
                                                       --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubillesi valitsemallasi nimellä.
+    Korvaa `<hub_name>` nimellä, jota käytit IoT Hubille.
 
 1. Tallenna tulosteessa näkyvä yhteysmerkkijono, sillä tarvitset sitä myöhemmin.
 
-### Tehtävä - yhdistä IoT-laitteesi pilveen
+### Tehtävä – yhdistä IoT-laitteesi pilveen
 
-Käy läpi asiaankuuluva opas yhdistääksesi IoT-laitteesi pilveen:
+Yhdistä IoT-laitteesi pilveen seuraamalla sopivaa ohjetta:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Yksilevytietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-connect-hub.md)
 
-### Tehtävä - seuraa tapahtumia
+### Tehtävä – seuraa tapahtumia
 
-Tällä hetkellä et päivitä palvelinkoodiasi. Sen sijaan voit käyttää Azure CLI:tä seurataksesi IoT-laitteesi lähettämiä tapahtumia.
+Et päivitä palvelinkoodiasi vielä. Sen sijaan voit seurata IoT-laitteesi tapahtumia Azure CLI:n avulla.
 
-1. Varmista, että IoT-laitteesi on käynnissä ja lähettää maaperän kosteuden telemetriatietoja.
+1. Varmista, että IoT-laitteesi on käynnissä ja lähettää maaperän kosteuden telemetria-arvoja
 
-1. Suorita seuraava komento komentorivilläsi tai terminaalissasi seurataksesi IoT-laitteesi IoT Hubiin lähettämiä viestejä:
+1. Seuraa IoT Hubiin lähetettyjä viestejä suorittamalla seuraava komento komentokehotteessa tai päätteessä:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubillesi valitsemallasi nimellä.
+    Korvaa `<hub_name>` nimellä, jota käytit IoT Hubille.
 
-    Näet viestit ilmestyvän konsolin tulosteeseen sitä mukaa, kun IoT-laitteesi lähettää niitä.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Tällä hetkellä et päivitä palvelinkoodiasi. Sen sijaan voit käyttää Azur
     }
     ```
 
-    `payload`-sisältö vastaa IoT-laitteesi lähettämää viestiä.
+    Komennon `payload` sisältö vastaa IoT-laitteesi lähettämää viestiä.
 
-    > Tämän kirjoitushetkellä `az iot` -laajennus ei toimi täysin Apple Silicon -laitteilla. Jos käytät Apple Silicon -laitetta, sinun on seurattava viestejä eri tavalla, esimerkiksi käyttämällä [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Näillä viesteillä on automaattisesti liitettynä useita ominaisuuksia, kuten aikaleima, jolloin ne lähetettiin. Näitä kutsutaan *annotaatioiksi*. Näytä kaikki viestien annotaatiot seuraavalla komennolla:
+1. Näihin viesteihin liitetään automaattisesti useita ominaisuuksia, kuten niiden lähetysaikaleima. Näitä kutsutaan *annotaatioiksi*. Näet kaikki viestin annotaatiot suorittamalla seuraavan komennon:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubillesi valitsemallasi nimellä.
+    Korvaa `<hub_name>` nimellä, jota käytit IoT Hubille.
 
-    Näet viestit ilmestyvän konsolin tulosteeseen sitä mukaa, kun IoT-laitteesi lähettää niitä.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Tällä hetkellä et päivitä palvelinkoodiasi. Sen sijaan voit käyttää Azur
     }
     ```
 
-    Aika-arvot annotaatioissa ovat [UNIX-aikaa](https://wikipedia.org/wiki/Unix_time), joka edustaa sekuntien määrää keskiyöstä 1. tammikuuta 1970 alkaen.
+    Annotaatioiden aika-arvot ovat muodossa [UNIX-aika](https://wikipedia.org/wiki/Unix_time), joka ilmaisee sekuntien määrän keskiyöstä 1<sup>.</sup> tammikuuta 1970 lähtien.
 
-    Poistu tapahtumien seurannasta, kun olet valmis.
+    Exit the event monitor when you are done.
 
-### Tehtävä - ohjaa IoT-laitettasi
+### Tehtävä – ohjaa IoT-laitettasi
 
-Voit myös käyttää Azure CLI:tä kutsuaksesi suoria metodeja IoT-laitteellasi.
+Voit myös kutsua suoria menetelmiä IoT-laitteessasi Azure CLI:n avulla.
 
-1. Suorita seuraava komento komentorivilläsi tai terminaalissasi kutsuaksesi `relay_on`-metodia IoT-laitteellasi:
+1. Kutsu IoT-laitteen menetelmää `relay_on` suorittamalla seuraava komento komentokehotteessa tai päätteessä:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Voit myös käyttää Azure CLI:tä kutsuaksesi suoria metodeja IoT-laitteellasi
                                     --hub-name <hub_name>
     ```
 
-    Korvaa `
-<hub_name>
-` käytä IoT Hubille antamaasi nimeä.
+    Korvaa `<hub_name>` nimellä, jota käytit IoT Hubille.
 
-    Tämä lähettää suoran metodipyynnön määritetylle metodille `method-name`. Suorat metodit voivat sisältää hyötykuorman, joka sisältää dataa metodille, ja tämä voidaan määrittää `method-payload`-parametrissa JSON-muodossa.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Näet releen kytkeytyvän päälle ja vastaavan tulosteen IoT-laitteeltasi:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Toista yllä oleva vaihe, mutta aseta `--method-name` arvoksi `relay_off`. Näet releen kytkeytyvän pois päältä ja vastaavan tulosteen IoT-laitteelta.
+1. Toista edellinen vaihe, mutta aseta `--method-name` arvoksi `relay_off`. Näet releen sammuvan ja IoT-laitteen tulosteessa vastaavan viestin.
 
 ---
 
 ## 🚀 Haaste
 
-IoT Hubin ilmaisversio sallii 8 000 viestiä päivässä. Kirjoittamasi koodi lähettää telemetriaviestejä joka 10. sekunti. Kuinka monta viestiä päivässä syntyy, jos viesti lähetetään joka 10. sekunti?
+IoT Hubin ilmaisella tasolla voi lähettää 8 000 viestiä päivässä. Kirjoittamasi koodi lähettää telemetriaviestejä 10 sekunnin välein. Kuinka monta viestiä päivässä lähetetään, jos viesti lähetetään 10 sekunnin välein?
 
-Mieti, kuinka usein maaperän kosteuden mittaukset tulisi lähettää? Kuinka voit muuttaa koodiasi pysyäksesi ilmaisversion rajoissa ja tarkistaa kosteuden tarpeeksi usein mutta ei liian usein? Entä jos haluaisit lisätä toisen laitteen?
+Mieti, kuinka usein maaperän kosteusmittauksia pitäisi lähettää. Miten voit muuttaa koodiasi niin, että pysyt ilmaisen tason rajoissa ja tarkistat tilanteen niin usein kuin tarvitaan, mutta et liian usein? Entä jos haluaisit lisätä toisen laitteen?
 
-## Luentojälkeinen kysely
+## Oppitunnin jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Kertaus & Itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-IoT Hub SDK on avoimen lähdekoodin ratkaisu sekä Arduinolle että Pythonille. GitHubin koodivarastoista löytyy useita esimerkkejä, jotka näyttävät, kuinka työskennellä eri IoT Hub -ominaisuuksien kanssa.
+IoT Hubin SDK on avoimen lähdekoodin ohjelmisto sekä Arduinolle että Pythonille. GitHubin koodivarastoissa on useita esimerkkejä siitä, miten IoT Hubin eri ominaisuuksia käytetään.
 
-* Jos käytät Wio Terminalia, tutustu [Arduinon esimerkkeihin GitHubissa](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Jos käytät Raspberry Pi:tä tai virtuaalilaitetta, tutustu [Pythonin esimerkkeihin GitHubissa](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Jos käytät Wio Terminalia, tutustu [GitHubin Arduino-esimerkkeihin](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Jos käytät Raspberry Pi:tä tai virtuaalilaitetta, tutustu [GitHubin Python-esimerkkeihin](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Tehtävä
 
-[Lisätietoa pilvipalveluista](assignment.md)
+[Tutustu pilvipalveluihin](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

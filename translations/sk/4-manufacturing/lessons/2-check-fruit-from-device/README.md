@@ -1,163 +1,165 @@
-# Skontrolujte kvalitu ovocia pomocou IoT zariadenia
+# Kontrola kvality ovocia zo zariadenia IoT
 
 ![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-16.215daf18b00631fb.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre jeho zväčšenú verziu.
+> Sketchnote vytvorila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte jeho väčšiu verziu.
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Úvod
 
-V predchádzajúcej lekcii ste sa naučili o klasifikátoroch obrázkov a o tom, ako ich trénovať na rozpoznávanie dobrého a zlého ovocia. Aby ste mohli tento klasifikátor obrázkov použiť v IoT aplikácii, potrebujete byť schopní zachytiť obrázok pomocou nejakej kamery a odoslať tento obrázok do cloudu na klasifikáciu.
+V predchádzajúcej lekcii ste sa naučili o klasifikátoroch obrázkov a o tom, ako ich trénovať na rozpoznávanie dobrého a pokazeného ovocia. Ak chcete tento klasifikátor obrázkov použiť v aplikácii IoT, musíte vedieť nasnímať obrázok pomocou nejakého fotoaparátu a odoslať ho do cloudu na klasifikáciu.
 
-V tejto lekcii sa naučíte o kamerových senzoroch a o tom, ako ich používať s IoT zariadením na zachytenie obrázku. Tiež sa naučíte, ako zavolať klasifikátor obrázkov z vášho IoT zariadenia.
+V tejto lekcii sa dozviete o snímačoch kamery a o tom, ako ich používať so zariadením IoT na snímanie obrázkov. Naučíte sa tiež, ako zo zariadenia IoT zavolať klasifikátor obrázkov.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Kamerovým senzorom](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Zachyteniu obrázku pomocou IoT zariadenia](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Publikovaniu vášho klasifikátora obrázkov](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Klasifikácii obrázkov z vášho IoT zariadenia](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Zlepšeniu modelu](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Snímače kamery](#camera-sensors)
+* [Snímanie obrázka pomocou zariadenia IoT](#capture-an-image-using-an-iot-device)
+* [Publikovanie klasifikátora obrázkov](#publish-your-image-classifier)
+* [Klasifikácia obrázkov zo zariadenia IoT](#classify-images-from-your-iot-device)
+* [Vylepšenie modelu](#Improve-the-model)
 
-## Kamerové senzory
+## Snímače kamery
 
-Kamerové senzory, ako už názov napovedá, sú kamery, ktoré môžete pripojiť k vášmu IoT zariadeniu. Môžu zachytávať statické obrázky alebo streamovať video. Niektoré vracajú surové obrazové dáta, iné komprimujú obrazové dáta do súborov ako JPEG alebo PNG. Kamery, ktoré pracujú s IoT zariadeniami, sú zvyčajne oveľa menšie a majú nižšie rozlíšenie, než na aké ste zvyknutí, ale môžete získať aj kamery s vysokým rozlíšením, ktoré sa vyrovnajú špičkovým telefónom. K dispozícii sú rôzne vymeniteľné objektívy, viacnásobné kamerové zostavy, infračervené termokamery alebo UV kamery.
+Snímače kamery sú, ako už názov napovedá, kamery, ktoré môžete pripojiť k zariadeniu IoT. Dokážu snímať statické obrázky alebo zaznamenávať streamované video. Niektoré vracajú nespracované obrazové údaje, iné ich komprimujú do obrazového súboru, napríklad JPEG alebo PNG. Kamery, ktoré fungujú so zariadeniami IoT, sú zvyčajne oveľa menšie a majú nižšie rozlíšenie, než na aké ste zvyknutí, môžete však získať aj kamery s vysokým rozlíšením, ktoré sa vyrovnajú špičkovým telefónom. K dispozícii sú rôzne vymeniteľné objektívy, zostavy s viacerými kamerami, infračervené termokamery aj UV kamery.
 
-![Svetlo zo scény prechádza cez objektív a zaostruje sa na CMOS senzor](../../../../../translated_images/sk/cmos-sensor.75f9cd74decb1371.webp)
+![Svetlo zo scény prechádza objektívom a zaostruje sa na snímač CMOS](../../../../../translated_images/sk/cmos-sensor.75f9cd74decb1371.webp)
 
-Väčšina kamerových senzorov používa obrazové senzory, kde každý pixel je fotodióda. Objektív zaostruje obraz na obrazový senzor a tisíce alebo milióny fotodiód detegujú svetlo dopadajúce na každú z nich a zaznamenávajú to ako obrazové dáta.
+Väčšina snímačov kamery používa obrazové snímače, v ktorých je každý pixel fotodiódou. Objektív zaostruje obraz na obrazový snímač a tisíce alebo milióny fotodiód zisťujú svetlo dopadajúce na každú z nich a zaznamenávajú ho ako pixelové údaje.
 
-> 💁 Objektívy prevracajú obrazy, kamerový senzor ich potom otočí späť do správnej polohy. To isté sa deje vo vašich očiach – to, čo vidíte, je detegované hore nohami na zadnej strane vášho oka a váš mozog to opraví.
+> 💁 Objektívy prevracajú obraz a snímač kamery ho potom otočí späť do správnej polohy. Rovnako je to aj s vašimi očami – obraz sa na zadnej strane oka zaznamenáva hore nohami a mozog ho upraví.
 
-> 🎓 Obrazový senzor je známy ako senzor s aktívnym pixelom (APS) a najpopulárnejším typom APS je senzor na báze komplementárneho kovovo-oxidového polovodiča, alebo CMOS. Možno ste už počuli pojem CMOS senzor používaný pre kamerové senzory.
+> 🎓 Obrazový snímač sa nazýva snímač s aktívnymi pixelmi (APS), pričom najobľúbenejším typom APS je snímač CMOS, teda polovodičový snímač s komplementárnou štruktúrou kov-oxid. Možno ste už počuli, že sa snímače kamier označujú ako snímače CMOS.
 
-Kamerové senzory sú digitálne senzory, ktoré posielajú obrazové dáta ako digitálne dáta, zvyčajne s pomocou knižnice, ktorá poskytuje komunikáciu. Kamery sa pripájajú pomocou protokolov ako SPI, aby mohli posielať veľké množstvo dát – obrázky sú podstatne väčšie ako jednotlivé čísla zo senzora, ako je napríklad teplotný senzor.
+Snímače kamery sú digitálne snímače, ktoré odosielajú obrazové údaje v digitálnej podobe, zvyčajne pomocou knižnice zabezpečujúcej komunikáciu. Kamery sa pripájajú pomocou protokolov, ako je SPI, aby mohli odosielať veľké množstvá údajov – obrázky sú podstatne väčšie než jednotlivé číselné hodnoty zo snímača, napríklad teplotného snímača.
 
-✅ Aké sú obmedzenia týkajúce sa veľkosti obrázkov pri IoT zariadeniach? Zamyslite sa nad obmedzeniami, najmä na hardvéri mikrokontrolérov.
+✅ Aké obmedzenia týkajúce sa veľkosti obrázkov platia pre zariadenia IoT? Zamyslite sa najmä nad obmedzeniami hardvéru mikrokontroléra.
 
-## Zachytenie obrázku pomocou IoT zariadenia
+## Snímanie obrázka pomocou zariadenia IoT
 
-Svoje IoT zariadenie môžete použiť na zachytenie obrázku, ktorý bude klasifikovaný.
+Zariadenie IoT môžete použiť na nasnímanie obrázka, ktorý sa následne klasifikuje.
 
-### Úloha – zachytenie obrázku pomocou IoT zariadenia
+### Úloha – nasnímajte obrázok pomocou zariadenia IoT
 
-Prejdite si príslušný návod na zachytenie obrázku pomocou vášho IoT zariadenia:
+Podľa príslušného návodu nasnímajte obrázok pomocou zariadenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Jednodoskový počítač - Raspberry Pi](pi-camera.md)
-* [Jednodoskový počítač - Virtuálne zariadenie](virtual-device-camera.md)
+* [Arduino – Wio Terminal](wio-terminal-camera.md)
+* [Jednodoskový počítač – Raspberry Pi](pi-camera.md)
+* [Jednodoskový počítač – virtuálne zariadenie](virtual-device-camera.md)
 
-## Publikovanie vášho klasifikátora obrázkov
+## Publikovanie klasifikátora obrázkov
 
-V predchádzajúcej lekcii ste trénovali svoj klasifikátor obrázkov. Predtým, než ho budete môcť použiť z vášho IoT zariadenia, musíte model publikovať.
+V predchádzajúcej lekcii ste natrénovali klasifikátor obrázkov. Skôr než ho budete môcť použiť zo zariadenia IoT, musíte model publikovať.
 
 ### Iterácie modelu
 
-Keď sa váš model trénoval v predchádzajúcej lekcii, mohli ste si všimnúť, že na karte **Výkon** sa na strane zobrazujú iterácie. Keď ste model prvýkrát trénovali, videli ste *Iteráciu 1* počas tréningu. Keď ste model zlepšili pomocou predikčných obrázkov, videli ste *Iteráciu 2* počas tréningu.
+Keď ste v predchádzajúcej lekcii trénovali model, možno ste si všimli, že na karte **Výkon** sa na bočnej strane zobrazujú iterácie. Pri prvom trénovaní modelu ste videli *Iteráciu 1* v tréningových údajoch. Keď ste model vylepšili pomocou obrázkov predikcií, videli ste *Iteráciu 2* v tréningových údajoch.
 
-Každýkrát, keď model trénujete, získate novú iteráciu. Toto je spôsob, ako sledovať rôzne verzie vášho modelu trénované na rôznych dátových sadách. Keď vykonáte **Rýchly test**, je tam rozbaľovacia ponuka, ktorú môžete použiť na výber iterácie, aby ste mohli porovnať výsledky medzi viacerými iteráciami.
+Pri každom natrénovaní modelu získate novú iteráciu. Takto môžete sledovať rôzne verzie modelu natrénované na rôznych množinách údajov. Keď použijete funkciu **Rýchly test**, , môžete v rozbaľovacom zozname vybrať iteráciu a porovnať výsledky viacerých iterácií.
 
-Keď ste spokojní s iteráciou, môžete ju publikovať, aby bola dostupná na použitie z externých aplikácií. Týmto spôsobom môžete mať publikovanú verziu, ktorú používajú vaše zariadenia, a zároveň pracovať na novej verzii cez viacero iterácií, a potom ju publikovať, keď budete s ňou spokojní.
+Keď ste s iteráciou spokojní, môžete ju publikovať, aby ju mohli používať externé aplikácie. Takto môžete mať publikovanú verziu, ktorú používajú vaše zariadenia, a zároveň pracovať na novej verzii prostredníctvom viacerých iterácií. Keď budete s novou verziou spokojní, môžete ju publikovať.
 
-### Úloha – publikovanie iterácie
+### Úloha – publikujte iteráciu
 
-Iterácie sa publikujú z portálu Custom Vision.
+Iterácie sa publikujú na portáli Custom Vision.
 
-1. Otvorte portál Custom Vision na [CustomVision.ai](https://customvision.ai) a prihláste sa, ak ho ešte nemáte otvorený. Potom otvorte svoj projekt `fruit-quality-detector`.
+1. Otvorte portál Custom Vision na stránke [CustomVision.ai](https://customvision.ai) a prihláste sa, ak ešte nie ste prihlásení. Potom otvorte svoj `fruit-quality-detector` projekt.
 
-1. Vyberte kartu **Výkon** z možností v hornej časti.
+1. V možnostiach v hornej časti vyberte kartu **Výkon** v hornej časti
 
-1. Vyberte najnovšiu iteráciu zo zoznamu *Iterácie* na strane.
+1. V zozname na bočnej strane vyberte najnovšiu iteráciu *Iterácie* na bočnej strane
 
-1. Kliknite na tlačidlo **Publikovať** pre danú iteráciu.
+1. Pri danej iterácii vyberte tlačidlo **Publikovať** pre iteráciu
 
-    ![Tlačidlo publikovať](../../../../../translated_images/sk/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Tlačidlo Publikovať](../../../../../translated_images/sk/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. V dialógovom okne *Publikovať model* nastavte *Predikčný zdroj* na zdroj `fruit-quality-detector-prediction`, ktorý ste vytvorili v predchádzajúcej lekcii. Nechajte názov ako `Iteration2` a kliknite na tlačidlo **Publikovať**.
+1. V dialógovom okne *Publikovanie modelu* nastavte položku *Prostriedok predikcie* na `fruit-quality-detector-prediction` prostriedok, ktorý ste vytvorili v predchádzajúcej lekcii. Názov ponechajte nezmenený `Iteration2`a vyberte tlačidlo **Publikovať** .
 
-1. Po publikovaní kliknite na tlačidlo **Predikčná URL adresa**. Toto zobrazí podrobnosti o predikčnom API, ktoré budete potrebovať na volanie modelu z vášho IoT zariadenia. Spodná časť je označená *Ak máte súbor s obrázkom*, a toto sú detaily, ktoré potrebujete. Skopírujte URL adresu, ktorá bude vyzerať nejako takto:
+1. Po publikovaní vyberte tlačidlo **Adresa URL predikcie** . Zobrazia sa podrobnosti o rozhraní API predikcie, ktoré budete potrebovať na volanie modelu zo zariadenia IoT. Spodná časť je označená *Ak máte obrazový súbor*, a obsahuje práve tie podrobnosti, ktoré potrebujete. Skopírujte zobrazenú adresu URL, ktorá bude vyzerať približne takto:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Kde `<location>` bude lokalita, ktorú ste použili pri vytváraní vášho zdroja Custom Vision, a `<id>` bude dlhé ID zložené z písmen a čísel.
+    Kde `<location>` bude umiestnenie, ktoré ste použili pri vytváraní prostriedku Custom Vision, a `<id>` bude dlhé ID zložené z písmen a číslic.
 
-    Tiež si skopírujte hodnotu *Prediction-Key*. Toto je bezpečnostný kľúč, ktorý musíte odoslať pri volaní modelu. Len aplikácie, ktoré odosielajú tento kľúč, môžu model používať, všetky ostatné aplikácie budú odmietnuté.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialógové okno predikčného API zobrazujúce URL a kľúč](../../../../../translated_images/sk/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sk/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Keď sa publikuje nová iterácia, bude mať iný názov. Ako si myslíte, že by ste zmenili iteráciu, ktorú používa IoT zariadenie?
+✅ Po publikovaní novej iterácie bude mať iný názov. Ako by ste podľa vás zmenili iteráciu používanú zariadením IoT?
 
-## Klasifikácia obrázkov z vášho IoT zariadenia
+## Klasifikácia obrázkov zo zariadenia IoT
 
-Teraz môžete použiť tieto pripojovacie údaje na volanie klasifikátora obrázkov z vášho IoT zariadenia.
+Tieto podrobnosti pripojenia teraz môžete použiť na volanie klasifikátora obrázkov zo zariadenia IoT.
 
-### Úloha – klasifikácia obrázkov z vášho IoT zariadenia
+### Úloha – klasifikujte obrázky zo zariadenia IoT
 
-Prejdite si príslušný návod na klasifikáciu obrázkov pomocou vášho IoT zariadenia:
+Podľa príslušného návodu klasifikujte obrázky pomocou zariadenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Jednodoskový počítač - Raspberry Pi/Virtuálne IoT zariadenie](single-board-computer-classify-image.md)
+* [Arduino – Wio Terminal](wio-terminal-classify-image.md)
+* [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-classify-image.md)
 
-## Zlepšenie modelu
+## Vylepšenie modelu
 
-Môže sa stať, že výsledky, ktoré získate pri použití kamery pripojenej k vášmu IoT zariadeniu, nebudú zodpovedať tomu, čo by ste očakávali. Predikcie nie sú vždy také presné ako pri použití obrázkov nahraných z vášho počítača. Je to preto, že model bol trénovaný na iných dátach, než aké sa používajú na predikcie.
+Možno zistíte, že výsledky získané pomocou kamery pripojenej k zariadeniu IoT nezodpovedajú vašim očakávaniam. Predikcie nie sú vždy také presné ako pri obrázkoch nahraných z počítača. Dôvodom je, že model bol natrénovaný na iných údajoch, než aké sa používajú pri predikciách.
 
-Aby ste dosiahli čo najlepšie výsledky pre klasifikátor obrázkov, chcete model trénovať s obrázkami, ktoré sú čo najpodobnejšie obrázkom použitým na predikcie. Ak ste napríklad použili kameru telefónu na zachytenie obrázkov na tréning, kvalita obrázkov, ostrosť a farby budú odlišné od kamery pripojenej k IoT zariadeniu.
+Ak chcete dosiahnuť čo najlepšie výsledky klasifikátora obrázkov, mali by ste model trénovať na obrázkoch, ktoré sa čo najviac podobajú tým, ktoré sa používajú pri predikciách. Ak ste na snímanie tréningových obrázkov použili napríklad fotoaparát v telefóne, kvalita, ostrosť a farby obrázkov sa budú líšiť od záberov kamery pripojenej k zariadeniu IoT.
 
-![2 obrázky banánov, jeden s nízkym rozlíšením a zlým osvetlením z IoT zariadenia, druhý s vysokým rozlíšením a dobrým osvetlením z telefónu](../../../../../translated_images/sk/banana-picture-compare.174df164dc326a42.webp)
+![Dve fotografie banánu: jedna s nízkym rozlíšením a slabým osvetlením zo zariadenia IoT a druhá s vysokým rozlíšením a dobrým osvetlením z telefónu](../../../../../translated_images/sk/banana-picture-compare.174df164dc326a42.webp)
 
-Na obrázku vyššie bol obrázok banánu naľavo zachytený pomocou kamery Raspberry Pi, zatiaľ čo obrázok napravo bol zachytený toho istého banánu na tom istom mieste pomocou iPhonu. Je viditeľný rozdiel v kvalite – obrázok z iPhonu je ostrejší, s jasnejšími farbami a väčším kontrastom.
+Na obrázku vyššie bola fotografia banánu vľavo nasnímaná kamerou Raspberry Pi Camera a fotografia vpravo zachytáva ten istý banán na tom istom mieste, ale bola nasnímaná telefónom iPhone. Rozdiel v kvalite je výrazný – fotografia z iPhonu je ostrejšia, má jasnejšie farby a vyšší kontrast.
 
-✅ Čo iné by mohlo spôsobiť, že obrázky zachytené vaším IoT zariadením budú mať nesprávne predikcie? Zamyslite sa nad prostredím, v ktorom by mohlo byť IoT zariadenie použité, a aké faktory môžu ovplyvniť zachytený obrázok.
+✅ Čo iné môže spôsobiť nesprávne predikcie pri obrázkoch nasnímaných zariadením IoT? Zamyslite sa nad prostredím, v ktorom sa zariadenie IoT môže používať, a nad faktormi, ktoré môžu ovplyvniť snímaný obrázok.
 
-Na zlepšenie modelu ho môžete pretrénovať pomocou obrázkov zachytených z IoT zariadenia.
+Model môžete vylepšiť opätovným natrénovaním pomocou obrázkov nasnímaných zariadením IoT.
 
-### Úloha – zlepšenie modelu
+### Úloha – vylepšite model
 
-1. Klasifikujte viacero obrázkov zrelého a nezrelého ovocia pomocou vášho IoT zariadenia.
+1. Pomocou zariadenia IoT klasifikujte viacero obrázkov zrelého aj nezrelého ovocia.
 
-1. Na portáli Custom Vision pretrénujte model pomocou obrázkov na karte *Predikcie*.
+1. Na portáli Custom Vision natrénujte model znova pomocou obrázkov na karte *Predikcie* .
 
-    > ⚠️ Ak potrebujete, môžete sa odvolať na [pokyny na pretrénovanie vášho klasifikátora v lekcii 1](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ V prípade potreby si pozrite [pokyny na opätovné natrénovanie klasifikátora v lekcii 1](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Ak vaše obrázky vyzerajú veľmi odlišne od pôvodných použitých na tréning, môžete všetky pôvodné obrázky vymazať tak, že ich vyberiete na karte *Tréningové obrázky* a kliknete na tlačidlo **Vymazať**. Na výber obrázku presuňte kurzor nad obrázok a objaví sa zaškrtávacie políčko, ktoré môžete vybrať alebo zrušiť.
+1. Ak sa vaše obrázky výrazne líšia od pôvodných tréningových obrázkov, môžete ich všetky odstrániť tak, že ich vyberiete na karte *Tréningové obrázky* a kliknete na tlačidlo **Odstrániť** . Ak chcete vybrať obrázok, presuňte naň kurzor a zobrazí sa značka začiarknutia. Kliknutím na túto značku obrázok vyberiete alebo zrušíte jeho výber.
 
-1. Vytrénujte novú iteráciu modelu a publikujte ju podľa vyššie uvedených krokov.
+1. Pomocou vyššie uvedených krokov natrénujte novú iteráciu modelu a publikujte ju.
 
-1. Aktualizujte URL adresu koncového bodu vo vašom kóde a znova spustite aplikáciu.
+1. Aktualizujte adresu URL koncového bodu vo svojom kóde a aplikáciu spustite znova.
 
-1. Opakujte tieto kroky, kým nebudete spokojní s výsledkami predikcií.
+1. Tieto kroky opakujte, kým nebudete s výsledkami predikcií spokojní.
 
 ---
 
 ## 🚀 Výzva
 
-Ako veľmi ovplyvňuje rozlíšenie obrázkov alebo osvetlenie predikciu?
+Ako veľmi ovplyvňuje predikcie rozlíšenie obrázka alebo osvetlenie?
 
-Skúste zmeniť rozlíšenie obrázkov vo vašom kóde zariadenia a zistite, či to ovplyvní kvalitu obrázkov. Tiež skúste zmeniť osvetlenie.
+Skúste v kóde zariadenia zmeniť rozlíšenie obrázkov a zistite, či sa zmení ich kvalita. Skúste tiež zmeniť osvetlenie.
 
-Ak by ste mali vytvoriť produkčné zariadenie na predaj farmám alebo továrňam, ako by ste zabezpečili, že bude vždy poskytovať konzistentné výsledky?
+Ak by ste vytvárali zariadenie určené na predaj farmám alebo továrňam, ako by ste zabezpečili, aby vždy poskytovalo konzistentné výsledky?
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Prehľad a samoštúdium
+## Opakovanie a samoštúdium
 
-Svoj model Custom Vision ste trénovali pomocou portálu. To závisí od dostupnosti obrázkov – a v reálnom svete nemusíte byť schopní získať tréningové dáta, ktoré zodpovedajú tomu, čo zachytáva kamera na vašom zariadení. Tento problém môžete obísť tým, že budete trénovať priamo z vášho zariadenia pomocou tréningového API, aby ste model trénovali pomocou obrázkov zachytených z vášho IoT zariadenia.
+Vlastný model Custom Vision ste natrénovali pomocou portálu. To si vyžaduje dostupné obrázky – v reálnom svete však možno nebudete mať k dispozícii tréningové údaje, ktoré zodpovedajú záberom kamery vo vašom zariadení. Tento problém môžete obísť tak, že budete model trénovať priamo zo zariadenia pomocou tréningového rozhrania API a použijete obrázky nasnímané zariadením IoT.
 
-* Prečítajte si o tréningovom API v [rýchlom štarte používania Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Prečítajte si o tréningovom rozhraní API v príručke [stručný úvod do používania súpravy SDK Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
 ## Zadanie
 
-[Reagujte na výsledky klasifikácie](assignment.md)
+[Reagovanie na výsledky klasifikácie](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

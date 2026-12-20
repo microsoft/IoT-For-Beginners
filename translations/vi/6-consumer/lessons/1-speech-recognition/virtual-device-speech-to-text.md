@@ -1,16 +1,16 @@
 # Chuyển giọng nói thành văn bản - Thiết bị IoT ảo
 
-Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi giọng nói thu từ micro của bạn thành văn bản bằng dịch vụ giọng nói.
+Trong phần này của bài học, bạn sẽ viết mã để chuyển giọng nói thu từ micrô của mình thành văn bản bằng dịch vụ giọng nói.
 
-## Chuyển đổi giọng nói thành văn bản
+## Chuyển giọng nói thành văn bản
 
-Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có thể được sử dụng để lắng nghe micro của bạn và chuyển đổi bất kỳ giọng nói nào được phát hiện thành văn bản. Nó sẽ lắng nghe liên tục, phát hiện mức âm thanh và gửi giọng nói để chuyển đổi thành văn bản khi mức âm thanh giảm, chẳng hạn như khi kết thúc một đoạn nói.
+Trên Windows, Linux và macOS, bạn có thể dùng SDK Python của dịch vụ giọng nói để nghe micrô và chuyển mọi lời nói được phát hiện thành văn bản. SDK sẽ liên tục lắng nghe, phát hiện mức âm thanh và gửi giọng nói đi chuyển thành văn bản khi mức âm thanh giảm xuống, chẳng hạn như khi kết thúc một câu nói.
 
-### Nhiệm vụ - chuyển đổi giọng nói thành văn bản
+### Tác vụ - chuyển giọng nói thành văn bản
 
-1. Tạo một ứng dụng Python mới trên máy tính của bạn trong một thư mục có tên `smart-timer` với một tệp duy nhất có tên `app.py` và một môi trường ảo Python.
+1. Tạo một ứng dụng Python mới trên máy tính của bạn trong thư mục có tên `smart-timer` với một tệp duy nhất có tên `app.py` và một môi trường ảo Python.
 
-1. Cài đặt gói Pip cho dịch vụ giọng nói. Đảm bảo rằng bạn đang cài đặt từ một terminal với môi trường ảo đã được kích hoạt.
+1. Cài đặt gói Pip cho dịch vụ giọng nói. Hãy đảm bảo bạn cài đặt gói này từ một cửa sổ dòng lệnh khi môi trường ảo đã được kích hoạt.
 
     ```sh
     pip install azure-cognitiveservices-speech
@@ -23,13 +23,13 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Bạn sẽ cần cập nhật Pip. Thực hiện điều này với lệnh sau, sau đó thử cài đặt gói lại:
+    > Bạn cần cập nhật Pip. Hãy chạy lệnh sau, rồi thử cài đặt lại gói
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Thêm các import sau vào tệp `app.py`:
+1. Thêm các câu lệnh import sau vào `app.py` tệp:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Điều này import một số lớp được sử dụng để nhận diện giọng nói.
+    Lệnh này nhập một số lớp dùng để nhận dạng giọng nói.
 
-1. Thêm đoạn mã sau để khai báo một số cấu hình:
+1. Thêm mã sau để khai báo một số cấu hình:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
                                      speech_recognition_language=language)
     ```
 
-    Thay thế `<key>` bằng khóa API cho dịch vụ giọng nói của bạn. Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo tài nguyên dịch vụ giọng nói.
+    Thay `<key>` bằng khóa API của dịch vụ giọng nói. Thay `<location>` bằng vị trí bạn đã dùng khi tạo tài nguyên dịch vụ giọng nói.
 
-    Thay thế `<language>` bằng tên ngôn ngữ bạn sẽ nói, ví dụ `en-GB` cho tiếng Anh, hoặc `zn-HK` cho tiếng Quảng Đông. Bạn có thể tìm danh sách các ngôn ngữ được hỗ trợ và tên của chúng trong [tài liệu hỗ trợ ngôn ngữ và giọng nói trên Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Cấu hình này sau đó được sử dụng để tạo một đối tượng `SpeechConfig` sẽ được sử dụng để cấu hình dịch vụ giọng nói.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Thêm đoạn mã sau để tạo một bộ nhận diện giọng nói:
+1. Thêm mã sau để tạo bộ nhận dạng giọng nói:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Bộ nhận diện giọng nói chạy trên một luồng nền, lắng nghe âm thanh và chuyển đổi bất kỳ giọng nói nào trong đó thành văn bản. Bạn có thể lấy văn bản bằng cách sử dụng một hàm callback - một hàm bạn định nghĩa và truyền cho bộ nhận diện. Mỗi khi giọng nói được phát hiện, callback sẽ được gọi. Thêm đoạn mã sau để định nghĩa một callback, và truyền callback này cho bộ nhận diện, cũng như định nghĩa một hàm để xử lý văn bản, ghi nó ra console:
+1. Bộ nhận dạng giọng nói chạy trên một luồng nền, lắng nghe âm thanh và chuyển mọi lời nói trong đó thành văn bản. Bạn có thể lấy văn bản bằng một hàm callback — một hàm do bạn định nghĩa và truyền cho bộ nhận dạng. Mỗi khi phát hiện giọng nói, hàm callback sẽ được gọi. Thêm mã sau để định nghĩa hàm callback và truyền hàm này cho bộ nhận dạng, đồng thời định nghĩa một hàm xử lý văn bản bằng cách ghi văn bản ra bảng điều khiển:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
     recognizer.recognized.connect(recognized)
     ```
 
-1. Bộ nhận diện chỉ bắt đầu lắng nghe khi bạn khởi động nó một cách rõ ràng. Thêm đoạn mã sau để bắt đầu nhận diện. Điều này chạy trong nền, vì vậy ứng dụng của bạn cũng sẽ cần một vòng lặp vô hạn để giữ cho ứng dụng chạy.
+1. Bộ nhận dạng chỉ bắt đầu lắng nghe khi bạn chủ động khởi động nó. Thêm mã sau để bắt đầu quá trình nhận dạng. Quá trình này chạy ở chế độ nền, vì vậy ứng dụng của bạn cũng cần một vòng lặp vô hạn có thời gian chờ để giữ cho ứng dụng tiếp tục chạy.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
         time.sleep(1)
     ```
 
-1. Chạy ứng dụng này. Nói vào micro của bạn và âm thanh được chuyển đổi thành văn bản sẽ được xuất ra console.
+1. Chạy ứng dụng này. Hãy nói vào micrô của bạn; âm thanh được chuyển thành văn bản sẽ được xuất ra bảng điều khiển.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Trên Windows, Linux và macOS, SDK Python của dịch vụ giọng nói có th
     Welcome to IoT for beginners.
     ```
 
-    Thử các loại câu khác nhau, cùng với các câu mà từ ngữ nghe giống nhau nhưng có nghĩa khác nhau. Ví dụ, nếu bạn đang nói tiếng Anh, hãy nói 'I want to buy two bananas and an apple too', và chú ý cách nó sử dụng đúng từ to, two và too dựa trên ngữ cảnh của từ, không chỉ âm thanh của nó.
+    Hãy thử nhiều kiểu câu khác nhau, bao gồm những câu có các từ phát âm giống nhau nhưng mang nghĩa khác nhau. Ví dụ: nếu bạn nói tiếng Anh, hãy nói 'I want to buy two bananas and an apple too' và để ý cách ứng dụng chọn đúng từ to, two và too dựa trên ngữ cảnh chứ không chỉ dựa vào âm thanh của từ.
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Chương trình chuyển đổi giọng nói thành văn bản của bạn đã thành công!
+😀 Chương trình chuyển giọng nói thành văn bản của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

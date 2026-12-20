@@ -1,40 +1,40 @@
-# 捕捉音频 - 树莓派
+# 捕获音频 - Raspberry Pi
 
-在本节课程中，您将编写代码在树莓派上捕捉音频。音频捕捉将通过一个按钮来控制。
+在本课的这一部分，你将编写代码，在 Raspberry Pi 上捕获音频。音频捕获将由按钮控制。
 
 ## 硬件
 
-树莓派需要一个按钮来控制音频捕捉。
+Raspberry Pi 需要一个按钮来控制音频捕获。
 
-您将使用的是一个 Grove 按钮。这是一个数字传感器，可以打开或关闭信号。这些按钮可以配置为在按下时发送高信号，未按下时发送低信号，或者按下时发送低信号，未按下时发送高信号。
+你将使用的按钮是 Grove 按钮。这是一种可开启或关闭信号的数字传感器。可以将这些按钮配置为按下时发送高电平信号、未按下时发送低电平信号，也可以配置为按下时发送低电平信号、未按下时发送高电平信号。
 
-如果您使用的是 ReSpeaker 2-Mics Pi HAT 作为麦克风，那么无需连接按钮，因为这个 HAT 已经自带一个按钮。直接跳到下一节。
+如果你使用 ReSpeaker 2-Mics Pi HAT 作为麦克风，就不需要连接按钮，因为该扩展板已经自带按钮。请跳到下一节。
 
 ### 连接按钮
 
-按钮可以连接到 Grove 基座 HAT。
+可以将按钮连接到 Grove Base HAT。
 
 #### 任务 - 连接按钮
 
 ![一个 Grove 按钮](../../../../../translated_images/zh-CN/grove-button.a70cfbb809a85636.webp)
 
-1. 将 Grove 电缆的一端插入按钮模块上的插座。它只能以一种方式插入。
+1. 将一根 Grove 电缆的一端插入按钮模块上的插座。电缆只能按一个方向插入。
 
-1. 在树莓派断电的情况下，将 Grove 电缆的另一端连接到 Grove 基座 HAT 上标记为 **D5** 的数字插座。这个插座位于 GPIO 引脚旁边的一排插座中，从左数第二个。
+1. 关闭 Raspberry Pi 电源后，将 Grove 电缆的另一端连接到标有 **D5** 的数字插座。该插座位于连接到 Pi 的 Grove Base HAT 上，是 GPIO 引脚旁那排插座中从左数第二个。
 
-![Grove 按钮连接到 D5 插座](../../../../../translated_images/zh-CN/pi-button.c7a1a4f55943341c.webp)
+![连接到 D5 插座的 Grove 按钮](../../../../../translated_images/zh-CN/pi-button.c7a1a4f55943341c.webp)
 
-## 捕捉音频
+## 捕获音频
 
-您可以使用 Python 代码从麦克风捕捉音频。
+你可以使用 Python 代码从麦克风捕获音频。
 
-### 任务 - 捕捉音频
+### 任务 - 捕获音频
 
-1. 启动树莓派并等待其启动完成。
+1. 启动 Pi 并等待其完成启动
 
-1. 启动 VS Code，可以直接在树莓派上运行，也可以通过 Remote SSH 扩展连接。
+1. 直接在 Pi 上启动 VS Code，或通过 Remote SSH 扩展进行连接。
 
-1. PyAudio Pip 包提供了录制和回放音频的功能。此包依赖于一些需要先安装的音频库。在终端中运行以下命令来安装这些库：
+1. PyAudio Pip 包提供了录制和播放音频的函数。该包依赖一些音频库，因此需要先安装这些库。在终端中运行以下命令进行安装：
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@
     pip3 install pyaudio
     ```
 
-1. 创建一个名为 `smart-timer` 的新文件夹，并在此文件夹中添加一个名为 `app.py` 的文件。
+1. 新建一个名为 `smart-timer` 的文件，并将其添加到此文件夹中。 `app.py` 。
 
-1. 在文件顶部添加以下导入：
+1. 在此文件的顶部添加以下导入语句：
 
     ```python
     import io
@@ -60,59 +60,59 @@
     from grove.factory import Factory
     ```
 
-    这将导入 `pyaudio` 模块、一些用于处理 WAV 文件的标准 Python 模块，以及 `grove.factory` 模块以导入用于创建按钮类的 `Factory`。
+    这会导入 `pyaudio` 模块、一些用于处理 wave 文件的标准 Python 模块，以及 `grove.factory` 模块，用于导入一个 `Factory` 来创建按钮类。
 
-1. 在此之后，添加代码以创建一个 Grove 按钮。
+1. 在此下方添加代码来创建一个 Grove 按钮。
 
-    如果您使用的是 ReSpeaker 2-Mics Pi HAT，请使用以下代码：
+    如果你使用的是 ReSpeaker 2-Mics Pi HAT，请使用以下代码：
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    这将在端口 **D17** 上创建一个按钮，该端口连接到 ReSpeaker 2-Mics Pi HAT 上的按钮。此按钮设置为在按下时发送低信号。
+    这会在端口 **D17**, 上创建一个按钮，该端口连接的是 ReSpeaker 2-Mics Pi HAT 上的按钮。此按钮设置为按下时发送低电平信号。
 
-    如果您未使用 ReSpeaker 2-Mics Pi HAT，而是使用连接到基座 HAT 的 Grove 按钮，请使用以下代码：
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    这将在端口 **D5** 上创建一个按钮，该按钮设置为在按下时发送高信号。
+    这会在端口 **D5** 上创建一个按钮，并将其设置为按下时发送高电平信号。
 
-1. 在此之后，创建一个 PyAudio 类的实例来处理音频：
+1. 在此下方创建一个 PyAudio 类实例来处理音频：
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. 声明麦克风和扬声器的硬件卡号。这将是您在本课程前面通过运行 `arecord -l` 和 `aplay -l` 找到的卡号。
+1. 声明麦克风和扬声器的硬件卡号。此号码就是你在本课前面运行 `arecord -l` 和 `aplay -l` 时找到的卡号。
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    将 `<microphone card number>` 替换为您的麦克风卡号。
+    将 `<microphone card number>` 替换为麦克风卡的编号。
 
-    将 `<speaker card number>` 替换为您的扬声器卡号，与您在 `alsa.conf` 文件中设置的卡号相同。
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. 在此之后，声明用于音频捕捉和回放的采样率。根据您使用的硬件，可能需要更改此值。
+1. 在此下方声明音频捕获和播放所用的采样率。根据所用硬件，你可能需要更改此值。
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    如果稍后运行代码时出现采样率错误，请将此值更改为 `44100` 或 `16000`。值越高，音质越好。
+    如果稍后运行此代码时出现采样率错误，请将此值更改为 `44100` 或 `16000`。值越高，声音质量越好。
 
-1. 在此之后，创建一个名为 `capture_audio` 的新函数。此函数将用于从麦克风捕捉音频：
+1. 在此下方创建一个名为 `capture_audio`的新函数。调用此函数可从麦克风捕获音频：
 
     ```python
     def capture_audio():
     ```
 
-1. 在此函数中，添加以下代码以捕捉音频：
+1. 在此函数中添加以下代码来捕获音频：
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@
     stream.close()
     ```
 
-    此代码使用 PyAudio 对象打开一个音频输入流。该流将以 16KHz 的采样率从麦克风捕捉音频，并以 4096 字节大小的缓冲区捕捉。
+    此代码使用 PyAudio 对象打开一个音频输入流。该流会以 16KHz 的频率从麦克风捕获音频，并将其存入大小为 4096 字节的缓冲区。
 
-    然后代码在 Grove 按钮被按下时循环运行，每次将这些 4096 字节的缓冲区读取到一个数组中。
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 您可以在 [PyAudio 文档](https://people.csail.mit.edu/hubert/pyaudio/docs/) 中了解更多关于传递给 `open` 方法的选项。
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    一旦按钮被释放，流将停止并关闭。
+    Once the button is released, the stream is stopped and closed.
 
-1. 在此函数的末尾添加以下代码：
+1. 在此函数末尾添加以下代码：
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@
     return wav_buffer
     ```
 
-    此代码创建一个二进制缓冲区，并将所有捕捉到的音频以 [WAV 文件](https://wikipedia.org/wiki/WAV) 的形式写入其中。这是一种将未压缩音频写入文件的标准方式。然后返回此缓冲区。
+    此代码创建一个二进制缓冲区，并将捕获的所有音频以 [WAV 文件](https://wikipedia.org/wiki/WAV)的形式写入其中。这是一种将未压缩音频写入文件的标准方式。随后会返回此缓冲区。
 
-1. 添加以下 `play_audio` 函数以回放音频缓冲区：
+1. 添加以下 `play_audio` 函数来播放音频缓冲区：
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@
             stream.close()
     ```
 
-    此函数打开另一个音频流，这次是用于输出 - 播放音频。它使用与输入流相同的设置。缓冲区被作为 WAV 文件打开，并以 4096 字节块的形式写入输出流，从而播放音频。然后关闭流。
+    此函数会打开另一个音频流，这次是输出流，用于播放音频。它使用与输入流相同的设置。随后会将缓冲区作为 wave 文件打开，并以每块 4096 字节的方式写入输出流，从而播放音频。最后关闭该流。
 
-1. 在 `capture_audio` 函数下方添加以下代码，以循环检测按钮是否被按下。一旦按钮被按下，音频将被捕捉并播放。
+1. 在 `capture_audio` 函数下方添加以下代码，使程序循环运行，直到按下按钮。按下按钮后，程序会捕获音频，然后播放音频。
 
     ```python
     while True:
@@ -188,9 +188,9 @@
         play_audio(buffer)
     ```
 
-1. 运行代码。按下按钮并对着麦克风说话。完成后释放按钮，您将听到录音。
+1. 运行代码。按下按钮并对着麦克风说话。说完后松开按钮，即可听到录音。
 
-    在创建 PyAudio 实例时，您可能会看到一些 ALSA 错误。这是由于树莓派上为您未使用的音频设备配置所致。可以忽略这些错误。
+    创建 PyAudio 实例时，可能会出现一些 ALSA 错误。这是因为 Pi 上针对你没有的音频设备进行了配置。你可以忽略这些错误。
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,17 +200,21 @@
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    如果您收到以下错误：
+    如果出现以下错误：
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    请将 `rate` 更改为 44100 或 16000。
+    则将 `rate` 更改为 44100 或 16000。
 
-> 💁 您可以在 [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) 文件夹中找到此代码。
+> 💁 你可以在 [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) 文件夹中找到此代码。
 
-😀 您的音频录制程序成功了！
+😀 你的音频录制程序运行成功!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。对于因使用本翻译而引起的任何误解或误读，我们概不负责。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Tekst til tale - Virtuel IoT-enhed
+# Tekst til tale – virtuel IoT-enhed
 
-I denne del af lektionen vil du skrive kode for at konvertere tekst til tale ved hjælp af tale-tjenesten.
+I denne del af lektionen skriver du kode til at konvertere tekst til tale ved hjælp af taletjenesten.
 
-## Konverter tekst til tale
+## Konvertér tekst til tale
 
-SDK'en for tale-tjenester, som du brugte i den sidste lektion til at konvertere tale til tekst, kan også bruges til at konvertere tekst tilbage til tale. Når du anmoder om tale, skal du angive den stemme, der skal bruges, da tale kan genereres med en række forskellige stemmer.
+SDK'et til taletjenester, som du brugte i den forrige lektion til at konvertere tale til tekst, kan bruges til at konvertere tekst tilbage til tale. Når du anmoder om tale, skal du angive, hvilken stemme der skal bruges, da tale kan genereres med en række forskellige stemmer.
 
-Hvert sprog understøtter en række forskellige stemmer, og du kan få listen over understøttede stemmer for hvert sprog fra tale-tjenestens SDK.
+Hvert sprog understøtter en række forskellige stemmer, og du kan hente en liste over de understøttede stemmer for hvert sprog fra SDK'et til taletjenester.
 
-### Opgave - konverter tekst til tale
+### Opgave – konvertér tekst til tale
 
-1. Åbn `smart-timer`-projektet i VS Code, og sørg for, at det virtuelle miljø er indlæst i terminalen.
+1. Åbn `smart-timer` projektet i VS Code, og sørg for, at det virtuelle miljø er indlæst i terminalen.
 
-1. Importér `SpeechSynthesizer` fra pakken `azure.cognitiveservices.speech` ved at tilføje det til de eksisterende imports:
+1. Importér `SpeechSynthesizer` fra `azure.cognitiveservices.speech` pakken ved at føje den til de eksisterende importer:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Over funktionen `say`, opret en tale-konfiguration til brug med tale-synthesizeren:
+1. Over `say` -funktionen skal du oprette en talekonfiguration, der skal bruges sammen med talesyntesen:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Hvert sprog understøtter en række forskellige stemmer, og du kan få listen ov
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Dette bruger den samme API-nøgle, placering og sprog, som blev brugt af genkendelsesværktøjet.
+    Dette bruger den samme API-nøgle, placering og det samme sprog, som blev brugt af genkenderen.
 
-1. Tilføj derefter følgende kode for at få en stemme og indstille den på tale-konfigurationen:
+1. Tilføj nedenstående kode for at hente en stemme og angive den i talekonfigurationen:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Hvert sprog understøtter en række forskellige stemmer, og du kan få listen ov
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Dette henter en liste over alle tilgængelige stemmer og finder derefter den første stemme, der matcher det sprog, der bruges.
+    Dette henter en liste over alle tilgængelige stemmer og finder derefter den første stemme, der passer til det sprog, der bruges.
 
-    > 💁 Du kan få den fulde liste over understøttede stemmer fra [Dokumentationen om sprog- og stemmeunderstøttelse på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Hvis du vil bruge en specifik stemme, kan du fjerne denne funktion og hardkode stemmen til stemmens navn fra denne dokumentation. For eksempel:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Opdater indholdet af funktionen `say` for at generere SSML til svaret:
+1. Opdatér indholdet af `say` -funktionen, så den genererer SSML for svaret:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Hvert sprog understøtter en række forskellige stemmer, og du kan få listen ov
     ssml += '</speak>'
     ```
 
-1. Tilføj derefter kode til at stoppe talegenkendelsen, afspille SSML og derefter starte genkendelsen igen:
+1. Stop talegenkendelsen nedenfor, afspil SSML'en, og start derefter genkendelsen igen:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Hvert sprog understøtter en række forskellige stemmer, og du kan få listen ov
     recognizer.start_continuous_recognition()
     ```
 
-    Genkendelsen stoppes, mens teksten afspilles, for at undgå, at meddelelsen om, at timeren starter, bliver opfanget, sendt til LUIS og muligvis fortolket som en anmodning om at indstille en ny timer.
+    Genkendelsen stoppes, mens teksten afspilles, for at undgå, at meddelelsen om, at timeren starter, bliver registreret, sendt til LUIS og muligvis fortolket som en anmodning om at indstille en ny timer.
 
-    > 💁 Du kan teste dette ved at kommentere linjerne, der stopper og genstarter genkendelsen. Indstil én timer, og du vil måske opdage, at meddelelsen indstiller en ny timer, hvilket forårsager en ny meddelelse, der igen indstiller en ny timer, og så videre i det uendelige!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Kør appen, og sørg for, at funktionsappen også kører. Indstil nogle timere, og du vil høre en talt meddelelse, der siger, at din timer er blevet indstillet, og derefter en anden talt meddelelse, når timeren er færdig.
+1. Kør appen, og sørg for, at funktionsappen også kører. Indstil nogle timere, så hører du et talt svar, der fortæller, at timeren er blevet indstillet, og derefter endnu et talt svar, når timeren er færdig.
 
-> 💁 Du kan finde denne kode i mappen [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Du kan finde denne kode i mappen [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) mappen.
 
-😀 Dit timer-program var en succes!
+😀 Dit timerprogram var en succes!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

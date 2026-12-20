@@ -1,28 +1,28 @@
-# Kép osztályozása IoT Edge alapú képosztályozóval - Virtuális IoT Hardver és Raspberry Pi
+# Kép osztályozása IoT Edge-alapú képosztályozóval – Virtuális IoT-hardver és Raspberry Pi
 
-A lecke ezen részében az IoT Edge eszközön futó képosztályozót fogod használni.
+A lecke ezen részében az IoT Edge-eszközön futó képosztályozót fogja használni.
 
-## Az IoT Edge osztályozó használata
+## Az IoT Edge-osztályozó használata
 
-Az IoT eszközt át lehet irányítani, hogy az IoT Edge képosztályozót használja. A Képosztályozó URL-je `http://<IP cím vagy név>/image`, ahol `<IP cím vagy név>` helyére az IoT Edge-et futtató számítógép IP címét vagy hosztnevét kell beírni.
+Az IoT-eszköz átirányítható az IoT Edge képosztályozó használatára. A Képosztályozó URL-címe: `http://<IP address or name>/image`, lecserélve `<IP address or name>` az IoT Edge-et futtató számítógép IP-címére vagy állomásnevére.
 
-A Custom Vision Python könyvtár csak felhőben hosztolt modellekkel működik, IoT Edge-en hosztolt modellekkel nem. Ez azt jelenti, hogy a REST API-t kell használnod az osztályozó meghívásához.
+A Custom Vision Python-könyvtára csak felhőben üzemeltetett modellekkel működik, az IoT Edge-en üzemeltetettekkel nem. Ez azt jelenti, hogy az osztályozó meghívásához a REST API-t kell használnia.
 
-### Feladat - az IoT Edge osztályozó használata
+### Feladat – az IoT Edge-osztályozó használata
 
-1. Nyisd meg a `fruit-quality-detector` projektet a VS Code-ban, ha még nincs megnyitva. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a virtuális környezet aktiválva van.
+1. Nyissa meg a `fruit-quality-detector` projektet a VS Code-ban, ha még nincs megnyitva. Ha virtuális IoT-eszközt használ, győződjön meg róla, hogy a virtuális környezet aktiválva van.
 
-1. Nyisd meg az `app.py` fájlt, és távolítsd el az `azure.cognitiveservices.vision.customvision.prediction` és `msrest.authentication` importálásokat.
+1. Nyissa meg a `app.py` fájlt, és távolítsa el az importutasításokat a `azure.cognitiveservices.vision.customvision.prediction` és `msrest.authentication`.
 
-1. Add hozzá a következő importálást a fájl tetejére:
+1. Adja hozzá a következő importálást a fájl elejéhez:
 
     ```python
     import requests
     ```
 
-1. Töröld ki az összes kódot, ami azután van, hogy a kép fájlba mentésre kerül, az `image_file.write(image.read())` sortól a fájl végéig.
+1. Törölje a fájlba mentett kép után következő összes kódot, ettől: `image_file.write(image.read())` a fájl végéig.
 
-1. Add hozzá a következő kódot a fájl végére:
+1. Adja hozzá a következő kódot a fájl végéhez:
 
     ```python
     prediction_url = '<URL>'
@@ -37,11 +37,11 @@ A Custom Vision Python könyvtár csak felhőben hosztolt modellekkel működik,
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Cseréld ki a `<URL>` helyére az osztályozód URL-jét.
+    Cserélje le a `<URL>` az osztályozó URL-címére.
 
-    Ez a kód egy REST POST kérést küld az osztályozónak, a képet a kérés törzseként küldve. Az eredmények JSON formátumban érkeznek vissza, amelyet dekódolva kiírja a valószínűségeket.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Futtasd a kódodat, miközben a kamerád valamilyen gyümölcsre, egy megfelelő képkészletre, vagy virtuális IoT hardver esetén a webkamerád által látható gyümölcsre irányul. Az eredményeket a konzolban fogod látni:
+1. Futtassa a kódot úgy, hogy a kamerát gyümölcsre vagy egy megfelelő képkészletre irányítja, vagy – virtuális IoT-hardver használata esetén – gyümölcs legyen látható a webkamerán. A kimenet megjelenik a konzolon:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ A Custom Vision Python könyvtár csak felhőben hosztolt modellekkel működik,
     unripe: 43.16%
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) vagy a [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) mappában.
+> 💁 Ezt a kódot a [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) vagy a [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) mappában találja meg.
 
-😀 A gyümölcsminőség-osztályozó programod sikeres volt!
+😀 Sikeresen elkészítette a gyümölcsminőséget osztályozó programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,93 +1,93 @@
-# Ustaw timer i udziel odpowiedzi głosowej
+# Ustawianie minutnika i przekazywanie informacji zwrotnej za pomocą mowy
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-23.f38483e1d4df4828.webp)
+![Przegląd tej lekcji w formie sketchnotki](../../../../../translated_images/pl/lesson-23.f38483e1d4df4828.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Sketchnotka autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-## Quiz przed wykładem
+## Quiz przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
+[Quiz przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
 ## Wprowadzenie
 
-Inteligentni asystenci nie są urządzeniami komunikacyjnymi działającymi w jedną stronę. Rozmawiasz z nimi, a one odpowiadają:
+Inteligentni asystenci nie są urządzeniami służącymi do komunikacji jednokierunkowej. Mówisz do nich, a one odpowiadają:
 
-"Alexa, ustaw timer na 3 minuty"
+„Alexa, ustaw minutnik na 3 minuty”
 
-"Ok, Twój timer został ustawiony na 3 minuty"
+„Dobrze, minutnik jest ustawiony na 3 minuty”
 
-W ostatnich dwóch lekcjach nauczyłeś się, jak przekształcić mowę w tekst, a następnie wyodrębnić z tego tekstu polecenie ustawienia timera. W tej lekcji dowiesz się, jak ustawić timer na urządzeniu IoT, odpowiedzieć użytkownikowi słowami potwierdzającymi ustawienie timera oraz powiadomić go, gdy timer się zakończy.
+W dwóch poprzednich lekcjach dowiedziałeś się, jak zamienić mowę na tekst, a następnie wyodrębnić z tego tekstu polecenie ustawienia minutnika. W tej lekcji dowiesz się, jak ustawić minutnik na urządzeniu IoT, odpowiedzieć użytkownikowi głosowo, potwierdzając ustawienie minutnika, oraz powiadomić go, gdy czas minie.
 
 W tej lekcji omówimy:
 
-* [Tekst na mowę](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Ustawienie timera](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Konwersja tekstu na mowę](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Syntezę mowy](#text-to-speech)
+* [Ustawianie minutnika](#set-the-timer)
+* [Zamianę tekstu na mowę](#convert-text-to-speech)
 
-## Tekst na mowę
+## Synteza mowy
 
-Tekst na mowę, jak sama nazwa wskazuje, to proces przekształcania tekstu w dźwięk zawierający wypowiedziane słowa. Podstawowa zasada polega na rozłożeniu słów w tekście na ich składowe dźwięki (zwane fonemami) i połączeniu tych dźwięków w całość, używając nagrań audio lub dźwięków generowanych przez modele AI.
+Synteza mowy, jak sama nazwa wskazuje, polega na przekształcaniu tekstu w dźwięk zawierający wypowiadane słowa. Podstawowa zasada polega na rozłożeniu słów tekstu na składające się na nie dźwięki (znane jako fonemy), a następnie połączeniu nagrań tych dźwięków — wcześniej zarejestrowanych lub wygenerowanych przez modele AI.
 
-![Trzy etapy typowych systemów tekst na mowę](../../../../../translated_images/pl/tts-overview.193843cf3f5ee09f.webp)
+![Trzy etapy typowego systemu syntezy mowy](../../../../../translated_images/pl/tts-overview.193843cf3f5ee09f.webp)
 
-Systemy tekst na mowę zazwyczaj składają się z 3 etapów:
+Systemy syntezy mowy zazwyczaj składają się z 3 etapów:
 
 * Analiza tekstu
-* Analiza lingwistyczna
-* Generowanie fali dźwiękowej
+* Analiza językowa
+* Generowanie przebiegu falowego
 
 ### Analiza tekstu
 
-Analiza tekstu polega na przekształceniu dostarczonego tekstu w słowa, które mogą być użyte do generowania mowy. Na przykład, jeśli konwertujesz "Hello world", nie jest potrzebna analiza tekstu, ponieważ te dwa słowa można bezpośrednio przekształcić w mowę. Jeśli jednak masz "1234", może być konieczne przekształcenie tego w "Jeden tysiąc dwieście trzydzieści cztery" lub "Jeden, dwa, trzy, cztery" w zależności od kontekstu. W przypadku "Mam 1234 jabłka" będzie to "Jeden tysiąc dwieście trzydzieści cztery", ale w przypadku "Dziecko policzyło 1234" będzie to "Jeden, dwa, trzy, cztery".
+Analiza tekstu polega na przetworzeniu otrzymanego tekstu na słowa, które można wykorzystać do wygenerowania mowy. Na przykład w przypadku tekstu „Hello world” analiza tekstu nie jest potrzebna — te dwa słowa można zamienić na mowę. Jeśli jednak tekst zawiera „1234”, może być konieczne przekształcenie tej liczby na słowa „One thousand, two hundred thirty four” albo „One, two, three, four”, zależnie od kontekstu. W zdaniu „I have 1234 apples” liczba zostałaby zapisana jako „One thousand, two hundred thirty four”, natomiast w zdaniu „The child counted 1234” jako „One, two, three, four”.
 
-Słowa różnią się nie tylko w zależności od języka, ale także od lokalizacji tego języka. Na przykład w amerykańskim angielskim 120 to "One hundred twenty", a w brytyjskim angielskim "One hundred and twenty", z użyciem "and" po setkach.
+Tworzone słowa zależą nie tylko od języka, ale też od jego odmiany regionalnej. Na przykład w amerykańskiej odmianie angielskiego liczbę 120 zapisuje się jako „One hundred twenty”, a w brytyjskiej jako „One hundred and twenty”, z użyciem słowa „and” po setkach.
 
-✅ Inne przykłady wymagające analizy tekstu to "in" jako skrót od cali oraz "st" jako skrót od świętego lub ulicy. Czy potrafisz wymyślić inne przykłady w swoim języku, gdzie słowa są niejednoznaczne bez kontekstu?
+✅ Inne przykłady wymagające analizy tekstu to „in” jako skrót od cala oraz „st” jako skrót od świętego lub ulicy. Czy potrafisz podać inne przykłady słów w swoim języku, których znaczenie bez kontekstu jest niejednoznaczne?
 
-Po zdefiniowaniu słów są one przesyłane do analizy lingwistycznej.
+Po ustaleniu słów są one przekazywane do analizy językowej.
 
-### Analiza lingwistyczna
+### Analiza językowa
 
-Analiza lingwistyczna rozkłada słowa na fonemy. Fonemy zależą nie tylko od użytych liter, ale także od innych liter w słowie. Na przykład w języku angielskim dźwięk 'a' w 'car' i 'care' jest różny. Język angielski ma 44 różne fonemy dla 26 liter alfabetu, niektóre wspólne dla różnych liter, na przykład ten sam fonem używany na początku 'circle' i 'serpent'.
+Analiza językowa rozkłada słowa na fonemy. Fonemy zależą nie tylko od użytych liter, lecz także od pozostałych liter w wyrazie. Na przykład w angielskim dźwięk „a” w słowach „car” i „care” jest inny. W języku angielskim 26 liter alfabetu odpowiada 44 różnym fonemom, z których niektóre są reprezentowane przez różne litery, na przykład ten sam fonem występuje na początku słów „circle” i „serpent”.
 
-✅ Zrób badania: Jakie są fonemy w Twoim języku?
+✅ Zbierz informacje: Jakie fonemy występują w Twoim języku?
 
-Po przekształceniu słów w fonemy, fonemy te potrzebują dodatkowych danych wspierających intonację, dostosowując ton lub długość w zależności od kontekstu. Na przykład w języku angielskim podwyższenie tonu może przekształcić zdanie w pytanie, podnosząc ton ostatniego słowa.
+Po przekształceniu słów na fonemy trzeba dodać informacje potrzebne do określenia intonacji, czyli dostosowania tonu lub długości dźwięku do kontekstu. Na przykład w języku angielskim podniesienie wysokości głosu może zmienić zdanie w pytanie. Wyższy ton ostatniego słowa sugeruje, że jest to pytanie.
 
-Na przykład - zdanie "Masz jabłko" jest stwierdzeniem, że masz jabłko. Jeśli ton wzrasta na końcu, zwiększając się dla słowa jabłko, staje się pytaniem "Masz jabłko?", pytając, czy masz jabłko. Analiza lingwistyczna musi użyć znaku zapytania na końcu, aby zdecydować o podwyższeniu tonu.
+Na przykład zdanie „You have an apple” to stwierdzenie, że masz jabłko. Jeśli pod koniec zdania, przy słowie „apple”, ton głosu się podniesie, zdanie zmieni się w pytanie „You have an apple?”, czyli pytanie, czy masz jabłko. Analiza językowa musi uwzględnić znak zapytania na końcu, aby zdecydować o podniesieniu tonu.
 
-Po wygenerowaniu fonemów są one przesyłane do generowania fali dźwiękowej w celu uzyskania wyjścia audio.
+Po wygenerowaniu fonemów można przekazać je do etapu generowania przebiegu falowego, który tworzy wyjściowy sygnał audio.
 
-### Generowanie fali dźwiękowej
+### Generowanie przebiegu falowego
 
-Pierwsze elektroniczne systemy tekst na mowę używały pojedynczych nagrań audio dla każdego fonemu, co prowadziło do bardzo monotonnych, robotycznych głosów. Analiza lingwistyczna generowała fonemy, które były ładowane z bazy danych dźwięków i łączone w całość, aby stworzyć dźwięk.
+Pierwsze elektroniczne systemy syntezy mowy wykorzystywały pojedyncze nagrania audio dla każdego fonemu, co prowadziło do powstawania bardzo monotonnych, brzmiących robotycznie głosów. Analiza językowa generowała fonemy, które następnie pobierano z bazy dźwięków i łączono, tworząc nagranie.
 
-✅ Zrób badania: Znajdź nagrania audio z wczesnych systemów syntezy mowy. Porównaj je z nowoczesną syntezą mowy, taką jak ta używana w inteligentnych asystentach.
+✅ Zbierz informacje: Znajdź nagrania dźwiękowe pochodzące z wczesnych systemów syntezy mowy. Porównaj je z nowoczesną syntezą mowy, taką jak ta stosowana w inteligentnych asystentach.
 
-Nowoczesne generowanie fali dźwiękowej wykorzystuje modele ML zbudowane przy użyciu głębokiego uczenia (bardzo dużych sieci neuronowych działających podobnie do neuronów w mózgu), aby tworzyć bardziej naturalnie brzmiące głosy, które mogą być nieodróżnialne od ludzkich.
+W nowocześniejszych metodach generowania przebiegu falowego wykorzystuje się modele uczenia maszynowego oparte na głębokim uczeniu (czyli bardzo duże sieci neuronowe działające podobnie do neuronów w mózgu) aby tworzyć bardziej naturalnie brzmiące głosy, których nie da się odróżnić od ludzkich.
 
-> 💁 Niektóre z tych modeli ML mogą być ponownie trenowane za pomocą transfer learning, aby brzmieć jak prawdziwi ludzie. Oznacza to, że używanie głosu jako systemu bezpieczeństwa, co coraz częściej próbują robić banki, nie jest już dobrym pomysłem, ponieważ każdy, kto ma nagranie kilku minut Twojego głosu, może Cię podszyć.
+> 💁 Niektóre z tych modeli uczenia maszynowego można ponownie trenować za pomocą uczenia transferowego, aby brzmiały jak prawdziwi ludzie. Oznacza to, że używanie głosu jako zabezpieczenia — co coraz częściej próbują robić banki — nie jest już dobrym pomysłem, ponieważ każdy, kto dysponuje kilkuminutowym nagraniem Twojego głosu, może się pod Ciebie podszyć.
 
-Te duże modele ML są trenowane, aby łączyć wszystkie trzy kroki w kompleksowe systemy syntezy mowy.
+Te duże modele uczenia maszynowego są trenowane tak, aby łączyć wszystkie trzy etapy w kompleksowe syntezatory mowy.
 
-## Ustawienie timera
+## Ustawianie minutnika
 
-Aby ustawić timer, Twoje urządzenie IoT musi wywołać punkt końcowy REST, który stworzyłeś za pomocą kodu serverless, a następnie użyć wynikowej liczby sekund do ustawienia timera.
+Aby ustawić minutnik, urządzenie IoT musi wywołać punkt końcowy REST utworzony przy użyciu kodu bezserwerowego, a następnie użyć zwróconej liczby sekund do ustawienia minutnika.
 
-### Zadanie - wywołanie funkcji serverless w celu uzyskania czasu timera
+### Zadanie — wywołanie funkcji bezserwerowej w celu pobrania czasu minutnika
 
-Postępuj zgodnie z odpowiednim przewodnikiem, aby wywołać punkt końcowy REST z Twojego urządzenia IoT i ustawić timer na wymagany czas:
+Postępuj zgodnie z odpowiednim przewodnikiem, aby wywołać punkt końcowy REST z urządzenia IoT i ustawić minutnik na wymagany czas:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Komputer jednopłytkowy - Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer-set-timer.md)
+* [Arduino — Wio Terminal](wio-terminal-set-timer.md)
+* [Komputer jednopłytkowy — Raspberry Pi/Wirtualne urządzenie IoT](single-board-computer-set-timer.md)
 
-## Konwersja tekstu na mowę
+## Zamiana tekstu na mowę
 
-Ta sama usługa mowy, której używałeś do konwersji mowy na tekst, może być użyta do konwersji tekstu z powrotem na mowę, którą można odtworzyć przez głośnik na Twoim urządzeniu IoT. Tekst do konwersji jest przesyłany do usługi mowy wraz z typem wymaganego dźwięku (takim jak częstotliwość próbkowania), a dane binarne zawierające dźwięk są zwracane.
+Ta sama usługa mowy, której użyto do zamiany mowy na tekst, może służyć do przekształcania tekstu z powrotem w mowę, którą można odtworzyć przez głośnik urządzenia IoT. Tekst do przekształcenia wysyła się do usługi mowy razem z wymaganym typem dźwięku (na przykład częstotliwością próbkowania), a w odpowiedzi otrzymuje się dane binarne zawierające dźwięk.
 
-Podczas wysyłania tego żądania używasz *Speech Synthesis Markup Language* (SSML), języka znaczników opartego na XML dla aplikacji syntezy mowy. Określa on nie tylko tekst do konwersji, ale także język tekstu, głos do użycia, a nawet może być używany do definiowania szybkości, głośności i tonu dla niektórych lub wszystkich słów w tekście.
+Wysyłając to żądanie, używasz *języka znaczników syntezy mowy* (SSML), czyli języka znaczników opartego na XML, przeznaczonego do zastosowań związanych z syntezą mowy. Określa on nie tylko tekst do przekształcenia, ale też jego język i używany głos. Można w nim również określić szybkość, głośność i wysokość tonu niektórych lub wszystkich słów w tekście.
 
-Na przykład, ten SSML definiuje żądanie konwersji tekstu "Twój timer na 3 minuty i 5 sekund został ustawiony" na mowę przy użyciu brytyjskiego głosu angielskiego `en-GB-MiaNeural`
+Na przykład ten kod SSML definiuje żądanie przekształcenia tekstu „Your 3 minute 5 second time has been set” na mowę przy użyciu głosu w brytyjskiej odmianie angielskiego o nazwie `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,35 +97,39 @@ Na przykład, ten SSML definiuje żądanie konwersji tekstu "Twój timer na 3 mi
 </speak>
 ```
 
-> 💁 Większość systemów tekst na mowę ma wiele głosów dla różnych języków, z odpowiednimi akcentami, takimi jak brytyjski głos angielski z angielskim akcentem i nowozelandzki głos angielski z nowozelandzkim akcentem.
+> 💁 Większość systemów syntezy mowy oferuje wiele głosów dla różnych języków, z odpowiednimi akcentami, na przykład głos z angielskim akcentem brytyjskim oraz głos z akcentem nowozelandzkim.
 
-### Zadanie - konwersja tekstu na mowę
+### Zadanie — zamiana tekstu na mowę
 
-Przejdź przez odpowiedni przewodnik, aby skonwertować tekst na mowę za pomocą swojego urządzenia IoT:
+Wykonaj instrukcje z odpowiedniego przewodnika, aby użyć urządzenia IoT do zamiany tekstu na mowę:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Komputer jednopłytkowy - Raspberry Pi](pi-text-to-speech.md)
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device-text-to-speech.md)
+* [Arduino — Wio Terminal](wio-terminal-text-to-speech.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi-text-to-speech.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Wyzwanie
 
-SSML ma sposoby na zmianę sposobu wypowiadania słów, takie jak dodanie nacisku na określone słowa, dodanie pauz lub zmiana tonu. Wypróbuj niektóre z tych funkcji, wysyłając różne SSML z Twojego urządzenia IoT i porównując wyniki. Możesz przeczytać więcej o SSML, w tym o tym, jak zmienić sposób wypowiadania słów, w [specyfikacji Speech Synthesis Markup Language (SSML) Version 1.1 od World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
+SSML umożliwia modyfikowanie sposobu wypowiadania słów, na przykład podkreślanie wybranych słów, dodawanie pauz lub zmianę wysokości tonu. Wypróbuj niektóre z tych możliwości: wysyłaj z urządzenia IoT różne fragmenty SSML i porównuj wyniki. Więcej o SSML, w tym o zmianie sposobu wypowiadania słów, przeczytasz w [specyfikacji języka znaczników syntezy mowy (SSML) w wersji 1.1, opracowanej przez konsorcjum World Wide Web](https://www.w3.org/TR/speech-synthesis11/).
 
-## Quiz po wykładzie
+## Quiz po lekcji
 
-[Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Quiz po lekcji](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Przegląd i samodzielna nauka
+## Powtórka i materiały do samodzielnej nauki
 
-* Przeczytaj więcej o syntezie mowy na [stronie o syntezie mowy na Wikipedii](https://wikipedia.org/wiki/Speech_synthesis)
-* Przeczytaj więcej o sposobach, w jakie przestępcy wykorzystują syntezę mowy do kradzieży w [historii o fałszywych głosach 'pomagających cyberprzestępcom kraść pieniądze' na BBC News](https://www.bbc.com/news/technology-48908736)
-* Dowiedz się więcej o zagrożeniach dla aktorów głosowych wynikających z syntezowanych wersji ich głosów w [artykule na Vice o pozwie TikTok, który podkreśla, jak AI szkodzi aktorom głosowym](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Więcej o syntezie mowy przeczytasz na [stronie Wikipedii poświęconej syntezie mowy](https://wikipedia.org/wiki/Speech_synthesis)
+* Więcej o tym, jak przestępcy wykorzystują syntezę mowy do kradzieży, przeczytasz w artykule [„Fałszywe głosy pomagają cyberprzestępcom kraść pieniądze” w BBC News](https://www.bbc.com/news/technology-48908736)
+* Więcej o zagrożeniach, jakie syntetyczne wersje głosów stwarzają dla aktorów głosowych, dowiesz się z artykułu [„Ten pozew na TikToku pokazuje, jak sztuczna inteligencja szkodzi aktorom głosowym” w serwisie Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Zadanie
 
-[Anuluj timer](assignment.md)
+[Anulowanie minutnika](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

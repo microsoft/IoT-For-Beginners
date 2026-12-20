@@ -1,14 +1,14 @@
-# Trenuj detektor zapasów
+# Trenowanie detektora obiektów
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-19.cf6973cecadf080c.webp)
+![Przegląd lekcji w formie sketchnotki](../../../../../translated_images/pl/lesson-19.cf6973cecadf080c.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Sketchnotka autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-Ten film przedstawia przegląd wykrywania obiektów za pomocą usługi Azure Custom Vision, która będzie omawiana w tej lekcji.
+Ten film przedstawia przegląd wykrywania obiektów za pomocą usługi Azure Custom Vision — usługi, którą omówimy na tej lekcji.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 — łatwe wykrywanie obiektów | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć film
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film
 
 ## Quiz przed lekcją
 
@@ -16,180 +16,185 @@ Ten film przedstawia przegląd wykrywania obiektów za pomocą usługi Azure Cus
 
 ## Wprowadzenie
 
-W poprzednim projekcie użyłeś AI do trenowania klasyfikatora obrazów - modelu, który potrafi określić, czy obraz zawiera coś, na przykład dojrzałe owoce lub niedojrzałe owoce. Innym typem modelu AI, który można wykorzystać do pracy z obrazami, jest wykrywanie obiektów. Te modele nie klasyfikują obrazu za pomocą tagów, lecz są trenowane do rozpoznawania obiektów i potrafią je znaleźć na obrazach, nie tylko wykrywając ich obecność, ale także lokalizując je na obrazie. Dzięki temu można liczyć obiekty na obrazach.
+W poprzednim projekcie użyto sztucznej inteligencji do wytrenowania klasyfikatora obrazów — modelu, który potrafi określić, czy obraz zawiera coś takiego jak dojrzałe lub niedojrzałe owoce. Innym typem modelu AI, którego można używać z obrazami, jest detektor obiektów. Takie modele nie klasyfikują obrazów za pomocą etykiet, lecz są trenowane do rozpoznawania obiektów i wyszukiwania ich na obrazach. Nie tylko wykrywają obecność obiektu na obrazie, ale także określają jego położenie. Dzięki temu można zliczać obiekty na obrazach.
 
-W tej lekcji dowiesz się o wykrywaniu obiektów, w tym o tym, jak można je wykorzystać w handlu detalicznym. Nauczysz się również, jak trenować detektor obiektów w chmurze.
+Na tej lekcji poznasz wykrywanie obiektów, w tym jego zastosowanie w handlu detalicznym. Dowiesz się również, jak trenować detektor obiektów w chmurze.
 
-W tej lekcji omówimy:
+Na tej lekcji omówimy:
 
-* [Wykrywanie obiektów](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Wykorzystanie wykrywania obiektów w handlu detalicznym](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Trenowanie detektora obiektów](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Testowanie detektora obiektów](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Ponowne trenowanie detektora obiektów](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Wykrywanie obiektów](#object-detection)
+* [Zastosowanie wykrywania obiektów w handlu detalicznym](#use-object-detection-in-retail)
+* [Trenowanie detektora obiektów](#train-an-object-detector)
+* [Testowanie detektora obiektów](#test-your-object-detector)
+* [Ponowne trenowanie detektora obiektów](#retrain-your-object-detector)
 
 ## Wykrywanie obiektów
 
-Wykrywanie obiektów polega na wykrywaniu obiektów na obrazach za pomocą AI. W przeciwieństwie do klasyfikatora obrazów, który trenowałeś w poprzednim projekcie, wykrywanie obiektów nie polega na przewidywaniu najlepszego tagu dla całego obrazu, lecz na znajdowaniu jednego lub więcej obiektów na obrazie.
+Wykrywanie obiektów polega na wykrywaniu obiektów na obrazach z użyciem sztucznej inteligencji. W odróżnieniu od klasyfikatora obrazów wytrenowanego w poprzednim projekcie, wykrywanie obiektów nie polega na przewidywaniu najlepszej etykiety dla całego obrazu, lecz na znajdowaniu jednego lub większej liczby obiektów na obrazie.
 
-### Wykrywanie obiektów vs klasyfikacja obrazów
+### Wykrywanie obiektów a klasyfikacja obrazów
 
-Klasyfikacja obrazów polega na klasyfikowaniu całego obrazu - jakie są prawdopodobieństwa, że cały obraz pasuje do każdego tagu. Otrzymujesz prawdopodobieństwa dla każdego tagu użytego do trenowania modelu.
+Klasyfikacja obrazów polega na klasyfikowaniu całego obrazu — określeniu prawdopodobieństwa, że cały obraz pasuje do każdej z etykiet. Otrzymujesz prawdopodobieństwa dla każdej etykiety użytej do trenowania modelu.
 
-![Klasyfikacja obrazów dla orzechów nerkowca i koncentratu pomidorowego](../../../../../translated_images/pl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Klasyfikacja obrazów orzechów nerkowca i koncentratu pomidorowego](../../../../../translated_images/pl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Na powyższym przykładzie dwa obrazy są klasyfikowane za pomocą modelu trenowanego do klasyfikowania opakowań orzechów nerkowca lub puszek koncentratu pomidorowego. Pierwszy obraz przedstawia opakowanie orzechów nerkowca i ma dwa wyniki z klasyfikatora obrazów:
+W powyższym przykładzie dwa obrazy sklasyfikowano za pomocą modelu wytrenowanego do rozpoznawania pojemników z orzechami nerkowca lub puszek koncentratu pomidorowego. Pierwszy obraz przedstawia pojemnik z orzechami nerkowca, a klasyfikator obrazów zwraca dwa wyniki:
 
-| Tag            | Prawdopodobieństwo |
-| -------------- | ------------------: |
-| `orzechy nerkowca`  | 98.4%       |
-| `koncentrat pomidorowy` | 1.6%        |
+| Etykieta            | Prawdopodobieństwo |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Drugi obraz przedstawia puszkę koncentratu pomidorowego, a wyniki są następujące:
+Drugi obraz przedstawia puszkę koncentratu pomidorowego, a wyniki to:
 
-| Tag            | Prawdopodobieństwo |
-| -------------- | ------------------: |
-| `orzechy nerkowca`  | 0.7%        |
-| `koncentrat pomidorowy` | 99.3%       |
+| Etykieta            | Prawdopodobieństwo |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Możesz użyć tych wartości z procentowym progiem, aby przewidzieć, co znajduje się na obrazie. Ale co, jeśli obraz zawierał wiele puszek koncentratu pomidorowego lub zarówno orzechy nerkowca, jak i koncentrat pomidorowy? Wyniki prawdopodobnie nie dadzą Ci tego, czego oczekujesz. Właśnie tutaj przydaje się wykrywanie obiektów.
+Można użyć tych wartości wraz z wartością progową procentową, aby przewidzieć, co znajduje się na obrazie. Ale co, jeśli obraz przedstawia wiele puszek koncentratu pomidorowego albo zarówno orzechy nerkowca, jak i koncentrat pomidorowy? Wyniki prawdopodobnie nie byłyby tym, czego potrzebujesz. W takich sytuacjach przydaje się wykrywanie obiektów.
 
-Wykrywanie obiektów polega na trenowaniu modelu do rozpoznawania obiektów. Zamiast podawać mu obrazy zawierające obiekt i informować, że każdy obraz jest jednym tagiem lub innym, zaznaczasz sekcję obrazu, która zawiera konkretny obiekt, i tagujesz ją. Możesz oznaczyć pojedynczy obiekt na obrazie lub wiele. W ten sposób model uczy się, jak wygląda sam obiekt, a nie tylko jak wyglądają obrazy zawierające obiekt.
+Wykrywanie obiektów polega na trenowaniu modelu do rozpoznawania obiektów. Zamiast przekazywać mu obrazy zawierające obiekt i oznaczać każdy obraz jedną lub drugą etykietą, zaznaczasz na obrazie obszar zawierający konkretny obiekt i przypisujesz mu etykietę. Na obrazie można oznaczyć jeden obiekt lub wiele obiektów. Dzięki temu model uczy się, jak wygląda sam obiekt, a nie tylko jak wyglądają obrazy, na których się znajduje.
 
-Kiedy używasz go do przewidywania obrazów, zamiast otrzymywać listę tagów i procentów, otrzymujesz listę wykrytych obiektów, z ich ramkami ograniczającymi i prawdopodobieństwem, że obiekt pasuje do przypisanego tagu.
+Gdy użyjesz modelu do przewidywania dla obrazów, zamiast listy etykiet i wartości procentowych otrzymasz listę wykrytych obiektów wraz z ich ramkami ograniczającymi oraz prawdopodobieństwem, że obiekt pasuje do przypisanej etykiety.
 
-> 🎓 *Ramki ograniczające* to ramki wokół obiektu.
+> 🎓 *Ramki ograniczające* to prostokąty otaczające obiekt.
 
-![Wykrywanie obiektów dla orzechów nerkowca i koncentratu pomidorowego](../../../../../translated_images/pl/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Wykrywanie obiektów: orzechy nerkowca i koncentrat pomidorowy](../../../../../translated_images/pl/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Powyższy obraz zawiera zarówno opakowanie orzechów nerkowca, jak i trzy puszki koncentratu pomidorowego. Detektor obiektów wykrył orzechy nerkowca, zwracając ramkę ograniczającą, która zawiera orzechy nerkowca, z procentowym prawdopodobieństwem, że ramka ograniczająca zawiera obiekt, w tym przypadku 97.6%. Detektor obiektów wykrył również trzy puszki koncentratu pomidorowego i dostarcza trzy oddzielne ramki ograniczające, po jednej dla każdej wykrytej puszki, a każda z nich ma procentowe prawdopodobieństwo, że ramka ograniczająca zawiera puszkę koncentratu pomidorowego.
+Powyższy obraz zawiera zarówno pojemnik z orzechami nerkowca, jak i trzy puszki koncentratu pomidorowego. Detektor obiektów wykrył orzechy nerkowca i zwrócił ramkę ograniczającą, która je obejmuje, wraz z prawdopodobieństwem, że ramka zawiera ten obiekt — w tym przypadku 97,6%. Detektor wykrył również trzy puszki koncentratu pomidorowego i zwrócił trzy osobne ramki ograniczające, po jednej dla każdej wykrytej puszki. Każda ramka ma przypisaną wartość procentową oznaczającą prawdopodobieństwo, że zawiera puszkę koncentratu pomidorowego.
 
-✅ Pomyśl o różnych scenariuszach, w których możesz chcieć użyć modeli AI opartych na obrazach. Które z nich wymagałyby klasyfikacji, a które wykrywania obiektów?
+✅ Zastanów się nad różnymi sytuacjami, w których można wykorzystać modele AI analizujące obrazy. W których przypadkach potrzebna byłaby klasyfikacja, a w których wykrywanie obiektów?
 
 ### Jak działa wykrywanie obiektów
 
-Wykrywanie obiektów wykorzystuje złożone modele ML. Te modele działają, dzieląc obraz na wiele komórek, a następnie sprawdzają, czy środek ramki ograniczającej jest środkiem obrazu, który pasuje do jednego z obrazów użytych do trenowania modelu. Możesz to sobie wyobrazić jako coś w rodzaju uruchamiania klasyfikatora obrazów na różnych częściach obrazu w celu znalezienia dopasowań.
+Wykrywanie obiektów wykorzystuje złożone modele uczenia maszynowego. Działają one poprzez podzielenie obrazu na wiele komórek, a następnie sprawdzają, czy środek ramki ograniczającej pokrywa się ze środkiem obrazu pasującego do jednego z obrazów użytych do trenowania modelu. Można to sobie wyobrazić jako uruchomienie klasyfikatora obrazów na różnych częściach obrazu w celu wyszukania dopasowań.
 
-> 💁 To drastyczne uproszczenie. Istnieje wiele technik wykrywania obiektów, o których możesz przeczytać na [stronie o wykrywaniu obiektów na Wikipedii](https://wikipedia.org/wiki/Object_detection).
+> 💁 To ogromne uproszczenie. Istnieje wiele technik wykrywania obiektów. Więcej informacji znajdziesz na stronie [Wykrywanie obiektów w Wikipedii](https://wikipedia.org/wiki/Object_detection).
 
-Istnieje wiele różnych modeli, które mogą wykrywać obiekty. Jednym z szczególnie znanych modeli jest [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), który jest niezwykle szybki i potrafi wykrywać 20 różnych klas obiektów, takich jak ludzie, psy, butelki i samochody.
+Istnieje wiele różnych modeli umożliwiających wykrywanie obiektów. Jednym ze szczególnie znanych modeli jest [YOLO (You Only Look Once (patrzysz tylko raz))](https://pjreddie.com/darknet/yolo/), który działa niezwykle szybko i potrafi wykrywać 20 różnych klas obiektów, takich jak ludzie, psy, butelki i samochody.
 
-✅ Przeczytaj o modelu YOLO na [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Zapoznaj się z modelem YOLO na stronie [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Modele wykrywania obiektów mogą być ponownie trenowane za pomocą transfer learningu, aby wykrywać niestandardowe obiekty.
+Modele wykrywania obiektów można ponownie trenować z użyciem uczenia transferowego, aby wykrywały niestandardowe obiekty.
 
-## Wykorzystanie wykrywania obiektów w handlu detalicznym
+## Zastosowanie wykrywania obiektów w handlu detalicznym
 
-Wykrywanie obiektów ma wiele zastosowań w handlu detalicznym. Niektóre z nich to:
+Wykrywanie obiektów ma wiele zastosowań w handlu detalicznym. Oto niektóre z nich:
 
-* **Sprawdzanie i liczenie zapasów** - rozpoznawanie, kiedy zapasy na półkach są niskie. Jeśli zapasy są zbyt niskie, można wysyłać powiadomienia do pracowników lub robotów, aby uzupełnić półki.
-* **Wykrywanie masek** - w sklepach z polityką noszenia masek podczas wydarzeń zdrowotnych, wykrywanie obiektów może rozpoznawać osoby z maskami i bez nich.
-* **Automatyczne rozliczanie** - wykrywanie przedmiotów zdejmowanych z półek w zautomatyzowanych sklepach i odpowiednie rozliczanie klientów.
-* **Wykrywanie zagrożeń** - rozpoznawanie uszkodzonych przedmiotów na podłodze lub rozlanych płynów, informowanie ekip sprzątających.
+* **Sprawdzanie i zliczanie zapasów** — rozpoznawanie, kiedy na półkach kończą się zapasy. Jeśli zapasów jest za mało, można wysłać powiadomienie do pracowników lub robotów, aby uzupełnili półki.
+* **Wykrywanie maseczek** — w sklepach, w których podczas zagrożeń dla zdrowia publicznego obowiązują zasady noszenia maseczek, wykrywanie obiektów może rozpoznawać osoby w maseczkach i bez nich.
+* **Automatyczne naliczanie opłat** — wykrywanie produktów zdejmowanych z półek w sklepach samoobsługowych i odpowiednie naliczanie opłat klientom.
+* **Wykrywanie zagrożeń** — rozpoznawanie uszkodzonych przedmiotów na podłodze lub rozlanych płynów oraz powiadamianie ekip sprzątających.
 
-✅ Zrób trochę badań: Jakie są inne zastosowania wykrywania obiektów w handlu detalicznym?
+✅ Poszukaj informacji: jakie są inne zastosowania wykrywania obiektów w handlu detalicznym?
 
 ## Trenowanie detektora obiektów
 
-Możesz trenować detektor obiektów za pomocą Custom Vision, w podobny sposób jak trenowałeś klasyfikator obrazów.
+Detektor obiektów można trenować za pomocą Custom Vision, podobnie jak trenowano klasyfikator obrazów.
 
-### Zadanie - utwórz detektor obiektów
+### Zadanie — utwórz detektor obiektów
 
-1. Utwórz grupę zasobów dla tego projektu o nazwie `stock-detector`.
+1. Utwórz grupę zasobów dla tego projektu o nazwie `stock-detector`
 
-1. Utwórz darmowy zasób treningowy Custom Vision oraz darmowy zasób predykcyjny Custom Vision w grupie zasobów `stock-detector`. Nazwij je `stock-detector-training` i `stock-detector-prediction`.
+1. Utwórz bezpłatny zasób Custom Vision do trenowania i bezpłatny zasób Custom Vision do przewidywania w `stock-detector` grupie zasobów. Nadaj im nazwy `stock-detector-training` i `stock-detector-prediction`.
 
-    > 💁 Możesz mieć tylko jeden darmowy zasób treningowy i predykcyjny, więc upewnij się, że usunąłeś projekt z wcześniejszych lekcji.
+    > 💁 Możesz mieć tylko jeden bezpłatny zasób do trenowania i jeden do przewidywania, więc pamiętaj o usunięciu zasobów z wcześniejszych lekcji.
 
-    > ⚠️ Możesz odwołać się do [instrukcji tworzenia zasobów treningowych i predykcyjnych z projektu 4, lekcji 1, jeśli potrzebujesz](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia zasobów do trenowania i przewidywania z projektu 4, lekcji 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Uruchom portal Custom Vision na [CustomVision.ai](https://customvision.ai) i zaloguj się za pomocą konta Microsoft, którego używasz dla swojego konta Azure.
+1. Otwórz portal Custom Vision pod adresem [CustomVision.ai](https://customvision.ai)i zaloguj się za pomocą konta Microsoft użytego do konta Azure.
 
-1. Postępuj zgodnie z sekcją [Tworzenie nowego projektu w szybkim starcie budowy detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), aby utworzyć nowy projekt Custom Vision. Interfejs użytkownika może się zmieniać, a te dokumenty są zawsze najbardziej aktualnym odniesieniem.
+1. Postępuj zgodnie z sekcją [Tworzenie nowego projektu w przewodniku Szybki start dotyczącego tworzenia detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) aby utworzyć nowy projekt Custom Vision. Interfejs użytkownika może się zmieniać, a dokumentacja jest zawsze najbardziej aktualnym źródłem informacji.
 
-    Nazwij swój projekt `stock-detector`.
+    Nazwij projekt `stock-detector`.
 
-    Podczas tworzenia projektu upewnij się, że używasz zasobu `stock-detector-training`, który utworzyłeś wcześniej. Użyj typu projektu *Object Detection* oraz domeny *Products on Shelves*.
+    Podczas tworzenia projektu pamiętaj, aby użyć utworzonego wcześniej zasobu `stock-detector-training` . Wybierz typ projektu *Wykrywanie obiektów* oraz domenę *Produkty na półkach* .
 
-    ![Ustawienia projektu Custom Vision z nazwą ustawioną na fruit-quality-detector, bez opisu, zasobem ustawionym na fruit-quality-detector-training, typem projektu ustawionym na klasyfikację, typami klasyfikacji ustawionymi na multi class i domenami ustawionymi na food](../../../../../translated_images/pl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Ustawienia projektu Custom Vision o nazwie fruit-quality-detector, bez opisu, z zasobem fruit-quality-detector-training, typem projektu ustawionym na klasyfikację, typem klasyfikacji ustawionym na wieloklasową i domeną ustawioną na żywność](../../../../../translated_images/pl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Domeny produktów na półkach są specjalnie przeznaczone do wykrywania zapasów na półkach sklepowych. Przeczytaj więcej o różnych domenach w [dokumentacji wyboru domen na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Domena produktów na półkach jest przeznaczona specjalnie do wykrywania zapasów na sklepowych półkach. Więcej informacji o różnych domenach znajdziesz w dokumentacji [Wybieranie domeny w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Poświęć trochę czasu na eksplorację interfejsu użytkownika Custom Vision dla swojego detektora obiektów.
+✅ Poświęć trochę czasu na zapoznanie się z interfejsem Custom Vision dla detektora obiektów.
 
-### Zadanie - trenuj swój detektor obiektów
+### Zadanie — wytrenuj detektor obiektów
 
-Aby trenować swój model, będziesz potrzebować zestawu obrazów zawierających obiekty, które chcesz wykrywać.
+Aby wytrenować model, potrzebny będzie zestaw obrazów zawierających obiekty, które chcesz wykrywać.
 
-1. Zbierz obrazy zawierające obiekt do wykrycia. Będziesz potrzebować co najmniej 15 obrazów zawierających każdy obiekt do wykrycia z różnych kątów i w różnych warunkach oświetleniowych, ale im więcej, tym lepiej. Ten detektor obiektów używa domeny *Products on shelves*, więc spróbuj ustawić obiekty tak, jakby były na półce sklepowej. Będziesz także potrzebować kilku obrazów do przetestowania modelu. Jeśli wykrywasz więcej niż jeden obiekt, będziesz chciał mieć obrazy testowe zawierające wszystkie obiekty.
+1. Zbierz obrazy zawierające wykrywany obiekt. Potrzebujesz co najmniej 15 obrazów każdego wykrywanego obiektu, przedstawiających go pod różnymi kątami i w różnym oświetleniu, ale im więcej, tym lepiej. Ten detektor obiektów korzysta z domeny *Produkty na półkach* , dlatego spróbuj przygotować obiekty tak, jakby znajdowały się na sklepowej półce. Potrzebnych będzie również kilka obrazów do przetestowania modelu. Jeśli wykrywasz więcej niż jeden obiekt, przygotuj obrazy testowe przedstawiające wszystkie obiekty.
 
-    > 💁 Obrazy z wieloma różnymi obiektami liczą się do minimalnej liczby 15 obrazów dla wszystkich obiektów na obrazie.
+    > 💁 Obrazy zawierające wiele różnych obiektów są zaliczane do minimum 15 obrazów dla każdego z tych obiektów.
 
-    Twoje obrazy powinny być w formacie png lub jpeg, mniejsze niż 6MB. Jeśli tworzysz je na przykład za pomocą iPhone'a, mogą być to obrazy w wysokiej rozdzielczości HEIC, więc będą musiały zostać przekonwertowane i być może zmniejszone. Im więcej obrazów, tym lepiej, i powinieneś mieć podobną liczbę dojrzałych i niedojrzałych.
+    Obrazy powinny być w formacie png lub jpeg i mieć rozmiar mniejszy niż 6 MB. Jeśli na przykład utworzysz je za pomocą iPhone'a, mogą to być obrazy HEIC o wysokiej rozdzielczości, które trzeba będzie przekonwertować i być może zmniejszyć. Im więcej obrazów, tym lepiej. Warto też zadbać o podobną liczbę dojrzałych i niedojrzałych owoców.
 
-    Model jest zaprojektowany dla produktów na półkach, więc spróbuj zrobić zdjęcia obiektów na półkach.
+    Model jest przeznaczony do produktów na półkach, dlatego spróbuj fotografować obiekty umieszczone na półkach.
 
-    Możesz znaleźć przykładowe obrazy, które możesz użyć, w folderze [images](../../../../../5-retail/lessons/1-train-stock-detector/images) dla orzechów nerkowca i koncentratu pomidorowego, które możesz wykorzystać.
+    Przykładowe obrazy, których możesz użyć, znajdziesz w [folderze](../../../../../5-retail/lessons/1-train-stock-detector/images) z orzechami nerkowca i koncentratem pomidorowym.
 
-1. Postępuj zgodnie z sekcją [Przesyłanie i tagowanie obrazów w szybkim starcie budowy detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), aby przesłać swoje obrazy treningowe. Utwórz odpowiednie tagi w zależności od typów obiektów, które chcesz wykrywać.
+1. Postępuj zgodnie z sekcją [Przekazywanie i oznaczanie obrazów w przewodniku Szybki start dotyczącego tworzenia detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) aby przekazać obrazy treningowe. Utwórz odpowiednie etykiety zależnie od typów obiektów, które chcesz wykrywać.
 
-    ![Dialogi przesyłania pokazujące przesyłanie obrazów dojrzałych i niedojrzałych bananów](../../../../../translated_images/pl/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Okna dialogowe przekazywania obrazów przedstawiające przesyłanie zdjęć dojrzałych i niedojrzałych bananów](../../../../../translated_images/pl/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Podczas rysowania ramek ograniczających dla obiektów, trzymaj je ciasno wokół obiektu. Może to zająć trochę czasu, aby obrysować wszystkie obrazy, ale narzędzie wykryje, co uważa za ramki ograniczające, co przyspieszy proces.
+    Rysując ramki ograniczające wokół obiektów, dopasuj je ciasno do ich krawędzi. Oznaczenie wszystkich obrazów może zająć trochę czasu, ale narzędzie samo wykryje proponowane ramki ograniczające, co przyspieszy pracę.
 
-    ![Tagowanie koncentratu pomidorowego](../../../../../translated_images/pl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Oznaczanie koncentratu pomidorowego](../../../../../translated_images/pl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Jeśli masz więcej niż 15 obrazów dla każdego obiektu, możesz trenować po 15, a następnie użyć funkcji **Suggested tags**. Użyje ona trenowanego modelu do wykrywania obiektów na nieoznaczonym obrazie. Możesz wtedy potwierdzić wykryte obiekty lub odrzucić i ponownie narysować ramki ograniczające. To może zaoszczędzić *dużo* czasu.
+    > 💁 Jeśli masz więcej niż 15 obrazów każdego obiektu, możesz wytrenować model po oznaczeniu 15 obrazów, a następnie skorzystać z funkcji **Sugerowane etykiety** . Funkcja ta użyje wytrenowanego modelu do wykrycia obiektów na nieoznaczonych obrazach. Możesz potwierdzić wykryte obiekty albo je odrzucić i ponownie narysować ramki ograniczające. Pozwala to zaoszczędzić *dużo* czasu.
 
-1. Postępuj zgodnie z sekcją [Trenowanie detektora w szybkim starcie budowy detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), aby trenować detektor obiektów na swoich oznaczonych obrazach.
+1. Postępuj zgodnie z sekcją [Trenowanie detektora w przewodniku Szybki start dotyczącego tworzenia detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) aby wytrenować detektor obiektów na oznaczonych obrazach.
 
-    Zostaniesz poproszony o wybór typu treningu. Wybierz **Quick Training**.
+    Pojawi się możliwość wyboru typu trenowania. Wybierz opcję **Szybkie trenowanie**.
 
-Detektor obiektów rozpocznie trening. Zajmie to kilka minut, zanim trening się zakończy.
+Następnie detektor obiektów rozpocznie trenowanie. Jego ukończenie zajmie kilka minut.
 
 ## Testowanie detektora obiektów
 
-Po przeszkoleniu detektora obiektów możesz go przetestować, podając mu nowe obrazy do wykrywania obiektów.
+Po wytrenowaniu detektora obiektów możesz go przetestować, przekazując nowe obrazy, na których ma wykrywać obiekty.
 
-### Zadanie - testuj swój detektor obiektów
+### Zadanie — przetestuj detektor obiektów
 
-1. Użyj przycisku **Quick Test**, aby przesłać obrazy testowe i zweryfikować, czy obiekty zostały wykryte. Użyj obrazów testowych, które stworzyłeś wcześniej, a nie żadnych obrazów użytych do treningu.
+1. Użyj przycisku **Szybki test** aby przekazać obrazy testowe i sprawdzić, czy obiekty zostały wykryte. Użyj utworzonych wcześniej obrazów testowych, a nie obrazów użytych do trenowania.
 
-    ![3 puszki koncentratu pomidorowego wykryte z prawdopodobieństwami 38%, 35.5% i 34.6%](../../../../../translated_images/pl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![Wykryto 3 puszki koncentratu pomidorowego z prawdopodobieństwami 38%, 35,5% i 34,6%](../../../../../translated_images/pl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Wypróbuj wszystkie obrazy testowe, do których masz dostęp, i obserwuj prawdopodobieństwa.
+1. Wypróbuj wszystkie dostępne obrazy testowe i sprawdź prawdopodobieństwa.
 
 ## Ponowne trenowanie detektora obiektów
 
-Kiedy testujesz swój detektor obiektów, może nie dawać wyników, których oczekujesz, podobnie jak klasyfikatory obrazów w poprzednim projekcie. Możesz poprawić swój detektor obiektów, ponownie trenując go za pomocą obrazów, które źle rozpoznaje.
+Podczas testowania detektor obiektów może nie dawać oczekiwanych wyników, podobnie jak klasyfikatory obrazów z poprzedniego projektu. Możesz poprawić działanie detektora, ponownie trenując go na obrazach, które błędnie sklasyfikował.
 
-Za każdym razem, gdy wykonujesz przewidywanie za pomocą opcji szybkiego testu, obraz i wyniki są przechowywane. Możesz użyć tych obrazów do ponownego trenowania modelu.
+Za każdym razem, gdy wykonujesz przewidywanie za pomocą opcji szybkiego testu, obraz i wyniki są zapisywane. Możesz użyć tych obrazów do ponownego trenowania modelu.
 
-1. Użyj zakładki **Predictions**, aby znaleźć obrazy, które użyłeś do testowania.
+1. Użyj karty **Przewidywania** aby znaleźć obrazy użyte do testowania
 
-1. Potwierdź wszelkie dokładne wykrycia, usuń niepoprawne i dodaj brakujące obiekty.
+1. Potwierdź prawidłowe wykrycia, usuń błędne i dodaj brakujące obiekty.
 
-1. Ponownie trenuj i przetestuj model.
+1. Ponownie wytrenuj i przetestuj model.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Co by się stało, gdybyś użył detektora obiektów z podobnie wyglądającymi przedmiotami, takimi jak puszki koncentratu pomidorowego i pomidorów krojonych tej samej marki?
+Co by się stało, gdyby użyć detektora obiektów z podobnie wyglądającymi produktami, takimi jak puszki koncentratu pomidorowego i krojonych pomidorów tej samej marki?
 
-Jeśli masz jakieś podobnie wyglądające przedmioty, przetestuj je, dodając ich obrazy do swojego detektora obiektów.
+Jeśli masz produkty, które wyglądają podobnie, przetestuj je, dodając ich obrazy do detektora obiektów.
 
 ## Quiz po lekcji
-[Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-## Przegląd i samodzielna nauka
+[Quiz po lekcji](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Podczas trenowania detektora obiektów zauważyłeś wartości takie jak *Precyzja*, *Czułość* i *mAP*, które oceniają stworzony model. Przeczytaj więcej o tych wartościach, korzystając z [sekcji Ocena detektora w szybkim przewodniku Tworzenie detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Dowiedz się więcej o detekcji obiektów na [stronie Detekcja obiektów na Wikipedii](https://wikipedia.org/wiki/Object_detection)
+## Powtórka i samodzielna nauka
+
+* Podczas trenowania detektora obiektów można było zobaczyć wartości *precyzji*, *czułości*, oraz *mAP* oceniające utworzony model. Dowiedz się więcej o tych wartościach, korzystając z sekcji [Ocena detektora w przewodniku Szybki start dotyczącego tworzenia detektora obiektów w dokumentacji Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Więcej informacji o wykrywaniu obiektów znajdziesz na stronie [Wykrywanie obiektów w Wikipedii](https://wikipedia.org/wiki/Object_detection)
 
 ## Zadanie
 
-[Porównaj domeny](assignment.md)
+[Porównanie domen](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

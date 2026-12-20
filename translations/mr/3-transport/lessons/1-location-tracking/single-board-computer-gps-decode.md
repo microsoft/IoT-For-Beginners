@@ -1,30 +1,30 @@
-# GPS डेटा डिकोड करा - व्हर्च्युअल IoT हार्डवेअर आणि रास्पबेरी पाय
+# GPS डेटा डीकोड करा - Virtual IoT हार्डवेअर आणि Raspberry Pi
 
-या धड्याच्या भागात, तुम्ही रास्पबेरी पाय किंवा व्हर्च्युअल IoT डिव्हाइसद्वारे GPS सेन्सरमधून वाचलेल्या NMEA संदेशांचे डिकोडिंग कराल आणि अक्षांश व रेखांश काढून घेणार.
+या धड्याच्या भागात, तुम्ही Raspberry Pi किंवा Virtual IoT Device द्वारे GPS सेन्सरमधून वाचलेले NMEA संदेश डीकोड कराल आणि अक्षांश व रेखांश मिळवाल.
 
-## GPS डेटा डिकोड करा
+## GPS डेटा डीकोड करा
 
-जेव्हा कच्चा NMEA डेटा सिरियल पोर्टमधून वाचला जातो, तेव्हा तो ओपन सोर्स NMEA लायब्ररी वापरून डिकोड केला जाऊ शकतो.
+सिरियल पोर्टमधून कच्चा NMEA डेटा वाचल्यानंतर, ओपन सोर्स NMEA लायब्ररी वापरून तो डीकोड करता येतो.
 
-### कार्य - GPS डेटा डिकोड करा
+### कार्य - GPS डेटा डीकोड करा
 
-डिव्हाइसला GPS डेटा डिकोड करण्यासाठी प्रोग्राम करा.
+GPS डेटा डीकोड करण्यासाठी डिव्हाइसला प्रोग्राम करा.
 
-1. `gps-sensor` अॅप प्रोजेक्ट उघडा, जर ते आधीच उघडले नसेल.
+1. उघडा `gps-sensor` ॲप प्रकल्प, तो आधीच उघडलेला नसल्यास
 
-1. `pynmea2` Pip पॅकेज इंस्टॉल करा. या पॅकेजमध्ये NMEA संदेश डिकोड करण्यासाठी कोड आहे.
+1. स्थापित करा `pynmea2` Pip पॅकेज. या पॅकेजमध्ये NMEA संदेश डीकोड करण्यासाठीचा कोड आहे.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. `app.py` फाइलमध्ये `pynmea2` मॉड्यूल आयात करण्यासाठी खालील कोड आयात्समध्ये जोडा:
+1. मध्ये imports विभागात पुढील कोड जोडा `app.py` फाइलमध्ये, `pynmea2` मॉड्यूल आयात करण्यासाठी:
 
     ```python
     import pynmea2
     ```
 
-1. `print_gps_data` फंक्शनची सामग्री खालीलप्रमाणे बदला:
+1. च्या `print_gps_data` फंक्शनची सामग्री पुढील कोडने बदला:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    हा कोड `pynmea2` लायब्ररी वापरून UART सिरियल पोर्टमधून वाचलेल्या ओळीचे पार्सिंग करेल.
+    हा कोड `pynmea2` लायब्ररीचा वापर करून UART सिरियल पोर्टवरून वाचलेली ओळ पार्स करेल.
 
-    जर संदेशाचा वाक्य प्रकार `GGA` असेल, तर हा एक पोझिशन फिक्स संदेश आहे आणि तो प्रक्रिया केला जातो. संदेशातून अक्षांश आणि रेखांश मूल्ये वाचली जातात आणि NMEA `(d)ddmm.mmmm` स्वरूपातून दशांश अंशांमध्ये रूपांतरित केली जातात. `dm_to_sd` फंक्शन हे रूपांतर करते.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    नंतर अक्षांशाची दिशा तपासली जाते, आणि जर अक्षांश दक्षिण असेल, तर मूल्य नकारात्मक संख्येत रूपांतरित केले जाते. रेखांशासाठीही तसेच, जर तो पश्चिम असेल तर तो नकारात्मक संख्येत रूपांतरित केला जातो.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    शेवटी, समन्वय कन्सोलवर प्रिंट केले जातात, तसेच स्थान मिळवण्यासाठी वापरलेल्या उपग्रहांची संख्या देखील.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. कोड चालवा. जर तुम्ही व्हर्च्युअल IoT डिव्हाइस वापरत असाल, तर CounterFit अॅप चालू असल्याची खात्री करा आणि GPS डेटा पाठवला जात आहे.
+1. कोड चालवा. तुम्ही virtual IoT device वापरत असल्यास, CounterFit ॲप चालू आहे आणि GPS डेटा पाठवला जात आहे याची खात्री करा.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 तुम्हाला हा कोड [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) फोल्डरमध्ये किंवा [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) फोल्डरमध्ये सापडेल.
+> 💁 हा कोड तुम्हाला या [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) फोल्डरमध्ये, किंवा या [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) फोल्डरमध्ये मिळेल.
 
-😀 तुमचा GPS सेन्सर प्रोग्राम डेटा डिकोडिंगसह यशस्वी झाला!
+😀 डेटा डीकोडिंगसह तुमचा GPS सेन्सर प्रोग्राम यशस्वी झाला!
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी, कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर केल्यामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

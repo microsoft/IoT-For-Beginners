@@ -1,60 +1,60 @@
 # Read GPS data - Raspberry Pi
 
-In this part of the lesson, you will add a GPS sensor to your Raspberry Pi and read data from it.
+In this part of the lesson, you will add a GPS sensor to your Raspberry Pi, and read values from it.
 
 ## Hardware
 
-The Raspberry Pi requires a GPS sensor.
+The Raspberry Pi needs a GPS sensor.
 
-The sensor you'll use is a [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). This sensor can connect to multiple GPS systems for a fast and accurate signal. It consists of two parts: the core electronics of the sensor and an external antenna connected by a thin wire to receive radio signals from satellites.
+The sensor you'll use is a [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). This sensor can connect to multiple GPS systems for a fast, accurate fix. The sensor is made of 2 parts - the core electronics of the sensor, and an external antenna connected by a thin wire to pick up the radio waves from the satellites.
 
-This is a UART sensor, meaning it transmits GPS data via UART.
+This is a UART sensor, so sends GPS data over UART.
 
 ## Connect the GPS sensor
 
 The Grove GPS sensor can be connected to the Raspberry Pi.
 
-### Task - Connect the GPS sensor
+### Task - connect the GPS sensor
 
 Connect the GPS sensor.
 
 ![A grove GPS sensor](../../../../../translated_images/en/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Insert one end of a Grove cable into the socket on the GPS sensor. It will only fit in one way.
+1. Insert one end of a Grove cable into the socket on the GPS sensor. It will only go in one way round.
 
-1. With the Raspberry Pi powered off, connect the other end of the Grove cable to the UART socket labeled **UART** on the Grove Base Hat attached to the Pi. This socket is located in the middle row, on the side closest to the SD card slot, opposite the USB ports and Ethernet socket.
+1. With the Raspberry Pi powered off, connect the other end of the Grove cable to the UART socket marked **UART** on the Grove Base hat attached to the Pi. This socket is on the middle row, on the side nearest the SD Card slot, the other end from the USB ports and ethernet socket.
 
     ![The grove GPS sensor connected to the UART socket](../../../../../translated_images/en/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Position the GPS sensor so that the attached antenna has a clear view of the sky—ideally near an open window or outside. A clear signal is easier to achieve with no obstructions around the antenna.
+1. Position the GPS sensor so that the attached antenna has visibility to the sky - ideally next to an open window or outside. It's easier to get a clearer signal with nothing in the way of the antenna.
 
 ## Program the GPS sensor
 
-The Raspberry Pi can now be programmed to use the connected GPS sensor.
+The Raspberry Pi can now be programmed to use the attached GPS sensor.
 
-### Task - Program the GPS sensor
+### Task - program the GPS sensor
 
 Program the device.
 
-1. Power up the Pi and wait for it to boot.
+1. Power up the Pi and wait for it to boot
 
-1. The GPS sensor has two LEDs: a blue LED that flashes when data is transmitted and a green LED that flashes every second when receiving data from satellites. Ensure the blue LED is flashing when you power up the Pi. After a few minutes, the green LED should start flashing. If it doesn’t, you may need to reposition the antenna.
+1. The GPS sensor has 2 LEDs - a blue LED that flashes when data is transmitted, and a green LED that flashes every second when receiving data from satellites. Ensure the blue LED is flashing when you power up the Pi. After a few minutes the green LED will flash - if not, you may need to reposition the antenna.
 
-1. Launch VS Code, either directly on the Pi or by connecting via the Remote SSH extension.
+1. Launch VS Code, either directly on the Pi, or connect via the Remote SSH extension.
 
     > ⚠️ You can refer to [the instructions for setting up and launching VS Code in lesson 1 if needed](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. On newer Raspberry Pi models that support Bluetooth, there is a conflict between the serial port used for Bluetooth and the one used by the Grove UART port. To resolve this, follow these steps:
+1. With newer versions of the Raspberry Pi that support Bluetooth, there is a conflict between the serial port used for Bluetooth, and the one used by the Grove UART port. To fix this, do the following:
 
-    1. From the VS Code terminal, edit the `/boot/config.txt` file using `nano`, a built-in terminal text editor, with the following command:
+    1. From the VS Code terminal, edit the `/boot/config.txt` file using `nano`, a built in terminal text editor with the following command:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > This file cannot be edited directly in VS Code because it requires `sudo` permissions (elevated privileges). VS Code does not run with these permissions.
+        > This file can't be edited by VS Code as you need to edit it with `sudo` permissions, an elevated permission. VS Code doesn't run this permission.
 
-    1. Use the arrow keys to navigate to the end of the file, then copy and paste the following code at the end:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,11 +62,11 @@ Program the device.
         enable_uart=1
         ```
 
-        You can paste using the standard keyboard shortcuts for your device (`Ctrl+v` on Windows, Linux, or Raspberry Pi OS, `Cmd+v` on macOS).
+        You can paste using the normal keyboard shortcuts for your device (`Ctrl+v` on Windows, Linux or Raspberry Pi OS, `Cmd+v` on macOS).
 
-    1. Save the file and exit nano by pressing `Ctrl+x`. Press `y` when prompted to save the changes, then press `Enter` to confirm overwriting `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > If you make a mistake, you can exit without saving and repeat these steps.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
     1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
@@ -74,13 +74,13 @@ Program the device.
         sudo nano /boot/cmdline.txt
         ```
 
-    1. This file contains several key-value pairs separated by spaces. Remove any key-value pairs with the key `console`. These entries will likely look like this:
+    1. This file has a number of key/value pairs separated by spaces. Remove any key/value pairs for the key `console`. They will probably look something like this:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Use the arrow keys to navigate to these entries, then delete them using the `Del` or `Backspace` keys.
+        You can navigate to these entries using the cursor keys, then delete using the normal `del` or `backspace` keys.
 
         For example, if your original file looks like this:
 
@@ -88,21 +88,21 @@ Program the device.
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        The updated version will look like this:
+        The new version will be:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Follow the same steps to save this file and exit nano.
+    1. Follow the steps above to save this file and exit nano
 
-    1. Reboot your Pi, then reconnect to it in VS Code after it restarts.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. From the terminal, create a new folder in the `pi` user's home directory called `gps-sensor`. Inside this folder, create a file named `app.py`.
+1. From the terminal, create a new folder in the `pi` users home directory called `gps-sensor`. Create a file in this folder called `app.py`.
 
-1. Open this folder in VS Code.
+1. Open this folder in VS Code
 
-1. The GPS module sends UART data over a serial port. Install the `pyserial` Pip package to enable communication with the serial port in your Python code:
+1. The GPS module sends UART data over a serial port. Install the `pyserial` Pip package to communicate with the serial port from your Python code:
 
     ```sh
     pip3 install pyserial
@@ -131,15 +131,15 @@ Program the device.
         time.sleep(1)
     ```
 
-    This code imports the `serial` module from the `pyserial` Pip package. It then connects to the `/dev/ttyAMA0` serial port, which is the address of the serial port used by the Grove Pi Base Hat for its UART port. It also clears any existing data from this serial connection.
+    This code imports the `serial` module from the `pyserial` Pip package. It then connects to the `/dev/ttyAMA0` serial port - this is the address of the serial port that the Grove Pi Base Hat uses for its UART port. It then clears any existing data from this serial connection.
 
-    Next, a function called `print_gps_data` is defined to print the line passed to it to the console.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    The code then enters an infinite loop, reading as many lines of text as possible from the serial port during each iteration. It calls the `print_gps_data` function for each line.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    After processing all the data, the loop pauses for one second before repeating.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Run this code. You will see raw output from the GPS sensor, which might look something like this:
+1. Run this code. You will see the raw output from the GPS sensor, something like the following:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Program the device.
     $BDGSV,1,1,00*68
     ```
 
-    > If you encounter one of the following errors when stopping and restarting your code, add a `try - except` block to your while loop.
+    > If you get one of the following errors when stopping and restarting your code, add a `try - except` block to your while loop.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -176,9 +176,4 @@ Program the device.
 
 > 💁 You can find this code in the [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) folder.
 
-😀 Congratulations! Your GPS sensor program is working successfully!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Your GPS sensor program was a success!

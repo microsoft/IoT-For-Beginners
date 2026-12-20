@@ -1,16 +1,16 @@
-# Ucapan ke Teks - Wio Terminal
+# Pertuturan kepada teks - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan menulis kod untuk menukar ucapan dalam audio yang ditangkap kepada teks menggunakan perkhidmatan ucapan.
+Dalam bahagian pelajaran ini, anda akan menulis kod untuk menukar pertuturan dalam audio yang dirakam kepada teks menggunakan perkhidmatan pertuturan.
 
-## Hantar audio ke perkhidmatan ucapan
+## Hantar audio kepada perkhidmatan pertuturan
 
-Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk menggunakan perkhidmatan ucapan, pertama anda perlu meminta token akses, kemudian gunakan token tersebut untuk mengakses REST API. Token akses ini akan tamat tempoh selepas 10 minit, jadi kod anda perlu memintanya secara berkala untuk memastikan ia sentiasa terkini.
+Audio boleh dihantar kepada perkhidmatan pertuturan menggunakan REST API. Untuk menggunakan perkhidmatan pertuturan, anda perlu meminta token akses terlebih dahulu, kemudian menggunakan token itu untuk mengakses REST API. Token akses ini tamat tempoh selepas 10 minit, jadi kod anda perlu memintanya secara berkala untuk memastikan token sentiasa terkini.
 
 ### Tugasan - dapatkan token akses
 
-1. Buka projek `smart-timer` jika ia belum dibuka.
+1. Buka `smart-timer` projek jika belum dibuka.
 
-1. Tambahkan kebergantungan perpustakaan berikut ke fail `platformio.ini` untuk mengakses WiFi dan mengendalikan JSON:
+1. Tambahkan kebergantungan pustaka berikut pada `platformio.ini` fail untuk mengakses WiFi dan mengendalikan JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Tambahkan kod berikut ke fail header `config.h`:
+1. Tambahkan kod berikut pada `config.h` fail pengepala:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Gantikan `<SSID>` dan `<PASSWORD>` dengan nilai yang relevan untuk WiFi anda.
+    Gantikan `<SSID>` dan `<PASSWORD>` dengan nilai yang berkaitan untuk WiFi anda.
 
-    Gantikan `<API_KEY>` dengan kunci API untuk sumber perkhidmatan ucapan anda. Gantikan `<LOCATION>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan ucapan.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Gantikan `<LANGUAGE>` dengan nama lokal untuk bahasa yang akan anda gunakan, contohnya `en-GB` untuk Bahasa Inggeris, atau `zn-HK` untuk Bahasa Kantonis. Anda boleh mencari senarai bahasa yang disokong dan nama lokal mereka dalam [dokumentasi sokongan bahasa dan suara di Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Konstanta `TOKEN_URL` adalah URL penerbit token tanpa lokasi. Ini akan digabungkan dengan lokasi kemudian untuk mendapatkan URL penuh.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Sama seperti menyambung ke Custom Vision, anda perlu menggunakan sambungan HTTPS untuk menyambung ke perkhidmatan penerbit token. Tambahkan kod berikut ke hujung `config.h`:
+1. Sama seperti semasa menyambung kepada Custom Vision, anda perlu menggunakan sambungan HTTPS untuk menyambung kepada perkhidmatan yang mengeluarkan token. Pada hujung `config.h`, tambahkan kod berikut:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ini adalah sijil yang sama yang anda gunakan semasa menyambung ke Custom Vision.
+    Ini ialah sijil yang sama seperti yang anda gunakan semasa menyambung kepada Custom Vision.
 
-1. Tambahkan arahan include untuk fail header WiFi dan fail header config ke bahagian atas fail `main.cpp`:
+1. Tambahkan arahan include untuk fail pengepala WiFi dan fail pengepala konfigurasi pada bahagian atas `main.cpp` fail:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     #include "config.h"
     ```
 
-1. Tambahkan kod untuk menyambung ke WiFi dalam `main.cpp` di atas fungsi `setup`:
+1. Tambahkan kod untuk menyambung kepada WiFi dalam `main.cpp` di atas `setup` fungsi:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Panggil fungsi ini dari fungsi `setup` selepas sambungan serial telah ditubuhkan:
+1. Panggil fungsi ini daripada `setup` fungsi selepas sambungan bersiri diwujudkan:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Cipta fail header baru dalam folder `src` yang dipanggil `speech_to_text.h`. Dalam fail header ini, tambahkan kod berikut:
+1. Cipta fail pengepala baharu dalam `src` folder yang dipanggil `speech_to_text.h`. Dalam fail pengepala ini, tambahkan kod berikut:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     SpeechToText speechToText;
     ```
 
-    Ini termasuk beberapa fail header yang diperlukan untuk sambungan HTTP, konfigurasi dan fail header `mic.h`, serta mendefinisikan kelas yang dipanggil `SpeechToText`, sebelum mengisytiharkan satu instance kelas tersebut yang boleh digunakan kemudian.
+    Ini menyertakan beberapa fail pengepala yang diperlukan untuk sambungan HTTP, konfigurasi dan fail pengepala `mic.h` , serta mentakrifkan kelas yang dipanggil `SpeechToText`, sebelum mengisytiharkan tika kelas itu yang boleh digunakan kemudian.
 
-1. Tambahkan 2 medan berikut ke bahagian `private` kelas ini:
+1. Tambahkan 2 medan berikut pada bahagian `private` kelas ini:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` adalah WiFi Client yang menggunakan HTTPS dan akan digunakan untuk mendapatkan token akses. Token ini kemudian akan disimpan dalam `_access_token`.
+    ialah `_token_client` Klien WiFi yang menggunakan HTTPS dan akan digunakan untuk mendapatkan token akses. Token ini kemudian akan disimpan dalam `_access_token`.
 
-1. Tambahkan kaedah berikut ke bahagian `private`:
+1. Tambahkan kaedah berikut pada bahagian `private` :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Kod ini membina URL untuk API penerbit token menggunakan lokasi sumber ucapan. Ia kemudian mencipta `HTTPClient` untuk membuat permintaan web, mengkonfigurasinya untuk menggunakan WiFi client yang disediakan dengan sijil titik akhir token. Ia menetapkan kunci API sebagai header untuk panggilan tersebut. Ia kemudian membuat permintaan POST untuk mendapatkan sijil, mencuba semula jika terdapat sebarang kesilapan. Akhirnya token akses dikembalikan.
+    Kod ini membina URL untuk API pengeluar token menggunakan lokasi sumber pertuturan. Kemudian kod ini mencipta `HTTPClient` untuk membuat permintaan web dan mengkonfigurasikannya supaya menggunakan klien WiFi yang disediakan dengan sijil titik akhir token. Kod ini menetapkan kunci API sebagai pengepala untuk panggilan itu. Kemudian kod ini membuat permintaan POST untuk mendapatkan sijil dan mencuba semula jika terdapat sebarang ralat. Akhir sekali, token akses dikembalikan.
 
-1. Ke bahagian `public`, tambahkan kaedah untuk mendapatkan token akses. Ini akan diperlukan dalam pelajaran seterusnya untuk menukar teks kepada ucapan.
+1. Pada bahagian `public` , tambahkan kaedah untuk mendapatkan token akses. Kaedah ini diperlukan dalam pelajaran seterusnya untuk menukar teks kepada pertuturan.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Ke bahagian `public`, tambahkan kaedah `init` yang menyediakan token client:
+1. Pada bahagian `public` , tambahkan kaedah `init` yang menyediakan klien token:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Ini menetapkan sijil pada WiFi client, kemudian mendapatkan token akses.
+    Kod ini menetapkan sijil pada klien WiFi, kemudian mendapatkan token akses.
 
-1. Dalam `main.cpp`, tambahkan fail header baru ini ke arahan include:
+1. Dalam `main.cpp`, tambahkan fail pengepala baharu ini pada arahan include:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inisialisasi kelas `SpeechToText` di hujung fungsi `setup`, selepas panggilan `mic.init` tetapi sebelum `Ready` ditulis ke monitor serial:
+1. Mulakan `SpeechToText` kelas pada penghujung fungsi `setup` , selepas panggilan `mic.init` tetapi sebelum `Ready` ditulis ke monitor bersiri:
 
     ```cpp
     speechToText.init();
     ```
 
-### Tugasan - baca audio dari memori flash
+### Tugasan - baca audio daripada memori kilat
 
-1. Dalam bahagian pelajaran sebelumnya, audio telah direkodkan ke memori flash. Audio ini perlu dihantar ke REST API Perkhidmatan Ucapan, jadi ia perlu dibaca dari memori flash. Ia tidak boleh dimuatkan ke dalam buffer dalam memori kerana ia terlalu besar. Kelas `HTTPClient` yang membuat panggilan REST boleh menstrim data menggunakan Arduino Stream - kelas yang boleh memuatkan data dalam blok kecil, menghantar blok satu demi satu sebagai sebahagian daripada permintaan. Setiap kali anda memanggil `read` pada stream, ia mengembalikan blok data seterusnya. Stream Arduino boleh dicipta yang boleh membaca dari memori flash. Cipta fail baru yang dipanggil `flash_stream.h` dalam folder `src`, dan tambahkan kod berikut kepadanya:
+1. Dalam bahagian terdahulu pelajaran ini, audio telah dirakam ke memori kilat. Audio ini perlu dihantar kepada REST API Speech Services, jadi audio itu perlu dibaca daripada memori kilat. Audio itu tidak boleh dimuatkan ke dalam penimbal dalam memori kerana saiznya terlalu besar. Kelas `HTTPClient` yang membuat panggilan REST boleh menstrim data menggunakan Arduino Stream — kelas yang boleh memuatkan data dalam cebisan kecil dan menghantar cebisan itu satu demi satu sebagai sebahagian daripada permintaan. Setiap kali anda memanggil `read` pada strim, kaedah itu mengembalikan blok data seterusnya. Strim Arduino boleh dicipta untuk membaca daripada memori kilat. Cipta fail baharu yang dipanggil `flash_stream.h` dalam folder `src` dan tambahkan kod berikut padanya:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     };
     ```
 
-    Ini mengisytiharkan kelas `FlashStream`, yang berasal dari kelas `Stream` Arduino. Ini adalah kelas abstrak - kelas yang berasal perlu melaksanakan beberapa kaedah sebelum kelas boleh diinstansikan, dan kaedah-kaedah ini ditakrifkan dalam kelas ini.
+    Ini mengisytiharkan kelas `FlashStream` , yang mewarisi daripada kelas Arduino `Stream` . Ini ialah kelas abstrak — kelas terbitan perlu melaksanakan beberapa kaedah sebelum kelas boleh dijadikan tika, dan kaedah ini ditakrifkan dalam kelas ini.
 
-    ✅ Baca lebih lanjut tentang Arduino Streams dalam [dokumentasi Stream Arduino](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Tambahkan medan berikut ke bahagian `private`:
+1. Tambahkan medan berikut pada bahagian `private` :
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Ini mendefinisikan buffer sementara untuk menyimpan data yang dibaca dari memori flash, bersama dengan medan untuk menyimpan kedudukan semasa semasa membaca dari buffer, alamat semasa untuk membaca dari memori flash, dan peranti memori flash.
+    Ini mentakrifkan penimbal sementara untuk menyimpan data yang dibaca daripada memori kilat, berserta medan untuk menyimpan kedudukan semasa apabila membaca daripada penimbal, alamat semasa untuk membaca daripada memori kilat, dan peranti memori kilat.
 
-1. Dalam bahagian `private`, tambahkan kaedah berikut:
+1. Dalam bahagian `private` , tambahkan kaedah berikut:
 
     ```cpp
     void populateBuffer()
@@ -276,9 +276,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Kod ini membaca dari memori flash pada alamat semasa dan menyimpan data dalam buffer. Ia kemudian meningkatkan alamat, jadi panggilan seterusnya membaca blok memori seterusnya. Buffer ini bersaiz berdasarkan blok terbesar yang akan dihantar oleh `HTTPClient` ke REST API pada satu masa.
+    Kod ini membaca daripada memori kilat pada alamat semasa dan menyimpan data dalam penimbal. Kemudian kod ini menambah alamat supaya panggilan seterusnya membaca blok memori yang berikutnya. Saiz penimbal ditentukan berdasarkan saiz cebisan terbesar yang akan dihantar oleh `HTTPClient` kepada REST API pada satu-satu masa.
 
-    > 💁 Memadam memori flash perlu dilakukan menggunakan saiz butiran, membaca sebaliknya tidak.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
 1. Dalam bahagian `public` kelas ini, tambahkan pembina:
 
@@ -293,9 +293,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Pembina ini menyediakan semua medan untuk mula membaca dari permulaan blok memori flash, dan memuatkan blok data pertama ke dalam buffer.
+    Pembina ini menyediakan semua medan untuk mula membaca dari permulaan blok memori kilat, dan memuatkan cebisan data pertama ke dalam penimbal.
 
-1. Laksanakan kaedah `write`. Stream ini hanya akan membaca data, jadi ini boleh tidak melakukan apa-apa dan mengembalikan 0:
+1. Laksanakan kaedah `write` . Strim ini hanya akan membaca data, jadi kaedah ini tidak perlu melakukan apa-apa dan boleh mengembalikan 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Laksanakan kaedah `peek`. Ini mengembalikan data pada kedudukan semasa tanpa menggerakkan stream. Memanggil `peek` beberapa kali akan sentiasa mengembalikan data yang sama selagi tiada data dibaca dari stream.
+1. Laksanakan kaedah `peek` . Kaedah ini mengembalikan data pada kedudukan semasa tanpa menggerakkan strim. Memanggil `peek` berulang kali akan sentiasa mengembalikan data yang sama selagi tiada data dibaca daripada strim.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Laksanakan fungsi `available`. Ini mengembalikan berapa banyak byte yang boleh dibaca dari stream, atau -1 jika stream selesai. Untuk kelas ini, maksimum yang tersedia tidak akan lebih daripada saiz blok HTTPClient. Apabila stream ini digunakan dalam HTTP client, ia memanggil fungsi ini untuk melihat berapa banyak data yang tersedia, kemudian meminta sebanyak itu untuk dihantar ke REST API. Kita tidak mahu setiap blok lebih besar daripada saiz blok HTTP client, jadi jika lebih daripada itu tersedia, saiz blok dikembalikan. Jika kurang, maka apa yang tersedia dikembalikan. Setelah semua data telah distrim, -1 dikembalikan.
+1. Laksanakan fungsi `available` . Fungsi ini mengembalikan bilangan bait yang boleh dibaca daripada strim, atau -1 jika strim telah selesai. Bagi kelas ini, jumlah maksimum yang tersedia tidak akan melebihi saiz cebisan HTTPClient. Apabila strim ini digunakan dalam klien HTTP, klien itu memanggil fungsi ini untuk mengetahui jumlah data yang tersedia, kemudian meminta jumlah data itu untuk dihantar kepada REST API. Kita tidak mahu setiap cebisan melebihi saiz cebisan klien HTTP, jadi jika jumlah yang tersedia lebih besar daripada saiz itu, saiz cebisan tersebut akan dikembalikan. Jika jumlahnya lebih kecil, jumlah yang tersedia akan dikembalikan. Setelah semua data distrim, -1 akan dikembalikan.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Laksanakan kaedah `read` untuk mengembalikan byte seterusnya dari buffer, meningkatkan kedudukan. Jika kedudukan melebihi saiz buffer, ia mengisi buffer dengan blok seterusnya dari memori flash dan menetapkan semula kedudukan.
+1. Laksanakan kaedah `read` untuk mengembalikan bait seterusnya daripada penimbal dan menambah kedudukan. Jika kedudukan melebihi saiz penimbal, kaedah ini mengisi penimbal dengan blok seterusnya daripada memori kilat dan menetapkan semula kedudukan.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Dalam fail header `speech_to_text.h`, tambahkan arahan include untuk fail header baru ini:
+1. Dalam `speech_to_text.h` fail pengepala, tambahkan arahan include untuk fail pengepala baharu ini:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Tugasan - tukar ucapan kepada teks
+### Tugasan - tukar pertuturan kepada teks
 
-1. Ucapan boleh ditukar kepada teks dengan menghantar audio ke Perkhidmatan Ucapan melalui REST API. REST API ini mempunyai sijil yang berbeza daripada penerbit token, jadi tambahkan kod berikut ke fail header `config.h` untuk mendefinisikan sijil ini:
+1. Pertuturan boleh ditukar kepada teks dengan menghantar audio kepada Speech Service melalui REST API. REST API ini menggunakan sijil yang berbeza daripada pengeluar token, jadi tambahkan kod berikut pada `config.h` fail pengepala untuk mentakrifkan sijil ini:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Tambahkan konstanta ke fail ini untuk URL ucapan tanpa lokasi. Ini akan digabungkan dengan lokasi dan bahasa kemudian untuk mendapatkan URL penuh.
+1. Tambahkan pemalar pada fail ini untuk URL pertuturan tanpa lokasi. URL ini akan digabungkan dengan lokasi dan bahasa kemudian untuk mendapatkan URL penuh.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Dalam fail header `speech_to_text.h`, dalam bahagian `private` kelas `SpeechToText`, definisikan medan untuk WiFi Client menggunakan sijil ucapan:
+1. Dalam `speech_to_text.h` fail pengepala, pada bahagian `private` kelas `SpeechToText` , takrifkan medan untuk Klien WiFi yang menggunakan sijil pertuturan:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Dalam kaedah `init`, tetapkan sijil pada WiFi Client ini:
+1. Dalam kaedah `init` , tetapkan sijil pada Klien WiFi ini:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Tambahkan kod berikut ke bahagian `public` kelas `SpeechToText` untuk mendefinisikan kaedah untuk menukar ucapan kepada teks:
+1. Tambahkan kod berikut pada bahagian `public` kelas `SpeechToText` untuk mentakrifkan kaedah bagi menukar pertuturan kepada teks:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-1. Tambahkan kod berikut ke kaedah ini untuk mencipta HTTP client menggunakan WiFi client yang dikonfigurasi dengan sijil ucapan, dan menggunakan URL ucapan yang ditetapkan dengan lokasi dan bahasa:
+1. Tambahkan kod berikut pada kaedah ini untuk mencipta klien HTTP menggunakan klien WiFi yang dikonfigurasikan dengan sijil pertuturan, serta URL pertuturan yang ditetapkan dengan lokasi dan bahasa:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     httpClient.begin(_speech_client, url);
     ```
 
-1. Beberapa header perlu ditetapkan pada sambungan:
+1. Beberapa pengepala perlu ditetapkan pada sambungan:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Ini menetapkan header untuk pengesahan menggunakan token akses, format audio menggunakan kadar sampel, dan menetapkan bahawa client mengharapkan hasil sebagai JSON.
+    Ini menetapkan pengepala untuk kebenaran menggunakan token akses, format audio menggunakan kadar pensampelan, dan menetapkan bahawa klien menjangkakan hasil dalam format JSON.
 
-1. Selepas ini, tambahkan kod berikut untuk membuat panggilan REST API:
+1. Selepas itu, tambahkan kod berikut untuk membuat panggilan REST API:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     Serial.println("Speech sent!");
     ```
 
-    Ini mencipta `FlashStream` dan menggunakannya untuk menstrim data ke REST API.
+    Ini mencipta `FlashStream` dan menggunakannya untuk menstrim data kepada REST API.
 
-1. Di bawah ini, tambahkan kod berikut:
+1. Di bawahnya, tambahkan kod berikut:
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     }
     ```
 
-    Kod ini memeriksa kod respons.
+    Kod ini menyemak kod respons.
 
-    Jika ia adalah 200, kod untuk kejayaan, maka hasilnya diperoleh, dinyahkod dari JSON, dan properti `DisplayText` ditetapkan ke dalam pembolehubah `text`. Ini adalah properti di mana versi teks ucapan dikembalikan.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Jika kod respons adalah 401, maka token akses telah tamat tempoh (token ini hanya bertahan selama 10 minit). Token akses baru diminta, dan panggilan dibuat semula.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Jika tidak, ralat dihantar ke monitor serial, dan `text` dibiarkan kosong.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Tambahkan kod berikut ke hujung kaedah ini untuk menutup HTTP client dan mengembalikan teks:
+1. Tambahkan kod berikut pada hujung kaedah ini untuk menutup klien HTTP dan mengembalikan teks:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     return text;
     ```
 
-1. Dalam `main.cpp`, panggil kaedah `convertSpeechToText` baru ini dalam fungsi `processAudio`, kemudian log keluar ucapan ke monitor serial:
+1. Dalam `main.cpp` panggil kaedah baharu ini `convertSpeechToText` dalam fungsi `processAudio` , kemudian paparkan pertuturan pada monitor bersiri:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor serial. Setelah anda melihat `Ready` dalam monitor serial, tekan butang C (yang di sebelah kiri, paling dekat dengan suis kuasa), dan bercakap. 4 saat audio akan ditangkap, kemudian ditukar kepada teks.
+1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor bersiri. Setelah anda melihat `Ready` dalam monitor bersiri, tekan butang C (butang di sebelah kiri, paling hampir dengan suis kuasa), dan bercakap. Audio selama 4 saat akan dirakam, kemudian ditukar kepada teks.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Audio boleh dihantar ke perkhidmatan ucapan menggunakan REST API. Untuk mengguna
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Anda boleh mencari kod ini dalam folder [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Anda boleh mendapatkan kod ini dalam folder [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Program ucapan ke teks anda berjaya!
+😀 Program pertuturan kepada teks anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

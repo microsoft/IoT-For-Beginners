@@ -1,24 +1,24 @@
 # Chuyển văn bản thành giọng nói - Thiết bị IoT ảo
 
-Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi văn bản thành giọng nói bằng dịch vụ giọng nói.
+Trong phần này của bài học, bạn sẽ viết mã để chuyển văn bản thành giọng nói bằng dịch vụ giọng nói.
 
-## Chuyển đổi văn bản thành giọng nói
+## Chuyển văn bản thành giọng nói
 
-SDK dịch vụ giọng nói mà bạn đã sử dụng trong bài học trước để chuyển đổi giọng nói thành văn bản cũng có thể được sử dụng để chuyển đổi văn bản trở lại thành giọng nói. Khi yêu cầu giọng nói, bạn cần cung cấp giọng nói sẽ sử dụng vì giọng nói có thể được tạo ra bằng nhiều giọng khác nhau.
+SDK dịch vụ giọng nói mà bạn đã dùng trong bài học trước để chuyển giọng nói thành văn bản cũng có thể được dùng để chuyển văn bản thành giọng nói. Khi yêu cầu tạo giọng nói, bạn cần chỉ định giọng đọc cần dùng vì giọng nói có thể được tạo bằng nhiều giọng đọc khác nhau.
 
-Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạn có thể lấy danh sách các giọng nói được hỗ trợ cho từng ngôn ngữ từ SDK dịch vụ giọng nói.
+Mỗi ngôn ngữ hỗ trợ nhiều giọng đọc khác nhau, và bạn có thể lấy danh sách các giọng đọc được hỗ trợ cho từng ngôn ngữ từ SDK dịch vụ giọng nói.
 
-### Nhiệm vụ - chuyển đổi văn bản thành giọng nói
+### Bài tập - chuyển văn bản thành giọng nói
 
-1. Mở dự án `smart-timer` trong VS Code, và đảm bảo môi trường ảo đã được tải trong terminal.
+1. Mở `smart-timer` dự án trong VS Code và đảm bảo môi trường ảo đã được tải trong terminal.
 
-1. Nhập `SpeechSynthesizer` từ gói `azure.cognitiveservices.speech` bằng cách thêm nó vào các import hiện có:
+1. Nhập `SpeechSynthesizer` từ gói `azure.cognitiveservices.speech` bằng cách thêm nó vào các câu lệnh nhập hiện có:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Phía trên hàm `say`, tạo một cấu hình giọng nói để sử dụng với speech synthesizer:
+1. Phía trên `say` hàm, hãy tạo cấu hình giọng nói để dùng với bộ tổng hợp giọng nói:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạ
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Điều này sử dụng cùng API key, vị trí và ngôn ngữ đã được sử dụng bởi recognizer.
+    Cấu hình này sử dụng cùng khóa API, vị trí và ngôn ngữ đã được dùng cho bộ nhận dạng.
 
-1. Bên dưới đoạn này, thêm mã sau để lấy một giọng nói và thiết lập nó trên cấu hình giọng nói:
+1. Bên dưới phần này, thêm đoạn mã sau để lấy một giọng đọc và đặt giọng đó trong cấu hình giọng nói:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạ
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Đoạn mã này lấy danh sách tất cả các giọng nói có sẵn, sau đó tìm giọng nói đầu tiên khớp với ngôn ngữ đang được sử dụng.
+    Đoạn mã này lấy danh sách tất cả giọng đọc hiện có, sau đó tìm giọng đọc đầu tiên khớp với ngôn ngữ đang được sử dụng.
 
-    > 💁 Bạn có thể lấy danh sách đầy đủ các giọng nói được hỗ trợ từ [Tài liệu hỗ trợ ngôn ngữ và giọng nói trên Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Nếu bạn muốn sử dụng một giọng nói cụ thể, bạn có thể bỏ qua hàm này và gán cứng giọng nói bằng tên giọng nói từ tài liệu này. Ví dụ:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Cập nhật nội dung của hàm `say` để tạo SSML cho phản hồi:
+1. Cập nhật nội dung của `say` hàm để tạo SSML cho phản hồi:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạ
     ssml += '</speak>'
     ```
 
-1. Bên dưới đoạn này, dừng nhận diện giọng nói, phát SSML, sau đó khởi động lại nhận diện:
+1. Bên dưới phần này, hãy dừng nhận dạng giọng nói, đọc SSML thành tiếng, rồi bắt đầu nhận dạng lại:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Mỗi ngôn ngữ hỗ trợ một loạt các giọng nói khác nhau, và bạ
     recognizer.start_continuous_recognition()
     ```
 
-    Việc nhận diện được dừng lại trong khi văn bản được phát để tránh việc thông báo bắt đầu hẹn giờ bị nhận diện, gửi đến LUIS và có thể bị hiểu nhầm là một yêu cầu đặt hẹn giờ mới.
+    Quá trình nhận dạng sẽ dừng trong khi văn bản được đọc thành tiếng để tránh việc thông báo bắt đầu bộ hẹn giờ bị phát hiện, gửi đến LUIS và có thể bị diễn giải là yêu cầu đặt một bộ hẹn giờ mới.
 
-    > 💁 Bạn có thể thử nghiệm điều này bằng cách bình luận các dòng mã để dừng và khởi động lại nhận diện. Đặt một hẹn giờ, và bạn có thể thấy thông báo đặt một hẹn giờ mới, điều này dẫn đến một thông báo mới, tạo ra một hẹn giờ mới, và cứ thế tiếp diễn mãi mãi!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Chạy ứng dụng, và đảm bảo ứng dụng chức năng cũng đang chạy. Đặt một số hẹn giờ, và bạn sẽ nghe thấy một phản hồi bằng giọng nói thông báo rằng hẹn giờ của bạn đã được đặt, sau đó là một phản hồi bằng giọng nói khác khi hẹn giờ hoàn tất.
+1. Chạy ứng dụng và đảm bảo ứng dụng hàm cũng đang chạy. Đặt một vài bộ hẹn giờ, bạn sẽ nghe thấy phản hồi bằng giọng nói thông báo rằng bộ hẹn giờ đã được đặt, rồi một phản hồi bằng giọng nói khác khi bộ hẹn giờ kết thúc.
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) .
 
 😀 Chương trình hẹn giờ của bạn đã thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,41 @@
-# Ipakita ang data ng lokasyon
+# Ilarawan ang datos ng lokasyon
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-13.a259db1485021be7.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para makita ito nang mas malaki.
 
-Ang video na ito ay nagbibigay ng overview ng Azure Maps gamit ang IoT, isang serbisyo na tatalakayin sa araling ito.
+Nagbibigay ang video na ito ng pangkalahatang-ideya tungkol sa Azure Maps kasama ang IoT, isang serbisyong tatalakayin sa araling ito.
 
-[![Azure Maps - Ang Microsoft Azure Enterprise Location Platform](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps - Ang plataporma ng lokasyon para sa negosyo ng Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 I-click ang imahe sa itaas para panoorin ang video
+> 🎥 I-click ang larawan sa itaas para panoorin ang video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang leksiyon
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Pagsusulit bago ang leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Panimula
 
-Sa nakaraang aralin, natutunan mo kung paano makuha ang GPS data mula sa iyong mga sensor upang mai-save sa cloud sa isang storage container gamit ang serverless code. Ngayon, matutuklasan mo kung paano i-visualize ang mga puntong iyon sa isang Azure map. Matutunan mo kung paano gumawa ng mapa sa isang web page, alamin ang format ng GeoJSON data, at kung paano ito gamitin upang i-plot ang lahat ng nakuhang GPS points sa iyong mapa.
+Sa nakaraang aralin, natutuhan mo kung paano kumuha ng GPS data mula sa iyong mga sensor at i-save ito sa cloud sa isang storage container gamit ang serverless code. Ngayon, matutuklasan mo kung paano ilarawan ang mga puntong ito sa isang Azure map. Matututuhan mo kung paano gumawa ng mapa sa isang web page, ang tungkol sa format ng data na GeoJSON, at kung paano ito gamitin para iguhit sa mapa ang lahat ng nakuhang GPS point.
 
-Sa araling ito, tatalakayin natin:
+Sa araling ito, tatalakayin natin ang:
 
-* [Ano ang data visualization](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Mga serbisyo ng mapa](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Gumawa ng Azure Maps resource](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Ipakita ang mapa sa isang web page](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Ang GeoJSON format](../../../../../3-transport/lessons/3-visualize-location-data)
-* [I-plot ang GPS data sa isang mapa gamit ang GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Ano ang data visualization](#what-is-data-visualization)
+* [Mga serbisyo ng mapa](#map-services)
+* [Gumawa ng Azure Maps resource](#create-an-azure-maps-resource)
+* [Magpakita ng mapa sa isang web page](#show-a-map-on-a-web-page)
+* [Ang format na GeoJSON](#the-geojson-format)
+* [Iguhit ang GPS data sa mapa gamit ang GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Ang araling ito ay mangangailangan ng kaunting HTML at JavaScript. Kung nais mong matuto pa tungkol sa web development gamit ang HTML at JavaScript, tingnan ang [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Kaunting HTML at JavaScript ang gagamitin sa araling ito. Kung gusto mong matuto pa tungkol sa web development gamit ang HTML at JavaScript, tingnan ang [Web development para sa mga nagsisimula](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Ano ang data visualization
 
-Ang data visualization, gaya ng ipinahihiwatig ng pangalan, ay tungkol sa pag-visualize ng data sa mga paraan na mas madaling maunawaan ng tao. Karaniwan itong nauugnay sa mga chart at graph, ngunit anumang paraan ng pictorial na representasyon ng data upang matulungan ang tao na mas maunawaan ang data at makagawa ng mga desisyon.
+Gaya ng ipinahihiwatig ng pangalan, ang data visualization ay tungkol sa paglalarawan ng data sa mga paraang mas madaling maunawaan ng mga tao. Karaniwan itong iniuugnay sa mga chart at graph, pero maaari itong maging anumang biswal na representasyon ng data na tumutulong sa mga tao na mas maunawaan ito at makapagpasya.
 
-Halimbawa - sa farm project, nakakuha ka ng mga soil moisture settings. Ang isang table ng soil moisture data na nakuhang bawat oras para sa ika-1 ng Hunyo 2021 ay maaaring ganito:
+Bilang simpleng halimbawa, sa proyektong pangbukid, nakakuha ka ng mga sukat ng halumigmig ng lupa. Maaaring ganito ang hitsura ng talahanayan ng datos ng halumigmig ng lupa na nakolekta bawat oras noong ika-1 ng Hunyo 2021:
 
-| Petsa            | Pagbasa |
+| Petsa             | Sukat |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@ Halimbawa - sa farm project, nakakuha ka ng mga soil moisture settings. Ang isan
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Bilang tao, mahirap unawain ang data na iyon. Isa itong pader ng mga numero na walang kahulugan. Bilang unang hakbang sa pag-visualize ng data na ito, maaari itong i-plot sa isang line chart:
+Maaaring mahirap maunawaan ng tao ang datos na ito. Pader lang ito ng mga numerong walang kahulugan. Bilang unang hakbang sa paglarawan sa datos na ito, maaari itong iguhit sa isang line chart:
 
-![Isang line chart ng data sa itaas](../../../../../translated_images/tl/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Line chart ng datos sa itaas](../../../../../translated_images/tl/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Maaaring mapahusay pa ito sa pamamagitan ng pagdaragdag ng linya upang ipakita kung kailan naka-on ang automated watering system sa isang soil moisture reading na 450:
+Mapapahusay pa ito sa pamamagitan ng pagdaragdag ng linya para ipahiwatig kung kailan binuksan ang awtomatikong sistema ng patubig, sa sukat ng halumigmig ng lupa na 450:
 
-![Isang line chart ng soil moisture na may linya sa 450](../../../../../translated_images/tl/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Line chart ng halumigmig ng lupa na may linyang nasa 450](../../../../../translated_images/tl/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Ang chart na ito ay mabilis na nagpapakita hindi lamang kung ano ang mga antas ng soil moisture, kundi pati na rin ang mga punto kung saan naka-on ang watering system.
+Mabilis na ipinapakita ng chart na ito hindi lang kung ano ang antas ng halumigmig ng lupa, kundi pati ang mga puntong binuksan ang sistema ng patubig.
 
-Ang mga chart ay hindi lamang ang tool para sa pag-visualize ng data. Ang mga IoT device na sumusubaybay sa panahon ay maaaring magkaroon ng mga web app o mobile app na nag-visualize ng mga kondisyon ng panahon gamit ang mga simbolo, tulad ng simbolo ng ulap para sa maulap na araw, ulap na may ulan para sa maulan na araw, at iba pa. Maraming paraan upang i-visualize ang data, marami ang seryoso, ang ilan ay masaya.
+Hindi lang mga chart ang kasangkapan sa paglarawan ng data. Maaaring gumamit ang mga IoT device na sumusubaybay sa lagay ng panahon ng mga web app o mobile app na naglalarawan sa kondisyon ng panahon gamit ang mga simbolo, gaya ng ulap para sa maulap na araw, ulap na may ulan para sa maulang araw, at iba pa. Napakaraming paraan para ilarawan ang data—may mga seryoso at mayroon ding nakakatuwa.
 
-✅ Mag-isip tungkol sa mga paraan kung paano mo nakita ang data na na-visualize. Aling mga pamamaraan ang pinakamalinaw at nakatulong sa iyo na makagawa ng mga desisyon nang mas mabilis?
+✅ Mag-isip ng mga paraang nakita mong ginamit sa paglalarawan ng data. Aling mga pamamaraan ang pinakamalinaw at nakatulong sa iyong mabilis na makapagpasya?
 
-Ang pinakamahusay na mga visualization ay nagbibigay-daan sa tao na makagawa ng mga desisyon nang mabilis. Halimbawa, ang pagkakaroon ng pader ng mga gauge na nagpapakita ng lahat ng uri ng mga pagbasa mula sa mga industrial machine ay mahirap iproseso, ngunit ang isang kumikislap na pulang ilaw kapag may mali ay nagbibigay-daan sa tao na makagawa ng desisyon. Minsan ang pinakamahusay na visualization ay isang kumikislap na ilaw!
+Nagbibigay-daan ang pinakamahuhusay na biswalisasyon sa mga tao na mabilis na makapagpasya. Halimbawa, mahirap unawain ang pader ng mga panukat na nagpapakita ng iba’t ibang sukat mula sa makinaryang pang-industriya, pero kapag may kumikislap na pulang ilaw kapag may problema, nakapagpapasya agad ang tao. Kung minsan, ang pinakamainam na biswalisasyon ay kumikislap na ilaw!
 
-Kapag nagtatrabaho sa GPS data, ang pinakamalinaw na visualization ay maaaring i-plot ang data sa isang mapa. Ang isang mapa na nagpapakita ng mga delivery truck, halimbawa, ay maaaring makatulong sa mga manggagawa sa isang processing plant na makita kung kailan darating ang mga truck. Kung ang mapa na ito ay nagpapakita ng higit pa sa mga larawan ng mga truck sa kanilang kasalukuyang lokasyon, ngunit nagbibigay ng ideya ng nilalaman ng isang truck, kung gayon ang mga manggagawa sa planta ay maaaring magplano nang naaayon - kung makakita sila ng refrigerated truck na malapit, alam nila na maghanda ng espasyo sa isang refrigerator.
+Kapag GPS data ang ginagamit, maaaring pinakamalinaw na paraan ng paglalarawan ang iguhit ang datos sa isang mapa. Halimbawa, makatutulong sa mga manggagawa sa isang planta ng pagproseso ang mapang nagpapakita ng mga trak ng paghahatid, para malaman nila kung kailan darating ang mga trak. Kung hindi lang larawan ng mga trak sa kasalukuyang lokasyon ng mga ito ang ipinapakita ng mapa, kundi pati ang ideya kung ano ang laman ng mga trak, makakapaghanda nang naaayon ang mga manggagawa sa planta—kung makakita sila ng kalapit na trak na may repridyereytor, malalaman nilang dapat silang maghanda ng espasyo sa repridyereytor.
 
 ## Mga serbisyo ng mapa
 
-Ang pagtatrabaho sa mga mapa ay isang kawili-wiling gawain, at maraming pagpipilian tulad ng Bing Maps, Leaflet, Open Street Maps, at Google Maps. Sa araling ito, matututo ka tungkol sa [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) at kung paano nila maipapakita ang iyong GPS data.
+Kawili-wiling gawain ang paggamit ng mga mapa, at maraming mapagpipilian, gaya ng Bing Maps, Leaflet, Open Street Maps, at Google Maps. Sa araling ito, matututuhan mo ang tungkol sa [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) at kung paano nito maipapakita ang iyong GPS data.
 
-![Ang logo ng Azure Maps](../../../../../translated_images/tl/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Logo ng Azure Maps](../../../../../translated_images/tl/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Ang Azure Maps ay "isang koleksyon ng mga geospatial services at SDKs na gumagamit ng sariwang mapping data upang magbigay ng geographic context sa mga web at mobile application." Ang mga developer ay binibigyan ng mga tool upang lumikha ng magaganda, interactive na mga mapa na maaaring gumawa ng mga bagay tulad ng magbigay ng mga inirerekomendang ruta ng trapiko, magbigay ng impormasyon tungkol sa mga insidente ng trapiko, indoor navigation, search capabilities, impormasyon sa elevation, mga serbisyo ng panahon, at marami pa.
+Ang Azure Maps ay “koleksiyon ng mga serbisyong pangheograpiya at SDK na gumagamit ng napapanahong datos ng mapa para magbigay ng kontekstong heograpiko sa mga web at mobile application.” Binibigyan ang mga developer ng mga kasangkapan para gumawa ng magaganda at interaktibong mapa na kayang magbigay ng mga inirerekomendang ruta batay sa trapiko, impormasyon tungkol sa mga insidente sa trapiko, panloob na nabigasyon, mga kakayahan sa paghahanap, impormasyon tungkol sa taas ng lugar, mga serbisyo ng panahon, at marami pa.
 
-✅ Subukan ang ilang [mga sample ng code para sa mapa](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Subukan ang ilan sa mga [halimbawang code para sa mapa](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Maaari mong ipakita ang mga mapa bilang isang blangkong canvas, tiles, satellite images, satellite images na may mga kalsada na superimposed, iba't ibang uri ng grayscale maps, mga mapa na may shaded relief upang ipakita ang elevation, night view maps, at isang high contrast map. Maaari kang makakuha ng real-time na mga update sa iyong mga mapa sa pamamagitan ng pagsasama ng mga ito sa [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Maaari mong kontrolin ang pag-uugali at hitsura ng iyong mga mapa sa pamamagitan ng pag-enable ng iba't ibang mga kontrol upang payagan ang mapa na tumugon sa mga event tulad ng pinch, drag, at click. Upang kontrolin ang hitsura ng iyong mapa, maaari kang magdagdag ng mga layer na kinabibilangan ng mga bubbles, linya, polygons, heat maps, at marami pa. Ang estilo ng mapa na iyong ipapatupad ay depende sa iyong napiling SDK.
+Maipapakita mo ang mga mapa bilang blangkong canvas, mga tile, satellite image, satellite image na may nakapatong na mga kalsada, iba’t ibang uri ng grayscale map, mga mapang may shaded relief para ipakita ang taas ng lugar, mga mapang tanawin sa gabi, at mga mapang may mataas na contrast. Makakakuha ka ng mga real-time na update sa iyong mga mapa sa pamamagitan ng pagsasama ng mga ito sa [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Makokontrol mo ang kilos at hitsura ng iyong mga mapa sa pamamagitan ng pagpapagana ng iba’t ibang kontrol para makatugon ang mapa sa mga galaw gaya ng pag-pinch, pag-drag, at pag-click. Para makontrol ang hitsura ng iyong mapa, maaari kang magdagdag ng mga layer na may mga bubble, linya, polygon, heat map, at iba pa. Nakadepende sa SDK na pipiliin mo ang istilo ng mapang gagamitin mo.
 
-Maaari mong ma-access ang Azure Maps APIs sa pamamagitan ng paggamit ng [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), ang [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), o, kung ikaw ay gumagawa ng mobile app, ang [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Maa-access mo ang mga Azure Maps API sa pamamagitan ng paggamit sa [REST API nito](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), sa [Web SDK nito](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), o, kung gumagawa ka ng mobile app, sa [Android SDK nito](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Sa araling ito, gagamitin mo ang web SDK upang gumuhit ng mapa at ipakita ang path ng GPS location ng iyong sensor.
+Sa araling ito, gagamitin mo ang web SDK para gumuhit ng mapa at ipakita rito ang dinaraanan ng GPS location ng iyong sensor.
 
 ## Gumawa ng Azure Maps resource
 
-Ang iyong unang hakbang ay gumawa ng Azure Maps account.
+Ang unang hakbang mo ay gumawa ng Azure Maps account.
 
 ### Gawain - gumawa ng Azure Maps resource
 
-1. Patakbuhin ang sumusunod na command mula sa iyong Terminal o Command Prompt upang gumawa ng Azure Maps resource sa iyong `gps-sensor` resource group:
+1. Patakbuhin ang sumusunod na command mula sa iyong Terminal o Command Prompt para gumawa ng Azure Maps resource sa iyong `gps-sensor` resource group:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Ang iyong unang hakbang ay gumawa ng Azure Maps account.
                            --sku S1
     ```
 
-    Ito ay gagawa ng Azure Maps resource na tinatawag na `gps-sensor`. Ang tier na ginagamit ay `S1`, na isang paid tier na may kasamang iba't ibang mga feature, ngunit may mapagbigay na dami ng libreng tawag.
+    Gagawa ito ng Azure Maps resource na pinangalanang `gps-sensor`. Ang tier na gagamitin ay `S1`, isang bayad na tier na may iba’t ibang feature, ngunit may mapagbigay na dami ng libreng tawag.
 
-    > 💁 Upang makita ang gastos ng paggamit ng Azure Maps, tingnan ang [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Kakailanganin mo ng API key para sa maps resource. Gamitin ang sumusunod na command upang makuha ang key na ito:
+1. Kakailanganin mo ng API key para sa Maps resource. Gamitin ang sumusunod na command para makuha ang key na ito:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -125,13 +125,13 @@ Ang iyong unang hakbang ay gumawa ng Azure Maps account.
 
     Kopyahin ang `PrimaryKey` value.
 
-## Ipakita ang mapa sa isang web page
+## Magpakita ng mapa sa isang web page
 
-Ngayon maaari mong gawin ang susunod na hakbang, na ipakita ang iyong mapa sa isang web page. Gagamit tayo ng isang `html` file para sa iyong maliit na web app; tandaan na sa isang production o team environment, ang iyong web app ay malamang na may mas maraming bahagi!
+Ngayon, maaari ka nang sumunod na magpakita ng mapa sa isang web page. Isa lang ang gagamitin nating `html` file para sa maliit mong web app; tandaan na sa production o kapaligirang pang-team, malamang na mas maraming bahagi ang web app mo!
 
-### Gawain - ipakita ang mapa sa isang web page
+### Gawain - magpakita ng mapa sa isang web page
 
-1. Gumawa ng file na tinatawag na index.html sa isang folder sa iyong lokal na computer. Magdagdag ng HTML markup upang maglagay ng mapa:
+1. Gumawa ng file na pinangalanang index.html sa isang folder sa lokal mong computer. Magdagdag ng HTML markup para maglaman ng mapa:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Ngayon maaari mong gawin ang susunod na hakbang, na ipakita ang iyong mapa sa is
     </html>
     ```
 
-    Ang mapa ay maglo-load sa `myMap` `div`. Ang ilang mga style ay nagpapahintulot dito na sakupin ang lapad at taas ng pahina.
+    Maglo-load ang mapa sa `myMap` `div`. Nagbibigay-daan ang ilang estilo para sakupin nito ang lapad at taas ng pahina.
 
-    > 🎓 Ang `div` ay isang seksyon ng web page na maaaring pangalanan at i-style.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Sa ilalim ng opening `<head>` tag, magdagdag ng external style sheet upang kontrolin ang display ng mapa, at isang external script mula sa Web SDK upang pamahalaan ang pag-uugali nito:
+1. Sa ilalim ng pambungad na `<head>` tag, magdagdag ng panlabas na style sheet para kontrolin ang pagpapakita ng mapa, at ng panlabas na script mula sa Web SDK para pamahalaan ang kilos nito:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Ang style sheet na ito ay naglalaman ng mga setting para sa kung paano ang hitsura ng mapa, at ang script file ay naglalaman ng code upang i-load ang mapa. Ang pagdaragdag ng code na ito ay katulad ng pag-include ng C++ header files o pag-import ng Python modules.
+    Naglalaman ang style sheet na ito ng mga setting para sa hitsura ng mapa, at naglalaman naman ang script file ng code para i-load ito. Katulad ito ng pagsasama ng mga header file ng C++ o pag-import ng mga module ng Python.
 
-1. Sa ilalim ng script na iyon, magdagdag ng script block upang ilunsad ang mapa.
+1. Sa ilalim ng script na iyon, magdagdag ng script block para ilunsad ang mapa.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Ngayon maaari mong gawin ang susunod na hakbang, na ipakita ang iyong mapa sa is
     </script>
     ```
 
-    Palitan ang `<subscription_key>` ng API key para sa iyong Azure Maps account.
+    Palitan ang `<subscription_key>` ng API key ng iyong Azure Maps account.
 
-    Kung bubuksan mo ang iyong `index.html` page sa isang web browser, dapat mong makita ang isang mapa na naka-load, at nakatuon sa Seattle area.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Isang mapa na nagpapakita ng Seattle, isang lungsod sa Washington State, USA](../../../../../translated_images/tl/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/tl/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Subukan ang zoom at center parameters upang baguhin ang display ng iyong mapa. Maaari kang magdagdag ng iba't ibang coordinates na tumutugma sa latitude at longitude ng iyong data upang muling i-center ang mapa.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Ang mas mahusay na paraan upang magtrabaho sa mga web app nang lokal ay mag-install ng [http-server](https://www.npmjs.com/package/http-server). Kakailanganin mo ng [node.js](https://nodejs.org/) at [npm](https://www.npmjs.com/) na naka-install bago gamitin ang tool na ito. Kapag na-install na ang mga tool na iyon, maaari kang mag-navigate sa lokasyon ng iyong `index.html` file at i-type ang `http-server`. Ang web app ay magbubukas sa isang lokal na webserver [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Mas mainam na paraan ng pagtatrabaho sa mga web app nang lokal ang pag-install ng [http-server](https://www.npmjs.com/package/http-server). Kakailanganin mo ang [node.js](https://nodejs.org/) at [npm](https://www.npmjs.com/) na naka-install bago gamitin ang tool na ito. Kapag na-install na ang mga tool na iyon, pumunta sa lokasyon ng iyong `index.html` file at i-type ang `http-server`. Magbubukas ang web app sa isang lokal na web server [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## Ang GeoJSON format
+## Ang format na GeoJSON
 
-Ngayon na mayroon ka nang web app na may mapa na naka-display, kailangan mong kunin ang GPS data mula sa iyong storage account at ipakita ito sa isang layer ng mga marker sa ibabaw ng mapa. Bago natin gawin iyon, tingnan natin ang [GeoJSON](https://wikipedia.org/wiki/GeoJSON) format na kinakailangan ng Azure Maps.
+Ngayong nakahanda na ang web app mo at ipinapakita na nito ang mapa, kailangan mong kunin ang GPS data mula sa storage account mo at ipakita ito bilang isang layer ng mga marker sa ibabaw ng mapa. Bago natin gawin iyon, tingnan muna natin ang format na [GeoJSON](https://wikipedia.org/wiki/GeoJSON) na kailangan ng Azure Maps.
 
-Ang [GeoJSON](https://geojson.org/) ay isang open standard JSON specification na may espesyal na formatting na idinisenyo upang hawakan ang geographic-specific data. Maaari kang matuto tungkol dito sa pamamagitan ng pag-test ng sample data gamit ang [geojson.io](https://geojson.io), na isang kapaki-pakinabang na tool din upang i-debug ang mga GeoJSON file.
+[Ang GeoJSON](https://geojson.org/) ay isang bukas na pamantayang JSON specification na may espesyal na format para pangasiwaan ang datos na partikular sa heograpiya. Matututuhan mo ang tungkol dito sa pamamagitan ng pagsubok ng sample data gamit ang [geojson.io](https://geojson.io), na kapaki-pakinabang ding tool para mag-debug ng mga GeoJSON file.
 
-Ang sample GeoJSON data ay ganito ang hitsura:
+Ganito ang hitsura ng sample na GeoJSON data:
 
 ```json
 {
@@ -217,24 +217,25 @@ Ang sample GeoJSON data ay ganito ang hitsura:
 }
 ```
 
-Ang partikular na mahalaga ay ang paraan ng pag-nest ng data bilang isang `Feature` sa loob ng isang `FeatureCollection`. Sa loob ng object na iyon ay makikita ang `geometry` na may `coordinates` na nagpapahiwatig ng latitude at longitude.
+Partikular na kapansin-pansin ang pagkakasalansan ng datos bilang isang `Feature` sa loob ng isang `FeatureCollection`. Makikita sa loob ng object na iyon ang `geometry` na may `coordinates` na nagpapahiwatig ng latitude at longitude.
 
-✅ Kapag gumagawa ng iyong geoJSON, bigyang-pansin ang pagkakasunod ng `latitude` at `longitude` sa object, o ang iyong mga puntos ay hindi lilitaw kung saan dapat! Ang GeoJSON ay inaasahan ang data sa pagkakasunod na `lon,lat` para sa mga puntos, hindi `lat,lon`.
+✅ Kapag binubuo mo ang iyong geoJSON, bigyang-pansin ang pagkakasunod-sunod ng `latitude` at `longitude` sa object, kung hindi ay hindi lilitaw sa tamang lugar ang iyong mga punto! Inaasahan ng GeoJSON ang pagkakasunod-sunod ng datos na `lon,lat` para sa mga punto, hindi `lat,lon`.
 
-Ang `Geometry` ay maaaring magkaroon ng iba't ibang uri, tulad ng isang solong punto o isang polygon. Sa halimbawang ito, ito ay isang punto na may dalawang coordinates na tinukoy, ang longitude, at ang latitude.
-✅ Sinusuportahan ng Azure Maps ang standard na GeoJSON kasama ang ilang [pinahusay na mga tampok](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) kabilang ang kakayahang gumuhit ng mga bilog at iba pang mga geometries.
+`Geometry` maaaring magkaroon ng iba’t ibang uri, gaya ng iisang punto o polygon. Sa halimbawang ito, isa itong punto na may dalawang tinukoy na coordinate: ang longitude at latitude.
 
-## I-plot ang GPS data sa isang Mapa gamit ang GeoJSON
+✅ Sinusuportahan ng Azure Maps ang karaniwang GeoJSON pati ang ilang [pinahusay na feature](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) kabilang ang kakayahang gumuhit ng mga bilog at iba pang hugis.
 
-Ngayon ay handa ka nang gamitin ang data mula sa storage na ginawa mo sa nakaraang aralin. Bilang paalala, ito ay nakaimbak bilang ilang mga file sa blob storage kaya kailangan mong kunin ang mga file at i-parse ang mga ito upang magamit ng Azure Maps ang data.
+## Iguhit ang GPS data sa mapa gamit ang GeoJSON
 
-### Gawain - i-configure ang storage upang ma-access mula sa isang web page
+Handa ka nang kumuha ng datos mula sa storage na ginawa mo sa nakaraang aralin. Bilang paalala, nakaimbak ito bilang ilang file sa blob storage kaya kakailanganin mong kunin ang mga file at i-parse ang mga ito para magamit ng Azure Maps ang datos.
 
-Kapag gumawa ka ng tawag sa iyong storage upang kunin ang data, maaaring magulat ka na makakita ng mga error sa console ng iyong browser. Ito ay dahil kailangan mong mag-set ng mga pahintulot para sa [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) sa storage na ito upang payagan ang mga external na web app na basahin ang data nito.
+### Gawain - i-configure ang storage para ma-access mula sa isang web page
 
-> 🎓 Ang CORS ay nangangahulugang "Cross-Origin Resource Sharing" at karaniwang kailangang i-set nang tahasan sa Azure para sa mga kadahilanang pangseguridad. Pinipigilan nito ang mga site na hindi mo inaasahan na ma-access ang iyong data.
+Kung tatawag ka sa storage mo para kunin ang data, maaaring magulat ka kapag nakakita ka ng mga error sa console ng browser mo. Dahil kailangan mong magtakda ng mga pahintulot para sa [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) sa storage na ito upang mabasa ng mga panlabas na web app ang data nito.
 
-1. Patakbuhin ang sumusunod na command upang i-enable ang CORS:
+> 🎓 Ang CORS ay nangangahulugang "Cross-Origin Resource Sharing" at karaniwang kailangang tahasang itakda sa Azure para sa mga kadahilanang pangseguridad. Pinipigilan nito ang mga site na hindi mo inaasahan na ma-access ang iyong data.
+
+1. Patakbuhin ang sumusunod na command para paganahin ang CORS:
 
     ```sh
     az storage cors add --methods GET \
@@ -246,7 +247,7 @@ Kapag gumawa ka ng tawag sa iyong storage upang kunin ang data, maaaring magulat
 
     Palitan ang `<storage_name>` ng pangalan ng iyong storage account. Palitan ang `<key1>` ng account key para sa iyong storage account.
 
-    Ang command na ito ay nagpapahintulot sa anumang website (ang wildcard `*` ay nangangahulugang kahit ano) na gumawa ng *GET* request, ibig sabihin ay kunin ang data, mula sa iyong storage account. Ang `--services b` ay nangangahulugang i-apply lamang ang setting na ito para sa blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
 ### Gawain - i-load ang GPS data mula sa storage
 
@@ -283,15 +284,15 @@ Kapag gumawa ka ng tawag sa iyong storage upang kunin ang data, maaaring magulat
 
     Palitan ang `<storage_name>` ng pangalan ng iyong storage account. Palitan ang `<subscription_key>` ng API key para sa iyong Azure Maps account.
 
-    Maraming bagay ang nangyayari dito. Una, kinukuha ng code ang iyong GPS data mula sa iyong blob container gamit ang isang URL endpoint na binuo gamit ang pangalan ng iyong storage account. Ang URL na ito ay kumukuha mula sa `gps-data`, na nagpapahiwatig na ang uri ng resource ay isang container (`restype=container`), at naglilista ng impormasyon tungkol sa lahat ng blobs. Ang listahan na ito ay hindi ibabalik ang mismong blobs, ngunit magbabalik ng URL para sa bawat blob na maaaring gamitin upang i-load ang data ng blob.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Maaari mong ilagay ang URL na ito sa iyong browser upang makita ang mga detalye ng lahat ng blobs sa iyong container. Ang bawat item ay magkakaroon ng `Url` property na maaari mo ring i-load sa iyong browser upang makita ang nilalaman ng blob.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Pagkatapos ay i-load ng code ang bawat blob, tinatawag ang isang `loadJSON` function, na gagawin sa susunod. Pagkatapos ay nililikha nito ang map control, at nagdadagdag ng code sa `ready` event. Ang event na ito ay tinatawag kapag ang mapa ay ipinapakita sa web page.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Ang ready event ay lumilikha ng isang Azure Maps data source - isang container na naglalaman ng GeoJSON data na pupunuin sa ibang pagkakataon. Ang data source na ito ay ginagamit upang lumikha ng isang bubble layer - isang set ng mga bilog sa mapa na nakasentro sa bawat punto sa GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Idagdag ang `loadJSON` function sa iyong script block, sa ibaba ng `init` function:
+1. Idagdag ang `loadJSON` function sa script block mo, sa ibaba ng `init` function:
 
     ```javascript
     var map, features;
@@ -314,37 +315,39 @@ Kapag gumawa ka ng tawag sa iyong storage upang kunin ang data, maaaring magulat
     }    
     ```
 
-    Ang function na ito ay tinatawag ng fetch routine upang i-parse ang JSON data at i-convert ito upang mabasa bilang longitude at latitude coordinates bilang geoJSON.  
-    Kapag na-parse na, ang data ay itinatakda bilang bahagi ng isang geoJSON `Feature`. Ang mapa ay mai-initialize at lilitaw ang maliliit na bilog sa paligid ng path na pinapakita ng iyong data:
+    Tinatawag ang function na ito ng fetch routine upang suriin ang JSON data at i-convert ito para mabasa bilang mga coordinate ng longitude at latitude sa geoJSON.
+    Kapag na-parse na, itatakda ang data bilang bahagi ng isang geoJSON `Feature`. I-i-initialize ang mapa at lilitaw ang maliliit na bilog sa paligid ng rutang iginuguhit ng iyong data:
 
-1. I-load ang HTML page sa iyong browser. I-load nito ang mapa, pagkatapos ay i-load ang lahat ng GPS data mula sa storage at i-plot ito sa mapa.
+1. I-load ang HTML page sa iyong browser. Ilo-load nito ang mapa, pagkatapos ay kukunin ang lahat ng GPS data mula sa storage at iguguhit ito sa mapa.
 
-    ![Isang mapa ng Saint Edward State Park malapit sa Seattle, na may mga bilog na nagpapakita ng path sa paligid ng gilid ng parke](../../../../../translated_images/tl/map-path.896832e72dc696ff.webp)
+    ![Mapa ng Saint Edward State Park malapit sa Seattle, na may mga bilog na nagpapakita ng rutang paikot sa gilid ng parke](../../../../../translated_images/tl/map-path.896832e72dc696ff.webp)
 
-> 💁 Maaari mong makita ang code na ito sa [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folder.
+> 💁 Makikita mo ang code na ito sa [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folder.
 
 ---
 
 ## 🚀 Hamon
 
-Maganda na maipakita ang static na data sa isang mapa bilang mga marker. Kaya mo bang pahusayin ang web app na ito upang magdagdag ng animation at ipakita ang path ng mga marker sa paglipas ng panahon, gamit ang timestamped json files? Narito ang [ilang mga halimbawa](https://azuremapscodesamples.azurewebsites.net/) ng paggamit ng animation sa loob ng mga mapa.
+Maganda na naipapakita ang static na data sa mapa bilang mga marker. Mapapahusay mo ba ang web app na ito para magdagdag ng animation at ipakita ang galaw ng mga marker sa paglipas ng panahon, gamit ang mga JSON file na may timestamp? Narito ang [ilang halimbawa](https://azuremapscodesamples.azurewebsites.net/) ng paggamit ng animation sa mga mapa.
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng lektura
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Pagsusulit pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Review & Self Study
+## Pagbabalik-aral at Pag-aaral sa Sarili
 
-Ang Azure Maps ay partikular na kapaki-pakinabang para sa pagtatrabaho sa mga IoT device.
+Partikular na kapaki-pakinabang ang Azure Maps sa paggawa gamit ang mga IoT device.
 
-* Mag-research ng ilang mga gamit sa [Azure Maps documentation sa Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Palalimin ang iyong kaalaman sa paggawa ng mapa at waypoints gamit ang [create your first route finding app with Azure Maps self-guided learning module sa Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Magsaliksik tungkol sa ilan sa mga gamit nito sa [dokumentasyon ng Azure Maps sa Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Palalimin ang kaalaman mo sa paggawa ng mapa at mga waypoint gamit ang [module ng pag-aaral sa sarili na gumawa ng iyong unang app para maghanap ng ruta gamit ang Azure Maps sa Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-## Takdang Aralin
+## Takdang-Aralin
 
 [I-deploy ang iyong app](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

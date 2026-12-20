@@ -1,36 +1,36 @@
-# Ovládejte svůj noční světlo přes internet - Virtuální IoT zařízení a Raspberry Pi
+# Ovládejte noční světlo přes internet – virtuální hardware IoT a Raspberry Pi
 
-V této části lekce budete odesílat telemetrii s úrovněmi světla z vašeho Raspberry Pi nebo virtuálního IoT zařízení do MQTT brokeru.
+V této části lekce budete odesílat telemetrii s úrovněmi osvětlení z Raspberry Pi nebo virtuálního zařízení IoT do zprostředkovatele MQTT.
 
 ## Publikování telemetrie
 
-Dalším krokem je vytvoření JSON dokumentu s telemetrií a jeho odeslání do MQTT brokeru.
+Dalším krokem je vytvořit dokument JSON s telemetrií a odeslat ho zprostředkovateli MQTT.
 
 ### Úkol
 
-Publikujte telemetrii do MQTT brokeru.
+Publikujte telemetrii do zprostředkovatele MQTT.
 
 1. Otevřete projekt nočního světla ve VS Code.
 
-1. Pokud používáte virtuální IoT zařízení, ujistěte se, že terminál běží ve virtuálním prostředí. Pokud používáte Raspberry Pi, nebudete používat virtuální prostředí.
+1. Pokud používáte virtuální zařízení IoT, ujistěte se, že terminál spouští virtuální prostředí. Pokud používáte Raspberry Pi, virtuální prostředí používat nebudete.
 
-1. Přidejte následující import na začátek souboru `app.py`:
+1. Přidejte následující import na začátek `app.py` souboru:
 
     ```python
     import json
     ```
 
-    Knihovna `json` se používá k zakódování telemetrie jako JSON dokumentu.
+    Knihovna `json` se používá ke kódování telemetrie jako dokumentu JSON.
 
-1. Přidejte následující po deklaraci `client_name`:
+1. Přidejte následující za `client_name` deklaraci:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    `client_telemetry_topic` je MQTT téma, do kterého zařízení bude publikovat úrovně světla.
+    Hodnota `client_telemetry_topic` označuje téma MQTT, do kterého bude zařízení publikovat úrovně osvětlení.
 
-1. Nahraďte obsah smyčky `while True:` na konci souboru následujícím:
+1. Nahraďte obsah `while True:` smyčky na konci souboru následujícím kódem:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Publikujte telemetrii do MQTT brokeru.
         time.sleep(5)
     ```
 
-    Tento kód zabalí úroveň světla do JSON dokumentu a publikuje ji do MQTT brokeru. Poté se uspí, aby se snížila frekvence odesílání zpráv.
+    Tento kód zabalí úroveň osvětlení do dokumentu JSON a publikuje ho do zprostředkovatele MQTT. Poté program na chvíli uspí, aby snížil četnost odesílání zpráv.
 
-1. Spusťte kód stejným způsobem, jako jste spouštěli kód z předchozí části úkolu. Pokud používáte virtuální IoT zařízení, ujistěte se, že aplikace CounterFit běží a že světelný senzor a LED byly vytvořeny na správných pinech.
+1. Spusťte kód stejným způsobem jako kód z předchozí části úkolu. Pokud používáte virtuální zařízení IoT, ujistěte se, že je spuštěná aplikace CounterFit a že jsou světelný senzor a LED dioda vytvořeny na správných pinech.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,11 +55,13 @@ Publikujte telemetrii do MQTT brokeru.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Tento kód najdete ve složce [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) nebo ve složce [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi).
+> 💁 Tento kód najdete ve složce [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) nebo ve složce [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) .
 
 😀 Úspěšně jste odeslali telemetrii ze svého zařízení.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,64 +1,64 @@
-# Virtualni enojni računalnik
+# Navidezni enoploščni računalnik
 
-Namesto nakupa IoT naprave, skupaj s senzorji in aktuatorji, lahko uporabite svoj računalnik za simulacijo IoT strojne opreme. Projekt [CounterFit](https://github.com/CounterFit-IoT/CounterFit) vam omogoča, da lokalno zaženete aplikacijo, ki simulira IoT strojno opremo, kot so senzorji in aktuatorji, ter dostopate do teh senzorjev in aktuatorjev iz lokalne Python kode, napisane na enak način, kot bi jo napisali na Raspberry Pi z uporabo fizične strojne opreme.
+Namesto nakupa naprave IoT skupaj s senzorji in aktuatorji lahko za simulacijo strojne opreme IoT uporabite svoj računalnik. Projekt [projekt CounterFit](https://github.com/CounterFit-IoT/CounterFit) vam omogoča lokalno izvajanje aplikacije, ki simulira strojno opremo IoT, kot so senzorji in aktuatorji, ter dostop do senzorjev in aktuatorjev iz lokalne kode Python, napisane enako kot koda, ki bi jo napisali za Raspberry Pi z uporabo fizične strojne opreme.
 
-## Namestitev
+## Nastavitev
 
-Za uporabo CounterFit boste morali na svoj računalnik namestiti nekaj brezplačne programske opreme.
+Za uporabo CounterFit morate v računalnik namestiti nekaj brezplačne programske opreme.
 
 ### Naloga
 
-Namestite potrebno programsko opremo.
+Namestite zahtevano programsko opremo.
 
-1. Namestite Python. Za navodila o namestitvi najnovejše različice Pythona si oglejte [stran za prenose Pythona](https://www.python.org/downloads/).
+1. Namestite Python. Navodila za namestitev najnovejše različice Pythona najdete na strani [za prenos Pythona](https://www.python.org/downloads/) .
 
-1. Namestite Visual Studio Code (VS Code). To je urejevalnik, ki ga boste uporabljali za pisanje kode za virtualno napravo v Pythonu. Za navodila o namestitvi VS Code si oglejte [dokumentacijo VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Namestite Visual Studio Code (VS Code). To je urejevalnik, ki ga boste uporabljali za pisanje kode za navidezno napravo v Pythonu. Navodila za namestitev VS Code najdete v [dokumentaciji za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Prosto lahko uporabljate katerikoli Python IDE ali urejevalnik za te lekcije, če imate raje kakšno drugo orodje, vendar bodo navodila v lekcijah temeljila na uporabi VS Code.
+    > 💁 Za te lekcije lahko uporabljate kateri koli IDE ali urejevalnik za Python, če imate priljubljeno orodje, vendar bodo navodila v lekcijah temeljila na uporabi VS Code.
 
-1. Namestite razširitev VS Code Pylance. To je razširitev za VS Code, ki zagotavlja podporo za Python. Za navodila o namestitvi te razširitve v VS Code si oglejte [dokumentacijo razširitve Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance).
+1. Namestite razširitev Pylance za VS Code. Gre za razširitev za VS Code, ki omogoča podporo za jezik Python. Navodila za namestitev te razširitve v VS Code najdete v [dokumentaciji za razširitev Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
-Navodila za namestitev in konfiguracijo aplikacije CounterFit bodo podana ob ustreznem času v navodilih za nalogo, saj se aplikacija namesti za vsak projekt posebej.
+Navodila za namestitev in konfiguracijo aplikacije CounterFit boste prejeli ob ustreznem času v navodilih za nalogo, saj se namesti posebej za vsak projekt.
 
-## Hello world
+## Pozdravljen, svet
 
-Običajno je, da ob začetku uporabe novega programskega jezika ali tehnologije ustvarite aplikacijo 'Hello World' - majhno aplikacijo, ki izpiše besedilo, kot je `"Hello World"`, da preverite, ali so vsa orodja pravilno konfigurirana.
+Ob začetku učenja novega programskega jezika ali tehnologije je običajno ustvariti aplikacijo »Pozdravljen, svet« – majhno aplikacijo, ki izpiše nekaj takega kot besedilo `"Hello World"` in tako pokaže, da so vsa orodja pravilno nastavljena.
 
-Aplikacija Hello World za virtualno IoT strojno opremo bo zagotovila, da imate pravilno nameščen Python in Visual Studio Code. Prav tako se bo povezala s CounterFit za virtualne IoT senzorje in aktuatorje. Ne bo uporabljala nobene strojne opreme, le povezala se bo, da dokaže, da vse deluje.
+Aplikacija »Pozdravljen, svet« za navidezno strojno opremo IoT bo zagotovila, da sta Python in Visual Studio Code pravilno nameščena. Povezala se bo tudi s CounterFit za navidezne senzorje in aktuatorje IoT. Ne bo uporabljala nobene strojne opreme, ampak se bo zgolj povezala in potrdila, da vse deluje.
 
-Ta aplikacija bo v mapi z imenom `nightlight`, ki bo ponovno uporabljena z različnimi kodami v kasnejših delih te naloge za izdelavo aplikacije nočne lučke.
+Ta aplikacija bo v mapi z imenom `nightlight`, njena koda pa bo ponovno uporabljena v poznejših delih te naloge za izdelavo nočne lučke.
 
-### Konfiguracija virtualnega okolja za Python
+### Konfiguracija navideznega okolja Python
 
-Ena od zmogljivih funkcij Pythona je možnost namestitve [Pip paketov](https://pypi.org) - to so paketi kode, ki jih napišejo drugi ljudje in objavijo na internetu. Pip paket lahko namestite na svoj računalnik z enim ukazom, nato pa ta paket uporabite v svoji kodi. Pip boste uporabljali za namestitev paketa za komunikacijo s CounterFit.
+Ena od zmogljivih funkcij Pythona je možnost nameščanja [paketov Pip](https://pypi.org) – to so paketi kode, ki so jih napisali drugi in objavili v internetu. Paket Pip lahko z enim ukazom namestite v računalnik in ga nato uporabite v svoji kodi. S Pippom boste namestili paket za komunikacijo s CounterFit.
 
-Privzeto, ko namestite paket, je ta na voljo povsod na vašem računalniku, kar lahko povzroči težave z različicami paketov - na primer, ena aplikacija je odvisna od ene različice paketa, ki pa se pokvari, ko namestite novo različico za drugo aplikacijo. Da bi se izognili tej težavi, lahko uporabite [virtualno okolje za Python](https://docs.python.org/3/library/venv.html), ki je v bistvu kopija Pythona v namenski mapi, in ko namestite Pip pakete, se ti namestijo samo v to mapo.
+Privzeto je nameščeni paket na voljo povsod v računalniku, kar lahko povzroči težave z različicami paketov – na primer, če je ena aplikacija odvisna od določene različice paketa, ki preneha delovati, ko za drugo aplikacijo namestite novejšo različico. Tej težavi se lahko izognete z uporabo [navideznega okolja Python](https://docs.python.org/3/library/venv.html), ki je v bistvu kopija Pythona v namenski mapi; ko namestite pakete Pip, se namestijo samo v to mapo.
 
-> 💁 Če uporabljate Raspberry Pi, potem na tej napravi niste nastavili virtualnega okolja za upravljanje Pip paketov, ampak uporabljate globalne pakete, saj so Grove paketi globalno nameščeni s skripto za namestitev.
+> 💁 Če uporabljate Raspberry Pi, v tej napravi niste nastavili navideznega okolja za upravljanje paketov Pip, temveč uporabljate globalne pakete, saj namestitveni skript pakete Grove namesti globalno.
 
-#### Naloga - konfiguracija virtualnega okolja za Python
+#### Naloga – konfiguracija navideznega okolja Python
 
-Konfigurirajte virtualno okolje za Python in namestite Pip pakete za CounterFit.
+Konfigurirajte navidezno okolje Python in namestite pakete Pip za CounterFit.
 
-1. V terminalu ali ukazni vrstici zaženite naslednje na lokaciji po vaši izbiri, da ustvarite in se premaknete v novo mapo:
+1. V terminalu ali ukazni vrstici na poljubnem mestu zaženite naslednji ukaz, da ustvarite nov imenik in se vanj premaknete:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Zdaj zaženite naslednje, da ustvarite virtualno okolje v mapi `.venv`:
+1. Zdaj zaženite naslednji ukaz, da v mapi `.venv` ustvarite navidezno okolje
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Izrecno morate poklicati `python3`, da ustvarite virtualno okolje, za primer, če imate nameščen Python 2 poleg Pythona 3 (najnovejše različice). Če imate nameščen Python 2, bo klic `python` uporabil Python 2 namesto Pythona 3.
+    > 💁 Izrecno morate poklicati `python3` za ustvarjanje navideznega okolja, če imate poleg Pythona 3 nameščen tudi Python 2 (najnovejša različica). Če imate nameščen Python 2 in zaženete `python` , bo uporabljen Python 2 namesto Pythona 3
 
-1. Aktivirajte virtualno okolje:
+1. Aktivirajte navidezno okolje:
 
-    * Na Windows:
-        * Če uporabljate Command Prompt ali Command Prompt prek Windows Terminala, zaženite:
+    * V sistemu Windows:
+        * Če uporabljate ukazno vrstico ali ukazno vrstico v programu Windows Terminal, zaženite:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -70,25 +70,25 @@ Konfigurirajte virtualno okolje za Python in namestite Pip pakete za CounterFit.
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Če dobite napako o tem, da je izvajanje skriptov onemogočeno na tem sistemu, boste morali omogočiti izvajanje skriptov z nastavitvijo ustrezne politike izvajanja. To lahko storite tako, da zaženete PowerShell kot skrbnik in nato zaženete naslednji ukaz:
+            > Če se prikaže napaka, da je izvajanje skriptov v tem sistemu onemogočeno, morate izvajanje skriptov omogočiti tako, da nastavite ustrezen pravilnik izvajanja. To storite tako, da zaženete PowerShell kot skrbnik in nato zaženete naslednji ukaz:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Vnesite `Y`, ko vas pozove k potrditvi. Nato ponovno zaženite PowerShell in poskusite znova.
+            Ob pozivu vnesite `Y` za potrditev. Nato znova zaženite PowerShell in poskusite znova.
 
-            Politiko izvajanja lahko po potrebi pozneje ponastavite. Več o tem si lahko preberete na [strani o politikah izvajanja v Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * Na macOS ali Linux zaženite:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Te ukaze je treba zagnati z iste lokacije, kjer ste zagnali ukaz za ustvarjanje virtualnega okolja. Nikoli vam ne bo treba navigirati v mapo `.venv`, vedno morate zagnati ukaz za aktivacijo in ukaze za namestitev paketov ali zagon kode iz mape, v kateri ste bili, ko ste ustvarili virtualno okolje.
+    > 💁 Te ukaze zaženite na istem mestu, kjer ste zagnali ukaz za ustvarjanje navideznega okolja. Nikoli se vam ne bo treba premakniti v mapo `.venv` , ukaz za aktivacijo ter vse ukaze za namestitev paketov ali izvajanje kode pa vedno zaženite iz mape, v kateri ste ustvarili navidezno okolje.
 
-1. Ko je virtualno okolje aktivirano, bo privzeti ukaz `python` zagnal različico Pythona, ki je bila uporabljena za ustvarjanje virtualnega okolja. Zaženite naslednje, da preverite različico:
+1. Ko aktivirate navidezno okolje, bo privzeti ukaz `python` zagnal različico Pythona, s katero je bilo ustvarjeno navidezno okolje. Za prikaz različice zaženite:
 
     ```sh
     python --version
@@ -101,9 +101,9 @@ Konfigurirajte virtualno okolje za Python in namestite Pip pakete za CounterFit.
     Python 3.9.1
     ```
 
-    > 💁 Vaša različica Pythona je lahko drugačna - dokler je različica 3.6 ali višja, je vse v redu. Če ni, izbrišite to mapo, namestite novejšo različico Pythona in poskusite znova.
+    > 💁 Vaša različica Pythona je lahko drugačna – če je različica 3.6 ali novejša, je vse v redu. Če ni, izbrišite to mapo, namestite novejšo različico Pythona in poskusite znova.
 
-1. Zaženite naslednje ukaze za namestitev Pip paketov za CounterFit. Ti paketi vključujejo glavno aplikacijo CounterFit ter shime za strojno opremo Grove. Ti shimi vam omogočajo pisanje kode, kot da bi programirali z uporabo fizičnih senzorjev in aktuatorjev iz ekosistema Grove, vendar povezanih z virtualnimi IoT napravami.
+1. Za namestitev paketov Pip za CounterFit zaženite naslednje ukaze. Ti paketi vključujejo glavno aplikacijo CounterFit in prilagoditvene module za strojno opremo Grove. Ti moduli vam omogočajo pisanje kode, kot da bi programirali fizične senzorje in aktuatorje iz ekosistema Grove, povezane z navideznimi napravami IoT.
 
     ```sh
     pip install CounterFit
@@ -111,25 +111,25 @@ Konfigurirajte virtualno okolje za Python in namestite Pip pakete za CounterFit.
     pip install counterfit-shims-grove
     ```
 
-    Ti Pip paketi bodo nameščeni samo v virtualnem okolju in ne bodo na voljo zunaj njega.
+    Ti paketi Pip bodo nameščeni samo v navideznem okolju in zunaj njega ne bodo na voljo.
 
 ### Napišite kodo
 
-Ko je virtualno okolje za Python pripravljeno, lahko napišete kodo za aplikacijo 'Hello World'.
+Ko je navidezno okolje Python pripravljeno, lahko napišete kodo za aplikacijo »Pozdravljen, svet«
 
-#### Naloga - napišite kodo
+#### Naloga – napišite kodo
 
-Ustvarite Python aplikacijo, ki izpiše `"Hello World"` v konzolo.
+Ustvarite aplikacijo Python, ki v konzolo izpiše `"Hello World"` .
 
-1. V terminalu ali ukazni vrstici zaženite naslednje znotraj virtualnega okolja, da ustvarite Python datoteko z imenom `app.py`:
+1. V terminalu ali ukazni vrstici v navideznem okolju zaženite naslednji ukaz, da ustvarite datoteko Python z imenom `app.py`:
 
-    * Na Windows zaženite:
+    * V sistemu Windows zaženite:
 
         ```cmd
         type nul > app.py
         ```
 
-    * Na macOS ali Linux zaženite:
+    * V sistemu macOS ali Linux zaženite:
 
         ```cmd
         touch app.py
@@ -141,59 +141,59 @@ Ustvarite Python aplikacijo, ki izpiše `"Hello World"` v konzolo.
     code .
     ```
 
-    > 💁 Če vaš terminal na macOS vrne `command not found`, to pomeni, da VS Code ni bil dodan v vaš PATH. VS Code lahko dodate v PATH tako, da sledite navodilom v [razdelku o zagonu iz ukazne vrstice v dokumentaciji VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) in nato zaženete ukaz. VS Code je privzeto dodan v PATH na Windows in Linux.
+    > 💁 Če terminal izpiše `command not found` v sistemu macOS, to pomeni, da VS Code ni bil dodan v PATH. VS Code lahko dodate v PATH tako, da upoštevate navodila v razdelku [Zagon iz ukazne vrstice v dokumentaciji za VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) in nato zaženete ukaz. V sistemih Windows in Linux se VS Code privzeto namesti v PATH.
 
-1. Ko se VS Code zažene, bo aktiviral virtualno okolje za Python. Izbrano virtualno okolje bo prikazano v spodnji vrstici stanja:
+1. Ko se zažene VS Code, bo aktiviral navidezno okolje Python. Izbrano navidezno okolje bo prikazano v spodnji vrstici stanja:
 
-    ![VS Code prikazuje izbrano virtualno okolje](../../../../../translated_images/sl/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code s prikazanim izbranim navideznim okoljem](../../../../../translated_images/sl/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Če je terminal VS Code že aktiven, ko se VS Code zažene, virtualno okolje v njem ne bo aktivirano. Najlažje je ubiti terminal z gumbom **Kill the active terminal instance**:
+1. Če se Terminal v VS Code že izvaja, ko zaženete VS Code, navidezno okolje v njem ne bo aktivirano. Najlažje je končati terminal z gumbom **Končaj aktivni primerek terminala** :
 
-    ![Gumb za ubijanje aktivnega terminala v VS Code](../../../../../translated_images/sl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Gumb »Končaj aktivni primerek terminala« v VS Code](../../../../../translated_images/sl/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Prepoznate lahko, ali je terminal aktiviral virtualno okolje, saj bo ime virtualnega okolja predpona na ukaznem pozivu terminala. Na primer, lahko je:
+    Ali je navidezno okolje aktivirano v terminalu, lahko preverite tako, da pogledate poziv terminala: pred njim bo ime navideznega okolja. Na primer:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Če na pozivu ni `.venv` kot predpone, virtualno okolje ni aktivno v terminalu.
+    Če se `.venv` ne prikaže kot predpona poziva, navidezno okolje v terminalu ni aktivno.
 
-1. Zaženite nov terminal v VS Code z izbiro *Terminal -> New Terminal* ali s pritiskom na `` CTRL+` ``. Nov terminal bo naložil virtualno okolje, klic za aktivacijo pa se bo pojavil v terminalu. Poziv bo imel tudi ime virtualnega okolja (`.venv`):
+1. Odprite nov terminal v VS Code tako, da izberete *Terminal –> Nov terminal ali pritisnete `` CTRL+` ``. V novem terminalu se bo naložilo navidezno okolje, v terminalu pa bo prikazan ukaz za njegovo aktivacijo. Poziv bo vseboval tudi ime navideznega okolja (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Odprite datoteko `app.py` iz raziskovalca VS Code in dodajte naslednjo kodo:
+1. Odprite datoteko `app.py` v raziskovalcu VS Code in dodajte naslednjo kodo:
 
     ```python
     print('Hello World!')
     ```
 
-    Funkcija `print` izpiše karkoli ji je podano v konzolo.
+    Funkcija `print` izpiše v konzolo vse, kar ji posredujete.
 
-1. V terminalu VS Code zaženite naslednje, da zaženete svojo Python aplikacijo:
+1. V terminalu VS Code zaženite naslednji ukaz, da zaženete aplikacijo Python:
 
     ```sh
     python app.py
     ```
 
-    Izhod bo vseboval naslednje:
+    V izhodu bo prikazano naslednje:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Vaš program 'Hello World' je bil uspešen!
+😀 Vaš program »Pozdravljen, svet« je uspešno deloval!
 
-### Povežite 'strojno opremo'
+### Povežite »strojno opremo«
 
-Kot drugi korak 'Hello World' boste zagnali aplikacijo CounterFit in jo povezali s svojo kodo. To je virtualni ekvivalent priklopa IoT strojne opreme na razvojni komplet.
+V drugem koraku »Pozdravljen, svet« boste zagnali aplikacijo CounterFit in vanjo povezali svojo kodo. To je navidezni ekvivalent priključitve strojne opreme IoT na razvojni komplet.
 
-#### Naloga - povežite 'strojno opremo'
+#### Naloga – povežite »strojno opremo«
 
 1. V terminalu VS Code zaženite aplikacijo CounterFit z naslednjim ukazom:
 
@@ -201,36 +201,38 @@ Kot drugi korak 'Hello World' boste zagnali aplikacijo CounterFit in jo povezali
     counterfit
     ```
 
-    Aplikacija se bo začela izvajati in odprla v vašem spletnem brskalniku:
+    Aplikacija se bo zagnala in odprla v spletnem brskalniku:
 
-    ![Aplikacija CounterFit, ki se izvaja v brskalniku](../../../../../translated_images/sl/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/sl/counterfit-first-run.433326358b669b31.webp)
 
-    Označena bo kot *Disconnected*, z LED lučko v zgornjem desnem kotu, ki bo ugasnjena.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Dodajte naslednjo kodo na vrh datoteke `app.py`:
+1. Na vrh datoteke dodajte naslednjo kodo `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Ta koda uvozi razred `CounterFitConnection` iz modula `counterfit_connection`, ki prihaja iz Pip paketa `counterfit-connection`, ki ste ga prej namestili. Nato inicializira povezavo z aplikacijo CounterFit, ki se izvaja na `127.0.0.1`, kar je IP naslov, ki ga lahko vedno uporabite za dostop do svojega lokalnega računalnika (pogosto imenovan *localhost*), na vratih 5000.
+    Ta koda uvozi razred `CounterFitConnection` iz modula `counterfit_connection` , ki izhaja iz paketa Pip, `counterfit-connection` ki ste ga namestili prej. Nato vzpostavi povezavo z aplikacijo CounterFit, ki se izvaja na naslovu `127.0.0.1`, to je naslov IP, ki ga lahko vedno uporabite za dostop do svojega lokalnega računalnika (in se pogosto imenuje *localhost*), na vratih 5000.
 
-    > 💁 Če imate druge aplikacije, ki se izvajajo na vratih 5000, lahko to spremenite tako, da posodobite vrata v kodi in zaženete CounterFit z ukazom `CounterFit --port <port_number>`, pri čemer `<port_number>` zamenjate s številko vrat, ki jih želite uporabiti.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Morali boste zagnati nov terminal v VS Code z izbiro gumba **Create a new integrated terminal**. To je zato, ker se aplikacija CounterFit izvaja v trenutnem terminalu.
+1. Nov terminal VS Code odprete tako, da izberete gumb **Ustvari nov integrirani terminal** . To je potrebno, ker se aplikacija CounterFit izvaja v trenutnem terminalu.
 
-    ![Gumb za ustvarjanje novega integriranega terminala v VS Code](../../../../../translated_images/sl/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![Gumb »Ustvari nov integrirani terminal« v VS Code](../../../../../translated_images/sl/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. V tem novem terminalu zaženite datoteko `app.py` kot prej. Status CounterFit se bo spremenil v **Connected**, LED lučka pa se bo prižgala.
+1. V tem novem terminalu zaženite datoteko `app.py` kot prej. Stanje CounterFit se bo spremenilo v **Povezano** in lučka LED bo zasvetila.
 
-    ![CounterFit prikazuje status Connected](../../../../../translated_images/sl/counterfit-connected.ed30b46d8f79b092.webp)
+    ![CounterFit prikazuje vzpostavljeno povezavo](../../../../../translated_images/sl/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 To kodo lahko najdete v mapi [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device).
+> 💁 To kodo najdete v mapi [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Vaša povezava s strojno opremo je bila uspešna!
+😀 Povezava s strojno opremo je bila uspešna!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

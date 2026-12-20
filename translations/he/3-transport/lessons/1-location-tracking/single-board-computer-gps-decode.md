@@ -1,30 +1,30 @@
-# פענוח נתוני GPS - חומרה וירטואלית לאינטרנט של הדברים ו-Raspberry Pi
+# פענוח נתוני GPS - חומרת IoT וירטואלית ו-Raspberry Pi
 
-בחלק זה של השיעור, תפענחו את הודעות NMEA שנקראות מחיישן ה-GPS על ידי ה-Raspberry Pi או מכשיר IoT וירטואלי, ותפיקו את קווי הרוחב והאורך.
+בחלק זה של השיעור תפענחו את הודעות NMEA שנקראו מחיישן ה-GPS באמצעות Raspberry Pi או התקן IoT וירטואלי, ותחלצו את קווי הרוחב והאורך.
 
 ## פענוח נתוני GPS
 
-לאחר קריאת נתוני NMEA הגולמיים מהפורט הסדרתי, ניתן לפענח אותם באמצעות ספריית NMEA בקוד פתוח.
+לאחר קריאת נתוני NMEA הגולמיים מהיציאה הטורית, אפשר לפענח אותם באמצעות ספריית NMEA בקוד פתוח.
 
 ### משימה - פענוח נתוני GPS
 
-תכנתו את המכשיר לפענח את נתוני ה-GPS.
+תכנתו את ההתקן לפענוח נתוני ה-GPS.
 
-1. פתחו את פרויקט האפליקציה `gps-sensor` אם הוא עדיין לא פתוח.
+1. פתחו את `gps-sensor` פרויקט האפליקציה אם הוא עדיין לא פתוח
 
-1. התקינו את חבילת Pip בשם `pynmea2`. חבילה זו מכילה קוד לפענוח הודעות NMEA.
+1. התקינו את חבילת `pynmea2` . חבילה זו כוללת קוד לפענוח הודעות NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. הוסיפו את הקוד הבא לייבואים בקובץ `app.py` כדי לייבא את המודול `pynmea2`:
+1. הוסיפו את הקוד הבא להצהרות הייבוא שבקובץ `app.py` כדי לייבא `pynmea2` את המודול:
 
     ```python
     import pynmea2
     ```
 
-1. החליפו את תוכן הפונקציה `print_gps_data` בקוד הבא:
+1. החליפו את התוכן של `print_gps_data` בקוד הבא:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    קוד זה ישתמש בספריית `pynmea2` כדי לנתח את השורה שנקראה מפורט ה-UART הסדרתי.
+    קוד זה ישתמש בספריית `pynmea2` כדי לנתח את השורה שנקראה מהיציאה הטורית של UART.
 
-    אם סוג המשפט של ההודעה הוא `GGA`, אז מדובר בהודעת תיקון מיקום, והיא מעובדת. ערכי קווי הרוחב והאורך נקראים מההודעה ומומרים למעלות עשרוניות מפורמט NMEA `(d)ddmm.mmmm`. פונקציית `dm_to_sd` מבצעת את ההמרה הזו.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    לאחר מכן נבדקת כיווניות קו הרוחב, ואם קו הרוחב הוא דרומי, הערך מומר למספר שלילי. אותו הדבר לגבי קו האורך, אם הוא מערבי, הוא מומר למספר שלילי.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    לבסוף, הקואורדינטות מודפסות לקונסולה, יחד עם מספר הלוויינים ששימשו למציאת המיקום.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. הריצו את הקוד. אם אתם משתמשים במכשיר IoT וירטואלי, ודאו שאפליקציית CounterFit פועלת ונתוני ה-GPS נשלחים.
+1. הריצו את הקוד. אם אתם משתמשים בהתקן IoT וירטואלי, ודאו שאפליקציית CounterFit פועלת ונתוני ה-GPS נשלחים.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 תוכלו למצוא את הקוד הזה בתיקיית [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device), או בתיקיית [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 אפשר למצוא את הקוד הזה בתיקייה [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) בתיקייה, או בתיקייה [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 תוכנית חיישן ה-GPS שלכם עם פענוח נתונים הצליחה!
+😀 תוכנית חיישן ה-GPS שלכם עם פענוח הנתונים הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש להיות מודעים לכך שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

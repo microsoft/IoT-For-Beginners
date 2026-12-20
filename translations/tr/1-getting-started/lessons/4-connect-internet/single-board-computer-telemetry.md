@@ -1,36 +1,36 @@
 # İnternet Üzerinden Gece Lambanızı Kontrol Edin - Sanal IoT Donanımı ve Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi'nizden veya sanal IoT cihazınızdan ışık seviyeleriyle birlikte telemetriyi bir MQTT brokerına göndereceksiniz.
+Dersin bu bölümünde, Raspberry Pi'nizden veya sanal IoT cihazınızdan ışık seviyelerini içeren telemetriyi bir MQTT aracısına göndereceksiniz.
 
-## Telemetri Yayınlama
+## Telemetri yayımlama
 
-Bir sonraki adım, telemetri ile bir JSON belgesi oluşturmak ve bunu MQTT brokerına göndermektir.
+Sonraki adım, telemetri içeren bir JSON belgesi oluşturup bunu MQTT aracısına göndermektir.
 
 ### Görev
 
-Telemetriyi MQTT brokerına yayınlayın.
+MQTT aracısına telemetri yayımlayın.
 
 1. VS Code'da gece lambası projesini açın.
 
-1. Eğer bir sanal IoT cihazı kullanıyorsanız, terminalin sanal ortamı çalıştırdığından emin olun. Eğer bir Raspberry Pi kullanıyorsanız, sanal bir ortam kullanmayacaksınız.
+1. Sanal IoT cihazı kullanıyorsanız, terminalde sanal ortamın çalıştığından emin olun. Raspberry Pi kullanıyorsanız sanal ortam kullanmayacaksınız.
 
-1. `app.py` dosyasının en üstüne şu import'u ekleyin:
+1. Aşağıdaki içe aktarmayı `app.py` dosyasının en üstüne ekleyin:
 
     ```python
     import json
     ```
 
-    `json` kütüphanesi, telemetriyi bir JSON belgesi olarak kodlamak için kullanılır.
+    Bu `json` kitaplığı, telemetriyi JSON belgesi olarak kodlamak için kullanılır.
 
-1. `client_name` tanımından sonra şu satırları ekleyin:
+1. Aşağıdakini `client_name` bildiriminden sonra ekleyin:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    `client_telemetry_topic`, cihazın ışık seviyelerini yayınlayacağı MQTT konusudur.
+    Bu `client_telemetry_topic` cihazın ışık seviyelerini yayımlayacağı MQTT konusudur.
 
-1. Dosyanın sonundaki `while True:` döngüsünün içeriğini şu kodla değiştirin:
+1. Dosyanın sonundaki `while True:` döngüsünün içeriğini aşağıdakilerle değiştirin:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Telemetriyi MQTT brokerına yayınlayın.
         time.sleep(5)
     ```
 
-    Bu kod, ışık seviyesini bir JSON belgesine paketler ve MQTT brokerına yayınlar. Daha sonra, mesajların gönderilme sıklığını azaltmak için bir süre bekler.
+    Bu kod, ışık seviyesini bir JSON belgesine dönüştürür ve MQTT aracısına yayımlar. Ardından, mesajların gönderilme sıklığını azaltmak için bekler.
 
-1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Eğer bir sanal IoT cihazı kullanıyorsanız, CounterFit uygulamasının çalıştığından ve ışık sensörü ile LED'in doğru pinlerde oluşturulduğundan emin olun.
+1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal IoT cihazı kullanıyorsanız CounterFit uygulamasının çalıştığından ve ışık sensörünün ve LED'in doğru pinlerde oluşturulduğundan emin olun.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -61,5 +61,7 @@ Telemetriyi MQTT brokerına yayınlayın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

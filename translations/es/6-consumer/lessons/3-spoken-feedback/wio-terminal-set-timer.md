@@ -1,28 +1,28 @@
 # Configurar un temporizador - Wio Terminal
 
-En esta parte de la lección, llamarás a tu código sin servidor para interpretar el habla y configurar un temporizador en tu Wio Terminal basado en los resultados.
+En esta parte de la lección, llamarás a tu código sin servidor para interpretar el habla y configurar un temporizador en tu Wio Terminal según los resultados.
 
 ## Configurar un temporizador
 
-El texto que se obtiene de la llamada de conversión de voz a texto necesita ser enviado a tu código sin servidor para ser procesado por LUIS, devolviendo el número de segundos para el temporizador. Este número de segundos se puede usar para configurar un temporizador.
+El texto que se obtiene de la llamada de voz a texto debe enviarse a tu código sin servidor para que LUIS lo procese y devuelva el número de segundos del temporizador. Este número de segundos se puede usar para configurar un temporizador.
 
-Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino, por lo que no existen clases estándar de temporizador como las que podrías encontrar al programar en Python u otros lenguajes de alto nivel. En su lugar, puedes usar bibliotecas de temporizador que funcionan midiendo el tiempo transcurrido en la función `loop` y llamando a funciones cuando el tiempo se agota.
+Los microcontroladores no admiten de forma nativa varios hilos en Arduino, así que no hay clases de temporizador estándar como las que podrías encontrar al programar en Python u otros lenguajes de nivel superior. En su lugar, puedes usar bibliotecas de temporizador que funcionan midiendo el tiempo transcurrido en la `loop` función y llamando a funciones cuando se agota el tiempo.
 
-### Tarea - enviar el texto a la función sin servidor
+### Tarea: enviar el texto a la función sin servidor
 
-1. Abre el proyecto `smart-timer` en VS Code si aún no está abierto.
+1. Abre el `smart-timer` proyecto en VS Code, si aún no está abierto.
 
-1. Abre el archivo de encabezado `config.h` y agrega la URL de tu aplicación de funciones:
+1. Abre el `config.h` archivo de encabezado y agrega la URL de tu aplicación de función:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Reemplaza `<URL>` con la URL de tu aplicación de funciones que obtuviste en el último paso de la lección anterior, apuntando a la dirección IP de tu máquina local que está ejecutando la aplicación de funciones.
+    Sustituye `<URL>` por la URL de tu aplicación de función que obtuviste en el último paso de la lección anterior, apuntando a la dirección IP de tu máquina local donde se ejecuta la aplicación de función.
 
-1. Crea un nuevo archivo en la carpeta `src` llamado `language_understanding.h`. Este se usará para definir una clase que enviará el habla reconocida a tu aplicación de funciones para convertirla en segundos usando LUIS.
+1. Crea un archivo nuevo en la `src` carpeta llamado `language_understanding.h`. Se usará para definir una clase que envíe el habla reconocida a tu aplicación de función, donde LUIS la convertirá en segundos.
 
-1. Agrega lo siguiente al inicio de este archivo:
+1. Agrega lo siguiente al principio de este archivo:
 
     ```cpp
     #pragma once
@@ -37,7 +37,7 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
 
     Esto incluye algunos archivos de encabezado necesarios.
 
-1. Define una clase llamada `LanguageUnderstanding` y declara una instancia de esta clase:
+1. Define una clase llamada `LanguageUnderstanding`y declara una instancia de esta clase:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Para llamar a tu aplicación de funciones, necesitas declarar un cliente WiFi. Agrega lo siguiente a la sección `private` de la clase:
+1. Para llamar a tu aplicación de funciones, debes declarar un cliente WiFi. Agrega lo siguiente a la `private` sección de la clase:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. En la sección `public`, declara un método llamado `GetTimerDuration` para llamar a la aplicación de funciones:
+1. En la `public` sección, declara un método llamado `GetTimerDuration` para llamar a la aplicación de funciones:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     }
     ```
 
-1. En el método `GetTimerDuration`, agrega el siguiente código para construir el JSON que se enviará a la aplicación de funciones:
+1. En el `GetTimerDuration` método, agrega el siguiente código para crear el JSON que se enviará a la aplicación de funciones:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     serializeJson(doc, body);
     ```
 
-    Esto convierte el texto pasado al método `GetTimerDuration` en el siguiente JSON:
+    Esto convierte el texto que se pasa al `GetTimerDuration` método en el siguiente JSON:
 
     ```json
     {
@@ -81,9 +81,9 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     }
     ```
 
-    donde `<text>` es el texto pasado a la función.
+    donde `<text>` es el texto que se pasa a la función.
 
-1. Debajo de esto, agrega el siguiente código para realizar la llamada a la aplicación de funciones:
+1. Debajo, agrega el siguiente código para llamar a la aplicación de funciones:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Esto realiza una solicitud POST a la aplicación de funciones, pasando el cuerpo JSON y obteniendo el código de respuesta.
+    Esto realiza una solicitud POST a la aplicación de funciones, envía el cuerpo JSON y obtiene el código de respuesta.
 
-1. Agrega el siguiente código debajo de esto:
+1. Agrega el siguiente código debajo:
 
     ```cpp
     int seconds = 0;
@@ -116,7 +116,7 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     }
     ```
 
-    Este código verifica el código de respuesta. Si es 200 (éxito), entonces el número de segundos para el temporizador se obtiene del cuerpo de la respuesta. De lo contrario, se envía un error al monitor serial y el número de segundos se establece en 0.
+    Este código comprueba el código de respuesta. Si es 200 (correcto), entonces se obtiene el número de segundos del temporizador del cuerpo de la respuesta. De lo contrario, se envía un error al monitor serie y el número de segundos se establece en 0.
 
 1. Agrega el siguiente código al final de este método para cerrar la conexión HTTP y devolver el número de segundos:
 
@@ -126,37 +126,37 @@ Los microcontroladores no tienen soporte nativo para múltiples hilos en Arduino
     return seconds;
     ```
 
-1. En el archivo `main.cpp`, incluye este nuevo encabezado:
+1. En el `main.cpp` archivo, incluye este nuevo encabezado:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Al final de la función `processAudio`, llama al método `GetTimerDuration` para obtener la duración del temporizador:
+1. Al final de la función `processAudio` , llama al método `GetTimerDuration` para obtener la duración del temporizador:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Esto convierte el texto de la llamada a la clase `SpeechToText` en el número de segundos para el temporizador.
+    Esto convierte el texto de la llamada a la clase `SpeechToText` en el número de segundos del temporizador.
 
-### Tarea - configurar un temporizador
+### Tarea: configurar un temporizador
 
 El número de segundos se puede usar para configurar un temporizador.
 
-1. Agrega la siguiente dependencia de biblioteca al archivo `platformio.ini` para agregar una biblioteca para configurar un temporizador:
+1. Agrega la siguiente dependencia de biblioteca al `platformio.ini` archivo para agregar una biblioteca que permita configurar un temporizador:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Agrega una directiva de inclusión para esta biblioteca al archivo `main.cpp`:
+1. Agrega una directiva include para esta biblioteca al `main.cpp` archivo:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Sobre la función `processAudio`, agrega el siguiente código:
+1. Encima de la función `processAudio` , agrega el siguiente código:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ El número de segundos se puede usar para configurar un temporizador.
 
     Este código declara un temporizador llamado `timer`.
 
-1. Debajo de esto, agrega el siguiente código:
+1. Debajo, agrega el siguiente código:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ El número de segundos se puede usar para configurar un temporizador.
     }
     ```
 
-    Esta función `say` eventualmente convertirá texto a voz, pero por ahora solo escribirá el texto pasado en el monitor serial.
+    Esta `say` función acabará convirtiendo texto en voz, pero por ahora solo escribirá en el monitor serie el texto que se le pase.
 
-1. Debajo de la función `say`, agrega el siguiente código:
+1. Debajo de la función `say` , agrega el siguiente código:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ El número de segundos se puede usar para configurar un temporizador.
     }
     ```
 
-    Esta es una función de callback que se llamará cuando un temporizador expire. Se le pasa un mensaje para decir cuando el temporizador expire. Los temporizadores pueden repetirse, y esto se controla con el valor de retorno de este callback - este devuelve `false`, para indicar que el temporizador no debe ejecutarse nuevamente.
+    Esta es una función de devolución de llamada que se ejecutará cuando venza un temporizador. Se le pasa un mensaje para decir cuándo vence el temporizador. Los temporizadores pueden repetirse, y esto se puede controlar mediante el valor de retorno de esta función de devolución de llamada: devuelve `false`para indicarle al temporizador que no vuelva a ejecutarse.
 
-1. Agrega el siguiente código al final de la función `processAudio`:
+1. Agrega el siguiente código al final de la función `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ El número de segundos se puede usar para configurar un temporizador.
     int seconds = total_seconds % 60;
     ```
 
-    Este código verifica el número total de segundos, y si es 0, retorna de la llamada a la función para que no se configuren temporizadores. Luego convierte el número total de segundos en minutos y segundos.
+    Este código comprueba el número total de segundos y, si es 0, sale de la llamada a la función para que no se configure ningún temporizador. A continuación, convierte el total de segundos en minutos y segundos.
 
-1. Debajo de este código, agrega lo siguiente para crear un mensaje que indique que el temporizador ha comenzado:
+1. Debajo de este código, agrega lo siguiente para crear un mensaje que indique cuándo se inicia el temporizador:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ El número de segundos se puede usar para configurar un temporizador.
     begin_message += "timer started.";
     ```
 
-1. Debajo de esto, agrega un código similar para crear un mensaje que indique que el temporizador ha expirado:
+1. Debajo, agrega un código similar para crear un mensaje que indique cuándo ha vencido el temporizador:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ El número de segundos se puede usar para configurar un temporizador.
     end_message += "timer.";
     ```
 
-1. Después de esto, di el mensaje de inicio del temporizador:
+1. Después, di el mensaje de inicio del temporizador:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ El número de segundos se puede usar para configurar un temporizador.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Esto activa el temporizador. El temporizador se configura usando milisegundos, por lo que el número total de segundos se multiplica por 1,000 para convertirlo a milisegundos. La función `timerExpired` se pasa como el callback, y el `end_message` se pasa como un argumento para pasar al callback. Este callback solo acepta argumentos `void *`, por lo que la cadena se convierte adecuadamente.
+    Esto activa el temporizador. El temporizador se configura en milisegundos, así que el número total de segundos se multiplica por 1.000 para convertirlo a milisegundos. La función `timerExpired` se pasa como función de devolución de llamada, y `end_message` se pasa como argumento para la función de devolución de llamada. Esta función de devolución de llamada solo acepta argumentos `void *` , así que la cadena se convierte según corresponda.
 
-1. Finalmente, el temporizador necesita *tickear*, y esto se hace en la función `loop`. Agrega el siguiente código al final de la función `loop`:
+1. Por último, el temporizador debe *avanzar*, y esto se hace en la función `loop` . Agrega el siguiente código al final de la función `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Compila este código, súbelo a tu Wio Terminal y pruébalo a través del monitor serial. Una vez que veas `Ready` en el monitor serial, presiona el botón C (el que está en el lado izquierdo, más cerca del interruptor de encendido) y habla. Se capturarán 4 segundos de audio, se convertirán a texto, luego se enviarán a tu aplicación de funciones y se configurará un temporizador. Asegúrate de que tu aplicación de funciones esté ejecutándose localmente.
+1. Compila este código, súbelo a tu Wio Terminal y pruébalo con el monitor serie. Cuando veas `Ready` en el monitor serie, pulsa el botón C (el de la izquierda, el más cercano al interruptor de encendido)y habla. Se capturarán 4 segundos de audio, se convertirán en texto y luego se enviarán a tu aplicación de función; después, se configurará un temporizador. Asegúrate de que la aplicación de funciones se esté ejecutando localmente.
 
-    Verás cuándo comienza el temporizador y cuándo termina.
+    Verás cuándo se inicia y cuándo termina el temporizador.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ El número de segundos se puede usar para configurar un temporizador.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Puedes encontrar este código en la carpeta [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Puedes encontrar este código en la carpeta [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 ¡Tu programa de temporizador fue un éxito!
+😀 El programa del temporizador se ejecutó correctamente!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

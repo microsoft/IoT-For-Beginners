@@ -1,68 +1,68 @@
-# Tallenna kuva - Wio Terminal
+# Ota kuva – Wio Terminal
 
-Tässä oppitunnin osassa lisäät kameran Wio Terminaliin ja otat kuvia sillä.
+Tässä oppitunnin osassa lisäät Wio Terminaliisi kameran ja otat sillä kuvia.
 
 ## Laitteisto
 
 Wio Terminal tarvitsee kameran.
 
-Kamera, jota käytät, on [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Tämä on 2 megapikselin kamera, joka perustuu OV2640-kuvakennoon. Se kommunikoi SPI-liitännän kautta kuvien ottamiseksi ja käyttää I2C:tä anturin konfigurointiin.
+Käyttämäsi kamera on [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Se on OV2640-kuvasensoriin perustuva 2 megapikselin kamera. Se käyttää kuvien ottamiseen SPI-liitäntää ja sensorin määrittämiseen I<sup>2</sup>C-väylää.
 
-## Yhdistä kamera
+## Kameran liittäminen
 
-ArduCam ei sisällä Grove-liitintä, vaan se yhdistetään sekä SPI- että I2C-väylään GPIO-pinnien kautta Wio Terminalissa.
+ArduCamissa ei ole Grove-liitäntää, vaan se liitetään sekä SPI- että I<sup>2</sup>C-väylään Wio Terminalin GPIO-nastojen kautta.
 
-### Tehtävä - yhdistä kamera
+### Tehtävä – kameran liittäminen
 
-Yhdistä kamera.
+Liitä kamera.
 
-![ArduCam-anturi](../../../../../translated_images/fi/arducam.20e4e4cbb2682965.webp)
+![ArduCam-sensori](../../../../../translated_images/fi/arducam.20e4e4cbb2682965.webp)
 
-1. ArduCamin pohjassa olevat pinnit täytyy yhdistää Wio Terminalin GPIO-pinneihin. Jotta oikeat pinnit löytyvät helpommin, kiinnitä Wio Terminalin mukana tuleva GPIO-tarralappu pinneihin:
+1. ArduCamin pohjassa olevat nastat on liitettävä Wio Terminalin GPIO-nastoihin. Löydät oikeat nastat helpommin kiinnittämällä Wio Terminalin mukana tulevan GPIO-nastatarran nastojen ympärille:
 
-    ![Wio Terminal GPIO-tarralapulla](../../../../../translated_images/fi/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Wio Terminal, jossa on GPIO-nastatarra](../../../../../translated_images/fi/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Käytä hyppylankoja ja tee seuraavat liitännät:
+1. Tee seuraavat liitännät hyppyjohtimilla:
 
-    | ArduCAM-pinni | Wio Terminal -pinni | Kuvaus                                 |
-    | ------------- | -------------------- | -------------------------------------- |
-    | CS            | 24 (SPI_CS)          | SPI Chip Select                        |
-    | MOSI          | 19 (SPI_MOSI)        | SPI-ohjaimen ulostulo, laitteen sisääntulo |
-    | MISO          | 21 (SPI_MISO)        | SPI-ohjaimen sisääntulo, laitteen ulostulo |
-    | SCK           | 23 (SPI_SCLK)        | SPI-sarjakello                         |
-    | GND           | 6 (GND)              | Maa - 0V                               |
-    | VCC           | 4 (5V)               | 5V virtalähde                          |
-    | SDA           | 3 (I2C1_SDA)         | I2C-sarjadata                          |
-    | SCL           | 5 (I2C1_SCL)         | I2C-sarjakello                         |
+    | ArduCAM-nasta | Wio Terminalin nasta | Kuvaus                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | SPI:n siruvalinta                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI-ohjaimen lähtö, oheislaitteen tulo |
+    | MISO        | 21 (SPI_MISO)    | SPI-ohjaimen tulo, oheislaitteen lähtö |
+    | SCK         | 23 (SPI_SCLK)    | SPI-sarjakello                        |
+    | GND         | 6 (GND)          | Maa – 0 V                             |
+    | VCC         | 4 (5V)           | 5 V:n virtalähde                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C-sarjadata              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C-sarjakello             |
 
-    ![Wio Terminal yhdistetty ArduCamiin hyppylangoilla](../../../../../translated_images/fi/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Wio Terminal yhdistettynä ArduCamiin hyppyjohtimilla](../../../../../translated_images/fi/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    GND- ja VCC-liitännät tarjoavat 5V virtalähteen ArduCamille. Se toimii 5V:lla, toisin kuin Grove-anturit, jotka toimivat 3V:lla. Tämä virta tulee suoraan USB-C-liitännästä, joka syöttää virtaa laitteelle.
+    GND- ja VCC-liitännät syöttävät ArduCamille 5 V:n käyttöjännitteen. Se toimii 5 voltilla, toisin kuin Grove-sensorit, jotka toimivat 3 voltilla. Virta tulee suoraan laitteen virtalähteenä toimivasta USB-C-liitännästä.
 
-    > 💁 SPI-liitännässä ArduCamin pinni-merkinnät ja Wio Terminalin pinni-nimet, joita käytetään koodissa, käyttävät edelleen vanhaa nimeämiskäytäntöä. Tämän oppitunnin ohjeet käyttävät uutta nimeämiskäytäntöä, paitsi silloin kun pinni-nimiä käytetään koodissa.
+    > 💁 SPI-liitännässä ArduCamin nastamerkinnöissä ja koodissa käytetyissä Wio Terminalin nastanimissä on edelleen käytössä vanha nimeämiskäytäntö. Tässä oppitunnissa käytetään uutta nimeämiskäytäntöä, paitsi silloin, kun nastanimet esiintyvät koodissa.
 
-1. Voit nyt yhdistää Wio Terminalin tietokoneeseesi.
+1. Voit nyt liittää Wio Terminalin tietokoneeseesi.
 
 ## Ohjelmoi laite yhdistämään kameraan
 
-Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä ArduCAM-kameraa.
+Wio Terminal voidaan nyt ohjelmoida käyttämään siihen liitettyä ArduCAM-kameraa.
 
-### Tehtävä - ohjelmoi laite yhdistämään kameraan
+### Tehtävä – laitteen ohjelmointi yhdistämään kameraan
 
-1. Luo uusi Wio Terminal -projekti PlatformIO:ssa. Nimeä projekti `fruit-quality-detector`. Lisää koodia `setup`-funktioon sarjaportin konfiguroimiseksi.
+1. Luo PlatformIOlla täysin uusi Wio Terminal -projekti. Nimeä tämä projekti `fruit-quality-detector`. Lisää koodia `setup` -funktioon sarjaportin määrittämiseksi.
 
-1. Lisää koodia yhdistääksesi WiFiin, ja tallenna WiFi-tunnistetiedot tiedostoon nimeltä `config.h`. Älä unohda lisätä tarvittavia kirjastoja `platformio.ini`-tiedostoon.
+1. Lisää koodi WiFi-yhteyden muodostamista varten ja tallenna WiFi-tunnuksesi tiedostoon nimeltä `config.h`. Muista lisätä tarvittavat kirjastot `platformio.ini` -tiedostoon.
 
-1. ArduCam-kirjasto ei ole saatavilla Arduino-kirjastona, joka voidaan asentaa `platformio.ini`-tiedostosta. Sen sijaan se täytyy asentaa lähdekoodista heidän GitHub-sivultaan. Voit tehdä tämän joko:
+1. ArduCam-kirjastoa ei ole saatavilla Arduino-kirjastona, jonka voisi asentaa `platformio.ini` -tiedostosta. Sen sijaan se on asennettava lähdekoodista GitHub-sivulta. Voit hankkia sen joko näin:
 
-    * Kloonaamalla repositorion osoitteesta [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Siirtymällä GitHub-repositorioon osoitteessa [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ja lataamalla koodin zip-tiedostona **Code**-painikkeesta
+    * Kloonaa repositorio osoitteesta [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Siirry GitHubin repositorioon osoitteessa [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ja lataa koodi ZIP-tiedostona **Code** -painikkeesta
 
-1. Tarvitset vain `ArduCAM`-kansion tästä koodista. Kopioi koko kansio projektisi `lib`-kansioon.
+1. Tarvitset tästä koodista vain `ArduCAM` -kansion. Kopioi koko kansio projektisi `lib` -kansioon.
 
-    > ⚠️ Koko kansio täytyy kopioida, jotta koodi on `lib/ArduCam`. Älä kopioi vain `ArduCam`-kansion sisältöä `lib`-kansioon, vaan kopioi koko kansio.
+    > ⚠️ Koko kansio on kopioitava, jotta koodi on kansiossa `lib/ArduCam`. Älä kopioi vain `ArduCam` -kansion sisältöä `lib` -kansioon, vaan kopioi koko kansio.
 
-1. ArduCam-kirjastokoodi toimii useille kameratyypeille. Käytettävä kameratyyppi konfiguroidaan kääntäjän lipuilla - tämä pitää rakennetun kirjaston mahdollisimman pienenä poistamalla koodin kameroille, joita et käytä. Konfiguroidaksesi kirjaston OV2640-kameralle, lisää seuraava `platformio.ini`-tiedoston loppuun:
+1. ArduCam-kirjaston koodi toimii useilla kameratyypeillä. Käytettävä kameratyyppi määritetään kääntäjän lipuilla. Näin käännetty kirjasto pysyy mahdollisimman pienenä, kun siitä poistetaan koodi kameroille, joita et käytä. Määritä kirjasto OV2640-kameralle lisäämällä seuraava koodi `platformio.ini` -tiedoston loppuun:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä ArduCAM-kameraa.
         -DOV2640_CAM
     ```
 
-    Tämä asettaa kaksi kääntäjän lippua:
+    Tällä määritetään kaksi kääntäjän lippua:
 
-      * `ARDUCAM_SHIELD_V2` kertoo kirjastolle, että kamera on Arduino-laudalla, joka tunnetaan nimellä shield.
-      * `OV2640_CAM` kertoo kirjastolle, että mukaan otetaan vain OV2640-kameran koodi.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Lisää otsikkotiedosto `src`-kansioon nimeltä `camera.h`. Tämä sisältää koodin kameran kanssa kommunikointiin. Lisää seuraava koodi tähän tiedostoon:
+1. Lisää otsikkotiedosto `src` -kansioon nimellä `camera.h`. Tiedosto sisältää kameran kanssa viestimiseen tarvittavan koodin. Lisää siihen seuraava koodi:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä ArduCAM-kameraa.
     };
     ```
 
-    Tämä on matalan tason koodi, joka konfiguroi kameran ArduCam-kirjastojen avulla ja hakee kuvat tarvittaessa SPI-väylän kautta. Tämä koodi on hyvin spesifinen ArduCamille, joten sinun ei tarvitse huolehtia sen toiminnasta tässä vaiheessa.
+    Tämä on matalan tason koodia, joka määrittää kameran asetukset ArduCam-kirjastojen avulla ja poimii kuvat tarvittaessa SPI-väylän kautta. Koodi on hyvin ArduCam-kohtaista, joten sinun ei tarvitse tässä vaiheessa huolehtia sen toiminnasta.
 
-1. Lisää `main.cpp`-tiedostoon seuraava koodi muiden `include`-lausuntojen alle sisällyttääksesi uuden tiedoston ja luodaksesi kameraluokan instanssin:
+1. Lisää tiedostoon `main.cpp`seuraava koodi muiden `include` lauseiden alle, jotta tämä uusi tiedosto otetaan mukaan ja kameraluokasta luodaan olio:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä ArduCAM-kameraa.
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Tämä luo `Camera`-instanssin, joka tallentaa kuvat JPEG-muodossa resoluutiolla 640x480. Vaikka suurempia resoluutioita tuetaan (jopa 3280x2464), kuvien luokittelu toimii paljon pienemmillä kuvilla (227x227), joten ei ole tarpeen ottaa ja lähettää suurempia kuvia.
+    Tämä luo `Camera` -olion, joka tallentaa kuvat JPEG-muodossa 640 × 480 -resoluutiolla. Vaikka tuettu enimmäisresoluutio on (3280 × 2464), kuvantunnistin toimii paljon pienemmillä kuvilla, joiden koko on (227 × 227) joten suurempia kuvia ei tarvitse ottaa ja lähettää.
 
-1. Lisää seuraava koodi tämän alle määrittääksesi funktion kameran asettamiseen:
+1. Lisää tämän alle seuraava koodi kameran määrittävää funktiota varten:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal voidaan nyt ohjelmoida käyttämään liitettyä ArduCAM-kameraa.
     }
     ```
 
-    Tämä `setupCamera`-funktio aloittaa konfiguroimalla SPI Chip Select -pinnin (`PIN_SPI_SS`) korkeaksi, tehden Wio Terminalista SPI-ohjaimen. Se käynnistää sitten I2C- ja SPI-väylät. Lopuksi se alustaa kameraluokan, joka konfiguroi kameran anturiasetukset ja varmistaa, että kaikki on kytketty oikein.
+    Tämä `setupCamera` -funktio aloittaa määrittämällä SPI:n siruvalintanastan (`PIN_SPI_SS`) arvoksi HIGH, jolloin Wio Terminal toimii SPI-ohjaimena. Sen jälkeen se käynnistää I<sup>2</sup>C- ja SPI-väylät. Lopuksi se alustaa kameraluokan, joka määrittää kameran sensorin asetukset ja varmistaa, että kaikki on kytketty oikein.
 
-1. Kutsu tätä funktiota `setup`-funktion lopussa:
+1. Kutsu tätä funktiota `setup` -funktion lopussa:
 
     ```cpp
     setupCamera();
     ```
 
-1. Rakenna ja lataa tämä koodi ja tarkista sarjaportin monitorin tuloste. Jos näet `Error setting up the camera!`, tarkista johdotukset varmistaaksesi, että kaikki kaapelit yhdistävät oikeat ArduCamin pinnit oikeisiin GPIO-pinneihin Wio Terminalissa ja että kaikki hyppylangat ovat kunnolla kiinni.
+1. Käännä ja lataa tämä koodi ja tarkista sarjamonitorin tuloste. Jos näet `Error setting up the camera!` tarkista kytkennät ja varmista, että kaikki kaapelit yhdistävät ArduCamin oikeat nastat Wio Terminalin oikeisiin GPIO-nastoihin ja että hyppyjohtimet ovat kunnolla paikoillaan.
 
 ## Ota kuva
 
-Wio Terminal voidaan nyt ohjelmoida ottamaan kuva, kun painiketta painetaan.
+Wio Terminal voidaan nyt ohjelmoida ottamaan kuva painiketta painettaessa.
 
-### Tehtävä - ota kuva
+### Tehtävä – kuvan ottaminen
 
-1. Mikro-ohjaimet suorittavat koodiasi jatkuvasti, joten ei ole helppoa käynnistää jotain, kuten valokuvan ottamista, ilman reaktiota anturiin. Wio Terminalissa on painikkeita, joten kamera voidaan asettaa käynnistymään yhdellä painikkeista. Lisää seuraava koodi `setup`-funktion loppuun konfiguroidaksesi C-painikkeen (yksi kolmesta yläpainikkeesta, lähimpänä virtakytkintä).
+1. Mikro-ohjaimet suorittavat koodiasi jatkuvasti, joten esimerkiksi kuvan ottamista ei ole helppo käynnistää ilman reagointia sensoriin. Wio Terminalissa on painikkeita, joten kamera voidaan määrittää käynnistymään yhdestä niistä. Lisää seuraava koodi `setup` -funktion loppuun C-painikkeen määrittämiseksi ((yksi kolmesta yläreunan painikkeesta, virtakytkintä lähimpänä oleva)).
 
-    ![C-painike yläosassa, lähimpänä virtakytkintä](../../../../../translated_images/fi/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![C-painike yläreunassa, virtakytkintä lähimpänä](../../../../../translated_images/fi/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    `INPUT_PULLUP`-tila kääntää syötteen. Esimerkiksi normaalisti painike lähettäisi matalan signaalin, kun sitä ei paineta, ja korkean signaalin, kun sitä painetaan. Kun tila on `INPUT_PULLUP`, se lähettää korkean signaalin, kun sitä ei paineta, ja matalan signaalin, kun sitä painetaan.
+    -tila `INPUT_PULLUP` kääntää tulosignaalin käytännössä päinvastaiseksi. Tavallisesti painike lähettää matalan signaalin, kun sitä ei paineta, ja korkean signaalin, kun sitä painetaan. Kun asetuksena on `INPUT_PULLUP`, signaali on korkea painiketta ei painettaessa ja matala painiketta painettaessa.
 
-1. Lisää tyhjä funktio reagoimaan painikkeen painallukseen ennen `loop`-funktiota:
+1. Lisää ennen `loop` -funktiota tyhjä funktio, joka käsittelee painikkeen painalluksen:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal voidaan nyt ohjelmoida ottamaan kuva, kun painiketta painetaan.
     }
     ```
 
-1. Kutsu tätä funktiota `loop`-metodissa, kun painiketta painetaan:
+1. Kutsu tätä funktiota `loop` -metodissa, kun painiketta painetaan:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal voidaan nyt ohjelmoida ottamaan kuva, kun painiketta painetaan.
     }
     ```
 
-    Tämä tarkistaa, onko painiketta painettu. Jos painiketta painetaan, kutsutaan `buttonPressed`-funktiota, ja silmukka viivästyy 2 sekuntia. Tämä antaa aikaa painikkeen vapauttamiselle, jotta pitkä painallus ei rekisteröidy kahdesti.
+    Tässä tarkistetaan, onko painiketta painettu. Jos sitä on painettu, kutsutaan `buttonPressed` -funktiota ja silmukan suoritus viivästyy kahdella sekunnilla. Näin painike ehtii vapautua, eikä pitkää painallusta rekisteröidä kahdesti.
 
-    > 💁 Wio Terminalin painike on asetettu `INPUT_PULLUP`-tilaan, joten se lähettää korkean signaalin, kun sitä ei paineta, ja matalan signaalin, kun sitä painetaan.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Lisää seuraava koodi `buttonPressed`-funktioon:
+1. Lisää seuraava koodi `buttonPressed` -funktioon:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal voidaan nyt ohjelmoida ottamaan kuva, kun painiketta painetaan.
     }
     ```
 
-    Tämä koodi aloittaa kameran kuvauksen kutsumalla `startCapture`. Kameran laitteisto ei toimi palauttamalla dataa pyynnön yhteydessä, vaan lähetät käskyn aloittaa kuvaus, ja kamera työskentelee taustalla kuvan ottamiseksi, sen muuntamiseksi JPEG-muotoon ja sen tallentamiseksi kameran paikalliseen puskuriin. `captureReady`-kutsu tarkistaa, onko kuvan ottaminen valmis.
+    Tämä koodi aloittaa kameran kuvankaappauksen kutsumalla `startCapture`. Kameralaitteisto ei palauta tietoja niitä pyydettäessä. Sen sijaan lähetät käskyn kuvankaappauksen aloittamiseksi, minkä jälkeen kamera toimii taustalla: se ottaa kuvan, muuntaa sen JPEG-muotoon ja tallentaa sen kameran omaan paikalliseen puskuriin. Kutsu `captureReady` tarkistaa sitten, onko kuvankaappaus valmis.
 
-    Kun kuvaus on valmis, kuvatiedot kopioidaan kameran puskurista paikalliseen puskuriin (tavujen taulukkoon) `readImageToBuffer`-kutsulla. Puskurin pituus lähetetään sitten sarjaportin monitoriin.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Rakenna ja lataa tämä koodi ja tarkista sarjaportin monitorin tuloste. Joka kerta, kun painat C-painiketta, kuva otetaan ja näet kuvan koon sarjaportin monitorissa.
+1. Käännä ja lataa tämä koodi ja tarkista sarjamonitorin tuloste. Joka kerta, kun painat C-painiketta, kamera ottaa kuvan ja sarjamonitorissa näkyy lähetetyn kuvan koko.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal voidaan nyt ohjelmoida ottamaan kuva, kun painiketta painetaan.
     Image read to buffer with length 11272
     ```
 
-    Eri kuvat ovat eri kokoisia. Ne pakataan JPEG-muotoon, ja JPEG-tiedoston koko tietylle resoluutiolle riippuu siitä, mitä kuvassa on.
+    Eri kuvien tiedostokoot vaihtelevat. Kuvat pakataan JPEG-muotoon, ja tietynresoluutioisen JPEG-tiedoston koko riippuu siitä, mitä kuvassa on.
 
-> 💁 Löydät tämän koodin [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
 😀 Olet onnistuneesti ottanut kuvia Wio Terminalilla.
 
-## Valinnainen - varmista kameran kuvat SD-kortilla
+## Valinnainen – tarkista kameran kuvat SD-kortilta
 
-Helpoin tapa nähdä kameran ottamat kuvat on kirjoittaa ne SD-kortille Wio Terminalissa ja tarkastella niitä tietokoneellasi. Tee tämä vaihe, jos sinulla on ylimääräinen microSD-kortti ja microSD-korttipaikka tietokoneessasi tai adapteri.
+Kuvat on helpointa tarkistaa tallentamalla ne Wio Terminalin SD-kortille ja katsomalla niitä sitten tietokoneella. Tee tämä vaihe, jos sinulla on ylimääräinen microSD-kortti sekä tietokoneessasi microSD-korttipaikka tai sovitin.
 
-Wio Terminal tukee vain enintään 16GB:n microSD-kortteja. Jos sinulla on suurempi SD-kortti, se ei toimi.
+Wio Terminal tukee enintään 16 Gt:n microSD-kortteja. Tätä suurempi SD-kortti ei toimi.
 
-### Tehtävä - varmista kameran kuvat SD-kortilla
+### Tehtävä – kameran kuvien tarkistaminen SD-kortilta
 
-1. Alusta microSD-kortti FAT32- tai exFAT-muotoon käyttämällä tietokoneesi sovelluksia (Disk Utility macOS:ssä, File Explorer Windowsissa tai komentorivityökaluja Linuxissa).
+1. Alusta microSD-kortti FAT32- tai exFAT-muotoon tietokoneesi sopivalla sovelluksella (macOS:n Levytyökalulla, Windowsin Resurssienhallinnalla tai Linuxin komentorivityökaluilla)
 
-1. Aseta microSD-kortti virtakytkimen alapuolella olevaan korttipaikkaan. Varmista, että se menee kokonaan sisään, kunnes se napsahtaa ja pysyy paikallaan. Saatat joutua työntämään sitä kynnen tai ohuen työkalun avulla.
+1. Aseta microSD-kortti virtakytkimen alapuolella olevaan korttipaikkaan. Työnnä kortti kokonaan sisään, kunnes se napsahtaa ja pysyy paikallaan. Saatat joutua painamaan sitä kynnellä tai ohuella työkalulla.
 
-1. Lisää seuraavat `include`-lausunnot `main.cpp`-tiedoston alkuun:
+1. Lisää seuraavat include-lauseet `main.cpp` -tiedoston alkuun:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Lisää seuraava funktio ennen `setup`-funktiota:
+1. Lisää seuraava funktio ennen `setup` -funktiota:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal tukee vain enintään 16GB:n microSD-kortteja. Jos sinulla on suure
     }
     ```
 
-    Tämä konfiguroi SD-kortin käyttämällä SPI-väylää.
+    Tämä määrittää SD-kortin SPI-väylän avulla.
 
-1. Kutsu tätä `setup`-funktiosta:
+1. Kutsu tätä `setup` -funktiosta:
 
     ```cpp
     setupSDCard();
     ```
 
-1. Lisää seuraava koodi `buttonPressed`-funktion yläpuolelle:
+1. Lisää seuraava koodi ennen `buttonPressed` -funktiota:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal tukee vain enintään 16GB:n microSD-kortteja. Jos sinulla on suure
     }
     ```
 
-    Tämä määrittää globaalin muuttujan tiedostojen laskemiseen. Tätä käytetään kuvatiedoston nimissä, jotta useita kuvia voidaan tallentaa kasvavilla tiedostonimillä - `1.jpg`, `2.jpg` ja niin edelleen.
+    Tämä määrittää tiedostolaskurille globaalin muuttujan. Sitä käytetään kuvatiedostojen nimissä, jotta voidaan ottaa useita kuvia ja nimetä tiedostot kasvavalla numerolla, esimerkiksi `1.jpg`, `2.jpg` ja niin edelleen.
 
-    Se määrittää myös `saveToSDCard`-funktion, joka ottaa tavupuskurin ja puskurin pituuden. Tiedostonimi luodaan tiedostolaskurin avulla, ja laskuria kasvatetaan seuraavaa tiedostoa varten. Puskurin binääridata kirjoitetaan tiedostoon.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Kutsu `saveToSDCard`-funktiota `buttonPressed`-funktiosta. Kutsun tulisi olla **ennen** puskurin poistamista:
+1. Kutsu `saveToSDCard` -funktiota `buttonPressed` -funktiosta. Kutsu on tehtävä **ennen kuin** puskuri poistetaan:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal tukee vain enintään 16GB:n microSD-kortteja. Jos sinulla on suure
     delete(buffer);
     ```
 
-1. Rakenna ja lataa tämä koodi ja tarkista sarjaportin monitorin tuloste. Joka kerta, kun painat C-painiketta, kuva otetaan ja tallennetaan SD-kortille.
+1. Käännä ja lataa tämä koodi ja tarkista sarjamonitorin tuloste. Joka kerta, kun painat C-painiketta, kamera ottaa kuvan ja tallentaa sen SD-kortille.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal tukee vain enintään 16GB:n microSD-kortteja. Jos sinulla on suure
     Image written to file 2.jpg
     ```
 
-1. Sammuta microSD-kortti ja poista se painamalla sitä hieman sisään ja vapauttamalla, jolloin se ponnahtaa ulos. Saatat joutua käyttämään ohutta työkalua tähän. Liitä microSD-kortti tietokoneeseesi nähdäksesi kuvat.
+1. Poista microSD-kortti käytöstä ja irrota se painamalla sitä hieman sisään ja vapauttamalla se, jolloin se ponnahtaa ulos. Saatat tarvita tähän ohutta työkalua. Aseta microSD-kortti tietokoneeseesi, jotta voit tarkastella kuvia.
 
-    ![Kuva banaanista, otettu ArduCamilla](../../../../../translated_images/fi/banana-arducam.be1b32d4267a8194.webp)
-💁 Kameran valkotasapainon säätämiseen voi kulua muutama kuva. Huomaat tämän kuvien värin perusteella, ensimmäiset kuvat voivat näyttää väriltään poikkeavilta. Voit aina kiertää tämän muuttamalla koodia siten, että `setup`-funktiossa otetaan muutama kuva, jotka jätetään huomiotta.
+    ![ArduCamilla otettu kuva banaanista](../../../../../translated_images/fi/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Kameran valkotasapainon säätämiseen voi kulua muutama kuva. Huomaat tämän otettujen kuvien värisävyistä: ensimmäiset kuvat voivat näyttää väärän värisiltä. Voit aina kiertää tämän muuttamalla koodia niin, että se ottaa muutaman kuvan, joita ei tallenneta `setup` -funktiossa.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

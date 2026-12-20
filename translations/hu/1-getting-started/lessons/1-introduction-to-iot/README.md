@@ -1,227 +1,237 @@
-# Bevezetés az IoT világába
+# Bevezetés az IoT-be
 
-![A leckéről készült sketchnote áttekintése](../../../../../translated_images/hu/lesson-1.2606670fa61ee904.webp)
+![A lecke áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Sketchnote készítette: [Nitya Narasimhan](https://github.com/nitya). A nagyobb változatért kattints a képre.
 
-Ez a lecke a [Hello IoT sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) részeként került bemutatásra a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) keretében. A lecke két videóban került bemutatásra: egy 1 órás lecke, valamint egy 1 órás konzultáció, amely mélyebben foglalkozik a lecke egyes részeivel és válaszol a kérdésekre.
+Ezt a leckét a [Hello IoT sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)keretében tartották. A lecke két videóból állt: egy 1 órás leckéből, majd egy 1 órás konzultációból, amely mélyebben foglalkozott a lecke egyes részeivel és megválaszolta a kérdéseket.
 
-[![1. lecke: Bevezetés az IoT világába](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
+[![1. lecke: Bevezetés az IoT-be](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![1. lecke: Bevezetés az IoT világába - Konzultáció](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![1. lecke: Bevezetés az IoT-be – konzultáció](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Kattints a fenti képekre a videók megtekintéséhez
 
-## Előzetes kvíz
+## Lecke előtti kvíz
 
-[Előzetes kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Lecke előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Bevezetés
 
-Ez a lecke az Internet of Things (IoT) alapvető témáit tárgyalja, és segít elindulni a hardver beállításában.
+Ez a lecke bemutat néhány bevezető témát a dolgok internetével kapcsolatban, és segít beállítani a hardveredet.
 
-A lecke során az alábbiakat fogjuk áttekinteni:
+Ebben a leckében a következőkről lesz szó:
 
-* [Mi az 'Internet of Things'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT eszközök](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Eszköz beállítása](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Az IoT alkalmazási területei](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT eszközök példái, amelyek körülötted lehetnek](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Mi a „dolgok internete”?](#what-is-the-internet-of-things)
+* [IoT-eszközök](#iot-devices)
+* [Az eszköz beállítása](#set-up-your-device)
+* [Az IoT alkalmazásai](#applications-of-iot)
+* [Példák a környezetedben található IoT-eszközökre](#examples-of-iot-devices-you-may-have-around-you)
 
-## Mi az 'Internet of Things'?
+## Mi a „dolgok internete”?
 
-Az 'Internet of Things' kifejezést [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) alkotta meg 1999-ben, hogy az internetet érzékelőkön keresztül összekapcsolja a fizikai világgal. Azóta a kifejezés minden olyan eszközt leír, amely kölcsönhatásba lép a körülötte lévő fizikai világgal, akár érzékelők által gyűjtött adatok révén, akár valós interakciók biztosításával aktuátorok segítségével (például kapcsolók bekapcsolása vagy LED-ek világítása), általában más eszközökhöz vagy az internethez csatlakozva.
+Az „Internet of Things” kifejezést [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) alkotta meg 1999-ben arra, hogy az érzékelők segítségével összekapcsolják az internetet a fizikai világgal. Azóta ezt a kifejezést minden olyan eszközre használják, amely kölcsönhatásba lép a körülötte lévő fizikai világgal: vagy érzékelőkkel gyűjt adatokat, vagy beavatkozókkal valós interakciókat tesz lehetővé (olyan eszközök, amelyek például bekapcsolnak egy kapcsolót vagy felgyújtanak egy LED-et), és általában más eszközökhöz vagy az internethez kapcsolódnak.
 
-> **Érzékelők** információt gyűjtenek a világból, például sebességet, hőmérsékletet vagy helyzetet mérnek.
+> **Az érzékelők** információkat gyűjtenek a világról, például sebességet, hőmérsékletet vagy helyzetet mérnek.
 >
-> **Aktuátorok** elektromos jeleket alakítanak át valós interakciókká, például kapcsolók aktiválására, fények bekapcsolására, hangok létrehozására vagy vezérlőjelek küldésére más hardvereknek, például egy konnektor bekapcsolására.
+> **A beavatkozók** az elektromos jeleket valós interakciókká alakítják, például kapcsolót működtetnek, felkapcsolják a lámpákat, hangokat adnak ki, vagy vezérlőjeleket küldenek más hardvereknek, például egy konnektor bekapcsolásához.
 
-Az IoT nem csupán eszközöket jelent - magában foglalja a felhőalapú szolgáltatásokat is, amelyek feldolgozhatják az érzékelők adatait, vagy kéréseket küldhetnek az IoT eszközökhöz csatlakoztatott aktuátoroknak. Ide tartoznak azok az eszközök is, amelyek nem rendelkeznek internetkapcsolattal, vagy nincs rá szükségük, ezeket gyakran edge eszközöknek nevezik. Ezek olyan eszközök, amelyek maguk képesek feldolgozni és reagálni az érzékelők adataira, általában a felhőben betanított AI modellek segítségével.
+Az IoT technológiai területe nem csupán eszközökről szól: felhőalapú szolgáltatásokat is magában foglal, amelyek feldolgozhatják az érzékelők adatait, vagy kéréseket küldhetnek az IoT-eszközökhöz kapcsolódó beavatkozóknak. Olyan eszközöket is magában foglal, amelyek nem rendelkeznek internetkapcsolattal, vagy nincs rá szükségük; ezeket gyakran peremeszközöknek nevezik. Ezek az eszközök maguk is képesek feldolgozni az érzékelőadatokat és reagálni rájuk, általában a felhőben betanított MI-modellek segítségével.
 
-Az IoT egy gyorsan növekvő technológiai terület. Becslések szerint 2020 végére 30 milliárd IoT eszköz került telepítésre és csatlakoztatásra az internethez. A jövőre tekintve, 2025-re várhatóan az IoT eszközök közel 80 zettabájt adatot, azaz 80 trillió gigabájtot gyűjtenek majd. Ez rengeteg adat!
+Az IoT gyorsan növekvő technológiai terület. A becslések szerint 2020 végére 30 milliárd IoT-eszközt telepítettek és kapcsoltak az internethez. A jövőre tekintve a becslések szerint 2025-re az IoT-eszközök közel 80 zettabájtnyi, azaz 80 billió gigabájtnyi adatot fognak gyűjteni. Ez rengeteg adat!
 
-![Egy grafikon, amely az aktív IoT eszközök számát mutatja az idő múlásával, növekvő trendet jelezve 2015-ben kevesebb mint 5 milliárdról 2025-ben több mint 30 milliárdra](../../../../../images/connected-iot-devices.svg)
+![Grafikon az aktív IoT-eszközök számáról az idő függvényében: a 2015-ös kevesebb mint 5 milliárdról 2025-re több mint 30 milliárdra emelkedik](../../../../../images/connected-iot-devices.svg)
 
-✅ Végezzen egy kis kutatást: Az IoT eszközök által generált adatok mekkora része kerül ténylegesen felhasználásra, és mennyi vész kárba? Miért hagynak figyelmen kívül ennyi adatot?
+✅ Nézz utána: Az IoT-eszközök által létrehozott adatok mekkora részét használják fel ténylegesen, és mennyi megy veszendőbe? Miért hagynak figyelmen kívül ennyi adatot?
 
-Ez az adat az IoT sikerének kulcsa. Ahhoz, hogy sikeres IoT fejlesztővé válj, meg kell értened, milyen adatokat kell gyűjtened, hogyan gyűjtsd őket, hogyan hozz döntéseket ezek alapján, és hogyan használd fel ezeket a döntéseket a fizikai világgal való interakcióra, ha szükséges.
+Ez az adat az IoT sikerének kulcsa. Ahhoz, hogy sikeres IoT-fejlesztő legyél, meg kell értened, milyen adatokat kell gyűjtened, hogyan gyűjtsd össze őket, hogyan hozz döntéseket ezek alapján, és szükség esetén hogyan használd fel ezeket a döntéseket a fizikai világgal való kölcsönhatásra.
 
-## IoT eszközök
+## IoT-eszközök
 
-Az IoT-ban a **T** a **Things**-re, azaz dolgokra utal - olyan eszközökre, amelyek kölcsönhatásba lépnek a körülöttük lévő fizikai világgal, akár érzékelők által gyűjtött adatok révén, akár aktuátorok segítségével valós interakciókat biztosítva.
+A **T** az IoT-ben a **dolgok** szó rövidítése – olyan eszközökre utal, amelyek érzékelőkkel adatokat gyűjtve vagy beavatkozókkal valós interakciókat lehetővé téve lépnek kölcsönhatásba a körülöttük lévő fizikai világgal.
 
-A gyártási vagy kereskedelmi célú eszközök, például fogyasztói fitneszkövetők vagy ipari gépvezérlők, általában egyedi tervezésűek. Egyedi áramköri lapokat, esetleg egyedi processzorokat használnak, amelyek megfelelnek egy adott feladat igényeinek, legyen az például elég kicsi ahhoz, hogy elférjen egy csuklón, vagy elég strapabíró ahhoz, hogy magas hőmérsékletű, nagy stresszű vagy erős vibrációjú gyári környezetben működjön.
+A gyártási vagy kereskedelmi célú eszközök, például a fogyasztói fitneszkövetők vagy az ipari gépek vezérlői, általában egyedi tervezésűek. Egyedi áramköri lapokat, sőt akár egyedi processzorokat használnak, amelyeket egy adott feladat igényeihez igazítanak, legyen szó arról, hogy elég kicsik legyenek a csuklón való viseléshez, vagy elég strapabíróak ahhoz, hogy magas hőmérsékletű, nagy igénybevételű vagy erős rezgésű gyári környezetben működjenek.
 
-Fejlesztőként, aki IoT-t tanul vagy eszköz prototípust készít, fejlesztői készlettel kell kezdened. Ezek általános célú IoT eszközök, amelyeket fejlesztők számára terveztek, gyakran olyan funkciókkal, amelyek nem lennének jelen egy gyártási eszközön, például külső csatlakozók érzékelők vagy aktuátorok csatlakoztatásához, hibakeresést támogató hardverek, vagy további erőforrások, amelyek felesleges költséget jelentenének nagy gyártási sorozat esetén.
+Ha IoT-t tanulsz, vagy egy eszköz prototípusát készíted, fejlesztői készlettel kell kezdened. Ezek általános célú, fejlesztők számára tervezett IoT-eszközök, amelyek gyakran olyan funkciókkal rendelkeznek, amelyek egy gyártási eszközön nem lennének elérhetők: például külső érintkezőkészlettel érzékelők vagy beavatkozók csatlakoztatásához, hibakeresést segítő hardverrel, illetve olyan további erőforrásokkal, amelyek szükségtelen költséget jelentenének egy nagyobb gyártási sorozatban.
 
-Ezek a fejlesztői készletek általában két kategóriába sorolhatók - mikrokontrollerek és egykártyás számítógépek. Ezeket itt mutatjuk be, és a következő leckében részletesebben is foglalkozunk velük.
+Ezek a fejlesztői készletek általában két kategóriába sorolhatók: mikrokontrollerek és egylapkás számítógépek. Itt bemutatjuk őket, a következő leckében pedig részletesebben is foglalkozunk velük.
 
-> 💁 A telefonodat is tekintheted általános célú IoT eszköznek, beépített érzékelőkkel és aktuátorokkal, amelyek különböző alkalmazások révén különböző módon használják az érzékelőket és aktuátorokat, különböző felhőszolgáltatásokkal együttműködve. Néhány IoT oktatóanyagban még telefonos alkalmazást is használnak IoT eszközként.
+> 💁 A telefonod is tekinthető általános célú IoT-eszköznek, beépített érzékelőkkel és beavatkozókkal, amelyeket különböző alkalmazások eltérő módokon, különböző felhőszolgáltatásokkal használnak. Olyan IoT-oktatóanyagokat is találhatsz, amelyekben egy telefonos alkalmazás szolgál IoT-eszközként.
 
 ### Mikrokontrollerek
 
-A mikrokontroller (MCU, azaz microcontroller unit) egy kis számítógép, amely a következőkből áll:
+A mikrokontroller (más néven MCU, a microcontroller unit rövidítése) egy kis számítógép, amely a következőkből áll:
 
-🧠 Egy vagy több központi feldolgozó egység (CPU) - a mikrokontroller "agya", amely futtatja a programodat
+🧠 Egy vagy több központi feldolgozóegység (CPU) – a mikrokontroller „agya”, amely futtatja a programodat
 
-💾 Memória (RAM és program memória) - ahol a programod, adataid és változóid tárolódnak
+💾 Memória (RAM és programmemória) – itt tárolódik a programod, az adataid és a változóid
 
-🔌 Programozható bemeneti/kimeneti (I/O) csatlakozások - külső perifériák (csatlakoztatott eszközök), például érzékelők és aktuátorok kommunikációjához
+🔌 Programozható bemeneti/kimeneti (I/O) csatlakozások – a külső perifériákkal való kommunikációhoz (csatlakoztatott eszközökkel) például érzékelőkkel és beavatkozókkal
 
-A mikrokontrollerek általában alacsony költségű számítástechnikai eszközök, az egyedi hardverekben használtak átlagos ára körülbelül 0,50 USD, és néhány eszköz ára akár 0,03 USD is lehet. A fejlesztői készletek ára már 4 USD-tól kezdődik, és a funkciók bővítésével növekszik. A [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), egy mikrokontroller fejlesztői készlet a [Seeed Studios](https://www.seeedstudio.com) kínálatából, amely érzékelőkkel, aktuátorokkal, WiFi-vel és képernyővel rendelkezik, körülbelül 30 USD-ba kerül.
+A mikrokontrollerek jellemzően olcsó számítástechnikai eszközök; az egyedi hardverekben használt változatok átlagára körülbelül US$0.50, egyes eszközök pedig akár US$0.03 is lehetnek. A fejlesztői készletek ára akár US$4-től is indulhat, és a költség a további funkciókkal együtt nő. A [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), a Seeed studios által készített mikrokontroller-fejlesztői készlet [Seeed studios](https://www.seeedstudio.com) érzékelőkkel, beavatkozókkal, Wi-Fi-vel és képernyővel, körülbelül ennyibe kerül: US$30.
 
 ![Egy Wio Terminal](../../../../../translated_images/hu/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Az interneten mikrokontrollereket keresve légy óvatos az **MCU** kifejezés keresésével, mivel ez rengeteg találatot hoz a Marvel Cinematic Universe-re, nem pedig mikrokontrollerekre.
+> 💁 Ha mikrokontrollerekre keresel az interneten, ügyelj arra, hogy ne az **MCU** kifejezésre keress, mert így sok találatot kapsz a Marvel Cinematic Universe-ről, nem pedig mikrokontrollerekről.
 
-A mikrokontrollereket arra tervezték, hogy korlátozott számú, nagyon specifikus feladatot végezzenek, nem pedig általános célú számítógépként, mint a PC-k vagy Mac-ek. Kivéve nagyon specifikus eseteket, nem lehet hozzájuk monitort, billentyűzetet és egeret csatlakoztatni, és általános célú feladatokra használni őket.
+A mikrokontrollereket arra tervezték, hogy korlátozott számú, nagyon konkrét feladatot végezzenek, nem pedig általános célú számítógépek legyenek, mint a PC-k vagy a Mac-ek. Néhány nagyon speciális helyzetet kivéve nem csatlakoztathatsz hozzájuk monitort, billentyűzetet és egeret, hogy általános feladatokra használd őket.
 
-A mikrokontroller fejlesztői készletek általában további érzékelőkkel és aktuátorokkal rendelkeznek. A legtöbb lapnak van egy vagy több programozható LED-je, valamint más eszközök, például szabványos csatlakozók további érzékelők vagy aktuátorok hozzáadásához különböző gyártók ökoszisztémájából, vagy beépített érzékelők (általában a legnépszerűbbek, például hőmérséklet-érzékelők). Néhány mikrokontroller beépített vezeték nélküli kapcsolattal, például Bluetooth vagy WiFi-vel rendelkezik, vagy további mikrokontrollerekkel a lapon, hogy hozzáadja ezt a kapcsolatot.
+A mikrokontroller-fejlesztői készletekhez általában további, beépített érzékelők és beavatkozók tartoznak. A legtöbb lapon egy vagy több programozható LED található, valamint más eszközök, például szabványos csatlakozók további érzékelők vagy beavatkozók hozzáadásához a különböző gyártók ökoszisztémáin keresztül, illetve beépített érzékelők (általában a legnépszerűbbek, például a hőmérséklet-érzékelők). Egyes mikrokontrollerek beépített vezeték nélküli kapcsolattal, például Bluetooth- vagy Wi-Fi-kapcsolattal rendelkeznek, másokon pedig további mikrokontrollerek biztosítják ezt a kapcsolatot.
 
 > 💁 A mikrokontrollereket általában C/C++ nyelven programozzák.
 
-### Egykártyás számítógépek
+### Egylapkás számítógépek
 
-Az egykártyás számítógép egy kis számítástechnikai eszköz, amely egy teljes számítógép minden elemét tartalmazza egyetlen kis lapon. Ezek olyan eszközök, amelyek specifikációi közel állnak egy asztali vagy laptop PC-hez vagy Mac-hez, teljes operációs rendszert futtatnak, de kicsik, kevesebb energiát használnak, és lényegesen olcsóbbak.
+Az egylapkás számítógép egy kisméretű számítástechnikai eszköz, amely egy teljes számítógép minden elemét egyetlen kis lapon egyesíti. Ezek az eszközök egy asztali vagy hordozható PC, illetve Mac számítógépéhez hasonló műszaki jellemzőkkel rendelkeznek, teljes operációs rendszert futtatnak, de kicsik, kevesebb energiát fogyasztanak és jóval olcsóbbak.
 
 ![Egy Raspberry Pi 4](../../../../../translated_images/hu/raspberry-pi-4.fd4590d308c3d456.webp)
 
-A Raspberry Pi az egyik legnépszerűbb egykártyás számítógép.
+A Raspberry Pi az egyik legnépszerűbb egylapkás számítógép.
 
-A mikrokontrollerhez hasonlóan az egykártyás számítógépeknek is van CPU-ja, memóriája és bemeneti/kimeneti csatlakozói, de további funkciókkal rendelkeznek, például grafikus chippel, amely lehetővé teszi monitorok csatlakoztatását, audio kimeneteket és USB portokat billentyűzetek, egerek és más szabványos USB eszközök, például webkamerák vagy külső tárolók csatlakoztatásához. A programok SD kártyákon vagy merevlemezeken tárolódnak az operációs rendszerrel együtt, nem pedig a lapba épített memóriachipen.
+A mikrokontrollerekhez hasonlóan az egylapkás számítógépek is rendelkeznek CPU-val, memóriával és bemeneti/kimeneti érintkezőkkel, de további funkcióik is vannak: például grafikus chipjük lehetővé teszi monitorok csatlakoztatását, továbbá hangkimenettel és USB-portokkal is rendelkeznek billentyűzetek, egerek és más szabványos USB-eszközök, például webkamerák vagy külső tárolók csatlakoztatásához. A programokat memóriakártyán vagy merevlemezen, az operációs rendszerrel együtt tárolják, nem pedig a lapra épített memóriachipen.
 
-> 🎓 Az egykártyás számítógépet úgy képzelheted el, mint a PC vagy Mac kisebb, olcsóbb verzióját, amelyen GPIO (általános célú bemeneti/kimeneti) csatlakozók vannak az érzékelőkkel és aktuátorokkal való interakcióhoz.
+> 🎓 Az egylapkás számítógépet úgy képzelheted el, mint annak a PC-nek vagy Macnek egy kisebb, olcsóbb változatát, amelyen ezt olvasod, kiegészítve GPIO (általános célú bemeneti/kimeneti) érintkezőkkel az érzékelőkkel és beavatkozókkal való kommunikációhoz.
 
-Az egykártyás számítógépek teljes értékű számítógépek, így bármilyen nyelven programozhatók. Az IoT eszközöket általában Python nyelven programozzák.
+Az egylapkás számítógépek teljes értékű számítógépek, ezért bármilyen nyelven programozhatók. Az IoT-eszközöket jellemzően Python nyelven programozzák.
 
 ### Hardverválasztás a további leckékhez
 
-A következő leckék mindegyike tartalmaz feladatokat, amelyekben egy IoT eszközt használsz a fizikai világgal való interakcióra és a felhővel való kommunikációra. Minden lecke három eszközválasztási lehetőséget támogat: Arduino (Seeed Studios Wio Terminal használatával), vagy egy egykártyás számítógép, akár fizikai eszköz (Raspberry Pi 4), akár virtuális egykártyás számítógép, amely a PC-d vagy Mac-ed futtatja.
+Az összes további lecke olyan feladatokat tartalmaz, amelyekben egy IoT-eszközzel lépünk kölcsönhatásba a fizikai világgal, és kommunikálunk a felhővel. Minden lecke háromféle eszközválasztást kínál: Arduino (egy Seeed Studios Wio Terminal használatával), vagy egylapkás számítógép, akár fizikai eszköz (egy Raspberry Pi 4) formájában, akár a PC-den vagy Maceden futó virtuális egylapkás számítógépként.
 
-A szükséges hardverről, amely az összes feladat elvégzéséhez szükséges, a [hardver útmutatóban](../../../hardware.md) olvashatsz.
+A feladatok elvégzéséhez szükséges hardverről a következő útmutatóban olvashatsz: [hardverútmutató](../../../hardware.md).
 
-> 💁 Nem szükséges IoT hardvert vásárolnod a feladatok elvégzéséhez, mindent megtehetsz egy virtuális egykártyás számítógép használatával.
+> 💁 A feladatok elvégzéséhez nem kell IoT-hardvert vásárolnod: mindent megtehetsz virtuális egylapkás számítógép használatával.
 
-Melyik hardvert választod, az rajtad múlik - attól függ, hogy mi áll rendelkezésedre otthon vagy az iskolában, és milyen programozási nyelvet ismersz vagy tervezel megtanulni. Mindkét hardverváltozat ugyanazt az érzékelő ökoszisztémát használja, így ha az egyik úton indulsz el, később átválthatsz a másikra anélkül, hogy a készlet nagy részét ki kellene cserélned. A virtuális egykártyás számítógép egy Raspberry Pi tanulásának megfelelője lesz, és a legtöbb kód átváltható a Pi-re, ha végül beszerzel egy eszközt és érzékelőket.
+A választott hardver rajtad múlik: attól függ, hogy mi áll rendelkezésedre otthon vagy az iskolában, és milyen programozási nyelvet ismersz, vagy melyiket szeretnéd megtanulni. Mindkét hardverváltozat ugyanazt az érzékelő-ökoszisztémát használja, ezért ha az egyik úton indulsz el, később áttérhetsz a másikra anélkül, hogy a készleted nagy részét le kellene cserélned. A virtuális egylapkás számítógéppel úgy tanulhatsz, mintha Raspberry Pi-t használnál; a kód nagy része átvihető a Pi-re, ha később beszerzel egy eszközt és érzékelőket.
 
 ### Arduino fejlesztői készlet
 
-Ha érdekel a mikrokontroller fejlesztés, a feladatokat egy Arduino eszközzel végezheted el. Alapvető C/C++ programozási ismeretekre lesz szükséged, mivel a leckék csak az Arduino keretrendszerhez, az érzékelőkhöz és aktuátorokhoz, valamint a felhővel való interakciót biztosító könyvtárakhoz kapcsolódó kódot tanítanak.
+Ha szeretnéd megtanulni a mikrokontroller-fejlesztést, a feladatokat Arduino-eszközön is elvégezheted. Alapszintű C/C++ programozási ismeretekre lesz szükséged, mivel a leckék csak az Arduino-keretrendszerhez, a használt érzékelőkhöz és beavatkozókhoz, valamint a felhővel kommunikáló könyvtárakhoz kapcsolódó kódot tanítják meg.
 
-A feladatokhoz [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) és a [PlatformIO mikrokontroller fejlesztési bővítmény](https://platformio.org) használata szükséges. Ha tapasztalt vagy az Arduino IDE használatában, azt is használhatod, mivel ehhez nem lesznek instrukciók.
+A feladatokhoz a következőt használjuk: [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) a [PlatformIO bővítménnyel mikrokontroller-fejlesztéshez](https://platformio.org). Ha már jártas vagy benne, az Arduino IDE-t is használhatod, de ahhoz nem adunk útmutatást.
 
-### Egykártyás számítógép fejlesztői készlet
+### Egylapkás számítógéphez készült fejlesztői készlet
 
-Ha érdekel az IoT fejlesztés egykártyás számítógépek használatával, a feladatokat Raspberry Pi-vel vagy egy virtuális eszközzel végezheted el, amely a PC-d vagy Mac-ed futtatja.
+Ha egylapkás számítógépek használatával szeretnél IoT-fejlesztést tanulni, a feladatokat Raspberry Pi-en vagy a PC-den, illetve Maceden futó virtuális eszközön is elvégezheted.
 
-Alapvető Python programozási ismeretekre lesz szükséged, mivel a leckék csak az érzékelőkhöz és aktuátorokhoz, valamint a felhővel való interakciót biztosító könyvtárakhoz kapcsolódó kódot tanítanak.
+Alapszintű Python programozási ismeretekre lesz szükséged, mivel a leckék csak a használt érzékelőkhöz és beavatkozókhoz, valamint a felhővel kommunikáló könyvtárakhoz kapcsolódó kódot tanítják meg.
 
-> 💁 Ha szeretnél Python programozást tanulni, nézd meg az alábbi két videósorozatot:
+> 💁 Ha Python programozást szeretnél tanulni, nézd meg a következő két videósorozatot:
 >
 > * [Python kezdőknek](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [További Python kezdőknek](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Még több Python kezdőknek](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-A feladatokhoz [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) használata szükséges.
+A feladatokhoz a következőt használjuk: [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Ha Raspberry Pi-t használsz, futtathatod a Pi-t a Raspberry Pi OS teljes asztali verziójával, és közvetlenül a Pi-n végezheted a kódolást a [Raspberry Pi OS verziójú VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn) használatával, vagy futtathatod a Pi-t fej nélküli eszközként, és a PC-d vagy Mac-ed segítségével kódolhatsz a VS Code [Remote SSH bővítményével](https://code.visualstudio.com
-💁 Ha még nincs eszközöd, nézd meg a [hardver útmutatót](../../../hardware.md), hogy segítsen eldönteni, melyik eszközt fogod használni, és milyen további hardvert kell megvásárolnod. Nem szükséges hardvert vásárolnod, mivel az összes projekt futtatható virtuális hardveren.
-Ezek az utasítások harmadik fél weboldalaira mutató hivatkozásokat tartalmaznak, amelyek a hardverek vagy eszközök készítőitől származnak. Ez azért van, hogy mindig a legfrissebb útmutatásokat használhasd az eszközökhöz és hardverekhez.
+Ha Raspberry Pi-t használsz, a Pi-t a Raspberry Pi OS teljes, asztali változatával is futtathatod, és minden programozást közvetlenül a Pi-en végezhetsz a következővel: [a VS Code Raspberry Pi OS-verziója](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), vagy futtathatod a Pi-t képernyő nélküli eszközként, és a PC-dről vagy Mac-edről programozhatsz VS Code-dal, a következő bővítmény használatával: [Remote SSH bővítmény](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) , amellyel csatlakozhatsz a Pi-hez, és úgy szerkeszthetsz, hibakereshetsz és futtathatsz kódot, mintha közvetlenül azon dolgoznál.
 
-Dolgozd végig a megfelelő útmutatót, hogy beállítsd az eszközödet, és készíts egy "Hello World" projektet. Ez lesz az első lépés egy IoT éjszakai fény létrehozásában, amelyet a kezdő szakasz négy leckéje során fogsz elkészíteni.
+Ha a virtuális eszközt választod, közvetlenül a számítógépeden programozol. Az érzékelők és beavatkozók elérése helyett egy eszköz segítségével szimulálod ezt a hardvert: megadhatod az érzékelők által szolgáltatott értékeket, a beavatkozók eredményeit pedig a képernyőn láthatod.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Egylapkás számítógép - Raspberry Pi](pi.md)
-* [Egylapkás számítógép - Virtuális eszköz](virtual-device.md)
+## Az eszköz beállítása
 
-✅ Az Arduino és az egylapkás számítógépek esetében is a VS Code-ot fogod használni. Ha még nem használtad korábban, olvass róla többet a [VS Code weboldalán](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Mielőtt elkezdenéd programozni az IoT-eszközödet, el kell végezned néhány beállítást. Az alábbi, eszközödnek megfelelő útmutatót követve végezd el őket.
+
+> 💁 Ha még nincs eszközöd, olvasd el a [hardverútmutatót](../../../hardware.md) hogy segítsen eldönteni, melyik eszközt fogod használni, és milyen további hardvert kell beszerezned. Nem szükséges hardvert vásárolnod, mivel minden projekt virtuális hardveren is futtatható.
+
+Ezek az útmutatók külső webhelyekre mutató hivatkozásokat tartalmaznak; ezek az általad használt hardverek vagy eszközök készítőinek oldalaira vezetnek. Így biztosítható, hogy mindig a legfrissebb útmutatásokat használd az egyes eszközökhöz és hardverekhez.
+
+Kövesd a megfelelő útmutatót az eszközöd beállításához, és készítsd el az „Hello World” projektet. Ez lesz az első lépés az IoT-éjjeli lámpa elkészítéséhez az első lépésekre szánt rész négy leckéje során.
+
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Egylapkás számítógép – Raspberry Pi](pi.md)
+* [Egylapkás számítógép – virtuális eszköz](virtual-device.md)
+
+✅ Az Arduino és az egylapkás számítógépek használatához is VS Code-ot fogsz használni. Ha még nem használtad, olvass róla többet a [VS Code webhelyén](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Az IoT alkalmazásai
 
-Az IoT számos felhasználási területet ölel fel, néhány szélesebb kategóriába sorolva:
+Az IoT számos felhasználási területet lefed, néhány tágabb csoportba sorolva:
 
 * Fogyasztói IoT
 * Kereskedelmi IoT
 * Ipari IoT
-* Infrastruktúra IoT
+* Infrastrukturális IoT
 
-✅ Végezz egy kis kutatást: Az alább leírt területek mindegyikéhez találj egy konkrét példát, amelyet a szöveg nem említ.
+✅ Végezz egy kis kutatást: Az alább ismertetett területek mindegyikéhez keress egy konkrét példát, amely nem szerepel a szövegben.
 
 ### Fogyasztói IoT
 
-A fogyasztói IoT olyan IoT eszközökre utal, amelyeket a fogyasztók vásárolnak és otthonukban használnak. Néhány ilyen eszköz rendkívül hasznos, például okoshangszórók, okos fűtési rendszerek és robotporszívók. Mások hasznossága megkérdőjelezhető, például hangvezérelt csapok, amelyeket nem lehet kikapcsolni, ha a hangvezérlés nem hallja a futó víz zaját.
+A fogyasztói IoT azokat az IoT-eszközöket jelenti, amelyeket a fogyasztók megvásárolnak és otthonukban használnak. Ezek közül némelyik rendkívül hasznos, például az okoshangszórók, az intelligens fűtési rendszerek és a robotporszívók. Más eszközök hasznossága megkérdőjelezhető, például a hangvezérelt csapok, amelyeket aztán nem lehet elzárni, mert a folyó víz hangja mellett nem hallják a hangvezérlést.
 
-A fogyasztói IoT eszközök lehetővé teszik az emberek számára, hogy többet érjenek el környezetükben, különösen az 1 milliárd fogyatékossággal élő ember számára. A robotporszívók tiszta padlót biztosíthatnak azoknak, akik mozgáskorlátozottak és nem tudnak maguk porszívózni, a hangvezérelt sütők lehetővé teszik a gyengénlátó vagy motorikus problémákkal küzdő emberek számára, hogy csak hangjukkal melegítsék fel a sütőjüket, az egészségügyi monitorok pedig lehetővé teszik a betegek számára, hogy krónikus állapotukat rendszeresebb és részletesebb frissítésekkel kövessék nyomon. Ezek az eszközök annyira elterjedtek, hogy még a kisgyerekek is használják őket napi szinten, például a COVID-járvány alatt virtuális oktatásban részt vevő diákok okosotthoni eszközökön állítanak be időzítőket, hogy nyomon kövessék iskolai feladataikat, vagy riasztásokat állítsanak be a közelgő órákra.
+A fogyasztói IoT-eszközök segítenek az embereknek többet elérni a környezetükben, különösen annak az 1 milliárd embernek, aki valamilyen fogyatékossággal él. A robotporszívók tiszta padlót biztosíthatnak azoknak, akik mozgásukban korlátozottak, és nem tudnak maguk porszívózni; a hangvezérelt sütők lehetővé teszik a korlátozott látással vagy mozgáskoordinációval élőknek, hogy pusztán a hangjukkal fűtsék fel a sütőt; az egészségügyi monitorok pedig lehetővé teszik a betegeknek, hogy krónikus betegségeiket rendszeresebb és részletesebb frissítések segítségével maguk kövessék nyomon. Ezek az eszközök annyira elterjedtek, hogy már a kisgyerekek is használják őket a mindennapjaik részeként. Például a COVID-járvány alatti online oktatás során a diákok okosotthon-eszközökön állítottak be időzítőket az iskolai feladataik nyomon követésére, vagy ébresztéseket a közelgő tanórákra való emlékeztetéshez.
 
-✅ Milyen fogyasztói IoT eszközök vannak nálad vagy az otthonodban?
+✅ Milyen fogyasztói IoT-eszközök vannak nálad vagy az otthonodban?
 
 ### Kereskedelmi IoT
 
-A kereskedelmi IoT az IoT munkahelyi használatát foglalja magában. Egy irodai környezetben lehetnek jelenlétérzékelők és mozgásérzékelők, amelyek a világítást és a fűtést kezelik, hogy csak akkor legyenek bekapcsolva, amikor szükséges, csökkentve ezzel a költségeket és a szén-dioxid-kibocsátást. Egy gyárban az IoT eszközök biztonsági veszélyeket figyelhetnek, például azt, hogy a dolgozók nem viselnek védősisakot, vagy hogy a zajszint elérte a veszélyes szintet. A kiskereskedelemben az IoT eszközök mérhetik a hűtőtárolók hőmérsékletét, figyelmeztetve a bolt tulajdonosát, ha egy hűtő vagy fagyasztó a szükséges hőmérsékleti tartományon kívül esik, vagy figyelhetik a polcokon lévő árukat, hogy irányítsák az alkalmazottakat az eladott termékek pótlására. A közlekedési ipar egyre inkább támaszkodik az IoT-ra, hogy figyelje a járművek helyzetét, nyomon kövesse az úton megtett kilométereket az úthasználati díjhoz, ellenőrizze a sofőrök munkaidejét és pihenési szabályainak betartását, vagy értesítse a személyzetet, amikor egy jármű közeledik egy telephelyhez, hogy felkészüljenek a rakodásra vagy kirakodásra.
+A kereskedelmi IoT az IoT munkahelyi használatát foglalja magában. Irodai környezetben jelenlétérzékelők és mozgásérzékelők szabályozhatják a világítást és a fűtést, hogy azok csak akkor működjenek, amikor szükség van rájuk; ez csökkenti a költségeket és a szén-dioxid-kibocsátást. Egy gyárban az IoT-eszközök figyelmeztethetnek a biztonsági kockázatokra, például arra, ha a dolgozók nem viselnek védősisakot, vagy ha a zajszint veszélyesen magas. A kiskereskedelemben az IoT-eszközök mérhetik a hűtőtárolók hőmérsékletét, és értesíthetik az üzlet tulajdonosát, ha egy hűtő vagy fagyasztó hőmérséklete kívül esik az előírt tartományon. A polcokon lévő termékeket is figyelhetik, és jelezhetik a dolgozóknak, ha pótolni kell az eladott árut. A közlekedési ágazat egyre inkább az IoT-re támaszkodik a járművek helyzetének követésében, a közúthasználati díjak kiszámításához szükséges kilométeradatok rögzítésében, a vezetési idő és a pihenőidők betartásának nyomon követésében, illetve annak jelzésében, ha egy jármű a telephelyhez közeledik, hogy elő lehessen készülni a rakodásra vagy a kirakodásra.
 
-✅ Milyen kereskedelmi IoT eszközök vannak az iskoládban vagy munkahelyeden?
+✅ Milyen kereskedelmi IoT-eszközök vannak az iskoládban vagy a munkahelyeden?
 
 ### Ipari IoT (IIoT)
 
-Az ipari IoT, vagy IIoT, az IoT eszközök használatát jelenti a gépek nagy léptékű irányítására és kezelésére. Ez számos felhasználási területet ölel fel, a gyáraktól a digitális mezőgazdaságig.
+Az ipari IoT, vagyis az IIoT, IoT-eszközök használata gépek nagyléptékű vezérlésére és irányítására. Az alkalmazási területek széles skáláját öleli fel, a gyáraktól a digitális mezőgazdaságig.
 
-A gyárak számos különböző módon használják az IoT eszközöket. A gépeket több érzékelővel lehet monitorozni, amelyek olyan adatokat gyűjtenek, mint a hőmérséklet, a rezgés és a forgási sebesség. Ezeket az adatokat figyelemmel lehet kísérni, hogy a gépet leállítsák, ha bizonyos tűréshatárokon kívül esik - például túlmelegszik, és ezért leállítják. Az adatokat idővel össze lehet gyűjteni és elemezni, hogy előrejelző karbantartást végezzenek, ahol az AI modellek elemzik az adatokat, amelyek egy meghibásodás előtt keletkeztek, és ezt felhasználják más meghibásodások előrejelzésére, mielőtt azok bekövetkeznének.
+A gyárak sokféleképpen használnak IoT-eszközöket. A gépeket több érzékelővel is meg lehet figyelni, hogy olyan adatokat kövessünk nyomon, mint a hőmérséklet, a rezgés és a forgási sebesség. Ezeket az adatokat folyamatosan ellenőrizve le lehet állítani a gépet, ha az túllép bizonyos határértékeket – például ha túlságosan felforrósodik. Az adatokat idővel össze is lehet gyűjteni és elemezni a prediktív karbantartás érdekében: a mesterséges intelligencián alapuló modellek megvizsgálják a meghibásodást megelőző adatokat, és ezek alapján előre jelezhetik a további meghibásodásokat, még mielőtt bekövetkeznének.
 
-A digitális mezőgazdaság kulcsfontosságú, ha a bolygónak el kell látnia a növekvő népességet, különösen annak a 2 milliárd embernek, akik 500 millió háztartásban önellátó gazdálkodásból élnek. A digitális mezőgazdaság néhány dolláros érzékelőktől hatalmas kereskedelmi rendszerekig terjedhet. Egy gazda kezdheti a hőmérséklet monitorozásával, és a [növekedési foknapok](https://wikipedia.org/wiki/Growing_degree-day) segítségével megjósolhatja, mikor lesz egy termés betakarításra kész. Talajnedvesség-érzékelőket csatlakoztathat automatizált öntözőrendszerekhez, hogy növényeinek annyi vizet adjon, amennyire szükségük van, de ne többet, hogy biztosítsa, hogy termései ne száradjanak ki, miközben nem pazarolja a vizet. A gazdák még tovább mennek, és drónokat, műholdas adatokat és AI-t használnak, hogy hatalmas területeken figyeljék a növények növekedését, betegségeit és a talaj minőségét.
+A digitális mezőgazdaság fontos szerepet játszik abban, hogy a bolygó el tudja látni növekvő népességét, különösen annak a 2 milliárd embernek az esetében, akik 500 millió háztartásban élnek, és akik [önellátó gazdálkodásból élnek](https://wikipedia.org/wiki/Subsistence_agriculture). A digitális mezőgazdaság néhány dollárba kerülő, egyszerű érzékelőktől a hatalmas, kereskedelmi rendszerekig terjedhet. A gazdálkodó kezdheti a hőmérséklet figyelésével, és a [hőösszeg](https://wikipedia.org/wiki/Growing_degree-day) segítségével megjósolhatja, mikor lesz betakarítható a termény. A talajnedvesség mérését automatizált öntözőrendszerekhez kapcsolhatja, hogy a növények pontosan annyi vizet kapjanak, amennyire szükségük van: ne száradjanak ki, de vízpazarlás se történjen. A gazdálkodók ennél is tovább mennek: drónok, műholdas adatok és mesterséges intelligencia segítségével hatalmas földterületeken követik nyomon a termények növekedését, a betegségeket és a talaj minőségét.
 
-✅ Milyen más IoT eszközök segíthetnék a gazdákat?
+✅ Milyen más IoT-eszközök segíthetnék a gazdálkodókat?
 
-### Infrastruktúra IoT
+### Infrastrukturális IoT
 
-Az infrastruktúra IoT a helyi és globális infrastruktúra monitorozását és irányítását jelenti, amelyet az emberek nap mint nap használnak.
+Az infrastrukturális IoT az emberek által mindennap használt helyi és globális infrastruktúra megfigyelését és vezérlését jelenti.
 
-[Okos városok](https://wikipedia.org/wiki/Smart_city) olyan városi területek, amelyek IoT eszközöket használnak, hogy adatokat gyűjtsenek a városról, és ezeket az adatokat felhasználják a város működésének javítására. Ezeket a városokat általában helyi kormányzatok, akadémiai intézmények és helyi vállalkozások együttműködésével irányítják, és olyan dolgokat követnek nyomon és kezelnek, mint a közlekedés, parkolás és szennyezés. Például Koppenhágában, Dániában a levegőszennyezés fontos a helyi lakosok számára, ezért azt mérik, és az adatokat arra használják, hogy információt nyújtsanak a legtisztább kerékpáros és futó útvonalakról.
+[Okosvárosok](https://wikipedia.org/wiki/Smart_city) olyan városi területek, amelyek IoT-eszközökkel gyűjtenek adatokat a városról, majd ezeket felhasználják a város működésének javítására. Ezeket a városokat általában a helyi önkormányzatok, az akadémiai szféra és a helyi vállalkozások együttműködésével irányítják; a közlekedéstől a parkoláson át a légszennyezésig számos területet követnek nyomon és kezelnek. Koppenhágában, Dániában például fontos kérdés a helyi lakosok számára a légszennyezés, ezért mérik, és az adatokat a legtisztább kerékpáros és kocogóútvonalak megadására használják.
 
-[Okos elektromos hálózatok](https://wikipedia.org/wiki/Smart_grid) lehetővé teszik a villamosenergia-igény jobb elemzését azáltal, hogy adatokat gyűjtenek az egyes otthonok szintjén. Ezek az adatok országos szinten irányíthatják a döntéseket, például hogy hol építsenek új erőműveket, és személyes szinten is, például betekintést nyújtanak a felhasználóknak abba, hogy mennyi energiát használnak, mikor használják, és még javaslatokat is adhatnak a költségek csökkentésére, például az elektromos autók éjszakai töltésére.
+[Intelligens villamosenergia-hálózatok](https://wikipedia.org/wiki/Smart_grid) lehetővé teszik a villamosenergia-igény jobb elemzését azáltal, hogy az egyes háztartások szintjén gyűjtenek adatokat a fogyasztásról. Ezek az adatok országos szintű döntéseket is segíthetnek, például azt, hogy hol épüljenek új erőművek. Egyéni szinten pedig betekintést nyújtanak a felhasználóknak abba, hogy mennyi áramot fogyasztanak, mikor használják, sőt arra is javaslatot tehetnek, hogyan csökkentsék a költségeiket, például az elektromos autók éjszakai töltésével.
 
-✅ Ha IoT eszközöket adhatnál hozzá, hogy bármit mérjenek ott, ahol élsz, mit mérnél?
+✅ Ha IoT-eszközökkel bármit megmérhetnél ott, ahol élsz, mi lenne az?
 
-## Példák IoT eszközökre, amelyek körülötted lehetnek
+## Példák a környezetedben található IoT-eszközökre
 
-Meglepődnél, hogy mennyi IoT eszköz van körülötted. Én otthonról írom ezt, és a következő eszközök vannak csatlakoztatva az internethez, okos funkciókkal, például alkalmazásvezérléssel, hangvezérléssel vagy azzal a képességgel, hogy adatokat küldjenek nekem a telefonomra:
+Meglepődnél, mennyi IoT-eszköz vesz körül. Most otthonról írok, és az alábbi eszközök csatlakoznak az internethez olyan okosfunkciókkal, mint az alkalmazásból vagy hanggal történő vezérlés, illetve az, hogy adatokat küldhetnek nekem a telefonomra:
 
 * Több okoshangszóró
 * Hűtőszekrény, mosogatógép, sütő és mikrohullámú sütő
-* Napelemekhez kapcsolódó elektromos monitor
-* Okos konnektorok
+* Napelemes rendszerhez csatlakozó áramfogyasztás-mérő
+* Okoskonnektorok
 * Videós kapucsengő és biztonsági kamerák
-* Okos termosztát több okos szobai érzékelővel
-* Garázskapu nyitó
-* Otthoni szórakoztató rendszerek és hangvezérelt TV-k
+* Okostermosztát több okos szobai érzékelővel
+* Garázskapu-nyitó
+* Otthoni szórakoztatóelektronikai rendszerek és hangvezérelt tévék
 * Világítás
-* Fitnesz- és egészségügyi nyomkövetők
+* Fitnesz- és egészségkövetők
 
-Ezek az eszközök mind érzékelőkkel és/vagy működtetőkkel rendelkeznek, és kommunikálnak az internettel. A telefonomról meg tudom mondani, hogy nyitva van-e a garázskapum, és megkérhetem az okoshangszórómat, hogy zárja be. Beállíthatok időzítőt is, hogy ha éjszaka még nyitva van, automatikusan bezáródjon. Amikor a kapucsengőm cseng, a telefonomról láthatom, ki van ott, bárhol is vagyok a világban, és beszélhetek velük a kapucsengőbe épített hangszórón és mikrofonon keresztül. Nyomon követhetem a vércukorszintemet, a szívritmusomat és az alvási mintáimat, keresve az adatmintákat, hogy javítsam az egészségemet. A világítást a felhőn keresztül vezérelhetem, és sötétben ülök, amikor az internetkapcsolatom megszakad.
+Az ilyen típusú eszközök mindegyike érzékelőkkel és/vagy működtetőelemekkel rendelkezik, és kommunikál az internettel. A telefonomról ellenőrizhetem, hogy nyitva van-e a garázskapu, és megkérhetem az okoshangszórómat, hogy csukja be. Időzítőt is beállíthatok rajta, hogy éjszaka automatikusan bezáródjon, ha még nyitva van. Amikor megszólal a kapucsengőm, bárhol is legyek a világon, megnézhetem a telefonomon, ki áll az ajtó előtt, és a csengőbe épített hangszóró és mikrofon segítségével beszélhetek is vele. Nyomon követhetem a vércukorszintemet, a pulzusomat és az alvási szokásaimat, az adatok mintázatait keresve, hogy javítsak az egészségemen. A felhőn keresztül vezérelhetem a világítást, és sötétben ülhetek, ha megszakad az internetkapcsolatom.
 
 ---
 
 ## 🚀 Kihívás
 
-Sorolj fel minél több IoT eszközt, amely az otthonodban, iskoládban vagy munkahelyeden található - lehet, hogy több van, mint gondolnád!
+Sorolj fel minél több IoT-eszközt, amely az otthonodban, az iskoládban vagy a munkahelyeden található – lehet, hogy több van, mint gondolnád!!
 
-## Előadás utáni kvíz
+## Óra utáni kvíz
 
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Óra utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Olvass utána a fogyasztói IoT projektek előnyeinek és kudarcainak. Nézz utána híroldalakon olyan cikkeknek, amelyek a problémákról szólnak, például adatvédelmi kérdésekről, hardverproblémákról vagy a kapcsolódás hiányából eredő problémákról.
+Olvass a fogyasztói IoT-projektek előnyeiről és kudarcairól. Nézz utána a híroldalakon, mi történik, amikor valami balul sül el, például adatvédelmi problémák, hardverhibák vagy a kapcsolat hiányából adódó gondok esetén.
 
 Néhány példa:
 
-* Nézd meg a Twitter fiókot **[Internet of Sh*t](https://twitter.com/internetofshit)** *(figyelmeztetés: trágár nyelvezet)*, ahol jó példákat találsz a fogyasztói IoT kudarcaira.
-* [c|net - Az Apple Watch megmentette az életem: 5 ember osztja meg történetét](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT technikus bűnösnek vallja magát, mert éveken át kémkedett ügyfelek kameráin keresztül](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(figyelmeztetés: nem beleegyezésen alapuló kukkolás)*
+* Nézd meg a Twitter-fiókot: **[Internet of Sh*t](https://twitter.com/internetofshit)** *(figyelem: trágár nyelvezet)* jó példákat találsz benne a fogyasztói IoT kudarcaira.
+* [C|NET – Az Apple Watchom megmentette az életemet: 5 ember osztja meg a történetét](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [C|NET – Az ADT technikusa bűnösnek vallja magát, amiért éveken át kémkedett az ügyfelek kameraképein](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(figyelmeztetés: beleegyezés nélküli kukkolás)*
 
 ## Feladat
 
-[Vizsgálj meg egy IoT projektet](assignment.md)
+[Vizsgálj meg egy IoT-projektet](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

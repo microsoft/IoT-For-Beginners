@@ -1,10 +1,10 @@
 # Điều khiển đèn ngủ qua Internet - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ đăng ký nhận các lệnh được gửi từ một MQTT broker đến Wio Terminal của bạn.
+Trong phần này của bài học, bạn sẽ đăng ký nhận các lệnh được gửi từ một MQTT broker đến Wio Terminal của mình.
 
 ## Đăng ký nhận lệnh
 
-Bước tiếp theo là đăng ký nhận các lệnh được gửi từ MQTT broker và phản hồi lại chúng.
+Bước tiếp theo là đăng ký nhận các lệnh được gửi từ MQTT broker và phản hồi các lệnh đó.
 
 ### Nhiệm vụ
 
@@ -12,21 +12,21 @@ Bước tiếp theo là đăng ký nhận các lệnh được gửi từ MQTT b
 
 1. Mở dự án đèn ngủ trong VS Code.
 
-1. Thêm đoạn mã sau vào cuối tệp `config.h` để định nghĩa tên chủ đề cho các lệnh:
+1. Thêm đoạn mã sau vào cuối tệp `config.h` để xác định tên chủ đề cho các lệnh:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` là chủ đề mà thiết bị sẽ đăng ký để nhận các lệnh điều khiển LED.
+    Tên `SERVER_COMMAND_TOPIC` là chủ đề mà thiết bị sẽ đăng ký nhận để nhận các lệnh điều khiển LED.
 
-1. Thêm dòng sau vào cuối hàm `reconnectMQTTClient` để đăng ký chủ đề lệnh khi MQTT client được kết nối lại:
+1. Thêm dòng sau vào cuối hàm `reconnectMQTTClient` để đăng ký nhận chủ đề lệnh khi MQTT client kết nối lại:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Thêm đoạn mã sau bên dưới hàm `reconnectMQTTClient`.
+1. Thêm đoạn mã sau bên dưới hàm `reconnectMQTTClient` .
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Bước tiếp theo là đăng ký nhận các lệnh được gửi từ MQTT b
     }
     ```
 
-    Hàm này sẽ là callback mà MQTT client gọi khi nhận được một tin nhắn từ server.
+    Hàm này sẽ là hàm callback mà MQTT client gọi khi nhận được tin nhắn từ máy chủ.
 
-    Tin nhắn được nhận dưới dạng một mảng các số nguyên 8-bit không dấu, vì vậy cần được chuyển đổi thành mảng ký tự để xử lý như văn bản.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Tin nhắn chứa một tài liệu JSON và được giải mã bằng thư viện ArduinoJson. Thuộc tính `led_on` của tài liệu JSON được đọc, và tùy thuộc vào giá trị, LED sẽ được bật hoặc tắt.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Thêm đoạn mã sau vào hàm `createMQTTClient`:
+1. Thêm đoạn mã sau vào hàm `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Đoạn mã này thiết lập `clientCallback` làm callback được gọi khi một tin nhắn được nhận từ MQTT broker.
+    Đoạn mã này đặt `clientCallback` làm hàm callback được gọi khi nhận được tin nhắn từ MQTT broker.
 
-    > 💁 Trình xử lý `clientCallback` được gọi cho tất cả các chủ đề đã đăng ký. Nếu sau này bạn viết mã để lắng nghe nhiều chủ đề, bạn có thể lấy chủ đề mà tin nhắn được gửi đến từ tham số `topic` được truyền vào hàm callback.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Tải mã lên Wio Terminal của bạn và sử dụng Serial Monitor để xem mức độ ánh sáng được gửi đến MQTT broker.
+1. Tải mã lên Wio Terminal và dùng Serial Monitor để xem các mức ánh sáng được gửi đến MQTT broker.
 
-1. Điều chỉnh mức độ ánh sáng được phát hiện bởi thiết bị vật lý hoặc thiết bị ảo của bạn. Bạn sẽ thấy các tin nhắn được nhận và các lệnh được gửi trong terminal. Bạn cũng sẽ thấy LED được bật và tắt tùy thuộc vào mức độ ánh sáng.
+1. Điều chỉnh các mức ánh sáng được thiết bị thực hoặc ảo của bạn phát hiện. Bạn sẽ thấy các tin nhắn được nhận và các lệnh được gửi trong terminal. Bạn cũng sẽ thấy LED bật và tắt tùy theo mức ánh sáng.
 
-> 💁 Bạn có thể tìm đoạn mã này trong thư mục [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) .
 
-😀 Bạn đã thành công lập trình thiết bị của mình để phản hồi các lệnh từ một MQTT broker.
+😀 Bạn đã lập trình thành công thiết bị của mình để phản hồi các lệnh từ MQTT broker.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

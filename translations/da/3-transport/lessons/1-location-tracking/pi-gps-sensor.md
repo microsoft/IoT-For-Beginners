@@ -1,20 +1,20 @@
-# Læs GPS-data - Raspberry Pi
+# Læs GPS-data – Raspberry Pi
 
-I denne del af lektionen vil du tilføje en GPS-sensor til din Raspberry Pi og læse værdier fra den.
+I denne del af lektionen tilføjer du en GPS-sensor til din Raspberry Pi og aflæser værdier fra den.
 
 ## Hardware
 
-Raspberry Pi'en har brug for en GPS-sensor.
+Raspberry Pi skal bruge en GPS-sensor.
 
-Den sensor, du skal bruge, er en [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Denne sensor kan forbinde til flere GPS-systemer for en hurtig og præcis positionering. Sensoren består af to dele - sensorens kerneelektronik og en ekstern antenne, der er forbundet med en tynd ledning for at opfange radiosignaler fra satellitterne.
+Den sensor, du skal bruge, er en [Grove GPS Air530-sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Denne sensor kan oprette forbindelse til flere GPS-systemer, så den hurtigt og præcist kan bestemme sin position. Sensoren består af 2 dele – selve sensorens elektronik og en ekstern antenne, der er forbundet med en tynd ledning for at opfange radiobølgerne fra satellitterne.
 
 Dette er en UART-sensor, så den sender GPS-data via UART.
 
 ## Tilslut GPS-sensoren
 
-Grove GPS-sensoren kan tilsluttes Raspberry Pi'en.
+Grove GPS-sensoren kan tilsluttes Raspberry Pi.
 
-### Opgave - tilslut GPS-sensoren
+### Opgave – tilslut GPS-sensoren
 
 Tilslut GPS-sensoren.
 
@@ -22,39 +22,39 @@ Tilslut GPS-sensoren.
 
 1. Sæt den ene ende af et Grove-kabel i stikket på GPS-sensoren. Det kan kun sættes i på én måde.
 
-1. Med Raspberry Pi'en slukket, tilslut den anden ende af Grove-kablet til UART-stikket markeret **UART** på Grove Base-hatten, der er tilsluttet Pi'en. Dette stik er placeret på den midterste række, på siden tættest på SD-kortslottet, i den modsatte ende af USB-portene og ethernet-stikket.
+1. Mens Raspberry Pi er slukket, skal du tilslutte den anden ende af Grove-kablet til UART-stikket mærket **UART** på Grove Base Hat, der er monteret på Pi. Dette stik sidder i den midterste række på den side, der er nærmest SD-kortpladsen, i den modsatte ende af USB-portene og Ethernet-stikket.
 
     ![Grove GPS-sensoren tilsluttet UART-stikket](../../../../../translated_images/da/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Placer GPS-sensoren, så den tilkoblede antenne har udsyn til himlen - ideelt set ved et åbent vindue eller udenfor. Det er lettere at få et klart signal uden forhindringer foran antennen.
+1. Placer GPS-sensoren, så den tilhørende antenne har frit udsyn til himlen – helst ved siden af et åbent vindue eller udenfor. Det er lettere at få et klart signal, når der ikke er noget i vejen for antennen.
 
 ## Programmer GPS-sensoren
 
-Raspberry Pi'en kan nu programmeres til at bruge den tilsluttede GPS-sensor.
+Nu kan Raspberry Pi programmeres til at bruge den tilsluttede GPS-sensor.
 
-### Opgave - programmer GPS-sensoren
+### Opgave – programmer GPS-sensoren
 
 Programmer enheden.
 
-1. Tænd for Pi'en og vent, indtil den er startet op.
+1. Tænd Pi, og vent på, at den starter
 
-1. GPS-sensoren har 2 LED'er - en blå LED, der blinker, når data overføres, og en grøn LED, der blinker hvert sekund, når den modtager data fra satellitter. Sørg for, at den blå LED blinker, når du tænder Pi'en. Efter et par minutter vil den grønne LED begynde at blinke - hvis ikke, kan det være nødvendigt at flytte antennen.
+1. GPS-sensoren har 2 LED'er – en blå LED, der blinker, når der sendes data, og en grøn LED, der blinker hvert sekund, når der modtages data fra satellitter. Sørg for, at den blå LED blinker, når du tænder Pi. Efter nogle minutter begynder den grønne LED at blinke. Hvis ikke, skal du muligvis flytte antennen.
 
-1. Start VS Code, enten direkte på Pi'en eller ved at forbinde via Remote SSH-udvidelsen.
+1. Start VS Code, enten direkte på Pi eller ved at oprette forbindelse via udvidelsen Remote SSH.
 
-    > ⚠️ Du kan finde [instruktionerne til opsætning og start af VS Code i lektion 1, hvis det er nødvendigt](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Du kan eventuelt se [vejledningen til opsætning og start af VS Code i lektion 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Med nyere versioner af Raspberry Pi, der understøtter Bluetooth, er der en konflikt mellem den serielle port, der bruges til Bluetooth, og den, der bruges af Grove UART-porten. For at løse dette skal du gøre følgende:
+1. På nyere versioner af Raspberry Pi, der understøtter Bluetooth, er der en konflikt mellem den serielle port, der bruges til Bluetooth, og den, der bruges af Grove UART-porten. Gør følgende for at løse problemet:
 
-    1. Fra VS Code-terminalen skal du redigere filen `/boot/config.txt` ved hjælp af `nano`, en indbygget terminalteksteditor, med følgende kommando:
+    1. Rediger filen `/boot/config.txt` ved hjælp af `nano`, et indbygget tekstredigeringsprogram til terminalen, med følgende kommando:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Denne fil kan ikke redigeres i VS Code, da du skal bruge `sudo`-rettigheder, en forhøjet tilladelse. VS Code kører ikke med denne tilladelse.
+        > Denne fil kan ikke redigeres i VS Code, da du skal redigere den med `sudo` rettigheder, dvs. forhøjede tilladelser. VS Code kører ikke med disse tilladelser.
 
-    1. Brug piletasterne til at navigere til slutningen af filen, og kopier derefter koden nedenfor og indsæt den i slutningen af filen:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,45 +62,45 @@ Programmer enheden.
         enable_uart=1
         ```
 
-        Du kan indsætte ved at bruge de normale tastaturgenveje for din enhed (`Ctrl+v` på Windows, Linux eller Raspberry Pi OS, `Cmd+v` på macOS).
+        Du kan indsætte tekst med de sædvanlige tastaturgenveje på din enhed (`Ctrl+v` på Windows, Linux eller Raspberry Pi OS `Cmd+v` på macOS).
 
-    1. Gem filen og afslut nano ved at trykke på `Ctrl+x`. Tryk på `y`, når du bliver spurgt, om du vil gemme den ændrede buffer, og tryk derefter på `enter` for at bekræfte, at du vil overskrive `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Hvis du laver en fejl, kan du afslutte uden at gemme og derefter gentage disse trin.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Rediger filen `/boot/cmdline.txt` i nano med følgende kommando:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Denne fil indeholder en række nøgle/værdi-par adskilt af mellemrum. Fjern eventuelle nøgle/værdi-par for nøglen `console`. De vil sandsynligvis se sådan ud:
+    1. Denne fil indeholder en række nøgle/-værdipar adskilt af mellemrum. Fjern alle nøgle/-værdipar for nøglen `console`. De ser sandsynligvis nogenlunde sådan ud:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Du kan navigere til disse poster ved hjælp af piletasterne og derefter slette dem ved hjælp af de normale `del`- eller `backspace`-taster.
+        Du kan navigere til disse poster med piletasterne og derefter slette dem med de sædvanlige `del` - eller `backspace` -taster.
 
-        For eksempel, hvis din oprindelige fil ser sådan ud:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        Den nye version vil være:
+        Den nye version vil se sådan ud:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Følg ovenstående trin for at gemme denne fil og afslutte nano.
+    1. Følg trinnene ovenfor for at gemme denne fil og afslutte nano
 
-    1. Genstart din Pi, og forbind derefter igen i VS Code, når Pi'en er genstartet.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Fra terminalen skal du oprette en ny mappe i `pi`-brugerens hjemmemappe kaldet `gps-sensor`. Opret en fil i denne mappe kaldet `app.py`.
+1. Opret en ny mappe i brugerens hjemmemappe `pi` med navnet `gps-sensor`. Opret en fil i denne mappe med navnet `app.py`.
 
-1. Åbn denne mappe i VS Code.
+1. Åbn denne mappe i VS Code
 
 1. GPS-modulet sender UART-data via en seriel port. Installer `pyserial` Pip-pakken for at kommunikere med den serielle port fra din Python-kode:
 
@@ -108,7 +108,7 @@ Programmer enheden.
     pip3 install pyserial
     ```
 
-1. Tilføj følgende kode til din `app.py`-fil:
+1. Tilføj følgende kode til din `app.py` fil:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Programmer enheden.
         time.sleep(1)
     ```
 
-    Denne kode importerer `serial`-modulet fra `pyserial` Pip-pakken. Den opretter derefter forbindelse til den serielle port `/dev/ttyAMA0` - dette er adressen på den serielle port, som Grove Pi Base Hat bruger til sin UART-port. Den rydder derefter eventuelle eksisterende data fra denne serielle forbindelse.
+    Denne kode importerer `serial` -modulet fra `pyserial` Pip-pakken. Derefter oprettes forbindelse til den `/dev/ttyAMA0` serielle port – dette er adressen på den serielle port, som Grove Pi Base Hat bruger til sin UART-port. Derefter ryddes eventuelle eksisterende data fra denne serielle forbindelse.
 
-    Derefter defineres en funktion kaldet `print_gps_data`, der udskriver den linje, der sendes til den, til konsollen.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Dernæst kører koden i en uendelig løkke, hvor den læser så mange tekstlinjer som muligt fra den serielle port i hver iteration. Den kalder funktionen `print_gps_data` for hver linje.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Når alle data er læst, sover løkken i 1 sekund og prøver derefter igen.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Kør denne kode. Du vil se rå output fra GPS-sensoren, noget i stil med følgende:
+1. Kør denne kode. Du vil se rå output fra GPS-sensoren, omtrent som følgende:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Programmer enheden.
     $BDGSV,1,1,00*68
     ```
 
-    > Hvis du får en af følgende fejl, når du stopper og genstarter din kode, skal du tilføje en `try - except`-blok til din while-løkke.
+    > Hvis du får en af følgende fejl, når du stopper og genstarter koden, skal du tilføje en `try - except` blok til din while-løkke.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Programmer enheden.
     time.sleep(1)
     ```
 
-> 💁 Du kan finde denne kode i [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi)-mappen.
+> 💁 Du kan finde denne kode i mappen [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 Dit GPS-sensorprogram var en succes!
+😀 Dit program til GPS-sensoren fungerer!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

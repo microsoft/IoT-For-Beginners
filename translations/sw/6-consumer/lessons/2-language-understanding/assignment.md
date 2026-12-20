@@ -1,19 +1,21 @@
-# Kufuta kipima muda
+# Ghairi kipima muda
 
 ## Maelekezo
 
-Hadi sasa katika somo hili umefundisha mfano wa kuelewa jinsi ya kuweka kipima muda. Kipengele kingine muhimu ni kufuta kipima muda - labda mkate wako uko tayari na unaweza kutolewa kwenye oveni kabla ya muda wa kipima muda kuisha.
+Kufikia sasa katika somo hili umefunza modeli kuelewa jinsi ya kuweka kipima muda. Kipengele kingine muhimu ni kughairi kipima muda—huenda mkate wako tayari na unaweza kuutoa kwenye oveni kabla kipima muda hakijaisha.
 
-Ongeza nia mpya kwenye programu yako ya LUIS ili kufuta kipima muda. Haitahitaji vyombo vyovyote (entities), lakini itahitaji sentensi za mfano. Shughulikia hili katika msimbo wako wa serverless ikiwa ni nia kuu, ukirekodi kuwa nia hiyo imetambuliwa na kurudisha jibu linalofaa.
+Ongeza nia mpya kwenye programu yako ya LUIS ili kughairi kipima muda. Haitahitaji huluki zozote, lakini itahitaji baadhi ya sentensi za mfano. Shughulikia hili katika msimbo wako usiohitaji seva ikiwa hiyo ndiyo nia kuu, kwa kurekodi kwamba nia imetambuliwa na kurudisha jibu linalofaa.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboresha |
-| ------- | ---------- | ----------- | ------------------- |
-| Ongeza nia ya kufuta kipima muda kwenye programu ya LUIS | Uliweza kuongeza nia na kufundisha mfano | Uliweza kuongeza nia lakini hukufundisha mfano | Hukuweza kuongeza nia na kufundisha mfano |
-| Shughulikia nia hiyo katika programu ya serverless | Uliweza kutambua nia kama nia kuu na kuirekodi | Uliweza kutambua nia kama nia kuu | Hukuweza kutambua nia kama nia kuu |
+| Kigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Ongeza nia ya kughairi kipima muda kwenye programu ya LUIS | Aliweza kuongeza nia na kufunza modeli | Aliweza kuongeza nia lakini hakufunza modeli | Hakuweza kuongeza nia na kufunza modeli  |
+| Shughulikia nia hiyo katika programu isiyohitaji seva | Aliweza kutambua nia hiyo kuwa nia kuu na kuirekodi | Aliweza kutambua nia hiyo kuwa nia kuu | Hakuweza kutambua nia hiyo kuwa nia kuu |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

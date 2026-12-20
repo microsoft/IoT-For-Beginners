@@ -1,22 +1,22 @@
-# Conta il magazzino dal tuo dispositivo IoT - Hardware IoT virtuale e Raspberry Pi
+# Conta le scorte dal tuo dispositivo IoT - Hardware IoT virtuale e Raspberry Pi
 
-Una combinazione delle previsioni e dei loro riquadri di delimitazione può essere utilizzata per contare il magazzino in un'immagine.
+Una combinazione delle previsioni e dei relativi riquadri di delimitazione può essere usata per contare le scorte in un'immagine
 
 ## Mostra i riquadri di delimitazione
 
-Come passaggio utile per il debug, puoi non solo stampare i riquadri di delimitazione, ma anche disegnarli sull'immagine salvata su disco quando un'immagine è stata catturata.
+Come utile passaggio di debug, puoi non solo stampare i riquadri di delimitazione, ma anche disegnarli sull'immagine salvata su disco quando è stata acquisita.
 
 ### Attività - stampa i riquadri di delimitazione
 
-1. Assicurati che il progetto `stock-counter` sia aperto in VS Code e che l'ambiente virtuale sia attivato se stai utilizzando un dispositivo IoT virtuale.
+1. Assicurati che il `stock-counter` progetto sia aperto in VS Code e che l'ambiente virtuale sia attivato, se stai usando un dispositivo IoT virtuale.
 
-1. Modifica l'istruzione `print` nel ciclo `for` con la seguente per stampare i riquadri di delimitazione sulla console:
+1. Modifica l'istruzione `print` nel ciclo `for` come segue per stampare i riquadri di delimitazione nella console:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Esegui l'app con la fotocamera puntata su alcuni articoli su uno scaffale. I riquadri di delimitazione verranno stampati sulla console, con valori di sinistra, alto, larghezza e altezza compresi tra 0 e 1.
+1. Esegui l'app con la fotocamera puntata verso alcune scorte su uno scaffale. I riquadri di delimitazione verranno stampati nella console, con i valori di sinistra, alto, larghezza e altezza compresi tra 0 e 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -28,23 +28,23 @@ Come passaggio utile per il debug, puoi non solo stampare i riquadri di delimita
 
 ### Attività - disegna i riquadri di delimitazione sull'immagine
 
-1. Il pacchetto Pip [Pillow](https://pypi.org/project/Pillow/) può essere utilizzato per disegnare sulle immagini. Installa questo pacchetto con il seguente comando:
+1. Il pacchetto Pip [Pillow](https://pypi.org/project/Pillow/) può essere usato per disegnare sulle immagini. Installalo con il seguente comando:
 
     ```sh
     pip3 install pillow
     ```
 
-    Se stai utilizzando un dispositivo IoT virtuale, assicurati di eseguire questo comando all'interno dell'ambiente virtuale attivato.
+    Se stai usando un dispositivo IoT virtuale, assicurati di eseguire questo comando dall'ambiente virtuale attivato.
 
-1. Aggiungi la seguente istruzione di importazione all'inizio del file `app.py`:
+1. Aggiungi la seguente istruzione di importazione all'inizio del file `app.py` :
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Questo importa il codice necessario per modificare l'immagine.
+    Importa il codice necessario per modificare l'immagine.
 
-1. Aggiungi il seguente codice alla fine del file `app.py`:
+1. Aggiungi il seguente codice alla fine del file `app.py` :
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Come passaggio utile per il debug, puoi non solo stampare i riquadri di delimita
         im.save('image.jpg')
     ```
 
-    Questo codice apre l'immagine salvata in precedenza per la modifica. Successivamente, esegue un ciclo sulle previsioni ottenendo i riquadri di delimitazione e calcola la coordinata in basso a destra utilizzando i valori del riquadro di delimitazione compresi tra 0 e 1. Questi valori vengono poi convertiti in coordinate dell'immagine moltiplicandoli per la dimensione rilevante dell'immagine. Ad esempio, se il valore sinistro fosse 0.5 su un'immagine larga 600 pixel, questo verrebbe convertito in 300 (0.5 x 600 = 300).
+    Questo codice apre l'immagine salvata in precedenza per modificarla. Poi scorre le previsioni ottenendo i riquadri di delimitazione e calcola le coordinate dell'angolo inferiore destro usando i valori del riquadro compresi tra 0 e 1. Questi valori vengono quindi convertiti in coordinate dell'immagine moltiplicandoli per la dimensione corrispondente dell'immagine. Per esempio, se il valore sinistro fosse 0.5 in un'immagine larga 600 pixel, verrebbe convertito in 300 (0.5 x 600 = 300).
 
-    Ogni riquadro di delimitazione viene disegnato sull'immagine utilizzando una linea rossa. Infine, l'immagine modificata viene salvata, sovrascrivendo l'immagine originale.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Esegui l'app con la fotocamera puntata su alcuni articoli su uno scaffale. Vedrai il file `image.jpg` nell'esploratore di VS Code e potrai selezionarlo per vedere i riquadri di delimitazione.
+1. Esegui l'app con la fotocamera puntata verso alcune scorte su uno scaffale. Vedrai il file `image.jpg` nell'Esplora risorse di VS Code e potrai selezionarlo per visualizzare i riquadri di delimitazione.
 
-    ![4 lattine di concentrato di pomodoro con riquadri di delimitazione attorno a ciascuna lattina](../../../../../translated_images/it/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 lattine di concentrato di pomodoro, ciascuna circondata da un riquadro di delimitazione](../../../../../translated_images/it/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Conta il magazzino
+## Conta le scorte
 
-Nell'immagine mostrata sopra, i riquadri di delimitazione hanno un piccolo sovrapposizione. Se questa sovrapposizione fosse molto più grande, i riquadri di delimitazione potrebbero indicare lo stesso oggetto. Per contare correttamente gli oggetti, è necessario ignorare i riquadri con una sovrapposizione significativa.
+Nell'immagine mostrata sopra, i riquadri di delimitazione si sovrappongono leggermente. Se la sovrapposizione fosse molto più ampia, i riquadri potrebbero indicare lo stesso oggetto. Per contare correttamente gli oggetti, devi ignorare i riquadri che si sovrappongono in misura significativa.
 
-### Attività - conta il magazzino ignorando la sovrapposizione
+### Attività - conta le scorte ignorando le sovrapposizioni
 
-1. Il pacchetto Pip [Shapely](https://pypi.org/project/Shapely/) può essere utilizzato per calcolare l'intersezione. Se stai utilizzando un Raspberry Pi, dovrai prima installare una dipendenza della libreria:
+1. Il pacchetto Pip [Shapely](https://pypi.org/project/Shapely/) può essere usato per calcolare l'intersezione. Se usi un Raspberry Pi, dovrai prima installare una dipendenza della libreria:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Nell'immagine mostrata sopra, i riquadri di delimitazione hanno un piccolo sovra
     pip3 install shapely
     ```
 
-    Se stai utilizzando un dispositivo IoT virtuale, assicurati di eseguire questo comando all'interno dell'ambiente virtuale attivato.
+    Se stai usando un dispositivo IoT virtuale, assicurati di eseguire questo comando dall'ambiente virtuale attivato.
 
-1. Aggiungi la seguente istruzione di importazione all'inizio del file `app.py`:
+1. Aggiungi la seguente istruzione di importazione all'inizio del file `app.py` :
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Questo importa il codice necessario per creare poligoni e calcolare la sovrapposizione.
+    Importa il codice necessario per creare poligoni e calcolare la sovrapposizione.
 
-1. Sopra il codice che disegna i riquadri di delimitazione, aggiungi il seguente codice:
+1. Aggiungi il seguente codice prima di quello che disegna i riquadri di delimitazione:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Questo definisce la percentuale di sovrapposizione consentita prima che i riquadri di delimitazione vengano considerati lo stesso oggetto. 0.20 definisce una sovrapposizione del 20%.
+    Definisce la percentuale di sovrapposizione consentita prima che i riquadri di delimitazione vengano considerati appartenenti allo stesso oggetto. 0.20 indica una sovrapposizione del 20%.
 
-1. Per calcolare la sovrapposizione utilizzando Shapely, i riquadri di delimitazione devono essere convertiti in poligoni Shapely. Aggiungi la seguente funzione per farlo:
+1. Per calcolare la sovrapposizione usando Shapely, i riquadri di delimitazione devono essere convertiti in poligoni Shapely. Aggiungi la seguente funzione per farlo:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Nell'immagine mostrata sopra, i riquadri di delimitazione hanno un piccolo sovra
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Questa funzione crea un poligono utilizzando il riquadro di delimitazione di una previsione.
+    Crea un poligono usando il riquadro di delimitazione di una previsione.
 
-1. La logica per rimuovere gli oggetti sovrapposti prevede di confrontare tutti i riquadri di delimitazione e, se una coppia di previsioni ha riquadri di delimitazione che si sovrappongono oltre la soglia, eliminare una delle previsioni. Per confrontare tutte le previsioni, si confronta la previsione 1 con 2, 3, 4, ecc., poi la 2 con 3, 4, ecc. Il seguente codice esegue questa operazione:
+1. La logica per rimuovere gli oggetti sovrapposti consiste nel confrontare tutti i riquadri di delimitazione e, se le caselle di delimitazione di una coppia di previsioni si sovrappongono oltre la soglia, eliminare una delle previsioni. Per confrontare tutte le previsioni, confronti la previsione 1 con la 2, la 3, la 4 e così via, poi la 2 con la 3, la 4 e così via. Il seguente codice esegue questa operazione:
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@ Nell'immagine mostrata sopra, i riquadri di delimitazione hanno un piccolo sovra
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    La sovrapposizione viene calcolata utilizzando il metodo `Polygon.intersection` di Shapely, che restituisce un poligono che rappresenta la sovrapposizione. L'area viene quindi calcolata da questo poligono. La soglia di sovrapposizione non è un valore assoluto, ma deve essere una percentuale del riquadro di delimitazione, quindi viene trovato il riquadro più piccolo e la soglia di sovrapposizione viene utilizzata per calcolare quale area può essere sovrapposta senza superare la percentuale di soglia di sovrapposizione del riquadro più piccolo. Se la sovrapposizione supera questa soglia, la previsione viene contrassegnata per l'eliminazione.
+    La sovrapposizione viene calcolata usando il metodo Shapely `Polygon.intersection` che restituisce un poligono corrispondente alla sovrapposizione. L'area viene quindi calcolata a partire da questo poligono. Questa soglia di sovrapposizione non è un valore assoluto: deve essere una percentuale del riquadro di delimitazione. Si individua quindi il riquadro di delimitazione più piccolo e si usa la soglia per calcolare l'area massima della sovrapposizione, in modo da non superare la percentuale consentita rispetto al riquadro più piccolo. Se la sovrapposizione supera questo valore, la previsione viene contrassegnata per l'eliminazione.
 
-    Una volta che una previsione è stata contrassegnata per l'eliminazione, non è necessario controllarla di nuovo, quindi il ciclo interno si interrompe per controllare la previsione successiva. Non è possibile eliminare elementi da una lista mentre si sta iterando su di essa, quindi i riquadri di delimitazione che si sovrappongono oltre la soglia vengono aggiunti alla lista `to_delete`, quindi eliminati alla fine.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Infine, il conteggio del magazzino viene stampato sulla console. Questo potrebbe poi essere inviato a un servizio IoT per avvisare se i livelli di magazzino sono bassi. Tutto questo codice viene eseguito prima che i riquadri di delimitazione vengano disegnati, quindi vedrai le previsioni del magazzino senza sovrapposizioni sulle immagini generate.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Questo è un modo molto semplice per rimuovere le sovrapposizioni, eliminando semplicemente il primo in una coppia sovrapposta. Per il codice di produzione, vorresti aggiungere più logica qui, come considerare le sovrapposizioni tra più oggetti o se un riquadro di delimitazione è contenuto da un altro.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Esegui l'app con la fotocamera puntata su alcuni articoli su uno scaffale. L'output indicherà il numero di riquadri di delimitazione senza sovrapposizioni che superano la soglia. Prova a regolare il valore `overlap_threshold` per vedere le previsioni ignorate.
+1. Esegui l'app con la fotocamera puntata verso alcune scorte su uno scaffale. L'output indicherà il numero di riquadri di delimitazione senza sovrapposizioni che superano la soglia. Prova a modificare il valore `overlap_threshold` per vedere quali previsioni vengono ignorate.
 
-> 💁 Puoi trovare questo codice nella cartella [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) o [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Puoi trovare questo codice nella cartella [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) oppure [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Il tuo programma per il conteggio del magazzino è stato un successo!
+😀 Il tuo programma per contare le scorte ha funzionato!
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

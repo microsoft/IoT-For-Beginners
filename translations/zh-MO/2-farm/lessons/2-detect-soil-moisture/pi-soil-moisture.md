@@ -1,71 +1,71 @@
 # 測量土壤濕度 - Raspberry Pi
 
-在本課程中，您將為 Raspberry Pi 添加一個電容式土壤濕度傳感器，並從中讀取數據。
+在本課程的這個部分，你會在 Raspberry Pi 上連接一個電容式土壤濕度感應器，並讀取其數值。
 
-## 硬體
+## 硬件
 
-Raspberry Pi 需要一個電容式土壤濕度傳感器。
+Raspberry Pi 需要一個電容式土壤濕度感應器。
 
-您將使用的傳感器是 [電容式土壤濕度傳感器](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)，它通過檢測土壤的電容來測量土壤濕度，這是一個會隨著土壤濕度變化而改變的特性。當土壤濕度增加時，電壓會降低。
+你將使用的感應器是 [電容式土壤濕度感應器](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)，它透過偵測土壤的電容來測量土壤濕度；電容會隨着土壤濕度變化而改變。土壤濕度增加時，電壓會下降。
 
-這是一個類比傳感器，因此使用類比引腳，並通過 Pi 上的 Grove Base Hat 中的 10 位 ADC 將電壓轉換為 1-1,023 的數位信號。然後通過 Pi 的 GPIO 引腳以 I²C 傳輸。
+這是模擬感應器，因此會使用模擬引腳，以及 Pi 上 Grove Base Hat 的 10 位元 ADC，將電壓轉換為 1 至 1,023 的數碼訊號。然後透過 I<sup>2</sup>C 經由 Pi 上的 GPIO 引腳傳送。
 
-### 連接土壤濕度傳感器
+### 連接土壤濕度感應器
 
-Grove 土壤濕度傳感器可以連接到 Raspberry Pi。
+Grove 土壤濕度感應器可以連接至 Raspberry Pi。
 
-#### 任務 - 連接土壤濕度傳感器
+#### 任務 - 連接土壤濕度感應器
 
-連接土壤濕度傳感器。
+連接土壤濕度感應器。
 
-![Grove 土壤濕度傳感器](../../../../../translated_images/zh-MO/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Grove 土壤濕度感應器](../../../../../translated_images/zh-MO/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. 將 Grove 電纜的一端插入土壤濕度傳感器上的插座。它只能以一種方式插入。
+1. 將 Grove 線的一端插入土壤濕度感應器上的插座。插頭只有一個方向可以插入。
 
-1. 在 Raspberry Pi 關機的情況下，將 Grove 電纜的另一端連接到 Pi 上 Grove Base Hat 的類比插座 **A0**。這個插座位於 GPIO 引腳旁邊的一排插座中，從右數第二個。
+1. 在 Raspberry Pi 關機的情況下，將 Grove 線的另一端連接至標示為 **A0** 的模擬插座。此插座位於靠近 GPIO 引腳那排插座中，從右邊數第二個。
 
-![Grove 土壤濕度傳感器連接到 A0 插座](../../../../../translated_images/zh-MO/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
+![連接至 A0 插座的 Grove 土壤濕度感應器](../../../../../translated_images/zh-MO/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. 將土壤濕度傳感器插入土壤中。傳感器上有一條“最高位置線”——一條白線。將傳感器插入到該線以下但不要超過該線。
+1. 將土壤濕度感應器插入泥土中。感應器上有一條「最高位置線」——一條橫跨感應器的白線。將感應器插入至該線的位置，但不要超過此線。
 
-![Grove 土壤濕度傳感器插入土壤中](../../../../../translated_images/zh-MO/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![插在泥土中的 Grove 土壤濕度感應器](../../../../../translated_images/zh-MO/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-## 編程土壤濕度傳感器
+## 編寫土壤濕度感應器程式
 
-現在可以為 Raspberry Pi 編程以使用連接的土壤濕度傳感器。
+現在可以編寫程式，讓 Raspberry Pi 使用已連接的土壤濕度感應器。
 
-### 任務 - 編程土壤濕度傳感器
+### 任務 - 編寫土壤濕度感應器程式
 
-編程設備。
+為裝置編寫程式。
 
-1. 啟動 Raspberry Pi，並等待其啟動完成。
+1. 啟動 Pi，並等待其完成開機
 
-1. 啟動 VS Code，可以直接在 Pi 上啟動，或者通過 Remote SSH 擴展連接。
+1. 在 Pi 上直接啟動 VS Code，或透過 Remote SSH 擴充功能連線。
 
-    > ⚠️ 如果需要，您可以參考 [夜燈課程 1 中的設置和啟動 VS Code 的說明](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md)。
+    > ⚠️ 如有需要，你可以參閱 [nightlight 第 1 課中設定及啟動 VS Code 的指示](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. 在終端中，於 `pi` 用戶的主目錄中創建一個名為 `soil-moisture-sensor` 的新資料夾。在此資料夾中創建一個名為 `app.py` 的檔案。
+1. 在終端機中，於 `pi` 使用者主目錄中建立一個名為 `soil-moisture-sensor`的資料夾。請在此資料夾中建立一個名為 `app.py`.
 
-1. 在 VS Code 中打開此資料夾。
+1. 在 VS Code 中開啟此資料夾
 
-1. 將以下程式碼添加到 `app.py` 檔案中以匯入一些所需的庫：
+1. 在 `app.py` 檔案中加入以下程式碼，以匯入所需的程式庫：
 
     ```python
     import time
     from grove.adc import ADC
     ```
 
-    `import time` 語句匯入了 `time` 模組，稍後將在此任務中使用。
+    此 `import time` 陳述式會匯入 `time` 模組，稍後會在此作業中使用。
 
-    `from grove.adc import ADC` 語句從 Grove Python 庫中匯入了 `ADC`。此庫包含與 Pi Base Hat 上的類比數位轉換器互動並從類比傳感器讀取電壓的程式碼。
+    The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. 在此程式碼下方添加以下程式碼以創建 `ADC` 類的實例：
+1. 在下方加入以下程式碼，建立 `ADC` 類別的實例：
 
     ```python
     adc = ADC()
     ```
 
-1. 添加一個無限迴圈，從 A0 引腳上的 ADC 讀取數據，並將結果寫入控制台。此迴圈可以在每次讀取之間休眠 10 秒。
+1. 加入一個無限迴圈，從 A0 引腳上的此 ADC 讀取數值，並將結果輸出至主控台。然後讓此迴圈在每次讀取之間休眠 10 秒。
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Grove 土壤濕度傳感器可以連接到 Raspberry Pi。
         time.sleep(10)
     ```
 
-1. 運行 Python 應用程式。您將在控制台中看到土壤濕度的測量值。向土壤中添加一些水，或者將傳感器從土壤中取出，觀察數值的變化。
+1. 執行 Python 應用程式。你會在主控台看到土壤濕度讀數。向泥土加水，或將感應器從泥土中取出，觀察數值如何變化。
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,13 +87,15 @@ Grove 土壤濕度傳感器可以連接到 Raspberry Pi。
     Soil Moisture: 388
     ```
 
-    在上述範例輸出中，您可以看到隨著水的添加，電壓下降。
+    在上方的範例輸出中，你可以看到加水時電壓下降。
 
-> 💁 您可以在 [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) 資料夾中找到此程式碼。
+> 💁 你可以在 [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) 資料夾中找到此程式碼。
 
-😀 您的土壤濕度傳感器程式成功了！
+😀 你的土壤濕度感應器程式成功運作！!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

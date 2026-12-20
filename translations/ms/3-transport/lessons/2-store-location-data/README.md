@@ -1,113 +1,113 @@
-# Data Lokasi Kedai
+# Simpan data lokasi
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-12.ca7f53039712a3ec.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/ms/lesson-12.ca7f53039712a3ec.webp)
 
 > Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
 
-## Kuiz Pra-Kuliah
+## Kuiz sebelum pelajaran
 
-[Kuiz Pra-Kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Kuiz sebelum pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Pengenalan
 
-Dalam pelajaran sebelumnya, anda telah belajar cara menggunakan sensor GPS untuk menangkap data lokasi. Untuk menggunakan data ini bagi memvisualisasikan lokasi trak yang membawa makanan dan perjalanannya, data tersebut perlu dihantar ke perkhidmatan IoT di awan dan disimpan di suatu tempat.
+Dalam pelajaran yang lalu, anda telah belajar cara menggunakan sensor GPS untuk menangkap data lokasi. Untuk menggunakan data ini bagi memvisualisasikan lokasi trak yang membawa muatan makanan dan perjalanannya, data tersebut perlu dihantar kepada perkhidmatan IoT di awan, kemudian disimpan di suatu tempat.
 
-Dalam pelajaran ini, anda akan mempelajari cara-cara berbeza untuk menyimpan data IoT dan belajar cara menyimpan data daripada perkhidmatan IoT anda menggunakan kod tanpa pelayan.
+Dalam pelajaran ini, anda akan mempelajari pelbagai cara untuk menyimpan data IoT dan cara menyimpan data daripada perkhidmatan IoT anda menggunakan kod tanpa pelayan.
 
 Dalam pelajaran ini, kita akan membincangkan:
 
-* [Data berstruktur dan tidak berstruktur](../../../../../3-transport/lessons/2-store-location-data)
-* [Hantar data GPS ke IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Laluan panas, suam, dan sejuk](../../../../../3-transport/lessons/2-store-location-data)
-* [Kendalikan acara GPS menggunakan kod tanpa pelayan](../../../../../3-transport/lessons/2-store-location-data)
-* [Akaun Penyimpanan Azure](../../../../../3-transport/lessons/2-store-location-data)
-* [Sambungkan kod tanpa pelayan anda ke penyimpanan](../../../../../3-transport/lessons/2-store-location-data)
+* [Data berstruktur dan tidak berstruktur](#structured-and-unstructured-data)
+* [Hantar data GPS ke IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Laluan panas, suam dan sejuk](#hot-warm-and-cold-paths)
+* [Kendalikan peristiwa GPS menggunakan kod tanpa pelayan](#handle-gps-events-using-serverless-code)
+* [Akaun Storan Azure](#azure-storage-accounts)
+* [Sambungkan kod tanpa pelayan anda kepada storan](#connect-your-serverless-code-to-storage)
 
-## Data Berstruktur dan Tidak Berstruktur
+## Data berstruktur dan tidak berstruktur
 
-Sistem komputer berurusan dengan data, dan data ini datang dalam pelbagai bentuk dan saiz. Ia boleh terdiri daripada nombor tunggal, teks yang banyak, video dan imej, hingga data IoT. Data biasanya boleh dibahagikan kepada dua kategori - *data berstruktur* dan *data tidak berstruktur*.
+Sistem komputer mengendalikan data, dan data ini hadir dalam pelbagai bentuk dan saiz. Data boleh terdiri daripada nombor tunggal, teks dalam jumlah besar, video dan imej, hinggalah data IoT. Data biasanya boleh dibahagikan kepada salah satu daripada dua kategori - *berstruktur* data dan *tidak berstruktur* data.
 
-* **Data berstruktur** ialah data dengan struktur yang jelas dan tegar yang tidak berubah dan biasanya dipetakan kepada jadual data dengan hubungan. Contohnya ialah butiran seseorang termasuk nama, tarikh lahir, dan alamat mereka.
+* **Data berstruktur** ialah data dengan struktur tegar yang ditakrifkan dengan baik, yang tidak berubah dan biasanya dipetakan kepada jadual data yang mempunyai hubungan. Contohnya ialah butiran peribadi seseorang, termasuk nama, tarikh lahir dan alamatnya.
 
-* **Data tidak berstruktur** ialah data tanpa struktur yang jelas dan tegar, termasuk data yang boleh berubah struktur dengan kerap. Contohnya ialah dokumen seperti dokumen bertulis atau hamparan.
+* **Data tidak berstruktur** ialah data tanpa struktur tegar yang ditakrifkan dengan baik, termasuk data yang strukturnya boleh kerap berubah. Contohnya ialah dokumen seperti dokumen bertulis atau hamparan.
 
-✅ Lakukan sedikit penyelidikan: Bolehkah anda memikirkan contoh lain untuk data berstruktur dan tidak berstruktur?
+✅ Buat sedikit kajian: Bolehkah anda fikirkan contoh lain bagi data berstruktur dan tidak berstruktur?
 
-> 💁 Terdapat juga data separa berstruktur yang berstruktur tetapi tidak sesuai dengan jadual data tetap.
+> 💁 Terdapat juga data separa berstruktur yang berstruktur tetapi tidak sesuai dengan jadual data tetap
 
 Data IoT biasanya dianggap sebagai data tidak berstruktur.
 
-Bayangkan anda menambah peranti IoT pada armada kenderaan untuk ladang komersial yang besar. Anda mungkin ingin menggunakan peranti yang berbeza untuk jenis kenderaan yang berbeza. Sebagai contoh:
+Bayangkan anda menambahkan peranti IoT pada armada kenderaan untuk sebuah ladang komersial yang besar. Anda mungkin mahu menggunakan peranti berlainan untuk jenis kenderaan yang berlainan. Contohnya:
 
-* Untuk kenderaan ladang seperti traktor, anda mahukan data GPS untuk memastikan mereka bekerja di ladang yang betul.
-* Untuk trak penghantaran yang membawa makanan ke gudang, anda mahukan data GPS serta data kelajuan dan pecutan untuk memastikan pemandu memandu dengan selamat, serta identiti pemandu dan data mula/berhenti untuk memastikan pematuhan pemandu terhadap undang-undang tempatan mengenai waktu bekerja.
-* Untuk trak berpendingin, anda juga mahukan data suhu untuk memastikan makanan tidak terlalu panas atau sejuk dan rosak semasa transit.
+* Bagi kenderaan ladang seperti traktor, anda mahukan data GPS untuk memastikan kenderaan itu bekerja di ladang yang betul
+* Bagi trak penghantaran yang mengangkut makanan ke gudang, anda mahukan data GPS serta data kelajuan dan pecutan untuk memastikan pemandu memandu dengan selamat, serta identiti pemandu dan data mula/dan henti untuk memastikan pematuhan pemandu terhadap undang-undang tempatan tentang waktu bekerja
+* Bagi trak berpendingin, anda juga mahukan data suhu untuk memastikan makanan tidak menjadi terlalu panas atau sejuk lalu rosak semasa dalam perjalanan
 
-Data ini boleh berubah secara berterusan. Sebagai contoh, jika peranti IoT berada di kabin trak, data yang dihantar mungkin berubah apabila treler berubah, contohnya hanya menghantar data suhu apabila treler berpendingin digunakan.
+Data ini boleh berubah secara berterusan. Contohnya, jika peranti IoT berada di dalam kabin trak, data yang dihantarnya mungkin berubah apabila treler ditukar. Misalnya, peranti itu hanya menghantar data suhu apabila treler berpendingin digunakan.
 
-✅ Apakah data IoT lain yang mungkin ditangkap? Fikirkan tentang jenis muatan yang boleh dibawa oleh trak, serta data penyelenggaraan.
+✅ Apakah data IoT lain yang mungkin ditangkap? Fikirkan jenis muatan yang boleh dibawa oleh trak, serta data penyelenggaraan.
 
-Data ini berbeza dari kenderaan ke kenderaan, tetapi semuanya dihantar ke perkhidmatan IoT yang sama untuk diproses. Perkhidmatan IoT perlu dapat memproses data tidak berstruktur ini, menyimpannya dengan cara yang membolehkan ia dicari atau dianalisis, tetapi berfungsi dengan struktur yang berbeza untuk data ini.
+Data ini berbeza-beza antara kenderaan, tetapi semuanya dihantar kepada perkhidmatan IoT yang sama untuk diproses. Perkhidmatan IoT perlu dapat memproses data tidak berstruktur ini dan menyimpannya dengan cara yang membolehkan data itu dicari atau dianalisis, sambil menyokong struktur data yang berbeza-beza.
 
-### Penyimpanan SQL vs NoSQL
+### Storan SQL berbanding NoSQL
 
-Pangkalan data ialah perkhidmatan yang membolehkan anda menyimpan dan menyoal data. Pangkalan data datang dalam dua jenis - SQL dan NoSQL.
+Pangkalan data ialah perkhidmatan yang membolehkan anda menyimpan dan membuat pertanyaan terhadap data. Pangkalan data terbahagi kepada dua jenis - SQL dan NoSQL
 
-#### Pangkalan Data SQL
+#### Pangkalan data SQL
 
-Pangkalan data pertama ialah Sistem Pengurusan Pangkalan Data Relasi (RDBMS), atau pangkalan data relasi. Ini juga dikenali sebagai pangkalan data SQL kerana Bahasa Pertanyaan Berstruktur (SQL) digunakan untuk berinteraksi dengannya untuk menambah, menghapus, mengemas kini atau menyoal data. Pangkalan data ini terdiri daripada skema - satu set jadual data yang jelas, serupa dengan hamparan. Setiap jadual mempunyai pelbagai lajur bernama. Apabila anda memasukkan data, anda menambah baris ke jadual, meletakkan nilai ke dalam setiap lajur. Ini mengekalkan data dalam struktur yang sangat tegar - walaupun anda boleh meninggalkan lajur kosong, jika anda ingin menambah lajur baru, anda perlu melakukannya pada pangkalan data, mengisi nilai untuk baris yang sedia ada. Pangkalan data ini adalah relasi - di mana satu jadual boleh mempunyai hubungan dengan yang lain.
+Pangkalan data yang pertama ialah Sistem Pengurusan Pangkalan Data Hubungan (RDBMS), atau pangkalan data hubungan. Pangkalan data ini juga dikenali sebagai pangkalan data SQL, sempena Bahasa Pertanyaan Berstruktur (SQL) yang digunakan untuk berinteraksi dengannya bagi menambah, membuang, mengemas kini atau membuat pertanyaan terhadap data. Pangkalan data ini terdiri daripada skema - set jadual data yang ditakrifkan dengan baik, serupa dengan hamparan. Setiap jadual mempunyai berbilang lajur bernama. Apabila anda memasukkan data, anda menambah satu baris pada jadual dengan meletakkan nilai dalam setiap lajur. Ini memastikan data kekal dalam struktur yang sangat tegar - walaupun anda boleh membiarkan lajur kosong, jika anda mahu menambah lajur baharu, anda perlu melakukannya pada pangkalan data dan mengisi nilai untuk baris sedia ada. Pangkalan data ini bersifat hubungan - iaitu satu jadual boleh mempunyai hubungan dengan jadual yang lain.
 
-![Pangkalan data relasi dengan ID jadual Pengguna berkaitan dengan lajur ID pengguna jadual pembelian, dan ID jadual produk berkaitan dengan ID produk jadual pembelian](../../../../../translated_images/ms/sql-database.be160f12bfccefd3.webp)
+![Pangkalan data hubungan yang memadankan ID dalam jadual User dengan lajur ID pengguna dalam jadual purchases, dan ID dalam jadual products dengan ID produk dalam jadual purchases](../../../../../translated_images/ms/sql-database.be160f12bfccefd3.webp)
 
-Sebagai contoh, jika anda menyimpan butiran peribadi pengguna dalam jadual, anda akan mempunyai beberapa jenis ID unik dalaman bagi setiap pengguna yang digunakan dalam baris dalam jadual yang mengandungi nama dan alamat pengguna. Jika anda kemudian ingin menyimpan butiran lain tentang pengguna itu, seperti pembelian mereka, dalam jadual lain, anda akan mempunyai satu lajur dalam jadual baru untuk ID pengguna tersebut. Apabila anda mencari pengguna, anda boleh menggunakan ID mereka untuk mendapatkan butiran peribadi mereka daripada satu jadual, dan pembelian mereka daripada yang lain.
+Contohnya, jika anda menyimpan butiran peribadi pengguna dalam sebuah jadual, anda akan mempunyai sejenis ID unik dalaman bagi setiap pengguna yang digunakan dalam satu baris jadual yang mengandungi nama dan alamat pengguna tersebut. Jika anda kemudian mahu menyimpan butiran lain tentang pengguna itu, seperti pembeliannya, dalam jadual lain, anda akan mempunyai satu lajur dalam jadual baharu untuk ID pengguna tersebut. Apabila anda mencari pengguna, anda boleh menggunakan ID mereka untuk mendapatkan butiran peribadi daripada satu jadual dan pembelian mereka daripada jadual yang lain.
 
-Pangkalan data SQL sangat sesuai untuk menyimpan data berstruktur, dan untuk memastikan data sesuai dengan skema anda.
+Pangkalan data SQL sesuai untuk menyimpan data berstruktur dan apabila anda mahu memastikan data sepadan dengan skema anda.
 
-✅ Jika anda belum pernah menggunakan SQL sebelum ini, luangkan masa untuk membaca tentangnya di [halaman SQL di Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ Jika anda belum pernah menggunakan SQL, luangkan sedikit masa untuk membacanya di [halaman SQL di Wikipedia](https://wikipedia.org/wiki/SQL).
 
-Beberapa pangkalan data SQL yang terkenal ialah Microsoft SQL Server, MySQL, dan PostgreSQL.
+Antara pangkalan data SQL yang terkenal ialah Microsoft SQL Server, MySQL dan PostgreSQL.
 
-✅ Lakukan sedikit penyelidikan: Baca tentang beberapa pangkalan data SQL ini dan keupayaannya.
+✅ Buat sedikit kajian: Baca tentang beberapa pangkalan data SQL ini dan keupayaannya.
 
-#### Pangkalan Data NoSQL
+#### Pangkalan data NoSQL
 
-Pangkalan data NoSQL dinamakan NoSQL kerana ia tidak mempunyai struktur tegar yang sama seperti pangkalan data SQL. Ia juga dikenali sebagai pangkalan data dokumen kerana ia boleh menyimpan data tidak berstruktur seperti dokumen.
+Pangkalan data NoSQL dinamakan NoSQL kerana strukturnya tidak setegar pangkalan data SQL. Pangkalan data ini juga dikenali sebagai pangkalan data dokumen kerana boleh menyimpan data tidak berstruktur seperti dokumen.
 
-> 💁 Walaupun namanya, beberapa pangkalan data NoSQL membolehkan anda menggunakan SQL untuk menyoal data.
+> 💁 Walaupun namanya begitu, sesetengah pangkalan data NoSQL membolehkan anda menggunakan SQL untuk membuat pertanyaan terhadap data.
 
 ![Dokumen dalam folder dalam pangkalan data NoSQL](../../../../../translated_images/ms/noqsl-database.62d24ccf5b73f60d.webp)
 
-Pangkalan data NoSQL tidak mempunyai skema yang telah ditetapkan yang mengehadkan cara data disimpan, sebaliknya anda boleh memasukkan sebarang data tidak berstruktur, biasanya menggunakan dokumen JSON. Dokumen ini boleh diatur dalam folder, serupa dengan fail pada komputer anda. Setiap dokumen boleh mempunyai medan yang berbeza daripada dokumen lain - contohnya jika anda menyimpan data IoT daripada kenderaan ladang anda, sesetengahnya mungkin mempunyai medan untuk data pecutan dan kelajuan, yang lain mungkin mempunyai medan untuk suhu dalam treler. Jika anda ingin menambah jenis trak baru, seperti yang mempunyai skala terbina dalam untuk menjejaki berat hasil yang dibawa, maka peranti IoT anda boleh menambah medan baru ini dan ia boleh disimpan tanpa sebarang perubahan pada pangkalan data.
+Pangkalan data NoSQL tidak mempunyai skema pratakrif yang mengehadkan cara data disimpan. Sebaliknya, anda boleh memasukkan sebarang data tidak berstruktur, biasanya menggunakan dokumen JSON. Dokumen ini boleh disusun ke dalam folder, seperti fail pada komputer anda. Setiap dokumen boleh mempunyai medan yang berbeza daripada dokumen lain - contohnya, jika anda menyimpan data IoT daripada kenderaan ladang anda, sesetengah dokumen mungkin mempunyai medan untuk data pecutan dan kelajuan, manakala yang lain mungkin mempunyai medan untuk suhu dalam treler. Jika anda menambah jenis trak baharu, seperti trak yang mempunyai penimbang terbina dalam untuk menjejak berat hasil yang dibawa, peranti IoT anda boleh menambah medan baharu ini dan data itu boleh disimpan tanpa sebarang perubahan pada pangkalan data.
 
-Beberapa pangkalan data NoSQL yang terkenal termasuk Azure CosmosDB, MongoDB, dan CouchDB.
+Antara pangkalan data NoSQL yang terkenal termasuk Azure CosmosDB, MongoDB dan CouchDB.
 
-✅ Lakukan sedikit penyelidikan: Baca tentang beberapa pangkalan data NoSQL ini dan keupayaannya.
+✅ Buat sedikit kajian: Baca tentang beberapa pangkalan data NoSQL ini dan keupayaannya.
 
-Dalam pelajaran ini, anda akan menggunakan penyimpanan NoSQL untuk menyimpan data IoT.
+Dalam pelajaran ini, anda akan menggunakan storan NoSQL untuk menyimpan data IoT.
 
-## Hantar Data GPS ke IoT Hub
+## Hantar data GPS ke IoT Hub
 
-Dalam pelajaran sebelumnya, anda telah menangkap data GPS daripada sensor GPS yang disambungkan ke peranti IoT anda. Untuk menyimpan data IoT ini di awan, anda perlu menghantarnya ke perkhidmatan IoT. Sekali lagi, anda akan menggunakan Azure IoT Hub, perkhidmatan awan IoT yang sama yang anda gunakan dalam projek sebelumnya.
+Dalam pelajaran yang lalu, anda menangkap data GPS daripada sensor GPS yang disambungkan kepada peranti IoT anda. Untuk menyimpan data IoT ini di awan, anda perlu menghantarnya kepada perkhidmatan IoT. Sekali lagi, anda akan menggunakan Azure IoT Hub, iaitu perkhidmatan awan IoT yang sama seperti yang digunakan dalam projek sebelumnya.
 
 ![Menghantar telemetri GPS daripada peranti IoT ke IoT Hub](../../../../../translated_images/ms/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Tugas - Hantar Data GPS ke IoT Hub
+### Tugasan - hantar data GPS ke IoT Hub
 
-1. Buat IoT Hub baru menggunakan tier percuma.
+1. Cipta IoT Hub baharu menggunakan peringkat percuma.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk membuat IoT Hub daripada projek 2, pelajaran 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta IoT Hub daripada projek 2, pelajaran 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) jika perlu.
 
-    Ingat untuk membuat Kumpulan Sumber baru. Namakan Kumpulan Sumber baru `gps-sensor`, dan IoT Hub baru dengan nama unik berdasarkan `gps-sensor`, seperti `gps-sensor-<nama anda>`.
+    Ingat untuk mencipta Resource Group baharu. Namakan Resource Group baharu itu `gps-sensor`, dan berikan nama unik berdasarkan `gps-sensor`kepada IoT Hub baharu, seperti `gps-sensor-<your name>`.
 
-    > 💁 Jika anda masih mempunyai IoT Hub daripada projek sebelumnya, anda boleh menggunakannya semula. Ingat untuk menggunakan nama IoT Hub ini dan Kumpulan Sumber di mana ia berada semasa membuat perkhidmatan lain.
+    > 💁 Jika anda masih mempunyai IoT Hub daripada projek sebelumnya, anda boleh menggunakannya semula. Ingat untuk menggunakan nama IoT Hub ini dan Resource Group tempatnya berada semasa mencipta perkhidmatan lain.
 
-1. Tambahkan peranti baru ke IoT Hub. Namakan peranti ini `gps-sensor`. Ambil string sambungan untuk peranti tersebut.
+1. Tambahkan peranti baharu pada IoT Hub. Namakan peranti ini `gps-sensor`. Dapatkan rentetan sambungan untuk peranti itu.
 
-1. Kemas kini kod peranti anda untuk menghantar data GPS ke IoT Hub baru menggunakan string sambungan peranti daripada langkah sebelumnya.
+1. Kemas kini kod peranti anda untuk menghantar data GPS ke IoT Hub baharu menggunakan rentetan sambungan peranti daripada langkah sebelumnya.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk menyambungkan peranti anda ke IoT daripada projek 2, pelajaran 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menyambungkan peranti anda kepada IoT daripada projek 2, pelajaran 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) jika perlu.
 
-1. Apabila anda menghantar data GPS, lakukan dalam format JSON berikut:
+1. Apabila menghantar data GPS, hantarkannya sebagai JSON dalam format berikut:
 
     ```json
     {
@@ -119,9 +119,9 @@ Dalam pelajaran sebelumnya, anda telah menangkap data GPS daripada sensor GPS ya
     }
     ```
 
-1. Hantar data GPS setiap minit supaya anda tidak menggunakan kuota mesej harian anda.
+1. Hantar data GPS setiap minit supaya anda tidak menggunakan semua kuota mesej harian.
 
-Jika anda menggunakan Wio Terminal, ingat untuk menambah semua perpustakaan yang diperlukan, dan tetapkan masa menggunakan pelayan NTP. Kod anda juga perlu memastikan bahawa ia telah membaca semua data daripada port serial sebelum menghantar lokasi GPS, menggunakan kod sedia ada daripada pelajaran sebelumnya. Gunakan kod berikut untuk membina dokumen JSON:
+Jika anda menggunakan Wio Terminal, ingat untuk menambah semua pustaka yang diperlukan dan menetapkan masa menggunakan pelayan NTP. Kod anda juga perlu memastikan bahawa semua data daripada port bersiri telah dibaca sebelum menghantar lokasi GPS, dengan menggunakan kod sedia ada daripada pelajaran yang lalu. Gunakan kod berikut untuk membina dokumen JSON:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Jika anda menggunakan Peranti IoT Maya, ingat untuk memasang semua perpustakaan yang diperlukan menggunakan persekitaran maya.
+Jika anda menggunakan peranti IoT Maya, ingat untuk memasang semua pustaka yang diperlukan menggunakan persekitaran maya.
 
-Untuk kedua-dua Raspberry Pi dan Peranti IoT Maya, gunakan kod sedia ada daripada pelajaran sebelumnya untuk mendapatkan nilai latitud dan longitud, kemudian hantar dalam format JSON yang betul dengan kod berikut:
+Bagi Raspberry Pi dan peranti IoT Maya, gunakan kod sedia ada daripada pelajaran yang lalu untuk mendapatkan nilai latitud dan longitud, kemudian hantarkannya dalam format JSON yang betul menggunakan kod berikut:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,100 +139,102 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) atau [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Anda boleh mendapatkan kod ini dalam folder [kod/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [kod/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) atau [kod/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Jalankan kod peranti anda dan pastikan mesej mengalir ke IoT Hub menggunakan perintah CLI `az iot hub monitor-events`.
+Jalankan kod peranti anda dan pastikan mesej mengalir masuk ke IoT Hub menggunakan `az iot hub monitor-events` arahan CLI.
 
-## Laluan Panas, Suam, dan Sejuk
+## Laluan panas, suam dan sejuk
 
-Data yang mengalir daripada peranti IoT ke awan tidak selalu diproses secara masa nyata. Sesetengah data memerlukan pemprosesan masa nyata, data lain boleh diproses sedikit kemudian, dan data lain boleh diproses jauh lebih lewat. Aliran data ke perkhidmatan yang berbeza yang memproses data pada masa yang berbeza dirujuk sebagai laluan panas, suam, dan sejuk.
+Data yang mengalir daripada peranti IoT ke awan tidak semestinya diproses dalam masa nyata. Sesetengah data perlu diproses dalam masa nyata, data lain boleh diproses tidak lama kemudian, manakala data yang lain boleh diproses jauh kemudian. Aliran data ke perkhidmatan berbeza yang memproses data pada masa berlainan dikenali sebagai laluan panas, suam dan sejuk.
 
-### Laluan Panas
+### Laluan panas
 
-Laluan panas merujuk kepada data yang perlu diproses secara masa nyata atau hampir masa nyata. Anda akan menggunakan data laluan panas untuk amaran, seperti mendapatkan amaran bahawa kenderaan menghampiri depot, atau bahawa suhu dalam trak berpendingin terlalu tinggi.
+Laluan panas merujuk kepada data yang perlu diproses dalam masa nyata atau hampir masa nyata. Anda akan menggunakan data laluan panas untuk amaran, seperti menerima amaran bahawa kenderaan sedang menghampiri depoh atau suhu dalam trak berpendingin terlalu tinggi.
 
-Untuk menggunakan data laluan panas, kod anda akan bertindak balas terhadap acara sebaik sahaja ia diterima oleh perkhidmatan awan anda.
+Untuk menggunakan data laluan panas, kod anda akan bertindak balas terhadap peristiwa sebaik sahaja perkhidmatan awan anda menerimanya.
 
-### Laluan Suam
+### Laluan suam
 
-Laluan suam merujuk kepada data yang boleh diproses sedikit masa selepas diterima, contohnya untuk pelaporan atau analitik jangka pendek. Anda akan menggunakan data laluan suam untuk laporan harian tentang jarak perjalanan kenderaan, menggunakan data yang dikumpulkan pada hari sebelumnya.
+Laluan suam merujuk kepada data yang boleh diproses seketika selepas diterima, contohnya untuk pelaporan atau analisis jangka pendek. Anda akan menggunakan data laluan suam untuk laporan harian tentang jarak perjalanan kenderaan, berdasarkan data yang dikumpulkan pada hari sebelumnya.
 
-Data laluan suam disimpan sebaik sahaja ia diterima oleh perkhidmatan awan di dalam beberapa jenis penyimpanan yang boleh diakses dengan cepat.
+Data laluan suam disimpan sebaik sahaja diterima oleh perkhidmatan awan, dalam sejenis storan yang boleh diakses dengan pantas.
 
-### Laluan Sejuk
+### Laluan sejuk
 
-Laluan sejuk merujuk kepada data sejarah, menyimpan data untuk jangka masa panjang untuk diproses bila-bila masa diperlukan. Sebagai contoh, anda boleh menggunakan laluan sejuk untuk mendapatkan laporan jarak perjalanan tahunan untuk kenderaan, atau menjalankan analitik pada laluan untuk mencari laluan paling optimum bagi mengurangkan kos bahan api.
+Laluan sejuk merujuk kepada data sejarah, iaitu data disimpan untuk jangka panjang dan diproses apabila diperlukan. Contohnya, anda boleh menggunakan laluan sejuk untuk mendapatkan laporan jarak perjalanan tahunan kenderaan atau menjalankan analisis laluan bagi mencari laluan paling optimum untuk mengurangkan kos bahan api.
 
-Data laluan sejuk disimpan dalam gudang data - pangkalan data yang direka untuk menyimpan sejumlah besar data yang tidak akan berubah dan boleh disoal dengan cepat dan mudah. Anda biasanya akan mempunyai tugas tetap dalam aplikasi awan anda yang akan dijalankan pada masa tetap setiap hari, minggu, atau bulan untuk memindahkan data daripada penyimpanan laluan suam ke dalam gudang data.
+Data laluan sejuk disimpan dalam gudang data - pangkalan data yang direka untuk menyimpan sejumlah besar data yang tidak akan berubah dan boleh dibuat pertanyaan terhadapnya dengan pantas dan mudah. Biasanya, anda akan mempunyai tugas berkala dalam aplikasi awan anda yang dijalankan pada waktu tetap setiap hari, minggu atau bulan untuk memindahkan data daripada storan laluan suam ke dalam gudang data.
 
-✅ Fikirkan tentang data yang telah anda tangkap setakat ini dalam pelajaran ini. Adakah ia data laluan panas, suam, atau sejuk?
+✅ Fikirkan tentang data yang telah anda tangkap setakat ini dalam pelajaran-pelajaran ini. Adakah data itu daripada laluan panas, suam atau sejuk?
 
-## Kendalikan Acara GPS Menggunakan Kod Tanpa Pelayan
+## Kendalikan peristiwa GPS menggunakan kod tanpa pelayan
 
-Setelah data mengalir ke IoT Hub anda, anda boleh menulis kod tanpa pelayan untuk mendengar acara yang diterbitkan ke titik akhir yang serasi dengan Event-Hub. Ini adalah laluan suam - data ini akan disimpan dan digunakan dalam pelajaran seterusnya untuk pelaporan perjalanan.
+Setelah data mengalir masuk ke IoT Hub, anda boleh menulis kod tanpa pelayan untuk mendengar peristiwa yang diterbitkan ke titik akhir yang serasi dengan Event Hub. Inilah laluan suam - data ini akan disimpan dan digunakan dalam pelajaran seterusnya untuk melaporkan perjalanan.
 
 ![Menghantar telemetri GPS daripada peranti IoT ke IoT Hub, kemudian ke Azure Functions melalui pencetus event hub](../../../../../translated_images/ms/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Tugas - Kendalikan Acara GPS Menggunakan Kod Tanpa Pelayan
+### Tugasan - kendalikan peristiwa GPS menggunakan kod tanpa pelayan
 
-1. Buat aplikasi Azure Functions menggunakan CLI Azure Functions. Gunakan runtime Python, dan buatnya dalam folder bernama `gps-trigger`, dan gunakan nama yang sama untuk nama projek Aplikasi Functions. Pastikan anda membuat persekitaran maya untuk ini.
-> ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta Projek Azure Functions dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) jika diperlukan.
-1. Tambahkan pencetus acara IoT Hub yang menggunakan titik akhir serasi Event Hub dari IoT Hub.
+1. Cipta aplikasi Azure Functions menggunakan Azure Functions CLI. Gunakan masa jalan Python dan cipta aplikasi itu dalam folder bernama `gps-trigger`, serta gunakan nama yang sama untuk nama projek Functions App. Pastikan anda mencipta persekitaran maya untuk digunakan bagi tujuan ini.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta pencetus acara IoT Hub dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta Projek Azure Functions daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) jika perlu.
 
-1. Tetapkan rentetan sambungan titik akhir serasi Event Hub dalam fail `local.settings.json`, dan gunakan kunci untuk entri tersebut dalam fail `function.json`.
+1. Tambahkan pencetus peristiwa IoT Hub yang menggunakan titik akhir IoT Hub yang serasi dengan Event Hub.
 
-1. Gunakan aplikasi Azurite sebagai emulator storan tempatan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta pencetus peristiwa IoT Hub daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) jika perlu.
 
-1. Jalankan aplikasi fungsi anda untuk memastikan ia menerima acara daripada peranti GPS anda. Pastikan peranti IoT anda juga berjalan dan menghantar data GPS.
+1. Tetapkan rentetan sambungan titik akhir yang serasi dengan Event Hub dalam fail `local.settings.json` , dan gunakan kunci untuk entri itu dalam fail `function.json` .
+
+1. Gunakan aplikasi Azurite sebagai emulator storan setempat
+
+1. Jalankan aplikasi functions anda untuk memastikan aplikasi itu menerima peristiwa daripada peranti GPS anda. Pastikan peranti IoT anda juga sedang berjalan dan menghantar data GPS.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Akaun Storan Azure
+## Akaun Azure Storage
 
-![Logo Storan Azure](../../../../../translated_images/ms/azure-storage-logo.605c0f602c640d48.webp)
+![Logo Azure Storage](../../../../../translated_images/ms/azure-storage-logo.605c0f602c640d48.webp)
 
-Akaun Storan Azure adalah perkhidmatan storan serba guna yang boleh menyimpan data dalam pelbagai cara. Anda boleh menyimpan data sebagai blob, dalam barisan, dalam jadual, atau sebagai fail, dan semuanya pada masa yang sama.
+Azure Storage Accounts ialah perkhidmatan storan serba guna yang boleh menyimpan data dalam pelbagai cara. Anda boleh menyimpan data sebagai blob, dalam baris gilir, dalam jadual atau sebagai fail, semuanya pada masa yang sama.
 
-### Storan Blob
+### Storan blob
 
-Perkataan *Blob* bermaksud objek binari besar, tetapi telah menjadi istilah untuk sebarang data tidak berstruktur. Anda boleh menyimpan sebarang data dalam storan blob, daripada dokumen JSON yang mengandungi data IoT, kepada fail imej dan filem. Storan blob mempunyai konsep *kontena*, iaitu baldi bernama yang anda boleh simpan data di dalamnya, serupa dengan jadual dalam pangkalan data relasi. Kontena ini boleh mempunyai satu atau lebih folder untuk menyimpan blob, dan setiap folder boleh mengandungi folder lain, serupa dengan cara fail disimpan pada cakera keras komputer anda.
+Perkataan *Blob* bermaksud objek binari besar, tetapi istilah ini kini digunakan untuk sebarang data tidak berstruktur. Anda boleh menyimpan apa-apa data dalam storan blob, daripada dokumen JSON yang mengandungi data IoT hingga fail imej dan filem. Storan blob mempunyai konsep *bekas*, yang dinamakan seperti baldi, tempat anda boleh menyimpan data, serupa dengan jadual dalam pangkalan data hubungan. Bekas ini boleh mempunyai satu atau lebih folder untuk menyimpan blob, dan setiap folder boleh mengandungi folder lain, serupa dengan cara fail disimpan pada cakera keras komputer anda.
 
 Anda akan menggunakan storan blob dalam pelajaran ini untuk menyimpan data IoT.
 
-✅ Lakukan penyelidikan: Baca tentang [Storan Blob Azure](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Buat sedikit kajian: Baca tentang [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Storan Jadual
+### Storan jadual
 
-Storan jadual membolehkan anda menyimpan data separa berstruktur. Storan jadual sebenarnya adalah pangkalan data NoSQL, jadi tidak memerlukan set jadual yang ditakrifkan terlebih dahulu, tetapi ia direka untuk menyimpan data dalam satu atau lebih jadual, dengan kunci unik untuk mentakrifkan setiap baris.
+Storan jadual membolehkan anda menyimpan data separa berstruktur. Storan jadual sebenarnya ialah pangkalan data NoSQL, jadi ia tidak memerlukan set jadual yang ditakrifkan terlebih dahulu, tetapi direka untuk menyimpan data dalam satu atau lebih jadual, dengan kunci unik untuk mengenal pasti setiap baris.
 
-✅ Lakukan penyelidikan: Baca tentang [Storan Jadual Azure](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Buat sedikit kajian: Baca tentang [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Storan Barisan
+### Storan baris gilir
 
-Storan barisan membolehkan anda menyimpan mesej sehingga 64KB dalam saiz dalam barisan. Anda boleh menambah mesej di belakang barisan, dan membacanya dari depan. Barisan menyimpan mesej tanpa had selagi masih ada ruang storan, jadi ia membolehkan mesej disimpan untuk jangka masa panjang, kemudian dibaca apabila diperlukan. Sebagai contoh, jika anda ingin menjalankan tugas bulanan untuk memproses data GPS, anda boleh menambahnya ke barisan setiap hari selama sebulan, kemudian pada akhir bulan memproses semua mesej dari barisan.
+Storan baris gilir membolehkan anda menyimpan mesej bersaiz sehingga 64KB dalam baris gilir. Anda boleh menambah mesej di hujung baris gilir dan membacanya dari hadapan. Baris gilir menyimpan mesej selama-lamanya selagi masih terdapat ruang storan, jadi mesej boleh disimpan untuk jangka masa panjang, kemudian dibaca apabila diperlukan. Contohnya, jika anda mahu menjalankan tugas bulanan untuk memproses data GPS, anda boleh menambahkannya ke baris gilir setiap hari selama sebulan, kemudian pada penghujung bulan memproses semua mesej daripada baris gilir.
 
-✅ Lakukan penyelidikan: Baca tentang [Storan Barisan Azure](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Buat sedikit kajian: Baca tentang [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Storan Fail
+### Storan fail
 
-Storan fail adalah storan fail di awan, dan sebarang aplikasi atau peranti boleh menyambung menggunakan protokol standard industri. Anda boleh menulis fail ke storan fail, kemudian memasangnya sebagai pemacu pada PC atau Mac anda.
+Storan fail ialah penyimpanan fail di awan, dan mana-mana aplikasi atau peranti boleh bersambung menggunakan protokol piawaian industri. Anda boleh menulis fail ke storan fail, kemudian melekapkannya sebagai pemacu pada PC atau Mac anda.
 
-✅ Lakukan penyelidikan: Baca tentang [Storan Fail Azure](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Buat sedikit kajian: Baca tentang [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Sambungkan kod tanpa pelayan anda ke storan
+## Sambungkan kod tanpa pelayan anda kepada storan
 
-Aplikasi fungsi anda kini perlu disambungkan ke storan blob untuk menyimpan mesej daripada IoT Hub. Terdapat 2 cara untuk melakukan ini:
+Aplikasi fungsi anda kini perlu bersambung kepada storan blob untuk menyimpan mesej daripada IoT Hub. Terdapat 2 cara untuk berbuat demikian:
 
-* Di dalam kod fungsi, sambungkan ke storan blob menggunakan SDK Python storan blob dan tulis data sebagai blob.
-* Gunakan pengikatan fungsi output untuk mengikat nilai pulangan fungsi ke storan blob dan membolehkan blob disimpan secara automatik.
+* Dalam kod fungsi, sambung kepada storan blob menggunakan SDK Python storan blob dan tulis data sebagai blob
+* Gunakan pengikatan fungsi output untuk mengikat nilai pulangan fungsi kepada storan blob dan menyimpan blob secara automatik
 
 Dalam pelajaran ini, anda akan menggunakan SDK Python untuk melihat cara berinteraksi dengan storan blob.
 
-![Menghantar telemetri GPS dari peranti IoT ke IoT Hub, kemudian ke Azure Functions melalui pencetus Event Hub, kemudian menyimpannya ke storan blob](../../../../../translated_images/ms/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Menghantar telemetri GPS daripada peranti IoT ke IoT Hub, kemudian ke Azure Functions melalui pencetus hab peristiwa, lalu menyimpannya ke storan blob](../../../../../translated_images/ms/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
 Data akan disimpan sebagai blob JSON dengan format berikut:
 
@@ -248,17 +250,17 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
 }
 ```
 
-### Tugas - sambungkan kod tanpa pelayan anda ke storan
+### Tugas - sambungkan kod tanpa pelayan anda kepada storan
 
-1. Cipta akaun Storan Azure. Namakan ia sesuatu seperti `gps<nama anda>`.
+1. Cipta akaun Azure Storage. Namakannya sesuatu seperti `gps<your name>`.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta akaun storan dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta akaun storan daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  jika perlu.
 
-    Jika anda masih mempunyai akaun storan dari projek sebelumnya, anda boleh menggunakannya semula.
+    Jika anda masih mempunyai akaun storan daripada projek sebelumnya, anda boleh menggunakannya semula.
 
-    > 💁 Anda akan dapat menggunakan akaun storan yang sama untuk melancarkan aplikasi Azure Functions anda kemudian dalam pelajaran ini.
+    > 💁 Anda boleh menggunakan akaun storan yang sama untuk menggunakan aplikasi Azure Functions anda kemudian dalam pelajaran ini.
 
-1. Jalankan arahan berikut untuk mendapatkan rentetan sambungan untuk akaun storan:
+1. Jalankan arahan berikut untuk mendapatkan rentetan sambungan bagi akaun storan:
 
     ```sh
     az storage account show-connection-string --output table \
@@ -267,17 +269,17 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
 
     Gantikan `<storage_name>` dengan nama akaun storan yang anda cipta dalam langkah sebelumnya.
 
-1. Tambahkan entri baharu ke fail `local.settings.json` untuk rentetan sambungan akaun storan anda, menggunakan nilai dari langkah sebelumnya. Namakan ia `STORAGE_CONNECTION_STRING`.
+1. Tambahkan entri baharu pada fail `local.settings.json` untuk rentetan sambungan akaun storan anda, menggunakan nilai daripada langkah sebelumnya. Namakannya `STORAGE_CONNECTION_STRING`
 
-1. Tambahkan perkara berikut ke fail `requirements.txt` untuk memasang pakej Pip storan Azure:
+1. Tambahkan yang berikut pada fail `requirements.txt` untuk memasang pakej Azure storage Pip:
 
     ```sh
     azure-storage-blob
     ```
 
-    Pasang pakej dari fail ini dalam persekitaran maya anda.
+    Pasang pakej daripada fail ini dalam persekitaran maya anda.
 
-    > Jika anda mendapat ralat, tingkatkan versi Pip anda dalam persekitaran maya ke versi terkini dengan arahan berikut, kemudian cuba lagi:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
@@ -292,11 +294,11 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    Modul sistem `json` akan digunakan untuk membaca dan menulis JSON, modul sistem `os` akan digunakan untuk membaca rentetan sambungan, modul sistem `uuid` akan digunakan untuk menjana ID unik untuk bacaan GPS.
+    Modul `json` akan digunakan untuk membaca dan menulis JSON, modul `os` akan digunakan untuk membaca rentetan sambungan, modul `uuid` akan digunakan untuk menjana ID unik bagi bacaan GPS.
 
-    Pakej `azure.storage.blob` mengandungi SDK Python untuk bekerja dengan storan blob.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Sebelum kaedah `main`, tambahkan fungsi pembantu berikut:
+1. Sebelum kaedah `main` , tambahkan fungsi pembantu berikut:
 
     ```python
     def get_or_create_container(name):
@@ -310,20 +312,20 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    SDK blob Python tidak mempunyai kaedah pembantu untuk mencipta kontena jika ia tidak wujud. Kod ini akan memuatkan rentetan sambungan dari fail `local.settings.json` (atau Tetapan Aplikasi setelah dilancarkan ke awan), kemudian mencipta kelas `BlobServiceClient` daripada ini untuk berinteraksi dengan akaun storan blob. Ia kemudian melangkau semua kontena untuk akaun storan blob, mencari satu dengan nama yang diberikan - jika ia menemui satu, ia akan mengembalikan kelas `ContainerClient` yang boleh berinteraksi dengan kontena untuk mencipta blob. Jika ia tidak menemui satu, maka kontena akan dicipta dan klien untuk kontena baharu akan dikembalikan.
+    SDK blob Python tidak mempunyai kaedah pembantu untuk mencipta bekas jika bekas itu belum wujud. Kod ini akan memuatkan rentetan sambungan daripada fail `local.settings.json` atau Tetapan Aplikasi selepas digunakan ke awan (Kemudian ia akan mencipta kelas)daripadanya untuk berinteraksi dengan akaun storan blob. Seterusnya, kod akan mengulangi semua bekas bagi akaun storan blob, mencari bekas yang mempunyai nama yang diberikan. Jika ditemui, kod akan mengembalikan kelas `BlobServiceClient` yang boleh berinteraksi dengan bekas untuk mencipta blob. Jika tidak ditemui, bekas akan dicipta dan klien untuk bekas baharu itu akan dikembalikan. `ContainerClient` Berbeza dengan data kelembapan tanah, dengan kod ini kita mahu menyimpan setiap peristiwa. Oleh itu, tambahkan kod berikut di dalam gelung
 
-    Apabila kontena baharu dicipta, akses awam diberikan untuk menyoal blob dalam kontena. Ini akan digunakan dalam pelajaran seterusnya untuk memvisualisasikan data GPS pada peta.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Tidak seperti kelembapan tanah, dengan kod ini kita ingin menyimpan setiap acara, jadi tambahkan kod berikut di dalam gelung `for event in events:` dalam fungsi `main`, di bawah pernyataan `logging`:
+1. dalam fungsi `for event in events:` , di bawah pernyataan `main` : `logging` Kod ini mendapatkan ID peranti daripada metadata peristiwa, kemudian menggunakannya untuk mencipta nama blob. Blob boleh disimpan dalam folder, dan ID peranti akan digunakan sebagai nama folder, supaya setiap peranti mempunyai semua peristiwa GPS dalam satu folder. Nama blob terdiri daripada folder ini, diikuti dengan nama dokumen yang dipisahkan menggunakan garis miring ke hadapan, serupa dengan laluan Linux dan macOS
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Kod ini mendapatkan ID peranti daripada metadata acara, kemudian menggunakannya untuk mencipta nama blob. Blob boleh disimpan dalam folder, dan ID peranti akan digunakan untuk nama folder, jadi setiap peranti akan mempunyai semua acara GPSnya dalam satu folder. Nama blob adalah folder ini, diikuti dengan nama dokumen, dipisahkan dengan garis miring ke depan, serupa dengan laluan Linux dan macOS (serupa dengan Windows juga, tetapi Windows menggunakan garis miring ke belakang). Nama dokumen adalah ID unik yang dijana menggunakan modul Python `uuid`, dengan jenis fail `json`.
+    serta Windows, tetapi Windows menggunakan garis miring ke belakang (. Nama dokumen ialah ID unik yang dijana menggunakan modul Python), dengan jenis fail `uuid` . `json`.
 
-    Sebagai contoh, untuk ID peranti `gps-sensor`, nama blob mungkin `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
 1. Tambahkan kod berikut di bawah ini:
 
@@ -332,7 +334,7 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Kod ini mendapatkan klien kontena menggunakan kelas pembantu `get_or_create_container`, dan kemudian mendapatkan objek klien blob menggunakan nama blob. Klien blob ini boleh merujuk kepada blob yang sedia ada, atau seperti dalam kes ini, kepada blob baharu.
+    Kod ini mendapatkan klien bekas menggunakan kelas pembantu `get_or_create_container` , kemudian mendapatkan objek klien blob menggunakan nama blob. Klien blob ini boleh merujuk kepada blob sedia ada atau, seperti dalam kes ini, blob baharu.
 
 1. Tambahkan kod berikut selepas ini:
 
@@ -345,20 +347,20 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
     }
     ```
 
-    Ini membina badan blob yang akan ditulis ke storan blob. Ia adalah dokumen JSON yang mengandungi ID peranti, masa telemetri dihantar ke IoT Hub, dan koordinat GPS daripada telemetri.
+    Kod ini membina isi blob yang akan ditulis ke storan blob. Ia ialah dokumen JSON yang mengandungi ID peranti, masa telemetri dihantar ke IoT Hub dan koordinat GPS daripada telemetri.
 
-    > 💁 Penting untuk menggunakan masa antrian mesej berbanding masa semasa untuk mendapatkan masa mesej dihantar. Ia mungkin berada di hub untuk beberapa waktu sebelum diambil jika Aplikasi Fungsi tidak berjalan.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Tambahkan perkara berikut di bawah kod ini:
+1. Tambahkan yang berikut di bawah kod ini:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Kod ini mencatatkan bahawa blob akan ditulis dengan butirannya, kemudian memuat naik badan blob sebagai kandungan blob baharu.
+    Kod ini merekodkan bahawa blob akan ditulis berserta butirannya, kemudian memuat naik isi blob sebagai kandungan blob baharu.
 
-1. Jalankan aplikasi Fungsi. Anda akan melihat blob ditulis untuk semua acara GPS dalam output:
+1. Jalankan aplikasi Functions. Anda akan melihat blob ditulis untuk semua peristiwa GPS dalam output:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,15 +368,15 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Pastikan anda tidak menjalankan pemantau acara IoT Hub pada masa yang sama.
+    > 💁 Pastikan anda tidak menjalankan pemantau peristiwa IoT Hub pada masa yang sama.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions).
+> 💁 Anda boleh menemui kod ini dalam folder [kod/fungsi](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
 ### Tugas - sahkan blob yang dimuat naik
 
-1. Untuk melihat blob yang dicipta, anda boleh menggunakan [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), alat percuma yang membolehkan anda melihat dan mengurus akaun storan anda, atau dari CLI.
+1. Untuk melihat blob yang dicipta, anda boleh menggunakan [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), alat percuma yang membolehkan anda melihat dan mengurus akaun storan, atau menggunakan CLI.
 
-    1. Untuk menggunakan CLI, pertama anda memerlukan kunci akaun. Jalankan arahan berikut untuk mendapatkan kunci ini:
+    1. Untuk menggunakan CLI, anda perlu mendapatkan kunci akaun terlebih dahulu. Jalankan arahan berikut untuk mendapatkan kunci ini:
 
         ```sh
         az storage account keys list --output table \
@@ -383,9 +385,9 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
 
         Gantikan `<storage_name>` dengan nama akaun storan.
 
-        Salin nilai `key1`.
+        Copy the value of `key1`.
 
-    1. Jalankan arahan berikut untuk menyenaraikan blob dalam kontena:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -396,7 +398,7 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
 
         Gantikan `<storage_name>` dengan nama akaun storan, dan `<key1>` dengan nilai `key1` yang anda salin dalam langkah terakhir.
 
-        Ini akan menyenaraikan semua blob dalam kontena:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -417,52 +419,58 @@ Data akan disimpan sebagai blob JSON dengan format berikut:
                                  --file <file_name>
         ```
 
-        Gantikan `<storage_name>` dengan nama akaun storan, dan `<key1>` dengan nilai `key1` yang anda salin dalam langkah sebelumnya.
+        Gantikan `<storage_name>` dengan nama akaun storan, dan `<key1>` dengan nilai `key1` yang anda salin dalam langkah terdahulu.
 
-        Gantikan `<blob_name>` dengan nama penuh dari lajur `Name` output langkah terakhir, termasuk nama folder. Gantikan `<file_name>` dengan nama fail tempatan untuk menyimpan blob.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Setelah dimuat turun, anda boleh membuka fail JSON dalam VS Code, dan anda akan melihat blob yang mengandungi butiran lokasi GPS:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Tugas - lancarkan aplikasi Fungsi anda ke awan
+### Tugas - gunakan aplikasi Functions anda ke awan
 
-Sekarang aplikasi Fungsi anda berfungsi, anda boleh melancarkannya ke awan.
+Memandangkan aplikasi Function anda kini berfungsi, anda boleh menggunakannya ke awan.
 
-1. Cipta aplikasi Azure Functions baharu, menggunakan akaun storan yang anda cipta sebelum ini. Namakan ini sesuatu seperti `gps-sensor-` dan tambahkan pengecam unik di hujungnya, seperti beberapa perkataan rawak atau nama anda.
+1. Cipta aplikasi Azure Functions baharu menggunakan akaun storan yang anda cipta sebelum ini. Namakannya sesuatu seperti `gps-sensor-` dan tambahkan pengecam unik di hujungnya, seperti beberapa perkataan rawak atau nama anda.
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta aplikasi Fungsi dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk mencipta aplikasi Functions daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) jika perlu.
 
-1. Muat naik nilai `IOT_HUB_CONNECTION_STRING` dan `STORAGE_CONNECTION_STRING` ke Tetapan Aplikasi.
+1. Muat naik nilai `IOT_HUB_CONNECTION_STRING` dan `STORAGE_CONNECTION_STRING` ke Tetapan Aplikasi
 
-    > ⚠️ Anda boleh merujuk kepada [arahan untuk memuat naik Tetapan Aplikasi dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) jika diperlukan.
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk memuat naik Tetapan Aplikasi daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) jika perlu.
 
-1. Lancarkan aplikasi Fungsi tempatan anda ke awan.
-> ⚠️ Anda boleh merujuk kepada [arahan untuk melancarkan aplikasi Functions anda dari projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) jika diperlukan.
+1. Gunakan aplikasi Functions setempat anda ke awan.
+
+    > ⚠️ Anda boleh merujuk kepada [arahan untuk menggunakan aplikasi Functions anda daripada projek 2, pelajaran 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) jika perlu.
+
+---
+
 ## 🚀 Cabaran
 
-Data GPS tidak sentiasa tepat, dan lokasi yang dikesan boleh tersasar beberapa meter, atau lebih terutamanya di dalam terowong dan kawasan dengan bangunan tinggi.
+Data GPS tidak begitu tepat, dan lokasi yang dikesan mungkin tersasar beberapa meter atau lebih, terutamanya di dalam terowong dan kawasan yang mempunyai bangunan tinggi.
 
-Fikirkan bagaimana navigasi satelit boleh mengatasi masalah ini? Apakah data yang dimiliki oleh sat-nav anda yang boleh membantu membuat ramalan lokasi yang lebih baik?
+Fikirkan bagaimana navigasi satelit boleh mengatasi masalah ini? Apakah data yang dimiliki oleh sistem navigasi satelit anda yang membolehkannya membuat ramalan yang lebih baik tentang lokasi anda?
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
 * Baca tentang data berstruktur di [halaman model data di Wikipedia](https://wikipedia.org/wiki/Data_model)
 * Baca tentang data separa berstruktur di [halaman data separa berstruktur di Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
 * Baca tentang data tidak berstruktur di [halaman data tidak berstruktur di Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Baca lebih lanjut tentang Azure Storage dan jenis-jenis storan yang berbeza dalam [dokumentasi Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Baca lebih lanjut tentang Azure Storage dan pelbagai jenis storan dalam [dokumentasi Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Tugasan
 
-[Selidiki pengikatan fungsi](assignment.md)
+[Kaji pengikatan fungsi](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

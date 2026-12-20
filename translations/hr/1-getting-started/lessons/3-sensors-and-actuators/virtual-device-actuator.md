@@ -1,14 +1,14 @@
-# Izradite noćno svjetlo - Virtualni IoT hardver
+# Izradite noćno svjetlo – virtualni IoT hardver
 
-U ovom dijelu lekcije, dodati ćete LED na svoj virtualni IoT uređaj i koristiti ga za stvaranje noćnog svjetla.
+U ovom ćete dijelu lekcije dodati LED-icu svom virtualnom IoT uređaju i upotrijebiti je za izradu noćnog svjetla.
 
 ## Virtualni hardver
 
-Noćno svjetlo zahtijeva jedan aktuator, kreiran u CounterFit aplikaciji.
+Noćnom svjetlu potreban je jedan aktuator, koji ćete izraditi u aplikaciji CounterFit.
 
-Aktuator je **LED**. Na fizičkom IoT uređaju, to bi bila [svjetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emitira svjetlo kada kroz nju teče struja. Ovo je digitalni aktuator koji ima 2 stanja, uključeno i isključeno. Slanje vrijednosti 1 uključuje LED, a vrijednost 0 ga isključuje.
+Aktuator je **LED-ica**. U fizičkom IoT uređaju to bi bila [svjetleća dioda](https://wikipedia.org/wiki/Light-emitting_diode) koja emitira svjetlost kada kroz nju prolazi struja. To je digitalni aktuator s 2 stanja: uključenim i isključenim. Slanjem vrijednosti 1 LED-ica se uključuje, a slanjem vrijednosti 0 isključuje.
 
-Logika noćnog svjetla u pseudo-kodu je:
+Logika noćnog svjetla u pseudokodu glasi:
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### Dodavanje aktuatora u CounterFit
 
-Za korištenje virtualnog LED-a, potrebno ga je dodati u CounterFit aplikaciju.
+Da biste upotrijebili virtualnu LED-icu, morate je dodati u aplikaciju CounterFit
 
-#### Zadatak - dodajte aktuator u CounterFit
+#### Zadatak – dodajte aktuator u CounterFit
 
-Dodajte LED u CounterFit aplikaciju.
+Dodajte LED-icu u aplikaciju CounterFit.
 
-1. Provjerite je li CounterFit web aplikacija pokrenuta iz prethodnog dijela zadatka. Ako nije, pokrenite je i ponovno dodajte senzor svjetla.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta od prethodnog dijela ovog zadatka. Ako nije, pokrenite je i ponovno dodajte senzor svjetla.
 
-1. Kreirajte LED:
+1. Izradite LED-icu:
 
-    1. U okviru *Create actuator* u *Actuator* panelu, otvorite padajući izbornik *Actuator type* i odaberite *LED*.
+    1. U okviru *Stvori aktuator* u okviru *Aktuator* otvorite padajući izbornik *Vrsta aktuatora* i odaberite *LED-ica*.
 
-    1. Postavite *Pin* na *5*.
+    1. Postavite *Pin* na *5*
 
-    1. Kliknite na gumb **Add** za kreiranje LED-a na pinu 5.
+    1. Odaberite gumb **Dodaj** da biste izradili LED-icu na pinu 5
 
-    ![Postavke LED-a](../../../../../translated_images/hr/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![Postavke LED-ice](../../../../../translated_images/hr/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED će biti kreiran i pojavit će se na popisu aktuatora.
+    LED-ica će se izraditi i pojaviti na popisu aktuatora.
 
-    ![Kreirani LED](../../../../../translated_images/hr/counterfit-led.c0ab02de6d256ad8.webp)
+    ![Izrađena LED-ica](../../../../../translated_images/hr/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Nakon što je LED kreiran, možete promijeniti boju koristeći *Color* alat za odabir boje. Kliknite na gumb **Set** za promjenu boje nakon što je odabrana.
+    Nakon izrade LED-ice možete promijeniti njezinu boju pomoću *odabira boje* . Odaberite gumb **Postavi** da biste promijenili boju nakon što je odaberete.
 
 ### Programiranje noćnog svjetla
 
-Noćno svjetlo sada se može programirati koristeći CounterFit senzor svjetla i LED.
+Sada možete programirati noćno svjetlo pomoću senzora svjetla CounterFit i LED-ice.
 
-#### Zadatak - programirajte noćno svjetlo
+#### Zadatak – programirajte noćno svjetlo
 
 Programirajte noćno svjetlo.
 
-1. Otvorite projekt noćnog svjetla u VS Code koji ste kreirali u prethodnom dijelu zadatka. Ako je potrebno, zatvorite i ponovno kreirajte terminal kako biste osigurali da radi unutar virtualnog okruženja.
+1. Otvorite projekt noćnog svjetla u VS Codeu koji ste izradili u prethodnom dijelu ovog zadatka. Ako je potrebno, zatvorite terminal i ponovno ga otvorite kako biste provjerili radi li u virtualnom okruženju.
 
-1. Otvorite datoteku `app.py`.
+1. Otvorite `app.py` datoteku
 
-1. Dodajte sljedeći kod u datoteku `app.py` za uvoz potrebne biblioteke. Ovo treba dodati na vrh, ispod ostalih `import` linija.
+1. Dodajte sljedeći kod u `app.py` datoteku da biste se povezali i uvezli potrebnu biblioteku. Dodajte ga na vrh, ispod ostalih `import` naredbi.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    Izjava `from counterfit_shims_grove.grove_led import GroveLed` uvozi `GroveLed` iz CounterFit Grove shim Python biblioteka. Ova biblioteka sadrži kod za interakciju s LED-om kreiranim u CounterFit aplikaciji.
+    Naredba `from counterfit_shims_grove.grove_led import GroveLed` uvozi `GroveLed` iz biblioteka CounterFit Grove shim za Python. Ta biblioteka sadrži kod za rad s LED-icom izrađenom u aplikaciji CounterFit.
 
-1. Dodajte sljedeći kod nakon deklaracije `light_sensor` za kreiranje instance klase koja upravlja LED-om:
+1. Dodajte sljedeći kod nakon deklaracije `light_sensor` da biste stvorili instancu klase koja upravlja LED-icom:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Linija `led = GroveLed(5)` kreira instancu klase `GroveLed` povezujući se na pin **5** - CounterFit Grove pin na koji je LED povezan.
+    Redak `led = GroveLed(5)` stvara instancu klase `GroveLed` koja se povezuje s pinom **5** – pinom CounterFit Grove na koji je LED-ica spojena.
 
-1. Dodajte provjeru unutar `while` petlje, prije `time.sleep`, za provjeru razine svjetla i uključivanje ili isključivanje LED-a:
+1. Dodajte provjeru unutar petlje `while` i prije naredbe `time.sleep` kako biste provjerili razinu osvjetljenja te uključili ili isključili LED-icu:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Programirajte noćno svjetlo.
         led.off()
     ```
 
-    Ovaj kod provjerava vrijednost `light`. Ako je manja od 300, poziva metodu `on` klase `GroveLed` koja šalje digitalnu vrijednost 1 LED-u, uključujući ga. Ako je vrijednost svjetla veća ili jednaka 300, poziva metodu `off`, šaljući digitalnu vrijednost 0 LED-u, isključujući ga.
+    Ovaj kod provjerava vrijednost `light` vrijednosti. Ako je ona manja od 300, poziva `on` metodu klase `GroveLed` koja šalje digitalnu vrijednost 1 LED-ici i uključuje je. Ako je vrijednost osvjetljenja veća ili jednaka 300, poziva `off` metodu koja LED-ici šalje digitalnu vrijednost 0 i isključuje je.
 
-    > 💁 Ovaj kod treba biti uvučen na istu razinu kao linija `print('Light level:', light)` kako bi bio unutar `while` petlje!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Iz terminala u VS Code-u, pokrenite sljedeće za pokretanje vaše Python aplikacije:
+1. U terminalu VS Codea pokrenite sljedeću naredbu da biste pokrenuli Python aplikaciju:
 
     ```sh
     python3 app.py
     ```
 
-    Vrijednosti svjetla će se ispisivati na konzolu.
+    Vrijednosti osvjetljenja ispisivat će se u konzoli.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Programirajte noćno svjetlo.
     Light level: 253
     ```
 
-1. Promijenite *Value* ili postavke *Random* kako biste varirali razinu svjetla iznad i ispod 300. LED će se uključivati i isključivati.
+1. Promijenite postavke *Vrijednost* ili *Nasumično* kako biste varirali razinu osvjetljenja iznad i ispod 300. LED-ica će se uključivati i isključivati.
 
-![LED u CounterFit aplikaciji se uključuje i isključuje kako se razina svjetla mijenja](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![LED-ica u aplikaciji CounterFit uključuje se i isključuje kako se mijenja razina osvjetljenja](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Ovaj kod možete pronaći u mapi [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
-😀 Vaš program za noćno svjetlo je uspješno završen!
+😀 Uspješno ste izradili program za noćno svjetlo!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

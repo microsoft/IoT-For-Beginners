@@ -1,63 +1,63 @@
-# Izdelaj nočno lučko - Raspberry Pi
+# Izdelava nočne lučke – Raspberry Pi
 
-V tem delu lekcije boste dodali svetlobni senzor na vaš Raspberry Pi.
+V tem delu lekcije boste Raspberry Pi dodali svetlobni senzor.
 
 ## Strojna oprema
 
-Senzor za to lekcijo je **svetlobni senzor**, ki uporablja [fotodiodo](https://wikipedia.org/wiki/Photodiode) za pretvorbo svetlobe v električni signal. Gre za analogni senzor, ki pošilja celoštevilsko vrednost od 0 do 1.000, kar označuje relativno količino svetlobe, ki ne ustreza nobeni standardni enoti, kot je [lux](https://wikipedia.org/wiki/Lux).
+Senzor v tej lekciji je **svetlobni senzor** ki uporablja [fotodiodo](https://wikipedia.org/wiki/Photodiode) za pretvorbo svetlobe v električni signal. To je analogni senzor, ki pošilja celoštevilsko vrednost od 0 do 1.000, ki označuje relativno količino svetlobe in ni izražena v nobeni standardni merski enoti, kot je [lux](https://wikipedia.org/wiki/Lux).
 
-Svetlobni senzor je zunanji Grove senzor in ga je treba povezati z Grove Base hat na Raspberry Pi.
+Svetlobni senzor je zunanji senzor Grove in ga je treba priključiti na razširitveno ploščo Grove Base Hat na Raspberry Pi.
 
-### Povežite svetlobni senzor
+### Priključite svetlobni senzor
 
-Grove svetlobni senzor, ki se uporablja za zaznavanje ravni svetlobe, je treba povezati z Raspberry Pi.
+Svetlobni senzor Grove, ki se uporablja za zaznavanje ravni svetlobe, je treba priključiti na Raspberry Pi.
 
-#### Naloga - povežite svetlobni senzor
+#### Naloga – priključite svetlobni senzor
 
-Povežite svetlobni senzor.
+Priključite svetlobni senzor
 
-![Grove svetlobni senzor](../../../../../translated_images/sl/grove-light-sensor.b8127b7c434e632d.webp)
+![Svetlobni senzor Grove](../../../../../translated_images/sl/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na modulu svetlobnega senzorja. Kabel bo šel noter le na en način.
+1. En konec kabla Grove vstavite v vtičnico na modulu svetlobnega senzorja. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Raspberry Pi izklopljen, povežite drugi konec Grove kabla z analogno vtičnico, označeno **A0**, na Grove Base hat, ki je pritrjen na Pi. Ta vtičnica je druga z desne strani v vrsti vtičnic poleg GPIO pinov.
+1. Ko je Raspberry Pi izklopljen, drugi konec kabla Grove priključite v analogno vtičnico z oznako **A0** na razširitveni plošči Grove Base Hat, priključeni na Pi. Ta vtičnica je druga z desne v vrsti vtičnic ob nožicah GPIO.
 
-![Grove svetlobni senzor povezan z vtičnico A0](../../../../../translated_images/sl/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![Svetlobni senzor Grove, priključen v vtičnico A0](../../../../../translated_images/sl/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## Programirajte svetlobni senzor
+## Programiranje svetlobnega senzorja
 
-Napravo je zdaj mogoče programirati z uporabo Grove svetlobnega senzorja.
+Napravo lahko zdaj programirate s svetlobnim senzorjem Grove.
 
-### Naloga - programirajte svetlobni senzor
+### Naloga – programirajte svetlobni senzor
 
 Programirajte napravo.
 
-1. Vklopite Pi in počakajte, da se zažene.
+1. Vklopite Pi in počakajte, da se zažene
 
-1. Odprite projekt nočne lučke v VS Code, ki ste ga ustvarili v prejšnjem delu naloge, bodisi neposredno na Pi bodisi prek povezave z Remote SSH razširitvijo.
+1. V VS Code odprite projekt nočne lučke, ki ste ga ustvarili v prejšnjem delu te naloge. Projekt lahko izvajate neposredno na Pi ali pa se povežete z razširitvijo Remote SSH.
 
-1. Odprite datoteko `app.py` in odstranite vso kodo iz nje.
+1. Odprite `app.py` datoteko in iz nje odstranite vso kodo
 
-1. Dodajte naslednjo kodo v datoteko `app.py`, da uvozite potrebne knjižnice:
+1. V datoteko `app.py` dodajte naslednjo kodo za uvoz potrebnih knjižnic:
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Ukaz `import time` uvozi modul `time`, ki bo uporabljen kasneje v tej nalogi.
+    Stavek `import time` uvozi `time` modul, ki ga boste uporabili pozneje v tej nalogi.
 
-    Ukaz `from grove.grove_light_sensor_v1_2 import GroveLightSensor` uvozi `GroveLightSensor` iz Grove Python knjižnic. Ta knjižnica vsebuje kodo za interakcijo z Grove svetlobnim senzorjem in je bila globalno nameščena med nastavitvijo Pi.
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
-1. Dodajte naslednjo kodo za zgornjo kodo, da ustvarite instanco razreda, ki upravlja svetlobni senzor:
+1. Za ustvarjanje primerka razreda, ki upravlja svetlobni senzor, dodajte naslednjo kodo za zgornjo kodo:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    Vrstica `light_sensor = GroveLightSensor(0)` ustvari instanco razreda `GroveLightSensor`, ki se povezuje na pin **A0** - analogni Grove pin, na katerega je povezan svetlobni senzor.
+    Vrstica `light_sensor = GroveLightSensor(0)` ustvari primerek razreda `GroveLightSensor` s povezavo na nožico **A0** – analogno nožico Grove, na katero je priključen svetlobni senzor.
 
-1. Dodajte neskončno zanko za zgornjo kodo, da preverjate vrednost svetlobnega senzorja in jo izpišete v konzolo:
+1. Za zgornjo kodo dodajte neskončno zanko, ki bo preverjala vrednost svetlobnega senzorja in jo izpisovala v konzolo:
 
     ```python
     while True:
@@ -65,21 +65,21 @@ Programirajte napravo.
         print('Light level:', light)
     ```
 
-    To bo prebralo trenutno raven svetlobe na lestvici od 0-1.023 z uporabo lastnosti `light` razreda `GroveLightSensor`. Ta lastnost prebere analogno vrednost iz pina. Ta vrednost se nato izpiše v konzolo.
+    S tem se bo odčitala trenutna raven svetlobe na lestvici od 0 do 1.023 z uporabo lastnosti `light` razreda `GroveLightSensor` . Ta lastnost odčita analogno vrednost z nožice. Ta vrednost se nato izpiše v konzolo.
 
-1. Na koncu zanke dodajte kratko pavzo eno sekundo, saj ni potrebno neprekinjeno preverjati ravni svetlobe. Pavza zmanjša porabo energije naprave.
+1. Na koncu `loop` dodajte kratek premor, dolg eno sekundo, saj ravni svetlobe ni treba preverjati neprekinjeno. Premor zmanjša porabo energije naprave.
 
     ```python
     time.sleep(1)
     ```
 
-1. Iz terminala v VS Code zaženite naslednje, da zaženete vašo Python aplikacijo:
+1. V terminalu VS Code zaženite naslednji ukaz, da zaženete aplikacijo Python:
 
     ```sh
     python3 app.py
     ```
 
-    Vrednosti svetlobe bodo izpisane v konzolo. Pokrijte in odkrijte svetlobni senzor, vrednosti pa se bodo spremenile:
+    Vrednosti svetlobe bodo izpisane v konzolo. Pokrijte in odkrijte svetlobni senzor; vrednosti se bodo spreminjale:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,11 +91,13 @@ Programirajte napravo.
     Light level: 290
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi).
+> 💁 To kodo najdete v mapi [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) .
 
-😀 Dodajanje senzorja v vaš program nočne lučke je bilo uspešno!
+😀 Uspešno ste dodali senzor v program za nočno lučko!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

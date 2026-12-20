@@ -1,32 +1,32 @@
-# Controlează-ți lumina de noapte prin Internet - Wio Terminal
+# Controlează-ți lumina de veghe prin Internet - Wio Terminal
 
-În această parte a lecției, vei abona dispozitivul Wio Terminal la comenzile trimise de un broker MQTT.
+În această parte a lecției, te vei abona la comenzile trimise de un broker MQTT către Wio Terminal.
 
-## Abonare la comenzi
+## Abonează-te la comenzi
 
-Următorul pas este să te abonezi la comenzile trimise de brokerul MQTT și să răspunzi la acestea.
+Următorul pas este să te abonezi la comenzile trimise de brokerul MQTT și să le răspunzi.
 
 ### Sarcină
 
 Abonează-te la comenzi.
 
-1. Deschide proiectul de lumină de noapte în VS Code.
+1. Deschide proiectul nightlight în VS Code.
 
-1. Adaugă următorul cod la sfârșitul fișierului `config.h` pentru a defini numele topicului pentru comenzi:
+1. Adaugă următorul cod la sfârșitul fișierului `config.h` pentru a defini numele subiectului pentru comenzi:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` este topicul la care dispozitivul se va abona pentru a primi comenzi pentru LED.
+    Variabila `SERVER_COMMAND_TOPIC` este subiectul la care dispozitivul se va abona pentru a primi comenzi pentru LED.
 
-1. Adaugă următoarea linie la sfârșitul funcției `reconnectMQTTClient` pentru a te abona la topicul de comenzi atunci când clientul MQTT este reconectat:
+1. Adaugă următoarea linie la sfârșitul funcției `reconnectMQTTClient` pentru a te abona la subiectul comenzilor atunci când clientul MQTT se reconectează:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Adaugă următorul cod sub funcția `reconnectMQTTClient`.
+1. Adaugă următorul cod sub funcția `reconnectMQTTClient` .
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Abonează-te la comenzi.
     }
     ```
 
-    Această funcție va fi callback-ul pe care clientul MQTT îl va apela atunci când primește un mesaj de la server.
+    Această funcție va fi funcția callback pe care clientul MQTT o va apela atunci când primește un mesaj de la server.
 
-    Mesajul este primit ca un array de numere întregi nesemnate pe 8 biți, așa că trebuie convertit într-un array de caractere pentru a fi tratat ca text.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Mesajul conține un document JSON, care este decodat folosind biblioteca ArduinoJson. Proprietatea `led_on` din documentul JSON este citită, iar în funcție de valoare, LED-ul este aprins sau stins.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Adaugă următorul cod în funcția `createMQTTClient`:
+1. Adaugă următorul cod în funcția `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Acest cod setează `clientCallback` ca fiind callback-ul care va fi apelat atunci când un mesaj este primit de la brokerul MQTT.
+    Acest cod configurează `clientCallback` ca funcție de callback, care va fi apelată când se primește un mesaj de la brokerul MQTT.
 
-    > 💁 Handler-ul `clientCallback` este apelat pentru toate topicurile la care ești abonat. Dacă mai târziu scrii cod care ascultă mai multe topicuri, poți obține topicul la care a fost trimis mesajul din parametrul `topic` transmis funcției callback.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Încarcă codul pe dispozitivul Wio Terminal și folosește Serial Monitor pentru a vedea nivelurile de lumină trimise către brokerul MQTT.
+1. Încarcă codul pe Wio Terminal și folosește Serial Monitor pentru a vedea nivelurile de lumină trimise către brokerul MQTT.
 
-1. Ajustează nivelurile de lumină detectate de dispozitivul tău fizic sau virtual. Vei vedea mesaje primite și comenzi trimise în terminal. De asemenea, vei observa cum LED-ul se aprinde și se stinge în funcție de nivelul de lumină.
+1. Ajustează nivelurile de lumină detectate de dispozitivul fizic sau virtual. Vei vedea în terminal mesajele recepționate și comenzile trimise. Vei vedea, de asemenea, LED-ul aprinzându-se și stingându-se în funcție de nivelul de lumină.
 
-> 💁 Poți găsi acest cod în folderul [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Poți găsi acest cod în [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) folder.
 
-😀 Ai reușit să programezi dispozitivul să răspundă la comenzile de la un broker MQTT.
+😀 Ai programat cu succes dispozitivul să răspundă la comenzile unui broker MQTT.
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea umană realizată de profesioniști. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

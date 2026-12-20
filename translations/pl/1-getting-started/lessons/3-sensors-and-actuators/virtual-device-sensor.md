@@ -1,32 +1,32 @@
-# Zbuduj lampkę nocną - Wirtualny sprzęt IoT
+# Tworzenie lampki nocnej — wirtualny sprzęt IoT
 
-W tej części lekcji dodasz czujnik światła do swojego wirtualnego urządzenia IoT.
+W tej części lekcji dodasz czujnik światła do wirtualnego urządzenia IoT.
 
 ## Wirtualny sprzęt
 
 Lampka nocna potrzebuje jednego czujnika, utworzonego w aplikacji CounterFit.
 
-Czujnik to **czujnik światła**. W fizycznym urządzeniu IoT byłby to [fotodioda](https://wikipedia.org/wiki/Photodiode), która przekształca światło w sygnał elektryczny. Czujniki światła są analogowymi czujnikami, które wysyłają wartość całkowitą wskazującą względną ilość światła, która nie odpowiada żadnej standardowej jednostce miary, takiej jak [lux](https://wikipedia.org/wiki/Lux).
+Czujnikiem jest **czujnik światła**. W fizycznym urządzeniu IoT byłaby to [fotodioda](https://wikipedia.org/wiki/Photodiode) przekształcająca światło w sygnał elektryczny. Czujniki światła są czujnikami analogowymi, które wysyłają wartość całkowitą określającą względne natężenie światła, niepowiązane z żadną standardową jednostką miary, taką jak [luks](https://wikipedia.org/wiki/Lux).
 
-### Dodaj czujniki do CounterFit
+### Dodawanie czujników do CounterFit
 
-Aby użyć wirtualnego czujnika światła, musisz dodać go do aplikacji CounterFit.
+Aby użyć wirtualnego czujnika światła, należy dodać go do aplikacji CounterFit
 
-#### Zadanie - dodaj czujniki do CounterFit
+#### Zadanie — dodaj czujniki do CounterFit
 
 Dodaj czujnik światła do aplikacji CounterFit.
 
-1. Upewnij się, że aplikacja internetowa CounterFit działa z poprzedniej części tego zadania. Jeśli nie, uruchom ją.
+1. Upewnij się, że aplikacja internetowa CounterFit działa od poprzedniej części tego zadania. Jeśli nie, uruchom ją.
 
 1. Utwórz czujnik światła:
 
-    1. W polu *Create sensor* w panelu *Sensors* rozwiń pole *Sensor type* i wybierz *Light*.
+    1. W polu *Utwórz czujnik* w panelu *Czujniki* rozwiń listę w polu *Typ czujnika* i wybierz *Światło*.
 
-    1. Pozostaw *Units* ustawione na *NoUnits*.
+    1. Pozostaw *Jednostki* ustawione na *NoUnits*
 
-    1. Upewnij się, że *Pin* jest ustawiony na *0*.
+    1. Upewnij się, że *pin* jest ustawiony na *0*
 
-    1. Wybierz przycisk **Add**, aby utworzyć czujnik światła na Pinie 0.
+    1. Wybierz przycisk **Dodaj** aby utworzyć czujnik światła na pinie 0
 
     ![Ustawienia czujnika światła](../../../../../translated_images/pl/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
@@ -36,26 +36,26 @@ Dodaj czujnik światła do aplikacji CounterFit.
 
 ## Programowanie czujnika światła
 
-Urządzenie może teraz zostać zaprogramowane do korzystania z wbudowanego czujnika światła.
+Teraz można zaprogramować urządzenie tak, aby korzystało z wbudowanego czujnika światła.
 
-### Zadanie - zaprogramuj czujnik światła
+### Zadanie — zaprogramuj czujnik światła
 
 Zaprogramuj urządzenie.
 
-1. Otwórz projekt lampki nocnej w VS Code, który utworzyłeś w poprzedniej części tego zadania. Jeśli to konieczne, zamknij i ponownie utwórz terminal, aby upewnić się, że działa w wirtualnym środowisku.
+1. Otwórz w VS Code projekt lampki nocnej utworzony w poprzedniej części tego zadania. W razie potrzeby zamknij i utwórz ponownie terminal, aby upewnić się, że działa w środowisku wirtualnym.
 
-1. Otwórz plik `app.py`.
+1. Otwórz `app.py` plik
 
-1. Dodaj poniższy kod na początku pliku `app.py` wraz z pozostałymi instrukcjami `import`, aby zaimportować wymagane biblioteki:
+1. Dodaj poniższy kod na początku `app.py` pliku wraz z pozostałymi `import` instrukcjami importu wymaganych bibliotek:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Instrukcja `import time` importuje moduł Python `time`, który będzie używany później w tym zadaniu.
+    Instrukcja `import time` importuje moduł Pythona `time` który zostanie użyty w dalszej części tego zadania.
 
-    Instrukcja `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` importuje `GroveLightSensor` z bibliotek Python CounterFit Grove shim. Ta biblioteka zawiera kod do obsługi czujnika światła utworzonego w aplikacji CounterFit.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
 1. Dodaj poniższy kod na końcu pliku, aby utworzyć instancje klas zarządzających czujnikiem światła:
 
@@ -63,9 +63,9 @@ Zaprogramuj urządzenie.
     light_sensor = GroveLightSensor(0)
     ```
 
-    Linia `light_sensor = GroveLightSensor(0)` tworzy instancję klasy `GroveLightSensor`, łącząc się z pinem **0** - pinem CounterFit Grove, do którego podłączony jest czujnik światła.
+    Wiersz `light_sensor = GroveLightSensor(0)` tworzy instancję klasy `GroveLightSensor` połączoną z pinem **0** — pinem CounterFit Grove, do którego podłączony jest czujnik światła.
 
-1. Dodaj nieskończoną pętlę po powyższym kodzie, aby odczytywać wartość czujnika światła i wyświetlać ją w konsoli:
+1. Dodaj po powyższym kodzie nieskończoną pętlę, która będzie odczytywać wartość czujnika światła i wyświetlać ją w konsoli:
 
     ```python
     while True:
@@ -73,29 +73,29 @@ Zaprogramuj urządzenie.
         print('Light level:', light)
     ```
 
-    To odczyta aktualny poziom światła za pomocą właściwości `light` klasy `GroveLightSensor`. Ta właściwość odczytuje wartość analogową z pinu. Następnie wartość ta zostanie wyświetlona w konsoli.
+    Odczyta to bieżący poziom światła za pomocą właściwości `light` klasy `GroveLightSensor` . Ta właściwość odczytuje wartość analogową z pinu. Następnie wartość ta jest wyświetlana w konsoli.
 
-1. Dodaj krótką pauzę trwającą jedną sekundę na końcu pętli `while`, ponieważ poziomy światła nie muszą być sprawdzane ciągle. Pauza zmniejsza zużycie energii przez urządzenie.
+1. Dodaj krótką, jednosekundową pauzę na końcu pętli `while` ponieważ nie trzeba stale sprawdzać poziomu światła. Pauza zmniejsza zużycie energii przez urządzenie.
 
     ```python
     time.sleep(1)
     ```
 
-1. W terminalu VS Code uruchom poniższe polecenie, aby uruchomić swoją aplikację w Pythonie:
+1. W terminalu VS Code uruchom poniższe polecenie, aby uruchomić aplikację Python:
 
     ```sh
     python3 app.py
     ```
 
-    Wartości światła zostaną wyświetlone w konsoli. Początkowo wartość ta będzie wynosić 0.
+    Wartości światła będą wyświetlane w konsoli. Początkowo wartość ta będzie wynosić 0.
 
-1. W aplikacji CounterFit zmień wartość czujnika światła, która będzie odczytywana przez aplikację. Możesz to zrobić na dwa sposoby:
+1. W aplikacji CounterFit zmień wartość czujnika światła odczytywaną przez aplikację. Możesz to zrobić na jeden z dwóch sposobów:
 
-    * Wpisz liczbę w polu *Value* dla czujnika światła, a następnie wybierz przycisk **Set**. Liczba, którą wpiszesz, będzie wartością zwracaną przez czujnik.
+    * Wprowadź liczbę w polu *Wartość* czujnika światła, a następnie wybierz przycisk **Ustaw** . Wprowadzona liczba będzie wartością zwracaną przez czujnik.
 
-    * Zaznacz pole *Random* i wpisz wartości *Min* oraz *Max*, a następnie wybierz przycisk **Set**. Za każdym razem, gdy czujnik odczytuje wartość, będzie odczytywał losową liczbę pomiędzy *Min* a *Max*.
+    * Zaznacz pole wyboru *Losowo* i wprowadź wartości *Min* oraz *Max* , a następnie wybierz przycisk **Ustaw** Za każdym razem, gdy czujnik odczyta wartość, zwróci losową liczbę z zakresu od *Min* do *Max*.
 
-    Wartości, które ustawisz, zostaną wyświetlone w konsoli. Zmień ustawienia *Value* lub *Random*, aby wartość się zmieniała.
+    Ustawione wartości będą wyświetlane w konsoli. Zmień ustawienie *Wartość* lub *Losowo* , aby zmienić wartość.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,9 +105,13 @@ Zaprogramuj urządzenie.
     Light level: 253
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device).
+> 💁 Ten kod znajdziesz w folderze [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) .
 
-😀 Twój program lampki nocnej zakończył się sukcesem!
+😀 Program lampki nocnej działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

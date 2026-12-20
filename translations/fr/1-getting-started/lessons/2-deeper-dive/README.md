@@ -1,266 +1,273 @@
-# Une exploration approfondie de l'IoT
+# Une plongée plus approfondie dans l’IoT
 
-![Un aperçu en sketchnote de cette leçon](../../../../../translated_images/fr/lesson-2.324b0580d620c25e.webp)
+![Un aperçu de cette leçon sous forme de sketchnote](../../../../../translated_images/fr/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote par [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l'image pour une version agrandie.
+> Sketchnote de [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l’image pour l’agrandir.
 
-Cette leçon a été enseignée dans le cadre de la série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) du [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). La leçon a été présentée en deux vidéos : une leçon d'une heure et une session de questions-réponses d'une heure approfondissant certains aspects de la leçon et répondant aux questions.
+Cette leçon a été enseignée dans le cadre de la série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). La leçon a été présentée en 2 vidéos : une leçon d’une heure et une séance de questions-réponses d’une heure, consacrée à l’approfondissement de certains points et aux réponses aux questions.
 
-[![Leçon 2 : Une exploration approfondie de l'IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Leçon 2 : Une plongée plus approfondie dans l’IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Leçon 2 : Une exploration approfondie de l'IoT - Heures de bureau](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Leçon 2 : Une plongée plus approfondie dans l’IoT — séance de questions-réponses](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
 > 🎥 Cliquez sur les images ci-dessus pour regarder les vidéos
 
-## Quiz avant la leçon
+## Quiz préparatoire
 
-[Quiz avant la leçon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Quiz préparatoire](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Introduction
 
-Cette leçon explore plus en profondeur certains des concepts abordés dans la leçon précédente.
+Cette leçon approfondit certains concepts abordés lors de la leçon précédente.
 
-Dans cette leçon, nous couvrirons :
+Dans cette leçon, nous aborderons :
 
-* [Les composants d'une application IoT](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Exploration approfondie des microcontrôleurs](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Exploration approfondie des ordinateurs monocarte](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Les composants d’une application IoT](#components-of-an-iot-application)
+* [Une plongée plus approfondie dans les microcontrôleurs](#deeper-dive-into-microcontrollers)
+* [Une plongée plus approfondie dans les ordinateurs monocartes](#deeper-dive-into-single-board-computers)
 
-## Les composants d'une application IoT
+## Les composants d’une application IoT
 
-Les deux composants d'une application IoT sont l'*Internet* et l'*objet*. Examinons ces deux composants plus en détail.
+Les deux composants d’une application IoT sont *Internet* et l’ *objet*. Examinons ces deux composants un peu plus en détail.
 
-### L'objet
+### L’objet
 
 ![Un Raspberry Pi 4](../../../../../translated_images/fr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-La partie **objet** de l'IoT fait référence à un appareil capable d'interagir avec le monde physique. Ces appareils sont généralement de petits ordinateurs peu coûteux, fonctionnant à faible vitesse et consommant peu d'énergie - par exemple, des microcontrôleurs simples avec quelques kilooctets de RAM (par opposition aux gigaoctets d'un PC) fonctionnant à seulement quelques centaines de mégahertz (par opposition aux gigahertz d'un PC), mais consommant parfois si peu d'énergie qu'ils peuvent fonctionner pendant des semaines, des mois, voire des années sur des batteries.
+La partie **objet** de l’IoT désigne un appareil capable d’interagir avec le monde physique. Ces appareils sont généralement de petits ordinateurs peu coûteux, fonctionnant à basse vitesse et consommant peu d’énergie — par exemple, de simples microcontrôleurs avec quelques kilo-octets de RAM (contre des gigaoctets sur un PC) fonctionnant à seulement quelques centaines de mégahertz (contre des gigahertz sur un PC), mais consommant parfois si peu d’énergie qu’ils peuvent fonctionner pendant des semaines, des mois, voire des années sur batterie.
 
-Ces appareils interagissent avec le monde physique, soit en utilisant des capteurs pour recueillir des données de leur environnement, soit en contrôlant des sorties ou des actionneurs pour effectuer des changements physiques. L'exemple typique est un thermostat intelligent - un appareil doté d'un capteur de température, d'un moyen de définir une température souhaitée comme un cadran ou un écran tactile, et d'une connexion à un système de chauffage ou de refroidissement qui peut être activé lorsque la température détectée est en dehors de la plage souhaitée. Le capteur de température détecte que la pièce est trop froide et un actionneur allume le chauffage.
+Ces appareils interagissent avec le monde physique, soit en utilisant des capteurs pour recueillir des données de leur environnement, soit en commandant des sorties ou des actionneurs pour provoquer des changements physiques. Un thermostat intelligent en est un exemple typique : il s’agit d’un appareil équipé d’un capteur de température, d’un moyen de régler la température souhaitée, comme une molette ou un écran tactile, et d’une connexion à un système de chauffage ou de refroidissement qui peut être activé lorsque la température détectée sort de la plage souhaitée. Le capteur de température détecte que la pièce est trop froide et un actionneur met le chauffage en marche.
 
-![Un diagramme montrant la température et un cadran comme entrées d'un appareil IoT, et le contrôle d'un chauffage comme sortie](../../../../../translated_images/fr/basic-thermostat.a923217fd1f37e5a.webp)
+![Schéma montrant la température et une molette comme entrées d’un appareil IoT, et la commande d’un radiateur comme sortie](../../../../../translated_images/fr/basic-thermostat.a923217fd1f37e5a.webp)
 
-Il existe une grande variété d'objets pouvant agir comme appareils IoT, allant du matériel dédié à la détection d'un seul élément à des appareils polyvalents, même votre smartphone ! Un smartphone peut utiliser des capteurs pour détecter le monde qui l'entoure et des actionneurs pour interagir avec celui-ci - par exemple, en utilisant un capteur GPS pour détecter votre position et un haut-parleur pour vous donner des instructions de navigation vers une destination.
+Un très grand nombre d’objets différents peuvent servir d’appareils IoT, depuis du matériel dédié à la détection d’un seul élément jusqu’aux appareils à usage général, et même votre smartphone! Un smartphone peut utiliser des capteurs pour détecter le monde qui l’entoure et des actionneurs pour interagir avec lui — par exemple, utiliser un capteur GPS pour détecter votre position et un haut-parleur pour vous guider jusqu’à une destination.
 
-✅ Pensez à d'autres systèmes autour de vous qui lisent des données à partir d'un capteur et les utilisent pour prendre des décisions. Un exemple serait le thermostat d'un four. Pouvez-vous en trouver d'autres ?
+✅ Pensez à d’autres systèmes autour de vous qui lisent les données d’un capteur et s’en servent pour prendre des décisions. Le thermostat d’un four en est un exemple. En trouverez-vous d’autres ?
 
-### L'Internet
+### Internet
 
-La partie **Internet** d'une application IoT consiste en des applications auxquelles l'appareil IoT peut se connecter pour envoyer et recevoir des données, ainsi qu'à d'autres applications pouvant traiter les données de l'appareil IoT et aider à prendre des décisions sur les demandes à envoyer aux actionneurs de l'appareil IoT.
+Le **volet Internet** d’une application IoT comprend les applications auxquelles l’appareil IoT peut se connecter pour envoyer et recevoir des données, ainsi que d’autres applications capables de traiter les données de l’appareil IoT et de contribuer à décider quelles commandes envoyer aux actionneurs des appareils IoT.
 
-Un scénario typique serait d'avoir un service cloud auquel l'appareil IoT se connecte, et ce service cloud gère des aspects tels que la sécurité, ainsi que la réception des messages de l'appareil IoT et l'envoi de messages à l'appareil. Ce service cloud se connecterait ensuite à d'autres applications pouvant traiter ou stocker les données des capteurs, ou utiliser ces données avec celles d'autres systèmes pour prendre des décisions.
+Une configuration typique consiste à disposer d’un service cloud auquel l’appareil IoT se connecte. Ce service cloud gère notamment la sécurité, ainsi que la réception des messages de l’appareil IoT et l’envoi de messages à celui-ci. Il se connecte ensuite à d’autres applications qui peuvent traiter ou stocker les données des capteurs, ou les combiner aux données d’autres systèmes pour prendre des décisions.
 
-Les appareils ne se connectent pas toujours directement à Internet via WiFi ou des connexions filaires. Certains appareils utilisent des réseaux maillés pour communiquer entre eux via des technologies telles que le Bluetooth, en se connectant via un appareil central disposant d'une connexion Internet.
+Les appareils ne se connectent pas toujours directement à Internet par Wi-Fi ou par une connexion filaire. Certains utilisent un réseau maillé pour communiquer entre eux au moyen de technologies comme Bluetooth et se connectent par l’intermédiaire d’un appareil passerelle doté d’une connexion Internet.
 
-Dans l'exemple d'un thermostat intelligent, le thermostat se connecterait via le WiFi domestique à un service cloud. Il enverrait les données de température à ce service cloud, qui les écrirait ensuite dans une base de données permettant au propriétaire de vérifier les températures actuelles et passées via une application téléphonique. Un autre service dans le cloud saurait quelle température le propriétaire souhaite et enverrait des messages à l'appareil IoT via le service cloud pour indiquer au système de chauffage de s'allumer ou de s'éteindre.
+Dans l’exemple d’un thermostat intelligent, le thermostat se connecterait à un service cloud via le Wi-Fi domestique. Il enverrait les données de température à ce service cloud, qui les écrirait dans une base de données afin que le propriétaire puisse consulter les températures actuelles et passées dans une application pour téléphone. Un autre service dans le cloud connaîtrait la température souhaitée par le propriétaire et enverrait des messages à l’appareil IoT via le service cloud pour indiquer au système de chauffage de s’allumer ou de s’éteindre.
 
-![Un diagramme montrant la température et un cadran comme entrées d'un appareil IoT, l'appareil IoT avec une communication bidirectionnelle avec le cloud, qui à son tour a une communication bidirectionnelle avec un téléphone, et le contrôle d'un chauffage comme sortie de l'appareil IoT](../../../../../translated_images/fr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Schéma montrant la température et une molette comme entrées d’un appareil IoT, l’appareil IoT communiquant dans les deux sens avec le cloud, lequel communique à son tour dans les deux sens avec un téléphone, et la commande d’un radiateur comme sortie de l’appareil IoT](../../../../../translated_images/fr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Une version encore plus intelligente pourrait utiliser l'IA dans le cloud avec des données provenant d'autres capteurs connectés à d'autres appareils IoT, tels que des capteurs de présence détectant les pièces utilisées, ainsi que des données telles que la météo et même votre calendrier, pour prendre des décisions sur la manière de régler la température de manière intelligente. Par exemple, elle pourrait éteindre votre chauffage si elle lit dans votre calendrier que vous êtes en vacances, ou éteindre le chauffage pièce par pièce en fonction des pièces que vous utilisez, apprenant des données pour devenir de plus en plus précise au fil du temps.
+Une version encore plus intelligente pourrait utiliser l’IA dans le cloud et les données d’autres capteurs connectés à d’autres appareils IoT, comme des capteurs de présence qui détectent les pièces occupées, ainsi que des données comme la météo et même votre calendrier, pour décider comment régler la température de manière intelligente. Par exemple, elle pourrait couper le chauffage si votre calendrier indique que vous êtes en vacances, ou couper le chauffage pièce par pièce selon celles que vous utilisez, en tirant parti des données pour gagner en précision au fil du temps.
 
-![Un diagramme montrant plusieurs capteurs de température et un cadran comme entrées d'un appareil IoT, l'appareil IoT avec une communication bidirectionnelle avec le cloud, qui à son tour a une communication bidirectionnelle avec un téléphone, un calendrier et un service météo, et le contrôle d'un chauffage comme sortie de l'appareil IoT](../../../../../translated_images/fr/smarter-thermostat.a75855f15d2d9e63.webp)
+![Schéma montrant plusieurs capteurs de température et une molette comme entrées d’un appareil IoT, l’appareil IoT communiquant dans les deux sens avec le cloud, lequel communique à son tour dans les deux sens avec un téléphone, un calendrier et un service météo, et la commande d’un radiateur comme sortie de l’appareil IoT](../../../../../translated_images/fr/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Quelles autres données pourraient aider à rendre un thermostat connecté à Internet plus intelligent ?
+✅ Quelles autres données pourraient rendre plus intelligent un thermostat connecté à Internet ?
 
-### IoT à la périphérie
+### L’IoT en périphérie
 
-Bien que le "I" dans IoT signifie Internet, ces appareils n'ont pas toujours besoin de se connecter à Internet. Dans certains cas, les appareils peuvent se connecter à des appareils "edge" - des appareils passerelles fonctionnant sur votre réseau local, ce qui permet de traiter les données sans passer par Internet. Cela peut être plus rapide lorsque vous avez beaucoup de données ou une connexion Internet lente, cela permet de fonctionner hors ligne lorsque la connectivité Internet n'est pas possible, comme sur un navire ou dans une zone sinistrée lors d'une crise humanitaire, et cela permet de garder les données privées. Certains appareils contiendront du code de traitement créé à l'aide d'outils cloud et l'exécuteront localement pour collecter et répondre aux données sans utiliser une connexion Internet pour prendre une décision.
+Bien que le I de IoT signifie Internet, ces appareils ne sont pas obligés de se connecter à Internet. Dans certains cas, ils peuvent se connecter à des appareils « en périphérie », c’est-à-dire des appareils passerelles exécutés sur votre réseau local, ce qui permet de traiter les données sans faire appel à Internet. Cette solution peut être plus rapide lorsque vous avez beaucoup de données ou une connexion Internet lente. Elle permet de fonctionner hors ligne lorsqu’une connexion Internet n’est pas possible, par exemple sur un navire ou dans une zone sinistrée lors d’une intervention humanitaire, et permet de préserver la confidentialité des données. Certains appareils intègrent du code de traitement créé à l’aide d’outils cloud et l’exécutent localement afin de recueillir les données et d’y répondre sans utiliser une connexion Internet pour prendre une décision.
 
-Un exemple de cela est un appareil domestique intelligent tel qu'un Apple HomePod, Amazon Alexa ou Google Home, qui écoutera votre voix à l'aide de modèles d'IA entraînés dans le cloud, mais fonctionnant localement sur l'appareil. Ces appareils s'activent lorsqu'un certain mot ou une certaine phrase est prononcé, et seulement alors envoient votre discours sur Internet pour traitement. L'appareil cesse d'envoyer le discours à un moment approprié, comme lorsqu'il détecte une pause dans votre discours. Tout ce que vous dites avant d'activer l'appareil avec le mot d'activation, et tout ce que vous dites après que l'appareil a cessé d'écouter, ne sera pas envoyé sur Internet au fournisseur de l'appareil, et restera donc privé.
+Un appareil domestique intelligent comme un Apple HomePod, un Amazon Alexa ou un Google Home en est un exemple. Il écoute votre voix à l’aide de modèles d’IA entraînés dans le cloud, mais exécutés localement sur l’appareil. Ces appareils s’« activent » lorsqu’un mot ou une phrase précise est prononcé, puis envoient votre voix sur Internet pour qu’elle soit traitée. L’appareil cesse d’envoyer votre voix au moment opportun, par exemple lorsqu’il détecte une pause dans votre discours. Tout ce que vous dites avant d’activer l’appareil avec le mot de réveil, ainsi que tout ce que vous dites après qu’il a cessé d’écouter, n’est pas envoyé sur Internet au fournisseur de l’appareil et reste donc privé.
 
-✅ Pensez à d'autres scénarios où la confidentialité est importante, de sorte que le traitement des données serait mieux effectué à la périphérie plutôt que dans le cloud. Un indice : pensez aux appareils IoT équipés de caméras ou d'autres dispositifs d'imagerie.
+✅ Pensez à d’autres situations où la confidentialité est importante et où il serait préférable de traiter les données en périphérie plutôt que dans le cloud. Indice : pensez aux appareils IoT équipés de caméras ou d’autres dispositifs d’imagerie.
 
-### Sécurité de l'IoT
+### Sécurité de l’IoT
 
-Avec toute connexion Internet, la sécurité est une considération importante. Il existe une vieille blague selon laquelle "le S dans IoT signifie Sécurité" - il n'y a pas de "S" dans IoT, ce qui implique qu'il n'est pas sécurisé.
+Avec toute connexion Internet, la sécurité est un élément important à prendre en compte. Une vieille plaisanterie prétend que le S de IoT signifie « Security » (sécurité) — il n’y a pas de « S » dans IoT, ce qui sous-entend que ce n’est pas sécurisé.
 
-Les appareils IoT se connectent à un service cloud, et sont donc aussi sécurisés que ce service cloud - si votre service cloud permet à n'importe quel appareil de se connecter, des données malveillantes peuvent être envoyées ou des attaques virales peuvent avoir lieu. Cela peut avoir des conséquences très réelles, car les appareils IoT interagissent et contrôlent d'autres appareils. Par exemple, le [ver Stuxnet](https://wikipedia.org/wiki/Stuxnet) a manipulé des vannes dans des centrifugeuses pour les endommager. Les hackers ont également profité de [failles de sécurité pour accéder à des moniteurs pour bébés](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) et à d'autres dispositifs de surveillance domestique.
+Les appareils IoT se connectent à un service cloud et ne sont donc aussi sécurisés que celui-ci : si votre service cloud autorise n’importe quel appareil à se connecter, des données malveillantes peuvent être envoyées ou des virus peuvent être propagés. Cela peut avoir de très réelles conséquences, car les appareils IoT interagissent avec d’autres appareils et les commandent. Par exemple, le ver [Stuxnet](https://wikipedia.org/wiki/Stuxnet) a manipulé les vannes de centrifugeuses pour les endommager. Des pirates ont également profité d’une [sécurité insuffisante pour accéder à des babyphones](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) et à d’autres appareils de surveillance domestique.
 
-> 💁 Parfois, les appareils IoT et les appareils edge fonctionnent sur un réseau complètement isolé d'Internet pour garder les données privées et sécurisées. Cela s'appelle le [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Parfois, les appareils IoT et les appareils en périphérie fonctionnent sur un réseau complètement isolé d’Internet afin de préserver la confidentialité et la sécurité des données. C’est ce qu’on appelle l’ [isolement physique](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Exploration approfondie des microcontrôleurs
+## Une plongée plus approfondie dans les microcontrôleurs
 
-Dans la leçon précédente, nous avons introduit les microcontrôleurs. Examinons-les maintenant plus en détail.
+Lors de la dernière leçon, nous avons présenté les microcontrôleurs. Approfondissons maintenant le sujet.
 
 ### CPU
 
-Le CPU est le "cerveau" du microcontrôleur. C'est le processeur qui exécute votre code et peut envoyer des données à et recevoir des données des appareils connectés. Les CPU peuvent contenir un ou plusieurs cœurs - essentiellement un ou plusieurs CPU pouvant travailler ensemble pour exécuter votre code.
+La CPU est le « cerveau » du microcontrôleur. C’est le processeur qui exécute votre code et peut envoyer des données à tous les appareils connectés et en recevoir. Les CPU peuvent comporter un ou plusieurs cœurs — autrement dit, une ou plusieurs unités de traitement capables de travailler ensemble pour exécuter votre code.
 
-Les CPU dépendent d'une horloge qui bat des millions ou des milliards de fois par seconde. Chaque battement, ou cycle, synchronise les actions que le CPU peut effectuer. À chaque battement, le CPU peut exécuter une instruction d'un programme, comme récupérer des données d'un appareil externe ou effectuer un calcul mathématique. Ce cycle régulier permet à toutes les actions d'être terminées avant que l'instruction suivante ne soit traitée.
+Les CPU s’appuient sur une horloge qui bat des millions, voire des milliards de fois par seconde. Chaque battement, ou cycle, synchronise les actions que peut effectuer la CPU. À chaque battement, la CPU peut exécuter une instruction d’un programme, par exemple récupérer des données d’un appareil externe ou effectuer un calcul mathématique. Ce cycle régulier permet de terminer toutes les actions avant le traitement de l’instruction suivante.
 
-Plus le cycle de l'horloge est rapide, plus d'instructions peuvent être traitées chaque seconde, et donc plus le CPU est rapide. Les vitesses des CPU sont mesurées en [Hertz (Hz)](https://wikipedia.org/wiki/Hertz), une unité standard où 1 Hz signifie un cycle ou battement d'horloge par seconde.
+Plus le cycle d’horloge est rapide, plus le nombre d’instructions traitées chaque seconde est élevé, et plus la CPU est rapide. La vitesse des CPU se mesure en [hertz (Hz)](https://wikipedia.org/wiki/Hertz), une unité standard dans laquelle 1 Hz correspond à un cycle, ou battement d’horloge, par seconde.
 
-> 🎓 Les vitesses des CPU sont souvent exprimées en MHz ou GHz. 1MHz correspond à 1 million de Hz, 1GHz à 1 milliard de Hz.
+> 🎓 La vitesse des CPU est souvent exprimée en MHz ou en GHz. 1 MHz équivaut à 1 million de Hz, et 1 GHz à 1 milliard de Hz.
 
-> 💁 Les CPU exécutent des programmes en utilisant le [cycle de récupération-décodage-exécution](https://wikipedia.org/wiki/Instruction_cycle). À chaque battement d'horloge, le CPU récupère la prochaine instruction de la mémoire, la décode, puis l'exécute, par exemple en utilisant une unité logique arithmétique (ALU) pour additionner deux nombres. Certaines exécutions nécessitent plusieurs battements pour s'exécuter, donc le cycle suivant s'exécutera au battement suivant après que l'instruction soit terminée.
+> 💁 Les CPU exécutent les programmes selon le [cycle recherche-décodage-exécution](https://wikipedia.org/wiki/Instruction_cycle). À chaque battement d’horloge, la CPU récupère l’instruction suivante en mémoire, la décode, puis l’exécute, par exemple à l’aide d’une unité arithmétique et logique (ALU) pour additionner 2 nombres. Certaines opérations nécessitent plusieurs battements ; le cycle suivant ne commence donc qu’au battement qui suit la fin de l’instruction.
 
-![Les cycles de récupération-décodage-exécution montrant la récupération d'une instruction du programme stocké dans la RAM, puis son décodage et son exécution sur un CPU](../../../../../translated_images/fr/fetch-decode-execute.2fd6f150f6280392.webp)
+![Les cycles recherche-décodage-exécution : l’instruction est récupérée dans le programme stocké dans la RAM, puis décodée et exécutée par une CPU](../../../../../translated_images/fr/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Les microcontrôleurs ont des vitesses d'horloge bien inférieures à celles des ordinateurs de bureau ou portables, ou même de la plupart des smartphones. Par exemple, le Wio Terminal a un CPU fonctionnant à 120MHz, soit 120 000 000 cycles par seconde.
+Les microcontrôleurs ont des fréquences d’horloge bien plus basses que les ordinateurs de bureau ou portables, voire que la plupart des smartphones. Le Wio Terminal, par exemple, est équipé d’une CPU fonctionnant à 120 MHz, soit 120 000 000 cycles par seconde.
 
-✅ Un PC ou Mac moyen possède un CPU avec plusieurs cœurs fonctionnant à plusieurs GigaHertz, ce qui signifie que l'horloge bat des milliards de fois par seconde. Recherchez la vitesse d'horloge de votre ordinateur et comparez combien de fois elle est plus rapide que celle du Wio Terminal.
+✅ Un PC ou un Mac moyen possède une CPU multicœur fonctionnant à plusieurs gigahertz, ce qui signifie que l’horloge bat des milliards de fois par seconde. Recherchez la fréquence d’horloge de votre ordinateur et comparez-la à celle du Wio Terminal pour savoir combien de fois elle est plus élevée.
 
-Chaque cycle d'horloge consomme de l'énergie et génère de la chaleur. Plus les battements sont rapides, plus la consommation d'énergie est élevée et plus la chaleur générée est importante. Les PC ont des dissipateurs thermiques et des ventilateurs pour évacuer la chaleur, sans lesquels ils surchaufferaient et s'éteindraient en quelques secondes. Les microcontrôleurs n'ont souvent ni l'un ni l'autre, car ils fonctionnent beaucoup plus froidement et donc beaucoup plus lentement. Les PC fonctionnent sur secteur ou sur de grandes batteries pendant quelques heures, tandis que les microcontrôleurs peuvent fonctionner pendant des jours, des mois, voire des années sur de petites batteries. Les microcontrôleurs peuvent également avoir des cœurs fonctionnant à des vitesses différentes, passant à des cœurs plus lents et à faible consommation lorsque la demande sur le CPU est faible pour réduire la consommation d'énergie.
+Chaque cycle d’horloge consomme de l’énergie et produit de la chaleur. Plus les battements sont rapides, plus la consommation d’énergie et la chaleur produite sont importantes. Les PC sont équipés de dissipateurs thermiques et de ventilateurs pour évacuer la chaleur ; sans eux, ils surchaufferaient et s’arrêteraient en quelques secondes. Les microcontrôleurs n’ont souvent ni l’un ni l’autre, car ils chauffent beaucoup moins et fonctionnent donc beaucoup plus lentement. Les PC fonctionnent sur secteur ou avec de grosses batteries pendant quelques heures ; les microcontrôleurs peuvent fonctionner pendant des jours, des mois, voire des années avec de petites batteries. Les microcontrôleurs peuvent aussi comporter des cœurs fonctionnant à différentes vitesses et passer à des cœurs plus lents et moins énergivores lorsque la charge de la CPU est faible, afin de réduire la consommation d’énergie.
 
-> 💁 Certains PC et Mac adoptent le même mélange de cœurs rapides à haute puissance et de cœurs plus lents à faible puissance, basculant pour économiser la batterie. Par exemple, la puce M1 dans les derniers ordinateurs portables Apple peut basculer entre 4 cœurs de performance et 4 cœurs d'efficacité pour optimiser la durée de vie de la batterie ou la vitesse en fonction de la tâche exécutée.
+> 💁 Certains PC et Mac adoptent la même combinaison de cœurs rapides et puissants et de cœurs plus lents et moins énergivores, en basculant entre eux pour économiser la batterie. Par exemple, la puce M1 des derniers ordinateurs portables Apple peut alterner entre 4 cœurs performants et 4 cœurs économes en énergie afin d’optimiser l’autonomie ou la vitesse en fonction de la tâche exécutée.
 
-✅ Faites quelques recherches : Lisez sur les CPU dans l'[article Wikipedia sur les CPU](https://wikipedia.org/wiki/Central_processing_unit)
+✅ Faites quelques recherches : lisez l’article de Wikipédia sur les CPU [Article Wikipédia sur les CPU](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Tâche
 
-Explorez le Wio Terminal.
+Étudiez le Wio Terminal.
 
-Si vous utilisez un Wio Terminal pour ces leçons, essayez de trouver le CPU. Trouvez la section *Aperçu matériel* de la [page produit du Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) pour une image des composants internes, et essayez de localiser le CPU à travers la fenêtre en plastique transparent à l'arrière.
+Si vous utilisez un Wio Terminal pour ces leçons, essayez d’identifier la CPU. Repérez la section *Aperçu du matériel* de la [page produit du Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) pour voir une image de ses composants internes, puis essayez de repérer la CPU à travers la fenêtre en plastique transparent située à l’arrière.
 
 ### Mémoire
 
-Les microcontrôleurs ont généralement deux types de mémoire : la mémoire de programme et la mémoire vive (RAM).
+Les microcontrôleurs possèdent généralement deux types de mémoire : la mémoire programme et la mémoire vive (RAM).
 
-La mémoire de programme est non volatile, ce qui signifie que tout ce qui y est écrit reste même lorsqu'il n'y a pas d'alimentation sur l'appareil. C'est la mémoire qui stocke le code de votre programme.
+La mémoire programme est non volatile, ce qui signifie que son contenu est conservé lorsque l’appareil n’est plus alimenté. Elle stocke le code de votre programme.
 
-La RAM est la mémoire utilisée par le programme pour s'exécuter, contenant les variables allouées par votre programme et les données collectées à partir des périphériques. La RAM est volatile, lorsque l'alimentation est coupée, le contenu est perdu, ce qui réinitialise effectivement votre programme.
-🎓 La mémoire programme stocke votre code et reste intacte même en cas de coupure de courant.
-> 🎓 La RAM est utilisée pour exécuter votre programme et est réinitialisée en cas de coupure d'alimentation.
+La RAM est la mémoire utilisée par le programme pour s’exécuter. Elle contient les variables allouées par votre programme ainsi que les données recueillies par les périphériques. La RAM est volatile : en cas de coupure de courant, son contenu est perdu, ce qui réinitialise de fait votre programme.
 
-Comme pour le CPU, la mémoire d'un microcontrôleur est infiniment plus petite que celle d'un PC ou d'un Mac. Un PC typique peut avoir 8 Gigaoctets (Go) de RAM, soit 8 000 000 000 octets, chaque octet ayant suffisamment d'espace pour stocker une lettre ou un nombre de 0 à 255. Un microcontrôleur, en revanche, ne dispose que de quelques Kilooctets (Ko) de RAM, un kilooctet correspondant à 1 000 octets. Le terminal Wio mentionné ci-dessus possède 192 Ko de RAM, soit 192 000 octets - plus de 40 000 fois moins qu'un PC moyen !
+> 🎓 La mémoire programme stocke votre code et le conserve lorsque l’appareil n’est plus alimenté.
 
-Le schéma ci-dessous illustre la différence de taille relative entre 192 Ko et 8 Go - le petit point au centre représente 192 Ko.
+> 🎓 La RAM sert à exécuter votre programme et est réinitialisée lorsque l’appareil n’est plus alimenté.
 
-![Une comparaison entre 192 Ko et 8 Go - plus de 40 000 fois plus grand](../../../../../translated_images/fr/ram-comparison.6beb73541b42ac6f.webp)
+Comme pour le processeur, la mémoire d’un microcontrôleur est plusieurs ordres de grandeur plus petite que celle d’un PC ou d’un Mac. Un PC typique peut avoir 8 gigaoctets (GB) de RAM, soit 8 000 000 000 octets, chaque octet pouvant stocker une seule lettre ou un nombre compris entre 0 et 255. Un microcontrôleur ne disposerait que de quelques kilooctets (KB) de RAM, un kilooctet correspondant à 1 000 octets. Le Wio Terminal mentionné plus haut dispose de 192 KB de RAM, soit 192 000 octets — plus de 40 000 fois moins qu’un PC moyen!
 
-L'espace de stockage des programmes est également plus petit que celui d'un PC. Un PC typique peut avoir un disque dur de 500 Go pour le stockage des programmes, tandis qu'un microcontrôleur peut n'avoir que quelques kilooctets ou, au mieux, quelques mégaoctets (Mo) de stockage (1 Mo équivaut à 1 000 Ko, soit 1 000 000 octets). Le terminal Wio dispose de 4 Mo de stockage pour les programmes.
+Le schéma ci-dessous montre la différence de taille relative entre 192 KB et 8 GB : le petit point au centre représente 192 KB.
 
-✅ Faites une petite recherche : Quelle quantité de RAM et de stockage possède l'ordinateur que vous utilisez actuellement ? Comment cela se compare-t-il à un microcontrôleur ?
+![Comparaison entre 192 KB et 8 GB — plus de 40 000 fois plus grand](../../../../../translated_images/fr/ram-comparison.6beb73541b42ac6f.webp)
+
+Le stockage des programmes est également plus limité que sur un PC. Un PC typique peut avoir un disque dur de 500 GB pour stocker les programmes, tandis qu’un microcontrôleur ne peut disposer que de quelques kilooctets, voire de quelques mégaoctets (MB) de stockage (1 MB correspond à 1 000 KB, soit 1 000 000 octets). Le Wio Terminal dispose de 4 MB de stockage des programmes.
+
+✅ Faites quelques recherches : quelle quantité de RAM et d’espace de stockage possède l’ordinateur que vous utilisez pour lire ceci ? Comment cela se compare-t-il à un microcontrôleur ?
 
 ### Entrée/Sortie
 
-Les microcontrôleurs ont besoin de connexions d'entrée et de sortie (E/S) pour lire les données des capteurs et envoyer des signaux de commande aux actionneurs. Ils contiennent généralement un certain nombre de broches d'entrée/sortie à usage général (GPIO). Ces broches peuvent être configurées par logiciel pour être des entrées (c'est-à-dire qu'elles reçoivent un signal) ou des sorties (elles envoient un signal).
+Les microcontrôleurs ont besoin de connexions d’entrée et de sortie (I/O) pour lire les données des capteurs et envoyer des signaux de commande aux actionneurs. Ils comprennent généralement plusieurs broches d’entrée/sortie (GPIO) . Ces broches peuvent être configurées par logiciel comme des entrées (c’est-à-dire qu’elles reçoivent un signal)ou comme des sorties (elles envoient un signal).
 
-🧠⬅️ Les broches d'entrée sont utilisées pour lire les valeurs des capteurs.
+🧠⬅️ Les broches d’entrée servent à lire les valeurs des capteurs
 
-🧠➡️ Les broches de sortie envoient des instructions aux actionneurs.
+🧠➡️ Les broches de sortie envoient des instructions aux actionneurs
 
-✅ Vous en apprendrez davantage à ce sujet dans une leçon ultérieure.
+✅ Vous en apprendrez davantage à ce sujet dans une prochaine leçon.
 
 #### Tâche
 
-Explorez le terminal Wio.
+Étudiez le Wio Terminal.
 
-Si vous utilisez un terminal Wio pour ces leçons, localisez les broches GPIO. Consultez la section *Schéma des broches* de la [page produit du terminal Wio](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) pour savoir quelles broches correspondent à quoi. Le terminal Wio est livré avec un autocollant que vous pouvez coller à l'arrière pour indiquer les numéros de broches, alors ajoutez-le maintenant si ce n'est pas déjà fait.
+Si vous utilisez un Wio Terminal pour ces leçons, repérez les broches GPIO. Consultez la section *Schéma des broches* de la [page produit du Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) pour savoir quelles broches sont lesquelles. Le Wio Terminal est fourni avec un autocollant à apposer au dos, indiquant les numéros des broches. Ajoutez-le maintenant si ce n’est pas déjà fait.
 
 ### Taille physique
 
-Les microcontrôleurs sont généralement de petite taille, le plus petit, un [Freescale Kinetis KL03 MCU, étant suffisamment petit pour tenir dans le creux d'une balle de golf](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). À titre de comparaison, le CPU d'un PC peut mesurer 40 mm x 40 mm, sans compter les dissipateurs thermiques et les ventilateurs nécessaires pour éviter la surchauffe, ce qui est nettement plus grand qu'un microcontrôleur complet. Le kit de développement du terminal Wio, avec un microcontrôleur, un boîtier, un écran et une gamme de connexions et de composants, n'est pas beaucoup plus grand qu'un processeur Intel i9 nu, et est nettement plus petit qu'un CPU avec dissipateur thermique et ventilateur !
+Les microcontrôleurs sont généralement de petite taille. Le plus petit, le [MCU Freescale Kinetis KL03 est assez petit pour tenir dans la fossette d’une balle de golf](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Le processeur d’un PC peut à lui seul mesurer 40 mm x 40 mm, sans compter les dissipateurs thermiques et les ventilateurs nécessaires pour qu’il puisse fonctionner plus de quelques secondes sans surchauffer : il est donc nettement plus grand qu’un microcontrôleur complet. Le kit de développement Wio Terminal, avec son microcontrôleur, son boîtier, son écran et divers connecteurs et composants, n’est pas beaucoup plus grand qu’un processeur Intel i9 nu et est nettement plus petit qu’un processeur muni d’un dissipateur thermique et d’un ventilateur!
 
-| Appareil                         | Taille                |
-| -------------------------------- | --------------------- |
-| Freescale Kinetis KL03           | 1,6 mm x 2 mm x 1 mm  |
-| Terminal Wio                     | 72 mm x 57 mm x 12 mm |
-| Intel i9 CPU, dissipateur et ventilateur | 136 mm x 145 mm x 103 mm |
+| Appareil                          | Taille                  |
+| ------------------------------- | --------------------- |
+| Freescale Kinetis KL03          | 1,6 mm x 2 mm x 1 mm     |
+| Wio Terminal                    | 72 mm x 57 mm x 12 mm    |
+| Processeur Intel i9, dissipateur thermique et ventilateur | 136 mm x 145 mm x 103 mm |
 
-### Frameworks et systèmes d'exploitation
+### Frameworks et systèmes d’exploitation
 
-En raison de leur faible vitesse et de leur petite taille mémoire, les microcontrôleurs ne fonctionnent pas avec un système d'exploitation (OS) au sens classique du terme. Le système d'exploitation qui fait fonctionner votre ordinateur (Windows, Linux ou macOS) nécessite beaucoup de mémoire et de puissance de traitement pour exécuter des tâches totalement inutiles pour un microcontrôleur. Rappelez-vous que les microcontrôleurs sont généralement programmés pour effectuer une ou plusieurs tâches très spécifiques, contrairement à un ordinateur généraliste comme un PC ou un Mac qui doit prendre en charge une interface utilisateur, lire de la musique ou des films, fournir des outils pour écrire des documents ou du code, jouer à des jeux ou naviguer sur Internet.
+En raison de leur faible vitesse et de leur mémoire limitée, les microcontrôleurs n’exécutent pas de système d’exploitation (OS) au sens où on l’entend sur un ordinateur de bureau. Le système d’exploitation qui fait fonctionner votre ordinateur (Windows, Linux ou macOS) nécessite beaucoup de mémoire et de puissance de calcul pour exécuter des tâches qui sont tout à fait inutiles pour un microcontrôleur. Rappelez-vous que les microcontrôleurs sont généralement programmés pour effectuer une ou plusieurs tâches très précises, contrairement à un ordinateur polyvalent comme un PC ou un Mac, qui doit prendre en charge une interface utilisateur, lire de la musique ou des films, fournir des outils pour rédiger des documents ou du code, faire tourner des jeux ou naviguer sur Internet.
 
-Pour programmer un microcontrôleur sans OS, vous avez besoin d'outils permettant de construire votre code de manière à ce que le microcontrôleur puisse l'exécuter, en utilisant des API capables de communiquer avec les périphériques. Chaque microcontrôleur est différent, donc les fabricants prennent généralement en charge des frameworks standard qui vous permettent de suivre une "recette" standard pour construire votre code et le faire fonctionner sur n'importe quel microcontrôleur compatible avec ce framework.
+Pour programmer un microcontrôleur sans système d’exploitation, vous avez besoin d’outils qui vous permettent de compiler votre code afin que le microcontrôleur puisse l’exécuter, en utilisant des API capables de communiquer avec les périphériques. Chaque microcontrôleur est différent. Les fabricants prennent donc généralement en charge des frameworks standard qui vous permettent de suivre une « recette » commune pour compiler votre code et l’exécuter sur tout microcontrôleur compatible avec ce framework.
 
-Vous pouvez programmer des microcontrôleurs avec un OS - souvent appelé système d'exploitation en temps réel (RTOS), car ils sont conçus pour gérer l'envoi et la réception de données des périphériques en temps réel. Ces systèmes d'exploitation sont très légers et offrent des fonctionnalités telles que :
+Vous pouvez programmer des microcontrôleurs avec un système d’exploitation, souvent appelé système d’exploitation temps réel (RTOS), car ces systèmes sont conçus pour gérer en temps réel l’envoi et la réception de données vers et depuis les périphériques. Ils sont très légers et offrent des fonctionnalités telles que :
 
-* Le multi-threading, permettant à votre code d'exécuter plusieurs blocs de code en même temps, soit sur plusieurs cœurs, soit en alternance sur un seul cœur.
-* La mise en réseau pour permettre une communication sécurisée sur Internet.
-* Des composants d'interface utilisateur graphique (GUI) pour créer des interfaces utilisateur (UI) sur des appareils dotés d'écrans.
+* Le multithreading, qui permet à votre code d’exécuter plusieurs blocs de code en même temps, soit sur plusieurs cœurs, soit en alternant sur un seul cœur
+* La mise en réseau, qui permet de communiquer de manière sécurisée sur Internet
+* Une interface utilisateur graphique (GUI) et des composants permettant de créer des interfaces utilisateur (UI) sur les appareils dotés d’un écran.
 
-✅ Renseignez-vous sur différents RTOS : [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org).
+✅ Renseignez-vous sur quelques systèmes d’exploitation temps réel : [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
 ![Le logo Arduino](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) est probablement le framework de microcontrôleur le plus populaire, en particulier parmi les étudiants, les amateurs et les makers. Arduino est une plateforme électronique open source combinant matériel et logiciel. Vous pouvez acheter des cartes compatibles Arduino auprès d'Arduino eux-mêmes ou d'autres fabricants, puis coder en utilisant le framework Arduino.
+[Arduino](https://www.arduino.cc) est probablement le framework pour microcontrôleurs le plus populaire, en particulier auprès des étudiants, des amateurs et des makers. Arduino est une plateforme électronique open source qui associe logiciel et matériel. Vous pouvez acheter des cartes compatibles Arduino auprès d’Arduino ou d’autres fabricants, puis les programmer avec le framework Arduino.
 
-Les cartes Arduino sont programmées en C ou C++. L'utilisation de C/C++ permet de compiler votre code de manière très compacte et rapide, ce qui est nécessaire sur un appareil contraint comme un microcontrôleur. Le cœur d'une application Arduino est appelé un sketch et est un code C/C++ avec 2 fonctions - `setup` et `loop`. Lorsque la carte démarre, le code du framework Arduino exécute la fonction `setup` une fois, puis exécute la fonction `loop` en continu jusqu'à ce que l'alimentation soit coupée.
+Les cartes Arduino sont programmées en C ou en C++. L’utilisation du C/C++ permet de compiler votre code en un programme très petit et rapide, ce qui est nécessaire sur un appareil aux ressources limitées comme un microcontrôleur. Le cœur d’une application Arduino est appelé un sketch et consiste en du code C/C++ comportant 2 fonctions : `setup` et `loop`fonction `setup` fonction `loop` de nouveau, en boucle, jusqu’à la coupure de l’alimentation.
 
-Vous écririez votre code d'initialisation dans la fonction `setup`, comme la connexion au WiFi et aux services cloud ou l'initialisation des broches pour l'entrée et la sortie. Votre code de traitement serait ensuite placé dans la fonction `loop`, comme la lecture d'un capteur et l'envoi de la valeur au cloud. Vous incluriez normalement un délai dans chaque boucle, par exemple, si vous souhaitez envoyer des données de capteur toutes les 10 secondes, vous ajouteriez un délai de 10 secondes à la fin de la boucle pour que le microcontrôleur puisse dormir, économisant ainsi de l'énergie, puis exécuter la boucle à nouveau 10 secondes plus tard.
+Vous écririez le code de configuration dans la fonction `setup` , par exemple pour vous connecter au Wi-Fi et aux services cloud ou initialiser les broches d’entrée et de sortie. Votre boucle contiendrait ensuite le code de traitement, par exemple la lecture d’un capteur et l’envoi de sa valeur vers le cloud. En général, vous ajouteriez un délai à chaque boucle. Par exemple, si vous ne souhaitez envoyer les données du capteur que toutes les 10 secondes, vous ajouteriez un délai de 10 secondes à la fin de la boucle afin que le microcontrôleur puisse se mettre en veille pour économiser de l’énergie, puis relancer la boucle 10 secondes plus tard, au moment voulu.
 
-![Un sketch Arduino exécutant d'abord setup, puis loop en continu](../../../../../translated_images/fr/arduino-sketch.79590cb837ff7a7c.webp)
+![Un sketch Arduino qui exécute d’abord setup, puis relance loop en continu](../../../../../translated_images/fr/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Cette architecture de programme est connue sous le nom de *boucle d'événements* ou *boucle de messages*. De nombreuses applications utilisent ce modèle en arrière-plan, et c'est la norme pour la plupart des applications de bureau fonctionnant sur des OS comme Windows, macOS ou Linux. La fonction `loop` écoute les messages provenant de composants d'interface utilisateur tels que des boutons, ou d'appareils comme le clavier, et y répond. Vous pouvez en lire davantage dans cet [article sur la boucle d'événements](https://wikipedia.org/wiki/Event_loop).
+✅ Cette architecture de programme est appelée *boucle événementielle* ou *boucle de messages*. De nombreuses applications utilisent ce mécanisme en arrière-plan, qui est la norme pour la plupart des applications de bureau exécutées sur des systèmes d’exploitation comme Windows, macOS ou Linux. La `loop` écoute les messages provenant des composants de l’interface utilisateur, tels que les boutons, ou d’appareils comme le clavier, puis y répond. Vous pouvez en apprendre davantage dans cet [article sur la boucle événementielle](https://wikipedia.org/wiki/Event_loop).
 
-Arduino fournit des bibliothèques standard pour interagir avec les microcontrôleurs et les broches d'E/S, avec différentes implémentations en coulisses pour fonctionner sur différents microcontrôleurs. Par exemple, la fonction [`delay`](https://www.arduino.cc/reference/en/language/functions/time/delay/) met le programme en pause pendant une période donnée, et la fonction [`digitalRead`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) lit une valeur `HIGH` ou `LOW` à partir de la broche donnée, quelle que soit la carte sur laquelle le code est exécuté. Ces bibliothèques standard signifient que le code Arduino écrit pour une carte peut être recompilé pour toute autre carte Arduino et fonctionnera, à condition que les broches soient les mêmes et que les cartes prennent en charge les mêmes fonctionnalités.
+Arduino fournit des bibliothèques standard pour interagir avec les microcontrôleurs et les broches d’E/S/, avec différentes implémentations internes permettant de fonctionner sur différents microcontrôleurs. Par exemple, la [`delay` fonction](https://www.arduino.cc/reference/en/language/functions/time/delay/) met le programme en pause pendant une durée donnée, la [`digitalRead` fonction](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) lit une valeur `HIGH` ou `LOW` sur la broche indiquée, quelle que soit la carte sur laquelle le code est exécuté. Grâce à ces bibliothèques standard, le code Arduino écrit pour une carte peut être recompilé et exécuté sur toute autre carte Arduino, à condition que les broches soient les mêmes et que les cartes prennent en charge les mêmes fonctionnalités.
 
-Il existe un vaste écosystème de bibliothèques Arduino tierces qui vous permettent d'ajouter des fonctionnalités supplémentaires à vos projets Arduino, comme l'utilisation de capteurs et d'actionneurs ou la connexion à des services IoT dans le cloud.
+Il existe un vaste écosystème de bibliothèques Arduino tierces qui vous permettent d’ajouter des fonctionnalités à vos projets Arduino, par exemple l’utilisation de capteurs et d’actionneurs ou la connexion à des services cloud IoT.
 
 ##### Tâche
 
-Explorez le terminal Wio.
+Étudiez le Wio Terminal.
 
-Si vous utilisez un terminal Wio pour ces leçons, relisez le code que vous avez écrit dans la leçon précédente. Trouvez les fonctions `setup` et `loop`. Surveillez la sortie série pour voir la fonction `loop` être appelée de manière répétée. Essayez d'ajouter du code à la fonction `setup` pour écrire sur le port série et observez que ce code n'est appelé qu'une seule fois à chaque redémarrage. Essayez de redémarrer votre appareil avec l'interrupteur d'alimentation sur le côté pour montrer que ce code est appelé à chaque redémarrage de l'appareil.
+Si vous utilisez un Wio Terminal pour ces leçons, relisez le code écrit lors de la dernière leçon. Repérez les fonctions `setup` et `loop` . Surveillez la sortie série et vérifiez que la fonction loop est appelée à plusieurs reprises. Essayez d’ajouter du code à la fonction `setup` pour écrire sur le port série, puis observez que ce code n’est appelé qu’une seule fois à chaque redémarrage. Essayez de redémarrer votre appareil à l’aide de l’interrupteur situé sur le côté pour constater que ce code est exécuté à chaque redémarrage.
 
-## Approfondissement sur les ordinateurs monocartes
+## Approfondissement : les ordinateurs monocartes
 
-Dans la leçon précédente, nous avons introduit les ordinateurs monocartes. Regardons-les maintenant de plus près.
+Dans la dernière leçon, nous avons présenté les ordinateurs monocartes. Examinons-les maintenant plus en détail.
 
 ### Raspberry Pi
 
 ![Le logo Raspberry Pi](../../../../../translated_images/fr/raspberry-pi-logo.4efaa16605cee054.webp)
 
-La [Raspberry Pi Foundation](https://www.raspberrypi.org) est une organisation caritative basée au Royaume-Uni, fondée en 2009 pour promouvoir l'étude de l'informatique, en particulier au niveau scolaire. Dans le cadre de cette mission, ils ont développé un ordinateur monocarte, appelé Raspberry Pi. Les Raspberry Pi sont actuellement disponibles en 3 variantes : une version pleine taille, le plus petit Pi Zero, et un module de calcul qui peut être intégré dans votre appareil IoT final.
+La [Raspberry Pi Foundation](https://www.raspberrypi.org) est une association caritative britannique fondée en 2009 pour promouvoir l’étude de l’informatique, en particulier dans les écoles. Dans le cadre de cette mission, elle a développé un ordinateur monocarte appelé Raspberry Pi. Les Raspberry Pi sont actuellement disponibles en 3 variantes : un modèle standard, le plus petit Pi Zero et un module de calcul qui peut être intégré à votre appareil IoT final.
 
 ![Un Raspberry Pi 4](../../../../../translated_images/fr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-La dernière version du Raspberry Pi pleine taille est le Raspberry Pi 4B. Il dispose d'un processeur quad-core (4 cœurs) fonctionnant à 1,5 GHz, de 2, 4 ou 8 Go de RAM, d'un port Ethernet gigabit, du WiFi, de 2 ports HDMI prenant en charge des écrans 4K, d'une sortie audio et vidéo composite, de ports USB (2 USB 2.0, 2 USB 3.0), de 40 broches GPIO, d'un connecteur pour module caméra Raspberry Pi, et d'un emplacement pour carte SD. Tout cela sur une carte de 88 mm x 58 mm x 19,5 mm, alimentée par un adaptateur USB-C de 3A. Ces cartes commencent à 35 USD, bien moins cher qu'un PC ou un Mac.
+La dernière version du Raspberry Pi standard est le Raspberry Pi 4B. Celui-ci est doté d’un processeur (à 4 cœurs) fonctionnant à 1,5 GHz, de 2, 4 ou 8 GB de RAM, d’un port Ethernet gigabit, du Wi-Fi, de 2 ports HDMI compatibles avec les écrans 4K, d’un port de sortie audio et vidéo composite, de ports USB (2 USB 2.0, 2 USB 3.0), de 40 broches GPIO, d’un connecteur pour module caméra Raspberry Pi et d’un emplacement pour carte SD. Le tout est intégré sur une carte de 88 mm x 58 mm x 19,5 mm, alimentée par un bloc d’alimentation USB-C de 3 A. Les prix commencent à$35, bien moins cher qu’un PC ou un Mac.
 
-> 💁 Il existe également un Pi400, un ordinateur tout-en-un avec un Pi4 intégré dans un clavier.
+> 💁 Il existe également le Pi400, un ordinateur tout-en-un avec un Pi4 intégré à un clavier.
 
 ![Un Raspberry Pi Zero](../../../../../translated_images/fr/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Le Pi Zero est beaucoup plus petit et moins puissant. Il dispose d'un processeur monocœur de 1 GHz, de 512 Mo de RAM, du WiFi (dans le modèle Zero W), d'un seul port HDMI, d'un port micro-USB, de 40 broches GPIO, d'un connecteur pour module caméra Raspberry Pi, et d'un emplacement pour carte SD. Il mesure 65 mm x 30 mm x 5 mm et consomme très peu d'énergie. Le Zero coûte 5 USD, et la version W avec WiFi coûte 10 USD.
+Le Pi Zero est beaucoup plus petit et consomme moins d’énergie. Il possède un processeur monocœur de 1 GHz, 512 MB de RAM et le Wi-Fi (sur le modèle Zero W), un seul port HDMI, un port micro-USB, 40 broches GPIO, un connecteur pour module caméra Raspberry Pi et un emplacement pour carte SD. Il mesure 65 mm x 30 mm x 5 mm et consomme très peu d’énergie. Le Zero coûte$5, et la version W avec Wi-Fi coûte US$10.
 
-> 🎓 Les processeurs des deux modèles sont des processeurs ARM, contrairement aux processeurs Intel/AMD x86 ou x64 que l'on trouve dans la plupart des PC et Mac. Ils sont similaires aux processeurs que l'on trouve dans certains microcontrôleurs, ainsi que dans presque tous les téléphones mobiles, le Microsoft Surface X, et les nouveaux Mac d'Apple basés sur Apple Silicon.
+> 🎓 Les processeurs de ces deux appareils sont des processeurs ARM, contrairement aux processeurs Intel/AMD x86 ou x64 que l’on trouve dans la plupart des PC et des Mac. Ils sont similaires aux processeurs de certains microcontrôleurs, ainsi que de presque tous les téléphones mobiles, du Microsoft Surface X et des nouveaux Mac Apple équipés de puces Apple Silicon.
 
-Toutes les variantes du Raspberry Pi fonctionnent avec une version de Debian Linux appelée Raspberry Pi OS. Celle-ci est disponible en version légère sans interface graphique, idéale pour les projets "headless" où un écran n'est pas nécessaire, ou en version complète avec un environnement de bureau complet, incluant un navigateur web, des applications bureautiques, des outils de codage et des jeux. Comme l'OS est une version de Debian Linux, vous pouvez installer n'importe quelle application ou outil fonctionnant sur Debian et conçu pour le processeur ARM du Pi.
+Toutes les variantes du Raspberry Pi utilisent une version de Debian Linux appelée Raspberry Pi OS. Celle-ci existe en version allégée, sans environnement de bureau, idéale pour les projets « headless » qui ne nécessitent pas d’écran, ou en version complète avec un environnement de bureau, un navigateur Web, des applications bureautiques, des outils de programmation et des jeux. Comme le système d’exploitation est une version de Debian Linux, vous pouvez installer toute application ou tout outil fonctionnant sous Debian et conçu pour le processeur ARM intégré au Pi.
 
 #### Tâche
 
-Explorez le Raspberry Pi.
+Étudiez le Raspberry Pi.
 
 Si vous utilisez un Raspberry Pi pour ces leçons, renseignez-vous sur les différents composants matériels de la carte.
 
-* Vous pouvez trouver des détails sur les processeurs utilisés sur la [page de documentation matérielle du Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Lisez les informations sur le processeur utilisé dans le modèle de Pi que vous utilisez.
-* Localisez les broches GPIO. Lisez-en davantage à leur sujet dans la [documentation GPIO du Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Utilisez le [guide d'utilisation des broches GPIO](https://www.raspberrypi.org/documentation/usage/gpio/README.md) pour identifier les différentes broches de votre Pi.
+* Vous trouverez des renseignements sur les processeurs utilisés sur la [page de documentation sur le matériel Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Renseignez-vous sur le processeur utilisé dans le Pi que vous possédez.
+* Repérez les broches GPIO. Pour en savoir plus, consultez la [documentation GPIO Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Utilisez le [guide d’utilisation des broches GPIO](https://www.raspberrypi.org/documentation/usage/gpio/README.md) pour identifier les différentes broches de votre Pi.
 
 ### Programmation des ordinateurs monocartes
 
-Les ordinateurs monocartes sont de véritables ordinateurs, fonctionnant avec un OS complet. Cela signifie qu'il existe une large gamme de langages de programmation, frameworks et outils que vous pouvez utiliser pour les coder, contrairement aux microcontrôleurs qui dépendent du support de la carte dans des frameworks comme Arduino. La plupart des langages de programmation disposent de bibliothèques permettant d'accéder aux broches GPIO pour envoyer et recevoir des données des capteurs et actionneurs.
+Les ordinateurs monocartes sont des ordinateurs complets qui exécutent un système d’exploitation complet. Vous pouvez donc utiliser un large éventail de langages de programmation, de frameworks et d’outils pour les programmer, contrairement aux microcontrôleurs qui dépendent de la prise en charge de la carte par des frameworks comme Arduino. La plupart des langages de programmation disposent de bibliothèques permettant d’accéder aux broches GPIO pour envoyer et recevoir des données provenant des capteurs et des actionneurs.
 
-✅ Quels langages de programmation connaissez-vous ? Sont-ils pris en charge sur Linux ?
+✅ Quels langages de programmation connaissez-vous ? Sont-ils pris en charge sous Linux ?
 
-Le langage de programmation le plus courant pour développer des applications IoT sur un Raspberry Pi est Python. Il existe un vaste écosystème de matériel conçu pour le Pi, et presque tous incluent le code nécessaire pour les utiliser sous forme de bibliothèques Python. Certains de ces écosystèmes sont basés sur des "hats" - ainsi nommés car ils se posent sur le Pi comme un chapeau et se connectent via un grand connecteur aux 40 broches GPIO. Ces hats offrent des capacités supplémentaires, comme des écrans, des capteurs, des voitures télécommandées, ou des adaptateurs permettant de brancher des capteurs avec des câbles standardisés.
+Python est le langage de programmation le plus couramment utilisé pour créer des applications IoT sur un Raspberry Pi. Il existe un vaste écosystème de matériel conçu pour le Pi, et presque tous ces éléments comprennent le code nécessaire pour les utiliser sous forme de bibliothèques Python. Certains éléments de ces écosystèmes reposent sur des « hats » — ainsi appelés parce qu’ils se placent sur le Pi comme un chapeau et se connectent à une grande prise reliée aux 40 broches GPIO. Ces hats offrent des fonctionnalités supplémentaires, comme des écrans, des capteurs, des voitures télécommandées ou des adaptateurs permettant de brancher des capteurs à l’aide de câbles standardisés
+
 ### Utilisation des ordinateurs monocartes dans les déploiements IoT professionnels
 
-Les ordinateurs monocartes sont utilisés dans les déploiements IoT professionnels, et pas seulement comme kits de développement. Ils peuvent offrir une solution puissante pour contrôler du matériel et exécuter des tâches complexes, comme l'exécution de modèles d'apprentissage automatique. Par exemple, il existe un [module de calcul Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) qui offre toute la puissance d'un Raspberry Pi 4, mais dans un format compact et moins coûteux, sans la plupart des ports, conçu pour être intégré dans du matériel personnalisé.
+Les ordinateurs monocartes sont utilisés pour des déploiements IoT professionnels, et pas seulement comme kits de développement. Ils peuvent offrir un moyen puissant de contrôler du matériel et d’exécuter des tâches complexes, comme l’exécution de modèles d’apprentissage automatique. Par exemple, il existe un [module de calcul Raspberry Pi 4](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) qui fournit toute la puissance d’un Raspberry Pi 4 dans un format compact et moins coûteux, sans la plupart des ports, conçu pour être intégré à du matériel personnalisé.
 
 ---
 
 ## 🚀 Défi
 
-Le défi de la dernière leçon était de lister autant de dispositifs IoT que possible présents chez vous, à l'école ou sur votre lieu de travail. Pour chaque dispositif de cette liste, pensez-vous qu'ils sont basés sur des microcontrôleurs, des ordinateurs monocartes, ou même un mélange des deux ?
+Le défi de la dernière leçon consistait à répertorier autant d’appareils IoT que possible présents chez vous, à l’école ou sur votre lieu de travail. Pour chacun de ces appareils, pensez-vous qu’il repose sur des microcontrôleurs, des ordinateurs monocartes, ou même un mélange des deux ?
 
-## Quiz après le cours
+## Quiz de fin de cours
 
-[Quiz après le cours](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Quiz de fin de cours](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Révision et auto-apprentissage
+## Révision et étude autonome
 
-* Lisez le [guide de démarrage Arduino](https://www.arduino.cc/en/Guide/Introduction) pour en savoir plus sur la plateforme Arduino.
-* Lisez l’[introduction au Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) pour en apprendre davantage sur les Raspberry Pi.
-* Approfondissez certains concepts et acronymes dans l’article [What the FAQ are CPUs, MPUs, MCUs, and GPUs dans le Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Lisez le [guide de démarrage d’Arduino](https://www.arduino.cc/en/Guide/Introduction) pour mieux comprendre la plateforme Arduino.
+* Lisez l’ [introduction au Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) pour en savoir plus sur les Raspberry Pi.
+* Pour en savoir plus sur certains concepts et acronymes, consultez l’article [Que signifient les CPU, MPU, MCU et GPU ? — article du Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Utilisez ces guides, ainsi que les coûts indiqués en suivant les liens dans le [guide matériel](../../../hardware.md), pour décider de la plateforme matérielle que vous souhaitez utiliser, ou si vous préférez utiliser un dispositif virtuel.
+✅ Utilisez ces guides, ainsi que les coûts indiqués en suivant les liens du [guide du matériel](../../../hardware.md) pour choisir la plateforme matérielle que vous souhaitez utiliser, ou décider si vous préférez utiliser un appareil virtuel.
 
 ## Devoir
 
-[Comparer et contraster les microcontrôleurs et les ordinateurs monocartes](assignment.md)
+[Comparer les microcontrôleurs et les ordinateurs monocartes et établir leurs différences](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

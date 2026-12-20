@@ -1,71 +1,71 @@
-# Rakenna yövalo - Virtuaalinen IoT-laitteisto
+# Rakenna yövalo – virtuaalinen IoT-laitteisto
 
-Tässä osassa oppituntia lisäät valosensorin virtuaaliseen IoT-laitteeseesi.
+Tässä oppitunnin osassa lisäät virtuaaliseen IoT-laitteeseesi valoanturin.
 
 ## Virtuaalinen laitteisto
 
-Yövalo tarvitsee yhden sensorin, joka luodaan CounterFit-sovelluksessa.
+Yövalo tarvitsee yhden anturin, joka luodaan CounterFit-sovelluksessa.
 
-Sensori on **valosensori**. Fyysisessä IoT-laitteessa se olisi [valodiodi](https://wikipedia.org/wiki/Photodiode), joka muuntaa valon sähköiseksi signaaliksi. Valosensorit ovat analogisia sensoreita, jotka lähettävät kokonaislukuarvon, joka ilmaisee suhteellisen valon määrän. Tämä arvo ei vastaa mitään standardoitua mittayksikköä, kuten [luksia](https://wikipedia.org/wiki/Lux).
+Anturi on **valoanturi**. Fyysisessä IoT-laitteessa se olisi [fotodiodi](https://wikipedia.org/wiki/Photodiode) joka muuntaa valon sähköiseksi signaaliksi. Valoanturit ovat analogisia antureita, jotka lähettävät kokonaislukuarvon, joka ilmaisee valon suhteellisen määrän. Arvoa ei muunneta mihinkään vakiomittayksikköön, kuten [luksit](https://wikipedia.org/wiki/Lux).
 
-### Lisää sensorit CounterFitiin
+### Anturien lisääminen CounterFitiin
 
-Virtuaalisen valosensorin käyttämiseksi sinun täytyy lisätä se CounterFit-sovellukseen.
+Virtuaalisen valoanturin käyttämiseksi se on lisättävä CounterFit-sovellukseen
 
-#### Tehtävä - lisää sensorit CounterFitiin
+#### Tehtävä – anturien lisääminen CounterFitiin
 
-Lisää valosensori CounterFit-sovellukseen.
+Lisää valoanturi CounterFit-sovellukseen.
 
-1. Varmista, että CounterFit-verkkosovellus on käynnissä edellisen tehtävän osan jäljiltä. Jos ei, käynnistä se.
+1. Varmista, että CounterFit-verkkosovellus on käynnissä tehtävän edellisestä osasta. Jos se ei ole, käynnistä se.
 
-1. Luo valosensori:
+1. Luo valoanturi:
 
-    1. *Create sensor* -laatikossa *Sensors*-paneelissa avaa *Sensor type* -valikko ja valitse *Light*.
+    1. Kirjoita *Create sensor* -ruudussa *Sensors* -ruudun avattavaan *Sensor type* -valikkoon ja valitse *Light*.
 
-    1. Jätä *Units* asetukseksi *NoUnits*.
+    1. Jätä *Units* asetukseksi *NoUnits*
 
-    1. Varmista, että *Pin* on asetettu arvoon *0*.
+    1. Varmista, että *Pin* -asetuksena on *0*
 
-    1. Valitse **Add**-painike luodaksesi valosensorin Pin 0:aan.
+    1. Valitse **Add** -painike, niin valoanturi luodaan nastaan 0
 
-    ![Valosensorin asetukset](../../../../../translated_images/fi/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
+    ![Valoanturin asetukset](../../../../../translated_images/fi/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
-    Valosensori luodaan ja se ilmestyy sensorilistaan.
+    Valoanturi luodaan, ja se näkyy anturiluettelossa.
 
-    ![Luotu valosensori](../../../../../translated_images/fi/counterfit-light-sensor.5d0f5584df56b90f.webp)
+    ![Luotu valoanturi](../../../../../translated_images/fi/counterfit-light-sensor.5d0f5584df56b90f.webp)
 
-## Ohjelmoi valosensori
+## Valoanturin ohjelmointi
 
-Laite voidaan nyt ohjelmoida käyttämään sisäänrakennettua valosensoria.
+Laite voidaan nyt ohjelmoida käyttämään sisäänrakennettua valoanturia.
 
-### Tehtävä - ohjelmoi valosensori
+### Tehtävä – valoanturin ohjelmointi
 
 Ohjelmoi laite.
 
-1. Avaa yövaloprojekti VS Codessa, jonka loit edellisen tehtävän osassa. Sulje ja luo uusi pääte varmistaaksesi, että se käyttää virtuaaliympäristöä, jos tarpeen.
+1. Avaa VS Codessa yövaloprojekti, jonka loit tehtävän edellisessä osassa. Sulje pääte ja luo se uudelleen, jotta voit tarvittaessa varmistaa, että se käyttää virtuaaliympäristöä.
 
-1. Avaa tiedosto `app.py`.
+1. Avaa `app.py` tiedosto
 
-1. Lisää seuraava koodi `app.py`-tiedoston alkuun muiden `import`-lauselmien joukkoon tuodaksesi tarvittavat kirjastot:
+1. Lisää seuraava koodi `app.py` tiedoston alkuun muiden `import` lauseiden kanssa tarvittavien kirjastojen tuomiseksi:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    `import time` -lauselma tuo Pythonin `time`-moduulin, jota käytetään myöhemmin tässä tehtävässä.
+    Tämä `import time` -lause tuo Pythonin `time` moduulin, jota käytetään myöhemmin tässä tehtävässä.
 
-    `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` -lauselma tuo `GroveLightSensor`-luokan CounterFit Grove -shim Python -kirjastoista. Tämä kirjasto sisältää koodin, jolla voidaan käyttää CounterFit-sovelluksessa luotua valosensoria.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
-1. Lisää seuraava koodi tiedoston loppuun luodaksesi luokkainstansseja, jotka hallitsevat valosensoria:
+1. Lisää seuraava koodi tiedoston loppuun luodaksesi luokkien esiintymät, jotka hallitsevat valoanturia:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    Rivi `light_sensor = GroveLightSensor(0)` luo `GroveLightSensor`-luokan instanssin, joka yhdistyy pinniin **0** - CounterFit Grove -pinniin, johon valosensori on liitetty.
+    Rivi `light_sensor = GroveLightSensor(0)` luo esiintymän `GroveLightSensor` -luokasta, joka yhdistää nastaan **0** – CounterFit Groven nastaan, johon valoanturi on liitetty.
 
-1. Lisää loputtomaan silmukkaan koodi, joka lukee valosensorin arvon ja tulostaa sen konsoliin:
+1. Lisää yllä olevan koodin jälkeen ikuinen silmukka, joka lukee valoanturin arvoa ja tulostaa sen konsoliin:
 
     ```python
     while True:
@@ -73,29 +73,29 @@ Ohjelmoi laite.
         print('Light level:', light)
     ```
 
-    Tämä lukee nykyisen valotason käyttämällä `light`-ominaisuutta `GroveLightSensor`-luokasta. Tämä ominaisuus lukee analogisen arvon pinnistä. Tämä arvo tulostetaan sitten konsoliin.
+    Tämä lukee nykyisen valotason luokan `light` ominaisuuden avulla. Se kuuluu `GroveLightSensor` -luokkaan. Ominaisuus lukee analogisen arvon nastasta. Arvo tulostetaan sitten konsoliin.
 
-1. Lisää pieni yhden sekunnin viive `while`-silmukan loppuun, koska valotasoja ei tarvitse tarkistaa jatkuvasti. Viive vähentää laitteen virrankulutusta.
+1. Lisää yhden sekunnin lyhyt tauko `while` -silmukan loppuun, sillä valotasoja ei tarvitse tarkistaa jatkuvasti. Tauko vähentää laitteen virrankulutusta.
 
     ```python
     time.sleep(1)
     ```
 
-1. Suorita seuraava komento VS Coden päätteen kautta käynnistääksesi Python-sovelluksesi:
+1. Suorita Python-sovellus VS Coden päätteessä seuraavalla komennolla:
 
     ```sh
     python3 app.py
     ```
 
-    Valoarvot tulostuvat konsoliin. Aluksi tämä arvo on 0.
+    Valoarvot tulostuvat konsoliin. Aluksi arvo on 0.
 
-1. Muuta CounterFit-sovelluksessa valosensorin arvoa, jonka sovellus lukee. Voit tehdä tämän kahdella tavalla:
+1. Muuta CounterFit-sovelluksessa sovelluksen luettavaksi tulevaa valoanturin arvoa. Voit tehdä sen kahdella tavalla:
 
-    * Syötä numero *Value*-kenttään valosensorille ja valitse **Set**-painike. Syöttämäsi numero on arvo, jonka sensori palauttaa.
+    * Kirjoita numero valoanturin *Value* -ruutuun ja valitse sitten **Set** -painike. Anturi palauttaa kirjoittamasi numeron.
 
-    * Valitse *Random*-valintaruutu ja syötä *Min*- ja *Max*-arvot, sitten valitse **Set**-painike. Joka kerta, kun sensori lukee arvon, se lukee satunnaisen numeron *Min*- ja *Max*-arvojen väliltä.
+    * Valitse *Random* -valintaruutu ja kirjoita *Min* - ja *Max* -arvo. Valitse sitten **Set** -painike. Aina kun anturi lukee arvon, se lukee satunnaisen luvun väliltä *Min* ja *Max*.
 
-    Asettamasi arvot tulostuvat konsoliin. Muuta *Value*- tai *Random*-asetuksia saadaksesi arvon muuttumaan.
+    Asettamasi arvot tulostuvat konsoliin. Muuta *Value* - tai *Random* -asetuksia, jotta arvo muuttuu.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Ohjelmoi laite.
     Light level: 253
     ```
 
-> 💁 Löydät tämän koodin [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) .
 
-😀 Yövalosovelluksesi onnistui!
+😀 Yövalo-ohjelmasi toimi onnistuneesti!!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

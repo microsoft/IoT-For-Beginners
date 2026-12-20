@@ -10,7 +10,7 @@ The next step is to connect your device to IoT Hub using the X.509 certificates.
 
 1. Copy the key and certificate files to the folder containing your IoT device code. If you are using a Raspberry Pi through VS Code Remote SSH and created the keys on your PC or Mac, you can drag and drop the files into the explorer in VS Code to copy them.
 
-1. Open the `app.py` file.
+1. Open the `app.py` file
 
 1. To connect using an X.509 certificate, you will need the host name of the IoT Hub, and the X.509 certificate. Start by creating a variable containing the host name by adding the following code before the device client is created:
 
@@ -18,7 +18,7 @@ The next step is to connect your device to IoT Hub using the X.509 certificates.
     host_name = "<host_name>"
     ```
 
-    Replace `<host_name>` with your IoT Hub's host name. You can get this from the `HostName` section in the `connection_string`. It will be the name of your IoT Hub, ending with `.azure-devices.net`.
+    Replace `<host_name>` with your IoT Hub's host name. You can get this from the `HostName` section in the `connection_string`. It will be the name of your IoT Hub, ending with `.azure-devices.net`
 
 1. Below this, declare a variable with the device ID:
 
@@ -48,15 +48,10 @@ The next step is to connect your device to IoT Hub using the X.509 certificates.
 
     This will connect using the X.509 certificate instead of a connection string.
     
-1. Delete the line with the `connection_string` variable.
+1. Delete the line with `connection_string` variable.
 
 1. Run your code. Monitor the messages sent to IoT Hub, and send direct method requests as before. You will see the device connecting and sending soil moisture readings, as well as receiving direct method requests.
 
 > 💁 You can find this code in the [code/pi](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/pi) or [code/virtual-device](../../../../../2-farm/lessons/6-keep-your-plant-secure/code/virtual-device) folder.
 
 😀 Your soil moisture sensor program is connected to your IoT Hub using an X.509 certificate!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

@@ -1,14 +1,14 @@
-# Baue ein Nachtlicht - Wio Terminal
+# Eine Nachtleuchte bauen – Wio Terminal
 
-In diesem Teil der Lektion fügst du deinem Wio Terminal eine LED hinzu und nutzt sie, um ein Nachtlicht zu erstellen.
+In diesem Teil der Lektion fügst du deinem Wio Terminal eine LED hinzu und verwendest sie, um eine Nachtleuchte zu bauen.
 
 ## Hardware
 
-Das Nachtlicht benötigt jetzt einen Aktor.
+Die Nachtleuchte benötigt jetzt einen Aktor.
 
-Der Aktor ist eine **LED**, eine [lichtemittierende Diode](https://wikipedia.org/wiki/Light-emitting_diode), die Licht abgibt, wenn Strom durch sie fließt. Dies ist ein digitaler Aktor mit zwei Zuständen: an und aus. Ein Wert von 1 schaltet die LED ein, und ein Wert von 0 schaltet sie aus. Dies ist ein externer Grove-Aktor, der mit dem Wio Terminal verbunden werden muss.
+Der Aktor ist eine **LED**, , eine [Leuchtdiode](https://wikipedia.org/wiki/Light-emitting_diode) , die Licht abgibt, wenn Strom durch sie fließt. Dies ist ein digitaler Aktor mit zwei Zuständen: ein und aus. Beim Senden des Werts 1 wird die LED eingeschaltet, bei 0 wird sie ausgeschaltet. Dies ist ein externer Grove-Aktor, der an das Wio Terminal angeschlossen werden muss.
 
-Die Logik des Nachtlichts in Pseudocode lautet:
+Die Logik der Nachtleuchte in Pseudocode lautet:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Verbinde die LED
+### Die LED anschließen
 
-Die Grove-LED wird als Modul mit einer Auswahl an LEDs geliefert, sodass du die Farbe wählen kannst.
+Die Grove-LED wird als Modul mit einer Auswahl an LEDs geliefert, sodass du die Farbe auswählen kannst.
 
-#### Aufgabe - Verbinde die LED
+#### Aufgabe – die LED anschließen
 
-Verbinde die LED.
+Schließe die LED an.
 
 ![Eine Grove-LED](../../../../../translated_images/de/grove-led.6c853be93f473cf2.webp)
 
-1. Wähle deine Lieblings-LED aus und stecke die Beine in die beiden Löcher des LED-Moduls.
+1. Wähle deine Lieblings-LED aus und stecke ihre Beinchen in die beiden Löcher des LED-Moduls.
 
-    LEDs sind lichtemittierende Dioden, und Dioden sind elektronische Bauteile, die Strom nur in eine Richtung leiten können. Das bedeutet, dass die LED richtig herum angeschlossen werden muss, sonst funktioniert sie nicht.
+    LEDs sind Leuchtdioden, und Dioden sind elektronische Bauteile, durch die Strom nur in eine Richtung fließen kann. Das bedeutet, dass die LED richtig herum angeschlossen werden muss, sonst funktioniert sie nicht.
 
-    Eines der Beine der LED ist der positive Pin, das andere der negative Pin. Die LED ist nicht perfekt rund und auf einer Seite leicht abgeflacht. Die leicht abgeflachte Seite ist der negative Pin. Wenn du die LED mit dem Modul verbindest, stelle sicher, dass der Pin auf der abgerundeten Seite mit der Buchse **+** auf der Außenseite des Moduls verbunden ist und die abgeflachte Seite mit der Buchse näher zur Mitte des Moduls.
+    Eines der Beinchen der LED ist der Pluspol, das andere der Minuspol. Die LED ist nicht ganz rund und auf einer Seite etwas abgeflacht. Die leicht abgeflachte Seite ist der Minuspol. Wenn du die LED an das Modul anschließt, achte darauf, dass das Beinchen auf der abgerundeten Seite mit der Buchse verbunden wird, die außen am Modul mit **+** gekennzeichnet ist, und dass die abgeflachte Seite mit der Buchse verbunden wird, die näher an der Mitte des Moduls liegt.
 
-1. Das LED-Modul hat einen Drehknopf, mit dem du die Helligkeit steuern kannst. Drehe diesen zunächst ganz nach oben, indem du ihn mit einem kleinen Kreuzschlitzschraubendreher so weit wie möglich gegen den Uhrzeigersinn drehst.
+1. Das LED-Modul verfügt über einen Drehknopf, mit dem du die Helligkeit einstellen kannst. Drehe ihn zunächst ganz auf, indem du ihn mit einem kleinen Kreuzschlitzschraubendreher so weit wie möglich gegen den Uhrzeigersinn drehst.
 
-1. Stecke ein Ende eines Grove-Kabels in die Buchse des LED-Moduls. Es passt nur in einer Richtung hinein.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse am LED-Modul. Es lässt sich nur in einer Richtung einstecken.
 
-1. Während das Wio Terminal nicht mit deinem Computer oder einer anderen Stromquelle verbunden ist, verbinde das andere Ende des Grove-Kabels mit der rechten Grove-Buchse des Wio Terminals, wenn du auf den Bildschirm schaust. Dies ist die Buchse, die am weitesten vom Netzschalter entfernt ist.
+1. Wenn das Wio Terminal nicht mit deinem Computer oder einer anderen Stromversorgung verbunden ist, stecke das andere Ende des Grove-Kabels in die rechte Grove-Buchse des Wio Terminals, wenn du auf den Bildschirm schaust. Dies ist die Buchse, die am weitesten vom Ein-/Ausschalter entfernt ist.
 
-    > 💁 Die rechte Grove-Buchse kann mit analogen oder digitalen Sensoren und Aktoren verwendet werden. Die linke Buchse ist nur für I2C- und digitale Sensoren und Aktoren.
+    > 💁 Die rechte Grove-Buchse kann mit analogen oder digitalen Sensoren und Aktoren verwendet werden. Die linke Buchse ist nur für I<sup>2</sup>C- und digitale Sensoren und Aktoren vorgesehen. I<sup>2</sup>C wird in einer späteren Lektion behandelt.
 
-![Die Grove-LED, verbunden mit der rechten Buchse](../../../../../translated_images/de/wio-led.265a1897e72d7f21.webp)
+![Die Grove-LED, angeschlossen an die rechte Buchse](../../../../../translated_images/de/wio-led.265a1897e72d7f21.webp)
 
-## Programmiere das Nachtlicht
+## Die Nachtleuchte programmieren
 
-Das Nachtlicht kann jetzt mit dem eingebauten Lichtsensor und der Grove-LED programmiert werden.
+Die Nachtleuchte kann jetzt mit dem integrierten Lichtsensor und der Grove-LED programmiert werden.
 
-### Aufgabe - Programmiere das Nachtlicht
+### Aufgabe – die Nachtleuchte programmieren
 
-Programmiere das Nachtlicht.
+Programmiere die Nachtleuchte.
 
-1. Öffne das Nachtlicht-Projekt in VS Code, das du im vorherigen Teil dieser Aufgabe erstellt hast.
+1. Öffne in VS Code das Nachtleuchtenprojekt, das du im vorherigen Teil dieser Aufgabe erstellt hast
 
-1. Füge die folgende Zeile am Ende der `setup`-Funktion hinzu:
+1. Füge die folgende Zeile am Ende der `setup` Funktion hinzu:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Diese Zeile konfiguriert den Pin, der zur Kommunikation mit der LED über den Grove-Port verwendet wird.
+    Diese Zeile konfiguriert den Pin, der zur Kommunikation mit der LED über den Grove-Anschluss verwendet wird.
 
-    Der `D0`-Pin ist der digitale Pin für die rechte Grove-Buchse. Dieser Pin wird auf `OUTPUT` gesetzt, was bedeutet, dass er mit einem Aktor verbunden ist und Daten an den Pin geschrieben werden.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Füge den folgenden Code direkt vor der `delay`-Anweisung in der `loop`-Funktion hinzu:
+1. Füge den folgenden Code direkt vor dem `delay` in der Schleifenfunktion ein:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Programmiere das Nachtlicht.
     }
     ```
 
-    Dieser Code überprüft den `light`-Wert. Wenn dieser kleiner als 300 ist, wird ein `HIGH`-Wert an den digitalen Pin `D0` gesendet. Dieses `HIGH` ist ein Wert von 1, der die LED einschaltet. Wenn der Lichtwert größer oder gleich 300 ist, wird ein `LOW`-Wert von 0 an den Pin gesendet, wodurch die LED ausgeschaltet wird.
+    Dieser Code überprüft den `light` Wert. Wenn er kleiner als 300 ist, sendet er einen `HIGH` Wert an den `D0` digitalen Pin. Dies `HIGH` ist ein Wert von 1, der die LED einschaltet. Wenn der Lichtwert mindestens 300 beträgt, wird ein `LOW` Wert von 0 an den Pin gesendet, wodurch die LED ausgeschaltet wird.
 
-    > 💁 Beim Senden digitaler Werte an Aktoren entspricht ein LOW-Wert 0V, und ein HIGH-Wert ist die maximale Spannung für das Gerät. Für das Wio Terminal beträgt die HIGH-Spannung 3,3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Verbinde das Wio Terminal erneut mit deinem Computer und lade den neuen Code wie zuvor hoch.
+1. Schließe das Wio Terminal wieder an deinen Computer an und lade den neuen Code wie zuvor hoch.
 
-1. Öffne den Serial Monitor. Lichtwerte werden im Terminal ausgegeben.
+1. Verbinde den seriellen Monitor. Die Lichtwerte werden im Terminal ausgegeben.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,13 +101,17 @@ Programmiere das Nachtlicht.
     Light value: 344
     ```
 
-1. Bedecke und enthülle den Lichtsensor. Beobachte, wie die LED aufleuchtet, wenn der Lichtwert 300 oder weniger beträgt, und sich ausschaltet, wenn der Lichtwert größer als 300 ist.
+1. Bedecke den Lichtsensor und decke ihn wieder auf. Beachte, dass die LED leuchtet, wenn der Lichtwert höchstens 300 beträgt, und sich ausschaltet, wenn der Lichtwert größer als 300 ist.
 
-![Die LED, die sich am WIO ein- und ausschaltet, wenn sich der Lichtwert ändert](../../../../../images/wio-running-assignment-1-1.gif)
+![Die LED, die mit dem WIO verbunden ist, schaltet sich je nach Lichtstärke ein und aus](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Du findest diesen Code im Ordner [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Diesen Code findest du im Ordner [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Dein Nachtlicht-Programm war ein Erfolg!
+😀 Dein Nachtleuchtenprogramm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

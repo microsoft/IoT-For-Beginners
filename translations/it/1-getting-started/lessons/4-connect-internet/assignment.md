@@ -1,17 +1,21 @@
-# Confronta e metti a confronto MQTT con altri protocolli di comunicazione
+# Confrontare e mettere a confronto MQTT con altri protocolli di comunicazione
 
 ## Istruzioni
 
-Questa lezione ha trattato MQTT come protocollo di comunicazione. Ce ne sono altri, tra cui AMQP e HTTP/HTTPS.
+In questa lezione abbiamo trattato MQTT come protocollo di comunicazione. Ce ne sono altri, tra cui AMQP e HTTP/HTTPS.
 
-Ricerca entrambi e confrontali con MQTT. Considera il consumo energetico, la sicurezza e la persistenza dei messaggi in caso di perdita di connessione.
+Fai una ricerca su entrambi e confrontali/con MQTT. Considera il consumo energetico, la sicurezza e la persistenza dei messaggi in caso di perdita della connessione.
 
-## Griglia di valutazione
+## Rubrica di valutazione
 
-| Criteri | Esemplare | Adeguato | Da migliorare |
+| Criteri | Eccellente | Adeguato | Da migliorare |
 | -------- | --------- | -------- | ----------------- |
-| Confronta AMQP con MQTT | È in grado di confrontare e mettere a confronto AMQP con MQTT e copre consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto AMQP con MQTT e copre due tra consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto AMQP con MQTT e copre uno tra consumo energetico, sicurezza e persistenza dei messaggi. |
-| Confronta HTTP/HTTPS con MQTT | È in grado di confrontare e mettere a confronto HTTP/HTTPS con MQTT e copre consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto HTTP/HTTPS con MQTT e copre due tra consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto HTTP/HTTPS con MQTT e copre uno tra consumo energetico, sicurezza e persistenza dei messaggi. |
+| Confrontare AMQP con MQTT | È in grado di confrontare e mettere a confronto AMQP con MQTT e tratta il consumo energetico, la sicurezza e la persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto AMQP con MQTT e tratta due tra consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e mettere a confronto AMQP con MQTT e tratta uno tra consumo energetico, sicurezza e persistenza dei messaggi. |
+| Confrontare HTTP/HTTPS con MQTT | È in grado di confrontare e distinguere HTTP/HTTPS con MQTT e tratta il consumo energetico, la sicurezza e la persistenza dei messaggi. | È parzialmente in grado di confrontare e distinguere HTTP/HTTPS con MQTT e tratta due tra consumo energetico, sicurezza e persistenza dei messaggi. | È parzialmente in grado di confrontare e distinguere HTTP/HTTPS con MQTT e tratta uno tra consumo energetico, sicurezza e persistenza dei messaggi. |
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

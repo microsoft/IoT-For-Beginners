@@ -1,16 +1,16 @@
-# Przetwarzanie mowy na tekst - Wirtualne urządzenie IoT
+# Konwersja mowy na tekst — wirtualne urządzenie IoT
 
-W tej części lekcji napiszesz kod, który przekształci mowę przechwyconą z mikrofonu na tekst za pomocą usługi rozpoznawania mowy.
+W tej części lekcji napiszesz kod, który za pomocą usługi rozpoznawania mowy zamieni mowę zarejestrowaną przez mikrofon na tekst.
 
-## Przekształcanie mowy na tekst
+## Konwersja mowy na tekst
 
-Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpoznawania mowy, aby nasłuchiwać mikrofon i przekształcać wykrytą mowę na tekst. SDK będzie nasłuchiwać ciągle, wykrywając poziomy dźwięku i przesyłając mowę do konwersji na tekst, gdy poziom dźwięku spadnie, na przykład na końcu wypowiedzi.
+W systemach Windows, Linux i macOS można używać pakietu SDK usług rozpoznawania mowy dla języka Python do nasłuchiwania mikrofonu i zamieniania wykrytej mowy na tekst. Pakiet będzie nasłuchiwać bez przerwy, wykrywać poziom dźwięku i wysyłać mowę do konwersji na tekst, gdy poziom dźwięku spadnie, na przykład pod koniec wypowiedzi.
 
-### Zadanie - przekształć mowę na tekst
+### Zadanie — konwersja mowy na tekst
 
-1. Utwórz nową aplikację w Pythonie na swoim komputerze w folderze `smart-timer` z jednym plikiem o nazwie `app.py` oraz wirtualnym środowiskiem Python.
+1. Utwórz na komputerze nową aplikację w języku Python w folderze o nazwie `smart-timer` z pojedynczym plikiem o nazwie `app.py` oraz środowiskiem wirtualnym Pythona.
 
-1. Zainstaluj pakiet Pip dla usług rozpoznawania mowy. Upewnij się, że instalujesz go z terminala, w którym aktywowane jest wirtualne środowisko.
+1. Zainstaluj pakiet Pip dla usług rozpoznawania mowy. Upewnij się, że instalujesz go z terminala, w którym aktywowano środowisko wirtualne.
 
     ```sh
     pip install azure-cognitiveservices-speech
@@ -23,13 +23,13 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Musisz zaktualizować Pip. Zrób to za pomocą poniższego polecenia, a następnie spróbuj ponownie zainstalować pakiet:
+    > Musisz zaktualizować Pip. Wykonaj to za pomocą następującego polecenia, a następnie ponownie spróbuj zainstalować pakiet
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Dodaj następujące importy do pliku `app.py`:
+1. Dodaj następujące instrukcje importu do pliku `app.py` :
 
     ```python
     import requests
@@ -39,7 +39,7 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
 
     Importuje to klasy używane do rozpoznawania mowy.
 
-1. Dodaj poniższy kod, aby zadeklarować konfigurację:
+1. Dodaj następujący kod, aby zadeklarować konfigurację:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
                                      speech_recognition_language=language)
     ```
 
-    Zamień `<key>` na klucz API dla swojej usługi rozpoznawania mowy. Zamień `<location>` na lokalizację, którą wybrałeś podczas tworzenia zasobu usługi rozpoznawania mowy.
+    Zastąp `<key>` kluczem API usługi rozpoznawania mowy. Zastąp `<location>` lokalizacją użytą podczas tworzenia zasobu usługi rozpoznawania mowy.
 
-    Zamień `<language>` na nazwę lokalizacji języka, w którym będziesz mówić, na przykład `en-GB` dla angielskiego lub `zn-HK` dla kantońskiego. Listę obsługiwanych języków i ich nazw lokalizacji znajdziesz w [dokumentacji wsparcia językowego i głosowego na stronie Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Ta konfiguracja jest następnie używana do utworzenia obiektu `SpeechConfig`, który będzie służył do konfiguracji usług rozpoznawania mowy.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Dodaj poniższy kod, aby utworzyć rozpoznawacz mowy:
+1. Dodaj następujący kod, aby utworzyć obiekt rozpoznawania mowy:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Rozpoznawacz mowy działa w tle, nasłuchując dźwięku i przekształcając wykrytą mowę na tekst. Możesz uzyskać tekst za pomocą funkcji zwrotnej (callback) - funkcji, którą definiujesz i przekazujesz do rozpoznawacza. Za każdym razem, gdy wykryta zostanie mowa, funkcja zwrotna zostanie wywołana. Dodaj poniższy kod, aby zdefiniować funkcję zwrotną, przekazać ją do rozpoznawacza oraz zdefiniować funkcję przetwarzającą tekst, która wypisze go na konsolę:
+1. Obiekt rozpoznawania mowy działa w wątku działającym w tle, nasłuchując dźwięku i zamieniając zawartą w nim mowę na tekst. Tekst można pobrać za pomocą funkcji wywołania zwrotnego — funkcji, którą definiujesz i przekazujesz do obiektu rozpoznawania. Za każdym razem, gdy zostanie wykryta mowa, wywoływana jest ta funkcja. Dodaj następujący kod, aby zdefiniować funkcję wywołania zwrotnego i przekazać ją do obiektu rozpoznawania, a także zdefiniować funkcję przetwarzającą tekst i zapisującą go w konsoli:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
     recognizer.recognized.connect(recognized)
     ```
 
-1. Rozpoznawacz zaczyna nasłuchiwać dopiero wtedy, gdy wyraźnie go uruchomisz. Dodaj poniższy kod, aby rozpocząć rozpoznawanie. Działa to w tle, więc Twoja aplikacja będzie również potrzebować nieskończonej pętli, która będzie "usypiać", aby utrzymać aplikację w działaniu.
+1. Obiekt rozpoznawania zaczyna nasłuchiwać dopiero po jego jawnym uruchomieniu. Dodaj następujący kod, aby rozpocząć rozpoznawanie. Działa ono w tle, dlatego aplikacja będzie również potrzebować nieskończonej pętli z uśpieniem, aby pozostać uruchomiona.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
         time.sleep(1)
     ```
 
-1. Uruchom tę aplikację. Mów do mikrofonu, a dźwięk przekształcony na tekst zostanie wyświetlony na konsoli.
+1. Uruchom tę aplikację. Mów do mikrofonu, a dźwięk zamieniony na tekst zostanie wyświetlony w konsoli.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,11 +92,15 @@ Na systemach Windows, Linux i macOS można użyć Python SDK dla usług rozpozna
     Welcome to IoT for beginners.
     ```
 
-    Wypróbuj różne typy zdań, w tym zdania, w których słowa brzmią podobnie, ale mają różne znaczenia. Na przykład, jeśli mówisz po angielsku, powiedz „I want to buy two bananas and an apple too” i zauważ, jak aplikacja użyje odpowiednich słów „to”, „two” i „too” na podstawie kontekstu, a nie tylko ich brzmienia.
+    Wypróbuj różne rodzaje zdań, w tym zdania zawierające słowa, które brzmią tak samo, ale mają różne znaczenia. Na przykład, jeśli mówisz po angielsku, powiedz „I want to buy two bananas and an apple too” i zwróć uwagę, że na podstawie kontekstu, a nie tylko brzmienia słów, zostaną użyte właściwe formy to, two i too.
 
-> 💁 Ten kod znajdziesz w folderze [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Ten kod znajdziesz w folderze [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Twój program przekształcający mowę na tekst zakończył się sukcesem!
+😀 Twój program do konwersji mowy na tekst działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

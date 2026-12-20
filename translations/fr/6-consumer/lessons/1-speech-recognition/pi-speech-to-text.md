@@ -1,24 +1,24 @@
-# Conversion de la parole en texte - Raspberry Pi
+# Reconnaissance vocale – Raspberry Pi
 
-Dans cette partie de la leçon, vous allez écrire du code pour convertir la parole captée dans l'audio en texte en utilisant le service de reconnaissance vocale.
+Dans cette partie de la leçon, vous allez écrire du code pour convertir en texte la parole contenue dans l’audio capturé à l’aide du service vocal.
 
-## Envoyer l'audio au service de reconnaissance vocale
+## Envoyer l’audio au service vocal
 
-L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'API REST. Pour utiliser ce service, vous devez d'abord demander un jeton d'accès, puis utiliser ce jeton pour accéder à l'API REST. Ces jetons d'accès expirent après 10 minutes, donc votre code doit les demander régulièrement pour s'assurer qu'ils sont toujours à jour.
+L’audio peut être envoyé au service vocal à l’aide de l’API REST. Pour utiliser le service vocal, vous devez d’abord demander un jeton d’accès, puis utiliser ce jeton pour accéder à l’API REST. Ces jetons d’accès expirent au bout de 10 minutes ; votre code doit donc les demander régulièrement afin qu’ils soient toujours à jour.
 
-### Tâche - Obtenir un jeton d'accès
+### Tâche – obtenir un jeton d’accès
 
-1. Ouvrez le projet `smart-timer` sur votre Raspberry Pi.
+1. Ouvrez le `smart-timer` projet sur votre Pi.
 
-1. Supprimez la fonction `play_audio`. Elle n'est plus nécessaire car vous ne voulez pas qu'un minuteur intelligent répète ce que vous avez dit.
+1. Supprimez la `play_audio` fonction. Elle n’est plus nécessaire, car vous ne voulez pas qu’un minuteur intelligent répète ce que vous avez dit.
 
-1. Ajoutez l'import suivant en haut du fichier `app.py` :
+1. Ajoutez l’importation suivante en haut du `app.py` fichier :
 
     ```python
     import requests
     ```
 
-1. Ajoutez le code suivant au-dessus de la boucle `while True` pour déclarer certains paramètres pour le service de reconnaissance vocale :
+1. Ajoutez le code suivant au-dessus de la `while True` boucle pour déclarer certains paramètres du service vocal :
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     language = '<language>'
     ```
 
-    Remplacez `<key>` par la clé API de votre ressource de service de reconnaissance vocale. Remplacez `<location>` par la localisation que vous avez utilisée lors de la création de la ressource du service de reconnaissance vocale.
+    Remplacez `<key>` par la clé API de votre ressource de service vocal. Remplacez `<location>` par l’emplacement utilisé lors de la création de la ressource de service vocal.
 
-    Remplacez `<language>` par le nom de la locale correspondant à la langue que vous allez parler, par exemple `en-GB` pour l'anglais ou `zn-HK` pour le cantonais. Vous pouvez trouver une liste des langues prises en charge et leurs noms de locale dans la [documentation sur le support des langues et des voix sur Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. En dessous, ajoutez la fonction suivante pour obtenir un jeton d'accès :
+1. En dessous, ajoutez la fonction suivante pour obtenir un jeton d’accès :
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
         return str(response.text)
     ```
 
-    Cette fonction appelle un point de terminaison pour l'émission de jetons, en passant la clé API comme en-tête. Cet appel retourne un jeton d'accès qui peut être utilisé pour appeler les services de reconnaissance vocale.
+    Cet appel vise un point de terminaison qui émet des jetons et transmet la clé API dans un en-tête. Il renvoie un jeton d’accès qui peut être utilisé pour appeler les services vocaux.
 
-1. En dessous, déclarez une fonction pour convertir la parole captée dans l'audio en texte en utilisant l'API REST :
+1. En dessous, déclarez une fonction qui convertit en texte, à l’aide de l’API REST, la parole contenue dans l’audio capturé :
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. À l'intérieur de cette fonction, configurez l'URL de l'API REST et les en-têtes :
+1. Dans cette fonction, configurez l’URL et les en-têtes de l’API REST :
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     }
     ```
 
-    Cela construit une URL en utilisant la localisation de la ressource du service de reconnaissance vocale. Ensuite, les en-têtes sont remplis avec le jeton d'accès obtenu via la fonction `get_access_token`, ainsi que la fréquence d'échantillonnage utilisée pour capturer l'audio. Enfin, certains paramètres sont définis pour être passés avec l'URL, contenant la langue de l'audio.
+    Cela construit une URL à l’aide de l’emplacement de la ressource des services vocaux. Le code renseigne ensuite les en-têtes avec le jeton d’accès provenant de la `get_access_token` fonction, ainsi qu’avec la fréquence d’échantillonnage utilisée pour capturer l’audio. Enfin, il définit des paramètres à transmettre avec l’URL et contenant la langue de l’audio.
 
-1. En dessous, ajoutez le code suivant pour appeler l'API REST et récupérer le texte :
+1. En dessous, ajoutez le code suivant pour appeler l’API REST et récupérer le texte :
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
         return ''
     ```
 
-    Cette fonction appelle l'URL et décode la valeur JSON reçue dans la réponse. La valeur `RecognitionStatus` dans la réponse indique si l'appel a réussi à extraire la parole en texte, et si cette valeur est `Success`, le texte est retourné par la fonction, sinon une chaîne vide est retournée.
+    Cet appel vise l’URL et décode la valeur JSON reçue dans la réponse. La valeur `RecognitionStatus` de la réponse indique si l’appel a réussi à convertir la parole en texte, et si c’est `Success` le cas, le texte est renvoyé par la fonction ; sinon, une chaîne vide est renvoyée.
 
-1. Au-dessus de la boucle `while True:`, définissez une fonction pour traiter le texte retourné par le service de conversion de parole en texte. Cette fonction se contentera d'afficher le texte dans la console pour l'instant.
+1. Au-dessus de la `while True:` boucle, définissez une fonction pour traiter le texte renvoyé par le service de reconnaissance vocale. Pour l’instant, cette fonction affichera simplement le texte dans la console.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Enfin, remplacez l'appel à `play_audio` dans la boucle `while True` par un appel à la fonction `convert_speech_to_text`, en passant le texte à la fonction `process_text` :
+1. Enfin, remplacez l’appel à `play_audio` dans la `while True` boucle par un appel à la `convert_speech_to_text` fonction, en transmettant le texte à la `process_text` fonction :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Exécutez le code. Appuyez sur le bouton et parlez dans le microphone. Relâchez le bouton lorsque vous avez terminé, et l'audio sera converti en texte et affiché dans la console.
+1. Exécutez le code. Appuyez sur le bouton et parlez dans le microphone. Relâchez le bouton lorsque vous avez terminé : l’audio sera converti en texte et affiché dans la console.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,11 +105,15 @@ L'audio peut être envoyé au service de reconnaissance vocale en utilisant l'AP
     Welcome to IoT for beginners.
     ```
 
-    Essayez différents types de phrases, ainsi que des phrases où des mots ont le même son mais des significations différentes. Par exemple, si vous parlez en anglais, dites "I want to buy two bananas and an apple too", et remarquez comment il utilise correctement "to", "two" et "too" en fonction du contexte du mot, et pas seulement de son son.
+    Essayez différents types de phrases, ainsi que des phrases contenant des mots qui se prononcent de la même façon, mais ont des sens différents. Par exemple, si vous parlez anglais, dites « I want to buy two bananas and an apple too » et remarquez comment le système choisit correctement « to », « two » et « too » en fonction du contexte, et non uniquement de leur prononciation.
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Vous trouverez ce code dans le dossier [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Votre programme de conversion de parole en texte est un succès !
+😀 Votre programme de reconnaissance vocale a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

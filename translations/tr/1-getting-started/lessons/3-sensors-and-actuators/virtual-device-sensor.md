@@ -1,32 +1,32 @@
-# Bir gece lambası yapın - Sanal IoT Donanımı
+# Gece lambası oluşturma - Sanal IoT donanımı
 
-Bu dersin bu bölümünde, sanal IoT cihazınıza bir ışık sensörü ekleyeceksiniz.
+Bu dersin bu bölümünde sanal IoT cihazınıza bir ışık sensörü ekleyeceksiniz.
 
-## Sanal Donanım
+## Sanal donanım
 
-Gece lambası için CounterFit uygulamasında oluşturulan bir sensöre ihtiyaç vardır.
+Gece lambası, CounterFit uygulamasında oluşturulan bir sensöre ihtiyaç duyar.
 
-Bu sensör bir **ışık sensörüdür**. Fiziksel bir IoT cihazında, ışığı elektrik sinyaline dönüştüren bir [fotodiyot](https://wikipedia.org/wiki/Photodiode) olurdu. Işık sensörleri, ışığın göreceli miktarını gösteren bir tam sayı değeri gönderen analog sensörlerdir ve bu değer [lüks](https://wikipedia.org/wiki/Lux) gibi standart bir ölçü birimine karşılık gelmez.
+Sensör bir **ışık sensörüdür**. Fiziksel bir IoT cihazında bu, bir [fotodiyot](https://wikipedia.org/wiki/Photodiode) olurdu; ışığı elektrik sinyaline dönüştürür. Işık sensörleri, [lüks](https://wikipedia.org/wiki/Lux).
 
-### CounterFit'e sensör ekleme
+### Sensörleri CounterFit'e ekleme
 
-Sanal bir ışık sensörü kullanmak için, bunu CounterFit uygulamasına eklemeniz gerekir.
+Sanal bir ışık sensörü kullanmak için onu CounterFit uygulamasına eklemeniz gerekir
 
-#### Görev - CounterFit'e sensör ekleme
+#### Görev - sensörleri CounterFit'e ekleme
 
 CounterFit uygulamasına ışık sensörünü ekleyin.
 
-1. Bu ödevin önceki bölümünden CounterFit web uygulamasının çalıştığından emin olun. Çalışmıyorsa, başlatın.
+1. Bu ödevin önceki bölümünden CounterFit web uygulamasının çalıştığından emin olun. Çalışmıyorsa başlatın.
 
 1. Bir ışık sensörü oluşturun:
 
-    1. *Sensors* panelindeki *Create sensor* kutusunda, *Sensor type* açılır kutusunu açın ve *Light* seçeneğini seçin.
+    1. içindeki *Sensör oluştur* kutusunda, *Sensörler* bölmesinde *Sensör türü* kutusunun açılır menüsüne tıklayın ve *Işık*.
 
-    1. *Units* seçeneğini *NoUnits* olarak bırakın.
+    1. öğesini seçin. *Birimler* ayarını *NoUnits*
 
-    1. *Pin* seçeneğinin *0* olarak ayarlandığından emin olun.
+    1. olarak bırakın. *Pim* değerinin *0*
 
-    1. Pin 0 üzerinde ışık sensörünü oluşturmak için **Add** düğmesine tıklayın.
+    1. olarak ayarlandığından emin olun. **Ekle** düğmesini seçerek Pim 0'da ışık sensörü oluşturun
 
     ![Işık sensörü ayarları](../../../../../translated_images/tr/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
@@ -36,36 +36,36 @@ CounterFit uygulamasına ışık sensörünü ekleyin.
 
 ## Işık sensörünü programlama
 
-Cihaz artık yerleşik ışık sensörünü kullanacak şekilde programlanabilir.
+Artık cihaz, yerleşik ışık sensörünü kullanacak şekilde programlanabilir.
 
 ### Görev - ışık sensörünü programlama
 
 Cihazı programlayın.
 
-1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın. Gerekirse terminali kapatıp yeniden oluşturun ve sanal ortamı kullanarak çalıştığından emin olun.
+1. Bu ödevin önceki bölümünde oluşturduğunuz gece lambası projesini VS Code'da açın. Gerekirse sanal ortamı kullandığından emin olmak için terminali sonlandırıp yeniden oluşturun.
 
-1. `app.py` dosyasını açın.
+1. Şu `app.py` dosyasını açın
 
-1. Gerekli kütüphaneleri içe aktarmak için `app.py` dosyasının üst kısmına, diğer `import` ifadelerinin yanına aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `app.py` dosyasının en üstüne, geri kalan `import` ifadeleriyle birlikte gerekli kitaplıkları içe aktarmak için ekleyin:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    `import time` ifadesi, bu ödevin ilerleyen bölümlerinde kullanılacak olan Python `time` modülünü içe aktarır.
+    ifadesi `import time` Python `time` modülünü içe aktarır; bu modül ödevin ilerleyen kısmında kullanılacaktır.
 
-    `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` ifadesi, CounterFit Grove shim Python kütüphanelerinden `GroveLightSensor` sınıfını içe aktarır. Bu kütüphane, CounterFit uygulamasında oluşturulan bir ışık sensörüyle etkileşim kurmak için kod içerir.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
-1. Işık sensörünü yöneten sınıfların örneklerini oluşturmak için dosyanın altına aşağıdaki kodu ekleyin:
+1. Işık sensörünü yöneten sınıfların örneklerini oluşturmak için aşağıdaki kodu dosyanın en altına ekleyin:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    `light_sensor = GroveLightSensor(0)` satırı, **0** pinine bağlanan `GroveLightSensor` sınıfının bir örneğini oluşturur - ışık sensörünün bağlı olduğu CounterFit Grove pini.
+    Bu satır `light_sensor = GroveLightSensor(0)` sınıfının bir örneğini oluşturur ve `GroveLightSensor` pimine bağlar **0** - ışık sensörünün bağlı olduğu CounterFit Grove pini.
 
-1. Işık sensörünün değerini sorgulamak ve konsola yazdırmak için yukarıdaki kodun altına sonsuz bir döngü ekleyin:
+1. Işık sensörü değerini sorgulamak ve konsola yazdırmak için yukarıdaki kodun ardından sonsuz bir döngü ekleyin:
 
     ```python
     while True:
@@ -73,29 +73,29 @@ Cihazı programlayın.
         print('Light level:', light)
     ```
 
-    Bu, `GroveLightSensor` sınıfının `light` özelliğini kullanarak mevcut ışık seviyesini okur. Bu özellik, pinden analog değeri okur. Bu değer daha sonra konsola yazdırılır.
+    Bu, geçerli ışık düzeyini `light` özelliğini kullanarak okuyacaktır; bu özellik `GroveLightSensor` sınıfına aittir. Bu özellik pinden analog değeri okur. Ardından bu değer konsola yazdırılır.
 
-1. `while` döngüsünün sonunda bir saniyelik kısa bir bekleme ekleyin, çünkü ışık seviyelerinin sürekli olarak kontrol edilmesine gerek yoktur. Bekleme, cihazın güç tüketimini azaltır.
+1. Saniyede bir kez kısa bir bekleme eklemek için `while` döngüsünün sonuna küçük bir uyku süresi ekleyin; ışık düzeylerinin sürekli kontrol edilmesi gerekmez. Uyku süresi cihazın güç tüketimini azaltır.
 
     ```python
     time.sleep(1)
     ```
 
-1. VS Code Terminalinden, Python uygulamanızı çalıştırmak için aşağıdaki komutu çalıştırın:
+1. Python uygulamanızı çalıştırmak için VS Code Terminal'de aşağıdaki komutu çalıştırın:
 
     ```sh
     python3 app.py
     ```
 
-    Işık değerleri konsola yazdırılacaktır. Başlangıçta bu değer 0 olacaktır.
+    Işık değerleri konsola yazdırılır. Başlangıçta bu değer 0 olacaktır.
 
-1. CounterFit uygulamasından, uygulama tarafından okunacak ışık sensörünün değerini değiştirin. Bunu iki şekilde yapabilirsiniz:
+1. Uygulama tarafından okunacak ışık sensörü değerini CounterFit uygulamasından değiştirin. Bunu iki yoldan biriyle yapabilirsiniz:
 
-    * Işık sensörü için *Value* kutusuna bir sayı girin ve ardından **Set** düğmesine tıklayın. Girdiğiniz sayı, sensör tarafından döndürülen değer olacaktır.
+    * Işık sensörü için *Değer* kutusuna bir sayı girin, ardından **Ayarla** düğmesini seçin. Girdiğiniz sayı, sensör tarafından döndürülen değer olacaktır.
 
-    * *Random* kutusunu işaretleyin ve bir *Min* ve *Max* değeri girin, ardından **Set** düğmesine tıklayın. Sensör her değer okuduğunda, *Min* ve *Max* arasında rastgele bir sayı okuyacaktır.
+    * Işık sensörü için *Rastgele* onay kutusunu işaretleyin ve bir *En Düşük* ve *En Yüksek* değer girin, ardından **Ayarla** düğmesini seçin. Sensör her değer okuduğunda, *En Düşük* ile *En Yüksek*.
 
-    Ayarladığınız değerler konsola yazdırılacaktır. Değeri değiştirmek için *Value* veya *Random* ayarlarını değiştirin.
+    arasında rastgele bir sayı okuyacaktır. Ayarladığınız değerler konsola yazdırılır. Değerin değişmesini sağlamak için *Değer* veya *Rastgele* ayarlarını değiştirin.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Cihazı programlayın.
     Light level: 253
     ```
 
-> 💁 Bu kodu [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) klasörü.
 
 😀 Gece lambası programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

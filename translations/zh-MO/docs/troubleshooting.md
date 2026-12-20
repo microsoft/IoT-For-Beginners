@@ -1,29 +1,29 @@
 # Raspberry Pi 疑難排解指南
 
 本指南提供在 Raspberry Pi 裝置上執行 IoT 專案時常見問題的解決方法。  
-本指南為跟隨 IoT-For-Beginners 課程的初學者而設，同時亦適用於一般 Raspberry Pi 開發。
+本指南適合跟隨 IoT-For-Beginners 課程的初學者，亦適用於一般 Raspberry Pi 開發。
 
 ---
 
-## 1. 安裝及相依性錯誤
+## 1. 安裝及相依套件錯誤
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-這種情況會在未安裝所需的 Python 模組時發生。
+這通常是因為未安裝所需的 Python 模組。
 
 **解決方法:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ 執行指令碼時出現權限遭拒
+### ❗ 執行指令碼時出現 Permission denied
 通常是因為在沒有提升權限的情況下存取 GPIO、I2C 或系統硬件。
 
-**快速修正方法:**
+**快速解決方法:**
 ```bash
 sudo python3 script.py
 ```
 
-**建議的修正方法 (避免使用 `sudo` 每次):**
+**建議的解決方法 (避免每次都使用 `sudo` 的做法):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / 未偵測到 SPI 裝置
+❗ I2C / 偵測不到 SPI 裝置
 
 1. 啟用介面：
    ```bash
@@ -57,19 +57,19 @@ sudo reboot
 
 ---
 
-## 3. 相機 / 影片問題
-❗ 未偵測到相機或無法啟動
+## 3. 攝影機 / 影片問題
+❗ 偵測不到攝影機或無法啟動
 
-1. 啟用相機介面：
+1. 啟用攝影機介面：
    ```bash
    sudo raspi-config
    ```
-   → <strong>介面選項</strong> → <strong>相機</strong> → <strong>啟用</strong>
+   → <strong>介面選項</strong> → <strong>攝影機</strong> → <strong>啟用</strong>
 2. 重新啟動系統：
    ```bash
    sudo reboot
    ```
-3. 檢查是否能看到相機：
+3. 檢查是否能看到攝影機：
    ```bash
    vcgencmd get_camera
    ```
@@ -79,21 +79,21 @@ sudo reboot
 | 問題                          | 解決方法                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH 連線遭拒           | `sudo raspi-config → Interface Options → SSH` |
-| 網絡上找不到裝置    | 使用以下指令檢查 IP： `hostname -I`                 |
+| 網絡上看不到裝置    | 使用以下指令檢查 IP： `hostname -I`                 |
 | Wi-Fi 速度慢 / 連線不穩定 | 優先使用 2.4 GHz 頻段，並更新作業系統                |
-| 無法以無頭模式存取 Raspberry Pi     | 加入 `ssh` 檔案至開機分割區              |
+| 無法以無螢幕方式存取 Raspberry Pi     | 加入 `ssh` 檔案至啟動分割區              |
 
 ---
 
 ## 5. 效能問題
 
-### ❗ Raspberry Pi 執行緩慢 / 反應遲緩
+### ❗ Raspberry Pi 執行速度緩慢 / 反應遲緩
 
 關閉未使用的應用程式
 
 減少背景服務
 
-如不需要桌面環境，請使用 Lite 作業系統
+如不需要桌面環境，請使用 Lite OS
 
 確保電源供應充足 (5V/3A 或以上)
 

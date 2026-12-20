@@ -1,58 +1,58 @@
-# Nastavenie mikrofónu a reproduktorov - Raspberry Pi
+# Nastavenie mikrofónu a reproduktorov – Raspberry Pi
 
-V tejto časti lekcie pridáte mikrofón a reproduktory k vášmu Raspberry Pi.
+V tejto časti lekcie pridáte k zariadeniu Raspberry Pi mikrofón a reproduktory.
 
 ## Hardvér
 
 Raspberry Pi potrebuje mikrofón.
 
-Pi nemá zabudovaný mikrofón, takže budete musieť pridať externý mikrofón. Existuje niekoľko spôsobov, ako to urobiť:
+Raspberry Pi nemá vstavaný mikrofón, preto budete musieť pripojiť externý. Môžete to urobiť viacerými spôsobmi:
 
-* USB mikrofón
-* USB headset
-* USB reproduktor s mikrofónom
-* USB audio adaptér a mikrofón s 3,5mm jackom
+* Mikrofón USB
+* Náhlavná súprava USB
+* USB konferenčný reproduktor
+* Zvukový adaptér USB a mikrofón s 3,5 mm konektorom
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth mikrofóny nie sú všetky podporované na Raspberry Pi, takže ak máte bluetooth mikrofón alebo headset, môžete mať problémy s párovaním alebo nahrávaním zvuku.
+> 💁 Mikrofóny Bluetooth nie sú na Raspberry Pi podporované všetky, takže ak máte mikrofón alebo náhlavnú súpravu Bluetooth, môžu sa vyskytnúť problémy so spárovaním alebo zachytávaním zvuku.
 
-Raspberry Pi má 3,5mm konektor na slúchadlá. Môžete ho použiť na pripojenie slúchadiel, headsetu alebo reproduktora. Reproduktory môžete pridať aj pomocou:
+Zariadenia Raspberry Pi majú 3,5 mm konektor na slúchadlá. Môžete k nemu pripojiť slúchadlá, náhlavnú súpravu alebo reproduktor. Reproduktory môžete pripojiť aj pomocou:
 
-* HDMI audio cez monitor alebo TV
-* USB reproduktory
-* USB headset
-* USB reproduktor s mikrofónom
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) s pripojeným reproduktorom, buď cez 3,5mm jack alebo JST port
+* zvuku HDMI cez monitor alebo televízor
+* reproduktorov USB
+* náhlavnej súpravy USB
+* USB konferenčného reproduktora
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) s pripojeným reproduktorom, buď ku konektoru 3,5 mm, alebo k portu JST
 
-## Pripojenie a konfigurácia mikrofónu a reproduktorov
+## Pripojenie a nastavenie mikrofónu a reproduktorov
 
-Mikrofón a reproduktory musia byť pripojené a nakonfigurované.
+Mikrofón a reproduktory treba pripojiť a nastaviť.
 
-### Úloha - pripojenie a konfigurácia mikrofónu
+### Úloha – pripojenie a nastavenie mikrofónu
 
-1. Pripojte mikrofón pomocou vhodnej metódy. Napríklad ho pripojte cez jeden z USB portov.
+1. Pripojte mikrofón vhodným spôsobom. Môžete ho napríklad pripojiť k jednému z portov USB.
 
-1. Ak používate ReSpeaker 2-Mics Pi HAT, môžete odstrániť Grove základný HAT a potom nasadiť ReSpeaker HAT namiesto neho.
+1. Ak používate ReSpeaker 2-Mics Pi HAT, môžete odstrániť základný kryt Grove a na jeho miesto nasadiť kryt ReSpeaker.
 
-    ![Raspberry Pi s ReSpeaker HAT](../../../../../translated_images/sk/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![Raspberry Pi s krytom ReSpeaker](../../../../../translated_images/sk/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Neskôr v tejto lekcii budete potrebovať tlačidlo Grove, ale jedno je zabudované v tomto HAT, takže Grove základný HAT nie je potrebný.
+    Tlačidlo Grove budete v tejto lekcii potrebovať neskôr, ale tento kryt ho už obsahuje, takže základný kryt Grove nie je potrebný.
 
-    Po nasadení HAT budete musieť nainštalovať niektoré ovládače. Pozrite si [návod na začiatok od Seeed](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) pre inštrukcie na inštaláciu ovládačov.
+    Po nasadení krytu budete musieť nainštalovať ovládače. Pozrite si [pokyny Seeed na začiatok](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) s pokynmi na inštaláciu ovládača.
 
-    > ⚠️ Návod používa `git` na klonovanie repozitára. Ak nemáte `git` nainštalovaný na vašom Pi, môžete ho nainštalovať spustením nasledujúceho príkazu:
+    > ⚠️ Pokyny používajú `git` na klonovanie úložiska. Ak vo svojom Pi nemáte nainštalovaný `git` môžete ho nainštalovať spustením nasledujúceho príkazu:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Spustite nasledujúci príkaz vo vašom Termináli buď na Pi, alebo pripojenom cez VS Code a vzdialenú SSH reláciu, aby ste videli informácie o pripojenom mikrofóne:
+1. Ak chcete zobraziť informácie o pripojenom mikrofóne, spustite v termináli nasledujúci príkaz buď priamo na Pi, alebo po pripojení cez VS Code a vzdialenú reláciu SSH:
 
     ```sh
     arecord -l
     ```
 
-    Zobrazí sa zoznam pripojených mikrofónov. Bude to niečo ako nasledujúce:
+    Zobrazí sa zoznam pripojených mikrofónov. Bude vyzerať približne takto:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Mikrofón a reproduktory musia byť pripojené a nakonfigurované.
       Subdevice #0: subdevice #0
     ```
 
-    Ak máte len jeden mikrofón, mali by ste vidieť len jeden záznam. Konfigurácia mikrofónov môže byť na Linuxe zložitá, takže je najjednoduchšie používať len jeden mikrofón a odpojiť ostatné.
+    Ak máte iba jeden mikrofón, mal by sa zobraziť iba jeden záznam. Nastavenie mikrofónov v systéme Linux môže byť zložité, preto je najjednoduchšie používať iba jeden mikrofón a všetky ostatné odpojiť.
 
-    Poznačte si číslo karty, pretože ho budete potrebovať neskôr. V uvedenom výstupe je číslo karty 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Úloha - pripojenie a konfigurácia reproduktora
+### Úloha – pripojenie a nastavenie reproduktora
 
-1. Pripojte reproduktory pomocou vhodnej metódy.
+1. Pripojte reproduktory vhodným spôsobom.
 
-1. Spustite nasledujúci príkaz vo vašom Termináli buď na Pi, alebo pripojenom cez VS Code a vzdialenú SSH reláciu, aby ste videli informácie o pripojených reproduktoroch:
+1. Ak chcete zobraziť informácie o pripojených reproduktoroch, spustite v termináli nasledujúci príkaz buď priamo na Pi, alebo po pripojení cez VS Code a vzdialenú reláciu SSH:
 
     ```sh
     aplay -l
     ```
 
-    Zobrazí sa zoznam pripojených reproduktorov. Bude to niečo ako nasledujúce:
+    Zobrazí sa zoznam pripojených reproduktorov. Bude vyzerať približne takto:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,53 +96,55 @@ Mikrofón a reproduktory musia byť pripojené a nakonfigurované.
       Subdevice #0: subdevice #0
     ```
 
-    Vždy uvidíte `card 0: Headphones`, pretože ide o zabudovaný konektor na slúchadlá. Ak ste pridali ďalšie reproduktory, ako napríklad USB reproduktor, uvidíte ich tiež v zozname.
+    Vždy sa zobrazí `card 0: Headphones` pretože ide o vstavaný konektor na slúchadlá. Ak ste pripojili ďalšie reproduktory, napríklad reproduktor USB, zobrazí sa aj ten.
 
-1. Ak používate ďalší reproduktor, a nie reproduktor alebo slúchadlá pripojené k zabudovanému konektoru na slúchadlá, musíte ho nastaviť ako predvolený. Na to spustite nasledujúci príkaz:
+1. Ak používate ďalší reproduktor, a nie reproduktor alebo slúchadlá pripojené k vstavanému konektoru na slúchadlá, musíte ho nastaviť ako predvolený. Urobíte to spustením nasledujúceho príkazu:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Týmto sa otvorí konfiguračný súbor v `nano`, terminálovom textovom editore. Posuňte sa nadol pomocou šípok na klávesnici, kým nenájdete nasledujúci riadok:
+    Tým sa otvorí konfiguračný súbor v editore `nano`, čo je textový editor v termináli. Pomocou šípok na klávesnici prejdite nadol, kým nenájdete nasledujúci riadok:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Zmeňte hodnotu z `0` na číslo karty, ktorú chcete použiť zo zoznamu, ktorý sa vrátil z volania `aplay -l`. Napríklad, vo vyššie uvedenom výstupe je druhá zvuková karta označená ako `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, používajúca kartu 1. Na použitie tejto karty by som aktualizoval riadok na:
+    Zmeňte hodnotu z `0` na číslo karty, ktorú chcete použiť zo zoznamu zobrazeného po spustení príkazu `aplay -l`. Vo vyššie uvedenom výstupe je napríklad druhá zvuková karta s názvom `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, ktorá používa kartu 1. Ak ju chcete použiť, zmenil by som riadok na:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Nastavte túto hodnotu na príslušné číslo karty. Môžete sa k číslu navigovať pomocou šípok na klávesnici, potom ho vymazať a napísať nové číslo ako pri bežnej úprave textových súborov.
+    Nastavte túto hodnotu na príslušné číslo karty. Pomocou šípok na klávesnici môžete prejsť na číslo a potom ho pri úprave textových súborov bežným spôsobom vymazať a zadať nové.
 
-1. Uložte zmeny a zatvorte súbor stlačením `Ctrl+x`. Stlačte `y` na uloženie súboru, potom `return` na potvrdenie názvu súboru.
+1. Uložte zmeny a zatvorte súbor stlačením `Ctrl+x`. Stlačením `y` uložíte súbor a potom stlačením `return` vyberiete názov súboru.
 
-### Úloha - testovanie mikrofónu a reproduktora
+### Úloha – testovanie mikrofónu a reproduktora
 
-1. Spustite nasledujúci príkaz na nahratie 5 sekúnd zvuku cez mikrofón:
+1. Spustite nasledujúci príkaz, ktorý nahrá 5 sekúnd zvuku cez mikrofón:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Počas spúšťania tohto príkazu vydávajte zvuky do mikrofónu, napríklad hovorte, spievajte, beatboxujte, hrajte na nástroj alebo čokoľvek, čo vás napadne.
+    Počas vykonávania príkazu vydávajte do mikrofónu zvuky, napríklad rozprávajte, spievajte, beatboxujte, hrajte na hudobný nástroj alebo robte čokoľvek, čo vám napadne.
 
-1. Po 5 sekundách sa nahrávanie zastaví. Spustite nasledujúci príkaz na prehratie zvuku:
+1. Nahrávanie sa po 5 sekundách zastaví. Prehrajte zvuk spustením nasledujúceho príkazu:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Zvuk sa prehrá cez reproduktory. Podľa potreby upravte výstupnú hlasitosť na reproduktore.
+    Zvuk sa prehrá cez reproduktory. Podľa potreby upravte hlasitosť na reproduktore.
 
-1. Ak potrebujete upraviť hlasitosť zabudovaného mikrofónového portu alebo zisk mikrofónu, môžete použiť nástroj `alsamixer`. Viac o tomto nástroji si môžete prečítať na [Linux alsamixer man stránke](https://linux.die.net/man/1/alsamixer).
+1. Ak potrebujete upraviť hlasitosť vstavaného mikrofónového portu alebo zosilnenie mikrofónu, môžete použiť nástroj `alsamixer` . Viac informácií o tomto nástroji nájdete na stránke [manuálovej stránke Linuxu pre alsamixer](https://linux.die.net/man/1/alsamixer)
 
-1. Ak dostanete chyby pri prehrávaní zvuku, skontrolujte kartu, ktorú ste nastavili ako `defaults.pcm.card` v súbore `alsa.conf`.
+1. Ak sa pri prehrávaní zvuku vyskytnú chyby, skontrolujte kartu, ktorú ste nastavili ako `defaults.pcm.card` v súbore `alsa.conf` .
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

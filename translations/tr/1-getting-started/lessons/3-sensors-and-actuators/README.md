@@ -1,54 +1,54 @@
-# Sensörler ve Aktüatörlerle Fiziksel Dünya ile Etkileşim
+# Sensörler ve aktüatörlerle fiziksel dünyayla etkileşim kurun
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-3.cc3b7b4cd646de59.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote'u hazırlayan: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu ders, [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından sunulan [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak öğretildi. Ders, 1 saatlik bir ders ve ardından dersin bazı bölümlerine daha derinlemesine dalan ve soruları yanıtlayan 1 saatlik bir ofis saati olmak üzere iki video olarak sunuldu.
+Bu ders, [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak [Microsoft Reactor'da](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)verildi. Ders, 1 saatlik bir ders videosu ve dersin bazı bölümlerini daha ayrıntılı ele alıp soruları yanıtlayan 1 saatlik bir ofis saati videosu olmak üzere 2 video şeklinde işlendi.
 
-[![Ders 3: Sensörler ve Aktüatörlerle Fiziksel Dünya ile Etkileşim](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Ders 3: Sensörler ve Aktüatörlerle Fiziksel Dünyayla Etkileşim Kurma](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Ders 3: Sensörler ve Aktüatörlerle Fiziksel Dünya ile Etkileşim - Ofis Saati](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Ders 3: Sensörler ve Aktüatörlerle Fiziksel Dünyayla Etkileşim Kurma - Ofis saatleri](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
 > 🎥 Videoları izlemek için yukarıdaki görsellere tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Giriş
 
-Bu ders, IoT cihazınız için önemli iki kavramı tanıtıyor: sensörler ve aktüatörler. Ayrıca, her ikisiyle de pratik yaparak bir ışık sensörünü IoT projenize ekleyecek ve ardından ışık seviyeleriyle kontrol edilen bir LED ekleyerek etkili bir şekilde bir gece lambası oluşturacaksınız.
+Bu derste IoT cihazınız için önemli iki kavramı ele alacağız: sensörler ve aktüatörler. Her ikisini de uygulamalı olarak deneyimleyecek; IoT projenize bir ışık sensörü, ardından ışık düzeylerine göre kontrol edilen bir LED ekleyerek bir gece lambası oluşturacaksınız.
 
 Bu derste şunları ele alacağız:
 
-* [Sensörler nedir?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Bir sensör kullanın](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Sensör türleri](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aktüatörler nedir?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Bir aktüatör kullanın](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Aktüatör türleri](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Sensörler nedir?](#what-are-sensors)
+* [Sensör kullanma](#use-a-sensor)
+* [Sensör türleri](#sensor-types)
+* [Aktüatörler nedir?](#what-are-actuators)
+* [Aktüatör kullanma](#use-an-actuator)
+* [Aktüatör türleri](#actuator-types)
 
 ## Sensörler nedir?
 
-Sensörler, fiziksel dünyayı algılayan donanım cihazlarıdır - yani çevrelerindeki bir veya daha fazla özelliği ölçer ve bilgiyi bir IoT cihazına gönderirler. Ölçülebilecek çok fazla şey olduğu için sensörler geniş bir cihaz yelpazesini kapsar; doğal özelliklerden (örneğin hava sıcaklığı) fiziksel etkileşimlere (örneğin hareket) kadar.
+Sensörler, fiziksel dünyayı algılayan donanım aygıtlarıdır; yani çevrelerindeki bir veya daha fazla özelliği ölçer ve bu bilgiyi bir IoT cihazına gönderirler. Ölçülebilecek çok sayıda şey bulunduğundan sensörler oldukça geniş bir aygıt yelpazesini kapsar; hava sıcaklığı gibi doğal özelliklerden hareket gibi fiziksel etkileşimlere kadar pek çok şeyi ölçebilirler.
 
-Bazı yaygın sensörler şunlardır:
+Yaygın sensörlerden bazıları şunlardır:
 
-* Sıcaklık sensörleri - hava sıcaklığını veya daldırıldıkları nesnenin sıcaklığını algılarlar. Hobi amaçlı ve geliştiriciler için, genellikle hava basıncı ve nem ile birleştirilirler.
-* Düğmeler - basıldıklarında algılarlar.
-* Işık sensörleri - ışık seviyelerini algılar ve belirli renkler, UV ışığı, IR ışığı veya genel görünür ışık için olabilirler.
-* Kameralar - bir fotoğraf çekerek veya video akışı yaparak dünyanın görsel bir temsilini algılarlar.
-* İvmeölçerler - birden fazla yöndeki hareketi algılarlar.
-* Mikrofonlar - genel ses seviyelerini veya yönlü sesi algılarlar.
+* Sıcaklık sensörleri - Havanın sıcaklığını veya içine daldırıldıkları maddenin sıcaklığını algılarlar. Hobi amaçlı kullanıcılar ve geliştiriciler için bunlar genellikle hava basıncı ve nemi ölçen bir sensörle birleştirilir.
+* Düğmeler - Basıldıklarını algılarlar.
+* Işık sensörleri - Işık düzeylerini algılarlar; belirli renkleri, UV ışığını, IR ışığını veya genel görünür ışığı algılayabilirler.
+* Kameralar - Fotoğraf çekerek veya video akışı sağlayarak dünyanın görsel bir temsilini algılarlar.
+* İvmeölçerler - Birden çok yöndeki hareketi algılarlar.
+* Mikrofonlar - Genel ses düzeyini veya belirli yönlerden gelen sesleri algılarlar.
 
-✅ Araştırma yapın. Telefonunuzda hangi sensörler var?
+✅ Biraz araştırma yapın. Telefonunuzda hangi sensörler var?
 
-Tüm sensörlerin ortak bir noktası vardır - algıladıkları şeyi bir IoT cihazı tarafından yorumlanabilecek bir elektrik sinyaline dönüştürürler. Bu elektrik sinyalinin nasıl yorumlandığı, sensöre ve IoT cihazıyla iletişim kurmak için kullanılan iletişim protokolüne bağlıdır.
+Tüm sensörlerin ortak bir özelliği vardır: Algıladıkları şeyi, bir IoT cihazı tarafından yorumlanabilecek elektrik sinyaline dönüştürürler. Bu elektrik sinyalinin nasıl yorumlanacağı sensöre ve IoT cihazıyla iletişim kurmak için kullanılan iletişim protokolüne bağlıdır.
 
-## Bir sensör kullanın
+## Sensör kullanma
 
-IoT cihazınıza bir sensör eklemek için aşağıdaki ilgili kılavuzu takip edin:
+IoT cihazınıza bir sensör eklemek için aşağıdaki ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-sensor.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-sensor.md)
@@ -56,76 +56,76 @@ IoT cihazınıza bir sensör eklemek için aşağıdaki ilgili kılavuzu takip e
 
 ## Sensör türleri
 
-Sensörler analog veya dijital olabilir.
+Sensörler analog veya dijitaldir.
 
 ### Analog sensörler
 
-En temel sensörlerden bazıları analog sensörlerdir. Bu sensörler, IoT cihazından bir voltaj alır, sensör bileşenleri bu voltajı ayarlar ve sensörden dönen voltaj ölçülerek sensör değeri elde edilir.
+En temel sensörlerden bazıları analog sensörlerdir. Bu sensörler IoT cihazından bir gerilim alır, sensör bileşenleri bu gerilimi değiştirir ve sensörün değerini belirlemek için sensörden dönen gerilim ölçülür.
 
-> 🎓 Voltaj, elektriğin bir yerden başka bir yere hareket etmesi için ne kadar itme gücü olduğunu ölçer, örneğin bir pilin pozitif terminalinden negatif terminaline. Örneğin, standart bir AA pili 1.5V'dir (V, voltun sembolüdür) ve elektriği pozitif terminalinden negatif terminaline 1.5V'luk bir kuvvetle itebilir. Farklı elektrikli donanımların çalışması için farklı voltajlara ihtiyacı vardır; örneğin, bir LED 2-3V arasında bir voltajla yanabilir, ancak 100W'lık bir akkor ampul 240V gerektirir. Voltaj hakkında daha fazla bilgiyi [Wikipedia'daki Voltaj sayfasında](https://wikipedia.org/wiki/Voltage) okuyabilirsiniz.
+> 🎓 Gerilim, elektriği bir noktadan başka bir noktaya, örneğin pilin pozitif kutbundan negatif kutbuna taşımak için gereken itme miktarının ölçüsüdür. Örneğin, standart bir AA pil 1,5 V'tur (V, voltun simgesidir) ve elektriği pozitif kutbundan negatif kutbuna 1,5 V'luk bir kuvvetle itebilir. Farklı elektrikli donanımların çalışması için farklı gerilimler gerekir. Örneğin, bir LED 2-3 V aralığında yanabilirken 100 W'lık akkor ampulün 240 V'a ihtiyacı vardır. Gerilim hakkında daha fazlasını şu sayfada okuyabilirsiniz: [Wikipedia'daki Gerilim sayfası](https://wikipedia.org/wiki/Voltage).
 
-Bunun bir örneği bir potansiyometredir. Bu, iki pozisyon arasında döndürebileceğiniz bir kadrandır ve sensör dönüşü ölçer.
+Buna örnek olarak potansiyometre verilebilir. Bu, iki konum arasında döndürebileceğiniz bir düğmedir ve sensör dönüş miktarını ölçer.
 
-![5 volt gönderilen ve 3.8 volt dönen orta noktaya ayarlanmış bir potansiyometre](../../../../../translated_images/tr/potentiometer.35a348b9ce22f6ec.webp)
+![Orta noktaya ayarlanmış bir potansiyometreye 5 volt gönderildiğinde 3,8 volt geri döner](../../../../../translated_images/tr/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT cihazı, potansiyometreye bir voltajda (örneğin 5 volt) bir elektrik sinyali gönderir. Potansiyometre ayarlandıkça, diğer taraftan çıkan voltaj değişir. Örneğin, bir amplifikatör üzerindeki bir ses düğmesi gibi, 0'dan [11'e](https://wikipedia.org/wiki/Up_to_eleven) kadar bir kadran olarak etiketlenmiş bir potansiyometreniz olduğunu hayal edin. Potansiyometre tamamen kapalı konumda (0) olduğunda, 0V (0 volt) çıkacaktır. Tamamen açık konumda (11) olduğunda, 5V (5 volt) çıkacaktır.
+IoT cihazı, potansiyometreye örneğin (5 V)geriliminde bir elektrik sinyali gönderir. Potansiyometre ayarlandıkça diğer ucundan çıkan gerilim değişir. Potansiyometrenin, amplifikatördeki ses düğmesi gibi 0'dan [11](https://wikipedia.org/wiki/Up_to_eleven)değerine kadar giden bir kadranla işaretlendiğini düşünün. Potansiyometre tamamen kapalı konumdayken (0) 0 V (0 volt) çıkar. Tamamen açık konumdayken ise (11)5 V (5 volt) çıkar.
 
-> 🎓 Bu bir basitleştirmedir ve potansiyometreler ve değişken dirençler hakkında daha fazla bilgiyi [Wikipedia'daki potansiyometre sayfasında](https://wikipedia.org/wiki/Potentiometer) okuyabilirsiniz.
+> 🎓 Bu, konunun basitleştirilmiş bir açıklamasıdır. Potansiyometreler ve değişken dirençler hakkında daha fazlasını şu sayfada okuyabilirsiniz: [Wikipedia'daki potansiyometre sayfası](https://wikipedia.org/wiki/Potentiometer).
 
-Sensörden çıkan voltaj daha sonra IoT cihazı tarafından okunur ve cihaz buna yanıt verebilir. Sensöre bağlı olarak, bu voltaj rastgele bir değer olabilir veya standart bir birime eşlenebilir. Örneğin, bir [termistör](https://wikipedia.org/wiki/Thermistor) tabanlı analog sıcaklık sensörü, sıcaklığa bağlı olarak direncini değiştirir. Çıkış voltajı daha sonra kodda yapılan hesaplamalarla Kelvin cinsinden bir sıcaklığa ve buna karşılık °C veya °F'ye dönüştürülebilir.
+Sensörden çıkan gerilim daha sonra IoT cihazı tarafından okunur ve cihaz buna tepki verebilir. Sensöre bağlı olarak bu gerilim rastgele bir değer olabilir veya standart bir birime karşılık gelebilir. Örneğin, bir [termistöre](https://wikipedia.org/wiki/Thermistor) dayalı analog sıcaklık sensörünün direnci sıcaklığa göre değişir. Çıkış gerilimi, koddaki hesaplamalarla Kelvin cinsinden bir sıcaklığa ve buna bağlı olarak °C veya °F değerine dönüştürülebilir.
 
-✅ Sensör gönderilen voltajdan daha yüksek bir voltaj döndürürse (örneğin harici bir güç kaynağından geliyorsa) ne olacağını düşünüyorsunuz? ⛔️ Bunu test ETMEYİN.
+✅ Sensör gönderilenden daha yüksek bir gerilim döndürürse ne olacağını düşünüyorsunuz? (örneğin harici bir güç kaynağından gelen)? ⛔️ BUNU DENEMEYİN.
 
-#### Analogdan dijitale dönüşüm
+#### Analogdan dijitale dönüştürme
 
-IoT cihazları dijitaldir - analog değerlerle çalışamazlar, yalnızca 0 ve 1'lerle çalışırlar. Bu, analog sensör değerlerinin işlenmeden önce dijital bir sinyale dönüştürülmesi gerektiği anlamına gelir. Birçok IoT cihazında, analog girişleri dijital temsillere dönüştürmek için analogdan dijitale dönüştürücüler (ADC'ler) bulunur. Sensörler ayrıca bir bağlantı kartı aracılığıyla ADC'lerle çalışabilir. Örneğin, Raspberry Pi ile Seeed Grove ekosisteminde, analog sensörler Pi'nin GPIO pinlerine bağlı bir 'hat' üzerindeki belirli portlara bağlanır ve bu hat, voltajı dijital bir sinyale dönüştürmek için bir ADC'ye sahiptir.
+IoT cihazları dijitaldir; analog değerlerle çalışamaz, yalnızca 0 ve 1'lerle çalışırlar. Bu nedenle analog sensör değerlerinin işlenebilmesi için dijital sinyale dönüştürülmesi gerekir. Birçok IoT cihazında analog girişleri değerlerinin dijital karşılıklarına dönüştürmek için analog-dijital dönüştürücüler (ADC'ler) bulunur. Sensörler, bir bağlantı kartı aracılığıyla da ADC'lerle çalışabilir. Örneğin Seeed Grove ekosisteminde Raspberry Pi kullanırken analog sensörler, Pi'nin GPIO pinlerine bağlanan bir HAT üzerindeki belirli bağlantı noktalarına takılır. Bu HAT'te gerilimi, Pi'nin GPIO pinlerinden gönderilebilecek bir dijital sinyale dönüştüren bir ADC bulunur.
 
-3.3V kullanan bir IoT cihazına bağlı bir analog ışık sensörünüz olduğunu ve 1V'luk bir değer döndürdüğünü hayal edin. Bu 1V dijital dünyada bir anlam ifade etmez, bu yüzden dönüştürülmesi gerekir. Voltaj, cihaz ve sensöre bağlı bir ölçek kullanılarak analog bir değere dönüştürülür. Örneğin, Seeed Grove ışık sensörü 0 ile 1.023 arasında değerler döndürür. Bu sensör 3.3V'da çalışırken, 1V'luk bir çıkış 300 değerine karşılık gelir. Bir IoT cihazı 300'ü analog bir değer olarak işleyemez, bu yüzden Grove hat tarafından 300'ün ikili temsili olan `0000000100101100` değerine dönüştürülür. Bu daha sonra IoT cihazı tarafından işlenir.
+3,3 V kullanan ve 1 V değer döndüren bir IoT cihazına bağlı analog ışık sensörünüz olduğunu düşünün. Bu 1 V, dijital dünyada bir anlam ifade etmediğinden dönüştürülmesi gerekir. Gerilim, cihaza ve sensöre bağlı bir ölçek kullanılarak sayısal bir değere dönüştürülür. Örneğin Seeed Grove ışık sensörü 0 ile 1.023 arasında değerler verir. 3,3 V ile çalışan bu sensör için 1 V çıkışı 300 değerine karşılık gelir. Bir IoT cihazı 300 değerini analog olarak işleyemeyeceğinden bu değer, Grove HAT tarafından `0000000100101100`300'ün ikili gösterimine dönüştürülür. Ardından bu değer IoT cihazı tarafından işlenir.
 
-✅ İkili sistemi bilmiyorsanız, 0 ve 1'lerle sayıların nasıl temsil edildiğini öğrenmek için biraz araştırma yapın. [BBC Bitesize'ın ikili sistem giriş dersi](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) başlamak için harika bir yerdir.
+✅ İkili sayı sistemini bilmiyorsanız sayıların 0 ve 1'lerle nasıl gösterildiğini öğrenmek için biraz araştırma yapın. Başlangıç için [BBC Bitesize'ın ikili sayı sistemine giriş dersi](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) harika bir kaynaktır.
 
-Kodlama açısından, tüm bunlar genellikle sensörlerle birlikte gelen kütüphaneler tarafından halledilir, bu yüzden bu dönüşümle kendiniz ilgilenmeniz gerekmez. Grove ışık sensörü için Python kütüphanesini kullanarak `light` özelliğini çağırabilir veya Arduino kütüphanesini kullanarak `analogRead` fonksiyonunu çağırarak 300 değerini alabilirsiniz.
+Kodlama açısından tüm bunlar genellikle sensörlerle birlikte gelen kitaplıklar tarafından halledilir; dolayısıyla bu dönüşümü kendiniz yapmanız gerekmez. Grove ışık sensörü için Python kitaplığını kullanıp `light` özelliğini kullanabilir veya Arduino kitaplığını kullanıp `analogRead` 300 değerini elde etmek için çağırabilirsiniz.
 
 ### Dijital sensörler
 
-Dijital sensörler, analog sensörler gibi, çevrelerindeki dünyayı elektrik voltajındaki değişiklikleri kullanarak algılar. Fark, dijital bir sinyal üretmeleridir; ya yalnızca iki durumu ölçerek ya da yerleşik bir ADC kullanarak. Dijital sensörler, bir bağlantı kartında veya IoT cihazında bir ADC kullanma gereksinimini ortadan kaldırmak için giderek daha yaygın hale geliyor.
+Analog sensörler gibi dijital sensörler de elektrik gerilimindeki değişiklikleri kullanarak çevrelerindeki dünyayı algılar. Farkları, yalnızca iki durumu ölçerek veya yerleşik bir ADC kullanarak dijital sinyal üretmeleridir. Bağlantı kartında veya IoT cihazının kendisinde ADC kullanma gereksinimini ortadan kaldırmak için dijital sensörler giderek daha yaygın hâle geliyor.
 
-En basit dijital sensör bir düğme veya anahtardır. Bu, iki durumu olan bir sensördür: açık veya kapalı.
+En basit dijital sensör, bir düğme veya anahtardır. Bu sensörün açık ve kapalı olmak üzere iki durumu vardır.
 
-![Bir düğmeye 5 volt gönderilir. Basılmadığında 0 volt döner, basıldığında 5 volt döner](../../../../../translated_images/tr/button.eadb560b77ac45e5.webp)
+![Bir düğmeye 5 volt gönderilir. Düğmeye basılmadığında 0 volt, basıldığında ise 5 volt döner](../../../../../translated_images/tr/button.eadb560b77ac45e5.webp)
 
-IoT cihazlarındaki GPIO pinleri gibi pinler, bu sinyali doğrudan 0 veya 1 olarak ölçebilir. Gönderilen voltaj dönen voltajla aynıysa, okunan değer 1'dir; aksi takdirde okunan değer 0'dır. Sinyali dönüştürmeye gerek yoktur, yalnızca 1 veya 0 olabilir.
+IoT cihazlarındaki GPIO pinleri gibi pinler bu sinyali doğrudan 0 veya 1 olarak ölçebilir. Gönderilen gerilim, dönen gerilimle aynıysa okunan değer 1; değilse 0 olur. Sinyali dönüştürmeye gerek yoktur; yalnızca 1 veya 0 olabilir.
 
-> 💁 Voltajlar asla tam olarak doğru değildir, özellikle bir sensördeki bileşenlerin bir miktar direnci olacağından. Bu nedenle genellikle bir tolerans vardır. Örneğin, Raspberry Pi'nin GPIO pinleri 3.3V ile çalışır ve 1.8V'un üzerindeki bir dönüş sinyalini 1, 1.8V'un altındaki bir dönüş sinyalini 0 olarak okur.
+> 💁 Gerilimler hiçbir zaman tam olarak kesin değildir; özellikle sensördeki bileşenlerin bir miktar direnci olacağından genellikle bir tolerans bulunur. Örneğin, Raspberry Pi'deki GPIO pinleri 3,3 V ile çalışır ve 1,8 V'un üzerindeki dönüş sinyalini 1, 1,8 V'un altındakini ise 0 olarak okur.
 
-* 3.3V düğmeye gider. Düğme kapalıdır, bu yüzden 0V çıkar ve 0 değeri elde edilir.
-* 3.3V düğmeye gider. Düğme açıktır, bu yüzden 3.3V çıkar ve 1 değeri elde edilir.
+* Düğmeye 3,3 V girer. Düğme kapalı olduğundan 0 V çıkar ve değer 0 olur
+* Düğmeye 3,3 V girer. Düğme açık olduğundan 3,3 V çıkar ve değer 1 olur
 
-Daha gelişmiş dijital sensörler analog değerleri okur ve ardından yerleşik ADC'ler kullanarak bunları dijital sinyallere dönüştürür. Örneğin, dijital bir sıcaklık sensörü, analog bir sensörle aynı şekilde bir termokupl kullanır ve mevcut sıcaklıkta termokuplun direncinden kaynaklanan voltaj değişimini ölçer. Analog bir değer döndürmek ve cihazın veya bağlantı kartının dijital bir sinyale dönüştürmesine güvenmek yerine, sensöre yerleşik bir ADC değeri dönüştürür ve IoT cihazına 0 ve 1'lerden oluşan bir dizi olarak gönderir. Bu 0 ve 1'ler, bir düğme için dijital sinyalde olduğu gibi, 1 tam voltaj ve 0 0V olarak gönderilir.
+Daha gelişmiş dijital sensörler analog değerleri okur, ardından kart üzerindeki ADC'leri kullanarak bunları dijital sinyallere dönüştürür. Örneğin dijital bir sıcaklık sensörü de analog sensörle aynı şekilde bir termokupl kullanır ve termokuplun mevcut sıcaklıktaki direncinden kaynaklanan gerilim değişimini ölçer. Analog bir değer döndürüp bunu dijital sinyale dönüştürme işini cihaza veya bağlantı kartına bırakmak yerine sensörün içine yerleştirilmiş bir ADC değeri dönüştürür ve IoT cihazına bir dizi 0 ve 1 olarak gönderir. Bu 0 ve 1'ler, düğmenin dijital sinyaliyle aynı şekilde gönderilir; 1 tam gerilimi, 0 ise 0 V'u temsil eder.
 
-![Bir dijital sıcaklık sensörü, analog bir okumayı 0 volt için 0 ve 5 volt için 1 ile ikili verilere dönüştürerek IoT cihazına gönderiyor](../../../../../translated_images/tr/temperature-as-digital.85004491b977bae1.webp)
+![IoT cihazına göndermeden önce analog okumayı 0'ın 0 voltu, 1'in 5 voltu temsil ettiği ikili verilere dönüştüren dijital sıcaklık sensörü](../../../../../translated_images/tr/temperature-as-digital.85004491b977bae1.webp)
 
-Dijital veri gönderimi, sensörlerin daha karmaşık hale gelmesine ve daha ayrıntılı veri, hatta güvenli sensörler için şifrelenmiş veri göndermesine olanak tanır. Bir örnek bir kameradır. Bu, bir görüntüyü yakalayan ve genellikle JPEG gibi sıkıştırılmış bir formatta IoT cihazı tarafından okunacak şekilde dijital veri olarak gönderen bir sensördür. Hatta görüntüleri yakalayıp ya kare kare tam görüntü ya da sıkıştırılmış bir video akışı göndererek video akışı yapabilir.
+Dijital veri göndermek, sensörlerin daha karmaşık hâle gelip daha ayrıntılı, hatta güvenli sensörlerde şifrelenmiş veri göndermesini sağlar. Buna örnek olarak kamera verilebilir. Kamera, bir görüntüyü yakalayan ve genellikle JPEG gibi sıkıştırılmış bir biçimde, bu görüntüyü içeren dijital veri olarak IoT cihazına gönderen bir sensördür. Görüntüleri yakalayıp her kareyi eksiksiz biçimde veya sıkıştırılmış video akışı olarak göndererek video akışı da sağlayabilir.
 
 ## Aktüatörler nedir?
 
-Aktüatörler, sensörlerin tersidir - IoT cihazınızdan gelen bir elektrik sinyalini ışık veya ses yayma ya da bir motoru hareket ettirme gibi fiziksel dünyayla bir etkileşime dönüştürürler.
+Aktüatörler sensörlerin tersidir; IoT cihazınızdan gelen elektrik sinyalini ışık veya ses yayma ya da motoru hareket ettirme gibi fiziksel dünyayla bir etkileşime dönüştürürler.
 
-Bazı yaygın aktüatörler şunlardır:
+Yaygın aktüatörlerden bazıları şunlardır:
 
-* LED - açıldığında ışık yayar
-* Hoparlör - gönderilen sinyale bağlı olarak ses yayar, basit bir buzzer'dan müzik çalabilen bir ses hoparlörüne kadar
-* Adım motoru - bir sinyali belirli bir miktarda dönüşe dönüştürür, örneğin bir kadranı 90° döndürmek
-* Röle - bir elektrik sinyaliyle açılıp kapatılabilen anahtarlardır. IoT cihazından gelen küçük bir voltajın daha büyük voltajları açmasına izin verirler.
-* Ekranlar - daha karmaşık aktüatörlerdir ve çok segmentli bir ekranda bilgi gösterirler. Ekranlar basit LED ekranlardan yüksek çözünürlüklü video monitörlerine kadar değişir.
+* LED - Açıldığında ışık yayar
+* Hoparlör - Kendisine gönderilen sinyale göre ses üretir; basit bir sesli uyarı aygıtından müzik çalabilen bir hoparlöre kadar farklı türleri vardır
+* Adım motoru - Bir sinyali, örneğin bir kadranı 90° döndürmek gibi, belirli miktarda dönmeye dönüştürür
+* Röle - Elektrik sinyaliyle açılıp kapatılabilen anahtarlardır. IoT cihazından gelen düşük gerilimin daha yüksek gerilimleri açmasını sağlarlar.
+* Ekranlar - Daha karmaşık aktüatörlerdir ve bilgileri çok bölümlü bir ekranda gösterirler. Basit LED ekranlardan yüksek çözünürlüklü video monitörlerine kadar farklı türleri vardır.
 
-✅ Araştırma yapın. Telefonunuzda hangi aktüatörler var?
+✅ Biraz araştırma yapın. Telefonunuzda hangi aktüatörler var?
 
-## Bir aktüatör kullanın
+## Aktüatör kullanma
 
-IoT cihazınıza bir aktüatör eklemek için aşağıdaki ilgili kılavuzu takip edin. Bu aktüatör, sensör tarafından kontrol edilerek bir IoT gece lambası oluşturacaktır. Işık seviyelerini ışık sensöründen toplayacak ve algılanan ışık seviyesi çok düşük olduğunda ışık yaymak için bir LED formunda bir aktüatör kullanacaktır.
+Sensörün kontrol ettiği bir aktüatörü IoT cihazınıza ekleyip bir IoT gece lambası oluşturmak için aşağıdaki ilgili kılavuzu izleyin. Işık sensöründen ışık düzeylerini alacak ve algılanan ışık düzeyi çok düşük olduğunda ışık yayması için LED biçiminde bir aktüatör kullanacaksınız.
 
-![Görev akış diyagramı, ışık seviyelerinin okunmasını ve kontrol edilmesini, ardından LED'in kontrol edilmesini gösteriyor](../../../../../translated_images/tr/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Işık düzeylerinin okunduğunu ve kontrol edildiğini, ardından LED'in çalıştırıldığını gösteren ödev akış şeması](../../../../../translated_images/tr/assignment-1-flow.7552a51acb1a5ec8.webp)
 
 * [Arduino - Wio Terminal](wio-terminal-actuator.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-actuator.md)
@@ -133,89 +133,92 @@ IoT cihazınıza bir aktüatör eklemek için aşağıdaki ilgili kılavuzu taki
 
 ## Aktüatör türleri
 
-Sensörler gibi, aktüatörler de analog veya dijital olabilir.
+Sensörler gibi aktüatörler de analog veya dijitaldir.
 
 ### Analog aktüatörler
 
-Analog aktüatörler, bir analog sinyali alır ve bunu bir tür etkileşime dönüştürür, bu etkileşim sağlanan voltaja bağlı olarak değişir.
+Analog aktüatörler analog bir sinyali alıp bir tür etkileşime dönüştürür; etkileşim, uygulanan gerilime göre değişir.
 
-Bir örnek, evinizdeki gibi kısılabilir bir ışıktır. Işığa sağlanan voltaj miktarı, ışığın ne kadar parlak olduğunu belirler.
-![Düşük voltajda kısık, yüksek voltajda parlak bir ışık](../../../../../translated_images/tr/dimmable-light.9ceffeb195dec1a8.webp)
+Buna örnek olarak evinizde bulunabilecek, parlaklığı ayarlanabilen bir ışık verilebilir. Işığa uygulanan gerilim miktarı, ne kadar parlak olacağını belirler.
 
-Sensörlerde olduğu gibi, gerçek IoT cihazları analog değil, dijital sinyallerle çalışır. Bu, bir analog sinyal göndermek için IoT cihazının bir dijitalden analoğa dönüştürücüye (DAC) ihtiyaç duyduğu anlamına gelir. Bu dönüştürücü ya doğrudan IoT cihazında bulunur ya da bir bağlantı kartında yer alır. Bu, IoT cihazından gelen 0 ve 1'leri aktüatörün kullanabileceği bir analog voltaja dönüştürür.
+![Düşük gerilimde kısılmış ve daha yüksek gerilimde daha parlak yanan bir ışık](../../../../../translated_images/tr/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ IoT cihazı, aktüatörün kaldırabileceğinden daha yüksek bir voltaj gönderirse ne olacağını düşünüyorsunuz?  
-⛔️ Bunu test ETMEYİN.
+Sensörlerde olduğu gibi, gerçek IoT cihazı analog değil dijital sinyallerle çalışır. Bu, analog sinyal göndermek için IoT cihazının bir dijital-analog dönüştürücüye ihtiyaç duyduğu anlamına gelir (DAC), bu dönüştürücü doğrudan IoT cihazında ya da bir bağlantı kartında bulunabilir. Bu, IoT cihazındaki 0'ları ve 1'leri aktüatörün kullanabileceği analog bir gerilime dönüştürür.
+
+✅ IoT cihazı, aktüatörün kaldırabileceğinden daha yüksek bir gerilim gönderirse ne olacağını düşünüyorsunuz?
+⛔️ Bunu denemeyin.
 
 #### Darbe Genişlik Modülasyonu
 
-IoT cihazından gelen dijital sinyalleri analog bir sinyale dönüştürmenin bir başka seçeneği de darbe genişlik modülasyonudur (PWM). Bu yöntem, analog bir sinyal gibi davranan birçok kısa dijital darbe göndermeyi içerir.
+IoT cihazından gelen dijital sinyalleri analog sinyale dönüştürmek için bir başka seçenek de darbe genişlik modülasyonudur. Bu yöntemde, analog sinyalmiş gibi davranan çok sayıda kısa dijital darbe gönderilir.
 
 Örneğin, bir motorun hızını kontrol etmek için PWM kullanabilirsiniz.
 
-Bir motoru 5V'luk bir güç kaynağıyla kontrol ettiğinizi hayal edin. Motorunuza kısa bir darbe göndererek voltajı iki saliselik (0.02s) bir süre için yüksek (5V) yaparsınız. Bu süre zarfında motorunuz bir dönüşün onda biri kadar, yani 36° dönebilir. Sinyal daha sonra iki saliselik (0.02s) bir süre için duraklar ve düşük bir sinyal (0V) gönderir. Açık ve kapalı her döngü 0.04s sürer. Döngü bu şekilde tekrar eder.
+5V'luk bir güç kaynağıyla bir motoru kontrol ettiğinizi düşünün. Motorunuza kısa bir darbe göndererek gerilimi yükseğe (5V) saniyenin iki yüzde biri boyunca (0.02s)ayarlarsınız. Bu süre içinde motorunuz bir turun onda biri kadar, yani 36° dönebilir. Ardından sinyal saniyenin iki yüzde biri boyunca duraklar (0.02s), düşük sinyal gönderilir (0V). Açık kalma ve ardından kapanma döngülerinin her biri 0.04s sürer. Döngü daha sonra tekrarlanır.
 
-![150 RPM'de bir motorun darbe genişlik modülasyonu ile dönüşü](../../../../../translated_images/tr/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Dakikada 150 devir hızla dönen bir motorda darbe genişlik modülasyonu](../../../../../translated_images/tr/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-Bu, bir saniyede motoru döndüren 0.02s'lik 25 adet 5V darbesi ve ardından motoru döndürmeyen 0.02s'lik 0V duraklaması olduğu anlamına gelir. Her darbe motoru bir dönüşün onda biri kadar döndürür, bu da motorun saniyede 2.5 dönüş yapması anlamına gelir. Dijital bir sinyal kullanarak motoru saniyede 2.5 dönüş veya 150 [dakikada devir](https://wikipedia.org/wiki/Revolutions_per_minute) (RPM) hızında döndürmüş olursunuz.
+Bu, bir saniyede motoru döndüren 0.02s uzunluğunda 25 adet 5V darbe gönderdiğiniz anlamına gelir; her darbenin ardından motoru döndürmeyen 0V'luk 0.02s'lik bir duraklama gelir. Her darbe motoru bir turun onda biri kadar döndürür; yani motor saniyede 2.5 tur tamamlar. Motoru saniyede 2.5 tur, yani dakikada 150 [devir](https://wikipedia.org/wiki/Revolutions_per_minute) (dönme hızının standart olmayan bir ölçü birimi).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Bir PWM sinyali yarı zaman açık, yarı zaman kapalı olduğunda buna [50% görev döngüsü](https://wikipedia.org/wiki/Duty_cycle) denir. Görev döngüleri, sinyalin açık durumda olduğu sürenin kapalı duruma göre yüzdesi olarak ölçülür.
+> 🎓 Bir PWM sinyali zamanın yarısında açık, yarısında kapalı olduğunda buna [%50 görev döngüsü](https://wikipedia.org/wiki/Duty_cycle)denir. Görev döngüleri, sinyalin açık kaldığı sürenin kapalı kaldığı süreye göre yüzdesi olarak ölçülür.
 
-![75 RPM'de bir motorun darbe genişlik modülasyonu ile dönüşü](../../../../../translated_images/tr/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Dakikada 75 devir hızla dönen bir motorda darbe genişlik modülasyonu](../../../../../translated_images/tr/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Darbelerin boyutunu değiştirerek motor hızını değiştirebilirsiniz. Örneğin, aynı motorla 0.04s'lik aynı döngü süresini koruyabilir, açık darbe süresini yarıya indirerek 0.01s yapabilir ve kapalı darbe süresini 0.03s'ye çıkarabilirsiniz. Saniyede aynı sayıda darbe (25) olmasına rağmen, her açık darbe yarı uzunluktadır. Yarı uzunlukta bir darbe motoru yalnızca bir dönüşün yirmide biri kadar döndürür ve saniyede 25 darbe ile 1.25 dönüş veya 75 RPM tamamlar. Dijital bir sinyalin darbe hızını değiştirerek analog bir motorun hızını yarıya indirmiş olursunuz.
+Darbelerin uzunluğunu değiştirerek motor hızını değiştirebilirsiniz. Örneğin, aynı motorla 0.04s'lik döngü süresini koruyup açık darbe süresini 0.01s'ye indirebilir, kapalı darbe süresini de 0.03s'ye çıkarabilirsiniz. Saniyedeki darbe sayısı yine aynı olur (25), ancak her açık darbe yarı uzunluğundadır. Yarısı uzunluğundaki bir darbe motoru turun yalnızca yirmide biri kadar döndürür ve saniyede 25 darbeyle motor saniyede 1.25 tur, yani 75rpm hızla döner. Dijital sinyalin darbe hızını değiştirerek analog bir motorun hızını yarıya indirmiş olursunuz.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Motorun dönüşünü özellikle düşük hızlarda nasıl düzgün tutarsınız? Uzun duraklamalarla az sayıda uzun darbe mi yoksa çok kısa duraklamalarla birçok kısa darbe mi kullanırsınız?
+✅ Özellikle düşük hızlarda motorun dönüşünü nasıl düzgün tutarsınız? Uzun duraklamalarla az sayıda uzun darbe mi, yoksa çok kısa duraklamalarla çok sayıda kısa darbe mi kullanırdınız?
 
 > 💁 Bazı sensörler de analog sinyalleri dijital sinyallere dönüştürmek için PWM kullanır.
 
-> 🎓 Darbe genişlik modülasyonu hakkında daha fazla bilgi için [Wikipedia'daki darbe genişlik modülasyonu sayfasını](https://wikipedia.org/wiki/Pulse-width_modulation) okuyabilirsiniz.
+> 🎓 Darbe genişlik modülasyonu hakkında daha fazla bilgiyi [Wikipedia'daki darbe genişlik modülasyonu sayfasında](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Dijital Aktüatörler
+### Dijital aktüatörler
 
-Dijital aktüatörler, dijital sensörler gibi, ya yüksek veya düşük voltajla kontrol edilen iki duruma sahiptir ya da bir DAC içerir ve böylece dijital bir sinyali analog bir sinyale dönüştürebilir.
+Dijital sensörler gibi dijital aktüatörlerin de ya yüksek veya düşük gerilimle kontrol edilen iki durumu vardır ya da içlerinde bir DAC bulunur; böylece dijital bir sinyali analoga dönüştürebilirler.
 
-Basit bir dijital aktüatör bir LED'dir. Bir cihaz 1 dijital sinyali gönderdiğinde, LED'i aydınlatan yüksek bir voltaj gönderilir. 0 dijital sinyali gönderildiğinde, voltaj 0V'a düşer ve LED söner.
+Basit bir dijital aktüatör LED'dir. Bir cihaz 1 değerinde dijital sinyal gönderdiğinde, LED'i yakan yüksek bir gerilim gönderilir. 0 değerinde dijital sinyal gönderildiğinde gerilim 0V'a düşer ve LED söner.
 
-![0 voltta kapalı ve 5V'da açık bir LED](../../../../../translated_images/tr/led.ec6d94f66676a174.webp)
+![LED 0 voltta kapalı, 5V'ta açıktır](../../../../../translated_images/tr/led.ec6d94f66676a174.webp)
 
-✅ Başka hangi basit 2 durumlu aktüatörleri düşünebilirsiniz? Bir örnek, bir kapı sürgüsünü hareket ettirerek bir kapıyı kilitleyip açmak gibi şeyler yapabilen bir elektromıknatıs olan solenoiddir.
+✅ Aklınıza başka hangi basit, iki durumlu aktüatörler geliyor? Örneğin, bir kapının sürgüsünü kilitleme/ve kilidini açma gibi işlemleri gerçekleştirmek için etkinleştirilebilen bir elektromıknatıs olan solenoid.
 
-Daha gelişmiş dijital aktüatörler, örneğin ekranlar, dijital verilerin belirli formatlarda gönderilmesini gerektirir. Genellikle, doğru verileri göndermeyi kolaylaştıran kütüphanelerle birlikte gelirler.
+Ekranlar gibi daha gelişmiş dijital aktüatörlere, dijital verilerin belirli biçimlerde gönderilmesi gerekir. Bunları kontrol etmek için doğru verileri göndermeyi kolaylaştıran kütüphanelerle birlikte gelirler.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Son iki dersteki zorluk, evinizde, okulunuzda veya iş yerinizde bulunan olabildiğince çok IoT cihazını listelemek ve bunların mikrodenetleyiciler, tek kartlı bilgisayarlar veya her ikisinin bir karışımı etrafında mı inşa edildiğine karar vermekti.
+Son iki dersteki meydan okuma, evinizde, okulunuzda veya iş yerinizde bulunan olabildiğince çok IoT cihazını listelemek ve bunların mikrodenetleyiciler, tek kartlı bilgisayarlar ya da ikisinin birleşimi üzerine kurulup kurulmadığına karar vermekti.
 
-Listelediğiniz her cihaz için, hangi sensörlere ve aktüatörlere bağlı olduklarını belirleyin. Bu cihazlara bağlı her bir sensör ve aktüatörün amacı nedir?
+Listelediğiniz her cihaz hangi sensörlere ve aktüatörlere bağlı? Bu cihazlara bağlı her sensörün ve aktüatörün amacı nedir?
 
-## Ders Sonrası Test
+## Ders sonrası testi
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Ders sonrası testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* [ThingLearn](http://thinglearn.jenlooper.com/curriculum/) üzerinde elektrik ve devreler hakkında okuyun.  
-* [Seeed Studios Sıcaklık Sensörleri rehberi](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/) üzerinde farklı sıcaklık sensörleri hakkında bilgi edinin.  
-* [Wikipedia LED sayfası](https://wikipedia.org/wiki/Light-emitting_diode) üzerinde LED'ler hakkında bilgi edinin.  
+* Elektrik ve devreler hakkında [ThingLearn'de](http://thinglearn.jenlooper.com/curriculum/).
+* Farklı sıcaklık sensörü türleri hakkında [Seeed Studios Sıcaklık Sensörleri kılavuzunda](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* LED'ler hakkında [Wikipedia LED sayfasında](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Ödev
 
-[Sensörler ve aktüatörler üzerine araştırma yapın](assignment.md)  
+[Sensörler ve aktüatörler hakkında araştırma yapın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

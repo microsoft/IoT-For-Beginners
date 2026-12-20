@@ -1,14 +1,14 @@
 # Read GPS data - Wio Terminal
 
-In this part of the lesson, you will add a GPS sensor to your Wio Terminal and read values from it.
+In this part of the lesson, you will add a GPS sensor to your Wio Terminal, and read values from it.
 
 ## Hardware
 
-The Wio Terminal requires a GPS sensor.
+The Wio Terminal needs a GPS sensor.
 
-The sensor you'll use is a [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). This sensor can connect to multiple GPS systems for a fast and accurate location fix. It consists of two parts: the core electronics of the sensor and an external antenna connected by a thin wire to receive radio signals from satellites.
+The sensor you'll use is a [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). This sensor can connect to multiple GPS systems for a fast, accurate fix. The sensor is made of 2 parts - the core electronics of the sensor, and an external antenna connected by a thin wire to pick up the radio waves from the satellites.
 
-This is a UART sensor, meaning it sends GPS data over UART.
+This is a UART sensor, so sends GPS data over UART.
 
 ### Connect the GPS sensor
 
@@ -20,27 +20,27 @@ Connect the GPS sensor.
 
 ![A grove GPS sensor](../../../../../translated_images/en/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Insert one end of a Grove cable into the socket on the GPS sensor. It will only fit one way.
+1. Insert one end of a Grove cable into the socket on the GPS sensor. It will only go in one way round.
 
-1. With the Wio Terminal disconnected from your computer or other power source, connect the other end of the Grove cable to the left-hand Grove socket on the Wio Terminal as you face the screen. This is the socket closest to the power button.
+1. With the Wio Terminal disconnected from your computer or other power supply, connect the other end of the Grove cable to the left-hand side Grove socket on the Wio Terminal as you look at the screen. This is the socket closest to the power button.
 
     ![The grove GPS sensor connected to the left hand socket](../../../../../translated_images/en/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Position the GPS sensor so that the attached antenna has a clear view of the sky—ideally near an open window or outside. A clear signal is easier to achieve when there are no obstructions around the antenna.
+1. Position the GPS sensor so that the attached antenna has visibility to the sky - ideally next to an open window or outside. It's easier to get a clearer signal with nothing in the way of the antenna.
 
 1. You can now connect the Wio Terminal to your computer.
 
-1. The GPS sensor has two LEDs: a blue LED that flashes when data is transmitted and a green LED that flashes every second when receiving data from satellites. Ensure the blue LED is flashing when you power up the Wio Terminal. After a few minutes, the green LED should start flashing. If it doesn't, you may need to reposition the antenna.
+1. The GPS sensor has 2 LEDs - a blue LED that flashes when data is transmitted, and a green LED that flashes every second when receiving data from satellites. Ensure the blue LED is flashing when you power up the Wio Terminal. After a few minutes the green LED will flash - if not, you may need to reposition the antenna.
 
 ## Program the GPS sensor
 
-The Wio Terminal can now be programmed to use the connected GPS sensor.
+The Wio Terminal can now be programmed to use the attached GPS sensor.
 
 ### Task - program the GPS sensor
 
 Program the device.
 
-1. Create a new Wio Terminal project using PlatformIO. Name this project `gps-sensor`. Add code in the `setup` function to configure the serial port.
+1. Create a brand new Wio Terminal project using PlatformIO. Call this project `gps-sensor`. Add code in the `setup` function to configure the serial port.
 
 1. Add the following include directive to the top of the `main.cpp` file. This includes a header file with functions to configure the left-hand Grove port for UART.
 
@@ -54,7 +54,7 @@ Program the device.
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. You need to add some code to redirect certain internal signal handlers to this serial port. Add the following code below the `Serial3` declaration:
+1. You need to add some code to redirect some internal signal handlers to this serial port. Add the following code below the `Serial3` declaration:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Program the device.
     }
     ```
 
-1. In the `setup` function, below where the `Serial` port is configured, configure the UART serial port with the following code:
+1. In the `setup` function below where the `Serial` port is configured, configure the UART serial port with the following code:
 
     ```cpp
     Serial3.begin(9600);
@@ -115,7 +115,7 @@ Program the device.
     delay(1000);
     ```
 
-    This code reads from the UART serial port. The `readStringUntil` function reads up to a terminator character, in this case, a new line. This will read an entire NMEA sentence (NMEA sentences are terminated with a new line character). While data can be read from the UART serial port, it is read and sent to the serial monitor via the `printGPSData` function. Once no more data can be read, the `loop` delays for 1 second (1,000ms).
+    This code reads from the UART serial port. The `readStringUntil` function reads up until a terminator character, in this case a new line. This will read a whole NMEA sentence (NMEA sentences are terminated with a new line character). All the while data can be read from the UART serial port, it is read and sent to the serial monitor via the `printGPSData` function. Once no more data can be read, the `loop` delays for 1 second (1,000ms).
 
 1. Build and upload the code to the Wio Terminal.
 
@@ -138,8 +138,3 @@ Program the device.
 > 💁 You can find this code in the [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) folder.
 
 😀 Your GPS sensor program was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

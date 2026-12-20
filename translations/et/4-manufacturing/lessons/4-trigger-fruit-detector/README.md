@@ -1,141 +1,142 @@
-# Käivita puuviljade kvaliteedi tuvastamine sensori abil
+# Anduri abil viljade kvaliteedikontrolli käivitamine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-18.92c32ed1d354caa5.webp)
+![Selle õppetunni sketšmärkmete ülevaade](../../../../../translated_images/et/lesson-18.92c32ed1d354caa5.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Sketšmärkmed: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni vaatamiseks klõpsake pildil.
 
-## Eelloengu viktoriin
+## Loengueelne viktoriin
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Sissejuhatus
 
-IoT-rakendus ei ole lihtsalt üks seade, mis kogub andmeid ja saadab need pilve. Sageli on tegemist mitme seadmega, mis töötavad koos, et koguda andmeid füüsilisest maailmast sensorite abil, teha otsuseid nende andmete põhjal ja suhelda tagasi füüsilise maailmaga aktuaatorite või visualiseerimiste kaudu.
+Asjade interneti rakendus ei koosne ainult ühest seadmest, mis andmeid kogub ja pilve saadab. Enamasti töötavad mitu seadet koos, et koguda andurite abil andmeid füüsilisest maailmast, teha nende andmete põhjal otsuseid ning suhelda füüsilise maailmaga täiturite või visualiseeringute kaudu.
 
-Selles õppetunnis õpid rohkem keerukate IoT-rakenduste arhitektuurist, mitme sensori ja pilveteenuse integreerimisest andmete analüüsimiseks ja salvestamiseks ning vastuse näitamisest aktuaatori kaudu. Õpid, kuidas arhitektuurida puuviljade kvaliteedikontrolli süsteemi prototüüpi, sealhulgas kasutada lähedussensoreid IoT-rakenduse käivitamiseks ja milline oleks selle prototüübi arhitektuur.
+Selles õppetunnis õpite keerukaid asjade interneti rakendusi kavandama, kasutades mitut andurit ja mitut pilveteenust andmete analüüsimiseks ja talletamiseks ning kuvades vastuse täituri kaudu. Õpite kavandama viljade kvaliteedikontrollisüsteemi prototüüpi, sealhulgas kasutama lähedusandureid asjade interneti rakenduse käivitamiseks ning mõistma, milline võiks olla selle prototüübi arhitektuur.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Keerukate IoT-rakenduste arhitektuur](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Puuviljade kvaliteedikontrolli süsteemi disain](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Puuviljade kvaliteedi kontrolli käivitamine sensorist](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Puuviljade kvaliteedi tuvastamiseks kasutatavad andmed](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Arendusseadmete kasutamine mitme IoT-seadme simuleerimiseks](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Üleminek tootmisele](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Keerukate asjade interneti rakenduste arhitektuuri kavandamine](#architect-complex-iot-applications)
+* [Viljade kvaliteedikontrollisüsteemi kavandamine](#design-a-fruit-quality-control-system)
+* [Viljade kvaliteedikontrolli käivitamine anduri abil](#trigger-fruit-quality-checking-from-a-sensor)
+* [Viljakvaliteedi tuvastis kasutatavad andmed](#data-used-for-a-fruit-quality-detector)
+* [Arendusseadmete kasutamine mitme asjade interneti seadme simuleerimiseks](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Tootmiskeskkonnale üleminek](#moving-to-production)
 
-> 🗑 See on selle projekti viimane õppetund, nii et pärast õppetunni ja ülesande lõpetamist ärge unustage oma pilveteenuseid puhastada. Teenuseid on vaja ülesande täitmiseks, seega veenduge, et teete selle kõigepealt ära.
+> 🗑 See on selle projekti viimane õppetund, seega ärge unustage pärast selle õppetunni ja ülesande lõpetamist oma pilveteenuseid koristada. Ülesande täitmiseks läheb neid teenuseid vaja, seega lõpetage kindlasti esmalt ülesanne.
 >
-> Vajadusel vaadake juhiseid [projekti puhastamise juhendist](../../../clean-up.md).
+> Vajaduse korral vaadake juhiseid siit: [projekti koristamise juhend](../../../clean-up.md) .
 
-## Keerukate IoT-rakenduste arhitektuur
+## Keerukate asjade interneti rakenduste arhitektuuri kavandamine
 
-IoT-rakendused koosnevad paljudest komponentidest, sealhulgas erinevatest seadmetest ja internetiteenustest.
+Asjade interneti rakendused koosnevad paljudest komponentidest. Nende hulka kuuluvad mitmesugused asjad ja mitmesugused internetiteenused.
 
-IoT-rakendusi saab kirjeldada kui *asju* (seadmeid), mis saadavad andmeid, mis genereerivad *teadmisi*. Need *teadmised* loovad *tegevusi*, et parandada äri või protsessi. Näiteks mootor (asi), mis saadab temperatuuriandmeid. Neid andmeid kasutatakse mootori jõudluse hindamiseks (teadmine). Teadmist kasutatakse mootori hoolduskava proaktiivseks prioriteetide seadmiseks (tegevus).
+Asjade interneti rakendusi võib kirjeldada nii: *asjad* (seadmed) saadavad andmeid, millest saadakse *teadmisi*. Need *teadmised* annavad alust *tegevusteks* ettevõtte või protsessi täiustamiseks. Näiteks mootor (asi) saadab temperatuuriandmeid. Neid andmeid kasutatakse hindamaks, kas mootor töötab ootuspäraselt (teadmine). Selle teadmise põhjal seatakse mootori hoolduskava ennetavalt tähtsuse järjekorda (tegevus).
 
 * Erinevad asjad koguvad erinevaid andmeid.
-* IoT-teenused annavad teadmisi nende andmete põhjal, mõnikord täiendades neid täiendavate allikate andmetega.
-* Need teadmised juhivad tegevusi, sealhulgas aktuaatorite juhtimist seadmetes või andmete visualiseerimist.
+* Asjade interneti teenused annavad nende andmete põhjal teadmisi, täiendades neid mõnikord muudest allikatest pärinevate andmetega.
+* Need teadmised viivad tegevusteni, sealhulgas seadmete täiturite juhtimiseni või andmete visualiseerimiseni.
 
-### IoT arhitektuuri näidis
+### Asjade interneti etalonarhitektuur
 
-![IoT arhitektuuri näidis](../../../../../translated_images/et/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Asjade interneti etalonarhitektuur](../../../../../translated_images/et/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Ülaltoodud diagramm näitab IoT arhitektuuri näidist.
+Ülaltoodud diagrammil on kujutatud asjade interneti etalonarhitektuur.
 
-> 🎓 *Näidis arhitektuur* on näide arhitektuurist, mida saab kasutada uute süsteemide kavandamisel. Sel juhul, kui ehitaksite uut IoT-süsteemi, võite järgida näidis arhitektuuri, asendades oma seadmed ja teenused vastavalt vajadusele.
+> 🎓 *Etalonarhitektuur* on näidis-arhitektuur, mida saate uute süsteemide kavandamisel eeskujuks võtta. Kui ehitate uut asjade interneti süsteemi, saate järgida seda etalonarhitektuuri, asendades sobivates kohtades seadmed ja teenused enda omadega.
 
-* **Asjad** on seadmed, mis koguvad andmeid sensoritest, võib-olla suheldes servateenustega, et neid andmeid tõlgendada, näiteks pildiklassifikaatoritega pildiandmete tõlgendamiseks. Seadmete andmed saadetakse IoT-teenusele.
-* **Teadmised** pärinevad serverivabadest rakendustest või analüüsidest, mis tehakse salvestatud andmetel.
-* **Tegevused** võivad olla käsklused, mis saadetakse seadmetele, või andmete visualiseerimine, mis võimaldab inimestel otsuseid teha.
+* **Asjad** on seadmed, mis koguvad andurite abil andmeid ja võivad nende tõlgendamiseks kasutada servateenuseid, näiteks pildiandmete tõlgendamiseks mõeldud pildiklassifikaatoreid. Seadmetest saadetakse andmed asjade interneti teenusesse.
+* **Teadmised** saadakse serverita rakendustest või talletatud andmete põhjal tehtud analüüsist.
+* **Tegevused** võivad olla seadmetele saadetavad käsud või andmete visualiseerimine, mis aitab inimestel otsuseid teha.
 
-![IoT arhitektuuri näidis Azure'i jaoks](../../../../../translated_images/et/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Asjade interneti etalonarhitektuur](../../../../../translated_images/et/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Ülaltoodud diagramm näitab mõningaid komponente ja teenuseid, mida on seni õppetundides käsitletud, ja kuidas need IoT arhitektuuri näidises omavahel seotud on.
+Ülaltoodud diagrammil on kujutatud mõningaid teenustes ja komponentides, mida oleme nendes õppetundides käsitlenud, ning nende omavahelist seost asjade interneti etalonarhitektuuris.
 
-* **Asjad** - olete kirjutanud seadmekoodi, et koguda andmeid sensoritest ja analüüsida pilte Custom Visioni abil, mis töötab nii pilves kui servaseadmel. Need andmed saadeti IoT Hubi.
-* **Teadmised** - olete kasutanud Azure Functions'i, et reageerida IoT Hubi saadetud sõnumitele, ja salvestanud andmeid hilisemaks analüüsiks Azure Storage'is.
-* **Tegevused** - olete juhtinud aktuaatoreid pilves tehtud otsuste ja seadmetele saadetud käskude põhjal ning visualiseerinud andmeid Azure Mapsi abil.
+* **Asjad** – kirjutasite seadmekoodi, et koguda anduritelt andmeid ja analüüsida pilte Custom Visioni abil nii pilves kui ka servaseadmes. Need andmed saadeti IoT Hubi.
+* **Teadmised** – kasutasite Azure Functionsi IoT Hubi saadetud sõnumitele reageerimiseks ning talletasite andmed hilisema analüüsi jaoks Azure Storage'is.
+* **Tegevused** – juhtisite pilves tehtud otsuste ja seadmetele saadetud käskude põhjal täitureid ning visualiseerisite andmeid Azure Mapsi abil.
 
-✅ Mõelge teistele IoT-seadmetele, mida olete kasutanud, näiteks nutikodu seadmed. Millised on selle seadme ja tarkvara puhul asjad, teadmised ja tegevused?
 
-Seda mustrit saab skaleerida nii suureks või väikeseks, kui vaja, lisades rohkem seadmeid ja teenuseid.
+✅ Mõelge teistele asjade interneti seadmetele, mida olete kasutanud, näiteks nutikodu seadmetele. Millised asjad, teadmised ja tegevused on selle seadme ja selle tarkvaraga seotud?
+
+Seda lahendust saab vastavalt vajadusele laiendada suuremaks või väiksemaks, lisades rohkem seadmeid ja teenuseid.
 
 ### Andmed ja turvalisus
 
-Süsteemi arhitektuuri määratlemisel peate pidevalt arvestama andmete ja turvalisusega.
+Süsteemi arhitektuuri määratledes peate pidevalt arvestama andmete ja turvalisusega.
 
 * Milliseid andmeid teie seade saadab ja vastu võtab?
-* Kuidas peaks neid andmeid turvama ja kaitsma?
-* Kuidas peaks seadme ja pilveteenuse juurdepääsu kontrollima?
+* Kuidas tuleks neid andmeid turvata ja kaitsta?
+* Kuidas tuleks juhtida juurdepääsu seadmele ja pilveteenusele?
 
-✅ Mõelge oma IoT-seadmete andmete turvalisusele. Kui palju neist andmetest on isiklikud ja tuleks hoida privaatsena, nii edastamisel kui salvestamisel? Milliseid andmeid ei tohiks salvestada?
+✅ Mõelge oma asjade interneti seadmete andmeturbele. Kui suur osa neist andmetest on isiklikud ja neid tuleks hoida privaatsena nii edastamise kui ka talletamise ajal? Milliseid andmeid ei tohiks talletada?
 
-## Puuviljade kvaliteedikontrolli süsteemi disain
+## Viljade kvaliteedikontrollisüsteemi kavandamine
 
-Võtame nüüd idee asjadest, teadmistest ja tegevustest ning rakendame seda meie puuviljade kvaliteedi tuvastamise süsteemile, et disainida suurem otsast lõpuni rakendus.
+Rakendame nüüd asjade, teadmiste ja tegevuste mõistet viljakvaliteedi tuvastile, et kavandada suurem terviklik rakendus.
 
-Kujutage ette, et teile on antud ülesanne ehitada puuviljade kvaliteedi tuvastamise süsteem, mida kasutatakse töötlemistehases. Puuviljad liiguvad konveierilindil, kus praegu töötajad kontrollivad puuvilju käsitsi ja eemaldavad kõik toored puuviljad. Kulude vähendamiseks soovib tehase omanik automatiseeritud süsteemi.
+Kujutage ette, et teie ülesandeks on ehitada tootmisettevõttes kasutatav viljakvaliteedi tuasti. Viljad liiguvad konveierilindil ning praegu kulutavad töötajad aega viljade käsitsi kontrollimisele ja toorete viljade eemaldamisele. Kulude vähendamiseks soovib ettevõtte omanik automatiseeritud süsteemi.
 
-✅ Üks IoT (ja tehnoloogia üldiselt) tõusuga seotud suundumusi on see, et käsitsi tehtavad tööd asendatakse masinatega. Tehke uurimistööd: Kui palju töökohti hinnanguliselt kaob IoT tõttu? Kui palju uusi töökohti luuakse IoT-seadmete ehitamiseks?
+✅ Üks asjade interneti levikuga kaasnev suundumus (ja üldisemalt tehnoloogia arenguga) on see, et masinad asendavad käsitsitööd. Uurige: kui palju töökohti arvatakse asjade interneti tõttu kaduvat? Kui palju uusi töökohti luuakse asjade interneti seadmete ehitamiseks?
 
-Te peate ehitama süsteemi, kus puuviljad tuvastatakse nende saabumisel konveierilindile, neid pildistatakse ja kontrollitakse AI-mudeli abil, mis töötab servaseadmel. Tulemused saadetakse pilve salvestamiseks ja kui puuviljad on toored, antakse teade, et toored puuviljad saaks eemaldada.
+Peate ehitama süsteemi, mis tuvastab viljad nende konveierilindile jõudmisel, pildistab need ja kontrollib neid servas töötava tehisintellekti mudeli abil. Seejärel saadetakse tulemused pilve talletamiseks ning kui vili on toores, antakse teavitus, et selle saaks eemaldada.
 
 |   |   |
 | - | - |
-| **Asjad** | Detektor puuviljade saabumise tuvastamiseks konveierilindil<br>Kaamera puuviljade pildistamiseks ja klassifitseerimiseks<br>Servaseade, mis käitab klassifikaatorit<br>Seade, mis teavitab toorest puuviljast |
-| **Teadmised** | Otsus kontrollida puuviljade küpsust<br>Klassifikatsiooni tulemuste salvestamine<br>Määramine, kas on vaja teavitada toorest puuviljast |
-| **Tegevused** | Käskluse saatmine seadmele puuviljade pildistamiseks ja pildiklassifikaatoriga kontrollimiseks<br>Käskluse saatmine seadmele, et teavitada toorest puuviljast |
+| **Asjad** | Konveierilindile saabuvaid vilju tuvastav seade<br>Kaamera viljade pildistamiseks ja klassifitseerimiseks<br>Klassifikaatorit käitav servaseade<br>Seade tooretest viljadest teavitamiseks |
+| **Teadmised** | Otsus viljade küpsust kontrollida<br>Küpsusklassifikatsiooni tulemuste talletamine<br>Otsus, kas toorestest viljadest tuleb teavitada |
+| **Tegevused** | Käsu saatmine seadmele vilja pildistamiseks ja pildiklassifikaatoriga kontrollimiseks<br>Käsu saatmine seadmele, et anda märku vilja toorusest |
 
-### Rakenduse prototüüpimine
+### Rakenduse prototüübi loomine
 
-![IoT arhitektuuri näidis puuviljade kvaliteedi kontrollimiseks](../../../../../translated_images/et/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Viljade kvaliteedikontrolli asjade interneti etalonarhitektuur](../../../../../translated_images/et/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Ülaltoodud diagramm näitab selle prototüübi rakenduse arhitektuuri näidist.
+Ülaltoodud diagrammil on kujutatud selle prototüüprakenduse etalonarhitektuuri.
 
-* IoT-seade koos lähedussensoriga tuvastab puuviljade saabumise. See saadab pilve sõnumi, et puuviljad on tuvastatud.
-* Pilves serverivaba rakendus saadab käskluse teisele seadmele, et teha foto ja klassifitseerida pilt.
-* IoT-seade koos kaameraga teeb pildi ja saadab selle servaseadmel töötavale pildiklassifikaatorile. Tulemused saadetakse pilve.
-* Pilves serverivaba rakendus salvestab selle teabe hilisemaks analüüsiks, et näha, kui suur protsent puuviljadest on toored. Kui puuviljad on toored, saadab see käskluse teisele IoT-seadmele, et teavitada tehase töötajaid toorest puuviljast LED-i kaudu.
+* Lähedusanduriga asjade interneti seade tuvastab vilja saabumise. See saadab pilve sõnumi, et vili on tuvastatud.
+* Pilves töötav serverita rakendus saadab teisele seadmele käsu pildistada ja pilti klassifitseerida.
+* Kaameraga asjade interneti seade teeb pildi ja saadab selle servas töötavale pildiklassifikaatorile. Seejärel saadetakse tulemused pilve.
+* Pilves töötav serverita rakendus talletab selle teabe, et seda hiljem analüüsida ja teada saada, kui suur osa viljadest on toored. Kui vili on toores, saadab rakendus teisele asjade interneti seadmele käsu teavitada tehase töötajaid LED-i abil toorest viljast.
 
-> 💁 Kogu IoT-rakenduse võiks rakendada ühe seadmena, kus kogu loogika pildiklassifikatsiooni käivitamiseks ja LED-i juhtimiseks on sisse ehitatud. Seda võiks kasutada IoT Hubi ainult toorete puuviljade arvu jälgimiseks ja seadme konfigureerimiseks. Selles õppetunnis on see laiendatud, et demonstreerida suuremahuliste IoT-rakenduste kontseptsioone.
+> 💁 Kogu selle asjade interneti rakenduse saaks rakendada ühes seadmes, kuhu oleks sisse ehitatud kogu pildiklassifikatsiooni käivitamise ja LED-i juhtimise loogika. IoT Hubi saaks kasutada vaid tuvastatud toorete viljade arvu jälgimiseks ja seadme konfigureerimiseks. Selles õppetunnis laiendatakse rakendust, et näidata suuremahuliste asjade interneti rakenduste põhimõtteid.
 
-Prototüübi jaoks rakendate kõik selle ühe seadme peal. Kui kasutate mikrokontrollerit, siis kasutate pildiklassifikaatori käitamiseks eraldi servaseadet. Te olete juba õppinud enamikku asju, mida vajate selle ehitamiseks.
+Prototüübi puhul rakendate selle kõik ühes seadmes. Kui kasutate mikrokontrollerit, kasutate pildiklassifikaatori käitamiseks eraldi servaseadet. Olete juba õppinud suurema osa sellest, mida selle ehitamiseks vaja läheb.
 
-## Puuviljade kvaliteedi kontrolli käivitamine sensorist
+## Viljade kvaliteedikontrolli käivitamine anduri abil
 
-IoT-seade vajab mingisugust käivitust, et näidata, millal puuviljad on valmis klassifitseerimiseks. Üks käivitusviis oleks mõõta, millal puuviljad on konveierilindil õiges asukohas, mõõtes kaugust sensorini.
+Asjade interneti seade vajab mingit päästikut, mis annaks märku, et vili on klassifitseerimiseks valmis. Üks võimalus on mõõta kaugust andurini, et tuvastada, millal vili asub konveierilindil õiges kohas.
 
-![Lähedussensorid saadavad laserkiiri objektidele, nagu banaanid, ja mõõdavad aega, kuni kiir tagasi põrkub](../../../../../translated_images/et/proximity-sensor.f5cd752c77fb62fe.webp)
+![Lähedusandurid suunavad laserkiire sellistele objektidele nagu banaanid ja mõõdavad, kui kaua kulub aega, kuni kiir tagasi peegeldub](../../../../../translated_images/et/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Lähedussensoreid saab kasutada sensori ja objekti vahelise kauguse mõõtmiseks. Tavaliselt edastavad need elektromagnetilise kiirguse kiirt, näiteks laserkiirt või infrapunavalgust, ja tuvastavad kiirguse, mis põrkub objektist tagasi. Aeg, mis kulub laserkiire saatmisest kuni signaali tagasi põrkumiseni, võimaldab arvutada sensori kauguse objektist.
+Lähedusanduritega saab mõõta anduri ja objekti vahelist kaugust. Tavaliselt saadavad need välja elektromagnetkiire, näiteks laserkiire või infrapunavalguse, ning tuvastavad seejärel objektilt tagasi peegelduva kiirguse. Laserkiire väljasaatmise ja signaali tagasipeegeldumise vahelist aega saab kasutada kauguse arvutamiseks.
 
-> 💁 Tõenäoliselt olete kasutanud lähedussensoreid, ilma et oleksite sellest teadlik. Enamik nutitelefone lülitab ekraani välja, kui hoiate neid kõrva ääres, et vältida kõne lõpetamist kogemata kõrvanibuga. See töötab lähedussensori abil, mis tuvastab objekti ekraani lähedal kõne ajal ja keelab puutetundlikkuse, kuni telefon on teatud kaugusel.
+> 💁 Tõenäoliselt olete lähedusandureid kasutanud seda teadmata. Enamik nutitelefone lülitab ekraani välja, kui hoiate telefoni kõrva ääres, et te ei lõpetaks kogemata kõnet kõrvalestaga. See toimib lähedusanduri abil, mis tuvastab kõne ajal ekraani lähedal oleva objekti ja lülitab puutefunktsioonid välja, kuni telefon on objektist piisavalt kaugel.
 
-### Ülesanne - puuviljade kvaliteedi tuvastamise käivitamine kaugussensorist
+### Ülesanne – viljade kvaliteedi tuvastamise käivitamine kaugusanduri abil
 
-Töötage läbi vastav juhend, et kasutada lähedussensorit objekti tuvastamiseks oma IoT-seadme abil:
+Lähedusanduri abil objekti tuvastamiseks järgige oma asjade interneti seadme kasutamise vastavat juhendit:
 
-* [Arduino - Wio Terminal](wio-terminal-proximity.md)
-* [Üheplaadi arvuti - Raspberry Pi](pi-proximity.md)
-* [Üheplaadi arvuti - Virtuaalne seade](virtual-device-proximity.md)
+* [Arduino – Wio Terminal](wio-terminal-proximity.md)
+* [Ühe plaadi arvuti – Raspberry Pi](pi-proximity.md)
+* [Ühe plaadi arvuti – virtuaalne seade](virtual-device-proximity.md)
 
-## Puuviljade kvaliteedi tuvastamiseks kasutatavad andmed
+## Viljakvaliteedi tuvastis kasutatavad andmed
 
-Puuviljade tuvastamise prototüüp sisaldab mitmeid komponente, mis suhtlevad omavahel.
+Viljakvaliteedi tuasti prototüüp koosneb mitmest omavahel suhtlevast komponendist.
 
-![Komponendid, mis suhtlevad omavahel](../../../../../translated_images/et/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Omavahel suhtlevad komponendid](../../../../../translated_images/et/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Lähedussensor, mis mõõdab puuvilja kaugust ja saadab selle IoT Hubi
-* Käsklused kaamera juhtimiseks, mis tulevad IoT Hubist kaameraseadmesse
-* Pildiklassifikatsiooni tulemused, mis saadetakse IoT Hubi
-* Käsklused LED-i juhtimiseks, et teavitada toorest puuviljast, mis saadetakse IoT Hubist LED-seadmesse
+* Lähedusandur mõõdab kaugust viljani ja saadab selle teabe IoT Hubi
+* IoT Hubist kaameraseadmele saadetav kaamera juhtimise käsk
+* IoT Hubi saadetavad pildiklassifikatsiooni tulemused
+* IoT Hubist LED-iga seadmele saadetav käsk, millega antakse märku vilja toorusest
 
-On hea määratleda nende sõnumite struktuur ette, enne kui rakenduse ehitamist alustate.
+Sõnumite struktuur tuleks määratleda enne rakenduse ehitamist.
 
-> 💁 Peaaegu iga kogenud arendaja on mingil hetkel oma karjääri jooksul kulutanud tunde, päevi või isegi nädalaid vigade otsimisele, mis on põhjustatud erinevustest saadetud andmete ja oodatud andmete vahel.
+> 💁 Peaaegu iga kogenud arendaja on oma karjääri jooksul kulutanud tunde, päevi või isegi nädalaid vigade otsimisele, mida põhjustavad saadetavate andmete erinevused võrreldes oodatud andmetega.
 
-Näiteks - kui saadate temperatuuriandmeid, kuidas määratleksite JSON-i? Võiksite kasutada välja nimega `temperature`, või kasutada levinud lühendit `temp`.
+Näiteks: kui saadate temperatuuriandmeid, kuidas määratleksite JSON-i? Võiksite lisada välja nimega `temperature`, või kasutada levinud lühendit `temp`.
 
 ```json
 {
@@ -151,75 +152,78 @@ võrreldes:
 }
 ```
 
-Samuti peate arvestama ühikuid - kas temperatuur on °C või °F? Kui mõõdate temperatuuri tarbijaseadmega ja nad muudavad ekraanil ühikuid, peate tagama, et pilve saadetud ühikud jäävad järjepidevaks.
+Arvestada tuleb ka ühikutega: kas temperatuur on °C või °F? Kui mõõdate temperatuuri tarbijaseadmega ja muudate selle kuvamisühikuid, peate tagama, et pilve saadetavad ühikud jäävad samaks.
 
-✅ Tehke uurimistööd: Kuidas põhjustasid ühikuprobleemid 125 miljoni dollari suuruse Mars Climate Orbiteri katastroofi?
+✅ Uurige: kuidas põhjustasid ühikuprobleemid selle, et $125 miljoni dollari suurune Mars Climate Orbiter hävis?
 
-Mõelge puuviljade kvaliteedi tuvastamise andmetele. Kuidas määratleksite iga sõnumi? Kus analüüsiksite andmeid ja teeksite otsuseid, milliseid andmeid saata?
+Mõelge viljakvaliteedi tuasti jaoks saadetavatele andmetele. Kuidas määratleksite iga sõnumi? Kus analüüsiksite andmeid ja otsustaksite, milliseid andmeid saata?
 
-Näiteks - pildiklassifikatsiooni käivitamine lähedussensori abil. IoT-seade mõõdab kaugust, kuid kus tehakse otsus? Kas seade otsustab, et puuviljad on piisavalt lähedal, ja saadab sõnumi IoT Hubile, et käivitada klassifikatsioon? Või saadab see kaugusmõõtmised ja laseb IoT Hubil otsustada?
+Näiteks pildiklassifikatsiooni käivitamine lähedusanduri abil. Asjade interneti seade mõõdab kaugust, aga kus tehakse otsus? Kas seade otsustab, et vili on piisavalt lähedal, ja saadab sõnumi, mis käsib IoT Hubil klassifikatsioon käivitada? Või saadab see kaugusmõõtmised ja jätab otsuse IoT Hubi teha?
 
-Sellistele küsimustele vastus on - see sõltub. Iga kasutusjuhtum on erinev, mistõttu IoT-arendajana peate mõistma ehitatavat süsteemi, kuidas seda kasutatakse ja milliseid andmeid tuvastatakse.
+Sellistele küsimustele on vastus: see sõltub olukorrast. Iga kasutusjuht on erinev, mistõttu peab asjade interneti arendajana mõistma ehitatavat süsteemi, selle kasutusviisi ja tuvastatavaid andmeid.
 
-* Kui otsus tehakse IoT Hubis, peate saatma mitu kaugusmõõtmist.
-* Kui saadate liiga palju sõnumeid, suurendab see IoT Hubi kulusid ja IoT-seadmete jaoks vajalikku ribalaiust (eriti tehases, kus on miljoneid seadmeid). See võib ka teie seadet aeglustada.
-* Kui otsus tehakse seadmes, peate pakkuma viisi seadme konfigureerimiseks masina peenhäälestamiseks.
+* Kui otsuse teeb IoT Hub, peate saatma mitu kaugusmõõtmist.
+* Liiga paljude sõnumite saatmine suurendab IoT Hubi maksumust ja asjade interneti seadmete jaoks vajaliku ribalaiuse hulka (eriti miljonite seadmetega tehases). See võib ka teie seadet aeglustada.
+* Kui teete otsuse seadmes, peate tagama võimaluse seadme konfigureerimiseks, et masinat täppishäälestada.
 
-## Arendusseadmete kasutamine mitme IoT-seadme simuleerimiseks
+## Arendusseadmete kasutamine mitme asjade interneti seadme simuleerimiseks
 
-Prototüübi ehitamiseks peate oma IoT arenduskomplekti kasutama mitme seadme simuleerimiseks, saates telemeetriat ja reageerides käsklustele.
+Prototüübi ehitamiseks peate oma asjade interneti arenduskomplekti panema käituma nagu mitu seadet, mis saadavad telemeetriat ja reageerivad käskudele.
 
-### Mitme IoT-seadme simuleerimine Raspberry Pi või virtuaalse IoT-riistvara abil
+### Mitme asjade interneti seadme simuleerimine Raspberry Pi või virtuaalse asjade interneti riistvaraga
 
-Kui kasutate üheplaadi arvutit, nagu Raspberry Pi, saate korraga käitada mitut rakendust. See tähendab, et saate simuleerida mitut IoT-seadet, luues mitu rakendust, üks iga 'IoT-seadme' kohta. Näiteks saate iga seadme rakendada eraldi Python-failina ja käivitada need erinevates terminaliseanssides.
+Ühe plaadi arvuti, näiteks Raspberry Pi kasutamisel saate korraga käitada mitut rakendust. See tähendab, et saate simuleerida mitut asjade interneti seadet, luues mitu rakendust – ühe iga seadme jaoks. Näiteks saate iga seadme rakendada eraldi Pythoni failina ja käitada neid eri terminaliseanssides.
 
-> 💁 Olge teadlik, et mõni riistvara ei tööta, kui seda kasutatakse mitme rakenduse poolt samaaegselt.
+> 💁 Pidage meeles, et mõni riistvara ei tööta, kui mitu rakendust sellele korraga juurde pääsevad.
 
-### Mitme seadme simuleerimine mikrokontrolleril
+### Mitme seadme simuleerimine mikrokontrolleris
 
-Mikrokontrolleritel on keerulisem simuleerida mitut seadet. Erinevalt üheplaadi arvutitest ei saa te korraga käitada mitut rakendust, peate kogu loogika kõigi eraldi IoT-seadmete jaoks lisama ühte rakendusse.
+Mikrokontrollerite puhul on mitme seadme simuleerimine keerulisem. Erinevalt ühe plaadi arvutitest ei saa neis korraga käitada mitut rakendust; kogu eraldi asjade interneti seadmete loogika tuleb lisada ühte rakendusse.
 
-Mõned soovitused selle protsessi lihtsustamiseks:
-* Loo iga IoT-seadme jaoks üks või mitu klassi – näiteks klassid nimega `DistanceSensor`, `ClassifierCamera`, `LEDController`. Igal klassil võivad olla oma `setup` ja `loop` meetodid, mida kutsub peamine `setup` ja `loop` funktsioon.
-* Käskluste haldamine ühes kohas ja nende suunamine vastavasse seadme klassi vastavalt vajadusele.
-* Peamises `loop` funktsioonis tuleb arvestada iga erineva seadme ajastust. Näiteks, kui üks seadme klass vajab töötlemist iga 10 sekundi järel ja teine iga 1 sekundi järel, siis kasuta peamises `loop` funktsioonis 1-sekundilist viivitust. Iga `loop` kutse käivitab vastava koodi seadmele, mis vajab töötlemist iga sekundi järel, ning kasuta loendurit, et lugeda iga tsüklit, töötledes teist seadet, kui loendur jõuab 10-ni (ja lähtestades loenduri pärast seda).
+Mõned soovitused selle lihtsustamiseks:
 
-## Üleminek tootmisse
+* Loo iga IoT-seadme jaoks üks või mitu klassi – näiteks klassid nimega `DistanceSensor`, `ClassifierCamera`, `LEDController`. Igal neist võib olla oma `setup` ja `loop` meetodid, mida kutsub peamine `setup` ja `loop` funktsioonid.
+* Käsitle käske ühes kohas ja suuna need vajaduse korral vastavasse seadmeklassi.
+* Peamises `loop` funktsioonis peate arvestama iga seadme ajastusega. Näiteks kui üks seadmeklass peab töötlema andmeid iga 10 sekundi järel ja teine iga 1 sekundi järel, siis kasutage peamises `loop` funktsioonis 1-sekundilist viivitust. Iga `loop` kutse käivitab vastava koodi seadme jaoks, mis peab töötlema andmeid iga sekundi järel. Kasutage iga tsükli loendamiseks loendurit ja töödelge teist seadet siis, kui loendur jõuab 10-ni ((seejärel lähtestage loendur)).
 
-Prototüüp moodustab aluse lõplikule tootmissüsteemile. Mõned erinevused tootmisse liikumisel oleksid:
+## Tootmisse üleminek
 
-* Vastupidavad komponendid – riistvara, mis on loodud taluma müra, kuumust, vibratsiooni ja tehase stressi.
-* Sisekommunikatsioonide kasutamine – mõned komponendid suhtleksid otse, vältides pilve kaudu suhtlemist, saates andmeid pilve ainult salvestamiseks. Kuidas seda tehakse, sõltub tehase seadistusest, kas otsekommunikatsiooni kaudu või osaliselt IoT-teenust servas käitades, kasutades gateway-seadet.
-* Konfiguratsioonivalikud – iga tehas ja kasutusjuhtum on erinev, seega peab riistvara olema konfigureeritav. Näiteks võib lähedussensor vajada erinevate puuviljade tuvastamist erinevatel kaugustel. Selle asemel, et kaugust klassifikatsiooni käivitamiseks kõvakoodida, sooviksite, et see oleks konfigureeritav pilve kaudu, näiteks kasutades seadme kaksikut.
-* Automaatne puuviljade eemaldamine – LED-i asemel, mis hoiatab, et puuvili on toore, eemaldaksid automaatsed seadmed selle.
+Prototüüp on lõpliku tootmissüsteemi alus. Tootmisele üleminekul oleksid mõned erinevused järgmised:
 
-✅ Tee veidi uurimistööd: Millistel muudel viisidel erinevad tootmisseadmed arendajakomplektidest?
+* Tugevdatud komponendid – kasutage riistvara, mis on loodud taluma tehases esinevat müra, kuumust, vibratsiooni ja koormust.
+* Sisekommunikatsiooni kasutamine – osa komponente suhtleks otse, vältides andmete liikumist pilve kaudu, ning saadaks pilve ainult salvestamist vajavad andmed. See, kuidas seda tehakse, sõltub tehase seadistusest: kasutada võib kas otseühendust või käitada osa IoT-teenusest servas lüüsseadme abil.
+* Konfigureerimisvalikud – iga tehas ja kasutusjuht on erinev, seega peab riistvara olema konfigureeritav. Näiteks võib lähedusanduril olla vaja tuvastada erinevaid puuvilju eri kaugustelt. Selle asemel et tuvastamise käivitamiseks vajalik kaugus koodi sisse kirjutada, peaks see olema konfigureeritav pilve kaudu, näiteks seadmekaksiku abil.
+* Puuviljade automaatne eemaldamine – ebaküpsest puuviljast märku andva LED-i asemel eemaldaksid selle automaatsed seadmed.
+
+✅ Uuri järele: mille poolest võiksid tootmisseadmed veel arenduskomplektidest erineda?
 
 ---
 
 ## 🚀 Väljakutse
 
-Selles tunnis õppisite mõningaid kontseptsioone, mida peate teadma IoT-süsteemi arhitektuuri loomisel. Mõelge tagasi varasematele projektidele. Kuidas need sobituvad ülaltoodud viitearhitektuuri?
+Selles õppetunnis õppisid mõningaid põhimõtteid, mida pead IoT-süsteemi arhitektuuri kavandamisel teadma. Mõtle tagasi eelmistele projektidele. Kuidas sobituksid need eespool näidatud viitearhitektuuriga?
 
-Valige üks seni tehtud projektidest ja mõelge välja keerukama lahenduse disain, mis ühendab mitmeid võimekusi, mis ulatuvad projektides käsitletust kaugemale. Joonistage arhitektuur ja mõelge kõigile seadmetele ja teenustele, mida vajate.
+Vali üks seni tehtud projektidest ja mõtle, kuidas kavandada keerukamat lahendust, mis ühendaks projektides käsitletust rohkem võimalusi. Joonista arhitektuur ning mõtle läbi kõik vajalikud seadmed ja teenused.
 
-Näiteks – sõidukite jälgimisseade, mis kombineerib GPS-i sensoritega, et jälgida näiteks temperatuurid külmutatud veokis, mootori sisse- ja väljalülitamise ajad ning juhi identiteeti. Millised seadmed on kaasatud, millised teenused on kaasatud, millised andmed edastatakse ning millised on turvalisuse ja privaatsuse kaalutlused?
+Näiteks sõiduki jälgimisseade, mis ühendab GPS-i anduritega, et jälgida näiteks külmutusveoki temperatuuri, mootori sisse- ja väljalülitusaegu ning juhi isikut. Millised seadmed ja teenused on kaasatud, milliseid andmeid edastatakse ning milliseid turvalisuse ja privaatsusega seotud asjaolusid tuleb arvestada?
 
-## Loengu järgne viktoriin
+## Loengu lõpu test
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Loengu lõpu test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-* Loe rohkem IoT arhitektuuri kohta [Azure IoT viitearhitektuuri dokumentatsioonist Microsofti lehel](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Loe rohkem seadme kaksikute kohta [IoT Hubi dokumentatsioonist Microsofti lehel](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Loe OPC-UA kohta, mis on masin-masin kommunikatsiooniprotokoll tööstusautomaatikas, [OPC-UA Wikipedia lehelt](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Loe IoT-arhitektuuri kohta lähemalt [Microsoft Docsi Azure'i IoT viitearhitektuuri dokumentatsioonist](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Loe seadmekaksikute kohta lähemalt [Microsoft Docsi IoT Hubi dokumentatsioonist, kus selgitatakse seadmekaksikute mõistmist ja kasutamist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Loe OPC-UA kohta – see on tööstusautomaatikas kasutatav masinatevahelise side protokoll – [Wikipedia OPC-UA lehelt](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Ülesanne
 
-[Ehita puuviljade kvaliteedi detektor](assignment.md)
+[Koosta puuviljade kvaliteedi tuvastaja](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

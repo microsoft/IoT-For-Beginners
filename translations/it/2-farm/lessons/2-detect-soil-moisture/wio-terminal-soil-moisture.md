@@ -1,64 +1,64 @@
-# Misurare l'umidità del suolo - Wio Terminal
+# Misurare l’umidità del terreno - Wio Terminal
 
-In questa parte della lezione, aggiungerai un sensore capacitivo di umidità del suolo al tuo Wio Terminal e leggerai i valori da esso.
+In questa parte della lezione aggiungerai un sensore capacitivo di umidità del terreno al tuo Wio Terminal e ne leggerai i valori.
 
 ## Hardware
 
-Il Wio Terminal necessita di un sensore capacitivo di umidità del suolo.
+Per il Wio Terminal è necessario un sensore capacitivo di umidità del terreno.
 
-Il sensore che utilizzerai è un [Sensore Capacitivo di Umidità del Suolo](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), che misura l'umidità del suolo rilevando la capacità del terreno, una proprietà che cambia con il variare dell'umidità. All'aumentare dell'umidità del suolo, la tensione diminuisce.
+Il sensore che userai è un [sensore capacitivo di umidità del terreno](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), che misura l’umidità del terreno rilevandone la capacità, una proprietà che cambia al variare dell’umidità. Quando l’umidità del terreno aumenta, la tensione diminuisce.
 
-Questo è un sensore analogico, quindi si collega ai pin analogici del Wio Terminal, utilizzando un ADC integrato per creare un valore da 0 a 1.023.
+È un sensore analogico, quindi si collega ai pin analogici del Wio Terminal, che usa un ADC integrato per convertire il segnale in un valore compreso tra 0 e 1.023.
 
-### Collegare il sensore di umidità del suolo
+### Collegare il sensore di umidità del terreno
 
-Il sensore Grove di umidità del suolo può essere collegato alla porta analogica/digitale configurabile del Wio Terminal.
+Il sensore di umidità del terreno Grove può essere collegato alla porta analogica configurabile/digitale del Wio Terminal.
 
-#### Attività - collegare il sensore di umidità del suolo
+#### Attività: collegare il sensore di umidità del terreno
 
-Collega il sensore di umidità del suolo.
+Collega il sensore di umidità del terreno.
 
-![Un sensore Grove di umidità del suolo](../../../../../translated_images/it/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Un sensore Grove di umidità del terreno](../../../../../translated_images/it/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Inserisci un'estremità di un cavo Grove nella presa del sensore di umidità del suolo. Può essere inserito solo in un verso.
+1. Inserisci un’estremità di un cavo Grove nella presa del sensore di umidità del terreno. Può essere inserita in un solo verso.
 
-1. Con il Wio Terminal scollegato dal computer o da altre fonti di alimentazione, collega l'altra estremità del cavo Grove alla presa Grove sul lato destro del Wio Terminal, guardando lo schermo. Questa è la presa più lontana dal pulsante di accensione.
+1. Con il Wio Terminal scollegato dal computer o da un’altra fonte di alimentazione, collega l’altra estremità del cavo Grove alla presa Grove sul lato destro del Wio Terminal, guardando lo schermo. È la presa più lontana dal pulsante di accensione.
 
-![Il sensore Grove di umidità del suolo collegato alla presa destra](../../../../../translated_images/it/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Il sensore Grove di umidità del terreno collegato alla presa sul lato destro](../../../../../translated_images/it/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Inserisci il sensore di umidità del suolo nel terreno. Ha una "linea di posizione massima" - una linea bianca sul sensore. Inserisci il sensore fino a questa linea, ma non oltre.
+1. Inserisci il sensore di umidità del terreno nel terreno. È presente una «linea di inserimento massima»: una linea bianca che attraversa il sensore. Inserisci il sensore fino a questa linea, senza superarla.
 
-![Il sensore Grove di umidità del suolo nel terreno](../../../../../translated_images/it/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Il sensore Grove di umidità del terreno nel terreno](../../../../../translated_images/it/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Ora puoi collegare il Wio Terminal al tuo computer.
+1. Ora puoi collegare il Wio Terminal al computer.
 
-## Programmare il sensore di umidità del suolo
+## Programmare il sensore di umidità del terreno
 
-Ora il Wio Terminal può essere programmato per utilizzare il sensore di umidità del suolo collegato.
+Ora puoi programmare il Wio Terminal per usare il sensore di umidità del terreno collegato.
 
-### Attività - programmare il sensore di umidità del suolo
+### Attività: programmare il sensore di umidità del terreno
 
 Programma il dispositivo.
 
-1. Crea un nuovo progetto Wio Terminal utilizzando PlatformIO. Chiama questo progetto `soil-moisture-sensor`. Aggiungi del codice nella funzione `setup` per configurare la porta seriale.
+1. Crea un nuovo progetto Wio Terminal con PlatformIO. Chiama questo progetto `soil-moisture-sensor`. Aggiungi il codice nella `setup` funzione per configurare la porta seriale.
 
-    > ⚠️ Puoi fare riferimento a [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Non esiste una libreria per questo sensore, ma puoi leggere dal pin analogico utilizzando la funzione [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) integrata di Arduino. Inizia configurando il pin analogico come input in modo che i valori possano essere letti da esso, aggiungendo il seguente codice alla funzione `setup`.
+1. Non esiste una libreria per questo sensore; puoi invece leggere dal pin analogico usando la funzione Arduino integrata [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) funzione. Inizia configurando il pin analogico come ingresso, in modo da poterne leggere i valori, aggiungendo il codice seguente alla `setup` funzione.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Questo imposta il pin `A0`, il pin combinato analogico/digitale, come un pin di input da cui può essere letta la tensione.
+    Questo configura il pin `A0` , il pin analogico/digitale combinato, come pin di ingresso da cui è possibile leggere la tensione.
 
-1. Aggiungi il seguente codice alla funzione `loop` per leggere la tensione da questo pin:
+1. Aggiungi il codice seguente alla `loop` funzione per leggere la tensione da questo pin:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Sotto questo codice, aggiungi il seguente codice per stampare il valore sulla porta seriale:
+1. Sotto questo codice, aggiungi il codice seguente per stampare il valore sulla porta seriale:
 
     ```cpp
     Serial.print("Soil Moisture: ");
@@ -73,9 +73,9 @@ Programma il dispositivo.
 
 1. Compila e carica il codice sul Wio Terminal.
 
-    > ⚠️ Puoi fare riferimento a [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Puoi consultare [le istruzioni per creare un progetto PlatformIO nel progetto 1, lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Una volta caricato, puoi monitorare l'umidità del suolo utilizzando il monitor seriale. Aggiungi dell'acqua al terreno o rimuovi il sensore dal terreno e osserva il cambiamento del valore.
+1. Dopo aver caricato il codice, puoi monitorare l’umidità del terreno tramite il monitor seriale. Aggiungi dell’acqua al terreno oppure estrai il sensore e osserva come cambia il valore.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,11 +96,15 @@ Programma il dispositivo.
     Soil Moisture: 391
     ```
 
-    Nell'esempio di output sopra, puoi vedere la tensione diminuire man mano che viene aggiunta acqua.
+    Nell’esempio di output qui sopra, puoi vedere che la tensione diminuisce quando viene aggiunta acqua.
 
-> 💁 Puoi trovare questo codice nella cartella [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal).
+> 💁 Puoi trovare questo codice nella [cartella/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) .
 
-😀 Il tuo programma per il sensore di umidità del suolo è stato un successo!
+😀 Il programma per il sensore di umidità del terreno ha funzionato correttamente!
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

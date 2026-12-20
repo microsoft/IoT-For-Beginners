@@ -1,22 +1,22 @@
-# Visualizar datos de GDD usando un Jupyter Notebook
+# Visualiza datos de GDD usando un cuaderno de Jupyter
 
 ## Instrucciones
 
-En esta lección recopilaste datos de GDD utilizando un sensor IoT. Para obtener buenos datos de GDD, necesitas recopilar datos durante varios días. Para ayudar a visualizar los datos de temperatura y calcular el GDD, puedes usar herramientas como [Jupyter Notebooks](https://jupyter.org) para analizar los datos.
+En esta lección recopilaste datos de GDD usando un sensor IoT. Para obtener buenos datos de GDD, necesitas recopilar datos durante varios días. Para ayudar a visualizar los datos de temperatura y calcular GDD, puedes usar herramientas como [Cuadernos de Jupyter](https://jupyter.org) para analizar los datos.
 
-Comienza recopilando datos durante algunos días. Deberás asegurarte de que el código de tu servidor esté funcionando todo el tiempo que tu dispositivo IoT esté activo, ya sea ajustando la configuración de administración de energía o ejecutando algo como [este script de Python para mantener el sistema activo](https://github.com/jaqsparow/keep-system-active).
+Empieza recopilando datos durante unos días. Deberás asegurarte de que el código de tu servidor se ejecute mientras tu dispositivo IoT esté en funcionamiento, ya sea ajustando la configuración de administración de energía o ejecutando algo como [este script de Python que mantiene el sistema activo](https://github.com/jaqsparow/keep-system-active).
 
-Una vez que tengas los datos de temperatura, puedes usar el Jupyter Notebook en este repositorio para visualizarlos y calcular el GDD. Los Jupyter Notebooks combinan código e instrucciones en bloques llamados *celdas*, a menudo con código en Python. Puedes leer las instrucciones y luego ejecutar cada bloque de código, uno por uno. También puedes editar el código. En este notebook, por ejemplo, puedes editar la temperatura base utilizada para calcular el GDD de tu planta.
+Una vez que tengas datos de temperatura, puedes usar el cuaderno de Jupyter de este repositorio para visualizarlos y calcular GDD. Los cuadernos de Jupyter combinan código e instrucciones en bloques llamados *celdas*, que suelen contener código en Python. Puedes leer las instrucciones y luego ejecutar cada bloque de código, uno por uno. También puedes editar el código. Por ejemplo, en este cuaderno puedes editar la temperatura base que se usa para calcular el GDD de tu planta.
 
 1. Crea una carpeta llamada `gdd-calculation`
 
-1. Descarga el archivo [gdd.ipynb](./code-notebook/gdd.ipynb) y cópialo en la carpeta `gdd-calculation`.
+1. Descarga el archivo [gdd.ipynb](./code-notebook/gdd.ipynb) y cópialo en la carpeta `gdd-calculation` .
 
-1. Copia el archivo `temperature.csv` creado por el servidor MQTT.
+1. Copia el archivo `temperature.csv` creado por el servidor MQTT
 
-1. Crea un nuevo entorno virtual de Python en la carpeta `gdd-calculation`.
+1. Crea un nuevo entorno virtual de Python en la carpeta `gdd-calculation` .
 
-1. Instala algunos paquetes de pip para Jupyter Notebooks, junto con las bibliotecas necesarias para gestionar y graficar los datos:
+1. Instala algunos paquetes de pip para los cuadernos de Jupyter, junto con las bibliotecas necesarias para gestionar y representar los datos:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Una vez que tengas los datos de temperatura, puedes usar el Jupyter Notebook en 
     pip install jupyter
     ```
 
-1. Ejecuta el notebook en Jupyter:
+1. Ejecuta el cuaderno en Jupyter:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter se iniciará y abrirá el notebook en tu navegador. Sigue las instrucciones en el notebook para visualizar las temperaturas medidas y calcular los días grado de crecimiento.
+    Jupyter se iniciará y abrirá el cuaderno en tu navegador. Sigue las instrucciones del cuaderno para visualizar las temperaturas medidas y calcular los días grado de crecimiento.
 
-    ![El jupyter notebook](../../../../../translated_images/es/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/es/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
 ## Rúbrica
 
-| Criterios | Ejemplar | Adecuado | Necesita Mejorar |
-| --------- | -------- | -------- | ---------------- |
+| Criterios | Sobresaliente | Adecuado | Necesita mejorar |
+| -------- | --------- | -------- | ----------------- |
 | Captura de datos | Captura al menos 2 días completos de datos | Captura al menos 1 día completo de datos | Captura algunos datos |
-| Cálculo de GDD | Ejecuta exitosamente el notebook y calcula el GDD | Ejecuta exitosamente el notebook | No logra ejecutar el notebook |
+| Cálculo de GDD | Ejecuta correctamente el cuaderno y calcula GDD | Ejecuta correctamente el cuaderno | No puede ejecutar el cuaderno |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

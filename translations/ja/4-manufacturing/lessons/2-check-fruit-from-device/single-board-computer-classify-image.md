@@ -1,40 +1,40 @@
-# 画像を分類する - 仮想IoTハードウェアとRaspberry Pi
+# 画像を分類する - 仮想 IoT ハードウェアと Raspberry Pi
 
-このレッスンのこの部分では、カメラで撮影した画像をCustom Visionサービスに送信して分類します。
+このレッスンでは、カメラで撮影した画像を Custom Vision サービスに送信して分類します。
 
-## Custom Visionに画像を送信する
+## 画像を Custom Vision に送信する
 
-Custom Visionサービスには、画像を分類するために使用できるPython SDKがあります。
+Custom Vision サービスには、画像の分類に使用できる Python SDK があります。
 
-### タスク - Custom Visionに画像を送信する
+### タスク - 画像を Custom Vision に送信する
 
-1. VS Codeで`fruit-quality-detector`フォルダーを開きます。仮想IoTデバイスを使用している場合は、ターミナルで仮想環境が実行されていることを確認してください。
+1. 次の `fruit-quality-detector` フォルダーを VS Code で開きます。仮想 IoT デバイスを使用している場合は、ターミナルで仮想環境が実行中であることを確認してください。
 
-1. Custom Visionに画像を送信するためのPython SDKはPipパッケージとして利用可能です。以下のコマンドでインストールしてください:
+1. 画像を Custom Vision に送信するための Python SDK は、Pip パッケージとして提供されています。次のコマンドでインストールします：
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. `app.py`ファイルの先頭に以下のインポート文を追加します:
+1. 次の import 文を `app.py` ファイルの先頭に追加します：
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    これにより、Custom Visionライブラリからいくつかのモジュールがインポートされます。一つは予測キーで認証するためのモジュール、もう一つはCustom Visionを呼び出すための予測クライアントクラスを提供します。
+    これにより、Custom Vision ライブラリからいくつかのモジュールが読み込まれます。1つは予測キーで認証するためのもので、もう1つは Custom Vision を呼び出せる予測クライアントクラスを提供します。
 
-1. ファイルの末尾に以下のコードを追加します:
+1. 次のコードをファイルの末尾に追加します：
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    `<prediction_url>`には、このレッスンの前半で*Prediction URL*ダイアログからコピーしたURLを置き換えてください。`<prediction key>`には同じダイアログからコピーした予測キーを置き換えてください。
+    次の値を `<prediction_url>` このレッスンの前半でコピーした *予測 URL* ダイアログの URL に置き換えます。次に、 `<prediction key>` 同じダイアログからコピーした予測キーに置き換えます。
 
-1. *Prediction URL*ダイアログから提供された予測URLは、RESTエンドポイントを直接呼び出す際に使用するよう設計されています。Python SDKでは、このURLの一部を異なる場所で使用します。以下のコードを追加して、このURLを必要な部分に分解します:
+1. 次の予測 URL は、 *予測 URL* ダイアログで提供されたもので、REST エンドポイントを直接呼び出すときに使うよう設計されています。Python SDK では、URL の各部分を異なる場所で使用します。必要な部分を取り出すため、次のコードを追加します：
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@ Custom Visionサービスには、画像を分類するために使用できるP
     iteration_name = parts[9]
     ```
 
-    これにより、URLが分割され、`https://<location>.api.cognitive.microsoft.com`というエンドポイント、プロジェクトID、および公開されたイテレーションの名前が抽出されます。
+    これにより URL が分割され、次のエンドポイント `https://<location>.api.cognitive.microsoft.com`、プロジェクト ID、公開済みイテレーションの名前が取り出されます。
 
-1. 以下のコードを使用して予測を実行するための予測オブジェクトを作成します:
+1. 次のコードを使って、予測を実行する predictor オブジェクトを作成します：
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials`は予測キーをラップします。これを使用して、エンドポイントを指す予測クライアントオブジェクトを作成します。
+    次の `prediction_credentials` で予測キーをラップします。これらを使って、エンドポイントを指す予測クライアントオブジェクトを作成します。
 
-1. 以下のコードを使用して画像をCustom Visionに送信します:
+1. 次のコードを使って、画像を Custom Vision に送信します：
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    これにより、画像が最初に戻され、予測クライアントに送信されます。
+    これにより、画像の読み取り位置を先頭に戻してから、予測クライアントに送信します。
 
-1. 最後に、以下のコードを使用して結果を表示します:
+1. 最後に、次のコードを使って結果を表示します：
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    これにより、返されたすべての予測をループしてターミナルに表示します。返される確率は0から1の浮動小数点数で、0はタグに一致する確率が0%、1は100%を意味します。
+    これにより、返されたすべての予測をループ処理して、ターミナルに表示します。返される確率は 0～1 の浮動小数点数で、0 はタグに一致する確率が 0%、1 は 100% であることを示します。
 
-    > 💁 画像分類器は使用されたすべてのタグの確率を返します。各タグには、その画像がタグに一致する確率が表示されます。
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. カメラを果物に向けるか、適切な画像セットを使用するか、仮想IoTハードウェアを使用している場合はウェブカメラに果物が見えるようにしてコードを実行してください。コンソールに出力が表示されます:
+1. カメラを果物に向けるか、適切な画像セットを用意するか、仮想 IoT ハードウェアを使用している場合はウェブカメラに果物を映して、コードを実行します。コンソールに次のような出力が表示されます：
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,13 +82,17 @@ Custom Visionサービスには、画像を分類するために使用できるP
     unripe: 43.16%
     ```
 
-    撮影された画像と、**Predictions**タブでこれらの値をCustom Visionで確認できます。
+    撮影された画像と、Custom Vision の <strong>予測</strong> タブに表示されるこれらの値を確認できます。
 
-    ![Custom Visionでバナナが予測され、熟している確率が56.8%、未熟な確率が43.1%と表示されている](../../../../../translated_images/ja/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ja/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 このコードは[code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi)または[code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device)フォルダーで確認できます。
+> このコードは [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) または [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) フォルダーにあります。
 
-😀 あなたの果物品質分類プログラムは成功しました！
+😀 果物の品質分類プログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳をお勧めします。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

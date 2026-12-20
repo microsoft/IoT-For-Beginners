@@ -1,28 +1,28 @@
-# Klasifikácia obrázku pomocou IoT Edge zariadenia na klasifikáciu obrázkov - Virtuálny IoT hardvér a Raspberry Pi
+# Klasifikácia obrázka pomocou klasifikátora obrázkov založeného na IoT Edge – virtuálny hardvér IoT a Raspberry Pi
 
-V tejto časti lekcie budete používať klasifikátor obrázkov bežiaci na IoT Edge zariadení.
+V tejto časti lekcie použijete klasifikátor obrázkov spustený na zariadení IoT Edge.
 
 ## Použitie klasifikátora IoT Edge
 
-IoT zariadenie môže byť presmerované na použitie klasifikátora obrázkov IoT Edge. URL pre klasifikátor obrázkov je `http://<IP adresa alebo názov>/image`, kde `<IP adresa alebo názov>` nahradíte IP adresou alebo názvom hostiteľa počítača, na ktorom beží IoT Edge.
+Zariadenie IoT možno presmerovať tak, aby používalo klasifikátor obrázkov IoT Edge. URL adresa klasifikátora obrázkov je `http://<IP address or name>/image`, pričom `<IP address or name>` nahraďte IP adresou alebo názvom hostiteľa počítača, na ktorom je spustený IoT Edge.
 
-Python knižnica pre Custom Vision funguje iba s modelmi hostovanými v cloude, nie s modelmi hostovanými na IoT Edge. To znamená, že budete musieť použiť REST API na volanie klasifikátora.
+Knižnica Pythonu pre Custom Vision funguje iba s modelmi hostovanými v cloude, nie s modelmi hostovanými v IoT Edge. To znamená, že na volanie klasifikátora budete musieť použiť rozhranie REST API.
 
-### Úloha - použitie klasifikátora IoT Edge
+### Úloha – použitie klasifikátora IoT Edge
 
-1. Otvorte projekt `fruit-quality-detector` vo VS Code, ak ešte nie je otvorený. Ak používate virtuálne IoT zariadenie, uistite sa, že virtuálne prostredie je aktivované.
+1. Otvorte `fruit-quality-detector` projekt vo VS Code, ak ešte nie je otvorený. Ak používate virtuálne zariadenie IoT, skontrolujte, či je aktivované virtuálne prostredie.
 
-1. Otvorte súbor `app.py` a odstráňte importy z `azure.cognitiveservices.vision.customvision.prediction` a `msrest.authentication`.
+1. Otvorte `app.py` súbor a odstráňte príkazy import z `azure.cognitiveservices.vision.customvision.prediction` a `msrest.authentication`.
 
-1. Pridajte nasledujúci import na začiatok súboru:
+1. Na začiatok súboru pridajte nasledujúci príkaz import:
 
     ```python
     import requests
     ```
 
-1. Odstráňte všetok kód po tom, ako je obrázok uložený do súboru, od `image_file.write(image.read())` až po koniec súboru.
+1. Odstráňte všetok kód po uložení obrázka do súboru, počnúc `image_file.write(image.read())` až po koniec súboru.
 
-1. Pridajte nasledujúci kód na koniec súboru:
+1. Na koniec súboru pridajte nasledujúci kód:
 
     ```python
     prediction_url = '<URL>'
@@ -37,11 +37,11 @@ Python knižnica pre Custom Vision funguje iba s modelmi hostovanými v cloude, 
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Nahraďte `<URL>` URL adresou vášho klasifikátora.
+    Nahraďte `<URL>` URL adresou svojho klasifikátora.
 
-    Tento kód vykonáva REST POST požiadavku na klasifikátor, pričom obrázok posiela ako telo požiadavky. Výsledky sa vrátia vo formáte JSON, ktorý je dekódovaný na výpis pravdepodobností.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Spustite svoj kód, pričom kamera bude namierená na nejaké ovocie, alebo na vhodnú sadu obrázkov, alebo ovocie viditeľné na vašej webkamere, ak používate virtuálny IoT hardvér. Výstup uvidíte v konzole:
+1. Spustite kód tak, aby kamera snímala nejaké ovocie alebo vhodnú súpravu obrázkov, prípadne aby bolo ovocie viditeľné na webovej kamere, ak používate virtuálny hardvér IoT. Výstup sa zobrazí v konzole:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Python knižnica pre Custom Vision funguje iba s modelmi hostovanými v cloude, 
     unripe: 43.16%
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) alebo [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 Tento kód nájdete v priečinku [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) alebo [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) priečinku.
 
-😀 Váš program na klasifikáciu kvality ovocia bol úspešný!
+😀 Program na klasifikáciu kvality ovocia úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) je enokartični računalnik. Senzorje in aktuatorje lahko dodate z uporabo širokega nabora naprav in ekosistemov, za te lekcije pa bomo uporabili strojni ekosistem, imenovan [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Raspberry Pi boste programirali in dostopali do Grove senzorjev z uporabo Pythona.
+Naprava [Raspberry Pi](https://raspberrypi.org) je enoploščni računalnik. Dodate mu lahko senzorje in aktuatorje z uporabo najrazličnejših naprav in ekosistemov; v teh lekcijah bomo uporabljali strojni ekosistem, imenovan [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Raspberry Pi boste programirali in do senzorjev Grove dostopali z uporabo Pythona.
 
 ![Raspberry Pi 4](../../../../../translated_images/sl/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Nastavitev
 
-Če uporabljate Raspberry Pi kot svojo IoT strojno opremo, imate dve možnosti - lahko opravite vse te lekcije in programirate neposredno na Pi-ju ali pa se povežete na "brezglavi" Pi in programirate iz svojega računalnika.
+Če kot strojno opremo za IoT uporabljate Raspberry Pi, imate dve možnosti – lahko predelate vse te lekcije in pišete kodo neposredno na Pi ali pa se na Pi brez zaslona povežete na daljavo in pišete kodo v svojem računalniku.
 
-Preden začnete, morate na svoj Pi priključiti Grove Base Hat.
+Preden začnete, morate na Pi priključiti tudi Grove Base Hat.
 
-### Naloga - nastavitev
+### Naloga – nastavitev
 
-Namestite Grove Base Hat na svoj Pi in konfigurirajte Pi.
+Namestite Grove Base Hat na Pi in ga konfigurirajte
 
-1. Povežite Grove Base Hat z vašim Pi-jem. Priključek na hatu se prilega vsem GPIO pinom na Pi-ju, tako da zdrsne čez pine in se trdno usede na osnovo. Hat pokrije Pi.
+1. Priključite Grove Base Hat na Pi. Priključek na ploščici se prilega vsem priključkom GPIO na Pi; potisnite ga povsem navzdol po priključkih, da se trdno namesti na osnovno ploščo. Namestite ga na Pi, tako da ga prekrije.
 
-    ![Namestitev Grove Hata](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Nameščanje ploščice Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Odločite se, kako želite programirati svoj Pi, in pojdite na ustrezen razdelek spodaj:
+1. Odločite se, kako želite programirati Pi, in nadaljujte z ustreznim spodnjim razdelkom:
 
-    * [Delo neposredno na vašem Pi-ju](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Oddaljen dostop za programiranje Pi-ja](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Delajte neposredno na Pi](#work-directly-on-your-pi)
+    * [Oddaljeni dostop za programiranje Pi](#remote-access-to-code-the-pi)
 
-### Delo neposredno na vašem Pi-ju
+### Delajte neposredno na Pi
 
-Če želite delati neposredno na svojem Pi-ju, lahko uporabite namizno različico Raspberry Pi OS in namestite vsa potrebna orodja.
+Če želite delati neposredno na Pi, lahko uporabite namizno različico Raspberry Pi OS in namestite vsa potrebna orodja.
 
-#### Naloga - delo neposredno na vašem Pi-ju
+#### Naloga – delo neposredno na Pi
 
-Pripravite svoj Pi za razvoj.
+Nastavite Pi za razvoj.
 
-1. Sledite navodilom v [vodniku za nastavitev Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up), da nastavite svoj Pi, ga povežete s tipkovnico/miško/monitorjem, povežete na WiFi ali ethernet omrežje in posodobite programsko opremo.
+1. Sledite navodilom v [vodniku za nastavitev Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) za nastavitev Pi, priklop tipkovnice,/miške/in monitorja, povezavo z omrežjem Wi-Fi ali ethernet ter posodobitev programske opreme.
 
-Za programiranje Pi-ja z uporabo Grove senzorjev in aktuatorjev boste morali namestiti urejevalnik za pisanje kode za naprave ter različne knjižnice in orodja za interakcijo z Grove strojno opremo.
+Če želite Pi programirati z uporabo senzorjev in aktuatorjev Grove, boste morali namestiti urejevalnik za pisanje kode naprave ter različne knjižnice in orodja za interakcijo s strojno opremo Grove.
 
-1. Ko se vaš Pi ponovno zažene, zaženite Terminal s klikom na ikono **Terminal** v zgornji menijski vrstici ali izberite *Menu -> Accessories -> Terminal*.
+1. Ko se Pi znova zažene, zaženite Terminal s klikom na ikono **Terminal** v zgornji menijski vrstici ali pa izberite *Meni –> Pripomočki –> Terminal*
 
-1. Zaženite naslednji ukaz, da zagotovite, da sta OS in nameščena programska oprema posodobljena:
+1. Zaženite naslednji ukaz, da zagotovite, da sta operacijski sistem in nameščena programska oprema posodobljena:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Zaženite naslednje ukaze za namestitev vseh potrebnih knjižnic za Grove strojno opremo:
+1. Zaženite naslednje ukaze, da namestite vse potrebne knjižnice za strojno opremo Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,93 +55,93 @@ Za programiranje Pi-ja z uporabo Grove senzorjev in aktuatorjev boste morali nam
     sudo raspi-config nonint do_i2c 0
     ```
 
-    To se začne z namestitvijo Git-a in Pipa za namestitev Python paketov.
+    Najprej namestite Git in Pip za nameščanje paketov Python.
 
-    Ena od močnih lastnosti Pythona je možnost namestitve [Pip paketov](https://pypi.org) - to so paketi kode, ki so jih napisali drugi in objavili na internetu. Pip paket lahko namestite na svoj računalnik z enim ukazom in nato uporabite ta paket v svoji kodi.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python pakete je treba namestiti iz izvorne kode. Ti ukazi bodo klonirali repozitorij, ki vsebuje izvorno kodo za ta paket, nato pa ga lokalno namestili.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Privzeto, ko namestite paket, je ta na voljo povsod na vašem računalniku, kar lahko povzroči težave z različicami paketov - na primer ena aplikacija je odvisna od ene različice paketa, ki se zlomi, ko namestite novo različico za drugo aplikacijo. Da bi se izognili tej težavi, lahko uporabite [Python virtualno okolje](https://docs.python.org/3/library/venv.html), kar je v bistvu kopija Pythona v namenski mapi, in ko namestite Pip pakete, se ti namestijo samo v to mapo. Na svojem Pi-ju ne boste uporabljali virtualnih okolij. Namestitveni skript za Grove knjižnice jih namesti globalno, zato bi morali za uporabo virtualnega okolja nastaviti virtualno okolje in nato ročno ponovno namestiti Grove knjižnice znotraj tega okolja. Lažje je preprosto uporabljati globalne pakete, še posebej, ker veliko razvijalcev za vsak projekt ponovno naloži čisto SD kartico.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Na koncu to omogoči I<sup>2</sup>C vmesnik.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Ponovno zaženite Pi bodisi z uporabo menija bodisi z zagonom naslednjega ukaza v Terminalu:
+1. Znova zaženite Pi prek menija ali pa v Terminalu zaženite naslednji ukaz:
 
     ```sh
     sudo reboot
     ```
 
-1. Ko se Pi ponovno zažene, ponovno zaženite Terminal in zaženite naslednji ukaz za namestitev [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - to je urejevalnik, ki ga boste uporabljali za pisanje kode za naprave v Pythonu.
+1. Ko se Pi znova zažene, znova zaženite Terminal in za namestitev zaženite naslednji ukaz [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) – to je urejevalnik, v katerem boste pisali kodo naprave v Pythonu.
 
     ```sh
     sudo apt install code
     ```
 
-    Ko je to nameščeno, bo VS Code na voljo v zgornjem meniju.
+    Po namestitvi bo VS Code na voljo v zgornjem meniju.
 
-    > 💁 Lahko uporabite katerikoli Python IDE ali urejevalnik za te lekcije, če imate raje drugo orodje, vendar bodo navodila v lekcijah temeljila na uporabi VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Namestite Pylance. To je razširitev za VS Code, ki zagotavlja podporo za Python jezik. Oglejte si [dokumentacijo za razširitev Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) za navodila o namestitvi te razširitve v VS Code.
+1. Namestite Pylance. To je razširitev za VS Code, ki omogoča podporo za jezik Python. Navodila za namestitev te razširitve v VS Code najdete v [dokumentaciji razširitve Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
-### Oddaljen dostop za programiranje Pi-ja
+### Oddaljeni dostop za programiranje Pi
 
-Namesto da programirate neposredno na Pi-ju, lahko ta deluje "brezglavo", torej brez povezave s tipkovnico/miško/monitorjem, in ga konfigurirate ter programirate iz svojega računalnika z uporabo Visual Studio Code.
+Namesto neposrednega programiranja na Pi lahko Pi deluje brez zaslona, torej brez priključene tipkovnice,/miške/in monitorja; konfigurirate in programirate ga lahko v svojem računalniku z uporabo Visual Studio Code.
 
-#### Nastavitev Pi OS
+#### Nastavitev sistema Pi OS
 
-Za oddaljeno programiranje mora biti Pi OS nameščen na SD kartici.
+Za oddaljeno programiranje mora biti sistem Pi OS nameščen na kartici SD.
 
-##### Naloga - nastavitev Pi OS
+##### Naloga – nastavitev sistema Pi OS
 
-Nastavite brezglavi Pi OS.
+Nastavite sistem Pi OS za delovanje brez zaslona.
 
-1. Prenesite **Raspberry Pi Imager** s [strani z Raspberry Pi OS programsko opremo](https://www.raspberrypi.org/software/) in ga namestite.
+1. Prenesite **Raspberry Pi Imager** s strani [programske opreme Raspberry Pi OS](https://www.raspberrypi.org/software/) in ga namestite
 
-1. Vstavite SD kartico v računalnik, po potrebi uporabite adapter.
+1. Vstavite kartico SD v računalnik; po potrebi uporabite adapter
 
-1. Zaženite Raspberry Pi Imager.
+1. Zaženite Raspberry Pi Imager
 
-1. V Raspberry Pi Imagerju izberite gumb **CHOOSE OS**, nato izberite *Raspberry Pi OS (Other)*, sledi *Raspberry Pi OS Lite (32-bit)*.
+1. V programu Raspberry Pi Imager izberite gumb **CHOOSE OS** in nato izberite *Raspberry Pi OS (Drugo)*, ter nato *Raspberry Pi OS Lite (32-bitni)*
 
-    ![Raspberry Pi Imager z izbranim Raspberry Pi OS Lite](../../../../../translated_images/sl/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager z izbranim sistemom Raspberry Pi OS Lite](../../../../../translated_images/sl/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite je različica Raspberry Pi OS brez namiznega uporabniškega vmesnika ali orodij na osnovi uporabniškega vmesnika. Ta niso potrebna za brezglavi Pi, kar naredi namestitev manjšo in hitrejši zagon.
+    > 💁 Raspberry Pi OS Lite je različica sistema Raspberry Pi OS brez namiznega uporabniškega vmesnika in orodij z grafičnim uporabniškim vmesnikom. Ta niso potrebna za Pi brez zaslona, zato je namestitev manjša, zagon pa hitrejši.
 
-1. Izberite gumb **CHOOSE STORAGE**, nato izberite svojo SD kartico.
+1. Izberite gumb **CHOOSE STORAGE** in nato izberite kartico SD
 
-1. Zaženite **Napredne možnosti** s pritiskom na `Ctrl+Shift+X`. Te možnosti omogočajo nekaj predkonfiguracije Raspberry Pi OS, preden je zapisana na SD kartico.
+1. Zaženite **Advanced Options** s pritiskom na `Ctrl+Shift+X`. Te možnosti omogočajo, da pred zapisom sistema Raspberry Pi OS na kartico SD vnaprej konfigurirate nekatere nastavitve.
 
-    1. Označite potrditveno polje **Enable SSH** in nastavite geslo za uporabnika `pi`. To je geslo, ki ga boste uporabili za prijavo na Pi kasneje.
+    1. Označite potrditveno polje **Enable SSH** in nastavite geslo za `pi` uporabnika. To geslo boste pozneje uporabili za prijavo v Pi.
 
-    1. Če načrtujete povezavo s Pi-jem prek WiFi, označite potrditveno polje **Configure WiFi** in vnesite svoj WiFi SSID in geslo ter izberite svojo WiFi državo. Tega vam ni treba storiti, če boste uporabljali ethernet kabel. Prepričajte se, da je omrežje, na katerega se povežete, isto kot omrežje vašega računalnika.
+    1. Če se nameravate povezati s Pi prek omrežja Wi-Fi, označite potrditveno polje **Configure WiFi** in vnesite SSID in geslo omrežja Wi-Fi ter izberite državo. Tega vam ni treba storiti, če boste uporabili ethernetni kabel. Prepričajte se, da je omrežje, s katerim se povezujete, isto kot omrežje, v katerem je vaš računalnik.
 
-    1. Označite potrditveno polje **Set locale settings** in nastavite svojo državo in časovni pas.
+    1. Označite potrditveno polje **Set locale settings** ter nastavite državo in časovni pas
 
-    1. Izberite gumb **SAVE**.
+    1. Izberite gumb **SAVE** button
 
-1. Izberite gumb **WRITE**, da zapišete OS na SD kartico. Če uporabljate macOS, boste morali vnesti svoje geslo, saj orodje za zapisovanje diskovnih slik potrebuje privilegiran dostop.
+1. Izberite gumb **WRITE** za zapis sistema na kartico SD. Če uporabljate macOS, boste morali vnesti geslo, saj orodje za zapisovanje slik diskov potrebuje privilegiran dostop.
 
-OS bo zapisan na SD kartico, in ko bo končano, bo kartica izločena iz sistema, vi pa boste obveščeni. Odstranite SD kartico iz računalnika, jo vstavite v Pi, vklopite Pi in počakajte približno 2 minuti, da se pravilno zažene.
+Sistem bo zapisan na kartico SD. Ko bo postopek končan, bo operacijski sistem kartico izvrgel in prikazalo se bo obvestilo. Odstranite kartico SD iz računalnika, jo vstavite v Pi, vklopite Pi in počakajte približno 2 minuti, da se pravilno zažene.
 
-#### Povezava s Pi-jem
+#### Povezava s Pi
 
-Naslednji korak je oddaljen dostop do Pi-ja. To lahko storite z uporabo `ssh`, ki je na voljo na macOS, Linux in novejših različicah Windows.
+Naslednji korak je oddaljeni dostop do Pi. To lahko storite z uporabo `ssh`, ki je na voljo v sistemih macOS, Linux in novejših različicah sistema Windows.
 
-##### Naloga - povezava s Pi-jem
+##### Naloga – povezava s Pi
 
-Oddaljeno dostopajte do Pi-ja.
+Vzpostavite oddaljeni dostop do Pi.
 
-1. Zaženite Terminal ali Command Prompt in vnesite naslednji ukaz za povezavo s Pi-jem:
+1. Zaženite Terminal ali ukazno vrstico in vnesite naslednji ukaz za povezavo s Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Če uporabljate Windows v starejši različici, ki nima nameščenega `ssh`, lahko uporabite OpenSSH. Navodila za namestitev najdete v [dokumentaciji za namestitev OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Če uporabljate starejšo različico sistema Windows, v kateri ni nameščen `ssh` , lahko uporabite OpenSSH. Navodila za namestitev najdete v [dokumentaciji za namestitev OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. To bi vas moralo povezati s Pi-jem in vas vprašati za geslo.
+1. S tem bi se morali povezati s Pi, nato pa boste morali vnesti geslo.
 
-    Možnost iskanja računalnikov v vašem omrežju z uporabo `<hostname>.local` je dokaj nova funkcija v Linuxu in Windows. Če uporabljate Linux ali Windows in dobite napake o tem, da gostitelja ni mogoče najti, boste morali namestiti dodatno programsko opremo za omogočanje ZeroConf omrežja (ki ga Apple imenuje Bonjour):
+    Iskanje računalnikov v omrežju z uporabo `<hostname>.local` je v Linuxu in Windowsu na voljo šele razmeroma kratek čas. Če uporabljate Linux ali Windows in se prikažejo napake, da gostitelja ni mogoče najti, boste morali namestiti dodatno programsko opremo za omogočanje omrežja ZeroConf (ki ga Apple imenuje tudi Bonjour):
 
     1. Če uporabljate Linux, namestite Avahi z naslednjim ukazom:
 
@@ -149,29 +149,29 @@ Oddaljeno dostopajte do Pi-ja.
         sudo apt-get install avahi-daemon
         ```
 
-    1. Če uporabljate Windows, je najlažji način za omogočanje ZeroConf namestitev [Bonjour Print Services za Windows](http://support.apple.com/kb/DL999). Lahko pa namestite tudi [iTunes za Windows](https://www.apple.com/itunes/download/), da dobite novejšo različico pripomočka (ki ni na voljo samostojno).
+    1. Če uporabljate Windows, ZeroConf najlažje omogočite tako, da namestite [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Namestite lahko tudi [iTunes for Windows](https://www.apple.com/itunes/download/) in tako pridobite novejšo različico orodja (ki ni na voljo samostojno).
 
-    > 💁 Če se ne morete povezati z uporabo `raspberrypi.local`, lahko uporabite IP naslov vašega Pi-ja. Oglejte si [dokumentacijo o IP naslovu Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) za navodila o številnih načinih pridobivanja IP naslova.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Vnesite geslo, ki ste ga nastavili v Naprednih možnostih Raspberry Pi Imagerja.
+1. Vnesite geslo, ki ste ga nastavili v naprednih možnostih Raspberry Pi Imager
 
-#### Konfiguracija programske opreme na Pi-ju
+#### Konfiguracija programske opreme na Pi
 
-Ko ste povezani s Pi-jem, morate zagotoviti, da je OS posodobljen, in namestiti različne knjižnice ter orodja za interakcijo z Grove strojno opremo.
+Ko se povežete s Pi, morate zagotoviti, da je operacijski sistem posodobljen, ter namestiti različne knjižnice in orodja za interakcijo s strojno opremo Grove.
 
-##### Naloga - konfiguracija programske opreme na Pi-ju
+##### Naloga – konfiguracija programske opreme na Pi
 
-Konfigurirajte nameščeno programsko opremo na Pi-ju in namestite Grove knjižnice.
+Konfigurirajte nameščeno programsko opremo Pi in namestite knjižnice Grove.
 
-1. Iz vaše `ssh` seje zaženite naslednji ukaz za posodobitev in nato ponovno zaženite Pi:
+1. V svoji seji `ssh` zaženite naslednji ukaz, da posodobite in nato znova zaženete Pi:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi bo posodobljen in ponovno zagnan. `ssh` seja se bo končala, ko se Pi ponovno zažene, zato počakajte približno 30 sekund in se nato ponovno povežite.
+    Pi bo posodobljen in znova zagnan. Seja `ssh` se bo končala, ko se Pi znova zažene, zato počakajte približno 30 sekund in se nato znova povežite.
 
-1. Iz ponovno povezane `ssh` seje zaženite naslednje ukaze za namestitev vseh potrebnih knjižnic za Grove strojno opremo:
+1. V znova vzpostavljeni seji `ssh` zaženite naslednje ukaze, da namestite vse potrebne knjižnice za strojno opremo Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ Konfigurirajte nameščeno programsko opremo na Pi-ju in namestite Grove knjižn
     sudo raspi-config nonint do_i2c 0
     ```
 
-    To se začne z namestitvijo Git-a in Pipa za namestitev Python paketov.
+    Najprej namestite Git in Pip za nameščanje paketov Python.
 
-    Ena od močnih lastnosti Pythona je možnost namestitve [Pip paketov](https://pypi.org) - to so paketi kode, ki so jih napisali drugi in objavili na internetu. Pip paket lahko namestite na svoj računalnik z enim ukazom in nato uporabite ta paket v svoji kodi.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python pakete je treba namestiti iz izvorne kode. Ti ukazi bodo klonirali repozitorij, ki vsebuje izvorno kodo za ta paket, nato pa ga lokalno namestili.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Privzeto, ko namestite paket, je ta na voljo povsod na vašem računalniku, kar lahko povzroči težave z različicami paketov - na primer ena aplikacija je odvisna od ene različice paketa, ki se zlomi, ko namestite novo različico za drugo aplikacijo. Da bi se izognili tej težavi, lahko uporabite [Python virtualno okolje](https://docs.python.org/3/library/venv.html), kar je v bistvu kopija Pythona v namenski mapi, in ko namestite Pip pakete, se ti namestijo samo v to mapo. Na svojem Pi-ju ne boste uporabljali virtualnih okolij. Namestitveni skript za Grove knjižnice jih namesti globalno, zato bi morali za uporabo virtualnega okolja nastaviti virtualno okolje in nato ročno ponovno namestiti Grove knjižnice znotraj tega okolja. Lažje je preprosto uporabljati globalne pakete, še posebej, ker veliko razvijalcev za vsak projekt ponovno naloži čisto SD kartico.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Na koncu to omogoči I<sup>2</sup>C vmesnik.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Ponovno zaženite Pi z zagonom naslednjega ukaza:
+1. Znova zaženite Pi z naslednjim ukazom:
 
     ```sh
     sudo reboot
     ```
 
-    `ssh` seja se bo končala, ko se Pi ponovno zažene. Ponovna povezava ni potrebna.
+    Seja `ssh` se bo končala, ko se Pi znova zažene. Ni se vam treba znova povezati.
 
-#### Konfiguracija VS Code za oddaljen dostop
+#### Konfiguracija VS Code za oddaljeni dostop
 
-Ko je Pi konfiguriran, se lahko povežete z njim z uporabo Visual Studio Code (VS Code) iz vašega računalnika - to je brezplačen urejevalnik besedila za razvijalce, ki ga boste uporabljali za pisanje kode za naprave v Pythonu.
+Ko je Pi konfiguriran, se lahko z njim povežete z uporabo programa Visual Studio Code (VS Code) v svojem računalniku – to je brezplačen urejevalnik besedila za razvijalce, v katerem boste pisali kodo naprave v Pythonu.
 
-##### Naloga - konfiguracija VS Code za oddaljen dostop
+##### Naloga – konfiguracija VS Code za oddaljeni dostop
 
-Namestite potrebno programsko opremo in se oddaljeno povežite s svojim Pi-jem.
+Namestite potrebno programsko opremo in vzpostavite oddaljeno povezavo s Pi.
 
-1. Namestite VS Code na svoj računalnik, tako da sledite [dokumentaciji za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Namestite VS Code v računalnik po navodilih v [dokumentaciji za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Sledite navodilom v [dokumentaciji za oddaljeni razvoj z uporabo SSH v VS Code](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), da namestite potrebne komponente.
+1. Sledite navodilom v [dokumentaciji za oddaljeni razvoj z VS Code prek SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) za namestitev potrebnih komponent
 
-1. Po istih navodilih povežite VS Code s Pi-jem.
+1. Po enakih navodilih povežite VS Code s Pi
 
-1. Ko ste povezani, sledite [navodilom za upravljanje razširitev](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn), da oddaljeno namestite razširitev [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) na Pi.
+1. Po vzpostavitvi povezave sledite navodilom za [upravljanje razširitev](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) in namestite razširitev [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) na Pi na daljavo
 
-## Hello world
-Običajno je, da ob začetku učenja novega programskega jezika ali tehnologije ustvarite aplikacijo 'Hello World' – majhno aplikacijo, ki izpiše nekaj podobnega kot besedilo `"Hello World"`, da preverite, ali so vsa orodja pravilno nastavljena.
+## Pozdravljen, svet
 
-Aplikacija Hello World za Pi bo zagotovila, da imate pravilno nameščena Python in Visual Studio Code.
+Ob začetku učenja novega programskega jezika ali tehnologije je običajno ustvariti aplikacijo »Pozdravljen, svet« – majhno aplikacijo, ki izpiše nekaj takega kot besedilo `"Hello World"` , s čimer pokaže, da so vsa orodja pravilno konfigurirana.
 
-Ta aplikacija bo v mapi z imenom `nightlight`, ki jo boste kasneje v tej nalogi ponovno uporabili z drugačno kodo za izdelavo aplikacije nočne lučke.
+Aplikacija Pozdravljen, svet za Pi bo zagotovila, da sta Python in Visual Studio Code pravilno nameščena.
 
-### Naloga - hello world
+Ta aplikacija bo v mapi z imenom `nightlight`, ki jo boste v poznejših delih te naloge znova uporabili z drugačno kodo za izdelavo nočne lučke.
 
-Ustvarite aplikacijo Hello World.
+### Naloga – pozdravljen, svet
 
-1. Zaženite VS Code, bodisi neposredno na Pi-ju ali na svojem računalniku, povezanem s Pi-jem prek razširitve Remote SSH.
+Ustvarite aplikacijo Pozdravljen, svet.
 
-1. Odprite terminal v VS Code tako, da izberete *Terminal -> New Terminal* ali pritisnete `` CTRL+` ``. Terminal se bo odprl v domačem imeniku uporabnika `pi`.
+1. Zaženite VS Code neposredno na Pi ali pa v računalniku, povezanem s Pi prek razširitve Remote SSH
 
-1. Zaženite naslednje ukaze, da ustvarite mapo za svojo kodo in v tej mapi ustvarite Python datoteko z imenom `app.py`:
+1. Zaženite terminal VS Code tako, da izberete *Terminal –> New Terminal ali pritisnete `` CTRL+` ``. Odprl se bo v `pi` domačem imeniku uporabnika.
+
+1. Za ustvarjanje imenika za svojo kodo in datoteke Python z imenom zaženite naslednje ukaze `app.py` v tem imeniku:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@ Ustvarite aplikacijo Hello World.
     touch app.py
     ```
 
-1. Odprite to mapo v VS Code tako, da izberete *File -> Open...* in izberete mapo *nightlight*, nato kliknite **OK**.
+1. Odprite to mapo v VS Code tako, da izberete *Datoteka –> Odpri...* in izberete mapo *nightlight* , nato pa izberite **V redu**
 
-    ![Pogovorno okno za odpiranje v VS Code, ki prikazuje mapo nightlight](../../../../../translated_images/sl/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![Pogovorno okno za odpiranje datotek v VS Code, ki prikazuje mapo nightlight](../../../../../translated_images/sl/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Odprite datoteko `app.py` iz raziskovalca v VS Code in dodajte naslednjo kodo:
+1. Odprite datoteko `app.py` v raziskovalcu VS Code in dodajte naslednjo kodo:
 
     ```python
     print('Hello World!')
     ```
 
-    Funkcija `print` izpiše vse, kar ji posredujete, v konzolo.
+    Funkcija `print` izpiše v konzolo vse, kar ji posredujete.
 
-1. V terminalu VS Code zaženite naslednji ukaz, da zaženete svojo Python aplikacijo:
+1. V terminalu VS Code zaženite naslednji ukaz, da zaženete aplikacijo Python:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Morda boste morali izrecno poklicati `python3`, da zaženete to kodo, če imate nameščen Python 2 poleg Pythona 3 (zadnje različice). Če imate nameščen Python 2, bo ukaz `python` uporabil Python 2 namesto Pythona 3. Privzeto imajo najnovejše različice Raspberry Pi OS nameščen samo Python 3.
+    > 💁 Morda boste morali za zagon te kode izrecno poklicati `python3` , če imate poleg Pythona 3 nameščen tudi Python 2 (najnovejšo različico). Če imate nameščen Python2, bo klic `python` uporabil Python 2 namesto Pythona 3. Privzeto je v najnovejših različicah sistema Raspberry Pi OS nameščen samo Python 3.
 
-    V terminalu se bo prikazal naslednji izpis:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 To kodo lahko najdete v mapi [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> To kodo najdete v mapi [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) .
 
-😀 Vaš program 'Hello World' je bil uspešen!
+😀 Vaš program »Hello World« je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

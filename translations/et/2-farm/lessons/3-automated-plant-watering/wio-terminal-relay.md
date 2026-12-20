@@ -1,52 +1,52 @@
-# Juhtige releed - Wio Terminal
+# Relee juhtimine – Wio Terminal
 
-Selles õppetunni osas lisate Wio Terminalile relee lisaks mulla niiskuse andurile ja juhite seda mulla niiskustaseme põhjal.
+Selles õppetunni osas lisad Wio Terminalile lisaks mulla niiskusandurile ka relee ja juhid seda mulla niiskustaseme põhjal.
 
 ## Riistvara
 
-Wio Terminal vajab releed.
+Wio Terminali jaoks on vaja releed.
 
-Relee, mida kasutate, on [Grove relee](https://www.seeedstudio.com/Grove-Relay.html), tavaliselt avatud relee (see tähendab, et väljundring on avatud või lahti ühendatud, kui releele signaali ei saadeta), mis suudab käsitleda kuni 250V ja 10A väljundringi.
+Kasutatav relee on [Grove'i relee](https://www.seeedstudio.com/Grove-Relay.html), tavaliselt avatud relee (ehk väljundahel on avatud või ühendamata, kui releele signaali ei saadeta) ja see saab hakkama väljundahelatega kuni 250 V ja 10 A.
 
-See on digitaalne ajam, mis ühendatakse Wio Terminali digitaalsete pistikutega. Kombineeritud analoog/digitaalne port on juba mulla niiskuse anduriga kasutusel, seega ühendatakse see teise pordiga, mis on kombineeritud I<sub>2</sub>C ja digitaalne port.
+See on digitaalne täitur, seega ühendatakse see Wio Terminali digitaalviikude külge. Kombineeritud analoog-/digitaalport on juba mulla niiskusanduri kasutuses, seega ühendatakse see teise porti, mis on kombineeritud I<sub>2</sub>C- ja digitaalport.
 
-### Ühendage relee
+### Relee ühendamine
 
-Grove relee saab ühendada Wio Terminali digitaalse pordiga.
+Grove'i relee saab ühendada Wio Terminali digitaalporti.
 
 #### Ülesanne
 
-Ühendage relee.
+Ühenda relee.
 
-![Grove relee](../../../../../translated_images/et/grove-relay.d426958ca210fbd0.webp)
+![Grove'i relee](../../../../../translated_images/et/grove-relay.d426958ca210fbd0.webp)
 
-1. Sisestage Grove kaabli üks ots relee pistikusse. See läheb sisse ainult ühel viisil.
+1. Sisesta Grove'i kaabli üks ots relee pessa. Seda saab sisestada ainult ühtpidi.
 
-1. Kui Wio Terminal on arvutist või muust toiteallikast lahti ühendatud, ühendage Grove kaabli teine ots Wio Terminali vasakpoolse Grove pistikuga, vaadates ekraani. Jätke mulla niiskuse andur ühendatuks parempoolse pistikuga.
+1. Kui Wio Terminal pole arvuti ega muu toiteallikaga ühendatud, ühenda Grove'i kaabli teine ots Wio Terminali vasakpoolsesse Grove'i pessa, kui vaatad ekraani. Jäta mulla niiskusandur parempoolsesse pessa ühendatuks.
 
-![Grove relee ühendatud vasakpoolse pistikuga ja mulla niiskuse andur ühendatud parempoolse pistikuga](../../../../../translated_images/et/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Grove'i relee ühendatuna vasakpoolsesse pessa ja mulla niiskusandur parempoolsesse pessa](../../../../../translated_images/et/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Sisestage mulla niiskuse andur mulda, kui see pole juba eelmisest õppetunnist seal.
+1. Torka mulla niiskusandur mulda, kui see pole juba eelmisest õppetunnist alates mullas.
 
-## Programmeerige relee
+## Relee programmeerimine
 
-Nüüd saab Wio Terminali programmeerida kasutama ühendatud releed.
+Nüüd saab Wio Terminali programmeerida ühendatud releed kasutama.
 
 ### Ülesanne
 
-Programmeeri seade.
+Programmi seade.
 
-1. Avage VS Code'is eelmise õppetunni projekt `soil-moisture-sensor`, kui see pole juba avatud. Lisate sellele projektile.
+1. Ava `soil-moisture-sensor` eelmise õppetunni projekt VS Code'is, kui see pole juba avatud. Lisad sellele projektile täiendusi.
 
-2. Selle ajami jaoks pole eraldi teeki - see on digitaalne ajam, mida juhitakse kõrge või madala signaaliga. Selle sisselülitamiseks saadate pordile kõrge signaali (3.3V), väljalülitamiseks madala signaali (0V). Seda saab teha sisseehitatud Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funktsiooni abil. Lisage `setup` funktsiooni lõppu järgmine kood, et seadistada kombineeritud I<sub>2</sub>C/digitaalne port väljundpordiks, mis saadab releele pinget:
+2. Selle täituri jaoks pole teeki – see on digitaalne täitur, mida juhitakse kõrge või madala signaaliga. Selle sisselülitamiseks saada viigule kõrge signaal (3,3 V), väljalülitamiseks saada madal signaal (0 V). Seda saad teha sisseehitatud Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funktsiooni abil. Alusta sellega, et lisad järgmise koodi `setup` funktsiooni lõppu, et seadistada kombineeritud I<sub>2</sub>C/digitaalport väljundviiguks, mis saadab releele pinge:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` on kombineeritud I<sub>2</sub>C/digitaalse pordi number.
+    `PIN_WIRE_SCL` on kombineeritud I<sub>2</sub>C/digitaalpordi pordinumber.
 
-1. Relee töö testimiseks lisage `loop` funktsiooni lõppu, pärast viimast `delay`, järgmine kood:
+1. Relee töö kontrollimiseks lisa järgmine kood `loop` funktsiooni, viimase `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Programmeeri seade.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Kood saadab releega ühendatud pordile kõrge signaali, et see sisse lülitada, ootab 500ms (pool sekundit), seejärel saadab madala signaali, et relee välja lülitada.
+    Kood kirjutab relee sisselülitamiseks viigule, millega relee on ühendatud, kõrge signaali ja ootab 500 ms (pool sekundit), seejärel kirjutab relee väljalülitamiseks madala signaali.
 
-1. Koostage ja laadige kood Wio Terminalile.
+1. Koosta kood ja laadi see Wio Terminali üles.
 
-1. Kui kood on üles laaditud, lülitub relee sisse ja välja iga 10 sekundi järel, poolsekundilise viivitusega sisse- ja väljalülitamise vahel. Kuulete relee klõpsu sisse ja välja lülitamisel. Grove plaadil olev LED süttib, kui relee on sees, ja kustub, kui relee on väljas.
+1. Pärast üleslaadimist lülitub relee iga 10 sekundi järel sisse ja välja, sisse- ja väljalülitamise vahel on poole sekundi pikkune viivitus. Kuulete relee klõpsatust, kui see sisse ja seejärel välja lülitub. Grove'i plaadil süttib LED, kui relee on sisse lülitatud, ja kustub, kui relee on välja lülitatud.
 
-    ![Relee sisse- ja väljalülitamine](../../../../../images/relay-turn-on-off.gif)
+    ![Relee sisse- ja väljalülitumine](../../../../../images/relay-turn-on-off.gif)
 
-## Juhtige releed mulla niiskuse põhjal
+## Relee juhtimine mulla niiskuse põhjal
 
 Nüüd, kui relee töötab, saab seda juhtida mulla niiskuse näitude põhjal.
 
 ### Ülesanne
 
-Juhtige releed.
+Juhi releed.
 
-1. Kustutage 3 rida koodi, mille lisasite relee testimiseks. Asendage need järgmise koodiga:
+1. Kustuta relee testimiseks lisatud 3 koodirida. Asenda need järgmise koodiga:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Juhtige releed.
     }
     ```
 
-    See kood kontrollib mulla niiskuse taset mulla niiskuse andurist. Kui see on üle 450, lülitab see relee sisse, ja kui see langeb alla 450, lülitab relee välja.
+    See kood kontrollib mulla niiskusandurilt mulla niiskustaset. Kui näit on üle 450, lülitab see relee sisse; kui näit langeb alla 450, lülitab see relee välja.
 
-    > 💁 Tuletame meelde, et mahtuvuslik mulla niiskuse andur loeb: mida madalam on mulla niiskuse tase, seda rohkem niiskust on mullas ja vastupidi.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Koostage ja laadige kood Wio Terminalile.
+1. Koosta kood ja laadi see Wio Terminali üles.
 
-1. Jälgige seadet seeria monitori kaudu. Näete, kuidas relee lülitub sisse või välja sõltuvalt mulla niiskuse tasemest. Proovige kuivas mullas, seejärel lisage vett.
+1. Jälgi seadet jadamonitori kaudu. Näed, kuidas relee mulla niiskustasemest sõltuvalt sisse või välja lülitub. Proovi kuivas mullas ja lisa seejärel vett.
 
     ```output
     Soil Moisture: 638
@@ -102,11 +102,13 @@ Juhtige releed.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Selle koodi leiate kaustast [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 Selle koodi leiad kaustast [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Teie mulla niiskuse anduriga relee juhtimise programm oli edukas!
+😀 Sinu programm, mis juhib releed mulla niiskusanduriga, töötab edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

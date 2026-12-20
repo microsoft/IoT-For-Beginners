@@ -1,10 +1,10 @@
-# Ovládejte svůj noční světlo přes internet - Wio Terminal
+# Ovládejte noční světlo přes internet – Wio Terminal
 
-V této části lekce se naučíte, jak se přihlásit k odběru příkazů zasílaných z MQTT brokeru do vašeho Wio Terminalu.
+V této části lekce se přihlásíte k odběru příkazů odeslaných z MQTT brokeru do zařízení Wio Terminal.
 
 ## Přihlášení k odběru příkazů
 
-Dalším krokem je přihlásit se k odběru příkazů zasílaných z MQTT brokeru a reagovat na ně.
+Dalším krokem je přihlásit se k odběru příkazů odeslaných z MQTT brokeru a reagovat na ně.
 
 ### Úkol
 
@@ -12,21 +12,21 @@ Přihlaste se k odběru příkazů.
 
 1. Otevřete projekt nočního světla ve VS Code.
 
-1. Přidejte následující kód na konec souboru `config.h`, abyste definovali název tématu pro příkazy:
+1. Přidejte následující kód na konec souboru `config.h` a definujte název tématu pro příkazy:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` je téma, ke kterému se zařízení přihlásí, aby přijímalo příkazy pro LED.
+    Téma `SERVER_COMMAND_TOPIC` je téma, ke kterému se zařízení přihlásí, aby přijímalo příkazy pro LED.
 
-1. Přidejte následující řádek na konec funkce `reconnectMQTTClient`, aby se zařízení přihlásilo k odběru tématu příkazů při opětovném připojení MQTT klienta:
+1. Na konec `reconnectMQTTClient` funkce přidejte následující řádek, abyste se při opětovném připojení klienta MQTT přihlásili k odběru tématu příkazů:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Přidejte následující kód pod funkci `reconnectMQTTClient`.
+1. Přidejte následující kód pod funkci `reconnectMQTTClient` .
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Přihlaste se k odběru příkazů.
     }
     ```
 
-    Tato funkce bude zpětné volání, které MQTT klient zavolá, když obdrží zprávu ze serveru.
+    Tato funkce bude zpětným voláním, které klient MQTT zavolá, když přijme zprávu ze serveru.
 
-    Zpráva je přijímána jako pole 8bitových neznačených celých čísel, takže je třeba ji převést na pole znaků, aby mohla být zpracována jako text.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Zpráva obsahuje JSON dokument, který je dekódován pomocí knihovny ArduinoJson. Vlastnost `led_on` z JSON dokumentu je přečtena a v závislosti na její hodnotě se LED zapne nebo vypne.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Přidejte následující kód do funkce `createMQTTClient`:
+1. Přidejte následující kód do funkce `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Tento kód nastaví `clientCallback` jako zpětné volání, které bude zavoláno, když MQTT broker odešle zprávu.
+    Tento kód nastaví `clientCallback` jako zpětné volání, které se zavolá při přijetí zprávy z MQTT brokeru.
 
-    > 💁 Zpětné volání `clientCallback` je voláno pro všechna témata, ke kterým jste přihlášeni. Pokud později napíšete kód, který poslouchá více témat, můžete získat téma, na které byla zpráva odeslána, z parametru `topic` předaného zpětnému volání.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Nahrajte kód do svého Wio Terminalu a použijte Serial Monitor, abyste viděli úrovně světla odesílané do MQTT brokeru.
+1. Nahrajte kód do zařízení Wio Terminal a pomocí sériového monitoru sledujte hodnoty osvětlení odesílané do MQTT brokeru.
 
-1. Upravte úrovně světla detekované vaším fyzickým nebo virtuálním zařízením. Uvidíte zprávy, které jsou přijímány, a příkazy, které jsou odesílány v terminálu. Také uvidíte, jak se LED zapíná a vypíná v závislosti na úrovni světla.
+1. Upravte hodnoty osvětlení zjišťované vaším fyzickým nebo virtuálním zařízením. V terminálu uvidíte přijímané zprávy a odesílané příkazy. Také uvidíte, jak se LED zapíná a vypíná podle úrovně osvětlení.
 
-> 💁 Tento kód najdete ve složce [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) .
 
-😀 Úspěšně jste naprogramovali své zařízení, aby reagovalo na příkazy z MQTT brokeru.
+😀 Úspěšně jste naprogramovali zařízení tak, aby reagovalo na příkazy z MQTT brokeru.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

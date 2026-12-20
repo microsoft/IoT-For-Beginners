@@ -1,112 +1,113 @@
-# Rakenda oma rakenduse loogika pilve
+# Rakenduse loogika pilve migreerimine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-9.dfe99c8e891f48e1.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-9.dfe99c8e891f48e1.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pilti.
 
-See õppetund oli osa [IoT algajatele: Projekt 2 - Digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) sarjast, mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Juhi oma IoT-seadet serverivaba koodiga](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+See õppetund oli osa sarjast [IoT for Beginners Project 2 - Digital Agriculture](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Eel-loengu viktoriin
+[![Juhi oma IoT-seadet serverita koodi abil](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Eeltest
+
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite, kuidas ühendada oma taime mulla niiskuse jälgimise ja relee juhtimise pilvepõhise IoT-teenusega. Järgmine samm on viia serverikood, mis kontrollib relee ajastust, pilve. Selles õppetunnis õpite, kuidas seda teha serverivabade funktsioonide abil.
+Eelmises õppetunnis õppisite ühendama taimede mullaniiskuse jälgimise ja relee juhtimise pilvepõhise IoT-teenusega. Järgmine samm on relee ajastust juhtiva serverikoodi pilve viimine. Selles õppetunnis saate teada, kuidas seda serverita funktsioonide abil teha.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Mis on serverivaba?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Loo serverivaba rakendus](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Loo IoT Hub sündmuse käivitaja](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Saada otsemeetodi päringud serverivabast koodist](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Paigalda oma serverivaba kood pilve](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Mis on serverita arhitektuur?](#what-is-serverless)
+* [Serverita rakenduse loomine](#create-a-serverless-application)
+* [IoT Hubi sündmusepäästiku loomine](#create-an-iot-hub-event-trigger)
+* [Otsemeetodi päringute saatmine serverita koodist](#send-direct-method-requests-from-serverless-code)
+* [Serverita koodi pilve juurutamine](#deploy-your-serverless-code-to-the-cloud)
 
-## Mis on serverivaba?
+## Mis on serverita arhitektuur?
 
-Serverivaba, või serverivaba arvutus, hõlmab väikeste koodiplokkide loomist, mis töötavad pilves vastuseks erinevatele sündmustele. Kui sündmus toimub, käivitatakse teie kood ja sellele edastatakse sündmuse andmed. Need sündmused võivad pärineda mitmesugustest allikatest, sealhulgas veebipäringutest, järjekorda pandud sõnumitest, andmebaasis tehtud muudatustest või IoT-seadmete poolt IoT-teenusele saadetud sõnumitest.
+Serverita arhitektuur ehk serverita andmetöötlus tähendab väikeste koodiplokkide loomist, mida käitatakse pilves eri tüüpi sündmustele reageerimiseks. Sündmuse toimumisel käivitatakse teie kood ja sellele edastatakse sündmuse andmed. Sündmused võivad olla väga erinevad: näiteks veebipäringud, järjekorda lisatud sõnumid, andmebaasiandmete muudatused või IoT-seadmete IoT-teenusele saadetud sõnumid.
 
-![Sündmused, mis saadetakse IoT-teenusest serverivabasse teenusesse, kus neid töödeldakse samaaegselt mitme funktsiooni poolt](../../../../../translated_images/et/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Sündmused liiguvad IoT-teenusest serverita teenusesse, kus mitu funktsiooni töötleb neid samal ajal](../../../../../translated_images/et/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Kui olete varem kasutanud andmebaasi käivitajaid, võite mõelda sellele kui samale asjale – kood, mis käivitatakse sündmuse, näiteks rea lisamise, korral.
+> 💁 Kui olete varem andmebaasi päästikuid kasutanud, võite mõelda sellest kui samast asjast: kood käivitub sündmuse, näiteks rea lisamise peale.
 
-![Kui palju sündmusi saadetakse korraga, skaleerub serverivaba teenus üles, et neid kõiki samaaegselt töödelda](../../../../../translated_images/et/serverless-scaling.f8c769adf0413fd1.webp)
+![Kui korraga saadetakse palju sündmusi, suurendab serverita teenus võimsust, et töödelda need kõik samal ajal](../../../../../translated_images/et/serverless-scaling.f8c769adf0413fd1.webp)
 
-Teie kood käivitatakse ainult siis, kui sündmus toimub; muul ajal ei hoita teie koodi aktiivsena. Sündmus toimub, teie kood laaditakse ja käivitatakse. See muudab serverivaba mudeli väga skaleeritavaks – kui palju sündmusi toimub korraga, saab pilveteenuse pakkuja käivitada teie funktsiooni nii mitu korda kui vaja, kasutades kõiki saadaolevaid servereid. Selle mudeli miinus on see, et kui teil on vaja jagada teavet sündmuste vahel, peate selle salvestama kuhugi, näiteks andmebaasi, mitte hoidma seda mälus.
+Teie kood käivitatakse ainult sündmuse toimumisel; muul ajal ei hoita seda töös. Sündmus toimub, teie kood laaditakse ja käivitatakse. Seetõttu on serverita lahendus väga hästi skaleeritav: kui korraga toimub palju sündmusi, saab pilveteenuse pakkuja käivitada teie funktsiooni nii mitu korda, kui vaja, korraga kõigis saadaolevates serverites. Puuduseks on see, et kui teil on vaja sündmuste vahel teavet jagada, peate selle mällu salvestamise asemel talletama kuhugi, näiteks andmebaasi.
 
-Teie kood kirjutatakse funktsioonina, mis võtab sündmuse üksikasjad parameetrina. Serverivabade funktsioonide kirjutamiseks saab kasutada mitmesuguseid programmeerimiskeeli.
+Teie kood kirjutatakse funktsioonina, mis saab sündmuse üksikasjad parameetrina. Nende serverita funktsioonide kirjutamiseks saate kasutada mitmesuguseid programmeerimiskeeli.
 
-> 🎓 Serverivaba mudelit nimetatakse ka teenusena pakutavateks funktsioonideks (FaaS), kuna iga sündmuse käivitaja rakendatakse koodis funktsioonina.
+> 🎓 Serverita arhitektuuri nimetatakse ka funktsioonidena pakutavaks teenuseks (FaaS) sest iga sündmusepäästik rakendatakse koodis funktsioonina.
 
-Hoolimata nimest kasutatakse serverivabas mudelis tegelikult servereid. Nimi tuleneb sellest, et arendajana ei pea te muretsema serverite pärast, mis on vajalikud teie koodi käitamiseks; te hoolite ainult sellest, et teie kood käivitatakse sündmuse korral. Pilveteenuse pakkujal on serverivaba *käituskeskkond*, mis haldab serverite, võrgu, salvestusruumi, CPU, mälu ja kõige muu eraldamist, mis on vajalik teie koodi käitamiseks. Selle mudeli puhul ei maksa te serveri eest, kuna serverit pole. Selle asemel maksate aja eest, mil teie kood töötab, ja kasutatud mälu koguse eest.
+Vaatamata nimele kasutab serverita lahendus tegelikult servereid. Nimetus tuleneb sellest, et arendajana ei pea te muretsema koodi käitamiseks vajalike serverite pärast; oluline on vaid see, et teie kood käivitatakse sündmusele reageerimiseks. Pilveteenuse pakkuja serverita *käituskeskkond* haldab serverite eraldamist, võrku, salvestusruumi, protsessorit, mälu ja kõike muud, mida teie koodi käitamiseks vaja läheb. Selle mudeli puhul ei maksa te teenuse eest serveri kaupa, sest serverit pole teie jaoks eraldi. Selle asemel maksate koodi käitamise aja ja kasutatud mälumahu eest.
 
-> 💰 Serverivaba mudel on üks odavamaid viise koodi käitamiseks pilves. Näiteks kirjutamise ajal võimaldab üks pilveteenuse pakkuja kõigil teie serverivabadel funktsioonidel töötada kokku 1 000 000 korda kuus enne, kui nad hakkavad teilt tasu võtma, ja pärast seda maksate 0,20 USA dollarit iga 1 000 000 käivituse eest. Kui teie kood ei tööta, te ei maksa.
+> 💰 Serverita lahendus on üks odavamaid viise koodi pilves käitamiseks. Näiteks lubab üks pilveteenuse pakkuja selle teksti kirjutamise ajal kõigil teie serverita funktsioonidel käivituda kokku 1 000 000 korda kuus, enne kui hakkab tasu küsima; seejärel küsib ta iga 1 000 000 käivitamise eest$0,20 USA dollarit. Kui teie kood ei tööta, ei pea te maksma.
 
-IoT-arendajana on serverivaba mudel ideaalne. Saate kirjutada funktsiooni, mis käivitatakse vastuseks sõnumitele, mis saadetakse mis tahes IoT-seadmest, mis on ühendatud teie pilvepõhise IoT-teenusega. Teie kood käsitleb kõiki saadetud sõnumeid, kuid töötab ainult siis, kui seda vajatakse.
+IoT-arendajana sobib serverita mudel suurepäraselt. Saate kirjutada funktsiooni, mis käivitatakse vastusena sõnumitele, mida saadab mis tahes teie pilves majutatud IoT-teenusega ühendatud IoT-seade. Teie kood töötleb kõik saadetud sõnumid, kuid töötab ainult siis, kui seda vaja on.
 
-✅ Vaadake tagasi koodile, mille kirjutasite serverikoodina, mis kuulas sõnumeid MQTT kaudu. Kuidas võiks see pilves serverivabas mudelis töötada? Kuidas arvate, et koodi tuleks muuta, et toetada serverivaba arvutust?
+✅ Vaadake üle kood, mille kirjutasite serverikoodina, mis kuulab MQTT kaudu saabuvaid sõnumeid. Kuidas saaks seda serverita lahenduse abil pilves käitada? Kuidas tuleks teie arvates koodi serverita andmetöötluse toetamiseks muuta?
 
-> 💁 Serverivaba mudel laieneb ka teistele pilveteenustele, lisaks koodi käitamisele. Näiteks on pilves saadaval serverivabad andmebaasid, mis kasutavad serverivaba hinnastamismudelit, kus maksate päringu või sisestuse eest, tavaliselt hinnastamise alusel, mis põhineb töö mahul, mis on vajalik päringu teenindamiseks. Näiteks ühe rea valimine esmasvõtme alusel maksab vähem kui keeruline operatsioon, mis liidab palju tabeleid ja tagastab tuhandeid ridu.
+> 💁 Serverita mudel laieneb lisaks koodi käitamisele ka muudele pilveteenustele. Näiteks on pilves saadaval serverita andmebaasid, mille puhul maksate andmebaasile tehtud päringute, näiteks päringu või lisamise, eest. Tavaliselt sõltub hind päringu töötlemiseks vajalikust tööst. Näiteks maksab ühe rea valimine primaarvõtme alusel vähem kui keerukas toiming, mis ühendab palju tabeleid ja tagastab tuhandeid ridu.
 
-## Loo serverivaba rakendus
+## Serverita rakenduse loomine
 
-Microsofti serverivaba arvutusteenus kannab nime Azure Functions.
+Microsofti serverita andmetöötluse teenuse nimi on Azure Functions.
 
-![Azure Functions logo](../../../../../translated_images/et/azure-functions-logo.1cfc8e3204c9c44a.webp)
+![Azure Functionsi logo](../../../../../translated_images/et/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Lühike video allpool annab ülevaate Azure Functionsist.
+Allolev lühivideo annab ülevaate Azure Functionsist
 
-[![Azure Functions ülevaate video](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Azure Functionsi tutvustusvideo](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot.
+> 🎥 Video vaatamiseks klõpsake ülalolevat pilti
 
-✅ Võtke hetk, et teha uurimistööd ja lugeda Azure Functions ülevaadet [Microsoft Azure Functions dokumentatsioonist](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Uurige veidi lähemalt ja lugege Azure Functionsi ülevaadet [Microsoft Azure Functionsi dokumentatsioonist](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Azure Functions rakenduste kirjutamiseks alustate Azure Functions rakendusega oma valitud keeles. Azure Functions toetab vaikimisi Pythonit, JavaScripti, TypeScripti, C#, F#, Java ja Powershelli. Selles õppetunnis õpite, kuidas kirjutada Azure Functions rakendust Pythonis.
+Azure Functionsi kirjutamiseks alustate Azure Functionsi rakendusega teie valitud keeles. Vaikimisi toetab Azure Functions Pythoni, JavaScripti, TypeScripti, C#, F#, Java ja PowerShelli. Selles õppetunnis saate teada, kuidas kirjutada Azure Functionsi rakendus Pythonis.
 
-> 💁 Azure Functions toetab ka kohandatud käitlejaid, nii et saate kirjutada oma funktsioone mis tahes keeles, mis toetab HTTP-päringuid, sealhulgas vanemates keeltes nagu COBOL.
+> 💁 Azure Functions toetab ka kohandatud töötlejaid, nii et saate funktsioone kirjutada mis tahes keeles, mis toetab HTTP-päringuid, sealhulgas vanemates keeltes, näiteks COBOL-is.
 
-Funktsioonirakendused koosnevad ühest või mitmest *käivitajast* – funktsioonidest, mis reageerivad sündmustele. Ühes funktsioonirakenduses võib olla mitu käivitajat, mis kõik jagavad ühist konfiguratsiooni. Näiteks teie funktsioonirakenduse konfiguratsioonifailis võivad olla teie IoT Hubi ühenduse üksikasjad ja kõik rakenduse funktsioonid saavad seda kasutada ühendamiseks ja sündmuste kuulamiseks.
+Functionsi rakendused koosnevad ühest või mitmest *päästikust* – funktsioonidest, mis reageerivad sündmustele. Ühes Functionsi rakenduses võib olla mitu päästikut, mis kasutavad sama konfiguratsiooni. Näiteks saate Functionsi rakenduse konfiguratsioonifaili lisada IoT Hubi ühenduse andmed, mida kõik rakenduse funktsioonid saavad kasutada ühenduse loomiseks ja sündmuste kuulamiseks.
 
-### Ülesanne - paigalda Azure Functions tööriistad
+### Ülesanne – Azure Functionsi tööriistade installimine
 
-> Kirjutamise ajal ei tööta Azure Functions kooditööriistad täielikult Apple Siliconi arvutites Python-projektidega. Selle asemel peate kasutama Intel-põhist Maci, Windowsi arvutit või Linuxi arvutit.
+> Selle teksti kirjutamise ajal ei tööta Azure Functionsi kooditööriistad Pythoniga Apple Siliconi arvutites täielikult. Selle asemel peate kasutama Inteli protsessoriga Maci, Windowsi arvutit või Linuxi arvutit.
 
-Üks suurepärane Azure Functions funktsioon on see, et saate neid käivitada lokaalselt. Sama käituskeskkond, mida kasutatakse pilves, saab käivitada teie arvutis, võimaldades teil kirjutada koodi, mis reageerib IoT-sõnumitele ja käivitada seda lokaalselt. Saate isegi oma koodi siluda, kui sündmusi käsitletakse. Kui olete oma koodiga rahul, saab selle pilve paigaldada.
+Azure Functionsi üks suurepäraseid omadusi on võimalus käitada neid kohapeal. Pilves kasutatavat käituskeskkonda saab käitada ka teie arvutis, nii et saate kirjutada IoT-sõnumitele reageerivat koodi ja käitada seda kohapeal. Saate koodi isegi sündmuste töötlemise ajal siluda. Kui olete koodiga rahul, saab selle pilve juurutada.
 
-Azure Functions tööriistad on saadaval CLI-na, mida tuntakse kui Azure Functions Core Tools.
+Azure Functionsi tööriistad on saadaval käsurealiidesena, mille nimi on Azure Functions Core Tools.
 
-1. Paigaldage Azure Functions Core Tools, järgides juhiseid [Azure Functions Core Tools dokumentatsioonis](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Installige Azure Functions Core Tools, järgides juhiseid [Azure Functions Core Toolsi dokumentatsioonis](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Paigaldage Azure Functions laiendus VS Code'i jaoks. See laiendus pakub tuge Azure Functions loomisel, silumisel ja paigaldamisel. Vaadake juhiseid selle laienduse paigaldamiseks VS Code'i [Azure Functions laienduse dokumentatsioonist](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions).
+1. Installige VS Code'i Azure Functionsi laiendus. See laiendus võimaldab Azure Functionsi rakendusi luua, siluda ja juurutada. Juhised leiate [Azure Functionsi laienduse dokumentatsioonist](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) laienduse VS Code'i installimise juhiste jaoks.
 
-Kui paigaldate oma Azure Functions rakenduse pilve, vajab see väikest kogust pilvesalvestust rakenduse failide ja logifailide salvestamiseks. Kui käivitate oma funktsioonirakendust lokaalselt, peate siiski ühenduma pilvesalvestusega, kuid tegeliku pilvesalvestuse asemel saate kasutada salvestuse emulaatorit nimega [Azurite](https://github.com/Azure/Azurite). See töötab lokaalselt, kuid käitub nagu pilvesalvestus.
+Azure Functionsi rakenduse pilve juurutamisel vajab see vähesel määral pilvesalvestusruumi, kuhu talletada näiteks rakenduse- ja logifaile. Kui käitate Functionsi rakendust kohapeal, peate ikkagi pilvesalvestusega ühenduse looma, kuid päris pilvesalvestuse asemel saate kasutada salvestusemulaatorit nimega [Azurite](https://github.com/Azure/Azurite). See töötab kohapeal, kuid toimib nagu pilvesalvestus.
 
-> 🎓 Azure'is on salvestus, mida Azure Functions kasutab, Azure Storage Account. Need kontod võivad salvestada faile, objekte, andmeid tabelites või andmeid järjekordades. Ühte salvestuskontot saab jagada mitme rakenduse vahel, näiteks funktsioonirakenduse ja veebirakenduse vahel.
+> 🎓 Azure'is kasutab Azure Functions salvestuseks Azure Storage'i kontot. Nendele kontodele saab salvestada faile, bloob-e, tabeliandmeid ja järjekordi. Ühte salvestuskontot saab jagada mitme rakenduse vahel, näiteks Functionsi rakenduse ja veebirakenduse vahel.
 
-1. Azurite on Node.js rakendus, seega peate paigaldama Node.js. Leiate allalaadimise ja paigaldamise juhised [Node.js veebisaidilt](https://nodejs.org/). Kui kasutate Maci, saate selle paigaldada ka [Homebrew](https://formulae.brew.sh/formula/node) kaudu.
+1. Azurite on Node.js-i rakendus, seega peate installima Node.js-i. Allalaadimis- ja installimisjuhised leiate [Node.js-i veebisaidilt](https://nodejs.org/). Kui kasutate Maci, saate selle installida ka [Homebrew' abil](https://formulae.brew.sh/formula/node).
 
-1. Paigaldage Azurite järgmise käsuga (`npm` on tööriist, mis paigaldatakse koos Node.js-ga):
+1. Installige Azurite järgmise käsuga (`npm` on tööriist, mis installitakse koos Node.js-iga):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Looge Azurite jaoks kaust nimega `azurite`, kuhu salvestada andmeid:
+1. Looge kaust nimega `azurite` Azurite'i jaoks, kuhu andmeid salvestada:
 
     ```sh
     mkdir azurite
     ```
 
-1. Käivitage Azurite, edastades sellele uue kausta:
+1. Käivitage Azurite, andes sellele uue kausta:
 
     ```sh
     azurite --location azurite
     ```
 
-    Azurite salvestuse emulaator käivitatakse ja on valmis ühendamiseks lokaalse funktsioonide käituskeskkonnaga.
+    Azurite'i salvestusemulaator käivitub ja on valmis kohaliku Functionsi käituskeskkonnaga ühenduse loomiseks.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,27 +119,27 @@ Kui paigaldate oma Azure Functions rakenduse pilve, vajab see väikest kogust pi
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Ülesanne - loo Azure Functions projekt
+### Ülesanne – Azure Functionsi projekti loomine
 
-Azure Functions CLI-d saab kasutada uue funktsioonirakenduse loomiseks.
+Azure Functionsi käsurealiidese abil saab luua uue Functionsi rakenduse.
 
-1. Looge funktsioonirakenduse jaoks kaust ja liikuge sinna. Nimetage see `soil-moisture-trigger`.
+1. Looge Functionsi rakenduse jaoks kaust ja liikuge sinna. Pange sellele nimeks `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Looge Python virtuaalne keskkond selles kaustas:
+1. Looge sellesse kausta Pythoni virtuaalkeskkond:
 
     ```sh
     python3 -m venv .venv
     ```
 
-1. Aktiveerige virtuaalne keskkond:
+1. Aktiveerige virtuaalkeskkond:
 
     * Windowsis:
-        * Kui kasutate käsuviiba või käsuviiba Windows Terminali kaudu, käivitage:
+        * Kui kasutate käsuviipa või Windows Terminali käsuviipa, käivitage:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -156,41 +157,41 @@ Azure Functions CLI-d saab kasutada uue funktsioonirakenduse loomiseks.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Need käsud tuleks käivitada samast asukohast, kus käivitasite virtuaalse keskkonna loomise käsu. Te ei pea kunagi liikuma `.venv` kausta; peaksite alati käivitama aktiveerimiskäsu ja kõik käsud pakettide paigaldamiseks või koodi käivitamiseks kaustast, kus olite virtuaalse keskkonna loomisel.
+    > 💁 Need käsud tuleb käivitada samast asukohast, kus käivitasite virtuaalkeskkonna loomise käsu. Te ei pea kunagi liikuma `.venv` kausta; aktiveerimiskäsk ning kõik pakettide installimise või koodi käitamise käsud tuleb alati käivitada kaustast, kus virtuaalkeskkonna lõite.
 
-1. Käivitage järgmine käsk, et luua funktsioonirakendus selles kaustas:
+1. Käivitage järgmine käsk, et luua sellesse kausta Functionsi rakendus:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    See loob praeguses kaustas kolm faili:
+    See loob praegusesse kausta kolm faili:
 
-    * `host.json` - see JSON-dokument sisaldab teie funktsioonirakenduse seadeid. Te ei pea neid seadeid muutma.
-    * `local.settings.json` - see JSON-dokument sisaldab seadeid, mida teie rakendus kasutaks lokaalselt käivitamisel, näiteks IoT Hubi ühenduse stringe. Need seaded on ainult lokaalsed ja neid ei tohiks lisada lähtekoodi kontrolli. Kui rakendus paigaldatakse pilve, ei paigaldata neid seadeid; selle asemel laaditakse teie seaded rakenduse seadistustest. Seda käsitletakse hiljem selles õppetunnis.
-    * `requirements.txt` - see on [Pip nõuete fail](https://pip.pypa.io/en/stable/user_guide/#requirements-files), mis sisaldab Pip pakette, mis on vajalikud funktsioonirakenduse käitamiseks.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. `local.settings.json` failis on seade salvestuskonto jaoks, mida funktsioonirakendus kasutab. Vaikimisi on see tühi, seega tuleb see seadistada. Azurite lokaalse salvestuse emulaatoriga ühendamiseks seadistage see väärtus järgmiselt:
+1. Failis `local.settings.json` on Functionsi rakenduse kasutatava salvestuskonto säte. Vaikimisi on see tühi ja tuleb seega määrata. Azurite'i kohaliku salvestusemulaatoriga ühenduse loomiseks määrake väärtuseks järgmine:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Paigaldage vajalikud Pip paketid, kasutades nõuete faili:
+1. Installige vajalikud Pipi paketid requirements-faili abil:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Nõutavad Pip paketid peavad olema selles failis, et kui funktsioonirakendus paigaldatakse pilve, saaks käituskeskkond tagada, et paigaldatakse õiged paketid.
+    > 💁 Vajalikud Pipi paketid peavad olema selles failis kirjas, et käituskeskkond saaks Functionsi rakenduse pilve juurutamisel tagada õigete pakettide installimise.
 
-1. Testimiseks, kas kõik töötab õigesti, saate käivitada funktsioonide käituskeskkonna. Käivitage selleks järgmine käsk:
+1. Kõige toimimise kontrollimiseks saate käivitada Functionsi käituskeskkonna. Selleks käivitage järgmine käsk:
 
     ```sh
     func start
     ```
 
-    Näete, kuidas käituskeskkond käivitub ja teatab, et see ei leidnud ühtegi tööfunktsiooni (käivitajat).
+    Näete, kuidas käituskeskkond käivitub ja teatab, et ei leidnud ühtegi tööfunktsiooni (päästikut).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -203,9 +204,9 @@ Azure Functions CLI-d saab kasutada uue funktsioonirakenduse loomiseks.
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
 
-    > ⚠️ Kui saate tulemüüriteate, andke juurdepääs, kuna `func` rakendus peab saama lugeda ja kirjutada teie võrku.
+    > ⚠️ Kui kuvatakse tulemüüri teade, andke juurdepääs, sest `func` rakendus peab saama teie võrgust lugeda ja sinna kirjutada.
 
-    > ⚠️ Kui kasutate macOS-i, võib väljundis olla hoiatusi:
+    > ⚠️ If you are using macOS, there may be warnings in the output:
     >
     > ```output
     > (.venv) ➜  soil-moisture-trigger func start
@@ -220,46 +221,46 @@ Azure Functions CLI-d saab kasutada uue funktsioonirakenduse loomiseks.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
     >
-    > Neid võib ignoreerida, kui funktsioonirakendus käivitub õigesti ja loetleb töötavad funktsioonid. Nagu mainitud [Microsoft Docs Q&A küsimuses](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), võib neid ignoreerida.
+    > Neid teateid võite eirata, kui Functionsi rakendus käivitub õigesti ja loetleb töötavad funktsioonid. Nagu mainitud [selles Microsoft Docsi küsimuste ja vastuste postituses](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) võib selle eirata.
 
-1. Peatage funktsioonirakendus, vajutades `ctrl+c`.
+1. Peatage Functionsi rakendus, vajutades `ctrl+c`.
 
-1. Avage praegune kaust VS Code'is, kas avades VS Code'i ja seejärel selle kausta, või käivitades järgmise käsu:
+1. Avage praegune kaust VS Code'is, kas avades VS Code'i ja seejärel selle kausta või käivitades järgmise käsu:
 
     ```sh
     code .
     ```
 
-VS Code tuvastab teie Functions projekti ja kuvab teate, mis ütleb:
+    VS Code tuvastab teie Functionsi projekti ja kuvab teate:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
     VS Code. Initialize for optimal use with VS Code?
     ```
 
-![Teade](../../../../../translated_images/et/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
+    ![Teade](../../../../../translated_images/et/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-Valige sellest teatest **Yes**.
+    Select **Yes** from this notification.
 
-1. Veenduge, et Python virtuaalne keskkond töötab VS Code terminalis. Vajadusel lõpetage see ja käivitage uuesti.
+1. Veendu, et Pythoni virtuaalkeskkond töötaks VS Code'i terminalis. Vajaduse korral peata see ja käivita uuesti.
 
-## IoT Hub sündmuse käivitaja loomine
+## IoT Hubi sündmuse päästiku loomine
 
-Functions rakendus on teie serverivaba koodi raamistik. IoT Hubi sündmustele reageerimiseks saate sellele rakendusele lisada IoT Hubi käivitaja. See käivitaja peab ühenduma sõnumite vooga, mis saadetakse IoT Hubi, ja neile reageerima. Selle sõnumite voo saamiseks peab teie käivitaja ühenduma IoT Hubi *Event Hub ühilduva lõpp-punktiga*.
+Functions-rakendus on serverita koodi kest. IoT Hubi sündmustele reageerimiseks saad sellesse rakendusse lisada IoT Hubi päästiku. See päästik peab looma ühenduse IoT Hubi saadetavate sõnumite vooga ja neile reageerima. Sõnumivoo kättesaamiseks peab päästik looma ühenduse IoT Hubi *Event Hubiga ühilduva lõpp-punktiga*.
 
-IoT Hub põhineb teisel Azure teenusel nimega Azure Event Hubs. Event Hubs on teenus, mis võimaldab saata ja vastu võtta sõnumeid, IoT Hub laiendab seda, lisades funktsioone IoT seadmete jaoks. Sõnumite lugemiseks IoT Hubist ühendate samamoodi nagu Event Hubsiga.
+IoT Hub põhineb teisel Azure'i teenusel nimega Azure Event Hubs. Event Hubs on teenus, mis võimaldab sõnumeid saata ja vastu võtta; IoT Hub laiendab seda, lisades IoT-seadmete funktsioonid. IoT Hubist sõnumite lugemiseks ühendutakse samamoodi nagu Event Hubsi kasutamisel.
 
-✅ Tehke veidi uurimistööd: Lugege Event Hubsi ülevaadet [Azure Event Hubs dokumentatsioonist](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kuidas põhilised funktsioonid võrreldavad IoT Hubiga?
+✅ Uuri asja: loe Event Hubsi ülevaadet [Azure Event Hubsi dokumentatsioonist](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kuidas võrreldakse selle põhifunktsioone IoT Hubiga?
 
-IoT seadme ühendamiseks IoT Hubiga peab see kasutama salajast võtit, mis tagab, et ainult lubatud seadmed saavad ühenduda. Sama kehtib ka sõnumite lugemiseks ühendamisel – teie kood vajab ühenduse stringi, mis sisaldab salajast võtit ja IoT Hubi üksikasju.
+IoT-seadme ühendamiseks IoT Hubiga peab see kasutama salajast võtit, mis tagab, et ühenduda saavad ainult lubatud seadmed. Sama kehtib sõnumite lugemiseks ühenduse loomisel: sinu kood vajab ühendusstringi, mis sisaldab salajast võtit ja IoT Hubi üksikasju.
 
-> 💁 Vaikimisi saadud ühenduse stringil on **iothubowner** õigused, mis annavad sellele koodi, mis seda kasutab, täielikud õigused IoT Hubis. Ideaalis peaksite ühenduma madalaima vajaliku õiguste tasemega. Seda käsitletakse järgmises õppetunnis.
+> 💁 Vaikimisi saadav ühendusstring annab **iothubowner** õigused, mis annavad seda kasutavale koodile IoT Hubis kõik õigused. Ideaalis peaksid ühenduse looma väikseima vajaliku õigustasemega. Seda käsitletakse järgmises õppetunnis.
 
-Kui teie käivitaja on ühendatud, kutsutakse funktsiooni sees olev kood iga IoT Hubi saadetud sõnumi jaoks, olenemata sellest, milline seade selle saatis. Käivitajale edastatakse sõnum parameetrina.
+Kui päästik on ühenduse loonud, käivitatakse funktsiooni sees olev kood iga IoT Hubi saadetud sõnumi puhul, sõltumata sellest, milline seade selle saatis. Sõnum edastatakse päästikule parameetrina.
 
-### Ülesanne - hankige Event Hub ühilduva lõpp-punkti ühenduse string
+### Ülesanne – Event Hubiga ühilduva lõpp-punkti ühendusstringi hankimine
 
-1. Käivitage VS Code terminalis järgmine käsk, et saada IoT Hubi Event Hub ühilduva lõpp-punkti ühenduse string:
+1. IoT Hubi Event Hubiga ühilduva lõpp-punkti ühendusstringi hankimiseks käivita VS Code'i terminalis järgmine käsk:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -267,31 +268,31 @@ Kui teie käivitaja on ühendatud, kutsutakse funktsiooni sees olev kood iga IoT
                                       --hub-name <hub_name>
     ```
 
-Asendage `<hub_name>` nimega, mida kasutasite oma IoT Hubi jaoks.
+    Asenda `<hub_name>` see IoT Hubi nimega, mida kasutasid.
 
-1. Avage VS Code'is fail `local.settings.json`. Lisage `Values` sektsiooni järgmine lisaväärtus:
+1. Ava VS Code'is `local.settings.json` fail. Lisa jaotisesse `Values` järgmine väärtus:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoodud rea järel koma, et see oleks kehtiv JSON.
+    Asenda `<connection string>` see eelmises etapis saadud väärtusega. Kehtiva JSON-i saamiseks pead lisama eelmise rea järele koma.
 
-### Ülesanne - looge sündmuse käivitaja
+### Ülesanne – sündmusepäästiku loomine
 
-Nüüd olete valmis looma sündmuse käivitaja.
+Nüüd saad sündmusepäästiku luua.
 
-1. Käivitage VS Code terminalis järgmine käsk kaustas `soil-moisture-trigger`:
+1. Käivita VS Code'i terminalis järgmine käsk kaustas `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-See loob uue funktsiooni nimega `iot-hub-trigger`. Käivitaja ühendub IoT Hubi Event Hub ühilduva lõpp-punktiga, nii et saate kasutada Event Hub käivitajat. Spetsiifilist IoT Hub käivitajat ei ole.
+    See loob uue funktsiooni nimega `iot-hub-trigger`. Päästik loob ühenduse IoT Hubi Event Hubiga ühilduva lõpp-punktiga, seega saad kasutada Event Hubi päästikut. Spetsiaalset IoT Hubi päästikut pole.
 
-See loob kausta `soil-moisture-trigger` kausta sees nimega `iot-hub-trigger`, mis sisaldab seda funktsiooni. Selles kaustas on järgmised failid:
+See loob kausta `soil-moisture-trigger` sisse kausta nimega `iot-hub-trigger` , mis sisaldab seda funktsiooni. Selles kaustas on järgmised failid:
 
-* `__init__.py` - see on Python koodifail, mis sisaldab käivitajat, kasutades standardset Python failinime konventsiooni, et muuta see kaust Python mooduliks.
+* `__init__.py` – see on päästikut sisaldav Pythoni koodifail; kaustast tehakse Pythoni moodul standardse Pythoni failinimede tava kohaselt.
 
     See fail sisaldab järgmist koodi:
 
@@ -306,58 +307,58 @@ See loob kausta `soil-moisture-trigger` kausta sees nimega `iot-hub-trigger`, mi
                     event.get_body().decode('utf-8'))
     ```
 
-    Käivitaja tuum on funktsioon `main`. Just seda funktsiooni kutsutakse IoT Hubi sündmustega. Sellel funktsioonil on parameeter nimega `event`, mis sisaldab `EventHubEvent`. Iga kord, kui IoT Hubile saadetakse sõnum, kutsutakse see funktsioon, edastades selle sõnumi `event` parameetrina koos omadustega, mis on samad kui annotatsioonid, mida nägite eelmises õppetunnis.
+    Päästiku keskmes on `main` funktsioon. Seda funktsiooni kutsutakse välja IoT Hubist saabuvate sündmustega. Sellel funktsioonil on parameeter nimega `event` , mis sisaldab `EventHubEvent`. Iga kord, kui IoT Hubile sõnum saadetakse, kutsutakse see funktsioon välja ja sõnum edastatakse sellele kui `event`, koos atribuutidega, mis vastavad eelmises õppetunnis nähtud annotatsioonidele.
 
-    Selle funktsiooni tuum logib sündmuse.
+    The core of this function logs the event.
 
-* `function.json` - see sisaldab käivitaja konfiguratsiooni. Peamine konfiguratsioon on sektsioonis nimega `bindings`. Binding on termin, mis tähistab ühendust Azure Functions ja teiste Azure teenuste vahel. Sellel funktsioonil on sisendbinding Event Hubile – see ühendub Event Hubiga ja võtab vastu andmeid.
+* `function.json` – see sisaldab päästiku konfiguratsiooni. Peamine konfiguratsioon asub jaotises nimega `bindings`. Seoseks nimetatakse ühendust Azure Functionsi ja muude Azure'i teenuste vahel. Sellel funktsioonil on sisendseos Event Hubiga – see loob ühenduse Event Hubiga ja võtab vastu andmeid.
 
-    > 💁 Binding võib olla ka väljundbinding, nii et funktsiooni väljund saadetakse teisele teenusele. Näiteks võiksite lisada bindingu andmebaasi ja tagastada IoT Hubi sündmuse funktsioonist, ning see sisestatakse automaatselt andmebaasi.
+    > 💁 Saad kasutada ka väljundseoseid, et saata funktsiooni väljund teisele teenusele. Näiteks võid lisada andmebaasi väljundseose ja tagastada funktsioonist IoT Hubi sündmuse, mis lisatakse automaatselt andmebaasi.
 
-    ✅ Tehke veidi uurimistööd: Lugege bindingute kohta [Azure Functions triggers and bindings concepts dokumentatsioonist](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Uuri asja: loe seoste kohta [Azure Functionsi päästikute ja seoste kontseptsioonide dokumentatsioonist](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    Sektsioon `bindings` sisaldab bindingu konfiguratsiooni. Huvipakkuvad väärtused on:
+    Jaotis `bindings` sisaldab seose konfiguratsiooni. Olulised väärtused on järgmised:
 
-  * `"type": "eventHubTrigger"` - see ütleb funktsioonile, et see peab kuulama Event Hubi sündmusi
-  * `"name": "events"` - see on Event Hubi sündmuste parameetri nimi. See vastab Python koodi `main` funktsiooni parameetri nimele.
-  * `"direction": "in"` - see on sisendbinding, Event Hubi andmed tulevad funktsiooni
-  * `"connection": ""` - see määrab seadistuse nime, kust lugeda ühenduse stringi. Kohalikult töötades loeb see seadistust failist `local.settings.json`.
+  * `"type": "eventHubTrigger"` – see määrab, et funktsioon peab kuulama Event Hubi sündmusi
+  * `"name": "events"` – see on Event Hubi sündmuste jaoks kasutatav parameetri nimi. See vastab Pythoni koodis oleva `main` funktsiooni parameetri nimele.
+  * `"direction": "in"` – see on sisendseos, mille kaudu jõuavad Event Hubi andmed funktsiooni
+  * `"connection": ""` – see määrab sätte nime, kust ühendusstringi lugeda. Kohalikul käivitamisel loetakse see säte failist `local.settings.json` .
 
-    > 💁 Ühenduse stringi ei saa salvestada faili `function.json`, see tuleb lugeda seadistustest. See on selleks, et vältida ühenduse stringi juhuslikku avalikustamist.
+    > 💁 Ühendusstringi ei saa salvestada faili `function.json` , vaid see tuleb lugeda sätetest. Nii väldid ühendusstringi kogemata avalikustamist.
 
-1. [Azure Functions template'i vea](https://github.com/Azure/azure-functions-templates/issues/1250) tõttu on `function.json` failis vale väärtus `cardinality` väljal. Uuendage see väli väärtuselt `many` väärtusele `one`:
+1. Seoses [Azure Functionsi malli veaga](https://github.com/Azure/azure-functions-templates/issues/1250), on `function.json` välja väärtus vale `cardinality` väljal. Muuda selle välja väärtus väärtusest `many` väärtuseks `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Uuendage väärtust `"connection"` failis `function.json`, et see osutaks uuele väärtusele, mille lisasite faili `local.settings.json`:
+1. Muuda väärtust `"connection"` failis `function.json` nii, et see viitaks uuele väärtusele, mille lisasid faili `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Pidage meeles - see peab osutama seadistusele, mitte sisaldama tegelikku ühenduse stringi.
+    > 💁 Pea meeles – see peab viitama sättele, mitte sisaldama tegelikku ühendusstringi.
 
-1. Ühenduse string sisaldab väärtust `eventHubName`, seega tuleb selle väärtus failis `function.json` tühjendada. Uuendage see väärtus tühjaks stringiks:
+1. Ühendusstring sisaldab väärtust `eventHubName` , seega tuleb selle väärtus failis `function.json` tühjendada. Määra selle väärtuseks tühi string:
 
     ```json
     "eventHubName": "",
     ```
 
-### Ülesanne - käivitage sündmuse käivitaja
+### Ülesanne – sündmusepäästiku käivitamine
 
-1. Veenduge, et te ei käivita IoT Hubi sündmuste monitori. Kui see töötab samaaegselt Functions rakendusega, ei saa Functions rakendus ühenduda ja sündmusi tarbida.
+1. Veendu, et IoT Hubi sündmuste monitor ei töötaks. Kui see töötab samal ajal Functions-rakendusega, ei saa Functions-rakendus ühendust luua ega sündmusi tarbida.
 
-    > 💁 Mitmed rakendused saavad ühenduda IoT Hubi lõpp-punktidega, kasutades erinevaid *tarbijarühmi*. Neid käsitletakse hilisemas õppetunnis.
+    > 💁 IoT Hubi lõpp-punktidega võib ühenduda mitu rakendust, kasutades erinevaid *tarbijarühmi*. . Neid käsitletakse ühes hilisemas õppetunnis.
 
-1. Functions rakenduse käivitamiseks käivitage VS Code terminalis järgmine käsk:
+1. Functions-rakenduse käivitamiseks käivita VS Code'i terminalis järgmine käsk
 
     ```sh
     func start
     ```
 
-    Functions rakendus käivitub ja avastab funktsiooni `iot-hub-trigger`. Seejärel töötleb see kõiki sündmusi, mis on IoT Hubile saadetud viimase päeva jooksul.
+    Functions-rakendus käivitub ja leiab üles funktsiooni `iot-hub-trigger` . Seejärel töötleb see kõiki sündmusi, mis on viimase päeva jooksul IoT Hubile saadetud.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -380,49 +381,49 @@ See loob kausta `soil-moisture-trigger` kausta sees nimega `iot-hub-trigger`, mi
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Iga funktsiooni kutse ümbritsetakse väljundis plokiga `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'`, nii et näete, kui palju sõnumeid iga funktsiooni kutsega töödeldi.
+    Iga funktsiooni väljakutse ümbritseb väljundis `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` plokk, nii et näed, mitu sõnumit iga funktsiooni väljakutse käigus töödeldi.
 
-1. Veenduge, et teie IoT seade töötab. Näete uusi mulla niiskuse sõnumeid Functions rakenduses.
+1. Veendu, et IoT-seade töötaks. Functions-rakenduses näed uusi mulla niiskuse sõnumeid.
 
-1. Peatage ja taaskäivitage Functions rakendus. Näete, et see ei töötle enam eelmisi sõnumeid, vaid ainult uusi sõnumeid.
+1. Peata ja käivita Functions-rakendus uuesti. Näed, et varasemaid sõnumeid uuesti ei töödelda – töödeldakse ainult uusi sõnumeid.
 
-> 💁 VS Code toetab ka teie Functions rakenduse silumist. Saate määrata murdepunkte, klõpsates koodi rea alguse piiril, asetades kursor koodi reale ja valides *Run -> Toggle breakpoint*, või vajutades `F9`. Siluri saate käivitada, valides *Run -> Start debugging*, vajutades `F5`, või valides *Run and debug* paneeli ja klõpsates **Start debugging** nuppu. Nii saate näha töödeldavate sündmuste üksikasju.
+> 💁 VS Code toetab ka Functions-rakenduste silumist. Saad määrata katkestuspunkte, klõpsates koodirea alguse kõrval oleval äärel või asetades kursori koodireale ja valides *Käivita –> Lülita katkestuspunkt sisse/välja*, või vajutades `F9`. Siluri saad käivitada, valides *Käivita –> Alusta silumist*, vajutades `F5`või valides paani *Käivita ja silu* ning seejärel nupu **Alusta silumist** . Nii saad vaadata töödeldavate sündmuste üksikasju.
 
 #### Tõrkeotsing
 
-* Kui saate järgmise vea:
+* Kui näed järgmist tõrget:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Kontrollige, kas Azurite töötab ja olete seadistanud `AzureWebJobsStorage` failis `local.settings.json` väärtusele `UseDevelopmentStorage=true`.
+    Kontrolli, kas Azurite töötab ja kas oled määranud väärtuse `AzureWebJobsStorage` failis `local.settings.json` väärtuseks `UseDevelopmentStorage=true`.
 
-* Kui saate järgmise vea:
+* Kui näed järgmist tõrget:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Kontrollige, kas olete seadistanud `cardinality` failis `function.json` väärtusele `one`.
+    Kontrolli, kas oled määranud väärtuse `cardinality` failis `function.json` väärtuseks `one`.
 
-* Kui saate järgmise vea:
+* Kui näed järgmist tõrget:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Kontrollige, kas olete seadistanud `eventHubName` failis `function.json` tühjaks stringiks.
+    Kontrolli, kas oled määranud väärtuse `eventHubName` failis `function.json` tühjaks stringiks.
 
-## Saatke otsemeetodi päringuid serverivabast koodist
+## Otseste meetodipäringute saatmine serverita koodist
 
-Siiani kuulab teie Functions rakendus IoT Hubi sõnumeid Event Hub ühilduva lõpp-punkti kaudu. Nüüd peate saatma käske IoT seadmele. Seda tehakse IoT Hubiga ühenduse loomise kaudu *Registry Manageri* abil. Registry Manager on tööriist, mis võimaldab näha, millised seadmed on IoT Hubis registreeritud, ja nendega suhelda, saates pilvest seadmesse sõnumeid, otsemeetodi päringuid või uuendades seadme kaksikut. Samuti saate seda kasutada IoT seadmete registreerimiseks, uuendamiseks või kustutamiseks IoT Hubist.
+Seni kuulab sinu Functions-rakendus IoT Hubi sõnumeid Event Hubiga ühilduva lõpp-punkti kaudu. Nüüd tuleb IoT-seadmele käske saata. Selleks kasutatakse IoT Hubiga teistsugust ühendust, mis luuakse *registrihalduri*. kaudu. Registrihaldur on tööriist, mis võimaldab vaadata, millised seadmed on IoT Hubis registreeritud, ning nendega suhelda, saates pilvest seadmesse sõnumeid, otseste meetodite päringuid või värskendades seadme kaksikut. Selle abil saab IoT Hubis ka IoT-seadmeid registreerida, värskendada või kustutada.
 
-Registry Manageriga ühenduse loomiseks vajate ühenduse stringi.
+Registrihalduriga ühenduse loomiseks vajad ühendusstringi.
 
-### Ülesanne - hankige Registry Manageri ühenduse string
+### Ülesanne – registrihalduri ühendusstringi hankimine
 
-1. Ühenduse stringi saamiseks käivitage järgmine käsk:
+1. Ühendusstringi hankimiseks käivita järgmine käsk:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -430,35 +431,35 @@ Registry Manageriga ühenduse loomiseks vajate ühenduse stringi.
                                       --hub-name <hub_name>
     ```
 
-Asendage `<hub_name>` nimega, mida kasutasite oma IoT Hubi jaoks.
+    Asenda `<hub_name>` see IoT Hubi nimega, mida kasutasid.
 
-Ühenduse stringi küsitakse *ServiceConnect* poliitika jaoks, kasutades parameetrit `--policy-name service`. Kui küsite ühenduse stringi, saate määrata, milliseid õigusi see ühenduse string võimaldab. ServiceConnect poliitika võimaldab teie koodil ühenduda ja saata sõnumeid IoT seadmetele.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-✅ Tehke veidi uurimistööd: Lugege erinevate poliitikate kohta [IoT Hubi õiguste dokumentatsioonist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. Avage VS Code'is fail `local.settings.json`. Lisage `Values` sektsiooni järgmine lisaväärtus:
+1. Ava VS Code'is `local.settings.json` fail. Lisa jaotisesse `Values` järgmine väärtus:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoodud rea järel koma, et see oleks kehtiv JSON.
+    Asenda `<connection string>` see eelmises etapis saadud väärtusega. Kehtiva JSON-i saamiseks pead lisama eelmise rea järele koma.
 
-### Ülesanne - saatke otsemeetodi päring seadmele
+### Ülesanne – seadmele otsese meetodipäringu saatmine
 
-1. Registry Manageri SDK on saadaval Pip paketi kaudu. Lisage `requirements.txt` faili järgmine rida, et lisada sõltuvus sellest paketist:
+1. Registrihalduri SDK on saadaval Pipi paketina. Lisa sõltuvuse lisamiseks sellest paketist järgmine rida faili `requirements.txt` :
 
     ```sh
     azure-iot-hub
     ```
 
-1. Veenduge, et VS Code terminalis on virtuaalne keskkond aktiveeritud, ja käivitage järgmine käsk, et installida Pip paketid:
+1. Veendu, et VS Code'i terminalis oleks virtuaalkeskkond aktiveeritud, ja käivita Pipi pakettide installimiseks järgmine käsk:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Lisage `__init__.py` faili järgmised impordid:
+1. Lisa faili `__init__.py` järgmised impordid:
 
     ```python
     import json
@@ -467,11 +468,11 @@ Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoo
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    See impordib mõned süsteemiraamatukogud, samuti raamatukogud Registry Manageriga suhtlemiseks ja otsemeetodi päringute saatmiseks.
+    See impordib mõned süsteemiteegid ning teegid registrihalduriga suhtlemiseks ja otseste meetodipäringute saatmiseks.
 
-1. Eemaldage kood `main` meetodi seest, kuid jätke meetod ise alles.
+1. Eemalda meetodi `main` sees olev kood, kuid jäta meetod ise alles.
 
-1. Lisage `main` meetodisse järgmine kood:
+1. Lisa meetodisse `main` järgmine kood:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -480,13 +481,13 @@ Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoo
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    See kood eraldab sündmuse keha, mis sisaldab IoT seadme saadetud JSON sõnumit.
+    See kood eraldab sündmuse sisu, mis sisaldab IoT-seadme saadetud JSON-sõnumit.
 
-    Seejärel saab see seadme ID annotatsioonidest, mis edastatakse sõnumiga. Sündmuse keha sisaldab telemeetria sõnumit, `iothub_metadata` sõnastik sisaldab IoT Hubi määratud omadusi, nagu saatja seadme ID ja sõnumi saatmise aeg.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    See teave logitakse. Näete seda logimist terminalis, kui käivitate Functions rakenduse kohalikult.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Lisage sellele järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -497,9 +498,9 @@ Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoo
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    See kood saab sõnumist mulla niiskuse. Seejärel kontrollib mulla niiskust ja olenevalt väärtusest loob abiklassi otsemeetodi päringu jaoks `relay_on` või `relay_off` otsemeetodi jaoks. Meetodi päring ei vaja sisu, seega saadetakse tühi JSON dokument.
+    See kood hangib sõnumist mulla niiskuse. Seejärel kontrollib mulla niiskust ja loob olenevalt väärtusest abiklassi otsese meetodipäringu jaoks, mis käivitab meetodi `relay_on` või `relay_off` otsese meetodi. Meetodipäring ei vaja kasulikku koormust, seega saadetakse tühi JSON-dokument.
 
-1. Lisage sellele järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -508,13 +509,13 @@ Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoo
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
 
-    See kood laadib `REGISTRY_MANAGER_CONNECTION_STRING` faili `local.settings.json`. Selle faili väärtused tehakse kättesaadavaks keskkonnamuutujatena, mida saab lugeda funktsiooniga `os.environ`, mis tagastab sõnastiku kõigist keskkonnamuutujatest.
+    See kood laadib väärtuse `REGISTRY_MANAGER_CONNECTION_STRING` failist `local.settings.json` . Selles failis olevad väärtused tehakse kättesaadavaks keskkonnamuutujatena ja neid saab lugeda funktsiooniga `os.environ` , mis tagastab kõigi keskkonnamuutujate sõnastiku.
 
-    > 💁 Kui see kood pilve juurutatakse, määratakse faili `local.settings.json` väärtused *Application Settings* väärtusteks, mida saab lugeda keskkonnamuutujatest.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-    Kood loob seejärel Registry Manageri abiklassi eksemplari, kasutades ühenduse stringi.
+    The code then creates an instance of the Registry Manager helper class using the connection string.
 
-1. Lisage sellele järgmine kood:
+1. Lisa selle alla järgmine kood:
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -522,22 +523,23 @@ Asendage `<connection string>` eelmise sammu väärtusega. Peate lisama ülaltoo
     logging.info('Direct method request sent!')
     ```
 
-    See kood ütleb Registry Managerile, et see saadaks otsemeetodi päringu seadmele, mis saatis telemeetria.
-> 💁 Rakenduse varasemates tundides loodud versioonides, mis kasutasid MQTT-d, saadeti relee juhtimiskäsud kõigile seadmetele. Kood eeldas, et teil on ainult üks seade. Selle koodi versioon saadab meetodipäringu ühele seadmele, seega töötab see ka siis, kui teil on mitu niiskusanduri ja relee komplekti, saates õige otsese meetodipäringu õigesse seadmesse.
+    See kood käsib registrihalduril saata otsemeetodi päringu telemeetria saatnud seadmele.
 
-1. Käivitage Functions rakendus ja veenduge, et teie IoT-seade saadab andmeid. Näete, kuidas sõnumeid töödeldakse ja otsese meetodi päringuid saadetakse. Liigutage mulla niiskusandurit mullast sisse ja välja, et näha väärtuste muutumist ja relee sisse- ja väljalülitumist.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-> 💁 Selle koodi leiate kaustast [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions).
+1. Käivita Functionsi rakendus ja veendu, et sinu IoT-seade saadab andmeid. Näed, kuidas sõnumeid töödeldakse ja otsemeetodi päringuid saadetakse. Liiguta mulla niiskusandurit mullas sisse ja välja, et näha väärtuste muutumist ning relee sisse- ja väljalülitumist
 
-## Laadige oma serverivaba kood pilve
+> 💁 Selle koodi leiad kaustast [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
-Teie kood töötab nüüd lokaalselt, seega on järgmine samm Functions Appi pilve juurutamine.
+## Juuruta serverless-kood pilve
 
-### Ülesanne - looge pilveressursid
+Sinu kood töötab nüüd kohalikult, seega tuleb järgmisena juurutada Functionsi rakendus pilve.
 
-Teie Functions rakendus tuleb juurutada Azure'i Functions App ressursile, mis asub teie IoT Hubi jaoks loodud ressursigrupis. Samuti on teil vaja Azure'is luua salvestuskonto, mis asendab lokaalselt töötava emuleeritud salvestuse.
+### Ülesanne – loo pilveressursid
 
-1. Käivitage järgmine käsk salvestuskonto loomiseks:
+Sinu Functionsi rakendus tuleb juurutada Azure'is asuvale Functions Appi ressursile, mis paikneb IoT Hubi jaoks loodud ressursirühmas. Samuti tuleb Azure'is luua salvestuskonto, mis asendab emuleeritud kontot, mida kasutad kohalikult.
+
+1. Käivita salvestuskonto loomiseks järgmine käsk:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -545,13 +547,13 @@ Teie Functions rakendus tuleb juurutada Azure'i Functions App ressursile, mis as
                               --name <storage_name> 
     ```
 
-   Asendage `<storage_name>` oma salvestuskonto nimega. See peab olema globaalselt unikaalne, kuna see moodustab osa salvestuskonto URL-ist. Selle nime jaoks saate kasutada ainult väiketähti ja numbreid, mitte muid märke, ning see on piiratud 24 tähemärgiga. Kasutage näiteks `sms` ja lisage lõppu unikaalne identifikaator, näiteks juhuslikud sõnad või oma nimi.
+    Asenda `<storage_name>` salvestuskonto nimega. See peab olema üleilmselt kordumatu, sest sellest saab osa salvestuskontole juurdepääsuks kasutatavast URL-ist. Nimes võib kasutada ainult väiketähti ja numbreid, muid märke mitte, ning see võib olla kuni 24 märki pikk. Kasuta näiteks nime `sms` ja lisa lõppu kordumatu tunnus, näiteks mõned suvalised sõnad või oma nimi.
 
-   Valik `--sku Standard_LRS` määrab hinnaklassi, valides madalaima hinnaga üldotstarbelise konto. Tasuta salvestustasandit ei ole ja maksate selle eest, mida kasutate. Kulud on suhteliselt madalad, kõige kallim salvestus maksab vähem kui 0,05 USA dollarit kuus gigabaidi kohta.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-   ✅ Lugege hinnakujunduse kohta [Azure Storage Account hinnakujunduse lehelt](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn).
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Käivitage järgmine käsk Function Appi loomiseks:
+1. Käivita Function Appi loomiseks järgmine käsk:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -563,23 +565,23 @@ Teie Functions rakendus tuleb juurutada Azure'i Functions App ressursile, mis as
                           --name <functions_app_name>
     ```
 
-   Asendage `<location>` asukohaga, mida kasutasite ressursigrupi loomisel eelmises tunnis.
+    Asenda `<location>` asukohaga, mida kasutasid eelmises õppetunnis ressursirühma loomisel.
 
-   Asendage `<storage_name>` salvestuskonto nimega, mille lõite eelmises etapis.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-   Asendage `<functions_app_name>` oma Functions Appi unikaalse nimega. See peab olema globaalselt unikaalne, kuna see moodustab osa URL-ist, mida saab Functions Appi juurde pääsemiseks kasutada. Kasutage näiteks `soil-moisture-sensor-` ja lisage lõppu unikaalne identifikaator, näiteks juhuslikud sõnad või oma nimi.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-   Valik `--functions-version 3` määrab kasutatava Azure Functions versiooni. Versioon 3 on uusim versioon.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-   Valik `--os-type Linux` määrab, et Functions runtime kasutab nende funktsioonide majutamiseks Linuxi operatsioonisüsteemi. Funktsioone saab majutada Linuxil või Windowsil, sõltuvalt kasutatavast programmeerimiskeelest. Python-rakendusi toetatakse ainult Linuxil.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Ülesanne - laadige üles oma rakenduse seaded
+### Ülesanne – laadi üles rakenduse sätted
 
-Kui arendasite oma Functions Appi, salvestasite mõned seaded, näiteks IoT Hubi ühendusstringid, faili `local.settings.json`. Need tuleb kirjutada Azure'is asuva Functions Appi rakenduse seadistustesse, et teie kood saaks neid kasutada.
+Functionsi rakenduse arendamisel salvestasid mõned sätted faili `local.settings.json` IoT Hubi ühendusstringide jaoks. Need tuleb kirjutada Azure'is sinu Function Appi rakenduse sätetesse, et sinu kood saaks neid kasutada.
 
-> 🎓 Fail `local.settings.json` on mõeldud ainult kohaliku arenduse seadistuste jaoks ja seda ei tohiks lisada versioonihaldusse, näiteks GitHubi. Pilve juurutamisel kasutatakse rakenduse seadeid. Rakenduse seaded on pilves hostitud võtme/väärtuse paarid, mida loetakse keskkonnamuutujatena kas teie koodis või runtime'i poolt, kui teie kood ühendub IoT Hubiga.
+> 🎓 Fail `local.settings.json` on mõeldud ainult kohaliku arenduse sätete jaoks ning seda ei tohiks lisada lähtekoodi versioonihaldusesse, näiteks GitHubi. Pilve juurutamisel kasutatakse rakenduse sätteid. Rakenduse sätted on pilves talletatavad võtme/väärtuse paarid, mida loetakse keskkonnamuutujatest kas sinu koodis või käitusajal, kui kood ühendub IoT Hubiga.
 
-1. Käivitage järgmine käsk, et määrata `IOT_HUB_CONNECTION_STRING` seadistus Functions Appi rakenduse seadistustes:
+1. Käivita järgmine käsk, et määrata `IOT_HUB_CONNECTION_STRING` säte Functionsi rakenduse rakenduse sätetes:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -587,29 +589,29 @@ Kui arendasite oma Functions Appi, salvestasite mõned seaded, näiteks IoT Hubi
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-   Asendage `<functions_app_name>` nimega, mida kasutasite oma Functions Appi jaoks.
+    Asenda `<functions_app_name>` nimega, mida kasutasid oma Functionsi rakenduse jaoks.
 
-   Asendage `<connection string>` väärtusega `IOT_HUB_CONNECTION_STRING` oma failist `local.settings.json`.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Korrake eelmist sammu, kuid määrake väärtus `REGISTRY_MANAGER_CONNECTION_STRING` vastavalt väärtusele failist `local.settings.json`.
+1. Korda ülaltoodud sammu, kuid määra `REGISTRY_MANAGER_CONNECTION_STRING` väärtuseks vastav väärtus failist `local.settings.json` .
 
-Kui käivitate need käsud, kuvatakse ka loend kõigist funktsioonirakenduse rakenduse seadistustest. Saate seda kasutada, et kontrollida, kas teie väärtused on õigesti määratud.
+Nende käskude käivitamisel kuvatakse ka Function Appi kõigi rakenduse sätete loend. Selle abil saad kontrollida, kas väärtused on õigesti määratud.
 
-> 💁 Näete juba määratud väärtust `AzureWebJobsStorage` jaoks. Teie failis `local.settings.json` oli see määratud lokaalse salvestuse emulaatori kasutamiseks. Kui lõite Functions Appi, andsite salvestuskonto parameetrina ja see määrati automaatselt selles seadistuses.
+> 💁 Näed, et väärtus on juba määratud koodile `AzureWebJobsStorage`. Sinu `local.settings.json` failis oli see määratud väärtusele, mida kasutatakse kohaliku salvestusruumi emulaatoriga. Function Appi loomisel edastasid salvestuskonto parameetrina ja see määratakse selle sätte alla automaatselt.
 
-### Ülesanne - juurutage oma Functions App pilve
+### Ülesanne – juuruta oma Functionsi rakendus pilve
 
-Nüüd, kui Functions App on valmis, saab teie koodi juurutada.
+Nüüd, kui Functionsi rakendus on valmis, saab sinu koodi juurutada.
 
-1. Käivitage järgmine käsk VS Code terminalist, et avaldada oma Functions App:
+1. Käivita VS Code'i terminalis järgmine käsk, et avaldada Functionsi rakendus:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-   Asendage `<functions_app_name>` nimega, mida kasutasite oma Functions Appi jaoks.
+    Asenda `<functions_app_name>` nimega, mida kasutasid oma Functionsi rakenduse jaoks.
 
-Kood pakitakse ja saadetakse Functions Appi, kus see juurutatakse ja käivitatakse. Konsoolis kuvatakse palju väljundit, mis lõpeb juurutamise kinnituse ja juurutatud funktsioonide loendiga. Antud juhul sisaldab loend ainult päästikut.
+Kood pakitakse kokku ja saadetakse Functionsi rakendusse, kus see juurutatakse ja käivitatakse. Konsoolis kuvatakse palju väljundit, mis lõpeb juurutamise kinnituse ja juurutatud funktsioonide loendiga. Antud juhul sisaldab loend ainult päästikut.
 
 ```output
 Deployment successful.
@@ -619,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Veenduge, et teie IoT-seade töötab. Muutke niiskustaset, reguleerides mulla niiskust või liigutades andurit mullast sisse ja välja. Näete, kuidas relee lülitub sisse ja välja vastavalt mulla niiskuse muutustele.
+Veendu, et sinu IoT-seade töötab. Muuda niiskustaset mulla niiskust reguleerides või andurit mullas sisse ja välja liigutades. Näed, kuidas relee mulla niiskuse muutudes sisse ja välja lülitub.
 
 ---
 
 ## 🚀 Väljakutse
 
-Eelmises tunnis haldasite relee ajastust, loobudes MQTT-sõnumitest, kui relee oli sees ja lühikese aja jooksul pärast selle väljalülitamist. Siin ei saa te seda meetodit kasutada - te ei saa oma IoT Hubi päästikust loobuda.
+Eelmises õppetunnis haldasid relee ajastust, lõpetades MQTT-sõnumite tellimuse ajaks, mil relee oli sisse lülitatud, ja lühikeseks ajaks pärast selle väljalülitamist. Siin ei saa seda meetodit kasutada – IoT Hubi päästiku tellimust ei saa tühistada.
 
-Mõelge erinevatele viisidele, kuidas saaksite seda oma Functions Appis lahendada.
+Mõtle, kuidas saaksid seda Functionsi rakenduses teisiti lahendada.
 
-## Loengu järgne viktoriin
+## Loengu lõpu viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Loengu lõpu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## Ülevaade ja iseseisev õppimine
+## Ülevaade ja iseseisev õpe
 
-* Lugege serverivaba arvutuse kohta [Serverless Computing lehelt Wikipedias](https://wikipedia.org/wiki/Serverless_computing)
-* Lugege serverivaba kasutamise kohta Azure'is, sealhulgas rohkemate näidete kohta, [Azure'i blogipostitusest "Go serverless for your IoT needs"](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Tutvuge Azure Functionsiga [Azure Functions YouTube'i kanalil](https://www.youtube.com/c/AzureFunctions)
+* Loe serverless-arvutuse kohta lehelt [Serverless Computing Vikipeedias](https://wikipedia.org/wiki/Serverless_computing)
+* Loe serverless-tehnoloogia kasutamise kohta Azure'is, sh täiendavaid näiteid, artiklist [Azure'i ajaveebipostitus serverless-lahendustest IoT vajadusteks](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Saa Azure Functionsist rohkem teada [Azure Functions YouTube'i kanalilt](https://www.youtube.com/c/AzureFunctions)
 
-## Ülesanne
+## Kodutöö
 
-[Lisa manuaalne relee juhtimine](assignment.md)
+[Lisa relee käsitsi juhtimine](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

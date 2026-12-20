@@ -1,121 +1,121 @@
-# エッジで果物検出器を実行する
+# エッジでフルーツ検出器を実行する
 
 ![このレッスンの概要を示すスケッチノート](../../../../../translated_images/ja/lesson-17.bc333c3c35ba8e42.webp)
 
-> スケッチノート作成者：[Nitya Narasimhan](https://github.com/nitya)。画像をクリックすると拡大版が表示されます。
+> スケッチノート作成： [Nitya Narasimhan](https://github.com/nitya)。画像をクリックすると拡大表示されます。
 
-このビデオでは、IoTデバイス上で画像分類器を実行する方法についての概要を説明しています。このレッスンで取り上げるトピックです。
+この動画では、このレッスンで扱う、IoTデバイス上で画像分類器を実行する方法の概要を紹介します。
 
-[![Azure IoT EdgeでのCustom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Azure IoT Edge での Custom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## 講義前クイズ
+## 事前学習クイズ
 
-[講義前クイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[事前学習クイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## はじめに
 
-前回のレッスンでは、画像分類器を使用して熟した果物と未熟な果物を分類し、IoTデバイスのカメラで撮影した画像をインターネット経由でクラウドサービスに送信しました。しかし、これらの呼び出しには時間がかかり、コストが発生し、使用する画像データの種類によってはプライバシーの問題が生じる可能性があります。
+前のレッスンでは、画像分類器を使って熟したフルーツと熟していないフルーツを分類しました。その際、IoTデバイスのカメラで撮影した画像をインターネット経由でクラウドサービスに送信しました。このような呼び出しには時間と費用がかかり、使用する画像データの種類によってはプライバシー上の問題が生じる可能性もあります。
 
-このレッスンでは、クラウドではなく自分のネットワーク上で動作するIoTデバイスで機械学習（ML）モデルを実行する方法について学びます。エッジコンピューティングとクラウドコンピューティングの利点と欠点、AIモデルをエッジにデプロイする方法、そしてIoTデバイスからそれにアクセスする方法を学びます。
+このレッスンでは、機械学習 (ML) モデルをエッジで実行する方法を学びます。つまり、クラウドではなく、自分のネットワーク上で稼働するIoTデバイスでモデルを実行します。エッジコンピューティングとクラウドコンピューティングの利点と欠点、AIモデルをエッジにデプロイする方法、そしてIoTデバイスからモデルにアクセスする方法を学びます。
 
-このレッスンで取り上げる内容は以下の通りです：
+このレッスンでは、次の内容を扱います。
 
-* [エッジコンピューティング](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edgeデバイスを登録する](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edgeデバイスをセットアップする](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [モデルをエクスポートする](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [デプロイ用コンテナを準備する](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [コンテナをデプロイする](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edgeデバイスを使用する](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [エッジコンピューティング](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge デバイスを登録する](#register-an-iot-edge-device)
+* [IoT Edge デバイスをセットアップする](#set-up-an-iot-edge-device)
+* [モデルをエクスポートする](#export-your-model)
+* [デプロイ用のコンテナーを準備する](#prepare-your-container-for-deployment)
+* [コンテナーをデプロイする](#deploy-your-container)
+* [IoT Edge デバイスを使用する](#use-your-iot-edge-device)
 
 ## エッジコンピューティング
 
-エッジコンピューティングとは、IoTデータを生成される場所にできるだけ近いコンピュータで処理することを指します。この処理をクラウドではなく、クラウドのエッジ、つまり内部ネットワークに移動させます。
+エッジコンピューティングでは、IoTデータを処理するコンピューターを、データの生成場所にできるだけ近づけます。この処理をクラウドで行う代わりに、クラウドのエッジ、つまり内部ネットワーク上に移します。
 
-![クラウドでのインターネットサービスとローカルネットワーク上のIoTデバイスを示すアーキテクチャ図](../../../../../translated_images/ja/cloud-without-edge.b4da641f6022c95e.webp)
+![クラウド内のインターネットサービスとローカルネットワーク上のIoTデバイスを示すアーキテクチャ図](../../../../../translated_images/ja/cloud-without-edge.b4da641f6022c95e.webp)
 
-これまでのレッスンでは、デバイスがデータを収集し、それをクラウドに送信して分析し、サーバーレス関数やAIモデルをクラウドで実行していました。
+これまでのレッスンでは、デバイスでデータを収集してクラウドに送信し、そこで分析したり、サーバーレス関数やAIモデルを実行したりしてきました。
 
-![ローカルネットワーク上のIoTデバイスがエッジデバイスに接続し、それらのエッジデバイスがクラウドに接続するアーキテクチャ図](../../../../../translated_images/ja/cloud-with-edge.1e26462c62c126fe.webp)
+![ローカルネットワーク上のIoTデバイスがエッジデバイスに接続し、エッジデバイスがクラウドに接続する様子を示すアーキテクチャ図](../../../../../translated_images/ja/cloud-with-edge.1e26462c62c126fe.webp)
 
-エッジコンピューティングでは、クラウドサービスの一部をクラウドから切り離し、IoTデバイスと同じネットワーク上で動作するコンピュータに移動させます。クラウドとの通信は必要な場合にのみ行います。例えば、エッジデバイス上でAIモデルを実行して果物の熟度を分析し、熟した果物と未熟な果物の数などの分析結果だけをクラウドに送信することができます。
+エッジコンピューティングでは、一部のクラウドサービスをクラウドから移し、IoTデバイスと同じネットワーク上で稼働するコンピューターに配置します。必要な場合にのみクラウドと通信します。たとえば、エッジデバイスでAIモデルを実行してフルーツの熟し具合を分析し、熟したものと熟していないものの数などの分析結果だけをクラウドに送信できます。
 
-✅ これまでに構築したIoTアプリケーションについて考えてみてください。その中で、どの部分をエッジに移動できるでしょうか。
+✅ これまでに構築したIoTアプリケーションについて考えてみましょう。そのうち、どの部分をエッジに移せるでしょうか。
 
 ### 利点
 
-エッジコンピューティングの利点は以下の通りです：
+エッジコンピューティングには、次のような利点があります。
 
-1. **速度** - エッジコンピューティングは、デバイスと同じネットワーク上でアクションが実行されるため、時間に敏感なデータに最適です。インターネットを介した呼び出しを行う必要がないため、速度が向上します。内部ネットワークはインターネット接続よりもはるかに高速で動作し、データが移動する距離も短くなります。
+1. <strong>速度</strong> — エッジコンピューティングは、インターネット経由で呼び出しを行うのではなく、デバイスと同じネットワーク上で処理を行うため、時間的制約のあるデータに最適です。内部ネットワークはインターネット接続よりも大幅に高速で、データの移動距離もずっと短いため、より高速な処理が可能です。
 
-    > 💁 光ファイバーケーブルを使用したインターネット接続ではデータが光速で移動しますが、データがクラウドプロバイダーに到達するまでには時間がかかることがあります。例えば、ヨーロッパからアメリカのクラウドサービスにデータを送信する場合、光ファイバーケーブルを横断するのに少なくとも28msかかります。これには、データが光ファイバーケーブルに到達するまでの時間、電気信号から光信号への変換、逆変換、クラウドプロバイダーへの到達時間は含まれていません。
+    > 💁 インターネット接続には光ファイバーケーブルが使われ、データは光速で移動できますが、クラウドプロバイダーまで世界を横断するには時間がかかることがあります。たとえば、ヨーロッパから米国のクラウドサービスにデータを送る場合、大西洋を光ファイバーケーブルで渡るだけでも少なくとも28msかかります。さらに、データが大西洋横断ケーブルに到達するまでの時間や、電気信号を光信号に変換して反対側で再び変換する時間、光ファイバーケーブルからクラウドプロバイダーに届くまでの時間は含まれていません。
 
-    また、エッジコンピューティングではネットワークトラフィックが減少し、インターネット接続の帯域幅が限られている場合でもデータが遅延するリスクが軽減されます。
+    また、エッジコンピューティングではネットワークトラフィックが少なくて済むため、インターネット接続の限られた帯域幅が混雑し、データの処理速度が低下するリスクも抑えられます。
 
-1. **リモートアクセス性** - エッジコンピューティングは、接続が制限されている場合や、接続が高額で継続的に使用できない場合に機能します。例えば、インフラが限られている人道的災害地域や発展途上国での作業時に役立ちます。
+1. <strong>遠隔地からの利用</strong> — 接続が限られている、まったくない、または常時接続するには費用がかかりすぎる場合でも、エッジコンピューティングを利用できます。たとえば、インフラが限られている人道支援の災害現場や、発展途上国で作業する場合です。
 
-1. **コスト削減** - データ収集、保存、分析、アクションのトリガーをエッジデバイスで実行することで、クラウドサービスの使用量が減少し、IoTアプリケーションの全体的なコストを削減できます。最近では、[NVIDIAのJetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)のようなAIアクセラレーターボードなど、エッジコンピューティング用に設計されたデバイスが増加しており、100米ドル未満のコストでGPUベースのハードウェアを使用してAIワークロードを実行できます。
+1. <strong>コストの削減</strong> — エッジデバイスでデータの収集、保存、分析、アクションの実行を行うと、クラウドサービスの利用が減り、IoTアプリケーション全体のコストを削減できます。最近では、 [NVIDIA の Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)のようなAIアクセラレーターボードなど、エッジコンピューティング向けに設計されたデバイスが増えています。これらはGPUベースのハードウェアを使ってAIワークロードを実行でき、価格は米国$100.
 
-1. **プライバシーとセキュリティ** - エッジコンピューティングでは、データがネットワーク内に留まり、クラウドにアップロードされません。これは、特に個人を特定できる情報や機密情報に対して好まれます。また、データが分析後に保存される必要がないため、データ漏洩のリスクが大幅に軽減されます。例としては、医療データや防犯カメラの映像が挙げられます。
+1. <strong>プライバシーとセキュリティ</strong> — エッジコンピューティングでは、データはネットワーク内にとどまり、クラウドにアップロードされません。これは機密情報や個人を特定できる情報を扱う場合に望ましいことが多く、特に、分析後にデータを保存する必要がないため、データ漏えいのリスクを大幅に軽減できます。医療データや防犯カメラの映像などがその例です。
 
-1. **安全でないデバイスの取り扱い** - セキュリティ上の欠陥があるデバイスをネットワークやインターネットに直接接続したくない場合、これらのデバイスを別のネットワークに接続し、ゲートウェイIoT Edgeデバイスを使用することができます。このエッジデバイスは、ネットワークやインターネットへの接続を持ち、データフローを管理します。
+1. <strong>安全でないデバイスへの対応</strong> — 既知のセキュリティ上の欠陥があるデバイスをネットワークやインターネットに直接接続したくない場合は、IoT Edge ゲートウェイデバイスに接続する別のネットワークを用意できます。このエッジデバイスを広域ネットワークやインターネットにも接続し、データの送受信を管理できます。
 
-1. **非互換デバイスのサポート** - 例えば、HTTP接続のみ可能なデバイスやBluetooth接続しか持たないデバイスなど、IoT Hubに直接接続できないデバイスがある場合、IoT Edgeデバイスをゲートウェイデバイスとして使用し、メッセージをIoT Hubに転送できます。
+1. <strong>互換性のないデバイスのサポート</strong> — IoT Hub に接続できないデバイス、たとえばHTTP接続しかできないデバイスや、Bluetoothでしか接続できないデバイスがある場合、IoT Edge デバイスをゲートウェイとして使い、メッセージを IoT Hub に転送できます。
 
-✅ 調査してみましょう：エッジコンピューティングの他の利点にはどのようなものがあるでしょうか？
+✅ 調べてみましょう：エッジコンピューティングには、ほかにどのような利点があるでしょうか。
 
 ### 欠点
 
-エッジコンピューティングには欠点もあり、クラウドが好まれる場合もあります：
+エッジコンピューティングには欠点もあり、クラウドのほうが適している場合があります。
 
-1. **スケールと柔軟性** - クラウドコンピューティングは、ネットワークやデータのニーズに応じてリアルタイムでサーバーやリソースを追加・削減できます。エッジコンピュータを追加するには、手動でデバイスを追加する必要があります。
+1. <strong>拡張性と柔軟性</strong> — クラウドコンピューティングでは、サーバーやその他のリソースを追加または削減することで、ネットワークやデータのニーズにリアルタイムで対応できます。エッジコンピューターを増やすには、デバイスを手動で追加する必要があります。
 
-1. **信頼性と回復力** - クラウドコンピューティングは、冗長性や災害復旧のために複数の場所に複数のサーバーを提供します。同じレベルの冗長性をエッジで実現するには、大規模な投資と多くの設定作業が必要です。
+1. <strong>信頼性と回復力</strong> — クラウドコンピューティングでは、冗長性と災害復旧のために、複数の場所に複数のサーバーが用意されていることがよくあります。エッジで同じレベルの冗長性を実現するには、多額の投資と多くの設定作業が必要です。
 
-1. **メンテナンス** - クラウドサービスプロバイダーは、システムのメンテナンスや更新を提供します。
+1. <strong>メンテナンス</strong> — クラウドサービスプロバイダーがシステムのメンテナンスと更新を行います。
 
-✅ 調査してみましょう：エッジコンピューティングの他の欠点にはどのようなものがあるでしょうか？
+✅ 調べてみましょう：エッジコンピューティングには、ほかにどのような欠点があるでしょうか。
 
-これらの欠点は、クラウドを使用する利点の反対とも言えます。つまり、クラウドプロバイダーの専門知識やスケールに依存するのではなく、これらのデバイスを自分で構築し管理する必要があります。
+欠点は、クラウドを利用する利点の裏返しとも言えます。クラウドプロバイダーの専門知識や規模に頼るのではなく、自分でデバイスを構築して管理する必要があります。
 
-ただし、エッジコンピューティングの性質そのものがいくつかのリスクを軽減します。例えば、工場で稼働しているエッジデバイスが機械からデータを収集している場合、災害復旧シナリオについて考える必要はありません。工場の電力が停止した場合、データを生成する機械も電力を失うため、バックアップエッジデバイスは必要ありません。
+エッジコンピューティングの性質そのものによって、リスクの一部は軽減されます。たとえば、工場で稼働するエッジデバイスが機械からデータを収集している場合、災害復旧のシナリオをいくつか考慮する必要はありません。工場が停電した場合、データを生成する機械もエッジデバイスも電源を失うため、予備のエッジデバイスは必要ありません。
 
-IoTシステムでは、クラウドとエッジコンピューティングを組み合わせて使用することが多く、システム、顧客、メンテナンス担当者のニーズに応じて各サービスを活用します。
+IoTシステムでは、それぞれのサービスをシステム、顧客、運用担当者のニーズに応じて活用し、クラウドコンピューティングとエッジコンピューティングを組み合わせることがよくあります。
 
 ## Azure IoT Edge
 
-![Azure IoT Edgeのロゴ](../../../../../translated_images/ja/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Azure IoT Edge のロゴ](../../../../../translated_images/ja/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edgeは、クラウドからエッジにワークロードを移動するのを支援するサービスです。デバイスをエッジデバイスとして設定し、クラウドからそのエッジデバイスにコードをデプロイできます。これにより、クラウドとエッジの機能を組み合わせることができます。
+Azure IoT Edge は、ワークロードをクラウドからエッジに移すのに役立つサービスです。デバイスをエッジデバイスとして設定し、クラウドからそのエッジデバイスにコードをデプロイできます。これにより、クラウドとエッジの機能を組み合わせられます。
 
-> 🎓 *ワークロード*とは、AIモデル、アプリケーション、サーバーレス関数など、何らかの作業を行うサービスを指します。
+> 🎓 <em>ワークロード</em> とは、AIモデル、アプリケーション、サーバーレス関数など、何らかの処理を行うサービスを指す用語です。
 
-例えば、クラウドで画像分類器をトレーニングし、その後クラウドからエッジデバイスにデプロイすることができます。IoTデバイスは、インターネット経由で画像を送信する代わりに、エッジデバイスに画像を送信して分類を行います。新しいモデルのバージョンをデプロイする必要がある場合は、クラウドでトレーニングを行い、IoT Edgeを使用してエッジデバイス上のモデルを新しいバージョンに更新できます。
+たとえば、クラウドで画像分類器をトレーニングし、クラウドからエッジデバイスにデプロイできます。すると、IoTデバイスは画像をインターネット経由で送信するのではなく、分類のためにエッジデバイスへ送信します。モデルの新しいバージョンをデプロイする必要がある場合は、クラウドでトレーニングし、IoT Edge を使ってエッジデバイス上のモデルを新しいバージョンに更新できます。
 
-> 🎓 IoT Edgeにデプロイされるソフトウェアは*モジュール*と呼ばれます。デフォルトでは、IoT Edgeは`edgeAgent`や`edgeHub`モジュールなど、IoT Hubと通信するモジュールを実行します。画像分類器をデプロイする場合、これは追加のモジュールとしてデプロイされます。
+> 🎓 IoT Edge にデプロイされるソフトウェアは <em>モジュール</em>. と呼ばれます。既定では、IoT Edge は IoT Hub と通信するモジュールを実行します。たとえば、 `edgeAgent` や `edgeHub` モジュールがあります。画像分類器をデプロイすると、追加のモジュールとしてデプロイされます。
 
-IoT EdgeはIoT Hubに組み込まれているため、IoTデバイスを管理するのと同じサービスを使用してエッジデバイスを管理できます。また、同じレベルのセキュリティが提供されます。
+IoT Edge は IoT Hub に組み込まれているため、IoTデバイスの管理に使うものと同じサービスを使って、同じレベルのセキュリティでエッジデバイスを管理できます。
 
-IoT Edgeは*コンテナ*からコードを実行します。コンテナとは、コンピュータ上の他のアプリケーションから隔離された状態で実行される自己完結型のアプリケーションです。コンテナを実行すると、それはコンピュータ内で別のコンピュータのように動作し、独自のソフトウェア、サービス、アプリケーションを実行します。通常、コンテナは共有を選択しない限り、コンピュータ上の何かにアクセスすることはできません。例えば、フォルダをコンテナと共有することができます。その後、コンテナはオープンポートを介してサービスを提供し、ネットワークに接続できます。
+IoT Edge は、 <em>コンテナー</em> のコードを実行します。コンテナーとは、コンピューター上のほかのアプリケーションから隔離して実行される、自己完結型のアプリケーションです。コンテナーを実行すると、コンピューター内で動く別のコンピューターのように動作し、独自のソフトウェア、サービス、アプリケーションを実行します。通常、コンテナーは、フォルダーなどを共有するように設定しない限り、コンピューター上のものにアクセスできません。その後、コンテナーは開放されたポート経由でサービスを公開し、そこに接続したり、ネットワークに公開したりできます。
 
-![コンテナにリダイレクトされるWebリクエスト](../../../../../translated_images/ja/container-web-browser.4ee81dd4f0d8838c.webp)
+![コンテナーに転送されるWebリクエスト](../../../../../translated_images/ja/container-web-browser.4ee81dd4f0d8838c.webp)
 
-例えば、ポート80（デフォルトのHTTPポート）で動作するWebサイトを持つコンテナを作成し、それをコンピュータ上でもポート80で公開することができます。
+たとえば、既定のHTTPポートであるポート80でWebサイトを実行するコンテナーを用意し、そのWebサイトをコンピューター上でもポート80で公開できます。
 
-✅ 調査してみましょう：コンテナやDocker、Mobyなどのサービスについて調べてみてください。
+✅ 調べてみましょう：コンテナーと、Docker や Moby などのサービスについて学びましょう。
 
-Custom Visionを使用して画像分類器をダウンロードし、コンテナとしてデプロイすることができます。これをデバイスに直接実行するか、IoT Edgeを介してデプロイします。一度コンテナで実行されると、クラウド版と同じREST APIを使用してアクセスできますが、エンドポイントはコンテナを実行しているエッジデバイスを指します。
+Custom Vision を使って画像分類器をダウンロードし、デバイス上で直接実行するコンテナーとして、または IoT Edge 経由でデプロイするコンテナーとして展開できます。コンテナー内で実行すると、クラウド版と同じREST APIを使ってアクセスできますが、エンドポイントはコンテナーを実行するエッジデバイスを指します。
 
-## IoT Edgeデバイスを登録する
+## IoT Edge デバイスを登録する
 
-IoT Edgeデバイスを使用するには、IoT Hubに登録する必要があります。
+IoT Edge デバイスを使用するには、IoT Hub に登録する必要があります。
 
-### タスク - IoT Edgeデバイスを登録する
+### タスク — IoT Edge デバイスを登録する
 
-1. `fruit-quality-detector`リソースグループにIoT Hubを作成します。`fruit-quality-detector`を基にした一意の名前を付けてください。
+1. 次のリソースグループに IoT Hub を作成します。 `fruit-quality-detector` をもとに一意の名前を付けます。 `fruit-quality-detector`.
 
-1. IoT Hubに`fruit-quality-detector-edge`という名前のIoT Edgeデバイスを登録します。これを行うコマンドは、通常のデバイスを登録するコマンドと似ていますが、`--edge-enabled`フラグを渡します。
+1. という名前の IoT Edge デバイスを `fruit-quality-detector-edge` の IoT Hub に登録します。この操作に使うコマンドは、エッジではないデバイスの登録に使うものと似ていますが、 `--edge-enabled` フラグを指定します。
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ IoT Edgeデバイスを使用するには、IoT Hubに登録する必要があ�
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>`をIoT Hubの名前に置き換えてください。
+    を `<hub_name>` IoT Hub の名前に置き換えます。
 
-1. 次のコマンドを使用してデバイスの接続文字列を取得します：
+1. 次のコマンドを使って、デバイスの接続文字列を取得します。
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,85 +133,90 @@ IoT Edgeデバイスを使用するには、IoT Hubに登録する必要があ�
                                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>`をIoT Hubの名前に置き換えてください。
+    を `<hub_name>` IoT Hub の名前に置き換えます。
 
-    出力に表示される接続文字列をコピーしてください。
+    Take a copy of the connection string that is shown in the output.
 
-## IoT Edgeデバイスをセットアップする
+## IoT Edge デバイスをセットアップする
 
-エッジデバイスの登録をIoT Hubで作成したら、エッジデバイスをセットアップできます。
+IoT Hub にエッジデバイスの登録を作成したら、エッジデバイスをセットアップできます。
 
-### タスク - IoT Edgeランタイムをインストールして開始する
+### タスク — IoT Edge Runtime をインストールして起動する
 
-**IoT EdgeランタイムはLinuxコンテナのみを実行します。** Linux上で実行するか、Linux仮想マシンを使用してWindows上で実行できます。
+**IoT Edge Runtime は Linux コンテナーのみを実行します。.** Linux 上で実行できるほか、Windows では Linux 仮想マシンを使って実行できます。
 
-* IoTデバイスとしてRaspberry Piを使用している場合、これはサポートされているLinuxバージョンを実行しており、IoT Edgeランタイムをホストできます。[Microsoft DocsのAzure IoT Edge for Linuxインストールガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn)に従って、IoT Edgeをインストールし、接続文字列を設定してください。
+* IoTデバイスとして Raspberry Pi を使う場合、サポート対象の Linux バージョンが実行されているため、IoT Edge Runtime をホストできます。Microsoft Docs の [Linux 用 Azure IoT Edge のインストールガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) に従って IoT Edge をインストールし、接続文字列を設定してください。
 
-    > 💁 Raspberry Pi OSはDebian Linuxの派生版です。
+    > 💁 Raspberry Pi OS は Debian Linux の派生版です。
 
-* Raspberry Piを使用していないがLinuxコンピュータを持っている場合、IoT Edgeランタイムを実行できます。[Microsoft DocsのAzure IoT Edge for Linuxインストールガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn)に従って、IoT Edgeをインストールし、接続文字列を設定してください。
+* Raspberry Pi ではなく Linux コンピューターを使う場合は、そのコンピューターで IoT Edge Runtime を実行できます。Microsoft Docs の [Linux 用 Azure IoT Edge のインストールガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) に従って IoT Edge をインストールし、接続文字列を設定してください。
 
-* Windowsを使用している場合、[Microsoft DocsのWindowsデバイスに最初のIoT Edgeモジュールをデプロイするクイックスタート](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime)の「IoT Edgeランタイムをインストールして開始する」セクションに従って、Linux仮想マシンにIoT Edgeランタイムをインストールできます。「モジュールをデプロイする」セクションに到達したら停止してください。
+<em> Windows を使う場合は、Microsoft Docs の「Windows デバイスに最初の IoT Edge モジュールをデプロイする」クイックスタートにある [IoT Edge Runtime のインストールと起動](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime)のセクションに従って、Linux 仮想マシンに IoT Edge Runtime をインストールできます。 </em>モジュールのデプロイ* のセクションに進んだところで作業を止めてください。
 
-* macOSを使用している場合、クラウドで使用するIoT Edgeデバイス用の仮想マシン（VM）を作成できます。これらは、インターネット経由でアクセスできるクラウド上のコンピュータです。IoT EdgeがインストールされたLinux VMを作成できます。[IoT Edgeを実行する仮想マシンを作成するガイド](vm-iotedge.md)に従って、これを行う方法を確認してください。
+* macOS を使う場合は、クラウドに仮想マシン (VM) を作成し、IoT Edge デバイスとして使用できます。仮想マシンはクラウド上に作成でき、インターネット経由でアクセスできるコンピューターです。IoT Edge がインストールされた Linux VM を作成できます。手順については、 [IoT Edge を実行する仮想マシンの作成ガイド](vm-iotedge.md) を参照してください。
 
 ## モデルをエクスポートする
 
-分類器をエッジで実行するには、Custom Visionからエクスポート
-1. [CustomVision.ai](https://customvision.ai) の Custom Vision ポータルを開き、まだサインインしていない場合はサインインしてください。その後、`fruit-quality-detector` プロジェクトを開きます。
+エッジで分類器を実行するには、Custom Vision からエクスポートする必要があります。Custom Vision では、標準モデルとコンパクトモデルの2種類を生成できます。コンパクトモデルはさまざまな手法でモデルのサイズを小さくし、IoTデバイスにダウンロードしてデプロイできるようにします。
 
-1. **設定** ボタン（⚙ アイコン）を選択します。
+画像分類器を作成したときは、 *Food* ドメインを使用しました。これは、食品画像を使ったトレーニングに最適化されたモデルのバージョンです。Custom Vision では、プロジェクトのドメインを変更し、トレーニングデータを使って新しいドメインで新しいモデルをトレーニングできます。Custom Vision がサポートするすべてのドメインで、標準モデルとコンパクトモデルを利用できます。
 
-1. *ドメイン* リストから *Food (compact)* を選択します。
+### タスク — Food の (コンパクト) ドメインを使ってモデルをトレーニングする
 
-1. *エクスポート機能* の下で、*Basic platforms (Tensorflow, CoreML, ONNX, ...)* が選択されていることを確認します。
+1. Custom Vision ポータルを開きます： [CustomVision.ai](https://customvision.ai) まだサインインしていない場合はサインインします。次に、 `fruit-quality-detector` プロジェクトを開きます。
 
-1. 設定ページの下部で、**変更を保存** を選択します。
+1. を選択します。 <strong>設定</strong> ボタン (⚙ アイコン)
 
-1. **トレーニング** ボタンを使用してモデルを再トレーニングし、*クイックトレーニング* を選択します。
+1. の <em>ドメイン</em> 一覧で、 *Food (コンパクト)*
+
+1. 「 <em>エクスポート機能</em>, を開き *基本プラットフォーム (Tensorflow、CoreML、ONNX など)* が選択されていることを確認します。
+
+1. 設定ページの下部で <strong>変更を保存</strong>.
+
+1. モデルを再トレーニングするには <strong>トレーニング</strong> ボタンをクリックし、 <em>クイックトレーニング</em>.
 
 ### タスク - モデルをエクスポートする
 
-モデルがトレーニングされたら、コンテナとしてエクスポートする必要があります。
+モデルのトレーニングが完了したら、コンテナーとしてエクスポートする必要があります。
 
-1. **パフォーマンス** タブを選択し、コンパクトドメインを使用してトレーニングされた最新のイテレーションを見つけます。
+1. 「 <strong>パフォーマンス</strong> 」タブを選択し、コンパクト ドメインを使用してトレーニングした最新のイテレーションを見つけます。
 
-1. 上部の **エクスポート** ボタンを選択します。
+1. 「 <strong>エクスポート</strong> 」ボタンを上部で選択します。
 
-1. **DockerFile** を選択し、エッジデバイスに対応するバージョンを選択します：
+1. 「 **DockerFile**, 」を選択し、エッジデバイスに合ったバージョンを選びます。
 
-    * Linux コンピュータ、Windows コンピュータ、または仮想マシンで IoT Edge を実行している場合は、*Linux* バージョンを選択します。
-    * Raspberry Pi で IoT Edge を実行している場合は、*ARM (Raspberry Pi 3)* バージョンを選択します。
+    * Linux コンピューター、Windows コンピューター、または仮想マシンで IoT Edge を実行している場合は、 *Linux* バージョンを選択します。
+    * Raspberry Pi で IoT Edge を実行している場合は、 *ARM (Raspberry Pi 3)* バージョンを選択します。
 
-> 🎓 Docker はコンテナ管理のための最も人気のあるツールの1つであり、DockerFile はコンテナをセットアップするための指示のセットです。
+    > 🎓 Docker はコンテナーを管理するための最も一般的なツールの一つです。DockerFile は、コンテナーのセットアップ方法を記した一連の手順です。
 
-1. **エクスポート** を選択して Custom Vision に関連ファイルを作成させ、**ダウンロード** を選択して ZIP ファイルとしてダウンロードします。
+1. 「 <strong>エクスポート</strong> 」を選択して Custom Vision に必要なファイルを作成させ、次に <strong>ダウンロード</strong> を選択して ZIP ファイルでダウンロードします。
 
-1. ファイルをコンピュータに保存し、フォルダを解凍します。
+1. ファイルをコンピューターに保存してから、フォルダーを解凍します。
 
-## コンテナをデプロイ用に準備する
+## コンテナーをデプロイ用に準備する
 
-![コンテナはビルドされ、コンテナレジストリにプッシュされ、IoT Edge を使用してエッジデバイスにデプロイされます](../../../../../translated_images/ja/container-edge-flow.c246050dd60ceefd.webp)
+![コンテナーはビルド後、コンテナーレジストリにプッシュされます。その後、IoT Edge を使ってコンテナーレジストリからエッジデバイスにデプロイされます。](../../../../../translated_images/ja/container-edge-flow.c246050dd60ceefd.webp)
 
-モデルをダウンロードしたら、それをコンテナにビルドし、コンテナレジストリにプッシュする必要があります。コンテナレジストリは、コンテナを保存するためのオンラインの場所です。その後、IoT Edge がレジストリからコンテナをダウンロードし、デバイスにプッシュします。
+モデルをダウンロードしたら、コンテナーにビルドしてから、コンテナーを保存できるオンラインの場所であるコンテナーレジストリにプッシュする必要があります。その後、IoT Edge はレジストリからコンテナーをダウンロードし、デバイスにプッシュできます。
 
 ![Azure Container Registry のロゴ](../../../../../translated_images/ja/azure-container-registry-logo.09494206991d4b29.webp)
 
-このレッスンで使用するコンテナレジストリは Azure Container Registry です。これは無料サービスではないため、作業が完了したら[プロジェクトをクリーンアップ](../../../clean-up.md)してコストを節約してください。
+このレッスンで使用するコンテナーレジストリは Azure Container Registry です。これは無料のサービスではないため、費用を抑えるために、作業が終わったら [プロジェクトをクリーンアップ](../../../clean-up.md) してください。
 
-> 💁 Azure Container Registry の利用料金は [Azure Container Registry の料金ページ](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn) で確認できます。
+> 💁 Azure Container Registry の利用料金は、 [Azure Container Registry の料金ページ](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### タスク - Docker をインストールする
 
-分類器をビルドしてデプロイするには、[Docker](https://www.docker.com/) をインストールする必要がある場合があります。
+分類器をビルドしてデプロイするには、 [Docker](https://www.docker.com/).
 
-IoT Edge をインストールしたデバイスとは別のデバイスでコンテナをビルドする場合のみ、Docker をインストールする必要があります。IoT Edge のインストールの一環として Docker がインストールされます。
+これが必要なのは、IoT Edge をインストールしたデバイスとは別のデバイスでコンテナーをビルドする場合のみです。IoT Edge のインストール時に Docker もインストールされています。
 
-1. IoT Edge デバイスとは別のデバイスで Docker コンテナをビルドする場合は、[Docker インストールページ](https://www.docker.com/products/docker-desktop) の指示に従って Docker Desktop または Docker エンジンをインストールしてください。インストール後に Docker が実行されていることを確認してください。
+1. IoT Edge デバイスとは別のデバイスで Docker コンテナーをビルドする場合は、 [Docker のインストールページ](https://www.docker.com/products/docker-desktop) にある Docker Desktop または Docker Engine のインストール手順に従ってください。インストール後、実行されていることを確認します。
 
-### タスク - コンテナレジストリリソースを作成する
+### タスク - コンテナーレジストリリソースを作成する
 
-1. ターミナルまたはコマンドプロンプトから以下のコマンドを実行して Azure Container Registry リソースを作成します：
+1. ターミナルまたはコマンドプロンプトで次のコマンドを実行し、Azure Container Registry リソースを作成します。
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -219,26 +224,26 @@ IoT Edge をインストールしたデバイスとは別のデバイスでコ�
                   --name <Container registry name>
     ```
 
-    `<Container registry name>` をコンテナレジストリの一意の名前に置き換えます。この名前には英数字のみを使用してください。`fruitqualitydetector` をベースにすると良いでしょう。この名前はコンテナレジストリにアクセスするための URL の一部になるため、グローバルで一意である必要があります。
+    を `<Container registry name>` コンテナーレジストリに使用する一意の名前に置き換えます。使用できるのは英字と数字のみです。 `fruitqualitydetector`を基に名前を決めてください。この名前はコンテナーレジストリにアクセスする URL の一部になるため、グローバルに一意である必要があります。
 
-1. 以下のコマンドを使用して Azure Container Registry にログインします：
+1. 次のコマンドで Azure Container Registry にログインします。
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    を `<Container registry name>` コンテナーレジストリに使用した名前に置き換えます。
 
-1. 以下のコマンドを使用してコンテナレジストリを管理モードに設定し、パスワードを生成できるようにします：
+1. 次のコマンドでコンテナーレジストリを管理者モードに設定し、パスワードを生成できるようにします。
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    を `<Container registry name>` コンテナーレジストリに使用した名前に置き換えます。
 
-1. 以下のコマンドを使用してコンテナレジストリのパスワードを生成します：
+1. 次のコマンドでコンテナーレジストリのパスワードを生成します。
 
     ```sh
      az acr credential renew --password-name password \
@@ -246,33 +251,33 @@ IoT Edge をインストールしたデバイスとは別のデバイスでコ�
                              --name <Container registry name>
     ```
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    を `<Container registry name>` コンテナーレジストリに使用した名前に置き換えます。
 
-    `PASSWORD` の値をコピーしておいてください。後で必要になります。
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### タスク - コンテナをビルドする
+### タスク - コンテナーをビルドする
 
-Custom Vision からダウンロードしたものは、コンテナのビルド方法を指示する DockerFile と、カスタムビジョンモデルをホストするためのアプリケーションコード、およびそれを呼び出すための REST API を含んでいます。Docker を使用して DockerFile からタグ付きコンテナをビルドし、それをコンテナレジストリにプッシュできます。
+Custom Vision からダウンロードしたものは、コンテナーのビルド方法を記した DockerFile と、カスタム ビジョン モデルをホストするためにコンテナー内で実行されるアプリケーションコード、およびモデルを呼び出す REST API です。Docker を使って DockerFile からタグ付きコンテナーをビルドし、コンテナーレジストリにプッシュできます。
 
-> 🎓 コンテナには名前とバージョンを定義するタグが付けられます。コンテナを更新する必要がある場合は、同じタグで新しいバージョンをビルドできます。
+> 🎓 コンテナーには、名前とバージョンを定義するタグが付けられます。コンテナーを更新する場合は、同じタグを使いながら、より新しいバージョンでビルドできます。
 
-1. ターミナルまたはコマンドプロンプトを開き、Custom Vision からダウンロードした解凍済みモデルのフォルダに移動します。
+1. ターミナルまたはコマンドプロンプトを開き、Custom Vision からダウンロードして解凍したモデルの場所に移動します。
 
-1. 以下のコマンドを実行してイメージをビルドし、タグ付けします：
+1. 次のコマンドを実行して、イメージをビルドしてタグ付けします。
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    `<platform>` をこのコンテナが実行されるプラットフォームに置き換えます。Raspberry Pi で IoT Edge を実行している場合は `linux/armhf` に設定し、それ以外の場合は `linux/amd64` に設定します。
+    を `<platform>` このコンテナーを実行するプラットフォームに置き換えます。Raspberry Pi で IoT Edge を実行している場合は、これを `linux/armhf`に設定し、それ以外の場合は `linux/amd64`.
 
-    > 💁 IoT Edge を実行しているデバイス（例：Raspberry Pi）からこのコマンドを実行している場合、`--platform <platform>` 部分を省略できます。デフォルトで現在のプラットフォームが使用されます。
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Linux または Raspberry Pi OS を使用している場合、このコマンドを実行するには `sudo` が必要な場合があります。
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker はイメージをビルドし、必要なすべてのソフトウェアを構成します。その後、イメージは `classifier:v1` としてタグ付けされます。
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -310,19 +315,19 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### タスク - コンテナをコンテナレジストリにプッシュする
+### タスク - コンテナーをコンテナーレジストリにプッシュする
 
-1. 以下のコマンドを使用してコンテナをコンテナレジストリにプッシュします：
+1. 次のコマンドを使用して、コンテナーをコンテナーレジストリにプッシュします。
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    を `<Container registry name>` コンテナーレジストリに使用した名前に置き換えます。
 
-    > 💁 Linux を使用している場合、このコマンドを実行するには `sudo` が必要な場合があります。
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    コンテナはコンテナレジストリにプッシュされます。
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -340,14 +345,14 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. プッシュを確認するには、以下のコマンドを使用してレジストリ内のコンテナを一覧表示します：
+1. プッシュを確認するには、次のコマンドでレジストリ内のコンテナーを一覧表示します。
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    を `<Container registry name>` コンテナーレジストリに使用した名前に置き換えます。
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -358,15 +363,15 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
 
     出力に分類器が表示されます。
 
-## コンテナをデプロイする
+## コンテナーをデプロイする
 
-コンテナを IoT Edge デバイスにデプロイできるようになりました。デプロイするには、デプロイメントマニフェストを定義する必要があります。これは、エッジデバイスにデプロイされるモジュールを一覧表示する JSON ドキュメントです。
+これでコンテナーを IoT Edge デバイスにデプロイできます。デプロイするには、デプロイメント マニフェストを定義する必要があります。これは、エッジデバイスにデプロイするモジュールを一覧にした JSON ドキュメントです。
 
-### タスク - デプロイメントマニフェストを作成する
+### タスク - デプロイメント マニフェストを作成する
 
-1. コンピュータの任意の場所に `deployment.json` という新しいファイルを作成します。
+1. という名前の新しいファイルを `deployment.json` コンピューター上の任意の場所に作成します。
 
-1. このファイルに以下を追加します：
+1. 次の内容をこのファイルに追加します。
 
     ```json
     {
@@ -437,13 +442,13 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
     }
     ```
 
-    > 💁 このファイルは [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) フォルダにあります。
+    > 💁 このファイルは、 [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) フォルダーにあります。
 
-    `ImageClassifier` モジュールセクションの1つと、`registryCredentials` セクションの2つの合計3か所にある `<Container registry name>` をコンテナレジストリの名前に置き換えます。
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    `registryCredentials` セクションの `<Container registry password>` をコンテナレジストリのパスワードに置き換えます。
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. デプロイメントマニフェストを含むフォルダから以下のコマンドを実行します：
+1. デプロイメント マニフェストがあるフォルダーから、次のコマンドを実行します。
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -451,39 +456,39 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
                             --hub-name <hub_name>
     ```
 
-    `<hub_name>` を IoT Hub の名前に置き換えます。
+    を `<hub_name>` IoT Hub の名前に置き換えます。
 
-    イメージ分類器モジュールがエッジデバイスにデプロイされます。
+    The image classifier module will be deployed to your edge device.
 
-### タスク - 分類器が実行されていることを確認する
+### タスク - 分類器が実行中であることを確認する
 
-1. IoT Edge デバイスに接続します：
+1. IoT Edge デバイスに接続します。
 
-    * Raspberry Pi を使用して IoT Edge を実行している場合、ターミナルから ssh を使用するか、VS Code のリモート SSH セッションを介して接続します。
-    * Windows 上の Linux コンテナで IoT Edge を実行している場合、[構成の成功を確認するガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) の手順に従って IoT Edge デバイスに接続します。
-    * 仮想マシンで IoT Edge を実行している場合、VM を作成するときに設定した `adminUsername` と `password` を使用して、IP アドレスまたは DNS 名を使用してマシンに SSH 接続します：
+    * IoT Edge の実行に Raspberry Pi を使用している場合は、ターミナルから SSH で接続するか、VS Code のリモート SSH セッション経由で接続します。
+    * Windows 上の Linux コンテナーで IoT Edge を実行している場合は、 [構成が正常に完了したことを確認するガイド](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) の手順に従って IoT Edge デバイスに接続します。
+    * 仮想マシンで IoT Edge を実行している場合は、 `adminUsername` と `password` を使用して SSH 接続できます。これらは VM の作成時に設定したもので、IP アドレスまたは DNS 名も使用します。
 
         ```sh
         ssh <adminUsername>@<IP address>
         ```
 
-        または：
+        または:
 
         ```sh
         ssh <adminUsername>@<DNS Name>
         ```
 
-        プロンプトが表示されたらパスワードを入力します。
+        プロンプトが表示されたら、パスワードを入力します。
 
-1. 接続したら、以下のコマンドを実行して IoT Edge モジュールのリストを取得します：
+1. 接続したら、次のコマンドを実行して IoT Edge モジュールの一覧を取得します。
 
     ```sh
     iotedge list
     ```
 
-    > 💁 このコマンドを実行するには `sudo` が必要な場合があります。
+    > 💁 このコマンドの実行には `sudo`.
 
-    実行中のモジュールが表示されます：
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -493,13 +498,13 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. 以下のコマンドを使用してイメージ分類器モジュールのログを確認します：
+1. 次のコマンドで Image classifier モジュールのログを確認します。
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 このコマンドを実行するには `sudo` が必要な場合があります。
+    > 💁 このコマンドの実行には `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -517,18 +522,18 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### タスク - イメージ分類器をテストする
+### タスク - 画像分類器をテストする
 
-1. CURL を使用して、IoT Edge エージェントを実行しているコンピュータの IP アドレスまたはホスト名を使用してイメージ分類器をテストできます。IP アドレスを見つけます：
+1. IoT Edge エージェントを実行しているコンピューターの IP アドレスまたはホスト名を使い、CURL で画像分類器をテストできます。IP アドレスを確認します。
 
-    * IoT Edge を実行しているマシンと同じマシンにいる場合、ホスト名として `localhost` を使用できます。
-    * VM を使用している場合、VM の IP アドレスまたは DNS 名を使用できます。
-    * それ以外の場合、IoT Edge を実行しているマシンの IP アドレスを取得できます：
-      * Windows 10 の場合、[IP アドレスを見つけるガイド](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn) に従います。
-      * macOS の場合、[Mac で IP アドレスを見つける方法ガイド](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac) に従います。
-      * Linux の場合、[Linux で IP アドレスを見つける方法ガイド](https://opensource.com/article/18/5/how-find-ip-address-linux) のプライベート IP アドレスを見つけるセクションに従います。
+    * IoT Edge を実行しているのと同じコンピューター上にいる場合は、ホスト名として `localhost` を使用できます。
+    * VM を使用している場合は、VM の IP アドレスまたは DNS 名を使用できます。
+    * それ以外の場合は、IoT Edge を実行しているコンピューターの IP アドレスを取得できます。
+      * Windows 10 では、 [IP アドレスの確認ガイド](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * macOS では、 [Mac で IP アドレスを確認する方法のガイド](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Linux では、 [Linux で IP アドレスを確認する方法のガイド](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. 以下の curl コマンドを実行してローカルファイルでコンテナをテストできます：
+1. 次の curl コマンドを実行すると、ローカルファイルを使ってコンテナーをテストできます。
 
     ```sh
     curl --location \
@@ -537,9 +542,9 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
          --data-binary '@<file_Name>' 
     ```
 
-    `<IP address or name>` を IoT Edge を実行しているコンピュータの IP アドレスまたはホスト名に置き換えます。`<file_Name>` をテストするファイルの名前に置き換えます。
+    を `<IP address or name>` IoT Edge を実行しているコンピューターの IP アドレスまたはホスト名に置き換えます。 `<file_Name>` をテストするファイルの名前に置き換えます。
 
-    出力に予測結果が表示されます：
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -564,48 +569,52 @@ Custom Vision からダウンロードしたものは、コンテナのビルド
     }
     ```
 
-    > 💁 ここでは予測キーを提供する必要はありません。これは Azure リソースを使用していないためです。代わりに、内部ネットワークのセキュリティニーズに基づいてセキュリティが構成されます。これは、パブリックエンドポイントと API キーに依存するのではなく、内部セキュリティに基づいています。
+    > 💁 ここでは予測キーを指定する必要はありません。Azure リソースを使用していないためです。代わりに、パブリック エンドポイントと API キーに頼るのではなく、内部のセキュリティ要件に基づいて内部ネットワーク上でセキュリティを構成します。
 
 ## IoT Edge デバイスを使用する
 
-イメージ分類器が IoT Edge デバイスにデプロイされたので、IoT デバイスから使用できます。
+Image Classifier が IoT Edge デバイスにデプロイされたので、IoT デバイスから使用できます。
 
 ### タスク - IoT Edge デバイスを使用する
 
-IoT Edge 分類器を使用して画像を分類するための関連ガイドを進めてください：
+該当するガイドに従って、IoT Edge 分類器で画像を分類します。
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [シングルボードコンピュータ - Raspberry Pi/仮想 IoT デバイス](single-board-computer.md)
+* [シングルボード コンピューター - Raspberry Pi/仮想 IoT デバイス](single-board-computer.md)
 
 ### モデルの再トレーニング
 
-IoT Edge 上でイメージ分類器を実行することの欠点の1つは、それが Custom Vision プロジェクトに接続されていないことです。Custom Vision の **予測** タブを確認しても、エッジベースの分類器を使用して分類された画像は表示されません。
+IoT Edge で画像分類器を実行する際の欠点の一つは、Custom Vision プロジェクトに接続されていないことです。Custom Vision の <strong>予測</strong> タブを確認しても、エッジベースの分類器で分類された画像は表示されません。
 
-これは期待される動作です。画像はクラウドに送信されて分類されないため、クラウドには利用できません。IoT Edge を使用する利点の1つはプライバシーであり、画像がネットワーク外に出ないことを保証します。もう1つの利点はオフラインで作業できることです。デバイスにインターネット接続がない場合でも画像をアップロードする必要がありません。一方で、モデルを改善するには、手動で再分類してイメージ分類器を改善および再トレーニングするための別の方法を実装する必要があります。
+これは想定どおりの動作です。画像は分類のためにクラウドに送信されないため、クラウドでは利用できません。IoT Edge を使用する利点の一つはプライバシーです。画像がネットワークの外に出ることはありません。また、オフラインでも動作できるため、デバイスがインターネットに接続されていないときに画像をアップロードする必要もありません。欠点は、モデルの改善です。画像分類器を改善して再トレーニングするため、画像を手動で再分類できるように保存する別の方法を実装する必要があります。
 
-✅ 分類器を再トレーニングするために画像をアップロードする方法を考えてみてください。
+✅ 分類器を再トレーニングするために、画像をアップロードする方法を考えてみましょう。
 
 ---
 
 ## 🚀 チャレンジ
 
-エッジデバイスで AI モデルを実行することは、クラウドで実行するよりも高速になる場合があります。ネットワークのホップが短いからです。一方で、モデルを実行するハードウェアがクラウドほど強力でない場合、遅くなることもあります。
+エッジデバイスで AI モデルを実行すると、ネットワークを経由する距離が短いため、クラウドより高速になる場合があります。一方、モデルを実行するハードウェアがクラウドほど高性能ではない場合は、遅くなることもあります。
 
-エッジデバイスへの呼び出しがクラウドへの呼び出しよりも高速か遅いかを比較するタイミングを測定してください。違いがある理由、または違いがない理由を考えてみてください。エッジで AI モデルを高速に実行するための専用ハードウェアを調査してください。
+処理時間を測定し、エッジデバイスへの呼び出しがクラウドへの呼び出しより速いか遅いかを比較してください。その違い、または違いがない理由を考えてみましょう。専用ハードウェアを使用してエッジ上で AI モデルをより高速に実行する方法を調べてください。
 
 ## 講義後のクイズ
 
 [講義後のクイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## 復習と自己学習
+## 復習と自主学習
 
-* Wikipedia の [OSレベル仮想化ページ](https://wikipedia.org/wiki/OS-level_virtualization) でコンテナについてさらに学んでください。
-* エッジコンピューティングについて詳しく知りたい方は、5Gがエッジコンピューティングの拡大にどのように役立つかに焦点を当てた[NetworkWorldの記事「エッジコンピューティングとは何か、そしてなぜ重要なのか」](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)をご覧ください。
-* IoT EdgeでAIサービスを実行する方法について詳しく知りたい方は、[Microsoft Channel9のLearn Liveエピソード「Azure IoT Edgeを使用してエッジ上の事前構築されたAIサービスで言語検出を行う方法を学ぶ」](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)をご覧ください。
+* コンテナーについて詳しくは、 [Wikipedia の OS レベル仮想化のページ](https://wikipedia.org/wiki/OS-level_virtualization)
+* エッジ コンピューティングについて、5G がエッジ コンピューティングの拡大にどう役立つかを中心に、 [NetworkWorld の「エッジ コンピューティングとは何か、なぜ重要なのか」の記事](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* IoT Edge で AI サービスを実行する方法について詳しくは、 [Microsoft Channel9 の Learn Live エピソード「エッジ上の事前構築済み AI サービスで言語検出を行う Azure IoT Edge の使い方」](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## 課題
 
 [エッジで他のサービスを実行する](assignment.md)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当社は責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

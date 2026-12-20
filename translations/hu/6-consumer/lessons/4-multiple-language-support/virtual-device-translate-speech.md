@@ -1,16 +1,16 @@
-# Beszéd fordítása - Virtuális IoT eszköz
+# Beszéd fordítása – virtuális IoT-eszköz
 
-A lecke ezen részében kódot fogsz írni, amely a beszédet szöveggé alakítja a beszédfelismerő szolgáltatás segítségével, majd a szöveget lefordítja a Fordító szolgáltatással, mielőtt egy beszélt választ generálna.
+A lecke ezen részében kódot fogsz írni a beszéd szöveggé alakítás közbeni fordításához a beszédszolgáltatás segítségével, majd a szöveg lefordításához a Translator szolgáltatással, mielőtt létrehoznál egy kimondott választ.
 
-## A beszédfelismerő szolgáltatás használata beszéd fordítására
+## Beszéd fordítása a beszédszolgáltatással
 
-A beszédfelismerő szolgáltatás nemcsak a beszédet tudja szöveggé alakítani ugyanazon a nyelven, hanem az eredményt más nyelvekre is le tudja fordítani.
+A beszédszolgáltatás képes a beszédet nemcsak ugyanazon a nyelven szöveggé alakítani, hanem más nyelvekre is lefordítani a kimenetet.
 
-### Feladat - a beszédfelismerő szolgáltatás használata beszéd fordítására
+### Feladat – beszéd fordítása a beszédszolgáltatással
 
-1. Nyisd meg a `smart-timer` projektet a VS Code-ban, és győződj meg róla, hogy a virtuális környezet betöltődött a terminálban.
+1. Nyisd meg a `smart-timer` projektet a VS Code-ban, és ellenőrizd, hogy a terminálban be van-e töltve a virtuális környezet.
 
-1. Add hozzá a következő import utasításokat a meglévő importok alá:
+1. Add hozzá a következő importutasításokat a meglévő importok alá:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ A beszédfelismerő szolgáltatás nemcsak a beszédet tudja szöveggé alakíta
     import requests
     ```
 
-    Ez importálja azokat az osztályokat, amelyek a beszéd fordításához szükségesek, valamint egy `requests` könyvtárat, amelyet később a Fordító szolgáltatás hívásához fogsz használni.
+    Ez importálja a beszéd fordításához használt osztályokat, valamint egy `requests` könyvtárat, amelyet a lecke későbbi részében a Translator szolgáltatás meghívásához fogunk használni.
 
-1. Az okos időzítőnek két nyelvet kell beállítanod - a szerver nyelvét, amelyet a LUIS betanításához használtál (ugyanez a nyelv használatos a felhasználónak szóló üzenetek létrehozásához is), és a felhasználó által beszélt nyelvet. Frissítsd a `language` változót a felhasználó által beszélt nyelvre, és adj hozzá egy új változót `server_language` néven a LUIS betanításához használt nyelvhez:
+1. Az okos időzítőnél 2 nyelvet kell megadni – annak a kiszolgálónak a nyelvét, amellyel a LUIS-t betanították (ugyanazt a nyelvet használjuk a felhasználónak kimondandó üzenetek összeállításához is), valamint a felhasználó által beszélt nyelvet. Frissítsd a `language` változót úgy, hogy a felhasználó által beszélt nyelvet jelölje, és adj hozzá egy új változót `server_language` néven, amely a LUIS betanításához használt nyelvet jelöli:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Cseréld ki a `<user language>` helyére a beszélt nyelv helyi beállításának nevét, például `fr-FR` a franciához, vagy `zn-HK` a kantonihoz.
+    Cseréld le a `<user language>` értékét annak a nyelvnek a területi beállítására, amelyen beszélni fogsz, például `fr-FR` francia esetén, vagy `zn-HK` kantoni esetén.
 
-    Cseréld ki a `<server language>` helyére a LUIS betanításához használt nyelv helyi beállításának nevét.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    A támogatott nyelvek és azok helyi beállításainak listáját megtalálod a [Microsoft dokumentációjában a nyelv- és hangtámogatásról](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ha nem beszélsz több nyelvet, használhatsz olyan szolgáltatásokat, mint a [Bing Translate](https://www.bing.com/translator) vagy a [Google Translate](https://translate.google.com), hogy lefordítsd a preferált nyelvedet egy másik nyelvre. Ezek a szolgáltatások képesek lejátszani a lefordított szöveg hangját is. Vedd figyelembe, hogy a beszédfelismerő figyelmen kívül hagyhat néhány hangkimenetet az eszközödről, ezért szükséged lehet egy másik eszközre a lefordított szöveg lejátszásához.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Például, ha angolul tanítod be a LUIS-t, de franciát szeretnél használni felhasználói nyelvként, lefordíthatod az olyan mondatokat, mint például "set a 2 minute and 27 second timer" angolról franciára a Bing Translate segítségével, majd a **Listen translation** gombbal mondhatod el a fordítást a mikrofonodba.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![A Bing Translate hallgatási fordítás gombja](../../../../../translated_images/hu/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/hu/bing-translate.348aa796d6efe2a9.webp)
 
-1. Cseréld le a `recognizer_config` és `recognizer` deklarációkat a következőre:
+1. Cseréld le a `recognizer_config` és a `recognizer` deklarációját a következőre:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ A beszédfelismerő szolgáltatás nemcsak a beszédet tudja szöveggé alakíta
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Ez létrehoz egy fordítási konfigurációt, amely felismeri a beszédet a felhasználói nyelven, és fordításokat készít a felhasználói és a szerver nyelvre. Ezután ezt a konfigurációt használja egy fordítási felismerő létrehozásához - egy olyan beszédfelismerőhöz, amely a beszédfelismerés eredményét több nyelvre is le tudja fordítani.
+    Ez létrehoz egy fordítási konfigurációt, amely felismeri a felhasználó nyelvén elhangzó beszédet, és fordításokat készít a felhasználó, illetve a kiszolgáló nyelvére. Ezután ezt a konfigurációt használja egy fordítófelismerő létrehozásához – ez olyan beszédfelismerő, amely több nyelvre is le tudja fordítani a beszédfelismerés kimenetét.
 
-    > 💁 Az eredeti nyelvet meg kell adni a `target_languages` mezőben, különben nem kapsz fordításokat.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Frissítsd a `recognized` függvényt, cseréld le a függvény teljes tartalmát a következőre:
+1. Frissítsd a `recognized` függvényt úgy, hogy a függvény teljes tartalmát lecseréled a következőre:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ A beszédfelismerő szolgáltatás nemcsak a beszédet tudja szöveggé alakíta
             device_client.send_message(message)
     ```
 
-    Ez a kód ellenőrzi, hogy a felismerési esemény azért lett-e aktiválva, mert a beszédet lefordították (ez az esemény máskor is aktiválódhat, például amikor a beszédet felismerik, de nem fordítják le). Ha a beszédet lefordították, megkeresi a fordítást az `args.result.translations` szótárban, amely megfelel a szerver nyelvének.
+    Ez a kód ellenőrzi, hogy a felismert esemény azért váltódott-e ki, mert a beszédet lefordították (ez az esemény máskor is kiváltható, például amikor a beszéd felismerése megtörténik, de fordítás nem történik). Ha a beszédet lefordították, megkeresi a `args.result.translations` szótárban a kiszolgáló nyelvének megfelelő fordítást.
 
-    Az `args.result.translations` szótár a helyi beállítás nyelvi részére van kulcsolva, nem az egész beállításra. Például, ha `fr-FR`-re kérsz fordítást franciára, a szótár tartalmazni fog egy bejegyzést `fr`-re, nem pedig `fr-FR`-re.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    A lefordított szöveget ezután elküldi az IoT Hubnak.
+    The translated text is then sent to the IoT Hub.
 
-1. Futtasd a kódot a fordítások teszteléséhez. Győződj meg róla, hogy a funkcióalkalmazásod fut, és kérj egy időzítőt a felhasználói nyelven, akár úgy, hogy magad beszéled azt a nyelvet, akár egy fordító alkalmazás segítségével.
+1. Futtasd ezt a kódot a fordítások teszteléséhez. Ellenőrizd, hogy a függvényalkalmazás fut-e, majd kérj időzítőt a felhasználó nyelvén: beszélj te magad ezen a nyelven, vagy használj fordítóalkalmazást.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@ A beszédfelismerő szolgáltatás nemcsak a beszédet tudja szöveggé alakíta
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Szöveg fordítása a Fordító szolgáltatással
+## Szöveg fordítása a fordítószolgáltatással
 
-A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását beszéddé, ehelyett a Fordító szolgáltatást használhatod a szöveg fordítására. Ez a szolgáltatás egy REST API-t biztosít, amelyet a szöveg fordítására használhatsz.
+A beszédszolgáltatás nem támogatja a szöveg beszéddé alakítását fordítással együtt. Ehelyett a Translator szolgáltatással fordíthatod le a szöveget. Ez a szolgáltatás egy REST API-t biztosít, amellyel lefordíthatod a szöveget.
 
-### Feladat - a Fordító erőforrás használata szöveg fordítására
+### Feladat – szöveg fordítása a Translator-erőforrással
 
-1. Add hozzá a Fordító API kulcsát a `speech_api_key` alá:
+1. Add hozzá a Translator API-kulcsát a `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Cseréld ki a `<key>` helyére a Fordító szolgáltatás erőforrásának API kulcsát.
+    Cseréld le a `<key>` értékét a Translator szolgáltatáserőforrásod API-kulcsára.
 
-1. A `say` függvény fölé definiálj egy `translate_text` függvényt, amely a szöveget a szerver nyelvéről a felhasználói nyelvre fordítja:
+1. A `say` függvény fölé definiálj egy `translate_text` függvényt, amely a szöveget a kiszolgáló nyelvéről a felhasználó nyelvére fordítja:
 
     ```python
     def translate_text(text):
     ```
 
-1. Ebben a függvényben definiáld az URL-t és a fejlécet a REST API híváshoz:
+1. A függvényen belül definiáld a REST API-hívás URL-címét és fejléceit:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását 
     }
     ```
 
-    Ennek az API-nak az URL-je nem helyspecifikus, ehelyett a helyet egy fejlécben kell megadni. Az API kulcsot közvetlenül használják, így a beszédfelismerő szolgáltatással ellentétben nincs szükség hozzáférési token beszerzésére a tokenkibocsátó API-tól.
+    Ennek az API-nak az URL-címe nem függ a helytől; a helyet ehelyett fejlécben kell megadni. Az API-kulcsot közvetlenül használjuk, így a beszédszolgáltatással ellentétben nem kell hozzáférési jogkivonatot kérni a jogkibocsátó API-tól.
 
-1. Ez alatt definiáld a hívás paramétereit és törzsét:
+1. Ez alá definiáld a hívás paramétereit és törzsét:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását 
     }]
     ```
 
-    A `params` határozza meg az API híváshoz átadandó paramétereket, megadva a forrás- és célnyelveket. Ez a hívás a `from` nyelven lévő szöveget fordítja le a `to` nyelvre.
+    A `params` megadja az API-hívásnak átadandó paramétereket, köztük a forrás- és célnyelvet. Ez a hívás a `from` nyelvű szöveget a `to` nyelvére fordítja.
 
-    A `body` tartalmazza a lefordítandó szöveget. Ez egy tömb, mivel több szövegrészlet is lefordítható ugyanabban a hívásban.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Hajtsd végre a REST API hívást, és szerezd meg a választ:
+1. Hívd meg a REST API-t, és kérd le a választ:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    A visszakapott válasz egy JSON tömb, amely egy elemet tartalmaz a fordításokkal. Ez az elem egy tömböt tartalmaz az összes fordításról, amelyeket a törzsben átadtál.
+    A visszakapott válasz egy JSON-tömb, amely egy elemet tartalmaz a fordításokkal. Ebben az elemben egy tömb található a törzsben átadott összes elem fordításával.
 
     ```json
     [
@@ -154,13 +154,13 @@ A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását 
     ]
     ```
 
-1. Add vissza az első elem első fordításának `text` tulajdonságát:
+1. Add vissza az első tömb első elemének első fordításából a `test` tulajdonságot:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Frissítsd a `say` függvényt, hogy a kimondandó szöveget lefordítsa, mielőtt az SSML-t generálná:
+1. Frissítsd a `say` függvényt úgy, hogy lefordítsa a kimondandó szöveget az SSML létrehozása előtt:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását 
     print('Translated:', text)
     ```
 
-    Ez a kód az eredeti és a lefordított szöveget is kiírja a konzolra.
+    Ez a kód a szöveg eredeti és lefordított változatát is kiírja a konzolra.
 
-1. Futtasd a kódot. Győződj meg róla, hogy a funkcióalkalmazásod fut, és kérj egy időzítőt a felhasználói nyelven, akár úgy, hogy magad beszéled azt a nyelvet, akár egy fordító alkalmazás segítségével.
+1. Futtasd a kódot. Ellenőrizd, hogy a függvényalkalmazás fut-e, majd kérj időzítőt a felhasználó nyelvén: beszélj te magad ezen a nyelven, vagy használj fordítóalkalmazást.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ A beszédfelismerő szolgáltatás nem támogatja a szöveg visszafordítását 
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 A különböző nyelveken való kifejezésmódok eltérései miatt előfordulhat, hogy a fordítások kissé eltérnek a LUIS-nek adott példáktól. Ha ez a helyzet, adj hozzá több példát a LUIS-hez, tanítsd újra, majd publikáld újra a modellt.
+    > 💁 Mivel a különböző nyelveken eltérő módon fejezhetünk ki valamit, előfordulhat, hogy a kapott fordítások kissé eltérnek a LUIS-nak megadott példáktól. Ha ez történik, adj hozzá további példákat a LUIS-hoz, tanítsd be újra, majd tedd közzé ismét a modellt.
 
-> 💁 Ezt a kódot megtalálod a [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) mappában.
+> 💁 Ezt a kódot itt találod: [kód/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) mappa.
 
-😀 A többnyelvű időzítő programod sikeres volt!
+😀 Sikeresen elkészült a többnyelvű időzítőprogramod!!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

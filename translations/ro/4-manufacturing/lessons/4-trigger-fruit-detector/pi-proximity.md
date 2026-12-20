@@ -1,18 +1,18 @@
-# Detectează proximitatea - Raspberry Pi
+# Detectarea proximității - Raspberry Pi
 
-În această parte a lecției, vei adăuga un senzor de proximitate la Raspberry Pi și vei citi distanța de la acesta.
+În această parte a lecției, vei adăuga un senzor de proximitate la Raspberry Pi și vei citi distanța măsurată de acesta.
 
 ## Hardware
 
 Raspberry Pi are nevoie de un senzor de proximitate.
 
-Senzorul pe care îl vei folosi este un [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Acest senzor utilizează un modul de măsurare cu laser pentru a detecta distanța. Senzorul are un interval de măsurare de la 10mm la 2000mm (1cm - 2m) și va raporta valori destul de precise în acest interval, cu distanțele de peste 1000mm raportate ca 8109mm.
+Senzorul pe care îl vei folosi este un [senzor de distanță Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Acest senzor folosește un modul laser de măsurare a distanței. Are o rază de acțiune de la 10 mm la 2000 mm (1 cm - 2 m), iar valorile din acest interval sunt raportate cu destulă precizie; distanțele de peste 1000 mm sunt raportate ca 8109 mm.
 
-Telemetrul laser se află pe partea din spate a senzorului, partea opusă soclului Grove.
+Telemetrul laser se află pe partea din spate a senzorului, opusă conectorului Grove.
 
-Acesta este un senzor I²C.
+Acesta este un senzor I<sup>2</sup>C.
 
-### Conectează senzorul Time of Flight
+### Conectarea senzorului Time of Flight
 
 Senzorul Grove Time of Flight poate fi conectat la Raspberry Pi.
 
@@ -22,33 +22,33 @@ Conectează senzorul Time of Flight.
 
 ![Un senzor Grove Time of Flight](../../../../../translated_images/ro/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Introdu un capăt al unui cablu Grove în soclul senzorului Time of Flight. Acesta va intra doar într-un singur mod.
+1. Introdu un capăt al cablului Grove în conectorul senzorului Time of Flight. Se potrivește într-o singură poziție.
 
-1. Cu Raspberry Pi oprit, conectează celălalt capăt al cablului Grove la unul dintre soclurile I²C marcate **I²C** pe Grove Base Hat atașat la Pi. Aceste socluri se află pe rândul de jos, la capătul opus pinilor GPIO și lângă slotul pentru cablul camerei.
+1. Cu Raspberry Pi oprit, conectează celălalt capăt al cablului Grove la unul dintre conectorii I<sup>2</sup>C marcați **I<sup>2</sup>C** de pe placa Grove Base atașată la Pi. Acești conectori se află pe rândul de jos, la capătul opus pinilor GPI și lângă fanta cablului camerei.
 
-![Senzorul Grove Time of Flight conectat la soclul I²C](../../../../../translated_images/ro/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Senzorul Grove Time of Flight conectat la conectorul I²C](../../../../../translated_images/ro/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Programează senzorul Time of Flight
+## Programarea senzorului Time of Flight
 
-Raspberry Pi poate fi acum programat pentru a utiliza senzorul Time of Flight atașat.
+Acum, Raspberry Pi poate fi programat să folosească senzorul Time of Flight conectat.
 
 ### Sarcină - programează senzorul Time of Flight
 
 Programează dispozitivul.
 
-1. Pornește Pi-ul și așteaptă să se încarce.
+1. Pornește Pi și așteaptă să se inițializeze.
 
-1. Deschide codul `fruit-quality-detector` în VS Code, fie direct pe Pi, fie conectându-te prin extensia Remote SSH.
+1. Deschide `fruit-quality-detector` codul în VS Code, fie direct pe Pi, fie conectându-te prin extensia Remote SSH.
 
-1. Instalează pachetul rpi-vl53l0x Pip, un pachet Python care interacționează cu un senzor de distanță VL53L0X Time of Flight. Instalează-l folosind această comandă pip:
+1. Instalează pachetul Pip rpi-vl53l0x, un pachet Python care interacționează cu un senzor de distanță VL53L0X Time-of-Flight. Instalează-l folosind această comandă pip
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Creează un fișier nou în acest proiect numit `distance-sensor.py`.
+1. Creează un fișier nou în acest proiect, numit `distance-sensor.py`.
 
-    > 💁 O modalitate ușoară de a simula mai multe dispozitive IoT este să le implementezi pe fiecare într-un fișier Python separat, apoi să le rulezi simultan.
+    > 💁 O modalitate simplă de a simula mai multe dispozitive IoT este să creezi un fișier Python separat pentru fiecare și apoi să le rulezi în același timp.
 
 1. Adaugă următorul cod în acest fișier:
 
@@ -59,7 +59,7 @@ Programează dispozitivul.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Acest cod importă biblioteca Grove I²C bus și o bibliotecă pentru hardware-ul de bază al senzorului integrat în senzorul Grove Time of Flight.
+    Acesta importă biblioteca pentru magistrala Grove I<sup>2</sup>C și o bibliotecă de senzori pentru hardware-ul de bază al senzorului încorporat în senzorul Grove Time of Flight.
 
 1. Sub acest cod, adaugă următorul cod pentru a accesa senzorul:
 
@@ -68,9 +68,9 @@ Programează dispozitivul.
     distance_sensor.begin()    
     ```
 
-    Acest cod declară un senzor de distanță utilizând Grove I²C bus, apoi pornește senzorul.
+    Acest cod declară un senzor de distanță folosind magistrala Grove I<sup>2</sup>C, apoi pornește senzorul.
 
-1. În cele din urmă, adaugă un buclă infinită pentru a citi distanțele:
+1. În final, adaugă o buclă infinită pentru a citi distanțele:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Programează dispozitivul.
         time.sleep(1)
     ```
 
-    Acest cod așteaptă ca o valoare să fie gata pentru a fi citită de la senzor, apoi o afișează în consolă.
+    Acest cod așteaptă până când o valoare este gata pentru a fi citită de la senzor, apoi o afișează în consolă.
 
 1. Rulează acest cod.
 
-    > 💁 Nu uita că acest fișier se numește `distance-sensor.py`! Asigură-te că îl rulezi cu Python, nu cu `app.py`.
+    > 💁 Nu uita că acest fișier se numește `distance-sensor.py`! Asigură-te că îl rulezi prin Python, nu prin `app.py`.
 
-1. Vei vedea măsurători ale distanței apărând în consolă. Poziționează obiecte lângă senzor și vei vedea măsurătorile distanței:
+1. Vei vedea măsurătorile distanței apărând în consolă. Așază obiecte lângă senzor și vei vedea măsurătoarea distanței:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Programează dispozitivul.
     Distance = 151 mm
     ```
 
-    Telemetrul se află pe partea din spate a senzorului, așa că asigură-te că folosești partea corectă atunci când măsori distanța.
+    Telemetrul se află pe partea din spate a senzorului, așa că asigură-te că folosești partea corectă pentru măsurarea distanței.
 
-    ![Telemetrul de pe partea din spate a senzorului Time of Flight îndreptat spre o banană](../../../../../translated_images/ro/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/ro/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Poți găsi acest cod în folderul [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi).
+> 💁 Poți găsi acest cod în folderul [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) .
 
-😀 Programul tău pentru senzorul de proximitate a fost un succes!
+😀 Programul senzorului de proximitate a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,7 +4,7 @@
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
   - [4](../1-getting-started/lessons/4-connect-internet/README.md)
   
-- مزرعه
+- کشاورزی
   - [5](../2-farm/lessons/1-predict-plant-growth/README.md)
   - [6](../2-farm/lessons/2-detect-soil-moisture/README.md)
   - [7](../2-farm/lessons/3-automated-plant-watering/README.md)
@@ -13,7 +13,7 @@
   - [10](../2-farm/lessons/6-keep-your-plant-secure/README.md)
   
 
-- حمل و نقل
+- حمل‌ونقل
   - [11](../3-transport/lessons/1-location-tracking/README.md)
   - [12](../3-transport/lessons/2-store-location-data/README.md)
   - [13](../3-transport/lessons/3-visualize-location-data/README.md)
@@ -36,5 +36,9 @@
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
   - [24](../6-consumer/lessons/4-multiple-language-support/README.md)
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌ها باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، توصیه می‌شود از ترجمه حرفه‌ای انسانی استفاده کنید. ما مسئولیتی در قبال سوء تفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

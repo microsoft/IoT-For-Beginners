@@ -2,18 +2,20 @@
 
 ## Instrukcijos
 
-Kai kūrėte savo objektų detektorių, turėjote galimybę pasirinkti iš kelių domenų. Palyginkite, kaip gerai jie veikia jūsų atsargų detektoriui, ir aprašykite, kuris duoda geresnius rezultatus.
+Kurdami objektų detektorių galėjote pasirinkti iš kelių domenų. Palyginkite, kaip jie veikia jūsų atsargų detektoriuje, ir aprašykite, kuris iš jų duoda geresnių rezultatų.
 
-Norėdami pakeisti domeną, pasirinkite mygtuką **Settings** viršutiniame meniu, pasirinkite naują domeną, spustelėkite mygtuką **Save changes**, tada iš naujo apmokykite modelį. Įsitikinkite, kad testuojate su nauja modelio iteracija, apmokyta naudojant naują domeną.
+Norėdami pakeisti domeną, pasirinkite **Nustatymai** mygtuką viršutiniame meniu, pasirinkite naują domeną, tada pasirinkite **Išsaugoti pakeitimus** mygtuką, tada iš naujo išmokykite modelį. Būtinai išbandykite naują modelio iteraciją, išmokytą naudojant naują domeną.
 
 ## Vertinimo kriterijai
 
 | Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
-| ---------- | ------- | ---------- | ---------------- |
-| Modelio apmokymas su kitu domenu | Gebėjo pakeisti domeną ir iš naujo apmokyti modelį | Gebėjo pakeisti domeną ir iš naujo apmokyti modelį | Nepavyko pakeisti domeno arba iš naujo apmokyti modelio |
-| Modelio testavimas ir rezultatų palyginimas | Gebėjo testuoti modelį su skirtingais domenais, palyginti rezultatus ir aprašyti, kuris yra geresnis | Gebėjo testuoti modelį su skirtingais domenais, bet nesugebėjo palyginti rezultatų ir aprašyti, kuris yra geresnis | Nepavyko testuoti modelio su skirtingais domenais |
+| -------- | --------- | -------- | ----------------- |
+| Išmokyti modelį naudojant kitą domeną | Pavyko pakeisti domeną ir iš naujo išmokyti modelį | Pavyko pakeisti domeną ir iš naujo išmokyti modelį | Nepavyko pakeisti domeno arba iš naujo išmokyti modelio |
+| Išbandyti modelį ir palyginti rezultatus | Pavyko išbandyti modelį naudojant skirtingus domenus, palyginti rezultatus ir aprašyti, kuris variantas geresnis | Pavyko išbandyti modelį naudojant skirtingus domenus, tačiau nepavyko palyginti rezultatų ir aprašyti, kuris variantas geresnis | Nepavyko išbandyti modelio naudojant skirtingus domenus |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

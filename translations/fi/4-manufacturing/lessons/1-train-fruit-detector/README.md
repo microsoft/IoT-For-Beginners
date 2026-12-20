@@ -1,110 +1,110 @@
-# Kouluta hedelmien laadun tunnistaja
+# Kouluta hedelmien laadun tunnistin
 
-![Tämän oppitunnin yleiskatsaus sketchnotena](../../../../../translated_images/fi/lesson-15.843d21afdc6fb2bb.webp)
+![Oppitunnin yleiskatsaus sketchnote-kuvana](../../../../../translated_images/fi/lesson-15.843d21afdc6fb2bb.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvan tekijä: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi sen suurempana.
 
-Tämä video tarjoaa yleiskatsauksen Azure Custom Vision -palvelusta, joka käsitellään tässä oppitunnissa.
+Tällä videolla esitellään Azure Custom Vision -palvelu, jota käsitellään tässä oppitunnissa.
 
-[![Custom Vision – Koneoppiminen helposti | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – koneoppiminen helposti | Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video klikkaamalla yllä olevaa kuvaa
 
-## Ennakkokysely
+## Ennakkotesti
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Ennakkotesti](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Johdanto
 
-Viime aikojen tekoälyn (AI) ja koneoppimisen (ML) nousu tarjoaa laajan valikoiman mahdollisuuksia nykyajan kehittäjille. ML-malleja voidaan kouluttaa tunnistamaan erilaisia asioita kuvista, kuten raakoja hedelmiä, ja tätä voidaan käyttää IoT-laitteissa auttamaan tuottamaan lajittelua joko sadonkorjuun aikana tai tehtaissa ja varastoissa tapahtuvan käsittelyn yhteydessä.
+Tekoälyn (AI) ja koneoppimisen (ML) viimeaikainen yleistyminen tarjoaa nykypäivän kehittäjille monenlaisia mahdollisuuksia. ML-malleja voidaan kouluttaa tunnistamaan kuvista erilaisia asioita, kuten kypsymättömiä hedelmiä. Tätä voidaan hyödyntää IoT-laitteissa, joiden avulla tuotteita voidaan lajitella sadonkorjuun yhteydessä tai tehtaiden ja varastojen käsittelyn aikana.
 
-Tässä oppitunnissa opit kuvien luokittelusta - ML-mallien avulla erottamaan kuvia eri asioista. Opit kouluttamaan kuvien luokittelijan erottamaan hyvät hedelmät huonoista, kuten liian raaoista, ylikypsistä, kolhiintuneista tai pilaantuneista.
+Tässä oppitunnissa opit kuvien luokittelusta eli siitä, miten ML-mallien avulla erotetaan toisistaan eri asioita esittävät kuvat. Opit kouluttamaan kuvien luokittimen erottamaan hyvälaatuiset hedelmät huonolaatuisista, kuten ali- tai ylikypsistä, kolhiintuneista tai mädäntyneistä hedelmistä.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [AI:n ja ML:n käyttö ruoan lajittelussa](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kuvien luokittelu koneoppimisen avulla](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kuvien luokittelijan kouluttaminen](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kuvien luokittelijan testaaminen](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kuvien luokittelijan uudelleenkouluttaminen](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Ruoan lajittelu tekoälyn ja koneoppimisen avulla](#using-ai-and-ml-to-sort-food)
+* [Kuvien luokittelu koneoppimisen avulla](#image-classification-via-machine-learning)
+* [Kuvien luokittimen kouluttaminen](#train-an-image-classifier)
+* [Kuvien luokittimen testaaminen](#test-your-image-classifier)
+* [Kuvien luokittimen uudelleenkouluttaminen](#retrain-your-image-classifier)
 
-## AI:n ja ML:n käyttö ruoan lajittelussa
+## Ruoan lajittelu tekoälyn ja koneoppimisen avulla
 
-Maailman väestön ruokkiminen on haastavaa, erityisesti hinnalla, joka tekee ruoasta kaikkien saatavilla. Yksi suurimmista kustannuksista on työvoima, joten viljelijät kääntyvät yhä enemmän automaation ja IoT-työkalujen puoleen vähentääkseen työvoimakustannuksiaan. Käsin korjaaminen on työlästä (ja usein raskasta työtä), ja sitä korvataan koneilla, erityisesti rikkaammissa maissa. Vaikka koneiden käyttö sadonkorjuussa säästää kustannuksia, siinä on haittapuoli - kyky lajitella ruokaa sadonkorjuun aikana.
+Maailman väestön ruokkiminen on vaikeaa, varsinkin niin, että ruoka pysyy kaikille kohtuuhintaisena. Yksi suurimmista kustannuksista on työvoima, joten maanviljelijät turvautuvat yhä useammin automaatioon ja IoT:n kaltaisiin työkaluihin työvoimakustannusten pienentämiseksi. Käsin korjaaminen vaatii paljon työtä (ja on usein raskasta raadantaa), joten se korvataan koneilla erityisesti vauraammissa maissa. Vaikka koneiden käyttö sadonkorjuussa säästää rahaa, sillä on myös huono puolensa: tuotteita ei voida lajitella sadonkorjuun aikana.
 
-Kaikki sadot eivät kypsy tasaisesti. Esimerkiksi tomaateissa voi olla vielä vihreitä hedelmiä, kun suurin osa on valmis korjattavaksi. Vaikka näiden varhainen korjaaminen on hukkaa, viljelijälle on halvempaa ja helpompaa korjata kaikki koneella ja hävittää raaka tuote myöhemmin.
+Kaikki sato ei kypsy tasaisesti. Esimerkiksi tomaattiköynnöksessä voi olla vielä vihreitä tomaatteja, kun suurin osa sadosta on jo valmis korjattavaksi. Vaikka niiden korjaaminen ennenaikaisesti on tuhlausta, viljelijälle on halvempaa ja helpompaa korjata kaikki koneilla ja hävittää kypsymättömät tuotteet myöhemmin.
 
-✅ Tarkastele erilaisia hedelmiä tai vihanneksia, joko lähelläsi kasvavilla tiloilla tai puutarhassasi, tai kaupoissa. Ovatko ne kaikki saman kypsyisiä, vai näetkö vaihtelua?
+✅ Tarkastele erilaisia hedelmiä tai vihanneksia, jotka kasvavat lähelläsi maatilalla tai puutarhassasi, tai joita on kaupoissa. Ovatko ne kaikki yhtä kypsiä vai huomaatko eroja?
 
-Automaattisen sadonkorjuun nousu siirsi tuottelajittelun sadonkorjuusta tehtaaseen. Ruoka kulki pitkillä kuljetushihnoilla, joissa tiimit poimivat tuotteita ja poistivat kaiken, mikä ei täyttänyt vaadittua laatustandardia. Sadonkorjuu oli halvempaa koneiden ansiosta, mutta ruoan manuaalinen lajittelu oli edelleen kallista.
+Automaattisen sadonkorjuun yleistyessä tuotteiden lajittelu siirtyi pellolta tehtaalle. Ruoka kulki pitkiä kuljetinhihnoja pitkin, ja työntekijäryhmät poimivat siitä kaiken, mikä ei täyttänyt vaadittuja laatustandardeja. Koneet tekivät sadonkorjuusta halvempaa, mutta ruoan käsinlajittelusta aiheutui yhä kustannuksia.
 
-![Jos punainen tomaatti havaitaan, se jatkaa matkaansa keskeytyksettä. Jos vihreä tomaatti havaitaan, vipu heittää sen jäteastiaan.](../../../../../translated_images/fi/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Jos punainen tomaatti tunnistetaan, se jatkaa matkaansa keskeytyksettä. Jos tunnistetaan vihreä tomaatti, vipu sinkauttaa sen jäteastiaan](../../../../../translated_images/fi/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Seuraava kehitysaskel oli käyttää koneita lajitteluun, joko sadonkorjuukoneeseen sisäänrakennettuna tai käsittelylaitoksissa. Näiden koneiden ensimmäinen sukupolvi käytti optisia sensoreita värien havaitsemiseen, ohjaten toimilaitteita työntämään vihreät tomaatit jäteastiaan vipujen tai ilmapuhallusten avulla, jättäen punaiset tomaatit jatkamaan kuljetushihnoilla.
+Seuraavaksi lajitteluun alettiin käyttää koneita, jotka oli joko rakennettu osaksi sadonkorjuukonetta tai sijoitettu käsittelylaitoksiin. Näiden koneiden ensimmäinen sukupolvi käytti optisia antureita värien tunnistamiseen ja ohjasi toimilaitteita, jotka työnsivät vihreät tomaatit vipujen tai ilmapuhallusten avulla jäteastiaan. Punaiset tomaatit saivat jatkaa matkaansa kuljetinhihnojen verkostossa.
 
-Tässä videossa, kun tomaatit putoavat yhdeltä kuljetushihnalta toiselle, vihreät tomaatit havaitaan ja heitetään astiaan vipujen avulla.
+Tällä videolla tomaatit putoavat kuljetinhihnalta toiselle, ja vihreät tomaatit tunnistetaan ja sinkautetaan vipujen avulla astiaan.
 
-✅ Mitä olosuhteita tarvitsisit tehtaassa tai pellolla, jotta nämä optiset sensorit toimisivat oikein?
+✅ Millaisia olosuhteita tehtaassa tai pellolla tarvitaan, jotta optiset anturit toimisivat oikein?
 
-Näiden lajittelukoneiden viimeisimmät kehitysaskeleet hyödyntävät AI:ta ja ML:ää, käyttäen malleja, jotka on koulutettu erottamaan hyvä tuote huonosta, ei vain ilmeisten värieroavaisuuksien, kuten vihreät tomaatit vs punaiset, vaan myös hienovaraisempien ulkonäköerojen perusteella, jotka voivat viitata sairauteen tai kolhiintumiseen.
+Näiden lajittelukoneiden uusimmissa versioissa hyödynnetään tekoälyä ja koneoppimista. Niissä käytetään malleja, jotka on koulutettu erottamaan hyvälaatuiset tuotteet huonolaatuisista. Pelkkien selvien värieron, kuten vihreiden ja punaisten tomaattien, lisäksi tunnistetaan myös hienovaraisempia ulkonäköeroja, jotka voivat viitata sairauteen tai kolhuihin.
 
 ## Kuvien luokittelu koneoppimisen avulla
 
-Perinteinen ohjelmointi tarkoittaa, että otat dataa, sovellat algoritmia siihen ja saat tuloksen. Esimerkiksi edellisessä projektissa otit GPS-koordinaatteja ja geoaidan, sovelsit Azure Mapsin tarjoamaa algoritmia ja sait tulokseksi, oliko piste geoaidan sisällä vai ulkopuolella. Syötit lisää dataa, sait lisää tuloksia.
+Perinteisessä ohjelmoinnissa otat dataa, sovellat siihen algoritmia ja saat tuloksen. Esimerkiksi edellisessä projektissa käytit GPS-koordinaatteja ja georajaa, sovelsit Azure Mapsin tarjoamaa algoritmia ja sait tulokseksi tiedon siitä, oliko piste georajan sisä- vai ulkopuolella. Syötät lisää dataa ja saat lisää tuloksia.
 
-![Perinteinen kehitys ottaa syötteen ja algoritmin ja antaa tuloksen. Koneoppiminen käyttää syöte- ja tulosdataa mallin kouluttamiseen, ja tämä malli voi ottaa uutta syötettä ja tuottaa uusia tuloksia.](../../../../../translated_images/fi/traditional-vs-ml.5c20c169621fa539.webp)
+![Perinteisessä kehityksessä syöte ja algoritmi tuottavat tuloksen. Koneoppimisessa syöte- ja tulosdataa käytetään mallin kouluttamiseen, ja malli voi luoda uutta tulosdataa uusien syötetietojen perusteella](../../../../../translated_images/fi/traditional-vs-ml.5c20c169621fa539.webp)
 
-Koneoppiminen kääntää tämän ympäri - aloitat datalla ja tunnetuilla tuloksilla, ja koneoppimisalgoritmi oppii datasta. Voit sitten ottaa tämän koulutetun algoritmin, jota kutsutaan *koneoppimismalliksi* tai *malliksi*, ja syöttää uutta dataa saadaksesi uusia tuloksia.
+Koneoppimisessa tämä toimii päinvastoin: aloitat datasta ja tunnetuista tuloksista, ja koneoppimisalgoritmi oppii datasta. Voit sitten käyttää koulutettua algoritmia, jota kutsutaan *koneoppimismalliksi* tai *malliksi*, ja syöttää sille uutta dataa saadaksesi uusia tuloksia.
 
-> 🎓 Prosessia, jossa koneoppimisalgoritmi oppii datasta, kutsutaan *kouluttamiseksi*. Syötteet ja tunnetut tulokset kutsutaan *koulutusdataksi*.
+> 🎓 Prosessia, jossa koneoppimisalgoritmi oppii datasta, kutsutaan *kouluttamiseksi*. Syötteitä ja tunnettuja tuloksia kutsutaan *koulutusdataksi*.
 
-Esimerkiksi voisit antaa mallille miljoonia kuvia raaoista banaaneista syötteenä, ja koulutustuloksena `raaka`, sekä miljoonia kypsien banaanien kuvia syötteenä ja tuloksena `kypsä`. ML-algoritmi loisi sitten mallin tämän datan perusteella. Voit sitten antaa tälle mallille uuden kuvan banaanista, ja se ennustaisi, onko uusi kuva kypsä vai raaka banaani.
+Voit esimerkiksi syöttää mallille miljoonia kuvia kypsymättömistä banaaneista koulutusdatana ja määrittää koulutuksen tulokseksi `unripe`, ja miljoonia kuvia kypsistä banaaneista koulutusdatana sekä määrittää tulokseksi `ripe`. ML-algoritmi luo sitten tämän datan perusteella mallin. Kun annat mallille uuden kuvan banaanista, se ennustaa, onko banaani kypsä vai kypsymätön.
 
-> 🎓 ML-mallien tuloksia kutsutaan *ennusteiksi*.
+> 🎓 ML-mallien tuloksia kutsutaan *ennusteiksi*
 
-![2 banaania, kypsä banaani ennustuksella 99,7% kypsä, 0,3% raaka, ja raaka banaani ennustuksella 1,4% kypsä, 98,6% raaka.](../../../../../translated_images/fi/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Kaksi banaania: kypsän banaanin ennuste on 99,7 % kypsä ja 0,3 % kypsymätön; kypsymättömän banaanin ennuste on 1,4 % kypsä ja 98,6 % kypsymätön](../../../../../translated_images/fi/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-ML-mallit eivät anna binäärivastausta, vaan todennäköisyyksiä. Esimerkiksi malli voi saada kuvan banaanista ja ennustaa `kypsä` 99,7% ja `raaka` 0,3%. Koodisi valitsisi parhaan ennustuksen ja päättäisi, että banaani on kypsä.
+ML-mallit eivät anna kyllä- tai ei-vastausta, vaan todennäköisyyksiä. Esimerkiksi mallille voidaan näyttää banaanin kuva, ja se ennustaa, että banaani on `ripe` 99,7-prosenttisella todennäköisyydellä kypsä ja `unripe` 0,3-prosenttisella todennäköisyydellä kypsymätön. Koodisi valitsee sitten todennäköisimmän ennusteen ja päättelee banaanin olevan kypsä.
 
-ML-mallia, jota käytetään tällaisten kuvien tunnistamiseen, kutsutaan *kuvien luokittelijaksi* - sille annetaan merkittyjä kuvia, ja se luokittelee uusia kuvia näiden merkintöjen perusteella.
+Tällaisten kuvien tunnistamiseen käytettävää ML-mallia kutsutaan *kuvien luokittimeksi* – sille annetaan nimettyjä kuvia, minkä jälkeen se luokittelee uusia kuvia näiden nimikkeiden perusteella.
 
-> 💁 Tämä on yksinkertaistus, ja on olemassa monia muita tapoja kouluttaa malleja, jotka eivät aina tarvitse merkittyjä tuloksia, kuten ohjaamaton oppiminen. Jos haluat oppia lisää ML:stä, tutustu [ML for beginners -koneoppimisen 24 oppitunnin kurssiin](https://aka.ms/ML-beginners).
+> 💁 Tämä on yksinkertaistus, ja malleja voidaan kouluttaa monilla muillakin tavoilla, joissa ei aina tarvita nimettyjä tuloksia, kuten ohjaamattomassa oppimisessa. Jos haluat oppia lisää koneoppimisesta, tutustu kurssiin [Koneoppimista aloittelijoille – 24 oppitunnin kurssi](https://aka.ms/ML-beginners).
 
-## Kuvien luokittelijan kouluttaminen
+## Kuvien luokittimen kouluttaminen
 
-Jotta voit onnistuneesti kouluttaa kuvien luokittelijan, tarvitset miljoonia kuvia. Kuitenkin, kun sinulla on kuvien luokittelija, joka on koulutettu miljoonilla tai miljardeilla erilaisilla kuvilla, voit käyttää sitä uudelleen ja kouluttaa sen uudelleen pienellä määrällä kuvia ja saada hyviä tuloksia, käyttäen prosessia nimeltä *siirto-oppiminen*.
+Kuvien luokittimen onnistunut kouluttaminen vaatii miljoonia kuvia. Kun kuvien luokitin on koulutettu miljoonilla tai miljardeilla erilaisilla kuvilla, sitä voidaan kuitenkin käyttää uudelleen ja kouluttaa uudelleen pienellä kuvamäärällä hyvien tulosten saamiseksi. Tätä kutsutaan *siirto-oppimiseksi*.
 
-> 🎓 Siirto-oppiminen tarkoittaa, että siirrät oppimisen olemassa olevasta ML-mallista uuteen malliin uuden datan perusteella.
+> 🎓 Siirto-oppimisessa aiemmin koulutetun ML-mallin oppeja siirretään uuteen malliin, joka perustuu uuteen dataan.
 
-Kun kuvien luokittelija on koulutettu laajalle valikoimalle kuvia, sen sisäiset mekanismit ovat erinomaisia muotojen, värien ja kuvioiden tunnistamisessa. Siirto-oppiminen mahdollistaa mallin käyttämään jo oppimaansa kuvien osien tunnistamisessa ja käyttämään sitä uusien kuvien tunnistamiseen.
+Kun kuvien luokitin on koulutettu tunnistamaan monenlaisia kuvia, se osaa hyvin tunnistaa muotoja, värejä ja kuvioita. Siirto-oppimisen avulla malli voi hyödyntää jo oppimaansa kuvien osien tunnistamisesta ja käyttää sitä uusien kuvien tunnistamiseen.
 
-![Kun osaat tunnistaa muodot, ne voidaan järjestää eri tavoin veneen tai kissan muodostamiseksi.](../../../../../translated_images/fi/shapes-to-images.1a309f0ea88dd66f.webp)
+![Kun osaat tunnistaa muotoja, voit yhdistää niitä eri tavoin ja muodostaa veneen tai kissan](../../../../../translated_images/fi/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Voit ajatella tätä vähän kuin lasten muotokirjoja, joissa kun osaat tunnistaa puolipyöreän, suorakulmion ja kolmion, voit tunnistaa purjeveneen tai kissan riippuen näiden muotojen järjestelystä. Kuvien luokittelija voi tunnistaa muodot, ja siirto-oppiminen opettaa sille, mikä yhdistelmä muodostaa veneen tai kissan - tai kypsän banaanin.
+Tätä voi verrata lasten muotopalakirjoihin: kun osaat tunnistaa puoliympyrän, suorakulmion ja kolmion, voit tunnistaa purjeveneen tai kissan sen mukaan, miten nämä muodot on yhdistetty. Kuvien luokitin tunnistaa muodot, ja siirto-oppiminen opettaa sille, millaisesta muotojen yhdistelmästä muodostuu vene, kissa tai kypsä banaani.
 
-On olemassa laaja valikoima työkaluja, jotka voivat auttaa sinua tässä, mukaan lukien pilvipohjaiset palvelut, jotka voivat auttaa sinua kouluttamaan mallisi ja käyttämään sitä verkkosovellusrajapintojen kautta.
+Tähän on saatavilla monenlaisia työkaluja, mukaan lukien pilvipalvelut, joiden avulla voit kouluttaa mallisi ja käyttää sitä sitten verkko-APIen kautta.
 
-> 💁 Näiden mallien kouluttaminen vaatii paljon laskentatehoa, yleensä grafiikkaprosessoreiden (GPU) avulla. Sama erikoistunut laitteisto, joka tekee Xbox-peleistäsi upeita, voidaan käyttää koneoppimismallien kouluttamiseen. Pilvipalveluiden avulla voit vuokrata aikaa tehokkaille tietokoneille, joissa on GPU:t, kouluttaaksesi näitä malleja, saaden käyttöösi tarvitsemasi laskentatehon vain ajaksi, jonka tarvitset.
+> 💁 Näiden mallien kouluttaminen vaatii paljon laskentatehoa, jota tuotetaan yleensä näytönohjaimilla eli GPU:illa. Sama erikoislaitteisto, jonka ansiosta Xbox-pelit näyttävät upeilta, sopii myös koneoppimismallien kouluttamiseen. Pilvipalvelussa voit vuokrata tehokkaita GPU-tietokoneita mallien koulutusta varten ja saada käyttöösi tarvitsemasi laskentatehon juuri siksi ajaksi, kun sitä tarvitset.
 
 ## Custom Vision
 
-Custom Vision on pilvipohjainen työkalu kuvien luokittelijoiden kouluttamiseen. Sen avulla voit kouluttaa luokittelijan käyttämällä vain pientä määrää kuvia. Voit ladata kuvia verkkosivuston, verkkosovellusrajapinnan tai SDK:n kautta, antaen jokaiselle kuvalle *tunnisteen*, joka sisältää kuvan luokituksen. Sen jälkeen voit kouluttaa mallin ja testata sen suorituskykyä. Kun olet tyytyväinen malliin, voit julkaista sen versioita, joita voidaan käyttää verkkosovellusrajapinnan tai SDK:n kautta.
+Custom Vision on pilvipohjainen työkalu kuvien luokittimien kouluttamiseen. Sen avulla voit kouluttaa luokittimen vain muutamalla kuvalla. Voit ladata kuvia verkkoportaalin, verkko-API:n tai SDK:n kautta ja antaa kullekin kuvalle *tunnisteen* joka ilmaisee kuvan luokan. Tämän jälkeen koulutat mallin ja testaat sen toimintaa. Kun olet tyytyväinen malliin, voit julkaista siitä versioita, joita voi käyttää verkko-API:n tai SDK:n kautta.
 
 ![Azure Custom Vision -logo](../../../../../translated_images/fi/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Voit kouluttaa Custom Vision -mallin vain 5 kuvalla per luokitus, mutta enemmän on parempi. Saat parempia tuloksia vähintään 30 kuvalla.
+> 💁 Voit kouluttaa mukautetun vision mallin niinkin vähillä kuin viidellä kuvalla luokkaa kohden, mutta useammasta kuvasta on hyötyä. Tulokset paranevat, kun kuvia on vähintään 30.
 
-Custom Vision on osa Microsoftin AI-työkalujen valikoimaa, jota kutsutaan Cognitive Servicesiksi. Nämä ovat AI-työkaluja, joita voidaan käyttää joko ilman koulutusta tai pienellä määrällä koulutusta. Ne sisältävät puheentunnistuksen ja käännöksen, kielen ymmärtämisen ja kuvien analysoinnin. Nämä ovat saatavilla ilmaisella tasolla Azure-palveluina.
+Custom Vision on osa Microsoftin Cognitive Services -tekoälytyökalujen valikoimaa. Näitä tekoälytyökaluja voi käyttää joko ilman koulutusta tai vähäisellä koulutuksella. Niihin kuuluu puheentunnistus ja kääntäminen, kielen ymmärtäminen sekä kuvien analysointi. Palveluita on saatavilla Azuresta maksuttomalla palvelutasolla.
 
-> 💁 Ilmainen taso riittää mallin luomiseen, sen kouluttamiseen ja sen käyttämiseen kehitystyössä. Voit lukea ilmaisen tason rajoituksista [Custom Vision Limits and quotas -sivulta Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Maksuton palvelutaso riittää hyvin mallin luomiseen ja kouluttamiseen sekä sen käyttämiseen kehitystyössä. Maksuttoman palvelutason rajoituksista voit lukea sivulta [Custom Visionin rajoitukset ja kiintiöt Microsoftin dokumentaatiossa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Tehtävä - luo Cognitive Services -resurssi
+### Tehtävä – kognitiivisten palveluiden resurssin luominen
 
-Custom Visionin käyttämiseksi sinun täytyy ensin luoda kaksi Cognitive Services -resurssia Azureen Azure CLI:n avulla, yksi Custom Vision -koulutusta varten ja toinen Custom Vision -ennustusta varten.
+Custom Visionin käyttöä varten sinun on ensin luotava Azureen kaksi kognitiivisten palveluiden resurssia Azure CLI:n avulla: toinen Custom Visionin koulutusta ja toinen ennusteiden tekemistä varten.
 
-1. Luo resurssiryhmä tätä projektia varten nimeltä `fruit-quality-detector`.
+1. Luo tätä projektia varten resurssiryhmä nimeltä `fruit-quality-detector`
 
-1. Käytä seuraavaa komentoa luodaksesi ilmaisen Custom Vision -koulutusresurssin:
+1. Luo maksuton Custom Vision -koulutusresurssi seuraavalla komennolla:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Custom Visionin käyttämiseksi sinun täytyy ensin luoda kaksi Cognitive Servic
                                         --location <location>
     ```
 
-    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmän luomisessa.
+    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmää luodessasi.
 
-    Tämä luo Custom Vision -koulutusresurssin resurssiryhmääsi. Sen nimi on `fruit-quality-detector-training` ja se käyttää `F0` SKU:ta, joka on ilmainen taso. `--yes` -vaihtoehto tarkoittaa, että hyväksyt Cognitive Servicesin ehdot ja edellytykset.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Käytä `S0` SKU:ta, jos sinulla on jo ilmainen tili, joka käyttää mitä tahansa Cognitive Services -palvelua.
+> 💁 Käytä `S0` SKU:ta, jos sinulla on jo maksuton tili jossakin Cognitive Services -palvelussa.
 
-1. Käytä seuraavaa komentoa luodaksesi ilmaisen Custom Vision -ennustusresurssin:
+1. Luo maksuton Custom Vision -ennusteresurssi seuraavalla komennolla:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,79 +132,81 @@ Custom Visionin käyttämiseksi sinun täytyy ensin luoda kaksi Cognitive Servic
                                         --location <location>
     ```
 
-    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmän luomisessa.
+    Korvaa `<location>` sijainnilla, jota käytit resurssiryhmää luodessasi.
 
-    Tämä luo Custom Vision -ennustusresurssin resurssiryhmääsi. Sen nimi on `fruit-quality-detector-prediction` ja se käyttää `F0` SKU:ta, joka on ilmainen taso. `--yes` -vaihtoehto tarkoittaa, että hyväksyt Cognitive Servicesin ehdot ja edellytykset.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Tehtävä - luo kuvien luokitteluprojekti
+### Tehtävä – kuvien luokitinprojektin luominen
 
-1. Käynnistä Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai) ja kirjaudu sisään Microsoft-tililläsi, jota käytit Azure-tiliäsi varten.
+1. Avaa Custom Vision -portaali osoitteessa [CustomVision.ai](https://customvision.ai)ja kirjaudu sisään Microsoft-tilillä, jota käytit Azure-tilissäsi.
 
-1. Seuraa [Microsoft-dokumentaation luokittelijan pikaohjeen uuden projektin luomisen osaa](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) luodaksesi uuden Custom Vision -projektin. Käyttöliittymä voi muuttua, ja nämä dokumentit ovat aina ajantasaisin viite.
+1. Luo uusi Custom Vision -projekti noudattamalla Microsoftin dokumentaation luokittimen luomisen pikaoppaan osiota [Luo uusi projekti](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) . Käyttöliittymä saattaa muuttua, ja dokumentaatio on aina ajantasaisin ohje.
 
     Nimeä projektisi `fruit-quality-detector`.
 
-    Kun luot projektisi, varmista, että käytät aiemmin luomaasi `fruit-quality-detector-training` -resurssia. Käytä *Classification*-projektityyppiä, *Multiclass*-luokittelutyyppiä ja *Food*-toimialaa.
+    Kun luot projektin, muista käyttää aiemmin luomaasi `fruit-quality-detector-training` resurssia. Valitse *Luokittelu* projektityypiksi, *Moniluokkainen* luokittelutyypiksi ja *Ruoka* toimialueeksi.
 
-    ![Custom Vision -projektin asetukset, nimi asetettu fruit-quality-detector, ei kuvausta, resurssi asetettu fruit-quality-detector-training, projektityyppi asetettu classification, luokittelutyypit asetettu multi class ja toimialat asetettu food.](../../../../../translated_images/fi/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Mukautetun Vision-projektin asetukset: nimeksi on asetettu fruit-quality-detector, kuvaus puuttuu, resurssiksi on valittu fruit-quality-detector-training, projektityypiksi luokittelu, luokittelutyypiksi moniluokkainen ja toimialueeksi ruoka](../../../../../translated_images/fi/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Käytä aikaa tutustuaksesi Custom Vision -käyttöliittymään kuvien luokittelijallesi.
+✅ Tutustu rauhassa kuvien luokittimen Custom Vision -käyttöliittymään.
 
-### Tehtävä - kouluta kuvien luokittelijaprojektisi
+### Tehtävä – kuvien luokitinprojektin kouluttaminen
 
-Kuvien luokittelijan kouluttamiseksi tarvitset useita kuvia hedelmistä, sekä hyvä- että huonolaatuisia, jotta voit merkitä ne hyviksi ja huonoiksi, kuten kypsäksi ja ylikypsäksi banaaniksi.
-💁 Nämä luokittelijat voivat luokitella kuvia mistä tahansa, joten jos sinulla ei ole erilaista laatua olevia hedelmiä käsillä, voit käyttää kahta erilaista hedelmälajia tai kissoja ja koiria!
-Ideaalisesti jokaisessa kuvassa tulisi olla vain hedelmä, joko yhtenäisellä taustalla tai monipuolisilla taustoilla. Varmista, ettei taustalla ole mitään, mikä viittaa kypsään tai raakaan hedelmään.
+Kuvien luokittimen kouluttamista varten tarvitset useita hedelmäkuvia, sekä hyvä- että huonolaatuisista hedelmistä. Merkitse ne hyvä- ja huonolaatuisiksi, esimerkiksi kypsä ja ylikypsä banaani.
 
-> 💁 On tärkeää, ettei taustat tai esineet, jotka eivät liity luokiteltavaan asiaan, ole spesifisiä jokaiselle tunnisteelle. Muuten luokitin saattaa luokitella pelkän taustan perusteella. Esimerkiksi ihosyövän luokitin koulutettiin normaaleilla ja syöpäisillä luomilla, ja syöpäiset luomet olivat aina mitattavina viivottimella. Lopulta luokitin oli lähes 100 % tarkka tunnistamaan viivottimia kuvista, ei syöpäisiä luomia.
+> 💁 Nämä luokittimet voivat luokitella mitä tahansa kuvia. Jos sinulla ei ole saatavilla erikypsyyksisiä hedelmiä, voit käyttää kahta eri hedelmälajia tai vaikkapa kissoja ja koiria!
 
-Kuvien luokittimet toimivat hyvin matalalla resoluutiolla. Esimerkiksi Custom Vision voi käyttää koulutus- ja ennustekuvia, joiden koko on jopa 10240x10240, mutta malli koulutetaan ja toimii kuvilla, joiden koko on 227x227. Suuremmat kuvat pienennetään tähän kokoon, joten varmista, että luokiteltava asia täyttää suuren osan kuvasta, muuten se voi olla liian pieni luokittimen käyttämässä pienemmässä kuvassa.
+Ihannetapauksessa jokaisessa kuvassa näkyy vain hedelmä, ja tausta on joko aina samanlainen tai vaihtelee paljon. Varmista, ettei taustalla ole mitään sellaista, mikä liittyy nimenomaan kypsään tai kypsymättömään hedelmään.
 
-1. Kerää kuvia luokittimellesi. Tarvitset vähintään 5 kuvaa jokaista tunnistetta varten kouluttaaksesi luokittimen, mutta mitä enemmän, sen parempi. Tarvitset myös muutamia lisäkuvia luokittimen testaamiseen. Näiden kuvien tulisi olla erilaisia kuvia samasta asiasta. Esimerkiksi:
+> 💁 On tärkeää välttää tiettyjä taustoja tai sellaisia kuvassa näkyviä asioita, jotka eivät liity kyseisen tunnisteen mukaiseen luokiteltavaan kohteeseen. Muuten luokitin saattaa tehdä luokituksen taustan perusteella. Eräs ihosyöpäluokitin koulutettiin normaaleilla ja syöpäkasvaimia sisältävillä luomilla, ja kaikissa syöpäkasvaimia sisältävissä kuvissa oli niiden kokoa mittaava viivain. Kävi ilmi, että luokitin tunnisti kuvista viivaimet lähes 100-prosenttisella tarkkuudella, ei syöpäkasvaimia.
 
-    * Käytä 2 kypsää banaania ja ota kuvia kummastakin eri kulmista, vähintään 7 kuvaa (5 koulutukseen, 2 testaukseen), mutta mieluiten enemmän.
+Kuvien luokittimet toimivat hyvin pienellä tarkkuudella. Esimerkiksi Custom Vision voi ottaa koulutus- ja ennustuskuvia, joiden koko on enintään 10240x10240, mutta se kouluttaa mallin ja suorittaa sen 227x227-kokoisilla kuvilla. Suuremmat kuvat pienennetään tähän kokoon, joten varmista, että luokiteltava kohde täyttää suuren osan kuvasta. Muuten se voi jäädä liian pieneksi luokittimen käyttämässä pienemmässä kuvassa.
+
+1. Kerää kuvia luokitinta varten. Luokittimen kouluttamiseen tarvitaan vähintään 5 kuvaa kutakin tunnistetta kohti, mutta mitä enemmän, sitä parempi. Tarvitset myös muutaman lisäkuvan luokittimen testaamiseen. Kaikkien kuvien tulee esittää samaa asiaa eri kuvissa. Esimerkiksi:
+
+    * Ota kahdesta kypsästä banaanista kuvia eri kulmista, vähintään 7 kuvaa (5 koulutukseen, 2 testaukseen), mutta mieluiten enemmän.
 
         ![Kuvia kahdesta eri banaanista](../../../../../translated_images/fi/banana-training-images.530eb203346d73bc.webp)
 
-    * Toista sama prosessi käyttäen 2 raakaa banaania.
+    * Toista sama kahdella raa'alla banaanilla
 
-    Sinulla tulisi olla vähintään 10 koulutuskuvaa, joista vähintään 5 kypsää ja 5 raakaa, sekä 4 testauskuvaa, 2 kypsää ja 2 raakaa. Kuvien tulisi olla png- tai jpeg-muodossa, alle 6MB. Jos luot ne esimerkiksi iPhonella, ne voivat olla korkearesoluutioisia HEIC-kuvia, jotka täytyy muuntaa ja mahdollisesti pienentää. Mitä enemmän kuvia, sen parempi, ja sinulla tulisi olla saman verran kypsiä ja raakoja.
+    Sinulla pitäisi olla vähintään 10 koulutuskuvaa, joista vähintään 5 esittää kypsää ja 5 raakaa banaania, sekä 4 testikuvaa: 2 kypsästä ja 2 raa'asta banaanista. Kuvien tulee olla PNG- tai JPEG-muodossa ja alle 6 Mt:n kokoisia. Jos luot kuvat esimerkiksi iPhonella, ne voivat olla suuritarkkuuksisia HEIC-kuvia, joten ne täytyy muuntaa ja mahdollisesti pienentää. Mitä enemmän kuvia, sitä parempi. Kypsiä ja raakoja banaaneja esittäviä kuvia pitäisi olla suunnilleen yhtä paljon.
 
-    Jos sinulla ei ole sekä kypsiä että raakoja hedelmiä, voit käyttää eri hedelmiä tai mitä tahansa kahta saatavilla olevaa esinettä. Voit myös löytää esimerkkikuvia [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images)-kansiosta kypsistä ja raaoista banaaneista, joita voit käyttää.
+    Jos sinulla ei ole sekä kypsiä että raakoja hedelmiä, voit käyttää eri hedelmiä tai mitä tahansa kahta saatavilla olevaa esinettä. Löydät myös esimerkkikuvia [kuvat](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) -kansiosta. Siellä on kuvia kypsistä ja raaoista banaaneista, joita voit käyttää.
 
-1. Seuraa [Microsoft-dokumentaation luokittimen nopean aloituksen osion kuvat lataaminen ja tunnistaminen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) ohjeita ladataksesi koulutuskuvasi. Tunnista kypsät hedelmät `ripe`-tunnisteella ja raa'at hedelmät `unripe`-tunnisteella.
+1. Noudata [Microsoftin dokumentaation luokittimen luomisen pika-aloitusoppaan kuvien lataamista ja tunnisteiden lisäämistä käsittelevää osiota](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) ladataksesi koulutuskuvasi. Merkitse kypsät hedelmät tunnisteella `ripe`ja raa'at hedelmät tunnisteella `unripe`.
 
-    ![Latausdialogit, joissa ladataan kypsien ja raakojen banaanien kuvia](../../../../../translated_images/fi/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Valintaikkunat, joissa ladataan kuvia kypsistä ja raaoista banaaneista](../../../../../translated_images/fi/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Seuraa [Microsoft-dokumentaation luokittimen nopean aloituksen osion luokittimen kouluttaminen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) ohjeita kouluttaaksesi kuvien luokittimen ladatuilla kuvillasi.
+1. Noudata [Microsoftin dokumentaation luokittimen luomisen pika-aloitusoppaan luokittimen kouluttamista käsittelevää osiota](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) kouluttaaksesi kuvaluokittimen lataamillasi kuvilla.
 
-    Sinulle annetaan valinta koulutustyypistä. Valitse **Quick Training**.
+    Saat valita koulutustyypin. Valitse **Pikakoulutus**.
 
-Luokitin alkaa kouluttautua. Koulutus kestää muutaman minuutin.
+Luokitin koulutetaan tämän jälkeen. Koulutuksen valmistuminen kestää muutaman minuutin.
 
-> 🍌 Jos päätät syödä hedelmäsi luokittimen koulutuksen aikana, varmista, että sinulla on tarpeeksi kuvia testaukseen ensin!
+> 🍌 Jos päätät syödä hedelmäsi luokittimen koulutuksen aikana, varmista ensin, että sinulla on tarpeeksi kuvia testausta varten!
 
-## Testaa kuvien luokitin
+## Testaa kuvaluokitintasi
 
-Kun luokitin on koulutettu, voit testata sitä antamalla sille uuden kuvan luokiteltavaksi.
+Kun luokittimesi on koulutettu, voit testata sitä antamalla sille uuden luokiteltavan kuvan.
 
-### Tehtävä - testaa kuvien luokitin
+### Tehtävä – testaa kuvaluokitintasi
 
-1. Seuraa [Microsoft-dokumentaation testaa mallisi -osio](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) ohjeita testataksesi kuvien luokitinta. Käytä aiemmin luotuja testauskuvia, älä mitään koulutuksessa käytettyjä kuvia.
+1. Noudata [Microsoftin dokumentaation mallin testaamista käsittelevää osiota](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) testataksesi kuvaluokitintasi. Käytä aiemmin luomiasi testikuvia, älä koulutukseen käyttämiäsi kuvia.
 
-    ![Raaka banaani ennustettu raa'aksi 98,9 % todennäköisyydellä, kypsäksi 1,1 % todennäköisyydellä](../../../../../translated_images/fi/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Raaka banaani, jonka luokitin ennusti raa'aksi 98,9 prosentin todennäköisyydellä ja kypsäksi 1,1 prosentin todennäköisyydellä](../../../../../translated_images/fi/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-1. Kokeile kaikkia testauskuvia, joihin sinulla on pääsy, ja tarkkaile todennäköisyyksiä.
+1. Kokeile kaikkia käytettävissäsi olevia testikuvia ja tarkastele todennäköisyyksiä.
 
-## Kouluta kuvien luokitin uudelleen
+## Kouluta kuvaluokittimesi uudelleen
 
-Kun testaat luokitinta, se ei välttämättä anna odottamiasi tuloksia. Kuvien luokittimet käyttävät koneoppimista tehdäkseen ennusteita siitä, mitä kuvassa on, perustuen todennäköisyyksiin, että tiettyjen kuvien ominaisuudet vastaavat tiettyä tunnistetta. Se ei ymmärrä, mitä kuvassa on – se ei tiedä, mikä banaani on tai ymmärrä, mikä tekee banaanista banaanin eikä veneen. Voit parantaa luokitinta kouluttamalla sitä uudelleen kuvilla, joissa se tekee virheitä.
+Kun testaat luokitintasi, tulokset eivät välttämättä ole odotustesi mukaisia. Kuvien luokittimet käyttävät koneoppimista ennustaakseen, mitä kuvassa on, ja perustavat ennusteensa todennäköisyyksiin siitä, että kuvan tietyt piirteet vastaavat tiettyä tunnistetta. Luokitin ei ymmärrä, mitä kuvassa on – se ei tiedä, mikä banaani on, eikä ymmärrä, mikä tekee banaanista banaanin eikä venettä. Voit parantaa luokitintasi kouluttamalla sen uudelleen kuvilla, joiden luokittelussa se erehtyy.
 
-Joka kerta, kun teet ennusteen nopean testauksen avulla, kuva ja tulokset tallennetaan. Voit käyttää näitä kuvia mallin uudelleenkoulutukseen.
+Aina kun teet ennusteen pikatestausvaihtoehdolla, kuva ja tulokset tallennetaan. Voit käyttää näitä kuvia mallisi uudelleenkouluttamiseen.
 
-### Tehtävä - kouluta kuvien luokitin uudelleen
+### Tehtävä – kouluta kuvaluokittimesi uudelleen
 
-1. Seuraa [Microsoft-dokumentaation käytä ennustettua kuvaa koulutukseen -osio](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) ohjeita kouluttaaksesi mallin uudelleen, käyttäen oikeaa tunnistetta jokaiselle kuvalle.
+1. Noudata [Microsoftin dokumentaation ohjeita ennustetun kuvan käyttämisestä koulutukseen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) kouluttaaksesi mallisi uudelleen ja käyttämällä kullekin kuvalle oikeaa tunnistetta.
 
 1. Kun mallisi on koulutettu uudelleen, testaa sitä uusilla kuvilla.
 
@@ -212,24 +214,26 @@ Joka kerta, kun teet ennusteen nopean testauksen avulla, kuva ja tulokset tallen
 
 ## 🚀 Haaste
 
-Mitä luulet tapahtuvan, jos käytät mansikan kuvaa mallilla, joka on koulutettu banaaneilla, tai kuvaa puhallettavasta banaanista, tai henkilöstä banaanipuvussa, tai jopa keltaisesta sarjakuvahahmosta, kuten Simpsonien hahmosta?
+Mitä luulet tapahtuvan, jos käyttäisit banaaneilla koulutetun mallin kanssa mansikan kuvaa, puhallettavan banaanin kuvaa, banaanipukuun pukeutunutta henkilöä tai jopa keltaista piirroshahmoa, kuten jotakuta Simpsoneista?
 
-Kokeile ja katso, mitä ennusteet ovat. Voit löytää kuvia kokeiltavaksi käyttämällä [Bing-kuvahaun](https://www.bing.com/images/trending).
+Kokeile ja katso, millaisia ennusteita saat. Voit etsiä kokeiltavia kuvia käyttämällä [Bingin kuvahakua](https://www.bing.com/images/trending).
 
-## Luentojälkeinen kysely
+## Oppitunnin jälkeinen kysely
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Oppitunnin jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Katsaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Kun koulutit luokittimesi, näit arvoja *Precision*, *Recall* ja *AP*, jotka arvioivat luodun mallin. Lue, mitä nämä arvot tarkoittavat [Microsoft-dokumentaation luokittimen nopean aloituksen osion arvioi luokitin](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier) avulla.
-* Lue, miten voit parantaa luokitinta [Microsoft-dokumentaation paranna Custom Vision -malliasi -osio](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn) avulla.
+* Kun koulutit luokitintasi, näit arvoja seuraaville mittareille: *Täsmällisyys*, *Saanti*, ja *AP* jotka arvioivat luotua mallia. Lue näistä arvoista lisää käyttämällä [Microsoftin dokumentaation luokittimen luomisen pika-aloitusoppaan luokittimen arviointia käsittelevää osiota](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Lue, miten voit parantaa luokitintasi, osiosta [Microsoftin dokumentaatio: Custom Vision -mallin parantaminen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Tehtävä
 
-[Kouluta luokitin useille hedelmille ja vihanneksille](assignment.md)
+[Kouluta luokitin tunnistamaan useita hedelmiä ja vihanneksia](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

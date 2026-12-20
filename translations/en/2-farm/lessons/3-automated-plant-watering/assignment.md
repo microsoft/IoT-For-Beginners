@@ -2,21 +2,21 @@
 
 ## Instructions
 
-This lesson explained how to control a relay using sensor data, which can then control a pump for an irrigation system. For a specific area of soil, running a pump for a fixed amount of time should consistently affect the soil moisture in the same way. This allows you to estimate how many seconds of irrigation correspond to a specific change in soil moisture levels. Using this information, you can create a more precise irrigation system.
+This lesson covered how to control a relay via sensor data, and that relay could in turn control a pump for an irrigation system. For a defined body of soil, running a pump for a fixed length of time should always have the same impact on the soil moisture. This means you can get an idea of how many seconds of irrigation correspond to a certain drop in soil moisture reading. Using this data you can build a more controlled irrigation system.
 
-For this assignment, you will calculate how long the pump should run to achieve a desired increase in soil moisture.
+For this assignment you will calculate how long the pump should run for a particular rise in soil moisture.
 
-> ⚠️ If you are using virtual IoT hardware, you can follow this process but simulate the results by manually increasing the soil moisture reading by a fixed amount for each second the relay is active.
+> ⚠️ If you are using virtual IoT hardware, you can work through this process, but simulate the results by increasing the soil moisture reading manually by a fixed amount per second the relay is on.
 
-1. Start with dry soil and measure the soil moisture level.
+1. Start with dry soil. Measure the soil moisture.
 
-1. Add a fixed amount of water, either by running the pump for 1 second or by pouring a specific quantity of water.
+1. Add a fixed amount of water, either by running the pump for 1 second or by pouring a fixed amount in.
 
-    > The pump should always operate at a consistent rate, so every second it runs, it should deliver the same amount of water.
+    > The pump should always run at a constant rate, so every second the pump runs it should supply the same amount of water.
 
-1. Wait for the soil moisture level to stabilize, then take a reading.
+1. Wait until the soil moisture level stabilizes and take a reading.
 
-1. Repeat this process several times and create a table of results. An example table is shown below:
+1. Repeat this multiple times and create a table of the results. An example of this table is given below.
 
     | Total Pump time | Soil Moisture | Decrease |
     | --- | --: | -: |
@@ -28,18 +28,13 @@ For this assignment, you will calculate how long the pump should run to achieve 
     | 5s  | 539 | 21 |
     | 6s  | 521 | 18 |
 
-1. Calculate the average increase in soil moisture per second of water. In the example above, each second of water decreases the reading by an average of 20.3.
+1. Work out an average increase in soil moisture per second of water. In the example above, each second of water decreases the reading by an average of 20.3.
 
-1. Use this data to optimize your server code, ensuring the pump runs for the exact amount of time needed to achieve the desired soil moisture level.
+1. Use this data to improve the efficiency of your server code, running the pump for the required time to get the soil moisture to the level needed.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Capture soil moisture data | Successfully captures multiple readings after adding fixed amounts of water | Captures some readings with fixed amounts of water | Captures only one or two readings, or struggles to use fixed amounts of water |
-| Calibrate the server code | Accurately calculates the average decrease in soil moisture and updates the server code accordingly | Calculates the average decrease but cannot update the server code, or calculates the average incorrectly but uses it to update the server code correctly | Fails to calculate the average or update the server code |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Capture soil moisture date | Is able to capture multiple readings after adding fixed quantities of water | Is able to capture some readings with fixed quantities of water | Can only capture one or two readings, or is unable to use fixed quantities of water |
+| Calibrate the server code | Is able to calculate an average decrease in soil moisture reading and update the server code to use this | Is able to calculate an average decrease, but cannot update the server code, or is unable to correctly calculate an average, but uses this value to correctly update the server code | Is unable to calculate an average, or update the server code |

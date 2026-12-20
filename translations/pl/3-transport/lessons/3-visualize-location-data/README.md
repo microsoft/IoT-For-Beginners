@@ -1,14 +1,14 @@
-# Wizualizacja danych lokalizacyjnych
+# Wizualizuj dane lokalizacyjne
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-13.a259db1485021be7.webp)
+![Ilustrowany przegląd tej lekcji](../../../../../translated_images/pl/lesson-13.a259db1485021be7.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Ilustracja: [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-Ten film przedstawia przegląd Azure Maps z IoT, usługi, która będzie omawiana w tej lekcji.
+Ten film przedstawia usługę Azure Maps z IoT, która zostanie omówiona w tej lekcji.
 
-[![Azure Maps - Platforma lokalizacyjna Microsoft Azure dla przedsiębiorstw](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps — korporacyjna platforma lokalizacyjna Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć film
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film
 
 ## Quiz przed lekcją
 
@@ -16,24 +16,24 @@ Ten film przedstawia przegląd Azure Maps z IoT, usługi, która będzie omawian
 
 ## Wprowadzenie
 
-W poprzedniej lekcji nauczyłeś się, jak przesyłać dane GPS z czujników do chmury i zapisywać je w kontenerze magazynowym za pomocą kodu bezserwerowego. Teraz dowiesz się, jak wizualizować te punkty na mapie Azure. Nauczysz się tworzyć mapę na stronie internetowej, poznasz format danych GeoJSON i dowiesz się, jak używać go do nanoszenia wszystkich zarejestrowanych punktów GPS na mapie.
+W poprzedniej lekcji dowiedziałeś się, jak pobierać dane GPS z czujników i zapisywać je w chmurowym kontenerze magazynu za pomocą kodu bezserwerowego. Teraz dowiesz się, jak wizualizować te punkty na mapie Azure. Nauczysz się tworzyć mapę na stronie internetowej, poznasz format danych GeoJSON i dowiesz się, jak używać go do naniesienia na mapę wszystkich zarejestrowanych punktów GPS.
 
 W tej lekcji omówimy:
 
-* [Czym jest wizualizacja danych](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Usługi mapowe](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Tworzenie zasobu Azure Maps](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Wyświetlanie mapy na stronie internetowej](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Format GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Nanoszenie danych GPS na mapę za pomocą GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Czym jest wizualizacja danych](#what-is-data-visualization)
+* [Usługi mapowe](#map-services)
+* [Tworzenie zasobu Azure Maps](#create-an-azure-maps-resource)
+* [Wyświetlanie mapy na stronie internetowej](#show-a-map-on-a-web-page)
+* [Format GeoJSON](#the-geojson-format)
+* [Nanoszenie danych GPS na mapę za pomocą GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 W tej lekcji będziesz pracować z niewielką ilością HTML i JavaScript. Jeśli chcesz dowiedzieć się więcej o tworzeniu stron internetowych za pomocą HTML i JavaScript, sprawdź [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Ta lekcja obejmuje niewielką ilość kodu HTML i JavaScript. Jeśli chcesz dowiedzieć się więcej o tworzeniu stron internetowych z użyciem HTML i JavaScript, zapoznaj się z materiałami [Tworzenie stron internetowych dla początkujących](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Czym jest wizualizacja danych
 
-Wizualizacja danych, jak sama nazwa wskazuje, polega na przedstawianiu danych w sposób, który ułatwia ich zrozumienie przez ludzi. Zwykle kojarzy się z wykresami i diagramami, ale obejmuje każdą formę graficznego przedstawienia danych, która pomaga ludziom nie tylko lepiej je zrozumieć, ale także podejmować decyzje.
+Wizualizacja danych, jak sama nazwa wskazuje, polega na przedstawianiu danych w sposób ułatwiający ludziom ich zrozumienie. Zwykle kojarzy się z wykresami i diagramami, ale obejmuje dowolny graficzny sposób prezentowania danych, który pomaga ludziom nie tylko lepiej je zrozumieć, lecz także podejmować decyzje.
 
-Weźmy prosty przykład - w projekcie farmy rejestrowałeś poziomy wilgotności gleby. Tabela danych wilgotności gleby rejestrowanych co godzinę 1 czerwca 2021 roku mogłaby wyglądać następująco:
+Prosty przykład — w projekcie dotyczącym gospodarstwa rejestrowałeś wcześniej odczyty wilgotności gleby. Tabela danych o wilgotności gleby zebranych co godzinę 1 czerwca 2021 r. mogłaby wyglądać następująco:
 
 | Data             | Odczyt |
 | ---------------- | ------: |
@@ -62,47 +62,47 @@ Weźmy prosty przykład - w projekcie farmy rejestrowałeś poziomy wilgotności
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Dla człowieka zrozumienie tych danych może być trudne. To ściana liczb bez większego znaczenia. Pierwszym krokiem do wizualizacji tych danych może być ich przedstawienie na wykresie liniowym:
+Zrozumienie tych danych może być trudne dla człowieka. To ściana liczb pozbawionych znaczenia. Pierwszym krokiem do wizualizacji tych danych może być przedstawienie ich na wykresie liniowym:
 
-![Wykres liniowy powyższych danych](../../../../../translated_images/pl/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Wykres liniowy przedstawiający powyższe dane](../../../../../translated_images/pl/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Można to dodatkowo ulepszyć, dodając linię wskazującą moment włączenia automatycznego systemu nawadniania przy odczycie wilgotności gleby wynoszącym 450:
+Można go dodatkowo ulepszyć, dodając linię wskazującą, kiedy automatyczny system nawadniania został włączony przy odczycie wilgotności gleby wynoszącym 450:
 
-![Wykres liniowy wilgotności gleby z linią przy wartości 450](../../../../../translated_images/pl/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Wykres liniowy wilgotności gleby z linią na poziomie 450](../../../../../translated_images/pl/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Ten wykres szybko pokazuje nie tylko poziomy wilgotności gleby, ale także punkty, w których system nawadniania został włączony.
+Ten wykres szybko pokazuje nie tylko poziom wilgotności gleby, lecz także momenty włączenia systemu nawadniania.
 
-Wykresy nie są jedynym narzędziem do wizualizacji danych. Urządzenia IoT monitorujące pogodę mogą mieć aplikacje internetowe lub mobilne, które wizualizują warunki pogodowe za pomocą symboli, takich jak chmura dla dni pochmurnych, chmura deszczowa dla dni deszczowych i tak dalej. Istnieje ogromna liczba sposobów wizualizacji danych, od poważnych po zabawne.
+Wykresy nie są jedynym narzędziem do wizualizacji danych. Urządzenia IoT monitorujące pogodę mogą korzystać z aplikacji internetowych lub mobilnych, które przedstawiają warunki pogodowe za pomocą symboli, na przykład chmury w pochmurne dni czy chmury z deszczem w dni deszczowe. Istnieje wiele sposobów wizualizacji danych — zarówno poważnych, jak i zabawnych.
 
-✅ Pomyśl o sposobach, w jakie widziałeś dane wizualizowane. Które metody były najbardziej przejrzyste i pozwalały najszybciej podejmować decyzje?
+✅ Zastanów się, jak przedstawiano dane w sposób wizualny, który widziałeś. Które metody były najczytelniejsze i pozwalały najszybciej podejmować decyzje?
 
-Najlepsze wizualizacje pozwalają ludziom podejmować decyzje szybko. Na przykład, posiadanie ściany wskaźników pokazujących różne odczyty z maszyn przemysłowych jest trudne do przetworzenia, ale migające czerwone światło, gdy coś idzie nie tak, pozwala człowiekowi podjąć decyzję. Czasami najlepszą wizualizacją jest migające światło!
+Najlepsze wizualizacje pozwalają ludziom szybko podejmować decyzje. Na przykład ściana wskaźników pokazujących najróżniejsze odczyty z maszyn przemysłowych jest trudna do szybkiego odczytania, ale migające czerwone światło informujące o awarii pozwala człowiekowi podjąć decyzję. Czasami najlepszą wizualizacją jest migające światło!
 
-Pracując z danymi GPS, najczytelniejszą wizualizacją może być naniesienie danych na mapę. Mapa pokazująca na przykład ciężarówki dostawcze może pomóc pracownikom zakładu przetwórczego zobaczyć, kiedy ciężarówki dotrą. Jeśli mapa pokazuje nie tylko lokalizacje ciężarówek, ale także ich zawartość, pracownicy zakładu mogą odpowiednio zaplanować działania - widząc blisko ciężarówkę chłodniczą, wiedzą, że należy przygotować miejsce w lodówce.
+W przypadku danych GPS najczytelniejszym sposobem wizualizacji może być naniesienie ich na mapę. Na przykład mapa pokazująca samochody dostawcze może pomóc pracownikom zakładu przetwórczego ustalić, kiedy pojazdy przyjadą. Jeśli mapa pokazuje nie tylko pojazdy w ich aktualnych lokalizacjach, ale też informacje o zawartości samochodu, pracownicy zakładu mogą odpowiednio się przygotować — gdy zobaczą, że w pobliżu jest chłodnia, będą wiedzieć, że trzeba przygotować w niej miejsce.
 
 ## Usługi mapowe
 
-Praca z mapami to interesujące zadanie, a dostępnych jest wiele opcji, takich jak Bing Maps, Leaflet, Open Street Maps czy Google Maps. W tej lekcji dowiesz się o [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) i o tym, jak mogą one wyświetlać dane GPS.
+Praca z mapami to ciekawe zagadnienie, a do wyboru jest wiele rozwiązań, takich jak Bing Maps, Leaflet, Open Street Maps i Google Maps. W tej lekcji poznasz [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) oraz dowiesz się, jak można za ich pomocą wyświetlać dane GPS.
 
 ![Logo Azure Maps](../../../../../translated_images/pl/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps to "zbiór usług geolokalizacyjnych i SDK, które wykorzystują aktualne dane mapowe, aby dostarczyć kontekst geograficzny dla aplikacji internetowych i mobilnych." Programiści otrzymują narzędzia do tworzenia pięknych, interaktywnych map, które mogą oferować takie funkcje jak rekomendowane trasy, informacje o zdarzeniach drogowych, nawigacja wewnętrzna, możliwości wyszukiwania, dane o wysokości terenu, usługi pogodowe i wiele więcej.
+Azure Maps to „zbiór usług geoprzestrzennych i zestawów SDK, które korzystają z aktualnych danych mapowych, aby zapewniać kontekst geograficzny aplikacjom internetowym i mobilnym”. Deweloperzy otrzymują narzędzia do tworzenia pięknych, interaktywnych map, które mogą między innymi wyznaczać zalecane trasy, przekazywać informacje o zdarzeniach drogowych, umożliwiać nawigację wewnątrz budynków, wyszukiwanie i sprawdzanie wysokości, a także udostępniać prognozy pogody.
 
-✅ Eksperymentuj z [przykładami kodu mapowego](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
+✅ Wypróbuj kilka [przykładów kodu do obsługi map](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Mapy można wyświetlać jako pustą przestrzeń, kafelki, obrazy satelitarne, obrazy satelitarne z naniesionymi drogami, różne typy map w odcieniach szarości, mapy z cieniowaniem reliefowym pokazującym wysokość terenu, mapy nocne oraz mapy o wysokim kontraście. Możesz uzyskać aktualizacje w czasie rzeczywistym na swoich mapach, integrując je z [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Możesz kontrolować zachowanie i wygląd swoich map, włączając różne kontrolki, które pozwalają mapie reagować na zdarzenia, takie jak szczypanie, przeciąganie i klikanie. Aby kontrolować wygląd mapy, możesz dodawać warstwy, które obejmują bąbelki, linie, wielokąty, mapy cieplne i inne. Styl mapy, który zaimplementujesz, zależy od wybranego SDK.
+Mapy można wyświetlać jako puste płótno, kafelki, zdjęcia satelitarne, zdjęcia satelitarne z nałożonymi drogami, różne typy map w skali szarości, mapy z cieniowaniem pokazującym ukształtowanie terenu, mapy nocne oraz mapy o wysokim kontraście. Możesz otrzymywać aktualizacje map w czasie rzeczywistym, integrując je z [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Możesz kontrolować działanie i wygląd map, włączając różne kontrolki, które pozwalają mapie reagować na takie zdarzenia jak szczypanie, przeciąganie i kliknięcie. Aby kontrolować wygląd mapy, możesz dodawać warstwy zawierające bąbelki, linie, wielokąty, mapy cieplne i inne elementy. Wybór stylu mapy zależy od używanego zestawu SDK.
 
-Do interfejsu Azure Maps można uzyskać dostęp, korzystając z [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) lub, jeśli tworzysz aplikację mobilną, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Możesz korzystać z interfejsów API usługi Azure Maps, używając [interfejsu API REST](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest)lub [zestawu Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)albo — jeśli tworzysz aplikację mobilną — [zestawu Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-W tej lekcji użyjesz Web SDK, aby narysować mapę i wyświetlić ścieżkę lokalizacji GPS swojego czujnika.
+W tej lekcji użyjesz zestawu Web SDK, aby narysować mapę i wyświetlić na niej trasę lokalizacji GPS czujnika.
 
 ## Tworzenie zasobu Azure Maps
 
 Pierwszym krokiem jest utworzenie konta Azure Maps.
 
-### Zadanie - utworzenie zasobu Azure Maps
+### Zadanie — utwórz zasób Azure Maps
 
-1. Uruchom następujące polecenie w Terminalu lub Command Prompt, aby utworzyć zasób Azure Maps w grupie zasobów `gps-sensor`:
+1. Uruchom w terminalu lub wierszu polecenia następujące polecenie, aby utworzyć zasób Azure Maps w `gps-sensor` grupie zasobów:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Pierwszym krokiem jest utworzenie konta Azure Maps.
                            --sku S1
     ```
 
-    To polecenie utworzy zasób Azure Maps o nazwie `gps-sensor`. Używany jest poziom `S1`, który jest płatnym poziomem obejmującym szeroki zakres funkcji, ale z hojną ilością darmowych wywołań.
+    Spowoduje to utworzenie zasobu Azure Maps o nazwie `gps-sensor`. Używany plan `S1`jest płatny i obejmuje szereg funkcji, ale zapewnia również hojną liczbę bezpłatnych wywołań.
 
-    > 💁 Aby zobaczyć koszty korzystania z Azure Maps, sprawdź [stronę cenową Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Będziesz potrzebować klucza API dla zasobu map. Użyj następującego polecenia, aby uzyskać ten klucz:
+1. Potrzebny będzie klucz API zasobu map. Użyj następującego polecenia, aby go uzyskać:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Pierwszym krokiem jest utworzenie konta Azure Maps.
                               --output table
     ```
 
-    Skopiuj wartość `PrimaryKey`.
+    Skopiuj `PrimaryKey` wartość.
 
 ## Wyświetlanie mapy na stronie internetowej
 
-Teraz możesz przejść do kolejnego kroku, czyli wyświetlenia mapy na stronie internetowej. Użyjemy tylko jednego pliku `html` dla małej aplikacji internetowej; pamiętaj, że w środowisku produkcyjnym lub zespołowym Twoja aplikacja internetowa prawdopodobnie będzie miała więcej elementów.
+Teraz możesz przejść do kolejnego kroku, czyli wyświetlenia mapy na stronie internetowej. Użyjemy tylko jednego `html` pliku dla tej niewielkiej aplikacji internetowej; pamiętaj, że w środowisku produkcyjnym lub zespołowym aplikacja internetowa będzie najprawdopodobniej składać się z większej liczby elementów!
 
-### Zadanie - wyświetlenie mapy na stronie internetowej
+### Zadanie — wyświetl mapę na stronie internetowej
 
-1. Utwórz plik o nazwie `index.html` w folderze na swoim komputerze lokalnym. Dodaj znacznik HTML, aby umieścić mapę:
+1. Utwórz na komputerze lokalnym folder, a następnie plik o nazwie index.html. Dodaj do niego znaczniki HTML, które będą zawierać mapę:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Teraz możesz przejść do kolejnego kroku, czyli wyświetlenia mapy na stronie 
     </html>
     ```
 
-    Mapa zostanie załadowana w `div` o nazwie `myMap`. Kilka stylów pozwala jej rozciągnąć się na szerokość i wysokość strony.
+    Mapa zostanie załadowana do `myMap` `div`. Kilka stylów pozwala jej wypełnić szerokość i wysokość strony.
 
-    > 🎓 `div` to sekcja strony internetowej, którą można nazwać i stylizować.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Pod otwierającym tagiem `<head>` dodaj zewnętrzny arkusz stylów do kontrolowania wyglądu mapy oraz zewnętrzny skrypt z Web SDK do zarządzania jej zachowaniem:
+1. Pod otwierającym znacznikiem `<head>` dodaj zewnętrzny arkusz stylów, aby kontrolować sposób wyświetlania mapy, oraz zewnętrzny skrypt z zestawu Web SDK, który będzie zarządzać jej działaniem:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Ten arkusz stylów zawiera ustawienia dotyczące wyglądu mapy, a plik skryptu zawiera kod do jej załadowania. Dodanie tego kodu jest podobne do dołączania plików nagłówkowych w C++ lub importowania modułów w Pythonie.
+    Ten arkusz stylów zawiera ustawienia wyglądu mapy, a plik skryptu zawiera kod służący do jej załadowania. Dodawanie tego kodu przypomina dołączanie plików nagłówkowych C++ lub importowanie modułów Pythona.
 
-1. Pod tym skryptem dodaj blok skryptu do uruchomienia mapy.
+1. Pod tym skryptem dodaj blok skryptu, który uruchomi mapę.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Teraz możesz przejść do kolejnego kroku, czyli wyświetlenia mapy na stronie 
     </script>
     ```
 
-    Zamień `<subscription_key>` na klucz API dla swojego konta Azure Maps.
+    Zastąp `<subscription_key>` kluczem API swojego konta Azure Maps.
 
-    Jeśli otworzysz swój plik `index.html` w przeglądarce internetowej, powinieneś zobaczyć załadowaną mapę, skoncentrowaną na obszarze Seattle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Mapa pokazująca Seattle, miasto w stanie Waszyngton, USA](../../../../../translated_images/pl/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/pl/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Eksperymentuj z parametrami zoom i center, aby zmienić wyświetlanie mapy. Możesz dodać różne współrzędne odpowiadające szerokości i długości geograficznej swoich danych, aby zmienić środek mapy.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Lepszym sposobem pracy z aplikacjami internetowymi lokalnie jest zainstalowanie [http-server](https://www.npmjs.com/package/http-server). Będziesz potrzebować [node.js](https://nodejs.org/) i [npm](https://www.npmjs.com/) zainstalowanych przed użyciem tego narzędzia. Po zainstalowaniu tych narzędzi możesz przejść do lokalizacji swojego pliku `index.html` i wpisać `http-server`. Aplikacja internetowa otworzy się na lokalnym serwerze [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Lepszym sposobem lokalnej pracy z aplikacjami internetowymi jest zainstalowanie [http-server](https://www.npmjs.com/package/http-server). Potrzebne będą [node.js](https://nodejs.org/) oraz [npm](https://www.npmjs.com/) zainstalowane przed użyciem tego narzędzia. Po zainstalowaniu tych narzędzi możesz przejść do lokalizacji pliku `index.html` i wpisać `http-server`. Aplikacja internetowa otworzy się na lokalnym serwerze WWW [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Format GeoJSON
 
-Teraz, gdy masz swoją aplikację internetową z wyświetlaną mapą, musisz wyodrębnić dane GPS z konta magazynowego i wyświetlić je w warstwie znaczników na mapie. Zanim to zrobimy, przyjrzyjmy się formatowi [GeoJSON](https://wikipedia.org/wiki/GeoJSON), który jest wymagany przez Azure Maps.
+Teraz, gdy masz już aplikację internetową z wyświetloną mapą, musisz pobrać dane GPS z konta magazynu i wyświetlić je na warstwie znaczników na mapie. Zanim to zrobimy, przyjrzyjmy się formatowi [GeoJSON](https://wikipedia.org/wiki/GeoJSON) wymaganemu przez usługę Azure Maps.
 
-[GeoJSON](https://geojson.org/) to otwarty standard JSON ze specjalnym formatowaniem zaprojektowanym do obsługi danych geograficznych. Możesz dowiedzieć się więcej o nim, testując przykładowe dane za pomocą [geojson.io](https://geojson.io), które jest również przydatnym narzędziem do debugowania plików GeoJSON.
+[GeoJSON](https://geojson.org/) to otwarta, standardowa specyfikacja JSON ze specjalnym formatowaniem przeznaczonym do obsługi danych geograficznych. Możesz się z nią zapoznać, testując przykładowe dane za pomocą [geojson.io](https://geojson.io), przydatnego również do debugowania plików GeoJSON.
 
-Przykładowe dane GeoJSON wyglądają tak:
+Przykładowe dane GeoJSON wyglądają następująco:
 
 ```json
 {
@@ -217,22 +217,23 @@ Przykładowe dane GeoJSON wyglądają tak:
 }
 ```
 
-Szczególnie interesujący jest sposób, w jaki dane są zagnieżdżone jako `Feature` w `FeatureCollection`. W tym obiekcie znajduje się `geometry` z `coordinates` wskazującymi szerokość i długość geograficzną.
+Szczególnie interesujący jest sposób zagnieżdżenia danych jako `Feature` wewnątrz `FeatureCollection`. W tym obiekcie można znaleźć `geometry` z `coordinates` wskazującymi szerokość i długość geograficzną.
 
-✅ Tworząc swój GeoJSON, zwróć uwagę na kolejność `latitude` i `longitude` w obiekcie, inaczej punkty nie pojawią się tam, gdzie powinny! GeoJSON oczekuje danych w kolejności `lon,lat` dla punktów, a nie `lat,lon`.
+✅ Podczas tworzenia pliku geoJSON zwróć uwagę na kolejność `latitude` i `longitude` w obiekcie, w przeciwnym razie punkty nie pojawią się we właściwych miejscach! GeoJSON wymaga, aby dane punktów były podawane w kolejności `lon,lat` , a nie `lat,lon`.
 
-`Geometry` może mieć różne typy, takie jak pojedynczy punkt lub wielokąt. W tym przykładzie jest to punkt z dwoma określonymi współrzędnymi: długością i szerokością geograficzną.
-✅ Azure Maps obsługuje standardowy GeoJSON oraz [rozszerzone funkcje](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), w tym możliwość rysowania okręgów i innych geometrii.
+`Geometry` może mieć różne typy, na przykład pojedynczy punkt lub wielokąt. W tym przykładzie jest to punkt z dwiema współrzędnymi: długością i szerokością geograficzną.
 
-## Wyświetlanie danych GPS na mapie za pomocą GeoJSON
+✅ Azure Maps obsługuje standardowy format GeoJSON oraz niektóre [rozszerzone funkcje](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) , w tym możliwość rysowania okręgów i innych kształtów geometrycznych.
 
-Teraz jesteś gotowy, aby wykorzystać dane z magazynu, który stworzyłeś w poprzedniej lekcji. Przypominając, dane są przechowywane w postaci plików w magazynie blobów, więc musisz pobrać te pliki i przeanalizować je, aby Azure Maps mógł z nich korzystać.
+## Nanoszenie danych GPS na mapę za pomocą GeoJSON
 
-### Zadanie - skonfiguruj magazyn do dostępu z poziomu strony internetowej
+Teraz możesz pobrać dane z magazynu utworzonego w poprzedniej lekcji. Przypominamy, że są one zapisane w postaci wielu plików w magazynie obiektów blob, dlatego musisz pobrać pliki i je przeanalizować, aby usługa Azure Maps mogła użyć tych danych.
 
-Jeśli wykonasz zapytanie do swojego magazynu, aby pobrać dane, możesz być zaskoczony, widząc błędy w konsoli przeglądarki. Dzieje się tak, ponieważ musisz ustawić uprawnienia dla [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) w tym magazynie, aby umożliwić zewnętrznym aplikacjom internetowym odczyt danych.
+### Zadanie — skonfiguruj dostęp do magazynu ze strony internetowej
 
-> 🎓 CORS oznacza "Cross-Origin Resource Sharing" i zazwyczaj musi być jawnie ustawiony w Azure ze względów bezpieczeństwa. Zapobiega to dostępowi do Twoich danych przez nieoczekiwane witryny.
+Jeśli wykonasz wywołanie do magazynu, aby pobrać dane, możesz być zaskoczony błędami pojawiającymi się w konsoli przeglądarki. Dzieje się tak, ponieważ musisz ustawić uprawnienia dla [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) w tym magazynie, aby zezwolić zewnętrznym aplikacjom internetowym na odczyt jego danych.
+
+> 🎓 CORS to skrót od „Cross-Origin Resource Sharing” i ze względów bezpieczeństwa zwykle trzeba go jawnie skonfigurować na platformie Azure. Zapobiega to dostępowi do Twoich danych ze strony, którym nie ufasz.
 
 1. Uruchom następujące polecenie, aby włączyć CORS:
 
@@ -244,13 +245,13 @@ Jeśli wykonasz zapytanie do swojego magazynu, aby pobrać dane, możesz być za
                         --account-key <key1>
     ```
 
-    Zamień `<storage_name>` na nazwę swojego konta magazynu. Zamień `<key1>` na klucz konta dla swojego magazynu.
+    Zastąp `<storage_name>` nazwą swojego konta magazynu. Zastąp `<key1>` kluczem konta magazynu.
 
-    To polecenie pozwala dowolnej witrynie (symbol wieloznaczny `*` oznacza dowolną) na wykonanie żądania *GET*, czyli pobranie danych z Twojego konta magazynu. `--services b` oznacza, że ustawienie to dotyczy tylko blobów.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Zadanie - załaduj dane GPS z magazynu
+### Zadanie — wczytaj dane GPS z magazynu
 
-1. Zamień całą zawartość funkcji `init` na następujący kod:
+1. Zastąp całą zawartość funkcji `init` następującym kodem:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Jeśli wykonasz zapytanie do swojego magazynu, aby pobrać dane, możesz być za
     })
     ```
 
-    Zamień `<storage_name>` na nazwę swojego konta magazynu. Zamień `<subscription_key>` na klucz API dla swojego konta Azure Maps.
+    Zastąp `<storage_name>` nazwą swojego konta magazynu. Zastąp `<subscription_key>` kluczem API do swojego konta Azure Maps.
 
-    W tym kodzie dzieje się kilka rzeczy. Po pierwsze, kod pobiera dane GPS z Twojego kontenera blobów, używając punktu końcowego URL zbudowanego na podstawie nazwy Twojego konta magazynu. Ten URL pobiera dane z `gps-data`, wskazując, że typ zasobu to kontener (`restype=container`), i zwraca informacje o wszystkich blobach. Lista ta nie zwraca samych blobów, ale zwraca URL dla każdego bloba, który można wykorzystać do załadowania danych bloba.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Możesz wkleić ten URL w przeglądarce, aby zobaczyć szczegóły wszystkich blobów w swoim kontenerze. Każdy element będzie miał właściwość `Url`, którą również możesz załadować w przeglądarce, aby zobaczyć zawartość bloba.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Kod następnie ładuje każdy blob, wywołując funkcję `loadJSON`, którą utworzysz w kolejnym kroku. Następnie tworzy kontrolkę mapy i dodaje kod do zdarzenia `ready`. To zdarzenie jest wywoływane, gdy mapa zostanie wyświetlona na stronie internetowej.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Zdarzenie `ready` tworzy źródło danych Azure Maps - kontener zawierający dane GeoJSON, które zostaną później wypełnione. To źródło danych jest następnie używane do stworzenia warstwy bąbelkowej - czyli zestawu okręgów na mapie, umieszczonych w punktach GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Dodaj funkcję `loadJSON` do swojego bloku skryptu, poniżej funkcji `init`:
+1. Dodaj funkcję `loadJSON` do bloku skryptu, poniżej funkcji `init` :
 
     ```javascript
     var map, features;
@@ -314,35 +315,39 @@ Jeśli wykonasz zapytanie do swojego magazynu, aby pobrać dane, możesz być za
     }    
     ```
 
-    Ta funkcja jest wywoływana przez procedurę pobierania, aby przeanalizować dane JSON i przekonwertować je na współrzędne długości i szerokości geograficznej w formacie GeoJSON. 
-    Po przeanalizowaniu dane są ustawiane jako część `Feature` GeoJSON. Mapa zostanie zainicjalizowana, a małe okręgi pojawią się wzdłuż ścieżki, którą wyznaczają Twoje dane:
+    Ta funkcja jest wywoływana przez procedurę pobierania, aby przeanalizować dane JSON i przekształcić je w współrzędne długości i szerokości geograficznej w formacie GeoJSON.
+    Po przeanalizowaniu dane są ustawiane jako część obiektu geoJSON `Feature`. Mapa zostanie zainicjowana, a wzdłuż trasy wyznaczonej przez Twoje dane pojawią się małe bąbelki:
 
-1. Załaduj stronę HTML w przeglądarce. Załaduje ona mapę, a następnie wszystkie dane GPS z magazynu i wyświetli je na mapie.
+1. Otwórz stronę HTML w przeglądarce. Zostanie wczytana mapa, a następnie wszystkie dane GPS z magazynu i wyświetlone na mapie.
 
-    ![Mapa Saint Edward State Park w pobliżu Seattle, z okręgami pokazującymi ścieżkę wokół krawędzi parku](../../../../../translated_images/pl/map-path.896832e72dc696ff.webp)
+    ![Mapa parku stanowego Saint Edward niedaleko Seattle, z okręgami przedstawiającymi trasę wzdłuż granicy parku](../../../../../translated_images/pl/map-path.896832e72dc696ff.webp)
 
-> 💁 Ten kod znajdziesz w folderze [code](../../../../../3-transport/lessons/3-visualize-location-data/code).
+> 💁 Ten kod znajdziesz w folderze [code](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Wyzwanie
 
-Fajnie jest móc wyświetlać statyczne dane na mapie jako znaczniki. Czy potrafisz ulepszyć tę aplikację internetową, aby dodać animację i pokazać ścieżkę znaczników w czasie, używając plików JSON z oznaczeniem czasowym? Oto [kilka przykładów](https://azuremapscodesamples.azurewebsites.net/) użycia animacji na mapach.
+Możliwość wyświetlania statycznych danych na mapie w postaci znaczników jest przydatna. Czy potrafisz rozbudować tę aplikację internetową, dodając animację i pokazując z upływem czasu trasę przebytą przez znaczniki na podstawie plików JSON ze znacznikami czasu? Oto [kilka przykładów](https://azuremapscodesamples.azurewebsites.net/) wykorzystania animacji na mapach.
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Azure Maps jest szczególnie przydatne w pracy z urządzeniami IoT.
+Azure Maps jest szczególnie przydatne podczas pracy z urządzeniami IoT.
 
-* Zbadaj niektóre zastosowania w [dokumentacji Azure Maps na Microsoft Docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Pogłęb swoją wiedzę na temat tworzenia map i punktów nawigacyjnych dzięki [samouczkowi na temat tworzenia pierwszej aplikacji do wyznaczania tras z Azure Maps na Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Zapoznaj się z niektórymi zastosowaniami opisanymi w [dokumentacji Azure Maps w witrynie Microsoft Learn](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Pogłęb swoją wiedzę na temat tworzenia map i punktów orientacyjnych, korzystając z modułu [utwórz swoją pierwszą aplikację do wyznaczania tras za pomocą Azure Maps — samodzielny moduł szkoleniowy w witrynie Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Zadanie
 
 [Wdróż swoją aplikację](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

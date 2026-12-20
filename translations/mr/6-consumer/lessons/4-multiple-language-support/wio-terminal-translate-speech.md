@@ -1,33 +1,33 @@
-# भाषण अनुवाद करा - Wio Terminal
+# भाषणाचे भाषांतर - Wio Terminal
 
-या धड्याच्या भागात, तुम्ही अनुवादक सेवेसाठी कोड लिहून मजकूर अनुवादित कराल.
+या धड्याच्या भागात, भाषांतर सेवा वापरून मजकूर भाषांतरित करण्यासाठी तुम्ही कोड लिहाल.
 
-## अनुवादक सेवेसाठी मजकूर भाषणात रूपांतरित करा
+## भाषांतर सेवा वापरून मजकुराचे भाषणात रूपांतर करा
 
-स्पीच सेवा REST API थेट अनुवादांना समर्थन देत नाही, परंतु तुम्ही स्पीच टू टेक्स्ट सेवेद्वारे तयार केलेल्या मजकूराचा आणि बोलल्या प्रतिसादाचा मजकूर अनुवादित करण्यासाठी अनुवादक सेवा वापरू शकता. या सेवेसाठी REST API उपलब्ध आहे, परंतु वापरण्यास सुलभ करण्यासाठी हे तुमच्या फंक्शन्स अ‍ॅपमध्ये आणखी एका HTTP ट्रिगरमध्ये गुंडाळले जाईल.
+स्पीच सर्व्हिस REST API थेट भाषांतरांना समर्थन देत नाही. त्याऐवजी, स्पीच-टू-टेक्स्ट सेवेद्वारे तयार केलेला मजकूर आणि बोललेल्या प्रतिसादाचा मजकूर भाषांतरित करण्यासाठी तुम्ही Translator सेवा वापरू शकता. या सेवेमध्ये मजकूर भाषांतरित करण्यासाठी वापरता येणारे REST API आहे; परंतु ते वापरणे सोपे व्हावे म्हणून, तुमच्या functions app मधील आणखी एका HTTP trigger मध्ये ते गुंडाळले जाईल.
 
-### कार्य - मजकूर अनुवाद करण्यासाठी सर्व्हरलेस फंक्शन तयार करा
+### कार्य - मजकूर भाषांतरित करण्यासाठी सर्व्हरलेस फंक्शन तयार करा
 
-1. तुमचा `smart-timer-trigger` प्रकल्प VS Code मध्ये उघडा आणि टर्मिनल उघडा, याची खात्री करा की वर्च्युअल वातावरण सक्रिय आहे. नसल्यास, टर्मिनल बंद करा आणि पुन्हा तयार करा.
+1. तुमचा `smart-timer-trigger` VS Code मधील प्रकल्प उघडा आणि व्हर्च्युअल एन्व्हायर्नमेंट सक्रिय असल्याची खात्री करून टर्मिनल उघडा. ती सक्रिय नसेल, तर टर्मिनल बंद करून पुन्हा तयार करा.
 
-1. `local.settings.json` फाइल उघडा आणि अनुवादक API की आणि स्थानासाठी सेटिंग्ज जोडा:
+1. फाइल उघडा आणि Translator API key आणि location साठी सेटिंग्ज जोडा: `local.settings.json` फाइल उघडा आणि Translator API key आणि location साठी सेटिंग्ज जोडा:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    `<key>` ला तुमच्या अनुवादक सेवा संसाधनासाठी API कीने बदला. `<location>` ला तुम्ही अनुवादक सेवा संसाधन तयार करताना वापरलेल्या स्थानाने बदला.
+    याच्या जागी `<key>` तुमच्या Translator सेवा संसाधनासाठीची API key द्या. याच्या जागी `<location>` तुम्ही Translator सेवा संसाधन तयार करताना वापरलेले location द्या.
 
-1. या अ‍ॅपमध्ये `translate-text` नावाचा नवीन HTTP ट्रिगर खालील कमांड वापरून तयार करा, जो VS Code टर्मिनलमध्ये फंक्शन्स अ‍ॅप प्रकल्पाच्या मूळ फोल्डरमध्ये आहे:
+1. या app मध्ये नावाचा नवीन HTTP trigger जोडा `translate-text` functions app प्रकल्पाच्या मूळ फोल्डरमधील VS Code टर्मिनलमध्ये पुढील कमांड वापरून:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    यामुळे `translate-text` नावाचा HTTP ट्रिगर तयार होईल.
+    यामुळे नावाचा HTTP trigger तयार होईल `translate-text`.
 
-1. `translate-text` फोल्डरमधील `__init__.py` फाइलची सामग्री खालीलप्रमाणे बदला:
+1. फाइलमधील मजकूर बदला `__init__.py` फोल्डरमधील फाइल `translate-text` पुढील मजकूराने:
 
     ```python
     import logging
@@ -68,9 +68,9 @@
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    हा कोड HTTP विनंतीमधून मजकूर आणि भाषांचा अर्क काढतो. त्यानंतर, भाषांना URL साठी पॅरामीटर्स म्हणून आणि अनुवादित करण्यासाठी मजकूर शरीर म्हणून पास करत अनुवादक REST API ला विनंती करतो. शेवटी, अनुवाद परत केला जातो.
+    हा कोड HTTP विनंतीमधून मजकूर आणि भाषा काढतो. त्यानंतर, URL साठी पॅरामीटर म्हणून भाषा आणि विनंतीच्या मुख्य भागात भाषांतर करायचा मजकूर देऊन, Translator REST API ला विनंती करतो. शेवटी, भाषांतर परत केले जाते.
 
-1. तुमचे फंक्शन अ‍ॅप स्थानिक स्तरावर चालवा. तुम्ही हे curl सारख्या टूलचा वापर करून कॉल करू शकता, जसे तुम्ही `text-to-timer` HTTP ट्रिगरची चाचणी केली होती. अनुवादित करण्यासाठी मजकूर आणि भाषांना JSON शरीर म्हणून पास करा:
+1. तुमचे function app स्थानिक पातळीवर चालवा. त्यानंतर, तुमच्या `text-to-timer` HTTP trigger ची चाचणी केली त्याच प्रकारे curl सारखे साधन वापरून याला कॉल करू शकता. JSON मुख्य भागामध्ये भाषांतर करायचा मजकूर आणि भाषा देण्याची खात्री करा:
 
     ```json
     {
@@ -80,53 +80,53 @@
     }
     ```
 
-    हा उदाहरण फ्रेंचमधील *Définir une minuterie de 30 secondes* ला यूएस इंग्रजीमध्ये अनुवादित करतो. यामुळे *Set a 30-second timer* परत मिळेल.
+    या उदाहरणात भाषांतर केले आहे *Définir une minuterie de 30 secondes* फ्रेंचमधून अमेरिकन इंग्रजीत. याचा परिणाम असेल *Set a 30-second timer*.
 
-> 💁 तुम्ही हा कोड [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) फोल्डरमध्ये शोधू शकता.
+> 💁 हा कोड तुम्हाला येथे मिळेल [कोड/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) फोल्डरमध्ये.
 
-### कार्य - अनुवादक फंक्शन वापरून मजकूर अनुवादित करा
+### कार्य - मजकूर भाषांतरित करण्यासाठी Translator फंक्शन वापरा
 
-1. `smart-timer` प्रकल्प VS Code मध्ये उघडा, जर तो आधीच उघडलेला नसेल.
+1. उघडा `smart-timer` प्रकल्प आधीच उघडलेला नसेल, तर तो VS Code मध्ये उघडा.
 
-1. तुमच्या स्मार्ट टाइमरमध्ये 2 भाषा सेट असतील - LUIS प्रशिक्षणासाठी वापरलेली सर्व्हरची भाषा (हीच भाषा वापरकर्त्याशी संवाद साधण्यासाठी संदेश तयार करण्यासाठी वापरली जाते), आणि वापरकर्त्याने बोललेली भाषा. `config.h` हेडर फाइलमधील `LANGUAGE` स्थिरांक वापरकर्त्याने बोलली जाणारी भाषा म्हणून अपडेट करा आणि LUIS प्रशिक्षणासाठी वापरलेल्या भाषेसाठी `SERVER_LANGUAGE` नावाचा नवीन स्थिरांक जोडा:
+1. तुमच्या स्मार्ट टाइमरमध्ये 2 भाषा सेट असतील - LUIS ला प्रशिक्षण देण्यासाठी वापरलेल्या सर्व्हरची भाषा (हीच भाषा वापरकर्त्याशी बोलण्यासाठीचे संदेश तयार करण्यासाठीही वापरली जाते), आणि वापरकर्त्याद्वारे बोलली जाणारी भाषा. यामधील `LANGUAGE` constant अपडेट करा `config.h` header फाइलमधील, जेणेकरून ती वापरकर्त्याद्वारे बोलली जाणारी भाषा असेल; तसेच LUIS ला प्रशिक्षण देण्यासाठी वापरल्या जाणाऱ्या भाषेसाठी `SERVER_LANGUAGE` नावाचा नवीन constant जोडा:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    `<user language>` ला तुम्ही बोलत असलेल्या भाषेसाठी स्थानिक नावाने बदला, उदाहरणार्थ फ्रेंचसाठी `fr-FR`, किंवा कॅंटोनीजसाठी `zn-HK`.
+    याच्या जागी `<user language>` तुम्ही बोलणार असलेल्या भाषेचे locale नाव द्या, उदाहरणार्थ `fr-FR` फ्रेंचसाठी `zn-HK` किंवा कँटोनीजसाठी.
 
-    `<server language>` ला LUIS प्रशिक्षणासाठी वापरलेल्या भाषेच्या स्थानिक नावाने बदला.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    तुम्ही समर्थित भाषांची यादी आणि त्यांची स्थानिक नावे [Microsoft docs वर भाषेचे आणि आवाजाचे समर्थन दस्तऐवज](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) मध्ये शोधू शकता.
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 जर तुम्ही अनेक भाषा बोलत नसाल तर तुम्ही [Bing Translate](https://www.bing.com/translator) किंवा [Google Translate](https://translate.google.com) सारख्या सेवांचा वापर करून तुमच्या पसंतीच्या भाषेतून दुसऱ्या भाषेत अनुवाद करू शकता. या सेवा अनुवादित मजकूराचे ऑडिओ प्ले करू शकतात.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > उदाहरणार्थ, जर तुम्ही LUIS इंग्रजीमध्ये प्रशिक्षित केले असेल, परंतु वापरकर्ता भाषा म्हणून फ्रेंच वापरायचे असेल, तर तुम्ही Bing Translate वापरून "set a 2 minute and 27 second timer" सारख्या वाक्यांचे इंग्रजीमधून फ्रेंचमध्ये अनुवाद करू शकता, आणि नंतर **Listen translation** बटण वापरून अनुवादित मजकूर तुमच्या मायक्रोफोनमध्ये बोलू शकता.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate वर Listen translation बटण](../../../../../translated_images/mr/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/mr/bing-translate.348aa796d6efe2a9.webp)
 
-1. `SPEECH_LOCATION` खाली अनुवादक API की आणि स्थान जोडा:
+1. खाली Translator API key आणि location जोडा `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    `<KEY>` ला तुमच्या अनुवादक सेवा संसाधनासाठी API कीने बदला. `<LOCATION>` ला तुम्ही अनुवादक सेवा संसाधन तयार करताना वापरलेल्या स्थानाने बदला.
+    याच्या जागी `<KEY>` तुमच्या Translator सेवा संसाधनासाठीची API key द्या. याच्या जागी `<LOCATION>` तुम्ही Translator सेवा संसाधन तयार करताना वापरलेले location द्या.
 
-1. `VOICE_URL` खाली अनुवादक ट्रिगर URL जोडा:
+1. खाली Translator trigger URL जोडा `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` ला तुमच्या फंक्शन अ‍ॅपवरील `translate-text` HTTP ट्रिगरचा URL बदला. हे `TEXT_TO_TIMER_FUNCTION_URL` च्या मूल्यासारखेच असेल, फक्त फंक्शन नाव `text-to-timer` ऐवजी `translate-text` असेल.
+    याच्या जागी `<URL>` यासाठीचा URL द्या `translate-text` तुमच्या function app वरील HTTP trigger. हा `TEXT_TO_TIMER_FUNCTION_URL`च्या मूल्यासारखाच असेल, फक्त function चे नाव `translate-text` ऐवजी असेल `text-to-timer`.
 
-1. `src` फोल्डरमध्ये `text_translator.h` नावाची नवीन फाइल जोडा.
+1. यामध्ये नवीन फाइल जोडा `src` नावाची `text_translator.h`.
 
-1. ही नवीन `text_translator.h` हेडर फाइल मजकूर अनुवादित करण्यासाठी एक वर्ग समाविष्ट करेल. या फाइलमध्ये खालीलप्रमाणे हा वर्ग घोषित करा:
+1. ही नवीन `text_translator.h` header फाइलमध्ये मजकूर भाषांतरित करण्यासाठीचा class असेल. हा class घोषित करण्यासाठी पुढील मजकूर या फाइलमध्ये जोडा:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@
     TextTranslator textTranslator;
     ```
 
-    हे `TextTranslator` वर्ग घोषित करते, तसेच या वर्गाची एक उदाहरण. वर्गामध्ये WiFi क्लायंटसाठी एक फील्ड आहे.
+    यामुळे `TextTranslator` class घोषित होतो आणि या class चे एक instance तयार होते. या class मध्ये WiFi client साठी एकच field आहे.
 
-1. या वर्गाच्या `public` विभागात, मजकूर अनुवादित करण्यासाठी एक पद्धत जोडा:
+1. या class च्या `public` विभागात मजकूर भाषांतरित करण्यासाठी एक method जोडा:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@
     }
     ```
 
-    ही पद्धत अनुवादित करण्यासाठी भाषा घेते. भाषण हाताळताना, भाषण वापरकर्त्याच्या भाषेतून LUIS सर्व्हर भाषेत अनुवादित केले जाईल, आणि प्रतिसाद देताना LUIS सर्व्हर भाषेतून वापरकर्त्याच्या भाषेत अनुवादित केले जाईल.
+    ही method कोणत्या भाषेतून आणि कोणत्या भाषेत भाषांतर करायचे ते घेते. भाषण हाताळताना, भाषणाचे वापरकर्त्याच्या भाषेतून LUIS सर्व्हरच्या भाषेत भाषांतर केले जाईल; आणि प्रतिसाद देताना, LUIS सर्व्हरच्या भाषेतून वापरकर्त्याच्या भाषेत भाषांतर केले जाईल.
 
-1. या पद्धतीमध्ये, अनुवादित करण्यासाठी मजकूर आणि भाषांचा समावेश असलेले JSON शरीर तयार करण्यासाठी कोड जोडा:
+1. या method मध्ये, भाषांतर करायचा मजकूर आणि भाषा असलेला JSON मुख्य भाग तयार करण्यासाठी कोड जोडा:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@
     Serial.print(to_language);
     ```
 
-1. याखाली, सर्व्हरलेस फंक्शन अ‍ॅपला शरीर पाठवण्यासाठी खालील कोड जोडा:
+1. यानंतर, मुख्य भाग सर्व्हरलेस function app कडे पाठवण्यासाठी पुढील कोड जोडा:
 
     ```cpp
     HTTPClient httpClient;
@@ -206,7 +206,7 @@
     }
     ```
 
-1. शेवटी, कनेक्शन बंद करण्यासाठी आणि अनुवादित मजकूर परत करण्यासाठी कोड जोडा:
+1. शेवटी, कनेक्शन बंद करण्यासाठी आणि भाषांतरित मजकूर परत करण्यासाठी कोड जोडा:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@
     return translated_text;
     ```
 
-### कार्य - ओळखलेले भाषण आणि प्रतिसाद अनुवादित करा
+### कार्य - ओळखलेले भाषण आणि प्रतिसाद भाषांतरित करा
 
-1. `main.cpp` फाइल उघडा.
+1. उघडा `main.cpp` फाइल.
 
-1. `TextTranslator` वर्ग हेडर फाइलसाठी फाइलच्या शीर्षस्थानी एक समाविष्ट निर्देश जोडा:
+1. फाइलच्या सुरुवातीला यासाठी include directive जोडा `TextTranslator` class ची header फाइल:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. टाइमर सेट किंवा संपल्यावर म्हटले जाणारे मजकूर अनुवादित करणे आवश्यक आहे. हे करण्यासाठी, `say` फंक्शनच्या पहिल्या ओळीत खालीलप्रमाणे जोडा:
+1. टाइमर सेट केला जातो किंवा संपतो तेव्हा बोलला जाणारा मजकूर भाषांतरित करणे आवश्यक आहे. यासाठी, पुढील मजकूराची पहिली ओळ म्हणून भर घाला `say` function:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    हे मजकूर वापरकर्त्याच्या भाषेत अनुवादित करेल.
+    यामुळे मजकूर वापरकर्त्याच्या भाषेत भाषांतरित होईल.
 
-1. `processAudio` फंक्शनमध्ये, `String text = speechToText.convertSpeechToText();` कॉलसह कॅप्चर केलेल्या ऑडिओमधून मजकूर मिळवला जातो. या कॉलनंतर, मजकूर अनुवादित करा:
+1. मध्ये `processAudio` function मध्ये, कॅप्चर केलेल्या ऑडिओमधून मजकूर मिळवला जातो `String text = speechToText.convertSpeechToText();` कॉलद्वारे. या कॉलनंतर, मजकूराचे भाषांतर करा:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    हे मजकूर वापरकर्त्याच्या भाषेतून सर्व्हरवर वापरल्या जाणाऱ्या भाषेत अनुवादित करेल.
+    यामुळे मजकूर वापरकर्त्याच्या भाषेतून सर्व्हरवर वापरल्या जाणाऱ्या भाषेत भाषांतरित होईल.
 
-1. हा कोड तयार करा, Wio Terminal वर अपलोड करा आणि सीरियल मॉनिटरद्वारे चाचणी करा. एकदा तुम्हाला सीरियल मॉनिटरमध्ये `Ready` दिसल्यावर, C बटण (डाव्या बाजूला, पॉवर स्विचच्या जवळ) दाबा आणि बोला. तुमचे फंक्शन अ‍ॅप चालू असल्याची खात्री करा आणि वापरकर्त्याच्या भाषेत टाइमरची विनंती करा, स्वतः ती भाषा बोलून किंवा अनुवाद अ‍ॅप वापरून.
+1. हा कोड बिल्ड करा, तो तुमच्या Wio Terminal वर अपलोड करा आणि serial monitor द्वारे त्याची चाचणी करा. serial monitor मध्ये तुम्हाला `Ready` दिसल्यावर, C बटण दाबा (डाव्या बाजूचे, power switch च्या सर्वात जवळचे बटण), आणि बोला. तुमचे function app चालू असल्याची खात्री करा आणि वापरकर्त्याच्या भाषेत टाइमरची विनंती करा. ती भाषा तुम्ही स्वतः बोलू शकता किंवा भाषांतर अॅप वापरू शकता.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 तुम्ही हा कोड [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) फोल्डरमध्ये शोधू शकता.
+> 💁 हा कोड तुम्हाला येथे मिळेल [कोड/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) फोल्डरमध्ये.
 
 😀 तुमचा बहुभाषिक टाइमर प्रोग्राम यशस्वी झाला!
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज [Co-op Translator](https://github.com/Azure/co-op-translator) या एआय भाषांतर सेवेचा वापर करून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी, कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर केल्यामुळे उद्भवलेल्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

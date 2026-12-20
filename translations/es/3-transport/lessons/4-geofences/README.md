@@ -1,14 +1,14 @@
 # Geocercas
 
-![Una vista general de esta lección en formato sketchnote](../../../../../translated_images/es/lesson-14.63980c5150ae3c15.webp)
+![Resumen visual de esta lección en forma de apunte ilustrado](../../../../../translated_images/es/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote por [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para una versión más grande.
+> Apunte ilustrado de [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para verla en un tamaño más grande.
 
-Este video ofrece una vista general de las geocercas y cómo utilizarlas en Azure Maps, temas que se cubrirán en esta lección:
+En este video se ofrece una descripción general de las geocercas y de cómo usarlas en Azure Maps, temas que se tratarán en esta lección:
 
-[![Geocercas con Azure Maps en el programa Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geocercas con Azure Maps, del programa Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Haz clic en la imagen de arriba para ver el video
+> 🎥 Haz clic en la imagen de arriba para ver un video
 
 ## Cuestionario previo a la lección
 
@@ -16,43 +16,43 @@ Este video ofrece una vista general de las geocercas y cómo utilizarlas en Azur
 
 ## Introducción
 
-En las últimas 3 lecciones, has utilizado IoT para localizar los camiones que transportan tus productos desde tu granja hasta un centro de procesamiento. Has capturado datos GPS, los has enviado a la nube para almacenarlos y los has visualizado en un mapa. El siguiente paso para aumentar la eficiencia de tu cadena de suministro es recibir una alerta cuando un camión esté a punto de llegar al centro de procesamiento, de modo que el equipo necesario para descargar pueda estar listo con montacargas y otros equipos tan pronto como el vehículo llegue. De esta manera, pueden descargar rápidamente y no estarás pagando por un camión y conductor que estén esperando.
+En las últimas 3 lecciones, has usado IoT para localizar los camiones que transportan tus productos desde tu granja hasta un centro de procesamiento. Has capturado datos GPS, los has enviado a la nube para almacenarlos y los has visualizado en un mapa. El siguiente paso para aumentar la eficiencia de tu cadena de suministro es recibir una alerta cuando un camión esté a punto de llegar al centro de procesamiento, para que el personal necesario para descargarlo pueda estar preparado con carretillas elevadoras y otros equipos en cuanto llegue el vehículo. Así podrán descargarlo rápidamente y no tendrás que pagar para que un camión y su conductor esperen.
 
-En esta lección aprenderás sobre las geocercas: regiones geoespaciales definidas, como un área dentro de un radio de 2 km alrededor de un centro de procesamiento, y cómo probar si las coordenadas GPS están dentro o fuera de una geocerca, para que puedas saber si tu sensor GPS ha llegado o salido de un área.
+En esta lección aprenderás sobre las geocercas: regiones geoespaciales delimitadas, como un área situada a 2 minutos en coche de un centro de procesamiento, y sobre cómo comprobar si las coordenadas GPS están dentro o fuera de una geocerca, para saber si tu sensor GPS ha llegado a un área o ha salido de ella.
 
-En esta lección cubriremos:
+En esta lección veremos:
 
-* [Qué son las geocercas](../../../../../3-transport/lessons/4-geofences)
-* [Definir una geocerca](../../../../../3-transport/lessons/4-geofences)
-* [Probar puntos contra una geocerca](../../../../../3-transport/lessons/4-geofences)
-* [Usar geocercas desde código sin servidor](../../../../../3-transport/lessons/4-geofences)
+* [Qué son las geocercas](#what-are-geofences)
+* [Definir una geocerca](#defining-a-geofence)
+* [Comprobar puntos con respecto a una geocerca](#testing-points-against-a-geofence)
+* [Usar geocercas con código sin servidor](#use-geofences-from-serverless-code)
 
-> 🗑 Esta es la última lección de este proyecto, así que después de completar esta lección y la tarea, no olvides limpiar tus servicios en la nube. Necesitarás los servicios para completar la tarea, así que asegúrate de completar eso primero.
+> 🗑 Esta es la última lección de este proyecto, así que, después de completarla y terminar la tarea, no olvides limpiar tus servicios en la nube. Necesitarás los servicios para completar la tarea, así que asegúrate de terminarla primero.
 >
-> Consulta [la guía para limpiar tu proyecto](../../../clean-up.md) si necesitas instrucciones sobre cómo hacerlo.
+> Consulta [la guía para limpiar tu proyecto](../../../clean-up.md) si necesitas instrucciones para hacerlo.
 
 ## Qué son las geocercas
 
-Una geocerca es un perímetro virtual para una región geográfica del mundo real. Las geocercas pueden ser círculos definidos como un punto y un radio (por ejemplo, un círculo de 100m alrededor de un edificio), o un polígono que cubre un área como una zona escolar, límites de una ciudad, o un campus universitario o de oficinas.
+Una geocerca es un perímetro virtual que delimita una región geográfica del mundo real. Las geocercas pueden ser círculos definidos por un punto y un radio (por ejemplo, un círculo de 100 m de ancho alrededor de un edificio), o un polígono que cubre un área, como una zona escolar, los límites de una ciudad o el campus de una universidad o una oficina.
 
-![Algunos ejemplos de geocercas mostrando una geocerca circular alrededor de la tienda de Microsoft y una geocerca poligonal alrededor del campus oeste de Microsoft](../../../../../translated_images/es/geofence-examples.172fbc534665769f.webp)
+![Algunos ejemplos de geocercas: una geocerca circular alrededor de la tienda de la empresa Microsoft y una geocerca poligonal alrededor del campus oeste de Microsoft](../../../../../translated_images/es/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Puede que ya hayas usado geocercas sin saberlo. Si has configurado un recordatorio usando la aplicación de recordatorios de iOS o Google Keep basado en una ubicación, has utilizado una geocerca. Estas aplicaciones configuran una geocerca basada en la ubicación dada y te alertan cuando tu teléfono entra en la geocerca.
+> 💁 Es posible que ya hayas usado geocercas sin saberlo. Si has configurado un recordatorio basado en una ubicación con la app Recordatorios de iOS o con Google Keep, has usado una geocerca. Estas apps crean una geocerca a partir de la ubicación indicada y te avisan cuando tu teléfono entra en ella.
 
-Hay muchas razones por las que querrías saber si un vehículo está dentro o fuera de una geocerca:
+Hay muchos motivos por los que querrías saber si un vehículo está dentro o fuera de una geocerca:
 
-* Preparación para la descarga: recibir una notificación de que un vehículo ha llegado al sitio permite que el equipo esté preparado para descargar el vehículo, reduciendo el tiempo de espera del vehículo. Esto puede permitir que un conductor haga más entregas en un día con menos tiempo de espera.
-* Cumplimiento fiscal: algunos países, como Nueva Zelanda, cobran impuestos de carretera para vehículos diésel basados en el peso del vehículo cuando circulan solo por carreteras públicas. Usar geocercas permite rastrear el kilometraje recorrido en carreteras públicas en lugar de privadas, como granjas o áreas de tala.
-* Monitoreo de robos: si un vehículo solo debe permanecer en un área específica, como una granja, y sale de la geocerca, podría haber sido robado.
-* Cumplimiento de ubicación: algunas partes de un sitio de trabajo, granja o fábrica pueden estar fuera de los límites para ciertos vehículos, como mantener vehículos que transportan fertilizantes artificiales y pesticidas lejos de campos que cultivan productos orgánicos. Si se entra en una geocerca, entonces un vehículo está fuera de cumplimiento y se puede notificar al conductor.
+* Preparación para la descarga: recibir una notificación de que un vehículo ha llegado al lugar permite que el personal se prepare para descargarlo, lo que reduce el tiempo de espera del vehículo. Así, un conductor puede hacer más entregas en un día y pasar menos tiempo esperando.
+* Cumplimiento tributario: algunos países, como Nueva Zelanda, cobran impuestos viales a los vehículos diésel según el peso del vehículo, pero solo cuando circulan por vías públicas. El uso de geocercas permite llevar un registro de los kilómetros recorridos por vías públicas en lugar de por caminos privados de lugares como granjas o zonas de tala.
+* Supervisión de robos: si un vehículo debe permanecer en una zona determinada, como una granja, y sale de la geocerca, es posible que lo hayan robado.
+* Cumplimiento de las normas de ubicación: algunas zonas de una obra, granja o fábrica pueden estar prohibidas para ciertos vehículos. Por ejemplo, se puede mantener alejados de los campos de cultivo orgánico a los vehículos que transportan fertilizantes artificiales y pesticidas. Si un vehículo entra en una geocerca, estará incumpliendo las normas y se podrá avisar al conductor.
 
-✅ ¿Puedes pensar en otros usos para las geocercas?
+✅ ¿Se te ocurren otros usos para las geocercas?
 
-Azure Maps, el servicio que utilizaste en la última lección para visualizar datos GPS, te permite definir geocercas y luego probar si un punto está dentro o fuera de la geocerca.
+Azure Maps, el servicio que usaste en la lección anterior para visualizar datos GPS, permite definir geocercas y, después, comprobar si un punto está dentro o fuera de ellas.
 
 ## Definir una geocerca
 
-Las geocercas se definen utilizando GeoJSON, igual que los puntos que se agregaron al mapa en la lección anterior. En este caso, en lugar de ser una `FeatureCollection` de valores `Point`, es una `FeatureCollection` que contiene un `Polygon`.
+Las geocercas se definen con GeoJSON, igual que los puntos que se añadieron al mapa en la lección anterior. En este caso, en lugar de ser un `FeatureCollection` de `Point` valores, es un `FeatureCollection` que contiene un `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Las geocercas se definen utilizando GeoJSON, igual que los puntos que se agregar
 }
 ```
 
-Cada punto en el polígono se define como un par de longitud y latitud en un arreglo, y estos puntos están en un arreglo que se establece como las `coordinates`. En un `Point` en la lección anterior, las `coordinates` eran un arreglo que contenía 2 valores, latitud y longitud. Para un `Polygon`, es un arreglo de arreglos que contiene 2 valores, longitud y latitud.
+Cada punto del polígono se define como un par de longitud y latitud en una matriz, y estos puntos se incluyen en una matriz que se establece como el `coordinates`. En un `Point` de la lección anterior, el `coordinates` era una matriz que contenía 2 valores, latitud y longitud, para un `Polygon` es una matriz de matrices que contienen 2 valores: longitud y latitud.
 
-> 💁 Recuerda, GeoJSON utiliza `longitud, latitud` para los puntos, no `latitud, longitud`.
+> 💁 Recuerda que GeoJSON usa `longitude, latitude` para los puntos, no `latitude, longitude`
 
-El arreglo de coordenadas del polígono siempre tiene 1 entrada más que el número de puntos en el polígono, siendo la última entrada igual a la primera, cerrando el polígono. Por ejemplo, para un rectángulo habría 5 puntos.
+La matriz de coordenadas del polígono siempre tiene 1 elemento más que el número de puntos del polígono; el último elemento es igual al primero, para cerrar el polígono. Por ejemplo, un rectángulo tendría 5 puntos.
 
 ![Un rectángulo con coordenadas](../../../../../translated_images/es/polygon-points.302193da381cb415.webp)
 
-En la imagen de arriba, hay un rectángulo. Las coordenadas del polígono comienzan en la esquina superior izquierda en 47,-122, luego se mueven hacia la derecha a 47,-121, luego hacia abajo a 46,-121, luego hacia la izquierda a 46,-122, y finalmente de vuelta al punto inicial en 47,-122. Esto da al polígono 5 puntos: superior izquierda, superior derecha, inferior derecha, inferior izquierda y nuevamente superior izquierda para cerrarlo.
+En la imagen de arriba, hay un rectángulo. Las coordenadas del polígono comienzan en la esquina superior izquierda, en 47,-122; luego se desplazan a la derecha hasta 47,-121, después bajan hasta 46,-121, luego se desplazan a la derecha hasta 46, -122 y, por último, vuelven al punto inicial, 47, -122. Así, el polígono tiene 5 puntos: superior izquierdo, superior derecho, inferior derecho, inferior izquierdo y, para cerrarlo, superior izquierdo.
 
-✅ Intenta crear un polígono GeoJSON alrededor de tu casa o escuela. Usa una herramienta como [GeoJSON.io](https://geojson.io/).
+✅ Prueba a crear un polígono GeoJSON alrededor de tu casa o escuela. Usa una herramienta como [GeoJSON.io](https://geojson.io/).
 
-### Tarea - definir una geocerca
+### Tarea: definir una geocerca
 
-Para usar una geocerca en Azure Maps, primero debe cargarse en tu cuenta de Azure Maps. Una vez cargada, obtendrás un ID único que puedes usar para probar un punto contra la geocerca. Para cargar geocercas en Azure Maps, necesitas usar la API web de mapas. Puedes llamar a la API web de Azure Maps utilizando una herramienta llamada [curl](https://curl.se).
+Para usar una geocerca en Azure Maps, primero hay que cargarla en tu cuenta de Azure Maps. Una vez cargada, obtendrás un identificador único que podrás usar para comprobar un punto con respecto a la geocerca. Para cargar geocercas en Azure Maps, debes usar la API web de Maps. Puedes llamar a la API web de Azure Maps con una herramienta llamada [curl](https://curl.se).
 
-> 🎓 Curl es una herramienta de línea de comandos para realizar solicitudes contra puntos finales web.
+> 🎓 Curl es una herramienta de línea de comandos para realizar solicitudes a puntos de conexión web
 
-1. Si estás usando Linux, macOS o una versión reciente de Windows 10, probablemente ya tengas curl instalado. Ejecuta lo siguiente desde tu terminal o línea de comandos para verificar:
+1. Si usas Linux, macOS o una versión reciente de Windows 10, probablemente ya tengas curl instalado. Ejecuta lo siguiente desde el terminal o la línea de comandos para comprobarlo:
 
     ```sh
     curl --version
     ```
 
-    Si no ves información de versión para curl, necesitarás instalarlo desde la [página de descargas de curl](https://curl.se/download.html).
+    Si no ves información sobre la versión de curl, tendrás que instalarlo desde la [página de descargas de curl](https://curl.se/download.html).
 
-    > 💁 Si tienes experiencia con Postman, puedes usarlo en su lugar si lo prefieres.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Crea un archivo GeoJSON que contenga un polígono. Lo probarás utilizando tu sensor GPS, así que crea un polígono alrededor de tu ubicación actual. Puedes crearlo manualmente editando el ejemplo de GeoJSON dado arriba o usar una herramienta como [GeoJSON.io](https://geojson.io/).
+1. Crea un archivo GeoJSON que contenga un polígono. Lo probarás con el sensor GPS, así que crea un polígono alrededor de tu ubicación actual. Puedes crearlo manualmente editando el ejemplo de GeoJSON anterior o usar una herramienta como [GeoJSON.io](https://geojson.io/).
 
-    El GeoJSON necesitará contener una `FeatureCollection`, que contenga una `Feature` con una `geometry` de tipo `Polygon`.
+    El GeoJSON deberá contener un `FeatureCollection`, que contenga un `Feature` con un `geometry` de tipo `Polygon`.
 
-    También **DEBES** agregar un elemento `properties` al mismo nivel que el elemento `geometry`, y este debe contener un `geometryId`:
+    También **DEBES** añadir un elemento `properties` al mismo nivel que el elemento `geometry` y este debe contener un `geometryId`:
 
     ```json
     "properties": {
@@ -135,11 +135,11 @@ Para usar una geocerca en Azure Maps, primero debe cargarse en tu cuenta de Azur
     }
     ```
 
-    Si usas [GeoJSON.io](https://geojson.io/), tendrás que agregar manualmente este elemento al elemento `properties` vacío, ya sea después de descargar el archivo JSON o en el editor JSON de la aplicación.
+    Si usas [GeoJSON.io](https://geojson.io/), tendrás que añadir manualmente este elemento al elemento `properties` vacío, ya sea después de descargar el archivo JSON o en el editor JSON de la aplicación.
 
-    Este `geometryId` debe ser único en este archivo. Puedes cargar múltiples geocercas como múltiples `Features` en la `FeatureCollection` en el mismo archivo GeoJSON, siempre que cada una tenga un `geometryId` diferente. Los polígonos pueden tener el mismo `geometryId` si se cargan desde un archivo diferente en un momento diferente.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Guarda este archivo como `geofence.json` y navega a donde está guardado en tu terminal o consola.
+1. Guarda este archivo como `geofence.json`, y ve a la ubicación donde lo hayas guardado desde el terminal o la consola.
 
 1. Ejecuta el siguiente comando curl para crear la geocerca:
 
@@ -150,11 +150,11 @@ Para usar una geocerca en Azure Maps, primero debe cargarse en tu cuenta de Azur
          --data @geofence.json
     ```
 
-    Reemplaza `<subscription_key>` en la URL con la clave API de tu cuenta de Azure Maps.
+    Reemplaza `<subscription_key>` en la URL por la clave de API de tu cuenta de Azure Maps.
 
-    La URL se utiliza para cargar datos de mapas a través de la API `https://atlas.microsoft.com/mapData/upload`. La llamada incluye un parámetro `api-version` para especificar qué API de Azure Maps usar, esto es para permitir que la API cambie con el tiempo pero mantenga compatibilidad hacia atrás. El formato de datos que se carga se establece como `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Esto ejecutará la solicitud POST a la API de carga y devolverá una lista de encabezados de respuesta que incluye un encabezado llamado `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Para usar una geocerca en Azure Maps, primero debe cargarse en tu cuenta de Azur
     content-length: 0
     ```
 
-    > 🎓 Al llamar a un punto final web, puedes pasar parámetros a la llamada agregando un `?` seguido de pares clave-valor como `key=value`, separando los pares clave-valor con un `&`.
+    > 🎓 Al llamar a un punto de conexión web, puedes pasar parámetros a la llamada añadiendo un `?` seguido de pares clave-valor, como `key=value`, separando los pares clave-valor con un `&`.
 
-1. Azure Maps no procesa esto de inmediato, por lo que necesitarás verificar si la solicitud de carga ha terminado utilizando la URL dada en el encabezado `location`. Haz una solicitud GET a esta ubicación para ver el estado. Necesitarás agregar tu clave de suscripción al final de la URL `location` agregando `&subscription-key=<subscription_key>` al final, reemplazando `<subscription_key>` con la clave API de tu cuenta de Azure Maps. Ejecuta el siguiente comando:
+1. Azure Maps no procesa esto inmediatamente, así que tendrás que comprobar si la solicitud de carga ha finalizado usando la URL indicada en el `location` encabezado. Envía una solicitud GET a esta ubicación para consultar el estado. Tendrás que añadir la clave de suscripción al final de la `location` URL añadiendo `&subscription-key=<subscription_key>` al final y reemplazando `<subscription_key>` por la clave de API de tu cuenta de Azure Maps. Ejecuta el siguiente comando:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Reemplaza `<location>` con el valor del encabezado `location` y `<subscription_key>` con la clave API de tu cuenta de Azure Maps.
+    Reemplaza `<location>` por el valor del encabezado `location` y `<subscription_key>` por la clave de API de tu cuenta de Azure Maps.
 
-1. Verifica el valor de `status` en la respuesta. Si no es `Succeeded`, espera un minuto e intenta nuevamente.
+1. Comprueba el valor de `status` en la respuesta. Si no es `Succeeded`, espera un minuto y vuelve a intentarlo.
 
-1. Una vez que el estado regrese como `Succeeded`, observa el `resourceLocation` de la respuesta. Esto contiene detalles sobre el ID único (conocido como UDID) para el objeto GeoJSON. El UDID es el valor después de `metadata/`, y no incluye el `api-version`. Por ejemplo, si el `resourceLocation` fuera:
+1. Cuando el estado sea `Succeeded`, consulta el `resourceLocation` de la respuesta. Contiene los detalles del identificador único (conocido como UDID) del objeto GeoJSON. El UDID es el valor que aparece después de `metadata/`y no incluye el `api-version`. Por ejemplo, si el `resourceLocation` fuera:
 
     ```json
     {
@@ -187,69 +187,70 @@ Para usar una geocerca en Azure Maps, primero debe cargarse en tu cuenta de Azur
     }
     ```
 
-    Entonces el UDID sería `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    Entonces, el UDID sería `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Guarda una copia de este UDID ya que lo necesitarás para probar la geocerca.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Probar puntos contra una geocerca
+## Comprobar puntos con respecto a una geocerca
 
-Una vez que el polígono se ha cargado en Azure Maps, puedes probar un punto para ver si está dentro o fuera de la geocerca. Esto se hace realizando una solicitud a la API web, pasando el UDID de la geocerca y la latitud y longitud del punto a probar.
+Una vez cargado el polígono en Azure Maps, puedes comprobar si un punto está dentro o fuera de la geocerca. Para ello, realiza una solicitud a la API web e incluye el UDID de la geocerca y la latitud y longitud del punto que quieres comprobar.
 
-Cuando realizas esta solicitud, también puedes pasar un valor llamado `searchBuffer`. Esto indica a la API de Maps qué tan precisa debe ser al devolver resultados. La razón de esto es que el GPS no es perfectamente preciso y, a veces, las ubicaciones pueden estar desviadas por metros o más. El valor predeterminado para el search buffer es de 50m, pero puedes establecer valores de 0m a 500m.
+Al realizar esta solicitud, también puedes pasar un valor llamado `searchBuffer`. Esto le indica a la API de Maps qué grado de precisión debe usar al devolver los resultados. Esto se debe a que el GPS no es perfectamente preciso y, a veces, las ubicaciones pueden desviarse varios metros o más. El búfer de búsqueda predeterminado es de 50 m, pero puedes establecer valores de 0 m a 500 m.
 
-Cuando se devuelven los resultados de la llamada a la API, una de las partes del resultado es una `distance` medida al punto más cercano en el borde de la geocerca, con un valor positivo si el punto está fuera de la geocerca y negativo si está dentro de la geocerca. Si esta distancia es menor que el search buffer, se devuelve la distancia real en metros; de lo contrario, el valor es 999 o -999. 999 significa que el punto está fuera de la geocerca por más del search buffer, -999 significa que está dentro de la geocerca por más del search buffer.
+Cuando se devuelven los resultados de la llamada a la API, una de las partes del resultado es una `distance` medida hasta el punto más cercano del borde de la geocerca, con un valor positivo si el punto está fuera de la geocerca y negativo si está dentro. Si esta distancia es inferior al búfer de búsqueda, se devuelve la distancia real en metros; de lo contrario, el valor es 999 o -999. 999 significa que el punto está fuera de la geocerca a una distancia superior al búfer de búsqueda; -999 significa que está dentro a una distancia superior al búfer de búsqueda.
 
-![Una geocerca con un search buffer de 50m alrededor](../../../../../translated_images/es/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Una geocerca con un búfer de búsqueda de 50 m alrededor](../../../../../translated_images/es/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-En la imagen de arriba, la geocerca tiene un search buffer de 50m.
+En la imagen de arriba, la geocerca tiene un búfer de búsqueda de 50 m.
 
-* Un punto en el centro de la geocerca, bien dentro del search buffer, tiene una distancia de **-999**.
-* Un punto bien fuera del search buffer tiene una distancia de **999**.
-* Un punto dentro de la geocerca y dentro del search buffer, a 6m de la geocerca, tiene una distancia de **6m**.
-* Un punto fuera de la geocerca y dentro del search buffer, a 39m de la geocerca, tiene una distancia de **39m**.
+* Un punto en el centro de la geocerca, bien dentro del búfer de búsqueda, tiene una distancia de **-999**
+* Un punto bastante fuera del búfer de búsqueda tiene una distancia de **999**
+* Un punto dentro de la geocerca y del búfer de búsqueda, a 6 m de la geocerca, tiene una distancia de **6 m**
+* Un punto fuera de la geocerca, pero dentro del búfer de búsqueda, a 39 m de la geocerca, tiene una distancia de **39 m**
 
-Es importante conocer la distancia al borde de la geocerca y combinar esto con otra información, como otras lecturas de GPS, velocidad y datos de carreteras, al tomar decisiones basadas en la ubicación de un vehículo.
+Es importante conocer la distancia hasta el borde de la geocerca y combinarla con otra información, como otras lecturas GPS, la velocidad y los datos de las carreteras, al tomar decisiones basadas en la ubicación de un vehículo.
 
-Por ejemplo, imagina lecturas de GPS que muestran que un vehículo estaba conduciendo por una carretera que termina corriendo junto a una geocerca. Si un único valor de GPS es inexacto y coloca el vehículo dentro de la geocerca, a pesar de que no hay acceso vehicular, entonces puede ignorarse.
+Por ejemplo, imagina que las lecturas GPS indican que un vehículo circula por una carretera que pasa junto a una geocerca. Si una lectura GPS aislada es imprecisa y sitúa el vehículo dentro de la geocerca, aunque no haya acceso para vehículos, se puede ignorar.
 
-![Un rastro de GPS mostrando un vehículo pasando por el campus de Microsoft en la 520, con lecturas de GPS a lo largo de la carretera excepto una en el campus, dentro de una geocerca](../../../../../translated_images/es/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-En la imagen anterior, hay una geocerca sobre parte del campus de Microsoft. La línea roja muestra un camión conduciendo a lo largo de la 520, con círculos que representan las lecturas de GPS. La mayoría de estas son precisas y están a lo largo de la 520, con una lectura inexacta dentro de la geocerca. No hay forma de que esa lectura sea correcta: no hay carreteras para que el camión se desvíe repentinamente de la 520 hacia el campus y luego regrese a la 520. El código que verifica esta geocerca necesitará tomar en cuenta las lecturas previas antes de actuar sobre los resultados de la prueba de la geocerca.
+![Una ruta GPS que muestra un vehículo pasando por el campus de Microsoft en la autopista 520, con lecturas GPS a lo largo de la carretera, excepto una en el campus, dentro de una geovalla](../../../../../translated_images/es/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ ¿Qué datos adicionales necesitarías verificar para determinar si una lectura de GPS puede considerarse correcta?
+En la imagen anterior, hay una geovalla sobre una parte del campus de Microsoft. La línea roja muestra un camión que circula por la autopista 520, y los círculos indican las lecturas GPS. La mayoría son precisas y están a lo largo de la autopista 520, pero hay una lectura imprecisa dentro de la geovalla. No hay forma de que esa lectura sea correcta: no hay carreteras por las que el camión pudiera desviarse de repente de la autopista 520 hacia el campus y luego regresar a la autopista 520. El código que comprueba esta geovalla deberá tener en cuenta las lecturas anteriores antes de actuar según los resultados de la prueba de geovalla.
 
-### Tarea - probar puntos contra una geocerca
+✅ ¿Qué datos adicionales necesitarías comprobar para determinar si una lectura GPS podría considerarse correcta?
 
-1. Comienza construyendo la URL para la consulta de la API web. El formato es:
+### Tarea: probar puntos con una geovalla
+
+1. Empieza creando la URL para la consulta de la API web. El formato es:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Reemplaza `<subscription_key>` con la clave de API de tu cuenta de Azure Maps.
+    Reemplaza `<subscription_key>` por la clave de API de tu cuenta de Azure Maps.
 
-    Reemplaza `<UDID>` con el UDID de la geocerca de la tarea anterior.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Reemplaza `<lat>` y `<lon>` con la latitud y longitud que deseas probar.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Esta URL utiliza la API `https://atlas.microsoft.com/spatial/geofence/json` para consultar una geocerca definida usando GeoJSON. Apunta a la versión de API `1.0`. El parámetro `deviceId` es obligatorio y debe ser el nombre del dispositivo del que provienen la latitud y longitud.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    El búfer de búsqueda predeterminado es de 50m, y puedes cambiarlo pasando un parámetro adicional de `searchBuffer=<distance>`, configurando `<distance>` como la distancia del búfer de búsqueda en metros, de 0 a 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Usa curl para realizar una solicitud GET a esta URL:
+1. Usa curl para hacer una solicitud GET a esta URL:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Si obtienes un código de respuesta de `BadRequest`, con un error de:
+    > 💁 Si recibes un código de respuesta de `BadRequest`, con el error:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > entonces tu GeoJSON está perdiendo la sección `properties` con el `geometryId`. Necesitarás corregir tu GeoJSON, luego repetir los pasos anteriores para volver a cargarlo y obtener un nuevo UDID.
+    > entonces a tu GeoJSON le falta la sección `properties` con el `geometryId`. Tendrás que corregir tu GeoJSON y, después, repetir los pasos anteriores para volver a cargarlo y obtener un nuevo UDID.
 
-1. La respuesta contendrá una lista de `geometries`, una para cada polígono definido en el GeoJSON utilizado para crear la geocerca. Cada geometría tiene 3 campos de interés: `distance`, `nearestLat` y `nearestLon`.
+1. La respuesta contendrá una lista de `geometries`, una por cada polígono definido en el GeoJSON utilizado para crear la geovalla. Cada geometría tiene 3 campos de interés, `distance`, `nearestLat` y `nearestLon`.
 
     ```output
     {
@@ -268,37 +269,37 @@ En la imagen anterior, hay una geocerca sobre parte del campus de Microsoft. La 
     }
     ```
 
-    * `nearestLat` y `nearestLon` son la latitud y longitud de un punto en el borde de la geocerca que está más cerca de la ubicación que se está probando.
+    * `nearestLat` y `nearestLon` son la latitud y la longitud de un punto en el borde de la geovalla que está más cerca de la ubicación que se está comprobando.
 
-    * `distance` es la distancia desde la ubicación que se está probando hasta el punto más cercano en el borde de la geocerca. Los números negativos significan dentro de la geocerca, los positivos fuera. Este valor será menor que 50 (el búfer de búsqueda predeterminado), o 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Repite esto varias veces con ubicaciones dentro y fuera de la geocerca.
+1. Repite esto varias veces con ubicaciones dentro y fuera de la geovalla.
 
-## Usar geocercas desde código sin servidor
+## Usar geovallas desde código sin servidor
 
-Ahora puedes agregar un nuevo disparador a tu aplicación de Functions para probar los datos de eventos GPS del IoT Hub contra la geocerca.
+Ahora puedes añadir un nuevo desencadenador a tu aplicación de Functions para comprobar los datos de eventos GPS de IoT Hub con la geovalla.
 
 ### Grupos de consumidores
 
-Como recordarás de lecciones anteriores, el IoT Hub te permitirá reproducir eventos que han sido recibidos por el hub pero no procesados. Pero, ¿qué pasaría si se conectaran múltiples disparadores? ¿Cómo sabrá cuál ha procesado qué eventos?
+Como recordarás de lecciones anteriores, IoT Hub permite reproducir eventos que el centro ha recibido, pero que no se han procesado. Pero ¿qué ocurriría si se conectaran varios desencadenadores? ¿Cómo sabría cuáles eventos ha procesado cada uno?
 
-La respuesta es que no puede. En su lugar, puedes definir múltiples conexiones separadas para leer eventos, y cada una puede gestionar la reproducción de mensajes no leídos. Estos se llaman *grupos de consumidores*. Cuando te conectas al punto de conexión, puedes especificar a qué grupo de consumidores deseas conectarte. Cada componente de tu aplicación se conectará a un grupo de consumidores diferente.
+La respuesta es que no puede! En su lugar, puedes definir varias conexiones independientes para leer eventos, y cada una puede administrar la reproducción de los mensajes no leídos. Estos se llaman *grupos de consumidores*. Al conectarte al punto de conexión, puedes especificar a qué grupo de consumidores quieres conectarte. Cada componente de tu aplicación se conectará a un grupo de consumidores distinto
 
-![Un IoT Hub con 3 grupos de consumidores distribuyendo los mismos mensajes a 3 diferentes aplicaciones de Functions](../../../../../translated_images/es/consumer-groups.a3262e26fc27ba20.webp)
+![Un IoT Hub con 3 grupos de consumidores que distribuyen los mismos mensajes a 3 aplicaciones de Functions distintas](../../../../../translated_images/es/consumer-groups.a3262e26fc27ba20.webp)
 
-En teoría, hasta 5 aplicaciones pueden conectarse a cada grupo de consumidores, y todas recibirán mensajes cuando lleguen. Es una buena práctica tener solo una aplicación accediendo a cada grupo de consumidores para evitar el procesamiento duplicado de mensajes y asegurarse de que, al reiniciar, todos los mensajes en cola se procesen correctamente. Por ejemplo, si lanzas tu aplicación de Functions localmente además de ejecutarla en la nube, ambas procesarían mensajes, lo que llevaría a blobs duplicados almacenados en la cuenta de almacenamiento.
+En teoría, hasta 5 aplicaciones pueden conectarse a cada grupo de consumidores y todas recibirán los mensajes cuando lleguen. Se recomienda que solo una aplicación acceda a cada grupo de consumidores para evitar el procesamiento duplicado de mensajes y garantizar que, al reiniciarse, todos los mensajes en cola se procesen correctamente. Por ejemplo, si iniciaras tu aplicación de Functions localmente y también la ejecutaras en la nube, ambas procesarían los mensajes, lo que provocaría que se almacenaran blobs duplicados en la cuenta de almacenamiento.
 
-Si revisas el archivo `function.json` para el disparador del IoT Hub que creaste en una lección anterior, verás el grupo de consumidores en la sección de enlace del disparador del Event Hub:
+Si revisas el archivo `function.json` del desencadenador de IoT Hub que creaste en una lección anterior, verás el grupo de consumidores en la sección de enlace del desencadenador del centro de eventos:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Cuando creas un IoT Hub, obtienes el grupo de consumidores `$Default` creado por defecto. Si deseas agregar un disparador adicional, puedes hacerlo usando un nuevo grupo de consumidores.
+Cuando creas un IoT Hub, se crea de forma predeterminada el grupo de consumidores `$Default` . Si quieres añadir otro desencadenador, puedes hacerlo mediante un nuevo grupo de consumidores.
 
-> 💁 En esta lección, usarás una función diferente para probar la geocerca a la utilizada para almacenar los datos de GPS. Esto es para mostrar cómo usar grupos de consumidores y separar el código para hacerlo más fácil de leer y entender. En una aplicación de producción hay muchas formas en que podrías diseñar esto: poner ambos en una función, usar un disparador en la cuenta de almacenamiento para ejecutar una función para verificar la geocerca, o usar múltiples funciones. No hay una "forma correcta", depende del resto de tu aplicación y tus necesidades.
+> 💁 En esta lección usarás una función distinta a la que se usa para almacenar los datos GPS a fin de probar la geovalla. Esto sirve para mostrar cómo usar grupos de consumidores y separar el código para que sea más fácil de leer y entender. En una aplicación de producción, hay muchas formas de diseñar la arquitectura: poner ambos elementos en una función, usar un desencadenador en la cuenta de almacenamiento para ejecutar una función que compruebe la geovalla o usar varias funciones. No hay una forma «correcta»: depende del resto de tu aplicación y de tus necesidades.
 
-### Tarea - crear un nuevo grupo de consumidores
+### Tarea: crear un nuevo grupo de consumidores
 
 1. Ejecuta el siguiente comando para crear un nuevo grupo de consumidores llamado `geofence` para tu IoT Hub:
 
@@ -307,16 +308,16 @@ Cuando creas un IoT Hub, obtienes el grupo de consumidores `$Default` creado por
                                      --hub-name <hub_name>
     ```
 
-    Reemplaza `<hub_name>` con el nombre que usaste para tu IoT Hub.
+    Reemplaza `<hub_name>` por el nombre que usaste para tu IoT Hub.
 
-1. Si deseas ver todos los grupos de consumidores para un IoT Hub, ejecuta el siguiente comando:
+1. Si quieres ver todos los grupos de consumidores de un IoT Hub, ejecuta el siguiente comando:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Reemplaza `<hub_name>` con el nombre que usaste para tu IoT Hub. Esto listará todos los grupos de consumidores.
+    Reemplaza `<hub_name>` por el nombre que usaste para tu IoT Hub. Esto mostrará todos los grupos de consumidores.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Cuando creas un IoT Hub, obtienes el grupo de consumidores `$Default` creado por
     geofence  gps-sensor
     ```
 
-> 💁 Cuando ejecutaste el monitor de eventos del IoT Hub en una lección anterior, se conectó al grupo de consumidores `$Default`. Por esta razón, no puedes ejecutar el monitor de eventos y un disparador de eventos. Si deseas ejecutar ambos, entonces puedes usar otros grupos de consumidores para todas tus aplicaciones de Functions y mantener `$Default` para el monitor de eventos.
+> 💁 Cuando ejecutaste el monitor de eventos de IoT Hub en una lección anterior, se conectó al grupo de consumidores `$Default` . Por eso no puedes ejecutar el monitor de eventos y un desencadenador de eventos al mismo tiempo. Si quieres ejecutar ambos, puedes usar otros grupos de consumidores para todas tus aplicaciones de Functions y dejar `$Default` para el monitor de eventos.
 
-### Tarea - crear un nuevo disparador del IoT Hub
+### Tarea: crear un nuevo desencadenador de IoT Hub
 
-1. Agrega un nuevo disparador de eventos del IoT Hub a tu aplicación de función `gps-trigger` que creaste en una lección anterior. Llama a esta función `geofence-trigger`.
+1. Añade un nuevo desencadenador de eventos de IoT Hub a tu aplicación de Functions `gps-trigger` que creaste en una lección anterior. Llama a esta función `geofence-trigger`.
 
-    > ⚠️ Puedes consultar [las instrucciones para crear un disparador de eventos del IoT Hub del proyecto 2, lección 5 si es necesario](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Si es necesario, puedes consultar [las instrucciones para crear un desencadenador de eventos de IoT Hub del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Configura la cadena de conexión del IoT Hub en el archivo `function.json`. El archivo `local.settings.json` se comparte entre todos los disparadores en la aplicación de Functions.
+1. Configura la cadena de conexión de IoT Hub en el archivo `function.json` . El `local.settings.json` se comparte entre todos los desencadenadores de la aplicación de Functions.
 
-1. Actualiza el valor de `consumerGroup` en el archivo `function.json` para referenciar el nuevo grupo de consumidores `geofence`:
+1. Actualiza el valor de `consumerGroup` en el archivo `function.json` para que haga referencia al nuevo grupo de consumidores `geofence` :
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Necesitarás usar la clave de suscripción para tu cuenta de Azure Maps en este disparador, así que agrega una nueva entrada al archivo `local.settings.json` llamada `MAPS_KEY`.
+1. En este desencadenador tendrás que usar la clave de suscripción de tu cuenta de Azure Maps, así que añade una nueva entrada al archivo `local.settings.json` llamada `MAPS_KEY`.
 
-1. Ejecuta la aplicación de Functions para asegurarte de que se está conectando y procesando mensajes. El `iot-hub-trigger` de la lección anterior también se ejecutará y cargará blobs en el almacenamiento.
+1. Ejecuta la aplicación de Functions para asegurarte de que se conecta y procesa los mensajes. El `iot-hub-trigger` de la lección anterior también se ejecutará y cargará blobs en el almacenamiento.
 
-    > Para evitar lecturas duplicadas de GPS en el almacenamiento de blobs, puedes detener la aplicación de Functions que tienes ejecutándose en la nube. Para hacerlo, usa el siguiente comando:
+    > Para evitar lecturas GPS duplicadas en el almacenamiento de blobs, puedes detener la aplicación de Functions que tienes ejecutándose en la nube. Para hacerlo, usa el siguiente comando:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Reemplaza `<functions_app_name>` con el nombre que usaste para tu aplicación de Functions.
+    > Reemplaza `<functions_app_name>` por el nombre que usaste para tu aplicación de Functions.
     >
-    > Puedes reiniciarla más tarde con el siguiente comando:
+    > Más adelante puedes reiniciarla con el siguiente comando:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Reemplaza `<functions_app_name>` con el nombre que usaste para tu aplicación de Functions.
+    > Reemplaza `<functions_app_name>` por el nombre que usaste para tu aplicación de Functions.
 
-### Tarea - probar la geocerca desde el disparador
+### Tarea: probar la geovalla desde el desencadenador
 
-Anteriormente en esta lección usaste curl para consultar una geocerca y ver si un punto estaba dentro o fuera. Puedes hacer una solicitud web similar desde dentro de tu disparador.
+A principios de esta lección usaste curl para consultar una geovalla y ver si un punto se encontraba dentro o fuera. Puedes hacer una solicitud web similar desde tu desencadenador.
 
-1. Para consultar la geocerca, necesitas su UDID. Agrega una nueva entrada al archivo `local.settings.json` llamada `GEOFENCE_UDID` con este valor.
+1. Para consultar la geovalla, necesitas su UDID. Añade una nueva entrada al archivo `local.settings.json` llamada `GEOFENCE_UDID` con este valor.
 
-1. Abre el archivo `__init__.py` del nuevo disparador `geofence-trigger`.
+1. Abre el archivo `__init__.py` del nuevo desencadenador `geofence-trigger` .
 
-1. Agrega la siguiente importación al inicio del archivo:
+1. Añade la siguiente importación al principio del archivo:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Anteriormente en esta lección usaste curl para consultar una geocerca y ver si 
     import requests
     ```
 
-    El paquete `requests` te permite realizar llamadas a la API web. Azure Maps no tiene un SDK para Python, necesitas hacer llamadas a la API web para usarlo desde código Python.
+    El paquete `requests` te permite realizar llamadas a API web. Azure Maps no tiene un SDK de Python, por lo que debes hacer llamadas a API web para usarlo desde código Python.
 
-1. Agrega las siguientes 2 líneas al inicio del método `main` para obtener la clave de suscripción de Maps:
+1. Añade las siguientes 2 líneas al principio del método `main` para obtener la clave de suscripción de Maps:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Dentro del bucle `for event in events`, agrega lo siguiente para obtener la latitud y longitud de cada evento:
+1. Dentro del bucle `for event in events` , añade lo siguiente para obtener la latitud y la longitud de cada evento:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Anteriormente en esta lección usaste curl para consultar una geocerca y ver si 
     lon = event_body['gps']['lon']
     ```
 
-    Este código convierte el JSON del cuerpo del evento en un diccionario, luego extrae la `lat` y `lon` del campo `gps`.
+    Este código convierte el JSON del cuerpo del evento en un diccionario y, a continuación, extrae la `lat` y la `lon` del campo `gps` .
 
-1. Al usar `requests`, en lugar de construir una URL larga como hiciste con curl, puedes usar solo la parte de la URL y pasar los parámetros como un diccionario. Agrega el siguiente código para definir la URL a llamar y configurar los parámetros:
+1. Al usar `requests`, en lugar de crear una URL larga como hiciste con curl, puedes usar solo la parte de la URL y pasar los parámetros como un diccionario. Añade el siguiente código para definir la URL a la que llamar y configurar los parámetros:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,9 +414,9 @@ Anteriormente en esta lección usaste curl para consultar una geocerca y ver si 
     }
     ```
 
-    Los elementos en el diccionario `params` coincidirán con los pares clave-valor que usaste al llamar a la API web mediante curl.
+    Los elementos del diccionario `params` coincidirán con los pares clave-valor que usaste al llamar a la API web mediante curl.
 
-1. Agrega las siguientes líneas de código para llamar a la API web:
+1. Añade las siguientes líneas de código para llamar a la API web:
 
     ```python
     response = requests.get(url, params=params)
@@ -424,7 +425,7 @@ Anteriormente en esta lección usaste curl para consultar una geocerca y ver si 
 
     Esto llama a la URL con los parámetros y obtiene un objeto de respuesta.
 
-1. Agrega el siguiente código debajo de esto:
+1. Añade el siguiente código debajo:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ Anteriormente en esta lección usaste curl para consultar una geocerca y ver si 
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Este código asume 1 geometría y extrae la distancia de esa única geometría. Luego registra diferentes mensajes según la distancia.
+    Este código supone que hay 1 geometría y extrae la distancia de esa única geometría. Después, registra distintos mensajes según la distancia.
 
-1. Ejecuta este código. Verás en la salida de registro si las coordenadas GPS están dentro o fuera de la geocerca, con una distancia si el punto está dentro de los 50m. Prueba este código con diferentes geocercas basadas en la ubicación de tu sensor GPS, intenta mover el sensor (por ejemplo, conectado a WiFi desde un teléfono móvil, o con diferentes coordenadas en el dispositivo IoT virtual) para ver este cambio.
+1. Ejecuta este código. En la salida del registro verás si las coordenadas GPS están dentro o fuera de la geovalla, y se indicará la distancia si el punto está a menos de 50 m. Prueba este código con distintas geovallas según la ubicación de tu sensor GPS; intenta mover el sensor (por ejemplo, conectado a la red WiFi de un teléfono móvil, o usa distintas coordenadas en el dispositivo IoT virtual) para ver cómo cambia.
 
-1. Cuando estés listo, despliega este código en tu aplicación de Functions en la nube. No olvides desplegar las nuevas configuraciones de la aplicación.
+1. Cuando tengas todo listo, implementa este código en tu aplicación de Functions en la nube. No olvides implementar la nueva configuración de la aplicación.
 
-    > ⚠️ Puedes consultar [las instrucciones para cargar configuraciones de la aplicación del proyecto 2, lección 5 si es necesario](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Si es necesario, puedes consultar [las instrucciones para cargar la configuración de la aplicación del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Puedes consultar [las instrucciones para desplegar tu aplicación de Functions del proyecto 2, lección 5 si es necesario](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Si es necesario, puedes consultar [las instrucciones para implementar tu aplicación de Functions del proyecto 2, lección 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Puedes encontrar este código en la carpeta [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions).
+> 💁 Puedes encontrar este código en la carpeta [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Desafío
 
-En esta lección agregaste una geocerca usando un archivo GeoJSON con un único polígono. Puedes cargar múltiples polígonos al mismo tiempo, siempre que tengan diferentes valores de `geometryId` en la sección `properties`.
+En esta lección añadiste una geovalla mediante un archivo GeoJSON con un solo polígono. Puedes cargar varios polígonos a la vez, siempre que tengan `geometryId` valores distintos en la sección `properties` .
 
-Intenta cargar un archivo GeoJSON con múltiples polígonos y ajusta tu código para encontrar a qué polígono están más cerca o dentro las coordenadas GPS.
+Prueba a cargar un archivo GeoJSON con varios polígonos y modifica el código para determinar a qué polígono están más cerca las coordenadas GPS o en cuál se encuentran.
 
 ## Cuestionario posterior a la lección
 
 [Cuestionario posterior a la lección](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Revisión y autoestudio
+## Repaso y estudio autodidacta
 
-* Lee más sobre geocercas y algunos de sus casos de uso en la [página de Geofencing en Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
-* Lee más sobre la API de geocercas de Azure Maps en la [documentación de Microsoft Azure Maps Spatial - Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Lee más sobre grupos de consumidores en la [documentación de características y terminología en Azure Event Hubs - Event consumers en Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Lee más sobre las geovallas y algunos de sus casos de uso en la [página de geocercas de Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
+* Lee más sobre la API de geovallas de Azure Maps en la [documentación de Azure Maps Spatial de Microsoft: Obtener geovalla](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Lee más sobre los grupos de consumidores en la [documentación de Microsoft sobre características y terminología de Azure Event Hubs: consumidores de eventos](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
-## Asignación
+## Tarea
 
-[Enviar notificaciones usando Twilio](assignment.md)
+[Enviar notificaciones con Twilio](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

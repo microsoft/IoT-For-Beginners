@@ -10,128 +10,133 @@
 
 ## Introduction
 
-The process of delivering food from a farmer to a consumer typically involves loading boxes of produce onto trucks, ships, airplanes, or other transport vehicles and delivering them to a destination—either directly to a customer or to a central hub or warehouse for further processing. This entire journey, from farm to consumer, is part of what’s known as the *supply chain*. The video below from Arizona State University's W. P. Carey School of Business explains the concept of the supply chain and how it is managed in greater detail.
+The main process for getting food from a farmer to a consumer involves loading boxes of produce on to trucks, ships, airplanes, or other commercial transport vehicles, and delivering the food somewhere - either directly to a customer, or to a central hub or warehouse for processing. The whole end-to-end process from farm to consumer is part of a process called the *supply chain*. The video below from Arizona State University's W. P. Carey School of Business talks about the idea of the supply chain and how it is managed in more detail.
 
 [![What is Supply Chain Management? A video from Arizona State University's W. P. Carey School of Business](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
 > 🎥 Click the image above to watch a video
 
-Integrating IoT devices into the supply chain can significantly enhance its efficiency, enabling better tracking of items, improved transport planning, faster response to issues, and optimized goods handling.
+Adding IoT devices can drastically improve your supply chain, allowing you to manage where items are, plan transport and goods handling better, and respond quicker to problems.
 
-When managing a fleet of vehicles like trucks, it’s useful to know the location of each vehicle at any given time. Vehicles equipped with GPS sensors can send their location to IoT systems, allowing owners to track their position, review their travel routes, and estimate their arrival times. Since most vehicles operate outside WiFi coverage, they rely on cellular networks to transmit this data. In some cases, GPS sensors are part of more advanced IoT devices, such as electronic logbooks, which monitor how long a truck has been in transit to ensure drivers comply with local regulations on working hours.
+When managing a fleet of vehicles such as trucks, it is helpful to know where each vehicle is at a given time. Vehicles can be fitted with GPS sensors that send their location to IoT systems, allowing the owners to pinpoint their location, see the route they have taken, and know when they will arrive at their destination. Most vehicles operate outside of WiFi coverage, so they use cellular networks to send this kind of data. Sometimes the GPS sensor is built into more complex IoT devices such as electronic log books. These devices track how long a truck has been in transit to ensure drivers are in compliance with local laws on working hours.
 
-In this lesson, you’ll learn how to track a vehicle’s location using a Global Positioning System (GPS) sensor.
+In this lesson you will learn how to track a vehicles location using a Global Positioning System (GPS) sensor.
 
-This lesson will cover:
+In this lesson we'll cover:
 
-* [Connected vehicles](../../../../../3-transport/lessons/1-location-tracking)
-* [Geospatial coordinates](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Positioning Systems (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Read GPS sensor data](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS data](../../../../../3-transport/lessons/1-location-tracking)
-* [Decode GPS sensor data](../../../../../3-transport/lessons/1-location-tracking)
+* [Connected vehicles](#connected-vehicles)
+* [Geospatial coordinates](#geospatial-coordinates)
+* [Global Positioning Systems (GPS)](#global-positioning-systems-gps)
+* [Read GPS sensor data](#read-gps-sensor-data)
+* [NMEA GPS data](#nmea-gps-data)
+* [Decode GPS sensor data](#decode-gps-sensor-data)
 
 ## Connected vehicles
 
-IoT is revolutionizing the transportation of goods by enabling fleets of *connected vehicles*. These vehicles communicate with central IT systems, providing information about their location and other sensor data. Connected fleets offer numerous advantages:
+IoT is transforming the way goods are transported by creating fleets of *connected vehicles*. These vehicles are connected to central IT systems reporting information on their location, and other sensor data. Having a fleet of connected vehicles has a wide range of benefits:
 
-* **Location tracking** - You can determine a vehicle’s location at any time, enabling you to:
-  * Receive alerts when a vehicle is nearing its destination, allowing you to prepare for unloading.
-  * Locate stolen vehicles.
-  * Combine location and route data with traffic updates to reroute vehicles during their journey.
-  * Comply with tax regulations. In some countries, vehicles are taxed based on mileage driven on public roads (e.g., [New Zealand's RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)). Knowing when a vehicle is on public versus private roads simplifies tax calculations.
-  * Direct maintenance crews to the exact location in case of a breakdown.
+* Location tracking - you can pinpoint where a vehicle is at any time, allowing you to:
 
-* **Driver telemetry** - Monitor driver behavior to ensure compliance with speed limits, safe cornering, efficient braking, and overall safe driving practices. Connected vehicles can also include cameras to record incidents, which can be linked to insurance policies, offering discounts for safe drivers.
+  * Get alerts when a vehicle is about to arrive at a destination to prepare a crew for unloading
+  * Locate stolen vehicles
+  * Combine location and route data with traffic problems to allow you to re-route vehicles mid-journey
+  * Be compliant with tax. Some countries charge vehicles for the amount of mileage driven on public roads (such as [New Zealand's RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), so knowing when a vehicle is on public roads vs private roads makes it easier to calculate tax owed.
+  * Know where to send maintenance crews in the event of a breakdown
 
-* **Driver hours compliance** - Ensure drivers adhere to legal limits on driving hours by tracking engine on/off times.
+* Driver telemetry - being able to ensure drivers are adhering to speed limits, cornering at appropriate speeds, braking early and efficiently, and driving safely. Connected vehicles can also have cameras to record incidents. This can be linked to insurance, giving reduced rates for good drivers.
 
-These benefits can be combined—for instance, integrating driver hours compliance with location tracking to reroute drivers who cannot reach their destination within their allowed driving hours. Additional vehicle-specific telemetry, such as temperature data from refrigerated trucks, can also be used to reroute vehicles if their current path risks compromising temperature-sensitive goods.
+* Driver hours compliance - ensuring drivers only drive for their legally allowed hours based on the times they turn the engine on and off.
 
-> 🎓 Logistics refers to the process of moving goods from one location to another, such as transporting produce from a farm to a supermarket via one or more warehouses. For example, a farmer might pack boxes of tomatoes that are loaded onto a truck, delivered to a central warehouse, and then transferred to another truck carrying a mix of produce types for delivery to a supermarket.
+These benefits can be combined - for example, combining driver hours compliance with location tracking to re-route drivers if they cannot reach their destination within their allowed driving hours. These can also be combined with other vehicle-specific telemetry, such as temperature data from temperature-controlled trucks, allow vehicles to be re-routed if their current route would mean goods cannot be kept at temperature.
 
-The key technology for vehicle tracking is GPS—sensors that can determine their location anywhere on Earth. In this lesson, you’ll learn how to use a GPS sensor, starting with understanding how locations are defined on Earth.
+> 🎓 Logistics is the process of transporting goods from one place to another, such as from a farm to a supermarket via one or more warehouses. A farmer packs boxes of tomatoes that are loaded onto a truck, delivered to a central warehouse, and put onto a second truck that may contain a mixture of different types of produce which are then delivered to a supermarket.
+
+The core component of vehicle tracking is GPS - sensors that can pinpoint their location anywhere on Earth. In this lesson you will learn how to use a GPS sensor, starting with learning about how to define a location on Earth.
 
 ## Geospatial coordinates
 
-Geospatial coordinates are used to specify points on the Earth’s surface, similar to how coordinates are used to identify pixels on a computer screen or stitches in cross-stitch patterns. Each point is defined by a pair of coordinates. For example, the Microsoft Campus in Redmond, Washington, USA is located at 47.6423109, -122.1390293.
+Geospatial coordinates are used to define points on the Earth's surface, similar to how coordinates can be used to draw to a pixel on a computer screen or position stitches in cross stitch. For a single point, you have a pair of coordinates. For example, the Microsoft Campus in Redmond, Washington, USA is located at 47.6423109, -122.1390293.
 
 ### Latitude and longitude
 
-The Earth is a sphere—a three-dimensional circle. Points on its surface are defined by dividing it into 360 degrees, similar to the geometry of circles. Latitude measures degrees north to south, while longitude measures degrees east to west.
+The Earth is a sphere - a three-dimensional circle. Because of this, points are defined by dividing it into 360 degrees, the same as the geometry of circles. Latitude measures the number of degrees north to south, longitude measures the number of degrees east to west.
 
-> 💁 The original reason for dividing circles into 360 degrees is unclear. The [degree (angle) page on Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) explores some possible explanations.
+> 💁 No-one really knows the original reason why circles are divided into 360 degrees. The [degree (angle) page on Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) covers some of the possible reasons.
 
 ![Lines of latitude from 90° at the North Pole, 45° halfway between the North Pole and the equator, 0° at the equator, -45° halfway between the equator and the South Pole, and -90° at the South Pole](../../../../../translated_images/en/latitude-lines.11d8d91dfb2014a5.webp)
 
-Latitude is measured using lines that encircle the Earth parallel to the equator, dividing the Northern and Southern Hemispheres into 90° each. The equator is at 0°, the North Pole is at 90° (90° North), and the South Pole is at -90° (90° South).
+Latitude is measured using lines that circle the Earth and run parallel to the equator, dividing the Northern and Southern Hemispheres into 90° each. The equator is at 0°, the North Pole is 90°, also known as 90° North, and the South Pole is at -90°, or 90° South.
 
-Longitude measures degrees east and west. The 0° origin of longitude is called the *Prime Meridian*, established in 1884 as a line running from the North to the South Pole through the [British Royal Observatory in Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Longitude is measured as the number of degrees measured east and west. The 0° origin of longitude is called the *Prime Meridian*, and was defined in 1884 to be a line from the North to the South Pole that goes through the [British Royal Observatory in Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
 ![Lines of longitude that go from -180° to the west of the Prime Meridian, to 0° on the Prime Meridian, to 180° east of the Prime Meridian](../../../../../translated_images/en/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 A meridian is an imaginary line running from the North Pole to the South Pole, forming a semicircle.
+> 🎓 A meridian is an imaginary straight line that goes from the North Pole to the South Pole, forming a semicircle.
 
-Longitude is measured by determining the number of degrees around the equator from the Prime Meridian to the meridian passing through the point of interest. Longitude ranges from -180° (180° West) to 0° at the Prime Meridian, to 180° (180° East). The points 180° and -180° refer to the same location, known as the antimeridian or 180th meridian, which is opposite the Prime Meridian.
+To measure the longitude of a point, you measure the number of degrees round the equator from the Prime Meridian to a meridian that passes through that point. Longitude goes from -180°, or 180° West, through 0° at the Prime Meridian, to 180°, or 180° East. 180° and -180° refer to the same point, the antimeridian or 180th meridian. This is a meridian on the opposite side of the Earth from the Prime Meridian.
 
-> 💁 The antimeridian is distinct from the International Date Line, which roughly follows the same path but is not a straight line and adjusts to accommodate geopolitical boundaries.
+> 💁 The antimeridian is not to be confused with the International Date Line, which is in approximately the same position, but is not a straight line and varies to fit around geo-political boundaries.
 
-✅ Do some research: Find the latitude and longitude of your current location.
+✅ Do some research: Try to find the latitude and longitude of your current location.
 
-### Degrees, minutes, and seconds vs decimal degrees
+### Degrees, minutes and seconds vs decimal degrees
 
-Historically, latitude and longitude were measured using sexagesimal numbering (base-60), a system developed by the Ancient Babylonians who first recorded time and distance. You likely use sexagesimal daily without realizing it—dividing hours into 60 minutes and minutes into 60 seconds.
+Traditionally, measurements of degrees of latitude and longitude were done using sexagesimal numbering, or base-60, a numbering system used by the Ancient Babylonians who did the first measurements and recordings of time and distance. You use sexagesimal every day probably without even realising it - dividing hours into 60 minutes and minutes into 60 seconds.
 
-Latitude and longitude are traditionally expressed in degrees, minutes, and seconds, where one minute equals 1/60 of a degree, and one second equals 1/60 of a minute.
+Longitude and latitude are measured in degrees, minutes and seconds, with one minute being 1/60 of a degree, and 1 second being 1/60 minute.
 
 For example, at the equator:
-* 1° of latitude equals **111.3 kilometers**
-* 1 minute of latitude equals 111.3/60 = **1.855 kilometers**
-* 1 second of latitude equals 1.855/60 = **0.031 kilometers**
 
-Minutes are denoted by a single quote (`'`), and seconds by a double quote (`"`). For instance, 2 degrees, 17 minutes, and 43 seconds would be written as `2°17'43"`. Fractions of seconds are expressed as decimals, e.g., half a second is `0°0'0.5"`.
+* 1° of latitude is **111.3 kilometers**
+* 1 minute of latitude is 111.3/60 = **1.855 kilometers**
+* 1 second of latitude is 1.855/60 = **0.031 kilometers**
 
-Computers, however, use decimal degrees for GPS data. For example, `2°17'43"` is expressed as `2.295277`. The degree symbol is often omitted.
+The symbol for a minute is a single quote, for a second it is a double quote. 2 degrees, 17 minutes, and 43 seconds for example, would be written as 2°17'43". Parts of seconds are given as decimals, for example half a second is 0°0'0.5".
 
-Coordinates are always given as `latitude, longitude`. For example, the Microsoft Campus at `47.6423109,-122.117198` has:
-* Latitude: `47.6423109` (47.6423109 degrees north of the equator)
-* Longitude: `-122.1390293` (122.1390293 degrees west of the Prime Meridian).
+Computers don't work in base-60, so these coordinates are given as decimal degrees when using GPS data in most computer systems. For example, 2°17'43" is 2.295277. The degree symbol is usually omitted.
+
+Coordinates for a point are always given as `latitude, longitude`, so the example earlier of the Microsoft Campus at 47.6423109,-122.117198 has:
+
+* A latitude of 47.6423109 (47.6423109 degrees north of the equator)
+* A longitude of -122.1390293 (122.1390293 degrees west of the Prime Meridian).
 
 ![The Microsoft Campus at 47.6423109,-122.117198](../../../../../translated_images/en/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Global Positioning Systems (GPS)
 
-GPS systems use multiple satellites orbiting the Earth to determine your location. You’ve likely used GPS without realizing it—whether finding your location on a mapping app, tracking your ride in a ride-hailing app, or using satellite navigation (sat-nav) in your car.
+GPS systems use multiple satellites orbiting the Earth to locate your position. You've probably used GPS systems without even knowing it - to find your location on a mapping app on your phone such as Apple Maps or Google Maps, or to see where your ride is in a ride hailing app such as Uber or Lyft, or when using satellite navigation (sat-nav) in your car.
 
 > 🎓 The satellites in 'satellite navigation' are GPS satellites!
 
-GPS works by using satellites that transmit signals containing their position and an accurate timestamp. These signals travel via radio waves and are detected by an antenna in the GPS sensor. The sensor measures how long it took for the signal to arrive, calculates the distance to the satellite based on the constant speed of radio waves, and uses data from at least three satellites to pinpoint its location.
+GPS systems work by having a number of satellites that send a signal with each satellites current position, and an accurate timestamp. These signals are sent over radio waves and are detected by an antenna in the GPS sensor. A GPS sensor will detect these signals, and using the current time measure how long it took for the signal to reach the sensor from the satellite. Because the speed of radio waves is constant, the GPS sensor can use the time stamp that was sent to work out how far away the sensor is from the satellite. By combining the data from at least 3 satellites with the positions sent, the GPS sensor is able to pinpoint its location on Earth.
 
-> 💁 GPS sensors require antennas to detect radio waves. Built-in antennas in vehicles are typically positioned for optimal signal reception, such as on the windshield or roof. For external GPS systems, like smartphones or IoT devices, ensure the antenna has a clear view of the sky, such as mounting it on the windshield.
+> 💁 GPS sensors need antennas to detect radio waves. The antennas built into trucks and cars with on-board GPS are positioned to get a good signal, usually on the windshield or roof. If you are using a separate GPS system, such as a smartphone or an IoT device, then you need to ensure that the antenna built into the GPS system or phone has a clear view of the sky, such as being mounted on your windshield.
 
 ![By knowing the distance from the sensor to multiple satellites, the location be calculated](../../../../../translated_images/en/gps-satellites.04acf1148fe25fbf.webp)
 
-Since GPS satellites orbit the Earth, location data includes altitude above sea level in addition to latitude and longitude.
+GPS satellites are circling the Earth, not at a fixed point above the sensor, so location data includes altitude above sea level as well as latitude and longitude.
 
-Previously, GPS accuracy was limited to about 5 meters due to restrictions imposed by the US military. These restrictions were lifted in 2000, allowing accuracy up to 30 centimeters. However, achieving this level of precision may not always be possible due to signal interference.
+GPS used to have limitations on accuracy enforced by the US military, limiting accuracy to around 5 meters. This limitation was removed in 2000, allowing an accuracy of 30 centimeters. Getting this accuracy is not always possible due to interference with the signals.
 
-✅ If you have a smartphone, open a mapping app and check how accurate your location is. It may take a moment for your phone to connect to multiple satellites for improved accuracy.
-💁 The satellites are equipped with atomic clocks that are extremely precise, but they experience a drift of 38 microseconds (0.0000038 seconds) per day compared to atomic clocks on Earth. This occurs because time slows down as speed increases, as predicted by Einstein's theories of special and general relativity—the satellites move faster than the Earth's rotation. This drift has been used to confirm the predictions of special and general relativity and must be accounted for in the design of GPS systems. In essence, time moves slower on a GPS satellite.
-GPS systems have been developed and implemented by several countries and political unions, including the US, Russia, Japan, India, the EU, and China. Modern GPS sensors can connect to most of these systems to achieve faster and more accurate positioning.
+✅ If you have a smart phone, launch the mapping app and see how accurate your location is. It may take a short period of time for your phone to detect multiple satellites to get a more accurate location.
 
-> 🎓 The groups of satellites in each system are called constellations.
+> 💁 The satellites contain atomic clocks that are incredibly accurate, but they drift by 38 microseconds (0.0000038 seconds) a day compared to atomic clocks on Earth, due to time slowing down as speed increases as predicted by Einstein's theories of special and general relativity - the satellites travel faster than the Earth's rotation. This drift has been used to prove the predictions of special and general relativity, and has to be adjusted for in the design of GPS systems. Literally time runs slower on a GPS satellite.
+
+GPS systems have been developed and deployed by a number of countries and political unions including the US, Russia, Japan, India, the EU, and China. Modern GPS sensor can connect to most of these systems to get faster and more accurate fixes.
+
+> 🎓 The groups of satellites in each deployment are referred to as constellations.
 
 ## Read GPS sensor data
 
-Most GPS sensors transmit GPS data via UART.
+Most GPS sensors send GPS data over UART.
 
 > ⚠️ UART was covered in [project 2, lesson 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Refer back to that lesson if needed.
 
-You can use a GPS sensor on your IoT device to retrieve GPS data.
+You can use a GPS sensor on your IoT device to get GPS data.
 
-### Task - Connect a GPS sensor and read GPS data
+### Task - connect a GPS sensor and read GPS data
 
-Follow the relevant guide to read GPS data using your IoT device:
+Work through the relevant guide to read GPS data using your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
 * [Single-board computer - Raspberry Pi](pi-gps-sensor.md)
@@ -139,41 +144,41 @@ Follow the relevant guide to read GPS data using your IoT device:
 
 ## NMEA GPS data
 
-When you run your code, the output might look like random text. This is actually standard GPS data, and it has specific meanings.
+When you ran your code, you would have seen what might appear to be gibberish in the output. This is actually standard GPS data, and it all has meaning.
 
-GPS sensors output data using NMEA messages, which follow the NMEA 0183 standard. NMEA stands for the [National Marine Electronics Association](https://www.nmea.org), a US-based trade organization that sets standards for communication between marine electronics.
+GPS sensors output data using NMEA messages, using the NMEA 0183 standard. NMEA is an acronym for the [National Marine Electronics Association](https://www.nmea.org), a US-based trade organization that sets standard for communication between marine electronics.
 
-> 💁 This standard is proprietary and costs at least US$2,000, but enough information is publicly available that most of the standard has been reverse-engineered and can be used in open-source and other non-commercial code.
+> 💁 This standard is proprietary and sells for at least US$2,000, but enough information about it is in the public domain that most of the standard has been reverse engineered and can be used in open source and other non-commercial code.
 
-These messages are text-based. Each message consists of a *sentence* that starts with a `$` character, followed by 2 characters indicating the source of the message (e.g., GP for the US GPS system, GN for GLONASS, the Russian GPS system), and 3 characters indicating the type of message. The rest of the message contains fields separated by commas, ending with a newline character.
+These messages are text-based. Each message consists of a *sentence* that starts with a `$` character, followed by 2 characters to indicate the source of the message (e.g GP for the US GPS system, GN for GLONASS, the Russian GPS system), and 3 characters to indicate the type of message. The rest of the message is fields separated by commas, ending in a new line character.
 
-Some types of messages that can be received include:
+Some of the types of messages that can be received are:
 
 | Type | Description |
 | ---- | ----------- |
-| GGA | GPS Fix Data, including the latitude, longitude, and altitude of the GPS sensor, along with the number of satellites used to calculate this fix. |
-| ZDA | The current date and time, including the local time zone. |
-| GSV | Details of the satellites in view—defined as the satellites the GPS sensor can detect signals from. |
+| GGA | GPS Fix Data, including the latitude, longitude, and altitude of the GPS sensor, along with the number of satellites in view to calculate this fix. |
+| ZDA | The current date and time, including the local time zone |
+| GSV | Details of the satellites in view - defined as the satellited that GPS sensor can detect signals from |
 
-> 💁 GPS data includes timestamps, so your IoT device can retrieve the time from a GPS sensor if needed, rather than relying on an NTP server or an internal real-time clock.
+> 💁 GPS data includes time stamps, so your IoT device can get the time if needed from a GPS sensor, rather than relying on an NTP server or internal real-time clock.
 
-The GGA message provides the current location in the `(dd)dmm.mmmm` format, along with a single character indicating direction. In this format, `d` represents degrees, and `m` represents minutes, with seconds expressed as decimal fractions of minutes. For example, 2°17'43" would be represented as 217.716666667—2 degrees and 17.716666667 minutes.
+The GGA message includes the current location using the `(dd)dmm.mmmm` format, along with a single character to indicate direction. The `d` in the format is degrees, the `m` is minutes, with seconds as decimals of minutes. For example, 2°17'43" would be 217.716666667 - 2 degrees, 17.716666667 minutes.
 
-The direction character can be `N` or `S` for latitude to indicate north or south, and `E` or `W` for longitude to indicate east or west. For example, a latitude of 2°17'43" would have a direction character of `N`, while -2°17'43" would have a direction character of `S`.
+The direction character can be `N` or `S` for latitude to indicate north or south, and `E` or `W` for longitude to indicate east or west. For example, a latitude of 2°17'43" would have a direction character of `N`, -2°17'43" would have a direction character of `S`.
 
-For example, the NMEA sentence `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67` contains:
+For example - the NMEA sentence `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* The latitude part `4738.538654,N`, which converts to 47.6423109 in decimal degrees. `4738.538654` is 47.6423109, and the direction is `N` (north), so it is a positive latitude.
+* The latitude part is `4738.538654,N`, which converts to 47.6423109 in decimal degrees. `4738.538654` is 47.6423109, and the direction is `N` (north), so it is a positive latitude.
 
-* The longitude part `12208.341758,W`, which converts to -122.1390293 in decimal degrees. `12208.341758` is 122.1390293°, and the direction is `W` (west), so it is a negative longitude.
+* The longitude part is `12208.341758,W`, which converts to -122.1390293 in decimal degrees. `12208.341758` is 122.1390293°, and the direction is `W` (west), so it is a negative longitude.
 
 ## Decode GPS sensor data
 
-Instead of using raw NMEA data, it’s better to decode it into a more useful format. There are several open-source libraries available to help extract meaningful data from raw NMEA messages.
+Rather than use the raw NMEA data, it is better to decode it into a more useful format. There are multiple open-source libraries you can use to help extract useful data from the raw NMEA messages.
 
-### Task - Decode GPS sensor data
+### Task - decode GPS sensor data
 
-Follow the relevant guide to decode GPS sensor data using your IoT device:
+Work through the relevant guide to decode GPS sensor data using your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-gps-decode.md)
@@ -182,7 +187,7 @@ Follow the relevant guide to decode GPS sensor data using your IoT device:
 
 ## 🚀 Challenge
 
-Write your own NMEA decoder! Instead of relying on third-party libraries to decode NMEA sentences, can you create your own decoder to extract latitude and longitude from NMEA sentences?
+Write your own NMEA decoder! Rather than relying on third party libraries to decode NMEA sentences, can you write your own decoder to extract latitude and longitude from NMEA sentences?
 
 ## Post-lecture quiz
 
@@ -190,15 +195,10 @@ Write your own NMEA decoder! Instead of relying on third-party libraries to deco
 
 ## Review & Self Study
 
-* Learn more about Geospatial Coordinates on the [Geographic coordinate system page on Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Read about the Prime Meridians on other celestial bodies besides Earth on the [Prime Meridian page on Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Research the various GPS systems developed by different world governments and political unions, such as the EU, Japan, Russia, India, and the US.
+* Read more on Geospatial Coordinates on the [Geographic coordinate system page on Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Read up on the Prime Meridians on other celestial bodies besides the Earth on the [Prime Meridian page on Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Research the various different GPS systems from various world governments and political unions such as the EU, Japan, Russia, India and the US.
 
 ## Assignment
 
 [Investigate other GPS data](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

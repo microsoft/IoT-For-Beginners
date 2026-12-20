@@ -1,28 +1,28 @@
-# Régler un minuteur - Wio Terminal
+# Définir un minuteur - Wio Terminal
 
-Dans cette partie de la leçon, vous allez appeler votre code serverless pour comprendre la parole et régler un minuteur sur votre Wio Terminal en fonction des résultats.
+Dans cette partie de la leçon, vous allez appeler votre code sans serveur pour comprendre la parole et régler un minuteur sur votre Wio Terminal en fonction des résultats.
 
-## Régler un minuteur
+## Définir un minuteur
 
-Le texte renvoyé par l'appel de conversion de la parole en texte doit être envoyé à votre code serverless pour être traité par LUIS, qui renverra le nombre de secondes pour le minuteur. Ce nombre de secondes peut être utilisé pour régler un minuteur.
+Le texte obtenu lors de l’appel de conversion de la parole en texte doit être envoyé à votre code sans serveur pour être traité par LUIS, qui renverra le nombre de secondes du minuteur. Ce nombre de secondes peut servir à régler un minuteur.
 
-Les microcontrôleurs ne prennent pas en charge nativement les threads multiples dans Arduino, donc il n'existe pas de classes de minuteur standard comme celles que vous pourriez trouver en codant en Python ou dans d'autres langages de haut niveau. À la place, vous pouvez utiliser des bibliothèques de minuteurs qui fonctionnent en mesurant le temps écoulé dans la fonction `loop` et en appelant des fonctions lorsque le temps est écoulé.
+Les microcontrôleurs ne prennent pas en charge nativement plusieurs threads dans Arduino. Il n’existe donc pas de classes de minuteur standard comme celles que l’on trouve en programmant en Python ou dans d’autres langages de plus haut niveau. Vous pouvez plutôt utiliser des bibliothèques de minuteur qui fonctionnent en mesurant le temps écoulé dans la `loop` fonction et en appelant des fonctions lorsque le temps est écoulé.
 
-### Tâche - envoyer le texte à la fonction serverless
+### Tâche - envoyer le texte à la fonction sans serveur
 
-1. Ouvrez le projet `smart-timer` dans VS Code s'il n'est pas déjà ouvert.
+1. Ouvrez le `smart-timer` projet dans VS Code s’il n’est pas déjà ouvert.
 
-1. Ouvrez le fichier d'en-tête `config.h` et ajoutez l'URL de votre application de fonction :
+1. Ouvrez le `config.h` fichier d’en-tête et ajoutez l’URL de votre application de fonctions :
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Remplacez `<URL>` par l'URL de votre application de fonction que vous avez obtenue à la dernière étape de la leçon précédente, en pointant vers l'adresse IP de votre machine locale qui exécute l'application de fonction.
+    Remplacez `<URL>` par l’URL de votre application de fonctions obtenue à l’étape précédente de la leçon précédente, en indiquant l’adresse IP de votre machine locale sur laquelle l’application de fonctions est en cours d’exécution.
 
-1. Créez un nouveau fichier dans le dossier `src` appelé `language_understanding.h`. Ce fichier sera utilisé pour définir une classe qui enverra la parole reconnue à votre application de fonction pour être convertie en secondes à l'aide de LUIS.
+1. Créez un nouveau fichier dans le dossier `src` nommé `language_understanding.h`. Il servira à définir une classe qui enverra la parole reconnue à votre application de fonctions afin de la convertir en secondes à l’aide de LUIS.
 
-1. Ajoutez ce qui suit en haut de ce fichier :
+1. Ajoutez ce qui suit en haut de ce fichier :
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     #include "config.h"
     ```
 
-    Cela inclut certains fichiers d'en-tête nécessaires.
+    Cela inclut les fichiers d’en-tête nécessaires.
 
-1. Définissez une classe appelée `LanguageUnderstanding` et déclarez une instance de cette classe :
+1. Définissez une classe appelée `LanguageUnderstanding`et déclarez une instance de cette classe :
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Pour appeler votre application de fonction, vous devez déclarer un client WiFi. Ajoutez ce qui suit à la section `private` de la classe :
+1. Pour appeler votre application de fonctions, vous devez déclarer un client WiFi. Ajoutez ce qui suit à la `private` section de la classe :
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Dans la section `public`, déclarez une méthode appelée `GetTimerDuration` pour appeler l'application de fonction :
+1. Dans la `public` section, déclarez une méthode appelée `GetTimerDuration` pour appeler l’application de fonctions :
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     }
     ```
 
-1. Dans la méthode `GetTimerDuration`, ajoutez le code suivant pour construire le JSON à envoyer à l'application de fonction :
+1. Dans la `GetTimerDuration` méthode, ajoutez le code suivant pour créer le JSON à envoyer à l’application de fonctions :
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     serializeJson(doc, body);
     ```
 
-    Cela convertit le texte passé à la méthode `GetTimerDuration` en JSON suivant :
+    Cela convertit le texte transmis à la `GetTimerDuration` méthode en JSON suivant :
 
     ```json
     {
@@ -81,9 +81,9 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     }
     ```
 
-    où `<text>` est le texte passé à la fonction.
+    où `<text>` correspond au texte transmis à la fonction.
 
-1. En dessous, ajoutez le code suivant pour effectuer l'appel à l'application de fonction :
+1. Ajoutez ensuite le code suivant pour appeler l’application de fonctions :
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Cela effectue une requête POST à l'application de fonction, en passant le corps JSON et en obtenant le code de réponse.
+    Cela envoie une requête POST à l’application de fonctions, en transmettant le corps JSON et en récupérant le code de réponse.
 
-1. Ajoutez le code suivant en dessous :
+1. Ajoutez le code suivant ci-dessous :
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     }
     ```
 
-    Ce code vérifie le code de réponse. S'il est 200 (succès), alors le nombre de secondes pour le minuteur est récupéré à partir du corps de la réponse. Sinon, une erreur est envoyée au moniteur série et le nombre de secondes est défini sur 0.
+    Ce code vérifie le code de réponse. S’il est égal à 200 (succès), le nombre de secondes du minuteur est récupéré dans le corps de la réponse. Sinon, une erreur est envoyée au moniteur série et le nombre de secondes est défini sur 0.
 
-1. Ajoutez le code suivant à la fin de cette méthode pour fermer la connexion HTTP et retourner le nombre de secondes :
+1. Ajoutez le code suivant à la fin de cette méthode pour fermer la connexion HTTP et renvoyer le nombre de secondes :
 
     ```cpp
     httpClient.end();
@@ -126,37 +126,37 @@ Les microcontrôleurs ne prennent pas en charge nativement les threads multiples
     return seconds;
     ```
 
-1. Dans le fichier `main.cpp`, incluez ce nouvel en-tête :
+1. Dans le fichier `main.cpp` incluez ce nouvel en-tête :
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. À la fin de la fonction `processAudio`, appelez la méthode `GetTimerDuration` pour obtenir la durée du minuteur :
+1. À la fin de la fonction `processAudio` appelez la méthode `GetTimerDuration` pour obtenir la durée du minuteur :
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Cela convertit le texte de l'appel à la classe `SpeechToText` en nombre de secondes pour le minuteur.
+    Cela convertit le texte obtenu lors de l’appel à la classe `SpeechToText` en nombre de secondes pour le minuteur.
 
-### Tâche - régler un minuteur
+### Tâche - définir un minuteur
 
-Le nombre de secondes peut être utilisé pour régler un minuteur.
+Le nombre de secondes peut servir à définir un minuteur.
 
-1. Ajoutez la dépendance de bibliothèque suivante au fichier `platformio.ini` pour ajouter une bibliothèque permettant de régler un minuteur :
+1. Ajoutez la dépendance de bibliothèque suivante au fichier `platformio.ini` pour ajouter une bibliothèque permettant de définir un minuteur :
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Ajoutez une directive d'inclusion pour cette bibliothèque dans le fichier `main.cpp` :
+1. Ajoutez une directive d’inclusion pour cette bibliothèque au fichier `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Au-dessus de la fonction `processAudio`, ajoutez le code suivant :
+1. Au-dessus de la fonction `processAudio` ajoutez le code suivant :
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
 
     Ce code déclare un minuteur appelé `timer`.
 
-1. En dessous, ajoutez le code suivant :
+1. Ajoutez ensuite le code suivant :
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     }
     ```
 
-    Cette fonction `say` convertira éventuellement le texte en parole, mais pour l'instant, elle écrira simplement le texte passé au moniteur série.
+    Cette fonction `say` convertira éventuellement le texte en parole, mais pour l’instant elle affichera simplement le texte reçu sur le moniteur série.
 
-1. En dessous de la fonction `say`, ajoutez le code suivant :
+1. Sous la fonction `say` ajoutez le code suivant :
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     }
     ```
 
-    Il s'agit d'une fonction de rappel qui sera appelée lorsqu'un minuteur expirera. Elle reçoit un message à dire lorsque le minuteur expire. Les minuteurs peuvent se répéter, et cela peut être contrôlé par la valeur de retour de ce rappel - ici, cela retourne `false` pour indiquer que le minuteur ne doit pas se répéter.
+    Il s’agit d’une fonction de rappel qui sera appelée à l’expiration d’un minuteur. Elle reçoit un message à prononcer à l’expiration du minuteur. Les minuteurs peuvent se répéter, et la valeur de retour de cette fonction de rappel permet de contrôler cela : elle renvoie `false`, pour indiquer au minuteur qu’il ne doit pas s’exécuter à nouveau.
 
-1. Ajoutez le code suivant à la fin de la fonction `processAudio` :
+1. Ajoutez le code suivant à la fin de la fonction `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     int seconds = total_seconds % 60;
     ```
 
-    Ce code vérifie le nombre total de secondes, et s'il est 0, retourne de l'appel de fonction pour qu'aucun minuteur ne soit réglé. Il convertit ensuite le nombre total de secondes en minutes et secondes.
+    Ce code vérifie le nombre total de secondes et, s’il est égal à 0, quitte la fonction sans définir de minuteur. Il convertit ensuite le nombre total de secondes en minutes et en secondes.
 
-1. En dessous de ce code, ajoutez ce qui suit pour créer un message à dire lorsque le minuteur démarre :
+1. Ajoutez sous ce code ce qui suit pour créer un message indiquant le démarrage du minuteur :
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     begin_message += "timer started.";
     ```
 
-1. En dessous, ajoutez un code similaire pour créer un message à dire lorsque le minuteur a expiré :
+1. Ajoutez ensuite un code similaire pour créer un message indiquant l’expiration du minuteur :
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     end_message += "timer.";
     ```
 
-1. Après cela, dites le message de démarrage du minuteur :
+1. Après cela, prononcez le message de démarrage du minuteur :
 
     ```cpp
     say(begin_message);
     ```
 
-1. À la fin de cette fonction, démarrez le minuteur :
+1. À la fin de cette fonction, démarrez le minuteur :
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Cela déclenche le minuteur. Le minuteur est réglé en utilisant des millisecondes, donc le nombre total de secondes est multiplié par 1 000 pour convertir en millisecondes. La fonction `timerExpired` est passée comme rappel, et le `end_message` est passé comme argument au rappel. Ce rappel ne prend que des arguments de type `void *`, donc la chaîne est convertie de manière appropriée.
+    Cela déclenche le minuteur. Le minuteur est réglé en millisecondes, donc le nombre total de secondes est multiplié par 1 000 pour le convertir en millisecondes. La fonction `timerExpired` est transmise comme fonction de rappel, et la valeur `end_message` est transmise comme argument à fournir à la fonction de rappel. Cette fonction de rappel ne prend qu’un `void *` argument, la chaîne est donc convertie en conséquence.
 
-1. Enfin, le minuteur doit *avancer*, et cela se fait dans la fonction `loop`. Ajoutez le code suivant à la fin de la fonction `loop` :
+1. Enfin, le minuteur doit *avancer*, et cela se fait dans la fonction `loop` Ajoutez le code suivant à la fin de la fonction `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Compilez ce code, téléversez-le sur votre Wio Terminal et testez-le via le moniteur série. Une fois que vous voyez `Ready` dans le moniteur série, appuyez sur le bouton C (celui sur le côté gauche, le plus proche de l'interrupteur d'alimentation), et parlez. 4 secondes d'audio seront capturées, converties en texte, puis envoyées à votre application de fonction, et un minuteur sera réglé. Assurez-vous que votre application de fonction s'exécute localement.
+1. Compilez ce code, téléversez-le sur votre Wio Terminal et testez-le à l’aide du moniteur série. Lorsque vous voyez `Ready` dans le moniteur série, appuyez sur le bouton C (celui situé à gauche, le plus proche de l’interrupteur d’alimentation), puis parlez. Quatre secondes d’audio seront capturées, converties en texte, puis envoyées à votre application de fonctions, et un minuteur sera défini. Assurez-vous que votre application de fonctions est exécutée localement.
 
-    Vous verrez quand le minuteur démarre et quand il se termine.
+    Vous verrez quand le minuteur démarre et quand il s’arrête.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,9 +282,13 @@ Le nombre de secondes peut être utilisé pour régler un minuteur.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Vous trouverez ce code dans le dossier [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Votre programme de minuteur a été un succès !
+😀 Votre programme de minuteur fonctionne avec succès!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

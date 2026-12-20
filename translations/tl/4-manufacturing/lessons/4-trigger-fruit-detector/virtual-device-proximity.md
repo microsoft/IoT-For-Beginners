@@ -1,56 +1,56 @@
-# Tukuyin ang Proximity - Virtual IoT Hardware
+# Pag-detect ng kalapitan - Virtual IoT Hardware
 
-Sa bahaging ito ng aralin, magdadagdag ka ng proximity sensor sa iyong virtual na IoT device, at babasahin ang distansya mula rito.
+Sa bahaging ito ng aralin, magdaragdag ka ng proximity sensor sa iyong virtual na IoT device at babasahin ang distansya mula rito.
 
 ## Hardware
 
-Ang virtual na IoT device ay gagamit ng simulated distance sensor.
+Gagamit ang virtual na IoT device ng ginayang distance sensor.
 
-Sa isang pisikal na IoT device, gagamit ka ng sensor na may laser ranging module upang matukoy ang distansya.
+Sa isang pisikal na IoT device, gagamit ka ng sensor na may laser ranging module para matukoy ang distansya.
 
-### Magdagdag ng distance sensor sa CounterFit
+### Idagdag ang distance sensor sa CounterFit
 
-Upang gumamit ng virtual distance sensor, kailangan mong magdagdag ng isa sa CounterFit app.
+Para gumamit ng virtual na distance sensor, kailangan mo itong idagdag sa CounterFit app
 
-#### Gawain - magdagdag ng distance sensor sa CounterFit
+#### Gawain - idagdag ang distance sensor sa CounterFit
 
-Magdagdag ng distance sensor sa CounterFit app.
+Idagdag ang distance sensor sa CounterFit app.
 
 1. Buksan ang `fruit-quality-detector` code sa VS Code, at tiyaking naka-activate ang virtual environment.
 
-1. Mag-install ng karagdagang Pip package upang mag-install ng CounterFit shim na maaaring makipag-usap sa distance sensors sa pamamagitan ng pagsasagawa ng [rpi-vl53l0x Pip package](https://pypi.org/project/rpi-vl53l0x/), isang Python package na nakikipag-ugnayan sa [VL53L0X time-of-flight distance sensor](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Siguraduhing ini-install mo ito mula sa terminal na may naka-activate na virtual environment.
+1. Mag-install ng karagdagang Pip package para mag-install ng CounterFit shim na kayang makipag-ugnayan sa mga distance sensor sa pamamagitan ng paggaya sa [rpi-vl53l0x Pip package](https://pypi.org/project/rpi-vl53l0x/), isang Python package na nakikipag-ugnayan sa [isang VL53L0X time-of-flight na sensor ng distansya](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Tiyaking nag-i-install ka mula sa terminal na naka-activate ang virtual environment.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Siguraduhing tumatakbo ang CounterFit web app.
+1. Tiyaking tumatakbo ang CounterFit web app
 
 1. Gumawa ng distance sensor:
 
-    1. Sa *Create sensor* box sa *Sensors* pane, i-drop down ang *Sensor type* box at piliin ang *Distance*.
+    1. Sa *Create sensor* kahon sa *Sensors* pane, buksan ang dropdown ng *Sensor type* kahon at piliin ang *Distance*.
 
-    1. Iwanan ang *Units* bilang `Millimeter`.
+    1. Iwanang nakatakda ang *Units* sa `Millimeter`
 
-    1. Ang sensor na ito ay isang I²C sensor, kaya itakda ang address sa `0x29`. Kung gumamit ka ng pisikal na VL53L0X sensor, ito ay hardcoded sa address na ito.
+    1. Ang sensor na ito ay I<sup>2</sup>C sensor, kaya itakda ang address sa `0x29`. Kung gagamit ka ng pisikal na VL53L0X sensor, nakapirmi na ang address nito sa address na ito.
 
-    1. Piliin ang **Add** button upang gumawa ng distance sensor.
+    1. Piliin ang **Add** button para gawin ang distance sensor
 
-    ![Ang mga setting ng distance sensor](../../../../../translated_images/tl/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![Mga setting ng distance sensor](../../../../../translated_images/tl/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Ang distance sensor ay malilikha at lilitaw sa listahan ng mga sensor.
+    Gagawin ang distance sensor at lalabas ito sa listahan ng mga sensor.
 
-    ![Ang nalikhang distance sensor](../../../../../translated_images/tl/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![Nagawa na ang distance sensor](../../../../../translated_images/tl/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
 ## I-program ang distance sensor
 
-Ang virtual na IoT device ay maaari nang i-program upang gamitin ang simulated distance sensor.
+Maaari nang i-program ang virtual na IoT device para gamitin ang ginayang distance sensor.
 
-### Gawain - i-program ang time of flight sensor
+### Gawain - i-program ang time-of-flight sensor
 
-1. Gumawa ng bagong file sa `fruit-quality-detector` project na tinatawag na `distance-sensor.py`.
+1. Gumawa ng bagong file sa `fruit-quality-detector` proyektong tinatawag na `distance-sensor.py`.
 
-    > 💁 Isang madaling paraan upang mag-simulate ng maraming IoT devices ay gawin ang bawat isa sa ibang Python file, pagkatapos ay patakbuhin ang mga ito nang sabay-sabay.
+    > 💁 Ang madaling paraan para gayahin ang maraming IoT device ay gawin ang bawat isa sa magkakaibang Python file, saka patakbuhin ang mga ito nang sabay-sabay.
 
 1. Simulan ang koneksyon sa CounterFit gamit ang sumusunod na code:
 
@@ -67,18 +67,18 @@ Ang virtual na IoT device ay maaari nang i-program upang gamitin ang simulated d
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Ina-import nito ang sensor library shim para sa VL53L0X time of flight sensor.
+    Ini-import nito ang sensor library shim para sa VL53L0X time-of-flight sensor.
 
-1. Sa ibaba nito, idagdag ang sumusunod na code upang ma-access ang sensor:
+1. Sa ibaba nito, idagdag ang sumusunod na code para ma-access ang sensor:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Ang code na ito ay nagdeklara ng distance sensor, pagkatapos ay sinisimulan ang sensor.
+    Ipinapahayag ng code na ito ang isang distance sensor, saka sinisimulan ang sensor.
 
-1. Sa wakas, magdagdag ng infinite loop upang basahin ang distansya:
+1. Panghuli, magdagdag ng walang-hanggang loop para basahin ang mga distansya:
 
     ```python
     while True:
@@ -87,13 +87,13 @@ Ang virtual na IoT device ay maaari nang i-program upang gamitin ang simulated d
         time.sleep(1)
     ```
 
-    Ang code na ito ay naghihintay ng value na handang basahin mula sa sensor, pagkatapos ay ipinapakita ito sa console.
+    Naghihintay ang code na ito hanggang may value nang mababasa mula sa sensor, saka ito inililimbag sa console.
 
 1. Patakbuhin ang code na ito.
 
-    > 💁 Huwag kalimutan na ang file na ito ay tinatawag na `distance-sensor.py`! Siguraduhing patakbuhin ito gamit ang Python, hindi `app.py`.
+    > 💁 Huwag kalimutan na ang pangalan ng file na ito ay `distance-sensor.py`! Tiyaking patakbuhin ito gamit ang Python, hindi ang `app.py`.
 
-1. Makikita mo ang mga sukat ng distansya na lumalabas sa console. Baguhin ang value sa CounterFit upang makita ang pagbabago ng value na ito, o gumamit ng random values.
+1. Makikita mong lilitaw sa console ang mga sukat ng distansya. Baguhin ang value sa CounterFit para makita ang pagbabago nito, o gumamit ng mga random na value.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Ang virtual na IoT device ay maaari nang i-program upang gamitin ang simulated d
     Distance = 29 mm
     ```
 
-> 💁 Maaari mong makita ang code na ito sa [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) folder.
+> 💁 Makikita mo ang code na ito sa [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) na folder.
 
-😀 Tagumpay ang iyong proximity sensor program!
+😀 Matagumpay ang programa mo para sa proximity sensor!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

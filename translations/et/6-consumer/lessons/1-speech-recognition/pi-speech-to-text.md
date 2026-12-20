@@ -1,24 +1,24 @@
-# Kõne tekstiks - Raspberry Pi
+# Kõnest tekstiks – Raspberry Pi
 
-Selles õppetunni osas kirjutad koodi, et muuta salvestatud heli kõne tekstiks, kasutades kõneteenust.
+Selles õppetunni osas kirjutad koodi, mis teisendab salvestatud helis oleva kõne kõneteenuse abil tekstiks.
 
-## Saada heli kõneteenusele
+## Heli saatmine kõneteenusele
 
-Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb esmalt taotleda juurdepääsutokenit ja seejärel kasutada seda tokenit REST API-le juurdepääsuks. Need juurdepääsutokenid aeguvad 10 minuti pärast, seega peaks sinu kood neid regulaarselt taotlema, et need oleksid alati ajakohased.
+Heli saab kõneteenusele saata REST API abil. Kõneteenuse kasutamiseks tuleb kõigepealt taotleda pääsutõend ja seejärel kasutada seda REST API-le juurdepääsuks. Need pääsutõendid aeguvad 10 minuti pärast, seega peaks sinu kood neid regulaarselt taotlema, et need oleksid alati ajakohased.
 
-### Ülesanne - juurdepääsutokeni hankimine
+### Ülesanne – pääsutõendi hankimine
 
-1. Ava `smart-timer` projekt oma Raspberry Pi-s.
+1. Ava `smart-timer` projekt oma Pi-s.
 
-1. Eemalda funktsioon `play_audio`. Seda pole enam vaja, kuna nutikas taimer ei pea sulle kordama, mida sa ütlesid.
+1. Eemalda `play_audio` funktsioon. Seda pole enam vaja, sest sa ei taha, et nutikas taimer kordaks sulle öeldut.
 
-1. Lisa järgmine import `app.py` faili algusesse:
+1. Lisa järgmine importlause faili `app.py` algusesse:
 
     ```python
     import requests
     ```
 
-1. Lisa järgmine kood `while True` tsükli kohale, et määrata mõned kõneteenuse seaded:
+1. Lisa järgmine kood enne `while True` tsüklit, et määrata kõneteenuse seaded:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     language = '<language>'
     ```
 
-    Asenda `<key>` oma kõneteenuse ressursi API võtmega. Asenda `<location>` asukohaga, mida kasutasid kõneteenuse ressursi loomisel.
+    Asenda `<key>` oma kõneteenuse ressursi API-võtmega. Asenda `<location>` asukohaga, mida kasutasid kõneteenuse ressursi loomisel.
 
-    Asenda `<language>` keele lokaadi nimega, milles sa räägid, näiteks `en-GB` inglise keele jaoks või `zn-HK` kantoni keele jaoks. Saad toetatud keelte ja nende lokaadi nimede loendi [Microsofti dokumentatsioonist keele ja hääle toe kohta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Lisa selle alla järgmine funktsioon, et hankida juurdepääsutoken:
+1. Lisa selle alla järgmine funktsioon pääsutõendi hankimiseks:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
         return str(response.text)
     ```
 
-    See kutsub tokenite väljastamise lõpp-punkti, edastades API võtme päises. See kutse tagastab juurdepääsutokeni, mida saab kasutada kõneteenuste kutsumiseks.
+    See kutsub pääsutõendi väljastamise lõpp-punkti ja edastab API-võtme päisena. Selle kutse vastuseks saadakse pääsutõend, mida saab kasutada kõneteenuste kutsumiseks.
 
-1. Lisa selle alla funktsioon, mis konverteerib salvestatud heli kõne tekstiks REST API abil:
+1. Lisa selle alla funktsioon, mis teisendab salvestatud helis oleva kõne REST API abil tekstiks:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Selle funktsiooni sees seadista REST API URL ja päised:
+1. Seadista selle funktsiooni sees REST API URL ja päised:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     }
     ```
 
-    See koostab URL-i, kasutades kõneteenuse ressursi asukohta. Seejärel täidab päised juurdepääsutokeniga funktsioonist `get_access_token`, samuti helisalvestuse näidissagedusega. Lõpuks määratleb mõned parameetrid, mis edastatakse URL-iga, sisaldades heli keelt.
+    See koostab URL-i kõneteenuse ressursi asukoha põhjal. Seejärel lisab päistesse pääsutõendi funktsioonist `get_access_token` ning heli salvestamisel kasutatud diskreetimissageduse. Lõpuks määrab see mõned URL-iga edastatavad parameetrid, mis sisaldavad heli keelt.
 
-1. Lisa selle alla järgmine kood, et kutsuda REST API ja saada tagasi tekst:
+1. Lisa selle alla järgmine kood REST API kutsumiseks ja teksti saamiseks:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
         return ''
     ```
 
-    See kutsub URL-i ja dekodeerib JSON-väärtuse, mis vastusesse tuleb. Vastuse `RecognitionStatus` väärtus näitab, kas kõne tekstiks teisendamine õnnestus, ja kui see on `Success`, tagastatakse funktsioonist tekst, vastasel juhul tagastatakse tühi string.
+    See kutsub URL-i ja dekodeerib vastuses oleva JSON-väärtuse. Vastuses olev väärtus `RecognitionStatus` näitab, kas kutses õnnestus kõne tekstiks teisendada, ja kui see on `Success` nii, tagastatakse tekst funktsioonist; muul juhul tagastatakse tühi string.
 
-1. Määra `while True:` tsükli kohale funktsioon, mis töötleb kõneteenusest tagastatud teksti. See funktsioon prindib teksti praegu lihtsalt konsoolile.
+1. Enne `while True:` tsüklit defineeri funktsioon kõne tekstiks teisendamise teenuselt tagastatud teksti töötlemiseks. Esialgu prindib see funktsioon teksti lihtsalt konsooli.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Lõpuks asenda `while True` tsüklis `play_audio` funktsiooni kutse `convert_speech_to_text` funktsiooni kutsumisega, edastades teksti `process_text` funktsioonile:
+1. Lõpuks asenda kutse funktsioonile `play_audio` tsüklis `while True` kutsega funktsioonile `convert_speech_to_text` ja anna tekst edasi funktsioonile `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Käivita kood. Vajuta nuppu ja räägi mikrofoni. Lase nupp lahti, kui oled lõpetanud, ja heli konverteeritakse tekstiks ning prinditakse konsoolile.
+1. Käivita kood. Vajuta nuppu ja räägi mikrofoni. Kui oled lõpetanud, lase nupp lahti ning heli teisendatakse tekstiks ja prinditakse konsooli.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Heli saab saata kõneteenusele REST API kaudu. Kõneteenuse kasutamiseks tuleb e
     Welcome to IoT for beginners.
     ```
 
-    Proovi erinevat tüüpi lauseid, samuti lauseid, kus sõnad kõlavad sarnaselt, kuid tähendused on erinevad. Näiteks, kui räägid inglise keeles, ütle "I want to buy two bananas and an apple too" ja märka, kuidas see kasutab õiget "to", "two" ja "too" vastavalt sõna kontekstile, mitte ainult selle kõlale.
+    Proovi erinevaid lausetüüpe, sealhulgas lauseid, kus sõnad kõlavad ühtemoodi, kuid on erineva tähendusega. Näiteks kui räägid inglise keeles, ütle „I want to buy two bananas and an apple too” ning pane tähele, kuidas kontekstist, mitte ainult sõnade kõlast lähtudes valitakse õiged sõnad to, two ja too.
 
-> 💁 Selle koodi leiad [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) kaustast.
+> 💁 Selle koodi leiad kaustast [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) kaust.
 
-😀 Sinu kõne tekstiks programm oli edukas!
+😀 Sinu kõnest tekstiks teisendamise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

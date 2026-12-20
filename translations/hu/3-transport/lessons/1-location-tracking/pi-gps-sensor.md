@@ -1,60 +1,60 @@
-# GPS adatok olvasása - Raspberry Pi
+# GPS-adatok olvasása – Raspberry Pi
 
-Ebben a leckében hozzáadunk egy GPS szenzort a Raspberry Pi-hez, és kiolvassuk az értékeket.
+A lecke ezen részében GPS-érzékelőt csatlakoztatsz a Raspberry Pihez, és adatokat olvasol le róla.
 
 ## Hardver
 
-A Raspberry Pi-hez szükség van egy GPS szenzorra.
+A Raspberry Pihez GPS-érzékelőre van szükség.
 
-Az általad használt szenzor a [Grove GPS Air530 szenzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ez a szenzor több GPS rendszerhez tud csatlakozni, hogy gyors és pontos helymeghatározást biztosítson. A szenzor két részből áll: a szenzor elektronikai magjából és egy vékony vezetékkel csatlakoztatott külső antennából, amely a műholdak rádióhullámait veszi.
+Az általad használt érzékelő egy [Grove GPS Air530 érzékelő](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ez az érzékelő több GPS-rendszerhez is tud csatlakozni a gyors és pontos helymeghatározás érdekében. Az érzékelő két részből áll: az alapvető elektronikából és egy vékony vezetékkel csatlakozó külső antennából, amely a műholdak rádióhullámait fogja.
 
-Ez egy UART szenzor, amely UART-on keresztül küldi a GPS adatokat.
+Ez UART-érzékelő, így UART-on keresztül küldi a GPS-adatokat.
 
-## Csatlakoztasd a GPS szenzort
+## A GPS-érzékelő csatlakoztatása
 
-A Grove GPS szenzort csatlakoztathatod a Raspberry Pi-hez.
+A Grove GPS-érzékelő csatlakoztatható a Raspberry Pihez.
 
-### Feladat - csatlakoztasd a GPS szenzort
+### Feladat – a GPS-érzékelő csatlakoztatása
 
-Csatlakoztasd a GPS szenzort.
+Csatlakoztasd a GPS-érzékelőt.
 
-![Egy Grove GPS szenzor](../../../../../translated_images/hu/grove-gps-sensor.247943bf69b03f0d.webp)
+![Egy Grove GPS-érzékelő](../../../../../translated_images/hu/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Dugj be egy Grove kábelt a GPS szenzor aljzatába. Csak egy irányban illeszkedik.
+1. Dugd be a Grove-kábel egyik végét a GPS-érzékelő aljzatába. Csak egyféleképpen illeszkedik.
 
-1. Kapcsold ki a Raspberry Pi-t, majd csatlakoztasd a Grove kábel másik végét a Grove Base hat **UART** jelzésű aljzatába, amely a Pi-hez van csatlakoztatva. Ez az aljzat a középső sorban található, az SD kártya nyílás közelében, a másik oldalon, mint az USB portok és az ethernet aljzat.
+1. Kikapcsolt Raspberry Pi mellett csatlakoztasd a Grove-kábel másik végét a **UART** jelzésű aljzathoz a Pi-re szerelt Grove Base HAT-on. Ez az aljzat a középső sorban, az SD-kártya-foglalathoz közelebbi oldalon található, a USB-portokkal és az Ethernet-aljzattal ellentétes végén.
 
-    ![A Grove GPS szenzor csatlakoztatva az UART aljzathoz](../../../../../translated_images/hu/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![A Grove GPS-érzékelő az UART-aljzathoz csatlakoztatva](../../../../../translated_images/hu/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Helyezd el a GPS szenzort úgy, hogy a csatlakoztatott antennája látható legyen az ég felé - ideális esetben egy nyitott ablak mellett vagy a szabadban. Az antenna akadálytalan elhelyezése segít tisztább jelet kapni.
+1. Helyezd el a GPS-érzékelőt úgy, hogy a csatlakoztatott antennának rálátása legyen az égre – lehetőleg egy nyitott ablak mellett vagy a szabadban. Tisztább jelet könnyebb fogni, ha semmi sem áll az antenna útjában.
 
-## Programozd a GPS szenzort
+## A GPS-érzékelő programozása
 
-Most már programozhatod a Raspberry Pi-t, hogy használja a csatlakoztatott GPS szenzort.
+Most már beprogramozhatod a Raspberry Pi-t a csatlakoztatott GPS-érzékelő használatára.
 
-### Feladat - programozd a GPS szenzort
+### Feladat – a GPS-érzékelő programozása
 
-Programozd az eszközt.
+Programozd be az eszközt.
 
-1. Kapcsold be a Pi-t, és várd meg, amíg elindul.
+1. Kapcsold be a Pi-t, és várd meg, amíg elindul
 
-1. A GPS szenzoron két LED található - egy kék LED, amely villog, amikor adatokat továbbít, és egy zöld LED, amely másodpercenként villog, amikor adatokat kap a műholdaktól. Győződj meg róla, hogy a kék LED villog, amikor bekapcsolod a Pi-t. Néhány perc múlva a zöld LED is villogni fog - ha nem, lehet, hogy újra kell pozícionálnod az antennát.
+1. A GPS-érzékelőnek 2 LED-je van: egy kék LED, amely adatátvitelkor villog, és egy zöld LED, amely másodpercenként villan fel, amikor műholdakról érkezik adat. A Pi bekapcsolásakor ellenőrizd, hogy a kék LED villog-e. Néhány perc múlva a zöld LED is villogni kezd – ha nem, lehet, hogy át kell helyezned az antennát.
 
-1. Indítsd el a VS Code-ot, akár közvetlenül a Pi-n, akár a Remote SSH bővítmény segítségével csatlakozva.
+1. Indítsd el a VS Code-ot közvetlenül a Pi-n, vagy csatlakozz a Remote SSH bővítménnyel.
 
-    > ⚠️ Ha szükséges, hivatkozhatsz [az 1. leckében található utasításokra a VS Code beállításáról és indításáról](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Szükség esetén hivatkozhatsz [az 1. leckében található, a VS Code beállítására és indítására vonatkozó útmutatóra](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Az újabb Raspberry Pi modellek, amelyek támogatják a Bluetooth-t, konfliktust okozhatnak a Bluetooth által használt soros port és a Grove UART port által használt soros port között. Ennek megoldásához kövesd az alábbi lépéseket:
+1. A Bluetooth-t támogató újabb Raspberry Pi-modelleken ütközés van a Bluetooth által használt soros port és a Grove UART-portja által használt port között. A probléma megoldásához hajtsd végre a következő lépéseket:
 
-    1. A VS Code termináljából szerkeszd a `/boot/config.txt` fájlt a `nano` nevű beépített terminál szövegszerkesztővel az alábbi parancs segítségével:
+    1. A VS Code termináljából szerkeszd a(z) `/boot/config.txt` fájlt a következővel: `nano`, egy beépített terminálszöveg-szerkesztővel, a következő paranccsal:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Ezt a fájlt nem lehet a VS Code-ban szerkeszteni, mivel `sudo` jogosultságra van szükség, ami emelt jogosultságot jelent. A VS Code nem fut ilyen jogosultsággal.
+        > Ezt a fájlt nem lehet a VS Code-dal szerkeszteni, mert a(z) `sudo` jogosultsága szükséges a szerkesztéséhez, vagyis emelt jogosultság. A VS Code nem ilyen jogosultsággal fut.
 
-    1. Használd a kurzor billentyűket, hogy a fájl végére navigálj, majd másold be az alábbi kódot a fájl végére:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,27 +62,27 @@ Programozd az eszközt.
         enable_uart=1
         ```
 
-        A beillesztéshez használd az eszközöd normál billentyűkombinációit (`Ctrl+v` Windows, Linux vagy Raspberry Pi OS esetén, `Cmd+v` macOS esetén).
+        Az eszközödön megszokott billentyűparancsokkal illesztheted be (`Ctrl+v` Windows, Linux vagy Raspberry Pi OS rendszeren, `Cmd+v` macOS rendszeren).
 
-    1. Mentsd el a fájlt, és lépj ki a nano-ból a `Ctrl+x` billentyűkombinációval. Nyomd meg az `y` gombot, amikor megkérdezi, hogy menteni szeretnéd-e a módosított tartalmat, majd nyomd meg az `enter` gombot, hogy megerősítsd a `/boot/config.txt` felülírását.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Ha hibát követsz el, kiléphetsz mentés nélkül, majd megismételheted ezeket a lépéseket.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Szerkeszd a `/boot/cmdline.txt` fájlt a nano segítségével az alábbi parancs segítségével:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Ez a fájl kulcs/érték párokat tartalmaz, amelyek szóközzel vannak elválasztva. Távolítsd el a `console` kulcshoz tartozó kulcs/érték párokat. Ezek valószínűleg így néznek ki:
+    1. Ez a fájl számos kulcs/érték párt tartalmaz, szóközökkel elválasztva. Távolíts el minden olyan kulcs/érték párt, amely a(z) `console`kulcshoz tartozik. Valószínűleg valahogy így néznek ki:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        A kurzor billentyűkkel navigálhatsz ezekhez a bejegyzésekhez, majd törölheted őket a normál `del` vagy `backspace` billentyűkkel.
+        A kurzorbillentyűkkel navigálhatsz ezekhez a bejegyzésekhez, majd a szokásos `del` vagy `backspace` billentyűkkel törölheted őket.
 
-        Például, ha az eredeti fájl így néz ki:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
@@ -94,21 +94,21 @@ Programozd az eszközt.
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Kövesd a fentieket a fájl mentéséhez és a nano-ból való kilépéshez.
+    1. A fenti lépéseket követve mentsd el ezt a fájlt, és lépj ki a nanóból
 
-    1. Indítsd újra a Pi-t, majd csatlakozz újra a VS Code-hoz, miután a Pi újraindult.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. A terminálból hozz létre egy új mappát a `pi` felhasználó otthoni könyvtárában `gps-sensor` néven. Hozz létre egy fájlt ebben a mappában `app.py` néven.
+1. A terminálból hozz létre egy új mappát a(z) `pi` felhasználó saját könyvtárában, és nevezd el `gps-sensor`. Hozz létre ebben a mappában egy ilyen nevű fájlt: `app.py`.
 
-1. Nyisd meg ezt a mappát a VS Code-ban.
+1. Nyisd meg ezt a mappát a VS Code-ban
 
-1. A GPS modul UART adatokat küld egy soros porton keresztül. Telepítsd a `pyserial` Pip csomagot, hogy Python kódból kommunikálhass a soros porttal:
+1. A GPS-modul UART-adatokat küld egy soros porton keresztül. Telepítsd a(z) `pyserial` Pip csomagot, hogy a Python-kódodból kommunikálni tudj a soros porttal:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Add hozzá az alábbi kódot az `app.py` fájlhoz:
+1. Add hozzá a következő kódot a(z) `app.py` fájlhoz:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Programozd az eszközt.
         time.sleep(1)
     ```
 
-    Ez a kód importálja a `serial` modult a `pyserial` Pip csomagból. Ezután csatlakozik a `/dev/ttyAMA0` soros porthoz - ez a Grove Pi Base Hat által használt UART port címe. Ezután törli az esetleges meglévő adatokat erről a soros kapcsolatról.
+    Ez a kód importálja a(z) `serial` modult a(z) `pyserial` Pip csomagból. Ezután csatlakozik a(z) `/dev/ttyAMA0` soros porthoz – ez annak a soros portnak a címe, amelyet a Grove Pi Base HAT az UART-portjához használ. Ezután törli a soros kapcsolaton lévő adatokat.
 
-    Ezután definiál egy `print_gps_data` nevű függvényt, amely kiírja a neki átadott sort a konzolra.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Ezután a kód végtelen ciklust futtat, amely minden ciklusban annyi szövegsort olvas be a soros portból, amennyit csak tud. Minden sorhoz meghívja a `print_gps_data` függvényt.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Miután az összes adatot beolvasta, a ciklus 1 másodpercig várakozik, majd újra próbálkozik.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Futtasd a kódot. Látni fogod a GPS szenzor nyers kimenetét, valami ilyesmit:
+1. Futtasd ezt a kódot. A GPS-érzékelő nyers kimenetét fogod látni, valami ilyesmit:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Programozd az eszközt.
     $BDGSV,1,1,00*68
     ```
 
-    > Ha az alábbi hibák valamelyikét kapod, amikor leállítod és újraindítod a kódot, adj hozzá egy `try - except` blokkot a while ciklusodhoz.
+    > Ha a kód leállításakor és újraindításakor az alábbi hibák valamelyikét kapod, adj hozzá egy `try - except` blokkot a while ciklusodhoz.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Programozd az eszközt.
     time.sleep(1)
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) mappában.
+> 💁 Ezt a kódot itt találod: [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) mappában.
 
-😀 Sikeresen programoztad a GPS szenzort!
+😀 Sikeresen elkészítetted a GPS-érzékelő programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

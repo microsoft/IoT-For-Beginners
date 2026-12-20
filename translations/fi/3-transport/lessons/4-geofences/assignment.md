@@ -2,22 +2,24 @@
 
 ## Ohjeet
 
-Tähän asti koodissasi olet vain kirjannut etäisyyden geofencestä. Tässä tehtävässä sinun tulee lisätä ilmoitus, joko tekstiviesti tai sähköposti, kun GPS-koordinaatit ovat geofencen sisällä.
+Tähän mennessä koodisi on vain kirjannut geoaidan etäisyyden. Tässä tehtävässä sinun on lisättävä ilmoitus, joko tekstiviesti tai sähköposti, kun GPS-koordinaatit ovat geoaidan sisällä.
 
-Azure Functions tarjoaa monia vaihtoehtoja sidoksille, mukaan lukien kolmannen osapuolen palvelut, kuten Twilio, viestintäalusta.
+Azure Functionsissa on monia vaihtoehtoja sidonnoille, myös kolmannen osapuolen palveluihin, kuten viestintäalusta Twilioon.
 
-* Rekisteröidy ilmaiseksi [Twilio.com](https://www.twilio.com) -sivustolla.
-* Lue dokumentaatio Azure Functionsin Twilio SMS -sidoksesta [Microsoftin dokumentaatiosivulta Twilio binding for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lue dokumentaatio Azure Functionsin Twilio SendGrid -sidoksesta sähköpostien lähettämiseen [Microsoftin dokumentaatiosivulta Azure Functions SendGrid bindings](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lisää sidos Functions-sovellukseesi, jotta saat ilmoituksen GPS-koordinaattien ollessa joko geofencen sisällä tai ulkopuolella - mutta ei molemmissa.
+* Rekisteröidy maksuttomalle tilille osoitteessa [Twilio.com](https://www.twilio.com)
+* Lue Twilio SMS -sidonnan käyttämisestä Azure Functionsissa dokumentaatio osoitteessa [Microsoftin dokumentaatiosivu Twilio-sidonnasta Azure Functionsille](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Lue Azure Functionsin Twilio SendGrid -sidonnan käyttämisestä sähköpostien lähettämiseen dokumentaatio osoitteessa [Microsoftin dokumentaatiosivu Azure Functionsin SendGrid-sidonnoista](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Lisää sidonta Functions-sovellukseesi, jotta saat ilmoituksen, kun GPS-koordinaatit ovat geoaidan sisällä tai sen ulkopuolella – eivät molemmissa.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Konfiguroi funktioiden sidokset ja vastaanota sähköposti tai tekstiviesti | Onnistui konfiguroimaan funktioiden sidokset ja vastaanottamaan sähköpostin tai tekstiviestin, kun koordinaatit olivat geofencen sisällä tai ulkopuolella, mutta ei molemmissa | Onnistui konfiguroimaan sidokset, mutta ei onnistunut lähettämään sähköpostia tai tekstiviestiä, tai onnistui lähettämään vain, kun koordinaatit olivat sekä sisällä että ulkopuolella | Ei onnistunut konfiguroimaan sidoksia eikä lähettämään sähköpostia tai tekstiviestiä |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Määritä funktioiden sidonnat ja vastaanota sähköposti tai tekstiviesti | Pystyi määrittämään funktioiden sidonnat ja vastaanottamaan sähköpostin tai tekstiviestin, kun koordinaatit olivat geoaidan sisällä tai ulkopuolella, mutta ei molemmissa tapauksissa | Pystyi määrittämään sidonnat, mutta ei pystynyt lähettämään sähköpostia tai tekstiviestiä, tai pystyi lähettämään niitä vain silloin, kun koordinaatit olivat sekä geoaidan sisällä että sen ulkopuolella | Ei pystynyt määrittämään sidontoja eikä lähettämään sähköpostia tai tekstiviestiä |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

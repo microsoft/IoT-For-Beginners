@@ -1,6 +1,6 @@
 # Panduan Pemecahan Masalah Raspberry Pi
 
-Panduan ini menyediakan solusi untuk masalah umum yang ditemui saat menjalankan proyek IoT di perangkat Raspberry Pi.  
+Panduan ini memberikan solusi untuk masalah umum yang ditemui saat menjalankan proyek IoT pada perangkat Raspberry Pi.  
 Panduan ini dirancang untuk pemula yang mengikuti kurikulum IoT-For-Beginners, tetapi juga berguna untuk pengembangan Pi secara umum.
 
 ---
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Perangkat SPI tidak terdeteksi
+❗ Perangkat / I2C dan SPI tidak terdeteksi
 
 1. Aktifkan antarmuka:
    ```bash
@@ -80,8 +80,8 @@ sudo reboot
 | -------------------------------- | --------------------------------------------- |
 | Koneksi SSH ditolak           | `sudo raspi-config → Interface Options → SSH` |
 | Perangkat tidak muncul di jaringan    | Periksa IP menggunakan: `hostname -I`                 |
-| Wi-Fi lambat / koneksi tidak stabil | Pilih pita 2,4 GHz, perbarui OS                |
-| Tidak dapat mengakses Pi tanpa monitor dan keyboard     | Tambahkan `ssh` file ke partisi boot              |
+| Wi-Fi lambat / koneksi tidak stabil | Utamakan pita 2,4 GHz, perbarui OS                |
+| Tidak dapat mengakses Pi tanpa monitor dan periferal     | Tambahkan `ssh` file ke partisi boot              |
 
 ---
 
@@ -93,16 +93,16 @@ Tutup aplikasi yang tidak digunakan
 
 Kurangi layanan latar belakang
 
-Gunakan OS Lite jika tidak memerlukan desktop
+Gunakan OS Lite jika desktop tidak diperlukan
 
-Pastikan catu daya mencukupi (5V/3A atau lebih tinggi)
+Pastikan catu daya mencukupi (5V/3A atau lebih)
 
-* **Periksa penggunaan CPU / Memori:** 
+* **Periksa penggunaan CPU / dan memori:** 
   ```bash
   top
   htop
   ```
-* **Masalah penyimpanan:**
+* **masalah penyimpanan:**
   ```bash
   sudo apt autoremove
   sudo apt clean

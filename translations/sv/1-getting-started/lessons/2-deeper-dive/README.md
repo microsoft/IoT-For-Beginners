@@ -1,268 +1,273 @@
 # En djupare inblick i IoT
 
-![En sketchnote-översikt av denna lektion](../../../../../translated_images/sv/lesson-2.324b0580d620c25e.webp)
+![En översikt av lektionen i sketchnote-format](../../../../../translated_images/sv/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klicka på bilden för en större version.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klicka på bilden för att se en större version.
 
-Denna lektion hölls som en del av [Hello IoT-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) från [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lektionen bestod av två videor - en timmes lektion och en timmes frågestund där vi fördjupade oss i delar av lektionen och svarade på frågor.
+Den här lektionen hölls som en del av [Hello IoT-serien](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) från [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lektionen hölls som två videor – en entimmeslektion och en entimmes frågestund där vi fördjupade oss i delar av lektionen och besvarade frågor.
 
 [![Lektion 2: En djupare inblick i IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Lektion 2: En djupare inblick i IoT - Frågestund](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Lektion 2: En djupare inblick i IoT – frågestund](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 Klicka på bilderna ovan för att titta på videorna
+> 🎥 Klicka på bilderna ovan för att se videorna
 
-## Förtest inför lektionen
+## Quiz före lektionen
 
-[Förtest inför lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Quiz före lektionen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Introduktion
 
-Denna lektion går djupare in på några av de koncept som täcktes i den förra lektionen.
+I den här lektionen går vi djupare in på några av begreppen från den förra lektionen.
 
-I denna lektion kommer vi att gå igenom:
+I den här lektionen går vi igenom:
 
-* [Komponenter i en IoT-applikation](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Djupdykning i mikrokontroller](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Djupdykning i enkortsdatorer](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Komponenter i ett IoT-program](#components-of-an-iot-application)
+* [Fördjupning i mikrokontroller](#deeper-dive-into-microcontrollers)
+* [Fördjupning i enkortsdatorer](#deeper-dive-into-single-board-computers)
 
-## Komponenter i en IoT-applikation
+## Komponenter i ett IoT-program
 
-De två huvudkomponenterna i en IoT-applikation är *Internet* och *saken*. Låt oss titta närmare på dessa två komponenter.
+De två komponenterna i ett IoT-program är *internet* och *saken*. Låt oss titta lite närmare på de här två komponenterna.
 
 ### Saken
 
 ![En Raspberry Pi 4](../../../../../translated_images/sv/raspberry-pi-4.fd4590d308c3d456.webp)
 
-**Saken** i IoT syftar på en enhet som kan interagera med den fysiska världen. Dessa enheter är vanligtvis små, prisvärda datorer som arbetar med låg hastighet och låg strömförbrukning - till exempel enkla mikrokontroller med några kilobyte RAM (jämfört med gigabyte i en PC) som körs på bara några hundra megahertz (jämfört med gigahertz i en PC), men som ibland förbrukar så lite ström att de kan drivas i veckor, månader eller till och med år på batterier.
+Den **sak** i IoT syftar på en enhet som kan interagera med den fysiska världen. De här enheterna är vanligtvis små, billiga datorer som arbetar med låg hastighet och låg strömförbrukning – till exempel enkla mikrokontroller med kilobyte RAM (i motsats till gigabyte i en PC) som bara körs med några hundra megahertz (i motsats till gigahertz i en PC), men som ibland förbrukar så lite ström att de kan drivas med batterier i veckor, månader eller till och med år.
 
-Dessa enheter interagerar med den fysiska världen, antingen genom att använda sensorer för att samla in data från sin omgivning eller genom att styra utgångar eller aktuatorer för att göra fysiska förändringar. Ett typiskt exempel är en smart termostat - en enhet som har en temperatursensor, ett sätt att ställa in önskad temperatur, som en ratt eller pekskärm, och en anslutning till ett värme- eller kylsystem som kan slås på när den uppmätta temperaturen är utanför det önskade intervallet. Temperatursensorn upptäcker att rummet är för kallt och en aktuator slår på värmen.
+De här enheterna interagerar med den fysiska världen, antingen genom att använda sensorer för att samla in data från omgivningen eller genom att styra utgångar eller aktuatorer för att åstadkomma fysiska förändringar. Ett typiskt exempel är en smart termostat – en enhet med en temperatursensor, ett sätt att ställa in önskad temperatur, till exempel en ratt eller pekskärm, och en anslutning till ett värme- eller kylsystem som kan slås på när den uppmätta temperaturen ligger utanför det önskade intervallet. Temperatursensorn känner av att rummet är för kallt och en aktuator slår på värmen.
 
-![Ett diagram som visar temperatur och en ratt som indata till en IoT-enhet, och styrning av en värmare som utdata](../../../../../translated_images/sv/basic-thermostat.a923217fd1f37e5a.webp)
+![Ett diagram som visar temperatur och en ratt som ingångar till en IoT-enhet, och styrning av ett element som utgång](../../../../../translated_images/sv/basic-thermostat.a923217fd1f37e5a.webp)
 
-Det finns ett enormt utbud av olika saker som kan fungera som IoT-enheter, från dedikerad hårdvara som mäter en enda sak till allmänna enheter, till och med din smartphone! En smartphone kan använda sensorer för att upptäcka världen omkring sig och aktuatorer för att interagera med världen - till exempel genom att använda en GPS-sensor för att upptäcka din plats och en högtalare för att ge dig navigationsinstruktioner till en destination.
+Många olika slags saker kan fungera som IoT-enheter, från särskild hårdvara som känner av en enda sak till enheter för allmänt bruk, till och med din smartphone! En smartphone kan använda sensorer för att känna av omvärlden och aktuatorer för att interagera med den – till exempel genom att använda en GPS-sensor för att fastställa din position och en högtalare för att ge dig vägbeskrivningar till en destination.
 
-✅ Tänk på andra system du har omkring dig som läser data från en sensor och använder den för att fatta beslut. Ett exempel skulle kunna vara termostaten i en ugn. Kan du hitta fler?
+✅ Tänk på andra system omkring dig som läser data från en sensor och använder den för att fatta beslut. Ett exempel är termostaten i en ugn. Kan du komma på fler?
 
 ### Internet
 
-**Internet**-delen av en IoT-applikation består av applikationer som IoT-enheten kan ansluta till för att skicka och ta emot data, samt andra applikationer som kan bearbeta data från IoT-enheten och hjälpa till att fatta beslut om vilka förfrågningar som ska skickas till IoT-enhetens aktuatorer.
+Internet **internet** delen av ett IoT-program består av program som IoT-enheten kan ansluta till för att skicka och ta emot data, samt andra program som kan bearbeta data från IoT-enheten och hjälpa till att avgöra vilka kommandon som ska skickas till IoT-enhetens aktuatorer.
 
-En typisk uppsättning skulle kunna vara att ha någon form av molntjänst som IoT-enheten ansluter till. Denna molntjänst hanterar saker som säkerhet, tar emot meddelanden från IoT-enheten och skickar meddelanden tillbaka till enheten. Molntjänsten skulle sedan ansluta till andra applikationer som kan bearbeta eller lagra sensordata, eller använda sensordata tillsammans med data från andra system för att fatta beslut.
+En vanlig lösning är att ha någon form av molntjänst som IoT-enheten ansluter till. Molntjänsten hanterar sådant som säkerhet, tar emot meddelanden från IoT-enheten och skickar meddelanden tillbaka till enheten. Molntjänsten ansluter sedan till andra program som kan bearbeta eller lagra sensordata, eller kombinera sensordata med data från andra system för att fatta beslut.
 
-Enheter ansluter inte alltid direkt till Internet själva via WiFi eller trådbundna anslutningar. Vissa enheter använder mesh-nätverk för att prata med varandra via teknologier som Bluetooth och ansluter via en hubb-enhet som har en Internetanslutning.
+Enheter ansluter inte heller alltid direkt till internet via Wi-Fi eller trådbundna anslutningar. Vissa enheter använder mesh-nätverk för att kommunicera med varandra via tekniker som Bluetooth och ansluter via en hubbenhet som har en internetanslutning.
 
-I exemplet med en smart termostat skulle termostaten ansluta via hemmets WiFi till en molntjänst. Den skulle skicka temperaturdata till denna molntjänst, och därifrån skulle den skrivas till en databas av något slag som gör det möjligt för husägaren att kontrollera aktuella och tidigare temperaturer via en telefonapp. En annan tjänst i molnet skulle veta vilken temperatur husägaren vill ha och skicka meddelanden tillbaka till IoT-enheten via molntjänsten för att tala om för värmesystemet att slå på eller av.
+I exemplet med en smart termostat skulle termostaten ansluta via hemmets Wi-Fi till en molntjänst. Den skulle skicka temperaturdata till molntjänsten, som sedan skulle skriva dem till någon form av databas så att husägaren kan kontrollera aktuella och tidigare temperaturer med en mobilapp. En annan tjänst i molnet skulle känna till vilken temperatur husägaren vill ha och skicka meddelanden via molntjänsten tillbaka till IoT-enheten för att tala om för värmesystemet att slå på eller av.
 
-![Ett diagram som visar temperatur och en ratt som indata till en IoT-enhet, IoT-enheten med tvåvägskommunikation till molnet, som i sin tur har tvåvägskommunikation till en telefon, och styrning av en värmare som utdata från IoT-enheten](../../../../../translated_images/sv/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Ett diagram som visar temperatur och en ratt som ingångar till en IoT-enhet, IoT-enheten med dubbelriktad kommunikation med molnet, som i sin tur har dubbelriktad kommunikation med en telefon, samt styrning av ett element som utgång från IoT-enheten](../../../../../translated_images/sv/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-En ännu smartare version skulle kunna använda AI i molnet med data från andra sensorer anslutna till andra IoT-enheter, såsom rörelsesensorer som upptäcker vilka rum som används, samt data som väder och till och med din kalender, för att fatta beslut om hur temperaturen ska ställas in på ett smart sätt. Till exempel skulle den kunna stänga av värmen om den läser från din kalender att du är på semester, eller stänga av värmen rum för rum beroende på vilka rum du använder, och lära sig från datan för att bli mer och mer exakt över tid.
+En ännu smartare version skulle kunna använda AI i molnet tillsammans med data från andra sensorer som är anslutna till andra IoT-enheter, till exempel närvarosensorer som känner av vilka rum som används, samt data som väderinformation och till och med din kalender, för att fatta beslut om hur temperaturen ska regleras på ett smart sätt. Den skulle till exempel kunna stänga av värmen om den ser i din kalender att du är på semester, eller stänga av värmen i enskilda rum beroende på vilka rum du använder. Den skulle lära sig av data och bli allt mer träffsäker över tid.
 
-![Ett diagram som visar flera temperatursensorer och en ratt som indata till en IoT-enhet, IoT-enheten med tvåvägskommunikation till molnet, som i sin tur har tvåvägskommunikation till en telefon, en kalender och en vädertjänst, och styrning av en värmare som utdata från IoT-enheten](../../../../../translated_images/sv/smarter-thermostat.a75855f15d2d9e63.webp)
+![Ett diagram som visar flera temperatursensorer och en ratt som ingångar till en IoT-enhet, IoT-enheten med dubbelriktad kommunikation med molnet, som i sin tur har dubbelriktad kommunikation med en telefon, en kalender och en vädertjänst, samt styrning av ett element som utgång från IoT-enheten](../../../../../translated_images/sv/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Vilka andra data skulle kunna hjälpa till att göra en Internetansluten termostat smartare?
+✅ Vilka andra data skulle kunna göra en internetansluten termostat smartare?
 
-### IoT vid kanten (Edge)
+### IoT vid nätverkskanten
 
-Även om I:et i IoT står för Internet, behöver dessa enheter inte alltid ansluta till Internet. I vissa fall kan enheter ansluta till "edge"-enheter - gateway-enheter som körs på ditt lokala nätverk, vilket innebär att du kan bearbeta data utan att behöva göra en anslutning över Internet. Detta kan vara snabbare när du har mycket data eller en långsam Internetanslutning, det gör det möjligt att köra offline där Internetanslutning inte är möjlig, som på ett fartyg eller i ett katastrofområde vid humanitära insatser, och det gör att du kan hålla data privat. Vissa enheter innehåller processkod som skapats med molnverktyg och kör detta lokalt för att samla in och svara på data utan att använda en Internetanslutning för att fatta beslut.
+Även om I i IoT står för internet behöver de här enheterna inte ansluta till internet. I vissa fall kan enheter ansluta till kantenheter – gateway-enheter som körs i ditt lokala nätverk. Det innebär att du kan bearbeta data utan att göra anrop över internet. Det kan gå snabbare när du har mycket data eller en långsam internetanslutning, och gör det möjligt att arbeta offline när internetanslutning inte är möjlig, till exempel på ett fartyg eller i ett katastrofområde under en humanitär kris. Det gör det också möjligt att hålla data privata. Vissa enheter innehåller bearbetningskod som skapats med molnverktyg och kör den lokalt för att samla in data och reagera på dem utan att använda en internetanslutning för att fatta beslut.
 
-Ett exempel på detta är en smart hem-enhet som en Apple HomePod, Amazon Alexa eller Google Home, som lyssnar på din röst med hjälp av AI-modeller som tränats i molnet men körs lokalt på enheten. Dessa enheter "vaknar" när ett visst ord eller fras sägs och skickar endast då din röst över Internet för bearbetning. Enheten slutar skicka röstdata vid en lämplig punkt, till exempel när den upptäcker en paus i ditt tal. Allt du säger innan enheten vaknar med väckningsordet och allt du säger efter att enheten har slutat lyssna skickas inte över Internet till leverantören av enheten och förblir därför privat.
+Ett exempel är en smart hemenhet som Apple HomePod, Amazon Alexa eller Google Home. Den lyssnar på din röst med hjälp av AI-modeller som tränats i molnet men körs lokalt på enheten. Enheterna ”vaknar” när ett visst ord eller en viss fras sägs, och först då skickar de ditt tal över internet för bearbetning. Enheten slutar skicka tal vid en lämplig tidpunkt, till exempel när den känner av en paus i ditt tal. Allt du säger innan du väcker enheten med väckningsordet, och allt du säger efter att enheten har slutat lyssna, skickas inte över internet till enhetens leverantör och förblir därför privat.
 
-✅ Tänk på andra scenarier där integritet är viktigt, så att bearbetning av data skulle vara bättre att göra vid kanten istället för i molnet. Som en ledtråd - tänk på IoT-enheter med kameror eller andra bildbehandlingsenheter.
+✅ Tänk på andra situationer där integritet är viktig, så att det vore bättre att bearbeta data vid nätverkskanten i stället för i molnet. En ledtråd: tänk på IoT-enheter med kameror eller andra bildenheter.
 
 ### IoT-säkerhet
 
-Med varje Internetanslutning är säkerhet en viktig aspekt. Det finns ett gammalt skämt som säger att "S:et i IoT står för säkerhet" - det finns inget "S" i IoT, vilket antyder att det inte är säkert.
+Säkerhet är en viktig fråga vid alla internetanslutningar. Det finns ett gammalt skämt om att S:et i IoT står för säkerhet – men IoT har inget S, vilket antyder att det inte är säkert.
 
-IoT-enheter ansluter till en molntjänst och är därför bara så säkra som den molntjänsten är - om din molntjänst tillåter att vilken enhet som helst ansluter kan skadlig data skickas eller virusattacker ske. Detta kan få mycket verkliga konsekvenser eftersom IoT-enheter interagerar och styr andra enheter. Till exempel manipulerade [Stuxnet-masken](https://wikipedia.org/wiki/Stuxnet) ventiler i centrifuger för att skada dem. Hackare har också utnyttjat [bristande säkerhet för att få tillgång till babymonitorer](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) och andra övervakningsenheter i hemmet.
+IoT-enheter ansluter till en molntjänst och är därför bara så säkra som molntjänsten. Om molntjänsten tillåter vilken enhet som helst att ansluta kan skadliga data skickas eller virusattacker genomföras. Det kan få mycket verkliga konsekvenser eftersom IoT-enheter interagerar med och styr andra enheter. Till exempel [Stuxnet-masken](https://wikipedia.org/wiki/Stuxnet) manipulerade ventiler i centrifuger för att skada dem. Hackare har också utnyttjat [bristande säkerhet för att få åtkomst till babyvakter](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) och andra övervakningsenheter för hemmet.
 
-> 💁 Ibland körs IoT-enheter och edge-enheter på ett nätverk som är helt isolerat från Internet för att hålla data privat och säker. Detta kallas för [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Ibland körs IoT-enheter och kantenheter i ett nätverk som är helt isolerat från internet för att hålla data privata och säkra. Detta kallas [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Djupdykning i mikrokontroller
+## Fördjupning i mikrokontroller
 
-I den förra lektionen introducerade vi mikrokontroller. Låt oss nu titta närmare på dem.
+I den förra lektionen introducerade vi mikrokontroller. Nu ska vi titta närmare på dem.
 
 ### CPU
 
-CPU:n är "hjärnan" i mikrokontrollern. Det är processorn som kör din kod och kan skicka data till och ta emot data från anslutna enheter. CPU:er kan innehålla en eller flera kärnor - i princip en eller flera CPU:er som kan arbeta tillsammans för att köra din kod.
+CPU:n är mikrokontrollerns ”hjärna”. Det är processorn som kör din kod och kan skicka data till och ta emot data från alla anslutna enheter. CPU:er kan ha en eller flera kärnor – i praktiken en eller flera CPU:er som kan arbeta tillsammans för att köra din kod.
 
-CPU:er förlitar sig på en klocka som tickar miljontals eller miljarder gånger per sekund. Varje tick, eller cykel, synkroniserar de åtgärder som CPU:n kan utföra. Vid varje tick kan CPU:n utföra en instruktion från ett program, som att hämta data från en extern enhet eller utföra en matematisk beräkning. Denna regelbundna cykel gör det möjligt att slutföra alla åtgärder innan nästa instruktion bearbetas.
+CPU:er är beroende av en klocka som tickar miljontals eller miljarder gånger i sekunden. Varje tick, eller cykel, synkroniserar de åtgärder som CPU:n kan utföra. Vid varje tick kan CPU:n köra en instruktion från ett program, till exempel hämta data från en extern enhet eller utföra en matematisk beräkning. Den här regelbundna cykeln gör att alla åtgärder hinner slutföras innan nästa instruktion bearbetas.
 
-Ju snabbare klockcykeln är, desto fler instruktioner kan bearbetas per sekund och desto snabbare är CPU:n. CPU-hastigheter mäts i [Hertz (Hz)](https://wikipedia.org/wiki/Hertz), en standardenhet där 1 Hz betyder en cykel eller klocktick per sekund.
+Ju snabbare klockcykel, desto fler instruktioner kan bearbetas varje sekund och desto snabbare är CPU:n. CPU-hastigheter mäts i [hertz (Hz)](https://wikipedia.org/wiki/Hertz), en standardenhet där 1 Hz betyder en cykel eller klocktick per sekund.
 
-> 🎓 CPU-hastigheter anges ofta i MHz eller GHz. 1 MHz är 1 miljon Hz, 1 GHz är 1 miljard Hz.
+> 🎓 CPU-hastigheter anges ofta i MHz eller GHz. 1 MHz är 1 miljon Hz och 1 GHz är 1 miljard Hz.
 
-> 💁 CPU:er kör program med hjälp av [fetch-decode-execute-cykeln](https://wikipedia.org/wiki/Instruction_cycle). Vid varje klocktick hämtar CPU:n nästa instruktion från minnet, avkodar den och utför den, till exempel genom att använda en aritmetisk logikenhet (ALU) för att addera två tal. Vissa exekveringar tar flera tick att köra, så nästa cykel körs vid nästa tick efter att instruktionen har slutförts.
+> 💁 CPU:er kör program med hjälp av [hämta-avkoda-exekvera-cykeln](https://wikipedia.org/wiki/Instruction_cycle). Vid varje klocktick hämtar CPU:n nästa instruktion från minnet, avkodar den och kör den, till exempel med hjälp av en aritmetisk logikenhet (ALU) för att addera två tal. Vissa instruktioner tar flera tick att köra, så nästa cykel börjar vid nästa tick efter att instruktionen har slutförts.
 
-![Fetch-decode-execute-cykeln som visar hur instruktioner hämtas från programmet i RAM, avkodas och exekveras på en CPU](../../../../../translated_images/sv/fetch-decode-execute.2fd6f150f6280392.webp)
+![Hämta-avkoda-exekvera-cyklerna, där hämtningen hämtar en instruktion från programmet som lagras i RAM och sedan avkodas och körs på en CPU](../../../../../translated_images/sv/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrokontroller har mycket lägre klockhastigheter än stationära eller bärbara datorer, eller till och med de flesta smartphones. Wio Terminal har till exempel en CPU som körs på 120 MHz eller 120 000 000 cykler per sekund.
+Mikrokontroller har mycket lägre klockhastigheter än stationära eller bärbara datorer, och även än de flesta smartphones. Wio Terminal har till exempel en CPU som körs i 120 MHz, eller 120 000 000 cykler per sekund.
 
-✅ En genomsnittlig PC eller Mac har en CPU med flera kärnor som körs på flera gigahertz, vilket innebär att klockan tickar miljarder gånger per sekund. Undersök klockhastigheten på din dator och jämför hur många gånger snabbare den är än Wio Terminal.
+✅ En genomsnittlig PC eller Mac har en CPU med flera kärnor som körs i flera gigahertz, vilket innebär att klockan tickar miljarder gånger i sekunden. Ta reda på datorns klockhastighet och jämför hur många gånger snabbare den är än Wio Terminal.
 
-Varje klockcykel drar ström och genererar värme. Ju snabbare tick, desto mer ström förbrukas och desto mer värme genereras. Datorer har kylflänsar och fläktar för att avleda värme, utan vilka de skulle överhettas och stängas av inom några sekunder. Mikrokontroller har ofta varken kylflänsar eller fläktar eftersom de körs mycket svalare och därför mycket långsammare. Datorer drivs av nätström eller stora batterier som räcker i några timmar, medan mikrokontroller kan drivas i dagar, månader eller till och med år på små batterier. Mikrokontroller kan också ha kärnor som körs i olika hastigheter och växlar till långsammare lågströmskärnor när CPU-belastningen är låg för att minska strömförbrukningen.
+Varje klockcykel förbrukar ström och alstrar värme. Ju snabbare tick, desto mer ström förbrukas och desto mer värme alstras. PC-datorer har kylflänsar och fläktar som leder bort värmen. Utan dem skulle datorerna överhettas och stängas av inom några sekunder. Mikrokontroller har ofta ingetdera eftersom de är mycket svalare och därför körs mycket långsammare. PC-datorer drivs med nätström eller stora batterier i några timmar, medan mikrokontroller kan drivas med små batterier i dagar, månader eller till och med år. Mikrokontroller kan också ha kärnor som körs med olika hastigheter och växlar till långsammare kärnor med låg strömförbrukning när belastningen på CPU:n är låg, för att minska strömförbrukningen.
 
-> 💁 Vissa datorer och Mac-datorer börjar använda samma blandning av snabba högprestandakärnor och långsammare lågströmskärnor, och växlar för att spara batteri. Till exempel kan M1-chippet i de senaste Apple-datorerna växla mellan 4 prestandakärnor och 4 effektivitetskärnor för att optimera batteritid eller hastighet beroende på vilken uppgift som körs.
+> 💁 Vissa PC- och Mac-datorer använder samma blandning av snabba kärnor med hög strömförbrukning och långsammare kärnor med låg strömförbrukning, och växlar mellan dem för att spara batteri. M1-chippet i de senaste Apple-datorerna kan till exempel växla mellan fyra prestandakärnor och fyra effektivitetskärnor för att optimera batteritid eller hastighet, beroende på vilken uppgift som körs.
 
-✅ Gör lite efterforskning: Läs om CPU:er i [Wikipedia-artikeln om CPU](https://wikipedia.org/wiki/Central_processing_unit)
+✅ Läs på lite: Läs om CPU:er i [Wikipedia-artikeln om CPU](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Uppgift
 
 Undersök Wio Terminal.
 
-Om du använder en Wio Terminal för dessa lektioner, försök att hitta CPU:n. Hitta avsnittet *Hardware Overview* på [Wio Terminal-produktens sida](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) för en bild av insidan och försök att hitta CPU:n genom det genomskinliga plastfönstret på baksidan.
+Om du använder Wio Terminal i de här lektionerna kan du försöka hitta CPU:n. Leta upp avsnittet *Maskinvaruöversikt* på [produktsidan för Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) för att se en bild av insidan, och försök hitta CPU:n genom det genomskinliga plastfönstret på baksidan.
 
 ### Minne
 
-Mikrokontroller har vanligtvis två typer av minne - programminne och arbetsminne (RAM).
+Mikrokontroller har vanligtvis två typer av minne – programminne och direktminne (RAM).
 
-Programminne är icke-flyktigt, vilket innebär att det som skrivs till det finns kvar även när enheten är avstängd. Detta är minnet som lagrar din programkod.
+Programminnet är icke-flyktigt, vilket innebär att det som har skrivits till det finns kvar även när enheten saknar ström. Det här minnet lagrar programkoden.
 
-RAM är minnet som används av programmet under körning och innehåller variabler som allokerats av ditt program och data som samlats in från kringutrustning. RAM är flyktigt, vilket innebär att innehållet försvinner när strömmen bryts, vilket i praktiken återställer ditt program.
-🎓 Programminnet lagrar din kod och finns kvar även när det inte finns ström.
-🎓 RAM används för att köra ditt program och återställs när det inte finns någon ström
+RAM är minnet som programmet använder när det körs. Det innehåller variabler som programmet har allokerat och data som samlats in från kringutrustning. RAM är flyktigt; när strömmen bryts går innehållet förlorat, vilket i praktiken återställer programmet.
 
-Precis som med CPU:n är minnet i en mikrokontroller många gånger mindre än i en PC eller Mac. En typisk PC kan ha 8 Gigabyte (GB) RAM, eller 8 000 000 000 byte, där varje byte har tillräckligt med utrymme för att lagra en bokstav eller ett nummer från 0-255. En mikrokontroller har däremot bara Kilobyte (KB) RAM, där en kilobyte är 1 000 byte. Wio-terminalen som nämns ovan har 192KB RAM, eller 192 000 byte - mer än 40 000 gånger mindre än en genomsnittlig PC!
+> 🎓 Programminnet lagrar koden och finns kvar även när enheten saknar ström.
 
-Diagrammet nedan visar den relativa storleksskillnaden mellan 192KB och 8GB - den lilla pricken i mitten representerar 192KB.
+> 🎓 RAM används för att köra programmet och återställs när enheten saknar ström.
 
-![En jämförelse mellan 192KB och 8GB - mer än 40 000 gånger större](../../../../../translated_images/sv/ram-comparison.6beb73541b42ac6f.webp)
+Precis som processorn är minnet i en mikrokontroller flera storleksordningar mindre än i en PC eller Mac. En typisk PC kan ha 8 gigabyte (GB) RAM, eller 8 000 000 000 byte, där varje byte rymmer en bokstav eller ett tal mellan 0 och 255. En mikrokontroller har bara kilobyte (KB) RAM, där en kilobyte är 1 000 byte. Wio Terminal som nämndes ovan har 192 KB RAM, eller 192 000 byte – mer än 40 000 gånger mindre än en genomsnittlig PC!
 
-Programlagring är också mindre än i en PC. En typisk PC kan ha en hårddisk på 500GB för programlagring, medan en mikrokontroller kan ha bara kilobyte eller kanske några megabyte (MB) lagring (1MB är 1 000KB, eller 1 000 000 byte). Wio-terminalen har 4MB programlagring.
+Diagrammet nedan visar den relativa storleksskillnaden mellan 192 KB och 8 GB – den lilla pricken i mitten motsvarar 192 KB.
 
-✅ Gör lite research: Hur mycket RAM och lagring har datorn du använder för att läsa detta? Hur jämförs detta med en mikrokontroller?
+![En jämförelse mellan 192 KB och 8 GB – mer än 40 000 gånger större](../../../../../translated_images/sv/ram-comparison.6beb73541b42ac6f.webp)
 
-### Input/Output
+Programlagringen är också mindre än i en PC. En typisk PC kan ha en hårddisk på 500 GB för programlagring, medan en mikrokontroller kanske bara har kilobyte eller möjligen några megabyte (MB) lagringsutrymme (1 MB är 1 000 KB, eller 1 000 000 byte). Wio Terminal har 4 MB programlagring.
 
-Mikrokontrollers behöver input- och output-anslutningar (I/O) för att läsa data från sensorer och skicka styrsignaler till aktuatorer. De innehåller vanligtvis ett antal allmänna input/output (GPIO)-pinnar. Dessa pinnar kan konfigureras i mjukvaran som input (dvs. de tar emot en signal) eller output (de skickar en signal).
+✅ Ta reda på lite mer: Hur mycket RAM och lagringsutrymme har datorn du använder för att läsa det här? Hur står det sig jämfört med en mikrokontroller?
 
-🧠⬅️ Input-pinnar används för att läsa värden från sensorer
+### Ingång/Utgång
 
-🧠➡️ Output-pinnar skickar instruktioner till aktuatorer
+Mikrokontroller behöver in- och utgångs- (I/O) allmänna in/utgångs (GPIO) pinnar för att läsa data från sensorer och skicka styrsignaler till aktuatorer. De innehåller vanligtvis flera in- och utgångs- (det vill säga att de tar emot en signal), eller utgångar (de skickar en signal).
 
-✅ Du kommer att lära dig mer om detta i en senare lektion.
+🧠⬅️ Ingångspinnar används för att läsa av värden från sensorer
+
+🧠➡️ Utgångspinnar skickar instruktioner till aktuatorer
+
+✅ Du får lära dig mer om det här i en senare lektion.
 
 #### Uppgift
 
-Undersök Wio-terminalen.
+Undersök Wio Terminal.
 
-Om du använder en Wio-terminal för dessa lektioner, hitta GPIO-pinnarna. Gå till avsnittet *Pinout diagram* på [Wio Terminal produktens sida](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) för att lära dig vilka pinnar som är vilka. Wio-terminalen levereras med en klistermärke som du kan fästa på baksidan med pinnummer, så sätt dit detta nu om du inte redan har gjort det.
+Om du använder en Wio Terminal i de här lektionerna kan du leta reda på GPIO-pinnarna. Leta reda på avsnittet *Pinout-diagram* på [produktsidan för Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) för att ta reda på vilka pinnar som är vilka. Wio Terminal levereras med en dekal som du kan fästa på baksidan och som visar pinnumren. Sätt fast den nu om du inte redan har gjort det.
 
 ### Fysisk storlek
 
-Mikrokontrollers är vanligtvis små i storlek, med den minsta, en [Freescale Kinetis KL03 MCU som är liten nog att få plats i en golfbolls fördjupning](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Bara CPU:n i en PC kan mäta 40mm x 40mm, och det inkluderar inte kylflänsar och fläktar som behövs för att säkerställa att CPU:n kan köras mer än några sekunder utan att överhettas, vilket är betydligt större än en komplett mikrokontroller. Wio-terminalens utvecklingskit med en mikrokontroller, hölje, skärm och en rad anslutningar och komponenter är inte mycket större än en bar Intel i9 CPU, och betydligt mindre än CPU:n med kylfläns och fläkt!
+Mikrokontroller är vanligtvis små. Den minsta, en [Freescale Kinetis KL03 MCU är så liten att den får plats i fördjupningen på en golfboll](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Bara processorn i en PC kan vara 40 mm x 40 mm, och då är kylflänsar och fläktar som krävs för att processorn ska kunna köras i mer än några sekunder utan att överhettas inte inräknade. Den är alltså betydligt större än en komplett mikrokontroller. Wio Terminal-utvecklingskortet med mikrokontroller, hölje, skärm och olika anslutningar och komponenter är inte mycket större än en naken Intel i9-processor och betydligt mindre än processorn med kylfläns och fläkt!
 
-| Enhet                           | Storlek               |
+| Enhet                          | Storlek                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
-| Wio-terminal                    | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, kylfläns och fläkt | 136mm x 145mm x 103mm |
+| Freescale Kinetis KL03          | 1,6 mm x 2 mm x 1 mm     |
+| Wio Terminal                    | 72 mm x 57 mm x 12 mm    |
+| Intel i9-processor, kylfläns och fläkt | 136 mm x 145 mm x 103 mm |
 
 ### Ramverk och operativsystem
 
-På grund av deras låga hastighet och minnesstorlek kör mikrokontrollers inte ett operativsystem (OS) i den traditionella desktop-betydelsen. Operativsystemet som får din dator att fungera (Windows, Linux eller macOS) kräver mycket minne och processorkraft för att köra uppgifter som är helt onödiga för en mikrokontroller. Kom ihåg att mikrokontrollers vanligtvis programmeras för att utföra en eller flera mycket specifika uppgifter, till skillnad från en allmän dator som en PC eller Mac som behöver stödja ett användargränssnitt, spela musik eller filmer, tillhandahålla verktyg för att skriva dokument eller kod, spela spel eller surfa på internet.
+På grund av sin låga hastighet och lilla minnesstorlek kör mikrokontroller inte något operativsystem (OS) i ordets vanliga bemärkelse. Operativsystemet som får datorn att fungera (Windows, Linux eller macOS) kräver mycket minne och processorkraft för att utföra uppgifter som är helt onödiga för en mikrokontroller. Kom ihåg att mikrokontroller vanligtvis programmeras för att utföra en eller flera mycket specifika uppgifter, till skillnad från en allmän dator som en PC eller Mac, som behöver stödja ett användargränssnitt, spela musik eller film, tillhandahålla verktyg för att skriva dokument eller kod, spela spel eller surfa på internet.
 
-För att programmera en mikrokontroller utan ett OS behöver du vissa verktyg som gör det möjligt att bygga din kod på ett sätt som mikrokontrollern kan köra, med hjälp av API:er som kan kommunicera med eventuella kringutrustningar. Varje mikrokontroller är olika, så tillverkare stöder normalt standardramverk som gör att du kan följa ett standardiserat "recept" för att bygga din kod och få den att fungera på vilken mikrokontroller som helst som stöder det ramverket.
+För att programmera en mikrokontroller utan ett operativsystem behöver du verktyg som låter dig bygga koden så att mikrokontrollern kan köra den, med hjälp av API:er som kan kommunicera med kringutrustning. Alla mikrokontroller är olika, så tillverkare stöder vanligtvis standardiserade ramverk som låter dig följa ett standardiserat ”recept” för att bygga kod som kan köras på alla mikrokontroller som stöder ramverket.
 
-Du kan programmera mikrokontrollers med ett OS - ofta kallat ett realtidsoperativsystem (RTOS), eftersom dessa är utformade för att hantera att skicka data till och från kringutrustning i realtid. Dessa operativsystem är mycket lätta och erbjuder funktioner som:
+Du kan programmera mikrokontroller med ett operativsystem – ofta kallat ett realtidsoperativsystem (RTOS), eftersom dessa är utformade för att hantera sändning av data till och från kringutrustning i realtid. Dessa operativsystem är mycket resurssnåla och har funktioner som:
 
-* Multitrådning, vilket gör att din kod kan köra mer än ett kodblock samtidigt, antingen på flera kärnor eller genom att turas om på en kärna
-* Nätverk för att möjliggöra säker kommunikation över internet
-* Grafiska användargränssnittskomponenter (GUI) för att bygga användargränssnitt (UI) på enheter med skärmar.
+* Flertrådning, som gör att koden kan köra mer än ett kodblock samtidigt, antingen på flera kärnor eller genom att turas om på en kärna
+* Nätverk för säker kommunikation över internet
+* Grafiskt användargränssnitt (GUI) komponenter för att bygga användargränssnitt (UI) på enheter med skärmar.
 
-✅ Läs om några olika RTOS: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Läs på om några olika RTOS:er: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
 ![Arduino-logotypen](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) är förmodligen det mest populära mikrokontroller-ramverket, särskilt bland studenter, hobbyister och skapare. Arduino är en öppen källkodsplattform som kombinerar mjukvara och hårdvara. Du kan köpa Arduino-kompatibla kort från Arduino själva eller från andra tillverkare, och sedan koda med Arduino-ramverket.
+[Arduino](https://www.arduino.cc) är förmodligen det populäraste ramverket för mikrokontroller, särskilt bland studenter, hobbyister och skapare. Arduino är en elektronikplattform med öppen källkod som kombinerar programvara och maskinvara. Du kan köpa Arduino-kompatibla kort från Arduino själva eller från andra tillverkare och sedan programmera med Arduino-ramverket.
 
-Arduino-kort programmeras i C eller C++. Att använda C/C++ gör att din kod kan kompileras mycket liten och köras snabbt, något som behövs på en begränsad enhet som en mikrokontroller. Kärnan i en Arduino-applikation kallas en sketch och är C/C++-kod med två funktioner - `setup` och `loop`. När kortet startar kommer Arduino-ramverkskoden att köra `setup`-funktionen en gång, och sedan kommer den att köra `loop`-funktionen om och om igen, kontinuerligt tills strömmen stängs av.
+Arduino-kort programmeras i C eller C++. Med C/C++ kan koden kompileras till en mycket liten storlek och köras snabbt, vilket behövs på en enhet med begränsade resurser som en mikrokontroller. Kärnan i ett Arduino-program kallas en skiss och är C/C++-kod med två funktioner – `setup` och `loop`. När kortet startar kör Arduino-ramverkets kod `setup` funktionen en gång och kör sedan `loop` funktionen om och om igen, oavbrutet tills strömmen stängs av.
 
-Du skulle skriva din setup-kod i `setup`-funktionen, såsom att ansluta till WiFi och molntjänster eller initiera pinnar för input och output. Din loop-kod skulle sedan innehålla bearbetningskod, såsom att läsa från en sensor och skicka värdet till molnet. Du skulle normalt inkludera en fördröjning i varje loop, till exempel om du bara vill att sensordata ska skickas var tionde sekund skulle du lägga till en fördröjning på 10 sekunder i slutet av loopen så att mikrokontrollern kan sova, spara ström och sedan köra loopen igen när det behövs 10 sekunder senare.
+Du skriver startkoden i `setup` funktionen, till exempel för att ansluta till WiFi och molntjänster eller initiera pinnar för in- och utgång. I loop-koden placerar du sedan bearbetningskod, till exempel för att läsa av en sensor och skicka värdet till molnet. Vanligtvis lägger du in en fördröjning i varje loop. Om du till exempel bara vill skicka sensordata var tionde sekund lägger du till en fördröjning på tio sekunder i slutet av loopen, så att mikrokontrollern kan gå i viloläge och spara ström. Sedan körs loopen igen när det behövs, tio sekunder senare.
 
-![En Arduino-sketch som kör setup först, och sedan kör loop upprepade gånger](../../../../../translated_images/sv/arduino-sketch.79590cb837ff7a7c.webp)
+![En Arduino-skiss som först kör setup och sedan kör loop om och om igen](../../../../../translated_images/sv/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Denna programarkitektur kallas en *event loop* eller *message loop*. Många applikationer använder detta i bakgrunden och det är standard för de flesta desktop-applikationer som körs på OS som Windows, macOS eller Linux. `loop` lyssnar efter meddelanden från användargränssnittskomponenter som knappar, eller enheter som tangentbordet, och svarar på dem. Du kan läsa mer i denna [artikel om event loop](https://wikipedia.org/wiki/Event_loop).
+✅ Den här programarkitekturen kallas en *händelseloop* eller *meddelandeloop*. Många applikationer använder den här strukturen under huven, och den är standard för de flesta skrivbordsprogram som körs på operativsystem som Windows, macOS eller Linux. Den `loop` lyssnar efter meddelanden från användargränssnittets komponenter, till exempel knappar, eller från enheter som tangentbordet, och svarar på dem. Du kan läsa mer i den här [artikeln om händelseloopen](https://wikipedia.org/wiki/Event_loop).
 
-Arduino tillhandahåller standardbibliotek för att interagera med mikrokontrollers och I/O-pinnar, med olika implementationer under huven för att köras på olika mikrokontrollers. Till exempel kommer funktionen [`delay`](https://www.arduino.cc/reference/en/language/functions/time/delay/) att pausa programmet under en given tidsperiod, funktionen [`digitalRead`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) kommer att läsa ett värde av `HIGH` eller `LOW` från den angivna pinnen, oavsett vilket kort koden körs på. Dessa standardbibliotek innebär att Arduino-kod skriven för ett kort kan kompileras om för vilket annat Arduino-kort som helst och kommer att fungera, förutsatt att pinnarna är desamma och korten stöder samma funktioner.
+Arduino tillhandahåller standardbibliotek för kommunikation med mikrokontroller och I/O-pinnarna, med olika implementationer under huven för att fungera på olika mikrokontroller. Till exempel [`delay` funktionen](https://www.arduino.cc/reference/en/language/functions/time/delay/) pausar programmet under en viss tid, [`digitalRead` funktionen](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) läser av värdet `HIGH` eller `LOW` från den angivna pinnen, oavsett vilket kort koden körs på. Tack vare dessa standardbibliotek kan Arduino-kod som skrivits för ett kort kompileras om för vilket annat Arduino-kort som helst och köras där, förutsatt att pinnarna är desamma och att korten har stöd för samma funktioner.
 
-Det finns ett stort ekosystem av tredjeparts Arduino-bibliotek som gör att du kan lägga till extra funktioner till dina Arduino-projekt, såsom att använda sensorer och aktuatorer eller ansluta till moln-IoT-tjänster.
+Det finns ett stort ekosystem av Arduino-bibliotek från tredje part som gör att du kan lägga till extra funktioner i dina Arduino-projekt, till exempel använda sensorer och aktuatorer eller ansluta till molnbaserade IoT-tjänster.
 
 ##### Uppgift
 
-Undersök Wio-terminalen.
+Undersök Wio Terminal.
 
-Om du använder en Wio-terminal för dessa lektioner, läs om koden du skrev i förra lektionen. Hitta funktionerna `setup` och `loop`. Övervaka den seriella utgången för att se att `loop`-funktionen kallas upprepade gånger. Försök att lägga till kod i `setup`-funktionen för att skriva till den seriella porten och observera att denna kod bara kallas en gång varje gång du startar om. Försök att starta om din enhet med strömbrytaren på sidan för att visa att detta kallas varje gång enheten startas om.
+Om du använder en Wio Terminal i de här lektionerna kan du läsa igenom koden du skrev i förra lektionen. Leta reda på `setup` och `loop` funktionen. Följ seriell utdata och se att loop-funktionen anropas upprepade gånger. Prova att lägga till kod i `setup` funktionen som skriver till den seriella porten och se att den koden bara anropas en gång varje gång du startar om enheten. Prova att starta om enheten med strömbrytaren på sidan för att se att detta anropas varje gång enheten startas om.
 
-## Djupare inblick i enkortsdatorer
+## Fördjupning i enkortsdatorer
 
-I förra lektionen introducerade vi enkortsdatorer. Låt oss nu titta djupare på dem.
+I förra lektionen introducerade vi enkortsdatorer. Nu ska vi titta närmare på dem.
 
 ### Raspberry Pi
 
 ![Raspberry Pi-logotypen](../../../../../translated_images/sv/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Foundation](https://www.raspberrypi.org) är en välgörenhetsorganisation från Storbritannien som grundades 2009 för att främja studier i datavetenskap, särskilt på skolnivå. Som en del av detta uppdrag utvecklade de en enkortsdator, kallad Raspberry Pi. Raspberry Pi finns för närvarande i tre varianter - en fullstor version, den mindre Pi Zero, och en beräkningsmodul som kan byggas in i din slutliga IoT-enhet.
+Stiftelsen [Raspberry Pi Foundation](https://www.raspberrypi.org) är en brittisk välgörenhetsorganisation som grundades 2009 för att främja studiet av datavetenskap, särskilt i skolan. Som en del av det arbetet utvecklade de en enkortsdator som kallas Raspberry Pi. Raspberry Pi finns för närvarande i tre varianter – en fullstor version, den mindre Pi Zero och en beräkningsmodul som kan byggas in i din färdiga IoT-enhet.
 
 ![En Raspberry Pi 4](../../../../../translated_images/sv/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Den senaste iterationen av den fullstora Raspberry Pi är Raspberry Pi 4B. Den har en fyrkärnig (4 kärnor) CPU som körs på 1.5GHz, 2, 4 eller 8GB RAM, gigabit ethernet, WiFi, 2 HDMI-portar som stöder 4k-skärmar, en ljud- och kompositvideoutgångsport, USB-portar (2 USB 2.0, 2 USB 3.0), 40 GPIO-pinnar, en kamerakontakt för en Raspberry Pi-kameramodul och en SD-kortplats. Allt detta på ett kort som är 88mm x 58mm x 19.5mm och drivs av en 3A USB-C strömadapter. Dessa börjar på US$35, mycket billigare än en PC eller Mac.
+Den senaste versionen av den fullstora Raspberry Pi är Raspberry Pi 4B. Den har en fyrkärnig (4-kärnig) CPU som körs på 1,5 GHz, 2, 4 eller 8 GB RAM, gigabit-Ethernet, WiFi, 2 HDMI-portar med stöd för 4K-skärmar, en port för ljud- och kompositvideo, USB-portar (2 USB 2.0, 2 USB 3.0), 40 GPIO-pinnar, en kameraanslutning för en Raspberry Pi-kameramodul och en SD-kortplats. Allt detta sitter på ett kort som är 88 mm x 58 mm x 19,5 mm och drivs av en 3 A USB-C-strömadapter. Priset börjar på$35, vilket är mycket billigare än en PC eller Mac.
 
-> 💁 Det finns också en Pi400 allt-i-ett-dator med en Pi4 inbyggd i ett tangentbord.
+> 💁 Det finns också Pi400, en allt-i-ett-dator med en Pi4 inbyggd i ett tangentbord.
 
 ![En Raspberry Pi Zero](../../../../../translated_images/sv/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero är mycket mindre, med lägre effekt. Den har en enkelkärnig 1GHz CPU, 512MB RAM, WiFi (i Zero W-modellen), en enda HDMI-port, en mikro-USB-port, 40 GPIO-pinnar, en kamerakontakt för en Raspberry Pi-kameramodul och en SD-kortplats. Den mäter 65mm x 30mm x 5mm och drar väldigt lite ström. Zero kostar US$5, med W-versionen med WiFi US$10.
+Pi Zero är mycket mindre och har lägre strömförbrukning. Den har en enkelkärnig 1 GHz CPU, 512 MB RAM och WiFi (i modellen Zero W), en enda HDMI-port, en micro-USB-port, 40 GPIO-pinnar, en kameraanslutning för en Raspberry Pi-kameramodul och en SD-kortplats. Den mäter 65 mm x 30 mm x 5 mm och drar mycket lite ström. Zero kostar$5 US-dollar, och W-versionen med WiFi kostar$10.
 
-> 🎓 CPU:erna i båda dessa är ARM-processorer, till skillnad från Intel/AMD x86 eller x64-processorer som du hittar i de flesta PC och Mac. Dessa är liknande de CPU:er du hittar i vissa mikrokontrollers, samt nästan alla mobiltelefoner, Microsoft Surface X och de nya Apple Silicon-baserade Apple Mac-datorerna.
+> 🎓 Processorerna i båda dessa modeller är ARM-processorer, till skillnad från Intel-/och AMD x86- eller x64-processorerna som finns i de flesta PC-datorer och Mac-datorer. De liknar processorerna i vissa mikrokontroller och nästan alla mobiltelefoner, Microsoft Surface X och de nya Apple-datorerna med Apple Silicon.
 
-Alla varianter av Raspberry Pi kör en version av Debian Linux som kallas Raspberry Pi OS. Detta finns som en lätt version utan skrivbord, vilket är perfekt för "headless"-projekt där du inte behöver en skärm, eller en full version med en fullständig skrivbordsmiljö, med webbläsare, kontorsapplikationer, kodverktyg och spel. Eftersom OS är en version av Debian Linux kan du installera vilken applikation eller verktyg som helst som körs på Debian och är byggd för ARM-processorn i Pi.
+Alla varianter av Raspberry Pi kör en version av Debian Linux som kallas Raspberry Pi OS. Den finns i en Lite-version utan skrivbordsmiljö, vilket passar utmärkt för projekt utan skärm, och i en fullständig version med skrivbordsmiljö, webbläsare, kontorsprogram, programmeringsverktyg och spel. Eftersom operativsystemet är en version av Debian Linux kan du installera alla program eller verktyg som körs på Debian och har byggts för ARM-processorn i Pi.
 
 #### Uppgift
 
 Undersök Raspberry Pi.
 
-Om du använder en Raspberry Pi för dessa lektioner, läs om de olika hårdvarukomponenterna på kortet.
+Om du använder en Raspberry Pi i de här lektionerna kan du läsa på om kortets olika maskinvarukomponenter.
 
-* Du kan hitta detaljer om processorerna som används på [Raspberry Pi hårdvarudokumentationssidan](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Läs om processorn som används i den Pi du använder.
-* Lokalisera GPIO-pinnarna. Läs mer om dem på [Raspberry Pi GPIO-dokumentationen](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Använd [GPIO Pin Usage guide](https://www.raspberrypi.org/documentation/usage/gpio/README.md) för att identifiera de olika pinnarna på din Pi.
+* Du hittar information om processorerna som används på [Raspberry Pi:s dokumentationssida för maskinvara](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Läs på om processorn i den Pi-modell du använder.
+* Leta reda på GPIO-pinnarna. Läs mer om dem i [Raspberry Pi:s GPIO-dokumentation](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Använd [guiden för GPIO-pinnarnas funktion](https://www.raspberrypi.org/documentation/usage/gpio/README.md) för att identifiera de olika pinnarna på din Pi.
 
 ### Programmera enkortsdatorer
 
-Enkortsdatorer är fullständiga datorer som kör ett fullständigt OS. Detta innebär att det finns ett brett utbud av programmeringsspråk, ramverk och verktyg du kan använda för att koda dem, till skillnad från mikrokontrollers som är beroende av stöd för kortet i ramverk som Arduino. De flesta programmeringsspråk har bibliotek som kan komma åt GPIO-pinnarna för att skicka och ta emot data från sensorer och aktuatorer.
+Enkortsdatorer är kompletta datorer som kör ett fullständigt operativsystem. Det innebär att det finns ett brett utbud av programmeringsspråk, ramverk och verktyg som du kan använda för att programmera dem, till skillnad från mikrokontroller som är beroende av stöd för kortet i ramverk som Arduino. De flesta programmeringsspråk har bibliotek som kan komma åt GPIO-pinnarna för att skicka och ta emot data från sensorer och aktuatorer.
 
-✅ Vilka programmeringsspråk är du bekant med? Stöds de på Linux?
+✅ Vilka programmeringsspråk känner du till? Har de stöd i Linux?
 
-Det vanligaste programmeringsspråket för att bygga IoT-applikationer på en Raspberry Pi är Python. Det finns ett stort ekosystem av hårdvara designad för Pi, och nästan alla dessa inkluderar den relevanta koden som behövs för att använda dem som Python-bibliotek. Några av dessa ekosystem är baserade på "hattar" - så kallade eftersom de sitter ovanpå Pi som en hatt och ansluter med en stor kontakt till de 40 GPIO-pinnarna. Dessa hattar ger ytterligare funktioner, såsom skärmar, sensorer, fjärrstyrda bilar eller adaptrar för att ansluta sensorer med standardiserade kablar.
-### Användning av enkortsdatorer i professionella IoT-implementeringar
+Det vanligaste programmeringsspråket för att bygga IoT-applikationer på en Raspberry Pi är Python. Det finns ett enormt ekosystem av maskinvara som är utformad för Pi, och nästan alla sådana produkter innehåller den kod som behövs för att använda dem som Python-bibliotek. En del av dessa ekosystem bygger på så kallade ”hats” – de kallas så eftersom de sitter ovanpå Pi:n som en hatt och ansluts till de 40 GPIO-pinnarna via en stor kontakt. Dessa hats ger extra funktioner, till exempel skärmar, sensorer, fjärrstyrda bilar eller adaptrar som gör att du kan ansluta sensorer med standardiserade kablar
 
-Enkortsdatorer används för professionella IoT-implementeringar, inte bara som utvecklingskit. De kan erbjuda ett kraftfullt sätt att styra hårdvara och utföra komplexa uppgifter, såsom att köra maskininlärningsmodeller. Till exempel finns det en [Raspberry Pi 4 Compute Module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) som ger all kraft från en Raspberry Pi 4 men i ett kompakt och billigare format utan de flesta portar, designad för att installeras i anpassad hårdvara.
+### Användning av enkortsdatorer i professionella IoT-installationer
+
+Enkortsdatorer används för professionella IoT-driftsättningar, inte bara som utvecklingskort. De kan vara ett kraftfullt sätt att styra maskinvara och köra komplexa uppgifter, till exempel maskininlärningsmodeller. Det finns till exempel en [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) som erbjuder all kraft hos en Raspberry Pi 4, men i ett kompaktare och billigare format utan de flesta portar, utformat för att byggas in i specialanpassad maskinvara.
 
 ---
 
 ## 🚀 Utmaning
 
-Utmaningen i den senaste lektionen var att lista så många IoT-enheter som möjligt som finns i ditt hem, skola eller arbetsplats. För varje enhet i denna lista, tror du att de är byggda kring mikrokontroller eller enkortsdatorer, eller kanske en blandning av båda?
+Utmaningen i den förra lektionen var att lista så många IoT-enheter som möjligt som finns i ditt hem, på din skola eller på din arbetsplats. Tror du att varje enhet på listan är byggd kring en mikrokontroller eller en enkortsdator, eller kanske en blandning av båda?
 
-## Quiz efter föreläsningen
+## Kunskapsquiz efter föreläsningen
 
-[Quiz efter föreläsningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Kunskapsquiz efter föreläsningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-* Läs [Arduinos introduktionsguide](https://www.arduino.cc/en/Guide/Introduction) för att förstå mer om Arduino-plattformen.
-* Läs [introduktionen till Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) för att lära dig mer om Raspberry Pi.
-* Lär dig mer om några av begreppen och akronymerna i [artikeln "What the FAQ are CPUs, MPUs, MCUs, and GPUs" i Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Läs [Arduinos kom igång-guide](https://www.arduino.cc/en/Guide/Introduction) för att förstå mer om Arduino-plattformen.
+* Läs [introduktionen till Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) för att lära dig mer om Raspberry Pi-datorer.
+* Lär dig mer om några av begreppen och förkortningarna i artikeln [”Vad sjutton är CPU:er, MPU:er, MCU:er och GPU:er?” i Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Använd dessa guider, tillsammans med kostnaderna som visas genom att följa länkarna i [hårdvaruguiden](../../../hardware.md) för att bestämma vilken hårdvaruplattform du vill använda, eller om du hellre vill använda en virtuell enhet.
+✅ Använd de här guiderna tillsammans med kostnaderna som visas när du följer länkarna i [maskinvaruguiden](../../../hardware.md) för att avgöra vilken maskinvaruplattform du vill använda, eller om du hellre vill använda en virtuell enhet.
 
 ## Uppgift
 
-[Jämför och kontrastera mikrokontroller och enkortsdatorer](assignment.md)
+[Jämför mikrokontroller och enkortsdatorer](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

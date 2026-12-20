@@ -1,27 +1,29 @@
-# Spotřebitelský IoT - vytvořte chytrého hlasového asistenta
+# Spotřebitelský IoT – vytvořte chytrého hlasového asistenta
 
-Jídlo bylo vypěstováno, převezeno do zpracovatelského závodu, roztříděno podle kvality, prodáno v obchodě a teď je čas vařit! Jedním ze základních nástrojů každé kuchyně je časovač. Původně to byly přesýpací hodiny – jídlo bylo hotové, když všechen písek přetekl do spodní baňky. Pak přišly mechanické časovače, následně elektrické.
+Jídlo bylo vypěstováno, dopraveno do zpracovatelského závodu, vytříděno podle kvality a prodáno v obchodě. Teď je čas vařit! Jednou ze základních součástí každé kuchyně je časovač. Zpočátku se používaly přesýpací hodiny – jídlo bylo uvařené, když všechen písek stekl do spodní baňky. Pak přišly hodinové strojky a nakonec elektrické časovače.
 
-Nejnovější verze jsou nyní součástí našich chytrých zařízení. V kuchyních po celém světě slyšíte kuchaře volat: „Hej Siri – nastav 10minutový časovač“ nebo „Alexo – zruš můj časovač na chleba“. Už není nutné vracet se do kuchyně, abyste zkontrolovali časovač, můžete to udělat z telefonu nebo prostým zavoláním přes místnost.
+Nejnovější generace časovačů je dnes součástí našich chytrých zařízení. V kuchyních domácností po celém světě uslyšíte kuchaře volat „Hej Siri – nastav časovač na 10 minut“ nebo „Alexo – zruš časovač na chleba“. Už nemusíte chodit zpátky do kuchyně, abyste zkontrolovali časovač. Můžete to udělat z telefonu nebo zavolat na něj přes celou místnost.
 
-V těchto 4 lekcích se naučíte, jak vytvořit chytrý časovač, který využívá umělou inteligenci k rozpoznání vašeho hlasu, pochopení toho, co požadujete, a poskytne vám informace o vašem časovači. Také přidáte podporu pro více jazyků.
+V těchto 4 lekcích se naučíte vytvořit chytrý časovač, který pomocí umělé inteligence rozpozná váš hlas, porozumí tomu, o co žádáte, a odpoví vám informacemi o časovači. Přidáte také podporu více jazyků.
 
-> ⚠️ Práce s hlasem a daty z mikrofonu využívá hodně paměti, což znamená, že je snadné narazit na limity mikrořadičů. Tento projekt se těmto problémům vyhýbá, ale mějte na paměti, že laboratoře s Wio Terminal jsou složité a mohou zabrat více času než jiné lekce v tomto kurzu.
+> ⚠️ Práce s řečí a daty z mikrofonu spotřebovává hodně paměti, takže na mikrokontrolérech lze snadno narazit na limity. Tento projekt tato omezení obchází, ale mějte na paměti, že cvičení pro Wio Terminal jsou složitá a mohou zabrat více času než ostatní cvičení v tomto kurikulu.
 
-> 💁 Tyto lekce využívají některé cloudové zdroje. Pokud neplánujete dokončit všechny lekce tohoto projektu, ujistěte se, že [uklidíte svůj projekt](../clean-up.md).
+> 💁 V těchto lekcích se využívají některé cloudové prostředky. Pokud nedokončíte všechny lekce v tomto projektu, ujistěte se, že svůj projekt [uklidíte](../clean-up.md).
 
 ## Témata
 
-1. [Rozpoznání řeči pomocí IoT zařízení](./lessons/1-speech-recognition/README.md)
+1. [Rozpoznávání řeči pomocí zařízení IoT](./lessons/1-speech-recognition/README.md)
 1. [Porozumění jazyku](./lessons/2-language-understanding/README.md)
 1. [Nastavení časovače a poskytování hlasové zpětné vazby](./lessons/3-spoken-feedback/README.md)
 1. [Podpora více jazyků](./lessons/4-multiple-language-support/README.md)
 
 ## Poděkování
 
-Všechny lekce byly napsány s ♥️ od [Jim Bennett](https://GitHub.com/JimBobBennett)
+Všechny lekce napsal s ♥️ [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

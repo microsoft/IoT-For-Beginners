@@ -1,186 +1,188 @@
 # Pidä kasvisi turvassa
 
-![Tämän oppitunnin luonnoskuva](../../../../../translated_images/fi/lesson-10.829c86b80b9403bb.webp)
+![Tämän oppitunnin yleiskatsaus sketchnote-kuvana](../../../../../translated_images/fi/lesson-10.829c86b80b9403bb.webp)
 
-> Luonnoskuva: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvan tekijä [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
 
-## Ennakkokysely
+## Ennakkovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Ennakkovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Johdanto
 
-Viimeisissä oppitunneissa olet luonut IoT-laitteen maaperän kosteuden seurantaan ja yhdistänyt sen pilveen. Mutta mitä jos kilpailevan viljelijän palkkaamat hakkerit saisivat hallintaansa IoT-laitteesi? Entä jos he lähettäisivät jatkuvasti korkeita maaperän kosteusarvoja, jolloin kasvejasi ei koskaan kasteltaisi, tai kytkisivät kastelujärjestelmäsi päälle jatkuvasti, jolloin kasvit kuolisivat liikakasteluun ja vesilaskusi nousisi pilviin?
+Viime oppitunneilla olet luonut maaperän seurantaan tarkoitetun IoT-laitteen ja yhdistänyt sen pilveen. Mutta mitä jos kilpailevan viljelijän palveluksessa olevat hakkerit onnistuisivat kaappaamaan IoT-laitteidesi hallinnan? Entä jos he lähettäisivät korkeita maaperän kosteusarvoja, jolloin kasvejasi ei koskaan kasteltaisi, tai käynnistäisivät kastelujärjestelmäsi jatkuvasti, jolloin kasvit kuolisivat liikakasteluun ja vesilaskusi nousisi pieneksi omaisuudeksi?
 
-Tässä oppitunnissa opit IoT-laitteiden suojaamisesta. Koska tämä on projektin viimeinen oppitunti, opit myös, kuinka pilvipalveluresurssit siivotaan, jotta vältetään mahdolliset lisäkustannukset.
+Tällä oppitunnilla opit suojaamaan IoT-laitteita. Koska tämä on projektin viimeinen oppitunti, opit myös siivoamaan pilviresurssisi, jotta mahdolliset kustannukset pienenevät.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Miksi IoT-laitteet pitää suojata?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Salaustekniikka](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [IoT-laitteiden suojaaminen](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [X.509-sertifikaatin luominen ja käyttö](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Miksi IoT-laitteet pitää suojata?](#why-do-you-need-to-secure-iot-devices)
+* [Salaus](#cryptography)
+* [IoT-laitteiden suojaaminen](#secure-your-iot-devices)
+* [X.509-varmenteen luominen ja käyttäminen](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Tämä on projektin viimeinen oppitunti, joten tämän oppitunnin ja tehtävän suorittamisen jälkeen muista siivota pilvipalvelusi. Tarvitset palveluita tehtävän suorittamiseen, joten varmista, että teet sen ensin.
+> 🗑 Tämä on projektin viimeinen oppitunti, joten älä unohda siivota pilvipalveluitasi tämän oppitunnin ja tehtävän suorittamisen jälkeen. Tarvitset palveluita tehtävän tekemiseen, joten varmista, että teet sen ensin.
 >
-> Katso tarvittaessa [ohjeet projektin siivoamiseen](../../../clean-up.md).
+> Katso tarvittaessa [projektin siivousopas](../../../clean-up.md) ohjeet siivoamiseen.
 
 ## Miksi IoT-laitteet pitää suojata?
 
-IoT-turvallisuus tarkoittaa sen varmistamista, että vain odotetut laitteet voivat yhdistää pilvipalveluusi ja lähettää telemetriatietoja, ja että vain pilvipalvelusi voi lähettää komentoja laitteillesi. IoT-data voi myös olla henkilökohtaista, kuten lääketieteellistä tai arkaluonteista tietoa, joten koko sovelluksen on otettava turvallisuus huomioon, jotta tietoja ei vuoda.
+IoT-tietoturvassa varmistetaan, että vain odotetut laitteet voivat muodostaa yhteyden pilven IoT-palveluun ja lähettää sille telemetriatietoja ja että vain pilvipalvelusi voi lähettää komentoja laitteillesi. IoT-tiedot voivat olla myös henkilökohtaisia, kuten lääketieteellisiä tai intiimejä tietoja, joten koko sovelluksessasi on huomioitava tietoturva, jotta nämä tiedot eivät vuoda.
 
 Jos IoT-sovelluksesi ei ole suojattu, siihen liittyy useita riskejä:
 
-* Väärennetty laite voi lähettää virheellisiä tietoja, mikä saa sovelluksesi reagoimaan väärin. Esimerkiksi se voisi lähettää jatkuvasti korkeita maaperän kosteusarvoja, jolloin kastelujärjestelmäsi ei koskaan käynnisty ja kasvit kuolevat veden puutteeseen.
-* Luvattomat käyttäjät voivat lukea IoT-laitteiden tietoja, mukaan lukien henkilökohtaisia tai liiketoiminnan kannalta kriittisiä tietoja.
-* Hakkerit voivat lähettää komentoja ohjaamaan laitetta tavalla, joka voi vahingoittaa laitetta tai siihen liitettyjä laitteistoja.
-* Yhdistämällä IoT-laitteeseen hakkerit voivat käyttää tätä väylänä päästäkseen muihin verkkoihin ja yksityisiin järjestelmiin.
-* Pahantahtoiset käyttäjät voivat päästä käsiksi henkilökohtaisiin tietoihin ja käyttää niitä kiristykseen.
+* Väärennetty laite voi lähettää virheellisiä tietoja, jolloin sovellus toimii väärin. Se voi esimerkiksi lähettää jatkuvasti korkeita maaperän kosteusarvoja, jolloin kastelujärjestelmäsi ei käynnisty koskaan ja kasvisi kuolevat veden puutteeseen
+* Luvattomat käyttäjät voivat lukea IoT-laitteiden tietoja, myös henkilökohtaisia tai liiketoiminnan kannalta kriittisiä tietoja
+* Hakkerit voivat lähettää komentoja ja hallita laitetta tavalla, joka voi vahingoittaa laitetta tai siihen liitettyä laitteistoa
+* Yhdistämällä IoT-laitteeseen hakkerit voivat käyttää sitä päästäkseen muihin verkkoihin ja yksityisiin järjestelmiin
+* Haitalliset käyttäjät voivat päästä käsiksi henkilötietoihin ja käyttää niitä kiristykseen
 
-Nämä ovat todellisia tilanteita, joita tapahtuu jatkuvasti. Joitakin esimerkkejä annettiin aiemmissa oppitunneissa, mutta tässä on lisää:
+Nämä ovat tosielämän tilanteita, joita tapahtuu jatkuvasti. Aiemmilla oppitunneilla esiteltiin joitakin esimerkkejä, mutta tässä on lisää:
 
-* Vuonna 2018 hakkerit käyttivät avointa WiFi-yhteyspistettä akvaariolämpömittarissa päästäkseen kasinon verkkoon ja varastaakseen tietoja. [The Hacker News - Kasino hakkeroitiin internetiin yhdistetyn akvaariolämpömittarin kautta](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Vuonna 2016 Mirai Botnet käynnisti palvelunestohyökkäyksen Dyn-palveluntarjoajaa vastaan, mikä kaatoi suuren osan internetistä. Tämä botnet käytti haittaohjelmia yhdistääkseen IoT-laitteisiin, kuten DVR-laitteisiin ja kameroihin, jotka käyttivät oletuskäyttäjänimiä ja -salasanoja. [The Guardian - Historian suurin palvelunestohyökkäys](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys -yhtiön CloudPets-lelujen käyttäjätietokanta oli julkisesti saatavilla internetissä. [Troy Hunt - CloudPets-lelujen käyttäjätiedot vuotivat ja kiristettiin](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava-sovellus merkitsi juoksijoita, joita ohitit, ja näytti heidän reittinsä, jolloin tuntemattomat saattoivat selvittää, missä asut. [Kim Komando - Fitness-sovellus voi paljastaa kotisi sijainnin — muuta tämä asetus](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* Vuonna 2018 hakkerit käyttivät akvaarion termostaatin avointa Wi-Fi-tukiasemaa päästäkseen kasinon verkkoon ja varastaakseen tietoja. [The Hacker News – Kasino hakkeroitiin internetiin yhdistetyn akvaarion lämpömittarin kautta](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* Vuonna 2016 Mirai-bottiverkko käynnisti palvelunestohyökkäyksen internetpalveluntarjoaja Dyniä vastaan ja kaatoi suuren osan internetistä. Bottiverkko käytti haittaohjelmia muodostaakseen yhteyden IoT-laitteisiin, kuten digitaalisiin videotallentimiin ja kameroihin, joissa oli oletuskäyttäjätunnukset ja -salasanat, ja käynnisti niiden avulla hyökkäyksen. [The Guardian – Asiantuntijoiden mukaan internetin toiminnan häirinnyt DDoS-hyökkäys oli historian suurin laatuaan](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toysilla oli tietokanta CloudPets-yhdistelmälelun käyttäjistä julkisesti saatavilla internetissä. [Troy Hunt – Yhdistettyjen CloudPets-nallekarhujen tiedot vuotivat ja niitä käytettiin kiristykseen, lasten ääniviestit paljastuivat](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava merkitsi juoksijoita, joiden ohi juoksit, ja näytti heidän reittinsä, minkä ansiosta tuntemattomat pystyivät käytännössä näkemään, missä asut. [Kim Komndo – Kuntoilusovellus voi johdattaa tuntemattoman suoraan kotiovellesi – muuta tämä asetus](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Tee tutkimusta: Etsi lisää esimerkkejä IoT-hyökkäyksistä ja tietovuodoista, erityisesti henkilökohtaisiin esineisiin, kuten internetiin yhdistettyihin hammasharjoihin tai vaakoihin, liittyen. Mieti, millaisia vaikutuksia näillä hyökkäyksillä voisi olla uhreihin tai asiakkaisiin.
+✅ Tee hieman tutkimusta: etsi lisää esimerkkejä IoT-hakkeroinneista ja IoT-tietojen tietomurroista, erityisesti internetiin yhdistetyistä henkilökohtaisista laitteista, kuten hammasharjoista tai vaaoista. Mieti, millaisia vaikutuksia näillä hyökkäyksillä voisi olla uhreihin tai asiakkaisiin.
 
-> 💁 Turvallisuus on valtava aihe, ja tämä oppitunti käsittelee vain perusasioita laitteen yhdistämisestä pilveen. Muita aiheita, joita ei käsitellä, ovat esimerkiksi tietojen muutosten seuranta siirron aikana, laitteiden suora hakkerointi tai laiteasetusten muutokset. IoT-hakkerointi on niin suuri uhka, että työkaluja, kuten [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn), on kehitetty. Nämä työkalut ovat samanlaisia kuin tietokoneesi virustorjunta- ja tietoturvatyökalut, mutta ne on suunniteltu pienille, vähävirtaisille IoT-laitteille.
+> 💁 Tietoturva on valtavan laaja aihe, ja tällä oppitunnilla käsitellään vain joitakin laitteen pilvipalveluun yhdistämisen perusteita. Muita käsittelemättä jääviä aiheita ovat tietojen muutosten valvonta siirron aikana, laitteiden suora hakkerointi ja laitekokoonpanojen muuttaminen. IoT-hakkerointi on niin suuri uhka, että esimerkiksi [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) on kehitetty. Nämä työkalut muistuttavat tietokoneessasi mahdollisesti olevia virustorjunta- ja tietoturvatyökaluja, mutta ne on suunniteltu pienille, vähän virtaa kuluttaville IoT-laitteille.
 
-## Salaustekniikka
+## Salaus
 
-Kun laite yhdistää IoT-palveluun, se käyttää tunnistetta itsensä tunnistamiseen. Ongelma on, että tämä tunniste voidaan kopioida – hakkeri voisi asettaa haitallisen laitteen käyttämään samaa tunnistetta kuin oikea laite, mutta lähettämään vääriä tietoja.
+Kun laite muodostaa yhteyden IoT-palveluun, se tunnistautuu tunnuksen avulla. Ongelma on, että tunnus voidaan kloonata – hakkeri voi perustaa haitallisen laitteen, joka käyttää samaa tunnusta kuin oikea laite mutta lähettää vääriä tietoja.
 
-![Sekä oikea että haitallinen laite voivat käyttää samaa tunnistetta telemetrian lähettämiseen](../../../../../translated_images/fi/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Sekä kelvolliset että haitalliset laitteet voivat lähettää telemetriatietoja samalla tunnuksella](../../../../../translated_images/fi/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Ratkaisu tähän on muuntaa lähetettävät tiedot salattuun muotoon käyttämällä arvoa, joka tunnetaan vain laitteelle ja pilvelle. Tätä prosessia kutsutaan *salaamiseksi*, ja arvoa, jota käytetään tietojen salaamiseen, kutsutaan *salausavaimeksi*.
+Ratkaisu on muuntaa lähetettävät tiedot sekavaan muotoon käyttämällä jotakin arvoa, jonka tuntevat vain laite ja pilvipalvelu. Tätä prosessia kutsutaan *salaukseksi*, ja tietojen salaamiseen käytettyä arvoa kutsutaan *salausavaimeksi*.
 
-![Jos salaus on käytössä, vain salatut viestit hyväksytään, muut hylätään](../../../../../translated_images/fi/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Jos salausta käytetään, vain salatut viestit hyväksytään ja muut hylätään](../../../../../translated_images/fi/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Pilvipalvelu voi sitten muuntaa tiedot takaisin luettavaan muotoon prosessilla, jota kutsutaan *purkamiseksi*, käyttäen joko samaa salausavainta tai *purkuavainta*. Jos salattua viestiä ei voida purkaa avaimella, laite on hakkeroitu ja viesti hylätään.
+Pilvipalvelu voi sitten palauttaa tiedot luettavaan muotoon käyttämällä prosessia, jota kutsutaan *salauksen purkamiseksi*, käyttämällä joko samaa salausavainta tai *purkuavainta*. Jos salattua viestiä ei voida purkaa avaimella, laite on hakkeroitu ja viesti hylätään.
 
-Tätä salaamiseen ja purkamiseen käytettävää tekniikkaa kutsutaan *kryptografiaksi*.
+Salaus- ja purkumenetelmää kutsutaan *kryptografiaksi*.
 
 ### Varhainen kryptografia
 
-Varhaisimmat kryptografian muodot olivat korvaussalauksia, jotka juontavat juurensa 3 500 vuoden taakse. Korvaussalauksessa yksi kirjain korvataan toisella. Esimerkiksi [Caesarin salaus](https://wikipedia.org/wiki/Caesar_cipher) siirtää aakkosia määritellyn määrän, ja vain salatun viestin lähettäjä ja vastaanottaja tietävät, kuinka monta kirjainta siirretään.
+Varhaisimmat kryptografian muodot olivat korvaussalauksia, jotka ovat peräisin 3 500 vuoden takaa. Korvaussalauksessa yksi kirjain korvataan toisella. Esimerkiksi [Caesarin salauksessa](https://wikipedia.org/wiki/Caesar_cipher) aakkosia siirretään määrätty määrä kirjaimia niin, että vain salatun viestin lähettäjä ja aiottu vastaanottaja tietävät siirron määrän.
 
-[Vigenèren salaus](https://wikipedia.org/wiki/Vigenère_cipher) vei tämän pidemmälle käyttämällä sanoja tekstin salaamiseen, jolloin alkuperäisen tekstin jokainen kirjain siirrettiin eri määrän verran, eikä aina samaa määrää.
+Vigenèren [salauksessa](https://wikipedia.org/wiki/Vigenère_cipher) tätä menetelmää kehitettiin edelleen käyttämällä tekstin salaamiseen sanoja, jolloin alkuperäisen tekstin kutakin kirjainta siirrettiin eri määrä sen sijaan, että kaikkia kirjaimia olisi siirretty aina saman verran.
 
-Kryptografiaa käytettiin moniin tarkoituksiin, kuten saviastioiden lasitereseptien suojaamiseen muinaisessa Mesopotamiassa, salaisiin rakkauskirjeisiin Intiassa tai muinaisten egyptiläisten taikaloitsujen pitämiseen salassa.
+Kryptografiaa käytettiin monenlaisiin tarkoituksiin, kuten savenvalajan lasitereseptin suojaamiseen muinaisessa Mesopotamiassa, salaisen rakkauskirjeen kirjoittamiseen Intiassa tai muinaisen Egyptin taikaloitsujen pitämiseen salassa.
 
-### Moderni kryptografia
+### Nykyaikainen kryptografia
 
-Moderni kryptografia on paljon kehittyneempää, mikä tekee siitä vaikeammin murrettavaa kuin varhaiset menetelmät. Moderni kryptografia käyttää monimutkaista matematiikkaa tietojen salaamiseen, ja mahdollisia avaimia on niin paljon, että raakavoimahyökkäykset eivät ole mahdollisia.
+Nykyaikainen kryptografia on huomattavasti kehittyneempää, joten sen murtaminen on vaikeampaa kuin varhaisten menetelmien. Nykyaikaisessa kryptografiassa tietojen salaamiseen käytetään monimutkaista matematiikkaa ja niin valtavaa määrää mahdollisia avaimia, ettei kaikkien vaihtoehtojen kokeileminen ole mahdollista.
 
-Kryptografiaa käytetään monin tavoin turvalliseen viestintään. Jos luet tätä sivua GitHubissa, saatat huomata, että verkkosivuston osoite alkaa *HTTPS*:llä, mikä tarkoittaa, että viestintä selaimesi ja GitHubin verkkopalvelimien välillä on salattu. Jos joku pystyisi lukemaan internetliikennettä selaimesi ja GitHubin välillä, hän ei pystyisi lukemaan tietoja, koska ne on salattu. Tietokoneesi saattaa jopa salata kaikki kiintolevyn tiedot, joten jos joku varastaa sen, hän ei pysty lukemaan tietojasi ilman salasanaasi.
+Kryptografiaa käytetään monin eri tavoin suojattuun viestintään. Jos luet tätä sivua GitHubissa, saatat huomata, että verkkosivuston osoite alkaa *HTTPS*, -merkkijonolla, mikä tarkoittaa, että selaimesi ja GitHubin verkkopalvelimien välinen viestintä on salattu. Jos joku pystyisi lukemaan selaimesi ja GitHubin välillä kulkevaa internetliikennettä, hän ei voisi lukea tietoja, koska ne on salattu. Tietokoneesi saattaa jopa salata kaikki kiintolevyn tiedot, joten jos joku varastaa sen, hän ei voi lukea tietojasi ilman salasanaasi.
 
-> 🎓 HTTPS tarkoittaa HyperText Transfer Protocol **Secure**
+> 🎓 HTTPS on lyhenne sanoista HyperText Transfer Protocol **Secure**
 
-Valitettavasti kaikki ei ole turvallista. Jotkut laitteet ovat täysin suojaamattomia, toiset on suojattu helposti murrettavilla avaimilla, tai joskus jopa kaikki saman tyyppiset laitteet käyttävät samaa avainta. On raportoitu erittäin henkilökohtaisista IoT-laitteista, joissa kaikilla on sama salasana WiFi- tai Bluetooth-yhteyden muodostamiseen. Jos voit yhdistää omaan laitteeseesi, voit yhdistää myös jonkun toisen laitteeseen. Kun yhteys on muodostettu, voit päästä käsiksi erittäin yksityisiin tietoihin tai hallita heidän laitettaan.
+Valitettavasti kaikki ei ole suojattua. Joissakin laitteissa ei ole lainkaan suojausta, toiset on suojattu helposti murrettavilla avaimilla, ja joskus kaikissa saman tyyppisissä laitteissa käytetään samaa avainta. On kerrottu erittäin henkilökohtaisista IoT-laitteista, joissa kaikissa on sama salasana Wi-Fi- tai Bluetooth-yhteyden muodostamiseen. Jos voit muodostaa yhteyden omaan laitteeseesi, voit muodostaa yhteyden myös jonkun toisen laitteeseen. Yhteyden muodostettuasi voisit päästä käsiksi hyvin yksityisiin tietoihin tai hallita toisen henkilön laitetta.
 
-> 💁 Huolimatta modernin kryptografian monimutkaisuudesta ja väitteistä, että salauksen murtaminen voi kestää miljardeja vuosia, kvanttilaskennan nousu on mahdollistanut kaikkien tunnettujen salausten murtamisen erittäin lyhyessä ajassa!
+> 💁 Nykyaikaisen kryptografian monimutkaisuudesta ja väitteistä, joiden mukaan salauksen murtaminen voi kestää miljardeja vuosia, huolimatta kvanttilaskennan yleistyminen on luonut mahdollisuuden murtaa kaikki tunnetut salaukset hyvin lyhyessä ajassa!
 
-### Symmetriset ja epäsymmetriset avaimet
+### Symmetriset ja asymmetriset avaimet
 
-Salaus jaetaan kahteen tyyppiin – symmetrinen ja epäsymmetrinen.
+Salausta on kahta tyyppiä: symmetristä ja asymmetristä.
 
-**Symmetrinen** salaus käyttää samaa avainta tietojen salaamiseen ja purkamiseen. Sekä lähettäjän että vastaanottajan on tiedettävä sama avain. Tämä on vähiten turvallinen tyyppi, koska avain on jaettava jollain tavalla. Jotta lähettäjä voisi lähettää salatun viestin vastaanottajalle, lähettäjän on ensin ehkä lähetettävä avain vastaanottajalle.
+**Symmetrinen** salaus käyttää samaa avainta tietojen salaamiseen ja salauksen purkamiseen. Sekä lähettäjän että vastaanottajan on tunnettava sama avain. Tämä on vähiten turvallinen salaustyyppi, sillä avain on jaettava jollakin tavalla. Ennen salatun viestin lähettämistä vastaanottajalle lähettäjän on ehkä ensin lähetettävä avain vastaanottajalle.
 
-![Symmetrinen salaus käyttää samaa avainta viestin salaamiseen ja purkamiseen](../../../../../translated_images/fi/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Symmetrisessä avainsalauksessa viestin salaamiseen ja salauksen purkamiseen käytetään samaa avainta](../../../../../translated_images/fi/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
 Jos avain varastetaan siirron aikana tai lähettäjä tai vastaanottaja hakkeroidaan ja avain löydetään, salaus voidaan murtaa.
 
-![Symmetrinen salaus on turvallinen vain, jos hakkeri ei saa avainta – jos saa, hän voi siepata ja purkaa viestin](../../../../../translated_images/fi/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Symmetrinen avainsalaus on turvallinen vain, jos hakkeri ei saa avainta – muuten hän voi siepata viestin ja purkaa sen salauksen](../../../../../translated_images/fi/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Epäsymmetrinen** salaus käyttää kahta avainta – salausavainta ja purkuavainta, joita kutsutaan julkisen ja yksityisen avaimen pariksi. Julkista avainta käytetään viestin salaamiseen, mutta sitä ei voida käyttää sen purkamiseen. Yksityistä avainta käytetään viestin purkamiseen, mutta sitä ei voida käyttää sen salaamiseen.
+**Asymmetrinen** salaus käyttää kahta avainta – salausavainta ja salauksen purkuavainta, joita kutsutaan julkisen ja/yksityisen avaimen pariksi. Julkista avainta käytetään viestin salaamiseen, mutta sillä ei voi purkaa sen salausta. Yksityistä avainta käytetään viestin salauksen purkamiseen, mutta sillä ei voi salata viestiä.
 
-![Epäsymmetrinen salaus käyttää eri avainta viestin salaamiseen ja purkamiseen. Salausavain jaetaan viestin lähettäjille, jotta he voivat salata viestin ennen sen lähettämistä vastaanottajalle, joka omistaa avaimet](../../../../../translated_images/fi/send-message-asymmetric.7abe327c62615b8c.webp)
+![Asymmetrisessä salauksessa salaamiseen ja salauksen purkamiseen käytetään eri avaimia. Salausavain lähetetään kaikille viestin lähettäjille, jotta he voivat salata viestin ennen sen lähettämistä avainten omistavalle vastaanottajalle](../../../../../translated_images/fi/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Vastaanottaja jakaa julkisen avaimensa, ja lähettäjä käyttää sitä viestin salaamiseen. Kun viesti on lähetetty, vastaanottaja purkaa sen yksityisellä avaimellaan. Epäsymmetrinen salaus on turvallisempi, koska yksityinen avain pidetään vastaanottajan hallussa eikä sitä koskaan jaeta. Julkisen avaimen voi antaa kenelle tahansa, koska sitä voidaan käyttää vain viestien salaamiseen.
+Vastaanottaja jakaa julkisen avaimensa, ja lähettäjä käyttää sitä viestin salaamiseen. Kun viesti on lähetetty, vastaanottaja purkaa sen salauksen yksityisellä avaimellaan. Asymmetrinen salaus on turvallisempi, sillä vastaanottaja pitää yksityisen avaimen salassa eikä koskaan jaa sitä. Julkinen avain voi olla kenen tahansa saatavilla, koska sitä voidaan käyttää vain viestien salaamiseen.
 
-Symmetrinen salaus on nopeampaa kuin epäsymmetrinen salaus, mutta epäsymmetrinen on turvallisempaa. Jotkin järjestelmät käyttävät molempia – käyttävät epäsymmetristä salausta symmetrisen avaimen salaamiseen ja jakamiseen, ja sitten symmetristä avainta kaikkien tietojen salaamiseen. Tämä tekee symmetrisen avaimen jakamisesta turvallisempaa lähettäjän ja vastaanottajan välillä ja nopeampaa tietojen salaamisessa ja purkamisessa.
+Symmetrinen salaus on nopeampaa kuin asymmetrinen salaus, mutta asymmetrinen salaus on turvallisempaa. Joissakin järjestelmissä käytetään molempia: asymmetrisellä salauksella salataan ja jaetaan symmetrinen avain, minkä jälkeen symmetristä avainta käytetään kaikkien tietojen salaamiseen. Näin symmetrisen avaimen jakaminen lähettäjän ja vastaanottajan välillä on turvallisempaa ja tietojen salaaminen ja salauksen purkaminen nopeampaa.
 
 ## IoT-laitteiden suojaaminen
 
-IoT-laitteet voidaan suojata käyttämällä symmetristä tai epäsymmetristä salausta. Symmetrinen on helpompi, mutta vähemmän turvallinen.
+IoT-laitteet voidaan suojata symmetrisellä tai asymmetrisellä salauksella. Symmetrinen salaus on helpompi toteuttaa, mutta vähemmän turvallinen.
 
 ### Symmetriset avaimet
 
-Kun määritit IoT-laitteesi toimimaan IoT Hubin kanssa, käytit yhteysmerkkijonoa. Esimerkki yhteysmerkkijonosta on:
+Kun määritit IoT-laitteesi toimimaan IoT Hubin kanssa, käytit yhteysmerkkijonoa. Esimerkki yhteysmerkkijonosta:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Tämä yhteysmerkkijono koostuu kolmesta osasta, jotka on erotettu puolipisteillä, ja jokainen osa sisältää avaimen ja arvon:
+Tämä yhteysmerkkijono koostuu kolmesta puolipisteillä erotetusta osasta. Jokaisessa osassa on avain ja arvo:
 
 | Avain | Arvo | Kuvaus |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | IoT Hubin URL |
-| DeviceId | `soil-moisture-sensor` | Laitteen yksilöllinen tunniste |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Symmetrinen avain, joka tunnetaan sekä laitteen että IoT Hubin toimesta |
+| HostName | `soil-moisture-sensor.azure-devices.net` | IoT Hubin URL-osoite |
+| DeviceId | `soil-moisture-sensor` | Laitteen yksilöllinen tunnus |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Laitteen ja IoT Hubin tuntema symmetrinen avain |
 
-Yhteysmerkkijonon viimeinen osa, `SharedAccessKey`, on symmetrinen avain, jonka sekä laite että IoT Hub tuntevat. Tätä avainta ei koskaan lähetetä laitteelta pilveen tai pilvestä laitteelle. Sen sijaan sitä käytetään lähetettävien tai vastaanotettavien tietojen salaamiseen.
+Tämän yhteysmerkkijonon viimeinen osa, `SharedAccessKey`, on sekä laitteen että IoT Hubin tuntema symmetrinen avain. Tätä avainta ei koskaan lähetetä laitteesta pilveen eikä pilvestä laitteeseen. Sen sijaan sitä käytetään lähetettävien tai vastaanotettavien tietojen salaamiseen.
 
-✅ Tee kokeilu. Mitä luulet tapahtuvan, jos muutat yhteysmerkkijonon `SharedAccessKey`-osaa, kun yhdistät IoT-laitteesi? Kokeile ja katso.
+✅ Tee kokeilu. Mitä arvelet tapahtuvan, jos muutat yhteysmerkkijonon `SharedAccessKey` osaa, kun yhdistät IoT-laitteesi? Kokeile.
 
-Kun laite yrittää ensimmäisen kerran yhdistää, se lähettää jaetun pääsytunnuksen (SAS), joka koostuu IoT Hubin URL-osoitteesta, aikaleimasta, jolloin pääsytunnus vanhenee (yleensä yksi päivä nykyhetkestä), ja allekirjoituksesta. Tämä allekirjoitus koostuu URL-osoitteesta ja vanhenemisajasta, jotka on salattu yhteysmerkkijonon jaetulla pääsyavaimella.
+Kun laite yrittää muodostaa yhteyden ensimmäisen kerran, se lähettää jaetun käyttöoikeuden allekirjoituksen (SAS) tunnuksen, joka sisältää IoT Hubin URL-osoitteen, aikaleiman, joka kertoo, milloin käyttöoikeusallekirjoituksen voimassaolo päättyy (yleensä yhden päivän kuluttua nykyhetkestä), sekä allekirjoituksen. Allekirjoitus muodostuu URL-osoitteesta ja vanhenemisajasta, jotka on salattu yhteysmerkkijonon jaetulla käyttöavaimella.
 
-IoT Hub purkaa tämän allekirjoituksen jaetulla pääsyavaimella, ja jos purettu arvo vastaa URL-osoitetta ja vanhenemisaikaa, laite saa yhdistää. Se myös tarkistaa, että nykyinen aika on ennen vanhenemisaikaa, jotta haitallinen laite ei voi siepata oikean laitteen SAS-tunnusta ja käyttää sitä.
+IoT Hub purkaa tämän allekirjoituksen salauksen jaetulla käyttöavaimella. Jos purettu arvo vastaa URL-osoitetta ja vanhenemisaikaa, laite saa muodostaa yhteyden. Hub varmistaa myös, ettei nykyinen aika ole vanhenemisajan jälkeen. Näin estetään haitallista laitetta kaappaamasta oikean laitteen SAS-tunnusta ja käyttämästä sitä.
 
-Tämä on elegantti tapa varmistaa, että lähettäjä on oikea laite. Lähettämällä joitakin tunnettuja tietoja sekä salaamattomassa että salatussa muodossa palvelin voi varmistaa laitteen tarkistamalla, että kun se purkaa salatut tiedot, tulos vastaa lähetettyä salaamatonta versiota. Jos ne vastaavat, sekä lähettäjällä että vastaanottajalla on sama symmetrinen salausavain.
-💁 Koska IoT-laitteen käyttöaika vanhenee, sen täytyy tietää tarkka aika, joka yleensä haetaan [NTP](https://wikipedia.org/wiki/Network_Time_Protocol)-palvelimelta. Jos aika ei ole tarkka, yhteys epäonnistuu.
-Kun yhteys on muodostettu, kaikki IoT Hubiin laitteelta lähetetty data tai IoT Hubista laitteelle lähetetty data salataan jaettuun pääsyavaimeen perustuen.
+Tämä on näppärä tapa varmistaa, että lähettäjä on oikea laite. Kun palvelimelle lähetetään tunnettuja tietoja sekä purettuna että salattuna, palvelin voi varmistaa laitteen tarkistamalla, että salattujen tietojen salauksen purkamisen tulos vastaa lähetettyä purettua versiota. Jos ne vastaavat toisiaan, sekä lähettäjällä että vastaanottajalla on sama symmetrinen salausavain.
 
-✅ Mitä luulet tapahtuvan, jos useat laitteet jakavat saman yhteysmerkkijonon?
+> 💁 Vanhenemisajan vuoksi IoT-laitteesi on tunnettava tarkka aika, joka haetaan yleensä [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) -palvelimelta. Jos aika ei ole tarkka, yhteys epäonnistuu.
 
-> 💁 On huono tietoturvakäytäntö tallentaa tämä avain koodiin. Jos hakkeri saa lähdekoodisi haltuunsa, hän voi saada avaimen. Lisäksi koodin julkaiseminen on vaikeampaa, koska jokaiselle laitteelle tarvitaan päivitetty avain, mikä vaatii koodin uudelleenkääntämistä. On parempi ladata tämä avain laitteiston turvamoduulista - IoT-laitteessa olevasta sirusta, joka tallentaa salattuja arvoja, joita koodi voi lukea.
+Yhteyden muodostamisen jälkeen kaikki laitteesta IoT Hubiin tai IoT Hubista laitteeseen lähetettävät tiedot salataan jaetulla käyttöavaimella.
+
+✅ Mitä arvelet tapahtuvan, jos useat laitteet käyttävät samaa yhteysmerkkijonoa?
+
+> 💁 Tämän avaimen tallentaminen koodiin on huono tietoturvakäytäntö. Jos hakkeri saa lähdekoodisi, hän saa myös avaimesi. Koodin julkaiseminen on myös hankalampaa, sillä jokaiselle laitteelle pitäisi kääntää koodi uudelleen päivitettyä avainta käyttäen. Parempi ratkaisu on ladata avain laitteiston tietoturvamoduulista – IoT-laitteessa olevasta sirusta, joka tallentaa salattuja arvoja, joita koodi voi lukea.
 >
-> IoT:n oppimisen yhteydessä avaimen laittaminen koodiin, kuten teit aiemmassa oppitunnissa, on usein helpompaa, mutta sinun on varmistettava, ettei tätä avainta tallenneta julkiseen lähdekoodin hallintaan.
+> IoT:n opiskelussa avain on usein helpompi laittaa koodiin, kuten teit aiemmalla oppitunnilla, mutta sinun on varmistettava, ettei tätä avainta lisätä julkiseen lähdekoodivarastoon.
 
-Laitteilla on kaksi avainta ja kaksi vastaavaa yhteysmerkkijonoa. Tämä mahdollistaa avainten kierrätyksen - eli siirtymisen yhdestä avaimesta toiseen, jos ensimmäinen vaarantuu, ja ensimmäisen avaimen uudelleenluomisen.
+Laitteilla on kaksi avainta ja kaksi niitä vastaavaa yhteysmerkkijonoa. Näin voit kierrättää avaimia eli vaihtaa avaimesta toiseen, jos ensimmäinen vaarantuu, ja luoda ensimmäisen avaimen uudelleen.
 
-### X.509-sertifikaatit
+### X.509-varmenteet
 
-Kun käytät epäsymmetristä salausta julkisen ja yksityisen avainparin kanssa, sinun on annettava julkinen avain kaikille, jotka haluavat lähettää sinulle dataa. Ongelma on, miten avaimen vastaanottaja voi olla varma, että kyseessä on juuri sinun julkinen avain, eikä joku muu, joka teeskentelee olevansa sinä? Sen sijaan, että tarjoaisit avaimen, voit tarjota julkisen avaimen sertifikaatin sisällä, joka on luotettavan kolmannen osapuolen, nimeltään X.509-sertifikaatti, vahvistama.
+Kun käytät epäsymmetristä salausta julkisen/yksityisen avaimen parin kanssa, sinun on annettava julkinen avaimesi kaikille, jotka haluavat lähettää sinulle tietoja. Ongelmana on, miten vastaanottaja voi olla varma siitä, että saamasi avain on todella sinun julkinen avaimesi eikä jonkun muun, joka tekeytyy sinuksi? Avaimen antamisen sijaan voit antaa julkisen avaimesi varmenteen sisällä. Luotettu kolmas osapuoli on vahvistanut varmenteen, jota kutsutaan X.509-varmenteeksi.
 
-X.509-sertifikaatit ovat digitaalisia asiakirjoja, jotka sisältävät julkisen avainparin julkisen osan. Ne ovat yleensä luotettavien organisaatioiden, nimeltään [sertifikaattiviranomaiset](https://wikipedia.org/wiki/Certificate_authority) (CAs), myöntämiä ja digitaalisesti allekirjoittamia, mikä osoittaa, että avain on voimassa ja tulee sinulta. Luotat sertifikaattiin ja siihen, että julkinen avain on peräisin siitä, keneltä sertifikaatti väittää sen olevan, koska luotat CA:han, samalla tavalla kuin luottaisit passiin tai ajokorttiin, koska luotat sen myöntäneeseen maahan. Sertifikaatit maksavat rahaa, joten voit myös "itse allekirjoittaa", eli luoda sertifikaatin itse ja allekirjoittaa sen itse testitarkoituksiin.
+X.509-varmenteet ovat digitaalisia asiakirjoja, jotka sisältävät julkisen/yksityisen avainparin julkisen avaimen osan. Niitä myöntää yleensä jokin useista luotetuista organisaatioista, joita kutsutaan [varmenteiden myöntäjiksi](https://wikipedia.org/wiki/Certificate_authority) (CA:iksi), ja CA allekirjoittaa ne digitaalisesti osoittaakseen, että avain on kelvollinen ja peräisin sinulta. Luotat varmenteeseen ja siihen, että julkinen avain kuuluu sille, jonka varmenne ilmoittaa sen omistajaksi, koska luotat CA:han – samalla tavoin kuin luottaisit passiin tai ajokorttiin, koska luotat sen myöntäneeseen maahan. Varmenteet maksavat, joten voit myös allekirjoittaa varmenteen itse eli luoda itse allekirjoittamasi varmenteen testaustarkoituksiin.
 
-> 💁 Itse allekirjoitettua sertifikaattia ei koskaan tulisi käyttää tuotantoversiossa.
+> 💁 Itse allekirjoitettua varmennetta ei pidä koskaan käyttää tuotantoversiossa.
 
-Näissä sertifikaateissa on useita kenttiä, mukaan lukien keneltä julkinen avain on peräisin, CA:n tiedot, joka on myöntänyt sen, kuinka kauan se on voimassa, ja itse julkinen avain. Ennen sertifikaatin käyttöä on hyvä käytäntö varmistaa sen aitous tarkistamalla, että alkuperäinen CA on allekirjoittanut sen.
+Varmenteissa on useita kenttiä, kuten julkisen avaimen omistaja, varmenteen myöntäneen CA:n tiedot, varmenteen voimassaoloaika ja itse julkinen avain. Ennen varmenteen käyttöä se kannattaa tarkistaa varmistamalla, että alkuperäinen CA on allekirjoittanut sen.
 
-✅ Voit lukea täydellisen luettelon sertifikaatin kentistä [Microsoftin X.509-julkisten avainsertifikaattien opetusohjelmasta](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ Voit lukea täydellisen luettelon varmenteen kentistä [Microsoftin X.509-julkisen avaimen varmenteita käsittelevä opas](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Kun käytät X.509-sertifikaatteja, sekä lähettäjällä että vastaanottajalla on omat julkiset ja yksityiset avaimensa, sekä X.509-sertifikaatit, jotka sisältävät julkisen avaimen. He vaihtavat X.509-sertifikaatteja jollain tavalla, käyttäen toistensa julkisia avaimia salatakseen lähettämänsä datan ja omia yksityisiä avaimiaan purkaakseen vastaanottamansa datan.
+X.509-varmenteita käytettäessä sekä lähettäjällä että vastaanottajalla on omat julkiset ja yksityiset avaimensa sekä X.509-varmenteet, jotka sisältävät julkisen avaimen. Osapuolet vaihtavat X.509-varmenteita jollakin tavalla ja käyttävät toistensa julkisia avaimia lähettämiensä tietojen salaamiseen sekä omaa yksityistä avaintaan vastaanottamiensa tietojen purkamiseen.
 
-![Sen sijaan, että jakaisit julkisen avaimen, voit jakaa sertifikaatin. Sertifikaatin käyttäjä voi varmistaa, että se tulee sinulta tarkistamalla sertifikaattiviranomaiselta, joka on allekirjoittanut sen.](../../../../../translated_images/fi/send-message-certificate.9cc576ac1e46b76e.webp)
+![Julkisen avaimen jakamisen sijaan voit jakaa varmenteen. Varmenteen käyttäjä voi tarkistaa varmenteen allekirjoittaneelta varmenteen myöntäjältä, että varmenne on peräisin sinulta.](../../../../../translated_images/fi/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Yksi suuri etu X.509-sertifikaattien käytössä on, että niitä voidaan jakaa laitteiden välillä. Voit luoda yhden sertifikaatin, ladata sen IoT Hubiin ja käyttää sitä kaikille laitteillesi. Jokaisen laitteen tarvitsee vain tietää yksityinen avain purkaakseen IoT Hubista vastaanottamansa viestit.
+X.509-varmenteiden yksi merkittävä etu on se, että niitä voidaan jakaa laitteiden kesken. Voit luoda yhden varmenteen, ladata sen IoT Hubiin ja käyttää sitä kaikissa laitteissasi. Kunkin laitteen tarvitsee sitten tietää vain yksityinen avain, jolla se purkaa IoT Hubilta vastaanottamansa viestit.
 
-Laitteen käyttämä sertifikaatti viestien salaamiseen, jotka se lähettää IoT Hubiin, on Microsoftin julkaisema. Se on sama sertifikaatti, jota monet Azure-palvelut käyttävät, ja se on joskus sisäänrakennettu SDK:ihin.
+Microsoft julkaisee varmenteen, jota laitteesi käyttää IoT Hubiin lähettämiensä viestien salaamiseen. Se on sama varmenne, jota monet Azure-palvelut käyttävät, ja se on joskus sisällytetty SDK:ihin.
 
-> 💁 Muista, että julkinen avain on juuri sitä - julkinen. Azure-julkista avainta voidaan käyttää vain Azureen lähetettävän datan salaamiseen, ei sen purkamiseen, joten sitä voidaan jakaa kaikkialla, myös lähdekoodissa. Esimerkiksi voit nähdä sen [Azure IoT C SDK:n lähdekoodissa](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
+> 💁 Muista, että julkinen avain on nimensä mukaisesti julkinen. Azuren julkista avainta voi käyttää vain Azureen lähetettävien tietojen salaamiseen, ei niiden purkamiseen, joten sitä voidaan jakaa kaikkialla, myös lähdekoodissa. Voit esimerkiksi nähdä sen [Azure IoT C SDK:n lähdekoodissa](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ X.509-sertifikaateissa on paljon ammattikieltä. Voit lukea joidenkin termien määritelmät [Microsoftin X.509-sertifikaattien ammattikielen oppaasta](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn).
+✅ X.509-varmenteisiin liittyy paljon ammattisanastoa. Joidenkin vastaan tulevien termien määritelmät löytyvät oppaasta [X.509-varmenteiden ammattisanastoa selkokielellä](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## Luo ja käytä X.509-sertifikaattia
+## Luo ja käytä X.509-varmennetta
 
-X.509-sertifikaatin luomisen vaiheet ovat:
+X.509-varmenteen luomisen vaiheet ovat seuraavat:
 
-1. Luo julkisen ja yksityisen avaimen pari. Yksi yleisimmin käytetyistä algoritmeista julkisen ja yksityisen avainparin luomiseen on nimeltään [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
+1. Luo julkisen/yksityisen avaimen pari. Yksi yleisimmin käytetyistä algoritmeista julkisen/yksityisen avaimen parin luomiseen on nimeltään [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Lähetä julkinen avain ja siihen liittyvät tiedot allekirjoitettavaksi, joko CA:lle tai itse allekirjoittamalla.
+1. Lähetä julkinen avain ja siihen liittyvät tiedot allekirjoitettavaksi joko CA:lle tai allekirjoita se itse
 
-Azure CLI:ssä on komentoja uuden laitteen identiteetin luomiseen IoT Hubissa, julkisen ja yksityisen avainparin automaattiseen luomiseen ja itse allekirjoitetun sertifikaatin luomiseen.
+Azure CLI sisältää komennot uuden laiteidentiteetin luomiseen IoT Hubissa sekä julkisen/yksityisen avainparin automaattiseen luomiseen ja itse allekirjoitetun varmenteen luomiseen.
 
-> 💁 Jos haluat nähdä vaiheet yksityiskohtaisesti sen sijaan, että käyttäisit Azure CLI:tä, löydät ne [Microsoft IoT Hub -dokumentaation OpenSSL:n käyttöoppaasta itse allekirjoitettujen sertifikaattien luomiseen](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Jos haluat nähdä vaiheet yksityiskohtaisesti Azure CLI:n käytön sijaan, löydät ne oppaasta [Itse allekirjoitettujen varmenteiden luominen OpenSSL:llä Microsoftin IoT Hub -dokumentaatiossa](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Tehtävä - luo laitteen identiteetti X.509-sertifikaatin avulla
+### Tehtävä – luo laiteidentiteetti X.509-varmenteen avulla
 
-1. Suorita seuraava komento rekisteröidäksesi uuden laitteen identiteetin, joka luo automaattisesti avaimet ja sertifikaatit:
+1. Rekisteröi uusi laiteidentiteetti suorittamalla seuraava komento. Komento luo avaimet ja varmenteet automaattisesti:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -189,42 +191,42 @@ Azure CLI:ssä on komentoja uuden laitteen identiteetin luomiseen IoT Hubissa, j
                                       --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubille antamallasi nimellä.
+    Korvaa `<hub_name>` arvolla, jota käytit IoT Hubisi nimenä.
 
-    Tämä luo laitteen, jonka tunnus on `soil-moisture-sensor-x509`, erottamaan sen identiteetistä, jonka loit edellisessä oppitunnissa. Tämä komento luo myös kaksi tiedostoa nykyiseen hakemistoon:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - tämä tiedosto sisältää laitteen yksityisen avaimen.
-    * `soil-moisture-sensor-x509-cert.pem` - tämä on laitteen X.509-sertifikaattitiedosto.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Pidä nämä tiedostot turvassa! Yksityistä avaintiedostoa ei tulisi tallentaa julkiseen lähdekoodin hallintaan.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Tehtävä - käytä X.509-sertifikaattia laitteen koodissa
+### Tehtävä – käytä X.509-varmennetta laitteesi koodissa
 
-Käy läpi asiaankuuluva opas IoT-laitteen yhdistämiseksi pilveen X.509-sertifikaatin avulla:
+Seuraa sopivaa opasta ja yhdistä IoT-laitteesi pilveen X.509-varmenteen avulla:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Yksikorttitietokone - Raspberry Pi/virtuaalinen IoT-laite](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Yksikorttitietokone – Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Haaste
 
-Azure-palveluiden, kuten resurssiryhmien ja IoT Hubien, luomiseen, hallintaan ja poistamiseen on useita tapoja. Yksi tapa on [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) - verkkopohjainen käyttöliittymä, joka tarjoaa graafisen käyttöliittymän Azure-palveluiden hallintaan.
+Azure-palveluita, kuten resurssiryhmiä ja IoT Hubeja, voi luoda, hallita ja poistaa monella tavalla. Yksi tapa on käyttää palvelua [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – verkkopohjaista käyttöliittymää, jonka graafisilla työkaluilla voit hallita Azure-palveluitasi.
 
-Siirry [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) ja tutki portaalia. Katso, voitko luoda IoT Hubin portaalin avulla ja poistaa sen.
+Siirry osoitteeseen [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) ja tutustu portaaliin. Kokeile, pystytkö luomaan IoT Hubin portaalissa ja poistamaan sen sitten.
 
-**Vinkki** - kun luot palveluita portaalin kautta, sinun ei tarvitse luoda resurssiryhmää etukäteen, vaan se voidaan luoda palvelua luodessa. Varmista, että poistat sen, kun olet valmis!
+**Vihje** – kun luot palveluita portaalissa, sinun ei tarvitse luoda resurssiryhmää etukäteen, vaan voit luoda sen palvelua luodessasi. Muista poistaa se, kun olet valmis.!
 
-Voit löytää runsaasti dokumentaatiota, opetusohjelmia ja oppaita Azure-portaalista [Azure-portaalin dokumentaatiosta](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Azure Portalia koskevaa dokumentaatiota, oppaita ja ohjeita löytyy runsaasti [Azure Portalin dokumentaatiosta](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Oppitunnin jälkeinen kysely
+## Oppitunnin jälkeinen tietovisa
 
-[Oppitunnin jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue kryptografian historiaa [Wikipedia-sivulta kryptografian historia](https://wikipedia.org/wiki/History_of_cryptography).
-* Lue X.509-sertifikaateista [Wikipedia-sivulta X.509](https://wikipedia.org/wiki/X.509).
+* Lue kryptografian historiasta sivulta [Kryptografian historia Wikipediassa](https://wikipedia.org/wiki/History_of_cryptography).
+* Lue X.509-varmenteista sivulta [X.509 Wikipediassa](https://wikipedia.org/wiki/X.509).
 
 ## Tehtävä
 
@@ -232,5 +234,7 @@ Voit löytää runsaasti dokumentaatiota, opetusohjelmia ja oppaita Azure-portaa
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

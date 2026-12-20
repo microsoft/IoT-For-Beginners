@@ -1,207 +1,211 @@
 # Urmărirea locației
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-11.9fddbac4b664c6d5.webp)
+![O prezentare generală a lecției sub formă de schiță](../../../../../translated_images/ro/lesson-11.9fddbac4b664c6d5.webp)
 
 > Schiță realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
-## Chestionar înainte de lecție
+## Test înainte de lecție
 
-[Chestionar înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Introducere
 
-Procesul principal de a aduce alimentele de la fermier la consumator implică încărcarea cutiilor cu produse pe camioane, nave, avioane sau alte vehicule comerciale de transport și livrarea alimentelor undeva - fie direct la un client, fie la un centru sau depozit central pentru procesare. Întregul proces de la fermă la consumator face parte dintr-un proces numit *lanț de aprovizionare*. Videoclipul de mai jos, realizat de Școala de Afaceri W. P. Carey a Universității de Stat din Arizona, explică mai detaliat conceptul de lanț de aprovizionare și modul în care este gestionat.
+Procesul principal prin care alimentele ajung de la fermier la consumator presupune încărcarea lăzilor cu produse agricole în camioane, nave, avioane sau alte vehicule comerciale de transport și livrarea alimentelor undeva — fie direct unui client, fie într-un depozit central pentru procesare. Întregul proces, de la fermă până la consumator, face parte dintr-un proces numit *lanț de aprovizionare*. Videoclipul de mai jos, realizat de W. P. Carey School of Business de la Arizona State University, prezintă mai detaliat conceptul de lanț de aprovizionare și modul în care acesta este gestionat.
 
-[![Ce este managementul lanțului de aprovizionare? Un videoclip de la Școala de Afaceri W. P. Carey a Universității de Stat din Arizona](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Ce este gestionarea lanțului de aprovizionare? Un videoclip de la W. P. Carey School of Business de la Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
 > 🎥 Faceți clic pe imaginea de mai sus pentru a viziona un videoclip
 
-Adăugarea dispozitivelor IoT poate îmbunătăți semnificativ lanțul de aprovizionare, permițându-vă să gestionați locația articolelor, să planificați mai bine transportul și manipularea mărfurilor și să răspundeți mai rapid la probleme.
+Adăugarea dispozitivelor IoT poate îmbunătăți considerabil lanțul de aprovizionare, permițându-vă să gestionați locația articolelor, să planificați mai bine transportul și manipularea mărfurilor și să reacționați mai rapid la probleme.
 
-Când gestionați o flotă de vehicule, cum ar fi camioane, este util să știți unde se află fiecare vehicul la un moment dat. Vehiculele pot fi echipate cu senzori GPS care trimit locația lor către sistemele IoT, permițând proprietarilor să le localizeze, să vadă traseul parcurs și să știe când vor ajunge la destinație. Majoritatea vehiculelor operează în afara acoperirii WiFi, așa că folosesc rețele celulare pentru a trimite acest tip de date. Uneori, senzorul GPS este integrat în dispozitive IoT mai complexe, cum ar fi jurnalele electronice. Aceste dispozitive urmăresc cât timp a fost un camion în tranzit pentru a se asigura că șoferii respectă legile locale privind orele de lucru.
+Atunci când gestionați o flotă de vehicule, precum camioanele, este util să știți unde se află fiecare vehicul la un moment dat. Vehiculele pot fi echipate cu senzori GPS care transmit locația către sistemele IoT, permițând proprietarilor să le localizeze cu precizie, să vadă traseul parcurs și să știe când vor ajunge la destinație. Majoritatea vehiculelor circulă în afara ariei de acoperire Wi-Fi, așa că folosesc rețele celulare pentru a trimite acest tip de date. Uneori, senzorul GPS este încorporat în dispozitive IoT mai complexe, cum ar fi registrele electronice de bord. Aceste dispozitive urmăresc timpul de deplasare al unui camion pentru a se asigura că șoferii respectă legislația locală privind programul de lucru.
 
-În această lecție veți învăța cum să urmăriți locația unui vehicul folosind un senzor GPS (Global Positioning System).
+În această lecție veți învăța cum să urmăriți locația unui vehicul folosind un senzor de poziționare globală (GPS) .
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Vehicule conectate](../../../../../3-transport/lessons/1-location-tracking)
-* [Coordonate geospațiale](../../../../../3-transport/lessons/1-location-tracking)
-* [Sisteme de poziționare globală (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Citirea datelor de la senzorul GPS](../../../../../3-transport/lessons/1-location-tracking)
-* [Date GPS NMEA](../../../../../3-transport/lessons/1-location-tracking)
-* [Decodarea datelor de la senzorul GPS](../../../../../3-transport/lessons/1-location-tracking)
+* [Vehicule conectate](#connected-vehicles)
+* [Coordonate geospațiale](#geospatial-coordinates)
+* [Sisteme de poziționare globală (GPS)](#global-positioning-systems-gps)
+* [Citirea datelor senzorului GPS](#read-gps-sensor-data)
+* [Date GPS NMEA](#nmea-gps-data)
+* [Decodificarea datelor senzorului GPS](#decode-gps-sensor-data)
 
 ## Vehicule conectate
 
-IoT transformă modul în care sunt transportate mărfurile prin crearea de flote de *vehicule conectate*. Aceste vehicule sunt conectate la sisteme IT centrale care raportează informații despre locația lor și alte date de la senzori. A avea o flotă de vehicule conectate oferă o gamă largă de beneficii:
+IoT transformă modul în care sunt transportate mărfurile prin crearea unor flote de *vehicule conectate*. Aceste vehicule sunt conectate la sisteme IT centrale, cărora le transmit informații despre locația lor și alte date provenite de la senzori. O flotă de vehicule conectate oferă numeroase beneficii:
 
-* Urmărirea locației - puteți localiza un vehicul în orice moment, permițându-vă să:
+* Urmărirea locației — puteți localiza cu precizie un vehicul în orice moment, ceea ce vă permite să:
 
-  * Primiți alerte când un vehicul este pe cale să ajungă la destinație pentru a pregăti echipa de descărcare
+  * Primiți alerte când un vehicul este pe cale să ajungă la destinație, astfel încât să pregătiți o echipă pentru descărcare
   * Localizați vehiculele furate
-  * Combinați datele despre locație și traseu cu problemele de trafic pentru a redirecționa vehiculele în timpul călătoriei
-  * Respectați reglementările fiscale. Unele țări taxează vehiculele pentru kilometrajul parcurs pe drumurile publice (cum ar fi [RUC din Noua Zeelandă](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), astfel încât să știți când un vehicul este pe drumuri publice versus drumuri private face mai ușoară calcularea taxelor datorate.
+  * Combinați datele despre locație și traseu cu informațiile despre trafic pentru a redirecționa vehiculele în timpul călătoriei
+  * Respectați obligațiile fiscale. Unele țări taxează vehiculele în funcție de numărul de kilometri parcurși pe drumurile publice (cum ar fi [sistemul RUC din Noua Zeelandă](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), așa că, dacă știți când se află vehiculul pe drumuri publice și când pe drumuri private, puteți calcula mai ușor taxele datorate.
   * Știți unde să trimiteți echipele de întreținere în cazul unei defecțiuni
 
-* Telemetria șoferului - asigurarea că șoferii respectă limitele de viteză, iau curbele la viteze adecvate, frânează devreme și eficient și conduc în siguranță. Vehiculele conectate pot avea, de asemenea, camere pentru a înregistra incidente. Acest lucru poate fi legat de asigurare, oferind tarife reduse pentru șoferii buni.
+* Telemetria șoferului — posibilitatea de a vă asigura că șoferii respectă limitele de viteză, iau virajele la viteze adecvate, frânează din timp și eficient și conduc în siguranță. Vehiculele conectate pot avea și camere pentru înregistrarea incidentelor. Acest lucru poate fi asociat cu asigurarea, oferind tarife reduse șoferilor buni.
 
-* Respectarea orelor de lucru ale șoferilor - asigurarea că șoferii conduc doar în orele legale permise, pe baza momentelor în care pornesc și opresc motorul.
+* Respectarea programului de lucru al șoferilor — asigurarea faptului că șoferii conduc numai în intervalul permis de lege, pe baza orelor la care pornesc și opresc motorul.
 
-Aceste beneficii pot fi combinate - de exemplu, combinarea respectării orelor de lucru ale șoferilor cu urmărirea locației pentru a redirecționa șoferii dacă nu pot ajunge la destinație în orele permise de condus. Acestea pot fi, de asemenea, combinate cu alte date specifice vehiculului, cum ar fi datele despre temperatură din camioanele cu temperatură controlată, permițând redirecționarea vehiculelor dacă traseul actual ar însemna că mărfurile nu pot fi păstrate la temperatura necesară.
+Aceste beneficii pot fi combinate — de exemplu, respectarea programului de lucru al șoferilor poate fi combinată cu urmărirea locației pentru a-i redirecționa dacă nu pot ajunge la destinație în intervalul de conducere permis. Acestea pot fi combinate și cu alte date de telemetrie specifice vehiculului, precum temperatura măsurată în camioanele cu temperatură controlată, pentru a redirecționa vehiculele dacă traseul actual ar împiedica păstrarea mărfurilor la temperatura necesară.
 
-> 🎓 Logistica este procesul de transport al mărfurilor dintr-un loc în altul, cum ar fi de la o fermă la un supermarket prin unul sau mai multe depozite. Un fermier împachetează cutii cu roșii care sunt încărcate pe un camion, livrate la un depozit central și apoi puse pe un al doilea camion care poate conține un amestec de diferite tipuri de produse care sunt apoi livrate la un supermarket.
+> 🎓 Logistica este procesul de transportare a mărfurilor dintr-un loc în altul, de exemplu de la o fermă la un supermarket, trecând prin unul sau mai multe depozite. Un fermier ambalează lăzi cu roșii, care sunt încărcate într-un camion și livrate la un depozit central, apoi sunt puse într-un al doilea camion, care poate conține un amestec de diferite tipuri de produse, iar acestea sunt livrate apoi unui supermarket.
 
-Componenta de bază a urmăririi vehiculelor este GPS - senzori care pot localiza poziția lor oriunde pe Pământ. În această lecție veți învăța cum să utilizați un senzor GPS, începând cu învățarea modului de a defini o locație pe Pământ.
+Componenta esențială a urmăririi vehiculelor este GPS-ul — senzori care le pot determina locația oriunde pe Pământ. În această lecție veți învăța cum să folosiți un senzor GPS, începând cu modul de definire a unei locații pe Pământ.
 
 ## Coordonate geospațiale
 
-Coordonatele geospațiale sunt utilizate pentru a defini puncte pe suprafața Pământului, similar cu modul în care coordonatele pot fi utilizate pentru a desena un pixel pe un ecran de computer sau pentru a poziționa cusături într-o broderie. Pentru un singur punct, aveți o pereche de coordonate. De exemplu, campusul Microsoft din Redmond, Washington, SUA este situat la 47.6423109, -122.1390293.
+Coordonatele geospațiale sunt folosite pentru a defini puncte de pe suprafața Pământului, la fel cum coordonatele pot fi folosite pentru a desena un pixel pe ecranul unui computer sau pentru a poziționa cusături în broderia în cruciuliță. Pentru un singur punct, există o pereche de coordonate. De exemplu, campusul Microsoft din Redmond, Washington, SUA, se află la coordonatele 47.6423109, -122.1390293.
 
 ### Latitudine și longitudine
 
-Pământul este o sferă - un cerc tridimensional. Din acest motiv, punctele sunt definite prin împărțirea acestuia în 360 de grade, la fel ca geometria cercurilor. Latitudinea măsoară numărul de grade de la nord la sud, iar longitudinea măsoară numărul de grade de la est la vest.
+Pământul este o sferă — un cerc tridimensional. Din acest motiv, punctele sunt definite prin împărțirea sa în 360 de grade, la fel ca în geometria cercurilor. Latitudinea măsoară numărul de grade de la nord la sud, iar longitudinea măsoară numărul de grade de la est la vest.
 
-> 💁 Nimeni nu știe cu adevărat motivul original pentru care cercurile sunt împărțite în 360 de grade. [Pagina despre grad (unghi) pe Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) acoperă câteva dintre motivele posibile.
+> 💁 Nimeni nu știe cu adevărat motivul inițial pentru care cercurile sunt împărțite în 360 de grade. Pagina de pe Wikipedia despre [unghiul (în grade) acoperă](https://wikipedia.org/wiki/Degree_(angle)) câteva dintre posibilele explicații.
 
-![Linii de latitudine de la 90° la Polul Nord, 45° la jumătatea distanței dintre Polul Nord și ecuator, 0° la ecuator, -45° la jumătatea distanței dintre ecuator și Polul Sud, și -90° la Polul Sud](../../../../../translated_images/ro/latitude-lines.11d8d91dfb2014a5.webp)
+![Linii de latitudine de la 90° la Polul Nord, 45° la jumătatea distanței dintre Polul Nord și Ecuator, 0° la Ecuator, -45° la jumătatea distanței dintre Ecuator și Polul Sud și -90° la Polul Sud](../../../../../translated_images/ro/latitude-lines.11d8d91dfb2014a5.webp)
 
-Latitudinea este măsurată folosind linii care înconjoară Pământul și sunt paralele cu ecuatorul, împărțind emisferele nordică și sudică în câte 90° fiecare. Ecuatorul este la 0°, Polul Nord este la 90°, cunoscut și ca 90° Nord, iar Polul Sud este la -90°, sau 90° Sud.
+Latitudinea se măsoară folosind linii care înconjoară Pământul și sunt paralele cu Ecuatorul, împărțind emisferele nordică și sudică în câte 90°. Ecuatorul se află la 0°, Polul Nord la 90°, cunoscut și ca 90° Nord, iar Polul Sud la -90°, sau 90° Sud.
 
-Longitudinea este măsurată ca numărul de grade măsurate spre est și vest. Originea longitudinii la 0° se numește *Meridianul Primar* și a fost definită în 1884 ca o linie de la Polul Nord la Polul Sud care trece prin [Observatorul Regal Britanic din Greenwich, Anglia](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Longitudinea se măsoară ca numărul de grade spre est și spre vest. Originea de 0° a longitudinii se numește *Meridianul Greenwich*, și a fost definită în 1884 ca o linie de la Polul Nord la Polul Sud, care trece prin [Observatorul Regal din Greenwich, Anglia](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Linii de longitudine care merg de la -180° la vest de Meridianul Primar, la 0° pe Meridianul Primar, la 180° est de Meridianul Primar](../../../../../translated_images/ro/longitude-meridians.ab4ef1c91c064586.webp)
+![Linii de longitudine de la -180° la vest de meridianul Greenwich, la 0° pe meridianul Greenwich și până la 180° la est de meridianul Greenwich](../../../../../translated_images/ro/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Un meridian este o linie imaginară dreaptă care merge de la Polul Nord la Polul Sud, formând un semicerc.
+> 🎓 Un meridian este o linie dreaptă imaginară care se întinde de la Polul Nord la Polul Sud, formând un semicerc.
 
-Pentru a măsura longitudinea unui punct, măsurați numărul de grade în jurul ecuatorului de la Meridianul Primar la un meridian care trece prin acel punct. Longitudinea variază de la -180°, sau 180° Vest, prin 0° la Meridianul Primar, până la 180°, sau 180° Est. 180° și -180° se referă la același punct, antimeridianul sau meridianul 180. Acesta este un meridian pe partea opusă a Pământului față de Meridianul Primar.
+Pentru a măsura longitudinea unui punct, se măsoară numărul de grade de-a lungul Ecuatorului, de la meridianul Greenwich până la meridianul care trece prin acel punct. Longitudinea variază de la -180°, sau 180° Vest, trece prin 0° la meridianul Greenwich și ajunge la 180°, sau 180° Est. 180° și -180° se referă la același punct, antimeridianul sau meridianul de 180°. Acesta este un meridian aflat pe partea opusă a Pământului față de meridianul Greenwich.
 
-> 💁 Antimeridianul nu trebuie confundat cu Linia Internațională a Datei, care este aproximativ în aceeași poziție, dar nu este o linie dreaptă și variază pentru a se potrivi cu granițele geopolitice.
+> 💁 Antimeridianul nu trebuie confundat cu Linia internațională a datei, care se află aproximativ în aceeași poziție, dar nu este o linie dreaptă și își modifică traseul pentru a urma granițele geopolitice.
 
-✅ Faceți câteva cercetări: Încercați să găsiți latitudinea și longitudinea locației dvs. actuale.
+✅ Documentați-vă: încercați să găsiți latitudinea și longitudinea locației dumneavoastră actuale.
 
-### Grade, minute și secunde vs grade zecimale
+### Grade, minute și secunde versus grade zecimale
 
-În mod tradițional, măsurătorile gradelor de latitudine și longitudine erau realizate folosind numerotarea sexagesimală, sau baza-60, un sistem de numerotare folosit de babilonienii antici care au realizat primele măsurători și înregistrări ale timpului și distanței. Probabil folosiți sexagesimalul în fiecare zi fără să vă dați seama - împărțind orele în 60 de minute și minutele în 60 de secunde.
+În mod tradițional, măsurătorile latitudinii și longitudinii se făceau folosind sistemul sexagesimal, sau baza 60, un sistem de numerație folosit de vechii babilonieni, care au efectuat primele măsurători și înregistrări ale timpului și distanței. Probabil folosiți sistemul sexagesimal în fiecare zi fără să vă dați seama — împărțind orele în 60 de minute și minutele în 60 de secunde.
 
-Longitudinea și latitudinea sunt măsurate în grade, minute și secunde, unde un minut reprezintă 1/60 dintr-un grad, iar o secundă reprezintă 1/60 dintr-un minut.
+Longitudinea și latitudinea se măsoară în grade, minute și secunde, o minută fiind 1/60 dintr-un grad, iar o secundă fiind 1/60 dintr-o minută.
 
-De exemplu, la ecuator:
+De exemplu, la Ecuator:
 
-* 1° de latitudine este **111,3 kilometri**
-* 1 minut de latitudine este 111,3/60 = **1,855 kilometri**
-* 1 secundă de latitudine este 1,855/60 = **0,031 kilometri**
+* 1° de latitudine este egal cu **111,3 kilometri**
+* 1 minut de latitudine este egal cu 111,3/60 = **1,855 kilometri**
+* 1 secundă de latitudine este egală cu 1,855/60 = **0,031 kilometri**
 
-Simbolul pentru un minut este o apostrofă, iar pentru o secundă sunt două apostrofe. De exemplu, 2 grade, 17 minute și 43 de secunde ar fi scris ca 2°17'43". Părțile de secundă sunt date ca zecimale, de exemplu o jumătate de secundă este 0°0'0.5".
+Simbolul pentru minut este apostroful, iar cel pentru secundă este ghilimeaua. De exemplu, 2 grade, 17 minute și 43 de secunde se scriu 2°17'43". Fracțiunile de secundă se exprimă ca zecimale; de exemplu, o jumătate de secundă este 0°0'0.5".
 
-Calculatoarele nu funcționează în baza-60, așa că aceste coordonate sunt date ca grade zecimale atunci când se utilizează date GPS în majoritatea sistemelor informatice. De exemplu, 2°17'43" este 2.295277. Simbolul gradului este de obicei omis.
+Calculatoarele nu lucrează în baza 60, așa că, atunci când se folosesc date GPS în majoritatea sistemelor informatice, coordonatele sunt exprimate în grade zecimale. De exemplu, 2°17'43" înseamnă 2,295277. Simbolul gradului este de obicei omis.
 
-Coordonatele pentru un punct sunt întotdeauna date ca `latitudine, longitudine`, astfel încât exemplul anterior al campusului Microsoft la 47.6423109,-122.117198 are:
+Coordonatele unui punct sunt întotdeauna exprimate ca `latitude, longitude`, așadar, exemplul anterior al campusului Microsoft, la 47.6423109,-122.117198, are:
 
-* O latitudine de 47.6423109 (47.6423109 grade nord de ecuator)
-* O longitudine de -122.1390293 (122.1390293 grade vest de Meridianul Primar).
+* O latitudine de 47.6423109 (47.6423109 grade la nord de Ecuator)
+* O longitudine de -122.1390293 (122.1390293 grade la vest de meridianul Greenwich).
 
 ![Campusul Microsoft la 47.6423109,-122.117198](../../../../../translated_images/ro/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Sisteme de poziționare globală (GPS)
 
-Sistemele GPS utilizează mai mulți sateliți care orbitează Pământul pentru a localiza poziția dvs. Probabil ați folosit sisteme GPS fără să știți - pentru a vă găsi locația pe o aplicație de hărți de pe telefon, cum ar fi Apple Maps sau Google Maps, pentru a vedea unde se află mașina dvs. într-o aplicație de ride-hailing, cum ar fi Uber sau Lyft, sau când utilizați navigația prin satelit (sat-nav) în mașină.
+Sistemele GPS folosesc mai mulți sateliți care orbitează în jurul Pământului pentru a vă localiza poziția. Probabil ați folosit sisteme GPS fără să vă dați seama — pentru a vă găsi locația într-o aplicație de hărți de pe telefon, precum Apple Maps sau Google Maps, pentru a vedea unde se află mașina comandată printr-o aplicație precum Uber sau Lyft ori când folosiți navigația prin satelit (GPS) din mașina dumneavoastră.
 
-> 🎓 Sateliții din "navigația prin satelit" sunt sateliți GPS!
+> 🎓 Sateliții din sistemele de navigație prin satelit sunt sateliți GPS!
 
-Sistemele GPS funcționează având un număr de sateliți care trimit un semnal cu poziția curentă a fiecărui satelit și un marcaj temporal precis. Aceste semnale sunt transmise prin unde radio și sunt detectate de o antenă din senzorul GPS. Un senzor GPS detectează aceste semnale și, folosind timpul curent, măsoară cât a durat ca semnalul să ajungă de la satelit la senzor. Deoarece viteza undelor radio este constantă, senzorul GPS poate utiliza marcajul temporal trimis pentru a calcula cât de departe este senzorul de satelit. Combinând datele de la cel puțin 3 sateliți cu pozițiile trimise, senzorul GPS poate determina locația sa pe Pământ.
+Sistemele GPS funcționează cu ajutorul unui număr de sateliți care transmit un semnal cu poziția curentă a fiecăruia și o marcă temporală precisă. Aceste semnale sunt transmise prin unde radio și sunt recepționate de o antenă din senzorul GPS. Senzorul GPS detectează aceste semnale și, folosind ora curentă, măsoară cât timp a durat până când semnalul a ajuns de la satelit la senzor. Deoarece viteza undelor radio este constantă, senzorul GPS poate folosi marca temporală transmisă pentru a calcula cât de departe se află de satelit. Combinând pozițiile transmise de cel puțin 3 sateliți cu datele primite, senzorul GPS își poate determina cu precizie locația pe Pământ.
 
-> 💁 Senzorii GPS au nevoie de antene pentru a detecta undele radio. Antenele integrate în camioane și mașini cu GPS la bord sunt poziționate pentru a obține un semnal bun, de obicei pe parbriz sau pe acoperiș. Dacă utilizați un sistem GPS separat, cum ar fi un smartphone sau un dispozitiv IoT, trebuie să vă asigurați că antena integrată în sistemul GPS sau telefon are o vedere clară a cerului, cum ar fi montarea pe parbriz.
+> 💁 Senzorii GPS au nevoie de antene pentru a detecta undele radio. Antenele încorporate în camioanele și mașinile cu GPS de bord sunt poziționate astfel încât să recepționeze un semnal bun, de obicei pe parbriz sau pe acoperiș. Dacă folosiți un sistem GPS separat, precum un smartphone sau un dispozitiv IoT, asigurați-vă că antena încorporată în sistemul GPS sau în telefon are o vedere neobstrucționată spre cer, de exemplu dacă este montată pe parbriz.
 
-![Prin cunoașterea distanței de la senzor la mai mulți sateliți, locația poate fi calculată](../../../../../translated_images/ro/gps-satellites.04acf1148fe25fbf.webp)
+![Cunoscând distanța dintre senzor și mai mulți sateliți, locația poate fi calculată](../../../../../translated_images/ro/gps-satellites.04acf1148fe25fbf.webp)
 
-Sateliții GPS orbitează Pământul, nefiind într-un punct fix deasupra senzorului, astfel încât datele despre locație includ altitudinea deasupra nivelului mării, precum și latitudinea și longitudinea.
+Sateliții GPS orbitează în jurul Pământului și nu se află într-un punct fix deasupra senzorului, așa că datele de localizare includ altitudinea deasupra nivelului mării, precum și latitudinea și longitudinea.
 
-GPS-ul avea anterior limitări de precizie impuse de armata SUA, limitând precizia la aproximativ 5 metri. Această limitare a fost eliminată în 2000, permițând o precizie de 30 de centimetri. Obținerea acestei precizii nu este întotdeauna posibilă din cauza interferențelor cu semnalele.
+GPS-ul avea odinioară limitări ale preciziei impuse de armata SUA, care restrângeau precizia la aproximativ 5 metri. Această limitare a fost eliminată în 2000, permițând o precizie de 30 de centimetri. Nu este întotdeauna posibil să se obțină această precizie din cauza interferențelor cu semnalele.
 
-✅ Dacă aveți un smartphone, deschideți aplicația de hărți și vedeți cât de precisă este locația dvs. Este posibil să dureze puțin timp pentru ca telefonul dvs. să detecteze mai mulți sateliți pentru a obține o locație mai precisă.
-💁 Sateliții conțin ceasuri atomice extrem de precise, dar acestea se abat cu 38 de microsecunde (0,0000038 secunde) pe zi comparativ cu ceasurile atomice de pe Pământ, din cauza încetinirii timpului pe măsură ce viteza crește, așa cum a fost prezis de teoriile relativității speciale și generale ale lui Einstein - sateliții se deplasează mai repede decât rotația Pământului. Această abatere a fost folosită pentru a demonstra predicțiile relativității speciale și generale și trebuie ajustată în proiectarea sistemelor GPS. Practic, timpul curge mai încet pe un satelit GPS.
-Sistemele GPS au fost dezvoltate și implementate de mai multe țări și uniuni politice, inclusiv SUA, Rusia, Japonia, India, UE și China. Senzorii GPS moderni se pot conecta la majoritatea acestor sisteme pentru a obține localizări mai rapide și mai precise.
+✅ Dacă aveți un smartphone, deschideți aplicația de hărți și verificați cât de precisă este locația dumneavoastră. Este posibil să dureze puțin până când telefonul detectează mai mulți sateliți și obține o locație mai precisă.
 
-> 🎓 Grupurile de sateliți din fiecare implementare sunt denumite constelații.
+> 💁 Sateliții conțin ceasuri atomice incredibil de precise, dar acestea deviază cu 38 de microsecunde ((0,0000038 secunde)) pe zi față de ceasurile atomice de pe Pământ, deoarece timpul încetinește pe măsură ce viteza crește, conform predicțiilor teoriilor relativității speciale și generale ale lui Einstein — sateliții se deplasează mai repede decât rotația Pământului. Această deviere a fost folosită pentru a demonstra predicțiile relativității speciale și generale și trebuie compensată la proiectarea sistemelor GPS. Literalmente, timpul trece mai lent pe un satelit GPS.
 
-## Citirea datelor de la senzorul GPS
+Sisteme GPS au fost dezvoltate și lansate de mai multe țări și uniuni politice, printre care SUA, Rusia, Japonia, India, UE și China. Senzorii GPS moderni se pot conecta la majoritatea acestor sisteme pentru a obține localizări mai rapide și mai precise.
 
-Majoritatea senzorilor GPS trimit date GPS prin UART.
+> 🎓 Grupurile de sateliți din fiecare sistem sunt numite constelații.
 
-> ⚠️ UART a fost acoperit în [proiectul 2, lecția 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Revino la acea lecție dacă este necesar.
+## Citirea datelor senzorului GPS
 
-Poți utiliza un senzor GPS pe dispozitivul tău IoT pentru a obține date GPS.
+Majoritatea senzorilor GPS transmit datele GPS prin UART.
 
-### Sarcină - conectează un senzor GPS și citește datele GPS
+> ⚠️ UART a fost prezentat în [proiectul 2, lecția 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Recapitulați lecția respectivă dacă este necesar.
 
-Parcurge ghidul relevant pentru a citi datele GPS folosind dispozitivul tău IoT:
+Puteți folosi un senzor GPS pe dispozitivul IoT pentru a obține date GPS.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Computer cu placă unică - Raspberry Pi](pi-gps-sensor.md)
-* [Computer cu placă unică - Dispozitiv virtual](virtual-device-gps-sensor.md)
+### Sarcină — conectați un senzor GPS și citiți datele GPS
+
+Urmați ghidul relevant pentru a citi date GPS folosind dispozitivul IoT:
+
+* [Arduino — Wio Terminal](wio-terminal-gps-sensor.md)
+* [Computer cu o singură placă — Raspberry Pi](pi-gps-sensor.md)
+* [Computer cu o singură placă — dispozitiv virtual](virtual-device-gps-sensor.md)
 
 ## Date GPS NMEA
 
-Când ai rulat codul, probabil ai observat ceea ce pare a fi un text fără sens în output. Acestea sunt de fapt date GPS standard, iar fiecare detaliu are o semnificație.
+Când ați rulat codul, este posibil să fi văzut în rezultat ceea ce părea a fi o înșiruire fără sens. De fapt, acestea sunt date GPS standard și fiecare element are o semnificație.
 
-Senzorii GPS transmit date folosind mesaje NMEA, conform standardului NMEA 0183. NMEA este un acronim pentru [National Marine Electronics Association](https://www.nmea.org), o organizație comercială din SUA care stabilește standarde pentru comunicarea între echipamentele electronice marine.
+Senzorii GPS transmit date folosind mesaje NMEA, conform standardului NMEA 0183. NMEA este un acronim pentru [Asociația Națională pentru Electronică Marină](https://www.nmea.org), o organizație comercială cu sediul în SUA, care stabilește standarde de comunicare între echipamentele electronice marine.
 
-> 💁 Acest standard este proprietar și costă cel puțin 2.000 USD, dar suficiente informații despre el sunt disponibile în domeniul public, astfel încât majoritatea standardului a fost inversat și poate fi utilizat în cod open-source și alte aplicații non-comerciale.
+> 💁 Acest standard este proprietar și se vinde cu cel puțin 2.000 de dolari SUA, însă există suficiente informații despre el în domeniul public încât cea mai mare parte a standardului a fost reconstituită prin inginerie inversă și poate fi folosită în cod open source și în alte tipuri de cod necomercial.$2.000, însă există suficiente informații despre el în domeniul public încât cea mai mare parte a standardului a fost reconstituită prin inginerie inversă și poate fi folosită în cod open source și în alte tipuri de cod necomercial.
 
-Aceste mesaje sunt bazate pe text. Fiecare mesaj constă într-o *propoziție* care începe cu caracterul `$`, urmat de 2 caractere care indică sursa mesajului (de exemplu, GP pentru sistemul GPS al SUA, GN pentru GLONASS, sistemul GPS al Rusiei) și 3 caractere care indică tipul mesajului. Restul mesajului este format din câmpuri separate prin virgule, terminându-se cu un caracter de linie nouă.
+Aceste mesaje sunt bazate pe text. Fiecare mesaj constă dintr-o *propoziție* care începe cu un `$` caracter, urmat de 2 caractere care indică sursa mesajului (de exemplu, GP pentru sistemul GPS al SUA, GN pentru GLONASS, sistemul GPS rusesc), și 3 caractere care indică tipul mesajului. Restul mesajului este alcătuit din câmpuri separate prin virgule și se încheie cu un caracter de linie nouă.
 
-Unele dintre tipurile de mesaje care pot fi primite sunt:
+Unele dintre tipurile de mesaje care pot fi recepționate sunt:
 
 | Tip | Descriere |
 | ---- | ----------- |
-| GGA | Date de fixare GPS, inclusiv latitudinea, longitudinea și altitudinea senzorului GPS, împreună cu numărul de sateliți vizibili pentru a calcula această fixare. |
-| ZDA | Data și ora curentă, inclusiv fusul orar local |
-| GSV | Detalii despre sateliții vizibili - definiți ca sateliții de la care senzorul GPS poate detecta semnale |
+| GGA | Date despre poziția GPS, inclusiv latitudinea, longitudinea și altitudinea senzorului GPS, precum și numărul de sateliți vizibili folosiți la calcularea acestei poziții. |
+| ZDA | Data și ora curente, inclusiv fusul orar local |
+| GSV | Detalii despre sateliții vizibili — definiți ca sateliții de la care senzorul GPS poate detecta semnale |
 
-> 💁 Datele GPS includ marcaje temporale, astfel încât dispozitivul tău IoT poate obține ora, dacă este necesar, de la un senzor GPS, în loc să se bazeze pe un server NTP sau pe un ceas intern în timp real.
+> 💁 Datele GPS includ marcaje temporale, astfel încât dispozitivul IoT poate obține ora de la un senzor GPS, dacă este necesar, în loc să se bazeze pe un server NTP sau pe un ceas intern în timp real.
 
-Mesajul GGA include locația curentă folosind formatul `(dd)dmm.mmmm`, împreună cu un singur caracter pentru a indica direcția. `d` în format reprezintă gradele, `m` reprezintă minutele, iar secundele sunt exprimate ca zecimale ale minutelor. De exemplu, 2°17'43" ar fi 217.716666667 - 2 grade, 17.716666667 minute.
+Mesajul GGA include locația curentă folosind formatul `(dd)dmm.mmmm` formatul, împreună cu un singur caracter care indică direcția. În `d` format, reprezintă grade, iar `m` reprezintă minute, secundele fiind exprimate ca zecimale ale minutelor. De exemplu, 2°17'43" ar fi 217.716666667 — 2 grade și 17.716666667 minute.
 
-Caracterul de direcție poate fi `N` sau `S` pentru latitudine, indicând nord sau sud, și `E` sau `W` pentru longitudine, indicând est sau vest. De exemplu, o latitudine de 2°17'43" ar avea caracterul de direcție `N`, iar -2°17'43" ar avea caracterul de direcție `S`.
+Caracterul care indică direcția poate fi `N` sau `S` pentru latitudine, indicând nord sau sud, și `E` sau `W` pentru longitudine, indicând est sau vest. De exemplu, o latitudine de 2°17'43" ar avea caracterul de direcție `N`, iar -2°17'43" ar avea caracterul de direcție `S`.
 
-De exemplu - propoziția NMEA `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+De exemplu, propoziția NMEA `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Partea de latitudine este `4738.538654,N`, care se convertește în 47.6423109 în grade zecimale. `4738.538654` este 47.6423109, iar direcția este `N` (nord), deci este o latitudine pozitivă.
+* Partea care reprezintă latitudinea este `4738.538654,N`, care se convertește în 47.6423109 în grade zecimale. `4738.538654` este 47.6423109, iar direcția este `N` (nord), deci este o latitudine pozitivă.
 
-* Partea de longitudine este `12208.341758,W`, care se convertește în -122.1390293 în grade zecimale. `12208.341758` este 122.1390293°, iar direcția este `W` (vest), deci este o longitudine negativă.
+* Partea care reprezintă longitudinea este `12208.341758,W`, care se convertește în -122.1390293 în grade zecimale. `12208.341758` este 122.1390293°, iar direcția este `W` (vest), deci este o longitudine negativă.
 
 ## Decodarea datelor de la senzorul GPS
 
-Mai degrabă decât să folosești datele brute NMEA, este mai bine să le decodifici într-un format mai util. Există multiple biblioteci open-source pe care le poți utiliza pentru a extrage date utile din mesajele brute NMEA.
+În loc să folosiți datele NMEA brute, este mai bine să le decodați într-un format mai util. Puteți folosi mai multe biblioteci open source pentru a extrage date utile din mesajele NMEA brute.
 
-### Sarcină - decodifică datele de la senzorul GPS
+### Sarcină — decodarea datelor de la senzorul GPS
 
-Parcurge ghidul relevant pentru a decodifica datele de la senzorul GPS folosind dispozitivul tău IoT:
+Parcurgeți ghidul relevant pentru a decoda datele senzorului GPS folosind dispozitivul IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Computer cu placă unică - Raspberry Pi/Dispozitiv IoT virtual](single-board-computer-gps-decode.md)
+* [Arduino — Wio Terminal](wio-terminal-gps-decode.md)
+* [Computer cu o singură placă — Raspberry Pi/Dispozitiv IoT virtual](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Provocare
 
-Scrie propriul tău decodor NMEA! În loc să te bazezi pe biblioteci terțe pentru a decodifica propozițiile NMEA, poți scrie propriul decodor pentru a extrage latitudinea și longitudinea din propozițiile NMEA?
+Scrieți propriul decodor NMEA! În loc să vă bazați pe biblioteci de la terți pentru a decoda propozițiile NMEA, puteți scrie propriul decodor pentru a extrage latitudinea și longitudinea din propozițiile NMEA?
 
-## Test după lecție
+## Test după curs
 
-[Test după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Test după curs](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
 ## Recapitulare și studiu individual
 
-* Citește mai multe despre coordonatele geospațiale pe [pagina sistemului de coordonate geografice de pe Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Documentează-te despre meridianele de referință pe alte corpuri cerești în afară de Pământ pe [pagina Meridianului de referință de pe Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Cercetează diferitele sisteme GPS ale diferitelor guverne și uniuni politice din lume, cum ar fi UE, Japonia, Rusia, India și SUA.
+* Citiți mai multe despre coordonatele geospațiale pe [pagina despre sistemul de coordonate geografice de pe Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Citiți despre meridianele de origine de pe alte corpuri cerești în afară de Pământ pe [pagina despre meridianul de origine de pe Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Documentați-vă despre diversele sisteme GPS ale guvernelor și uniunilor politice din lume, cum ar fi UE, Japonia, Rusia, India și SUA.
 
 ## Temă
 
-[Investigarea altor date GPS](assignment.md)
+[Investigați alte date GPS](assignment.md)
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

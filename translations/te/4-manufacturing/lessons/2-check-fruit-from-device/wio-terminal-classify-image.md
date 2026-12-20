@@ -1,20 +1,20 @@
-# ఒక చిత్రం వర్గీకరించండి - Wio Terminal
+# చిత్రాన్ని వర్గీకరించండి - Wio Terminal
 
-పాఠం ఈ భాగంలో, మీరు కెమెరా ద్వారా పొందిన చిత్రాన్ని కస్టమ్ విజన్ సర్వీస్కు పంపించి దాన్ని వర్గీకరిస్తారు.
+ఈ పాఠంలోని భాగంలో, కెమెరాతో తీసిన చిత్రాన్ని వర్గీకరించడానికి Custom Vision సేవకు పంపుతారు.
 
-## ఒక చిత్రం వర్గీకరించండి
+## చిత్రాన్ని వర్గీకరించండి
 
-కస్టమ్ విజన్ సేవకు REST API ఉంది, ఇది మీరు Wio Terminal నుండి పిలవవచ్చు చిత్రాలను వర్గీకరించేందుకు. ఈ REST API ను HTTPS కనెక్షన్ ద్వారా యాక్సెస్ చేస్తారు - ఇది సురక్షిత HTTP కనెక్షన్.
+Wio Terminal నుండి చిత్రాలను వర్గీకరించడానికి మీరు ఉపయోగించగల REST APIని Custom Vision సేవ అందిస్తుంది. ఈ REST APIని HTTPS కనెక్షన్ ద్వారా యాక్సెస్ చేస్తారు — ఇది సురక్షితమైన HTTP కనెక్షన్.
 
-HTTPS ఎండ్‌పాయింట్లతో అంతర్రియోజనాన్ని నిర్వహించినప్పుడు, క్లయింట్ కోడ్ యాక్సెస్ చేస్తున్న సర్వర్ నుండి పబ్లిక్ కీ సర్టిఫికేట్‌ను కోరాలి, మరియు దానిని ట్రాఫిక్ ఎన్క్రిప్ట్ చేయడానికి ఉపయోగించాలి. మీ వెబ్ బ్రౌజర్ ఇది ఆటోమేటిక్‌గా చేస్తుంది, కానీ మైక్రోకంట్రోలర్లు చేయవు. మీరు ఈ సర్టిఫికేట్‌ను మానువల్‌గా కోరాలి మరియు దానిని ఉపయోగించి REST API కు సురక్షిత కనెక్షన్ సృష్టించాలి. ఈ సర్టిఫికెట్లు మారవు, కాబట్టి ఒకసారి మీకు సర్టిఫికేట్ ఉంటే, దీన్ని మీ అప్లికేషన్‌లో హార్డ్ కోడ్ చేయొచ్చు.
+HTTPS ఎండ్‌పాయింట్‌లతో పరస్పరం పనిచేసేటప్పుడు, క్లయింట్ కోడ్ యాక్సెస్ చేస్తున్న సర్వర్ నుండి పబ్లిక్ కీ సర్టిఫికేట్‌ను అభ్యర్థించి, పంపే ట్రాఫిక్‌ను ఎన్‌క్రిప్ట్ చేయడానికి దాన్ని ఉపయోగించాలి. మీ వెబ్ బ్రౌజర్ ఈ పనిని స్వయంచాలకంగా చేస్తుంది, కానీ మైక్రోకంట్రోలర్‌లు చేయవు. మీరు ఈ సర్టిఫికేట్‌ను మాన్యువల్‌గా అభ్యర్థించి, REST APIకి సురక్షిత కనెక్షన్‌ను సృష్టించడానికి దాన్ని ఉపయోగించాలి. ఈ సర్టిఫికేట్‌లు మారవు కాబట్టి, ఒకసారి సర్టిఫికేట్‌ను పొందిన తర్వాత, దాన్ని మీ అప్లికేషన్‌లో నేరుగా కోడ్‌లో చేర్చవచ్చు.
 
-ఈ సర్టిఫికెట్లు పబ్లిక్ కీలు కలిగి ఉంటాయి, మరియు సురక్షితంగా ఉంచాల్సిన అవసరం లేదు. మీరు వాటిని మీ సోర్స్ కోడ్‌లో ఉపయోగించి, GitHub వంటి ప్రదేశాల్లో పబ్లిక్‌గా పంచుకోవచ్చు.
+ఈ సర్టిఫికేట్‌లలో పబ్లిక్ కీలు ఉంటాయి కాబట్టి, వాటిని రహస్యంగా ఉంచాల్సిన అవసరం లేదు. వాటిని మీ సోర్స్ కోడ్‌లో ఉపయోగించవచ్చు, GitHub వంటి ప్రదేశాల్లో బహిరంగంగా పంచుకోవచ్చు.
 
-### కార్యం - SSL క్లయింట్ సెటప్ చేయండి
+### పని - SSL క్లయింట్‌ను సెటప్ చేయండి
 
-1. మీరు ముందే తెరవకపోతే `fruit-quality-detector` యాప్ ప్రాజెక్టును తెరువండి.
+1. తెరవండి `fruit-quality-detector` app ప్రాజెక్ట్ ఇప్పటికే తెరిచి లేకపోతే.
 
-1. `config.h` హెడ్డర్ ఫైల్ ను తెరువు, మరియు క్రింది కోడ్‌ను చేర్చండి:
+1. తెరవండి `config.h` హెడర్ ఫైల్‌ను, అలాగే కింది వాటిని జోడించండి:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS ఎండ్‌పాయింట్లతో అంతర్రియో�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    ఇది *Microsoft Azure DigiCert Global Root G2 సర్టిఫికేట్* - ఇది ప్రపంచవ్యాప్తంగా అనేక Azure సేవల ద్వారా ఉపయోగించబడే సర్టిఫికెట్లలో ఒకటి.
+    ఇది *Microsoft Azure DigiCert Global Root G2 certificate* — ప్రపంచవ్యాప్తంగా అనేక Azure సేవలు ఉపయోగించే సర్టిఫికేట్‌లలో ఇది ఒకటి.
 
-    > 💁 దీన్ని ఉపయోగించాల్సిన సర్టిఫికేట్ అని చూస్తావాలంటే, macOS లేదా Linux లో క్రింది ఆజ్ఞను నడిపి చూడండి. మీరు Windows ఉపయోగిస్తుంటే, ఈ ఆజ్ఞను [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) ఉపయోగించి నడుపవచ్చు:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > అవుట్‌పుట్ DigiCert Global Root G2 సర్టిఫికేట్‌ను జాబితా చేస్తుంది.
+    > అవుట్‌పుట్‌లో DigiCert Global Root G2 సర్టిఫికేట్ కనిపిస్తుంది.
 
-1. `main.cpp` తెరిచి క్రింది ఇన్‌క్లూడ్ డైరెక్టివ్‌ను జత చేయండి:
+1. తెరిచి `main.cpp` కింది include డైరెక్టివ్‌ను జోడించండి:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. ఇన్‌క్లూడ్ డైరెక్టివ్‌ల క్రింద, `WifiClientSecure` అనే ఉదాహరణను ప్రకటన చేయండి:
+1. include డైరెక్టివ్‌ల కింద, ఒక `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ఈ క్లాస్ HTTPS ద్వారా వెబ్ ఎండ్‌పాయింట్లతో కమ్యూనికేట్ చేయడానికి కోడ్ కలిగి ఉంటుంది.
+    ఈ తరగతిలో HTTPS ద్వారా వెబ్ ఎండ్‌పాయింట్‌లతో కమ్యూనికేట్ చేయడానికి అవసరమైన కోడ్ ఉంటుంది.
 
-1. `connectWiFi` పద్ధతిలో, WiFiClientSecureను DigiCert Global Root G2 సర్టిఫికేట్ ఉపయోగించేలా సెట్ చేయండి:
+1. పద్ధతిలో, DigiCert Global Root G2 సర్టిఫికేట్‌ను ఉపయోగించేలా WiFiClientSecureను సెటప్ చేయండి: `connectWiFi` ఫైల్‌లో,
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### కార్యం - ఒక చిత్రాన్ని వర్గీకరించండి
+### పని - చిత్రాన్ని వర్గీకరించండి
 
-1. `platformio.ini` ఫైల్ లో `lib_deps` జాబితాకు క్రింది లైన్‌ను అదనంగా చేర్చండి:
+1. కింది దాన్ని అదనపు పంక్తిగా `lib_deps` జాబితాలోని `platformio.ini` ఫైల్‌కు జోడించండి:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    ఇది [ArduinoJson](https://arduinojson.org) ను దిగుమతి చేస్తుంది, ఇది ఒక Arduino JSON లైబ్రరీ, REST API నుండి JSON స్పందనను డీకోడ్ చేయడానికి ఉపయోగించబడుతుంది.
+    ఇది దిగుమతి చేస్తుంది [ArduinoJson](https://arduinojson.org), ఇది Arduino JSON లైబ్రరీ. REST API నుండి వచ్చిన JSON ప్రతిస్పందనను డీకోడ్ చేయడానికి దీన్ని ఉపయోగిస్తారు.
 
-1. `config.h` లో, కస్టమ్ విజన్ సేవ నుండి ప్రిడిక్షన్ URL మరియు కీకి సంబంధించిన కాంస్టెంట్‌లు జత చేయండి:
+1. లో `config.h`, Custom Vision సేవ నుండి అంచనా URL మరియు కీ కోసం స్థిరాంకాలను జోడించండి:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>`ని Custom Vision నుండి పొందిన ప్రిడిక్షన్ URLతో మార్చండి. `<PREDICTION_KEY>`ని ప్రిడిక్షన్ కీస్‌తో స్థానాపించండి.
+    దీన్ని భర్తీ చేయండి `<PREDICTION_URL>` Custom Vision నుండి పొందిన అంచనా URLతో. దీన్ని భర్తీ చేయండి `<PREDICTION_KEY>` అంచనా కీతో.
 
-1. `main.cpp` లో, ArduinoJson లైబ్రరీ కోసం ఒక ఇన్‌క్లూడ్ డైరెక్టివ్ జత చేయండి:
+1. లో `main.cpp`, ArduinoJson లైబ్రరీ కోసం include డైరెక్టివ్‌ను జోడించండి:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `buttonPressed` ఫంక్షన్ ముందు `main.cpp` లో క్రింది ఫంక్షన్‌ను జత చేయండి.
+1. కింది ఫంక్షన్‌ను `main.cpp`లో, `buttonPressed` ఫంక్షన్‌కు పైన జోడించండి.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS ఎండ్‌పాయింట్లతో అంతర్రియో�
     }
     ```
 
-    ఈ కోడ్ `HTTPClient`ను డిక్లేర్ చేయడం నుండి ప్రారంభం అవుతుంది - ఇది REST APIలతో ఇంటరాక్ట్ చేసే మెథడ్స్ కలిగివుంటుంది. తర్వాత ఇది Azure పబ్లిక్ కీతో సెటప్ చేసిన `WiFiClientSecure` ఉదాహారణను ఉపయోగించి ప్రిడిక్షన్ URLకి క్లయింట్ కనెక్ట్ చేస్తుంది.
+    ఈ కోడ్ మొదట ఒక `HTTPClient` ను ప్రకటిస్తుంది — ఇందులో REST APIలతో పరస్పరం పనిచేయడానికి అవసరమైన పద్ధతులు ఉంటాయి. ఆ తర్వాత, Azure పబ్లిక్ కీతో సెటప్ చేసిన `WiFiClientSecure` ఇన్‌స్టెన్స్‌ను ఉపయోగించి క్లయింట్‌ను అంచనా URLకు కనెక్ట్ చేస్తుంది.
 
-    కనెక్ట్ అయిన తర్వాత, ఇది హెడ్డర్లు పంపుతుంది - REST APIకి చేయవలసిన రిక్వెస్ట్ గురించి సమాచారం. `Content-Type` హెడ్డర్ API కాల్ రా బైనరీ డేటా పంపడం చూపిస్తుంది, `Prediction-Key` హెడ్డర్ Custom Vision ప్రిడిక్షన్ కీని అందజేస్తుంది.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    తరువాత, HTTP క్లయింట్‌కు POST రిక్వెస్ట్ పంపబడుతుంది, ఇది బైట్ అర్రేను అప్‌లోడ్ చేస్తుంది. ఈ బైట్ అర్రే కెమెరా ద్వారా తీసిన JPEG చిత్రాన్ని కలిగి ఉంటుంది, ఈ ఫంక్షన్ పిలవబడినప్పుడు.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST రిక్వెస్ట్‌లు డేటా పంపించి స్పందన పొందడానికి ఉపయోగిస్తారు. GET రిక్వెస్ట్‌లు వంటి ఇతర రిక్వెస్ట్ రకాలూ ఉన్నాయి, అవి డేటాను పొందుతాయి. మీ వెబ్ బ్రౌజర్ GET రిక్వెస్ట్‌లను ఉపయోగించి వెబ్ పేజీలను లోడ్ చేస్తుంది.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST రిక్వెస్ట్ స్పందన స్టేటస్ కోడ్‌ను తిరిగి ఇస్తుంది. ఇవి బాగా నిర్వచించబడిన విలువలు, 200 అంటే **సరే** - POST రిక్వెస్ట్ విజయవంతం అయ్యింది.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 మీరు అన్ని స్పందన స్టేటస్ కోడ్‌లను [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) లో చూడవచ్చు
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    200 వస్తే, ఫలితాన్ని HTTP క్లయింట్ నుండి చదవబడుతుంది. ఇది REST API నుండి టెక్స్ట్ స్పందన, ప్రిడిక్షన్ ఫలితాల JSON డాక్యుమెంట్. JSON ఈ విధంగా ఉంటుంది:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS ఎండ్‌పాయింట్లతో అంతర్రియో�
     }
     ```
 
-    ఇక్కడ ముఖ్యమైన భాగం `predictions` అర్రే. ఇది ప్రిడిక్షన్లను కలిగి ఉంటుంది, ప్రతి ట్యాగ్‌కు ఒక ఎంట్రీ ఉంటుంది, అందులో ట్యాగ్ పేరు మరియుProbability ఉంటుంది. Probabilityలు 0 నుండి 1 వరకు ఉన్న తేలియాడే సంఖ్యలుగా వస్తాయి, 0 అంటే ఆ ట్యాగ్‌కు 0% సరిపోయే అవకాశం, 1 అంటే 100% అవకాశం.
+    ఇక్కడ ముఖ్యమైన భాగం `predictions` అర్రే. ఇందులో అంచనాలు ఉంటాయి; ప్రతి ట్యాగ్‌కు దాని పేరు, సంభావ్యతతో ఒక ఎంట్రీ ఉంటుంది. తిరిగి వచ్చే సంభావ్యతలు 0–1 మధ్య ఫ్లోటింగ్ పాయింట్ సంఖ్యలు. 0 అంటే ఆ ట్యాగ్‌తో సరిపోలే అవకాశం 0%, 1 అంటే 100%.
 
-    > 💁 ఇమేజ్ క్లాసిఫయर्स ఉపయోగించిన అన్ని ట్యాగ్‌లకు శాతం తిరిగి ఇస్తాయి. ప్రతి ట్యాగ్‌కు చిత్రం సరిపోయే probability ఉంటుంది.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    ఈ JSON డీకోడ్ చేయబడుతుంది, మరియు ప్రతి ట్యాగ్ probabilityలను సీరియల్ మానిటర్‌కు పంపబడుతుంది.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` ఫంక్షన్‌లో, SD కార్డ్‌కు సేవ్ చేసే కోడ్‌ను `classifyImage` ఫంక్షన్ పిలవడంతో మార్చండి లేదా చిత్రం వ్రాయబడిన వెంటనే, కానీ బఫర్ తొలగించక ముందు ఇది జత చేయండి:
+1. ఫంక్షన్‌లో, `buttonPressed` SD కార్డ్‌లో సేవ్ చేసే కోడ్‌ను దీనికి కాల్ చేసేలా మార్చండి `classifyImage`, లేదా చిత్రాన్ని రాసిన తర్వాత దీన్ని జోడించండి, కానీ **తొలగించే ముందు** బఫర్‌ను:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 మీరు SD కార్డ్‌లో సేవ్ చేసే కోడ్‌ను మార్చితే, `setupSDCard` మరియు `saveToSDCard` ఫంక్షన్‌లను తీసివేస్తూ మీ కోడ్‌ను శుభ్రం చేసుకోవచ్చు.
+    > 💁 SD కార్డ్‌లో సేవ్ చేసే కోడ్‌ను భర్తీ చేస్తే, మీ కోడ్‌ను శుభ్రపరచడానికి `setupSDCard` మరియు `saveToSDCard` ఫంక్షన్‌లను తొలగించవచ్చు.
 
-1. మీ కోడ్‌ను అప్లోడ్ చేసి నడపండి. కెమెరాను కొన్ని ఫలాలపై తిప్పండి మరియు C బటన్ను నొక్కండి. మీరు సీరియల్ మానిటర్‌లో అవుట్పుట్ చూడవచ్చు:
+1. మీ కోడ్‌ను అప్‌లోడ్ చేసి అమలు చేయండి. కెమెరాను కొన్ని పండ్ల వైపు చూపించి C బటన్‌ను నొక్కండి. సీరియల్ మానిటర్‌లో అవుట్‌పుట్ కనిపిస్తుంది:
 
     ```output
     Connecting to WiFi..
@@ -206,17 +206,17 @@ HTTPS ఎండ్‌పాయింట్లతో అంతర్రియో�
     unripe: 43.16%
     ```
 
-    మీరు తీసిన చిత్రం మరియు ఈ విలువలను Custom Vision లోని **Predictions** ట్యాబ్‌లో చూడవచ్చు.
+    తీసిన చిత్రాన్ని, అలాగే ఈ విలువలను Custom Visionలోని **Predictions** ట్యాబ్‌లో చూడవచ్చు.
 
-    ![Custom Visionలో బ‌నానాను 56.8% రిప్ అయినట్లు, 43.1% అన్‌రిప్‌గా ప్రవచించిన చిత్రం](../../../../../translated_images/te/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/te/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 మీరు ఈ కోడ్‌ను [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ఫోల్డర్‌లో కనుగొనవచ్చు.
+> ఈ కోడ్‌ను [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ఫోల్డర్‌లో కనుగొనవచ్చు.
 
-😀 మీ ఫలాల నాణ్యత క్లాసిఫయర్ ప్రోగ్రాం విజయం సాధించింది!
+😀 మీ పండ్ల నాణ్యత వర్గీకరణ ప్రోగ్రామ్ విజయవంతంగా పూర్తయింది!!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**హ్యర్దిక సమాచార సూచన**:
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాల్లో పొరపాట్లు లేదా తప్పులు ఉండవచ్చు అని దయచేసి గమనించండి. మూల పత్రం స్థానిక భాషలో అధికారిక మూలంగా పరిగణించాలి. కీలకమైన సమాచారానికి, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫార్సు చేస్తాము. ఈ అనువాదం వాడకంలో జరిగిన ఏవైనా తప్పుదోవలు లేదా ভুল అవగాహనలకు మేము బాధ్యత వహించము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

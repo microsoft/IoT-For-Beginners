@@ -1,70 +1,70 @@
-# Mierzenie temperatury - Wio Terminal
+# Pomiar temperatury — Wio Terminal
 
-W tej części lekcji dodasz czujnik temperatury do swojego Wio Terminal i odczytasz z niego wartości temperatury.
+W tej części lekcji dodasz czujnik temperatury do Wio Terminala i odczytasz z niego wartości temperatury.
 
 ## Sprzęt
 
-Wio Terminal potrzebuje czujnika temperatury.
+Wio Terminal wymaga czujnika temperatury.
 
-Czujnik, którego użyjesz, to [czujnik wilgotności i temperatury DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), który łączy dwa czujniki w jednym urządzeniu. Jest to dość popularne rozwiązanie, a wiele dostępnych na rynku czujników łączy pomiar temperatury, wilgotności, a czasem także ciśnienia atmosferycznego. Komponent czujnika temperatury to termistor o ujemnym współczynniku temperaturowym (NTC), czyli termistor, którego opór maleje wraz ze wzrostem temperatury.
+Używany czujnik to [czujnik wilgotności i temperatury DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), łączący 2 czujniki w jednej obudowie. Jest dość popularny; dostępnych komercyjnie jest wiele czujników łączących pomiar temperatury, wilgotności, a czasem także ciśnienia atmosferycznego. Elementem czujnika temperatury jest termistor o ujemnym współczynniku temperaturowym (NTC) — termistor, którego rezystancja maleje wraz ze wzrostem temperatury.
 
-Jest to czujnik cyfrowy, więc posiada wbudowany przetwornik ADC, który generuje sygnał cyfrowy zawierający dane o temperaturze i wilgotności, które mikroprocesor może odczytać.
+To czujnik cyfrowy, więc ma wbudowany przetwornik ADC, który tworzy sygnał cyfrowy zawierający dane o temperaturze i wilgotności, możliwe do odczytania przez mikrokontroler.
 
 ### Podłącz czujnik temperatury
 
-Czujnik temperatury Grove można podłączyć do cyfrowego portu Wio Terminal.
+Czujnik temperatury Grove można podłączyć do cyfrowego portu Wio Terminala.
 
-#### Zadanie - podłącz czujnik temperatury
+#### Zadanie — podłącz czujnik temperatury
 
 Podłącz czujnik temperatury.
 
 ![Czujnik temperatury Grove](../../../../../translated_images/pl/grove-dht11.07f8eafceee17004.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda w czujniku wilgotności i temperatury. Kabel pasuje tylko w jednym kierunku.
+1. Włóż jeden koniec przewodu Grove do gniazda czujnika wilgotności i temperatury. Można go włożyć tylko w jednym położeniu.
 
-1. Gdy Wio Terminal jest odłączony od komputera lub innego źródła zasilania, podłącz drugi koniec kabla Grove do prawego gniazda Grove w Wio Terminal, patrząc na ekran. Jest to gniazdo najbardziej oddalone od przycisku zasilania.
+1. Gdy Wio Terminal nie jest podłączony do komputera ani innego źródła zasilania, podłącz drugi koniec przewodu Grove do prawego gniazda Grove w Wio Terminalu, patrząc na ekran. To gniazdo położone najdalej od przycisku zasilania.
 
 ![Czujnik temperatury Grove podłączony do prawego gniazda](../../../../../translated_images/pl/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## Programowanie czujnika temperatury
 
-Teraz możesz zaprogramować Wio Terminal, aby korzystał z podłączonego czujnika temperatury.
+Możesz teraz zaprogramować Wio Terminal, aby korzystał z podłączonego czujnika temperatury.
 
-### Zadanie - zaprogramuj czujnik temperatury
+### Zadanie — zaprogramuj czujnik temperatury
 
 Zaprogramuj urządzenie.
 
-1. Utwórz nowy projekt Wio Terminal w PlatformIO. Nazwij ten projekt `temperature-sensor`. Dodaj kod w funkcji `setup`, aby skonfigurować port szeregowy.
+1. Utwórz nowy projekt Wio Terminal w PlatformIO. Nazwij ten projekt `temperature-sensor`. Dodaj kod w `setup` funkcji, aby skonfigurować port szeregowy.
 
-    > ⚠️ Możesz odwołać się do [instrukcji tworzenia projektu PlatformIO w projekcie 1, lekcji 1, jeśli potrzebujesz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia projektu PlatformIO w projekcie 1, lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Dodaj zależność biblioteki dla biblioteki Seeed Grove Humidity and Temperature sensor do pliku `platformio.ini` projektu:
+1. Dodaj zależność biblioteczną biblioteki czujnika wilgotności i temperatury Seeed Grove do pliku `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Możesz odwołać się do [instrukcji dodawania bibliotek do projektu PlatformIO w projekcie 1, lekcji 4, jeśli potrzebujesz](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji dodawania bibliotek do projektu PlatformIO w projekcie 1, lekcji 4](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Dodaj następujące dyrektywy `#include` na początku pliku, pod istniejącym `#include <Arduino.h>`:
+1. Dodaj następujące `#include` dyrektywy na początku pliku, pod istniejącymi `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Importuje to pliki potrzebne do interakcji z czujnikiem. Plik nagłówkowy `DHT.h` zawiera kod dla samego czujnika, a dodanie nagłówka `SPI.h` zapewnia, że kod potrzebny do komunikacji z czujnikiem zostanie uwzględniony podczas kompilacji aplikacji.
+    Spowoduje to zaimportowanie plików potrzebnych do obsługi czujnika. Plik `DHT.h` nagłówkowy zawiera kod samego czujnika, a dodanie `SPI.h` pliku nagłówkowego zapewnia, że kod potrzebny do komunikacji z czujnikiem zostanie dołączony podczas kompilowania aplikacji.
 
-1. Przed funkcją `setup` zadeklaruj czujnik DHT:
+1. Przed funkcją`setup` zadeklaruj czujnik DHT:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Deklaruje to instancję klasy `DHT`, która zarządza **D**igitalnym **H**umidity i **T**emperature sensorem. Czujnik jest podłączony do portu `D0`, prawego gniazda Grove w Wio Terminal. Drugi parametr informuje kod, że używany czujnik to *DHT11* - biblioteka, której używasz, obsługuje inne warianty tego czujnika.
+    Deklaruje to instancję klasy `DHT` obsługującej czujnik **D**igital **H**umidity and **T**emperature. Jest on podłączony do portu `D0`, prawego gniazda Grove w Wio Terminalu. Drugi parametr informuje kod, że używanym czujnikiem jest *DHT11* — biblioteka, której używasz, obsługuje inne warianty tego czujnika.
 
-1. W funkcji `setup` dodaj kod do konfiguracji połączenia szeregowego:
+1. W funkcji `setup` dodaj kod konfigurujący połączenie szeregowe:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Zaprogramuj urządzenie.
     }
     ```
 
-1. Na końcu funkcji `setup`, po ostatnim `delay`, dodaj wywołanie uruchamiające czujnik DHT:
+1. Na końcu funkcji `setup` po ostatnim `delay`dodaj wywołanie uruchamiające czujnik DHT:
 
     ```cpp
     dht.begin();
     ```
 
-1. W funkcji `loop` dodaj kod wywołujący czujnik i drukujący temperaturę na port szeregowy:
+1. W funkcji `loop` dodaj kod wywołujący czujnik i wypisujący temperaturę na porcie szeregowym:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Zaprogramuj urządzenie.
     }
     ```
 
-    Ten kod deklaruje pustą tablicę z 2 liczbami zmiennoprzecinkowymi i przekazuje ją do wywołania `readTempAndHumidity` na instancji `DHT`. Wywołanie to wypełnia tablicę dwoma wartościami - wilgotność trafia do pierwszego elementu tablicy (0), a temperatura do drugiego elementu (1).
+    Ten kod deklaruje pustą tablicę zawierającą 2 wartości typu float i przekazuje ją do wywołania `readTempAndHumidity` na instancji `DHT` . Wywołanie to wypełnia tablicę 2 wartościami — wilgotność trafia do elementu o indeksie 0 (pamiętaj, że tablice w C++ są indeksowane od 0, więc element o indeksie 0 jest „pierwszym” elementem tablicy), a temperatura trafia do elementu o indeksie 1.
 
-    Temperatura jest odczytywana z drugiego elementu tablicy i drukowana na port szeregowy.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Temperatura jest odczytywana w stopniach Celsjusza. Dla Amerykanów, aby przeliczyć ją na stopnie Fahrenheita, podziel wartość w Celsjuszach przez 5, pomnóż przez 9, a następnie dodaj 32. Na przykład odczyt temperatury 20°C przelicza się na ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Zbuduj i wgraj kod na Wio Terminal.
+1. Skompiluj kod i wgraj go do Wio Terminala.
 
-    > ⚠️ Możesz odwołać się do [instrukcji tworzenia projektu PlatformIO w projekcie 1, lekcji 1, jeśli potrzebujesz](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia projektu PlatformIO w projekcie 1, lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Po wgraniu możesz monitorować temperaturę za pomocą monitora szeregowego:
+1. Po wgraniu kodu możesz monitorować temperaturę za pomocą monitora portu szeregowego:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,9 +124,13 @@ Zaprogramuj urządzenie.
     Temperature: 24.00°C
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Ten kod znajdziesz w [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) folderze.
 
-😀 Twój program do obsługi czujnika temperatury działa poprawnie!
+😀 Program czujnika temperatury działa prawidłowo!!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

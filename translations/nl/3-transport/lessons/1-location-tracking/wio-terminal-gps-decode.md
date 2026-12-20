@@ -1,37 +1,37 @@
-# Decode GPS-gegevens - Wio Terminal
+# GPS-gegevens decoderen - Wio Terminal
 
-In dit deel van de les decodeer je de NMEA-berichten die door de GPS-sensor van de Wio Terminal worden gelezen en haal je de breedte- en lengtegraad eruit.
+In dit deel van de les decodeer je de NMEA-berichten die de Wio Terminal van de GPS-sensor leest, en haal je de breedte- en lengtegraad eruit.
 
-## Decodeer GPS-gegevens
+## GPS-gegevens decoderen
 
-Zodra de ruwe NMEA-gegevens van de seriële poort zijn gelezen, kunnen ze worden gedecodeerd met behulp van een open source NMEA-bibliotheek.
+Zodra de ruwe NMEA-gegevens van de seriële poort zijn gelezen, kunnen ze worden gedecodeerd met een open-source NMEA-bibliotheek.
 
-### Taak - decodeer GPS-gegevens
+### Opdracht - GPS-gegevens decoderen
 
-Programmeur het apparaat om de GPS-gegevens te decoderen.
+Programmeer het apparaat om de GPS-gegevens te decoderen.
 
-1. Open het `gps-sensor` app-project als het nog niet geopend is.
+1. Open het `gps-sensor` app-project als het nog niet geopend is
 
-1. Voeg een bibliotheekafhankelijkheid toe voor de [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) bibliotheek aan het `platformio.ini` bestand van het project. Deze bibliotheek bevat code voor het decoderen van NMEA-gegevens.
+1. Voeg een bibliotheekafhankelijkheid toe voor de [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) -bibliotheek aan het project `platformio.ini` bestand. Deze bibliotheek bevat code voor het decoderen van NMEA-gegevens.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. Voeg in `main.cpp` een include-directive toe voor de TinyGPSPlus-bibliotheek:
+1. Voeg in `main.cpp`een include-instructie toe voor de TinyGPSPlus-bibliotheek:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Onder de declaratie van `Serial3`, declareer een TinyGPSPlus-object om de NMEA-zinnen te verwerken:
+1. Declareer onder de declaratie van `Serial3`een TinyGPSPlus-object om de NMEA-zinnen te verwerken:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Verander de inhoud van de `printGPSData`-functie in het volgende:
+1. Wijzig de inhoud van de `printGPSData` functie in het volgende:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programmeur het apparaat om de GPS-gegevens te decoderen.
     }
     ```
 
-    Deze code leest het volgende karakter van de UART-seriële poort in de `gps` NMEA-decoder. Na elk karakter controleert het of de decoder een geldige zin heeft gelezen en vervolgens of het een geldige locatie heeft gelezen. Als de locatie geldig is, wordt deze naar de seriële monitor gestuurd, samen met het aantal satellieten dat heeft bijgedragen aan deze fix.
+    Deze code leest het volgende teken van de UART-seriële poort in de `gps` NMEA-decoder. Na elk teken controleert de code of de decoder een geldige zin heeft gelezen en vervolgens of er een geldige locatie is gelezen. Als de locatie geldig is, wordt deze naar de seriële monitor gestuurd, samen met het aantal satellieten dat aan deze positiebepaling heeft bijgedragen.
 
-1. Bouw en upload de code naar de Wio Terminal.
+1. Bouw de code en upload deze naar de Wio Terminal.
 
-1. Zodra de code is geüpload, kun je de GPS-locatiegegevens monitoren met behulp van de seriële monitor.
+1. Na het uploaden kun je de GPS-locatiegegevens bekijken met de seriële monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programmeur het apparaat om de GPS-gegevens te decoderen.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Je vindt deze code in de map [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) .
 
-😀 Je GPS-sensorprogramma met gegevensdecodering is een succes!
+😀 Het programma voor je GPS-sensor met gegevensdecodering werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

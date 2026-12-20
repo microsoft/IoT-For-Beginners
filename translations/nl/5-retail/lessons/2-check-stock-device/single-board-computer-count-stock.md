@@ -1,22 +1,22 @@
-# Tel voorraad met je IoT-apparaat - Virtuele IoT-hardware en Raspberry Pi
+# Voorraad tellen met je IoT-apparaat - Virtuele IoT-hardware en Raspberry Pi
 
-Een combinatie van de voorspellingen en hun begrenzingskaders kan worden gebruikt om voorraad in een afbeelding te tellen.
+Een combinatie van de voorspellingen en hun begrenzingskaders kan worden gebruikt om voorraad op een afbeelding te tellen
 
 ## Begrenzingskaders weergeven
 
-Als een nuttige stap voor foutopsporing kun je niet alleen de begrenzingskaders afdrukken, maar ze ook tekenen op de afbeelding die op de schijf is opgeslagen wanneer een afbeelding is vastgelegd.
+Als handige stap bij het opsporen van fouten kun je de begrenzingskaders niet alleen afdrukken, maar ze ook tekenen op de afbeelding die bij het vastleggen van een afbeelding naar de schijf is geschreven.
 
-### Taak - begrenzingskaders afdrukken
+### Taak - de begrenzingskaders afdrukken
 
-1. Zorg ervoor dat het `stock-counter`-project is geopend in VS Code en dat de virtuele omgeving is geactiveerd als je een virtueel IoT-apparaat gebruikt.
+1. Zorg dat de `stock-counter` project is geopend in VS Code en dat de virtuele omgeving is geactiveerd als je een virtueel IoT-apparaat gebruikt.
 
-1. Wijzig de `print`-instructie in de `for`-lus naar het volgende om de begrenzingskaders naar de console af te drukken:
+1. Wijzig de `print` instructie in de `for` lus in het volgende om de begrenzingskaders naar de console af te drukken:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Voer de app uit met de camera gericht op wat voorraad op een plank. De begrenzingskaders worden naar de console afgedrukt, met waarden voor links, boven, breedte en hoogte van 0-1.
+1. Voer de app uit met de camera gericht op voorraad op een plank. De begrenzingskaders worden naar de console afgedrukt, met waarden voor links, boven, breedte en hoogte van 0 tot 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Als een nuttige stap voor foutopsporing kun je niet alleen de begrenzingskaders 
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Taak - begrenzingskaders tekenen op de afbeelding
+### Taak - begrenzingskaders op de afbeelding tekenen
 
-1. Het Pip-pakket [Pillow](https://pypi.org/project/Pillow/) kan worden gebruikt om op afbeeldingen te tekenen. Installeer dit met het volgende commando:
+1. Het Pip-pakket [Pillow](https://pypi.org/project/Pillow/) kan worden gebruikt om op afbeeldingen te tekenen. Installeer het met de volgende opdracht:
 
     ```sh
     pip3 install pillow
     ```
 
-    Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat je dit uitvoert vanuit de geactiveerde virtuele omgeving.
+    Als je een virtueel IoT-apparaat gebruikt, voer dit dan uit vanuit de geactiveerde virtuele omgeving.
 
-1. Voeg de volgende importinstructie toe aan de bovenkant van het bestand `app.py`:
+1. Voeg de volgende importinstructie toe bovenaan het `app.py` bestand:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Dit importeert de code die nodig is om de afbeelding te bewerken.
+    Hiermee wordt code geïmporteerd die nodig is om de afbeelding te bewerken.
 
-1. Voeg de volgende code toe aan het einde van het bestand `app.py`:
+1. Voeg de volgende code toe aan het einde van het `app.py` bestand:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Als een nuttige stap voor foutopsporing kun je niet alleen de begrenzingskaders 
         im.save('image.jpg')
     ```
 
-    Deze code opent de afbeelding die eerder is opgeslagen voor bewerking. Vervolgens doorloopt het de voorspellingen, haalt de begrenzingskaders op en berekent de rechterondercoördinaat met behulp van de begrenzingskaderwaarden van 0-1. Deze worden vervolgens omgezet naar afbeeldingscoördinaten door te vermenigvuldigen met de relevante afmeting van de afbeelding. Bijvoorbeeld, als de linkerwaarde 0.5 was op een afbeelding die 600 pixels breed was, zou dit worden omgezet naar 300 (0.5 x 600 = 300).
+    Deze code opent de afbeelding die eerder is opgeslagen om deze te bewerken. Vervolgens doorloopt de code de voorspellingen om de begrenzingskaders op te halen en berekent de coördinaat rechtsonder met behulp van de waarden van het begrenzingskader tussen 0 en 1. Deze waarden worden vervolgens omgezet naar afbeeldingscoördinaten door ze te vermenigvuldigen met de desbetreffende afmeting van de afbeelding. Als de waarde voor links bijvoorbeeld 0,5 was op een afbeelding van 600 pixels breed, wordt deze omgezet naar 300 (0,5 x 600 = 300).
 
-    Elk begrenzingskader wordt met een rode lijn op de afbeelding getekend. Ten slotte wordt de bewerkte afbeelding opgeslagen, waarbij de originele afbeelding wordt overschreven.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Voer de app uit met de camera gericht op wat voorraad op een plank. Je zult het bestand `image.jpg` zien in de VS Code-verkenner, en je kunt het selecteren om de begrenzingskaders te bekijken.
+1. Voer de app uit met de camera gericht op voorraad op een plank. Je ziet het `image.jpg` bestand in de VS Code-verkenner en kunt het selecteren om de begrenzingskaders te zien.
 
-    ![4 blikken tomatenpuree met begrenzingskaders rond elk blik](../../../../../translated_images/nl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 blikjes tomatenpuree met een begrenzingskader rond elk blikje](../../../../../translated_images/nl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Voorraad tellen
 
-In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als deze overlap veel groter was, zouden de begrenzingskaders mogelijk hetzelfde object aangeven. Om de objecten correct te tellen, moet je kaders met een significante overlap negeren.
+In de afbeelding hierboven overlappen de begrenzingskaders elkaar een beetje. Als deze overlap veel groter was, zouden de begrenzingskaders mogelijk hetzelfde object aanduiden. Om de objecten correct te tellen, moet je kaders met een aanzienlijke overlap negeren.
 
-### Taak - voorraad tellen met negeren van overlap
+### Taak - voorraad tellen zonder overlappende kaders
 
-1. Het Pip-pakket [Shapely](https://pypi.org/project/Shapely/) kan worden gebruikt om de intersectie te berekenen. Als je een Raspberry Pi gebruikt, moet je eerst een bibliotheekafhankelijkheid installeren:
+1. Het Pip-pakket [Shapely](https://pypi.org/project/Shapely/) kan worden gebruikt om de doorsnede te berekenen. Als je een Raspberry Pi gebruikt, moet je eerst een bibliotheekafhankelijkheid installeren:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Installeer het Shapely Pip-pakket:
+1. Installeer het Pip-pakket Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat je dit uitvoert vanuit de geactiveerde virtuele omgeving.
+    Als je een virtueel IoT-apparaat gebruikt, voer dit dan uit vanuit de geactiveerde virtuele omgeving.
 
-1. Voeg de volgende importinstructie toe aan de bovenkant van het bestand `app.py`:
+1. Voeg de volgende importinstructie toe bovenaan het `app.py` bestand:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Dit importeert de code die nodig is om polygonen te maken om overlap te berekenen.
+    Hiermee wordt code geïmporteerd die nodig is om polygonen te maken en de overlap te berekenen.
 
-1. Voeg boven de code die de begrenzingskaders tekent de volgende code toe:
+1. Voeg de volgende code toe boven de code die de begrenzingskaders tekent:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Dit definieert het percentage overlap dat is toegestaan voordat de begrenzingskaders als hetzelfde object worden beschouwd. 0.20 definieert een overlap van 20%.
+    Hiermee wordt het toegestane overlappercentage ingesteld voordat de begrenzingskaders als hetzelfde object worden beschouwd. 0,20 staat voor een overlap van 20%.
 
-1. Om overlap te berekenen met Shapely, moeten de begrenzingskaders worden omgezet in Shapely-polygonen. Voeg de volgende functie toe om dit te doen:
+1. Om de overlap met Shapely te berekenen, moeten de begrenzingskaders worden omgezet in Shapely-polygonen. Voeg de volgende functie toe om dit te doen:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Deze functie maakt een polygoon met behulp van het begrenzingskader van een voorspelling.
+    Hiermee wordt een polygoon gemaakt met behulp van het begrenzingskader van een voorspelling.
 
-1. De logica voor het verwijderen van overlappende objecten omvat het vergelijken van alle begrenzingskaders. Als een paar voorspellingen begrenzingskaders heeft die meer dan de drempel overlappen, wordt een van de voorspellingen verwijderd. Om alle voorspellingen te vergelijken, vergelijk je voorspelling 1 met 2, 3, 4, enz., vervolgens 2 met 3, 4, enz. De volgende code doet dit:
+1. De logica voor het verwijderen van overlappende objecten vergelijkt alle begrenzingskaders. Als de begrenzingskaders van een paar voorspellingen meer overlappen dan de drempelwaarde, wordt een van de voorspellingen verwijderd. Om alle voorspellingen te vergelijken, vergelijk je voorspelling 1 met 2, 3, 4 enzovoort, en vervolgens 2 met 3, 4 enzovoort. De volgende code doet dit:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ In de afbeelding hierboven hebben de begrenzingskaders een kleine overlap. Als d
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    De overlap wordt berekend met behulp van de Shapely-methode `Polygon.intersection`, die een polygoon retourneert met de overlap. Het gebied wordt vervolgens berekend vanuit deze polygoon. Deze overlappendrempel is geen absolute waarde, maar moet een percentage zijn van het begrenzingskader. Daarom wordt het kleinste begrenzingskader gevonden, en de overlappendrempel wordt gebruikt om te berekenen welk gebied de overlap kan hebben om niet het percentage overlappendrempel van het kleinste begrenzingskader te overschrijden. Als de overlap dit overschrijdt, wordt de voorspelling gemarkeerd voor verwijdering.
+    De overlap wordt berekend met de Shapely- `Polygon.intersection` methode die een polygoon met de overlap teruggeeft. Vervolgens wordt de oppervlakte van deze polygoon berekend. Deze overlappingsdrempel is geen absolute waarde, maar moet een percentage van het begrenzingskader zijn. Daarom wordt het kleinste begrenzingskader bepaald en wordt de overlappingsdrempel gebruikt om te berekenen hoe groot de oppervlakte van de overlap mag zijn zonder het toegestane overlappercentage van het kleinste begrenzingskader te overschrijden. Als de overlap groter is, wordt de voorspelling gemarkeerd voor verwijdering.
 
-    Zodra een voorspelling is gemarkeerd voor verwijdering, hoeft deze niet opnieuw te worden gecontroleerd, dus de interne lus breekt af om de volgende voorspelling te controleren. Je kunt geen items uit een lijst verwijderen terwijl je er doorheen iterereert, dus de begrenzingskaders die meer dan de drempel overlappen, worden toegevoegd aan de lijst `to_delete` en vervolgens aan het einde verwijderd.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Ten slotte wordt het aantal voorraad naar de console afgedrukt. Dit kan vervolgens worden verzonden naar een IoT-service om te waarschuwen als de voorraadniveaus laag zijn. Al deze code bevindt zich vóór het tekenen van de begrenzingskaders, zodat je de voorraadvoorspellingen zonder overlap kunt zien op de gegenereerde afbeeldingen.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Dit is een zeer eenvoudige manier om overlap te verwijderen, waarbij alleen de eerste in een overlappend paar wordt verwijderd. Voor productiecode zou je hier meer logica willen toevoegen, zoals het overwegen van de overlap tussen meerdere objecten, of als één begrenzingskader volledig wordt ingesloten door een ander.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Voer de app uit met de camera gericht op wat voorraad op een plank. De uitvoer geeft het aantal begrenzingskaders aan zonder overlap die de drempel overschrijdt. Probeer de waarde van `overlap_threshold` aan te passen om te zien dat voorspellingen worden genegeerd.
+1. Voer de app uit met de camera gericht op voorraad op een plank. De uitvoer geeft het aantal begrenzingskaders aan zonder overlap die de drempelwaarde overschrijdt. Probeer de waarde `overlap_threshold` aan te passen om te zien welke voorspellingen worden genegeerd.
 
-> 💁 Je kunt deze code vinden in de map [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) of [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Je vindt deze code in de map [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) of [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Je voorraadtelprogramma was een succes!
+😀 Je voorraadtelprogramma is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

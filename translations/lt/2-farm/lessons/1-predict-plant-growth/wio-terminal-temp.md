@@ -1,70 +1,70 @@
-# Matuokite temperatūrą - Wio Terminal
+# Temperatūros matavimas – Wio Terminal
 
-Šioje pamokos dalyje pridėsite temperatūros jutiklį prie savo Wio Terminal ir nuskaitysite temperatūros reikšmes iš jo.
+Šioje pamokos dalyje prie Wio Terminal prijungsite temperatūros jutiklį ir nuskaitysite temperatūros reikšmes.
 
-## Aparatūra
+## Aparatinė įranga
 
-Wio Terminal reikalingas temperatūros jutiklis.
+Wio Terminal reikia temperatūros jutiklio.
 
-Jutiklis, kurį naudosite, yra [DHT11 drėgmės ir temperatūros jutiklis](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kuris sujungia 2 jutiklius viename pakete. Tai gana populiarus jutiklis, kurį galima rasti įvairiuose komerciškai prieinamuose modeliuose, sujungiančiuose temperatūrą, drėgmę ir kartais atmosferos slėgį. Temperatūros jutiklio komponentas yra termistorius su neigiamu temperatūros koeficientu (NTC), kurio varža mažėja, kai temperatūra didėja.
+Naudosite [DHT11 drėgmės ir temperatūros jutiklį](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kuriame viename korpuse yra 2 jutikliai. Šis jutiklis gana populiarus; rinkoje galima rasti nemažai jutiklių, kurie matuoja temperatūrą, drėgmę ir kartais atmosferos slėgį. Temperatūros jutiklio dalis yra neigiamo temperatūrinio koeficiento (NTC) termistorius – termistorius, kurio varža mažėja kylant temperatūrai.
 
-Tai yra skaitmeninis jutiklis, todėl jis turi integruotą ADC, kuris sukuria skaitmeninį signalą, turintį temperatūros ir drėgmės duomenis, kuriuos mikrovaldiklis gali nuskaityti.
+Tai skaitmeninis jutiklis, todėl jame yra ADC, kuris sukuria skaitmeninį signalą su temperatūros ir drėgmės duomenimis, kuriuos gali nuskaityti mikrovaldiklis.
 
 ### Prijunkite temperatūros jutiklį
 
-Grove temperatūros jutiklis gali būti prijungtas prie Wio Terminal skaitmeninio prievado.
+Grove temperatūros jutiklį galima prijungti prie Wio Terminal skaitmeninio prievado.
 
-#### Užduotis - prijunkite temperatūros jutiklį
+#### Užduotis – prijunkite temperatūros jutiklį
 
 Prijunkite temperatūros jutiklį.
 
 ![Grove temperatūros jutiklis](../../../../../translated_images/lt/grove-dht11.07f8eafceee17004.webp)
 
-1. Įstatykite vieną Grove kabelio galą į lizdą ant drėgmės ir temperatūros jutiklio. Kabelis įsistatys tik viena kryptimi.
+1. Vieną Grove kabelio galą įkiškite į drėgmės ir temperatūros jutiklio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Kai Wio Terminal yra atjungtas nuo kompiuterio ar kito maitinimo šaltinio, prijunkite kitą Grove kabelio galą prie dešiniojo Grove lizdo Wio Terminal, žiūrint į ekraną. Tai yra lizdas, esantis toliausiai nuo maitinimo mygtuko.
+1. Atjungę Wio Terminal nuo kompiuterio ar kito maitinimo šaltinio, kitą Grove kabelio galą prijunkite prie dešinėje pusėje esančio Wio Terminal Grove lizdo, žiūrint į ekraną. Tai lizdas, esantis toliausiai nuo maitinimo mygtuko.
 
-![Grove temperatūros jutiklis prijungtas prie dešiniojo lizdo](../../../../../translated_images/lt/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Grove temperatūros jutiklis, prijungtas prie dešiniojo lizdo](../../../../../translated_images/lt/wio-temperature-sensor.2934928f38c7f79a.webp)
 
 ## Programuokite temperatūros jutiklį
 
-Dabar Wio Terminal galima programuoti, kad naudotų prijungtą temperatūros jutiklį.
+Dabar galima užprogramuoti Wio Terminal naudoti prijungtą temperatūros jutiklį.
 
-### Užduotis - programuokite temperatūros jutiklį
+### Užduotis – užprogramuokite temperatūros jutiklį
 
-Programuokite įrenginį.
+Užprogramuokite įrenginį.
 
-1. Sukurkite naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `temperature-sensor`. Pridėkite kodą `setup` funkcijoje, kad sukonfigūruotumėte serijinį prievadą.
+1. Sukurkite visiškai naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `temperature-sensor`. Pridėkite kodą į `setup` funkciją, kad sukonfigūruotumėte nuoseklųjį prievadą.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti PlatformIO projektą 1 projekte, 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip sukurti PlatformIO projektą 1 projekto 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Pridėkite bibliotekos priklausomybę Seeed Grove drėgmės ir temperatūros jutiklio bibliotekai į projekto `platformio.ini` failą:
+1. Pridėkite Seeed Grove drėgmės ir temperatūros jutiklio bibliotekos priklausomybę prie projekto `platformio.ini` failą:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip pridėti bibliotekas į PlatformIO projektą 1 projekte, 4 pamokoje](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip pridėti bibliotekas prie PlatformIO projekto 1 projekto 4 pamokoje](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Pridėkite šiuos `#include` direktyvas failo viršuje, po esamo `#include <Arduino.h>`:
+1. Pridėkite šias `#include` direktyvas failo pradžioje, po jau esamomis `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Tai importuoja failus, reikalingus sąveikai su jutikliu. `DHT.h` antraštės failas turi kodą, skirtą pačiam jutikliui, o `SPI.h` antraštės pridėjimas užtikrina, kad kodas, reikalingas sąveikai su jutikliu, bus susietas, kai programa bus kompiliuojama.
+    Taip importuojami failai, reikalingi sąveikai su jutikliu. Antraštės `DHT.h` faile yra paties jutiklio kodas, o pridėjus `SPI.h` antraštės failą, kodas, reikalingas ryšiui su jutikliu, įtraukiamas kompiliuojant programą.
 
-1. Prieš `setup` funkciją deklaruokite DHT jutiklį:
+1. Prieš`setup` funkciją deklaruokite DHT jutiklį:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Tai deklaruoja `DHT` klasės egzempliorių, kuris valdo **D**igital **H**umidity ir **T**emperature jutiklį. Jis prijungtas prie prievado `D0`, dešiniojo Grove lizdo Wio Terminal. Antrasis parametras nurodo, kad naudojamas *DHT11* jutiklis - biblioteka, kurią naudojate, palaiko kitus šio jutiklio variantus.
+    Taip deklaruojamas klasės `DHT` egzempliorius, kuris valdo **D**igital **H**umidity ir **T**emperature jutiklį. Jis prijungtas prie prievado `D0`, dešiniojo Wio Terminal Grove lizdo. Antrasis parametras nurodo kodui, kad naudojamas *DHT11* jutiklis – naudojama biblioteka palaiko ir kitus šio jutiklio variantus.
 
-1. `setup` funkcijoje pridėkite kodą, kad nustatytumėte serijinį ryšį:
+1. Funkcijoje `setup` pridėkite kodą nuosekliajam ryšiui nustatyti:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Programuokite įrenginį.
     }
     ```
 
-1. `setup` funkcijos pabaigoje, po paskutinio `delay`, pridėkite iškvietimą, kad paleistumėte DHT jutiklį:
+1. Funkcijos `setup` pabaigoje, po paskutinio `delay`, pridėkite DHT jutiklio paleidimo iškvietimą:
 
     ```cpp
     dht.begin();
     ```
 
-1. `loop` funkcijoje pridėkite kodą, kad iškviestumėte jutiklį ir atspausdintumėte temperatūrą į serijinį prievadą:
+1. Funkcijoje `loop` pridėkite kodą, kuris iškviečia jutiklį ir išveda temperatūrą į nuoseklųjį prievadą:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Programuokite įrenginį.
     }
     ```
 
-    Šis kodas deklaruoja tuščią 2 plaukiojančių taškų masyvą ir perduoda jį `readTempAndHumidity` iškvietimui `DHT` egzemplioriuje. Šis iškvietimas užpildo masyvą 2 reikšmėmis - drėgmė įrašoma į 0-ąjį masyvo elementą (prisiminkite, kad C++ masyvai yra 0 pagrindo, todėl 0-asis elementas yra „pirmasis“ masyvo elementas), o temperatūra įrašoma į 1-ąjį elementą.
+    Šiuo kodu deklaruojamas tuščias 2 slankiojo kablelio skaičių masyvas ir jis perduodamas iškvietimui `readTempAndHumidity` egzemplioriuje `DHT` . Šis iškvietimas užpildo masyvą 2 reikšmėmis – drėgmė įrašoma į 0-ąjį masyvo elementą (atminkite, kad C++ masyvai indeksuojami nuo 0, todėl 0-asis elementas yra „pirmasis“ masyvo elementas), o temperatūra įrašoma į 1-ąjį elementą.
 
-    Temperatūra nuskaitoma iš 1-ojo masyvo elemento ir atspausdinama į serijinį prievadą.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Temperatūra nuskaitoma Celsijaus laipsniais. Amerikiečiams, norint konvertuoti ją į Farenheito laipsnius, padalykite Celsijaus reikšmę iš 5, tada padauginkite iš 9 ir pridėkite 32. Pavyzdžiui, temperatūros reikšmė 20°C tampa ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Sukurkite ir įkelkite kodą į Wio Terminal.
+1. Sukompiliuokite kodą ir įkelkite jį į Wio Terminal.
 
-    > ⚠️ Jei reikia, galite pasinaudoti [instrukcijomis, kaip sukurti PlatformIO projektą 1 projekte, 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Jei reikia, galite peržiūrėti [instrukcijas, kaip sukurti PlatformIO projektą 1 projekto 1 pamokoje](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Įkėlus, galite stebėti temperatūrą naudodami serijinį monitorių:
+1. Įkėlę kodą, temperatūrą galite stebėti naudodami nuosekliojo prievado monitorių:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Programuokite įrenginį.
     Temperature: 24.00°C
     ```
 
-> 💁 Šį kodą galite rasti [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Jūsų temperatūros jutiklio programa buvo sėkminga!
+😀 Temperatūros jutiklio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,54 +1,54 @@
 # Makipag-ugnayan sa pisikal na mundo gamit ang mga sensor at actuator
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-3.cc3b7b4cd646de59.webp)
+![Pangkalahatang-ideya ng araling ito sa anyong sketchnote](../../../../../translated_images/tl/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para sa mas malaking bersyon.
 
-Ang araling ito ay itinuro bilang bahagi ng [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Ang aralin ay itinuro sa 2 video - isang 1 oras na leksyon, at isang 1 oras na office hour na mas malalim na tinalakay ang mga bahagi ng aralin at sinagot ang mga tanong.
+Itinuro ang araling ito bilang bahagi ng seryeng [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Itinuro ang aralin sa 2 video—isang 1 oras na aralin at isang 1 oras na sesyon sa opisina na mas malalim na tumalakay sa ilang bahagi ng aralin at sumagot sa mga tanong.
 
 [![Aralin 3: Makipag-ugnayan sa Pisikal na Mundo gamit ang mga Sensor at Actuator](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Aralin 3: Makipag-ugnayan sa Pisikal na Mundo gamit ang mga Sensor at Actuator - Office hours](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Aralin 3: Makipag-ugnayan sa Pisikal na Mundo gamit ang mga Sensor at Actuator - Mga oras ng konsultasyon](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 I-click ang mga imahe sa itaas para mapanood ang mga video
+> 🎥 I-click ang mga larawan sa itaas para panoorin ang mga video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Panimula
 
-Ang araling ito ay nagpapakilala ng dalawang mahalagang konsepto para sa iyong IoT device - mga sensor at actuator. Magkakaroon ka rin ng hands-on na karanasan sa pareho, magdadagdag ng light sensor sa iyong IoT project, at maglalagay ng LED na kontrolado ng light levels, na epektibong bumubuo ng isang nightlight.
+Ipinapakilala sa araling ito ang dalawang mahahalagang konsepto para sa iyong IoT device—mga sensor at actuator. Gagamit ka rin mismo ng dalawang ito: magdaragdag ka ng light sensor sa iyong IoT project, at pagkatapos ay LED na kinokontrol ng mga antas ng liwanag, para makabuo ng ilaw-panggabi.
 
-Sa araling ito, tatalakayin natin:
+Tatalakayin sa araling ito ang:
 
-* [Ano ang mga sensor?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Gumamit ng sensor](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Mga uri ng sensor](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Ano ang mga actuator?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Gumamit ng actuator](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Mga uri ng actuator](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Ano ang mga sensor?](#what-are-sensors)
+* [Gumamit ng sensor](#use-a-sensor)
+* [Mga uri ng sensor](#sensor-types)
+* [Ano ang mga actuator?](#what-are-actuators)
+* [Gumamit ng actuator](#use-an-actuator)
+* [Mga uri ng actuator](#actuator-types)
 
 ## Ano ang mga sensor?
 
-Ang mga sensor ay mga hardware device na nakakaramdam sa pisikal na mundo - sinusukat nila ang isa o higit pang mga katangian sa kanilang paligid at ipinapadala ang impormasyon sa isang IoT device. Ang mga sensor ay sumasaklaw sa napakaraming uri ng device dahil napakaraming bagay ang maaaring sukatin, mula sa natural na mga katangian tulad ng temperatura ng hangin hanggang sa pisikal na interaksyon tulad ng paggalaw.
+Mga hardware device ang mga sensor na nakakaramdam sa pisikal na mundo—sinusukat nila ang isa o higit pang katangian sa paligid ng mga ito at ipinadadala ang impormasyon sa isang IoT device. Napakaraming uri ng sensor dahil maraming bagay ang masusukat, mula sa mga likas na katangian gaya ng temperatura ng hangin hanggang sa mga pisikal na interaksiyon gaya ng paggalaw.
 
-Ilan sa mga karaniwang sensor ay:
+Kabilang sa ilang karaniwang sensor ang:
 
-* Mga temperature sensor - nararamdaman ang temperatura ng hangin o ang temperatura ng kung saan sila nakalubog. Para sa mga hobbyist at developer, kadalasang pinagsasama ang mga ito sa air pressure at humidity sa isang sensor.
-* Mga button - nararamdaman kung kailan sila pinindot.
-* Mga light sensor - nakikita ang antas ng liwanag at maaaring para sa partikular na mga kulay, UV light, IR light, o pangkalahatang nakikitang liwanag.
-* Mga camera - nararamdaman ang visual na representasyon ng mundo sa pamamagitan ng pagkuha ng litrato o streaming video.
-* Mga accelerometer - nararamdaman ang paggalaw sa iba't ibang direksyon.
-* Mga mikropono - nararamdaman ang tunog, alinman sa pangkalahatang antas ng tunog o direksyunal na tunog.
+* Mga sensor ng temperatura—sinusukat ng mga ito ang temperatura ng hangin o ng bagay na nakalubog sa mga ito. Para sa mga mahilig gumawa ng proyekto at developer, madalas na pinagsasama ang mga ito sa isang sensor kasama ng pagsukat ng presyon ng hangin at halumigmig.
+* Mga button—nadidetect ng mga ito kapag pinindot ang mga ito.
+* Mga light sensor—natutukoy ng mga ito ang antas ng liwanag at maaaring para sa mga partikular na kulay, UV light, IR light, o pangkalahatang nakikitang liwanag.
+* Mga camera—nakakakuha ang mga ito ng biswal na representasyon ng mundo sa pamamagitan ng pagkuha ng litrato o pag-stream ng video.
+* Mga accelerometer—natutukoy ng mga ito ang paggalaw sa maraming direksiyon.
+* Mga mikropono—natutukoy ng mga ito ang tunog, alinman sa pangkalahatang antas ng tunog o tunog na nagmumula sa isang partikular na direksiyon.
 
-✅ Mag-research. Anong mga sensor ang mayroon sa iyong telepono?
+✅ Magsaliksik. Anong mga sensor ang mayroon ang telepono mo?
 
-Ang lahat ng sensor ay may isang bagay na pareho - kino-convert nila ang anumang nararamdaman nila sa isang electrical signal na maaaring ma-interpret ng isang IoT device. Kung paano ito na-interpret ay nakadepende sa sensor, pati na rin sa communication protocol na ginagamit upang makipag-ugnayan sa IoT device.
+Iisa ang katangian ng lahat ng sensor—ginagawa nilang electrical signal ang anumang nadarama ng mga ito, at nabibigyang-kahulugan ito ng isang IoT device. Depende sa sensor at sa protocol ng komunikasyong ginagamit para makipag-ugnayan sa IoT device kung paano bibigyang-kahulugan ang electrical signal na ito.
 
 ## Gumamit ng sensor
 
-Sundin ang kaukulang gabay sa ibaba upang magdagdag ng sensor sa iyong IoT device:
+Sundin ang naaangkop na gabay sa ibaba para magdagdag ng sensor sa iyong IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-sensor.md)
 * [Single-board computer - Raspberry Pi](pi-sensor.md)
@@ -56,76 +56,76 @@ Sundin ang kaukulang gabay sa ibaba upang magdagdag ng sensor sa iyong IoT devic
 
 ## Mga uri ng sensor
 
-Ang mga sensor ay maaaring analog o digital.
+Analog o digital ang mga sensor.
 
-### Analog sensor
+### Mga analog sensor
 
-Ang ilan sa mga pinaka-basic na sensor ay analog sensor. Ang mga sensor na ito ay tumatanggap ng boltahe mula sa IoT device, ina-adjust ng mga component ng sensor ang boltahe, at ang boltahe na ibinabalik mula sa sensor ay sinusukat upang makuha ang halaga ng sensor.
+Ilan sa mga pinakasimpleng sensor ay mga analog sensor. Tumatanggap ang mga sensor na ito ng boltahe mula sa IoT device, binabago ng mga bahagi ng sensor ang boltahe na ito, at sinusukat ang boltahe na ibinabalik ng sensor upang makuha ang halaga ng sensor.
 
-> 🎓 Ang boltahe ay isang sukat kung gaano kalakas ang "tulak" upang ilipat ang kuryente mula sa isang lugar patungo sa isa pa, tulad ng mula sa positibong terminal ng baterya patungo sa negatibong terminal. Halimbawa, ang isang standard na AA battery ay 1.5V (V ang simbolo para sa volts) at maaaring itulak ang kuryente gamit ang lakas na 1.5V mula sa positibong terminal nito patungo sa negatibong terminal. Ang iba't ibang electrical hardware ay nangangailangan ng iba't ibang boltahe upang gumana, halimbawa, ang isang LED ay maaaring magliwanag sa pagitan ng 2-3V, ngunit ang isang 100W filament lightbulb ay mangangailangan ng 240V. Maaari kang magbasa pa tungkol sa boltahe sa [Voltage page sa Wikipedia](https://wikipedia.org/wiki/Voltage).
+> 🎓 Sukat ang boltahe kung gaano kalakas ang puwersang nagtutulak sa kuryente mula sa isang lugar papunta sa iba, gaya ng mula sa positibong terminal ng baterya papunta sa negatibong terminal. Halimbawa, 1.5V ang boltahe ng karaniwang AA na baterya (Ang V ang simbolo para sa volts) at kaya nitong itulak ang kuryente nang may lakas na 1.5V mula sa positibong terminal nito papunta sa negatibong terminal. Iba-iba ang boltahe na kailangan ng iba't ibang kagamitang de-kuryente para gumana; halimbawa, maaaring umilaw ang LED sa 2-3V, pero mangangailangan ng 240V ang 100W na bombilyang may filament. Magbasa pa tungkol sa boltahe sa [pahina ng Wikipedia tungkol sa boltahe](https://wikipedia.org/wiki/Voltage).
 
-Isang halimbawa nito ay ang potentiometer. Ito ay isang dial na maaari mong paikutin sa pagitan ng dalawang posisyon at sinusukat ng sensor ang pag-ikot.
+Isang halimbawa nito ang potentiometer. Isa itong dial na maaari mong ikutin sa pagitan ng dalawang posisyon, at sinusukat ng sensor ang pag-ikot nito.
 
-![Isang potentiometer na nakatakda sa mid point na pinapadalhan ng 5 volts na nagbabalik ng 3.8 volts](../../../../../translated_images/tl/potentiometer.35a348b9ce22f6ec.webp)
+![Isang potentiometer na nasa gitnang posisyon; pinadalhan ito ng 5 volts at nagbalik ito ng 3.8 volts](../../../../../translated_images/tl/potentiometer.35a348b9ce22f6ec.webp)
 
-Ang IoT device ay magpapadala ng electrical signal sa potentiometer sa isang boltahe, tulad ng 5 volts (5V). Habang ina-adjust ang potentiometer, binabago nito ang boltahe na lumalabas sa kabilang panig. Halimbawa, isipin mo na mayroon kang potentiometer na may label bilang isang dial na mula 0 hanggang [11](https://wikipedia.org/wiki/Up_to_eleven), tulad ng volume knob sa isang amplifier. Kapag ang potentiometer ay nasa full off position (0), 0V (0 volts) ang lalabas. Kapag ito ay nasa full on position (11), 5V (5 volts) ang lalabas.
+Magpapadala ang IoT device ng electrical signal na may boltahe, gaya ng 5 volts, papunta sa potentiometer (5V). Habang inaayos ang potentiometer, nagbabago ang boltahe na lumalabas sa kabilang panig nito. Isipin mong may label ang dial ng potentiometer na mula 0 hanggang [11](https://wikipedia.org/wiki/Up_to_eleven), gaya ng volume knob sa isang amplifier. Kapag nakatakda sa ganap na patay na posisyon ang potentiometer (0) ay 0V (0 volts) ang lalabas. Kapag nakatakda naman ito sa ganap na bukas na posisyon (11), 5V (5 volts) ang lalabas.
 
-> 🎓 Ito ay isang oversimplification, at maaari kang magbasa pa tungkol sa potentiometer at variable resistors sa [potentiometer Wikipedia page](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Pinasimple lamang ito; magbasa pa tungkol sa mga potentiometer at variable resistor sa [pahina ng Wikipedia tungkol sa potentiometer](https://wikipedia.org/wiki/Potentiometer).
 
-Ang boltahe na lumalabas sa sensor ay binabasa ng IoT device, at ang device ay maaaring tumugon dito. Depende sa sensor, ang boltahe na ito ay maaaring arbitraryong halaga o maaaring i-map sa isang standard na unit. Halimbawa, ang isang analog temperature sensor na batay sa [thermistor](https://wikipedia.org/wiki/Thermistor) ay nagbabago ng resistance nito depende sa temperatura. Ang output voltage ay maaaring i-convert sa temperatura sa Kelvin, at kaukulang sa °C o °F, sa pamamagitan ng mga kalkulasyon sa code.
+Binabasa ng IoT device ang boltahe na lumalabas sa sensor, at maaari itong tumugon batay rito. Depende sa sensor kung di-tiyak na halaga ito o tumutugma sa isang pamantayang yunit. Halimbawa, ang analog temperature sensor na batay sa [thermistor](https://wikipedia.org/wiki/Thermistor) ay nagbabago ng resistansiya nito depende sa temperatura. Maaari namang kalkulahin sa code ang temperatura sa Kelvin mula sa boltahe ng output, at mula rito ay makuha ang katumbas nito sa °C o °F.
 
-✅ Ano sa tingin mo ang mangyayari kung ang sensor ay magbalik ng mas mataas na boltahe kaysa sa ipinadala (halimbawa mula sa isang external power supply)? ⛔️ HUWAG subukan ito.
+✅ Ano sa palagay mo ang mangyayari kung mas mataas ang boltahe na ibabalik ng sensor kaysa sa ipinadala (halimbawa, kung nagmula ito sa panlabas na power supply)? ⛔️ HUWAG itong subukan.
 
-#### Analog to digital conversion
+#### Pag-convert mula analog tungong digital
 
-Ang mga IoT device ay digital - hindi sila gumagana sa analog na mga halaga, gumagana lamang sila sa 0s at 1s. Nangangahulugan ito na ang mga analog sensor value ay kailangang i-convert sa digital signal bago ito ma-proseso. Maraming IoT device ang may analog-to-digital converters (ADCs) upang i-convert ang analog inputs sa digital na representasyon ng kanilang halaga. Ang mga sensor ay maaari ring gumana sa ADCs sa pamamagitan ng connector board. Halimbawa, sa Seeed Grove ecosystem gamit ang Raspberry Pi, ang mga analog sensor ay kumokonekta sa mga partikular na port sa isang 'hat' na nakapatong sa Pi na nakakonekta sa GPIO pins ng Pi, at ang hat na ito ay may ADC upang i-convert ang boltahe sa digital signal na maaaring ipadala mula sa GPIO pins ng Pi.
+Digital ang mga IoT device—hindi gumagana ang mga ito sa mga analog na halaga, 0 at 1 lamang ang ginagamit ng mga ito. Nangangahulugan ito na kailangang gawing digital signal ang mga halaga mula sa analog sensor bago maproseso ang mga ito. Maraming IoT device ang may analog-to-digital converter (ADCs) para gawing digital na representasyon ng halaga ang mga analog input. Maaari ring gumana ang mga sensor kasama ng ADC sa pamamagitan ng connector board. Halimbawa, sa Seeed Grove ecosystem na may Raspberry Pi, ikinakabit ang mga analog sensor sa mga partikular na port sa isang 'hat' na nakapatong sa Pi at nakakonekta sa mga GPIO pin nito. May ADC ang hat na ito para gawing digital signal ang boltahe na maaaring ipadala palabas sa mga GPIO pin ng Pi.
 
-Halimbawa, isipin mo na mayroon kang analog light sensor na nakakonekta sa isang IoT device na gumagamit ng 3.3V at nagbabalik ng halaga na 1V. Ang 1V na ito ay walang kahulugan sa digital na mundo, kaya kailangang i-convert. Ang boltahe ay iko-convert sa analog na halaga gamit ang isang scale depende sa device at sensor. Isang halimbawa ay ang Seeed Grove light sensor na naglalabas ng mga halaga mula 0 hanggang 1,023. Para sa sensor na ito na tumatakbo sa 3.3V, ang 1V output ay magiging halaga na 300. Ang IoT device ay hindi kayang hawakan ang 300 bilang analog na halaga, kaya ang halaga ay iko-convert sa `0000000100101100`, ang binary na representasyon ng 300 ng Grove hat. Ito ay ipoproseso ng IoT device.
+Isipin mong nakakonekta sa IoT device na gumagamit ng 3.3V ang isang analog light sensor at nagbabalik ito ng halagang 1V. Walang kahulugan ang 1V na ito sa digital na mundo, kaya kailangang i-convert ito. Gagawing analog na halaga ang boltahe gamit ang iskala na nakadepende sa device at sensor. Halimbawa, naglalabas ng mga halagang 0 hanggang 1,023 ang Seeed Grove light sensor. Para sa sensor na ito na gumagana sa 3.3V, katumbas ng halagang 300 ang output na 1V. Hindi kayang hawakan ng IoT device ang 300 bilang analog na halaga, kaya iko-convert ang halaga sa `0000000100101100`, ang binary na representasyon ng 300 ng Grove hat. Ipoproseso ito pagkatapos ng IoT device.
 
-✅ Kung hindi mo alam ang binary, mag-research ng kaunti upang matutunan kung paano nire-represent ang mga numero gamit ang 0s at 1s. Ang [BBC Bitesize introduction to binary lesson](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) ay isang magandang lugar upang magsimula.
+✅ Kung hindi mo alam ang binary, magsaliksik nang kaunti para malaman kung paano kinakatawan ang mga numero gamit ang 0 at 1. Magandang panimula ang [aralin ng BBC Bitesize tungkol sa binary](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Mula sa coding perspective, ang lahat ng ito ay karaniwang hinahawakan ng mga library na kasama ng mga sensor, kaya hindi mo kailangang alalahanin ang conversion na ito. Para sa Grove light sensor, gagamitin mo ang Python library at tatawagin ang `light` property, o gagamitin ang Arduino library at tatawagin ang `analogRead` upang makakuha ng halaga na 300.
+Karaniwang mga library na kasama ng mga sensor ang humahawak sa lahat ng ito mula sa pananaw ng pagko-code, kaya hindi mo kailangang ikaw mismo ang mag-asikaso sa conversion. Para sa Grove light sensor, gagamitin mo ang Python library at tatawagin ang `light` property, o gagamitin ang Arduino library at tatawagin ang `analogRead` para makuha ang halagang 300.
 
-### Digital sensor
+### Mga digital sensor
 
-Ang mga digital sensor, tulad ng analog sensor, ay nakakakita sa mundo sa paligid nila gamit ang mga pagbabago sa electrical voltage. Ang pagkakaiba ay naglalabas sila ng digital signal, alinman sa pamamagitan ng pagsukat lamang ng dalawang estado o sa pamamagitan ng paggamit ng built-in na ADC. Ang mga digital sensor ay nagiging mas karaniwan upang maiwasan ang pangangailangan na gumamit ng ADC alinman sa connector board o sa IoT device mismo.
+Gaya ng mga analog sensor, nadedetect ng mga digital sensor ang paligid sa pamamagitan ng mga pagbabago sa boltahe ng kuryente. Ang kaibahan, digital signal ang inilalabas ng mga ito, sa pamamagitan man ng pagsukat sa dalawang estado lamang o paggamit ng built-in na ADC. Lalong nagiging karaniwan ang mga digital sensor upang hindi na kailangang gumamit ng ADC sa connector board o sa mismong IoT device.
 
-Ang pinakasimpleng digital sensor ay isang button o switch. Ito ay isang sensor na may dalawang estado, on o off.
+Ang pinakasimpleng digital sensor ay button o switch. Sensor ito na may dalawang estado: nakabukas o nakapatay.
 
-![Isang button na pinapadalhan ng 5 volts. Kapag hindi pinindot, nagbabalik ito ng 0 volts, kapag pinindot, nagbabalik ito ng 5 volts](../../../../../translated_images/tl/button.eadb560b77ac45e5.webp)
+![Pinadadalhan ng 5 volts ang isang button. Kapag hindi ito pinindot, nagbabalik ito ng 0 volts; kapag pinindot, nagbabalik ito ng 5 volts](../../../../../translated_images/tl/button.eadb560b77ac45e5.webp)
 
-Ang mga pin sa IoT device tulad ng GPIO pins ay maaaring direktang sukatin ang signal na ito bilang 0 o 1. Kung ang boltahe na ipinadala ay pareho sa boltahe na ibinalik, ang halaga na nabasa ay 1, kung hindi, ang halaga na nabasa ay 0. Walang pangangailangan na i-convert ang signal, maaari lamang itong maging 1 o 0.
+Direktang masusukat ng mga pin sa IoT device, gaya ng GPIO pin, ang signal na ito bilang 0 o 1. Kung kapareho ng ipinadalang boltahe ang boltahe na ibinalik, 1 ang halagang mababasa; kung hindi, 0 ang mababasa. Hindi kailangang i-convert ang signal dahil 1 o 0 lamang ang maaari nitong maging halaga.
 
-> 💁 Ang mga boltahe ay hindi kailanman eksakto lalo na dahil ang mga component sa isang sensor ay may resistance, kaya karaniwang may tolerance. Halimbawa, ang GPIO pins sa isang Raspberry Pi ay gumagana sa 3.3V, at nagbabasa ng return signal na higit sa 1.8V bilang 1, mas mababa sa 1.8V bilang 0.
+> 💁 Hindi kailanman eksakto ang mga boltahe, lalo na dahil may kaunting resistansiya ang mga bahagi ng sensor, kaya karaniwang may tinatanggap na saklaw ng paglihis. Halimbawa, gumagana sa 3.3V ang mga GPIO pin ng Raspberry Pi, at binabasa bilang 1 ang ibinalik na signal na mas mataas sa 1.8V at bilang 0 ang mas mababa sa 1.8V.
 
-* 3.3V ang pumapasok sa button. Ang button ay naka-off kaya 0V ang lumalabas, nagbibigay ng halaga na 0
-* 3.3V ang pumapasok sa button. Ang button ay naka-on kaya 3.3V ang lumalabas, nagbibigay ng halaga na 1
+* Pumapasok sa button ang 3.3V. Naka-off ang button kaya 0V ang lumalabas, na nagbibigay ng halagang 0
+* Pumapasok sa button ang 3.3V. Naka-on ang button kaya 3.3V ang lumalabas, na nagbibigay ng halagang 1
 
-Ang mas advanced na digital sensor ay nagbabasa ng analog na mga halaga, pagkatapos ay kino-convert ang mga ito gamit ang on-board ADCs sa digital signal. Halimbawa, ang isang digital temperature sensor ay gagamit pa rin ng thermocouple sa parehong paraan tulad ng analog sensor, at susukatin pa rin ang pagbabago sa boltahe na dulot ng resistance ng thermocouple sa kasalukuyang temperatura. Sa halip na magbalik ng analog na halaga at umasa sa device o connector board upang i-convert sa digital signal, ang ADC na built-in sa sensor ay iko-convert ang halaga at ipapadala ito bilang serye ng 0s at 1s sa IoT device. Ang mga 0s at 1s na ito ay ipinapadala sa parehong paraan tulad ng digital signal para sa button na may 1 bilang full voltage at 0 bilang 0v.
+Nagbabasa ng mga analog na halaga ang mas masulong na digital sensor, pagkatapos ay kino-convert ang mga ito gamit ang mga ADC na nasa mismong board upang maging digital signal. Halimbawa, gumagamit pa rin ng thermocouple ang digital temperature sensor, gaya ng analog sensor, at sinusukat pa rin nito ang pagbabago sa boltahe na dulot ng resistansiya ng thermocouple sa kasalukuyang temperatura. Sa halip na magbalik ng analog na halaga at umasa sa device o connector board para i-convert ito sa digital signal, kino-convert ng ADC na nakapaloob sa sensor ang halaga at ipinadadala ito sa IoT device bilang sunod-sunod na 0 at 1. Ipinadadala ang mga 0 at 1 na ito gaya ng digital signal para sa button: buong boltahe ang katumbas ng 1 at 0V ang katumbas ng 0.
 
-![Isang digital temperature sensor na nagko-convert ng analog reading sa binary data na may 0 bilang 0 volts at 1 bilang 5 volts bago ipadala ito sa IoT device](../../../../../translated_images/tl/temperature-as-digital.85004491b977bae1.webp)
+![Isang digital temperature sensor na nagko-convert ng analog na pagbasa tungo sa binary data, kung saan 0 ang katumbas ng 0 volts at 1 ang katumbas ng 5 volts, bago ito ipadala sa IoT device](../../../../../translated_images/tl/temperature-as-digital.85004491b977bae1.webp)
 
-Ang pagpapadala ng digital na data ay nagpapahintulot sa mga sensor na maging mas kumplikado at magpadala ng mas detalyadong data, kahit na encrypted na data para sa mga secure na sensor. Isang halimbawa ay ang camera. Ito ay isang sensor na kumukuha ng imahe at ipinapadala ito bilang digital na data na naglalaman ng imahe, kadalasan sa compressed format tulad ng JPEG, upang mabasa ng IoT device. Maaari rin itong mag-stream ng video sa pamamagitan ng pagkuha ng mga imahe at pagpapadala ng alinman sa kumpletong imahe frame by frame o isang compressed video stream.
+Dahil nagpapadala ng digital data, mas nagiging masalimuot ang mga sensor at nakapagpapadala ang mga ito ng mas detalyadong data, maging naka-encrypt na data para sa mga sensor na kailangang maging ligtas. Isang halimbawa ang camera. Kumukuha ng larawan ang sensor na ito at ipinadadala iyon bilang digital data na naglalaman ng larawan, karaniwan sa naka-compress na format gaya ng JPEG, upang mabasa ng IoT device. Maaari rin itong mag-stream ng video sa pamamagitan ng pagkuha ng mga larawan at pagpapadala ng kumpletong frame nang paisa-isa o ng naka-compress na video stream.
 
 ## Ano ang mga actuator?
 
-Ang mga actuator ay kabaligtaran ng mga sensor - kino-convert nila ang electrical signal mula sa iyong IoT device sa isang interaksyon sa pisikal na mundo tulad ng paglabas ng liwanag o tunog, o paggalaw ng motor.
+Kabaligtaran ng mga sensor ang mga actuator—ginagawa nilang interaksiyon sa pisikal na mundo ang electrical signal mula sa iyong IoT device, gaya ng pagpapalabas ng liwanag o tunog, o pagpapaandar ng motor.
 
-Ilan sa mga karaniwang actuator ay:
+Kabilang sa ilang karaniwang actuator ang:
 
-* LED - naglalabas ng liwanag kapag naka-on
-* Speaker - naglalabas ng tunog batay sa signal na ipinadala sa kanila, mula sa simpleng buzzer hanggang sa audio speaker na maaaring magpatugtog ng musika
-* Stepper motor - kino-convert ang signal sa isang tiyak na dami ng pag-ikot, tulad ng pag-ikot ng dial ng 90°
-* Relay - mga switch na maaaring i-on o i-off gamit ang electrical signal. Pinapayagan nila ang maliit na boltahe mula sa IoT device na i-on ang mas malaking boltahe.
-* Mga screen - mas kumplikadong actuator na nagpapakita ng impormasyon sa multi-segment display. Ang mga screen ay nag-iiba mula sa simpleng LED display hanggang sa high-resolution na video monitor.
+* LED—nagpapalabas ito ng liwanag kapag binuksan
+* Speaker—nagpapalabas ito ng tunog batay sa ipinadalang signal, mula sa simpleng buzzer hanggang sa audio speaker na nakapagpapatugtog ng musika
+* Stepper motor—ginagawa nitong takdang dami ng pag-ikot ang isang signal, gaya ng pag-ikot ng dial nang 90°
+* Relay—mga switch ang mga ito na maaaring buksan o patayin gamit ang electrical signal. Pinahihintulutan ng mga ito ang maliit na boltahe mula sa IoT device na magpaandar ng mas mataas na boltahe.
+* Mga screen—mas masalimuot na actuator ang mga ito na nagpapakita ng impormasyon sa isang display na may maraming segment. Iba-iba ang mga screen, mula sa simpleng LED display hanggang sa high-resolution na video monitor.
 
-✅ Mag-research. Anong mga actuator ang mayroon sa iyong telepono?
+✅ Magsaliksik. Anong mga actuator ang mayroon ang telepono mo?
 
 ## Gumamit ng actuator
 
-Sundin ang kaukulang gabay sa ibaba upang magdagdag ng actuator sa iyong IoT device, na kontrolado ng sensor, upang bumuo ng IoT nightlight. Kukunin nito ang light levels mula sa light sensor, at gagamit ng actuator sa anyo ng LED upang maglabas ng liwanag kapag masyadong mababa ang natukoy na light level.
+Sundin ang naaangkop na gabay sa ibaba para magdagdag ng actuator na kontrolado ng sensor sa iyong IoT device, at bumuo ng ilaw-panggabi para sa IoT. Kukuha ito ng antas ng liwanag mula sa light sensor at gagamit ng LED bilang actuator upang magpalabas ng liwanag kapag masyadong mababa ang natukoy na antas ng liwanag.
 
-![Isang flow chart ng assignment na nagpapakita ng light levels na binabasa at sinusuri, at ang LED na kinokontrol](../../../../../translated_images/tl/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Flow chart ng takdang-aralin na nagpapakita ng pagbasa at pagsusuri sa antas ng liwanag, at pagsisimula ng LED](../../../../../translated_images/tl/assignment-1-flow.7552a51acb1a5ec8.webp)
 
 * [Arduino - Wio Terminal](wio-terminal-actuator.md)
 * [Single-board computer - Raspberry Pi](pi-actuator.md)
@@ -133,89 +133,92 @@ Sundin ang kaukulang gabay sa ibaba upang magdagdag ng actuator sa iyong IoT dev
 
 ## Mga uri ng actuator
 
-Tulad ng mga sensor, ang mga actuator ay maaaring analog o digital.
+Gaya ng mga sensor, analog o digital ang mga actuator.
 
-### Analog actuator
+### Mga analog actuator
 
-Ang mga analog actuator ay tumatanggap ng analog signal at kino-convert ito sa isang uri ng interaksyon, kung saan ang interaksyon ay nagbabago batay sa boltahe na ibinibigay.
+Tumatanggap ang mga analog actuator ng analog signal at ginagawa itong isang uri ng interaksiyon; nagbabago ang interaksiyon batay sa ibinigay na boltahe.
 
-Isang halimbawa ay ang dimmable light, tulad ng mga ilaw na maaaring mayroon ka sa iyong bahay. Ang dami ng boltahe na ibinibigay sa ilaw ang nagtatakda kung gaano ito kaliwanag.
-![Isang ilaw na dimmed sa mababang boltahe at mas maliwanag sa mas mataas na boltahe](../../../../../translated_images/tl/dimmable-light.9ceffeb195dec1a8.webp)
+Isang halimbawa ang ilaw na maaaring hinaan o lakasan, gaya ng mga ilaw na maaaring mayroon ka sa bahay. Tinutukoy ng dami ng boltahe na ibinibigay sa ilaw kung gaano ito kaliwanag.
 
-Tulad ng mga sensor, ang aktwal na IoT device ay gumagana gamit ang digital na signal, hindi analog. Ibig sabihin, upang magpadala ng analog na signal, kailangan ng IoT device ng digital to analog converter (DAC), alinman direkta sa IoT device o sa isang connector board. Ito ang magko-convert ng mga 0s at 1s mula sa IoT device patungo sa analog na boltahe na magagamit ng actuator.
+![Isang ilaw na mahina ang ningning sa mababang boltahe at mas maliwanag sa mas mataas na boltahe](../../../../../translated_images/tl/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Ano sa tingin mo ang mangyayari kung magpadala ang IoT device ng mas mataas na boltahe kaysa sa kayang hawakan ng actuator?  
-⛔️ HUWAG subukan ito.
+Gaya ng mga sensor, gumagamit ng mga digital signal ang mismong IoT device, hindi analog. Nangangahulugan ito na para makapagpadala ng analog signal, kailangan ng IoT device ng digital-to-analog converter (DAC), alinman sa mismong IoT device o sa isang connector board. Kino-convert nito ang mga 0 at 1 mula sa IoT device tungo sa analog na boltahe na magagamit ng actuator.
 
-#### Pulse-Width Modulation
+✅ Ano sa palagay mo ang mangyayari kung magpadala ang IoT device ng boltahe na mas mataas kaysa sa kayang hawakan ng actuator?
+⛔️ HUWAG itong subukan.
 
-Isa pang opsyon para i-convert ang digital na signal mula sa isang IoT device patungo sa analog na signal ay ang pulse-width modulation. Kasama rito ang pagpapadala ng maraming maikling digital na pulso na kumikilos na parang analog na signal.
+#### Modulasyon ng Lapad ng Pulso
 
-Halimbawa, maaari mong gamitin ang PWM upang kontrolin ang bilis ng isang motor.
+Ang isa pang paraan para i-convert ang mga digital signal mula sa IoT device tungo sa analog signal ay ang modulasyon ng lapad ng pulso. Kabilang dito ang pagpapadala ng maraming maiikling digital pulse na kumikilos na para bang analog signal ang mga ito.
 
-Isipin mong kinokontrol mo ang isang motor na may 5V na supply. Magpapadala ka ng maikling pulso sa iyong motor, na nagbabago ng boltahe sa mataas (5V) sa loob ng dalawang daang bahagi ng isang segundo (0.02s). Sa panahong iyon, maaaring umikot ang iyong motor ng isang ikasampung bahagi ng isang ikot, o 36°. Pagkatapos ay titigil ang signal sa loob ng dalawang daang bahagi ng isang segundo (0.02s), nagpapadala ng mababang signal (0V). Ang bawat cycle ng on at off ay tumatagal ng 0.04s. Pagkatapos ay inuulit ang cycle.
+Halimbawa, maaari mong gamitin ang PWM para kontrolin ang bilis ng isang motor.
 
-![Pulse width modulation rotation ng isang motor sa 150 RPM](../../../../../translated_images/tl/pwm-motor-150rpm.83347ac04ca38482.webp)
+Isipin na kinokontrol mo ang isang motor gamit ang suplay na 5V. Nagpapadala ka ng maikling pulso sa motor mo, at inililipat ang boltahe sa mataas na antas (5V) sa loob ng dalawang sandaang bahagi ng isang segundo (0.02s). Sa panahong iyon, makak umikot ang motor mo nang ikasampu ng isang ikot, o 36°. Pagkatapos, hihinto ang signal nang dalawang sandaang bahagi ng isang segundo (0.02s), habang nagpapadala ng mababang signal (0V). Tumatagal nang 0.04s ang bawat siklo ng pag-on at pag-off. Pagkatapos, mauulit ang siklo.
 
-Ibig sabihin, sa isang segundo mayroon kang 25 5V pulses na may tagal na 0.02s na umiikot sa motor, bawat isa ay sinusundan ng 0.02s na pause na 0V na hindi umiikot ang motor. Ang bawat pulso ay umiikot sa motor ng isang ikasampung bahagi ng isang ikot, ibig sabihin ang motor ay nakakumpleto ng 2.5 ikot bawat segundo. Ginamit mo ang isang digital na signal upang paikutin ang motor sa 2.5 ikot bawat segundo, o 150 [revolutions per minute](https://wikipedia.org/wiki/Revolutions_per_minute) (isang hindi karaniwang sukat ng bilis ng pag-ikot).
+![Pag-ikot ng motor sa 150 RPM gamit ang modulasyon ng lapad ng pulso](../../../../../translated_images/tl/pwm-motor-150rpm.83347ac04ca38482.webp)
+
+Nangangahulugan ito na sa loob ng isang segundo, mayroon kang 25 pulso na 5V at tumatagal nang 0.02s, na nagpapaikot sa motor. Sinusundan ang bawat isa ng paghintong 0.02s na may 0V, kung kailan hindi umiikot ang motor. Pinaiikot ng bawat pulso ang motor nang ikasampu ng isang ikot, kaya nakakumpleto ang motor ng 2.5 ikot kada segundo. Gumamit ka ng digital signal para paikutin ang motor nang 2.5 ikot kada segundo, o 150 [ikot kada minuto](https://wikipedia.org/wiki/Revolutions_per_minute) (isang hindi pamantayang panukat ng bilis ng pag-ikot).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Kapag ang isang PWM signal ay naka-on sa kalahati ng oras, at naka-off sa kalahati, ito ay tinatawag na [50% duty cycle](https://wikipedia.org/wiki/Duty_cycle). Ang mga duty cycle ay sinusukat bilang porsyento ng oras na ang signal ay nasa on state kumpara sa off state.
+> 🎓 Kapag naka-on ang isang PWM signal nang kalahati ng oras at naka-off naman nang kalahati, tinatawag itong [50% duty cycle](https://wikipedia.org/wiki/Duty_cycle). Sinusukat ang mga duty cycle bilang porsiyento ng panahong nasa naka-on na estado ang signal kumpara sa naka-off na estado.
 
-![Pulse width modulation rotation ng isang motor sa 75 RPM](../../../../../translated_images/tl/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Pag-ikot ng motor sa 75 RPM gamit ang modulasyon ng lapad ng pulso](../../../../../translated_images/tl/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Maaari mong baguhin ang bilis ng motor sa pamamagitan ng pagbabago ng laki ng mga pulso. Halimbawa, gamit ang parehong motor, maaari mong panatilihin ang parehong cycle time na 0.04s, na may on pulse na kalahati (0.01s), at ang off pulse ay tataas sa 0.03s. Mayroon kang parehong bilang ng mga pulso bawat segundo (25), ngunit ang bawat on pulse ay kalahati ng haba. Ang kalahating haba ng pulso ay umiikot lamang sa motor ng isang ikadalawampung bahagi ng isang ikot, at sa 25 pulso bawat segundo ay makukumpleto ang 1.25 ikot bawat segundo o 75rpm. Sa pamamagitan ng pagbabago ng bilis ng pulso ng isang digital na signal, nabawasan mo ang bilis ng isang analog na motor sa kalahati.
+Mababago mo ang bilis ng motor sa pamamagitan ng pagbabago sa haba ng mga pulso. Halimbawa, gamit ang parehong motor, maaari mong panatilihin ang parehong haba ng siklo na 0.04s, paikliin sa 0.01s ang naka-on na pulso, at pahabain sa 0.03s ang naka-off na pulso. Pareho pa rin ang bilang ng mga pulso kada segundo (25), pero kalahati na lang ang haba ng bawat naka-on na pulso. Isang ikadalawampu lang ng isang ikot ang maipapaikot ng pulso na kalahati ang haba, at sa 25 pulso kada segundo, makakakumpleto ito ng 1.25 ikot kada segundo o 75rpm. Sa pagbabago sa bilis ng pulso ng digital signal, nahati sa kalahati ang bilis ng analog na motor.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Paano mo mapapanatili ang maayos na pag-ikot ng motor, lalo na sa mababang bilis? Gagamit ka ba ng maliit na bilang ng mahahabang pulso na may mahabang pause o maraming napakaikling pulso na may napakaikling pause?
+✅ Paano mo mapananatiling maayos ang pag-ikot ng motor, lalo na sa mabababang bilis? Gagamit ka ba ng kaunting mahahabang pulso na may mahahabang paghinto, o maraming napakaikling pulso na may napakaikling paghinto?
 
-> 💁 Ang ilang mga sensor ay gumagamit din ng PWM upang i-convert ang analog na signal sa digital na signal.
+> 💁 Gumagamit din ang ilang sensor ng PWM para i-convert ang mga analog signal tungo sa mga digital signal.
 
-> 🎓 Maaari kang magbasa pa tungkol sa pulse-width modulation sa [pulse-width modulation page sa Wikipedia](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Maaari kang magbasa pa tungkol sa modulasyon ng lapad ng pulso sa [pahina tungkol sa modulasyon ng lapad ng pulso sa Wikipedia](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Digital na actuator
+### Mga digital actuator
 
-Ang mga digital na actuator, tulad ng mga digital na sensor, ay may dalawang estado na kinokontrol ng mataas o mababang boltahe o may built-in na DAC kaya maaaring i-convert ang isang digital na signal sa analog.
+Gaya ng mga digital sensor, may dalawang estadong kinokontrol ng mataas o mababang boltahe ang mga digital actuator, o kaya naman ay may nakapaloob na DAC ang mga ito para makapag-convert ng digital signal tungo sa analog.
 
-Isang simpleng digital na actuator ay isang LED. Kapag ang isang device ay nagpadala ng digital na signal na 1, isang mataas na boltahe ang ipinapadala na nagpapailaw sa LED. Kapag ang isang digital na signal na 0 ay ipinadala, ang boltahe ay bumababa sa 0V at ang LED ay namamatay.
+Isang payak na digital actuator ang LED. Kapag nagpadala ang isang device ng digital signal na 1, magpapadala ito ng mataas na boltahe na magpapailaw sa LED. Kapag nagpadala naman ito ng digital signal na 0, bababa sa 0V ang boltahe at mamamatay ang LED.
 
-![Isang LED na naka-off sa 0 volts at naka-on sa 5V](../../../../../translated_images/tl/led.ec6d94f66676a174.webp)
+![Naka-off ang LED sa 0 volts at naka-on sa 5V](../../../../../translated_images/tl/led.ec6d94f66676a174.webp)
 
-✅ Ano pang ibang simpleng 2-state actuator ang naiisip mo? Isang halimbawa ay isang solenoid, na isang electromagnet na maaaring i-activate upang gumawa ng mga bagay tulad ng paggalaw ng bolt ng pinto para sa pag-lock/pag-unlock ng pinto.
+✅ Ano pang ibang payak na actuator na may dalawang estado ang naiisip mo? Halimbawa nito ang solenoid, isang electromagnet na maaaring paganahin para gumawa ng mga bagay gaya ng paggalaw ng trangka ng pinto para i-lock/at i-unlock ang pinto.
 
-Ang mas advanced na digital na actuator, tulad ng mga screen, ay nangangailangan ng digital na data na maipadala sa mga partikular na format. Karaniwan silang may kasamang mga library na nagpapadali sa pagpapadala ng tamang data upang makontrol ang mga ito.
+Para makontrol ang mas masulong na mga digital actuator, gaya ng mga screen, kailangang ipadala ang digital data sa mga partikular na format. Karaniwang may kasama ang mga ito na mga library na nagpapadali sa pagpapadala ng tamang data para makontrol ang mga ito.
 
 ---
 
 ## 🚀 Hamon
 
-Ang hamon sa huling dalawang aralin ay ilista ang pinakamaraming IoT device na makikita mo sa iyong bahay, paaralan, o lugar ng trabaho at tukuyin kung ang mga ito ay binuo gamit ang microcontrollers o single-board computers, o kumbinasyon ng dalawa.
+Sa hamon sa nakaraang dalawang aralin, inilista mo ang pinakamaraming IoT device na kaya mong makita sa bahay, paaralan o lugar ng trabaho, at tinukoy kung nakabatay ang mga ito sa mga microcontroller o single-board computer, o pinaghalong dalawa.
 
-Para sa bawat device na nailista mo, anong mga sensor at actuator ang nakakonekta sa mga ito? Ano ang layunin ng bawat sensor at actuator na nakakonekta sa mga device na ito?
+Para sa bawat device na inilista mo, anong mga sensor at actuator ang nakakonekta rito? Ano ang layunin ng bawat sensor at actuator na nakakonekta sa mga device na ito?
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng lektura
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Pagsusulit pagkatapos ng lektura](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-* Magbasa tungkol sa kuryente at mga circuit sa [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Magbasa tungkol sa iba't ibang uri ng temperature sensors sa [Seeed Studios Temperature Sensors guide](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)  
-* Magbasa tungkol sa LEDs sa [Wikipedia LED page](https://wikipedia.org/wiki/Light-emitting_diode)  
+* Magbasa tungkol sa kuryente at mga circuit sa [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Magbasa tungkol sa iba't ibang uri ng mga sensor ng temperatura sa [gabay ng Seeed Studios tungkol sa mga sensor ng temperatura](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Magbasa tungkol sa mga LED sa [pahina ng Wikipedia tungkol sa mga LED](https://wikipedia.org/wiki/Light-emitting_diode)
 
-## Takdang Aralin
+## Takdang-aralin
 
-[Mag-research tungkol sa sensors at actuators](assignment.md)
+[Magsaliksik tungkol sa mga sensor at actuator](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

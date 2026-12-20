@@ -1,115 +1,115 @@
-# Troubleshooting Guide
+# ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡ
 
-This guide helps you solve common problems when working with the IoT for Beginners curriculum. Issues are organized by category for easy navigation.
+ਇਹ ਗਾਈਡ IoT for Beginners ਪਾਠਕ੍ਰਮ ਨਾਲ ਕੰਮ ਕਰਦੇ ਸਮੇਂ ਆਉਣ ਵਾਲੀਆਂ ਆਮ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦੀ ਹੈ। ਆਸਾਨੀ ਨਾਲ ਲੱਭਣ ਲਈ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਸ਼੍ਰੇਣੀਆਂ ਅਨੁਸਾਰ ਵਿਵਸਥਿਤ ਕੀਤਾ ਗਿਆ ਹੈ।
 
-## Table of Contents
+## ਵਿਸ਼ਾ-ਸੂਚੀ
 
-- [Installation Issues](../..)
-  - [Python Installation](../..)
-  - [VS Code and Extensions](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Grove Libraries](../..)
-- [Hardware Issues](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtual Device (CounterFit)](../..)
-- [Connectivity Issues](../..)
-  - [WiFi Connection](../..)
-  - [Cloud Services](../..)
-  - [MQTT](../..)
-- [Sensor and Actuator Issues](../..)
-  - [Grove Sensors](../..)
-  - [Camera](../..)
-  - [Microphone and Speaker](../..)
-- [Development Environment Issues](../..)
-  - [VS Code](../..)
-  - [Python Virtual Environments](../..)
-  - [Dependencies](../..)
-- [Performance Issues](../..)
-- [Common Error Messages](../..)
-- [Getting Help](../..)
+- [ਇੰਸਟਾਲੇਸ਼ਨ ਸਮੱਸਿਆਵਾਂ](#installation-issues)
+  - [Python ਇੰਸਟਾਲੇਸ਼ਨ](#python-installation)
+  - [VS Code ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Grove ਲਾਇਬ੍ਰੇਰੀਆਂ](#grove-libraries)
+- [ਹਾਰਡਵੇਅਰ ਸਮੱਸਿਆਵਾਂ](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [ਵਰਚੁਅਲ ਡਿਵਾਈਸ (CounterFit)](#virtual-device-counterfit)
+- [ਕਨੈਕਟੀਵਿਟੀ ਸਮੱਸਿਆਵਾਂ](#connectivity-issues)
+  - [WiFi ਕਨੈਕਸ਼ਨ](#wifi-connection)
+  - [ਕਲਾਉਡ ਸੇਵਾਵਾਂ](#cloud-services)
+  - [MQTT](#mqtt)
+- [ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਸਮੱਸਿਆਵਾਂ](#sensor-and-actuator-issues)
+  - [Grove ਸੈਂਸਰ](#grove-sensors)
+  - [ਕੈਮਰਾ](#camera)
+  - [ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਅਤੇ ਸਪੀਕਰ](#microphone-and-speaker)
+- [ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Python ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ](#python-virtual-environments)
+  - [ਨਿਰਭਰਤਾਵਾਂ](#dependencies)
+- [ਕਾਰਗੁਜ਼ਾਰੀ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ](#performance-issues)
+- [ਆਮ ਗਲਤੀ ਸੁਨੇਹੇ](#common-error-messages)
+- [ਮਦਦ ਲਵੋ](#getting-help)
 
 ---
 
-## Installation Issues
+## ਇੰਸਟਾਲੇਸ਼ਨ ਸਮੱਸਿਆਵਾਂ
 
-### Python Installation
+### Python ਇੰਸਟਾਲੇਸ਼ਨ
 
-#### Problem: Python version is too old
-**Error:** `Python 3.6 or higher is required`
+#### ਸਮੱਸਿਆ: Python ਦਾ ਵਰਜਨ ਬਹੁਤ ਪੁਰਾਣਾ ਹੈ
+**ਗਲਤੀ:** `Python 3.6 or higher is required`
 
-**Solution:**
-1. Download the latest Python 3 from [python.org](https://www.python.org/downloads/)
-2. During installation on Windows, check "Add Python to PATH"
-3. Verify installation:
+**ਹੱਲ:**
+1. ਨਵਾਂ Python 3 ਇੱਥੋਂ ਡਾਊਨਲੋਡ ਕਰੋ [python.org](https://www.python.org/downloads/)
+2. Windows ਉੱਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਦੌਰਾਨ, "Add Python to PATH" ਚੁਣੋ
+3. ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ:
    ```bash
    python3 --version
    ```
 
-#### Problem: Multiple Python versions causing conflicts
-**Symptoms:** Wrong Python version runs, packages install to wrong location
+#### ਸਮੱਸਿਆ: Python ਦੇ ਕਈ ਵਰਜਨਾਂ ਕਾਰਨ ਟਕਰਾਅ
+**ਲੱਛਣ:** ਗਲਤ Python ਵਰਜਨ ਚੱਲਦਾ ਹੈ, ਪੈਕੇਜ ਗਲਤ ਥਾਂ ਇੰਸਟਾਲ ਹੁੰਦੇ ਹਨ
 
-**Solution:**
-- **Windows:** Use `py -3` instead of `python` to explicitly call Python 3
-- **macOS/Linux:** Use `python3` instead of `python`
-- Always create and use virtual environments for projects
+**ਹੱਲ:**
+- **Windows:** ਇਸ ਦੀ ਵਰਤੋਂ ਕਰੋ `py -3` ਦੀ ਬਜਾਏ `python` Python 3 ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਚਲਾਉਣ ਲਈ
+- **macOS/Linux:** ਇਸ ਦੀ ਵਰਤੋਂ ਕਰੋ `python3` ਦੀ ਬਜਾਏ `python`
+- ਪ੍ਰੋਜੈਕਟਾਂ ਲਈ ਹਮੇਸ਼ਾ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਬਣਾਓ ਅਤੇ ਵਰਤੋ
 
-#### Problem: pip command not found
-**Error:** `'pip' is not recognized as an internal or external command`
+#### ਸਮੱਸਿਆ: pip ਕਮਾਂਡ ਨਹੀਂ ਮਿਲੀ
+**ਗਲਤੀ:** `'pip' is not recognized as an internal or external command`
 
-**Solution:**
-1. Try `pip3` instead of `pip`
-2. Or use `python -m pip` or `python3 -m pip`
-3. Ensure Python is added to PATH (reinstall Python and check the option)
+**ਹੱਲ:**
+1. ਇਹ ਅਜ਼ਮਾਓ `pip3` ਦੀ ਬਜਾਏ `pip`
+2. ਜਾਂ ਵਰਤੋ `python -m pip` ਜਾਂ `python3 -m pip`
+3. ਯਕੀਨੀ ਬਣਾਓ ਕਿ Python PATH ਵਿੱਚ ਸ਼ਾਮਲ ਹੈ (Python ਨੂੰ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ ਇਹ ਵਿਕਲਪ ਚੁਣੋ)
 
-### VS Code and Extensions
+### VS Code ਅਤੇ ਐਕਸਟੈਂਸ਼ਨਾਂ
 
-#### Problem: Pylance extension not working
-**Symptoms:** No Python IntelliSense, code completion, or type checking
+#### ਸਮੱਸਿਆ: Pylance ਐਕਸਟੈਂਸ਼ਨ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ
+**ਲੱਛਣ:** Python IntelliSense, ਕੋਡ ਪੂਰਾ ਕਰਨ ਜਾਂ ਕਿਸਮ ਜਾਂਚ ਦੀ ਸਹੂਲਤ ਨਹੀਂ
 
-**Solution:**
-1. Open VS Code Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`)
-2. Run "Python: Select Interpreter"
-3. Choose the correct Python interpreter (virtual environment if using one)
-4. Reload VS Code window
+**ਹੱਲ:**
+1. VS Code ਕਮਾਂਡ ਪੈਲੇਟ ਖੋਲ੍ਹੋ (`Ctrl+Shift+P` ਜਾਂ `Cmd+Shift+P`)
+2. "Python: Select Interpreter" ਚਲਾਓ
+3. ਸਹੀ Python ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣੋ (ਜੇ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਵਰਤ ਰਹੇ ਹੋ)
+4. VS Code ਵਿੰਡੋ ਮੁੜ ਲੋਡ ਕਰੋ
 
-#### Problem: VS Code not detecting virtual environment
-**Symptoms:** Wrong Python interpreter selected
+#### ਸਮੱਸਿਆ: VS Code ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਨਹੀਂ ਲੱਭ ਰਿਹਾ
+**ਲੱਛਣ:** ਗਲਤ Python ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣਿਆ ਹੋਇਆ ਹੈ
 
-**Solution:**
-1. Ensure you've activated the virtual environment in the terminal
-2. Open Command Palette and run "Python: Select Interpreter"
-3. Select the interpreter from `.venv` folder
-4. Check the status bar (bottom left) shows the correct Python version
+**ਹੱਲ:**
+1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਟਰਮੀਨਲ ਵਿੱਚ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਸਰਗਰਮ ਕੀਤਾ ਹੈ
+2. ਕਮਾਂਡ ਪੈਲੇਟ ਖੋਲ੍ਹੋ ਅਤੇ "Python: Select Interpreter" ਚਲਾਓ
+3. ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣੋ `.venv` ਫੋਲਡਰ ਵਿੱਚੋਂ
+4. ਸਟੇਟਸ ਬਾਰ ਜਾਂਚੋ (ਹੇਠਾਂ ਖੱਬੇ ਪਾਸੇ) ਸਹੀ Python ਵਰਜਨ ਦਿਖਾਉਂਦਾ ਹੈ
 
 ### PlatformIO (Wio Terminal)
 
-#### Problem: PlatformIO installation fails
-**Error:** Various errors during PlatformIO installation
+#### ਸਮੱਸਿਆ: PlatformIO ਇੰਸਟਾਲੇਸ਼ਨ ਅਸਫਲ ਹੁੰਦੀ ਹੈ
+**ਗਲਤੀ:** PlatformIO ਇੰਸਟਾਲੇਸ਼ਨ ਦੌਰਾਨ ਕਈ ਤਰ੍ਹਾਂ ਦੀਆਂ ਗਲਤੀਆਂ
 
-**Solution:**
-1. Ensure VS Code is up to date
-2. Install the C/C++ extension first
-3. Restart VS Code after installing PlatformIO
-4. Check your internet connection (PlatformIO downloads large files)
+**ਹੱਲ:**
+1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ VS Code ਅੱਪ ਟੂ ਡੇਟ ਹੈ
+2. C ਐਕਸਟੈਂਸ਼ਨ ਪਹਿਲਾਂ ਇੰਸਟਾਲ ਕਰੋ/C++ ਐਕਸਟੈਂਸ਼ਨ
+3. PlatformIO ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਬਾਅਦ VS Code ਮੁੜ ਚਾਲੂ ਕਰੋ
+4. ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ (PlatformIO ਵੱਡੀਆਂ ਫ਼ਾਈਲਾਂ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ)
 
-#### Problem: Board not detected by PlatformIO
-**Symptoms:** Cannot upload code to Wio Terminal
+#### ਸਮੱਸਿਆ: PlatformIO ਬੋਰਡ ਨਹੀਂ ਲੱਭ ਰਿਹਾ
+**ਲੱਛਣ:** Wio Terminal ਉੱਤੇ ਕੋਡ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰ ਸਕਦੇ
 
-**Solution:**
-1. Try a different USB cable (some cables are charge-only)
-2. Check Device Manager (Windows) or `ls /dev/tty*` (macOS/Linux)
-3. Install or update USB drivers
-4. Try a different USB port
-5. Slide the power switch on the Wio Terminal twice quickly to enter bootloader mode
+**ਹੱਲ:**
+1. ਕੋਈ ਹੋਰ USB ਕੇਬਲ ਅਜ਼ਮਾਓ (ਕੁਝ ਕੇਬਲਾਂ ਸਿਰਫ਼ ਚਾਰਜ ਕਰਨ ਲਈ ਹੁੰਦੀਆਂ ਹਨ)
+2. Device Manager ਜਾਂਚੋ (Windows) ਜਾਂ `ls /dev/tty*` (macOS/Linux)
+3. USB ਡਰਾਈਵਰ ਇੰਸਟਾਲ ਜਾਂ ਅੱਪਡੇਟ ਕਰੋ
+4. ਕੋਈ ਹੋਰ USB ਪੋਰਟ ਅਜ਼ਮਾਓ
+5. ਬੂਟਲੋਡਰ ਮੋਡ ਵਿੱਚ ਜਾਣ ਲਈ Wio Terminal ਦਾ ਪਾਵਰ ਸਵਿੱਚ ਤੇਜ਼ੀ ਨਾਲ ਦੋ ਵਾਰ ਸਲਾਈਡ ਕਰੋ
 
-#### Problem: Compilation errors in PlatformIO
-**Error:** `fatal error: Arduino.h: No such file or directory`
+#### ਸਮੱਸਿਆ: PlatformIO ਵਿੱਚ ਕੰਪਾਈਲੇਸ਼ਨ ਦੀਆਂ ਗਲਤੀਆਂ
+**ਗਲਤੀ:** `fatal error: Arduino.h: No such file or directory`
 
-**Solution:**
-1. Delete `.pio` folder in your project
-2. Run "PlatformIO: Rebuild" from Command Palette
-3. Ensure `platformio.ini` has correct board configuration:
+**ਹੱਲ:**
+1. ਮਿਟਾਓ `.pio` ਆਪਣੇ ਪ੍ਰੋਜੈਕਟ ਵਿੱਚਲਾ ਫੋਲਡਰ
+2. ਕਮਾਂਡ ਪੈਲੇਟ ਤੋਂ "PlatformIO: Rebuild" ਚਲਾਓ
+3. ਯਕੀਨੀ ਬਣਾਓ ਕਿ `platformio.ini` ਵਿੱਚ ਬੋਰਡ ਦੀ ਸਹੀ ਸੰਰਚਨਾ ਹੈ:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
@@ -117,636 +117,637 @@ This guide helps you solve common problems when working with the IoT for Beginne
    framework = arduino
    ```
 
-### Grove Libraries
+### Grove ਲਾਇਬ੍ਰੇਰੀਆਂ
 
-#### Problem: Grove library import fails on Raspberry Pi
-**Error:** `ModuleNotFoundError: No module named 'grove'`
+#### ਸਮੱਸਿਆ: Raspberry Pi ਉੱਤੇ Grove ਲਾਇਬ੍ਰੇਰੀ ਇੰਪੋਰਟ ਅਸਫਲ ਹੁੰਦੀ ਹੈ
+**ਗਲਤੀ:** `ModuleNotFoundError: No module named 'grove'`
 
-**Solution:**
-1. Reinstall Grove libraries:
+**ਹੱਲ:**
+1. Grove ਲਾਇਬ੍ਰੇਰੀਆਂ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ:
    ```bash
    cd ~
    git clone https://github.com/Seeed-Studio/grove.py
    cd grove.py
    sudo pip3 install .
    ```
-2. If using virtual environment, you may need to install globally or copy libraries
-3. Verify I2C is enabled: `sudo raspi-config nonint do_i2c 0`
+2. ਜੇ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਹਾਨੂੰ ਲਾਇਬ੍ਰੇਰੀਆਂ ਗਲੋਬਲ ਤੌਰ 'ਤੇ ਇੰਸਟਾਲ ਕਰਨ ਜਾਂ ਕਾਪੀ ਕਰਨ ਦੀ ਲੋੜ ਪੈ ਸਕਦੀ ਹੈ
+3. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ I2C ਚਾਲੂ ਹੈ: `sudo raspi-config nonint do_i2c 0`
 
-#### Problem: Grove sensor not detected
-**Error:** `IOError: [Errno 121] Remote I/O error`
+#### ਸਮੱਸਿਆ: Grove ਸੈਂਸਰ ਨਹੀਂ ਲੱਭਿਆ ਜਾ ਰਿਹਾ
+**ਗਲਤੀ:** `IOError: [Errno 121] Remote I/O error`
 
-**Solution:**
-1. Check physical connections (ensure Grove cable is fully inserted)
-2. Verify sensor is connected to correct port (analog, digital, I2C, UART)
-3. Run `i2cdetect -y 1` to see if device appears on I2C bus
-4. Try a different Grove cable
-5. Ensure Grove Base Hat is properly seated on Raspberry Pi GPIO pins
+**ਹੱਲ:**
+1. ਭੌਤਿਕ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ (ਯਕੀਨੀ ਬਣਾਓ ਕਿ Grove ਕੇਬਲ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲੱਗੀ ਹੋਈ ਹੈ)
+2. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਸੈਂਸਰ ਸਹੀ ਪੋਰਟ ਨਾਲ ਜੁੜਿਆ ਹੈ (ਐਨਾਲਾਗ, ਡਿਜ਼ਿਟਲ, I2C, UART)
+3. ਚਲਾਓ `i2cdetect -y 1` ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਡਿਵਾਈਸ I2C ਬੱਸ ਉੱਤੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ
+4. ਕੋਈ ਹੋਰ Grove ਕੇਬਲ ਅਜ਼ਮਾਓ
+5. ਯਕੀਨੀ ਬਣਾਓ ਕਿ Grove Base Hat Raspberry Pi ਦੇ GPIO ਪਿੰਨਾਂ ਉੱਤੇ ਠੀਕ ਤਰ੍ਹਾਂ ਲੱਗਾ ਹੋਇਆ ਹੈ
 
 ---
 
-## Hardware Issues
+## ਹਾਰਡਵੇਅਰ ਸਮੱਸਿਆਵਾਂ
 
 ### Raspberry Pi
 
-#### Problem: Raspberry Pi won't boot
-**Symptoms:** No display, no LED activity, or rainbow screen
+#### ਸਮੱਸਿਆ: Raspberry Pi ਬੂਟ ਨਹੀਂ ਹੁੰਦਾ
+**ਲੱਛਣ:** ਕੋਈ ਡਿਸਪਲੇਅ ਨਹੀਂ, LED ਸਰਗਰਮੀ ਨਹੀਂ ਜਾਂ ਰੇਨਬੋ ਸਕ੍ਰੀਨ
 
-**Solution:**
-1. **Check power supply:** Use official 5V 3A USB-C power supply for Pi 4
-2. **SD card issues:** 
-   - Reformat SD card and reinstall Raspberry Pi OS
-   - Try a different SD card (use recommended brands)
-   - Ensure SD card is properly inserted
-3. **Check HDMI connection:** Try both HDMI ports on Pi 4, use HDMI port closest to power
+**ਹੱਲ:**
+1. **ਪਾਵਰ ਸਪਲਾਈ ਜਾਂਚੋ:** Pi 4 ਲਈ ਅਧਿਕਾਰਤ 5V 3A USB-C ਪਾਵਰ ਸਪਲਾਈ ਵਰਤੋ
+2. **SD ਕਾਰਡ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ:** 
+   - SD ਕਾਰਡ ਨੂੰ ਮੁੜ ਫਾਰਮੈਟ ਕਰੋ ਅਤੇ Raspberry Pi OS ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ
+   - ਕੋਈ ਹੋਰ SD ਕਾਰਡ ਅਜ਼ਮਾਓ (ਸਿਫ਼ਾਰਸ਼ ਕੀਤੇ ਬ੍ਰਾਂਡ ਵਰਤੋ)
+   - ਯਕੀਨੀ ਬਣਾਓ ਕਿ SD ਕਾਰਡ ਠੀਕ ਤਰ੍ਹਾਂ ਲੱਗਾ ਹੋਇਆ ਹੈ
+3. **HDMI ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ:** Pi 4 ਦੇ ਦੋਵੇਂ HDMI ਪੋਰਟ ਅਜ਼ਮਾਓ; ਪਾਵਰ ਦੇ ਨੇੜੇ ਵਾਲਾ HDMI ਪੋਰਟ ਵਰਤੋ
 
-#### Problem: Cannot SSH to Raspberry Pi
-**Symptoms:** Connection refused or timeout
+#### ਸਮੱਸਿਆ: Raspberry Pi ਨਾਲ SSH ਨਹੀਂ ਕਰ ਸਕਦੇ
+**ਲੱਛਣ:** ਕਨੈਕਸ਼ਨ ਰੱਦ ਹੋਇਆ ਜਾਂ ਸਮਾਂ ਸਮਾਪਤ ਹੋਇਆ
 
-**Solution:**
-1. Enable SSH:
-   - When flashing SD card with Raspberry Pi Imager, configure SSH in advanced options
-   - Or create empty file named `ssh` (no extension) in boot partition
-2. Find Pi's IP address:
-   - Check your router's connected devices
-   - Use `ping raspberrypi.local` (if mDNS works)
-   - Use network scanning tools like `nmap` or Angry IP Scanner
-3. Check network:
-   - Ensure Pi is on same network as your computer
-   - Try ethernet connection instead of WiFi
-4. Verify username/password (default: username `pi`, password `raspberry`)
+**ਹੱਲ:**
+1. SSH ਚਾਲੂ ਕਰੋ:
+   - Raspberry Pi Imager ਨਾਲ SD ਕਾਰਡ ਉੱਤੇ ਇਮੇਜ ਲਿਖਦੇ ਸਮੇਂ, ਉੱਨਤ ਵਿਕਲਪਾਂ ਵਿੱਚ SSH ਸੰਰਚਿਤ ਕਰੋ
+   - ਜਾਂ ਖਾਲੀ ਫ਼ਾਈਲ ਬਣਾਓ ਜਿਸਦਾ ਨਾਮ ਹੋਵੇ `ssh` (ਕੋਈ ਐਕਸਟੈਂਸ਼ਨ ਨਹੀਂ) ਬੂਟ ਭਾਗ ਵਿੱਚ
+2. Pi ਦਾ IP ਪਤਾ ਲੱਭੋ:
+   - ਆਪਣੇ ਰਾਊਟਰ ਨਾਲ ਜੁੜੇ ਡਿਵਾਈਸਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
+   - ਵਰਤੋ `ping raspberrypi.local` (ਜੇ mDNS ਕੰਮ ਕਰਦਾ ਹੈ)
+   - ਨੈੱਟਵਰਕ ਸਕੈਨ ਕਰਨ ਵਾਲੇ ਟੂਲ ਵਰਤੋ, ਜਿਵੇਂ `nmap` ਜਾਂ Angry IP Scanner
+3. ਨੈੱਟਵਰਕ ਜਾਂਚੋ:
+   - ਯਕੀਨੀ ਬਣਾਓ ਕਿ Pi ਉਸੇ ਨੈੱਟਵਰਕ ਉੱਤੇ ਹੈ ਜਿਸ ਉੱਤੇ ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੈ
+   - WiFi ਦੀ ਬਜਾਏ ਈਥਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਅਜ਼ਮਾਓ
+4. ਯੂਜ਼ਰਨੇਮ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ/ਪਾਸਵਰਡ (ਮੂਲ ਰੂਪ ਵਿੱਚ: ਯੂਜ਼ਰਨੇਮ `pi`, ਪਾਸਵਰਡ `raspberry`)
 
-#### Problem: Grove Base Hat not recognized
-**Symptoms:** Sensors not working, I2C errors
+#### ਸਮੱਸਿਆ: Grove Base Hat ਪਛਾਣਿਆ ਨਹੀਂ ਜਾ ਰਿਹਾ
+**ਲੱਛਣ:** ਸੈਂਸਰ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੇ, I2C ਗਲਤੀਆਂ
 
-**Solution:**
-1. Ensure Base Hat is properly seated on all GPIO pins
-2. Check for bent pins on Pi or Base Hat
-3. Enable I2C interface:
+**ਹੱਲ:**
+1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ Base Hat ਸਾਰੇ GPIO ਪਿੰਨਾਂ ਉੱਤੇ ਠੀਕ ਤਰ੍ਹਾਂ ਲੱਗਾ ਹੋਇਆ ਹੈ
+2. Pi ਜਾਂ Base Hat ਦੇ ਮੁੜੇ ਹੋਏ ਪਿੰਨ ਜਾਂਚੋ
+3. I2C ਇੰਟਰਫੇਸ ਚਾਲੂ ਕਰੋ:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
-4. Verify I2C is working: `i2cdetect -y 1`
+4. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ I2C ਕੰਮ ਕਰ ਰਿਹਾ ਹੈ: `i2cdetect -y 1`
 
-#### Problem: Raspberry Pi running slow
-**Symptoms:** Laggy UI, slow response
+#### ਸਮੱਸਿਆ: Raspberry Pi ਹੌਲੀ ਚੱਲ ਰਿਹਾ ਹੈ
+**ਲੱਛਣ:** UI ਵਿੱਚ ਦੇਰੀ, ਹੌਲੀ ਜਵਾਬ
 
-**Solution:**
-1. Check SD card speed (use Class 10 or better, or SSD via USB)
-2. Free up disk space: `df -h` to check, delete unnecessary files
-3. Reduce GPU memory in `raspi-config` if not using camera/display heavily
-4. Close unnecessary applications
-5. Consider upgrading to Pi 4 with more RAM if using Pi 3 or older
+**ਹੱਲ:**
+1. SD ਕਾਰਡ ਦੀ ਗਤੀ ਜਾਂਚੋ (Class 10 ਜਾਂ ਇਸ ਤੋਂ ਵਧੀਆ ਕਾਰਡ ਵਰਤੋ, ਜਾਂ USB ਰਾਹੀਂ SSD ਵਰਤੋ)
+2. ਡਿਸਕ ਦੀ ਜਗ੍ਹਾ ਖਾਲੀ ਕਰੋ: `df -h` ਜਾਂਚਣ ਲਈ, ਬੇਲੋੜੀਆਂ ਫ਼ਾਈਲਾਂ ਮਿਟਾਓ
+3. GPU ਮੈਮੋਰੀ ਘਟਾਓ `raspi-config` ਜੇ ਕੈਮਰਾ ਨਹੀਂ ਵਰਤ ਰਹੇ/ਡਿਸਪਲੇਅ ਦੀ ਵੱਧ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ
+4. ਬੇਲੋੜੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਬੰਦ ਕਰੋ
+5. ਜੇ Pi 3 ਜਾਂ ਇਸ ਤੋਂ ਪੁਰਾਣਾ ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਵਧੇਰੇ RAM ਵਾਲੇ Pi 4 ਉੱਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰਨ ਬਾਰੇ ਸੋਚੋ
 
 ### Wio Terminal
 
-#### Problem: Wio Terminal screen stays blank
-**Symptoms:** No display output after uploading code
+#### ਸਮੱਸਿਆ: Wio Terminal ਦੀ ਸਕ੍ਰੀਨ ਖਾਲੀ ਰਹਿੰਦੀ ਹੈ
+**ਲੱਛਣ:** ਕੋਡ ਅੱਪਲੋਡ ਕਰਨ ਤੋਂ ਬਾਅਦ ਡਿਸਪਲੇਅ ਉੱਤੇ ਕੁਝ ਨਹੀਂ ਦਿਖਦਾ
 
-**Solution:**
-1. Check if code initializes the display (TFT_eSPI library)
-2. Update Wio Terminal firmware from [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
-3. Add display initialization code:
+**ਹੱਲ:**
+1. ਜਾਂਚੋ ਕਿ ਕੋਡ ਡਿਸਪਲੇਅ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ ਜਾਂ ਨਹੀਂ (TFT_eSPI ਲਾਇਬ੍ਰੇਰੀ)
+2. Wio Terminal ਦਾ ਫਰਮਵੇਅਰ ਇੱਥੋਂ ਅੱਪਡੇਟ ਕਰੋ [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
+3. ਡਿਸਪਲੇਅ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲਾ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
    ```cpp
    #include <TFT_eSPI.h>
    TFT_eSPI tft;
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Try uploading example sketch from PlatformIO to test hardware
+4. ਹਾਰਡਵੇਅਰ ਦੀ ਜਾਂਚ ਲਈ PlatformIO ਤੋਂ ਉਦਾਹਰਨ ਸਕੈਚ ਅੱਪਲੋਡ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ
 
-#### Problem: WiFi not working on Wio Terminal
-**Symptoms:** Cannot connect to WiFi, network errors
+#### ਸਮੱਸਿਆ: Wio Terminal ਉੱਤੇ WiFi ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ
+**ਲੱਛਣ:** WiFi ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕਰ ਸਕਦੇ, ਨੈੱਟਵਰਕ ਦੀਆਂ ਗਲਤੀਆਂ
 
-**Solution:**
-1. **Update WiFi firmware:** Follow [Wio Terminal WiFi firmware update guide](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Check WiFi credentials:** Ensure SSID and password are correct
-3. **WiFi band:** Wio Terminal only supports 2.4GHz WiFi (not 5GHz)
-4. **Signal strength:** Move closer to router
-5. **Router settings:** Some enterprise/WPA-Enterprise networks may not work
+**ਹੱਲ:**
+1. **WiFi ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ ਕਰੋ:** ਇਹਨਾਂ ਹਦਾਇਤਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ [Wio Terminal WiFi ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ ਗਾਈਡ](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **WiFi ਪ੍ਰਮਾਣ-ਪੱਤਰ ਜਾਂਚੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ SSID ਅਤੇ ਪਾਸਵਰਡ ਸਹੀ ਹਨ
+3. **WiFi ਬੈਂਡ:** Wio Terminal ਸਿਰਫ਼ 2.4GHz WiFi ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ (5GHz ਦਾ ਨਹੀਂ)
+4. **ਸਿਗਨਲ ਦੀ ਤਾਕਤ:** ਰਾਊਟਰ ਦੇ ਨੇੜੇ ਜਾਓ
+5. **ਰਾਊਟਰ ਸੈਟਿੰਗਾਂ:** ਕੁਝ ਐਂਟਰਪ੍ਰਾਈਜ਼/WPA-Enterprise ਨੈੱਟਵਰਕ ਸ਼ਾਇਦ ਕੰਮ ਨਾ ਕਰਨ
 
-#### Problem: Wio Terminal not recognized by computer
-**Symptoms:** USB device not detected
+#### ਸਮੱਸਿਆ: Wio Terminal ਕੰਪਿਊਟਰ ਵੱਲੋਂ ਪਛਾਣਿਆ ਨਹੀਂ ਜਾ ਰਿਹਾ
+**ਲੱਛਣ:** USB ਡਿਵਾਈਸ ਨਹੀਂ ਲੱਭਿਆ ਜਾ ਰਿਹਾ
 
-**Solution:**
-1. **Try different USB cable:** Use data cable, not charge-only cable
-2. **Enter bootloader mode:** Slide power switch down twice quickly
-   - Blue LED should pulse, device appears as "Arduino" in Device Manager
-3. **Install drivers (Windows):**
-   - Download and install [Seeed USB driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Try different USB port:** Avoid USB hubs, use direct connection
-5. **Update system USB drivers**
+**ਹੱਲ:**
+1. **ਕੋਈ ਹੋਰ USB ਕੇਬਲ ਅਜ਼ਮਾਓ:** ਡਾਟਾ ਕੇਬਲ ਵਰਤੋ, ਸਿਰਫ਼ ਚਾਰਜ ਕਰਨ ਵਾਲੀ ਕੇਬਲ ਨਹੀਂ
+2. **ਬੂਟਲੋਡਰ ਮੋਡ ਵਿੱਚ ਜਾਓ:** ਪਾਵਰ ਸਵਿੱਚ ਨੂੰ ਤੇਜ਼ੀ ਨਾਲ ਦੋ ਵਾਰ ਹੇਠਾਂ ਸਲਾਈਡ ਕਰੋ
+   - ਨੀਲੀ LED ਧੜਕੇਗੀ, ਅਤੇ ਡਿਵਾਈਸ Device Manager ਵਿੱਚ "Arduino" ਵਜੋਂ ਦਿਖਾਈ ਦੇਵੇਗਾ
+3. **ਡਰਾਈਵਰ ਇੰਸਟਾਲ ਕਰੋ (Windows):**
+   - ਡਾਊਨਲੋਡ ਅਤੇ ਇੰਸਟਾਲ ਕਰੋ [Seeed USB ਡਰਾਈਵਰ](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
+4. **ਕੋਈ ਹੋਰ USB ਪੋਰਟ ਅਜ਼ਮਾਓ:** USB ਹੱਬਾਂ ਤੋਂ ਬਚੋ, ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ ਵਰਤੋ
+5. **ਸਿਸਟਮ ਦੇ USB ਡਰਾਈਵਰ ਅੱਪਡੇਟ ਕਰੋ**
 
-#### Problem: Sensors not working on Wio Terminal
-**Symptoms:** Grove sensors not reading data
+#### ਸਮੱਸਿਆ: Wio Terminal ਉੱਤੇ ਸੈਂਸਰ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੇ
+**ਲੱਛਣ:** Grove ਸੈਂਸਰ ਡਾਟਾ ਨਹੀਂ ਪੜ੍ਹ ਰਹੇ
 
-**Solution:**
-1. Check Grove cable connections
-2. Verify you're using correct Grove port (left or right)
-3. Include correct libraries for sensor
-4. Check sensor power requirements
-5. Test sensor with example code from library
+**ਹੱਲ:**
+1. Grove ਕੇਬਲ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ
+2. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਸੀਂ ਸਹੀ Grove ਪੋਰਟ ਵਰਤ ਰਹੇ ਹੋ (ਖੱਬਾ ਜਾਂ ਸੱਜਾ)
+3. ਸੈਂਸਰ ਲਈ ਸਹੀ ਲਾਇਬ੍ਰੇਰੀਆਂ ਸ਼ਾਮਲ ਕਰੋ
+4. ਸੈਂਸਰ ਦੀਆਂ ਪਾਵਰ ਲੋੜਾਂ ਜਾਂਚੋ
+5. ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਉਦਾਹਰਨ ਕੋਡ ਨਾਲ ਸੈਂਸਰ ਦੀ ਜਾਂਚ ਕਰੋ
 
-### Virtual Device (CounterFit)
+### ਵਰਚੁਅਲ ਡਿਵਾਈਸ (CounterFit)
 
-#### Problem: CounterFit app won't start
-**Error:** Various Python errors when starting CounterFit
+#### ਸਮੱਸਿਆ: CounterFit ਐਪ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦੀ
+**ਗਲਤੀ:** CounterFit ਸ਼ੁਰੂ ਕਰਦੇ ਸਮੇਂ ਕਈ ਤਰ੍ਹਾਂ ਦੀਆਂ Python ਗਲਤੀਆਂ
 
-**Solution:**
-1. Ensure virtual environment is activated
-2. Install/reinstall CounterFit:
+**ਹੱਲ:**
+1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਸਰਗਰਮ ਹੈ
+2. ਇੰਸਟਾਲ ਕਰੋ/CounterFit ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ:
    ```bash
    pip install CounterFit
    ```
-3. Check port 5000 is not already in use:
+3. ਜਾਂਚੋ ਕਿ ਪੋਰਟ 5000 ਪਹਿਲਾਂ ਹੀ ਵਰਤੋਂ ਵਿੱਚ ਨਹੀਂ ਹੈ:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Kill process using port 5000 or use different port:
+4. ਪੋਰਟ 5000 ਵਰਤ ਰਹੀ ਪ੍ਰਕਿਰਿਆ ਬੰਦ ਕਰੋ ਜਾਂ ਕੋਈ ਹੋਰ ਪੋਰਟ ਵਰਤੋ:
    ```bash
    counterfit --port 5001
    ```
 
-#### Problem: Cannot connect to CounterFit from code
-**Error:** Connection refused or timeout
+#### ਸਮੱਸਿਆ: ਕੋਡ ਤੋਂ CounterFit ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕਰ ਸਕਦੇ
+**ਗਲਤੀ:** ਕਨੈਕਸ਼ਨ ਰੱਦ ਹੋਇਆ ਜਾਂ ਸਮਾਂ ਸਮਾਪਤ ਹੋਇਆ
 
-**Solution:**
-1. Verify CounterFit is running: Open browser to `http://127.0.0.1:5000`
-2. Check connection URL in code matches CounterFit address
-3. Ensure firewall isn't blocking connection
-4. Try restarting both CounterFit app and your code
+**ਹੱਲ:**
+1. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ CounterFit ਚੱਲ ਰਿਹਾ ਹੈ: ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ `http://127.0.0.1:5000`
+2. ਜਾਂਚੋ ਕਿ ਕੋਡ ਵਿੱਚ ਕਨੈਕਸ਼ਨ URL CounterFit ਦੇ ਪਤੇ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ
+3. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਫਾਇਰਵਾਲ ਕਨੈਕਸ਼ਨ ਨੂੰ ਰੋਕ ਨਹੀਂ ਰਹੀ
+4. CounterFit ਐਪ ਅਤੇ ਆਪਣੇ ਕੋਡ ਦੋਵਾਂ ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ
 
-#### Problem: Sensors not appearing in CounterFit
-**Symptoms:** Created sensors don't show in CounterFit UI
+#### ਸਮੱਸਿਆ: CounterFit ਵਿੱਚ ਸੈਂਸਰ ਦਿਖਾਈ ਨਹੀਂ ਦੇ ਰਹੇ
+**ਲੱਛਣ:** ਬਣਾਏ ਸੈਂਸਰ CounterFit UI ਵਿੱਚ ਨਹੀਂ ਦਿਖਦੇ
 
-**Solution:**
-1. Create sensors in CounterFit UI before running code
-2. Refresh browser page
-3. Check sensor type matches what code expects
-4. Clear browser cache
+**ਹੱਲ:**
+1. ਕੋਡ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ CounterFit UI ਵਿੱਚ ਸੈਂਸਰ ਬਣਾਓ
+2. ਬ੍ਰਾਊਜ਼ਰ ਪੰਨਾ ਰੀਫ੍ਰੈਸ਼ ਕਰੋ
+3. ਜਾਂਚੋ ਕਿ ਸੈਂਸਰ ਦੀ ਕਿਸਮ ਕੋਡ ਦੀ ਉਮੀਦ ਅਨੁਸਾਰ ਹੈ
+4. ਬ੍ਰਾਊਜ਼ਰ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ
 
 ---
 
-## Connectivity Issues
+## ਕਨੈਕਟੀਵਿਟੀ ਸਮੱਸਿਆਵਾਂ
 
-### WiFi Connection
+### WiFi ਕਨੈਕਸ਼ਨ
 
-#### Problem: Device can't connect to WiFi
-**Symptoms:** Connection timeout, authentication failed
+#### ਸਮੱਸਿਆ: ਡਿਵਾਈਸ WiFi ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕਰ ਸਕਦਾ
+**ਲੱਛਣ:** ਕਨੈਕਸ਼ਨ ਦਾ ਸਮਾਂ ਸਮਾਪਤ, ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ
 
-**Solution:**
-1. **Check SSID and password:** Verify credentials are correct
-2. **WiFi band:** Most IoT devices only support 2.4GHz (not 5GHz)
-3. **Router settings:**
-   - Disable AP isolation if enabled
-   - Use WPA2-PSK security (avoid WPA3, WEP, or open networks)
-   - Ensure DHCP is enabled
-4. **Hidden networks:** If SSID is hidden, you may need to explicitly configure it
-5. **Signal strength:** Move device closer to router
-6. **Interference:** Other devices, microwaves, or walls can interfere
+**ਹੱਲ:**
+1. **SSID ਅਤੇ ਪਾਸਵਰਡ ਜਾਂਚੋ:** ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਪ੍ਰਮਾਣ-ਪੱਤਰ ਸਹੀ ਹਨ
+2. **WiFi ਬੈਂਡ:** ਜ਼ਿਆਦਾਤਰ IoT ਡਿਵਾਈਸ ਸਿਰਫ਼ 2.4GHz ਦਾ ਸਮਰਥਨ ਕਰਦੇ ਹਨ (5GHz ਦਾ ਨਹੀਂ)
+3. **ਰਾਊਟਰ ਸੈਟਿੰਗਾਂ:**
+   - ਜੇ AP ਆਇਸੋਲੇਸ਼ਨ ਚਾਲੂ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਬੰਦ ਕਰੋ
+   - WPA2-PSK ਸੁਰੱਖਿਆ ਵਰਤੋ (WPA3, WEP ਜਾਂ ਖੁੱਲ੍ਹੇ ਨੈੱਟਵਰਕਾਂ ਤੋਂ ਬਚੋ)
+   - ਯਕੀਨੀ ਬਣਾਓ ਕਿ DHCP ਚਾਲੂ ਹੈ
+4. **ਲੁਕੇ ਹੋਏ ਨੈੱਟਵਰਕ:** ਜੇ SSID ਲੁਕਿਆ ਹੋਇਆ ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਇਸਨੂੰ ਸਪਸ਼ਟ ਤੌਰ 'ਤੇ ਸੰਰਚਿਤ ਕਰਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ
+5. **ਸਿਗਨਲ ਦੀ ਤਾਕਤ:** ਡਿਵਾਈਸ ਨੂੰ ਰਾਊਟਰ ਦੇ ਨੇੜੇ ਲੈ ਜਾਓ
+6. **ਦਖ਼ਲਅੰਦਾਜ਼ੀ:** ਹੋਰ ਡਿਵਾਈਸ, ਮਾਈਕ੍ਰੋਵੇਵ ਜਾਂ ਕੰਧਾਂ ਦਖ਼ਲ ਦੇ ਸਕਦੀਆਂ ਹਨ
 
-#### Problem: WiFi connection drops frequently
-**Symptoms:** Intermittent connectivity
+#### ਸਮੱਸਿਆ: WiFi ਕਨੈਕਸ਼ਨ ਅਕਸਰ ਟੁੱਟ ਜਾਂਦਾ ਹੈ
+**ਲੱਛਣ:** ਰੁਕ-ਰੁਕ ਕੇ ਕਨੈਕਟੀਵਿਟੀ
 
-**Solution:**
-1. Check router stability and consider reboot
-2. Update device firmware
-3. Use static IP instead of DHCP
-4. Reduce distance to router or add WiFi extender
-5. Check for interference from other devices
-6. Verify power supply is adequate (especially for Raspberry Pi)
+**ਹੱਲ:**
+1. ਰਾਊਟਰ ਦੀ ਸਥਿਰਤਾ ਜਾਂਚੋ ਅਤੇ ਇਸਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰਨ ਬਾਰੇ ਸੋਚੋ
+2. ਡਿਵਾਈਸ ਦਾ ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ ਕਰੋ
+3. DHCP ਦੀ ਬਜਾਏ ਸਥਿਰ IP ਵਰਤੋ
+4. ਰਾਊਟਰ ਤੋਂ ਦੂਰੀ ਘਟਾਓ ਜਾਂ WiFi ਐਕਸਟੈਂਡਰ ਲਗਾਓ
+5. ਹੋਰ ਡਿਵਾਈਸਾਂ ਤੋਂ ਦਖ਼ਲਅੰਦਾਜ਼ੀ ਦੀ ਜਾਂਚ ਕਰੋ
+6. ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਪਾਵਰ ਸਪਲਾਈ ਕਾਫ਼ੀ ਹੈ (ਖ਼ਾਸ ਕਰਕੇ Raspberry Pi ਲਈ)
 
-### Cloud Services
+### ਕਲਾਉਡ ਸੇਵਾਵਾਂ
 
-#### Problem: Cannot connect to Azure IoT Hub
-**Error:** Authentication failed, connection refused
+#### ਸਮੱਸਿਆ: Azure IoT Hub ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਕਰ ਸਕਦੇ
+**ਗਲਤੀ:** ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ, ਕਨੈਕਸ਼ਨ ਰੱਦ ਕੀਤਾ ਗਿਆ
 
-**Solution:**
-1. **Verify credentials:**
-   - Check connection string is correct
-   - Ensure no extra spaces or line breaks in connection string
-2. **Check device registration:** Device must be registered in IoT Hub
-3. **Firewall/proxy:** Ensure outbound MQTT (port 8883) or HTTPS (port 443) is allowed
-4. **IoT Hub region:** Ensure IoT Hub is running and not in different region causing latency
-5. **Quota limits:** Check if free tier limits are exceeded
-6. **Test connection:**
+**ਹੱਲ:**
+1. **ਪ੍ਰਮਾਣ-ਪੱਤਰਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ:**
+   - ਜਾਂਚੋ ਕਿ ਕਨੈਕਸ਼ਨ ਸਤਰ ਸਹੀ ਹੈ
+   - ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕਨੈਕਸ਼ਨ ਸਤਰ ਵਿੱਚ ਵਾਧੂ ਖਾਲੀ ਥਾਵਾਂ ਜਾਂ ਲਾਈਨ ਬ੍ਰੇਕ ਨਹੀਂ ਹਨ
+2. **ਡਿਵਾਈਸ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਜਾਂਚੋ:** ਡਿਵਾਈਸ IoT Hub ਵਿੱਚ ਰਜਿਸਟਰ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ
+3. **ਫਾਇਰਵਾਲ/ਪ੍ਰੌਕਸੀ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਆਊਟਬਾਊਂਡ MQTT (ਪੋਰਟ 8883) ਜਾਂ HTTPS (ਪੋਰਟ 443) ਦੀ ਇਜਾਜ਼ਤ ਹੈ
+4. **IoT Hub ਖੇਤਰ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ IoT Hub ਚੱਲ ਰਿਹਾ ਹੈ ਅਤੇ ਦੇਰੀ ਪੈਦਾ ਕਰਨ ਵਾਲੇ ਕਿਸੇ ਹੋਰ ਖੇਤਰ ਵਿੱਚ ਨਹੀਂ ਹੈ
+5. **ਕੋਟਾ ਸੀਮਾਵਾਂ:** ਜਾਂਚੋ ਕਿ ਮੁਫ਼ਤ ਟੀਅਰ ਦੀਆਂ ਸੀਮਾਵਾਂ ਪਾਰ ਤਾਂ ਨਹੀਂ ਹੋਈਆਂ
+6. **ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
-#### Problem: Azure Functions not triggering
-**Symptoms:** Messages sent but function doesn't execute
+#### ਸਮੱਸਿਆ: Azure Functions ਟ੍ਰਿਗਰ ਨਹੀਂ ਹੋ ਰਹੇ
+**ਲੱਛਣ:** ਸੁਨੇਹੇ ਭੇਜੇ ਗਏ, ਪਰ ਫੰਕਸ਼ਨ ਚੱਲਦਾ ਨਹੀਂ
 
-**Solution:**
-1. Check Function App is running (not stopped)
-2. Verify connection string in Function App settings
-3. Check function logs in Azure Portal
-4. Ensure Event Hub compatible endpoint is configured correctly
-5. Verify message format matches function expectations
-6. Check Function App service plan (consumption vs. dedicated)
+**ਹੱਲ:**
+1. ਜਾਂਚੋ ਕਿ Function App ਚੱਲ ਰਹੀ ਹੈ (ਬੰਦ ਨਹੀਂ ਹੈ)
+2. Function App ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਨੈਕਸ਼ਨ ਸਤਰ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
+3. Azure Portal ਵਿੱਚ ਫੰਕਸ਼ਨ ਲੌਗ ਜਾਂਚੋ
+4. ਯਕੀਨੀ ਬਣਾਓ ਕਿ Event Hub ਨਾਲ ਅਨੁਕੂਲ ਐਂਡਪੌਇੰਟ ਸਹੀ ਤਰ੍ਹਾਂ ਸੰਰਚਿਤ ਹੈ
+5. ਜਾਂਚੋ ਕਿ ਸੁਨੇਹੇ ਦਾ ਫਾਰਮੈਟ ਫੰਕਸ਼ਨ ਦੀਆਂ ਉਮੀਦਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ
+6. Function App ਸੇਵਾ ਯੋਜਨਾ ਦੀ ਜਾਂਚ ਕਰੋ (ਖਪਤ-ਆਧਾਰਿਤ ਬਨਾਮ ਸਮਰਪਿਤ)
 
 ### MQTT
-#### ਸਮੱਸਿਆ: MQTT ਕਨੈਕਸ਼ਨ ਫੇਲ
-**ਗਲਤੀ:** ਕਨੈਕਸ਼ਨ ਵਾਪਸ ਠੁੱਕੀ ਗਈ, ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ
+
+#### ਸਮੱਸਿਆ: MQTT ਕਨੈਕਸ਼ਨ ਅਸਫਲ ਹੁੰਦਾ ਹੈ
+**ਗਲਤੀ:** ਕਨੈਕਸ਼ਨ ਰੱਦ ਕੀਤਾ ਗਿਆ, ਪ੍ਰਮਾਣਿਕਤਾ ਅਸਫਲ ਰਹੀ
 
 **ਹੱਲ:**
-1. **ਬ੍ਰੋਕਰ ਐਡਰੈੱਸ:** ਬ੍ਰੋਕਰ URL/IP ਸਹੀ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ
-2. **ਪੋਰਟ:** ਪੋਰਟ ਨੰਬਰ ਚੈੱਕ ਕਰੋ (1883 ਗੇੜਾ ਲੇਖਨ ਲਈ, 8883 TLS ਲਈ)
-3. **ਪ੍ਰਮਾਣਿਕਤਾ:** ਜੇ ਲੋੜ ਹੈ ਤਾਂ ਯੂਜ਼ਰਨਾਮ/ਪਾਸਵਰਡ ਦੀ ਜਾਂਚ ਕਰੋ
-4. **TLS/SSL:** ਸਰਟੀਫਿਕੇਟ ਵੈਧ ਅਤੇ ਭਰੋਸੇਯੋਗ ਹੋਣ ਯਕੀਨੀ ਬਣਾਓ
-5. **ਫਾਇਰਵਾਲ:** ਪੋਰਟ ਰੋਕਿਆ ਨਹੀਂ ਗਿਆ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ
-6. **MQTT ਕਲਾਇੰਟ ਨਾਲ ਟੈਸਟ ਕਰੋ:** MQTT Explorer ਜਾਂ mosquitto_pub/sub ਨਾਲ ਟੈਸਟ ਕਰੋ
+1. **ਬ੍ਰੋਕਰ ਦਾ ਪਤਾ:** ਬ੍ਰੋਕਰ URL ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ/IP ਸਹੀ ਹੈ
+2. **ਪੋਰਟ:** ਪੋਰਟ ਨੰਬਰ ਦੀ ਜਾਂਚ ਕਰੋ (ਬਿਨਾਂ ਇਨਕ੍ਰਿਪਸ਼ਨ ਲਈ 1883, TLS ਲਈ 8883)
+3. **ਪ੍ਰਮਾਣਿਕਤਾ:** ਯੂਜ਼ਰਨਾਮ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ/ਲੋੜ ਪੈਣ 'ਤੇ ਪਾਸਵਰਡ
+4. **TLS/SSL:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਰਟੀਫਿਕੇਟ ਵੈਧ ਅਤੇ ਭਰੋਸੇਯੋਗ ਹਨ
+5. **ਫਾਇਰਵਾਲ:** ਜਾਂਚੋ ਕਿ ਪੋਰਟ ਬਲੌਕ ਤਾਂ ਨਹੀਂ
+6. **MQTT ਕਲਾਇੰਟ ਨਾਲ ਜਾਂਚੋ:** MQTT Explorer ਜਾਂ mosquitto_pub/ਜਾਂਚ ਲਈ sub ਵਰਤੋ
 
 #### ਸਮੱਸਿਆ: MQTT ਸੁਨੇਹੇ ਪ੍ਰਾਪਤ ਨਹੀਂ ਹੋ ਰਹੇ
-**ਲੱਛਣ:** ਸੁਨੇਹੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਗਏ ਪਰ ਗ੍ਰਾਹਕਾਂ ਨੂੰ ਨਹੀਂ ਮਿਲ ਰਹੇ
+**ਲੱਛਣ:** ਸੁਨੇਹੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋ ਰਹੇ ਹਨ ਪਰ ਸਬਸਕ੍ਰਾਈਬਰਾਂ ਨੂੰ ਨਹੀਂ ਮਿਲ ਰਹੇ
 
 **ਹੱਲ:**
-1. **ਟਾਪਿਕ ਨਾਮ:** ਗ੍ਰਾਹਕ ਟਾਪਿਕ ਪਬਲਿਸ਼ਰ ਟਾਪਿਕ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ
-2. **QoS ਸਤਰ:** 0 ਦੀ ਬਜਾਏ QoS 1 ਜਾਂ 2 ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ
-3. **ਵਾਈਲਡਕਾਰਡ:** ਟਾਪਿਕ ਵਾਈਲਡਕਾਰਡ ਸਹੀ ਵਰਤੇ ਗਏ ਹਨ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ (`+` ਇੱਕ ਪੱਧਰ ਲਈ, `#` ਕਈ ਪੱਧਰਾਂ ਲਈ)
-4. **ਰਿਟੇਨ ਕੀਤਾ ਸੁਨੇਹਾ:** ਪਬਲਿਸ਼ਰ ਅਖੀਰਲਾ ਸੁਨੇਹਾ ਰੱਖਣ ਲਈ ਰਿਟੇਨ ਫਲੈਗ ਸੈਟ ਕਰ ਸਕਦਾ ਹੈ
-5. **ਕਨੈਕਸ਼ਨ ਸਮਾਂ:** ਸੂਨਹੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਗ੍ਰਾਹਕ ਜੁੜਿਆ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+1. **ਟੌਪਿਕ ਦੇ ਨਾਮ:** ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਸਬਸਕ੍ਰਾਈਬਰ ਦਾ ਟੌਪਿਕ ਪ੍ਰਕਾਸ਼ਕ ਦੇ ਟੌਪਿਕ ਨਾਲ ਬਿਲਕੁਲ ਮੇਲ ਖਾਂਦਾ ਹੈ
+2. **QoS ਪੱਧਰ:** 0 ਦੀ ਬਜਾਏ QoS 1 ਜਾਂ 2 ਅਜ਼ਮਾਓ
+3. **ਵਾਈਲਡਕਾਰਡ:** ਜਾਂਚੋ ਕਿ ਟੌਪਿਕ ਵਾਈਲਡਕਾਰਡ ਸਹੀ ਢੰਗ ਨਾਲ ਵਰਤੇ ਗਏ ਹਨ (`+` ਇੱਕ ਪੱਧਰ ਲਈ, `#` ਕਈ ਪੱਧਰਾਂ ਲਈ)
+4. **ਰਿਟੇਨ ਕੀਤੇ ਸੁਨੇਹੇ:** ਆਖ਼ਰੀ ਸੁਨੇਹਾ ਰੱਖਣ ਲਈ ਪ੍ਰਕਾਸ਼ਕ retain ਫਲੈਗ ਸੈੱਟ ਕਰ ਸਕਦਾ ਹੈ
+5. **ਕਨੈਕਸ਼ਨ ਦਾ ਸਮਾਂ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸੁਨੇਹੇ ਪ੍ਰਕਾਸ਼ਿਤ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਸਬਸਕ੍ਰਾਈਬਰ ਕਨੈਕਟ ਹੋ ਜਾਵੇ
 
 ---
 
-## ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਸਮੱਸਿਆਵਾਂ
+## ਸੈਂਸਰ ਅਤੇ ਐਕਚੁਏਟਰ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ
 
 ### Grove ਸੈਂਸਰ
 
-#### ਸਮੱਸਿਆ: ਸੈਂਸਰ ਗਲਤ ਮੁੱਲ ਵਾਪਸ ਕਰਦਾ ਹੈ
-**ਲੱਛਣ:** ਪੜ੍ਹਤਿਆਂ ਦਾ ਮੁੱਲ 0, -1 ਜਾਂ ਬੇਤੱਤੂਕ ਹੈ
+#### ਸਮੱਸਿਆ: ਸੈਂਸਰ ਗਲਤ ਮੁੱਲ ਦਿੰਦਾ ਹੈ
+**ਲੱਛਣ:** ਰੀਡਿੰਗਾਂ 0, -1 ਜਾਂ ਬੇਤੁਕੇ ਮੁੱਲ ਹਨ
 
 **ਹੱਲ:**
-1. **ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸੈਂਸਰ ਠੀਕ ਤਰ੍ਹਾਂ ਜੁੜਿਆ ਹੈ
-2. **ਸਹੀ ਪੋਰਟ:** ਸੈਂਸਰ ਸਹੀ ਕਿਸਮ ਦੇ ਪੋਰਟ ਵਿੱਚ ਹੈ ਜਾਂ ਨਹੀਂ:
-   - ਐਨਾਲੋਗ ਸੈਂਸਰ → ਐਨਾਲੋਗ ਪੋਰਟ (A0, A2, A4)
-   - ਡਿਜੀਟਲ ਸੈਂਸਰ → ਡਿਜੀਟਲ ਪੋਰਟ (D5, D16, D18, ਆਦਿ)
-   - I2C ਸੈਂਸਰ → I2C ਪੋਰਟ
-3. **ਕੈਲਿਬ੍ਰੇਸ਼ਨ:** ਕੁਝ ਸੈਂਸਰਾਂ ਨੂੰ ਕੈਲਿਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ (ਮਿੱਟੀ ਦੀ ਨਮਤਾ, ਰੋਸ਼ਨੀ)
-4. **ਪਾਵਰ ਸਾਈਕਲ ਕਰੋ:** ਸੈਂਸਰ ਨੂੰ ਅਣਜوڑ ਕੇ ਦੁਬਾਰਾ ਜੋੜੋ
-5. **ਸੈਂਸਰ ਡੇਟਾਸ਼ੀਟ:** ਸੈਂਸਰ ਦੇ ਨਿਰਦੇਸ਼ ਅਤੇ ਲੋੜਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
+1. **ਕਨੈਕਸ਼ਨਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸੈਂਸਰ ਠੀਕ ਤਰ੍ਹਾਂ ਜੁੜਿਆ ਹੋਇਆ ਹੈ
+2. **ਸਹੀ ਪੋਰਟ:** ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਸੈਂਸਰ ਸਹੀ ਕਿਸਮ ਦੀ ਪੋਰਟ ਵਿੱਚ ਹੈ:
+   - ਐਨਾਲਾਗ ਸੈਂਸਰ → ਐਨਾਲਾਗ ਪੋਰਟਾਂ (A0, A2, A4)
+   - ਡਿਜ਼ਿਟਲ ਸੈਂਸਰ → ਡਿਜ਼ਿਟਲ ਪੋਰਟਾਂ (D5, D16, D18 ਆਦਿ)
+   - I2C ਸੈਂਸਰ → I2C ਪੋਰਟਾਂ
+3. **ਕੈਲੀਬ੍ਰੇਸ਼ਨ:** ਕੁਝ ਸੈਂਸਰਾਂ ਨੂੰ ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ (ਮਿੱਟੀ ਦੀ ਨਮੀ, ਰੌਸ਼ਨੀ)
+4. **ਪਾਵਰ ਬੰਦ-ਚਾਲੂ ਕਰੋ:** ਸੈਂਸਰ ਨੂੰ ਡਿਸਕਨੈਕਟ ਕਰਕੇ ਮੁੜ ਕਨੈਕਟ ਕਰੋ
+5. **ਸੈਂਸਰ ਦੀ ਡਾਟਾਸ਼ੀਟ:** ਸੈਂਸਰ ਦੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਤੇ ਲੋੜਾਂ ਦੀ ਜਾਂਚ ਕਰੋ
 
-#### ਸਮੱਸਿਆ: Capacitive soil moisture sensor ਹਮੇਸ਼ਾ ਗਿੱਲਾ ਪੜ੍ਹਦਾ ਹੈ
-**ਲੱਛਣ:** ਸੈਂਸਰ ਸੁੱਕਾ ਹੋਣ ਦੇ ਬਾਵਜੂਦ ਉੱਚੀ ਨਮਤਾ ਪੜ੍ਹਦਾ ਹੈ
+#### ਸਮੱਸਿਆ: ਕੈਪੈਸਿਟਿਵ ਮਿੱਟੀ-ਨਮੀ ਸੈਂਸਰ ਹਮੇਸ਼ਾ ਗਿੱਲਾ ਦਿਖਾਉਂਦਾ ਹੈ
+**ਲੱਛਣ:** ਸੁੱਕਾ ਹੋਣ 'ਤੇ ਵੀ ਸੈਂਸਰ ਨਮੀ ਦਾ ਉੱਚਾ ਪੱਧਰ ਦਿਖਾਉਂਦਾ ਹੈ
 
 **ਹੱਲ:**
-1. **ਕੈਲਿਬ੍ਰੇਸ਼ਨ ਲੋੜੀਂਦੀ:** ਮਿੱਟੀ ਦੇ ਸੈਂਸਰਾਂ ਨੂੰ ਕੈਲਿਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
-   - ਹਵਾ ਵਿੱਚ ਪੜ੍ਹਤਾਂ ਲਵੋ (ਸੁੱਕਾ ਮੂਲ–ਮਾਪ)
-   - ਪਾਣੀ ਵਿੱਚ ਪੜ੍ਹਤਾਂ ਲਵੋ (ਗੀਲਾ ਮੂਲ–ਮਾਪ)
-   - ਇਨ੍ਹਾਂ ਮੁੱਲਾਂ ਵਿਚਕਾਰ ਪੜ੍ਹਤਾਂ ਨੂੰ ਮੈਪ ਕਰੋ
-2. **ਸੈਂਸਰ ਕੋਟਿੰਗ ਚੈੱਕ ਕਰੋ:** ਨਮਤਾ ਸੈਂਸਰ ਦਾ ਕੋਟਿੰਗ ਖ਼ਰਾਬ ਹੋ ਸਕਦਾ ਹੈ
+1. **ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੈ:** ਮਿੱਟੀ ਦੇ ਸੈਂਸਰਾਂ ਨੂੰ ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
+   - ਹਵਾ ਵਿੱਚ ਮੁੱਲ ਪੜ੍ਹੋ (ਸੁੱਕੀ ਹਾਲਤ ਦਾ ਬੇਸਲਾਈਨ)
+   - ਪਾਣੀ ਵਿੱਚ ਮੁੱਲ ਪੜ੍ਹੋ (ਗਿੱਲੀ ਹਾਲਤ ਦਾ ਬੇਸਲਾਈਨ)
+   - ਇਨ੍ਹਾਂ ਮੁੱਲਾਂ ਵਿਚਕਾਰ ਰੀਡਿੰਗਾਂ ਨੂੰ ਮੈਪ ਕਰੋ
+2. **ਸੈਂਸਰ ਦੀ ਕੋਟਿੰਗ ਜਾਂਚੋ:** ਕੋਟਿੰਗ ਖਰਾਬ ਹੋਣ 'ਤੇ ਨਮੀ ਸੈਂਸਰ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਘਟ ਸਕਦੀ ਹੈ
 3. **ਥਾਂ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸੈਂਸਰ ਮਿੱਟੀ ਵਿੱਚ ਪੂਰੀ ਤਰ੍ਹਾਂ ਲੱਗਿਆ ਹੋਇਆ ਹੈ
 
-#### ਸਮੱਸਿਆ: ਤਾਪਮਾਨ/ਨਮੀ ਸੈਂਸਰ ਦੀ ਪੜ੍ਹਾਈ ਗਲਤ ਹੈ
+#### ਸਮੱਸਿਆ: ਤਾਪਮਾਨ/ਨਮੀ ਸੈਂਸਰ ਦੀਆਂ ਰੀਡਿੰਗਾਂ ਗਲਤ ਹਨ
 **ਲੱਛਣ:** DHT11/DHT22 ਗਲਤ ਤਾਪਮਾਨ ਜਾਂ ਨਮੀ ਦਿਖਾਉਂਦਾ ਹੈ
 
 **ਹੱਲ:**
-1. **ਸੈਂਸਰ ਦੀ ਥਾਂ:** ਸਿੱਧੀ ਧੂਪ, ਗਰਮੀ ਦੇ ਸ੍ਰੋਤ ਜਾਂ ਹਵਾ ਬਾਹਰ ਰਹਿਣ ਤੋਂ ਬਚੋ
-2. **ਵਾਰਮ-ਅਪ ਸਮਾਂ:** ਪਾਵਰ-ਆਨ ਤੋਂ ਬਾਅਦ ਸੈਂਸਰ ਨੂੰ 2 ਸਕਿੰਟ ਦਿਓ
-3. **ਪੜ੍ਹਾਈ ਦੀ ਆਵਿਰਤੀ:** DHT ਸੈਂਸਰਾਂ ਨੂੰ ਪੜ੍ਹਾਈਆਂ ਵਿੱਚ ਕਮੋ ਤੋਂ ਕਮ 2 ਸਕਿੰਟ ਦੀ ਦੂਰੀ ਚਾਹੀਦੀ ਹੈ
-4. **ਕਾਂਡੇਨਸੇਸ਼ਨ ਲਈ ਜਾਂਚ:** ਕਾਂਡੇਨਸੇਸ਼ਨ ਪੜ੍ਹਾਈਆਂ 'ਤੇ ਅਸਰ ਪਾ ਸਕਦਾ ਹੈ
-5. **ਸੈਂਸਰ ਗੁਣਵੱਤਾ:** DHT11 DHT22 ਨਾਲੋਂ ਘੱਟ ਸਹੀ ਹੈ
+1. **ਸੈਂਸਰ ਦੀ ਥਾਂ:** ਸਿੱਧੀ ਧੁੱਪ, ਗਰਮੀ ਦੇ ਸਰੋਤਾਂ ਜਾਂ ਹਵਾ ਦੇ ਵਹਾਅ ਤੋਂ ਬਚਾਓ
+2. **ਗਰਮ ਹੋਣ ਦਾ ਸਮਾਂ:** ਪਾਵਰ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਰੀਡਿੰਗ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਸੈਂਸਰ ਨੂੰ 2 ਸਕਿੰਟ ਦਿਓ
+3. **ਰੀਡਿੰਗ ਦੀ ਬਾਰੰਬਾਰਤਾ:** DHT ਸੈਂਸਰਾਂ ਨੂੰ ਰੀਡਿੰਗਾਂ ਵਿਚਕਾਰ ਸਮਾਂ ਚਾਹੀਦਾ ਹੈ (ਘੱਟੋ-ਘੱਟ 2 ਸਕਿੰਟ)
+4. **ਜਾਂਚੋ ਕਿ ਸੰਘਣਾਪਣ ਤਾਂ ਨਹੀਂ:** ਇਹ ਰੀਡਿੰਗਾਂ 'ਤੇ ਅਸਰ ਪਾ ਸਕਦਾ ਹੈ
+5. **ਸੈਂਸਰ ਦੀ ਗੁਣਵੱਤਾ:** DHT11, DHT22 ਨਾਲੋਂ ਘੱਟ ਸਟੀਕ ਹੈ
 
 ### ਕੈਮਰਾ
 
-#### ਸਮੱਸਿਆ: Raspberry Pi ਤੇ ਕੈਮਰਾ ਨਹੀਂ ਪਹਿਚਾਣਿਆ ਗਿਆ
+#### ਸਮੱਸਿਆ: Raspberry Pi 'ਤੇ ਕੈਮਰਾ ਖੋਜਿਆ ਨਹੀਂ ਜਾਂਦਾ
 **ਗਲਤੀ:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **ਹੱਲ:**
-1. **ਕੈਮਰਾ ਇੰਟਰਫੇਸ ਨੂੰ ਇनेਬਲ ਕਰੋ:**
+1. **ਕੈਮਰਾ ਇੰਟਰਫੇਸ ਚਾਲੂ ਕਰੋ:**
    ```bash
    sudo raspi-config
    ```
-   Interface Options → Camera → Enable ਜਾਓ
-2. **ਰਿਬਨ ਕੇਬਲ ਦੀ ਜਾਂਚ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕੈਮਰਾ ਕੇਬਲ ਠੀਕ ਤਰ੍ਹਾਂ ਲੱਗਿਆ ਹੈ
-   - ਪਾਈ ਜ਼ੀਰੋ 'ਤੇ ਨੀਲਾ ਪਾਸਾ USB ਪੋਰਟ ਦੀ ਓਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
-   - ਪਾਈ 4 'ਤੇ ਨੀਲਾ ਪਾਸਾ USB ਪੋਰਟ ਤੋਂ ਦੂਰ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
-3. **Firmware ਨੂੰ ਅਪਡੇਟ ਕਰੋ:**
+   Interface Options → Camera → Enable 'ਤੇ ਜਾਓ
+2. **ਰਿਬਨ ਕੇਬਲ ਦੀ ਜਾਂਚ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕੈਮਰਾ ਕੇਬਲ ਠੀਕ ਤਰ੍ਹਾਂ ਲੱਗੀ ਹੋਈ ਹੈ
+   - Pi Zero 'ਤੇ ਨੀਲਾ ਪਾਸਾ USB ਪੋਰਟਾਂ ਵੱਲ ਹੋਵੇ
+   - Pi 4 'ਤੇ ਨੀਲਾ ਪਾਸਾ USB ਪੋਰਟਾਂ ਤੋਂ ਉਲਟ ਵੱਲ ਹੋਵੇ
+3. **ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ ਕਰੋ:**
    ```bash
    sudo apt update
    sudo apt full-upgrade
    sudo reboot
    ```
-4. **ਕੈਮਰਾ ਦੀ ਜਾਂਚ ਕਰੋ:**
+4. **ਕੈਮਰੇ ਦੀ ਜਾਂਚ ਕਰੋ:**
    ```bash
    raspistill -o test.jpg
    ```
 
-#### ਸਮੱਸਿਆ: ਕੈਮਰਾ ਕੀ ਵਿੱਤਰ ਕੁਆਲਿਟੀ ਖ਼ਰਾਬ ਹੈ
-**ਲੱਛਣ:** ਧੁੰਦਲੀ, ਹਨੇਰੀ ਜਾਂ ਫਿਕੀ ਤਸਵੀਰਾਂ
+#### ਸਮੱਸਿਆ: ਕੈਮਰੇ ਦੀਆਂ ਤਸਵੀਰਾਂ ਦੀ ਗੁਣਵੱਤਾ ਮਾੜੀ ਹੈ
+**ਲੱਛਣ:** ਧੁੰਦਲੀਆਂ, ਹਨੇਰੀਆਂ ਜਾਂ ਫਿੱਕੀਆਂ ਤਸਵੀਰਾਂ
 
 **ਹੱਲ:**
-1. **ਫੋਕਸ:** ਲੈਂਸ ਤੋਂ सुरक्षात्मक ਫਿਲਮ ਹਟਾਓ, ਜੇ ਫੋਕਸ ਸੈਟਿੰਗ ਯੋਗ ਹੈ ਤਦ ਸੰਸੋਧਨ ਕਰੋ
-2. **ਰੋਸ਼ਨੀ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਪਰਯਾਪਤ ਰੋਸ਼ਨੀ ਹੈ
-3. **ਕੈਮਰਾ ਸੈਟਿੰਗ:** ਕੋਡ ਵਿੱਚ ਐਕਸਪੋਜ਼ਰ, ISO, ਵ੍ਹਾਈਟ ਬੈਲੈਂਸ ਨੂੰ ਸੈਟ ਕਰੋ
-4. **ਸਥਿਰਤਾ:** ਕੈਮਰਾ ਨੂੰ тұрақты ਰੱਖੋ, ਜੇ ਜ਼ਰੂਰੀ ਹੋਵੇ ਤਰਿਬੋਡ ਵਰਤੋਂ
-5. **ਰੀਜ਼ੋਲੀਉਸ਼ਨ:** ਕੈਮਰਾ ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਰੀਜ਼ੋਲੀਉਸ਼ਨ ਤੋਂ ਬਹੁਤ ਜ਼ਿਆਦਾ ਨਾ ਕਰੋ
+1. **ਫੋਕਸ:** ਲੈਂਸ ਤੋਂ ਸੁਰੱਖਿਆ ਵਾਲੀ ਫ਼ਿਲਮ ਹਟਾਓ; ਜੇ ਫੋਕਸ ਬਦਲਿਆ ਜਾ ਸਕਦਾ ਹੋਵੇ ਤਾਂ ਠੀਕ ਕਰੋ
+2. **ਰੌਸ਼ਨੀ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਰੌਸ਼ਨੀ ਕਾਫ਼ੀ ਹੈ
+3. **ਕੈਮਰੇ ਦੀਆਂ ਸੈਟਿੰਗਾਂ:** ਕੋਡ ਵਿੱਚ ਐਕਸਪੋਜ਼ਰ, ISO ਅਤੇ ਵ੍ਹਾਈਟ ਬੈਲੈਂਸ ਠੀਕ ਕਰੋ
+4. **ਸਥਿਰਤਾ:** ਕੈਮਰਾ ਸਥਿਰ ਰੱਖੋ; ਲੋੜ ਹੋਵੇ ਤਾਂ ਟ੍ਰਾਈਪੌਡ ਵਰਤੋ
+5. **ਰੈਜ਼ੋਲਿਊਸ਼ਨ:** ਕੈਮਰੇ ਦੇ ਵੱਧ ਤੋਂ ਵੱਧ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਤੋਂ ਵੱਧ ਨਾ ਵਰਤੋ
 
-### ਮਾਈਕ੍ਰੋਫੋਨ ਅਤੇ ਸਪੀਕਰ
+### ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਅਤੇ ਸਪੀਕਰ
 
-#### ਸਮੱਸਿਆ: ਆਡੀਓ ਇਨਪੁੱਟ/ਆਉਟਪੁੱਟ ਨਹੀਂ
-**ਲੱਛਣ:** ਮਾਈਕ੍ਰੋਫੋਨ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰ ਰਿਹਾ, ਸਪੀਕਰ ਆਵਾਜ਼ ਨਹੀੰ ਬਜਾ ਰਿਹਾ
+#### ਸਮੱਸਿਆ: ਆਡੀਓ ਇਨਪੁੱਟ ਨਹੀਂ/ਆਉਟਪੁੱਟ
+**ਲੱਛਣ:** ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਰਿਕਾਰਡ ਨਹੀਂ ਕਰਦਾ, ਸਪੀਕਰ ਆਵਾਜ਼ ਨਹੀਂ ਚਲਾਉਂਦਾ
 
 **ਹੱਲ:**
-1. **ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ:** ਆਡੀਓ ਡਿਵਾਈਸ ਠੀਕ ਜੁੜੇ ਹੋਏ ਹਨ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ
-2. **ਹਾਰਡਵੇਅਰ ਟੈਸਟ ਕਰੋ:**
+1. **ਕਨੈਕਸ਼ਨਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਆਡੀਓ ਡਿਵਾਈਸਾਂ ਠੀਕ ਤਰ੍ਹਾਂ ਜੁੜੀਆਂ ਹੋਈਆਂ ਹਨ
+2. **ਹਾਰਡਵੇਅਰ ਦੀ ਜਾਂਚ ਕਰੋ:**
    - ਸਪੀਕਰ: `speaker-test -t wav -c 2`
-   - ਮਾਈਕ੍ਰੋਫੋਨ: `arecord -l` ਗਿਆਨਸੂਚੀ ਕਰਨ ਲਈ, `arecord test.wav` ਰਿਕਾਰਡ ਕਰਨ ਲਈ
-3. **ਵਾਲੀਅਮ ਸੈਟਿੰਗਜ਼:** ਵਾਲੀਅਮ ਜਾਂਚੋ ਅਤੇ ਸੰਸੋਧਨ ਕਰੋ:
+   - ਮਾਈਕ੍ਰੋਫ਼ੋਨ: `arecord -l` ਸੂਚੀ ਵੇਖਣ ਲਈ, `arecord test.wav` ਰਿਕਾਰਡ ਕਰਨ ਲਈ
+3. **ਵਾਲਿਊਮ ਸੈਟਿੰਗਾਂ:** ਵਾਲਿਊਮ ਦੀ ਜਾਂਚ ਕਰਕੇ ਠੀਕ ਕਰੋ:
    ```bash
    alsamixer
    ```
-4. **ਆਡੀਓ ਡਿਵਾਈਸ ਚੁਣੋ:** ਕੋਡ ਵਿੱਚ ਸਹੀ ਆਡੀਓ ਡਿਵਾਈਸ ਦਰਜ ਕਰੋ
-5. **ਡ੍ਰਾਇਵਰ ਸਮੱਸਿਆਵਾਂ:** ALSA ਅਪਡੇਟ ਕਰੋ ਜਾਂ ਆਡੀਓ ਡ੍ਰਾਇਵਰ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ
+4. **ਆਡੀਓ ਡਿਵਾਈਸ ਚੁਣੋ:** ਕੋਡ ਵਿੱਚ ਸਹੀ ਆਡੀਓ ਡਿਵਾਈਸ ਦੱਸੋ
+5. **ਡਰਾਈਵਰ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ:** ALSA ਅੱਪਡੇਟ ਕਰੋ ਜਾਂ ਆਡੀਓ ਡਰਾਈਵਰ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ
 
 #### ਸਮੱਸਿਆ: ReSpeaker ਹੈਟ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ
-**ਲੱਛਣ:** ਆਡੀਓ ਡਿਵਾਈਸ ਪਹਿਚਾਣੀ ਨਹੀਂ ਜਾ ਰਹੀ
+**ਲੱਛਣ:** ਆਡੀਓ ਡਿਵਾਈਸ ਖੋਜਿਆ ਨਹੀਂ ਜਾਂਦਾ
 
 **ਹੱਲ:**
-1. **ਡ੍ਰਾਇਵਰ ਇੰਸਟਾਲ ਕਰੋ:**
+1. **ਡਰਾਈਵਰ ਇੰਸਟਾਲ ਕਰੋ:**
    ```bash
    git clone https://github.com/HinTak/seeed-voicecard
    cd seeed-voicecard
    sudo ./install.sh
    sudo reboot
    ```
-2. **ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ:** `arecord -l` ਵਿੱਚ ReSpeaker ਦਿੱਖਣਾ ਚਾਹੀਦਾ ਹੈ
-3. **Firmware ਅਪਡੇਟ ਕਰੋ:** ਕੁਝ ਪਾਈ OS ਵਰਜ਼ਨ ਨੂੰ ਡਰਾਇਵਰ ਅਪਡੇਟ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ
-4. **ਹੈਟ ਦੀ ਬੈਠਕ ਚੈੱਕ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਹੈਟ GPIO ਪਿੰਸਨ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਜੁੜੀ ਹੈ
+2. **ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ:** `arecord -l` ਵਿੱਚ ReSpeaker ਦੀ ਸੂਚੀ ਆਉਣੀ ਚਾਹੀਦੀ ਹੈ
+3. **ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ ਕਰੋ:** Pi OS ਦੇ ਕੁਝ ਵਰਜਨਾਂ ਨੂੰ ਡਰਾਈਵਰ ਅੱਪਡੇਟ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ
+4. **ਲੱਗਣ ਦੀ ਜਾਂਚ ਕਰੋ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਹੈਟ GPIO ਪਿੰਨਾਂ ਨਾਲ ਠੀਕ ਤਰ੍ਹਾਂ ਜੁੜਿਆ ਹੋਇਆ ਹੈ
 
 ---
 
-## ਵਿਕਾਸ ਮਾਹੌਲ ਸਮੱਸਿਆਵਾਂ
+## ਵਿਕਾਸ ਵਾਤਾਵਰਣ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ
 
-### VS ਕੋਡ
+### VS Code
 
-#### ਸਮੱਸਿਆ: ਟਰਮੀਨਲ ਆਪਮੈਟਿਕ ਤੌਰ ਤੇ ਵਰਚੁਅਲ මහੌਲ ਐਕਟੀਵੇਟ ਨਹੀਂ ਕਰ ਰਿਹਾ
-**ਲੱਛਣ:** ਟਰਮੀਨਲ ਖੁਲਦਾ ਹੈ ਪਰ ਵੈਨਵ ਐਕਟੀਵੇਟ ਨਹੀਂ ਹੁੰਦਾ
+#### ਸਮੱਸਿਆ: ਟਰਮੀਨਲ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਆਪਣੇ ਆਪ ਚਾਲੂ ਨਹੀਂ ਕਰਦਾ
+**ਲੱਛਣ:** ਟਰਮੀਨਲ ਖੁੱਲ੍ਹਦਾ ਹੈ ਪਰ venv ਚਾਲੂ ਨਹੀਂ ਹੁੰਦਾ
 
 **ਹੱਲ:**
-1. **ਪਾਇਥਨ ਇੰਟਰਪ੍ਰੀਟਰ ਸੈੱਟ ਕਰੋ:** Command Palette → "Python: Select Interpreter" → ਵੈਨਵ ਚੁਣੋ
-2. **VS ਕੋਡ ਨੂੰ ਰੀਸਟਾਰਟ ਕਰੋ** ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣਣ ਦੇ ਬਾਅਦ
-3. **ਸੈਟਿੰਗਜ਼ ਚੈੱਕ ਕਰੋ:** `settings.json` ਵਿੱਚ ਸ਼ਾਮਿਲ ਕਰੋ:
+1. **Python ਇੰਟਰਪ੍ਰੀਟਰ ਸੈੱਟ ਕਰੋ:** Command Palette → "Python: Select Interpreter" → venv ਚੁਣੋ
+2. **VS Code ਮੁੜ ਚਾਲੂ ਕਰੋ** ਇੰਟਰਪ੍ਰੀਟਰ ਚੁਣਨ ਤੋਂ ਬਾਅਦ
+3. **ਸੈਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** ਵਿੱਚ `settings.json`, ਇਹ ਸ਼ਾਮਲ ਕਰੋ:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### ਸਮੱਸਿਆ: ਕੋਡ ਡਿਵਾਈਸ ਤੇ ਨਹੀਂ ਚੱਲ ਰਿਹਾ
-**ਲੱਛਣ:** ਕੋਡ ਚੱਲਦਾ ਹੈ ਪਰ ਡਿਵਾਈਸ ਤੇ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ
+#### ਸਮੱਸਿਆ: ਕੋਡ ਡਿਵਾਈਸ 'ਤੇ ਨਹੀਂ ਚੱਲਦਾ
+**ਲੱਛਣ:** ਕੋਡ ਚੱਲਦਾ ਹੈ ਪਰ ਡਿਵਾਈਸ 'ਤੇ ਕੁਝ ਨਹੀਂ ਹੁੰਦਾ
 
 **ਹੱਲ:**
-1. **ਕੋਡ ਸੇਵ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ** (ਫਾਇਲ ਟੈਬ 'ਤੇ ਡਾਟ ਦੇਖੋ)
-2. **ਕੋਨਸਾ ਪਾਇਥਨ ਚੱਲ ਰਿਹਾ ਹੈ ਜਾਂਚੋ:** `which python` ਜਾਂ `where python`
-3. **Wio Terminal ਲਈ:** ਕੋਡ ਨੂੰ PlatformIO ਨਾਲ ਅਪਲੋਡ ਕਰੋ (ਅਪਲੋਡ ਬਟਨ ਕਲਿੱਕ ਕਰੋ)
-4. **Raspberry Pi ਲਈ:** Pi ਵਿੱਚ SSH ਕਰਕੇ ਕੋਡ ਚਲਾੋ
-5. **ਆਉਟਪੁੱਟ ਵਿੰਡੋ ਨੂੰ ਚੈੱਕ ਕਰੋ** ਗਲਤੀਆਂ ਲਈ
+1. **ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਕੋਡ ਸੇਵ ਕੀਤਾ ਹੋਇਆ ਹੈ** (ਫ਼ਾਈਲ ਟੈਬ 'ਤੇ ਬਿੰਦੀ ਦੀ ਜਾਂਚ ਕਰੋ)
+2. **ਜਾਂਚੋ ਕਿ ਕਿਹੜਾ Python ਚੱਲ ਰਿਹਾ ਹੈ:** `which python` ਜਾਂ `where python`
+3. **Wio Terminal ਲਈ:** ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਕੋਡ PlatformIO ਰਾਹੀਂ ਅੱਪਲੋਡ ਕੀਤਾ ਗਿਆ ਹੈ (ਅੱਪਲੋਡ ਬਟਨ 'ਤੇ ਕਲਿੱਕ ਕਰੋ)
+4. **Raspberry Pi ਲਈ:** Pi ਵਿੱਚ SSH ਰਾਹੀਂ ਲੌਗ ਇਨ ਕਰੋ ਅਤੇ ਉੱਥੇ ਕੋਡ ਚਲਾਓ
+5. **ਆਉਟਪੁੱਟ ਵਿੰਡੋ ਦੀ ਜਾਂਚ ਕਰੋ** ਗਲਤੀਆਂ ਲਈ
 
 #### ਸਮੱਸਿਆ: IntelliSense ਲਾਇਬ੍ਰੇਰੀ ਫੰਕਸ਼ਨ ਨਹੀਂ ਦਿਖਾ ਰਿਹਾ
-**ਲੱਛਣ:** ਇੰਪੋਰਟ ਕੀਤੇ ਮਾਡਿਊਲਾਂ ਲਈ ਆਟੋਕੰਪਲੀਟ ਨਹੀਂ
+**ਲੱਛਣ:** ਇੰਪੋਰਟ ਕੀਤੇ ਮੋਡੀਊਲਾਂ ਲਈ ਆਟੋਕੰਪਲੀਟ ਨਹੀਂ ਆਉਂਦਾ
 
 **ਹੱਲ:**
-1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਲਾਇਬ੍ਰੇਰੀ ਮੌਜੂਦਾ ਵਾਤਾਵਰਣ ਵਿੱਚ ਇੰਸਟਾਲ ਕੀਤੀ ਗਈ ਹੈ
-2. VS ਕੋਡ ਵਿੰਡੋ ਨੂੰ ਰੀਲੋਡ ਕਰੋ
-3. ਪਾਇਥਨ ਇੰਟਰਪ੍ਰੀਟਰ ਸਹੀ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ
-4. ਜੇ ਉਪਲਬਧ ਹੋਵੇ ਤਾਂ ਟਾਈਪ ਸਟੱਬਸ ਇੰਸਟਾਲ ਕਰੋ: `pip install types-<library-name>`
+1. ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਮੌਜੂਦਾ ਵਾਤਾਵਰਣ ਵਿੱਚ ਲਾਇਬ੍ਰੇਰੀ ਇੰਸਟਾਲ ਹੈ
+2. VS Code ਵਿੰਡੋ ਮੁੜ ਲੋਡ ਕਰੋ
+3. ਜਾਂਚੋ ਕਿ Python ਇੰਟਰਪ੍ਰੀਟਰ ਸਹੀ ਹੈ
+4. ਜੇ ਉਪਲਬਧ ਹੋਣ ਤਾਂ ਟਾਈਪ ਸਟੱਬ ਇੰਸਟਾਲ ਕਰੋ: `pip install types-<library-name>`
 
-### ਪਾਇਥਨ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ
+### Python ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ
 
-#### ਸਮੱਸਿਆ: ਵਰਚੁਅਲ ਮਾਹੌਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ
+#### ਸਮੱਸਿਆ: ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਦਾ
 **ਗਲਤੀ:** `The virtual environment was not created successfully`
 
 **ਹੱਲ:**
-1. **venv ਮਾਡਿਊਲ ਇੰਸਟਾਲ ਕਰੋ:**
+1. **venv ਮੋਡੀਊਲ ਇੰਸਟਾਲ ਕਰੋ:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Python ਨਾਲ ਸ਼ਾਮਿਲ ਹੁੰਦਾ ਹੈ
-   - Windows: ਸਾਰੇ ਕੰਪੋਨੇਟਸ ਨਾਲ ਪਾਇਥਨ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ
-2. **ਪਾਇਥਨ ਇੰਸਟਾਲੇਸ਼ਨ ਚੈੱਕ ਕਰੋ:** ਪਾਇਥਨ ਠੀਕ ਤਰ੍ਹਾਂ ਇੰਸਟਾਲ ਹੈ ਜਾਂ ਨਹੀਂ
-3. **ਪੂਰਾ ਪਾਥ ਵਰਤੋਂ:** `python3 -m venv .venv` ਵਰਤ ਕੇ
+   - macOS: Python ਨਾਲ ਸ਼ਾਮਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+   - Windows: ਸਾਰੇ ਕੰਪੋਨੈਂਟਾਂ ਸਮੇਤ Python ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ
+2. **Python ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ:** ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ Python ਠੀਕ ਤਰ੍ਹਾਂ ਇੰਸਟਾਲ ਹੈ
+3. **ਪੂਰਾ ਪਾਥ ਵਰਤੋ:** ਅਜ਼ਮਾਓ `python3 -m venv .venv` ਸਪਸ਼ਟ python3 ਕਾਲ ਨਾਲ
 
-#### ਸਮੱਸਿਆ: ਪੈਕੇਜ ਗਲਤ ਥਾਂ ਤੇ ਇੰਸਟਾਲ ਹੋਏ
-**ਲੱਛਣ:** ਪੈਕਜ ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇੰਪੋਰਟ ਗਲਤੀ
+#### ਸਮੱਸਿਆ: ਪੈਕੇਜ ਗਲਤ ਥਾਂ 'ਤੇ ਇੰਸਟਾਲ ਹੋਏ
+**ਲੱਛਣ:** ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇੰਪੋਰਟ ਗਲਤੀ
 
 **ਹੱਲ:**
-1. **venv ਐਕਟੀਵੇਟ ਹੈ ਜਾਂ ਨਹੀਂ ਚੈੱਕ ਕਰੋ:** ਕਮਾਂਡ ਪ੍ਰਾਂਪਟ `(.venv)` ਦਿਖਾਏ
-2. **pip ਦੀ ਥਾਂ ਚੈੱਕ ਕਰੋ:** `which pip` `.venv/bin/pip` ਵੱਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
-3. **ਵੈਨਵ ਵਿਚ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ:** ਵੈਨਵ ਐਕਟੀਵੇਟ ਕਰੋ ਅਤੇ ਫਿਰ `pip install <package>`
-4. **ਵੈਨਵ ਵਿੱਚ sudo ਦੇ ਨਾਲ pip ਦਾ ਇਸਤੇਮਾਲ ਨਾ ਕਰੋ**
+1. **ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ venv ਚਾਲੂ ਹੈ:** ਕਮਾਂਡ ਪ੍ਰੌਂਪਟ ਵਿੱਚ ਇਹ ਦਿਖਣਾ ਚਾਹੀਦਾ ਹੈ `(.venv)`
+2. **pip ਦੀ ਥਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** `which pip` ਦਾ ਪਾਥ ਇੱਥੇ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ `.venv/bin/pip`
+3. **venv ਵਿੱਚ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ:** venv ਚਾਲੂ ਕਰੋ, ਫਿਰ `pip install <package>`
+4. **pip ਨਾਲ sudo ਨਾ ਵਰਤੋ** ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਵਿੱਚ
 
 #### ਸਮੱਸਿਆ: ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਪੋਰਟੇਬਲ ਨਹੀਂ ਹੈ
-**ਲੱਛਣ:** ਵੈਨਵ ਹਿਲਦੇ ਜਾਂ ਵੱਖਰੇ ਕੰਪਿਊਟਰ ‘ਤੇ ਕੰਮ ਨਹੀਂ ਕਰਦਾ
+**ਲੱਛਣ:** ਥਾਂ ਬਦਲਣ ਜਾਂ ਹੋਰ ਕੰਪਿਊਟਰ 'ਤੇ ਵਰਤਣ ਤੋਂ ਬਾਅਦ Venv ਕੰਮ ਨਹੀਂ ਕਰਦਾ
 
 **ਹੱਲ:**
-1. **ਵੈਨਵ ਨੂੰ ਨਹੀਂ ਹਿਲਾਓ:** ਹਟਾ ਕੇ ਨਵੀਂ ਥਾਂ ਬਣਾਓ
+1. **venv ਨੂੰ ਨਾ ਹਿਲਾਓ:** ਨਵੀਂ ਥਾਂ 'ਤੇ ਮਿਟਾ ਕੇ ਮੁੜ ਬਣਾਓ
 2. **requirements.txt ਵਰਤੋ:**
    ```bash
    pip freeze > requirements.txt
    pip install -r requirements.txt
    ```
-3. **ਵੈਨਵ ਮੁੜ ਬਣਾਓ:**
+3. **venv ਮੁੜ ਬਣਾਓ:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # ਜਾਂ Windows 'ਤੇ activate.bat
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
-### ਡੀਪੈਂਡੈਂਸੀਜ਼
+### ਨਿਰਭਰਤਾਵਾਂ
 
-#### ਸਮੱਸਿਆ: ਪੈਕੇਜ ਇੰਸਟਾਲੇਸ਼ਨ ਫੇਲ
-**ਗਲਤੀ:** ਇੰਸਟਾਲੇਸ਼ਨ ਦੌਰਾਨ ਵੱਖ-ਵੱਖ pip ਗਲਤੀਆਂ
+#### ਸਮੱਸਿਆ: ਪੈਕੇਜ ਇੰਸਟਾਲੇਸ਼ਨ ਅਸਫਲ ਹੁੰਦੀ ਹੈ
+**ਗਲਤੀ:** ਇੰਸਟਾਲੇਸ਼ਨ ਦੌਰਾਨ ਕਈ ਤਰ੍ਹਾਂ ਦੀਆਂ pip ਗਲਤੀਆਂ
 
 **ਹੱਲ:**
-1. **pip ਅਪਡੇਟ ਕਰੋ:**
+1. **pip ਅੱਪਡੇਟ ਕਰੋ:**
    ```bash
    pip install --upgrade pip
    ```
-2. **ਬਿਲਡ ਟੂਲਜ਼ ਇੰਸਟਾਲ ਕਰੋ:**
+2. **ਬਿਲਡ ਟੂਲ ਇੰਸਟਾਲ ਕਰੋ:**
    - Ubuntu/Debian: `sudo apt install build-essential python3-dev`
    - macOS: `xcode-select --install`
    - Windows: Visual Studio Build Tools ਇੰਸਟਾਲ ਕਰੋ
-3. **ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ**
-4. **ਵੱਖਰਾ ਪੈਕੇਜ ਇੰਡੈਕਸ ਕੋਸ਼ਿਸ਼ ਕਰੋ:** `pip install --index-url https://pypi.org/simple/ <package>`
-5. **ਵਿਸ਼ੇਸ਼ ਵਰਜ਼ਨ ਇੰਸਟਾਲ ਕਰੋ:** `pip install <package>==<version>`
+3. **ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ**
+4. **ਕੋਈ ਹੋਰ ਪੈਕੇਜ ਇੰਡੈਕਸ ਅਜ਼ਮਾਓ:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **ਖਾਸ ਵਰਜਨ ਇੰਸਟਾਲ ਕਰੋ:** `pip install <package>==<version>`
 
-#### ਸਮੱਸਿਆ: ਡੀਪੈਂਡੈਂਸੀ ਸੰਘਰਸ਼
+#### ਸਮੱਸਿਆ: ਨਿਰਭਰਤਾਵਾਂ ਵਿੱਚ ਟਕਰਾਅ
 **ਗਲਤੀ:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **ਹੱਲ:**
-1. **ਹਰ ਪ੍ਰਾਜੈਕਟ ਲਈ ਨਵੀਆਂ ਵਰਚੁਅਲ ਐਨਵਾਇਰਨਮੈਂਟ ਵਰਤੋਂ**
-2. **ਪੈਕੇਜ ਅਪਡੇਟ ਕਰੋ:** `pip install --upgrade <package>`
-3. **ਡਿਪੈਂਡੈਂਸੀ ਸੰਘਰਸ਼ ਲਈ ਜਾਂਚ ਕਰੋ:** `pip check`
-4. **ਮਿਲਦੀਆਂ ਵਰਜ਼ਨ ਇੰਸਟਾਲ ਕਰੋ:** requirements.txt ਵਿੱਚ ਵਰਜ਼ਨ ਰੇਂਜ ਦਿਓ
+1. **ਨਵਾਂ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਵਰਤੋ** ਹਰੇਕ ਪ੍ਰੋਜੈਕਟ ਲਈ
+2. **ਪੈਕੇਜ ਅੱਪਡੇਟ ਕਰੋ:** `pip install --upgrade <package>`
+3. **ਲੋੜਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** ਵਰਤੋ `pip check` ਟਕਰਾਅ ਲੱਭਣ ਲਈ
+4. **ਅਨੁਕੂਲ ਵਰਜਨ ਇੰਸਟਾਲ ਕਰੋ:** requirements.txt ਵਿੱਚ ਵਰਜਨ ਦੀਆਂ ਹੱਦਾਂ ਦੱਸੋ
 
 ---
 
-## ਕਾਰਗੁਜ਼ਾਰੀ ਸਮੱਸਿਆਵਾਂ
+## ਕਾਰਗੁਜ਼ਾਰੀ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ
 
 ### ਸਮੱਸਿਆ: ਕੋਡ ਹੌਲੀ ਚੱਲਦਾ ਹੈ
-**ਲੱਛਣ:** ਦੇਰੀ, ਟਾਈਮਆਉਟ, ਬੇਹੋਸ਼ੀ
+**ਲੱਛਣ:** ਦੇਰੀ, ਟਾਈਮਆਉਟ, ਜਵਾਬ ਨਾ ਦੇਣ ਵਾਲਾ ਵਿਹਾਰ
 
 **ਹੱਲ:**
-1. **ਸੈਂਸਰ ਪੜ੍ਹਾਈ ਫ੍ਰੀਕਵੇਂਸੀ ਘਟਾਓ:** ਬਹੁਤ ਜ਼ਿਆਦਾ ਪੜ੍ਹਾਈ ਨਾ ਕਰੋ
-2. **ਲੂਪਾਂ ਡਿੱਠੀ ਕਰੋ:** ਬਿਜੀ-ਵੇਟਿੰਗ ਤੋਂ ਬਚੋ, sleep() ਜਾਂ ਡਿੱਲੇ ਵਰਤੋਂ
-3. **ਮੈਮੋਰੀ ਸਮੱਸਿਆਵਾਂ:**
-   - ਲੋੜ ਨਹੀਂ ਐਪਸ ਬੰਦ ਕਰੋ
-   - ਸਟੋਰੇਜ ਖਾਲੀ ਕਰੋ
-   - Pi ‘ਤੇ `top` ਜਾਂ `htop` ਨਾਲ ਨਿਗਰਾਨੀ ਕਰੋ
-4. **SD ਕਾਰਡ ਦੀ ਗਤੀ:** ਤੇਜ਼ SD ਕਾਰਡ ਜਾਂ SSD ਵਰਤੋਂ Raspberry Pi ਲਈ
-5. **ਨੈਟਵਰਕ ਦੇਰੀ:** ਨੈਟਵਰਕ ਕਾਲਾਂ ਲਈ ਐਸਿੰਕ ਆਪਰੇਸ਼ਨ ਵਰਤੋਂ
+1. **ਸੈਂਸਰ ਰੀਡਿੰਗ ਦੀ ਬਾਰੰਬਾਰਤਾ ਘਟਾਓ:** ਸੈਂਸਰਾਂ ਦੀਆਂ ਰੀਡਿੰਗਾਂ ਬਹੁਤ ਵਾਰ ਨਾ ਲਓ
+2. **ਲੂਪਾਂ ਨੂੰ ਅਨੁਕੂਲ ਬਣਾਓ:** ਬਿਨਾਂ ਲੋੜ ਉਡੀਕਣ ਤੋਂ ਬਚੋ, sleep ਵਰਤੋ() ਜਾਂ ਦੇਰੀ
+3. **ਮੈਮੋਰੀ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ:**
+   - ਬੇਲੋੜੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਬੰਦ ਕਰੋ
+   - ਸਟੋਰੇਜ ਦੀ ਥਾਂ ਖਾਲੀ ਕਰੋ
+   - ਨਿਗਰਾਨੀ ਕਰੋ `top` ਜਾਂ `htop` Pi 'ਤੇ
+4. **SD ਕਾਰਡ ਦੀ ਗਤੀ:** Raspberry Pi ਲਈ ਤੇਜ਼ SD ਕਾਰਡ ਜਾਂ SSD ਵਰਤੋ
+5. **ਨੈੱਟਵਰਕ ਦੀ ਦੇਰੀ:** ਨੈੱਟਵਰਕ ਕਾਲਾਂ ਲਈ async ਕਾਰਵਾਈਆਂ ਵਰਤੋ
 
-### ਸਮੱਸਿਆ: ਮੈਮੋਰੀ ਭਰ ਗਈ ਗਲਤੀਆਂ
-**ਗਲਤੀ:** `MemoryError` ਜਾਂ ਸਿਸਟਮ ਫ੍ਰੀਜ਼
+### ਸਮੱਸਿਆ: ਮੈਮੋਰੀ ਖ਼ਤਮ ਹੋਣ ਦੀਆਂ ਗਲਤੀਆਂ
+**ਗਲਤੀ:** `MemoryError` ਜਾਂ ਸਿਸਟਮ ਜਮ ਜਾਣਾ
 
 **ਹੱਲ:**
 1. **Raspberry Pi ਲਈ:**
-   - ਲੋੜਵੰ ਜ ਐਪਲੀਕੇਸ਼ਨ ਬੰਦ ਕਰੋ
-   - ਸਵੈਪ ਸਪੇਸ ਵਧਾਓ
-   - ਹਲਕਾ OS ਵਰਤੋਂ (Lite ਵਰਜ਼ਨ)
-   - ਰੈਮ ਅਪਗਰੇਡ ਕਰੋ (Pi 4 ਚ 2/4/8GB ਚੋਣ)
+   - ਬੇਲੋੜੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ ਬੰਦ ਕਰੋ
+   - swap ਥਾਂ ਵਧਾਓ
+   - ਹਲਕਾ OS ਵਰਤੋ (Lite ਵਰਜਨ)
+   - RAM ਅੱਪਗ੍ਰੇਡ ਕਰੋ (Pi 4 ਵਿੱਚ 2/4/8GB ਦੇ ਵਿਕਲਪ ਹਨ)
 2. **Wio Terminal ਲਈ:**
-   - ਬਫਰ ਆਕਾਰ ਘਟਾਓ
-   - ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਵਰਤੋਂ
-   - ਸਤਰਾਂ ਦੀ ਵਰਤੋਂ ਸਧਾਰੋ
-   - ਮੈਮੋਰੀ ਲੀਕ ਜਾਂਚੋ (ਅਨਰਿਲੀਜ਼ਡ ਮੈਮੋਰੀ)
+   - ਬਫ਼ਰ ਦੇ ਆਕਾਰ ਘਟਾਓ
+   - ਛੋਟੀਆਂ ਤਸਵੀਰਾਂ ਵਰਤੋ
+   - ਸਟ੍ਰਿੰਗ ਦੀ ਵਰਤੋਂ ਅਨੁਕੂਲ ਬਣਾਓ
+   - ਮੈਮੋਰੀ ਲੀਕ ਦੀ ਜਾਂਚ ਕਰੋ (ਮੈਮੋਰੀ ਰਿਲੀਜ਼ ਨਹੀਂ ਹੋਈ)
 
-### ਸਮੱਸਿਆ: ਡਾਟਾ ਖੋਣਾ ਜਾਂ ਖਰਾਬ ਹੋਣਾ
-**ਲੱਛਣ:** ਸੁਨੇਹੇ ਗਾਇਬ, ਫਾਇਲ ਖਰਾਬ
+### ਸਮੱਸਿਆ: ਡਾਟਾ ਗੁੰਮ ਜਾਂ ਖਰਾਬ ਹੋਣਾ
+**ਲੱਛਣ:** ਗੁੰਮ ਸੁਨੇਹੇ, ਖਰਾਬ ਫ਼ਾਈਲਾਂ
 
 **ਹੱਲ:**
-1. **SD ਕਾਰਡ ਸਮੱਸਿਆਵਾਂ:**
-   - ਵਧੀਆ SD ਕਾਰਡ ਵਰਤੋਂ (ਸਸਤੇ ਜਾਂ ਨਕਲੀ ਤੋਂ ਬਚੋ)
-   - ਨਿਯਮਤ ਬੈਕਅੱਪ ਕਰੋ
-   - ਸੇਟਿੰਗਬੰਦ ਸ਼ਟਡਾਊਨ (ਪਾਵਰ ਨਾ ਖਿੱਚੋ)
-2. **ਬਫਰ ਓਵਰਫਲੋ:** ਕੋਡ ਵਿੱਚ ਬਫਰ ਆਕਾਰ ਵਧਾਓ
-3. **ਨੈਟਵਰਕ ਭਰੋਸੇਯੋਗਤਾ:** ਮੁੜ ਕੋਸ਼ਿਸ਼ ਲਈ ਲੋਜਿਕ ਅਤੇ ਗਲਤੀ ਸੰਭਾਲ ਬਣਾੋ
-4. **ਸੇਵਾ ਦੀ ਕਵਾਲਟੀ:** ਜਰੂਰੀ ਸੁਨੇਹਿਆਂ ਲਈ MQTT QoS 1 ਜਾਂ 2 ਵਰਤੋਂ
+1. **SD ਕਾਰਡ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ:**
+   - ਚੰਗੀ ਗੁਣਵੱਤਾ ਵਾਲੇ SD ਕਾਰਡ ਵਰਤੋ (ਸਸਤੇ ਅਤੇ/ਨਕਲੀ ਕਾਰਡਾਂ ਤੋਂ ਬਚੋ)
+   - ਨਿਯਮਿਤ ਬੈਕਅੱਪ
+   - ਸਹੀ ਢੰਗ ਨਾਲ ਬੰਦ ਕਰੋ (ਪਾਵਰ ਨਾ ਖਿੱਚੋ)
+2. **ਬਫ਼ਰ ਓਵਰਫਲੋ:** ਕੋਡ ਵਿੱਚ ਬਫ਼ਰ ਦੇ ਆਕਾਰ ਵਧਾਓ
+3. **ਨੈੱਟਵਰਕ ਦੀ ਭਰੋਸੇਯੋਗਤਾ:** ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਦੀ ਤਰਕ-ਵਿਧੀ ਅਤੇ ਗਲਤੀ ਸੰਭਾਲ ਲਾਗੂ ਕਰੋ
+4. **ਸੇਵਾ ਦੀ ਗੁਣਵੱਤਾ:** ਅਹਿਮ ਸੁਨੇਹਿਆਂ ਲਈ MQTT QoS 1 ਜਾਂ 2 ਵਰਤੋ
 
 ---
 
 ## ਆਮ ਗਲਤੀ ਸੁਨੇਹੇ
 
 ### `ModuleNotFoundError: No module named 'X'`
-**ਕਾਰਨ:** ਪੈਕੇਜ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਵੈਨਵ ਐਕਟੀਵੇਟ ਨਹੀਂ ਹੈ
+**ਕਾਰਨ:** ਪੈਕੇਜ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ ਜਾਂ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਚਾਲੂ ਨਹੀਂ ਹੈ
 
 **ਹੱਲ:**
 ```bash
 pip install X
 ```
-ਵੈਨਵ ਪਹਿਲਾਂ ਐਕਟੀਵੇਟ ਹੈ ਜਾਂ ਨਹੀਂ ਯਕੀਨੀ ਬਣਾਓ।
+ਪਹਿਲਾਂ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਵਰਚੁਅਲ ਵਾਤਾਵਰਣ ਚਾਲੂ ਹੈ।
 
-### `Permission denied` Linux/macOS ‘ਤੇ
-**ਕਾਰਨ:** ਉੱਚ ਅਧਿਕਾਰ ਜਾਂ ਫਾਇਲ ਪਰਮਿਸ਼ਨ ਸਮੱਸਿਆ
+### `Permission denied` Linux 'ਤੇ/macOS
+**ਕਾਰਨ:** ਉੱਚੇ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ ਜਾਂ ਫ਼ਾਈਲ ਅਨੁਮਤੀਆਂ ਦੀ ਸਮੱਸਿਆ ਹੈ
 
 **ਹੱਲ:**
-- ਸਿਸਟਮ ਕਾਰਜ ਲਈ: `sudo` ਵਰਤੋਂ
-- pip ਲਈ: ਵੈਨਵ ਐਕਟੀਵੇਟ ਕਰਕੇ sudo ਨਾ ਵਰਤੋਂ
-- ਸਿਰੀਅਲ ਪੋਰਟ ਲਈ: ਯੂਜ਼ਰ ਨੂੰ dialout ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਿਲ ਕਰੋ: `sudo usermod -a -G dialout $USER`, ਫਿਰ ਲੋਗਆਊਟ/ਲੋਗਇਨ
+- ਸਿਸਟਮ ਕਾਰਵਾਈਆਂ ਲਈ: ਵਰਤੋ `sudo`
+- pip ਲਈ: venv ਨਾਲ sudo ਨਾ ਵਰਤੋ, ਪਹਿਲਾਂ venv ਚਾਲੂ ਕਰੋ
+- ਸੀਰੀਅਲ ਪੋਰਟ ਲਈ: ਯੂਜ਼ਰ ਨੂੰ dialout ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ: `sudo usermod -a -G dialout $USER`, ਫਿਰ ਲੌਗ ਆਉਟ ਕਰੋ/ਲੌਗ ਇਨ ਕਰੋ
 
 ### `OSError: [Errno 98] Address already in use`
-**ਕਾਰਨ:** ਪੋਰਟ ਕਿਸੇ ਹੋਰ ਪ੍ਰਕਿਰਿਆ ਵੱਲੋਂ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ
+**ਕਾਰਨ:** ਪੋਰਟ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਪ੍ਰਕਿਰਿਆ ਵੱਲੋਂ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ
 
 **ਹੱਲ:**
-1. ਕਿਸ ਪ੍ਰਕਿਰਿਆ ਪੋਰਟ ਵਰਤ ਰਹੀ ਹੈ ਉਹ ਲੱਭੋ: `lsof -i :<port>` ਜਾਂ `netstat -ano | findstr :<port>`
-2. ਪ੍ਰਕਿਰਿਆ ਨੂੰ ਮਾਰੋ ਜਾਂ ਆਪਣੀ ਕੋਡ ਵਿੱਚ ਵੱਖਰਾ ਪੋਰਟ ਵਰਤੋਂ
+1. ਪੋਰਟ ਵਰਤ ਰਹੀ ਪ੍ਰਕਿਰਿਆ ਲੱਭੋ: `lsof -i :<port>` ਜਾਂ `netstat -ano | findstr :<port>`
+2. ਪ੍ਰਕਿਰਿਆ ਬੰਦ ਕਰੋ ਜਾਂ ਕੋਡ ਵਿੱਚ ਕੋਈ ਹੋਰ ਪੋਰਟ ਵਰਤੋ
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**ਕਾਰਨ:** SSL ਸਰਟੀਫਿਕੇਟ ਪਰਖ ਅਸਫਲ
+**ਕਾਰਨ:** SSL ਸਰਟੀਫਿਕੇਟ ਦੀ ਤਸਦੀਕ ਅਸਫਲ ਹੋ ਰਹੀ ਹੈ
 
 **ਹੱਲ:**
-1. ਸਰਟੀਫਿਕੇਟ ਅਪਡੇਟ ਕਰੋ: `pip install --upgrade certifi`
-2. ਸਿਸਟਮ ਸਮਾਂ ਸਹੀ ਹੈ ਜਾਂ ਨਹੀਂ ਜਾਂਚੋ: `date`
-3. ਵਿਅਕਾਸ ਲਈ ਹੀ (ਉਤਪਾਦਨ ਲਈ ਨਹੀਂ): ਕੋਡ ਵਿੱਚ ਪਰਖ ਅਣਇਨੇਬਲ ਕਰੋ
+1. ਸਰਟੀਫਿਕੇਟ ਅੱਪਡੇਟ ਕਰੋ: `pip install --upgrade certifi`
+2. ਜਾਂਚੋ ਕਿ ਸਿਸਟਮ ਦਾ ਸਮਾਂ ਸਹੀ ਹੈ: `date`
+3. ਸਿਰਫ਼ ਵਿਕਾਸ ਲਈ (ਪ੍ਰੋਡਕਸ਼ਨ ਲਈ ਨਹੀਂ): ਕੋਡ ਵਿੱਚ ਤਸਦੀਕ ਬੰਦ ਕਰੋ
 
 ### `IndentationError: unexpected indent`
-**ਕਾਰਨ:** ਪਾਇਥਨ ਇੰਡੇਨਟੇਸ਼ਨ ਗਲਤੀਆਂ (ਟੈਬ/ਸਪੇਸ ਮਿਲਾਓਣਾ)
+**ਕਾਰਨ:** Python ਵਿੱਚ ਇੰਡੈਂਟੇਸ਼ਨ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ (ਟੈਬਾਂ ਅਤੇ/ਖਾਲੀ ਥਾਵਾਂ ਨੂੰ ਮਿਲਾਉਣਾ)
 
 **ਹੱਲ:**
-1. ਇੱਕਸਾਰ ਇੰਡੇਨਟੇਸ਼ਨ ਵਰਤੋਂ (4 ਸਪੇਸ ਪਾਇਥਨ ਮਿਆਰੀ)
-2. ਐਡੀਟਰ ਨੂੰ ਟੈਬ ਦੀ ਥਾਂ ਸਪੇਸ ਵਰਤਣ ਲਈ ਸੈਟ ਕਰੋ
-3. VS ਕੋਡ ਵਿੱਚ `"editor.insertSpaces": true` ਅਤੇ `"editor.tabSize": 4` ਦਿਓ
+1. ਇੱਕੋ ਜਿਹੀ ਇੰਡੈਂਟੇਸ਼ਨ ਵਰਤੋ (Python ਦਾ ਮਿਆਰ 4 ਖਾਲੀ ਥਾਵਾਂ ਹੈ)
+2. ਟੈਬਾਂ ਦੀ ਬਜਾਏ ਖਾਲੀ ਥਾਵਾਂ ਵਰਤਣ ਲਈ ਐਡੀਟਰ ਸੈੱਟ ਕਰੋ
+3. VS Code: ਸੈੱਟ ਕਰੋ `"editor.insertSpaces": true` ਅਤੇ `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` ਜਾਂ `UnicodeEncodeError`
-**ਕਾਰਨ:** ਕੈਰੈਕਟਰ ਇੰਕੋਡਿੰਗ ਸਮੱਸਿਆ
+**ਕਾਰਨ:** ਅੱਖਰ ਇਨਕੋਡਿੰਗ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ
 
 **ਹੱਲ:**
 ```python
-# ਜਦੋਂ ਫਾਇਲਾਂ ਪੜ੍ਹ ਰਹੇ ਹੋਵੋ
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# ਜਦੋਂ ਫਾਇਲਾਂ ਲਿਖ ਰਹੇ ਹੋਵੋ
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
 
 ---
 
-## ਮਦਦ ਲੈਣਾ
+## ਮਦਦ ਪ੍ਰਾਪਤ ਕਰੋ
 
-ਜੇ ਤੁਸੀਂ ਇਹ ਟ੍ਰਬਲਸ਼ੂਟਿੰਗ ਕਦਮ ਅਜ਼ਮਾਏ ਹਨ ਪਰ ਅਜੇ ਵੀ ਸਮੱਸਿਆ ਹੈ:
+ਜੇ ਤੁਸੀਂ ਇਹ ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਦੇ ਕਦਮ ਅਜ਼ਮਾਉਣ ਤੋਂ ਬਾਅਦ ਵੀ ਸਮੱਸਿਆ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਹੋ:
 
-### 1. ਮੌਜੂਦਾ ਸਰੋਤ ਜਾਂਚੋ
-- **ਦਸਤਾਵੇਜ਼:** [README](README.md) ਅਤੇ ਲੈਸਨ ਨਿਰਦੇਸ਼ ਪੜ੍ਹੋ
-- **ਹਾਰਡਵੇਅਰ ਗਾਇਡਜ਼:** [hardware.md](hardware.md) ਵਿੱਚ ਹਾਰਡਵੇਅਰ-ਵਿਸ਼ੇਸ਼ ਜਾਣਕਾਰੀ ਵੇਖੋ
-- **Seeed Studio Wiki:** Grove ਕੰਪੋਨੈਂਟ ਲਈ [Seeed Studio Wiki](https://wiki.seeedstudio.com/) ਵੇਖੋ
+### 1. ਮੌਜੂਦਾ ਸਰੋਤ ਵੇਖੋ
+- **ਦਸਤਾਵੇਜ਼:** ਵੇਖੋ [README](README.md) ਅਤੇ ਪਾਠ ਦੀਆਂ ਹਦਾਇਤਾਂ
+- **ਹਾਰਡਵੇਅਰ ਗਾਈਡਾਂ:** ਵੇਖੋ [hardware.md](hardware.md) ਹਾਰਡਵੇਅਰ-ਸਬੰਧੀ ਜਾਣਕਾਰੀ ਲਈ
+- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) Grove ਕੰਪੋਨੈਂਟਾਂ ਲਈ
 
-### 2. ਮਿਲਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਖੋਜੋ
-- **GitHub Issues:** [ਮੌਜੂਦਾ ਸਮੱਸਿਆਵਾਂ](https://github.com/microsoft/IoT-For-Beginners/issues) ਖੋਜੋ
+### 2. ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਖੋਜੋ
+- **GitHub Issues:** ਖੋਜੋ [ਮੌਜੂਦਾ ਸਮੱਸਿਆਵਾਂ](https://github.com/microsoft/IoT-For-Beginners/issues)
 - **Stack Overflow:** ਗਲਤੀ ਸੁਨੇਹੇ ਖੋਜੋ
-- **ਡਿਵਾਈਸ ਫੋਰਮ:** Raspberry Pi ਜਾਂ Arduino ਫੋਰਮ ਚੈੱਕ ਕਰੋ
+- **ਡਿਵਾਈਸ ਫੋਰਮ:** Raspberry Pi ਜਾਂ Arduino ਫੋਰਮ ਵੇਖੋ
 
-### 3. GitHub ਇਸ਼ੂ ਬਣਾਓ
-ਜੇ ਹੱਲ ਨਾ ਮਿਲੇ:
-1. [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues) 'ਤੇ ਜਾਓ
+### 3. GitHub Issue ਬਣਾਓ
+ਜੇ ਤੁਹਾਨੂੰ ਹੱਲ ਨਹੀਂ ਮਿਲਦਾ:
+1. ਜਾਓ [GitHub Issues 'ਤੇ](https://github.com/microsoft/IoT-For-Beginners/issues)
 2. "New Issue" 'ਤੇ ਕਲਿੱਕ ਕਰੋ
-3. ਦਿੱਤੀਆਂ ਜਾਣਕਾਰੀਆਂ ਦਿਓ:
+3. ਇਹ ਜਾਣਕਾਰੀ ਦਿਓ:
    - ਸਮੱਸਿਆ ਦਾ ਸਪਸ਼ਟ ਵੇਰਵਾ
-   - ਦੁਹਰਾਉਣ ਵਾਲੇ ਕਦਮ
-   - ਗਲਤੀ ਸੁਨੇਹੇ (ਪੂਰਾ ਟੈਕਸਟ)
-   - ਹਾਰਡਵੇਅਰ/ਸਾਫਟਵੇਅਰ ਵਰਜ਼ਨ
-   - ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਕੋਸ਼ਿਸ਼ ਕੀਤਾ
-   - ਜੇ ਲੋੜ ਹੋਵੇ ਤਾਂ ਸਕ੍ਰੀਨਸ਼ਾਟ
+   - ਸਮੱਸਿਆ ਦੁਹਰਾਉਣ ਦੇ ਕਦਮ
+   - ਗਲਤੀ ਸੁਨੇਹੇ (ਪੂਰਾ ਲਿਖਤ)
+   - ਹਾਰਡਵੇਅਰ/ਸਾਫਟਵੇਅਰ ਦੇ ਵਰਜਨ
+   - ਤੁਸੀਂ ਪਹਿਲਾਂ ਕੀ ਕੁਝ ਅਜ਼ਮਾਇਆ ਹੈ
+   - ਜੇ ਢੁੱਕਵਾਂ ਹੋਵੇ ਤਾਂ ਸਕ੍ਰੀਨਸ਼ਾਟ
 
-### 4. ਕਮਿਊਨਿਟੀ ਨਾਲ ਜੁੜੋ
+### 4. ਭਾਈਚਾਰੇ ਨਾਲ ਜੁੜੋ
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. ਚੰਗੇ ਬੱਗ ਰਿਪੋਰਟ ਪ੍ਰਦਾਨ ਕਰੋ
-ਇੱਕ ਚੰਗਾ ਬੱਗ ਰਿਪੋਰਟ ਸ਼ਾਮਿਲ ਹੁੰਦਾ ਹੈ:
-- **ਵਾਤਾਵਰਣ:** ਓਐਸ, ਪਾਇਥਨ ਵਰਜਨ, ਵਰਤੇ ਗਏ ਹਾਰਡਵੇਅਰ  
-- **ਮਸਲੇ ਨੂੰ ਦੁਹਰਾਉਣ ਦੇ ਕਦਮ:** ਉਹ ਸਹੀ ਕਦਮ ਜੋ ਮੁੱਦਾ ਪੈਦਾ ਕਰਦੇ ਹਨ  
-- **ਉਮੀਦ ਕੀਤੀ ਗਈ ਵਰਤੋਂ:** ਕੀ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ  
-- **ਅਸਲ ਵਰਤੋਂ:** ਅਸਲ ਵਿੱਚ ਕੀ ਹੁੰਦਾ ਹੈ  
-- **ਗਲਤੀ ਸੁਨੇਹੇ:** ਪੂਰਾ ਗਲਤੀ ਟੈਕਸਟ, ਸਕਰੀਨਸ਼ਾਟ ਨਹੀਂ  
-- **ਕੋਡ:** ਘੱਟੋ ਘੱਟ ਕੋਡ ਉਦਾਹਰਨ ਜੋ ਮੁੱਦਾ ਦੁਹਰਾਉਂਦੀ ਹੈ  
+### 5. ਚੰਗੀ ਬੱਗ ਰਿਪੋਰਟ ਦਿਓ
+ਚੰਗੀ ਬੱਗ ਰਿਪੋਰਟ ਵਿੱਚ ਇਹ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ:
+- **ਵਾਤਾਵਰਣ:** OS, Python ਵਰਜਨ, ਵਰਤਿਆ ਗਿਆ ਹਾਰਡਵੇਅਰ
+- **ਸਮੱਸਿਆ ਦੁਹਰਾਉਣ ਦੇ ਕਦਮ:** ਸਮੱਸਿਆ ਪੈਦਾ ਕਰਨ ਵਾਲੇ ਸਹੀ ਕਦਮ
+- **ਉਮੀਦ ਕੀਤਾ ਵਿਹਾਰ:** ਕੀ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+- **ਅਸਲ ਵਿਹਾਰ:** ਅਸਲ ਵਿੱਚ ਕੀ ਹੁੰਦਾ ਹੈ
+- **ਗਲਤੀ ਸੁਨੇਹੇ:** ਗਲਤੀ ਦਾ ਪੂਰਾ ਲਿਖਤ, ਸਕ੍ਰੀਨਸ਼ਾਟ ਨਹੀਂ
+- **ਕੋਡ:** ਸਮੱਸਿਆ ਨੂੰ ਦੁਹਰਾਉਣ ਵਾਲੀ ਘੱਟੋ-ਘੱਟ ਕੋਡ ਉਦਾਹਰਨ
 
 ---
 
-## ਰੋਕਥਾਮ ਲਈ ਸੁਝਾਵ
+## ਬਚਾਅ ਲਈ ਸੁਝਾਅ
 
-### ਆਮ ਸਧਾਰਣ ਅਮਲ  
-1. **ਬੈਕਅੱਪ ਸੁਰੱਖਿਅਤ ਕਰੋ:** ਕੰਮ ਕਰਨ ਵਾਲੇ SD ਕਾਰਡ/ਕੋਡ ਬੈਕਅੱਪ ਪੱਕਾ ਕਰੋ  
-2. **ਬਦਲਾਵ ਦਸਤਾਵੇਜ਼ੀਕਰਨ:** ਟਿੱਪਣੀਆਂ ਵਿੱਚ ਕੀ ਕੰਮ ਕਰਦਾ ਹੈ ਦਰਜ ਕਰੋ  
-3. **ਵਰਜਨ ਕੰਟਰੋਲ:** ਕੋਡ ਬਦਲਾਵ ਲਈ git ਵਰਤੋਂ  
-4. **ਛੋਟੇ ਬਦਲਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ:** ਮਿਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਛੋਟੇ ਬਦਲਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ  
-5. **ਗਲਤੀ ਸੁਨੇਹੇ ਪੜ੍ਹੋ:** ਇਹ ਆਮ ਤੌਰ 'ਤੇ ਦੱਸਦੇ ਹਨ ਕਿ ਸਹੀ ਸਮੱਸਿਆ ਕੀ ਹੈ  
-6. **ਨਿਯਮਤ ਅਪਡੇਟ ਕਰੋ:** ਸੌਫਟਵੇਅਰ/ਫਿਰਮਵੇਅਰ ਨੂੰ ਹਮੇਸ਼ਾ ਅਪਡੇਟ ਰੱਖੋ  
-7. **ਗੁਣਵੱਤਾ ਵਾਲੇ ਹਿੱਸੇ ਵਰਤੋਂ:** ਸਸਤੇ ਕੇਬਲ/ਬਿਜਲੀ ਸਪਲਾਈ ਤੋਂ ਬਚੋ  
-8. **ਸਥਿਰ ਬਿਜਲੀ ਸਪਲਾਈ:** ਉਚਿਤ ਬਿਜਲੀ ਸਪਲਾਈ ਵਰਤੋਂ (ਖਾਸ ਤੌਰ ਤੇ ਪਾਈ ਲਈ)  
+### ਆਮ ਸਰਵੋਤਮ ਅਭਿਆਸ
+1. **ਬੈਕਅੱਪ ਰੱਖੋ:** ਚੱਲ ਰਹੇ SD ਕਾਰਡਾਂ ਦੇ ਨਿਯਮਿਤ ਬੈਕਅੱਪ/ਕੋਡ ਦੇ
+2. **ਤਬਦੀਲੀਆਂ ਦਾ ਦਸਤਾਵੇਜ਼ ਬਣਾਓ:** ਟਿੱਪਣੀਆਂ ਵਿੱਚ ਨੋਟ ਕਰੋ ਕਿ ਕੀ ਕੰਮ ਕਰਦਾ ਹੈ
+3. **ਵਰਜ਼ਨ ਕੰਟਰੋਲ:** ਕੋਡ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਦਾ ਰਿਕਾਰਡ ਰੱਖਣ ਲਈ git ਵਰਤੋ
+4. **ਪੜਾਅਵਾਰ ਜਾਂਚ ਕਰੋ:** ਜੋੜਨ ਤੋਂ ਪਹਿਲਾਂ ਛੋਟੀਆਂ ਤਬਦੀਲੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ
+5. **ਗਲਤੀ ਸੁਨੇਹੇ ਪੜ੍ਹੋ:** ਉਹ ਅਕਸਰ ਬਿਲਕੁਲ ਦੱਸਦੇ ਹਨ ਕਿ ਕੀ ਗਲਤ ਹੈ
+6. **ਨਿਯਮਿਤ ਤੌਰ 'ਤੇ ਅੱਪਡੇਟ ਕਰੋ:** ਸਾਫ਼ਟਵੇਅਰ ਅਤੇ/ਫਰਮਵੇਅਰ ਨੂੰ ਅੱਪ ਟੂ ਡੇਟ ਰੱਖੋ
+7. **ਗੁਣਵੱਤਾ ਵਾਲੇ ਪੁਰਜ਼ੇ ਵਰਤੋ:** ਸਸਤੇ ਕੇਬਲਾਂ ਤੋਂ ਬਚੋ/ਪਾਵਰ ਸਪਲਾਈਆਂ ਤੋਂ
+8. **ਸਥਿਰ ਬਿਜਲੀ ਸਪਲਾਈ:** ਢੁਕਵੀਂ ਪਾਵਰ ਸਪਲਾਈ ਵਰਤੋ (ਖ਼ਾਸ ਕਰਕੇ Pi ਲਈ)
 
-### ਵਿਕਾਸ ਕੰਮਕਾਜ  
-1. **ਸਰਲ ਸ਼ੁਰੂਆਤ ਕਰੋ:** ਕੰਮ ਕਰਨ ਵਾਲੇ ਉਦਾਹਰਨ ਕੋਡ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ  
-2. **ਇੱਕ ਵਾਰੀ ਇੱਕ ਤਬਦੀਲੀ:** ਇਸ ਨਾਲ ਟੁੱਟਣ ਵਾਲੀ ਗਲਤੀ ਮਿਲਣਾ ਆਸਾਨ ਹੁੰਦਾ ਹੈ  
-3. **ਅਕਸਰ ਜਾਂਚ ਕਰੋ:** ਮੁੱਦਿਆਂ ਨੂੰ ਜਲਦੀ ਫੜੋ  
-4. **ਸਾਫ਼ ਸਾਫ਼ ਰੱਖੋ:** ਫਾਇਲਾਂ ਅਤੇ ਕੋਡ ਨੂੰ ਤਰਤੀਬਬੱਧ ਰੱਖੋ  
-5. **ਕੋਡ 'ਤੇ ਟਿੱਪਣੀ ਕਰੋ:** ਭਵਿੱਖ ਵਿਚ ਤੁਸੀਂ ਇਸ ਦੀ ਕਦਰ ਕਰੋਗੇ  
+### ਵਿਕਾਸ ਕਾਰਜ-ਪ੍ਰਵਾਹ
+1. **ਸੌਖੇ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ:** ਚੱਲ ਰਹੇ ਉਦਾਹਰਨ ਕੋਡ ਨਾਲ ਸ਼ੁਰੂਆਤ ਕਰੋ
+2. **ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਤਬਦੀਲੀ:** ਇਸ ਨਾਲ ਪਤਾ ਲਗਾਉਣਾ ਸੌਖਾ ਹੁੰਦਾ ਹੈ ਕਿ ਕੀ ਕੰਮ ਕਰਨਾ ਬੰਦ ਕਰਦਾ ਹੈ
+3. **ਵਾਰ-ਵਾਰ ਜਾਂਚ ਕਰੋ:** ਸਮੱਸਿਆਵਾਂ ਦਾ ਜਲਦੀ ਪਤਾ ਲਗਾਓ
+4. **ਕੋਡ ਨੂੰ ਸਾਫ਼-ਸੁਥਰਾ ਰੱਖੋ:** ਫ਼ਾਈਲਾਂ ਅਤੇ ਕੋਡ ਨੂੰ ਤਰਕਸੰਗਤ ਢੰਗ ਨਾਲ ਵਿਵਸਥਿਤ ਕਰੋ
+5. **ਕੋਡ 'ਤੇ ਟਿੱਪਣੀਆਂ ਲਿਖੋ:** ਭਵਿੱਖ ਵਿੱਚ ਤੁਹਾਨੂੰ ਇਸ ਦੀ ਕਦਰ ਹੋਵੇਗੀ
 
 ---
 
-*ਇਹ ਸਮੱਸਿਆ ਸੁਲਝਾਉਣ ਵਾਲਾ ਮਾਰਗਦਰਸ਼ਕ ਕਮਿਊਨਿਟੀ ਵਲੋਂ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਇੱਥੇ ਦਰਜ ਨਾ ਹੋਏ ਸਮੱਸਿਆ ਲਈ ਕੋਈ ਹੱਲ ਲੱਭਦੇ ਹੋ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਹੋਰਾਂ ਦੀ ਮਦਦ ਲਈ [ਯੋਗਦਾਨ ਪਾਉਣਾ](CONTRIBUTING.md) ਬਾਰੇ ਸੋਚੋ!*
+*ਇਹ ਸਮੱਸਿਆ-ਨਿਵਾਰਣ ਗਾਈਡ ਭਾਈਚਾਰੇ ਵੱਲੋਂ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ। ਜੇ ਤੁਹਾਨੂੰ ਇੱਥੇ ਦਰਜ ਨਾ ਕੀਤੀ ਸਮੱਸਿਆ ਦਾ ਕੋਈ ਹੱਲ ਮਿਲੇ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ [ਯੋਗਦਾਨ ਪਾਉਣ](CONTRIBUTING.md) ਦੂਜਿਆਂ ਦੀ ਮਦਦ ਕਰਨ ਲਈ!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ਅਸਪਸ਼ਟੀਕਰਨ**:  
-ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਅਤ ਲਈ ਯਤਨ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਜਾਣੋ ਕਿ ਸੁਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮਰਥਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਪ੍ਰਮਾਣਿਕ ਸਰੋਤ ਵਜੋਂ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪ੍ਰੋਫੈਸ਼ਨਲ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਕਾਰਨ ਉਤਪੰਨ ਕਿਸੇ ਵੀ ਗਲਤਫਹਮੀ ਜਾਂ ਗਲਤ ਸਮਝ ਦੀ ਜ਼ਿੰਮੇਵਾਰੀ ਨਹੀਂ ਲੈਂਦੇ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

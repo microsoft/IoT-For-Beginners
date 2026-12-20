@@ -1,16 +1,18 @@
-# Naudokite savo objektų detektorių krašte
+# Naudokite objektų detektorių periferijoje
 
 ## Instrukcijos
 
-Paskutiniame projekte jūs įdiegėte savo vaizdų klasifikatorių krašte. Padarykite tą patį su savo objektų detektoriumi – eksportuokite jį kaip kompaktišką modelį ir paleiskite krašte, pasiekdami krašto versiją iš savo IoT įrenginio.
+Ankstesniame projekte savo vaizdų klasifikatorių įdiegėte periferijoje. Tą patį padarykite su objektų detektoriumi: eksportuokite jį kaip kompaktišką modelį ir paleiskite periferijoje, o IoT įrenginyje pasiekite periferinę jo versiją.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
-| ---------- | ------- | ---------- | ------------------- |
-| Objektų detektoriaus įdiegimas krašte | Gebėjo naudoti tinkamą kompaktišką domeną, eksportuoti objektų detektorių ir paleisti jį krašte | Gebėjo naudoti tinkamą kompaktišką domeną ir eksportuoti objektų detektorių, tačiau nepavyko paleisti jo krašte | Nepavyko naudoti tinkamo kompaktiško domeno, eksportuoti objektų detektoriaus ir paleisti jo krašte |
+| Kriterijai | Puikiai | Patenkinamai | Reikia tobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Įdiekite objektų detektorių periferijoje | Sugebėjo pasirinkti tinkamą kompaktišką domeną, eksportuoti objektų detektorių ir paleisti jį periferijoje | Sugebėjo pasirinkti tinkamą kompaktišką domeną ir eksportuoti objektų detektorių, bet nesugebėjo jo paleisti periferijoje | Nesugebėjo pasirinkti tinkamo kompaktiško domeno, eksportuoti objektų detektoriaus ir paleisti jo periferijoje  |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

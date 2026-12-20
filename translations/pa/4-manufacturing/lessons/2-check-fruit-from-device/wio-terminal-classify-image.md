@@ -1,20 +1,20 @@
-# ਇੱਕ ਚਿੱਤਰ ਨੂੰ ਵਰਗਬੱਧ ਕਰੋ - Wio Terminal
+# ਇੱਕ ਚਿੱਤਰ ਦਾ ਵਰਗੀਕਰਨ ਕਰੋ - Wio Terminal
 
-ਇਸ ਪਾਠ ਦੇ ਇਸ ਭਾਗ ਵਿੱਚ, ਤੁਸੀਂ ਕੈਮਰੇ ਦੁਆਰਾ ਕੈਪਚਰ ਕੀਤੇ ਚਿੱਤਰ ਨੂੰ Custom Vision ਸੇਵਾ ਨੂੰ ਭੇਜੋਗੇ ਤਾਂ ਜੋ ਇਸਨੂੰ ਵਰਗਬੱਧ ਕੀਤਾ ਜਾ ਸਕੇ।
+ਇਸ ਪਾਠ ਦੇ ਇਸ ਹਿੱਸੇ ਵਿੱਚ, ਤੁਸੀਂ ਕੈਮਰੇ ਨਾਲ ਕੈਪਚਰ ਕੀਤਾ ਚਿੱਤਰ Custom Vision ਸੇਵਾ ਨੂੰ ਭੇਜੋਗੇ, ਤਾਂ ਜੋ ਇਸਦਾ ਵਰਗੀਕਰਨ ਕੀਤਾ ਜਾ ਸਕੇ।
 
-## ਇੱਕ ਚਿੱਤਰ ਨੂੰ ਵਰਗਬੱਧ ਕਰੋ
+## ਇੱਕ ਚਿੱਤਰ ਦਾ ਵਰਗੀਕਰਨ ਕਰੋ
 
-Custom Vision ਸੇਵਾ ਵਿੱਚ REST API ਹੈ ਜਿਸਨੂੰ ਤੁਸੀਂ Wio Terminal ਤੋਂ ਚਿੱਤਰਾਂ ਨੂੰ ਵਰਗਬੱਧ ਕਰਨ ਲਈ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ REST API HTTPS ਕਨੈਕਸ਼ਨ - ਇੱਕ ਸੁਰੱਖਿਅਤ HTTP ਕਨੈਕਸ਼ਨ ਰਾਹੀਂ ਪਹੁੰਚਯੋਗ ਹੈ।
+Custom Vision ਸੇਵਾ ਵਿੱਚ ਇੱਕ REST API ਹੈ, ਜਿਸਨੂੰ ਤੁਸੀਂ Wio Terminal ਤੋਂ ਚਿੱਤਰਾਂ ਦਾ ਵਰਗੀਕਰਨ ਕਰਨ ਲਈ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ। ਇਸ REST API ਤੱਕ HTTPS ਕਨੈਕਸ਼ਨ ਰਾਹੀਂ ਪਹੁੰਚਿਆ ਜਾਂਦਾ ਹੈ—ਇੱਕ ਸੁਰੱਖਿਅਤ HTTP ਕਨੈਕਸ਼ਨ।
 
-HTTPS ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮੇਂ, ਕਲਾਇੰਟ ਕੋਡ ਨੂੰ ਉਸ ਸਰਵਰ ਤੋਂ ਪਬਲਿਕ ਕੀ ਸਰਟੀਫਿਕੇਟ ਦੀ ਬੇਨਤੀ ਕਰਨ ਦੀ ਜ਼ਰੂਰਤ ਹੁੰਦੀ ਹੈ ਜਿਸਨੂੰ ਪਹੁੰਚਿਆ ਜਾ ਰਿਹਾ ਹੈ, ਅਤੇ ਇਸਨੂੰ ਭੇਜੀ ਗਈ ਟ੍ਰੈਫਿਕ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਤੁਹਾਡਾ ਵੈਬ ਬ੍ਰਾਊਜ਼ਰ ਇਹ ਆਪਣੇ ਆਪ ਕਰਦਾ ਹੈ, ਪਰ ਮਾਈਕਰੋਕੰਟਰੋਲਰ ਨਹੀਂ ਕਰਦੇ। ਤੁਹਾਨੂੰ ਇਹ ਸਰਟੀਫਿਕੇਟ ਮੈਨੁਅਲੀ ਤੌਰ 'ਤੇ ਲੈਣਾ ਪਵੇਗਾ ਅਤੇ ਇਸਨੂੰ REST API ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਨੈਕਸ਼ਨ ਬਣਾਉਣ ਲਈ ਵਰਤਣਾ ਪਵੇਗਾ। ਇਹ ਸਰਟੀਫਿਕੇਟ ਬਦਲਦੇ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਜਦੋਂ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ ਸਰਟੀਫਿਕੇਟ ਹੁੰਦਾ ਹੈ, ਇਸਨੂੰ ਤੁਹਾਡੇ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਹਾਰਡ ਕੋਡ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+HTTPS ਐਂਡਪੌਇੰਟਾਂ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮੇਂ, ਕਲਾਇੰਟ ਕੋਡ ਨੂੰ ਐਕਸੈਸ ਕੀਤੇ ਜਾ ਰਹੇ ਸਰਵਰ ਤੋਂ ਪਬਲਿਕ ਕੀ ਸਰਟੀਫਿਕੇਟ ਮੰਗਣਾ ਅਤੇ ਭੇਜੇ ਜਾਣ ਵਾਲੇ ਟ੍ਰੈਫਿਕ ਨੂੰ ਐਨਕ੍ਰਿਪਟ ਕਰਨ ਲਈ ਇਸਦੀ ਵਰਤੋਂ ਕਰਨੀ ਪੈਂਦੀ ਹੈ। ਤੁਹਾਡਾ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਇਹ ਆਪਣੇ-ਆਪ ਕਰਦਾ ਹੈ, ਪਰ ਮਾਈਕ੍ਰੋਕੰਟਰੋਲਰ ਅਜਿਹਾ ਨਹੀਂ ਕਰਦੇ। ਤੁਹਾਨੂੰ ਇਹ ਸਰਟੀਫਿਕੇਟ ਹੱਥੀਂ ਮੰਗਣਾ ਪਵੇਗਾ ਅਤੇ REST API ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਨੈਕਸ਼ਨ ਬਣਾਉਣ ਲਈ ਇਸਦੀ ਵਰਤੋਂ ਕਰਨੀ ਪਵੇਗੀ। ਇਹ ਸਰਟੀਫਿਕੇਟ ਨਹੀਂ ਬਦਲਦੇ, ਇਸ ਲਈ ਇੱਕ ਵਾਰ ਸਰਟੀਫਿਕੇਟ ਮਿਲ ਜਾਣ 'ਤੇ ਇਸਨੂੰ ਤੁਹਾਡੀ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਹਾਰਡ-ਕੋਡ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
 
-ਇਹ ਸਰਟੀਫਿਕੇਟ ਪਬਲਿਕ ਕੀਜ਼ ਸ਼ਾਮਲ ਕਰਦੇ ਹਨ ਅਤੇ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਦੀ ਲੋੜ ਨਹੀਂ ਹੁੰਦੀ। ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਆਪਣੇ ਸੋਰਸ ਕੋਡ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹੋ ਅਤੇ GitHub ਵਰਗੇ ਜਨਤਕ ਸਥਾਨਾਂ 'ਤੇ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।
+ਇਨ੍ਹਾਂ ਸਰਟੀਫਿਕੇਟਾਂ ਵਿੱਚ ਪਬਲਿਕ ਕੀਜ਼ ਹੁੰਦੀਆਂ ਹਨ ਅਤੇ ਇਨ੍ਹਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਦੀ ਲੋੜ ਨਹੀਂ ਹੁੰਦੀ। ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਆਪਣੇ ਸਰੋਤ ਕੋਡ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹੋ ਅਤੇ GitHub ਵਰਗੀਆਂ ਥਾਵਾਂ 'ਤੇ ਜਨਤਕ ਤੌਰ 'ਤੇ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।
 
-### ਟਾਸਕ - SSL ਕਲਾਇੰਟ ਸੈਟਅਪ ਕਰੋ
+### ਕੰਮ - SSL ਕਲਾਇੰਟ ਸੈੱਟ ਅੱਪ ਕਰੋ
 
-1. `fruit-quality-detector` ਐਪ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ ਜੇਕਰ ਇਹ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ।
+1. ਖੋਲ੍ਹੋ `fruit-quality-detector` ਐਪ ਪ੍ਰੋਜੈਕਟ, ਜੇ ਇਹ ਪਹਿਲਾਂ ਹੀ ਖੁੱਲ੍ਹਾ ਨਹੀਂ ਹੈ।
 
-1. `config.h` ਹੈਡਰ ਫਾਈਲ ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਖੋਲ੍ਹੋ `config.h` ਹੈਡਰ ਫ਼ਾਈਲ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਕੋਡ ਜੋੜੋ:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮ�
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    ਇਹ *Microsoft Azure DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ* ਹੈ - ਇਹ ਉਹਨਾਂ ਸਰਟੀਫਿਕੇਟਸ ਵਿੱਚੋਂ ਇੱਕ ਹੈ ਜੋ ਬਹੁਤ ਸਾਰੇ Azure ਸੇਵਾਵਾਂ ਦੁਆਰਾ ਗਲੋਬਲ ਤੌਰ 'ਤੇ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।
+    ਇਹ ਹੈ *Microsoft Azure DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ* - ਇਹ ਦੁਨੀਆ ਭਰ ਵਿੱਚ Azure ਦੀਆਂ ਕਈ ਸੇਵਾਵਾਂ ਵੱਲੋਂ ਵਰਤੇ ਜਾਂਦੇ ਸਰਟੀਫਿਕੇਟਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ।
 
-    > 💁 ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਇਹ ਵਰਤਣ ਲਈ ਸਰਟੀਫਿਕੇਟ ਹੈ, macOS ਜਾਂ Linux 'ਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਕਮਾਂਡ ਚਲਾਓ। ਜੇਕਰ ਤੁਸੀਂ Windows ਵਰਤ ਰਹੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਇਹ ਕਮਾਂਡ [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਚਲਾ ਸਕਦੇ ਹੋ:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > ਆਉਟਪੁੱਟ DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ ਦੀ ਸੂਚੀ ਦਿਖਾਏਗੀ।
+    > ਆਉਟਪੁੱਟ ਵਿੱਚ DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ ਦੀ ਸੂਚੀ ਹੋਵੇਗੀ।
 
-1. `main.cpp` ਖੋਲ੍ਹੋ ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਸ਼ਾਮਲ ਕਰਨ ਵਾਲਾ ਨਿਰਦੇਸ਼ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਖੋਲ੍ਹੋ `main.cpp` ਅਤੇ ਹੇਠਾਂ ਦਿੱਤਾ include ਨਿਰਦੇਸ਼ ਜੋੜੋ:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. ਸ਼ਾਮਲ ਕਰਨ ਵਾਲੇ ਨਿਰਦੇਸ਼ਾਂ ਦੇ ਹੇਠਾਂ, `WifiClientSecure` ਦਾ ਇੱਕ ਇੰਸਟੈਂਸ ਘੋਸ਼ਿਤ ਕਰੋ:
+1. include ਨਿਰਦੇਸ਼ਾਂ ਤੋਂ ਹੇਠਾਂ, ਦੀ ਇੱਕ ਇੰਸਟੈਂਸ ਘੋਸ਼ਿਤ ਕਰੋ `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ਇਹ ਕਲਾਸ HTTPS ਰਾਹੀਂ ਵੈਬ ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਨ ਲਈ ਕੋਡ ਸ਼ਾਮਲ ਕਰਦੀ ਹੈ।
+    ਇਸ ਕਲਾਸ ਵਿੱਚ HTTPS ਰਾਹੀਂ ਵੈੱਬ ਐਂਡਪੌਇੰਟਾਂ ਨਾਲ ਸੰਚਾਰ ਕਰਨ ਵਾਲਾ ਕੋਡ ਹੈ।
 
-1. `connectWiFi` ਵਿਧੀ ਵਿੱਚ, WiFiClientSecure ਨੂੰ DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ ਵਰਤਣ ਲਈ ਸੈਟ ਕਰੋ:
+1. ਵਿਧੀ ਵਿੱਚ, WiFiClientSecure ਨੂੰ DigiCert Global Root G2 ਸਰਟੀਫਿਕੇਟ ਵਰਤਣ ਲਈ ਸੈੱਟ ਕਰੋ: `connectWiFi` ਫ਼ਾਈਲ ਵਿੱਚ:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### ਟਾਸਕ - ਇੱਕ ਚਿੱਤਰ ਨੂੰ ਵਰਗਬੱਧ ਕਰੋ
+### ਕੰਮ - ਇੱਕ ਚਿੱਤਰ ਦਾ ਵਰਗੀਕਰਨ ਕਰੋ
 
-1. `platformio.ini` ਫਾਈਲ ਵਿੱਚ `lib_deps` ਸੂਚੀ ਵਿੱਚ ਹੇਠਾਂ ਦਿੱਤਾ ਇੱਕ ਵਾਧੂ ਲਾਈਨ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਹੇਠਾਂ ਦਿੱਤੀ ਲਾਈਨ ਨੂੰ ਵਾਧੂ ਲਾਈਨ ਵਜੋਂ ਜੋੜੋ `lib_deps` ਸੂਚੀ ਵਿੱਚ `platformio.ini` ਫ਼ਾਈਲ:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    ਇਹ [ArduinoJson](https://arduinojson.org), ਇੱਕ Arduino JSON ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਇੰਪੋਰਟ ਕਰਦਾ ਹੈ, ਅਤੇ REST API ਤੋਂ JSON ਜਵਾਬ ਨੂੰ ਡਿਕੋਡ ਕਰਨ ਲਈ ਵਰਤਿਆ ਜਾਵੇਗਾ।
+    ਇਹ ਇੰਪੋਰਟ ਕਰਦਾ ਹੈ [ArduinoJson](https://arduinojson.org), ਇੱਕ Arduino JSON ਲਾਇਬ੍ਰੇਰੀ, ਅਤੇ ਇਸਦੀ ਵਰਤੋਂ REST API ਤੋਂ ਮਿਲੇ JSON ਜਵਾਬ ਨੂੰ ਡੀਕੋਡ ਕਰਨ ਲਈ ਕੀਤੀ ਜਾਵੇਗੀ।
 
-1. `config.h` ਵਿੱਚ Custom Vision ਸੇਵਾ ਤੋਂ ਪ੍ਰਡਿਕਸ਼ਨ URL ਅਤੇ Key ਲਈ constants ਸ਼ਾਮਲ ਕਰੋ:
+1. ਵਿੱਚ `config.h`, Custom Vision ਸੇਵਾ ਤੋਂ ਮਿਲਣ ਵਾਲੇ ਪੂਰਵ-ਅਨੁਮਾਨ URL ਅਤੇ Key ਲਈ ਸਥਿਰਾਂਕ ਜੋੜੋ:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` ਨੂੰ Custom Vision ਤੋਂ ਪ੍ਰਡਿਕਸ਼ਨ URL ਨਾਲ ਬਦਲੋ। `<PREDICTION_KEY>` ਨੂੰ ਪ੍ਰਡਿਕਸ਼ਨ ਕੀ ਨਾਲ ਬਦਲੋ।
+    ਨੂੰ ਬਦਲੋ `<PREDICTION_URL>` ਨੂੰ Custom Vision ਦੇ ਪੂਰਵ-ਅਨੁਮਾਨ URL ਨਾਲ ਬਦਲੋ। ਬਦਲੋ `<PREDICTION_KEY>` ਨੂੰ ਪੂਰਵ-ਅਨੁਮਾਨ ਕੁੰਜੀ ਨਾਲ।
 
-1. `main.cpp` ਵਿੱਚ ArduinoJson ਲਾਇਬ੍ਰੇਰੀ ਲਈ ਇੱਕ ਸ਼ਾਮਲ ਕਰਨ ਵਾਲਾ ਨਿਰਦੇਸ਼ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਵਿੱਚ `main.cpp`, ArduinoJson ਲਾਇਬ੍ਰੇਰੀ ਲਈ include ਨਿਰਦੇਸ਼ ਜੋੜੋ:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` ਵਿੱਚ `buttonPressed` ਫੰਕਸ਼ਨ ਤੋਂ ਉੱਪਰ ਹੇਠਾਂ ਦਿੱਤਾ ਫੰਕਸ਼ਨ ਸ਼ਾਮਲ ਕਰੋ:
+1. ਹੇਠਾਂ ਦਿੱਤਾ ਫੰਕਸ਼ਨ ਜੋੜੋ `main.cpp`, ਤੋਂ ਪਹਿਲਾਂ `buttonPressed` ਫੰਕਸ਼ਨ।
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮ�
     }
     ```
 
-    ਇਹ ਕੋਡ ਇੱਕ `HTTPClient` ਘੋਸ਼ਿਤ ਕਰਕੇ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ - ਇੱਕ ਕਲਾਸ ਜਿਸ ਵਿੱਚ REST APIs ਨਾਲ ਸੰਚਾਰ ਕਰਨ ਲਈ ਵਿਧੀਆਂ ਸ਼ਾਮਲ ਹਨ। ਫਿਰ ਇਹ ਕਲਾਇੰਟ ਨੂੰ Azure ਪਬਲਿਕ ਕੀ ਨਾਲ ਸੈਟਅਪ ਕੀਤੇ WiFiClientSecure ਇੰਸਟੈਂਸ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਪ੍ਰਡਿਕਸ਼ਨ URL ਨਾਲ ਕਨੈਕਟ ਕਰਦਾ ਹੈ।
+    ਇਹ ਕੋਡ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਘੋਸ਼ਿਤ ਕਰਦਾ ਹੈ `HTTPClient` - ਇੱਕ ਕਲਾਸ ਜਿਸ ਵਿੱਚ REST APIs ਨਾਲ ਕੰਮ ਕਰਨ ਦੇ ਢੰਗ ਹਨ। ਫਿਰ ਇਹ ਕਲਾਇੰਟ ਨੂੰ ਪੂਰਵ-ਅਨੁਮਾਨ URL ਨਾਲ ਜੋੜਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ ਵਰਤਦਾ ਹੈ `WiFiClientSecure` ਇੰਸਟੈਂਸ, ਜਿਸਨੂੰ Azure ਪਬਲਿਕ ਕੀ ਨਾਲ ਸੈੱਟ ਅੱਪ ਕੀਤਾ ਗਿਆ ਸੀ।
 
-    ਕਨੈਕਟ ਹੋਣ ਤੋਂ ਬਾਅਦ, ਇਹ ਹੈਡਰ ਭੇਜਦਾ ਹੈ - REST API ਦੇ ਖਿਲਾਫ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਅਗਲੇ ਬੇਨਤੀ ਬਾਰੇ ਜਾਣਕਾਰੀ। `Content-Type` ਹੈਡਰ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ API ਕਾਲ ਕੱਚਾ ਬਾਈਨਰੀ ਡਾਟਾ ਭੇਜੇਗੀ, `Prediction-Key` ਹੈਡਰ Custom Vision ਪ੍ਰਡਿਕਸ਼ਨ ਕੀ ਪਾਸ ਕਰਦਾ ਹੈ।
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    ਅਗਲੇ ਕਦਮ ਵਿੱਚ, HTTP ਕਲਾਇੰਟ ਨੂੰ ਇੱਕ POST ਬੇਨਤੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਜਿਸ ਵਿੱਚ ਇੱਕ ਬਾਈਟ ਐਰੇ ਅਪਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਇਹ JPEG ਚਿੱਤਰ ਸ਼ਾਮਲ ਕਰੇਗਾ ਜੋ ਕੈਮਰੇ ਤੋਂ ਕੈਪਚਰ ਕੀਤਾ ਗਿਆ ਸੀ ਜਦੋਂ ਇਹ ਫੰਕਸ਼ਨ ਕਾਲ ਕੀਤਾ ਗਿਆ।
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST ਬੇਨਤੀਆਂ ਡਾਟਾ ਭੇਜਣ ਅਤੇ ਜਵਾਬ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਹੁੰਦੀਆਂ ਹਨ। ਹੋਰ ਬੇਨਤੀ ਕਿਸਮਾਂ ਹਨ ਜਿਵੇਂ ਕਿ GET ਬੇਨਤੀਆਂ ਜੋ ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰਦੀਆਂ ਹਨ। GET ਬੇਨਤੀਆਂ ਤੁਹਾਡੇ ਵੈਬ ਬ੍ਰਾਊਜ਼ਰ ਦੁਆਰਾ ਵੈਬ ਪੇਜ ਲੋਡ ਕਰਨ ਲਈ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST ਬੇਨਤੀ ਇੱਕ ਜਵਾਬ ਸਥਿਤੀ ਕੋਡ ਵਾਪਸ ਕਰਦੀ ਹੈ। ਇਹ ਚੰਗੀ ਤਰ੍ਹਾਂ ਪਰਿਭਾਸ਼ਿਤ ਮੁੱਲ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ 200 ਦਾ ਮਤਲਬ **OK** ਹੈ - POST ਬੇਨਤੀ ਸਫਲ ਰਹੀ।
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 ਤੁਸੀਂ ਸਾਰੇ ਜਵਾਬ ਸਥਿਤੀ ਕੋਡ [HTTP ਸਥਿਤੀ ਕੋਡਾਂ ਦੀ ਸੂਚੀ ਵਾਲੇ ਪੰਨੇ 'ਤੇ Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) 'ਤੇ ਦੇਖ ਸਕਦੇ ਹੋ।
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    ਜੇਕਰ 200 ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਨਤੀਜਾ HTTP ਕਲਾਇੰਟ ਤੋਂ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ REST API ਤੋਂ ਪ੍ਰਡਿਕਸ਼ਨ ਦੇ ਨਤੀਜਿਆਂ ਨਾਲ ਇੱਕ JSON ਦਸਤਾਵੇਜ਼ ਦੇ ਰੂਪ ਵਿੱਚ ਇੱਕ ਟੈਕਸਟ ਜਵਾਬ ਹੈ। JSON ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮੈਟ ਵਿੱਚ ਹੈ:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮ�
     }
     ```
 
-    ਇੱਥੇ ਮਹੱਤਵਪੂਰਨ ਹਿੱਸਾ `predictions` ਐਰੇ ਹੈ। ਇਹ ਪ੍ਰਡਿਕਸ਼ਨ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ, ਹਰ ਟੈਗ ਲਈ ਇੱਕ ਐਂਟਰੀ ਜਿਸ ਵਿੱਚ ਟੈਗ ਦਾ ਨਾਮ ਅਤੇ ਸੰਭਾਵਨਾ ਸ਼ਾਮਲ ਹੈ। ਵਾਪਸ ਕੀਤੀਆਂ ਸੰਭਾਵਨਾਵਾਂ 0-1 ਤੋਂ ਫਲੋਟਿੰਗ ਪੌਇੰਟ ਨੰਬਰ ਹੁੰਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ 0 ਟੈਗ ਨਾਲ ਮੇਲ ਖਾਣ ਦੀ 0% ਸੰਭਾਵਨਾ ਹੈ, ਅਤੇ 1 100% ਸੰਭਾਵਨਾ ਹੈ।
+    ਇੱਥੇ ਮਹੱਤਵਪੂਰਨ ਹਿੱਸਾ ਹੈ `predictions` ਐਰੇ। ਇਸ ਵਿੱਚ ਪੂਰਵ-ਅਨੁਮਾਨ ਹੁੰਦੇ ਹਨ, ਹਰ ਟੈਗ ਲਈ ਇੱਕ ਐਂਟਰੀ ਹੁੰਦੀ ਹੈ ਜਿਸ ਵਿੱਚ ਟੈਗ ਦਾ ਨਾਮ ਅਤੇ ਸੰਭਾਵਨਾ ਦਿੱਤੀ ਹੁੰਦੀ ਹੈ। ਵਾਪਸ ਕੀਤੀਆਂ ਸੰਭਾਵਨਾਵਾਂ 0-1 ਦੇ ਫਲੋਟਿੰਗ-ਪੌਇੰਟ ਨੰਬਰ ਹੁੰਦੇ ਹਨ; 0 ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਟੈਗ ਨਾਲ ਮੇਲ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ 0% ਹੈ ਅਤੇ 1 ਦਾ ਮਤਲਬ ਹੈ 100%।
 
-    > 💁 ਚਿੱਤਰ ਵਰਗਬੱਧ ਕਰਨ ਵਾਲੇ ਸਾਰੇ ਟੈਗਾਂ ਲਈ ਪ੍ਰਤੀਸ਼ਤ ਵਾਪਸ ਕਰਦੇ ਹਨ ਜੋ ਵਰਤੇ ਗਏ ਹਨ। ਹਰ ਟੈਗ ਵਿੱਚ ਇਹ ਸੰਭਾਵਨਾ ਹੋਵੇਗੀ ਕਿ ਚਿੱਤਰ ਉਸ ਟੈਗ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ।
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    ਇਹ JSON ਡਿਕੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਹਰ ਟੈਗ ਲਈ ਸੰਭਾਵਨਾਵਾਂ ਸੀਰੀਅਲ ਮਾਨੀਟਰ ਨੂੰ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` ਫੰਕਸ਼ਨ ਵਿੱਚ, SD ਕਾਰਡ 'ਤੇ ਸੇਵ ਕਰਨ ਵਾਲੇ ਕੋਡ ਨੂੰ `classifyImage` ਕਾਲ ਨਾਲ ਬਦਲੋ, ਜਾਂ ਚਿੱਤਰ ਲਿਖੇ ਜਾਣ ਤੋਂ ਬਾਅਦ ਸ਼ਾਮਲ ਕਰੋ, ਪਰ **ਬਫਰ ਨੂੰ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ**:
+1. ਵਿੱਚ `buttonPressed` ਫੰਕਸ਼ਨ, ਜਾਂ ਤਾਂ SD ਕਾਰਡ 'ਤੇ ਸੇਵ ਕਰਨ ਵਾਲੇ ਕੋਡ ਨੂੰ ਦੀ ਕਾਲ ਨਾਲ ਬਦਲੋ `classifyImage`, ਜਾਂ ਚਿੱਤਰ ਲਿਖੇ ਜਾਣ ਤੋਂ ਬਾਅਦ ਇਸਨੂੰ ਜੋੜੋ, ਪਰ **ਪਹਿਲਾਂ** ਬਫ਼ਰ ਮਿਟਾਇਆ ਜਾਵੇ:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 ਜੇਕਰ ਤੁਸੀਂ SD ਕਾਰਡ 'ਤੇ ਸੇਵ ਕਰਨ ਵਾਲੇ ਕੋਡ ਨੂੰ ਬਦਲਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਆਪਣਾ ਕੋਡ ਸਾਫ ਕਰ ਸਕਦੇ ਹੋ `setupSDCard` ਅਤੇ `saveToSDCard` ਫੰਕਸ਼ਨ ਨੂੰ ਹਟਾ ਕੇ।
+    > 💁 ਜੇ ਤੁਸੀਂ SD ਕਾਰਡ 'ਤੇ ਸੇਵ ਕਰਨ ਵਾਲੇ ਕੋਡ ਨੂੰ ਬਦਲ ਦਿੰਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਹਟਾ ਕੇ ਆਪਣਾ ਕੋਡ ਸਾਫ਼-ਸੁਥਰਾ ਕਰ ਸਕਦੇ ਹੋ `setupSDCard` ਅਤੇ `saveToSDCard` ਫੰਕਸ਼ਨਾਂ ਨੂੰ।
 
-1. ਆਪਣਾ ਕੋਡ ਅਪਲੋਡ ਕਰੋ ਅਤੇ ਚਲਾਓ। ਕੈਮਰੇ ਨੂੰ ਕੁਝ ਫਲਾਂ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰੋ ਅਤੇ C ਬਟਨ ਦਬਾਓ। ਤੁਸੀਂ ਸੀਰੀਅਲ ਮਾਨੀਟਰ ਵਿੱਚ ਆਉਟਪੁੱਟ ਦੇਖੋਗੇ:
+1. ਆਪਣਾ ਕੋਡ ਅੱਪਲੋਡ ਕਰਕੇ ਚਲਾਓ। ਕੈਮਰਾ ਕੁਝ ਫਲਾਂ ਵੱਲ ਕਰੋ ਅਤੇ C ਬਟਨ ਦਬਾਓ। ਤੁਹਾਨੂੰ ਸੀਰੀਅਲ ਮਾਨੀਟਰ ਵਿੱਚ ਆਉਟਪੁੱਟ ਦਿਖਾਈ ਦੇਵੇਗੀ:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ HTTPS ਐਂਡਪੌਇੰਟਸ ਨਾਲ ਸੰਚਾਰ ਕਰਦੇ ਸਮ�
     unripe: 43.16%
     ```
 
-    ਤੁਸੀਂ Custom Vision ਵਿੱਚ **Predictions** ਟੈਬ ਵਿੱਚ ਲਿਆ ਗਿਆ ਚਿੱਤਰ ਅਤੇ ਇਹ ਮੁੱਲ ਦੇਖ ਸਕਦੇ ਹੋ।
+    ਤੁਸੀਂ ਲਿਆ ਗਿਆ ਚਿੱਤਰ ਅਤੇ ਇਹ ਮੁੱਲ **ਪੂਰਵ-ਅਨੁਮਾਨ** Custom Vision ਦੀ ਟੈਬ ਵਿੱਚ ਦੇਖ ਸਕੋਗੇ।
 
-    ![Custom Vision ਵਿੱਚ ਇੱਕ ਕੇਲਾ, 56.8% ਪੱਕਾ ਅਤੇ 43.1% ਕੱਚਾ](../../../../../translated_images/pa/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/pa/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 ਤੁਸੀਂ ਇਹ ਕੋਡ [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ਫੋਲਡਰ ਵਿੱਚ ਲੱਭ ਸਕਦੇ ਹੋ।
+> 💁 ਤੁਸੀਂ ਇਹ ਕੋਡ ਇੱਥੇ ਲੱਭ ਸਕਦੇ ਹੋ [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ਫੋਲਡਰ ਵਿੱਚ।
 
-😀 ਤੁਹਾਡਾ ਫਲ ਗੁਣਵੱਤਾ ਵਰਗਬੱਧ ਕਰਨ ਵਾਲਾ ਪ੍ਰੋਗਰਾਮ ਸਫਲ ਰਿਹਾ!
+😀 ਤੁਹਾਡਾ ਫਲਾਂ ਦੀ ਗੁਣਵੱਤਾ ਦਾ ਵਰਗੀਕਰਨ ਕਰਨ ਵਾਲਾ ਪ੍ਰੋਗਰਾਮ ਸਫਲ ਰਿਹਾ!
 
 ---
 
-**ਅਸਵੀਕਰਤੀ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁੱਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਇਸਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

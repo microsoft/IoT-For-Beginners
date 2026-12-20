@@ -1,14 +1,14 @@
-# 建造夜燈 - Wio Terminal
+# 打造夜燈 - Wio Terminal
 
-在本課程中，您將為 Wio Terminal 添加一個 LED，並使用它來製作夜燈。
+在本課程的這個部分，你會在 Wio Terminal 上新增一顆 LED，並用它打造夜燈。
 
 ## 硬體
 
-夜燈現在需要一個執行器。
+夜燈現在需要一個致動器。
 
-執行器是一個 **LED**，即[發光二極管](https://wikipedia.org/wiki/Light-emitting_diode)，當電流通過時會發光。這是一個數位執行器，具有兩種狀態：開啟和關閉。傳送值 1 會開啟 LED，傳送值 0 則會關閉 LED。這是一個外部 Grove 執行器，需要連接到 Wio Terminal。
+致動器是 **LED**, 一種 [發光二極體](https://wikipedia.org/wiki/Light-emitting_diode) 通電時會發光。這是一種有兩種狀態（開和關）的數位致動器。傳送值 1 會點亮 LED，傳送 0 則會將它熄滅。這是外接的 Grove 致動器，需要連接至 Wio Terminal。
 
-夜燈邏輯的偽代碼如下：
+夜燈的虛擬碼邏輯如下：
 
 ```output
 Check the light level.
@@ -20,51 +20,51 @@ Otherwise
 
 ### 連接 LED
 
-Grove LED 是一個模組，包含多種 LED，您可以選擇喜歡的顏色。
+Grove LED 是一個模組，附有多種 LED，可供你選擇顏色。
 
 #### 任務 - 連接 LED
 
 連接 LED。
 
-![Grove LED](../../../../../translated_images/zh-TW/grove-led.6c853be93f473cf2.webp)
+![一顆 Grove LED](../../../../../translated_images/zh-TW/grove-led.6c853be93f473cf2.webp)
 
-1. 選擇您喜歡的 LED，並將其腳插入 LED 模組上的兩個孔中。
+1. 挑選你喜歡的 LED，並將腳插入 LED 模組上的兩個孔中。
 
-    LED 是發光二極管，而二極管是一種只能單向導電的電子元件。這意味著 LED 必須以正確的方向連接，否則無法工作。
+    LED 是發光二極體，而二極體是只能讓電流單向通過的電子元件。這表示 LED 必須以正確方向連接，否則就無法運作。
 
-    LED 的一隻腳是正極引腳，另一隻是負極引腳。LED 並非完全圓形，其中一側稍微平坦一些。稍微平坦的一側是負極引腳。當您將 LED 連接到模組時，請確保圓形一側的引腳連接到模組外側標記為 **+** 的插座，而平坦一側的引腳連接到模組中間較近的插座。
+    LED 的其中一隻腳是正極，另一隻是負極。LED 並非完全圓形，其中一側稍微較平。較平的一側是負極。將 LED 連接至模組時，請確認圓弧側的腳連接到標示 **+** 的插孔（位於模組外側），而較平的一側則連接到較靠近模組中央的插孔。
 
-1. LED 模組有一個旋轉按鈕，可以用來調節亮度。使用小型十字螺絲刀將其逆時針旋轉到最亮。
+1. LED 模組上有一個可調整亮度的旋鈕。開始時請將亮度調到最高：使用小型十字螺絲起子，將旋鈕逆時針轉到底。
 
-1. 將 Grove 電纜的一端插入 LED 模組上的插座。電纜只能以一種方向插入。
+1. 將 Grove 連接線的一端插入 LED 模組上的插孔。連接線只能以一種方向插入。
 
-1. 在 Wio Terminal 未連接到電腦或其他電源的情況下，將 Grove 電纜的另一端連接到 Wio Terminal 屏幕右側的 Grove 插座。這是距離電源按鈕最遠的插座。
+1. 確認 Wio Terminal 未連接至電腦或其他電源後，將 Grove 連接線的另一端連接到 Wio Terminal 右側的 Grove 插孔（面向螢幕時）。這是距離電源按鈕最遠的插孔。
 
-    > 💁 右側的 Grove 插座可用於類比或數位感測器和執行器。左側插座僅用於 I2C 和數位感測器及執行器。
+    > 💁 右側的 Grove 插孔可搭配類比或數位感測器及致動器使用。左側插孔僅適用於 I<sup>2</sup>C 和數位感測器及致動器。I<sup>2</sup>C 將在之後的課程中介紹。
 
-![Grove LED 連接到右側插座](../../../../../translated_images/zh-TW/wio-led.265a1897e72d7f21.webp)
+![連接至右側插孔的 Grove LED](../../../../../translated_images/zh-TW/wio-led.265a1897e72d7f21.webp)
 
-## 程式設計夜燈
+## 編寫夜燈程式
 
-現在可以使用內建的光感測器和 Grove LED 來程式設計夜燈。
+現在可以使用內建的光線感測器和 Grove LED 為夜燈編寫程式。
 
-### 任務 - 程式設計夜燈
+### 任務 - 為夜燈編寫程式
 
-程式設計夜燈。
+為夜燈編寫程式。
 
-1. 在 VS Code 中打開您在本作業前一部分中建立的夜燈專案。
+1. 在 VS Code 中開啟你於本作業前一部分建立的夜燈專案
 
-1. 在 `setup` 函數的底部添加以下一行：
+1. 在 `setup` 函式的最下方新增以下程式碼行：
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    這一行配置了用於通過 Grove 端口與 LED 通訊的引腳。
+    這行程式碼會設定用來透過 Grove 連接埠與 LED 通訊的接腳。
 
-    `D0` 引腳是右側 Grove 插座的數位引腳。此引腳被設置為 `OUTPUT`，表示它連接到執行器，並且數據將被寫入該引腳。
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. 在 `loop` 函數中的 `delay` 之前立即添加以下程式碼：
+1. 在 `delay` 迴圈函式中的下方程式碼之前，立即新增以下程式碼：
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Grove LED 是一個模組，包含多種 LED，您可以選擇喜歡的顏色。
     }
     ```
 
-    此程式碼檢查 `light` 值。如果該值小於 300，則向 `D0` 數位引腳傳送 `HIGH` 值。此 `HIGH` 值為 1，開啟 LED。如果光線值大於或等於 300，則向引腳傳送 `LOW` 值 0，關閉 LED。
+    這段程式碼會檢查 `light` 的值。如果小於 300，就會傳送一個 `HIGH` 值到 `D0` 數位接腳。這個 `HIGH` 值為 1，會點亮 LED。如果光線值大於或等於 300，就會傳送值 0 `LOW` 到接腳，將 LED 熄滅。
 
-    > 💁 當向執行器傳送數位值時，LOW 值為 0v，HIGH 值為設備的最大電壓。對於 Wio Terminal，HIGH 電壓為 3.3V。
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. 將 Wio Terminal 重新連接到您的電腦，並像之前一樣上傳新程式碼。
+1. 將 Wio Terminal 重新連接至電腦，並如先前一樣上傳新程式碼。
 
-1. 連接 Serial Monitor。光線值將輸出到終端。
+1. 連接序列監控視窗。光線值會輸出至終端機。
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,13 +101,17 @@ Grove LED 是一個模組，包含多種 LED，您可以選擇喜歡的顏色。
     Light value: 344
     ```
 
-1. 遮住並移開光感測器。注意當光線值小於或等於 300 時，LED 會亮起；當光線值大於 300 時，LED 會熄滅。
+1. 遮住並露出光線感測器。請注意，光線值為 300 或更低時 LED 會亮起，而光線值大於 300 時則會熄滅。
 
-![LED 連接到 Wio，隨著光線值變化開啟和關閉](../../../../../images/wio-running-assignment-1-1.gif)
+![連接至 WIO 的 LED 隨著光線變化而亮起和熄滅](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 您可以在 [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 您的夜燈程式成功了！
+😀 你的夜燈程式成功了!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# GPS Verilerini Okuma - Raspberry Pi
+# GPS verilerini oku - Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi'ye bir GPS sensörü ekleyecek ve ondan veri okuyacaksınız.
+Bu ders bölümünde Raspberry Pi'nize bir GPS sensörü ekleyecek ve sensörden değerler okuyacaksınız.
 
 ## Donanım
 
-Raspberry Pi'nin bir GPS sensörüne ihtiyacı var.
+Raspberry Pi bir GPS sensörüne ihtiyaç duyar.
 
-Kullanacağınız sensör, [Grove GPS Air530 sensörü](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Bu sensör, hızlı ve doğru bir konum belirlemek için birden fazla GPS sistemine bağlanabilir. Sensör iki parçadan oluşur - sensörün temel elektronik bileşenleri ve uydulardan gelen radyo dalgalarını almak için ince bir kabloyla bağlanan harici bir anten.
+Kullanacağınız sensör, bir [Grove GPS Air530 sensörüdür](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Bu sensör, hızlı ve doğru konum belirleme için birden fazla GPS sistemine bağlanabilir. Sensör 2 parçadan oluşur: sensörün temel elektroniği ve uydulardan gelen radyo dalgalarını yakalamak için ince bir kabloyla bağlanan harici anten.
 
-Bu bir UART sensörüdür, bu nedenle GPS verilerini UART üzerinden gönderir.
+Bu bir UART sensörüdür; GPS verilerini UART üzerinden gönderir.
 
-## GPS Sensörünü Bağlama
+## GPS sensörünü bağlayın
 
 Grove GPS sensörü Raspberry Pi'ye bağlanabilir.
 
@@ -20,41 +20,41 @@ GPS sensörünü bağlayın.
 
 ![Bir Grove GPS sensörü](../../../../../translated_images/tr/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Grove kablosunun bir ucunu GPS sensöründeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu GPS sensöründeki sokete takın. Yalnızca tek yönde takılabilir.
 
-1. Raspberry Pi kapalıyken, Grove kablosunun diğer ucunu Pi'ye bağlı Grove Base hat üzerindeki **UART** olarak işaretlenmiş UART soketine bağlayın. Bu soket, SD Kart yuvasına en yakın olan tarafta, orta sıradadır ve USB portları ile ethernet soketinin diğer ucundadır.
+1. Raspberry Pi kapalıyken Grove kablosunun diğer ucunu, Pi'ye takılı Grove Base hat üzerindeki **UART** işaretli sokete bağlayın. Bu soket orta sırada, SD Kart yuvasına en yakın tarafta, USB bağlantı noktaları ve ethernet soketinin diğer ucundadır.
 
-    ![Grove GPS sensörü UART soketine bağlı](../../../../../translated_images/tr/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![UART soketine bağlı Grove GPS sensörü](../../../../../translated_images/tr/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. GPS sensörünü, bağlı antenin gökyüzüne görünürlüğü olacak şekilde konumlandırın - ideal olarak açık bir pencerenin yanında veya dışarıda. Antenin önünde hiçbir şey olmadan daha net bir sinyal almak daha kolaydır.
+1. GPS sensörünü, takılı anteni gökyüzünü görecek şekilde konumlandırın; tercihen açık bir pencerenin yanına veya dışarıya yerleştirin. Antenin önünde engel olmadığında daha net bir sinyal almak kolaylaşır.
 
-## GPS Sensörünü Programlama
+## GPS sensörünü programlayın
 
 Artık Raspberry Pi, bağlı GPS sensörünü kullanacak şekilde programlanabilir.
 
 ### Görev - GPS sensörünü programlayın
 
-Cihazı programlayın.
+Aygıtı programlayın.
 
-1. Pi'yi açın ve başlatılmasını bekleyin.
+1. Pi'yi açın ve başlatılmasını bekleyin
 
-1. GPS sensöründe 2 LED bulunur - veri iletildiğinde yanıp sönen mavi bir LED ve uydulardan veri alındığında her saniye yanıp sönen yeşil bir LED. Pi'yi açtığınızda mavi LED'in yanıp söndüğünden emin olun. Birkaç dakika sonra yeşil LED yanıp sönecektir - eğer yanıp sönmezse, anteni yeniden konumlandırmanız gerekebilir.
+1. GPS sensöründe 2 LED bulunur: veri aktarılırken yanıp sönen mavi bir LED ve uydulardan veri alırken her saniye yanıp sönen yeşil bir LED. Pi'yi açtığınızda mavi LED'in yanıp söndüğünden emin olun. Birkaç dakika sonra yeşil LED yanıp sönecektir; yanıp sönmezse antenin yerini değiştirmeniz gerekebilir.
 
-1. VS Code'u başlatın, ya doğrudan Pi üzerinde ya da Remote SSH uzantısı aracılığıyla bağlanarak.
+1. VS Code'u doğrudan Pi'de başlatın veya Remote SSH uzantısı aracılığıyla bağlanın.
 
-    > ⚠️ Gerekirse [1. dersteki VS Code'u kurma ve başlatma talimatlarına](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md) başvurabilirsiniz.
+    > ⚠️ Gerekirse [VS Code'u kurma ve başlatma talimatları için 1. derse bakabilirsiniz](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Bluetooth'u destekleyen daha yeni Raspberry Pi sürümlerinde, Bluetooth için kullanılan seri port ile Grove UART portu için kullanılan seri port arasında bir çakışma vardır. Bunu düzeltmek için şu adımları izleyin:
+1. Bluetooth'u destekleyen daha yeni Raspberry Pi sürümlerinde, Bluetooth için kullanılan seri bağlantı noktası ile Grove UART bağlantı noktası arasında çakışma olur. Bunu düzeltmek için aşağıdakileri yapın:
 
-    1. VS Code terminalinden, `nano` adlı yerleşik bir terminal metin düzenleyicisini kullanarak `/boot/config.txt` dosyasını şu komutla düzenleyin:
+    1. VS Code terminalinden şu komutla `/boot/config.txt` dosyasını `nano`yerleşik bir terminal metin düzenleyicisi olan nano'yu kullanarak düzenleyin:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Bu dosya, `sudo` yetkileriyle düzenlenmesi gerektiğinden VS Code tarafından düzenlenemez. VS Code bu yetkilerle çalışmaz.
+        > Bu dosyayı VS Code ile düzenleyemezsiniz; dosyayı `sudo` izinleriyle, yükseltilmiş bir izin düzeyiyle düzenlemeniz gerekir. VS Code bu izinle çalışmaz.
 
-    1. İmleç tuşlarını kullanarak dosyanın sonuna gidin, ardından aşağıdaki kodu kopyalayıp dosyanın sonuna yapıştırın:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Cihazı programlayın.
         enable_uart=1
         ```
 
-        Normal klavye kısayollarını kullanarak yapıştırabilirsiniz (`Windows, Linux veya Raspberry Pi OS'de Ctrl+v`, macOS'ta `Cmd+v`).
+        Aygıtınızdaki normal klavye kısayollarını kullanarak yapıştırabilirsiniz (`Ctrl+v` Windows, Linux veya Raspberry Pi OS'te, `Cmd+v` macOS'te).
 
-    1. Bu dosyayı kaydedin ve `Ctrl+x` tuşlarına basarak nano'dan çıkın. Değiştirilen tamponu kaydetmek isteyip istemediğiniz sorulduğunda `y` tuşuna basın, ardından `/boot/config.txt` dosyasını üzerine yazmayı onaylamak için `enter` tuşuna basın.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Bir hata yaparsanız, kaydetmeden çıkabilir ve bu adımları tekrar edebilirsiniz.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. `nano` ile `/boot/cmdline.txt` dosyasını şu komutla düzenleyin:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Bu dosyada boşluklarla ayrılmış bir dizi anahtar/değer çifti bulunur. `console` anahtarı için olan tüm anahtar/değer çiftlerini kaldırın. Bunlar muhtemelen şu şekilde görünecektir:
+    1. Bu dosyada boşluklarla ayrılmış birkaç anahtar/değer çifti bulunur. Şu anahtar/için olan anahtar/değer çiftlerini kaldırın `console`. Muhtemelen şöyle görünürler:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        İmleç tuşlarını kullanarak bu girişlere gidin, ardından normal `del` veya `backspace` tuşlarını kullanarak silin.
+        İmleç tuşlarını kullanarak bu girdilere gidebilir, ardından normal `del` veya `backspace` tuşlarını kullanarak silebilirsiniz.
 
-        Örneğin, orijinal dosyanız şu şekilde görünüyorsa:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        Yeni sürüm şu şekilde olacaktır:
+        Yeni sürüm şöyle olacaktır:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Yukarıdaki adımları izleyerek bu dosyayı kaydedin ve nano'dan çıkın.
+    1. Bu dosyayı kaydedip nano'dan çıkmak için yukarıdaki adımları izleyin
 
-    1. Pi'yi yeniden başlatın, ardından Pi yeniden başlatıldıktan sonra VS Code'a yeniden bağlanın.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Terminalden, `pi` kullanıcısının ana dizininde `gps-sensor` adlı yeni bir klasör oluşturun. Bu klasörde `app.py` adlı bir dosya oluşturun.
+1. Terminalden, `pi` kullanıcının ana dizininde `gps-sensor`adlı yeni bir klasör oluşturun. Bu klasörün içinde adlı bir dosya oluşturun `app.py`.
 
-1. Bu klasörü VS Code'da açın.
+1. Bu klasörü VS Code'da açın
 
-1. GPS modülü, seri port üzerinden UART verileri gönderir. Python kodunuzdan seri portla iletişim kurmak için `pyserial` Pip paketini yükleyin:
+1. GPS modülü UART verilerini seri bağlantı noktası üzerinden gönderir. Python kodunuzdan seri bağlantı noktasına bağlanmak için `pyserial` Pip paketini yükleyin:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. `app.py` dosyanıza aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `app.py` dosyanıza ekleyin:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Cihazı programlayın.
         time.sleep(1)
     ```
 
-    Bu kod, `pyserial` Pip paketinden `serial` modülünü içe aktarır. Ardından, Grove Pi Base Hat'in UART portu için kullanılan `/dev/ttyAMA0` seri portuna bağlanır. Bu seri bağlantıdaki mevcut verileri temizler.
+    Bu kod, `serial` modülünü `pyserial` Pip paketinden içe aktarır. Ardından `/dev/ttyAMA0` seri bağlantı noktasına bağlanır; bu, Grove Pi Base Hat'in UART bağlantı noktası için kullandığı seri bağlantı noktasının adresidir. Sonra bu seri bağlantısında bulunan tüm verileri temizler.
 
-    Daha sonra, kendisine iletilen satırı konsola yazdıran `print_gps_data` adlı bir fonksiyon tanımlanır.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Ardından kod, her döngüde seri porttan mümkün olduğunca çok sayıda metin satırı okuyarak sonsuza kadar döner. Her satır için `print_gps_data` fonksiyonunu çağırır.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Tüm veriler okunduktan sonra, döngü 1 saniye uyur ve ardından tekrar dener.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Bu kodu çalıştırın. GPS sensöründen gelen ham çıktıyı göreceksiniz, örneğin şu şekilde:
+1. Bu kodu çalıştırın. GPS sensöründen aşağıdakine benzer ham çıktıyı göreceksiniz:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Cihazı programlayın.
     $BDGSV,1,1,00*68
     ```
 
-    > Kodunuzu durdurup yeniden başlattığınızda aşağıdaki hatalardan birini alırsanız, while döngünüze bir `try - except` bloğu ekleyin.
+    > Kodunuzu durdurup yeniden başlatırken aşağıdaki hatalardan biriyle karşılaşırsanız while döngünüze bir `try - except` bloğu ekleyin.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Cihazı programlayın.
     time.sleep(1)
     ```
 
-> 💁 Bu kodu [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) klasöründe.
 
-😀 GPS sensörü programınız başarılı oldu!
+😀 GPS sensörü programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

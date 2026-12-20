@@ -1,32 +1,32 @@
-# Clean up your project
+# Clean up ya project
 
-Wen you don finish each project, e good make you delete your cloud resources.
+After you finish each project, e good make you delete ya cloud resources.
 
-For di lessons wey dey each project, you fit don create some of dis ones:
+For the lessons for each project, you fit don create some of these things:
 
-* Resource Group
-* IoT Hub
+* One Resource Group
+* One IoT Hub
 * IoT device registrations
-* Storage Account
-* Functions App
-* Azure Maps account
-* Custom vision project
-* Azure Container Registry
-* Cognitive services resource
+* One Storage Account
+* One Functions App
+* One Azure Maps account
+* One custom vision project
+* One Azure Container Registry
+* One cognitive services resource
 
-Most of dis resources no go cost you money - either dem dey completely free, or you dey use di free tier. For di services wey need paid tier, you go dey use dem for level wey dey inside di free allowance, or e go just cost small money.
+Most of these resources no go cost anything—either dem dey completely free, or you dey use free tier. For services wey need paid tier, you go don use dem for level wey free allowance cover, or dem go cost only small change.
 
-Even though di cost no too high, e still good make you delete dis resources wen you don finish. For example, you fit only get one IoT Hub wey dey use di free tier, so if you wan create another one, you go need use di paid tier.
+Even though the costs no too high, e good make you delete these resources when you don finish. For example, you fit get only one IoT Hub for free tier, so if you wan create another one, you go need use paid tier.
 
-All di services wey you create dey inside Resource Groups, and dis one dey make am easy to manage. You fit delete di Resource Group, and all di services wey dey inside di Resource Group go delete join.
+You create all ya services inside Resource Groups, and this one make am easier to manage. You fit delete the Resource Group, and dem go delete all the services inside that Resource Group too.
 
-To delete di Resource Group, run dis command for your terminal or command prompt:
+To delete the Resource Group, run this command for ya terminal or command prompt:
 
 ```sh
 az group delete --name <resource-group-name>
 ```
 
-Change `<resource-group-name>` to di name of di Resource Group wey you wan delete.
+Replace `<resource-group-name>` with the name of the Resource Group wey you wan use.
 
 You go see confirmation:
 
@@ -34,15 +34,15 @@ You go see confirmation:
 Are you sure you want to perform this operation? (y/n): 
 ```
 
-Type `y` to confirm and delete di Resource Group.
+Press Enter `y` to confirm and delete the Resource Group.
 
-E go take small time to delete all di services.
+E go take small time to delete all the services.
 
-> 💁 You fit read more about how to delete resource groups for di [Azure Resource Manager resource group and resource deletion documentation for Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
+> 💁 You fit read more about how to delete resource groups for [Azure Resource Manager resource group and resource deletion documentation for Microsoft Docs](https://docs.microsoft.com/azure/azure-resource-manager/management/delete-resource-group?WT.mc_id=academic-17441-jabenn&tabs=azure-cli)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no correct well. Di original document for di native language na di main correct source. For important information, e good make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

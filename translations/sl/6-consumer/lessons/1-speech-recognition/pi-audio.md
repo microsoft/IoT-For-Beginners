@@ -1,53 +1,53 @@
-# Zajem zvoka - Raspberry Pi
+# Zajem zvoka – Raspberry Pi
 
-V tem delu lekcije boste napisali kodo za zajem zvoka na vašem Raspberry Pi. Zajem zvoka bo nadzorovan s pomočjo gumba.
+V tem delu lekcije boste napisali kodo za zajem zvoka na Raspberry Pi. Zajem zvoka bo upravljal gumb.
 
 ## Strojna oprema
 
-Raspberry Pi potrebuje gumb za nadzor zajema zvoka.
+Raspberry Pi potrebuje gumb za upravljanje zajema zvoka.
 
-Gumb, ki ga boste uporabili, je Grove gumb. To je digitalni senzor, ki vklopi ali izklopi signal. Ti gumbi so lahko konfigurirani tako, da pošljejo visok signal, ko je gumb pritisnjen, in nizek, ko ni, ali obratno - nizek, ko je pritisnjen, in visok, ko ni.
+Uporabili boste gumb Grove. To je digitalno tipalo, ki vklopi ali izklopi signal. Te gumbe lahko nastavite tako, da ob pritisku pošiljajo visok signal, ko niso pritisnjeni pa nizek signal, ali pa ob pritisku nizek signal in sicer visok signal.
 
-Če uporabljate mikrofon ReSpeaker 2-Mics Pi HAT, ni potrebe po priključitvi gumba, saj ima ta HAT že vgrajen gumb. Preskočite na naslednji razdelek.
+Če kot mikrofon uporabljate ReSpeaker 2-Mics Pi HAT, vam gumba ni treba priključiti, saj je že vgrajen v to ploščico. Preskočite na naslednji razdelek.
 
-### Povežite gumb
+### Priključite gumb
 
-Gumb lahko povežete na Grove osnovni HAT.
+Gumb lahko priključite na osnovno ploščico Grove.
 
-#### Naloga - povežite gumb
+#### Naloga – priključite gumb
 
-![Grove gumb](../../../../../translated_images/sl/grove-button.a70cfbb809a85636.webp)
+![Gumb Grove](../../../../../translated_images/sl/grove-button.a70cfbb809a85636.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na modulu gumba. Kabel bo šel noter samo v eni smeri.
+1. En konec kabla Grove vstavite v vtičnico na modulu gumba. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Raspberry Pi izklopljen, povežite drugi konec Grove kabla z digitalno vtičnico, označeno z **D5**, na Grove osnovnem HAT-u, ki je pritrjen na Pi. Ta vtičnica je druga z leve strani v vrsti vtičnic poleg GPIO pinov.
+1. Ko je Raspberry Pi izklopljen, drugi konec kabla Grove priključite v digitalno vtičnico z oznako **D5** na osnovni ploščici Grove, priključeni na Pi. Ta vtičnica je druga z leve v vrsti vtičnic poleg nožic GPIO.
 
-![Gumb povezan z vtičnico D5](../../../../../translated_images/sl/pi-button.c7a1a4f55943341c.webp)
+![Gumb Grove, priključen na vtičnico D5](../../../../../translated_images/sl/pi-button.c7a1a4f55943341c.webp)
 
 ## Zajem zvoka
 
-Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
+Zvok iz mikrofona lahko zajamete s kodo Python.
 
-### Naloga - zajem zvoka
+### Naloga – zajemite zvok
 
-1. Vklopite Pi in počakajte, da se zažene.
+1. Vklopite Pi in počakajte, da se zažene
 
-1. Zaženite VS Code, bodisi neposredno na Pi-ju ali pa se povežite prek razširitve Remote SSH.
+1. Zaženite VS Code neposredno na Pi ali pa se povežite z razširitvijo Remote SSH.
 
-1. PyAudio Pip paket vsebuje funkcije za snemanje in predvajanje zvoka. Ta paket je odvisen od nekaterih zvočnih knjižnic, ki jih je treba najprej namestiti. Zaženite naslednje ukaze v terminalu, da jih namestite:
+1. Paket PyAudio Pip vsebuje funkcije za snemanje in predvajanje zvoka. Ta paket je odvisen od nekaterih zvočnih knjižnic, ki jih je treba najprej namestiti. Za namestitev zaženite naslednje ukaze v terminalu:
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. Namestite PyAudio Pip paket.
+1. Namestite paket PyAudio Pip.
 
     ```sh
     pip3 install pyaudio
     ```
 
-1. Ustvarite novo mapo z imenom `smart-timer` in dodajte datoteko z imenom `app.py` v to mapo.
+1. Ustvarite novo mapo z imenom `smart-timer` in v njej ustvarite datoteko z imenom `app.py` v tej mapi.
 
 1. Na vrh te datoteke dodajte naslednje uvoze:
 
@@ -60,9 +60,9 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
     from grove.factory import Factory
     ```
 
-    To uvozi modul `pyaudio`, nekatere standardne Python module za delo z WAV datotekami in modul `grove.factory` za uvoz `Factory` za ustvarjanje razreda gumba.
+    S tem uvozite `pyaudio` modul, nekaj standardnih modulov Python za obravnavo datotek wave in modul `grove.factory` za uvoz `Factory` za ustvarjanje razreda gumba.
 
-1. Pod tem dodajte kodo za ustvarjanje Grove gumba.
+1. Pod to kodo dodajte kodo za ustvarjanje gumba Grove.
 
     Če uporabljate ReSpeaker 2-Mics Pi HAT, uporabite naslednjo kodo:
 
@@ -71,48 +71,48 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    To ustvari gumb na portu **D17**, na katerega je povezan gumb na ReSpeaker 2-Mics Pi HAT. Ta gumb je nastavljen tako, da pošlje nizek signal, ko je pritisnjen.
+    S tem ustvarite gumb na vratih **D17**, vratih, na katera je priključen gumb na ReSpeaker 2-Mics Pi HAT. Ta gumb je nastavljen tako, da ob pritisku pošilja nizek signal.
 
-    Če ne uporabljate ReSpeaker 2-Mics Pi HAT in uporabljate Grove gumb, povezan na osnovni HAT, uporabite to kodo:
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    To ustvari gumb na portu **D5**, ki je nastavljen tako, da pošlje visok signal, ko je pritisnjen.
+    S tem ustvarite gumb na vratih **D5** ki je nastavljen tako, da ob pritisku pošilja visok signal.
 
-1. Pod tem ustvarite instanco razreda PyAudio za upravljanje zvoka:
+1. Pod to kodo ustvarite primerek razreda PyAudio za obravnavo zvoka:
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. Določite številko strojne kartice za mikrofon in zvočnik. To bo številka kartice, ki ste jo našli z ukazoma `arecord -l` in `aplay -l` prej v tej lekciji.
+1. Določite številko strojne kartice za mikrofon in zvočnik. To je številka kartice, ki ste jo našli z zagonom `arecord -l` in `aplay -l` na začetku te lekcije.
 
     ```python
     microphone_card_number = <microphone card number>
     speaker_card_number = <speaker card number>
     ```
 
-    Zamenjajte `<microphone card number>` s številko kartice vašega mikrofona.
+    Zamenjajte `<microphone card number>` s številko kartice mikrofona.
 
-    Zamenjajte `<speaker card number>` s številko kartice vašega zvočnika, isto številko, ki ste jo nastavili v datoteki `alsa.conf`.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Pod tem določite vzorčno frekvenco za zajem in predvajanje zvoka. To boste morda morali spremeniti glede na uporabljeno strojno opremo.
+1. Pod to kodo določite hitrost vzorčenja za zajemanje in predvajanje zvoka. Morda jo boste morali spremeniti glede na uporabljeno strojno opremo.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Če pri zagonu te kode kasneje dobite napake glede vzorčne frekvence, spremenite to vrednost na `44100` ali `16000`. Višja kot je vrednost, boljša je kakovost zvoka.
+    Če se pozneje pri izvajanju te kode prikažejo napake glede hitrosti vzorčenja, spremenite to vrednost na `44100` ali `16000`. Višja vrednost pomeni boljšo kakovost zvoka.
 
-1. Pod tem ustvarite novo funkcijo z imenom `capture_audio`. Ta funkcija bo klicana za zajem zvoka iz mikrofona:
+1. Pod to kodo ustvarite novo funkcijo z imenom `capture_audio`. Ta funkcija bo zajemala zvok iz mikrofona:
 
     ```python
     def capture_audio():
     ```
 
-1. Znotraj te funkcije dodajte naslednje za zajem zvoka:
+1. Znotraj te funkcije dodajte naslednjo kodo za zajem zvoka:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
     stream.close()
     ```
 
-    Ta koda odpre vhodni zvočni tok z uporabo objekta PyAudio. Ta tok bo zajemal zvok iz mikrofona pri 16 kHz, zajemal ga bo v medpomnilnike velikosti 4096 bajtov.
+    Ta koda z objektom PyAudio odpre vhodni zvočni tok. Tok zajema zvok iz mikrofona pri frekvenci 16 kHz in ga zajema v medpomnilnike velikosti 4096 bajtov.
 
-    Koda nato zanko izvaja, dokler je Grove gumb pritisnjen, pri čemer bere te 4096-bajtne medpomnilnike v matriko ob vsakem času.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Več o možnostih, ki jih posredujete metodi `open`, lahko preberete v [dokumentaciji PyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Ko je gumb sproščen, se tok ustavi in zapre.
+    Once the button is released, the stream is stopped and closed.
 
-1. Na konec te funkcije dodajte naslednje:
+1. Na konec te funkcije dodajte naslednjo kodo:
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
     return wav_buffer
     ```
 
-    Ta koda ustvari binarni medpomnilnik in vanj zapiše ves zajeti zvok kot [WAV datoteko](https://wikipedia.org/wiki/WAV). To je standarden način za zapisovanje nestisnjenega zvoka v datoteko. Ta medpomnilnik se nato vrne.
+    Ta koda ustvari binarni medpomnilnik in vanj zapiše ves zajeti zvok kot datoteko [WAV](https://wikipedia.org/wiki/WAV). To je standardni način zapisovanja nestisnjenega zvoka v datoteko. Nato se ta medpomnilnik vrne.
 
-1. Dodajte naslednjo funkcijo `play_audio` za predvajanje zvočnega medpomnilnika:
+1. Dodajte naslednjo `play_audio` funkcijo za predvajanje zvočnega medpomnilnika:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
             stream.close()
     ```
 
-    Ta funkcija odpre drug zvočni tok, tokrat za izhod - za predvajanje zvoka. Uporablja iste nastavitve kot vhodni tok. Medpomnilnik se nato odpre kot WAV datoteka in zapiše v izhodni tok v kosih velikosti 4096 bajtov, predvajajoč zvok. Tok se nato zapre.
+    Ta funkcija odpre še en zvočni tok, tokrat za izhod – za predvajanje zvoka. Uporablja enake nastavitve kot vhodni tok. Medpomnilnik se nato odpre kot datoteka wave in zapiše v izhodni tok v kosih po 4096 bajtov ter tako predvaja zvok. Nato se tok zapre.
 
-1. Pod funkcijo `capture_audio` dodajte naslednjo kodo, ki bo zanko izvajala, dokler ni gumb pritisnjen. Ko je gumb pritisnjen, se zajame zvok in nato predvaja.
+1. Pod funkcijo `capture_audio` dodajte naslednjo kodo, ki se ponavlja, dokler ne pritisnete gumba. Ko pritisnete gumb, se zvok zajame in nato predvaja.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
         play_audio(buffer)
     ```
 
-1. Zaženite kodo. Pritisnite gumb in govorite v mikrofon. Ko končate, sprostite gumb in slišali boste posnetek.
+1. Zaženite kodo. Pritisnite gumb in govorite v mikrofon. Ko končate, spustite gumb in slišali boste posnetek.
 
-    Morda boste dobili nekaj ALSA napak, ko se ustvari instanca PyAudio. To je posledica konfiguracije na Pi-ju za zvočne naprave, ki jih nimate. Te napake lahko ignorirate.
+    Ob ustvarjanju primerka PyAudio se lahko prikažejo nekatere napake ALSA. Do njih pride zaradi nastavitev zvočnih naprav na Pi, ki jih nimate. Te napake lahko prezrete.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,21 @@ Zvok iz mikrofona lahko zajamete s pomočjo Python kode.
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    Če dobite naslednjo napako:
+    Če se prikaže naslednja napaka:
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    potem spremenite `rate` na 44100 ali 16000.
+    spremenite `rate` na 44100 ali 16000.
 
-> 💁 To kodo lahko najdete v mapi [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 To kodo najdete v mapi [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
-😀 Vaš program za snemanje zvoka je bil uspešen!
+😀 Vaš program za snemanje zvoka je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

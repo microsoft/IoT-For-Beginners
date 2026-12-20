@@ -1,52 +1,52 @@
-# Membangun Lampu Malam - Perangkat IoT Virtual
+# Membuat lampu malam - Perangkat Keras IoT Virtual
 
-Dalam bagian pelajaran ini, Anda akan menambahkan sensor cahaya ke perangkat IoT virtual Anda.
+Pada bagian pelajaran ini, Anda akan menambahkan sensor cahaya ke perangkat IoT virtual Anda.
 
 ## Perangkat Keras Virtual
 
-Lampu malam membutuhkan satu sensor, yang dibuat di aplikasi CounterFit.
+Lampu malam memerlukan satu sensor, yang dibuat di aplikasi CounterFit.
 
-Sensor tersebut adalah **sensor cahaya**. Pada perangkat IoT fisik, sensor ini akan berupa [fotodioda](https://wikipedia.org/wiki/Photodiode) yang mengubah cahaya menjadi sinyal listrik. Sensor cahaya adalah sensor analog yang mengirimkan nilai integer yang menunjukkan jumlah relatif cahaya, yang tidak sesuai dengan satuan pengukuran standar seperti [lux](https://wikipedia.org/wiki/Lux).
+Sensornya adalah **sensor cahaya**. Pada perangkat IoT fisik, sensor ini berupa [fotodioda](https://wikipedia.org/wiki/Photodiode) yang mengubah cahaya menjadi sinyal listrik. Sensor cahaya adalah sensor analog yang mengirimkan nilai bilangan bulat yang menunjukkan jumlah cahaya relatif, yang tidak dipetakan ke satuan pengukuran standar seperti [lux](https://wikipedia.org/wiki/Lux).
 
-### Menambahkan Sensor ke CounterFit
+### Menambahkan sensor ke CounterFit
 
-Untuk menggunakan sensor cahaya virtual, Anda perlu menambahkannya ke aplikasi CounterFit.
+Untuk menggunakan sensor cahaya virtual, Anda harus menambahkannya ke aplikasi CounterFit
 
-#### Tugas - Menambahkan Sensor ke CounterFit
+#### Tugas - menambahkan sensor ke CounterFit
 
 Tambahkan sensor cahaya ke aplikasi CounterFit.
 
-1. Pastikan aplikasi web CounterFit berjalan dari bagian sebelumnya dalam tugas ini. Jika tidak, jalankan kembali.
+1. Pastikan aplikasi web CounterFit masih berjalan dari bagian tugas sebelumnya. Jika tidak, jalankan.
 
 1. Buat sensor cahaya:
 
-    1. Di kotak *Create sensor* pada panel *Sensors*, buka menu dropdown *Sensor type* dan pilih *Light*.
+    1. Di kotak *Buat sensor* pada panel *Sensor* , buka menu tarik-turun kotak *Jenis sensor* dan pilih *Cahaya*.
 
-    1. Biarkan *Units* tetap diatur ke *NoUnits*.
+    1. Biarkan *Satuan* diatur ke *NoUnits*
 
-    1. Pastikan *Pin* diatur ke *0*.
+    1. Pastikan *Pin* diatur ke *0*
 
-    1. Pilih tombol **Add** untuk membuat sensor cahaya pada Pin 0.
+    1. Pilih tombol **Tambah** untuk membuat sensor cahaya pada Pin 0
 
     ![Pengaturan sensor cahaya](../../../../../translated_images/id/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
-    Sensor cahaya akan dibuat dan muncul di daftar sensor.
+    Sensor cahaya akan dibuat dan muncul dalam daftar sensor.
 
-    ![Sensor cahaya dibuat](../../../../../translated_images/id/counterfit-light-sensor.5d0f5584df56b90f.webp)
+    ![Sensor cahaya yang dibuat](../../../../../translated_images/id/counterfit-light-sensor.5d0f5584df56b90f.webp)
 
-## Memprogram Sensor Cahaya
+## Memprogram sensor cahaya
 
-Perangkat sekarang dapat diprogram untuk menggunakan sensor cahaya bawaan.
+Perangkat kini dapat diprogram untuk menggunakan sensor cahaya bawaan.
 
-### Tugas - Memprogram Sensor Cahaya
+### Tugas - memprogram sensor cahaya
 
-Program perangkat Anda.
+Program perangkat.
 
-1. Buka proyek lampu malam di VS Code yang Anda buat pada bagian sebelumnya dalam tugas ini. Matikan dan buat ulang terminal untuk memastikan terminal berjalan menggunakan lingkungan virtual jika diperlukan.
+1. Buka proyek lampu malam di VS Code yang Anda buat di bagian tugas sebelumnya. Jika perlu, hentikan dan buat ulang terminal untuk memastikan terminal berjalan menggunakan lingkungan virtual.
 
-1. Buka file `app.py`.
+1. Buka berkas `app.py` file
 
-1. Tambahkan kode berikut ke bagian atas file `app.py` bersama dengan pernyataan `import` lainnya untuk mengimpor beberapa pustaka yang diperlukan:
+1. Tambahkan kode berikut di bagian atas berkas `app.py` file bersama pernyataan `import` lainnya untuk mengimpor beberapa pustaka yang diperlukan:
 
     ```python
     import time
@@ -55,17 +55,17 @@ Program perangkat Anda.
 
     Pernyataan `import time` mengimpor modul Python `time` yang akan digunakan nanti dalam tugas ini.
 
-    Pernyataan `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` mengimpor `GroveLightSensor` dari pustaka Python CounterFit Grove shim. Pustaka ini memiliki kode untuk berinteraksi dengan sensor cahaya yang dibuat di aplikasi CounterFit.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
-1. Tambahkan kode berikut ke bagian bawah file untuk membuat instance dari kelas yang mengelola sensor cahaya:
+1. Tambahkan kode berikut di bagian bawah berkas untuk membuat instans kelas yang mengelola sensor cahaya:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    Baris `light_sensor = GroveLightSensor(0)` membuat instance dari kelas `GroveLightSensor` yang terhubung ke pin **0** - pin CounterFit Grove tempat sensor cahaya terhubung.
+    Baris `light_sensor = GroveLightSensor(0)` membuat instans kelas `GroveLightSensor` yang terhubung ke pin **0** - pin CounterFit Grove tempat sensor cahaya terhubung.
 
-1. Tambahkan loop tak terbatas setelah kode di atas untuk membaca nilai sensor cahaya dan mencetaknya ke konsol:
+1. Tambahkan perulangan tanpa batas setelah kode di atas untuk membaca nilai sensor cahaya dan mencetaknya ke konsol:
 
     ```python
     while True:
@@ -73,9 +73,9 @@ Program perangkat Anda.
         print('Light level:', light)
     ```
 
-    Ini akan membaca tingkat cahaya saat ini menggunakan properti `light` dari kelas `GroveLightSensor`. Properti ini membaca nilai analog dari pin. Nilai ini kemudian dicetak ke konsol.
+    Kode ini akan membaca tingkat cahaya saat ini menggunakan properti `light` dari kelas `GroveLightSensor` . Properti ini membaca nilai analog dari pin. Nilai ini kemudian dicetak ke konsol.
 
-1. Tambahkan jeda kecil selama satu detik di akhir `while` loop karena tingkat cahaya tidak perlu diperiksa secara terus-menerus. Jeda ini mengurangi konsumsi daya perangkat.
+1. Tambahkan jeda singkat selama satu detik di akhir perulangan `while` karena tingkat cahaya tidak perlu diperiksa terus-menerus. Jeda mengurangi konsumsi daya perangkat.
 
     ```python
     time.sleep(1)
@@ -87,15 +87,15 @@ Program perangkat Anda.
     python3 app.py
     ```
 
-    Nilai cahaya akan ditampilkan di konsol. Awalnya, nilai ini akan menjadi 0.
+    Nilai cahaya akan ditampilkan di konsol. Awalnya, nilai ini akan bernilai 0.
 
-1. Dari aplikasi CounterFit, ubah nilai sensor cahaya yang akan dibaca oleh aplikasi. Anda dapat melakukannya dengan dua cara:
+1. Dari aplikasi CounterFit, ubah nilai sensor cahaya yang akan dibaca oleh aplikasi. Anda dapat melakukannya dengan salah satu dari dua cara berikut:
 
-    * Masukkan angka di kotak *Value* untuk sensor cahaya, lalu pilih tombol **Set**. Angka yang Anda masukkan akan menjadi nilai yang dikembalikan oleh sensor.
+    * Masukkan angka di kotak *Nilai* untuk sensor cahaya, lalu pilih tombol **Tetapkan** . Angka yang Anda masukkan akan menjadi nilai yang dikembalikan oleh sensor.
 
-    * Centang kotak *Random*, dan masukkan nilai *Min* dan *Max*, lalu pilih tombol **Set**. Setiap kali sensor membaca nilai, sensor akan membaca angka acak antara *Min* dan *Max*.
+    * Centang kotak *Acak* dan masukkan nilai *Min* dan *Maks* , lalu pilih tombol **Tetapkan** . Setiap kali sensor membaca nilai, sensor akan membaca angka acak antara *Min* dan *Maks.*.
 
-    Nilai yang Anda atur akan ditampilkan di konsol. Ubah *Value* atau pengaturan *Random* untuk membuat nilai berubah.
+    Nilai yang Anda tetapkan akan ditampilkan di konsol. Ubah pengaturan *Nilai* atau *Acak* agar nilainya berubah.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Program perangkat Anda.
     Light level: 253
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) .
 
 😀 Program lampu malam Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,45 +1,47 @@
-# Construiește un ciclu de udare mai eficient
+# Construiește un ciclu de irigare mai eficient
 
 ## Instrucțiuni
 
-Această lecție a acoperit modul de control al unui releu prin intermediul datelor de la senzori, iar acel releu ar putea, la rândul său, să controleze o pompă pentru un sistem de irigație. Pentru o anumită cantitate de sol, funcționarea pompei pentru o durată fixă de timp ar trebui să aibă întotdeauna același impact asupra umidității solului. Acest lucru înseamnă că poți estima câte secunde de irigare corespund unei anumite scăderi a citirii umidității solului. Folosind aceste date, poți construi un sistem de irigație mai controlat.
+În această lecție ai învățat cum să controlezi un releu prin intermediul datelor unui senzor, iar releul poate, la rândul lui, să controleze o pompă pentru un sistem de irigare. Pentru o anumită cantitate de sol, funcționarea pompei pentru o perioadă fixă ar trebui să aibă întotdeauna același impact asupra umidității solului. Asta înseamnă că poți estima câte secunde de irigare corespund unei anumite scăderi a valorii umidității solului. Folosind aceste date, poți construi un sistem de irigare mai bine controlat.
 
-Pentru această sarcină, vei calcula cât timp ar trebui să funcționeze pompa pentru a obține o creștere specifică a umidității solului.
+Pentru această temă, vei calcula cât timp ar trebui să funcționeze pompa pentru o anumită creștere a umidității solului.
 
-> ⚠️ Dacă folosești hardware IoT virtual, poți parcurge acest proces, dar simulează rezultatele prin creșterea manuală a citirii umidității solului cu o valoare fixă pe secundă cât timp releul este activ.
+> ⚠️ Dacă folosești hardware IoT virtual, poți parcurge acest proces, dar simulează rezultatele mărind manual valoarea umidității solului cu o cantitate fixă pentru fiecare secundă în care releul este pornit.
 
 1. Începe cu sol uscat. Măsoară umiditatea solului.
 
-1. Adaugă o cantitate fixă de apă, fie prin funcționarea pompei timp de 1 secundă, fie prin turnarea unei cantități fixe de apă.
+1. Adaugă o cantitate fixă de apă, fie pornind pompa timp de 1 secundă, fie turnând o cantitate fixă de apă.
 
-    > Pompa ar trebui să funcționeze întotdeauna la o rată constantă, astfel încât fiecare secundă de funcționare să furnizeze aceeași cantitate de apă.
+    > Pompa ar trebui să funcționeze întotdeauna la un debit constant, astfel încât să furnizeze aceeași cantitate de apă în fiecare secundă de funcționare.
 
-1. Așteaptă până când nivelul de umiditate al solului se stabilizează și ia o citire.
+1. Așteaptă până când nivelul umidității solului se stabilizează, apoi efectuează o măsurătoare.
 
-1. Repetă acest proces de mai multe ori și creează un tabel cu rezultatele. Un exemplu de tabel este dat mai jos.
+1. Repetă acest proces de mai multe ori și creează un tabel cu rezultatele. Mai jos este prezentat un exemplu de astfel de tabel.
 
-    | Timp total pompă | Umiditate sol | Scădere |
+    | Timp total de funcționare a pompei | Umiditatea solului | Scădere |
     | --- | --: | -: |
     | Uscat | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | 1 s  | 621 | 22 |
+    | 2 s  | 601 | 20 |
+    | 3 s  | 579 | 22 |
+    | 4 s  | 560 | 19 |
+    | 5 s  | 539 | 21 |
+    | 6 s  | 521 | 18 |
 
-1. Calculează o creștere medie a umidității solului pe secundă de apă. În exemplul de mai sus, fiecare secundă de apă scade citirea cu o medie de 20.3.
+1. Calculează creșterea medie a umidității solului pentru fiecare secundă de udare. În exemplul de mai sus, fiecare secundă de udare scade valoarea măsurată cu o medie de 20,3.
 
-1. Folosește aceste date pentru a îmbunătăți eficiența codului serverului, funcționând pompa pentru timpul necesar pentru a aduce umiditatea solului la nivelul dorit.
+1. Folosește aceste date pentru a îmbunătăți eficiența codului de pe server, pornind pompa pentru timpul necesar pentru a aduce umiditatea solului la nivelul dorit.
 
 ## Criterii de evaluare
 
-| Criterii | Exemplară | Adecvată | Necesită îmbunătățiri |
-| -------- | --------- | -------- | --------------------- |
-| Capturarea datelor despre umiditatea solului | Este capabil să captureze multiple citiri după adăugarea unor cantități fixe de apă | Este capabil să captureze câteva citiri cu cantități fixe de apă | Poate captura doar una sau două citiri, sau nu poate folosi cantități fixe de apă |
-| Calibrarea codului serverului | Este capabil să calculeze o scădere medie a citirii umidității solului și să actualizeze codul serverului pentru a folosi această valoare | Este capabil să calculeze o scădere medie, dar nu poate actualiza codul serverului, sau nu poate calcula corect o medie, dar folosește această valoare pentru a actualiza corect codul serverului | Nu este capabil să calculeze o medie sau să actualizeze codul serverului |
+| Criterii | Excelent | Satisfăcător | Necesită îmbunătățiri |
+| -------- | --------- | -------- | ----------------- |
+| Înregistrarea datelor despre umiditatea solului | Poate înregistra mai multe măsurători după adăugarea unor cantități fixe de apă | Poate înregistra câteva măsurători folosind cantități fixe de apă | Poate înregistra doar una sau două măsurători sau nu poate folosi cantități fixe de apă |
+| Calibrarea codului de pe server | Poate calcula scăderea medie a valorii măsurate a umidității solului și poate actualiza codul de pe server pentru a o folosi | Poate calcula scăderea medie, dar nu poate actualiza codul de pe server sau nu poate calcula corect media, dar folosește această valoare pentru a actualiza corect codul de pe server | Nu poate calcula media sau actualiza codul de pe server |
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

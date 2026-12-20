@@ -4,7 +4,7 @@
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
   - [4](../1-getting-started/lessons/4-connect-internet/README.md)
   
-- Mezőgazdaság
+- Gazdaság
   - [5](../2-farm/lessons/1-predict-plant-growth/README.md)
   - [6](../2-farm/lessons/2-detect-soil-moisture/README.md)
   - [7](../2-farm/lessons/3-automated-plant-watering/README.md)
@@ -30,7 +30,7 @@
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
   - [20](../5-retail/lessons/2-check-stock-device/README.md)
   
-- Fogyasztói
+- Fogyasztó
   - [21](../6-consumer/lessons/1-speech-recognition/README.md)
   - [22](../6-consumer/lessons/2-language-understanding/README.md)
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
@@ -38,5 +38,7 @@
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

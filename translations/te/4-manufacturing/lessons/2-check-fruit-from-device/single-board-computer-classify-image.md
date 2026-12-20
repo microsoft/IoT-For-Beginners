@@ -1,29 +1,29 @@
-# ఒక ఇమేజ్‌ను వర్గీకరించండి - వర్చువల్ IoT హార్డ్‌వేర్ మరియు రెస్ప్బెర్రీ పై
+# చిత్రాన్ని వర్గీకరించండి - వర్చువల్ IoT హార్డ్‌వేర్ మరియు Raspberry Pi
 
-దీనిలో మీరు కెమెరాతో సేకరించిన ఇమేజ్‌ని Custom Vision సేవకు పంపించి దానిని వర్గీకరించాలని చేస్తారు.
+ఈ పాఠంలోని భాగంలో, కెమెరా ద్వారా తీసిన చిత్రాన్ని వర్గీకరించడానికి మీరు Custom Vision సేవకు పంపుతారు.
 
-## Custom Vision కు ఇమేజ్లు పంపించండి
+## చిత్రాలను Custom Visionకు పంపండి
 
-Custom Vision సేవకు Python SDK ఉంది, దీన్ని మీరు ఇమేజ్లను వర్గీకరించడానికి ఉపయోగించవచ్చు.
+చిత్రాలను వర్గీకరించడానికి ఉపయోగించగల Python SDK Custom Vision సేవలో ఉంది.
 
-### పనులు - Custom Vision కు ఇమేజ్లు పంపండి
+### పని - చిత్రాలను Custom Visionకు పంపండి
 
-1. VS Codeలో `fruit-quality-detector` ఫోల్డర్‌ను తెరవండి. మీరు వర్చువల్ IoT పరికరం ఉపయోగిస్తుంటే, టెర్మినల్‌లో వర్చువల్ ఎన్విరాన్‌మెంట్ నడుస్తుందని నిర్ధారించుకోండి.
+1. దీన్ని తెరవండి `fruit-quality-detector` VS Codeలోని ఫోల్డర్‌ను. మీరు వర్చువల్ IoT పరికరాన్ని ఉపయోగిస్తుంటే, టెర్మినల్‌లో వర్చువల్ ఎన్విరాన్‌మెంట్ నడుస్తోందని నిర్ధారించుకోండి.
 
-1. Custom Visionకు ఇమేజ్లు పంపడానికి Python SDKను Pip ప్యాకేజీగా పొందుపరచవచ్చు. కింది కమాండ్‌తో దీన్ని ఇన్‌స్టాల్ చేయండి:
+1. Custom Visionకు చిత్రాలను పంపడానికి అవసరమైన Python SDK, Pip ప్యాకేజీగా అందుబాటులో ఉంది. కింది ఆదేశంతో దాన్ని ఇన్‌స్టాల్ చేయండి:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. `app.py` ఫైల్ టాప్‌లో కింది ఇంపోర్ట్ స్టేట్‌మెంట్లను జోడించండి:
+1. ఫైల్ ప్రారంభంలో కింది import స్టేట్‌మెంట్‌లను జోడించండి `app.py` ఫైల్:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    ఇది Custom Vision లైబ్రరీల నుండి కొన్ని మాడ్యూల్స్‌ని తీసుకొస్తుంది, ఒకటి prediction keyతో ఆటోమెంట్ చేసుకోడానికి, మరొకటి Custom Visionను కాల్ చేయగల prediction క్లయింట్ క్లాస్ అందిస్తుంది.
+    ఇది Custom Vision లైబ్రరీల నుంచి కొన్ని మాడ్యూల్‌లను తీసుకొస్తుంది. ఒకటి prediction keyతో ప్రామాణీకరించడానికి, మరొకటి Custom Visionను పిలవగల prediction client తరగతిని అందించడానికి ఉపయోగపడుతుంది.
 
 1. ఫైల్ చివర కింది కోడ్‌ను జోడించండి:
 
@@ -32,9 +32,9 @@ Custom Vision సేవకు Python SDK ఉంది, దీన్ని మీ
     prediction_key = '<prediction key>'
     ```
 
-    `<prediction_url>`ను మీరు ఈ పాఠంలో మునుపుగా *Prediction URL* డైలాగ్ నుండి కాపీ చేసుకున్న URL తో మార్చండి. `<prediction key>`ని అదే డైలాగ్ నుండి కాపీ చేసుకున్న prediction keyతో మార్చండి.
+    దీన్ని `<prediction_url>` మీరు కాపీ చేసిన URLతో భర్తీ చేయండి *Prediction URL* ఈ పాఠంలో ముందుగా తెరిచిన డైలాగ్‌లో. దీన్ని భర్తీ చేయండి `<prediction key>` అదే డైలాగ్ నుంచి మీరు కాపీ చేసిన prediction keyతో.
 
-1. *Prediction URL* డైలాగ్ అందించిన prediction URL సాదారణంగా REST ఎండ్‌పాయింట్ ని నేరుగా పిలవడానికి ఉపయోగిస్తారు. Python SDK URLలోని భాగాలను వేరుగా ఉపయోగిస్తుంది. కింది కోడ్‌తో ఈ URLని అవసరమైన భాగాలుగా విడగొట్టండి:
+1. ద్వారా అందించబడిన prediction URL *Prediction URL* డైలాగ్, REST endpoint‌ను నేరుగా పిలిచేటప్పుడు ఉపయోగించడానికి రూపొందించబడింది. Python SDK ఈ URLలోని భాగాలను వేర్వేరు చోట్ల ఉపయోగిస్తుంది. అవసరమైన భాగాలుగా ఈ URLను విడగొట్టడానికి కింది కోడ్‌ను జోడించండి:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,25 +43,25 @@ Custom Vision సేవకు Python SDK ఉంది, దీన్ని మీ
     iteration_name = parts[9]
     ```
 
-    ఇది URLని విడగొట్టి, `https://<location>.api.cognitive.microsoft.com` ఎండ్‌పాయింట్, ప్రాజెక్ట్ ID, ప్రచురించిన iteration పేరు తీసుకుంటుంది.
+    ఇది URLను విడగొట్టి, దీని endpoint‌ను వెలికితీస్తుంది `https://<location>.api.cognitive.microsoft.com`, project ID, అలాగే ప్రచురించిన iteration పేరు.
 
-1. prediction చేయడానికి predictor ఆబ్జెక్ట్‌ను క్రింది కోడ్‌తో సృష్టించండి:
+1. కింది కోడ్‌తో prediction చేయడానికి predictor ఆబ్జెక్ట్‌ను సృష్టించండి:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` prediction keyని చుట్టేస్తుంది. అవి ఎండ్‌పాయింట్‌కు సూచించునట్లు prediction client ఆబ్జెక్ట్ సృష్టించడానికి ఉపయోగిస్తారు.
+    ఆ `prediction_credentials` prediction keyను చుట్టి ఉంచుతుంది. వీటిని ఉపయోగించి endpointను సూచించే prediction client ఆబ్జెక్ట్‌ను సృష్టిస్తారు.
 
-1. కింది కోడ్‌తో ఇమేజ్‌ను Custom Visionకు పంపండి:
+1. కింది కోడ్‌ను ఉపయోగించి చిత్రాన్ని Custom Visionకు పంపండి:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    ఇది ఇమేజ్‌ను మొదటి నుంచి తిరిగి సెట్ చేసి prediction clientకు పంపిస్తుంది.
+    ఇది చిత్రాన్ని తిరిగి ప్రారంభానికి వెనక్కి తిప్పి, ఆపై prediction clientకు పంపుతుంది.
 
 1. చివరగా, కింది కోడ్‌తో ఫలితాలను చూపించండి:
 
@@ -70,11 +70,11 @@ Custom Vision సేవకు Python SDK ఉంది, దీన్ని మీ
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    ఇది తిరిగి వచ్చిన అన్ని predictions మీద లూప్ చేస్తూ వాటిని టెర్మినల్‌లో చూపిస్తుంది. probabilities 0 నుంచి 1 మధ్య ఫ్లోటింగ్ పాయింట్ సంఖ్యలు, 0 అంటే ట్యాగ్‌తో సరిపోయే అవకాశం 0%, 1 అంటే 100%.
+    ఇది తిరిగి వచ్చిన అన్ని predictionsలో లూప్ చేసి, వాటిని టెర్మినల్‌లో చూపిస్తుంది. తిరిగి వచ్చిన probabilities అనేవి 0–1 మధ్య ఉండే floating point సంఖ్యలు. 0 అంటే ఆ tagతో సరిపోలే అవకాశం 0%, 1 అంటే 100%.
 
-    > 💁 ఇమేజ్ క్లాసిఫాయర్లు అన్ని వాడిన ట్యాగ్‌ల కోసం శాతం విలువలు ఇస్తాయి. ప్రతి ట్యాగ్‌కు ఆ ఇమేజ్ ఆ ట్యాగ్‌కు సరిపోయే అవకాశం ఉంటుంది.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. మీ కోడ్‌ను నడపండి, మీ కెమెరాను ఏదైనా ఫలం లేదా సరిగ్గా ఉన్న ఇమేజ్ సెట్ దిశగా తీసుకుని చూడండి, లేదా వర్చువల్ IoT హార్డ్‌వేర్ వాడితే உங்கள் వెబ్‌క్యామ్‌లో కనిపించే ఫలం. కన్సోల్‌లో అవుట్‌పుట్ చూసెయ్యొచ్చు:
+1. మీ కెమెరాను పండ్ల వైపు లేదా తగిన చిత్ర సమూహం వైపు చూపించి మీ కోడ్‌ను అమలు చేయండి; వర్చువల్ IoT హార్డ్‌వేర్‌ను ఉపయోగిస్తుంటే, మీ వెబ్‌క్యామ్‌లో కనిపించే పండ్లను చూపించండి. కన్సోల్‌లో ఈ అవుట్‌పుట్ కనిపిస్తుంది:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,17 +82,17 @@ Custom Vision సేవకు Python SDK ఉంది, దీన్ని మీ
     unripe: 43.16%
     ```
 
-    మీరు తీసుకున్న ఇమేజ్ మరియు ఈ విలువలను Custom Visionలో **Predictions** ట్యాబ్‌లో చూడవచ్చు.
+    తీసిన చిత్రాన్ని, అలాగే ఈ విలువలను **Predictions** Custom Visionలోని ట్యాబ్‌లో చూడగలుగుతారు.
 
-    ![Custom Visionలో అరుపుగా 56.8% గా మరియు అరుపుగా లేని వాటి 43.1% గా అంచనా వేయబడిన అరటి](../../../../../translated_images/te/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/te/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 మీరు ఈ కోడ్‌ను [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) లేదా [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) ఫోల్డర్లలో చూడొచ్చు.
+> 💁 ఈ కోడ్‌ను మీరు కనుగొనవచ్చు: [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) లేదా [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) ఫోల్డర్‌లో.
 
-😀 మీ ఫలం నాణ్యత క్లాసిఫయర్ ప్రోగ్రాం విజయవంతం అయ్యింది!
+😀 మీ పండ్ల నాణ్యత వర్గీకరణ ప్రోగ్రామ్ విజయవంతమైంది!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**తప్పింపు మనోగతం**:  
-ఈ పత్రం AI అనuvadana సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నించుతుంటే, యంత్ర అనuvadana లో లోపాలు లేదా అసమర్థతలు ఉండవచ్చు. మూల పత్రం తన స్వదేశీ భాషలో అధికారిక ప్రమాణం గా తీసుకోవాలి. ముఖ్యమైన సమాచారానికి, వృత్తిపరమైన మానవ అనuvadana సూచించబడుతుంది. ఈ అనuvadana ఉపయోగం ద్వారా ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పుదోవలు కోసం మేము బాధ్యత వహించమం.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

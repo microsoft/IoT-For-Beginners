@@ -1,42 +1,42 @@
-# Klassifitseeri pilt IoT Edge-põhise pildiklassifikaatoriga - Wio Terminal
+# Kujutise klassifitseerimine IoT Edge’i põhise kujutiseklassifikaatoriga – Wio Terminal
 
-Selles õppetunni osas kasutad IoT Edge seadmel töötavat pildiklassifikaatorit.
+Selles õppetunni osas kasutate IoT Edge’i seadmes töötavat kujutiseklassifikaatorit.
 
-## Kasuta IoT Edge klassifikaatorit
+## IoT Edge’i klassifikaatori kasutamine
 
-IoT seadet saab suunata kasutama IoT Edge pildiklassifikaatorit. Pildiklassifikaatori URL on `http://<IP aadress või nimi>/image`, kus `<IP aadress või nimi>` asendatakse IoT Edge'i käitava arvuti IP-aadressi või hostinimega.
+IoT-seadme saab suunata kasutama IoT Edge’i kujutiseklassifikaatorit. Kujutiseklassifikaatori URL on `http://<IP address or name>/image`, asendades `<IP address or name>` IoT Edge’i käitava arvuti IP-aadressi või hostinimega.
 
-### Ülesanne - kasuta IoT Edge klassifikaatorit
+### Ülesanne – IoT Edge’i klassifikaatori kasutamine
 
-1. Ava `fruit-quality-detector` rakenduse projekt, kui see pole juba avatud.
+1. Avage `fruit-quality-detector` rakenduse projekt, kui see pole juba avatud.
 
-1. Pildiklassifikaator töötab REST API-na, kasutades HTTP-d, mitte HTTPS-i, seega peab kõne kasutama WiFi klienti, mis töötab ainult HTTP-kõnedega. See tähendab, et sertifikaati pole vaja. Kustuta `CERTIFICATE` failist `config.h`.
+1. Kujutiseklassifikaator töötab REST API-na, kasutades HTTP-d, mitte HTTPS-i, seega tuleb päringu tegemiseks kasutada WiFi klienti, mis töötab ainult HTTP-päringutega. See tähendab, et sertifikaati pole vaja. Kustutage `CERTIFICATE` failist `config.h` .
 
-1. `config.h` failis tuleb ennustuse URL uuendada uue URL-iga. Samuti võid kustutada `PREDICTION_KEY`, kuna seda pole vaja.
+1. Ennustuse URL-i failis `config.h` tuleb uuendada, et see kasutaks uut URL-i. Võite kustutada ka `PREDICTION_KEY` , sest seda pole vaja.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Asenda `<URL>` oma klassifikaatori URL-iga.
+    Asendage `<URL>` oma klassifikaatori URL-iga.
 
-1. Failis `main.cpp` muuda WiFi Client Secure'i include direktiivi, et importida standardne HTTP versioon:
+1. Failis `main.cpp`muutke WiFi Client Secure’i kaasamisdirektiivi, et importida standardne HTTP-versioon:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. Muuda `WiFiClient` deklaratsiooni HTTP versiooniks:
+1. Muutke `WiFiClient` deklaratsioon HTTP-versiooniks:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. Leia rida, mis määrab sertifikaadi WiFi kliendile. Eemalda rida `client.setCACert(CERTIFICATE);` funktsioonist `connectWiFi`.
+1. Valige rida, mis määrab WiFi kliendis sertifikaadi. Eemaldage rida `client.setCACert(CERTIFICATE);` failist `connectWiFi` .
 
-1. Funktsioonis `classifyImage` eemalda rida `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);`, mis määrab ennustuse võtme päises.
+1. Funktsioonis `classifyImage` eemaldage `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` rida, mis määrab päises ennustusvõtme.
 
-1. Laadi üles ja käivita oma kood. Suuna kaamera mõnele puuviljale ja vajuta C-nuppu. Väljund kuvatakse seeria monitoris:
+1. Laadige kood üles ja käivitage see. Suunake kaamera mõne puuvilja poole ja vajutage nuppu C. Väljund kuvatakse jadamonitoris:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT seadet saab suunata kasutama IoT Edge pildiklassifikaatorit. Pildiklassifika
     unripe: 43.16%
     ```
 
-> 💁 Selle koodi leiad kaustast [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal).
+> 💁 Selle koodi leiate kaustast [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) .
 
-😀 Sinu puuvilja kvaliteedi klassifikaatori programm oli edukas!
+😀 Teie puuviljade kvaliteedi klassifitseerimise programm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

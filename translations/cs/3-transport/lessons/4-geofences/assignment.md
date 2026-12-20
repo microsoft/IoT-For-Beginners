@@ -1,23 +1,25 @@
-# Odesílání notifikací pomocí Twilio
+# Odesílání oznámení pomocí Twilio
 
 ## Pokyny
 
-Ve svém kódu jste dosud pouze zaznamenávali vzdálenost k geofenci. V tomto úkolu budete muset přidat notifikaci, buď textovou zprávu, nebo e-mail, když jsou GPS souřadnice uvnitř geofencingu.
+Dosud jste ve svém kódu pouze zaznamenávali vzdálenost od geofence. V tomto úkolu budete muset přidat oznámení, buď textovou zprávu, nebo e-mail, který se odešle, když se souřadnice GPS nacházejí uvnitř geofence.
 
-Azure Functions nabízí mnoho možností pro bindingy, včetně propojení s externími službami, jako je Twilio, komunikační platforma.
+Azure Functions nabízí mnoho možností vazeb, včetně vazeb na služby třetích stran, jako je Twilio, komunikační platforma.
 
 * Zaregistrujte si bezplatný účet na [Twilio.com](https://www.twilio.com)
-* Přečtěte si dokumentaci o propojení Azure Functions s Twilio SMS na stránce [Microsoft docs Twilio binding for Azure Functions page](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Přečtěte si dokumentaci o propojení Azure Functions s Twilio SendGrid pro odesílání e-mailů na stránce [Microsoft docs Azure Functions SendGrid bindings page](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Přidejte binding do své Functions aplikace, abyste byli upozorněni na GPS souřadnice buď uvnitř, nebo vně geofencingu – ne obojí.
+* Přečtěte si dokumentaci k navázání Azure Functions na Twilio SMS na stránce [Dokumentace Microsoftu: vazba Twilio pro Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Přečtěte si dokumentaci k navázání Azure Functions na Twilio SendGrid pro odesílání e-mailů na stránce [Dokumentace Microsoftu: vazby SendGrid pro Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Přidejte vazbu do aplikace Functions, aby vás upozornila, když se souřadnice GPS nacházejí uvnitř nebo vně geofence – nikoli v obou případech.
 
 ## Hodnocení
 
-| Kritéria | Vynikající | Přiměřené | Potřebuje zlepšení |
-| -------- | ---------- | --------- | ------------------ |
-| Nastavení bindingů funkcí a přijetí e-mailu nebo SMS | Podařilo se nastavit bindingy funkcí a přijmout e-mail nebo SMS, když byly souřadnice uvnitř nebo vně geofencingu, ale ne obojí | Podařilo se nastavit bindingy, ale nepodařilo se odeslat e-mail nebo SMS, nebo bylo možné odeslat pouze při souřadnicích uvnitř i vně | Nepodařilo se nastavit bindingy a odeslat e-mail nebo SMS |
+| Kritéria | Vynikající | Dostatečné | Je třeba zlepšit |
+| -------- | --------- | -------- | ----------------- |
+| Nakonfigurujte vazby funkcí a přijímejte e-mail nebo SMS | Podařilo se nakonfigurovat vazby funkcí a přijímat e-mail nebo SMS, když se souřadnice nacházely uvnitř nebo vně geofence, ale ne v obou případech | Podařilo se nakonfigurovat vazby, ale nepodařilo se odeslat e-mail ani SMS, nebo se zpráva odeslala pouze tehdy, když se souřadnice nacházely zároveň uvnitř i vně geofence | Nepodařilo se nakonfigurovat vazby ani odeslat e-mail nebo SMS |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

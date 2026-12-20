@@ -1,26 +1,26 @@
-# Menangkap Audio - Wio Terminal
+# Tangkap audio - Wio Terminal
 
 Dalam bahagian pelajaran ini, anda akan menulis kod untuk menangkap audio pada Wio Terminal anda. Penangkapan audio akan dikawal oleh salah satu butang di bahagian atas Wio Terminal.
 
 ## Programkan peranti untuk menangkap audio
 
-Anda boleh menangkap audio dari mikrofon menggunakan kod C++. Wio Terminal hanya mempunyai 192KB RAM, yang tidak mencukupi untuk menangkap lebih daripada beberapa saat audio. Ia juga mempunyai 4MB memori flash, jadi ini boleh digunakan sebagai alternatif, dengan menyimpan audio yang ditangkap ke memori flash.
+Anda boleh menangkap audio daripada mikrofon menggunakan kod C++. Wio Terminal hanya mempunyai 192KB RAM, tidak cukup untuk menangkap audio lebih daripada beberapa saat. Ia juga mempunyai memori flash 4MB, jadi memori ini boleh digunakan sebaliknya dengan menyimpan audio yang ditangkap ke dalam memori flash.
 
-Mikrofon terbina dalam menangkap isyarat analog, yang kemudian ditukar kepada isyarat digital yang boleh digunakan oleh Wio Terminal. Semasa menangkap audio, data perlu ditangkap pada masa yang tepat - contohnya, untuk menangkap audio pada 16KHz, audio perlu ditangkap tepat 16,000 kali sesaat, dengan selang masa yang sama antara setiap sampel. Daripada menggunakan kod anda untuk melakukan ini, anda boleh menggunakan pengawal akses memori langsung (DMAC). Ini adalah litar yang boleh menangkap isyarat dari suatu tempat dan menulis ke memori, tanpa mengganggu kod anda yang sedang berjalan pada pemproses.
+Mikrofon terbina dalam menangkap isyarat analog, yang ditukar kepada isyarat digital yang boleh digunakan oleh Wio Terminal. Semasa menangkap audio, data perlu ditangkap pada masa yang tepat - contohnya, untuk menangkap audio pada 16KHz, audio perlu ditangkap tepat 16,000 kali sesaat, dengan sela masa yang sama antara setiap sampel. Daripada menggunakan kod anda untuk melakukan ini, anda boleh menggunakan pengawal capaian memori terus (DMAC). Ini ialah litar yang boleh menangkap isyarat dari suatu tempat dan menulisnya ke memori, tanpa mengganggu kod yang sedang berjalan pada pemproses anda.
 
-✅ Baca lebih lanjut tentang DMA di [halaman akses memori langsung di Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Baca lebih lanjut tentang DMA di [halaman capaian memori terus di Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Audio dari mikrofon pergi ke ADC kemudian ke DMAC. DMAC menulis ke satu penimbal. Apabila penimbal ini penuh, ia diproses dan DMAC menulis ke penimbal kedua](../../../../../translated_images/ms/dmac-adc-buffers.4509aee49145c90b.webp)
+![Audio daripada mikrofon dihantar ke ADC, kemudian ke DMAC. Data ini ditulis ke satu penimbal. Apabila penimbal ini penuh, kandungannya diproses dan DMAC menulis ke penimbal kedua](../../../../../translated_images/ms/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC boleh menangkap audio dari ADC pada selang masa tetap, seperti 16,000 kali sesaat untuk audio 16KHz. Ia boleh menulis data yang ditangkap ini ke penimbal memori yang telah diperuntukkan, dan apabila penuh, menjadikannya tersedia untuk kod anda untuk diproses. Menggunakan memori ini boleh melambatkan penangkapan audio, tetapi anda boleh menyediakan beberapa penimbal. DMAC menulis ke penimbal 1, kemudian apabila ia penuh, memberitahu kod anda untuk memproses penimbal 1, sementara DMAC menulis ke penimbal 2. Apabila penimbal 2 penuh, ia memberitahu kod anda, dan kembali menulis ke penimbal 1. Dengan cara ini, selagi anda memproses setiap penimbal dalam masa yang lebih singkat daripada masa yang diperlukan untuk mengisi satu, anda tidak akan kehilangan sebarang data.
+DMAC boleh menangkap audio daripada ADC pada sela masa tetap, seperti 16,000 kali sesaat untuk audio 16KHz. DMAC boleh menulis data yang ditangkap ini ke penimbal memori yang telah diperuntukkan terlebih dahulu, dan apabila penimbal penuh, menjadikannya tersedia untuk diproses oleh kod anda. Penggunaan memori ini boleh melambatkan penangkapan audio, tetapi anda boleh menyediakan beberapa penimbal. DMAC menulis ke penimbal 1, kemudian apabila penimbal itu penuh, DMAC memaklumkan kod anda untuk memproses penimbal 1, sementara DMAC menulis ke penimbal 2. Apabila penimbal 2 penuh, DMAC memaklumkan kod anda dan kembali menulis ke penimbal 1. Dengan cara ini, selagi anda memproses setiap penimbal dalam masa yang lebih singkat daripada masa yang diperlukan untuk mengisinya, anda tidak akan kehilangan sebarang data.
 
-Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flash perlu ditulis menggunakan alamat yang ditentukan, menentukan di mana untuk menulis dan berapa besar untuk ditulis, serupa dengan mengemas kini array bait dalam memori. Memori flash mempunyai granulariti, yang bermaksud operasi pemadaman dan penulisan bergantung bukan sahaja pada saiz tetap, tetapi juga penjajaran kepada saiz tersebut. Contohnya, jika granulariti adalah 4096 bait dan anda meminta pemadaman pada alamat 4200, ia boleh memadam semua data dari alamat 4096 hingga 8192. Ini bermaksud apabila anda menulis data audio ke memori flash, ia perlu dalam bahagian yang bersaiz betul.
+Setelah setiap penimbal ditangkap, kandungannya boleh ditulis ke memori flash. Penulisan ke memori flash perlu menggunakan alamat yang ditetapkan, dengan menyatakan lokasi dan saiz data yang hendak ditulis, seperti mengemas kini tatasusunan bait dalam memori. Memori flash mempunyai butiran saiz, yang bermaksud operasi pemadaman dan penulisan bukan sahaja perlu menggunakan saiz tetap, malah perlu sejajar dengan saiz tersebut. Contohnya, jika butirannya bersaiz 4096 bait dan anda meminta pemadaman pada alamat 4200, semua data dari alamat 4096 hingga 8192 mungkin dipadamkan. Ini bermaksud apabila anda menulis data audio ke memori flash, data itu perlu ditulis dalam ketulan yang bersaiz betul.
 
-### Tugasan - konfigurasikan memori flash
+### Tugas - konfigurasikan memori flash
 
-1. Buat projek Wio Terminal baru menggunakan PlatformIO. Namakan projek ini `smart-timer`. Tambahkan kod dalam fungsi `setup` untuk mengkonfigurasi port serial.
+1. Cipta projek Wio Terminal baharu menggunakan PlatformIO. Namakan projek ini `smart-timer`. Tambahkan kod dalam `setup` fungsi untuk mengkonfigurasikan port bersiri.
 
-1. Tambahkan kebergantungan perpustakaan berikut ke fail `platformio.ini` untuk memberikan akses kepada memori flash:
+1. Tambahkan kebergantungan pustaka berikut pada `platformio.ini` fail untuk menyediakan akses kepada memori flash:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Buka fail `main.cpp` dan tambahkan arahan `include` berikut untuk perpustakaan memori flash di bahagian atas fail:
+1. Buka `main.cpp` fail dan tambahkan arahan include berikut untuk pustaka memori flash di bahagian atas fail:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD bermaksud Serial Flash Universal Driver, dan merupakan perpustakaan yang direka untuk berfungsi dengan semua cip memori flash.
+    > 🎓 SFUD ialah singkatan bagi Serial Flash Universal Driver, dan merupakan pustaka yang direka untuk berfungsi dengan semua cip memori flash
 
-1. Dalam fungsi `setup`, tambahkan kod berikut untuk menyediakan perpustakaan penyimpanan flash:
+1. Dalam `setup` fungsi, tambahkan kod berikut untuk menyediakan pustaka storan flash:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Kod ini berulang sehingga perpustakaan SFUD diinisialisasi, kemudian menghidupkan bacaan pantas. Memori flash terbina dalam boleh diakses menggunakan Queued Serial Peripheral Interface (QSPI), sejenis pengawal SPI yang membolehkan akses berterusan melalui barisan dengan penggunaan pemproses yang minimum. Ini menjadikannya lebih pantas untuk membaca dan menulis ke memori flash.
+    Kod ini berulang sehingga pustaka SFUD dimulakan, kemudian mengaktifkan bacaan pantas. Memori flash terbina dalam boleh diakses menggunakan Antara Muka Bersiri Periferal Beratur (QSPI), sejenis pengawal SPI yang membolehkan akses berterusan melalui baris gilir dengan penggunaan pemproses yang minimum. Ini menjadikan bacaan dan penulisan ke memori flash lebih pantas.
 
-1. Buat fail baru dalam folder `src` bernama `flash_writer.h`.
+1. Cipta fail baharu dalam folder `src` yang dinamakan `flash_writer.h`.
 
-1. Tambahkan yang berikut di bahagian atas fail ini:
+1. Tambahkan perkara berikut di bahagian atas fail ini:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     #include <sfud.h>
     ```
 
-    Kod ini termasuk beberapa fail header yang diperlukan, termasuk fail header untuk perpustakaan SFUD untuk berinteraksi dengan memori flash.
+    Ini menyertakan beberapa fail pengepala yang diperlukan, termasuk fail pengepala untuk pustaka SFUD bagi berinteraksi dengan memori flash
 
-1. Tentukan kelas dalam fail header baru ini bernama `FlashWriter`:
+1. Takrifkan kelas dalam fail pengepala baharu ini yang dinamakan `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     };
     ```
 
-1. Dalam bahagian `private`, tambahkan kod berikut:
+1. Dalam bahagian `private` , tambahkan kod berikut:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     const sfud_flash *_flash;
     ```
 
-    Kod ini menentukan beberapa medan untuk penimbal yang digunakan untuk menyimpan data sebelum menulisnya ke memori flash. Terdapat array bait, `_sfudBuffer`, untuk menulis data, dan apabila penuh, data ditulis ke memori flash. Medan `_sfudBufferPos` menyimpan lokasi semasa untuk menulis dalam penimbal ini, dan `_sfudBufferWritePos` menyimpan lokasi dalam memori flash untuk menulis. `_flash` adalah penunjuk kepada memori flash untuk ditulis - beberapa mikrokontroler mempunyai beberapa cip memori flash.
+    Ini mentakrifkan beberapa medan untuk penimbal yang digunakan bagi menyimpan data sebelum menulisnya ke memori flash. Terdapat tatasusunan bait, `_sfudBuffer`, untuk menulis data, dan apabila penimbal ini penuh, data akan ditulis ke memori flash. Medan `_sfudBufferPos` menyimpan lokasi semasa untuk menulis dalam penimbal ini, manakala `_sfudBufferWritePos` menyimpan lokasi dalam memori flash untuk menulis data. `_flash` ialah penuding kepada memori flash untuk menulis data - sesetengah mikropengawal mempunyai beberapa cip memori flash.
 
-1. Tambahkan kaedah berikut ke bahagian `public` untuk menginisialisasi kelas ini:
+1. Tambahkan kaedah berikut pada bahagian `public` untuk memulakan kelas ini:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kod ini mengkonfigurasi memori flash pada Wio Terminal untuk ditulis, dan menyediakan penimbal berdasarkan saiz granulariti memori flash. Ini berada dalam kaedah `init`, bukan konstruktor kerana ini perlu dipanggil selepas memori flash disediakan dalam fungsi `setup`.
+    Ini mengkonfigurasikan memori flash pada Wio Terminal untuk penulisan, dan menyediakan penimbal berdasarkan saiz butiran memori flash. Kod ini berada dalam kaedah `init` , bukannya constructor, kerana kaedah ini perlu dipanggil selepas memori flash disediakan dalam `setup` fungsi.
 
-1. Tambahkan kod berikut ke bahagian `public`:
+1. Tambahkan kod berikut pada bahagian `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kod ini menentukan kaedah untuk menulis bait ke sistem penyimpanan flash. Ia berfungsi dengan menulis ke penimbal dalam memori yang bersaiz betul untuk memori flash, dan apabila penuh, ini ditulis ke memori flash, memadamkan sebarang data sedia ada di lokasi tersebut. Terdapat juga `flushSfudBuffer` untuk menulis penimbal yang tidak lengkap, kerana data yang ditangkap tidak akan menjadi gandaan tepat saiz granulariti, jadi bahagian akhir data perlu ditulis.
+    Kod ini mentakrifkan kaedah untuk menulis bait ke sistem storan flash. Kod ini berfungsi dengan menulis ke penimbal dalam memori yang bersaiz tepat untuk memori flash, dan apabila penimbal penuh, kandungannya ditulis ke memori flash dengan memadam sebarang data sedia ada di lokasi tersebut. Terdapat juga kaedah `flushSfudBuffer` untuk menulis penimbal yang belum penuh, kerana data yang ditangkap tidak akan merupakan gandaan tepat saiz butiran, jadi bahagian akhir data perlu ditulis.
 
-    > 💁 Bahagian akhir data akan menulis data tambahan yang tidak diingini, tetapi ini tidak menjadi masalah kerana hanya data yang diperlukan akan dibaca.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Tugasan - sediakan penangkapan audio
+### Tugas - sediakan penangkapan audio
 
-1. Buat fail baru dalam folder `src` bernama `config.h`.
+1. Cipta fail baharu dalam folder `src` yang dinamakan `config.h`.
 
-1. Tambahkan yang berikut di bahagian atas fail ini:
+1. Tambahkan perkara berikut di bahagian atas fail ini:
 
     ```cpp
     #pragma once
@@ -155,19 +155,19 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
 
     Kod ini menyediakan beberapa pemalar untuk penangkapan audio.
 
-    | Pemalar               | Nilai  | Penerangan |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Kadar sampel untuk audio. 16,000 adalah 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Panjang audio untuk ditangkap. Ini ditetapkan kepada 4 saat. Untuk merakam audio lebih lama, tingkatkan nilai ini. |
-    | SAMPLES               | 64000  | Jumlah bilangan sampel audio yang akan ditangkap. Ditentukan oleh kadar sampel * bilangan saat |
-    | BUFFER_SIZE           | 128044 | Saiz penimbal audio untuk ditangkap. Audio akan ditangkap sebagai fail WAV, yang mempunyai 44 bait header, kemudian 128,000 bait data audio (setiap sampel adalah 2 bait) |
-    | ADC_BUF_LEN           | 1600   | Saiz penimbal untuk digunakan untuk menangkap audio dari DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Jika anda mendapati 4 saat terlalu pendek untuk meminta pemasa, anda boleh meningkatkan nilai `SAMPLE_LENGTH_SECONDS`, dan semua nilai lain akan dikira semula.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Buat fail baru dalam folder `src` bernama `mic.h`.
+1. Cipta fail baharu dalam folder `src` yang dinamakan `mic.h`.
 
-1. Tambahkan yang berikut di bahagian atas fail ini:
+1. Tambahkan perkara berikut di bahagian atas fail ini:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     #include "flash_writer.h"
     ```
 
-    Kod ini termasuk beberapa fail header yang diperlukan, termasuk fail header `config.h` dan `FlashWriter`.
+    Ini menyertakan beberapa fail pengepala yang diperlukan, termasuk `config.h` dan `FlashWriter` fail pengepala.
 
-1. Tambahkan yang berikut untuk menentukan kelas `Mic` yang boleh menangkap dari mikrofon:
+1. Tambahkan kod berikut untuk mentakrifkan kelas `Mic` yang boleh menangkap audio daripada mikrofon:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     Mic mic;
     ```
 
-    Kelas ini pada masa ini hanya mempunyai beberapa medan untuk menjejaki sama ada rakaman telah dimulakan, dan sama ada rakaman sedia untuk digunakan. Apabila DMAC disediakan, ia terus menulis ke penimbal memori, jadi bendera `_isRecording` menentukan sama ada ini perlu diproses atau diabaikan. Bendera `_isRecordingReady` akan ditetapkan apabila 4 saat audio yang diperlukan telah ditangkap. Medan `_writer` digunakan untuk menyimpan data audio ke memori flash.
+    Pada masa ini, kelas ini hanya mempunyai beberapa medan untuk menjejak sama ada rakaman telah dimulakan dan sama ada rakaman sedia digunakan. Apabila DMAC disediakan, ia menulis secara berterusan ke penimbal memori, jadi bendera `_isRecording` menentukan sama ada penimbal ini perlu diproses atau diabaikan. Bendera `_isRecordingReady` akan ditetapkan apabila audio selama 4 saat yang diperlukan telah ditangkap. Medan `_writer` digunakan untuk menyimpan data audio ke memori flash.
 
-    Pembolehubah global kemudian diisytiharkan untuk satu instance kelas `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Tambahkan kod berikut ke bahagian `private` kelas `Mic`:
+1. Tambahkan kod berikut pada bahagian `private` bagi kelas `Mic` :
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Kod ini menentukan kaedah `configureDmaAdc` yang mengkonfigurasi DMAC, menyambungkannya ke ADC dan menetapkannya untuk mengisi dua penimbal bergantian, `_adc_buf_0` dan `_adc_buf_1`.
+    Kod ini mentakrifkan kaedah `configureDmaAdc` yang mengkonfigurasikan DMAC, menyambungkannya kepada ADC dan menetapkannya untuk mengisi dua penimbal berselang-seli yang berbeza, `_adc_buf_0` dan `_adc_buf_0`.
 
-    > 💁 Salah satu kelemahan pembangunan mikrokontroler adalah kerumitan kod yang diperlukan untuk berinteraksi dengan perkakasan, kerana kod anda berjalan pada tahap yang sangat rendah berinteraksi secara langsung dengan perkakasan. Kod ini lebih kompleks daripada apa yang anda tulis untuk komputer papan tunggal atau komputer desktop kerana tiada sistem operasi untuk membantu. Terdapat beberapa perpustakaan yang tersedia yang boleh mempermudah ini, tetapi masih terdapat banyak kerumitan.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Di bawah ini, tambahkan kod berikut:
+1. Di bawah bahagian ini, tambahkan kod berikut:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kod ini menentukan header WAV sebagai struktur yang mengambil 44 bait memori. Ia menulis butiran kepada header tentang kadar fail audio, saiz, dan bilangan saluran. Header ini kemudian ditulis ke memori flash.
+    Kod ini mentakrifkan pengepala WAV sebagai struct yang menggunakan 44 bait memori. Kod ini menulis butiran tentang kadar, saiz dan bilangan saluran fail audio. Pengepala ini kemudian ditulis ke memori flash
 
-1. Di bawah kod ini, tambahkan yang berikut untuk mengisytiharkan kaedah yang akan dipanggil apabila penimbal audio sedia untuk diproses:
+1. Di bawah kod ini, tambahkan perkara berikut untuk mengisytiharkan kaedah yang akan dipanggil apabila penimbal audio sedia diproses:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Penimbal audio adalah array integer 16-bit yang mengandungi audio dari ADC. ADC mengembalikan nilai tanpa tanda 12-bit (0-1023), jadi ini perlu ditukar kepada nilai bertanda 16-bit, dan kemudian ditukar kepada 2 bait untuk disimpan sebagai data binari mentah.
+    Penimbal audio ialah tatasusunan integer 16-bit yang mengandungi audio daripada ADC. ADC mengembalikan nilai tanpa tanda 12-bit (0-1023), jadi nilai ini perlu ditukar kepada nilai bertanda 16-bit, kemudian ditukar menjadi 2 bait untuk disimpan sebagai data binari mentah.
 
-    Bait ini ditulis ke penimbal memori flash. Penulisan bermula pada indeks 44 - ini adalah offset dari 44 bait yang ditulis sebagai header fail WAV. Setelah semua bait yang diperlukan untuk panjang audio yang diperlukan telah ditangkap, data yang tinggal ditulis ke memori flash.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Dalam bahagian `public` kelas `Mic`, tambahkan kod berikut:
+1. Dalam bahagian `public` bagi kelas `Mic` , tambahkan kod berikut:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kod ini akan dipanggil oleh DMAC untuk memberitahu kod anda untuk memproses penimbal. Ia memeriksa bahawa terdapat data untuk diproses, dan memanggil kaedah `audioCallback` dengan penimbal yang relevan.
+    Kod ini akan dipanggil oleh DMAC untuk memberitahu kod anda supaya memproses penimbal. Kod ini menyemak sama ada terdapat data untuk diproses, lalu memanggil kaedah `audioCallback` dengan penimbal yang berkenaan.
 
-1. Di luar kelas, selepas deklarasi `Mic mic;`, tambahkan kod berikut:
+1. Di luar kelas, selepas pengisytiharan `Mic mic;` , tambahkan kod berikut:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    `DMAC_1_Handler` akan dipanggil oleh DMAC apabila penimbal sedia untuk diproses. Fungsi ini dikenalpasti melalui nama, jadi hanya perlu wujud untuk dipanggil.
+    Kaedah `DMAC_1_Handler` akan dipanggil oleh DMAC apabila penimbal sedia diproses. Fungsi ini dicari berdasarkan nama, jadi fungsi ini hanya perlu wujud untuk dipanggil.
 
-1. Tambahkan dua kaedah berikut ke bahagian `public` kelas `Mic`:
+1. Tambahkan dua kaedah berikut pada bahagian `public` bagi kelas `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kaedah `init` mengandungi kod untuk menginisialisasi kelas `Mic`. Kaedah ini menetapkan voltan yang betul untuk pin Mic, menyediakan penulis memori flash, menulis header fail WAV, dan mengkonfigurasi DMAC. Kaedah `reset` menetapkan semula memori flash dan menulis semula header selepas audio ditangkap dan digunakan.
+    Kaedah `init` mengandungi kod untuk memulakan kelas `Mic` . Kaedah ini menetapkan voltan yang betul untuk pin Mic, menyediakan penulis memori flash, menulis pengepala fail WAV dan mengkonfigurasikan DMAC. Kaedah `reset` menetapkan semula memori flash dan menulis semula pengepala selepas audio ditangkap dan digunakan.
 
-### Tugasan - menangkap audio
+### Tugas - tangkap audio
 
-1. Dalam fail `main.cpp`, tambahkan arahan `include` untuk fail header `mic.h`:
+1. Dalam fail `main.cpp` , tambahkan arahan include untuk fail pengepala `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Dalam fungsi `setup`, inisialisasi butang C. Penangkapan audio akan bermula apabila butang ini ditekan, dan berterusan selama 4 saat:
+1. Dalam fungsi `setup` , mulakan butang C. Penangkapan audio akan bermula apabila butang ini ditekan dan berterusan selama 4 saat:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Di bawah ini, inisialisasi mikrofon, kemudian cetak ke konsol bahawa audio sedia untuk ditangkap:
+1. Di bawah bahagian ini, mulakan mikrofon, kemudian cetak pada konsol bahawa audio sedia untuk ditangkap:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     Serial.println("Ready.");
     ```
 
-1. Di atas fungsi `loop`, tentukan fungsi untuk memproses audio yang ditangkap. Buat masa ini fungsi ini tidak melakukan apa-apa, tetapi nanti dalam pelajaran ini ia akan menghantar ucapan untuk ditukar kepada teks:
+1. Di atas fungsi `loop` , takrifkan fungsi untuk memproses audio yang ditangkap. Buat masa ini fungsi ini tidak melakukan apa-apa, tetapi kemudian dalam pelajaran ini fungsi ini akan menghantar pertuturan untuk ditukar kepada teks:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-1. Tambahkan yang berikut ke fungsi `loop`:
+1. Tambahkan perkara berikut pada fungsi `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     }
     ```
 
-    Kod ini memeriksa butang C, dan jika ini ditekan dan rakaman belum dimulakan, maka medan `_isRecording` kelas `Mic` ditetapkan kepada true. Ini akan menyebabkan kaedah `audioCallback` kelas `Mic` menyimpan audio sehingga 4 saat telah ditangkap. Setelah 4 saat audio ditangkap, medan `_isRecording` ditetapkan kepada false, dan medan `_isRecordingReady` ditetapkan kepada true. Ini kemudian diperiksa dalam fungsi `loop`, dan apabila true fungsi `processAudio` dipanggil, kemudian kelas mic ditetapkan semula.
+    Kod ini menyemak butang C. Jika butang ini ditekan dan rakaman belum dimulakan, medan `_isRecording` bagi kelas `Mic` akan ditetapkan kepada benar. Ini akan menyebabkan kaedah `audioCallback` bagi kelas `Mic` menyimpan audio sehingga 4 saat audio ditangkap. Setelah 4 saat audio ditangkap, medan `_isRecording` ditetapkan kepada palsu dan medan `_isRecordingReady` ditetapkan kepada benar. Perkara ini kemudian disemak dalam fungsi `loop` , dan apabila nilainya benar, fungsi `processAudio` dipanggil, kemudian kelas mikrofon ditetapkan semula.
 
-1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor serial. Tekan butang C (yang di sebelah kiri, paling dekat dengan suis kuasa), dan bercakap. 4 saat audio akan ditangkap.
+1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui pemantau bersiri. Tekan butang C (butang di sebelah kiri, yang paling hampir dengan suis kuasa), kemudian bercakap. Audio selama 4 saat akan ditangkap.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Setelah setiap penimbal ditangkap, ia boleh ditulis ke memori flash. Memori flas
     Starting recording...
     Finished recording
     ```
-💁 Anda boleh menemui kod ini dalam folder [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+
+> 💁 Anda boleh menemukan kod ini dalam [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) folder tersebut.
+
 😀 Program rakaman audio anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

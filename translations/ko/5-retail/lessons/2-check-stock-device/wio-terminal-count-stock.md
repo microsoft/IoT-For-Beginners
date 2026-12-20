@@ -1,26 +1,26 @@
-# IoT 기기 - Wio Terminal로 재고 계산하기
+# IoT 장치에서 재고 수 세기 - Wio Terminal
 
-예측 결과와 경계 상자를 조합하여 이미지에서 재고를 계산할 수 있습니다.
+예측 결과와 경계 상자를 조합하면 이미지에서 재고를 셀 수 있습니다.
 
-## 재고 계산하기
+## 재고 수 세기
 
 ![각 캔 주위에 경계 상자가 표시된 토마토 페이스트 캔 4개](../../../../../translated_images/ko/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-위 이미지에서 경계 상자들이 약간 겹쳐져 있습니다. 만약 이 겹침이 훨씬 더 크다면, 경계 상자가 동일한 객체를 나타낼 수 있습니다. 객체를 올바르게 계산하려면 겹침이 큰 상자는 무시해야 합니다.
+위 이미지에서 경계 상자들이 약간 겹쳐 있습니다. 이 겹침이 훨씬 더 크다면 경계 상자들이 같은 물체를 나타낼 수 있습니다. 물체를 정확하게 세려면 상당히 겹치는 상자는 무시해야 합니다.
 
-### 작업 - 겹침을 무시하고 재고 계산하기
+### 작업 - 겹침을 무시하고 재고 수 세기
 
-1. `stock-counter` 프로젝트를 열지 않았다면 열어주세요.
+1. 다음 `stock-counter` 프로젝트가 아직 열려 있지 않다면 엽니다.
 
-1. `processPredictions` 함수 위에 다음 코드를 추가하세요:
+1. 다음 `processPredictions` 함수 위에 다음 코드를 추가합니다:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    이 코드는 경계 상자가 동일한 객체로 간주되기 전에 허용되는 겹침 비율을 정의합니다. 0.20은 20% 겹침을 정의합니다.
+    이 코드는 경계 상자를 같은 물체로 간주하기 전에 허용할 겹침 비율을 정의합니다. 0.20은 20%의 겹침을 의미합니다.
 
-1. 그 아래, 그리고 `processPredictions` 함수 위에 두 사각형 간의 겹침을 계산하는 코드를 추가하세요:
+1. 이 코드 아래, 다음 `processPredictions` 함수 위에 두 사각형 사이의 겹침을 계산하는 다음 코드를 추가합니다:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@
     }
     ```
 
-    이 코드는 이미지를 나타내는 점을 저장하기 위한 `Point` 구조체와, 좌상단 및 우하단 좌표를 사용하여 사각형을 정의하는 `Rect` 구조체를 정의합니다. 그런 다음 좌상단 및 우하단 좌표를 사용하여 사각형의 면적을 계산하는 `area` 함수를 정의합니다.
+    이 코드는 `Point` 이미지의 점을 저장하는 구조체와, 왼쪽 위 및 오른쪽 아래 좌표를 사용해 사각형을 정의하는 `Rect` 구조체를 정의합니다. 그런 다음 왼쪽 위 및 오른쪽 아래 좌표를 사용해 사각형의 면적을 계산하는 `area` 함수를 정의합니다.
 
-    이후 두 사각형의 겹치는 면적을 계산하는 `overlappingArea` 함수를 정의합니다. 겹치지 않으면 0을 반환합니다.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. `overlappingArea` 함수 아래에 경계 상자를 `Rect`로 변환하는 함수를 선언하세요:
+1. 다음 `overlappingArea` 함수 아래에 경계 상자를 `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@
     }
     ```
 
-    이 함수는 객체 감지기의 예측 결과를 받아 경계 상자를 추출하고, 경계 상자의 값을 사용하여 사각형을 정의합니다. 오른쪽은 왼쪽에 너비를 더한 값으로 계산됩니다. 아래쪽은 위쪽에 높이를 더한 값으로 계산됩니다.
+    로 변환하는 함수를 선언합니다. 이 함수는 객체 감지기의 예측 결과를 받아 경계 상자를 추출하고, 경계 상자의 값을 사용해 사각형을 정의합니다. 오른쪽 변은 왼쪽 좌표에 너비를 더해 계산합니다. 아래쪽 변은 위쪽 좌표에 높이를 더해 계산합니다.
 
-1. 예측 결과를 서로 비교해야 하며, 두 예측 결과가 임계값 이상의 겹침을 가지면 하나를 삭제해야 합니다. 겹침 임계값은 백분율이므로, 가장 작은 경계 상자의 크기에 곱하여 겹침이 경계 상자의 주어진 백분율을 초과하는지 확인해야 합니다. `processPredictions` 함수의 내용을 삭제하세요.
+1. 예측 결과끼리 서로 비교해야 합니다. 두 예측 결과가 임계값보다 많이 겹치면 둘 중 하나를 삭제해야 합니다. 겹침 임계값은 백분율이므로, 겹침이 이미지 전체의 주어진 백분율이 아니라 경계 상자 크기의 주어진 백분율을 초과하는지 확인하려면 가장 작은 경계 상자의 크기를 곱해야 합니다. 먼저 `processPredictions` 함수의 내용을 삭제합니다.
 
-1. 빈 `processPredictions` 함수에 다음 코드를 추가하세요:
+1. 비어 있는 다음 `processPredictions` 함수에 다음 코드를 추가합니다:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@
     }
     ```
 
-    이 코드는 겹치지 않는 예측 결과를 저장할 벡터를 선언합니다. 그런 다음 모든 예측 결과를 반복하며 경계 상자에서 `Rect`를 생성합니다.
+    이 코드는 겹치지 않는 예측 결과를 저장할 벡터를 선언합니다. 그런 다음 모든 예측 결과를 반복하면서 경계 상자로부터 `Rect` 를 생성합니다.
 
-    이후 현재 예측 결과 이후의 나머지 예측 결과를 반복합니다. 이는 예측 결과가 여러 번 비교되지 않도록 합니다 - 예를 들어 1과 2를 비교한 후에는 2와 1을 다시 비교할 필요가 없으며, 3, 4 등과만 비교하면 됩니다.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    각 예측 결과 쌍에 대해 겹치는 면적을 계산합니다. 그런 다음 가장 작은 경계 상자의 면적과 비교합니다 - 겹침이 가장 작은 경계 상자의 임계값 백분율을 초과하면 해당 예측 결과는 통과하지 못한 것으로 표시됩니다. 모든 겹침을 비교한 후 예측 결과가 검사를 통과하면 `passed_predictions` 컬렉션에 추가됩니다.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 이 방법은 겹침을 제거하는 매우 단순한 방식으로, 겹치는 쌍에서 첫 번째 것을 제거합니다. 실제 코드에서는 여러 객체 간의 겹침을 고려하거나 하나의 경계 상자가 다른 경계 상자에 포함되는 경우를 처리하는 등의 추가 논리를 넣어야 할 것입니다.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. 이후, 통과된 예측 결과의 세부 정보를 시리얼 모니터에 보내는 코드를 추가하세요:
+1. 그런 다음 다음 코드를 추가해 통과한 예측 결과의 세부 정보를 시리얼 모니터로 보냅니다:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@
     }
     ```
 
-    이 코드는 통과된 예측 결과를 반복하며 시리얼 모니터에 세부 정보를 출력합니다.
+    이 코드는 통과한 예측 결과를 반복하고 세부 정보를 시리얼 모니터에 출력합니다.
 
-1. 그 아래에 계산된 항목 수를 시리얼 모니터에 출력하는 코드를 추가하세요:
+1. 그 아래에 코드 수를 세어 시리얼 모니터에 출력하는 코드를 추가합니다:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@
     Serial.println(" stock items.");
     ```
 
-    이는 IoT 서비스로 전송되어 재고 수준이 낮을 경우 경고를 보낼 수 있습니다.
+    그런 다음 이를 IoT 서비스로 보내 재고가 부족할 때 알림을 보낼 수 있습니다.
 
-1. 코드를 업로드하고 실행하세요. 카메라를 선반 위의 물체에 맞추고 C 버튼을 누르세요. `overlap_threshold` 값을 조정하여 예측 결과가 무시되는 것을 확인해보세요.
+1. 코드를 업로드하고 실행합니다. 카메라를 선반 위의 물체에 대고 C 버튼을 누릅니다. 다음 `overlap_threshold` 값을 조정해 어떤 예측 결과가 무시되는지 확인해 보세요.
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@
     Counted 4 stock items.
     ```
 
-> 💁 이 코드는 [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 폴더에서 찾을 수 있습니다.
+> 💁 이 코드는 다음 위치에서 찾을 수 있습니다: [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) 폴더.
 
-😀 재고 계산 프로그램이 성공적으로 작동했습니다!
+😀 재고 계수 프로그램이 성공적으로 완성되었습니다!
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있지만, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

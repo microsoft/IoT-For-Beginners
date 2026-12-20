@@ -1,32 +1,32 @@
-# インターネットでナイトライトを操作する - Wio Terminal
+# インターネット経由でナイトライトを操作する - Wio Terminal
 
-このレッスンのこの部分では、MQTTブローカーから送信されるコマンドをWio Terminalで受信する方法を学びます。
+このレッスンでは、MQTTブローカーからWio Terminalに送信されるコマンドを購読します。
 
-## コマンドを受信する
+## コマンドを購読する
 
-次のステップでは、MQTTブローカーから送信されるコマンドを受信し、それに応答します。
+次の手順では、MQTTブローカーから送信されるコマンドを購読し、それに応答します。
 
 ### タスク
 
-コマンドを受信する。
+コマンドを購読します。
 
-1. VS Codeでナイトライトプロジェクトを開きます。
+1. VS Codeでナイトライトのプロジェクトを開きます。
 
-1. `config.h`ファイルの末尾に以下のコードを追加して、コマンド用のトピック名を定義します。
+1. 次のコードを `config.h` ファイルの末尾に追加して、コマンドのトピック名を定義します：
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC`は、デバイスがLEDコマンドを受信するために購読するトピックです。
+    これは `SERVER_COMMAND_TOPIC` デバイスがLEDコマンドを受信するために購読するトピックです。
 
-1. MQTTクライアントが再接続された際にコマンドトピックを購読するように、`reconnectMQTTClient`関数の末尾に以下の行を追加します。
+1. 次の行を `reconnectMQTTClient` 関数の末尾に追加し、MQTTクライアントが再接続されたときにコマンドトピックを購読するようにします：
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. `reconnectMQTTClient`関数の下に以下のコードを追加します。
+1. 次のコードを `reconnectMQTTClient` 関数の下に追加します。
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,29 +54,33 @@
     }
     ```
 
-    この関数は、MQTTクライアントがサーバーからメッセージを受信した際に呼び出されるコールバックです。
+    この関数は、サーバーからメッセージを受信したときにMQTTクライアントが呼び出すコールバックになります。
 
-    メッセージは符号なし8ビット整数の配列として受信されるため、テキストとして扱うには文字配列に変換する必要があります。
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    メッセージにはJSONドキュメントが含まれており、ArduinoJsonライブラリを使用してデコードされます。JSONドキュメントの`led_on`プロパティを読み取り、その値に応じてLEDをオンまたはオフにします。
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. `createMQTTClient`関数に以下のコードを追加します。
+1. 次のコードを `createMQTTClient` 関数に追加します：
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    このコードは、MQTTブローカーからメッセージを受信した際に呼び出されるコールバックとして`clientCallback`を設定します。
+    このコードは、 `clientCallback` をMQTTブローカーからメッセージを受信したときに呼び出されるコールバックとして設定します。
 
-    > 💁 `clientCallback`ハンドラーは購読しているすべてのトピックに対して呼び出されます。後で複数のトピックをリッスンするコードを書く場合、コールバック関数に渡される`topic`パラメータからメッセージが送信されたトピックを取得できます。
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. コードをWio Terminalにアップロードし、シリアルモニターを使用してMQTTブローカーに送信される光レベルを確認します。
+1. コードをWio Terminalにアップロードし、シリアルモニターでMQTTブローカーに送信される照度を確認します。
 
-1. 実際のデバイスまたは仮想デバイスで検出される光レベルを調整します。ターミナルでメッセージが受信され、コマンドが送信される様子が確認できます。また、光レベルに応じてLEDがオンまたはオフになる様子も確認できます。
+1. 物理デバイスまたは仮想デバイスが検出する照度を調整します。ターミナルにメッセージが受信され、コマンドが送信される様子が表示されます。また、照度に応じてLEDが点灯・消灯する様子も確認できます。
 
-> 💁 このコードは[code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal)フォルダーにあります。
+> このコードは [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) フォルダーで確認できます。
 
-😀 MQTTブローカーからのコマンドに応答するようにデバイスをコーディングすることに成功しました。
+😀 MQTTブローカーからのコマンドに応答するよう、デバイスのコードを正常に作成できました。
 
-**免責事項**:  
-本書類は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。原文（元の言語で記載された文書）が信頼できる情報源として優先されるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

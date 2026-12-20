@@ -1,32 +1,32 @@
-# 手動リレー制御を追加する
+# 手動でリレーを制御する
 
 ## 手順
 
-サーバーレスコードは、HTTPリクエストを含むさまざまな方法でトリガーされます。HTTPトリガーを使用してリレー制御に手動オーバーライドを追加することで、ウェブリクエストを通じてリレーをオンまたはオフにすることができます。
+サーバーレスコードは、HTTP リクエストを含むさまざまなイベントによってトリガーできます。HTTP トリガーを使うと、リレー制御に手動のオーバーライドを追加し、Web リクエストからリレーをオンまたはオフにできるようになります。
 
-この課題では、学んだ内容を活用してデバイスにコマンドを送信し、リレーをオンとオフにするための2つのHTTPトリガーをFunctions Appに追加する必要があります。
+この課題では、Functions App に HTTP トリガーを 2 つ追加し、リレーをオン・オフできるようにします。このレッスンで学んだことを再利用して、デバイスにコマンドを送信してください。
 
-いくつかのヒント:
+ヒント：
 
-* 以下のコマンドを使用して、既存のFunctions AppにHTTPトリガーを追加できます:
+* 次のコマンドを使うと、既存の Functions App に HTTP トリガーを追加できます。
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    `<trigger name>`をHTTPトリガーの名前に置き換えてください。`relay_on`や`relay_off`のような名前を使用すると良いでしょう。
+    置き換えます `<trigger name>` を HTTP トリガーの名前に置き換えます。たとえば、 `relay_on` や `relay_off`
 
-* HTTPトリガーにはアクセス制御を設定できます。デフォルトでは、URLと一緒に関数固有のAPIキーを渡す必要があります。この課題では、この制限を解除して誰でも関数を実行できるようにします。そのためには、HTTPトリガーの`function.json`ファイル内の`authLevel`設定を以下のように更新してください:
+* HTTP トリガーではアクセス制御を設定できます。既定では、実行時に URL とともに関数固有の API キーを渡す必要があります。この課題では、誰でも関数を実行できるよう、この制限を解除できます。そのためには、 `authLevel` 設定を含む `function.json` ファイルで、HTTP トリガーの設定を次のように変更します：
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 このアクセス制御について詳しくは、[Function access keys documentation](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys)をご覧ください。
+    > 💁 このアクセス制御について詳しくは、 [関数アクセスキーのドキュメント](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTPトリガーはデフォルトでGETおよびPOSTリクエストをサポートしています。つまり、ウェブブラウザを使用して呼び出すことができます。ウェブブラウザはGETリクエストを行います。
+* HTTP トリガーは既定で GET リクエストと POST リクエストに対応しています。そのため、Web ブラウザーから呼び出せます。Web ブラウザーは GET リクエストを送信します。
 
-    Functions Appをローカルで実行すると、トリガーのURLが表示されます:
+    Functions App をローカルで実行すると、トリガーの URL が表示されます：
 
     ```output
     Functions:
@@ -38,22 +38,26 @@
         iot-hub-trigger: eventHubTrigger
     ```
 
-    URLをブラウザに貼り付けて`return`キーを押すか、ターミナルウィンドウのリンクを`Ctrl+クリック`（macOSでは`Cmd+クリック`）してデフォルトのブラウザで開いてください。これによりトリガーが実行されます。
+    URL をブラウザーに貼り付けて、 `return`を押すか、 `Ctrl+click` (`Cmd+click` macOS では) VS Code のターミナル ウィンドウにあるリンクをクリックして、既定のブラウザーで開きます。これによりトリガーが実行されます。
 
-    > 💁 URLには`/api`が含まれていることに注意してください - HTTPトリガーはデフォルトで`api`サブドメインにあります。
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Functions Appをデプロイすると、HTTPトリガーのURLは以下のようになります:
+* Functions App をデプロイすると、HTTP トリガーの URL は次のようになります：
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    `<functions app name>`はFunctions Appの名前、`<trigger name>`はトリガーの名前です。
+    ここで `<functions app name>` は Functions App の名前、 `<trigger name>` はトリガーの名前です。
 
 ## 評価基準
 
-| 基準 | 優秀 | 適切 | 改善が必要 |
+| 評価項目 | 優秀 | 十分 | 要改善 |
 | -------- | --------- | -------- | ----------------- |
-| HTTPトリガーの作成 | リレーをオンとオフにするための適切な名前を持つ2つのトリガーを作成した | 適切な名前を持つ1つのトリガーを作成した | トリガーを作成できなかった |
-| HTTPトリガーからリレーを制御する | 両方のトリガーをIoT Hubに接続し、リレーを適切に制御できた | 1つのトリガーをIoT Hubに接続し、リレーを適切に制御できた | トリガーをIoT Hubに接続できなかった |
+| HTTP トリガーを作成する | リレーをオン・オフする 2 つのトリガーを、適切な名前で作成した | 適切な名前のトリガーを 1 つ作成した | トリガーを作成できなかった |
+| HTTP トリガーからリレーを制御する | 両方のトリガーを IoT Hub に接続し、リレーを適切に制御できた | 1 つのトリガーを IoT Hub に接続し、リレーを適切に制御できた | トリガーを IoT Hub に接続できなかった |
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

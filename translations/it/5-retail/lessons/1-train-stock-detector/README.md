@@ -1,195 +1,200 @@
-# Addestrare un rilevatore di scorte
+# Addestrare un rilevatore di oggetti
 
-![Una panoramica illustrata di questa lezione](../../../../../translated_images/it/lesson-19.cf6973cecadf080c.webp)
+![Panoramica della lezione sotto forma di sketchnote](../../../../../translated_images/it/lesson-19.cf6973cecadf080c.webp)
 
-> Illustrazione di [Nitya Narasimhan](https://github.com/nitya). Clicca sull'immagine per una versione più grande.
+> Sketchnote di [Nitya Narasimhan](https://github.com/nitya). Fai clic sull’immagine per ingrandirla.
 
-Questo video offre una panoramica del rilevamento di oggetti con il servizio Azure Custom Vision, un servizio che verrà trattato in questa lezione.
+Questo video offre una panoramica del rilevamento di oggetti con il servizio Azure Custom Vision, che verrà trattato in questa lezione.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Rilevamento di oggetti semplice | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Clicca sull'immagine sopra per guardare il video
+> 🎥 Fai clic sull’immagine qui sopra per guardare il video
 
-## Quiz pre-lezione
+## Quiz prima della lezione
 
-[Quiz pre-lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Quiz prima della lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Introduzione
 
-Nel progetto precedente, hai utilizzato l'IA per addestrare un classificatore di immagini - un modello che può determinare se un'immagine contiene qualcosa, come frutta matura o acerba. Un altro tipo di modello IA che può essere utilizzato con le immagini è il rilevamento di oggetti. Questi modelli non classificano un'immagine tramite tag, ma sono addestrati a riconoscere oggetti e possono trovarli nelle immagini, non solo rilevando che l'oggetto è presente, ma anche individuando dove si trova nell'immagine. Questo consente di contare gli oggetti nelle immagini.
+Nel progetto precedente hai usato l’IA per addestrare un classificatore di immagini, un modello in grado di stabilire se un’immagine contiene qualcosa, per esempio frutta matura o acerba. Un altro tipo di modello di IA che può essere usato con le immagini è il rilevamento di oggetti. Questi modelli non classificano un’immagine assegnandole tag, ma vengono addestrati a riconoscere gli oggetti e a individuarli nelle immagini: non si limitano a rilevare la presenza dell’oggetto, ma ne individuano anche la posizione nell’immagine. Ciò consente di contare gli oggetti nelle immagini.
 
-In questa lezione imparerai il rilevamento di oggetti, incluso come può essere utilizzato nel settore retail. Imparerai anche come addestrare un rilevatore di oggetti nel cloud.
+In questa lezione imparerai a conoscere il rilevamento di oggetti e il suo utilizzo nel commercio al dettaglio. Imparerai anche ad addestrare un rilevatore di oggetti nel cloud.
 
 In questa lezione tratteremo:
 
-* [Rilevamento di oggetti](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Utilizzare il rilevamento di oggetti nel retail](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Addestrare un rilevatore di oggetti](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Testare il tuo rilevatore di oggetti](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Riaddestrare il tuo rilevatore di oggetti](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Rilevamento di oggetti](#object-detection)
+* [Usare il rilevamento di oggetti nel commercio al dettaglio](#use-object-detection-in-retail)
+* [Addestrare un rilevatore di oggetti](#train-an-object-detector)
+* [Testare il rilevatore di oggetti](#test-your-object-detector)
+* [Riaddestrare il rilevatore di oggetti](#retrain-your-object-detector)
 
 ## Rilevamento di oggetti
 
-Il rilevamento di oggetti consiste nel rilevare oggetti nelle immagini utilizzando l'IA. A differenza del classificatore di immagini che hai addestrato nel progetto precedente, il rilevamento di oggetti non riguarda la previsione del miglior tag per un'immagine nel suo complesso, ma il riconoscimento di uno o più oggetti in un'immagine.
+Il rilevamento di oggetti consiste nell’individuare oggetti nelle immagini usando l’IA. A differenza del classificatore di immagini che hai addestrato nel progetto precedente, il rilevamento di oggetti non mira a prevedere il tag più adatto per un’immagine nel suo insieme, ma a trovare uno o più oggetti al suo interno.
 
-### Rilevamento di oggetti vs classificazione di immagini
+### Rilevamento di oggetti e classificazione delle immagini a confronto
 
-La classificazione di immagini riguarda la classificazione di un'immagine nel suo complesso - quali sono le probabilità che l'intera immagine corrisponda a ciascun tag. Ottieni indietro le probabilità per ogni tag utilizzato per addestrare il modello.
+La classificazione delle immagini consiste nel classificare un’immagine nel suo insieme: qual è la probabilità che l’immagine corrisponda a ciascun tag? Si ottengono le probabilità per ogni tag usato per addestrare il modello.
 
 ![Classificazione di immagini di anacardi e concentrato di pomodoro](../../../../../translated_images/it/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Nell'esempio sopra, due immagini sono classificate utilizzando un modello addestrato per classificare contenitori di anacardi o lattine di concentrato di pomodoro. La prima immagine è un contenitore di anacardi e ha due risultati dal classificatore di immagini:
+Nell’esempio qui sopra, due immagini vengono classificate usando un modello addestrato a riconoscere vaschette di anacardi o lattine di concentrato di pomodoro. La prima immagine mostra una vaschetta di anacardi e il classificatore restituisce due risultati:
 
 | Tag            | Probabilità |
 | -------------- | ----------: |
-| `anacardi`     | 98.4%       |
-| `concentrato di pomodoro` | 1.6%        |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-La seconda immagine è una lattina di concentrato di pomodoro, e i risultati sono:
+La seconda immagine mostra una lattina di concentrato di pomodoro e i risultati sono:
 
 | Tag            | Probabilità |
 | -------------- | ----------: |
-| `anacardi`     | 0.7%        |
-| `concentrato di pomodoro` | 99.3%       |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Potresti utilizzare questi valori con una percentuale di soglia per prevedere cosa c'è nell'immagine. Ma cosa succede se un'immagine contiene più lattine di concentrato di pomodoro, o sia anacardi che concentrato di pomodoro? I risultati probabilmente non ti daranno ciò che desideri. È qui che entra in gioco il rilevamento di oggetti.
+Potresti usare questi valori insieme a una percentuale di soglia per prevedere cosa c’è nell’immagine. Ma cosa succederebbe se un’immagine contenesse più lattine di concentrato di pomodoro, oppure sia anacardi sia concentrato di pomodoro? Probabilmente i risultati non sarebbero quelli desiderati. È qui che entra in gioco il rilevamento di oggetti.
 
-Il rilevamento di oggetti consiste nell'addestrare un modello a riconoscere oggetti. Invece di fornire immagini contenenti l'oggetto e dire che ogni immagine è un tag o un altro, evidenzi la sezione di un'immagine che contiene l'oggetto specifico e la tagghi. Puoi taggare un singolo oggetto in un'immagine o più oggetti. In questo modo il modello impara come appare l'oggetto stesso, non solo come appaiono le immagini che contengono l'oggetto.
+Il rilevamento di oggetti consiste nell’addestrare un modello a riconoscere gli oggetti. Invece di fornirgli immagini che contengono l’oggetto e indicare che ciascuna immagine appartiene a un tag o a un altro, si evidenzia la sezione dell’immagine che contiene l’oggetto specifico e gli si assegna un tag. È possibile taggare uno o più oggetti in un’immagine. In questo modo il modello impara che aspetto ha l’oggetto in sé, non solo quello delle immagini che lo contengono.
 
-Quando lo utilizzi per prevedere immagini, invece di ottenere un elenco di tag e percentuali, ottieni un elenco di oggetti rilevati, con il loro riquadro di delimitazione e la probabilità che l'oggetto corrisponda al tag assegnato.
+Quando lo si usa per fare previsioni sulle immagini, invece di ricevere un elenco di tag e percentuali, si ottiene un elenco degli oggetti rilevati, con i rispettivi riquadri di delimitazione e la probabilità che l’oggetto corrisponda al tag assegnato.
 
-> 🎓 *Riquadri di delimitazione* sono i riquadri intorno a un oggetto.
+> 🎓 *Riquadri di delimitazione* sono i riquadri che circondano un oggetto.
 
-![Rilevamento di oggetti di anacardi e concentrato di pomodoro](../../../../../translated_images/it/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
+![Rilevamento di oggetti: anacardi e concentrato di pomodoro](../../../../../translated_images/it/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-L'immagine sopra contiene sia un contenitore di anacardi che tre lattine di concentrato di pomodoro. Il rilevatore di oggetti ha rilevato gli anacardi, restituendo il riquadro di delimitazione che contiene gli anacardi con la percentuale di probabilità che il riquadro di delimitazione contenga l'oggetto, in questo caso 97.6%. Il rilevatore di oggetti ha anche rilevato tre lattine di concentrato di pomodoro e fornisce tre riquadri di delimitazione separati, uno per ogni lattina rilevata, e ciascuno ha una probabilità percentuale che il riquadro di delimitazione contenga una lattina di concentrato di pomodoro.
+L’immagine qui sopra contiene sia una vaschetta di anacardi sia tre lattine di concentrato di pomodoro. Il rilevatore di oggetti ha individuato gli anacardi e restituito il riquadro di delimitazione che li racchiude, insieme alla probabilità che il riquadro contenga l’oggetto: in questo caso, il 97,6%. Il rilevatore ha individuato anche tre lattine di concentrato di pomodoro e ha fornito tre riquadri di delimitazione separati, uno per ogni lattina rilevata; ciascuno è accompagnato dalla probabilità che il riquadro contenga una lattina di concentrato di pomodoro.
 
-✅ Pensa a diversi scenari in cui potresti voler utilizzare modelli IA basati su immagini. Quali richiederebbero la classificazione e quali il rilevamento di oggetti?
+✅ Pensa ad alcuni scenari diversi in cui potresti voler usare modelli di IA basati su immagini. Quali richiederebbero la classificazione e quali il rilevamento di oggetti?
 
 ### Come funziona il rilevamento di oggetti
 
-Il rilevamento di oggetti utilizza modelli di ML complessi. Questi modelli funzionano suddividendo l'immagine in più celle, quindi verificano se il centro del riquadro di delimitazione è il centro di un'immagine che corrisponde a una delle immagini utilizzate per addestrare il modello. Puoi pensarlo come una sorta di classificatore di immagini che analizza diverse parti dell'immagine per cercare corrispondenze.
+Il rilevamento di oggetti usa modelli ML complessi. Questi modelli suddividono l’immagine in più celle, poi verificano se il centro del riquadro di delimitazione corrisponde al centro di un’immagine che corrisponde a una delle immagini usate per addestrare il modello. Puoi immaginarlo come l’esecuzione di un classificatore di immagini su diverse parti dell’immagine per cercare corrispondenze.
 
-> 💁 Questa è una semplificazione drastica. Esistono molte tecniche per il rilevamento di oggetti, e puoi leggere di più su di esse nella [pagina sul rilevamento di oggetti su Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Questa è una semplificazione estrema. Esistono molte tecniche per il rilevamento di oggetti; puoi approfondire alla [pagina sul rilevamento di oggetti di Wikipedia](https://wikipedia.org/wiki/Object_detection).
 
-Esistono diversi modelli che possono eseguire il rilevamento di oggetti. Un modello particolarmente famoso è [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), che è incredibilmente veloce e può rilevare 20 diverse classi di oggetti, come persone, cani, bottiglie e automobili.
+Esistono diversi modelli in grado di rilevare oggetti. Uno dei modelli più famosi è [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), incredibilmente veloce e in grado di rilevare 20 classi di oggetti diverse, come persone, cani, bottiglie e automobili.
 
-✅ Leggi di più sul modello YOLO su [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Approfondisci il modello YOLO su [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-I modelli di rilevamento di oggetti possono essere riaddestrati utilizzando il transfer learning per rilevare oggetti personalizzati.
+I modelli di rilevamento di oggetti possono essere riaddestrati usando l’apprendimento per trasferimento per rilevare oggetti personalizzati.
 
-## Utilizzare il rilevamento di oggetti nel retail
+## Usare il rilevamento di oggetti nel commercio al dettaglio
 
-Il rilevamento di oggetti ha molteplici utilizzi nel settore retail. Alcuni includono:
+Il rilevamento di oggetti ha molte applicazioni nel commercio al dettaglio. Eccone alcune:
 
-* **Controllo e conteggio delle scorte** - riconoscere quando le scorte sono basse sugli scaffali. Se le scorte sono troppo basse, possono essere inviate notifiche al personale o ai robot per rifornire gli scaffali.
-* **Rilevamento delle mascherine** - nei negozi con politiche sulle mascherine durante eventi di salute pubblica, il rilevamento di oggetti può riconoscere persone con mascherine e senza.
-* **Fatturazione automatizzata** - rilevare gli articoli prelevati dagli scaffali nei negozi automatizzati e fatturare i clienti in modo appropriato.
-* **Rilevamento di pericoli** - riconoscere oggetti rotti sul pavimento o liquidi versati, avvisando le squadre di pulizia.
+* **Controllo e conteggio delle scorte** - riconoscere quando le scorte sugli scaffali sono insufficienti. Se le scorte sono troppo basse, è possibile inviare notifiche al personale o ai robot per rifornire gli scaffali.
+* **Rilevamento delle mascherine** - nei negozi in cui è obbligatorio indossare la mascherina durante le emergenze sanitarie, il rilevamento di oggetti può riconoscere chi la indossa e chi no.
+* **Fatturazione automatizzata** - rilevare gli articoli prelevati dagli scaffali nei negozi automatizzati e addebitare ai clienti l’importo appropriato.
+* **Rilevamento dei pericoli** - riconoscere gli articoli rotti sul pavimento o i liquidi versati e avvisare il personale addetto alle pulizie.
 
-✅ Fai una ricerca: Quali sono altri casi d'uso per il rilevamento di oggetti nel retail?
+✅ Fai una ricerca: quali altri casi d’uso ci sono per il rilevamento di oggetti nel commercio al dettaglio?
 
 ## Addestrare un rilevatore di oggetti
 
-Puoi addestrare un rilevatore di oggetti utilizzando Custom Vision, in modo simile a come hai addestrato un classificatore di immagini.
+Puoi addestrare un rilevatore di oggetti usando Custom Vision, in modo simile a come hai addestrato un classificatore di immagini.
 
-### Attività - creare un rilevatore di oggetti
+### Attività: creare un rilevatore di oggetti
 
-1. Crea un gruppo di risorse per questo progetto chiamato `stock-detector`.
+1. Crea un gruppo di risorse per questo progetto chiamato `stock-detector`
 
-1. Crea una risorsa di addestramento Custom Vision gratuita e una risorsa di previsione Custom Vision gratuita nel gruppo di risorse `stock-detector`. Nominale `stock-detector-training` e `stock-detector-prediction`.
+1. Crea una risorsa gratuita di training Custom Vision e una risorsa gratuita di previsione Custom Vision nel `stock-detector` gruppo di risorse. Assegna loro i nomi `stock-detector-training` e `stock-detector-prediction`.
 
-    > 💁 Puoi avere solo una risorsa di addestramento e previsione gratuita, quindi assicurati di aver eliminato il progetto dalle lezioni precedenti.
+    > 💁 Puoi avere una sola risorsa gratuita di training e una sola di previsione, quindi assicurati di aver eliminato le risorse del progetto delle lezioni precedenti.
 
-    > ⚠️ Puoi fare riferimento alle [istruzioni per creare risorse di addestramento e previsione dal progetto 4, lezione 1 se necessario](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per creare risorse di training e previsione del progetto 4, lezione 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Avvia il portale Custom Vision su [CustomVision.ai](https://customvision.ai) e accedi con l'account Microsoft che hai utilizzato per il tuo account Azure.
+1. Apri il portale Custom Vision all’indirizzo [CustomVision.ai](https://customvision.ai)e accedi con l’account Microsoft che hai usato per il tuo account Azure.
 
-1. Segui la [sezione Crea un nuovo progetto del quickstart per costruire un rilevatore di oggetti sulla documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) per creare un nuovo progetto Custom Vision. L'interfaccia utente potrebbe cambiare e questa documentazione è sempre la più aggiornata.
+1. Segui la sezione [Creare un nuovo progetto della guida rapida Creare un rilevatore di oggetti nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) per creare un nuovo progetto Custom Vision. L’interfaccia utente potrebbe cambiare; questa documentazione è sempre il riferimento più aggiornato.
 
-    Chiama il tuo progetto `stock-detector`.
+    Chiama il progetto `stock-detector`.
 
-    Quando crei il tuo progetto, assicurati di utilizzare la risorsa `stock-detector-training` che hai creato in precedenza. Usa il tipo di progetto *Object Detection* e il dominio *Products on Shelves*.
+    Quando crei il progetto, assicurati di usare la risorsa `stock-detector-training` che hai creato in precedenza. Usa il tipo di progetto *Rilevamento di oggetti* e il dominio *Prodotti sugli scaffali* .
 
-    ![Le impostazioni per il progetto Custom Vision con il nome impostato su fruit-quality-detector, nessuna descrizione, la risorsa impostata su fruit-quality-detector-training, il tipo di progetto impostato su classificazione, i tipi di classificazione impostati su multi class e i domini impostati su food](../../../../../translated_images/it/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Impostazioni del progetto Custom Vision con il nome fruit-quality-detector, senza descrizione, la risorsa fruit-quality-detector-training, il tipo di progetto impostato su classificazione, il tipo di classificazione impostato su multiclasse e il dominio impostato su alimenti](../../../../../translated_images/it/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Il dominio "Products on Shelves" è specificamente mirato al rilevamento di scorte sugli scaffali dei negozi. Leggi di più sui diversi domini nella [documentazione Seleziona un dominio su Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Il dominio dei prodotti sugli scaffali è specificamente pensato per rilevare le scorte sugli scaffali dei negozi. Scopri di più sui diversi domini nella documentazione [Selezionare un dominio nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Prenditi del tempo per esplorare l'interfaccia utente di Custom Vision per il tuo rilevatore di oggetti.
+✅ Dedica un po’ di tempo a esplorare l’interfaccia utente di Custom Vision per il rilevatore di oggetti.
 
-### Attività - addestrare il tuo rilevatore di oggetti
+### Attività: addestrare il rilevatore di oggetti
 
-Per addestrare il tuo modello avrai bisogno di un set di immagini contenenti gli oggetti che vuoi rilevare.
+Per addestrare il modello, ti servirà un insieme di immagini che contengano gli oggetti che vuoi rilevare.
 
-1. Raccogli immagini che contengano l'oggetto da rilevare. Avrai bisogno di almeno 15 immagini contenenti ciascun oggetto da rilevare da una varietà di angolazioni diverse e in condizioni di illuminazione diverse, ma più immagini hai, meglio è. Questo rilevatore di oggetti utilizza il dominio *Products on Shelves*, quindi cerca di posizionare gli oggetti come se fossero su uno scaffale di un negozio. Avrai anche bisogno di alcune immagini per testare il modello. Se stai rilevando più di un oggetto, vorrai alcune immagini di test che contengano tutti gli oggetti.
+1. Raccogli immagini che contengano l’oggetto da rilevare. Ti servono almeno 15 immagini per ogni oggetto da rilevare, scattate da angolazioni diverse e in condizioni di illuminazione differenti; più immagini raccogli, meglio è. Questo rilevatore di oggetti usa il dominio *Prodotti sugli scaffali* , quindi cerca di disporre gli oggetti come se fossero su uno scaffale di un negozio. Ti serviranno anche alcune immagini per testare il modello. Se rilevi più di un oggetto, includi nelle immagini di test tutti gli oggetti.
 
-    > 💁 Le immagini con più oggetti diversi contano per il minimo di 15 immagini per tutti gli oggetti nell'immagine.
+    > 💁 Le immagini con più oggetti diversi contano per il minimo di 15 immagini per ciascun oggetto raffigurato.
 
-    Le tue immagini dovrebbero essere png o jpeg, più piccole di 6MB. Se le crei con un iPhone, ad esempio, potrebbero essere immagini HEIC ad alta risoluzione, quindi dovranno essere convertite e possibilmente ridotte. Più immagini hai, meglio è, e dovresti avere un numero simile di oggetti maturi e acerbi.
+    Le immagini devono essere PNG o JPEG e avere dimensioni inferiori a 6 MB. Se, per esempio, le crei con un iPhone, potrebbero essere immagini HEIC ad alta risoluzione: dovrai convertirle e, se necessario, ridurne le dimensioni. Più immagini raccogli, meglio è; dovresti avere un numero simile di immagini di prodotti maturi e acerbi.
 
-    Il modello è progettato per prodotti sugli scaffali, quindi cerca di scattare le foto degli oggetti sugli scaffali.
+    Il modello è progettato per i prodotti sugli scaffali, quindi cerca di fotografare gli oggetti sugli scaffali.
 
-    Puoi trovare alcune immagini di esempio che puoi utilizzare nella cartella [images](../../../../../5-retail/lessons/1-train-stock-detector/images) di anacardi e concentrato di pomodoro che puoi utilizzare.
+    Puoi trovare alcune immagini di esempio da usare nella [cartella images](../../../../../5-retail/lessons/1-train-stock-detector/images) di anacardi e concentrato di pomodoro.
 
-1. Segui la [sezione Carica e tagga immagini del quickstart per costruire un rilevatore di oggetti sulla documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) per caricare le tue immagini di addestramento. Crea tag pertinenti a seconda dei tipi di oggetti che vuoi rilevare.
+1. Segui la sezione [Caricare e taggare le immagini della guida rapida Creare un rilevatore di oggetti nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) per caricare le immagini di training. Crea tag appropriati in base ai tipi di oggetti che vuoi rilevare.
 
-    ![I dialoghi di caricamento che mostrano il caricamento di immagini di banane mature e acerbe](../../../../../translated_images/it/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Finestre di dialogo di caricamento che mostrano il caricamento di immagini di banane mature e acerbe](../../../../../translated_images/it/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Quando disegni i riquadri di delimitazione per gli oggetti, tienili ben stretti intorno all'oggetto. Può richiedere del tempo per delineare tutte le immagini, ma lo strumento rileverà ciò che pensa siano i riquadri di delimitazione, rendendo il processo più veloce.
+    Quando disegni i riquadri di delimitazione degli oggetti, tracciali aderenti all’oggetto. Delimitare tutte le immagini può richiedere un po’ di tempo, ma lo strumento rileva quelli che ritiene essere i riquadri di delimitazione, velocizzando il lavoro.
 
-    ![Taggando del concentrato di pomodoro](../../../../../translated_images/it/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Taggare alcune lattine di concentrato di pomodoro](../../../../../translated_images/it/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Se hai più di 15 immagini per ciascun oggetto, puoi addestrare dopo 15 e utilizzare la funzione **Tag suggeriti**. Questo utilizzerà il modello addestrato per rilevare gli oggetti nell'immagine non taggata. Puoi quindi confermare gli oggetti rilevati o rifiutare e ridisegnare i riquadri di delimitazione. Questo può risparmiare *molto* tempo.
+    > 💁 Se hai più di 15 immagini per ogni oggetto, puoi addestrare il modello dopo averne caricate 15 e poi usare la funzionalità **Tag suggeriti** che usa il modello addestrato per rilevare gli oggetti nelle immagini senza tag. Puoi quindi confermare gli oggetti rilevati oppure rifiutarli e ridisegnare i riquadri di delimitazione. Questo può farti risparmiare *molto* tempo.
 
-1. Segui la [sezione Addestra il rilevatore del quickstart per costruire un rilevatore di oggetti sulla documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) per addestrare il rilevatore di oggetti sulle tue immagini taggate.
+1. Segui la sezione [Addestrare il rilevatore della guida rapida Creare un rilevatore di oggetti nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) per addestrare il rilevatore di oggetti sulle immagini taggate.
 
-    Ti verrà data una scelta del tipo di addestramento. Seleziona **Quick Training**.
+    Ti verrà chiesto di scegliere il tipo di training. Seleziona **Training rapido**.
 
-Il rilevatore di oggetti verrà quindi addestrato. Ci vorranno alcuni minuti per completare l'addestramento.
+Il rilevatore di oggetti verrà quindi addestrato. Il training richiederà alcuni minuti.
 
-## Testare il tuo rilevatore di oggetti
+## Testare il rilevatore di oggetti
 
-Una volta che il tuo rilevatore di oggetti è stato addestrato, puoi testarlo fornendogli nuove immagini per rilevare gli oggetti.
+Una volta addestrato, puoi testare il rilevatore di oggetti fornendogli nuove immagini in cui rilevare gli oggetti.
 
-### Attività - testare il tuo rilevatore di oggetti
+### Attività: testare il rilevatore di oggetti
 
-1. Usa il pulsante **Quick Test** per caricare immagini di test e verificare che gli oggetti siano rilevati. Usa le immagini di test che hai creato in precedenza, non quelle utilizzate per l'addestramento.
+1. Usa il pulsante **Test rapido** per caricare le immagini di test e verificare che gli oggetti vengano rilevati. Usa le immagini di test create in precedenza, non quelle usate per il training.
 
-    ![3 lattine di concentrato di pomodoro rilevate con probabilità del 38%, 35.5% e 34.6%](../../../../../translated_images/it/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 lattine di concentrato di pomodoro rilevate con probabilità del 38%, 35,5% e 34,6%](../../../../../translated_images/it/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Prova tutte le immagini di test a tua disposizione e osserva le probabilità.
+1. Prova tutte le immagini di test che hai a disposizione e osserva le probabilità.
 
-## Riaddestrare il tuo rilevatore di oggetti
+## Riaddestrare il rilevatore di oggetti
 
-Quando testi il tuo rilevatore di oggetti, potrebbe non fornire i risultati che ti aspetti, proprio come con i classificatori di immagini nel progetto precedente. Puoi migliorare il tuo rilevatore di oggetti riaddestrandolo con immagini che ha sbagliato.
+Quando testi il rilevatore di oggetti, potrebbe non fornire i risultati che ti aspetti, proprio come accadeva con i classificatori di immagini nel progetto precedente. Puoi migliorarlo riaddestrandolo con le immagini che classifica in modo errato.
 
-Ogni volta che fai una previsione utilizzando l'opzione di test rapido, l'immagine e i risultati vengono memorizzati. Puoi utilizzare queste immagini per riaddestrare il tuo modello.
+Ogni volta che fai una previsione usando l’opzione Test rapido, l’immagine e i risultati vengono salvati. Puoi usare queste immagini per riaddestrare il modello.
 
-1. Usa la scheda **Predictions** per individuare le immagini che hai utilizzato per il test.
+1. Usa la scheda **Previsioni** per trovare le immagini che hai usato per i test
 
-1. Conferma eventuali rilevamenti accurati, elimina quelli errati e aggiungi eventuali oggetti mancanti.
+1. Conferma i rilevamenti corretti, elimina quelli errati e aggiungi gli oggetti mancanti.
 
-1. Riaddestra e ritesta il modello.
+1. Riaddestra e testa di nuovo il modello.
 
 ---
 
 ## 🚀 Sfida
 
-Cosa accadrebbe se utilizzassi il rilevatore di oggetti con articoli dall'aspetto simile, come lattine della stessa marca di concentrato di pomodoro e pomodori a pezzi?
+Cosa succederebbe se usassi il rilevatore di oggetti con articoli dall’aspetto simile, come lattine della stessa marca di concentrato di pomodoro e di pomodori tritati?
 
-Se hai articoli dall'aspetto simile, testalo aggiungendo immagini di questi al tuo rilevatore di oggetti.
+Se hai articoli dall’aspetto simile, prova ad aggiungerne le immagini al rilevatore di oggetti.
 
-## Quiz post-lezione
-[Quiz post-lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Quiz dopo la lezione
 
-## Revisione e Studio Autonomo
+[Quiz dopo la lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Quando hai addestrato il tuo rilevatore di oggetti, avrai visto valori come *Precision*, *Recall* e *mAP* che valutano il modello creato. Approfondisci cosa significano questi valori utilizzando [la sezione Valutare il rilevatore della guida rapida per creare un rilevatore di oggetti nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Leggi di più sul rilevamento di oggetti nella [pagina sul rilevamento di oggetti su Wikipedia](https://wikipedia.org/wiki/Object_detection)
+## Ripasso e studio autonomo
+
+* Durante l’addestramento del rilevatore di oggetti avrai visto i valori di *Precision*, *Recall*, e *mAP* che valutano il modello creato. Approfondisci il significato di questi valori consultando la sezione [Valutare il rilevatore della guida rapida Creare un rilevatore di oggetti nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Scopri di più sul rilevamento di oggetti nella [pagina sul rilevamento di oggetti di Wikipedia](https://wikipedia.org/wiki/Object_detection)
 
 ## Compito
 
-[Confronta i domini](assignment.md)
+[Confrontare i domini](assignment.md)
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

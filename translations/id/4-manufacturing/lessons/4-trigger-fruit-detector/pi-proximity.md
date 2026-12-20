@@ -1,54 +1,54 @@
-# Deteksi Kedekatan - Raspberry Pi
+# Deteksi kedekatan - Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan menambahkan sensor kedekatan ke Raspberry Pi Anda, dan membaca jarak darinya.
+Pada bagian pelajaran ini, Anda akan menambahkan sensor kedekatan ke Raspberry Pi dan membaca jarak darinya.
 
-## Perangkat Keras
+## Perangkat keras
 
-Raspberry Pi membutuhkan sensor kedekatan.
+Raspberry Pi memerlukan sensor kedekatan.
 
-Sensor yang akan Anda gunakan adalah [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Sensor ini menggunakan modul pengukuran laser untuk mendeteksi jarak. Sensor ini memiliki jangkauan 10mm hingga 2000mm (1cm - 2m), dan akan melaporkan nilai dalam rentang tersebut dengan cukup akurat, dengan jarak di atas 1000mm dilaporkan sebagai 8109mm.
+Sensor yang akan Anda gunakan adalah [sensor jarak Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Sensor ini menggunakan modul pengukur jarak laser untuk mendeteksi jarak. Sensor ini memiliki jangkauan 10 mm hingga 2000 mm (1 cm - 2 m), dan akan melaporkan nilai dalam rentang tersebut dengan cukup akurat, dengan jarak di atas 1000 mm dilaporkan sebagai 8109 mm.
 
-Pengukur jarak laser berada di bagian belakang sensor, sisi yang berlawanan dengan soket Grove.
+Pengukur jarak laser berada di bagian belakang sensor, di sisi yang berlawanan dengan soket Grove.
 
-Ini adalah sensor I²C.
+Ini adalah sensor I<sup>2</sup>C.
 
-### Hubungkan Sensor Time of Flight
+### Sambungkan sensor time-of-flight
 
-Sensor Grove time of flight dapat dihubungkan ke Raspberry Pi.
+Sensor time-of-flight Grove dapat disambungkan ke Raspberry Pi.
 
-#### Tugas - Hubungkan Sensor Time of Flight
+#### Tugas - sambungkan sensor time-of-flight
 
-Hubungkan sensor time of flight.
+Sambungkan sensor time-of-flight.
 
-![Sensor time of flight Grove](../../../../../translated_images/id/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Sensor time-of-flight Grove](../../../../../translated_images/id/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Masukkan salah satu ujung kabel Grove ke soket pada sensor time of flight. Kabel hanya dapat masuk dengan satu arah.
+1. Masukkan salah satu ujung kabel Grove ke soket pada sensor time-of-flight. Kabel hanya dapat dimasukkan dengan satu arah.
 
-1. Dengan Raspberry Pi dalam keadaan mati, hubungkan ujung lain kabel Grove ke salah satu soket I²C yang ditandai **I²C** pada Grove Base hat yang terpasang pada Pi. Soket ini berada di baris bawah, di ujung yang berlawanan dengan pin GPIO dan di sebelah slot kabel kamera.
+1. Saat Raspberry Pi dimatikan, sambungkan ujung kabel Grove yang lain ke salah satu soket I<sup>2</sup>C yang bertanda **I<sup>2</sup>C** pada Grove Base hat yang terpasang pada Pi. Soket ini berada di baris bawah, di sisi yang berlawanan dengan pin GPI dan di sebelah slot kabel kamera.
 
-![Sensor time of flight Grove terhubung ke soket I²C](../../../../../translated_images/id/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Sensor time-of-flight Grove yang tersambung ke soket I²C](../../../../../translated_images/id/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Program Sensor Time of Flight
+## Program sensor time-of-flight
 
-Raspberry Pi sekarang dapat diprogram untuk menggunakan sensor time of flight yang terpasang.
+Raspberry Pi kini dapat diprogram untuk menggunakan sensor time-of-flight yang terpasang.
 
-### Tugas - Program Sensor Time of Flight
+### Tugas - program sensor time-of-flight
 
-Program perangkatnya.
+Program perangkat.
 
-1. Nyalakan Pi dan tunggu hingga selesai booting.
+1. Nyalakan Pi dan tunggu hingga proses boot selesai.
 
-1. Buka kode `fruit-quality-detector` di VS Code, baik langsung di Pi, atau sambungkan melalui ekstensi Remote SSH.
+1. Buka `fruit-quality-detector` kode di VS Code, baik langsung di Pi maupun dengan menyambungkan melalui ekstensi Remote SSH.
 
-1. Instal paket Pip rpi-vl53l0x, sebuah paket Python yang berinteraksi dengan sensor jarak time-of-flight VL53L0X. Instal menggunakan perintah pip berikut:
+1. Instal paket Pip rpi-vl53l0x, paket Python yang berinteraksi dengan sensor jarak time-of-flight VL53L0X. Instal paket ini menggunakan perintah pip berikut
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Buat file baru dalam proyek ini bernama `distance-sensor.py`.
+1. Buat file baru di proyek ini dengan nama `distance-sensor.py`.
 
-    > 💁 Cara mudah untuk mensimulasikan beberapa perangkat IoT adalah dengan membuat masing-masing di file Python yang berbeda, lalu menjalankannya secara bersamaan.
+    > 💁 Cara mudah untuk menyimulasikan beberapa perangkat IoT adalah membuat file Python terpisah untuk setiap perangkat, lalu menjalankannya secara bersamaan.
 
 1. Tambahkan kode berikut ke file ini:
 
@@ -59,7 +59,7 @@ Program perangkatnya.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Kode ini mengimpor pustaka Grove I²C bus, dan pustaka sensor untuk perangkat keras inti yang ada di dalam sensor Grove time of flight.
+    Ini mengimpor pustaka bus I<sup>2</sup>C Grove dan pustaka sensor untuk perangkat keras sensor inti yang terpasang pada sensor time-of-flight Grove.
 
 1. Di bawah ini, tambahkan kode berikut untuk mengakses sensor:
 
@@ -68,9 +68,9 @@ Program perangkatnya.
     distance_sensor.begin()    
     ```
 
-    Kode ini mendeklarasikan sensor jarak menggunakan Grove I²C bus, lalu memulai sensor.
+    Kode ini mendeklarasikan sensor jarak menggunakan bus I<sup>2</sup>C Grove, lalu memulai sensor.
 
-1. Terakhir, tambahkan loop tak terbatas untuk membaca jarak:
+1. Terakhir, tambahkan loop tanpa akhir untuk membaca jarak:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Program perangkatnya.
         time.sleep(1)
     ```
 
-    Kode ini menunggu nilai siap untuk dibaca dari sensor, lalu mencetaknya ke konsol.
+    Kode ini menunggu hingga nilai siap dibaca dari sensor, lalu mencetaknya ke konsol.
 
 1. Jalankan kode ini.
 
-    > 💁 Jangan lupa file ini bernama `distance-sensor.py`! Pastikan untuk menjalankannya melalui Python, bukan `app.py`.
+    > 💁 Jangan lupa, nama file ini adalah `distance-sensor.py`! Pastikan untuk menjalankannya melalui Python, bukan `app.py`.
 
-1. Anda akan melihat pengukuran jarak muncul di konsol. Posisikan objek di dekat sensor dan Anda akan melihat pengukuran jarak:
+1. Anda akan melihat pengukuran jarak muncul di konsol. Letakkan objek di dekat sensor dan Anda akan melihat pengukuran jaraknya:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -97,13 +97,15 @@ Program perangkatnya.
 
     Pengukur jarak berada di bagian belakang sensor, jadi pastikan Anda menggunakan sisi yang benar saat mengukur jarak.
 
-    ![Pengukur jarak di bagian belakang sensor time of flight mengarah ke pisang](../../../../../translated_images/id/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/id/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Anda dapat menemukan kode ini di folder [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi).
+> 💁 Anda dapat menemukan kode ini di folder [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) .
 
 😀 Program sensor kedekatan Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Teksti kõneks - Wio Terminal
+# Kõnesüntees – Wio Terminal
 
-Selles õppetunni osas muudad teksti kõneks, et pakkuda suulist tagasisidet.
+Selles õppetunni osas teisendad teksti kõneks, et anda suulist tagasisidet.
 
-## Teksti kõneks
+## Teksti kõneks teisendamine
 
-Kõneteenuste SDK, mida kasutasid eelmises õppetunnis kõne teksti muundamiseks, saab kasutada ka teksti kõneks muundamiseks.
+Kõneteenuste SDK-d, mida kasutasid eelmises õppetunnis kõne tekstiks teisendamiseks, saab kasutada ka teksti kõneks teisendamiseks.
 
 ## Häälte loendi hankimine
 
-Kõne taotlemisel tuleb määrata hääl, mida kasutada, kuna kõnet saab genereerida mitmesuguste erinevate häälte abil. Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saab hankida loendi iga keele toetatud häältest. Siin tulevad mängu mikroprotsessorite piirangud - kõneteenuste poolt toetatud häälte loendi päring tagastab JSON-dokumendi, mille suurus on üle 77KB, mis on Wio Terminali jaoks liiga suur, et seda töödelda. Kirjutamise ajal sisaldab täielik loend 215 häält, millest igaüks on määratletud JSON-dokumendiga, näiteks järgmine:
+Kõne taotlemisel tuleb määrata kasutatav hääl, sest kõnet saab luua paljude erinevate häältega. Iga keel toetab mitut erinevat häält ning iga keele toetatud häälte loendi saab kõneteenuste SDK-st. Siin ilmnevad mikrokontrollerite piirangud – kõne tekstiks teisendamise teenuste toetatud häälte loendi päring annab üle 77 KB suuruse JSON-dokumendi, mis on Wio Terminali jaoks töötlemiseks liiga suur. Kirjutamise ajal sisaldas täielik loend 215 häält, millest igaüht kirjeldab järgmise sarnane JSON-dokument:
 
 ```json
 {
@@ -33,32 +33,32 @@ Kõne taotlemisel tuleb määrata hääl, mida kasutada, kuna kõnet saab genere
 }
 ```
 
-See JSON on **Aria** hääle jaoks, millel on mitu hääle stiili. Teksti kõneks muundamisel on vaja ainult lühinime, `en-US-AriaNeural`.
+See JSON kirjeldab häält **Aria** , millel on mitu kõnestiili. Teksti kõneks teisendamisel on vaja ainult lühinime, `en-US-AriaNeural`.
 
-Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb kirjutada serverivaba kood, et hankida kasutatava keele häälte loend ja kutsuda seda Wio Terminalist. Kood võib seejärel valida sobiva hääle loendist, näiteks esimese leitud hääle.
+Selle asemel et kogu loend mikrokontrollerisse alla laadida ja seal dekodeerida, pead kirjutama serverita koodi, mis hangib kasutatava keele häälte loendi, ning kutsuma seda Wio Terminalist. Seejärel saab sinu kood loendist sobiva hääle valida, näiteks esimese leitud hääle.
 
-### Ülesanne - loo serverivaba funktsioon häälte loendi hankimiseks
+### Ülesanne – loo serverita funktsioon häälte loendi hankimiseks
 
-1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalne keskkond on aktiveeritud. Kui ei, sulge ja loo terminal uuesti.
+1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalkeskkond on aktiveeritud. Kui see pole nii, sulge terminal ja loo see uuesti.
 
-1. Ava `local.settings.json` fail ja lisa kõneteenuste API võtme ja asukoha seaded:
+1. Ava `local.settings.json` fail ja lisa sinna kõne API-võtme ning asukoha seaded:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Asenda `<key>` oma kõneteenuste ressursi API võtmega. Asenda `<location>` asukohaga, mida kasutasid kõneteenuste ressursi loomisel.
+    Asenda `<key>` oma kõneteenuse ressursi API-võtmega. Asenda `<location>` asukohaga, mida kasutasid kõneteenuse ressursi loomisel.
 
-1. Lisa sellele rakendusele uus HTTP trigger nimega `get-voices`, kasutades järgmist käsku VS Code'i terminalis funktsioonirakenduse projekti juurkataloogis:
+1. Lisa sellesse rakendusse uus HTTP-päästik nimega `get-voices` kasutades funktsioonirakenduse projekti juurkaustas VS Code'i terminalis järgmist käsku:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    See loob HTTP triggeri nimega `get-voices`.
+    See loob HTTP-päästiku nimega `get-voices`.
 
-1. Asenda `get-voices` kausta `__init__.py` faili sisu järgmisega:
+1. Asenda `__init__.py` faili sisu kaustas `get-voices` järgmisega:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    See kood teeb HTTP päringu häälte loendi hankimiseks. Häälte loend on suur JSON-plokk, mis sisaldab hääli kõigi keelte jaoks, seega filtreeritakse välja hääled keele jaoks, mis on päringu kehas määratud, ja lühinimi eraldatakse ning tagastatakse JSON-loendina. Lühinimi on väärtus, mida on vaja teksti kõneks muundamiseks, seega tagastatakse ainult see väärtus.
+    See kood saadab lõpp-punkti päringu häälte hankimiseks. Häälte loend on suur JSON-andmeplokk, mis sisaldab kõigi keelte hääli, seega filtreeritakse välja päringu sisus edastatud keele hääled ning eraldatakse lühinimi, mis tagastatakse JSON-loendina. Lühinimi on teksti kõneks teisendamiseks vajalik väärtus, seega tagastatakse ainult see väärtus.
 
-    > 💁 Filtrit saab vajadusel muuta, et valida ainult soovitud hääled.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    See vähendab andmete suurust 77KB-st (kirjutamise ajal) palju väiksemaks JSON-dokumendiks. Näiteks USA häälte puhul on see 408 baiti.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Käivita oma funktsioonirakendus lokaalselt. Seda saab seejärel testida tööriistaga nagu curl samamoodi nagu testisid `text-to-timer` HTTP triggerit. Veendu, et edastad oma keele JSON-kehana:
+1. Käivita funktsioonirakendus kohalikult. Seejärel saad seda kutsuda näiteks curl-tööriistaga samamoodi, nagu testisid oma `text-to-timer` HTTP-päästikut. Lisa kindlasti keele nimi JSON-sisuna:
 
     ```json
     {
@@ -103,25 +103,25 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     }
     ```
 
-    Asenda `<language>` oma keelega, näiteks `en-GB` või `zh-CN`.
+    Asenda `<language>` oma keelega, näiteks `en-GB`või `zh-CN`.
 
-> 💁 Selle koodi leiad [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) kaustast.
+> 💁 Selle koodi leiad kaustast [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Ülesanne - hääle hankimine Wio Terminalist
+### Ülesanne – hangi hääl Wio Terminali kaudu
 
-1. Ava `smart-timer` projekt VS Code'is, kui see pole juba avatud.
+1. Ava `smart-timer` projekt VS Code'is, kui see pole veel avatud.
 
-1. Ava `config.h` päisefail ja lisa oma funktsioonirakenduse URL:
+1. Ava `config.h` päisefail ja lisa sinna oma funktsioonirakenduse URL:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Asenda `<URL>` oma funktsioonirakenduse `get-voices` HTTP triggeri URL-iga. See on sama, mis `TEXT_TO_TIMER_FUNCTION_URL` väärtus, välja arvatud funktsiooni nimi, mis on `get-voices` asemel `text-to-timer`.
+    Asenda `<URL>` oma `get-voices` HTTP-päästiku URL-iga funktsioonirakenduses. See on sama, mis väärtus `TEXT_TO_TIMER_FUNCTION_URL`, kuid funktsiooni nimi on `get-voices` asemel `text-to-timer`.
 
-1. Loo `src` kausta uus fail nimega `text_to_speech.h`. Seda kasutatakse klassi määratlemiseks, mis muundab teksti kõneks.
+1. Loo kausta `src` uus fail nimega `text_to_speech.h`. Seda kasutatakse klassi määratlemiseks, mis teisendab teksti kõneks.
 
-1. Lisa uue `text_to_speech.h` faili ülaossa järgmised include-direktiivid:
+1. Lisa uue `text_to_speech.h` faili algusesse järgmised include-direktiivid:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     #include "speech_to_text.h"
     ```
 
-1. Lisa sellele kood, et deklareerida `TextToSpeech` klass, koos instantsiga, mida saab kasutada ülejäänud rakenduses:
+1. Lisa selle alla järgmine kood, et deklareerida `TextToSpeech` klass koos eksemplariga, mida saab kasutada rakenduse ülejäänud osas:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     TextToSpeech textToSpeech;
     ```
 
-1. Funktsioonirakenduse kutsumiseks tuleb deklareerida WiFi klient. Lisa see klassi `private` sektsiooni:
+1. Funktsioonirakenduse kutsumiseks tuleb deklareerida WiFi klient. Lisa klassi `private` jaotisse järgmine:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `private` sektsiooni lisa väli valitud hääle jaoks:
+1. Jaotisse `private` lisa valitud hääle väli:
 
     ```cpp
     String _voice;
     ```
 
-1. `public` sektsiooni lisa `init` funktsioon, mis hangib esimese hääle:
+1. Jaotisse `public` lisa `init` funktsioon, mis hangib esimese hääle:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     }
     ```
 
-1. Häälte hankimiseks tuleb funktsioonirakendusele saata JSON-dokument keelega. Lisa järgmine kood `init` funktsiooni, et luua see JSON-dokument:
+1. Häälte hankimiseks tuleb funktsioonirakendusele saata keelt sisaldav JSON-dokument. Lisa järgmine kood `init` funktsiooni, et see JSON-dokument luua:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     serializeJson(doc, body);
     ```
 
-1. Seejärel loo `HTTPClient` ja kasuta seda funktsioonirakenduse kutsumiseks, postitades JSON-dokumendi:
+1. Järgmiseks loo `HTTPClient`ja kasuta seda funktsioonirakenduse kutsumiseks ning häälte hankimiseks, edastades POST-päringuga JSON-dokumendi:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Lisa sellele kood, et kontrollida vastusekoodi, ja kui see on 200 (õnnestumine), eralda häälte loend, hankides loendist esimese:
+1. Lisa selle alla kood vastusekoodi kontrollimiseks ning juhul, kui see on 200 ((edukas)), häälte loendi eraldamiseks ja loendist esimese hääle hankimiseks:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     }
     ```
 
-1. Pärast seda lõpeta HTTP kliendi ühendus:
+1. Seejärel lõpeta HTTP-kliendi ühendus:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Ava `main.cpp` fail ja lisa ülaossa järgmine include-direktiiv, et lisada see uus päisefail:
+1. Ava `main.cpp` fail ja lisa selle algusesse järgmine include-direktiiv, et lisada uus päisefail:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. `setup` funktsioonis, `speechToText.init();` kõne all, lisa järgmine, et algatada `TextToSpeech` klass:
+1. Funktsiooni `setup` alla, pärast kutset `speechToText.init();`, lisa järgmine kood `TextToSpeech` klassi lähtestamiseks:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Koosta see kood, laadi see üles oma Wio Terminali ja testi seda läbi seeriamonitori. Veendu, et sinu funktsioonirakendus töötab.
+1. Koosta see kood, laadi see oma Wio Terminali üles ja testi jadamonitori kaudu. Veendu, et funktsioonirakendus töötab.
 
-    Näed funktsioonirakendusest tagastatud häälte loendit koos valitud häälega.
+    Näed funktsioonirakendusest tagastatud saadaolevate häälte loendit ja valitud häält.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Selle asemel, et mikroprotsessoril kogu loend alla laadida ja dekodeerida, tuleb
     Ready.
     ```
 
-## Teksti muundamine kõneks
+## Teksti kõneks teisendamine
 
-Kui sul on hääl, mida kasutada, saab seda kasutada teksti kõneks muundamiseks. Samad mälupiirangud, mis kehtivad häälte puhul, kehtivad ka kõne teksti muundamisel, seega tuleb kõne salvestada SD-kaardile, et seda saaks ReSpeakeri kaudu esitada.
+Kui sul on kasutatav hääl olemas, saab seda kasutada teksti kõneks teisendamiseks. Häälte puhul esinevad samad mälupiirangud ka kõne tekstiks teisendamisel, seega tuleb kõne salvestada SD-kaardile, et seda saaks hiljem ReSpeakeri kaudu esitada.
 
-> 💁 Selle projekti varasemates õppetundides kasutasid mikrofoni kaudu salvestatud kõne salvestamiseks välkmälu. Selles õppetunnis kasutatakse SD-kaarti, kuna Seeed audio teekide abil on lihtsam heli sellest esitada.
+> 💁 Selle projekti varasemates õppetundides kasutasid mikrofoniga salvestatud kõne hoidmiseks välkmälu. Selles õppetunnis kasutatakse SD-kaarti, sest Seeedi heliteekide abil on sellelt heli lihtsam esitada.
 
-Samuti tuleb arvestada teise piiranguga, mis puudutab kõneteenuse saadaval olevat helimaterjali ja Wio Terminali toetatud formaate. Erinevalt täisväärtuslikest arvutitest on mikroprotsessorite heliteegid väga piiratud toetatud heliformaatide osas. Näiteks Seeed Arduino Audio teek, mis suudab ReSpeakeri kaudu heli esitada, toetab ainult heli sagedusega 44.1KHz. Azure kõneteenused võivad pakkuda heli mitmes formaadis, kuid ükski neist ei kasuta seda sagedust, vaid ainult 8KHz, 16KHz, 24KHz ja 48KHz. See tähendab, et heli tuleb ümber proovida sagedusele 44.1KHz, mis vajaks rohkem ressursse, kui Wio Terminalil on, eriti mälu.
+Arvestada tuleb ka teise piiranguga: kõneteenuse pakutavate heliandmete ja Wio Terminali toetatavate vormingutega. Erinevalt täisväärtuslikest arvutitest võivad mikrokontrollerite heliteegid toetada vaid väga piiratud hulka helivorminguid. Näiteks Seeedi Arduino Audio teek, millega saab ReSpeakeri kaudu heli esitada, toetab ainult 44,1 kHz diskreetimissagedusega heli. Azure'i kõneteenused saavad heli pakkuda mitmes vormingus, kuid ükski neist ei kasuta seda diskreetimissagedust: toetatud on ainult 8 kHz, 16 kHz, 24 kHz ja 48 kHz. See tähendab, et heli tuleb teisendada 44,1 kHz diskreetimissagedusele, milleks on vaja rohkem ressursse, kui Wio Terminalil on, eriti mälu.
 
-Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serverivaba koodi, eriti kui andmed pärinevad veebikõnest. Wio Terminal saab kutsuda serverivaba funktsiooni, edastades teksti, mida muundada, ja serverivaba funktsioon saab nii kõneteenust kutsuda teksti kõneks muundamiseks kui ka heli ümber proovida vajalikule sagedusele. Seejärel saab see tagastada heli vormis, mida Wio Terminal vajab, et seda SD-kaardile salvestada ja ReSpeakeri kaudu esitada.
+Selliste andmete töötlemiseks on sageli parem kasutada serverita koodi, eriti kui andmed pärinevad veebipäringust. Wio Terminal saab kutsuda serverita funktsiooni ja edastada teisendatava teksti. Serverita funktsioon saab seejärel nii kutsuda kõneteenust teksti kõneks teisendamiseks kui ka heli vajalikule diskreetimissagedusele ümber diskreetida. Seejärel saab funktsioon tagastada heli vormingus, mida Wio Terminal vajab selle SD-kaardile salvestamiseks ja ReSpeakeri kaudu esitamiseks.
 
-### Ülesanne - loo serverivaba funktsioon teksti kõneks muundamiseks
+### Ülesanne – loo serverita funktsioon teksti kõneks teisendamiseks
 
-1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalne keskkond on aktiveeritud. Kui ei, sulge ja loo terminal uuesti.
+1. Ava oma `smart-timer-trigger` projekt VS Code'is ja ava terminal, veendudes, et virtuaalkeskkond on aktiveeritud. Kui see pole nii, sulge terminal ja loo see uuesti.
 
-1. Lisa sellele rakendusele uus HTTP trigger nimega `text-to-speech`, kasutades järgmist käsku VS Code'i terminalis funktsioonirakenduse projekti juurkataloogis:
+1. Lisa sellesse rakendusse uus HTTP-päästik nimega `text-to-speech` kasutades funktsioonirakenduse projekti juurkaustas VS Code'i terminalis järgmist käsku:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    See loob HTTP triggeri nimega `text-to-speech`.
+    See loob HTTP-päästiku nimega `text-to-speech`.
 
-1. [librosa](https://librosa.org) Pip pakett sisaldab funktsioone heli ümberproovimiseks, seega lisa see `requirements.txt` faili:
+1. Paketis [librosa](https://librosa.org) on funktsioonid heli ümber diskreetimiseks, seega lisa see `requirements.txt` faili:
 
     ```sh
     librosa
     ```
 
-    Kui see on lisatud, installi Pip paketid, kasutades järgmist käsku VS Code'i terminalis:
+    Pärast selle lisamist installi Pipi paketid järgmise käsuga VS Code'i terminalis:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Kui kasutad Linuxi, sealhulgas Raspberry Pi OS-i, võib olla vajalik installida `libsndfile` järgmise käsuga:
+    > ⚠️ Kui kasutad Linuxit, sealhulgas Raspberry Pi OS-i, võib olla vaja installida `libsndfile` järgmise käsuga:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Teksti kõneks muundamiseks ei saa kasutada kõneteenuste API võtit otse, selle asemel tuleb taotleda juurdepääsuluba, kasutades API võtit juurdepääsuloa taotluse autentimiseks. Ava `text-to-speech` kausta `__init__.py` fail ja asenda kogu selle sisu järgmisega:
+1. Teksti kõneks teisendamiseks ei saa kõne API-võtit otse kasutada. Selle asemel tuleb taotleda pääsutõendit, autentides pääsutõendi päringu API-võtmega. Ava fail `__init__.py` kaustast `text-to-speech` ja asenda kogu selle sisu järgmisega:
 
     ```python
     import io
@@ -313,9 +313,9 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
         return str(response.text)
     ```
 
-    See määratleb konstandid asukoha ja kõnevõtme jaoks, mis loetakse seadistustest. Seejärel määratleb `get_access_token` funktsiooni, mis hangib juurdepääsuloa kõneteenuse jaoks.
+    See määratleb asukoha ja kõnevõtme konstandid, mille väärtused loetakse seadetest. Seejärel määratleb see `get_access_token` funktsiooni, mis hangib kõneteenuse pääsutõendi.
 
-1. Lisa sellele koodile järgmine:
+1. Lisa selle koodi alla järgmine:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    See määratleb HTTP triggeri, mis muundab teksti kõneks. See eraldab JSON-kehast teksti, keele ja hääle, koostab SSML-i kõne taotlemiseks, seejärel kutsub vastavat REST API-d, autentides juurdepääsuloa abil. See REST API kõne tagastab heli kodeeritud 16-bitise, 48KHz mono WAV-failina, mida määratleb `playback_format` väärtus, mis saadetakse REST API kõnesse.
+    See määratleb HTTP-päästiku, mis teisendab teksti kõneks. See eraldab päringule lisatud JSON-sisust teisendatava teksti, keele ja hääle, koostab kõne taotlemiseks SSML-i ning kutsub seejärel vastavat REST API-t, kasutades autentimiseks pääsutõendit. See REST API päring tagastab heli 16-bitise, 48 kHz mono WAV-failina, mida määratleb väärtus `playback_format`, mis edastatakse REST API päringule.
 
-    Seejärel proovib `librosa` heli ümber sageduselt 48KHz sagedusele 44.1KHz, seejärel salvestatakse see heli binaarsesse puhvrisse, mis seejärel tagastatakse.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Käivita oma funktsioonirakendus lokaalselt või juuruta see pilve. Seda saab seejärel testida tööriistaga nagu curl samamoodi nagu testisid `text-to-timer` HTTP triggerit. Veendu, et edastad keele, hääle ja teksti JSON-kehana:
+1. Käivita funktsioonirakendus kohalikult või juuruta see pilve. Seejärel saad seda kutsuda näiteks curl-tööriistaga samamoodi, nagu testisid oma `text-to-timer` HTTP-päästikut. Lisa kindlasti keel, hääl ja tekst JSON-sisuna:
 
     ```json
     {
@@ -366,9 +366,9 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
     }
     ```
 
-    Asenda `<language>` oma keelega, näiteks `en-GB` või `zh-CN`. Asenda `<voice>` häälega, mida soovid kasutada. Asenda `<text>` tekstiga, mida soovid kõneks muundada. Saad väljundi salvestada faili ja esitada seda mis tahes helimängijaga, mis suudab esitada WAV-faile.
+    Asenda `<language>` oma keelega, näiteks `en-GB`või `zh-CN`. Asenda `<voice>` häälega, mida soovid kasutada. Asenda `<text>` tekstiga, mida soovid kõneks teisendada. Saad väljundi faili salvestada ja esitada mis tahes helipleieriga, mis suudab WAV-faile esitada.
 
-    Näiteks, et muundada "Hello" kõneks, kasutades USA inglise keelt Jenny Neural häälega, kui funktsioonirakendus töötab lokaalselt, saad kasutada järgmist curl käsku:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
          }'
     ```
 
-    See salvestab heli `hello.wav` faili praeguses kataloogis.
+    See salvestab heli faili `hello.wav` praeguses kaustas.
 
-> 💁 Selle koodi leiad [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) kaustast.
+> 💁 Selle koodi leiad kaustast [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Ülesanne - kõne hankimine Wio Terminalist
+### Ülesanne – hangi kõne Wio Terminali kaudu
 
-1. Ava `smart-timer` projekt VS Code'is, kui see pole juba avatud.
+1. Ava `smart-timer` projekt VS Code'is, kui see pole veel avatud.
 
-1. Ava `config.h` päisefail ja lisa oma funktsioonirakenduse URL:
+1. Ava `config.h` päisefail ja lisa sinna oma funktsioonirakenduse URL:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Asenda `<URL>` oma funktsioonirakenduse `text-to-speech` HTTP triggeri URL-iga. See on sama, mis `TEXT_TO_TIMER_FUNCTION_URL` väärtus, välja arvatud funktsiooni nimi, mis on `text-to-speech` asemel `text-to-timer`.
+    Asenda `<URL>` oma `text-to-speech` HTTP-päästiku URL-iga funktsioonirakenduses. See on sama, mis väärtus `TEXT_TO_TIMER_FUNCTION_URL`, kuid funktsiooni nimi on `text-to-speech` asemel `text-to-timer`.
 
-1. Ava `text_to_speech.h` päisefail ja lisa järgmine meetod `TextToSpeech` klassi `public` sektsiooni:
+1. Ava `text_to_speech.h` päisefail ja lisa järgmine meetod `public` jaotisse `TextToSpeech` klassis:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
     }
     ```
 
-1. `convertTextToSpeech` meetodisse lisa järgmine kood, et luua JSON, mida funktsioonirakendusele saata:
+1. Meetodisse `convertTextToSpeech` lisa järgmine kood, et luua funktsioonirakendusele saadetav JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
     serializeJson(doc, body);
     ```
 
-    See kirjutab keele, hääle ja teksti JSON-dokumenti, seejärel serialiseerib selle stringiks.
+    See kirjutab JSON-dokumenti keele, hääle ja teksti ning teisendab selle seejärel stringiks.
 
-1. Selle alla lisa järgmine kood funktsioonirakenduse kutsumiseks:
+1. Lisa selle alla järgmine kood funktsioonirakenduse kutsumiseks:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    See loob HTTPClienti, seejärel teeb POST-päringu JSON-dokumendiga teksti kõneks HTTP triggerile.
+    See loob HTTPClienti ning saadab seejärel JSON-dokumendi abil POST-päringu teksti kõneks teisendamise HTTP-päästikule.
 
-1. Kui kõne õnnestub, saab funktsioonirakenduselt tagastatud binaarandmeid voogesitada failiks SD-kaardil. Lisa järgmine kood selleks:
+1. Kui päring õnnestub, saab funktsioonirakenduse päringust tagastatud toored binaarandmed voogedastada SD-kaardil asuvasse faili. Lisa selleks järgmine kood:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,35 +446,35 @@ Kui on vaja andmeid sellisel viisil manipuleerida, on sageli parem kasutada serv
     }
     ```
 
-    See kood kontrollib vastust ja kui see on 200 (õnnestumine), voogesitatakse binaarandmed faili SD-kaardi juurkataloogis nimega `SPEECH.WAV`.
+    See kood kontrollib vastust ja kui see on 200 ((edukas)), voogedastatakse binaarandmed SD-kaardi juurkaustas asuvasse faili nimega `SPEECH.WAV`.
 
-1. Selle meetodi lõpus sulge HTTP ühendus:
+1. Selle meetodi lõpus sulge HTTP-ühendus:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Teksti, mida tuleb ette lugeda, saab nüüd muuta heliks. Failis `main.cpp` lisage järgmine rida `say` funktsiooni lõppu, et muuta tekst heliks:
+1. Räägitava teksti saab nüüd heliks teisendada. Lisa faili `main.cpp` lõppu järgmine rida `say` funktsioonile, et teisendada öeldav tekst heliks:
 
     ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Ülesanne - mängi heli oma Wio Terminalis
+### Ülesanne – heli esitamine Wio Terminalist
 
-**Tulekul peagi**
+**Peagi saadaval**
 
-## Funktsioonirakenduse pilvele juurutamine
+## Funktsioonirakenduse pilve juurutamine
 
-Funktsioonirakenduse kohalikult käivitamise põhjus on see, et Linuxi `librosa` Pip pakett sõltub teegist, mida vaikimisi ei installita ja mis tuleb enne funktsioonirakenduse käivitamist installida. Funktsioonirakendused on serverivabad - puuduvad serverid, mida saaks ise hallata, seega pole võimalik seda teeki eelnevalt installida.
+Põhjus, miks funktsioonirakendust kohalikult käitatakse, on see, et `librosa` Pip-paketil Linuxis on sõltuvus teegist, mida vaikimisi ei installita ja mis tuleb enne funktsioonirakenduse käivitamist installida. Funktsioonirakendused on serverivabad – hallatavaid servereid pole, seega pole võimalik seda teeki ette installida.
 
-Selle asemel tuleb funktsioonirakendus juurutada Docker konteineri abil. See konteiner juurutatakse pilve poolt alati, kui on vaja käivitada uus funktsioonirakenduse eksemplar (näiteks kui nõudlus ületab olemasolevaid ressursse või kui funktsioonirakendust pole mõnda aega kasutatud ja see on suletud).
+Selle asemel tuleb funktsioonirakendus juurutada Dockeri konteineri abil. Pilv juurutab selle konteineri alati, kui on vaja käivitada funktsioonirakenduse uus eksemplar ((näiteks siis, kui nõudlus ületab saadaolevaid ressursse või kui funktsioonirakendust pole mõnda aega kasutatud ja see suletakse)).
 
-Juhised funktsioonirakenduse seadistamiseks ja Dockeriga juurutamiseks leiate [Microsoft Docs'i Linuxi kohandatud konteineri dokumentatsioonist](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Juhised funktsioonirakenduse seadistamiseks ja Dockeri kaudu juurutamiseks leiate siit: [Linuxis funktsiooni loomine kohandatud konteineri abil – Microsoft Docsi dokumentatsioon](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Kui see on juurutatud, saate oma Wio Terminali koodi muuta, et pääseda sellele funktsioonile ligi:
+Pärast selle juurutamist saate kohandada oma Wio Terminali koodi, et selle funktsiooniga ühendust võtta:
 
-1. Lisage Azure Functions sertifikaat faili `config.h`:
+1. Lisa Azure Functionsi sertifikaat faili `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -511,11 +511,11 @@ Kui see on juurutatud, saate oma Wio Terminali koodi muuta, et pääseda sellele
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Muutke kõik `<WiFiClient.h>` viited `<WiFiClientSecure.h>` viideteks.
+1. Asenda kõik `<WiFiClient.h>` kaasamised väärtusega `<WiFiClientSecure.h>`.
 
-1. Muutke kõik `WiFiClient` väljad `WiFiClientSecure` väljadeks.
+1. Muuda kõik `WiFiClient` väljad väärtuseks `WiFiClientSecure`.
 
-1. Igas klassis, millel on `WiFiClientSecure` väli, lisage konstruktor ja seadistage sertifikaat selles konstruktoris:
+1. Lisa igasse klassi, millel on `WiFiClientSecure` väli, konstruktor ning määra selles konstruktoris sertifikaat:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Kui see on juurutatud, saate oma Wio Terminali koodi muuta, et pääseda sellele
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

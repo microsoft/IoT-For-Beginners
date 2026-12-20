@@ -1,49 +1,49 @@
-# תרגום דיבור - Raspberry Pi
+# תרגום דיבור – Raspberry Pi
 
-בחלק זה של השיעור, תכתבו קוד לתרגום טקסט באמצעות שירות התרגום.
+בחלק הזה של השיעור תכתבו קוד לתרגום טקסט באמצעות שירות התרגום.
 
 ## המרת טקסט לדיבור באמצעות שירות התרגום
 
-ממשק ה-REST API של שירות הדיבור אינו תומך בתרגומים ישירים. במקום זאת, ניתן להשתמש בשירות התרגום כדי לתרגם את הטקסט שנוצר על ידי שירות הדיבור לטקסט, ואת הטקסט של התגובה המדוברת. לשירות זה יש ממשק REST API שניתן להשתמש בו לתרגום הטקסט.
+ממשק ה-REST API של שירות הדיבור אינו תומך בתרגום ישיר. במקום זאת, תוכלו להשתמש בשירות Translator כדי לתרגם את הטקסט שנוצר על ידי שירות המרת דיבור לטקסט, וגם את הטקסט של התגובה המדוברת. לשירות הזה יש REST API שבו תוכלו להשתמש כדי לתרגם את הטקסט.
 
-### משימה - שימוש במשאב התרגום לתרגום טקסט
+### משימה – שימוש במשאב Translator לתרגום טקסט
 
-1. לטיימר החכם שלכם יהיו שתי שפות מוגדרות - השפה של השרת ששימשה לאימון LUIS (אותה שפה משמשת גם לבניית ההודעות שמדברות עם המשתמש), והשפה המדוברת על ידי המשתמש. עדכנו את המשתנה `language` כך שיתאים לשפה שתדובר על ידי המשתמש, והוסיפו משתנה חדש בשם `server_language` עבור השפה ששימשה לאימון LUIS:
+1. לטיימר החכם שלכם יוגדרו שתי שפות: שפת השרת ששימשה לאימון LUIS (אותה שפה משמשת גם לבניית ההודעות שיוקראו למשתמש)ושפת הדיבור של המשתמש. עדכנו את `language` המשתנה כך שיכיל את השפה שבה המשתמש ידבר, והוסיפו משתנה חדש בשם `server_language` עבור השפה ששימשה לאימון LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    החליפו `<user language>` בשם האזור (locale) של השפה שבה תדברו, לדוגמה `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
+    החליפו את `<user language>` בשם האזור של השפה שבה תדברו, לדוגמה `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
 
-    החליפו `<server language>` בשם האזור של השפה ששימשה לאימון LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    ניתן למצוא רשימה של השפות הנתמכות ושמות האזורים שלהן בתיעוד [Language and voice support באתר Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 אם אינכם דוברים מספר שפות, תוכלו להשתמש בשירות כמו [Bing Translate](https://www.bing.com/translator) או [Google Translate](https://translate.google.com) כדי לתרגם מהשפה המועדפת עליכם לשפה אחרת. שירותים אלו יכולים גם להשמיע את הטקסט המתורגם.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > לדוגמה, אם אימנתם את LUIS באנגלית, אך ברצונכם להשתמש בצרפתית כשפת המשתמש, תוכלו לתרגם משפטים כמו "set a 2 minute and 27 second timer" מאנגלית לצרפתית באמצעות Bing Translate, ואז להשתמש בכפתור **Listen translation** כדי לדבר את התרגום למיקרופון שלכם.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![כפתור השמעת התרגום ב-Bing Translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
 
-1. הוסיפו את מפתח ה-API של שירות התרגום מתחת ל-`speech_api_key`:
+1. הוסיפו את מפתח ה-API של Translator מתחת ל- `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    החליפו `<key>` במפתח ה-API של משאב שירות התרגום שלכם.
+    החליפו את `<key>` במפתח ה-API של משאב שירות Translator שלכם.
 
-1. מעל הפונקציה `say`, הגדירו פונקציה בשם `translate_text` שתתרגם טקסט משפת השרת לשפת המשתמש:
+1. מעל לפונקציה `say` הגדירו פונקציית `translate_text` שתתרגם טקסט משפת השרת לשפת המשתמש:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    השפות "מ-" ו-"אל" מועברות לפונקציה זו - האפליקציה שלכם צריכה להמיר משפת המשתמש לשפת השרת בעת זיהוי דיבור, ומשפת השרת לשפת המשתמש בעת מתן משוב מדובר.
+    השפות שממנה ואליהן מתרגמים מועברות לפונקציה הזאת — האפליקציה שלכם צריכה להמיר משפת המשתמש לשפת השרת בעת זיהוי דיבור, ומשפת השרת לשפת המשתמש בעת מתן משוב מדובר.
 
-1. בתוך הפונקציה, הגדירו את ה-URL והכותרות לקריאת ה-REST API:
+1. בתוך הפונקציה הזאת, הגדירו את כתובת ה-URL ואת הכותרות עבור קריאת REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@
     }
     ```
 
-    ה-URL של API זה אינו תלוי מיקום, במקום זאת המיקום מועבר ככותרת. מפתח ה-API משמש ישירות, כך שבניגוד לשירות הדיבור, אין צורך לקבל אסימון גישה מ-API מנפיק האסימונים.
+    כתובת ה-URL של ה-API הזה אינה תלויה במיקום; במקום זאת, המיקום מועבר בכותרת. משתמשים ישירות במפתח ה-API, ולכן בניגוד לשירות הדיבור, אין צורך לקבל אסימון גישה מממשק ה-API להנפקת אסימונים.
 
-1. מתחת לכך, הגדירו את הפרמטרים והגוף לקריאה:
+1. מתחת לכך הגדירו את הפרמטרים ואת גוף הבקשה:
 
     ```python
     params = {
@@ -70,17 +70,17 @@
     }]
     ```
 
-    `params` מגדיר את הפרמטרים שיש להעביר לקריאת ה-API, ומעביר את השפות "מ-" ו-"אל". קריאה זו תתרגם טקסט מהשפה "מ-" לשפה "אל".
+    ה- `params` מגדיר את הפרמטרים להעברה בקריאת ה-API, ובהם שפות המקור והיעד. קריאה זו תתרגם טקסט מהשפה `from` לשפה `to` .
 
-    `body` מכיל את הטקסט לתרגום. זהו מערך, מכיוון שניתן לתרגם מספר בלוקים של טקסט באותה קריאה.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. בצעו את קריאת ה-REST API, וקבלו את התגובה:
+1. בצעו את הקריאה ל-REST API וקבלו את התגובה:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    התגובה שמתקבלת היא מערך JSON, עם פריט אחד שמכיל את התרגומים. פריט זה כולל מערך של תרגומים לכל הפריטים שהועברו בגוף הקריאה.
+    התגובה שמתקבלת היא מערך JSON ובו פריט אחד המכיל את התרגומים. הפריט הזה מכיל מערך של תרגומים לכל הפריטים שהועברו בגוף הבקשה.
 
     ```json
     [
@@ -95,13 +95,13 @@
     ]
     ```
 
-1. החזירו את המאפיין `text` מהתרגום הראשון מהפריט הראשון במערך:
+1. החזירו את המאפיין `test` מהתרגום הראשון של הפריט הראשון במערך:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. עדכנו את הלולאה `while True` כדי לתרגם את הטקסט מהקריאה ל-`convert_speech_to_text` משפת המשתמש לשפת השרת:
+1. עדכנו את לולאת `while True` כדי לתרגם את הטקסט מהקריאה אל `convert_speech_to_text` משפת המשתמש לשפת השרת:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@
         device_client.send_message(message)
     ```
 
-    קוד זה גם מדפיס את הגרסאות המקוריות והמתורגמות של הטקסט לקונסולה.
+    הקוד הזה גם מדפיס למסוף את הגרסאות המקורית והמתורגמת של הטקסט.
 
-1. עדכנו את הפונקציה `say` כדי לתרגם את הטקסט שאומרים משפת השרת לשפת המשתמש:
+1. עדכנו את הפונקציה `say` כדי לתרגם את הטקסט שיש לומר משפת השרת לשפת המשתמש:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@
         play_speech(speech)
     ```
 
-    קוד זה גם מדפיס את הגרסאות המקוריות והמתורגמות של הטקסט לקונסולה.
+    הקוד הזה גם מדפיס למסוף את הגרסאות המקורית והמתורגמת של הטקסט.
 
-1. הריצו את הקוד שלכם. ודאו שאפליקציית הפונקציות שלכם פועלת, ובקשו טיימר בשפת המשתמש, או על ידי דיבור בשפה זו בעצמכם, או באמצעות אפליקציית תרגום.
+1. הריצו את הקוד. ודאו שאפליקציית הפונקציות שלכם פועלת, ובקשו להפעיל טיימר בשפת המשתמש — תוכלו לדבר בשפה הזאת בעצמכם או להשתמש באפליקציית תרגום.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 בשל הדרכים השונות לומר דברים בשפות שונות, ייתכן שתקבלו תרגומים השונים מעט מהדוגמאות שנתתם ל-LUIS. אם זה המקרה, הוסיפו עוד דוגמאות ל-LUIS, אימנו מחדש ואז פרסמו מחדש את המודל.
+    > 💁 מכיוון שיש דרכים שונות לומר דברים בשפות שונות, ייתכן שתקבלו תרגומים שיהיו מעט שונים מהדוגמאות שסיפקתם ל-LUIS. במקרה כזה, הוסיפו דוגמאות נוספות ל-LUIS, אמנו מחדש ואז פרסמו מחדש את המודל.
 
-> 💁 ניתן למצוא את הקוד הזה בתיקיית [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi).
+> 💁 תוכלו למצוא את הקוד הזה בתיקייה [הקוד/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 תוכנית הטיימר הרב-לשונית שלכם הייתה הצלחה!
+😀 תוכנית הטיימר הרב-לשונית שלכם הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

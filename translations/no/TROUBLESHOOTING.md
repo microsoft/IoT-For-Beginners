@@ -1,33 +1,33 @@
-# Feilsøkingsguide
+# Feilsøkingsveiledning
 
-Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT for Beginners-kurset. Problemer er organisert etter kategori for enkel navigering.
+Denne veiledningen hjelper deg med å løse vanlige problemer når du arbeider med IoT for Beginners-læreplanen. Problemene er organisert etter kategori for enkel navigering.
 
 ## Innholdsfortegnelse
 
-- [Installasjonsproblemer](../..)
-  - [Python-installasjon](../..)
-  - [VS Code og utvidelser](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Grove-biblioteker](../..)
-- [Maskinvareproblemer](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtuell enhet (CounterFit)](../..)
-- [Tilkoblingsproblemer](../..)
-  - [WiFi-tilkobling](../..)
-  - [Sky-tjenester](../..)
-  - [MQTT](../..)
-- [Sensor- og aktuatorproblemer](../..)
-  - [Grove-sensorer](../..)
-  - [Kamera](../..)
-  - [Mikrofon og høyttaler](../..)
-- [Problemer med utviklingsmiljø](../..)
-  - [VS Code](../..)
-  - [Python virtuelle miljøer](../..)
-  - [Avhengigheter](../..)
-- [Ytelsesproblemer](../..)
-- [Vanlige feilmeldinger](../..)
-- [Få hjelp](../..)
+- [Installasjonsproblemer](#installation-issues)
+  - [Python-installasjon](#python-installation)
+  - [VS Code og utvidelser](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Grove-biblioteker](#grove-libraries)
+- [Maskinvareproblemer](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtuell enhet (CounterFit)](#virtual-device-counterfit)
+- [Tilkoblingsproblemer](#connectivity-issues)
+  - [WiFi-tilkobling](#wifi-connection)
+  - [Skytjenester](#cloud-services)
+  - [MQTT](#mqtt)
+- [Problemer med sensorer og aktuatorer](#sensor-and-actuator-issues)
+  - [Grove-sensorer](#grove-sensors)
+  - [Kamera](#camera)
+  - [Mikrofon og høyttaler](#microphone-and-speaker)
+- [Problemer med utviklingsmiljøet](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Virtuelle Python-miljøer](#python-virtual-environments)
+  - [Avhengigheter](#dependencies)
+- [Ytelsesproblemer](#performance-issues)
+- [Vanlige feilmeldinger](#common-error-messages)
+- [Få hjelp](#getting-help)
 
 ---
 
@@ -36,79 +36,79 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
 ### Python-installasjon
 
 #### Problem: Python-versjonen er for gammel
-**Feil:** `Python 3.6 eller nyere kreves`
+**Feil:** `Python 3.6 or higher is required`
 
 **Løsning:**
-1. Last ned nyeste Python 3 fra [python.org](https://www.python.org/downloads/)
-2. Under installasjon på Windows, huk av for "Add Python to PATH"
-3. Verifiser installasjonen:
+1. Last ned den nyeste Python 3 fra [python.org](https://www.python.org/downloads/)
+2. Under installasjonen i Windows merker du av for «Add Python to PATH»
+3. Bekreft installasjonen:
    ```bash
    python3 --version
    ```
 
-#### Problem: Flere Python-versjoner forårsaker konflikter
-**Symptomer:** Feil Python-versjon kjører, pakker installeres på feil sted
+#### Problem: Flere Python-versjoner skaper konflikter
+**Symptomer:** Feil Python-versjon kjøres, eller pakker installeres på feil sted
 
 **Løsning:**
-- **Windows:** Bruk `py -3` i stedet for `python` for å eksplisitt kjøre Python 3
+- **Windows:** Bruk `py -3` i stedet for `python` for å starte Python 3 eksplisitt
 - **macOS/Linux:** Bruk `python3` i stedet for `python`
-- Lag alltid og bruk virtuelle miljøer for prosjekter
+- Opprett og bruk alltid virtuelle miljøer for prosjekter
 
-#### Problem: pip-kommando ikke funnet
-**Feil:** `'pip' er ikke gjenkjent som en intern eller ekstern kommando`
+#### Problem: pip-kommandoen ble ikke funnet
+**Feil:** `'pip' is not recognized as an internal or external command`
 
 **Løsning:**
 1. Prøv `pip3` i stedet for `pip`
 2. Eller bruk `python -m pip` eller `python3 -m pip`
-3. Sørg for at Python er lagt til PATH (installer Python på nytt og huk av for alternativet)
+3. Sørg for at Python er lagt til i PATH (installer Python på nytt, og merk av for alternativet)
 
 ### VS Code og utvidelser
 
 #### Problem: Pylance-utvidelsen fungerer ikke
-**Symptomer:** Ingen Python IntelliSense, kodefullføring eller typekontroll
+**Symptomer:** Ingen Python IntelliSense, kodefullføring eller typesjekking
 
 **Løsning:**
-1. Åpne VS Code Kommandomeny (`Ctrl+Shift+P` eller `Cmd+Shift+P`)
-2. Kjør "Python: Select Interpreter"
-3. Velg riktig Python-tolk (virtuelt miljø hvis du bruker det)
+1. Åpne kommandopaletten i VS Code (`Ctrl+Shift+P` eller `Cmd+Shift+P`)
+2. Kjør «Python: Select Interpreter»
+3. Velg riktig Python-tolker (det virtuelle miljøet hvis du bruker et)
 4. Last inn VS Code-vinduet på nytt
 
-#### Problem: VS Code oppdager ikke virtuelt miljø
-**Symptomer:** Feil Python-tolk valgt
+#### Problem: VS Code finner ikke det virtuelle miljøet
+**Symptomer:** Feil Python-tolker er valgt
 
 **Løsning:**
 1. Sørg for at du har aktivert det virtuelle miljøet i terminalen
-2. Åpne Kommandomeny og kjør "Python: Select Interpreter"
-3. Velg tolken fra `.venv`-mappen
-4. Sjekk statuslinjen (nederst til venstre) for å se riktig Python-versjon
+2. Åpne kommandopaletten og kjør «Python: Select Interpreter»
+3. Velg tolken fra mappen `.venv` mappe
+4. Kontroller statuslinjen (nederst til venstre) viser riktig Python-versjon
 
 ### PlatformIO (Wio Terminal)
 
-#### Problem: PlatformIO-installasjon feiler
-**Feil:** Ulike feil under installasjon av PlatformIO
+#### Problem: Installasjonen av PlatformIO mislykkes
+**Feil:** Ulike feil under installasjonen av PlatformIO
 
 **Løsning:**
 1. Sørg for at VS Code er oppdatert
 2. Installer C/C++-utvidelsen først
-3. Start VS Code på nytt etter installasjon av PlatformIO
-4. Sjekk internettforbindelsen (PlatformIO laster ned store filer)
+3. Start VS Code på nytt etter installasjonen av PlatformIO
+4. Kontroller internettilkoblingen (PlatformIO laster ned store filer)
 
-#### Problem: Kort ikke oppdaget av PlatformIO
+#### Problem: PlatformIO finner ikke kortet
 **Symptomer:** Kan ikke laste opp kode til Wio Terminal
 
 **Løsning:**
-1. Prøv en annen USB-kabel (noen kabler er kun for lading)
-2. Sjekk Enhetsbehandling (Windows) eller `ls /dev/tty*` (macOS/Linux)
+1. Prøv en annen USB-kabel (noen kabler støtter bare lading)
+2. Kontroller Enhetsbehandling (Windows) eller `ls /dev/tty*` (macOS/Linux)
 3. Installer eller oppdater USB-drivere
 4. Prøv en annen USB-port
-5. Skyv strømbryteren på Wio Terminal ned to ganger raskt for å gå inn i bootloader-modus
+5. Skyv strømbryteren på Wio Terminal raskt to ganger for å gå til oppstartslastemodus
 
 #### Problem: Kompileringsfeil i PlatformIO
 **Feil:** `fatal error: Arduino.h: No such file or directory`
 
 **Løsning:**
-1. Slett `.pio`-mappen i prosjektet ditt
-2. Kjør "PlatformIO: Rebuild" fra Kommandomenyen
+1. Slett `.pio` mappen i prosjektet ditt
+2. Kjør «PlatformIO: Rebuild» fra kommandopaletten
 3. Sørg for at `platformio.ini` har riktig kortkonfigurasjon:
    ```ini
    [env:seeed_wio_terminal]
@@ -119,7 +119,7 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
 
 ### Grove-biblioteker
 
-#### Problem: Grove-biblioteket import feiler på Raspberry Pi
+#### Problem: Import av Grove-bibliotek mislykkes på Raspberry Pi
 **Feil:** `ModuleNotFoundError: No module named 'grove'`
 
 **Løsning:**
@@ -130,18 +130,18 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
    cd grove.py
    sudo pip3 install .
    ```
-2. Hvis du bruker virtuelt miljø, må du kanskje installere globalt eller kopiere bibliotekene
-3. Kontroller at I2C er aktivert: `sudo raspi-config nonint do_i2c 0`
+2. Hvis du bruker et virtuelt miljø, må du kanskje installere bibliotekene globalt eller kopiere dem
+3. Bekreft at I2C er aktivert: `sudo raspi-config nonint do_i2c 0`
 
-#### Problem: Grove-sensor oppdages ikke
+#### Problem: Grove-sensoren blir ikke oppdaget
 **Feil:** `IOError: [Errno 121] Remote I/O error`
 
 **Løsning:**
-1. Sjekk fysiske tilkoblinger (sørg for at Grove-kabelen er helt satt inn)
-2. Sjekk at sensoren er koblet til riktig port (analog, digital, I2C, UART)
+1. Kontroller de fysiske tilkoblingene (sørg for at Grove-kabelen er satt helt inn)
+2. Kontroller at sensoren er koblet til riktig port (analog, digital, I2C, UART)
 3. Kjør `i2cdetect -y 1` for å se om enheten vises på I2C-bussen
 4. Prøv en annen Grove-kabel
-5. Sørg for at Grove Base Hat sitter riktig på Raspberry Pi GPIO-pinnene
+5. Sørg for at Grove Base Hat er riktig plassert på GPIO-pinnene på Raspberry Pi
 
 ---
 
@@ -150,140 +150,140 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
 ### Raspberry Pi
 
 #### Problem: Raspberry Pi starter ikke
-**Symptomer:** Ingen skjerm, ingen LED-aktivitet eller regnbueskjerm
+**Symptomer:** Ingen visning, ingen LED-aktivitet eller regnbueskjerm
 
 **Løsning:**
-1. **Sjekk strømforsyning:** Bruk offisiell 5V 3A USB-C strømforsyning for Pi 4
-2. **SD-kortproblemer:** 
-   - Formater SD-kortet på nytt og installer Raspberry Pi OS
+1. **Kontroller strømforsyningen:** Bruk en offisiell 5 V 3 A USB-C-strømforsyning til Pi 4
+2. **Problemer med SD-kortet:** 
+   - Formater SD-kortet på nytt og installer Raspberry Pi OS på nytt
    - Prøv et annet SD-kort (bruk anbefalte merker)
-   - Sørg for at SD-kortet er skikkelig satt inn
-3. **Sjekk HDMI-tilkobling:** Prøv begge HDMI-portene på Pi 4, bruk HDMI-porten nærmest strømtilkoblingen
+   - Sørg for at SD-kortet er satt riktig inn
+3. **Kontroller HDMI-tilkoblingen:** Prøv begge HDMI-portene på Pi 4, og bruk HDMI-porten nærmest strømtilkoblingen
 
 #### Problem: Kan ikke koble til Raspberry Pi via SSH
-**Symptomer:** Tilkobling avvist eller tidtaker
+**Symptomer:** Tilkoblingen avvises eller får tidsavbrudd
 
 **Løsning:**
 1. Aktiver SSH:
-   - Når du skriver SD-kort med Raspberry Pi Imager, konfigurer SSH i avanserte innstillinger
-   - Eller lag en tom fil kalt `ssh` (uten filtype) i boot-partisjonen
-2. Finn Pis IP-adresse:
-   - Sjekk ruteren din for tilkoblede enheter
+   - Når du skriver SD-kortet med Raspberry Pi Imager, konfigurerer du SSH i de avanserte alternativene
+   - Eller opprett en tom fil med navnet `ssh` (uten filtype) i oppstartspartisjonen
+2. Finn IP-adressen til Pi-en:
+   - Kontroller de tilkoblede enhetene i ruteren
    - Bruk `ping raspberrypi.local` (hvis mDNS fungerer)
-   - Bruk nettverksskannerverktøy som `nmap` eller Angry IP Scanner
-3. Sjekk nettverket:
-   - Sørg for at Pi er på samme nettverk som datamaskinen
-   - Prøv ethernet-tilkobling i stedet for WiFi
+   - Bruk nettverksskanningsverktøy som `nmap` eller Angry IP Scanner
+3. Kontroller nettverket:
+   - Sørg for at Pi-en er på samme nettverk som datamaskinen
+   - Prøv en Ethernet-tilkobling i stedet for WiFi
 4. Bekreft brukernavn/passord (standard: brukernavn `pi`, passord `raspberry`)
 
-#### Problem: Grove Base Hat ikke gjenkjent
+#### Problem: Grove Base Hat gjenkjennes ikke
 **Symptomer:** Sensorer fungerer ikke, I2C-feil
 
 **Løsning:**
-1. Sørg for at Base Hat sitter riktig på alle GPIO-pinner
-2. Sjekk om det er bøyde pinner på Pi eller Base Hat
-3. Aktiver I2C-grensesnitt:
+1. Sørg for at Base Hat er riktig plassert på alle GPIO-pinnene
+2. Se etter bøyde pinner på Pi-en eller Base Hat
+3. Aktiver I2C-grensesnittet:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
-4. Verifiser at I2C fungerer: `i2cdetect -y 1`
+4. Kontroller at I2C fungerer: `i2cdetect -y 1`
 
-#### Problem: Raspberry Pi kjører tregt
-**Symptomer:** Langsomt brukergrensesnitt, treg respons
+#### Problem: Raspberry Pi kjører sakte
+**Symptomer:** Tregt brukergrensesnitt, langsom respons
 
 **Løsning:**
-1. Sjekk SD-korthastighet (bruk klasse 10 eller bedre, eller SSD via USB)
-2. Frigjør diskplass: `df -h` for å sjekke, slett unødvendige filer
-3. Reduser GPU-minne i `raspi-config` hvis du ikke bruker kamera/skjerm tungt
-4. Lukk unødvendige applikasjoner
-5. Vurder oppgradering til Pi 4 med mer RAM hvis du bruker Pi 3 eller eldre
+1. Kontroller SD-korthastigheten (bruk Class 10 eller bedre, eller en SSD via USB)
+2. Frigjør diskplass: `df -h` for å kontrollere, slett unødvendige filer
+3. Reduser GPU-minnet i `raspi-config` hvis du ikke bruker kamera/mye til visning
+4. Lukk unødvendige programmer
+5. Vurder å oppgradere til Pi 4 med mer RAM hvis du bruker Pi 3 eller eldre
 
 ### Wio Terminal
 
-#### Problem: Wio Terminal-skjerm er svart
-**Symptomer:** Ingen bilde etter opplasting av kode
+#### Problem: Skjermen på Wio Terminal forblir blank
+**Symptomer:** Ingen visning etter at kode er lastet opp
 
 **Løsning:**
-1. Sjekk om kode initialiserer skjermen (TFT_eSPI-biblioteket)
-2. Oppdater firmware for Wio Terminal fra [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
-3. Legg til skjerminitialiseringskode:
+1. Kontroller om koden initialiserer skjermen (TFT_eSPI bibliotek)
+2. Oppdater fastvaren på Wio Terminal fra [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
+3. Legg til kode for initialisering av skjermen:
    ```cpp
    #include <TFT_eSPI.h>
    TFT_eSPI tft;
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Prøv å laste opp eksempelprogram fra PlatformIO for å teste maskinvaren
+4. Prøv å laste opp et eksempelprogram fra PlatformIO for å teste maskinvaren
 
 #### Problem: WiFi fungerer ikke på Wio Terminal
 **Symptomer:** Kan ikke koble til WiFi, nettverksfeil
 
 **Løsning:**
-1. **Oppdater WiFi-firmware:** Følg [Wio Terminal WiFi firmware update guide](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Sjekk WiFi-legitimasjon:** Sørg for at SSID og passord er riktige
-3. **WiFi-bånd:** Wio Terminal støtter kun 2,4 GHz WiFi (ikke 5 GHz)
+1. **Oppdater WiFi-fastvaren:** Følg [veiledningen for oppdatering av WiFi-fastvaren på Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **Kontroller WiFi-legitimasjonen:** Sørg for at SSID og passord er riktige
+3. **WiFi-bånd:** Wio Terminal støtter bare 2,4 GHz WiFi (ikke 5 GHz)
 4. **Signalstyrke:** Flytt nærmere ruteren
-5. **Ruterinnstillinger:** Noen bedrifts-/WPA-Enterprise-nettverk kan ikke fungere
+5. **Ruterinnstillinger:** Enkelte bedriftsnettverk/WPA-Enterprise-nettverk fungerer kanskje ikke
 
-#### Problem: Wio Terminal gjenkjennes ikke av datamaskin
-**Symptomer:** USB-enhet oppdages ikke
+#### Problem: Datamaskinen gjenkjenner ikke Wio Terminal
+**Symptomer:** USB-enheten blir ikke oppdaget
 
 **Løsning:**
-1. **Prøv annen USB-kabel:** Bruk datakabel, ikke kun ladekabel
-2. **Gå i bootloader-modus:** Skyv strømbryteren ned to ganger raskt
-   - Blå LED skal blinke, enheten vises som "Arduino" i Enhetsbehandling
+1. **Prøv en annen USB-kabel:** Bruk en datakabel, ikke en kabel som bare støtter lading
+2. **Gå til oppstartslastemodus:** Skyv strømbryteren raskt ned to ganger
+   - Den blå LED-lampen skal pulsere, og enheten vises som «Arduino» i Enhetsbehandling
 3. **Installer drivere (Windows):**
-   - Last ned og installer [Seeed USB driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Prøv annen USB-port:** Unngå USB-hubber, bruk direkte tilkobling
-5. **Oppdater systemets USB-drivere**
+   - Last ned og installer [Seeed USB-driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
+4. **Prøv en annen USB-port:** Unngå USB-huber, bruk en direkte tilkobling
+5. **Oppdater USB-driverne på systemet**
 
 #### Problem: Sensorer fungerer ikke på Wio Terminal
-**Symptomer:** Grove-sensorer leser ikke data
+**Symptomer:** Grove-sensorer sender ikke data
 
 **Løsning:**
-1. Sjekk Grove-kabeltilkoblinger
-2. Bekreft at du bruker riktig Grove-port (venstre eller høyre)
+1. Kontroller Grove-kabeltilkoblingene
+2. Kontroller at du bruker riktig Grove-port (venstre eller høyre)
 3. Inkluder riktige biblioteker for sensoren
-4. Sjekk sensoren sine strømkrevende krav
-5. Test sensoren med eksempelprogram fra biblioteket
+4. Kontroller sensorens strømkrav
+5. Test sensoren med eksempelkode fra biblioteket
 
 ### Virtuell enhet (CounterFit)
 
-#### Problem: CounterFit-app starter ikke
+#### Problem: CounterFit-appen starter ikke
 **Feil:** Ulike Python-feil ved oppstart av CounterFit
 
 **Løsning:**
-1. Sørg for at virtuelt miljø er aktivert
-2. Installer/gjeninstaller CounterFit:
+1. Sørg for at det virtuelle miljøet er aktivert
+2. Installer/installer CounterFit på nytt:
    ```bash
    pip install CounterFit
    ```
-3. Sjekk at port 5000 ikke allerede er i bruk:
+3. Kontroller at port 5000 ikke allerede er i bruk:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Stopp prosess som bruker port 5000 eller bruk en annen port:
+4. Avslutt prosessen som bruker port 5000, eller bruk en annen port:
    ```bash
    counterfit --port 5001
    ```
 
-#### Problem: Kan ikke koble til CounterFit fra kode
-**Feil:** Tilkobling avvist eller tidtaker
+#### Problem: Kan ikke koble til CounterFit fra koden
+**Feil:** Tilkoblingen avvises eller får tidsavbrudd
 
 **Løsning:**
-1. Verifiser at CounterFit kjører: Åpne nettleser til `http://127.0.0.1:5000`
-2. Sjekk at tilkoblings-URL i koden matcher CounterFit-adressen
-3. Sørg for at brannmur ikke blokkerer tilkoblingen
-4. Prøv å starte både CounterFit-app og koden på nytt
+1. Kontroller at CounterFit kjører: Åpne nettleseren på `http://127.0.0.1:5000`
+2. Kontroller at tilkoblingsadressen i koden samsvarer med CounterFit-adressen
+3. Sørg for at brannmuren ikke blokkerer tilkoblingen
+4. Prøv å starte både CounterFit-appen og koden på nytt
 
 #### Problem: Sensorer vises ikke i CounterFit
-**Symptomer:** Opprettede sensorer vises ikke i CounterFit-brukergrensesnitt
+**Symptomer:** Sensorer som er opprettet, vises ikke i CounterFit-brukergrensesnittet
 
 **Løsning:**
-1. Opprett sensorer i CounterFit UI før du kjører koden
+1. Opprett sensorer i CounterFit-brukergrensesnittet før du kjører koden
 2. Oppdater nettlesersiden
-3. Sjekk at sensortypen samsvarer med hva koden forventer
-4. Tøm nettleserens cache
+3. Kontroller at sensortypen samsvarer med det koden forventer
+4. Tøm nettleserbufferen
 
 ---
 
@@ -292,175 +292,176 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
 ### WiFi-tilkobling
 
 #### Problem: Enheten kan ikke koble til WiFi
-**Symptomer:** Tidsavbrudd, feil autentisering
+**Symptomer:** Tidsavbrudd for tilkobling, autentisering mislyktes
 
 **Løsning:**
-1. **Sjekk SSID og passord:** Verifiser at legitimasjon er korrekt
-2. **WiFi-bånd:** De fleste IoT-enheter støtter kun 2,4 GHz (ikke 5 GHz)
+1. **Kontroller SSID og passord:** Kontroller at legitimasjonen er riktig
+2. **WiFi-bånd:** De fleste IoT-enheter støtter bare 2,4 GHz (ikke 5 GHz)
 3. **Ruterinnstillinger:**
-   - Deaktiver AP-isolasjon hvis aktivert
-   - Bruk WPA2-PSK sikkerhet (unngå WPA3, WEP eller åpne nettverk)
+   - Deaktiver AP-isolering hvis den er aktivert
+   - Bruk WPA2-PSK-sikkerhet (unngå WPA3, WEP eller åpne nettverk)
    - Sørg for at DHCP er aktivert
-4. **Skjulte nettverk:** Hvis SSID er skjult kan det være nødvendig å konfigurere det eksplisitt
+4. **Skjulte nettverk:** Hvis SSID-en er skjult, må du kanskje konfigurere den eksplisitt
 5. **Signalstyrke:** Flytt enheten nærmere ruteren
-6. **Forstyrrelser:** Andre enheter, mikrobølgeovner eller vegger kan forstyrre
+6. **Forstyrrelser:** Andre enheter, mikrobølgeovner eller vegger kan forstyrre signalet
 
 #### Problem: WiFi-tilkoblingen faller ofte ut
-**Symptomer:** Intermitterende tilkobling
+**Symptomer:** Ustabil tilkobling
 
 **Løsning:**
-1. Sjekk ruteren for stabilitet og vurder omstart
-2. Oppdater enhetens firmware
-3. Bruk statisk IP i stedet for DHCP
-4. Reduser avstand til ruteren eller legg til WiFi-repeater
-5. Sjekk etter forstyrrelser fra andre enheter
-6. Bekreft at strømforsyningen er tilstrekkelig (spesielt for Raspberry Pi)
+1. Kontroller at ruteren er stabil, og vurder å starte den på nytt
+2. Oppdater fastvaren på enheten
+3. Bruk en statisk IP-adresse i stedet for DHCP
+4. Reduser avstanden til ruteren, eller legg til en WiFi-forsterker
+5. Se etter forstyrrelser fra andre enheter
+6. Kontroller at strømforsyningen er tilstrekkelig (særlig for Raspberry Pi)
 
-### Sky-tjenester
+### Skytjenester
 
 #### Problem: Kan ikke koble til Azure IoT Hub
-**Feil:** Autentisering feilet, tilkobling avvist
+**Feil:** Autentisering mislyktes, tilkoblingen avvist
 
 **Løsning:**
-1. **Verifiser legitimasjon:**
-   - Sjekk at tilkoblingsstreng er korrekt
-   - Sørg for at det ikke er ekstra mellomrom eller linjeskift i tilkoblingsstrengen
-2. **Sjekk enhetsregistrering:** Enheten må være registrert i IoT Hub
-3. **Brannmur/proxy:** Sørg for at utgående MQTT (port 8883) eller HTTPS (port 443) er tillatt
-4. **IoT Hub-region:** Sørg for at IoT Hub kjører og ikke er i en annen region som forårsaker forsinkelse
-5. **Kvotegrenser:** Sjekk om gratisnivå grenser er overskredet
-6. **Test tilkobling:**
+1. **Bekreft legitimasjonen:**
+   - Kontroller at tilkoblingsstrengen er riktig
+   - Sørg for at det ikke finnes ekstra mellomrom eller linjeskift i tilkoblingsstrengen
+2. **Kontroller enhetsregistreringen:** Enheten må være registrert i IoT Hub
+3. **Brannmur/proxy:** Sørg for at utgående MQTT-trafikk (port 8883) eller HTTPS-trafikk (port 443) er tillatt
+4. **IoT Hub-region:** Sørg for at IoT Hub kjører og ikke befinner seg i en annen region som gir forsinkelser
+5. **Kvotebegrensninger:** Kontroller om grensene for gratisnivået er overskredet
+6. **Test tilkoblingen:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
-#### Problem: Azure Functions trigges ikke
-**Symptomer:** Meldinger sendes men funksjonen kjører ikke
+#### Problem: Azure Functions utløses ikke
+**Symptomer:** Meldinger sendes, men funksjonen kjøres ikke
 
 **Løsning:**
-1. Sjekk at Function App kjører (ikke stoppet)
-2. Verifiser tilkoblingsstreng i Function App-innstillinger
-3. Sjekk funksjonslogger i Azure Portalen
-4. Sørg for at Event Hub-kompatibelt endepunkt er konfigurert riktig
-5. Bekreft at meldingsformat stemmer overens med funksjonens forventninger
-6. Sjekk Function App tjenesteplan (forbruk vs. dedikert)
+1. Kontroller at Function App kjører (ikke er stoppet)
+2. Bekreft tilkoblingsstrengen i innstillingene for Function App
+3. Kontroller funksjonsloggene i Azure Portal
+4. Sørg for at det kompatible Event Hub-endepunktet er konfigurert riktig
+5. Kontroller at meldingsformatet samsvarer med funksjonens forventninger
+6. Kontroller tjenesteplanen for Function App (forbruk kontra dedikert)
 
 ### MQTT
-#### Problem: MQTT-tilkobling mislykkes
-**Feil:** Tilkobling nektet, autentisering mislyktes
+
+#### Problem: MQTT-tilkoblingen mislykkes
+**Feil:** Tilkobling avvist, autentisering mislyktes
 
 **Løsning:**
-1. **Broker-adresse:** Bekreft at broker-URL/IP er korrekt
-2. **Port:** Sjekk portnummer (1883 for ukryptert, 8883 for TLS)
-3. **Autentisering:** Bekreft brukernavn/passord hvis krevd
-4. **TLS/SSL:** Sørg for at sertifikater er gyldige og pålitelige
-5. **Brannmur:** Sjekk at port ikke er blokkert
-6. **Test med MQTT-klient:** Bruk MQTT Explorer eller mosquitto_pub/sub for å teste
+1. **Megleradresse:** Kontroller at meglerens URL/og IP-adresse er riktig
+2. **Port:** Kontroller portnummeret (1883 for ukryptert, 8883 for TLS)
+3. **Autentisering:** Kontroller brukernavn/passord hvis nødvendig
+4. **TLS/SSL:** Kontroller at sertifikatene er gyldige og betrodde
+5. **Brannmur:** Kontroller at porten ikke er blokkert
+6. **Test med en MQTT-klient:** Bruk MQTT Explorer eller mosquitto_pub/sub for å teste
 
 #### Problem: MQTT-meldinger mottas ikke
-**Symptomer:** Meldinger publiseres, men mottas ikke av abonnenter
+**Symptomer:** Meldinger publiseres, men mottas ikke av abonnentene
 
 **Løsning:**
-1. **Topic-navn:** Bekreft at abonnentens topic samsvarer helt med publisherens topic
+1. **Emnenavn:** Kontroller at abonnentens emne samsvarer nøyaktig med utgiverens emne
 2. **QoS-nivå:** Prøv QoS 1 eller 2 i stedet for 0
-3. **Wildcards:** Sjekk at topic-wildcards brukes riktig (`+` for enkelt nivå, `#` for fler-nivå)
-4. **Beholdte meldinger:** Publisher kan sette retain-flagget for å beholde siste melding
-5. **Tilkoblingstiming:** Sørg for at abonnenten kobles til før meldingene publiseres
+3. **Jokertegn:** Kontroller at emnejokertegn brukes riktig (`+` for ett nivå, `#` for flere nivåer)
+4. **Beholdte meldinger:** Utgiveren kan angi retain-flagget for å beholde den siste meldingen
+5. **Tilkoblingstidspunkt:** Kontroller at abonnenten kobler seg til før meldingene publiseres
 
 ---
 
-## Sensor- og aktuatorproblemer
+## Problemer med sensorer og aktuatorer
 
 ### Grove-sensorer
 
-#### Problem: Sensor returnerer feil verdier
-**Symptomer:** Avlesninger er 0, -1 eller meningsløse verdier
+#### Problem: Sensoren returnerer feil verdier
+**Symptomer:** Avlesningene er 0, -1 eller meningsløse verdier
 
 **Løsning:**
-1. **Sjekk tilkoblinger:** Sørg for at sensor er riktig tilkoblet
-2. **Riktig port:** Bekreft at sensor er i riktig porttype:
-   - Analoge sensorer → Analoge porter (A0, A2, A4)
-   - Digitale sensorer → Digitale porter (D5, D16, D18, osv.)
+1. **Kontroller tilkoblingene:** Kontroller at sensoren er riktig tilkoblet
+2. **Riktig port:** Kontroller at sensoren er koblet til riktig porttype:
+   - Analoge sensorer → analoge porter (A0, A2, A4)
+   - Digitale sensorer → digitale porter (D5, D16, D18 osv.)
    - I2C-sensorer → I2C-porter
-3. **Kalibrering:** Noen sensorer krever kalibrering (jordfuktighet, lys)
-4. **Strøm av/på:** Koble fra og tilkobbel sensor på nytt
-5. **Sensordatablad:** Sjekk sensorens spesifikasjoner og krav
+3. **Kalibrering:** Noen sensorer må kalibreres (jordfuktighet, lys)
+4. **Slå strømmen av og på:** Koble fra sensoren og koble den til igjen
+5. **Sensorens datablad:** Kontroller sensorens spesifikasjoner og krav
 
-#### Problem: Kapasitiv jordfuktighetssensor leser alltid våt
-**Symptomer:** Sensor leser høy fuktighet selv når den er tørr
+#### Problem: Kapasitiv jordfuktighetssensor viser alltid vått
+**Symptomer:** Sensoren viser høy fuktighet selv når jorden er tørr
 
 **Løsning:**
-1. **Kalibrering nødvendig:** Jordsensorer krever kalibrering:
-   - Les verdi i luft (tørr basislinje)
-   - Les verdi i vann (våt basislinje)
-   - Kartlegg avlesningene mellom disse verdiene
-2. **Sjekk sensorsjikt:** Fuktighetssensorer kan forringes hvis belegg er skadet
-3. **Plassering:** Sørg for at sensor er helt satt inn i jorden
+1. **Kalibrering er nødvendig:** Jordsensorer må kalibreres:
+   - Les av verdien i luft (tørr referanseverdi)
+   - Les av verdien i vann (våt referanseverdi)
+   - Skaler avlesningene mellom disse verdiene
+2. **Kontroller sensorbelegget:** Fuktighetssensorer kan forringes hvis belegget er skadet
+3. **Plassering:** Kontroller at sensoren er satt helt ned i jorden
 
-#### Problem: Temperatur/fuktighetssensor gir feil avlesninger
+#### Problem: Temperatur-/og fuktighetssensoren viser feil verdier
 **Symptomer:** DHT11/DHT22 viser feil temperatur eller fuktighet
 
 **Løsning:**
 1. **Sensorplassering:** Unngå direkte sollys, varmekilder eller luftstrøm
-2. **Oppvarmingstid:** Tillat sensor 2 sekunders oppvarming etter strøm på før avlesning
-3. **Avlesningsfrekvens:** DHT-sensorer trenger tid mellom avlesninger (minst 2 sekunder)
-4. **Sjekk kondens:** Kan påvirke avlesninger
-5. **Sensorqualität:** DHT11 er mindre nøyaktig enn DHT22
+2. **Oppvarmingstid:** Vent 2 sekunder etter at strømmen er slått på før du leser av sensoren
+3. **Avlesningsfrekvens:** DHT-sensorer trenger tid mellom avlesningene (minst 2 sekunder)
+4. **Kontroller om det er kondens:** Det kan påvirke avlesningene
+5. **Sensorkvalitet:** DHT11 er mindre nøyaktig enn DHT22
 
 ### Kamera
 
-#### Problem: Kamera ikke oppdaget på Raspberry Pi
+#### Problem: Kameraet oppdages ikke på Raspberry Pi
 **Feil:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **Løsning:**
-1. **Aktiver kameragrensesnitt:**
+1. **Aktiver kameragrensesnittet:**
    ```bash
    sudo raspi-config
    ```
-   Gå til Interface Options → Camera → Enable
-2. **Sjekk båndkabel:** Sørg for at kameraets kabel er riktig tilkoblet
-   - Blå side vender mot USB-portene på Pi Zero
-   - Blå side vender bort fra USB-portene på Pi 4
-3. **Oppdater firmware:**
+   Gå til Grensesnittalternativer → Kamera → Aktiver
+2. **Kontroller flatkabelen:** Kontroller at kamerakabelen er satt riktig inn
+   - Den blå siden skal vende mot USB-portene på Pi Zero
+   - Den blå siden skal vende bort fra USB-portene på Pi 4
+3. **Oppdater fastvaren:**
    ```bash
    sudo apt update
    sudo apt full-upgrade
    sudo reboot
    ```
-4. **Test kamera:**
+4. **Test kameraet:**
    ```bash
    raspistill -o test.jpg
    ```
 
-#### Problem: Kamera bilder har dårlig kvalitet
-**Symptomer:** Utydelige, mørke eller utvaskede bilder
+#### Problem: Kamerabildene har dårlig kvalitet
+**Symptomer:** Uskarpe, mørke eller utvaskede bilder
 
 **Løsning:**
-1. **Fokus:** Fjern beskyttelsesfilm fra linsen, juster fokus hvis mulig
+1. **Fokus:** Fjern beskyttelsesfilmen fra linsen, og juster fokuset hvis det kan justeres
 2. **Belysning:** Sørg for tilstrekkelig belysning
-3. **Kamerainnstillinger:** Juster eksponering, ISO, hvitbalanse i kode
-4. **Stabilitet:** Hold kamera stødig, bruk stativ hvis nødvendig
+3. **Kamerainnstillinger:** Juster eksponering, ISO og hvitbalanse i koden
+4. **Stabilitet:** Hold kameraet stødig, og bruk stativ om nødvendig
 5. **Oppløsning:** Ikke overskrid kameraets maksimale oppløsning
 
 ### Mikrofon og høyttaler
 
-#### Problem: Ingen lyd inn/ut
-**Symptomer:** Mikrofon tar ikke opp, høyttaler spiller ikke
+#### Problem: Ingen lydinngang/eller lydutgang
+**Symptomer:** Mikrofonen tar ikke opp, høyttaleren spiller ikke av lyd
 
 **Løsning:**
-1. **Sjekk tilkoblinger:** Verifiser at lyd-enheter er riktig koblet til
-2. **Test maskinvare:**
+1. **Kontroller tilkoblingene:** Kontroller at lydenhetene er riktig tilkoblet
+2. **Test maskinvaren:**
    - Høyttaler: `speaker-test -t wav -c 2`
-   - Mikrofon: `arecord -l` for liste, `arecord test.wav` for å ta opp
-3. **Voluminnstillinger:** Sjekk og juster volum:
+   - Mikrofon: `arecord -l` for å vise listen, `arecord test.wav` for å ta opp
+3. **Voluminnstillinger:** Kontroller og juster volumet:
    ```bash
    alsamixer
    ```
-4. **Velg lyd-enhet:** Spesifiser korrekt lyd-enhet i koden
-5. **Driverproblemer:** Oppdater ALSA eller installer lyd-drivere på nytt
+4. **Velg lydenhet:** Angi riktig lydenhet i koden
+5. **Driverproblemer:** Oppdater ALSA eller installer lyddriverne på nytt
 
-#### Problem: ReSpeaker hat fungerer ikke
-**Symptomer:** Lyd-enhet ikke oppdaget
+#### Problem: ReSpeaker-hatten fungerer ikke
+**Symptomer:** Lydenheten oppdages ikke
 
 **Løsning:**
 1. **Installer drivere:**
@@ -470,73 +471,73 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
    sudo ./install.sh
    sudo reboot
    ```
-2. **Sjekk installasjon:** `arecord -l` skal liste ReSpeaker
-3. **Oppdater firmware:** Noen Pi OS-versjoner trenger driveroppdateringer
-4. **Sjekk plassering:** Sørg for at hat er korrekt koblet til GPIO-pinnene
+2. **Kontroller installasjonen:** `arecord -l` skal vise ReSpeaker
+3. **Oppdater fastvaren:** Noen versjoner av Pi OS krever driveroppdateringer
+4. **Kontroller tilkoblingen:** Kontroller at hatten er riktig koblet til GPIO-pinnene
 
 ---
 
-## Utviklingsmiljøproblemer
+## Problemer med utviklingsmiljøet
 
 ### VS Code
 
-#### Problem: Terminal aktiverer ikke virtual environment automatisk
-**Symptomer:** Terminal åpnes, men venv aktiveres ikke
+#### Problem: Terminalen aktiverer ikke det virtuelle miljøet automatisk
+**Symptomer:** Terminalen åpnes, men venv er ikke aktivert
 
 **Løsning:**
-1. **Sett Python-tolk:** Command Palette → "Python: Select Interpreter" → Velg venv
-2. **Start VS Code på nytt** etter å ha valgt tolk
-3. **Sjekk innstillinger:** I `settings.json`, legg til:
+1. **Angi Python-tolken:** Kommandopalett → «Python: Select Interpreter» → Velg venv
+2. **Start VS Code på nytt** etter at du har valgt tolk
+3. **Kontroller innstillingene:** I `settings.json`, legg til:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### Problem: Kode kjører ikke på enheten
+#### Problem: Koden kjører ikke på enheten
 **Symptomer:** Koden kjører, men ingenting skjer på enheten
 
 **Løsning:**
-1. **Sjekk at koden er lagret** (sjekk prikk på filfanen)
-2. **Sjekk hvilken Python som kjører:** `which python` eller `where python`
-3. **For Wio Terminal:** Sørg for at koden lastes opp via PlatformIO (klikk last opp-knappen)
-4. **For Raspberry Pi:** SSH inn på Pi og kjør koden der
-5. **Sjekk utdata-vinduet** for feil
+1. **Kontroller at koden er lagret** (se etter prikken på filfanen)
+2. **Kontroller hvilken Python-versjon som kjører:** `which python` eller `where python`
+3. **For Wio Terminal:** Kontroller at koden er lastet opp via PlatformIO (klikk på opplastingsknappen)
+4. **For Raspberry Pi:** Koble til Pi-en via SSH og kjør koden der
+5. **Kontroller utdatavinduet** for feil
 
 #### Problem: IntelliSense viser ikke biblioteksfunksjoner
-**Symptomer:** Ingen autoutfylling for importerte moduler
+**Symptomer:** Ingen autofullføring for importerte moduler
 
 **Løsning:**
-1. Sørg for at biblioteket er installert i gjeldende miljø
-2. Last inn VS Code-vinduet på nytt
-3. Kontroller at Python-tolken er riktig
-4. Installer type-stubber hvis tilgjengelig: `pip install types-<biblioteksnavn>`
+1. Kontroller at biblioteket er installert i det gjeldende miljøet
+2. Last VS Code-vinduet inn på nytt
+3. Kontroller at riktig Python-tolk er valgt
+4. Installer typeskeletter hvis de er tilgjengelige: `pip install types-<library-name>`
 
-### Python virtuelle miljøer
+### Python-virtuelle miljøer
 
-#### Problem: Kan ikke opprette virtual environment
+#### Problem: Kan ikke opprette et virtuelt miljø
 **Feil:** `The virtual environment was not created successfully`
 
 **Løsning:**
-1. **Installer venv-modul:**
+1. **Installer venv-modulen:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Skal være inkludert med Python
-   - Windows: Installer Python på nytt med alle komponenter
-2. **Sjekk Python-installasjon:** Bekreft at Python er riktig installert
-3. **Bruk full sti:** Prøv `python3 -m venv .venv` med eksplisitt python3-kall
+   - macOS: Skal følge med Python
+   - Windows: Installer Python på nytt med alle komponentene
+2. **Kontroller Python-installasjonen:** Kontroller at Python er riktig installert
+3. **Bruk fullstendig bane:** Prøv `python3 -m venv .venv` med et eksplisitt kall til python3
 
 #### Problem: Pakker installeres på feil sted
-**Symptomer:** Import-feil etter installasjon
+**Symptomer:** Importfeil etter installasjon av en pakke
 
 **Løsning:**
-1. **Bekreft at venv er aktivert:** Kommando-prompt skal vise `(.venv)`
-2. **Sjekk pip-lokasjon:** `which pip` skal peke til `.venv/bin/pip`
-3. **Installer på nytt i venv:** Aktiver venv, kjør så `pip install <pakke>`
-4. **Bruk ikke sudo med pip** i virtual environment
+1. **Kontroller at venv er aktivert:** Kommandoprompten skal vise `(.venv)`
+2. **Kontroller pip-plasseringen:** `which pip` skal peke til `.venv/bin/pip`
+3. **Installer på nytt i venv:** Aktiver venv, og kjør deretter `pip install <package>`
+4. **Ikke bruk sudo med pip** i et virtuelt miljø
 
-#### Problem: Virtual environment er ikke portabelt
-**Symptomer:** Venv virker ikke etter flytting eller på annen maskin
+#### Problem: Det virtuelle miljøet kan ikke flyttes
+**Symptomer:** Venv fungerer ikke etter flytting eller på en annen datamaskin
 
 **Løsning:**
-1. **Ikke flytt venv:** Slett og opprett på nytt i ny lokasjon
+1. **Ikke flytt venv-miljøer:** Slett og opprett på nytt på den nye plasseringen
 2. **Bruk requirements.txt:**
    ```bash
    pip freeze > requirements.txt
@@ -545,208 +546,208 @@ Denne guiden hjelper deg med å løse vanlige problemer når du jobber med IoT f
 3. **Opprett venv på nytt:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # eller activate.bat på Windows
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
 ### Avhengigheter
 
-#### Problem: Pakkeinstallasjon feiler
-**Feil:** Ulike pip-feil under installasjon
+#### Problem: Pakkeinstallasjonen mislykkes
+**Feil:** Ulike pip-feil under installasjonen
 
 **Løsning:**
 1. **Oppdater pip:**
    ```bash
    pip install --upgrade pip
    ```
-2. **Installer build-verktøy:**
+2. **Installer byggeverktøy:**
    - Ubuntu/Debian: `sudo apt install build-essential python3-dev`
    - macOS: `xcode-select --install`
    - Windows: Installer Visual Studio Build Tools
-3. **Sjekk internett-tilkobling**
-4. **Prøv annen pakkeindeks:** `pip install --index-url https://pypi.org/simple/ <pakke>`
-5. **Installer spesifikk versjon:** `pip install <pakke>==<versjon>`
+3. **Kontroller internettilkoblingen**
+4. **Prøv en annen pakkekilde:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **Installer en bestemt versjon:** `pip install <package>==<version>`
 
 #### Problem: Avhengighetskonflikter
 **Feil:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **Løsning:**
-1. **Bruk ferskt virtual environment** for hvert prosjekt
-2. **Oppdater pakker:** `pip install --upgrade <pakke>`
-3. **Sjekk krav:** Bruk `pip check` for å finne konflikter
-4. **Installer kompatible versjoner:** Spesifiser versjonsintervaller i requirements.txt
+1. **Bruk et nytt virtuelt miljø** for hvert prosjekt
+2. **Oppdater pakkene:** `pip install --upgrade <package>`
+3. **Kontroller kravene:** Bruk `pip check` for å finne konflikter
+4. **Installer kompatible versjoner:** Angi versjonsintervaller i requirements.txt
 
 ---
 
 ## Ytelsesproblemer
 
-### Problem: Kode kjører sakte
-**Symptomer:** Forsinkelser, tidsavbrudd, treg respons
+### Problem: Koden kjører sakte
+**Symptomer:** Forsinkelser, tidsavbrudd, manglende respons
 
 **Løsning:**
-1. **Reduser avlesningsfrekvens for sensorer:** Ikke les sensorer for ofte
-2. **Optimaliser løkker:** Unngå busy-waiting, bruk sleep() eller forsinkelser
+1. **Reduser sensoravlesningsfrekvensen:** Ikke les av sensorer for ofte
+2. **Optimaliser løkker:** Unngå aktiv venting, bruk sleep() eller forsinkelser
 3. **Minneproblemer:**
-   - Lukk unødvendige apper
+   - Lukk unødvendige programmer
    - Frigjør lagringsplass
    - Overvåk med `top` eller `htop` på Pi
-4. **SD-korthastighet:** Bruk raskere SD-kort eller SSD for Raspberry Pi
+4. **SD-korthastighet:** Bruk et raskere SD-kort eller en SSD til Raspberry Pi
 5. **Nettverksforsinkelser:** Bruk asynkrone operasjoner for nettverkskall
 
-### Problem: Ut av minne-feil
-**Feil:** `MemoryError` eller system frysing
+### Problem: Feil om at minnet er fullt
+**Feil:** `MemoryError` eller at systemet fryser
 
 **Løsning:**
 1. **For Raspberry Pi:**
-   - Lukk unødvendige apper
-   - Øk swap-plass
-   - Bruk lettere OS (Lite-versjon)
-   - Oppgrader RAM (Pi 4 har 2/4/8GB-alternativer)
+   - Lukk unødvendige programmer
+   - Øk swap-plassen
+   - Bruk et lettere operativsystem (Lite-versjon)
+   - Oppgrader RAM (Pi 4 har alternativer på 2,/4/og 8 GB)
 2. **For Wio Terminal:**
    - Reduser bufferstørrelser
    - Bruk mindre bilder
-   - Optimaliser strengbruk
-   - Sjekk for minnelekkasjer (ikke frigjort minne)
+   - Optimaliser bruken av strenger
+   - Se etter minnelekkasjer (minne som ikke frigjøres)
 
-### Problem: Datatap eller korrupsjon
+### Problem: Tap eller ødeleggelse av data
 **Symptomer:** Manglende meldinger, ødelagte filer
 
 **Løsning:**
-1. **SD-kort-problemer:**
-   - Bruk kvalitets-SD-kort (unngå billige/forfalskede)
-   - Regelmessige sikkerhetskopier
-   - Riktig nedstenging (ikke trekk strømmen)
-2. **Buffer overflow:** Øk bufferstørrelser i koden
-3. **Nettverksstabilitet:** Implementer retry-logikk og feilhåndtering
-4. **Kvalitet på tjenesten:** Bruk MQTT QoS 1 eller 2 for viktige meldinger
+1. **Problemer med SD-kort:**
+   - Bruk SD-kort av god kvalitet (unngå billige/forfalskede kort)
+   - Ta regelmessige sikkerhetskopier
+   - Slå av på riktig måte (ikke koble fra strømmen)
+2. **Bufferoverløp:** Øk bufferstørrelsene i koden
+3. **Nettverkspålitelighet:** Implementer logikk for nye forsøk og feilhåndtering
+4. **Quality of Service:** Bruk MQTT QoS 1 eller 2 for viktige meldinger
 
 ---
 
 ## Vanlige feilmeldinger
 
 ### `ModuleNotFoundError: No module named 'X'`
-**Årsak:** Pakke ikke installert eller virtual environment ikke aktivert
+**Årsak:** Pakken er ikke installert, eller det virtuelle miljøet er ikke aktivert
 
 **Løsning:**
 ```bash
 pip install X
 ```
-Sørg for at virtual environment er aktivert først.
+Kontroller at det virtuelle miljøet først er aktivert.
 
 ### `Permission denied` på Linux/macOS
-**Årsak:** Trenger forhøyede rettigheter eller filrettighetsproblem
+**Årsak:** Krever forhøyede tillatelser, eller det er et problem med filtillatelser
 
 **Løsning:**
 - For systemoperasjoner: Bruk `sudo`
-- For pip: IKKE bruk sudo med venv, aktiver venv først
-- For seriellport: Legg bruker til dialout-gruppen: `sudo usermod -a -G dialout $USER`, logg ut/inn igjen
+- For pip: IKKE bruk sudo med venv; aktiver venv først
+- For serieporten: Legg brukeren til i dialout-gruppen: `sudo usermod -a -G dialout $USER`, og logg deretter ut/og inn igjen
 
 ### `OSError: [Errno 98] Address already in use`
-**Årsak:** Port er allerede i bruk av en annen prosess
+**Årsak:** Porten brukes allerede av en annen prosess
 
 **Løsning:**
-1. Finn prosess som bruker port: `lsof -i :<port>` eller `netstat -ano | findstr :<port>`
-2. Avslutt prosess eller bruk annen port i koden din
+1. Finn prosessen som bruker porten: `lsof -i :<port>` eller `netstat -ano | findstr :<port>`
+2. Avslutt prosessen, eller bruk en annen port i koden
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Årsak:** SSL-sertifikatvalidering feiler
+**Årsak:** Validering av SSL-sertifikatet mislykkes
 
 **Løsning:**
-1. Oppdater sertifikater: `pip install --upgrade certifi`
-2. Sjekk systemtid er korrekt: `date`
-3. Kun for utvikling (ikke produksjon): Deaktiver verifikasjon i kode
+1. Oppdater sertifikatene: `pip install --upgrade certifi`
+2. Kontroller at systemklokken viser riktig tid: `date`
+3. Kun for utvikling (ikke produksjon): Deaktiver validering i koden
 
 ### `IndentationError: unexpected indent`
-**Årsak:** Python-innrykkproblemer (blanding av tab og space)
+**Årsak:** Problemer med innrykk i Python (blanding av tabulatorer/og mellomrom)
 
 **Løsning:**
-1. Bruk konsekvent innrykk (4 mellomrom er Python-standard)
-2. Konfigurer editor til å bruke mellomrom i stedet for tab
-3. VS Code: Sett `"editor.insertSpaces": true` og `"editor.tabSize": 4`
+1. Bruk konsekvent innrykk (4 mellomrom er standard i Python)
+2. Konfigurer redigeringsprogrammet til å bruke mellomrom i stedet for tabulatorer
+3. VS Code: Angi `"editor.insertSpaces": true` og `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` eller `UnicodeEncodeError`
-**Årsak:** Tegnkoding-problemer
+**Årsak:** Problemer med tegnkoding
 
 **Løsning:**
 ```python
-# Når du leser filer
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Når du skriver filer
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
 
 ---
 
-## Hvordan få hjelp
+## Få hjelp
 
 Hvis du har prøvd disse feilsøkingstrinnene og fortsatt har problemer:
 
-### 1. Sjekk eksisterende ressurser
-- **Dokumentasjon:** Se gjennom [README](README.md) og leksjonsinstruksjoner
-- **Maskinvareg Guider:** Se [hardware.md](hardware.md) for maskinvarespesifikk info
+### 1. Se gjennom eksisterende ressurser
+- **Dokumentasjon:** Se gjennom [README](README.md) og instruksjonene til leksjonen
+- **Maskinvareveiledninger:** Se i [hardware.md](hardware.md) for informasjon om spesifikk maskinvare
 - **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) for Grove-komponenter
 
 ### 2. Søk etter lignende problemer
-- **GitHub Issues:** Søk [eksisterende issues](https://github.com/microsoft/IoT-For-Beginners/issues)
+- **GitHub Issues:** Søk i [eksisterende saker](https://github.com/microsoft/IoT-For-Beginners/issues)
 - **Stack Overflow:** Søk etter feilmeldinger
-- **Enhetsforum:** Sjekk Raspberry Pi-fora eller Arduino-fora
+- **Enhetsfora:** Se i Raspberry Pi-forumene eller Arduino-forumene
 
-### 3. Opprett en GitHub Issue
+### 3. Opprett en GitHub-sak
 Hvis du ikke finner en løsning:
 1. Gå til [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-2. Klikk "New Issue"
+2. Klikk på «New Issue»
 3. Oppgi:
-   - Klar beskrivelse av problemet
-   - Trinn for å gjenskape feilen
-   - Feilmeldinger (full tekst)
-   - Maskinvare-/programvareversjoner
+   - En tydelig beskrivelse av problemet
+   - Trinn for å gjenskape problemet
+   - Feilmeldinger (fullstendig tekst)
+   - Maskinvare-/og programvareversjoner
    - Hva du allerede har prøvd
-   - Skjermbilder om relevant
+   - Skjermbilder hvis relevant
 
 ### 4. Bli med i fellesskapet
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Gi gode feilrapporter
-En god feilrapport inkluderer:
-- **Miljø:** OS, Python-versjon, maskinvare brukt
-- **Trinn for å gjenskape:** Eksakte trinn som forårsaker problemet
-- **Forventet oppførsel:** Hva som skal skje
-- **Faktisk oppførsel:** Hva som faktisk skjer
-- **Feilmeldinger:** Fullstendig feilmeldingstekst, ikke skjermbilder
+### 5. Skriv gode feilrapporter
+En god feilrapport inneholder:
+- **Miljø:** Operativsystem, Python-versjon, brukt maskinvare
+- **Trinn for å gjenskape problemet:** Nøyaktige trinn som fører til problemet
+- **Forventet virkemåte:** Hva som skal skje
+- **Faktisk virkemåte:** Hva som faktisk skjer
+- **Feilmeldinger:** Fullstendig feiltekst, ikke skjermbilder
 - **Kode:** Minimalt kodeeksempel som gjenskaper problemet
 
 ---
 
-## Tips for forebygging
+## Tips for å forebygge problemer
 
-### Generelle beste praksiser
-1. **Hold sikkerhetskopier:** Regelmessige sikkerhetskopier av fungerende SD-kort/kode
+### Generelle anbefalinger
+1. **Ta sikkerhetskopier:** Ta regelmessige sikkerhetskopier av fungerende SD-kort/kode
 2. **Dokumenter endringer:** Noter hva som fungerer i kommentarer
-3. **Versjonskontroll:** Bruk git for å spore kodeendringer
-4. **Test inkrementelt:** Test små endringer før du kombinerer
-5. **Les feilmeldinger:** De forteller ofte nøyaktig hva som er feil
-6. **Oppdater jevnlig:** Hold programvare/firmware oppdatert
-7. **Bruk kvalitetskomponenter:** Unngå billige kabler/strømforsyninger
-8. **Stabil strøm:** Bruk passende strømforsyning (spesielt Pi)
+3. **Versjonskontroll:** Bruk git til å spore kodeendringer
+4. **Test trinnvis:** Test små endringer før du kombinerer dem
+5. **Les feilmeldinger:** De forteller ofte nøyaktig hva som er galt
+6. **Oppdater jevnlig:** Hold programvaren/og fastvaren oppdatert
+7. **Bruk komponenter av god kvalitet:** Unngå billige kabler/og strømforsyninger
+8. **Stabil strømforsyning:** Bruk en egnet strømforsyning (særlig til Pi)
 
-### Utviklingsflyt
-1. **Start enkelt:** Begynn med eksempelcode som fungerer
-2. **Én endring om gangen:** Lett å finne hva som brytes
-3. **Test ofte:** Fang problemer tidlig
-4. **Hold det ryddig:** Organiser filer og kode logisk
-5. **Kommenter kode:** Fremtidige deg vil sette pris på det
+### Utviklingsarbeidsflyt
+1. **Begynn enkelt:** Begynn med eksempelkode som fungerer
+2. **Gjør én endring om gangen:** Det blir enklere å finne hva som skaper problemer
+3. **Test ofte:** Oppdag problemer tidlig
+4. **Hold det ryddig:** Organiser filer og kode på en logisk måte
+5. **Kommenter koden:** Fremtidige deg vil sette pris på det
 
 ---
 
-*Denne feilsøkingsguiden vedlikeholdes av fellesskapet. Hvis du finner en løsning på et problem som ikke er oppført her, vennligst vurder å [bidra](CONTRIBUTING.md) for å hjelpe andre!*
+*Denne feilsøkingsveiledningen vedlikeholdes av fellesskapet. Hvis du finner en løsning på et problem som ikke er oppført her, kan du gjerne vurdere å [bidra](CONTRIBUTING.md) for å hjelpe andre!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi søker nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk skal anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

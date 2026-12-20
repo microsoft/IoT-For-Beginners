@@ -1,18 +1,18 @@
-# Support
+# Help
 
-## How you go fit report wahala and get help  
+## How to report issues and get help  
 
-Dis project dey use GitHub Issues to track bugs and feature requests. Abeg make you check di issues wey don dey already before you go report new one so you no go repeat am. For new issues, report your bug or feature request as new Issue.
+Dis project dey use GitHub Issues to track bugs and requests for new features. Abeg search the existing issues before you report new ones, so you no create duplicates. To report a new issue, open a new Issue for your bug or request for a new feature.
 
-If you need help or you get question about how to use dis project, abeg contact us by raising issue for dis repo.
+If you need help or get questions about how to use dis project, abeg contact us by raising an issue for dis repo.
 
 ## Microsoft Support Policy  
 
-Support for dis **PROJECT or PRODUCT** na only di resources wey we list above.
+Help for dis **PROJECT or PRODUCT** no pass the resources wey dem list above.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automatic translation fit get mistake or no dey correct well. Di original dokyument for di native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

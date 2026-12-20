@@ -2,227 +2,227 @@
 
 ![Az óra áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-4.7344e074ea68fa54.webp)
 
-> A sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-Ezt az órát a [Hello IoT sorozat](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)keretében tartottuk. Az óra két videóból állt: egy egyórás leckéből, majd egy egyórás konzultációból, amely az óra egyes részeit részletesebben tárgyalta, és megválaszolta a kérdéseket.
+Ez a lecke a [Hello IoT sorozat részeként került megtartásra](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) a [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)keretében. A leckét két videóban tartották meg: egyórás lecke és egyórás konzultáció, amely mélyebben foglalkozott a lecke egyes részeivel és megválaszolta a kérdéseket.
 
-[![4. lecke: Csatlakoztasd eszközödet az internethez](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![4. lecke: Eszköz csatlakoztatása az internethez](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![4. lecke: Csatlakoztasd eszközödet az internethez – konzultáció](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![4. lecke: Eszköz csatlakoztatása az internethez – konzultáció](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
 > 🎥 Kattints a fenti képekre a videók megtekintéséhez
 
-## Óra előtti kvíz
+## Lecke előtti kvíz
 
-[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
+[Lecke előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/7)
 
 ## Bevezetés
 
-Az **I** az IoT-ben a következőt jelenti: **Internet** – vagyis azokat a felhőkapcsolatokat és szolgáltatásokat, amelyek az IoT-eszközök számos funkcióját lehetővé teszik: az eszközhöz csatlakoztatott érzékelők méréseinek összegyűjtésétől kezdve egészen a működtetőelemek vezérlésére szolgáló üzenetek küldéséig. Az IoT-eszközök jellemzően szabványos kommunikációs protokollon keresztül csatlakoznak egyetlen felhőalapú IoT-szolgáltatáshoz, amely az IoT-alkalmazás többi részéhez is kapcsolódik: az adatokkal kapcsolatos intelligens döntéseket hozó MI-szolgáltatásokhoz, valamint a vezérlésre vagy jelentéskészítésre szolgáló webalkalmazásokhoz.
+Az IoT-ben az **I** az **Internet** rövidítése – az IoT-eszközök számos funkcióját lehetővé tevő felhőkapcsolat és szolgáltatások összessége, az eszközhöz csatlakoztatott érzékelőktől származó mérések gyűjtésétől kezdve az aktuátorokat vezérlő üzenetek küldéséig. Az IoT-eszközök általában szabványos kommunikációs protokollal csatlakoznak egyetlen felhőalapú IoT-szolgáltatáshoz. Ez a szolgáltatás kapcsolódik az IoT-alkalmazás többi részéhez: az adatokkal kapcsolatos intelligens döntéseket hozó MI-szolgáltatásokhoz, valamint a vezérlésre és jelentéskészítésre szolgáló webalkalmazásokhoz.
 
-> 🎓 Az érzékelőktől gyűjtött és a felhőbe küldött adatokat telemetriának nevezzük.
+> 🎓 Az érzékelőkből gyűjtött és a felhőbe küldött adatokat telemetriának nevezzük.
 
-Az IoT-eszközök üzeneteket is fogadhatnak a felhőből. Ezek az üzenetek gyakran parancsokat tartalmaznak, vagyis utasításokat valamilyen művelet végrehajtására – akár belső műveletként (például újraindításként vagy a firmware frissítéseként), akár egy működtetőelem használatával (például egy lámpa felkapcsolásával).
+Az IoT-eszközök üzeneteket is fogadhatnak a felhőből. Az üzenetek gyakran parancsokat tartalmaznak, vagyis utasításokat egy művelet végrehajtására, akár belsőleg, (például újraindításra vagy a firmware frissítésére), akár egy aktuátor használatával, (például egy lámpa felkapcsolásával).
 
-Ez a lecke bemutat néhány kommunikációs protokollt, amelyekkel az IoT-eszközök csatlakozhatnak a felhőhöz, valamint az általuk küldhető és fogadható adatok típusait. Mindkettőt gyakorlatban is kipróbálod: internetes vezérlést adsz az éjjeli lámpádhoz, és a LED vezérlési logikáját egy helyben futó „szerveroldali” kódba helyezed át.
+Ez a lecke bemutat néhány kommunikációs protokollt, amellyel az IoT-eszközök csatlakozhatnak a felhőhöz, valamint az általuk küldhető vagy fogadható adatok típusait. A gyakorlatban is kipróbálhatod ezeket: internetes vezérlést adsz az éjjeli lámpádhoz, és a LED vezérlési logikáját a helyben futó „szerveroldali” kódba helyezed át.
 
-Ebben a leckében a következőket vesszük át:
+Ebben a leckében a következőkkel foglalkozunk:
 
 * [Kommunikációs protokollok](#communication-protocols)
-* [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
+* [Üzenetsor-kezelési telemetriaátviteli protokoll (MQTT)](#message-queueing-telemetry-transport-mqtt)
 * [Telemetria](#telemetry)
 * [Parancsok](#commands)
 
 ## Kommunikációs protokollok
 
-Az IoT-eszközök internetes kommunikációjához több népszerű kommunikációs protokollt használnak. A legelterjedtebbek a közzététel/és feliratkozás alapú üzenetküldésre épülnek, amelyhez valamilyen közvetítő szükséges. Az IoT-eszközök csatlakoznak a közvetítőhöz, közzéteszik a telemetriai adatokat, és feliratkoznak a parancsokra. A felhőszolgáltatások szintén csatlakoznak a közvetítőhöz, feliratkoznak az összes telemetriai üzenetre, és parancsokat tesznek közzé egyes eszközöknek vagy eszközcsoportoknak.
+Az IoT-eszközök internetes kommunikációjára számos népszerű protokoll létezik. A legnépszerűbbek a közzététel//feliratkozás alapú üzenetküldésen alapulnak, és valamilyen közvetítőn keresztül működnek. Az IoT-eszközök csatlakoznak a közvetítőhöz, telemetriát tesznek közzé, és feliratkoznak a parancsokra. A felhőszolgáltatások szintén csatlakoznak a közvetítőhöz, feliratkoznak az összes telemetriaüzenetre, és parancsokat tesznek közzé egyes eszközöknek vagy eszközcsoportoknak.
 
-![Az IoT-eszközök csatlakoznak egy közvetítőhöz, közzéteszik a telemetriai adatokat, és feliratkoznak a parancsokra. A felhőszolgáltatások csatlakoznak a közvetítőhöz, feliratkoznak az összes telemetriai adatra, és parancsokat küldenek az egyes eszközöknek.](../../../../../translated_images/hu/pub-sub.7c7ed43fe9fd15d4.webp)
+![Az IoT-eszközök közvetítőhöz csatlakoznak, telemetriát tesznek közzé, és feliratkoznak a parancsokra. A felhőszolgáltatások csatlakoznak a közvetítőhöz, feliratkoznak az összes telemetriaüzenetre, és parancsokat küldenek az egyes eszközöknek.](../../../../../translated_images/hu/pub-sub.7c7ed43fe9fd15d4.webp)
 
-Az MQTT az IoT-eszközök legnépszerűbb kommunikációs protokollja, és ebben a leckében ezzel foglalkozunk. További protokollok például az AMQP és a HTTP/HTTPS.
+Az MQTT az IoT-eszközök legnépszerűbb kommunikációs protokollja, és ezzel foglalkozik ez a lecke. További protokollok az AMQP és a HTTP,/HTTPS.
 
-## Message Queueing Telemetry Transport (MQTT)
+## Üzenetsor-kezelési telemetriaátviteli protokoll (MQTT)
 
-[Az MQTT](http://mqtt.org) egy könnyű, nyílt szabványú üzenetküldési protokoll, amellyel üzenetek küldhetők az eszközök között. 1999-ben tervezték olajvezetékek felügyeletére, majd 15 évvel később az IBM nyílt szabványként tette közzé.
+[Az MQTT](http://mqtt.org) egy könnyű, nyílt szabványú üzenetküldési protokoll, amellyel eszközök között küldhetők üzenetek. 1999-ben tervezték olajvezetékek felügyeletére, majd 15 évvel később az IBM nyílt szabványként tette közzé.
 
-Az MQTT egyetlen közvetítőből és több kliensből áll. Minden kliens csatlakozik a közvetítőhöz, amely az üzeneteket a megfelelő kliensekhez irányítja. Az üzeneteket névvel ellátott témakörök alapján továbbítják, nem pedig közvetlenül egy adott kliensnek. Egy kliens közzétehet üzenetet egy témakörben, és minden olyan kliens megkapja az üzenetet, amely feliratkozott arra a témakörre.
+Az MQTT egyetlen közvetítőből és több kliensből áll. Minden kliens csatlakozik a közvetítőhöz, amely a megfelelő kliensekhez irányítja az üzeneteket. Az üzeneteket névvel ellátott témakörök alapján irányítják, nem pedig közvetlenül egy-egy kliensnek küldik. Egy kliens közzétehet egy üzenetet egy témakörben, és minden, arra a témakörre feliratkozott kliens megkapja az üzenetet.
 
-![Egy IoT-eszköz telemetriai adatot tesz közzé a /telemetriai témakörben, a felhőszolgáltatás pedig feliratkozik erre a témakörre](../../../../../translated_images/hu/mqtt.cbf7f21d9adc3e17.webp)
+![Egy IoT-eszköz telemetriát tesz közzé a /telemetria témakörben, a felhőszolgáltatás pedig feliratkozik erre a témakörre](../../../../../translated_images/hu/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Nézz utána! Ha sok IoT-eszközöd van, hogyan biztosíthatod, hogy az MQTT-közvetítőd kezelni tudja az összes üzenetet?
+✅ Nézz utána! Ha sok IoT-eszközöd van, hogyan biztosíthatod, hogy az MQTT-közvetítő kezelni tudja az összes üzenetet?
 
 ### IoT-eszköz csatlakoztatása az MQTT-hez
 
-Az éjjeli lámpa internetes vezérlésének első lépése, hogy csatlakoztatjuk egy MQTT-közvetítőhöz.
+Az éjjeli lámpa internetes vezérlésének első lépése az, hogy csatlakoztatjuk egy MQTT-közvetítőhöz.
 
 #### Feladat
 
 Csatlakoztasd az eszközödet egy MQTT-közvetítőhöz.
 
-A lecke ezen részében csatlakoztatod az IoT-éjjeli lámpádat az internethez, hogy távolról is vezérelhető legyen. A lecke későbbi részében az IoT-eszközöd MQTT-n keresztül, egy nyilvános MQTT-közvetítőre küld majd egy, a fényszintet tartalmazó telemetriai üzenetet. Ezt egy általad írt szerverkód fogadja, ellenőrzi a fényszintet, majd visszaküld egy parancsüzenetet az eszköznek, amely utasítja a LED be- vagy kikapcsolására.
+A lecke ezen részében csatlakoztatod az IoT-éjjeli lámpádat az internethez, hogy távolról vezérelhesd. A lecke későbbi részében az IoT-eszközöd MQTT-n keresztül telemetriaüzenetet küld egy nyilvános MQTT-közvetítőnek a fényerő értékével. Ezt egy általad írt szerverkód fogadja, ellenőrzi a fényerőt, majd parancsüzenetet küld vissza az eszköznek, amelyben utasítja a LED fel- vagy lekapcsolására.
 
-Egy ilyen megoldás valós alkalmazása lehet például több fényérzékelő adatainak összegyűjtése, mielőtt felkapcsolnánk a lámpákat egy sok lámpával felszerelt helyen, például egy stadionban. Így elkerülhető lenne a lámpák felkapcsolása, ha csak egy érzékelőt takarna el egy felhő vagy egy madár, miközben a többi érzékelő elegendő fényt észlel.
+Egy ilyen rendszer valós felhasználási esete lehet több fényérzékelő adatainak összegyűjtése, mielőtt egy sok lámpával rendelkező helyszínen – például egy stadionban – felkapcsolnák a világítást. Így elkerülhető, hogy felkapcsolják a lámpákat, ha csak egy érzékelőt takart el egy felhő vagy madár, a többi érzékelő viszont elegendő fényt mért.
 
-✅ Milyen más esetekben kell több érzékelő adatait kiértékelni a parancsok küldése előtt?
+✅ Milyen más esetben kell több érzékelő adatait kiértékelni, mielőtt parancsokat küldenénk?
 
-Ahelyett, hogy a feladat részeként egy MQTT-közvetítő beállításának bonyodalmaival foglalkoznál, használhatsz egy nyilvános tesztszervert, amely az alábbi szoftvert futtatja: [Eclipse Mosquitto](https://www.mosquitto.org), egy nyílt forráskódú MQTT-közvetítőt. Ez a tesztközvetítő nyilvánosan elérhető a [test.mosquitto.org](https://test.mosquitto.org)címen, és nem szükséges hozzá fiókot létrehozni, ezért kiváló eszköz MQTT-kliensek és -szerverek tesztelésére.
+Ahelyett, hogy a feladat részeként egy MQTT-közvetítő beállításának bonyodalmaival foglalkoznál, használhatsz egy nyilvános tesztkiszolgálót, amelyen a következő fut: [Eclipse Mosquitto](https://www.mosquitto.org), egy nyílt forráskódú MQTT-közvetítő. Ez a tesztközvetítő nyilvánosan elérhető a következő címen: [test.mosquitto.org](https://test.mosquitto.org), és nem szükséges hozzá fiókot létrehozni, ezért kiváló eszköz MQTT-kliensek és -kiszolgálók tesztelésére.
 
-> 💁 Ez a tesztközvetítő nyilvános és nem biztonságos. Bárki lehallgathatja, amit közzéteszel, ezért ne használj olyan adatokat, amelyeket bizalmasan kell kezelned.
+> 💁 Ez a tesztközvetítő nyilvános és nem biztonságos. Bárki figyelheti, amit közzéteszel, ezért ne használj olyan adatokat, amelyeket bizalmasan kell kezelni.
 
-![A feladat folyamatábrája: a rendszer leolvassa és ellenőrzi a fényszintet, majd vezérli a LED-et](../../../../../translated_images/hu/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![A feladat folyamatábrája: a rendszer leolvassa és ellenőrzi a fényerőt, majd vezérli a LED-et](../../../../../translated_images/hu/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Az alábbi, eszközödnek megfelelő lépéseket követve csatlakoztasd azt az MQTT-közvetítőhöz:
+Az alábbi megfelelő lépéseket követve csatlakoztasd az eszközödet az MQTT-közvetítőhöz:
 
 * [Arduino – Wio Terminal](wio-terminal-mqtt.md)
 * [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-mqtt.md)
 
-### Az MQTT részletesebben
+### Részletesebben az MQTT-ről
 
-A témakörök hierarchiába rendezhetők, és a kliensek helyettesítő karakterek használatával a hierarchia különböző szintjeire iratkozhatnak fel. Például a hőmérsékleti telemetriai üzeneteket küldheted a `/telemetry/temperature` témakörbe, a páratartalomra vonatkozó üzeneteket pedig a `/telemetry/humidity` témakörbe; a felhőalkalmazásodban pedig feliratkozhatsz a `/telemetry/*` témakörre, így megkapod a hőmérsékleti és páratartalmi telemetriai üzeneteket is.
+A témakörök hierarchiába rendezhetők, és a kliensek helyettesítő karakterekkel a hierarchia különböző szintjeire iratkozhatnak fel. Például a hőmérsékleti telemetriaüzeneteket küldheted a `/telemetry/temperature` témakörbe, a páratartalomra vonatkozó üzeneteket pedig a `/telemetry/humidity` témakörbe, majd a felhőalkalmazásodban feliratkozhatsz a `/telemetry/*` témakörre, hogy mind a hőmérsékleti, mind a páratartalmi telemetriaüzeneteket megkapd.
 
-Az üzenetek különböző szolgáltatásminőségi szintekkel küldhetők (QoS), amely meghatározza, milyen garanciával érkezik meg az üzenet.
+Az üzenetek különböző szolgáltatásminőségi szintekkel küldhetők, ezek jele: (QoS). Ez határozza meg, milyen garancia vonatkozik az üzenet kézbesítésére.
 
-* Legfeljebb egyszer – az üzenetet csak egyszer küldik el, a kliens és a közvetítő pedig nem tesz további lépéseket a kézbesítés visszaigazolására (tűz és felejtsd).
-* Legalább egyszer – a küldő többször is újraküldi az üzenetet, amíg visszaigazolást nem kap (visszaigazolt kézbesítés).
-* Pontosan egyszer – a küldő és a fogadó kétlépcsős kézfogást hajt végre, hogy biztosítsák: az üzenetből csak egy példány érkezik meg (garantált kézbesítés).
+* Legfeljebb egyszer – az üzenetet csak egyszer küldik el, és sem a kliens, sem a közvetítő nem tesz további lépéseket a kézbesítés visszaigazolására („küldd el, és felejtsd el”).
+* Legalább egyszer – a küldő többször újraküldi az üzenetet, amíg visszaigazolást nem kap (visszaigazolt kézbesítés).
+* Pontosan egyszer – a küldő és a fogadó kétlépcsős kézfogást hajt végre annak biztosítására, hogy az üzenetből csak egy példány érkezzen meg (garantált kézbesítés).
 
-✅ Milyen helyzetben lehet szükség garantált kézbesítésre a tűz és felejtsd módszer helyett?
+✅ Milyen esetekben lehet szükség garantált kézbesítésű üzenetre a „küldd el, és felejtsd el” módszer helyett?
 
-Bár a Message Queueing név (rövidítése az MQTT), a protokoll valójában nem támogatja az üzenetsorokat. Ez azt jelenti, hogy ha egy kliens lekapcsolódik, majd újracsatlakozik, nem kapja meg a lekapcsolódás alatt küldött üzeneteket, kivéve azokat, amelyek feldolgozását a QoS-folyamat segítségével már megkezdte. Az üzenetekhez beállítható egy megőrzési jelző. Ha ez be van állítva, az MQTT-közvetítő eltárolja az adott témakörben utoljára küldött üzenetet, és elküldi azt minden olyan kliensnek, amely később feliratkozik a témakörre. Így a kliensek mindig megkapják a legfrissebb üzenetet.
+Bár a névben szerepel az, hogy Message Queueing ((az MQTT betűszava)), valójában nem támogat üzenetsorokat. Ez azt jelenti, hogy ha egy kliens lecsatlakozik, majd újra csatlakozik, nem kapja meg a lecsatlakozás alatt küldött üzeneteket, kivéve azokat, amelyek feldolgozását már megkezdte a QoS-folyamat segítségével. Az üzenetekhez megtartási jelző állítható be. Ha ez be van állítva, az MQTT-közvetítő eltárolja az adott témakörben utoljára küldött, ezzel a jelzővel ellátott üzenetet, és elküldi minden olyan kliensnek, amely később feliratkozik a témakörre. Így a kliensek mindig a legfrissebb üzenetet kapják meg.
 
-Az MQTT támogat egy életben tartó funkciót is, amely ellenőrzi, hogy a kapcsolat továbbra is aktív-e az üzenetek közötti hosszabb szünetekben.
+Az MQTT életben tartó funkciót is támogat, amely hosszabb üzenetszünetek alatt ellenőrzi, hogy a kapcsolat továbbra is aktív-e.
 
-> 🦟 [Az Eclipse Foundation Mosquitto szoftvere](https://mosquitto.org) ingyenes MQTT-közvetítőt kínál, amelyet saját magad is futtathatsz az MQTT kipróbálásához. Emellett egy nyilvános MQTT-közvetítőt is biztosít a kód tesztelésére, amely a következő címen érhető el: [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Az Eclipse Foundation Mosquitto szolgáltatása](https://mosquitto.org) ingyenes, saját magad által futtatható MQTT-közvetítőt kínál az MQTT kipróbálásához, valamint egy nyilvános MQTT-közvetítőt is, amellyel tesztelheted a kódodat. Ez utóbbi a következő címen érhető el: [test.mosquitto.org](https://test.mosquitto.org).
 
 Az MQTT-kapcsolatok lehetnek nyilvánosak és nyitottak, vagy felhasználónevekkel és jelszavakkal, illetve tanúsítványokkal titkosíthatók és biztonságossá tehetők.
 
-> 💁 Az MQTT TCP/IP felett kommunikál, amely ugyanaz az alapul szolgáló hálózati protokoll, mint a HTTP esetében, de másik porton. Az MQTT-t webes alkalmazásokkal való kommunikációhoz böngészőben futó webalkalmazásokon keresztül is használhatod, illetve olyan helyzetekben, amikor tűzfalak vagy más hálózati szabályok blokkolják a szabványos MQTT-kapcsolatokat.
+> 💁 Az MQTT TCP-n keresztül kommunikál/IP-n, ugyanazon az alapul szolgáló hálózati protokollon, mint a HTTP, de másik porton. Az MQTT-t webes alkalmazások böngészővel történő kommunikációjához websocketeken keresztül is használhatod, illetve olyan esetekben, amikor tűzfalak vagy más hálózati szabályok blokkolják a szabványos MQTT-kapcsolatokat.
 
 ## Telemetria
 
-A telemetria szó görög eredetű elemekből származik, és távoli mérésre utal. A telemetria érzékelőkből történő adatgyűjtést és az adatok felhőbe küldését jelenti.
+A telemetria szó görög eredetű elemekből származik, jelentése: távoli mérés. A telemetria érzékelőadatok gyűjtése és felhőbe küldése.
 
-> 💁 Az egyik legkorábbi telemetriai eszközt Franciaországban találták fel 1874-ben. Valós idejű időjárási adatokat és hóvastagságot továbbított a Mont Blanc-ról Párizsba. Fizikai vezetékeket használt, mivel akkoriban még nem álltak rendelkezésre vezeték nélküli technológiák.
+> 💁 Az egyik legkorábbi telemetriai eszközt Franciaországban találták fel 1874-ben. Valós időben továbbította az időjárási adatokat és a hóvastagságot a Mont Blanc-ról Párizsba. Fizikai vezetékeket használt, mivel akkoriban még nem léteztek vezeték nélküli technológiák.
 
-Nézzük meg újra az 1. leckében szereplő okostermosztát példáját.
+Nézzük meg újra az 1. leckében szereplő intelligens termosztát példáját.
 
-![Internetre csatlakoztatott termosztát több helyiségérzékelővel](../../../../../translated_images/hu/telemetry.21e5d8b97649d2eb.webp)
+![Internethez csatlakozó termosztát több helyiségi érzékelővel](../../../../../translated_images/hu/telemetry.21e5d8b97649d2eb.webp)
 
-A termosztát hőmérséklet-érzékelőkkel gyűjt telemetriai adatokat. Valószínűleg van benne egy beépített hőmérséklet-érzékelő, és vezeték nélküli protokollon, például a [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
+A termosztát hőmérséklet-érzékelőkkel gyűjt telemetriaadatokat. Valószínűleg van benne egy beépített hőmérséklet-érzékelő, és több külső hőmérséklet-érzékelőhöz is csatlakozhat valamilyen vezeték nélküli protokollon, például [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
-keresztül több külső hőmérséklet-érzékelőhöz is csatlakozhat. Az általa küldött telemetriai adatok például így nézhetnek ki:
+Az általa küldött telemetriaadatok például a következők lehetnek:
 
 | Név | Érték | Leírás |
 | ---- | ----- | ----------- |
 | `thermostat_temperature` | 18 °C | A termosztát beépített hőmérséklet-érzékelője által mért hőmérséklet |
-| `livingroom_temperature` | 19 °C | Egy távoli hőmérséklet-érzékelő által mért hőmérséklet, amelynek a neve `livingroom` a helyiség azonosítására szolgál |
-| `bedroom_temperature` | 21 °C | Egy távoli hőmérséklet-érzékelő által mért hőmérséklet, amelynek a neve `bedroom` a helyiség azonosítására szolgál |
+| `livingroom_temperature` | 19 °C | Egy távoli hőmérséklet-érzékelő által mért hőmérséklet; az érzékelő neve `livingroom` azt a helyiséget azonosítja, amelyben található |
+| `bedroom_temperature` | 21 °C | Egy távoli hőmérséklet-érzékelő által mért hőmérséklet; az érzékelő neve `bedroom` azt a helyiséget azonosítja, amelyben található |
 
-A felhőszolgáltatás ezután felhasználhatja ezeket a telemetriai adatokat annak eldöntésére, hogy milyen parancsokat küldjön a fűtés vezérléséhez.
+A felhőszolgáltatás ezután a telemetriaadatok alapján dönthet arról, milyen parancsokat küldjön a fűtés vezérléséhez.
 
 ### Telemetria küldése az IoT-eszközödről
 
-Az éjjeli lámpa internetes vezérlésének következő lépése a fényszint telemetriai adatainak elküldése az MQTT-közvetítőnek egy telemetriai témakörben.
+Az éjjeli lámpa internetes vezérlésének következő lépése a fényerőre vonatkozó telemetria elküldése az MQTT-közvetítőnek egy telemetria-témakörben.
 
 #### Feladat – telemetria küldése az IoT-eszközödről
 
-Küldj fényszint-telemetriai adatokat az MQTT-közvetítőnek.
+Küldj fényerőadatokat telemetriaként az MQTT-közvetítőnek.
 
-Az adatokat JSON-kódolással küldjük – ez a JavaScript Object Notation rövidítése, egy szabvány, amely kulcs-/érték párok segítségével kódolja az adatokat szöveges formában.
+Az adatokat JSON-ként küldjük – a JSON a JavaScript Object Notation rövidítése, és a szöveges adatkódolás szabványa, amely kulcs/érték párokat használ.
 
 ✅ Ha még nem találkoztál a JSON-nal, többet is megtudhatsz róla a [JSON.org dokumentációjában](https://www.json.org/).
 
-Az alábbi, eszközödnek megfelelő lépéseket követve küldj telemetriai adatokat az eszközödről az MQTT-közvetítőnek:
+Az alábbi megfelelő lépéseket követve küldj telemetriát az eszközödről az MQTT-közvetítőnek:
 
 * [Arduino – Wio Terminal](wio-terminal-telemetry.md)
 * [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-telemetry.md)
 
 ### Telemetria fogadása az MQTT-közvetítőtől
 
-Nincs értelme telemetriát küldeni, ha nincs a másik oldalon senki, aki fogadja. A fényszintre vonatkozó telemetriai adatokat valaminek figyelnie kell, hogy feldolgozza őket. Egy nagyobb IoT-alkalmazás részeként ezt a „szerveroldali” kódot telepítenéd egy felhőszolgáltatásba, most azonban helyben, a számítógépeden fogod futtatni (vagy a Pi-n, ha közvetlenül azon programozol). A szerverkód egy Python-alkalmazásból áll, amely MQTT-n keresztül fogadja a fényszintet tartalmazó telemetriai üzeneteket. A lecke későbbi részében kiegészíted úgy, hogy válaszként parancsüzenetet küldjön, amely utasítja a LED be- vagy kikapcsolására.
+Nincs értelme telemetriát küldeni, ha a másik oldalon senki sem fogadja. A fényerőadatokat valaminek fogadnia kell, hogy feldolgozza őket. Ez a „szerverkód” olyan kód, amelyet egy nagyobb IoT-alkalmazás részeként felhőszolgáltatásba telepítenél, de most helyben, a számítógépeden fogod futtatni (vagy a Pi-den, ha közvetlenül azon programozol). A szerverkód egy Python-alkalmazásból áll, amely MQTT-n keresztül figyeli a fényerőadatokat tartalmazó telemetriaüzeneteket. A lecke későbbi részében úgy módosítod, hogy válaszként parancsüzenetet küldjön, amely utasítja a LED fel- vagy lekapcsolására.
 
-✅ Nézz utána: Mi történik az MQTT-üzenetekkel, ha nincs fogadó?
+✅ Nézz utána: Mi történik az MQTT-üzenetekkel, ha nincs, aki fogadja őket?
 
 #### A Python és a VS Code telepítése
 
-Ha a Python és a VS Code még nincs telepítve a számítógépedre, telepítened kell mindkettőt a szerver programozásához. Ha virtuális IoT-eszközt használsz, vagy Raspberry Pi-n dolgozol, kihagyhatod ezt a lépést, mivel ezeknek már telepítve és beállítva kell lenniük.
+Ha a Python és a VS Code még nincs telepítve a számítógépedre, mindkettőt telepítened kell a szerverkód megírásához. Ha virtuális IoT-eszközt használsz, vagy Raspberry Pi-n dolgozol, kihagyhatod ezt a lépést, mert ezeknek már telepítve és beállítva kell lenniük.
 
 ##### Feladat – a Python és a VS Code telepítése
 
-Telepítsd a Pythont és a VS Code-ot.
+Telepítsd a Python és a VS Code programot.
 
-1. Telepítsd a Pythont. A legfrissebb Python-verzió telepítésére vonatkozó útmutatót a [Python letöltési oldalán](https://www.python.org/downloads/) találod.
+1. Telepítsd a Pythont. Útmutatásért tekintsd meg a [Python-letöltések oldalát](https://www.python.org/downloads/) a Python legújabb verziójának telepítéséről.
 
-1. Telepítsd a Visual Studio Code-ot (VS Code). Ezzel a szerkesztővel fogod megírni a virtuális eszköz Python-kódját. A VS Code telepítésére vonatkozó útmutatót a [VS Code dokumentációjában](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) találod.
+1. Telepítsd a Visual Studio Code-ot (VS Code). Ezt a szerkesztőt fogod használni a virtuális eszköz kódjának Pythonban történő megírásához. A VS Code telepítésével kapcsolatos útmutatásért tekintsd meg a [VS Code dokumentációját](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 Ha van kedvenc eszközöd, nyugodtan használhatsz bármilyen Python IDE-t vagy szerkesztőt ezekhez a leckékhez, de az útmutatások a VS Code használatán alapulnak.
+    > 💁 Ha van olyan kedvenc eszközöd, amelyet szívesebben használsz, nyugodtan használhatsz bármilyen Python IDE-t vagy szerkesztőt ezekhez a leckékhez, de az útmutatók a VS Code használatán alapulnak.
 
-1. Telepítsd a VS Code Pylance-bővítményét. Ez a bővítmény Python-nyelvi támogatást biztosít a VS Code-hoz. A bővítmény telepítésére vonatkozó útmutatót a [Pylance-bővítmény dokumentációjában](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) találod.
+1. Telepítsd a VS Code Pylance-bővítményét. Ez a VS Code-bővítmény Python nyelvi támogatást biztosít. A bővítmény VS Code-ba történő telepítésével kapcsolatos útmutatásért tekintsd meg a [Pylance-bővítmény dokumentációját](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
 #### Python virtuális környezet beállítása
 
-A Python egyik hatékony funkciója, hogy telepíthetők [pip-csomagok](https://pypi.org) – ezek mások által írt, majd az interneten közzétett kódcsoportok. Egyetlen paranccsal telepíthetsz egy pip-csomagot a számítógépedre, majd használhatod a kódodban. A pip segítségével telepítesz majd egy csomagot, amellyel MQTT-n keresztül kommunikálhatsz.
+A Python egyik hatékony funkciója, hogy telepíthetők [pip-csomagok](https://pypi.org) – ezek mások által írt és az interneten közzétett kódcsoportok. Egyetlen paranccsal telepíthetsz egy pip-csomagot a számítógépedre, majd felhasználhatod a kódodban. A pip segítségével fogsz telepíteni egy csomagot az MQTT-n keresztüli kommunikációhoz.
 
-Alapértelmezés szerint egy csomag telepítésekor az a számítógépén mindenhol elérhetővé válik, ami problémákhoz vezethet a csomagverziókkal – például egy alkalmazás a csomag egy olyan verziójától függ, amelyet egy másik alkalmazás számára telepített új verzió működésképtelenné tesz. A probléma megkerüléséhez használhat egy [Python-virtuális környezetet](https://docs.python.org/3/library/venv.html), amely lényegében a Python egy külön mappában tárolt másolata. Ha pip-csomagokat telepít, azok csak ebbe a mappába kerülnek.
+Alapértelmezés szerint egy csomag telepítésekor az a számítógépeden mindenütt elérhetővé válik, ami problémákhoz vezethet a csomagverziókkal – például ha egy alkalmazás egy csomag olyan verziójától függ, amely egy másik alkalmazáshoz telepített új verzió miatt meghibásodik. A probléma megkerülésére használhatsz egy [Python virtuális környezetet](https://docs.python.org/3/library/venv.html), amely lényegében a Python egy külön mappában lévő másolata; a pip-csomagok pedig telepítéskor csak ebbe a mappába kerülnek.
 
-##### Feladat – Python-virtuális környezet beállítása
+##### Feladat – Python virtuális környezet beállítása
 
-Állítson be egy Python-virtuális környezetet, és telepítse az MQTT pip-csomagokat.
+Állíts be egy Python virtuális környezetet, és telepítsd az MQTT pip-csomagokat.
 
-1. A terminálban vagy parancssorban futtassa az alábbi parancsot egy tetszőleges helyen egy új könyvtár létrehozásához és megnyitásához:
+1. A terminálban vagy parancssorban futtasd az alábbi parancsot egy tetszőleges helyen, hogy létrehozz és megnyiss egy új könyvtárat:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Most futtassa az alábbi parancsot virtuális környezet létrehozásához a következő mappában: `.venv` mappa
+1. Most futtasd az alábbi parancsot, hogy virtuális környezetet hozz létre a `.venv` mappában
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Kifejezetten meg kell hívnia a `python3` parancsot a virtuális környezet létrehozásához, arra az esetre, ha a Python 3 mellett a Python 2 is telepítve van (legújabb verzió). Ha telepítve van a Python 2, akkor a `python` a Python 3 helyett a Python 2-t fogja használni
+    > 💁 Kifejezetten a `python3` parancsot kell meghívnod a virtuális környezet létrehozásához, arra az esetre, ha a Python 3 mellett a Python 2 is telepítve van (a legújabb verzió). Ha telepítve van a Python 2, akkor a `python` parancs Python 3 helyett Python 2-t fog használni
 
-1. Aktiválja a virtuális környezetet:
+1. Aktiváld a virtuális környezetet:
 
     * Windows rendszeren:
-        * Ha a Parancssort vagy a Windows Terminálban megnyitott Parancssort használja, futtassa a következőt:
+        * Ha a Parancssort vagy a Windows Terminalban lévő Parancssort használod, futtasd ezt:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Ha a PowerShellt használja, futtassa a következőt:
+        * Ha PowerShellt használsz, futtasd ezt:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * macOS vagy Linux rendszeren futtassa a következőt:
+    * macOS vagy Linux rendszeren futtasd ezt:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Ezeket a parancsokat ugyanabból a helyről kell futtatnia, ahol a virtuális környezet létrehozásához használt parancsot futtatta. Soha nem kell belépnie a `.venv` mappába; mindig az aktiváló parancsot futtassa, és a csomagok telepítésére vagy a kód futtatására szolgáló parancsokat abból a mappából adja ki, ahol a virtuális környezetet létrehozta.
+    > 💁 Ezeket a parancsokat ugyanabból a helyről kell futtatnod, ahol a virtuális környezet létrehozására szolgáló parancsot futtattad. Soha nem kell belépned a `.venv` mappába; az aktiváló parancsot, valamint a csomagok telepítésére vagy a kód futtatására szolgáló parancsokat mindig abból a mappából futtasd, ahol a virtuális környezetet létrehoztad.
 
-1. A virtuális környezet aktiválása után az alapértelmezett `python` parancs a virtuális környezet létrehozásához használt Python-verziót fogja futtatni. A verzió lekérdezéséhez futtassa a következőt:
+1. A virtuális környezet aktiválása után az alapértelmezett `python` parancs a virtuális környezet létrehozásához használt Python-verziót fogja elindítani. A verzió lekérdezéséhez futtasd ezt:
 
     ```sh
     python --version
     ```
 
-    A kimenet a következőhöz lesz hasonló:
+    A kimenet az alábbihoz hasonló lesz:
 
     ```output
     (.venv) ➜  nightlight-server python --version
     Python 3.9.1
     ```
 
-    > 💁 Jelenleg támogatott Python-verziót használjon. A Paho-MQTT 2-höz Python 3.7-es vagy újabb verzió szükséges. Ha a Python-verziója túl régi, telepítsen egy támogatott verziót, és hozza létre újra ezt a virtuális környezetet.
+    > 💁 Jelenleg támogatott Python-verziót használj. A Paho-MQTT 2-höz Python 3.7-es vagy újabb verzió szükséges. Ha a Python-verziód túl régi, telepíts egy támogatott verziót, és hozd létre újra ezt a virtuális környezetet.
 
-1. Futtassa a következő parancsokat a pip-csomag telepítéséhez: [Paho-MQTT](https://pypi.org/project/paho-mqtt/), egy népszerű MQTT-könyvtár.
+1. Futtasd az alábbi parancsokat a [Paho-MQTT](https://pypi.org/project/paho-mqtt/)népszerű MQTT-könyvtár pip-csomagjának telepítéséhez.
 
     ```sh
     pip install "paho-mqtt>=2.1,<3"
@@ -236,44 +236,44 @@ Most már megírható a szerverkód Pythonban.
 
 ##### Feladat – a szerverkód megírása
 
-Írja meg a szerverkódot.
+Írd meg a szerverkódot.
 
-1. Futtassa a következőt a terminálban vagy a parancssorban, a virtuális környezeten belül egy `app.py`:
+1. A terminálban vagy parancssorban futtasd az alábbi parancsot a virtuális környezetben egy Python-fájl létrehozásához, amelynek neve `app.py`:
 
-    * nevű Python-fájl létrehozásához:
+    * Windows rendszeren futtasd ezt:
 
         ```cmd
         type nul > app.py
         ```
 
-    * Windows rendszeren futtassa a következőt:
+    * macOS vagy Linux rendszeren futtasd ezt:
 
         ```cmd
         touch app.py
         ```
 
-1. macOS vagy Linux rendszeren futtassa a következőt:
+1. Nyisd meg az aktuális mappát a VS Code-ban:
 
     ```sh
     code .
     ```
 
-1. Nyissa meg az aktuális mappát a VS Code-ban:
+1. A VS Code elindításakor aktiválja a Python virtuális környezetet. Ezt az alsó állapotsorban jelzi:
 
-    ![A VS Code elindulásakor aktiválja a Python-virtuális környezetet. Ez az alsó állapotsorban jelenik meg:](../../../../../translated_images/hu/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![A VS Code-ban látható, kiválasztott virtuális környezet](../../../../../translated_images/hu/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. A VS Code-ban a kiválasztott virtuális környezet **Ha a VS Code elindulásakor már fut a VS Code terminálja, abban nem lesz aktiválva a virtuális környezet. A legegyszerűbb megoldás a terminál bezárása a** Az aktív terminálpéldány bezárása
+1. Ha a VS Code terminálja már fut, amikor elindul a VS Code, abban nem lesz aktiválva a virtuális környezet. A legegyszerűbb, ha leállítod a terminált a **Az aktív terminálpéldány leállítása** gombbal:
 
-    ![gombbal:](../../../../../translated_images/hu/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![A VS Code Az aktív terminálpéldány leállítása gombja](../../../../../translated_images/hu/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. A VS Code aktív terminálpéldányt bezáró gombja *Új VS Code-terminált úgy nyithat meg, hogy kiválasztja a> Terminál – `` CTRL+` ``Új terminál lehetőséget, vagy megnyomja a (`.venv`) billentyűkombinációt. Az új terminál betölti a virtuális környezetet, és a terminálban megjelenik az aktiváló parancs. A virtuális környezet neve
+1. Új VS Code-terminált úgy indíthatsz, hogy kiválasztod a *Terminál –> Új terminál lehetőséget, vagy megnyomod a `` CTRL+` ``billentyűkombinációt. Az új terminál betölti a virtuális környezetet, és a terminálban megjelenik az aktiválására szolgáló parancs. A virtuális környezet neve (`.venv`) a promptban is megjelenik:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. a parancssorban is látható lesz: `app.py` Nyissa meg a
+1. Nyisd meg a `app.py` fájlt a VS Code Intézőjében, és add hozzá az alábbi kódot:
 
     ```python
     import json
@@ -302,7 +302,7 @@ Most már megírható a szerverkód Pythonban.
         time.sleep(2)
     ```
 
-    fájlt a VS Code Intézőjében, és adja hozzá a következő kódot: `<ID>` Cserélje le a 6. sorban a
+    Cseréld le a `<ID>` 6. sorban lévő értéket az eszközkód létrehozásakor használt egyedi azonosítóra.
 
     ⚠️ This **must** be the same ID that you used on your device, or the server code won't subscribe or publish to the right topic.
 
@@ -312,15 +312,15 @@ Most már megírható a szerverkód Pythonban.
 
     Finally an infinite loop keeps the application running. The MQTT client is listening to messages on a background thread and runs all the time the main application is running.
 
-1. értékét arra az egyedi azonosítóra, amelyet az eszközkód létrehozásakor használt.
+1. A Python-alkalmazás futtatásához futtasd ezt a parancsot a VS Code termináljában:
 
     ```sh
     python app.py
     ```
 
-    Futtassa a következőt a VS Code termináljában a Python-alkalmazás futtatásához:
+    Az alkalmazás elkezdi fogadni az IoT-eszközről érkező üzeneteket.
 
-1. Az alkalmazás elkezdi figyelni az IoT-eszközről érkező üzeneteket.
+1. Győződj meg róla, hogy az eszközöd fut és telemetriaüzeneteket küld. Módosítsd a fizikai vagy virtuális eszköz által érzékelt fényszintet. A beérkező üzenetek megjelennek a terminálban.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -328,55 +328,55 @@ Most már megírható a szerverkód Pythonban.
     Message received: {'light': 400}
     ```
 
-    Győződjön meg arról, hogy az eszköz működik, és telemetriai üzeneteket küld. Módosítsa a fizikai vagy virtuális eszköz által érzékelt fényszintet. A beérkező üzenetek megjelennek a terminálban.
+    A nightlight virtuális környezetben lévő app.py fájlnak futnia kell ahhoz, hogy a nightlight-server virtuális környezetben lévő app.py fájl fogadni tudja az elküldött üzeneteket.
 
-> A nightlight virtuális környezetben lévő app.py fájlnak futnia kell ahhoz, hogy a nightlight-server virtuális környezetben lévő app.py fájl fogadhassa az elküldött üzeneteket. [💁 Ezt a kódot a/kód-szerver](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) szerver
+> 💁 Ezt a kódot a [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) mappában találod.
 
-### mappában találja.
+### Milyen gyakran kell telemetriát küldeni?
 
-Milyen gyakran kell telemetriát küldeni?
+A telemetriával kapcsolatban fontos szempont, hogy milyen gyakran mérjük és küldjük el az adatokat. A válasz: attól függ. Ha gyakran mérsz, gyorsabban reagálhatsz a mérések változásaira, de több energiát és sávszélességet használsz, több adatot hozol létre, és több felhő-erőforrásra lesz szükség az adatok feldolgozásához. Elég gyakran kell mérned, de nem túl gyakran.
 
-A telemetriával kapcsolatos egyik fontos kérdés, hogy milyen gyakran mérjük és küldjük el az adatokat. A válasz: attól függ. Ha gyakran mér, gyorsabban reagálhat a mérések változásaira, viszont több energiát és sávszélességet használ, több adatot állít elő, és több felhő-erőforrásra van szüksége azok feldolgozásához. Elég gyakran kell mérnie, de nem túl gyakran. (Egy termosztátnál valószínűleg bőven elegendő néhány percenként mérni, mivel a hőmérséklet nem változik olyan gyakran. Ha naponta csak egyszer mér, előfordulhat, hogy egy napsütéses napon, az éjszakai hőmérséklet alapján fűti a házat. Ha viszont másodpercenként mér, több ezer szükségtelenül ismétlődő hőmérsékletmérést végez, amelyek terhelik a felhasználók internetkapcsolatának sebességét és sávszélességét)– ez problémát okozhat a korlátozott sávszélességű előfizetéssel rendelkezőknek –, több energiát fogyaszt, ami gondot jelenthet az olyan akkumulátoros eszközöknél, mint a távoli érzékelők, továbbá növeli a szolgáltató felhőalapú számítási erőforrásainak feldolgozási és tárolási költségeit.
+Egy termosztátnál valószínűleg bőven elegendő néhány percenként mérni, mivel a hőmérséklet nem változik olyan gyorsan. Ha naponta csak egyszer mérsz, előfordulhat, hogy egy napsütéses nap közepén még az éjszakai hőmérséklet miatt fűtöd a házat; ha viszont másodpercenként mérsz, rengeteg szükségtelenül ismétlődő hőmérsékleti adatot gyűjtesz, amelyek csökkentik a felhasználók internetsebességét és sávszélességét (ami korlátozott adatforgalmú csomagot használóknál problémát jelent), több energiát fogyasztanak – ami gondot okozhat az akkumulátoros eszközök, például a távoli érzékelők esetében –, valamint növelik a szolgáltató felhőalapú számítási erőforrásainak feldolgozási és tárolási költségét.
 
-Ha egy gyárban olyan gép adatait figyeli, amelynek meghibásodása katasztrofális károkat és több millió dolláros bevételkiesést okozhat, akkor szükség lehet arra, hogy másodpercenként többször is mérjen. Jobb a sávszélességet pazarolni, mint elszalasztani azt a telemetriai adatot, amely jelzi, hogy egy gépet le kell állítani és meg kell javítani, mielőtt elromlik.
+Ha egy olyan gyári gép adatait figyeled, amely meghibásodás esetén katasztrofális károkat és több millió dolláros bevételkiesést okozhat, akkor szükség lehet másodpercenként többszöri mérésre. Jobb sávszélességet pazarolni, mint elmulasztani egy olyan telemetriai adatot, amely jelzi, hogy a gépet le kell állítani és meg kell javítani, mielőtt elromlik.
 
-> 💁 Ebben a helyzetben érdemes lehet egy peremhálózati eszközzel először feldolgozni a telemetriát, így csökkentve az internetkapcsolattól való függést.
+> 💁 Ilyen esetben érdemes lehet egy peremeszközön először feldolgozni a telemetriát, hogy kevésbé függj az internettől.
 
-### Kapcsolatkimaradás
+### Kapcsolat megszakadása
 
-Az internetkapcsolatok megbízhatatlanok lehetnek, és gyakoriak a szolgáltatáskiesések. Mit tegyen ilyenkor egy IoT-eszköz: veszítse el az adatokat, vagy tárolja őket a kapcsolat helyreállásáig? A válasz itt is attól függ.
+Az internetkapcsolat megbízhatatlan lehet, és gyakoriak a kimaradások. Mit tegyen ilyenkor egy IoT-eszköz: veszítse el az adatokat, vagy tárolja őket a kapcsolat helyreállásáig? A válasz ismét az, hogy attól függ.
 
-Egy termosztát esetében valószínűleg eldobhatók az adatok, amint új hőmérsékletmérés készült. A fűtési rendszer számára nem fontos, hogy 20 perccel ezelőtt 20,5 °C volt-e, ha most 19 °C van; a jelenlegi hőmérséklet határozza meg, hogy be- vagy kikapcsoljon-e a fűtés.
+Egy termosztát esetében valószínűleg el lehet veszíteni az adatot, amint új hőmérsékleti mérést végeztek. A fűtési rendszert nem érdekli, hogy 20 perccel ezelőtt 20,5 °C volt a hőmérséklet, ha most 19 °C van; a fűtés be- vagy kikapcsolásáról az aktuális hőmérséklet dönt.
 
-Gépeknél érdemes lehet megőrizni az adatokat, különösen, ha trendek keresésére használják őket. Léteznek olyan gépi tanulási modellek, amelyek az adatok meghatározott időszakra vonatkozó vizsgálatával felismerik az adatfolyamokban lévő anomáliákat (például az elmúlt órából) származó adatokban, és észlelik a rendellenes adatokat. Ezt gyakran prediktív karbantartásra használják: olyan jeleket keresnek, amelyek arra utalnak, hogy valami hamarosan elromolhat, így még előtte megjavíthatják vagy kicserélhetik. Előfordulhat, hogy a gépről minden telemetriai adatot el szeretne küldeni anomáliák felismeréséhez, ezért amikor az IoT-eszköz újra csatlakozni tud, elküldi az internetkimaradás alatt keletkezett összes telemetriát.
+Gépek esetében érdemes lehet megőrizni az adatokat, különösen, ha trendek keresésére használják őket. Vannak olyan gépi tanulási modellek, amelyek az adatok egy meghatározott időszakának vizsgálatával képesek anomáliákat felismerni az adatfolyamokban (például az elmúlt órában) keletkezett adatok alapján, és kiszűrni a rendellenes értékeket. Ezt gyakran használják prediktív karbantartáshoz: annak jeleit keresik, hogy valami hamarosan elromolhat, hogy még előtte meg lehessen javítani vagy ki lehessen cserélni. Érdemes lehet a gép minden telemetriaadatát elküldeni anomáliák észlelésére szolgáló feldolgozásra, így az IoT-eszköz újracsatlakozásakor elküldheti az internetkimaradás alatt keletkezett összes telemetriaadatot.
 
-Az IoT-eszközök tervezőinek azt is figyelembe kell venniük, hogy az eszköz használható-e internetkimaradás vagy a helyszín miatti jelvesztés esetén. Egy intelligens termosztátnak képesnek kell lennie bizonyos korlátozott fűtésszabályozási döntések meghozatalára, ha kimaradás miatt nem tud telemetriát küldeni a felhőbe.
+Az IoT-eszközök tervezőinek azt is figyelembe kell venniük, hogy az eszköz használható-e internetkimaradás vagy a helyszín miatt bekövetkező jelvesztés esetén. Egy intelligens termosztátnak képesnek kell lennie arra, hogy bizonyos korlátozott fűtésszabályozási döntéseket hozzon, ha kimaradás miatt nem tud telemetriát küldeni a felhőbe.
 
-[![Ezt a Ferrarit használhatatlanná tette, hogy valaki ott próbálta frissíteni, ahol a föld alatt nincs mobilhálózati lefedettség](../../../../../translated_images/hu/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Ez a Ferrari működésképtelenné vált, mert valaki olyan helyen próbálta frissíteni, ahol a föld alatt nem volt mobilhálózati lefedettség](../../../../../translated_images/hu/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-Ahhoz, hogy az MQTT kezelni tudja a kapcsolat megszakadását, az eszköz- és szerverkódnak kell gondoskodnia az üzenetek kézbesítéséről, ha erre szükség van. Ezt például úgy lehet megoldani, hogy minden elküldött üzenetre egy külön válasz témakörön érkező üzenettel kell válaszolni, az el nem küldött üzeneteket pedig manuálisan sorba állítják későbbi újraküldésre.
+Ahhoz, hogy az MQTT kezelni tudja a kapcsolat megszakadását, az eszköznek és a szerverkódnak kell gondoskodnia az üzenetek kézbesítéséről, ha erre szükség van. Ezt például úgy lehet megoldani, hogy minden elküldött üzenetre egy válaszüzenetet várunk egy válasz témakörben; ha nem érkezik válasz, az üzeneteket kézzel sorba állítjuk, hogy később újra elküldhessük őket.
 
 ## Parancsok
 
-A parancsok a felhőből az eszközre küldött üzenetek, amelyek utasítják az eszközt valaminek a végrehajtására. Ez többnyire valamilyen kimenet létrehozását jelenti egy beavatkozó segítségével, de lehet az eszköznek szóló utasítás is, például az újraindítás vagy további telemetria gyűjtése és annak válaszként való visszaküldése.
+A parancsok a felhőből az eszköznek küldött üzenetek, amelyek utasítják valamire. Ez többnyire valamilyen kimenet vezérlését jelenti egy beavatkozóval, de az eszköznek szóló utasítás is lehet, például az újraindítása vagy további telemetria gyűjtése, majd annak válaszként való visszaküldése.
 
-![Egy internethez csatlakozó termosztát fűtés bekapcsolására vonatkozó parancsot kap](../../../../../translated_images/hu/commands.d6c06bbbb3a02cce.webp)
+![Egy internetre csatlakozó termosztát, amely a fűtés bekapcsolására vonatkozó parancsot kap](../../../../../translated_images/hu/commands.d6c06bbbb3a02cce.webp)
 
-A termosztát a felhőből parancsot kaphat a fűtés bekapcsolására. A felhőszolgáltatás az összes érzékelőtől kapott telemetriai adatok alapján dönthet úgy, hogy be kell kapcsolni a fűtést, és elküldi a megfelelő parancsot.
+A termosztát kaphat egy parancsot a felhőből a fűtés bekapcsolására. A felhőszolgáltatás az összes érzékelőtől érkező telemetriaadatok alapján dönthet úgy, hogy be kell kapcsolni a fűtést, és elküldi a megfelelő parancsot.
 
 ### Parancsok küldése az MQTT-közvetítőnek
 
-Az interneten keresztül vezérelhető éjjeli lámpánk következő lépése, hogy a szerverkód parancsot küldjön vissza az IoT-eszköznek, így a mért fényszint alapján vezérelheti a lámpát.
+Az interneten keresztül vezérelhető éjszakai fényünk következő lépése, hogy a szerverkód parancsot küldjön vissza az IoT-eszköznek, és az érzékelt fényszint alapján vezérelje a fényt.
 
-1. Nyissa meg a szerverkódot a VS Code-ban
+1. Nyisd meg a szerverkódot a VS Code-ban
 
-1. Adja hozzá a következő sort a `client_telemetry_topic` deklarációja után, hogy meghatározza, melyik témakörbe küldje a parancsokat:
+1. Add hozzá a következő sort a `client_telemetry_topic` deklarációja után annak megadásához, hogy melyik témakörbe küldjük a parancsokat:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. Adja hozzá a következő kódot a `handle_telemetry` függvény végéhez:
+1. Add hozzá az alábbi kódot a `handle_telemetry` függvény végéhez:
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -385,11 +385,11 @@ Az interneten keresztül vezérelhető éjjeli lámpánk következő lépése, h
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Ez egy JSON-üzenetet küld a parancsok témakörébe, amelynek `led_on` értéke attól függően igaz vagy hamis, hogy a fényszint 300-nál kisebb-e. Ha a fényszint 300-nál kisebb, a true érték kerül elküldésre, így utasítva az eszközt a LED bekapcsolására.
+    Ez egy JSON-üzenetet küld a parancstémakörbe, amelynek értéke `led_on` attól függően igaz vagy hamis, hogy a fényszint kisebb-e 300-nál. Ha a fényszint kisebb 300-nál, igaz értéket küld, hogy az eszköz bekapcsolja a LED-et.
 
-1. Futtassa a kódot a korábbiak szerint
+1. Futtasd a kódot az előzőek szerint
 
-1. Módosítsa a fizikai vagy virtuális eszköz által érzékelt fényszintet. A beérkező üzenetek és az elküldött parancsok megjelennek a terminálban:
+1. Módosítsd a fizikai vagy virtuális eszköz által érzékelt fényszintet. A beérkező üzenetek és az elküldött parancsok megjelennek a terminálban:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -399,38 +399,38 @@ Az interneten keresztül vezérelhető éjjeli lámpánk következő lépése, h
     Sending message: {'led_on': False}
     ```
 
-> 💁 A telemetria és a parancsok külön-külön egy-egy témakörön keresztül kerülnek elküldésre. Ez azt jelenti, hogy több eszköz telemetriája ugyanabban a telemetriai témakörben jelenik meg, és a több eszköznek szóló parancsok ugyanabban a parancsok témakörben jelennek meg. Ha egy adott eszköznek szeretne parancsot küldeni, több témakört is használhat, amelyeket egyedi eszközazonosítóval nevez el, például `/commands/device1`, `/commands/device2`. Így egy eszköz csak a neki szánt üzeneteket figyelheti.
+> 💁 A telemetria és a parancsok egy-egy közös témakörben kerülnek elküldésre. Ez azt jelenti, hogy több eszköz telemetriaadatai ugyanabban a telemetriatémakörben jelennek meg, a több eszköznek szóló parancsok pedig ugyanabban a parancstémakörben. Ha egy adott eszköznek szeretnél parancsot küldeni, több témakört is használhatsz, amelyeket egyedi eszközazonosítóval nevezhetsz el, például `/commands/device1`, `/commands/device2`. Így az eszköz csak a neki szánt üzeneteket figyelheti.
 
-> 💁 Ezt a kódot a [kód-parancsok/szerver](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) mappában találja.
+> 💁 Ezt a kódot a [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) mappában találod.
 
 ### Parancsok kezelése az IoT-eszközön
 
-Most, hogy a szerver már parancsokat küld, kódot adhat hozzá az IoT-eszközhöz azok kezeléséhez és a LED vezérléséhez.
+Most, hogy a szerver parancsokat küld, hozzáadhatsz kódot az IoT-eszközhöz, amely kezeli ezeket, és vezérli a LED-et.
 
-Kövesse az alábbi megfelelő lépést az MQTT-közvetítőtől érkező parancsok figyelésének beállításához:
+Az MQTT-közvetítőtől érkező parancsok figyeléséhez kövesd az alábbi megfelelő lépést:
 
 * [Arduino – Wio Terminal](wio-terminal-commands.md)
-* [Egylapkás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-commands.md)
+* [Egykártyás számítógép – Raspberry Pi/Virtuális IoT-eszköz](single-board-computer-commands.md)
 
-Miután megírta és futtatja ezt a kódot, kísérletezzen a fényszint módosításával. Figyelje a szerver és az eszköz kimenetét, valamint a LED-et a fényszint változtatása közben.
+Miután megírtad és elindítottad ezt a kódot, próbáld meg módosítani a fényszintet. Figyeld a szerver és az eszköz kimenetét, valamint a LED-et a fényszint változtatása közben.
 
-### Kapcsolatkimaradás
+### Kapcsolat megszakadása
 
-Mit tegyen egy felhőszolgáltatás, ha parancsot kell küldenie egy offline állapotban lévő IoT-eszköznek? A válasz itt is attól függ.
+Mit tegyen egy felhőszolgáltatás, ha parancsot kell küldenie egy offline IoT-eszköznek? A válasz ismét az, hogy attól függ.
 
-Ha a legújabb parancs felülírja a korábbit, akkor a korábbiak valószínűleg figyelmen kívül hagyhatók. Ha a felhőszolgáltatás először a fűtés bekapcsolására, majd a kikapcsolására küld parancsot, akkor a bekapcsolási parancs figyelmen kívül hagyható, és nem kell újraküldeni.
+Ha a legújabb parancs felülír egy korábbit, akkor a korábbiakat valószínűleg figyelmen kívül lehet hagyni. Ha egy felhőszolgáltatás parancsot küld a fűtés bekapcsolására, majd egy másikat annak kikapcsolására, akkor a bekapcsolásra vonatkozó parancs figyelmen kívül hagyható, és nem kell újraküldeni.
 
-Ha a parancsokat sorrendben kell végrehajtani – például előbb fel kell emelni a robotkart, majd be kell zárni a megfogót –, akkor a kapcsolat helyreállásakor a megfelelő sorrendben kell elküldeni őket.
+Ha a parancsokat sorrendben kell feldolgozni – például egy robotkart fel kell emelni, majd be kell zárni a megfogót –, akkor a kapcsolat helyreállása után sorrendben kell elküldeni őket.
 
-✅ Hogyan biztosíthatná az eszköz- vagy szerverkód, hogy a parancsok szükség esetén mindig a megfelelő sorrendben legyenek elküldve és végrehajtva az MQTT-n keresztül?
+✅ Hogyan biztosíthatná az eszköz vagy a szerverkód, hogy a parancsok szükség esetén mindig sorrendben legyenek elküldve és feldolgozva MQTT-n keresztül?
 
 ---
 
 ## 🚀 Kihívás
 
-Az előző három leckében az volt a feladat, hogy soroljon fel minél több IoT-eszközt az otthonából, az iskolájából vagy a munkahelyéről, döntse el, hogy mikrokontrollerre, egylapkás számítógépre vagy akár mindkettőre épülnek-e, majd gondolja át, milyen érzékelőket és beavatkozókat használnak.
+Az előző három leckében az volt a kihívás, hogy sorolj fel minél több IoT-eszközt, amely az otthonodban, az iskoládban vagy a munkahelyeden található, döntsd el, hogy mikrokontrollerre, egykártyás számítógépre vagy akár mindkettő keverékére épülnek-e, és gondold át, milyen érzékelőket és beavatkozókat használnak.
 
-Gondolja át, hogy ezek az eszközök milyen üzeneteket küldhetnek vagy fogadhatnak. Milyen telemetriát küldenek? Milyen üzeneteket vagy parancsokat kaphatnak? Ön szerint biztonságosak?
+Gondold át ezeknél az eszközöknél, milyen üzeneteket küldhetnek vagy fogadhatnak. Milyen telemetriát küldenek? Milyen üzeneteket vagy parancsokat kaphatnak? Szerinted biztonságosak?
 
 ## Lecke utáni kvíz
 
@@ -438,12 +438,12 @@ Gondolja át, hogy ezek az eszközök milyen üzeneteket küldhetnek vagy fogadh
 
 ## Áttekintés és önálló tanulás
 
-Olvasson többet az MQTT-ről az [MQTT Wikipédia-oldalán](https://wikipedia.org/wiki/MQTT).
+Olvass többet az MQTT-ről az [MQTT Wikipédia-oldalán](https://wikipedia.org/wiki/MQTT).
 
-Próbálj meg saját magad futtatni egy MQTT-brókert a [Mosquitto](https://www.mosquitto.org) és csatlakozz hozzá az IoT-eszközödről és a szerverkódodból.
+Próbálj meg saját MQTT-brókert futtatni a [Mosquitto](https://www.mosquitto.org) segítségével, és csatlakozz hozzá az IoT-eszközödről és a szerverkódból.
 
-> 💁 Tipp – alapértelmezés szerint a Mosquitto nem engedélyezi a névtelen kapcsolatokat (vagyis azokat, amelyek felhasználónév és jelszó nélkül jönnek létre), és a számítógépen kívülről érkező kapcsolatokat sem engedélyezi.
-> Ezt egy [`mosquitto.conf` konfigurációs fájl](https://www.mosquitto.org/man/mosquitto-conf-5.html) segítségével javíthatod, amely a következőket tartalmazza:
+> 💁 Tipp – alapértelmezés szerint a Mosquitto nem engedélyez névtelen kapcsolatokat (vagyis olyan kapcsolatokat, amelyek felhasználónév és jelszó nélkül jönnek létre), és a számítógépen kívülről érkező kapcsolatokat sem engedélyezi.
+> Ezt egy [`mosquitto.conf` konfigurációs fájl](https://www.mosquitto.org/man/mosquitto-conf-5.html) segítségével javíthatod, amelyben a következők szerepelnek:
 >
 > ```sh
 > listener 1883 0.0.0.0
@@ -452,7 +452,7 @@ Próbálj meg saját magad futtatni egy MQTT-brókert a [Mosquitto](https://www.
 
 ## Feladat
 
-[Hasonlítsd össze az MQTT-t más kommunikációs protokollokkal, és mutasd be, miben térnek el egymástól](assignment.md)
+[Hasonlítsd össze az MQTT-t más kommunikációs protokollokkal, és emeld ki a különbségeket](assignment.md)
 
 ---
 

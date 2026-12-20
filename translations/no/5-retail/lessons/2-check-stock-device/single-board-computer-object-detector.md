@@ -1,31 +1,31 @@
-# Kall objekt-detektoren fra IoT-enheten din - Virtuell IoT-maskinvare og Raspberry Pi
+# Kall på objektdetektoren fra IoT-enheten din – virtuell IoT-maskinvare og Raspberry Pi
 
-Når objekt-detektoren din er publisert, kan den brukes fra IoT-enheten din.
+Når objektdetektoren er publisert, kan den brukes fra IoT-enheten din.
 
-## Kopier bildekategoriseringsprosjektet
+## Kopier bildeklassifikatorprosjektet
 
-Hoveddelen av lagerdetektoren din er den samme som bildekategoriseringen du opprettet i en tidligere leksjon.
+Det meste av lagerdetektoren din er lik bildeklassifikatoren du opprettet i en tidligere leksjon.
 
-### Oppgave - kopier bildekategoriseringsprosjektet
+### Oppgave – kopier bildeklassifikatorprosjektet
 
-1. Opprett en mappe kalt `stock-counter` enten på datamaskinen din hvis du bruker en virtuell IoT-enhet, eller på din Raspberry Pi. Hvis du bruker en virtuell IoT-enhet, sørg for å sette opp et virtuelt miljø.
+1. Opprett en mappe med navnet `stock-counter` enten på datamaskinen din hvis du bruker en virtuell IoT-enhet, eller på Raspberry Pi-enheten din. Hvis du bruker en virtuell IoT-enhet, må du sørge for å konfigurere et virtuelt miljø.
 
-1. Sett opp kameramaskinvaren.
+1. Konfigurer kameraets maskinvare.
 
-    * Hvis du bruker en Raspberry Pi, må du montere PiCamera. Du kan også ønske å feste kameraet i en fast posisjon, for eksempel ved å henge kabelen over en boks eller en boks, eller feste kameraet til en boks med dobbeltsidig tape.
-    * Hvis du bruker en virtuell IoT-enhet, må du installere CounterFit og CounterFit PyCamera shim. Hvis du skal bruke stillbilder, ta noen bilder som objekt-detektoren din ikke har sett før. Hvis du skal bruke webkameraet ditt, sørg for at det er plassert slik at det kan se lageret du skal detektere.
+    * Hvis du bruker en Raspberry Pi, må du montere PiCamera. Det kan også være lurt å feste kameraet i en fast posisjon, for eksempel ved å henge kabelen over en eske eller boks, eller ved å feste kameraet til en eske med dobbeltsidig tape.
+    * Hvis du bruker en virtuell IoT-enhet, må du installere CounterFit og CounterFit PyCamera-shimmen. Hvis du skal bruke stillbilder, tar du noen bilder som objektdetektoren ikke har sett før. Hvis du skal bruke webkameraet, må du sørge for at det er plassert slik at det kan se varene du skal registrere.
 
 1. Gjenta trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) for å ta bilder med kameraet.
 
-1. Gjenta trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) for å kalle bildekategoriseringen. Mesteparten av denne koden vil bli gjenbrukt for å detektere objekter.
+1. Gjenta trinnene fra [leksjon 2 i produksjonsprosjektet](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) for å kalle bildeklassifikatoren. Det meste av denne koden kan brukes på nytt til å oppdage objekter.
 
-## Endre koden fra en kategorisering til en objekt-detektor
+## Endre koden fra en klassifikator til en objektdetektor
 
-Koden du brukte for å kategorisere bilder er veldig lik koden for å detektere objekter. Den største forskjellen er metoden som kalles på Custom Vision SDK, og resultatene av kallet.
+Koden du brukte til å klassifisere bilder, ligner svært på koden for å oppdage objekter. Hovedforskjellen er metoden som kalles på Custom Vision SDK-et, og resultatene fra kallet.
 
-### Oppgave - endre koden fra en kategorisering til en objekt-detektor
+### Oppgave – endre koden fra en klassifikator til en objektdetektor
 
-1. Slett de tre linjene med kode som kategoriserer bildet og behandler prediksjonene:
+1. Slett de tre kodelinjene som klassifiserer bildet og behandler prediksjonene:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -36,7 +36,7 @@ Koden du brukte for å kategorisere bilder er veldig lik koden for å detektere 
 
     Fjern disse tre linjene.
 
-1. Legg til følgende kode for å detektere objekter i bildet:
+1. Legg til følgende kode for å oppdage objekter i bildet:
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Koden du brukte for å kategorisere bilder er veldig lik koden for å detektere 
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Denne koden kaller `detect_image`-metoden på prediktoren for å kjøre objekt-detektoren. Den samler deretter alle prediksjonene med en sannsynlighet over en terskelverdi og skriver dem ut til konsollen.
+    Denne koden kaller `detect_image` metoden på prediktoren for å kjøre objektdetektoren. Deretter samler den alle prediksjonene med en sannsynlighet over en terskelverdi og skriver dem ut i konsollen.
 
-    I motsetning til en bildekategorisering som bare returnerer ett resultat per tag, vil objekt-detektoren returnere flere resultater, så de med lav sannsynlighet må filtreres ut.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Kjør denne koden, og den vil ta et bilde, sende det til objekt-detektoren, og skrive ut de detekterte objektene. Hvis du bruker en virtuell IoT-enhet, sørg for at du har et passende bilde satt i CounterFit, eller at webkameraet ditt er valgt. Hvis du bruker en Raspberry Pi, sørg for at kameraet ditt peker mot objekter på en hylle.
+1. Kjør denne koden for å ta et bilde, sende det til objektdetektoren og skrive ut objektene som oppdages. Hvis du bruker en virtuell IoT-enhet, må du sørge for at et passende bilde er valgt i CounterFit, eller at webkameraet vårt er valgt. Hvis du bruker en Raspberry Pi, må du sørge for at kameraet peker mot varer på en hylle.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ Koden du brukte for å kategorisere bilder er veldig lik koden for å detektere 
     tomato paste:   32.80%
     ```
 
-    > 💁 Du må kanskje justere `threshold` til en passende verdi for bildene dine.
+    > 💁 Det kan hende du må justere `threshold` til en passende verdi for bildene dine.
 
-    Du vil kunne se bildet som ble tatt, og disse verdiene i **Predictions**-fanen i Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 bokser med tomatpuré på en hylle med prediksjoner for de 4 deteksjonene på 35.8%, 33.5%, 25.7% og 16.6%](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/no/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Du finner denne koden i [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) eller [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device)-mappen.
+> 💁 Du finner denne koden i mappen [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) eller [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) .
 
-😀 Lager-teller-programmet ditt var en suksess!
+😀 Lagerregistreringsprogrammet ditt fungerte!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,60 +1,60 @@
-# Branje GPS podatkov - Wio Terminal
+# Branje podatkov GPS – Wio Terminal
 
-V tem delu lekcije boste dodali GPS senzor na vaš Wio Terminal in prebrali vrednosti iz njega.
+V tem delu lekcije boste Wio Terminalu dodali senzor GPS in z njega odčitavali vrednosti.
 
 ## Strojna oprema
 
-Wio Terminal potrebuje GPS senzor.
+Wio Terminal potrebuje senzor GPS.
 
-Senzor, ki ga boste uporabili, je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ta senzor se lahko poveže z več GPS sistemi za hitro in natančno določanje lokacije. Senzor je sestavljen iz dveh delov - osnovne elektronike senzorja in zunanje antene, ki je povezana s tankim kablom za sprejem radijskih valov s satelitov.
+Uporabili boste senzor [Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ta senzor se lahko poveže z več sistemi GPS, da hitro in natančno določi položaj. Senzor je sestavljen iz dveh delov – osrednje elektronike senzorja in zunanje antene, ki je z njo povezana s tanko žico za sprejem radijskih valov s satelitov.
 
-To je UART senzor, kar pomeni, da pošilja GPS podatke prek UART.
+To je senzor UART, zato podatke GPS pošilja prek povezave UART.
 
-### Povežite GPS senzor
+### Povežite senzor GPS
 
-Grove GPS senzor lahko povežete z Wio Terminalom.
+Senzor Grove GPS lahko povežete z napravo Wio Terminal.
 
-#### Naloga - povežite GPS senzor
+#### Naloga – povežite senzor GPS
 
-Povežite GPS senzor.
+Povežite senzor GPS.
 
-![Grove GPS senzor](../../../../../translated_images/sl/grove-gps-sensor.247943bf69b03f0d.webp)
+![Senzor Grove GPS](../../../../../translated_images/sl/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na GPS senzorju. Kabel bo šel v vtičnico samo v eni smeri.
+1. En konec kabla Grove priključite v vtičnico na senzorju GPS. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Wio Terminal odklopljen od računalnika ali drugega vira napajanja, povežite drugi konec Grove kabla z levo Grove vtičnico na Wio Terminalu, ko gledate zaslon. To je vtičnica, ki je najbližje gumbu za vklop.
+1. Ko je Wio Terminal odklopljen od računalnika ali drugega vira napajanja, drugi konec kabla Grove priključite v levo vtičnico Grove na napravi Wio Terminal, ko gledate v zaslon. To je vtičnica, ki je najbližje gumbu za vklop.
 
-    ![Grove GPS senzor povezan z levo vtičnico](../../../../../translated_images/sl/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Senzor Grove GPS, priključen v levo vtičnico](../../../../../translated_images/sl/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Postavite GPS senzor tako, da ima pritrjena antena vidljivost do neba - idealno ob odprtem oknu ali zunaj. Lažje je dobiti jasen signal, če anteni nič ne stoji na poti.
+1. Senzor GPS namestite tako, da ima priložena antena neoviran pogled na nebo – najbolje ob odprtem oknu ali na prostem. Če pred anteno ni ovir, lažje sprejema jasnejši signal.
 
-1. Zdaj lahko povežete Wio Terminal z računalnikom.
+1. Zdaj lahko Wio Terminal povežete z računalnikom.
 
-1. GPS senzor ima 2 LED lučki - modro LED, ki utripa, ko se prenašajo podatki, in zeleno LED, ki utripa vsako sekundo, ko prejema podatke s satelitov. Prepričajte se, da modra LED utripa, ko vklopite Wio Terminal. Po nekaj minutah bo začela utripati zelena LED - če ne, boste morda morali premakniti anteno.
+1. Senzor GPS ima dve diodi LED – modra utripa med oddajanjem podatkov, zelena pa utripa vsako sekundo, ko sprejema podatke s satelitov. Ko vklopite Wio Terminal, preverite, ali modra dioda LED utripa. Po nekaj minutah bo začela utripati tudi zelena dioda LED; če ne, boste morda morali prestaviti anteno.
 
-## Programiranje GPS senzorja
+## Programiranje senzorja GPS
 
-Zdaj lahko Wio Terminal programirate za uporabo pritrjenega GPS senzorja.
+Zdaj lahko Wio Terminal programirate za uporabo priključenega senzorja GPS.
 
-### Naloga - programirajte GPS senzor
+### Naloga – programirajte senzor GPS
 
 Programirajte napravo.
 
-1. Ustvarite povsem nov projekt za Wio Terminal z uporabo PlatformIO. Poimenujte ta projekt `gps-sensor`. Dodajte kodo v funkcijo `setup`, da konfigurirate serijski port.
+1. V orodju PlatformIO ustvarite povsem nov projekt za Wio Terminal. Poimenujte ta projekt `gps-sensor`. Dodajte kodo v `setup` funkcijo za konfiguracijo serijskih vrat.
 
-1. Na vrh datoteke `main.cpp` dodajte naslednjo direktivo za vključitev. Ta vključuje glavno datoteko s funkcijami za konfiguracijo leve Grove vtičnice za UART.
+1. Na vrh datoteke dodajte naslednjo direktivo include: `main.cpp` datoteke. Vključi datoteko glave s funkcijami za konfiguracijo levega priključka Grove za UART.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Pod to vrstico dodajte naslednjo vrstico kode za deklaracijo serijske povezave z UART portom:
+1. Pod to vrstico dodajte naslednjo vrstico kode za deklaracijo serijske povezave z vrati UART:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Dodati morate nekaj kode za preusmeritev nekaterih notranjih signalnih obdelovalcev na ta serijski port. Dodajte naslednjo kodo pod deklaracijo `Serial3`:
+1. Dodati morate kodo za preusmeritev nekaterih notranjih obravnavalnikov signalov na ta serijska vrata. Pod deklaracijo `Serial3` dodajte naslednjo kodo:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programirajte napravo.
     }
     ```
 
-1. V funkciji `setup`, pod konfiguracijo `Serial` porta, konfigurirajte UART serijski port z naslednjo kodo:
+1. V `setup` funkciji spodaj, kjer so konfigurirana `Serial` vrata, konfigurirajte serijska vrata UART z naslednjo kodo:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programirajte napravo.
     delay(1000);
     ```
 
-1. Pod to kodo v funkciji `setup` dodajte naslednjo kodo za povezavo Grove pina s serijskim portom:
+1. Pod to kodo v `setup` funkciji dodajte naslednjo kodo za povezavo nožice Grove s serijskimi vrati:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Pred funkcijo `loop` dodajte naslednjo funkcijo za pošiljanje GPS podatkov na serijski monitor:
+1. Pred funkcijo `loop` dodajte naslednjo funkcijo za pošiljanje podatkov GPS na serijski monitor:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programirajte napravo.
     }
     ```
 
-1. V funkciji `loop` dodajte naslednjo kodo za branje iz UART serijskega porta in izpis na serijski monitor:
+1. V funkciji `loop` dodajte naslednjo kodo za branje iz serijskih vrat UART in izpis izhoda na serijski monitor:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programirajte napravo.
     delay(1000);
     ```
 
-    Ta koda bere iz UART serijskega porta. Funkcija `readStringUntil` bere do znaka za zaključek, v tem primeru nove vrstice. To bo prebralo celoten NMEA stavek (NMEA stavki se zaključijo z znakom nove vrstice). Dokler je mogoče brati podatke iz UART serijskega porta, se ti berejo in pošiljajo na serijski monitor prek funkcije `printGPSData`. Ko ni več podatkov za branje, funkcija `loop` počaka 1 sekundo (1.000 ms).
+    Ta koda bere iz serijskih vrat UART. Funkcija `readStringUntil` bere do zaključnega znaka, v tem primeru do znaka za novo vrstico. Tako prebere celoten stavek NMEA (Stavki NMEA se končajo z znakom za novo vrstico). Dokler je mogoče brati podatke iz serijskih vrat UART, se ti berejo in pošiljajo na serijski monitor prek funkcije `printGPSData` . Ko ni več mogoče brati podatkov, funkcija `loop` počaka 1 sekundo (1.000 ms).
 
-1. Sestavite in naložite kodo na Wio Terminal.
+1. Sestavite kodo in jo naložite v Wio Terminal.
 
-1. Ko je koda naložena, lahko spremljate GPS podatke z uporabo serijskega monitorja.
+1. Po nalaganju lahko podatke GPS spremljate s serijskim monitorjem.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programirajte napravo.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 To kodo najdete v mapi [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Vaš program za GPS senzor je bil uspešen!
+😀 Program za senzor GPS je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,121 +1,121 @@
-# Meyve Dedektörünüzü Uç Cihazda Çalıştırın
+# Meyve algılayıcınızı uçta çalıştırın
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-17.bc333c3c35ba8e42.webp)
+![Bu dersin çizimli notlarla özeti](../../../../../translated_images/tr/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Çizimli notu hazırlayan: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu video, IoT cihazlarında görüntü sınıflandırıcılarını çalıştırmayı, yani bu derste ele alınan konuyu genel olarak açıklamaktadır.
+Bu videoda, bu derste ele alınan konu olan görüntü sınıflandırıcılarının IoT cihazlarında çalıştırılmasına genel bir bakış sunuluyor.
 
-[![Azure IoT Edge'de Özel Görü AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Azure IoT Edge'de Custom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Ders Öncesi Test
+## Ders öncesi sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Ders öncesi sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Giriş
 
-Son derste, görüntü sınıflandırıcınızı kullanarak olgun ve olgunlaşmamış meyveleri sınıflandırdınız. IoT cihazınızdaki kamerayla yakalanan bir görüntüyü internet üzerinden bir bulut hizmetine gönderdiniz. Bu çağrılar zaman alır, maliyetlidir ve kullandığınız görüntü verilerinin türüne bağlı olarak gizlilikle ilgili sorunlara yol açabilir.
+Bir önceki derste, IoT cihazınızdaki kamerayla çekilen bir görüntüyü internet üzerinden bulut hizmetine göndererek görüntü sınıflandırıcınızı olgun ve olgunlaşmamış meyveleri sınıflandırmak için kullandınız. Bu çağrılar zaman alır, maliyetlidir ve kullandığınız görüntü verisinin türüne bağlı olarak gizlilikle ilgili sonuçlar doğurabilir.
 
-Bu derste, makine öğrenimi (ML) modellerini uçta - yani bulutta değil, kendi ağınızda çalışan IoT cihazlarında - nasıl çalıştıracağınızı öğreneceksiniz. Uç bilişimin bulut bilişime göre avantajlarını ve dezavantajlarını, AI modelinizi uca nasıl dağıtacağınızı ve IoT cihazınızdan nasıl erişeceğinizi öğreneceksiniz.
+Bu derste, makine öğrenimi (ML) modellerini bulutta değil, kendi ağınızda çalışan IoT cihazlarında uçta nasıl çalıştıracağınızı öğreneceksiniz. Uç bilişimin bulut bilişime kıyasla avantajlarını ve dezavantajlarını, yapay zekâ modelinizi uca nasıl dağıtacağınızı ve IoT cihazınızdan ona nasıl erişeceğinizi öğreneceksiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Uç bilişim](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Bir IoT Edge cihazı kaydedin](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Bir IoT Edge cihazı kurun](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Modelinizi dışa aktarın](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Dağıtım için konteynerinizi hazırlayın](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konteynerinizi dağıtın](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge cihazınızı kullanın](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Uç bilişim](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge cihazı kaydetme](#register-an-iot-edge-device)
+* [IoT Edge cihazı kurma](#set-up-an-iot-edge-device)
+* [Modelinizi dışa aktarma](#export-your-model)
+* [Kapsayıcınızı dağıtıma hazırlama](#prepare-your-container-for-deployment)
+* [Kapsayıcınızı dağıtma](#deploy-your-container)
+* [IoT Edge cihazınızı kullanma](#use-your-iot-edge-device)
 
-## Uç Bilişim
+## Uç bilişim
 
-Uç bilişim, IoT verilerini işleyen bilgisayarların, verilerin oluşturulduğu yere mümkün olduğunca yakın olmasını içerir. Bu işlem bulutta yapılmak yerine, bulutun kenarına - yani iç ağınıza - taşınır.
+Uç bilişim, IoT verilerini, verilerin üretildiği yere mümkün olduğunca yakın konumdaki bilgisayarların işlemesini içerir. Bu işlemin bulutta yapılması yerine, bulutun ucuna, yani şirket içi ağınıza taşınmasıdır.
 
-![Bulutta internet hizmetlerini ve yerel ağdaki IoT cihazlarını gösteren bir mimari diyagram](../../../../../translated_images/tr/cloud-without-edge.b4da641f6022c95e.webp)
+![Buluttaki internet hizmetlerini ve yerel ağdaki IoT cihazlarını gösteren mimari diyagram](../../../../../translated_images/tr/cloud-without-edge.b4da641f6022c95e.webp)
 
-Şimdiye kadarki derslerde, verileri toplayan ve analiz için buluta gönderen cihazlar kullandınız; bu işlemler bulutta sunucusuz işlevler veya AI modelleri çalıştırılarak gerçekleştirildi.
+Şimdiye kadarki derslerde, cihazlar veri topluyor ve analiz edilmesi için buluta gönderiyordu; sunucusuz işlevler veya yapay zekâ modelleri de bulutta çalışıyordu.
 
-![Yerel ağdaki IoT cihazlarının uç cihazlara bağlandığını ve bu uç cihazların buluta bağlandığını gösteren bir mimari diyagram](../../../../../translated_images/tr/cloud-with-edge.1e26462c62c126fe.webp)
+![Yerel ağdaki IoT cihazlarının uç cihazlara bağlandığını ve bu uç cihazların da buluta bağlandığını gösteren mimari diyagram](../../../../../translated_images/tr/cloud-with-edge.1e26462c62c126fe.webp)
 
-Uç bilişim, bazı bulut hizmetlerini buluttan çıkarıp IoT cihazlarıyla aynı ağda çalışan bilgisayarlara taşımayı içerir. Bulutla yalnızca gerektiğinde iletişim kurulur. Örneğin, olgunluk analizi için meyveleri inceleyen AI modellerini uç cihazlarda çalıştırabilir ve yalnızca olgun ve olgunlaşmamış meyve sayısı gibi analizleri buluta gönderebilirsiniz.
+Uç bilişim, bazı bulut hizmetlerinin buluttan çıkarılıp IoT cihazlarıyla aynı ağda çalışan bilgisayarlara taşınmasını ve bulutla yalnızca gerektiğinde iletişim kurulmasını içerir. Örneğin, meyvelerin olgunluğunu analiz etmek için uç cihazlarda yapay zekâ modelleri çalıştırabilir ve buluta yalnızca olgun ve olgunlaşmamış meyve adetleri gibi analiz sonuçlarını gönderebilirsiniz.
 
-✅ Şimdiye kadar oluşturduğunuz IoT uygulamalarını düşünün. Bunların hangi bölümleri uca taşınabilir?
+✅ Şimdiye kadar oluşturduğunuz IoT uygulamalarını düşünün. Bu uygulamaların hangi bölümleri uca taşınabilir?
 
 ### Avantajlar
 
 Uç bilişimin avantajları şunlardır:
 
-1. **Hız** - Uç bilişim, zaman açısından hassas veriler için idealdir çünkü işlemler cihazla aynı ağda yapılır, internet üzerinden çağrılar yapılmaz. Bu, daha yüksek hızlar sağlar çünkü iç ağlar, internet bağlantılarından çok daha hızlı çalışabilir ve veriler çok daha kısa mesafeler kat eder.
+1. **Hız** - uç bilişim, zamana duyarlı veriler için idealdir; çünkü işlemler internet üzerinden çağrı yapmak yerine cihazla aynı ağda gerçekleştirilir. Bu, daha yüksek hız sağlar; çünkü iç ağlar internet bağlantılarından çok daha yüksek hızlarda çalışabilir ve veriler çok daha kısa mesafeler kat eder.
 
-    > 💁 İnternet bağlantılarında optik kablolar kullanılarak veriler ışık hızında taşınabilse de, verilerin dünya çapında bulut sağlayıcılarına ulaşması zaman alabilir. Örneğin, Avrupa'dan ABD'deki bulut hizmetlerine veri gönderiyorsanız, verilerin Atlantik'i geçmesi en az 28 ms sürer. Bu süre, verilerin transatlantik kabloya ulaşması, elektrikten ışık sinyallerine ve tekrar geri dönmesi ve ardından bulut sağlayıcısına ulaşması için geçen süreyi içermez.
+    > 💁 İnternet bağlantılarında kullanılan optik kablolar verilerin ışık hızında iletilmesini sağlasa da verilerin bulut sağlayıcılarına ulaşması dünya çapında zaman alabilir. Örneğin, Avrupa'dan ABD'deki bulut hizmetlerine veri gönderiyorsanız, verinin Atlantik'i optik kabloyla geçmesi en az 28 ms sürer. Buna verinin okyanus ötesi kabloya ulaşması, elektrik sinyallerinden ışık sinyallerine ve diğer tarafta yeniden elektrik sinyallerine dönüştürülmesi, ardından optik kablodan bulut sağlayıcısına ulaşması için gereken süre dahil değildir.
 
-    Uç bilişim ayrıca daha az ağ trafiği gerektirir, bu da internet bağlantısının sınırlı bant genişliği nedeniyle yavaşlama riskini azaltır.
+    Uç bilişim ayrıca daha az ağ trafiği gerektirir ve internet bağlantısının sınırlı bant genişliğindeki tıkanıklık nedeniyle verilerinizin yavaşlama riskini azaltır.
 
-1. **Uzaktan erişilebilirlik** - Uç bilişim, sınırlı veya hiç bağlantı olmadığında ya da bağlantının sürekli kullanımı çok pahalı olduğunda çalışır. Örneğin, altyapının sınırlı olduğu insani yardım bölgelerinde veya gelişmekte olan ülkelerde.
+1. **Uzaktan erişilebilirlik** - bağlantının sınırlı olduğu veya hiç olmadığı ya da bağlantıyı sürekli kullanmanın çok pahalı olduğu durumlarda uç bilişim çalışmaya devam eder. Örneğin, altyapının sınırlı olduğu insani yardım ve afet bölgelerinde ya da gelişmekte olan ülkelerde.
 
-1. **Daha düşük maliyetler** - Veri toplama, depolama, analiz ve eylemleri uç cihazda gerçekleştirmek, bulut hizmetlerinin kullanımını azaltır ve IoT uygulamanızın toplam maliyetini düşürebilir. Son zamanlarda, [NVIDIA'nın Jetson Nano'su](https://developer.nvidia.com/embedded/jetson-nano-developer-kit) gibi AI iş yüklerini çalıştırabilen ve 100 ABD dolarından daha düşük maliyetli cihazlar gibi uç bilişim için tasarlanmış cihazlarda artış olmuştur.
+1. **Daha düşük maliyetler** - uç cihazda veri toplama, depolama ve analiz etme, ayrıca eylemleri tetikleme; bulut hizmetlerinin kullanımını azaltır ve IoT uygulamanızın genel maliyetini düşürebilir. Son zamanlarda, [NVIDIA'nın Jetson Nano'su](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)gibi GPU tabanlı donanımla yapay zekâ iş yüklerini çalıştırabilen cihazlar ortaya çıktı; bu cihazların fiyatı ABD$$100.
 
-1. **Gizlilik ve güvenlik** - Uç bilişimle, veriler ağınızda kalır ve buluta yüklenmez. Bu, özellikle hassas ve kişisel olarak tanımlanabilir bilgiler için tercih edilir. Ayrıca, analiz edildikten sonra verilerin saklanmasına gerek kalmaz, bu da veri sızıntısı riskini büyük ölçüde azaltır. Örnekler arasında tıbbi veriler ve güvenlik kamerası görüntüleri bulunur.
+1. **Gizlilik ve güvenlik** - uç bilişimde veriler ağınızda kalır ve buluta yüklenmez. Bu, hassas ve kişisel olarak tanımlanabilir bilgiler için genellikle tercih edilir; özellikle de verilerin analiz edildikten sonra saklanması gerekmediğinden veri sızıntısı riski büyük ölçüde azalır. Tıbbi veriler ve güvenlik kamerası görüntüleri buna örnektir.
 
-1. **Güvensiz cihazlarla başa çıkma** - Güvenlik açıkları bilinen cihazları doğrudan ağınıza veya internete bağlamak istemiyorsanız, bu cihazları ayrı bir ağa bağlayarak bir IoT Edge cihazı geçidi olarak kullanabilirsiniz. Bu uç cihaz, daha geniş ağınıza veya internete bir bağlantıya da sahip olabilir ve veri akışlarını yönetebilir.
+1. **Güvenli olmayan cihazları yönetme** - bilinen güvenlik açıklarına sahip olduğu için doğrudan ağınıza veya internete bağlamak istemediğiniz cihazlarınız varsa, bunları bir ağ geçidi IoT Edge cihazına bağlı ayrı bir ağa bağlayabilirsiniz. Bu uç cihaz daha sonra daha geniş ağınıza veya internete de bağlanabilir ve veri akışlarını yönetebilir.
 
-1. **Uyumsuz cihazlar için destek** - IoT Hub'a bağlanamayan cihazlarınız varsa, örneğin yalnızca HTTP bağlantıları kullanabilen veya yalnızca Bluetooth ile bağlanabilen cihazlar, bir IoT Edge cihazını geçit cihazı olarak kullanabilirsiniz. Bu cihaz, mesajları IoT Hub'a iletebilir.
+1. **Uyumsuz cihazları destekleme** - örneğin yalnızca HTTP bağlantılarını kullanabilen veya yalnızca Bluetooth ile bağlanabilen ve IoT Hub'a bağlanamayan cihazlarınız varsa, mesajları IoT Hub'a ileten bir ağ geçidi cihazı olarak IoT Edge cihazı kullanabilirsiniz.
 
-✅ Araştırma yapın: Uç bilişimin başka hangi avantajları olabilir?
+✅ Araştırın: Uç bilişimin başka ne gibi avantajları olabilir?
 
 ### Dezavantajlar
 
-Uç bilişimin dezavantajları vardır ve bazı durumlarda bulut daha iyi bir seçenek olabilir:
+Uç bilişimin, bulutun tercih edilebileceği bazı dezavantajları vardır:
 
-1. **Ölçek ve esneklik** - Bulut bilişim, ağ ve veri ihtiyaçlarına gerçek zamanlı olarak sunucu ve diğer kaynakları ekleyerek veya azaltarak uyum sağlar. Daha fazla uç bilgisayar eklemek, manuel olarak daha fazla cihaz eklemeyi gerektirir.
+1. **Ölçeklenebilirlik ve esneklik** - bulut bilişim, sunucu ve diğer kaynakları ekleyip azaltarak ağ ve veri gereksinimlerine gerçek zamanlı olarak uyum sağlayabilir. Daha fazla uç bilgisayar eklemek için cihazları elle eklemek gerekir.
 
-1. **Güvenilirlik ve dayanıklılık** - Bulut bilişim, genellikle birden fazla konumda birden fazla sunucu sağlar ve bu da yedeklilik ve felaket kurtarma sağlar. Uçta aynı düzeyde yedeklilik sağlamak büyük yatırımlar ve çok fazla yapılandırma çalışması gerektirir.
+1. **Güvenilirlik ve dayanıklılık** - bulut bilişim, yedeklilik ve olağanüstü durum kurtarma için genellikle birden fazla konumda bulunan birden fazla sunucu sağlar. Uçta aynı düzeyde yedeklilik sağlamak büyük yatırımlar ve çok fazla yapılandırma çalışması gerektirir.
 
-1. **Bakım** - Bulut hizmet sağlayıcıları sistem bakımı ve güncellemeleri sağlar.
+1. **Bakım** - bulut hizmeti sağlayıcıları sistem bakımı ve güncellemeleri sağlar.
 
-✅ Araştırma yapın: Uç bilişimin başka hangi dezavantajları olabilir?
+✅ Araştırın: Uç bilişimin başka ne gibi dezavantajları olabilir?
 
-Dezavantajlar, bulut kullanmanın avantajlarının tam tersidir - bu cihazları kendiniz oluşturup yönetmeniz gerekir, bulut sağlayıcılarının uzmanlığına ve ölçeğine güvenemezsiniz.
+Dezavantajlar, bulut kullanmanın avantajlarının tam tersidir: bulut sağlayıcılarının uzmanlığına ve ölçeğine güvenmek yerine bu cihazları kendiniz oluşturup yönetmeniz gerekir.
 
-Bazı riskler, uç bilişimin doğası gereği hafifletilir. Örneğin, bir fabrikada makinelerden veri toplayan bir uç cihaz çalıştırıyorsanız, bazı felaket kurtarma senaryolarını düşünmenize gerek yoktur. Fabrikanın elektriği kesilirse, verileri işleyen uç cihazın yedeğine ihtiyacınız olmaz çünkü verileri üreten makineler de elektriksiz kalacaktır.
+Risklerin bazıları, uç bilişimin doğası gereği azalır. Örneğin, bir fabrikada makinelerden veri toplayan bir uç cihazınız varsa bazı olağanüstü durum kurtarma senaryolarını düşünmeniz gerekmez. Fabrikanın elektriği kesilirse yedek bir uç cihaza ihtiyacınız olmaz; çünkü uç cihazın işlediği verileri üreten makinelerin de elektriği olmayacaktır.
 
-IoT sistemleri için genellikle bulut ve uç bilişimin bir karışımını kullanmak istersiniz. Sistemin, müşterilerinin ve bakımını yapanların ihtiyaçlarına göre her hizmetten yararlanabilirsiniz.
+IoT sistemlerinde, genellikle bulut ve uç bilişimi bir arada kullanmak; her hizmetten sistemin, müşterilerinin ve bakımını yapanların ihtiyaçlarına göre yararlanmak istersiniz.
 
 ## Azure IoT Edge
 
 ![Azure IoT Edge logosu](../../../../../translated_images/tr/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge, iş yüklerini buluttan uca taşımaya yardımcı olabilecek bir hizmettir. Bir cihazı uç cihaz olarak ayarlarsınız ve buluttan bu uç cihaza kod dağıtabilirsiniz. Bu, bulut ve uç yeteneklerini karıştırmanıza olanak tanır.
+Azure IoT Edge, iş yüklerini buluttan uca taşımanıza yardımcı olabilecek bir hizmettir. Bir cihazı uç cihaz olarak kurarsınız ve buluttan bu uç cihaza kod dağıtabilirsiniz. Böylece bulutun ve ucun özelliklerini bir arada kullanabilirsiniz.
 
-> 🎓 *İş yükleri*, AI modelleri, uygulamalar veya sunucusuz işlevler gibi bir tür iş yapan herhangi bir hizmet için kullanılan bir terimdir.
+> 🎓 *İş yükleri* yapay zekâ modelleri, uygulamalar veya sunucusuz işlevler gibi bir tür iş yapan hizmetlere verilen addır.
 
-Örneğin, bir görüntü sınıflandırıcısını bulutta eğitebilir, ardından buluttan bir uç cihaza dağıtabilirsiniz. IoT cihazınız daha sonra görüntüleri sınıflandırma için uç cihaza gönderir, internet üzerinden göndermek yerine. Modelin yeni bir iterasyonunu dağıtmanız gerekirse, bulutta eğitebilir ve IoT Edge'i kullanarak uç cihazdaki modeli yeni iterasyonunuza güncelleyebilirsiniz.
+Örneğin, bulutta bir görüntü sınıflandırıcı eğitebilir, ardından onu buluttan bir uç cihaza dağıtabilirsiniz. IoT cihazınız daha sonra görüntüleri internet üzerinden göndermek yerine sınıflandırma için uç cihaza gönderir. Modelin yeni bir sürümünü dağıtmanız gerektiğinde modeli bulutta eğitebilir ve uç cihazdaki modeli yeni sürümle güncellemek için IoT Edge'i kullanabilirsiniz.
 
-> 🎓 IoT Edge'e dağıtılan yazılımlar *modüller* olarak bilinir. Varsayılan olarak IoT Edge, `edgeAgent` ve `edgeHub` gibi IoT Hub ile iletişim kuran modülleri çalıştırır. Bir görüntü sınıflandırıcısı dağıttığınızda, bu ek bir modül olarak dağıtılır.
+> 🎓 IoT Edge'e dağıtılan yazılımlar *modül*. IoT Edge, varsayılan olarak IoT Hub ile iletişim kuran modülleri çalıştırır; örneğin `edgeAgent` ve `edgeHub` modülleri. Bir görüntü sınıflandırıcı dağıttığınızda, bu ek bir modül olarak dağıtılır.
 
-IoT Edge, IoT Hub'a entegredir, bu nedenle IoT cihazlarını yönetmek için kullandığınız aynı hizmeti kullanarak uç cihazları yönetebilirsiniz ve aynı güvenlik seviyesine sahiptir.
+IoT Edge, IoT Hub'ın içine yerleşiktir; bu nedenle uç cihazları, IoT cihazlarını yönetmek için kullandığınız aynı hizmetle ve aynı güvenlik düzeyinde yönetebilirsiniz.
 
-IoT Edge, *konteynerler* adı verilen kodları çalıştırır - bilgisayarınızdaki diğer uygulamalardan izole edilmiş şekilde çalışan kendi kendine yeten uygulamalar. Bir konteyner çalıştırdığınızda, bilgisayarınızda ayrı bir bilgisayar gibi davranır; kendi yazılımı, hizmetleri ve uygulamaları çalışır. Çoğu zaman konteynerler, bir klasör gibi şeyleri paylaşmayı seçmediğiniz sürece bilgisayarınızdaki hiçbir şeye erişemez. Konteyner daha sonra bir açık port üzerinden hizmetleri sunar ve bu porta bağlanabilir veya ağınıza açabilirsiniz.
+IoT Edge, kodu *kapsayıcılar* aracılığıyla çalıştırır. Bunlar, bilgisayarınızdaki diğer uygulamalardan yalıtılmış olarak çalışan bağımsız uygulamalardır. Bir kapsayıcı çalıştırdığınızda, bilgisayarınızın içinde çalışan ayrı bir bilgisayar gibi davranır; kendine ait yazılımları, hizmetleri ve uygulamaları vardır. Klasör gibi öğeleri kapsayıcıyla paylaşmayı seçmediğiniz sürece kapsayıcılar genellikle bilgisayarınızdaki hiçbir şeye erişemez. Kapsayıcı daha sonra, bağlanabileceğiniz veya ağınıza açabileceğiniz bir açık bağlantı noktası üzerinden hizmet sunar.
 
-![Bir web isteğinin bir konteynere yönlendirilmesi](../../../../../translated_images/tr/container-web-browser.4ee81dd4f0d8838c.webp)
+![Bir kapsayıcıya yönlendirilen web isteği](../../../../../translated_images/tr/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Örneğin, bir konteynerde port 80'de (varsayılan HTTP portu) çalışan bir web sitesi olabilir ve bunu bilgisayarınızdan da port 80 üzerinden sunabilirsiniz.
+Örneğin, varsayılan HTTP bağlantı noktası olan 80 numaralı bağlantı noktasında çalışan bir web sitesi içeren bir kapsayıcınız olabilir ve bu siteyi bilgisayarınızda yine 80 numaralı bağlantı noktasında kullanıma açabilirsiniz.
 
-✅ Araştırma yapın: Konteynerler ve Docker veya Moby gibi hizmetler hakkında bilgi edinin.
+✅ Araştırın: Kapsayıcılar ve Docker veya Moby gibi hizmetler hakkında bilgi edinin.
 
-Custom Vision'ı kullanarak görüntü sınıflandırıcılarını indirip bunları konteyner olarak dağıtabilirsiniz. Bu konteynerler doğrudan bir cihaza çalıştırılabilir veya IoT Edge aracılığıyla dağıtılabilir. Bir konteynerde çalıştırıldıklarında, bulut versiyonuyla aynı REST API'si kullanılarak erişilebilirler, ancak uç cihazdaki konteyneri çalıştıran uç cihazın uç noktasına işaret eder.
+Görüntü sınıflandırıcılarını indirmek ve bunları doğrudan bir cihazda çalışacak şekilde veya IoT Edge aracılığıyla kapsayıcılar olarak dağıtmak için Custom Vision'ı kullanabilirsiniz. Bir kapsayıcıda çalıştıklarında, uç nokta kapsayıcıyı çalıştıran uç cihazı gösterecek şekilde ayarlanarak bulut sürümüyle aynı REST API kullanılarak erişilebilirler.
 
-## Bir IoT Edge Cihazı Kaydedin
+## IoT Edge cihazı kaydetme
 
-Bir IoT Edge cihazını kullanmak için, IoT Hub'da kaydedilmesi gerekir.
+Bir IoT Edge cihazını kullanmak için bu cihazın IoT Hub'a kaydedilmesi gerekir.
 
-### Görev - Bir IoT Edge cihazı kaydedin
+### Görev - IoT Edge cihazı kaydetme
 
-1. `fruit-quality-detector` kaynak grubunda bir IoT Hub oluşturun. `fruit-quality-detector` tabanlı benzersiz bir ad verin.
+1. Bir IoT Hub oluşturun `fruit-quality-detector` kaynak grubu. Adını, `fruit-quality-detector`.
 
-1. IoT Hub'ınızda `fruit-quality-detector-edge` adında bir IoT Edge cihazı kaydedin. Bunu yapmak için kullanılan komut, bir uç cihaz olmayan bir cihaz kaydetmek için kullanılan komuta benzerdir, ancak `--edge-enabled` bayrağını geçirirsiniz.
+1. adlı bir IoT Edge cihazını kaydedin `fruit-quality-detector-edge` IoT Hub'ınızda. Bunun için kullanılan komut, uç olmayan bir cihazı kaydetmek için kullanılan komuta benzer; ancak `--edge-enabled` bayrağını iletirsiniz.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,7 +123,7 @@ Bir IoT Edge cihazını kullanmak için, IoT Hub'da kaydedilmesi gerekir.
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub'ınızın adını yazın.
+    Şunu `<hub_name>` IoT Hub'ınızın adıyla değiştirin.
 
 1. Aşağıdaki komutu kullanarak cihazınızın bağlantı dizesini alın:
 
@@ -133,89 +133,90 @@ Bir IoT Edge cihazını kullanmak için, IoT Hub'da kaydedilmesi gerekir.
                                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` yerine IoT Hub'ınızın adını yazın.
+    Şunu `<hub_name>` IoT Hub'ınızın adıyla değiştirin.
 
-    Çıktıda gösterilen bağlantı dizesinin bir kopyasını alın.
+    Take a copy of the connection string that is shown in the output.
 
-## Bir IoT Edge Cihazı Kurun
+## IoT Edge cihazı kurma
 
-Uç cihaz kaydını IoT Hub'da oluşturduktan sonra, uç cihazı kurabilirsiniz.
+IoT Hub'ınızda uç cihaz kaydını oluşturduktan sonra uç cihazı kurabilirsiniz.
 
-### Görev - IoT Edge Çalışma Zamanını Yükleyin ve Başlatın
+### Görev - IoT Edge Runtime'ı yükleme ve başlatma
 
-**IoT Edge çalışma zamanı yalnızca Linux konteynerlerini çalıştırır.** Linux'ta veya Linux Sanal Makineleri kullanarak Windows'ta çalıştırılabilir.
+**IoT Edge Runtime yalnızca Linux kapsayıcılarını çalıştırır.** Linux üzerinde veya Windows'ta Linux sanal makineleri kullanılarak çalıştırılabilir.
 
-* Eğer IoT cihazınız olarak bir Raspberry Pi kullanıyorsanız, bu desteklenen bir Linux sürümünü çalıştırır ve IoT Edge çalışma zamanını barındırabilir. [Microsoft dokümanlarındaki Azure IoT Edge for Linux yükleme kılavuzunu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) takip ederek IoT Edge'i yükleyin ve bağlantı dizesini ayarlayın.
+* IoT cihazınız olarak Raspberry Pi kullanıyorsanız desteklenen bir Linux sürümü çalıştırır ve IoT Edge Runtime'ı barındırabilir. IoT Edge'i yüklemek ve bağlantı dizesini ayarlamak için Microsoft Learn'deki [Linux için Azure IoT Edge'i yükleme kılavuzunu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) izleyin.
 
-    > 💁 Unutmayın, Raspberry Pi OS, Debian Linux'un bir varyantıdır.
+    > 💁 Raspberry Pi OS'nin Debian Linux'un bir çeşidi olduğunu unutmayın.
 
-* Eğer bir Raspberry Pi kullanmıyorsanız ancak bir Linux bilgisayarınız varsa, IoT Edge çalışma zamanını çalıştırabilirsiniz. [Microsoft dokümanlarındaki Azure IoT Edge for Linux yükleme kılavuzunu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) takip ederek IoT Edge'i yükleyin ve bağlantı dizesini ayarlayın.
+* Raspberry Pi kullanmıyorsanız ancak bir Linux bilgisayarınız varsa IoT Edge Runtime'ı çalıştırabilirsiniz. IoT Edge'i yüklemek ve bağlantı dizesini ayarlamak için Microsoft Learn'deki [Linux için Azure IoT Edge'i yükleme kılavuzunu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) izleyin.
 
-* Eğer Windows kullanıyorsanız, IoT Edge çalışma zamanını bir Linux Sanal Makinesinde yükleyebilirsiniz. [Microsoft dokümanlarındaki bir Windows cihazına ilk IoT Edge modülünüzü dağıtma hızlı başlangıcının IoT Edge çalışma zamanını yükleme ve başlatma bölümünü](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime) takip edin. *Bir modül dağıtın* bölümüne ulaştığınızda durabilirsiniz.
+* Windows kullanıyorsanız IoT Edge Runtime'ı bir Linux sanal makinesine, Microsoft Learn'deki [Windows cihazına ilk IoT Edge modülünüzü dağıtma hızlı başlangıç kılavuzunun IoT Edge Runtime'ı yükleme ve başlatma bölümünü](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime)izleyerek yükleyebilirsiniz. Şuraya ulaştığınızda durabilirsiniz: *Modül dağıtma* bölümü.
 
-* Eğer macOS kullanıyorsanız, IoT Edge cihazınız olarak kullanmak üzere bulutta bir sanal makine (VM) oluşturabilirsiniz. Bunlar, internet üzerinden erişebileceğiniz bulutta oluşturabileceğiniz bilgisayarlardır. IoT Edge yüklü bir Linux VM oluşturabilirsiniz. Bunun nasıl yapılacağına dair talimatlar için [IoT Edge çalıştıran bir sanal makine oluşturma kılavuzunu](vm-iotedge.md) takip edin.
+* macOS kullanıyorsanız IoT Edge cihazınız olarak kullanmak üzere bulutta bir sanal (makine) (VM) oluşturabilirsiniz. Bunlar, bulutta oluşturup internet üzerinden erişebileceğiniz bilgisayarlardır. IoT Edge yüklü bir Linux VM oluşturabilirsiniz. Bunun nasıl yapılacağına ilişkin talimatlar için [IoT Edge çalıştıran sanal makine oluşturma kılavuzunu](vm-iotedge.md) izleyin.
 
-## Modelinizi Dışa Aktarın
+## Modelinizi dışa aktarma
 
-Sınıflandırıcıyı uçta çalıştırmak için, Custom Vision'dan dışa aktarılması gerekir. Custom Vision, iki tür model oluşturabilir - standart modeller ve kompakt modeller. Kompakt modeller, modelin boyutunu küçültmek için çeşitli teknikler kullanır ve bu da onu IoT cihazlarına indirilebilir ve dağıtılabilir hale getirir.
+Sınıflandırıcıyı uçta çalıştırmak için Custom Vision'dan dışa aktarılması gerekir. Custom Vision iki tür model oluşturabilir: standart modeller ve kompakt modeller. Kompakt modeller, modelin boyutunu küçültmek için çeşitli tekniklerden yararlanır; böylece model IoT cihazlarına indirilip dağıtılabilecek kadar küçük olur.
 
-Görüntü sınıflandırıcısını oluşturduğunuzda, yiyecek görüntüleri üzerinde eğitim için optimize edilmiş bir model versiyonu olan *Food* alanını kullandınız. Custom Vision'da, projenizin alanını değiştirerek, eğitim verilerinizi kullanarak yeni alanla yeni bir model eğitebilirsiniz. Custom Vision tarafından desteklenen tüm alanlar standart ve kompakt olarak mevcuttur.
+Görüntü sınıflandırıcıyı oluştururken *Food* etki alanını kullandınız; bu, gıda görüntüleriyle eğitim için iyileştirilmiş bir model sürümüdür. Custom Vision'da projenizin etki alanını değiştirerek eğitim verilerinizi yeni etki alanıyla yeni bir model eğitmek için kullanabilirsiniz. Custom Vision'ın desteklediği tüm etki alanları hem standart hem de kompakt olarak kullanılabilir.
 
-### Görev - Modelinizi Food (compact) alanını kullanarak eğitin
-1. [CustomVision.ai](https://customvision.ai) portalunu açın ve henüz açık değilse giriş yapın. Ardından `fruit-quality-detector` projenizi açın.
+### Görev - modelinizi Food (compact) etki alanını kullanarak eğitin
 
-1. **Ayarlar** düğmesini (⚙ simgesi) seçin.
+1. Custom Vision portalını şu adresten açın: [CustomVision.ai](https://customvision.ai) ve henüz oturum açmadıysanız oturum açın. Ardından `fruit-quality-detector` projenizi açın.
 
-1. *Alanlar* listesinden *Food (compact)* seçeneğini seçin.
+1. Şunu seçin: **Settings** düğmesi (⚙ simgesi)
 
-1. *Export Capabilities* altında, *Basic platforms (Tensorflow, CoreML, ONNX, ...)* seçeneğinin seçili olduğundan emin olun.
+1. listesinde *Domains* öğesini seçin *Food (compact)*
 
-1. Ayarlar sayfasının en altındaki **Değişiklikleri Kaydet** düğmesini seçin.
+1. Altında *Dışa Aktarma Özellikleri*, şunların seçili olduğundan *Temel platformlar (Tensorflow, CoreML, ONNX, ...)* emin olun.
 
-1. **Train** düğmesini kullanarak modeli yeniden eğitin ve *Quick training* seçeneğini seçin.
+1. Ayarlar sayfasının en altından **Değişiklikleri Kaydet'i**.
 
-### Görev - modelinizi dışa aktarın
+1. Modeli, **Eğit** düğmesini kullanarak yeniden eğitin ve *Hızlı eğitim'i*.
 
-Model eğitildikten sonra bir konteyner olarak dışa aktarılması gerekir.
+### Görev - modelinizi dışa aktarma
 
-1. **Performance** sekmesini seçin ve kompakt alan kullanılarak eğitilmiş en son iterasyonu bulun.
+Model eğitildikten sonra bir kapsayıcı olarak dışa aktarılması gerekir.
 
-1. Üstteki **Export** düğmesini seçin.
+1. Şunu seçin: **Performans** sekmesini açın ve kompakt etki alanı kullanılarak eğitilmiş en son yinelemenizi bulun.
 
-1. **DockerFile** seçeneğini seçin ve edge cihazınıza uygun bir versiyonu seçin:
+1. Şunu seçin: **Dışa Aktar** düğmesini.
 
-    * IoT Edge'i bir Linux bilgisayarda, Windows bilgisayarda veya Sanal Makinede çalıştırıyorsanız, *Linux* versiyonunu seçin.
-    * IoT Edge'i bir Raspberry Pi üzerinde çalıştırıyorsanız, *ARM (Raspberry Pi 3)* versiyonunu seçin.
+1. Şunu seçin: **DockerFile**, ve ardından uç cihazınıza uygun bir sürüm seçin:
 
-> 🎓 Docker, konteynerleri yönetmek için en popüler araçlardan biridir ve bir DockerFile, konteynerin nasıl kurulacağına dair bir talimat setidir.
+    * IoT Edge'i Linux veya Windows bilgisayarda ya da bir Sanal Makinede çalıştırıyorsanız, *Linux* sürümünü seçin.
+    * IoT Edge'i Raspberry Pi'de çalıştırıyorsanız, *ARM (Raspberry Pi 3)* sürümünü seçin.
 
-1. Custom Vision'ın ilgili dosyaları oluşturması için **Export** seçeneğini seçin, ardından bir zip dosyası olarak indirmek için **Download** seçeneğini seçin.
+    > 🎓 Docker, kapsayıcıları yönetmek için en popüler araçlardan biridir. DockerFile ise kapsayıcının nasıl kurulacağına ilişkin bir dizi talimattır.
 
-1. Dosyaları bilgisayarınıza kaydedin ve klasörü açın.
+1. Şunu seçin: **Dışa Aktar** Custom Vision'ın ilgili dosyaları oluşturmasını sağlayın, ardından **İndir** seçeneğiyle bunları bir zip dosyası olarak indirin.
 
-## Konteynerinizi dağıtıma hazırlayın
+1. Dosyaları bilgisayarınıza kaydedin, ardından klasörü açın.
 
-![Konteynerler oluşturulur, bir konteyner kaydına gönderilir ve IoT Edge kullanılarak edge cihazına dağıtılır](../../../../../translated_images/tr/container-edge-flow.c246050dd60ceefd.webp)
+## Kapsayıcınızı dağıtım için hazırlama
 
-Modelinizi indirdikten sonra, bir konteyner olarak oluşturulması ve bir konteyner kaydına gönderilmesi gerekir - konteynerleri saklayabileceğiniz çevrimiçi bir yer. IoT Edge daha sonra konteyneri kayıttan indirip cihazınıza gönderebilir.
+![Kapsayıcılar oluşturulur, ardından bir kapsayıcı kayıt defterine gönderilir ve IoT Edge kullanılarak buradan bir uç cihaza dağıtılır](../../../../../translated_images/tr/container-edge-flow.c246050dd60ceefd.webp)
+
+Modelinizi indirdikten sonra bir kapsayıcıya dönüştürüp bir kapsayıcı kayıt defterine göndermeniz gerekir. Kapsayıcı kayıt defteri, kapsayıcıları depolayabileceğiniz çevrimiçi bir konumdur. IoT Edge daha sonra kapsayıcıyı kayıt defterinden indirip cihazınıza gönderebilir.
 
 ![Azure Container Registry logosu](../../../../../translated_images/tr/azure-container-registry-logo.09494206991d4b29.webp)
 
-Bu ders için kullanacağınız konteyner kaydı Azure Container Registry'dir. Bu ücretsiz bir hizmet değildir, bu yüzden işiniz bittiğinde [projenizi temizleyerek](../../../clean-up.md) para tasarrufu yapmayı unutmayın.
+Bu derste kullanacağınız kapsayıcı kayıt defteri Azure Container Registry'dir. Bu ücretsiz bir hizmet değildir; bu nedenle tasarruf etmek için işiniz bittiğinde [projenizi temizlediğinizden](../../../clean-up.md) emin olun.
 
-> 💁 Azure Container Registry kullanmanın maliyetlerini [Azure Container Registry fiyatlandırma sayfasında](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn) görebilirsiniz.
+> 💁 Azure Container Registry kullanım maliyetlerini [Azure Container Registry fiyatlandırma sayfasında](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Görev - Docker'ı yükleyin
+### Görev - Docker'ı yükleme
 
-Sınıflandırıcıyı oluşturmak ve dağıtmak için [Docker](https://www.docker.com/) yüklemeniz gerekebilir.
+Sınıflandırıcıyı oluşturup dağıtmak için [Docker'ı](https://www.docker.com/).
 
-Bunu yalnızca IoT Edge'i yüklediğiniz cihazdan farklı bir cihazda konteyner oluşturmayı planlıyorsanız yapmanız gerekir - IoT Edge'i yüklemenin bir parçası olarak Docker sizin için yüklenir.
+yalnızca IoT Edge'i yüklediğiniz cihazdan farklı bir cihazda kapsayıcınızı oluşturmayı planlıyorsanız yüklemeniz gerekir. IoT Edge'i yüklerken Docker da yüklenir.
 
-1. Docker konteynerini IoT Edge cihazınızdan farklı bir cihazda oluşturuyorsanız, [Docker yükleme sayfasındaki](https://www.docker.com/products/docker-desktop) talimatları izleyerek Docker Desktop veya Docker motorunu yükleyin. Yükleme tamamlandıktan sonra çalıştığından emin olun.
+1. Docker kapsayıcısını IoT Edge cihazınızdan farklı bir cihazda oluşturuyorsanız, Docker'ı yüklemek için [Docker yükleme sayfasındaki](https://www.docker.com/products/docker-desktop) yükleme talimatlarını izleyin. Yükleme işleminden sonra çalıştığından emin olun.
 
-### Görev - bir konteyner kaydı kaynağı oluşturun
+### Görev - kapsayıcı kayıt defteri kaynağı oluşturma
 
-1. Terminal veya komut istemcinizden aşağıdaki komutu çalıştırarak bir Azure Container Registry kaynağı oluşturun:
+1. Azure Container Registry kaynağı oluşturmak için Terminalinizden veya komut isteminizden şu komutu çalıştırın:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Bunu yalnızca IoT Edge'i yüklediğiniz cihazdan farklı bir cihazda konteyner 
                   --name <Container registry name>
     ```
 
-    `<Container registry name>` öğesini yalnızca harf ve rakamlar kullanarak konteyner kaydınız için benzersiz bir adla değiştirin. Bu adı `fruitqualitydetector` üzerine kurun. Bu ad, konteyner kaydına erişmek için URL'nin bir parçası haline gelir, bu nedenle küresel olarak benzersiz olmalıdır.
+    Şunu `<Container registry name>` kullanarak kapsayıcı kayıt defteriniz için yalnızca harf ve rakamlardan oluşan benzersiz bir ad belirleyin. Adı şu değeri temel alarak oluşturun: `fruitqualitydetector`. Bu ad, kapsayıcı kayıt defterine erişmek için kullanılan URL'nin bir parçası olacağından dünya çapında benzersiz olmalıdır.
 
-1. Aşağıdaki komutla Azure Container Registry'ye giriş yapın:
+1. Şu komutla Azure Container Registry'de oturum açın:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Şunu `<Container registry name>` kapsayıcı kayıt defteriniz için kullandığınız adla değiştirin.
 
-1. Aşağıdaki komutla konteyner kaydını yönetici moduna ayarlayın, böylece bir şifre oluşturabilirsiniz:
+1. Şu komutla kapsayıcı kayıt defterini yönetici moduna alın; böylece bir parola oluşturabilirsiniz:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Şunu `<Container registry name>` kapsayıcı kayıt defteriniz için kullandığınız adla değiştirin.
 
-1. Aşağıdaki komutla konteyner kaydınız için şifreler oluşturun:
+1. Şu komutla kapsayıcı kayıt defteriniz için parolalar oluşturun:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Bunu yalnızca IoT Edge'i yüklediğiniz cihazdan farklı bir cihazda konteyner 
                              --name <Container registry name>
     ```
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Şunu `<Container registry name>` kapsayıcı kayıt defteriniz için kullandığınız adla değiştirin.
 
-    `PASSWORD` değerini bir yere kaydedin, çünkü bunu daha sonra kullanmanız gerekecek.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Görev - konteynerinizi oluşturun
+### Görev - kapsayıcınızı oluşturma
 
-Custom Vision'dan indirdiğiniz şey, konteynerin nasıl oluşturulması gerektiğine dair talimatlar içeren bir DockerFile ve özel görüntü modelinizi barındırmak için konteyner içinde çalıştırılacak uygulama koduydu. Ayrıca bir REST API içerir. Docker'ı kullanarak DockerFile'dan etiketlenmiş bir konteyner oluşturabilir ve ardından bunu konteyner kaydınıza gönderebilirsiniz.
+Custom Vision'dan indirdiğiniz dosya, kapsayıcının nasıl oluşturulacağına ilişkin talimatlar içeren bir DockerFile'dı. Dosyada ayrıca kapsayıcı içinde çalıştırılarak özel görüntü işleme modelinizi ve bu modeli çağırmak için bir REST API'yi barındıracak uygulama kodu da bulunuyordu. Docker'ı kullanarak DockerFile'dan etiketli bir kapsayıcı oluşturabilir ve ardından bunu kapsayıcı kayıt defterinize gönderebilirsiniz.
 
-> 🎓 Konteynerlere bir ad ve versiyon tanımlayan bir etiket verilir. Bir konteyneri güncellemeniz gerektiğinde, aynı etiketi kullanarak daha yeni bir versiyonla oluşturabilirsiniz.
+> 🎓 Kapsayıcılara ad ve sürüm tanımlayan bir etiket verilir. Bir kapsayıcıyı güncellemeniz gerektiğinde, aynı etiketi ancak daha yeni bir sürümle kullanarak oluşturabilirsiniz.
 
-1. Terminal veya komut istemcinizi açın ve Custom Vision'dan indirdiğiniz açılmış modelin bulunduğu dizine gidin.
+1. Terminalinizi veya komut isteminizi açın ve Custom Vision'dan indirdiğiniz, açılmış model klasörüne gidin.
 
-1. Görüntüyü oluşturmak ve etiketlemek için aşağıdaki komutu çalıştırın:
+1. Görüntüyü oluşturup etiketlemek için şu komutu çalıştırın:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    `<platform>` öğesini bu konteynerin çalışacağı platformla değiştirin. IoT Edge'i bir Raspberry Pi üzerinde çalıştırıyorsanız, bunu `linux/armhf` olarak ayarlayın, aksi takdirde `linux/amd64` olarak ayarlayın.
+    Şunu `<platform>` bu kapsayıcının çalışacağı platformla değiştirin. IoT Edge'i Raspberry Pi'de çalıştırıyorsanız bunu şu şekilde ayarlayın: `linux/armhf`, aksi hâlde bunu şu şekilde ayarlayın: `linux/amd64`.
 
-    > 💁 Bu komutu IoT Edge'i çalıştırdığınız cihazdan çalıştırıyorsanız, örneğin Raspberry Pi'den çalıştırıyorsanız, `--platform <platform>` kısmını atlayabilirsiniz çünkü varsayılan olarak mevcut platformu kullanır.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Linux veya Raspberry Pi OS kullanıyorsanız bu komutu çalıştırmak için `sudo` kullanmanız gerekebilir.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker görüntüyü oluşturacak ve gerekli tüm yazılımları yapılandıracaktır. Görüntü daha sonra `classifier:v1` olarak etiketlenecektir.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Custom Vision'dan indirdiğiniz şey, konteynerin nasıl oluşturulması gerekti
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Görev - konteynerinizi konteyner kaydınıza gönderin
+### Görev - kapsayıcınızı kapsayıcı kayıt defterinize gönderme
 
-1. Konteynerinizi konteyner kaydınıza göndermek için aşağıdaki komutu kullanın:
+1. Kapsayıcınızı kapsayıcı kayıt defterinize göndermek için şu komutu kullanın:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Şunu `<Container registry name>` kapsayıcı kayıt defteriniz için kullandığınız adla değiştirin.
 
-    > 💁 Linux kullanıyorsanız bu komutu çalıştırmak için `sudo` kullanmanız gerekebilir.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Konteyner konteyner kaydına gönderilecektir.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Custom Vision'dan indirdiğiniz şey, konteynerin nasıl oluşturulması gerekti
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Gönderimi doğrulamak için aşağıdaki komutla kaydınızdaki konteynerleri listeleyebilirsiniz:
+1. Gönderme işlemini doğrulamak için şu komutla kayıt defterinizdeki kapsayıcıları listeleyebilirsiniz:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin.
+    Şunu `<Container registry name>` kapsayıcı kayıt defteriniz için kullandığınız adla değiştirin.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,15 +361,15 @@ Custom Vision'dan indirdiğiniz şey, konteynerin nasıl oluşturulması gerekti
     classifier
     ```
 
-    Çıktıda sınıflandırıcınızı göreceksiniz.
+    Çıktıda sınıflandırıcınız listelenir.
 
-## Konteynerinizi dağıtın
+## Kapsayıcınızı dağıtma
 
-Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bir dağıtım manifesti tanımlamanız gerekir - edge cihazına dağıtılacak modülleri listeleyen bir JSON belgesi.
+Kapsayıcınız artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bir dağıtım bildirimi tanımlamanız gerekir. Bu, uç cihaza dağıtılacak modülleri listeleyen bir JSON belgesidir.
 
-### Görev - dağıtım manifestini oluşturun
+### Görev - dağıtım bildirimi oluşturma
 
-1. Bilgisayarınızda bir yerde `deployment.json` adlı yeni bir dosya oluşturun.
+1. Adı `deployment.json` olan yeni bir dosyayı bilgisayarınızda bir konumda oluşturun.
 
 1. Bu dosyaya aşağıdakileri ekleyin:
 
@@ -443,11 +444,11 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
 
     > 💁 Bu dosyayı [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) klasöründe bulabilirsiniz.
 
-    `<Container registry name>` öğesini konteyner kaydınız için kullandığınız adla değiştirin. Biri `ImageClassifier` modül bölümünde, diğer ikisi `registryCredentials` bölümünde.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    `registryCredentials` bölümündeki `<Container registry password>` öğesini konteyner kaydı şifrenizle değiştirin.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Dağıtım manifestinizi içeren klasörden aşağıdaki komutu çalıştırın:
+1. Dağıtım bildiriminizin bulunduğu klasörden şu komutu çalıştırın:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -455,17 +456,17 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
                             --hub-name <hub_name>
     ```
 
-    `<hub_name>` öğesini IoT Hub adınızla değiştirin.
+    Şunu `<hub_name>` IoT Hub'ınızın adıyla değiştirin.
 
-    Görüntü sınıflandırıcı modülü edge cihazınıza dağıtılacaktır.
+    The image classifier module will be deployed to your edge device.
 
-### Görev - sınıflandırıcının çalıştığını doğrulayın
+### Görev - sınıflandırıcının çalıştığını doğrulama
 
 1. IoT Edge cihazına bağlanın:
 
-    * IoT Edge'i çalıştırmak için bir Raspberry Pi kullanıyorsanız, terminalinizden veya VS Code'da bir uzak SSH oturumu üzerinden ssh ile bağlanın.
-    * IoT Edge'i Windows'da bir Linux konteynerinde çalıştırıyorsanız, IoT Edge cihazına bağlanmak için [başarılı yapılandırmayı doğrulama kılavuzundaki](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) adımları izleyin.
-    * IoT Edge'i bir sanal makinede çalıştırıyorsanız, VM oluştururken ayarladığınız `adminUsername` ve `password` kullanarak ve IP adresi veya DNS adını kullanarak makineye SSH ile bağlanabilirsiniz:
+    * IoT Edge'i çalıştırmak için Raspberry Pi kullanıyorsanız Terminalinizden SSH ile veya VS Code'da uzak bir SSH oturumu aracılığıyla bağlanın
+    * IoT Edge'i Windows üzerinde bir Linux kapsayıcısında çalıştırıyorsanız, [başarılı yapılandırmayı doğrulama kılavuzundaki](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) adımları izleyerek IoT Edge cihazına bağlanın.
+    * IoT Edge'i bir sanal makinede çalıştırıyorsanız, `adminUsername` ve `password` değerlerini kullanarak makineye SSH ile bağlanabilirsiniz. Bu değerleri VM'yi oluştururken belirlemiştiniz. IP adresini veya DNS adını kullanabilirsiniz:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
         ssh <adminUsername>@<DNS Name>
         ```
 
-        İstendiğinde şifrenizi girin.
+        İstendiğinde parolanızı girin
 
-1. Bağlandıktan sonra IoT Edge modüllerinin listesini almak için aşağıdaki komutu çalıştırın:
+1. Bağlandıktan sonra IoT Edge modüllerinin listesini almak için şu komutu çalıştırın:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Bu komutu `sudo` ile çalıştırmanız gerekebilir.
+    > 💁 Bu komutu şu ifadeyle çalıştırmanız gerekebilir: `sudo`.
 
-    Çalışan modülleri göreceksiniz:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Görüntü sınıflandırıcı modülünün günlüklerini aşağıdaki komutla kontrol edin:
+1. Görüntü sınıflandırıcı modülünün günlüklerini şu komutla kontrol edin:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Bu komutu `sudo` ile çalıştırmanız gerekebilir.
+    > 💁 Bu komutu şu ifadeyle çalıştırmanız gerekebilir: `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Görev - görüntü sınıflandırıcıyı test edin
+### Görev - görüntü sınıflandırıcıyı test etme
 
-1. IoT Edge aracını çalıştıran bilgisayarın IP adresini veya ana bilgisayar adını kullanarak görüntü sınıflandırıcıyı test etmek için CURL kullanabilirsiniz. IP adresini bulun:
+1. IoT Edge aracısını çalıştıran bilgisayarın IP adresini veya ana bilgisayar adını kullanarak görüntü sınıflandırıcıyı CURL ile test edebilirsiniz. IP adresini bulun:
 
-    * IoT Edge'in çalıştığı aynı makinedeyseniz, ana bilgisayar adı olarak `localhost` kullanabilirsiniz.
-    * Bir VM kullanıyorsanız, VM'nin IP adresini veya DNS adını kullanabilirsiniz.
-    * Aksi takdirde IoT Edge'i çalıştıran makinenin IP adresini şu şekilde bulabilirsiniz:
-      * Windows 10'da [IP adresinizi bulma kılavuzunu](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn) takip edin.
-      * macOS'ta [Mac'te IP adresinizi nasıl bulacağınızı](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac) öğrenin.
-      * Linux'ta [Linux'ta IP adresinizi bulma kılavuzundaki](https://opensource.com/article/18/5/how-find-ip-address-linux) özel IP adresinizi bulma bölümünü takip edin.
+    * IoT Edge'in çalıştığı bilgisayarı kullanıyorsanız, ana bilgisayar adı olarak `localhost` kullanabilirsiniz.
+    * Bir VM kullanıyorsanız VM'nin IP adresini veya DNS adını kullanabilirsiniz
+    * Aksi takdirde IoT Edge'i çalıştıran makinenin IP adresini alabilirsiniz:
+      * Windows 10'da [IP adresinizi bulma kılavuzundaki](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * adımları izleyin [macOS'ta](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Linux'ta [IP adresinizi bulma kılavuzunun özel IP adresinizi bulma bölümündeki adımları izleyin](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Yerel bir dosya ile konteyneri test etmek için aşağıdaki curl komutunu çalıştırabilirsiniz:
+1. Şu curl komutunu çalıştırarak kapsayıcıyı yerel bir dosyayla test edebilirsiniz:
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
          --data-binary '@<file_Name>' 
     ```
 
-    `<IP address or name>` öğesini IoT Edge'i çalıştıran bilgisayarın IP adresi veya ana bilgisayar adıyla değiştirin. `<file_Name>` öğesini test edilecek dosyanın adıyla değiştirin.
+    Şunu `<IP address or name>` IoT Edge'i çalıştıran bilgisayarın IP adresi veya ana bilgisayar adıyla değiştirin. Şunu `<file_Name>` test edilecek dosyanın adıyla değiştirin.
 
-    Çıktıda tahmin sonuçlarını göreceksiniz:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Konteyneriniz artık IoT Edge cihazınıza dağıtılabilir. Dağıtım için bi
     }
     ```
 
-    > 💁 Burada bir tahmin anahtarı sağlamaya gerek yoktur, çünkü bu bir Azure kaynağı kullanmıyor. Bunun yerine güvenlik, dahili güvenlik ihtiyaçlarına dayalı olarak dahili ağda yapılandırılır, halka açık bir uç nokta ve bir API anahtarına güvenmek yerine.
+    > 💁 Burada bir tahmin anahtarı sağlamanız gerekmez; çünkü bu işlem bir Azure kaynağı kullanmıyor. Bunun yerine güvenlik, genel bir uç noktaya ve API anahtarına güvenmek yerine dahili güvenlik gereksinimlerine göre dahili ağda yapılandırılır.
 
-## IoT Edge cihazınızı kullanın
+## IoT Edge cihazınızı kullanma
 
-Artık Görüntü Sınıflandırıcı IoT Edge cihazınıza dağıtıldı, IoT cihazınızdan kullanabilirsiniz.
+Görüntü Sınıflandırıcınız artık bir IoT Edge cihazına dağıtıldığına göre onu IoT cihazınızdan kullanabilirsiniz.
 
-### Görev - IoT Edge cihazınızı kullanın
+### Görev - IoT Edge cihazınızı kullanma
 
-IoT Edge sınıflandırıcıyı kullanarak görüntüleri sınıflandırmak için ilgili kılavuzu takip edin:
+IoT Edge sınıflandırıcısını kullanarak görüntüleri sınıflandırmak için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer.md)
 
-### Model yeniden eğitimi
+### Modeli yeniden eğitme
 
-IoT Edge üzerinde görüntü sınıflandırıcı çalıştırmanın dezavantajlarından biri, Custom Vision projenize bağlı olmamasıdır. Custom Vision'daki **Predictions** sekmesine bakarsanız, Edge tabanlı sınıflandırıcı kullanılarak sınıflandırılan görüntüleri göremezsiniz.
+IoT Edge'de görüntü sınıflandırıcıları çalıştırmanın dezavantajlarından biri, bunların Custom Vision projenize bağlı olmamasıdır. Custom Vision'daki **Tahminler** sekmesine bakarsanız Edge tabanlı sınıflandırıcı kullanılarak sınıflandırılan görüntüleri göremezsiniz.
 
-Bu beklenen bir davranıştır - görüntüler sınıflandırma için buluta gönderilmez, bu yüzden bulutta mevcut olmazlar. IoT Edge kullanmanın avantajlarından biri gizliliktir, görüntülerin ağınızdan çıkmamasını sağlar, bir diğeri ise çevrimdışı çalışabilmektir, yani cihazın internet bağlantısı olmadığında görüntülerin yüklenmesine güvenmek zorunda kalmazsınız. Dezavantajı ise modelinizi geliştirmektir - görüntüleri manuel olarak yeniden sınıflandırmak ve görüntü sınıflandırıcıyı yeniden eğitmek için başka bir yol uygulamanız gerekir.
+Beklenen davranış budur; görüntüler sınıflandırma için buluta gönderilmediğinden bulutta kullanılamaz. IoT Edge kullanmanın avantajlarından biri gizliliktir: görüntülerin ağınızdan ayrılmamasını sağlar. Diğer bir avantajı da çevrimdışı çalışabilmektir; böylece cihazın internet bağlantısı olmadığında görüntüleri yüklemeye gerek kalmaz. Dezavantajı ise modelinizi geliştirmektir: görüntü sınıflandırıcıyı iyileştirip yeniden eğitmek için elle yeniden sınıflandırılabilecek görüntüleri depolamanın başka bir yolunu uygulamanız gerekir.
 
 ✅ Sınıflandırıcıyı yeniden eğitmek için görüntüleri yüklemenin yollarını düşünün.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-AI modellerini edge cihazlarda çalıştırmak bulutta çalıştırmaktan daha hızlı olabilir - ağ geçişi daha kısadır. Ancak, modeli çalıştıran donanım buluttaki kadar güçlü olmayabileceğinden daha yavaş da olabilir.
+Yapay zekâ modellerini uç cihazlarda çalıştırmak buluttakinden daha hızlı olabilir; ağ üzerinden gidip gelme mesafesi daha kısadır. Ancak modeli çalıştıran donanım buluttaki kadar güçlü olmayabileceğinden daha yavaş da olabilir.
 
-Zamanlamalar yapın ve edge cihazınıza yapılan çağrının buluta yapılan çağrıdan daha hızlı mı yoksa daha yavaş mı olduğunu karşılaştırın? Farkı veya farkın olmamasını açıklamak için nedenler düşünün. Edge'de AI modellerini daha hızlı çalıştırmanın yollarını araştırın.
+Zaman ölçümleri yapın ve uç cihazınıza yapılan çağrının buluta yapılan çağrıdan daha hızlı mı yoksa daha yavaş mı olduğunu karşılaştırın. Farkı ya da fark olmamasını açıklayabilecek nedenleri düşünün. Özel donanımlar kullanarak yapay zekâ modellerini uçta daha hızlı çalıştırmanın yollarını araştırın.
 
-## Ders sonrası test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-* Konteynerler hakkında daha fazla bilgi edinmek için [Wikipedia'daki OS-level virtualization sayfasını](https://wikipedia.org/wiki/OS-level_virtualization) okuyun.
-* 5G'nin uç bilişimi nasıl genişletebileceğine odaklanarak uç bilişim hakkında daha fazla bilgi edinin: [NetworkWorld'deki "Uç bilişim nedir ve neden önemlidir?" makalesi](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* IoT Edge'de yapay zeka hizmetlerini çalıştırmayı öğrenmek için şu bölümü izleyin: [Microsoft Channel9'daki Learn Live'da "Uçta dil algılama yapmak için önceden oluşturulmuş bir AI hizmetiyle Azure IoT Edge'i nasıl kullanacağınızı öğrenin" bölümü](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Kapsayıcılar hakkında daha fazla bilgi edinmek için [Wikipedia'daki işletim sistemi düzeyinde sanallaştırma sayfasını](https://wikipedia.org/wiki/OS-level_virtualization)
+* 5G'nin uç bilişimin yaygınlaşmasına nasıl yardımcı olabileceğine odaklanarak uç bilişim hakkında daha fazla bilgi edinmek için [NetworkWorld'deki uç bilişim nedir ve neden önemlidir? makalesini](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* IoT Edge'de yapay zekâ hizmetlerini çalıştırma hakkında daha fazla bilgi edinmek için [Microsoft Channel9'daki Learn Live'ın Edge üzerinde önceden oluşturulmuş bir yapay zekâ hizmetiyle dil algılama yapmak üzere Azure IoT Edge'in nasıl kullanılacağını anlatan bölümünü izleyin](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Ödev
 
-[Uçta diğer hizmetleri çalıştırın](assignment.md)
+[Uçta başka hizmetler çalıştırın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

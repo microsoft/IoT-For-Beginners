@@ -1,18 +1,20 @@
-# Reakce na výsledky klasifikace
+# Reagujte na výsledky klasifikace
 
 ## Pokyny
 
-Vaše zařízení klasifikovalo obrázky a má hodnoty pro předpovědi. Vaše zařízení může tyto informace využít k nějaké akci – může je například odeslat do IoT Hubu k dalšímu zpracování jinými systémy, nebo může ovládat akční člen, jako je LED dioda, která se rozsvítí, když je ovoce nezralé.
+Vaše zařízení klasifikovalo obrázky a má k dispozici hodnoty predikcí. Zařízení může tyto informace nějak využít – může je odeslat do IoT Hub ke zpracování jinými systémy nebo může ovládat akční člen, například rozsvítit LED, když ovoce není zralé.
 
-Přidejte do svého zařízení kód, který bude reagovat podle vašeho výběru – buď odesílejte data do IoT Hubu, ovládejte akční člen, nebo zkombinujte obojí a odesílejte data do IoT Hubu s bezserverovým kódem, který určí, zda je ovoce zralé, a pošle zpět příkaz k ovládání akčního členu.
+Přidejte do zařízení kód, který bude reagovat podle vašeho výběru – buď bude odesílat data do IoT Hub, ovládat akční člen, nebo obojí zkombinuje a odešle data do IoT Hub, kde bezserverový kód určí, zda je ovoce zralé, a odešle zpět příkaz k ovládání akčního členu.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající | Přiměřené | Vyžaduje zlepšení |
-| -------- | ---------- | --------- | ----------------- |
-| Reakce na předpovědi | Bylo možné implementovat reakci na předpovědi, která konzistentně funguje s předpověďmi stejné hodnoty. | Bylo možné implementovat reakci, která není závislá na předpovědích, například pouze odesílání surových dat do IoT Hubu. | Nebylo možné naprogramovat zařízení tak, aby reagovalo na předpovědi. |
+| Kritéria | Vynikající | Dostačující | Je třeba zlepšit |
+| -------- | --------- | -------- | ----------------- |
+| Reakce na predikce | Dokázal(a) implementovat reakci na predikce, která konzistentně funguje u predikcí se stejnou hodnotou. | Dokázal(a) implementovat reakci nezávislou na predikcích, například pouze odesílat nezpracovaná data do IoT Hub. | Nedokázal(a) naprogramovat zařízení tak, aby reagovalo na predikce. |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

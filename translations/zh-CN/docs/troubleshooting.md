@@ -1,14 +1,14 @@
 # Raspberry Pi 故障排除指南
 
-本指南提供在 Raspberry Pi 设备上运行 IoT 项目时常见问题的解决方法。  
-本指南面向遵循 IoT-For-Beginners 课程的初学者，也适用于一般的 Pi 开发。
+本指南提供了在 Raspberry Pi 设备上运行 IoT 项目时常见问题的解决方法。  
+本指南面向学习 IoT-For-Beginners 课程的初学者设计，也适用于一般的 Pi 开发。
 
 ---
 
-## 1. 安装和依赖项错误
+## 1. 安装与依赖项错误
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-出现此问题是因为未安装所需的 Python 模块。
+当所需的 Python 模块未安装时，就会出现此问题。
 
 **修复方法:**
 ```bash
@@ -23,7 +23,7 @@ pip3 install <module_name>
 sudo python3 script.py
 ```
 
-**推荐的修复方法 (避免使用 `sudo` 每次都要):**
+**推荐的修复方法 (避免每次都使用 `sudo` 每次):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -31,7 +31,7 @@ sudo reboot
 
 ---
 
-## 2. GPIO / I2C / SPI 无法工作
+## 2. GPIO / I2C / SPI 无法正常工作
 
 ### ❗ `RuntimeError: No access to GPIO`
 
@@ -50,7 +50,7 @@ sudo reboot
    → <strong>接口选项</strong>
    
    → **启用 I2C** / **启用 SPI**
-2. 检查 I2C 设备是否出现：
+2. 检查是否显示 I2C 设备：
    ```bash
    i2cdetect -y 1
    ```
@@ -69,7 +69,7 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. 检查是否能看到摄像头：
+3. 检查摄像头是否可见：
    ```bash
    vcgencmd get_camera
    ```
@@ -79,7 +79,7 @@ sudo reboot
 | 问题                          | 修复方法                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH 连接被拒绝           | `sudo raspi-config → Interface Options → SSH` |
-| 网络上未显示设备    | 使用以下命令检查 IP： `hostname -I`                 |
+| 设备未显示在网络中    | 使用以下命令检查 IP： `hostname -I`                 |
 | Wi-Fi 速度慢 / 连接不稳定 | 优先使用 2.4 GHz 频段，更新操作系统                |
 | 无法以无头模式访问 Pi     | 添加 `ssh` 文件到启动分区              |
 

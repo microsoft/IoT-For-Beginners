@@ -1,29 +1,31 @@
-# Transport s farme do tvornice - korištenje IoT-a za praćenje dostave hrane
+# Prijevoz od farme do tvornice – upotreba IoT-a za praćenje dostave hrane
 
-Mnogi poljoprivrednici uzgajaju hranu za prodaju - bilo da su komercijalni poljoprivrednici koji prodaju sve što uzgoje ili su poljoprivrednici koji uzgajaju za vlastite potrebe i prodaju višak kako bi kupili osnovne potrepštine. Nekako hrana mora stići s farme do potrošača, a to obično uključuje prijevoz u velikim količinama s farmi do središnjih čvorišta ili prerađivačkih postrojenja, a zatim do trgovina. Na primjer, poljoprivrednik koji uzgaja rajčice će ih ubrati, spakirati u kutije, utovariti kutije u kamion i dostaviti ih u prerađivačko postrojenje. Tamo će se rajčice sortirati, a zatim dostaviti potrošačima u obliku prerađene hrane, za maloprodaju ili za konzumaciju u restoranima.
+Mnogi poljoprivrednici uzgajaju hranu za prodaju – neki su komercijalni poljoprivrednici koji prodaju sve što uzgoje, a drugi su poljoprivrednici koji uzgajaju hranu za vlastite potrebe i prodaju višak proizvoda kako bi kupili ono što im je potrebno. Hrana nekako mora stići s farme do potrošača, a to obično zahtijeva prijevoz velikih količina od farmi do čvorišta ili pogona za preradu, a zatim do trgovina. Primjerice, uzgajivač rajčica ubrat će rajčice, zapakirati ih u kutije, utovariti kutije u kamion i zatim ih dostaviti u pogon za preradu. Rajčice će se potom sortirati, a zatim dostaviti potrošačima kao prerađena hrana, prodavati u maloprodaji ili poslužiti u restoranima.
 
-IoT može pomoći u ovom opskrbnom lancu praćenjem hrane tijekom transporta - osiguravajući da vozači idu kamo bi trebali, prateći lokacije vozila i šaljući obavijesti kada vozila stignu kako bi se hrana mogla istovariti i što prije pripremiti za preradu.
+IoT može pomoći u ovom lancu opskrbe praćenjem hrane tijekom prijevoza – kako bi se osiguralo da vozači idu kamo trebaju, pratile lokacije vozila i primala upozorenja kada vozila stignu, tako da se hrana može istovariti i što prije pripremiti za preradu.
 
-> 🎓 *Opskrbni lanac* je niz aktivnosti potrebnih za proizvodnju i isporuku nečega. Na primjer, u uzgoju rajčica to uključuje nabavu sjemena, tla, gnojiva i vode, uzgoj rajčica, dostavu rajčica u središnje čvorište, transport do lokalnog čvorišta supermarketa, dostavu u pojedinačne supermarkete, izlaganje na policama, prodaju potrošaču i nošenje kući za konzumaciju. Svaki korak je poput karike u lancu.
+> 🎓 Pojam *lanca opskrbe* označava niz aktivnosti potrebnih za proizvodnju i isporuku nečega. Primjerice, u uzgoju rajčica obuhvaća sjeme, tlo, gnojivo i opskrbu vodom, uzgoj rajčica, dostavu rajčica u središnje čvorište, prijevoz do lokalnog čvorišta supermarketa, prijevoz do pojedinog supermarketa, izlaganje na prodajnom mjestu, prodaju potrošaču i odnošenje kući radi konzumacije. Svaki je korak poput karike u lancu.
 
-> 🎓 Dio opskrbnog lanca koji se odnosi na prijevoz poznat je kao *logistika*.
+> 🎓 Dio lanca opskrbe koji se odnosi na prijevoz naziva se *logistika*.
 
-U ovih 4 lekcije naučit ćete kako primijeniti Internet stvari za poboljšanje opskrbnog lanca praćenjem hrane dok se utovaruje na (virtualni) kamion, koji se prati dok se kreće prema odredištu. Naučit ćete o GPS praćenju, kako pohraniti i vizualizirati GPS podatke te kako primati obavijesti kada kamion stigne na odredište.
+U ove 4 lekcije naučit ćete kako primijeniti Internet stvari za poboljšanje lanca opskrbe praćenjem hrane dok se utovaruje u (virtualni) kamion koji se prati dok putuje prema odredištu. Naučit ćete o GPS praćenju, pohrani i vizualizaciji GPS podataka te o tome kako primiti upozorenje kada kamion stigne na odredište.
 
-> 💁 Ove lekcije koriste neke resurse u oblaku. Ako ne završite sve lekcije u ovom projektu, obavezno [očistite svoj projekt](../clean-up.md).
+> 💁 U ovim će se lekcijama upotrebljavati neki resursi u oblaku. Ako ne dovršite sve lekcije u ovom projektu, svakako [očistite projekt](../clean-up.md).
 
 ## Teme
 
 1. [Praćenje lokacije](lessons/1-location-tracking/README.md)
 1. [Pohrana podataka o lokaciji](lessons/2-store-location-data/README.md)
 1. [Vizualizacija podataka o lokaciji](lessons/3-visualize-location-data/README.md)
-1. [Geoograde](lessons/4-geofences/README.md)
+1. [Geografske ograde](lessons/4-geofences/README.md)
 
-## Zasluge
+## Zahvale
 
-Sve lekcije napisane su s ♥️ od strane [Jen Looper](https://github.com/jlooper) i [Jim Bennett](https://GitHub.com/JimBobBennett)
+Sve su lekcije napisali ♥️ [Jen Looper](https://github.com/jlooper) i [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije proizašle iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

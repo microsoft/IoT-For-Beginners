@@ -1,35 +1,35 @@
-# Konuşmadan Metne - Sanal IoT Cihazı
+# Metinden konuşmaya - Sanal IoT cihazı
 
-Bu dersin bu bölümünde, mikrofonunuzdan alınan konuşmayı konuşma hizmetini kullanarak metne dönüştürmek için kod yazacaksınız.
+Bu ders bölümünde, mikrofonunuzdan yakalanan konuşmayı konuşma hizmetini kullanarak metne dönüştürecek kodu yazacaksınız.
 
-## Konuşmayı Metne Dönüştürme
+## Konuşmayı metne dönüştürme
 
-Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu dinlemek ve algılanan konuşmayı metne dönüştürmek için kullanılabilir. Sürekli olarak dinler, ses seviyelerini algılar ve konuşma bloğunun sonunda ses seviyesi düştüğünde konuşmayı metne dönüştürmek için gönderir.
+Windows, Linux ve macOS'ta konuşma hizmetleri Python SDK'sı mikrofonunuzu dinlemek ve algılanan konuşmaları metne dönüştürmek için kullanılabilir. Ses düzeylerini algılayarak sürekli dinler ve ses düzeyi düştüğünde (örneğin bir konuşma bölümünün sonunda) konuşmayı metne dönüştürülmesi için gönderir.
 
-### Görev - Konuşmayı Metne Dönüştürme
+### Görev - konuşmayı metne dönüştürme
 
-1. Bilgisayarınızda `smart-timer` adlı bir klasörde `app.py` adlı tek bir dosya ve bir Python sanal ortamı ile yeni bir Python uygulaması oluşturun.
+1. Bilgisayarınızda şu adlı bir klasörde yeni bir Python uygulaması oluşturun `smart-timer` adlı tek bir dosya içeren `app.py` ve bir Python sanal ortamı oluşturun.
 
-1. Konuşma hizmetleri için Pip paketini yükleyin. Sanal ortamın aktif olduğu bir terminalden yüklediğinizden emin olun.
+1. Konuşma hizmetleri için Pip paketini yükleyin. Yüklemeyi, sanal ortam etkinleştirilmiş durumdayken bir terminalden yaptığınızdan emin olun.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Eğer aşağıdaki hatayı alırsanız:
+    > ⚠️ Aşağıdaki hatayı alırsanız:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Pip'i güncellemeniz gerekecek. Bunu aşağıdaki komutla yapın ve ardından paketi tekrar yüklemeyi deneyin:
+    > Pip'i güncellemeniz gerekir. Bunu aşağıdaki komutla yapın, ardından paketi yeniden yüklemeyi deneyin
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. `app.py` dosyasına aşağıdaki importları ekleyin:
+1. Aşağıdaki içe aktarma ifadelerini şu dosyaya ekleyin `app.py` dosyasına:
 
     ```python
     import requests
@@ -37,7 +37,7 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Bu, konuşmayı tanımak için kullanılan bazı sınıfları içe aktarır.
+    Bu işlem, konuşmayı tanımak için kullanılan bazı sınıfları içe aktarır.
 
 1. Bazı yapılandırmaları tanımlamak için aşağıdaki kodu ekleyin:
 
@@ -51,11 +51,11 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
                                      speech_recognition_language=language)
     ```
 
-    `<key>` kısmını konuşma hizmetinizin API anahtarı ile değiştirin. `<location>` kısmını konuşma hizmeti kaynağını oluşturduğunuz konum ile değiştirin.
+    Şunu `<key>` konuşma hizmetinizin API anahtarıyla değiştirin. Şunu `<location>` konuşma hizmeti kaynağını oluştururken kullandığınız konumla değiştirin.
 
-    `<language>` kısmını konuşacağınız dilin yerel adı ile değiştirin, örneğin İngilizce için `en-GB` veya Kantonca için `zn-HK`. Desteklenen diller ve yerel adlarının listesini [Microsoft dokümanlarındaki Dil ve ses desteği dokümantasyonunda](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) bulabilirsiniz.
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Bu yapılandırma, konuşma hizmetlerini yapılandırmak için kullanılacak bir `SpeechConfig` nesnesi oluşturmak için kullanılır.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
 1. Bir konuşma tanıyıcı oluşturmak için aşağıdaki kodu ekleyin:
 
@@ -63,7 +63,7 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Konuşma tanıyıcı, bir arka plan iş parçacığında çalışır, sesi dinler ve içindeki konuşmayı metne dönüştürür. Metni bir geri çağırma fonksiyonu kullanarak alabilirsiniz - tanıyıcıya tanımlayıp ilettiğiniz bir fonksiyon. Her konuşma algılandığında, geri çağırma fonksiyonu çağrılır. Aşağıdaki kodu ekleyerek bir geri çağırma tanımlayın ve bu geri çağırmayı tanıyıcıya iletin, ayrıca metni işlemek için bir fonksiyon tanımlayın ve bunu konsola yazdırın:
+1. Konuşma tanıyıcı, sesleri dinleyip içlerindeki konuşmaları metne dönüştürmek için arka plan iş parçacığında çalışır. Metni bir geri çağırma işlevi kullanarak alabilirsiniz; bu, tanımlayıp tanıyıcıya ilettiğiniz bir işlevdir. Konuşma her algılandığında geri çağırma işlevi çağrılır. Geri çağırma işlevini tanımlamak ve bunu tanıyıcıya iletmek, ayrıca metni işleyip konsola yazan bir işlev tanımlamak için aşağıdaki kodu ekleyin:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
     recognizer.recognized.connect(recognized)
     ```
 
-1. Tanıyıcı yalnızca açıkça başlatıldığında dinlemeye başlar. Tanımayı başlatmak için aşağıdaki kodu ekleyin. Bu arka planda çalışır, bu nedenle uygulamanızın çalışmaya devam etmesi için uyuyan bir sonsuz döngüye ihtiyacı olacaktır.
+1. Tanıyıcı yalnızca dinlemeyi açıkça başlattığınızda dinlemeye başlar. Tanımayı başlatmak için aşağıdaki kodu ekleyin. Bu işlem arka planda çalışır; bu nedenle uygulamanın çalışır durumda kalması için uygulamanızın uyuyan sonsuz bir döngüye de ihtiyacı olacaktır.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
         time.sleep(1)
     ```
 
-1. Bu uygulamayı çalıştırın. Mikrofonunuza konuşun ve metne dönüştürülen sesin konsola çıktısını alın.
+1. Bu uygulamayı çalıştırın. Mikrofonunuza konuşun; metne dönüştürülen ses konsola yazdırılır.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Windows, Linux ve macOS'ta, konuşma hizmetlerinin Python SDK'sı mikrofonunuzu 
     Welcome to IoT for beginners.
     ```
 
-    Farklı türde cümleler deneyin, ayrıca kelimelerin aynı şekilde ses çıkarıp farklı anlamlara sahip olduğu cümleler deneyin. Örneğin, İngilizce konuşuyorsanız, 'I want to buy two bananas and an apple too' deyin ve kelimenin sadece sesine değil, bağlamına göre doğru "to", "two" ve "too" kullanıldığını fark edin.
+    Farklı türde cümleler deneyin; ayrıca söylenişleri aynı, anlamları farklı sözcüklerin yer aldığı cümleler de kurun. Örneğin İngilizce konuşuyorsanız, 'I want to buy two bananas and an apple too' deyin ve yalnızca sözcüklerin sesine değil bağlama bakarak doğru to, two ve too sözcüklerini nasıl seçtiğine dikkat edin.
 
-> 💁 Bu kodu [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) klasöründe.
 
-😀 Konuşmadan metne programınız başarılı oldu!
+😀 Konuşmayı metne dönüştürme programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

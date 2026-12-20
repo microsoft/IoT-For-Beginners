@@ -1,56 +1,56 @@
-# Aptikite artumą - Raspberry Pi
+# Artumo aptikimas – Raspberry Pi
 
-Šioje pamokos dalyje pridėsite artumo jutiklį prie savo Raspberry Pi ir skaitysite atstumą iš jo.
+Šioje pamokos dalyje prie Raspberry Pi prijungsite artumo jutiklį ir nuskaitysite atstumą.
 
-## Aparatinė įranga
+## Aparatūra
 
-Raspberry Pi reikalingas artumo jutiklis.
+Raspberry Pi reikia artumo jutiklio.
 
-Naudojamas jutiklis yra [Grove Time of Flight atstumo jutiklis](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Šis jutiklis naudoja lazerinį matavimo modulį atstumui aptikti. Jutiklio diapazonas yra nuo 10 mm iki 2000 mm (1 cm - 2 m), ir jis gana tiksliai praneša reikšmes šiame diapazone, o atstumai virš 1000 mm pranešami kaip 8109 mm.
+Naudojamas jutiklis yra [Grove Time of Flight atstumo jutiklis](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Šis jutiklis atstumui nustatyti naudoja lazerinį nuotolio matavimo modulį. Jutiklio veikimo diapazonas yra nuo 10 mm iki 2000 mm (1 cm–2 m), o šiame diapazone pateikiamos reikšmės yra gana tikslios; kai atstumas viršija 1000 mm, nurodoma 8109 mm.
 
-Lazerinis atstumo matuoklis yra jutiklio gale, priešingoje pusėje nei Grove jungtis.
+Lazerinis nuotolio matuoklis yra kitoje jutiklio pusėje, priešingoje Grove lizdui.
 
-Tai yra I²C jutiklis.
+Tai I<sup>2</sup>C jutiklis.
 
-### Prijunkite Time of Flight jutiklį
+### Prijunkite skrydžio laiko jutiklį
 
-Grove Time of Flight jutiklis gali būti prijungtas prie Raspberry Pi.
+Grove skrydžio laiko jutiklį galima prijungti prie Raspberry Pi.
 
-#### Užduotis - prijunkite Time of Flight jutiklį
+#### Užduotis – prijunkite skrydžio laiko jutiklį
 
-Prijunkite Time of Flight jutiklį.
+Prijunkite skrydžio laiko jutiklį.
 
-![Grove Time of Flight jutiklis](../../../../../translated_images/lt/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Grove skrydžio laiko jutiklis](../../../../../translated_images/lt/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Įstatykite vieną Grove kabelio galą į Time of Flight jutiklio jungtį. Jis įsistatys tik viena kryptimi.
+1. Vieną Grove kabelio galą įkiškite į skrydžio laiko jutiklio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Išjungus Raspberry Pi, prijunkite kitą Grove kabelio galą prie vienos iš I²C jungčių, pažymėtų **I²C**, esančių Grove Base hat, prijungto prie Pi. Šios jungtys yra apatinėje eilėje, priešingoje GPIO pinams ir šalia kameros kabelio lizdo.
+1. Išjungę Raspberry Pi maitinimą, kitą Grove kabelio galą prijunkite prie vieno iš I<sup>2</sup>C lizdų, pažymėtų **I<sup>2</sup>C** ant prie Pi pritvirtintos Grove Base HAT plokštės. Šie lizdai yra apatinėje eilėje, priešingame gale nei GPIO kontaktai ir šalia kameros kabelio lizdo.
 
-![Grove Time of Flight jutiklis prijungtas prie I²C jungties](../../../../../translated_images/lt/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Grove skrydžio laiko jutiklis, prijungtas prie I kvadrato C lizdo](../../../../../translated_images/lt/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Programuokite Time of Flight jutiklį
+## Užprogramuokite skrydžio laiko jutiklį
 
-Dabar Raspberry Pi galima programuoti naudoti prijungtą Time of Flight jutiklį.
+Dabar galima užprogramuoti Raspberry Pi, kad jis naudotų prijungtą skrydžio laiko jutiklį.
 
-### Užduotis - programuokite Time of Flight jutiklį
+### Užduotis – užprogramuokite skrydžio laiko jutiklį
 
-Programuokite įrenginį.
+Užprogramuokite įrenginį.
 
-1. Įjunkite Pi ir palaukite, kol jis įsijungs.
+1. Įjunkite Pi ir palaukite, kol jis bus paleistas.
 
-1. Atidarykite `fruit-quality-detector` kodą VS Code, tiesiogiai Pi arba prisijungę per Remote SSH plėtinį.
+1. Atidarykite `fruit-quality-detector` kodą naudodami VS Code – tiesiogiai Pi įrenginyje arba prisijungę per Remote SSH plėtinį.
 
-1. Įdiekite `rpi-vl53l0x` Pip paketą, Python paketą, kuris sąveikauja su VL53L0X Time of Flight atstumo jutikliu. Įdiekite jį naudodami šią pip komandą:
+1. Įdiekite rpi-vl53l0x Pip paketą – Python paketą, skirtą sąveikauti su VL53L0X skrydžio laiko atstumo jutikliu. Įdiekite jį naudodami šią pip komandą
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Sukurkite naują failą šiame projekte, pavadintą `distance-sensor.py`.
+1. Šiame projekte sukurkite naują failą pavadinimu `distance-sensor.py`.
 
-    > 💁 Paprastas būdas imituoti kelis IoT įrenginius yra kiekvieną jų programuoti atskirame Python faile, tada paleisti juos vienu metu.
+    > 💁 Paprastas būdas imituoti kelis IoT įrenginius – kiekvienam jų skirti atskirą Python failą ir paleisti juos vienu metu.
 
-1. Į šį failą pridėkite šį kodą:
+1. Į šį failą įtraukite šį kodą:
 
     ```python
     import time
@@ -59,18 +59,18 @@ Programuokite įrenginį.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Šis kodas importuoja Grove I²C magistralės biblioteką ir jutiklio biblioteką, skirtą pagrindinei Grove Time of Flight jutiklio aparatinei įrangai.
+    Taip importuojama Grove I<sup>2</sup>C magistralės biblioteka ir Grove skrydžio laiko jutiklyje integruotos pagrindinės jutiklio aparatinės įrangos biblioteka.
 
-1. Po to pridėkite šį kodą, kad pasiektumėte jutiklį:
+1. Po juo įtraukite šį kodą, kad galėtumėte pasiekti jutiklį:
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    Šis kodas deklaruoja atstumo jutiklį, naudodamas Grove I²C magistralę, ir paleidžia jutiklį.
+    Šiuo kodu deklaruojamas atstumo jutiklis, naudojantis Grove I<sup>2</sup>C magistralę, tada jutiklis paleidžiamas.
 
-1. Galiausiai pridėkite begalinę kilpą, kad skaitytumėte atstumus:
+1. Galiausiai pridėkite begalinį ciklą atstumams nuskaityti:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Programuokite įrenginį.
         time.sleep(1)
     ```
 
-    Šis kodas laukia, kol bus paruošta reikšmė skaitymui iš jutiklio, tada išveda ją į konsolę.
+    Šis kodas laukia, kol jutiklio reikšmę bus galima nuskaityti, tada išveda ją į konsolę.
 
 1. Paleiskite šį kodą.
 
-    > 💁 Nepamirškite, kad šis failas vadinasi `distance-sensor.py`! Įsitikinkite, kad paleidžiate jį per Python, o ne `app.py`.
+    > 💁 Nepamirškite, kad šis failas pavadintas `distance-sensor.py`! Būtinai paleiskite jį naudodami Python, o ne `app.py`.
 
-1. Konsolėje pamatysite atstumo matavimus. Padėkite objektus šalia jutiklio ir pamatysite atstumo matavimus:
+1. Konsolėje bus rodomi išmatuoti atstumai. Padėkite objektus šalia jutiklio ir pamatysite atstumo matavimą:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Programuokite įrenginį.
     Distance = 151 mm
     ```
 
-    Atstumo matuoklis yra jutiklio gale, todėl matuodami atstumą naudokite tinkamą pusę.
+    Nuotolio matuoklis yra kitoje jutiklio pusėje, todėl matuodami atstumą naudokite tinkamą pusę.
 
-    ![Atstumo matuoklis Time of Flight jutiklio gale, nukreiptas į bananą](../../../../../translated_images/lt/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/lt/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Šį kodą galite rasti [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) aplanke.
+> Šį kodą rasite aplanke [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) aplanke.
 
-😀 Jūsų artumo jutiklio programa pavyko!
+😀 Artumo jutiklio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors stengiamės užtikrinti tikslumą, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

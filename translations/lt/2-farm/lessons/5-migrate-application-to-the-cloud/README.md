@@ -1,112 +1,113 @@
-# Perkelkite savo programos logiką į debesį
+# Perkelkite programos logiką į debesį
 
-![Pamokos apžvalga piešinyje](../../../../../translated_images/lt/lesson-9.dfe99c8e891f48e1.webp)
+![Šios pamokos grafinė santrauka](../../../../../translated_images/lt/lesson-9.dfe99c8e891f48e1.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Grafinę santrauką sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad pamatytumėte didesnę versiją.
 
-Ši pamoka buvo dėstoma kaip [IoT pradedantiesiems 2 projektas - Skaitmeninė žemdirbystė](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) serijos dalis iš [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Valdykite savo IoT įrenginį naudodami serverless kodą](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
+Ši pamoka buvo dėstoma kaip dalis [„IoT for Beginners“ projekto 2 dalies „Skaitmeninė žemdirbystė“ serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) iš [„Microsoft Reactor“](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-## Klausimynas prieš pamoką
+[![Valdykite savo IoT įrenginį naudodami beserverį kodą](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-[Klausimynas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+## Testas prieš paskaitą
+
+[Testas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Įvadas
 
-Praeitoje pamokoje išmokote, kaip prijungti savo augalų dirvožemio drėgmės stebėjimo ir relės valdymo sistemą prie debesyje veikiančios IoT paslaugos. Kitas žingsnis – perkelti serverio kodą, kuris valdo relės laiką, į debesį. Šioje pamokoje sužinosite, kaip tai padaryti naudojant serverless funkcijas.
+Praeitoje pamokoje išmokote prijungti augalų dirvožemio drėgmės stebėjimo ir relės valdymo sistemą prie debesijos IoT paslaugos. Kitas žingsnis – perkelti į debesį serverio kodą, valdantį relės laiką. Šioje pamokoje išmoksite tai padaryti naudodami beserveres funkcijas.
 
 Šioje pamokoje aptarsime:
 
-* [Kas yra serverless?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Sukurkite serverless programą](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Sukurkite IoT Hub įvykio paleidiklį](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Siųskite tiesioginius metodų užklausas iš serverless kodo](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Įdiekite savo serverless kodą į debesį](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Kas yra beserverė architektūra?](#what-is-serverless)
+* [Sukurkite beserverę programą](#create-a-serverless-application)
+* [Sukurkite IoT Hub įvykių trigerį](#create-an-iot-hub-event-trigger)
+* [Siųskite tiesioginių metodų užklausas iš beserverio kodo](#send-direct-method-requests-from-serverless-code)
+* [Įdiekite beserverį kodą debesyje](#deploy-your-serverless-code-to-the-cloud)
 
-## Kas yra serverless?
+## Kas yra beserverė architektūra?
 
-Serverless, arba serverless kompiuterija, apima mažų kodo blokų kūrimą, kurie vykdomi debesyje reaguojant į įvairius įvykius. Kai įvykis įvyksta, jūsų kodas vykdomas ir jam perduodami duomenys apie įvykį. Šie įvykiai gali būti įvairūs, įskaitant interneto užklausas, pranešimus eilėje, duomenų pokyčius duomenų bazėje ar pranešimus, kuriuos IoT įrenginiai siunčia IoT paslaugai.
+Beserverė architektūra arba beserveris skaičiavimas – tai nedidelių kodo blokų, vykdomų debesyje reaguojant į įvairių rūšių įvykius, kūrimas. Įvykus įvykiui, vykdomas jūsų kodas, kuriam perduodami su įvykiu susiję duomenys. Įvykiai gali kilti dėl daugybės priežasčių: žiniatinklio užklausų, į eilę įtrauktų pranešimų, duomenų bazės duomenų pakeitimų arba IoT įrenginių IoT paslaugai siunčiamų pranešimų.
 
-![Įvykiai siunčiami iš IoT paslaugos į serverless paslaugą, visi apdorojami vienu metu kelių funkcijų](../../../../../translated_images/lt/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Įvykiai siunčiami iš IoT paslaugos beserverei paslaugai ir vienu metu apdorojami kelių funkcijų](../../../../../translated_images/lt/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Jei anksčiau naudojote duomenų bazės paleidiklius, galite tai laikyti panašiu dalyku – kodas paleidžiamas įvykus įvykiui, pvz., įterpiant eilutę.
+> 💁 Jei anksčiau naudojote duomenų bazės trigerius, galite įsivaizduoti, kad tai tas pats principas: kodas sužadinamas įvykio, pavyzdžiui, eilutės įterpimo.
 
-![Kai daug įvykių siunčiama vienu metu, serverless paslauga plečiasi, kad visus juos apdorotų vienu metu](../../../../../translated_images/lt/serverless-scaling.f8c769adf0413fd1.webp)
+![Kai vienu metu siunčiama daug įvykių, beserverė paslauga išplečiama, kad visi jie būtų apdorojami vienu metu](../../../../../translated_images/lt/serverless-scaling.f8c769adf0413fd1.webp)
 
-Jūsų kodas vykdomas tik tada, kai įvyksta įvykis, kitu metu jis nėra aktyvus. Įvykis įvyksta, jūsų kodas įkeliamas ir vykdomas. Tai daro serverless labai masteliniu – jei daug įvykių įvyksta vienu metu, debesų paslaugų teikėjas gali vykdyti jūsų funkciją tiek kartų, kiek reikia, vienu metu, naudodamas turimus serverius. Trūkumas yra tas, kad jei reikia dalintis informacija tarp įvykių, ją reikia išsaugoti kažkur, pvz., duomenų bazėje, o ne laikyti atmintyje.
+Jūsų kodas vykdomas tik įvykus įvykiui; kitu metu jis neveikia. Įvyksta įvykis, jūsų kodas įkeliamas ir vykdomas. Dėl to beserverė architektūra yra itin lengvai plečiama – jei vienu metu įvyksta daug įvykių, debesijos paslaugų teikėjas gali vienu metu vykdyti jūsų funkciją tiek kartų, kiek reikia, naudodamas turimus serverius. Trūkumas tas, kad jei reikia dalytis informacija tarp įvykių, ją reikia išsaugoti kur nors, pavyzdžiui, duomenų bazėje, o ne laikyti atmintyje.
 
-Jūsų kodas rašomas kaip funkcija, kuri priima informaciją apie įvykį kaip parametrą. Serverless funkcijas galima rašyti naudojant įvairias programavimo kalbas.
+Jūsų kodas rašomas kaip funkcija, kuri gauna įvykio informaciją kaip parametrą. Šioms beserverėms funkcijoms kurti galite naudoti daugybę programavimo kalbų.
 
-> 🎓 Serverless taip pat vadinamas funkcijomis kaip paslauga (FaaS), nes kiekvienas įvykio paleidiklis įgyvendinamas kaip funkcija kode.
+> 🎓 Beserverė architektūra dar vadinama funkcijomis kaip paslauga (FaaS) nes kiekvienas įvykio trigeris kode įgyvendinamas kaip funkcija.
 
-Nepaisant pavadinimo, serverless iš tikrųjų naudoja serverius. Pavadinimas reiškia, kad kaip kūrėjas jūs nesirūpinate serveriais, reikalingais jūsų kodui vykdyti, jums rūpi tik tai, kad jūsų kodas būtų vykdomas reaguojant į įvykį. Debesų paslaugų teikėjas turi serverless *vykdymo aplinką*, kuri valdo serverių, tinklų, saugyklų, procesorių, atminties ir visko, kas reikalinga jūsų kodui vykdyti, paskirstymą. Šis modelis reiškia, kad negalite mokėti už paslaugą pagal serverį, nes nėra serverio. Vietoj to mokate už laiką, kurį jūsų kodas vykdomas, ir už naudojamą atmintį.
+Nepaisant pavadinimo, beserverė architektūra iš tiesų naudoja serverius. Taip vadinama todėl, kad jums, kaip kūrėjui, nerūpi, kokių serverių reikia jūsų kodui vykdyti; jums svarbu tik tai, kad kodas būtų vykdomas reaguojant į įvykį. Debesijos paslaugų teikėjas turi beserverę *vykdymo aplinką* kuri valdo serverių paskirstymą, tinklą, saugyklą, procesorių, atmintį ir visa kita, ko reikia jūsų kodui vykdyti. Taikant šį modelį, už paslaugą negalite mokėti už kiekvieną serverį, nes serveris nėra priskirtas. Vietoj to mokate už kodo vykdymo laiką ir sunaudotos atminties kiekį.
 
-> 💰 Serverless yra vienas pigiausių būdų vykdyti kodą debesyje. Pavyzdžiui, rašymo metu vienas debesų paslaugų teikėjas leidžia visoms jūsų serverless funkcijoms vykdyti bendrą 1,000,000 kartų per mėnesį prieš pradedant taikyti mokestį, o po to jie ima 0,20 USD už kiekvieną 1,000,000 vykdymų. Kai jūsų kodas nevykdomas, jūs nemokate.
+> 💰 Beserverė architektūra yra vienas pigiausių būdų vykdyti kodą debesyje. Pavyzdžiui, šio teksto rašymo metu vienas debesijos paslaugų teikėjas leidžia visoms jūsų beserverėms funkcijoms per mėnesį bendrai įvykdyti 1 000 000 kartų, kol pradedamas taikyti mokestis, o vėliau ima$0.20 JAV dolerio už kiekvieną 1 000 000 įvykdymų. Kai jūsų kodas nevykdomas, nemokate.
 
-Kaip IoT kūrėjas, serverless modelis yra idealus. Galite parašyti funkciją, kuri bus iškviesta reaguojant į pranešimus, siunčiamus iš bet kurio IoT įrenginio, prijungto prie jūsų debesyje talpinamos IoT paslaugos. Jūsų kodas apdoros visus siunčiamus pranešimus, tačiau bus vykdomas tik tada, kai to reikia.
+IoT kūrėjui beserveris modelis yra idealus. Galite parašyti funkciją, kuri iškviečiama reaguojant į pranešimus, siunčiamus iš bet kurio prie jūsų debesyje esančios IoT paslaugos prijungto IoT įrenginio. Jūsų kodas apdoros visus siunčiamus pranešimus, bet veiks tik tada, kai to reikės.
 
-✅ Peržiūrėkite kodą, kurį rašėte kaip serverio kodą, klausantį pranešimų per MQTT. Kaip tai galėtų veikti debesyje naudojant serverless? Kaip, jūsų manymu, kodas galėtų būti pakeistas, kad palaikytų serverless kompiuteriją?
+✅ Peržiūrėkite kodą, kurį parašėte kaip serverio kodą, klausantį pranešimų per MQTT. Kaip jis galėtų veikti debesyje, naudojant beserverę architektūrą? Kaip, jūsų manymu, kodą reikėtų pakeisti, kad jis palaikytų beserverį skaičiavimą?
 
-> 💁 Serverless modelis plečiasi ir į kitas debesų paslaugas, be kodo vykdymo. Pavyzdžiui, serverless duomenų bazės yra prieinamos debesyje, naudojant serverless kainodaros modelį, kai mokate už kiekvieną užklausą, pateiktą duomenų bazei, pvz., užklausą ar įterpimą, paprastai remiantis tuo, kiek darbo reikia užklausai aptarnauti. Pavyzdžiui, vienos eilutės pasirinkimas pagal pirminį raktą kainuos mažiau nei sudėtinga operacija, jungianti daug lentelių ir grąžinanti tūkstančius eilučių.
+> 💁 Beserveris modelis taikomas ir kitoms debesijos paslaugoms, ne tik kodui vykdyti. Pavyzdžiui, debesyje siūlomos beserverės duomenų bazės, kurių kainodara pagrįsta užklausomis duomenų bazei, pavyzdžiui, užklausomis ar įrašymais. Paprastai kaina priklauso nuo užklausos aptarnavimui reikalingo darbo. Pavyzdžiui, vienos eilutės atranka pagal pirminį raktą kainuos mažiau nei sudėtinga operacija, sujungianti daug lentelių ir grąžinanti tūkstančius eilučių.
 
-## Sukurkite serverless programą
+## Sukurkite beserverę programą
 
-Microsoft serverless kompiuterijos paslauga vadinama Azure Functions.
+„Microsoft“ beserverio skaičiavimo paslauga vadinama „Azure Functions“.
 
-![Azure Functions logotipas](../../../../../translated_images/lt/azure-functions-logo.1cfc8e3204c9c44a.webp)
+![„Azure Functions“ logotipas](../../../../../translated_images/lt/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Trumpas vaizdo įrašas žemiau pateikia Azure Functions apžvalgą.
+Toliau pateiktame trumpame vaizdo įraše apžvelgiama „Azure Functions“
 
-[![Azure Functions apžvalgos vaizdo įrašas](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![„Azure Functions“ apžvalgos vaizdo įrašas](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą.
+> 🎥 Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte vaizdo įrašą
 
-✅ Skirkite akimirką atlikti tyrimą ir perskaityti Azure Functions apžvalgą [Microsoft Azure Functions dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
+✅ Skirkite šiek tiek laiko ir perskaitykite „Azure Functions“ apžvalgą [„Microsoft Azure Functions“ dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Norėdami rašyti Azure Functions, pradedate nuo Azure Functions programos pasirinkta kalba. Azure Functions palaiko Python, JavaScript, TypeScript, C#, F#, Java ir Powershell. Šioje pamokoje išmoksite, kaip rašyti Azure Functions programą naudojant Python.
+Norėdami rašyti „Azure Functions“ funkcijas, pradėkite nuo „Azure Functions“ programos, pasirinkę norimą kalbą. Pagal numatytuosius nustatymus „Azure Functions“ palaiko Python, JavaScript, TypeScript, C#, F#, Java ir Powershell. Šioje pamokoje išmoksite kurti „Azure Functions“ programą su Python.
 
-> 💁 Azure Functions taip pat palaiko pasirinktinius tvarkytuvus, todėl galite rašyti funkcijas bet kuria kalba, palaikančia HTTP užklausas, įskaitant senesnes kalbas, tokias kaip COBOL.
+> 💁 „Azure Functions“ taip pat palaiko pasirinktines apdorojimo programas, todėl funkcijas galite rašyti bet kuria kalba, palaikančia HTTP užklausas, įskaitant senesnes kalbas, pavyzdžiui, COBOL.
 
-Functions programos susideda iš vieno ar daugiau *paleidiklių* – funkcijų, kurios reaguoja į įvykius. Vienoje Functions programoje galite turėti kelis paleidiklius, kurie dalijasi bendru konfigūracija. Pavyzdžiui, jūsų Functions programos konfigūracijos faile galite turėti IoT Hub prisijungimo duomenis, ir visos programos funkcijos gali naudoti šiuos duomenis prisijungti ir klausytis įvykių.
+„Functions“ programas sudaro vienas ar daugiau *trigerių* – funkcijų, reaguojančių į įvykius. Vienoje „Functions“ programoje gali būti keli trigeriai, naudojantys bendrą konfigūraciją. Pavyzdžiui, „Functions“ programos konfigūracijos faile galite nurodyti „IoT Hub“ prisijungimo duomenis, o visos programos funkcijos galės jais naudotis, kad prisijungtų ir klausytųsi įvykių.
 
-### Užduotis – įdiekite Azure Functions įrankius
+### Užduotis – įdiekite „Azure Functions“ įrankius
 
-> Rašymo metu Azure Functions kodo įrankiai nėra visiškai suderinami su Apple Silicon naudojant Python projektus. Jums reikės naudoti Intel pagrindu veikiančią Mac, Windows PC arba Linux PC.
+> Šio teksto rašymo metu „Azure Functions“ kodo įrankiai dar neveikia tinkamai su Python projektais „Apple Silicon“ kompiuteriuose. Vietoj jų reikės naudoti „Intel“ procesorių turintį „Mac“, „Windows“ arba „Linux“ kompiuterį.
 
-Vienas puikus Azure Functions bruožas yra tai, kad galite juos vykdyti lokaliai. Ta pati vykdymo aplinka, kuri naudojama debesyje, gali būti vykdoma jūsų kompiuteryje, leidžiant jums rašyti kodą, kuris reaguoja į IoT pranešimus, ir vykdyti jį lokaliai. Jūs netgi galite derinti savo kodą, kai įvykiai apdorojami. Kai būsite patenkinti savo kodu, jį galima įdiegti debesyje.
+Viena iš puikių „Azure Functions“ funkcijų yra galimybė jas vykdyti vietoje. Kompiuteryje galima paleisti tą pačią vykdymo aplinką, kuri naudojama debesyje, todėl galite rašyti kodą, reaguojantį į IoT pranešimus, ir vykdyti jį vietoje. Galite net derinti kodą, kol apdorojami įvykiai. Kai būsite patenkinti savo kodu, galėsite jį įdiegti debesyje.
 
-Azure Functions įrankiai yra prieinami kaip CLI, žinomas kaip Azure Functions Core Tools.
+„Azure Functions“ įrankiai pateikiami kaip CLI, vadinama „Azure Functions Core Tools“.
 
-1. Įdiekite Azure Functions Core Tools, vadovaudamiesi instrukcijomis [Azure Functions Core Tools dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn).
+1. Įdiekite „Azure Functions Core Tools“ vadovaudamiesi instrukcijomis, pateiktomis [„Azure Functions Core Tools“ dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. Įdiekite Azure Functions plėtinį VS Code. Šis plėtinys suteikia palaikymą kuriant, derinant ir diegiant Azure Functions. Žr. [Azure Functions plėtinio dokumentaciją](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions), kad sužinotumėte, kaip įdiegti šį plėtinį VS Code.
+1. Įdiekite „Azure Functions“ plėtinį, skirtą VS Code. Šis plėtinys leidžia kurti, derinti ir diegti „Azure Functions“. Žr. [„Azure Functions“ plėtinio dokumentaciją](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) jo diegimo VS Code instrukcijų.
 
-Kai įdiegiate savo Azure Functions programą debesyje, jai reikia nedidelės debesų saugyklos, kad būtų saugomi tokie dalykai kaip programos failai ir žurnalo failai. Kai vykdote savo Functions programą lokaliai, vis tiek reikia prisijungti prie debesų saugyklos, tačiau vietoj tikros debesų saugyklos galite naudoti saugyklos emuliatorių, vadinamą [Azurite](https://github.com/Azure/Azurite). Jis veikia lokaliai, bet elgiasi kaip debesų saugykla.
+Kai „Azure Functions“ programą įdiegiate debesyje, jai reikia nedidelės debesijos saugyklos dalies, kurioje būtų saugomi, pavyzdžiui, programos ir žurnalo failai. Kai „Functions“ programą vykdote vietoje, vis tiek reikia prisijungti prie debesijos saugyklos, tačiau vietoj tikros debesijos saugyklos galite naudoti saugyklos emuliatorių, vadinamą [Azurite](https://github.com/Azure/Azurite). Jis veikia vietoje, bet imituoja debesijos saugyklą.
 
-> 🎓 Azure saugykloje, kurią naudoja Azure Functions, yra Azure Storage Account. Šios paskyros gali saugoti failus, blobus, duomenis lentelėse arba duomenis eilėse. Vieną saugyklos paskyrą galite dalintis tarp daugelio programų, pvz., Functions programos ir interneto programos.
+> 🎓 „Azure“ aplinkoje saugykla, kurią naudoja „Azure Functions“, yra „Azure Storage Account“. Šiose paskyrose galima saugoti failus, objektus, lentelių duomenis arba eilių duomenis. Vieną saugyklos paskyrą galite bendrinti tarp daugelio programų, pavyzdžiui, „Functions“ programos ir žiniatinklio programos.
 
-1. Azurite yra Node.js programa, todėl jums reikės įdiegti Node.js. Atsisiuntimo ir diegimo instrukcijas rasite [Node.js svetainėje](https://nodejs.org/). Jei naudojate Mac, taip pat galite ją įdiegti iš [Homebrew](https://formulae.brew.sh/formula/node).
+1. „Azurite“ yra Node.js programa, todėl reikės įdiegti Node.js. Atsisiuntimo ir diegimo instrukcijas rasite [Node.js svetainėje](https://nodejs.org/). Jei naudojate „Mac“, galite ją įdiegti ir naudodami [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Įdiekite Azurite naudodami šią komandą (`npm` yra įrankis, kuris įdiegtas kartu su Node.js):
+1. Įdiekite „Azurite“ naudodami šią komandą (`npm` yra įrankis, įdiegiamas kartu su Node.js):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Sukurkite aplanką, pavadintą `azurite`, kurį Azurite naudos duomenims saugoti:
+1. Sukurkite aplanką, pavadintą `azurite` kuriame „Azurite“ saugos duomenis:
 
     ```sh
     mkdir azurite
     ```
 
-1. Paleiskite Azurite, perduodami jam šį naują aplanką:
+1. Paleiskite „Azurite“, nurodydami šį naują aplanką:
 
     ```sh
     azurite --location azurite
     ```
 
-    Azurite saugyklos emuliatorius bus paleistas ir pasiruošęs prisijungti prie vietinės Functions vykdymo aplinkos.
+    „Azurite“ saugyklos emuliatorius bus paleistas ir paruoštas prisijungti prie vietinės „Functions“ vykdymo aplinkos.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,79 +119,79 @@ Kai įdiegiate savo Azure Functions programą debesyje, jai reikia nedidelės de
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Užduotis – sukurkite Azure Functions projektą
+### Užduotis – sukurkite „Azure Functions“ projektą
 
-Azure Functions CLI gali būti naudojamas naujai Functions programai sukurti.
+„Azure Functions“ CLI galima naudoti naujai „Functions“ programai sukurti.
 
-1. Sukurkite aplanką savo Functions programai ir pereikite į jį. Pavadinkite jį `soil-moisture-trigger`.
+1. Sukurkite aplanką „Functions“ programai ir pereikite į jį. Pavadinkite jį `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Sukurkite Python virtualią aplinką šiame aplanke:
+1. Šiame aplanke sukurkite Python virtualiąją aplinką:
 
     ```sh
     python3 -m venv .venv
     ```
 
-1. Aktyvuokite virtualią aplinką:
+1. Suaktyvinkite virtualiąją aplinką:
 
-    * Windows:
-        * Jei naudojate Command Prompt arba Command Prompt per Windows Terminal, vykdykite:
+    * „Windows“ sistemoje:
+        * Jei naudojate komandų eilutę arba komandų eilutę per „Windows Terminal“, vykdykite:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Jei naudojate PowerShell, vykdykite:
+        * Jei naudojate „PowerShell“, vykdykite:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-    * macOS arba Linux, vykdykite:
+    * „macOS“ arba „Linux“ sistemoje vykdykite:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Šias komandas reikia vykdyti iš tos pačios vietos, kurioje vykdėte komandą virtualiai aplinkai sukurti. Jums niekada nereikės pereiti į `.venv` aplanką, visada turėtumėte vykdyti aktyvavimo komandą ir bet kokias komandas paketams įdiegti ar kodui vykdyti iš aplanko, kuriame buvote, kai sukūrėte virtualią aplinką.
+    > 💁 Šias komandas reikia vykdyti iš tos pačios vietos, kurioje vykdėte virtualiosios aplinkos kūrimo komandą. Niekada nereikės pereiti į aplanką `.venv` ; aktyvinimo komandą ir visas paketų diegimo ar kodo vykdymo komandas visada vykdykite iš aplanko, kuriame sukūrėte virtualiąją aplinką.
 
-1. Vykdykite šią komandą, kad sukurtumėte Functions programą šiame aplanke:
+1. Vykdykite šią komandą, kad šiame aplanke sukurtumėte „Functions“ programą:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Tai sukurs tris failus dabartiniame aplanke:
+    Dabartiniame aplanke bus sukurti trys failai:
 
-    * `host.json` – šis JSON dokumentas turi nustatymus jūsų Functions programai. Jums nereikės keisti šių nustatymų.
-    * `local.settings.json` – šis JSON dokumentas turi nustatymus, kuriuos jūsų programa naudos vykdant lokaliai, pvz., prisijungimo eilutes jūsų IoT Hub. Šie nustatymai yra tik vietiniai ir neturėtų būti įtraukti į šaltinio kodo kontrolę. Kai programa bus įdiegta debesyje, šie nustatymai nebus įdiegti, vietoj to jūsų nustatymai bus įkelti iš programos nustatymų. Tai bus aptarta vėliau šioje pamokoje.
-    * `requirements.txt` – tai [Pip reikalavimų failas](https://pip.pypa.io/en/stable/user_guide/#requirements-files), kuriame yra Pip paketai, reikalingi jūsų Functions programai vykdyti.
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. `local.settings.json` faile yra nustatymas saugyklos paskyrai, kurią naudos Functions programa. Šis nustatymas pagal numatymą yra tuščias, todėl jį reikia nustatyti. Norėdami prisijungti prie Azurite vietinės saugyklos emuliatoriaus, nustatykite šią reikšmę:
+1. Faile `local.settings.json` yra „Functions“ programos naudojamos saugyklos paskyros nuostata. Pagal numatytuosius nustatymus ji tuščia, todėl ją reikia nustatyti. Norėdami prisijungti prie vietinio „Azurite“ saugyklos emuliatoriaus, nustatykite šią reikšmę:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Įdiekite reikalingus Pip paketus naudodami reikalavimų failą:
+1. Įdiekite reikiamus Pip paketus naudodami reikalavimų failą:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Reikalingi Pip paketai turi būti šiame faile, kad kai Functions programa bus įdiegta debesyje, vykdymo aplinka galėtų užtikrinti, kad įdiegs teisingus paketus.
+    > 💁 Reikalingi Pip paketai turi būti nurodyti šiame faile, kad įdiegus „Functions“ programą debesyje vykdymo aplinka galėtų užtikrinti, jog bus įdiegti tinkami paketai.
 
-1. Norėdami patikrinti, ar viskas veikia tinkamai, galite paleisti Functions vykdymo aplinką. Vykdykite šią komandą:
+1. Norėdami patikrinti, ar viskas veikia tinkamai, galite paleisti „Functions“ vykdymo aplinką. Tam vykdykite šią komandą:
 
     ```sh
     func start
     ```
 
-    Pamatysite, kaip vykdymo aplinka paleidžiama ir praneša, kad nerado jokių funkcijų (paleidiklių).
+    Pamatysite, kad vykdymo aplinka paleidžiama ir praneša, jog nerado jokių funkcijų užduočių (trigerių).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ Azure Functions CLI gali būti naudojamas naujai Functions programai sukurti.
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Jei gaunate ugniasienės pranešimą, suteikite prieigą, nes `func` programa turi turėti galimybę skaityti ir rašyti jūsų tinklą.
-> ⚠️ Jei naudojate macOS, išvestyje gali būti įspėjimų:
->
-> ```output
+
+    > ⚠️ Jei pasirodo užkardos pranešimas, suteikite prieigą, nes `func` programai reikia skaityti ir rašyti jūsų tinkle.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,18 +220,18 @@ Azure Functions CLI gali būti naudojamas naujai Functions programai sukurti.
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Juos galite ignoruoti, jei Functions programa paleidžiama teisingai ir rodo veikiančias funkcijas. Kaip nurodyta [Microsoft Docs Q&A klausime](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn), tai galima ignoruoti.
+    >
+    > Šiuos įspėjimus galite ignoruoti, jei „Functions“ programa paleidžiama tinkamai ir pateikia veikiančių funkcijų sąrašą. Kaip minėta [šiame klausime „Microsoft Docs“ klausimų ir atsakymų svetainėje](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) įspėjimą galima ignoruoti.
 
-1. Sustabdykite Functions programą paspausdami `ctrl+c`.
+1. Sustabdykite „Functions“ programą paspausdami `ctrl+c`.
 
-1. Atidarykite dabartinį aplanką VS Code programoje, arba atidarydami VS Code ir tada šį aplanką, arba vykdydami šią komandą:
+1. Atidarykite dabartinį aplanką VS Code: paleiskite VS Code ir atidarykite šį aplanką arba vykdykite šią komandą:
 
     ```sh
     code .
     ```
 
-    VS Code aptiks jūsų Functions projektą ir parodys pranešimą:
+    VS Code aptiks jūsų „Functions“ projektą ir parodys pranešimą:
 
     ```output
     Detected an Azure Functions Project in folder "soil-moisture-trigger" that may have been created outside of
@@ -237,27 +240,27 @@ Azure Functions CLI gali būti naudojamas naujai Functions programai sukurti.
 
     ![Pranešimas](../../../../../translated_images/lt/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Pasirinkite **Yes** iš šio pranešimo.
+    Select **Yes** from this notification.
 
-1. Įsitikinkite, kad Python virtuali aplinka veikia VS Code terminale. Jei reikia, nutraukite ir paleiskite ją iš naujo.
+1. Įsitikinkite, kad VS Code terminale veikia „Python“ virtualioji aplinka. Jei reikia, ją išjunkite ir paleiskite iš naujo.
 
-## Sukurkite IoT Hub įvykio trigerį
+## IoT Hub įvykių aktyviklio kūrimas
 
-Functions programa yra jūsų serverless kodo apvalkalas. Norėdami reaguoti į IoT Hub įvykius, galite pridėti IoT Hub trigerį prie šios programos. Šis trigeris turi prisijungti prie pranešimų srauto, kuris siunčiamas į IoT Hub, ir į juos reaguoti. Norėdami gauti šį pranešimų srautą, jūsų trigeris turi prisijungti prie IoT Hub *event hub compatible endpoint*.
+„Functions“ programėlė yra jūsų serverless kodo pagrindas. Kad galėtumėte reaguoti į IoT Hub įvykius, prie šios programėlės galite pridėti IoT Hub aktyviklį. Šis aktyviklis turi prisijungti prie pranešimų srauto, siunčiamo į IoT Hub, ir į juos reaguoti. Kad gautų šį pranešimų srautą, aktyviklis turi prisijungti prie IoT Hub *su įvykių centru suderinamo galinio taško*.
 
-IoT Hub yra pagrįstas kita Azure paslauga, vadinama Azure Event Hubs. Event Hubs leidžia siųsti ir gauti pranešimus, o IoT Hub prideda funkcijas, skirtas IoT įrenginiams. Prijungimo būdas, norint skaityti pranešimus iš IoT Hub, yra toks pat, kaip naudojant Event Hubs.
+IoT Hub pagrįstas kita „Azure“ paslauga, vadinama „Azure Event Hubs“. „Event Hubs“ yra paslauga, leidžianti siųsti ir gauti pranešimus, o IoT Hub ją išplečia, pridėdamas daiktų interneto įrenginiams skirtų funkcijų. Prisijungimas prie IoT Hub, norint skaityti pranešimus, yra toks pat kaip naudojant „Event Hubs“.
 
-✅ Atlikite tyrimą: Perskaitykite Event Hubs apžvalgą [Azure Event Hubs dokumentacijoje](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kaip pagrindinės funkcijos lyginamos su IoT Hub?
+✅ Pasidomėkite: perskaitykite „Event Hubs“ apžvalgą, pateiktą [„Azure Event Hubs“ dokumentacijoje](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Kuo pagrindinės funkcijos panašios į IoT Hub funkcijas ir kuo skiriasi?
 
-Kad IoT įrenginys galėtų prisijungti prie IoT Hub, jis turi naudoti slaptą raktą, kuris užtikrina, kad prisijungti gali tik leidžiami įrenginiai. Tas pats taikoma ir prisijungimui skaityti pranešimus – jūsų kodui reikės prisijungimo eilutės, kurioje yra slaptas raktas ir IoT Hub detalės.
+Kad daiktų interneto įrenginys galėtų prisijungti prie IoT Hub, jis turi naudoti slaptąjį raktą, kuris užtikrina, kad prisijungti galėtų tik leidimą turintys įrenginiai. Tas pats taikoma prisijungiant prie pranešimų skaitymo: jūsų kodui reikės ryšio eilutės, kurioje yra slaptasis raktas ir IoT Hub informacija.
 
-> 💁 Numatytoji prisijungimo eilutė turi **iothubowner** leidimus, kurie suteikia bet kokiam kodui, naudojančiam ją, pilnus leidimus IoT Hub. Idealiu atveju turėtumėte prisijungti su mažiausiu reikalingu leidimų lygiu. Tai bus aptarta kitoje pamokoje.
+> 💁 Numatytojoje gautoje ryšio eilutėje suteikiamos **iothubowner** teisės, kurios suteikia bet kuriam ją naudojančiam kodui visas IoT Hub teises. Geriausia jungtis naudojant mažiausio lygio būtinas teises. Tai bus aptarta kitoje pamokoje.
 
-Kai jūsų trigeris prisijungia, funkcijos viduje esantis kodas bus iškviečiamas kiekvienam pranešimui, siunčiamam į IoT Hub, nepriklausomai nuo to, kuris įrenginys jį išsiuntė. Trigeris perduos pranešimą kaip parametrą.
+Kai aktyviklis prisijungs, funkcijos viduje esantis kodas bus iškviečiamas kiekvienam į IoT Hub siunčiamam pranešimui, neatsižvelgiant į tai, kuris įrenginys jį išsiuntė. Pranešimas aktyvikliui bus perduodamas kaip parametras.
 
-### Užduotis - gauti Event Hub suderinamo endpoint prisijungimo eilutę
+### Užduotis – gauti su įvykių centru suderinamo galinio taško ryšio eilutę
 
-1. VS Code terminale vykdykite šią komandą, kad gautumėte prisijungimo eilutę IoT Hub Event Hub suderinamam endpoint:
+1. VS Code terminale įvykdykite šią komandą, kad gautumėte IoT Hub su įvykių centru suderinamo galinio taško ryšio eilutę:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,31 +268,31 @@ Kai jūsų trigeris prisijungia, funkcijos viduje esantis kodas bus iškviečiam
                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į jūsų IoT Hub pavadinimą.
+    Pakeiskite `<hub_name>` į savo IoT Hub pavadinimą.
 
-1. VS Code programoje atidarykite `local.settings.json` failą. Pridėkite šią papildomą reikšmę `Values` sekcijoje:
+1. VS Code atidarykite `local.settings.json` failą. Įtraukite šią papildomą reikšmę į `Values` sekciją:
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    Pakeiskite `<connection string>` į reikšmę iš ankstesnio žingsnio. Jums reikės pridėti kablelį po ankstesnės eilutės, kad JSON būtų galiojantis.
+    Pakeiskite `<connection string>` ankstesniame veiksme gauta reikšme. Kad tai būtų tinkamas JSON, po ankstesnės eilutės turėsite pridėti kablelį.
 
-### Užduotis - sukurti įvykio trigerį
+### Užduotis – sukurti įvykių aktyviklį
 
-Dabar galite sukurti įvykio trigerį.
+Dabar galite sukurti įvykių aktyviklį.
 
-1. VS Code terminale vykdykite šią komandą iš `soil-moisture-trigger` aplanko:
+1. VS Code terminale, būdami `soil-moisture-trigger` aplanke, įvykdykite šią komandą:
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Tai sukurs naują funkciją, pavadintą `iot-hub-trigger`. Trigeris prisijungs prie Event Hub suderinamo endpoint IoT Hub, todėl galite naudoti Event Hub trigerį. Specifinio IoT Hub trigerio nėra.
+    Taip sukuriama nauja funkcija, pavadinta `iot-hub-trigger`. Aktyviklis prisijungs prie IoT Hub su įvykių centru suderinamo galinio taško, todėl galite naudoti įvykių centro aktyviklį. Specialaus IoT Hub aktyviklio nėra.
 
-Tai sukurs aplanką `soil-moisture-trigger` aplanke, pavadintą `iot-hub-trigger`, kuriame bus ši funkcija. Šiame aplanke bus šie failai:
+Taip aplanke `soil-moisture-trigger` bus sukurtas aplankas pavadinimu `iot-hub-trigger` , kuriame yra ši funkcija. Šiame aplanke bus šie failai:
 
-* `__init__.py` - tai Python kodo failas, kuriame yra trigeris, naudojant standartinį Python failų pavadinimų konvenciją, kad šis aplankas taptų Python moduliu.
+* `__init__.py` – tai „Python“ kodo failas, kuriame yra aktyviklis; aplankui paversti „Python“ moduliu naudojama standartinė „Python“ failų vardų suteikimo tvarka.
 
     Šiame faile bus toks kodas:
 
@@ -304,58 +307,58 @@ Tai sukurs aplanką `soil-moisture-trigger` aplanke, pavadintą `iot-hub-trigger
                     event.get_body().decode('utf-8'))
     ```
 
-    Trigerio pagrindas yra `main` funkcija. Ši funkcija yra iškviečiama su įvykiais iš IoT Hub. Funkcija turi parametrą, vadinamą `event`, kuris yra `EventHubEvent`. Kiekvieną kartą, kai pranešimas siunčiamas į IoT Hub, ši funkcija yra iškviečiama, perduodant pranešimą kaip `event`, kartu su savybėmis, kurios yra tokios pačios kaip anotacijos, kurias matėte ankstesnėje pamokoje.
+    Pagrindinė aktyviklio dalis yra `main` funkcija. Būtent ši funkcija iškviečiama gavus IoT Hub įvykius. Ši funkcija turi parametrą, pavadintą `event` , kuriame yra `EventHubEvent`Kiekvieną kartą, kai į IoT Hub siunčiamas pranešimas, ši funkcija iškviečiama ir tas pranešimas perduodamas kaip `event`kartu su ypatybėmis, atitinkančiomis anotacijas, kurias matėte ankstesnėje pamokoje.
 
-    Funkcijos pagrindas yra įvykio registravimas.
+    The core of this function logs the event.
 
-* `function.json` - tai trigerio konfigūracija. Pagrindinė konfigūracija yra sekcijoje, vadinamoje `bindings`. Binding yra terminas, apibūdinantis ryšį tarp Azure Functions ir kitų Azure paslaugų. Ši funkcija turi įvesties binding į Event Hub - ji prisijungia prie Event Hub ir gauna duomenis.
+* `function.json` – jame yra aktyviklio konfigūracija. Pagrindinė konfigūracija yra sekcijoje, pavadintoje `bindings`. Susiejimas – tai „Azure Functions“ ir kitų „Azure“ paslaugų ryšys. Ši funkcija turi įvesties susiejimą su įvykių centru – ji prisijungia prie įvykių centro ir gauna duomenis.
 
-    > 💁 Taip pat galite turėti išvesties binding, kad funkcijos išvestis būtų siunčiama į kitą paslaugą. Pavyzdžiui, galite pridėti išvesties binding į duomenų bazę ir grąžinti IoT Hub įvykį iš funkcijos, ir jis automatiškai bus įterptas į duomenų bazę.
+    > 💁 Taip pat galima naudoti išvesties susiejimus, kad funkcijos išvestis būtų siunčiama į kitą paslaugą. Pavyzdžiui, galite pridėti išvesties susiejimą su duomenų baze ir grąžinti iš funkcijos IoT Hub įvykį – jis bus automatiškai įterptas į duomenų bazę.
 
-    ✅ Atlikite tyrimą: Perskaitykite apie binding [Azure Functions triggers and bindings concepts dokumentacijoje](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
+    ✅ Pasidomėkite: perskaitykite apie susiejimus dokumentacijoje [„Azure Functions“ aktyviklių ir susiejimų sąvokos](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    `bindings` sekcija apima binding konfigūraciją. Svarbios reikšmės yra:
+    Sekcijoje `bindings` pateikiama susiejimo konfigūracija. Svarbios šios reikšmės:
 
-  * `"type": "eventHubTrigger"` - tai nurodo funkcijai, kad ji turi klausytis įvykių iš Event Hub
-  * `"name": "events"` - tai parametro pavadinimas, naudojamas Event Hub įvykiams. Tai atitinka parametro pavadinimą `main` funkcijoje Python kode.
-  * `"direction": "in"` - tai įvesties binding, duomenys iš Event Hub ateina į funkciją
-  * `"connection": ""` - tai apibrėžia nustatymo pavadinimą, iš kurio skaitoma prisijungimo eilutė. Vietiniu būdu vykdant, tai bus skaitoma iš `local.settings.json` failo.
+  * `"type": "eventHubTrigger"` – nurodo funkcijai klausytis įvykių iš įvykių centro
+  * `"name": "events"` – tai parametro, naudojamo įvykių centro įvykiams, pavadinimas. Jis sutampa su parametro pavadinimu `main` funkcijoje „Python“ kode.
+  * `"direction": "in"` – tai įvesties susiejimas; duomenys iš įvykių centro perduodami funkcijai
+  * `"connection": ""` – nurodo parametro, iš kurio reikia nuskaityti ryšio eilutę, pavadinimą. Veikiant vietoje, šis parametras bus nuskaitomas iš failo `local.settings.json` .
 
-    > 💁 Prisijungimo eilutė negali būti saugoma `function.json` faile, ji turi būti skaitoma iš nustatymų. Tai daroma, kad netyčia neatskleistumėte prisijungimo eilutės.
+    > 💁 Ryšio eilutės negalima saugoti faile `function.json` , ją reikia nuskaityti iš parametrų. Taip išvengsite netyčinio ryšio eilutės atskleidimo.
 
-1. Dėl [klaidos Azure Functions šablone](https://github.com/Azure/azure-functions-templates/issues/1250), `function.json` turi neteisingą reikšmę `cardinality` laukui. Atnaujinkite šį lauką iš `many` į `one`:
+1. Dėl [„Azure Functions“ šablono klaidos](https://github.com/Azure/azure-functions-templates/issues/1250), lauke `function.json` nurodyta neteisinga reikšmė laukui `cardinality` . Pakeiskite šį lauką iš reikšmės `many` į reikšmę `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. Atnaujinkite `"connection"` reikšmę `function.json` faile, kad ji nurodytų naują reikšmę, kurią pridėjote `local.settings.json` faile:
+1. Pakeiskite reikšmę `"connection"` faile `function.json` į naują reikšmę, kurią įtraukėte į `local.settings.json` failą:
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Atminkite - tai turi nurodyti nustatymą, o ne turėti faktinę prisijungimo eilutę.
+    > 💁 Atminkite – čia turi būti nurodytas parametras, o ne pati ryšio eilutė.
 
-1. Prisijungimo eilutė turi `eventHubName` reikšmę, todėl šios reikšmės `function.json` faile reikia išvalyti. Atnaujinkite šią reikšmę į tuščią eilutę:
+1. Ryšio eilutėje yra reikšmė `eventHubName` , todėl šios reikšmės reikšmę faile `function.json` reikia išvalyti. Pakeiskite ją tuščia eilute:
 
     ```json
     "eventHubName": "",
     ```
 
-### Užduotis - paleisti įvykio trigerį
+### Užduotis – paleisti įvykių aktyviklį
 
-1. Įsitikinkite, kad IoT Hub įvykių monitorius neveikia. Jei jis veikia tuo pačiu metu kaip Functions programa, Functions programa negalės prisijungti ir vartoti įvykių.
+1. Įsitikinkite, kad IoT Hub įvykių stebėjimo priemonė neveikia. Jei ji veikia tuo pačiu metu kaip „Functions“ programėlė, ši programėlė negalės prisijungti ir gauti įvykių.
 
-    > 💁 Kelios programos gali prisijungti prie IoT Hub endpoint naudojant skirtingas *consumer groups*. Tai bus aptarta vėlesnėje pamokoje.
+    > 💁 Kelios programėlės gali prisijungti prie IoT Hub galinių taškų naudodamos skirtingas *vartotojų grupes*. Jos aptariamos vėlesnėje pamokoje.
 
-1. Norėdami paleisti Functions programą, vykdykite šią komandą iš VS Code terminalo:
+1. Norėdami paleisti „Functions“ programėlę, VS Code terminale įvykdykite šią komandą:
 
     ```sh
     func start
     ```
 
-    Functions programa paleis, aptiks `iot-hub-trigger` funkciją ir apdoros visus įvykius, kurie jau buvo išsiųsti į IoT Hub per pastarąją dieną.
+    „Functions“ programėlė bus paleista ir aptiks funkciją `iot-hub-trigger` . Tada ji apdoros visus per pastarąją dieną į IoT Hub jau išsiųstus įvykius.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,49 +381,49 @@ Tai sukurs aplanką `soil-moisture-trigger` aplanke, pavadintą `iot-hub-trigger
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Kiekvienas funkcijos iškvietimas bus apsuptas `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` bloku išvestyje, todėl matysite, kiek pranešimų buvo apdorota kiekviename funkcijos iškvietime.
+    Kiekvienas funkcijos iškvietimas išvestyje bus apgaubtas `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` bloku, todėl galėsite matyti, kiek pranešimų apdorota kiekvieno funkcijos iškvietimo metu.
 
-1. Įsitikinkite, kad jūsų IoT įrenginys veikia. Matysite naujus dirvožemio drėgmės pranešimus, atsirandančius Functions programoje.
+1. Įsitikinkite, kad jūsų IoT įrenginys veikia. „Functions“ programėlėje matysite naujus dirvožemio drėgmės pranešimus.
 
-1. Sustabdykite ir paleiskite Functions programą iš naujo. Matysite, kad ji neapdoros ankstesnių pranešimų, o tik naujus pranešimus.
+1. Sustabdykite ir iš naujo paleiskite „Functions“ programėlę. Pamatysite, kad ji pakartotinai neapdoros anksčiau gautų pranešimų – apdoros tik naujus.
 
-> 💁 VS Code taip pat palaiko jūsų Functions derinimą. Galite nustatyti pertraukos taškus spustelėdami ant linijos pradžios krašto arba pasirinkdami *Run -> Toggle breakpoint*, arba paspausdami `F9`. Galite paleisti derinimo įrankį pasirinkdami *Run -> Start debugging*, paspausdami `F5`, arba pasirinkdami *Run and debug* skydelį ir spustelėdami **Start debugging** mygtuką. Taip galite matyti apdorojamų įvykių detales.
+> 💁 VS Code taip pat palaiko „Functions“ derinimą. Galite nustatyti pertraukos taškus spustelėdami šalia kiekvienos kodo eilutės pradžios esančią paraštę arba padėję žymeklį ant kodo eilutės ir pasirinkę *Vykdyti –> Perjungti pertraukos tašką*, arba paspausdami `F9`. Derintuvą galite paleisti pasirinkę *Vykdyti –> Pradėti derinimą*, paspausdami `F5`arba pasirinkę *derinimo sritį* ir mygtuką **Pradėti derinimą** . Taip galėsite peržiūrėti apdorojamų įvykių informaciją.
 
 #### Trikčių šalinimas
 
-* Jei gaunate šią klaidą:
+* Jei rodoma ši klaida:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Patikrinkite, ar veikia Azurite ir ar nustatėte `AzureWebJobsStorage` `local.settings.json` faile į `UseDevelopmentStorage=true`.
+    Patikrinkite, ar veikia „Azurite“ ir ar faile `AzureWebJobsStorage` nustatėte `local.settings.json` reikšmę `UseDevelopmentStorage=true`.
 
-* Jei gaunate šią klaidą:
+* Jei rodoma ši klaida:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    Patikrinkite, ar nustatėte `cardinality` `function.json` faile į `one`.
+    Patikrinkite, ar faile `cardinality` nustatėte `function.json` reikšmę `one`.
 
-* Jei gaunate šią klaidą:
+* Jei rodoma ši klaida:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    Patikrinkite, ar nustatėte `eventHubName` `function.json` faile į tuščią eilutę.
+    Patikrinkite, ar faile `eventHubName` nustatėte `function.json` tuščią eilutę.
 
-## Siųsti tiesioginius metodų užklausas iš serverless kodo
+## Tiesioginių metodų užklausų siuntimas iš serverless kodo
 
-Iki šiol jūsų Functions programa klausosi pranešimų iš IoT Hub naudodama Event Hub suderinamą endpoint. Dabar reikia siųsti komandas IoT įrenginiui. Tai daroma naudojant kitą prisijungimą prie IoT Hub per *Registry Manager*. Registry Manager yra įrankis, leidžiantis matyti, kurie įrenginiai yra registruoti IoT Hub, ir bendrauti su tais įrenginiais, siunčiant pranešimus iš debesies į įrenginį, tiesiogines metodų užklausas arba atnaujinant įrenginio dvynį. Taip pat galite jį naudoti registruoti, atnaujinti arba ištrinti IoT įrenginius iš IoT Hub.
+Iki šiol „Functions“ programėlė klausėsi IoT Hub pranešimų naudodama su įvykių centru suderinamą galinį tašką. Dabar reikia siųsti komandas į IoT įrenginį. Tam naudojamas kitas ryšys su IoT Hub per *registro tvarkytuvę*. Registro tvarkytuvė yra įrankis, leidžiantis peržiūrėti, kurie įrenginiai užregistruoti IoT Hub, ir su jais susisiekti siunčiant pranešimus iš debesies į įrenginį, tiesioginių metodų užklausas arba atnaujinant įrenginio dvynį. Taip pat ja galima registruoti, atnaujinti arba ištrinti IoT įrenginius IoT Hub.
 
-Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
+Norint prisijungti prie registro tvarkytuvės, reikia ryšio eilutės.
 
-### Užduotis - gauti Registry Manager prisijungimo eilutę
+### Užduotis – gauti registro tvarkytuvės ryšio eilutę
 
-1. Norėdami gauti prisijungimo eilutę, vykdykite šią komandą:
+1. Norėdami gauti ryšio eilutę, įvykdykite šią komandą:
 
     ```sh
     az iot hub connection-string show --policy-name service \
@@ -428,35 +431,35 @@ Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
                                       --hub-name <hub_name>
     ```
 
-    Pakeiskite `<hub_name>` į jūsų IoT Hub pavadinimą.
+    Pakeiskite `<hub_name>` į savo IoT Hub pavadinimą.
 
-    Prisijungimo eilutė prašoma *ServiceConnect* politikai naudojant `--policy-name service` parametrą. Kai prašote prisijungimo eilutės, galite nurodyti, kokius leidimus ta prisijungimo eilutė leis. ServiceConnect politika leidžia jūsų kodui prisijungti ir siųsti pranešimus IoT įrenginiams.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Atlikite tyrimą: Perskaitykite apie skirtingas politikas [IoT Hub leidimų dokumentacijoje](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. VS Code programoje atidarykite `local.settings.json` failą. Pridėkite šią papildomą reikšmę `Values` sekcijoje:
+1. VS Code atidarykite `local.settings.json` failą. Įtraukite šią papildomą reikšmę į `Values` sekciją:
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    Pakeiskite `<connection string>` į reikšmę iš ankstesnio žingsnio. Jums reikės pridėti kablelį po ankstesnės eilutės, kad JSON būtų galiojantis.
+    Pakeiskite `<connection string>` ankstesniame veiksme gauta reikšme. Kad tai būtų tinkamas JSON, po ankstesnės eilutės turėsite pridėti kablelį.
 
-### Užduotis - siųsti tiesioginę metodų užklausą į įrenginį
+### Užduotis – siųsti įrenginiui tiesioginio metodo užklausą
 
-1. Registry Manager SDK yra pasiekiamas per Pip paketą. Pridėkite šią eilutę į `requirements.txt` failą, kad pridėtumėte priklausomybę nuo šio paketo:
+1. Registro tvarkytuvės SDK pasiekiamas kaip „Pip“ paketas. Įtraukite šią eilutę į `requirements.txt` failą, kad pridėtumėte šio paketo priklausomybę:
 
     ```sh
     azure-iot-hub
     ```
 
-1. Įsitikinkite, kad VS Code terminale aktyvuota virtuali aplinka, ir vykdykite šią komandą, kad įdiegtumėte Pip paketus:
+1. Įsitikinkite, kad VS Code terminale aktyvinta virtualioji aplinka, ir įvykdykite šią komandą „Pip“ paketams įdiegti:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. Pridėkite šiuos importus į `__init__.py` failą:
+1. Įtraukite šiuos importus į `__init__.py` failą:
 
     ```python
     import json
@@ -465,11 +468,11 @@ Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    Tai importuoja kai kurias sistemos bibliotekas, taip pat bibliotekas, skirtas Registry Manager sąveikai ir tiesioginių metodų užklausų siuntimui.
+    Taip importuojamos kelios sistemos bibliotekos, taip pat bibliotekos, skirtos sąveikauti su registro tvarkytuve ir siųsti tiesioginių metodų užklausas.
 
 1. Pašalinkite kodą iš `main` metodo, bet palikite patį metodą.
 
-1. `main` metode pridėkite šį kodą:
+1. Metode `main` įtraukite šį kodą:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,13 +481,13 @@ Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Šis kodas ištraukia įvykio turinį, kuriame yra JSON pranešimas, siunčiamas IoT įrenginio.
+    Šis kodas ištraukia įvykio turinį, kuriame yra IoT įrenginio atsiųstas JSON pranešimas.
 
-    Tada jis gauna įrenginio ID iš anotacijų, perduotų su pranešimu. Įvykio turinys apima pranešimą, siunčiamą kaip telemetriją, o `iothub_metadata` žodynas apima savybes, nustatytas IoT Hub, tokias kaip siuntėjo įrenginio ID ir pranešimo siuntimo laiką.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Ši informacija yra registruojama. Matysite šį registravimą terminale, kai vykdysite Functions programą vietiniu būdu.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
-1. Po to pridėkite šį kodą:
+1. Po šiuo kodu įtraukite šį kodą:
 
     ```python
     soil_moisture = body['soil_moisture']
@@ -495,9 +498,9 @@ Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Šis kodas gauna dirvožemio drėgmę iš pranešimo. Tada jis patikrina dirvožemio drėgmę ir, priklausomai nuo reikšmės, sukuria pagalbinę klasę tiesioginės metodų užklausos `relay_on` arba `relay_off` tiesioginiam metodui. Metodų užklausa nereikalauja turinio, todėl siunčiamas tuščias JSON dokumentas.
+    Šis kodas iš pranešimo gauna dirvožemio drėgmės reikšmę. Tada jis patikrina dirvožemio drėgmę ir, atsižvelgdamas į reikšmę, sukuria pagalbinę tiesioginio metodo užklausos klasę, skirtą metodui `relay_on` arba `relay_off` tiesioginiam metodui. Metodo užklausai nereikia duomenų turinio, todėl siunčiamas tuščias JSON dokumentas.
 
-1. Po to pridėkite šį kodą:
+1. Po šiuo kodu įtraukite šį kodą:
 
     ```python
     logging.info(f'Sending direct method request for {direct_method.method_name} for device {device_id}')
@@ -505,13 +508,14 @@ Norėdami prisijungti prie Registry Manager, jums reikia prisijungimo eilutės.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Šis kodas įkelia `REGISTRY_MANAGER_CONNECTION_STRING` iš `local.settings.json` failo. Šio failo reikšmės tampa aplinkos kintamaisiais, kuriuos galima nuskaityti naudojant `os.environ` funkciją, grąžinančią visų aplinkos kintamųjų žodyną.
 
-> 💁 Kai šis kodas yra įdiegtas debesyje, `local.settings.json` failo reikšmės bus nustatytos kaip *Application Settings*, ir jas galima nuskaityti iš aplinkos kintamųjų.
+    Šis kodas įkelia `REGISTRY_MANAGER_CONNECTION_STRING` iš failo `local.settings.json` . Šiame faile esančios reikšmės prieinamos kaip aplinkos kintamieji; jas galima nuskaityti naudojant funkciją `os.environ` , kuri grąžina visų aplinkos kintamųjų žodyną.
 
-Tada kodas sukuria Registry Manager pagalbinės klasės egzempliorių, naudodamas prisijungimo eilutę.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-1. Po to pridėkite šį kodą:
+    The code then creates an instance of the Registry Manager helper class using the connection string.
+
+1. Po tuo pridėkite šį kodą:
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -519,23 +523,23 @@ Tada kodas sukuria Registry Manager pagalbinės klasės egzempliorių, naudodama
     logging.info('Direct method request sent!')
     ```
 
-    Šis kodas nurodo Registry Manager išsiųsti tiesioginio metodo užklausą įrenginiui, kuris siuntė telemetriją.
+    Šis kodas nurodo registrų tvarkytuvui siųsti tiesioginio metodo užklausą į įrenginį, kuris išsiuntė telemetrijos duomenis.
 
-    > 💁 Ankstesnėse pamokose, kuriose naudojote MQTT, relės valdymo komandos buvo siunčiamos visiems įrenginiams. Kodas darė prielaidą, kad turėsite tik vieną įrenginį. Ši kodo versija siunčia metodo užklausą vienam įrenginiui, todėl ji veiks, jei turėsite kelis drėgmės jutiklių ir relių rinkinius, siunčiant tinkamą tiesioginio metodo užklausą tinkamam įrenginiui.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Paleiskite Functions programą ir įsitikinkite, kad jūsų IoT įrenginys siunčia duomenis. Pamatysite, kaip pranešimai yra apdorojami ir tiesioginio metodo užklausos siunčiamos. Perkelkite dirvožemio drėgmės jutiklį į dirvožemį ir iš jo, kad pamatytumėte, kaip keičiasi reikšmės ir relė įsijungia bei išsijungia.
+1. Paleiskite Functions programą ir įsitikinkite, kad jūsų IoT įrenginys siunčia duomenis. Matysite apdorojamus pranešimus ir siunčiamas tiesioginio metodo užklausas. Kiškite dirvožemio drėgmės jutiklį į dirvožemį ir ištraukite jį, kad pamatytumėte, kaip keičiasi reikšmės, o relė įsijungia ir išsijungia.
 
-> 💁 Šį kodą galite rasti [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) aplanke.
+> 💁 Šį kodą rasite aplanke [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) .
 
-## Įdiekite savo serverless kodą į debesį
+## Įdiekite savo serverless kodą debesyje
 
-Jūsų kodas dabar veikia lokaliai, todėl kitas žingsnis yra įdiegti Functions App į debesį.
+Dabar jūsų kodas veikia vietinėje aplinkoje, todėl kitas žingsnis – įdiegti Functions programą debesyje.
 
-### Užduotis - sukurkite debesies resursus
+### Užduotis – sukurti debesijos išteklius
 
-Jūsų Functions programa turi būti įdiegta į Functions App resursą Azure platformoje, esančią Resource Group, kurią sukūrėte savo IoT Hub. Taip pat reikės sukurti Storage Account Azure platformoje, kuris pakeis lokaliai emuliuojamą saugyklą.
+Jūsų Functions programą reikia įdiegti į Azure esantį Functions App išteklių, kuris bus jūsų IoT Hub sukurtos išteklių grupės viduje. Taip pat Azure turėsite sukurti saugyklos paskyrą, kuri pakeis vietinėje aplinkoje veikiantį emuliatorių.
 
-1. Paleiskite šią komandą, kad sukurtumėte saugyklos paskyrą:
+1. Vykdykite šią komandą, kad sukurtumėte saugyklos paskyrą:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Jūsų Functions programa turi būti įdiegta į Functions App resursą Azure pl
                               --name <storage_name> 
     ```
 
-    Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą. Jis turi būti globaliai unikalus, nes sudaro dalį URL, naudojamo pasiekti saugyklos paskyrą. Šiame pavadinime galite naudoti tik mažąsias raides ir skaičius, jokių kitų simbolių, ir jis yra ribotas iki 24 simbolių. Naudokite kažką panašaus į `sms` ir pridėkite unikalų identifikatorių, pvz., atsitiktinius žodžius ar savo vardą.
+    Pakeiskite `<storage_name>` saugyklos paskyros pavadinimu. Jis turi būti unikalus visame pasaulyje, nes tampa saugyklos paskyrai pasiekti naudojamo URL dalimi. Šiam pavadinimui galima naudoti tik mažąsias raides ir skaičius, jokių kitų simbolių, o jo ilgis negali viršyti 24 simbolių. Naudokite, pavyzdžiui, `sms` ir pabaigoje pridėkite unikalų identifikatorių, pavyzdžiui, atsitiktinių žodžių ar savo vardą.
 
-    `--sku Standard_LRS` parenka kainų lygį, pasirinkdamas mažiausios kainos bendros paskirties paskyrą. Nemokamo saugojimo lygio nėra, ir mokate už tai, ką naudojate. Kainos yra gana žemos, brangiausias saugojimas kainuoja mažiau nei 0,05 USD per mėnesį už gigabaitą.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Skaitykite apie kainas [Azure Storage Account kainų puslapyje](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Paleiskite šią komandą, kad sukurtumėte Function App:
+1. Vykdykite šią komandą, kad sukurtumėte Function App:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Jūsų Functions programa turi būti įdiegta į Functions App resursą Azure pl
                           --name <functions_app_name>
     ```
 
-    Pakeiskite `<location>` į vietą, kurią naudojote kurdami Resource Group ankstesnėje pamokoje.
+    Pakeiskite `<location>` vieta, kurią naudojote kurdami išteklių grupę ankstesnėje pamokoje.
 
-    Pakeiskite `<storage_name>` į saugyklos paskyros pavadinimą, kurį sukūrėte ankstesniame žingsnyje.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    Pakeiskite `<functions_app_name>` į unikalų Functions App pavadinimą. Jis turi būti globaliai unikalus, nes sudaro dalį URL, naudojamo pasiekti Functions App. Naudokite kažką panašaus į `soil-moisture-sensor-` ir pridėkite unikalų identifikatorių, pvz., atsitiktinius žodžius ar savo vardą.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    `--functions-version 3` nustato Azure Functions versiją. Versija 3 yra naujausia versija.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    `--os-type Linux` nurodo Functions runtime naudoti Linux kaip OS, kurioje bus talpinamos šios funkcijos. Funkcijos gali būti talpinamos Linux arba Windows, priklausomai nuo naudojamos programavimo kalbos. Python programos palaikomos tik Linux.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
-### Užduotis - įkelkite savo programos nustatymus
+### Užduotis – įkelti programos parametrus
 
-Kurdami savo Functions App, saugojote kai kuriuos nustatymus `local.settings.json` faile, skirtame prisijungimo eilutėms prie IoT Hub. Šie nustatymai turi būti įrašyti į Application Settings jūsų Function App Azure platformoje, kad juos galėtų naudoti jūsų kodas.
+Kurdami savo Functions programą, išsaugojote kelis parametrus `local.settings.json` faile, skirtame IoT Hub ryšio eilutėms. Juos reikia įrašyti į Azure esančios Function App programos parametrus, kad jūsų kodas galėtų juos naudoti.
 
-> 🎓 `local.settings.json` failas skirtas tik lokaliems kūrimo nustatymams, ir jo nereikėtų įtraukti į šaltinio kodo kontrolę, pvz., GitHub. Kai įdiegiama į debesį, naudojami Application Settings. Application Settings yra raktų/reikšmių poros, talpinamos debesyje, ir jos yra skaitomos iš aplinkos kintamųjų arba jūsų kode, arba runtime, kai jūsų kodas jungiasi prie IoT Hub.
+> 🎓 `local.settings.json` failas skirtas tik vietinės aplinkos kūrimo parametrams, todėl jo nereikėtų įtraukti į šaltinio kodo valdymo sistemą, pvz., GitHub. Įdiegus debesyje naudojami programos parametrai. Programos parametrai yra debesyje saugomos rakto/reikšmės poros; jie nuskaitomi iš aplinkos kintamųjų jūsų kode arba vykdymo aplinkoje, kai kodas jungiasi prie IoT Hub.
 
-1. Paleiskite šią komandą, kad nustatytumėte `IOT_HUB_CONNECTION_STRING` nustatymą Functions App Application Settings:
+1. Vykdykite šią komandą, kad nustatytumėte `IOT_HUB_CONNECTION_STRING` parametrą Function App programos parametruose:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Kurdami savo Functions App, saugojote kai kuriuos nustatymus `local.settings.jso
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    Pakeiskite `<functions_app_name>` į pavadinimą, kurį naudojote savo Functions App.
+    Pakeiskite `<functions_app_name>` pavadinimu, kurį naudojote savo Functions App.
 
-    Pakeiskite `<connection string>` į `IOT_HUB_CONNECTION_STRING` reikšmę iš jūsų `local.settings.json` failo.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Pakartokite aukščiau esantį žingsnį, bet nustatykite `REGISTRY_MANAGER_CONNECTION_STRING` reikšmę, atitinkančią reikšmę iš jūsų `local.settings.json` failo.
+1. Pakartokite ankstesnį veiksmą, bet nustatykite `REGISTRY_MANAGER_CONNECTION_STRING` reikšmę pagal atitinkamą reikšmę iš jūsų `local.settings.json` failo.
 
-Kai paleisite šias komandas, jos taip pat išves visų funkcijų programos Application Settings sąrašą. Galite naudoti tai, kad patikrintumėte, ar jūsų reikšmės nustatytos teisingai.
+Vykdant šias komandas taip pat bus pateiktas visų Function App programos parametrų sąrašas. Jį galite naudoti norėdami patikrinti, ar reikšmės nustatytos teisingai.
 
-> 💁 Jūs pamatysite jau nustatytą reikšmę `AzureWebJobsStorage`. Jūsų `local.settings.json` faile ši reikšmė buvo nustatyta naudoti lokalią saugyklos emuliatorių. Kai sukūrėte Functions App, saugyklos paskyra buvo perduota kaip parametras, ir tai automatiškai nustatoma šioje reikšmėje.
+> 💁 Matysite, kad reikšmė jau nustatyta parametrui `AzureWebJobsStorage`. Jūsų `local.settings.json` faile šiai reikšmei buvo nustatytas vietinės saugyklos emuliatorius. Kurdami Functions App, kaip parametrą nurodėte saugyklos paskyrą, todėl ši reikšmė automatiškai nustatoma šiam parametrui.
 
-### Užduotis - įdiekite savo Functions App į debesį
+### Užduotis – įdiegti Functions App debesyje
 
-Dabar, kai Functions App yra paruošta, jūsų kodas gali būti įdiegtas.
+Dabar, kai Functions App paruošta, galite įdiegti savo kodą.
 
-1. Paleiskite šią komandą iš VS Code terminalo, kad publikuotumėte savo Functions App:
+1. Vykdykite šią komandą iš VS Code terminalo, kad publikuotumėte savo Functions App:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    Pakeiskite `<functions_app_name>` į pavadinimą, kurį naudojote savo Functions App.
+    Pakeiskite `<functions_app_name>` pavadinimu, kurį naudojote savo Functions App.
 
-Kodas bus supakuotas ir išsiųstas į Functions App, kur jis bus įdiegtas ir paleistas. Bus daug konsolės išvesties, baigiantis patvirtinimu apie įdiegimą ir funkcijų sąrašu. Šiuo atveju sąraše bus tik trigger.
+Kodas bus supakuotas ir nusiųstas į Functions App, kur bus įdiegtas ir paleistas. Konsolėje bus pateikta daug išvesties, o pabaigoje – diegimo patvirtinimas ir įdiegtų funkcijų sąrašas. Šiuo atveju sąraše bus tik trigeris.
 
 ```output
 Deployment successful.
@@ -617,25 +621,25 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-Įsitikinkite, kad jūsų IoT įrenginys veikia. Keiskite drėgmės lygį, reguliuodami dirvožemio drėgmę arba perkeldami jutiklį į dirvožemį ir iš jo. Pamatysite, kaip relė įsijungia ir išsijungia, kai keičiasi dirvožemio drėgmė.
+Įsitikinkite, kad jūsų IoT įrenginys veikia. Pakeiskite drėgmės lygį reguliuodami dirvožemio drėgnumą arba kišdami jutiklį į dirvožemį ir ištraukdami jį. Matysite, kaip keičiantis dirvožemio drėgnumui relė įsijungia ir išsijungia.
 
 ---
 
 ## 🚀 Iššūkis
 
-Ankstesnėje pamokoje jūs valdėte relės laiką, atsisakydami MQTT pranešimų, kol relė buvo įjungta, ir trumpą laiką po to, kai ji buvo išjungta. Čia negalite naudoti šio metodo - negalite atsisakyti savo IoT Hub trigger.
+Ankstesnėje pamokoje relės veikimo laiką valdėte atsisakydami MQTT pranešimų prenumeratos, kol relė buvo įjungta ir dar trumpą laiką po jos išjungimo. Čia šio būdo naudoti negalite – negalite atsisakyti IoT Hub trigerio prenumeratos.
 
-Pagalvokite apie skirtingus būdus, kaip galėtumėte tai valdyti savo Functions App.
+Pagalvokite, kaip kitaip galėtumėte tai valdyti savo Functions App.
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Skaitykite apie serverless kompiuteriją [Serverless Computing puslapyje Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Skaitykite apie serverless naudojimą Azure, įskaitant daugiau pavyzdžių [Go serverless for your IoT needs Azure tinklaraščio įraše](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Sužinokite daugiau apie Azure Functions [Azure Functions YouTube kanale](https://www.youtube.com/c/AzureFunctions)
+* Daugiau apie serverless computing skaitykite [Wikipedia puslapyje apie serverless computing](https://wikipedia.org/wiki/Serverless_computing)
+* Skaitykite apie serverless naudojimą Azure platformoje ir daugiau pavyzdžių rasite [Azure tinklaraščio įraše „Go serverless for your IoT needs“](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Daugiau apie Azure Functions sužinokite [Azure Functions YouTube kanale](https://www.youtube.com/c/AzureFunctions)
 
 ## Užduotis
 
@@ -643,5 +647,7 @@ Pagalvokite apie skirtingus būdus, kaip galėtumėte tai valdyti savo Functions
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) este un computer pe o singură placă. Poți adăuga senzori și actuatori folosind o gamă largă de dispozitive și ecosisteme, iar pentru aceste lecții vei folosi un ecosistem hardware numit [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Vei programa Pi-ul și vei accesa senzorii Grove folosind Python.
+Modelul [Raspberry Pi](https://raspberrypi.org) este un computer cu o singură placă. Puteți adăuga senzori și actuatoare folosind o gamă largă de dispozitive și ecosisteme, iar pentru aceste lecții vom folosi un ecosistem hardware numit [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Veți programa Pi-ul și veți accesa senzorii Grove folosind Python.
 
 ![Un Raspberry Pi 4](../../../../../translated_images/ro/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Configurare
 
-Dacă folosești un Raspberry Pi ca hardware IoT, ai două opțiuni - poți parcurge toate aceste lecții și programa direct pe Pi sau te poți conecta de la distanță la un Pi 'headless' și programa de pe computerul tău.
+Dacă folosiți un Raspberry Pi ca hardware IoT, aveți două opțiuni: puteți parcurge toate aceste lecții și programa direct pe Pi sau vă puteți conecta de la distanță la un Pi „headless” și puteți programa de pe computer.
 
-Înainte de a începe, trebuie să conectezi Grove Base Hat la Pi-ul tău.
+Înainte de a începe, trebuie să conectați și Grove Base Hat la Pi.
 
 ### Sarcină - configurare
 
-Instalează Grove Base Hat pe Pi-ul tău și configurează-l.
+Instalați Grove Base Hat pe Pi și configurați Pi-ul
 
-1. Conectează Grove Base Hat la Pi-ul tău. Soclul de pe hat se potrivește peste toate pinii GPIO de pe Pi, alunecând complet pe pini pentru a se fixa ferm pe bază. Acesta acoperă Pi-ul.
+1. Conectați Grove Base Hat la Pi. Soclul de pe placă se potrivește peste toți pinii GPIO de pe Pi; glisați-l complet în jos, peste pini, astfel încât să stea ferm pe bază. Acesta se așază peste Pi, acoperindu-l.
 
     ![Montarea Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Decide cum vrei să programezi Pi-ul și mergi la secțiunea relevantă de mai jos:
+1. Decideți cum doriți să programați Pi-ul și accesați secțiunea relevantă de mai jos:
 
-    * [Lucrează direct pe Pi-ul tău](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Acces de la distanță pentru a programa Pi-ul](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Lucrați direct pe Pi](#work-directly-on-your-pi)
+    * [Acces de la distanță pentru a programa Pi-ul](#remote-access-to-code-the-pi)
 
-### Lucrează direct pe Pi-ul tău
+### Lucrați direct pe Pi
 
-Dacă vrei să lucrezi direct pe Pi-ul tău, poți folosi versiunea desktop a Raspberry Pi OS și să instalezi toate instrumentele necesare.
+Dacă doriți să lucrați direct pe Pi, puteți folosi versiunea desktop a Raspberry Pi OS și puteți instala toate instrumentele de care aveți nevoie.
 
-#### Sarcină - lucrează direct pe Pi-ul tău
+#### Sarcină - lucrați direct pe Pi
 
-Configurează Pi-ul pentru dezvoltare.
+Configurați Pi-ul pentru dezvoltare.
 
-1. Urmează instrucțiunile din [ghidul de configurare Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) pentru a configura Pi-ul, a-l conecta la o tastatură/mouse/monitor, a-l conecta la rețeaua WiFi sau ethernet și a actualiza software-ul.
+1. Urmați instrucțiunile din [ghidul de configurare Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) pentru a configura Pi-ul, a-l conecta la o tastatură, un/mouse/și un monitor, a-l conecta la rețeaua Wi-Fi sau Ethernet și a actualiza software-ul.
 
-Pentru a programa Pi-ul folosind senzorii și actuatorii Grove, va trebui să instalezi un editor pentru a scrie codul dispozitivului și diverse biblioteci și instrumente care interacționează cu hardware-ul Grove.
+Pentru a programa Pi-ul folosind senzorii și actuatoarele Grove, va trebui să instalați un editor care să vă permită să scrieți codul dispozitivului, precum și diverse biblioteci și instrumente care interacționează cu hardware-ul Grove.
 
-1. După ce Pi-ul s-a repornit, lansează Terminalul făcând clic pe pictograma **Terminal** din bara de meniu de sus sau alege *Menu -> Accessories -> Terminal*
+1. După ce Pi-ul a repornit, lansați Terminal făcând clic pe pictograma **Terminal** din bara de meniu de sus sau selectând *Meniu -> Accesorii -> Terminal*
 
-1. Rulează următoarea comandă pentru a te asigura că sistemul de operare și software-ul instalat sunt actualizate:
+1. Rulați următoarea comandă pentru a vă asigura că sistemul de operare și software-ul instalat sunt actualizate:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Rulează următoarele comenzi pentru a instala toate bibliotecile necesare pentru hardware-ul Grove:
+1. Rulați următoarele comenzi pentru a instala toate bibliotecile necesare pentru hardware-ul Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@ Pentru a programa Pi-ul folosind senzorii și actuatorii Grove, va trebui să in
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Acest proces începe prin instalarea Git, împreună cu Pip pentru instalarea pachetelor Python.
+    Aceasta începe prin instalarea Git, împreună cu Pip, pentru instalarea pachetelor Python.
 
-    Una dintre caracteristicile puternice ale Python este abilitatea de a instala [pachete Pip](https://pypi.org) - acestea sunt pachete de cod scrise de alte persoane și publicate pe Internet. Poți instala un pachet Pip pe computerul tău cu o singură comandă, apoi să folosești acel pachet în codul tău.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Pachetele Python Grove de la Seeed trebuie instalate din sursă. Aceste comenzi vor clona repo-ul care conține codul sursă pentru acest pachet, apoi îl vor instala local.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 În mod implicit, atunci când instalezi un pachet, acesta este disponibil peste tot pe computerul tău, ceea ce poate duce la probleme cu versiunile pachetelor - cum ar fi o aplicație care depinde de o versiune a unui pachet care se strică atunci când instalezi o versiune nouă pentru o altă aplicație. Pentru a evita această problemă, poți folosi un [mediu virtual Python](https://docs.python.org/3/library/venv.html), practic o copie a Python într-un folder dedicat, iar când instalezi pachete Pip, acestea sunt instalate doar în acel folder. Nu vei folosi medii virtuale când folosești Pi-ul tău. Scriptul de instalare Grove instalează pachetele Python Grove global, așa că pentru a folosi un mediu virtual ar trebui să configurezi un mediu virtual și apoi să reinstalezi manual pachetele Grove în acel mediu. Este mai simplu să folosești pachete globale, mai ales că mulți dezvoltatori Pi vor re-flasha un card SD curat pentru fiecare proiect.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    În final, aceasta activează interfața I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Repornește Pi-ul fie folosind meniul, fie rulând următoarea comandă în Terminal:
+1. Reporniți Pi-ul folosind meniul sau rulând următoarea comandă în Terminal:
 
     ```sh
     sudo reboot
     ```
 
-1. După ce Pi-ul s-a repornit, relansează Terminalul și rulează următoarea comandă pentru a instala [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - acesta este editorul pe care îl vei folosi pentru a scrie codul dispozitivului în Python.
+1. După ce Pi-ul a repornit, relansați Terminal și rulați următoarea comandă pentru a instala [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - acesta este editorul pe care îl veți folosi pentru a scrie codul dispozitivului în Python.
 
     ```sh
     sudo apt install code
     ```
 
-    După ce este instalat, VS Code va fi disponibil din bara de meniu de sus.
+    După instalare, VS Code va fi disponibil în meniul de sus.
 
-    > 💁 Ești liber să folosești orice IDE sau editor Python pentru aceste lecții dacă ai un instrument preferat, dar lecțiile vor oferi instrucțiuni bazate pe utilizarea VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Instalează Pylance. Acesta este o extensie pentru VS Code care oferă suport pentru limbajul Python. Consultă [documentația extensiei Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) pentru instrucțiuni despre instalarea acestei extensii în VS Code.
+1. Instalați Pylance. Aceasta este o extensie pentru VS Code care oferă suport pentru limbajul Python. Consultați [documentația extensiei Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) pentru instrucțiuni despre instalarea acestei extensii în VS Code.
 
 ### Acces de la distanță pentru a programa Pi-ul
 
-În loc să programezi direct pe Pi, acesta poate funcționa 'headless', adică fără a fi conectat la o tastatură/mouse/monitor, și să fie configurat și programat de pe computerul tău, folosind Visual Studio Code.
+În loc să programați direct pe Pi, îl puteți rula în modul „headless”, adică fără a fi conectat la o tastatură, un/mouse/și un monitor, apoi îl puteți configura și programa de pe computer, folosind Visual Studio Code.
 
-#### Configurează sistemul de operare Pi
+#### Configurați Pi OS
 
-Pentru a programa de la distanță, sistemul de operare Pi trebuie să fie instalat pe un card SD.
+Pentru a programa de la distanță, Pi OS trebuie instalat pe un card SD.
 
-##### Sarcină - configurează sistemul de operare Pi
+##### Sarcină - configurarea Pi OS
 
-Configurează sistemul de operare Pi 'headless'.
+Configurați Pi OS în modul headless.
 
-1. Descarcă **Raspberry Pi Imager** de pe [pagina software Raspberry Pi OS](https://www.raspberrypi.org/software/) și instalează-l.
+1. Descărcați **Raspberry Pi Imager** de pe pagina de software [Raspberry Pi OS](https://www.raspberrypi.org/software/) și instalați-l
 
-1. Introdu un card SD în computerul tău, folosind un adaptor dacă este necesar.
+1. Introduceți un card SD în computer, folosind un adaptor dacă este necesar
 
-1. Lansează Raspberry Pi Imager.
+1. Lansați Raspberry Pi Imager
 
-1. Din Raspberry Pi Imager, selectează butonul **CHOOSE OS**, apoi selectează *Raspberry Pi OS (Other)*, urmat de *Raspberry Pi OS Lite (32-bit)*.
+1. În Raspberry Pi Imager, selectați butonul **CHOOSE OS** apoi selectați *Raspberry Pi OS (Other)*, urmat de *Raspberry Pi OS Lite (32-bit)*
 
     ![Raspberry Pi Imager cu Raspberry Pi OS Lite selectat](../../../../../translated_images/ro/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite este o versiune a Raspberry Pi OS care nu are interfața desktop sau instrumentele bazate pe interfață grafică. Acestea nu sunt necesare pentru un Pi 'headless' și fac instalarea mai mică și timpul de pornire mai rapid.
+    > 💁 Raspberry Pi OS Lite este o versiune de Raspberry Pi OS care nu include interfața desktop sau instrumentele bazate pe interfața grafică. Acestea nu sunt necesare pentru un Pi headless, iar instalarea ocupă mai puțin spațiu și timpul de pornire este mai scurt.
 
-1. Selectează butonul **CHOOSE STORAGE**, apoi selectează cardul SD.
+1. Selectați butonul **CHOOSE STORAGE** apoi selectați cardul SD
 
-1. Lansează **Advanced Options** apăsând `Ctrl+Shift+X`. Aceste opțiuni permit o pre-configurare a Raspberry Pi OS înainte de a fi scris pe cardul SD.
+1. Deschideți **Advanced Options** apăsând `Ctrl+Shift+X`. Aceste opțiuni permit preconfigurarea parțială a Raspberry Pi OS înainte ca acesta să fie scris pe cardul SD.
 
-    1. Bifează caseta **Enable SSH** și setează o parolă pentru utilizatorul `pi`. Aceasta este parola pe care o vei folosi pentru a te conecta la Pi mai târziu.
+    1. Bifați caseta **Enable SSH** și setați o parolă pentru `pi` utilizator. Aceasta este parola pe care o veți folosi ulterior pentru a vă conecta la Pi.
 
-    1. Dacă intenționezi să te conectezi la Pi prin WiFi, bifează caseta **Configure WiFi** și introdu SSID-ul și parola WiFi, precum și selectează țara WiFi. Nu este necesar să faci acest lucru dacă vei folosi un cablu ethernet. Asigură-te că rețeaua la care te conectezi este aceeași cu cea pe care se află computerul tău.
+    1. Dacă intenționați să vă conectați la Pi prin Wi-Fi, bifați caseta **Configure WiFi** și introduceți SSID-ul și parola rețelei Wi-Fi, precum și selectați țara rețelei Wi-Fi. Nu trebuie să faceți acest lucru dacă veți folosi un cablu Ethernet. Asigurați-vă că rețeaua la care vă conectați este aceeași la care este conectat computerul.
 
-    1. Bifează caseta **Set locale settings** și setează țara și fusul orar.
+    1. Bifați caseta **Set locale settings** și setați țara și fusul orar
 
-    1. Selectează butonul **SAVE**.
+    1. Selectați butonul **SAVE** Selectați butonul
 
-1. Selectează butonul **WRITE** pentru a scrie sistemul de operare pe cardul SD. Dacă folosești macOS, ți se va cere să introduci parola, deoarece instrumentul care scrie imaginile de disc necesită acces privilegiat.
+1. Selectați butonul **WRITE** pentru a scrie sistemul de operare pe cardul SD. Dacă folosiți macOS, vi se va cere să introduceți parola, deoarece instrumentul de bază care scrie imaginile de disc necesită acces privilegiat.
 
-Sistemul de operare va fi scris pe cardul SD, iar după finalizare cardul va fi ejectat de sistemul de operare, iar tu vei fi notificat. Scoate cardul SD din computer, introdu-l în Pi, pornește Pi-ul și așteaptă aproximativ 2 minute pentru a se porni complet.
+Sistemul de operare va fi scris pe cardul SD, iar la finalizare cardul va fi ejectat de sistemul de operare și veți primi o notificare. Scoateți cardul SD din computer, introduceți-l în Pi, porniți Pi-ul și așteptați aproximativ 2 minute să pornească în mod corespunzător.
 
-#### Conectează-te la Pi
+#### Conectați-vă la Pi
 
-Următorul pas este să accesezi Pi-ul de la distanță. Poți face acest lucru folosind `ssh`, care este disponibil pe macOS, Linux și versiunile recente de Windows.
+Următorul pas este să accesați Pi-ul de la distanță. Puteți face acest lucru folosind `ssh`, disponibil pe macOS, Linux și versiunile recente de Windows.
 
-##### Sarcină - conectează-te la Pi
+##### Sarcină - conectarea la Pi
 
-Accesează Pi-ul de la distanță.
+Accesați Pi-ul de la distanță.
 
-1. Lansează un Terminal sau Command Prompt și introdu următoarea comandă pentru a te conecta la Pi:
+1. Lansați Terminal sau Command Prompt și introduceți următoarea comandă pentru a vă conecta la Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Dacă folosești Windows într-o versiune mai veche care nu are `ssh` instalat, poți folosi OpenSSH. Poți găsi instrucțiunile de instalare în [documentația de instalare OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Dacă folosiți o versiune mai veche de Windows care nu are `ssh` instalat, puteți folosi OpenSSH. Instrucțiunile de instalare sunt disponibile în [documentația de instalare OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Aceasta ar trebui să te conecteze la Pi și să îți ceară parola.
+1. Astfel ar trebui să vă conectați la Pi și să vi se solicite parola.
 
-    Posibilitatea de a găsi computerele din rețeaua ta folosind `<hostname>.local` este o adăugare relativ recentă pentru Linux și Windows. Dacă folosești Linux sau Windows și primești erori legate de faptul că Hostname-ul nu a fost găsit, va trebui să instalezi software suplimentar pentru a activa rețelele ZeroConf (denumite de Apple Bonjour):
+    Posibilitatea de a găsi computere în rețea folosind `<hostname>.local` este o funcționalitate relativ recentă în Linux și Windows. Dacă folosiți Linux sau Windows și primiți erori care indică faptul că numele gazdei nu a fost găsit, va trebui să instalați software suplimentar pentru a activa rețelele ZeroConf (numite și Bonjour de către Apple):
 
-    1. Dacă folosești Linux, instalează Avahi folosind următoarea comandă:
+    1. Dacă folosiți Linux, instalați Avahi folosind următoarea comandă:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. Dacă folosești Windows, cea mai simplă metodă de a activa ZeroConf este să instalezi [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). De asemenea, poți instala [iTunes pentru Windows](https://www.apple.com/itunes/download/) pentru a obține o versiune mai nouă a utilitarului (care nu este disponibilă separat).
+    1. Dacă folosiți Windows, cea mai ușoară modalitate de a activa ZeroConf este să instalați [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). De asemenea, puteți instala [iTunes for Windows](https://www.apple.com/itunes/download/) pentru a obține o versiune mai nouă a utilitarului (care nu este disponibilă separat).
 
-    > 💁 Dacă nu te poți conecta folosind `raspberrypi.local`, atunci poți folosi adresa IP a Pi-ului. Consultă [documentația despre adresa IP Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) pentru instrucțiuni despre mai multe metode de a obține adresa IP.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Introdu parola pe care ai setat-o în Advanced Options din Raspberry Pi Imager.
+1. Introduceți parola pe care ați setat-o în opțiunile avansate din Raspberry Pi Imager
 
-#### Configurează software-ul pe Pi
+#### Configurați software-ul pe Pi
 
-După ce te-ai conectat la Pi, trebuie să te asiguri că sistemul de operare este actualizat și să instalezi diverse biblioteci și instrumente care interacționează cu hardware-ul Grove.
+După ce v-ați conectat la Pi, trebuie să vă asigurați că sistemul de operare este actualizat și să instalați diverse biblioteci și instrumente care interacționează cu hardware-ul Grove.
 
-##### Sarcină - configurează software-ul pe Pi
+##### Sarcină - configurarea software-ului pe Pi
 
-Configurează software-ul instalat pe Pi și instalează bibliotecile Grove.
+Configurați software-ul instalat pe Pi și instalați bibliotecile Grove.
 
-1. Din sesiunea `ssh`, rulează următoarea comandă pentru a actualiza și apoi a reporni Pi-ul:
+1. Din sesiunea `ssh` rulați următoarea comandă pentru a actualiza și apoi a reporni Pi-ul:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi-ul va fi actualizat și repornit. Sesiunea `ssh` se va încheia când Pi-ul se repornește, așa că așteaptă aproximativ 30 de secunde și apoi reconectează-te.
+    Pi-ul va fi actualizat și repornit. Sesiunea `ssh` se va încheia când Pi-ul repornește, așa că așteptați aproximativ 30 de secunde, apoi reconectați-vă.
 
-1. Din sesiunea `ssh` reconectată, rulează următoarele comenzi pentru a instala toate bibliotecile necesare pentru hardware-ul Grove:
+1. Din sesiunea `ssh` reconectată, rulați următoarele comenzi pentru a instala toate bibliotecile necesare pentru hardware-ul Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ Configurează software-ul instalat pe Pi și instalează bibliotecile Grove.
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Acest proces începe prin instalarea Git, împreună cu Pip pentru instalarea pachetelor Python.
+    Aceasta începe prin instalarea Git, împreună cu Pip, pentru instalarea pachetelor Python.
 
-    Una dintre caracteristicile puternice ale Python este abilitatea de a instala [pachete Pip](https://pypi.org) - acestea sunt pachete de cod scrise de alte persoane și publicate pe Internet. Poți instala un pachet Pip pe computerul tău cu o singură comandă, apoi să folosești acel pachet în codul tău.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Pachetele Python Grove de la Seeed trebuie instalate din sursă. Aceste comenzi vor clona repo-ul care conține codul sursă pentru acest pachet, apoi îl vor instala local.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 În mod implicit, atunci când instalezi un pachet, acesta este disponibil peste tot pe computerul tău, ceea ce poate duce la probleme cu versiunile pachetelor - cum ar fi o aplicație care depinde de o versiune a unui pachet care se strică atunci când instalezi o versiune nouă pentru o altă aplicație. Pentru a evita această problemă, poți folosi un [mediu virtual Python](https://docs.python.org/3/library/venv.html), practic o copie a Python într-un folder dedicat, iar când instalezi pachete Pip, acestea sunt instalate doar în acel folder. Nu vei folosi medii virtuale când folosești Pi-ul tău. Scriptul de instalare Grove instalează pachetele Python Grove global, așa că pentru a folosi un mediu virtual ar trebui să configurezi un mediu virtual și apoi să reinstalezi manual pachetele Grove în acel mediu. Este mai simplu să folosești pachete globale, mai ales că mulți dezvoltatori Pi vor re-flasha un card SD curat pentru fiecare proiect.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    În final, aceasta activează interfața I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Repornește Pi-ul rulând următoarea comandă:
+1. Reporniți Pi-ul rulând următoarea comandă:
 
     ```sh
     sudo reboot
     ```
 
-    Sesiunea `ssh` se va încheia când Pi-ul se repornește. Nu este nevoie să te reconectezi.
+    Sesiunea `ssh` se va încheia când Pi-ul repornește. Nu este nevoie să vă reconectați.
 
-#### Configurează VS Code pentru acces de la distanță
+#### Configurați VS Code pentru acces de la distanță
 
-După ce Pi-ul este configurat, te poți conecta la el folosind Visual Studio Code (VS Code) de pe computerul tău - acesta este un editor de text gratuit pentru dezvoltatori pe care îl vei folosi pentru a scrie codul dispozitivului în Python.
+După ce Pi-ul este configurat, vă puteți conecta la el folosind Visual Studio Code (VS Code) de pe computer - acesta este un editor de text gratuit pentru dezvoltatori, pe care îl veți folosi pentru a scrie codul dispozitivului în Python.
 
-##### Sarcină - configurează VS Code pentru acces de la distanță
+##### Sarcină - configurarea VS Code pentru acces de la distanță
 
-Instalează software-ul necesar și conectează-te de la distanță la Pi-ul tău.
+Instalați software-ul necesar și conectați-vă de la distanță la Pi.
 
-1. Instalează VS Code pe computerul tău urmând [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Instalați VS Code pe computer urmând [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Urmează instrucțiunile din [documentația VS Code Remote Development folosind SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) pentru a instala componentele necesare.
+1. Urmați instrucțiunile din [documentația VS Code Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) pentru a instala componentele necesare
 
-1. Urmând aceleași instrucțiuni, conectează VS Code la Pi.
+1. Urmând aceleași instrucțiuni, conectați VS Code la Pi
 
-1. După ce te-ai conectat, urmează instrucțiunile din [gestionarea extensiilor](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) pentru a instala extensia [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) de la distanță pe Pi.
+1. După conectare, urmați [instrucțiunile pentru gestionarea extensiilor](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) pentru a instala [extensia Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) de la distanță pe Pi
 
-## Hello world
-Este tradițional ca atunci când începi să lucrezi cu un nou limbaj de programare sau o tehnologie să creezi o aplicație 'Hello World' - o aplicație mică care afișează ceva de genul textului `"Hello World"` pentru a demonstra că toate instrumentele sunt configurate corect.
+## Salut, lume
 
-Aplicația Hello World pentru Pi va asigura că ai instalat corect Python și Visual Studio Code.
+Este o tradiție, atunci când începeți să învățați un limbaj de programare sau o tehnologie nouă, să creați o aplicație „Salut, lume” - o aplicație mică ce afișează ceva precum textul `"Hello World"` pentru a arăta că toate instrumentele sunt configurate corect.
 
-Această aplicație va fi într-un folder numit `nightlight`, și va fi reutilizată cu cod diferit în părțile ulterioare ale acestui proiect pentru a construi aplicația nightlight.
+Aplicația Salut, lume pentru Pi vă va ajuta să vă asigurați că Python și Visual Studio Code sunt instalate corect.
 
-### Sarcină - hello world
+Această aplicație va fi într-un dosar numit `nightlight`, iar în părțile următoare ale acestei teme îl veți reutiliza cu cod diferit pentru a crea aplicația de lumină de veghe.
 
-Creează aplicația Hello World.
+### Sarcină - salut, lume
 
-1. Lansează VS Code, fie direct pe Pi, fie pe computerul tău conectat la Pi folosind extensia Remote SSH.
+Creați aplicația Salut, lume.
 
-1. Deschide terminalul VS Code selectând *Terminal -> New Terminal*, sau apăsând `` CTRL+` ``. Acesta se va deschide în directorul de acasă al utilizatorului `pi`.
+1. Lansați VS Code, fie direct pe Pi, fie pe computer, conectându-vă la Pi folosind extensia Remote SSH
 
-1. Rulează următoarele comenzi pentru a crea un director pentru codul tău și un fișier Python numit `app.py` în acel director:
+1. Lansați terminalul VS Code selectând *Terminal -> Terminal nou sau apăsând `` CTRL+` ``. Se va deschide în `pi` directorul principal al utilizatorului.
+
+1. Rulați următoarele comenzi pentru a crea un director pentru codul dvs. și un fișier Python numit `app.py` în acel director:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@ Creează aplicația Hello World.
     touch app.py
     ```
 
-1. Deschide acest folder în VS Code selectând *File -> Open...* și alegând folderul *nightlight*, apoi selectează **OK**.
+1. Deschideți acest folder în VS Code selectând *Fișier -> Deschidere...* și selectând *nightlight* folder, apoi selectați **OK**
 
-    ![Dialogul de deschidere din VS Code care arată folderul nightlight](../../../../../translated_images/ro/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![Dialogul de deschidere din VS Code care afișează folderul nightlight](../../../../../translated_images/ro/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Deschide fișierul `app.py` din explorer-ul VS Code și adaugă următorul cod:
+1. Deschideți fișierul `app.py` din exploratorul VS Code și adăugați următorul cod:
 
     ```python
     print('Hello World!')
     ```
 
-    Funcția `print` afișează în consolă orice îi este transmis.
+    Funcția `print` afișează în consolă orice valoare îi este transmisă.
 
-1. Din terminalul VS Code, rulează următoarele comenzi pentru a rula aplicația Python:
+1. Din terminalul VS Code, rulați următoarea comandă pentru a porni aplicația Python:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Este posibil să fie nevoie să apelezi explicit `python3` pentru a rula acest cod dacă ai instalat Python 2 pe lângă Python 3 (cea mai recentă versiune). Dacă ai instalat Python 2, atunci apelarea `python` va folosi Python 2 în loc de Python 3. În mod implicit, cele mai recente versiuni ale Raspberry Pi OS au instalat doar Python 3.
+    > 💁 Este posibil să fie necesar să apelați explicit `python3` pentru a rula acest cod dacă aveți Python 2 instalat pe lângă Python 3 ((cea mai recentă versiune)). Dacă aveți Python 2 instalat, atunci apelarea `python` va folosi Python 2 în loc de Python 3. În mod implicit, cele mai recente versiuni de Raspberry Pi OS au instalat doar Python 3.
 
-    Următorul output va apărea în terminal:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 Poți găsi acest cod în folderul [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> 💁 Puteți găsi acest cod în folderul [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) .
 
-😀 Programul tău 'Hello World' a fost un succes!
+😀 Programul „Hello World” a fost un succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

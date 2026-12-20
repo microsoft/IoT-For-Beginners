@@ -1,14 +1,14 @@
-# Membina lampu malam - Perkakasan IoT Maya
+# Bina lampu malam - Perkakasan IoT Maya
 
-Dalam bahagian pelajaran ini, anda akan menambah LED pada peranti IoT maya anda dan menggunakannya untuk mencipta lampu malam.
+Dalam bahagian pelajaran ini, anda akan menambahkan LED pada peranti IoT maya anda dan menggunakannya untuk mencipta lampu malam.
 
 ## Perkakasan Maya
 
-Lampu malam memerlukan satu penggerak, yang dicipta dalam aplikasi CounterFit.
+Lampu malam memerlukan satu aktuator yang dicipta dalam aplikasi CounterFit.
 
-Penggerak tersebut adalah **LED**. Dalam peranti IoT fizikal, ia adalah [diod pemancar cahaya](https://wikipedia.org/wiki/Light-emitting_diode) yang memancarkan cahaya apabila arus mengalir melaluinya. Ini adalah penggerak digital yang mempunyai 2 keadaan, hidup dan mati. Menghantar nilai 1 akan menghidupkan LED, dan 0 akan mematikannya.
+Aktuator itu ialah **LED**. Dalam peranti IoT fizikal, ia ialah [diod pemancar cahaya](https://wikipedia.org/wiki/Light-emitting_diode) yang memancarkan cahaya apabila arus mengalir melaluinya. Ini ialah aktuator digital yang mempunyai 2 keadaan, hidup dan mati. Menghantar nilai 1 akan menghidupkan LED, manakala 0 akan mematikannya.
 
-Logik lampu malam dalam pseudo-kod adalah:
+Logik lampu malam dalam pseudokod ialah:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Tambah penggerak ke CounterFit
+### Tambahkan aktuator pada CounterFit
 
-Untuk menggunakan LED maya, anda perlu menambahnya ke aplikasi CounterFit.
+Untuk menggunakan LED maya, anda perlu menambahkannya pada aplikasi CounterFit
 
-#### Tugasan - tambah penggerak ke CounterFit
+#### Tugas - tambahkan aktuator pada CounterFit
 
-Tambah LED ke aplikasi CounterFit.
+Tambahkan LED pada aplikasi CounterFit.
 
-1. Pastikan aplikasi web CounterFit sedang berjalan dari bahagian tugasan sebelumnya. Jika tidak, mulakan semula dan tambah semula sensor cahaya.
+1. Pastikan aplikasi web CounterFit masih berjalan daripada bahagian tugasan sebelumnya. Jika tidak, mulakannya dan tambahkan semula penderia cahaya.
 
 1. Cipta LED:
 
-    1. Dalam kotak *Create actuator* di panel *Actuator*, klik pada kotak *Actuator type* dan pilih *LED*.
+    1. Dalam kotak *Cipta aktuator* di anak tetingkap *Aktuator* , buka senarai juntai bawah *Jenis aktuator* dan pilih *LED*.
 
     1. Tetapkan *Pin* kepada *5*
 
-    1. Pilih butang **Add** untuk mencipta LED pada Pin 5
+    1. Pilih butang **Tambah** untuk mencipta LED pada Pin 5
 
     ![Tetapan LED](../../../../../translated_images/ms/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED akan dicipta dan muncul dalam senarai penggerak.
+    LED akan dicipta dan dipaparkan dalam senarai aktuator.
 
-    ![LED yang telah dicipta](../../../../../translated_images/ms/counterfit-led.c0ab02de6d256ad8.webp)
+    ![LED yang dicipta](../../../../../translated_images/ms/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Setelah LED dicipta, anda boleh menukar warna menggunakan pemilih *Color*. Pilih butang **Set** untuk menukar warna selepas anda memilihnya.
+    Setelah LED dicipta, anda boleh menukar warnanya menggunakan *pemilih* warna. Pilih butang **Tetapkan** untuk menukar warna selepas anda memilihnya.
 
-### Program lampu malam
+### Programkan lampu malam
 
-Lampu malam kini boleh diprogramkan menggunakan sensor cahaya dan LED CounterFit.
+Lampu malam kini boleh diprogramkan menggunakan penderia cahaya dan LED CounterFit.
 
-#### Tugasan - program lampu malam
+#### Tugas - programkan lampu malam
 
 Programkan lampu malam.
 
-1. Buka projek lampu malam dalam VS Code yang anda cipta dalam bahagian tugasan sebelumnya. Matikan dan cipta semula terminal untuk memastikan ia berjalan menggunakan persekitaran maya jika perlu.
+1. Buka projek lampu malam dalam VS Code yang anda cipta dalam bahagian tugasan sebelumnya. Jika perlu, hentikan dan cipta semula terminal untuk memastikan ia berjalan menggunakan persekitaran maya.
 
-1. Buka fail `app.py`
+1. Buka `app.py` fail
 
-1. Tambahkan kod berikut ke fail `app.py` untuk mengimport pustaka yang diperlukan. Kod ini perlu ditambah di bahagian atas, di bawah baris `import` yang lain.
+1. Tambahkan kod berikut pada `app.py` fail untuk mengimport pustaka yang diperlukan. Kod ini perlu ditambahkan di bahagian atas, di bawah `import` baris yang lain.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    Pernyataan `from counterfit_shims_grove.grove_led import GroveLed` mengimport `GroveLed` daripada pustaka Python CounterFit Grove shim. Pustaka ini mempunyai kod untuk berinteraksi dengan LED yang dicipta dalam aplikasi CounterFit.
+    Pernyataan `from counterfit_shims_grove.grove_led import GroveLed` mengimport `GroveLed` daripada pustaka Python shim CounterFit Grove. Pustaka ini mengandungi kod untuk berinteraksi dengan LED yang dicipta dalam aplikasi CounterFit.
 
-1. Tambahkan kod berikut selepas deklarasi `light_sensor` untuk mencipta satu instance kelas yang menguruskan LED:
+1. Tambahkan kod berikut selepas pengisytiharan `light_sensor` untuk mencipta tika kelas yang menguruskan LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Baris `led = GroveLed(5)` mencipta satu instance kelas `GroveLed` yang disambungkan ke pin **5** - pin CounterFit Grove yang LED disambungkan kepadanya.
+    Baris `led = GroveLed(5)` mencipta tika kelas `GroveLed` yang menyambung kepada pin **5** - pin CounterFit Grove yang disambungkan kepada LED.
 
-1. Tambahkan semakan di dalam gelung `while`, dan sebelum `time.sleep` untuk memeriksa tahap cahaya dan menghidupkan atau mematikan LED:
+1. Tambahkan pemeriksaan dalam gelung `while` , dan sebelum `time.sleep` untuk memeriksa tahap cahaya dan menghidupkan atau mematikan LED:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Programkan lampu malam.
         led.off()
     ```
 
-    Kod ini memeriksa nilai `light`. Jika nilai ini kurang daripada 300, ia memanggil kaedah `on` dari kelas `GroveLed` yang menghantar nilai digital 1 kepada LED, menghidupkannya. Jika nilai cahaya lebih besar atau sama dengan 300, ia memanggil kaedah `off`, menghantar nilai digital 0 kepada LED, mematikannya.
+    Kod ini memeriksa nilai `light` . Jika nilainya kurang daripada 300, kod ini memanggil kaedah `on` bagi kelas `GroveLed` yang menghantar nilai digital 1 kepada LED lalu menghidupkannya. Jika nilai cahaya lebih besar daripada atau sama dengan 300, kod ini memanggil kaedah `off` yang menghantar nilai digital 0 kepada LED lalu mematikannya.
 
-    > 💁 Kod ini perlu dijarakkan pada tahap yang sama seperti baris `print('Light level:', light)` untuk berada di dalam gelung while!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Dari Terminal VS Code, jalankan arahan berikut untuk menjalankan aplikasi Python anda:
+1. Daripada Terminal VS Code, jalankan arahan berikut untuk menjalankan aplikasi Python anda:
 
     ```sh
     python3 app.py
     ```
 
-    Nilai cahaya akan dipaparkan di konsol.
+    Nilai cahaya akan dipaparkan pada konsol.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Programkan lampu malam.
     Light level: 253
     ```
 
-1. Tukar tetapan *Value* atau *Random* untuk mengubah tahap cahaya di atas dan di bawah 300. LED akan hidup dan mati.
+1. Ubah tetapan *Nilai* atau *Rawak* untuk mengubah tahap cahaya supaya berada di atas dan di bawah 300. LED akan dihidupkan dan dimatikan.
 
-![LED dalam aplikasi CounterFit hidup dan mati apabila tahap cahaya berubah](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![LED dalam aplikasi CounterFit yang dihidupkan dan dimatikan apabila tahap cahaya berubah](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device).
+> 💁 Anda boleh menemui kod ini dalam folder [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
 😀 Program lampu malam anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

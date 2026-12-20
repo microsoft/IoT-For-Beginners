@@ -1,32 +1,32 @@
-# Styr din nattlampa över Internet - Wio Terminal
+# Styr din nattlampa via Internet – Wio Terminal
 
-I den här delen av lektionen kommer du att prenumerera på kommandon som skickas från en MQTT-broker till din Wio Terminal.
+I den här delen av lektionen prenumererar du på kommandon som skickas från en MQTT-mäklare till din Wio Terminal.
 
 ## Prenumerera på kommandon
 
-Nästa steg är att prenumerera på kommandon som skickas från MQTT-brokern och svara på dem.
+Nästa steg är att prenumerera på kommandona som skickas från MQTT-mäklaren och svara på dem.
 
 ### Uppgift
 
 Prenumerera på kommandon.
 
-1. Öppna nattlampa-projektet i VS Code.
+1. Öppna nattlampsprojektet i VS Code.
 
-1. Lägg till följande kod längst ner i filen `config.h` för att definiera ämnesnamnet för kommandona:
+1. Lägg till följande kod längst ned i `config.h` filen för att definiera ämnesnamnet för kommandona:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` är ämnet som enheten kommer att prenumerera på för att ta emot LED-kommandon.
+    Det `SERVER_COMMAND_TOPIC` är ämnet som enheten prenumererar på för att ta emot LED-kommandon.
 
-1. Lägg till följande rad i slutet av funktionen `reconnectMQTTClient` för att prenumerera på kommandotemat när MQTT-klienten återansluts:
+1. Lägg till följande rad i slutet av `reconnectMQTTClient` funktionen för att prenumerera på kommandoämnet när MQTT-klienten återansluter:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Lägg till följande kod under funktionen `reconnectMQTTClient`.
+1. Lägg till följande kod nedanför `reconnectMQTTClient` funktionen.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Prenumerera på kommandon.
     }
     ```
 
-    Den här funktionen kommer att vara callback-funktionen som MQTT-klienten anropar när den tar emot ett meddelande från servern.
+    Den här funktionen är återanropet som MQTT-klienten anropar när den tar emot ett meddelande från servern.
 
-    Meddelandet tas emot som en array av osignerade 8-bitars heltal och måste konverteras till en teckenarray för att behandlas som text.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Meddelandet innehåller ett JSON-dokument och avkodas med hjälp av ArduinoJson-biblioteket. Egenskapen `led_on` i JSON-dokumentet läses, och beroende på värdet tänds eller släcks LED-lampan.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Lägg till följande kod i funktionen `createMQTTClient`:
+1. Lägg till följande kod i `createMQTTClient` funktionen:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Den här koden sätter `clientCallback` som callback-funktion som anropas när ett meddelande tas emot från MQTT-brokern.
+    Den här koden anger `clientCallback` som återanropet som ska anropas när ett meddelande tas emot från MQTT-mäklaren.
 
-    > 💁 Callback-funktionen `clientCallback` anropas för alla ämnen som prenumereras på. Om du senare skriver kod som lyssnar på flera ämnen kan du få ämnet som meddelandet skickades till från parametern `topic` som skickas till callback-funktionen.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Ladda upp koden till din Wio Terminal och använd Serial Monitor för att se ljusnivåerna som skickas till MQTT-brokern.
+1. Ladda upp koden till din Wio Terminal och använd Serial Monitor för att se ljusnivåerna som skickas till MQTT-mäklaren.
 
-1. Justera ljusnivåerna som detekteras av din fysiska eller virtuella enhet. Du kommer att se meddelanden tas emot och kommandon skickas i terminalen. Du kommer också att se att LED-lampan tänds och släcks beroende på ljusnivån.
+1. Justera ljusnivåerna som din fysiska eller virtuella enhet känner av. Du ser meddelanden tas emot och kommandon skickas i terminalen. Du ser också hur LED-lampan tänds och släcks beroende på ljusnivån.
 
-> 💁 Du kan hitta den här koden i mappen [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Du hittar den här koden i [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) mappen.
 
-😀 Du har framgångsrikt programmerat din enhet att svara på kommandon från en MQTT-broker.
+😀 Du har lyckats programmera enheten så att den svarar på kommandon från en MQTT-mäklare.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

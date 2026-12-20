@@ -1,80 +1,82 @@
-# Mikrofon ve hoparlörlerinizi yapılandırın - Wio Terminal
+# Mikrofonunuzu ve hoparlörlerinizi yapılandırın - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize hoparlör ekleyeceksiniz. Wio Terminal zaten dahili bir mikrofona sahiptir ve bu mikrofon konuşmayı kaydetmek için kullanılabilir.
+Bu ders bölümünde Wio Terminal'inize mikrofon ve hoparlör ekleyeceksiniz. Wio Terminal'de zaten yerleşik bir mikrofon bulunur ve bu mikrofon konuşmayı yakalamak için kullanılabilir.
 
 ## Donanım
 
-Wio Terminal zaten dahili bir mikrofona sahiptir ve bu mikrofon, konuşma tanıma için ses kaydetmek amacıyla kullanılabilir.
+Wio Terminal'de zaten yerleşik bir mikrofon bulunur ve bu mikrofon konuşma tanıma için ses yakalamak amacıyla kullanılabilir.
 
-![Wio Terminal üzerindeki mikrofon](../../../../../translated_images/tr/wio-mic.3f8c843dbe8ad917.webp)
+![Wio Terminal'deki mikrofon](../../../../../translated_images/tr/wio-mic.3f8c843dbe8ad917.webp)
 
-Bir hoparlör eklemek için [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) kullanabilirsiniz. Bu, 2 MEMS mikrofonu, bir hoparlör bağlantı noktası ve bir kulaklık soketi içeren harici bir karttır.
+Hoparlör eklemek için [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)kullanabilirsiniz. Bu, 2 MEMS mikrofonun yanı sıra bir hoparlör bağlantısı ve kulaklık jakı içeren harici bir karttır.
 
 ![ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/tr/respeaker.f5d19d1c6b14ab16.webp)
 
-Bir hoparlör eklemek için kulaklık, 3.5mm jaklı bir hoparlör veya [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html) gibi JST bağlantılı bir hoparlör kullanmanız gerekecek.
+Kulaklık, 3,5 mm jaklı bir hoparlör veya aşağıdaki gibi JST bağlantılı bir hoparlör eklemeniz gerekir: [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
 
-ReSpeaker 2-Mics Pi Hat'i bağlamak için 40 pinli pin-to-pin (erkek-erkek olarak da adlandırılır) jumper kablolarına ihtiyacınız olacak.
+ReSpeaker 2-Mics Pi Hat'i bağlamak için 40 adet pin-pin (erkek-erkek olarak da bilinen) atlama kablosuna ihtiyacınız olacak.
 
-> 💁 Lehim yapmaya alışkınsanız, ReSpeaker'ı bağlamak için [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) kullanabilirsiniz.
+> 💁 Lehimleme konusunda rahatsanız, [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) ReSpeaker'ı bağlamak için kullanabilirsiniz.
 
-Ayrıca ses indirmek ve oynatmak için bir SD karta ihtiyacınız olacak. Wio Terminal yalnızca 16GB'a kadar SD Kartları destekler ve bu kartların FAT32 veya exFAT olarak formatlanmış olması gerekir.
+Ses indirmek ve oynatmak için kullanabileceğiniz bir SD karta da ihtiyacınız olacak. Wio Terminal yalnızca 16 GB'a kadar SD kartları destekler ve bu kartların FAT32 veya exFAT olarak biçimlendirilmesi gerekir.
 
-### Görev - ReSpeaker Pi Hat'i bağlayın
+### Görev - ReSpeaker Pi Hat'i bağlama
 
-1. Wio Terminal kapalıyken, ReSpeaker 2-Mics Pi Hat'i jumper kabloları ve Wio Terminal'in arkasındaki GPIO soketlerini kullanarak Wio Terminal'e bağlayın:
+1. Wio Terminal kapalıyken, atlama kablolarını ve Wio Terminal'in arkasındaki GPIO yuvalarını kullanarak ReSpeaker 2-Mics Pi Hat'i Wio Terminal'e bağlayın:
 
     Pinler şu şekilde bağlanmalıdır:
 
-    ![Bir pin diyagramı](../../../../../translated_images/tr/wio-respeaker-wiring-0.767f80aa65081038.webp)
+    ![Pin şeması](../../../../../translated_images/tr/wio-respeaker-wiring-0.767f80aa65081038.webp)
 
-1. ReSpeaker ve Wio Terminal'i GPIO soketleri yukarı bakacak şekilde ve sol tarafta olacak şekilde konumlandırın.
+1. ReSpeaker'ı ve Wio Terminal'i, GPIO yuvaları yukarı bakacak ve sol tarafta kalacak şekilde konumlandırın.
 
-1. ReSpeaker'ın GPIO soketinin sol üst kısmındaki soketten başlayın. ReSpeaker'ın sol üst soketinden Wio Terminal'in sol üst soketine bir pin-to-pin jumper kablosu bağlayın.
+1. ReSpeaker'daki GPIO yuvasının sol üst köşesindeki yuvadan başlayın. ReSpeaker'ın sol üst yuvasından Wio Terminal'in sol üst yuvasına bir pin-pin atlama kablosu bağlayın.
 
-1. GPIO soketlerinin sol tarafında bu işlemi aşağıya kadar tekrarlayın. Pinlerin sıkıca oturduğundan emin olun.
+1. Bunu sol taraftaki GPIO yuvaları boyunca tekrarlayın. Pinlerin sıkıca takıldığından emin olun.
 
-    ![ReSpeaker'ın sol tarafındaki pinlerin Wio Terminal'in sol tarafındaki pinlere bağlanmış hali](../../../../../translated_images/tr/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
+    ![Sol taraftaki pinleri Wio Terminal'in sol taraftaki pinlerine bağlanmış bir ReSpeaker](../../../../../translated_images/tr/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
 
-    ![ReSpeaker'ın sol tarafındaki pinlerin Wio Terminal'in sol tarafındaki pinlere bağlanmış hali](../../../../../translated_images/tr/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
+    ![Sol taraftaki pinleri Wio Terminal'in sol taraftaki pinlerine bağlanmış bir ReSpeaker](../../../../../translated_images/tr/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
 
-    > 💁 Eğer jumper kablolarınız şeritler halinde bağlıysa, hepsini bir arada tutun - bu, tüm kabloları sırayla bağladığınızdan emin olmayı kolaylaştırır.
+    > 💁 Atlama kablolarınız şeritler halinde bağlıysa hepsini bir arada tutun; böylece tüm kabloları sırayla bağladığınızdan emin olmanız kolaylaşır.
 
-1. Aynı işlemi ReSpeaker ve Wio Terminal'in sağ tarafındaki GPIO soketleri için tekrarlayın. Bu kablolar, zaten bağlı olan kabloların etrafından geçmelidir.
+1. ReSpeaker ve Wio Terminal'in sağ taraftaki GPIO yuvalarını kullanarak işlemi tekrarlayın. Bu kabloların, önceden yerleştirilmiş kabloların etrafından geçirilmesi gerekir.
 
-    ![ReSpeaker'ın sağ tarafındaki pinlerin Wio Terminal'in sağ tarafındaki pinlere bağlanmış hali](../../../../../translated_images/tr/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
+    ![Sağ taraftaki pinleri Wio Terminal'in sağ taraftaki pinlerine bağlanmış bir ReSpeaker](../../../../../translated_images/tr/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
 
-    ![ReSpeaker'ın sağ tarafındaki pinlerin Wio Terminal'in sağ tarafındaki pinlere bağlanmış hali](../../../../../translated_images/tr/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
+    ![Sağ taraftaki pinleri Wio Terminal'in sağ taraftaki pinlerine bağlanmış bir ReSpeaker](../../../../../translated_images/tr/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
 
-    > 💁 Eğer jumper kablolarınız şeritler halinde bağlıysa, bunları iki şeride ayırın. Mevcut kabloların her iki yanından birer şerit geçirin.
+    > 💁 Atlama kablolarınız şeritler halinde bağlıysa bunları iki şeride ayırın. Her şeridi mevcut kabloların bir yanından geçirin.
 
-    > 💁 Pinlerin bir blok halinde kalmasını sağlamak ve bağlantı sırasında çıkmalarını önlemek için yapışkan bant kullanabilirsiniz.
+    > 💁 Tüm pinleri bağlarken yerlerinden çıkmalarını önlemek için bir blok halinde tutmak üzere yapışkan bant kullanabilirsiniz.
     >
     > ![Bantla sabitlenmiş pinler](../../../../../translated_images/tr/wio-respeaker-wiring-5.af117c20acf622f3.webp)
 
-1. Bir hoparlör eklemeniz gerekecek.
+1. Bir hoparlör eklemeniz gerekir.
 
-    * Eğer JST kablolu bir hoparlör kullanıyorsanız, bunu ReSpeaker üzerindeki JST portuna bağlayın.
+    * JST kablolu bir hoparlör kullanıyorsanız, hoparlörü ReSpeaker'daki JST bağlantı noktasına bağlayın.
 
       ![JST kablosuyla ReSpeaker'a bağlanmış bir hoparlör](../../../../../translated_images/tr/respeaker-jst-speaker.a441d177809df945.webp)
 
-    * Eğer 3.5mm jaklı bir hoparlör veya kulaklık kullanıyorsanız, bunu 3.5mm jak soketine takın.
+    * 3,5 mm jaklı bir hoparlör veya kulaklık kullanıyorsanız bunları 3,5 mm jak yuvasına takın.
 
-      ![3.5mm jak soketiyle ReSpeaker'a bağlanmış bir hoparlör](../../../../../translated_images/tr/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
+      ![3,5 mm jak yuvası üzerinden ReSpeaker'a bağlanmış bir hoparlör](../../../../../translated_images/tr/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
 
-### Görev - SD kartı ayarlayın
+### Görev - SD kartı hazırlama
 
-1. SD Kartı bilgisayarınıza bağlayın, eğer bir SD Kart yuvası yoksa harici bir okuyucu kullanın.
+1. SD kartınızı, bilgisayarınızda SD kart yuvası yoksa harici bir okuyucu kullanarak bilgisayarınıza bağlayın.
 
-1. Bilgisayarınızdaki uygun aracı kullanarak SD Kartı formatlayın ve FAT32 veya exFAT dosya sistemini seçtiğinizden emin olun.
+1. SD kartı bilgisayarınızdaki uygun aracı kullanarak biçimlendirin ve FAT32 veya exFAT dosya sistemini kullandığınızdan emin olun.
 
-1. SD kartı, Wio Terminal'in sol tarafındaki güç düğmesinin hemen altındaki SD Kart yuvasına yerleştirin. Kartın tamamen yerleştiğinden ve tıklandığından emin olun - bunu yapmak için ince bir alet veya başka bir SD Kart kullanmanız gerekebilir.
+1. SD kartı, Wio Terminal'in sol tarafında, güç düğmesinin hemen altındaki SD kart yuvasına takın. Kartın tamamen içeri girdiğinden ve yerine oturduğundan emin olun; tamamen içeri itmek için ince bir alet veya başka bir SD kart kullanmanız gerekebilir.
 
-    ![SD kartı güç düğmesinin altındaki SD kart yuvasına yerleştirme](../../../../../translated_images/tr/wio-sd-card.acdcbe322fa4ee7f.webp)
+    ![SD kartı güç düğmesinin altındaki SD kart yuvasına takma](../../../../../translated_images/tr/wio-sd-card.acdcbe322fa4ee7f.webp)
 
-    > 💁 SD Kartı çıkarmak için, hafifçe içeri itin ve kart dışarı fırlayacaktır. Bunu yapmak için düz uçlu bir tornavida veya başka bir SD Kart gibi ince bir alete ihtiyacınız olabilir.
+    > 💁 SD kartı çıkarmak için hafifçe içeri itmeniz yeterlidir; kart dışarı çıkacaktır. Bunu yapmak için düz uçlu bir tornavida veya başka bir SD kart gibi ince bir alet kullanmanız gerekir.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

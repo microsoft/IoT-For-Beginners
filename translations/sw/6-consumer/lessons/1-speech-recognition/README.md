@@ -1,173 +1,175 @@
-# Kutambua Sauti kwa Kifaa cha IoT
+# Tambua usemi kwa kutumia kifaa cha IoT
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-21.e34de51354d6606f.webp)
+![Muhtasari wa somo hili kwa michoro](../../../../../translated_images/sw/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Sketchnote imechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili uione katika ukubwa mkubwa zaidi.
 
-Video hii inatoa muhtasari wa huduma ya sauti ya Azure, mada itakayojadiliwa katika somo hili:
+Video hii inatoa muhtasari wa huduma ya Azure ya usemi, mada itakayofundishwa katika somo hili:
 
-[![Jinsi ya kuanza kutumia rasilimali yako ya Cognitive Services Speech kutoka kwenye kituo cha YouTube cha Microsoft Azure](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Jinsi ya kuanza kutumia rasilimali yako ya Speech ya Cognitive Services kutoka kwenye kituo cha YouTube cha Microsoft Azure](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 Bofya picha hapo juu kutazama video
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video
 
-## Jaribio la Kabla ya Somo
+## Jaribio la kabla ya somo
 
 [Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
 
 ## Utangulizi
 
-'Alexa, weka kengele ya dakika 12'
+'Alexa, weka kipima muda cha dakika 12'
 
-'Alexa, hali ya kengele'
+'Alexa, hali ya kipima muda'
 
-'Alexa, weka kengele ya dakika 8 inayoitwa broccoli ya mvuke'
+'Alexa, weka kipima muda cha dakika 8 kinachoitwa pika broccoli kwa mvuke'
 
-Vifaa vya kisasa vinazidi kuwa sehemu ya maisha yetu. Sio tu kama spika mahiri kama HomePods, Echos na Google Homes, bali pia vimejumuishwa kwenye simu zetu, saa, hata taa na thermostats.
+Vifaa mahiri vinazidi kuenea kila mahali. Sio tu spika mahiri kama HomePods, Echos na Google Homes, bali pia vimejengewa ndani ya simu, saa na hata swichi za taa na vidhibiti vya halijoto.
 
-> 💁 Nina angalau vifaa 19 nyumbani kwangu vyenye wasaidizi wa sauti, na hivyo ni vile tu ninavyovijua!
+> 💁 Nina angalau vifaa 19 nyumbani kwangu vyenye visaidizi vya sauti, na hivyo ni vile tu ninavyovijua!
 
-Udhibiti wa sauti huongeza upatikanaji kwa kuruhusu watu wenye ulemavu wa mwili kuingiliana na vifaa. Iwe ni ulemavu wa kudumu kama kuzaliwa bila mikono, ulemavu wa muda kama mkono uliovunjika, au mikono yako ikiwa imejaa ununuzi au watoto wadogo, uwezo wa kudhibiti nyumba zetu kwa sauti badala ya mikono hufungua ulimwengu wa upatikanaji. Kusema 'Hey Siri, funga mlango wa karakana yangu' huku ukihangaika na mtoto mchanga na mtoto mdogo asiye na nidhamu kunaweza kuwa mabadiliko madogo lakini yenye manufaa katika maisha.
+Udhibiti wa sauti huongeza ufikivu kwa kuwezesha watu wenye uwezo mdogo wa kutembeza viungo kuingiliana na vifaa. Iwe ni ulemavu wa kudumu kama vile kuzaliwa bila mikono, ulemavu wa muda kama mikono iliyovunjika, au kuwa na mikono iliyojaa mifuko ya ununuzi au watoto wadogo, uwezo wa kudhibiti nyumba zetu kwa sauti badala ya mikono hutufungulia fursa nyingi za ufikivu. Kupaza sauti, 'Hey Siri, funga mlango wa gereji' unapomhudumia mtoto mchanga na kumshughulikia mtoto mdogo mtukutu kunaweza kuboresha maisha kwa kiasi kidogo lakini kwa ufanisi.
 
-Moja ya matumizi maarufu ya wasaidizi wa sauti ni kuweka kengele, hasa kengele za jikoni. Uwezo wa kuweka kengele nyingi kwa kutumia sauti yako ni msaada mkubwa jikoni - hakuna haja ya kusimamisha kukanda unga, kuchochea supu, au kusafisha mikono yenye kujaza dumplings ili kutumia kengele ya kimwili.
+Mojawapo ya matumizi maarufu zaidi ya visaidizi vya sauti ni kuweka vipima muda, hasa vipima muda vya jikoni. Kuweza kuweka vipima muda vingi kwa kutumia sauti yako tu ni msaada mkubwa jikoni—hakuna haja ya kuacha kukanda donati, kukoroga supu, au kusafisha mikono yako iliyo na mabaki ya kujaza maandazi ili kutumia kipima muda halisi.
 
-Katika somo hili utajifunza jinsi ya kujenga utambuzi wa sauti kwenye vifaa vya IoT. Utajifunza kuhusu maikrofoni kama vihisi, jinsi ya kunasa sauti kutoka kwa maikrofoni iliyounganishwa na kifaa cha IoT, na jinsi ya kutumia AI kubadilisha kile kinachosikika kuwa maandishi. Katika mradi huu, utajenga kengele mahiri ya jikoni, inayoweza kuweka kengele kwa kutumia sauti yako katika lugha nyingi.
+Katika somo hili utajifunza kuhusu kujumuisha utambuzi wa sauti kwenye vifaa vya IoT. Utajifunza kuhusu maikrofoni kama vihisi, jinsi ya kunasa sauti kutoka kwenye maikrofoni iliyounganishwa na kifaa cha IoT, na jinsi ya kutumia AI kubadilisha kile kinachosikika kuwa maandishi. Katika mradi huu uliosalia utaunda kipima muda mahiri cha jikoni, kinachoweza kuweka vipima muda kwa sauti yako katika lugha nyingi.
 
-Katika somo hili tutajadili:
+Katika somo hili tutashughulikia:
 
-* [Maikrofoni](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Kunasa sauti kutoka kwa kifaa chako cha IoT](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Sauti hadi maandishi](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Kubadilisha sauti kuwa maandishi](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Maikrofoni](#microphones)
+* [Nasa sauti kutoka kwenye kifaa chako cha IoT](#capture-audio-from-your-iot-device)
+* [Sauti kuwa maandishi](#speech-to-text)
+* [Badilisha sauti kuwa maandishi](#convert-speech-to-text)
 
 ## Maikrofoni
 
-Maikrofoni ni vihisi vya analogi vinavyobadilisha mawimbi ya sauti kuwa ishara za umeme. Mitetemo ya hewa husababisha vipengele ndani ya maikrofoni kusogea kwa kiasi kidogo, na hii husababisha mabadiliko madogo katika ishara za umeme. Mabadiliko haya huimarishwa ili kutoa ishara ya umeme.
+Maikrofoni ni vihisi vya analojia vinavyobadilisha mawimbi ya sauti kuwa ishara za umeme. Mitetemo ya hewa husababisha sehemu za maikrofoni kusogea kwa kiasi kidogo, na hivyo husababisha mabadiliko madogo katika ishara za umeme. Mabadiliko haya huimarishwa ili kutoa ishara ya umeme.
 
-### Aina za Maikrofoni
+### Aina za maikrofoni
 
-Maikrofoni huja katika aina mbalimbali:
+Maikrofoni hupatikana katika aina mbalimbali:
 
-* **Dynamic** - Maikrofoni za dynamic zina sumaku iliyounganishwa na diaphragm inayosogea ndani ya coil ya waya, na hivyo kuzalisha mkondo wa umeme. Hii ni kinyume na spika nyingi, ambazo hutumia mkondo wa umeme kusogeza sumaku ndani ya coil ya waya, kusogeza diaphragm ili kuzalisha sauti. Hii inamaanisha spika zinaweza kutumika kama maikrofoni za dynamic, na maikrofoni za dynamic zinaweza kutumika kama spika. Katika vifaa kama intercoms ambapo mtumiaji anasikiliza au kuzungumza, lakini si vyote kwa wakati mmoja, kifaa kimoja kinaweza kufanya kazi kama spika na maikrofoni.
+* Dynamic — Maikrofoni za dynamic zina sumaku iliyounganishwa na utando unaosogea ndani ya koili ya waya na kuzalisha mkondo wa umeme. Hii ni kinyume cha spika nyingi, ambazo hutumia mkondo wa umeme kusogeza sumaku ndani ya koili ya waya, na hivyo kusogeza utando ili kutoa sauti. Hii inamaanisha kuwa spika zinaweza kutumiwa kama maikrofoni za dynamic, na maikrofoni za dynamic zinaweza kutumiwa kama spika. Katika vifaa kama vile mifumo ya mawasiliano ya ndani ambamo mtumiaji husikiliza au kuzungumza, lakini hafanyi yote mawili kwa wakati mmoja, kifaa kimoja kinaweza kufanya kazi kama spika na maikrofoni.
 
-    Maikrofoni za dynamic hazihitaji nguvu kufanya kazi, ishara ya umeme inazalishwa moja kwa moja kutoka kwa maikrofoni.
+    Maikrofoni za dynamic hazihitaji umeme ili kufanya kazi; ishara ya umeme huzalishwa na maikrofoni pekee.
 
-    ![Patti Smith akiimba kwenye maikrofoni ya Shure SM58 (aina ya dynamic cardioid)](../../../../../translated_images/sw/dynamic-mic.8babac890a2d80df.webp)
+    ![Patti Smith akiimba kwenye maikrofoni ya Shure SM58 (aina ya dynamic ya cardioid) maikrofoni](../../../../../translated_images/sw/dynamic-mic.8babac890a2d80df.webp)
 
-* **Ribbon** - Maikrofoni za ribbon zinafanana na maikrofoni za dynamic, isipokuwa zina ribbon ya chuma badala ya diaphragm. Ribbon hii husogea kwenye uwanja wa sumaku na kuzalisha mkondo wa umeme. Kama maikrofoni za dynamic, maikrofoni za ribbon hazihitaji nguvu kufanya kazi.
+* Ribbon — Maikrofoni za ribbon zinafanana na maikrofoni za dynamic, isipokuwa zina utepe wa metali badala ya utando. Utepe huu husogea ndani ya uga wa sumaku na kuzalisha mkondo wa umeme. Kama maikrofoni za dynamic, maikrofoni za ribbon hazihitaji umeme ili kufanya kazi.
 
-    ![Edmund Lowe, mwigizaji wa Marekani, akiwa amesimama kwenye maikrofoni ya redio (iliyotajwa kwa (NBC) Blue Network), akiwa ameshikilia maandishi, 1942](../../../../../translated_images/sw/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Edmund Lowe, mwigizaji wa Marekani, akiwa amesimama kwenye maikrofoni ya redio (iliyoandikwa (NBC) Blue Network), akiwa ameshika hati, 1942](../../../../../translated_images/sw/ribbon-mic.eacc8e092c7441ca.webp)
 
-* **Condenser** - Maikrofoni za condenser zina diaphragm nyembamba ya chuma na sahani ya nyuma ya chuma iliyowekwa. Umeme hutumika kwa vyote viwili na diaphragm inapovibrate, chaji ya static kati ya sahani hubadilika na kuzalisha ishara. Maikrofoni za condenser zinahitaji nguvu kufanya kazi - inayoitwa *Phantom power*.
+* Condenser — Maikrofoni za condenser zina utando mwembamba wa metali na bamba la nyuma lisilosogea la metali. Umeme huwekwa kwenye vyote viwili na utando unapotetemeka chaji tuli kati ya mabamba hubadilika na kuzalisha ishara. Maikrofoni za condenser zinahitaji umeme ili kufanya kazi—unaoitwa *Phantom power*.
 
-    ![Maikrofoni ya condenser ya diaframu ndogo ya C451B na AKG Acoustics](../../../../../translated_images/sw/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![Maikrofoni ya condenser ya AKG Acoustics C451B yenye utando mdogo](../../../../../translated_images/sw/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* **MEMS** - Maikrofoni za Microelectromechanical systems, au MEMS, ni maikrofoni kwenye chipu. Zina diaphragm inayohisi shinikizo iliyochongwa kwenye chipu ya silicon, na hufanya kazi sawa na maikrofoni ya condenser. Maikrofoni hizi zinaweza kuwa ndogo sana, na kuunganishwa kwenye mzunguko.
+* MEMS — Maikrofoni za mifumo midogo ya kielektroniki-mitambo, au MEMS, ni maikrofoni zilizo kwenye chipu. Zina utando unaohisi shinikizo uliochongwa kwenye chipu ya silicon, na hufanya kazi kama maikrofoni ya condenser. Maikrofoni hizi zinaweza kuwa ndogo sana na kuunganishwa kwenye saketi.
 
-    ![Maikrofoni ya MEMS kwenye ubao wa mzunguko](../../../../../translated_images/sw/mems-microphone.80574019e1f5e4d9.webp)
+    ![Maikrofoni ya MEMS kwenye ubao wa saketi](../../../../../translated_images/sw/mems-microphone.80574019e1f5e4d9.webp)
 
-    Katika picha hapo juu, chipu iliyoandikwa **LEFT** ni maikrofoni ya MEMS, yenye diaphragm ndogo chini ya milimita moja.
+    Katika picha iliyo hapo juu, chipu iliyoandikwa **LEFT** ni maikrofoni ya MEMS, yenye utando mdogo sana wenye upana wa chini ya milimita moja.
 
-✅ Fanya utafiti: Ni maikrofoni gani unazo karibu nawe - iwe kwenye kompyuta yako, simu yako, headset yako au vifaa vingine. Ni aina gani ya maikrofoni?
+✅ Fanya utafiti: Una maikrofoni gani karibu nawe—iwe kwenye kompyuta yako, simu, kifaa cha sauti au vifaa vingine? Ni maikrofoni za aina gani?
 
-### Sauti ya Kidijitali
+### Sauti ya dijitali
 
-Sauti ni ishara ya analogi inayobeba taarifa za kina sana. Ili kubadilisha ishara hii kuwa ya kidijitali, sauti inahitaji kuchukuliwa sampuli mara maelfu kwa sekunde.
+Sauti ni ishara ya analojia inayobeba taarifa zenye maelezo mengi sana. Ili kubadilisha ishara hii kuwa ya dijitali, sauti inahitaji kupimwa mara nyingi sana kwa sekunde.
 
-> 🎓 Kuchukua sampuli ni kubadilisha ishara ya sauti kuwa thamani ya kidijitali inayowakilisha ishara hiyo kwa wakati huo.
+> 🎓 Sampuli ni mchakato wa kubadilisha ishara ya sauti kuwa thamani ya dijitali inayowakilisha ishara hiyo wakati husika.
 
-![Chati ya mstari inayoonyesha ishara, na pointi maalum kwa vipindi vilivyowekwa](../../../../../translated_images/sw/sampling.6f4fadb3f2d9dfe7.webp)
+![Chati ya mstari inayoonyesha ishara yenye nukta tofauti katika vipindi maalum](../../../../../translated_images/sw/sampling.6f4fadb3f2d9dfe7.webp)
 
-Sauti ya kidijitali inachukuliwa sampuli kwa kutumia Pulse Code Modulation, au PCM. PCM inahusisha kusoma voltage ya ishara, na kuchagua thamani ya karibu zaidi ya kidijitali kwa voltage hiyo kwa kutumia ukubwa ulioainishwa.
+Sauti ya dijitali hupimwa kwa kutumia Pulse Code Modulation, au PCM. PCM huhusisha kusoma volti ya ishara na kuchagua thamani tofauti iliyo karibu zaidi na volti hiyo kwa kutumia ukubwa uliobainishwa.
 
-> 💁 Unaweza kufikiria PCM kama toleo la kihisi la Pulse Width Modulation, au PWM (PWM ilijadiliwa nyuma katika [somo la 3 la mradi wa kuanza](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM inahusisha kubadilisha ishara ya analogi kuwa ya kidijitali, PWM inahusisha kubadilisha ishara ya kidijitali kuwa ya analogi.
+> 💁 Unaweza kufikiria PCM kama toleo la kihisi la pulse width modulation, au PWM (PWM ilifundishwa katika [somo la 3 la mradi wa kuanza](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM hubadilisha ishara ya analojia kuwa ya dijitali, ilhali PWM hubadilisha ishara ya dijitali kuwa ya analojia.
 
-Kwa mfano, huduma nyingi za muziki wa mtandaoni hutoa sauti ya 16-bit au 24-bit. Hii inamaanisha zinabadilisha voltage kuwa thamani inayofaa kwenye integer ya 16-bit, au integer ya 24-bit. Sauti ya 16-bit inafaa thamani kwenye nambari inayotoka -32,768 hadi 32,767, 24-bit ni katika safu ya −8,388,608 hadi 8,388,607. Kadri bits zinavyoongezeka, ndivyo sampuli inavyokaribia kile masikio yetu yanavyosikia.
+Kwa mfano, huduma nyingi za utiririshaji wa muziki hutoa sauti ya biti 16 au biti 24. Hii inamaanisha hubadilisha volti kuwa thamani inayoweza kuhifadhiwa katika nambari kamili ya biti 16 au biti 24. Sauti ya biti 16 huhifadhi thamani katika nambari kuanzia -32,768 hadi 32,767; ya biti 24 huwa katika masafa ya −8,388,608 hadi 8,388,607. Kadiri biti zinavyoongezeka, ndivyo sampuli inavyokaribia zaidi kile ambacho masikio yetu husikia.
 
-> 💁 Huenda umewahi kusikia kuhusu sauti ya 8-bit, mara nyingi huitwa LoFi. Hii ni sauti iliyochukuliwa sampuli kwa kutumia bits 8 tu, hivyo -128 hadi 127. Sauti ya kompyuta ya kwanza ilipunguzwa hadi 8-bit kutokana na vikwazo vya vifaa, hivyo mara nyingi huonekana katika michezo ya video ya zamani.
+> 💁 Huenda umesikia kuhusu sauti ya biti 8, ambayo mara nyingi huitwa LoFi. Hii ni sauti iliyopimwa kwa kutumia biti 8 pekee, yaani kuanzia -128 hadi 127. Sauti ya kompyuta za kwanza ilikuwa na biti 8 tu kutokana na vizuizi vya maunzi, kwa hivyo aina hii huonekana mara nyingi katika michezo ya zamani ya video.
 
-Sampuli hizi huchukuliwa mara maelfu kwa sekunde, kwa kutumia viwango vya sampuli vilivyoainishwa vizuri vinavyopimwa kwa KHz (maelfu ya usomaji kwa sekunde). Huduma za muziki wa mtandaoni hutumia 48KHz kwa sauti nyingi, lakini baadhi ya sauti za 'lossless' hutumia hadi 96KHz au hata 192KHz. Kadri kiwango cha sampuli kinavyoongezeka, ndivyo sauti inavyokaribia asili, hadi kufikia kiwango fulani. Kuna mjadala kama binadamu wanaweza kutofautisha zaidi ya 48KHz.
+Sampuli hizi huchukuliwa mara nyingi sana kwa sekunde, kwa kutumia viwango maalum vya sampuli vinavyopimwa kwa KHz (maelfu ya vipimo kwa sekunde). Huduma za utiririshaji wa muziki hutumia 48KHz kwa sauti nyingi, lakini baadhi ya sauti za 'lossless' hutumia hadi 96KHz au hata 192KHz. Kadiri kiwango cha sampuli kinavyokuwa cha juu, ndivyo sauti inavyokaribia zaidi sauti asilia, hadi kiwango fulani. Kuna mjadala kuhusu iwapo binadamu wanaweza kutambua tofauti ya zaidi ya 48KHz.
 
-✅ Fanya utafiti: Ikiwa unatumia huduma ya muziki wa mtandaoni, ni kiwango gani cha sampuli na ukubwa kinachotumika? Ikiwa unatumia CD, ni kiwango gani cha sampuli na ukubwa wa sauti ya CD?
+✅ Fanya utafiti: Ikiwa unatumia huduma ya utiririshaji wa muziki, hutumia kiwango na ukubwa gani wa sampuli? Ikiwa unatumia CD, kiwango na ukubwa wa sampuli ya sauti ya CD ni upi?
 
-Kuna miundo mbalimbali ya data ya sauti. Huenda umewahi kusikia kuhusu faili za mp3 - data ya sauti iliyoshinikizwa ili kuifanya ndogo bila kupoteza ubora wowote. Sauti isiyoshinikizwa mara nyingi huhifadhiwa kama faili ya WAV - hii ni faili yenye baiti 44 za taarifa ya kichwa, ikifuatiwa na data ya sauti ghafi. Kichwa kina taarifa kama kiwango cha sampuli (kwa mfano 16000 kwa 16KHz) na ukubwa wa sampuli (16 kwa 16-bit), na idadi ya njia. Baada ya kichwa, faili ya WAV ina data ya sauti ghafi.
+Kuna miundo mbalimbali ya data ya sauti. Huenda umesikia kuhusu faili za mp3—data ya sauti iliyobanwa ili kupunguza ukubwa wake bila kupoteza ubora wowote. Sauti ambayo haijabanwa mara nyingi huhifadhiwa kama faili ya WAV—faili hii ina baiti 44 za taarifa ya kichwa, zikifuatiwa na data ghafi ya sauti. Kichwa kina taarifa kama vile kiwango cha sampuli (kwa mfano, 16000 kwa 16KHz) na ukubwa wa sampuli (16 kwa biti 16), na idadi ya chaneli. Baada ya kichwa, faili ya WAV huwa na data ghafi ya sauti.
 
-> 🎓 Njia zinahusu idadi ya mito tofauti ya sauti inayounda sauti. Kwa mfano, kwa sauti ya stereo yenye kushoto na kulia, kungekuwa na njia 2. Kwa sauti ya 7.1 surround sound kwa mfumo wa sinema ya nyumbani, hii ingekuwa njia 8.
+> 🎓 Chaneli humaanisha idadi ya mitiririko tofauti ya sauti inayounda sauti hiyo. Kwa mfano, sauti ya stereo yenye sauti ya kushoto na kulia huwa na chaneli 2. Kwa sauti ya mfumo wa ukumbi wa nyumbani wa 7.1, kutakuwa na chaneli 8.
 
-### Ukubwa wa Data ya Sauti
+### Ukubwa wa data ya sauti
 
-Data ya sauti ni kubwa kiasi. Kwa mfano, kunasa sauti isiyoshinikizwa ya 16-bit kwa 16KHz (kiwango kizuri kwa matumizi na modeli ya sauti hadi maandishi), huchukua 32KB ya data kwa kila sekunde ya sauti:
+Data ya sauti ni kubwa kiasi. Kwa mfano, kunasa sauti isiyobanwa ya biti 16 kwa 16KHz (kiwango kinachofaa vya kutosha kwa matumizi na modeli ya sauti kuwa maandishi), huchukua 32KB za data kwa kila sekunde ya sauti:
 
-* 16-bit inamaanisha baiti 2 kwa sampuli (1 baiti ni bits 8).
+* Biti 16 humaanisha baiti 2 kwa kila sampuli (Baiti 1 ni biti 8).
 * 16KHz ni sampuli 16,000 kwa sekunde.
 * 16,000 x baiti 2 = baiti 32,000 kwa sekunde.
 
-Hii inaonekana kama kiasi kidogo cha data, lakini ikiwa unatumia microcontroller yenye kumbukumbu ndogo, hii inaweza kuwa nyingi. Kwa mfano, Wio Terminal ina kumbukumbu ya 192KB, na hiyo inahitaji kuhifadhi msimbo wa programu na vigezo. Hata kama msimbo wako wa programu ungekuwa mdogo, usingeweza kunasa zaidi ya sekunde 5 za sauti.
+Hii inaonekana kuwa kiasi kidogo cha data, lakini ikiwa unatumia kidhibiti kidogo chenye kumbukumbu finyu, inaweza kuwa nyingi. Kwa mfano, Wio Terminal ina kumbukumbu ya 192KB, ambayo inahitaji kuhifadhi msimbo wa programu na vigeu. Hata kama msimbo wa programu yako ungekuwa mdogo sana, usingeweza kunasa sauti ya zaidi ya sekunde 5.
 
-Microcontrollers zinaweza kufikia hifadhi ya ziada, kama kadi za SD au kumbukumbu ya flash. Unapojenga kifaa cha IoT kinachonasa sauti, utahitaji kuhakikisha sio tu una hifadhi ya ziada, bali msimbo wako unaandika sauti iliyonaswa kutoka kwa maikrofoni moja kwa moja kwenye hifadhi hiyo, na unapoituma kwenye wingu, unastream kutoka hifadhi hadi ombi la wavuti. Kwa njia hiyo unaweza kuepuka kumaliza kumbukumbu kwa kujaribu kushikilia kizuizi kizima cha data ya sauti kwenye kumbukumbu mara moja.
+Vidhibiti vidogo vinaweza kufikia hifadhi ya ziada, kama vile kadi za SD au kumbukumbu ya flash. Unapounda kifaa cha IoT kinachonasa sauti, utahitaji kuhakikisha kuwa una hifadhi ya ziada na kwamba msimbo wako unaandika sauti iliyonaswa kutoka kwenye maikrofoni moja kwa moja kwenye hifadhi hiyo. Unapotuma sauti kwenye wingu, itiririshe kutoka kwenye hifadhi hadi kwenye ombi la wavuti. Kwa njia hiyo unaweza kuepuka kuishiwa na kumbukumbu kwa kujaribu kuhifadhi kipande kizima cha data ya sauti kwenye kumbukumbu kwa wakati mmoja.
 
-## Kunasa Sauti kutoka kwa Kifaa chako cha IoT
+## Nasa sauti kutoka kwenye kifaa chako cha IoT
 
-Kifaa chako cha IoT kinaweza kuunganishwa na maikrofoni ili kunasa sauti, tayari kwa kubadilishwa kuwa maandishi. Pia kinaweza kuunganishwa na spika kutoa sauti. Katika masomo ya baadaye, hii itatumika kutoa maoni ya sauti, lakini ni muhimu kusanidi spika sasa ili kujaribu maikrofoni.
+Kifaa chako cha IoT kinaweza kuunganishwa na maikrofoni ili kunasa sauti, tayari kwa kubadilishwa kuwa maandishi. Pia kinaweza kuunganishwa na spika ili kutoa sauti. Katika masomo yanayofuata, hili litatumiwa kutoa mrejesho wa sauti, lakini ni vyema kusanidi spika sasa ili kujaribu maikrofoni.
 
-### Kazi - Sanidi Maikrofoni na Spika Zako
+### Kazi — sanidi maikrofoni na spika zako
 
-Fanya kazi kupitia mwongozo husika ili kusanidi maikrofoni na spika kwa kifaa chako cha IoT:
+Fuata mwongozo unaofaa ili kusanidi maikrofoni na spika za kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-microphone.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-microphone.md)
-* [Kompyuta ya bodi moja - Kifaa cha Virtual](virtual-device-microphone.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi](pi-microphone.md)
+* [Kompyuta ya ubao mmoja - Kifaa pepe](virtual-device-microphone.md)
 
-### Kazi - Kunasa Sauti
+### Kazi — nasa sauti
 
-Fanya kazi kupitia mwongozo husika ili kunasa sauti kwenye kifaa chako cha IoT:
+Fuata mwongozo unaofaa ili kunasa sauti kwenye kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-audio.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-audio.md)
-* [Kompyuta ya bodi moja - Kifaa cha Virtual](virtual-device-audio.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi](pi-audio.md)
+* [Kompyuta ya ubao mmoja - Kifaa pepe](virtual-device-audio.md)
 
-## Sauti hadi Maandishi
+## Sauti kuwa maandishi
 
-Sauti hadi maandishi, au utambuzi wa sauti, inahusisha kutumia AI kubadilisha maneno katika ishara ya sauti kuwa maandishi.
+Kubadilisha sauti kuwa maandishi, au utambuzi wa sauti, huhusisha kutumia AI kubadilisha maneno katika ishara ya sauti kuwa maandishi.
 
-### Miundo ya Utambuzi wa Sauti
+### Miundo ya utambuzi wa sauti
 
-Ili kubadilisha sauti kuwa maandishi, sampuli kutoka kwa ishara ya sauti huwekwa pamoja na kulishwa kwenye modeli ya kujifunza kwa mashine inayotegemea Recurrent Neural Network (RNN). Hii ni aina ya modeli ya kujifunza kwa mashine inayoweza kutumia data ya awali kufanya uamuzi kuhusu data inayoingia. Kwa mfano, RNN inaweza kugundua kizuizi kimoja cha sampuli za sauti kama sauti 'Hel', na inapopokea nyingine inayofikiri ni sauti 'lo', inaweza kuchanganya hii na sauti ya awali, kugundua kuwa 'Hello' ni neno halali na kuchagua hilo kama jibu.
+Ili kubadilisha sauti kuwa maandishi, sampuli kutoka kwenye ishara ya sauti huunganishwa pamoja na kuingizwa kwenye modeli ya mashine kujifunza inayotegemea mtandao wa neva unaojirudia (RNN). Hii ni aina ya modeli ya mashine kujifunza inayoweza kutumia data ya awali kufanya uamuzi kuhusu data inayoingia. Kwa mfano, RNN inaweza kutambua kipande kimoja cha sampuli za sauti kama sauti ya 'Hel', na inapopokea kipande kingine inachodhani kuwa ni sauti ya 'lo', inaweza kukiunganisha na sauti iliyotangulia, kubaini kuwa 'Hello' ni neno halali na kulichagua kama matokeo.
 
-Modeli za ML daima hukubali data ya ukubwa sawa kila wakati. Kainishaji cha picha ulichojenga katika somo la awali hupunguza picha hadi ukubwa maalum na kuzichakata. Vivyo hivyo na modeli za sauti, zinapaswa kuchakata vipande vya sauti vya ukubwa maalum. Modeli za sauti zinahitaji kuwa na uwezo wa kuchanganya matokeo ya utabiri mwingi kupata jibu, ili kuruhusu kutofautisha kati ya 'Hi' na 'Highway', au 'flock' na 'floccinaucinihilipilification'.
+Miundo ya ML hukubali data yenye ukubwa uleule kila mara. Kiainisha picha ulichounda katika somo lililotangulia hubadilisha ukubwa wa picha kuwa ukubwa maalum na kuzichakata. Ndivyo ilivyo pia kwa miundo ya sauti; lazima ichakate vipande vya sauti vyenye ukubwa maalum. Miundo ya sauti inahitaji kuweza kuunganisha matokeo ya utabiri mbalimbali ili kupata jibu, na hivyo kuitofautisha 'Hi' na 'Highway', au 'flock' na 'floccinaucinihilipilification'.
 
-Modeli za sauti pia ni za hali ya juu kiasi cha kuelewa muktadha, na zinaweza kusahihisha maneno yanayogunduliwa kadri sauti zaidi inavyosindikwa. Kwa mfano, ukisema "Nilienda dukani kununua ndizi mbili na tufaha pia", ungetumia maneno matatu yanayofanana sauti, lakini yanayoandikwa tofauti - to, two na too. Modeli za sauti zinaweza kuelewa muktadha na kutumia tahajia sahihi ya neno.
-💁 Huduma zingine za sauti huruhusu ubinafsishaji ili kufanya kazi vizuri zaidi katika mazingira yenye kelele kama vile viwandani, au na maneno maalum ya sekta kama majina ya kemikali. Ubinafsishaji huu hufundishwa kwa kutoa sampuli za sauti na maandishi, na hufanya kazi kwa kutumia kujifunza kwa uhamisho, sawa na jinsi ulivyofundisha kionyesha picha kwa kutumia picha chache tu katika somo la awali.
+Miundo ya sauti pia imeendelea vya kutosha kuelewa muktadha na inaweza kusahihisha maneno inayotambua kadiri sauti zaidi zinavyochakatwa. Kwa mfano, ukisema "I went to the shops to get two bananas and an apple too", utakuwa umetumia maneno matatu yanayosikika sawa lakini yanaandikwa tofauti—to, two na too. Miundo ya sauti inaweza kuelewa muktadha na kutumia tahajia inayofaa ya neno.
+
+> 💁 Baadhi ya huduma za sauti huruhusu ubinafsishaji ili zifanye kazi vizuri zaidi katika mazingira yenye kelele kama vile viwandani, au kwa maneno maalum ya sekta kama vile majina ya kemikali. Ubinafsishaji huu hufundishwa kwa kutoa sampuli za sauti na maandishi yake, na hutumia uhamishaji wa mafunzo, kama vile ulivyofundisha kiainisha picha kwa kutumia picha chache tu katika somo lililotangulia.
+
 ### Faragha
 
-Unapotumia teknolojia ya kutambua sauti kwenye kifaa cha IoT cha watumiaji, faragha ni jambo la msingi sana. Vifaa hivi husikiliza sauti bila kukoma, hivyo kama mtumiaji hutaki kila unachosema kutumwa kwenye wingu na kubadilishwa kuwa maandishi. Hii haitatumia tu kiwango kikubwa cha mtandao, bali pia ina athari kubwa kwa faragha, hasa pale ambapo baadhi ya watengenezaji wa vifaa mahiri huchagua sauti kiholela kwa [wanadamu kuthibitisha dhidi ya maandishi yaliyotengenezwa ili kuboresha modeli zao](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+Unapotumia sauti kuwa maandishi katika kifaa cha IoT cha watumiaji, faragha ni muhimu sana. Vifaa hivi husikiliza sauti mfululizo, kwa hivyo kama mtumiaji hutaki kila kitu unachosema kitumwe kwenye wingu na kubadilishwa kuwa maandishi. Hili halitumii tu kipimo data kingi cha Intaneti, bali pia lina athari kubwa kwa faragha, hasa pale baadhi ya watengenezaji wa vifaa mahiri wanapochagua sauti bila mpangilio ili [wanadamu walinganishe na maandishi yaliyotengenezwa ili kusaidia kuboresha modeli yao](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Unataka kifaa chako mahiri kitume sauti kwenye wingu kwa ajili ya uchakataji tu pale unapokitumia, si pale kinaposikia sauti nyumbani kwako, sauti ambayo inaweza kujumuisha mikutano ya faragha au mazungumzo ya karibu. Njia ambayo vifaa vingi mahiri hufanya kazi ni kwa kutumia *neno la kuamsha*, kifungu cha maneno kama "Alexa", "Hey Siri", au "OK Google" ambacho husababisha kifaa 'kuamka' na kusikiliza unachosema hadi kinapogundua mapumziko katika hotuba yako, ikionyesha kuwa umemaliza kuzungumza na kifaa.
+Unataka kifaa chako mahiri kitume sauti kwenye wingu ichakatwe tu unapokitumia, si kinaposikia sauti nyumbani kwako, ambayo inaweza kujumuisha mikutano ya faragha au mazungumzo ya karibu. Vifaa vingi mahiri hufanya kazi kwa kutumia *neno la kuamsha*, kauli muhimu kama vile "Alexa", "Hey Siri" au "OK Google" inayosababisha kifaa 'kuamka' na kusikiliza unachosema hadi kitambue kusimama kwa usemi wako, jambo linaloonyesha kuwa umemaliza kuzungumza na kifaa.
 
-> 🎓 Utambuzi wa neno la kuamsha pia hujulikana kama *Keyword spotting* au *Keyword recognition*.
+> 🎓 Utambuzi wa neno la kuamsha pia huitwa *utambuzi wa maneno muhimu* au *utambuzi wa maneno muhimu*.
 
-Maneno haya ya kuamsha hutambuliwa kwenye kifaa, si kwenye wingu. Vifaa hivi mahiri vina modeli ndogo za AI zinazokimbia kwenye kifaa ambazo husikiliza neno la kuamsha, na pale linapogunduliwa, huanza kutuma sauti kwenye wingu kwa ajili ya utambuzi. Modeli hizi ni maalum sana, na husikiliza tu neno la kuamsha.
+Maneno haya ya kuamsha hutambuliwa kwenye kifaa, si kwenye wingu. Vifaa hivi mahiri vina miundo midogo ya AI inayoendeshwa kwenye kifaa na kusikiliza neno la kuamsha; neno hilo linapotambuliwa, kifaa huanza kutiririsha sauti kwenye wingu ili itambuliwe. Miundo hii imebobea sana, na husikiliza tu neno la kuamsha.
 
-> 💁 Baadhi ya kampuni za teknolojia zinaongeza faragha zaidi kwenye vifaa vyao na kufanya sehemu ya ubadilishaji wa sauti kuwa maandishi kwenye kifaa. Apple imetangaza kuwa kama sehemu ya masasisho yao ya iOS na macOS ya 2021 wataunga mkono ubadilishaji wa sauti kuwa maandishi kwenye kifaa, na kuweza kushughulikia maombi mengi bila hitaji la kutumia wingu. Hii ni kutokana na kuwa na prosesa zenye nguvu kwenye vifaa vyao zinazoweza kuendesha modeli za ML.
+> 💁 Baadhi ya kampuni za teknolojia zinaongeza faragha kwenye vifaa vyao kwa kufanya baadhi ya ubadilishaji wa sauti kuwa maandishi kwenye kifaa. Apple imetangaza kwamba kama sehemu ya masasisho yake ya iOS na macOS ya mwaka 2021, itasaidia ubadilishaji wa sauti kuwa maandishi kwenye kifaa, na itaweza kushughulikia maombi mengi bila kuhitaji kutumia wingu. Hili linawezekana kwa sababu vifaa vyao vina vichakataji vyenye nguvu vinavyoweza kuendesha miundo ya ML.
 
-✅ Unadhani ni athari gani za faragha na maadili za kuhifadhi sauti inayotumwa kwenye wingu? Je, sauti hii inapaswa kuhifadhiwa, na ikiwa ndiyo, inapaswa kuhifadhiwa vipi? Je, unadhani matumizi ya rekodi kwa ajili ya utekelezaji wa sheria ni ubadilishaji mzuri kwa kupoteza faragha?
+✅ Unafikiri kuna athari gani za faragha na kimaadili za kuhifadhi sauti inayotumwa kwenye wingu? Je, sauti hii inapaswa kuhifadhiwa, na ikiwa ndivyo, ihifadhiweje? Je, unafikiri kutumia rekodi kwa ajili ya utekelezaji wa sheria ni suluhu inayofaa kwa kupoteza faragha?
 
-Utambuzi wa neno la kuamsha kwa kawaida hutumia mbinu inayojulikana kama TinyML, ambayo ni kubadilisha modeli za ML ili ziweze kukimbia kwenye microcontrollers. Modeli hizi ni ndogo kwa ukubwa, na hutumia nguvu kidogo sana kuendesha.
+Utambuzi wa neno la kuamsha kwa kawaida hutumia mbinu inayojulikana kama TinyML, yaani kubadilisha miundo ya ML ili iweze kuendeshwa kwenye vidhibiti vidogo. Miundo hii ni midogo na hutumia nishati kidogo sana inapokuwa inaendeshwa.
 
-Ili kuepuka ugumu wa kufundisha na kutumia modeli ya neno la kuamsha, kipima muda mahiri unachojenga katika somo hili kitatumia kitufe kuwasha utambuzi wa sauti.
+Ili kuepuka ugumu wa kufunza na kutumia modeli ya neno la kuamsha, kipima muda mahiri unachojenga katika somo hili kitatumia kitufe kuwasha utambuzi wa matamshi.
 
-> 💁 Ikiwa unataka kujaribu kuunda modeli ya utambuzi wa neno la kuamsha ili kukimbia kwenye Wio Terminal au Raspberry Pi, angalia [mafunzo ya kujibu sauti yako na Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Ikiwa unataka kutumia kompyuta yako kufanya hivyo, unaweza kujaribu [kuanza haraka na Keyword ya kawaida kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+> 💁 Ikiwa ungependa kujaribu kuunda modeli ya utambuzi wa neno la kuamsha itakayoendeshwa kwenye Wio Terminal au Raspberry Pi, angalia mafunzo haya ya [kujibu sauti yako kutoka Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Ikiwa ungependa kutumia kompyuta yako kufanya hivi, unaweza kujaribu mwongozo wa [kuanza haraka na Custom Keyword kwenye nyaraka za Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
-## Badilisha sauti kuwa maandishi
+## Badilisha matamshi kuwa maandishi
 
-![Nembo ya huduma za sauti](../../../../../translated_images/sw/azure-speech-logo.a1f08c4befb0159f.webp)
+![Nembo ya huduma za matamshi](../../../../../translated_images/sw/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Kama ilivyo kwenye uainishaji wa picha katika mradi wa awali, kuna huduma za AI zilizojengwa tayari ambazo zinaweza kuchukua sauti kama faili ya sauti na kuibadilisha kuwa maandishi. Mojawapo ya huduma hizo ni Huduma ya Sauti, sehemu ya Huduma za Kognitivi, huduma za AI zilizojengwa tayari unazoweza kutumia kwenye programu zako.
+Kama ilivyo kwa uainishaji wa picha katika mradi uliopita, kuna huduma za AI zilizotayarishwa ambazo zinaweza kuchukua matamshi kama faili ya sauti na kuyabadilisha kuwa maandishi. Huduma mojawapo ni Speech Service, ambayo ni sehemu ya Cognitive Services, huduma za AI zilizotayarishwa unazoweza kutumia kwenye programu zako.
 
-### Kazi - sanidi rasilimali ya AI ya sauti
+### Kazi - sanidi rasilimali ya AI ya matamshi
 
-1. Unda Kikundi cha Rasilimali kwa mradi huu kinachoitwa `smart-timer`
+1. Unda Kikundi cha Rasilimali kwa ajili ya mradi huu kinachoitwa `smart-timer`
 
-1. Tumia amri ifuatayo kuunda rasilimali ya sauti ya bure:
+1. Tumia amri ifuatayo kuunda rasilimali ya matamshi ya bila malipo:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Kama ilivyo kwenye uainishaji wa picha katika mradi wa awali, kuna huduma za AI 
                                         --location <location>
     ```
 
-    Badilisha `<location>` na eneo ulilotumia wakati wa kuunda Kikundi cha Rasilimali.
+    Badilisha `<location>` kwa eneo ulilotumia ulipounda Kikundi cha Rasilimali.
 
-1. Utahitaji funguo ya API kufikia rasilimali ya sauti kutoka kwa msimbo wako. Endesha amri ifuatayo kupata funguo:
+1. Utahitaji ufunguo wa API ili kufikia rasilimali ya matamshi kutoka kwenye msimbo wako. Tekeleza amri ifuatayo ili kupata ufunguo huo:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -188,33 +190,33 @@ Kama ilivyo kwenye uainishaji wa picha katika mradi wa awali, kuna huduma za AI 
                                            --output table
     ```
 
-    Chukua nakala ya mojawapo ya funguo.
+    Nakili mojawapo ya funguo.
 
-### Kazi - badilisha sauti kuwa maandishi
+### Kazi - badilisha matamshi kuwa maandishi
 
-Fanya kazi kupitia mwongozo husika kubadilisha sauti kuwa maandishi kwenye kifaa chako cha IoT:
+Fuata mwongozo husika wa kubadilisha matamshi kuwa maandishi kwenye kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
 * [Kompyuta ya bodi moja - Raspberry Pi](pi-speech-to-text.md)
-* [Kompyuta ya bodi moja - Kifaa cha kawaida](virtual-device-speech-to-text.md)
+* [Kompyuta ya bodi moja - kifaa pepe](virtual-device-speech-to-text.md)
 
 ---
 
 ## 🚀 Changamoto
 
-Utambuzi wa sauti umekuwepo kwa muda mrefu, na unaendelea kuboreka. Fanya utafiti kuhusu uwezo wa sasa na linganisha jinsi uwezo huu umebadilika kwa muda, ikiwa ni pamoja na jinsi maandishi ya mashine yanavyolingana na yale ya binadamu.
+Utambuzi wa matamshi umekuwepo kwa muda mrefu, na unaendelea kuboreshwa. Chunguza uwezo wake wa sasa na ulinganishe jinsi ulivyobadilika baada ya muda, ikiwemo usahihi wa unukuzi wa mashine ikilinganishwa na wa binadamu.
 
-Unadhani siku zijazo zinashikilia nini kwa utambuzi wa sauti?
+Unafikiri mustakabali wa utambuzi wa matamshi utakuwaje?
 
-## Jaribio la baada ya somo
+## Jaribio baada ya somo
 
-[Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Jaribio baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
 ## Mapitio na Kujisomea
 
-* Soma kuhusu aina tofauti za maikrofoni na jinsi zinavyofanya kazi kwenye [tofauti kati ya maikrofoni za dynamic na condenser kwenye makala ya Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Soma zaidi kuhusu huduma ya sauti ya Huduma za Kognitivi kwenye [nyaraka za huduma ya sauti kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
-* Soma kuhusu utambuzi wa neno kuu kwenye [nyaraka za utambuzi wa neno kuu kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
+* Soma kuhusu aina mbalimbali za maikrofoni na jinsi zinavyofanya kazi katika makala ya [tofauti kati ya maikrofoni za dynamic na condenser kwenye Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Soma zaidi kuhusu huduma ya matamshi ya Cognitive Services katika [nyaraka za huduma ya matamshi kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Soma kuhusu utambuzi wa maneno muhimu katika [nyaraka za utambuzi wa maneno muhimu kwenye Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Kazi
 
@@ -222,5 +224,7 @@ Unadhani siku zijazo zinashikilia nini kwa utambuzi wa sauti?
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

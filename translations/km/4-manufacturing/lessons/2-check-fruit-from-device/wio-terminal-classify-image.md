@@ -1,20 +1,20 @@
 # ចាត់ថ្នាក់រូបភាព - Wio Terminal
 
-នៅក្នុងផ្នែកនេះនៃមេរៀន អ្នកនឹងផ្ញើរូបភាពដែលបានថតដោយកាមេរ៉ាទៅកាន់សេវាកម្ម Custom Vision ដើម្បីចាត់ថ្នាក់វា។
+នៅក្នុងផ្នែកនេះនៃមេរៀន អ្នកនឹងផ្ញើរូបភាពដែលថតដោយកាមេរ៉ាទៅសេវា Custom Vision ដើម្បីចាត់ថ្នាក់វា។
 
 ## ចាត់ថ្នាក់រូបភាព
 
-សេវាកម្ម Custom Vision មាន REST API ដែលអ្នកអាចហៅពី Wio Terminal ដើម្បីចាត់ថ្នាក់រូបភាពបាន។ REST API នេះអាចចូលដំណើរការបានតាមការតភ្ជាប់ HTTPS - ការតភ្ជាប់ HTTP ដែលមានសុវត្ថិភាព។
+សេវា Custom Vision មាន REST API ដែលអ្នកអាចហៅពី Wio Terminal ដើម្បីចាត់ថ្នាក់រូបភាព។ REST API នេះប្រើការតភ្ជាប់ HTTPS ដែលជាការតភ្ជាប់ HTTP មានសុវត្ថិភាព។
 
-នៅពេលធ្វើប្រតិបត្តិការជាមួយចំណុចបញ្ចប់ HTTPS កូដអ្នកប្រើត្រូវតែស្នើសុំវិញ្ញាបនបត្រការបួនកូនសាធារណៈពីម៉ាស៊ីនមេដែលត្រូវបានចូលដំណើរការ ហើយប្រើវា ដើម្បីស៊ែរការចរាចរណ៍ដែលវាផ្ញើ។ អ្នកប្រេហ្ស័ររបស់អ្នកធ្វើរឿងនេះដោយស្វ័យប្រវត្តិ ប៉ុន្តែមីក្រូកុងត្រូឡឺមិនធ្វើដូចនេះទេ។ អ្នកត្រូវតែស្នើសុំវិញ្ញាបនបត្រនេះដោយដៃ ហើយប្រើវាដើម្បីបង្កើតការតភ្ជាប់ដែលមានសុវត្ថិភាពទៅកាន់ REST API។ វីញ្ញាបនបត្រទាំងនេះមិនប្ដូរទេ ដូចនេះពេលអ្នកបានវិញ្ញាបនបត្រមួយហើយ វាអាចត្រូវបានកូដរឹតបន្តិចនៅក្នុងកម្មវិធីរបស់អ្នក។
+នៅពេលធ្វើអន្តរកម្មជាមួយចំណុចបញ្ចប់ HTTPS កូដរបស់ម៉ាស៊ីនភ្ញៀវត្រូវស្នើសុំវិញ្ញាបនបត្រសោសាធារណៈពីម៉ាស៊ីនមេដែលកំពុងចូលប្រើ ហើយប្រើវិញ្ញាបនបត្រនោះដើម្បីអ៊ិនគ្រីបចរាចរណ៍ដែលវាផ្ញើ។ កម្មវិធីរុករកតាមអ៊ីនធឺណិតរបស់អ្នកធ្វើបែបនេះដោយស្វ័យប្រវត្តិ ប៉ុន្តែមីក្រូកុងត្រូល័រមិនធ្វើដូច្នោះទេ។ អ្នកត្រូវស្នើសុំវិញ្ញាបនបត្រនេះដោយដៃ ហើយប្រើវាដើម្បីបង្កើតការតភ្ជាប់សុវត្ថិភាពទៅ REST API។ វិញ្ញាបនបត្រទាំងនេះមិនផ្លាស់ប្តូរទេ ដូច្នេះនៅពេលដែលអ្នកមានវិញ្ញាបនបត្រហើយ អ្នកអាចសរសេរកូដវាដាក់ក្នុងកម្មវិធីរបស់អ្នកដោយផ្ទាល់។
 
-វិញ្ញាបនបត្រទាំងនេះរួមមានកូនសោសាធារណៈ ហើយមិនចាំបាច់ត្រូវរក្សាទុកយ៉ាងរឹងមាំទេ។ អ្នកអាចប្រើពួកវានៅក្នុងកូដប្រភពរបស់អ្នក និងចែករំលែកសាធារណៈនៅកន្លែងដូចជា GitHub។
+វិញ្ញាបនបត្រទាំងនេះមានសោសាធារណៈ ហើយមិនចាំបាច់រក្សាជាសម្ងាត់ទេ។ អ្នកអាចប្រើវានៅក្នុងកូដប្រភពរបស់អ្នក ហើយចែករំលែកវាជាសាធារណៈនៅកន្លែងដូចជា GitHub។
 
-### ភារកិច្ច - រៀបចំម៉ាស៊ីនអតិថិជន SSL
+### កិច្ចការ - រៀបចំម៉ាស៊ីនភ្ញៀវ SSL
 
-1. បើកគម្រោងកម្មវិធី `fruit-quality-detector` ប្រសិនបើវាមិនបានបើករួចទេ។
+1. បើក `fruit-quality-detector` គម្រោង app ប្រសិនបើវាមិនទាន់បើក។
 
-1. បើកឯកសារ header `config.h` ហើយបន្ថែមសម្គាល់ដូចខាងក្រោម៖
+1. បើក `config.h` ឯកសារ header ហើយបន្ថែមកូដខាងក្រោម៖
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    វា​*Microsoft Azure DigiCert Global Root G2 certificate* - វាជាវិញ្ញាបនបត្រមួយក្នុងចំណោមវិញ្ញាបនបត្រដែលបានប្រើដោយសេវាកម្ម Azure ជាច្រើនជាសកល។
+    នេះគឺជា *វិញ្ញាបនបត្រ Microsoft Azure DigiCert Global Root G2* - វាជាវិញ្ញាបនបត្រមួយក្នុងចំណោមវិញ្ញាបនបត្រដែលសេវា Azure ជាច្រើនប្រើទូទាំងពិភពលោក។
 
-    > 💁 ដើម្បីមើលថាវា​ជា​វិញ្ញាបនបត្រដែលត្រូវប្រើ ចូររត់ពាក្យបញ្ជាខាងក្រោមលើ macOS ឬ Linux។ ប្រសិនបើអ្នកប្រើ Windows អ្នកអាចដំណើរការប្រតិបត្តិនេះតាម [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > លទ្ធផលនឹងបង្ហាញចំណងជើងវិញ្ញាបនបត្រ DigiCert Global Root G2។
+    > លទ្ធផលនឹងរាយបញ្ជីវិញ្ញាបនបត្រ DigiCert Global Root G2។
 
-1. បើក `main.cpp` ហើយបន្ថែមបញ្ជាផ្ដល់ការរួមបញ្ចូលខាងក្រោម៖
+1. បើក `main.cpp` ហើយបន្ថែមសេចក្តីណែនាំ include ខាងក្រោម៖
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. នៅខាងក្រោមបញ្ជាផ្ដល់ការរួមបញ្ចូល បញ្ចាក់ឧបករណ៍ `WifiClientSecure` មួយ៖
+1. នៅខាងក្រោមសេចក្តីណែនាំ include សូមប្រកាស instance នៃ `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ថ្នាក់នេះមានកូដសម្រាប់ធ្វើការទំនាក់ទំនងជាមួយចំណុចបញ្ចប់វែបតាម HTTPS។
+    ថ្នាក់នេះមានកូដសម្រាប់ទាក់ទងជាមួយចំណុចបញ្ចប់គេហទំព័រតាមរយៈ HTTPS។
 
-1. នៅក្នុងវិធី `connectWiFi` កំណត់ WiFiClientSecure ដើម្បីប្រើវិញ្ញាបនបត្រ DigiCert Global Root G2៖
+1. នៅក្នុង `connectWiFi` method សូមកំណត់ WiFiClientSecure ឱ្យប្រើវិញ្ញាបនបត្រ DigiCert Global Root G2៖
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### ភារកិច្ច - ចាត់ថ្នាក់រូបភាព
+### កិច្ចការ - ចាត់ថ្នាក់រូបភាព
 
-1. បន្ថែមបន្ទាត់នេះជាបន្ទាត់បន្ថែមទៅបញ្ជី `lib_deps` នៅក្នុងឯកសារ `platformio.ini`៖
+1. បន្ថែមកូដខាងក្រោមជាបន្ទាត់បន្ថែមទៅក្នុង `lib_deps` បញ្ជីនៅក្នុងឯកសារ `platformio.ini` ៖
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    វានាំចូល [ArduinoJson](https://arduinojson.org), បណ្ណាល័យ JSON សម្រាប់ Arduino ហើយនឹងត្រូវប្រើសម្រាប់បកប្រែចម្លើយ JSON ពី REST API។
+    វានាំចូល [ArduinoJson](https://arduinojson.org)ដែលជាបណ្ណាល័យ JSON សម្រាប់ Arduino ហើយនឹងត្រូវប្រើដើម្បីឌិកូដការឆ្លើយតប JSON ពី REST API។
 
-1. នៅក្នុង `config.h` បន្ថែមថេរប្រភេទសម្រាប់ URL ការព្យាករណ៍ និង Key ពីសេវាកម្ម Custom Vision៖
+1. នៅក្នុង `config.h`បន្ថែមថេរសម្រាប់ URL ព្យាករណ៍ និង Key ពីសេវា Custom Vision៖
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    ជំនួស `<PREDICTION_URL>` ជាមួយ URL ការព្យាករណ៍ពី Custom Vision។ ជំនួស `<PREDICTION_KEY>` ជាមួយ key ការព្យាករណ៍។
+    ជំនួស `<PREDICTION_URL>` ដោយ URL ព្យាករណ៍ពី Custom Vision។ ជំនួស `<PREDICTION_KEY>` ដោយ prediction key។
 
-1. នៅក្នុង `main.cpp` បន្ថែមបញ្ជាផ្ដល់ការរួមបញ្ចូលសម្រាប់បណ្ណាល័យ ArduinoJson៖
+1. នៅក្នុង `main.cpp`បន្ថែមសេចក្តីណែនាំ include សម្រាប់បណ្ណាល័យ ArduinoJson៖
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. បន្ថែមមុខងារខាងក្រោមទៅ `main.cpp` ខាងលើមុខងារ `buttonPressed`។
+1. បន្ថែមមុខងារខាងក្រោមទៅក្នុង `main.cpp`នៅពីលើមុខងារ `buttonPressed` ។
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    កូដនេះចាប់ផ្តើមដោយសេចក្តីប្រកាស `HTTPClient` - ថ្នាក់ដែលមានវិធីសាស្ត្រសម្រាប់ធ្វើប្រតិបត្តិការជាមួយ REST API។ បន្ទាប់មកវាភ្ជាប់ទៅកាន់ URL ការព្យាករណ៍ដោយប្រកបដោយ WiFiClientSecure ដែលបានរៀបចំជាមួយកូនសោសាធារណៈ Azure។
+    កូដនេះចាប់ផ្តើមដោយប្រកាស `HTTPClient` - ថ្នាក់មួយដែលមាន method សម្រាប់ធ្វើអន្តរកម្មជាមួយ REST API។ បន្ទាប់មក វាភ្ជាប់ម៉ាស៊ីនភ្ញៀវទៅ URL ព្យាករណ៍ ដោយប្រើ instance `WiFiClientSecure` ដែលបានរៀបចំដោយប្រើសោសាធារណៈ Azure។
 
-    បន្ទាប់ពីភ្ជាប់ វានឹងផ្ញើក្បាល - ព័ត៌មានអំពីសំណើដែលនឹងធ្វើ ទៅប្រឆាំង REST API។ ក្បាល `Content-Type` បង្ហាញថាការហៅ API នឹងផ្ញើទិន្នន័យរំពឹងទុកជាកំប៉ុងទិន្នន័យដើម, ក្បាល `Prediction-Key` ផ្ញើ key ការព្យាករណ៍ Custom Vision។
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    បន្ទាប់មកសំណើ POST ត្រូវបានធ្វើទៅ HTTP client ដើម្បីផ្ទុកអារេ byte។ នេះនឹងមានរូបភាព JPEG ដែលបានថតពីកាមេរ៉ាពេលមុខងារនេះត្រូវបានហៅ។
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 សំណើ POST មានគោលបំណងផ្ញើទិន្នន័យ និងទទួលបានចម្លើយ។ មានប្រភេទសំណើផ្សេងទៀតដូចជា GET ដែលយកទិន្នន័យ។ សំណើ GET ត្រូវបានប្រើដោយកម្មវិធីរុករករបស់អ្នកដើម្បីផ្ទុកទំព័រវែប។
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    សំណើ POST នាំមកនូវកូដស្ថានភាពចម្លើយ។ វាត្រូវបានកំណត់យ៉ាងច្បាស់ដោយមានលេខ 200 មានន័យថា **OK** - សំណើ POST បានជោគជ័យ។
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 អ្នកអាចមើលកូដស្ថានភាពចម្លើយទាំងអស់នៅលើ [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    ប្រសិនបើពិភាក្សា 200 វានឹងអានលទ្ធផលពី HTTP client។ នេះជាចម្លើយអក្សរមកពី REST API ដោយមានលទ្ធផលនៃការព្យាករណ៍ជាឯកសារ JSON។ JSON មានរូបមន្តដូចខាងក្រោម៖
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    ផ្នែកសំខាន់នៅទីនេះគឺអារេ `predictions`។ វាមានការព្យាករណ៍ជាមួយចំណុចនីមួយៗសម្រាប់ក្តារទីមួយ ដែលមានឈ្មោះស្លាក និងប្រហែល។ ប្រហែលដែលបានបញ្ចូនត្រូវជាចំនួនទសភាគចាប់ពី 0-1 ដែល 0 មានន័យថាអាចជាប់ស្លាកបាន 0% ហើយ 1 មានន័យថាអាចជាប់ស្លាកបាន 100%។
+    ចំណុចសំខាន់នៅទីនេះគឺ `predictions` អារេ។ វាមានលទ្ធផលព្យាករណ៍ ដោយមានធាតុមួយសម្រាប់ស្លាកនីមួយៗ ដែលរួមមានឈ្មោះស្លាក និងប្រូបាប៊ីលីតេ។ ប្រូបាប៊ីលីតេដែលបានត្រឡប់មកវិញគឺជាលេខចំនួនទសភាគពី 0-1 ដែល 0 មានន័យថាមានឱកាស 0% ដែលត្រូវនឹងស្លាក ហើយ 1 មានន័យថាមានឱកាស 100%។
 
-    > 💁 កម្មវិធីចាត់ថ្នាក់រូបភាពនឹងបង្ហាញភាគរយសម្រាប់ស្លាកទាំងអស់ដែលបានប្រើ។ ស្លាកនីមួយៗនឹងមានប្រហែលថារូបភាពនោះផ្គូរផ្គងនឹងស្លាកនោះយ៉ាងណា។
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON នេះត្រូវបានបកប្រែ ហើយប្រហែលសម្រាប់ស្លាកនីមួយៗត្រូវបានផ្ញើទៅម៉ូនីទ័រស៊េរី។
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. នៅក្នុងមុខងារ `buttonPressed` ចូរជំនួសកូដដែលសន្សំព័ត៌មានទៅកាត SD ជាមួយការហៅមុខងារ `classifyImage` ឬបន្ថែមវាបន្ទាប់ពីរូបភាពត្រូវបានរក្សាទុក តែមុនពេលបង្ហាញបន្ទុកត្រូវបានលុប៖
+1. នៅក្នុងមុខងារ `buttonPressed` សូមជំនួសកូដដែលរក្សាទុកទៅ SD card ដោយការហៅទៅកាន់ `classifyImage`ឬបន្ថែមវាបន្ទាប់ពីសរសេររូបភាពរួច ប៉ុន្តែ **មុន** ពេលលុប buffer៖
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 ប្រសិនបើអ្នកជំនួសកូដដែលសន្សំព័ត៌មានទៅកាត SD អ្នកអាចសំអាតកូដរបស់អ្នកដកមុខងារ `setupSDCard` និង `saveToSDCard` ចេញ។
+    > 💁 ប្រសិនបើអ្នកជំនួសកូដដែលរក្សាទុកទៅ SD card អ្នកអាចសម្អាតកូដរបស់អ្នកដោយលុបមុខងារ `setupSDCard` និង `saveToSDCard` ចេញ។
 
-1. ផ្ទុកឡើងហើយរត់កូដរបស់អ្នក។ ធ្វើការបង្ហាញកាមេរ៉ាទៅផ្លែឈើមួយហើយចុចប៊ូតុង C។ អ្នកនឹងឃើញលទ្ធផលនៅម៉ូនីទ័រស៊េរី៖
+1. បង្ហោះ ហើយដំណើរការកូដរបស់អ្នក។ តម្រង់កាមេរ៉ាទៅផ្លែឈើខ្លះ រួចចុចប៊ូតុង C។ អ្នកនឹងឃើញលទ្ធផលនៅក្នុង serial monitor៖
 
     ```output
     Connecting to WiFi..
@@ -206,17 +206,17 @@
     unripe: 43.16%
     ```
 
-    អ្នកនឹងអាចមើលឃើញរូបភាពដែលបានថត និងតម្លៃទាំងនេះនៅផ្ទាំង **Predictions** នៅក្នុង Custom Vision។
+    អ្នកនឹងអាចមើលឃើញរូបភាពដែលបានថត និងតម្លៃទាំងនេះនៅក្នុងផ្ទាំង **ការព្យាករណ៍** នៅក្នុង Custom Vision។
 
     ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/km/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 អ្នកអាចស្វែងរកកូដនេះនៅក្នុងថត [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal)។
+> 💁 អ្នកអាចរកឃើញកូដនេះនៅក្នុងថត [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) ។
 
-😀 កម្មវិធីចាត់ថ្នាក់គុណភាពផ្លែឈើរបស់អ្នកបានជោគជ័យ!
+😀 កម្មវិធីចាត់ថ្នាក់គុណភាពផ្លែឈើរបស់អ្នកដំណើរការបានជោគជ័យ!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលដែលយើងខិតខំប្រឹងប្រែងឱ្យមានភាពត្រឹមត្រូវ សូមយល់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុស ឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមក្នុងភាសាម៉ាក់មួយគួរត្រូវបានយកទៅពិចារណាថាជាតំណរភាពបញ្ជាក់។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយមនុស្សអ្នកជំនាញត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសទេ ដែលមកពីការប្រើប្រាស់ការបកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
-# Investigate IoT project
+# Find out about one IoT project
 
-## Instructions
+## Wetin you go do
 
-Plenty big and small IoT project dey happen for di world, from smart farm to smart city, for healthcare monitoring, transport, and how people dey use public space.
+Plenty big and small IoT projects dey happen all over the world, from smart farms to smart cities, for health monitoring, transport, and public spaces.
 
-Search internet for one project wey you like, e good make e dey near where you dey live. Talk about di good side and di bad side of di project, like wetin e dey benefit, any wahala wey e dey cause and how dem dey take care of privacy.
+Search online for details about one project wey interest you, preferably one wey dey near where you live. Explain the good and bad sides of the project, like the benefits, any problems e cause, and how dem consider privacy.
 
-## Rubric
+## How dem go mark am
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Wetin dem go check | Excellent | E okay | E still need work |
 | -------- | --------- | -------- | ----------------- |
-| Explain di good side and bad side | Explain di good side and bad side of di project well well | Explain di good side and bad side small | No explain di good side or di bad side |
+| Explain the good and bad sides | You clearly explain the good and bad sides of the project | You briefly explain the good and bad sides | You no explain the good or bad sides |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

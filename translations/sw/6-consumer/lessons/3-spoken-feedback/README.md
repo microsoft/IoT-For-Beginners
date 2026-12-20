@@ -1,8 +1,8 @@
-# Weka kipima muda na toa maoni kwa sauti
+# Weka kipima muda na utoe mrejesho kwa sauti
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-23.f38483e1d4df4828.webp)
+![Muhtasari wa somo huu kwa michoro](../../../../../translated_images/sw/lesson-23.f38483e1d4df4828.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Mchoro wa muhtasari umetengenezwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
 ## Jaribio la kabla ya somo
 
@@ -10,84 +10,84 @@
 
 ## Utangulizi
 
-Wasidizi mahiri si vifaa vya mawasiliano vya njia moja. Unazungumza nao, na wanajibu:
+Visaidizi mahiri si vifaa vya mawasiliano vya upande mmoja. Unaviongelea, navyo vinajibu:
 
 "Alexa, weka kipima muda cha dakika 3"
 
 "Sawa, kipima muda chako kimewekwa kwa dakika 3"
 
-Katika masomo mawili yaliyopita ulijifunza jinsi ya kuchukua sauti na kuunda maandishi, kisha kutoa ombi la kuweka kipima muda kutoka kwa maandishi hayo. Katika somo hili utajifunza jinsi ya kuweka kipima muda kwenye kifaa cha IoT, ukijibu mtumiaji kwa maneno ya sauti yanayothibitisha kipima muda chao, na kuwaarifu kipima muda wao kinapomalizika.
+Katika masomo 2 yaliyopita, ulijifunza jinsi ya kuchukua sauti na kuibadilisha kuwa maandishi, kisha kutoa ombi la kuweka kipima muda kutoka kwenye maandishi hayo. Katika somo hili utajifunza jinsi ya kuweka kipima muda kwenye kifaa cha IoT, kumjibu mtumiaji kwa maneno yanayosemwa yanayothibitisha muda wa kipima muda chake, na kumtahadharisha muda wake unapokwisha.
 
 Katika somo hili tutashughulikia:
 
-* [Maandishi hadi sauti](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Weka kipima muda](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Badilisha maandishi kuwa sauti](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Maandishi kuwa sauti](#text-to-speech)
+* [Weka kipima muda](#set-the-timer)
+* [Badilisha maandishi kuwa sauti](#convert-text-to-speech)
 
-## Maandishi hadi sauti
+## Maandishi kuwa sauti
 
-Maandishi hadi sauti, kama jina linavyopendekeza, ni mchakato wa kubadilisha maandishi kuwa sauti inayojumuisha maneno yaliyosemwa. Kanuni ya msingi ni kuvunja maneno katika maandishi kuwa sauti zake za kimsingi (zinazojulikana kama fonimu), na kushona pamoja sauti za fonimu hizo, ama kwa kutumia sauti zilizorekodiwa awali au sauti zinazozalishwa na mifano ya AI.
+Maandishi kuwa sauti, kama jina linavyodokeza, ni mchakato wa kubadilisha maandishi kuwa sauti iliyo na maneno hayo yakitamkwa. Kanuni ya msingi ni kuyagawa maneno katika maandishi kuwa sauti zake zinazoyaunda (zinazojulikana kama fonimu), kisha kuunganisha sauti za fonimu hizo, ama kwa kutumia sauti zilizorekodiwa awali au sauti zilizozalishwa na miundo ya AI.
 
-![Hatua tatu za mifumo ya kawaida ya maandishi hadi sauti](../../../../../translated_images/sw/tts-overview.193843cf3f5ee09f.webp)
+![Hatua tatu za mifumo ya kawaida ya kubadilisha maandishi kuwa sauti](../../../../../translated_images/sw/tts-overview.193843cf3f5ee09f.webp)
 
-Mifumo ya maandishi hadi sauti kwa kawaida ina hatua 3:
+Mifumo ya kubadilisha maandishi kuwa sauti kwa kawaida huwa na hatua 3:
 
 * Uchambuzi wa maandishi
-* Uchambuzi wa kiisimu
-* Uzalishaji wa mawimbi ya sauti
+* Uchambuzi wa lugha
+* Uzalishaji wa umbo la mawimbi
 
 ### Uchambuzi wa maandishi
 
-Uchambuzi wa maandishi unahusisha kuchukua maandishi yaliyotolewa, na kuyabadilisha kuwa maneno yanayoweza kutumika kuzalisha sauti. Kwa mfano, ukibadilisha "Hello world", hakuna uchambuzi wa maandishi unaohitajika, maneno hayo mawili yanaweza kubadilishwa kuwa sauti moja kwa moja. Ikiwa una "1234" hata hivyo, basi hii inaweza kuhitaji kubadilishwa kuwa maneno "Elfu moja mia mbili thelathini na nne" au "Moja, mbili, tatu, nne" kulingana na muktadha. Kwa "Nina maapulo 1234", basi itakuwa "Elfu moja mia mbili thelathini na nne", lakini kwa "Mtoto alihesabu 1234" basi itakuwa "Moja, mbili, tatu, nne".
+Uchambuzi wa maandishi huhusisha kuchukua maandishi yaliyotolewa na kuyabadilisha kuwa maneno yanayoweza kutumiwa kuzalisha matamshi. Kwa mfano, ukibadilisha "Hello world", hakuna uchambuzi wa maandishi unaohitajika; maneno hayo mawili yanaweza kubadilishwa kuwa matamshi. Hata hivyo, ukiwa na "1234", huenda yakahitaji kubadilishwa kuwa maneno "Elfu moja, mia mbili na thelathini na nne" au "Moja, mbili, tatu, nne", kutegemea muktadha. Kwa "Nina tufaha 1234", yangekuwa "Elfu moja, mia mbili na thelathini na nne", lakini kwa "Mtoto alihesabu 1234", yangekuwa "Moja, mbili, tatu, nne".
 
-Maneno yanayoundwa hutofautiana si tu kwa lugha, bali pia kwa eneo la lugha hiyo. Kwa mfano, katika Kiingereza cha Marekani, 120 itakuwa "One hundred twenty", katika Kiingereza cha Uingereza itakuwa "One hundred and twenty", na matumizi ya "and" baada ya mamia.
+Maneno yanayoundwa hutofautiana si kwa lugha pekee, bali pia kwa eneo la lugha hiyo. Kwa mfano, katika Kiingereza cha Marekani, 120 ni "Mia moja na ishirini", ilhali katika Kiingereza cha Uingereza ni "Mia moja na ishirini", huku neno "and" likitumika baada ya mamia.
 
-✅ Mifano mingine inayohitaji uchambuzi wa maandishi ni pamoja na "in" kama kifupi cha inchi, na "st" kama kifupi cha mtakatifu au mtaa. Je, unaweza kufikiria mifano mingine katika lugha yako ya maneno ambayo ni yenye utata bila muktadha?
+✅ Mifano mingine inayohitaji uchambuzi wa maandishi ni pamoja na "in" kama kifupisho cha inch, na "st" kama kifupisho cha saint na street. Je, unaweza kufikiria mifano mingine ya maneno katika lugha yako ambayo yana utata bila muktadha?
 
-Baada ya maneno kufafanuliwa, yanatumwa kwa uchambuzi wa kiisimu.
+Maneno yakishabainishwa, hutumwa kwa uchambuzi wa lugha.
 
-### Uchambuzi wa kiisimu
+### Uchambuzi wa lugha
 
-Uchambuzi wa kiisimu huvunja maneno kuwa fonimu. Fonimu hazitegemei tu herufi zinazotumika, bali pia herufi nyingine katika neno. Kwa mfano, katika Kiingereza sauti ya 'a' katika 'car' na 'care' ni tofauti. Lugha ya Kiingereza ina fonimu 44 tofauti kwa herufi 26 za alfabeti, baadhi zikishirikiwa na herufi tofauti, kama fonimu ile ile inayotumika mwanzoni mwa 'circle' na 'serpent'.
+Uchambuzi wa lugha hugawa maneno kuwa fonimu. Fonimu hazitegemei herufi zilizotumiwa pekee, bali pia herufi nyingine zilizomo kwenye neno. Kwa mfano, katika Kiingereza sauti ya 'a' katika 'car' ni tofauti na ile ya 'care'. Lugha ya Kiingereza ina fonimu 44 tofauti kwa herufi 26 za alfabeti; baadhi hutumiwa na herufi tofauti, kama fonimu ileile inayotumika mwanzoni mwa 'circle' na 'serpent'.
 
 ✅ Fanya utafiti: Fonimu za lugha yako ni zipi?
 
-Baada ya maneno kubadilishwa kuwa fonimu, fonimu hizi zinahitaji data ya ziada kusaidia intonasheni, kurekebisha toni au muda kulingana na muktadha. Mfano mmoja ni katika Kiingereza, kuongeza sauti kunaweza kutumika kubadilisha sentensi kuwa swali, ambapo sauti ya juu kwa neno la mwisho inaashiria swali.
+Maneno yakishabadilishwa kuwa fonimu, fonimu hizo zinahitaji data ya ziada ili kusaidia kiimbo, kwa kurekebisha toni au muda kulingana na muktadha. Kwa mfano, katika Kiingereza, kupandisha sauti kunaweza kutumiwa kubadilisha sentensi kuwa swali; kupandisha sauti kwenye neno la mwisho huashiria swali.
 
-Kwa mfano - sentensi "You have an apple" ni taarifa inayosema una tofaa. Ikiwa sauti inapanda mwishoni, ikiongezeka kwa neno "apple", inakuwa swali "You have an apple?", ikiuliza kama una tofaa. Uchambuzi wa kiisimu unahitaji kutumia alama ya swali mwishoni kuamua kuongeza sauti.
+Kwa mfano, sentensi "You have an apple" ni kauli inayosema kwamba una tufaha. Toni ikipanda mwishoni, hasa kwenye neno apple, sentensi inakuwa swali "You have an apple?", ikiuliza kama una tufaha. Uchambuzi wa lugha huhitaji kutumia alama ya swali mwishoni ili kuamua kupandisha toni.
 
-Baada ya fonimu kuzalishwa, zinaweza kutumwa kwa uzalishaji wa mawimbi ya sauti ili kutoa sauti ya mwisho.
+Fonimu zikishazalishwa, zinaweza kutumwa kwa hatua ya uzalishaji wa umbo la mawimbi ili kutoa sauti.
 
-### Uzalishaji wa mawimbi ya sauti
+### Uzalishaji wa umbo la mawimbi
 
-Mifumo ya kwanza ya kielektroniki ya maandishi hadi sauti ilitumia rekodi za sauti moja kwa kila fonimu, na kusababisha sauti za kimonotoni, kama roboti. Uchambuzi wa kiisimu ungezalisha fonimu, hizi zingepakiwa kutoka kwenye hifadhidata ya sauti na kushonwa pamoja kutengeneza sauti.
+Mifumo ya kwanza ya kielektroniki ya kubadilisha maandishi kuwa sauti ilitumia rekodi moja ya sauti kwa kila fonimu, na hivyo kutoa sauti za roboti zenye monotoni kubwa. Uchambuzi wa lugha ulizalisha fonimu, ambazo zilichukuliwa kutoka kwenye hifadhidata ya sauti na kuunganishwa ili kutengeneza sauti.
 
-✅ Fanya utafiti: Tafuta rekodi za sauti kutoka kwa mifumo ya awali ya usanisi wa sauti. Linganisha na usanisi wa sauti wa kisasa, kama ule unaotumika kwa wasaidizi mahiri.
+✅ Fanya utafiti: Tafuta rekodi za sauti kutoka kwa mifumo ya awali ya usanisi wa matamshi. Zilinganishe na usanisi wa kisasa wa matamshi, kama ule unaotumiwa na visaidizi mahiri.
 
-Uzalishaji wa mawimbi ya kisasa zaidi hutumia mifano ya ML iliyojengwa kwa kujifunza kwa kina (mitandao mikubwa ya neva inayofanya kazi kwa njia sawa na neva za ubongo) kuzalisha sauti za asili zaidi ambazo zinaweza kuwa tofauti na za binadamu.
+Uzalishaji wa kisasa zaidi wa umbo la mawimbi hutumia miundo ya ML iliyoundwa kwa kutumia ujifunzaji wa kina (mitandao mikubwa sana ya neva inayofanya kazi kwa njia inayofanana na niuroni za ubongo) ili kutoa sauti za kawaida zaidi ambazo haziwezi kutofautishwa na sauti za binadamu.
 
-> 💁 Baadhi ya mifano hii ya ML inaweza kufundishwa upya kwa kutumia kujifunza kwa uhamisho ili kufanana na sauti za watu halisi. Hii inamaanisha kutumia sauti kama mfumo wa usalama, jambo ambalo benki zinajaribu zaidi, si wazo zuri tena kwani mtu yeyote aliye na rekodi ya dakika chache ya sauti yako anaweza kukufananisha.
+> 💁 Baadhi ya miundo hii ya ML inaweza kufunzwa upya kwa kutumia ujifunzaji wa uhamishaji ili isikike kama watu halisi. Hii inamaanisha kuwa kutumia sauti kama mfumo wa usalama, jambo ambalo benki zinazidi kujaribu kufanya, si wazo zuri tena, kwa kuwa mtu yeyote aliye na rekodi ya sauti yako ya dakika chache anaweza kujifanya wewe.
 
-Mifano hii mikubwa ya ML inafundishwa kuunganisha hatua zote tatu kuwa usanisi wa sauti wa mwisho hadi mwisho.
+Miundo hii mikubwa ya ML inafunzwa ili kuunganisha hatua zote tatu katika visanisi vya matamshi vinavyofanya kazi kuanzia mwanzo hadi mwisho.
 
 ## Weka kipima muda
 
-Ili kuweka kipima muda, kifaa chako cha IoT kinahitaji kupiga endpoint ya REST uliyounda kwa kutumia msimbo wa serverless, kisha kutumia idadi ya sekunde inayopatikana kuweka kipima muda.
+Ili kuweka kipima muda, kifaa chako cha IoT kinahitaji kuita sehemu ya mwisho ya REST uliyounda kwa kutumia msimbo usiohitaji seva, kisha kutumia idadi ya sekunde inayopatikana kuweka kipima muda.
 
-### Kazi - piga kazi ya serverless kupata muda wa kipima muda
+### Kazi - ita kitendakazi kisichohitaji seva ili kupata muda wa kipima muda
 
-Fuata mwongozo husika kupiga endpoint ya REST kutoka kwa kifaa chako cha IoT na kuweka kipima muda kwa muda unaohitajika:
+Fuata mwongozo unaofaa wa kuita sehemu ya mwisho ya REST kutoka kwenye kifaa chako cha IoT na kuweka kipima muda kwa muda unaohitajika:
 
 * [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa cha IoT cha Virtual](single-board-computer-set-timer.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi/Kifaa pepe cha IoT](single-board-computer-set-timer.md)
 
 ## Badilisha maandishi kuwa sauti
 
-Huduma ile ile ya sauti uliyotumia kubadilisha sauti kuwa maandishi inaweza kutumika kubadilisha maandishi kuwa sauti, na hii inaweza kuchezwa kupitia spika kwenye kifaa chako cha IoT. Maandishi ya kubadilisha yanatumwa kwa huduma ya sauti, pamoja na aina ya sauti inayohitajika (kama kiwango cha sampuli), na data ya binary inayojumuisha sauti inarudishwa.
+Huduma ileile ya sauti uliyotumia kubadilisha sauti kuwa maandishi inaweza kutumika kubadilisha maandishi kuwa sauti, kisha sauti hiyo inaweza kuchezwa kupitia spika kwenye kifaa chako cha IoT. Maandishi yatakayobadilishwa hutumwa kwenye huduma ya sauti pamoja na aina ya sauti inayohitajika (kama vile kiwango cha sampuli), na data ya mfumo wa jozi iliyo na sauti hurejeshwa.
 
-Unapotuma ombi hili, unalituma kwa kutumia *Speech Synthesis Markup Language* (SSML), lugha ya alama inayotegemea XML kwa matumizi ya usanisi wa sauti. Hii haifafanui tu maandishi ya kubadilisha, bali pia lugha ya maandishi, sauti ya kutumia, na inaweza hata kutumika kufafanua kasi, sauti, na toni kwa baadhi au maneno yote katika maandishi.
+Unapotuma ombi hili, unalituma kwa kutumia *Lugha ya Alama ya Usanisi wa Matamshi* (SSML), lugha ya alama inayotegemea XML kwa programu za usanisi wa matamshi. Hufafanua si maandishi yatakayobadilishwa pekee, bali pia lugha ya maandishi na sauti itakayotumiwa; inaweza hata kutumiwa kufafanua kasi, sauti kubwa, na toni ya baadhi au maneno yote kwenye maandishi.
 
-Kwa mfano, SSML hii inafafanua ombi la kubadilisha maandishi "Your 3 minute 5 second time has been set" kuwa sauti kwa kutumia sauti ya Kiingereza cha Uingereza inayoitwa `en-GB-MiaNeural`
+Kwa mfano, SSML hii inafafanua ombi la kubadilisha maandishi "Your 3 minute 5 second time has been set" kuwa matamshi kwa kutumia sauti ya Kiingereza cha Uingereza inayoitwa `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,21 +97,21 @@ Kwa mfano, SSML hii inafafanua ombi la kubadilisha maandishi "Your 3 minute 5 se
 </speak>
 ```
 
-> 💁 Mifumo mingi ya maandishi hadi sauti ina sauti nyingi kwa lugha tofauti, zikiwa na lafudhi husika kama sauti ya Kiingereza cha Uingereza yenye lafudhi ya Kiingereza na sauti ya Kiingereza cha New Zealand yenye lafudhi ya New Zealand.
+> 💁 Mifumo mingi ya kubadilisha maandishi kuwa sauti ina sauti nyingi kwa lugha tofauti, zikiwa na lafudhi zinazofaa kama sauti ya Kiingereza cha Uingereza yenye lafudhi ya Kiingereza na sauti ya Kiingereza cha New Zealand yenye lafudhi ya New Zealand.
 
 ### Kazi - badilisha maandishi kuwa sauti
 
-Fanya kazi kupitia mwongozo husika kubadilisha maandishi kuwa sauti kwa kutumia kifaa chako cha IoT:
+Fuata mwongozo unaofaa ili kubadilisha maandishi kuwa sauti kwa kutumia kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-text-to-speech.md)
-* [Kompyuta ya bodi moja - Kifaa cha Virtual](virtual-device-text-to-speech.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi](pi-text-to-speech.md)
+* [Kompyuta ya ubao mmoja - Kifaa pepe](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Changamoto
 
-SSML ina njia za kubadilisha jinsi maneno yanavyosemwa, kama kuongeza mkazo kwa maneno fulani, kuongeza mapumziko, au kubadilisha toni. Jaribu baadhi ya haya, ukituma SSML tofauti kutoka kwa kifaa chako cha IoT na kulinganisha matokeo. Unaweza kusoma zaidi kuhusu SSML, ikiwa ni pamoja na jinsi ya kubadilisha jinsi maneno yanavyosemwa katika [maelezo ya Speech Synthesis Markup Language (SSML) Toleo la 1.1 kutoka kwa World Wide Web consortium](https://www.w3.org/TR/speech-synthesis11/).
+SSML ina njia za kubadilisha jinsi maneno yanavyotamkwa, kama vile kusisitiza maneno fulani, kuongeza mapumziko, au kubadilisha toni. Jaribu baadhi ya njia hizi kwa kutuma SSML tofauti kutoka kwenye kifaa chako cha IoT na kulinganisha matokeo. Unaweza kusoma zaidi kuhusu SSML, ikiwemo jinsi ya kubadilisha namna maneno yanavyotamkwa, katika [Lugha ya Alama ya Usanisi wa Matamshi (SSML) toleo la 1.1 la vipimo kutoka kwa muungano wa World Wide Web](https://www.w3.org/TR/speech-synthesis11/).
 
 ## Jaribio la baada ya somo
 
@@ -119,15 +119,17 @@ SSML ina njia za kubadilisha jinsi maneno yanavyosemwa, kama kuongeza mkazo kwa 
 
 ## Mapitio na Kujisomea
 
-* Soma zaidi kuhusu usanisi wa sauti kwenye [ukurasa wa usanisi wa sauti kwenye Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)
-* Soma zaidi kuhusu njia ambazo wahalifu wanatumia usanisi wa sauti kuiba kwenye [hadithi ya sauti bandia 'zinavyosaidia wahalifu wa mtandao kuiba pesa' kwenye BBC news](https://www.bbc.com/news/technology-48908736)
-* Jifunze zaidi kuhusu hatari kwa waigizaji wa sauti kutoka kwa matoleo yaliyosanifiwa ya sauti zao katika [makala ya jinsi AI inavyowaumiza waigizaji wa sauti kwenye Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Soma zaidi kuhusu usanisi wa matamshi kwenye [ukurasa wa usanisi wa matamshi wa Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)
+* Soma zaidi kuhusu jinsi wahalifu wanavyotumia usanisi wa matamshi kuiba kwenye [habari ya BBC kuhusu sauti bandia zinazosaidia wahalifu wa mtandaoni kuiba pesa](https://www.bbc.com/news/technology-48908736)
+* Jifunze zaidi kuhusu hatari zinazowakabili waigizaji wa sauti kutokana na matoleo sanisi ya sauti zao katika [makala ya Vice kuhusu jinsi kesi hii ya TikTok inavyoonyesha namna AI inavyowaonea waigizaji wa sauti](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
-## Kazi
+## Kazi ya nyumbani
 
-[Futa kipima muda](assignment.md)
+[Ghairi kipima muda](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

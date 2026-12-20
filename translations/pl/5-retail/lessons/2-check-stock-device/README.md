@@ -1,180 +1,184 @@
-# Sprawdź zapasy za pomocą urządzenia IoT
+# Sprawdzanie zapasów za pomocą urządzenia IoT
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-20.0211df9551a8abb3.webp)
+![Ilustrowany przegląd tej lekcji](../../../../../translated_images/pl/lesson-20.0211df9551a8abb3.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Ilustracja: [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-## Quiz przed wykładem
+## Test przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Test przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Wprowadzenie
 
-W poprzedniej lekcji dowiedziałeś się o różnych zastosowaniach detekcji obiektów w handlu detalicznym. Nauczyłeś się również, jak trenować detektor obiektów do identyfikacji zapasów. W tej lekcji dowiesz się, jak używać swojego detektora obiektów z urządzenia IoT do liczenia zapasów.
+W poprzedniej lekcji poznano różne zastosowania wykrywania obiektów w handlu detalicznym. Dowiedziano się również, jak trenować detektor obiektów do identyfikowania zapasów. W tej lekcji dowiesz się, jak używać detektora obiektów na urządzeniu IoT do liczenia zapasów.
 
 W tej lekcji omówimy:
 
-* [Liczenie zapasów](../../../../../5-retail/lessons/2-check-stock-device)
-* [Wywołanie detektora obiektów z urządzenia IoT](../../../../../5-retail/lessons/2-check-stock-device)
-* [Ramki ograniczające](../../../../../5-retail/lessons/2-check-stock-device)
-* [Ponowne trenowanie modelu](../../../../../5-retail/lessons/2-check-stock-device)
-* [Liczenie zapasów](../../../../../5-retail/lessons/2-check-stock-device)
+* [Liczenie zapasów](#stock-counting)
+* [Wywoływanie detektora obiektów z urządzenia IoT](#call-your-object-detector-from-your-iot-device)
+* [Ramki ograniczające](#bounding-boxes)
+* [Ponowne trenowanie modelu](#retrain-the-model)
+* [Liczenie zapasów](#count-stock)
 
-> 🗑 To jest ostatnia lekcja w tym projekcie, więc po jej ukończeniu oraz wykonaniu zadania, nie zapomnij posprzątać swoje usługi w chmurze. Będziesz potrzebować tych usług do ukończenia zadania, więc upewnij się, że najpierw je wykonasz.
+> 🗑 To ostatnia lekcja w tym projekcie. Po jej ukończeniu i wykonaniu zadania nie zapomnij wyczyścić usług w chmurze. Usługi będą potrzebne do wykonania zadania, więc najpierw je ukończ.
 >
-> Jeśli potrzebujesz instrukcji, zapoznaj się z [przewodnikiem czyszczenia projektu](../../../clean-up.md).
+> W razie potrzeby zapoznaj się z [przewodnikiem dotyczącym czyszczenia projektu](../../../clean-up.md) zawierającym instrukcje, jak to zrobić.
 
 ## Liczenie zapasów
 
-Detektory obiektów mogą być używane do sprawdzania zapasów, zarówno do ich liczenia, jak i upewniania się, że znajdują się tam, gdzie powinny. Urządzenia IoT z kamerami mogą być rozmieszczone w całym sklepie, aby monitorować zapasy, zaczynając od miejsc, gdzie uzupełnianie towarów jest szczególnie ważne, takich jak obszary z niewielką ilością produktów o wysokiej wartości.
+Detektorów obiektów można używać do sprawdzania zapasów, zarówno do ich liczenia, jak i upewniania się, że znajdują się we właściwym miejscu. Urządzenia IoT z kamerami można rozmieścić w całym sklepie, aby monitorować zapasy, zaczynając od miejsc, w których uzupełnianie towarów jest szczególnie ważne, takich jak obszary z niewielką liczbą drogich produktów.
 
-Na przykład, jeśli kamera skierowana jest na półki, które mogą pomieścić 8 puszek koncentratu pomidorowego, a detektor obiektów wykrywa tylko 7 puszek, oznacza to, że jedna brakuje i należy ją uzupełnić.
+Na przykład jeśli kamera jest skierowana na zestaw półek, na których mieści się 8 puszek koncentratu pomidorowego, a detektor obiektów wykryje tylko 7 puszek, oznacza to, że jednej brakuje i trzeba uzupełnić zapas.
 
-![7 puszek koncentratu pomidorowego na półce, 4 na górnym rzędzie, 3 na dolnym](../../../../../translated_images/pl/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 puszek koncentratu pomidorowego na półce: 4 w górnym rzędzie i 3 poniżej](../../../../../translated_images/pl/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Na powyższym obrazku detektor obiektów wykrył 7 puszek koncentratu pomidorowego na półce, która może pomieścić 8 puszek. Urządzenie IoT może nie tylko wysłać powiadomienie o konieczności uzupełnienia zapasów, ale także wskazać lokalizację brakującego produktu, co jest istotne, jeśli używasz robotów do uzupełniania półek.
+Na powyższym obrazie detektor obiektów wykrył 7 puszek koncentratu pomidorowego na półce, na której mieści się 8 puszek. Urządzenie IoT może nie tylko wysłać powiadomienie o konieczności uzupełnienia zapasów, ale także wskazać lokalizację brakującego produktu. To ważna informacja, jeśli do uzupełniania półek używasz robotów.
 
-> 💁 W zależności od sklepu i popularności produktu, uzupełnianie zapasów prawdopodobnie nie nastąpi, jeśli brakuje tylko jednej puszki. Musisz zbudować algorytm, który określi, kiedy należy uzupełnić zapasy, biorąc pod uwagę produkt, klientów i inne kryteria.
+> 💁 W zależności od sklepu i popularności produktu uzupełnianie zapasów prawdopodobnie nie nastąpiłoby, gdyby brakowała tylko 1 puszka. Trzeba zbudować algorytm określający, kiedy uzupełniać zapasy, na podstawie oferowanych produktów, klientów i innych kryteriów.
 
-✅ W jakich innych scenariuszach można połączyć detekcję obiektów z robotami?
+✅ W jakich innych sytuacjach można połączyć wykrywanie obiektów z robotami?
 
-Czasami na półkach może znajdować się niewłaściwy towar. Może to być wynikiem błędu ludzkiego podczas uzupełniania zapasów lub decyzji klientów o zmianie zdania i odłożeniu produktu w pierwsze dostępne miejsce. W przypadku produktów trwałych, takich jak konserwy, jest to irytujące. Jeśli jednak chodzi o produkty nietrwałe, takie jak mrożonki lub produkty chłodzone, może to oznaczać, że produkt nie nadaje się już do sprzedaży, ponieważ trudno określić, jak długo był poza zamrażarką.
+Czasami na półkach może znaleźć się niewłaściwy produkt. Przyczyną może być błąd człowieka podczas uzupełniania zapasów albo zmiana decyzji przez klienta, który odkłada produkt w pierwsze wolne miejsce. W przypadku produktów niepsujących się, takich jak żywność w puszkach, jest to niedogodność. Jeśli jednak chodzi o produkt łatwo psujący się, taki jak mrożonka lub produkt chłodzony, może to oznaczać, że nie będzie można go już sprzedać, ponieważ ustalenie, jak długo znajdował się poza zamrażarką, może być niemożliwe.
 
-Detekcja obiektów może być używana do wykrywania nieoczekiwanych produktów, ponownie informując człowieka lub robota o konieczności ich zwrócenia na właściwe miejsce.
+Wykrywanie obiektów można wykorzystać do wykrywania nieoczekiwanych produktów i powiadamiania człowieka lub robota, aby jak najszybciej odłożył produkt na miejsce.
 
-![Niepasująca puszka kukurydzy na półce z koncentratem pomidorowym](../../../../../translated_images/pl/stock-rogue-corn.be1f3ada8c457854.webp)
+![Puszka kukurydzy mini na półce z koncentratem pomidorowym](../../../../../translated_images/pl/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Na powyższym obrazku puszka kukurydzy została umieszczona na półce obok koncentratu pomidorowego. Detektor obiektów wykrył to, umożliwiając urządzeniu IoT powiadomienie człowieka lub robota o konieczności zwrócenia puszki na właściwe miejsce.
+Na powyższym obrazie puszka kukurydzy mini została umieszczona na półce obok koncentratu pomidorowego. Detektor obiektów ją wykrył, dzięki czemu urządzenie IoT może powiadomić człowieka lub robota, aby odłożył puszkę na właściwe miejsce.
 
-## Wywołanie detektora obiektów z urządzenia IoT
+## Wywoływanie detektora obiektów z urządzenia IoT
 
-Detektor obiektów, który trenowałeś w poprzedniej lekcji, może być wywoływany z urządzenia IoT.
+Detektor obiektów wytrenowany w poprzedniej lekcji można wywołać z urządzenia IoT.
 
-### Zadanie - opublikuj iterację swojego detektora obiektów
+### Zadanie — opublikowanie iteracji detektora obiektów
 
-Iteracje są publikowane z portalu Custom Vision.
+Iteracje publikuje się w portalu Custom Vision.
 
-1. Uruchom portal Custom Vision na [CustomVision.ai](https://customvision.ai) i zaloguj się, jeśli nie masz go już otwartego. Następnie otwórz swój projekt `stock-detector`.
+1. Otwórz portal Custom Vision pod adresem [CustomVision.ai](https://customvision.ai) i zaloguj się, jeśli nie jest jeszcze otwarty. Następnie otwórz `stock-detector` projekt.
 
-1. Wybierz zakładkę **Performance** z opcji u góry.
+1. Wybierz kartę **Wydajność** z opcji u góry
 
-1. Wybierz najnowszą iterację z listy *Iterations* po lewej stronie.
+1. Wybierz najnowszą iterację z listy *Iteracje* z boku
 
-1. Kliknij przycisk **Publish** dla tej iteracji.
+1. Wybierz przycisk **Opublikuj** dla tej iteracji
 
-    ![Przycisk publikacji](../../../../../translated_images/pl/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Przycisk publikowania](../../../../../translated_images/pl/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. W oknie dialogowym *Publish Model* ustaw *Prediction resource* na zasób `stock-detector-prediction`, który utworzyłeś w poprzedniej lekcji. Pozostaw nazwę jako `Iteration2` i kliknij przycisk **Publish**.
+1. W oknie dialogowym *Publikowanie modelu* ustaw *zasób przewidywania* na `stock-detector-prediction` zasób utworzony w poprzedniej lekcji. Pozostaw nazwę bez zmian `Iteration2`, a następnie wybierz przycisk **Opublikuj** .
 
-1. Po opublikowaniu kliknij przycisk **Prediction URL**. Wyświetli to szczegóły dotyczące API predykcji, które będą potrzebne do wywołania modelu z urządzenia IoT. Dolna sekcja jest oznaczona *If you have an image file* i to są szczegóły, których potrzebujesz. Skopiuj wyświetlony URL, który będzie wyglądał mniej więcej tak:
+1. Po opublikowaniu wybierz przycisk **Adres URL przewidywania** . Zostaną wyświetlone szczegóły interfejsu API przewidywania, które będą potrzebne do wywołania modelu z urządzenia IoT. Dolna sekcja jest oznaczona etykietą *Jeśli masz plik obrazu*, i właśnie tych informacji potrzebujesz. Skopiuj wyświetlony adres URL, który będzie wyglądać mniej więcej tak:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Gdzie `<location>` to lokalizacja użyta podczas tworzenia zasobu Custom Vision, a `<id>` to długi identyfikator składający się z liter i cyfr.
+    Gdzie `<location>` to lokalizacja użyta podczas tworzenia zasobu Custom Vision, a `<id>` to długi identyfikator złożony z liter i cyfr.
 
-    Skopiuj również wartość *Prediction-Key*. Jest to klucz zabezpieczający, który musisz przekazać podczas wywoływania modelu. Tylko aplikacje, które przekazują ten klucz, mogą korzystać z modelu, inne aplikacje zostaną odrzucone.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Okno dialogowe API predykcji pokazujące URL i klucz](../../../../../translated_images/pl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/pl/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Gdy nowa iteracja zostanie opublikowana, będzie miała inną nazwę. Jak myślisz, jak zmienić iterację używaną przez urządzenie IoT?
+✅ Każda nowa opublikowana iteracja będzie miała inną nazwę. Jak można zmienić iterację używaną przez urządzenie IoT?
 
-### Zadanie - wywołaj detektor obiektów z urządzenia IoT
+### Zadanie — wywołanie detektora obiektów z urządzenia IoT
 
-Skorzystaj z odpowiedniego przewodnika poniżej, aby użyć detektora obiektów z urządzenia IoT:
+Skorzystaj z odpowiedniego przewodnika poniżej, aby używać detektora obiektów z urządzenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Komputer jednopłytkowy - Raspberry Pi/Wirtualne urządzenie](single-board-computer-object-detector.md)
+* [Arduino — Wio Terminal](wio-terminal-object-detector.md)
+* [Komputer jednopłytkowy — Raspberry Pi/Urządzenie wirtualne](single-board-computer-object-detector.md)
 
 ## Ramki ograniczające
 
-Kiedy używasz detektora obiektów, otrzymujesz nie tylko wykryte obiekty z ich etykietami i prawdopodobieństwami, ale także ramki ograniczające dla obiektów. Określają one, gdzie detektor obiektów wykrył obiekt z danym prawdopodobieństwem.
+Podczas korzystania z detektora obiektów otrzymujesz nie tylko wykryte obiekty wraz z ich tagami i prawdopodobieństwami, ale także ramki ograniczające tych obiektów. Określają one, gdzie detektor obiektów wykrył obiekt z podanym prawdopodobieństwem.
 
-> 💁 Ramka ograniczająca to prostokąt, który definiuje obszar zawierający wykryty obiekt, granice dla obiektu.
+> 💁 Ramka ograniczająca to pole wyznaczające obszar zawierający wykryty obiekt, czyli jego granice.
 
-Wyniki predykcji w zakładce **Predictions** w Custom Vision mają ramki ograniczające narysowane na obrazie przesłanym do predykcji.
+Wyniki przewidywania wyświetlane na karcie **Przewidywania** w usłudze Custom Vision zawierają ramki ograniczające narysowane na obrazie przesłanym do przewidywania.
 
-![4 puszki koncentratu pomidorowego na półce z predykcjami dla 4 wykryć: 35.8%, 33.5%, 25.7% i 16.6%](../../../../../translated_images/pl/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 puszki koncentratu pomidorowego na półce z przewidywaniami dla 4 wykryć: 35,8%, 33,5%, 25,7% i 16,6%](../../../../../translated_images/pl/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Na powyższym obrazku wykryto 4 puszki koncentratu pomidorowego. W wynikach nałożono czerwony kwadrat na każdy obiekt wykryty na obrazie, wskazując ramkę ograniczającą dla obrazu.
+Na powyższym obrazie wykryto 4 puszki koncentratu pomidorowego. W wynikach wokół każdego wykrytego obiektu na obrazie nałożono czerwony kwadrat, który wskazuje jego ramkę ograniczającą.
 
-✅ Otwórz predykcje w Custom Vision i sprawdź ramki ograniczające.
+✅ Otwórz przewidywania w usłudze Custom Vision i sprawdź ramki ograniczające.
 
-Ramki ograniczające są definiowane za pomocą 4 wartości - top, left, height i width. Wartości te są w skali od 0 do 1, reprezentując pozycje jako procent rozmiaru obrazu. Punkt początkowy (pozycja 0,0) znajduje się w lewym górnym rogu obrazu, więc wartość top to odległość od góry, a dolna granica ramki ograniczającej to wartość top plus height.
+Ramki ograniczające opisuje się 4 wartościami: górą, lewą krawędzią, wysokością i szerokością. Wartości te mieszczą się w zakresie 0–1 i określają położenie jako procent rozmiaru obrazu. Początek układu współrzędnych (pozycja 0,0) znajduje się w lewym górnym rogu obrazu, więc wartość „góra” oznacza odległość od jego górnej krawędzi, a dolna krawędź ramki ograniczającej znajduje się w odległości równej wartości „góra” plus wysokość.
 
 ![Ramka ograniczająca wokół puszki koncentratu pomidorowego](../../../../../translated_images/pl/bounding-box.1420a7ea0d3d15f7.webp)
 
-Powyższy obrazek ma szerokość 600 pikseli i wysokość 800 pikseli. Ramka ograniczająca zaczyna się 320 pikseli w dół, co daje współrzędną top równą 0.4 (800 x 0.4 = 320). Od lewej ramka zaczyna się 240 pikseli w prawo, co daje współrzędną left równą 0.4 (600 x 0.4 = 240). Wysokość ramki wynosi 240 pikseli, co daje wartość height równą 0.3 (800 x 0.3 = 240). Szerokość ramki wynosi 120 pikseli, co daje wartość width równą 0.2 (600 x 0.2 = 120).
+Powyższy obraz ma 600 pikseli szerokości i 800 pikseli wysokości. Ramka ograniczająca zaczyna się 320 pikseli od góry, co daje współrzędną górnej krawędzi równą 0,4 (800 × 0,4 = 320). Od lewej strony ramka ograniczająca zaczyna się w odległości 240 pikseli, co daje współrzędną lewej krawędzi równą 0,4 (600 × 0,4 = 240). Wysokość ramki ograniczającej wynosi 240 pikseli, co daje wartość wysokości równą 0,3 (800 × 0,3 = 240). Szerokość ramki ograniczającej wynosi 120 pikseli, co daje wartość szerokości równą 0,2 (600 × 0,2 = 120).
 
 | Współrzędna | Wartość |
-| ----------- | ------: |
-| Top         | 0.4     |
-| Left        | 0.4     |
-| Height      | 0.3     |
-| Width       | 0.2     |
+| ---------- | ----: |
+| Góra        | 0.4   |
+| Lewa krawędź       | 0.4   |
+| Wysokość     | 0.3   |
+| Szerokość      | 0.2   |
 
-Używanie wartości procentowych od 0 do 1 oznacza, że niezależnie od rozmiaru obrazu, ramka ograniczająca zaczyna się 0.4 długości w dół i w prawo, a jej wysokość to 0.3 wysokości obrazu, a szerokość to 0.2 szerokości obrazu.
+Użycie wartości procentowych z zakresu 0–1 sprawia, że niezależnie od rozmiaru obrazu ramka ograniczająca zaczyna się w odległości równej 0,4 jego szerokości i wysokości oraz ma wysokość równą 0,3 wysokości obrazu i szerokość równą 0,2 jego szerokości.
 
-Możesz używać ramek ograniczających w połączeniu z prawdopodobieństwami, aby ocenić, jak dokładne jest wykrycie. Na przykład detektor obiektów może wykrywać wiele obiektów, które się nakładają, na przykład wykrywając jedną puszkę wewnątrz drugiej. Twój kod może sprawdzić ramki ograniczające, zrozumieć, że jest to niemożliwe, i zignorować obiekty, które mają znaczące nakładanie się z innymi obiektami.
+Ramki ograniczające można łączyć z prawdopodobieństwami, aby ocenić dokładność wykrywania. Detektor obiektów może na przykład wykryć kilka nakładających się obiektów, np. jedną puszkę znajdującą się wewnątrz drugiej. Kod może sprawdzić ramki ograniczające, stwierdzić, że jest to niemożliwe, i zignorować obiekty, których ramki w znacznym stopniu nakładają się na ramki innych obiektów.
 
 ![Dwie nakładające się ramki ograniczające wokół puszki koncentratu pomidorowego](../../../../../translated_images/pl/overlap-object-detection.d431e03cae75072a.webp)
 
-W powyższym przykładzie jedna ramka ograniczająca wskazuje przewidywaną puszkę koncentratu pomidorowego z prawdopodobieństwem 78.3%. Druga ramka ograniczająca jest nieco mniejsza i znajduje się wewnątrz pierwszej ramki z prawdopodobieństwem 64.3%. Twój kod może sprawdzić ramki ograniczające, zauważyć, że całkowicie się nakładają, i zignorować niższe prawdopodobieństwo, ponieważ nie ma możliwości, aby jedna puszka znajdowała się wewnątrz drugiej.
+W powyższym przykładzie jedna ramka ograniczająca wskazywała przewidywaną puszkę koncentratu pomidorowego z prawdopodobieństwem 78,3%. Druga ramka ograniczająca jest nieco mniejsza i mieści się wewnątrz pierwszej; prawdopodobieństwo wynosi 64,3%. Kod może sprawdzić ramki ograniczające, zauważyć, że całkowicie się pokrywają, i zignorować niższe prawdopodobieństwo, ponieważ jedna puszka nie może znajdować się wewnątrz drugiej.
 
-✅ Czy możesz wymyślić sytuację, w której wykrycie jednego obiektu wewnątrz drugiego jest uzasadnione?
+✅ Czy przychodzi Ci do głowy sytuacja, w której wykrycie jednego obiektu wewnątrz drugiego jest prawidłowe?
 
 ## Ponowne trenowanie modelu
 
-Podobnie jak w przypadku klasyfikatora obrazów, możesz ponownie trenować swój model, używając danych zebranych przez urządzenie IoT. Korzystanie z tych danych z rzeczywistego świata zapewni, że model będzie działał dobrze, gdy będzie używany z urządzenia IoT.
+Podobnie jak w przypadku klasyfikatora obrazów, model można ponownie wytrenować przy użyciu danych zarejestrowanych przez urządzenie IoT. Wykorzystanie rzeczywistych danych zapewni prawidłowe działanie modelu na urządzeniu IoT.
 
-W przeciwieństwie do klasyfikatora obrazów, nie możesz po prostu oznaczyć obrazu. Zamiast tego musisz przejrzeć każdą ramkę ograniczającą wykrytą przez model. Jeśli ramka jest wokół niewłaściwego obiektu, musi zostać usunięta, jeśli jest w niewłaściwej lokalizacji, musi zostać poprawiona.
+W przeciwieństwie do klasyfikatora obrazów nie wystarczy oznaczyć obrazu. Trzeba sprawdzić każdą ramkę ograniczającą wykrytą przez model. Jeśli ramka obejmuje niewłaściwy obiekt, należy ją usunąć, a jeśli znajduje się w niewłaściwym miejscu — skorygować.
 
-### Zadanie - ponowne trenowanie modelu
+### Zadanie — ponowne trenowanie modelu
 
-1. Upewnij się, że zebrałeś różnorodne obrazy za pomocą swojego urządzenia IoT.
+1. Upewnij się, że za pomocą urządzenia IoT zarejestrowano różnorodne obrazy.
 
-1. W zakładce **Predictions** wybierz obraz. Zobaczysz czerwone ramki wskazujące ramki ograniczające wykrytych obiektów.
+1. Na karcie **Przewidywania** wybierz obraz. Zobaczysz czerwone ramki wskazujące ramki ograniczające wykrytych obiektów.
 
-1. Przejrzyj każdą ramkę ograniczającą. Wybierz ją najpierw, a zobaczysz wyskakujące okienko pokazujące etykietę. Użyj uchwytów na rogach ramki, aby dostosować rozmiar, jeśli to konieczne. Jeśli etykieta jest błędna, usuń ją za pomocą przycisku **X** i dodaj właściwą etykietę. Jeśli ramka nie zawiera obiektu, usuń ją za pomocą przycisku kosza.
+1. Sprawdź każdą ramkę ograniczającą. Najpierw ją wybierz — pojawi się wyskakujące okienko z tagiem. W razie potrzeby użyj uchwytów w narożnikach ramki, aby zmienić jej rozmiar. Jeśli tag jest nieprawidłowy, usuń go przyciskiem **X** i dodaj prawidłowy tag. Jeśli ramka ograniczająca nie obejmuje żadnego obiektu, usuń ją przyciskiem kosza.
 
-1. Zamknij edytor po zakończeniu, a obraz zostanie przeniesiony z zakładki **Predictions** do zakładki **Training Images**. Powtórz proces dla wszystkich predykcji.
+1. Po zakończeniu zamknij edytor. Obraz zostanie przeniesiony z karty **Przewidywania** na kartę **Obrazy treningowe** . Powtórz tę czynność dla wszystkich przewidywań.
 
-1. Użyj przycisku **Train**, aby ponownie wytrenować swój model. Po zakończeniu treningu opublikuj iterację i zaktualizuj swoje urządzenie IoT, aby używało URL nowej iteracji.
+1. Użyj przycisku **Trenuj** , aby ponownie wytrenować model. Po zakończeniu treningu opublikuj iterację i zaktualizuj urządzenie IoT, aby korzystało z adresu URL nowej iteracji.
 
-1. Ponownie wdroż swój kod i przetestuj urządzenie IoT.
+1. Ponownie wdroż kod i przetestuj urządzenie IoT.
 
 ## Liczenie zapasów
 
-Korzystając z kombinacji liczby wykrytych obiektów i ramek ograniczających, możesz policzyć zapasy na półce.
+Łącząc liczbę wykrytych obiektów z ramkami ograniczającymi, można policzyć zapasy na półce.
 
-### Zadanie - liczenie zapasów
+### Zadanie — liczenie zapasów
 
-Skorzystaj z odpowiedniego przewodnika poniżej, aby policzyć zapasy, używając wyników z detektora obiektów z urządzenia IoT:
+Skorzystaj z odpowiedniego przewodnika poniżej, aby policzyć zapasy na podstawie wyników detektora obiektów na urządzeniu IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Komputer jednopłytkowy - Raspberry Pi/Wirtualne urządzenie](single-board-computer-count-stock.md)
+* [Arduino — Wio Terminal](wio-terminal-count-stock.md)
+* [Komputer jednopłytkowy — Raspberry Pi/Urządzenie wirtualne](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Wyzwanie
 
-Czy potrafisz wykryć niewłaściwe zapasy? Wytrenuj swój model na wielu obiektach, a następnie zaktualizuj swoją aplikację, aby powiadamiała Cię, jeśli wykryte zostaną niewłaściwe zapasy.
+Czy potrafisz wykrywać niewłaściwe produkty? Wytrenuj model na wielu obiektach, a następnie zaktualizuj aplikację tak, aby powiadamiała o wykryciu niewłaściwego produktu.
 
-Możesz nawet pójść dalej i wykrywać zapasy obok siebie na tej samej półce, sprawdzając, czy coś zostało umieszczone w niewłaściwym miejscu, definiując limity dla ramek ograniczających.
+Możesz pójść o krok dalej i wykrywać produkty leżące obok siebie na tej samej półce, a następnie sprawdzać, czy coś odłożono w niewłaściwe miejsce, określając limity dla ramek ograniczających.
 
-## Quiz po wykładzie
+## Test po lekcji
 
-[Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Test po lekcji](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Dowiedz się więcej o tym, jak zaprojektować kompleksowy system wykrywania zapasów z przewodnika [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Poznaj inne sposoby budowania kompleksowych rozwiązań dla handlu detalicznego, łącząc różne usługi IoT i chmurowe, oglądając [Behind the scenes of a retail solution - Hands On! video on YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Dowiedz się więcej o projektowaniu kompleksowego systemu wykrywania zapasów z przewodnika dotyczącego wzorca [wykrywania braku zapasów na brzegu sieci w dokumentacji Microsoft](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Poznaj inne sposoby tworzenia kompleksowych rozwiązań dla handlu detalicznego, łączących różne usługi IoT i chmurowe, oglądając [Kulisy rozwiązania dla handlu detalicznego — warsztaty praktyczne! film w serwisie YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Zadanie
 
-[Użyj swojego detektora obiektów na urządzeniu edge](assignment.md)
+[Użyj detektora obiektów na urządzeniu brzegowym](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

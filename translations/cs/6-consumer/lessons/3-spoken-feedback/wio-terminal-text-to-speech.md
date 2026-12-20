@@ -1,14 +1,14 @@
-# Převod textu na řeč - Wio Terminal
+# Převod textu na řeč – Wio Terminal
 
-V této části lekce převedete text na řeč, abyste poskytli mluvenou zpětnou vazbu.
+V této části lekce převedete text na řeč, abyste mohli poskytovat hlasovou zpětnou vazbu.
 
 ## Převod textu na řeč
 
-SDK pro služby řeči, které jste použili v předchozí lekci k převodu řeči na text, lze také použít k převodu textu zpět na řeč.
+SDK služeb Speech, které jste v minulé lekci použili k převodu řeči na text, lze použít také k převodu textu zpět na řeč.
 
 ## Získání seznamu hlasů
 
-Při požadavku na řeč je nutné zadat hlas, který se má použít, protože řeč může být generována pomocí různých hlasů. Každý jazyk podporuje různé hlasy a seznam podporovaných hlasů pro každý jazyk můžete získat pomocí SDK služeb řeči. Zde se projevují omezení mikrokontrolérů – volání pro získání seznamu hlasů podporovaných službami převodu textu na řeč vrací JSON dokument o velikosti přes 77 KB, což je příliš velké na zpracování Wio Terminalem. V době psaní tohoto textu obsahuje celý seznam 215 hlasů, přičemž každý je definován JSON dokumentem, jako je následující:
+Při požadavku na řeč musíte zadat hlas, který se má použít, protože řeč lze generovat pomocí různých hlasů. Každý jazyk podporuje řadu různých hlasů a seznam podporovaných hlasů pro každý jazyk můžete získat z SDK služeb Speech. Zde se projeví omezení mikrokontrolérů – volání, které získá seznam hlasů podporovaných službami převodu textu na řeč, vrací dokument JSON o velikosti přes 77 KB, což je příliš mnoho na to, aby jej Wio Terminal dokázal zpracovat. V době psaní tohoto textu obsahuje úplný seznam 215 hlasů, z nichž každý je definován dokumentem JSON, jako je tento:
 
 ```json
 {
@@ -33,30 +33,30 @@ Při požadavku na řeč je nutné zadat hlas, který se má použít, protože 
 }
 ```
 
-Tento JSON je pro hlas **Aria**, který má několik stylů hlasu. Pro převod textu na řeč je potřeba pouze krátký název, `en-US-AriaNeural`.
+Tento JSON je pro hlas **Aria** , který má několik stylů hlasu. Při převodu textu na řeč je potřeba pouze krátký název, `en-US-AriaNeural`.
 
-Místo stahování a dekódování celého seznamu na mikrokontroléru budete muset napsat další serverless kód, který získá seznam hlasů pro jazyk, který používáte, a zavolat tento kód z Wio Terminalu. Vaše aplikace pak může vybrat vhodný hlas ze seznamu, například první nalezený.
+Místo stahování a dekódování celého tohoto seznamu v mikrokontroléru budete muset napsat další bezserverový kód, který získá seznam hlasů pro používaný jazyk, a zavolat jej z Wio Terminalu. Váš kód pak může ze seznamu vybrat vhodný hlas, například první nalezený.
 
-### Úkol - vytvoření serverless funkce pro získání seznamu hlasů
+### Úkol – vytvoření bezserverové funkce pro získání seznamu hlasů
 
-1. Otevřete svůj projekt `smart-timer-trigger` ve VS Code a otevřete terminál, přičemž se ujistěte, že je aktivováno virtuální prostředí. Pokud ne, ukončete a znovu vytvořte terminál.
+1. Otevřete svůj `smart-timer-trigger` projekt ve VS Code a otevřete terminál. Ujistěte se, že je aktivní virtuální prostředí. Pokud není, terminál ukončete a znovu vytvořte.
 
-1. Otevřete soubor `local.settings.json` a přidejte nastavení pro klíč API služby řeči a umístění:
+1. Otevřete soubor `local.settings.json` a přidejte nastavení pro klíč a umístění rozhraní API Speech:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Nahraďte `<key>` klíčem API pro váš zdroj služby řeči. Nahraďte `<location>` umístěním, které jste použili při vytvoření zdroje služby řeči.
+    Nahraďte `<key>` klíčem rozhraní API pro prostředek služby Speech. Nahraďte `<location>` umístěním, které jste použili při vytváření prostředku služby Speech.
 
-1. Přidejte nový HTTP trigger do této aplikace s názvem `get-voices` pomocí následujícího příkazu v terminálu VS Code v kořenové složce projektu funkcí:
+1. Přidejte do této aplikace novou aktivační událost HTTP s názvem `get-voices` pomocí následujícího příkazu v terminálu VS Code v kořenové složce projektu aplikace Functions:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Tím se vytvoří HTTP trigger s názvem `get-voices`.
+    Tím se vytvoří aktivační událost HTTP s názvem `get-voices`.
 
 1. Nahraďte obsah souboru `__init__.py` ve složce `get-voices` následujícím:
 
@@ -89,13 +89,13 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Tento kód provádí HTTP požadavek na endpoint pro získání hlasů. Tento seznam hlasů je velký JSON dokument obsahující hlasy pro všechny jazyky, takže hlasy pro jazyk předaný v těle požadavku jsou filtrovány a poté je extrahován krátký název a vrácen jako JSON seznam. Krátký název je hodnota potřebná pro převod textu na řeč, takže je vrácena pouze tato hodnota.
+    Tento kód odešle požadavek HTTP na koncový bod a získá seznam hlasů. Seznam hlasů je velký blok JSON obsahující hlasy pro všechny jazyky, proto se z něj vyfiltrují hlasy pro jazyk předaný v těle požadavku, extrahuje se krátký název a vrátí se jako seznam JSON. Krátký název je hodnota potřebná k převodu textu na řeč, proto se vrací pouze tato hodnota.
 
-    > 💁 Filtr můžete upravit podle potřeby, abyste vybrali pouze hlasy, které chcete.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Tím se velikost dat zmenší z 77 KB (v době psaní) na mnohem menší JSON dokument. Například pro americké hlasy je to 408 bajtů.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Spusťte svou funkční aplikaci lokálně. Poté ji můžete volat pomocí nástroje jako curl stejným způsobem, jakým jste testovali HTTP trigger `text-to-timer`. Ujistěte se, že předáváte svůj jazyk jako JSON tělo:
+1. Spusťte aplikaci Functions místně. Poté ji můžete zavolat pomocí nástroje, jako je curl, stejně jako při testování aktivační události HTTP `text-to-timer` . Nezapomeňte předat jazyk jako tělo JSON:
 
     ```json
     {
@@ -103,25 +103,25 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     }
     ```
 
-    Nahraďte `<language>` svým jazykem, například `en-GB` nebo `zh-CN`.
+    Nahraďte `<language>` svým jazykem, například `en-GB`, nebo `zh-CN`.
 
-> 💁 Tento kód najdete ve složce [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Tento kód najdete ve složce [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Úkol - získání hlasu z Wio Terminalu
+### Úkol – načtení hlasu z Wio Terminalu
 
-1. Otevřete projekt `smart-timer` ve VS Code, pokud již není otevřen.
+1. Otevřete `smart-timer` projekt ve VS Code, pokud již není otevřený.
 
-1. Otevřete hlavičkový soubor `config.h` a přidejte URL pro vaši funkční aplikaci:
+1. Otevřete soubor `config.h` záhlaví a přidejte adresu URL své aplikace Functions:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Nahraďte `<URL>` URL pro HTTP trigger `get-voices` ve vaší funkční aplikaci. Toto bude stejné jako hodnota `TEXT_TO_TIMER_FUNCTION_URL`, kromě názvu funkce `get-voices` místo `text-to-timer`.
+    Nahraďte `<URL>` adresou URL aktivační události HTTP `get-voices` ve vaší aplikaci Functions. Bude stejná jako hodnota pro `TEXT_TO_TIMER_FUNCTION_URL`, s výjimkou názvu funkce `get-voices` místo `text-to-timer`.
 
-1. Vytvořte nový soubor ve složce `src` s názvem `text_to_speech.h`. Tento soubor bude použit k definování třídy pro převod textu na řeč.
+1. Vytvořte nový soubor ve složce `src` s názvem `text_to_speech.h`. Bude sloužit k definování třídy pro převod textu na řeč.
 
-1. Přidejte následující direktivy include na začátek nového souboru `text_to_speech.h`:
+1. Na začátek nového souboru `text_to_speech.h` přidejte následující direktivy include:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     #include "speech_to_text.h"
     ```
 
-1. Přidejte následující kód pod tyto direktivy pro deklaraci třídy `TextToSpeech` spolu s instancí, která může být použita ve zbytku aplikace:
+1. Pod ně přidejte následující kód, kterým deklarujete třídu `TextToSpeech` a její instanci, kterou lze použít ve zbytku aplikace:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     TextToSpeech textToSpeech;
     ```
 
-1. Pro volání vaší funkční aplikace musíte deklarovat WiFi klienta. Přidejte následující do sekce `private` třídy:
+1. Abyste mohli volat aplikaci Functions, musíte deklarovat klienta Wi-Fi. Přidejte následující kód do `private` části třídy:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. V sekci `private` přidejte pole pro vybraný hlas:
+1. Do části `private` přidejte pole pro vybraný hlas:
 
     ```cpp
     String _voice;
     ```
 
-1. Do sekce `public` přidejte funkci `init`, která získá první hlas:
+1. Do části `public` přidejte funkci `init` pro získání prvního hlasu:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     }
     ```
 
-1. Pro získání hlasů je potřeba vytvořit JSON dokument, který bude odeslán do funkční aplikace s jazykem. Přidejte následující kód do funkce `init` pro vytvoření tohoto JSON dokumentu:
+1. Chcete-li získat hlasy, je třeba do aplikace Functions odeslat dokument JSON s jazykem. Přidejte do funkce `init` následující kód pro vytvoření tohoto dokumentu JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     serializeJson(doc, body);
     ```
 
-1. Dále vytvořte `HTTPClient` a použijte jej k volání funkční aplikace pro získání hlasů, odesláním JSON dokumentu:
+1. Dále vytvořte objekt `HTTPClient`a pak jej použijte k zavolání aplikace Functions a získání hlasů odesláním dokumentu JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Pod tímto přidejte kód pro kontrolu kódu odpovědi a pokud je 200 (úspěch), extrahujte seznam hlasů a získejte první z nich:
+1. Pod něj přidejte kód, který zkontroluje kód odpovědi, a pokud je 200 (úspěch), extrahuje seznam hlasů a načte z něj první hlas:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
     }
     ```
 
-1. Poté ukončete připojení HTTP klienta:
+1. Poté ukončete připojení klienta HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Otevřete soubor `main.cpp` a přidejte následující direktivu include na začátek pro zahrnutí tohoto nového hlavičkového souboru:
+1. Otevřete soubor `main.cpp` a na jeho začátek přidejte následující direktivu include, která zahrne tento nový soubor záhlaví:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Ve funkci `setup` pod voláním `speechToText.init();` přidejte následující pro inicializaci třídy `TextToSpeech`:
+1. Ve funkci `setup` , pod volání `speechToText.init();`přidejte následující kód pro inicializaci třídy `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Sestavte tento kód, nahrajte jej do svého Wio Terminalu a otestujte jej přes sériový monitor. Ujistěte se, že vaše funkční aplikace běží.
+1. Sestavte tento kód, nahrajte jej do Wio Terminalu a otestujte jej pomocí sériového monitoru. Ujistěte se, že je aplikace Functions spuštěná.
 
-    Uvidíte seznam dostupných hlasů vrácený z funkční aplikace spolu s vybraným hlasem.
+    Uvidíte seznam dostupných hlasů vrácený aplikací Functions spolu s vybraným hlasem.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -250,33 +250,33 @@ Místo stahování a dekódování celého seznamu na mikrokontroléru budete mu
 
 ## Převod textu na řeč
 
-Jakmile máte hlas, který chcete použít, můžete jej použít k převodu textu na řeč. Stejná omezení paměti, která platí pro hlasy, platí také při převodu řeči na text, takže budete muset uložit řeč na SD kartu, aby mohla být přehrána přes ReSpeaker.
+Jakmile máte hlas, který chcete použít, můžete jej využít k převodu textu na řeč. Při převodu řeči na text platí stejná omezení paměti jako u hlasů, takže řeč budete muset uložit na kartu SD, aby ji bylo možné přehrát přes ReSpeaker.
 
-> 💁 V dřívějších lekcích tohoto projektu jste používali flash paměť pro ukládání řeči zachycené z mikrofonu. Tato lekce používá SD kartu, protože je jednodušší přehrávat zvuk z ní pomocí knihoven Seeed audio.
+> 💁 V dřívějších lekcích tohoto projektu jste k ukládání řeči zachycené mikrofonem používali paměť flash. Tato lekce používá kartu SD, protože přehrávání zvuku z ní pomocí zvukových knihoven Seeed je jednodušší.
 
-Existuje také další omezení, které je třeba zvážit, a to dostupné zvukové formáty ze služby řeči a formáty, které Wio Terminal podporuje. Na rozdíl od plnohodnotných počítačů mohou být zvukové knihovny pro mikrokontroléry velmi omezené v podporovaných zvukových formátech. Například knihovna Seeed Arduino Audio, která umožňuje přehrávání zvuku přes ReSpeaker, podporuje pouze zvuk s vzorkovací frekvencí 44,1 kHz. Služby řeči Azure mohou poskytovat zvuk v několika formátech, ale žádný z nich nepoužívá tuto vzorkovací frekvenci, poskytují pouze 8 kHz, 16 kHz, 24 kHz a 48 kHz. To znamená, že zvuk musí být pře-vzorkován na 44,1 kHz, což by vyžadovalo více prostředků, než má Wio Terminal, zejména paměti.
+Je třeba vzít v úvahu také další omezení: dostupná zvuková data ze služby Speech a formáty podporované zařízením Wio Terminal. Na rozdíl od plnohodnotných počítačů mohou být zvukové knihovny pro mikrokontroléry velmi omezené, pokud jde o podporované zvukové formáty. Například knihovna Seeed Arduino Audio, která dokáže přehrávat zvuk přes ReSpeaker, podporuje pouze zvuk se vzorkovací frekvencí 44,1 kHz. Služby Azure Speech mohou poskytovat zvuk v řadě formátů, ale žádný z nich nepoužívá tuto vzorkovací frekvenci; poskytují pouze 8, 16, 24 a 48 kHz. To znamená, že zvuk je třeba převzorkovat na 44,1 kHz, což vyžaduje více prostředků, než má Wio Terminal k dispozici, zejména paměti.
 
-Když je potřeba manipulovat s daty tímto způsobem, je často lepší použít serverless kód, zejména pokud jsou data získávána prostřednictvím webového volání. Wio Terminal může zavolat serverless funkci, předat text k převodu a serverless funkce může jak zavolat službu řeči pro převod textu na řeč, tak pře-vzorkovat zvuk na požadovanou vzorkovací frekvenci. Poté může vrátit zvuk ve formátu, který Wio Terminal potřebuje, aby mohl být uložen na SD kartu a přehrán přes ReSpeaker.
+Pokud je třeba takto upravovat data, často je vhodnější použít bezserverový kód, zejména když se data získávají prostřednictvím webového volání. Wio Terminal může zavolat bezserverovou funkci a předat jí text k převodu. Bezserverová funkce pak může zavolat službu Speech, která převede text na řeč, a také převzorkovat zvuk na požadovanou vzorkovací frekvenci. Poté může vrátit zvuk ve formě, kterou Wio Terminal potřebuje k uložení na kartu SD a přehrání přes ReSpeaker.
 
-### Úkol - vytvoření serverless funkce pro převod textu na řeč
+### Úkol – vytvoření bezserverové funkce pro převod textu na řeč
 
-1. Otevřete svůj projekt `smart-timer-trigger` ve VS Code a otevřete terminál, přičemž se ujistěte, že je aktivováno virtuální prostředí. Pokud ne, ukončete a znovu vytvořte terminál.
+1. Otevřete svůj `smart-timer-trigger` projekt ve VS Code a otevřete terminál. Ujistěte se, že je aktivní virtuální prostředí. Pokud není, terminál ukončete a znovu vytvořte.
 
-1. Přidejte nový HTTP trigger do této aplikace s názvem `text-to-speech` pomocí následujícího příkazu v terminálu VS Code v kořenové složce projektu funkcí:
+1. Přidejte do této aplikace novou aktivační událost HTTP s názvem `text-to-speech` pomocí následujícího příkazu v terminálu VS Code v kořenové složce projektu aplikace Functions:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Tím se vytvoří HTTP trigger s názvem `text-to-speech`.
+    Tím se vytvoří aktivační událost HTTP s názvem `text-to-speech`.
 
-1. Balíček Pip [librosa](https://librosa.org) obsahuje funkce pro pře-vzorkování zvuku, takže jej přidejte do souboru `requirements.txt`:
+1. Balíček [librosa](https://librosa.org) pro Python má funkce pro převzorkování zvuku, proto jej přidejte do souboru `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Jakmile to přidáte, nainstalujte balíčky Pip pomocí následujícího příkazu v terminálu VS Code:
+    Po přidání nainstalujte balíčky Pip pomocí následujícího příkazu v terminálu VS Code:
 
     ```sh
     pip install -r requirements.txt
@@ -289,7 +289,7 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Pro převod textu na řeč nemůžete přímo použít klíč API služby řeči, místo toho musíte požádat o přístupový token, přičemž klíč API použijete k autentizaci požadavku na přístupový token. Otevřete soubor `__init__.py` ze složky `text-to-speech` a nahraďte veškerý kód v něm následujícím:
+1. K převodu textu na řeč nemůžete použít přímo klíč rozhraní API Speech. Místo toho musíte požádat o přístupový token a klíčem rozhraní API ověřit tento požadavek. Otevřete soubor `__init__.py` ve složce `text-to-speech` a nahraďte v něm veškerý kód následujícím:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
         return str(response.text)
     ```
 
-    Tento kód definuje konstanty pro umístění a klíč služby řeči, které budou čteny z nastavení. Poté definuje funkci `get_access_token`, která získá přístupový token pro službu řeči.
+    Tím se definují konstanty pro umístění a klíč Speech, které se načtou z nastavení. Dále se definuje funkce `get_access_token` pro získání přístupového tokenu služby Speech.
 
 1. Pod tento kód přidejte následující:
 
@@ -352,11 +352,11 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Tento kód definuje HTTP trigger, který převádí text na řeč. Extrahuje text k převodu, jazyk a hlas z JSON těla požadavku, vytvoří SSML pro požadavek na řeč a poté zavolá příslušné REST API, přičemž autentizuje pomocí přístupového tokenu. Toto volání REST API vrací zvuk kódovaný jako 16bitový, 48kHz mono WAV soubor, definovaný hodnotou `playback_format`, která je odeslána do volání REST API.
+    Tím se definuje aktivační událost HTTP, která převádí text na řeč. Z těla JSON požadavku se extrahuje text k převodu, jazyk a hlas, sestaví se SSML pro požadavek na řeč a poté se zavolá příslušné rozhraní REST API s ověřením pomocí přístupového tokenu. Toto volání rozhraní REST API vrací zvuk zakódovaný jako 16bitový, 48kHz mono soubor WAV, určený hodnotou `playback_format`, která se předá volání rozhraní REST API.
 
-    Zvuk je poté pře-vzorkován pomocí `librosa` z vzorkovací frekvence 48 kHz na vzorkovací frekvenci 44,1 kHz a poté je tento zvuk uložen do binárního bufferu, který je následně vrácen.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Spusťte svou funkční aplikaci lokálně nebo ji nasazte do cloudu. Poté ji můžete volat pomocí nástroje jako curl stejným způsobem, jakým jste testovali HTTP trigger `text-to-timer`. Ujistěte se, že předáváte jazyk, hlas a text jako JSON tělo:
+1. Spusťte aplikaci Functions místně nebo ji nasaďte do cloudu. Poté ji můžete zavolat pomocí nástroje, jako je curl, stejně jako při testování aktivační události HTTP `text-to-timer` . Nezapomeňte předat jazyk, hlas a text jako tělo JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     }
     ```
 
-    Nahraďte `<language>` svým jazykem, například `en-GB` nebo `zh-CN`. Nahraďte `<voice>` hlasem, který chcete použít. Nahraďte `<text>` textem, který chcete převést na řeč. Výstup můžete uložit do souboru a přehrát jej pomocí libovolného přehrávače zvuku, který podporuje WAV soubory.
+    Nahraďte `<language>` svým jazykem, například `en-GB`, nebo `zh-CN`. Nahraďte `<voice>` hlasem, který chcete použít. Nahraďte `<text>` textem, který chcete převést na řeč. Výstup můžete uložit do souboru a přehrát libovolným zvukovým přehrávačem, který umí přehrávat soubory WAV.
 
-    Například pro převod "Hello" na řeč pomocí americké angličtiny s hlasem Jenny Neural, při spuštění funkční aplikace lokálně, můžete použít následující příkaz curl:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
          }'
     ```
 
-    Tím se uloží zvuk do souboru `hello.wav` v aktuálním adresáři.
+    Tím se zvuk uloží do souboru `hello.wav` v aktuálním adresáři.
 
-> 💁 Tento kód najdete ve složce [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Tento kód najdete ve složce [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Úkol - získání řeči z Wio Terminalu
+### Úkol – načtení řeči do zařízení Wio Terminal
 
-1. Otevřete projekt `smart-timer` ve VS Code, pokud již není otevřen.
+1. Otevřete `smart-timer` projekt ve VS Code, pokud již není otevřený.
 
-1. Otevřete hlavičkový soubor `config.h` a přidejte URL pro vaši funkční aplikaci:
+1. Otevřete soubor `config.h` záhlaví a přidejte adresu URL své aplikace Functions:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Nahraďte `<URL>` URL pro HTTP trigger `text-to-speech` ve vaší funkční aplikaci. Toto bude stejné jako hodnota `TEXT_TO_TIMER_FUNCTION_URL`, kromě názvu funkce `text-to-speech` místo `text-to-timer`.
+    Nahraďte `<URL>` adresou URL aktivační události HTTP `text-to-speech` ve vaší aplikaci Functions. Bude stejná jako hodnota pro `TEXT_TO_TIMER_FUNCTION_URL`, s výjimkou názvu funkce `text-to-speech` místo `text-to-timer`.
 
-1. Otevřete hlavičkový soubor `text_to_speech.h` a přidejte následující metodu do sekce `public` třídy `TextToSpeech`:
+1. Otevřete soubor `text_to_speech.h` záhlaví a přidejte do části `public` následující metodu třídy `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     }
     ```
 
-1. Do metody `convertTextToSpeech` přidejte následující kód pro vytvoření JSON dokumentu, který bude odeslán do funkční aplikace:
+1. Do metody `convertTextToSpeech` přidejte následující kód pro vytvoření JSON, který se odešle do aplikace Functions:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     serializeJson(doc, body);
     ```
 
-    Tento kód zapisuje jazyk, hlas a text do JSON dokumentu a poté jej serializuje do řetězce.
+    Tím se do dokumentu JSON zapíše jazyk, hlas a text a následně se dokument serializuje do řetězce.
 
-1. Pod tento kód přidejte následující kód pro volání funkční aplikace:
+1. Pod něj přidejte následující kód pro zavolání aplikace Functions:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tento kód vytvoří `HTTPClient` a poté provede POST požadavek pomocí JSON dokumentu na HTTP trigger `text-to-speech`.
+    Tím se vytvoří objekt HTTPClient a poté se pomocí dokumentu JSON odešle požadavek POST na aktivační událost HTTP pro převod textu na řeč.
 
-1. Pokud volání funguje, surová binární data vrácená z volání funkční aplikace mohou být streamována do souboru na SD kartě. Přidejte následující kód pro provedení tohoto úkolu:
+1. Pokud volání proběhne úspěšně, lze nezpracovaná binární data vrácená voláním aplikace Functions streamovat do souboru na kartě SD. Přidejte následující kód:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,32 +446,33 @@ Když je potřeba manipulovat s daty tímto způsobem, je často lepší použí
     }
     ```
 
-    Tento kód zkontroluje odpověď a pokud je 200 (úspěch), binární data jsou streamována do souboru v kořenovém adresáři SD karty s názvem `SPEECH.WAV`.
+    Tento kód zkontroluje odpověď, a pokud je 200 (úspěch), binární data se streamují do souboru v kořenové složce karty SD s názvem `SPEECH.WAV`.
 
-1. Na konci této metody uzavřete HTTP připojení:
+1. Na konci této metody ukončete připojení HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Text, který má být vysloven, nyní může být převeden na zvuk. V souboru `main.cpp` přidejte následující řádek na konec funkce `say`, aby se text k vyslovení převedl na zvuk:
-```cpp
+1. Text, který se má vyslovit, lze nyní převést na zvuk. V `main.cpp` souboru přidejte na konec `say` funkce následující řádek, který převede text určený k vyslovení na zvuk:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Úkol - přehrávání zvuku na vašem Wio Terminalu
+### Úloha – přehrávání zvuku z Wio Terminalu
 
 **Již brzy**
 
-## Nasazení vaší funkční aplikace do cloudu
+## Nasazení aplikace Functions do cloudu
 
-Důvodem pro spuštění funkční aplikace lokálně je to, že balíček `librosa` pro Python na Linuxu má závislost na knihovně, která není standardně nainstalována, a bude ji třeba nainstalovat, než bude funkční aplikace schopna běžet. Funkční aplikace jsou bezserverové - neexistují žádné servery, které byste mohli spravovat sami, takže není možné tuto knihovnu předem nainstalovat.
+Důvodem místního spouštění aplikace Functions je, že balíček `librosa` Pip pro Linux závisí na knihovně, která není ve výchozím nastavení nainstalována a kterou je třeba nainstalovat, než bude možné aplikaci Functions spustit. Aplikace Functions jsou bezserverové – nejsou k dispozici žádné servery, které byste mohli spravovat, takže knihovnu nelze nainstalovat předem.
 
-Řešením je místo toho nasadit vaši funkční aplikaci pomocí Docker kontejneru. Tento kontejner je nasazen cloudem vždy, když je potřeba spustit novou instanci vaší funkční aplikace (například když poptávka překročí dostupné zdroje, nebo pokud funkční aplikace nebyla nějakou dobu používána a byla ukončena).
+Místo toho aplikaci Functions nasaďte pomocí kontejneru Docker. Cloud tento kontejner nasadí, kdykoli potřebuje spustit novou instanci vaší aplikace Functions (například když poptávka překročí dostupné zdroje nebo když se aplikace Functions delší dobu nepoužívá a je vypnuta).
 
-Pokyny k nastavení funkční aplikace a nasazení pomocí Dockeru najdete v [dokumentaci k vytvoření funkce na Linuxu pomocí vlastního kontejneru na Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Pokyny k nastavení aplikace Functions a jejímu nasazení prostřednictvím Dockeru najdete v [dokumentaci Vytvoření funkce v Linuxu pomocí vlastního kontejneru na webu Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Jakmile je aplikace nasazena, můžete přenést svůj kód pro Wio Terminal, aby přistupoval k této funkci:
+Po nasazení můžete upravit kód pro Wio Terminal tak, aby přistupoval k této funkci:
 
 1. Přidejte certifikát Azure Functions do `config.h`:
 
@@ -510,11 +511,11 @@ Jakmile je aplikace nasazena, můžete přenést svůj kód pro Wio Terminal, ab
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Změňte všechny zahrnutí `WiFiClient.h` na `<WiFiClientSecure.h>`.
+1. Změňte všechny výskyty `<WiFiClient.h>` na `<WiFiClientSecure.h>`.
 
 1. Změňte všechna pole `WiFiClient` na `WiFiClientSecure`.
 
-1. V každé třídě, která má pole `WiFiClientSecure`, přidejte konstruktor a nastavte certifikát v tomto konstruktoru:
+1. V každé třídě, která má `WiFiClientSecure` pole, přidejte konstruktor a nastavte certifikát v tomto konstruktoru:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -522,5 +523,7 @@ Jakmile je aplikace nasazena, můžete přenést svůj kód pro Wio Terminal, ab
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

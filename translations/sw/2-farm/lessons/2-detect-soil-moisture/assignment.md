@@ -1,54 +1,54 @@
-# Rekebisha kihisi chako
+# Kalibisha kitambuzi chako
 
 ## Maelekezo
 
-Katika somo hili ulipata vipimo vya kihisi cha unyevu wa udongo, vilivyopimwa kama thamani kutoka 0-1023. Ili kubadilisha vipimo hivi kuwa unyevu halisi wa udongo, unahitaji kurekebisha kihisi chako. Unaweza kufanya hivi kwa kuchukua vipimo kutoka kwa sampuli za udongo, kisha ukokotoe kiwango cha unyevu wa udongo kwa kutumia njia ya gravimetriki kutoka kwa sampuli hizi.
+Katika somo hili ulipima usomaji wa kitambuzi cha unyevu wa udongo, unaowakilishwa kama thamani kati ya 0–1023. Ili kubadilisha hizi kuwa vipimo halisi vya unyevu wa udongo, unahitaji kukalibisha kitambuzi chako. Unaweza kufanya hivyo kwa kupima sampuli za udongo, kisha kuhesabu kiwango cha unyevu wa udongo kwa njia ya gravimetria kutoka kwa sampuli hizo.
 
-Utahitaji kurudia hatua hizi mara kadhaa ili kupata vipimo vinavyohitajika, kila mara ukitumia unyevu tofauti wa udongo.
+Utahitaji kurudia hatua hizi mara kadhaa ili kupata vipimo vinavyohitajika, kila mara ukitumia udongo wenye kiwango tofauti cha unyevu.
 
-1. Chukua kipimo cha unyevu wa udongo kwa kutumia kihisi cha unyevu wa udongo. Andika kipimo hiki.
+1. Pima unyevu wa udongo kwa kutumia kitambuzi cha unyevu wa udongo. Andika kipimo hiki.
 
-1. Chukua sampuli ya udongo, na ipime uzito wake. Andika uzito huu.
+1. Chukua sampuli ya udongo, kisha uipime uzito. Andika uzito huu.
 
-1. Kausheni udongo - tanuri la joto la 110°C (230°F) kwa masaa machache ni njia bora zaidi, unaweza pia kufanya hivi kwa kutumia mwanga wa jua, au kuiweka mahali pa joto na pakavu hadi udongo ukauke kabisa. Udongo unapaswa kuwa wa unga na mwepesi.
+1. Kausha udongo — njia bora ni kutumia oveni yenye joto la (230°F) 110°C kwa saa chache. Unaweza pia kufanya hivyo kwenye mwanga wa jua, au kuuweka mahali penye joto na pakavu hadi udongo ukauke kabisa. Unapaswa kuwa kama unga na usioshikamana.
 
-    > 💁 Katika maabara, kwa matokeo sahihi zaidi, unapaswa kukausha kwenye tanuri kwa masaa 48-72. Ikiwa shule yako ina tanuri za kukausha, angalia kama unaweza kuzitumia kwa muda mrefu zaidi. Kadri unavyokausha kwa muda mrefu, ndivyo sampuli inavyokuwa kavu zaidi na matokeo yanakuwa sahihi zaidi.
+    > 💁 Katika maabara, ili kupata matokeo sahihi zaidi, kausha kwenye oveni kwa saa 48–72. Ikiwa shule yako ina oveni za kukaushia, angalia kama unaweza kuzitumia ili kukausha kwa muda mrefu zaidi. Kadiri sampuli inavyokauka zaidi, ndivyo matokeo yanavyokuwa sahihi zaidi.
 
 1. Pima tena uzito wa udongo.
 
-    > 🔥 Ikiwa ulikausha kwenye tanuri, hakikisha imepoa kwanza!
+    > 🔥 Ikiwa uliukausha kwenye oveni, hakikisha umepoa kwanza!
 
-Unyevu wa udongo kwa njia ya gravimetriki unakokotolewa kama ifuatavyo:
+Unyevu wa udongo kwa njia ya gravimetria huhesabiwa hivi:
 
-![unyevu wa udongo % ni uzito wa udongo mbichi ukiondoa uzito wa udongo mkavu, kugawanywa na uzito wa udongo mkavu, kisha kuzidishwa na 100](../../../../../translated_images/sw/gsm-calculation.6da38c6201eec14e.webp)
+![asilimia ya unyevu wa udongo ni uzito wa udongo wenye unyevu ukiondoa uzito wa udongo mkavu, gawanya kwa uzito wa udongo mkavu, kisha zidisha kwa 100](../../../../../translated_images/sw/gsm-calculation.6da38c6201eec14e.webp)
 
-* W  
-- uzito wa udongo mbichi  
-* W  
-- uzito wa udongo mkavu  
+* W<sub>wenye unyevu</sub> - uzito wa udongo wenye unyevu
+* W<sub>mkavu</sub> - uzito wa udongo mkavu
 
-Kwa mfano, tuseme una sampuli ya udongo yenye uzito wa 212g ikiwa mbichi, na 197g ikiwa mkavu.
+Kwa mfano, tuseme una sampuli ya udongo yenye uzito wa 212g ikiwa na unyevu, na 197g ikiwa mkavu.
 
-![Hesabu iliyoonyeshwa](../../../../../translated_images/sw/gsm-calculation-example.99f9803b4f29e976.webp)
+![Hesabu iliyokamilishwa](../../../../../translated_images/sw/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212g  
-* W = 197g  
-* 212 - 197 = 15  
-* 15 / 197 = 0.076  
-* 0.076 * 100 = 7.6%  
+* W<sub>wenye unyevu</sub> = 212g
+* W<sub>mkavu</sub> = 197g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-Katika mfano huu, udongo una unyevu wa gravimetriki wa 7.6%.
+Katika mfano huu, udongo una unyevu wa 7.6% kwa njia ya gravimetria.
 
-Baada ya kupata vipimo vya angalau sampuli 3, chora grafu ya asilimia ya unyevu wa udongo dhidi ya kipimo cha kihisi cha unyevu wa udongo na ongeza mstari unaolingana vyema na alama hizo. Unaweza kisha kutumia grafu hii kukokotoa kiwango cha unyevu wa udongo kwa njia ya gravimetriki kwa kipimo fulani cha kihisi kwa kusoma thamani kutoka kwenye mstari.
+Ukishapata vipimo vya angalau sampuli 3, chora grafu ya asilimia ya unyevu wa udongo dhidi ya usomaji wa kitambuzi cha unyevu wa udongo na uongeze mstari unaolingana vyema zaidi na nukta. Kisha unaweza kutumia grafu hii kukokotoa kiwango cha unyevu wa udongo kwa njia ya gravimetria kwa usomaji fulani wa kitambuzi, kwa kusoma thamani kutoka kwenye mstari.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboreshwa |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
 | -------- | --------- | -------- | ----------------- |
-| Kukusanya data ya urekebishaji | Kukusanya angalau sampuli 3 za urekebishaji | Kukusanya angalau sampuli 2 za urekebishaji | Kukusanya angalau sampuli 1 ya urekebishaji |
-| Kufanya kipimo kilichorekebishwa | Kufanikiwa kuchora grafu ya urekebishaji na kufanya kipimo kutoka kwa kihisi, na kukibadilisha kuwa kiwango cha unyevu wa udongo kwa njia ya gravimetriki | Kufanikiwa kuchora grafu ya urekebishaji | Kushindwa kuchora grafu |
+| Kusanya data ya kalibresheni | Kusanya angalau sampuli 3 za kalibresheni | Kusanya angalau sampuli 2 za kalibresheni |Kusanya angalau sampuli 1 ya kalibresheni |
+| Pata usomaji uliokalibishwa | Chora kwa mafanikio grafu ya kalibresheni na upate usomaji kutoka kwa kitambuzi, kisha uubadilishe kuwa kiwango cha unyevu wa udongo kwa njia ya gravimetria | Chora kwa mafanikio grafu ya kalibresheni | Haiwezekani kuchora grafu |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutokuelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

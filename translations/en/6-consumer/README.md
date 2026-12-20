@@ -1,12 +1,12 @@
-# Consumer IoT - Build a Smart Voice Assistant
+# Consumer IoT - build a smart voice assistant
 
-The food has been grown, transported to a processing plant, sorted for quality, sold in the store, and now it's time to cook! One of the essential tools in any kitchen is a timer. Originally, timers were hourglasses—your food was ready when all the sand had trickled down to the bottom bulb. Later, they became mechanical, then electric.
+The food has been grown, driven to a processing plant, sorted for quality, sold in the store and now it's time to cook! One of the core pieces of any kitchen is a timer. Initially these started as hour glasses - your food was cooked when all the sand trickled down into the bottom bulb. They then went clockwork, then electric.
 
-The latest versions are now part of our smart devices. In kitchens around the world, you'll hear people calling out, "Hey Siri, set a 10-minute timer," or "Alexa, cancel my bread timer." You no longer need to walk back to the kitchen to check on a timer; you can do it from your phone or simply by calling out across the room.
+The latest iterations are now part of our smart devices. In kitchens in homes all throughout the world you'll hear cooks shouting "Hey Siri - set a 10 minute timer", or "Alexa - cancel my bread timer". No longer do you have to walk back to the kitchen to check on a timer, you can do it from your phone, or a call out across the room.
 
-In these four lessons, you'll learn how to build a smart timer that uses AI to recognize your voice, understand your requests, and respond with information about your timer. You'll also add support for multiple languages.
+In these 4 lessons you'll learn how to build a smart timer, using AI to recognize your voice, understand what you are asking for, and reply with information about your timer. You'll also add support for multiple languages.
 
-> ⚠️ Working with speech and microphone data requires a lot of memory, which means it's easy to hit the limits of microcontrollers. The project here addresses these challenges, but keep in mind that the Wio Terminal labs are complex and may take more time than other labs in this curriculum.
+> ⚠️ Working with speech and microphone data uses a lot of memory, meaning it is easy to hit limits on microcontrollers. The project here works around these issues, but be aware the Wio Terminal labs are complex and may take more time that other labs in this curriculum.
 
 > 💁 These lessons will use some cloud resources. If you don't complete all the lessons in this project, make sure you [clean up your project](../clean-up.md).
 
@@ -20,8 +20,3 @@ In these four lessons, you'll learn how to build a smart timer that uses AI to r
 ## Credits
 
 All the lessons were written with ♥️ by [Jim Bennett](https://GitHub.com/JimBobBennett)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

@@ -1,8 +1,8 @@
-# 保護你的植物安全
+# 保護你的植物
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-HK/lesson-10.829c86b80b9403bb.webp)
+![本課程的手繪筆記概覽](../../../../../translated_images/zh-HK/lesson-10.829c86b80b9403bb.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大的版本。
+> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya)繪製。按一下圖片可查看較大版本。
 
 ## 課前測驗
 
@@ -10,177 +10,179 @@
 
 ## 簡介
 
-在過去幾節課中，你已經創建了一個土壤監測物聯網設備並將其連接到雲端。但如果競爭農民的黑客成功控制了你的物聯網設備會怎樣？如果他們發送高土壤濕度讀數，導致你的植物永遠得不到澆水，或者讓你的灌溉系統一直運行，導致植物因過度澆水而死亡，並讓你在水費上損失一大筆錢？
+在之前幾節課中，你建立了土壤監測 IoT 裝置，並將它連接到雲端。但如果為競爭對手工作的黑客成功控制了你的 IoT 裝置，會怎樣？如果他們傳送偏高的土壤濕度讀數，令植物一直得不到澆水；又或者啟動你的灌溉系統，令它不停運作，植物因澆水過多而枯死，還令你浪費大筆水費，會怎樣？
 
-在本課程中，你將學習如何保護物聯網設備的安全。作為本項目的最後一課，你還將學習如何清理雲端資源，以減少潛在的成本。
+在本課程中，你將了解如何保護 IoT 裝置。由於這是此專案的最後一課，你亦會學習如何清理雲端資源，以減少任何潛在費用。
 
-本課程將涵蓋以下內容：
+本課程將涵蓋：
 
-* [為什麼需要保護物聯網設備的安全？](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [加密技術](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [保護你的物聯網設備](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [生成並使用 X.509 證書](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [為甚麼需要保護 IoT 裝置？](#why-do-you-need-to-secure-iot-devices)
+* [密碼學](#cryptography)
+* [保護你的 IoT 裝置](#secure-your-iot-devices)
+* [產生及使用 X.509 憑證](#generate-and-use-an-x.509-certificates)
 
-> 🗑 這是本項目的最後一課，因此在完成本課程和作業後，別忘了清理你的雲端服務。你需要這些服務來完成作業，因此請確保先完成作業。
+> 🗑 這是此專案的最後一課，因此完成本課程及作業後，別忘記清理你的雲端服務。你需要使用這些服務完成作業，所以記得先完成作業。
 >
-> 如果需要，請參考[清理項目指南](../../../clean-up.md)以獲取相關指導。
+> 如有需要，請參閱 [清理專案指南](../../../clean-up.md) ，了解如何進行。
 
-## 為什麼需要保護物聯網設備的安全？
+## 為甚麼需要保護 IoT 裝置？
 
-物聯網安全涉及確保只有預期的設備能夠連接到你的雲端物聯網服務並發送遙測數據，並且只有你的雲端服務能夠向你的設備發送指令。物聯網數據可能包含個人信息，包括醫療或隱私數據，因此整個應用程序需要考慮安全性，以防止這些數據洩漏。
+IoT 安全包括確保只有預期的裝置可以連接到你的雲端 IoT 服務並向它傳送遙測資料，而且只有你的雲端服務可以向裝置傳送命令。IoT 資料亦可能屬於個人資料，包括醫療或私密資料，因此整個應用程式都需要考慮安全性，以防止資料外洩。
 
-如果你的物聯網應用程序不安全，可能會面臨以下風險：
+如果你的 IoT 應用程式不安全，便會面對多種風險：
 
-* 假冒設備可能發送錯誤數據，導致你的應用程序做出錯誤反應。例如，它們可能發送持續的高土壤濕度讀數，導致你的灌溉系統永遠不啟動，植物因缺水而死亡。
-* 未授權的用戶可能會讀取物聯網設備的數據，包括個人或商業關鍵數據。
-* 黑客可能會發送指令以控制設備，可能會損壞設備或連接的硬件。
-* 通過連接到物聯網設備，黑客可能利用此途徑訪問其他網絡，進而進入私人系統。
-* 惡意用戶可能訪問個人數據並利用這些數據進行勒索。
+* 假冒裝置可能會傳送錯誤資料，令你的應用程式作出錯誤回應。例如，它們可能不斷傳送偏高的土壤濕度讀數，令灌溉系統永遠不會啟動，植物因缺水而枯死
+* 未經授權的使用者可能會讀取 IoT 裝置的資料，包括個人或對業務至關重要的資料
+* 黑客可能會傳送命令，以可能損壞裝置或連接硬件的方式控制裝置
+* 黑客連接到 IoT 裝置後，可能利用它進入其他網絡，進而存取私人系統
+* 惡意使用者可能會存取個人資料，並藉此勒索
 
-這些是真實世界中的情景，並且經常發生。一些例子在之前的課程中已經提到，但以下是更多例子：
+這些情況在現實中確實會發生，而且屢見不鮮。之前的課程曾提供一些例子，以下再列舉幾個：
 
-* 2018年，黑客利用魚缸溫控器上的開放WiFi接入點，成功侵入了一家賭場的網絡並竊取數據。[The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* 2016年，Mirai Botnet發起了一次針對Dyn（互聯網服務提供商）的拒絕服務攻擊，導致大部分互聯網癱瘓。該Botnet使用惡意軟件連接到使用默認用戶名和密碼的物聯網設備（如DVR和攝像頭），並從那裡發起攻擊。[The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys的CloudPets連接玩具用戶數據庫在互聯網上公開可用。[Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava標記了你跑過的跑者並顯示了他們的路線，讓陌生人能有效地看到你住在哪裡。[Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* 2018 年，黑客利用魚缸溫度控制器上開放的 WiFi 存取點，進入一間賭場的網絡並竊取資料。 [The Hacker News－賭場透過連接互聯網的魚缸溫度計遭黑客入侵](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* 2016 年，Mirai 僵屍網絡向互聯網服務供應商 Dyn 發動阻斷服務攻擊，令互聯網大範圍癱瘓。這個僵屍網絡利用惡意軟件連接到使用預設用戶名稱和密碼的 IoT 裝置，例如數碼錄影機和攝影機，再藉此發動攻擊。 [《衛報》－專家稱癱瘓互聯網的 DDoS 攻擊是史上規模最大的一次](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys 的 CloudPets 連網玩具用戶資料庫可透過互聯網公開存取。 [Troy Hunt－CloudPets 連網泰迪熊的資料外洩並遭勒索，兒童語音訊息曝光](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava 標記了你跑步時經過的跑手，並顯示他們的路線，令陌生人實際上可以得知你住在哪裏。 [Kim Komndo－健身應用程式可能讓陌生人直接找到你家——請更改這項設定](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ 做一些研究：搜索更多物聯網攻擊和數據洩漏的例子，特別是與個人物品（如互聯網連接的牙刷或體重秤）相關的案例。思考這些攻擊可能對受害者或客戶造成的影響。
+✅ 做一些資料搜集：搜尋更多 IoT 遭入侵及 IoT 資料外洩的例子，尤其是連接互聯網的牙刷或體重磅等個人用品。想一想這些入侵事件可能對受害者或客戶造成甚麼影響。
 
-> 💁 安全是一個非常大的話題，本課程只會涉及一些基本內容，例如如何將設備連接到雲端。其他未涵蓋的主題包括監控數據在傳輸中的變化、直接攻擊設備或更改設備配置。物聯網攻擊是一個如此大的威脅，以至於像 [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) 這樣的工具已被開發出來。這些工具類似於你電腦上的防病毒和安全工具，但專為小型、低功耗的物聯網設備設計。
+> 💁 安全是一個非常廣泛的課題，本課程只會簡單介紹將裝置連接到雲端時的一些基本知識。其他不會涵蓋的課題包括監察傳輸中的資料是否被更改、直接入侵裝置，或更改裝置設定。IoT 入侵威脅極大，因此已有一些工具，例如 [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) 應運而生。這些工具類似你可能在電腦上使用的防毒及安全工具，只是專為小型、低功耗的 IoT 裝置而設。
 
-## 加密技術
+## 密碼學
 
-當設備連接到物聯網服務時，它會使用一個ID來識別自己。問題是這個ID可能會被克隆——黑客可以設置一個惡意設備，使用與真實設備相同的ID，但發送虛假數據。
+裝置連接到 IoT 服務時，會使用 ID 識別自己。問題是這個 ID 可以被複製——黑客可以設定一部惡意裝置，使用與真實裝置相同的 ID，但傳送虛假資料。
 
-![有效設備和惡意設備可能使用相同的ID發送遙測數據](../../../../../translated_images/zh-HK/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![有效裝置和惡意裝置都可能使用相同的 ID 傳送遙測資料](../../../../../translated_images/zh-HK/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-解決方法是將發送的數據轉換為一種加密格式，使用設備和雲端都知道的一個值來加密數據。這個過程稱為*加密*，用於加密數據的值稱為*加密密鑰*。
+解決方法是將傳送中的資料轉換成加密格式，並使用只有裝置和雲端知道的值來加密資料。這個程序稱為 <em>加密</em>, 而用來加密資料的值稱為 <em>加密金鑰</em>.
 
-![如果使用加密，則只有加密的消息會被接受，其他消息會被拒絕](../../../../../translated_images/zh-HK/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![如果使用加密，系統便只會接受加密訊息，並拒絕其他訊息](../../../../../translated_images/zh-HK/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-雲端服務可以使用一個過程將數據轉換回可讀格式，這個過程稱為*解密*，使用相同的加密密鑰或一個*解密密鑰*。如果加密的消息無法通過密鑰解密，則表明設備已被攻擊，消息會被拒絕。
+然後，雲端服務可以透過稱為 <em>解密</em>, 的程序，將資料還原成可讀格式；解密時會使用相同的加密金鑰，或使用 <em>解密金鑰</em>. 如果金鑰無法解密加密訊息，便表示裝置已遭入侵，訊息會被拒絕。
 
-進行加密和解密的技術稱為*密碼學*。
+進行加密和解密的技術稱為 <em>密碼學</em>.
 
-### 早期的密碼學
+### 早期密碼學
 
-最早的密碼學類型是替換密碼，最早可追溯到3500年前。替換密碼涉及用一個字母替換另一個字母。例如，[凱撒密碼](https://wikipedia.org/wiki/Caesar_cipher)涉及按定義的數量移動字母表，只有加密消息的發送者和預期接收者知道要移動多少個字母。
+最早期的密碼學形式是替換式密碼，早在 3,500 年前已出現。替換式密碼會以一個字母代替另一個字母。例如， [凱撒密碼](https://wikipedia.org/wiki/Caesar_cipher) 會按指定幅度移動字母表中的字母，只有加密訊息的傳送者和預定接收者知道要移動多少個字母。
 
-[維吉尼亞密碼](https://wikipedia.org/wiki/Vigenère_cipher)進一步發展，使用單詞來加密文本，使原始文本中的每個字母都按不同的數量移動，而不是始終按相同的字母數移動。
+而 [維吉尼亞密碼](https://wikipedia.org/wiki/Vigenère_cipher) 則更進一步，使用詞語來加密文字，令原文中的每個字母都按不同幅度移位，而不是每次都移動相同數目的字母。
 
-密碼學被用於廣泛的用途，例如在古代美索不達米亞保護陶工的釉料配方、在印度寫秘密情書或在古埃及保密魔法咒語。
+密碼學用途廣泛，例如保護古代美索不達米亞陶器的釉料配方、在印度寫秘密情書，或保守古埃及魔法咒語的秘密。
 
 ### 現代密碼學
 
-現代密碼學更加先進，比早期方法更難破解。現代密碼學使用複雜的數學方法來加密數據，擁有太多可能的密鑰使得暴力破解攻擊幾乎不可能。
+現代密碼學先進得多，比早期方法更難破解。現代密碼學使用複雜數學來加密資料，可能的金鑰數量多得令人無法以暴力破解。
 
-密碼學在安全通信中有很多用途。如果你正在GitHub上閱讀此頁面，你可能會注意到網站地址以*HTTPS*開頭，這意味著你的瀏覽器和GitHub的網絡服務器之間的通信是加密的。如果有人能夠讀取你的瀏覽器和GitHub之間的互聯網流量，他們將無法讀取數據，因為數據是加密的。你的電腦甚至可能加密硬盤上的所有數據，因此如果有人偷走它，他們在沒有你的密碼的情況下無法讀取任何數據。
+密碼學有很多不同用途，其中一項是保障通訊安全。如果你正在 GitHub 閱讀此頁面，可能會留意到網站地址以 *HTTPS*, 開頭，這表示你的瀏覽器與 GitHub 網頁伺服器之間的通訊已加密。即使有人能讀取你的瀏覽器與 GitHub 之間傳輸的互聯網流量，也無法讀取其中的資料，因為資料已加密。你的電腦甚至可能會加密硬碟上的所有資料，這樣即使有人偷走電腦，沒有你的密碼也無法讀取任何資料。
 
-> 🎓 HTTPS代表超文本傳輸協議**安全**
+> 🎓 HTTPS 是 HyperText Transfer Protocol **Secure**
 
-不幸的是，並非所有事物都是安全的。有些設備沒有安全性，有些設備使用容易破解的密鑰，有些甚至所有同類型的設備都使用相同的密鑰。有報導稱一些非常個人的物聯網設備都使用相同的密碼來通過WiFi或藍牙連接。如果你能連接到自己的設備，你也能連接到別人的。一旦連接，你可能訪問一些非常私密的數據，或者控制他們的設備。
+的縮寫。可惜，並非所有東西都安全。有些裝置完全沒有安全措施；有些使用容易破解的金鑰；有時甚至同一類型的所有裝置都使用相同金鑰。據報有些非常私密的 IoT 裝置，在透過 WiFi 或 Bluetooth 連接時全部使用相同密碼。如果你能連接自己的裝置，就可能也能連接別人的裝置。連接後，你或可存取一些非常私密的資料，甚至控制他們的裝置。
 
-> 💁 儘管現代密碼學的複雜性以及破解加密可能需要數十億年的說法，量子計算的興起使得在非常短的時間內破解所有已知加密成為可能！
+> 💁 儘管現代密碼學十分複雜，而且有人聲稱破解加密可能需要數十億年，但量子運算的興起帶來一種可能性：在極短時間內破解所有已知加密方式!
 
-### 對稱密鑰和非對稱密鑰
+### 對稱式及非對稱式金鑰
 
-加密有兩種類型——對稱和非對稱。
+加密分為兩種：對稱式和非對稱式。
 
-**對稱**加密使用相同的密鑰來加密和解密數據。發送者和接收者都需要知道相同的密鑰。這是最不安全的類型，因為密鑰需要以某種方式共享。為了讓發送者向接收者發送加密消息，發送者可能首先需要向接收者發送密鑰。
+<strong>對稱式</strong> 加密使用同一把金鑰來加密和解密資料。傳送者和接收者都需要知道同一把金鑰。這是安全性最低的類型，因為金鑰必須以某種方式分享。傳送者要向接收者傳送加密訊息時，可能需要先把金鑰傳給接收者。
 
-![對稱密鑰加密使用相同的密鑰加密和解密消息](../../../../../translated_images/zh-HK/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![對稱式金鑰加密使用同一把金鑰來加密和解密訊息](../../../../../translated_images/zh-HK/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-如果密鑰在傳輸過程中被竊取，或者發送者或接收者被黑客攻擊並且密鑰被找到，加密就可能被破解。
+如果金鑰在傳送途中被竊取，或傳送者或接收者遭入侵而令金鑰外洩，加密便可能被破解。
 
-![對稱密鑰加密只有在黑客未獲得密鑰的情況下才安全——如果密鑰被竊取，他們可以攔截並解密消息](../../../../../translated_images/zh-HK/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![只有在黑客無法取得金鑰時，對稱式金鑰加密才安全；否則他們便可以截取並解密訊息](../../../../../translated_images/zh-HK/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**非對稱**加密使用兩個密鑰——加密密鑰和解密密鑰，稱為公鑰/私鑰對。公鑰用於加密消息，但不能用於解密；私鑰用於解密消息，但不能用於加密。
+<strong>非對稱式</strong> 加密使用兩把金鑰——一把加密金鑰和一把解密金鑰，稱為公開/私密金鑰組。公開金鑰用來加密訊息，但不能用來解密；私密金鑰用來解密訊息，但不能用來加密。
 
-![非對稱加密使用不同的密鑰加密和解密。加密密鑰會發送給任何消息發送者，以便他們在向擁有密鑰的接收者發送消息之前加密消息](../../../../../translated_images/zh-HK/send-message-asymmetric.7abe327c62615b8c.webp)
+![非對稱式加密使用不同的金鑰來加密和解密。加密金鑰會傳給所有訊息傳送者，讓他們在傳送訊息給持有這組金鑰的接收者之前先將訊息加密](../../../../../translated_images/zh-HK/send-message-asymmetric.7abe327c62615b8c.webp)
 
-接收者分享他們的公鑰，發送者使用這個公鑰加密消息。一旦消息被發送，接收者使用他們的私鑰解密消息。非對稱加密更安全，因為私鑰由接收者保密，從不共享。任何人都可以擁有公鑰，因為它只能用於加密消息。
+接收者會分享其公開金鑰，傳送者則用它來加密訊息。訊息傳送後，接收者會用其私密金鑰解密。非對稱式加密更安全，因為私密金鑰由接收者保密，絕不會分享。任何人都可以取得公開金鑰，因為它只能用來加密訊息。
 
-對稱加密比非對稱加密更快，非對稱加密更安全。一些系統會同時使用兩者——使用非對稱加密來加密和共享對稱密鑰，然後使用對稱密鑰加密所有數據。這使得在發送者和接收者之間共享對稱密鑰更加安全，並且在加密和解密數據時更快。
+對稱式加密比非對稱式加密快，而非對稱式加密則更安全。有些系統會兩者兼用——先用非對稱式加密來加密和分享對稱式金鑰，再用對稱式金鑰加密所有資料。這樣分享對稱式金鑰會更安全，而加密和解密資料的速度亦更快。
 
-## 保護你的物聯網設備
+## 保護你的 IoT 裝置
 
-物聯網設備可以使用對稱或非對稱加密進行保護。對稱加密更簡單，但安全性較低。
+IoT 裝置可使用對稱式或非對稱式加密來保護。對稱式加密較簡單，但安全性較低。
 
-### 對稱密鑰
+### 對稱式金鑰
 
-當你設置物聯網設備與IoT Hub交互時，你使用了一個連接字符串。一個示例連接字符串如下：
+設定 IoT 裝置與 IoT Hub 互動時，你使用了連接字串。連接字串範例如下：
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-這個連接字符串由三部分組成，使用分號分隔，每部分是一個鍵和值：
+這個連接字串由三部分組成，以分號分隔；每部分都包含一個鍵和值：
 
-| 鍵 | 值 | 描述 |
+| 鍵 | 值 | 說明 |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | IoT Hub的URL |
-| DeviceId | `soil-moisture-sensor` | 設備的唯一ID |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | 設備和IoT Hub都知道的對稱密鑰 |
+| HostName | `soil-moisture-sensor.azure-devices.net` | IoT Hub 的 URL |
+| DeviceId | `soil-moisture-sensor` | 裝置的唯一 ID |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | 裝置和 IoT Hub 共用的對稱式金鑰 |
 
-連接字符串的最後一部分`SharedAccessKey`是設備和IoT Hub都知道的對稱密鑰。這個密鑰不會從設備發送到雲端，也不會從雲端發送到設備。它用於加密發送或接收的數據。
+此連接字串的最後一部分， `SharedAccessKey`是裝置和 IoT Hub 共用的對稱式金鑰。這把金鑰絕不會由裝置傳送到雲端，亦不會由雲端傳送到裝置。相反，它會用來加密傳送或接收的資料。
 
-✅ 做一個實驗：如果你在連接物聯網設備時更改連接字符串中的`SharedAccessKey`部分，會發生什麼？試試看。
+✅ 做個實驗。你認為如果連接 IoT 裝置時更改連接字串中的 `SharedAccessKey` 部分，會發生甚麼事？試試看。
 
-當設備首次嘗試連接時，它會發送一個共享訪問簽名（SAS）令牌，該令牌由IoT Hub的URL、一個訪問簽名的到期時間戳（通常是當前時間起的一天）和一個簽名組成。這個簽名由URL和到期時間組成，並使用連接字符串中的共享訪問密鑰加密。
+裝置首次嘗試連接時，會傳送一個共用存取簽章 (SAS) 權杖，其中包含 IoT Hub 的 URL、存取簽章的到期時間 (通常是由現在起計 1 天)，以及簽章。簽章由 URL 和到期時間組成，並使用連接字串中的共用存取金鑰加密。
 
-IoT Hub使用共享訪問密鑰解密這個簽名，如果解密後的值與URL和到期時間匹配，設備就被允許連接。它還會驗證當前時間是否在到期時間之前，以防止惡意設備捕獲真實設備的SAS令牌並使用它。
+IoT Hub 會使用共用存取金鑰解密此簽章；如果解密後的值與 URL 及到期時間相符，便會允許裝置連接。它亦會確認目前時間尚未超過到期時間，以防惡意裝置擷取真實裝置的 SAS 權杖並加以使用。
 
-這是一種優雅的方式來驗證發送者是否是正確的設備。通過以解密和加密形式發送一些已知數據，服務器可以通過解密加密數據並確保結果與發送的解密版本匹配來驗證設備。如果匹配，則表明發送者和接收者擁有相同的對稱加密密鑰。
-> 💁 因為有過期時間，你的 IoT 裝置需要知道準確的時間，通常是從 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 伺服器讀取。如果時間不準確，連線將會失敗。
-連接後，所有從設備發送到 IoT Hub 或從 IoT Hub 發送到設備的數據都將使用共享訪問密鑰進行加密。
+這是一種巧妙的方法，可確認傳送者是正確的裝置。伺服器透過同時以解密和加密形式傳送已知資料，並確認解密加密資料後的結果與傳送的解密版本相符，便可驗證裝置。如果兩者相符，便表示傳送者和接收者都持有相同的對稱式加密金鑰。
 
-✅ 你認為如果多個設備共享相同的連接字串會發生什麼？
+> 💁 由於設有到期時間，你的 IoT 裝置需要知道準確時間，通常會從 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 伺服器讀取。如果時間不準確，連接便會失敗。
 
-> 💁 將此密鑰存儲在代碼中是一個糟糕的安全做法。如果黑客獲得你的源代碼，他們就能獲得你的密鑰。此外，在發布代碼時也會更加困難，因為你需要為每個設備重新編譯以更新密鑰。更好的方法是從硬件安全模組（HSM）加載此密鑰——這是一個存儲加密值的 IoT 設備芯片，代碼可以讀取這些值。
+連接後，所有由裝置傳送到 IoT Hub，或由 IoT Hub 傳送到裝置的資料，都會使用共用存取金鑰加密。
+
+✅ 你認為如果多部裝置共用同一條連接字串，會發生甚麼事？
+
+> 💁 將這個金鑰儲存在程式碼中並非良好的安全做法。如果黑客取得你的原始碼，就可以取得你的金鑰。發布程式碼時也會更麻煩，因為你需要為每部裝置使用更新後的金鑰重新編譯。較好的做法是從硬件安全模組載入這個金鑰——這是 IoT 裝置上的一塊晶片，可儲存經加密的值，並讓你的程式碼讀取。
 >
-> 在學習 IoT 時，通常更容易將密鑰放入代碼中，就像你在之前的課程中所做的那樣，但你必須確保此密鑰未被提交到公共源代碼控制中。
+> 學習 IoT 時，將金鑰放在程式碼中通常會較容易，就像你在較早的課堂中所做的一樣；但你必須確保不會將這個金鑰提交到公開的原始碼版本控制系統。
 
-設備有兩個密鑰以及兩個對應的連接字串。這使你可以輪換密鑰——即如果第一個密鑰被泄露，可以切換到另一個密鑰並重新生成第一個密鑰。
+裝置有 2 個金鑰，以及 2 個相應的連接字串。這樣你便可以輪換金鑰，也就是在第一個金鑰遭到洩露時，改用另一個金鑰，並重新產生第一個金鑰。
 
-### X.509 證書
+### X.509 憑證
 
-當你使用公鑰/私鑰對進行非對稱加密時，你需要向任何想要向你發送數據的人提供你的公鑰。問題是，接收者如何確定這確實是你的公鑰，而不是其他人冒充你？與其直接提供密鑰，你可以將公鑰放入由可信第三方驗證的證書中，這被稱為 X.509 證書。
+當你使用非對稱加密，並有一組公鑰/和私鑰時，你需要向任何想傳送資料給你的人提供你的公鑰。問題是，金鑰的接收者如何確定這確實是你的公鑰，而不是有人冒充你？你可以不直接提供金鑰，而是將公鑰放在由可信任第三方驗證的憑證中，這種憑證稱為 X.509 憑證。
 
-X.509 證書是包含公鑰部分的數字文件。它們通常由一些被稱為[證書授權機構](https://wikipedia.org/wiki/Certificate_authority) (CAs) 的可信組織簽發，並由 CA 進行數字簽名以表明密鑰是有效的並且來自你。你信任證書以及公鑰的來源，因為你信任 CA，就像你信任護照或駕駛執照是由可信的國家簽發的一樣。證書需要付費，因此你也可以“自簽名”，即自己創建並簽署證書，用於測試目的。
+X.509 憑證是數碼文件，當中包含公鑰/和私鑰組中的公鑰部分。這些憑證通常由稱為 [憑證授權單位](https://wikipedia.org/wiki/Certificate_authority) (（CA）)的多個可信任機構之一簽發，並由 CA 以數碼方式簽署，表示金鑰有效而且來自你。你信任該憑證，也相信公鑰來自憑證所指的人，因為你信任 CA；這就像你信任簽發護照或駕駛執照的國家，所以相信相關證件一樣。憑證需要付費，因此你也可以為測試用途「自行簽署」，即自行建立並簽署憑證。
 
-> 💁 你絕不應該在生產環境中使用自簽名證書。
+> 💁 切勿在正式發布版本中使用自行簽署的憑證。
 
-這些證書包含多個字段，包括公鑰的來源、簽發證書的 CA 的詳細信息、證書的有效期以及公鑰本身。在使用證書之前，最好通過檢查其是否由原始 CA 簽名來驗證它。
+這些憑證包含多個欄位，包括公鑰所屬對象、簽發憑證的 CA 詳情、有效期，以及公鑰本身。使用憑證前，最好先檢查憑證是否由原始 CA 簽署，以驗證憑證。
 
-✅ 你可以在 [Microsoft Understanding X.509 Public Key Certificates tutorial](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields) 中查看證書字段的完整列表。
+✅ 你可以在以下 [Microsoft《了解 X.509 公開金鑰憑證》教學](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-使用 X.509 證書時，發送方和接收方都會擁有自己的公鑰和私鑰，以及包含公鑰的 X.509 證書。然後他們以某種方式交換 X.509 證書，使用彼此的公鑰加密發送的數據，並使用自己的私鑰解密接收到的數據。
+中閱讀憑證欄位的完整清單。使用 X.509 憑證時，傳送者和接收者都會有自己的公鑰和私鑰，也都會有包含公鑰的 X.509 憑證。然後，他們會以某種方式交換 X.509 憑證，使用對方的公鑰加密所傳送的資料，並使用自己的私鑰解密所接收的資料。
 
-![與其共享公鑰，你可以共享證書。證書的使用者可以通過檢查簽署證書的授權機構來驗證它是否來自你。](../../../../../translated_images/zh-HK/send-message-certificate.9cc576ac1e46b76e.webp)
+![你可以分享憑證，而非分享公鑰。憑證使用者可以向簽署憑證的憑證授權單位查證，確認憑證來自你。](../../../../../translated_images/zh-HK/send-message-certificate.9cc576ac1e46b76e.webp)
 
-使用 X.509 證書的一大優勢是它們可以在設備之間共享。你可以創建一個證書，將其上傳到 IoT Hub，並將其用於所有設備。每個設備只需要知道私鑰即可解密從 IoT Hub 接收到的消息。
+使用 X.509 憑證的一大優點是可以在裝置之間共用。你可以建立一個憑證並上載到 IoT Hub，供所有裝置使用。每部裝置只需知道私鑰，便可解密從 IoT Hub 接收的訊息。
 
-設備用於加密發送到 IoT Hub 的消息的證書由 Microsoft 發布。這是許多 Azure 服務使用的相同證書，有時已內置於 SDK 中。
+裝置用來加密傳送至 IoT Hub 的訊息的憑證由 Microsoft 發布。許多 Azure 服務都使用同一個憑證，有時它也會內置於 SDK 中
 
-> 💁 記住，公鑰就是公鑰。Azure 公鑰只能用於加密發送到 Azure 的數據，不能用於解密，因此可以隨處共享，包括在源代碼中。例如，你可以在 [Azure IoT C SDK 源代碼](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c) 中看到它。
+> 💁 請記住，公鑰就是公開的。Azure 公鑰只能用來加密傳送至 Azure 的資料，不能用來解密資料，因此可以隨處分享，包括放在原始碼中。例如，你可以在以下位置找到它： [Azure IoT C SDK 原始碼](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ X.509 證書有很多術語。你可以在 [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn) 中閱讀一些可能遇到的術語的定義。
+✅ X.509 憑證有很多專門用語。你可以在以下文章中閱讀一些你可能會遇到的術語解釋： [X.509 憑證術語淺白指南](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## 生成並使用 X.509 證書
+## 產生及使用 X.509 憑證
 
-生成 X.509 證書的步驟如下：
+產生 X.509 憑證的步驟如下：
 
-1. 創建公鑰/私鑰對。最廣泛使用的生成公鑰/私鑰對的算法之一是 [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA)。
+1. 建立公鑰/和私鑰組。最常用來產生公鑰/和私鑰組的演算法之一稱為 [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(（RSA）。).
 
-1. 提交公鑰及相關數據進行簽名，可以由 CA 簽名，也可以自簽名。
+1. 提交公鑰及相關資料，交由 CA 簽署，或自行簽署
 
-Azure CLI 提供了命令來在 IoT Hub 中創建新的設備身份，並自動生成公鑰/私鑰對以及自簽名證書。
+Azure CLI 提供指令，可在 IoT Hub 中建立新的裝置身分識別，並自動產生公鑰/和私鑰組，以及建立自行簽署的憑證。
 
-> 💁 如果你想查看詳細步驟，而不是使用 Azure CLI，你可以在 [Microsoft IoT Hub 文檔中的使用 OpenSSL 創建自簽名證書教程](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn) 中找到。
+> 💁 如果你想詳細了解這些步驟，而不是使用 Azure CLI，可以參閱 [Microsoft IoT Hub 文件中的《使用 OpenSSL 建立自行簽署憑證》教學](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### 任務 - 使用 X.509 證書創建設備身份
+### 工作 — 使用 X.509 憑證建立裝置身分識別
 
-1. 運行以下命令以註冊新的設備身份，並自動生成密鑰和證書：
+1. 執行以下指令以註冊新的裝置身分識別，並自動產生金鑰和憑證：
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -191,46 +193,48 @@ Azure CLI 提供了命令來在 IoT Hub 中創建新的設備身份，並自動�
 
     將 `<hub_name>` 替換為你用於 IoT Hub 的名稱。
 
-    這將創建一個 ID 為 `soil-moisture-sensor-x509` 的設備，以區分你在上一課中創建的設備身份。此命令還會在當前目錄中創建兩個文件：
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` - 此文件包含設備的私鑰。
-    * `soil-moisture-sensor-x509-cert.pem` - 此文件是設備的 X.509 證書。
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    請妥善保管這些文件！私鑰文件不應提交到公共源代碼控制中。
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### 任務 - 在設備代碼中使用 X.509 證書
+### 工作 — 在裝置程式碼中使用 X.509 憑證
 
-按照相關指南，使用 X.509 證書將你的 IoT 設備連接到雲端：
+按照相關指南，使用 X.509 憑證將 IoT 裝置連接到雲端：
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [單板計算機 - Raspberry Pi/虛擬 IoT 設備](single-board-computer-x509.md)
+* [Arduino — Wio Terminal](wio-terminal-x509.md)
+* [單板電腦 — Raspberry Pi/虛擬 IoT 裝置](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 挑戰
 
-創建、管理和刪除 Azure 服務（如資源組和 IoT Hub）有多種方法。一種方法是使用 [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn)——一個基於網頁的界面，提供 GUI 來管理你的 Azure 服務。
+建立、管理和刪除 Azure 服務（例如資源群組和 IoT Hub）有多種方法。其中一種方法是使用 [Azure Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) ——一個以網頁為基礎的介面，提供圖形使用者介面，讓你管理 Azure 服務。
 
-前往 [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) 並探索該入口。看看你是否能使用該入口創建一個 IoT Hub，然後將其刪除。
+前往 [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) 並探索該入口網站。試試看能否使用入口網站建立 IoT Hub，然後將它刪除。
 
-**提示** - 通過入口創建服務時，你不需要提前創建資源組，可以在創建服務時創建資源組。完成後請確保刪除它！
+<strong>提示</strong> ——透過入口網站建立服務時，你不必預先建立資源群組；建立服務時可以一併建立。完成後記得將它刪除。!
 
-你可以在 [Azure portal documentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn) 中找到大量文檔、教程和指南。
+你可以在以下位置找到大量有關 Azure Portal 的文件、教學和指南： [Azure Portal 文件](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## 回顧與自學
+## 複習及自學
 
-* 在 [Wikipedia 的密碼學歷史頁面](https://wikipedia.org/wiki/History_of_cryptography) 上閱讀密碼學的歷史。
-* 在 [Wikipedia 的 X.509 頁面](https://wikipedia.org/wiki/X.509) 上閱讀 X.509 證書的相關內容。
+* 在以下頁面閱讀密碼學的歷史： [維基百科上的密碼學歷史頁面](https://wikipedia.org/wiki/History_of_cryptography).
+* 在以下頁面閱讀 X.509 憑證： [維基百科上的 X.509 頁面](https://wikipedia.org/wiki/X.509).
 
 ## 作業
 
-[構建一個新的 IoT 設備](assignment.md)
+[建置新的 IoT 裝置](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為具權威性的來源。對於重要資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

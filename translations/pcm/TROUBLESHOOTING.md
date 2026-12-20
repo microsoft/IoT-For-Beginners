@@ -1,115 +1,115 @@
-# Troubleshooting Guide
+# Guide to solve problem
 
-Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginners curriculum. Wahala dem dey organized by category so e go easy to waka through dem.
+Dis guide go help you solve common problems wey you fit meet when you dey work with IoT for Beginners curriculum. We arrange the issues by category so you fit find dem easy.
 
-## Table of Contents
+## List of Contents
 
-- [Installation Issues](../..)
-  - [Python Installation](../..)
-  - [VS Code and Extensions](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Grove Libraries](../..)
-- [Hardware Issues](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtual Device (CounterFit)](../..)
-- [Connectivity Issues](../..)
-  - [WiFi Connection](../..)
-  - [Cloud Services](../..)
-  - [MQTT](../..)
-- [Sensor and Actuator Issues](../..)
-  - [Grove Sensors](../..)
-  - [Camera](../..)
-  - [Microphone and Speaker](../..)
-- [Development Environment Issues](../..)
-  - [VS Code](../..)
-  - [Python Virtual Environments](../..)
-  - [Dependencies](../..)
-- [Performance Issues](../..)
-- [Common Error Messages](../..)
-- [Getting Help](../..)
+- [Installation Problems](#installation-issues)
+  - [Python Installation](#python-installation)
+  - [VS Code and Extensions](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Grove Libraries](#grove-libraries)
+- [Hardware Problems](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtual Device (CounterFit)](#virtual-device-counterfit)
+- [Connection Problems](#connectivity-issues)
+  - [WiFi Connection](#wifi-connection)
+  - [Cloud Services](#cloud-services)
+  - [MQTT](#mqtt)
+- [Sensor and Actuator Problems](#sensor-and-actuator-issues)
+  - [Grove Sensors](#grove-sensors)
+  - [Camera](#camera)
+  - [Microphone and Speaker](#microphone-and-speaker)
+- [Development Environment Problems](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Python Virtual Environments](#python-virtual-environments)
+  - [Dependencies](#dependencies)
+- [Performance Problems](#performance-issues)
+- [Common Error Messages](#common-error-messages)
+- [How to Get Help](#getting-help)
 
 ---
 
-## Installation Issues
+## Installation Problems
 
 ### Python Installation
 
-#### Problem: Python version dey too old
+#### Problem: Python version don old too much
 **Error:** `Python 3.6 or higher is required`
 
-**Solution:**
-1. Download di latest Python 3 from [python.org](https://www.python.org/downloads/)
-2. For Windows installation, make sure say you check "Add Python to PATH"
-3. Verify di installation:
+**How to solve am:**
+1. Download the latest Python 3 from [python.org](https://www.python.org/downloads/)
+2. As you dey install am for Windows, tick "Add Python to PATH"
+3. Confirm say installation don work:
    ```bash
    python3 --version
    ```
 
-#### Problem: Plenty Python versions dey cause wahala
-**Symptoms:** Di wrong Python version dey run, packages dey install for wrong place
+#### Problem: Different Python versions dey cause wahala
+**Signs:** Wrong Python version dey run, and packages dey install for wrong place
 
-**Solution:**
-- **Windows:** Use `py -3` instead of `python` to explicitly call Python 3
+**How to solve am:**
+- **Windows:** Use `py -3` instead of `python` so you go call Python 3 directly
 - **macOS/Linux:** Use `python3` instead of `python`
-- Always create and use virtual environments for projects
+- Always create and use virtual environments for your projects
 
-#### Problem: pip command no dey work
+#### Problem: pip command no dey found
 **Error:** `'pip' is not recognized as an internal or external command`
 
-**Solution:**
+**How to solve am:**
 1. Try `pip3` instead of `pip`
 2. Or use `python -m pip` or `python3 -m pip`
-3. Make sure say Python dey added to PATH (reinstall Python and check di option)
+3. Make sure say Python don add to PATH (install Python again and tick the option)
 
 ### VS Code and Extensions
 
 #### Problem: Pylance extension no dey work
-**Symptoms:** No Python IntelliSense, code completion, or type checking
+**Signs:** No Python IntelliSense, code completion, or type checking
 
-**Solution:**
+**How to solve am:**
 1. Open VS Code Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`)
 2. Run "Python: Select Interpreter"
-3. Choose di correct Python interpreter (virtual environment if you dey use one)
+3. Choose the correct Python interpreter (virtual environment if you dey use one)
 4. Reload VS Code window
 
 #### Problem: VS Code no dey detect virtual environment
-**Symptoms:** Wrong Python interpreter selected
+**Signs:** Wrong Python interpreter don select
 
-**Solution:**
-1. Make sure say you don activate di virtual environment for terminal
+**How to solve am:**
+1. Make sure say you don activate the virtual environment for terminal
 2. Open Command Palette and run "Python: Select Interpreter"
-3. Select di interpreter from `.venv` folder
-4. Check di status bar (bottom left) make e show di correct Python version
+3. Select the interpreter from `.venv` folder
+4. Check the status bar (bottom left) show the correct Python version
 
 ### PlatformIO (Wio Terminal)
 
-#### Problem: PlatformIO installation dey fail
-**Error:** Different errors dey happen during PlatformIO installation
+#### Problem: PlatformIO installation fail
+**Error:** Different errors dey happen as you dey install PlatformIO
 
-**Solution:**
+**How to solve am:**
 1. Make sure say VS Code dey up to date
-2. Install di C/C++ extension first
-3. Restart VS Code after you don install PlatformIO
-4. Check your internet connection (PlatformIO dey download big big files)
+2. Install the C/C++ extension first
+3. Restart VS Code after you install PlatformIO
+4. Check your internet connection (PlatformIO dey download big files)
 
-#### Problem: Board no dey detected by PlatformIO
-**Symptoms:** You no fit upload code to Wio Terminal
+#### Problem: PlatformIO no dey detect board
+**Signs:** You no fit upload code to Wio Terminal
 
-**Solution:**
-1. Try different USB cable (some cables na charge-only)
+**How to solve am:**
+1. Try another USB cable (some cables na for charging only)
 2. Check Device Manager (Windows) or `ls /dev/tty*` (macOS/Linux)
 3. Install or update USB drivers
-4. Try different USB port
-5. Slide di power switch for Wio Terminal two times sharp sharp to enter bootloader mode
+4. Try another USB port
+5. Slide Wio Terminal power switch down and up quickly two times to enter bootloader mode
 
-#### Problem: Compilation errors for PlatformIO
+#### Problem: Compilation errors dey happen for PlatformIO
 **Error:** `fatal error: Arduino.h: No such file or directory`
 
-**Solution:**
-1. Delete di `.pio` folder inside your project
+**How to solve am:**
+1. Delete `.pio` folder inside your project
 2. Run "PlatformIO: Rebuild" from Command Palette
-3. Make sure di `platformio.ini` get correct board configuration:
+3. Make sure say `platformio.ini` get the correct board configuration:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
@@ -119,93 +119,93 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
 
 ### Grove Libraries
 
-#### Problem: Grove library no dey import for Raspberry Pi
+#### Problem: Grove library import fail for Raspberry Pi
 **Error:** `ModuleNotFoundError: No module named 'grove'`
 
-**Solution:**
-1. Reinstall Grove libraries:
+**How to solve am:**
+1. Install Grove libraries again:
    ```bash
    cd ~
    git clone https://github.com/Seeed-Studio/grove.py
    cd grove.py
    sudo pip3 install .
    ```
-2. If you dey use virtual environment, you fit need install am globally or copy libraries
-3. Check if I2C don enable: `sudo raspi-config nonint do_i2c 0`
+2. If you dey use virtual environment, you fit need to install am globally or copy the libraries
+3. Confirm say I2C don enable: `sudo raspi-config nonint do_i2c 0`
 
-#### Problem: Grove sensor no dey detected
+#### Problem: Grove sensor no dey detect
 **Error:** `IOError: [Errno 121] Remote I/O error`
 
-**Solution:**
-1. Check physical connections (make sure say Grove cable full ground)
-2. Verify sensor dey connected to correct port (analog, digital, I2C, UART)
-3. Run `i2cdetect -y 1` to check if device dey show for I2C bus
-4. Try different Grove cable
-5. Make sure Grove Base Hat dey properly sit for Raspberry Pi GPIO pins
+**How to solve am:**
+1. Check the physical connections (make sure say Grove cable enter finish)
+2. Confirm say sensor connect to the correct port (analog, digital, I2C, UART)
+3. Run `i2cdetect -y 1` to check whether device dey show for I2C bus
+4. Try another Grove cable
+5. Make sure say Grove Base Hat sit well on Raspberry Pi GPIO pins
 
 ---
 
-## Hardware Issues
+## Hardware Problems
 
 ### Raspberry Pi
 
-#### Problem: Raspberry Pi no go boot
-**Symptoms:** No display, no LED light dey blink, or rainbow screen
+#### Problem: Raspberry Pi no dey start
+**Signs:** No display, no LED activity, or rainbow screen
 
-**Solution:**
+**How to solve am:**
 1. **Check power supply:** Use official 5V 3A USB-C power supply for Pi 4
-2. **SD card wahala:** 
-   - Reformat SD card and reinstall Raspberry Pi OS
-   - Try different SD card (use recommended brands)
-   - Make sure SD card properly insert
-3. **Check HDMI connection:** Try both HDMI ports for Pi 4, use di one wey near power
+2. **SD card problems:** 
+   - Format SD card again and install Raspberry Pi OS again
+   - Try another SD card (use brands wey dem recommend)
+   - Make sure say SD card enter well
+3. **Check HDMI connection:** Try both HDMI ports for Pi 4; use the HDMI port wey dey near power
 
-#### Problem: You no fit SSH go Raspberry Pi
-**Symptoms:** Connection refused or timeout
+#### Problem: You no fit SSH to Raspberry Pi
+**Signs:** Connection refused or timeout
 
-**Solution:**
+**How to solve am:**
 1. Enable SSH:
-   - When you dey flash SD card with Raspberry Pi Imager, configure SSH for advanced options
-   - Or create empty file wey dem call `ssh` (no extension) for boot partition
+   - When you dey write SD card with Raspberry Pi Imager, set up SSH for advanced options
+   - Or create empty file wey dem name `ssh` (with no extension) inside boot partition
 2. Find Pi IP address:
-   - Check your router connected devices
+   - Check the devices wey connect to your router
    - Use `ping raspberrypi.local` (if mDNS dey work)
    - Use network scanning tools like `nmap` or Angry IP Scanner
 3. Check network:
-   - Make sure Pi dey for same network wit your computer
+   - Make sure say Pi dey on the same network with your computer
    - Try ethernet connection instead of WiFi
-4. Verify username/password (default: username `pi`, password `raspberry`)
+4. Confirm username/password (default: username `pi`, password `raspberry`)
 
-#### Problem: Grove Base Hat no dey recognized
-**Symptoms:** Sensors no dey work, I2C errors
+#### Problem: E no recognize Grove Base Hat
+**Signs:** Sensors no dey work, I2C errors dey happen
 
-**Solution:**
-1. Make sure Base Hat properly sit on all GPIO pins
-2. Check for bent pins on Pi or Base Hat
+**How to solve am:**
+1. Make sure say Base Hat sit well on all GPIO pins
+2. Check whether Pi or Base Hat get bent pins
 3. Enable I2C interface:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
-4. Verify I2C dey work: `i2cdetect -y 1`
+4. Confirm say I2C dey work: `i2cdetect -y 1`
 
-#### Problem: Raspberry Pi dey slow
-**Symptoms:** Laggy UI, slow response
+#### Problem: Raspberry Pi dey run slow
+**Signs:** UI dey lag, response dey slow
 
-**Solution:**
-1. Check SD card speed (use Class 10 or better, or SSD via USB)
-2. Free up disk space: `df -h` check am, delete unnecessary files
-3. Reduce GPU memory inside `raspi-config` if you no too dey use camera/display
-4. Close apps wey no need
-5. Try upgrade to Pi 4 with more RAM if you still dey use Pi 3 or older one
+**How to solve am:**
+1. Check SD card speed (use Class 10 or better, or SSD through USB)
+2. Free up disk space: `df -h` to check, delete files wey you no need
+3. Reduce GPU memory for `raspi-config` if you no dey use camera/display plenty
+4. Close apps wey you no need
+5. If you dey use Pi 3 or older, think about upgrading to Pi 4 wey get more RAM
 
 ### Wio Terminal
 
 #### Problem: Wio Terminal screen dey blank
-**Symptoms:** No display output after you upload code
+**Signs:** No display output after you upload code
 
-**Solution:**
-1. Check if code dey initialize di display (TFT_eSPI library)
+**How to solve am:**
+1. Check whether code initialize the display (TFT_eSPI library)
 2. Update Wio Terminal firmware from [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
 3. Add display initialization code:
    ```cpp
@@ -214,202 +214,203 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Try upload example sketch from PlatformIO to test hardware
+4. Try to upload example sketch from PlatformIO to test the hardware
 
 #### Problem: WiFi no dey work for Wio Terminal
-**Symptoms:** No fit connect WiFi, network errors
+**Signs:** You no fit connect to WiFi, network errors dey happen
 
-**Solution:**
+**How to solve am:**
 1. **Update WiFi firmware:** Follow [Wio Terminal WiFi firmware update guide](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Check WiFi credentials:** Make sure SSID and password correct
-3. **WiFi band:** Wio Terminal only fit use 2.4GHz WiFi (no 5GHz)
-4. **Signal strength:** Move closer to router
-5. **Router settings:** Some enterprise/WPA-Enterprise networks no dey work
+2. **Check WiFi login details:** Make sure say SSID and password correct
+3. **WiFi band:** Wio Terminal dey support 2.4GHz WiFi only (no be 5GHz)
+4. **Signal strength:** Move nearer to router
+5. **Router settings:** Some enterprise/WPA-Enterprise networks fit no work
 
-#### Problem: Wio Terminal no dey recognized by computer
-**Symptoms:** USB device no dey detected
+#### Problem: Computer no dey recognize Wio Terminal
+**Signs:** USB device no dey detect
 
-**Solution:**
-1. **Try different USB cable:** Use data cable, no be charge-only cable
-2. **Enter bootloader mode:** Slide power switch down two times sharp sharp
-   - Blue LED go pulse, device go show as "Arduino" for Device Manager
+**How to solve am:**
+1. **Try another USB cable:** Use data cable, no be cable wey dey charge only
+2. **Enter bootloader mode:** Slide power switch down and up quickly two times
+   - Blue LED suppose dey pulse, and device go show as "Arduino" for Device Manager
 3. **Install drivers (Windows):**
    - Download and install [Seeed USB driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Try different USB port:** No use USB hubs, use direct connection
+4. **Try another USB port:** No use USB hubs; connect am directly
 5. **Update system USB drivers**
 
 #### Problem: Sensors no dey work for Wio Terminal
-**Symptoms:** Grove sensors no dey read data
+**Signs:** Grove sensors no dey read data
 
-**Solution:**
+**How to solve am:**
 1. Check Grove cable connections
-2. Make sure you dey use correct Grove port (left or right)
-3. Include correct libraries for sensor
+2. Confirm say you dey use the correct Grove port (left or right)
+3. Add the correct libraries for sensor
 4. Check sensor power requirements
 5. Test sensor with example code from library
 
 ### Virtual Device (CounterFit)
 
-#### Problem: CounterFit app no go start
-**Error:** Different Python errors when you start CounterFit
+#### Problem: CounterFit app no dey start
+**Error:** Different Python errors dey happen as you dey start CounterFit
 
-**Solution:**
-1. Make sure virtual environment don activate
-2. Install or reinstall CounterFit:
+**How to solve am:**
+1. Make sure say virtual environment don activate
+2. Install/install CounterFit again:
    ```bash
    pip install CounterFit
    ```
-3. Check if port 5000 no dey already use:
+3. Check say port 5000 no dey use already:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Kill process wey dey use port 5000 or use different port:
+4. Stop the process wey dey use port 5000 or use another port:
    ```bash
    counterfit --port 5001
    ```
 
-#### Problem: No fit connect to CounterFit from code
+#### Problem: You no fit connect to CounterFit from code
 **Error:** Connection refused or timeout
 
-**Solution:**
-1. Verify say CounterFit dey run: Open browser go `http://127.0.0.1:5000`
-2. Check connection URL inside code match CounterFit address
-3. Make sure firewall no dey block connection
-4. Try restart both CounterFit app and your code
+**How to solve am:**
+1. Confirm say CounterFit dey run: Open browser go `http://127.0.0.1:5000`
+2. Check say connection URL for code match CounterFit address
+3. Make sure say firewall no dey block connection
+4. Try to restart CounterFit app and your code
 
 #### Problem: Sensors no dey show for CounterFit
-**Symptoms:** Created sensors no dey show for CounterFit UI
+**Signs:** Sensors wey you create no dey show for CounterFit UI
 
-**Solution:**
+**How to solve am:**
 1. Create sensors for CounterFit UI before you run code
 2. Refresh browser page
-3. Check sensor type match wetin code expect
+3. Check say sensor type match wetin code dey expect
 4. Clear browser cache
 
 ---
 
-## Connectivity Issues
+## Connection Problems
 
 ### WiFi Connection
 
 #### Problem: Device no fit connect to WiFi
-**Symptoms:** Connection timeout, authentication fail
+**Signs:** Connection timeout, authentication fail
 
-**Solution:**
-1. **Check SSID and password:** Make sure credentials correct
-2. **WiFi band:** Most IoT devices only support 2.4GHz (no 5GHz)
+**How to solve am:**
+1. **Check SSID and password:** Confirm say login details correct
+2. **WiFi band:** Most IoT devices dey support 2.4GHz only (no be 5GHz)
 3. **Router settings:**
-   - Disable AP isolation if e enable
-   - Use WPA2-PSK security (no use WPA3, WEP, or open network)
-   - Make sure DHCP dey enable
-4. **Hidden networks:** If SSID hidden, you fit need explicitly configure am
-5. **Signal strength:** Move device closer to router
-6. **Interference:** Other devices, microwaves, or walls fit interfere
+   - Disable AP isolation if e don enable
+   - Use WPA2-PSK security (no use WPA3, WEP, or open networks)
+   - Make sure say DHCP don enable
+4. **Hidden networks:** If SSID hide, you fit need to set am directly
+5. **Signal strength:** Move device nearer to router
+6. **Interference:** Other devices, microwaves, or walls fit disturb signal
 
-#### Problem: WiFi connection dey drop often
-**Symptoms:** Connection dey come and go
+#### Problem: WiFi connection dey cut often
+**Signs:** Connection dey come and go
 
-**Solution:**
-1. Check router stability and consider restart am
+**How to solve am:**
+1. Check whether router dey stable and think about restarting am
 2. Update device firmware
-3. Use static IP instead DHCP
-4. Reduce distance to router or add WiFi extender
-5. Check interference from other devices
-6. Make sure power supply steady (especially for Raspberry Pi)
+3. Use static IP instead of DHCP
+4. Move nearer to router or add WiFi extender
+5. Check whether other devices dey cause interference
+6. Confirm say power supply get enough power (especially for Raspberry Pi)
 
 ### Cloud Services
 
-#### Problem: No fit connect to Azure IoT Hub
-**Error:** Authentication fail, connection refused
+#### Problem: You no fit connect to Azure IoT Hub
+**Error:** Authentication fail, connection refuse
 
-**Solution:**
-1. **Verify credentials:**
+**How to solve am:**
+1. **Confirm login details:**
    - Check say connection string correct
-   - Make sure no extra spaces or line breaks inside connection string
-2. **Check device registration:** Device must register for IoT Hub
-3. **Firewall/proxy:** Make sure outbound MQTT (port 8883) or HTTPS (port 443) dey allowed
-4. **IoT Hub region:** Make sure IoT Hub dey run and no dey different region wey dey cause latency
-5. **Quota limits:** Check if free tier limit don pass
+   - Make sure say extra spaces or line breaks no dey inside connection string
+2. **Check device registration:** You must register device for IoT Hub
+3. **Firewall/proxy:** Make sure say outbound MQTT (port 8883) or HTTPS (port 443) dey allowed
+4. **IoT Hub region:** Make sure say IoT Hub dey run and e no dey another region wey fit cause delay
+5. **Quota limits:** Check whether you don pass free tier limits
 6. **Test connection:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
 #### Problem: Azure Functions no dey trigger
-**Symptoms:** Messages dey send but function no dey run
+**Signs:** Messages don send but function no dey run
 
-**Solution:**
-1. Check say Function App dey run (no stop)
-2. Verify connection string for Function App settings
+**How to solve am:**
+1. Check say Function App dey run (no be say e don stop)
+2. Confirm connection string for Function App settings
 3. Check function logs for Azure Portal
-4. Make sure Event Hub compatible endpoint configure correct
-5. Verify message format match function expectations
-6. Check Function App service plan (consumption or dedicated)
+4. Make sure say Event Hub compatible endpoint don configure well
+5. Check say message format match wetin function dey expect
+6. Check Function App service plan (consumption vs. dedicated)
 
 ### MQTT
-#### Problem: MQTT connection no fit connect
-**Error:** Connection refused, authentication fail
+
+#### Problem: MQTT connection no dey work
+**Error:** Connection dey refused, authentication fail
 
 **Solution:**
-1. **Broker address:** Make sure broker URL/IP dey correct
-2. **Port:** Check port number (1883 if no encryption, 8883 for TLS)
-3. **Authentication:** Make sure username/password dey correct if dem need am
-4. **TLS/SSL:** Make sure certificates valid and dem trust am
-5. **Firewall:** Check say port no block
-6. **Test with MQTT client:** Use MQTT Explorer or mosquitto_pub/sub test am
+1. **Broker address:** Check say broker URL/and IP correct
+2. **Port:** Check port number (1883 for unencrypted, 8883 for TLS)
+3. **Authentication:** Check username/and password if e need am
+4. **TLS/SSL:** Make sure say certificates valid and dem dey trusted
+5. **Firewall:** Check say dem no block port
+6. **Test am wit MQTT client:** Use MQTT Explorer or mosquitto_pub/sub to test am
 
-#### Problem: MQTT messages no dey reach
-**Symptoms:** Messages publish but subscribers no receive
+#### Problem: MQTT messages no dey arrive
+**Symptoms:** Dem publish messages but subscribers no dey receive dem
 
 **Solution:**
-1. **Topic names:** Make sure subscriber topic and publisher topic match well well
-2. **QoS level:** Try QoS 1 or 2 no be 0
-3. **Wildcards:** Check say topic wildcards dem use correct (`+` for one level, `#` for multiple levels)
-4. **Retained messages:** Publisher fit set retain flag to keep last message
-5. **Connection timing:** Make sure subscriber connect before messages publish
+1. **Topic names:** Check say subscriber topic match publisher topic exactly
+2. **QoS level:** Try QoS 1 or 2 instead of 0
+3. **Wildcards:** Check say dem dey use topic wildcards correctly (`+` for one level, `#` for plenty levels)
+4. **Retained messages:** Publisher fit set retain flag make e keep di last message
+5. **Connection timing:** Make sure say subscriber connect before dem publish messages
 
 ---
 
-## Sensor and Actuator Wahala
+## Sensor and Actuator Problems
 
 ### Grove Sensors
 
-#### Problem: Sensor dey give wrong values
-**Symptoms:** Readings na 0, -1, or nonsense values
+#### Problem: Sensor dey return wrong values
+**Symptoms:** Readings na 0, -1, or values wey no make sense
 
 **Solution:**
-1. **Check connections:** Make sure sensor connect well
-2. **Correct port:** Make sure sensor dey correct port type:
+1. **Check connections:** Make sure say dem connect sensor well
+2. **Correct port:** Check say sensor dey correct type of port:
    - Analog sensors → Analog ports (A0, A2, A4)
    - Digital sensors → Digital ports (D5, D16, D18, etc.)
    - I2C sensors → I2C ports
 3. **Calibration:** Some sensors need calibration (soil moisture, light)
-4. **Power cycle:** Unplug and plug sensor back
-5. **Sensor datasheet:** Check sensor specs and wetin e need
+4. **Power cycle:** Disconnect and connect sensor again
+5. **Sensor datasheet:** Check sensor specifications and wetin e need
 
-#### Problem: Capacitive soil moisture sensor always say wet
-**Symptoms:** Sensor dey read high moisture even if soil dry
+#### Problem: Capacitive soil moisture sensor dey always read say e wet
+**Symptoms:** Sensor dey read high moisture even when ground dry
 
 **Solution:**
-1. **Calibration needed:** Soil sensors need calibration:
+1. **E need calibration:** Soil sensors need calibration:
    - Read value for air (dry baseline)
    - Read value for water (wet baseline)
    - Map readings between these values
 2. **Check sensor coating:** Moisture sensors fit spoil if coating damage
-3. **Placement:** Make sure sensor fully put insi soil
+3. **Placement:** Make sure say sensor enter soil finish
 
-#### Problem: Temperature/humidity sensor readings no correct
+#### Problem: Temperature/and humidity sensor readings no correct
 **Symptoms:** DHT11/DHT22 dey show wrong temperature or humidity
 
 **Solution:**
-1. **Sensor placement:** Avoid direct sunlight, heat, or strong airflow
-2. **Warm-up time:** Allow sensor 2 seconds after power on before read
-3. **Read frequency:** DHT sensors need time between reads (at least 2 seconds)
-4. **Check for condensation:** Fit affect readings
-5. **Sensor quality:** DHT11 no too accurate like DHT22
+1. **Sensor placement:** No put am for direct sunlight, near heat source, or where air dey flow
+2. **Warm-up time:** Make sensor wait 2 seconds after power-on before you read am
+3. **Read frequency:** DHT sensors need time between readings (at least 2 seconds)
+4. **Check for condensation:** E fit affect readings
+5. **Sensor quality:** DHT11 no accurate reach DHT22
 
 ### Camera
 
-#### Problem: Camera no dey detect for Raspberry Pi
+#### Problem: Raspberry Pi no detect camera
 **Error:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **Solution:**
@@ -418,9 +419,9 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
    sudo raspi-config
    ```
    Go Interface Options → Camera → Enable
-2. **Check ribbon cable:** Make sure camera cable correctly insert
-   - Blue side face USB ports for Pi Zero
-   - Blue side face away from USB ports for Pi 4
+2. **Check ribbon cable:** Make sure say dem insert camera cable well
+   - Blue side dey face USB ports for Pi Zero
+   - Blue side dey face away from USB ports for Pi 4
 3. **Update firmware:**
    ```bash
    sudo apt update
@@ -432,35 +433,35 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
    raspistill -o test.jpg
    ```
 
-#### Problem: Camera pictures no clear
-**Symptoms:** Blurry, dark, or washed-out pictures
+#### Problem: Camera images no get good quality
+**Symptoms:** Images dey blur, dark, or faded
 
 **Solution:**
-1. **Focus:** Remove protective film from lens, adjust focus if fit adjust
-2. **Lighting:** Make sure light enuf
+1. **Focus:** Comot protective film from lens, adjust focus if e dey adjustable
+2. **Lighting:** Make sure say light dey enough
 3. **Camera settings:** Adjust exposure, ISO, white balance for code
-4. **Stability:** Keep camera steady, use tripod if need
-5. **Resolution:** No exceed camera max resolution
+4. **Stability:** Keep camera steady, use tripod if e need am
+5. **Resolution:** No pass camera maximum resolution
 
 ### Microphone and Speaker
 
-#### Problem: No sound input/output
-**Symptoms:** Microphone no record, speaker no play sound
+#### Problem: Audio input no dey/or output
+**Symptoms:** Microphone no dey record, speaker no dey play
 
 **Solution:**
-1. **Check connections:** Make sure audio devices well connect
+1. **Check connections:** Check say dem connect audio devices well
 2. **Test hardware:**
    - Speaker: `speaker-test -t wav -c 2`
-   - Microphone: `arecord -l` to list, `arecord test.wav` to record
+   - Microphone: `arecord -l` to list am, `arecord test.wav` to record
 3. **Volume settings:** Check and adjust volume:
    ```bash
    alsamixer
    ```
 4. **Select audio device:** Specify correct audio device for code
-5. **Driver issues:** Update ALSA or reinstall audio drivers
+5. **Driver problems:** Update ALSA or install audio drivers again
 
 #### Problem: ReSpeaker hat no dey work
-**Symptoms:** Audio device no detect
+**Symptoms:** E no detect audio device
 
 **Solution:**
 1. **Install drivers:**
@@ -472,87 +473,87 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
    ```
 2. **Check installation:** `arecord -l` suppose list ReSpeaker
 3. **Update firmware:** Some Pi OS versions need driver updates
-4. **Check seating:** Make sure hat proper connect to GPIO pins
+4. **Check how e sit:** Make sure say dem connect hat well to GPIO pins
 
 ---
 
-## Development Environment Wahala
+## Development Environment Problems
 
 ### VS Code
 
-#### Problem: Terminal no dey activate virtual environment automatically
-**Symptoms:** Terminal open but venv no activate
+#### Problem: Terminal no dey activate virtual environment by itself
+**Symptoms:** Terminal open but e no activate venv
 
 **Solution:**
 1. **Set Python interpreter:** Command Palette → "Python: Select Interpreter" → Choose venv
-2. **Restart VS Code** after selecting interpreter
+2. **Restart VS Code** after you select interpreter
 3. **Check settings:** For `settings.json`, add:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
 #### Problem: Code no dey run for device
-**Symptoms:** Code dey run but nothing happen for device
+**Symptoms:** Code dey run but nothing dey happen for device
 
 **Solution:**
-1. **Make sure code save** (check dot for file tab)
+1. **Check say you save code** (check dot for file tab)
 2. **Check which Python dey run:** `which python` or `where python`
-3. **For Wio Terminal:** Make sure code upload via PlatformIO (click upload button)
-4. **For Raspberry Pi:** SSH into Pi and run code there
+3. **For Wio Terminal:** Make sure say you upload code through PlatformIO (click upload button)
+4. **For Raspberry Pi:** SSH enter Pi and run code there
 5. **Check output window** for errors
 
 #### Problem: IntelliSense no dey show library functions
 **Symptoms:** No autocomplete for imported modules
 
 **Solution:**
-1. Make sure library dey install for current environment
+1. Make sure say you install library for current environment
 2. Reload VS Code window
-3. Check Python interpreter dey correct
-4. Install type stubs if dey: `pip install types-<library-name>`
+3. Check say Python interpreter correct
+4. Install type stubs if dem dey available: `pip install types-<library-name>`
 
 ### Python Virtual Environments
 
-#### Problem: No fit create virtual environment
+#### Problem: You no fit create virtual environment
 **Error:** `The virtual environment was not created successfully`
 
 **Solution:**
 1. **Install venv module:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
    - macOS: E suppose dey inside Python
-   - Windows: Reinstall Python with all components
-2. **Check Python installation:** Make sure Python well install
-3. **Use full path:** Try `python3 -m venv .venv` with explicit python3 command
+   - Windows: Install Python again wit all components
+2. **Check Python installation:** Check say you install Python well
+3. **Use full path:** Try `python3 -m venv .venv` wit explicit python3 call
 
 #### Problem: Packages install for wrong place
-**Symptoms:** Import error after package install
+**Symptoms:** Import error after you install package
 
 **Solution:**
-1. **Make sure venv activate:** Command prompt go show `(.venv)`
+1. **Check say venv dey active:** Command prompt suppose show `(.venv)`
 2. **Check pip location:** `which pip` suppose point to `.venv/bin/pip`
-3. **Reinstall for venv:** Activate venv, then `pip install <package>`
-4. **No use sudo with pip** inside virtual environment
+3. **Install am again inside venv:** Activate venv, then `pip install <package>`
+4. **No use sudo wit pip** inside virtual environment
 
-#### Problem: Virtual environment no portable
-**Symptoms:** Venv no dey work after move or for different computer
+#### Problem: Virtual environment no dey portable
+**Symptoms:** Venv no dey work after you move am or use am for another computer
 
 **Solution:**
-1. **No move venvs:** Delete and recreate for new location
+1. **No move venvs:** Delete am and create am again for new place
 2. **Use requirements.txt:**
    ```bash
    pip freeze > requirements.txt
    pip install -r requirements.txt
    ```
-3. **Recreate venv:**
+3. **Create venv again:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # or run activate.bat for Windows
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
 ### Dependencies
 
-#### Problem: Package installation fail
-**Error:** Different pip errors during installation
+#### Problem: Package installation no dey work
+**Error:** Different pip errors dey happen during installation
 
 **Solution:**
 1. **Update pip:**
@@ -564,60 +565,60 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
    - macOS: `xcode-select --install`
    - Windows: Install Visual Studio Build Tools
 3. **Check internet connection**
-4. **Try different package index:** `pip install --index-url https://pypi.org/simple/ <package>`
-5. **Install specific version:** `pip install <package>==<version>`
+4. **Try another package index:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **Install particular version:** `pip install <package>==<version>`
 
-#### Problem: Dependency conflicts
+#### Problem: Dependency conflicts dey happen
 **Error:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **Solution:**
 1. **Use fresh virtual environment** for every project
 2. **Update packages:** `pip install --upgrade <package>`
 3. **Check requirements:** Use `pip check` to find conflicts
-4. **Install compatible versions:** Specify version ranges for requirements.txt
+4. **Install versions wey go work together:** Specify version ranges for requirements.txt
 
 ---
 
-## Performance Wahala
+## Performance Problems
 
-### Problem: Code dey run slow
-**Symptoms:** Delays, timeouts, e no dey respond well
+### Problem: Code dey run slowly
+**Symptoms:** Delay, timeout, or e no dey respond
 
 **Solution:**
-1. **Reduce sensor read frequency:** No read sensors too many times
-2. **Optimize loops:** No busy-wait, use sleep() or delay
-3. **Memory wahala:**
-   - Close apps wey no need
-   - Free storage space
+1. **Reduce how often you dey read sensor:** No read sensors too often
+2. **Make loops work better:** No use busy-waiting, use sleep() or delays
+3. **Memory problems:**
+   - Close applications wey you no need
+   - Free up storage space
    - Monitor with `top` or `htop` for Pi
 4. **SD card speed:** Use faster SD card or SSD for Raspberry Pi
 5. **Network delays:** Use async operations for network calls
 
-### Problem: Out of memory errors
-**Error:** `MemoryError` or system freeze
+### Problem: Out of memory errors dey happen
+**Error:** `MemoryError` or system dey freeze
 
 **Solution:**
 1. **For Raspberry Pi:**
-   - Close unneeded apps
+   - Close applications wey you no need
    - Increase swap space
-   - Use lighter OS (Lite version)
-   - Upgrade RAM (Pi 4 get 2/4/8GB options)
+   - Use OS wey no heavy (Lite version)
+   - Upgrade RAM (Pi 4 get 2/4/and 8GB options)
 2. **For Wio Terminal:**
    - Reduce buffer sizes
    - Use smaller images
-   - Optimize string usage
-   - Check for memory leaks (unreleased memory)
+   - Make string usage more efficient
+   - Check for memory leaks (memory wey dem no release)
 
 ### Problem: Data loss or corruption
-**Symptoms:** Messages missing, files corrupted
+**Symptoms:** Messages dey miss, files don spoil
 
 **Solution:**
-1. **SD card wahala:**
-   - Use quality SD cards (no cheap or fake ones)
-   - Backup regularly
-   - Clean shutdown (no unplug directly)
+1. **SD card problems:**
+   - Use SD cards wey get good quality (no use cheap/fake ones)
+   - Do backups regularly
+   - Shut down well (no pull power)
 2. **Buffer overflow:** Increase buffer sizes for code
-3. **Network reliability:** Use retry logic and error handling
+3. **Network reliability:** Add retry logic and error handling
 4. **Quality of Service:** Use MQTT QoS 1 or 2 for important messages
 
 ---
@@ -625,55 +626,55 @@ Dis guide go help you solve common wahala wen you dey work wit di IoT for Beginn
 ## Common Error Messages
 
 ### `ModuleNotFoundError: No module named 'X'`
-**Cause:** Package no install or virtual environment no activate
+**Cause:** You no install package or virtual environment no dey active
 
 **Solution:**
 ```bash
 pip install X
 ```
-Make sure virtual environment don activate first.
+Make sure say virtual environment dey active first.
 
-### `Permission denied` on Linux/macOS
-**Cause:** Need elevated permissions or file permission problem
+### `Permission denied` for Linux/macOS
+**Cause:** You need higher permissions or file permissions get problem
 
 **Solution:**
-- For system commands: Use `sudo`
-- For pip: NO use sudo with venv, activate venv first
-- For serial port: Add user to dialout group: `sudo usermod -a -G dialout $USER`, then logout/login
+- For system operations: Use `sudo`
+- For pip: NO use sudo wit venv, activate venv first
+- For serial port: Add user to dialout group: `sudo usermod -a -G dialout $USER`, then log out/and log in
 
 ### `OSError: [Errno 98] Address already in use`
-**Cause:** Port don already dey use by another process
+**Cause:** Another process dey use port already
 
 **Solution:**
 1. Find process wey dey use port: `lsof -i :<port>` or `netstat -ano | findstr :<port>`
-2. Kill process or use different port inside your code
+2. Kill process or use another port for your code
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Cause:** SSL certificate validation fail
+**Cause:** SSL certificate validation dey fail
 
 **Solution:**
 1. Update certificates: `pip install --upgrade certifi`
-2. Check system time correct: `date`
-3. For development only (no production): Disable verification for code
+2. Check say system time correct: `date`
+3. Na for development only (no be production): Disable verification for code
 
 ### `IndentationError: unexpected indent`
-**Cause:** Python indentation wahala (mix tabs and spaces)
+**Cause:** Python indentation problems (mixing tabs/and spaces)
 
 **Solution:**
-1. Use consistent indentation (4 spaces na Python standard)
-2. Configure editor to use spaces not tabs
+1. Use same indentation style every time (4 spaces na Python standard)
+2. Set editor make e use spaces instead of tabs
 3. VS Code: Set `"editor.insertSpaces": true` and `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` or `UnicodeEncodeError`
-**Cause:** Character encoding wahala
+**Cause:** Character encoding problems
 
 **Solution:**
 ```python
-# Wen you dey read files
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Wen you dey write files
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
@@ -682,71 +683,71 @@ with open('file.txt', 'w', encoding='utf-8') as f:
 
 ## How to Get Help
 
-If you don try all these troubleshooting steps and you still get wahala:
+If you don try these troubleshooting steps but the problem still dey:
 
-### 1. Check Existing Resources
-- **Documentation:** Read [README](README.md) and lesson instructions
-- **Hardware guides:** Check [hardware.md](hardware.md) for hardware info
-- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) for Grove parts
+### 1. Check Resources Wey Already Dey
+- **Documentation:** Check the [README](README.md) and lesson instructions
+- **Hardware guides:** Check [hardware.md](hardware.md) for information about particular hardware
+- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) for Grove components
 
-### 2. Search for Similar Issues
-- **GitHub Issues:** Search [existing issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-- **Stack Overflow:** Search error messages
-- **Device forums:** Check Raspberry Pi or Arduino forums
+### 2. Search for Similar Problems
+- **GitHub Issues:** Search [issues wey don already dey](https://github.com/microsoft/IoT-For-Beginners/issues)
+- **Stack Overflow:** Search for error messages
+- **Device forums:** Check Raspberry Pi forums or Arduino forums
 
-### 3. Create a GitHub Issue
+### 3. Create GitHub Issue
 If you no fit find solution:
-1. Go [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
+1. Go to [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
 2. Click "New Issue"
-3. Give:
-   - Clear description of problem
-   - Steps to reproduce
+3. Provide:
+   - Clear explanation of the problem
+   - Steps to make am happen again
    - Error messages (full text)
-   - Hardware/software versions
-   - Wetin you don try before
-   - Screenshots if e fit help
+   - Hardware/and software versions
+   - Wetin you don already try
+   - Screenshots if e concern am
 
 ### 4. Join the Community
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Provide Good Bug Reports
-Good bug report gots to get:
-- **Environment:** OS, Python version, hardware wey dem use
-- **Steps to reproduce:** Exact steps wey dey cause the mata
-- **Expected behavior:** Wetin suppose happen
-- **Actual behavior:** Wetin really dey happen
-- **Error messages:** Complete error text, no screenshots
-- **Code:** Small code example wey fit produce the matter
+### 5. Write Good Bug Reports
+Good bug report get:
+- **Environment:** OS, Python version, hardware wey you use
+- **Steps to make am happen again:** Exact steps wey cause the problem
+- **Wetin you expect make happen:** Wetin suppose happen
+- **Wetin really happen:** Wetin actually happen
+- **Error messages:** Complete error text, no be screenshots
+- **Code:** Small code example wey fit reproduce di problem
 
 ---
 
-## Tips for Prevention
+## Tips to Prevent Problems
 
 ### General Best Practices
-1. **Keep backups:** Regular backup of working SD cards/code
-2. **Document changes:** Write down wetin dey work inside comments
-3. **Version control:** Use git to track code changes
-4. **Test incrementally:** Test small small changes before you join dem together
-5. **Read error messages:** Dem dey usually yan you exactly wetin wrong
+1. **Keep backups:** Make regular backups of SD cards wey dey work/code
+2. **Document changes:** Write down wetin dey work for comments
+3. **Use version control:** Use git to track code changes
+4. **Test small-small:** Test small changes before you combine dem
+5. **Read error messages:** Dem often tell you exactly wetin no dey work
 6. **Update regularly:** Keep software/firmware up to date
 7. **Use quality components:** No use cheap cables/power supplies
-8. **Stable power:** Use correct power supply (especially Pi)
+8. **Stable power:** Use correct power supply (especially for Pi)
 
 ### Development Workflow
-1. **Start simple:** Begin with example code wey dey work
-2. **One change at a time:** E go easier to find wetin break
-3. **Test frequently:** Catch problems early
-4. **Keep it clean:** Arrange files and code well well
-5. **Comment code:** Future you go appreciate am
+1. **Start simple:** Start with example code wey dey work
+2. **Make one change at a time:** E go easier to find wetin cause problem
+3. **Test often:** Catch problems early
+4. **Keep am tidy:** Arrange files and code well
+5. **Add comments to code:** Your future self go appreciate am
 
 ---
 
-*Dis troubleshooting guide na community dey maintain am. If you find solution to problem wey no dey here, abeg consider [contributing](CONTRIBUTING.md) to help others!*
+*Di community dey maintain dis troubleshooting guide. If you find solution to problem wey no dey listed here, abeg consider [contribute](CONTRIBUTING.md) to help oda people!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dis dokiment na di one wey AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) translate. Even though we try make e correct, abeg sabi say automated translation fit get some mistakes or gbege. Di original dokiment wey e dey for im own language na di correct one wey you suppose trust. If na serious mata, na professional human translation you suppose use. We no go carry any blame if people no understand well or dem knack wrong meaning from dis translation.
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

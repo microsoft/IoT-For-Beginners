@@ -1,22 +1,26 @@
-# 関数バインディングを調査する
+# 関数バインディングを調べる
 
 ## 手順
 
-関数バインディングを使用すると、`main`関数から返されたデータをBlobストレージに保存することができます。Azure Storageアカウント、コレクション、その他の詳細は`function.json`ファイルで設定されます。
+関数から返すことで、コードから BLOB ストレージに BLOB を保存できます `main` 。Azure Storage アカウント、コレクション、その他の詳細は `function.json` ファイルで設定します。
 
-Azureやその他のMicrosoftテクノロジーを使用する際、最も信頼できる情報源は[Microsoftのドキュメント](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn)です。この課題では、Azure Functionsのバインディングに関するドキュメントを読み、出力バインディングの設定方法を理解する必要があります。
+Azure やその他の Microsoft テクノロジーを扱う際、最も信頼できる情報源は [docs.com にある Microsoft のドキュメント](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn)です。この課題では、出力バインディングの設定方法を確認するために、Azure Functions のバインディングに関するドキュメントを読む必要があります。
 
-以下のページを参考にして始めてください：
+まずは、次のページを確認してください。
 
-* [Azure Functionsのトリガーとバインディングの概念](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Azure FunctionsのAzure Blobストレージバインディング概要](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure FunctionsのAzure Blobストレージ出力バインディング](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions のトリガーとバインディングの概念](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions の Azure Blob Storage バインディングの概要](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Azure Functions の Azure Blob Storage 出力バインディング](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## 評価基準
 
-| 基準 | 優秀 | 適切 | 改善が必要 |
+| 評価項目 | 優秀 | 十分 | 改善が必要 |
 | -------- | --------- | -------- | ----------------- |
-| Blobストレージの出力バインディングを設定する | 出力バインディングを設定し、Blobを返してBlobストレージに正常に保存できた | 出力バインディングを設定するか、Blobを返すことはできたが、Blobストレージに正常に保存することができなかった | 出力バインディングを設定することができなかった |
+| Blob Storage 出力バインディングを構成する | 出力バインディングを構成し、BLOB を返して、Blob Storage に正常に保存できた | 出力バインディングの構成、または BLOB の返却はできたが、Blob Storage への保存には成功しなかった |  出力バインディングを構成できなかった |
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

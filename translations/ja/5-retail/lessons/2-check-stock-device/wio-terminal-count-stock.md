@@ -1,26 +1,26 @@
-# IoTデバイスで在庫をカウントする - Wio Terminal
+# IoTデバイスから在庫数をカウントする - Wio Terminal
 
-予測結果とそのバウンディングボックスを組み合わせることで、画像内の在庫をカウントすることができます。
+予測結果とそのバウンディングボックスを組み合わせることで、画像内の在庫数をカウントできます。
 
-## 在庫をカウントする
+## 在庫数をカウントする
 
-![各缶の周りにバウンディングボックスが描かれたトマトペーストの缶4つ](../../../../../translated_images/ja/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![各缶の周囲にバウンディングボックスが表示されたトマトペーストの缶4個](../../../../../translated_images/ja/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-上記の画像では、バウンディングボックスが少し重なっています。この重なりがもっと大きい場合、バウンディングボックスが同じオブジェクトを示している可能性があります。オブジェクトを正確にカウントするには、重なりが大きいボックスを無視する必要があります。
+上の画像では、バウンディングボックスがわずかに重なっています。この重なりがもっと大きい場合、バウンディングボックスは同じ物体を示している可能性があります。物体を正しくカウントするには、大きく重なっているボックスを無視する必要があります。
 
-### タスク - 重なりを無視して在庫をカウントする
+### タスク - 重なりを無視して在庫数をカウントする
 
-1. `stock-counter`プロジェクトを開いていない場合は、開いてください。
+1. まだ開いていない場合は、お使いの `stock-counter` プロジェクトを開きます。
 
-1. `processPredictions`関数の上に、以下のコードを追加してください：
+1. の上にある `processPredictions` 関数の上に、次のコードを追加します。
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    これは、バウンディングボックスが同じオブジェクトと見なされる前に許容される重なりの割合を定義します。0.20は20%の重なりを定義します。
+    これは、バウンディングボックスが同じ物体とみなされるまでに許容される重なりの割合を定義します。0.20は20%の重なりを定義します。
 
-1. その下で、`processPredictions`関数の上に、2つの矩形間の重なりを計算するコードを追加してください：
+1. この下、 `processPredictions` 関数の上に、2つの四角形の重なりを計算する次のコードを追加します。
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@
     }
     ```
 
-    このコードは、画像上のポイントを格納するための`Point`構造体を定義し、矩形を左上と右下の座標で定義するための`Rect`構造体を定義します。そして、左上と右下の座標から矩形の面積を計算する`area`関数を定義します。
+    このコードでは、 `Point` 画像上の点を格納するstructと、 `Rect` 左上と右下の座標を使って四角形を定義するstructを定義します。続いて、 `area` 左上と右下の座標から四角形の面積を計算する関数を定義します。
 
-    次に、2つの矩形の重なり面積を計算する`overlappingArea`関数を定義します。重なりがない場合は0を返します。
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. `overlappingArea`関数の下に、バウンディングボックスを`Rect`に変換する関数を宣言してください：
+1. の下にある `overlappingArea` 関数の下で、バウンディングボックスを `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@
     }
     ```
 
-    これは、オブジェクト検出器からの予測を受け取り、バウンディングボックスを抽出し、その値を使用して矩形を定義します。右側は左側に幅を加えて計算されます。下側は上側に高さを加えて計算されます。
+    に変換する関数を宣言します。
 
-1. 予測結果を互いに比較し、2つの予測結果が閾値以上の重なりを持つ場合、そのうちの1つを削除する必要があります。重なりの閾値は割合であるため、最小のバウンディングボックスのサイズに掛けて、画像全体の割合ではなくバウンディングボックスの割合を超えているかどうかを確認する必要があります。まず、`processPredictions`関数の内容を削除してください。
+1. 物体検出器から予測結果を受け取り、バウンディングボックスを取り出して、その値を使って四角形を定義します。右辺は左辺に幅を加えて計算します。下辺は上辺に高さを加えて計算します。 `processPredictions` 予測結果同士を比較し、2つの予測結果の重なりがしきい値を超えた場合は、そのうちの1つを削除する必要があります。重なりのしきい値は割合なので、最小のバウンディングボックスのサイズに掛けて、画像全体に対する割合ではなく、バウンディングボックスに対する指定の割合を重なりが超えているか確認する必要があります。まず、
 
-1. 空の`processPredictions`関数に以下を追加してください：
+1. 関数の内容を削除します。 `processPredictions` 空になった
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@
     }
     ```
 
-    このコードは、重ならない予測結果を格納するベクターを宣言します。そして、すべての予測結果をループし、バウンディングボックスから`Rect`を作成します。
+    関数に次のコードを追加します。 `Rect` このコードは、重なっていない予測結果を格納するvectorを宣言します。続いて、すべての予測結果をループ処理し、
 
-    次に、このコードは残りの予測結果をループします。現在の予測結果の次のものから開始します。これにより、予測結果が複数回比較されることを防ぎます。例えば、1と2が比較された後、2を1と比較する必要はなく、3、4などと比較するだけで済みます。
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    各予測結果のペアについて、重なり面積が計算されます。これが最小のバウンディングボックスの面積に対して閾値割合を超える場合、予測結果は通過しないとマークされます。すべての重なりを比較した後、予測結果がチェックを通過した場合、それは`passed_predictions`コレクションに追加されます。
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 これは重なりを削除する非常に単純な方法であり、重なりペアの最初のものを削除するだけです。実際のコードでは、複数のオブジェクト間の重なりを考慮したり、1つのバウンディングボックスが別のバウンディングボックスに含まれている場合を考慮したりするなど、より多くのロジックを追加する必要があります。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. その後、通過した予測結果の詳細をシリアルモニターに送信するコードを追加してください：
+1. を作成します。
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@
     }
     ```
 
-    このコードは、通過した予測結果をループし、その詳細をシリアルモニターに出力します。
+    その後、次のコードを追加して、通過した予測結果の詳細をシリアルモニターに送信します。
 
-1. その下に、カウントされたアイテムの数をシリアルモニターに出力するコードを追加してください：
+1. このコードは、通過した予測結果をループ処理し、その詳細をシリアルモニターに出力します。
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@
     Serial.println(" stock items.");
     ```
 
-    これにより、在庫レベルが低い場合にIoTサービスに通知を送ることができます。
+    この下に、カウントしたアイテム数をシリアルモニターに出力するコードを追加します。
 
-1. コードをアップロードして実行してください。カメラを棚の上のオブジェクトに向け、Cボタンを押してください。`overlap_threshold`値を調整して、予測結果が無視される様子を確認してください。
+1. これをIoTサービスに送信して、在庫が少なくなったときに通知することもできます。 `overlap_threshold` コードをアップロードして実行します。カメラを棚の物体に向け、Cボタンを押します。
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@
     Counted 4 stock items.
     ```
 
-> 💁 このコードは[code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal)フォルダーにあります。
+> の値を調整して、予測結果が無視される様子を確認してみましょう。 [このコードは/code-count](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) wio-terminalフォルダーにあります。
 
-😀 あなたの在庫カウンタープログラムは成功しました！
+😀 在庫カウントプログラムが完成しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

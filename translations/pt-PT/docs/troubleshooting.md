@@ -1,6 +1,6 @@
 # Guia de resolução de problemas do Raspberry Pi
 
-Este guia apresenta soluções para problemas comuns encontrados ao executar projetos de IoT em dispositivos Raspberry Pi.  
+Este guia apresenta soluções para problemas comuns que surgem ao executar projetos de IoT em dispositivos Raspberry Pi.  
 Foi concebido para principiantes que seguem o currículo IoT-For-Beginners, mas também é útil para o desenvolvimento geral no Pi.
 
 ---
@@ -15,15 +15,15 @@ Isto acontece quando os módulos Python necessários não estão instalados.
 pip3 install <module_name>
 ```
 
-### ❗ Permissão negada ao executar scripts
-Muitas vezes, isto deve-se ao acesso a GPIO, I2C ou ao hardware do sistema sem privilégios elevados.
+### ❗ Acesso negado ao executar scripts
+Acontece frequentemente ao aceder a GPIO, I2C ou ao hardware do sistema sem privilégios elevados.
 
 **Solução rápida:**
 ```bash
 sudo python3 script.py
 ```
 
-**Solução recomendada (evita usar `sudo` sempre):**
+**Solução recomendada (evita ter de usar `sudo` sempre):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -35,53 +35,53 @@ sudo reboot
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-Adicione o utilizador ao grupo GPIO:
+Adicionar o utilizador ao grupo GPIO:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Dispositivos SPI não detetados
+❗ Dispositivos I2C / SPI não detetados
 
-1. Ative as interfaces:
+1. Ativar as interfaces:
    ```bash
    sudo raspi-config
    ```
    → **Opções de interface**
    
    → **Ativar I2C** / **Ativar SPI**
-2. Verifique se o dispositivo I2C aparece:
+2. Verificar se o dispositivo I2C aparece:
    ```bash
    i2cdetect -y 1
    ```
 
 ---
 
-## 3. Problemas com a câmara / e o vídeo
+## 3. Câmara / Problemas de vídeo
 ❗ Câmara não detetada ou não arranca
 
-1. Ative a interface da câmara:
+1. Ativar a interface da câmara:
    ```bash
    sudo raspi-config
    ```
    → **Opções de interface** → **Câmara** → **Ativar**
-2. Reinicie o sistema:
+2. Reiniciar o sistema:
    ```bash
    sudo reboot
    ```
-3. Verifique se a câmara está visível:
+3. Verificar se a câmara está visível:
    ```bash
    vcgencmd get_camera
    ```
 
-4. Wi-Fi / Problemas de conectividade SSH / e de ligação
+4. Wi-Fi / SSH / Problemas de conectividade
 
 | Problema                          | Solução                                           |
 | -------------------------------- | --------------------------------------------- |
 | Ligação SSH recusada           | `sudo raspi-config → Interface Options → SSH` |
-| Dispositivo não aparece na rede    | Verifique o IP com: `hostname -I`                 |
-| Wi-Fi lento / ligação instável | Prefira a banda de 2,4 GHz e atualize o sistema operativo                |
-| Não é possível aceder ao Pi sem monitor, teclado e rato     | Adicione o ficheiro `ssh` à partição de arranque              |
+| Dispositivo não aparece na rede    | Verificar o IP com: `hostname -I`                 |
+| Wi-Fi lento / ligação instável | Preferir a banda de 2,4 GHz, atualizar o sistema operativo                |
+| Impossível aceder ao Pi em modo headless     | Adicionar `ssh` ficheiro à partição de arranque              |
 
 ---
 
@@ -89,15 +89,15 @@ sudo reboot
 
 ### ❗ Raspberry Pi lento / com atrasos
 
-Feche as aplicações que não está a utilizar
+Fechar aplicações não utilizadas
 
-Reduza os serviços em segundo plano
+Reduzir os serviços em segundo plano
 
-Utilize o Raspberry Pi OS Lite se não precisar de um ambiente de trabalho
+Usar o Lite OS se não for necessária uma interface gráfica
 
-Certifique-se de que a fonte de alimentação é suficiente (5 V/3 A ou superior)
+Garantir uma fonte de alimentação adequada (5 V/3 A ou superior)
 
-* **Verifique a utilização do CPU / e da memória:** 
+* **Verificar a utilização da CPU / e da memória:** 
   ```bash
   top
   htop

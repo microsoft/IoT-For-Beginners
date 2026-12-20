@@ -1,26 +1,26 @@
-# Learn about cloud services
+# Learn about cloud service dem
 
-## Instructions
+## How to do am
 
-Clouds, like Azure wey Microsoft get, no be only compute dem dey rent give people. Di main kain cloud services wey dem dey offer include:
+Cloud service dem, like Azure from Microsoft, dey offer more than just computing power wey person fit rent. The main types of cloud offering include:
 
 * Infrastructure as a service (IaaS)
 * Platform as a service (PaaS)
 * Serverless
 * Software as a service (SaaS)
 
-Make you sabi di different kain services dem, and explain wetin dem mean and how dem take different. Explain which of di services go make sense for IoT developers.
+Learn about these different types of offering, and explain wetin dem be and how dem dey different. Explain which offering dey relevant to IoT developers.
 
-## Rubric
+## Marking guide
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Things dem dey check | Excellent | Good enough | Need improvement |
 | -------- | --------- | -------- | ----------------- |
-| Explain di different cloud services | Give clear explanation of all di 4 kain services | Fit explain 3 kain services | Fit only explain 1 or 2 of di services |
-| Explain which service dey relevant for IoT | Talk which services dey relevant for IoT developers and why | Talk which services dey relevant for IoT developers but no talk why | No fit talk which services dey relevant for IoT developers |
+| Explain the different cloud offerings | Explain all 4 types of offering clearly | Fit explain 3 types of offering | Fit explain only 1 or 2 of the offerings |
+| Explain which offering dey relevant to IoT | Explain which offerings dey relevant to IoT developers and why | Explain which offerings dey relevant to IoT developers, but no explain why | No fit explain which offerings dey relevant to IoT developers |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen from di use of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

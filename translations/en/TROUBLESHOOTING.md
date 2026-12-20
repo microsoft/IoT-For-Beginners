@@ -4,30 +4,30 @@ This guide helps you solve common problems when working with the IoT for Beginne
 
 ## Table of Contents
 
-- [Installation Issues](../..)
-  - [Python Installation](../..)
-  - [VS Code and Extensions](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Grove Libraries](../..)
-- [Hardware Issues](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtual Device (CounterFit)](../..)
-- [Connectivity Issues](../..)
-  - [WiFi Connection](../..)
-  - [Cloud Services](../..)
-  - [MQTT](../..)
-- [Sensor and Actuator Issues](../..)
-  - [Grove Sensors](../..)
-  - [Camera](../..)
-  - [Microphone and Speaker](../..)
-- [Development Environment Issues](../..)
-  - [VS Code](../..)
-  - [Python Virtual Environments](../..)
-  - [Dependencies](../..)
-- [Performance Issues](../..)
-- [Common Error Messages](../..)
-- [Getting Help](../..)
+- [Installation Issues](#installation-issues)
+  - [Python Installation](#python-installation)
+  - [VS Code and Extensions](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Grove Libraries](#grove-libraries)
+- [Hardware Issues](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtual Device (CounterFit)](#virtual-device-counterfit)
+- [Connectivity Issues](#connectivity-issues)
+  - [WiFi Connection](#wifi-connection)
+  - [Cloud Services](#cloud-services)
+  - [MQTT](#mqtt)
+- [Sensor and Actuator Issues](#sensor-and-actuator-issues)
+  - [Grove Sensors](#grove-sensors)
+  - [Camera](#camera)
+  - [Microphone and Speaker](#microphone-and-speaker)
+- [Development Environment Issues](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Python Virtual Environments](#python-virtual-environments)
+  - [Dependencies](#dependencies)
+- [Performance Issues](#performance-issues)
+- [Common Error Messages](#common-error-messages)
+- [Getting Help](#getting-help)
 
 ---
 
@@ -346,6 +346,7 @@ This guide helps you solve common problems when working with the IoT for Beginne
 6. Check Function App service plan (consumption vs. dedicated)
 
 ### MQTT
+
 #### Problem: MQTT connection fails
 **Error:** Connection refused, authentication failed
 
@@ -743,10 +744,3 @@ A good bug report includes:
 ---
 
 *This troubleshooting guide is maintained by the community. If you find a solution to a problem not listed here, please consider [contributing](CONTRIBUTING.md) to help others!*
-
----
-
-<!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
-<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
 # تحويل النص إلى كلام - جهاز إنترنت الأشياء الافتراضي
 
-في هذا الجزء من الدرس، ستكتب كودًا لتحويل النص إلى كلام باستخدام خدمة الكلام.
+في هذا الجزء من الدرس، ستكتب تعليمات برمجية لتحويل النص إلى كلام باستخدام خدمة الكلام.
 
 ## تحويل النص إلى كلام
 
-يمكن استخدام حزمة SDK لخدمات الكلام التي استخدمتها في الدرس السابق لتحويل الكلام إلى نص لتحويل النص مرة أخرى إلى كلام. عند طلب الكلام، تحتاج إلى تحديد الصوت الذي سيتم استخدامه، حيث يمكن إنشاء الكلام باستخدام مجموعة متنوعة من الأصوات المختلفة.
+يمكن استخدام حزمة SDK لخدمات الكلام التي استخدمتها في الدرس السابق لتحويل الكلام إلى نص لتحويل النص مرة أخرى إلى كلام. عند طلب الكلام، عليك تحديد الصوت المطلوب استخدامه، إذ يمكن إنشاء الكلام بأصوات مختلفة.
 
-كل لغة تدعم مجموعة من الأصوات المختلفة، ويمكنك الحصول على قائمة الأصوات المدعومة لكل لغة من خلال حزمة SDK لخدمات الكلام.
+تدعم كل لغة مجموعة من الأصوات المختلفة، ويمكنك الحصول على قائمة بالأصوات المدعومة لكل لغة من حزمة SDK لخدمات الكلام.
 
-### المهمة - تحويل النص إلى كلام
+### مهمة - تحويل النص إلى كلام
 
 1. افتح مشروع `smart-timer` في VS Code، وتأكد من تحميل البيئة الافتراضية في الطرفية.
 
-1. قم باستيراد `SpeechSynthesizer` من الحزمة `azure.cognitiveservices.speech` عن طريق إضافته إلى الاستيرادات الحالية:
+1. استورد `SpeechSynthesizer` من حزمة `azure.cognitiveservices.speech` بإضافته إلى الاستيرادات الحالية:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. فوق وظيفة `say`، قم بإنشاء إعدادات الكلام لاستخدامها مع المولد الصوتي:
+1. فوق الدالة `say` ، أنشئ تهيئة للكلام لاستخدامها مع مُركِّب الكلام:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    يستخدم هذا نفس مفتاح API، الموقع، واللغة التي استخدمها المميز الصوتي.
+    يستخدم هذا مفتاح API والموقع واللغة نفسها التي استخدمها أداة التعرّف.
 
-1. أسفل هذا، أضف الكود التالي للحصول على صوت وتعيينه في إعدادات الكلام:
+1. أضف أسفل هذا الرمز التعليمات البرمجية التالية للحصول على صوت وتعيينه في تهيئة الكلام:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    يقوم هذا باسترجاع قائمة بجميع الأصوات المتاحة، ثم يجد أول صوت يتطابق مع اللغة المستخدمة.
+    يسترد هذا قائمة بجميع الأصوات المتاحة، ثم يعثر على أول صوت يطابق اللغة المستخدمة.
 
-    > 💁 يمكنك الحصول على القائمة الكاملة للأصوات المدعومة من [وثائق دعم اللغة والصوت على Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). إذا كنت ترغب في استخدام صوت معين، يمكنك إزالة هذه الوظيفة وتحديد الصوت مباشرة باستخدام اسم الصوت من هذه الوثائق. على سبيل المثال:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. قم بتحديث محتويات وظيفة `say` لإنشاء SSML للاستجابة:
+1. حدّث محتويات الدالة `say` لإنشاء SSML للاستجابة:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@
     ssml += '</speak>'
     ```
 
-1. أسفل هذا، قم بإيقاف التعرف على الكلام، تحدث SSML، ثم أعد تشغيل التعرف:
+1. أوقف التعرّف على الكلام أسفل هذا الرمز، ثم انطق SSML، وبعدها ابدأ التعرّف مرة أخرى:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@
     recognizer.start_continuous_recognition()
     ```
 
-    يتم إيقاف التعرف أثناء التحدث لتجنب اكتشاف إعلان بدء المؤقت، إرساله إلى LUIS، وربما تفسيره كطلب لتعيين مؤقت جديد.
+    يُوقَف التعرّف أثناء نطق النص لتجنب اكتشاف إعلان بدء المؤقت وإرساله إلى LUIS، حيث قد يُفسّر على أنه طلب لتعيين مؤقت جديد.
 
-    > 💁 يمكنك اختبار ذلك عن طريق تعليق الأسطر لإيقاف وإعادة تشغيل التعرف. قم بتعيين مؤقت واحد، وقد تجد أن الإعلان يعين مؤقتًا جديدًا، مما يؤدي إلى إعلان جديد، مما يسبب مؤقتًا جديدًا، وهكذا إلى الأبد!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. قم بتشغيل التطبيق، وتأكد من تشغيل تطبيق الوظيفة أيضًا. قم بتعيين بعض المؤقتات، وستسمع استجابة صوتية تقول إن المؤقت الخاص بك قد تم تعيينه، ثم استجابة صوتية أخرى عندما يكتمل المؤقت.
+1. شغّل التطبيق، وتأكد من تشغيل تطبيق الدوال أيضًا. عيّن بعض المؤقتات، وستسمع استجابة منطوقة تفيد بتعيين المؤقت، ثم استجابة منطوقة أخرى عند انتهاء المؤقت.
 
-> 💁 يمكنك العثور على هذا الكود في مجلد [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 يمكنك العثور على هذه التعليمات البرمجية في المجلد [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) .
 
-😀 برنامج المؤقت الخاص بك كان ناجحًا!
+😀 نجح برنامج المؤقت الخاص بك!
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق. للحصول على معلومات حاسمة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# IoT Cihazınızdan Stok Sayımı - Sanal IoT Donanımı ve Raspberry Pi
+# IoT cihazınızdan stok sayımı yapın - Sanal IoT Donanımı ve Raspberry Pi
 
-Tahminler ve bunlara ait sınırlayıcı kutuların kombinasyonu, bir görüntüdeki stokları saymak için kullanılabilir.
+Tahminler ve bunların sınırlayıcı kutuları bir arada kullanılarak görüntüdeki stok sayılabilir
 
-## Sınırlayıcı Kutuları Göster
+## Sınırlayıcı kutuları gösterme
 
-Sorun giderme adımı olarak, sınırlayıcı kutuları yalnızca konsola yazdırmakla kalmaz, aynı zamanda bir görüntü yakalandığında diske kaydedilen görüntü üzerinde de çizebilirsiniz.
+Yararlı bir hata ayıklama adımı olarak sınırlayıcı kutuları yalnızca yazdırmakla kalmayıp, görüntü yakalandığında diske kaydedilen görüntünün üzerine de çizebilirsiniz.
 
-### Görev - Sınırlayıcı Kutuları Yazdır
+### Görev - sınırlayıcı kutuları yazdırma
 
-1. `stock-counter` projesinin VS Code'da açık olduğundan ve sanal bir IoT cihazı kullanıyorsanız sanal ortamın etkinleştirildiğinden emin olun.
+1. Şundan emin olun: `stock-counter` proje VS Code'da açıktır ve sanal bir IoT cihazı kullanıyorsanız sanal ortam etkinleştirilmiştir.
 
-1. `for` döngüsündeki `print` ifadesini aşağıdaki gibi değiştirerek sınırlayıcı kutuları konsola yazdırın:
+1. Şu `print` ifadesini `for` döngüsünde değiştirerek sınırlayıcı kutuları konsola yazdırın:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Kamerayı bir raftaki stoklara doğrultarak uygulamayı çalıştırın. Sınırlayıcı kutular konsola yazdırılacak ve sol, üst, genişlik ve yükseklik değerleri 0-1 arasında olacaktır.
+1. Kamerayı raftaki bir miktar stoka doğrultarak uygulamayı çalıştırın. Sınırlayıcı kutular; sol, üst, genişlik ve yükseklik değerleri 0-1 aralığında olacak şekilde konsola yazdırılır.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,17 +26,17 @@ Sorun giderme adımı olarak, sınırlayıcı kutuları yalnızca konsola yazdı
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Görev - Görüntü Üzerine Sınırlayıcı Kutuları Çiz
+### Görev - görüntü üzerine sınırlayıcı kutuları çizme
 
-1. [Pillow](https://pypi.org/project/Pillow/) adlı Pip paketi, görüntüler üzerinde çizim yapmak için kullanılabilir. Bunu aşağıdaki komutla yükleyin:
+1. Pip paketi [Pillow](https://pypi.org/project/Pillow/) görüntülerin üzerine çizim yapmak için kullanılabilir. Aşağıdaki komutla yükleyin:
 
     ```sh
     pip3 install pillow
     ```
 
-    Sanal bir IoT cihazı kullanıyorsanız, bu komutu etkinleştirilmiş sanal ortam içinde çalıştırdığınızdan emin olun.
+    Sanal bir IoT cihazı kullanıyorsanız bunu etkinleştirilmiş sanal ortamın içinden çalıştırdığınızdan emin olun.
 
-1. `app.py` dosyasının en üstüne aşağıdaki import ifadesini ekleyin:
+1. Aşağıdaki içe aktarma ifadesini `app.py` dosyasının başına ekleyin:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Sorun giderme adımı olarak, sınırlayıcı kutuları yalnızca konsola yazdı
 
     Bu, görüntüyü düzenlemek için gereken kodu içe aktarır.
 
-1. `app.py` dosyasının sonuna aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu `app.py` dosyasının sonuna ekleyin:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Sorun giderme adımı olarak, sınırlayıcı kutuları yalnızca konsola yazdı
         im.save('image.jpg')
     ```
 
-    Bu kod, daha önce düzenleme için kaydedilen görüntüyü açar. Ardından tahminler arasında döngü yaparak sınırlayıcı kutuları alır ve 0-1 aralığındaki sınırlayıcı kutu değerlerini kullanarak alt sağ koordinatı hesaplar. Bu değerler, görüntünün ilgili boyutuyla çarpılarak görüntü koordinatlarına dönüştürülür. Örneğin, sol değer 0.5 ve görüntü 600 piksel genişliğindeyse, bu değer 300'e dönüştürülür (0.5 x 600 = 300).
+    Bu kod, daha önce kaydedilen görüntüyü düzenlemek üzere açar. Ardından tahminleri döngüyle işler, sınırlayıcı kutuları alır ve sınırlayıcı kutu değerlerini (0-1 aralığında) kullanarak sağ alt koordinatı hesaplar. Bunlar daha sonra görüntünün ilgili boyutuyla çarpılarak görüntü koordinatlarına dönüştürülür. Örneğin, 600 piksel genişliğindeki bir görüntüde sol değeri 0,5 ise bu değer 300'e dönüştürülür (0,5 x 600 = 300).
 
-    Her sınırlayıcı kutu, görüntü üzerine kırmızı bir çizgiyle çizilir. Son olarak düzenlenmiş görüntü kaydedilir ve orijinal görüntünün üzerine yazılır.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Kamerayı bir raftaki stoklara doğrultarak uygulamayı çalıştırın. VS Code gezgininde `image.jpg` dosyasını göreceksiniz ve sınırlayıcı kutuları görmek için seçebilirsiniz.
+1. Kamerayı raftaki bir miktar stoka doğrultarak uygulamayı çalıştırın. VS Code gezgininde `image.jpg` dosyasını göreceksiniz; sınırlayıcı kutuları görmek için dosyayı seçebilirsiniz.
 
-    ![Her bir kutunun etrafında sınırlayıcı kutular olan 4 domates salçası kutusu](../../../../../translated_images/tr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![Her bir kutunun etrafında sınırlayıcı kutular bulunan 4 kutu domates salçası](../../../../../translated_images/tr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Stok Sayımı
+## Stok sayımı
 
-Yukarıda gösterilen görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi var. Eğer bu örtüşme çok daha büyük olsaydı, sınırlayıcı kutular aynı nesneyi gösterebilirdi. Nesneleri doğru bir şekilde saymak için, önemli bir örtüşmeye sahip kutuları görmezden gelmeniz gerekir.
+Yukarıda gösterilen görüntüde sınırlayıcı kutular biraz örtüşüyor. Bu örtüşme çok daha fazla olsaydı sınırlayıcı kutular aynı nesneyi gösteriyor olabilirdi. Nesneleri doğru saymak için önemli ölçüde örtüşen kutuları yok saymanız gerekir.
 
-### Görev - Örtüşmeyi Görmezden Gelerek Stok Sayımı
+### Görev - örtüşmeleri yok sayarak stok sayma
 
-1. [Shapely](https://pypi.org/project/Shapely/) adlı Pip paketi, kesişimi hesaplamak için kullanılabilir. Raspberry Pi kullanıyorsanız, önce bir kütüphane bağımlılığı yüklemeniz gerekir:
+1. Pip paketi [Shapely](https://pypi.org/project/Shapely/) kesişimi hesaplamak için kullanılabilir. Raspberry Pi kullanıyorsanız önce bir kitaplık bağımlılığını yüklemeniz gerekir:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Yukarıda gösterilen görüntüde, sınırlayıcı kutuların küçük bir ört
     pip3 install shapely
     ```
 
-    Sanal bir IoT cihazı kullanıyorsanız, bu komutu etkinleştirilmiş sanal ortam içinde çalıştırdığınızdan emin olun.
+    Sanal bir IoT cihazı kullanıyorsanız bunu etkinleştirilmiş sanal ortamın içinden çalıştırdığınızdan emin olun.
 
-1. `app.py` dosyasının en üstüne aşağıdaki import ifadesini ekleyin:
+1. Aşağıdaki içe aktarma ifadesini `app.py` dosyasının başına ekleyin:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Bu, örtüşmeyi hesaplamak için çokgenler oluşturmak için gereken kodu içe aktarır.
+    Bu, örtüşmeyi hesaplamak için çokgenler oluşturmaya yarayan kodu içe aktarır.
 
-1. Sınırlayıcı kutuları çizen kodun üstüne aşağıdaki kodu ekleyin:
+1. Sınırlayıcı kutuları çizen kodun üzerine aşağıdaki kodu ekleyin:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Bu, sınırlayıcı kutuların aynı nesne olarak kabul edilmesi için izin verilen yüzde örtüşme oranını tanımlar. 0.20, %20 örtüşmeyi ifade eder.
+    Bu, sınırlayıcı kutuların aynı nesne olarak kabul edilmeden önce izin verilen örtüşme yüzdesini tanımlar. 0.20, %20 örtüşme anlamına gelir.
 
-1. Shapely kullanarak örtüşmeyi hesaplamak için, sınırlayıcı kutuların Shapely çokgenlerine dönüştürülmesi gerekir. Bunu yapmak için aşağıdaki fonksiyonu ekleyin:
+1. Shapely kullanarak örtüşmeyi hesaplamak için sınırlayıcı kutuların Shapely çokgenlerine dönüştürülmesi gerekir. Bunu yapmak için aşağıdaki işlevi ekleyin:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Yukarıda gösterilen görüntüde, sınırlayıcı kutuların küçük bir ört
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Bu, bir tahminin sınırlayıcı kutusunu kullanarak bir çokgen oluşturur.
+    Bu, bir tahminin sınırlayıcı kutusunu kullanarak çokgen oluşturur.
 
-1. Örtüşen nesneleri kaldırma mantığı, tüm sınırlayıcı kutuları karşılaştırmayı içerir. Eğer herhangi bir tahmin çiftinin sınırlayıcı kutuları eşik değerinden fazla örtüşüyorsa, tahminlerden biri silinir. Tüm tahminleri karşılaştırmak için, tahmin 1'i 2, 3, 4, vb. ile, ardından 2'yi 3, 4, vb. ile karşılaştırırsınız. Aşağıdaki kod bunu yapar:
+1. Örtüşen nesneleri kaldırma mantığı, tüm sınırlayıcı kutuları karşılaştırmayı ve herhangi bir tahmin çiftinin sınırlayıcı kutuları eşik değerden daha fazla örtüşüyorsa tahminlerden birini silmeyi içerir. Tüm tahminleri karşılaştırmak için 1. tahmini 2., 3., 4. vb. tahminlerle, ardından 2. tahmini 3., 4. vb. tahminlerle karşılaştırırsınız. Aşağıdaki kod bunu yapar:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Yukarıda gösterilen görüntüde, sınırlayıcı kutuların küçük bir ört
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Örtüşme, Shapely'nin `Polygon.intersection` yöntemi kullanılarak hesaplanır ve bu yöntem örtüşmeyi içeren bir çokgen döndürür. Alan, bu çokgenden hesaplanır. Bu örtüşme eşiği mutlak bir değer değildir, ancak en küçük sınırlayıcı kutunun yüzde örtüşme eşiği aşılmaması için gereken alanı hesaplamak için kullanılır. Eğer örtüşme bu değeri aşarsa, tahmin silinmek üzere işaretlenir.
+    Örtüşme, örtüşmenin bulunduğu bir çokgen döndüren Shapely'nin `Polygon.intersection` yöntemi kullanılarak hesaplanır. Ardından alan bu çokgenden hesaplanır. Bu örtüşme eşiği mutlak bir değer değildir; sınırlayıcı kutunun yüzdesi olmalıdır. Bu nedenle en küçük sınırlayıcı kutu bulunur ve örtüşme eşiği, en küçük sınırlayıcı kutunun örtüşme yüzdesi eşiğini aşmaması için örtüşme alanının ne kadar olabileceğini hesaplamakta kullanılır. Örtüşme bu değeri aşarsa tahmin silinmek üzere işaretlenir.
 
-    Bir tahmin silinmek üzere işaretlendikten sonra tekrar kontrol edilmesine gerek yoktur, bu yüzden iç döngü bir sonraki tahmini kontrol etmek için kırılır. Bir liste üzerinde iterasyon yaparken öğeleri silemezsiniz, bu yüzden eşik değerinden fazla örtüşen sınırlayıcı kutular `to_delete` listesine eklenir ve ardından sonunda silinir.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Son olarak stok sayımı konsola yazdırılır. Bu, stok seviyeleri düşükse bir IoT hizmetine gönderilebilir. Tüm bu kod, sınırlayıcı kutular çizilmeden önce çalışır, böylece oluşturulan görüntülerde örtüşme olmayan stok tahminlerini görürsünüz.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Bu, örtüşmeleri kaldırmak için çok basit bir yöntemdir; sadece örtüşen çiftteki ilk tahmini kaldırır. Üretim kodu için, burada daha fazla mantık eklemek isteyebilirsiniz, örneğin birden fazla nesne arasındaki örtüşmeleri dikkate almak veya bir sınırlayıcı kutunun başka bir kutunun içinde olup olmadığını kontrol etmek gibi.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Kamerayı bir raftaki stoklara doğrultarak uygulamayı çalıştırın. Çıktı, eşik değeri aşan örtüşmeleri olmayan sınırlayıcı kutuların sayısını gösterecektir. Tahminlerin görmezden gelindiğini görmek için `overlap_threshold` değerini ayarlamayı deneyin.
+1. Kamerayı raftaki bir miktar stoka doğrultarak uygulamayı çalıştırın. Çıktı, eşik değeri aşan örtüşmeler olmadan kalan sınırlayıcı kutuların sayısını belirtir. Tahminlerin yok sayıldığını görmek için `overlap_threshold` değerini değiştirmeyi deneyin.
 
-> 💁 Bu kodu [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) veya [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörlerde bulabilirsiniz: [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) veya [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) klasörü.
 
-😀 Stok sayacı programınız başarılı oldu!
+😀 Stok sayacı programınız başarıyla tamamlandı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

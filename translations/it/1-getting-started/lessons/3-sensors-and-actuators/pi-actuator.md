@@ -1,14 +1,14 @@
-# Costruire una luce notturna - Raspberry Pi
+# Crea una luce notturna - Raspberry Pi
 
-In questa parte della lezione, aggiungerai un LED al tuo Raspberry Pi e lo utilizzerai per creare una luce notturna.
+In questa parte della lezione aggiungerai un LED al Raspberry Pi e lo userai per creare una luce notturna.
 
 ## Hardware
 
-La luce notturna ora necessita di un attuatore.
+Ora la luce notturna ha bisogno di un attuatore.
 
-L'attuatore è un **LED**, un [diodo a emissione luminosa](https://wikipedia.org/wiki/Light-emitting_diode) che emette luce quando la corrente lo attraversa. Questo è un attuatore digitale che ha 2 stati, acceso e spento. Inviare un valore di 1 accende il LED, mentre inviare un valore di 0 lo spegne. Il LED è un attuatore esterno Grove e deve essere collegato al Grove Base hat sul Raspberry Pi.
+L'attuatore è un **LED**, un [diodo a emissione luminosa](https://wikipedia.org/wiki/Light-emitting_diode) che emette luce quando vi scorre corrente. È un attuatore digitale con 2 stati: acceso e spento. Inviando il valore 1 si accende il LED, mentre con 0 lo si spegne. Il LED è un attuatore Grove esterno e deve essere collegato alla Grove Base Hat del Raspberry Pi.
 
-La logica della luce notturna in pseudo-codice è:
+La logica della luce notturna in pseudocodice è:
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Collegare il LED
+### Collega il LED
 
-Il Grove LED viene fornito come modulo con una selezione di LED, permettendoti di scegliere il colore.
+Il LED Grove è fornito come modulo con una selezione di LED, così puoi scegliere il colore.
 
-#### Attività - collegare il LED
+#### Attività - collega il LED
 
 Collega il LED.
 
 ![Un LED Grove](../../../../../translated_images/it/grove-led.6c853be93f473cf2.webp)
 
-1. Scegli il tuo LED preferito e inserisci i piedini nei due fori sul modulo LED.
+1. Scegli il tuo LED preferito e inserisci i piedini nei due fori del modulo LED.
 
-    I LED sono diodi a emissione luminosa, e i diodi sono dispositivi elettronici che possono trasportare corrente solo in una direzione. Questo significa che il LED deve essere collegato nel verso corretto, altrimenti non funzionerà.
+    I LED sono diodi a emissione luminosa e i diodi sono dispositivi elettronici in cui la corrente può scorrere in una sola direzione. Questo significa che il LED deve essere collegato nel verso giusto, altrimenti non funzionerà.
 
-    Uno dei piedini del LED è il pin positivo, l'altro è il pin negativo. Il LED non è perfettamente rotondo ed è leggermente più piatto su un lato. Il lato leggermente più piatto è il pin negativo. Quando colleghi il LED al modulo, assicurati che il pin dal lato arrotondato sia collegato alla presa contrassegnata **+** all'esterno del modulo, e il lato più piatto sia collegato alla presa più vicina al centro del modulo.
+    Uno dei piedini del LED è positivo, l'altro è negativo. Il LED non è perfettamente rotondo ed è leggermente più piatto su un lato. Il lato leggermente più piatto corrisponde al piedino negativo. Quando colleghi il LED al modulo, assicurati che il piedino sul lato arrotondato sia collegato alla presa contrassegnata con **+** sul lato esterno del modulo e che il lato più piatto sia collegato alla presa più vicina al centro del modulo.
 
-1. Il modulo LED ha un pulsante rotante che ti permette di controllare la luminosità. Ruotalo completamente in senso antiorario per iniziare, utilizzando un piccolo cacciavite a croce.
+1. Il modulo LED è dotato di una manopola che consente di controllare la luminosità. Per iniziare, portala al massimo ruotandola completamente in senso antiorario con un piccolo cacciavite a croce.
 
-1. Inserisci un'estremità di un cavo Grove nella presa del modulo LED. Il cavo entrerà solo in un verso.
+1. Inserisci un'estremità di un cavo Grove nella presa del modulo LED. Può essere inserita in un solo verso.
 
-1. Con il Raspberry Pi spento, collega l'altra estremità del cavo Grove alla presa digitale contrassegnata **D5** sul Grove Base hat collegato al Pi. Questa presa è la seconda da sinistra, nella fila di prese accanto ai pin GPIO.
+1. Con il Raspberry Pi spento, collega l'altra estremità del cavo Grove alla presa digitale contrassegnata con **D5** sulla Grove Base Hat collegata al Pi. Questa presa è la seconda da sinistra, nella fila di prese accanto ai pin GPIO.
 
 ![Il LED Grove collegato alla presa D5](../../../../../translated_images/it/pi-led.97f1d474981dc35d.webp)
 
-## Programmare la luce notturna
+## Programma la luce notturna
 
-Ora è possibile programmare la luce notturna utilizzando il sensore di luce Grove e il LED Grove.
+Ora puoi programmare la luce notturna usando il sensore di luminosità Grove e il LED Grove.
 
-### Attività - programmare la luce notturna
+### Attività - programma la luce notturna
 
 Programma la luce notturna.
 
-1. Accendi il Pi e attendi che si avvii.
+1. Accendi il Pi e attendi che si avvii
 
-1. Apri il progetto della luce notturna in VS Code che hai creato nella parte precedente di questo compito, eseguendolo direttamente sul Pi o collegandoti utilizzando l'estensione Remote SSH.
+1. Apri in VS Code il progetto della luce notturna che hai creato nella parte precedente di questa attività, eseguendolo direttamente sul Pi oppure connettendoti tramite l'estensione Remote SSH.
 
-1. Aggiungi il seguente codice al file `app.py` per importare una libreria necessaria. Questo codice dovrebbe essere aggiunto in alto, sotto le altre righe di `import`.
+1. Aggiungi il codice seguente al `app.py` file per importare una libreria necessaria. Va aggiunto in cima, sotto le altre `import` righe.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    L'istruzione `from grove.grove_led import GroveLed` importa il `GroveLed` dalle librerie Python Grove. Questa libreria contiene il codice per interagire con un LED Grove.
+    L' `from grove.grove_led import GroveLed` istruzione `GroveLed` importa la libreria Grove Python. Questa libreria contiene codice per interagire con un LED Grove.
 
-1. Aggiungi il seguente codice dopo la dichiarazione di `light_sensor` per creare un'istanza della classe che gestisce il LED:
+1. Aggiungi il codice seguente dopo la `light_sensor` dichiarazione per creare un'istanza della classe che gestisce il LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    La riga `led = GroveLed(5)` crea un'istanza della classe `GroveLed` collegandosi al pin **D5** - il pin digitale Grove a cui è collegato il LED.
+    La riga `led = GroveLed(5)` crea un'istanza della classe `GroveLed` collegata al pin **D5** , il pin digitale Grove a cui è collegato il LED.
 
-    > 💁 Tutte le prese hanno numeri di pin univoci. I pin 0, 2, 4 e 6 sono pin analogici, mentre i pin 5, 16, 18, 22, 24 e 26 sono pin digitali.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Aggiungi un controllo all'interno del ciclo `while`, e prima di `time.sleep`, per verificare i livelli di luce e accendere o spegnere il LED:
+1. Aggiungi un controllo all'interno del ciclo `while` e prima di `time.sleep` per controllare i livelli di luminosità e accendere o spegnere il LED:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ Programma la luce notturna.
         led.off()
     ```
 
-    Questo codice verifica il valore di `light`. Se è inferiore a 300, chiama il metodo `on` della classe `GroveLed`, che invia un valore digitale di 1 al LED, accendendolo. Se il valore della luce è maggiore o uguale a 300, chiama il metodo `off`, inviando un valore digitale di 0 al LED, spegnendolo.
+    Questo codice controlla il valore `light` . Se è inferiore a 300, chiama il metodo `on` della classe `GroveLed` , che invia al LED un valore digitale pari a 1, accendendolo. Se il valore di luminosità è maggiore o uguale a 300, chiama il metodo `off` , inviando al LED un valore digitale pari a 0 e spegnendolo.
 
-    > 💁 Questo codice dovrebbe essere indentato allo stesso livello della riga `print('Light level:', light)` per essere all'interno del ciclo while!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Quando si inviano valori digitali agli attuatori, un valore di 0 corrisponde a 0V, mentre un valore di 1 corrisponde alla tensione massima per il dispositivo. Per il Raspberry Pi con sensori e attuatori Grove, la tensione di 1 è 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Dal terminale di VS Code, esegui il seguente comando per avviare la tua app Python:
+1. Dal terminale di VS Code, esegui il comando seguente per avviare l'app Python:
 
     ```sh
     python3 app.py
     ```
 
-    I valori di luce verranno visualizzati nella console.
+    I valori di luminosità verranno visualizzati nella console.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,15 +105,19 @@ Programma la luce notturna.
     Light level: 290
     ```
 
-1. Copri e scopri il sensore di luce. Nota come il LED si accende se il livello di luce è 300 o inferiore, e si spegne quando il livello di luce è maggiore di 300.
+1. Copri e scopri il sensore di luminosità. Nota come il LED si accende quando il livello di luminosità è pari o inferiore a 300 e si spegne quando è superiore a 300.
 
-    > 💁 Se il LED non si accende, assicurati che sia collegato nel verso corretto e che il pulsante rotante sia impostato al massimo.
+    > 💁 Se il LED non si accende, assicurati che sia collegato nel verso giusto e che la manopola sia impostata al massimo.
 
-![Il LED collegato al Pi si accende e si spegne al variare del livello di luce](../../../../../images/pi-running-assignment-1-1.gif)
+![Il LED collegato al Pi si accende e si spegne al variare del livello di luminosità](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Puoi trovare questo codice nella cartella [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi).
+> 💁 Puoi trovare questo codice nella cartella [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 Il tuo programma per la luce notturna è stato un successo!
+😀 Il programma della luce notturna funziona correttamente!
 
-**Disclaimer (Avvertenza)**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di tenere presente che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

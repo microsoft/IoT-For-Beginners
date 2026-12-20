@@ -1,32 +1,34 @@
-# Za učitelje
+# Za izobraževalce
 
-Bi želeli uporabiti ta učni načrt v svoji učilnici? Kar izvolite!
+Ali želite ta učni načrt uporabiti v svojem razredu? Kar pogumno!
 
-Pravzaprav ga lahko uporabite kar v GitHubu z uporabo GitHub Classroom.
+Pravzaprav ga lahko uporabljate kar znotraj GitHuba, in sicer s pomočjo GitHub Classroom.
 
-Za to naredite fork tega repozitorija. Za vsako lekcijo boste morali ustvariti ločen repozitorij, zato boste morali vsako mapo izvleči v ločen repozitorij. Na ta način lahko [GitHub Classroom](https://classroom.github.com/classrooms) vsako lekcijo obravnava ločeno.
+To naredite tako, da ustvarite razcep tega repozitorija. Za vsako lekcijo boste morali ustvariti repozitorij, zato boste morali vsako mapo izvleči v ločen repozitorij. Tako [GitHub Classroom](https://classroom.github.com/classrooms) lahko prevzame vsako lekcijo posebej.
 
-Te [celotne smernice](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vam bodo dale idejo, kako vzpostaviti svojo učilnico.
+Ta [celotna navodila](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vam bodo pokazala, kako pripraviti svojo učilnico.
 
-## Priporočen učni model
+## Priporočeni učni model
 
-Več o priporočenem učnem modelu za poučevanje tega učnega načrta si lahko preberete v našem [vodniku o priporočenem učnem modelu](recommended-learning-model.md).
+Več o priporočenem učnem modelu pri poučevanju tega učnega načrta lahko preberete v našem [Vodniku o priporočenem učnem modelu](recommended-learning-model.md).
 
-## Uporaba repozitorija v trenutni obliki
+## Uporaba repozitorija v sedanji obliki
 
-Če želite uporabiti ta repozitorij v trenutni obliki, brez uporabe GitHub Classroom, je to prav tako mogoče. Svojim učencem boste morali sporočiti, katero lekcijo naj skupaj predelate.
+Če želite ta repozitorij uporabljati takšnega, kot je, brez uporabe GitHub Classroom, lahko storite tudi to. Učencem boste morali povedati, katero lekcijo naj skupaj predelajo.
 
-V spletnem formatu (Zoom, Teams ali drugo) lahko oblikujete ločene sobe za kvize in mentorirate učence, da se pripravijo na učenje. Nato povabite učence, da sodelujejo pri kvizih in oddajo svoje odgovore kot 'issues' ob določenem času. Podobno lahko ravnate z nalogami, če želite, da učenci sodelujejo javno.
+V spletnem okolju (Zoomu, Teamsu ali drugi platformi) lahko za kvize oblikujete sobe za delo v skupinah in učencem pomagate, da se pripravijo na učenje. Nato učence povabite, naj rešijo kvize in ob določenem času oddajo svoje odgovore kot »težave« (issues). Enako lahko storite tudi z nalogami, če želite, da učenci sodelujejo pri njihovem reševanju javno.
 
-Če imate raje bolj zaseben format, prosite učence, naj naredijo fork učnega načrta, lekcijo za lekcijo, v svoje zasebne GitHub repozitorije in vam omogočijo dostop. Nato lahko kvize in naloge opravijo zasebno ter vam jih oddajo prek 'issues' v vašem učnem repozitoriju.
+Če vam bolj ustreza zasebna oblika, prosite učence, naj razcepijo učni načrt, lekcijo za lekcijo, v svoje zasebne repozitorije GitHub, in jim omogočite dostop. Nato lahko zasebno rešujejo kvize in naloge ter vam jih oddajo prek težav (issues) v vašem repozitoriju za učilnico.
 
-Obstaja veliko načinov, kako to prilagoditi spletnemu učnemu okolju. Prosimo, sporočite nam, kaj vam najbolj ustreza!
+Obstaja veliko načinov za izvedbo tega v spletni učilnici. Sporočite nam, kaj vam najbolj ustreza!
 
-## Prosimo, delite svoje mnenje!
+## Sporočite nam svoje mnenje!
 
-Želimo, da ta učni načrt deluje za vas in vaše učence. Prosimo, podajte nam [povratne informacije](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Želimo, da ta učni načrt ustreza vam in vašim učencem. Pošljite nam [povratne informacije](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,26 @@
-# Uuri funktsioonide sidumisi
+# Funktsioonide sidumiste uurimine
 
 ## Juhised
 
-Funktsioonide sidumised võimaldavad teie koodil salvestada objekte blob-salvestusse, tagastades need `main` funktsioonist. Azure Storage konto, kogum ja muud üksikasjad konfigureeritakse `function.json` failis.
+Funktsioonide sidumised võimaldavad teie koodil salvestada blob-objekte blob-salvestusruumi, tagastades need funktsioonist `main` . Azure Storage'i konto, konteiner ja muud üksikasjad määratakse `function.json` failis.
 
-Azure'i või teiste Microsofti tehnoloogiatega töötades on parim teabeallikas [Microsofti dokumentatsioon aadressil docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Selles ülesandes peate lugema Azure Functions sidumise dokumentatsiooni, et välja selgitada, kuidas seadistada väljundsidumist.
+Azure'i või muude Microsofti tehnoloogiatega töötades on parim teabeallikas [Microsofti dokumentatsioon aadressil docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Selles ülesandes peate lugema Azure Functions'i sidumiste dokumentatsiooni, et selgitada välja, kuidas väljundsidumine seadistada.
 
-Mõned lehed, mida alustamiseks vaadata:
+Alustuseks uurige näiteks järgmisi lehti:
 
-* [Azure Functions triggerite ja sidumiste kontseptsioonid](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Azure Blob Storage sidumised Azure Functions jaoks - ülevaade](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure Blob Storage väljundsidumine Azure Functions jaoks](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions'i päästikute ja sidumiste põhimõtted](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions'i Azure Blob Storage'i sidumiste ülevaade](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Azure Functions'i Azure Blob Storage'i väljundsidumine](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-| Blob-salvestuse väljundsidumise seadistamine | Suutis seadistada väljundsidumise, tagastada blob'i ja salvestada selle edukalt blob-salvestusse | Suutis seadistada väljundsidumise või tagastada blob'i, kuid ei suutnud seda edukalt blob-salvestusse salvestada | Ei suutnud seadistada väljundsidumist |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Blob-salvestusruumi väljundsidumise seadistamine | Väljundsidumine õnnestus seadistada, blob tagastada ja see blob-salvestusruumi salvestada | Väljundsidumine õnnestus seadistada või blob tagastada, kuid seda ei õnnestunud blob-salvestusruumi salvestada |  Väljundsidumist ei õnnestunud seadistada |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

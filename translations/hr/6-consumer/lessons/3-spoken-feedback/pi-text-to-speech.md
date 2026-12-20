@@ -1,18 +1,18 @@
-# Pretvaranje teksta u govor - Raspberry Pi
+# Pretvaranje teksta u govor – Raspberry Pi
 
-U ovom dijelu lekcije napisat ćete kod za pretvaranje teksta u govor koristeći uslugu govora.
+U ovom dijelu lekcije napisat ćete kod za pretvaranje teksta u govor pomoću govorne usluge.
 
-## Pretvaranje teksta u govor pomoću usluge govora
+## Pretvaranje teksta u govor pomoću govorne usluge
 
-Tekst se može poslati usluzi govora putem REST API-ja kako bi se dobio govor u obliku audio datoteke koja se može reproducirati na vašem IoT uređaju. Prilikom zahtjeva za govor, potrebno je odabrati glas koji će se koristiti, jer govor može biti generiran koristeći razne glasove.
+Tekst se može poslati govornoj usluzi putem REST API-ja kako bi se dobila audiodatoteka koju je moguće reproducirati na vašem IoT uređaju. Prilikom zahtjeva za govor trebate navesti glas koji želite upotrijebiti jer se govor može generirati različitim glasovima.
 
-Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema usluzi govora kako biste dobili popis podržanih glasova za svaki jezik.
+Svaki jezik podržava niz različitih glasova, a govornoj usluzi možete poslati REST zahtjev da biste dobili popis podržanih glasova za svaki jezik.
 
-### Zadatak - odabir glasa
+### Zadatak – dohvaćanje glasa
 
-1. Otvorite projekt `smart-timer` u VS Code-u.
+1. Otvorite `smart-timer` projekt u VS Codeu.
 
-1. Dodajte sljedeći kod iznad funkcije `say` kako biste zatražili popis glasova za određeni jezik:
+1. Dodajte sljedeći kod iznad `say` funkcije da biste zatražili popis glasova za jezik:
 
     ```python
     def get_voice():
@@ -32,33 +32,33 @@ Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema
     print(f'Using voice {voice}')
     ```
 
-    Ovaj kod definira funkciju pod nazivom `get_voice` koja koristi uslugu govora za dobivanje popisa glasova. Zatim pronalazi prvi glas koji odgovara jeziku koji se koristi.
+    Ovaj kod definira funkciju naziva `get_voice` koja koristi govornu uslugu za dohvaćanje popisa glasova. Zatim pronalazi prvi glas koji odgovara jeziku koji se upotrebljava.
 
-    Ova funkcija se zatim poziva kako bi se pohranio prvi glas, a ime glasa se ispisuje u konzolu. Ovaj glas može se zatražiti jednom, a vrijednost se može koristiti za svaki poziv za pretvaranje teksta u govor.
+    This function is then called to store the first voice, and the voice name is printed to the console. This voice can be requested once and the value used for every call to convert text to speech.
 
-    > 💁 Cijeli popis podržanih glasova možete pronaći u [dokumentaciji o podršci za jezike i glasove na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ako želite koristiti određeni glas, možete ukloniti ovu funkciju i ručno unijeti ime glasa iz ove dokumentacije. Na primjer:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > voice = 'hi-IN-SwaraNeural'
     > ```
 
-### Zadatak - pretvaranje teksta u govor
+### Zadatak – pretvaranje teksta u govor
 
-1. Ispod ovoga, definirajte konstantu za audio format koji će se dohvatiti iz usluge govora. Kada zatražite audio, možete to učiniti u različitim formatima.
+1. Ispod toga definirajte konstantu za format zvuka koji će se dohvatiti iz govorne usluge. Prilikom zahtjeva za zvuk možete odabrati neki od različitih formata.
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
     ```
 
-    Format koji možete koristiti ovisi o vašem hardveru. Ako dobijete greške `Invalid sample rate` prilikom reprodukcije audija, promijenite ovo na drugu vrijednost. Popis podržanih vrijednosti možete pronaći u [REST API dokumentaciji za pretvaranje teksta u govor na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Morat ćete koristiti audio u `riff` formatu, a vrijednosti koje možete isprobati su `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` i `riff-48khz-16bit-mono-pcm`.
+    Format koji možete upotrijebiti ovisi o vašem hardveru. Ako se pojave `Invalid sample rate` pogreške pri reprodukciji zvuka, promijenite ovo u drugu vrijednost. Popis podržanih vrijednosti možete pronaći u [dokumentaciji REST API-ja za pretvaranje teksta u govor na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/rest-text-to-speech?WT.mc_id=academic-17441-jabenn#audio-outputs). Trebat ćete upotrijebiti `riff` format audio, a vrijednosti koje možete isprobati su `riff-16khz-16bit-mono-pcm`, `riff-24khz-16bit-mono-pcm` i `riff-48khz-16bit-mono-pcm`.
 
-1. Ispod ovoga, deklarirajte funkciju pod nazivom `get_speech` koja će pretvoriti tekst u govor koristeći REST API usluge govora:
+1. Ispod toga deklarirajte funkciju naziva `get_speech` koja će pretvoriti tekst u govor pomoću REST API-ja govorne usluge:
 
     ```python
     def get_speech(text):
     ```
 
-1. U funkciji `get_speech`, definirajte URL za poziv i zaglavlja koja će se proslijediti:
+1. U funkciji `get_speech` definirajte URL koji treba pozvati i zaglavlja koja treba proslijediti:
 
     ```python
         url = f'https://{location}.tts.speech.microsoft.com/cognitiveservices/v1'
@@ -70,9 +70,9 @@ Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema
         }
     ```
 
-    Ovo postavlja zaglavlja za korištenje generiranog pristupnog tokena, postavlja sadržaj na SSML i definira potrebni audio format.
+    Ovim se zaglavlja postavljaju tako da koriste generirani pristupni token, sadržaj se postavlja na SSML, a definira se i potreban format zvuka.
 
-1. Ispod ovoga, definirajte SSML koji će se poslati REST API-ju:
+1. Ispod toga definirajte SSML koji ćete poslati REST API-ju:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -82,24 +82,24 @@ Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema
     ssml += '</speak>'
     ```
 
-    Ovaj SSML postavlja jezik i glas koji će se koristiti, zajedno s tekstom koji će se pretvoriti.
+    Ovaj SSML postavlja jezik i glas koji treba upotrijebiti, kao i tekst za pretvorbu.
 
-1. Na kraju, dodajte kod u ovu funkciju za izvršavanje REST zahtjeva i vraćanje binarnih audio podataka:
+1. Na kraju dodajte kod u ovu funkciju za slanje REST zahtjeva i vraćanje binarnih audio podataka:
 
     ```python
     response = requests.post(url, headers=headers, data=ssml.encode('utf-8'))
     return io.BytesIO(response.content)
     ```
 
-### Zadatak - reprodukcija audija
+### Zadatak – reprodukcija zvuka
 
-1. Ispod funkcije `get_speech`, definirajte novu funkciju za reprodukciju audija koji je vraćen REST API pozivom:
+1. Ispod funkcije `get_speech` definirajte novu funkciju za reprodukciju zvuka koji vraća poziv REST API-ja:
 
     ```python
     def play_speech(speech):
     ```
 
-1. `speech` koji se prosljeđuje ovoj funkciji bit će binarni audio podaci vraćeni iz REST API-ja. Koristite sljedeći kod za otvaranje ovoga kao wave datoteke i prosljeđivanje PyAudio-u za reprodukciju audija:
+1. Vrijednost `speech` proslijeđena ovoj funkciji bit će binarni audio podaci koje vraća REST API. Upotrijebite sljedeći kod da biste ih otvorili kao wave datoteku i proslijedili PyAudiou radi reprodukcije zvuka:
 
     ```python
     def play_speech(speech):
@@ -120,9 +120,9 @@ Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema
             stream.close()
     ```
 
-    Ovaj kod koristi PyAudio stream, isto kao i za snimanje audija. Razlika je u tome što je stream postavljen kao izlazni stream, a podaci se čitaju iz audio datoteke i prosljeđuju streamu.
+    Ovaj kod koristi tok PyAudio, kao i kod snimanja zvuka. Razlika je u tome što je ovdje tok postavljen kao izlazni tok, a podaci se čitaju iz audio podataka i šalju u tok.
 
-    Umjesto da se detalji streama, poput sample rate-a, ručno unose, oni se čitaju iz audio podataka.
+    Rather than hard coding the stream details such as the sample rate, it is read from the audio data.
 
 1. Zamijenite sadržaj funkcije `say` sljedećim:
 
@@ -131,17 +131,19 @@ Svaki jezik podržava različite glasove, a možete napraviti REST zahtjev prema
     play_speech(speech)
     ```
 
-    Ovaj kod pretvara tekst u govor kao binarne audio podatke i reproducira audio.
+    Ovaj kod pretvara tekst u govor u obliku binarnih audio podataka i reproducira zvuk.
 
-1. Pokrenite aplikaciju i osigurajte da funkcijska aplikacija također radi. Postavite nekoliko timera i čut ćete glasovni odgovor koji kaže da je vaš timer postavljen, a zatim drugi glasovni odgovor kada timer završi.
+1. Pokrenite aplikaciju i provjerite je li pokrenuta i aplikacija funkcije. Postavite nekoliko mjerača vremena i čut ćete izgovoreni odgovor da je mjerač vremena postavljen, a zatim još jedan izgovoreni odgovor kada vrijeme istekne.
 
-    Ako dobijete greške `Invalid sample rate`, promijenite `playback_format` kako je gore opisano.
+    Ako se pojave `Invalid sample rate` pogreške, promijenite `playback_format` kako je opisano gore.
 
-> 💁 Ovaj kod možete pronaći u [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) mapi.
+> 💁 Ovaj kod možete pronaći u mapi [code-spoken-response/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/pi) mapu.
 
-😀 Vaš program za timer bio je uspješan!
+😀 Vaš je program za mjerenje vremena uspješno izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

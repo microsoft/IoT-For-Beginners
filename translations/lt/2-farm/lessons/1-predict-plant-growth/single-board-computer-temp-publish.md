@@ -1,49 +1,49 @@
-# Publikuokite temperatūrą - Virtuali IoT įranga ir Raspberry Pi
+# Temperatūros publikavimas – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje publikuosite temperatūros reikšmes, kurias aptinka Raspberry Pi arba virtualus IoT įrenginys, naudodami MQTT, kad vėliau jos galėtų būti naudojamos GDD skaičiavimui.
+Šioje pamokos dalyje Raspberry Pi arba virtualiojo IoT įrenginio aptiktas temperatūros reikšmes publikuosite per MQTT, kad vėliau jas būtų galima naudoti GDD apskaičiuoti.
 
-## Publikuokite temperatūrą
+## Temperatūros publikavimas
 
-Kai temperatūra yra nuskaityta, ją galima publikuoti per MQTT į tam tikrą „serverio“ kodą, kuris nuskaito reikšmes ir saugo jas, kad vėliau būtų galima naudoti GDD skaičiavimui.
+Nuskaičius temperatūrą, ją galima publikuoti per MQTT tam tikram „serverio“ kodui, kuris nuskaitys reikšmes ir išsaugos jas, kad vėliau būtų galima apskaičiuoti GDD.
 
-### Užduotis - publikuokite temperatūrą
+### Užduotis – publikuoti temperatūrą
 
-Užprogramuokite įrenginį publikuoti temperatūros duomenis.
+Suprogramuokite įrenginį, kad jis publikuotų temperatūros duomenis.
 
-1. Atidarykite `temperature-sensor` programėlės projektą, jei jis dar neatidarytas.
+1. Atidarykite `temperature-sensor` programos projektą, jei jis dar neatidarytas
 
-1. Pakartokite veiksmus, kuriuos atlikote 4-oje pamokoje, kad prisijungtumėte prie MQTT ir siųstumėte telemetriją. Naudosite tą patį viešąjį Mosquitto brokerį.
+1. Pakartokite 4-ojoje pamokoje atliktus veiksmus, kad prisijungtumėte prie MQTT ir siųstumėte telemetriją. Naudosite tą patį viešąjį Mosquitto tarpininką.
 
-    Veiksmai yra šie:
+    Atlikite šiuos veiksmus:
 
     - Pridėkite MQTT pip paketą
-    - Pridėkite kodą, kad prisijungtumėte prie MQTT brokerio
-    - Pridėkite kodą, kad publikuotumėte telemetriją
+    - Pridėkite kodą, skirtą prisijungti prie MQTT tarpininko
+    - Pridėkite telemetrijos publikavimo kodą
 
-    > ⚠️ Žr. [instrukcijas, kaip prisijungti prie MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ir [instrukcijas, kaip siųsti telemetriją](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) iš 4-os pamokos, jei reikia.
+    > ⚠️ Jei reikia, žr. [prisijungimo prie MQTT instrukcijas](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ir [telemetrijos siuntimo instrukcijas](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) iš 4-osios pamokos.
 
-1. Įsitikinkite, kad `client_name` atspindi šio projekto pavadinimą:
+1. Įsitikinkite, kad `client_name` atitinka šio projekto pavadinimą:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Telemetrijai, vietoj šviesos reikšmės siųskite temperatūros reikšmę, nuskaitytą iš DHT jutiklio, JSON dokumento savybėje, pavadintoje `temperature`:
+1. Telemetrijai siųskite ne šviesos reikšmę, o iš DHT jutiklio nuskaitytą temperatūros reikšmę JSON dokumento ypatybėje, vadinamoje `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Temperatūros reikšmės nereikia skaityti labai dažnai – ji per trumpą laiką daug nesikeis, todėl nustatykite `time.sleep` į 10 minučių:
+1. Temperatūros reikšmės nereikia nuskaityti labai dažnai – per trumpą laiką ji beveik nepasikeis, todėl nustatykite `time.sleep` į 10 minučių:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 Funkcija `sleep` priima laiką sekundėmis, todėl, kad būtų lengviau suprasti, reikšmė perduodama kaip skaičiavimo rezultatas. 60 s per minutę, taigi 10 x (60 s per minutę) suteikia 10 minučių uždelsimą.
+    > 💁 `sleep` funkcija laiką priima sekundėmis, todėl, kad reikšmę būtų lengviau perskaityti, ji perduodama kaip skaičiavimo rezultatas. Minutėje yra 60 s, taigi 10 x (60 s minutėje) reiškia 10 minučių delsą.
 
-1. Paleiskite kodą taip pat, kaip paleidote kodą iš ankstesnės užduoties dalies. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad CounterFit programėlė veikia ir drėgmės bei temperatūros jutikliai buvo sukurti tinkamuose kaiščiuose.
+1. Paleiskite kodą taip pat, kaip paleidote kodą ankstesnėje užduoties dalyje. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad veikia CounterFit programa ir kad drėgmės bei temperatūros jutikliai sukurti tinkamuose kontaktuose.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Užprogramuokite įrenginį publikuoti temperatūros duomenis.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Šį kodą galite rasti [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) aplanke arba [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) aplanke.
+> 💁 Šį kodą rasite aplanke [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) arba aplanke [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Jūs sėkmingai publikavote temperatūrą kaip telemetriją iš savo įrenginio.
+😀 Sėkmingai publikavote temperatūrą kaip įrenginio telemetriją.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

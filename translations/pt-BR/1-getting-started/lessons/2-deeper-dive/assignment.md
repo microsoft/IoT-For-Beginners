@@ -2,16 +2,18 @@
 
 ## Instruções
 
-Esta lição abordou microcontroladores e computadores de placa única. Crie uma tabela comparando e contrastando-os, e anote pelo menos 2 razões para usar um microcontrolador em vez de um computador de placa única, e pelo menos 2 razões para usar um computador de placa única em vez de um microcontrolador.
+Esta lição abordou microcontroladores e computadores de placa única. Crie uma tabela comparando-os e contrastando-os e indique pelo menos 2 motivos para usar um microcontrolador em vez de um computador de placa única e pelo menos 2 motivos para usar um computador de placa única em vez de um microcontrolador.
 
 ## Rubrica
 
-| Critério | Exemplar | Adequado | Precisa Melhorar |
-| -------- | -------- | -------- | ---------------- |
-| Criação de uma tabela comparando microcontroladores e computadores de placa única | Criou uma lista com vários itens corretamente comparando e contrastando | Criou uma lista com apenas alguns itens | Foi capaz de criar apenas um item ou nenhum item para comparar e contrastar |
-| Razões para usar um em vez do outro | Foi capaz de fornecer 2 ou mais razões para microcontroladores e 2 ou mais para computadores de placa única | Foi capaz de fornecer apenas 1-2 razões para um microcontrolador e 1-2 razões para um computador de placa única | Não foi capaz de fornecer 1 ou mais razões para um microcontrolador ou para um computador de placa única |
+| Critérios | Excelente | Adequado | Precisa melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Crie uma tabela comparando microcontroladores a computadores de placa única | Criou uma lista com vários itens que comparam e contrastam corretamente | Criou uma lista com apenas alguns itens | Conseguiu pensar em apenas um item ou em nenhum para comparar e contrastar |
+| Motivos para usar um em vez do outro | Conseguiu apresentar 2 ou mais motivos para microcontroladores e 2 ou mais para computadores de placa única | Conseguiu apresentar apenas 1 ou 2 motivos para um microcontrolador e 1 ou 2 para um computador de placa única | Não conseguiu apresentar nenhum motivo para usar um microcontrolador ou um computador de placa única |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

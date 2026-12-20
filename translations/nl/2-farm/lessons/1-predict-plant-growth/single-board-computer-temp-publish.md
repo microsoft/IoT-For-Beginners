@@ -1,26 +1,26 @@
-# Publiceer temperatuur - Virtuele IoT-hardware en Raspberry Pi
+# Temperatuur publiceren - Virtuele IoT-hardware en Raspberry Pi
 
-In dit deel van de les ga je de temperatuurwaarden die door de Raspberry Pi of het Virtuele IoT-apparaat worden gedetecteerd, publiceren via MQTT, zodat ze later kunnen worden gebruikt om de GDD te berekenen.
+In dit deel van de les publiceer je de temperatuurwaarden die zijn gemeten door de Raspberry Pi of het virtuele IoT-apparaat via MQTT, zodat ze later kunnen worden gebruikt om GDD te berekenen.
 
-## Publiceer de temperatuur
+## De temperatuur publiceren
 
-Zodra de temperatuur is uitgelezen, kan deze via MQTT worden gepubliceerd naar een 'server'-code die de waarden leest en opslaat, zodat ze klaar zijn voor een GDD-berekening.
+Zodra de temperatuur is gemeten, kan deze via MQTT worden gepubliceerd naar code op een 'server'. Die code leest de waarden en slaat ze op, zodat ze klaar zijn voor gebruik bij een GDD-berekening.
 
-### Taak - publiceer de temperatuur
+### Opdracht - de temperatuur publiceren
 
-Programmeur het apparaat om de temperatuurgegevens te publiceren.
+Programmeer het apparaat om de temperatuurgegevens te publiceren.
 
-1. Open het project van de app `temperature-sensor` als het nog niet geopend is.
+1. Open het `temperature-sensor` app-project als het nog niet geopend is
 
-1. Herhaal de stappen die je in les 4 hebt uitgevoerd om verbinding te maken met MQTT en telemetrie te verzenden. Je gebruikt dezelfde openbare Mosquitto-broker.
+1. Herhaal de stappen uit les 4 om verbinding te maken met MQTT en telemetrie te verzenden. Je gebruikt dezelfde openbare Mosquitto-broker.
 
     De stappen hiervoor zijn:
 
-    - Voeg het MQTT pip-pakket toe
+    - Voeg het MQTT-pip-pakket toe
     - Voeg de code toe om verbinding te maken met de MQTT-broker
     - Voeg de code toe om telemetrie te publiceren
 
-    > ⚠️ Raadpleeg de [instructies voor verbinding maken met MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) en de [instructies voor het verzenden van telemetrie](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) uit les 4 indien nodig.
+    > ⚠️ Raadpleeg indien nodig [de instructies om verbinding te maken met MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) en [de instructies voor het verzenden van telemetrie](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) uit les 4.
 
 1. Zorg ervoor dat de `client_name` de naam van dit project weerspiegelt:
 
@@ -28,22 +28,22 @@ Programmeur het apparaat om de temperatuurgegevens te publiceren.
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Voor de telemetrie, in plaats van een lichtwaarde te verzenden, stuur je de temperatuurwaarde die is uitgelezen van de DHT-sensor in een eigenschap in het JSON-document genaamd `temperature`:
+1. Verzend voor de telemetrie geen lichtwaarde, maar de temperatuurwaarde die is gemeten door de DHT-sensor, in een eigenschap van het JSON-document met de naam `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. De temperatuurwaarde hoeft niet vaak te worden uitgelezen - deze verandert niet veel in korte tijd, dus stel de `time.sleep` in op 10 minuten:
+1. De temperatuur hoeft niet erg vaak te worden gemeten: deze verandert niet veel in korte tijd. Stel daarom de `time.sleep` in op 10 minuten:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 De functie `sleep` neemt de tijd in seconden, dus om het makkelijker leesbaar te maken wordt de waarde doorgegeven als het resultaat van een berekening. 60 seconden in een minuut, dus 10 x (60 seconden in een minuut) geeft een vertraging van 10 minuten.
+    > 💁 De `sleep` functie neemt de tijd in seconden. Om de waarde gemakkelijker af te lezen, wordt deze daarom doorgegeven als het resultaat van een berekening. Er zitten 60 seconden in een minuut, dus 10 x (60 seconden in een minuut) geeft een vertraging van 10 minuten.
 
-1. Voer de code uit op dezelfde manier als je de code uit het vorige deel van de opdracht hebt uitgevoerd. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de vochtigheids- en temperatuursensoren op de juiste pinnen zijn aangemaakt.
+1. Voer de code op dezelfde manier uit als de code uit het vorige deel van de opdracht. Als je een virtueel IoT-apparaat gebruikt, zorg er dan voor dat de CounterFit-app actief is en dat de vochtigheids- en temperatuursensoren op de juiste pinnen zijn aangemaakt.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Programmeur het apparaat om de temperatuurgegevens te publiceren.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) of de map [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi).
+> 💁 Je vindt deze code in de map [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) of in de map [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Je hebt de temperatuur met succes gepubliceerd als telemetrie vanaf je apparaat.
+😀 Je hebt de temperatuur met succes als telemetrie vanaf je apparaat gepubliceerd.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

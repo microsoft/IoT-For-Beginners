@@ -1,31 +1,31 @@
-# Terjemah Ucapan - Wio Terminal
+# Terjemah pertuturan - Wio Terminal
 
 Dalam bahagian pelajaran ini, anda akan menulis kod untuk menterjemah teks menggunakan perkhidmatan penterjemah.
 
-## Tukar teks kepada ucapan menggunakan perkhidmatan penterjemah
+## Tukar teks kepada pertuturan menggunakan perkhidmatan penterjemah
 
-REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi anda boleh menggunakan perkhidmatan Translator untuk menterjemah teks yang dihasilkan oleh perkhidmatan ucapan ke teks, serta teks respons yang diucapkan. Perkhidmatan ini mempunyai REST API yang boleh digunakan untuk menterjemah teks, tetapi untuk memudahkan penggunaannya, ia akan dibungkus dalam satu lagi pencetus HTTP dalam aplikasi fungsi anda.
+REST API perkhidmatan pertuturan tidak menyokong terjemahan secara langsung. Sebaliknya, anda boleh menggunakan perkhidmatan Translator untuk menterjemah teks yang dijana oleh perkhidmatan pertuturan kepada teks, serta teks respons yang dituturkan. Perkhidmatan ini mempunyai REST API yang boleh digunakan untuk menterjemah teks, tetapi untuk memudahkan penggunaannya, fungsi ini akan dibungkus dalam satu lagi pencetus HTTP dalam aplikasi functions anda.
 
-### Tugasan - buat fungsi tanpa pelayan untuk menterjemah teks
+### Tugasan - cipta fungsi tanpa pelayan untuk menterjemah teks
 
-1. Buka projek `smart-timer-trigger` anda dalam VS Code, dan buka terminal dengan memastikan persekitaran maya diaktifkan. Jika tidak, matikan dan buat semula terminal.
+1. Buka `smart-timer-trigger` projek anda dalam VS Code, kemudian buka terminal dan pastikan persekitaran maya telah diaktifkan. Jika belum, matikan terminal itu dan cipta semula.
 
-1. Buka fail `local.settings.json` dan tambahkan tetapan untuk kunci API penterjemah dan lokasi:
+1. Buka fail `local.settings.json` dan tambah tetapan untuk kunci API serta lokasi penterjemah:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Gantikan `<key>` dengan kunci API untuk sumber perkhidmatan penterjemah anda. Gantikan `<location>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan penterjemah.
+    Gantikan `<key>` dengan kunci API bagi sumber perkhidmatan penterjemah anda. Gantikan `<location>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan penterjemah.
 
-1. Tambahkan pencetus HTTP baharu ke aplikasi ini yang dipanggil `translate-text` menggunakan arahan berikut dari dalam terminal VS Code di folder akar projek aplikasi fungsi:
+1. Tambah pencetus HTTP baharu pada aplikasi ini yang dipanggil `translate-text` menggunakan arahan berikut daripada terminal VS Code dalam folder akar projek aplikasi functions:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Ini akan mencipta pencetus HTTP yang dipanggil `translate-text`.
+    Tindakan ini akan mencipta pencetus HTTP yang dipanggil `translate-text`.
 
 1. Gantikan kandungan fail `__init__.py` dalam folder `translate-text` dengan yang berikut:
 
@@ -68,9 +68,9 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Kod ini mengekstrak teks dan bahasa daripada permintaan HTTP. Ia kemudian membuat permintaan kepada REST API penterjemah, menghantar bahasa sebagai parameter untuk URL dan teks untuk diterjemahkan sebagai badan. Akhirnya, terjemahan dikembalikan.
+    Kod ini mengekstrak teks dan bahasa daripada permintaan HTTP. Kemudian, kod ini menghantar permintaan kepada REST API penterjemah, dengan menghantar bahasa sebagai parameter URL dan teks yang hendak diterjemahkan sebagai isi permintaan. Akhir sekali, terjemahan itu dikembalikan.
 
-1. Jalankan aplikasi fungsi anda secara tempatan. Anda kemudian boleh memanggilnya menggunakan alat seperti curl dengan cara yang sama seperti anda menguji pencetus HTTP `text-to-timer`. Pastikan untuk menghantar teks untuk diterjemahkan dan bahasa sebagai badan JSON:
+1. Jalankan aplikasi functions anda secara setempat. Kemudian, anda boleh memanggilnya menggunakan alat seperti curl dengan cara yang sama seperti semasa anda menguji pencetus HTTP `text-to-timer` . Pastikan anda menghantar teks untuk diterjemahkan dan bahasa dalam isi JSON:
 
     ```json
     {
@@ -80,53 +80,53 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     }
     ```
 
-    Contoh ini menterjemah *Définir une minuterie de 30 secondes* daripada bahasa Perancis ke bahasa Inggeris AS. Ia akan mengembalikan *Set a 30-second timer*.
+    Contoh ini menterjemahkan *Définir une minuterie de 30 secondes* daripada bahasa Perancis kepada bahasa Inggeris AS. Hasilnya ialah *Set a 30-second timer*.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Anda boleh menemukan kod ini dalam folder [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
 ### Tugasan - gunakan fungsi penterjemah untuk menterjemah teks
 
-1. Buka projek `smart-timer` dalam VS Code jika ia belum dibuka.
+1. Buka projek `smart-timer` dalam VS Code jika belum dibuka.
 
-1. Pemasa pintar anda akan mempunyai 2 bahasa yang ditetapkan - bahasa pelayan yang digunakan untuk melatih LUIS (bahasa yang sama juga digunakan untuk membina mesej untuk bercakap dengan pengguna), dan bahasa yang dituturkan oleh pengguna. Kemas kini pemalar `LANGUAGE` dalam fail header `config.h` kepada bahasa yang akan dituturkan oleh pengguna, dan tambahkan pemalar baharu yang dipanggil `SERVER_LANGUAGE` untuk bahasa yang digunakan untuk melatih LUIS:
+1. Pemasa pintar anda akan mempunyai 2 bahasa yang ditetapkan - bahasa pelayan yang digunakan untuk melatih LUIS (bahasa yang sama juga digunakan untuk membina mesej yang akan dituturkan kepada pengguna), dan bahasa yang dituturkan oleh pengguna. Kemas kini pemalar `LANGUAGE` dalam fail pengepala `config.h` kepada bahasa yang akan dituturkan oleh pengguna, dan tambah pemalar baharu yang dipanggil `SERVER_LANGUAGE` untuk bahasa yang digunakan bagi melatih LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Gantikan `<user language>` dengan nama lokal untuk bahasa yang akan anda gunakan, contohnya `fr-FR` untuk bahasa Perancis, atau `zn-HK` untuk bahasa Kantonis.
+    Gantikan `<user language>` dengan nama lokal bagi bahasa yang akan anda tuturkan, contohnya `fr-FR` untuk bahasa Perancis, atau `zn-HK` untuk bahasa Kantonis.
 
-    Gantikan `<server language>` dengan nama lokal untuk bahasa yang digunakan untuk melatih LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Anda boleh menemui senarai bahasa yang disokong dan nama lokal mereka dalam [dokumentasi sokongan bahasa dan suara di Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jika anda tidak bercakap dalam pelbagai bahasa, anda boleh menggunakan perkhidmatan seperti [Bing Translate](https://www.bing.com/translator) atau [Google Translate](https://translate.google.com) untuk menterjemah daripada bahasa pilihan anda kepada bahasa pilihan lain. Perkhidmatan ini kemudian boleh memainkan audio teks yang diterjemahkan.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Sebagai contoh, jika anda melatih LUIS dalam bahasa Inggeris, tetapi ingin menggunakan bahasa Perancis sebagai bahasa pengguna, anda boleh menterjemah ayat seperti "set a 2 minute and 27 second timer" daripada bahasa Inggeris ke bahasa Perancis menggunakan Bing Translate, kemudian gunakan butang **Listen translation** untuk bercakap terjemahan ke mikrofon anda.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Butang listen translation pada Bing translate](../../../../../translated_images/ms/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/ms/bing-translate.348aa796d6efe2a9.webp)
 
-1. Tambahkan kunci API penterjemah dan lokasi di bawah `SPEECH_LOCATION`:
+1. Tambah kunci API dan lokasi penterjemah di bawah `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Gantikan `<KEY>` dengan kunci API untuk sumber perkhidmatan penterjemah anda. Gantikan `<LOCATION>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan penterjemah.
+    Gantikan `<KEY>` dengan kunci API bagi sumber perkhidmatan penterjemah anda. Gantikan `<LOCATION>` dengan lokasi yang anda gunakan semasa mencipta sumber perkhidmatan penterjemah.
 
-1. Tambahkan URL pencetus penterjemah di bawah `VOICE_URL`:
+1. Tambah URL pencetus penterjemah di bawah `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Gantikan `<URL>` dengan URL untuk pencetus HTTP `translate-text` pada aplikasi fungsi anda. Ini akan sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, kecuali dengan nama fungsi `translate-text` dan bukannya `text-to-timer`.
+    Gantikan `<URL>` dengan URL untuk pencetus HTTP `translate-text` dalam aplikasi functions anda. Nilai ini akan sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, kecuali nama fungsinya ialah `translate-text` dan bukannya `text-to-timer`.
 
-1. Tambahkan fail baharu ke folder `src` yang dipanggil `text_translator.h`.
+1. Tambah fail baharu ke dalam folder `src` yang dipanggil `text_translator.h`.
 
-1. Fail header `text_translator.h` baharu ini akan mengandungi kelas untuk menterjemah teks. Tambahkan yang berikut ke fail ini untuk mengisytiharkan kelas ini:
+1. Fail baharu ini `text_translator.h` akan menjadi fail pengepala yang mengandungi kelas untuk menterjemah teks. Tambahkan yang berikut pada fail ini untuk mengisytiharkan kelas tersebut:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     TextTranslator textTranslator;
     ```
 
-    Ini mengisytiharkan kelas `TextTranslator`, bersama dengan satu contoh kelas ini. Kelas ini mempunyai satu medan untuk klien WiFi.
+    Ini mengisytiharkan kelas `TextTranslator` , serta satu tika bagi kelas ini. Kelas ini mempunyai satu medan untuk klien WiFi.
 
-1. Pada bahagian `public` kelas ini, tambahkan kaedah untuk menterjemah teks:
+1. Dalam bahagian `public` kelas ini, tambah kaedah untuk menterjemah teks:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     }
     ```
 
-    Kaedah ini mengambil bahasa untuk diterjemahkan daripada, dan bahasa untuk diterjemahkan kepada. Apabila mengendalikan ucapan, ucapan akan diterjemahkan daripada bahasa pengguna kepada bahasa pelayan LUIS, dan apabila memberikan respons, ia akan diterjemahkan daripada bahasa pelayan LUIS kepada bahasa pengguna.
+    Kaedah ini mengambil bahasa sumber dan bahasa sasaran. Semasa mengendalikan pertuturan, pertuturan akan diterjemahkan daripada bahasa pengguna kepada bahasa pelayan LUIS. Apabila memberikan respons pula, terjemahan dibuat daripada bahasa pelayan LUIS kepada bahasa pengguna.
 
-1. Dalam kaedah ini, tambahkan kod untuk membina badan JSON yang mengandungi teks untuk diterjemahkan dan bahasa:
+1. Dalam kaedah ini, tambah kod untuk membina isi JSON yang mengandungi teks dan bahasa yang hendak diterjemahkan:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     Serial.print(to_language);
     ```
 
-1. Di bawah ini, tambahkan kod untuk menghantar badan ke aplikasi fungsi tanpa pelayan:
+1. Di bawahnya, tambah kod berikut untuk menghantar isi permintaan kepada aplikasi fungsi tanpa pelayan:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Seterusnya, tambahkan kod untuk mendapatkan respons:
+1. Seterusnya, tambah kod untuk mendapatkan respons:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     }
     ```
 
-1. Akhir sekali, tambahkan kod untuk menutup sambungan dan mengembalikan teks yang diterjemahkan:
+1. Akhir sekali, tambah kod untuk menutup sambungan dan mengembalikan teks yang diterjemahkan:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     return translated_text;
     ```
 
-### Tugasan - terjemah ucapan yang dikenali dan respons
+### Tugasan - terjemahkan pertuturan yang dikenal pasti dan respons
 
-1. Buka fail `main.cpp`.
+1. Buka fail `main.cpp` .
 
-1. Tambahkan arahan include di bahagian atas fail untuk fail header kelas `TextTranslator`:
+1. Tambah arahan include di bahagian atas fail untuk fail pengepala kelas `TextTranslator` :
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Teks yang diucapkan apabila pemasa ditetapkan atau tamat perlu diterjemahkan. Untuk melakukan ini, tambahkan yang berikut sebagai baris pertama fungsi `say`:
+1. Teks yang dituturkan apabila pemasa ditetapkan atau tamat tempoh perlu diterjemahkan. Untuk melakukannya, tambah yang berikut sebagai baris pertama fungsi `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ini akan menterjemah teks kepada bahasa pengguna.
+    Tindakan ini akan menterjemahkan teks ke dalam bahasa pengguna.
 
-1. Dalam fungsi `processAudio`, teks diperoleh daripada audio yang ditangkap dengan panggilan `String text = speechToText.convertSpeechToText();`. Selepas panggilan ini, terjemahkan teks:
+1. Dalam fungsi `processAudio` , teks diperoleh daripada audio yang dirakam dengan panggilan `String text = speechToText.convertSpeechToText();` . Selepas panggilan ini, terjemahkan teks tersebut:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Ini akan menterjemah teks daripada bahasa pengguna ke bahasa yang digunakan pada pelayan.
+    Tindakan ini akan menterjemahkan teks daripada bahasa pengguna kepada bahasa yang digunakan pada pelayan.
 
-1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor bersiri. Sebaik sahaja anda melihat `Ready` dalam monitor bersiri, tekan butang C (yang di sebelah kiri, paling dekat dengan suis kuasa), dan bercakap. Pastikan aplikasi fungsi anda berjalan, dan minta pemasa dalam bahasa pengguna, sama ada dengan bercakap dalam bahasa itu sendiri, atau menggunakan aplikasi terjemahan.
+1. Bina kod ini, muat naik ke Wio Terminal anda dan uji melalui monitor bersiri. Setelah anda melihat `Ready` dalam monitor bersiri, tekan butang C (iaitu butang di sebelah kiri, yang paling hampir dengan suis kuasa), kemudian bercakap. Pastikan aplikasi functions anda sedang berjalan, dan minta pemasa dalam bahasa pengguna, sama ada dengan menuturkan bahasa itu sendiri atau menggunakan aplikasi terjemahan.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ REST API perkhidmatan ucapan tidak menyokong terjemahan secara langsung, tetapi 
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Program pemasa pelbagai bahasa anda berjaya!
+😀 Program pemasa berbilang bahasa anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,36 +1,36 @@
-# Controlla la tua luce notturna tramite Internet - Hardware IoT virtuale e Raspberry Pi
+# Controlla la tua lampada notturna tramite Internet - Hardware IoT virtuale e Raspberry Pi
 
-In questa parte della lezione, invierai telemetria con i livelli di luce dal tuo Raspberry Pi o dispositivo IoT virtuale a un broker MQTT.
+In questa parte della lezione invierai dati di telemetria con i livelli di luminosità dal tuo Raspberry Pi o dispositivo IoT virtuale a un broker MQTT.
 
-## Pubblica telemetria
+## Pubblicare dati di telemetria
 
-Il prossimo passo è creare un documento JSON con la telemetria e inviarlo al broker MQTT.
+Il passaggio successivo consiste nel creare un documento JSON con i dati di telemetria e inviarlo al broker MQTT.
 
 ### Attività
 
-Pubblica telemetria al broker MQTT.
+Pubblica i dati di telemetria sul broker MQTT.
 
-1. Apri il progetto della luce notturna in VS Code.
+1. Apri il progetto della lampada notturna in VS Code.
 
-1. Se stai utilizzando un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se stai utilizzando un Raspberry Pi, non utilizzerai un ambiente virtuale.
+1. Se usi un dispositivo IoT virtuale, assicurati che il terminale stia eseguendo l'ambiente virtuale. Se usi un Raspberry Pi, non userai un ambiente virtuale.
 
-1. Aggiungi il seguente import all'inizio del file `app.py`:
+1. Aggiungi la seguente importazione all'inizio del `app.py` file:
 
     ```python
     import json
     ```
 
-    La libreria `json` viene utilizzata per codificare la telemetria come documento JSON.
+    La `json` libreria viene usata per codificare i dati di telemetria come documento JSON.
 
-1. Aggiungi il seguente codice dopo la dichiarazione di `client_name`:
+1. Aggiungi quanto segue dopo la `client_name` dichiarazione:
 
     ```python
     client_telemetry_topic = id + '/telemetry'
     ```
 
-    Il `client_telemetry_topic` è l'argomento MQTT a cui il dispositivo pubblicherà i livelli di luce.
+    Il `client_telemetry_topic` è l'argomento MQTT su cui il dispositivo pubblicherà i livelli di luminosità.
 
-1. Sostituisci il contenuto del ciclo `while True:` alla fine del file con il seguente:
+1. Sostituisci il contenuto del `while True:` ciclo alla fine del file con quanto segue:
 
     ```python
     while True:
@@ -44,9 +44,9 @@ Pubblica telemetria al broker MQTT.
         time.sleep(5)
     ```
 
-    Questo codice impacchetta il livello di luce in un documento JSON e lo pubblica al broker MQTT. Successivamente, il programma si mette in pausa per ridurre la frequenza con cui i messaggi vengono inviati.
+    Questo codice inserisce il livello di luminosità in un documento JSON e lo pubblica sul broker MQTT. Poi attende per ridurre la frequenza di invio dei messaggi.
 
-1. Esegui il codice nello stesso modo in cui hai eseguito il codice nella parte precedente dell'assegnamento. Se stai utilizzando un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luce e il LED siano stati creati sui pin corretti.
+1. Esegui il codice nello stesso modo in cui hai eseguito quello della parte precedente dell'attività. Se usi un dispositivo IoT virtuale, assicurati che l'app CounterFit sia in esecuzione e che il sensore di luminosità e il LED siano stati creati sui pin corretti.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -55,9 +55,13 @@ Pubblica telemetria al broker MQTT.
     Sending telemetry  {"light": 0}
     ```
 
-> 💁 Puoi trovare questo codice nella cartella [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) o nella cartella [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi).
+> 💁 Puoi trovare questo codice nella [code-telemetry/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/virtual-device) cartella oppure nella [code-telemetry/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/pi) cartella.
 
-😀 Hai inviato con successo la telemetria dal tuo dispositivo.
+😀 Hai inviato correttamente i dati di telemetria dal tuo dispositivo.
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

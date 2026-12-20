@@ -2,15 +2,17 @@
 
 ## Maelekezo
 
-Katika mradi uliopita, ulipeleka kigunduzi chako cha picha kwenye kifaa cha ukingoni. Fanya vivyo hivyo na kigunduzi chako cha vitu, ukikitoa kama mfano ulioshikana na kukiendesha kwenye kifaa cha ukingoni, ukifikia toleo la ukingoni kutoka kwa kifaa chako cha IoT.
+Katika mradi uliopita, ulipeleka kiainishaji chako cha picha kwenye kifaa cha ukingoni. Fanya vivyo hivyo kwa kigunduzi chako cha vitu: kisafirishe kama modeli ndogo na ukiendeshe kwenye kifaa cha ukingoni, ukifikia toleo lake la ukingoni kutoka kwenye kifaa chako cha IoT.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Bora Kabisa | Kinachokubalika | Kinachohitaji Kuboreshwa |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
 | -------- | --------- | -------- | ----------------- |
-| Peleka kigunduzi chako cha vitu kwenye kifaa cha ukingoni | Uliweza kutumia kikoa sahihi cha kushikana, kutoa kigunduzi cha vitu na kukiendesha kwenye kifaa cha ukingoni | Uliweza kutumia kikoa sahihi cha kushikana, na kutoa kigunduzi cha vitu, lakini hukuweza kukiendesha kwenye kifaa cha ukingoni | Hukuweza kutumia kikoa sahihi cha kushikana, kutoa kigunduzi cha vitu, na kukiendesha kwenye kifaa cha ukingoni |
+| Peleka kigunduzi chako cha vitu kwenye kifaa cha ukingoni | Aliweza kutumia kikoa sahihi cha kompakt, kusafirisha kigunduzi cha vitu na kukiendesha kwenye kifaa cha ukingoni | Aliweza kutumia kikoa sahihi cha kompakt na kusafirisha kigunduzi cha vitu, lakini hakuweza kukiendesha kwenye kifaa cha ukingoni | Hakuweza kutumia kikoa sahihi cha kompakt, kusafirisha kigunduzi cha vitu na kukiendesha kwenye kifaa cha ukingoni  |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

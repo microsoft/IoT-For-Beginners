@@ -1,24 +1,26 @@
-# Zoznámte sa s cloudovými službami
+# Zistite viac o cloudových službách
 
 ## Pokyny
 
-Cloudy, ako napríklad Azure od Microsoftu, ponúkajú viac než len prenájom výpočtových zdrojov. Hlavné typy cloudových ponúk zahŕňajú:
+Cloudy, ako napríklad Azure od spoločnosti Microsoft, ponúkajú viac než len výpočtové zdroje na prenájom. Medzi hlavné typy cloudových služieb patria:
 
-* Infrastruktúra ako služba (IaaS)
+* Infraštruktúra ako služba (IaaS)
 * Platforma ako služba (PaaS)
-* Bezserverové riešenia
+* Bezserverové služby
 * Softvér ako služba (SaaS)
 
-Zoznámte sa s týmito rôznymi typmi ponúk a vysvetlite, čo sú zač a ako sa líšia. Vysvetlite, ktoré z týchto ponúk sú relevantné pre vývojárov IoT.
+Oboznámte sa s týmito rôznymi typmi služieb a vysvetlite, čo sú a v čom sa líšia. Vysvetlite, ktoré z nich sú relevantné pre vývojárov IoT.
 
-## Hodnotiace kritériá
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
-| --------- | ---------- | ---------- | ------------------ |
-| Vysvetlenie rôznych cloudových ponúk | Poskytol jasné vysvetlenia všetkých 4 typov ponúk | Dokázal vysvetliť 3 typy ponúk | Dokázal vysvetliť iba 1 alebo 2 typy ponúk |
-| Vysvetlenie, ktorá ponuka je relevantná pre IoT | Poskytol vysvetlenie, ktoré ponuky sú relevantné pre vývojárov IoT a prečo | Poskytol vysvetlenie, ktoré ponuky sú relevantné pre vývojárov IoT, ale nie prečo | Nedokázal vysvetliť, ktoré ponuky sú relevantné pre vývojárov IoT |
+| Kritériá | Výborné | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Vysvetliť rôzne cloudové služby | Jasne vysvetlil všetky 4 typy služieb | Dokázal vysvetliť 3 typy služieb | Dokázal vysvetliť iba 1 alebo 2 typy služieb |
+| Vysvetliť, ktoré služby sú relevantné pre IoT | Opísal, ktoré služby sú relevantné pre vývojárov IoT a prečo | Opísal, ktoré služby sú relevantné pre vývojárov IoT, ale nevysvetlil prečo | Nedokázal opísať, ktoré služby sú relevantné pre vývojárov IoT |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

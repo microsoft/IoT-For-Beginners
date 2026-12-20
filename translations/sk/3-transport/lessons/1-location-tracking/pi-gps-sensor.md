@@ -1,60 +1,60 @@
-# Čítanie GPS údajov - Raspberry Pi
+# Čítanie údajov GPS – Raspberry Pi
 
-V tejto časti lekcie pridáte k svojmu Raspberry Pi GPS senzor a budete z neho čítať údaje.
+V tejto časti lekcie pridáte k Raspberry Pi snímač GPS a prečítate z neho hodnoty.
 
 ## Hardvér
 
-Raspberry Pi potrebuje GPS senzor.
+Raspberry Pi potrebuje snímač GPS.
 
-Senzor, ktorý budete používať, je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tento senzor sa dokáže pripojiť k viacerým GPS systémom pre rýchle a presné určenie polohy. Senzor sa skladá z dvoch častí - hlavnej elektroniky senzora a externej antény pripojenej tenkým káblom, ktorá zachytáva rádiové vlny zo satelitov.
+Použijete snímač [Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tento snímač sa dokáže pripojiť k viacerým systémom GPS, vďaka čomu rýchlo a presne určí polohu. Snímač sa skladá z 2 častí – zo základnej elektroniky snímača a externej antény pripojenej tenkým káblom, ktorá zachytáva rádiové vlny zo satelitov.
 
-Ide o UART senzor, takže posiela GPS údaje cez UART.
+Ide o snímač UART, ktorý odosiela údaje GPS cez UART.
 
-## Pripojenie GPS senzora
+## Pripojenie snímača GPS
 
-Grove GPS senzor je možné pripojiť k Raspberry Pi.
+Snímač GPS Grove možno pripojiť k Raspberry Pi.
 
-### Úloha - pripojte GPS senzor
+### Úloha – pripojte snímač GPS
 
-Pripojte GPS senzor.
+Pripojte snímač GPS.
 
-![Grove GPS senzor](../../../../../translated_images/sk/grove-gps-sensor.247943bf69b03f0d.webp)
+![Snímač GPS Grove](../../../../../translated_images/sk/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Zasuňte jeden koniec Grove kábla do konektora na GPS senzore. Kábel sa dá zasunúť iba jedným spôsobom.
+1. Zasuňte jeden koniec kábla Grove do konektora na snímači GPS. Dá sa zasunúť iba jedným smerom.
 
-1. S vypnutým Raspberry Pi pripojte druhý koniec Grove kábla do UART konektora označeného **UART** na Grove Base hat pripojenom k Pi. Tento konektor sa nachádza v strednom rade na strane najbližšej k SD karte, na opačnom konci od USB portov a ethernetového konektora.
+1. Keď je Raspberry Pi vypnuté, pripojte druhý koniec kábla Grove do konektora UART označeného **UART** na doske Grove Base pripojenej k Raspberry Pi. Tento konektor je v prostrednom rade, na strane bližšie k slotu na kartu SD, na opačnej strane ako porty USB a ethernetový konektor.
 
-    ![Grove GPS senzor pripojený k UART konektoru](../../../../../translated_images/sk/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![Snímač GPS Grove pripojený ku konektoru UART](../../../../../translated_images/sk/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Umiestnite GPS senzor tak, aby pripojená anténa mala výhľad na oblohu - ideálne pri otvorenom okne alebo vonku. Čím menej prekážok je medzi anténou a oblohou, tým lepší signál získate.
+1. Umiestnite snímač GPS tak, aby mala pripojená anténa výhľad na oblohu – ideálne vedľa otvoreného okna alebo vonku. Čistejší signál sa zachytáva ľahšie, keď anténe nič neprekáža.
 
-## Programovanie GPS senzora
+## Programovanie snímača GPS
 
-Raspberry Pi teraz môže byť naprogramované na používanie pripojeného GPS senzora.
+Teraz možno Raspberry Pi naprogramovať na používanie pripojeného snímača GPS.
 
-### Úloha - naprogramujte GPS senzor
+### Úloha – naprogramujte snímač GPS
 
 Naprogramujte zariadenie.
 
-1. Zapnite Pi a počkajte, kým sa spustí.
+1. Zapnite Raspberry Pi a počkajte, kým sa spustí.
 
-1. GPS senzor má 2 LED diódy - modrú LED, ktorá bliká pri prenose údajov, a zelenú LED, ktorá bliká každú sekundu pri prijímaní údajov zo satelitov. Uistite sa, že modrá LED bliká po zapnutí Pi. Po niekoľkých minútach začne blikať zelená LED - ak nie, možno budete musieť premiestniť anténu.
+1. Snímač GPS má 2 LED diódy – modrá bliká pri prenose údajov a zelená bliká každú sekundu pri prijímaní údajov zo satelitov. Po zapnutí Raspberry Pi skontrolujte, či modrá LED dióda bliká. Po niekoľkých minútach začne blikať aj zelená LED dióda. Ak sa tak nestane, možno bude potrebné premiestniť anténu.
 
-1. Spustite VS Code, buď priamo na Pi, alebo sa pripojte cez rozšírenie Remote SSH.
+1. Spustite VS Code priamo na Raspberry Pi alebo sa pripojte pomocou rozšírenia Remote SSH.
 
-    > ⚠️ Môžete sa odvolať na [pokyny na nastavenie a spustenie VS Code v lekcii 1, ak je to potrebné](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ V prípade potreby si pozrite [pokyny na nastavenie a spustenie VS Code v lekcii 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Pri novších verziách Raspberry Pi, ktoré podporujú Bluetooth, existuje konflikt medzi sériovým portom používaným pre Bluetooth a tým, ktorý používa Grove UART port. Na vyriešenie tohto problému postupujte nasledovne:
+1. V novších verziách Raspberry Pi s podporou Bluetooth dochádza ku konfliktu medzi sériovým portom používaným rozhraním Bluetooth a portom používaným konektorom Grove UART. Vyriešite to takto:
 
-    1. Z terminálu VS Code upravte súbor `/boot/config.txt` pomocou `nano`, vstavaného textového editora terminálu, pomocou nasledujúceho príkazu:
+    1. V termináli VS Code upravte súbor `/boot/config.txt` pomocou `nano`, vstavaného textového editora terminálu. Použite nasledujúci príkaz:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Tento súbor nemôžete upravovať vo VS Code, pretože na to potrebujete oprávnenia `sudo`, teda zvýšené oprávnenia. VS Code nebeží s týmito oprávneniami.
+        > Tento súbor nemožno upraviť vo VS Code, pretože ho treba upraviť s `sudo` oprávneniami, teda so zvýšenými oprávneniami. VS Code sa nespúšťa s týmito oprávneniami.
 
-    1. Pomocou kurzorových klávesov prejdite na koniec súboru, potom skopírujte nasledujúci kód a vložte ho na koniec súboru:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,27 +62,27 @@ Naprogramujte zariadenie.
         enable_uart=1
         ```
 
-        Vložiť môžete pomocou bežných klávesových skratiek pre vaše zariadenie (`Ctrl+v` na Windows, Linux alebo Raspberry Pi OS, `Cmd+v` na macOS).
+        Môžete vložiť text pomocou bežných klávesových skratiek svojho zariadenia (`Ctrl+v` v systéme Windows, Linux alebo Raspberry Pi OS, `Cmd+v` v systéme macOS).
 
-    1. Uložte tento súbor a ukončite nano stlačením `Ctrl+x`. Stlačte `y`, keď sa vás opýta, či chcete uložiť upravený obsah, a potom stlačte `enter`, aby ste potvrdili, že chcete prepísať `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Ak urobíte chybu, môžete ukončiť bez uloženia a zopakovať tieto kroky.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Upravte súbor `/boot/cmdline.txt` v nano pomocou nasledujúceho príkazu:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Tento súbor obsahuje niekoľko dvojíc kľúč/hodnota oddelených medzerami. Odstráňte všetky dvojice kľúč/hodnota pre kľúč `console`. Pravdepodobne budú vyzerať takto:
+    1. Tento súbor obsahuje viacero dvojíc kľúčov/a hodnôt oddelených medzerami. Odstráňte všetky dvojice kľúčov/a hodnôt pre kľúč `console`. Pravdepodobne budú vyzerať približne takto:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Pomocou kurzorových klávesov prejdite na tieto položky a potom ich odstráňte pomocou kláves `del` alebo `backspace`.
+        K týmto položkám môžete prejsť pomocou klávesov so šípkami a potom ich odstrániť bežnými klávesmi `del` alebo `backspace` .
 
-        Napríklad, ak váš pôvodný súbor vyzerá takto:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
@@ -94,21 +94,21 @@ Naprogramujte zariadenie.
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Postupujte podľa vyššie uvedených krokov na uloženie tohto súboru a ukončenie nano.
+    1. Podľa vyššie uvedených krokov súbor uložte a ukončite editor nano.
 
-    1. Reštartujte svoje Pi a po reštarte sa znova pripojte vo VS Code.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Z terminálu vytvorte nový priečinok v domovskom adresári používateľa `pi` s názvom `gps-sensor`. V tomto priečinku vytvorte súbor s názvom `app.py`.
+1. V termináli vytvorte nový priečinok v `pi` domovskom adresári používateľa s názvom `gps-sensor`. V tomto priečinku vytvorte súbor s názvom `app.py`.
 
 1. Otvorte tento priečinok vo VS Code.
 
-1. GPS modul posiela UART údaje cez sériový port. Nainštalujte balík `pyserial` cez Pip na komunikáciu so sériovým portom z vášho Python kódu:
+1. Modul GPS odosiela údaje UART cez sériový port. Nainštalujte balík `pyserial` Pip, ktorý umožňuje komunikovať so sériovým portom z kódu v Pythone:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Pridajte nasledujúci kód do vášho súboru `app.py`:
+1. Do súboru `app.py` pridajte nasledujúci kód:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Naprogramujte zariadenie.
         time.sleep(1)
     ```
 
-    Tento kód importuje modul `serial` z balíka `pyserial`. Potom sa pripojí k sériovému portu `/dev/ttyAMA0` - toto je adresa sériového portu, ktorý používa Grove Pi Base Hat pre svoj UART port. Následne vymaže všetky existujúce údaje z tohto sériového pripojenia.
+    Tento kód importuje modul `serial` z balíka `pyserial` Pip. Potom sa pripojí k `/dev/ttyAMA0` sériovému portu – ide o adresu sériového portu, ktorý doska Grove Pi Base Hat používa pre svoj port UART. Následne vymaže všetky existujúce údaje z tohto sériového pripojenia.
 
-    Ďalej je definovaná funkcia `print_gps_data`, ktorá vypisuje riadok odovzdaný ako parameter do konzoly.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Potom kód beží v nekonečnej slučke, čítajúc čo najviac riadkov textu zo sériového portu v každej iterácii. Pre každý riadok volá funkciu `print_gps_data`.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Po prečítaní všetkých údajov slučka spí 1 sekundu a potom to skúša znova.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Spustite tento kód. Uvidíte surový výstup z GPS senzora, niečo ako toto:
+1. Spustite tento kód. Zobrazí sa nespracovaný výstup zo snímača GPS, podobný nasledujúcemu:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Naprogramujte zariadenie.
     $BDGSV,1,1,00*68
     ```
 
-    > Ak dostanete jednu z nasledujúcich chýb pri zastavení a opätovnom spustení vášho kódu, pridajte blok `try - except` do vašej while slučky.
+    > Ak sa pri zastavení a opätovnom spustení kódu zobrazí niektorá z nasledujúcich chýb, pridajte do cyklu while blok `try - except` .
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Naprogramujte zariadenie.
     time.sleep(1)
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi).
+> 💁 Tento kód nájdete v priečinku [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 Programovanie vášho GPS senzora bolo úspešné!
+😀 Program pre snímač GPS úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie odporúčame profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

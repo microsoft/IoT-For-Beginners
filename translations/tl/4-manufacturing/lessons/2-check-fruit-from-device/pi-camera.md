@@ -1,77 +1,77 @@
 # Kumuha ng larawan - Raspberry Pi
 
-Sa bahaging ito ng aralin, magdadagdag ka ng sensor ng kamera sa iyong Raspberry Pi, at magbabasa ng mga larawan mula rito.
+Sa bahaging ito ng aralin, magdaragdag ka ng sensor ng camera sa iyong Raspberry Pi at magbabasa ng mga larawan mula rito.
 
-## Kagamitan
+## Hardware
 
-Kailangan ng Raspberry Pi ng kamera.
+Nangangailangan ng camera ang Raspberry Pi.
 
-Ang kamera na gagamitin mo ay ang [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Ang kamera na ito ay dinisenyo upang gumana sa Raspberry Pi at kumokonekta sa pamamagitan ng dedikadong konektor sa Pi.
+Ang camera na gagamitin mo ay isang [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/). Dinisenyo ang camera na ito para gumana sa Raspberry Pi at ikinokonekta ito gamit ang nakalaang connector sa Pi.
 
-> 💁 Ang kamera na ito ay gumagamit ng [Camera Serial Interface, isang protocol mula sa Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), na kilala bilang MIPI-CSI. Ito ay isang dedikadong protocol para sa pagpapadala ng mga larawan.
+> 💁 Ginagamit ng camera na ito ang [Camera Serial Interface, isang protocol mula sa Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface), na kilala bilang MIPI-CSI. Isa itong nakalaang protocol para magpadala ng mga larawan
 
-## Ikonekta ang kamera
+## Ikonekta ang camera
 
-Ang kamera ay maaaring ikonekta sa Raspberry Pi gamit ang ribbon cable.
+Maaaring ikonekta ang camera sa Raspberry Pi gamit ang ribbon cable.
 
-### Gawain - ikonekta ang kamera
+### Gawain - ikonekta ang camera
 
 ![Isang Raspberry Pi Camera](../../../../../translated_images/tl/pi-camera-module.4278753c31bd6e75.webp)
 
 1. Patayin ang Pi.
 
-1. Ikonekta ang ribbon cable na kasama ng kamera sa kamera. Upang gawin ito, hilahin nang marahan ang itim na plastik na clip sa holder upang ito ay umangat nang kaunti, pagkatapos ay ipasok ang cable sa socket, na ang asul na bahagi ay nakaharap palayo sa lens, at ang metal pin strips ay nakaharap sa lens. Kapag ito ay naipasok nang buo, itulak ang itim na plastik na clip pabalik sa lugar.
+1. Ikonekta sa camera ang ribbon cable na kasama nito. Para gawin ito, marahang hilahin ang itim na plastik na clip sa lalagyan para bahagya itong lumabas, pagkatapos ay ipasok ang cable sa socket nang nakaharap palayo sa lente ang asul na bahagi at nakaharap sa lente ang mga metal na pin. Kapag naipasok na ito nang buo, itulak pabalik sa puwesto ang itim na plastik na clip.
 
-    Makakakita ka ng animation na nagpapakita kung paano buksan ang clip at ipasok ang cable sa [Raspberry Pi Getting Started with the Camera module documentation](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
+    Makakakita ka ng animasyon na nagpapakita kung paano buksan ang clip at ipasok ang cable sa [dokumentasyon ng Raspberry Pi Getting Started with the Camera module](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![Ang ribbon cable na ipinasok sa camera module](../../../../../translated_images/tl/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Nakapasok ang ribbon cable sa camera module](../../../../../translated_images/tl/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Alisin ang Grove Base Hat mula sa Pi.
+1. Alisin ang Grove Base Hat sa Pi.
 
-1. Ipasok ang ribbon cable sa camera slot sa Grove Base Hat. Siguraduhin na ang asul na bahagi ng cable ay nakaharap sa analog ports na may label na **A0**, **A1**, at iba pa.
+1. Ipasok ang ribbon cable sa puwang ng camera sa Grove Base Hat. Tiyaking nakaharap sa mga analog port na may label na **A0**, **A1** at iba pa.
 
-    ![Ang ribbon cable na dumadaan sa grove base hat](../../../../../translated_images/tl/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Dumaraan ang ribbon cable sa Grove Base Hat](../../../../../translated_images/tl/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Ipasok ang ribbon cable sa camera port sa Pi. Muli, hilahin ang itim na plastik na clip pataas, ipasok ang cable, pagkatapos ay itulak ang clip pabalik. Ang asul na bahagi ng cable ay dapat nakaharap sa USB at ethernet ports.
+1. Ipasok ang ribbon cable sa camera port sa Pi. Hilahin muli pataas ang itim na plastik na clip, ipasok ang cable, pagkatapos ay itulak pabalik ang clip. Dapat nakaharap sa mga USB at Ethernet port ang asul na bahagi ng cable.
 
-    ![Ang ribbon cable na nakakonekta sa camera socket sa Pi](../../../../../translated_images/tl/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Nakakonekta ang ribbon cable sa socket ng camera sa Pi](../../../../../translated_images/tl/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Ibalik ang Grove Base Hat.
+1. Ikabit muli ang Grove Base Hat
 
-## Iprograma ang kamera
+## I-program ang camera
 
-Ang Raspberry Pi ay maaari nang iprograma upang gamitin ang kamera gamit ang [PiCamera](https://pypi.org/project/picamera/) Python library.
+Maaari nang i-program ang Raspberry Pi para gamitin ang camera gamit ang [PiCamera](https://pypi.org/project/picamera/) Python library.
 
-### Gawain - i-enable ang legacy camera mode
+### Gawain - paganahin ang legacy camera mode
 
-Sa kasamaang-palad, sa paglabas ng Raspberry Pi OS Bullseye, nagbago ang software ng kamera na kasama sa OS, ibig sabihin, sa default, hindi na gumagana ang PiCamera. Mayroong kapalit na ginagawa, na tinatawag na PiCamera2, ngunit hindi pa ito handang gamitin.
+Sa kasamaang-palad, nang ilabas ang Raspberry Pi OS Bullseye, nagbago ang software ng camera na kasama ng OS, kaya hindi na gumagana bilang default ang PiCamera. May kapalit itong ginagawa, na tinatawag na PiCamera2, pero hindi pa ito handang gamitin.
 
-Sa ngayon, maaari mong itakda ang iyong Pi sa legacy camera mode upang gumana ang PiCamera. Ang camera socket ay naka-disable din sa default, ngunit ang pag-enable ng legacy camera software ay awtomatikong mag-e-enable sa socket.
+Sa ngayon, maaari mong itakda ang Pi mo sa legacy camera mode para gumana ang PiCamera. Naka-disable din bilang default ang socket ng camera, pero awtomatikong pinapagana ito kapag binuksan ang legacy camera software.
 
-1. I-on ang Pi at hintayin itong mag-boot.
+1. Paandarin ang Pi at hintaying mag-boot ito
 
-1. I-launch ang VS Code, alinman direkta sa Pi, o kumonekta gamit ang Remote SSH extension.
+1. Buksan ang VS Code nang direkta sa Pi o kumonekta gamit ang Remote SSH extension.
 
-1. Patakbuhin ang mga sumusunod na command mula sa iyong terminal:
+1. Patakbuhin ang mga sumusunod na command sa iyong terminal:
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    Ito ay magbabago ng setting upang i-enable ang legacy camera software, pagkatapos ay i-reboot ang Pi upang magkabisa ang setting.
+    Magbabago ito ng setting para paganahin ang legacy camera software, pagkatapos ay ire-reboot ang Pi para magkabisa ang setting na iyon.
 
-1. Hintayin ang Pi na mag-reboot, pagkatapos ay i-relaunch ang VS Code.
+1. Hintaying mag-reboot ang Pi, pagkatapos ay buksan muli ang VS Code.
 
-### Gawain - iprograma ang kamera
+### Gawain - i-program ang camera
 
-Iprograma ang device.
+I-program ang device.
 
-1. Mula sa terminal, gumawa ng bagong folder sa home directory ng `pi` user na tinatawag na `fruit-quality-detector`. Gumawa ng file sa folder na ito na tinatawag na `app.py`.
+1. Mula sa terminal, gumawa ng bagong folder sa `pi` home directory ng user na pinangalanang `fruit-quality-detector`. Gumawa ng file sa folder na ito na pinangalanang `app.py`.
 
-1. Buksan ang folder na ito sa VS Code.
+1. Buksan ang folder na ito sa VS Code
 
-1. Upang makipag-ugnayan sa kamera, maaari mong gamitin ang PiCamera Python library. I-install ang Pip package para dito gamit ang sumusunod na command:
+1. Para magamit ang camera, maaari mong gamitin ang PiCamera Python library. I-install ang Pip package para rito gamit ang sumusunod na command:
 
     ```sh
     pip3 install picamera
@@ -85,9 +85,9 @@ Iprograma ang device.
     from picamera import PiCamera
     ```
 
-    Ang code na ito ay nag-i-import ng ilang kinakailangang library, kabilang ang `PiCamera` library.
+    Ini-import ng code na ito ang ilang kinakailangang library, kabilang ang `PiCamera` library.
 
-1. Idagdag ang sumusunod na code sa ibaba nito upang i-initialize ang kamera:
+1. Idagdag ang sumusunod na code sa ibaba nito para simulan ang camera:
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Iprograma ang device.
     time.sleep(2)
     ```
 
-    Ang code na ito ay lumilikha ng PiCamera object, itinatakda ang resolution sa 640x480. Bagama't mas mataas na resolution ang sinusuportahan (hanggang 3280x2464), ang image classifier ay gumagana sa mas maliliit na larawan (227x227) kaya hindi na kailangang kumuha at magpadala ng mas malalaking larawan.
+    Gumagawa ang code na ito ng PiCamera object at itinatakda ang resolution sa 640x480. Bagama't sinusuportahan ang mas matataas na resolution (hanggang 3280x2464), gumagana ang image classifier sa mas maliliit na larawan (227x227) kaya hindi na kailangang kumuha at magpadala ng mas malalaking larawan.
 
-    Ang linya na `camera.rotation = 0` ay nagtatakda ng rotation ng larawan. Ang ribbon cable ay pumapasok sa ilalim ng kamera, ngunit kung ang iyong kamera ay iniikot upang mas madali itong itutok sa bagay na nais mong i-classify, maaari mong baguhin ang linyang ito sa bilang ng degrees ng rotation.
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![Ang kamera na nakabitin pababa sa ibabaw ng lata ng inumin](../../../../../translated_images/tl/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/tl/pi-camera-upside-down.5376961ba3145988.webp)
 
-    Halimbawa, kung isinuspinde mo ang ribbon cable sa ibabaw ng isang bagay upang ito ay nasa itaas ng kamera, itakda ang rotation sa 180:
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    Ang kamera ay nangangailangan ng ilang segundo upang mag-start up, kaya ang `time.sleep(2)`.
+    Tumatagal ng ilang segundo bago magsimula ang camera, kaya ang `time.sleep(2)`
 
-1. Idagdag ang sumusunod na code sa ibaba nito upang makuha ang larawan bilang binary data:
+1. Idagdag ang sumusunod na code sa ibaba nito para kunin ang larawan bilang binary data:
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Iprograma ang device.
     image.seek(0)
     ```
 
-    Ang code na ito ay lumilikha ng `BytesIO` object upang mag-imbak ng binary data. Ang larawan ay binabasa mula sa kamera bilang JPEG file at iniimbak sa object na ito. Ang object na ito ay may position indicator upang malaman kung nasaan ito sa data upang ang karagdagang data ay maaaring isulat sa dulo kung kinakailangan, kaya ang linya na `image.seek(0)` ay inililipat ang posisyon pabalik sa simula upang ang lahat ng data ay mabasa mamaya.
+    Gumagawa ang code na ito ng `BytesIO` object para mag-imbak ng binary data. Binabasa ang larawan mula sa camera bilang JPEG file at iniimbak sa object na ito. May tagapagpahiwatig ng posisyon ang object na ito para malaman kung nasaan ito sa data, upang makapagdagdag ng higit pang data sa dulo kung kinakailangan; kaya ibinabalik ng linya na `image.seek(0)` ito ang posisyon sa simula para mabasa ang lahat ng data sa susunod.
 
-1. Sa ibaba nito, idagdag ang sumusunod upang i-save ang larawan sa isang file:
+1. Idagdag sa ibaba nito ang sumusunod para i-save ang larawan sa isang file:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Ang code na ito ay nagbubukas ng file na tinatawag na `image.jpg` para sa pagsusulat, pagkatapos ay binabasa ang lahat ng data mula sa `BytesIO` object at isinusulat ito sa file.
+    Binubuksan ng code na ito ang file na pinangalanang `image.jpg` para sulatan, pagkatapos ay binabasa ang lahat ng data mula sa `BytesIO` object at isinusulat ang mga iyon sa file.
 
-    > 💁 Maaari mong kunin ang larawan nang direkta sa isang file sa halip na sa `BytesIO` object sa pamamagitan ng pagpasa ng pangalan ng file sa `camera.capture` call. Ang dahilan ng paggamit ng `BytesIO` object ay upang sa susunod na bahagi ng aralin, maaari mong ipadala ang larawan sa iyong image classifier.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Itutok ang kamera sa isang bagay at patakbuhin ang code na ito.
+1. Itutok ang camera sa isang bagay at patakbuhin ang code na ito.
 
-1. Ang isang larawan ay makukuha at mase-save bilang `image.jpg` sa kasalukuyang folder. Makikita mo ang file na ito sa VS Code explorer. Piliin ang file upang makita ang larawan. Kung kailangan ng rotation, i-update ang linya na `camera.rotation = 0` kung kinakailangan at kumuha ng isa pang larawan.
+1. Kukunan ng larawan at ise-save ito bilang `image.jpg` sa kasalukuyang folder. Makikita mo ang file na ito sa VS Code explorer. Piliin ang file para makita ang larawan. Kung kailangan itong paikutin, i-update ang `camera.rotation = 0` linya kung kinakailangan at kumuha ng isa pang larawan.
 
-> 💁 Makikita mo ang code na ito sa [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) .
 
-😀 Tagumpay ang iyong programa para sa kamera!
+😀 Matagumpay ang programa mo para sa camera!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

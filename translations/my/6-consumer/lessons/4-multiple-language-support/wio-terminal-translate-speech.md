@@ -1,33 +1,33 @@
-# စကားပြောကို ဘာသာပြန်ခြင်း - Wio Terminal
+# စကားပြောသံကို ဘာသာပြန်ခြင်း - Wio Terminal
 
-ဒီသင်ခန်းစာပိုင်းမှာ သင်သည် ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ရန် ကုဒ်ရေးသားပါမည်။
+ဤသင်ခန်းစာ၏ ဤအပိုင်းတွင် ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ရန် ကုဒ်ရေးသားပါမည်။
 
-## ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြု၍ စာသားကို စကားပြောအဖြစ် ပြောင်းခြင်း
+## ဘာသာပြန်ဝန်ဆောင်မှုကို အသုံးပြု၍ စာသားကို စကားပြောသံအဖြစ် ပြောင်းခြင်း
 
-Speech service REST API သည် တိုက်ရိုက် ဘာသာပြန်ခြင်းကို မပံ့ပိုးပါ၊ သို့သော် Speech-to-text service မှ ထွက်လာသော စာသားနှင့် ပြန်ပြောသော စကား၏ စာသားကို ဘာသာပြန်ရန် Translator service ကို အသုံးပြုနိုင်ပါသည်။ ဒီဝန်ဆောင်မှုတွင် REST API ရှိပြီး စာသားကို ဘာသာပြန်ရန် အသုံးပြုနိုင်သော်လည်း၊ အသုံးပြုရလွယ်ကူစေရန်အတွက် functions app ထဲတွင် HTTP trigger တစ်ခုအဖြစ် ထပ်မံထုပ်ပိုးထားသည်။
+Speech service REST API သည် တိုက်ရိုက်ဘာသာပြန်ခြင်းကို မပံ့ပိုးပါ။ ၎င်းအစား speech to text ဝန်ဆောင်မှုမှ ထုတ်ပေးသောစာသားနှင့် ပြောမည့်တုံ့ပြန်ချက်စာသားကို ဘာသာပြန်ရန် Translator ဝန်ဆောင်မှုကို အသုံးပြုနိုင်သည်။ ဤဝန်ဆောင်မှုတွင် စာသားကို ဘာသာပြန်ရန် အသုံးပြုနိုင်သော REST API ရှိသော်လည်း ပိုမိုလွယ်ကူစွာ အသုံးပြုနိုင်ရန် သင့် functions app တွင် အခြား HTTP trigger တစ်ခုအဖြစ် ထည့်သွင်းပေးမည်။
 
-### လုပ်ငန်း - စာသားကို ဘာသာပြန်ရန် serverless function တစ်ခု ဖန်တီးခြင်း
+### လုပ်ငန်း - စာသားဘာသာပြန်ရန် serverless function တစ်ခုဖန်တီးခြင်း
 
-1. သင်၏ `smart-timer-trigger` project ကို VS Code တွင် ဖွင့်ပြီး virtual environment ကို အလုပ်လုပ်နေကြောင်း သေချာစေပါ။ မဟုတ်ပါက terminal ကို ပိတ်ပြီး ပြန်ဖန်တီးပါ။
+1. သင့် `smart-timer-trigger` ပရောဂျက်ကို VS Code တွင်ဖွင့်ပြီး virtual environment ကို activate လုပ်ထားကြောင်း သေချာစေရန် terminal ကိုဖွင့်ပါ။ မဖွင့်ထားပါက terminal ကိုပိတ်ပြီး အသစ်ပြန်ဖွင့်ပါ။
 
-1. `local.settings.json` ဖိုင်ကို ဖွင့်ပြီး translator API key နှင့် location အတွက် settings များ ထည့်ပါ။
+1. ဖိုင်ကိုဖွင့်ပြီး translator API key နှင့် တည်နေရာအတွက် ဆက်တင်များထည့်ပါ- `local.settings.json` ဖိုင်ကိုဖွင့်ပြီး translator API key နှင့် တည်နေရာအတွက် ဆက်တင်များထည့်ပါ-
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    `<key>` ကို သင့် translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<location>` ကို သင် translator service resource ကို ဖန်တီးစဉ် အသုံးပြုခဲ့သော location ဖြင့် အစားထိုးပါ။
+    ကို `<key>` သင့် translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<location>` ကို translator service resource ဖန်တီးစဉ် အသုံးပြုခဲ့သော တည်နေရာဖြင့် အစားထိုးပါ။
 
-1. functions app project ၏ root folder အတွင်း VS Code terminal မှာ အောက်ပါ command ကို အသုံးပြု၍ `translate-text` ဟုခေါ်သော HTTP trigger အသစ်တစ်ခု ထည့်ပါ။
+1. ဤ app တွင် ခေါ်မည့် HTTP trigger အသစ်တစ်ခု ထည့်ပါ `translate-text` functions app ပရောဂျက်၏ root folder အတွင်းရှိ VS Code terminal မှ အောက်ပါ command ကို အသုံးပြုပါ-
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    ဒီဟာက `translate-text` ဟုခေါ်သော HTTP trigger တစ်ခုကို ဖန်တီးပါမည်။
+    ဤသို့လုပ်ခြင်းဖြင့် အမည်ရှိသော HTTP trigger တစ်ခု ဖန်တီးပေးမည် `translate-text`.
 
-1. `translate-text` folder ထဲရှိ `__init__.py` ဖိုင်၏ အကြောင်းအရာများကို အောက်ပါအတိုင်း အစားထိုးပါ။
+1. ၏ အကြောင်းအရာများကို `__init__.py` ဖိုဒါရှိ ဖိုင်ဖြင့် `translate-text` အောက်ပါအတိုင်း အစားထိုးပါ-
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    ဒီကုဒ်က HTTP request မှ စာသားနှင့် ဘာသာစကားများကို ထုတ်ယူပါသည်။ ထို့နောက် ဘာသာပြန်ရန် languages ကို URL parameters အဖြစ်၊ စာသားကို body အဖြစ် translator REST API သို့ တောင်းဆိုမှုတစ်ခု ပြုလုပ်ပါသည်။ နောက်ဆုံးတွင် ဘာသာပြန်ထားသော စာသားကို ပြန်ပေးပါသည်။
+    ဤကုဒ်သည် HTTP request မှ စာသားနှင့် ဘာသာစကားများကို ထုတ်ယူသည်။ ထို့နောက် ဘာသာစကားများကို URL ၏ parameter များအဖြစ်၊ ဘာသာပြန်မည့်စာသားကို body အဖြစ် ထည့်သွင်းပြီး Translator REST API သို့ request ပေးပို့သည်။ နောက်ဆုံးတွင် ဘာသာပြန်ရလဒ်ကို ပြန်ပို့ပေးသည်။
 
-1. သင့် function app ကို ဒေသတွင်းတွင် အလုပ်လုပ်စေပါ။ ထို့နောက် curl ကဲ့သို့သော tool တစ်ခုကို အသုံးပြု၍ သင်၏ `text-to-timer` HTTP trigger ကို စမ်းသပ်ခဲ့သည့် နည်းလမ်းတူတူ သုံးနိုင်ပါသည်။ ဘာသာပြန်ရန် စာသားနှင့် ဘာသာစကားများကို JSON body အဖြစ် ပေးပို့ရန် သေချာစေပါ။
+1. သင့် function app ကို စက်တွင်းတွင် run လုပ်ပါ။ ထို့နောက် သင်စမ်းသပ်ခဲ့သည့် `text-to-timer` HTTP trigger ကို စမ်းသပ်ခဲ့သည့်နည်းအတိုင်း curl ကဲ့သို့သော tool ကို အသုံးပြု၍ ခေါ်နိုင်သည်။ ဘာသာပြန်မည့်စာသားနှင့် ဘာသာစကားများကို JSON body အဖြစ် ထည့်ပေးပါ-
 
     ```json
     {
@@ -80,53 +80,53 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     }
     ```
 
-    ဤဥပမာသည် *Définir une minuterie de 30 secondes* ကို ပြင်သစ်ဘာသာမှ အမေရိကန်အင်္ဂလိပ်ဘာသာသို့ ဘာသာပြန်သည်။ ၎င်းသည် *Set a 30-second timer* ဟု ပြန်ပေးပါမည်။
+    ဤဥပမာသည် အောက်ပါစာသားကို ဘာသာပြန်သည်- *Définir une minuterie de 30 secondes* ပြင်သစ်ဘာသာမှ အမေရိကန်အင်္ဂလိပ်ဘာသာသို့။ ၎င်းက အောက်ပါရလဒ်ကို ပြန်ပေးမည်- *Set a 30-second timer*.
 
-> 💁 ဒီကုဒ်ကို [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) folder တွင် ရှာနိုင်ပါသည်။
+> ဤကုဒ်ကို အောက်ပါနေရာတွင် ရှာတွေ့နိုင်သည်- [ကုဒ်/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) ဖိုဒါတွင်။
 
-### လုပ်ငန်း - ဘာသာပြန် function ကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ခြင်း
+### လုပ်ငန်း - စာသားကို ဘာသာပြန်ရန် translator function ကို အသုံးပြုခြင်း
 
-1. `smart-timer` project ကို VS Code တွင် ဖွင့်ထားမရှိပါက ဖွင့်ပါ။
+1. ကို `smart-timer` မဖွင့်ရသေးပါက VS Code တွင် ဖွင့်ပါ။
 
-1. သင့် smart timer တွင် ဘာသာစကား ၂ မျိုး သတ်မှတ်ထားမည် - LUIS ကို သင်ကြားရန် အသုံးပြုသော server ၏ ဘာသာစကား (user နှင့် ပြောဆိုရန် message များကို ဖန်တီးရန်လည်း အတူတူ အသုံးပြုသည်) နှင့် အသုံးပြုသူ ပြောသော ဘာသာစကား။ `config.h` header ဖိုင်တွင် `LANGUAGE` constant ကို အသုံးပြုသူ ပြောမည့် ဘာသာစကားအဖြစ် update ပြုလုပ်ပြီး `SERVER_LANGUAGE` ဟုခေါ်သော constant အသစ်တစ်ခု ထည့်ပါ။
+1. သင့် smart timer တွင် ဘာသာစကား ၂ မျိုး သတ်မှတ်ထားမည်ဖြစ်သည် - LUIS ကို လေ့ကျင့်ပေးရန် အသုံးပြုခဲ့သော server ၏ ဘာသာစကား (အသုံးပြုသူအား ပြောမည့်စာများကိုလည်း ထိုဘာသာစကားဖြင့် တည်ဆောက်မည်)နှင့် အသုံးပြုသူ ပြောဆိုသော ဘာသာစကားတို့ဖြစ်သည်။ `LANGUAGE` ဖိုင်ရှိ `config.h` constant ကို အသုံးပြုသူ ပြောဆိုမည့် ဘာသာစကားအဖြစ် သတ်မှတ်ပြီး LUIS ကို လေ့ကျင့်ပေးရန် အသုံးပြုသော ဘာသာစကားအတွက် အမည်ရှိသော constant အသစ်တစ်ခု ထည့်ပါ- `SERVER_LANGUAGE` constant ကို အသုံးပြုသူ ပြောဆိုမည့် ဘာသာစကားအဖြစ် သတ်မှတ်ပြီး LUIS ကို လေ့ကျင့်ပေးရန် အသုံးပြုသော ဘာသာစကားအတွက် အမည်ရှိသော constant အသစ်တစ်ခု ထည့်ပါ-
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    `<user language>` ကို သင်ပြောမည့် ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ၊ ဥပမာ `fr-FR` သည် ပြင်သစ်ဘာသာ၊ `zn-HK` သည် Cantonese ဖြစ်သည်။
+    ကို `<user language>` သင်ပြောဆိုမည့် ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ၊ ဥပမာ `fr-FR` ပြင်သစ်ဘာသာအတွက် သို့မဟုတ် `zn-HK` ကန်တုံဘာသာအတွက်။
 
-    `<server language>` ကို LUIS ကို သင်ကြားရန် အသုံးပြုသော ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ။
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Microsoft docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) တွင် ပံ့ပိုးထားသော ဘာသာစကားများနှင့် ၎င်းတို့၏ locale names များကို ရှာနိုင်ပါသည်။
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 သင်သည် ဘာသာစကားများစွာ မပြောနိုင်ပါက [Bing Translate](https://www.bing.com/translator) သို့မဟုတ် [Google Translate](https://translate.google.com) ကဲ့သို့သော ဝန်ဆောင်မှုများကို အသုံးပြု၍ သင့်နှစ်သက်သော ဘာသာစကားမှ သင်ရွေးချယ်သော ဘာသာစကားသို့ ဘာသာပြန်နိုင်ပါသည်။ ၎င်းဝန်ဆောင်မှုများသည် ဘာသာပြန်ထားသော စာသား၏ အသံကို ဖော်ပြနိုင်ပါသည်။
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > ဥပမာအားဖြင့် LUIS ကို အင်္ဂလိပ်ဘာသာဖြင့် သင်ကြားပြီး အသုံးပြုသူ ဘာသာစကားအဖြစ် ပြင်သစ်ကို အသုံးပြုလိုပါက Bing Translate ကို အသုံးပြု၍ "set a 2 minute and 27 second timer" ကဲ့သို့သော စာကြောင်းများကို အင်္ဂလိပ်မှ ပြင်သစ်သို့ ဘာသာပြန်နိုင်ပါသည်။ ထို့နောက် **Listen translation** ခလုတ်ကို အသုံးပြု၍ ဘာသာပြန်ထားသော စာသားကို သင့်မိုက်ခရိုဖုန်းထဲသို့ ပြောနိုင်ပါသည်။
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate တွင် Listen translation ခလုတ်](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
 
-1. `SPEECH_LOCATION` အောက်တွင် translator API key နှင့် location ကို ထည့်ပါ။
+1. translator API key နှင့် တည်နေရာကို အောက်ပါနေရာတွင် ထည့်ပါ- `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    `<KEY>` ကို သင့် translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<LOCATION>` ကို သင် translator service resource ကို ဖန်တီးစဉ် အသုံးပြုခဲ့သော location ဖြင့် အစားထိုးပါ။
+    ကို `<KEY>` သင့် translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<LOCATION>` ကို translator service resource ဖန်တီးစဉ် အသုံးပြုခဲ့သော တည်နေရာဖြင့် အစားထိုးပါ။
 
-1. `VOICE_URL` အောက်တွင် translator trigger URL ကို ထည့်ပါ။
+1. translator trigger URL ကို အောက်ပါနေရာတွင် ထည့်ပါ- `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` ကို သင့် function app တွင် `translate-text` HTTP trigger အတွက် URL ဖြင့် အစားထိုးပါ။ ၎င်းသည် `TEXT_TO_TIMER_FUNCTION_URL` ၏ တန်ဖိုးနှင့် တူသည်၊ function name ကို `text-to-timer` အစား `translate-text` ဖြင့် အစားထိုးထားသည်။
+    ကို `<URL>` သင့် function app ရှိ `translate-text` HTTP trigger ၏ URL ဖြင့် အစားထိုးပါ။ ၎င်းသည် အောက်ပါတန်ဖိုးနှင့် တူညီမည် `TEXT_TO_TIMER_FUNCTION_URL`၊ သို့သော် function အမည်ကို `translate-text` အစား ထည့်သွင်းပါ။ `text-to-timer`.
 
-1. `src` folder တွင် `text_translator.h` ဟုခေါ်သော ဖိုင်အသစ်တစ်ခု ထည့်ပါ။
+1. ဖိုဒါတွင် ဖိုင်အသစ်တစ်ခု `src` အမည်ဖြင့် ထည့်ပါ။ `text_translator.h`.
 
-1. ဒီအသစ်သော `text_translator.h` header ဖိုင်တွင် စာသားကို ဘာသာပြန်ရန် class တစ်ခု ပါဝင်မည်။ ဒီ class ကို ကြေညာရန် အောက်ပါအတိုင်း ထည့်ပါ။
+1. ဤအသစ် `text_translator.h` header ဖိုင်တွင် စာသားဘာသာပြန်ရန် class တစ်ခု ပါဝင်မည်။ ဤ class ကို ကြေညာရန် အောက်ပါအတိုင်း ဤဖိုင်တွင် ထည့်ပါ-
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     TextTranslator textTranslator;
     ```
 
-    ၎င်းသည် `TextTranslator` class ကို ကြေညာပြီး ၎င်း class ၏ instance တစ်ခုပါဝင်သည်။ class တွင် WiFi client အတွက် field တစ်ခုသာ ပါဝင်သည်။
+    ဤသို့လုပ်ခြင်းဖြင့် `TextTranslator` class ကို ၎င်း၏ instance တစ်ခုနှင့်အတူ ကြေညာသည်။ ဤ class တွင် WiFi client အတွက် field တစ်ခုသာ ပါရှိသည်။
 
-1. ဒီ class ၏ `public` အပိုင်းတွင် စာသားကို ဘာသာပြန်ရန် method တစ်ခု ထည့်ပါ။
+1. ဤ class ၏ `public` အပိုင်းတွင် စာသားဘာသာပြန်ရန် method တစ်ခု ထည့်ပါ-
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     }
     ```
 
-    ဒီ method သည် ဘာသာပြန်ရန် ဘာသာစကားနှင့် ဘာသာပြန်ပြီးသော ဘာသာစကားကို လက်ခံသည်။ Speech ကို ကိုင်တွယ်စဉ် Speech ကို အသုံးပြုသူ ဘာသာစကားမှ LUIS server ဘာသာစကားသို့ ဘာသာပြန်ပြီး၊ ပြန်ပြောသောအခါ LUIS server ဘာသာစကားမှ အသုံးပြုသူ ဘာသာစကားသို့ ဘာသာပြန်ပါမည်။
+    ဤ method သည် မည်သည့်ဘာသာစကားမှ မည်သည့်ဘာသာစကားသို့ ဘာသာပြန်မည်ကို လက်ခံရယူသည်။ စကားပြောသံကို ကိုင်တွယ်ရာတွင် အသုံးပြုသူ၏ ဘာသာစကားမှ LUIS server ၏ ဘာသာစကားသို့ ဘာသာပြန်မည်ဖြစ်ပြီး တုံ့ပြန်ချက်များပေးရာတွင် LUIS server ၏ ဘာသာစကားမှ အသုံးပြုသူ၏ ဘာသာစကားသို့ ဘာသာပြန်မည်ဖြစ်သည်။
 
-1. ဒီ method တွင် ဘာသာပြန်ရန် စာသားနှင့် ဘာသာစကားများပါဝင်သော JSON body တစ်ခု ဖန်တီးရန် ကုဒ်ထည့်ပါ။
+1. ဤ method တွင် ဘာသာပြန်မည့်စာသားနှင့် ဘာသာစကားများပါဝင်သော JSON body တစ်ခု တည်ဆောက်ရန် ကုဒ်ထည့်ပါ-
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     Serial.print(to_language);
     ```
 
-1. ဒီအောက်တွင် serverless function app သို့ body ကို ပေးပို့ရန် အောက်ပါကုဒ်ထည့်ပါ။
+1. ဤအောက်တွင် serverless function app သို့ body ပို့ရန် အောက်ပါကုဒ်ကို ထည့်ပါ-
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. နောက်တစ်ဆင့်မှာ response ကို ရယူရန် ကုဒ်ထည့်ပါ။
+1. ထို့နောက် တုံ့ပြန်ချက်ကို ရယူရန် ကုဒ်ထည့်ပါ-
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     }
     ```
 
-1. နောက်ဆုံးတွင် connection ကို ပိတ်ပြီး ဘာသာပြန်ထားသော စာသားကို ပြန်ပေးရန် ကုဒ်ထည့်ပါ။
+1. နောက်ဆုံးတွင် ချိတ်ဆက်မှုကို ပိတ်ပြီး ဘာသာပြန်ထားသောစာသားကို ပြန်ပေးရန် ကုဒ်ထည့်ပါ-
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     return translated_text;
     ```
 
-### လုပ်ငန်း - အသိအမှတ်ပြုထားသော စကားနှင့် ပြန်ပြောသော စကားကို ဘာသာပြန်ခြင်း
+### လုပ်ငန်း - အသိအမှတ်ပြုထားသော စကားပြောသံနှင့် တုံ့ပြန်ချက်များကို ဘာသာပြန်ခြင်း
 
-1. `main.cpp` ဖိုင်ကို ဖွင့်ပါ။
+1. ကို `main.cpp` ဖိုင်ကိုဖွင့်ပါ။
 
-1. ဖိုင်၏ အပေါ်ဆုံးတွင် `TextTranslator` class header ဖိုင်အတွက် include directive တစ်ခု ထည့်ပါ။
+1. ဖိုင်၏ ထိပ်တွင် အောက်ပါအတွက် include ညွှန်ကြားချက်တစ်ခု ထည့်ပါ- `TextTranslator` class ၏ header ဖိုင်-
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Timer သတ်မှတ်ခြင်း သို့မဟုတ် သက်တမ်းကုန်ဆုံးခြင်းအခါ ပြောသော စကားကို ဘာသာပြန်ရန် လိုအပ်သည်။ ၎င်းအတွက် `say` function ၏ ပထမဆုံးလိုင်းအဖြစ် အောက်ပါအတိုင်း ထည့်ပါ။
+1. timer တစ်ခုသတ်မှတ်ချိန် သို့မဟုတ် သက်တမ်းကုန်ချိန်တွင် ပြောမည့်စာသားကို ဘာသာပြန်ရန် လိုအပ်သည်။ ထိုသို့လုပ်ရန် `say` function ၏ ပထမဆုံးစာကြောင်းအဖြစ် အောက်ပါတို့ကို ထည့်ပါ-
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    ၎င်းသည် စာသားကို အသုံးပြုသူ ဘာသာစကားသို့ ဘာသာပြန်ပါမည်။
+    ဤသို့လုပ်ခြင်းဖြင့် စာသားကို အသုံးပြုသူ၏ ဘာသာစကားသို့ ဘာသာပြန်ပေးမည်။
 
-1. `processAudio` function တွင် `String text = speechToText.convertSpeechToText();` ခေါ်ဆိုမှုဖြင့် audio မှ text ကို ရယူသည်။ ဒီခေါ်ဆိုမှုအပြီးတွင် စာသားကို ဘာသာပြန်ပါ။
+1. function တွင် `processAudio` ဖမ်းယူထားသော အသံမှ စာသားကို `String text = speechToText.convertSpeechToText();` ခေါ်ဆိုမှုဖြင့် ရယူသည်။ ဤခေါ်ဆိုမှုအပြီးတွင် စာသားကို ဘာသာပြန်ပါ-
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    ၎င်းသည် အသုံးပြုသူ ဘာသာစကားမှ server တွင် အသုံးပြုသော ဘာသာစကားသို့ စာသားကို ဘာသာပြန်ပါမည်။
+    ဤသို့လုပ်ခြင်းဖြင့် စာသားကို အသုံးပြုသူ၏ ဘာသာစကားမှ server တွင် အသုံးပြုသော ဘာသာစကားသို့ ဘာသာပြန်ပေးမည်။
 
-1. ဒီကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။ Serial monitor မှတစ်ဆင့် စမ်းသပ်ပါ။ Serial monitor တွင် `Ready` ဟု မြင်လျှင် C ခလုတ် (power switch အနီးရှိ ဘယ်ဘက်ဖက် ခလုတ်) ကို နှိပ်ပြီး စကားပြောပါ။ သင့် function app အလုပ်လုပ်နေကြောင်း သေချာစေပြီး အသုံးပြုသူ ဘာသာစကားဖြင့် timer တစ်ခု တောင်းဆိုပါ၊ သင်ဘာသာစကားကို ကိုယ်တိုင် ပြောခြင်းဖြင့် သို့မဟုတ် ဘာသာပြန် app ကို အသုံးပြုခြင်းဖြင့် ပြုလုပ်နိုင်ပါသည်။
+1. ဤကုဒ်ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ကာ serial monitor မှတစ်ဆင့် စမ်းသပ်ပါ။ serial monitor တွင် `Ready` ကို မြင်ရသည်နှင့် C ခလုတ်ကို နှိပ်ပါ (ပါဝါခလုတ်နှင့် အနီးဆုံး ဘယ်ဘက်ခြမ်းရှိ ခလုတ်)၊ ထို့နောက် စကားပြောပါ။ သင့် function app run နေကြောင်း သေချာစေပြီး အသုံးပြုသူ၏ ဘာသာစကားဖြင့် timer တစ်ခုတောင်းဆိုပါ။ ထိုဘာသာစကားကို ကိုယ်တိုင်ပြောဆိုခြင်းဖြစ်စေ၊ ဘာသာပြန် app ကို အသုံးပြုခြင်းဖြစ်စေ ပြုလုပ်နိုင်သည်။
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ Speech service REST API သည် တိုက်ရိုက် ဘာသာပ
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 ဒီကုဒ်ကို [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) folder တွင် ရှာနိုင်ပါသည်။
+> ဤကုဒ်ကို အောက်ပါနေရာတွင် ရှာတွေ့နိုင်သည်- [ကုဒ်/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) ဖိုဒါတွင်။
 
-😀 သင့် multilingual timer program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင်၏ ဘာသာစကားမျိုးစုံသုံး timer ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှု ဝန်ဆောင်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

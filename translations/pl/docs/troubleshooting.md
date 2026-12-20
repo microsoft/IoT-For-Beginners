@@ -1,7 +1,7 @@
 # Przewodnik rozwiązywania problemów z Raspberry Pi
 
-Ten przewodnik zawiera rozwiązania typowych problemów napotykanych podczas uruchamiania projektów IoT na urządzeniach Raspberry Pi.  
-Jest przeznaczony dla początkujących realizujących program nauczania IoT-For-Beginners, ale przyda się również podczas ogólnego tworzenia oprogramowania na Pi.
+Ten przewodnik zawiera rozwiązania typowych problemów występujących podczas uruchamiania projektów IoT na urządzeniach Raspberry Pi.  
+Jest przeznaczony dla początkujących realizujących program nauczania IoT-For-Beginners, ale przyda się również przy ogólnym tworzeniu aplikacji na Pi.
 
 ---
 
@@ -16,7 +16,7 @@ pip3 install <module_name>
 ```
 
 ### ❗ Odmowa dostępu podczas uruchamiania skryptów
-Często jest to spowodowane próbą dostępu do GPIO, I2C lub sprzętu systemowego bez podwyższonych uprawnień.
+Często wynika to z dostępu do GPIO, I2C lub sprzętu systemowego bez podwyższonych uprawnień.
 
 **Szybkie rozwiązanie:**
 ```bash
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ Urządzenia I2C / SPI nie są wykrywane
+❗ Urządzenia I2C / SPI nie zostały wykryte
 
 1. Włącz interfejsy:
    ```bash
@@ -57,8 +57,8 @@ sudo reboot
 
 ---
 
-## 3. Kamera / Problemy z wideo
-❗ Kamera nie jest wykrywana lub nie uruchamia się
+## 3. Problemy z kamerą / i wideo
+❗ Kamera nie została wykryta lub nie uruchamia się
 
 1. Włącz interfejs kamery:
    ```bash
@@ -80,8 +80,8 @@ sudo reboot
 | -------------------------------- | --------------------------------------------- |
 | Odmowa połączenia SSH           | `sudo raspi-config → Interface Options → SSH` |
 | Urządzenie nie jest widoczne w sieci    | Sprawdź adres IP za pomocą: `hostname -I`                 |
-| Wolne Wi-Fi / niestabilne połączenie | Preferuj pasmo 2,4 GHz, zaktualizuj system operacyjny                |
-| Brak dostępu do Pi bez monitora i klawiatury     | Dodaj plik `ssh` do partycji rozruchowej              |
+| Wolne Wi-Fi / niestabilne połączenie | Wybierz pasmo 2,4 GHz, zaktualizuj system operacyjny                |
+| Brak dostępu do Pi bez monitora i klawiatury     | Dodaj `ssh` plik do partycji rozruchowej              |
 
 ---
 
@@ -93,16 +93,16 @@ Zamknij nieużywane aplikacje
 
 Ogranicz usługi działające w tle
 
-Użyj systemu Lite OS, jeśli nie potrzebujesz środowiska graficznego
+Użyj systemu Lite, jeśli nie potrzebujesz środowiska graficznego
 
-Upewnij się, że zasilacz zapewnia wystarczającą moc (5 V/3 A lub więcej)
+Zapewnij odpowiednie zasilanie (5 V/3 A lub więcej)
 
-* **Sprawdź obciążenie procesora / pamięci:** 
+* **Sprawdź użycie procesora / i pamięci:** 
   ```bash
   top
   htop
   ```
-* **Problemy z pamięcią masową:**
+* **problemy z pamięcią masową:**
   ```bash
   sudo apt autoremove
   sudo apt clean

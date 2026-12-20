@@ -1,8 +1,10 @@
-# Koristite X.509 certifikat u kodu vašeg uređaja - Wio Terminal
+# Upotrijebite X.509 certifikat u kodu uređaja – Wio Terminal
 
-U trenutku pisanja, Azure Arduino SDK ne podržava X.509 certifikate. Ako želite eksperimentirati s X.509 certifikatima, možete se referirati na [upute za virtualni IoT uređaj koristeći Python SDK](single-board-computer-x509.md)
+U vrijeme pisanja ovog teksta, Azure Arduino SDK ne podržava X.509 certifikate. Ako želite eksperimentirati s X.509 certifikatima, možete pogledati [upute za virtualni IoT uređaj pomoću Python SDK-a](single-board-computer-x509.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,8 +1,8 @@
-# 儲存位置數據
+# 儲存位置資料
 
-![本課程的手繪筆記概述](../../../../../translated_images/zh-HK/lesson-12.ca7f53039712a3ec.webp)
+![本課程的圖解筆記概覽](../../../../../translated_images/zh-HK/lesson-12.ca7f53039712a3ec.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 圖解筆記由 [Nitya Narasimhan](https://github.com/nitya)繪製。按一下圖片可查看較大版本。
 
 ## 課前測驗
 
@@ -10,104 +10,104 @@
 
 ## 簡介
 
-在上一課中，你學習了如何使用 GPS 感應器來捕捉位置數據。要將這些數據用於可視化一輛載滿食物的卡車的位置及其行程，需要將數據發送到雲端的 IoT 服務，並存儲在某個地方。
+在上一課中，你學會如何使用 GPS 感應器擷取位置資料。要使用這些資料來顯示載滿食物的貨車位置及其行程，就需要將資料傳送至雲端的 IoT 服務，然後儲存起來。
 
-在本課中，你將學習存儲 IoT 數據的不同方法，並學習如何使用無伺服器代碼來存儲來自 IoT 服務的數據。
+在本課中，你會了解儲存 IoT 資料的不同方法，並學習如何使用無伺服器程式碼，儲存來自 IoT 服務的資料。
 
-本課將涵蓋以下內容：
+本課程會涵蓋：
 
-* [結構化數據與非結構化數據](../../../../../3-transport/lessons/2-store-location-data)
-* [將 GPS 數據發送到 IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [熱路徑、暖路徑和冷路徑](../../../../../3-transport/lessons/2-store-location-data)
-* [使用無伺服器代碼處理 GPS 事件](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure 儲存帳戶](../../../../../3-transport/lessons/2-store-location-data)
-* [將無伺服器代碼連接到儲存](../../../../../3-transport/lessons/2-store-location-data)
+* [結構化和非結構化資料](#structured-and-unstructured-data)
+* [將 GPS 資料傳送至 IoT Hub](#send-gps-data-to-an-iot-hub)
+* [熱路徑、暖路徑和冷路徑](#hot-warm-and-cold-paths)
+* [使用無伺服器程式碼處理 GPS 事件](#handle-gps-events-using-serverless-code)
+* [Azure 儲存體帳戶](#azure-storage-accounts)
+* [將無伺服器程式碼連接至儲存體](#connect-your-serverless-code-to-storage)
 
-## 結構化數據與非結構化數據
+## 結構化和非結構化資料
 
-計算機系統處理數據，而這些數據的形狀和大小各不相同。它可以是單一的數字、大量的文本、視頻和圖片，或者 IoT 數據。數據通常可以分為兩類——*結構化數據* 和 *非結構化數據*。
+電腦系統會處理資料，而資料的形狀和大小各有不同，從單一數字、大量文字，到影片和圖片，以至 IoT 資料都有。資料通常可分為兩類—— <em>結構化</em> 資料和 <em>非結構化</em> 資料。
 
-* **結構化數據** 是具有明確定義、固定結構的數據，通常映射到具有關聯的數據表。例如，一個人的詳細信息，包括姓名、出生日期和地址。
+* <strong>結構化資料</strong> 是具有明確而固定結構的資料，結構不會改變，通常會對應至互相關聯的資料表。例如，個人的詳細資料，包括姓名、出生日期和地址。
 
-* **非結構化數據** 是沒有明確定義、固定結構的數據，包括結構可能頻繁變化的數據。例如，文檔如書面文件或電子表格。
+* <strong>非結構化資料</strong> 是沒有明確而固定結構的資料，包括結構可能經常改變的資料。例如文件，例如文字文件或試算表。
 
-✅ 做些研究：你能想到其他結構化和非結構化數據的例子嗎？
+✅ 做一些研究：你能想到其他結構化和非結構化資料的例子嗎？
 
-> 💁 還有一種半結構化數據，它具有結構但不符合固定的數據表。
+> 💁 此外，還有半結構化資料。這類資料雖然有結構，但不符合固定的資料表
 
-IoT 數據通常被認為是非結構化數據。
+IoT 資料通常被視為非結構化資料。
 
-想像一下，你正在為一家大型商業農場的車隊添加 IoT 設備。你可能希望為不同類型的車輛使用不同的設備。例如：
+想像一下，你要為大型商業農場的車隊加裝 IoT 裝置。你可能會想為不同類型的車輛使用不同裝置。例如：
 
-* 對於農場車輛如拖拉機，你需要 GPS 數據以確保它們在正確的田地工作
-* 對於運送食物到倉庫的送貨卡車，你需要 GPS 數據以及速度和加速度數據，以確保司機安全駕駛，還需要駕駛身份和啟動/停止數據以確保司機遵守當地法律的工作時間規定
-* 對於冷藏卡車，你還需要溫度數據以確保食物在運輸過程中不會過熱或過冷而變質
+* 對於拖拉機等農場車輛，你需要 GPS 資料來確保它們在正確的田地作業
+* 對於將食物運送至倉庫的貨車，你除了需要 GPS 資料，還需要速度和加速度資料，以確保司機安全駕駛；亦需要駕駛時數和開始/及停止資料，以確保司機遵守當地的工時法例
+* 對於冷藏貨車，你亦需要溫度資料，以確保食物在運送途中不會過熱或過冷而變壞
 
-這些數據可能會不斷變化。例如，如果 IoT 設備位於卡車駕駛室中，那麼它發送的數據可能會隨著拖車的更換而改變，例如只有在使用冷藏拖車時才發送溫度數據。
+這些資料可能會不斷改變。例如，如果 IoT 裝置位於貨車車廂內，當拖車更換時，它傳送的資料可能會改變；例如，只有在使用冷藏拖車時才會傳送溫度資料。
 
-✅ 還有什麼其他 IoT 數據可能被捕捉到？想想卡車可能運載的貨物類型，以及維護數據。
+✅ 還可能會擷取哪些其他 IoT 資料？想想貨車可以運載的貨物類型，以及維修保養資料。
 
-這些數據因車輛而異，但它們都被發送到同一個 IoT 服務進行處理。IoT 服務需要能夠處理這些非結構化數據，並以一種既能搜索或分析又能適應不同數據結構的方式存儲它。
+不同車輛的資料各有不同，但全部都會傳送至同一個 IoT 服務進行處理。IoT 服務必須能夠處理這些非結構化資料，以便儲存資料，讓資料可供搜尋或分析，同時又能配合不同的資料結構。
 
-### SQL 與 NoSQL 儲存
+### SQL 與 NoSQL 儲存體
 
-數據庫是允許存儲和查詢數據的服務。數據庫分為兩種類型——SQL 和 NoSQL。
+資料庫是讓你儲存和查詢資料的服務。資料庫分為兩類——SQL 和 NoSQL
 
-#### SQL 數據庫
+#### SQL 資料庫
 
-最早的數據庫是關係型數據庫管理系統 (RDBMS)，或稱為關係型數據庫。它們也被稱為 SQL 數據庫，因為它們使用結構化查詢語言 (SQL) 與數據庫交互以添加、刪除、更新或查詢數據。這些數據庫由一個模式組成——一組明確定義的數據表，類似於電子表格。每個表有多個命名列。插入數據時，你向表中添加一行，並將值放入每個列中。這使得數據保持非常固定的結構——儘管你可以留空列，但如果你想添加新列，必須在數據庫中進行操作，並為現有行填充值。這些數據庫是關係型的——即一個表可以與另一個表有關聯。
+最早期的資料庫是關聯式資料庫管理系統 (RDBMS)，或稱關聯式資料庫。它們亦稱為 SQL 資料庫，名稱源自用來與它們互動以新增、移除、更新或查詢資料的結構化查詢語言 (SQL) 。這些資料庫由結構描述組成，即一組定義完善的資料表，類似試算表。每個資料表都有多個具名欄。插入資料時，你會在資料表新增一列，並在各欄填入數值。這會令資料維持非常固定的結構——雖然你可以讓欄位留空，但如果要新增欄位，就必須在資料庫中進行，並為現有資料列填入數值。這些資料庫是關聯式的，也就是說，一個資料表可以與另一個資料表建立關聯。
 
-![一個關係型數據庫，其中用戶表的 ID 與購買表的用戶 ID 列相關，產品表的 ID 與購買表的產品 ID 列相關](../../../../../translated_images/zh-HK/sql-database.be160f12bfccefd3.webp)
+![關聯式資料庫示意圖：User 資料表的 ID 與 purchases 資料表的 user ID 欄相關聯，而 products 資料表的 ID 則與 purchases 資料表的 product ID 相關聯](../../../../../translated_images/zh-HK/sql-database.be160f12bfccefd3.webp)
 
-例如，如果你在一個表中存儲用戶的個人詳細信息，你會為每個用戶設置某種內部唯一 ID，該 ID 用於存儲用戶的姓名和地址。如果你想在另一個表中存儲該用戶的其他詳細信息，例如購買記錄，你會在新表中設置一列來存儲該用戶的 ID。當你查詢用戶時，可以使用其 ID 從一個表中獲取個人詳細信息，並從另一個表中獲取購買記錄。
+例如，如果你將使用者的個人詳細資料儲存在資料表中，就會為每位使用者設定某種內部唯一 ID，並將該 ID 放在包含使用者姓名和地址的資料表資料列中。如果你接着想在另一個資料表儲存該使用者的其他資料，例如購買紀錄，就會在新資料表中加入一欄，用來記錄該使用者的 ID。查找使用者時，你可以使用其 ID，從一個資料表取得個人詳細資料，並從另一個資料表取得購買紀錄。
 
-SQL 數據庫非常適合存儲結構化數據，並且可以確保數據符合你的模式。
+SQL 資料庫非常適合儲存結構化資料，以及確保資料符合你的結構描述。
 
-✅ 如果你之前沒有使用過 SQL，請花點時間閱讀 [Wikipedia 上的 SQL 頁面](https://wikipedia.org/wiki/SQL)。
+✅ 如果你未曾使用 SQL，請花點時間閱讀 [維基百科上的 SQL 頁面](https://wikipedia.org/wiki/SQL).
 
-一些知名的 SQL 數據庫包括 Microsoft SQL Server、MySQL 和 PostgreSQL。
+一些知名的 SQL 資料庫包括 Microsoft SQL Server、MySQL 和 PostgreSQL。
 
-✅ 做些研究：閱讀一些這些 SQL 數據庫及其功能。
+✅ 做一些研究：了解其中一些 SQL 資料庫及其功能。
 
-#### NoSQL 數據庫
+#### NoSQL 資料庫
 
-NoSQL 數據庫之所以被稱為 NoSQL，是因為它們沒有 SQL 數據庫的固定結構。它們也被稱為文檔數據庫，因為它們可以存儲非結構化數據，例如文檔。
+NoSQL 資料庫之所以稱為 NoSQL，是因為它們不像 SQL 資料庫一樣具有固定的結構。它們亦稱為文件資料庫，因為可以儲存文件等非結構化資料。
 
-> 💁 儘管名稱如此，一些 NoSQL 數據庫允許使用 SQL 查詢數據。
+> 💁 雖然名稱如此，但部分 NoSQL 資料庫仍允許你使用 SQL 查詢資料。
 
-![NoSQL 數據庫中的文件夾中的文檔](../../../../../translated_images/zh-HK/noqsl-database.62d24ccf5b73f60d.webp)
+![NoSQL 資料庫中資料夾內的文件](../../../../../translated_images/zh-HK/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL 數據庫沒有預定義的模式來限制數據存儲方式，你可以插入任何非結構化數據，通常使用 JSON 文檔。這些文檔可以像電腦上的文件一樣組織到文件夾中。每個文檔可以與其他文檔有不同的字段——例如，如果你存儲農場車輛的 IoT 數據，有些可能有加速度計和速度數據字段，其他可能有拖車內部溫度字段。如果你添加了一種新型卡車，例如內置秤來跟蹤運載的農產品重量，那麼你的 IoT 設備可以添加這個新字段，並且可以在不更改數據庫的情況下存儲。
+NoSQL 資料庫沒有預先定義的結構描述來限制資料的儲存方式；相反，你可以插入任何非結構化資料，通常會使用 JSON 文件。這些文件可以像電腦上的檔案一樣整理到資料夾中。每份文件的欄位都可以與其他文件不同——例如，如果你要儲存農場車輛的 IoT 資料，有些文件可能包含加速度計和速度資料欄位，其他文件則可能包含拖車內的溫度欄位。如果你新增一種貨車，例如內置磅秤以追蹤所載農產品重量的貨車，IoT 裝置便可以新增這個欄位，並直接儲存，而無需更改資料庫。
 
-一些知名的 NoSQL 數據庫包括 Azure CosmosDB、MongoDB 和 CouchDB。
+一些知名的 NoSQL 資料庫包括 Azure CosmosDB、MongoDB 和 CouchDB。
 
-✅ 做些研究：閱讀一些這些 NoSQL 數據庫及其功能。
+✅ 做一些研究：了解其中一些 NoSQL 資料庫及其功能。
 
-在本課中，你將使用 NoSQL 儲存來存儲 IoT 數據。
+在本課中，你會使用 NoSQL 儲存體來儲存 IoT 資料。
 
-## 將 GPS 數據發送到 IoT Hub
+## 將 GPS 資料傳送至 IoT Hub
 
-在上一課中，你從連接到 IoT 設備的 GPS 感應器捕捉了 GPS 數據。要在雲端存儲這些 IoT 數據，你需要將其發送到 IoT 服務。你將再次使用 Azure IoT Hub，這是你在上一個項目中使用的同一個 IoT 雲服務。
+在上一課中，你從連接至 IoT 裝置的 GPS 感應器擷取了 GPS 資料。要在雲端儲存這些 IoT 資料，你需要將資料傳送至 IoT 服務。這次你會再次使用 Azure IoT Hub，即上一個專案中使用的同一個 IoT 雲端服務。
 
-![將 GPS 遙測數據從 IoT 設備發送到 IoT Hub](../../../../../translated_images/zh-HK/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![將 GPS 遙測資料從 IoT 裝置傳送至 IoT Hub](../../../../../translated_images/zh-HK/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### 任務 - 將 GPS 數據發送到 IoT Hub
+### 工作 — 將 GPS 資料傳送至 IoT Hub
 
-1. 使用免費層創建一個新的 IoT Hub。
+1. 使用免費層建立新的 IoT Hub。
 
-    > ⚠️ 如果需要，可以參考 [項目 2，第 4 課中創建 IoT Hub 的指導](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud)。
+    > ⚠️ 如有需要，你可以參考 [專案 2 第 4 課中建立 IoT Hub 的指示](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) 。
 
-    記得創建一個新的資源組。將新的資源組命名為 `gps-sensor`，並為新的 IoT Hub 命名一個基於 `gps-sensor` 的唯一名稱，例如 `gps-sensor-<你的名字>`。
+    記得建立新的資源群組。將新的資源群組命名為 `gps-sensor`，並為新的 IoT Hub 設定一個獨特名稱，名稱根據 `gps-sensor`，例如 `gps-sensor-<your name>`.
 
-    > 💁 如果你仍然保留上一個項目的 IoT Hub，可以重複使用它。創建其他服務時，記得使用該 IoT Hub 的名稱及其所在的資源組。
+    > 💁 如果你仍有上一個專案的 IoT Hub，可以重複使用。建立其他服務時，記得使用這個 IoT Hub 的名稱，以及它所屬資源群組的名稱。
 
-1. 在 IoT Hub 中添加一個新設備。將此設備命名為 `gps-sensor`。獲取該設備的連接字符串。
+1. 在 IoT Hub 中新增裝置。將此裝置命名為 `gps-sensor`。取得該裝置的連接字串。
 
-1. 更新你的設備代碼，使用上一步中的設備連接字符串將 GPS 數據發送到新的 IoT Hub。
+1. 更新裝置程式碼，使用上一步取得的裝置連接字串，將 GPS 資料傳送至新的 IoT Hub。
 
-    > ⚠️ 如果需要，可以參考 [項目 2，第 4 課中將設備連接到 IoT 的指導](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service)。
+    > ⚠️ 如有需要，你可以參考 [專案 2 第 4 課中將裝置連接至 IoT 的指示](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) 。
 
-1. 發送 GPS 數據時，請使用以下 JSON 格式：
+1. 傳送 GPS 資料時，請使用以下格式的 JSON：
 
     ```json
     {
@@ -119,9 +119,9 @@ NoSQL 數據庫沒有預定義的模式來限制數據存儲方式，你可以�
     }
     ```
 
-1. 每分鐘發送一次 GPS 數據，以免超過每日消息配額。
+1. 每分鐘傳送一次 GPS 資料，避免用完每日訊息配額。
 
-如果你使用 Wio Terminal，記得添加所有必要的庫，並使用 NTP 伺服器設置時間。你的代碼還需要確保在發送 GPS 位置之前已從串口讀取所有數據，使用上一課的現有代碼。使用以下代碼構建 JSON 文檔：
+如果你使用 Wio Terminal，記得加入所有必要的程式庫，並使用 NTP 伺服器設定時間。你的程式碼亦需要確保在傳送 GPS 位置前，已從序列埠讀取所有資料，使用上一課的現有程式碼即可。使用以下程式碼建立 JSON 文件：
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-如果你使用虛擬 IoT 設備，記得使用虛擬環境安裝所有需要的庫。
+如果你使用虛擬 IoT 裝置，記得使用虛擬環境安裝所有所需程式庫。
 
-對於 Raspberry Pi 和虛擬 IoT 設備，使用上一課的現有代碼獲取緯度和經度值，然後使用以下代碼以正確的 JSON 格式發送它們：
+對於 Raspberry Pi 和虛擬 IoT 裝置，請使用上一課的現有程式碼取得緯度和經度值，然後使用以下程式碼，以正確的 JSON 格式傳送：
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 你可以在 [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal)、[code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) 或 [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) 文件夾中找到這些代碼。
+> 💁 你可以在以下資料夾中找到這段程式碼： [程式碼/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [程式碼/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) 或 [程式碼/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) 資料夾。
 
-運行你的設備代碼，並使用 `az iot hub monitor-events` CLI 命令確保消息流入 IoT Hub。
+執行裝置程式碼，並使用 `az iot hub monitor-events` CLI 命令確認訊息正傳送至 IoT Hub。
 
 ## 熱路徑、暖路徑和冷路徑
 
-從 IoT 設備流向雲端的數據並不總是實時處理。有些數據需要實時處理，其他數據可以稍後處理，還有一些數據可以更晚處理。數據流向不同服務以在不同時間處理的方式被稱為熱路徑、暖路徑和冷路徑。
+從 IoT 裝置流向雲端的資料，不一定會即時處理。有些資料需要即時處理，其他資料可以稍後一點處理，還有一些資料則可以很久之後才處理。將資料流向不同服務，並在不同時間處理資料的方式，稱為熱路徑、暖路徑和冷路徑。
 
 ### 熱路徑
 
-熱路徑指需要實時或接近實時處理的數據。你可以使用熱路徑數據進行警報，例如接收到車輛接近倉庫的警報，或者冷藏卡車內溫度過高的警報。
+熱路徑指需要即時或接近即時處理的資料。你會使用熱路徑資料發出警示，例如在車輛接近貨倉，或冷藏貨車內的溫度過高時收到警示。
 
-要使用熱路徑數據，你的代碼需要在雲服務接收到事件時立即做出響應。
+要使用熱路徑資料，你的程式碼會在雲端服務收到事件後立即作出回應。
 
 ### 暖路徑
 
-暖路徑指可以在接收到數據後稍作處理的數據，例如報告或短期分析。你可以使用暖路徑數據生成每日車輛里程報告，使用前一天收集的數據。
+暖路徑指收到資料後短時間內即可處理的資料，例如用於報告或短期分析。你會使用暖路徑資料製作車輛每日行駛里數報告，並使用前一天收集的資料。
 
-暖路徑數據在雲服務接收到後存儲在某種可以快速訪問的儲存中。
+暖路徑資料在雲端服務收到後，會儲存於某種可快速存取的儲存體中。
 
 ### 冷路徑
 
-冷路徑指歷史數據，存儲長期數據以便隨時處理。例如，你可以使用冷路徑生成年度車輛里程報告，或者對路線進行分析以找到最優路線以降低燃料成本。
+冷路徑指歷史資料，會長期儲存，以便在需要時進行處理。例如，你可以使用冷路徑資料取得車輛的年度行駛里數報告，或分析行車路線，以找出最理想的路線來降低燃油成本。
 
-冷路徑數據存儲在數據倉庫中——設計用於存儲大量不會更改且可以快速輕鬆查詢的數據的數據庫。通常，你的雲應用程序會定期運行任務，每天、每週或每月定期將數據從暖路徑儲存移動到數據倉庫。
+冷路徑資料會儲存在資料倉庫中。資料倉庫是專為儲存大量不會變更、而且可以快速輕易查詢的資料而設計的資料庫。一般而言，你會在雲端應用程式中設定定期工作，在每天、每週或每月的固定時間，將資料從暖路徑儲存體移至資料倉庫。
 
-✅ 思考一下你在這些課程中捕捉到的數據。它是熱路徑、暖路徑還是冷路徑數據？
+✅ 想想你在這些課程中至今擷取的資料。它屬於熱路徑、暖路徑還是冷路徑資料？
 
-## 使用無伺服器代碼處理 GPS 事件
+## 使用無伺服器程式碼處理 GPS 事件
 
-一旦數據流入你的 IoT Hub，你可以編寫一些無伺服器代碼來監聽發佈到 Event-Hub 兼容端點的事件。這是暖路徑——這些數據將被存儲並在下一課中用於報告行程。
+資料開始流入 IoT Hub 後，你可以編寫無伺服器程式碼，接收發佈至 Event Hub 相容端點的事件。這就是暖路徑——這些資料會儲存起來，並在下一課用於製作行程報告。
 
-![將 GPS 遙測數據從 IoT 設備發送到 IoT Hub，然後通過事件中心觸發器發送到 Azure Functions](../../../../../translated_images/zh-HK/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![將 GPS 遙測資料從 IoT 裝置傳送至 IoT Hub，再透過事件中樞觸發程序傳送至 Azure Functions](../../../../../translated_images/zh-HK/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### 任務 - 使用無伺服器代碼處理 GPS 事件
+### 工作 — 使用無伺服器程式碼處理 GPS 事件
 
-1. 使用 Azure Functions CLI 創建一個 Azure Functions 應用。使用 Python 運行時，並在名為 `gps-trigger` 的文件夾中創建它，並使用相同的名稱作為 Functions App 項目名稱。確保創建一個虛擬環境來使用它。
-> ⚠️ 你可以參考[如何從第2部分，第5課建立 Azure Functions 專案的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application)（如有需要）。
-1. 添加一個 IoT Hub 事件觸發器，使用 IoT Hub 的 Event Hub 兼容端點。
+1. 使用 Azure Functions CLI 建立 Azure Functions 應用程式。使用 Python 執行階段，並在名為 `gps-trigger`的資料夾中建立，並將 Functions App 專案命名為相同名稱。記得為此建立虛擬環境。
 
-    > ⚠️ 如果需要，可以參考[項目 2，第 5 課中創建 IoT Hub 事件觸發器的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger)。
+    > ⚠️ 如有需要，你可以參考 [專案 2 第 5 課中建立 Azure Functions 專案的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) 。
 
-1. 在 `local.settings.json` 文件中設置 Event Hub 兼容端點的連接字串，並在 `function.json` 文件中使用該條目的鍵。
+1. 新增 IoT Hub 事件觸發程序，並使用 IoT Hub 的 Event Hub 相容端點。
 
-1. 使用 Azurite 應用作為本地存儲模擬器。
+    > ⚠️ 如有需要，你可以參考 [專案 2 第 5 課中建立 IoT Hub 事件觸發程序的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) 。
 
-1. 運行你的 Functions 應用，確保它能接收來自 GPS 設備的事件。確保你的 IoT 設備也在運行並發送 GPS 數據。
+1. 在 `local.settings.json` 檔案中設定 Event Hub 相容端點的連接字串，並使用 `function.json` 檔案中該項目的金鑰。
+
+1. 使用 Azurite 應用程式作為本機儲存體模擬器
+
+1. 執行 Functions 應用程式，確保它能接收來自 GPS 裝置的事件。確保 IoT 裝置亦正在運作並傳送 GPS 資料。
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure 存儲帳戶
+## Azure Storage 帳戶
 
 ![Azure Storage 標誌](../../../../../translated_images/zh-HK/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數據。你可以存儲數據為 Blob、隊列、表或文件，並且可以同時使用這些方式。
+Azure Storage 帳戶是一項通用儲存服務，可以用多種不同方式儲存資料。你可以同時將資料儲存為 Blob、佇列、資料表或檔案。
 
-### Blob 存儲
+### Blob 儲存體
 
-*Blob* 的意思是二進制大型對象，但已成為任何非結構化數據的術語。你可以在 Blob 存儲中存儲任何數據，從包含 IoT 數據的 JSON 文檔到圖片和影片文件。Blob 存儲有 *容器* 的概念，容器是命名的存儲桶，用於存儲數據，類似於關係型數據庫中的表。這些容器可以包含一個或多個文件夾來存儲 Blob，每個文件夾可以包含其他文件夾，類似於電腦硬碟上的文件存儲方式。
+「 *Blob* 」一詞意指二進制大型物件，但現已成為任何非結構化資料的統稱。你可以在 Blob 儲存體中儲存任何資料，從包含 IoT 資料的 JSON 文件，到圖片和影片檔案。Blob 儲存體採用 <em>容器</em>, 的概念，也就是可供你儲存資料的具名儲存區，類似關聯式資料庫中的資料表。這些容器可以有一個或多個資料夾來儲存 Blob，而每個資料夾亦可以包含其他資料夾，與檔案在電腦硬碟上的儲存方式相似。
 
-在本課中，你將使用 Blob 存儲來存儲 IoT 數據。
+在本課中，你會使用 Blob 儲存體來儲存 IoT 資料。
 
-✅ 做一些研究：閱讀 [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ 做一些研究：閱讀有關 [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### 表存儲
+### 資料表儲存體
 
-表存儲允許你存儲半結構化數據。表存儲實際上是一個 NoSQL 數據庫，因此不需要事先定義表，但它設計用於在一個或多個表中存儲數據，每行都有唯一鍵。
+資料表儲存體可讓你儲存半結構化資料。資料表儲存體其實是 NoSQL 資料庫，因此不需要預先定義一組資料表，但其設計用途是在一個或多個資料表中儲存資料，並以唯一索引鍵識別每一列。
 
-✅ 做一些研究：閱讀 [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ 做一些研究：閱讀有關 [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### 隊列存儲
+### 佇列儲存體
 
-隊列存儲允許你在隊列中存儲最多 64KB 的消息。你可以將消息添加到隊列的末尾，並從隊列的前端讀取。隊列會長期存儲消息，只要還有存儲空間，因此允許消息長期存儲，然後在需要時讀取。例如，如果你想每月運行一次作業來處理 GPS 數據，你可以每天將數據添加到隊列中，然後在月底處理所有消息。
+佇列儲存體可讓你在佇列中儲存大小最多為 64 KB 的訊息。你可以將訊息加入佇列尾端，並從前端讀取訊息。只要仍有儲存空間，佇列便會無限期地儲存訊息，因此可以長期儲存訊息，並在需要時讀取。例如，如果你想每月執行一次工作來處理 GPS 資料，可以每天將資料加入佇列，持續一個月，然後在月底處理佇列中的所有訊息。
 
-✅ 做一些研究：閱讀 [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ 做一些研究：閱讀有關 [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### 文件存儲
+### 檔案儲存體
 
-文件存儲是雲端的文件存儲，任何應用或設備都可以使用行業標準協議進行連接。你可以將文件寫入文件存儲，然後將其掛載為 PC 或 Mac 上的驅動器。
+檔案儲存體是在雲端儲存檔案，任何應用程式或裝置都可以使用業界標準通訊協定連線。你可以將檔案寫入檔案儲存體，然後在 PC 或 Mac 上將其掛載為磁碟機。
 
-✅ 做一些研究：閱讀 [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ 做一些研究：閱讀有關 [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## 將無伺服器代碼連接到存儲
+## 將無伺服器程式碼連線至儲存體
 
-你的 Functions 應用現在需要連接到 Blob 存儲，以存儲來自 IoT Hub 的消息。有兩種方法可以做到：
+你的函式應用程式現在需要連線至 Blob 儲存體，以儲存來自 IoT Hub 的訊息。這有兩種做法：
 
-* 在函數代碼內，使用 Blob 存儲的 Python SDK 連接到 Blob 存儲並將數據寫入 Blob。
-* 使用輸出函數綁定，將函數的返回值綁定到 Blob 存儲，並自動保存 Blob。
+* 在函式程式碼中，使用 Blob 儲存體 Python SDK 連線至 Blob 儲存體，並將資料寫入為 Blob
+* 使用輸出函式繫結，將函式的傳回值繫結至 Blob 儲存體，並自動儲存 Blob
 
-在本課中，你將使用 Python SDK 來了解如何與 Blob 存儲交互。
+在本課中，你會使用 Python SDK，了解如何與 Blob 儲存體互動。
 
-![將 GPS 遙測數據從 IoT 設備發送到 IoT Hub，然後通過事件觸發器發送到 Azure Functions，最後保存到 Blob 存儲](../../../../../translated_images/zh-HK/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![將 GPS 遙測資料從 IoT 裝置傳送至 IoT Hub，再透過事件中樞觸發程序傳送至 Azure Functions，然後儲存至 Blob 儲存體](../../../../../translated_images/zh-HK/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-數據將保存為以下格式的 JSON Blob：
+資料會以以下格式儲存為 JSON Blob：
 
 ```json
 {
@@ -248,42 +250,42 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
 }
 ```
 
-### 任務 - 將無伺服器代碼連接到存儲
+### 工作 - 將無伺服器程式碼連線至儲存體
 
-1. 創建一個 Azure 存儲帳戶。命名為類似 `gps<你的名字>`。
+1. 建立 Azure Storage 帳戶。名稱可以類似 `gps<your name>`.
 
-    > ⚠️ 如果需要，可以參考[項目 2，第 5 課中創建存儲帳戶的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)。
+    > ⚠️ 如有需要，你可以參考 [專案 2、第 5 課中建立 Storage 帳戶的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  。
 
-    如果你在之前的項目中已經有存儲帳戶，可以重複使用。
+    如果你仍有上一個專案使用的 Storage 帳戶，可以重複使用。
 
-    > 💁 你可以在本課稍後部署 Azure Functions 應用時使用相同的存儲帳戶。
+    > 💁 你稍後在本課中部署 Azure Functions 應用程式時，也可以使用同一個 Storage 帳戶。
 
-1. 運行以下命令以獲取存儲帳戶的連接字串：
+1. 執行以下命令以取得 Storage 帳戶的連接字串：
 
     ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-    將 `<storage_name>` 替換為你在上一步中創建的存儲帳戶名稱。
+    將 `<storage_name>` 替換為你在上一步建立的 Storage 帳戶名稱。
 
-1. 在 `local.settings.json` 文件中為存儲帳戶連接字串添加一個新條目，使用上一步的值。命名為 `STORAGE_CONNECTION_STRING`。
+1. 在 `local.settings.json` 檔案中新增一個項目，填入你 Storage 帳戶的連接字串，並使用上一步取得的值。將其命名為 `STORAGE_CONNECTION_STRING`
 
-1. 在 `requirements.txt` 文件中添加以下內容，以安裝 Azure 存儲的 Pip 套件：
+1. 在 `requirements.txt` 檔案中加入以下內容，以安裝 Azure Storage Pip 套件：
 
     ```sh
     azure-storage-blob
     ```
 
-    在你的虛擬環境中安裝此文件中的套件。
+    在你的虛擬環境中，安裝此檔案列出的套件。
 
-    > 如果出現錯誤，請使用以下命令將虛擬環境中的 Pip 版本升級到最新版本，然後重試：
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. 在 `iot-hub-trigger` 的 `__init__.py` 文件中，添加以下導入語句：
+1. 在 `__init__.py` 檔案中，針對 `iot-hub-trigger`加入以下匯入陳述式：
 
     ```python
     import json
@@ -292,11 +294,11 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    `json` 系統模組將用於讀寫 JSON，`os` 系統模組將用於讀取連接字串，`uuid` 系統模組將用於生成 GPS 讀數的唯一 ID。
+    此 `json` system 模組會用來讀取及寫入 JSON；此 `os` system 模組會用來讀取連接字串；此 `uuid` system 模組會用來為 GPS 讀數產生唯一 ID。
 
-    `azure.storage.blob` 套件包含與 Blob 存儲交互的 Python SDK。
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. 在 `main` 方法之前，添加以下輔助函數：
+1. 在 `main` 方法之前，加入以下輔助函式：
 
     ```python
     def get_or_create_container(name):
@@ -310,31 +312,31 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python Blob SDK 沒有輔助方法來創建不存在的容器。此代碼將從 `local.settings.json` 文件（或部署到雲端後的應用設置）中加載連接字串，然後從中創建一個 `BlobServiceClient` 類以與 Blob 存儲帳戶交互。接著，它會遍歷 Blob 存儲帳戶的所有容器，尋找具有提供名稱的容器——如果找到，則返回一個可以與容器交互以創建 Blob 的 `ContainerClient` 類。如果未找到，則創建容器並返回新容器的客戶端。
+    Python Blob SDK 沒有用來在容器不存在時建立容器的輔助方法。此程式碼會從 `local.settings.json` 檔案 (載入連接字串，或在部署至雲端後從 Application Settings 載入)，然後建立一個 `BlobServiceClient` 類別，以便與 Blob 儲存體帳戶互動。接着，程式碼會逐一查看 Blob 儲存體帳戶中的所有容器，尋找名稱符合所提供名稱的容器；若找到，便會傳回一個 `ContainerClient` 類別，以便與容器互動並建立 Blob。如果找不到，程式碼便會建立容器，並傳回新容器的用戶端。
 
-    當新容器被創建時，授予公共訪問權限以查詢容器中的 Blob。這將在下一課中用於在地圖上可視化 GPS 數據。
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. 與土壤濕度不同，這段代碼需要存儲每個事件，因此在 `main` 函數中的 `for event in events:` 循環內，`logging` 語句下方添加以下代碼：
+1. 與土壤濕度資料不同，在這段程式碼中，我們要儲存每個事件，因此請在 `for event in events:` 迴圈內的 `main` 函式中，於 `logging` 陳述式下方加入以下程式碼：
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    此代碼從事件元數據中獲取設備 ID，然後使用它創建 Blob 名稱。Blob 可以存儲在文件夾中，設備 ID 將用作文件夾名稱，因此每個設備的所有 GPS 事件都將存儲在一個文件夾中。Blob 名稱是該文件夾，後跟文檔名稱，用正斜杠分隔，類似於 Linux 和 macOS 路徑（也類似於 Windows，但 Windows 使用反斜杠）。文檔名稱是使用 Python `uuid` 模組生成的唯一 ID，文件類型為 `json`。
+    此程式碼會從事件中繼資料取得裝置 ID，然後用它建立 Blob 名稱。Blob 可以儲存在資料夾中，而裝置 ID 會用作資料夾名稱，因此每部裝置的所有 GPS 事件都會存放在同一個資料夾中。Blob 名稱由此資料夾名稱和文件名稱組成，兩者以正斜線分隔，類似 Linux 和 macOS 路徑 (，Windows 亦然，不過 Windows 使用反斜線)。文件名稱是使用 Python `uuid` 模組產生的唯一 ID，檔案類型為 `json`.
 
-    例如，對於 `gps-sensor` 設備 ID，Blob 名稱可能是 `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`。
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. 在此代碼下方添加以下內容：
+1. 在下方加入以下程式碼：
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    此代碼使用 `get_or_create_container` 輔助類獲取容器客戶端，然後使用 Blob 名稱獲取 Blob 客戶端對象。這些 Blob 客戶端可以引用現有 Blob，也可以像此處一樣引用新 Blob。
+    此程式碼會使用 `get_or_create_container` 輔助類別取得容器用戶端，然後使用 Blob 名稱取得 Blob 用戶端物件。這些 Blob 用戶端可以指向現有的 Blob，亦可以像本例一樣指向新的 Blob。
 
-1. 在此代碼後添加以下內容：
+1. 在下方加入以下程式碼：
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -345,20 +347,20 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
     }
     ```
 
-    此代碼構建將寫入 Blob 存儲的 Blob 主體。它是一個 JSON 文檔，包含設備 ID、消息發送到 IoT Hub 的時間以及遙測中的 GPS 坐標。
+    這會建立將寫入 Blob 儲存體的 Blob 內容。它是一份 JSON 文件，包含裝置 ID、遙測資料傳送至 IoT Hub 的時間，以及遙測資料中的 GPS 座標。
 
-    > 💁 使用消息的入隊時間而不是當前時間來獲取消息發送的時間非常重要。如果 Functions 應用未運行，消息可能會在 Hub 上停留一段時間。
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. 在此代碼下方添加以下內容：
+1. 在此程式碼下方加入以下內容：
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    此代碼記錄即將寫入的 Blob 及其詳細信息，然後將 Blob 主體上傳為新 Blob 的內容。
+    此程式碼會記錄即將寫入 Blob 的詳細資料，然後將 Blob 內容上載為新 Blob 的內容。
 
-1. 運行 Functions 應用。你將看到所有 GPS 事件的 Blob 被寫入輸出：
+1. 執行 Functions 應用程式。你會在輸出中看到所有 GPS 事件都正在寫入 Blob：
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,26 +368,26 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 確保你未同時運行 IoT Hub 事件監視器。
+    > 💁 確保你沒有同時執行 IoT Hub 事件監視器。
 
-> 💁 你可以在 [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) 文件夾中找到此代碼。
+> 💁 你可以在 [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) 資料夾中找到此程式碼。
 
-### 任務 - 驗證上傳的 Blob
+### 工作 - 確認已上載的 Blob
 
-1. 要查看創建的 Blob，你可以使用 [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn)，這是一個免費工具，允許你查看和管理存儲帳戶，或者使用 CLI。
+1. 如要查看已建立的 Blob，你可以使用免費工具 [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn)來檢視及管理 Storage 帳戶，亦可以使用 CLI。
 
-    1. 要使用 CLI，首先需要一個帳戶密鑰。運行以下命令以獲取此密鑰：
+    1. 如要使用 CLI，首先你需要一個帳戶金鑰。執行以下命令以取得此金鑰：
 
         ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-        將 `<storage_name>` 替換為存儲帳戶的名稱。
+        將 `<storage_name>` 替換為 Storage 帳戶名稱。
 
-        複製 `key1` 的值。
+        Copy the value of `key1`.
 
-    1. 運行以下命令以列出容器中的 Blob：
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
                              --account-key <key1>
         ```
 
-        將 `<storage_name>` 替換為存儲帳戶的名稱，並將 `<key1>` 替換為你在上一步中複製的 `key1` 值。
+        將 `<storage_name>` 替換為 Storage 帳戶名稱，並將 `<key1>` 替換為 `key1` 你在上一步複製的值。
 
-        這將列出容器中的所有 Blob：
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -417,52 +419,58 @@ Azure 存儲帳戶是一種通用存儲服務，可以以多種方式存儲數�
                                  --file <file_name>
         ```
 
-        將 `<storage_name>` 替換為存儲帳戶的名稱，並將 `<key1>` 替換為你之前步驟中複製的 `key1` 值。
+        將 `<storage_name>` 替換為 Storage 帳戶名稱，並將 `<key1>` 替換為 `key1` 你在較早的步驟中複製的值。
 
-        將 `<blob_name>` 替換為上一步輸出中 `Name` 列的完整名稱，包括文件夾名稱。將 `<file_name>` 替換為保存 Blob 的本地文件名。
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    一旦下載完成，你可以在 VS Code 中打開 JSON 文件，並看到包含 GPS 位置詳細信息的 Blob：
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### 任務 - 將 Functions 應用部署到雲端
+### 工作 - 將 Functions 應用程式部署至雲端
 
-現在你的 Functions 應用已正常運行，可以將其部署到雲端。
+現在你的 Function 應用程式已可正常運作，你可以將其部署至雲端。
 
-1. 創建一個新的 Azure Functions 應用，使用你之前創建的存儲帳戶。命名為類似 `gps-sensor-`，並在末尾添加一個唯一標識符，例如一些隨機單詞或你的名字。
+1. 建立新的 Azure Functions 應用程式，並使用你先前建立的 Storage 帳戶。名稱可以類似 `gps-sensor-` 並在結尾加上唯一識別碼，例如一些隨機字詞或你的名字。
 
-    > ⚠️ 如果需要，可以參考[項目 2，第 5 課中創建 Functions 應用的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)。
+    > ⚠️ 如有需要，你可以參考 [專案 2、第 5 課中建立 Functions 應用程式的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) 。
 
-1. 將 `IOT_HUB_CONNECTION_STRING` 和 `STORAGE_CONNECTION_STRING` 值上傳到應用設置。
+1. 將 `IOT_HUB_CONNECTION_STRING` 和 `STORAGE_CONNECTION_STRING` 值上載至 Application Settings
 
-    > ⚠️ 如果需要，可以參考[項目 2，第 5 課中上傳應用設置的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings)。
+    > ⚠️ 如有需要，你可以參考 [專案 2、第 5 課中上載 Application Settings 的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) 。
 
-1. 將本地 Functions 應用部署到雲端。
-> ⚠️ 你可以參考[第2個項目，第5課中有關部署 Functions 應用程式的指引](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud)，如有需要。
+1. 將本機 Functions 應用程式部署至雲端。
+
+    > ⚠️ 如有需要，你可以參考 [專案 2、第 5 課中部署 Functions 應用程式的指示](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) 。
+
+---
+
 ## 🚀 挑戰
 
-GPS 數據並非完全準確，檢測到的位置可能會有幾米甚至更多的誤差，特別是在隧道和高樓林立的地區。
+GPS 資料並非完全準確，偵測到的位置可能會有數米甚至更大的偏差，尤其是在隧道和高樓林立的地方。
 
-想一想衛星導航如何克服這個問題？你的衛星導航擁有什麼數據可以幫助它更準確地預測你的位置？
+想一想衛星導航如何克服這個問題？你的衛星導航系統有甚麼資料，可以讓它更準確地預測你的位置？
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## 回顧與自學
+## 複習及自學
 
-* 閱讀 [維基百科上的數據模型頁面](https://wikipedia.org/wiki/Data_model) 了解結構化數據
-* 閱讀 [維基百科上的半結構化數據頁面](https://wikipedia.org/wiki/Semi-structured_data) 了解半結構化數據
-* 閱讀 [維基百科上的非結構化數據頁面](https://wikipedia.org/wiki/Unstructured_data) 了解非結構化數據
-* 閱讀 [Azure 儲存體文件](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn) 了解 Azure 儲存體及其不同的儲存類型
+* 閱讀有關結構化資料的資料，請參閱 [Wikipedia 上的資料模型頁面](https://wikipedia.org/wiki/Data_model)
+* 閱讀有關半結構化資料的資料，請參閱 [Wikipedia 上的半結構化資料頁面](https://wikipedia.org/wiki/Semi-structured_data)
+* 閱讀有關非結構化資料的資料，請參閱 [Wikipedia 上的非結構化資料頁面](https://wikipedia.org/wiki/Unstructured_data)
+* 進一步了解 Azure Storage 及不同的儲存體類型，請參閱 [Azure Storage 文件](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## 作業
 
-[研究函數綁定](assignment.md)
+[研究函式繫結](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

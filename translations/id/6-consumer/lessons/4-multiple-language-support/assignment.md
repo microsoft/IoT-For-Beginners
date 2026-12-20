@@ -1,22 +1,24 @@
-# Membangun penerjemah universal
+# Buat penerjemah universal
 
-## Instruksi
+## Petunjuk
 
-Penerjemah universal adalah perangkat yang dapat menerjemahkan antara berbagai bahasa, memungkinkan orang yang berbicara dalam bahasa berbeda untuk berkomunikasi. Gunakan apa yang telah Anda pelajari selama beberapa pelajaran terakhir untuk membangun penerjemah universal menggunakan 2 perangkat IoT.
+Penerjemah universal adalah perangkat yang dapat menerjemahkan berbagai bahasa, sehingga orang yang berbicara dalam bahasa berbeda dapat berkomunikasi. Gunakan hal-hal yang telah Anda pelajari selama beberapa pelajaran terakhir untuk membuat penerjemah universal menggunakan 2 perangkat IoT.
 
-> Jika Anda tidak memiliki 2 perangkat, ikuti langkah-langkah dalam beberapa pelajaran sebelumnya untuk mengatur perangkat IoT virtual sebagai salah satu perangkat IoT.
+> Jika Anda tidak memiliki 2 perangkat, ikuti langkah-langkah dalam beberapa pelajaran sebelumnya untuk menyiapkan perangkat IoT virtual sebagai salah satu perangkat IoT.
 
-Anda harus mengonfigurasi satu perangkat untuk satu bahasa, dan satu perangkat untuk bahasa lainnya. Setiap perangkat harus menerima ucapan, mengonversinya menjadi teks, mengirimkannya ke perangkat lain melalui IoT Hub dan aplikasi Functions, lalu menerjemahkannya dan memutar ucapan yang telah diterjemahkan.
+Konfigurasikan satu perangkat untuk satu bahasa dan perangkat lainnya untuk bahasa yang berbeda. Setiap perangkat harus menerima ucapan, mengubahnya menjadi teks, mengirimkannya ke perangkat lain melalui IoT Hub dan aplikasi Functions, lalu menerjemahkannya dan memutar ucapan hasil terjemahan.
 
-> 💁 Tip: Saat mengirim ucapan dari satu perangkat ke perangkat lain, kirimkan juga informasi tentang bahasa yang digunakan, sehingga lebih mudah untuk menerjemahkan. Anda bahkan dapat membuat setiap perangkat mendaftar menggunakan IoT Hub dan aplikasi Functions terlebih dahulu, dengan mengirimkan bahasa yang mereka dukung untuk disimpan di Azure Storage. Anda kemudian dapat menggunakan aplikasi Functions untuk melakukan terjemahan, mengirimkan teks yang telah diterjemahkan ke perangkat IoT.
+> 💁 Tips: Saat mengirim ucapan dari satu perangkat ke perangkat lain, sertakan juga bahasa yang digunakan agar lebih mudah diterjemahkan. Anda bahkan dapat meminta setiap perangkat mendaftar terlebih dahulu menggunakan IoT Hub dan aplikasi Functions, dengan meneruskan bahasa yang didukung agar disimpan di Azure Storage. Kemudian, Anda dapat menggunakan aplikasi Functions untuk menerjemahkan dan mengirim teks hasil terjemahan ke perangkat IoT.
 
 ## Rubrik
 
-| Kriteria | Unggul | Memadai | Perlu Peningkatan |
-| -------- | ------- | -------- | ----------------- |
-| Membuat penerjemah universal | Berhasil membangun penerjemah universal, mengonversi ucapan yang terdeteksi oleh satu perangkat menjadi ucapan yang diputar oleh perangkat lain dalam bahasa yang berbeda | Berhasil membuat beberapa komponen bekerja, seperti menangkap ucapan atau menerjemahkan, tetapi tidak mampu membangun solusi menyeluruh | Tidak berhasil membangun bagian apa pun dari penerjemah universal yang berfungsi |
+| Kriteria | Sangat Baik | Memadai | Perlu Perbaikan |
+| -------- | --------- | -------- | ----------------- |
+| Membuat penerjemah universal | Berhasil membuat penerjemah universal yang mengubah ucapan yang terdeteksi oleh satu perangkat menjadi ucapan yang diputar oleh perangkat lain dalam bahasa yang berbeda | Berhasil membuat beberapa komponen berfungsi, seperti menangkap ucapan atau menerjemahkan, tetapi tidak berhasil membuat solusi menyeluruh dari awal hingga akhir | Tidak berhasil membuat bagian apa pun dari penerjemah universal yang berfungsi |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

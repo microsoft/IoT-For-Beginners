@@ -1,28 +1,28 @@
-# 通過互聯網控制您的夜燈 - 虛擬物聯網硬件與樹莓派
+# 透過網際網路控制夜燈－虛擬 IoT 硬體與 Raspberry Pi
 
-在本課程的這部分，您將訂閱從 MQTT broker 發送到您的樹莓派或虛擬物聯網設備的指令。
+在本課程的這個部分中，您將訂閱從 MQTT broker 傳送至 Raspberry Pi 或虛擬 IoT 裝置的命令。
 
-## 訂閱指令
+## 訂閱命令
 
-下一步是訂閱從 MQTT broker 發送的指令並對其作出回應。
+下一步是訂閱從 MQTT broker 傳送的命令並對其做出回應。
 
-### 任務
+### 工作
 
-訂閱指令。
+訂閱命令。
 
-1. 在 VS Code 中打開夜燈項目。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 如果您使用的是虛擬物聯網設備，請確保終端正在運行虛擬環境。如果您使用的是樹莓派，則不需要使用虛擬環境。
+1. 如果您使用虛擬 IoT 裝置，請確認終端機正在執行虛擬環境。如果您使用 Raspberry Pi，則不會使用虛擬環境。
 
-1. 在 `client_telemetry_topic` 定義之後添加以下代碼：
+1. 在以下定義之後新增下列程式碼： `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` 是設備將訂閱以接收 LED 指令的 MQTT 主題。
+    這個 `server_command_topic` 是裝置將訂閱以接收 LED 命令的 MQTT 主題。
 
-1. 在主循環的上方，`mqtt_client.loop_start()` 行之後添加以下代碼：
+1. 在主迴圈上方、以下程式碼行之後新增下列程式碼： `mqtt_client.loop_start()` 行：
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,19 +38,23 @@
     mqtt_client.on_message = handle_command
     ```
 
-    此代碼定義了一個函數 `handle_command`，該函數將消息作為 JSON 文檔讀取，並查找 `led_on` 屬性的值。如果該屬性設置為 `True`，則 LED 會被打開，否則會被關閉。
+    這段程式碼定義了一個函式， `handle_command`，它會將訊息讀取為 JSON 文件，並尋找 `led_on` 屬性的值。如果它設為 `True` ，LED 就會亮起，否則會熄滅。
 
-    MQTT 客戶端會訂閱服務器發送消息的主題，並設置在接收到消息時調用 `handle_command` 函數。
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 `on_message` 處理器會針對所有已訂閱的主題被調用。如果您稍後編寫的代碼需要監聽多個主題，可以從傳遞給處理函數的 `message` 對象中獲取消息所屬的主題。
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. 以與完成上一部分任務相同的方式運行代碼。如果您使用的是虛擬物聯網設備，請確保 CounterFit 應用正在運行，並且光傳感器和 LED 已在正確的引腳上創建。
+1. 按照執行作業前一部分程式碼的相同方式執行程式碼。如果您使用虛擬 IoT 裝置，請確認 CounterFit 應用程式正在執行，且光線感測器和 LED 已建立在正確的接腳上。
 
-1. 調整您的物理或虛擬設備檢測到的光線水平。接收到的消息和發送的指令將顯示在終端上。LED 也會根據光線水平被打開或關閉。
+1. 調整實體或虛擬裝置偵測到的光線強度。接收到的訊息和傳送的命令會顯示在終端機中。LED 也會依據光線強度亮起或熄滅。
 
-> 💁 您可以在 [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) 文件夾或 [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) 文件夾中找到此代碼。
+> 💁 您可以在 [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) 資料夾或 [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) 資料夾中找到這段程式碼。
 
-😀 您已成功編寫代碼，使您的設備能夠響應來自 MQTT broker 的指令。
+😀 您已成功編寫裝置程式，使其能夠回應 MQTT broker 傳送的命令。
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

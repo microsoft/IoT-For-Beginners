@@ -2,15 +2,19 @@
 
 ## Instrukcje
 
-Twoje urządzenie sklasyfikowało obrazy i posiada wartości dla przewidywań. Urządzenie może wykorzystać te informacje w dowolny sposób - może wysłać je do IoT Hub w celu przetworzenia przez inne systemy lub może sterować elementem wykonawczym, takim jak dioda LED, która zapala się, gdy owoc jest niedojrzały.
+Twoje urządzenie sklasyfikowało obrazy i uzyskało wartości dla przewidywań. Może wykorzystać te informacje do wykonania jakiegoś działania — na przykład wysłać je do usługi IoT Hub, aby inne systemy mogły je przetworzyć, albo sterować elementem wykonawczym, takim jak dioda LED, która zapala się, gdy owoc jest niedojrzały.
 
-Dodaj kod do swojego urządzenia, aby reagowało w wybrany przez Ciebie sposób - na przykład wysyłając dane do IoT Hub, sterując elementem wykonawczym lub łącząc oba podejścia, wysyłając dane do IoT Hub z użyciem bezserwerowego kodu, który określa, czy owoc jest dojrzały, a następnie wysyła polecenie sterujące elementem wykonawczym.
+Dodaj do urządzenia kod, który będzie reagować w wybrany przez Ciebie sposób — wysyłać dane do usługi IoT Hub, sterować elementem wykonawczym albo łączyć oba te działania: wysyłać dane do usługi IoT Hub, gdzie kod bezserwerowy ustali, czy owoc jest dojrzały, i odeśle polecenie sterujące elementem wykonawczym.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe | Zadowalające | Wymaga poprawy |
-| --------- | ------- | ------------ | -------------- |
-| Reakcja na przewidywania | Udało się zaimplementować reakcję na przewidywania, która działa konsekwentnie dla przewidywań o tej samej wartości. | Udało się zaimplementować reakcję, która nie zależy od przewidywań, na przykład wysyłanie surowych danych do IoT Hub. | Nie udało się zaprogramować urządzenia, aby reagowało na przewidywania. |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
+| -------- | --------- | -------- | ----------------- |
+| Reagowanie na przewidywania | Udało się zaimplementować reakcję na przewidywania, która działa konsekwentnie dla przewidywań o tej samej wartości. | Udało się zaimplementować reakcję niezależną od przewidywań, na przykład samo wysyłanie surowych danych do usługi IoT Hub. | Nie udało się zaprogramować urządzenia tak, aby reagowało na przewidywania. |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

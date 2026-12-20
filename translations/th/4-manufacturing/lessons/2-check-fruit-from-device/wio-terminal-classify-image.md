@@ -1,20 +1,20 @@
-# จำแนกภาพ - Wio Terminal
+# จัดประเภทภาพ - Wio Terminal
 
-ในส่วนนี้ของบทเรียน คุณจะส่งภาพที่ถ่ายโดยกล้องไปยังบริการ Custom Vision เพื่อจำแนกภาพ
+ในส่วนนี้ของบทเรียน คุณจะส่งภาพที่กล้องถ่ายไปยังบริการ Custom Vision เพื่อจัดประเภทภาพ
 
-## จำแนกภาพ
+## จัดประเภทภาพ
 
-บริการ Custom Vision มี REST API ที่คุณสามารถเรียกใช้งานจาก Wio Terminal เพื่อจำแนกภาพ REST API นี้เข้าถึงได้ผ่านการเชื่อมต่อ HTTPS - การเชื่อมต่อ HTTP ที่ปลอดภัย
+บริการ Custom Vision มี REST API ที่คุณเรียกใช้จาก Wio Terminal เพื่อจัดประเภทภาพได้ REST API นี้เข้าถึงผ่านการเชื่อมต่อ HTTPS ซึ่งเป็นการเชื่อมต่อ HTTP ที่ปลอดภัย
 
-เมื่อมีการโต้ตอบกับปลายทาง HTTPS โค้ดฝั่งไคลเอนต์จำเป็นต้องร้องขอใบรับรองกุญแจสาธารณะจากเซิร์ฟเวอร์ที่เข้าถึง และใช้ใบรับรองนั้นเพื่อเข้ารหัสข้อมูลที่ส่งไป เบราว์เซอร์ของคุณทำสิ่งนี้โดยอัตโนมัติ แต่ไมโครคอนโทรลเลอร์ไม่สามารถทำได้ คุณจำเป็นต้องร้องขอใบรับรองนี้ด้วยตนเองและใช้มันเพื่อสร้างการเชื่อมต่อที่ปลอดภัยกับ REST API ใบรับรองเหล่านี้ไม่เปลี่ยนแปลง ดังนั้นเมื่อคุณมีใบรับรองแล้ว คุณสามารถเขียนโค้ดไว้ในแอปพลิเคชันของคุณได้
+เมื่อสื่อสารกับปลายทาง HTTPS โค้ดฝั่งไคลเอนต์จำเป็นต้องขอใบรับรองคีย์สาธารณะจากเซิร์ฟเวอร์ที่กำลังเข้าถึง แล้วใช้ใบรับรองนั้นเข้ารหัสข้อมูลที่ส่ง เว็บเบราว์เซอร์ของคุณทำสิ่งนี้โดยอัตโนมัติ แต่ไมโครคอนโทรลเลอร์ทำไม่ได้ คุณจะต้องขอใบรับรองนี้ด้วยตนเองและใช้ใบรับรองเพื่อสร้างการเชื่อมต่อที่ปลอดภัยกับ REST API ใบรับรองเหล่านี้ไม่มีการเปลี่ยนแปลง ดังนั้นเมื่อมีใบรับรองแล้ว คุณสามารถฝังใบรับรองไว้ในแอปพลิเคชันได้
 
-ใบรับรองเหล่านี้มีคีย์สาธารณะ และไม่จำเป็นต้องเก็บไว้เป็นความลับ คุณสามารถใช้มันในโค้ดต้นฉบับของคุณและแชร์ในที่สาธารณะ เช่น GitHub
+ใบรับรองเหล่านี้มีคีย์สาธารณะและไม่จำเป็นต้องเก็บเป็นความลับ คุณสามารถใส่ใบรับรองเหล่านี้ในซอร์สโค้ดและเผยแพร่ต่อสาธารณะในที่ต่าง ๆ เช่น GitHub ได้
 
-### งาน - ตั้งค่า SSL client
+### งาน - ตั้งค่าไคลเอนต์ SSL
 
-1. เปิดโปรเจกต์แอป `fruit-quality-detector` หากยังไม่ได้เปิด
+1. เปิดโปรเจกต์ `fruit-quality-detector` app หากยังไม่ได้เปิด
 
-1. เปิดไฟล์เฮดเดอร์ `config.h` และเพิ่มโค้ดต่อไปนี้:
+1. เปิดไฟล์ `config.h` แล้วเพิ่มข้อความต่อไปนี้:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    นี่คือ *Microsoft Azure DigiCert Global Root G2 certificate* - เป็นหนึ่งในใบรับรองที่ใช้โดยบริการ Azure หลายแห่งทั่วโลก
+    นี่คือ *ใบรับรอง Microsoft Azure DigiCert Global Root G2* ซึ่งเป็นใบรับรองหนึ่งที่บริการ Azure หลายแห่งทั่วโลกใช้
 
-    > 💁 เพื่อดูว่าใบรับรองนี้เป็นใบรับรองที่ต้องใช้ ให้รันคำสั่งต่อไปนี้บน macOS หรือ Linux หากคุณใช้ Windows คุณสามารถรันคำสั่งนี้ผ่าน [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > ผลลัพธ์จะระบุใบรับรอง DigiCert Global Root G2
+    > ผลลัพธ์จะแสดงรายการใบรับรอง DigiCert Global Root G2
 
-1. เปิด `main.cpp` และเพิ่มคำสั่ง include ต่อไปนี้:
+1. เปิด `main.cpp` แล้วเพิ่มคำสั่ง include ต่อไปนี้:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. ด้านล่างคำสั่ง include ให้ประกาศอินสแตนซ์ของ `WifiClientSecure`:
+1. ใต้คำสั่ง include ให้ประกาศอินสแตนซ์ของ `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    คลาสนี้มีโค้ดสำหรับการสื่อสารกับปลายทางเว็บผ่าน HTTPS
+    คลาสนี้มีโค้ดสำหรับสื่อสารกับปลายทางเว็บผ่าน HTTPS
 
-1. ในเมธอด `connectWiFi` ตั้งค่า WiFiClientSecure ให้ใช้ใบรับรอง DigiCert Global Root G2:
+1. ในเมธอด `connectWiFi` ให้ตั้งค่า WiFiClientSecure ให้ใช้ใบรับรอง DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### งาน - จำแนกภาพ
+### งาน - จัดประเภทภาพ
 
-1. เพิ่มบรรทัดต่อไปนี้เป็นบรรทัดเพิ่มเติมในรายการ `lib_deps` ในไฟล์ `platformio.ini`:
+1. เพิ่มบรรทัดต่อไปนี้เป็นรายการเพิ่มเติมใน `lib_deps` รายการในไฟล์ `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    นี่คือการนำเข้า [ArduinoJson](https://arduinojson.org) ซึ่งเป็นไลบรารี JSON สำหรับ Arduino และจะใช้ในการถอดรหัสการตอบกลับ JSON จาก REST API
+    ส่วนนี้นำเข้า [ArduinoJson](https://arduinojson.org)ซึ่งเป็นไลบรารี JSON สำหรับ Arduino และจะใช้ถอดรหัสการตอบกลับ JSON จาก REST API
 
-1. ใน `config.h` เพิ่มค่าคงที่สำหรับ URL การพยากรณ์และ Key จากบริการ Custom Vision:
+1. ใน `config.h`ให้เพิ่มค่าคงที่สำหรับ URL การคาดการณ์และคีย์จากบริการ Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    แทนที่ `<PREDICTION_URL>` ด้วย URL การพยากรณ์จาก Custom Vision และแทนที่ `<PREDICTION_KEY>` ด้วยคีย์การพยากรณ์
+    แทนที่ `<PREDICTION_URL>` ด้วย URL การคาดการณ์จาก Custom Vision และแทนที่ `<PREDICTION_KEY>` ด้วยคีย์การคาดการณ์
 
-1. ใน `main.cpp` เพิ่มคำสั่ง include สำหรับไลบรารี ArduinoJson:
+1. ใน `main.cpp`ให้เพิ่มคำสั่ง include สำหรับไลบรารี ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. เพิ่มฟังก์ชันต่อไปนี้ใน `main.cpp` ด้านบนฟังก์ชัน `buttonPressed`:
+1. เพิ่มฟังก์ชันต่อไปนี้ลงใน `main.cpp`เหนือฟังก์ชัน `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    โค้ดนี้เริ่มต้นด้วยการประกาศ `HTTPClient` - คลาสที่มีเมธอดสำหรับโต้ตอบกับ REST APIs จากนั้นเชื่อมต่อไคลเอนต์กับ URL การพยากรณ์โดยใช้อินสแตนซ์ `WiFiClientSecure` ที่ตั้งค่าด้วยกุญแจสาธารณะของ Azure
+    โค้ดนี้เริ่มต้นด้วยการประกาศ `HTTPClient` ซึ่งเป็นคลาสที่มีเมธอดสำหรับโต้ตอบกับ REST API จากนั้นโค้ดจะเชื่อมต่อไคลเอนต์กับ URL การคาดการณ์โดยใช้ `WiFiClientSecure` อินสแตนซ์ที่ตั้งค่าไว้พร้อมคีย์สาธารณะของ Azure
 
-    เมื่อเชื่อมต่อแล้ว จะส่ง headers - ข้อมูลเกี่ยวกับคำขอที่จะทำกับ REST API header `Content-Type` ระบุว่าการเรียก API จะส่งข้อมูลไบนารีดิบ ส่วน header `Prediction-Key` ส่งคีย์การพยากรณ์ของ Custom Vision
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    จากนั้นทำคำขอ POST ไปยัง HTTP client โดยอัปโหลด byte array ซึ่งจะมีภาพ JPEG ที่ถ่ายจากกล้องเมื่อเรียกใช้ฟังก์ชันนี้
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 คำขอ POST ใช้สำหรับการส่งข้อมูลและรับการตอบกลับ มีคำขอประเภทอื่น เช่น GET ที่ใช้ดึงข้อมูล GET ใช้โดยเบราว์เซอร์ของคุณในการโหลดหน้าเว็บ
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    คำขอ POST จะส่งคืนรหัสสถานะการตอบกลับ ซึ่งเป็นค่าที่กำหนดไว้อย่างดี โดย 200 หมายถึง **OK** - คำขอ POST สำเร็จ
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 คุณสามารถดูรหัสสถานะการตอบกลับทั้งหมดได้ใน [หน้ารายการรหัสสถานะ HTTP บน Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    หากส่งคืน 200 ผลลัพธ์จะถูกอ่านจาก HTTP client ซึ่งเป็นการตอบกลับข้อความจาก REST API พร้อมผลลัพธ์การพยากรณ์ในรูปแบบเอกสาร JSON JSON มีรูปแบบดังนี้:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    ส่วนสำคัญคืออาร์เรย์ `predictions` ซึ่งมีการพยากรณ์ โดยแต่ละรายการมีชื่อแท็กและความน่าจะเป็น ความน่าจะเป็นที่ส่งคืนเป็นตัวเลขทศนิยมตั้งแต่ 0-1 โดย 0 หมายถึงโอกาส 0% ที่จะตรงกับแท็ก และ 1 หมายถึงโอกาส 100%
+    ส่วนสำคัญในที่นี้คืออาร์เรย์ `predictions` ซึ่งมีผลการคาดการณ์ โดยมีรายการหนึ่งรายการสำหรับแต่ละแท็กที่ระบุชื่อแท็กและความน่าจะเป็น ค่าความน่าจะเป็นที่ส่งกลับมาเป็นตัวเลขทศนิยมตั้งแต่ 0 ถึง 1 โดย 0 หมายถึงโอกาส 0% ที่จะตรงกับแท็ก และ 1 หมายถึงโอกาส 100%
 
-    > 💁 ตัวจำแนกภาพจะส่งคืนเปอร์เซ็นต์สำหรับแท็กทั้งหมดที่ใช้ แต่ละแท็กจะมีความน่าจะเป็นที่ภาพจะตรงกับแท็กนั้น
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    JSON นี้ถูกถอดรหัส และความน่าจะเป็นสำหรับแต่ละแท็กจะถูกส่งไปยัง serial monitor
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. ในฟังก์ชัน `buttonPressed` ให้แทนที่โค้ดที่บันทึกลง SD card ด้วยการเรียก `classifyImage` หรือเพิ่มหลังจากที่ภาพถูกเขียน แต่ **ก่อน** buffer ถูกลบ:
+1. ในฟังก์ชัน `buttonPressed` ให้แทนที่โค้ดที่บันทึกลงในการ์ด SD ด้วยการเรียกใช้ `classifyImage`หรือเพิ่มโค้ดนี้หลังจากเขียนภาพแล้ว แต่ต้องทำ **ก่อน** ลบบัฟเฟอร์:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 หากคุณแทนที่โค้ดที่บันทึกลง SD card คุณสามารถล้างโค้ดโดยลบฟังก์ชัน `setupSDCard` และ `saveToSDCard`
+    > 💁 หากคุณแทนที่โค้ดที่บันทึกลงในการ์ด SD คุณสามารถทำความสะอาดโค้ดโดยลบฟังก์ชัน `setupSDCard` และ `saveToSDCard` ออกได้
 
-1. อัปโหลดและรันโค้ดของคุณ ชี้กล้องไปที่ผลไม้และกดปุ่ม C คุณจะเห็นผลลัพธ์ใน serial monitor:
+1. อัปโหลดและเรียกใช้โค้ดของคุณ หันกล้องไปที่ผลไม้แล้วกดปุ่ม C คุณจะเห็นผลลัพธ์ในจอภาพอนุกรม:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@
     unripe: 43.16%
     ```
 
-    คุณจะสามารถเห็นภาพที่ถ่าย และค่าต่างๆ ในแท็บ **Predictions** ใน Custom Vision
+    คุณจะเห็นภาพที่ถ่ายไว้และค่าเหล่านี้ในแท็บ **Predictions** ของ Custom Vision
 
-    ![กล้วยใน Custom Vision ถูกพยากรณ์ว่าสุก 56.8% และยังไม่สุก 43.1%](../../../../../translated_images/th/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/th/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 คุณสามารถค้นหาโค้ดนี้ได้ในโฟลเดอร์ [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal)
+> 💁 คุณดูโค้ดนี้ได้ในโฟลเดอร์ [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 โปรแกรมจำแนกคุณภาพผลไม้ของคุณสำเร็จแล้ว!
+😀 โปรแกรมจัดประเภทคุณภาพผลไม้ของคุณทำงานสำเร็จแล้ว!
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้องมากที่สุด แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# Gumawa ng nightlight - Raspberry Pi
+# Bumuo ng ilaw-panggabi - Raspberry Pi
 
-Sa bahaging ito ng aralin, magdadagdag ka ng LED sa iyong Raspberry Pi at gagamitin ito upang lumikha ng nightlight.
+Sa bahaging ito ng aralin, magdaragdag ka ng LED sa iyong Raspberry Pi at gagamitin ito para gumawa ng ilaw-panggabi.
 
-## Kagamitan
+## Hardware
 
-Ang nightlight ngayon ay nangangailangan ng isang actuator.
+Kailangan na ngayon ng ilaw-panggabi ng actuator.
 
-Ang actuator ay isang **LED**, isang [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy ang kuryente dito. Ito ay isang digital actuator na may 2 estado, bukas at sarado. Ang pagpapadala ng halaga na 1 ay magpapailaw sa LED, at ang 0 ay magpapapatay dito. Ang LED ay isang panlabas na Grove actuator at kailangang ikonekta sa Grove Base hat sa Raspberry Pi.
+Ang actuator ay isang **LED**, isang [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy dito ang kuryente. Isa itong digital actuator na may 2 estado: nakasindi at nakapatay. Kapag nagpadala ng value na 1, sisindi ang LED; kapag 0 naman, mamamatay ito. Isa itong panlabas na Grove actuator na kailangang ikonekta sa Grove Base hat ng Raspberry Pi.
 
-Ang lohika ng nightlight sa pseudo-code ay:
+Ganito ang lohika ng ilaw-panggabi sa pseudocode:
 
 ```output
 Check the light level.
@@ -20,7 +20,7 @@ Otherwise
 
 ### Ikonekta ang LED
 
-Ang Grove LED ay isang module na may iba't ibang kulay ng LED, na nagbibigay-daan sa iyo na pumili ng kulay.
+Isang module ang Grove LED na may mapagpipiliang mga LED, kaya maaari mong piliin ang kulay.
 
 #### Gawain - ikonekta ang LED
 
@@ -28,51 +28,51 @@ Ikonekta ang LED.
 
 ![Isang Grove LED](../../../../../translated_images/tl/grove-led.6c853be93f473cf2.webp)
 
-1. Pumili ng paborito mong LED at ipasok ang mga paa nito sa dalawang butas sa LED module.
+1. Piliin ang paborito mong LED at ipasok ang mga paa nito sa dalawang butas sa LED module.
 
-    Ang mga LED ay light-emitting diodes, at ang mga diode ay mga elektronikong aparato na maaaring magdala ng kuryente sa isang direksyon lamang. Nangangahulugan ito na ang LED ay kailangang ikonekta nang tama, kung hindi, hindi ito gagana.
+    Ang mga LED ay mga light-emitting diode, at ang mga diode ay mga elektronikong device na dinadaluyan lamang ng kuryente sa iisang direksyon. Ibig sabihin, kailangang ikonekta nang tama ang LED; kung hindi, hindi ito gagana.
 
-    Ang isa sa mga paa ng LED ay ang positibong pin, ang isa naman ay ang negatibong pin. Ang LED ay hindi perpektong bilog at medyo patag sa isang gilid. Ang medyo patag na gilid ay ang negatibong pin. Kapag ikinonekta mo ang LED sa module, tiyaking ang pin sa bilog na gilid ay nakakonekta sa socket na may markang **+** sa labas ng module, at ang patag na gilid ay nakakonekta sa socket na mas malapit sa gitna ng module.
+    Positibo ang isa sa mga paa ng LED at negatibo naman ang isa. Hindi ganap na bilog ang LED at bahagya itong mas patag sa isang gilid. Ang bahagyang mas patag na gilid ang negatibong paa. Kapag ikinokonekta ang LED sa module, tiyaking nakakonekta ang paa sa may bilugang gilid sa socket na may markang **+** sa panlabas na bahagi ng module, at ang mas patag na gilid naman ay nakakonekta sa socket na mas malapit sa gitna ng module.
 
-1. Ang LED module ay may spin button na nagbibigay-daan sa iyo na kontrolin ang liwanag. I-turn ito nang buo sa simula sa pamamagitan ng pag-ikot nito pakanan gamit ang maliit na Phillips head screwdriver.
+1. May spin button ang LED module na nagbibigay-daan sa pagkontrol sa liwanag nito. Itaas muna ito sa pinakamataas na antas sa pamamagitan ng pagpihit nang pakaliwa hanggang sa pinakadulo gamit ang maliit na Phillips screwdriver.
 
-1. Ipasok ang isang dulo ng Grove cable sa socket sa LED module. Papasok lamang ito sa isang direksyon.
+1. Isaksak ang isang dulo ng Grove cable sa socket ng LED module. Iisa lang ang tamang direksiyon ng pagkakasaksak nito.
 
-1. Kapag naka-off ang Raspberry Pi, ikonekta ang kabilang dulo ng Grove cable sa digital socket na may markang **D5** sa Grove Base hat na nakakabit sa Pi. Ang socket na ito ay pangalawa mula sa kaliwa, sa hanay ng mga socket malapit sa GPIO pins.
+1. Habang nakapatay ang Raspberry Pi, ikonekta ang kabilang dulo ng Grove cable sa digital socket na may markang **D5** sa Grove Base hat na nakakabit sa Pi. Ito ang ikalawang socket mula sa kaliwa, sa hanay ng mga socket sa tabi ng mga GPIO pin.
 
 ![Ang Grove LED na nakakonekta sa socket D5](../../../../../translated_images/tl/pi-led.97f1d474981dc35d.webp)
 
-## I-program ang nightlight
+## Iprograma ang ilaw-panggabi
 
-Ngayon ay maaari nang i-program ang nightlight gamit ang Grove light sensor at Grove LED.
+Maaari nang iprograma ang ilaw-panggabi gamit ang Grove light sensor at Grove LED.
 
-### Gawain - i-program ang nightlight
+### Gawain - iprograma ang ilaw-panggabi
 
-I-program ang nightlight.
+Iprograma ang ilaw-panggabi.
 
-1. I-power on ang Pi at hintaying mag-boot.
+1. Buksan ang Pi at hintaying mag-boot ito
 
-1. Buksan ang nightlight project sa VS Code na ginawa mo sa nakaraang bahagi ng assignment, alinman sa direktang tumatakbo sa Pi o nakakonekta gamit ang Remote SSH extension.
+1. Buksan sa VS Code ang proyektong ilaw-panggabi na ginawa mo sa naunang bahagi ng gawaing ito. Maaari mong patakbuhin ito nang direkta sa Pi o kumonekta gamit ang Remote SSH extension.
 
-1. Idagdag ang sumusunod na code sa `app.py` file upang mag-import ng kinakailangang library. Dapat itong idagdag sa itaas, sa ibaba ng iba pang `import` lines.
+1. Idagdag ang sumusunod na code sa `app.py` file para mag-import ng kinakailangang library. Idagdag ito sa itaas, sa ilalim ng iba pang `import` mga linya.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    Ang `from grove.grove_led import GroveLed` na pahayag ay nag-i-import ng `GroveLed` mula sa Grove Python libraries. Ang library na ito ay may code upang makipag-ugnayan sa isang Grove LED.
+    Ang `from grove.grove_led import GroveLed` pahayag ay nag-i-import ng `GroveLed` mula sa mga library ng Grove Python. May code ang library na ito para makipag-ugnayan sa Grove LED.
 
-1. Idagdag ang sumusunod na code pagkatapos ng deklarasyon ng `light_sensor` upang lumikha ng instance ng klase na namamahala sa LED:
+1. Idagdag ang sumusunod na code pagkatapos ng `light_sensor` deklarasyon para gumawa ng instance ng class na namamahala sa LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Ang linyang `led = GroveLed(5)` ay lumilikha ng instance ng `GroveLed` class na nakakonekta sa pin **D5** - ang digital Grove pin kung saan nakakonekta ang LED.
+    Ang linyang `led = GroveLed(5)` ay gumagawa ng instance ng `GroveLed` class na kumokonekta sa pin **D5** - ang digital Grove pin kung saan nakakonekta ang LED.
 
-    > 💁 Ang lahat ng socket ay may natatanging pin numbers. Ang mga pin 0, 2, 4, at 6 ay analog pins, ang mga pin 5, 16, 18, 22, 24, at 26 ay digital pins.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Magdagdag ng check sa loob ng `while` loop, at bago ang `time.sleep` upang suriin ang light levels at i-on o i-off ang LED:
+1. Magdagdag ng pagsusuri sa loob ng `while` loop, bago ang `time.sleep` para suriin ang antas ng liwanag at buksan o patayin ang LED:
 
     ```python
     if light < 300:
@@ -81,19 +81,19 @@ I-program ang nightlight.
         led.off()
     ```
 
-    Ang code na ito ay sinusuri ang `light` value. Kung mas mababa ito sa 300, tatawagin nito ang `on` method ng `GroveLed` class na nagpapadala ng digital value na 1 sa LED, na magpapailaw dito. Kung ang light value ay mas malaki o katumbas ng 300, tatawagin nito ang `off` method, na nagpapadala ng digital value na 0 sa LED, na magpapapatay dito.
+    Sinusuri ng code na ito ang value na `light` value. Kung mas mababa ito sa 300, tinatawag nito ang `on` method ng `GroveLed` class na nagpapadala ng digital value na 1 sa LED para sindihan ito. Kung ang light value ay katumbas o higit sa 300, tinatawag nito ang `off` method at nagpapadala ng digital value na 0 sa LED para patayin ito.
 
-    > 💁 Ang code na ito ay dapat naka-indent sa parehong level ng `print('Light level:', light)` line upang mapabilang sa loob ng while loop!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Kapag nagpapadala ng digital values sa actuators, ang value na 0 ay 0V, at ang value na 1 ay ang max voltage para sa device. Para sa Raspberry Pi na may Grove sensors at actuators, ang 1 voltage ay 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Mula sa VS Code Terminal, patakbuhin ang sumusunod upang patakbuhin ang iyong Python app:
+1. Sa VS Code Terminal, patakbuhin ang sumusunod para patakbuhin ang Python app mo:
 
     ```sh
     python3 app.py
     ```
 
-    Ang light values ay ipapakita sa console.
+    Ipapakita ang mga light value sa console.
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -105,17 +105,19 @@ I-program ang nightlight.
     Light level: 290
     ```
 
-1. Takpan at alisin ang takip sa light sensor. Mapapansin mo kung paano iilaw ang LED kung ang light level ay 300 o mas mababa, at mamamatay kapag ang light level ay mas mataas sa 300.
+1. Takpan at alisan ng takip ang light sensor. Pansinin na sisindi ang LED kapag 300 o mas mababa ang antas ng liwanag, at mamamatay naman ito kapag mas mataas sa 300 ang antas ng liwanag.
 
-    > 💁 Kung hindi iilaw ang LED, tiyaking nakakonekta ito nang tama, at ang spin button ay nakatakda sa full on.
+    > 💁 Kung hindi sumisindi ang LED, tiyaking tama ang pagkakakonekta nito at nakatakda sa pinakamataas na antas ang spin button.
 
-![Ang LED na nakakonekta sa Pi na nag-o-on at nag-o-off habang nagbabago ang light level](../../../../../images/pi-running-assignment-1-1.gif)
+![Ang LED na nakakonekta sa Pi na bumubukas at namamatay habang nagbabago ang antas ng liwanag](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Makikita mo ang code na ito sa [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) .
 
-😀 Tagumpay ang iyong nightlight program!
+😀 Matagumpay ang programa mo para sa ilaw-panggabi!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

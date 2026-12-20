@@ -1,8 +1,8 @@
-# Nastavite časovnik in podajte zvočne povratne informacije
+# Nastavite časovnik in zagotovite glasovno povratno informacijo
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-23.f38483e1d4df4828.webp)
+![Pregled te lekcije v obliki sketchnota](../../../../../translated_images/sl/lesson-23.f38483e1d4df4828.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
 ## Kviz pred predavanjem
 
@@ -10,84 +10,84 @@
 
 ## Uvod
 
-Pametni asistenti niso naprave za enosmerno komunikacijo. Govorite z njimi, oni pa odgovarjajo:
+Pametni pomočniki niso naprave za enosmerno komunikacijo. Govorite z njimi in oni vam odgovorijo:
 
-"Alexa, nastavi časovnik za 3 minute"
+»Alexa, nastavi časovnik na 3 minute«
 
-"V redu, vaš časovnik je nastavljen na 3 minute"
+»V redu, časovnik je nastavljen na 3 minute«
 
-V zadnjih dveh lekcijah ste se naučili, kako pretvoriti govor v besedilo in nato iz besedila izluščiti zahtevo za nastavitev časovnika. V tej lekciji se boste naučili, kako nastaviti časovnik na IoT napravi, uporabniku odgovoriti z zvočnimi besedami, ki potrjujejo časovnik, ter ga opozoriti, ko se časovnik izteče.
+V zadnjih dveh lekcijah ste se naučili pretvoriti govor v besedilo, nato pa iz tega besedila izluščiti zahtevo za nastavitev časovnika. V tej lekciji se boste naučili nastaviti časovnik v napravi IoT, se uporabniku ustno zahvaliti s potrditvijo nastavitve časovnika in ga opozoriti, ko se čas izteče.
 
 V tej lekciji bomo obravnavali:
 
-* [Pretvorba besedila v govor](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Nastavitev časovnika](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Pretvorba besedila v govor](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Pretvorbo besedila v govor](#text-to-speech)
+* [Nastavitev časovnika](#set-the-timer)
+* [Pretvorbo besedila v govor](#convert-text-to-speech)
 
 ## Pretvorba besedila v govor
 
-Pretvorba besedila v govor, kot že ime pove, je proces pretvorbe besedila v zvok, ki vsebuje besedilo kot izgovorjene besede. Osnovno načelo je razčleniti besede v besedilu na njihove sestavne zvoke (imenovane foneme) in sestaviti zvok za te zvoke, bodisi z uporabo vnaprej posnetega zvoka bodisi z zvokom, ki ga generirajo modeli umetne inteligence.
+Pretvorba besedila v govor je, kot pove že ime, postopek pretvarjanja besedila v zvok, ki vsebuje besedilo v obliki govorjenih besed. Osnovno načelo je, da besede v besedilu razčlenimo na posamezne glasove (znane kot fonemi), nato pa sestavimo zvok teh glasov, bodisi z uporabo vnaprej posnetega zvoka bodisi z zvokom, ki ga ustvarijo modeli umetne inteligence.
 
-![Tri faze tipičnih sistemov za pretvorbo besedila v govor](../../../../../translated_images/sl/tts-overview.193843cf3f5ee09f.webp)
+![Tri faze značilnih sistemov za pretvorbo besedila v govor](../../../../../translated_images/sl/tts-overview.193843cf3f5ee09f.webp)
 
-Sistemi za pretvorbo besedila v govor običajno vključujejo 3 faze:
+Sistemi za pretvorbo besedila v govor imajo običajno tri faze:
 
 * Analiza besedila
 * Jezikovna analiza
-* Generiranje zvočnega valovanja
+* Ustvarjanje zvočnega valovanja
 
 ### Analiza besedila
 
-Analiza besedila vključuje obdelavo podanega besedila in njegovo pretvorbo v besede, ki jih je mogoče uporabiti za generiranje govora. Na primer, če pretvorite "Hello world", analiza besedila ni potrebna, saj lahko ti dve besedi neposredno pretvorite v govor. Če pa imate "1234", je to morda treba pretvoriti bodisi v besede "One thousand, two hundred thirty four" ali "One, two, three, four", odvisno od konteksta. Za "I have 1234 apples" bi bilo to "One thousand, two hundred thirty four", medtem ko bi za "The child counted 1234" bilo "One, two, three, four".
+Analiza besedila vključuje sprejem podanega besedila in njegovo pretvorbo v besede, ki jih je mogoče uporabiti za ustvarjanje govora. Če na primer pretvorite »Hello world«, analiza besedila ni potrebna, saj je obe besedi mogoče pretvoriti v govor. Če pa imate »1234«, ga bo morda treba pretvoriti v besede »One thousand, two hundred thirty four« ali »One, two, three, four«, odvisno od konteksta. V stavku »I have 1234 apples« bi se pretvorilo v »One thousand, two hundred thirty four«, v stavku »The child counted 1234« pa v »One, two, three, four«.
 
-Besede, ki jih ustvarite, se razlikujejo ne le glede na jezik, temveč tudi glede na lokalno različico jezika. Na primer, v ameriški angleščini je 120 "One hundred twenty", v britanski angleščini pa "One hundred and twenty", z uporabo "and" po stotici.
+Ustvarjene besede se razlikujejo ne le glede na jezik, temveč tudi glede na njegovo krajevno različico. V ameriški angleščini je na primer 120 »One hundred twenty«, v britanski angleščini pa »One hundred and twenty«, saj se za stoticami uporablja beseda »and«.
 
-✅ Nekateri drugi primeri, ki zahtevajo analizo besedila, vključujejo "in" kot okrajšavo za inch in "st" kot okrajšavo za saint ali street. Ali lahko pomislite na druge primere v vašem jeziku, kjer so besede dvoumne brez konteksta?
+✅ Med drugimi primeri, pri katerih je potrebna analiza besedila, sta »in« kot okrajšava za inch ter »st« kot okrajšava za saint in street. Se lahko spomnite še kakšnih besed v svojem jeziku, ki so brez konteksta dvoumne?
 
-Ko so besede definirane, se pošljejo v jezikovno analizo.
+Ko so besede določene, se pošljejo v jezikovno analizo.
 
 ### Jezikovna analiza
 
-Jezikovna analiza razčleni besede na foneme. Fonemi temeljijo ne le na uporabljenih črkah, temveč tudi na drugih črkah v besedi. Na primer, v angleščini je zvok 'a' v 'car' in 'care' različen. Angleški jezik ima 44 različnih fonemov za 26 črk v abecedi, nekateri pa so skupni različnim črkam, kot je isti fonem, ki se uporablja na začetku 'circle' in 'serpent'.
+Jezikovna analiza razčleni besede na foneme. Fonemi niso odvisni le od uporabljenih črk, temveč tudi od drugih črk v besedi. V angleščini se na primer glas »a« v besedah »car« in »care« razlikuje. Angleščina ima za 26 črk abecede 44 različnih fonemov; nekatere črke si delijo isti fonem, na primer na začetku besed »circle« in »serpent«.
 
-✅ Raziskujte: Kakšni so fonemi v vašem jeziku?
+✅ Malo raziščite: kateri fonemi se uporabljajo v vašem jeziku?
 
-Ko so besede pretvorjene v foneme, ti fonemi potrebujejo dodatne podatke za podporo intonaciji, prilagajanju tona ali trajanja glede na kontekst. En primer je v angleščini, kjer se zvišanje tona lahko uporabi za pretvorbo stavka v vprašanje; zvišan ton pri zadnji besedi nakazuje vprašanje.
+Ko so besede pretvorjene v foneme, je treba tem fonemom dodati podatke, ki omogočajo ustrezno intonacijo, torej prilagajanje tona ali trajanja glede na kontekst. V angleščini lahko na primer zvišanje višine glasu spremeni poved v vprašanje; višji ton pri zadnji besedi nakazuje vprašanje.
 
-Na primer - stavek "You have an apple" je trditev, da imate jabolko. Če se ton na koncu dvigne, poveča pri besedi apple, postane vprašanje "You have an apple?", ki sprašuje, ali imate jabolko. Jezikovna analiza mora uporabiti vprašaj na koncu, da se odloči za zvišanje tona.
+Na primer, poved »You have an apple« je trditev, da imate jabolko. Če se ton na koncu zviša, posebej pri besedi »apple«, postane vprašanje »You have an apple?«, s katerim sprašujemo, ali imate jabolko. Jezikovna analiza mora uporabiti vprašaj na koncu povedi, da se odloči za zvišanje tona.
 
-Ko so fonemi generirani, se pošljejo za generiranje zvočnega valovanja, da se ustvari zvočni izhod.
+Ko so fonemi ustvarjeni, jih je mogoče poslati v postopek ustvarjanja zvočnega valovanja, ki ustvari zvočni izhod.
 
-### Generiranje zvočnega valovanja
+### Ustvarjanje zvočnega valovanja
 
-Prvi elektronski sistemi za pretvorbo besedila v govor so uporabljali posamezne zvočne posnetke za vsak fonem, kar je vodilo do zelo monotonih, robotsko zvenečih glasov. Jezikovna analiza bi ustvarila foneme, ti bi se naložili iz baze podatkov zvokov in sestavili skupaj, da bi ustvarili zvok.
+Prvi elektronski sistemi za pretvorbo besedila v govor so uporabljali posamezne zvočne posnetke za vsak fonem, zato so bili glasovi zelo monotoni in robotski. Jezikovna analiza je ustvarila foneme, ki so se nato naložili iz zbirke zvokov in združili v zvok.
 
-✅ Raziskujte: Poiščite zvočne posnetke iz zgodnjih sistemov za sintezo govora. Primerjajte jih z modernimi sistemi za sintezo govora, kot jih uporabljajo pametni asistenti.
+✅ Malo raziščite: poiščite nekaj zvočnih posnetkov zgodnjih sistemov za sintezo govora. Primerjajte jih s sodobno sintezo govora, kakršna se uporablja v pametnih pomočnikih.
 
-Sodobnejše generiranje zvočnega valovanja uporablja modele strojnega učenja, zgrajene z globokim učenjem (zelo velike nevronske mreže, ki delujejo podobno kot nevroni v možganih), da ustvarijo bolj naravno zveneče glasove, ki so lahko nerazločljivi od človeških.
+Sodobnejše ustvarjanje zvočnega valovanja uporablja modele strojnega učenja, zgrajene z globokim učenjem (zelo velike nevronske mreže, ki delujejo podobno kot nevroni v možganih) za ustvarjanje bolj naravnih glasov, ki jih ni mogoče ločiti od človeških.
 
-> 💁 Nekateri od teh modelov strojnega učenja se lahko ponovno usposobijo z uporabo prenosa učenja, da zvenijo kot resnični ljudje. To pomeni, da uporaba glasu kot varnostnega sistema, kar banke vse bolj poskušajo, ni več dobra ideja, saj lahko kdorkoli z nekaj minutami posnetka vašega glasu posnema vas.
+> 💁 Nekatere od teh modelov strojnega učenja je mogoče s prenosnim učenjem ponovno učiti, da zvenijo kot resnični ljudje. Zato uporaba glasu kot varnostnega sistema, za kar si banke vse bolj prizadevajo, ni več dobra zamisel: vsakdo, ki ima nekajminutni posnetek vašega glasu, se lahko izdaja za vas.
 
-Ti veliki modeli strojnega učenja se usposabljajo za združitev vseh treh korakov v celovite sintetizatorje govora.
+Te velike modele strojnega učenja učijo združiti vse tri korake v celovite sisteme za sintezo govora.
 
 ## Nastavitev časovnika
 
-Za nastavitev časovnika mora vaša IoT naprava poklicati REST končno točko, ki ste jo ustvarili z uporabo strežniške kode, nato pa uporabiti pridobljeno število sekund za nastavitev časovnika.
+Za nastavitev časovnika mora naprava IoT poklicati končno točko REST, ki ste jo ustvarili z brezstrežniško kodo, nato pa dobljeno število sekund uporabiti za nastavitev časovnika.
 
-### Naloga - pokličite strežniško funkcijo za pridobitev časa časovnika
+### Naloga – pokličite brezstrežniško funkcijo, da pridobite časovnik
 
-Sledite ustreznemu vodniku za klic REST končne točke iz vaše IoT naprave in nastavite časovnik za zahtevani čas:
+Upoštevajte ustrezna navodila za klic končne točke REST iz naprave IoT in nastavitev časovnika na zahtevani čas:
 
-* [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Enočipni računalnik - Raspberry Pi/Virtualna IoT naprava](single-board-computer-set-timer.md)
+* [Arduino – Wio Terminal](wio-terminal-set-timer.md)
+* [Enoploščni računalnik – Raspberry Pi/navidezna naprava IoT](single-board-computer-set-timer.md)
 
 ## Pretvorba besedila v govor
 
-Ista storitev za govor, ki ste jo uporabili za pretvorbo govora v besedilo, se lahko uporabi za pretvorbo besedila nazaj v govor, ki se predvaja prek zvočnika na vaši IoT napravi. Besedilo za pretvorbo se pošlje storitvi za govor skupaj z vrsto zahtevanega zvoka (kot je vzorčna frekvenca), nato pa se vrnejo binarni podatki, ki vsebujejo zvok.
+Isto govorno storitev, ki ste jo uporabili za pretvorbo govora v besedilo, lahko uporabite za pretvorbo besedila nazaj v govor, ki ga lahko predvajate prek zvočnika naprave IoT. Besedilo, ki ga želite pretvoriti, se pošlje govorni storitvi skupaj z zahtevanimi zvočnimi nastavitvami (na primer frekvenco vzorčenja), storitev pa vrne binarne podatke z zvokom.
 
-Ko pošljete to zahtevo, jo pošljete z uporabo *Speech Synthesis Markup Language* (SSML), XML-jezikovne oznake za aplikacije za sintezo govora. Ta ne določa le besedila za pretvorbo, temveč tudi jezik besedila, glas za uporabo, in lahko celo določi hitrost, glasnost ter ton za nekatere ali vse besede v besedilu.
+Ko pošljete to zahtevo, jo pošljete v jeziku *Markup Language za sintezo govora* (SSML), označevalnem jeziku na osnovi XML za aplikacije za sintezo govora. Določa ne le besedilo, ki ga je treba pretvoriti, temveč tudi njegov jezik in glas, ki naj ga uporabi; za nekatere ali vse besede v besedilu lahko določa celo hitrost, glasnost in višino tona.
 
-Na primer, ta SSML definira zahtevo za pretvorbo besedila "Your 3 minute 5 second time has been set" v govor z uporabo britanskega angleškega glasu, imenovanega `en-GB-MiaNeural`.
+Ta SSML na primer določa zahtevo za pretvorbo besedila »Your 3 minute 5 second time has been set« v govor z uporabo britanskega angleškega glasu z imenom `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,31 +97,31 @@ Na primer, ta SSML definira zahtevo za pretvorbo besedila "Your 3 minute 5 secon
 </speak>
 ```
 
-> 💁 Večina sistemov za pretvorbo besedila v govor ima več glasov za različne jezike, z ustreznimi naglasi, kot je britanski angleški glas z angleškim naglasom in novozelandski angleški glas z novozelandskim naglasom.
+> 💁 Večina sistemov za pretvorbo besedila v govor ponuja več glasov za različne jezike in ustrezne naglase, na primer glas britanske angleščine z angleškim naglasom in glas novozelandske angleščine z novozelandskim naglasom.
 
-### Naloga - pretvorite besedilo v govor
+### Naloga – pretvorite besedilo v govor
 
-Sledite ustreznemu vodniku za pretvorbo besedila v govor z uporabo vaše IoT naprave:
+Upoštevajte ustrezna navodila za pretvorbo besedila v govor z napravo IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Enočipni računalnik - Raspberry Pi](pi-text-to-speech.md)
-* [Enočipni računalnik - Virtualna naprava](virtual-device-text-to-speech.md)
+* [Arduino – Wio Terminal](wio-terminal-text-to-speech.md)
+* [Enoploščni računalnik – Raspberry Pi](pi-text-to-speech.md)
+* [Enoploščni računalnik – navidezna naprava](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Izziv
 
-SSML omogoča spreminjanje načina izgovorjave besed, kot je dodajanje poudarka določenim besedam, dodajanje premorov ali spreminjanje tona. Preizkusite nekatere od teh možnosti, pošljite različne SSML iz vaše IoT naprave in primerjajte rezultate. Več o SSML, vključno s tem, kako spremeniti način izgovorjave besed, lahko preberete v [specifikaciji Speech Synthesis Markup Language (SSML) Version 1.1 od World Wide Web konzorcija](https://www.w3.org/TR/speech-synthesis11/).
+SSML omogoča spreminjanje načina izgovarjave besed, na primer poudarjanje določenih besed, dodajanje premorov ali spreminjanje višine tona. Preizkusite nekaj teh možnosti tako, da iz naprave IoT pošljete različne SSML in primerjate rezultate. Več o SSML, tudi o tem, kako spreminjati način izgovarjave besed, lahko preberete v specifikaciji [Markup Language za sintezo govora (SSML) različice 1.1 konzorcija World Wide Web](https://www.w3.org/TR/speech-synthesis11/).
 
 ## Kviz po predavanju
 
 [Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite več o sintezi govora na [strani o sintezi govora na Wikipediji](https://wikipedia.org/wiki/Speech_synthesis)
-* Preberite več o načinih, kako kriminalci uporabljajo sintezo govora za krajo, v [zgodbi o lažnih glasovih 'pomagajo kibernetskim kriminalcem ukrasti denar' na BBC novicah](https://www.bbc.com/news/technology-48908736)
-* Spoznajte več o tveganjih za glasovne igralce zaradi sintetiziranih različic njihovih glasov v [članku na Vice: 'Tožba TikToka poudarja, kako AI škodi glasovnim igralcem'](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Več o sintezi govora preberite na [strani o sintezi govora na Wikipediji](https://wikipedia.org/wiki/Speech_synthesis)
+* Več o tem, kako kriminalci uporabljajo sintezo govora za krajo, preberite v [članku BBC News o lažnih glasovih, ki kibernetskim kriminalcem »pomagajo krasti denar«](https://www.bbc.com/news/technology-48908736)
+* Več o tveganjih, ki jih sintetizirane različice njihovih glasov predstavljajo za glasovne igralce, izveste v [članku Vice o tem, kako ta tožba proti TikToku razkriva, da umetna inteligenca škoduje glasovnim igralcem](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Naloga
 
@@ -129,5 +129,7 @@ SSML omogoča spreminjanje načina izgovorjave besed, kot je dodajanje poudarka 
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
 # 翻譯語音 - Raspberry Pi
 
-在本課程的這部分，你將撰寫程式碼，使用翻譯服務來翻譯文字。
+在本部分課程中，你將編寫程式碼，使用翻譯服務翻譯文字。
 
 ## 使用翻譯服務將文字轉換為語音
 
-語音服務的 REST API 不支援直接翻譯，但你可以使用翻譯服務來翻譯由語音轉文字服務生成的文字，以及語音回應的文字。此服務提供 REST API，可用於翻譯文字。
+語音服務 REST API 不支援直接翻譯，因此你可以使用翻譯服務，翻譯語音轉文字服務產生的文字，以及語音回應的文字。此服務提供可用來翻譯文字的 REST API。
 
-### 任務 - 使用翻譯資源翻譯文字
+### 任務 - 使用翻譯工具資源翻譯文字
 
-1. 你的智慧計時器將設定兩種語言——用於訓練 LUIS 的伺服器語言（同時用於生成與使用者溝通的訊息），以及使用者所說的語言。更新 `language` 變數為使用者將使用的語言，並新增一個名為 `server_language` 的變數，用於設定訓練 LUIS 的語言：
+1. 你的智能計時器會設定兩種語言 - 用來訓練 LUIS 的伺服器語言 (同一種語言亦會用於編寫向使用者播報的訊息)，以及使用者所說的語言。請更新 `language` 變數，使其代表使用者會說的語言，並新增一個名為 `server_language` 的變數，以代表用來訓練 LUIS 的語言：
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    將 `<user language>` 替換為你將使用的語言的地區名稱，例如法語的 `fr-FR` 或粵語的 `zn-HK`。
+    將 `<user language>` 替換為你將會說的語言的地區設定名稱，例如 `fr-FR` 代表法語，或 `zn-HK` 代表廣東話。
 
-    將 `<server language>` 替換為用於訓練 LUIS 的語言的地區名稱。
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    你可以在 [Microsoft Docs 的語言和語音支援文件](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) 中找到支援的語言及其地區名稱列表。
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 如果你不會說多種語言，可以使用像 [Bing 翻譯](https://www.bing.com/translator) 或 [Google 翻譯](https://translate.google.com) 的服務，將你的首選語言翻譯成其他語言。這些服務還可以播放翻譯後的文字音頻。
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > 例如，如果你用英文訓練 LUIS，但希望使用法語作為使用者語言，你可以使用 Bing 翻譯將像 "設置一個 2 分 27 秒的計時器" 這樣的句子從英文翻譯成法語，然後使用 **聆聽翻譯** 按鈕將翻譯語音說入麥克風。
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing 翻譯中的聆聽翻譯按鈕](../../../../../translated_images/zh-MO/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/zh-MO/bing-translate.348aa796d6efe2a9.webp)
 
-1. 在 `speech_api_key` 下新增翻譯 API 金鑰：
+1. 在 `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    將 `<key>` 替換為你的翻譯服務資源的 API 金鑰。
+    替換為 `<key>` 你的翻譯工具服務資源的 API 金鑰。
 
-1. 在 `say` 函數上方，定義一個 `translate_text` 函數，用於將文字從伺服器語言翻譯成使用者語言：
+1. 在 `say` 函式上方，定義一個 `translate_text` 函式，將文字從伺服器語言翻譯為使用者語言：
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    此函數接收來源語言和目標語言——你的應用程式需要在辨識語音時將使用者語言轉換為伺服器語言，並在提供語音回饋時將伺服器語言轉換為使用者語言。
+    此函式會接收來源和目標語言 - 你的應用程式在辨識語音時，需要將文字由使用者語言轉換為伺服器語言；提供語音回饋時，則需要由伺服器語言轉換為使用者語言。
 
-1. 在此函數內，定義 REST API 呼叫的 URL 和標頭：
+1. 在此函式中，定義 REST API 呼叫的 URL 和標頭：
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@
     }
     ```
 
-    此 API 的 URL 不特定於位置，而是將位置作為標頭傳遞。API 金鑰直接使用，因此不像語音服務那樣需要從令牌發行 API 獲取存取令牌。
+    此 API 的 URL 不會因位置而異，位置會透過標頭傳入。API 金鑰會直接使用，因此與語音服務不同，無需從權杖簽發 API 取得存取權杖。
 
-1. 在此下方定義呼叫的參數和主體：
+1. 在下方定義呼叫的參數和主體：
 
     ```python
     params = {
@@ -70,17 +70,17 @@
     }]
     ```
 
-    `params` 定義了 API 呼叫的參數，傳遞來源語言和目標語言。此呼叫將把 `from` 語言的文字翻譯成 `to` 語言。
+    「 `params` 」會定義要傳遞至 API 呼叫的參數，並傳入來源和目標語言。此呼叫會將 `from` 語言的文字翻譯成 `to` 語言。
 
-    `body` 包含要翻譯的文字。這是一個陣列，因為同一次呼叫可以翻譯多段文字。
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. 呼叫 REST API 並獲取回應：
+1. 呼叫 REST API 並取得回應：
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    回應是一個 JSON 陣列，其中包含一個項目，該項目包含翻譯結果。此項目有一個陣列，包含所有在主體中傳遞的項目的翻譯。
+    傳回的回應是 JSON 陣列，其中有一個項目包含翻譯結果。此項目有一個陣列，包含主體中所有項目的翻譯結果。
 
     ```json
     [
@@ -95,13 +95,13 @@
     ]
     ```
 
-1. 從陣列的第一個項目中返回第一個翻譯的 `test` 屬性：
+1. 傳回陣列中第一個項目的第一個翻譯結果的 `test` 屬性：
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. 更新 `while True` 迴圈，將從 `convert_speech_to_text` 呼叫中獲得的文字從使用者語言翻譯成伺服器語言：
+1. 更新 `while True` 迴圈，將呼叫傳入的文字由使用者語言翻譯成 `convert_speech_to_text` 伺服器語言：
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@
         device_client.send_message(message)
     ```
 
-    此程式碼還會將原始文字和翻譯文字打印到控制台。
+    此程式碼亦會在主控台列印原文和譯文。
 
-1. 更新 `say` 函數，將要說的文字從伺服器語言翻譯成使用者語言：
+1. 更新 `say` 函式，將要播報的文字由伺服器語言翻譯成使用者語言：
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@
         play_speech(speech)
     ```
 
-    此程式碼還會將原始文字和翻譯文字打印到控制台。
+    此程式碼亦會在主控台列印原文和譯文。
 
-1. 執行你的程式碼。確保你的函數應用程式正在運行，並以使用者語言請求計時器，可以自己說該語言，或者使用翻譯應用程式。
+1. 執行你的程式碼。確保你的函式應用程式正在執行，然後用使用者語言要求設定計時器；你可以親自說出該語言，或使用翻譯應用程式。
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 由於不同語言表達方式的差異，你可能會得到與你提供給 LUIS 的範例稍有不同的翻譯。如果是這種情況，請向 LUIS 添加更多範例，重新訓練並重新發布模型。
+    > 💁 由於不同語言的表達方式各異，你可能會得到與提供給 LUIS 的範例略有不同的翻譯。如果出現這種情況，請在 LUIS 加入更多範例、重新訓練，然後重新發佈模型。
 
-> 💁 你可以在 [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) 資料夾中找到此程式碼。
+> 💁 你可以在 [程式碼/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) 資料夾中找到此程式碼。
 
-😀 你的多語言計時器程式成功了！
+😀 你的多語言計時器程式運作成功!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

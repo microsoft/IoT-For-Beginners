@@ -1,81 +1,81 @@
-# Measure soil moisture - Wio Terminal
+# Check how wet soil dey - Wio Terminal
 
-For dis part of di lesson, you go add one capacitive soil moisture sensor to your Wio Terminal, and read di values wey e dey give.
+For dis part of di lesson, you go add capacitive soil moisture sensor to your Wio Terminal, then read di values wey e dey give.
 
 ## Hardware
 
-Di Wio Terminal go need one capacitive soil moisture sensor.
+Wio Terminal need capacitive soil moisture sensor.
 
-Di sensor wey you go use na [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), e dey measure soil moisture by detecting di capacitance of di soil, one property wey dey change as di soil moisture dey change. As di soil moisture dey increase, di voltage go dey reduce.
+Di sensor wey you go use na [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), wey dey measure how wet soil be by detecting di soil capacitance, wey be property wey dey change as soil moisture change. As soil moisture increase, di voltage dey decrease.
 
-Dis sensor na analog sensor, e go connect to di analog pins for di Wio Terminal, using di onboard ADC to create value from 0-1,023.
+Dis na analog sensor, so you go connect am to analog pins for Wio Terminal, wey go use onboard ADC to create value from 0-1,023.
 
 ### Connect di soil moisture sensor
 
-Di Grove soil moisture sensor fit connect to di Wio Terminal configurable analog/digital port.
+You fit connect Grove soil moisture sensor to Wio Terminal configurable analog/digital port.
 
 #### Task - connect di soil moisture sensor
 
 Connect di soil moisture sensor.
 
-![A grove soil moisture sensor](../../../../../translated_images/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78be5cc5a07839385fd6718857f31b5bf5ad3d0c73c83b2f0ef.pcm.png)
+![One Grove soil moisture sensor](../../../../../translated_images/pcm/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Put one end of Grove cable inside di socket for di soil moisture sensor. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di soil moisture sensor. E go enter only one way.
 
-1. Make sure say di Wio Terminal no dey connect to your computer or any power supply, then connect di other end of di Grove cable to di right-hand side Grove socket for di Wio Terminal as you dey look di screen. Dis socket na di one wey far pass di power button.
+1. As Wio Terminal no dey connected to your computer or any oda power supply, connect di oda end of Grove cable to di Grove socket for di right-hand side of Wio Terminal as you dey look di screen. Na di socket wey far pass from di power button.
 
-![Di grove soil moisture sensor connected to di right hand socket](../../../../../translated_images/pcm/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Di Grove soil moisture sensor wey dem connect to di socket for right side](../../../../../translated_images/pcm/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Put di soil moisture sensor inside soil. E get one 'highest position line' - one white line wey dey across di sensor. Put di sensor reach di line but no pass am.
+1. Put di soil moisture sensor inside soil. E get one 'highest position line' - white line across di sensor. Put di sensor reach dis line, but no pass am.
 
-![Di grove soil moisture sensor inside soil](../../../../../translated_images/pcm/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Di Grove soil moisture sensor inside soil](../../../../../translated_images/pcm/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Now you fit connect di Wio Terminal to your computer.
+1. You fit connect Wio Terminal to your computer now.
 
 ## Program di soil moisture sensor
 
-Di Wio Terminal don ready to program make e use di soil moisture sensor wey you don attach.
+You fit program Wio Terminal now make e use di soil moisture sensor wey you don connect.
 
 ### Task - program di soil moisture sensor
 
 Program di device.
 
-1. Create one new Wio Terminal project using PlatformIO. Call di project `soil-moisture-sensor`. Add code for di `setup` function to configure di serial port.
+1. Create brand new Wio Terminal project wit PlatformIO. Call dis project `soil-moisture-sensor`. Add code inside di `setup` function to set up di serial port.
 
     > ⚠️ You fit check [di instructions for how to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Dis sensor no get library, so you fit read from di analog pin using di Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) function wey dey built-in. Start by configuring di analog pin for input so values fit dey read from am by adding dis code to di `setup` function.
+1. No library dey for dis sensor, so you fit read from di analog pin wit di built-in Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) function. First, set di analog pin as input so e fit read values from am by adding dis to di `setup` function.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Dis one go set di `A0` pin, di combined analog/digital pin, as input pin wey voltage fit dey read from.
+    Dis one set di `A0` pin, wey be di combined analog/digital pin, as input pin wey fit read voltage.
 
-1. Add dis code to di `loop` function to read di voltage from di pin:
+1. Add dis to di `loop` function to read di voltage from dis pin:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. After dis code, add dis code to print di value to di serial port:
+1. Under dis code, add dis code to print di value to di serial port:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Finally, add delay for di end wey go last 10 seconds:
+1. Finally, add delay of 10 seconds for di end:
 
     ```cpp
     delay(10000);
     ```
 
-1. Build and upload di code to di Wio Terminal.
+1. Build di code and upload am to Wio Terminal.
 
     > ⚠️ You fit check [di instructions for how to create PlatformIO project for project 1, lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Once you don upload am, you fit monitor di soil moisture using di serial monitor. Add small water to di soil, or commot di sensor from di soil, and see how di value go change.
+1. After you upload am, you fit monitor di soil moisture wit di serial monitor. Add small water to di soil, or remove di sensor from di soil, and check how di value dey change.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,15 +96,15 @@ Program di device.
     Soil Moisture: 391
     ```
 
-    For di example output wey dey above, you go see how di voltage dey drop as you dey add water.
+    For di example output above, you fit see say di voltage dey drop as dem dey add water.
 
-> 💁 You fit find dis code for di [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) folder.
+> 💁 You fit find dis code inside di [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) folder.
 
 😀 Your soil moisture sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

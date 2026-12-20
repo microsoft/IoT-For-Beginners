@@ -1,32 +1,32 @@
-# Tetapkan Pemasa - Perkakasan IoT Maya dan Raspberry Pi
+# Tetapkan pemasa - Perkakasan IoT Maya dan Raspberry Pi
 
-Dalam bahagian pelajaran ini, anda akan memanggil kod tanpa pelayan anda untuk memahami ucapan, dan menetapkan pemasa pada peranti IoT maya atau Raspberry Pi berdasarkan hasilnya.
+Dalam bahagian pelajaran ini, anda akan memanggil kod tanpa pelayan anda untuk memahami pertuturan dan menetapkan pemasa pada peranti IoT maya atau Raspberry Pi anda berdasarkan hasilnya.
 
-## Tetapkan Pemasa
+## Tetapkan pemasa
 
-Teks yang diterima daripada panggilan ucapan ke teks perlu dihantar ke kod tanpa pelayan anda untuk diproses oleh LUIS, dan mendapatkan kembali bilangan saat untuk pemasa. Bilangan saat ini boleh digunakan untuk menetapkan pemasa.
+Teks yang diperoleh daripada panggilan pertuturan-ke-teks perlu dihantar kepada kod tanpa pelayan anda untuk diproses oleh LUIS, bagi mendapatkan bilangan saat untuk pemasa. Bilangan saat ini boleh digunakan untuk menetapkan pemasa.
 
-Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini memerlukan masa kelewatan dan fungsi, dan selepas masa kelewatan, fungsi tersebut akan dilaksanakan.
+Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer` kelas. Kelas ini menerima masa lengah dan fungsi, dan selepas masa lengah itu, fungsi tersebut dilaksanakan.
 
-### Tugasan - hantar teks ke fungsi tanpa pelayan
+### Tugas - hantar teks kepada fungsi tanpa pelayan
 
-1. Buka projek `smart-timer` dalam VS Code, dan pastikan persekitaran maya dimuatkan dalam terminal jika anda menggunakan peranti IoT maya.
+1. Buka `smart-timer` projek dalam VS Code, dan pastikan persekitaran maya dimuatkan dalam terminal jika anda menggunakan peranti IoT maya.
 
-1. Di atas fungsi `process_text`, isytiharkan fungsi bernama `get_timer_time` untuk memanggil titik akhir REST yang anda cipta:
+1. Di atas `process_text` fungsi, isytiharkan fungsi bernama `get_timer_time` untuk memanggil titik akhir REST yang anda cipta:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Tambahkan kod berikut ke fungsi ini untuk menentukan URL yang akan dipanggil:
+1. Tambahkan kod berikut pada fungsi ini untuk mentakrifkan URL yang akan dipanggil:
 
     ```python
     url = '<URL>'
     ```
 
-    Gantikan `<URL>` dengan URL titik akhir REST anda yang dibina dalam pelajaran sebelumnya, sama ada pada komputer anda atau di awan.
+    Gantikan `<URL>` dengan URL titik akhir REST yang anda bina dalam pelajaran lepas, sama ada pada komputer anda atau dalam awan.
 
-1. Tambahkan kod berikut untuk menetapkan teks sebagai sifat yang dihantar sebagai JSON kepada panggilan:
+1. Tambahkan kod berikut untuk menetapkan teks sebagai sifat yang dihantar sebagai JSON kepada panggilan tersebut:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
     response = requests.post(url, json=body)
     ```
 
-1. Di bawah ini, ambil `seconds` daripada payload respons, dan kembalikan 0 jika panggilan gagal:
+1. Di bawah ini, dapatkan `seconds` daripada muatan respons, dengan memulangkan 0 jika panggilan gagal:
 
     ```python
     if response.status_code != 200:
@@ -46,9 +46,9 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
     return payload['seconds']
     ```
 
-    Panggilan HTTP yang berjaya mengembalikan kod status dalam julat 200, dan kod tanpa pelayan anda mengembalikan 200 jika teks diproses dan dikenali sebagai niat menetapkan pemasa.
+    Panggilan HTTP yang berjaya memulangkan kod status dalam julat 200, dan kod tanpa pelayan anda memulangkan 200 jika teks diproses dan dikenal pasti sebagai niat menetapkan pemasa.
 
-### Tugasan - tetapkan pemasa pada thread latar belakang
+### Tugas - tetapkan pemasa pada urutan latar belakang
 
 1. Tambahkan pernyataan import berikut di bahagian atas fail untuk mengimport pustaka threading Python:
 
@@ -56,7 +56,7 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
     import threading
     ```
 
-1. Di atas fungsi `process_text`, tambahkan fungsi untuk menyampaikan respons. Buat masa ini, fungsi ini hanya akan menulis ke konsol, tetapi nanti dalam pelajaran ini ia akan menyampaikan teks.
+1. Di atas `process_text` fungsi, tambahkan fungsi untuk menyebut respons. Buat masa ini, fungsi ini hanya akan menulis ke konsol, tetapi kemudian dalam pelajaran ini fungsi ini akan menyebut teks tersebut.
 
     ```python
     def say(text):
@@ -76,9 +76,9 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
         say(announcement)
     ```
 
-    Fungsi ini mengambil bilangan minit dan saat untuk pemasa, dan membina ayat untuk mengatakan bahawa pemasa telah selesai. Ia akan memeriksa bilangan minit dan saat, dan hanya memasukkan setiap unit masa jika ia mempunyai nilai. Sebagai contoh, jika bilangan minit adalah 0, maka hanya saat yang dimasukkan dalam mesej. Ayat ini kemudian dihantar ke fungsi `say`.
+    Fungsi ini menerima bilangan minit dan saat bagi pemasa, lalu membina ayat untuk menyatakan bahawa pemasa telah selesai. Fungsi ini akan memeriksa bilangan minit dan saat, dan hanya memasukkan setiap unit masa jika nilainya ada. Contohnya, jika bilangan minit ialah 0, hanya saat yang akan disertakan dalam mesej. Ayat ini kemudiannya dihantar kepada `say` fungsi.
 
-1. Di bawah ini, tambahkan fungsi `create_timer` berikut untuk mencipta pemasa:
+1. Di bawah ini, tambahkan `create_timer` fungsi untuk mencipta pemasa:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Fungsi ini mengambil jumlah bilangan saat untuk pemasa yang akan dihantar dalam arahan, dan menukarkannya kepada minit dan saat. Ia kemudian mencipta dan memulakan objek pemasa menggunakan jumlah bilangan saat, menghantar fungsi `announce_timer` dan senarai yang mengandungi minit dan saat. Apabila pemasa tamat, ia akan memanggil fungsi `announce_timer`, dan menghantar kandungan senarai ini sebagai parameter - jadi item pertama dalam senarai dihantar sebagai parameter `minutes`, dan item kedua sebagai parameter `seconds`.
+    Fungsi ini menerima jumlah saat bagi pemasa yang akan dihantar dalam arahan, kemudian menukarkannya kepada minit dan saat. Selepas itu, fungsi ini mencipta dan memulakan objek pemasa menggunakan jumlah saat, dengan menghantar `announce_timer` fungsi dan senarai yang mengandungi minit dan saat. Apabila pemasa tamat, fungsi itu akan memanggil `announce_timer` fungsi, dan menghantar kandungan senarai ini sebagai parameter - jadi item pertama dalam senarai dihantar sebagai parameter `minutes` parameter, dan item kedua sebagai `seconds` parameter.
 
-1. Pada akhir fungsi `create_timer`, tambahkan beberapa kod untuk membina mesej yang akan disampaikan kepada pengguna untuk mengumumkan bahawa pemasa sedang dimulakan:
+1. Pada penghujung `create_timer` fungsi, tambahkan kod untuk membina mesej yang akan disebut kepada pengguna bagi memaklumkan bahawa pemasa sedang bermula:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
     say(announcement)
     ```
 
-    Sekali lagi, ini hanya memasukkan unit masa yang mempunyai nilai. Ayat ini kemudian dihantar ke fungsi `say`.
+    Sekali lagi, ini hanya memasukkan unit masa yang mempunyai nilai. Ayat ini kemudiannya dihantar kepada `say` fungsi.
 
-1. Tambahkan yang berikut pada akhir fungsi `process_text` untuk mendapatkan masa untuk pemasa daripada teks, kemudian cipta pemasa:
+1. Tambahkan yang berikut pada penghujung `process_text` fungsi untuk mendapatkan masa pemasa daripada teks, kemudian mencipta pemasa:
 
     ```python
     seconds = get_timer_time(text)
@@ -112,7 +112,7 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
 
     Pemasa hanya dicipta jika bilangan saat lebih besar daripada 0.
 
-1. Jalankan aplikasi, dan pastikan aplikasi fungsi juga berjalan. Tetapkan beberapa pemasa, dan output akan menunjukkan pemasa sedang ditetapkan, dan kemudian akan menunjukkan apabila ia tamat:
+1. Jalankan aplikasi dan pastikan aplikasi fungsi turut berjalan. Tetapkan beberapa pemasa, dan output akan menunjukkan pemasa sedang ditetapkan, kemudian menunjukkan apabila pemasa tamat:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Pemasa boleh ditetapkan menggunakan kelas Python `threading.Timer`. Kelas ini me
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) atau [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Anda boleh mendapatkan kod ini dalam [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) atau [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) folder.
 
 😀 Program pemasa anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

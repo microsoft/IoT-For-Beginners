@@ -1,121 +1,121 @@
-# Käivita oma puuviljatuvastaja servas
+# Käivita oma puuviljade tuvastaja servaseadmes
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-17.bc333c3c35ba8e42.webp)
+![Selle õppetunni ülevaade visandina](../../../../../translated_images/et/lesson-17.bc333c3c35ba8e42.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visandi autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsa pildil.
 
-See video annab ülevaate pildiklassifikaatorite käitamisest IoT-seadmetes, mis on selle õppetunni teema.
+See video annab ülevaate pildiklassifikaatorite käitamisest asjade interneti seadmetes. Seda teemat käsitletakse selles õppetunnis.
 
-[![Custom Vision AI Azure IoT Edge'il](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Custom Vision AI Azure IoT Edge'is](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Eelloengu viktoriin
+## Eeltest
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis kasutasid sa oma pildiklassifikaatorit, et tuvastada küpsed ja toored puuviljad, saates IoT-seadme kaameraga tehtud pilte interneti kaudu pilveteenusesse. Sellised päringud võtavad aega, maksavad raha ja sõltuvalt kasutatava pildimaterjali tüübist võivad tekitada privaatsusprobleeme.
+Eelmises õppetunnis kasutasid oma pildiklassifikaatorit küpsete ja toorete puuviljade eristamiseks, saates asjade interneti seadme kaameraga jäädvustatud pildi interneti kaudu pilveteenusesse. Need päringud võtavad aega ja maksavad raha ning olenevalt kasutatavate pildiandmete tüübist võivad tekitada ka privaatsusega seotud probleeme.
 
-Selles õppetunnis õpid, kuidas käitada masinõppe (ML) mudeleid servas – IoT-seadmetes, mis töötavad sinu enda võrgus, mitte pilves. Sa õpid serva- ja pilvearvutuse eeliseid ja puudusi, kuidas oma AI-mudelit serva juurutada ning kuidas sellele IoT-seadmest ligi pääseda.
+Selles õppetunnis saad teada, kuidas käitada masinõppe (ML) mudeleid servas – sinu enda võrgus töötavates asjade interneti seadmetes, mitte pilves. Saad teada servaarvutuse eelised ja puudused pilvandmetöötlusega võrreldes, kuidas juurutada oma tehisintellekti mudel servas ning kuidas sellele asjade interneti seadmest juurde pääseda.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Serva-arvutus](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge seadme registreerimine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge seadme seadistamine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Mudeli eksportimine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konteineri ettevalmistamine juurutamiseks](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Konteineri juurutamine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [IoT Edge seadme kasutamine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Servaarvutus](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [IoT Edge'i seadme registreerimine](#register-an-iot-edge-device)
+* [IoT Edge'i seadme häälestamine](#set-up-an-iot-edge-device)
+* [Mudeli eksportimine](#export-your-model)
+* [Konteineri juurutamiseks ettevalmistamine](#prepare-your-container-for-deployment)
+* [Konteineri juurutamine](#deploy-your-container)
+* [IoT Edge'i seadme kasutamine](#use-your-iot-edge-device)
 
-## Serva-arvutus
+## Servaarvutus
 
-Serva-arvutus tähendab IoT-andmete töötlemist võimalikult lähedal andmete genereerimise kohale. Selle asemel, et andmeid pilves töödelda, viiakse töötlemine pilve serva – sinu sisemisse võrku.
+Servaarvutuse korral töötlevad arvutid asjade interneti andmeid võimalikult lähedal nende tekkekohale. Selle asemel et andmeid pilves töödelda, viiakse töötlemine pilve servale ehk sinu sisevõrku.
 
-![Arhitektuuri diagramm, mis näitab pilveteenuseid ja IoT-seadmeid kohalikus võrgus](../../../../../translated_images/et/cloud-without-edge.b4da641f6022c95e.webp)
+![Arhitektuuriskeem, millel on kujutatud pilves asuvad internetiteenused ja kohalikus võrgus asuvad asjade interneti seadmed](../../../../../translated_images/et/cloud-without-edge.b4da641f6022c95e.webp)
 
-Senistes õppetundides kogusid seadmed andmeid ja saatsid need pilve analüüsimiseks, kus käitati serverivabasid funktsioone või AI-mudeleid.
+Seni käsitletud õppetundides kogusid seadmed andmeid ja saatsid need pilve analüüsimiseks, kus käivitati serverita funktsioone või tehisintellekti mudeleid.
 
-![Arhitektuuri diagramm, mis näitab IoT-seadmeid kohalikus võrgus, mis ühenduvad servaseadmetega, ja need servaseadmed ühenduvad pilvega](../../../../../translated_images/et/cloud-with-edge.1e26462c62c126fe.webp)
+![Arhitektuuriskeem, millel on kujutatud kohalikus võrgus asuvad asjade interneti seadmed, mis on ühendatud servaseadmetega, ning nende servaseadmete ühendus pilvega](../../../../../translated_images/et/cloud-with-edge.1e26462c62c126fe.webp)
 
-Serva-arvutus tähendab, et osa pilveteenustest viiakse pilvest välja ja arvutitesse, mis töötavad samas võrgus kui IoT-seadmed, suheldes pilvega ainult vajadusel. Näiteks saab servaseadmetes käitada AI-mudeleid, et analüüsida puuviljade küpsust, ja saata pilve ainult analüüsitulemused, nagu küpsete ja toorete puuviljade arv.
+Servaarvutuse korral viiakse osa pilveteenuseid pilvest välja ja samas võrgus asuvatesse arvutitesse, kus töötavad asjade interneti seadmed. Pilvega suheldakse ainult vajaduse korral. Näiteks saad servaseadmetes käitada tehisintellekti mudeleid, et analüüsida puuviljade küpsust, ning saata pilve tagasi ainult analüüsitulemused, näiteks küpsete ja toorete puuviljade arvu.
 
-✅ Mõtle IoT-rakendustele, mida oled seni loonud. Millised osad neist võiksid olla serva viidud?
+✅ Mõtle seni loodud asjade interneti rakenduste peale. Millised nende osad võiks serva üle viia?
 
 ### Eelised
 
-Serva-arvutuse eelised on:
+Servaarvutuse eelised on järgmised:
 
-1. **Kiirus** – serva-arvutus sobib ajakriitiliste andmete jaoks, kuna toimingud tehakse samas võrgus kui seade, mitte interneti kaudu. See võimaldab suuremat kiirust, kuna sisemised võrgud võivad töötada oluliselt kiiremini kui internetiühendused, andmete liikudes palju lühemat vahemaad.
+1. **Kiirus** – servaarvutus sobib ideaalselt ajakriitiliste andmete jaoks, sest toimingud tehakse seadmega samas võrgus, selle asemel et saata päringuid interneti kaudu. See tagab suurema kiiruse, sest sisevõrgud võivad töötada internetiühendustest märksa kiiremini ja andmed läbivad palju lühema vahemaa.
 
-    > 💁 Kuigi internetiühendustes kasutatakse optilisi kaableid, mis võimaldavad andmetel liikuda valguse kiirusel, võib andmete liikumine pilveteenuse pakkujateni võtta aega. Näiteks kui sa saadad andmeid Euroopast USA pilveteenustesse, kulub vähemalt 28 ms, et andmed ületaksid Atlandi ookeani optilises kaablis, rääkimata ajast, mis kulub andmete saatmiseks kaablisse, elektriliste signaalide muundamiseks valgussignaalideks ja tagasi teisel pool, ning pilveteenuse pakkujani jõudmiseks.
+    > 💁 Ehkki internetiühendustes kasutatakse valguskaableid, mis võimaldavad andmetel liikuda valguse kiirusel, võib andmete jõudmine pilveteenuse pakkujateni teisel pool maailma võtta aega. Näiteks kui saadad andmeid Euroopast USA pilveteenustesse, kulub andmetel Atlandi ookeani ületamiseks valguskaablis vähemalt 28 ms. Seejuures ei arvestata aega, mis kulub andmete Atlandi-ülese kaablini jõudmiseks, elektrisignaalide valgussignaalideks muutmiseks ja teisel pool tagasi elektrisignaalideks teisendamiseks ning valguskaablist pilveteenuse pakkujani jõudmiseks.
 
-    Serva-arvutus nõuab ka vähem võrguühendust, vähendades riski, et andmed aeglustuvad internetiühenduse piiratud ribalaiuse tõttu.
+    Servaarvutus tekitab ka vähem võrguliiklust, vähendades riski, et andmed aeglustuvad internetiühenduse piiratud läbilaskevõime ummistumise tõttu.
 
-1. **Kaugjuurdepääs** – serva-arvutus töötab ka siis, kui ühenduvus on piiratud või puudub, või kui ühenduvus on liiga kallis pidevaks kasutamiseks. Näiteks humanitaarabi katastroofipiirkondades, kus infrastruktuur on piiratud, või arengumaades.
+1. **Kaugjuurdepääs** – servaarvutus töötab ka siis, kui ühendus on piiratud või puudub, või kui ühenduse pidev kasutamine on liiga kallis. Näiteks humanitaarkatastroofide piirkondades, kus taristu on piiratud, või arengumaades töötades.
 
-1. **Madalamad kulud** – andmete kogumine, salvestamine, analüüs ja toimingute käivitamine servaseadmes vähendab pilveteenuste kasutamist, mis võib vähendada IoT-rakenduse üldkulusid. Viimasel ajal on kasvanud serva-arvutuseks mõeldud seadmete, nagu AI kiirenduspaneelid (nt [Jetson Nano NVIDIA-lt](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)), populaarsus, mis suudavad käitada AI-töökoormusi GPU-põhise riistvaraga seadmetes, mis maksavad alla 100 USA dollari.
+1. **Väiksemad kulud** – andmete kogumine, salvestamine ja analüüsimine ning toimingute käivitamine servaseadmes vähendab pilveteenuste kasutamist, mis võib vähendada asjade interneti rakenduse kogukulu. Viimasel ajal on kasvanud servaarvutuseks mõeldud seadmete valik, näiteks tehisintellekti kiirendikaardid, nagu [NVIDIA Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), mis võimaldavad käitada GPU-põhiseid töökoormusi seadmetes, mis maksavad vähem kui USA$100.
 
-1. **Privaatsus ja turvalisus** – serva-arvutusega jäävad andmed sinu võrku ega laadi üles pilve. See on sageli eelistatud tundliku ja isiklikult tuvastatava teabe puhul, eriti kuna andmeid ei pea pärast analüüsi salvestama, mis vähendab oluliselt andmelekkete riski. Näited hõlmavad meditsiinilisi andmeid ja turvakaamerate salvestusi.
+1. **Privaatsus ja turvalisus** – servaarvutuse korral jäävad andmed sinu võrku ja neid ei laadita pilve üles. See on sageli eelistatud tundlike ja isikut tuvastada võimaldavate andmete puhul, eriti kuna andmeid pole pärast analüüsimist vaja säilitada, mis vähendab märkimisväärselt andmelekkimise riski. Sellised andmed on näiteks meditsiiniandmed ja turvakaamerate salvestised.
 
-1. **Ebaturvaliste seadmete haldamine** – kui sul on seadmeid, millel on teadaolevad turvavead ja mida sa ei soovi otse võrku või internetti ühendada, siis saad need ühendada eraldi võrku, mis on ühendatud IoT Edge väravaseadmega. See servaseade võib seejärel olla ühendatud sinu laiemasse võrku või internetti ja hallata andmevooge edasi-tagasi.
+1. **Ebaturvaliste seadmete haldamine** – kui sul on teadaolevate turvaaukudega seadmeid, mida sa ei soovi otse oma võrgu või internetiga ühendada, saad need ühendada eraldi võrku, kus asub IoT Edge'i lüüsiseade. Sellel servaseadmel võib olla ühendus ka sinu laiema võrgu või internetiga ning see saab hallata andmevooge mõlemas suunas.
 
-1. **Toetus ühilduvatele seadmetele** – kui sul on seadmeid, mis ei saa IoT Hubiga ühenduda, näiteks seadmed, mis saavad ühenduda ainult HTTP-ühenduste kaudu või seadmed, millel on ainult Bluetooth-ühendus, saad kasutada IoT Edge seadet väravaseadmena, mis edastab sõnumeid IoT Hubi.
+1. **Tugi ühildumatutele seadmetele** – kui sul on seadmeid, mis ei saa IoT Hubiga ühendust luua, näiteks seadmeid, mis saavad ühenduda ainult HTTP kaudu, või seadmeid, mille ühendamiseks on ainult Bluetooth, saad kasutada lüüsiseadmena IoT Edge'i seadet, mis edastab sõnumeid IoT Hubile.
 
-✅ Tee uurimistööd: Millised muud eelised võivad serva-arvutusel olla?
+✅ Uuri lähemalt: milliseid muid eeliseid võib servaarvutus pakkuda?
 
 ### Puudused
 
-Serva-arvutusel on ka puudusi, kus pilv võib olla eelistatud valik:
+Servaarvutusel on ka puudusi, mille tõttu võib pilv olla eelistatum lahendus:
 
-1. **Mastaapsus ja paindlikkus** – pilvearvutus saab reaalajas kohanduda võrgu- ja andmevajadustega, lisades või vähendades servereid ja muid ressursse. Rohkem servaarvuteid lisamiseks tuleb seadmeid käsitsi lisada.
+1. **Mastaapsus ja paindlikkus** – pilvandmetöötlus saab võrgu- ja andmevajadustele reaalajas kohanduda, lisades või vähendades servereid ja muid ressursse. Servaarvutite lisamiseks tuleb käsitsi rohkem seadmeid lisada.
 
-1. **Usaldusväärsus ja vastupidavus** – pilvearvutus pakub mitut serverit sageli mitmes asukohas, et tagada varundamine ja katastroofide taastamine. Sama taseme varundamise saavutamiseks servas on vaja suuri investeeringuid ja palju konfiguratsioonitööd.
+1. **Töökindlus ja vastupidavus** – pilvandmetöötlus pakub koondamise ja avariitaaste tagamiseks sageli mitut serverit eri asukohtades. Servas samaväärse koondamise saavutamine nõuab suuri investeeringuid ja palju seadistustööd.
 
-1. **Hooldus** – pilveteenuse pakkujad pakuvad süsteemi hooldust ja uuendusi.
+1. **Hooldus** – pilveteenuse pakkujad hooldavad ja uuendavad süsteeme.
 
-✅ Tee uurimistööd: Millised muud puudused võivad serva-arvutusel olla?
+✅ Uuri lähemalt: milliseid muid puudusi võib servaarvutus kaasa tuua?
 
-Puudused on tegelikult pilve kasutamise eeliste vastandid – sa pead ise neid seadmeid ehitama ja haldama, selle asemel et tugineda pilveteenuse pakkujate ekspertteadmistele ja mastaapsusele.
+Puudused on tegelikult pilve kasutamise eeliste vastandid: pead need seadmed ise looma ja haldama, selle asemel et toetuda pilveteenuse pakkujate teadmistele ja mastaabieelistele.
 
-Mõned riskid on serva-arvutuse olemuse tõttu leevendatud. Näiteks kui sul on servaseade, mis töötab tehases ja kogub andmeid masinatelt, ei pea sa mõtlema mõnele katastroofide taastamise stsenaariumile. Kui tehasele kaob vool, siis ei vaja sa varundusseadet, kuna masinad, mis genereerivad andmeid, mida servaseade töötleb, jäävad samuti vooluta.
+Servaarvutuse olemus aitab mõningaid riske maandada. Näiteks kui tehases andmeid koguv servaseade hangib neid masinatelt, pole vaja mõelda mõnele avariitaaste stsenaariumile. Kui tehases kaob elekter, pole varuserga servaseadet vaja, sest ka seadmed, mis tekitavad servaseadme töödeldavaid andmeid, jäävad vooluta.
 
-IoT-süsteemide puhul soovid sageli kasutada pilve- ja serva-arvutuse kombinatsiooni, kasutades iga teenust vastavalt süsteemi, klientide ja hooldajate vajadustele.
+Asjade interneti süsteemides soovid sageli kasutada pilve- ja servaarvutust koos, rakendades kumbagi vastavalt süsteemi, selle klientide ja hooldajate vajadustele.
 
 ## Azure IoT Edge
 
-![Azure IoT Edge logo](../../../../../translated_images/et/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Azure IoT Edge'i logo](../../../../../translated_images/et/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge on teenus, mis aitab sul viia töökoormused pilvest serva. Sa seadistad seadme servaseadmeks ja pilvest saad sellele servaseadmele koodi juurutada. See võimaldab sul kombineerida pilve ja serva võimalusi.
+Azure IoT Edge on teenus, mis aitab töökoormusi pilvest serva viia. Seadistad ühe seadme servaseadmeks ja saad pilvest sellele koodi juurutada. Nii saad ühendada pilve ja serva võimalused.
 
-> 🎓 *Töökoormused* on termin, mis viitab igale teenusele, mis teeb mingit tööd, näiteks AI-mudelid, rakendused või serverivabad funktsioonid.
+> 🎓 *Töökoormus* on mis tahes tööd tegeva teenuse nimetus, näiteks tehisintellekti mudelid, rakendused või serverita funktsioonid.
 
-Näiteks saad treenida pildiklassifikaatori pilves ja seejärel juurutada selle servaseadmesse pilve kaudu. Sinu IoT-seade saadab seejärel pilte servaseadmele klassifitseerimiseks, mitte interneti kaudu. Kui vajad mudeli uut iteratsiooni, saad selle pilves treenida ja kasutada IoT Edge'i, et mudel servaseadmes uuendada.
+Näiteks saad treenida pilves pildiklassifikaatori ja juurutada selle seejärel pilvest servaseadmesse. Seejärel saadab asjade interneti seade pildid klassifitseerimiseks servaseadmesse, selle asemel et need interneti kaudu saata. Kui pead juurutama mudeli uue versiooni, saad selle pilves treenida ja kasutada IoT Edge'i mudeli servaseadmes uue versiooniga värskendamiseks.
 
-> 🎓 Tarkvara, mis IoT Edge'ile juurutatakse, nimetatakse *mooduliteks*. Vaikimisi käitab IoT Edge mooduleid, mis suhtlevad IoT Hubiga, nagu `edgeAgent` ja `edgeHub` moodulid. Kui sa juurutad pildiklassifikaatori, juurutatakse see täiendava moodulina.
+> 🎓 IoT Edge'i juurutatud tarkvara nimetatakse *mooduliteks*. Vaikimisi käitab IoT Edge mooduleid, mis suhtlevad IoT Hubiga, näiteks `edgeAgent` ja `edgeHub` mooduleid. Pildiklassifikaatori juurutamisel juurutatakse see lisamoodulina.
 
-IoT Edge on IoT Hubi sisse ehitatud, nii et saad servaseadmeid hallata sama teenusega, mida kasutaksid IoT-seadmete haldamiseks, sama turvalisuse tasemega.
+IoT Edge on IoT Hubi sisse ehitatud, seega saad servaseadmeid hallata sama teenusega, mida kasutad asjade interneti seadmete haldamiseks, ja sama turbetasemega.
 
-IoT Edge käitab koodi *konteineritest* – iseseisvatest rakendustest, mis töötavad eraldatult ülejäänud rakendustest sinu arvutis. Kui sa käitad konteinerit, toimib see nagu eraldi arvuti sinu arvutis, oma tarkvara, teenuste ja rakendustega. Enamasti ei saa konteinerid sinu arvutis midagi juurde pääseda, kui sa ei otsusta jagada näiteks kausta konteineriga. Konteiner avab teenused avatud pordi kaudu, millele saab ligi pääseda või võrku avada.
+IoT Edge käitab koodi *konteinerites* – need on eraldatult töötavad iseseisvad rakendused, mis on sinu arvuti ülejäänud rakendustest isoleeritud. Konteiner käitub nagu eraldi arvuti sinu arvuti sees ning sellel on oma tarkvara, teenused ja rakendused. Enamasti ei pääse konteiner ligi millelegi sinu arvutis, kui sa just ei jaga sellega näiteks mõnda kausta. Seejärel pakub konteiner teenuseid avatud pordi kaudu, millega saad ühenduse luua või mille saad oma võrku avada.
 
 ![Veebipäring suunatakse konteinerisse](../../../../../translated_images/et/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Näiteks saad konteineris käitada veebisaiti, mis töötab pordil 80, vaikimisi HTTP-port, ja seejärel avada selle oma arvutis samuti pordil 80.
+Näiteks võib konteineris töötada veebisait pordil 80, mis on HTTP vaikeport. Seejärel saad selle oma arvutis samuti pordil 80 kättesaadavaks teha.
 
-✅ Tee uurimistööd: Loe konteinerite ja teenuste, nagu Docker või Moby, kohta.
+✅ Uuri lähemalt: loe konteinerite ning selliste teenuste nagu Docker või Moby kohta.
 
-Sa saad kasutada Custom Visioni, et alla laadida pildiklassifikaatoreid ja juurutada neid konteineritena, kas otse seadmesse või IoT Edge'i kaudu. Kui need töötavad konteineris, saab neile ligi pääseda sama REST API kaudu nagu pilveversioonile, kuid lõpp-punkt viitab servaseadmele, mis käitab konteinerit.
+Custom Visioni abil saad pildiklassifikaatorid alla laadida ja konteineritena juurutada, käivitades need otse seadmes või juurutades IoT Edge'i kaudu. Kui need töötavad konteineris, saad neile juurde pääseda sama REST API abil nagu pilveversioonile, kuid lõpp-punkt osutab konteinerit käitavale servaseadmele.
 
-## IoT Edge seadme registreerimine
+## IoT Edge'i seadme registreerimine
 
-IoT Edge seadme kasutamiseks tuleb see IoT Hubis registreerida.
+IoT Edge'i seadme kasutamiseks tuleb see IoT Hubis registreerida.
 
-### Ülesanne – IoT Edge seadme registreerimine
+### Ülesanne – IoT Edge'i seadme registreerimine
 
-1. Loo IoT Hub ressursigrupis `fruit-quality-detector`. Anna sellele unikaalne nimi, mis põhineb `fruit-quality-detector`-il.
+1. Loo IoT Hub `fruit-quality-detector` ressursirühmas. Pane sellele kordumatu nimi, mis põhineb `fruit-quality-detector`.
 
-1. Registreeri IoT Edge seade nimega `fruit-quality-detector-edge` oma IoT Hubis. Selleks kasutatav käsk on sarnane käsuga, mida kasutati mitte-servaseadme registreerimiseks, välja arvatud `--edge-enabled` lipu lisamine.
+1. Registreeri IoT Hubis IoT Edge'i seade nimega `fruit-quality-detector-edge` Selleks kasutatav käsk sarnaneb tavalise, servaseadmeks mitteoleva seadme registreerimise käsuga, kuid lisad sellele lipu `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ IoT Edge seadme kasutamiseks tuleb see IoT Hubis registreerida.
 
     Asenda `<hub_name>` oma IoT Hubi nimega.
 
-1. Hangi oma seadme ühenduse string, kasutades järgmist käsku:
+1. Hangi järgmise käsuga oma seadme ühendusstring:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,87 +135,88 @@ IoT Edge seadme kasutamiseks tuleb see IoT Hubis registreerida.
 
     Asenda `<hub_name>` oma IoT Hubi nimega.
 
-    Kopeeri ühenduse string, mis kuvatakse väljundis.
+    Take a copy of the connection string that is shown in the output.
 
-## IoT Edge seadme seadistamine
+## IoT Edge'i seadme häälestamine
 
-Kui oled servaseadme registreerimise oma IoT Hubis loonud, saad servaseadme seadistada.
+Kui oled loonud IoT Hubis servaseadme registreeringu, saad servaseadme häälestada.
 
-### Ülesanne – IoT Edge Runtime'i installimine ja käivitamine
+### Ülesanne – IoT Edge'i käituskeskkonna installimine ja käivitamine
 
-**IoT Edge Runtime käitab ainult Linuxi konteinerid.** Seda saab käitada Linuxis või Windowsis, kasutades Linuxi virtuaalmasinaid.
+**IoT Edge'i käituskeskkond käitab ainult Linuxi konteinereid.** Seda saab käitada Linuxis või Windowsis Linuxi virtuaalmasinas.
 
-* Kui kasutad Raspberry Pi-d oma IoT-seadmena, siis see töötab toetatud Linuxi versiooniga ja saab hostida IoT Edge Runtime'i. Järgi [Azure IoT Edge'i installimise juhendit Linuxile Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), et installida IoT Edge ja seadistada ühenduse string.
+* Kui kasutad asjade interneti seadmena Raspberry Pi-d, töötab see Linuxi toetatud versiooniga ja suudab käitada IoT Edge'i käituskeskkonda. Järgi juhendit [Azure IoT Edge'i installimine Linuxi jaoks Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) IoT Edge'i installimiseks ja ühendusstringi määramiseks.
 
-    > 💁 Pea meeles, et Raspberry Pi OS on Debian Linuxi variant.
+    > 💁 Pea meeles, et Raspberry Pi OS on Debiani Linuxi variant.
 
-* Kui sa ei kasuta Raspberry Pi-d, kuid sul on Linuxi arvuti, saad käitada IoT Edge Runtime'i. Järgi [Azure IoT Edge'i installimise juhendit Linuxile Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn), et installida IoT Edge ja seadistada ühenduse string.
+* Kui sa ei kasuta Raspberry Pi-d, kuid sul on Linuxi arvuti, saad käitada IoT Edge'i käituskeskkonda. Järgi juhendit [Azure IoT Edge'i installimine Linuxi jaoks Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) IoT Edge'i installimiseks ja ühendusstringi määramiseks.
 
-* Kui kasutad Windowsi, saad IoT Edge Runtime'i installida Linuxi virtuaalmasinasse, järgides [IoT Edge'i mooduli juurutamise kiirjuhendi sektsiooni Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Peatu, kui jõuad sektsiooni *Mooduli juurutamine*.
+* Kui kasutad Windowsi, saad installida IoT Edge'i käituskeskkonna Linuxi virtuaalmasinasse, järgides juhendi [IoT Edge'i käituskeskkonna installimise ja käivitamise jaotist kiirjuhendis „Esimese IoT Edge'i mooduli juurutamine Windowsi seadmesse“ Microsofti dokumentatsioonis](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Võid lõpetada, kui jõuad jaotiseni *Mooduli juurutamine* .
 
-* Kui kasutad macOS-i, saad luua pilves virtuaalmasina (VM), mida kasutada oma IoT Edge seadmena. Need on arvutid, mida saad pilves luua ja interneti kaudu kasutada. Sa saad luua Linuxi VM-i, millel on IoT Edge installitud. Järgi [virtuaalmasina loomise juhendit, mis käitab IoT Edge'i](vm-iotedge.md), et saada juhiseid selle tegemiseks.
+* Kui kasutad macOS-i, saad luua pilves virtuaalmasina (VM-i) kasutamiseks IoT Edge'i seadmena. Need on arvutid, mille saad pilves luua ja millele interneti kaudu juurde pääseda. Saad luua Linuxi virtuaalmasina, kuhu on IoT Edge installitud. Järgi juhendit [IoT Edge'i käitava virtuaalmasina loomine](vm-iotedge.md) ja järgi selleks antud juhiseid.
 
 ## Mudeli eksportimine
 
-Et käitada klassifikaatorit servas, tuleb see Custom Visionist eksportida. Custom Vision suudab genereerida kahte tüüpi mudeleid – standardmudeleid ja kompaktmudeleid. Kompaktmudelid kasutavad erinevaid tehnikaid, et vähendada mudeli suurust, muutes selle piisavalt väikeseks, et seda saaks alla laadida ja IoT-seadmetes juurutada.
-Kui lõite pildiklassifikaatori, kasutasite *Toidu* domeeni, mis on mudeli versioon, mis on optimeeritud toidupiltide treenimiseks. Custom Visionis saate oma projekti domeeni muuta, kasutades oma treeningandmeid uue domeeniga uue mudeli treenimiseks. Kõik Custom Visioni toetatud domeenid on saadaval nii standard- kui ka kompaktversioonidena.
+Klassifikaatori servas käitamiseks tuleb see Custom Visionist eksportida. Custom Vision saab luua kahte tüüpi mudeleid: standardmudeleid ja kompaktmudeleid. Kompaktsed mudelid kasutavad mudeli suuruse vähendamiseks mitmesuguseid võtteid, et mudeli saaks piisavalt väikeseks, nii et seda saab asjade interneti seadmetesse alla laadida ja juurutada.
 
-### Ülesanne - treeni oma mudelit, kasutades Toidu (kompakt) domeeni
+Pildiklassifikaatori loomisel kasutasid *Food* domeeni ehk mudeliversiooni, mis on optimeeritud toidupiltide treenimiseks. Custom Visionis saad muuta oma projekti domeeni ja kasutada treeningandmeid uue domeeniga mudeli treenimiseks. Kõik Custom Visioni toetatud domeenid on saadaval standardsete ja kompaktsetena.
 
-1. Avage Custom Vision portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse, kui te pole seda juba avanud. Seejärel avage oma projekt `fruit-quality-detector`.
+### Ülesanne – treeni oma mudelit Foodi (kompaktses) domeenis
 
-1. Valige **Seaded** nupp (⚙ ikoon).
+1. Ava Custom Visioni portaal aadressil [CustomVision.ai](https://customvision.ai) ja logi sisse, kui portaal pole juba avatud. Seejärel ava oma `fruit-quality-detector` projekt.
 
-1. Valige *Domeenid* loendist *Toit (kompakt)*.
+1. Vali nupp **Settings** (sätted) (hammasrattaikoon)
 
-1. Veenduge, et jaotises *Ekspordi võimalused* oleks valitud *Põhiplatvormid (Tensorflow, CoreML, ONNX, ...)*.
+1. Loendist *Domains* vali *Food (compact)*
 
-1. Klõpsake Seadete lehe allosas **Salvesta muudatused**.
+1. Jaotises *Ekspordivõimalused*, veenduge, et *Põhiplatvormid (Tensorflow, CoreML, ONNX, ...)* oleks valitud.
 
-1. Treenige mudel uuesti, klõpsates **Treeni** nuppu ja valides *Kiirtreening*.
+1. Valige lehe Settings allosas **Salvesta muudatused**.
 
-### Ülesanne - ekspordi oma mudel
+1. Treenige mudel uuesti, kasutades **Treeni** nuppu ja valides *Kiirtreening*.
+
+### Ülesanne – mudeli eksportimine
 
 Kui mudel on treenitud, tuleb see eksportida konteinerina.
 
-1. Valige **Tulemuslikkus** vahekaart ja leidke oma viimane iteratsioon, mis treeniti kompaktsel domeenil.
+1. Valige **Jõudlus** vahekaart ja leidke kompaktset domeeni kasutades treenitud uusim iteratsioon.
 
-1. Klõpsake ülaosas **Ekspordi** nuppu.
+1. Valige **Ekspordi** nupp ülaosas.
 
-1. Valige **DockerFile**, seejärel valige versioon, mis sobib teie servaseadmega:
+1. Valige **DockerFile**, ja seejärel valige versioon, mis sobib teie servaseadmega:
 
-    * Kui kasutate IoT Edge'i Linuxi arvutis, Windowsi arvutis või virtuaalmasinas, valige *Linux* versioon.
-    * Kui kasutate IoT Edge'i Raspberry Pi peal, valige *ARM (Raspberry Pi 3)* versioon.
+    * Kui kasutate IoT Edge'i Linuxi- või Windowsi arvutis või virtuaalmasinas, valige *Linuxi* versioon.
+    * Kui kasutate IoT Edge'i Raspberry Pi peal, valige *ARM-i (Raspberry Pi 3)* versioon.
 
-    > 🎓 Docker on üks populaarsemaid tööriistu konteinerite haldamiseks ja DockerFile on juhiste kogum, kuidas konteinerit seadistada.
+    > 🎓 Docker on üks populaarsemaid tööriistu konteinerite haldamiseks ning DockerFile on juhiste kogum, mis kirjeldab, kuidas konteinerit seadistada.
 
-1. Valige **Ekspordi**, et lasta Custom Visionil luua vastavad failid, seejärel klõpsake **Laadi alla**, et need zip-failina alla laadida.
+1. Valige **Ekspordi** et Custom Vision looks vajalikud failid, seejärel **Laadi alla** nende ZIP-failina allalaadimiseks.
 
-1. Salvestage failid oma arvutisse ja pakkige kaust lahti.
+1. Salvestage failid oma arvutisse ja pakkige kaust seejärel lahti.
 
-## Valmistage oma konteiner juurutamiseks ette
+## Valmistage konteiner juurutamiseks ette
 
-![Konteinerid luuakse ja lükatakse seejärel konteineriregistrisse, kust need IoT Edge abil servaseadmesse juurutatakse](../../../../../translated_images/et/container-edge-flow.c246050dd60ceefd.webp)
+![Konteinerid koostatakse ja saadetakse konteineriregistrisse ning juurutatakse sealt IoT Edge'i abil servaseadmesse](../../../../../translated_images/et/container-edge-flow.c246050dd60ceefd.webp)
 
-Kui olete oma mudeli alla laadinud, tuleb see ehitada konteineriks ja lükata konteineriregistrisse - veebipõhisesse asukohta, kus saate konteinerid salvestada. Seejärel saab IoT Edge konteineri registrist alla laadida ja teie seadmesse lükata.
+Kui olete mudeli alla laadinud, tuleb see koostada konteineriks ja seejärel saata konteineriregistrisse – veebipõhisesse asukohta, kus saate konteinereid talletada. Seejärel saab IoT Edge konteineri registrist alla laadida ja teie seadmesse saata.
 
 ![Azure Container Registry logo](../../../../../translated_images/et/azure-container-registry-logo.09494206991d4b29.webp)
 
-Selles õppetükis kasutatav konteineriregister on Azure Container Registry. See ei ole tasuta teenus, seega raha säästmiseks veenduge, et [puhastate oma projekti](../../../clean-up.md), kui olete lõpetanud.
+Selles õppetunnis kasutate konteineriregistrina Azure Container Registryt. See ei ole tasuta teenus, seega kulude säästmiseks veenduge, et [kustutate oma projekti](../../../clean-up.md) kui olete lõpetanud.
 
-> 💁 Azure Container Registry kasutamise kulusid saate vaadata [Azure Container Registry hinnakujunduse lehelt](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Azure Container Registry kasutamise kulud leiate lehelt [Azure Container Registry hinnad](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Ülesanne - installige Docker
+### Ülesanne – Dockeri installimine
 
-Klassifikaatori ehitamiseks ja juurutamiseks peate võib-olla installima [Docker](https://www.docker.com/).
+Klassifikaatori koostamiseks ja juurutamiseks võib olla vaja installida [Docker](https://www.docker.com/).
 
-Seda on vaja teha ainult siis, kui plaanite konteinerit ehitada teises seadmes kui see, kuhu installisite IoT Edge'i - IoT Edge'i installimise osana installitakse ka Docker.
+Seda on vaja teha ainult siis, kui plaanite konteineri koostada muus seadmes kui selles, kuhu installisite IoT Edge'i – IoT Edge'i installimisel installitakse Docker teie eest.
 
-1. Kui ehitate Docker konteinerit teises seadmes kui teie IoT Edge seade, järgige [Docker installimise lehel](https://www.docker.com/products/docker-desktop) toodud juhiseid, et installida Docker Desktop või Docker engine. Veenduge, et see töötab pärast installimist.
+1. Kui koostate Dockeri konteineri muus seadmes kui IoT Edge'i seade, järgige Dockeri installimisjuhiseid lehel [Dockeri installimine](https://www.docker.com/products/docker-desktop) et installida Docker Desktop või Dockeri mootor. Veenduge, et see pärast installimist töötab.
 
-### Ülesanne - looge konteineriregistri ressurss
+### Ülesanne – konteineriregistri ressursi loomine
 
-1. Käivitage oma terminalist või käsurealt järgmine käsk, et luua Azure Container Registry ressurss:
+1. Azure Container Registry ressursi loomiseks käivitage terminalis või käsuviibas järgmine käsk:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Seda on vaja teha ainult siis, kui plaanite konteinerit ehitada teises seadmes k
                   --name <Container registry name>
     ```
 
-    Asendage `<Container registry name>` unikaalse nimega oma konteineriregistrile, kasutades ainult tähti ja numbreid. Põhinege sellel `fruitqualitydetector`. See nimi muutub osaks URL-ist, mille kaudu pääseb konteineriregistrile ligi, seega peab see olema globaalselt unikaalne.
+    Asendage `<Container registry name>` see konteineriregistri kordumatu nimega, kasutades ainult tähti ja numbreid. Võtke aluseks `fruitqualitydetector`. See nimi lisatakse konteineriregistri juurdepääsu URL-ile, seega peab see olema ülemaailmselt kordumatu.
 
-1. Logige Azure Container Registry'sse sisse järgmise käsuga:
+1. Azure Container Registry kontole sisselogimiseks käivitage järgmine käsk:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Asendage `<Container registry name>` selle nimega, mille valisite oma konteineriregistrile.
 
-1. Lülitage konteineriregister administraatorirežiimi, et saaksite genereerida parooli, kasutades järgmist käsku:
+1. Seadke konteineriregister administraatorirežiimi, et saaksite järgmise käsuga parooli luua:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Asendage `<Container registry name>` selle nimega, mille valisite oma konteineriregistrile.
 
-1. Genereerige oma konteineriregistri paroolid järgmise käsuga:
+1. Looge järgmise käsuga oma konteineriregistrile paroolid:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Seda on vaja teha ainult siis, kui plaanite konteinerit ehitada teises seadmes k
                              --name <Container registry name>
     ```
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Asendage `<Container registry name>` selle nimega, mille valisite oma konteineriregistrile.
 
-    Kopeerige `PASSWORD` väärtus, kuna vajate seda hiljem.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Ülesanne - ehitage oma konteiner
+### Ülesanne – konteineri koostamine
 
-Custom Visionist alla laaditud fail oli DockerFile, mis sisaldab juhiseid, kuidas konteinerit ehitada, koos rakenduskoodiga, mis töötab konteineri sees, et majutada teie kohandatud visioonimudelit ja REST API-d selle kutsumiseks. Saate kasutada Dockeri, et ehitada DockerFile'ist märgistatud konteiner ja seejärel lükata see oma konteineriregistrisse.
+Custom Visionist allalaaditud fail oli DockerFile, mis sisaldas juhiseid konteineri koostamiseks, ning rakenduse koodi, mida käitatakse konteineris teie kohandatud visioonimudeli majutamiseks koos REST API-ga, mille kaudu mudelit kasutada. DockerFile'i abil saate Dockeriga koostada märgistatud konteineri ja seejärel saata selle oma konteineriregistrisse.
 
-> 🎓 Konteineritele antakse silt, mis määratleb nende nime ja versiooni. Kui peate konteinerit uuendama, saate selle ehitada sama sildiga, kuid uuema versiooniga.
+> 🎓 Konteineritele määratakse silt, mis tähistab nende nime ja versiooni. Kui peate konteinerit värskendama, saate selle koostada sama sildiga, kuid uuema versiooniga.
 
-1. Avage oma terminal või käsurida ja liikuge lahti pakitud mudeli kausta, mille te Custom Visionist alla laadisite.
+1. Avage terminal või käsuviip ja liikuge Custom Visionist allalaaditud lahtipakitud mudelini.
 
-1. Käivitage järgmine käsk, et ehitada ja sildistada pilt:
+1. Kujutise koostamiseks ja märgistamiseks käivitage järgmine käsk:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Asendage `<platform>` platvormiga, millel see konteiner töötab. Kui kasutate IoT Edge'i Raspberry Pi peal, seadke see `linux/armhf`, vastasel juhul seadke see `linux/amd64`.
+    Asendage `<platform>` selle platvormiga, millel seda konteinerit käitatakse. Kui kasutate IoT Edge'i Raspberry Pi peal, määrake selle väärtuseks `linux/armhf`, muul juhul määrake selle väärtuseks `linux/amd64`.
 
-    > 💁 Kui käivitate selle käsu seadmest, kus te IoT Edge'i käitate, näiteks Raspberry Pi-st, võite jätta välja osa `--platform <platform>`, kuna see vaikimisi vastab praegusele platvormile.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Kui kasutate Linuxi või Raspberry Pi OS-i, peate võib-olla selle käsu käivitamiseks kasutama `sudo`.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker ehitab pildi, konfigureerides kogu vajaliku tarkvara. Seejärel märgistatakse pilt kui `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Custom Visionist alla laaditud fail oli DockerFile, mis sisaldab juhiseid, kuida
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Ülesanne - lükake oma konteiner konteineriregistrisse
+### Ülesanne – konteineri saatmine konteineriregistrisse
 
-1. Kasutage järgmist käsku, et lükata oma konteiner konteineriregistrisse:
+1. Konteineri saatmiseks oma konteineriregistrisse kasutage järgmist käsku:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Asendage `<Container registry name>` selle nimega, mille valisite oma konteineriregistrile.
 
-    > 💁 Kui kasutate Linuxi, peate võib-olla selle käsu käivitamiseks kasutama `sudo`.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Konteiner lükatakse konteineriregistrisse.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Custom Visionist alla laaditud fail oli DockerFile, mis sisaldab juhiseid, kuida
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Veendumaks, et konteiner on lükatud, saate loetleda oma registris olevad konteinerid järgmise käsuga:
+1. Saatmise kontrollimiseks saate järgmise käsuga loetleda registris olevad konteinerid:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Asendage `<Container registry name>` nimega, mida kasutasite oma konteineriregistri jaoks.
+    Asendage `<Container registry name>` selle nimega, mille valisite oma konteineriregistrile.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,15 +361,15 @@ Custom Visionist alla laaditud fail oli DockerFile, mis sisaldab juhiseid, kuida
     classifier
     ```
 
-    Näete väljundis oma klassifikaatorit.
+    Väljundis näete oma klassifikaatorit.
 
-## Juurutage oma konteiner
+## Konteineri juurutamine
 
-Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks peate määratlema juurutusmanifesti - JSON-dokumendi, mis loetleb moodulid, mis servaseadmesse juurutatakse.
+Nüüd saab teie konteineri juurutada IoT Edge'i seadmesse. Selleks peate määratlema juurutusmanifesti – JSON-dokumendi, milles on loetletud servaseadmesse juurutatavad moodulid.
 
-### Ülesanne - looge juurutusmanifest
+### Ülesanne – juurutusmanifesti loomine
 
-1. Looge oma arvutis uus fail nimega `deployment.json`.
+1. Looge uus fail nimega `deployment.json` kusagil oma arvutis.
 
 1. Lisage sellesse faili järgmine sisu:
 
@@ -441,13 +442,13 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
     }
     ```
 
-    > 💁 Selle faili leiate kaustast [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Selle faili leiate kaustast [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Asendage kolm `ImageClassifier` mooduli ja `registryCredentials` jaotises olevat `<Container registry name>` oma konteineriregistri nimega.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Asendage `registryCredentials` jaotises `<Container registry password>` oma konteineriregistri parooliga.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Käivitage kaustast, mis sisaldab teie juurutusmanifesti, järgmine käsk:
+1. Käivitage juurutusmanifesti sisaldavast kaustast järgmine käsk:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -457,15 +458,15 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
 
     Asendage `<hub_name>` oma IoT Hubi nimega.
 
-    Pildiklassifikaatori moodul juurutatakse teie servaseadmesse.
+    The image classifier module will be deployed to your edge device.
 
-### Ülesanne - veenduge, et klassifikaator töötab
+### Ülesanne – klassifikaatori töötamise kontrollimine
 
-1. Ühendage IoT Edge seadmega:
+1. Ühendage IoT Edge'i seadmega:
 
-    * Kui kasutate IoT Edge'i käitamiseks Raspberry Pi-d, ühendage ssh kaudu kas oma terminalist või VS Code'i kaug-SSH seansiga.
-    * Kui käitate IoT Edge'i Linuxi konteineris Windowsis, järgige [juhendit eduka konfiguratsiooni kontrollimiseks](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration), et IoT Edge seadmega ühenduda.
-    * Kui käitate IoT Edge'i virtuaalmasinas, saate masinasse SSH kaudu sisse logida, kasutades `adminUsername` ja `password`, mille määrasite VM-i loomisel, ning kasutades kas IP-aadressi või DNS-nime:
+    * Kui kasutate IoT Edge'i käitamiseks Raspberry Pi-d, looge ühendus SSH kaudu kas terminalist või VS Code'i kaug-SSH-seansi kaudu
+    * Kui kasutate IoT Edge'i Windowsis Linuxi konteineris, järgige juhendi [konfiguratsiooni õnnestumise kontrollimine](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) samme, et luua ühendus IoT Edge'i seadmega.
+    * Kui kasutate IoT Edge'i virtuaalmasinas, saate masinasse SSH kaudu sisse logida, kasutades `adminUsername` ja `password` mida kasutasite virtuaalmasina loomisel, ning IP-aadressi või DNS-nime:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Sisestage parool, kui seda küsitakse.
+        Sisestage küsimise korral oma parool
 
-1. Kui olete ühendatud, käivitage järgmine käsk, et saada IoT Edge moodulite loend:
+1. Kui olete ühenduse loonud, käivitage IoT Edge'i moodulite loendi kuvamiseks järgmine käsk:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Võimalik, et peate selle käsu käivitamiseks kasutama `sudo`.
+    > 💁 Võimalik, et peate selle käsu käivitama valikuga `sudo`.
 
-    Näete töötavaid mooduleid:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Kontrollige pildiklassifikaatori mooduli logisid järgmise käsuga:
+1. Kontrollige kujutise klassifikaatori mooduli logisid järgmise käsuga:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Võimalik, et peate selle käsu käivitamiseks kasutama `sudo`.
+    > 💁 Võimalik, et peate selle käsu käivitama valikuga `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Ülesanne - testige pildiklassifikaatorit
+### Ülesanne – kujutise klassifikaatori testimine
 
-1. Saate kasutada CURL-i, et testida pildiklassifikaatorit, kasutades IoT Edge agendi käitava arvuti IP-aadressi või hostinime. Leidke IP-aadress:
+1. Kujutise klassifikaatori testimiseks saate kasutada CURL-i, sisestades IoT Edge'i agenti käitava arvuti IP-aadressi või hostinime. Leidke IP-aadress:
 
-    * Kui olete samas masinas, kus IoT Edge töötab, saate hostinimena kasutada `localhost`.
-    * Kui kasutate VM-i, saate kasutada kas VM-i IP-aadressi või DNS-nime.
-    * Vastasel juhul saate IoT Edge'i käitava masina IP-aadressi teada saada järgmiselt:
-      * Windows 10 puhul järgige [kuidas leida oma IP-aadressi juhendit](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * macOS-i puhul järgige [kuidas leida oma IP-aadressi Macis juhendit](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Linuxi puhul järgige jaotist privaatse IP-aadressi leidmise kohta [kuidas leida oma IP-aadressi Linuxis juhendist](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Kui kasutate sama arvutit, kus IoT Edge töötab, saate hostinimena kasutada `localhost` .
+    * Kui kasutate virtuaalmasinat, saate kasutada selle IP-aadressi või DNS-nime
+    * Vastasel juhul saate hankida IoT Edge'i käitava masina IP-aadressi:
+      * Windows 10 puhul järgige juhendit [IP-aadressi leidmine](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * macOS-i puhul järgige juhendit [IP-aadressi leidmine Macis](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Linuxi puhul vaadake oma privaatse IP-aadressi leidmise jaotist juhendis [IP-aadressi leidmine Linuxis](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Saate konteinerit testida kohaliku failiga, käivitades järgmise curl-käsu:
+1. Saate konteinerit kohaliku failiga testida, käivitades järgmise curl-käsu:
 
     ```sh
     curl --location \
@@ -543,7 +544,7 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
 
     Asendage `<IP address or name>` IoT Edge'i käitava arvuti IP-aadressi või hostinimega. Asendage `<file_Name>` testitava faili nimega.
 
-    Näete väljundis prognoositulemusi:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,49 +569,52 @@ Nüüd saab teie konteineri juurutada teie IoT Edge seadmesse. Juurutamiseks pea
     }
     ```
 
-    > 💁 Siin ei ole vaja esitada prognoosivõtit, kuna see ei kasuta Azure'i ressurssi. Selle asemel konfigureeritakse turvalisus sisemise võrgu põhjal, mitte avaliku lõpp-punkti ja API-võtme kasutamise kaudu.
+    > 💁 Ennustusvõtit pole siin vaja esitada, kuna see ei kasuta Azure'i ressurssi. Selle asemel seadistataks turve sisevõrgus vastavalt selle turbenõuetele, mitte ei toetutaks avalikule lõpp-punktile ja API-võtmele.
 
-## Kasutage oma IoT Edge seadet
+## IoT Edge'i seadme kasutamine
 
-Nüüd, kui teie pildiklassifikaator on juurutatud IoT Edge seadmesse, saate seda oma IoT seadmega kasutada.
+Nüüd, kui kujutise klassifikaator on IoT Edge'i seadmesse juurutatud, saate seda oma IoT-seadmest kasutada.
 
-### Ülesanne - kasutage oma IoT Edge seadet
+### Ülesanne – IoT Edge'i seadme kasutamine
 
-Töötage läbi vastav juhend, et klassifitseerida pilte, kasutades IoT Edge klassifikaatorit:
+Kasutage asjakohast juhendit, et klassifitseerida pilte IoT Edge'i klassifikaatori abil:
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Üheplaadiarvuti - Raspberry Pi/virtuaalne IoT seade](single-board-computer.md)
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer.md)
 
-### Mudeli uuesti treenimine
+### Mudeli ümbertreenimine
 
-Üks puudus pildiklassifikaatorite käitamisel IoT Edge'il on see, et need ei ole ühendatud teie Custom Vision projektiga. Kui vaatate Custom Visioni **Prognoosid** vahekaarti, ei näe te pilte, mida klassifitseeriti Edge-põhise klassifikaatori abil.
+Üks IoT Edge'is kujutise klassifikaatorite käitamise miinuseid on see, et need pole ühendatud teie Custom Visioni projektiga. Kui vaatate Custom Visionis vahekaarti **Ennustused** , ei näe te pilte, mis klassifitseeriti servapõhise klassifikaatori abil.
 
-See on ootuspärane käitumine - pilte ei saadeta pilve klassifitseerimiseks, seega ei ole need pilves saadaval. Üks IoT Edge'i kasutamise eeliseid on privaatsus, tagades, et pildid ei lahku teie võrgust, teine on võimalus töötada võrguühenduseta, ilma et oleks vaja pilte üles laadida, kui seadmel pole internetiühendust. Puuduseks on aga mudeli täiustamine - peate rakendama mõne muu viisi piltide salvestamiseks, mida saab käsitsi uuesti klassifitseerida, et pildiklassifikaatorit täiustada ja uuesti treenida.
+Nii see peabki olema – pilte ei saadeta klassifitseerimiseks pilve, seega pole need pilves saadaval. IoT Edge'i kasutamise üks eeliseid on privaatsus, mis tagab, et pildid ei lahku teie võrgust. Teine eelis on võimalus töötada võrguühenduseta, nii et seadme internetiühenduse puudumisel ei pea pilte üles laadima. Puuduseks on mudeli täiustamine – peate rakendama teistsuguse viisi piltide talletamiseks, et neid saaks käsitsi uuesti klassifitseerida ning kujutise klassifikaatorit täiustada ja uuesti treenida.
 
-✅ Mõelge viisidele, kuidas pilte üles laadida, et klassifikaatorit uuesti treenida.
+✅ Mõelge, kuidas pilte klassifikaatori ümbertreenimiseks üles laadida.
 
 ---
 
 ## 🚀 Väljakutse
 
-Tehisintellekti mudelite käitamine servaseadmetel võib olla kiirem kui pilves - võrguühendus on lühem. Samas võivad need olla aeglasemad, kuna mudelit käitav riistvara ei pruugi olla nii võimas kui pilves.
+Tehisintellekti mudelite käitamine servaseadmetes võib olla kiirem kui pilves, sest võrguteekond on lühem. See võib olla ka aeglasem, kuna mudelit käitav riistvara ei pruugi olla sama võimas kui pilves.
 
-Tehke ajamõõtmisi ja võrrelge, kas kõne teie servaseadmele on kiirem või aeglasem kui kõne pilvele? Mõelge põhjustele, mis võivad seletada erinevust või selle puudumist. Uurige viise, kuidas tehisintellekti mudeleid servas kiiremini käitada, kasutades spetsiaalset riistvara.
+Mõõtke ja võrrelge, kas päring teie servaseadmesse on kiirem või aeglasem kui päring pilve. Mõelge erinevuse või selle puudumise põhjustele. Uurige võimalusi tehisintellekti mudelite kiiremaks käitamiseks servas spetsiaalse riistvara abil.
 
-## Loengu järgse viktoriini
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+## Loengu lõpu viktoriin
 
-## Ülevaade ja iseseisev õppimine
+[Loengu lõpu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-* Loe rohkem konteinerite kohta [OS-taseme virtualiseerimise lehelt Wikipedias](https://wikipedia.org/wiki/OS-level_virtualization)
-* Loe rohkem servtöötluse kohta, keskendudes sellele, kuidas 5G aitab servtöötlust laiendada, artiklist [Mis on servtöötlus ja miks see oluline on? NetworkWorldis](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Õpi rohkem tehisintellekti teenuste käitamisest IoT Edge'is, vaadates [õpi kasutama Azure IoT Edge'i eelvalmistatud AI-teenusel servas keele tuvastamiseks episoodi Learn Live'ist Microsoft Channel9-s](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+## Ülevaade ja iseseisev õpe
+
+* Lugege konteinerite kohta lisateavet [Wikipedias asuvalt operatsioonisüsteemi taseme virtualiseerimise lehelt](https://wikipedia.org/wiki/OS-level_virtualization)
+* Lugege servandmetöötluse kohta lisateavet, keskendudes sellele, kuidas 5G aitab servandmetöötlust laiendada, artiklist [Mis on servandmetöötlus ja miks see oluline on? NetworkWorldi artikkel](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Vaadake lisateavet tehisintellekti teenuste käitamise kohta IoT Edge'is, vaadates saadet [Õppige Microsoft Channel9 saates Learn Live kasutama Azure IoT Edge'i eelehitatud tehisintellektiteenuses servas keele tuvastamiseks](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Ülesanne
 
-[Käivita teised teenused servas](assignment.md)
+[Käivitage servas muid teenuseid](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

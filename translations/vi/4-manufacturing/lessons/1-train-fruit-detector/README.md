@@ -1,110 +1,110 @@
 # Huấn luyện bộ phát hiện chất lượng trái cây
 
-![Tóm tắt bài học bằng hình vẽ](../../../../../translated_images/vi/lesson-15.843d21afdc6fb2bb.webp)
+![Tổng quan bài học bằng sketchnote](../../../../../translated_images/vi/lesson-15.843d21afdc6fb2bb.webp)
 
-> Hình vẽ minh họa bởi [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình để xem phiên bản lớn hơn.
+> Sketchnote của [Nitya Narasimhan](https://github.com/nitya). Nhấp vào hình ảnh để xem phiên bản lớn hơn.
 
-Video này cung cấp cái nhìn tổng quan về dịch vụ Azure Custom Vision, một dịch vụ sẽ được đề cập trong bài học này.
+Video này giới thiệu tổng quan về dịch vụ Azure Custom Vision, một dịch vụ sẽ được đề cập trong bài học này.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – Học máy dễ dàng | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Nhấp vào hình trên để xem video
+> 🎥 Nhấp vào hình ảnh phía trên để xem video
 
-## Câu hỏi trước bài học
+## Bài kiểm tra trước bài học
 
-[Câu hỏi trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Bài kiểm tra trước bài học](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Giới thiệu
 
-Sự phát triển gần đây của Trí tuệ Nhân tạo (AI) và Học máy (ML) đang mang lại nhiều khả năng đa dạng cho các nhà phát triển ngày nay. Các mô hình ML có thể được huấn luyện để nhận diện các đối tượng khác nhau trong hình ảnh, bao gồm cả trái cây chưa chín, và điều này có thể được sử dụng trong các thiết bị IoT để giúp phân loại nông sản khi thu hoạch hoặc trong quá trình xử lý tại nhà máy hoặc kho hàng.
+Sự phát triển gần đây của Trí tuệ nhân tạo (AI) và Học máy (ML) đang mang đến nhiều khả năng cho các nhà phát triển ngày nay. Có thể huấn luyện các mô hình ML để nhận biết nhiều thứ khác nhau trong ảnh, bao gồm cả trái cây chưa chín; khả năng này có thể được ứng dụng trong các thiết bị IoT để giúp phân loại nông sản ngay khi thu hoạch hoặc trong quá trình chế biến tại nhà máy hay nhà kho.
 
-Trong bài học này, bạn sẽ tìm hiểu về phân loại hình ảnh - sử dụng các mô hình ML để phân biệt giữa các hình ảnh của các đối tượng khác nhau. Bạn sẽ học cách huấn luyện một bộ phân loại hình ảnh để phân biệt giữa trái cây tốt và trái cây xấu, chẳng hạn như trái cây chưa chín, quá chín, bị dập hoặc bị thối.
+Trong bài học này, bạn sẽ tìm hiểu về phân loại hình ảnh — sử dụng mô hình ML để phân biệt hình ảnh của những vật thể khác nhau. Bạn sẽ học cách huấn luyện bộ phân loại hình ảnh để phân biệt trái cây đạt chất lượng với trái cây không đạt chất lượng, dù còn xanh, quá chín, bị dập hay thối.
 
-Trong bài học này, chúng ta sẽ đề cập đến:
+Trong bài học này, chúng ta sẽ tìm hiểu:
 
-* [Sử dụng AI và ML để phân loại thực phẩm](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Phân loại hình ảnh qua Học máy](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Huấn luyện một bộ phân loại hình ảnh](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Kiểm tra bộ phân loại hình ảnh của bạn](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Huấn luyện lại bộ phân loại hình ảnh của bạn](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Sử dụng AI và ML để phân loại thực phẩm](#using-ai-and-ml-to-sort-food)
+* [Phân loại hình ảnh bằng Học máy](#image-classification-via-machine-learning)
+* [Huấn luyện bộ phân loại hình ảnh](#train-an-image-classifier)
+* [Kiểm tra bộ phân loại hình ảnh](#test-your-image-classifier)
+* [Huấn luyện lại bộ phân loại hình ảnh](#retrain-your-image-classifier)
 
 ## Sử dụng AI và ML để phân loại thực phẩm
 
-Nuôi sống dân số toàn cầu là một nhiệm vụ khó khăn, đặc biệt là với mức giá khiến thực phẩm trở nên phải chăng cho tất cả mọi người. Một trong những chi phí lớn nhất là lao động, vì vậy các nông dân ngày càng chuyển sang sử dụng tự động hóa và các công cụ như IoT để giảm chi phí lao động. Thu hoạch bằng tay rất tốn công (và thường là công việc nặng nhọc), và đang dần được thay thế bằng máy móc, đặc biệt ở các quốc gia giàu có. Mặc dù việc sử dụng máy móc để thu hoạch giúp tiết kiệm chi phí, nhưng có một nhược điểm - khả năng phân loại thực phẩm khi thu hoạch.
+Việc cung cấp thực phẩm cho dân số toàn cầu thật khó khăn, nhất là khi cần giữ giá ở mức mà mọi người đều có thể mua được. Chi phí lớn nhất là nhân công, vì vậy nông dân ngày càng chuyển sang tự động hóa và các công cụ như IoT để giảm chi phí lao động. Thu hoạch thủ công đòi hỏi nhiều nhân công (và thường là công việc nặng nhọc), nên đang được thay thế bằng máy móc, đặc biệt ở các quốc gia giàu có hơn. Dù sử dụng máy móc để thu hoạch giúp tiết kiệm chi phí, nhưng cũng có một nhược điểm: không thể phân loại thực phẩm ngay trong lúc thu hoạch.
 
-Không phải tất cả các loại cây trồng đều chín đều. Ví dụ, cà chua có thể vẫn còn một số quả xanh trên cây khi phần lớn đã sẵn sàng để thu hoạch. Mặc dù việc thu hoạch sớm những quả này là lãng phí, nhưng đối với nông dân, việc thu hoạch tất cả bằng máy móc và loại bỏ những quả chưa chín sau đó lại rẻ và dễ dàng hơn.
+Không phải tất cả cây trồng đều chín đồng đều. Ví dụ, trên cây cà chua vẫn có thể còn một số quả xanh khi phần lớn đã sẵn sàng thu hoạch. Dù việc thu hoạch những quả này khi còn xanh là lãng phí, nông dân sẽ dễ dàng và ít tốn kém hơn nếu thu hoạch tất cả bằng máy móc rồi loại bỏ nông sản chưa chín sau đó.
 
-✅ Hãy quan sát các loại trái cây hoặc rau củ khác nhau, có thể đang được trồng gần bạn ở các trang trại hoặc trong vườn, hoặc trong các cửa hàng. Chúng có chín đều không, hay bạn thấy có sự khác biệt?
+✅ Hãy quan sát các loại trái cây hoặc rau củ khác nhau đang được trồng ở nông trại gần nơi bạn sống hoặc trong vườn nhà, hay trong các cửa hàng. Chúng có cùng độ chín không, hay bạn thấy có sự khác biệt?
 
-Sự phát triển của thu hoạch tự động đã chuyển việc phân loại nông sản từ giai đoạn thu hoạch sang nhà máy. Thực phẩm sẽ di chuyển trên các băng chuyền dài với các nhóm người nhặt ra những sản phẩm không đạt tiêu chuẩn chất lượng. Việc thu hoạch trở nên rẻ hơn nhờ máy móc, nhưng vẫn có chi phí cho việc phân loại thực phẩm thủ công.
+Sự phát triển của máy móc thu hoạch tự động đã chuyển công đoạn phân loại nông sản từ nơi thu hoạch về nhà máy. Thực phẩm được đưa trên những băng chuyền dài, nơi các nhóm công nhân kiểm tra nông sản và loại bỏ mọi thứ không đạt tiêu chuẩn chất lượng yêu cầu. Máy móc giúp giảm chi phí thu hoạch, nhưng việc phân loại thực phẩm thủ công vẫn tốn kém.
 
-![Nếu phát hiện cà chua đỏ, nó tiếp tục hành trình mà không bị gián đoạn. Nếu phát hiện cà chua xanh, nó sẽ bị gạt vào thùng rác bằng một cần gạt](../../../../../translated_images/vi/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Nếu phát hiện cà chua đỏ, quả sẽ tiếp tục di chuyển mà không bị gián đoạn. Nếu phát hiện cà chua xanh, một cần gạt sẽ hất quả vào thùng rác](../../../../../translated_images/vi/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-Sự phát triển tiếp theo là sử dụng máy móc để phân loại, hoặc được tích hợp vào máy thu hoạch, hoặc trong các nhà máy chế biến. Thế hệ đầu tiên của những máy này sử dụng cảm biến quang học để phát hiện màu sắc, điều khiển các bộ phận đẩy cà chua xanh vào thùng rác bằng cần gạt hoặc luồng khí, để lại cà chua đỏ tiếp tục trên mạng lưới băng chuyền.
+Bước phát triển tiếp theo là sử dụng máy móc để phân loại, được lắp vào máy thu hoạch hoặc đặt trong nhà máy chế biến. Thế hệ máy móc đầu tiên sử dụng cảm biến quang học để nhận biết màu sắc, điều khiển bộ truyền động đẩy cà chua xanh vào thùng rác bằng cần gạt hoặc luồng khí, để cà chua đỏ tiếp tục đi trên hệ thống băng chuyền.
 
-Trong video này, khi cà chua rơi từ một băng chuyền sang băng chuyền khác, cà chua xanh được phát hiện và gạt vào thùng bằng cần gạt.
+Trong video này, khi cà chua rơi từ băng chuyền này sang băng chuyền khác, những quả cà chua xanh được phát hiện và hất vào thùng bằng cần gạt.
 
-✅ Những điều kiện nào bạn cần trong nhà máy hoặc trên cánh đồng để các cảm biến quang học này hoạt động chính xác?
+✅ Cần có những điều kiện nào trong nhà máy hoặc ngoài đồng để các cảm biến quang học này hoạt động chính xác?
 
-Sự phát triển mới nhất của các máy phân loại này tận dụng AI và ML, sử dụng các mô hình được huấn luyện để phân biệt nông sản tốt và xấu, không chỉ dựa vào sự khác biệt rõ ràng về màu sắc như cà chua xanh và đỏ, mà còn dựa vào những khác biệt tinh tế hơn trong hình dáng có thể chỉ ra bệnh hoặc vết dập.
+Những thế hệ máy phân loại mới nhất tận dụng AI và ML, sử dụng các mô hình được huấn luyện để phân biệt nông sản tốt với nông sản kém chất lượng, không chỉ dựa trên khác biệt màu sắc rõ ràng như cà chua xanh và cà chua đỏ mà còn dựa trên những khác biệt tinh tế hơn về hình dáng, có thể cho thấy nông sản bị bệnh hoặc dập.
 
-## Phân loại hình ảnh qua Học máy
+## Phân loại hình ảnh bằng Học máy
 
-Lập trình truyền thống là khi bạn lấy dữ liệu, áp dụng một thuật toán vào dữ liệu, và nhận được kết quả đầu ra. Ví dụ, trong dự án trước, bạn đã lấy tọa độ GPS và một hàng rào địa lý, áp dụng một thuật toán được cung cấp bởi Azure Maps, và nhận được kết quả liệu điểm đó nằm trong hay ngoài hàng rào địa lý. Bạn nhập thêm dữ liệu, bạn nhận được thêm kết quả đầu ra.
+Lập trình truyền thống là khi bạn lấy dữ liệu, áp dụng thuật toán lên dữ liệu đó và nhận được kết quả. Ví dụ, trong dự án trước, bạn lấy tọa độ GPS và một vùng địa lý hàng rào, áp dụng thuật toán do Azure Maps cung cấp và nhận được kết quả cho biết điểm đó nằm bên trong hay bên ngoài vùng hàng rào. Bạn nhập thêm dữ liệu thì sẽ nhận được thêm kết quả.
 
-![Phát triển truyền thống lấy đầu vào và thuật toán để cho ra đầu ra. Học máy sử dụng dữ liệu đầu vào và đầu ra đã biết để huấn luyện một mô hình, và mô hình này có thể nhận dữ liệu đầu vào mới để tạo ra đầu ra mới](../../../../../translated_images/vi/traditional-vs-ml.5c20c169621fa539.webp)
+![Phát triển theo cách truyền thống sử dụng dữ liệu đầu vào và thuật toán để tạo ra kết quả. Học máy sử dụng dữ liệu đầu vào và đầu ra để huấn luyện mô hình; mô hình này có thể nhận dữ liệu đầu vào mới và tạo ra kết quả đầu ra mới](../../../../../translated_images/vi/traditional-vs-ml.5c20c169621fa539.webp)
 
-Học máy đảo ngược quy trình này - bạn bắt đầu với dữ liệu và các kết quả đầu ra đã biết, và thuật toán học máy sẽ học từ dữ liệu đó. Sau đó, bạn có thể sử dụng thuật toán đã được huấn luyện, gọi là *mô hình học máy* hoặc *mô hình*, và nhập dữ liệu mới để nhận được kết quả đầu ra mới.
+Học máy đảo ngược quy trình này — bạn bắt đầu với dữ liệu và kết quả đã biết, rồi thuật toán học máy học từ dữ liệu đó. Sau đó, bạn có thể sử dụng thuật toán đã huấn luyện này, gọi là *mô hình học máy* hoặc *mô hình*, để nhập dữ liệu mới và nhận kết quả mới.
 
-> 🎓 Quá trình một thuật toán học máy học từ dữ liệu được gọi là *huấn luyện*. Các đầu vào và kết quả đầu ra đã biết được gọi là *dữ liệu huấn luyện*.
+> 🎓 Quá trình thuật toán học máy học từ dữ liệu được gọi là *huấn luyện*. Các dữ liệu đầu vào và kết quả đã biết được gọi là *dữ liệu huấn luyện*.
 
-Ví dụ, bạn có thể cung cấp cho một mô hình hàng triệu bức ảnh chuối chưa chín làm dữ liệu huấn luyện đầu vào, với kết quả huấn luyện được đặt là `chưa chín`, và hàng triệu bức ảnh chuối chín làm dữ liệu huấn luyện với kết quả là `chín`. Thuật toán ML sau đó sẽ tạo ra một mô hình dựa trên dữ liệu này. Sau đó, bạn cung cấp cho mô hình này một bức ảnh mới của một quả chuối và nó sẽ dự đoán liệu bức ảnh mới là chuối chín hay chưa chín.
+Ví dụ, bạn có thể cung cấp cho mô hình hàng triệu ảnh chuối xanh làm dữ liệu đầu vào huấn luyện, với kết quả huấn luyện được đặt là `unripe`, và hàng triệu ảnh chuối chín làm dữ liệu huấn luyện với kết quả được đặt là `ripe`. Sau đó, thuật toán ML sẽ tạo ra một mô hình dựa trên dữ liệu này. Tiếp theo, bạn đưa cho mô hình một ảnh chuối mới và mô hình sẽ dự đoán quả chuối trong ảnh mới đã chín hay còn xanh.
 
 > 🎓 Kết quả của các mô hình ML được gọi là *dự đoán*
 
-![2 quả chuối, một quả chín với dự đoán 99.7% chín, 0.3% chưa chín, và một quả chưa chín với dự đoán 1.4% chín, 98.6% chưa chín](../../../../../translated_images/vi/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Hai quả chuối: một quả chín với dự đoán chín 99,7%, chưa chín 0,3%; một quả chưa chín với dự đoán chín 1,4%, chưa chín 98,6%](../../../../../translated_images/vi/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-Các mô hình ML không đưa ra câu trả lời nhị phân, thay vào đó chúng đưa ra xác suất. Ví dụ, một mô hình có thể được cung cấp một bức ảnh của một quả chuối và dự đoán `chín` với 99.7% và `chưa chín` với 0.3%. Mã của bạn sau đó sẽ chọn dự đoán tốt nhất và quyết định rằng quả chuối đã chín.
+Các mô hình ML không đưa ra câu trả lời nhị phân mà đưa ra xác suất. Ví dụ, mô hình có thể nhận một ảnh chuối và dự đoán rằng quả chuối `ripe` chín với xác suất 99,7% và `unripe` chưa chín với xác suất 0,3%. Sau đó, mã của bạn sẽ chọn dự đoán có xác suất cao nhất và kết luận rằng chuối đã chín.
 
-Mô hình ML được sử dụng để phát hiện hình ảnh như thế này được gọi là *bộ phân loại hình ảnh* - nó được cung cấp các hình ảnh có nhãn, và sau đó phân loại các hình ảnh mới dựa trên các nhãn này.
+Mô hình ML dùng để nhận diện hình ảnh như thế này được gọi là *bộ phân loại hình ảnh* — mô hình được cung cấp các hình ảnh đã gắn nhãn, rồi phân loại hình ảnh mới dựa trên những nhãn này.
 
-> 💁 Đây là một sự đơn giản hóa, và có nhiều cách khác để huấn luyện mô hình mà không cần các kết quả đầu ra có nhãn, chẳng hạn như học không giám sát. Nếu bạn muốn tìm hiểu thêm về ML, hãy tham khảo [ML for beginners, một chương trình học 24 bài về Học máy](https://aka.ms/ML-beginners).
+> 💁 Đây là cách giải thích đơn giản hóa; có nhiều cách huấn luyện mô hình khác không phải lúc nào cũng cần đầu ra được gắn nhãn, chẳng hạn như học không giám sát. Nếu muốn tìm hiểu thêm về ML, hãy xem [ML cho người mới bắt đầu, chương trình học máy gồm 24 bài học](https://aka.ms/ML-beginners).
 
-## Huấn luyện một bộ phân loại hình ảnh
+## Huấn luyện bộ phân loại hình ảnh
 
-Để huấn luyện thành công một bộ phân loại hình ảnh, bạn cần hàng triệu hình ảnh. Tuy nhiên, khi bạn đã có một bộ phân loại hình ảnh được huấn luyện trên hàng triệu hoặc hàng tỷ hình ảnh đa dạng, bạn có thể tái sử dụng nó và huấn luyện lại nó bằng một tập hợp nhỏ hình ảnh để đạt được kết quả tốt, sử dụng một quy trình gọi là *học chuyển giao*.
+Để huấn luyện thành công một bộ phân loại hình ảnh, bạn cần hàng triệu hình ảnh. Hóa ra, khi đã có bộ phân loại hình ảnh được huấn luyện bằng hàng triệu hoặc hàng tỷ hình ảnh đa dạng, bạn có thể sử dụng lại và huấn luyện lại bằng một tập hợp nhỏ hình ảnh mà vẫn đạt kết quả tốt, nhờ quy trình gọi là *học chuyển giao*.
 
-> 🎓 Học chuyển giao là khi bạn chuyển giao kiến thức từ một mô hình ML hiện có sang một mô hình mới dựa trên dữ liệu mới.
+> 🎓 Học chuyển giao là việc chuyển kiến thức từ một mô hình ML hiện có sang mô hình mới dựa trên dữ liệu mới.
 
-Khi một bộ phân loại hình ảnh đã được huấn luyện cho một loạt hình ảnh đa dạng, các thành phần bên trong của nó rất giỏi trong việc nhận diện hình dạng, màu sắc và hoa văn. Học chuyển giao cho phép mô hình sử dụng những gì nó đã học được trong việc nhận diện các phần của hình ảnh, và sử dụng điều đó để nhận diện các hình ảnh mới.
+Sau khi được huấn luyện với nhiều loại hình ảnh khác nhau, bộ phân loại hình ảnh sẽ nhận biết hình dạng, màu sắc và hoa văn rất tốt. Học chuyển giao cho phép mô hình tận dụng những gì đã học về cách nhận biết các thành phần của hình ảnh để nhận biết những hình ảnh mới.
 
-![Khi bạn có thể nhận diện các hình dạng, chúng có thể được sắp xếp thành các cấu hình khác nhau để tạo thành một chiếc thuyền hoặc một con mèo](../../../../../translated_images/vi/shapes-to-images.1a309f0ea88dd66f.webp)
+![Khi đã nhận biết được các hình dạng, bạn có thể kết hợp chúng theo nhiều cách khác nhau để tạo thành một chiếc thuyền hoặc một con mèo](../../../../../translated_images/vi/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Bạn có thể nghĩ về điều này giống như sách hình dạng dành cho trẻ em, nơi mà khi bạn có thể nhận diện một nửa hình tròn, một hình chữ nhật và một hình tam giác, bạn có thể nhận diện một chiếc thuyền buồm hoặc một con mèo tùy thuộc vào cách sắp xếp các hình dạng này. Bộ phân loại hình ảnh có thể nhận diện các hình dạng, và học chuyển giao dạy nó cách kết hợp nào tạo thành một chiếc thuyền hoặc một con mèo - hoặc một quả chuối chín.
+Bạn có thể hình dung việc này giống như sách hình khối dành cho trẻ em: khi đã nhận biết được hình bán nguyệt, hình chữ nhật và hình tam giác, bạn có thể nhận ra một chiếc thuyền buồm hoặc một con mèo tùy theo cách sắp xếp các hình này. Bộ phân loại hình ảnh có thể nhận biết các hình dạng, còn học chuyển giao dạy mô hình biết tổ hợp nào tạo thành chiếc thuyền, con mèo — hoặc quả chuối chín.
 
-Có rất nhiều công cụ có thể giúp bạn làm điều này, bao gồm các dịch vụ dựa trên đám mây có thể giúp bạn huấn luyện mô hình của mình, sau đó sử dụng nó qua các API web.
+Có nhiều công cụ có thể giúp bạn thực hiện việc này, bao gồm các dịch vụ trên đám mây có thể giúp huấn luyện mô hình rồi sử dụng mô hình thông qua các API web.
 
-> 💁 Việc huấn luyện các mô hình này cần rất nhiều sức mạnh tính toán, thường thông qua các Đơn vị Xử lý Đồ họa (GPU). Phần cứng chuyên dụng tương tự làm cho các trò chơi trên Xbox của bạn trông tuyệt vời cũng có thể được sử dụng để huấn luyện các mô hình học máy. Bằng cách sử dụng đám mây, bạn có thể thuê thời gian trên các máy tính mạnh mẽ với GPU để huấn luyện các mô hình này, có được sức mạnh tính toán bạn cần, chỉ trong thời gian bạn cần.
+> 💁 Việc huấn luyện các mô hình này đòi hỏi rất nhiều năng lực tính toán, thường nhờ Bộ xử lý đồ họa (GPU). Phần cứng chuyên dụng giúp trò chơi trên Xbox của bạn trông tuyệt đẹp cũng có thể được dùng để huấn luyện mô hình học máy. Nhờ đám mây, bạn có thể thuê thời gian sử dụng các máy tính mạnh có GPU để huấn luyện mô hình, tiếp cận năng lực tính toán cần thiết trong đúng khoảng thời gian bạn cần.
 
 ## Custom Vision
 
-Custom Vision là một công cụ dựa trên đám mây để huấn luyện các bộ phân loại hình ảnh. Nó cho phép bạn huấn luyện một bộ phân loại chỉ với một số lượng nhỏ hình ảnh. Bạn có thể tải lên hình ảnh qua cổng web, API web hoặc SDK, gán cho mỗi hình ảnh một *thẻ* đại diện cho phân loại của hình ảnh đó. Sau đó, bạn huấn luyện mô hình và kiểm tra nó để xem hiệu suất của nó. Khi bạn hài lòng với mô hình, bạn có thể xuất bản các phiên bản của nó để truy cập qua API web hoặc SDK.
+Custom Vision là công cụ trên đám mây để huấn luyện bộ phân loại hình ảnh. Công cụ này cho phép bạn huấn luyện bộ phân loại chỉ bằng một số lượng nhỏ hình ảnh. Bạn có thể tải hình ảnh lên qua cổng thông tin web, API web hoặc SDK, đồng thời gán cho mỗi hình ảnh một *thẻ* thể hiện phân loại của hình ảnh đó. Sau đó, bạn huấn luyện mô hình và kiểm tra hiệu quả hoạt động. Khi đã hài lòng với mô hình, bạn có thể phát hành các phiên bản để truy cập qua API web hoặc SDK.
 
 ![Logo Azure Custom Vision](../../../../../translated_images/vi/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Bạn có thể huấn luyện một mô hình Custom Vision chỉ với 5 hình ảnh cho mỗi phân loại, nhưng càng nhiều càng tốt. Bạn sẽ có kết quả tốt hơn với ít nhất 30 hình ảnh.
+> 💁 Bạn có thể huấn luyện mô hình Custom Vision chỉ với 5 hình ảnh cho mỗi loại phân loại, nhưng càng có nhiều hình ảnh thì càng tốt. Bạn có thể đạt kết quả tốt hơn khi có ít nhất 30 hình ảnh.
 
-Custom Vision là một phần của một loạt các công cụ AI từ Microsoft gọi là Cognitive Services. Đây là các công cụ AI có thể được sử dụng mà không cần huấn luyện hoặc chỉ cần một lượng nhỏ huấn luyện. Chúng bao gồm nhận diện và dịch giọng nói, hiểu ngôn ngữ và phân tích hình ảnh. Các công cụ này có sẵn với một gói miễn phí như các dịch vụ trong Azure.
+Custom Vision là một phần trong bộ công cụ AI của Microsoft có tên là Cognitive Services. Đây là các công cụ AI có thể sử dụng mà không cần huấn luyện hoặc chỉ cần huấn luyện một lượng nhỏ. Các công cụ này bao gồm nhận dạng và dịch giọng nói, hiểu ngôn ngữ và phân tích hình ảnh. Chúng có sẵn dưới dạng dịch vụ trên Azure với gói miễn phí.
 
-> 💁 Gói miễn phí là đủ để tạo một mô hình, huấn luyện nó, sau đó sử dụng nó cho công việc phát triển. Bạn có thể đọc về giới hạn của gói miễn phí trên [trang Giới hạn và hạn mức của Custom Vision trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Gói miễn phí là quá đủ để tạo mô hình, huấn luyện mô hình rồi sử dụng trong quá trình phát triển. Bạn có thể đọc về các giới hạn của gói miễn phí trên [trang Giới hạn và hạn ngạch của Custom Vision trong tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Nhiệm vụ - tạo một tài nguyên Cognitive Services
+### Bài tập - tạo tài nguyên dịch vụ nhận thức
 
-Để sử dụng Custom Vision, trước tiên bạn cần tạo hai tài nguyên Cognitive Services trong Azure bằng Azure CLI, một cho huấn luyện Custom Vision và một cho dự đoán Custom Vision.
+Để sử dụng Custom Vision, trước tiên bạn cần tạo hai tài nguyên dịch vụ nhận thức trong Azure bằng Azure CLI: một tài nguyên để huấn luyện Custom Vision và một tài nguyên để dự đoán bằng Custom Vision.
 
-1. Tạo một Nhóm Tài nguyên cho dự án này có tên `fruit-quality-detector`.
+1. Tạo một Nhóm tài nguyên cho dự án này với tên `fruit-quality-detector`
 
-1. Sử dụng lệnh sau để tạo một tài nguyên huấn luyện Custom Vision miễn phí:
+1. Sử dụng lệnh sau để tạo tài nguyên huấn luyện Custom Vision miễn phí:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Custom Vision là một phần của một loạt các công cụ AI từ Micros
                                         --location <location>
     ```
 
-    Thay `<location>` bằng vị trí bạn đã sử dụng khi tạo Nhóm Tài nguyên.
+    Thay thế `<location>` bằng vị trí bạn đã dùng khi tạo Nhóm tài nguyên.
 
-    Lệnh này sẽ tạo một tài nguyên huấn luyện Custom Vision trong Nhóm Tài nguyên của bạn. Nó sẽ được gọi là `fruit-quality-detector-training` và sử dụng SKU `F0`, là gói miễn phí. Tùy chọn `--yes` có nghĩa là bạn đồng ý với các điều khoản và điều kiện của dịch vụ Cognitive Services.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Sử dụng SKU `S0` nếu bạn đã có một tài khoản miễn phí sử dụng bất kỳ dịch vụ Cognitive Services nào.
+> 💁 Sử dụng `S0` sku nếu bạn đã có tài khoản miễn phí sử dụng bất kỳ dịch vụ Cognitive Services nào.
 
-1. Sử dụng lệnh sau để tạo một tài nguyên dự đoán Custom Vision miễn phí:
+1. Sử dụng lệnh sau để tạo tài nguyên dự đoán Custom Vision miễn phí:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,104 +132,108 @@ Custom Vision là một phần của một loạt các công cụ AI từ Micros
                                         --location <location>
     ```
 
-    Thay `<location>` bằng vị trí bạn đã sử dụng khi tạo Nhóm Tài nguyên.
+    Thay thế `<location>` bằng vị trí bạn đã dùng khi tạo Nhóm tài nguyên.
 
-    Lệnh này sẽ tạo một tài nguyên dự đoán Custom Vision trong Nhóm Tài nguyên của bạn. Nó sẽ được gọi là `fruit-quality-detector-prediction` và sử dụng SKU `F0`, là gói miễn phí. Tùy chọn `--yes` có nghĩa là bạn đồng ý với các điều khoản và điều kiện của dịch vụ Cognitive Services.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Nhiệm vụ - tạo một dự án bộ phân loại hình ảnh
+### Bài tập - tạo dự án bộ phân loại hình ảnh
 
-1. Truy cập cổng Custom Vision tại [CustomVision.ai](https://customvision.ai), và đăng nhập bằng tài khoản Microsoft bạn đã sử dụng cho tài khoản Azure của mình.
+1. Mở cổng thông tin Custom Vision tại [CustomVision.ai](https://customvision.ai), rồi đăng nhập bằng tài khoản Microsoft mà bạn đã dùng cho tài khoản Azure.
 
-1. Làm theo [phần tạo một dự án mới trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) để tạo một dự án Custom Vision mới. Giao diện người dùng có thể thay đổi và tài liệu này luôn là tài liệu tham khảo cập nhật nhất.
+1. Làm theo phần [tạo dự án mới trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) để tạo một dự án Custom Vision mới. Giao diện người dùng có thể thay đổi và tài liệu này luôn là nguồn tham khảo cập nhật nhất.
 
     Đặt tên dự án của bạn là `fruit-quality-detector`.
 
-    Khi bạn tạo dự án, hãy chắc chắn sử dụng tài nguyên `fruit-quality-detector-training` mà bạn đã tạo trước đó. Sử dụng loại dự án *Classification*, loại phân loại *Multiclass*, và miền *Food*.
+    Khi tạo dự án, hãy nhớ sử dụng `fruit-quality-detector-training` tài nguyên bạn đã tạo trước đó. Chọn loại dự án *Phân loại* , loại phân loại *Đa lớp* và miền *Thực phẩm* .
 
-    ![Cài đặt cho dự án Custom Vision với tên được đặt là fruit-quality-detector, không có mô tả, tài nguyên được đặt là fruit-quality-detector-training, loại dự án được đặt là classification, loại phân loại được đặt là multi class và miền được đặt là food](../../../../../translated_images/vi/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Cài đặt dự án Custom Vision với tên fruit-quality-detector, không có mô tả, tài nguyên được đặt là fruit-quality-detector-training, loại dự án là phân loại, loại phân loại là đa lớp và miền được đặt là thực phẩm](../../../../../translated_images/vi/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Dành thời gian để khám phá giao diện người dùng Custom Vision cho bộ phân loại hình ảnh của bạn.
+✅ Hãy dành chút thời gian khám phá giao diện người dùng Custom Vision dành cho bộ phân loại hình ảnh của bạn.
 
-### Nhiệm vụ - huấn luyện dự án bộ phân loại hình ảnh của bạn
+### Bài tập - huấn luyện dự án bộ phân loại hình ảnh
 
-Để huấn luyện một bộ phân loại hình ảnh, bạn sẽ cần nhiều bức ảnh về trái cây, cả chất lượng tốt và xấu để gắn thẻ là tốt và xấu, chẳng hạn như một quả chuối chín và một quả chuối quá chín.
-💁 Những bộ phân loại này có thể phân loại hình ảnh của bất kỳ thứ gì, vì vậy nếu bạn không có trái cây với chất lượng khác nhau, bạn có thể sử dụng hai loại trái cây khác nhau, hoặc mèo và chó!
-Mỗi bức ảnh lý tưởng nên chỉ có hình quả, với nền đồng nhất hoặc đa dạng. Đảm bảo không có gì trong nền liên quan đến trạng thái chín hay chưa chín của quả.
+Để huấn luyện bộ phân loại hình ảnh, bạn sẽ cần nhiều ảnh trái cây đạt và không đạt chất lượng để gắn nhãn tương ứng, chẳng hạn như chuối vừa chín và chuối quá chín.
 
-> 💁 Điều quan trọng là không có nền cụ thể hoặc các vật thể không liên quan đến thứ đang được phân loại trong mỗi nhãn, nếu không bộ phân loại có thể chỉ phân loại dựa trên nền. Đã từng có một bộ phân loại ung thư da được huấn luyện trên các nốt ruồi bình thường và ung thư, và các nốt ung thư đều có thước đo kích thước bên cạnh. Kết quả là bộ phân loại gần như chính xác 100% trong việc nhận diện thước đo trong ảnh, chứ không phải nốt ruồi ung thư.
+> 💁 Các bộ phân loại này có thể phân loại hình ảnh bất kỳ, vì vậy nếu bạn không có sẵn trái cây với chất lượng khác nhau, bạn có thể dùng hai loại trái cây khác nhau, hoặc ảnh mèo và chó!
 
-Bộ phân loại hình ảnh hoạt động ở độ phân giải rất thấp. Ví dụ, Custom Vision có thể nhận ảnh huấn luyện và dự đoán lên đến 10240x10240, nhưng huấn luyện và chạy mô hình trên ảnh ở kích thước 227x227. Các ảnh lớn hơn sẽ được thu nhỏ về kích thước này, vì vậy hãy đảm bảo đối tượng bạn đang phân loại chiếm phần lớn trong ảnh, nếu không nó có thể quá nhỏ trong ảnh nhỏ được sử dụng bởi bộ phân loại.
+Tốt nhất, mỗi ảnh chỉ nên có trái cây, với phông nền nhất quán hoặc nhiều phông nền đa dạng. Đảm bảo phông nền không có yếu tố nào đặc trưng cho trái cây chín hay chưa chín.
 
-1. Thu thập ảnh cho bộ phân loại của bạn. Bạn sẽ cần ít nhất 5 ảnh cho mỗi nhãn để huấn luyện bộ phân loại, nhưng càng nhiều càng tốt. Bạn cũng sẽ cần một vài ảnh bổ sung để kiểm tra bộ phân loại. Những ảnh này nên là các ảnh khác nhau của cùng một đối tượng. Ví dụ:
+> 💁 Điều quan trọng là không sử dụng phông nền cụ thể hoặc các vật thể cụ thể không liên quan đến đối tượng được phân loại cho từng nhãn; nếu không, bộ phân loại có thể chỉ dựa vào phông nền để phân loại. Có một bộ phân loại ung thư da được huấn luyện bằng ảnh nốt ruồi bình thường và nốt ruồi ung thư; tất cả ảnh nốt ruồi ung thư đều có thước đặt bên cạnh để đo kích thước. Hóa ra bộ phân loại này có độ chính xác gần 100% trong việc nhận diện thước trong ảnh, chứ không phải nốt ruồi ung thư.
 
-    * Sử dụng 2 quả chuối chín, chụp một số ảnh của mỗi quả từ các góc độ khác nhau, chụp ít nhất 7 ảnh (5 để huấn luyện, 2 để kiểm tra), nhưng lý tưởng là nhiều hơn.
+Bộ phân loại hình ảnh hoạt động ở độ phân giải rất thấp. Ví dụ: Custom Vision có thể nhận ảnh huấn luyện và dự đoán có kích thước lên đến 10240x10240, nhưng huấn luyện và chạy mô hình trên ảnh 227x227. Ảnh lớn hơn sẽ được thu nhỏ xuống kích thước này, vì vậy hãy đảm bảo vật thể bạn đang phân loại chiếm phần lớn diện tích ảnh; nếu không, vật thể có thể quá nhỏ trong ảnh nhỏ hơn mà bộ phân loại sử dụng.
 
-        ![Ảnh của 2 quả chuối khác nhau](../../../../../translated_images/vi/banana-training-images.530eb203346d73bc.webp)
+1. Thu thập ảnh cho bộ phân loại của bạn. Bạn cần ít nhất 5 ảnh cho mỗi nhãn để huấn luyện bộ phân loại, nhưng càng nhiều càng tốt. Bạn cũng cần thêm một vài ảnh để kiểm tra bộ phân loại. Tất cả ảnh này phải là các ảnh khác nhau của cùng một vật thể. Ví dụ:
 
-    * Lặp lại quy trình tương tự với 2 quả chuối chưa chín.
+    * Chụp ít nhất 7 ảnh của 2 quả chuối chín, mỗi quả từ một vài góc khác nhau (5 ảnh để huấn luyện, 2 ảnh để kiểm tra), nhưng lý tưởng nhất là nhiều hơn.
 
-    Bạn nên có ít nhất 10 ảnh huấn luyện, với ít nhất 5 ảnh chuối chín và 5 ảnh chuối chưa chín, và 4 ảnh kiểm tra, 2 ảnh chuối chín, 2 ảnh chuối chưa chín. Ảnh của bạn nên ở định dạng png hoặc jpeg, nhỏ hơn 6MB. Nếu bạn tạo ảnh bằng iPhone chẳng hạn, chúng có thể là ảnh HEIC độ phân giải cao, vì vậy cần được chuyển đổi và có thể thu nhỏ. Càng nhiều ảnh càng tốt, và bạn nên có số lượng ảnh chuối chín và chưa chín tương đương.
+        ![Ảnh chụp 2 quả chuối khác nhau](../../../../../translated_images/vi/banana-training-images.530eb203346d73bc.webp)
 
-    Nếu bạn không có cả chuối chín và chưa chín, bạn có thể sử dụng các loại quả khác, hoặc bất kỳ hai vật thể nào bạn có sẵn. Bạn cũng có thể tìm một số ảnh mẫu trong thư mục [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) của chuối chín và chưa chín mà bạn có thể sử dụng.
+    * Lặp lại quy trình tương tự với 2 quả chuối xanh
 
-1. Thực hiện theo [phần tải lên và gắn thẻ ảnh trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) để tải lên ảnh huấn luyện của bạn. Gắn thẻ quả chín là `ripe`, và quả chưa chín là `unripe`.
+    Bạn nên có ít nhất 10 ảnh huấn luyện, trong đó có ít nhất 5 ảnh chuối chín và 5 ảnh chuối xanh, cùng 4 ảnh kiểm tra, gồm 2 ảnh chuối chín và 2 ảnh chuối xanh. Ảnh của bạn phải ở định dạng png hoặc jpeg và có dung lượng dưới 6MB. Ví dụ, nếu tạo ảnh bằng iPhone, ảnh có thể là HEIC độ phân giải cao, nên bạn cần chuyển đổi định dạng và có thể phải thu nhỏ ảnh. Càng nhiều ảnh càng tốt, và bạn nên có số lượng ảnh chuối chín và chuối xanh tương đương nhau.
 
-    ![Hộp thoại tải lên hiển thị việc tải ảnh chuối chín và chưa chín](../../../../../translated_images/vi/image-upload-bananas.0751639f3815e0ec.webp)
+    Nếu không có cả chuối chín lẫn chuối xanh, bạn có thể dùng các loại trái cây khác hoặc bất kỳ hai đồ vật nào sẵn có. Bạn cũng có thể tìm một số ảnh mẫu trong thư mục [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) về chuối chín và chuối xanh để sử dụng.
 
-1. Thực hiện theo [phần huấn luyện bộ phân loại trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) để huấn luyện bộ phân loại hình ảnh trên các ảnh đã tải lên.
+1. Làm theo [phần tải lên và gắn thẻ hình ảnh trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) để tải ảnh huấn luyện lên. Gắn thẻ cho quả chín là `ripe`, còn quả xanh là `unripe`.
 
-    Bạn sẽ được chọn loại huấn luyện. Chọn **Quick Training**.
+    ![Các hộp thoại tải lên hiển thị quá trình tải ảnh chuối chín và chuối xanh lên](../../../../../translated_images/vi/image-upload-bananas.0751639f3815e0ec.webp)
 
-Bộ phân loại sau đó sẽ được huấn luyện. Quá trình này sẽ mất vài phút để hoàn thành.
+1. Làm theo [phần huấn luyện bộ phân loại trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) để huấn luyện bộ phân loại hình ảnh bằng những ảnh bạn đã tải lên.
 
-> 🍌 Nếu bạn quyết định ăn quả trong khi bộ phân loại đang huấn luyện, hãy đảm bảo bạn có đủ ảnh để kiểm tra trước!
+    Bạn sẽ được chọn loại hình huấn luyện. Hãy chọn **Huấn luyện nhanh**.
 
-## Kiểm tra bộ phân loại hình ảnh của bạn
+Sau đó, bộ phân loại sẽ được huấn luyện. Quá trình huấn luyện sẽ mất vài phút.
 
-Khi bộ phân loại của bạn đã được huấn luyện, bạn có thể kiểm tra nó bằng cách cung cấp một ảnh mới để phân loại.
+> 🍌 Nếu bạn quyết định ăn trái cây trong lúc bộ phân loại đang được huấn luyện, hãy đảm bảo trước tiên bạn có đủ ảnh để kiểm tra!
 
-### Nhiệm vụ - kiểm tra bộ phân loại hình ảnh của bạn
+## Kiểm tra bộ phân loại hình ảnh
 
-1. Thực hiện theo [tài liệu kiểm tra mô hình trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) để kiểm tra bộ phân loại hình ảnh của bạn. Sử dụng các ảnh kiểm tra bạn đã tạo trước đó, không sử dụng bất kỳ ảnh nào bạn đã dùng để huấn luyện.
+Sau khi bộ phân loại được huấn luyện, bạn có thể kiểm tra bằng cách cung cấp cho nó một ảnh mới để phân loại.
 
-    ![Một quả chuối chưa chín được dự đoán là chưa chín với xác suất 98.9%, chín với xác suất 1.1%](../../../../../translated_images/vi/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+### Bài tập - kiểm tra bộ phân loại hình ảnh
 
-1. Thử tất cả các ảnh kiểm tra bạn có và quan sát các xác suất.
+1. Làm theo [tài liệu kiểm tra mô hình trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) để kiểm tra bộ phân loại hình ảnh. Hãy sử dụng những ảnh kiểm tra bạn đã tạo trước đó, không dùng ảnh đã sử dụng để huấn luyện.
 
-## Huấn luyện lại bộ phân loại hình ảnh của bạn
+    ![Một quả chuối xanh được dự đoán là chuối xanh với xác suất 98.9%, và là chuối chín với xác suất 1.1%](../../../../../translated_images/vi/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
-Khi bạn kiểm tra bộ phân loại, nó có thể không đưa ra kết quả như mong đợi. Bộ phân loại hình ảnh sử dụng học máy để đưa ra dự đoán về những gì có trong ảnh, dựa trên xác suất rằng các đặc điểm cụ thể của ảnh có nghĩa là nó khớp với một nhãn cụ thể. Nó không hiểu những gì có trong ảnh - nó không biết chuối là gì hoặc hiểu điều gì làm cho một quả chuối là chuối thay vì một chiếc thuyền. Bạn có thể cải thiện bộ phân loại của mình bằng cách huấn luyện lại nó với các ảnh mà nó dự đoán sai.
+1. Hãy thử tất cả ảnh kiểm tra bạn có và quan sát các xác suất.
 
-Mỗi lần bạn thực hiện một dự đoán bằng tùy chọn kiểm tra nhanh, ảnh và kết quả sẽ được lưu trữ. Bạn có thể sử dụng các ảnh này để huấn luyện lại mô hình của mình.
+## Huấn luyện lại bộ phân loại hình ảnh
 
-### Nhiệm vụ - huấn luyện lại bộ phân loại hình ảnh của bạn
+Khi kiểm tra bộ phân loại, kết quả có thể không như bạn mong đợi. Bộ phân loại hình ảnh sử dụng học máy để dự đoán nội dung của ảnh, dựa trên xác suất cho thấy các đặc điểm nhất định trong ảnh khớp với một nhãn cụ thể. Bộ phân loại không hiểu nội dung trong ảnh — nó không biết chuối là gì hay hiểu điều gì khiến một quả chuối khác với một chiếc thuyền. Bạn có thể cải thiện bộ phân loại bằng cách huấn luyện lại nó với những ảnh mà nó phân loại sai.
 
-1. Thực hiện theo [tài liệu sử dụng ảnh dự đoán để huấn luyện trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) để huấn luyện lại mô hình của bạn, sử dụng nhãn đúng cho mỗi ảnh.
+Mỗi lần bạn đưa ra dự đoán bằng tùy chọn kiểm tra nhanh, ảnh và kết quả sẽ được lưu lại. Bạn có thể dùng những ảnh này để huấn luyện lại mô hình.
 
-1. Khi mô hình của bạn đã được huấn luyện lại, kiểm tra với các ảnh mới.
+### Bài tập - huấn luyện lại bộ phân loại hình ảnh
+
+1. Làm theo [tài liệu sử dụng ảnh đã dự đoán để huấn luyện trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) để huấn luyện lại mô hình, sử dụng thẻ chính xác cho từng ảnh.
+
+1. Sau khi mô hình được huấn luyện lại, hãy kiểm tra bằng các ảnh mới.
 
 ---
 
 ## 🚀 Thử thách
 
-Bạn nghĩ điều gì sẽ xảy ra nếu bạn sử dụng một bức ảnh dâu tây với mô hình được huấn luyện trên chuối, hoặc một bức ảnh chuối bơm hơi, hoặc một người mặc bộ đồ chuối, hoặc thậm chí một nhân vật hoạt hình màu vàng như ai đó trong gia đình Simpsons?
+Bạn nghĩ điều gì sẽ xảy ra nếu dùng ảnh quả dâu tây với mô hình được huấn luyện bằng ảnh chuối, hoặc ảnh một quả chuối bơm hơi, một người mặc bộ đồ chuối, hay thậm chí một nhân vật hoạt hình màu vàng như nhân vật trong The Simpsons?
 
-Hãy thử và xem các dự đoán là gì. Bạn có thể tìm ảnh để thử nghiệm bằng [Bing Image search](https://www.bing.com/images/trending).
+Hãy thử và xem các dự đoán. Bạn có thể tìm ảnh để thử bằng cách sử dụng [Tìm kiếm hình ảnh Bing](https://www.bing.com/images/trending).
 
-## Câu hỏi sau bài giảng
+## Bài kiểm tra sau bài giảng
 
-[Câu hỏi sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
+[Bài kiểm tra sau bài giảng](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-* Khi bạn huấn luyện bộ phân loại của mình, bạn sẽ thấy các giá trị *Precision*, *Recall*, và *AP* đánh giá mô hình được tạo ra. Tìm hiểu về các giá trị này bằng cách đọc [phần đánh giá bộ phân loại trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Tìm hiểu cách cải thiện bộ phân loại của bạn từ [cách cải thiện mô hình Custom Vision trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Khi huấn luyện bộ phân loại, bạn sẽ thấy các giá trị của *Độ chính xác*, *Độ bao phủ*, và *AP* để đánh giá mô hình được tạo ra. Tìm hiểu các giá trị này bằng cách đọc [phần đánh giá bộ phân loại trong hướng dẫn nhanh xây dựng bộ phân loại trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Tìm hiểu cách cải thiện bộ phân loại của bạn trong tài liệu [cách cải thiện mô hình Custom Vision trên tài liệu Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Bài tập
 
-[Huấn luyện bộ phân loại của bạn cho nhiều loại trái cây và rau củ](assignment.md)
+[Huấn luyện bộ phân loại của bạn để nhận diện nhiều loại trái cây và rau củ](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

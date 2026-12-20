@@ -1,24 +1,26 @@
-# Tudj meg többet a felhőszolgáltatásokról
+# Ismerje meg a felhőszolgáltatásokat
 
 ## Útmutató
 
-A felhők, mint például a Microsoft Azure, nem csupán bérelhető számítási kapacitást kínálnak. A felhőszolgáltatások fő típusai a következők:
+A felhőszolgáltatások, például a Microsoft Azure, nem csupán bérelhető számítási kapacitást kínálnak. A felhőszolgáltatások főbb típusai a következők:
 
 * Infrastruktúra mint szolgáltatás (IaaS)
 * Platform mint szolgáltatás (PaaS)
-* Szerver nélküli (Serverless)
+* Szerver nélküli szolgáltatás
 * Szoftver mint szolgáltatás (SaaS)
 
-Ismerd meg ezeket a különböző szolgáltatástípusokat, és magyarázd el, hogy mik ezek, valamint miben különböznek egymástól. Magyarázd el, hogy mely szolgáltatások relevánsak az IoT fejlesztők számára.
+Ismerje meg a különböző szolgáltatástípusokat, és magyarázza el, mik ezek, illetve miben különböznek egymástól. Térjen ki arra is, hogy mely szolgáltatások relevánsak az IoT-fejlesztők számára.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő | Megfelelő | Fejlesztésre szorul |
-| --------- | ---------- | --------- | ------------------- |
-| A különböző felhőszolgáltatások magyarázata | Mind a 4 szolgáltatástípus egyértelmű magyarázata | 3 szolgáltatástípus magyarázata | Csak 1 vagy 2 szolgáltatástípus magyarázata |
-| Annak magyarázata, hogy mely szolgáltatás releváns az IoT számára | Magyarázatot adott arra, hogy mely szolgáltatások relevánsak az IoT fejlesztők számára, és miért | Magyarázatot adott arra, hogy mely szolgáltatások relevánsak az IoT fejlesztők számára, de nem indokolta meg, hogy miért | Nem tudta megmagyarázni, hogy mely szolgáltatások relevánsak az IoT fejlesztők számára |
+| Szempontok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| A különböző felhőszolgáltatások ismertetése | Mind a 4 szolgáltatástípust világosan ismertette | 3 szolgáltatástípust tudott ismertetni | Csak 1 vagy 2 szolgáltatástípust tudott ismertetni |
+| Annak ismertetése, hogy mely szolgáltatások relevánsak az IoT számára | Elmagyarázta, hogy mely szolgáltatások relevánsak az IoT-fejlesztők számára, és azt is, hogy miért | Elmagyarázta, hogy mely szolgáltatások relevánsak az IoT-fejlesztők számára, de azt nem, hogy miért | Nem tudta ismertetni, hogy mely szolgáltatások relevánsak az IoT-fejlesztők számára |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

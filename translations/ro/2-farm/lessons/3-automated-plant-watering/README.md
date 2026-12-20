@@ -1,221 +1,223 @@
-# Udare automată a plantelor
+# Udarea automată a plantelor
 
-![O prezentare vizuală a lecției](../../../../../translated_images/ro/lesson-7.30b5f577d3cb8e03.webp)
+![O prezentare schițată a acestei lecții](../../../../../translated_images/ro/lesson-7.30b5f577d3cb8e03.webp)
 
 > Schiță realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
-Această lecție a fost predată ca parte a [Proiectului IoT pentru Începători 2 - Seria Agricultură Digitală](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Această lecție a fost predată ca parte a seriei [Proiectul 2 IoT pentru începători – Agricultura digitală](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Udare automată a plantelor alimentată de IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Udarea automată a plantelor cu ajutorul IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
-## Chestionar înainte de lecție
+## Test înainte de lecție
 
-[Chestionar înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
+[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
 
 ## Introducere
 
-În lecția anterioară, ați învățat cum să monitorizați umiditatea solului. În această lecție, veți învăța cum să construiți componentele de bază ale unui sistem automat de udare care răspunde la nivelul de umiditate al solului. De asemenea, veți învăța despre sincronizare - cum senzorii pot avea nevoie de timp pentru a răspunde la schimbări și cum actuatoarele pot necesita timp pentru a modifica proprietățile măsurate de senzori.
+În ultima lecție, ați învățat cum să monitorizați umiditatea solului. În această lecție, veți învăța cum să construiți componentele de bază ale unui sistem automat de udare care reacționează la umiditatea solului. Veți învăța și despre temporizare – cât timp le poate lua senzorilor să reacționeze la schimbări și cât timp le poate lua actuatoarelor să modifice proprietățile măsurate de senzori.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Controlul dispozitivelor de mare putere de pe un dispozitiv IoT de mică putere](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Controlul unui releu](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Controlul plantei prin MQTT](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Sincronizarea senzorilor și actuatoarelor](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Adăugarea sincronizării la serverul de control al plantei](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Controlul dispozitivelor de mare putere de la un dispozitiv IoT de putere mică](#control-high-power-devices-from-a-low-power-iot-device)
+* [Controlul unui releu](#control-a-relay)
+* [Controlarea plantei prin MQTT](#control-a-relay)
+* [Temporizarea senzorilor și actuatoarelor](#sensor-and-actuator-timing)
+* [Adăugarea temporizării la serverul de control al plantei](#add-timing-to-your-plant-control-server)
 
-## Controlul dispozitivelor de mare putere de pe un dispozitiv IoT de mică putere
+## Controlul dispozitivelor de mare putere de la un dispozitiv IoT de putere mică
 
-Dispozitivele IoT folosesc o tensiune joasă. Deși aceasta este suficientă pentru senzori și actuatoare de mică putere, cum ar fi LED-urile, este prea mică pentru a controla hardware mai mare, cum ar fi o pompă de apă utilizată pentru irigații. Chiar și pompele mici, pe care le-ați putea folosi pentru plantele de apartament, consumă prea mult curent pentru un kit de dezvoltare IoT și ar putea arde placa.
+Dispozitivele IoT folosesc o tensiune joasă. Deși aceasta este suficientă pentru senzori și actuatoare de putere mică, precum LED-urile, nu este suficientă pentru a controla echipamente mai mari, cum ar fi o pompă de apă folosită pentru irigare. Chiar și pompele mici, pe care le-ați putea folosi pentru plantele de apartament, consumă prea mult curent pentru un kit de dezvoltare IoT și ar arde placa.
 
-> 🎓 Curentul, măsurat în Amperi (A), reprezintă cantitatea de electricitate care circulă printr-un circuit. Tensiunea oferă impulsul, iar curentul indică cât de mult este împins. Puteți citi mai multe despre curent pe [pagina despre curentul electric de pe Wikipedia](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Curentul electric, măsurat în amperi (A), este cantitatea de electricitate care circulă printr-un circuit. Tensiunea furnizează impulsul, iar curentul reprezintă cât de mult este împins. Puteți citi mai multe despre curent pe pagina despre [curentul electric de pe Wikipedia](https://wikipedia.org/wiki/Electric_current).
 
-Soluția este să conectați pompa la o sursă de alimentare externă și să folosiți un actuator pentru a porni pompa, similar cu modul în care aprindeți o lumină. Este nevoie de o cantitate mică de energie (sub formă de energie din corpul dumneavoastră) pentru ca degetul să apese pe un întrerupător, iar acest lucru conectează lumina la rețeaua electrică de 110V/240V.
+Soluția este să conectați pompa la o sursă de alimentare externă și să folosiți un actuator pentru a porni pompa, la fel cum ați aprinde o lumină. Este nevoie de foarte puțină energie (sub formă de energie din corpul dumneavoastră) pentru ca degetul să acționeze un întrerupător, iar acesta conectează lumina la rețeaua electrică de 110 V/240 V.
 
-![Un întrerupător de lumină pornește alimentarea unei lămpi](../../../../../translated_images/ro/light-switch.760317ad6ab8bd6d.webp)
+![Un întrerupător aprinde o lumină](../../../../../translated_images/ro/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Electricitatea de rețea](https://wikipedia.org/wiki/Mains_electricity) se referă la electricitatea livrată în case și afaceri prin infrastructura națională în multe părți ale lumii.
+> 🎓 [Electricitatea de la rețea](https://wikipedia.org/wiki/Mains_electricity) se referă la electricitatea furnizată locuințelor și companiilor prin infrastructura națională în multe părți ale lumii.
 
-✅ Dispozitivele IoT pot furniza, de obicei, 3.3V sau 5V, la mai puțin de 1 amper (1A) de curent. Comparați acest lucru cu electricitatea de rețea, care este cel mai adesea la 230V (120V în America de Nord și 100V în Japonia) și poate alimenta dispozitive care consumă 30A.
+✅ Dispozitivele IoT pot furniza de obicei 3,3 V sau 5 V, la un curent mai mic de 1 amper (1 A) de curent. Comparați acest lucru cu electricitatea de la rețea, care are de obicei 230 V (120 V în America de Nord și 100 V în Japonia), și poate alimenta dispozitive care consumă 30 A.
 
-Există o serie de actuatoare care pot face acest lucru, inclusiv dispozitive mecanice pe care le puteți atașa la întrerupătoarele existente pentru a imita un deget care le pornește. Cel mai popular este un releu.
+Există mai multe actuatoare care pot face acest lucru, inclusiv dispozitive mecanice pe care le puteți atașa la întrerupătoarele existente și care imită un deget ce le pornește. Cel mai popular este releul.
 
 ### Relee
 
-Un releu este un întrerupător electromecanic care convertește un semnal electric într-o mișcare mecanică ce pornește un întrerupător. Elementul central al unui releu este un electromagnet.
+Un releu este un întrerupător electromecanic care transformă un semnal electric într-o mișcare mecanică ce acționează un întrerupător. Componenta de bază a unui releu este un electromagnet.
 
-> 🎓 [Electromagneții](https://wikipedia.org/wiki/Electromagnet) sunt magneți creați prin trecerea electricității printr-o bobină de sârmă. Când electricitatea este pornită, bobina devine magnetizată. Când electricitatea este oprită, bobina își pierde magnetismul.
+> 🎓 [Electromagneții](https://wikipedia.org/wiki/Electromagnet) sunt magneți creați prin trecerea curentului electric printr-o bobină de sârmă. Când curentul este pornit, bobina se magnetizează. Când curentul este oprit, bobina își pierde magnetismul.
 
-![Când este pornit, electromagnetul creează un câmp magnetic, activând întrerupătorul pentru circuitul de ieșire](../../../../../translated_images/ro/relay-on.4db16a0fd6b66926.webp)
+![Când este pornit, electromagnetul creează un câmp magnetic, activând întrerupătorul circuitului de ieșire](../../../../../translated_images/ro/relay-on.4db16a0fd6b66926.webp)
 
-Într-un releu, un circuit de control alimentează electromagnetul. Când electromagnetul este pornit, acesta trage o pârghie care mișcă un întrerupător, închizând un set de contacte și completând un circuit de ieșire.
+Într-un releu, un circuit de comandă alimentează electromagnetul. Când electromagnetul este pornit, acesta trage o pârghie care deplasează un întrerupător, închizând o pereche de contacte și completând un circuit de ieșire.
 
-![Când este oprit, electromagnetul nu creează un câmp magnetic, dezactivând întrerupătorul pentru circuitul de ieșire](../../../../../translated_images/ro/relay-off.c34a178a2960fecd.webp)
+![Când este oprit, electromagnetul nu creează un câmp magnetic, dezactivând întrerupătorul circuitului de ieșire](../../../../../translated_images/ro/relay-off.c34a178a2960fecd.webp)
 
-Când circuitul de control este oprit, electromagnetul se oprește, eliberând pârghia și deschizând contactele, oprind circuitul de ieșire. Releele sunt actuatoare digitale - un semnal ridicat către releu îl pornește, un semnal scăzut îl oprește.
+Când circuitul de comandă este oprit, electromagnetul se dezactivează, eliberează pârghia și deschide contactele, oprind circuitul de ieșire. Releele sunt actuatoare digitale – un semnal de nivel ridicat pornește releul, iar un semnal de nivel scăzut îl oprește.
 
-Circuitul de ieșire poate fi utilizat pentru a alimenta hardware suplimentar, cum ar fi un sistem de irigații. Dispozitivul IoT poate porni releul, completând circuitul de ieșire care alimentează sistemul de irigații, iar plantele sunt udate. Dispozitivul IoT poate apoi opri releul, întrerupând alimentarea sistemului de irigații și oprind apa.
+Circuitul de ieșire poate fi folosit pentru a alimenta echipamente suplimentare, precum un sistem de irigare. Dispozitivul IoT poate porni releul, completând circuitul de ieșire care alimentează sistemul de irigare, iar plantele sunt udate. Apoi, dispozitivul IoT poate opri releul, întrerupând alimentarea sistemului de irigare și oprind apa.
 
-![Un releu care pornește, activând o pompă care trimite apă către o plantă](../../../../../images/strawberry-pump.gif)
+![Un releu pornește o pompă care trimite apă către o plantă](../../../../../images/strawberry-pump.gif)
 
-În videoclipul de mai sus, un releu este pornit. Un LED de pe releu se aprinde pentru a indica faptul că este pornit (unele plăci de releu au LED-uri pentru a indica dacă releul este pornit sau oprit), iar alimentarea este trimisă către pompă, pornind-o și pompa apă către o plantă.
+În videoclipul de mai sus, un releu este pornit. Un LED de pe releu se aprinde pentru a indica faptul că acesta este pornit (unele plăci cu releu au LED-uri care indică dacă releul este pornit sau oprit), iar pompa este alimentată, pornește și pompează apă către o plantă.
 
-> 💁 Releele pot fi utilizate și pentru a comuta între două circuite de ieșire în loc să pornească sau să oprească unul. Pe măsură ce pârghia se mișcă, aceasta comută un întrerupător de la completarea unui circuit de ieșire la completarea unui alt circuit de ieșire, de obicei împărțind o conexiune comună de alimentare sau o conexiune comună la masă.
+> 💁 Releele pot fi folosite și pentru a comuta între două circuite de ieșire, în loc să pornească și să oprească unul singur. Pe măsură ce pârghia se mișcă, aceasta deplasează un întrerupător de la completarea unui circuit de ieșire la completarea unui alt circuit de ieșire, care de obicei are o conexiune comună de alimentare sau de masă.
 
-✅ Faceți câteva cercetări: Există mai multe tipuri de relee, cu diferențe precum dacă circuitul de control pornește sau oprește releul atunci când este aplicată alimentarea sau circuite multiple de ieșire. Aflați despre aceste tipuri diferite.
+✅ Documentați-vă: Există mai multe tipuri de relee, cu diferențe precum modul în care circuitul de comandă pornește sau oprește releul la aplicarea alimentării și numărul circuitelor de ieșire. Aflați mai multe despre aceste tipuri.
 
-Când pârghia se mișcă, de obicei puteți auzi cum face contact cu electromagnetul printr-un clic bine definit.
+Când pârghia se mișcă, de obicei puteți auzi cum face contact cu electromagnetul, producând un clic distinct.
 
-> 💁 Un releu poate fi conectat astfel încât realizarea conexiunii să întrerupă de fapt alimentarea către releu, oprindu-l, ceea ce apoi trimite din nou alimentare către releu, pornindu-l din nou, și așa mai departe. Acest lucru înseamnă că releul va face clic foarte rapid, producând un zgomot de bâzâit. Așa funcționau unele dintre primele sonerii electrice utilizate la ușile electrice.
+> 💁 Un releu poate fi conectat astfel încât realizarea conexiunii să întrerupă, de fapt, alimentarea releului, oprindu-l; apoi, acesta realimentează releul, care pornește din nou, și tot așa. Astfel, releul face clicuri foarte rapide, producând un bâzâit. Așa funcționau unele dintre primele sonerii electrice.
 
 ### Alimentarea releului
 
-Electromagnetul nu are nevoie de multă putere pentru a se activa și a trage pârghia, acesta poate fi controlat folosind ieșirea de 3.3V sau 5V de la un kit de dezvoltare IoT. Circuitul de ieșire poate transporta mult mai multă putere, în funcție de releu, inclusiv tensiune de rețea sau chiar niveluri mai mari de putere pentru utilizare industrială. Astfel, un kit de dezvoltare IoT poate controla un sistem de irigații, de la o pompă mică pentru o singură plantă, până la un sistem industrial masiv pentru o fermă comercială întreagă.
+Electromagnetul nu are nevoie de multă energie pentru a se activa și a trage pârghia; poate fi controlat folosind ieșirea de 3,3 V sau 5 V a unui kit de dezvoltare IoT. Circuitul de ieșire poate suporta o putere mult mai mare, în funcție de releu, inclusiv tensiunea rețelei electrice sau chiar niveluri de putere mai mari, pentru uz industrial. În acest fel, un kit de dezvoltare IoT poate controla un sistem de irigare, de la o pompă mică pentru o singură plantă până la un sistem industrial uriaș pentru o întreagă fermă comercială.
 
-![Un releu Grove cu circuitul de control, circuitul de ieșire și releul etichetate](../../../../../translated_images/ro/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Un releu Grove cu circuitul de comandă, circuitul de ieșire și releul etichetate](../../../../../translated_images/ro/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Imaginea de mai sus arată un releu Grove. Circuitul de control se conectează la un dispozitiv IoT și pornește sau oprește releul folosind 3.3V sau 5V. Circuitul de ieșire are două terminale, oricare dintre ele poate fi alimentare sau masă. Circuitul de ieșire poate gestiona până la 250V la 10A, suficient pentru o gamă de dispozitive alimentate de la rețea. Puteți găsi relee care pot gestiona chiar și niveluri mai mari de putere.
+Imaginea de mai sus prezintă un releu Grove. Circuitul de comandă se conectează la un dispozitiv IoT și pornește sau oprește releul folosind 3,3 V sau 5 V. Circuitul de ieșire are două borne; oricare dintre ele poate fi pentru alimentare sau masă. Circuitul de ieșire poate suporta până la 250 V la 10 A, suficient pentru o gamă largă de dispozitive alimentate de la rețea. Puteți găsi relee care suportă niveluri de putere și mai mari.
 
 ![O pompă conectată printr-un releu](../../../../../translated_images/ro/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-În imaginea de mai sus, alimentarea este furnizată unei pompe printr-un releu. Există un fir roșu care conectează terminalul +5V al unei surse de alimentare USB la un terminal al circuitului de ieșire al releului și un alt fir roșu care conectează celălalt terminal al circuitului de ieșire la pompă. Un fir negru conectează pompa la masă pe sursa de alimentare USB. Când releul se pornește, acesta completează circuitul, trimițând 5V către pompă, pornind pompa.
+În imaginea de mai sus, pompa este alimentată printr-un releu. Un fir roșu conectează borna de +5 V a unei surse de alimentare USB la una dintre bornele circuitului de ieșire al releului, iar un alt fir roșu conectează cealaltă bornă a circuitului de ieșire la pompă. Un fir negru conectează pompa la borna de masă a sursei de alimentare USB. Când releul pornește, acesta completează circuitul, trimițând 5 V către pompă, care pornește.
 
 ## Controlul unui releu
 
-Puteți controla un releu de pe kitul dumneavoastră de dezvoltare IoT.
+Puteți controla un releu de la kitul dumneavoastră de dezvoltare IoT.
 
-### Sarcină - controlul unui releu
+### Sarcină – controlarea unui releu
 
-Parcurgeți ghidul relevant pentru a controla un releu folosind dispozitivul dumneavoastră IoT:
+Parcurgeți ghidul corespunzător pentru a controla un releu folosind dispozitivul IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Computer cu o singură placă - Raspberry Pi](pi-relay.md)
-* [Computer cu o singură placă - Dispozitiv virtual](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Computer cu o singură placă – Raspberry Pi](pi-relay.md)
+* [Computer cu o singură placă – dispozitiv virtual](virtual-device-relay.md)
 
-## Controlul plantei prin MQTT
+## Controlarea plantei prin MQTT
 
-Până acum, releul dumneavoastră este controlat direct de dispozitivul IoT pe baza unei singure citiri a umidității solului. Într-un sistem de irigații comercial, logica de control va fi centralizată, permițând luarea deciziilor privind udarea pe baza datelor de la mai mulți senzori și permițând modificarea configurației într-un singur loc. Pentru a simula acest lucru, puteți controla releul prin MQTT.
+Până acum, releul este controlat direct de dispozitivul IoT, pe baza unei singure citiri a umidității solului. Într-un sistem comercial de irigare, logica de control este centralizată, ceea ce îi permite să ia decizii privind udarea folosind date de la mai mulți senzori și să schimbe orice configurație dintr-un singur loc. Pentru a simula acest lucru, puteți controla releul prin MQTT.
 
-### Sarcină - controlul releului prin MQTT
+### Sarcină – controlarea releului prin MQTT
 
-1. Adăugați bibliotecile/pachetele pip MQTT relevante și codul la proiectul `soil-moisture-sensor` pentru a vă conecta la MQTT. Denumiți ID-ul clientului ca `soilmoisturesensor_client` prefixat cu ID-ul dumneavoastră.
+1. Adăugați bibliotecile MQTT corespunzătoare/pachetele pip și codul în `soil-moisture-sensor` proiect pentru a vă conecta la MQTT. Denumiți ID-ul clientului `soilmoisturesensor_client` urmat de ID-ul dumneavoastră.
 
-    > ⚠️ Puteți consulta [instrucțiunile pentru conectarea la MQTT în proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Puteți consulta [instrucțiunile pentru conectarea la MQTT din proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Adăugați codul relevant al dispozitivului pentru a trimite telemetrie cu setările de umiditate a solului. Pentru mesajul de telemetrie, denumiți proprietatea `soil_moisture`.
+1. Adăugați codul corespunzător pentru dispozitiv, ca să trimiteți telemetrie cu valorile umidității solului. Pentru mesajul de telemetrie, denumiți proprietatea `soil_moisture`.
 
-    > ⚠️ Puteți consulta [instrucțiunile pentru trimiterea telemetriei către MQTT în proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Puteți consulta [instrucțiunile pentru trimiterea telemetriei către MQTT din proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Creați un cod de server local pentru a vă abona la telemetrie și pentru a trimite o comandă pentru a controla releul într-un folder numit `soil-moisture-sensor-server`. Denumiți proprietatea din mesajul de comandă `relay_on` și setați ID-ul clientului ca `soilmoisturesensor_server` prefixat cu ID-ul dumneavoastră. Păstrați aceeași structură ca și codul serverului pe care l-ați scris pentru proiectul 1, lecția 4, deoarece veți adăuga la acest cod mai târziu în această lecție.
+1. Creați cod pentru un server local care să se aboneze la telemetrie și să trimită o comandă pentru controlarea releului, într-un dosar numit `soil-moisture-sensor-server`. Denumiți proprietatea din mesajul de comandă `relay_on`și setați ID-ul clientului la `soilmoisturesensor_server` urmat de ID-ul dumneavoastră. Păstrați aceeași structură ca în codul serverului scris pentru proiectul 1, lecția 4, deoarece veți adăuga la acest cod mai târziu în această lecție.
 
-    > ⚠️ Puteți consulta [instrucțiunile pentru trimiterea telemetriei către MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) și [trimiterea comenzilor prin MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) în proiectul 1, lecția 4, dacă este necesar.
+    > ⚠️ Puteți consulta [instrucțiunile pentru trimiterea telemetriei către MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) și [trimiterea comenzilor prin MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) din proiectul 1, lecția 4, dacă este necesar.
 
-1. Adăugați codul relevant al dispozitivului pentru a controla releul din comenzile primite, folosind proprietatea `relay_on` din mesaj. Trimiteți `true` pentru `relay_on` dacă `soil_moisture` este mai mare de 450, altfel trimiteți `false`, la fel ca logica pe care ați adăugat-o anterior pentru dispozitivul IoT.
+1. Adăugați codul corespunzător pentru dispozitiv, astfel încât să controleze releul pe baza comenzilor primite, folosind proprietatea `relay_on` din mesaj. Trimiteți true pentru `relay_on` dacă valoarea `soil_moisture` este mai mare decât 450; în caz contrar, trimiteți false, la fel ca în logica adăugată anterior pentru dispozitivul IoT.
 
-    > ⚠️ Puteți consulta [instrucțiunile pentru răspunsul la comenzile de la MQTT în proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Puteți consulta [instrucțiunile pentru răspunsul la comenzile primite prin MQTT din proiectul 1, lecția 4, dacă este necesar](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Puteți găsi acest cod în folderul [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt).
+> 💁 Puteți găsi acest cod în dosarul [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Asigurați-vă că codul rulează pe dispozitivul și serverul local și testați-l modificând nivelurile de umiditate ale solului, fie prin schimbarea valorilor trimise de senzorul virtual, fie prin modificarea nivelurilor de umiditate ale solului prin adăugarea de apă sau scoaterea senzorului din sol.
+Asigurați-vă că acest cod rulează pe dispozitiv și pe serverul local, apoi testați-l schimbând nivelurile de umiditate ale solului, fie prin modificarea valorilor trimise de senzorul virtual, fie prin modificarea nivelului de umiditate al solului, adăugând apă sau scoțând senzorul din sol.
 
-## Sincronizarea senzorilor și actuatoarelor
+## Temporizarea senzorilor și actuatoarelor
 
-În lecția 3, ați construit o lampă de noapte - un LED care se aprinde imediat ce un nivel scăzut de lumină este detectat de un senzor de lumină. Senzorul de lumină detecta o schimbare a nivelurilor de lumină instantaneu, iar dispozitivul putea răspunde rapid, fiind limitat doar de lungimea întârzierii din funcția `loop` sau `while True:`. Ca dezvoltator IoT, nu vă puteți baza întotdeauna pe un astfel de ciclu de feedback rapid.
+În lecția 3, ați construit o lumină de veghe – un LED care se aprinde imediat ce un senzor de lumină detectează un nivel scăzut de lumină. Senzorul de lumină detecta instantaneu schimbările nivelurilor de lumină, iar dispozitivul putea reacționa rapid, fiind limitat doar de durata întârzierii din funcția `loop` sau din `while True:` buclă. În calitate de dezvoltator IoT, nu vă puteți baza întotdeauna pe o buclă de reacție atât de rapidă.
 
-### Sincronizarea pentru umiditatea solului
+### Temporizarea în cazul umidității solului
 
-Dacă ați realizat lecția anterioară despre umiditatea solului folosind un senzor fizic, ați observat probabil că a durat câteva secunde până când citirea umidității solului a scăzut după ce ați udat planta. Acest lucru nu se întâmplă deoarece senzorul este lent, ci pentru că apa are nevoie de timp pentru a se infiltra în sol.
-💁 Dacă ai udat prea aproape de senzor, este posibil să fi observat cum citirea a scăzut rapid, apoi a revenit - acest lucru se întâmplă deoarece apa din apropierea senzorului se răspândește în restul solului, reducând umiditatea solului în jurul senzorului.
-![O citire a umidității solului de 658 nu se schimbă în timpul udării, ci scade la 320 după udare, când apa a pătruns în sol](../../../../../translated_images/ro/soil-moisture-travel.a0e31af222cf1438.webp)
+Dacă ați făcut lecția anterioară despre umiditatea solului folosind un senzor fizic, probabil ați observat că au trecut câteva secunde până când valoarea umidității solului a scăzut după ce ați udat planta. Nu pentru că senzorul este lent, ci pentru că apa are nevoie de timp să se infiltreze în sol.
 
-În diagrama de mai sus, o citire a umidității solului indică 658. Planta este udată, dar această citire nu se schimbă imediat, deoarece apa nu a ajuns încă la senzor. Udarea poate chiar să se termine înainte ca apa să ajungă la senzor, iar valoarea scade pentru a reflecta noul nivel de umiditate.
+> 💁 Dacă ați udat prea aproape de senzor, este posibil să fi văzut valoarea scăzând rapid, apoi crescând din nou – acest lucru se întâmplă deoarece apa din apropierea senzorului se răspândește în restul solului, reducând umiditatea solului din jurul senzorului.
 
-Dacă ai scrie cod pentru a controla un sistem de irigare printr-un releu bazat pe nivelurile de umiditate ale solului, ar trebui să iei în considerare această întârziere și să construiești o sincronizare mai inteligentă în dispozitivul IoT.
+![O măsurătoare a umidității solului de 658 nu se schimbă în timpul udării; scade la 320 abia după ce apa s-a infiltrat în sol](../../../../../translated_images/ro/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Ia un moment să te gândești cum ai putea face acest lucru.
+În diagrama de mai sus, valoarea umidității solului este 658. Planta este udată, dar această valoare nu se schimbă imediat, deoarece apa încă nu a ajuns la senzor. Udarea se poate chiar termina înainte ca apa să ajungă la senzor și valoarea să scadă pentru a reflecta noul nivel de umiditate.
 
-### Controlul sincronizării senzorului și actuatorului
+Dacă ați scrie cod pentru a controla un sistem de irigare printr-un releu, pe baza nivelului de umiditate a solului, ar trebui să luați în considerare această întârziere și să implementați o temporizare mai inteligentă în dispozitivul IoT.
 
-Imaginează-ți că ai fost însărcinat să construiești un sistem de irigare pentru o fermă. Pe baza tipului de sol, nivelul ideal de umiditate al solului pentru plantele cultivate a fost determinat să corespundă unei citiri de tensiune analogică de 400-450.
+✅ Gândiți-vă puțin cum ați putea face acest lucru.
 
-Ai putea programa dispozitivul în același mod ca o lampă de noapte - tot timpul cât senzorul citește peste 450, pornește un releu pentru a activa o pompă. Problema este că apa durează ceva timp să ajungă de la pompă, prin sol, la senzor. Senzorul va opri apa când detectează un nivel de 450, dar nivelul de apă va continua să scadă pe măsură ce apa pompată continuă să pătrundă în sol. Rezultatul final este risipa de apă și riscul de deteriorare a rădăcinilor.
+### Controlul temporizării senzorilor și actuatoarelor
 
-✅ Amintește-ți - prea multă apă poate fi la fel de dăunătoare pentru plante ca prea puțină și reprezintă o risipă de resurse prețioase.
+Imaginați-vă că vi s-a cerut să construiți un sistem de irigare pentru o fermă. Pe baza tipului de sol, s-a constatat că nivelul ideal de umiditate a solului pentru plantele cultivate corespunde unei citiri a tensiunii analogice de 400–450.
 
-Soluția mai bună este să înțelegi că există o întârziere între activarea actuatorului și schimbarea proprietății citite de senzor. Aceasta înseamnă că nu doar senzorul ar trebui să aștepte un timp înainte de a măsura din nou valoarea, ci și actuatorul trebuie să se oprească pentru o perioadă înainte de următoarea măsurare a senzorului.
+Ați putea programa dispozitivul la fel ca lumina de veghe: ori de câte ori senzorul citește o valoare mai mare de 450, porniți un releu pentru a activa o pompă. Problema este că apa are nevoie de timp pentru a ajunge de la pompă, prin sol, până la senzor. Senzorul va opri apa când detectează valoarea 450, dar valoarea va continua să scadă pe măsură ce apa pompată se infiltrează în sol. Rezultatul este risipirea apei și riscul de deteriorare a rădăcinilor.
 
-Cât timp ar trebui să fie activ releul de fiecare dată? Este mai bine să fii precaut și să activezi releul pentru o perioadă scurtă, apoi să aștepți ca apa să pătrundă, apoi să verifici din nou nivelurile de umiditate. La urma urmei, poți oricând să-l pornești din nou pentru a adăuga mai multă apă, dar nu poți elimina apa din sol.
+✅ Rețineți – prea multă apă poate fi la fel de dăunătoare pentru plante ca prea puțină și irosește o resursă prețioasă.
 
-> 💁 Acest tip de control al sincronizării este foarte specific dispozitivului IoT pe care îl construiești, proprietății pe care o măsori și senzorilor și actuatoarelor utilizate.
+Soluția mai bună este să înțelegi că există o întârziere între momentul în care actuatorul se activează și momentul în care se schimbă proprietatea citită de senzor. Asta înseamnă că senzorul nu ar trebui doar să aștepte un timp înainte de a măsura din nou valoarea, ci și actuatorul ar trebui să fie oprit o perioadă înainte de următoarea măsurătoare a senzorului.
 
-![O plantă de căpșuni conectată la apă printr-o pompă, cu pompa conectată la un releu. Releul și un senzor de umiditate al solului din plantă sunt ambele conectate la un Raspberry Pi](../../../../../translated_images/ro/strawberry-with-pump.b410fc72ac6aabad.webp)
+Cât timp ar trebui să fie pornit releul de fiecare dată? Este mai bine să fii precaut și să pornești releul doar pentru scurt timp, apoi să aștepți ca apa să se infiltreze și să verifici din nou nivelul de umiditate. La urma urmei, îl poți porni oricând din nou pentru a adăuga mai multă apă, dar nu poți scoate apa din sol.
 
-De exemplu, am o plantă de căpșuni cu un senzor de umiditate al solului și o pompă controlată de un releu. Am observat că atunci când adaug apă, durează aproximativ 20 de secunde pentru ca citirea umidității solului să se stabilizeze. Aceasta înseamnă că trebuie să opresc releul și să aștept 20 de secunde înainte de a verifica nivelurile de umiditate. Prefer să am prea puțină apă decât prea multă - pot oricând să pornesc pompa din nou, dar nu pot elimina apa din plantă.
+> 💁 Acest tip de control al temporizării depinde foarte mult de dispozitivul IoT pe care îl construiești, de proprietatea pe care o măsori și de senzorii și actuatorii utilizați.
 
-![Pasul 1, măsoară. Pasul 2, adaugă apă. Pasul 3, așteaptă ca apa să pătrundă în sol. Pasul 4, măsoară din nou](../../../../../translated_images/ro/soil-moisture-delay.865f3fae206db01d.webp)
+![O plantă de căpșuni conectată la o sursă de apă printr-o pompă, pompa fiind conectată la un releu. Atât releul, cât și un senzor de umiditate a solului din plantă sunt conectate la un Raspberry Pi](../../../../../translated_images/ro/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Aceasta înseamnă că cel mai bun proces ar fi un ciclu de udare care arată astfel:
+De exemplu, am o plantă de căpșuni cu un senzor de umiditate a solului și o pompă controlată de un releu. Am observat că, atunci când adaug apă, durează aproximativ 20 de secunde până când valoarea umidității solului se stabilizează. Asta înseamnă că trebuie să opresc releul și să aștept 20 de secunde înainte de a verifica nivelul de umiditate. Prefer să fie prea puțină apă decât prea multă — pot porni din nou pompa, dar nu pot scoate apa din plantă.
 
-* Pornește pompa pentru 5 secunde
-* Așteaptă 20 de secunde
-* Verifică umiditatea solului
-* Dacă nivelul este încă peste ceea ce este necesar, repetă pașii de mai sus
+![Pasul 1: efectuați o măsurătoare. Pasul 2: adăugați apă. Pasul 3: așteptați ca apa să se infiltreze în sol. Pasul 4: efectuați din nou o măsurătoare](../../../../../translated_images/ro/soil-moisture-delay.865f3fae206db01d.webp)
 
-5 secunde ar putea fi prea mult pentru pompă, mai ales dacă nivelurile de umiditate sunt doar puțin peste nivelul necesar. Cel mai bun mod de a ști ce sincronizare să folosești este să încerci, apoi să ajustezi pe baza datelor senzorului, cu un ciclu constant de feedback. Acest lucru poate duce chiar la o sincronizare mai granulară, cum ar fi pornirea pompei pentru 1s pentru fiecare 100 peste nivelul necesar de umiditate al solului, în loc de 5 secunde fixe.
+Asta înseamnă că procesul optim ar fi un ciclu de udare de tipul următor:
 
-✅ Fă niște cercetări: Există alte considerații legate de sincronizare? Planta poate fi udată oricând nivelul de umiditate al solului este prea scăzut sau există momente specifice ale zilei care sunt bune sau rele pentru udarea plantelor?
+* Porniți pompa timp de 5 secunde
+* Așteptați 20 de secunde
+* Verificați umiditatea solului
+* Dacă nivelul este încă peste cel necesar, repetați pașii de mai sus
 
-> 💁 Predicțiile meteo pot fi, de asemenea, luate în considerare atunci când controlezi sistemele automate de udare pentru cultivarea în aer liber. Dacă se așteaptă ploaie, udarea poate fi amânată până după ce ploaia se termină. În acel moment, solul poate fi suficient de umed încât să nu mai necesite udare, mult mai eficient decât risipirea apei prin udare chiar înainte de ploaie.
+5 secunde ar putea fi prea mult pentru pompă, mai ales dacă nivelul de umiditate este doar puțin peste cel necesar. Cel mai bun mod de a afla ce temporizare să folosiți este să o încercați, apoi să o ajustați pe baza datelor de la senzor, folosind o buclă de feedback constantă. Astfel se poate ajunge chiar la o temporizare mai precisă, de exemplu pornirea pompei timp de 1 s pentru fiecare 100 de unități peste umiditatea necesară a solului, în locul unei durate fixe de 5 secunde.
 
-## Adaugă sincronizare serverului de control al plantei
+✅ Documentează-te: Există și alte aspecte legate de temporizare de care trebuie să ții cont? Planta poate fi udată oricând umiditatea solului este prea scăzută sau există anumite momente ale zilei potrivite ori nepotrivite pentru udarea plantelor?
 
-Codul serverului poate fi modificat pentru a adăuga control în jurul sincronizării ciclului de udare și a așteptării schimbării nivelurilor de umiditate ale solului. Logica serverului pentru controlul sincronizării releului este:
+> 💁 Prognozele meteo pot fi luate în considerare și atunci când controlezi sisteme automate de udare pentru culturi în aer liber. Dacă se așteaptă ploaie, udarea poate fi amânată până după ce se oprește ploaia. În acel moment, solul poate fi suficient de umed încât să nu mai fie nevoie de udare, ceea ce este mult mai eficient decât să irosești apă udând chiar înainte de ploaie.
 
-1. Mesaj de telemetrie primit
-1. Verifică nivelul de umiditate al solului
-1. Dacă este în regulă, nu face nimic. Dacă citirea este prea mare (ceea ce înseamnă că umiditatea solului este prea scăzută), atunci:
-    1. Trimite o comandă pentru a porni releul
-    1. Așteaptă 5 secunde
-    1. Trimite o comandă pentru a opri releul
-    1. Așteaptă 20 de secunde pentru ca nivelurile de umiditate ale solului să se stabilizeze
+## Adăugați temporizarea la serverul de control al plantei
 
-Ciclul de udare, procesul de la primirea mesajului de telemetrie până la pregătirea pentru procesarea din nou a nivelurilor de umiditate ale solului, durează aproximativ 25 de secunde. Trimitem nivelurile de umiditate ale solului la fiecare 10 secunde, astfel încât există o suprapunere în care un mesaj este primit în timp ce serverul așteaptă stabilizarea nivelurilor de umiditate ale solului, ceea ce ar putea începe un alt ciclu de udare.
+Codul serverului poate fi modificat pentru a adăuga controlul temporizării ciclului de udare și pentru a aștepta schimbarea nivelului de umiditate a solului. Logica serverului pentru controlul temporizării releului este următoarea:
 
-Există două opțiuni pentru a rezolva acest lucru:
+1. Se primește un mesaj de telemetrie
+1. Se verifică nivelul de umiditate a solului
+1. Dacă este în regulă, nu se face nimic. Dacă valoarea este prea mare (adică umiditatea solului este prea scăzută) atunci:
+    1. Se trimite o comandă pentru a porni releul
+    1. Se așteaptă 5 secunde
+    1. Se trimite o comandă pentru a opri releul
+    1. Se așteaptă 20 de secunde pentru ca nivelul de umiditate a solului să se stabilizeze
 
-* Schimbă codul dispozitivului IoT pentru a trimite telemetrie doar o dată pe minut, astfel încât ciclul de udare să fie complet înainte de trimiterea următorului mesaj
-* Dezabonează-te de la telemetrie în timpul ciclului de udare
+Ciclul de udare — procesul de la primirea mesajului de telemetrie până când sistemul este pregătit să proceseze din nou nivelul de umiditate a solului — durează aproximativ 25 de secunde. Trimitem nivelurile de umiditate a solului la fiecare 10 secunde, așa că există o suprapunere: se primește un mesaj în timp ce serverul așteaptă stabilizarea nivelului de umiditate a solului, ceea ce ar putea declanșa un alt ciclu de udare.
 
-Prima opțiune nu este întotdeauna o soluție bună pentru fermele mari. Fermierul ar putea dori să captureze nivelurile de umiditate ale solului în timp ce solul este udat pentru o analiză ulterioară, de exemplu pentru a fi conștient de fluxul de apă în diferite zone ale fermei pentru a ghida o udare mai țintită. A doua opțiune este mai bună - codul ignoră doar telemetria atunci când nu o poate folosi, dar telemetria este încă acolo pentru alte servicii care ar putea să se aboneze la ea.
+Există două opțiuni pentru a rezolva această problemă:
 
-> 💁 Datele IoT nu sunt trimise de la un singur dispozitiv la un singur serviciu, ci mai multe dispozitive pot trimite date către un broker, iar mai multe servicii pot asculta datele de la broker. De exemplu, un serviciu ar putea asculta datele de umiditate ale solului și să le stocheze într-o bază de date pentru analiză ulterioară. Un alt serviciu poate asculta aceeași telemetrie pentru a controla un sistem de irigare.
+* Modificați codul dispozitivului IoT astfel încât să trimită telemetrie doar o dată pe minut; astfel, ciclul de udare se va încheia înainte de trimiterea mesajului următor
+* Dezabonați-vă de la telemetrie pe durata ciclului de udare
 
-### Sarcină - adaugă sincronizare serverului de control al plantei
+Prima opțiune nu este întotdeauna o soluție bună pentru fermele mari. Fermierul ar putea dori să înregistreze nivelurile de umiditate a solului în timp ce solul este udat, pentru analize ulterioare, de exemplu, pentru a observa debitul de apă în diferite zone ale fermei și a putea direcționa udarea mai precis. A doua opțiune este mai bună — codul pur și simplu ignoră telemetria atunci când nu o poate folosi, dar telemetria este în continuare disponibilă pentru alte servicii care s-ar putea abona la ea.
 
-Actualizează codul serverului pentru a rula releul timp de 5 secunde, apoi așteaptă 20 de secunde.
+> 💁 Datele IoT nu sunt trimise doar de la un singur dispozitiv către un singur serviciu; mai multe dispozitive pot trimite date către un broker, iar mai multe servicii pot asculta datele de la broker. De exemplu, un serviciu ar putea asculta datele privind umiditatea solului și le-ar putea stoca într-o bază de date pentru analize ulterioare. Un alt serviciu poate asculta aceeași telemetrie pentru a controla un sistem de irigare.
 
-1. Deschide folderul `soil-moisture-sensor-server` în VS Code dacă nu este deja deschis. Asigură-te că mediul virtual este activat.
+### Sarcină — adăugați temporizarea la serverul de control al plantei
 
-1. Deschide fișierul `app.py`
+Actualizați codul serverului astfel încât să pornească releul timp de 5 secunde, apoi să aștepte 20 de secunde.
 
-1. Adaugă următorul cod în fișierul `app.py` sub importurile existente:
+1. Deschideți `soil-moisture-sensor-server` folderul în VS Code dacă nu este deja deschis. Asigurați-vă că mediul virtual este activat.
+
+1. Deschideți `app.py` fișierul
+
+1. Adăugați următorul cod în `app.py` fișier, după importurile existente:
 
     ```python
     import threading
     ```
 
-    Această instrucțiune importă `threading` din bibliotecile Python, permițând Python să execute alt cod în timp ce așteaptă.
+    Această instrucțiune importă `threading` din bibliotecile Python; threading permite Python să execute alt cod în timp ce așteaptă.
 
-1. Adaugă următorul cod înainte de funcția `handle_telemetry` care gestionează mesajele de telemetrie primite de codul serverului:
+1. Adăugați următorul cod înaintea funcției `handle_telemetry` care gestionează mesajele de telemetrie primite de codul serverului:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    Acesta definește cât timp să ruleze releul (`water_time`) și cât timp să aștepte după aceea pentru a verifica umiditatea solului (`wait_time`).
+    Aceasta definește durata de funcționare a releului (`water_time`)și durata așteptării ulterioare înainte de a verifica umiditatea solului (`wait_time`).
 
-1. Sub acest cod, adaugă următorul:
+1. Adăugați următorul cod sub acest cod:
 
     ```python
     def send_relay_command(client, state):
@@ -224,9 +226,9 @@ Actualizează codul serverului pentru a rula releul timp de 5 secunde, apoi așt
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Acest cod definește o funcție numită `send_relay_command` care trimite o comandă prin MQTT pentru a controla releul. Telemetria este creată ca un dicționar, apoi convertită într-un șir JSON. Valoarea transmisă în `state` determină dacă releul ar trebui să fie pornit sau oprit.
+    Acest cod definește o funcție numită `send_relay_command` care trimite o comandă prin MQTT pentru a controla releul. Telemetria este creată sub forma unui dicționar, apoi convertită într-un șir JSON. Valoarea transmisă către `state` stabilește dacă releul trebuie să fie pornit sau oprit.
 
-1. După funcția `send_relay_code`, adaugă următorul cod:
+1. După funcția `send_relay_code` adăugați următorul cod:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Actualizează codul serverului pentru a rula releul timp de 5 secunde, apoi așt
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Acesta definește o funcție pentru a controla releul pe baza sincronizării necesare. Începe prin dezabonarea de la telemetrie, astfel încât mesajele de umiditate ale solului să nu fie procesate în timpul udării. Apoi trimite o comandă pentru a porni releul. Așteaptă `water_time` înainte de a trimite o comandă pentru a opri releul. În final, așteaptă ca nivelurile de umiditate ale solului să se stabilizeze timp de `wait_time` secunde. Apoi se re-abonează la telemetrie.
+    Aceasta definește o funcție pentru controlul releului în funcție de temporizarea necesară. Mai întâi, se dezabonează de la telemetrie, astfel încât mesajele despre umiditatea solului să nu fie procesate în timpul udării. Apoi trimite o comandă pentru a porni releul. După aceea, așteaptă `water_time` înainte de a trimite o comandă pentru a opri releul. În final, așteaptă ca nivelul de umiditate a solului să se stabilizeze timp de `wait_time` secunde. Apoi se abonează din nou la telemetrie.
 
-1. Schimbă funcția `handle_telemetry` cu următoarea:
+1. Modificați funcția `handle_telemetry` după cum urmează:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Actualizează codul serverului pentru a rula releul timp de 5 secunde, apoi așt
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Acest cod verifică nivelul de umiditate al solului. Dacă este mai mare de 450, solul are nevoie de udare, astfel încât apelează funcția `control_relay`. Această funcție rulează pe un fir separat, în fundal.
+    Acest cod verifică nivelul de umiditate a solului. Dacă este mai mare de 450, solul trebuie udat, așa că apelează funcția `control_relay` . Această funcție rulează pe un fir de execuție separat, în fundal.
 
-1. Asigură-te că dispozitivul IoT funcționează, apoi rulează acest cod. Schimbă nivelurile de umiditate ale solului și observă ce se întâmplă cu releul - ar trebui să se pornească timp de 5 secunde, apoi să rămână oprit cel puțin 20 de secunde, pornindu-se doar dacă nivelurile de umiditate ale solului nu sunt suficiente.
+1. Asigurați-vă că dispozitivul IoT funcționează, apoi rulați acest cod. Modificați nivelurile de umiditate a solului și observați ce se întâmplă cu releul — ar trebui să pornească timp de 5 secunde, apoi să rămână oprit cel puțin 20 de secunde, pornind din nou doar dacă nivelul de umiditate a solului nu este suficient.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,20 +272,20 @@ Actualizează codul serverului pentru a rula releul timp de 5 secunde, apoi așt
     Message received: {'soil_moisture': 302}
     ```
 
-    Un mod bun de a testa acest lucru într-un sistem de irigare simulat este să folosești sol uscat, apoi să torni apă manual în timp ce releul este pornit, oprindu-te din turnat când releul se oprește.
+    O modalitate bună de a testa acest lucru într-un sistem de irigare simulat este să folosiți sol uscat, apoi să turnați apă manual în timp ce releul este pornit și să vă opriți când releul se dezactivează.
 
-> 💁 Poți găsi acest cod în folderul [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing).
+> 💁 Puteți găsi acest cod în folderul [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Dacă vrei să folosești o pompă pentru a construi un sistem de irigare real, poți folosi o [pompă de apă de 6V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) cu o [sursă de alimentare USB](https://www.adafruit.com/product/3628). Asigură-te că alimentarea către sau de la pompă este conectată prin releu.
+> 💁 Dacă doriți să folosiți o pompă pentru a construi un sistem de irigare real, puteți utiliza o [pompă de apă de 6 V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) cu o [sursă de alimentare USB cu borne](https://www.adafruit.com/product/3628). Asigurați-vă că alimentarea electrică a pompei este conectată prin releu.
 
 ---
 
 ## 🚀 Provocare
 
-Te poți gândi la alte dispozitive IoT sau electrice care au o problemă similară, în care durează ceva timp pentru ca rezultatele actuatorului să ajungă la senzor? Probabil ai câteva în casa sau școala ta.
+Vă puteți gândi la alte dispozitive IoT sau electrice care au o problemă asemănătoare, în care durează un timp până când efectele actuatorului ajung să fie detectate de senzor? Probabil aveți câteva astfel de dispozitive acasă sau la școală.
 
 * Ce proprietăți măsoară?
-* Cât timp durează pentru ca proprietatea să se schimbe după utilizarea actuatorului?
+* Cât durează până când se schimbă proprietatea după folosirea unui actuator?
 * Este în regulă ca proprietatea să depășească valoarea necesară?
 * Cum poate fi readusă la valoarea necesară, dacă este nevoie?
 
@@ -293,13 +295,15 @@ Te poți gândi la alte dispozitive IoT sau electrice care au o problemă simila
 
 ## Recapitulare și studiu individual
 
-* Citește mai multe despre relee, inclusiv utilizarea lor istorică în centralele telefonice, pe [pagina Wikipedia despre relee](https://wikipedia.org/wiki/Relay).
+* Citiți mai multe despre relee, inclusiv despre utilizarea lor istorică în centralele telefonice, pe [pagina Wikipedia despre relee](https://wikipedia.org/wiki/Relay).
 
 ## Temă
 
-[Construiește un ciclu de udare mai eficient](assignment.md)
+[Construiți un ciclu de udare mai eficient](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

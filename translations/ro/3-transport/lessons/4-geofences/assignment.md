@@ -1,23 +1,25 @@
-# Trimiterea notificărilor folosind Twilio
+# Trimite notificări folosind Twilio
 
 ## Instrucțiuni
 
-Până acum, în codul tău ai înregistrat doar distanța față de geofence. În această sarcină, va trebui să adaugi o notificare, fie un mesaj text, fie un email, atunci când coordonatele GPS se află în interiorul geofence-ului.
+Până acum, în codul tău ai doar înregistrat distanța până la geozonă. În această temă, va trebui să adaugi o notificare, fie un mesaj text, fie un e-mail, atunci când coordonatele GPS se află în interiorul geozonei.
 
-Azure Functions oferă multe opțiuni pentru legături, inclusiv cu servicii terțe, cum ar fi Twilio, o platformă de comunicații.
+Azure Functions oferă numeroase opțiuni de legare, inclusiv la servicii terțe precum Twilio, o platformă de comunicații.
 
 * Creează un cont gratuit pe [Twilio.com](https://www.twilio.com)
-* Citește documentația despre legarea Azure Functions la Twilio SMS pe pagina [Microsoft docs Twilio binding for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Citește documentația despre legarea Azure Functions la Twilio SendGrid pentru a trimite emailuri pe pagina [Microsoft docs Azure Functions SendGrid bindings](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Adaugă legătura în aplicația ta Functions pentru a fi notificat atunci când coordonatele GPS sunt fie în interiorul, fie în afara geofence-ului - nu în ambele cazuri.
+* Citește documentația despre legarea Azure Functions la Twilio SMS pe pagina [de documentație Microsoft pentru legarea Twilio la Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Citește documentația despre legarea Azure Functions la Twilio SendGrid pentru a trimite e-mailuri pe pagina [de documentație Microsoft despre legările SendGrid pentru Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Adaugă legarea la aplicația ta Functions pentru a primi notificări atunci când coordonatele GPS se află fie în interiorul, fie în exteriorul geozonei, dar nu în ambele situații.
 
 ## Criterii de evaluare
 
-| Criterii | Exemplu | Adequat | Necesită îmbunătățiri |
-| -------- | ------- | ------- | --------------------- |
-| Configurarea legăturilor funcțiilor și primirea unui email sau SMS | A reușit să configureze legăturile funcțiilor și să primească un email sau SMS atunci când coordonatele sunt în interiorul sau în afara geofence-ului, dar nu în ambele cazuri | A reușit să configureze legăturile, dar nu a reușit să trimită emailul sau SMS-ul, sau a reușit să trimită doar atunci când coordonatele erau atât în interiorul, cât și în afara geofence-ului | Nu a reușit să configureze legăturile și să trimită un email sau SMS |
+| Criterii | Exemplar | Satisfăcător | Necesită îmbunătățiri |
+| -------- | --------- | -------- | ----------------- |
+| Configurarea legărilor Functions și primirea unui e-mail sau SMS | A reușit să configureze legările Functions și să primească un e-mail sau SMS atunci când coordonatele se aflau în interiorul sau în exteriorul geozonei, dar nu în ambele situații | A reușit să configureze legările, dar nu a putut trimite e-mailul sau SMS-ul ori a putut trimite mesaje doar atunci când coordonatele se aflau atât în interiorul, cât și în exteriorul geozonei | Nu a reușit să configureze legările și să trimită un e-mail sau SMS |
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

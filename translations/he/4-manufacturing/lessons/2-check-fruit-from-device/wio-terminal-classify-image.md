@@ -1,20 +1,20 @@
 # סיווג תמונה - Wio Terminal
 
-בחלק זה של השיעור, תשלחו את התמונה שצולמה על ידי המצלמה לשירות Custom Vision כדי לסווג אותה.
+בחלק זה של השיעור, תשלחו את התמונה שצולמה במצלמה לשירות Custom Vision כדי לסווג אותה.
 
 ## סיווג תמונה
 
-שירות Custom Vision כולל API מסוג REST שניתן לקרוא לו מ-Wio Terminal כדי לסווג תמונות. ה-REST API נגיש דרך חיבור HTTPS - חיבור HTTP מאובטח.
+לשירות Custom Vision יש REST API שאפשר לקרוא לו מ־Wio Terminal כדי לסווג תמונות. הגישה ל־REST API הזה נעשית דרך חיבור HTTPS — חיבור HTTP מאובטח.
 
-כאשר מתקשרים עם נקודות קצה של HTTPS, קוד הלקוח צריך לבקש את תעודת המפתח הציבורי מהשרת שאליו ניגשים, ולהשתמש בה כדי להצפין את התעבורה שהוא שולח. דפדפן האינטרנט שלכם עושה זאת באופן אוטומטי, אך מיקרו-בקרים לא. תצטרכו לבקש את התעודה הזו באופן ידני ולהשתמש בה כדי ליצור חיבור מאובטח ל-REST API. תעודות אלו אינן משתנות, ולכן לאחר שיש לכם תעודה, ניתן להטמיע אותה בקוד האפליקציה שלכם.
+בעת תקשורת עם נקודות קצה של HTTPS, קוד הלקוח צריך לבקש מהשרת שאליו הוא ניגש את אישור המפתח הציבורי, ולהשתמש בו כדי להצפין את התעבורה שהוא שולח. דפדפן האינטרנט שלכם עושה זאת באופן אוטומטי, אך מיקרו־בקרים אינם עושים זאת. תצטרכו לבקש את האישור הזה באופן ידני ולהשתמש בו כדי ליצור חיבור מאובטח ל־REST API. האישורים האלה אינם משתנים, ולכן לאחר שיש לכם אישור, אפשר לקבע אותו בקוד היישום.
 
-תעודות אלו מכילות מפתחות ציבוריים, ואין צורך לשמור עליהן מאובטחות. ניתן להשתמש בהן בקוד המקור ולשתף אותן בפומבי במקומות כמו GitHub.
+האישורים האלה מכילים מפתחות ציבוריים, ואין צורך לשמור על סודיותם. אפשר לכלול אותם בקוד המקור ולשתף אותם באופן ציבורי במקומות כמו GitHub.
 
-### משימה - הגדרת לקוח SSL
+### משימה — הגדרת לקוח SSL
 
-1. פתחו את פרויקט האפליקציה `fruit-quality-detector` אם הוא עדיין לא פתוח.
+1. פתח את `fruit-quality-detector` פרויקט app אם הוא עדיין לא פתוח.
 
-1. פתחו את קובץ הכותרת `config.h`, והוסיפו את השורות הבאות:
+1. פתח את `config.h` קובץ הכותרת והוסף את הדברים הבאים:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,9 +54,9 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    זוהי *תעודת Microsoft Azure DigiCert Global Root G2* - אחת מהתעודות המשמשות שירותי Azure רבים ברחבי העולם.
+    זוהי תעודת *Microsoft Azure DigiCert Global Root G2* — אחת מהתעודות שבהן משתמשים שירותי Azure רבים ברחבי העולם.
 
-    > 💁 כדי לראות שזו התעודה שיש להשתמש בה, הריצו את הפקודה הבאה ב-macOS או Linux. אם אתם משתמשים ב-Windows, תוכלו להריץ את הפקודה הזו באמצעות [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -64,52 +64,52 @@
     >
     > הפלט יציג את תעודת DigiCert Global Root G2.
 
-1. פתחו את `main.cpp` והוסיפו את הוראת ההכללה הבאה:
+1. פתח את `main.cpp` והוסף את הוראת include הבאה:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. מתחת להוראות ההכללה, הכריזו על מופע של `WifiClientSecure`:
+1. מתחת להוראות ה־include, הצהר על מופע של `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    מחלקה זו מכילה קוד לתקשורת עם נקודות קצה של רשת באמצעות HTTPS.
+    המחלקה הזאת מכילה קוד לתקשורת עם נקודות קצה באינטרנט באמצעות HTTPS.
 
-1. בתוך המתודה `connectWiFi`, הגדירו את ה-WiFiClientSecure לשימוש בתעודת DigiCert Global Root G2:
+1. במתודה `connectWiFi` , הגדר את WiFiClientSecure כך שישתמש בתעודת DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### משימה - סיווג תמונה
+### משימה — סיווג תמונה
 
-1. הוסיפו את השורה הבאה כרשומה נוספת לרשימת `lib_deps` בקובץ `platformio.ini`:
+1. הוסף את השורה הבאה כשורה נוספת לרשימת `lib_deps` בקובץ `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    זה מייבא את [ArduinoJson](https://arduinojson.org), ספריית JSON עבור Arduino, שתשמש לפענוח תגובת ה-JSON מה-REST API.
+    פעולה זו מייבאת את [ArduinoJson](https://arduinojson.org), ספריית JSON של Arduino, והיא תשמש לפענוח תגובת ה־JSON מ־REST API.
 
-1. ב-`config.h`, הוסיפו קבועים עבור כתובת ה-URL של התחזית והמפתח משירות Custom Vision:
+1. בקובץ `config.h`, הוסף קבועים עבור כתובת ה־URL לחיזוי והמפתח משירות Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    החליפו `<PREDICTION_URL>` בכתובת ה-URL של התחזית מ-Custom Vision. החליפו `<PREDICTION_KEY>` במפתח התחזית.
+    החלף את `<PREDICTION_URL>` בכתובת ה־URL לחיזוי של Custom Vision. החלף את `<PREDICTION_KEY>` במפתח החיזוי.
 
-1. ב-`main.cpp`, הוסיפו הוראת הכללה עבור ספריית ArduinoJson:
+1. בקובץ `main.cpp`, הוסף הוראת include עבור ספריית ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. הוסיפו את הפונקציה הבאה ל-`main.cpp`, מעל הפונקציה `buttonPressed`.
+1. הוסף את הפונקציה הבאה ל־ `main.cpp`, מעל הפונקציה `buttonPressed` .
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@
     }
     ```
 
-    קוד זה מתחיל בהכרזה על `HTTPClient` - מחלקה המכילה מתודות לתקשורת עם REST APIs. לאחר מכן הוא מתחבר לכתובת התחזית באמצעות מופע `WiFiClientSecure` שהוגדר עם המפתח הציבורי של Azure.
+    הקוד הזה מתחיל בהכרזה על `HTTPClient` — מחלקה שמכילה מתודות לתקשורת עם REST API. לאחר מכן הוא מחבר את הלקוח לכתובת ה־URL לחיזוי באמצעות מופע `WiFiClientSecure` שהוגדר באמצעות המפתח הציבורי של Azure.
 
-    לאחר החיבור, הוא שולח כותרות - מידע על הבקשה הקרובה שתתבצע מול ה-REST API. כותרת `Content-Type` מציינת שהקריאה ל-API תשלח נתונים בינאריים גולמיים, וכותרת `Prediction-Key` מעבירה את מפתח התחזית של Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    לאחר מכן מתבצעת בקשת POST ללקוח ה-HTTP, תוך העלאת מערך בתים. מערך זה יכיל את תמונת ה-JPEG שצולמה על ידי המצלמה כאשר פונקציה זו נקראת.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 בקשות POST מיועדות לשליחת נתונים וקבלת תגובה. ישנם סוגי בקשות נוספים כמו בקשות GET שמחזירות נתונים. בקשות GET משמשות את דפדפן האינטרנט שלכם לטעינת דפי אינטרנט.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    בקשת ה-POST מחזירה קוד סטטוס תגובה. אלו ערכים מוגדרים היטב, כאשר 200 פירושו **OK** - בקשת ה-POST הצליחה.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 תוכלו לראות את כל קודי סטטוס התגובה בדף [רשימת קודי סטטוס HTTP בוויקיפדיה](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    אם מוחזר 200, התוצאה נקראת מלקוח ה-HTTP. זוהי תגובת טקסט מה-REST API עם תוצאות התחזית כקובץ JSON. ה-JSON בפורמט הבא:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@
     }
     ```
 
-    החלק החשוב כאן הוא מערך `predictions`. הוא מכיל את התחזיות, עם רשומה אחת לכל תג הכוללת את שם התג וההסתברות. ההסתברויות המוחזרות הן מספרים עשרוניים בין 0 ל-1, כאשר 0 משמעו 0% סיכוי להתאמה לתג, ו-1 משמעו 100% סיכוי.
+    החלק החשוב כאן הוא המערך `predictions` . הוא מכיל את התחזיות, עם ערך אחד לכל תגית הכולל את שם התגית ואת ההסתברות. ההסתברויות שמוחזרות הן מספרים עשרוניים בטווח 0–1: 0 מציין סיכוי של 0% להתאמה לתגית, ו־1 מציין סיכוי של 100%.
 
-    > 💁 מסווגי תמונות יחזירו את האחוזים עבור כל התגים שהוגדרו. לכל תג תהיה הסתברות שהתמונה תואמת לו.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    ה-JSON מפוענח, וההסתברויות עבור כל תג נשלחות לצג הסריאלי.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. בפונקציה `buttonPressed`, החליפו את הקוד ששומר לכרטיס ה-SD בקריאה ל-`classifyImage`, או הוסיפו אותו לאחר שהתמונה נכתבה, אך **לפני** שמוחקים את המאגר:
+1. בפונקציה `buttonPressed` , החלף את הקוד ששומר בכרטיס SD בקריאה ל־ `classifyImage`, או הוסף אותה לאחר כתיבת התמונה, אך **לפני** מחיקת המאגר:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 אם תחליפו את הקוד ששומר לכרטיס ה-SD, תוכלו לנקות את הקוד שלכם על ידי הסרת הפונקציות `setupSDCard` ו-`saveToSDCard`.
+    > 💁 אם תחליף את הקוד ששומר בכרטיס SD, תוכל לנקות את הקוד ולהסיר את הפונקציות `setupSDCard` ו־ `saveToSDCard` .
 
-1. העלו והריצו את הקוד שלכם. כוונו את המצלמה לעבר פרי ולחצו על כפתור C. תראו את הפלט בצג הסריאלי:
+1. העלה את הקוד והרץ אותו. כוון את המצלמה אל פרי ולחץ על כפתור C. הפלט יוצג בצג הטורי:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@
     unripe: 43.16%
     ```
 
-    תוכלו לראות את התמונה שצולמה, ואת הערכים הללו בלשונית **Predictions** ב-Custom Vision.
+    תוכל לראות את התמונה שצולמה ואת הערכים האלה בכרטיסייה **Predictions** ב־Custom Vision.
 
-    ![בננה ב-Custom Vision עם תחזית של 56.8% בשלה ו-43.1% לא בשלה](../../../../../translated_images/he/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/he/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 תוכלו למצוא את הקוד הזה בתיקייה [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> אפשר למצוא את הקוד הזה בתיקייה [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 תוכנית מסווג איכות הפירות שלכם הייתה הצלחה!
+😀 תוכנית סיווג איכות הפירות שלך הצליחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

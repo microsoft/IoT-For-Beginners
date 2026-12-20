@@ -1,45 +1,47 @@
-# Luo tehokkaampi kastelusykli
+# Rakenna tehokkaampi kastelujakso
 
 ## Ohjeet
 
-Tässä osiossa käsiteltiin, kuinka relettä voidaan ohjata anturidatan avulla, ja kyseinen rele voi puolestaan ohjata pumppua kastelujärjestelmässä. Määritellylle maaperälle pumpun käyttö tietyn ajan pitäisi aina vaikuttaa samalla tavalla maaperän kosteuteen. Tämä tarkoittaa, että voit arvioida, kuinka monta sekuntia kastelua vastaa tiettyä muutosta maaperän kosteuslukemassa. Tämän datan avulla voit rakentaa hallitumman kastelujärjestelmän.
+Tässä oppitunnissa käsiteltiin releen ohjaamista anturidatan avulla. Releellä voidaan puolestaan ohjata kastelujärjestelmän pumppua. Kun maaperän määrä on vakio, pumpun käyttäminen aina yhtä pitkään vaikuttaa maaperän kosteuteen samalla tavalla. Näin voit arvioida, kuinka monta sekuntia kastelua vastaa tiettyä maaperän kosteusarvon laskua. Näiden tietojen avulla voit rakentaa paremmin hallitun kastelujärjestelmän.
 
-Tässä tehtävässä lasket, kuinka kauan pumpun tulisi käydä tietyn maaperän kosteuden nousun saavuttamiseksi.
+Tässä tehtävässä lasket, kuinka pitkään pumpun pitäisi käydä, jotta maaperän kosteus nousisi tietyn verran.
 
-> ⚠️ Jos käytät virtuaalista IoT-laitteistoa, voit käydä läpi tämän prosessin, mutta simuloida tulokset lisäämällä maaperän kosteuslukemaa manuaalisesti kiinteällä määrällä sekuntia kohden, kun rele on päällä.
+> ⚠️ Jos käytät virtuaalista IoT-laitteistoa, voit käydä prosessin läpi, mutta simuloi tulokset kasvattamalla maaperän kosteusarvoa manuaalisesti kiinteällä määrällä jokaista sekuntia kohti, jonka rele on päällä.
 
 1. Aloita kuivasta maaperästä. Mittaa maaperän kosteus.
 
-1. Lisää kiinteä määrä vettä joko käyttämällä pumppua 1 sekunnin ajan tai kaatamalla kiinteä määrä vettä.
+1. Lisää kiinteä määrä vettä joko käyttämällä pumppua yhden sekunnin ajan tai kaatamalla maaperään kiinteä määrä vettä.
 
-    > Pumpun tulisi aina toimia tasaisella nopeudella, joten joka sekunti, kun pumppu käy, sen tulisi toimittaa sama määrä vettä.
+    > Pumpun pitäisi aina käydä tasaisella nopeudella, joten sen pitäisi syöttää sama määrä vettä joka sekunti.
 
-1. Odota, kunnes maaperän kosteustaso vakiintuu, ja ota lukema.
+1. Odota, kunnes maaperän kosteustaso tasaantuu, ja mittaa se.
 
-1. Toista tämä useita kertoja ja luo tuloksista taulukko. Esimerkki tällaisesta taulukosta on annettu alla.
+1. Toista tämä useita kertoja ja laadi tuloksista taulukko. Alla on esimerkki tällaisesta taulukosta.
 
-    | Pumpun kokonaisaika | Maaperän kosteus | Muutos |
+    | Pumpun kokonaiskäyntiaika | Maaperän kosteus | Lasku |
     | --- | --: | -: |
     | Kuiva | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | 1 s  | 621 | 22 |
+    | 2 s  | 601 | 20 |
+    | 3 s  | 579 | 22 |
+    | 4 s  | 560 | 19 |
+    | 5 s  | 539 | 21 |
+    | 6 s  | 521 | 18 |
 
-1. Laske keskimääräinen maaperän kosteuden muutos sekuntia kohden. Yllä olevassa esimerkissä jokainen sekunti vettä vähentää lukemaa keskimäärin 20,3.
+1. Laske, kuinka paljon maaperän kosteus kasvaa keskimäärin jokaista kastelusekuntia kohti. Yllä olevassa esimerkissä jokainen kastelusekunti laskee lukemaa keskimäärin 20,3 yksikköä.
 
-1. Käytä tätä dataa parantaaksesi palvelinkoodisi tehokkuutta, käyttämällä pumppua tarvittavan ajan, jotta maaperän kosteus saadaan halutulle tasolle.
+1. Paranna näiden tietojen avulla palvelinkoodisi tehokkuutta käyttämällä pumppua tarvittavan ajan, jotta maaperän kosteus saavuttaa halutun tason.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannusta tarvitaan |
-| -------- | ----------- | -------- | -------------------- |
-| Maaperän kosteuden mittaus | Osaa ottaa useita lukemia kiinteiden vesimäärien lisäämisen jälkeen | Osaa ottaa joitakin lukemia kiinteiden vesimäärien lisäämisen jälkeen | Osaa ottaa vain yhden tai kaksi lukemaa tai ei osaa käyttää kiinteitä vesimääriä |
-| Palvelinkoodin kalibrointi | Osaa laskea keskimääräisen maaperän kosteuden muutoksen ja päivittää palvelinkoodin käyttämään tätä | Osaa laskea keskimääräisen muutoksen, mutta ei osaa päivittää palvelinkoodia, tai ei osaa laskea keskimääräistä oikein, mutta käyttää tätä arvoa palvelinkoodin päivittämiseen oikein | Ei osaa laskea keskimääräistä muutosta tai päivittää palvelinkoodia |
+| Kriteerit | Erinomainen | Riittävä | Vaatii parantamista |
+| -------- | --------- | -------- | ----------------- |
+| Maaperän kosteustietojen kerääminen | Pystyy keräämään useita lukemia, kun maaperään on lisätty kiinteitä vesimääriä | Pystyy keräämään joitakin lukemia, kun maaperään on lisätty kiinteitä vesimääriä | Pystyy keräämään vain yhden tai kaksi lukemaa tai ei pysty käyttämään kiinteitä vesimääriä |
+| Palvelinkoodin kalibrointi | Pystyy laskemaan maaperän kosteuslukeman keskimääräisen laskun ja päivittämään palvelinkoodin käyttämään tätä arvoa | Pystyy laskemaan keskimääräisen laskun, mutta ei pysty päivittämään palvelinkoodia, tai ei pysty laskemaan keskiarvoa oikein mutta käyttää arvoa palvelinkoodin päivittämiseen oikein | Ei pysty laskemaan keskiarvoa tai päivittämään palvelinkoodia |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

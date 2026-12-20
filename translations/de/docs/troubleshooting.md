@@ -1,14 +1,14 @@
 # Leitfaden zur Fehlerbehebung bei Raspberry Pi
 
 Dieser Leitfaden bietet Lösungen für häufige Probleme beim Ausführen von IoT-Projekten auf Raspberry-Pi-Geräten.  
-Er richtet sich an Anfänger, die dem Lehrplan IoT-For-Beginners folgen, eignet sich aber auch für die allgemeine Entwicklung mit dem Pi.
+Er richtet sich an Anfänger, die dem Lehrplan IoT-For-Beginners folgen, ist aber auch für die allgemeine Entwicklung mit dem Pi hilfreich.
 
 ---
 
 ## 1. Installations- und Abhängigkeitsfehler
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Dies geschieht, wenn erforderliche Python-Module nicht installiert sind.
+Dies passiert, wenn erforderliche Python-Module nicht installiert sind.
 
 **Lösung:**
 ```bash
@@ -16,7 +16,7 @@ pip3 install <module_name>
 ```
 
 ### ❗ Beim Ausführen von Skripten wird der Zugriff verweigert
-Wird häufig dadurch verursacht, dass ohne erhöhte Berechtigungen auf GPIO, I2C oder Systemhardware zugegriffen wird.
+Oft wird dies dadurch verursacht, dass auf GPIO, I2C oder Systemhardware ohne erhöhte Berechtigungen zugegriffen wird.
 
 **Schnelle Lösung:**
 ```bash
@@ -58,7 +58,7 @@ sudo reboot
 ---
 
 ## 3. Kamera / Videoprobleme
-❗ Kamera wird nicht erkannt oder lässt sich nicht starten
+❗ Kamera wird nicht erkannt oder kann nicht gestartet werden
 
 1. Kameraschnittstelle aktivieren:
    ```bash
@@ -69,7 +69,7 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. Prüfen, ob die Kamera sichtbar ist:
+3. Prüfen, ob die Kamera angezeigt wird:
    ```bash
    vcgencmd get_camera
    ```
@@ -79,9 +79,9 @@ sudo reboot
 | Problem                          | Lösung                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH-Verbindung abgelehnt           | `sudo raspi-config → Interface Options → SSH` |
-| Gerät wird im Netzwerk nicht angezeigt    | IP-Adresse prüfen mit: `hostname -I`                 |
+| Gerät wird im Netzwerk nicht angezeigt    | IP-Adresse überprüfen mit: `hostname -I`                 |
 | Langsames WLAN / instabile Verbindung | 2,4-GHz-Band bevorzugen, Betriebssystem aktualisieren                |
-| Pi kann nicht ohne Bildschirm aufgerufen werden     | Füge die `ssh` Datei zur Boot-Partition hinzu              |
+| Headless-Zugriff auf den Pi nicht möglich     | Fügen Sie `ssh` die Datei zur Bootpartition hinzu              |
 
 ---
 
@@ -93,9 +93,9 @@ Nicht verwendete Anwendungen schließen
 
 Hintergrunddienste reduzieren
 
-Lite OS verwenden, wenn keine Desktop-Umgebung benötigt wird
+Lite OS verwenden, wenn keine Desktopumgebung benötigt wird
 
-Für eine ausreichende Stromversorgung sorgen (5 V/3 A oder mehr)
+Für ausreichende Stromversorgung sorgen (5 V/3 A oder mehr)
 
 * **CPU-Auslastung prüfen / Speicherauslastung:** 
   ```bash

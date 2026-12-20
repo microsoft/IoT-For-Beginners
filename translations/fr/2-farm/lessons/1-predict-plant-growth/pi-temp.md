@@ -4,9 +4,9 @@ Dans cette partie de la leçon, vous allez ajouter un capteur de température à
 
 ## Matériel
 
-Le capteur que vous utiliserez est un [capteur d'humidité et de température DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), combinant 2 capteurs en un seul module. Ce capteur est assez populaire, avec de nombreux modèles disponibles sur le marché combinant température, humidité et parfois pression atmosphérique. Le composant capteur de température est une thermistance à coefficient de température négatif (NTC), une thermistance dont la résistance diminue à mesure que la température augmente.
+Le capteur que vous allez utiliser est un [capteur d’humidité et de température DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), qui combine 2 capteurs dans un seul boîtier. Ce type de capteur est assez courant : plusieurs capteurs disponibles dans le commerce combinent la température, l’humidité et parfois la pression atmosphérique. Le composant de détection de la température est une thermistance à coefficient de température négatif (NTC) , une thermistance dont la résistance diminue lorsque la température augmente.
 
-C'est un capteur numérique, il dispose donc d'un convertisseur analogique-numérique (ADC) intégré pour créer un signal numérique contenant les données de température et d'humidité que le microcontrôleur peut lire.
+Il s’agit d’un capteur numérique : il est donc doté d’un convertisseur analogique-numérique intégré qui produit un signal numérique contenant les données de température et d’humidité que le microcontrôleur peut lire.
 
 ### Connecter le capteur de température
 
@@ -14,31 +14,31 @@ Le capteur de température Grove peut être connecté au Raspberry Pi.
 
 #### Tâche
 
-Connectez le capteur de température.
+Connecter le capteur de température
 
 ![Un capteur de température Grove](../../../../../translated_images/fr/grove-dht11.07f8eafceee17004.webp)
 
-1. Insérez une extrémité d'un câble Grove dans la prise du capteur d'humidité et de température. Il ne peut être inséré que dans un seul sens.
+1. Insérez une extrémité d’un câble Grove dans la prise du capteur d’humidité et de température. Il ne peut être inséré que dans un seul sens.
 
-1. Avec le Raspberry Pi éteint, connectez l'autre extrémité du câble Grove à la prise numérique marquée **D5** sur le Grove Base Hat attaché au Pi. Cette prise est la deuxième à partir de la gauche, sur la rangée de prises à côté des broches GPIO.
+1. Lorsque le Raspberry Pi est éteint, connectez l’autre extrémité du câble Grove à la prise numérique marquée **D5** sur le Grove Base Hat fixé au Pi. Cette prise est la deuxième en partant de la gauche, sur la rangée de prises située à côté des broches GPIO.
 
 ![Le capteur de température Grove connecté à la prise A0](../../../../../translated_images/fr/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
 ## Programmer le capteur de température
 
-L'appareil peut maintenant être programmé pour utiliser le capteur de température connecté.
+L’appareil peut maintenant être programmé pour utiliser le capteur de température connecté.
 
 ### Tâche
 
-Programmez l'appareil.
+Programmer l’appareil.
 
-1. Allumez le Pi et attendez qu'il démarre.
+1. Allumez le Pi et attendez qu’il démarre
 
-1. Lancez VS Code, soit directement sur le Pi, soit en vous connectant via l'extension Remote SSH.
+1. Lancez VS Code, directement sur le Pi ou en vous y connectant à l’aide de l’extension Remote SSH.
 
-    > ⚠️ Vous pouvez vous référer [aux instructions pour configurer et lancer VS Code dans la leçon 1 si nécessaire](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Vous pouvez consulter [les instructions pour installer et lancer VS Code dans la leçon 1, si nécessaire](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Depuis le terminal, créez un nouveau dossier dans le répertoire personnel de l'utilisateur `pi` appelé `temperature-sensor`. Créez un fichier dans ce dossier appelé `app.py` :
+1. Dans le terminal, créez un nouveau dossier dans le `pi` répertoire personnel de l’utilisateur, nommé `temperature-sensor`. Créez dans ce dossier un fichier nommé `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,22 +46,22 @@ Programmez l'appareil.
     touch app.py
     ```
 
-1. Ouvrez ce dossier dans VS Code.
+1. Ouvrez ce dossier dans VS Code
 
-1. Pour utiliser le capteur de température et d'humidité, un package Pip supplémentaire doit être installé. Depuis le terminal dans VS Code, exécutez la commande suivante pour installer ce package Pip sur le Pi :
+1. Pour utiliser le capteur de température et d’humidité, il faut installer un package Pip supplémentaire. Dans le terminal de VS Code, exécutez la commande suivante pour installer ce package Pip sur le Pi :
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Ajoutez le code suivant au fichier `app.py` pour importer les bibliothèques nécessaires :
+1. Ajoutez le code suivant au `app.py` fichier pour importer les bibliothèques nécessaires :
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    L'instruction `from seeed_dht import DHT` importe la classe `DHT` pour interagir avec un capteur de température Grove depuis le module `seeed_dht`.
+    L’ `from seeed_dht import DHT` instruction importe la `DHT` classe du capteur permettant d’interagir avec un capteur de température Grove depuis le `seeed_dht` module.
 
 1. Ajoutez le code suivant après le code ci-dessus pour créer une instance de la classe qui gère le capteur de température :
 
@@ -69,11 +69,11 @@ Programmez l'appareil.
     sensor = DHT("11", 5)
     ```
 
-    Cela déclare une instance de la classe `DHT` qui gère le capteur numérique d'humidité et de température (**D**igital **H**umidity and **T**emperature). Le premier paramètre indique au code que le capteur utilisé est le capteur *DHT11* - la bibliothèque que vous utilisez prend en charge d'autres variantes de ce capteur. Le second paramètre indique au code que le capteur est connecté au port numérique `D5` sur le Grove Base Hat.
+    Cela déclare une instance de la `DHT` classe qui gère le capteur **D**(numérique), **H**(humidité) et **T**(température). Le premier paramètre indique au code que le capteur utilisé est le *DHT11* - la bibliothèque utilisée prend en charge d’autres variantes de ce capteur. Le deuxième paramètre indique au code que le capteur est connecté au port numérique `D5` sur le Grove Base Hat.
 
-    > ✅ Rappelez-vous, toutes les prises ont des numéros de broches uniques. Les broches 0, 2, 4 et 6 sont des broches analogiques, les broches 5, 16, 18, 22, 24 et 26 sont des broches numériques.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Ajoutez une boucle infinie après le code ci-dessus pour interroger la valeur du capteur de température et l'afficher dans la console :
+1. Ajoutez une boucle infinie après le code ci-dessus pour interroger la valeur du capteur de température et l’afficher dans la console :
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Programmez l'appareil.
         print(f'Temperature {temp}°C')
     ```
 
-    L'appel à `sensor.read()` renvoie un tuple contenant l'humidité et la température. Vous n'avez besoin que de la valeur de la température, donc l'humidité est ignorée. La valeur de la température est ensuite affichée dans la console.
+    L’appel à `sensor.read()` renvoie un tuple contenant l’humidité et la température. Seule la température vous intéresse ; l’humidité est donc ignorée. La valeur de température est ensuite affichée dans la console.
 
-1. Ajoutez une petite pause de dix secondes à la fin de la `loop`, car les niveaux de température n'ont pas besoin d'être vérifiés en continu. Une pause réduit la consommation d'énergie de l'appareil.
+1. Ajoutez une courte pause de dix secondes à la fin de la `loop` car il n’est pas nécessaire de vérifier la température en permanence. Une pause réduit la consommation électrique de l’appareil.
 
     ```python
     time.sleep(10)
     ```
 
-1. Depuis le terminal de VS Code, exécutez la commande suivante pour lancer votre application Python :
+1. Dans le terminal de VS Code, exécutez la commande suivante pour lancer votre application Python :
 
     ```sh
     python3 app.py
     ```
 
-    Vous devriez voir les valeurs de température s'afficher dans la console. Utilisez quelque chose pour chauffer le capteur, comme appuyer votre pouce dessus ou utiliser un ventilateur, pour voir les valeurs changer :
+    Vous devriez voir les valeurs de température s’afficher dans la console. Réchauffez le capteur, par exemple en posant votre pouce dessus ou en utilisant un ventilateur, pour voir les valeurs changer :
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,9 +106,13 @@ Programmez l'appareil.
     Temperature 32°C
     ```
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Vous trouverez ce code dans le dossier [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Votre programme de capteur de température a été un succès !
+😀 Votre programme de capteur de température a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Prevedi govor - Virtualna IoT naprava
+# Prevajanje govora – navidezna naprava IoT
 
-V tem delu lekcije boste napisali kodo za prevajanje govora pri pretvorbi v besedilo z uporabo storitve za govor, nato pa prevedli besedilo z uporabo storitve Translator, preden ustvarite govorjeni odgovor.
+V tem delu lekcije boste napisali kodo za prevajanje govora med pretvarjanjem v besedilo s storitvijo za govor, nato pa boste besedilo prevedli s storitvijo Translator, preden ustvarite govorjeni odgovor.
 
 ## Uporaba storitve za govor za prevajanje govora
 
-Storitve za govor lahko sprejmejo govor in ga ne le pretvorijo v besedilo v istem jeziku, temveč tudi prevedejo izhod v druge jezike.
+Storitev za govor lahko sprejme govor in ga ne samo pretvori v besedilo v istem jeziku, temveč tudi prevede izhod v druge jezike.
 
-### Naloga - uporaba storitve za govor za prevajanje govora
+### Naloga – uporaba storitve za govor za prevajanje govora
 
-1. Odprite projekt `smart-timer` v VS Code in se prepričajte, da je virtualno okolje naloženo v terminalu.
+1. Odprite `smart-timer` projekt v VS Code in preverite, ali je v terminalu naloženo navidezno okolje.
 
-1. Dodajte naslednje uvozne izjave pod obstoječe uvoze:
+1. Pod obstoječe uvoze dodajte naslednje uvozne stavke:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Storitve za govor lahko sprejmejo govor in ga ne le pretvorijo v besedilo v iste
     import requests
     ```
 
-    To uvozi razrede, ki se uporabljajo za prevajanje govora, in knjižnico `requests`, ki bo uporabljena za klic storitve Translator kasneje v tej lekciji.
+    S tem uvozite razrede, ki se uporabljajo za prevajanje govora, in `requests` knjižnico, ki bo pozneje v tej lekciji uporabljena za klic storitve Translator.
 
-1. Vaša pametna ura bo imela nastavljena 2 jezika - jezik strežnika, ki je bil uporabljen za treniranje LUIS (isti jezik se uporablja tudi za ustvarjanje sporočil za uporabnika), in jezik, ki ga govori uporabnik. Posodobite spremenljivko `language`, da bo to jezik, ki ga bo govoril uporabnik, in dodajte novo spremenljivko `server_language` za jezik, uporabljen za treniranje LUIS:
+1. Vaš pametni časovnik bo imel nastavljena 2 jezika – jezik strežnika, uporabljenega za učenje LUIS-a ((isti jezik se uporablja tudi za sestavljanje sporočil, ki jih povemo uporabniku)), in jezik, ki ga govori uporabnik. Posodobite `language` spremenljivko, tako da bo predstavljala jezik, ki ga bo govoril uporabnik, in dodajte novo spremenljivko z imenom `server_language` za jezik, uporabljen za učenje LUIS-a:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Zamenjajte `<user language>` z imenom lokalnega jezika, v katerem boste govorili, na primer `fr-FR` za francoščino ali `zn-HK` za kantonščino.
+    Zamenjajte `<user language>` z imenom področne nastavitve za jezik, v katerem boste govorili, na primer `fr-FR` za francoščino ali `zn-HK` za kantonščino.
 
-    Zamenjajte `<server language>` z imenom lokalnega jezika, uporabljenega za treniranje LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Seznam podprtih jezikov in njihovih lokalnih imen najdete v [dokumentaciji o podpori za jezike in glasove na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Če ne govorite več jezikov, lahko uporabite storitev, kot je [Bing Translate](https://www.bing.com/translator) ali [Google Translate](https://translate.google.com), za prevajanje iz vašega želenega jezika v izbrani jezik. Te storitve lahko nato predvajajo zvok prevedenega besedila. Upoštevajte, da bo prepoznavalnik govora ignoriral nekatere zvočne izhode iz vaše naprave, zato boste morda morali uporabiti dodatno napravo za predvajanje prevedenega besedila.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Na primer, če trenirate LUIS v angleščini, vendar želite uporabiti francoščino kot uporabniški jezik, lahko prevedete stavke, kot je "nastavi 2 minuti in 27 sekundni časovnik", iz angleščine v francoščino z uporabo Bing Translate, nato pa uporabite gumb **Listen translation**, da govorite prevod v mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Gumb za poslušanje prevoda na Bing Translate](../../../../../translated_images/sl/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sl/bing-translate.348aa796d6efe2a9.webp)
 
-1. Zamenjajte deklaracije `recognizer_config` in `recognizer` z naslednjimi:
+1. Zamenjajte `recognizer_config` in `recognizer` deklaraciji z naslednjim:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Storitve za govor lahko sprejmejo govor in ga ne le pretvorijo v besedilo v iste
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    To ustvari konfiguracijo za prevajanje, ki prepozna govor v uporabniškem jeziku in ustvari prevode v uporabniškem in strežniškem jeziku. Nato uporabi to konfiguracijo za ustvarjanje prepoznavalnika prevodov - prepoznavalnika govora, ki lahko prevede izhod prepoznave govora v več jezikov.
+    S tem ustvarite konfiguracijo za prevod, ki prepoznava govor v uporabnikovem jeziku in ustvari prevode v uporabnikovem in strežniškem jeziku. Nato s to konfiguracijo ustvarite prepoznavalnik prevodov – prepoznavalnik govora, ki lahko izhod prepoznavanja govora prevede v več jezikov.
 
-    > 💁 Izvirni jezik mora biti naveden v `target_languages`, sicer ne boste dobili nobenih prevodov.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Posodobite funkcijo `recognized`, tako da zamenjate celotno vsebino funkcije z naslednjo:
+1. Posodobite `recognized` funkcijo tako, da celotno vsebino funkcije zamenjate z naslednjim:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Storitve za govor lahko sprejmejo govor in ga ne le pretvorijo v besedilo v iste
             device_client.send_message(message)
     ```
 
-    Ta koda preveri, ali je bil dogodek prepoznan sprožen zaradi prevoda govora (ta dogodek se lahko sproži tudi v drugih primerih, na primer, ko je govor prepoznan, vendar ne preveden). Če je bil govor preveden, najde prevod v slovarju `args.result.translations`, ki ustreza strežniškemu jeziku.
+    Ta koda preveri, ali se je prepoznani dogodek sprožil zaradi prevoda govora ((ta dogodek se lahko sproži tudi v drugih primerih, na primer ko je govor prepoznan, vendar ni preveden)). Če je bil govor preveden, poišče prevod v `args.result.translations` slovarju, ki ustreza strežniškemu jeziku.
 
-    Slovar `args.result.translations` je ključan glede na jezikovni del nastavitve lokalnega jezika, ne celotne nastavitve. Na primer, če zahtevate prevod v `fr-FR` za francoščino, bo slovar vseboval vnos za `fr`, ne za `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Prevedeno besedilo se nato pošlje v IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Zaženite to kodo za testiranje prevodov. Prepričajte se, da vaša funkcija deluje, in zahtevajte časovnik v uporabniškem jeziku, bodisi tako, da sami govorite ta jezik, bodisi z uporabo aplikacije za prevajanje.
+1. Zaženite to kodo, da preizkusite prevode. Preverite, ali se izvaja vaša aplikacija funkcij, in zahtevajte časovnik v uporabnikovem jeziku – tako, da ta jezik govorite sami ali uporabite aplikacijo za prevajanje.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@ Storitve za govor lahko sprejmejo govor in ga ne le pretvorijo v besedilo v iste
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Prevajanje besedila z uporabo storitve Translator
+## Prevajanje besedila s storitvijo Translator
 
-Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega lahko uporabite storitev Translator za prevajanje besedila. Ta storitev ima REST API, ki ga lahko uporabite za prevajanje besedila.
+Storitev za govor ne podpira prevajanja besedila nazaj v govor, zato lahko za prevod besedila uporabite storitev Translator. Ta storitev ima API REST, s katerim lahko prevedete besedilo.
 
-### Naloga - uporaba vira Translator za prevajanje besedila
+### Naloga – uporaba vira Translator za prevajanje besedila
 
-1. Dodajte ključ API za Translator pod `speech_api_key`:
+1. Pod `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Zamenjajte `<key>` s ključem API za vaš vir storitve Translator.
+    dodajte ključ API-ja Translator `<key>` Zamenjajte
 
-1. Nad funkcijo `say` definirajte funkcijo `translate_text`, ki bo prevedla besedilo iz strežniškega jezika v uporabniški jezik:
+1. s ključem API-ja za vir storitve Translator. `say` Nad `translate_text` funkcijo definirajte funkcijo, ki bo prevedla besedilo iz strežniškega jezika v uporabnikov jezik:
 
     ```python
     def translate_text(text):
     ```
 
-1. Znotraj te funkcije definirajte URL in glave za klic REST API:
+1. Znotraj te funkcije določite URL in glave za klic API-ja REST:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega l
     }
     ```
 
-    URL za ta API ni specifičen za lokacijo, namesto tega se lokacija posreduje kot glava. Ključ API se uporablja neposredno, zato za razliko od storitve za govor ni treba pridobiti dostopnega žetona iz API za izdajanje žetonov.
+    URL tega API-ja ni odvisen od lokacije; lokacijo namesto tega posredujemo v glavi. Ključ API-ja se uporabi neposredno, zato za razliko od storitve za govor ni treba pridobiti žetona za dostop od API-ja izdajatelja žetonov.
 
-1. Pod tem definirajte parametre in telo za klic:
+1. Pod tem določite parametre in telo zahteve:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega l
     }]
     ```
 
-    `params` določa parametre za posredovanje klicu API, pri čemer posreduje jezike `from` in `to`. Ta klic bo prevedel besedilo iz jezika `from` v jezik `to`.
+    Parameter `params` določa parametre, ki jih je treba posredovati klicu API-ja, in jezika, iz katerega in v katerega se prevaja. Ta klic bo prevedel besedilo v `from` jeziku v `to` jezik.
 
-    `body` vsebuje besedilo za prevajanje. To je polje, saj je mogoče v istem klicu prevesti več blokov besedila.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Izvedite klic REST API in pridobite odgovor:
+1. Izvedite klic API-ja REST in pridobite odgovor:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Odgovor, ki se vrne, je JSON polje z enim elementom, ki vsebuje prevode. Ta element ima polje za prevode vseh elementov, posredovanih v telesu.
+    Odgovor je matrika JSON z enim elementom, ki vsebuje prevode. Ta element vsebuje matriko s prevodi vseh elementov, posredovanih v telesu zahteve.
 
     ```json
     [
@@ -154,13 +154,13 @@ Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega l
     ]
     ```
 
-1. Vrni lastnost `text` iz prvega prevoda iz prvega elementa v polju:
+1. Vrni lastnost `test` iz prvega prevoda v prvem elementu matrike:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Posodobite funkcijo `say`, da prevede besedilo, preden se ustvari SSML:
+1. Posodobite `say` funkcijo, da prevede besedilo, ki ga želite izgovoriti, preden ustvarite SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega l
     print('Translated:', text)
     ```
 
-    Ta koda prav tako izpiše izvirno in prevedeno različico besedila v konzolo.
+    Ta koda v konzolo izpiše tudi izvirno in prevedeno različico besedila.
 
-1. Zaženite svojo kodo. Prepričajte se, da vaša funkcija deluje, in zahtevajte časovnik v uporabniškem jeziku, bodisi tako, da sami govorite ta jezik, bodisi z uporabo aplikacije za prevajanje.
+1. Zaženite kodo. Preverite, ali se izvaja vaša aplikacija funkcij, in zahtevajte časovnik v uporabnikovem jeziku – tako, da ta jezik govorite sami ali uporabite aplikacijo za prevajanje.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Storitve za govor ne podpirajo prevajanja besedila nazaj v govor, namesto tega l
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Zaradi različnih načinov izražanja v različnih jezikih lahko dobite prevode, ki se nekoliko razlikujejo od primerov, ki ste jih dali LUIS. Če je temu tako, dodajte več primerov v LUIS, ponovno trenirajte in nato ponovno objavite model.
+    > 💁 Ker se način izražanja razlikuje med jeziki, so lahko prevodi nekoliko drugačni od primerov, ki ste jih podali v LUIS. V tem primeru dodajte v LUIS še več primerov, znova naučite model in ga nato znova objavite.
 
-> 💁 To kodo najdete v mapi [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 To kodo najdete v mapi [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 Vaš večjezični program za časovnik je bil uspešen!
+😀 Vaš program za večjezični časovnik je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

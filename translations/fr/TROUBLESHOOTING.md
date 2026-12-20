@@ -346,6 +346,7 @@ Ce guide vous aide à résoudre les problèmes courants rencontrés lors de l'ut
 6. Vérifiez le plan de service de la Function App (consommation vs dédié)
 
 ### MQTT
+
 #### Problème : La connexion MQTT échoue  
 **Erreur :** Connexion refusée, authentification échouée  
 
@@ -431,7 +432,7 @@ Ce guide vous aide à résoudre les problèmes courants rencontrés lors de l'ut
    ```bash
    raspistill -o test.jpg
    ```
-  
+
 #### Problème : Images caméra de mauvaise qualité  
 **Symptômes :** Images floues, sombres, ou délavées  
 
@@ -490,7 +491,7 @@ Ce guide vous aide à résoudre les problèmes courants rencontrés lors de l'ut
    ```json
    "python.terminal.activateEnvironment": true
    ```
-  
+
 #### Problème : Code ne s’exécute pas sur l’appareil  
 **Symptômes :** Le code s’exécute mais rien ne se passe sur l’appareil  
 
@@ -548,7 +549,7 @@ Ce guide vous aide à résoudre les problèmes courants rencontrés lors de l'ut
    source .venv/bin/activate  # ou activate.bat sur Windows
    pip install -r requirements.txt
    ```
-  
+
 ### Dépendances  
 
 #### Problème : Échec d’installation d’un package  
@@ -677,7 +678,7 @@ with open('file.txt', 'r', encoding='utf-8') as f:
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
-  
+
 ---
 
 ## Obtenir de l’aide  
@@ -747,6 +748,6 @@ Un bon rapport de bug inclut :
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant autorité. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou d’erreurs d’interprétation résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

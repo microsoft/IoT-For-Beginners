@@ -1,17 +1,19 @@
-# Batalkan Timer
+# Batalkan pengatur waktu
 
-## Instruksi
+## Petunjuk
 
-Dalam tugas pada pelajaran terakhir, Anda telah menambahkan intent untuk membatalkan timer ke LUIS. Untuk tugas ini, Anda perlu menangani intent tersebut dalam kode serverless, mengirim perintah ke perangkat IoT, lalu membatalkan timer.
+Dalam tugas untuk pelajaran terakhir, Anda menambahkan intent pembatalan pengatur waktu ke LUIS. Untuk tugas ini, Anda perlu menangani intent ini dalam kode serverless, mengirim perintah ke perangkat IoT, lalu membatalkan pengatur waktu.
 
 ## Rubrik
 
-| Kriteria | Unggul | Memadai | Perlu Peningkatan |
-| -------- | ------- | -------- | ----------------- |
-| Menangani intent dalam kode serverless dan mengirim perintah | Berhasil menangani intent dan mengirim perintah ke perangkat | Berhasil menangani intent tetapi tidak dapat mengirim perintah ke perangkat | Tidak berhasil menangani intent |
-| Membatalkan timer pada perangkat | Berhasil menerima perintah dan membatalkan timer | Berhasil menerima perintah tetapi tidak membatalkan timer | Tidak berhasil menerima perintah |
+| Kriteria | Sangat Baik | Memadai | Perlu Ditingkatkan |
+| -------- | --------- | -------- | ----------------- |
+| Menangani intent dalam kode serverless dan mengirim perintah | Berhasil menangani intent dan mengirim perintah ke perangkat | Berhasil menangani intent, tetapi tidak berhasil mengirim perintah ke perangkat | Tidak berhasil menangani intent |
+| Membatalkan pengatur waktu pada perangkat | Berhasil menerima perintah dan membatalkan pengatur waktu | Berhasil menerima perintah, tetapi tidak berhasil membatalkan pengatur waktu | Tidak berhasil menerima perintah |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

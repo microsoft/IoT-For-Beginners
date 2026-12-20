@@ -1,40 +1,40 @@
-# 捕捉音頻 - Raspberry Pi
+# 擷取音訊 - Raspberry Pi
 
-在本課程的這部分，你將撰寫程式碼以在 Raspberry Pi 上捕捉音頻。音頻捕捉將由按鈕控制。
+在本部分課程中，你將編寫程式碼，在 Raspberry Pi 上擷取音訊。音訊擷取會由按鈕控制。
 
-## 硬體
+## 硬件
 
-Raspberry Pi 需要一個按鈕來控制音頻捕捉。
+Raspberry Pi 需要一個按鈕來控制音訊擷取。
 
-你將使用的是 Grove 按鈕。這是一種數位感測器，可以開啟或關閉信號。這些按鈕可以配置為在按下時發送高信號，未按下時發送低信號，或者按下時發送低信號，未按下時發送高信號。
+你將使用的按鈕是 Grove 按鈕。這是一種數碼感應器，可開啟或關閉訊號。這些按鈕可以設定為按下時傳送高電平訊號、未按下時傳送低電平訊號；亦可以設定為按下時傳送低電平訊號、未按下時傳送高電平訊號。
 
-如果你使用的是 ReSpeaker 2-Mics Pi HAT 作為麥克風，那麼不需要額外連接按鈕，因為這個 HAT 已經內建了一個按鈕。直接跳到下一部分。
+如果你使用 ReSpeaker 2-Mics Pi HAT 作為麥克風，便無需連接按鈕，因為這個 HAT 已內置按鈕。請跳至下一部分。
 
 ### 連接按鈕
 
-按鈕可以連接到 Grove 基座 HAT。
+按鈕可以連接到 Grove Base HAT。
 
 #### 任務 - 連接按鈕
 
 ![Grove 按鈕](../../../../../translated_images/zh-MO/grove-button.a70cfbb809a85636.webp)
 
-1. 將 Grove 電纜的一端插入按鈕模組上的插座。它只能以一種方式插入。
+1. 將 Grove 連接線的一端插入按鈕模組上的插座。連接線只有一個方向可以插入。
 
-1. 在 Raspberry Pi 關閉電源的情況下，將 Grove 電纜的另一端連接到 Pi 上 Grove 基座 HAT 的數位插座 **D5**。這個插座位於 GPIO 引腳旁邊的一排插座中，從左數第二個。
+1. 在 Raspberry Pi 電源關閉時，將 Grove 連接線的另一端連接到標記為 **D5** 的數碼插座。這個插座位於連接到 Pi 的 Grove Base HAT 上，靠近 GPIO 針腳的一排插座中，從左邊數第二個。
 
-![Grove 按鈕連接到插座 D5](../../../../../translated_images/zh-MO/pi-button.c7a1a4f55943341c.webp)
+![連接到 D5 插座的 Grove 按鈕](../../../../../translated_images/zh-MO/pi-button.c7a1a4f55943341c.webp)
 
-## 捕捉音頻
+## 擷取音訊
 
-你可以使用 Python 程式碼從麥克風捕捉音頻。
+你可以使用 Python 程式碼從麥克風擷取音訊。
 
-### 任務 - 捕捉音頻
+### 任務 - 擷取音訊
 
-1. 啟動 Raspberry Pi，並等待其完成啟動。
+1. 啟動 Pi，並等待它完成開機
 
-1. 啟動 VS Code，可以直接在 Pi 上操作，或者通過 Remote SSH 擴展連接。
+1. 直接在 Pi 上啟動 VS Code，或透過 Remote SSH 擴充功能連線。
 
-1. PyAudio Pip 套件提供了錄製和播放音頻的功能。此套件依賴於一些音頻庫，需先安裝這些庫。在終端中執行以下命令進行安裝：
+1. PyAudio Pip 套件提供錄製和播放音訊的函式。此套件依賴一些必須先安裝的音訊程式庫。在終端機中執行以下指令以安裝這些程式庫：
 
     ```sh
     sudo apt update
@@ -47,9 +47,9 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
     pip3 install pyaudio
     ```
 
-1. 建立一個名為 `smart-timer` 的新資料夾，並在此資料夾中新增一個名為 `app.py` 的檔案。
+1. 建立一個名為 `smart-timer` 的資料夾，並在該資料夾中新增一個名為 `app.py` 的檔案。
 
-1. 在檔案的頂部新增以下導入：
+1. 在此檔案的開首加入以下匯入指令：
 
     ```python
     import io
@@ -60,34 +60,34 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
     from grove.factory import Factory
     ```
 
-    這將導入 `pyaudio` 模組、一些處理 WAV 檔案的標準 Python 模組，以及 `grove.factory` 模組以導入用於建立按鈕類的 `Factory`。
+    這會匯入 `pyaudio` 模組、一些用於處理 wave 檔案的標準 Python 模組，以及用來匯入 `grove.factory` 模組，並建立一個 `Factory` 按鈕類別。
 
-1. 在此之下，新增程式碼以建立 Grove 按鈕。
+1. 在這段程式碼下方，加入建立 Grove 按鈕的程式碼。
 
-    如果你使用的是 ReSpeaker 2-Mics Pi HAT，請使用以下程式碼：
+    如果你使用 ReSpeaker 2-Mics Pi HAT，請使用以下程式碼：
 
     ```python
     # The button on the ReSpeaker 2-Mics Pi HAT
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    這會在 **D17** 埠上建立一個按鈕，該埠是 ReSpeaker 2-Mics Pi HAT 上按鈕所連接的埠。此按鈕設定為在按下時發送低信號。
+    這會在連接埠 **D17**, 建立一個按鈕；按鈕連接到 ReSpeaker 2-Mics Pi HAT 的這個連接埠。此按鈕設定為按下時傳送低電平訊號。
 
-    如果你未使用 ReSpeaker 2-Mics Pi HAT，而是使用連接到基座 HAT 的 Grove 按鈕，請使用以下程式碼：
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    這會在 **D5** 埠上建立一個按鈕，該按鈕設定為在按下時發送高信號。
+    這會在連接埠 **D5** 建立一個按鈕，並設定為按下時傳送高電平訊號。
 
-1. 在此之下，建立一個 PyAudio 類的實例以處理音頻：
+1. 在這段程式碼下方，建立一個 PyAudio 類別的執行個體來處理音訊：
 
     ```python
     audio = pyaudio.PyAudio()
     ```
 
-1. 宣告麥克風和揚聲器的硬體卡號。這將是你在本課程早些時候執行 `arecord -l` 和 `aplay -l` 時找到的卡號。
+1. 宣告麥克風和揚聲器的硬件卡編號。這會是你在本課程較早部分執行 `arecord -l` 和 `aplay -l` 時找到的卡號。
 
     ```python
     microphone_card_number = <microphone card number>
@@ -96,23 +96,23 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
 
     將 `<microphone card number>` 替換為你的麥克風卡號。
 
-    將 `<speaker card number>` 替換為你的揚聲器卡號，與你在 `alsa.conf` 檔案中設定的卡號相同。
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. 在此之下，宣告用於音頻捕捉和播放的採樣率。根據你使用的硬體，可能需要更改此值。
+1. 在這段程式碼下方，宣告音訊擷取和播放所用的取樣率。你可能需要視乎所使用的硬件而修改此值。
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    如果在稍後執行此程式碼時出現採樣率錯誤，請將此值更改為 `44100` 或 `16000`。值越高，音質越好。
+    如果稍後執行此程式碼時出現取樣率錯誤，請將此值改為 `44100` 或 `16000`。數值越高，音質越好。
 
-1. 在此之下，建立一個名為 `capture_audio` 的新函數。此函數將用於從麥克風捕捉音頻：
+1. 在這段程式碼下方，建立一個名為 `capture_audio`的新函式。這個函式會用來從麥克風擷取音訊：
 
     ```python
     def capture_audio():
     ```
 
-1. 在此函數內，新增以下程式碼以捕捉音頻：
+1. 在此函式內加入以下程式碼來擷取音訊：
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,15 +131,15 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
     stream.close()
     ```
 
-    此程式碼使用 PyAudio 物件開啟音頻輸入流。該流將以 16KHz 的速率從麥克風捕捉音頻，並以 4096 字節的緩衝區大小進行捕捉。
+    此程式碼會使用 PyAudio 物件開啟音訊輸入串流。此串流會以 16KHz 從麥克風擷取音訊，並將音訊分成大小為 4096 bytes 的緩衝區。
 
-    程式碼會在 Grove 按鈕被按下時進行迴圈，每次將這些 4096 字節的緩衝區讀入一個陣列。
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 你可以在 [PyAudio 文件](https://people.csail.mit.edu/hubert/pyaudio/docs/) 中了解更多關於傳遞給 `open` 方法的選項。
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    一旦按鈕被釋放，流將停止並關閉。
+    Once the button is released, the stream is stopped and closed.
 
-1. 在此函數的結尾新增以下程式碼：
+1. 在此函式的末尾加入以下程式碼：
 
     ```python
     wav_buffer = io.BytesIO()
@@ -153,9 +153,9 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
     return wav_buffer
     ```
 
-    此程式碼建立一個二進制緩衝區，並將所有捕捉到的音頻以 [WAV 檔案](https://wikipedia.org/wiki/WAV) 的形式寫入。這是一種標準的未壓縮音頻檔案格式。該緩衝區隨後被返回。
+    此程式碼會建立一個二進制緩衝區，並將所有擷取到的音訊以 [WAV 檔案](https://wikipedia.org/wiki/WAV)的形式寫入其中。這是將未壓縮音訊寫入檔案的標準方式。然後會傳回此緩衝區。
 
-1. 新增以下 `play_audio` 函數以播放音頻緩衝區：
+1. 加入以下 `play_audio` 函式以播放音訊緩衝區：
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
             stream.close()
     ```
 
-    此函數開啟另一個音頻流，這次是用於輸出 - 播放音頻。它使用與輸入流相同的設定。緩衝區被作為 WAV 檔案開啟，並以 4096 字節的塊寫入輸出流，播放音頻。流隨後被關閉。
+    此函式會開啟另一個音訊串流，這次是用於輸出音訊。它使用與輸入串流相同的設定。然後會將緩衝區作為 wave 檔案開啟，並以每次 4096 bytes 的區塊寫入輸出串流，從而播放音訊。之後會關閉串流。
 
-1. 在 `capture_audio` 函數下方新增以下程式碼，以迴圈直到按鈕被按下。一旦按鈕被按下，音頻將被捕捉並播放。
+1. 在 `capture_audio` 函式下方加入以下程式碼，讓程式持續執行，直至按下按鈕。按下按鈕後，程式會擷取音訊，然後播放音訊。
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
         play_audio(buffer)
     ```
 
-1. 執行程式碼。按下按鈕並對著麥克風說話。完成後釋放按鈕，你將聽到錄音。
+1. 執行程式碼。按下按鈕並對着麥克風說話。完成後放開按鈕，你便會聽到錄音。
 
-    在建立 PyAudio 實例時，你可能會遇到一些 ALSA 錯誤。這是由於 Pi 上的音頻設備配置問題，這些設備你可能並未擁有。可以忽略這些錯誤。
+    建立 PyAudio 執行個體時可能會出現一些 ALSA 錯誤。這是因為 Pi 上的音訊裝置設定包含了你沒有的裝置。你可以忽略這些錯誤。
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -200,19 +200,21 @@ Raspberry Pi 需要一個按鈕來控制音頻捕捉。
     ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.side
     ```
 
-    如果你遇到以下錯誤：
+    如果出現以下錯誤：
 
     ```output
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    請將 `rate` 更改為 `44100` 或 `16000`。
+    請將 `rate` 改為 44100 或 16000。
 
 > 💁 你可以在 [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) 資料夾中找到此程式碼。
 
-😀 恭喜！你的音頻錄製程式成功了！
+😀 你的音訊錄製程式已成功運作!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

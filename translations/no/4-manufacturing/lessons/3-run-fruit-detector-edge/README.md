@@ -4,7 +4,7 @@
 
 > Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
 
-Denne videoen gir en oversikt over hvordan man kjører bildeklassifiserere på IoT-enheter, temaet som dekkes i denne leksjonen.
+Denne videoen gir en oversikt over hvordan bildekategoriserere kjøres på IoT-enheter, temaet som dekkes i denne leksjonen.
 
 [![Custom Vision AI på Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
@@ -12,110 +12,110 @@ Denne videoen gir en oversikt over hvordan man kjører bildeklassifiserere på I
 
 [Quiz før leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
-## Introduksjon
+## Innledning
 
-I forrige leksjon brukte du bildeklassifisereren din til å klassifisere moden og umoden frukt, ved å sende et bilde tatt av kameraet på IoT-enheten din over internett til en skytjeneste. Disse forespørslene tar tid, koster penger, og avhengig av hvilken type bildedata du bruker, kan det ha personvernimplikasjoner.
+I forrige leksjon brukte du bildekategorisereren til å kategorisere moden og umoden frukt. Du sendte et bilde tatt med kameraet på IoT-enheten din over internett til en skytjeneste. Disse kallene tar tid, koster penger, og avhengig av typen bildedata du bruker, kan de også få konsekvenser for personvernet.
 
-I denne leksjonen vil du lære hvordan du kjører maskinlæringsmodeller (ML) på kanten – på IoT-enheter som kjører på ditt eget nettverk i stedet for i skyen. Du vil lære om fordelene og ulempene ved kantberegning kontra skyberegning, hvordan du distribuerer AI-modellen din til kanten, og hvordan du får tilgang til den fra IoT-enheten din.
+I denne leksjonen skal du lære om hvordan du kjører (ML) modeller på kanten – på IoT-enheter som kjører i ditt eget nettverk, i stedet for i skyen. Du lærer om fordelene og ulempene ved kantdatabehandling sammenlignet med skybasert databehandling, hvordan du distribuerer AI-modellen din til kanten, og hvordan du får tilgang til den fra IoT-enheten din.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Kantberegning](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Registrer en IoT Edge-enhet](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sett opp en IoT Edge-enhet](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Eksporter modellen din](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Forbered containeren din for distribusjon](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Distribuer containeren din](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Bruk IoT Edge-enheten din](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Kantdatabehandling](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Registrere en IoT Edge-enhet](#register-an-iot-edge-device)
+* [Konfigurere en IoT Edge-enhet](#set-up-an-iot-edge-device)
+* [Eksportere modellen din](#export-your-model)
+* [Klargjøre beholderen for distribusjon](#prepare-your-container-for-deployment)
+* [Distribuere beholderen](#deploy-your-container)
+* [Bruke IoT Edge-enheten din](#use-your-iot-edge-device)
 
-## Kantberegning
+## Kantdatabehandling
 
-Kantberegning innebærer å ha datamaskiner som behandler IoT-data så nær som mulig der dataene genereres. I stedet for å ha denne behandlingen i skyen, flyttes den til kanten av skyen – ditt interne nettverk.
+Kantdatabehandling innebærer at datamaskiner behandler IoT-data så nær som mulig stedet der dataene genereres. I stedet for å utføre denne behandlingen i skyen, flyttes den til kanten av skyen – det interne nettverket ditt.
 
-![Et arkitekturdiagram som viser internettjenester i skyen og IoT-enheter på et lokalt nettverk](../../../../../translated_images/no/cloud-without-edge.b4da641f6022c95e.webp)
+![Et arkitekturdiagram som viser internettjenester i skyen og IoT-enheter i et lokalt nettverk](../../../../../translated_images/no/cloud-without-edge.b4da641f6022c95e.webp)
 
-I leksjonene så langt har du hatt enheter som samler inn data og sender data til skyen for å bli analysert, ved å kjøre serverløse funksjoner eller AI-modeller i skyen.
+I leksjonene så langt har du hatt enheter som samler inn data og sender dem til skyen for analyse, der serverløse funksjoner eller AI-modeller kjøres i skyen.
 
-![Et arkitekturdiagram som viser IoT-enheter på et lokalt nettverk som kobler seg til kantenheter, og disse kantenhetene kobler seg til skyen](../../../../../translated_images/no/cloud-with-edge.1e26462c62c126fe.webp)
+![Et arkitekturdiagram som viser IoT-enheter i et lokalt nettverk som kobler seg til kantenheter, og disse kantenhetene som kobler seg til skyen](../../../../../translated_images/no/cloud-with-edge.1e26462c62c126fe.webp)
 
-Kantberegning innebærer å flytte noen av skytjenestene ut av skyen og over på datamaskiner som kjører på samme nettverk som IoT-enhetene, og kun kommunisere med skyen hvis nødvendig. For eksempel kan du kjøre AI-modeller på kantenheter for å analysere fruktens modenhet, og kun sende analyser tilbake til skyen, som antall modne frukter kontra umodne.
+Kantdatabehandling innebærer å flytte noen skytjenester ut av skyen og over på datamaskiner som kjører i samme nettverk som IoT-enhetene, og bare kommuniserer med skyen når det er nødvendig. Du kan for eksempel kjøre AI-modeller på kantenheter for å analysere hvor moden frukten er, og bare sende analyseresultater tilbake til skyen, for eksempel antallet modne fruktstykker sammenlignet med umodne.
 
-✅ Tenk over IoT-applikasjonene du har bygget så langt. Hvilke deler av dem kunne blitt flyttet til kanten?
+✅ Tenk på IoT-applikasjonene du har laget så langt. Hvilke deler av dem kunne flyttes ut til kanten?
 
 ### Fordeler
 
-Fordelene med kantberegning er:
+Fordelene ved kantdatabehandling er:
 
-1. **Hastighet** – kantberegning er ideell for tidskritiske data, ettersom handlinger utføres på samme nettverk som enheten, i stedet for å gjøre forespørsler over internett. Dette gir høyere hastigheter, ettersom interne nettverk kan kjøre betydelig raskere enn internettforbindelser, med data som reiser mye kortere avstander.
+1. **Hastighet** – kantdatabehandling passer godt for data som er tidskritiske, siden handlinger utføres på samme nettverk som enheten, i stedet for at det sendes forespørsler over internett. Dette gir høyere hastigheter, ettersom interne nettverk kan være betydelig raskere enn internettforbindelser, og dataene må reise en mye kortere avstand.
 
-    > 💁 Til tross for at optiske kabler brukes til internettforbindelser som lar data reise med lysets hastighet, kan det ta tid for data å reise rundt i verden til skyleverandører. For eksempel, hvis du sender data fra Europa til skytjenester i USA, tar det minst 28 ms for dataene å krysse Atlanteren i en optisk kabel, og dette er uten å ta med tiden det tar å få dataene til den transatlantiske kabelen, konvertere fra elektriske til lyssignaler og tilbake igjen på den andre siden, og deretter fra den optiske kabelen til skyleverandøren.
+    > 💁 Selv om optiske kabler brukes til internettforbindelser, slik at data kan reise med lysets hastighet, kan det ta tid for data å reise rundt jorden til skyleverandører. Hvis du for eksempel sender data fra Europa til skytjenester i USA, tar det minst 28 ms for dataene å krysse Atlanterhavet i en optisk kabel. Da ser vi bort fra tiden det tar å få dataene fram til den transatlantiske kabelen, konvertere dem fra elektriske signaler til lyssignaler og tilbake igjen på den andre siden, og deretter fra den optiske kabelen til skyleverandøren.
 
-    Kantberegning krever også mindre nettverkstrafikk, noe som reduserer risikoen for at dataene dine blir tregere på grunn av overbelastning på den begrensede båndbredden som er tilgjengelig for en internettforbindelse.
+    Kantdatabehandling krever også mindre nettverkstrafikk, noe som reduserer risikoen for at dataene dine blir forsinket på grunn av overbelastning av den begrensede båndbredden som er tilgjengelig for en internettforbindelse.
 
-1. **Fjernaksessibilitet** – kantberegning fungerer når du har begrenset eller ingen tilkobling, eller når tilkobling er for dyrt til å brukes kontinuerlig. For eksempel i humanitære katastrofeområder hvor infrastrukturen er begrenset, eller i utviklingsland.
+1. **Fjernbruk** – kantdatabehandling fungerer når du har begrenset eller ingen tilkobling, eller når tilkoblingen er for dyr til å brukes kontinuerlig. For eksempel når du arbeider i humanitære katastrofeområder med begrenset infrastruktur, eller i utviklingsland.
 
-1. **Lavere kostnader** – å utføre datainnsamling, lagring, analyse og utløse handlinger på kantenheten reduserer bruken av skytjenester, noe som kan redusere de totale kostnadene for IoT-applikasjonen din. Det har vært en nylig økning i enheter designet for kantberegning, som AI-akseleratorer som [Jetson Nano fra NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), som kan kjøre AI-arbeidsbelastninger ved hjelp av GPU-basert maskinvare på enheter som koster mindre enn 100 USD.
+1. **Lavere kostnader** – datainnsamling, lagring, analyse og utløsning av handlinger på kantenheten reduserer bruken av skytjenester, noe som kan redusere de samlede kostnadene for IoT-applikasjonen din. I det siste har det kommet flere enheter som er laget for kantdatabehandling, for eksempel AI-akseleratorkort som [Jetson Nano fra NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), som kan kjøre AI-arbeidsbelastninger ved hjelp av GPU-basert maskinvare på enheter som koster mindre enn 100 amerikanske dollar.$100.
 
-1. **Personvern og sikkerhet** – med kantberegning forblir dataene på nettverket ditt og lastes ikke opp til skyen. Dette foretrekkes ofte for sensitiv og personlig identifiserbar informasjon, spesielt fordi dataene ikke trenger å lagres etter at de er analysert, noe som i stor grad reduserer risikoen for datalekkasjer. Eksempler inkluderer medisinske data og opptak fra sikkerhetskameraer.
+1. **Personvern og sikkerhet** – med kantdatabehandling forblir dataene i nettverket ditt og lastes ikke opp til skyen. Dette foretrekkes ofte for sensitive og personidentifiserbare opplysninger, særlig fordi dataene ikke trenger å lagres etter at de er analysert. Det reduserer risikoen for datalekkasjer betydelig. Eksempler er medisinske data og opptak fra overvåkingskameraer.
 
-1. **Håndtering av usikre enheter** – hvis du har enheter med kjente sikkerhetsfeil som du ikke ønsker å koble direkte til nettverket eller internett, kan du koble dem til et separat nettverk via en gateway IoT Edge-enhet. Denne kantenheten kan deretter også ha en tilkobling til ditt bredere nettverk eller internett, og administrere dataflyten frem og tilbake.
+1. **Håndtering av usikre enheter** – hvis du har enheter med kjente sikkerhetssvakheter som du ikke vil koble direkte til nettverket eller internett, kan du koble dem til et separat nettverk med en IoT Edge-gatewayenhet. Denne kantenheten kan også kobles til det større nettverket eller internett, og håndtere dataflyten begge veier.
 
-1. **Støtte for inkompatible enheter** – hvis du har enheter som ikke kan koble til IoT Hub, for eksempel enheter som kun kan koble til via HTTP-tilkoblinger eller enheter som kun har Bluetooth, kan du bruke en IoT Edge-enhet som en gateway-enhet, som videresender meldinger til IoT Hub.
+1. **Støtte for inkompatible enheter** – hvis du har enheter som ikke kan koble seg til IoT Hub, for eksempel enheter som bare kan koble seg til via HTTP eller enheter som bare har Bluetooth-tilkobling, kan du bruke en IoT Edge-enhet som gateway og videresende meldinger til IoT Hub.
 
-✅ Gjør litt research: Hvilke andre fordeler kan det være med kantberegning?
+✅ Gjør litt research: Hvilke andre fordeler kan kantdatabehandling ha?
 
 ### Ulemper
 
-Det finnes også ulemper med kantberegning, hvor skyen kan være et foretrukket alternativ:
+Kantdatabehandling har også ulemper, og i noen tilfeller kan skyen være et bedre alternativ:
 
-1. **Skalering og fleksibilitet** – skyberegning kan tilpasse seg nettverks- og databehov i sanntid ved å legge til eller redusere servere og andre ressurser. For å legge til flere kantenheter kreves det manuell installasjon av flere enheter.
+1. **Skalerbarhet og fleksibilitet** – skybasert databehandling kan tilpasses nettverks- og databehov i sanntid ved å legge til eller redusere antallet servere og andre ressurser. Hvis du vil ha flere kantdatamaskiner, må du legge til flere enheter manuelt.
 
-1. **Pålitelighet og robusthet** – skyberegning tilbyr flere servere, ofte på flere lokasjoner, for redundans og katastrofegjenoppretting. For å oppnå samme nivå av redundans på kanten kreves store investeringer og mye konfigurasjonsarbeid.
+1. **Pålitelighet og robusthet** – skybasert databehandling tilbyr flere servere, ofte på flere steder, for redundans og gjenoppretting etter katastrofer. Det krever store investeringer og mye konfigurasjonsarbeid å oppnå samme grad av redundans på kanten.
 
-1. **Vedlikehold** – skytjenesteleverandører tilbyr systemvedlikehold og oppdateringer.
+1. **Vedlikehold** – skytjenesteleverandører sørger for systemvedlikehold og oppdateringer.
 
-✅ Gjør litt research: Hvilke andre ulemper kan det være med kantberegning?
+✅ Gjør litt research: Hvilke andre ulemper kan kantdatabehandling ha?
 
-Ulempene er egentlig det motsatte av fordelene ved å bruke skyen – du må bygge og administrere disse enhetene selv, i stedet for å stole på ekspertisen og skalaen til skyleverandører.
+Ulempene er i hovedsak det motsatte av fordelene ved å bruke skyen – du må bygge og administrere disse enhetene selv, i stedet for å basere deg på skyleverandørenes ekspertise og skala.
 
-Noen av risikoene blir redusert av selve naturen til kantberegning. For eksempel, hvis du har en kantenhet som kjører i en fabrikk og samler inn data fra maskiner, trenger du ikke å tenke på noen katastrofegjenopprettingsscenarier. Hvis strømmen til fabrikken går, trenger du ikke en reservekantenhet, ettersom maskinene som genererer dataene kantenheten behandler også vil være uten strøm.
+Noen av risikoene reduseres av selve egenskapene ved kantdatabehandling. Hvis du for eksempel har en kantenhet på en fabrikk som samler inn data fra maskiner, trenger du ikke å tenke på enkelte scenarioer for gjenoppretting etter katastrofer. Hvis strømmen går på fabrikken, trenger du ikke en reservekantenhet, siden maskinene som genererer dataene kantenheten behandler, også vil være uten strøm.
 
-For IoT-systemer vil du ofte ønske en blanding av sky- og kantberegning, og utnytte hver tjeneste basert på systemets behov, kundene og vedlikeholdspersonalet.
+For IoT-systemer vil du ofte ønske en kombinasjon av sky- og kantdatabehandling, der du bruker hver tjeneste ut fra systemets, kundenes og vedlikeholdernes behov.
 
 ## Azure IoT Edge
 
 ![Azure IoT Edge-logoen](../../../../../translated_images/no/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge er en tjeneste som kan hjelpe deg med å flytte arbeidsbelastninger ut av skyen og til kanten. Du setter opp en enhet som en kantenhet, og fra skyen kan du distribuere kode til denne kantenheten. Dette lar deg kombinere skyens og kantens kapabiliteter.
+Azure IoT Edge er en tjeneste som kan hjelpe deg med å flytte arbeidsbelastninger ut av skyen og ut til kanten. Du konfigurerer en enhet som kantenhet, og fra skyen kan du distribuere kode til denne kantenheten. Dette gjør at du kan kombinere funksjonaliteten i skyen og på kanten.
 
-> 🎓 *Arbeidsbelastninger* er et begrep for enhver tjeneste som utfører en form for arbeid, som AI-modeller, applikasjoner eller serverløse funksjoner.
+> 🎓 *Arbeidsbelastninger* er et begrep som brukes om enhver tjeneste som utfører en eller annen type arbeid, for eksempel AI-modeller, applikasjoner eller serverløse funksjoner.
 
-For eksempel kan du trene en bildeklassifiserer i skyen, og deretter distribuere den til en kantenhet fra skyen. IoT-enheten din sender deretter bilder til kantenheten for klassifisering, i stedet for å sende bildene over internett. Hvis du trenger å distribuere en ny iterasjon av modellen, kan du trene den i skyen og bruke IoT Edge til å oppdatere modellen på kantenheten til den nye iterasjonen.
+Du kan for eksempel lære opp en bildekategoriserer i skyen og deretter distribuere den fra skyen til en kantenhet. IoT-enheten din sender da bilder til kantenheten for kategorisering, i stedet for å sende bildene over internett. Hvis du vil distribuere en ny versjon av modellen, kan du lære den opp i skyen og bruke IoT Edge til å oppdatere modellen på kantenheten til den nye versjonen.
 
-> 🎓 Programvare som distribueres til IoT Edge kalles *moduler*. Som standard kjører IoT Edge moduler som kommuniserer med IoT Hub, som `edgeAgent` og `edgeHub`-modulene. Når du distribuerer en bildeklassifiserer, distribueres dette som en ekstra modul.
+> 🎓 Programvare som distribueres til IoT Edge, kalles *moduler*. Som standard kjører IoT Edge moduler som kommuniserer med IoT Hub, for eksempel `edgeAgent` og `edgeHub` moduler. Når du distribuerer en bildekategoriserer, distribueres den som en ekstra modul.
 
-IoT Edge er innebygd i IoT Hub, slik at du kan administrere kantenheter ved hjelp av den samme tjenesten du ville brukt til å administrere IoT-enheter, med samme sikkerhetsnivå.
+IoT Edge er innebygd i IoT Hub, så du kan administrere kantenheter med den samme tjenesten som du bruker til å administrere IoT-enheter, og med samme sikkerhetsnivå.
 
-IoT Edge kjører kode fra *containere* – selvstendige applikasjoner som kjøres isolert fra resten av applikasjonene på datamaskinen din. Når du kjører en container, fungerer den som en separat datamaskin som kjører inne i datamaskinen din, med sin egen programvare, tjenester og applikasjoner. Som oftest kan containere ikke få tilgang til noe på datamaskinen din med mindre du velger å dele ting som en mappe med containeren. Containeren eksponerer deretter tjenester via en åpen port som du kan koble til eller eksponere for nettverket ditt.
+IoT Edge kjører kode fra *beholdere* – selvstendige applikasjoner som kjører isolert fra resten av applikasjonene på datamaskinen din. Når du kjører en beholder, fungerer den som en egen datamaskin inne i datamaskinen din, med sin egen programvare, tjenester og applikasjoner. Som regel kan beholdere ikke få tilgang til noe på datamaskinen din med mindre du velger å dele noe, for eksempel en mappe, med beholderen. Beholderen gjør deretter tjenester tilgjengelige via en åpen port, som du kan koble deg til eller eksponere for nettverket ditt.
 
-![En nettforespørsel omdirigert til en container](../../../../../translated_images/no/container-web-browser.4ee81dd4f0d8838c.webp)
+![En nettforespørsel som viderekobles til en beholder](../../../../../translated_images/no/container-web-browser.4ee81dd4f0d8838c.webp)
 
-For eksempel kan du ha en container med et nettsted som kjører på port 80, standard HTTP-port, og du kan deretter eksponere den fra datamaskinen din også på port 80.
+Du kan for eksempel ha en beholder som kjører et nettsted på port 80, standardporten for HTTP, og deretter eksponere den fra datamaskinen din på port 80 også.
 
-✅ Gjør litt research: Les om containere og tjenester som Docker eller Moby.
+✅ Gjør litt research: Les mer om beholdere og tjenester som Docker eller Moby.
 
-Du kan bruke Custom Vision til å laste ned bildeklassifiserere og distribuere dem som containere, enten direkte til en enhet eller distribuert via IoT Edge. Når de kjører i en container, kan de nås ved hjelp av den samme REST API-en som skyversjonen, men med endepunktet som peker til kantenheten som kjører containeren.
+Du kan bruke Custom Vision til å laste ned bildekategoriserere og distribuere dem som beholdere, enten direkte på en enhet eller via IoT Edge. Når de kjører i en beholder, kan du få tilgang til dem med det samme REST API-et som brukes for skyversjonen, men med et endepunkt som peker til kantenheten der beholderen kjører.
 
-## Registrer en IoT Edge-enhet
+## Registrere en IoT Edge-enhet
 
-For å bruke en IoT Edge-enhet, må den registreres i IoT Hub.
+Hvis du vil bruke en IoT Edge-enhet, må den registreres i IoT Hub.
 
 ### Oppgave – registrer en IoT Edge-enhet
 
-1. Opprett en IoT Hub i ressursgruppen `fruit-quality-detector`. Gi den et unikt navn basert på `fruit-quality-detector`.
+1. Opprett en IoT Hub i `fruit-quality-detector` ressursgruppen. Gi den et unikt navn basert på `fruit-quality-detector`.
 
-1. Registrer en IoT Edge-enhet kalt `fruit-quality-detector-edge` i IoT Hub. Kommandoen for å gjøre dette ligner på den som brukes til å registrere en ikke-kantenhet, bortsett fra at du legger til flagget `--edge-enabled`.
+1. Registrer en IoT Edge-enhet med navnet `fruit-quality-detector-edge` i IoT Hub. Kommandoen for å gjøre dette ligner på den som brukes til å registrere en enhet som ikke er en kantenhet, bortsett fra at du sender med flagget `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ For å bruke en IoT Edge-enhet, må den registreres i IoT Hub.
 
     Erstatt `<hub_name>` med navnet på IoT Hub-en din.
 
-1. Hent tilkoblingsstrengen for enheten din ved å bruke følgende kommando:
+1. Hent tilkoblingsstrengen for enheten din med følgende kommando:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,87 +135,88 @@ For å bruke en IoT Edge-enhet, må den registreres i IoT Hub.
 
     Erstatt `<hub_name>` med navnet på IoT Hub-en din.
 
-    Ta en kopi av tilkoblingsstrengen som vises i utdataene.
+    Take a copy of the connection string that is shown in the output.
 
-## Sett opp en IoT Edge-enhet
+## Konfigurere en IoT Edge-enhet
 
-Når du har opprettet kantenhetsregistreringen i IoT Hub, kan du sette opp kantenheten.
+Når du har opprettet en registrering av kantenheten i IoT Hub, kan du konfigurere kantenheten.
 
-### Oppgave – Installer og start IoT Edge Runtime
+### Oppgave – installer og start IoT Edge-kjøretidsmiljøet
 
-**IoT Edge-runtime kjører kun Linux-containere.** Den kan kjøres på Linux, eller på Windows ved hjelp av Linux Virtual Machines.
+**IoT Edge-kjøretidsmiljøet kjører bare Linux-beholdere.** Det kan kjøres på Linux eller på Windows ved hjelp av virtuelle Linux-maskiner.
 
-* Hvis du bruker en Raspberry Pi som IoT-enhet, kjører denne en støttet versjon av Linux og kan være vert for IoT Edge-runtime. Følg [installasjonsveiledningen for Azure IoT Edge for Linux på Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) for å installere IoT Edge og angi tilkoblingsstrengen.
+* Hvis du bruker en Raspberry Pi som IoT-enhet, kjører den en støttet Linux-versjon og kan være vert for IoT Edge-kjøretidsmiljøet. Følg [veiledningen for å installere Azure IoT Edge for Linux i Microsoft Learn](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) for å installere IoT Edge og angi tilkoblingsstrengen.
 
-    > 💁 Husk, Raspberry Pi OS er en variant av Debian Linux.
+    > 💁 Husk at Raspberry Pi OS er en variant av Debian Linux.
 
-* Hvis du ikke bruker en Raspberry Pi, men har en Linux-datamaskin, kan du kjøre IoT Edge-runtime. Følg [installasjonsveiledningen for Azure IoT Edge for Linux på Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) for å installere IoT Edge og angi tilkoblingsstrengen.
+* Hvis du ikke bruker en Raspberry Pi, men har en Linux-datamaskin, kan du kjøre IoT Edge-kjøretidsmiljøet. Følg [veiledningen for å installere Azure IoT Edge for Linux i Microsoft Learn](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) for å installere IoT Edge og angi tilkoblingsstrengen.
 
-* Hvis du bruker Windows, kan du installere IoT Edge-runtime i en Linux Virtual Machine ved å følge [seksjonen for å installere og starte IoT Edge-runtime i hurtigstarten for å distribuere din første IoT Edge-modul til en Windows-enhet på Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Du kan stoppe når du når delen *Distribuer en modul*.
+* Hvis du bruker Windows, kan du installere IoT Edge-kjøretidsmiljøet på en virtuell Linux-maskin ved å følge [delen om å installere og starte IoT Edge-kjøretidsmiljøet i hurtigstartveiledningen for å distribuere den første IoT Edge-modulen til en Windows-enhet i Microsoft Learn](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Du kan stoppe når du kommer til delen *Distribuer en modul* .
 
-* Hvis du bruker macOS, kan du opprette en virtuell maskin (VM) i skyen for å bruke som IoT Edge-enhet. Dette er datamaskiner du kan opprette i skyen og få tilgang til over internett. Du kan opprette en Linux-VM som har IoT Edge installert. Følg [veiledningen for å opprette en virtuell maskin som kjører IoT Edge](vm-iotedge.md) for instruksjoner om hvordan du gjør dette.
+* Hvis du bruker macOS, kan du opprette en virtuell maskin (VM) i skyen for å bruke som IoT Edge-enhet. Dette er datamaskiner du kan opprette i skyen og få tilgang til over internett. Du kan opprette en Linux-VM der IoT Edge er installert. Følg [veiledningen for å opprette en virtuell maskin som kjører IoT Edge](vm-iotedge.md) for å få instruksjoner om hvordan du gjør dette.
 
-## Eksporter modellen din
+## Eksportere modellen din
 
-For å kjøre klassifisereren på kanten, må den eksporteres fra Custom Vision. Custom Vision kan generere to typer modeller – standardmodeller og kompakte modeller. Kompakte modeller bruker ulike teknikker for å redusere størrelsen på modellen, slik at den blir liten nok til å lastes ned og distribueres på IoT-enheter.
+Hvis du vil kjøre kategorisereren på kanten, må den eksporteres fra Custom Vision. Custom Vision kan generere to typer modeller – standardmodeller og kompakte modeller. Kompakte modeller bruker ulike teknikker for å redusere størrelsen på modellen, slik at den blir liten nok til å lastes ned og distribueres på IoT-enheter.
 
-Da du opprettet bildeklassifisereren, brukte du *Food*-domenet, en versjon av modellen som er optimalisert for trening på matbilder. I Custom Vision kan du endre domenet til prosjektet ditt, og bruke treningsdataene dine til å trene en ny modell med det nye domenet. Alle domenene som støttes av Custom Vision er tilgjengelige som standard og kompakte.
+Da du opprettet bildekategorisereren, brukte du *Food* domenet, en modellversjon som er optimalisert for å lære opp modellen med matbilder. I Custom Vision kan du endre domenet for prosjektet ditt og bruke treningsdataene til å lære opp en ny modell med det nye domenet. Alle domenene som støttes av Custom Vision, finnes som både standardmodeller og kompakte modeller.
 
-### Oppgave – tren modellen din ved hjelp av Food (kompakt)-domenet
-1. Åpne Custom Vision-portalen på [CustomVision.ai](https://customvision.ai) og logg inn hvis du ikke allerede har den åpen. Deretter åpner du prosjektet ditt `fruit-quality-detector`.
+### Oppgave – lær opp modellen din med Food (kompakt) domene
 
-1. Velg **Innstillinger**-knappen (⚙-ikonet).
+1. Åpne Custom Vision-portalen på [CustomVision.ai](https://customvision.ai) og logg på hvis du ikke allerede har den åpen. Åpne deretter `fruit-quality-detector` prosjektet ditt.
 
-1. I listen *Domener*, velg *Mat (kompakt)*.
+1. Velg **Innstillinger** -knappen (tannhjulikonet ⚙)
 
-1. Under *Eksportmuligheter*, sørg for at *Grunnleggende plattformer (Tensorflow, CoreML, ONNX, ...)* er valgt.
+1. I listen *Domener* velger du *Food (kompakt)*
 
-1. Nederst på innstillingssiden, velg **Lagre endringer**.
+1. Under *Eksportfunksjoner*, sørg for at *Grunnleggende plattformer (TensorFlow, CoreML, ONNX, ...)* er valgt.
 
-1. Tren modellen på nytt med **Tren**-knappen, og velg *Rask trening*.
+1. Nederst på Innstillinger-siden velger du **Lagre endringer**.
 
-### Oppgave - eksporter modellen din
+1. Tren modellen på nytt med **Tren** -knappen, og velg *Hurtigtrening*.
+
+### Oppgave – eksporter modellen
 
 Når modellen er trent, må den eksporteres som en container.
 
-1. Velg **Ytelse**-fanen, og finn den nyeste iterasjonen som ble trent med det kompakte domenet.
+1. Velg fanen **Ytelse** og finn den nyeste iterasjonen som ble trent med det kompakte domenet.
 
-1. Velg **Eksporter**-knappen øverst.
+1. Velg **Eksporter** -knappen øverst.
 
-1. Velg **DockerFile**, og velg en versjon som passer til din edge-enhet:
+1. Velg **DockerFile**, og velg deretter en versjon som passer til edge-enheten din:
 
-    * Hvis du kjører IoT Edge på en Linux-datamaskin, en Windows-datamaskin eller en virtuell maskin, velg *Linux*-versjonen.
-    * Hvis du kjører IoT Edge på en Raspberry Pi, velg *ARM (Raspberry Pi 3)*-versjonen.
+    * Hvis du kjører IoT Edge på en Linux- eller Windows-datamaskin eller en virtuell maskin, velger du *Linux* -versjonen.
+    * Hvis du kjører IoT Edge på en Raspberry Pi, velger du *ARM (Raspberry Pi 3)* -versjonen.
 
-> 🎓 Docker er et av de mest populære verktøyene for å administrere containere, og en DockerFile er et sett med instruksjoner for hvordan man setter opp containeren.
+    > 🎓 Docker er et av de mest populære verktøyene for å administrere containere, og en DockerFile er et sett med instruksjoner for hvordan containeren skal settes opp.
 
-1. Velg **Eksporter** for å få Custom Vision til å lage de relevante filene, og deretter **Last ned** for å laste dem ned som en zip-fil.
+1. Velg **Eksporter** for å få Custom Vision til å opprette de aktuelle filene, og **Last ned** for å laste dem ned i en ZIP-fil.
 
-1. Lagre filene på datamaskinen din, og pakk ut mappen.
+1. Lagre filene på datamaskinen, og pakk deretter ut mappen.
 
-## Forbered containeren din for distribusjon
+## Klargjør containeren for distribusjon
 
-![Containere bygges, skyves til et containerregister, og distribueres deretter fra registeret til en edge-enhet ved hjelp av IoT Edge](../../../../../translated_images/no/container-edge-flow.c246050dd60ceefd.webp)
+![Containere bygges og sendes deretter til et containerregister. Derfra distribueres de til en edge-enhet ved hjelp av IoT Edge](../../../../../translated_images/no/container-edge-flow.c246050dd60ceefd.webp)
 
-Når du har lastet ned modellen din, må den bygges inn i en container og deretter skyves til et containerregister - et nettbasert sted hvor du kan lagre containere. IoT Edge kan deretter laste ned containeren fra registeret og skyve den til enheten din.
+Når du har lastet ned modellen, må den bygges inn i en container og sendes til et containerregister – et nettbasert sted der du kan lagre containere. IoT Edge kan deretter laste ned containeren fra registeret og sende den til enheten din.
 
-![Azure Container Registry-logoen](../../../../../translated_images/no/azure-container-registry-logo.09494206991d4b29.webp)
+![Logoen til Azure Container Registry](../../../../../translated_images/no/azure-container-registry-logo.09494206991d4b29.webp)
 
-Containerregisteret du vil bruke for denne leksjonen er Azure Container Registry. Dette er ikke en gratis tjeneste, så for å spare penger må du [rydde opp i prosjektet ditt](../../../clean-up.md) når du er ferdig.
+Containerregisteret du skal bruke i denne leksjonen, er Azure Container Registry. Dette er ikke en gratis tjeneste, så spar penger ved å sørge for at du [rydder opp i prosjektet](../../../clean-up.md) når du er ferdig.
 
-> 💁 Du kan se kostnadene for å bruke et Azure Container Registry på [Azure Container Registry-prissiden](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Du kan se kostnadene ved å bruke Azure Container Registry på [prissiden for Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Oppgave - installer Docker
+### Oppgave – installer Docker
 
-For å bygge og distribuere klassifiseringsmodulen, må du kanskje installere [Docker](https://www.docker.com/).
+For å bygge og distribuere klassifisereren må du kanskje installere [Docker](https://www.docker.com/).
 
-Du trenger bare å gjøre dette hvis du planlegger å bygge containeren fra en annen enhet enn den du installerte IoT Edge på - som en del av installasjonen av IoT Edge blir Docker installert for deg.
+Du trenger bare å gjøre dette hvis du planlegger å bygge containeren på en annen enhet enn den du installerte IoT Edge på. Docker installeres når du installerer IoT Edge.
 
-1. Hvis du bygger Docker-containeren på en annen enhet enn IoT Edge-enheten din, følg instruksjonene for Docker-installasjon på [Docker installasjonssiden](https://www.docker.com/products/docker-desktop) for å installere Docker Desktop eller Docker-motoren. Sørg for at den kjører etter installasjonen.
+1. Hvis du bygger Docker-containeren på en annen enhet enn IoT Edge-enheten, følger du installasjonsinstruksjonene for Docker på [Docker-installasjonssiden](https://www.docker.com/products/docker-desktop) for å installere Docker Desktop eller Docker Engine. Kontroller at det kjører etter installasjonen.
 
-### Oppgave - opprett en containerregisterressurs
+### Oppgave – opprett en containerregisterressurs
 
-1. Kjør følgende kommando fra terminalen eller kommandoprompten for å opprette en Azure Container Registry-ressurs:
+1. Kjør følgende kommando fra terminalen eller ledeteksten for å opprette en Azure Container Registry-ressurs:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Du trenger bare å gjøre dette hvis du planlegger å bygge containeren fra en a
                   --name <Container registry name>
     ```
 
-    Erstatt `<Container registry name>` med et unikt navn for containerregisteret ditt, kun med bokstaver og tall. Basér dette på `fruitqualitydetector`. Dette navnet blir en del av URL-en for å få tilgang til containerregisteret, så det må være globalt unikt.
+    Erstatt `<Container registry name>` med et unikt navn på containerregisteret ditt, og bruk bare bokstaver og tall. Ta utgangspunkt i `fruitqualitydetector`. Dette navnet blir en del av URL-adressen du bruker for å få tilgang til containerregisteret, så det må være unikt globalt.
 
-1. Logg inn på Azure Container Registry med følgende kommando:
+1. Logg på Azure Container Registry med følgende kommando:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret.
 
-1. Sett containerregisteret i administratormodus slik at du kan generere et passord med følgende kommando:
+1. Sett containerregisteret i administratormodus slik at du kan generere et passord, ved å kjøre følgende kommando:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret.
 
-1. Generer passord for containerregisteret ditt med følgende kommando:
+1. Generer passord for containerregisteret med følgende kommando:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Du trenger bare å gjøre dette hvis du planlegger å bygge containeren fra en a
                              --name <Container registry name>
     ```
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret.
 
-    Ta en kopi av verdien `PASSWORD`, da du vil trenge denne senere.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Oppgave - bygg containeren din
+### Oppgave – bygg containeren
 
-Det du lastet ned fra Custom Vision var en DockerFile som inneholder instruksjoner om hvordan containeren skal bygges, sammen med applikasjonskode som vil bli kjørt inne i containeren for å være vert for din Custom Vision-modell, samt en REST API for å kalle den. Du kan bruke Docker til å bygge en tagget container fra DockerFile, og deretter skyve den til containerregisteret ditt.
+Det du lastet ned fra Custom Vision, var en DockerFile med instruksjoner for hvordan containeren skal bygges, sammen med programkode som skal kjøres inne i containeren for å være vert for Custom Vision-modellen og et REST API for å kalle den. Du kan bruke Docker til å bygge en container med en etikett fra DockerFile, og deretter sende den til containerregisteret ditt.
 
-> 🎓 Containere får en tag som definerer et navn og en versjon for dem. Når du trenger å oppdatere en container, kan du bygge den med samme tag, men en nyere versjon.
+> 🎓 Containere får en etikett som angir navn og versjon. Når du trenger å oppdatere en container, kan du bygge den med den samme etiketten, men med en nyere versjon.
 
-1. Åpne terminalen eller kommandoprompten og naviger til den utpakkede modellen du lastet ned fra Custom Vision.
+1. Åpne terminalen eller ledeteksten, og gå til den utpakkede modellen du lastet ned fra Custom Vision.
 
-1. Kjør følgende kommando for å bygge og tagge bildet:
+1. Kjør følgende kommando for å bygge og merke avbildningen:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Erstatt `<platform>` med plattformen som denne containeren skal kjøre på. Hvis du kjører IoT Edge på en Raspberry Pi, sett dette til `linux/armhf`, ellers sett det til `linux/amd64`.
+    Erstatt `<platform>` med plattformen containeren skal kjøre på. Hvis du kjører IoT Edge på en Raspberry Pi, setter du dette til `linux/armhf`, ellers setter du dette til `linux/amd64`.
 
-    > 💁 Hvis du kjører denne kommandoen fra enheten du kjører IoT Edge fra, som å kjøre dette fra din Raspberry Pi, kan du utelate `--platform <platform>`-delen, da den standardiseres til den nåværende plattformen.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Hvis du kjører på Linux eller Raspberry Pi OS, kan det hende du må bruke `sudo` for å kjøre denne kommandoen.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker vil bygge bildet, konfigurere all nødvendig programvare. Bildet vil deretter bli tagget som `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Det du lastet ned fra Custom Vision var en DockerFile som inneholder instruksjon
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Oppgave - skyv containeren din til containerregisteret ditt
+### Oppgave – send containeren til containerregisteret
 
-1. Bruk følgende kommando for å skyve containeren din til containerregisteret ditt:
+1. Bruk følgende kommando for å sende containeren til containerregisteret:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret.
 
-    > 💁 Hvis du kjører Linux, kan det hende du må bruke `sudo` for å kjøre denne kommandoen.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Containeren vil bli skyvet til containerregisteret.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Det du lastet ned fra Custom Vision var en DockerFile som inneholder instruksjon
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. For å verifisere skyvingen, kan du liste opp containerne i registeret ditt med følgende kommando:
+1. Du kan kontrollere at containeren ble sendt, ved å vise containerne i registeret med følgende kommando:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret ditt.
+    Erstatt `<Container registry name>` med navnet du brukte for containerregisteret.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,15 +361,15 @@ Det du lastet ned fra Custom Vision var en DockerFile som inneholder instruksjon
     classifier
     ```
 
-    Du vil se klassifiseringsmodulen din oppført i utdataene.
+    Klassifisereren vises i resultatet.
 
-## Distribuer containeren din
+## Distribuer containeren
 
-Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuere må du definere et distribusjonsmanifest - et JSON-dokument som lister opp modulene som skal distribueres til edge-enheten.
+Nå kan containeren distribueres til IoT Edge-enheten din. For å gjøre dette må du definere et distribusjonsmanifest – et JSON-dokument som viser modulene som skal distribueres til edge-enheten.
 
-### Oppgave - opprett distribusjonsmanifestet
+### Oppgave – opprett distribusjonsmanifestet
 
-1. Opprett en ny fil kalt `deployment.json` et sted på datamaskinen din.
+1. Opprett en ny fil med navnet `deployment.json` et sted på datamaskinen din.
 
 1. Legg til følgende i denne filen:
 
@@ -441,13 +442,13 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
     }
     ```
 
-    > 💁 Du finner denne filen i [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment)-mappen.
+    > 💁 Du finner denne filen i mappen [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Erstatt de tre forekomstene av `<Container registry name>` med navnet du brukte for containerregisteret ditt. Én er i `ImageClassifier`-modulseksjonen, de andre to er i `registryCredentials`-seksjonen.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Erstatt `<Container registry password>` i `registryCredentials`-seksjonen med passordet ditt for containerregisteret.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Fra mappen som inneholder distribusjonsmanifestet ditt, kjør følgende kommando:
+1. Kjør følgende kommando fra mappen som inneholder distribusjonsmanifestet:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -457,15 +458,15 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
 
     Erstatt `<hub_name>` med navnet på IoT Hub-en din.
 
-    Image classifier-modulen vil bli distribuert til edge-enheten din.
+    The image classifier module will be deployed to your edge device.
 
-### Oppgave - verifiser at klassifiseringsmodulen kjører
+### Oppgave – kontroller at klassifisereren kjører
 
 1. Koble til IoT Edge-enheten:
 
-    * Hvis du bruker en Raspberry Pi til å kjøre IoT Edge, koble til via ssh enten fra terminalen din eller via en ekstern SSH-økt i VS Code.
-    * Hvis du kjører IoT Edge i en Linux-container på Windows, følg trinnene i [veiledningen for å verifisere vellykket konfigurasjon](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) for å koble til IoT Edge-enheten.
-    * Hvis du kjører IoT Edge på en virtuell maskin, kan du SSH inn i maskinen ved å bruke `adminUsername` og `password` du satte da du opprettet VM-en, og bruke enten IP-adressen eller DNS-navnet:
+    * Hvis du bruker en Raspberry Pi til å kjøre IoT Edge, kobler du til med SSH enten fra terminalen eller via en ekstern SSH-økt i VS Code
+    * Hvis du kjører IoT Edge i en Linux-container på Windows, følger du trinnene i [veiledningen for å bekrefte at konfigurasjonen er vellykket](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) for å koble til IoT Edge-enheten.
+    * Hvis du kjører IoT Edge på en virtuell maskin, kan du koble til maskinen via SSH ved hjelp av `adminUsername` og `password` som du angav da du opprettet den virtuelle maskinen, og bruke enten IP-adressen eller DNS-navnet:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Skriv inn passordet ditt når du blir bedt om det.
+        Skriv inn passordet når du blir bedt om det
 
-1. Når du er koblet til, kjør følgende kommando for å få listen over IoT Edge-moduler:
+1. Når du er tilkoblet, kjører du følgende kommando for å vise listen over IoT Edge-moduler:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Du kan trenge å kjøre denne kommandoen med `sudo`.
+    > 💁 Du må kanskje kjøre denne kommandoen med `sudo`.
 
-    Du vil se de kjørende modulene:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Sjekk loggene for Image classifier-modulen med følgende kommando:
+1. Kontroller loggene for Image classifier-modulen med følgende kommando:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Du kan trenge å kjøre denne kommandoen med `sudo`.
+    > 💁 Du må kanskje kjøre denne kommandoen med `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Oppgave - test bildeklassifiseringen
+### Oppgave – test bildek klassifisereren
 
-1. Du kan bruke CURL til å teste bildeklassifiseringen ved å bruke IP-adressen eller vertsnavnet til datamaskinen som kjører IoT Edge-agenten. Finn IP-adressen:
+1. Du kan bruke CURL til å teste bildek klassifisereren med IP-adressen eller vertsnavnet til datamaskinen som kjører IoT Edge-agenten. Finn IP-adressen:
 
     * Hvis du er på samme maskin som IoT Edge kjører på, kan du bruke `localhost` som vertsnavn.
-    * Hvis du bruker en VM, kan du bruke enten IP-adressen eller DNS-navnet til VM-en.
+    * Hvis du bruker en virtuell maskin, kan du bruke enten IP-adressen eller DNS-navnet til den virtuelle maskinen
     * Ellers kan du finne IP-adressen til maskinen som kjører IoT Edge:
-      * På Windows 10, følg [veiledningen for å finne IP-adressen din](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * På macOS, følg [veiledningen for å finne IP-adressen din på Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * På Linux, følg delen om å finne din private IP-adresse i [veiledningen for å finne IP-adressen din i Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * Følg veiledningen for å [finne IP-adressen din](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * på Windows 10 [Følg veiledningen](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * slik finner du IP-adressen på en Mac [på macOS](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Du kan teste containeren med en lokal fil ved å kjøre følgende curl-kommando:
+1. På Linux følger du avsnittet om å finne den private IP-adressen din i veiledningen
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
          --data-binary '@<file_Name>' 
     ```
 
-    Erstatt `<IP address or name>` med IP-adressen eller vertsnavnet til datamaskinen som kjører IoT Edge. Erstatt `<file_Name>` med navnet på filen som skal testes.
+    slik finner du IP-adressen din i Linux `<IP address or name>` Du kan teste containeren med en lokal fil ved å kjøre følgende curl-kommando: `<file_Name>` Erstatt
 
-    Du vil se prediksjonsresultatene i utdataene:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Containeren din kan nå distribueres til IoT Edge-enheten din. For å distribuer
     }
     ```
 
-    > 💁 Det er ikke nødvendig å oppgi en prediksjonsnøkkel her, da dette ikke bruker en Azure-ressurs. I stedet vil sikkerhet bli konfigurert på det interne nettverket basert på interne sikkerhetsbehov, i stedet for å stole på en offentlig endepunkt og en API-nøkkel.
+    > med IP-adressen eller vertsnavnet til datamaskinen som kjører IoT Edge. Erstatt
 
-## Bruk IoT Edge-enheten din
+## med navnet på filen du vil teste.
 
-Nå som Image Classifier er distribuert til en IoT Edge-enhet, kan du bruke den fra IoT-enheten din.
+💁 Du trenger ikke oppgi en prediksjonsnøkkel her, siden dette ikke bruker en Azure-ressurs. I stedet konfigureres sikkerheten på det interne nettverket ut fra de interne sikkerhetsbehovene, fremfor å basere seg på et offentlig endepunkt og en API-nøkkel.
 
-### Oppgave - bruk IoT Edge-enheten din
+### Bruk IoT Edge-enheten din
 
-Arbeid gjennom den relevante veiledningen for å klassifisere bilder ved hjelp av IoT Edge-klassifiseringen:
+Nå som bildek klassifisereren er distribuert til en IoT Edge-enhet, kan du bruke den fra IoT-enheten din.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Enkeltkortdatamaskin - Raspberry Pi/Virtual IoT-enhet](single-board-computer.md)
+* [Oppgave – bruk IoT Edge-enheten din](wio-terminal.md)
+* [Følg den relevante veiledningen for å klassifisere bilder med IoT Edge-klassifisereren:/Arduino – Wio Terminal](single-board-computer.md)
 
-### Modelltrening på nytt
+### Enkortsdatamaskin – Raspberry Pi
 
-En av ulempene med å kjøre bildeklassifisering på IoT Edge er at de ikke er koblet til Custom Vision-prosjektet ditt. Hvis du ser på **Prediksjoner**-fanen i Custom Vision, vil du ikke se bildene som ble klassifisert ved hjelp av Edge-basert klassifisering.
+Virtuell IoT-enhet **Tren modellen på nytt** En av ulempene ved å kjøre bildekklassifiserere på IoT Edge er at de ikke er koblet til Custom Vision-prosjektet ditt. Hvis du ser på fanen
 
-Dette er forventet oppførsel - bilder sendes ikke til skyen for klassifisering, så de vil ikke være tilgjengelige i skyen. En av fordelene med å bruke IoT Edge er personvern, som sikrer at bilder ikke forlater nettverket ditt, en annen er muligheten til å arbeide offline, slik at du ikke er avhengig av å laste opp bilder når enheten ikke har internettforbindelse. Ulempen er forbedring av modellen din - du må implementere en annen måte å lagre bilder på som kan klassifiseres manuelt for å forbedre og trene bildeklassifiseringen på nytt.
+Prediksjoner
 
-✅ Tenk på måter å laste opp bilder for å trene klassifiseringen på nytt.
-
----
-
-## 🚀 Utfordring
-
-Å kjøre AI-modeller på edge-enheter kan være raskere enn i skyen - nettverkshoppet er kortere. De kan også være tregere, ettersom maskinvaren som kjører modellen kanskje ikke er like kraftig som skyen.
-
-Ta noen tidsmålinger og sammenlign om kallet til edge-enheten din er raskere eller tregere enn kallet til skyen? Tenk på årsaker til å forklare forskjellen, eller mangelen på forskjell. Undersøk måter å kjøre AI-modeller raskere på edge-enheter ved hjelp av spesialisert maskinvare.
-
-## Quiz etter forelesning
-
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
-
-## Gjennomgang og selvstudium
-
-* Les mer om containere på [OS-nivå virtualiseringssiden på Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Les mer om edge computing, med fokus på hvordan 5G kan bidra til å utvide edge computing i [hva er edge computing og hvorfor er det viktig? artikkelen på NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Lær mer om å kjøre AI-tjenester i IoT Edge ved å se [lær hvordan du bruker Azure IoT Edge på en forhåndsbygget AI-tjeneste på Edge for å utføre språkgjenkjenning-episoden av Learn Live på Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
-
-## Oppgave
-
-[Kjør andre tjenester på kanten](assignment.md)
+i Custom Vision, ser du ikke bildene som ble klassifisert med den Edge-baserte klassifisereren.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+## Dette er forventet oppførsel – bilder sendes ikke til skyen for klassifisering, så de blir ikke tilgjengelige der. En av fordelene med å bruke IoT Edge er personvern, som sikrer at bildene ikke forlater nettverket ditt. En annen fordel er at du kan arbeide frakoblet, uten å være avhengig av å laste opp bilder når enheten ikke har internettforbindelse. Ulempen er at det blir vanskeligere å forbedre modellen – du må implementere en annen måte å lagre bilder på, slik at de kan klassifiseres manuelt på nytt for å forbedre og trene bildekklassifisereren på nytt.
+
+✅ Tenk over hvordan du kan laste opp bilder for å trene klassifisereren på nytt.
+
+🚀 Utfordring
+
+## Kjøring av AI-modeller på edge-enheter kan være raskere enn i skyen – nettverkshoppet er kortere. De kan også være tregere fordi maskinvaren som kjører modellen, kanskje ikke er like kraftig som maskinvaren i skyen.
+
+[Ta noen tidsmålinger og sammenlign om kallet til edge-enheten din er raskere eller tregere enn kallet til skyen. Tenk over årsakene til forskjellen, eller hvorfor det ikke er noen forskjell. Undersøk hvordan du kan kjøre AI-modeller raskere på edge ved hjelp av spesialisert maskinvare.](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+
+## Quiz etter forelesningen
+
+* Quiz etter forelesningen [Repetisjon og selvstudium](https://wikipedia.org/wiki/OS-level_virtualization)
+* Les mer om containere på [siden om virtualisering på operativsystemnivå på Wikipedia](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Les mer om edge-databehandling, med vekt på hvordan 5G kan bidra til å utvide edge-databehandling, i [artikkelen «Hva er edge-databehandling, og hvorfor er det viktig?» på NetworkWorld](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+
+## Lær mer om å kjøre AI-tjenester i IoT Edge ved å se
+
+[episoden «Lær hvordan du bruker Azure IoT Edge med en forhåndsbygd AI-tjeneste på edge til språkdeteksjon» fra Learn Live på Microsoft Channel9](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

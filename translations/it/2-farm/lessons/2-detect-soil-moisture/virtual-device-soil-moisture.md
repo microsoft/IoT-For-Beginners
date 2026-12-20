@@ -1,82 +1,82 @@
-# Misurare l'umidità del suolo - Hardware IoT Virtuale
+# Misurare l'umidità del suolo - Hardware IoT virtuale
 
-In questa parte della lezione, aggiungerai un sensore capacitivo di umidità del suolo al tuo dispositivo IoT virtuale e leggerai i valori da esso.
+In questa parte della lezione aggiungerai un sensore capacitivo di umidità del suolo al tuo dispositivo IoT virtuale e ne leggerai i valori.
 
-## Hardware Virtuale
+## Hardware virtuale
 
-Il dispositivo IoT virtuale utilizzerà un sensore capacitivo di umidità del suolo simulato Grove. Questo mantiene il laboratorio identico all'utilizzo di un Raspberry Pi con un sensore capacitivo di umidità del suolo fisico.
+Il dispositivo IoT virtuale userà un sensore capacitivo di umidità del suolo Grove simulato. In questo modo il laboratorio sarà uguale a quello eseguito con un Raspberry Pi e un sensore capacitivo di umidità del suolo Grove fisico.
 
-In un dispositivo IoT fisico, il sensore di umidità del suolo sarebbe un sensore capacitivo che misura l'umidità del suolo rilevando la capacità del terreno, una proprietà che cambia con il variare dell'umidità del suolo. Quando l'umidità del suolo aumenta, la tensione diminuisce.
+In un dispositivo IoT fisico, il sensore di umidità del suolo sarebbe un sensore capacitivo che misura l'umidità rilevando la capacità del suolo, una proprietà che cambia al variare dell'umidità del suolo. All'aumentare dell'umidità del suolo, la tensione diminuisce.
 
-Questo è un sensore analogico, quindi utilizza un ADC simulato a 10 bit per riportare un valore da 1 a 1.023.
+È un sensore analogico, quindi usa un ADC simulato a 10 bit per restituire un valore compreso tra 1 e 1.023.
 
 ### Aggiungere il sensore di umidità del suolo a CounterFit
 
-Per utilizzare un sensore di umidità del suolo virtuale, è necessario aggiungerlo all'app CounterFit.
+Per usare un sensore virtuale di umidità del suolo, devi aggiungerlo all'app CounterFit
 
 #### Attività - Aggiungere il sensore di umidità del suolo a CounterFit
 
 Aggiungi il sensore di umidità del suolo all'app CounterFit.
 
-1. Crea una nuova app Python sul tuo computer in una cartella chiamata `soil-moisture-sensor` con un unico file chiamato `app.py`, un ambiente virtuale Python e aggiungi i pacchetti pip di CounterFit.
+1. Crea una nuova app Python sul computer in una cartella denominata `soil-moisture-sensor` con un singolo file denominato `app.py` e un ambiente virtuale Python, quindi aggiungi i pacchetti pip di CounterFit.
 
-    > ⚠️ Puoi fare riferimento [alle istruzioni per creare e configurare un progetto Python CounterFit nella lezione 1, se necessario](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Se necessario, puoi consultare [le istruzioni per creare e configurare un progetto Python CounterFit nella lezione 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Assicurati che l'app web CounterFit sia in esecuzione.
+1. Assicurati che l'app Web CounterFit sia in esecuzione
 
 1. Crea un sensore di umidità del suolo:
 
-    1. Nella casella *Create sensor* nel pannello *Sensors*, apri il menu a tendina *Sensor type* e seleziona *Soil Moisture*.
+    1. Nella *Crea sensore* casella del riquadro *Sensori* seleziona dal menu a discesa la casella *Tipo di sensore* e scegli *Umidità del suolo*.
 
-    1. Lascia le *Units* impostate su *NoUnits*.
+    1. Lascia *Unità* impostato su *NoUnits*
 
-    1. Assicurati che il *Pin* sia impostato su *0*.
+    1. Assicurati che *Pin* sia impostato su *0*
 
-    1. Seleziona il pulsante **Add** per creare il sensore *Soil Moisture* sul Pin 0.
+    1. Seleziona il pulsante **Aggiungi** per creare il sensore *Umidità del suolo* sul pin 0
 
-    ![Le impostazioni del sensore di umidità del suolo](../../../../../translated_images/it/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![Impostazioni del sensore di umidità del suolo](../../../../../translated_images/it/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Il sensore di umidità del suolo verrà creato e apparirà nella lista dei sensori.
+    Il sensore di umidità del suolo verrà creato e comparirà nell'elenco dei sensori.
 
-    ![Il sensore di umidità del suolo creato](../../../../../translated_images/it/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![Sensore di umidità del suolo creato](../../../../../translated_images/it/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
 ## Programmare l'app del sensore di umidità del suolo
 
-Ora è possibile programmare l'app del sensore di umidità del suolo utilizzando i sensori di CounterFit.
+Ora è possibile programmare l'app del sensore di umidità del suolo usando i sensori CounterFit.
 
 ### Attività - Programmare l'app del sensore di umidità del suolo
 
 Programma l'app del sensore di umidità del suolo.
 
-1. Assicurati che l'app `soil-moisture-sensor` sia aperta in VS Code.
+1. Assicurati che l'app `soil-moisture-sensor` sia aperta in VS Code
 
-1. Apri il file `app.py`.
+1. Apri il file `app.py` file
 
-1. Aggiungi il seguente codice all'inizio di `app.py` per connettere l'app a CounterFit:
+1. Aggiungi il codice seguente all'inizio di `app.py` per connettere l'app a CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Aggiungi il seguente codice al file `app.py` per importare alcune librerie necessarie:
+1. Aggiungi il codice seguente al `app.py` file per importare alcune librerie necessarie:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    L'istruzione `import time` importa il modulo `time`, che verrà utilizzato più avanti in questa attività.
+    L'istruzione `import time` importa la `time` modulo che verrà usato più avanti in questo esercizio.
 
-    L'istruzione `from counterfit_shims_grove.adc import ADC` importa la classe `ADC` per interagire con un convertitore analogico-digitale virtuale che può connettersi a un sensore CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Aggiungi il seguente codice sotto questo per creare un'istanza della classe `ADC`:
+1. Aggiungi il codice seguente sotto questo punto per creare un'istanza della `ADC` classe:
 
     ```python
     adc = ADC()
     ```
 
-1. Aggiungi un ciclo infinito che legge da questo ADC sul pin 0 e scrive il risultato sulla console. Questo ciclo può poi dormire per 10 secondi tra una lettura e l'altra.
+1. Aggiungi un ciclo infinito che legga da questo ADC sul pin 0 e scriva il risultato nella console. Tra una lettura e l'altra, il ciclo può attendere 10 secondi.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programma l'app del sensore di umidità del suolo.
         time.sleep(10)
     ```
 
-1. Dall'app CounterFit, modifica il valore del sensore di umidità del suolo che verrà letto dall'app. Puoi farlo in due modi:
+1. Nell'app CounterFit, modifica il valore del sensore di umidità del suolo che verrà letto dall'app. Puoi farlo in due modi:
 
-    * Inserisci un numero nella casella *Value* del sensore di umidità del suolo, quindi seleziona il pulsante **Set**. Il numero inserito sarà il valore restituito dal sensore.
+    * Inserisci un numero nella casella *Valore* del sensore di umidità del suolo, quindi seleziona il pulsante **Imposta** Il numero inserito sarà il valore restituito dal sensore.
 
-    * Seleziona la casella *Random* e inserisci un valore *Min* e *Max*, quindi seleziona il pulsante **Set**. Ogni volta che il sensore legge un valore, leggerà un numero casuale tra *Min* e *Max*.
+    * Seleziona la casella di controllo *Casuale* e inserisci un valore *Min* e un valore *Max* quindi seleziona il pulsante **Imposta** Ogni volta che il sensore legge un valore, ne leggerà uno casuale compreso tra *Min* e *Max*.
 
-1. Esegui l'app Python. Vedrai le misurazioni dell'umidità del suolo scritte sulla console. Modifica il *Value* o le impostazioni *Random* per vedere il valore cambiare.
+1. Esegui l'app Python. Le misurazioni dell'umidità del suolo verranno visualizzate nella console. Modifica le impostazioni *Valore* o *Casuale* per vedere cambiare il valore.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,9 +104,13 @@ Programma l'app del sensore di umidità del suolo.
     Soil Moisture: 388
     ```
 
-> 💁 Puoi trovare questo codice nella cartella [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Puoi trovare questo codice nella cartella [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Il tuo programma per il sensore di umidità del suolo è stato un successo!
+😀 Il programma del sensore di umidità del suolo è stato completato correttamente!
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

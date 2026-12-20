@@ -1,49 +1,49 @@
 # Raspberry Pi
 
-[Raspberry Pi](https://raspberrypi.org) ni kompyuta ya bodi moja. Unaweza kuongeza vihisi na vihisishi kwa kutumia vifaa na mifumo mbalimbali, na kwa masomo haya utatumia mfumo wa vifaa unaoitwa [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Utatumia Python kuandika programu yako ya Pi na kufikia vihisi vya Grove.
+Kompyuta ya [Raspberry Pi](https://raspberrypi.org) ni kompyuta ya ubao mmoja. Unaweza kuongeza vihisi na viamilishi kwa kutumia vifaa na mifumo mbalimbali, na katika masomo haya tutatumia mfumo wa maunzi unaoitwa [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html). Utaandika programu ya Pi yako na kufikia vihisi vya Grove kwa kutumia Python.
 
 ![Raspberry Pi 4](../../../../../translated_images/sw/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## Usanidi
 
-Ikiwa unatumia Raspberry Pi kama vifaa vyako vya IoT, una chaguo mbili - unaweza kufanya masomo haya yote na kuandika programu moja kwa moja kwenye Pi, au unaweza kuunganishwa kwa mbali na Pi isiyo na kichwa ('headless') na kuandika programu kutoka kwa kompyuta yako.
+Ikiwa unatumia Raspberry Pi kama maunzi yako ya IoT, una chaguo mbili — unaweza kupitia masomo haya yote na kuandika programu moja kwa moja kwenye Pi, au unaweza kuunganisha kwa mbali kwenye Pi isiyo na vifaa vya kuingiza na kutoa taarifa (headless) na kuandika programu kutoka kwenye kompyuta yako.
 
 Kabla ya kuanza, unahitaji pia kuunganisha Grove Base Hat kwenye Pi yako.
 
 ### Kazi - usanidi
 
-Sanidi Grove Base Hat kwenye Pi yako na uconfigure Pi.
+Sakinisha Grove base hat kwenye Pi yako na usanidi Pi
 
-1. Unganisha Grove Base Hat kwenye Pi yako. Soketi kwenye hat inafaa juu ya pini zote za GPIO kwenye Pi, ikiteleza hadi chini kabisa ya pini ili kukaa vizuri kwenye msingi. Inakaa juu ya Pi, ikifunika.
+1. Unganisha Grove base hat kwenye Pi yako. Soketi iliyo kwenye hat inatoshea juu ya pini zote za GPIO za Pi, ikisogezwa chini kabisa kwenye pini ili ikae imara kwenye msingi. Huwekwa juu ya Pi na kuifunika.
 
-    ![Kufunga Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Kuweka Grove hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. Amua jinsi unavyotaka kuandika programu yako ya Pi, na nenda kwenye sehemu husika hapa chini:
+1. Amua jinsi unavyotaka kupanga programu kwenye Pi yako, kisha nenda kwenye sehemu husika hapa chini:
 
-    * [Fanya kazi moja kwa moja kwenye Pi yako](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Ufikiaji wa mbali kuandika programu ya Pi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [Fanya kazi moja kwa moja kwenye Pi yako](#work-directly-on-your-pi)
+    * [Fikia Pi kwa mbali ili kuandika programu](#remote-access-to-code-the-pi)
 
 ### Fanya kazi moja kwa moja kwenye Pi yako
 
-Ikiwa unataka kufanya kazi moja kwa moja kwenye Pi yako, unaweza kutumia toleo la desktop la Raspberry Pi OS na kusakinisha zana zote unazohitaji.
+Ikiwa unataka kufanya kazi moja kwa moja kwenye Pi yako, unaweza kutumia toleo la kompyuta ya mezani la Raspberry Pi OS na kusakinisha zana zote unazohitaji.
 
 #### Kazi - fanya kazi moja kwa moja kwenye Pi yako
 
-Sanidi Pi yako kwa maendeleo.
+Sanidi Pi yako kwa ajili ya ukuzaji.
 
-1. Fuata maelekezo katika [Mwongozo wa usanidi wa Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ili kusanidi Pi yako, kuiunganisha na kibodi/panya/monita, kuiunganisha na mtandao wa WiFi au ethernet, na kusasisha programu.
+1. Fuata maagizo katika [mwongozo wa usanidi wa Raspberry Pi](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) ili kusanidi Pi yako, iunganishe na kibodi,/kipanya/skrini, iunganishe kwenye mtandao wako wa WiFi au ethernet, na usasishe programu.
 
-Ili kuandika programu ya Pi kwa kutumia vihisi na vihisishi vya Grove, utahitaji kusakinisha mhariri wa kukuruhusu kuandika programu ya kifaa, na maktaba mbalimbali na zana zinazoshirikiana na vifaa vya Grove.
+Ili kupanga programu ya Pi kwa kutumia vihisi na viamilishi vya Grove, utahitaji kusakinisha kihariri kitakachokuwezesha kuandika msimbo wa kifaa, pamoja na maktaba na zana mbalimbali zinazoingiliana na maunzi ya Grove.
 
-1. Mara tu Pi yako itakapowashwa upya, fungua Terminal kwa kubofya ikoni ya **Terminal** kwenye upau wa menyu ya juu, au chagua *Menu -> Accessories -> Terminal*
+1. Baada ya Pi yako kuwashwa upya, fungua Terminal kwa kubofya **Terminal** kwenye upau wa menyu ya juu, au uchague *Menyu -> Vifaa -> Terminal*
 
-1. Endesha amri ifuatayo ili kuhakikisha OS na programu iliyosakinishwa imesasishwa:
+1. Tekeleza amri ifuatayo ili kuhakikisha kuwa OS na programu zilizosakinishwa zimesasishwa:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Endesha amri zifuatazo ili kusakinisha maktaba zote zinazohitajika kwa vifaa vya Grove:
+1. Tekeleza amri zifuatazo ili kusakinisha maktaba zote zinazohitajika kwa maunzi ya Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,93 +55,93 @@ Ili kuandika programu ya Pi kwa kutumia vihisi na vihisishi vya Grove, utahitaji
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Hii huanza kwa kusakinisha Git, pamoja na Pip ya kusakinisha pakiti za Python.
+    Hii huanza kwa kusakinisha Git, pamoja na Pip ya kusakinisha vifurushi vya Python.
 
-    Mojawapo ya vipengele vyenye nguvu vya Python ni uwezo wa kusakinisha [Pakiti za Pip](https://pypi.org) - hizi ni pakiti za programu zilizoandikwa na watu wengine na kuchapishwa mtandaoni. Unaweza kusakinisha pakiti ya Pip kwenye kompyuta yako kwa amri moja, kisha kutumia pakiti hiyo katika programu yako.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Pakiti za Python za Seeed Grove zinahitaji kusakinishwa kutoka kwa chanzo. Amri hizi zitaklon repo inayoshikilia msimbo wa chanzo wa pakiti hii, kisha kuisakinisha kwa ndani.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Kwa kawaida unapoweka pakiti, inapatikana kila mahali kwenye kompyuta yako, na hii inaweza kusababisha matatizo na matoleo ya pakiti - kama vile programu moja kutegemea toleo moja la pakiti ambalo linavunjika unapoweka toleo jipya kwa programu tofauti. Ili kuepuka tatizo hili, unaweza kutumia [mazingira ya Python ya kawaida](https://docs.python.org/3/library/venv.html), kimsingi nakala ya Python katika folda maalum, na unapoweka pakiti za Pip zinapatikana tu kwa folda hiyo. Hutatumia mazingira ya kawaida unapotumia Pi yako. Script ya usakinishaji ya Grove husakinisha pakiti za Python za Grove kimataifa, kwa hivyo kutumia mazingira ya kawaida ungetakiwa kusanidi mazingira ya kawaida kisha kusakinisha tena pakiti za Grove ndani ya mazingira hayo. Ni rahisi kutumia pakiti za kimataifa, hasa kwa kuwa watengenezaji wengi wa Pi watafanya flash upya SD kadi safi kwa kila mradi.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Hatimaye, hii inawezesha kiolesura cha I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Washa upya Pi kwa kutumia menyu au kwa kuendesha amri ifuatayo kwenye Terminal:
+1. Washa upya Pi kupitia menyu au kwa kutekeleza amri ifuatayo kwenye Terminal:
 
     ```sh
     sudo reboot
     ```
 
-1. Mara tu Pi itakapowashwa upya, fungua tena Terminal na endesha amri ifuatayo ili kusakinisha [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - hii ni mhariri utakaotumia kuandika programu yako ya kifaa kwa Python.
+1. Baada ya Pi kuwashwa upya, fungua tena Terminal na utekeleze amri ifuatayo ili kusakinisha [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - hiki ndicho kihariri utakachotumia kuandika msimbo wa kifaa chako kwa Python.
 
     ```sh
     sudo apt install code
     ```
 
-    Mara tu hii itakapowekwa, VS Code itapatikana kutoka kwenye menyu ya juu.
+    Baada ya kusakinishwa, VS Code itapatikana kwenye menyu ya juu.
 
-    > 💁 Una uhuru wa kutumia IDE au mhariri wowote wa Python kwa masomo haya ikiwa una zana unayopendelea, lakini masomo yatatoa maelekezo kulingana na kutumia VS Code.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Sakinisha Pylance. Hii ni kiendelezi cha VS Code kinachotoa msaada wa lugha ya Python. Rejelea [Nyaraka za kiendelezi cha Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa maelekezo ya kusakinisha kiendelezi hiki katika VS Code.
+1. Sakinisha Pylance. Hiki ni kiendelezi cha VS Code kinachotoa usaidizi wa lugha ya Python. Tazama [nyaraka za kiendelezi cha Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa maagizo ya kusakinisha kiendelezi hiki katika VS Code.
 
-### Ufikiaji wa mbali kuandika programu ya Pi
+### Fikia Pi kwa mbali ili kuandika programu
 
-Badala ya kuandika programu moja kwa moja kwenye Pi, inaweza kuendeshwa 'headless', yaani bila kuunganishwa na kibodi/panya/monita, na kuisakinisha na kuandika programu kutoka kwa kompyuta yako, kwa kutumia Visual Studio Code.
+Badala ya kuandika programu moja kwa moja kwenye Pi, inaweza kufanya kazi bila kuunganishwa na kibodi,/kipanya/au skrini, kisha unaweza kuisanidi na kuandika programu ndani yake kutoka kwenye kompyuta yako kwa kutumia Visual Studio Code.
 
 #### Sanidi Pi OS
 
-Ili kuandika programu kwa mbali, Pi OS inahitaji kusakinishwa kwenye SD Card.
+Ili kuandika programu kwa mbali, Pi OS lazima iwe imesakinishwa kwenye Kadi ya SD.
 
 ##### Kazi - sanidi Pi OS
 
-Sanidi Pi OS isiyo na kichwa.
+Sanidi Pi OS isiyo na vifaa vya kuingiza na kutoa taarifa.
 
-1. Pakua **Raspberry Pi Imager** kutoka [ukurasa wa programu wa Raspberry Pi OS](https://www.raspberrypi.org/software/) na usakinishe
+1. Pakua **Raspberry Pi Imager** kutoka kwenye [ukurasa wa programu ya Raspberry Pi OS](https://www.raspberrypi.org/software/) na uisakinishe
 
-1. Ingiza kadi ya SD kwenye kompyuta yako, ukitumia adapta ikiwa ni lazima
+1. Weka kadi ya SD kwenye kompyuta yako, ukitumia adapta ikihitajika
 
 1. Fungua Raspberry Pi Imager
 
-1. Kutoka Raspberry Pi Imager, chagua kitufe cha **CHOOSE OS**, kisha chagua *Raspberry Pi OS (Other)*, ikifuatiwa na *Raspberry Pi OS Lite (32-bit)*
+1. Katika Raspberry Pi Imager, chagua kitufe cha **CHOOSE OS** kisha uchague *Raspberry Pi OS (Other)*, ikifuatiwa na *Raspberry Pi OS Lite (32-bit)*
 
-    ![Raspberry Pi Imager na Raspberry Pi OS Lite iliyochaguliwa](../../../../../translated_images/sw/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi Imager ikiwa Raspberry Pi OS Lite imechaguliwa](../../../../../translated_images/sw/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite ni toleo la Raspberry Pi OS ambalo halina UI ya desktop au zana za UI. Hizi hazihitajiki kwa Pi isiyo na kichwa na hufanya usakinishaji kuwa mdogo na muda wa kuwasha haraka.
+    > 💁 Raspberry Pi OS Lite ni toleo la Raspberry Pi OS lisilo na kiolesura cha kompyuta ya mezani au zana zinazotegemea kiolesura. Hivi havihitajiki kwa Pi isiyo na vifaa vya kuingiza na kutoa taarifa, na hufanya usakinishaji uwe mdogo na muda wa kuwasha uwe mfupi zaidi.
 
-1. Chagua kitufe cha **CHOOSE STORAGE**, kisha chagua kadi yako ya SD
+1. Chagua kitufe cha **CHOOSE STORAGE** kisha uchague kadi yako ya SD
 
-1. Fungua **Advanced Options** kwa kubonyeza `Ctrl+Shift+X`. Chaguo hizi huruhusu usanidi wa awali wa Raspberry Pi OS kabla ya kuandikwa kwenye kadi ya SD.
+1. Fungua **Advanced Options** kwa kubonyeza `Ctrl+Shift+X`. Chaguo hizi hukuwezesha kusanidi baadhi ya mipangilio ya Raspberry Pi OS mapema kabla ya kuiandika kwenye kadi ya SD.
 
-    1. Angalia kisanduku cha **Enable SSH**, na weka nenosiri kwa mtumiaji `pi`. Hili ndilo nenosiri utakayotumia kuingia kwenye Pi baadaye.
+    1. Weka alama kwenye kisanduku cha **Enable SSH** na uweke nenosiri la `pi` mtumiaji. Hili ndilo nenosiri utakolotumia kuingia kwenye Pi baadaye.
 
-    1. Ikiwa unapanga kuunganishwa na Pi kupitia WiFi, angalia kisanduku cha **Configure WiFi**, na ingiza SSID ya WiFi yako na nenosiri, pamoja na kuchagua nchi yako ya WiFi. Huna haja ya kufanya hivi ikiwa utatumia kebo ya ethernet. Hakikisha mtandao unaounganishwa nao ni sawa na ule kompyuta yako iko.
+    1. Ikiwa unapanga kuunganisha kwenye Pi kupitia WiFi, weka alama kwenye kisanduku cha **Configure WiFi** na uweke SSID na nenosiri la WiFi yako, pamoja na kuchagua nchi yako ya WiFi. Huhitaji kufanya hivi ikiwa utatumia kebo ya ethernet. Hakikisha kuwa mtandao unaounganisha nao ni uleule ambao kompyuta yako imeunganishwa nao.
 
-    1. Angalia kisanduku cha **Set locale settings**, na weka nchi yako na eneo la saa
+    1. Weka alama kwenye kisanduku cha **Set locale settings** na uweke nchi na saa za eneo lako
 
-    1. Chagua kitufe cha **SAVE**
+    1. Chagua kitufe cha **SAVE** button
 
-1. Chagua kitufe cha **WRITE** ili kuandika OS kwenye kadi ya SD. Ikiwa unatumia macOS, utaulizwa kuingiza nenosiri lako kwani zana ya msingi inayosakinisha picha za diski inahitaji ufikiaji wa kipekee.
+1. Chagua kitufe cha **WRITE** ili kuandika OS kwenye kadi ya SD. Ikiwa unatumia macOS, utaombwa kuingiza nenosiri lako kwa sababu zana ya msingi inayoandika picha za diski inahitaji ruhusa za juu.
 
-OS itaandikwa kwenye kadi ya SD, na mara tu itakapokamilika kadi itatolewa na OS, na utajulishwa. Ondoa kadi ya SD kutoka kwa kompyuta yako, ingiza kwenye Pi, washa Pi na subiri kwa takriban dakika 2 ili kuwasha vizuri.
+OS itaandikwa kwenye kadi ya SD, na ikikamilika kadi itatolewa na OS na utaarifiwa. Ondoa kadi ya SD kwenye kompyuta yako, iweke kwenye Pi, washa Pi na usubiri takriban dakika 2 ili iwake kikamilifu.
 
-#### Unganisha na Pi
+#### Unganisha kwenye Pi
 
-Hatua inayofuata ni kufikia Pi kwa mbali. Unaweza kufanya hivi kwa kutumia `ssh`, ambayo inapatikana kwenye macOS, Linux na matoleo ya hivi karibuni ya Windows.
+Hatua inayofuata ni kufikia Pi kwa mbali. Unaweza kufanya hivi kwa kutumia `ssh`, inayopatikana kwenye macOS, Linux na matoleo ya hivi karibuni ya Windows.
 
-##### Kazi - unganisha na Pi
+##### Kazi - unganisha kwenye Pi
 
 Fikia Pi kwa mbali.
 
-1. Fungua Terminal au Command Prompt, na ingiza amri ifuatayo ili kuunganishwa na Pi:
+1. Fungua Terminal au Command Prompt, kisha ingiza amri ifuatayo ili kuunganisha kwenye Pi:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    Ikiwa uko kwenye Windows ukitumia toleo la zamani ambalo halina `ssh` iliyosakinishwa, unaweza kutumia OpenSSH. Unaweza kupata maelekezo ya usakinishaji katika [Nyaraka za usakinishaji wa OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
+    Ikiwa unatumia toleo la zamani la Windows ambalo halina `ssh` imesakinishwa, unaweza kutumia OpenSSH. Maagizo ya usakinishaji yanapatikana katika [nyaraka za usakinishaji wa OpenSSH](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. Hii inapaswa kuunganishwa na Pi yako na kukuuliza nenosiri.
+1. Hii inapaswa kukuunganisha kwenye Pi yako na kukuuliza nenosiri.
 
-    Uwezo wa kupata kompyuta kwenye mtandao wako kwa kutumia `<hostname>.local` ni nyongeza ya hivi karibuni kwa Linux na Windows. Ikiwa unatumia Linux au Windows na unapata makosa yoyote kuhusu Jina la mwenyeji kutopatikana, utahitaji kusakinisha programu ya ziada ili kuwezesha ZeroConf networking (pia inajulikana na Apple kama Bonjour):
+    Uwezo wa kutafuta kompyuta kwenye mtandao wako kwa kutumia `<hostname>.local` ni kipengele kilichoongezwa hivi majuzi katika Linux na Windows. Ikiwa unatumia Linux au Windows na unapata hitilafu zozote zinazoonyesha kuwa Hostname haijapatikana, utahitaji kusakinisha programu ya ziada ili kuwezesha mtandao wa ZeroConf (ambao Apple pia huuita Bonjour):
 
     1. Ikiwa unatumia Linux, sakinisha Avahi kwa kutumia amri ifuatayo:
 
@@ -149,29 +149,29 @@ Fikia Pi kwa mbali.
         sudo apt-get install avahi-daemon
         ```
 
-    1. Ikiwa unatumia Windows, njia rahisi ya kuwezesha ZeroConf ni kusakinisha [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Unaweza pia kusakinisha [iTunes for Windows](https://www.apple.com/itunes/download/) kupata toleo jipya la zana hiyo (ambayo haipatikani pekee).
+    1. Ikiwa unatumia Windows, njia rahisi zaidi ya kuwezesha ZeroConf ni kusakinisha [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999). Unaweza pia kusakinisha [iTunes for Windows](https://www.apple.com/itunes/download/) ili kupata toleo jipya zaidi la zana hii (ambalo halipatikani kivyake).
 
-    > 💁 Ikiwa huwezi kuunganishwa kwa kutumia `raspberrypi.local`, basi unaweza kutumia anwani ya IP ya Pi yako. Rejelea [Nyaraka za anwani ya IP ya Raspberry Pi](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) kwa maelekezo juu ya njia kadhaa za kupata anwani ya IP.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Ingiza nenosiri uliloweka katika Raspberry Pi Imager Advanced Options.
+1. Ingiza nenosiri uliloweka katika Advanced Options za Raspberry Pi Imager
 
 #### Sanidi programu kwenye Pi
 
-Mara tu umeunganishwa na Pi, unahitaji kuhakikisha OS imesasishwa, na kusakinisha maktaba mbalimbali na zana zinazoshirikiana na vifaa vya Grove.
+Baada ya kuunganishwa kwenye Pi, unahitaji kuhakikisha kuwa OS imesasishwa na kusakinisha maktaba na zana mbalimbali zinazoingiliana na maunzi ya Grove.
 
 ##### Kazi - sanidi programu kwenye Pi
 
-Sanidi programu iliyosakinishwa ya Pi na usakinishe maktaba za Grove.
+Sanidi programu ya Pi iliyosakinishwa na usakinishe maktaba za Grove.
 
-1. Kutoka kwa kikao chako cha `ssh`, endesha amri ifuatayo ili kusasisha kisha kuwasha upya Pi:
+1. Kutoka kwenye kipindi chako cha `ssh` , tekeleza amri ifuatayo ili kusasisha kisha kuwasha upya Pi:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi itasasishwa na kuwasha upya. Kikao cha `ssh` kitaisha wakati Pi inawasha upya, kwa hivyo subiri kwa takriban sekunde 30 kisha unganisha tena.
+    Pi itasasishwa na kuwashwa upya. Kipindi cha `ssh` kitakoma Pi inapowashwa upya, kwa hiyo subiri takriban sekunde 30 kisha uunganishe tena.
 
-1. Kutoka kwa kikao cha `ssh` kilichounganishwa tena, endesha amri zifuatazo ili kusakinisha maktaba zote zinazohitajika kwa vifaa vya Grove:
+1. Kutoka kwenye kipindi cha `ssh` kilichounganishwa tena, tekeleza amri zifuatazo ili kusakinisha maktaba zote zinazohitajika kwa maunzi ya Grove:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ Sanidi programu iliyosakinishwa ya Pi na usakinishe maktaba za Grove.
     sudo raspi-config nonint do_i2c 0
     ```
 
-    Hii huanza kwa kusakinisha Git, pamoja na Pip ya kusakinisha pakiti za Python.
+    Hii huanza kwa kusakinisha Git, pamoja na Pip ya kusakinisha vifurushi vya Python.
 
-    Mojawapo ya vipengele vyenye nguvu vya Python ni uwezo wa kusakinisha [Pakiti za Pip](https://pypi.org) - hizi ni pakiti za programu zilizoandikwa na watu wengine na kuchapishwa mtandaoni. Unaweza kusakinisha pakiti ya Pip kwenye kompyuta yako kwa amri moja, kisha kutumia pakiti hiyo katika programu yako.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Pakiti za Python za Seeed Grove zinahitaji kusakinishwa kutoka kwa chanzo. Amri hizi zitaklon repo inayoshikilia msimbo wa chanzo wa pakiti hii, kisha kuisakinisha kwa ndani.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 Kwa kawaida unapoweka pakiti, inapatikana kila mahali kwenye kompyuta yako, na hii inaweza kusababisha matatizo na matoleo ya pakiti - kama vile programu moja kutegemea toleo moja la pakiti ambalo linavunjika unapoweka toleo jipya kwa programu tofauti. Ili kuepuka tatizo hili, unaweza kutumia [mazingira ya Python ya kawaida](https://docs.python.org/3/library/venv.html), kimsingi nakala ya Python katika folda maalum, na unapoweka pakiti za Pip zinapatikana tu kwa folda hiyo. Hutatumia mazingira ya kawaida unapotumia Pi yako. Script ya usakinishaji ya Grove husakinisha pakiti za Python za Grove kimataifa, kwa hivyo kutumia mazingira ya kawaida ungetakiwa kusanidi mazingira ya kawaida kisha kusakinisha tena pakiti za Grove ndani ya mazingira hayo. Ni rahisi kutumia pakiti za kimataifa, hasa kwa kuwa watengenezaji wengi wa Pi watafanya flash upya SD kadi safi kwa kila mradi.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    Hatimaye, hii inawezesha kiolesura cha I<sup>2</sup>C.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. Washa upya Pi kwa kuendesha amri ifuatayo:
+1. Washa upya Pi kwa kutekeleza amri ifuatayo:
 
     ```sh
     sudo reboot
     ```
 
-    Kikao cha `ssh` kitaisha wakati Pi inawasha upya. Hakuna haja ya kuunganishwa tena.
+    Kipindi cha `ssh` kitakoma Pi inapowashwa upya. Huhitaji kuunganisha tena.
 
 #### Sanidi VS Code kwa ufikiaji wa mbali
 
-Mara tu Pi imewekwa, unaweza kuunganishwa nayo kwa kutumia Visual Studio Code (VS Code) kutoka kwa kompyuta yako - hii ni mhariri wa maandishi wa watengenezaji wa bure utakaotumia kuandika programu yako ya kifaa kwa Python.
+Baada ya Pi kusanidiwa, unaweza kuiunganisha kwa kutumia Visual Studio Code (VS Code) kutoka kwenye kompyuta yako — hiki ni kihariri maandishi cha wasanidi programu kisicholipishwa ambacho utatumia kuandika msimbo wa kifaa chako kwa Python.
 
 ##### Kazi - sanidi VS Code kwa ufikiaji wa mbali
 
-Sakinisha programu inayohitajika na uunganishwe kwa mbali na Pi yako.
+Sakinisha programu inayohitajika na uunganishe kwa mbali kwenye Pi yako.
 
-1. Sakinisha VS Code kwenye kompyuta yako kwa kufuata [Nyaraka za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+1. Sakinisha VS Code kwenye kompyuta yako kwa kufuata [nyaraka za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. Fuata maelekezo katika [Nyaraka za Maendeleo ya VS Code kwa kutumia SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) kusakinisha vipengele vinavyohitajika
+1. Fuata maagizo katika [nyaraka za VS Code Remote Development using SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) ili kusakinisha vipengele vinavyohitajika
 
-1. Ukifuata maelekezo hayo hayo, unganisha VS Code na Pi
+1. Kwa kufuata maagizo yaleyale, unganisha VS Code kwenye Pi
 
-1. Mara tu umeunganishwa, fuata maelekezo ya [kusimamia viendelezi](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) kusakinisha kiendelezi cha [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa mbali kwenye Pi
+1. Baada ya kuunganishwa, fuata [maagizo ya kudhibiti viendelezi](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) ili kusakinisha kiendelezi cha [Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kwa mbali kwenye Pi
 
-## Hello world
-Ni kawaida kuanza na lugha mpya ya programu au teknolojia kwa kuunda programu ya 'Hello World' - programu ndogo inayochapisha kitu kama maandishi `"Hello World"` ili kuonyesha kuwa zana zote zimewekwa vizuri.
+## Habari, dunia
 
-Programu ya Hello World kwa Pi itahakikisha kuwa una Python na Visual Studio Code zimesakinishwa kwa usahihi.
+Ni desturi unapoanza kutumia lugha au teknolojia mpya ya kupanga programu kuunda programu ya 'Hello World' — programu ndogo inayoonyesha kitu kama maandishi `"Hello World"` ili kuthibitisha kuwa zana zote zimesanidiwa ipasavyo.
 
-Programu hii itakuwa kwenye folda inayoitwa `nightlight`, na itatumika tena na msimbo tofauti katika sehemu za baadaye za kazi hii ili kujenga programu ya nightlight.
+Programu ya Hello World ya Pi itahakikisha kuwa Python na Visual Studio Code zimesakinishwa ipasavyo.
+
+Programu hii itakuwa kwenye folda inayoitwa `nightlight`, na itatumika tena pamoja na msimbo tofauti katika sehemu zinazofuata za kazi hii ili kuunda programu ya taa ya usiku.
 
 ### Kazi - hello world
 
 Unda programu ya Hello World.
 
-1. Fungua VS Code, moja kwa moja kwenye Pi, au kwenye kompyuta yako na umeunganishwa na Pi ukitumia kiendelezi cha Remote SSH.
+1. Fungua VS Code, moja kwa moja kwenye Pi au kwenye kompyuta yako iliyounganishwa kwenye Pi kwa kutumia kiendelezi cha Remote SSH
 
-1. Fungua Terminal ya VS Code kwa kuchagua *Terminal -> New Terminal*, au kwa kubonyeza `` CTRL+` ``. Itafunguka kwenye folda ya nyumbani ya mtumiaji `pi`.
+1. Fungua Kituo cha VS Code kwa kuchagua *Kituo -> Kituo Kipya, au kubonyeza `` CTRL+` ``. Kitafunguka kwenye saraka ya nyumbani ya `pi` mtumiaji.
 
-1. Endesha amri zifuatazo ili kuunda folda kwa ajili ya msimbo wako, na kuunda faili ya Python inayoitwa `app.py` ndani ya folda hiyo:
+1. Tekeleza amri zifuatazo ili kuunda saraka ya msimbo wako na faili ya Python inayoitwa `app.py` ndani ya saraka hiyo:
 
     ```sh
     mkdir nightlight
@@ -240,38 +241,40 @@ Unda programu ya Hello World.
     touch app.py
     ```
 
-1. Fungua folda hii kwenye VS Code kwa kuchagua *File -> Open...* na kuchagua folda *nightlight*, kisha chagua **OK**.
+1. Fungua folda hii katika VS Code kwa kuchagua *Faili -> Fungua...* na kuchagua *nightlight* folda, kisha uchague **Sawa**
 
-    ![Kidirisha cha kufungua cha VS Code kinachoonyesha folda ya nightlight](../../../../../translated_images/sw/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![Kidirisha cha kufungua cha VS Code kikionyesha folda ya nightlight](../../../../../translated_images/sw/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. Fungua faili `app.py` kutoka kwa kivinjari cha VS Code na ongeza msimbo ufuatao:
+1. Fungua faili ya `app.py` kutoka kwenye kichunguzi cha VS Code na uongeze msimbo ufuatao:
 
     ```python
     print('Hello World!')
     ```
 
-    Kazi ya `print` inachapisha chochote kinachopitishwa kwake kwenye koni.
+    Kazi ya `print` huchapisha kwenye koni chochote kinachopitishwa kwake.
 
-1. Kutoka kwenye Terminal ya VS Code, endesha yafuatayo ili kuendesha programu yako ya Python:
+1. Kutoka kwenye Kituo cha VS Code, tekeleza amri ifuatayo ili kuendesha programu yako ya Python:
 
     ```sh
     python app.py
     ```
 
-    > 💁 Huenda ukahitaji kuita `python3` moja kwa moja ili kuendesha msimbo huu ikiwa una Python 2 iliyosakinishwa pamoja na Python 3 (toleo jipya zaidi). Ikiwa una Python 2 iliyosakinishwa basi ukitumia `python` itatumia Python 2 badala ya Python 3. Kwa chaguo-msingi, matoleo ya hivi karibuni ya Raspberry Pi OS yana Python 3 pekee iliyosakinishwa.
+    > 💁 Huenda ukahitaji kuita `python3` waziwazi ili kuendesha msimbo huu ikiwa umesakinisha Python 2 pamoja na Python 3 (toleo la hivi karibuni). Ikiwa umesakinisha Python2, kuita `python` kutatumia Python 2 badala ya Python 3. Kwa chaguo-msingi, matoleo ya hivi karibuni ya Raspberry Pi OS huwa na Python 3 pekee iliyosakinishwa.
 
-    Matokeo yafuatayo yataonekana kwenye terminal:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) .
 
 😀 Programu yako ya 'Hello World' imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

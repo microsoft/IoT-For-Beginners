@@ -1,44 +1,44 @@
-# Meranie teploty - Raspberry Pi
+# Meranie teploty – Raspberry Pi
 
-V tejto časti lekcie pridáte k svojmu Raspberry Pi teplotný senzor.
+V tejto časti lekcie pridáte k Raspberry Pi snímač teploty.
 
 ## Hardvér
 
-Senzor, ktorý budete používať, je [DHT11 senzor vlhkosti a teploty](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), ktorý kombinuje 2 senzory v jednom balení. Tento senzor je pomerne populárny a existuje množstvo komerčne dostupných senzorov, ktoré kombinujú meranie teploty, vlhkosti a niekedy aj atmosférického tlaku. Komponent na meranie teploty je termistor s negatívnym teplotným koeficientom (NTC), čo znamená, že jeho odpor klesá so zvyšujúcou sa teplotou.
+Snímač, ktorý použijete, je [snímač vlhkosti a teploty DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), ktorý kombinuje 2 snímače v jednom puzdre. Je pomerne rozšírený; existuje množstvo komerčne dostupných snímačov, ktoré kombinujú teplotu, vlhkosť a niekedy aj atmosférický tlak. Súčasťou snímača teploty je termistor so záporným teplotným koeficientom (NTC) , ktorého odpor klesá so zvyšujúcou sa teplotou.
 
-Ide o digitálny senzor, ktorý má zabudovaný ADC (analógovo-digitálny prevodník), aby vytvoril digitálny signál obsahujúci údaje o teplote a vlhkosti, ktoré môže mikrokontrolér čítať.
+Ide o digitálny snímač, takže má zabudovaný prevodník ADC, ktorý vytvára digitálny signál s údajmi o teplote a vlhkosti, ktoré dokáže mikrokontrolér čítať.
 
-### Pripojenie teplotného senzora
+### Pripojte snímač teploty
 
-Grove teplotný senzor je možné pripojiť k Raspberry Pi.
+Snímač teploty Grove možno pripojiť k Raspberry Pi.
 
 #### Úloha
 
-Pripojte teplotný senzor.
+Pripojte snímač teploty
 
-![Grove teplotný senzor](../../../../../translated_images/sk/grove-dht11.07f8eafceee17004.webp)
+![Snímač teploty Grove](../../../../../translated_images/sk/grove-dht11.07f8eafceee17004.webp)
 
-1. Zasuňte jeden koniec Grove kábla do konektora na senzore vlhkosti a teploty. Kábel sa dá zasunúť iba jedným spôsobom.
+1. Zasuňte jeden koniec kábla Grove do konektora na snímači vlhkosti a teploty. Dá sa zasunúť iba jedným smerom.
 
-1. Pri vypnutom Raspberry Pi pripojte druhý koniec Grove kábla do digitálneho konektora označeného **D5** na Grove Base hat pripojenom k Pi. Tento konektor je druhý zľava v rade konektorov vedľa GPIO pinov.
+1. Keď je Raspberry Pi vypnuté, pripojte druhý koniec kábla Grove k digitálnemu konektoru označenému **D5** na rozširujúcej doske Grove Base pripojenej k Pi. Tento konektor je druhý zľava v rade konektorov vedľa pinov GPIO.
 
-![Grove teplotný senzor pripojený k zásuvke A0](../../../../../translated_images/sk/pi-temperature-sensor.3ff82fff672c8e56.webp)
+![Snímač teploty Grove pripojený ku konektoru A0](../../../../../translated_images/sk/pi-temperature-sensor.3ff82fff672c8e56.webp)
 
-## Naprogramovanie teplotného senzora
+## Naprogramujte snímač teploty
 
-Zariadenie teraz môžete naprogramovať na používanie pripojeného teplotného senzora.
+Teraz môžete zariadenie naprogramovať tak, aby používalo pripojený snímač teploty.
 
 ### Úloha
 
 Naprogramujte zariadenie.
 
-1. Zapnite Raspberry Pi a počkajte, kým sa spustí.
+1. Zapnite Pi a počkajte, kým sa spustí
 
-1. Spustite VS Code, buď priamo na Pi, alebo sa pripojte cez rozšírenie Remote SSH.
+1. Spustite VS Code priamo na Pi alebo sa pripojte pomocou rozšírenia Remote SSH.
 
-    > ⚠️ Ak potrebujete, môžete si pozrieť [pokyny na nastavenie a spustenie VS Code v lekcii 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ V prípade potreby si môžete pozrieť [pokyny na nastavenie a spustenie VS Code v lekcii 1](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. V termináli vytvorte nový priečinok v domovskom adresári používateľa `pi` s názvom `temperature-sensor`. V tomto priečinku vytvorte súbor s názvom `app.py`:
+1. V termináli vytvorte nový priečinok v `pi` domovskom adresári používateľa s názvom `temperature-sensor`. V tomto priečinku vytvorte súbor s názvom `app.py`:
 
     ```sh
     mkdir temperature-sensor
@@ -46,34 +46,34 @@ Naprogramujte zariadenie.
     touch app.py
     ```
 
-1. Otvorte tento priečinok vo VS Code.
+1. Otvorte tento priečinok vo VS Code
 
-1. Na používanie senzora vlhkosti a teploty je potrebné nainštalovať ďalší balík Pip. V termináli vo VS Code spustite nasledujúci príkaz na inštaláciu tohto balíka na Pi:
+1. Ak chcete používať snímač teploty a vlhkosti, treba nainštalovať ďalší balík Pip. V termináli vo VS Code spustite nasledujúci príkaz, ktorým tento balík Pip nainštalujete do Pi:
 
     ```sh
     pip3 install seeed-python-dht
     ```
 
-1. Do súboru `app.py` pridajte nasledujúci kód na importovanie potrebných knižníc:
+1. Pridajte do súboru `app.py` nasledujúci kód na import potrebných knižníc:
 
     ```python
     import time
     from seeed_dht import DHT
     ```
 
-    Príkaz `from seeed_dht import DHT` importuje triedu `DHT` na interakciu s Grove teplotným senzorom z modulu `seeed_dht`.
+    Príkaz `from seeed_dht import DHT` importuje `DHT` triedu snímača na komunikáciu so snímačom teploty Grove z modulu `seeed_dht` .
 
-1. Po vyššie uvedenom kóde pridajte nasledujúci kód na vytvorenie inštancie triedy, ktorá spravuje teplotný senzor:
+1. Pridajte za vyššie uvedený kód nasledujúci kód na vytvorenie inštancie triedy, ktorá spravuje snímač teploty:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Tento kód deklaruje inštanciu triedy `DHT`, ktorá spravuje **D**igitálny senzor **H**umidity a **T**emperature. Prvý parameter informuje kód, že používaný senzor je *DHT11* - knižnica, ktorú používate, podporuje aj iné varianty tohto senzora. Druhý parameter informuje kód, že senzor je pripojený k digitálnemu portu `D5` na Grove Base hat.
+    Týmto sa deklaruje inštancia triedy `DHT` ktorá spravuje **D**igitálny snímač **V**lhkosti a **T**eploty. Prvý parameter určuje, že používaným snímačom je *DHT11* . Knižnica, ktorú používate, podporuje aj ďalšie varianty tohto snímača. Druhý parameter určuje, že snímač je pripojený k digitálnemu portu `D5` na rozširujúcej doske Grove Base.
 
-    > ✅ Pamätajte, že všetky konektory majú jedinečné čísla pinov. Piny 0, 2, 4 a 6 sú analógové piny, piny 5, 16, 18, 22, 24 a 26 sú digitálne piny.
+    > ✅ Remember, all the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Po vyššie uvedenom kóde pridajte nekonečný cyklus na čítanie hodnôt teplotného senzora a ich výpis do konzoly:
+1. Za vyššie uvedený kód pridajte nekonečnú slučku, ktorá bude zisťovať hodnotu zo snímača teploty a vypisovať ju do konzoly:
 
     ```python
     while True:
@@ -81,21 +81,21 @@ Naprogramujte zariadenie.
         print(f'Temperature {temp}°C')
     ```
 
-    Volanie `sensor.read()` vráti dvojicu hodnôt vlhkosti a teploty. Potrebujete iba hodnotu teploty, takže vlhkosť sa ignoruje. Hodnota teploty sa potom vypíše do konzoly.
+    Volanie `sensor.read()` vracia n-ticu s hodnotami vlhkosti a teploty. Potrebujete iba hodnotu teploty, preto sa hodnota vlhkosti ignoruje. Potom sa hodnota teploty vypíše do konzoly.
 
-1. Na koniec cyklu pridajte krátku pauzu desať sekúnd, pretože úroveň teploty nie je potrebné kontrolovať nepretržite. Pauza znižuje spotrebu energie zariadenia.
+1. Na koniec príkazu `loop` pridajte krátke desaťsekundové pozastavenie, pretože teplotu netreba kontrolovať nepretržite. Pozastavenie znižuje spotrebu energie zariadenia.
 
     ```python
     time.sleep(10)
     ```
 
-1. V termináli vo VS Code spustite nasledujúci príkaz na spustenie vášho Python programu:
+1. V termináli VS Code spustite nasledujúci príkaz, ktorým spustíte aplikáciu Python:
 
     ```sh
     python3 app.py
     ```
 
-    Mali by ste vidieť, ako sa hodnoty teploty vypisujú do konzoly. Použite niečo na zahriatie senzora, napríklad priloženie palca na senzor alebo ventilátor, aby ste videli, ako sa hodnoty menia:
+    V konzole by sa mali zobrazovať hodnoty teploty. Skúste snímač zahriať, napríklad naň pritlačte palec alebo použite ventilátor, a sledujte zmeny hodnôt:
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py 
@@ -106,11 +106,13 @@ Naprogramujte zariadenie.
     Temperature 32°C
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi).
+> 💁 Tento kód nájdete v priečinku [code-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/pi) .
 
-😀 Váš program na teplotný senzor bol úspešný!
+😀 Program snímača teploty bol úspešný!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

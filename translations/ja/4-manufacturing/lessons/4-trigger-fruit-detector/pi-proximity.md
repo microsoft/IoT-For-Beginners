@@ -1,16 +1,16 @@
-# 近接検知 - Raspberry Pi
+# 近接を検出する - Raspberry Pi
 
-このレッスンでは、Raspberry Piに近接センサーを追加し、距離を読み取る方法を学びます。
+このレッスンでは、Raspberry Piに近接センサーを追加し、距離を読み取ります。
 
 ## ハードウェア
 
 Raspberry Piには近接センサーが必要です。
 
-使用するセンサーは[Grove Time of Flight距離センサー](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)です。このセンサーはレーザー測距モジュールを使用して距離を検知します。このセンサーの測定範囲は10mmから2000mm（1cm - 2m）で、この範囲内の値をかなり正確に報告します。1000mmを超える距離は8109mmとして報告されます。
+ここでは、次のセンサーを使用します。 [Grove Time of Flight距離センサー](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)このセンサーはレーザー測距モジュールを使って距離を検出します。測定範囲は10 mm～2000 mm (1 cm～2 m)で、その範囲内の値をかなり正確に報告します。ただし、1000 mmを超える距離は8109 mmとして報告されます。
 
-レーザー測距モジュールはセンサーの背面にあり、Groveソケットの反対側に位置しています。
+レーザー測距器はセンサーの背面、Groveソケットとは反対側にあります。
 
-これはI²Cセンサーです。
+これは I<sup>2</sup>C センサーです。
 
 ### Time of Flightセンサーを接続する
 
@@ -22,35 +22,35 @@ Time of Flightセンサーを接続します。
 
 ![Grove Time of Flightセンサー](../../../../../translated_images/ja/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Groveケーブルの片方の端をTime of Flightセンサーのソケットに差し込みます。このケーブルは一方向にしか差し込めません。
+1. Groveケーブルの一方の端をTime of Flightセンサーのソケットに差し込みます。向きは一通りしかありません。
 
-1. Raspberry Piの電源をオフにした状態で、Groveケーブルのもう片方の端を、Piに取り付けられたGrove Base Hatの**I²C**と記されたソケットの1つに接続します。このソケットは下段にあり、GPIOピンの反対側で、カメラケーブルスロットの隣にあります。
+1. Raspberry Piの電源を切った状態で、Groveケーブルのもう一方の端を、<sup>2</sup>ソケットのうち、 **I<sup>2</sup>C** と表示されたものに接続します。これらのソケットは、Piに取り付けられたGrove Base hatの下段にあり、GPIOピンとは反対側、カメラケーブル用スロットの隣にあります。
 
 ![I²Cソケットに接続されたGrove Time of Flightセンサー](../../../../../translated_images/ja/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
 ## Time of Flightセンサーをプログラムする
 
-Raspberry Piをプログラムして、接続されたTime of Flightセンサーを使用できるようにします。
+これで、Raspberry Piから接続したTime of Flightセンサーを使うプログラムを作成できます。
 
 ### タスク - Time of Flightセンサーをプログラムする
 
 デバイスをプログラムします。
 
-1. Piの電源を入れ、起動を待ちます。
+1. Piの電源を入れ、起動するまで待ちます。
 
-1. `fruit-quality-detector`コードをVS Codeで開きます。Pi上で直接開くか、Remote SSH拡張機能を使用して接続します。
+1. 次の `fruit-quality-detector` コードをVS Codeで開きます。Pi上で直接開くか、Remote SSH拡張機能を使って接続します。
 
-1. VL53L0X Time of Flight距離センサーとやり取りするPythonパッケージであるrpi-vl53l0x Pipパッケージをインストールします。以下のpipコマンドを使用してインストールします。
+1. VL53L0X Time-of-Flight距離センサーを操作するPythonパッケージ、rpi-vl53l0x Pipパッケージをインストールします。次のpipコマンドを使ってインストールします。
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. このプロジェクトに新しいファイル`distance-sensor.py`を作成します。
+1. このプロジェクトに、次の名前の新しいファイルを作成します: `distance-sensor.py`.
 
-    > 💁 複数のIoTデバイスをシミュレーションする簡単な方法は、それぞれを別々のPythonファイルで作成し、それらを同時に実行することです。
+    > 💁 複数のIoTデバイスを簡単にシミュレートするには、それぞれを別のPythonファイルに記述し、同時に実行します。
 
-1. このファイルに以下のコードを追加します：
+1. このファイルに次のコードを追加します。
 
     ```python
     import time
@@ -59,18 +59,18 @@ Raspberry Piをプログラムして、接続されたTime of Flightセンサー
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    これにより、Grove I²Cバスライブラリと、Grove Time of Flightセンサーに組み込まれたコアセンサーのハードウェア用ライブラリがインポートされます。
+    これはGrove I<sup>2</sup>Cバスライブラリと、Grove Time of Flightセンサーに内蔵された中核となるセンサーハードウェア用のライブラリをインポートします。
 
-1. 次に、センサーにアクセスするための以下のコードを追加します：
+1. その下に、センサーにアクセスするための次のコードを追加します。
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    このコードは、Grove I²Cバスを使用して距離センサーを宣言し、センサーを開始します。
+    このコードは、Grove I<sup>2</sup>Cバスを使って距離センサーを宣言し、センサーを起動します。
 
-1. 最後に、距離を読み取るための無限ループを追加します：
+1. 最後に、距離を読み取る無限ループを追加します。
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Raspberry Piをプログラムして、接続されたTime of Flightセンサー
         time.sleep(1)
     ```
 
-    このコードは、センサーから値を読み取る準備ができるのを待ち、コンソールに値を表示します。
+    このコードは、センサーから読み取り可能な値が得られるまで待ち、その値をコンソールに出力します。
 
 1. このコードを実行します。
 
-    > 💁 このファイルは`distance-sensor.py`という名前です！`app.py`ではなく、Pythonで実行することを忘れないでください。
+    > 💁 このファイルの名前は `distance-sensor.py`! Pythonで実行してください。次の方法では実行しないでください： `app.py`.
 
-1. コンソールに距離測定値が表示されます。センサーの近くに物体を置くと、距離測定値が表示されます：
+1. コンソールに距離の測定値が表示されます。センサーの近くに物体を置くと、距離の測定値が表示されます。
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,13 +95,17 @@ Raspberry Piをプログラムして、接続されたTime of Flightセンサー
     Distance = 151 mm
     ```
 
-    測距モジュールはセンサーの背面にあるため、距離を測定する際には正しい側を使用してください。
+    測距器はセンサーの背面にあります。距離を測るときは、正しい面を使ってください。
 
-    ![バナナに向けられたTime of Flightセンサーの背面の測距モジュール](../../../../../translated_images/ja/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/ja/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 このコードは[code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi)フォルダーにあります。
+> このコードは [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) フォルダーにあります。
 
-😀 近接センサーのプログラムが成功しました！
+😀 近接センサーのプログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

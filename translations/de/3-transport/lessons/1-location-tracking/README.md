@@ -1,205 +1,211 @@
 # Standortverfolgung
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-11.9fddbac4b664c6d5.webp)
+![Ein Sketchnote-Überblick über diese Lektion](../../../../../translated_images/de/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version anzusehen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Einführung
 
-Der Hauptprozess, um Lebensmittel vom Bauernhof zum Verbraucher zu bringen, umfasst das Beladen von Kisten mit Produkten auf Lastwagen, Schiffe, Flugzeuge oder andere kommerzielle Transportmittel und die Lieferung der Lebensmittel an einen Ort – entweder direkt an einen Kunden oder an ein zentrales Lager oder eine Verarbeitungsstelle. Der gesamte End-to-End-Prozess vom Bauernhof zum Verbraucher ist Teil eines Prozesses, der als *Lieferkette* bezeichnet wird. Das folgende Video der W. P. Carey School of Business der Arizona State University erklärt das Konzept der Lieferkette und wie sie im Detail verwaltet wird.
+Beim Transport von Lebensmitteln vom Bauernhof zum Verbraucher werden Erzeugnisse in der Regel auf Lastwagen, Schiffe, Flugzeuge oder andere gewerbliche Transportmittel verladen und an einen Ort geliefert – entweder direkt an einen Kunden oder an einen zentralen Umschlagplatz oder ein Lager zur Weiterverarbeitung. Der gesamte End-to-End-Prozess vom Bauernhof bis zum Verbraucher ist Teil eines Prozesses, der als *Lieferkette*. bezeichnet wird. Im folgenden Video der W. P. Carey School of Business der Arizona State University geht es ausführlicher um das Konzept der Lieferkette und ihre Verwaltung.
 
 [![Was ist Lieferkettenmanagement? Ein Video der W. P. Carey School of Business der Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Klicken Sie auf das Bild oben, um das Video anzusehen.
+> 🎥 Klicke auf das Bild oben, um ein Video anzusehen
 
-Das Hinzufügen von IoT-Geräten kann Ihre Lieferkette erheblich verbessern, indem es Ihnen ermöglicht, den Standort von Artikeln zu verwalten, den Transport und die Warenhandhabung besser zu planen und schneller auf Probleme zu reagieren.
+IoT-Geräte können deine Lieferkette erheblich verbessern. So kannst du den Standort von Waren verfolgen, den Transport und die Handhabung besser planen und schneller auf Probleme reagieren.
 
-Wenn Sie eine Fahrzeugflotte wie Lastwagen verwalten, ist es hilfreich zu wissen, wo sich jedes Fahrzeug zu einem bestimmten Zeitpunkt befindet. Fahrzeuge können mit GPS-Sensoren ausgestattet werden, die ihren Standort an IoT-Systeme senden, sodass die Besitzer ihren Standort genau bestimmen, die zurückgelegte Route sehen und wissen können, wann sie ihr Ziel erreichen. Die meisten Fahrzeuge bewegen sich außerhalb der WLAN-Abdeckung und nutzen daher Mobilfunknetze, um diese Art von Daten zu senden. Manchmal ist der GPS-Sensor in komplexere IoT-Geräte wie elektronische Fahrtenbücher integriert. Diese Geräte verfolgen, wie lange ein Lastwagen unterwegs war, um sicherzustellen, dass die Fahrer die örtlichen Gesetze zu Arbeitszeiten einhalten.
+Bei der Verwaltung einer Fahrzeugflotte, beispielsweise von Lastwagen, ist es hilfreich, jederzeit den Standort jedes Fahrzeugs zu kennen. Fahrzeuge können mit GPS-Sensoren ausgestattet werden, die ihren Standort an IoT-Systeme übermitteln. So können die Besitzer den Standort genau bestimmen, die zurückgelegte Route anzeigen und wissen, wann die Fahrzeuge ihr Ziel erreichen. Die meisten Fahrzeuge befinden sich außerhalb der WLAN-Abdeckung und nutzen daher Mobilfunknetze, um diese Art von Daten zu übermitteln. Manchmal ist der GPS-Sensor in komplexere IoT-Geräte wie elektronische Fahrtenbücher integriert. Diese Geräte erfassen, wie lange ein Lastwagen unterwegs war, um sicherzustellen, dass die Fahrer die örtlichen Arbeitszeitgesetze einhalten.
 
-In dieser Lektion lernen Sie, wie Sie den Standort eines Fahrzeugs mithilfe eines Global Positioning System (GPS)-Sensors verfolgen können.
+In dieser Lektion lernst du, den Standort eines Fahrzeugs mithilfe eines Global Positioning System zu verfolgen (GPS) Sensors.
 
 In dieser Lektion behandeln wir:
 
-* [Verbundene Fahrzeuge](../../../../../3-transport/lessons/1-location-tracking)
-* [Geokoordinaten](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Positioning Systems (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS-Sensordaten auslesen](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA-GPS-Daten](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS-Sensordaten dekodieren](../../../../../3-transport/lessons/1-location-tracking)
+* [Vernetzte Fahrzeuge](#connected-vehicles)
+* [Geodätische Koordinaten](#geospatial-coordinates)
+* [Global Positioning Systems (GPS)](#global-positioning-systems-gps)
+* [GPS-Sensordaten lesen](#read-gps-sensor-data)
+* [NMEA-GPS-Daten](#nmea-gps-data)
+* [GPS-Sensordaten dekodieren](#decode-gps-sensor-data)
 
-## Verbundene Fahrzeuge
+## Vernetzte Fahrzeuge
 
-IoT verändert die Art und Weise, wie Waren transportiert werden, durch die Schaffung von Flotten aus *verbundenen Fahrzeugen*. Diese Fahrzeuge sind mit zentralen IT-Systemen verbunden und melden Informationen über ihren Standort sowie andere Sensordaten. Eine Flotte verbundener Fahrzeuge bietet eine Vielzahl von Vorteilen:
+Das IoT verändert den Warentransport durch den Aufbau von Flotten aus *vernetzten Fahrzeugen*. Diese Fahrzeuge sind mit zentralen IT-Systemen verbunden und übermitteln Informationen zu ihrem Standort sowie weitere Sensordaten. Eine Flotte vernetzter Fahrzeuge bietet zahlreiche Vorteile:
 
-* Standortverfolgung – Sie können jederzeit genau bestimmen, wo sich ein Fahrzeug befindet, und dadurch:
+* Standortverfolgung – du kannst jederzeit genau feststellen, wo sich ein Fahrzeug befindet. So kannst du:
 
-  * Benachrichtigungen erhalten, wenn ein Fahrzeug kurz vor der Ankunft an einem Ziel steht, um ein Team für das Entladen vorzubereiten
+  * Benachrichtigungen erhalten, wenn ein Fahrzeug bald am Ziel eintrifft, und ein Team zum Entladen bereitstellen
   * Gestohlene Fahrzeuge lokalisieren
-  * Standort- und Routendaten mit Verkehrsproblemen kombinieren, um Fahrzeuge während der Fahrt umzuleiten
-  * Steuerkonformität sicherstellen. Einige Länder berechnen Fahrzeugen die gefahrenen Kilometer auf öffentlichen Straßen (wie [Neuseelands RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), sodass es einfacher ist, die geschuldete Steuer zu berechnen, wenn man weiß, wann ein Fahrzeug auf öffentlichen Straßen im Vergleich zu privaten Straßen unterwegs ist.
-  * Wissen, wohin Wartungsteams im Falle einer Panne geschickt werden müssen
+  * Standort- und Routendaten mit Verkehrsstörungen kombinieren, damit Fahrzeuge während der Fahrt umgeleitet werden können
+  * Steuervorschriften einhalten. In einigen Ländern wird für Fahrzeuge eine Abgabe entsprechend der auf öffentlichen Straßen zurückgelegten Strecke erhoben, (zum Beispiel [die RUC in Neuseeland](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)). Wenn bekannt ist, wann ein Fahrzeug auf öffentlichen und wann auf privaten Straßen unterwegs ist, lässt sich die fällige Steuer leichter berechnen.
+  * Wissen, wohin im Falle einer Panne Wartungsteams geschickt werden müssen
 
-* Fahrerdaten – sicherstellen, dass Fahrer Geschwindigkeitsbegrenzungen einhalten, Kurven mit angemessener Geschwindigkeit nehmen, frühzeitig und effizient bremsen und sicher fahren. Verbundene Fahrzeuge können auch Kameras haben, um Vorfälle aufzuzeichnen. Dies kann mit Versicherungen verknüpft werden, um günstigere Tarife für gute Fahrer zu erhalten.
+* Telemetrie des Fahrers – damit lässt sich sicherstellen, dass Fahrer Geschwindigkeitsbegrenzungen einhalten, angemessen schnell durch Kurven fahren, frühzeitig und effizient bremsen und sicher fahren. Vernetzte Fahrzeuge können außerdem mit Kameras ausgestattet sein, die Vorfälle aufzeichnen. Diese Aufzeichnungen können mit der Versicherung verknüpft werden, sodass sichere Fahrer niedrigere Beiträge erhalten.
 
-* Einhaltung der Fahrerarbeitszeiten – sicherstellen, dass Fahrer nur für die gesetzlich erlaubten Stunden fahren, basierend auf den Zeiten, zu denen sie den Motor ein- und ausschalten.
+* Einhaltung der Lenkzeiten – damit wird sichergestellt, dass Fahrer entsprechend den Zeiten, zu denen sie den Motor ein- und ausschalten, nur innerhalb der gesetzlich erlaubten Arbeitszeiten fahren.
 
-Diese Vorteile können kombiniert werden – beispielsweise die Einhaltung der Fahrerarbeitszeiten mit der Standortverfolgung, um Fahrer umzuleiten, wenn sie ihr Ziel nicht innerhalb der erlaubten Fahrzeiten erreichen können. Diese können auch mit anderen fahrzeugspezifischen Telemetriedaten kombiniert werden, wie z. B. Temperaturdaten von temperaturgesteuerten Lastwagen, um Fahrzeuge umzuleiten, wenn ihre aktuelle Route bedeutet, dass Waren nicht bei der richtigen Temperatur gehalten werden können.
+Diese Vorteile lassen sich kombinieren – zum Beispiel kann die Überwachung der Lenkzeiten mit der Standortverfolgung verbunden werden, um Fahrer umzuleiten, wenn sie ihr Ziel nicht innerhalb der erlaubten Lenkzeit erreichen können. Sie lassen sich außerdem mit weiterer fahrzeugspezifischer Telemetrie kombinieren, etwa mit Temperaturdaten von temperaturgeregelten Lastwagen. So können Fahrzeuge umgeleitet werden, wenn auf ihrer aktuellen Route die Waren nicht auf der vorgeschriebenen Temperatur gehalten werden können.
 
-> 🎓 Logistik ist der Prozess des Transports von Waren von einem Ort zum anderen, z. B. von einem Bauernhof zu einem Supermarkt über ein oder mehrere Lagerhäuser. Ein Bauer packt Kisten mit Tomaten, die auf einen Lastwagen geladen, zu einem zentralen Lager geliefert und auf einen zweiten Lastwagen verladen werden, der möglicherweise eine Mischung verschiedener Arten von Produkten enthält, die dann an einen Supermarkt geliefert werden.
+> 🎓 Logistik ist der Transport von Waren von einem Ort zu einem anderen, beispielsweise von einem Bauernhof zu einem Supermarkt über ein oder mehrere Lagerhäuser. Ein Bauer verpackt Kisten mit Tomaten, die auf einen Lastwagen geladen und zu einem zentralen Lager gebracht werden. Dort werden sie auf einen zweiten Lastwagen umgeladen, der möglicherweise verschiedene Arten von Erzeugnissen enthält. Anschließend werden diese zu einem Supermarkt geliefert.
 
-Die Kernkomponente der Fahrzeugverfolgung ist GPS – Sensoren, die ihren Standort überall auf der Erde bestimmen können. In dieser Lektion lernen Sie, wie Sie einen GPS-Sensor verwenden, beginnend mit der Definition eines Standorts auf der Erde.
+Die zentrale Komponente der Fahrzeugverfolgung ist GPS – Sensoren, die ihren Standort überall auf der Erde genau bestimmen können. In dieser Lektion lernst du, einen GPS-Sensor zu verwenden. Zunächst erfährst du, wie man einen Ort auf der Erde definiert.
 
-## Geokoordinaten
+## Geodätische Koordinaten
 
-Geokoordinaten werden verwendet, um Punkte auf der Erdoberfläche zu definieren, ähnlich wie Koordinaten verwendet werden können, um einen Pixel auf einem Computerbildschirm zu zeichnen oder Stiche in einer Kreuzsticharbeit zu positionieren. Für einen einzelnen Punkt haben Sie ein Koordinatenpaar. Zum Beispiel befindet sich der Microsoft Campus in Redmond, Washington, USA bei 47.6423109, -122.1390293.
+Geodätische Koordinaten dienen dazu, Punkte auf der Erdoberfläche festzulegen. Das ist vergleichbar damit, wie Koordinaten verwendet werden, um einen Pixel auf einem Computerbildschirm zu zeichnen oder Stiche beim Kreuzstich zu positionieren. Ein einzelner Punkt wird durch ein Koordinatenpaar angegeben. So befindet sich beispielsweise der Microsoft-Campus in Redmond, Washington, USA, bei 47.6423109, -122.1390293.
 
-### Breitengrad und Längengrad
+### Breiten- und Längengrad
 
-Die Erde ist eine Kugel – ein dreidimensionaler Kreis. Aus diesem Grund werden Punkte definiert, indem sie in 360 Grad unterteilt werden, genau wie die Geometrie von Kreisen. Der Breitengrad misst die Anzahl der Grad von Norden nach Süden, der Längengrad misst die Anzahl der Grad von Osten nach Westen.
+Die Erde ist eine Kugel – ein dreidimensionaler Kreis. Deshalb werden Punkte anhand einer Einteilung in 360 Grad festgelegt, wie bei der Geometrie von Kreisen. Der Breitengrad misst die Anzahl der Grad in Nord-Süd-Richtung, der Längengrad die Anzahl der Grad in Ost-West-Richtung.
 
-> 💁 Niemand weiß wirklich den ursprünglichen Grund, warum Kreise in 360 Grad unterteilt sind. Die [Wikipedia-Seite über Winkelgrad](https://wikipedia.org/wiki/Degree_(angle)) behandelt einige der möglichen Gründe.
+> 💁 Niemand kennt wirklich den ursprünglichen Grund dafür, warum Kreise in 360 Grad eingeteilt werden. Die [Grad (Winkel) Seite auf Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) nennt einige der möglichen Gründe.
 
-![Breitengradlinien von 90° am Nordpol, 45° auf halbem Weg zwischen Nordpol und Äquator, 0° am Äquator, -45° auf halbem Weg zwischen Äquator und Südpol und -90° am Südpol](../../../../../translated_images/de/latitude-lines.11d8d91dfb2014a5.webp)
+![Breitengradlinien: 90° am Nordpol, 45° auf halbem Weg zwischen Nordpol und Äquator, 0° am Äquator, -45° auf halbem Weg zwischen Äquator und Südpol und -90° am Südpol](../../../../../translated_images/de/latitude-lines.11d8d91dfb2014a5.webp)
 
-Der Breitengrad wird mit Linien gemessen, die die Erde umkreisen und parallel zum Äquator verlaufen, wobei die nördliche und südliche Hemisphäre jeweils in 90° unterteilt wird. Der Äquator liegt bei 0°, der Nordpol bei 90°, auch bekannt als 90° Nord, und der Südpol bei -90°, oder 90° Süd.
+Der Breitengrad wird anhand von Linien gemessen, die die Erde umkreisen und parallel zum Äquator verlaufen. Sie teilen die Nord- und Südhalbkugel jeweils in 90° ein. Der Äquator liegt bei 0°, der Nordpol bei 90°, auch 90° Nord genannt, und der Südpol bei -90° oder 90° Süd.
 
-Der Längengrad wird als Anzahl der Grad gemessen, die nach Osten und Westen gemessen werden. Der Ursprung des Längengrads bei 0° wird als *Nullmeridian* bezeichnet und wurde 1884 als eine Linie vom Nord- zum Südpol definiert, die durch das [Britische Königliche Observatorium in Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich) verläuft.
+Der Längengrad wird als Anzahl der nach Osten oder Westen gemessenen Grad angegeben. Der Nullmeridian bei 0° wird als *Nullmeridian*, bezeichnet. Er wurde 1884 als eine Linie festgelegt, die vom Nordpol zum Südpol verläuft und durch das [Royal Observatory in Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Längengradlinien, die von -180° westlich des Nullmeridians bis 0° am Nullmeridian und bis 180° östlich des Nullmeridians reichen](../../../../../translated_images/de/longitude-meridians.ab4ef1c91c064586.webp)
+![Längengradlinien, die westlich des Nullmeridians von -180° bis 0° auf dem Nullmeridian und östlich des Nullmeridians bis 180° verlaufen](../../../../../translated_images/de/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Ein Meridian ist eine imaginäre gerade Linie, die vom Nordpol zum Südpol verläuft und einen Halbkreis bildet.
+> 🎓 Ein Meridian ist eine gedachte gerade Linie, die vom Nordpol zum Südpol verläuft und einen Halbkreis bildet.
 
-Um den Längengrad eines Punktes zu messen, misst man die Anzahl der Grad entlang des Äquators vom Nullmeridian zu einem Meridian, der durch diesen Punkt verläuft. Der Längengrad reicht von -180°, oder 180° West, über 0° am Nullmeridian bis zu 180°, oder 180° Ost. 180° und -180° beziehen sich auf denselben Punkt, den Antimeridian oder 180. Meridian. Dies ist ein Meridian auf der gegenüberliegenden Seite der Erde vom Nullmeridian.
+Um den Längengrad eines Punktes zu messen, misst man die Anzahl der Grad entlang des Äquators vom Nullmeridian bis zu einem Meridian, der durch diesen Punkt verläuft. Der Längengrad reicht von -180° oder 180° West über 0° am Nullmeridian bis 180° oder 180° Ost. 180° und -180° bezeichnen denselben Punkt: den Antimeridian oder 180. Meridian. Dieser Meridian liegt auf der dem Nullmeridian gegenüberliegenden Seite der Erde.
 
-> 💁 Der Antimeridian ist nicht mit der Internationalen Datumsgrenze zu verwechseln, die sich ungefähr an derselben Position befindet, aber keine gerade Linie ist und sich um geopolitische Grenzen herum anpasst.
+> 💁 Der Antimeridian ist nicht mit der Internationalen Datumsgrenze zu verwechseln. Sie verläuft ungefähr an derselben Stelle, ist jedoch keine gerade Linie und weicht aus, um geopolitische Grenzen zu berücksichtigen.
 
-✅ Recherchieren Sie: Versuchen Sie, die Breitengrad- und Längengradkoordinaten Ihres aktuellen Standorts zu finden.
+✅ Recherchiere: Finde den Breiten- und Längengrad deines aktuellen Standorts heraus.
 
-### Grad, Minuten und Sekunden vs Dezimalgrad
+### Grad, Minuten und Sekunden oder Dezimalgrad
 
-Traditionell wurden Messungen von Breitengrad- und Längengradgraden mit sexagesimaler Nummerierung oder Basis-60 durchgeführt, einem Nummerierungssystem, das von den alten Babyloniern verwendet wurde, die die ersten Messungen und Aufzeichnungen von Zeit und Entfernung durchführten. Sie verwenden sexagesimal wahrscheinlich jeden Tag, ohne es zu merken – Stunden in 60 Minuten und Minuten in 60 Sekunden unterteilen.
+Traditionell wurden Breiten- und Längengrade mit dem Sexagesimalsystem, also dem Zahlensystem zur Basis 60, gemessen. Es wurde von den alten Babyloniern verwendet, die die ersten Messungen und Aufzeichnungen von Zeit und Entfernung vornahmen. Wahrscheinlich verwendest du das Sexagesimalsystem jeden Tag, ohne es zu merken – indem du Stunden in 60 Minuten und Minuten in 60 Sekunden unterteilst.
 
-Längengrad und Breitengrad werden in Grad, Minuten und Sekunden gemessen, wobei eine Minute 1/60 eines Grades und 1 Sekunde 1/60 einer Minute ist.
+Längen- und Breitengrade werden in Grad, Minuten und Sekunden gemessen. Eine Minute entspricht 1/60 eines Grades, und eine Sekunde entspricht 1/60 einer Minute.
 
-Zum Beispiel am Äquator:
+Am Äquator gilt zum Beispiel:
 
 * 1° Breitengrad entspricht **111,3 Kilometern**
 * 1 Minute Breitengrad entspricht 111,3/60 = **1,855 Kilometern**
 * 1 Sekunde Breitengrad entspricht 1,855/60 = **0,031 Kilometern**
 
-Das Symbol für eine Minute ist ein einfacher Strich, für eine Sekunde ein doppelter Strich. 2 Grad, 17 Minuten und 43 Sekunden würden beispielsweise als 2°17'43" geschrieben. Teile von Sekunden werden als Dezimalzahlen angegeben, beispielsweise ist eine halbe Sekunde 0°0'0,5".
+Das Symbol für eine Minute ist ein einfaches Anführungszeichen, das für eine Sekunde ein doppeltes Anführungszeichen. 2 Grad, 17 Minuten und 43 Sekunden würden beispielsweise als 2°17'43" geschrieben. Sekundenbruchteile werden als Dezimalzahlen angegeben. Eine halbe Sekunde wäre zum Beispiel 0°0'0.5".
 
-Computer arbeiten nicht mit Basis-60, daher werden diese Koordinaten in den meisten Computersystemen als Dezimalgrad angegeben, wenn GPS-Daten verwendet werden. Zum Beispiel ist 2°17'43" gleich 2,295277. Das Grad-Symbol wird normalerweise weggelassen.
+Computer arbeiten nicht mit dem Zahlensystem zur Basis 60. Daher werden diese Koordinaten bei der Verwendung von GPS-Daten in den meisten Computersystemen als Dezimalgrad angegeben. So entspricht 2°17'43" beispielsweise 2.295277. Das Gradzeichen wird normalerweise weggelassen.
 
-Koordinaten für einen Punkt werden immer als `Breitengrad, Längengrad` angegeben, sodass das frühere Beispiel des Microsoft Campus bei 47.6423109,-122.117198 folgende Werte hat:
+Koordinaten eines Punktes werden immer angegeben als `latitude, longitude`, daher gilt für das zuvor genannte Beispiel des Microsoft-Campus bei 47.6423109,-122.117198:
 
-* Einen Breitengrad von 47.6423109 (47.6423109 Grad nördlich des Äquators)
-* Einen Längengrad von -122.1390293 (122.1390293 Grad westlich des Nullmeridians).
+* Ein Breitengrad von 47.6423109 (47.6423109 Grad nördlich des Äquators)
+* Ein Längengrad von -122.1390293 (122.1390293 Grad westlich des Nullmeridians).
 
-![Der Microsoft Campus bei 47.6423109,-122.117198](../../../../../translated_images/de/microsoft-gps-location-world.a321d481b010f6ad.webp)
+![Der Microsoft-Campus bei 47.6423109,-122.117198](../../../../../translated_images/de/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
 ## Global Positioning Systems (GPS)
 
-GPS-Systeme verwenden mehrere Satelliten, die die Erde umkreisen, um Ihren Standort zu bestimmen. Sie haben wahrscheinlich GPS-Systeme verwendet, ohne es zu wissen – um Ihren Standort in einer Karten-App auf Ihrem Telefon wie Apple Maps oder Google Maps zu finden, um zu sehen, wo Ihr Fahrzeug in einer Mitfahr-App wie Uber oder Lyft ist oder beim Einsatz von Satellitennavigation (Sat-Nav) in Ihrem Auto.
+GPS-Systeme verwenden mehrere Satelliten, die die Erde umkreisen, um deinen Standort zu bestimmen. Wahrscheinlich hast du GPS-Systeme schon verwendet, ohne es zu wissen – zum Beispiel, um deinen Standort in einer Karten-App wie Apple Maps oder Google Maps auf deinem Smartphone zu finden, um in einer Mitfahr-App wie Uber oder Lyft zu sehen, wo sich dein Fahrzeug befindet, oder bei der Satellitennavigation, auch (Satellitennavigation) in deinem Auto genannt.
 
-> 🎓 Die Satelliten in der 'Satellitennavigation' sind GPS-Satelliten!
+> 🎓 Die Satelliten der „Satellitennavigation“ sind GPS-Satelliten!
 
-GPS-Systeme funktionieren, indem eine Anzahl von Satelliten ein Signal mit der aktuellen Position jedes Satelliten und einem genauen Zeitstempel senden. Diese Signale werden über Funkwellen gesendet und von einer Antenne im GPS-Sensor empfangen. Ein GPS-Sensor erkennt diese Signale und misst anhand der aktuellen Zeit, wie lange es gedauert hat, bis das Signal vom Satelliten den Sensor erreicht hat. Da die Geschwindigkeit von Funkwellen konstant ist, kann der GPS-Sensor mithilfe des gesendeten Zeitstempels berechnen, wie weit der Sensor vom Satelliten entfernt ist. Durch die Kombination der Daten von mindestens drei Satelliten mit den gesendeten Positionen kann der GPS-Sensor seinen Standort auf der Erde genau bestimmen.
+GPS-Systeme funktionieren mit mehreren Satelliten, die jeweils ein Signal mit ihrer aktuellen Position und einem präzisen Zeitstempel senden. Diese Signale werden über Funkwellen übertragen und von einer Antenne im GPS-Sensor empfangen. Ein GPS-Sensor erfasst diese Signale und misst anhand der aktuellen Zeit, wie lange das Signal vom Satelliten bis zum Sensor unterwegs war. Da die Geschwindigkeit von Funkwellen konstant ist, kann der GPS-Sensor mithilfe des gesendeten Zeitstempels berechnen, wie weit der Sensor vom Satelliten entfernt ist. Indem er die Daten von mindestens drei Satelliten mit den übermittelten Positionen kombiniert, kann der GPS-Sensor seinen Standort auf der Erde genau bestimmen.
 
-> 💁 GPS-Sensoren benötigen Antennen, um Funkwellen zu erkennen. Die Antennen, die in Lastwagen und Autos mit eingebautem GPS verwendet werden, sind so positioniert, dass sie ein gutes Signal empfangen, normalerweise an der Windschutzscheibe oder auf dem Dach. Wenn Sie ein separates GPS-System verwenden, wie ein Smartphone oder ein IoT-Gerät, müssen Sie sicherstellen, dass die Antenne im GPS-System oder Telefon eine klare Sicht auf den Himmel hat, z. B. wenn sie an der Windschutzscheibe montiert ist.
+> 💁 GPS-Sensoren benötigen Antennen, um Funkwellen zu empfangen. Die in Lastwagen und Autos mit integriertem GPS eingebauten Antennen sind so positioniert, dass sie ein gutes Signal empfangen, meist an der Windschutzscheibe oder auf dem Dach. Wenn du ein separates GPS-System wie ein Smartphone oder ein IoT-Gerät verwendest, musst du sicherstellen, dass die im GPS-System oder Telefon eingebaute Antenne freie Sicht zum Himmel hat, beispielsweise wenn sie an der Windschutzscheibe befestigt ist.
 
-![Durch die Kenntnis der Entfernung vom Sensor zu mehreren Satelliten kann der Standort berechnet werden](../../../../../translated_images/de/gps-satellites.04acf1148fe25fbf.webp)
+![Wenn die Entfernung des Sensors zu mehreren Satelliten bekannt ist, lässt sich der Standort berechnen](../../../../../translated_images/de/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS-Satelliten umkreisen die Erde und befinden sich nicht an einem festen Punkt über dem Sensor, sodass Standortdaten auch die Höhe über dem Meeresspiegel sowie Breitengrad und Längengrad umfassen.
+GPS-Satelliten umkreisen die Erde und befinden sich nicht an einem festen Punkt über dem Sensor. Daher umfassen Standortdaten neben Breiten- und Längengrad auch die Höhe über dem Meeresspiegel.
 
-GPS hatte früher Einschränkungen hinsichtlich der Genauigkeit, die vom US-Militär durchgesetzt wurden und die Genauigkeit auf etwa 5 Meter begrenzten. Diese Einschränkung wurde im Jahr 2000 aufgehoben, wodurch eine Genauigkeit von 30 Zentimetern möglich wurde. Diese Genauigkeit ist jedoch nicht immer erreichbar, da die Signale gestört werden können.
+Früher beschränkte das US-Militär die Genauigkeit von GPS auf etwa 5 Meter. Diese Einschränkung wurde im Jahr 2000 aufgehoben, wodurch eine Genauigkeit von 30 Zentimetern möglich wurde. Aufgrund von Signalstörungen lässt sich diese Genauigkeit nicht immer erreichen.
 
-✅ Wenn Sie ein Smartphone haben, starten Sie die Karten-App und sehen Sie, wie genau Ihr Standort ist. Es kann eine kurze Zeit dauern, bis Ihr Telefon mehrere Satelliten erkennt, um einen genaueren Standort zu erhalten.
-💁 Die Satelliten enthalten Atomuhren, die unglaublich genau sind, aber sie driften täglich um 38 Mikrosekunden (0,0000038 Sekunden) im Vergleich zu Atomuhren auf der Erde, da die Zeit langsamer vergeht, wenn die Geschwindigkeit zunimmt, wie es Einsteins Theorien der speziellen und allgemeinen Relativitätstheorie vorhersagen – die Satelliten bewegen sich schneller als die Erdrotation. Dieses Driftverhalten wurde genutzt, um die Vorhersagen der speziellen und allgemeinen Relativitätstheorie zu bestätigen, und muss bei der Konstruktion von GPS-Systemen berücksichtigt werden. Tatsächlich läuft die Zeit auf einem GPS-Satelliten langsamer.
-GPS-Systeme wurden von einer Reihe von Ländern und politischen Vereinigungen entwickelt und eingesetzt, darunter die USA, Russland, Japan, Indien, die EU und China. Moderne GPS-Sensoren können sich mit den meisten dieser Systeme verbinden, um schnellere und genauere Standortbestimmungen zu ermöglichen.
+✅ Wenn du ein Smartphone hast, öffne die Karten-App und prüfe, wie genau dein Standort bestimmt wird. Es kann etwas dauern, bis dein Telefon mehrere Satelliten erfasst hat und den Standort genauer bestimmen kann.
 
-> 🎓 Die Satellitengruppen in jeder Konstellation werden als "Konstellationen" bezeichnet.
+> 💁 Die Satelliten enthalten Atomuhren, die unglaublich genau sind. Im Vergleich zu Atomuhren auf der Erde gehen sie jedoch täglich um 38 Mikrosekunden (0,0000038 Sekunden) nach. Das liegt daran, dass die Zeit gemäß Einsteins spezieller und allgemeiner Relativitätstheorie mit zunehmender Geschwindigkeit langsamer vergeht – die Satelliten bewegen sich schneller als die Erdrotation. Diese Abweichung diente als Beweis für die Vorhersagen der speziellen und allgemeinen Relativitätstheorie und muss bei der Entwicklung von GPS-Systemen berücksichtigt werden. Auf einem GPS-Satelliten vergeht die Zeit tatsächlich langsamer.
 
-## GPS-Sensordaten auslesen
+GPS-Systeme wurden von verschiedenen Ländern und Staatenverbünden entwickelt und in Betrieb genommen, darunter die USA, Russland, Japan, Indien, die EU und China. Moderne GPS-Sensoren können sich mit den meisten dieser Systeme verbinden, um schneller und genauer eine Positionsbestimmung durchzuführen.
 
-Die meisten GPS-Sensoren senden GPS-Daten über UART.
+> 🎓 Die Satellitengruppen der jeweiligen Systeme werden als Konstellationen bezeichnet.
 
-> ⚠️ UART wurde in [Projekt 2, Lektion 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart) behandelt. Sie können bei Bedarf auf diese Lektion zurückgreifen.
+## GPS-Sensordaten lesen
 
-Sie können einen GPS-Sensor auf Ihrem IoT-Gerät verwenden, um GPS-Daten zu erhalten.
+Die meisten GPS-Sensoren übertragen GPS-Daten über UART.
 
-### Aufgabe - GPS-Sensor anschließen und GPS-Daten auslesen
+> ⚠️ UART wurde in [Projekt 2, Lektion 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart)behandelt. Schau bei Bedarf noch einmal in diese Lektion.
 
-Arbeiten Sie die entsprechende Anleitung durch, um GPS-Daten mit Ihrem IoT-Gerät auszulesen:
+Du kannst einen GPS-Sensor an deinem IoT-Gerät verwenden, um GPS-Daten abzurufen.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Einplatinencomputer - Raspberry Pi](pi-gps-sensor.md)
-* [Einplatinencomputer - Virtuelles Gerät](virtual-device-gps-sensor.md)
+### Aufgabe – GPS-Sensor anschließen und GPS-Daten auslesen
+
+Befolge die passende Anleitung, um mit deinem IoT-Gerät GPS-Daten auszulesen:
+
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Einplatinencomputer – Raspberry Pi](pi-gps-sensor.md)
+* [Einplatinencomputer – virtuelles Gerät](virtual-device-gps-sensor.md)
 
 ## NMEA-GPS-Daten
 
-Wenn Sie Ihren Code ausgeführt haben, haben Sie möglicherweise etwas gesehen, das wie wirres Zeug aussieht. Tatsächlich handelt es sich dabei um standardisierte GPS-Daten, die alle eine Bedeutung haben.
+Beim Ausführen des Codes hast du möglicherweise etwas in der Ausgabe gesehen, das wie Kauderwelsch aussah. Tatsächlich handelt es sich um standardisierte GPS-Daten, und jedes Element hat eine Bedeutung.
 
-GPS-Sensoren geben Daten mithilfe von NMEA-Nachrichten aus, die dem NMEA 0183-Standard entsprechen. NMEA steht für die [National Marine Electronics Association](https://www.nmea.org), eine US-amerikanische Handelsorganisation, die Standards für die Kommunikation zwischen maritimen Elektronikgeräten festlegt.
+GPS-Sensoren geben Daten mithilfe von NMEA-Nachrichten und nach dem Standard NMEA 0183 aus. NMEA ist ein Akronym für die [National Marine Electronics Association](https://www.nmea.org), ein in den USA ansässiger Branchenverband, der Standards für die Kommunikation zwischen Schiffselektronikgeräten festlegt.
 
-> 💁 Dieser Standard ist proprietär und kostet mindestens 2.000 US-Dollar, aber genügend Informationen darüber sind öffentlich zugänglich, sodass der Großteil des Standards rückentwickelt wurde und in Open-Source- und anderen nicht-kommerziellen Codes verwendet werden kann.
+> 💁 Dieser Standard ist proprietär und kostet mindestens US$2.000, aber genügend Informationen darüber sind öffentlich zugänglich, sodass der größte Teil des Standards zurückentwickelt wurde und in Open-Source- und anderem nicht kommerziellen Code einfließen kann.
 
-Diese Nachrichten sind textbasiert. Jede Nachricht besteht aus einem *Satz*, der mit einem `$`-Zeichen beginnt, gefolgt von 2 Zeichen, die die Quelle der Nachricht angeben (z. B. GP für das US-GPS-System, GN für GLONASS, das russische GPS-System), und 3 Zeichen, die den Nachrichtentyp angeben. Der Rest der Nachricht besteht aus Feldern, die durch Kommas getrennt sind und mit einem Zeilenumbruch enden.
+Diese Nachrichten sind textbasiert. Jede Nachricht besteht aus einem *Satz* , der mit einem `$` Zeichen beginnt, gefolgt von 2 Zeichen, die die Quelle der Nachricht angeben (z. B. GP für das US-amerikanische GPS-System, GN für GLONASS, das russische GPS-System)und 3 Zeichen, die den Nachrichtentyp angeben. Der Rest der Nachricht besteht aus durch Kommas getrennten Feldern und endet mit einem Zeilenumbruchzeichen.
 
 Einige der Nachrichtentypen, die empfangen werden können, sind:
 
 | Typ | Beschreibung |
 | ---- | ----------- |
-| GGA | GPS-Fix-Daten, einschließlich der Breiten- und Längengrad sowie der Höhe des GPS-Sensors, zusammen mit der Anzahl der Satelliten, die für die Berechnung dieses Fixes verwendet werden. |
-| ZDA | Das aktuelle Datum und die Uhrzeit, einschließlich der lokalen Zeitzone |
-| GSV | Details zu den sichtbaren Satelliten - definiert als die Satelliten, von denen der GPS-Sensor Signale empfangen kann |
+| GGA | GPS-Fixdaten, einschließlich Breitengrad, Längengrad und Höhe des GPS-Sensors sowie der Anzahl der Satelliten in Sichtweite, anhand derer dieser Fix berechnet wird. |
+| ZDA | Das aktuelle Datum und die aktuelle Uhrzeit einschließlich der lokalen Zeitzone |
+| GSV | Details zu den sichtbaren Satelliten – also den Satelliten, von denen der GPS-Sensor Signale empfangen kann |
 
-> 💁 GPS-Daten enthalten Zeitstempel, sodass Ihr IoT-Gerät die Zeit bei Bedarf von einem GPS-Sensor abrufen kann, anstatt sich auf einen NTP-Server oder eine interne Echtzeituhr zu verlassen.
+> 💁 GPS-Daten enthalten Zeitstempel. Dein IoT-Gerät kann daher bei Bedarf die Uhrzeit von einem GPS-Sensor beziehen, statt sich auf einen NTP-Server oder eine interne Echtzeituhr zu verlassen.
 
-Die GGA-Nachricht enthält den aktuellen Standort im Format `(dd)dmm.mmmm`, zusammen mit einem einzelnen Zeichen zur Angabe der Richtung. Das `d` im Format steht für Grad, das `m` für Minuten, wobei Sekunden als Dezimalstellen der Minuten angegeben werden. Zum Beispiel würde 2°17'43" als 217.716666667 dargestellt - 2 Grad, 17.716666667 Minuten.
+Die GGA-Nachricht enthält den aktuellen Standort im `(dd)dmm.mmmm` Format sowie ein einzelnes Zeichen zur Angabe der Richtung. Das `d` im Format sind Grad, die `m` Minuten, wobei Sekunden als Dezimalstellen der Minuten angegeben werden. Beispielsweise entspräche 2°17'43" dem Wert 217,716666667 – 2 Grad und 17,716666667 Minuten.
 
-Das Richtungszeichen kann `N` oder `S` für Breitengrad sein, um Nord oder Süd anzugeben, und `E` oder `W` für Längengrad, um Ost oder West anzugeben. Zum Beispiel hätte ein Breitengrad von 2°17'43" ein Richtungszeichen von `N`, -2°17'43" hätte ein Richtungszeichen von `S`.
+Das Richtungszeichen kann `N` oder `S` für den Breitengrad stehen, um Nord oder Süd anzugeben, und `E` oder `W` für den Längengrad stehen, um Ost oder West anzugeben. Beispielsweise hätte ein Breitengrad von 2°17'43" das Richtungszeichen `N`, bei -2°17'43" wäre das Richtungszeichen `S`.
 
-Beispiel - die NMEA-Nachricht `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Zum Beispiel der NMEA-Satz `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Der Breitengrad-Teil ist `4738.538654,N`, was in Dezimalgrad 47.6423109 ergibt. `4738.538654` entspricht 47.6423109, und die Richtung ist `N` (Nord), also ist es ein positiver Breitengrad.
+* Der Breitengrad beträgt `4738.538654,N`, was in Dezimalgrad umgerechnet 47,6423109 ergibt. `4738.538654` ist 47,6423109, und das Richtungszeichen ist `N` (Nord), also ist der Breitengrad positiv.
 
-* Der Längengrad-Teil ist `12208.341758,W`, was in Dezimalgrad -122.1390293 ergibt. `12208.341758` entspricht 122.1390293°, und die Richtung ist `W` (West), also ist es ein negativer Längengrad.
+* Der Längengrad beträgt `12208.341758,W`, was in Dezimalgrad umgerechnet -122,1390293 ergibt. `12208.341758` ist 122,1390293°, und das Richtungszeichen ist `W` (West), also ist der Längengrad negativ.
 
 ## GPS-Sensordaten dekodieren
 
-Anstatt die rohen NMEA-Daten zu verwenden, ist es besser, sie in ein nützlicheres Format zu dekodieren. Es gibt mehrere Open-Source-Bibliotheken, die Ihnen helfen können, nützliche Daten aus den rohen NMEA-Nachrichten zu extrahieren.
+Anstatt die unverarbeiteten NMEA-Daten zu verwenden, ist es besser, sie in ein nützlicheres Format zu dekodieren. Es gibt mehrere Open-Source-Bibliotheken, die dir dabei helfen, nützliche Daten aus den unverarbeiteten NMEA-Nachrichten zu extrahieren.
 
-### Aufgabe - GPS-Sensordaten dekodieren
+### Aufgabe – GPS-Sensordaten dekodieren
 
-Arbeiten Sie die entsprechende Anleitung durch, um GPS-Sensordaten mit Ihrem IoT-Gerät zu dekodieren:
+Arbeite die passende Anleitung durch, um GPS-Sensordaten mit deinem IoT-Gerät zu dekodieren:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Einplatinencomputer - Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Herausforderung
 
-Schreiben Sie Ihren eigenen NMEA-Dekoder! Anstatt sich auf Drittanbieter-Bibliotheken zu verlassen, um NMEA-Sätze zu dekodieren, können Sie Ihren eigenen Dekoder schreiben, um Breitengrad und Längengrad aus NMEA-Sätzen zu extrahieren.
+Schreibe deinen eigenen NMEA-Decoder! Anstatt dich beim Dekodieren von NMEA-Sätzen auf Bibliotheken von Drittanbietern zu verlassen: Kannst du einen eigenen Decoder schreiben, um Breitengrad und Längengrad aus NMEA-Sätzen zu extrahieren?
 
-## Quiz nach der Lektion
+## Abschlussquiz
 
-[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Abschlussquiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
-## Überprüfung & Selbststudium
+## Wiederholung und Selbststudium
 
-* Lesen Sie mehr über geographische Koordinaten auf der [Seite zum geographischen Koordinatensystem auf Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Informieren Sie sich über die Nullmeridiane auf anderen Himmelskörpern außer der Erde auf der [Seite zum Nullmeridian auf Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Recherchieren Sie die verschiedenen GPS-Systeme von verschiedenen Weltregierungen und politischen Vereinigungen wie der EU, Japan, Russland, Indien und den USA.
+* Lies mehr über Geokoordinaten auf der [Wikipedia-Seite zum geografischen Koordinatensystem](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Informiere dich auf der [Wikipedia-Seite zum Nullmeridian](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Recherchiere die verschiedenen GPS-Systeme, die von Regierungen und politischen Bündnissen weltweit betrieben werden, zum Beispiel in der EU, Japan, Russland, Indien und den USA.
 
 ## Aufgabe
 
-[Untersuchen Sie andere GPS-Daten](assignment.md)
+[Untersuche weitere GPS-Daten](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

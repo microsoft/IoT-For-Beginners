@@ -1,37 +1,37 @@
-# Publică temperatura - Wio Terminal
+# Publicarea temperaturii - Wio Terminal
 
-În această parte a lecției, vei publica valorile temperaturii detectate de Wio Terminal prin MQTT, astfel încât să poată fi utilizate ulterior pentru a calcula GDD.
+În această parte a lecției, vei publica prin MQTT valorile temperaturii detectate de Wio Terminal, pentru a putea fi folosite ulterior la calcularea GDD.
 
-## Publică temperatura
+## Publicarea temperaturii
 
-Odată ce temperatura a fost citită, aceasta poate fi publicată prin MQTT către un cod 'server' care va citi valorile și le va stoca, pregătite pentru a fi utilizate în calculul GDD. Microcontrolerele nu citesc ora de pe Internet și nu urmăresc timpul cu un ceas în timp real din fabrică; dispozitivul trebuie programat pentru a face acest lucru, presupunând că are hardware-ul necesar.
+După ce temperatura a fost citită, aceasta poate fi publicată prin MQTT către un cod de „server” care va citi valorile și le va stoca, pregătite pentru a fi folosite la calcularea GDD. Microcontrolerele nu citesc ora de pe internet și nu țin evidența timpului cu un ceas în timp real din fabrică; dispozitivul trebuie programat să facă acest lucru, presupunând că are componentele hardware necesare.
 
-Pentru a simplifica lucrurile în această lecție, ora nu va fi trimisă împreună cu datele senzorului; în schimb, aceasta poate fi adăugată ulterior de codul serverului când primește mesajele.
+Pentru a simplifica lucrurile în această lecție, ora nu va fi trimisă împreună cu datele senzorului; în schimb, codul de server o poate adăuga ulterior, când primește mesajele.
 
 ### Sarcină
 
 Programează dispozitivul să publice datele despre temperatură.
 
-1. Deschide proiectul `temperature-sensor` pentru Wio Terminal.
+1. Deschide `temperature-sensor` proiectul Wio Terminal
 
-1. Repetă pașii pe care i-ai făcut în lecția 4 pentru a te conecta la MQTT și a trimite telemetrie. Vei folosi același broker public Mosquitto.
+1. Repetă pașii din lecția 4 pentru a te conecta la MQTT și a trimite date de telemetrie. Vei folosi același broker public Mosquitto.
 
-    Pașii pentru aceasta sunt:
+    Pașii sunt următorii:
 
-    - Adaugă bibliotecile Seeed WiFi și MQTT în fișierul `.ini`
+    - Adaugă bibliotecile Seeed WiFi și MQTT în `.ini` fișier
     - Adaugă fișierul de configurare și codul pentru conectarea la WiFi
     - Adaugă codul pentru conectarea la brokerul MQTT
-    - Adaugă codul pentru publicarea telemetriei
+    - Adaugă codul pentru publicarea datelor de telemetrie
 
-    > ⚠️ Consultă [instrucțiunile pentru conectarea la MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) și [instrucțiunile pentru trimiterea telemetriei](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) din lecția 4, dacă este necesar.
+    > ⚠️ Dacă este necesar, consultă [instrucțiunile pentru conectarea la MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) și [instrucțiunile pentru trimiterea datelor de telemetrie](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) din lecția 4.
 
-1. Asigură-te că `CLIENT_NAME` din fișierul header `config.h` reflectă acest proiect:
+1. Asigură-te că `CLIENT_NAME` din `config.h` fișierul antet corespunde acestui proiect:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Pentru telemetrie, în loc să trimiți o valoare de lumină, trimite valoarea temperaturii citită de senzorul DHT într-o proprietate a documentului JSON numită `temperature`, modificând funcția `loop` din `main.cpp`:
+1. Pentru datele de telemetrie, în loc să trimiți o valoare a luminii, trimite valoarea temperaturii citite de senzorul DHT într-o proprietate a documentului JSON numită `temperature` schimbând funcția `loop` din `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,13 +41,13 @@ Programează dispozitivul să publice datele despre temperatură.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Valoarea temperaturii nu trebuie citită foarte des - nu se va schimba mult într-un timp scurt, așa că setează `delay` în funcția `loop` la 10 minute:
+1. Valoarea temperaturii nu trebuie citită foarte des — nu se va schimba mult într-un interval scurt, așa că setează `delay` în `loop` funcția la 10 minute:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 Funcția `delay` primește timpul în milisecunde, așa că, pentru a face mai ușor de citit, valoarea este transmisă ca rezultat al unui calcul. 1.000ms într-o secundă, 60s într-un minut, deci 10 x (60s într-un minut) x (1.000ms într-o secundă) oferă o întârziere de 10 minute.
+    > 💁 Funcția `delay` primește timpul în milisecunde, așa că, pentru a facilita citirea valorii, aceasta este transmisă ca rezultat al unui calcul. Sunt 1.000 ms într-o secundă și 60 s într-un minut, deci 10 x (60 s într-un minut) x (1.000 ms într-o secundă) rezultă o întârziere de 10 minute.
 
 1. Încarcă acest cod pe Wio Terminal și folosește monitorul serial pentru a vedea temperatura trimisă către brokerul MQTT.
 
@@ -63,11 +63,13 @@ Programează dispozitivul să publice datele despre temperatură.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal).
+> 💁 Poți găsi acest cod în dosarul [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Ai publicat cu succes temperatura ca telemetrie de pe dispozitivul tău.
+😀 Ai publicat cu succes temperatura ca date de telemetrie de pe dispozitivul tău.
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

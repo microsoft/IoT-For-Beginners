@@ -1,49 +1,49 @@
-# Käännä puhe - Raspberry Pi
+# Puheen kääntäminen – Raspberry Pi
 
-Tässä osassa oppituntia kirjoitat koodia tekstin kääntämiseen käyttäen käännöspalvelua.
+Tässä oppitunnin osassa kirjoitat koodia, jolla käännetään tekstiä käännöspalvelun avulla.
 
 ## Muunna teksti puheeksi käännöspalvelun avulla
 
-Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Translator-palvelua kääntämään tekstin, joka on luotu puheesta tekstiksi -palvelulla, sekä puhuttujen vastausten tekstiä. Tämä palvelu tarjoaa REST API:n, jota voit käyttää tekstin kääntämiseen.
+Puhepalvelun REST-rajapinta ei tue suoria käännöksiä. Sen sijaan voit kääntää puheesta tekstiksi -palvelun tuottaman tekstin ja puhutun vastauksen tekstin Translator-palvelun avulla. Palvelussa on REST-rajapinta, jonka avulla voit kääntää tekstiä.
 
-### Tehtävä - käytä käännösresurssia tekstin kääntämiseen
+### Tehtävä – käännä tekstiä Translator-resurssin avulla
 
-1. Älykäs ajastimesi käyttää kahta kieltä - palvelimen kieltä, jota käytettiin LUIS:n kouluttamiseen (sama kieli käytetään myös käyttäjälle puhuttavien viestien luomiseen), ja käyttäjän puhumaa kieltä. Päivitä `language`-muuttuja käyttäjän puhumaksi kieleksi ja lisää uusi muuttuja nimeltä `server_language` LUIS:n koulutuksessa käytetylle kielelle:
+1. Älyajastimessasi on kaksi määritettyä kieltä: palvelimen kieli, jota käytettiin LUISin kouluttamiseen (samaa kieltä käytetään myös käyttäjälle puhuttavien viestien muodostamiseen), ja käyttäjän puhuma kieli. Päivitä `language` muuttuja vastaamaan kieltä, jota käyttäjä puhuu, ja lisää uusi muuttuja nimeltä `server_language` LUISin kouluttamiseen käytettyä kieltä varten:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Korvaa `<user language>` kielen paikallisella nimellä, esimerkiksi `fr-FR` ranskalle tai `zn-HK` kantoninkiinalle.
+    Korvaa `<user language>` kielellä, jolla aiot puhua. Esimerkiksi `fr-FR` ranskaksi tai `zn-HK` kantoninkiinaa varten.
 
-    Korvaa `<server language>` LUIS:n koulutuksessa käytetyn kielen paikallisella nimellä.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Löydät tuettujen kielten ja niiden paikalliset nimet [Microsoftin dokumentaatiosta kieli- ja äänitukisivulta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jos et puhu useita kieliä, voit käyttää palvelua kuten [Bing Translate](https://www.bing.com/translator) tai [Google Translate](https://translate.google.com) kääntääksesi suosikkikielestäsi valitsemaasi kieleen. Nämä palvelut voivat myös toistaa käännetyn tekstin äänenä.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Esimerkiksi, jos koulutat LUIS:n englanniksi mutta haluat käyttää ranskaa käyttäjän kielenä, voit kääntää lauseita kuten "set a 2 minute and 27 second timer" englannista ranskaksi Bing Translaten avulla ja käyttää **Kuuntele käännös** -painiketta puhuaksesi käännöksen mikrofoniin.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Kuuntele käännös -painike Bing Translatessa](../../../../../translated_images/fi/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/fi/bing-translate.348aa796d6efe2a9.webp)
 
-1. Lisää käännöspalvelun API-avain `speech_api_key`-muuttujan alle:
+1. Lisää Translator-rajapinnan avain kohdan `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Korvaa `<key>` käännöspalveluresurssisi API-avaimella.
+    Korvaa `<key>` Translator-palveluresurssisi rajapinta-avaimella.
 
-1. Määritä `say`-funktion yläpuolelle `translate_text`-funktio, joka kääntää tekstiä palvelinkielestä käyttäjän kieleen:
+1. Määrittele kohdan `say` funktion yläpuolella `translate_text` funktio, joka kääntää tekstin palvelimen kielestä käyttäjän kielelle:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Funktiolle välitetään lähde- ja kohdekielet - sovelluksesi täytyy muuntaa käyttäjän kielestä palvelinkieleen puheen tunnistamisessa ja palvelinkielestä käyttäjän kieleen puhuttua palautetta varten.
+    Kielet, joista ja joihin käännetään, välitetään tälle funktiolle. Sovelluksesi on muunnettava käyttäjän kieli palvelimen kieleksi puhetta tunnistettaessa ja palvelimen kieli käyttäjän kieleksi puhuttua palautetta annettaessa.
 
-1. Määritä funktion sisällä URL ja otsikot REST API -kutsua varten:
+1. Määrittele tämän funktion sisällä REST-rajapintakutsun URL-osoite ja otsakkeet:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
     }
     ```
 
-    Tämän API:n URL ei ole sijaintikohtainen, vaan sijainti välitetään otsikkona. API-avain käytetään suoraan, joten toisin kuin puhepalvelussa, ei tarvitse hankkia käyttöoikeustunnusta tokenin myöntäjä API:lta.
+    Tämän rajapinnan URL-osoite ei ole sijaintikohtainen, vaan sijainti välitetään otsakkeena. Rajapinta-avainta käytetään suoraan, joten puhepalvelun tapaan käyttöoikeustunnusta ei tarvitse hakea tunnuksen myöntävän rajapinnan kautta.
 
-1. Määritä tämän alle kutsun parametrit ja runko:
+1. Määrittele tämän alle kutsun parametrit ja runko:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
     }]
     ```
 
-    `params` määrittää API-kutsulle välitettävät parametrit, joissa välitetään lähde- ja kohdekielet. Tämä kutsu kääntää tekstin `from`-kielestä `to`-kieleen.
+    -parametri `params` määrittää rajapintakutsulle välitettävät parametrit, eli kielet, joista ja joihin käännetään. Kutsu kääntää tekstiä kielestä `from` kieleen `to` .
 
-    `body` sisältää käännettävän tekstin. Tämä on taulukko, sillä samaan kutsuun voidaan kääntää useita tekstilohkoja.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Tee REST API -kutsu ja hae vastaus:
+1. Tee REST-rajapintakutsu ja hae vastaus:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Palautettu vastaus on JSON-taulukko, jossa on yksi kohde, joka sisältää käännökset. Tämä kohde sisältää taulukon kaikista kutsun rungossa välitetyistä käännöksistä.
+    Palautuva vastaus on JSON-taulukko, jossa on yksi käännökset sisältävä alkio. Tässä alkiossa on taulukko kaikkien rungossa välitettyjen kohteiden käännöksistä.
 
     ```json
     [
@@ -95,13 +95,13 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
     ]
     ```
 
-1. Palauta ensimmäisen kohteen ensimmäisen käännöksen `test`-ominaisuus:
+1. Palauta `test` ominaisuus taulukon ensimmäisen alkion ensimmäisestä käännöksestä:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Päivitä `while True` -silmukka kääntämään käyttäjän kielellä puhutun tekstin `convert_speech_to_text`-kutsusta palvelinkielelle:
+1. Päivitä `while True` silmukka kääntämään kutsun teksti `convert_speech_to_text` käyttäjän kielestä palvelimen kielelle:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
         device_client.send_message(message)
     ```
 
-    Tämä koodi tulostaa myös alkuperäisen ja käännetyn tekstin konsoliin.
+    Tämä koodi tulostaa alkuperäisen ja käännetyn tekstin myös konsoliin.
 
-1. Päivitä `say`-funktio kääntämään palvelinkielellä puhuttava teksti käyttäjän kielelle:
+1. Päivitä `say` funktio kääntämään sanottava teksti palvelimen kielestä käyttäjän kielelle:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
         play_speech(speech)
     ```
 
-    Tämä koodi tulostaa myös alkuperäisen ja käännetyn tekstin konsoliin.
+    Tämä koodi tulostaa alkuperäisen ja käännetyn tekstin myös konsoliin.
 
-1. Suorita koodisi. Varmista, että funktiosovelluksesi on käynnissä, ja pyydä ajastinta käyttäjän kielellä joko puhumalla itse kyseistä kieltä tai käyttämällä käännössovellusta.
+1. Suorita koodisi. Varmista, että funktiosovelluksesi on käynnissä, ja pyydä ajastinta käyttäjän kielellä joko puhumalla kyseistä kieltä itse tai käyttämällä käännössovellusta.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ Puhepalvelun REST API ei tue suoria käännöksiä, mutta voit käyttää Transl
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Eri kielten erilaiset ilmaisutavat voivat johtaa käännöksiin, jotka poikkeavat hieman LUIS:lle antamistasi esimerkeistä. Jos näin käy, lisää LUIS:lle enemmän esimerkkejä, kouluta malli uudelleen ja julkaise se uudelleen.
+    > 💁 Koska asioita ilmaistaan eri kielillä eri tavoin, käännökset voivat poiketa hieman esimerkeistä, jotka annoit LUISille. Jos näin käy, lisää LUISiin esimerkkejä, kouluta malli uudelleen ja julkaise se sitten uudelleen.
 
-> 💁 Löydät tämän koodin [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) -kansiosta.
+> Löydät tämän koodin kansiosta [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Monikielinen ajastinohjelmasi oli menestys!
+😀 Monikielinen ajastinohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulee pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskääntämistä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Dekoduokite GPS duomenis - Virtuali IoT įranga ir Raspberry Pi
+# GPS duomenų dekodavimas – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje jūs dekoduosite NMEA pranešimus, kuriuos iš GPS jutiklio perskaito Raspberry Pi arba virtualus IoT įrenginys, ir ištrauksite platumos bei ilgumos koordinates.
+Šioje pamokos dalyje iškoduosite NMEA pranešimus, kuriuos GPS jutiklis siunčia Raspberry Pi arba virtualiajam IoT įrenginiui, ir ištrauksite platumos bei ilgumos koordinates.
 
-## Dekoduokite GPS duomenis
+## GPS duomenų dekodavimas
 
-Kai neapdoroti NMEA duomenys yra perskaitomi iš nuosekliojo prievado, juos galima dekoduoti naudojant atvirojo kodo NMEA biblioteką.
+Nuskaičius neapdorotus NMEA duomenis iš nuosekliojo prievado, juos galima iškoduoti naudojant atvirojo kodo NMEA biblioteką.
 
-### Užduotis - dekoduokite GPS duomenis
+### Užduotis – iškoduoti GPS duomenis
 
-Užprogramuokite įrenginį, kad jis dekoduotų GPS duomenis.
+Suprogramuokite įrenginį taip, kad jis iškoduotų GPS duomenis.
 
-1. Atidarykite `gps-sensor` programėlės projektą, jei jis dar neatidarytas.
+1. Atidarykite `gps-sensor` programos projektą, jei jis dar neatidarytas
 
-1. Įdiekite `pynmea2` Pip paketą. Šis paketas turi kodą, skirtą NMEA pranešimams dekoduoti.
+1. Įdiekite `pynmea2` Pip paketą. Šiame pakete yra kodas, skirtas NMEA pranešimams dekoduoti.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Pridėkite šį kodą prie `app.py` failo importų, kad importuotumėte `pynmea2` modulį:
+1. Pridėkite toliau pateiktą kodą prie `app.py` failo importų, kad importuotumėte `pynmea2` modulį:
 
     ```python
     import pynmea2
@@ -41,26 +41,28 @@ Užprogramuokite įrenginį, kad jis dekoduotų GPS duomenis.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Šis kodas naudos `pynmea2` biblioteką, kad išanalizuotų eilutę, perskaitytą iš UART nuosekliojo prievado.
+    Šis kodas naudos `pynmea2` biblioteką UART nuosekliojo prievado nuskaitytai eilutei analizuoti.
 
-    Jei pranešimo sakinio tipas yra `GGA`, tai yra pozicijos nustatymo pranešimas, kuris bus apdorotas. Platumos ir ilgumos reikšmės yra perskaitomos iš pranešimo ir konvertuojamos į dešimtainius laipsnius iš NMEA `(d)ddmm.mmmm` formato. Funkcija `dm_to_sd` atlieka šį konvertavimą.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Tada patikrinama platumos kryptis, ir jei platuma yra pietų pusrutulyje, reikšmė konvertuojama į neigiamą skaičių. Tas pats taikoma ilgumai – jei ji yra vakarų pusrutulyje, ji taip pat konvertuojama į neigiamą skaičių.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Galiausiai koordinatės yra atspausdinamos konsolėje kartu su palydovų, naudotų vietos nustatymui, skaičiumi.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Paleiskite kodą. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad CounterFit programėlė veikia ir GPS duomenys yra siunčiami.
+1. Paleiskite kodą. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad veikia CounterFit programa ir siunčiami GPS duomenys.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Šį kodą galite rasti [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) aplanke arba [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) aplanke.
+> 💁 Šį kodą rasite [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) aplanke arba [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) aplanke.
 
-😀 Jūsų GPS jutiklio programa su duomenų dekodavimu buvo sėkminga!
+😀 Jūsų GPS jutiklio programa su duomenų dekodavimu sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

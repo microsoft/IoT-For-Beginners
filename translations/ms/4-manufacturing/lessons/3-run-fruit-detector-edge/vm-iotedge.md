@@ -1,12 +1,12 @@
-# Buat mesin maya yang menjalankan IoT Edge
+# Cipta mesin maya yang menjalankan IoT Edge
 
-Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh anda konfigurasi mengikut kehendak anda dan menjalankan perisian anda sendiri di atasnya.
+Di Azure, anda boleh mencipta mesin maya — komputer dalam awan yang boleh anda konfigurasi mengikut kehendak anda dan jalankan perisian anda sendiri padanya.
 
-> 💁 Anda boleh membaca lebih lanjut tentang mesin maya di [halaman Mesin Maya di Wikipedia](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Anda boleh membaca lebih lanjut tentang mesin maya di [Halaman Mesin Maya di Wikipedia](https://wikipedia.org/wiki/Virtual_machine).
 
 ## Tugasan - Sediakan mesin maya IoT Edge
 
-1. Jalankan arahan berikut untuk mencipta VM yang telah dipasang Azure IoT Edge:
+1. Jalankan perintah berikut untuk mencipta VM yang telah diprapasang dengan Azure IoT Edge:
 
     ```sh
     az deployment group create \
@@ -21,17 +21,17 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
 
     Gantikan `<vm_name>` dengan nama untuk mesin maya ini. Nama ini perlu unik secara global, jadi gunakan sesuatu seperti `fruit-quality-detector-vm-` dengan nama anda atau nilai lain di hujungnya.
 
-    Gantikan `<username>` dan `<password>` dengan nama pengguna dan kata laluan untuk log masuk ke VM. Nama pengguna dan kata laluan ini perlu agak selamat, jadi anda tidak boleh menggunakan admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Gantikan `<connection_string>` dengan string sambungan peranti IoT Edge anda `fruit-quality-detector-edge`.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Ini akan mencipta VM yang dikonfigurasi sebagai mesin maya `DS1 v2`. Kategori ini menunjukkan betapa kuatnya mesin tersebut, dan oleh itu berapa kosnya. VM ini mempunyai 1 CPU dan 3.5GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Anda boleh melihat harga semasa untuk VM ini di [panduan harga Mesin Maya Azure](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Setelah VM dicipta, runtime IoT Edge akan dipasang secara automatik, dan dikonfigurasi untuk menyambung ke IoT Hub anda sebagai peranti `fruit-quality-detector-edge`.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Anda akan memerlukan sama ada alamat IP atau nama DNS VM untuk memanggil pengklasifikasi imej daripadanya. Jalankan arahan berikut untuk mendapatkannya:
+1. Anda memerlukan alamat IP atau nama DNS VM untuk memanggil pengelas imej daripadanya. Jalankan perintah berikut untuk mendapatkannya:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
                --show-details
     ```
 
-    Salin sama ada medan `PublicIps` atau medan `Fqdns`.
+    Salin sama ada nilai `PublicIps` medan atau `Fqdns` medan.
 
-1. VM memerlukan kos. Pada masa penulisan, VM DS1 berharga kira-kira $0.06 sejam. Untuk mengurangkan kos, anda harus mematikan VM apabila anda tidak menggunakannya, dan memadamkannya apabila anda selesai dengan projek ini.
+1. VM memerlukan kos. Pada masa penulisan ini, VM DS1 berharga kira-kira $0.06 sejam. Untuk mengurangkan kos, anda patut mematikan VM apabila tidak menggunakannya, dan memadamkannya apabila anda selesai dengan projek ini.
 
-    Anda boleh mengkonfigurasi VM anda untuk dimatikan secara automatik pada waktu tertentu setiap hari. Ini bermakna jika anda terlupa untuk mematikannya, anda tidak akan dikenakan bayaran lebih daripada masa sehingga penutupan automatik. Gunakan arahan berikut untuk menetapkannya:
+    Anda boleh mengkonfigurasi VM untuk dimatikan secara automatik pada waktu tertentu setiap hari. Ini bermakna jika anda terlupa mematikannya, anda tidak akan dikenakan bayaran melebihi tempoh sehingga waktu penutupan automatik. Gunakan perintah berikut untuk menetapkannya:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -53,18 +53,18 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
 
     Gantikan `<vm_name>` dengan nama mesin maya anda.
 
-    Gantikan `<shutdown_time_utc>` dengan waktu UTC yang anda mahu VM dimatikan menggunakan 4 digit sebagai HHMM. Sebagai contoh, jika anda mahu dimatikan pada tengah malam UTC, anda akan menetapkannya kepada `0000`. Untuk 7:30PM di pantai barat Amerika Syarikat, anda akan menggunakan 0230 (7:30PM di pantai barat AS adalah 2:30AM UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Pengklasifikasi imej anda akan berjalan pada peranti edge ini, mendengar pada port 80 (port HTTP standard). Secara lalai, mesin maya mempunyai port masuk yang disekat, jadi anda perlu mengaktifkan port 80. Port diaktifkan pada kumpulan keselamatan rangkaian, jadi pertama sekali anda perlu mengetahui nama kumpulan keselamatan rangkaian untuk VM anda, yang boleh anda dapati dengan arahan berikut:
+1. Pengelas imej anda akan dijalankan pada peranti pinggir ini dan mendengar pada port 80 (iaitu port HTTP standard). Secara lalai, port masuk pada mesin maya disekat, jadi anda perlu mendayakan port 80. Port didayakan dalam kumpulan keselamatan rangkaian, jadi pertama sekali anda perlu mengetahui nama kumpulan keselamatan rangkaian untuk VM anda, yang boleh anda temukan dengan perintah berikut:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Salin nilai medan `Name`.
+    Salin nilai `Name` medan.
 
-1. Jalankan arahan berikut untuk menambah peraturan bagi membuka port 80 pada kumpulan keselamatan rangkaian:
+1. Jalankan perintah berikut untuk menambah peraturan bagi membuka port 80 pada kumpulan keselamatan rangkaian:
 
     ```sh
     az network nsg rule create \
@@ -78,9 +78,9 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
 
     Gantikan `<nsg name>` dengan nama kumpulan keselamatan rangkaian daripada langkah sebelumnya.
 
-### Tugasan - uruskan VM anda untuk mengurangkan kos
+### Tugasan - urus VM anda untuk mengurangkan kos
 
-1. Apabila anda tidak menggunakan VM anda, anda harus mematikannya. Untuk mematikan VM, gunakan arahan berikut:
+1. Apabila anda tidak menggunakan VM, anda patut mematikannya. Untuk mematikan VM, gunakan perintah berikut:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
@@ -89,9 +89,9 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
 
     Gantikan `<vm_name>` dengan nama mesin maya anda.
 
-    > 💁 Terdapat arahan `az vm stop` yang akan menghentikan VM, tetapi ia mengekalkan komputer diperuntukkan kepada anda, jadi anda masih membayar seolah-olah ia masih berjalan.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Untuk memulakan semula VM, gunakan arahan berikut:
+1. Untuk memulakan semula VM, gunakan perintah berikut:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
@@ -102,5 +102,7 @@ Di Azure, anda boleh mencipta mesin maya - sebuah komputer di awan yang boleh an
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

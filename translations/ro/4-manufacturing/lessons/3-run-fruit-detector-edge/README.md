@@ -1,10 +1,10 @@
-# Rulează detectorul de fructe la margine
+# Rulați detectorul de fructe la periferie
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-17.bc333c3c35ba8e42.webp)
+![O prezentare generală a acestei lecții, sub formă de schiță](../../../../../translated_images/ro/lesson-17.bc333c3c35ba8e42.webp)
 
-> Prezentare grafică realizată de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Schiță de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru a o vedea la o dimensiune mai mare.
 
-Acest videoclip oferă o prezentare generală despre rularea clasificatorilor de imagini pe dispozitive IoT, subiectul abordat în această lecție.
+Acest videoclip oferă o prezentare generală a rulării clasificatoarelor de imagini pe dispozitive IoT, subiectul abordat în această lecție.
 
 [![Custom Vision AI pe Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
@@ -14,108 +14,108 @@ Acest videoclip oferă o prezentare generală despre rularea clasificatorilor de
 
 ## Introducere
 
-În lecția anterioară, ai utilizat clasificatorul de imagini pentru a clasifica fructele coapte și necoapte, trimițând o imagine capturată de camera dispozitivului tău IoT prin internet către un serviciu cloud. Aceste apeluri necesită timp, costă bani și, în funcție de tipul de date utilizate, pot avea implicații asupra confidențialității.
+În ultima lecție, ați folosit clasificatorul de imagini pentru a clasifica fructele coapte și necoapte, trimițând prin internet către un serviciu cloud o imagine capturată de camera dispozitivului IoT. Aceste apeluri necesită timp, costă bani și, în funcție de tipul de date imagine folosite, pot avea implicații asupra confidențialității.
 
-În această lecție vei învăța cum să rulezi modele de învățare automată (ML) la margine - pe dispozitive IoT care funcționează pe propria ta rețea, în loc să fie în cloud. Vei învăța avantajele și dezavantajele calculului la margine comparativ cu cel în cloud, cum să implementezi modelul AI la margine și cum să îl accesezi de pe dispozitivul tău IoT.
+În această lecție veți afla cum să rulați modele de învățare automată (ML) la periferie — pe dispozitive IoT care rulează în propria rețea, nu în cloud. Veți afla care sunt avantajele și dezavantajele calculului la periferie în comparație cu cel în cloud, cum să implementați modelul AI la periferie și cum să îl accesați de pe dispozitivul IoT.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Calculul la margine](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Înregistrarea unui dispozitiv IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Configurarea unui dispozitiv IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Exportarea modelului](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Pregătirea containerului pentru implementare](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Implementarea containerului](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Utilizarea dispozitivului IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Calculul la periferie](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Înregistrarea unui dispozitiv IoT Edge](#register-an-iot-edge-device)
+* [Configurarea unui dispozitiv IoT Edge](#set-up-an-iot-edge-device)
+* [Exportarea modelului](#export-your-model)
+* [Pregătirea containerului pentru implementare](#prepare-your-container-for-deployment)
+* [Implementarea containerului](#deploy-your-container)
+* [Utilizarea dispozitivului IoT Edge](#use-your-iot-edge-device)
 
-## Calculul la margine
+## Calculul la periferie
 
-Calculul la margine presupune utilizarea unor computere care procesează datele IoT cât mai aproape de locul unde sunt generate. În loc ca acest proces să aibă loc în cloud, el este mutat la marginea cloud-ului - în rețeaua ta internă.
+Calculul la periferie presupune procesarea datelor IoT de către computere aflate cât mai aproape de locul în care sunt generate datele. În loc ca această procesare să aibă loc în cloud, ea este mutată la periferia cloudului — în rețeaua dvs. internă.
 
-![O diagramă arhitecturală care arată serviciile de internet în cloud și dispozitivele IoT într-o rețea locală](../../../../../translated_images/ro/cloud-without-edge.b4da641f6022c95e.webp)
+![O diagramă de arhitectură care prezintă servicii de internet în cloud și dispozitive IoT într-o rețea locală](../../../../../translated_images/ro/cloud-without-edge.b4da641f6022c95e.webp)
 
-În lecțiile de până acum, ai avut dispozitive care colectează date și le trimit în cloud pentru a fi analizate, rulând funcții serverless sau modele AI în cloud.
+În lecțiile de până acum, ați avut dispozitive care colectau date și le trimiteau în cloud pentru analiză, rulând funcții fără server sau modele AI în cloud.
 
-![O diagramă arhitecturală care arată dispozitivele IoT într-o rețea locală conectându-se la dispozitivele de margine, iar acestea se conectează la cloud](../../../../../translated_images/ro/cloud-with-edge.1e26462c62c126fe.webp)
+![O diagramă de arhitectură care prezintă dispozitive IoT într-o rețea locală conectate la dispozitive de periferie, iar acestea conectate la cloud](../../../../../translated_images/ro/cloud-with-edge.1e26462c62c126fe.webp)
 
-Calculul la margine presupune mutarea unor servicii cloud pe computere care rulează în aceeași rețea cu dispozitivele IoT, comunicând cu cloud-ul doar dacă este necesar. De exemplu, poți rula modele AI pe dispozitivele de margine pentru a analiza gradul de coacere al fructelor și să trimiți în cloud doar analizele, cum ar fi numărul de fructe coapte versus necoapte.
+Calculul la periferie presupune mutarea unor servicii cloud din cloud pe computere care rulează în aceeași rețea cu dispozitivele IoT, comunicând cu cloudul numai atunci când este necesar. De exemplu, puteți rula modele AI pe dispozitive de periferie pentru a analiza gradul de coacere al fructelor și a trimite în cloud doar date de analiză, precum numărul de fructe coapte față de cele necoapte.
 
-✅ Gândește-te la aplicațiile IoT pe care le-ai construit până acum. Ce părți ale acestora ar putea fi mutate la margine?
+✅ Gândiți-vă la aplicațiile IoT pe care le-ați creat până acum. Care părți ale acestora ar putea fi mutate la periferie?
 
 ### Avantaje
 
-Avantajele calculului la margine sunt:
+Avantajele calculului la periferie sunt:
 
-1. **Viteză** - calculul la margine este ideal pentru datele sensibile la timp, deoarece acțiunile sunt realizate în aceeași rețea cu dispozitivul, în loc să facă apeluri prin internet. Acest lucru permite viteze mai mari, deoarece rețelele interne pot funcționa la viteze semnificativ mai mari decât conexiunile la internet, iar datele parcurg o distanță mult mai scurtă.
+1. **Viteză** - calculul la periferie este ideal pentru datele sensibile la timp, deoarece acțiunile sunt efectuate în aceeași rețea cu dispozitivul, în loc să se facă apeluri prin internet. Acest lucru permite viteze mai mari, deoarece rețelele interne pot funcționa la viteze substanțial mai mari decât conexiunile la internet, iar datele parcurg o distanță mult mai scurtă.
 
-    > 💁 Deși cablurile optice sunt utilizate pentru conexiunile la internet, permițând datelor să călătorească cu viteza luminii, poate dura timp pentru ca datele să traverseze globul până la furnizorii de cloud. De exemplu, dacă trimiți date din Europa către servicii cloud din SUA, durează cel puțin 28ms pentru ca datele să traverseze Atlanticul printr-un cablu optic, fără a lua în calcul timpul necesar pentru a ajunge la cablul transatlantic, conversia semnalelor electrice în semnale de lumină și invers, și transferul către furnizorul de cloud.
+    > 💁 Deși cablurile optice folosite pentru conexiunile la internet permit datelor să călătorească cu viteza luminii, datele pot avea nevoie de timp pentru a ajunge la furnizorii cloud din întreaga lume. De exemplu, dacă trimiteți date din Europa către servicii cloud din SUA, acestea au nevoie de cel puțin 28 ms pentru a traversa Atlanticul printr-un cablu optic, fără a lua în calcul timpul necesar pentru a ajunge la cablul transatlantic, conversia din semnale electrice în semnale luminoase și înapoi la celălalt capăt, apoi transferul de la cablul optic la furnizorul cloud.
 
-    Calculul la margine necesită, de asemenea, mai puțin trafic de rețea, reducând riscul ca datele tale să fie încetinite din cauza congestiei pe lățimea de bandă limitată a unei conexiuni la internet.
+    Calculul la periferie necesită, de asemenea, mai puțin trafic în rețea, reducând riscul ca datele să încetinească din cauza congestiei lățimii de bandă limitate disponibile pentru o conexiune la internet.
 
-1. **Accesibilitate în zone izolate** - calculul la margine funcționează atunci când ai conectivitate limitată sau inexistentă, sau când conectivitatea este prea costisitoare pentru a fi utilizată continuu. De exemplu, în zonele afectate de dezastre umanitare, unde infrastructura este limitată, sau în țările în curs de dezvoltare.
+1. **Accesibilitate de la distanță** - calculul la periferie funcționează atunci când aveți conectivitate limitată sau inexistentă, ori când conectivitatea este prea costisitoare pentru a fi folosită în permanență. De exemplu, atunci când lucrați în zone afectate de dezastre umanitare, unde infrastructura este limitată, sau în țări în curs de dezvoltare.
 
-1. **Costuri mai mici** - colectarea, stocarea, analiza și declanșarea acțiunilor pe dispozitivele de margine reduc utilizarea serviciilor cloud, ceea ce poate reduce costul total al aplicației tale IoT. În ultimul timp, au apărut dispozitive concepute pentru calculul la margine, cum ar fi plăcile de accelerare AI, precum [Jetson Nano de la NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), care pot rula sarcini AI folosind hardware bazat pe GPU pe dispozitive care costă mai puțin de 100 USD.
+1. **Costuri mai mici** - colectarea, stocarea și analiza datelor, precum și declanșarea acțiunilor pe dispozitivul de periferie reduc utilizarea serviciilor cloud, ceea ce poate reduce costul total al aplicației IoT. Recent, au apărut tot mai multe dispozitive concepute pentru calculul la periferie, precum plăcile de accelerare AI, cum ar fi [Jetson Nano de la NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), care poate rula sarcini AI folosind hardware bazat pe GPU pe dispozitive care costă mai puțin de 100 USD$100.
 
-1. **Confidențialitate și securitate** - cu calculul la margine, datele rămân în rețeaua ta și nu sunt încărcate în cloud. Acest lucru este adesea preferat pentru informațiile sensibile și identificabile personal, mai ales pentru că datele nu trebuie stocate după ce au fost analizate, reducând semnificativ riscul scurgerilor de date. Exemple includ datele medicale și imaginile de pe camerele de securitate.
+1. **Confidențialitate și securitate** - în cazul calculului la periferie, datele rămân în rețeaua dvs. și nu sunt încărcate în cloud. Acest lucru este adesea preferat pentru informațiile sensibile și cele cu caracter personal identificabil, mai ales deoarece datele nu trebuie stocate după analiză, ceea ce reduce considerabil riscul scurgerilor de date. Exemplele includ date medicale și înregistrări de la camerele de supraveghere.
 
-1. **Gestionarea dispozitivelor nesigure** - dacă ai dispozitive cu vulnerabilități de securitate cunoscute pe care nu dorești să le conectezi direct la rețea sau la internet, le poți conecta la o rețea separată printr-un dispozitiv gateway IoT Edge. Acest dispozitiv de margine poate avea, de asemenea, o conexiune la rețeaua ta mai largă sau la internet și poate gestiona fluxurile de date între ele.
+1. **Gestionarea dispozitivelor nesigure** - dacă aveți dispozitive cu vulnerabilități de securitate cunoscute pe care nu doriți să le conectați direct la rețea sau la internet, le puteți conecta la o rețea separată de cea a unui dispozitiv gateway IoT Edge. Acest dispozitiv de periferie poate avea, la rândul său, o conexiune la rețeaua mai extinsă sau la internet și poate gestiona fluxurile de date în ambele sensuri.
 
-1. **Suport pentru dispozitive incompatibile** - dacă ai dispozitive care nu se pot conecta la IoT Hub, de exemplu dispozitive care pot utiliza doar conexiuni HTTP sau care au doar Bluetooth, poți utiliza un dispozitiv IoT Edge ca dispozitiv gateway, redirecționând mesajele către IoT Hub.
+1. **Compatibilitate cu dispozitivele incompatibile** - dacă aveți dispozitive care nu se pot conecta la IoT Hub, de exemplu dispozitive care se pot conecta doar prin HTTP sau dispozitive care au numai Bluetooth pentru conectare, puteți folosi un dispozitiv IoT Edge ca dispozitiv gateway, redirecționând mesajele către IoT Hub.
 
-✅ Fă niște cercetări: Ce alte avantaje ar putea avea calculul la margine?
+✅ Documentați-vă: Ce alte avantaje ar putea avea calculul la periferie?
 
 ### Dezavantaje
 
-Există și dezavantaje ale calculului la margine, unde cloud-ul poate fi o opțiune preferată:
+Calculul la periferie are și dezavantaje, iar cloudul poate fi o opțiune preferabilă:
 
-1. **Scalabilitate și flexibilitate** - calculul în cloud poate ajusta resursele în timp real, adăugând sau reducând servere și alte resurse. Adăugarea mai multor computere la margine necesită adăugarea manuală a dispozitivelor.
+1. **Scalare și flexibilitate** - calculul în cloud se poate adapta în timp real la nevoile rețelei și ale datelor, adăugând sau reducând numărul de servere și alte resurse. Pentru a adăuga mai multe computere de periferie, este nevoie să adăugați manual mai multe dispozitive.
 
-1. **Fiabilitate și reziliență** - calculul în cloud oferă multiple servere, adesea în locații multiple, pentru redundanță și recuperare în caz de dezastru. Pentru a avea același nivel de redundanță la margine sunt necesare investiții mari și multă muncă de configurare.
+1. **Fiabilitate și reziliență** - calculul în cloud oferă mai multe servere, adesea în locații diferite, pentru redundanță și recuperare în caz de dezastru. Asigurarea aceluiași nivel de redundanță la periferie necesită investiții mari și multă muncă de configurare.
 
-1. **Întreținere** - furnizorii de servicii cloud oferă întreținere și actualizări ale sistemului.
+1. **Întreținere** - furnizorii de servicii cloud asigură întreținerea și actualizările sistemului.
 
-✅ Fă niște cercetări: Ce alte dezavantaje ar putea avea calculul la margine?
+✅ Documentați-vă: Ce alte dezavantaje ar putea avea calculul la periferie?
 
-Dezavantajele sunt, în esență, opusul avantajelor utilizării cloud-ului - trebuie să construiești și să gestionezi aceste dispozitive singur, în loc să te bazezi pe expertiza și scalabilitatea furnizorilor de cloud.
+Dezavantajele sunt, în esență, opusul avantajelor utilizării cloudului — trebuie să construiți și să gestionați singuri aceste dispozitive, în loc să vă bazați pe experiența și capacitatea de scalare ale furnizorilor cloud.
 
-Unele riscuri sunt atenuate prin natura calculului la margine. De exemplu, dacă ai un dispozitiv de margine care rulează într-o fabrică și colectează date de la utilaje, nu trebuie să te gândești la anumite scenarii de recuperare în caz de dezastru. Dacă alimentarea fabricii este întreruptă, nu ai nevoie de un dispozitiv de margine de rezervă, deoarece și utilajele care generează datele procesate de dispozitivul de margine vor fi fără energie.
+Unele riscuri sunt atenuate chiar de natura calculului la periferie. De exemplu, dacă aveți un dispozitiv de periferie într-o fabrică, care colectează date de la utilaje, nu trebuie să vă gândiți la anumite scenarii de recuperare în caz de dezastru. Dacă se întrerupe alimentarea cu energie electrică a fabricii, nu aveți nevoie de un dispozitiv de periferie de rezervă, deoarece utilajele care generează datele procesate de acesta nu vor avea nici ele curent.
 
-Pentru sistemele IoT, vei dori adesea o combinație între calculul în cloud și cel la margine, utilizând fiecare serviciu în funcție de nevoile sistemului, ale clienților și ale celor care îl întrețin.
+În cazul sistemelor IoT, veți dori adesea să combinați calculul în cloud cu cel la periferie, valorificând fiecare serviciu în funcție de nevoile sistemului, ale clienților și ale celor care îl întrețin.
 
 ## Azure IoT Edge
 
-![Logo-ul Azure IoT Edge](../../../../../translated_images/ro/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Logoul Azure IoT Edge](../../../../../translated_images/ro/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge este un serviciu care te poate ajuta să muți sarcinile de lucru din cloud la margine. Configurezi un dispozitiv ca dispozitiv de margine și, din cloud, poți implementa cod pe acel dispozitiv de margine. Acest lucru îți permite să combini capabilitățile cloud-ului și ale marginii.
+Azure IoT Edge este un serviciu care vă poate ajuta să mutați sarcinile de lucru din cloud la periferie. Configurați un dispozitiv ca dispozitiv de periferie, apoi implementați cod pe acesta din cloud. Astfel, puteți combina capabilitățile cloudului și ale periferiei.
 
-> 🎓 *Sarcinile de lucru* reprezintă un termen pentru orice serviciu care efectuează un anumit tip de muncă, cum ar fi modelele AI, aplicațiile sau funcțiile serverless.
+> 🎓 *Sarcini de lucru* este un termen folosit pentru orice serviciu care îndeplinește un anumit tip de activitate, precum modele AI, aplicații sau funcții fără server.
 
-De exemplu, poți antrena un clasificator de imagini în cloud, apoi să îl implementezi pe un dispozitiv de margine. Dispozitivul tău IoT trimite apoi imagini către dispozitivul de margine pentru clasificare, în loc să trimită imaginile prin internet. Dacă trebuie să implementezi o nouă versiune a modelului, îl poți antrena în cloud și utiliza IoT Edge pentru a actualiza modelul pe dispozitivul de margine.
+De exemplu, puteți antrena un clasificator de imagini în cloud, apoi îl puteți implementa din cloud pe un dispozitiv de periferie. Dispozitivul IoT trimite apoi imagini către dispozitivul de periferie pentru clasificare, în loc să le trimită prin internet. Dacă trebuie să implementați o nouă versiune a modelului, îl puteți antrena în cloud și puteți folosi IoT Edge pentru a actualiza modelul de pe dispozitivul de periferie la noua versiune.
 
-> 🎓 Software-ul implementat pe IoT Edge este cunoscut sub numele de *module*. În mod implicit, IoT Edge rulează module care comunică cu IoT Hub, cum ar fi modulele `edgeAgent` și `edgeHub`. Când implementezi un clasificator de imagini, acesta este implementat ca un modul suplimentar.
+> 🎓 Software-ul implementat pe IoT Edge se numește *module*. În mod implicit, IoT Edge rulează module care comunică cu IoT Hub, precum modulele `edgeAgent` și `edgeHub` . Atunci când implementați un clasificator de imagini, acesta este implementat ca modul suplimentar.
 
-IoT Edge este integrat în IoT Hub, astfel încât poți gestiona dispozitivele de margine utilizând același serviciu pe care l-ai folosi pentru a gestiona dispozitivele IoT, cu același nivel de securitate.
+IoT Edge este integrat în IoT Hub, astfel încât puteți gestiona dispozitivele de periferie folosind același serviciu pe care l-ați folosi pentru a gestiona dispozitivele IoT, cu același nivel de securitate.
 
-IoT Edge rulează cod din *containere* - aplicații autonome care sunt rulate izolat de restul aplicațiilor de pe computerul tău. Când rulezi un container, acesta funcționează ca un computer separat care rulează în interiorul computerului tău, cu propriul său software, servicii și aplicații. De cele mai multe ori, containerele nu pot accesa nimic de pe computerul tău decât dacă alegi să partajezi, de exemplu, un folder cu containerul. Containerul expune apoi servicii printr-un port deschis la care te poți conecta sau pe care îl poți expune rețelei tale.
+IoT Edge rulează cod din *containere* - aplicații autonome care rulează izolat de restul aplicațiilor de pe computer. Când rulați un container, acesta se comportă ca un computer separat care rulează în interiorul computerului dvs., cu propriul software, servicii și aplicații. De cele mai multe ori, containerele nu pot accesa nimic de pe computerul dvs., cu excepția cazului în care alegeți să partajați elemente, cum ar fi un folder, cu containerul. Apoi, containerul expune servicii printr-un port deschis, la care vă puteți conecta sau pe care îl puteți expune în rețea.
 
-![O cerere web redirecționată către un container](../../../../../translated_images/ro/container-web-browser.4ee81dd4f0d8838c.webp)
+![O solicitare web redirecționată către un container](../../../../../translated_images/ro/container-web-browser.4ee81dd4f0d8838c.webp)
 
-De exemplu, poți avea un container cu un site web care rulează pe portul 80, portul HTTP implicit, și îl poți expune de pe computerul tău tot pe portul 80.
+De exemplu, puteți avea un container care rulează un site web pe portul 80, portul HTTP implicit, și îl puteți expune apoi de pe computerul dvs. tot pe portul 80.
 
-✅ Fă niște cercetări: Citește despre containere și servicii precum Docker sau Moby.
+✅ Documentați-vă: Citiți despre containere și servicii precum Docker sau Moby.
 
-Poți utiliza Custom Vision pentru a descărca clasificatori de imagini și a-i implementa ca containere, fie direct pe un dispozitiv, fie prin IoT Edge. Odată ce rulează într-un container, pot fi accesați utilizând același API REST ca versiunea cloud, dar cu endpoint-ul indicând către dispozitivul de margine care rulează containerul.
+Puteți folosi Custom Vision pentru a descărca clasificatoare de imagini și a le implementa ca containere, fie rulându-le direct pe un dispozitiv, fie implementându-le prin IoT Edge. Odată ce rulează într-un container, acestea pot fi accesate folosind același API REST ca versiunea cloud, dar cu punctul final indicând dispozitivul Edge pe care rulează containerul.
 
 ## Înregistrarea unui dispozitiv IoT Edge
 
-Pentru a utiliza un dispozitiv IoT Edge, acesta trebuie să fie înregistrat în IoT Hub.
+Pentru a folosi un dispozitiv IoT Edge, acesta trebuie înregistrat în IoT Hub.
 
-### Sarcină - Înregistrează un dispozitiv IoT Edge
+### Sarcină - înregistrarea unui dispozitiv IoT Edge
 
-1. Creează un IoT Hub în grupul de resurse `fruit-quality-detector`. Dă-i un nume unic bazat pe `fruit-quality-detector`.
+1. Creați un IoT Hub în grupul de resurse `fruit-quality-detector` . Dați-i un nume unic bazat pe `fruit-quality-detector`.
 
-1. Înregistrează un dispozitiv IoT Edge numit `fruit-quality-detector-edge` în IoT Hub-ul tău. Comanda pentru a face acest lucru este similară cu cea utilizată pentru a înregistra un dispozitiv non-edge, cu excepția faptului că trebuie să adaugi flag-ul `--edge-enabled`.
+1. Înregistrați în IoT Hub un dispozitiv IoT Edge numit `fruit-quality-detector-edge` . Comanda pentru aceasta este asemănătoare celei folosite la înregistrarea unui dispozitiv non-edge, cu excepția faptului că trebuie să includeți marcajul `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Pentru a utiliza un dispozitiv IoT Edge, acesta trebuie să fie înregistrat în
                                       --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele IoT Hub-ului tău.
+    Înlocuiți `<hub_name>` cu numele IoT Hub-ului dvs.
 
-1. Obține șirul de conexiune pentru dispozitivul tău utilizând următoarea comandă:
+1. Obțineți șirul de conexiune pentru dispozitivul dvs. folosind următoarea comandă:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,90 +133,90 @@ Pentru a utiliza un dispozitiv IoT Edge, acesta trebuie să fie înregistrat în
                                                       --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele IoT Hub-ului tău.
+    Înlocuiți `<hub_name>` cu numele IoT Hub-ului dvs.
 
-    Copiază șirul de conexiune afișat în output.
+    Take a copy of the connection string that is shown in the output.
 
 ## Configurarea unui dispozitiv IoT Edge
 
-După ce ai creat înregistrarea dispozitivului de margine în IoT Hub, poți configura dispozitivul de margine.
+După ce ați creat înregistrarea dispozitivului de periferie în IoT Hub, puteți configura dispozitivul.
 
-### Sarcină - Instalează și pornește IoT Edge Runtime
+### Sarcină - instalarea și pornirea IoT Edge Runtime
 
-**IoT Edge runtime rulează doar containere Linux.** Poate fi rulat pe Linux sau pe Windows utilizând mașini virtuale Linux.
+**IoT Edge runtime rulează numai containere Linux.** Acesta poate rula pe Linux sau pe Windows folosind mașini virtuale Linux.
 
-* Dacă utilizezi un Raspberry Pi ca dispozitiv IoT, acesta rulează o versiune suportată de Linux și poate găzdui IoT Edge runtime. Urmează ghidul [instalare Azure IoT Edge pentru Linux pe Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pentru a instala IoT Edge și a seta șirul de conexiune.
+* Dacă folosiți un Raspberry Pi ca dispozitiv IoT, acesta rulează o versiune Linux compatibilă și poate găzdui IoT Edge runtime. Urmați ghidul [de instalare a Azure IoT Edge pentru Linux din documentația Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pentru a instala IoT Edge și a seta șirul de conexiune.
 
-    > 💁 Reține, Raspberry Pi OS este o variantă a Debian Linux.
+    > 💁 Rețineți că Raspberry Pi OS este o variantă de Debian Linux.
 
-* Dacă nu utilizezi un Raspberry Pi, dar ai un computer Linux, poți rula IoT Edge runtime. Urmează ghidul [instalare Azure IoT Edge pentru Linux pe Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pentru a instala IoT Edge și a seta șirul de conexiune.
+* Dacă nu folosiți un Raspberry Pi, dar aveți un computer Linux, puteți rula IoT Edge runtime. Urmați ghidul [de instalare a Azure IoT Edge pentru Linux din documentația Microsoft](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pentru a instala IoT Edge și a seta șirul de conexiune.
 
-* Dacă utilizezi Windows, poți instala IoT Edge runtime într-o mașină virtuală Linux urmând secțiunea [instalare și pornire IoT Edge runtime din ghidul rapid pentru implementarea primului modul IoT Edge pe un dispozitiv Windows pe Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Te poți opri când ajungi la secțiunea *Deploy a module*.
+* Dacă folosiți Windows, puteți instala IoT Edge runtime într-o mașină virtuală Linux, urmând secțiunea [de instalare și pornire a IoT Edge runtime din ghidul de pornire rapidă pentru implementarea primului modul IoT Edge pe un dispozitiv Windows, din documentația Microsoft](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Vă puteți opri când ajungeți la secțiunea *Implementarea unui modul* .
 
-* Dacă utilizezi macOS, poți crea o mașină virtuală (VM) în cloud pentru a o utiliza ca dispozitiv IoT Edge. Acestea sunt computere pe care le poți crea în cloud și accesa prin internet. Poți crea o mașină virtuală Linux care are IoT Edge instalat. Urmează ghidul [creare mașină virtuală care rulează IoT Edge](vm-iotedge.md) pentru instrucțiuni despre cum să faci acest lucru.
+* Dacă folosiți macOS, puteți crea o mașină virtuală (VM) în cloud pentru a o folosi ca dispozitiv IoT Edge. Acestea sunt computere pe care le puteți crea în cloud și accesa prin internet. Puteți crea o mașină virtuală Linux cu IoT Edge instalat. Urmați ghidul [pentru crearea unei mașini virtuale cu IoT Edge](vm-iotedge.md) pentru instrucțiuni despre cum să faceți acest lucru.
 
 ## Exportarea modelului
 
-Pentru a rula clasificatorul la margine, acesta trebuie exportat din Custom Vision. Custom Vision poate genera două tipuri de modele - modele standard și modele compacte. Modelele compacte utilizează diverse tehnici pentru a reduce dimensiunea modelului, făcându-l suficient de mic pentru a fi descărcat și implementat pe dispozitive IoT.
+Pentru a rula clasificatorul la periferie, acesta trebuie exportat din Custom Vision. Custom Vision poate genera două tipuri de modele — modele standard și modele compacte. Modelele compacte folosesc diverse tehnici pentru a reduce dimensiunea modelului, astfel încât acesta să fie suficient de mic pentru a fi descărcat și implementat pe dispozitive IoT.
 
-Când ai creat clasificatorul de imagini, ai utilizat domeniul *Food*, o versiune a modelului optimizată pentru antrenarea pe imagini cu alimente. În Custom Vision, poți schimba domeniul proiectului tău, utilizând datele de antrenament pentru a antrena un nou model cu noul domeniu. Toate domeniile suportate de Custom Vision sunt disponibile atât ca standard, cât și ca compacte.
+Când ați creat clasificatorul de imagini, ați folosit domeniul *Food* , o versiune a modelului optimizată pentru antrenarea pe imagini cu alimente. În Custom Vision, puteți schimba domeniul proiectului și puteți folosi datele de antrenare pentru a antrena un nou model cu noul domeniu. Toate domeniile acceptate de Custom Vision sunt disponibile în versiuni standard și compacte.
 
-### Sarcină - Antrenează modelul utilizând domeniul Food (compact)
-1. Accesează portalul Custom Vision la [CustomVision.ai](https://customvision.ai) și autentifică-te dacă nu l-ai deschis deja. Apoi deschide proiectul tău `fruit-quality-detector`.
+### Sarcină - antrenați modelul folosind domeniul Food (compact) domain
 
-1. Selectează butonul **Settings** (pictograma ⚙).
+1. Accesați portalul Custom Vision la adresa [CustomVision.ai](https://customvision.ai) și conectați-vă dacă nu este deja deschis. Apoi deschideți `fruit-quality-detector` proiectul dvs.
 
-1. În lista *Domains*, selectează *Food (compact)*.
+1. Selectați butonul **Settings** (Setări) (pictograma ⚙)
 
-1. Sub *Export Capabilities*, asigură-te că este selectată opțiunea *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. În lista *Domains* , selectați *Food (compact)*
 
-1. La finalul paginii Settings, selectează **Save Changes**.
+1. În *Export Capabilities*, asigurați-vă că *Basic platforms (Tensorflow, CoreML, ONNX, ...)* este selectată.
 
-1. Reantrenează modelul folosind butonul **Train**, alegând opțiunea *Quick training*.
+1. În partea de jos a paginii Settings, selectați **Save Changes**.
 
-### Sarcină - exportă modelul tău
+1. Reantrenați modelul folosind butonul **Train** , selectând *Quick training*.
 
-După ce modelul a fost antrenat, trebuie exportat ca un container.
+### Sarcină - exportarea modelului
 
-1. Selectează fila **Performance** și găsește cea mai recentă iterație antrenată folosind domeniul compact.
+După ce modelul a fost antrenat, acesta trebuie exportat ca un container.
 
-1. Selectează butonul **Export** din partea de sus.
+1. Selectați fila **Performance** și găsiți cea mai recentă iterație antrenată folosind domeniul compact.
 
-1. Selectează **DockerFile**, apoi alege o versiune care se potrivește cu dispozitivul tău edge:
+1. Selectați butonul **Export** din partea de sus.
 
-    * Dacă rulezi IoT Edge pe un computer Linux, un computer Windows sau o mașină virtuală, selectează versiunea *Linux*.
-    * Dacă rulezi IoT Edge pe un Raspberry Pi, selectează versiunea *ARM (Raspberry Pi 3)*.
+1. Selectați **DockerFile**, , apoi alegeți o versiune compatibilă cu dispozitivul edge:
 
-    
-> 🎓 Docker este unul dintre cele mai populare instrumente pentru gestionarea containerelor, iar un DockerFile este un set de instrucțiuni despre cum să configurezi containerul.
+    * Dacă rulați IoT Edge pe un computer Linux, pe un computer Windows sau într-o mașină virtuală, selectați versiunea *Linux* .
+    * Dacă rulați IoT Edge pe un Raspberry Pi, selectați versiunea *ARM (Raspberry Pi 3)* .
 
-1. Selectează **Export** pentru a permite Custom Vision să creeze fișierele relevante, apoi **Download** pentru a le descărca într-un fișier zip.
+    > 🎓 Docker este unul dintre cele mai populare instrumente pentru gestionarea containerelor, iar un DockerFile este un set de instrucțiuni despre configurarea containerului.
 
-1. Salvează fișierele pe computerul tău, apoi dezarhivează folderul.
+1. Selectați **Export** pentru ca Custom Vision să creeze fișierele necesare, apoi **Download** pentru a le descărca într-un fișier zip.
 
-## Pregătește containerul pentru implementare
+1. Salvați fișierele pe computer, apoi dezarhivați folderul.
 
-![Containerele sunt construite, apoi încărcate într-un registry de containere, și implementate de acolo pe un dispozitiv edge folosind IoT Edge](../../../../../translated_images/ro/container-edge-flow.c246050dd60ceefd.webp)
+## Pregătirea containerului pentru implementare
 
-După ce ai descărcat modelul, acesta trebuie construit într-un container, apoi încărcat într-un registry de containere - o locație online unde poți stoca containere. IoT Edge poate apoi descărca containerul din registry și îl poate implementa pe dispozitivul tău.
+![Containerele sunt create, apoi trimise într-un registru de containere și implementate de acolo pe un dispozitiv edge folosind IoT Edge](../../../../../translated_images/ro/container-edge-flow.c246050dd60ceefd.webp)
 
-![Logo-ul Azure Container Registry](../../../../../translated_images/ro/azure-container-registry-logo.09494206991d4b29.webp)
+După ce ați descărcat modelul, acesta trebuie creat într-un container, apoi trimis într-un registru de containere — o locație online în care puteți stoca containere. IoT Edge poate apoi să descarce containerul din registru și să îl trimită pe dispozitiv.
 
-Registry-ul de containere pe care îl vei folosi pentru această lecție este Azure Container Registry. Acesta nu este un serviciu gratuit, așa că pentru a economisi bani, asigură-te că [îți cureți proiectul](../../../clean-up.md) după ce ai terminat.
+![Sigla Azure Container Registry](../../../../../translated_images/ro/azure-container-registry-logo.09494206991d4b29.webp)
 
-> 💁 Poți vedea costurile utilizării unui Azure Container Registry pe [pagina de prețuri Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+Registrul de containere pe care îl veți folosi pentru această lecție este Azure Container Registry. Acesta nu este un serviciu gratuit, așa că, pentru a economisi bani, asigurați-vă că [ștergeți resursele proiectului](../../../clean-up.md) după ce ați terminat.
 
-### Sarcină - instalează Docker
+> 💁 Puteți vedea costurile utilizării Azure Container Registry pe [pagina de prețuri Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-Pentru a construi și implementa clasificatorul, este posibil să fie nevoie să instalezi [Docker](https://www.docker.com/).
+### Sarcină - instalarea Docker
 
-Va trebui să faci acest lucru doar dacă intenționezi să construiești containerul pe un dispozitiv diferit de cel pe care ai instalat IoT Edge - deoarece, ca parte a instalării IoT Edge, Docker este instalat pentru tine.
+Pentru a crea și implementa clasificatorul, poate fi necesar să instalați [Docker](https://www.docker.com/).
 
-1. Dacă construiești containerul Docker pe un dispozitiv diferit de dispozitivul IoT Edge, urmează instrucțiunile de instalare Docker de pe [pagina de instalare Docker](https://www.docker.com/products/docker-desktop) pentru a instala Docker Desktop sau motorul Docker. Asigură-te că rulează după instalare.
+Va trebui să faceți acest lucru numai dacă intenționați să creați containerul de pe un dispozitiv diferit de cel pe care ați instalat IoT Edge; Docker este instalat automat în cadrul instalării IoT Edge.
 
-### Sarcină - creează o resursă de registry de containere
+1. Dacă creați containerul Docker pe un dispozitiv diferit de dispozitivul IoT Edge, urmați instrucțiunile de instalare Docker de pe [pagina de instalare Docker](https://www.docker.com/products/docker-desktop) pentru a instala Docker Desktop sau motorul Docker. Asigurați-vă că rulează după instalare.
 
-1. Rulează următoarea comandă din Terminal sau Command Prompt pentru a crea o resursă Azure Container Registry:
+### Sarcină - crearea unei resurse de registru de containere
+
+1. Rulați următoarea comandă din Terminal sau din linia de comandă pentru a crea o resursă Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -224,26 +224,26 @@ Va trebui să faci acest lucru doar dacă intenționezi să construiești contai
                   --name <Container registry name>
     ```
 
-    Înlocuiește `<Container registry name>` cu un nume unic pentru registry-ul tău de containere, folosind doar litere și cifre. Bazează-te pe `fruitqualitydetector`. Acest nume devine parte a URL-ului pentru a accesa registry-ul, așa că trebuie să fie unic la nivel global.
+    Înlocuiți `<Container registry name>` cu un nume unic pentru registrul de containere, folosind doar litere și cifre. Bazați-vă pe `fruitqualitydetector`. Acest nume devine parte din URL-ul folosit pentru accesarea registrului de containere, deci trebuie să fie unic la nivel global.
 
-1. Autentifică-te în Azure Container Registry cu următoarea comandă:
+1. Conectați-vă la Azure Container Registry cu următoarea comandă:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Înlocuiți `<Container registry name>` cu numele pe care l-ați folosit pentru registrul de containere.
 
-1. Activează modul de administrare pentru registry-ul de containere pentru a putea genera o parolă cu următoarea comandă:
+1. Activați modul de administrare pentru registrul de containere, ca să puteți genera o parolă, folosind următoarea comandă:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Înlocuiți `<Container registry name>` cu numele pe care l-ați folosit pentru registrul de containere.
 
-1. Generează parole pentru registry-ul tău de containere cu următoarea comandă:
+1. Generați parole pentru registrul de containere cu următoarea comandă:
 
     ```sh
      az acr credential renew --password-name password \
@@ -251,33 +251,33 @@ Va trebui să faci acest lucru doar dacă intenționezi să construiești contai
                              --name <Container registry name>
     ```
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Înlocuiți `<Container registry name>` cu numele pe care l-ați folosit pentru registrul de containere.
 
-    Notează valoarea `PASSWORD`, deoarece vei avea nevoie de aceasta mai târziu.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Sarcină - construiește containerul tău
+### Sarcină - crearea containerului
 
-Ceea ce ai descărcat din Custom Vision a fost un DockerFile care conține instrucțiuni despre cum ar trebui construit containerul, împreună cu codul aplicației care va rula în interiorul containerului pentru a găzdui modelul tău Custom Vision, împreună cu un REST API pentru a-l apela. Poți folosi Docker pentru a construi un container etichetat din DockerFile, apoi să-l încarci în registry-ul tău de containere.
+Elementul descărcat din Custom Vision a fost un DockerFile care conține instrucțiuni despre crearea containerului, împreună cu codul aplicației care va rula în interiorul containerului pentru a găzdui modelul Custom Vision și un REST API pentru apelarea acestuia. Puteți folosi Docker pentru a crea un container etichetat din DockerFile, apoi îl puteți trimite în registrul de containere.
 
-> 🎓 Containerele primesc o etichetă care definește un nume și o versiune pentru ele. Când trebuie să actualizezi un container, îl poți construi cu aceeași etichetă, dar cu o versiune mai nouă.
+> 🎓 Containerelor li se atribuie o etichetă care le definește numele și versiunea. Când trebuie să actualizați un container, îl puteți crea folosind aceeași etichetă, dar o versiune mai nouă.
 
-1. Deschide terminalul sau Command Prompt și navighează la modelul dezarhivat pe care l-ai descărcat din Custom Vision.
+1. Deschideți terminalul sau linia de comandă și navigați la modelul dezarhivat pe care l-ați descărcat din Custom Vision.
 
-1. Rulează următoarea comandă pentru a construi și eticheta imaginea:
+1. Rulați următoarea comandă pentru a crea și eticheta imaginea:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Înlocuiește `<platform>` cu platforma pe care va rula acest container. Dacă rulezi IoT Edge pe un Raspberry Pi, setează acest câmp la `linux/armhf`, altfel setează-l la `linux/amd64`.
+    Înlocuiți `<platform>` cu platforma pe care va rula acest container. Dacă rulați IoT Edge pe un Raspberry Pi, setați această valoare la `linux/armhf`, iar în caz contrar setați-o la `linux/amd64`.
 
-    > 💁 Dacă rulezi această comandă de pe dispozitivul pe care rulezi IoT Edge, cum ar fi de pe Raspberry Pi-ul tău, poți omite partea `--platform <platform>` deoarece implicit se folosește platforma curentă.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Dacă rulezi pe Linux sau Raspberry Pi OS, este posibil să fie nevoie să folosești `sudo` pentru a rula această comandă.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker va construi imaginea, configurând tot software-ul necesar. Imaginea va fi apoi etichetată ca `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -315,19 +315,19 @@ Ceea ce ai descărcat din Custom Vision a fost un DockerFile care conține instr
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Sarcină - încarcă containerul în registry-ul tău de containere
+### Sarcină - trimiterea containerului în registrul de containere
 
-1. Folosește următoarea comandă pentru a încărca containerul în registry-ul tău de containere:
+1. Folosiți următoarea comandă pentru a trimite containerul în registrul de containere:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Înlocuiți `<Container registry name>` cu numele pe care l-ați folosit pentru registrul de containere.
 
-    > 💁 Dacă rulezi pe Linux, este posibil să fie nevoie să folosești `sudo` pentru a rula această comandă.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Containerul va fi încărcat în registry-ul de containere.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -345,14 +345,14 @@ Ceea ce ai descărcat din Custom Vision a fost un DockerFile care conține instr
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Pentru a verifica încărcarea, poți lista containerele din registry-ul tău cu următoarea comandă:
+1. Pentru a verifica trimiterea, puteți lista containerele din registru folosind următoarea comandă:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Înlocuiește `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere.
+    Înlocuiți `<Container registry name>` cu numele pe care l-ați folosit pentru registrul de containere.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -361,17 +361,17 @@ Ceea ce ai descărcat din Custom Vision a fost un DockerFile care conține instr
     classifier
     ```
 
-    Vei vedea clasificatorul tău listat în rezultat.
+    Clasificatorul va apărea în rezultat.
 
-## Implementează containerul tău
+## Implementarea containerului
 
-Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l implementa, trebuie să definești un manifest de implementare - un document JSON care listează modulele care vor fi implementate pe dispozitivul edge.
+Acum puteți implementa containerul pe dispozitivul IoT Edge. Pentru implementare, trebuie să definiți un manifest de implementare — un document JSON care enumeră modulele ce vor fi implementate pe dispozitivul edge.
 
-### Sarcină - creează manifestul de implementare
+### Sarcină - crearea manifestului de implementare
 
-1. Creează un fișier nou numit `deployment.json` undeva pe computerul tău.
+1. Creați un fișier nou numit `deployment.json` oriunde pe computer.
 
-1. Adaugă următorul conținut în acest fișier:
+1. Adăugați următoarele în acest fișier:
 
     ```json
     {
@@ -442,13 +442,13 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
     }
     ```
 
-    > 💁 Poți găsi acest fișier în folderul [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Puteți găsi acest fișier în folderul [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Înlocuiește cele trei instanțe ale `<Container registry name>` cu numele pe care l-ai folosit pentru registry-ul tău de containere. Una este în secțiunea `ImageClassifier` a modulului, celelalte două sunt în secțiunea `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Înlocuiește `<Container registry password>` în secțiunea `registryCredentials` cu parola registry-ului tău de containere.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Din folderul care conține manifestul de implementare, rulează următoarea comandă:
+1. Din folderul care conține manifestul de implementare, rulați următoarea comandă:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -456,17 +456,17 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
                             --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele IoT Hub-ului tău.
+    Înlocuiți `<hub_name>` cu numele hubului IoT.
 
-    Modulul clasificatorului de imagini va fi implementat pe dispozitivul tău edge.
+    The image classifier module will be deployed to your edge device.
 
-### Sarcină - verifică dacă clasificatorul rulează
+### Sarcină - verificarea funcționării clasificatorului
 
-1. Conectează-te la dispozitivul IoT Edge:
+1. Conectați-vă la dispozitivul IoT Edge:
 
-    * Dacă folosești un Raspberry Pi pentru a rula IoT Edge, conectează-te folosind ssh fie din terminalul tău, fie printr-o sesiune SSH remote în VS Code.
-    * Dacă rulezi IoT Edge într-un container Linux pe Windows, urmează pașii din [ghidul de verificare a configurării reușite](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) pentru a te conecta la dispozitivul IoT Edge.
-    * Dacă rulezi IoT Edge pe o mașină virtuală, poți să te conectezi prin SSH la mașină folosind `adminUsername` și `password` pe care le-ai setat când ai creat VM-ul, și folosind fie adresa IP, fie numele DNS:
+    * Dacă folosiți un Raspberry Pi pentru a rula IoT Edge, conectați-vă folosind ssh, fie din terminal, fie printr-o sesiune SSH la distanță în VS Code
+    * Dacă rulați IoT Edge într-un container Linux pe Windows, urmați pașii din [ghidul de verificare a configurării reușite](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) pentru a vă conecta la dispozitivul IoT Edge.
+    * Dacă rulați IoT Edge într-o mașină virtuală, vă puteți conecta prin SSH la mașină folosind `adminUsername` și `password` pe care le-ați setat la crearea mașinii virtuale, precum și adresa IP sau numele DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -478,17 +478,17 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Introdu parola ta când ți se cere.
+        Introduceți parola când vi se solicită
 
-1. Odată conectat, rulează următoarea comandă pentru a obține lista modulelor IoT Edge:
+1. După conectare, rulați următoarea comandă pentru a obține lista modulelor IoT Edge:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Este posibil să fie nevoie să rulezi această comandă cu `sudo`.
+    > 💁 Poate fi necesar să rulați această comandă cu `sudo`.
 
-    Vei vedea modulele care rulează:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -498,13 +498,13 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Verifică logurile pentru modulul clasificatorului de imagini cu următoarea comandă:
+1. Verificați jurnalele modulului Image classifier folosind următoarea comandă:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Este posibil să fie nevoie să rulezi această comandă cu `sudo`.
+    > 💁 Poate fi necesar să rulați această comandă cu `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -522,18 +522,18 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Sarcină - testează clasificatorul de imagini
+### Sarcină - testarea clasificatorului de imagini
 
-1. Poți folosi CURL pentru a testa clasificatorul de imagini utilizând adresa IP sau numele gazdei computerului care rulează agentul IoT Edge. Găsește adresa IP:
+1. Puteți folosi CURL pentru a testa clasificatorul de imagini folosind adresa IP sau numele gazdei computerului care rulează agentul IoT Edge. Găsiți adresa IP:
 
-    * Dacă ești pe aceeași mașină pe care rulează IoT Edge, poți folosi `localhost` ca nume al gazdei.
-    * Dacă folosești un VM, poți folosi fie adresa IP, fie numele DNS al VM-ului.
-    * În caz contrar, poți obține adresa IP a mașinii care rulează IoT Edge:
-      * Pe Windows 10, urmează [ghidul pentru a găsi adresa IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Pe macOS, urmează [ghidul pentru a găsi adresa IP pe un Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Pe Linux, urmează secțiunea despre găsirea adresei IP private din [ghidul pentru a găsi adresa IP în Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Dacă sunteți pe același computer pe care rulează IoT Edge, puteți folosi `localhost` ca nume de gazdă.
+    * Dacă folosiți o mașină virtuală, puteți folosi fie adresa IP, fie numele DNS al mașinii virtuale
+    * În caz contrar, puteți obține adresa IP a computerului care rulează IoT Edge:
+      * În Windows 10, urmați ghidul [pentru găsirea adresei IP](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * În macOS, urmați ghidul [pentru a afla cum să găsiți adresa IP pe un Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * În Linux, urmați secțiunea despre găsirea adresei IP private din [ghidul pentru găsirea adresei IP în Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Poți testa containerul cu un fișier local rulând următoarea comandă curl:
+1. Puteți testa containerul cu un fișier local rulând următoarea comandă curl:
 
     ```sh
     curl --location \
@@ -542,9 +542,9 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
          --data-binary '@<file_Name>' 
     ```
 
-    Înlocuiește `<IP address or name>` cu adresa IP sau numele gazdei computerului care rulează IoT Edge. Înlocuiește `<file_Name>` cu numele fișierului de testat.
+    Înlocuiți `<IP address or name>` cu adresa IP sau numele gazdei computerului care rulează IoT Edge. Înlocuiți `<file_Name>` cu numele fișierului de testat.
 
-    Vei vedea rezultatele predicției în output:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -569,50 +569,52 @@ Containerul tău poate fi acum implementat pe dispozitivul IoT Edge. Pentru a-l 
     }
     ```
 
-    > 💁 Nu este nevoie să furnizezi o cheie de predicție aici, deoarece nu folosești o resursă Azure. În schimb, securitatea ar fi configurată pe rețeaua internă pe baza nevoilor interne de securitate, mai degrabă decât să se bazeze pe un endpoint public și o cheie API.
+    > 💁 Nu este necesar să furnizați aici o cheie de predicție, deoarece nu se folosește o resursă Azure. În schimb, securitatea ar fi configurată în rețeaua internă, în funcție de cerințele de securitate interne, nu s-ar baza pe un punct final public și pe o cheie API.
 
-## Folosește dispozitivul tău IoT Edge
+## Utilizarea dispozitivului IoT Edge
 
-Acum că clasificatorul tău de imagini a fost implementat pe un dispozitiv IoT Edge, îl poți folosi de pe dispozitivul tău IoT.
+Acum că Image Classifier a fost implementat pe un dispozitiv IoT Edge, îl puteți folosi de pe dispozitivul IoT.
 
-### Sarcină - folosește dispozitivul tău IoT Edge
+### Sarcină - utilizarea dispozitivului IoT Edge
 
-Parcurge ghidul relevant pentru a clasifica imagini folosind clasificatorul IoT Edge:
+Parcurgeți ghidul relevant pentru a clasifica imagini folosind clasificatorul IoT Edge:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer.md)
+* [Computer cu o singură placă - Raspberry Pi/Dispozitiv IoT virtual](single-board-computer.md)
 
 ### Reantrenarea modelului
 
-Unul dintre dezavantajele rulării clasificatoarelor de imagini pe IoT Edge este că acestea nu sunt conectate la proiectul tău Custom Vision. Dacă te uiți la fila **Predictions** din Custom Vision, nu vei vedea imaginile clasificate folosind clasificatorul bazat pe Edge.
+Unul dintre dezavantajele rulării clasificatoarelor de imagini pe IoT Edge este că acestea nu sunt conectate la proiectul Custom Vision. Dacă vă uitați la fila **Predictions** din Custom Vision, nu veți vedea imaginile clasificate folosind clasificatorul bazat pe Edge.
 
-Acesta este comportamentul așteptat - imaginile nu sunt trimise în cloud pentru clasificare, așa că nu vor fi disponibile în cloud. Unul dintre avantajele utilizării IoT Edge este confidențialitatea, asigurându-te că imaginile nu părăsesc rețeaua ta, altul este posibilitatea de a lucra offline, fără a depinde de încărcarea imaginilor atunci când dispozitivul nu are conexiune la internet. Dezavantajul este îmbunătățirea modelului - ar trebui să implementezi o altă metodă de stocare a imaginilor care pot fi reclasificate manual pentru a îmbunătăți și reantrena clasificatorul de imagini.
+Acesta este comportamentul așteptat — imaginile nu sunt trimise în cloud pentru clasificare, așa că nu vor fi disponibile acolo. Unul dintre avantajele utilizării IoT Edge este confidențialitatea, deoarece imaginile nu părăsesc rețeaua; un altul este posibilitatea de a lucra offline, fără a depinde de încărcarea imaginilor atunci când dispozitivul nu are conexiune la internet. Dezavantajul este îmbunătățirea modelului — ar trebui să implementați o altă modalitate de a stoca imaginile, astfel încât acestea să poată fi reclasificate manual pentru a îmbunătăți și reantrena clasificatorul de imagini.
 
-✅ Gândește-te la modalități de a încărca imagini pentru a reantrena clasificatorul.
+✅ Gândiți-vă la modalități de a încărca imagini pentru a reantrena clasificatorul.
 
 ---
 
 ## 🚀 Provocare
 
-Rularea modelelor AI pe dispozitive edge poate fi mai rapidă decât în cloud - saltul de rețea este mai scurt. Totuși, poate fi și mai lentă, deoarece hardware-ul care rulează modelul poate să nu fie la fel de puternic ca cel din cloud.
+Rularea modelelor AI pe dispozitive edge poate fi mai rapidă decât în cloud — traseul prin rețea este mai scurt. De asemenea, poate fi mai lentă, deoarece este posibil ca hardware-ul pe care rulează modelul să nu fie la fel de performant ca cel din cloud.
 
-Fă câteva măsurători și compară dacă apelul către dispozitivul tău edge este mai rapid sau mai lent decât apelul către cloud? Gândește-te la motivele care explică diferența sau lipsa diferenței. Cercetează modalități de a rula modele AI mai rapid pe edge folosind hardware specializat.
+Faceți câteva măsurători de timp și comparați dacă apelul către dispozitivul edge este mai rapid sau mai lent decât apelul către cloud. Gândiți-vă la motive care să explice diferența sau lipsa acesteia. Cercetați modalități de a rula mai rapid modelele AI pe edge folosind hardware specializat.
 
-## Chestionar post-lectură
+## Chestionar de după lecție
 
-[Chestionar post-lectură](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
+[Chestionar de după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
 ## Recapitulare și studiu individual
 
-* Citește mai multe despre containere pe [pagina despre virtualizarea la nivel de OS pe Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Citește mai multe despre edge computing, cu un accent pe modul în care 5G poate ajuta la extinderea edge computing, în [articolul despre ce este edge computing și de ce contează pe NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Află mai multe despre rularea serviciilor AI în IoT Edge urmărind [episodul despre cum să utilizezi Azure IoT Edge pe un serviciu AI pre-construit pe Edge pentru detectarea limbajului din seria Learn Live pe Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Citiți mai multe despre containere pe [pagina Wikipedia despre virtualizarea la nivelul sistemului de operare](https://wikipedia.org/wiki/OS-level_virtualization)
+* Citiți mai multe despre edge computing, cu accent pe modul în care 5G poate contribui la extinderea edge computing, în [articolul NetworkWorld „Ce este edge computing și de ce contează?”](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Aflați mai multe despre rularea serviciilor AI în IoT Edge urmărind [episodul Learn Live de pe Microsoft Channel9 despre utilizarea Azure IoT Edge cu un serviciu AI preconfigurat pe Edge pentru detectarea limbii](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Temă
 
-[Rularea altor servicii pe edge](assignment.md)
+[Rulați alte servicii pe edge](assignment.md)
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

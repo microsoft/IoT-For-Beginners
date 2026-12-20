@@ -2,17 +2,19 @@
 
 ## Instructies
 
-Er worden wereldwijd veel grote en kleine IoT-projecten uitgerold, van slimme boerderijen tot slimme steden, in gezondheidsmonitoring, transport en voor het gebruik van openbare ruimtes.
+Wereldwijd worden veel grote en kleinschalige IoT-projecten uitgerold, van slimme boerderijen tot slimme steden, voor gezondheidsmonitoring en transport, en voor het gebruik van openbare ruimten.
 
-Zoek online naar details over een project dat je interesseert, bij voorkeur een project in de buurt van waar je woont. Leg de voordelen en nadelen van het project uit, zoals welke voordelen het biedt, eventuele problemen die het veroorzaakt en hoe er rekening wordt gehouden met privacy.
+Zoek op internet naar informatie over een project dat je interesseert, bij voorkeur een project bij jou in de buurt. Leg de voor- en nadelen van het project uit, bijvoorbeeld welke voordelen het oplevert, welke problemen het veroorzaakt en hoe rekening wordt gehouden met privacy.
 
-## Rubriek
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering Nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Leg de voordelen en nadelen uit | Gaf een duidelijke uitleg van de voordelen en nadelen van het project | Gaf een korte uitleg van de voordelen en nadelen | Legde de voordelen of nadelen niet uit |
+| Criteria | Uitstekend | Voldoende | Verbetering nodig |
+| -------- | --------- | -------- | ----------------- |
+| Leg de voor- en nadelen uit | Gaf een duidelijke uitleg van de voor- en nadelen van het project | Gaf een korte uitleg van de voor- en nadelen | Legde de voor- noch de nadelen uit |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

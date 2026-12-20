@@ -1,110 +1,110 @@
-# Addestrare un rilevatore di qualità della frutta
+# Addestrare un rilevatore della qualità della frutta
 
-![Una panoramica illustrata di questa lezione](../../../../../translated_images/it/lesson-15.843d21afdc6fb2bb.webp)
+![Panoramica illustrata di questa lezione](../../../../../translated_images/it/lesson-15.843d21afdc6fb2bb.webp)
 
-> Illustrazione di [Nitya Narasimhan](https://github.com/nitya). Clicca sull'immagine per una versione più grande.
+> Appunti illustrati di [Nitya Narasimhan](https://github.com/nitya). Fai clic sull'immagine per ingrandirla.
 
-Questo video offre una panoramica del servizio Azure Custom Vision, un servizio che verrà trattato in questa lezione.
+Questo video offre una panoramica del servizio Azure Custom Vision, che verrà trattato in questa lezione.
 
-[![Custom Vision – Machine Learning Made Easy | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
+[![Custom Vision – Il machine learning reso semplice | The Xamarin Show](https://img.youtube.com/vi/TETcDLJlWR4/0.jpg)](https://www.youtube.com/watch?v=TETcDLJlWR4)
 
-> 🎥 Clicca sull'immagine sopra per guardare il video
+> 🎥 Fai clic sull'immagine qui sopra per guardare il video
 
-## Quiz preliminare alla lezione
+## Quiz preliminare
 
-[Quiz preliminare alla lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
+[Quiz preliminare](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/29)
 
 ## Introduzione
 
-La recente crescita dell'Intelligenza Artificiale (AI) e del Machine Learning (ML) sta fornendo una vasta gamma di capacità agli sviluppatori di oggi. I modelli di ML possono essere addestrati per riconoscere diversi elementi nelle immagini, inclusa la frutta acerba, e questo può essere utilizzato nei dispositivi IoT per aiutare a selezionare i prodotti sia durante la raccolta che durante la lavorazione in fabbrica o nei magazzini.
+La recente crescita dell'intelligenza artificiale (IA) e del machine learning (ML) offre agli sviluppatori di oggi un'ampia gamma di funzionalità. I modelli di ML possono essere addestrati a riconoscere diversi elementi nelle immagini, inclusa la frutta acerba, e possono essere utilizzati nei dispositivi IoT per aiutare a selezionare i prodotti agricoli durante la raccolta o nelle fasi di lavorazione in fabbriche e magazzini.
 
-In questa lezione imparerai la classificazione delle immagini - utilizzando modelli di ML per distinguere tra immagini di cose diverse. Imparerai come addestrare un classificatore di immagini per distinguere tra frutta buona e frutta cattiva, sia acerba che troppo matura, ammaccata o marcia.
+In questa lezione scoprirai la classificazione delle immagini, ovvero l'uso di modelli di ML per distinguere immagini di elementi diversi. Imparerai ad addestrare un classificatore di immagini per distinguere la frutta di buona qualità da quella di qualità scadente, troppo acerba o troppo matura, ammaccata o marcia.
 
 In questa lezione tratteremo:
 
-* [Utilizzare AI e ML per selezionare il cibo](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Classificazione delle immagini tramite Machine Learning](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Addestrare un classificatore di immagini](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Testare il tuo classificatore di immagini](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
-* [Riaddestrare il tuo classificatore di immagini](../../../../../4-manufacturing/lessons/1-train-fruit-detector)
+* [Usare IA e ML per selezionare gli alimenti](#using-ai-and-ml-to-sort-food)
+* [Classificazione delle immagini tramite machine learning](#image-classification-via-machine-learning)
+* [Addestrare un classificatore di immagini](#train-an-image-classifier)
+* [Testare il classificatore di immagini](#test-your-image-classifier)
+* [Addestrare nuovamente il classificatore di immagini](#retrain-your-image-classifier)
 
-## Utilizzare AI e ML per selezionare il cibo
+## Usare IA e ML per selezionare gli alimenti
 
-Nutrire la popolazione globale è difficile, soprattutto a un prezzo che renda il cibo accessibile a tutti. Uno dei costi maggiori è la manodopera, quindi gli agricoltori si stanno sempre più orientando verso l'automazione e strumenti come l'IoT per ridurre i costi del lavoro. La raccolta manuale è intensiva (e spesso un lavoro faticoso), e viene sostituita da macchinari, soprattutto nei paesi più ricchi. Nonostante i risparmi nei costi derivanti dall'uso di macchinari per la raccolta, c'è un lato negativo: la capacità di selezionare il cibo durante la raccolta.
+Nutrire la popolazione mondiale è difficile, soprattutto a un prezzo che renda il cibo accessibile a tutti. Uno dei costi maggiori è la manodopera, quindi gli agricoltori si affidano sempre più all'automazione e a strumenti come l'IoT per ridurre i costi del lavoro. La raccolta manuale richiede molto lavoro (e spesso è un'attività estremamente faticosa), e viene sostituita dai macchinari, soprattutto nei Paesi più ricchi. Nonostante il risparmio sui costi ottenuto usando macchinari per la raccolta, c'è un inconveniente: non è possibile selezionare i prodotti mentre vengono raccolti.
 
-Non tutte le colture maturano uniformemente. I pomodori, ad esempio, possono avere ancora alcuni frutti verdi sulla pianta quando la maggior parte è pronta per la raccolta. Sebbene sia uno spreco raccogliere questi frutti acerbi, è più economico e facile per l'agricoltore raccogliere tutto utilizzando macchinari e smaltire successivamente i prodotti acerbi.
+Non tutte le colture maturano in modo uniforme. I pomodori, per esempio, possono avere ancora alcuni frutti verdi sulla pianta quando la maggior parte è pronta per la raccolta. Anche se raccoglierli troppo presto è uno spreco, per l'agricoltore è più economico e facile raccogliere tutto con i macchinari e smaltire in seguito i prodotti acerbi.
 
-✅ Osserva diversi tipi di frutta o verdura, sia che crescano vicino a te in fattorie o nel tuo giardino, sia nei negozi. Sono tutti della stessa maturazione o noti variazioni?
+✅ Dai un'occhiata a diversi tipi di frutta o verdura, che crescano nei campi vicino a te o nel tuo orto, oppure che siano in vendita nei negozi. Hanno tutte lo stesso grado di maturazione o noti delle differenze?
 
-L'ascesa della raccolta automatizzata ha spostato la selezione dei prodotti dalla raccolta alla fabbrica. Il cibo viaggiava su lunghe cinture trasportatrici con squadre di persone che selezionavano i prodotti rimuovendo tutto ciò che non soddisfaceva gli standard di qualità richiesti. La raccolta era più economica grazie ai macchinari, ma c'era ancora un costo per la selezione manuale del cibo.
+Con l'avvento della raccolta automatizzata, la selezione dei prodotti è passata dai campi alla fabbrica. Gli alimenti venivano trasportati su lunghi nastri trasportatori, mentre squadre di persone li esaminavano e rimuovevano quelli che non raggiungevano gli standard di qualità richiesti. I macchinari avevano reso meno costosa la raccolta, ma la selezione manuale degli alimenti comportava ancora dei costi.
 
-![Se viene rilevato un pomodoro rosso, continua il suo percorso senza interruzioni. Se viene rilevato un pomodoro verde, viene spinto in un cestino di scarto da una leva](../../../../../translated_images/it/optical-tomato-sorting.61aa134bdda4e5b1.webp)
+![Se viene rilevato un pomodoro rosso, prosegue il suo percorso senza interruzioni. Se viene rilevato un pomodoro verde, una leva lo spinge in un cestino dei rifiuti](../../../../../translated_images/it/optical-tomato-sorting.61aa134bdda4e5b1.webp)
 
-L'evoluzione successiva è stata l'uso di macchine per la selezione, integrate nella mietitrice o negli impianti di lavorazione. La prima generazione di queste macchine utilizzava sensori ottici per rilevare i colori, controllando attuatori per spingere i pomodori verdi in un cestino di scarto utilizzando leve o getti d'aria, lasciando che i pomodori rossi continuassero su una rete di nastri trasportatori.
+La fase successiva è stata l'uso di macchine per la selezione, integrate nella mietitrice o negli impianti di lavorazione. La prima generazione di queste macchine utilizzava sensori ottici per rilevare i colori e controllava degli attuatori che spingevano i pomodori verdi in un cestino dei rifiuti usando leve o getti d'aria, mentre quelli rossi proseguivano lungo una rete di nastri trasportatori.
 
-In questo video, mentre i pomodori cadono da un nastro trasportatore all'altro, i pomodori verdi vengono rilevati e spinti in un cestino utilizzando leve.
+In questo video, mentre i pomodori cadono da un nastro trasportatore a un altro, quelli verdi vengono rilevati e spinti in un contenitore tramite leve.
 
-✅ Quali condizioni sarebbero necessarie in una fabbrica o in un campo affinché questi sensori ottici funzionino correttamente?
+✅ Quali condizioni dovrebbe avere una fabbrica o un campo affinché questi sensori ottici funzionino correttamente?
 
-Le ultime evoluzioni di queste macchine di selezione sfruttano AI e ML, utilizzando modelli addestrati per distinguere i prodotti buoni da quelli cattivi, non solo attraverso evidenti differenze di colore come pomodori verdi contro rossi, ma anche attraverso differenze più sottili nell'aspetto che possono indicare malattie o ammaccature.
+Le più recenti evoluzioni di queste macchine per la selezione sfruttano l'IA e il ML, utilizzando modelli addestrati a distinguere i prodotti di buona qualità da quelli di qualità scadente, non solo in base a differenze di colore evidenti, come tra pomodori verdi e rossi, ma anche in base a differenze più sottili nell'aspetto, che possono indicare malattie o ammaccature.
 
-## Classificazione delle immagini tramite Machine Learning
+## Classificazione delle immagini tramite machine learning
 
-La programmazione tradizionale consiste nel prendere dati, applicare un algoritmo ai dati e ottenere un output. Ad esempio, nel progetto precedente hai preso coordinate GPS e un geofence, applicato un algoritmo fornito da Azure Maps e ottenuto un risultato che indicava se il punto era dentro o fuori dal geofence. Inserisci più dati, ottieni più output.
+La programmazione tradizionale consiste nel prendere dei dati, applicare loro un algoritmo e ottenere un risultato. Per esempio, nel progetto precedente hai preso le coordinate GPS e una geofence, hai applicato un algoritmo fornito da Azure Maps e hai ottenuto come risultato l'indicazione se il punto si trovava all'interno o all'esterno della geofence. Inserisci più dati e ottieni più risultati.
 
-![Lo sviluppo tradizionale prende input e un algoritmo e restituisce output. Il machine learning utilizza dati di input e output per addestrare un modello, e questo modello può prendere nuovi dati di input per generare nuovi output](../../../../../translated_images/it/traditional-vs-ml.5c20c169621fa539.webp)
+![Con lo sviluppo tradizionale si prendono un input e un algoritmo per ottenere un output. Il machine learning usa dati di input e di output per addestrare un modello, che può quindi elaborare nuovi dati di input per generare nuovi output](../../../../../translated_images/it/traditional-vs-ml.5c20c169621fa539.webp)
 
-Il machine learning ribalta questo processo: si parte dai dati e dagli output noti, e l'algoritmo di machine learning apprende dai dati. Puoi quindi prendere quell'algoritmo addestrato, chiamato *modello di machine learning* o *modello*, e inserire nuovi dati per ottenere nuovi output.
+Il machine learning ribalta questo processo: si parte dai dati e dagli output noti e l'algoritmo di machine learning apprende dai dati. È quindi possibile prendere l'algoritmo addestrato, chiamato *modello di machine learning* o *modello*, e inserire nuovi dati per ottenere nuovi output.
 
-> 🎓 Il processo in cui un algoritmo di machine learning apprende dai dati è chiamato *addestramento*. Gli input e gli output noti sono chiamati *dati di addestramento*.
+> 🎓 Il processo attraverso cui un algoritmo di machine learning apprende dai dati si chiama *addestramento*. Gli input e gli output noti sono chiamati *dati di addestramento*.
 
-Ad esempio, potresti fornire a un modello milioni di immagini di banane acerbe come dati di input per l'addestramento, con l'output di addestramento impostato su `acerba`, e milioni di immagini di banane mature come dati di addestramento con l'output impostato su `matura`. L'algoritmo di ML creerà quindi un modello basato su questi dati. Successivamente, puoi fornire a questo modello una nuova immagine di una banana e il modello predirà se la nuova immagine rappresenta una banana matura o acerba.
+Per esempio, potresti fornire al modello milioni di immagini di banane acerbe come dati di input per l'addestramento, impostando l'output di addestramento su `unripe`, e milioni di immagini di banane mature come dati di addestramento, impostando l'output su `ripe`. L'algoritmo di ML creerà quindi un modello basato su questi dati. A questo punto, puoi fornire al modello una nuova immagine di una banana e il modello farà una previsione per stabilire se la banana nell'immagine è matura o acerba.
 
-> 🎓 I risultati dei modelli di ML sono chiamati *predizioni*
+> 🎓 I risultati dei modelli di ML sono chiamati *previsioni*
 
-![2 banane, una matura con una predizione del 99,7% matura, 0,3% acerba, e una acerba con una predizione dell'1,4% matura, 98,6% acerba](../../../../../translated_images/it/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
+![Due banane: una matura, con una previsione del 99,7% di probabilità che sia matura e dello 0,3% che sia acerba; una acerba, con una previsione dell'1,4% di probabilità che sia matura e del 98,6% che sia acerba](../../../../../translated_images/it/bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp)
 
-I modelli di ML non forniscono una risposta binaria, ma piuttosto probabilità. Ad esempio, un modello potrebbe ricevere un'immagine di una banana e predire `matura` al 99,7% e `acerba` allo 0,3%. Il tuo codice sceglierebbe quindi la predizione migliore e deciderebbe che la banana è matura.
+I modelli di ML non forniscono una risposta binaria, ma delle probabilità. Per esempio, a un modello potrebbe essere fornita un'immagine di una banana e il modello potrebbe prevedere che sia `ripe` al 99,7% e `unripe` allo 0,3%. Il tuo codice sceglierebbe quindi la previsione migliore e stabilirebbe che la banana è matura.
 
-Il modello di ML utilizzato per rilevare immagini come questa è chiamato *classificatore di immagini* - viene fornito con immagini etichettate e poi classifica nuove immagini basandosi su queste etichette.
+Il modello di ML usato per rilevare immagini come questa è chiamato *classificatore di immagini* : gli vengono fornite immagini etichettate e poi classifica le nuove immagini in base a queste etichette.
 
-> 💁 Questa è una semplificazione, e ci sono molti altri modi per addestrare modelli che non richiedono sempre output etichettati, come l'apprendimento non supervisionato. Se vuoi saperne di più sul ML, dai un'occhiata a [ML for beginners, un curriculum di 24 lezioni sul Machine Learning](https://aka.ms/ML-beginners).
+> 💁 Questa è una semplificazione eccessiva: esistono molti altri modi per addestrare i modelli che non richiedono sempre output etichettati, come l'apprendimento non supervisionato. Se vuoi saperne di più sul ML, dai un'occhiata a [ML for beginners, un corso sul machine learning composto da 24 lezioni](https://aka.ms/ML-beginners).
 
 ## Addestrare un classificatore di immagini
 
-Per addestrare con successo un classificatore di immagini, hai bisogno di milioni di immagini. Tuttavia, una volta che hai un classificatore di immagini addestrato su milioni o miliardi di immagini assortite, puoi riutilizzarlo e riaddestrarlo utilizzando un piccolo set di immagini ottenendo ottimi risultati, grazie a un processo chiamato *transfer learning*.
+Per addestrare correttamente un classificatore di immagini servono milioni di immagini. A quanto pare, una volta addestrato un classificatore di immagini su milioni o miliardi di immagini diverse, è possibile riutilizzarlo e addestrarlo nuovamente usando un piccolo insieme di immagini, ottenendo ottimi risultati grazie a un processo chiamato *apprendimento per trasferimento*.
 
-> 🎓 Il transfer learning è il processo di trasferire l'apprendimento da un modello di ML esistente a un nuovo modello basato su nuovi dati.
+> 🎓 L'apprendimento per trasferimento consiste nel trasferire l'apprendimento da un modello di ML esistente a un nuovo modello basato su nuovi dati.
 
-Una volta che un classificatore di immagini è stato addestrato su una vasta gamma di immagini, le sue componenti interne sono ottime nel riconoscere forme, colori e schemi. Il transfer learning consente al modello di utilizzare ciò che ha già appreso nel riconoscere parti di immagini e di applicarlo al riconoscimento di nuove immagini.
+Una volta addestrato su un'ampia varietà di immagini, un classificatore di immagini è molto efficace nel riconoscere forme, colori e motivi. L'apprendimento per trasferimento consente al modello di sfruttare ciò che ha già imparato a riconoscere nelle parti delle immagini e di usare queste conoscenze per riconoscere nuove immagini.
 
-![Una volta che puoi riconoscere le forme, possono essere messe in configurazioni diverse per creare una barca o un gatto](../../../../../translated_images/it/shapes-to-images.1a309f0ea88dd66f.webp)
+![Una volta riconosciute le forme, le si può disporre in configurazioni diverse per creare una barca o un gatto](../../../../../translated_images/it/shapes-to-images.1a309f0ea88dd66f.webp)
 
-Puoi pensare a questo come ai libri di forme per bambini, dove una volta che puoi riconoscere un semicerchio, un rettangolo e un triangolo, puoi riconoscere una barca a vela o un gatto a seconda della configurazione di queste forme. Il classificatore di immagini può riconoscere le forme, e il transfer learning gli insegna quale combinazione crea una barca o un gatto - o una banana matura.
+Puoi immaginare questo processo come un libro di forme per bambini: una volta imparato a riconoscere un semicerchio, un rettangolo e un triangolo, puoi riconoscere una barca a vela o un gatto, a seconda di come sono disposte queste forme. Il classificatore di immagini è in grado di riconoscere le forme e l'apprendimento per trasferimento gli insegna quali combinazioni formano una barca, un gatto o una banana matura.
 
-Esistono una vasta gamma di strumenti che possono aiutarti a fare questo, inclusi servizi basati sul cloud che possono aiutarti ad addestrare il tuo modello e utilizzarlo tramite API web.
+Esiste un'ampia gamma di strumenti che possono aiutarti, inclusi servizi basati sul cloud che consentono di addestrare il modello e poi usarlo tramite API Web.
 
-> 💁 L'addestramento di questi modelli richiede molta potenza di calcolo, solitamente tramite unità di elaborazione grafica (GPU). Lo stesso hardware specializzato che rende i giochi sulla tua Xbox incredibili può essere utilizzato per addestrare modelli di machine learning. Utilizzando il cloud, puoi noleggiare tempo su computer potenti con GPU per addestrare questi modelli, ottenendo accesso alla potenza di calcolo necessaria solo per il tempo necessario.
+> 💁 L'addestramento di questi modelli richiede molta potenza di calcolo, solitamente fornita da unità di elaborazione grafica, o GPU. Lo stesso hardware specializzato che fa apparire straordinari i giochi sulla tua Xbox può essere usato anche per addestrare modelli di machine learning. Usando il cloud, puoi noleggiare per il tempo necessario computer potenti dotati di GPU, ottenendo la potenza di calcolo di cui hai bisogno.
 
 ## Custom Vision
 
-Custom Vision è uno strumento basato sul cloud per l'addestramento di classificatori di immagini. Ti consente di addestrare un classificatore utilizzando solo un piccolo numero di immagini. Puoi caricare immagini tramite un portale web, un'API web o un SDK, assegnando a ogni immagine un *tag* che rappresenta la classificazione di quell'immagine. Successivamente, puoi addestrare il modello e testarlo per vedere quanto bene funziona. Una volta che sei soddisfatto del modello, puoi pubblicare versioni di esso che possono essere accessibili tramite un'API web o un SDK.
+Custom Vision è uno strumento basato sul cloud per addestrare classificatori di immagini. Consente di addestrare un classificatore usando solo un piccolo numero di immagini. Puoi caricare le immagini tramite un portale Web, un'API Web o un SDK e assegnare a ogni immagine un *tag* che ne indica la classificazione. Poi puoi addestrare il modello e testarne le prestazioni. Una volta soddisfatto del modello, puoi pubblicarne le versioni, che saranno accessibili tramite un'API Web o un SDK.
 
 ![Il logo di Azure Custom Vision](../../../../../translated_images/it/custom-vision-logo.d3d4e7c8a87ec9da.webp)
 
-> 💁 Puoi addestrare un modello Custom Vision con solo 5 immagini per classificazione, ma più immagini sono meglio. Puoi ottenere risultati migliori con almeno 30 immagini.
+> 💁 Puoi addestrare un modello di Custom Vision con appena 5 immagini per classificazione, ma averne di più è meglio. Puoi ottenere risultati migliori con almeno 30 immagini.
 
-Custom Vision fa parte di una gamma di strumenti AI di Microsoft chiamati Cognitive Services. Questi sono strumenti AI che possono essere utilizzati senza alcun addestramento o con una piccola quantità di addestramento. Includono riconoscimento e traduzione vocale, comprensione del linguaggio e analisi delle immagini. Sono disponibili con un livello gratuito come servizi in Azure.
+Custom Vision fa parte di una serie di strumenti di IA di Microsoft chiamata Cognitive Services. Questi strumenti di IA possono essere usati senza alcun addestramento o con una quantità ridotta di addestramento. Includono il riconoscimento e la traduzione del parlato, la comprensione del linguaggio e l'analisi delle immagini. Sono disponibili come servizi in Azure anche con un piano gratuito.
 
-> 💁 Il livello gratuito è più che sufficiente per creare un modello, addestrarlo e utilizzarlo per il lavoro di sviluppo. Puoi leggere i limiti del livello gratuito sulla [pagina Limiti e quote di Custom Vision nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
+> 💁 Il piano gratuito è più che sufficiente per creare un modello, addestrarlo e poi usarlo per lo sviluppo. Puoi consultare i limiti del piano gratuito nella [pagina Limiti e quote di Custom Vision nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/limits-and-quotas?WT.mc_id=academic-17441-jabenn).
 
-### Compito - creare una risorsa di servizi cognitivi
+### Attività: creare una risorsa di Servizi cognitivi
 
-Per utilizzare Custom Vision, devi prima creare due risorse di servizi cognitivi in Azure utilizzando l'Azure CLI, una per l'addestramento di Custom Vision e una per la predizione di Custom Vision.
+Per usare Custom Vision, devi prima creare due risorse di Servizi cognitivi in Azure usando l'interfaccia della riga di comando di Azure (Azure CLI): una per l'addestramento di Custom Vision e una per le relative previsioni.
 
-1. Crea un gruppo di risorse per questo progetto chiamato `fruit-quality-detector`.
+1. Crea un gruppo di risorse per questo progetto chiamato `fruit-quality-detector`
 
-1. Usa il seguente comando per creare una risorsa gratuita di Custom Vision per l'addestramento:
+1. Usa il comando seguente per creare una risorsa gratuita per l'addestramento di Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-training \
@@ -115,13 +115,13 @@ Per utilizzare Custom Vision, devi prima creare due risorse di servizi cognitivi
                                         --location <location>
     ```
 
-    Sostituisci `<location>` con la posizione che hai utilizzato quando hai creato il gruppo di risorse.
+    Sostituisci `<location>` con l'area geografica usata per creare il gruppo di risorse.
 
-    Questo creerà una risorsa di Custom Vision per l'addestramento nel tuo gruppo di risorse. Si chiamerà `fruit-quality-detector-training` e utilizzerà lo sku `F0`, che è il livello gratuito. L'opzione `--yes` significa che accetti i termini e le condizioni dei servizi cognitivi.
+    This will create a Custom Vision training resource in your Resource Group. It will be called `fruit-quality-detector-training` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-> 💁 Usa lo sku `S0` se hai già un account gratuito che utilizza uno qualsiasi dei servizi cognitivi.
+> 💁 Usa `S0` sku se hai già un account gratuito per uno qualsiasi dei Servizi cognitivi.
 
-1. Usa il seguente comando per creare una risorsa gratuita di Custom Vision per la predizione:
+1. Usa il comando seguente per creare una risorsa gratuita per le previsioni di Custom Vision:
 
     ```sh
     az cognitiveservices account create --name fruit-quality-detector-prediction \
@@ -132,102 +132,108 @@ Per utilizzare Custom Vision, devi prima creare due risorse di servizi cognitivi
                                         --location <location>
     ```
 
-    Sostituisci `<location>` con la posizione che hai utilizzato quando hai creato il gruppo di risorse.
+    Sostituisci `<location>` con l'area geografica usata per creare il gruppo di risorse.
 
-    Questo creerà una risorsa di Custom Vision per la predizione nel tuo gruppo di risorse. Si chiamerà `fruit-quality-detector-prediction` e utilizzerà lo sku `F0`, che è il livello gratuito. L'opzione `--yes` significa che accetti i termini e le condizioni dei servizi cognitivi.
+    This will create a Custom Vision prediction resource in your Resource Group. It will be called `fruit-quality-detector-prediction` and use the `F0` sku, which is the free tier. The `--yes` option means you agree to the terms and conditions of the cognitive services.
 
-### Compito - creare un progetto di classificatore di immagini
+### Attività: creare un progetto di classificazione delle immagini
 
-1. Avvia il portale Custom Vision su [CustomVision.ai](https://customvision.ai) e accedi con l'account Microsoft che hai utilizzato per il tuo account Azure.
+1. Apri il portale di Custom Vision all'indirizzo [CustomVision.ai](https://customvision.ai)e accedi con l'account Microsoft che hai usato per il tuo account Azure.
 
-1. Segui la [sezione "creare un nuovo progetto" del quickstart per costruire un classificatore nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) per creare un nuovo progetto Custom Vision. L'interfaccia utente potrebbe cambiare e questi documenti sono sempre la risorsa più aggiornata.
+1. Segui la sezione [Creare un nuovo progetto della guida introduttiva alla creazione di un classificatore nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#create-a-new-project) per creare un nuovo progetto di Custom Vision. L'interfaccia utente potrebbe cambiare; questa documentazione è sempre il riferimento più aggiornato.
 
-    Chiama il tuo progetto `fruit-quality-detector`.
+    Chiama il progetto `fruit-quality-detector`.
 
-    Quando crei il tuo progetto, assicurati di utilizzare la risorsa `fruit-quality-detector-training` che hai creato in precedenza. Usa un tipo di progetto *Classification*, un tipo di classificazione *Multiclass* e il dominio *Food*.
+    Quando crei il progetto, assicurati di usare la `fruit-quality-detector-training` risorsa che hai creato in precedenza. Scegli un *Classificazione* come tipo di progetto, *Multiclasse* come tipo di classificazione e *Alimenti* come dominio.
 
-    ![Le impostazioni per il progetto Custom Vision con il nome impostato su fruit-quality-detector, nessuna descrizione, la risorsa impostata su fruit-quality-detector-training, il tipo di progetto impostato su classification, il tipo di classificazione impostato su multi class e il dominio impostato su food](../../../../../translated_images/it/custom-vision-create-project.cf46325b92d8b131.webp)
+    ![Le impostazioni del progetto di Custom Vision: nome fruit-quality-detector, nessuna descrizione, risorsa fruit-quality-detector-training, tipo di progetto classificazione, tipo di classificazione multiclasse e dominio alimenti](../../../../../translated_images/it/custom-vision-create-project.cf46325b92d8b131.webp)
 
-✅ Prenditi del tempo per esplorare l'interfaccia utente di Custom Vision per il tuo classificatore di immagini.
+✅ Dedica un po' di tempo a esplorare l'interfaccia utente di Custom Vision per il tuo classificatore di immagini.
 
-### Compito - addestrare il tuo progetto di classificatore di immagini
+### Attività: addestrare il progetto di classificazione delle immagini
 
-Per addestrare un classificatore di immagini, avrai bisogno di più immagini di frutta, sia di buona che di cattiva qualità, da etichettare come buona e cattiva, ad esempio una banana matura e una troppo matura.
-💁 Questi classificatori possono classificare immagini di qualsiasi cosa, quindi se non hai frutta di qualità diversa a portata di mano, puoi usare due tipi diversi di frutta, oppure gatti e cani!
-Idealmente, ogni immagine dovrebbe mostrare solo il frutto, con uno sfondo coerente o una varietà di sfondi. Assicurati che non ci sia nulla nello sfondo che sia specifico per distinguere frutti maturi da quelli acerbi.
+Per addestrare un classificatore di immagini, avrai bisogno di più immagini di frutta, sia di buona che di cattiva qualità, da etichettare come buone o cattive, per esempio una banana matura e una troppo matura.
 
-> 💁 È importante non avere sfondi specifici o elementi che non siano correlati all'oggetto classificato per ogni etichetta, altrimenti il classificatore potrebbe basarsi solo sullo sfondo. C'è stato un classificatore per il cancro della pelle che è stato addestrato su nei normali e cancerosi, e quelli cancerosi avevano tutti righelli accanto per misurarne la dimensione. Si è scoperto che il classificatore era quasi al 100% accurato nell'identificare i righelli nelle immagini, non i nei cancerosi.
+> 💁 Questi classificatori possono classificare immagini di qualsiasi cosa, quindi se non hai a disposizione frutta di qualità diversa, puoi usare due tipi di frutta diversi, oppure gatti e cani!
 
-I classificatori di immagini funzionano a risoluzioni molto basse. Ad esempio, Custom Vision può utilizzare immagini di addestramento e previsione fino a 10240x10240, ma addestra ed esegue il modello su immagini a 227x227. Le immagini più grandi vengono ridotte a questa dimensione, quindi assicurati che l'oggetto che stai classificando occupi una parte significativa dell'immagine, altrimenti potrebbe risultare troppo piccolo nell'immagine ridotta utilizzata dal classificatore.
+Idealmente, ogni immagine dovrebbe mostrare solo il frutto, con uno sfondo uniforme oppure con una grande varietà di sfondi. Assicurati che sullo sfondo non ci sia nulla che sia specifico della frutta matura o acerba.
 
-1. Raccogli immagini per il tuo classificatore. Avrai bisogno di almeno 5 immagini per ogni etichetta per addestrare il classificatore, ma più sono, meglio è. Avrai anche bisogno di alcune immagini aggiuntive per testare il classificatore. Queste immagini dovrebbero essere tutte diverse immagini dello stesso oggetto. Ad esempio:
+> 💁 È importante evitare sfondi specifici o elementi specifici non correlati a ciò che viene classificato da ciascun tag; altrimenti, il classificatore potrebbe basare la classificazione solo sullo sfondo. Un classificatore per il cancro della pelle era stato addestrato su nei normali e cancerosi, ma in tutte le immagini dei nei cancerosi era presente un righello per misurarne le dimensioni. È emerso che il classificatore era accurato quasi al 100% nell'identificare i righelli nelle immagini, non i nei cancerosi.
 
-    * Utilizzando 2 banane mature, scatta alcune foto di ciascuna da diverse angolazioni, facendo almeno 7 foto (5 per l'addestramento, 2 per il test), ma idealmente di più.
+I classificatori di immagini funzionano a risoluzioni molto basse. Ad esempio, Custom Vision può acquisire immagini di training e di previsione fino a 10240x10240, ma addestra ed esegue il modello su immagini di 227x227. Le immagini più grandi vengono ridotte a queste dimensioni, quindi assicurati che l'oggetto da classificare occupi una porzione significativa dell'immagine; altrimenti potrebbe risultare troppo piccolo nell'immagine ridotta usata dal classificatore.
+
+1. Raccogli immagini per il tuo classificatore. Per addestrarlo ti serviranno almeno 5 immagini per ogni etichetta, ma più immagini ci sono, meglio è. Ti serviranno anche alcune immagini aggiuntive per testare il classificatore. Le immagini dovrebbero essere tutte diverse e raffigurare lo stesso oggetto. Ad esempio:
+
+    * Usando 2 banane mature, scatta alcune foto di ciascuna da angolazioni diverse, scattandone almeno 7 (5 per il training, 2 per il test), ma idealmente anche di più.
 
         ![Foto di 2 banane diverse](../../../../../translated_images/it/banana-training-images.530eb203346d73bc.webp)
 
-    * Ripeti lo stesso processo utilizzando 2 banane acerbe.
+    * Ripeti lo stesso procedimento usando 2 banane acerbe
 
-    Dovresti avere almeno 10 immagini di addestramento, con almeno 5 mature e 5 acerbe, e 4 immagini di test, 2 mature e 2 acerbe. Le tue immagini dovrebbero essere in formato png o jpeg, di dimensioni inferiori a 6MB. Se le crei con un iPhone, ad esempio, potrebbero essere immagini HEIC ad alta risoluzione, quindi dovranno essere convertite e possibilmente ridotte. Più immagini hai, meglio è, e dovresti avere un numero simile di frutti maturi e acerbi.
+    Dovresti avere almeno 10 immagini di training, di cui almeno 5 mature e 5 acerbe, e 4 immagini di test: 2 mature e 2 acerbe. Le immagini dovrebbero essere in formato png o jpeg e avere una dimensione inferiore a 6 MB. Se, ad esempio, le crei con un iPhone, potrebbero essere immagini HEIC ad alta risoluzione, quindi dovrai convertirle ed eventualmente ridimensionarle. Più immagini ci sono, meglio è; dovresti avere un numero simile di immagini di banane mature e acerbe.
 
-    Se non hai sia frutti maturi che acerbi, puoi utilizzare frutti diversi o qualsiasi altro oggetto disponibile. Puoi anche trovare alcune immagini di esempio nella cartella [images](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) di banane mature e acerbe che puoi utilizzare.
+    Se non hai frutta sia matura che acerba, puoi usare frutti diversi oppure due oggetti qualsiasi che hai a disposizione. Puoi anche trovare alcune immagini di esempio nella [cartella delle immagini](../../../../../4-manufacturing/lessons/1-train-fruit-detector/images) di banane mature e acerbe che puoi usare.
 
-1. Segui la [sezione carica e etichetta immagini del quickstart per creare un classificatore nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) per caricare le tue immagini di addestramento. Etichetta i frutti maturi come `ripe` e quelli acerbi come `unripe`.
+1. Segui la sezione [Caricare e contrassegnare le immagini della guida introduttiva alla creazione di un classificatore nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) per caricare le immagini di training. Contrassegna la frutta matura come `ripe`, e quella acerba come `unripe`.
 
-    ![Le finestre di dialogo di caricamento che mostrano il caricamento di immagini di banane mature e acerbe](../../../../../translated_images/it/image-upload-bananas.0751639f3815e0ec.webp)
+    ![Le finestre di dialogo di caricamento mostrano il caricamento delle foto di banane mature e acerbe](../../../../../translated_images/it/image-upload-bananas.0751639f3815e0ec.webp)
 
-1. Segui la [sezione addestra il classificatore del quickstart per creare un classificatore nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) per addestrare il classificatore di immagini sulle immagini caricate.
+1. Segui la sezione [Addestrare il classificatore della guida introduttiva alla creazione di un classificatore nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#train-the-classifier) per addestrare il classificatore di immagini con le immagini caricate.
 
-    Ti verrà data una scelta sul tipo di addestramento. Seleziona **Quick Training**.
+    Ti verrà chiesto di scegliere il tipo di training. Seleziona **Training rapido**.
 
-Il classificatore inizierà l'addestramento. Ci vorranno alcuni minuti per completare l'addestramento.
+Il classificatore verrà quindi addestrato. Il completamento del training richiederà alcuni minuti.
 
-> 🍌 Se decidi di mangiare il tuo frutto mentre il classificatore si sta addestrando, assicurati di avere abbastanza immagini per il test prima!
+> 🍌 Se decidi di mangiare la frutta mentre il classificatore è in fase di training, assicurati prima di avere abbastanza immagini per il test!
 
-## Testa il tuo classificatore di immagini
+## Testare il classificatore di immagini
 
-Una volta che il tuo classificatore è stato addestrato, puoi testarlo fornendogli una nuova immagine da classificare.
+Una volta addestrato il classificatore, puoi testarlo fornendogli una nuova immagine da classificare.
 
-### Compito - testa il tuo classificatore di immagini
+### Attività: testa il tuo classificatore di immagini
 
-1. Segui la [documentazione per testare il tuo modello nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) per testare il tuo classificatore di immagini. Usa le immagini di test che hai creato in precedenza, non quelle utilizzate per l'addestramento.
+1. Segui la documentazione [Testare il modello nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#test-your-model) per testare il classificatore di immagini. Usa le immagini di test che hai creato prima, non quelle usate per il training.
 
-    ![Una banana acerba prevista come acerba con una probabilità del 98,9%, matura con una probabilità dell'1,1%](../../../../../translated_images/it/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
+    ![Una banana acerba classificata come acerba con una probabilità del 98,9% e come matura con una probabilità dell'1,1%](../../../../../translated_images/it/banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp)
 
 1. Prova tutte le immagini di test a tua disposizione e osserva le probabilità.
 
-## Riaddestra il tuo classificatore di immagini
+## Addestrare di nuovo il classificatore di immagini
 
-Quando testi il tuo classificatore, potrebbe non fornire i risultati che ti aspetti. I classificatori di immagini utilizzano l'apprendimento automatico per fare previsioni su ciò che è presente in un'immagine, basandosi su probabilità che determinate caratteristiche di un'immagine corrispondano a una particolare etichetta. Non comprende cosa c'è nell'immagine - non sa cosa sia una banana né capisce cosa rende una banana una banana invece di una barca. Puoi migliorare il tuo classificatore riaddestrandolo con immagini che ha classificato in modo errato.
+Quando testi il classificatore, i risultati potrebbero non essere quelli che ti aspetti. I classificatori di immagini usano l'apprendimento automatico per fare previsioni sul contenuto di un'immagine, basandosi sulla probabilità che determinate caratteristiche dell'immagine corrispondano a una specifica etichetta. Non capiscono cosa c'è nell'immagine: non sanno cos'è una banana né cosa la distingue da una barca. Puoi migliorare il classificatore addestrandolo di nuovo con le immagini che classifica in modo errato.
 
-Ogni volta che fai una previsione utilizzando l'opzione di test rapido, l'immagine e i risultati vengono memorizzati. Puoi utilizzare queste immagini per riaddestrare il tuo modello.
+Ogni volta che fai una previsione usando l'opzione di test rapido, l'immagine e i risultati vengono salvati. Puoi usare queste immagini per addestrare di nuovo il modello.
 
-### Compito - riaddestra il tuo classificatore di immagini
+### Attività: addestra di nuovo il classificatore di immagini
 
-1. Segui la [documentazione per utilizzare l'immagine prevista per l'addestramento nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) per riaddestrare il tuo modello, utilizzando l'etichetta corretta per ogni immagine.
+1. Segui la documentazione [Usare l'immagine prevista per il training nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/test-your-model?WT.mc_id=academic-17441-jabenn#use-the-predicted-image-for-training) per addestrare di nuovo il modello, usando l'etichetta corretta per ogni immagine.
 
-1. Una volta che il tuo modello è stato riaddestrato, testalo su nuove immagini.
+1. Dopo aver addestrato di nuovo il modello, testalo con nuove immagini.
 
 ---
 
 ## 🚀 Sfida
 
-Cosa pensi che accadrebbe se utilizzassi un'immagine di una fragola con un modello addestrato sulle banane, o un'immagine di una banana gonfiabile, o una persona in un costume da banana, o persino un personaggio giallo dei cartoni animati come qualcuno dei Simpson?
+Cosa pensi che succederebbe se usassi l'immagine di una fragola con un modello addestrato sulle banane, oppure l'immagine di una banana gonfiabile, di una persona in costume da banana o persino di un personaggio dei cartoni animati giallo, come uno dei Simpson?
 
-Prova e osserva le previsioni. Puoi trovare immagini da provare utilizzando [Bing Image search](https://www.bing.com/images/trending).
+Prova e osserva quali previsioni vengono fatte. Puoi trovare immagini da provare usando [Ricerca immagini Bing](https://www.bing.com/images/trending).
 
 ## Quiz post-lezione
 
 [Quiz post-lezione](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/30)
 
-## Revisione e studio autonomo
+## Ripasso e studio autonomo
 
-* Quando hai addestrato il tuo classificatore, avrai visto valori per *Precision*, *Recall* e *AP* che valutano il modello creato. Leggi cosa significano questi valori utilizzando [la sezione valuta il classificatore del quickstart per creare un classificatore nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
-* Leggi come migliorare il tuo classificatore dalla [guida per migliorare il tuo modello Custom Vision nei documenti Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
+* Quando hai addestrato il classificatore, avrai visto i valori di *Precisione*, *Richiamo*, e *AP* che valutano il modello creato. Approfondisci il significato di questi valori consultando [la sezione Valutare il classificatore della guida introduttiva alla creazione di un classificatore nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-build-a-classifier?WT.mc_id=academic-17441-jabenn#evaluate-the-classifier)
+* Approfondisci come migliorare il classificatore consultando [Come migliorare il modello Custom Vision nella documentazione Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/getting-started-improving-your-classifier?WT.mc_id=academic-17441-jabenn)
 
 ## Compito
 
-[Addestra il tuo classificatore per frutta e verdura multiple](assignment.md)
+[Addestra il classificatore per riconoscere più tipi di frutta e verdura](assignment.md)
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

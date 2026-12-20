@@ -1,56 +1,56 @@
-# Tunnista läheisyys - Raspberry Pi
+# Tunnista läheisyys – Raspberry Pi
 
-Tässä osassa oppituntia lisäät läheisyyssensorin Raspberry Pi:hin ja luet etäisyyden siitä.
+Tässä oppitunnin osassa lisäät Raspberry Pi -laitteeseesi läheisyysanturin ja luet siitä etäisyystietoja.
 
 ## Laitteisto
 
-Raspberry Pi tarvitsee läheisyyssensorin.
+Raspberry Pi tarvitsee läheisyysanturin.
 
-Käytettävä sensori on [Grove Time of Flight -etäisyyssensori](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Tämä sensori käyttää lasermittaustekniikkaa etäisyyden havaitsemiseen. Sensorin mittausalue on 10mm - 2000mm (1cm - 2m), ja se raportoi arvot tällä alueella melko tarkasti. Etäisyydet yli 1000mm raportoidaan arvolla 8109mm.
+Käytät [Groven lentoajan etäisyysanturia](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Anturi käyttää laseretäisyysmittausmoduulia etäisyyden tunnistamiseen. Anturin toimintaetäisyys on 10–2000 mm (1 cm – 2 m), ja se ilmoittaa etäisyydet tällä alueella melko tarkasti. Yli 1000 mm:n etäisyydet ilmoitetaan arvona 8109 mm.
 
-Laseretäisyysmittari sijaitsee sensorin takapuolella, vastakkaisella puolella Grove-liitintä.
+Laseretäisyysmittari sijaitsee anturin takapuolella, vastakkaisella puolella kuin Grove-liitäntä.
 
-Tämä on I²C-sensori.
+Tämä on I<sup>2</sup>C-anturi.
 
-### Yhdistä Time of Flight -sensori
+### Liitä lentoajan anturi
 
-Grove Time of Flight -sensori voidaan liittää Raspberry Pi:hin.
+Groven lentoajan anturin voi liittää Raspberry Pi -laitteeseen.
 
-#### Tehtävä - yhdistä Time of Flight -sensori
+#### Tehtävä – liitä lentoajan anturi
 
-Yhdistä Time of Flight -sensori.
+Liitä lentoajan anturi.
 
-![Grove Time of Flight -sensori](../../../../../translated_images/fi/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Groven lentoajan etäisyysanturi](../../../../../translated_images/fi/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Työnnä Grove-kaapelin toinen pää Time of Flight -sensorin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää lentoajan anturin liitäntään. Kaapeli sopii siihen vain yhdellä tavalla.
 
-1. Kun Raspberry Pi on sammutettu, yhdistä Grove-kaapelin toinen pää yhteen I²C-liittimistä, jotka on merkitty **I²C** Grove Base -hatissa, joka on kiinnitetty Pi:hin. Nämä liittimet sijaitsevat alarivissä, vastakkaisessa päässä GPIO-pinneistä ja kamerakaapelin liittimen vieressä.
+1. Kun Raspberry Pi:n virta on katkaistu, liitä Grove-kaapelin toinen pää johonkin I<sup>2</sup>C-liitännöistä, joissa on merkintä **I<sup>2</sup>C** Pi-laitteeseen kiinnitetyssä Grove Base -hatussa. Liitännät ovat alimmalla rivillä, GPI-nastoista vastakkaisessa päässä ja kamerakaapelin liitännän vieressä.
 
-![Grove Time of Flight -sensori yhdistettynä I²C-liittimeen](../../../../../translated_images/fi/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![Groven lentoajan etäisyysanturi liitettynä I²C-liitäntään](../../../../../translated_images/fi/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Ohjelmoi Time of Flight -sensori
+## Ohjelmoi lentoajan anturi
 
-Raspberry Pi voidaan nyt ohjelmoida käyttämään liitettyä Time of Flight -sensoria.
+Raspberry Pi voidaan nyt ohjelmoida käyttämään siihen liitettyä lentoajan anturia.
 
-### Tehtävä - ohjelmoi Time of Flight -sensori
+### Tehtävä – ohjelmoi lentoajan anturi
 
 Ohjelmoi laite.
 
 1. Käynnistä Pi ja odota, että se käynnistyy.
 
-1. Avaa `fruit-quality-detector`-koodi VS Codessa joko suoraan Pi:llä tai yhdistä Remote SSH -laajennuksen kautta.
+1. Avaa `fruit-quality-detector` koodi VS Codessa joko suoraan Pi-laitteella tai muodostamalla yhteys Remote SSH -laajennuksen avulla.
 
-1. Asenna rpi-vl53l0x Pip-paketti, Python-paketti, joka kommunikoi VL53L0X Time of Flight -etäisyyssensorin kanssa. Asenna se käyttämällä tätä pip-komentoa:
+1. Asenna rpi-vl53l0x Pip -paketti. Tämä Python-paketti toimii VL53L0X-lentoajan etäisyysanturin kanssa. Asenna se tällä pip-komennolla
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Luo uusi tiedosto tähän projektiin nimeltä `distance-sensor.py`.
+1. Luo tähän projektiin uusi tiedosto nimeltä `distance-sensor.py`.
 
-    > 💁 Helppo tapa simuloida useita IoT-laitteita on tehdä jokainen eri Python-tiedostossa ja ajaa ne samanaikaisesti.
+    > 💁 Helppo tapa simuloida useita IoT-laitteita on tehdä kullekin oma Python-tiedosto ja suorittaa ne sitten samanaikaisesti.
 
-1. Lisää seuraava koodi tähän tiedostoon:
+1. Lisää tähän tiedostoon seuraava koodi:
 
     ```python
     import time
@@ -59,18 +59,18 @@ Ohjelmoi laite.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Tämä tuo käyttöön Grove I²C-väyläkirjaston ja sensorikirjaston, joka on rakennettu Grove Time of Flight -sensorin ydinlaitteistolle.
+    Tämä tuo käyttöön Groven I<sup>2</sup>C-väyläkirjaston sekä Grove-lentoajan etäisyysanturin varsinaiselle anturilaitteistolle tarkoitetun anturikirjaston.
 
-1. Tämän alle lisää seuraava koodi sensorin käyttämiseksi:
+1. Lisää tämän alle seuraava koodi anturin käyttämistä varten:
 
     ```python
     distance_sensor = VL53L0X(bus = Bus().bus)
     distance_sensor.begin()    
     ```
 
-    Tämä koodi määrittää etäisyyssensorin käyttämällä Grove I²C-väylää ja käynnistää sensorin.
+    Tämä koodi määrittää etäisyysanturin Groven I<sup>2</sup>C-väylän avulla ja käynnistää sitten anturin.
 
-1. Lopuksi lisää ääretön silmukka etäisyyksien lukemiseen:
+1. Lisää lopuksi päättymätön silmukka, joka lukee etäisyyksiä:
 
     ```python
     while True:
@@ -79,13 +79,13 @@ Ohjelmoi laite.
         time.sleep(1)
     ```
 
-    Tämä koodi odottaa, että sensorista on saatavilla arvo, ja tulostaa sen konsoliin.
+    Tämä koodi odottaa, että anturilta on luettavissa arvo, ja tulostaa sen sitten konsoliin.
 
-1. Aja tämä koodi.
+1. Suorita tämä koodi.
 
-    > 💁 Muista, että tämä tiedosto on nimeltään `distance-sensor.py`! Varmista, että ajat sen Pythonilla, et `app.py`:llä.
+    > 💁 Älä unohda, että tämän tiedoston nimi on `distance-sensor.py`! Suorita tämä Pythonilla, älä `app.py`.
 
-1. Näet etäisyysmittaukset konsolissa. Aseta esineitä sensorin lähelle ja näet etäisyysmittauksen:
+1. Konsolissa näkyy etäisyysmittauksia. Aseta esineitä anturin lähelle, niin näet etäisyysmittauksen:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Ohjelmoi laite.
     Distance = 151 mm
     ```
 
-    Etäisyysmittari sijaitsee sensorin takapuolella, joten varmista, että käytät oikeaa puolta etäisyyden mittaamiseen.
+    Etäisyysmittari sijaitsee anturin takapuolella, joten varmista, että käytät mittaamiseen oikeaa puolta.
 
-    ![Etäisyysmittari Time of Flight -sensorin takapuolella osoittaa banaania](../../../../../translated_images/fi/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/fi/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Löydät tämän koodin [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) -kansiosta.
+> Tämä koodi löytyy hakemistosta [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) .
 
-😀 Läheisyyssensorin ohjelmointi onnistui!
+😀 Läheisyysanturiohjelmasi toimii onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

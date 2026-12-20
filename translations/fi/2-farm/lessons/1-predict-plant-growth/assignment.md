@@ -1,22 +1,22 @@
-# Visualisoi GDD-dataa Jupyter Notebookilla
+# Visualisoi GDD-dataa Jupyter Notebookin avulla
 
 ## Ohjeet
 
-Tässä osiossa keräsit GDD-dataa IoT-sensorin avulla. Hyvän GDD-datan saamiseksi sinun tulee kerätä dataa useamman päivän ajalta. Lämpötiladatan visualisointiin ja GDD:n laskemiseen voit käyttää työkaluja, kuten [Jupyter Notebooks](https://jupyter.org), datan analysointiin.
+Tässä oppitunnissa keräsit GDD-dataa IoT-anturilla. Hyvän GDD-datan saamiseksi sinun on kerättävä dataa usean päivän ajan. Lämpötiladatan visualisointiin ja GDD:n laskemiseen voit käyttää esimerkiksi työkaluja, kuten [Jupyter Notebooks](https://jupyter.org) datan analysointiin.
 
-Aloita keräämällä dataa muutaman päivän ajalta. Sinun tulee varmistaa, että palvelinkoodisi on käynnissä koko sen ajan, kun IoT-laitteesi on käynnissä. Tämä onnistuu esimerkiksi säätämällä virranhallinta-asetuksia tai käyttämällä [tällaista Python-skriptiä, joka pitää järjestelmän aktiivisena](https://github.com/jaqsparow/keep-system-active).
+Aloita keräämällä dataa muutaman päivän ajan. Varmista, että palvelinkoodisi toimii koko ajan, kun IoT-laitteesi on käynnissä. Voit tehdä tämän joko muuttamalla virranhallinta-asetuksia tai suorittamalla esimerkiksi [tämän Python-komentosarjan, joka pitää järjestelmän aktiivisena](https://github.com/jaqsparow/keep-system-active).
 
-Kun sinulla on lämpötiladataa, voit käyttää tämän repositorion Jupyter Notebookia sen visualisointiin ja GDD:n laskemiseen. Jupyter Notebookit yhdistävät koodia ja ohjeita *soluiksi* kutsutuissa lohkoissa, usein Python-koodia. Voit lukea ohjeet ja ajaa koodilohkot yksi kerrallaan. Voit myös muokata koodia. Tässä notebookissa voit esimerkiksi muokata peruslämpötilaa, jota käytetään GDD:n laskemiseen kasvillesi.
+Kun sinulla on lämpötiladataa, voit visualisoida sen ja laskea GDD:n tämän repositorion Jupyter Notebookin avulla. Jupyter Notebookeissa yhdistyvät koodi ja ohjeet lohkoissa, joita kutsutaan *soluiksi*, ja jotka sisältävät usein Python-koodia. Voit lukea ohjeet ja suorittaa sitten kunkin koodilohkon yksi kerrallaan. Voit myös muokata koodia. Tässä muistikirjassa voit esimerkiksi muuttaa kasvisi GDD:n laskemiseen käytettävää peruslämpötilaa.
 
 1. Luo kansio nimeltä `gdd-calculation`
 
-1. Lataa [gdd.ipynb](./code-notebook/gdd.ipynb) -tiedosto ja kopioi se `gdd-calculation`-kansioon.
+1. Lataa [gdd.ipynb](./code-notebook/gdd.ipynb) -tiedosto ja kopioi se `gdd-calculation` kansioon.
 
-1. Kopioi MQTT-palvelimen luoma `temperature.csv` -tiedosto
+1. Kopioi `temperature.csv` MQTT-palvelimen luoma tiedosto
 
-1. Luo uusi Python-virtuaaliympäristö `gdd-calculation`-kansioon.
+1. Luo uusi Python-virtuaaliympäristö `gdd-calculation` kansioon.
 
-1. Asenna pip-paketteja Jupyter Notebookeja varten sekä kirjastot datan hallintaan ja visualisointiin:
+1. Asenna Jupyter Notebookeihin tarvittavia pip-paketteja sekä datan hallintaan ja piirtämiseen tarvittavat kirjastot:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Kun sinulla on lämpötiladataa, voit käyttää tämän repositorion Jupyter No
     pip install jupyter
     ```
 
-1. Aja notebook Jupyterissa:
+1. Suorita muistikirja Jupyterissa:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter käynnistyy ja avaa notebookin selaimessasi. Käy läpi notebookin ohjeet visualisoidaksesi mitatut lämpötilat ja laskeaksesi kasvukauden astepäivät (GDD).
+    Jupyter käynnistyy ja avaa muistikirjan selaimessasi. Visualisoi mitatut lämpötilat ja laske kasvukauden tehoisa lämpösumma noudattamalla muistikirjan ohjeita.
 
-    ![Jupyter Notebook](../../../../../translated_images/fi/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/fi/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Datan kerääminen | Kerää vähintään 2 päivän täydet datat | Kerää vähintään 1 päivän täydet datat | Kerää jonkin verran dataa |
-| GDD:n laskeminen | Ajaa notebookin onnistuneesti ja laskee GDD:n | Ajaa notebookin onnistuneesti | Ei pysty ajamaan notebookia |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Datan kerääminen | Kerää vähintään kahden kokonaisen päivän data | Kerää vähintään yhden kokonaisen päivän data | Kerää jonkin verran dataa |
+| GDD:n laskeminen | Suorita muistikirja onnistuneesti ja laske GDD | Suorita muistikirja onnistuneesti | Muistikirjan suorittaminen ei onnistu |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

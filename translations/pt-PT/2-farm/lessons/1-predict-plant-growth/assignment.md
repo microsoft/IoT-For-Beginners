@@ -1,22 +1,22 @@
-# Visualizar dados de GDD usando um Jupyter Notebook
+# Visualizar dados de GDD utilizando um Jupyter Notebook
 
 ## Instruções
 
-Nesta lição, recolheste dados de GDD utilizando um sensor IoT. Para obter bons dados de GDD, é necessário recolher dados durante vários dias. Para ajudar a visualizar os dados de temperatura e calcular o GDD, podes usar ferramentas como [Jupyter Notebooks](https://jupyter.org) para analisar os dados.
+Nesta lição, recolheu dados de GDD utilizando um sensor IoT. Para obter bons dados de GDD, é necessário recolher dados durante vários dias. Para ajudar a visualizar os dados de temperatura e calcular o GDD, pode utilizar ferramentas como [Jupyter Notebooks](https://jupyter.org) para analisar os dados.
 
-Começa por recolher dados durante alguns dias. Terás de garantir que o código do teu servidor está a funcionar durante todo o tempo em que o dispositivo IoT estiver ativo, ajustando as definições de gestão de energia ou executando algo como [este script Python para manter o sistema ativo](https://github.com/jaqsparow/keep-system-active).
+Comece por recolher dados durante alguns dias. Terá de garantir que o código do servidor está sempre em execução enquanto o dispositivo IoT estiver a funcionar, ajustando as definições de gestão de energia ou executando algo como [este script Python para manter o sistema ativo](https://github.com/jaqsparow/keep-system-active).
 
-Depois de teres os dados de temperatura, podes usar o Jupyter Notebook neste repositório para visualizá-los e calcular o GDD. Os Jupyter Notebooks misturam código e instruções em blocos chamados *células*, frequentemente com código em Python. Podes ler as instruções e executar cada bloco de código, um de cada vez. Também podes editar o código. Neste notebook, por exemplo, podes editar a temperatura base usada para calcular o GDD para a tua planta.
+Depois de ter dados de temperatura, pode utilizar o Jupyter Notebook deste repositório para os visualizar e calcular o GDD. Os notebooks Jupyter combinam código e instruções em blocos chamados *células*, que muitas vezes contêm código Python. Pode ler as instruções e, em seguida, executar cada bloco de código, um de cada vez. Também pode editar o código. Neste notebook, por exemplo, pode editar a temperatura base utilizada para calcular o GDD da sua planta.
 
-1. Cria uma pasta chamada `gdd-calculation`
+1. Crie uma pasta chamada `gdd-calculation`
 
-1. Faz o download do ficheiro [gdd.ipynb](../../../../../2-farm/lessons/1-predict-plant-growth/code-notebook/gdd.ipynb) e copia-o para a pasta `gdd-calculation`.
+1. Transfira o ficheiro [gdd.ipynb](./code-notebook/gdd.ipynb) e copie-o para a `gdd-calculation` pasta.
 
-1. Copia o ficheiro `temperature.csv` criado pelo servidor MQTT.
+1. Copie o ficheiro `temperature.csv` criado pelo servidor MQTT
 
-1. Cria um novo ambiente virtual Python na pasta `gdd-calculation`.
+1. Crie um novo ambiente virtual Python em `gdd-calculation` pasta.
 
-1. Instala alguns pacotes pip para Jupyter Notebooks, juntamente com bibliotecas necessárias para gerir e visualizar os dados:
+1. Instale alguns pacotes pip para os notebooks Jupyter, juntamente com as bibliotecas necessárias para gerir e representar graficamente os dados:
 
     ```sh
     pip install --upgrade pip
@@ -25,22 +25,26 @@ Depois de teres os dados de temperatura, podes usar o Jupyter Notebook neste rep
     pip install jupyter
     ```
 
-1. Executa o notebook no Jupyter:
+1. Execute o notebook no Jupyter:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    O Jupyter será iniciado e abrirá o notebook no teu navegador. Segue as instruções no notebook para visualizar as temperaturas medidas e calcular os graus-dia de crescimento.
+    O Jupyter será iniciado e abrirá o notebook no seu navegador. Siga as instruções do notebook para visualizar as temperaturas medidas e calcular os graus-dia de crescimento.
 
-    ![O Jupyter Notebook](../../../../../translated_images/pt-PT/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/pt-PT/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Rubrica
+## Grelha de avaliação
 
-| Critério | Exemplar | Adequado | Necessita de Melhorias |
-| -------- | --------- | -------- | ---------------------- |
-| Recolher dados | Recolher pelo menos 2 dias completos de dados | Recolher pelo menos 1 dia completo de dados | Recolher alguns dados |
-| Calcular GDD | Executar o notebook com sucesso e calcular o GDD | Executar o notebook com sucesso | Não conseguir executar o notebook |
+| Critérios | Exemplar | Adequado | A melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Recolha de dados | Recolher pelo menos 2 dias completos de dados | Recolher pelo menos 1 dia completo de dados | Recolher alguns dados |
+| Calcular o GDD | Executar o notebook com êxito e calcular o GDD | Executar o notebook com êxito | Não conseguir executar o notebook |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
-# एक छवि को वर्गीकृत करें - Wio Terminal
+# किसी छवि का वर्गीकरण करें - Wio Terminal
 
-इस पाठ के इस भाग में, आप कैमरे द्वारा कैप्चर की गई छवि को Custom Vision सेवा पर भेजेंगे ताकि इसे वर्गीकृत किया जा सके।
+इस पाठ के भाग में, आप कैमरे से ली गई छवि को वर्गीकृत करने के लिए Custom Vision सेवा को भेजेंगे।
 
-## एक छवि को वर्गीकृत करें
+## किसी छवि का वर्गीकरण करें
 
-Custom Vision सेवा में एक REST API है जिसे आप Wio Terminal से छवियों को वर्गीकृत करने के लिए कॉल कर सकते हैं। यह REST API एक HTTPS कनेक्शन के माध्यम से एक्सेस की जाती है - जो एक सुरक्षित HTTP कनेक्शन है।
+Custom Vision सेवा में एक REST API है, जिसे आप Wio Terminal से छवियों का वर्गीकरण करने के लिए कॉल कर सकते हैं। इस REST API को HTTPS कनेक्शन के ज़रिए एक्सेस किया जाता है - यह एक सुरक्षित HTTP कनेक्शन है।
 
-जब HTTPS एंडपॉइंट्स के साथ इंटरैक्ट करते हैं, तो क्लाइंट कोड को उस सर्वर से सार्वजनिक कुंजी प्रमाणपत्र (public key certificate) का अनुरोध करना होता है, जिसे एक्सेस किया जा रहा है, और इसका उपयोग ट्रैफिक को एन्क्रिप्ट करने के लिए करना होता है। आपका वेब ब्राउज़र यह स्वचालित रूप से करता है, लेकिन माइक्रोकंट्रोलर्स ऐसा नहीं करते। आपको यह प्रमाणपत्र मैन्युअल रूप से प्राप्त करना होगा और इसे REST API के साथ एक सुरक्षित कनेक्शन बनाने के लिए उपयोग करना होगा। ये प्रमाणपत्र बदलते नहीं हैं, इसलिए एक बार जब आपके पास प्रमाणपत्र हो, तो इसे आपके एप्लिकेशन में हार्ड कोड किया जा सकता है।
+HTTPS एंडपॉइंट के साथ काम करते समय, क्लाइंट कोड को एक्सेस किए जा रहे सर्वर से सार्वजनिक कुंजी प्रमाणपत्र माँगना होता है और भेजे जाने वाले ट्रैफ़िक को एन्क्रिप्ट करने के लिए उसका उपयोग करना होता है। आपका वेब ब्राउज़र यह काम अपने-आप करता है, लेकिन माइक्रोकंट्रोलर ऐसा नहीं करते। आपको यह प्रमाणपत्र मैन्युअल रूप से माँगना होगा और REST API से सुरक्षित कनेक्शन बनाने के लिए इसका उपयोग करना होगा। ये प्रमाणपत्र बदलते नहीं हैं, इसलिए एक बार प्रमाणपत्र प्राप्त हो जाने पर, इसे आपके एप्लिकेशन में हार्ड-कोड किया जा सकता है।
 
-ये प्रमाणपत्र सार्वजनिक कुंजियों को रखते हैं और इन्हें सुरक्षित रखने की आवश्यकता नहीं होती। आप इन्हें अपने सोर्स कोड में उपयोग कर सकते हैं और GitHub जैसे सार्वजनिक स्थानों पर साझा कर सकते हैं।
+इन प्रमाणपत्रों में सार्वजनिक कुंजियाँ होती हैं, जिन्हें सुरक्षित रखने की आवश्यकता नहीं होती। आप इन्हें अपने स्रोत कोड में उपयोग कर सकते हैं और GitHub जैसी जगहों पर सार्वजनिक रूप से साझा कर सकते हैं।
 
-### कार्य - एक SSL क्लाइंट सेट करें
+### कार्य - SSL क्लाइंट सेट अप करें
 
-1. यदि `fruit-quality-detector` ऐप प्रोजेक्ट पहले से खुला नहीं है, तो इसे खोलें।
+1. खोलें `fruit-quality-detector` प्रोजेक्ट, यदि वह पहले से खुला नहीं है।
 
-1. `config.h` हेडर फाइल खोलें, और निम्नलिखित जोड़ें:
+1. खोलें `config.h` हेडर फ़ाइल और निम्नलिखित जोड़ें:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Custom Vision सेवा में एक REST API है जिसे आप 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    यह *Microsoft Azure DigiCert Global Root G2 प्रमाणपत्र* है - यह उन प्रमाणपत्रों में से एक है जो कई Azure सेवाओं द्वारा वैश्विक स्तर पर उपयोग किए जाते हैं।
+    यह है *Microsoft Azure DigiCert Global Root G2 प्रमाणपत्र* - यह दुनिया भर में Azure की कई सेवाओं द्वारा उपयोग किए जाने वाले प्रमाणपत्रों में से एक है।
 
-    > 💁 यह देखने के लिए कि यह उपयोग करने के लिए सही प्रमाणपत्र है, macOS या Linux पर निम्नलिखित कमांड चलाएं। यदि आप Windows का उपयोग कर रहे हैं, तो आप इस कमांड को [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) का उपयोग करके चला सकते हैं:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > आउटपुट DigiCert Global Root G2 प्रमाणपत्र को सूचीबद्ध करेगा।
+    > आउटपुट में DigiCert Global Root G2 प्रमाणपत्र सूचीबद्ध होगा।
 
-1. `main.cpp` खोलें और निम्नलिखित include निर्देश जोड़ें:
+1. खोलें `main.cpp` और निम्नलिखित include निर्देश जोड़ें:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. include निर्देशों के नीचे, `WifiClientSecure` का एक उदाहरण घोषित करें:
+1. include निर्देशों के नीचे, इसका एक इंस्टेंस घोषित करें `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    यह क्लास HTTPS के माध्यम से वेब एंडपॉइंट्स के साथ संवाद करने के लिए कोड रखती है।
+    इस क्लास में HTTPS के ज़रिए वेब एंडपॉइंट के साथ संचार करने का कोड शामिल है।
 
-1. `connectWiFi` मेथड में, WiFiClientSecure को DigiCert Global Root G2 प्रमाणपत्र का उपयोग करने के लिए सेट करें:
+1. विधि में `connectWiFi` WiFiClientSecure को DigiCert Global Root G2 प्रमाणपत्र का उपयोग करने के लिए सेट करें:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### कार्य - एक छवि को वर्गीकृत करें
+### कार्य - किसी छवि का वर्गीकरण करें
 
-1. `platformio.ini` फाइल में `lib_deps` सूची में निम्नलिखित को एक अतिरिक्त लाइन के रूप में जोड़ें:
+1. निम्नलिखित को अतिरिक्त पंक्ति के रूप में जोड़ें `lib_deps` सूची में `platformio.ini` फ़ाइल:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    यह [ArduinoJson](https://arduinojson.org), एक Arduino JSON लाइब्रेरी को आयात करता है, और इसे REST API से JSON प्रतिक्रिया को डिकोड करने के लिए उपयोग किया जाएगा।
+    यह आयात करता है [ArduinoJson](https://arduinojson.org), एक Arduino JSON लाइब्रेरी, जिसका उपयोग REST API से मिले JSON प्रतिसाद को डिकोड करने के लिए किया जाएगा।
 
-1. `config.h` में, Custom Vision सेवा से prediction URL और Key के लिए constants जोड़ें:
+1. में `config.h`Custom Vision सेवा से प्रेडिक्शन URL और कुंजी के लिए कॉन्स्टेंट जोड़ें:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` को Custom Vision से प्राप्त prediction URL से बदलें। `<PREDICTION_KEY>` को prediction key से बदलें।
+    को इसके स्थान पर रखें `<PREDICTION_URL>` Custom Vision से मिले प्रेडिक्शन URL से बदलें। को इसके स्थान पर रखें `<PREDICTION_KEY>` प्रेडिक्शन कुंजी से।
 
-1. `main.cpp` में, ArduinoJson लाइब्रेरी के लिए एक include निर्देश जोड़ें:
+1. में `main.cpp`ArduinoJson लाइब्रेरी के लिए include निर्देश जोड़ें:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` में, `buttonPressed` फंक्शन के ऊपर निम्नलिखित फंक्शन जोड़ें:
+1. निम्नलिखित फ़ंक्शन इसमें जोड़ें `main.cpp`, इसके ऊपर `buttonPressed` फ़ंक्शन।
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Custom Vision सेवा में एक REST API है जिसे आप 
     }
     ```
 
-    यह कोड `HTTPClient` को डिक्लेयर करके शुरू होता है - एक क्लास जिसमें REST APIs के साथ इंटरैक्ट करने के लिए मेथड्स होते हैं। फिर यह क्लाइंट को Azure सार्वजनिक कुंजी के साथ सेट किए गए `WiFiClientSecure` उदाहरण का उपयोग करके prediction URL से कनेक्ट करता है।
+    यह कोड सबसे पहले एक घोषित करता है `HTTPClient` - यह एक क्लास है जिसमें REST API के साथ काम करने के तरीके शामिल हैं। इसके बाद यह क्लाइंट को प्रेडिक्शन URL से जोड़ता है, जिसका उपयोग करके `WiFiClientSecure` इंस्टेंस सेट किया गया था, जिसमें Azure की सार्वजनिक कुंजी है।
 
-    कनेक्ट होने के बाद, यह हेडर्स भेजता है - REST API के खिलाफ किए जाने वाले आगामी अनुरोध के बारे में जानकारी। `Content-Type` हेडर इंगित करता है कि API कॉल कच्चे बाइनरी डेटा भेजेगा, और `Prediction-Key` हेडर Custom Vision prediction key को पास करता है।
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    इसके बाद, HTTP क्लाइंट पर एक POST अनुरोध किया जाता है, जिसमें एक बाइट ऐरे अपलोड किया जाता है। इसमें कैमरे से कैप्चर की गई JPEG छवि होगी जब इस फंक्शन को कॉल किया जाएगा।
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST अनुरोध डेटा भेजने और प्रतिक्रिया प्राप्त करने के लिए होते हैं। अन्य अनुरोध प्रकार जैसे GET अनुरोध डेटा प्राप्त करने के लिए उपयोग किए जाते हैं। आपका वेब ब्राउज़र वेब पेज लोड करने के लिए GET अनुरोधों का उपयोग करता है।
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST अनुरोध एक प्रतिक्रिया स्थिति कोड लौटाता है। ये पूर्व-परिभाषित मान होते हैं, जिसमें 200 का अर्थ है **OK** - POST अनुरोध सफल रहा।
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 आप सभी प्रतिक्रिया स्थिति कोड [विकिपीडिया पर HTTP स्थिति कोड की सूची](https://wikipedia.org/wiki/List_of_HTTP_status_codes) पेज पर देख सकते हैं।
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    यदि 200 लौटाया जाता है, तो परिणाम HTTP क्लाइंट से पढ़ा जाता है। यह REST API से एक JSON दस्तावेज़ के रूप में भविष्यवाणी के परिणामों के साथ एक टेक्स्ट प्रतिक्रिया है। JSON निम्नलिखित प्रारूप में है:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Custom Vision सेवा में एक REST API है जिसे आप 
     }
     ```
 
-    यहां महत्वपूर्ण हिस्सा `predictions` ऐरे है। इसमें भविष्यवाणियां होती हैं, प्रत्येक टैग के लिए एक प्रविष्टि होती है जिसमें टैग का नाम और संभावना होती है। लौटाई गई संभावनाएं 0-1 के फ्लोटिंग पॉइंट नंबर होती हैं, जहां 0 का अर्थ है 0% संभावना और 1 का अर्थ है 100% संभावना।
+    यहाँ महत्वपूर्ण हिस्सा है `predictions` ऐरे। इसमें प्रेडिक्शन होते हैं; हर टैग के लिए एक प्रविष्टि होती है, जिसमें टैग का नाम और उसकी संभावना शामिल होती है। लौटाई गई संभावनाएँ 0-1 तक की फ़्लोटिंग-पॉइंट संख्याएँ होती हैं, जहाँ 0 का अर्थ है कि टैग से मेल खाने की संभावना 0% है और 1 का अर्थ है कि संभावना 100% है।
 
-    > 💁 छवि वर्गीकरणकर्ता उन सभी टैग्स के लिए प्रतिशत लौटाएंगे जिनका उपयोग किया गया है। प्रत्येक टैग में यह संभावना होगी कि छवि उस टैग से मेल खाती है।
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    इस JSON को डिकोड किया जाता है, और प्रत्येक टैग के लिए संभावनाओं को सीरियल मॉनिटर पर भेजा जाता है।
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` फंक्शन में, या तो SD कार्ड पर सेव करने वाले कोड को `classifyImage` कॉल से बदलें, या इसे छवि लिखने के बाद जोड़ें, लेकिन **बफर को हटाने से पहले**:
+1. में `buttonPressed` फ़ंक्शन में, या तो SD कार्ड में सेव करने वाले कोड को इसके कॉल से बदलें `classifyImage`, या छवि लिखे जाने के बाद इसे जोड़ें, लेकिन **इससे पहले कि** बफ़र हटाया जाए:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 यदि आप SD कार्ड पर सेव करने वाले कोड को बदलते हैं, तो आप अपने कोड को साफ कर सकते हैं और `setupSDCard` और `saveToSDCard` फंक्शन्स को हटा सकते हैं।
+    > 💁 यदि आप SD कार्ड में सेव करने वाले कोड को बदलते हैं, तो आप `setupSDCard` और `saveToSDCard` फ़ंक्शनों को हटाकर अपना कोड साफ़-सुथरा कर सकते हैं।
 
-1. अपना कोड अपलोड करें और चलाएं। कैमरे को किसी फल की ओर इंगित करें और C बटन दबाएं। आप सीरियल मॉनिटर में आउटपुट देखेंगे:
+1. अपना कोड अपलोड करें और चलाएँ। कैमरे को किसी फल की ओर करें और C बटन दबाएँ। आपको सीरियल मॉनिटर में आउटपुट दिखाई देगा:
 
     ```output
     Connecting to WiFi..
@@ -206,13 +206,17 @@ Custom Vision सेवा में एक REST API है जिसे आप 
     unripe: 43.16%
     ```
 
-    आप वह छवि देख पाएंगे जो ली गई थी, और ये मान Custom Vision के **Predictions** टैब में देख पाएंगे।
+    आप ली गई छवि और ये मान Custom Vision के **Predictions** टैब में देख पाएँगे।
 
-    ![Custom Vision में एक केला, 56.8% पर पका हुआ और 43.1% पर कच्चा भविष्यवाणी की गई](../../../../../translated_images/hi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/hi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 आप इस कोड को [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फोल्डर में पा सकते हैं।
+> 💁 यह कोड आपको यहाँ मिलेगा [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फ़ोल्डर।
 
-😀 आपका फल गुणवत्ता वर्गीकरण प्रोग्राम सफल रहा!
+😀 आपके फल की गुणवत्ता का वर्गीकरण करने वाला प्रोग्राम सफल रहा!!
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयासरत हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को आधिकारिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

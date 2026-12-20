@@ -1,163 +1,165 @@
-# Провера квалитета воћа помоћу IoT уређаја
+# Provera kvaliteta voća pomoću IoT uređaja
 
-![Преглед лекције у облику скице](../../../../../translated_images/sr/lesson-16.215daf18b00631fb.webp)
+![Ilustrovani pregled ove lekcije](../../../../../translated_images/sr/lesson-16.215daf18b00631fb.webp)
 
-> Скица коју је направила [Нитија Нарасимхан](https://github.com/nitya). Кликните на слику за већу верзију.
+> Ilustracija: [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku da biste je videli u većoj veličini.
 
-## Квиз пре предавања
+## Kviz pre predavanja
 
-[Квиз пре предавања](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Kviz pre predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
-## Увод
+## Uvod
 
-У претходној лекцији сте научили о класификаторима слика и како их обучити да препознају добро и лоше воће. Да бисте користили овај класификатор слика у IoT апликацији, потребно је да будете у могућности да снимите слику помоћу неке врсте камере и пошаљете ту слику у облак ради класификације.
+U prethodnoj lekciji naučili ste o klasifikatorima slika i o tome kako da ih obučite da prepoznaju dobro i loše voće. Da biste koristili ovaj klasifikator slika u IoT aplikaciji, morate da snimite sliku nekom vrstom kamere i pošaljete je u oblak radi klasifikacije.
 
-У овој лекцији ћете научити о сензорима камера и како их користити са IoT уређајем за снимање слика. Такође ћете научити како да позовете класификатор слика са свог IoT уређаја.
+U ovoj lekciji ćete učiti o senzorima kamere i o tome kako da ih koristite sa IoT uređajem za snimanje slike. Naučićete i kako da pozovete klasifikator slika sa svog IoT uređaja.
 
-У овој лекцији ћемо обрадити:
+U ovoj lekciji obradićemo:
 
-* [Сензори камера](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Снимање слике помоћу IoT уређаја](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Објављивање класификатора слика](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Класификација слика са IoT уређаја](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Унапређење модела](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Senzori kamere](#camera-sensors)
+* [Snimanje slike pomoću IoT uređaja](#capture-an-image-using-an-iot-device)
+* [Objavljivanje klasifikatora slika](#publish-your-image-classifier)
+* [Klasifikovanje slika sa IoT uređaja](#classify-images-from-your-iot-device)
+* [Poboljšavanje modela](#Improve-the-model)
 
-## Сензори камера
+## Senzori kamere
 
-Сензори камера, како и само име каже, су камере које можете повезати са својим IoT уређајем. Они могу снимати статичне слике или стримовати видео. Неки враћају необрађене податке о слици, док други компресују податке у датотеке као што су JPEG или PNG. Камере које раде са IoT уређајима обично су мање и нижег квалитета него што сте можда навикли, али постоје и камере високе резолуције које могу парирати врхунским телефонима. Можете набавити различите заменљиве објективе, поставке са више камера, инфрацрвене термалне камере или UV камере.
+Senzori kamere su, kao što im naziv govori, kamere koje možete da povežete sa IoT uređajem. Mogu da snimaju fotografije ili video-zapis. Neki vraćaju neobrađene podatke slike, dok drugi komprimuju podatke u datoteku slike, kao što su JPEG ili PNG. Kamere koje rade sa IoT uređajima obično su mnogo manje i imaju nižu rezoluciju od onih na koje ste možda navikli, ali dostupne su i kamere visoke rezolucije koje mogu da pariraju najboljim telefonima. Postoje različiti izmenljivi objektivi, višekamerne postavke, infracrvene termalne kamere i UV kamere.
 
-![Светлост са сцене пролази кроз објектив и фокусира се на CMOS сензор](../../../../../translated_images/sr/cmos-sensor.75f9cd74decb1371.webp)
+![Svetlost iz prizora prolazi kroz objektiv i fokusira se na CMOS senzor](../../../../../translated_images/sr/cmos-sensor.75f9cd74decb1371.webp)
 
-Већина сензора камера користи сензоре слике где је сваки пиксел фотодиода. Објектив фокусира слику на сензор слике, а хиљаде или милиони фотодиода детектују светлост која пада на њих и бележе то као податке о пикселима.
+Većina senzora kamere koristi senzore slike kod kojih je svaki piksel fotodioda. Objektiv fokusira sliku na senzor slike, a hiljade ili milioni fotodioda detektuju svetlost koja pada na svaku od njih i beleže je kao podatke o pikselima.
 
-> 💁 Објективи обрћу слике, а сензор камере их затим враћа у исправан положај. Исто се дешава и у вашим очима - оно што видите детектује се наопако на задњем делу ока, а ваш мозак то исправља.
+> 💁 Objektivi obrću slike, a senzor kamere zatim ih preokreće nazad u ispravan položaj. Tako je i sa vašim očima — ono što vidite detektuje se naopako na zadnjem delu oka, a mozak to ispravlja.
 
-> 🎓 Сензор слике је познат као сензор активних пиксела (APS), а најпопуларнији тип APS је комплементарни метал-оксид полупроводнички сензор, или CMOS. Можда сте чули термин CMOS сензор који се користи за сензоре камера.
+> 🎓 Senzor slike poznat je kao senzor sa aktivnim pikselima (APS), a najpopularnija vrsta APS-a je senzor sa komplementarnim metal-oksidnim poluprovodnikom, odnosno CMOS. Možda ste čuli da se izraz CMOS senzor koristi za senzore kamera.
 
-Сензори камера су дигитални сензори који шаљу податке о слици у дигиталном облику, обично уз помоћ библиотеке која омогућава комуникацију. Камере се повезују користећи протоколе као што је SPI како би омогућиле слање великих количина података - слике су знатно веће од појединачних бројева са сензора као што је сензор температуре.
+Senzori kamere su digitalni senzori koji šalju podatke o slici u digitalnom obliku, obično uz pomoć biblioteke koja omogućava komunikaciju. Kamere se povezuju protokolima kao što je SPI, koji im omogućavaju slanje velike količine podataka — slike su znatno veće od pojedinačnih vrednosti sa senzora, kao što je senzor temperature.
 
-✅ Која су ограничења у вези са величином слике код IoT уређаја? Размислите о ограничењима, посебно код хардвера микроконтролера.
+✅ Koja ograničenja u pogledu veličine slike postoje kod IoT uređaja? Razmislite naročito o ograničenjima hardvera mikrokontrolera.
 
-## Снимање слике помоћу IoT уређаја
+## Snimanje slike pomoću IoT uređaja
 
-Можете користити свој IoT уређај за снимање слике која ће бити класификована.
+Možete da koristite IoT uređaj za snimanje slike koju ćete klasifikovati.
 
-### Задатак - снимање слике помоћу IoT уређаја
+### Zadatak — snimite sliku pomoću IoT uređaja
 
-Пратите одговарајући водич за снимање слике помоћу свог IoT уређаја:
+Pratite odgovarajuće uputstvo za snimanje slike pomoću IoT uređaja:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Рачунар са једном плочом - Raspberry Pi](pi-camera.md)
-* [Рачунар са једном плочом - Виртуелни уређај](virtual-device-camera.md)
+* [Arduino — Wio Terminal](wio-terminal-camera.md)
+* [Jednopl računarski uređaj — Raspberry Pi](pi-camera.md)
+* [Jednopl računarski uređaj — virtuelni uređaj](virtual-device-camera.md)
 
-## Објављивање класификатора слика
+## Objavljivanje klasifikatora slika
 
-Класификатор слика сте обучили у претходној лекцији. Пре него што га можете користити са својим IoT уређајем, потребно је да објавите модел.
+U prethodnoj lekciji obučili ste klasifikator slika. Pre nego što budete mogli da ga koristite sa IoT uređaja, morate da objavite model.
 
-### Итерације модела
+### Iteracije modela
 
-Када сте обучавали свој модел у претходној лекцији, можда сте приметили да картица **Performance** приказује итерације са стране. Када сте први пут обучили модел, видели сте *Iteration 1* током обуке. Када сте унапредили модел користећи слике за предвиђање, видели сте *Iteration 2* током обуке.
+Kada se vaš model obučavao u prethodnoj lekciji, možda ste primetili da **Performanse** kartica sa strane prikazuje iteracije. Kada ste prvi put obučili model, videćete *Iteracija 1* u obuci. Kada ste poboljšali model pomoću slika za predviđanje, videćete *Iteracija 2* u obuci.
 
-Сваки пут када обучите модел, добијате нову итерацију. Ово је начин да пратите различите верзије вашег модела обучене на различитим скуповима података. Када радите **Quick Test**, постоји падајући мени који можете користити за избор итерације, тако да можете упоредити резултате из више итерација.
+Svaki put kada obučite model, dobijate novu iteraciju. Tako možete da pratite različite verzije modela obučenog na različitim skupovima podataka. Kada izvršite **Brzi test**, možete da izaberete iteraciju sa padajuće liste i uporedite rezultate više iteracija.
 
-Када будете задовољни са итерацијом, можете је објавити како би била доступна за коришћење из спољашњих апликација. На овај начин можете имати објављену верзију коју користе ваши уређаји, а затим радити на новој верзији кроз више итерација и објавити је када будете задовољни.
+Kada budete zadovoljni nekom iteracijom, možete da je objavite kako bi bila dostupna za korišćenje u spoljnim aplikacijama. Tako možete da imate objavljenu verziju koju koriste vaši uređaji, a zatim da radite na novoj verziji kroz više iteracija i objavite je kada budete zadovoljni njome.
 
-### Задатак - објављивање итерације
+### Zadatak — objavite iteraciju
 
-Итерације се објављују из портала Custom Vision.
+Iteracije se objavljuju na portalu Custom Vision.
 
-1. Покрените портал Custom Vision на [CustomVision.ai](https://customvision.ai) и пријавите се ако већ нисте. Затим отворите свој пројекат `fruit-quality-detector`.
+1. Otvorite portal Custom Vision na adresi [CustomVision.ai](https://customvision.ai) i prijavite se ako već niste prijavljeni. Zatim otvorite svoj `fruit-quality-detector` projekat.
 
-1. Изаберите картицу **Performance** из опција на врху.
+1. Izaberite karticu **Performanse** među opcijama na vrhu
 
-1. Изаберите најновију итерацију са листе *Iterations* са стране.
+1. Sa bočne strane, na listi *Iteracije* izaberite najnoviju iteraciju
 
-1. Кликните на дугме **Publish** за итерацију.
+1. Izaberite dugme **Objavi** za tu iteraciju
 
-    ![Дугме за објављивање](../../../../../translated_images/sr/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Dugme za objavljivanje](../../../../../translated_images/sr/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. У дијалогу *Publish Model*, подесите *Prediction resource* на ресурс `fruit-quality-detector-prediction` који сте креирали у претходној лекцији. Оставите име као `Iteration2` и кликните на дугме **Publish**.
+1. U dijalogu *Objavi model* podesite *resurs za predviđanje* na `fruit-quality-detector-prediction` resurs koji ste napravili u prethodnoj lekciji. Ostavite naziv nepromenjen `Iteration2`, a zatim izaberite dugme **Objavi** .
 
-1. Када се објави, кликните на дугме **Prediction URL**. Ово ће приказати детаље о Prediction API-ју, који ће вам бити потребни за позивање модела са вашег IoT уређаја. Доњи део је означен са *If you have an image file*, и то су детаљи који су вам потребни. Копирајте URL који је приказан, који ће изгледати отприлике овако:
+1. Kada objavite model, izaberite dugme **URL adresa za predviđanje** . Prikazaće se detalji API-ja za predviđanje, koji su vam potrebni da biste pozvali model sa IoT uređaja. Donji odeljak nosi naziv *Ako imate datoteku slike*, i to su detalji koji su vam potrebni. Sačuvajte prikazanu URL adresu, koja će izgledati otprilike ovako:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Где ће `<location>` бити локација коју сте користили приликом креирања ресурса Custom Vision, а `<id>` ће бити дугачак ID састављен од слова и бројева.
+    Gde `<location>` će biti lokacija koju ste koristili prilikom pravljenja Custom Vision resursa, a `<id>` će biti dugačak ID sastavljen od slova i brojeva.
 
-    Такође копирајте вредност *Prediction-Key*. Ово је сигурносни кључ који морате проследити када позивате модел. Само апликације које проследе овај кључ могу користити модел, све друге апликације ће бити одбијене.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Дијалог Prediction API који приказује URL и кључ](../../../../../translated_images/sr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sr/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Када се објави нова итерација, она ће имати другачије име. Како мислите да бисте променили итерацију коју IoT уређај користи?
+✅ Kada se objavi nova iteracija, imaće drugačije ime. Kako biste, po vašem mišljenju, promenili iteraciju koju koristi IoT uređaj?
 
-## Класификација слика са IoT уређаја
+## Klasifikovanje slika sa IoT uređaja
 
-Сада можете користити ове детаље за повезивање како бисте позвали класификатор слика са свог IoT уређаја.
+Sada možete da koristite ove podatke za povezivanje i da pozovete klasifikator slika sa svog IoT uređaja.
 
-### Задатак - класификација слика са IoT уређаја
+### Zadatak — klasifikujte slike sa IoT uređaja
 
-Пратите одговарајући водич за класификацију слика помоћу свог IoT уређаја:
+Pratite odgovarajuće uputstvo za klasifikovanje slika pomoću IoT uređaja:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Рачунар са једном плочом - Raspberry Pi/Виртуелни IoT уређај](single-board-computer-classify-image.md)
+* [Arduino — Wio Terminal](wio-terminal-classify-image.md)
+* [Jednoplочни рачунар — Raspberry Pi/Virtuelni IoT uređaj](single-board-computer-classify-image.md)
 
-## Унапређење модела
+## Poboljšavanje modela
 
-Можда ћете приметити да резултати које добијате када користите камеру повезану са вашим IoT уређајем не одговарају вашим очекивањима. Предвиђања нису увек тачна као када користите слике отпремљене са вашег рачунара. Ово је зато што је модел обучен на различитим подацима од оних који се користе за предвиђања.
+Možda ćete primetiti da se rezultati dobijeni kamerom povezanom sa IoT uređajem ne podudaraju sa očekivanjima. Predviđanja nisu uvek tako precizna kao kada otpremite slike sa računara. To je zato što je model obučen na podacima koji se razlikuju od onih koji se koriste za predviđanja.
 
-Да бисте добили најбоље резултате за класификатор слика, желите да обучите модел са сликама које су што сличније сликама које се користе за предвиђања. Ако сте, на пример, користили камеру телефона за снимање слика за обуку, квалитет слике, оштрина и боја ће бити другачији од камере повезане са IoT уређајем.
+Da biste postigli najbolje rezultate klasifikatora slika, obučite model slikama koje su što sličnije slikama koje će se koristiti za predviđanja. Na primer, ako ste za obuku snimali slike kamerom telefona, kvalitet, oštrina i boje slike razlikovaće se od onih sa kamere povezane sa IoT uređajem.
 
-![2 слике банане, једна ниске резолуције са лошим осветљењем са IoT уређаја, и једна високе резолуције са добрим осветљењем са телефона](../../../../../translated_images/sr/banana-picture-compare.174df164dc326a42.webp)
+![Dve slike banana: jedna niske rezolucije i loše osvetljena, snimljena IoT uređajem, i jedna visoke rezolucije i dobro osvetljena, snimljena telefonom](../../../../../translated_images/sr/banana-picture-compare.174df164dc326a42.webp)
 
-На слици изнад, слика банане са леве стране је снимљена помоћу Raspberry Pi камере, док је слика са десне стране снимљена исте банане на истој локацији помоћу iPhone-а. Приметна је разлика у квалитету - слика са iPhone-а је оштрија, са светлијим бојама и већим контрастом.
+Na slici iznad, banana sa leve strane snimljena je kamerom Raspberry Pi, a ona sa desne strane snimljena je iPhone-om, na istom mestu i u isto vreme. Razlika u kvalitetu je primetna — slika sa iPhone-a je oštrija, sa svetlijim bojama i većim kontrastom.
 
-✅ Шта још може узроковати да слике снимљене вашим IoT уређајем имају нетачна предвиђања? Размислите о окружењу у којем се IoT уређај може користити, који фактори могу утицати на снимљену слику?
+✅ Šta bi još moglo da uzrokuje netačna predviđanja na slikama snimljenim IoT uređajem? Razmislite o okruženju u kom bi se IoT uređaj mogao koristiti i o faktorima koji mogu da utiču na snimljenu sliku.
 
-Да бисте унапредили модел, можете га поново обучити користећи слике снимљене са IoT уређаја.
+Da biste poboljšali model, možete ponovo da ga obučite pomoću slika snimljenih IoT uređajem.
 
-### Задатак - унапређење модела
+### Zadatak — poboljšajte model
 
-1. Класификујте више слика зрелог и незрелог воћа помоћу свог IoT уређаја.
+1. Pomoću IoT uređaja klasifikujte više slika zrelog i nezrelog voća.
 
-1. У порталу Custom Vision, поново обучите модел користећи слике на картици *Predictions*.
+1. Na portalu Custom Vision ponovo obučite model pomoću slika na kartici *Predviđanja* .
 
-    > ⚠️ Можете се подсетити [упутстава за поновну обуку класификатора из лекције 1 ако је потребно](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Ako je potrebno, pogledajte [uputstva za ponovno obučavanje klasifikatora iz 1. lekcije](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Ако ваше слике изгледају веома другачије од оригиналних које су коришћене за обуку, можете обрисати све оригиналне слике тако што ћете их изабрати на картици *Training Images* и кликнути на дугме **Delete**. Да бисте изабрали слику, померите курсор преко ње и појавиће се квачице, изаберите ту квачицу да бисте изабрали или поништили избор слике.
+1. Ako se vaše slike veoma razlikuju od originalnih slika korišćenih za obuku, možete da izbrišete sve originalne slike tako što ćete ih izabrati na kartici *Slike za obuku* i izabrati dugme **Izbriši** . Da biste izabrali sliku, postavite pokazivač preko nje; pojaviće se kvačica. Izaberite kvačicu da biste označili ili opozvali izbor slike.
 
-1. Обучите нову итерацију модела и објавите је користећи горе наведене кораке.
+1. Obučite novu iteraciju modela i objavite je pomoću prethodno navedenih koraka.
 
-1. Ажурирајте URL крајње тачке у свом коду и поново покрените апликацију.
+1. Ažurirajte URL krajnje tačke u svom kodu i ponovo pokрените aplikaciju.
 
-1. Понављајте ове кораке док не будете задовољни резултатима предвиђања.
-
----
-
-## 🚀 Изазов
-
-Колико резолуција слике или осветљење утичу на предвиђање?
-
-Покушајте да промените резолуцију слика у коду свог уређаја и видите да ли то утиче на квалитет слика. Такође покушајте да промените осветљење.
-
-Ако бисте креирали производни уређај за продају фармама или фабрикама, како бисте осигурали да увек даје конзистентне резултате?
-
-## Квиз након предавања
-
-[Квиз након предавања](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
-
-## Преглед и самостално учење
-
-Свој модел Custom Vision сте обучили користећи портал. Ово зависи од доступности слика - а у стварном свету можда нећете моћи да добијете податке за обуку који одговарају ономе што камера на вашем уређају снима. Ово можете заобићи тако што ћете обучавати директно са свог уређаја користећи API за обуку, како бисте обучили модел користећи слике снимљене са вашег IoT уређаја.
-
-* Прочитајте више о API-ју за обуку у [брзом старту за коришћење Custom Vision SDK](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
-
-## Задатак
-
-[Одговорите на резултате класификације](assignment.md)
+1. Ponavljajte ove korake dok ne budete zadovoljni rezultatima predviđanja.
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да превод буде тачан, молимо вас да имате у виду да аутоматизовани преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+## 🚀 Izazov
+
+Koliko rezolucija slike ili osvetljenje utiču na predviđanje?
+
+Pokušajte da promenite rezoluciju slika u kodu uređaja i proverite da li to utiče na njihov kvalitet. Pokušajte i da promenite osvetljenje.
+
+Ako biste pravili uređaj za proizvodnju koji biste prodavali farmama ili fabrikama, kako biste obezbedili da uvek daje dosledne rezultate?
+
+## Kviz posle predavanja
+
+[Kviz posle predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+
+## Ponavljanje i samostalno učenje
+
+Obučili ste svoj prilagođeni model Custom Vision pomoću portala. Za to su potrebne dostupne slike, a u stvarnom svetu možda nećete moći da dođete do podataka za obuku koji odgovaraju onome što snima kamera vašeg uređaja. To možete da zaobiђете tako što ćete obučavati model direktno sa uređaja pomoću API-ja za obuku, koristeći slike snimljene IoT uređajem.
+
+* Pročitajte više o API-ju za obuku u [kratkom vodiču za korišćenje SDK-a za Custom Vision](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+
+## Zadatak
+
+[Odgovorite na rezultate klasifikacije](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

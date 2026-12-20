@@ -1,26 +1,26 @@
-# Počítání zásob z vašeho IoT zařízení - Wio Terminal
+# Počítání zásob pomocí zařízení IoT – Wio Terminal
 
-Kombinace předpovědí a jejich ohraničujících rámečků může být použita k počítání zásob na obrázku.
+K počítání zásob na obrázku lze použít kombinaci predikcí a jejich ohraničujících rámečků.
 
 ## Počítání zásob
 
-![4 plechovky rajčatového protlaku s ohraničujícími rámečky kolem každé plechovky](../../../../../translated_images/cs/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 plechovky rajčatového protlaku, každá ohraničená rámečkem](../../../../../translated_images/cs/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tento překryv byl mnohem větší, rámečky by mohly označovat stejný objekt. Aby bylo možné objekty správně spočítat, je třeba ignorovat rámečky s významným překryvem.
+Na obrázku výše se ohraničující rámečky mírně překrývají. Pokud by se překrývaly mnohem více, mohlo by to znamenat, že rámečky označují stejný objekt. Aby bylo možné objekty správně spočítat, je třeba ignorovat rámečky, které se výrazně překrývají.
 
-### Úkol - počítání zásob s ignorováním překryvu
+### Úloha – počítání zásob bez překryvů
 
-1. Otevřete svůj projekt `stock-counter`, pokud již není otevřený.
+1. Otevřete svůj `stock-counter` projekt, pokud ještě není otevřený.
 
-1. Nad funkcí `processPredictions` přidejte následující kód:
+1. Nad `processPredictions` funkci přidejte následující kód:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Tento kód definuje procentuální překryv, který je povolen, než jsou ohraničující rámečky považovány za stejný objekt. Hodnota 0.20 definuje 20% překryv.
+    Tím se definuje povolená procentuální míra překryvu, při které se ohraničující rámečky považují za stejný objekt. Hodnota 0.20 představuje překryv 20 %.
 
-1. Pod tento kód, a nad funkci `processPredictions`, přidejte následující kód pro výpočet překryvu mezi dvěma obdélníky:
+1. Pod něj a nad `processPredictions` funkci přidejte následující kód pro výpočet překryvu mezi dvěma obdélníky:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     }
     ```
 
-    Tento kód definuje strukturu `Point` pro uložení bodů na obrázku a strukturu `Rect` pro definování obdélníku pomocí souřadnic levého horního a pravého dolního rohu. Poté definuje funkci `area`, která vypočítá plochu obdélníku z těchto souřadnic.
+    Tento kód definuje strukturu `Point` pro uložení bodů na obrázku a strukturu `Rect` pro definování obdélníku pomocí souřadnic levého horního a pravého dolního rohu. Poté definuje `area` funkci, která vypočítá plochu obdélníku podle souřadnic levého horního a pravého dolního rohu.
 
-    Dále definuje funkci `overlappingArea`, která vypočítá překrytou plochu dvou obdélníků. Pokud se nepřekrývají, vrátí hodnotu 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Pod funkci `overlappingArea` deklarujte funkci pro převod ohraničujícího rámečku na `Rect`:
+1. Pod `overlappingArea` funkcí deklarujte funkci, která převede ohraničující rámeček na `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,9 +76,9 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     }
     ```
 
-    Tato funkce vezme předpověď z detektoru objektů, extrahuje ohraničující rámeček a použije hodnoty z rámečku k definování obdélníku. Pravá strana se vypočítá jako levá plus šířka. Spodní strana se vypočítá jako horní plus výška.
+    Tato funkce převezme predikci z detektoru objektů, získá z ní ohraničující rámeček a pomocí jeho hodnot definuje obdélník. Pravou stranu vypočítá jako součet levé strany a šířky. Dolní stranu vypočítá jako součet horní strany a výšky.
 
-1. Předpovědi je třeba porovnat mezi sebou, a pokud mají dvě předpovědi překryv větší než stanovený práh, jedna z nich musí být odstraněna. Práh překryvu je procentuální hodnota, takže je třeba ji vynásobit velikostí nejmenšího ohraničujícího rámečku, aby se ověřilo, že překryv přesahuje dané procento rámečku, nikoli celé obrázku. Začněte odstraněním obsahu funkce `processPredictions`.
+1. Predikce je třeba vzájemně porovnat. Pokud se dvě predikce překrývají více, než je stanovený limit, je třeba jednu z nich odstranit. Limit překryvu je procentuální hodnota, proto je nutné ji vynásobit plochou nejmenšího ohraničujícího rámečku. Tím se ověří, zda překryv přesahuje dané procento plochy rámečku, a nikoli dané procento celého obrázku. Začněte odstraněním obsahu `processPredictions` funkce.
 
 1. Do prázdné funkce `processPredictions` přidejte následující kód:
 
@@ -113,15 +113,15 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     }
     ```
 
-    Tento kód deklaruje vektor pro uložení předpovědí, které se nepřekrývají. Poté prochází všechny předpovědi a vytváří z ohraničujícího rámečku `Rect`.
+    Tento kód deklaruje vektor pro ukládání predikcí, které se nepřekrývají. Poté prochází všechny predikce a pro každou vytvoří strukturu `Rect` z ohraničujícího rámečku.
 
-    Dále tento kód prochází zbývající předpovědi, počínaje tou, která následuje po aktuální předpovědi. Tím se zabrání opakovanému porovnávání předpovědí - jakmile byly porovnány předpovědi 1 a 2, není třeba porovnávat 2 s 1, pouze s 3, 4 atd.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Pro každou dvojici předpovědí se vypočítá překrytá plocha. Ta se poté porovná s plochou nejmenšího ohraničujícího rámečku - pokud překryv přesahuje stanovené procento nejmenšího rámečku, předpověď je označena jako neprošlá. Pokud po porovnání všech překryvů předpověď projde kontrolou, je přidána do kolekce `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Toto je velmi jednoduchý způsob, jak odstranit překryvy, pouze odstraněním první předpovědi v překrývající se dvojici. Pro produkční kód byste zde chtěli přidat více logiky, například zohlednění překryvů mezi více objekty nebo pokud je jeden ohraničující rámeček obsažen v jiném.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Poté přidejte následující kód pro odeslání podrobností o prošlých předpovědích do sériového monitoru:
+1. Poté přidejte následující kód, který odešle podrobnosti o predikcích, které prošly kontrolou, na sériový monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     }
     ```
 
-    Tento kód prochází prošlé předpovědi a tiskne jejich podrobnosti do sériového monitoru.
+    Tento kód prochází predikce, které prošly kontrolou, a vypisuje jejich podrobnosti na sériový monitor.
 
-1. Pod tento kód přidejte kód pro tisk počtu spočítaných položek do sériového monitoru:
+1. Pod něj přidejte kód, který na sériový monitor vypíše počet spočítaných položek:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     Serial.println(" stock items.");
     ```
 
-    Tento počet by pak mohl být odeslán do IoT služby, aby upozornil na nízké zásoby.
+    Tyto údaje by pak bylo možné odeslat do služby IoT, která upozorní na nízký stav zásob.
 
-1. Nahrajte a spusťte svůj kód. Namiřte kameru na objekty na polici a stiskněte tlačítko C. Zkuste upravit hodnotu `overlap_threshold`, abyste viděli, jak jsou předpovědi ignorovány.
+1. Nahrajte a spusťte kód. Namiřte kameru na předměty na polici a stiskněte tlačítko C. Zkuste upravit hodnotu `overlap_threshold` a sledujte, jak se predikce ignorují.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Na obrázku výše mají ohraničující rámečky malý překryv. Pokud by tent
     Counted 4 stock items.
     ```
 
-> 💁 Tento kód najdete ve složce [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Váš program pro počítání zásob byl úspěšný!
+😀 Váš program pro počítání zásob úspěšně funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o co největší přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Za autoritativní zdroj by měl být považován původní dokument v jeho původním jazyce. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

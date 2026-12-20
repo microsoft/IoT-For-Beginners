@@ -1,89 +1,89 @@
 # Wio Terminal
 
-De [Wio Terminal van Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) is een Arduino-compatibele microcontroller met ingebouwde WiFi, sensoren en actuatoren. Daarnaast heeft het poorten om meer sensoren en actuatoren toe te voegen via een hardware-ecosysteem genaamd [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+De [Wio Terminal van Seeed Studio](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) is een Arduino-compatibele microcontroller met ingebouwde wifi, sensoren en actuatoren, en poorten om meer sensoren en actuatoren toe te voegen via een hardware-ecosysteem genaamd [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Een Seeed Studios Wio Terminal](../../../../../translated_images/nl/wio-terminal.b8299ee16587db9a.webp)
+![Een Wio Terminal van Seeed Studio](../../../../../translated_images/nl/wio-terminal.b8299ee16587db9a.webp)
 
 ## Installatie
 
-Om de Wio Terminal te gebruiken, moet je gratis software op je computer installeren. Daarnaast moet je de firmware van de Wio Terminal bijwerken voordat je verbinding kunt maken met WiFi.
+Om je Wio Terminal te gebruiken, moet je gratis software op je computer installeren. Je moet ook de firmware van de Wio Terminal bijwerken voordat je verbinding kunt maken met wifi.
 
 ### Taak - installatie
 
-Installeer de benodigde software en werk de firmware bij.
+Installeer de vereiste software en werk de firmware bij.
 
-1. Installeer Visual Studio Code (VS Code). Dit is de editor die je zult gebruiken om je apparaatcode in C/C++ te schrijven. Raadpleeg de [VS Code-documentatie](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) voor instructies over het installeren van VS Code.
+1. Installeer Visual Studio Code (VS Code). Dit is de editor die je gebruikt om de code voor je apparaat in C/C++ te schrijven. Raadpleeg de [VS Code-documentatie](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) voor instructies voor het installeren van VS Code.
 
     > 💁 Een andere populaire IDE voor Arduino-ontwikkeling is de [Arduino IDE](https://www.arduino.cc/en/software). Als je al bekend bent met deze tool, kun je deze gebruiken in plaats van VS Code en PlatformIO. De lessen geven echter instructies op basis van het gebruik van VS Code.
 
-1. Installeer de VS Code PlatformIO-extensie. Dit is een extensie voor VS Code die ondersteuning biedt voor het programmeren van microcontrollers in C/C++. Raadpleeg de [PlatformIO-extensiedocumentatie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) voor instructies over het installeren van deze extensie in VS Code. Deze extensie is afhankelijk van de Microsoft C/C++-extensie, die automatisch wordt geïnstalleerd wanneer je PlatformIO installeert.
+1. Installeer de VS Code PlatformIO-extensie. Dit is een extensie voor VS Code die het programmeren van microcontrollers in C/C++ ondersteunt. Raadpleeg de [documentatie van de PlatformIO-extensie](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) voor instructies voor het installeren van deze extensie in VS Code. Deze extensie is afhankelijk van de Microsoft C/C++-extensie om met C- en C++-code te werken, en de C/C++-extensie wordt automatisch geïnstalleerd wanneer je PlatformIO installeert.
 
-1. Verbind je Wio Terminal met je computer. De Wio Terminal heeft een USB-C-poort aan de onderkant, die moet worden aangesloten op een USB-poort van je computer. De Wio Terminal wordt geleverd met een USB-C naar USB-A-kabel, maar als je computer alleen USB-C-poorten heeft, heb je een USB-C-kabel of een USB-A naar USB-C-adapter nodig.
+1. Sluit je Wio Terminal aan op je computer. De Wio Terminal heeft een USB-C-poort aan de onderkant, die moet worden aangesloten op een USB-poort van je computer. De Wio Terminal wordt geleverd met een USB-C-naar-USB-A-kabel, maar als je computer alleen USB-C-poorten heeft, heb je een USB-C-kabel of een USB-A-naar-USB-C-adapter nodig.
 
-1. Volg de instructies in de [Wio Terminal Wiki WiFi Overzicht-documentatie](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) om je Wio Terminal in te stellen en de firmware bij te werken.
+1. Volg de instructies in de [documentatie over wifi in de Wio Terminal Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) om je Wio Terminal in te stellen en de firmware bij te werken.
 
-## Hello World
+## Hallo wereld
 
-Het is gebruikelijk om bij het leren van een nieuwe programmeertaal of technologie een 'Hello World'-applicatie te maken. Dit is een kleine applicatie die bijvoorbeeld de tekst `"Hello World"` uitvoert om te laten zien dat alle tools correct zijn geconfigureerd.
+Het is gebruikelijk om bij het beginnen met een nieuwe programmeertaal of technologie een toepassing 'Hallo wereld' te maken - een kleine toepassing die iets uitvoert, zoals de tekst `"Hello World"` om te laten zien dat alle tools correct zijn geconfigureerd.
 
-De Hello World-app voor de Wio Terminal zorgt ervoor dat je Visual Studio Code correct hebt geïnstalleerd met PlatformIO en klaar bent voor microcontrollerontwikkeling.
+De Hallo wereld-app voor de Wio Terminal zorgt ervoor dat Visual Studio Code correct is geïnstalleerd met PlatformIO en is ingesteld voor microcontrollerontwikkeling.
 
-### Maak een PlatformIO-project
+### Een PlatformIO-project maken
 
-De eerste stap is het maken van een nieuw project met PlatformIO, geconfigureerd voor de Wio Terminal.
+De eerste stap is een nieuw project maken met PlatformIO dat is geconfigureerd voor de Wio Terminal.
 
-#### Taak - maak een PlatformIO-project
+#### Taak - een PlatformIO-project maken
 
 Maak het PlatformIO-project.
 
-1. Verbind de Wio Terminal met je computer.
+1. Sluit de Wio Terminal aan op je computer
 
-1. Start VS Code.
+1. Start VS Code
 
 1. Het PlatformIO-pictogram staat in de zijbalk:
 
     ![De PlatformIO-menuoptie](../../../../../translated_images/nl/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Selecteer dit menu-item en kies vervolgens *PIO Home -> Open*.
+    Selecteer dit menu-item en selecteer vervolgens *PIO Home -> Openen*
 
     ![De PlatformIO-openoptie](../../../../../translated_images/nl/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Selecteer op het welkomstscherm de knop **+ New Project**.
+1. Selecteer in het welkomstscherm de knop **+ Nieuw project** knop
 
     ![De knop voor een nieuw project](../../../../../translated_images/nl/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Configureer het project in de *Project Wizard*:
+1. Configureer het project in de *Projectwizard*:
 
-    1. Geef je project de naam `nightlight`.
+    1. Geef je project een naam `nightlight`
 
-    1. Typ in het *Board*-dropdownmenu `WIO` om de boards te filteren en selecteer *Seeeduino Wio Terminal*.
+    1. Typ in de vervolgkeuzelijst *Board* de tekst `WIO` om de borden te filteren, en selecteer *Seeeduino Wio Terminal*
 
-    1. Laat het *Framework* staan op *Arduino*.
+    1. Laat het *Framework* ingesteld op *Arduino*
 
-    1. Laat het selectievakje *Use default location* aangevinkt, of vink het uit en kies een locatie voor je project.
+    1. Laat het selectievakje *Standaardlocatie gebruiken* aangevinkt, of vink het uit en selecteer een locatie voor je project
 
-    1. Selecteer de knop **Finish**.
+    1. Selecteer de knop **Voltooien** knop
 
     ![De voltooide projectwizard](../../../../../translated_images/nl/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO downloadt de benodigde componenten om code voor de Wio Terminal te compileren en maakt je project aan. Dit kan enkele minuten duren.
+    PlatformIO downloadt de benodigde onderdelen om code voor de Wio Terminal te compileren en maakt je project aan. Dit kan enkele minuten duren.
 
-### Onderzoek het PlatformIO-project
+### Het PlatformIO-project verkennen
 
 De VS Code-verkenner toont een aantal bestanden en mappen die door de PlatformIO-wizard zijn aangemaakt.
 
 #### Mappen
 
-* `.pio` - deze map bevat tijdelijke gegevens die nodig zijn voor PlatformIO, zoals bibliotheken of gecompileerde code. Het wordt automatisch opnieuw aangemaakt als het wordt verwijderd, en je hoeft dit niet toe te voegen aan versiebeheer als je je project deelt op sites zoals GitHub.
-* `.vscode` - deze map bevat de configuratie die door PlatformIO en VS Code wordt gebruikt. Het wordt automatisch opnieuw aangemaakt als het wordt verwijderd, en je hoeft dit niet toe te voegen aan versiebeheer als je je project deelt op sites zoals GitHub.
-* `include` - deze map is bedoeld voor externe headerbestanden die nodig zijn bij het toevoegen van extra bibliotheken aan je code. Je zult deze map in geen van deze lessen gebruiken.
-* `lib` - deze map is bedoeld voor externe bibliotheken die je vanuit je code wilt aanroepen. Je zult deze map in geen van deze lessen gebruiken.
-* `src` - deze map bevat de hoofdbroncode van je applicatie. Aanvankelijk bevat het één bestand: `main.cpp`.
-* `test` - deze map is bedoeld voor eventuele unit-tests van je code.
+* `.pio` - deze map bevat tijdelijke gegevens die PlatformIO nodig heeft, zoals bibliotheken of gecompileerde code. De map wordt automatisch opnieuw aangemaakt als deze wordt verwijderd. Je hoeft deze niet aan versiebeheer toe te voegen als je je project deelt op sites zoals GitHub.
+* `.vscode` - deze map bevat de configuratie die door PlatformIO en VS Code wordt gebruikt. De map wordt automatisch opnieuw aangemaakt als deze wordt verwijderd. Je hoeft deze niet aan versiebeheer toe te voegen als je je project deelt op sites zoals GitHub.
+* `include` - deze map is bedoeld voor externe headerbestanden die nodig zijn wanneer je extra bibliotheken aan je code toevoegt. In deze lessen gebruik je deze map niet.
+* `lib` - deze map is bedoeld voor externe bibliotheken die je vanuit je code wilt aanroepen. In deze lessen gebruik je deze map niet.
+* `src` - deze map bevat de hoofdbroncode voor je toepassing. Aanvankelijk bevat deze één bestand - `main.cpp`.
+* `test` - in deze map plaats je eventuele unittests voor je code
 
 #### Bestanden
 
-* `main.cpp` - dit bestand in de map `src` bevat het startpunt van je applicatie. Open dit bestand, en het bevat de volgende code:
+* `main.cpp` - dit bestand in de map `src` bevat het toegangspunt voor je toepassing. Open dit bestand; het bevat de volgende code:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ De VS Code-verkenner toont een aantal bestanden en mappen die door de PlatformIO
     }
     ```
 
-    Wanneer het apparaat wordt opgestart, voert het Arduino-framework de `setup`-functie één keer uit en vervolgens herhaaldelijk de `loop`-functie totdat het apparaat wordt uitgeschakeld.
+    Wanneer het apparaat opstart, voert het Arduino-framework de functie `setup` eenmaal uit en voert het vervolgens de functie `loop` herhaaldelijk uit totdat het apparaat wordt uitgeschakeld.
 
-* `.gitignore` - dit bestand bevat een lijst van bestanden en mappen die moeten worden genegeerd bij het toevoegen van je code aan versiebeheer, zoals bij het uploaden naar een repository op GitHub.
+* `.gitignore` - dit bestand vermeldt de bestanden en mappen die moeten worden genegeerd wanneer je je code toevoegt aan versiebeheer met git, bijvoorbeeld bij het uploaden naar een repository op GitHub.
 
-* `platformio.ini` - dit bestand bevat de configuratie voor je apparaat en app. Open dit bestand, en het bevat de volgende code:
+* `platformio.ini` - dit bestand bevat de configuratie voor je apparaat en app. Open dit bestand; het bevat de volgende code:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,23 +110,23 @@ De VS Code-verkenner toont een aantal bestanden en mappen die door de PlatformIO
     framework = arduino
     ```
 
-    De sectie `[env:seeed_wio_terminal]` bevat de configuratie voor de Wio Terminal. Je kunt meerdere `env`-secties hebben, zodat je code kan worden gecompileerd voor meerdere boards.
+    De `[env:seeed_wio_terminal]` sectie bevat configuratie voor de Wio Terminal. Je kunt meerdere `env` secties hebben, zodat je code voor meerdere borden kan worden gecompileerd.
 
-    De andere waarden komen overeen met de configuratie uit de projectwizard:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` definieert de hardware die de Wio Terminal gebruikt (een ATSAMD51-gebaseerde microcontroller).
-  * `board = seeed_wio_terminal` definieert het type microcontrollerboard (de Wio Terminal).
-  * `framework = arduino` geeft aan dat dit project het Arduino-framework gebruikt.
+  * `platform = atmelsam` definieert de hardware die de Wio Terminal gebruikt (een microcontroller op basis van ATSAMD51)
+  * `board = seeed_wio_terminal` definieert het type microcontrollerbord (de Wio Terminal)
+  * `framework = arduino` definieert dat dit project het Arduino-framework gebruikt.
 
-### Schrijf de Hello World-app
+### De Hallo wereld-app schrijven
 
-Je bent nu klaar om de Hello World-app te schrijven.
+Je bent nu klaar om de Hallo wereld-app te schrijven.
 
-#### Taak - schrijf de Hello World-app
+#### Taak - de Hallo wereld-app schrijven
 
-Schrijf de Hello World-app.
+Schrijf de Hallo wereld-app.
 
-1. Open het bestand `main.cpp` in VS Code.
+1. Open het bestand `main.cpp` in VS Code
 
 1. Wijzig de code zodat deze overeenkomt met het volgende:
 
@@ -150,45 +150,45 @@ Schrijf de Hello World-app.
     }
     ```
 
-    De `setup`-functie initialiseert een verbinding met de seriële poort - in dit geval de USB-poort die wordt gebruikt om de Wio Terminal met je computer te verbinden. De parameter `9600` is de [baudrate](https://wikipedia.org/wiki/Symbol_rate) (ook wel symboolsnelheid genoemd), of de snelheid waarmee gegevens over de seriële poort worden verzonden in bits per seconde. Deze instelling betekent dat 9.600 bits (nullen en enen) gegevens per seconde worden verzonden. Vervolgens wacht het tot de seriële poort gereed is.
+    De `setup` functie initialiseert een verbinding met de seriële poort - in dit geval de USB-poort die wordt gebruikt om de Wio Terminal met je computer te verbinden. De parameter `9600` is de [baudrate](https://wikipedia.org/wiki/Symbol_rate) (ook wel symboolsnelheid genoemd), of de snelheid waarmee gegevens via de seriële poort worden verzonden, in bits per seconde. Deze instelling betekent dat er 9.600 bits (nullen en enen) aan gegevens per seconde worden verzonden. Vervolgens wacht de functie tot de seriële poort gereed is.
 
-    De `loop`-functie stuurt de regel `Hello World!` naar de seriële poort, samen met een nieuwe regelkarakter. Vervolgens pauzeert het 5.000 milliseconden of 5 seconden. Nadat de `loop` eindigt, wordt deze opnieuw uitgevoerd, en opnieuw, en zo verder zolang de microcontroller is ingeschakeld.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Zet je Wio Terminal in uploadmodus. Dit moet je elke keer doen als je nieuwe code naar het apparaat uploadt:
+1. Zet je Wio Terminal in de uploadmodus. Dit moet je elke keer doen wanneer je nieuwe code naar het apparaat uploadt:
 
-    1. Schakel de aan/uit-schakelaar twee keer snel naar beneden - deze springt elke keer terug naar de aan-positie.
+    1. Haal de aan-uitschakelaar twee keer snel omlaag - hij springt elke keer terug naar de aan-stand.
 
-    1. Controleer de blauwe status-LED aan de rechterkant van de USB-poort. Deze zou moeten pulseren.
+    1. Controleer de blauwe status-led rechts van de USB-poort. Deze hoort te pulseren.
     
-    [![Een video die laat zien hoe je de Wio Terminal in uploadmodus zet](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Een video die laat zien hoe je de Wio Terminal in de uploadmodus zet](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
     Klik op de afbeelding hierboven voor een video die laat zien hoe je dit doet.
 
-1. Bouw en upload de code naar de Wio Terminal.
+1. Bouw en upload de code naar de Wio Terminal
 
-    1. Open de VS Code-opdrachtpalet.
+    1. Open het opdrachtenpalet van VS Code
 
-    1. Typ `PlatformIO Upload` om te zoeken naar de uploadoptie en selecteer *PlatformIO: Upload*.
+    1. Typ `PlatformIO Upload` om naar de uploadoptie te zoeken en selecteer *PlatformIO: Upload*
 
-        ![De PlatformIO-uploadoptie in de opdrachtpalet](../../../../../translated_images/nl/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![De PlatformIO-uploadoptie in het opdrachtenpalet](../../../../../translated_images/nl/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO bouwt de code automatisch indien nodig voordat het wordt geüpload.
+        PlatformIO bouwt de code automatisch als dat nodig is voordat deze wordt geüpload.
 
-    1. De code wordt gecompileerd en geüpload naar de Wio Terminal.
+    1. De code wordt gecompileerd en naar de Wio Terminal geüpload
 
-        > 💁 Als je macOS gebruikt, verschijnt er een melding over een *SCHIJF NIET CORRECT VERWIJDERD*. Dit komt omdat de Wio Terminal als een schijf wordt gekoppeld tijdens het flashproces en wordt losgekoppeld wanneer de gecompileerde code naar het apparaat wordt geschreven. Je kunt deze melding negeren.
+        > 💁 Als je macOS gebruikt, verschijnt er een melding over *SCHIJF NIET CORRECT UITGEWORPEN* . Dit komt doordat de Wio Terminal tijdens het flashen als station wordt gekoppeld en wordt losgekoppeld wanneer de gecompileerde code naar het apparaat wordt geschreven. Je kunt deze melding negeren.
 
-    ⚠️ Als je fouten krijgt over een niet-beschikbare uploadpoort, controleer dan eerst of je de Wio Terminal hebt aangesloten op je computer, hebt ingeschakeld met de schakelaar aan de linkerkant van het scherm en in uploadmodus hebt gezet. Het groene lampje aan de onderkant moet branden en het blauwe lampje moet pulseren. Als je nog steeds de fout krijgt, trek de aan/uit-schakelaar dan opnieuw twee keer snel naar beneden om de Wio Terminal in uploadmodus te forceren en probeer opnieuw te uploaden.
+    ⚠️ Als je foutmeldingen krijgt dat de uploadpoort niet beschikbaar is, controleer dan eerst of de Wio Terminal is aangesloten op je computer, is ingeschakeld met de schakelaar aan de linkerkant van het scherm en in de uploadmodus staat. Het groene lampje aan de onderkant moet branden en het blauwe lampje moet pulseren. Als je de fout nog steeds krijgt, haal de aan-/uitschakelaar opnieuw twee keer snel omlaag om de Wio Terminal geforceerd in de uploadmodus te zetten en probeer opnieuw te uploaden.
 
-PlatformIO heeft een seriële monitor waarmee je gegevens kunt volgen die via de USB-kabel van de Wio Terminal worden verzonden. Hiermee kun je de gegevens volgen die door het commando `Serial.println("Hello World");` worden verzonden.
+PlatformIO heeft een seriële monitor waarmee je gegevens kunt volgen die via de USB-kabel vanaf de Wio Terminal worden verzonden. Hiermee kun je de gegevens volgen die door de opdracht `Serial.println("Hello World");` worden verzonden.
 
-1. Open de VS Code-opdrachtpalet.
+1. Open het opdrachtenpalet van VS Code
 
-1. Typ `PlatformIO Serial` om te zoeken naar de seriële monitoroptie en selecteer *PlatformIO: Serial Monitor*.
+1. Typ `PlatformIO Serial` om naar de optie Seriële monitor te zoeken en selecteer *PlatformIO: Serial Monitor*
 
-    ![De PlatformIO-seriële monitoroptie in de opdrachtpalet](../../../../../translated_images/nl/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![De PlatformIO-optie Seriële monitor in het opdrachtenpalet](../../../../../translated_images/nl/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Er wordt een nieuwe terminal geopend en de gegevens die via de seriële poort worden verzonden, worden in deze terminal gestreamd:
+    Er wordt een nieuwe terminal geopend en de gegevens die via de seriële poort worden verzonden, verschijnen in deze terminal:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO heeft een seriële monitor waarmee je gegevens kunt volgen die via de
     Hello World
     ```
 
-    `Hello World` wordt elke 5 seconden naar de seriële monitor geschreven.
+    `Hello World` wordt elke 5 seconden afgedrukt in de seriële monitor.
 
-> 💁 Je kunt deze code vinden in de map [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 Je vindt deze code in de map [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 Je 'Hello World'-programma is een succes!
+😀 Je programma 'Hallo wereld' is geslaagd!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

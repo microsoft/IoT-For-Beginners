@@ -1,31 +1,31 @@
-# Översätt tal - Wio Terminal
+# Översätta tal – Wio Terminal
 
-I den här delen av lektionen kommer du att skriva kod för att översätta text med hjälp av översättningstjänsten.
+I den här delen av lektionen skriver du kod för att översätta text med översättningstjänsten.
 
-## Konvertera text till tal med översättningstjänsten
+## Omvandla text till tal med översättningstjänsten
 
-REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan använda översättningstjänsten för att översätta texten som genereras av tal-till-text-tjänsten och texten för det talade svaret. Den här tjänsten har ett REST-API som du kan använda för att översätta text, men för att göra det enklare att använda kommer detta att kapslas in i en annan HTTP-trigger i din funktionapp.
+Speech-tjänstens REST-API har inte stöd för direkta översättningar. I stället kan du använda Translator-tjänsten för att översätta texten som genereras av tjänsten för tal-till-text och texten i det talade svaret. Tjänsten har ett REST-API som du kan använda för att översätta texten, men för att göra den enklare att använda paketeras den i en annan HTTP-utlösare i din funktionsapp.
 
-### Uppgift - skapa en serverlös funktion för att översätta text
+### Uppgift – skapa en serverlös funktion för att översätta text
 
-1. Öppna ditt `smart-timer-trigger`-projekt i VS Code och öppna terminalen, se till att den virtuella miljön är aktiverad. Om inte, avsluta och återskapa terminalen.
+1. Öppna ditt `smart-timer-trigger` projekt i VS Code och öppna terminalen. Kontrollera att den virtuella miljön är aktiverad. Om den inte är det stänger du terminalen och skapar en ny.
 
-1. Öppna filen `local.settings.json` och lägg till inställningar för API-nyckeln och platsen för översättningstjänsten:
+1. Öppna filen `local.settings.json` och lägg till inställningar för Translator-API-nyckeln och platsen:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Ersätt `<key>` med API-nyckeln för din översättningstjänstresurs. Ersätt `<location>` med platsen du använde när du skapade översättningstjänstresursen.
+    Ersätt `<key>` med API-nyckeln för din Translator-tjänstresurs. Ersätt `<location>` med platsen du använde när du skapade Translator-tjänstresursen.
 
-1. Lägg till en ny HTTP-trigger i den här appen som heter `translate-text` med följande kommando från terminalen i VS Code i rotmappen för funktionapp-projektet:
+1. Lägg till en ny HTTP-utlösare i den här appen med namnet `translate-text` med följande kommando i VS Code-terminalen från funktionsappens projektrotmapp:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Detta skapar en HTTP-trigger som heter `translate-text`.
+    Detta skapar en HTTP-utlösare med namnet `translate-text`.
 
 1. Ersätt innehållet i filen `__init__.py` i mappen `translate-text` med följande:
 
@@ -68,9 +68,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Den här koden extraherar texten och språken från HTTP-förfrågan. Den gör sedan en förfrågan till översättningstjänstens REST-API, skickar språken som parametrar för URL:en och texten som ska översättas som kroppen. Slutligen returneras översättningen.
+    Den här koden hämtar texten och språken från HTTP-begäran. Därefter skickar den en begäran till Translator REST-API:t och anger språken som parametrar i URL:en och texten som ska översättas i innehållet. Slutligen returneras översättningen.
 
-1. Kör din funktionapp lokalt. Du kan sedan anropa den med ett verktyg som curl på samma sätt som du testade din `text-to-timer` HTTP-trigger. Se till att skicka texten som ska översättas och språken som en JSON-kropp:
+1. Kör funktionsappen lokalt. Du kan sedan anropa den med ett verktyg som curl på samma sätt som när du testade din `text-to-timer` HTTP-utlösare. Se till att skicka texten som ska översättas och språken i en JSON-kropp:
 
     ```json
     {
@@ -80,53 +80,53 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     }
     ```
 
-    Detta exempel översätter *Définir une minuterie de 30 secondes* från franska till amerikansk engelska. Det kommer att returnera *Set a 30-second timer*.
+    I det här exemplet översätts *Ställ in en timer på 30 sekunder* från franska till amerikansk engelska. Den returnerar *Ställ in en timer på 30 sekunder*.
 
-> 💁 Du kan hitta denna kod i mappen [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Du hittar den här koden i mappen [kod/funktioner](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Uppgift - använd översättningsfunktionen för att översätta text
+### Uppgift – använd Translator-funktionen för att översätta text
 
-1. Öppna projektet `smart-timer` i VS Code om det inte redan är öppet.
+1. Öppna `smart-timer` projektet i VS Code om det inte redan är öppet.
 
-1. Din smarta timer kommer att ha två språk inställda - språket för servern som användes för att träna LUIS (samma språk används också för att bygga meddelanden som ska talas till användaren) och språket som talas av användaren. Uppdatera konstanten `LANGUAGE` i header-filen `config.h` till att vara språket som kommer att talas av användaren, och lägg till en ny konstant som heter `SERVER_LANGUAGE` för språket som användes för att träna LUIS:
+1. Din smarta timer har två språk inställda – språket på servern som användes för att träna LUIS (samma språk används också för att skapa meddelandena som ska läsas upp för användaren), och språket som användaren talar. Uppdatera `LANGUAGE` konstanten i `config.h` headerfilen så att den anger språket som användaren kommer att tala, och lägg till en ny konstant med namnet `SERVER_LANGUAGE` för språket som användes för att träna LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Ersätt `<user language>` med lokalnamnet för språket du kommer att tala, till exempel `fr-FR` för franska eller `zn-HK` för kantonesiska.
+    Ersätt `<user language>` med språkets lokalnamn för språket du kommer att tala, till exempel `fr-FR` för franska eller `zn-HK` för kantonesiska.
 
-    Ersätt `<server language>` med lokalnamnet för språket som användes för att träna LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Du kan hitta en lista över de stödda språken och deras lokalnamn i [Language and voice support documentation på Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Om du inte talar flera språk kan du använda en tjänst som [Bing Translate](https://www.bing.com/translator) eller [Google Translate](https://translate.google.com) för att översätta från ditt föredragna språk till ett språk du väljer. Dessa tjänster kan sedan spela upp ljud av den översatta texten.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Till exempel, om du tränar LUIS på engelska men vill använda franska som användarspråk, kan du översätta meningar som "set a 2 minute and 27 second timer" från engelska till franska med Bing Translate, och sedan använda knappen **Lyssna på översättning** för att tala översättningen i din mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Knappen för att lyssna på översättning på Bing Translate](../../../../../translated_images/sv/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sv/bing-translate.348aa796d6efe2a9.webp)
 
-1. Lägg till API-nyckeln och platsen för översättningstjänsten under `SPEECH_LOCATION`:
+1. Lägg till Translator-API-nyckeln och platsen nedanför `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Ersätt `<KEY>` med API-nyckeln för din översättningstjänstresurs. Ersätt `<LOCATION>` med platsen du använde när du skapade översättningstjänstresursen.
+    Ersätt `<KEY>` med API-nyckeln för din Translator-tjänstresurs. Ersätt `<LOCATION>` med platsen du använde när du skapade Translator-tjänstresursen.
 
-1. Lägg till URL:en för översättningstriggern under `VOICE_URL`:
+1. Lägg till URL:en för Translator-utlösaren nedanför `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Ersätt `<URL>` med URL:en för HTTP-triggern `translate-text` i din funktionapp. Detta kommer att vara samma som värdet för `TEXT_TO_TIMER_FUNCTION_URL`, förutom med funktionsnamnet `translate-text` istället för `text-to-timer`.
+    Ersätt `<URL>` med URL:en för `translate-text` HTTP-utlösaren i din funktionsapp. Den är samma som värdet för `TEXT_TO_TIMER_FUNCTION_URL`, men med funktionsnamnet `translate-text` i stället för `text-to-timer`.
 
-1. Lägg till en ny fil i mappen `src` som heter `text_translator.h`.
+1. Lägg till en ny fil i mappen `src` med namnet `text_translator.h`.
 
-1. Denna nya header-fil `text_translator.h` kommer att innehålla en klass för att översätta text. Lägg till följande i denna fil för att deklarera klassen:
+1. Den nya `text_translator.h` headerfilen innehåller en klass för att översätta text. Lägg till följande i filen för att deklarera klassen:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     TextTranslator textTranslator;
     ```
 
-    Detta deklarerar klassen `TextTranslator`, tillsammans med en instans av denna klass. Klassen har ett enda fält för WiFi-klienten.
+    Detta deklarerar klassen `TextTranslator` samt en instans av klassen. Klassen har ett enda fält för WiFi-klienten.
 
-1. Till den `public` sektionen av denna klass, lägg till en metod för att översätta text:
+1. Lägg till en metod för att översätta text i klassens `public` avsnitt:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     }
     ```
 
-    Denna metod tar språket att översätta från och språket att översätta till. När tal hanteras kommer talet att översättas från användarspråket till LUIS-serverns språk, och när svar ges kommer det att översättas från LUIS-serverns språk till användarens språk.
+    Den här metoden tar språket som texten ska översättas från och språket som den ska översättas till. När tal hanteras översätts det från användarens språk till LUIS-serverns språk, och när svar ges översätts de från LUIS-serverns språk till användarens språk.
 
-1. I denna metod, lägg till kod för att konstruera en JSON-kropp som innehåller texten att översätta och språken:
+1. Lägg till kod i den här metoden för att skapa en JSON-kropp som innehåller texten som ska översättas och språken:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     Serial.print(to_language);
     ```
 
-1. Nedanför detta, lägg till följande kod för att skicka kroppen till den serverlösa funktionappen:
+1. Lägg till följande kod nedanför för att skicka innehållet till den serverlösa funktionsappen:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Nästa steg är att lägga till kod för att hämta svaret:
+1. Lägg sedan till kod för att hämta svaret:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     }
     ```
 
-1. Slutligen, lägg till kod för att stänga anslutningen och returnera den översatta texten:
+1. Lägg slutligen till kod för att stänga anslutningen och returnera den översatta texten:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     return translated_text;
     ```
 
-### Uppgift - översätt det igenkända talet och svaren
+### Uppgift – översätt det igenkända talet och svaren
 
-1. Öppna filen `main.cpp`.
+1. Öppna filen `main.cpp` .
 
-1. Lägg till en include-direktiv högst upp i filen för header-filen för klassen `TextTranslator`:
+1. Lägg till ett include-direktiv högst upp i filen för `TextTranslator` klassens headerfil:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Texten som sägs när en timer ställs in eller går ut behöver översättas. För att göra detta, lägg till följande som första raden i funktionen `say`:
+1. Texten som sägs när en timer ställs in eller går ut måste översättas. Lägg till följande som första raden i funktionen `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Detta kommer att översätta texten till användarens språk.
+    Detta översätter texten till användarens språk.
 
-1. I funktionen `processAudio` hämtas text från det inspelade ljudet med anropet `String text = speechToText.convertSpeechToText();`. Efter detta anrop, översätt texten:
+1. I funktionen `processAudio` hämtas text från det inspelade ljudet med anropet `String text = speechToText.convertSpeechToText();` . Översätt texten efter det här anropet:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Detta kommer att översätta texten från användarens språk till språket som används på servern.
+    Detta översätter texten från användarens språk till språket som används på servern.
 
-1. Bygg denna kod, ladda upp den till din Wio Terminal och testa den via seriell monitor. När du ser `Ready` i den seriella monitorn, tryck på C-knappen (den till vänster, närmast strömbrytaren) och tala. Se till att din funktionapp körs och begär en timer på användarspråket, antingen genom att tala det språket själv eller använda en översättningstjänst.
+1. Bygg koden, ladda upp den till din Wio Terminal och testa den i den seriella monitorn. När du ser `Ready` i den seriella monitorn trycker du på C-knappen (den till vänster, närmast strömbrytaren), och talar. Se till att funktionsappen körs och be om att en timer ställs in på användarens språk, antingen genom att själv tala det språket eller genom att använda en översättningsapp.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ REST-API:t för tal-tjänsten stöder inte direkta översättningar, men du kan 
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Du hittar den här koden i mappen [kod/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Ditt flerspråkiga timerprogram blev en framgång!
+😀 Ditt flerspråkiga timerprogram fungerade!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

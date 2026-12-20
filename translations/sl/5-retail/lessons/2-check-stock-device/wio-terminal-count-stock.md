@@ -1,26 +1,26 @@
-# Štetje zalog z vašo IoT napravo - Wio Terminal
+# Preštejte zalogo z napravo IoT – Wio Terminal
 
-Kombinacija napovedi in njihovih obrisnih okvirjev se lahko uporabi za štetje zalog na sliki.
+Kombinacijo napovedi in njihovih omejitvenih okvirjev lahko uporabite za štetje zaloge na sliki.
 
-## Štetje zalog
+## Štetje zaloge
 
-![4 pločevinke paradižnikovega koncentrata z obrisnimi okvirji okoli vsake pločevinke](../../../../../translated_images/sl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 pločevinke paradižnikove mezge, vsaka obdana z omejitvenim okvirjem](../../../../../translated_images/sl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekrivanje veliko večje, bi lahko obrisni okvirji nakazovali isti predmet. Da pravilno preštejete predmete, morate ignorirati okvirje z znatnim prekrivanjem.
+Na zgornji sliki se omejitveni okvirji rahlo prekrivajo. Če bi bilo prekrivanje veliko večje, bi lahko omejitveni okvirji označevali isti predmet. Za pravilno štetje predmetov morate prezreti okvirje, ki se znatno prekrivajo.
 
-### Naloga - štetje zalog ob ignoriranju prekrivanja
+### Naloga – štetje zaloge ob prezrtju prekrivanj
 
-1. Odprite svoj projekt `stock-counter`, če še ni odprt.
+1. Odprite svoj `stock-counter` projekt, če še ni odprt.
 
-1. Nad funkcijo `processPredictions` dodajte naslednjo kodo:
+1. Nad `processPredictions` funkcijo dodajte naslednjo kodo:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    To določa odstotek dovoljenega prekrivanja, preden se obrisni okvirji obravnavajo kot isti predmet. 0.20 določa 20% prekrivanje.
+    To določa dovoljeni odstotek prekrivanja, preden se omejitvena okvirja štejeta za isti predmet. Vrednost 0.20 pomeni 20-odstotno prekrivanje.
 
-1. Pod tem, in nad funkcijo `processPredictions`, dodajte naslednjo kodo za izračun prekrivanja med dvema pravokotnikoma:
+1. Pod tem in nad `processPredictions` funkcijo dodajte naslednjo kodo za izračun prekrivanja med dvema pravokotnikoma:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     }
     ```
 
-    Ta koda definira strukturo `Point` za shranjevanje točk na sliki in strukturo `Rect` za definiranje pravokotnika z zgornjo levo in spodnjo desno koordinato. Nato definira funkcijo `area`, ki izračuna površino pravokotnika iz zgornje leve in spodnje desne koordinate.
+    Ta koda definira `Point` strukturo za shranjevanje točk na sliki in `Rect` strukturo za določanje pravokotnika z zgornjo levo in spodnjo desno koordinato. Nato definira `area` funkcijo, ki izračuna površino pravokotnika na podlagi zgornje leve in spodnje desne koordinate.
 
-    Nato definira funkcijo `overlappingArea`, ki izračuna prekrivajočo površino dveh pravokotnikov. Če se ne prekrivata, vrne 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Pod funkcijo `overlappingArea` deklarirajte funkcijo za pretvorbo obrisnega okvirja v `Rect`:
+1. Pod `overlappingArea` funkcijo deklarirajte funkcijo za pretvorbo omejitvenega okvirja v `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     }
     ```
 
-    Ta funkcija vzame napoved iz detektorja predmetov, izvleče obrisni okvir in uporabi vrednosti obrisnega okvirja za definiranje pravokotnika. Desna stran se izračuna iz leve plus širina. Spodnja stran se izračuna kot zgornja plus višina.
+    Ta vzame napoved detektorja predmetov, izvleče omejitveni okvir in uporabi njegove vrednosti za določitev pravokotnika. Desna stran se izračuna kot leva stran plus širina. Spodnja stran se izračuna kot zgornja stran plus višina.
 
-1. Napovedi je treba primerjati med seboj, in če imata dve napovedi prekrivanje, ki presega prag, je treba eno od njih izbrisati. Prag prekrivanja je odstotek, zato ga je treba pomnožiti z velikostjo najmanjšega obrisnega okvirja, da preverimo, ali prekrivanje presega določen odstotek obrisnega okvirja, ne pa določen odstotek celotne slike. Začnite z brisanjem vsebine funkcije `processPredictions`.
+1. Napovedi je treba primerjati med seboj; če se dve napovedi prekrivata za več kot določeni prag, je treba eno od njiju izbrisati. Prag prekrivanja je odstotek, zato ga je treba pomnožiti z velikostjo najmanjšega omejitvenega okvirja, da preverite, ali prekrivanje presega navedeni odstotek omejitvenega okvirja, ne pa navedenega odstotka celotne slike. Začnite tako, da izbrišete vsebino `processPredictions` funkcije.
 
-1. Dodajte naslednje v prazno funkcijo `processPredictions`:
+1. Dodajte naslednje v prazno `processPredictions` funkcijo:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     }
     ```
 
-    Ta koda deklarira vektor za shranjevanje napovedi, ki se ne prekrivajo. Nato zanka prehaja skozi vse napovedi in ustvari `Rect` iz obrisnega okvirja.
+    Ta koda deklarira vektor za shranjevanje napovedi, ki se ne prekrivajo. Nato gre skozi vse napovedi in ustvari `Rect` iz omejitvenega okvirja.
 
-    Nato ta koda zanka skozi preostale napovedi, začenši z napovedjo, ki sledi trenutni. To prepreči, da bi bile napovedi primerjane več kot enkrat - ko sta 1 in 2 primerjani, ni potrebe po primerjavi 2 z 1, le z 3, 4 itd.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Za vsak par napovedi se izračuna prekrivajoča površina. Nato se to primerja s površino najmanjšega obrisnega okvirja - če prekrivanje presega prag odstotka najmanjšega obrisnega okvirja, se napoved označi kot neuspešna. Če po primerjavi vseh prekrivanj napoved prestane preverjanja, se doda v zbirko `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 To je zelo preprost način za odstranjevanje prekrivanj, saj se odstrani le prva napoved v paru, ki se prekriva. Za produkcijsko kodo bi želeli dodati več logike, kot je upoštevanje prekrivanj med več predmeti ali če je en obrisni okvir vsebovan v drugem.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Po tem dodajte naslednjo kodo za pošiljanje podrobnosti o uspešnih napovedih na serijski monitor:
+1. Nato dodajte naslednjo kodo za pošiljanje podrobnosti o uspešnih napovedih na serijski monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     }
     ```
 
-    Ta koda zanka skozi uspešne napovedi in natisne njihove podrobnosti na serijski monitor.
+    Ta koda gre skozi uspešne napovedi in njihove podrobnosti izpiše na serijski monitor.
 
-1. Pod tem dodajte kodo za tiskanje števila preštetih predmetov na serijski monitor:
+1. Pod tem dodajte kodo za izpis števila preštetih predmetov na serijski monitor:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     Serial.println(" stock items.");
     ```
 
-    To bi se nato lahko poslalo IoT storitvi za opozarjanje, če so zaloge nizke.
+    To bi lahko nato poslali storitvi IoT, ki bi vas opozorila, če je zaloga majhna.
 
-1. Naložite in zaženite svojo kodo. Usmerite kamero na predmete na polici in pritisnite gumb C. Poskusite prilagoditi vrednost `overlap_threshold`, da vidite, kako se napovedi ignorirajo.
+1. Naložite in zaženite kodo. Usmerite kamero proti predmetom na polici in pritisnite gumb C. Poskusite prilagoditi `overlap_threshold` vrednost, da vidite, katere napovedi bodo prezrte.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Na zgornji sliki imajo obrisni okvirji majhno prekrivanje. Če bi bilo to prekri
     Counted 4 stock items.
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> To kodo najdete v [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) mapi.
 
-😀 Vaš program za štetje zalog je bil uspešen!
+😀 Program za štetje zaloge je bil uspešen!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

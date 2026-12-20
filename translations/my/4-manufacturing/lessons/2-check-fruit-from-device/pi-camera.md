@@ -1,83 +1,83 @@
-# ရုပ်ပုံတစ်ပုံကိုဖမ်းယူခြင်း - Raspberry Pi
+# ပုံတစ်ပုံ ရိုက်ကူးခြင်း - Raspberry Pi
 
-ဒီသင်ခန်းစာအပိုင်းမှာ၊ သင့်ရဲ့ Raspberry Pi မှာ ကင်မရာဆင်ဆာတစ်ခုထည့်ပြီး၊ ရုပ်ပုံတွေကိုဖတ်ယူပါမယ်။
+ဤသင်ခန်းစာ၏ ဤအပိုင်းတွင် သင်သည် Raspberry Pi သို့ ကင်မရာအာရုံခံကိရိယာတစ်ခု ထည့်သွင်းပြီး ၎င်းမှ ပုံများကို ဖတ်ရှုမည်။
 
 ## ဟာ့ဒ်ဝဲ
 
-Raspberry Pi ကို ကင်မရာတစ်ခုလိုအပ်ပါတယ်။
+Raspberry Pi အတွက် ကင်မရာတစ်လုံး လိုအပ်သည်။
 
-သင်အသုံးပြုမယ့်ကင်မရာက [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/) ဖြစ်ပါတယ်။ ဒီကင်မရာကို Raspberry Pi အတွက်ထုတ်လုပ်ထားပြီး Pi ရဲ့အထူး connector မှတဆင့်ချိတ်ဆက်နိုင်ပါတယ်။
+သင်အသုံးပြုမည့် ကင်မရာမှာ [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/)ဖြစ်သည်။ ဤကင်မရာကို Raspberry Pi နှင့် အသုံးပြုရန် ဒီဇိုင်းထုတ်ထားပြီး Pi ပေါ်ရှိ သီးသန့် connector မှတစ်ဆင့် ချိတ်ဆက်သည်။
 
-> 💁 ဒီကင်မရာက [Camera Serial Interface, Mobile Industry Processor Interface Alliance](https://wikipedia.org/wiki/Camera_Serial_Interface) မှထုတ်လုပ်ထားတဲ့ MIPI-CSI protocol ကိုအသုံးပြုပါတယ်။ ဒါဟာ ရုပ်ပုံတွေကိုပို့ရန်အတွက်အထူး protocol ဖြစ်ပါတယ်။
+> 💁 ဤကင်မရာသည် [Mobile Industry Processor Interface Alliance မှ သတ်မှတ်ထားသော protocol တစ်ခုဖြစ်သည့် Camera Serial Interface](https://wikipedia.org/wiki/Camera_Serial_Interface)ကို အသုံးပြုသည်။ ၎င်းသည် ပုံများပို့ရန်အတွက် သီးသန့် protocol တစ်ခုဖြစ်သည်
 
-## ကင်မရာကိုချိတ်ဆက်ပါ
+## ကင်မရာကို ချိတ်ဆက်ခြင်း
 
-ကင်မရာကို Raspberry Pi နဲ့ ribbon cable တစ်ခုကိုအသုံးပြုပြီးချိတ်ဆက်နိုင်ပါတယ်။
+Ribbon cable ကို အသုံးပြု၍ ကင်မရာကို Raspberry Pi သို့ ချိတ်ဆက်နိုင်သည်။
 
-### အလုပ် - ကင်မရာကိုချိတ်ဆက်ပါ
+### လုပ်ငန်းတာဝန် - ကင်မရာကို ချိတ်ဆက်ခြင်း
 
-![A Raspberry Pi Camera](../../../../../translated_images/my/pi-camera-module.4278753c31bd6e75.webp)
+![Raspberry Pi ကင်မရာတစ်လုံး](../../../../../translated_images/my/pi-camera-module.4278753c31bd6e75.webp)
 
-1. Pi ကိုပိတ်ပါ။
+1. Pi ကို ပိတ်ပါ။
 
-1. ကင်မရာနဲ့လာတဲ့ ribbon cable ကို ကင်မရာနဲ့ချိတ်ဆက်ပါ။ ဒါလုပ်ဖို့အတွက် holder ရဲ့ အနက်ရောင်ပလပ်စတစ် clip ကိုအနည်းငယ်ဆွဲထုတ်ပြီး cable ကို socket ထဲကို slide လုပ်ပါ။ Blue side က lens ကိုမကြည့်ဘဲ၊ metal pin strips က lens ကိုကြည့်နေတဲ့အနေအထားဖြစ်ရပါမယ်။ Cable ကိုအပြည့်အဝထည့်ပြီးရင် အနက်ရောင် clip ကိုပြန် push လုပ်ပါ။
+1. ကင်မရာနှင့်အတူ ပါလာသော ribbon cable ကို ကင်မရာသို့ ချိတ်ဆက်ပါ။ ထိုသို့လုပ်ရန် အောက်ခံရှိ အနက်ရောင်ပလတ်စတစ်ကလစ်ကို ညင်သာစွာ ဆွဲ၍ အနည်းငယ်ဖွင့်ပြီး cable ကို socket အတွင်းသို့ ထည့်ပါ။ အပြာရောင်ဘက်ကို lens နှင့် ဆန့်ကျင်ဘက်သို့ မျက်နှာမူစေပြီး သတ္တုပင်တံများကို lens ဘက်သို့ မျက်နှာမူစေပါ။ အဆုံးအထိ ထည့်ပြီးသွားလျှင် အနက်ရောင်ပလတ်စတစ်ကလစ်ကို နေရာတကျ ပြန်ဖိပါ။
 
-    [Raspberry Pi Getting Started with the Camera module documentation](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2) မှာ clip ကိုဘယ်လိုဖွင့်ပြီး cable ကိုထည့်ရမယ်ဆိုတာ animation အနေနဲ့တွေ့နိုင်ပါတယ်။
+    ကလစ်ကို မည်သို့ဖွင့်ပြီး cable ကို ထည့်ရမည်ကို ပြသထားသော လှုပ်ရှားပုံကို [Raspberry Pi Camera module စတင်အသုံးပြုခြင်းဆိုင်ရာ စာရွက်စာတမ်း](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![The ribbon cable inserted into the camera module](../../../../../translated_images/my/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![Camera module ထဲသို့ ထည့်ထားသော ribbon cable](../../../../../translated_images/my/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Grove Base Hat ကို Pi မှာဖယ်ရှားပါ။
+1. Pi မှ Grove Base Hat ကို ဖြုတ်ပါ။
 
-1. Ribbon cable ကို Grove Base Hat ရဲ့ camera slot မှတဆင့်ဖြတ်ပါ။ Cable ရဲ့ blue side က **A0**, **A1** စတဲ့ analog ports ကိုကြည့်နေတဲ့အနေအထားဖြစ်ရပါမယ်။
+1. Ribbon cable ကို Grove Base Hat ရှိ ကင်မရာအပေါက်မှတစ်ဆင့် ဖြတ်သွင်းပါ။ cable ၏ အပြာရောင်ဘက်သည် **A0**, **A1** စသည်ဖြင့် အမည်တပ်ထားသော analog port များဘက်သို့ မျက်နှာမူနေကြောင်း သေချာပါစေ။
 
-    ![The ribbon cable passing through the grove base hat](../../../../../translated_images/my/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Grove Base Hat မှတစ်ဆင့် ဖြတ်သွင်းထားသော ribbon cable](../../../../../translated_images/my/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. Ribbon cable ကို Pi ရဲ့ camera port မှာထည့်ပါ။ အနက်ရောင် clip ကိုပြန်ဆွဲထုတ်ပြီး cable ကိုထည့်ပါ၊ ပြီးရင် clip ကိုပြန် push လုပ်ပါ။ Cable ရဲ့ blue side က USB နဲ့ ethernet ports ကိုကြည့်နေတဲ့အနေအထားဖြစ်ရပါမယ်။
+1. Ribbon cable ကို Pi ရှိ ကင်မရာ port ထဲသို့ ထည့်ပါ။ တစ်ဖန် အနက်ရောင်ပလတ်စတစ်ကလစ်ကို အပေါ်သို့ ဆွဲဖွင့်ပြီး cable ကို ထည့်ကာ ကလစ်ကို ပြန်ဖိပါ။ Cable ၏ အပြာရောင်ဘက်သည် USB နှင့် ethernet port များဘက်သို့ မျက်နှာမူနေသင့်သည်။
 
-    ![The ribbon cable connected to the camera socket on the Pi](../../../../../translated_images/my/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
+    ![Pi ရှိ ကင်မရာ socket သို့ ချိတ်ဆက်ထားသော ribbon cable](../../../../../translated_images/my/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Grove Base Hat ကိုပြန်တပ်ပါ။
+1. Grove Base Hat ကို ပြန်တပ်ပါ။
 
-## ကင်မရာကိုပရိုဂရမ်ရေးပါ
+## ကင်မရာကို ပရိုဂရမ်ရေးခြင်း
 
-Raspberry Pi ကို [PiCamera](https://pypi.org/project/picamera/) Python library ကိုအသုံးပြုပြီး ကင်မရာကိုအသုံးပြုနိုင်ပါတယ်။
+ယခုအခါ Raspberry Pi တွင် ကင်မရာကို အသုံးပြုရန် [PiCamera](https://pypi.org/project/picamera/) Python library ကို အသုံးပြုပြီး ပရိုဂရမ်ရေးနိုင်သည်။
 
-### အလုပ် - legacy camera mode ကို enable လုပ်ပါ
+### လုပ်ငန်းတာဝန် - legacy camera mode ကို ဖွင့်ခြင်း
 
-Raspberry Pi OS Bullseye ထွက်ရှိလာတာနဲ့အတူ OS နဲ့လာတဲ့ camera software ကပြောင်းလဲသွားပါတယ်၊ ဒါကြောင့် PiCamera က default အနေဖြင့်မအလုပ်လုပ်တော့ပါဘူး။ PiCamera2 ဆိုတဲ့အစားထိုး software တစ်ခုကိုဖွံ့ဖြိုးနေပါတယ်၊ ဒါပေမယ့် အခုအချိန်မှာအသုံးပြုဖို့မပြင်ဆင်ရသေးပါဘူး။
+ကံမကောင်းစွာဖြင့် Raspberry Pi OS Bullseye ကို ထုတ်ဝေပြီးနောက် OS နှင့်အတူ ပါလာသော ကင်မရာဆော့ဖ်ဝဲ ပြောင်းလဲသွားသဖြင့် မူလသတ်မှတ်ချက်အရ PiCamera အလုပ်မလုပ်တော့ပါ။ PiCamera2 ဟုခေါ်သော အစားထိုးဗားရှင်းကို ပြုလုပ်နေဆဲဖြစ်သော်လည်း ယခုအချိန်တွင် အသုံးပြုရန် အဆင်သင့်မဖြစ်သေးပါ။
 
-အခုအချိန်မှာ Pi ကို legacy camera mode မှာထားပြီး PiCamera ကိုအလုပ်လုပ်စေနိုင်ပါတယ်။ Camera socket က default အနေဖြင့် disable ဖြစ်နေပါတယ်၊ ဒါပေမယ့် legacy camera software ကိုဖွင့်လိုက်တာနဲ့ socket ကိုအလိုအလျောက် enable ဖြစ်သွားပါမယ်။
+လောလောဆယ် PiCamera အလုပ်လုပ်နိုင်စေရန် Pi ကို legacy camera mode သို့ ပြောင်းနိုင်သည်။ ကင်မရာ socket ကိုလည်း မူလသတ်မှတ်ချက်အရ ပိတ်ထားသော်လည်း legacy camera software ကို ဖွင့်လိုက်သည်နှင့် socket ကို အလိုအလျောက် ဖွင့်ပေးသည်။
 
-1. Pi ကိုဖွင့်ပြီး boot ဖြစ်အောင်စောင့်ပါ။
+1. Pi ကို ဖွင့်ပြီး စတင်တက်လာသည်အထိ စောင့်ပါ။
 
-1. VS Code ကို Pi မှာတိုက်ရိုက်ဖွင့်ပါ၊ ဒါမှမဟုတ် Remote SSH extension ကိုအသုံးပြုပြီးချိတ်ဆက်ပါ။
+1. Pi ပေါ်တွင် တိုက်ရိုက်ဖြစ်စေ၊ Remote SSH extension မှတစ်ဆင့် ချိတ်ဆက်၍ဖြစ်စေ VS Code ကို ဖွင့်ပါ။
 
-1. Terminal မှာအောက်ပါ command တွေကို run လုပ်ပါ။
+1. သင်၏ terminal မှ အောက်ပါ command များကို လုပ်ဆောင်ပါ။
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    ဒီ command က legacy camera software ကို enable လုပ်ပြီး Pi ကို reboot လုပ်ပါမယ်။
+    ဤလုပ်ဆောင်ချက်သည် legacy camera software ကို ဖွင့်ပေးမည့် setting ကို ပြောင်းလဲပြီး၊ ထို setting အကျိုးသက်ရောက်စေရန် Pi ကို ပြန်လည်စတင်မည်။
 
-1. Pi ကို reboot ဖြစ်အောင်စောင့်ပြီး VS Code ကိုပြန်ဖွင့်ပါ။
+1. Pi ပြန်လည်စတင်သည်အထိ စောင့်ပြီးနောက် VS Code ကို ပြန်ဖွင့်ပါ။
 
-### အလုပ် - ကင်မရာကိုပရိုဂရမ်ရေးပါ
+### လုပ်ငန်းတာဝန် - ကင်မရာကို ပရိုဂရမ်ရေးခြင်း
 
-Device ကိုပရိုဂရမ်ရေးပါ။
+စက်ပစ္စည်းအတွက် ပရိုဂရမ်ရေးပါ။
 
-1. Terminal မှာ `pi` user ရဲ့ home directory မှာ `fruit-quality-detector` ဆိုတဲ့ folder တစ်ခုဖန်တီးပါ။ ဒီ folder မှာ `app.py` ဆိုတဲ့ file တစ်ခုဖန်တီးပါ။
+1. Terminal မှ `pi` အသုံးပြုသူ၏ home directory တွင် အမည် `fruit-quality-detector`ဟုခေါ်သော folder အသစ်တစ်ခု ဖန်တီးပါ။ ထို folder ထဲတွင် အမည် `app.py`.
 
-1. Folder ကို VS Code မှာဖွင့်ပါ။
+1. ဤ folder ကို VS Code တွင် ဖွင့်ပါ။
 
-1. ကင်မရာနဲ့အပြန်အလှန်လုပ်ဆောင်ဖို့ PiCamera Python library ကိုအသုံးပြုနိုင်ပါတယ်။ Pip package ကိုအောက်ပါ command နဲ့ install လုပ်ပါ။
+1. ကင်မရာနှင့် အပြန်အလှန်လုပ်ဆောင်ရန် PiCamera Python library ကို အသုံးပြုနိုင်သည်။ ၎င်းအတွက် Pip package ကို အောက်ပါ command ဖြင့် ထည့်သွင်းပါ။
 
     ```sh
     pip3 install picamera
     ```
 
-1. `app.py` file မှာအောက်ပါ code ကိုထည့်ပါ။
+1. အောက်ပါ code ကို သင်၏ `app.py` ဖိုင်ထဲသို့ ထည့်ပါ။
 
     ```python
     import io
@@ -85,9 +85,9 @@ Device ကိုပရိုဂရမ်ရေးပါ။
     from picamera import PiCamera
     ```
 
-    ဒီ code ကလိုအပ်တဲ့ library တွေကို import လုပ်ပြီး `PiCamera` library ကိုပါထည့်ထားပါတယ်။
+    ဤ code သည် လိုအပ်သော library အချို့ကို import လုပ်သည်။ ၎င်းတို့ထဲတွင် `PiCamera` library လည်း ပါဝင်သည်။
 
-1. ကင်မရာကို initialize လုပ်ဖို့အောက်ပါ code ကိုထည့်ပါ။
+1. ကင်မရာကို စတင်ပြင်ဆင်ရန် အောက်ပါ code ကို ၎င်းအောက်တွင် ထည့်ပါ။
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Device ကိုပရိုဂရမ်ရေးပါ။
     time.sleep(2)
     ```
 
-    ဒီ code က PiCamera object တစ်ခုကိုဖန်တီးပြီး resolution ကို 640x480 အဖြစ်သတ်မှတ်ထားပါတယ်။ Resolution ပိုမြင့်တဲ့အတိုင်း (3280x2464 အထိ) support လုပ်ပေမယ့် image classifier က resolution သေးတဲ့ရုပ်ပုံ (227x227) တွေမှာအလုပ်လုပ်တာကြောင့် resolution ပိုကြီးတဲ့ရုပ်ပုံတွေကို capture လုပ်ဖို့မလိုအပ်ပါဘူး။
+    ဤ code သည် PiCamera object တစ်ခုကို ဖန်တီးပြီး resolution ကို 640x480 ဟု သတ်မှတ်သည်။ ပိုမိုမြင့်မားသော resolution များကိုလည်း ပံ့ပိုးထားသော်လည်း (3280x2464 အထိ)image classifier သည် ပိုမိုသေးငယ်သော ပုံများဖြင့် လုပ်ဆောင်သည် (227x227) ဖြစ်သောကြောင့် ပိုကြီးသောပုံများကို ရိုက်ကူးပြီး ပို့ရန် မလိုအပ်ပါ။
 
-    `camera.rotation = 0` ဆိုတဲ့ line ကရုပ်ပုံရဲ့ rotation ကိုသတ်မှတ်ပါတယ်။ Ribbon cable က ကင်မရာရဲ့အောက်ဘက်ကိုဝင်လာပေမယ့် ကင်မရာကို item ကို classify လုပ်ဖို့အဆင်ပြေစေဖို့လှည့်ထားရင် rotation ကိုလိုအပ်တဲ့အတိုင်းပြောင်းနိုင်ပါတယ်။
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
     ![The camera hanging down over a drink can](../../../../../translated_images/my/pi-camera-upside-down.5376961ba3145988.webp)
 
-    ဥပမာ၊ ribbon cable ကိုအပေါ်ဘက်မှာထားပြီး ကင်မရာကိုအောက်ဘက်ကိုလှည့်ထားရင် rotation ကို 180 အဖြစ်သတ်မှတ်ပါ။
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    ကင်မရာကိုစတင်ဖို့အချိန်အနည်းငယ်လိုအပ်တာကြောင့် `time.sleep(2)` ကိုထည့်ထားပါတယ်။
+    ကင်မရာ စတင်ရန် စက္ကန့်အနည်းငယ် ကြာသောကြောင့် `time.sleep(2)`
 
-1. ရုပ်ပုံကို binary data အနေနဲ့ capture လုပ်ဖို့အောက်ပါ code ကိုထည့်ပါ။
+1. ပုံကို binary data အဖြစ် ရိုက်ကူးရန် အောက်ပါ code ကို ၎င်းအောက်တွင် ထည့်ပါ။
 
     ```python
     image = io.BytesIO()
@@ -119,28 +119,30 @@ Device ကိုပရိုဂရမ်ရေးပါ။
     image.seek(0)
     ```
 
-    ဒီ code က binary data ကိုသိမ်းဆည်းဖို့ `BytesIO` object တစ်ခုကိုဖန်တီးပါတယ်။ ရုပ်ပုံကို JPEG file အနေနဲ့ကင်မရာမှဖတ်ပြီး ဒီ object မှာသိမ်းဆည်းပါတယ်။ ဒီ object မှာ data ရဲ့ position indicator ရှိပြီး data ကိုအဆုံးထိရေးနိုင်ဖို့အတွက် `image.seek(0)` line က position ကိုအစမှပြန်ရွှေ့ပါတယ်။
+    ဤ code သည် binary data သိမ်းဆည်းရန် `BytesIO` object တစ်ခုကို ဖန်တီးသည်။ ပုံကို ကင်မရာမှ JPEG ဖိုင်အဖြစ် ဖတ်ယူပြီး ဤ object ထဲတွင် သိမ်းဆည်းသည်။ လိုအပ်ပါက နောက်ထပ် data များကို အဆုံးတွင် ရေးနိုင်ရန်၊ ဤ object တွင် data အတွင်းရှိ လက်ရှိနေရာကို သိရှိစေသည့် position indicator တစ်ခု ပါရှိသည်။ ထို့ကြောင့် `image.seek(0)` စာကြောင်းသည် နောက်ပိုင်းတွင် data အားလုံးကို ဖတ်ရှုနိုင်ရန် position ကို အစသို့ ပြန်ရွှေ့ပေးသည်။
 
-1. ရုပ်ပုံကို file အနေနဲ့သိမ်းဆည်းဖို့အောက်ပါ code ကိုထည့်ပါ။
+1. ဤအောက်တွင် ပုံကို ဖိုင်တစ်ခုထဲ သိမ်းရန် အောက်ပါ code ကို ထည့်ပါ။
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    ဒီ code က `image.jpg` ဆိုတဲ့ file ကိုဖွင့်ပြီး `BytesIO` object မှာရှိတဲ့ data ကိုဖတ်ပြီး file ထဲကိုရေးပါတယ်။
+    ဤ code သည် အမည် `image.jpg` ရှိသော ဖိုင်ကို ရေးသားရန်အတွက် ဖွင့်ပြီးနောက် `BytesIO` object ထဲမှ data အားလုံးကို ဖတ်ယူကာ ဖိုင်ထဲသို့ ရေးသားသည်။
 
-    > 💁 ရုပ်ပုံကို `BytesIO` object အစား file ထဲကိုတိုက်ရိုက် capture လုပ်နိုင်ပါတယ်။ `camera.capture` call မှာ file name ကိုပေးရုံပါပဲ။ ဒီသင်ခန်းစာမှာ `BytesIO` object ကိုအသုံးပြုတာက image classifier ကိုရုပ်ပုံကိုပို့ဖို့အတွက်ပါ။
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. ကင်မရာကိုတစ်ခုခုကိုရိုက်ဖို့ point လုပ်ပြီး code ကို run လုပ်ပါ။
+1. ကင်မရာကို အရာဝတ္ထုတစ်ခုဆီ ဦးတည်ပြီး ဤ code ကို လုပ်ဆောင်ပါ။
 
-1. ရုပ်ပုံတစ်ပုံကို capture လုပ်ပြီး `image.jpg` အနေနဲ့ current folder မှာသိမ်းဆည်းပါမယ်။ VS Code explorer မှာ file ကိုတွေ့နိုင်ပါမယ်။ File ကိုရွေးပြီးရုပ်ပုံကိုကြည့်ပါ။ Rotation လိုအပ်ရင် `camera.rotation = 0` line ကို update လုပ်ပြီးရုပ်ပုံကိုပြန်ရိုက်ပါ။
+1. ပုံတစ်ပုံကို ရိုက်ကူးပြီး လက်ရှိ folder ထဲတွင် `image.jpg` အဖြစ် သိမ်းဆည်းမည်။ ဤဖိုင်ကို VS Code explorer တွင် တွေ့ရမည်။ ပုံကို ကြည့်ရန် ဖိုင်ကို ရွေးပါ။ လှည့်ရန်လိုအပ်ပါက `camera.rotation = 0` စာကြောင်းကို လိုအပ်သလို ပြင်ဆင်ပြီး နောက်ထပ်ပုံတစ်ပုံ ရိုက်ပါ။
 
-> 💁 ဒီ code ကို [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) folder မှာတွေ့နိုင်ပါတယ်။
+> 💁 ဤ code ကို [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) folder ထဲတွင် တွေ့နိုင်သည်။
 
-😀 သင့်ရဲ့ကင်မရာပရိုဂရမ်ရေးခြင်းအောင်မြင်ခဲ့ပါပြီ!
+😀 သင့်ကင်မရာပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတရားရှိသော အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်မှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,126 +1,128 @@
 # Migreer je plant naar de cloud
 
-![Een schetsnotitie-overzicht van deze les](../../../../../translated_images/nl/lesson-8.3f21f3c11159e6a0.webp)
+![Een overzicht van deze les in sketchnote-stijl](../../../../../translated_images/nl/lesson-8.3f21f3c11159e6a0.webp)
 
-> Schetsnotitie door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Sketchnote van [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze les werd gegeven als onderdeel van het [IoT voor Beginners Project 2 - Digitale Landbouw serie](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Deze les werd gegeven als onderdeel van de [IoT for Beginners Project 2 - Digital Agriculture-reeks](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) van de [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Verbind je apparaat met de cloud via Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Verbind je apparaat met de cloud met Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
 ## Quiz voorafgaand aan de les
 
 [Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
-## Introductie
+## Inleiding
 
-In de vorige les heb je geleerd hoe je je plant kunt verbinden met een MQTT-broker en een relais kunt bedienen via servercode die lokaal draait. Dit vormt de kern van het soort internetverbonden geautomatiseerd bewateringssysteem dat wordt gebruikt, van individuele planten thuis tot commerciële boerderijen.
+In de vorige les heb je geleerd hoe je je plant met een MQTT-broker verbindt en een relais aanstuurt vanuit servercode die lokaal wordt uitgevoerd. Dit vormt de basis van het soort geautomatiseerd bewateringssysteem met internetverbinding dat wordt gebruikt voor individuele planten thuis tot aan commerciële boerderijen.
 
-Het IoT-apparaat communiceerde met een openbare MQTT-broker om de principes te demonstreren, maar dit is niet de meest betrouwbare of veilige manier. In deze les leer je over de cloud en de IoT-mogelijkheden die worden geboden door openbare clouddiensten. Je leert ook hoe je je plant kunt migreren naar een van deze clouddiensten vanaf de openbare MQTT-broker.
+Het IoT-apparaat communiceerde met een openbare MQTT-broker om de principes te demonstreren, maar dit is niet de meest betrouwbare of veilige manier. In deze les leer je over de cloud en de IoT-mogelijkheden van openbare cloudservices. Je leert ook hoe je je plant kunt migreren van de openbare MQTT-broker naar een van deze cloudservices.
 
 In deze les behandelen we:
 
-* [Wat is de cloud?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Maak een cloudabonnement aan](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cloud IoT-diensten](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Maak een IoT-dienst in de cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Communiceer met IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Verbind je apparaat met de IoT-dienst](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Wat is de cloud?](#what-is-the-cloud)
+* [Een cloudabonnement aanmaken](#create-a-cloud-subscription)
+* [IoT-cloudservices](#cloud-iot-services)
+* [Een IoT-service in de cloud aanmaken](#create-an-iot-service-in-the-cloud)
+* [Communiceren met IoT Hub](#communicate-with-iot-hub)
+* [Je apparaat verbinden met de IoT-service](#connect-your-device-to-the-iot-service)
 
 ## Wat is de cloud?
 
-Vóór de cloud, wanneer een bedrijf diensten wilde aanbieden aan hun werknemers (zoals databases of bestandsopslag) of aan het publiek (zoals websites), bouwden en beheerden ze een datacenter. Dit varieerde van een kamer met een klein aantal computers tot een gebouw met veel computers. Het bedrijf beheerde alles, waaronder:
+Vóór de cloud, wanneer een bedrijf diensten wilde aanbieden aan zijn werknemers (zoals databases of bestandsopslag), of aan het publiek (zoals websites), bouwde en beheerde het een datacenter. Dat kon variëren van een ruimte met een klein aantal computers tot een gebouw met veel computers. Het bedrijf beheerde alles, waaronder:
 
-* Computers kopen
+* Computers aanschaffen
 * Hardwareonderhoud
-* Stroom en koeling
+* Stroomvoorziening en koeling
 * Netwerken
-* Beveiliging, inclusief het beveiligen van het gebouw en de software op de computers
-* Software-installatie en updates
+* Beveiliging, waaronder de beveiliging van het gebouw en van de software op de computers
+* Software installeren en bijwerken
 
-Dit kon erg duur zijn, vereiste een breed scala aan gekwalificeerde medewerkers en was erg traag om aan te passen wanneer nodig. Bijvoorbeeld, als een online winkel een drukke feestdagenseizoen moest plannen, moesten ze maanden van tevoren extra hardware kopen, configureren, installeren en de software installeren om hun verkoopproces te draaien. Na het feestdagenseizoen, wanneer de verkoop weer daalt, zouden ze achterblijven met computers die ze hebben betaald maar die tot het volgende drukke seizoen ongebruikt blijven.
+Dit kon erg duur zijn, vereiste een breed scala aan geschoolde medewerkers en was lastig snel aan te passen wanneer dat nodig was. Als een webwinkel bijvoorbeeld rekening wilde houden met een drukke feestdagenperiode, moest het bedrijf maanden van tevoren plannen om meer hardware aan te schaffen, deze te configureren en te installeren, en de software voor het verkoopproces te installeren. Wanneer de feestdagenperiode voorbij was en de verkoop weer terugliep, bleven de computers waarvoor het bedrijf had betaald ongebruikt staan tot het volgende drukke seizoen.
 
-✅ Denk je dat dit bedrijven in staat zou stellen om snel te handelen? Als een online kledingwinkel plotseling populair wordt omdat een beroemdheid in hun kleding is gezien, zouden ze dan snel genoeg hun computerkracht kunnen vergroten om de plotselinge toestroom van bestellingen aan te kunnen?
+✅ Denk je dat bedrijven hierdoor snel konden handelen? Als een online kledingwinkel plotseling populair werd doordat een beroemdheid in hun kleding werd gezien, zouden ze hun rekenkracht dan snel genoeg kunnen uitbreiden om de plotselinge toestroom van bestellingen aan te kunnen?
 
-### Iemand anders zijn computer
+### De computer van iemand anders
 
-De cloud wordt vaak gekscherend 'iemand anders zijn computer' genoemd. Het oorspronkelijke idee was simpel: in plaats van computers te kopen, huur je de computer van iemand anders. Iemand anders, een cloudcomputingprovider, zou enorme datacenters beheren. Zij zouden verantwoordelijk zijn voor het kopen en installeren van de hardware, het beheren van stroom en koeling, netwerken, gebouwbeveiliging, hardware- en software-updates, alles. Als klant huur je de computers die je nodig hebt, huurt meer wanneer de vraag piekt en vermindert het aantal dat je huurt als de vraag daalt. Deze cloud-datacenters bevinden zich overal ter wereld.
+De cloud wordt vaak voor de grap 'de computer van iemand anders' genoemd. Het oorspronkelijke idee was eenvoudig: in plaats van computers te kopen, huur je de computer van iemand anders. Iemand anders, een cloudprovider, beheert dan enorme datacenters. Die is verantwoordelijk voor de aanschaf en installatie van hardware, het beheer van stroomvoorziening en koeling, netwerken, de beveiliging van gebouwen, hardware- en software-updates, kortom alles. Als klant huur je de computers die je nodig hebt, huur je er meer wanneer de vraag piekt en verminder je het aantal wanneer de vraag afneemt. Deze datacenters van cloudproviders staan overal ter wereld.
 
-![Een Microsoft cloud-datacenter](../../../../../translated_images/nl/azure-region-existing.73f704604f2aa6cb.webp)
-![Een geplande uitbreiding van een Microsoft cloud-datacenter](../../../../../translated_images/nl/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Een Microsoft-clouddatacenter](../../../../../translated_images/nl/azure-region-existing.73f704604f2aa6cb.webp)
+![Een geplande uitbreiding van een Microsoft-clouddatacenter](../../../../../translated_images/nl/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Deze datacenters kunnen meerdere vierkante kilometers groot zijn. De bovenstaande afbeeldingen zijn een paar jaar geleden genomen bij een Microsoft cloud-datacenter en tonen de oorspronkelijke grootte, samen met een geplande uitbreiding. Het gebied dat is vrijgemaakt voor de uitbreiding is meer dan 5 vierkante kilometer.
+Deze datacenters kunnen meerdere vierkante kilometers groot zijn. De bovenstaande afbeeldingen zijn een paar jaar geleden gemaakt bij een Microsoft-clouddatacenter en tonen de oorspronkelijke omvang en een geplande uitbreiding. Het terrein dat voor de uitbreiding is vrijgemaakt, is meer dan 5 vierkante kilometer groot.
 
-> 💁 Deze datacenters vereisen zulke grote hoeveelheden stroom dat sommige hun eigen energiecentrales hebben. Vanwege hun grootte en het niveau van investeringen van de cloudproviders zijn ze meestal erg milieuvriendelijk. Ze zijn efficiënter dan enorme aantallen kleine datacenters, draaien voornamelijk op hernieuwbare energie en cloudproviders werken hard om afval te verminderen, watergebruik te beperken en bossen opnieuw aan te planten om de ruimte te compenseren die nodig was om datacenters te bouwen. Je kunt meer lezen over hoe een cloudprovider werkt aan duurzaamheid op de [Azure duurzaamheidssite](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Deze datacenters verbruiken zoveel stroom dat sommige hun eigen elektriciteitscentrales hebben. Door hun omvang en de grote investeringen van cloudproviders zijn ze doorgaans zeer milieuvriendelijk. Ze zijn efficiënter dan een groot aantal kleine datacenters, draaien grotendeels op hernieuwbare energie en cloudproviders doen hun best om afval te verminderen, het waterverbruik terug te dringen en bossen aan te planten ter compensatie van de bossen die zijn gekapt om ruimte te maken voor datacenters. Lees meer over hoe een cloudprovider aan duurzaamheid werkt op de [Azure-site over duurzaamheid](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Doe wat onderzoek: Lees meer over de grote clouds zoals [Azure van Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) of [GCP van Google](https://cloud.google.com). Hoeveel datacenters hebben ze en waar bevinden ze zich in de wereld?
+✅ Doe wat onderzoek: lees meer over de grote cloudplatforms, zoals [Azure van Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) of [GCP van Google](https://cloud.google.com). Hoeveel datacenters hebben ze en waar ter wereld staan die?
 
-Het gebruik van de cloud houdt de kosten laag voor bedrijven en stelt hen in staat zich te concentreren op waar ze goed in zijn, terwijl de cloudcomputingexpertise in handen blijft van de provider. Bedrijven hoeven geen datacenterruimte meer te huren of kopen, verschillende providers te betalen voor connectiviteit en stroom, of experts in dienst te nemen. In plaats daarvan kunnen ze één maandelijkse rekening betalen aan de cloudprovider om alles te laten verzorgen.
+Het gebruik van de cloud houdt de kosten voor bedrijven laag en stelt ze in staat zich te richten op waar ze goed in zijn, terwijl de provider de expertise op het gebied van cloudcomputing levert. Bedrijven hoeven niet langer ruimte in een datacenter te huren of te kopen, verschillende providers te betalen voor verbindingen en stroom, of experts in dienst te nemen. In plaats daarvan kunnen ze één maandelijkse rekening aan de cloudprovider betalen, die alles voor hen regelt.
 
-De cloudprovider kan vervolgens schaalvoordelen gebruiken om de kosten te verlagen, computers in bulk tegen lagere kosten kopen, investeren in tooling om hun werkbelasting voor onderhoud te verminderen, en zelfs hun eigen hardware ontwerpen en bouwen om hun cloudaanbod te verbeteren.
+De cloudprovider kan vervolgens schaalvoordelen benutten om de kosten te verlagen: computers in grote hoeveelheden tegen lagere prijzen inkopen, investeren in hulpmiddelen om de onderhoudslast te verminderen en zelfs eigen hardware ontwerpen en bouwen om het cloudaanbod te verbeteren.
 
 ### Microsoft Azure
 
-Azure is de ontwikkelaarscloud van Microsoft, en dit is de cloud die je zult gebruiken voor deze lessen. De onderstaande video geeft een korte introductie van Azure:
+Azure is de ontwikkelaarscloud van Microsoft en dit is de cloud die je voor deze lessen gaat gebruiken. De onderstaande video geeft een kort overzicht van Azure:
 
-[![Overzicht van Azure video](../../../../../translated_images/nl/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Video met een overzicht van Azure](../../../../../translated_images/nl/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Maak een cloudabonnement aan
+## Een cloudabonnement aanmaken
 
-Om diensten in de cloud te gebruiken, moet je je aanmelden voor een abonnement bij een cloudprovider. Voor deze les meld je je aan voor een Microsoft Azure-abonnement. Als je al een Azure-abonnement hebt, kun je deze taak overslaan. De abonnementsdetails die hier worden beschreven zijn correct op het moment van schrijven, maar kunnen veranderen.
+Om clouddiensten te gebruiken, moet je je aanmelden voor een abonnement bij een cloudprovider. Voor deze les meld je je aan voor een Microsoft Azure-abonnement. Als je al een Azure-abonnement hebt, kun je deze taak overslaan. De abonnementsgegevens die hier worden beschreven, waren correct op het moment van schrijven, maar kunnen veranderen.
 
-> 💁 Als je deze lessen via je school volgt, heb je mogelijk al een Azure-abonnement beschikbaar. Controleer dit bij je docent.
+> 💁 Als je deze lessen via je school volgt, heb je mogelijk al toegang tot een Azure-abonnement. Vraag het na bij je docent.
 
-Er zijn twee verschillende soorten gratis Azure-abonnementen waarvoor je je kunt aanmelden:
+Je kunt je aanmelden voor twee verschillende soorten gratis Azure-abonnementen:
 
-* **Azure voor Studenten** - Dit is een abonnement ontworpen voor studenten van 18 jaar en ouder. Je hebt geen creditcard nodig om je aan te melden en je gebruikt je school-e-mailadres om te bevestigen dat je student bent. Bij aanmelding krijg je US$100 om te besteden aan cloudresources, samen met gratis diensten, waaronder een gratis versie van een IoT-dienst. Dit abonnement duurt 12 maanden en kan elk jaar worden verlengd zolang je student blijft.
+* **Azure for Students** - Dit abonnement is bedoeld voor studenten van 18 jaar en ouder. Je hebt geen creditcard nodig om je aan te melden en je gebruikt het e-mailadres van je school om te bevestigen dat je student bent. Wanneer je je aanmeldt, krijg je US$100 om aan cloudresources te besteden, plus gratis services, waaronder een gratis versie van een IoT-service. Dit abonnement is 12 maanden geldig en je kunt het elk jaar verlengen zolang je student bent.
 
-* **Azure gratis abonnement** - Dit is een abonnement voor iedereen die geen student is. Je hebt een creditcard nodig om je aan te melden, maar je kaart wordt niet belast; deze wordt alleen gebruikt om te verifiëren dat je een echt persoon bent en geen bot. Je krijgt $200 tegoed om te gebruiken in de eerste 30 dagen voor elke dienst, samen met gratis niveaus van Azure-diensten. Zodra je tegoed is opgebruikt, wordt je kaart niet belast tenzij je overschakelt naar een abonnement op basis van gebruik.
+* **Gratis Azure-abonnement** - Dit abonnement is bedoeld voor iedereen die geen student is. Je hebt een creditcard nodig om je aan te melden voor het abonnement, maar er worden geen kosten van je kaart afgeschreven. De kaart wordt alleen gebruikt om te controleren of je een echt persoon bent en geen bot. Je krijgt $200 tegoed om in de eerste 30 dagen aan elke service te besteden, plus gratis versies van Azure-services. Zodra je tegoed op is, worden er geen kosten van je kaart afgeschreven, tenzij je overstapt op een abonnement met betalen naar gebruik.
 
-> 💁 Microsoft biedt een Azure voor Studenten Starter-abonnement aan voor studenten onder de 18 jaar, maar op het moment van schrijven ondersteunt dit geen IoT-diensten.
+> 💁 Microsoft biedt ook een Azure for Students Starter-abonnement aan voor studenten jonger dan 18 jaar, maar op het moment van schrijven ondersteunt dit geen IoT-services.
 
 ### Taak - meld je aan voor een gratis cloudabonnement
 
-Als je een student bent van 18 jaar of ouder, kun je je aanmelden voor een Azure voor Studenten-abonnement. Je moet dit valideren met een school-e-mailadres. Dit kan op twee manieren:
+Als je 18 jaar of ouder bent en student bent, kun je je aanmelden voor een Azure for Students-abonnement. Je moet dit bevestigen met een e-mailadres van je school. Dat kan op twee manieren:
 
-* Meld je aan voor een GitHub Student Developer Pack op [education.github.com/pack](https://education.github.com/pack). Dit geeft je toegang tot een reeks tools en aanbiedingen, waaronder GitHub en Microsoft Azure. Zodra je je aanmeldt voor het Developer Pack, kun je vervolgens het Azure voor Studenten-aanbod activeren.
+* Meld je aan voor het GitHub Student Developer Pack via [education.github.com/pack](https://education.github.com/pack). Hiermee krijg je toegang tot allerlei hulpmiddelen en aanbiedingen, waaronder GitHub en Microsoft Azure. Nadat je je voor het Developer Pack hebt aangemeld, kun je de aanbieding voor Azure for Students activeren.
 
-* Meld je direct aan voor een Azure voor Studenten-account op [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Meld je rechtstreeks aan voor een Azure for Students-account via [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Als je school-e-mailadres niet wordt herkend, meld dit dan via een [issue in deze repo](https://github.com/Microsoft/IoT-For-Beginners/issues) en we zullen kijken of het kan worden toegevoegd aan de Azure voor Studenten-toegangslijst.
+> ⚠️ Als je e-mailadres van je school niet wordt herkend, maak dan een [issue aan in deze repo](https://github.com/Microsoft/IoT-For-Beginners/issues) en dan kijken we of het kan worden toegevoegd aan de acceptatielijst voor Azure for Students.
 
-Als je geen student bent of geen geldig school-e-mailadres hebt, kun je je aanmelden voor een Azure Gratis abonnement.
+Als je geen student bent of geen geldig e-mailadres van je school hebt, kun je je aanmelden voor een gratis Azure-abonnement.
 
-* Meld je aan voor een Azure Gratis abonnement op [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Meld je aan voor een gratis Azure-abonnement via [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
-## Cloud IoT-diensten
+## IoT-cloudservices
 
-De openbare test-MQTT-broker die je hebt gebruikt is een geweldig hulpmiddel om te leren, maar heeft een aantal nadelen als hulpmiddel voor commercieel gebruik:
+De openbare MQTT-testbroker die je hebt gebruikt, is handig om mee te leren, maar heeft een aantal nadelen voor commercieel gebruik:
 
 * Betrouwbaarheid - het is een gratis dienst zonder garanties en kan op elk moment worden uitgeschakeld
-* Beveiliging - het is openbaar, dus iedereen kan je telemetrie bekijken of commando's sturen om je hardware te bedienen
-* Prestaties - het is ontworpen voor slechts een paar testberichten en zou niet bestand zijn tegen een grote hoeveelheid berichten
-* Ontdekking - er is geen manier om te weten welke apparaten zijn verbonden
+* Beveiliging - de dienst is openbaar, dus iedereen kan naar je telemetrie luisteren of opdrachten sturen om je hardware aan te sturen
+* Prestaties - de dienst is ontworpen voor slechts een paar testberichten en kan dus geen grote hoeveelheid berichten verwerken
+* Detectie - er is geen manier om te zien welke apparaten verbonden zijn
 
-IoT-diensten in de cloud lossen deze problemen op. Ze worden onderhouden door grote cloudproviders die zwaar investeren in betrouwbaarheid en klaarstaan om eventuele problemen op te lossen. Ze hebben ingebouwde beveiliging om te voorkomen dat hackers je gegevens lezen of ongewenste commando's sturen. Ze zijn ook zeer performant, in staat om miljoenen berichten per dag te verwerken, en maken gebruik van de cloud om naar behoefte te schalen.
+IoT-services in de cloud lossen deze problemen op. Ze worden beheerd door grote cloudproviders die flink investeren in betrouwbaarheid en klaarstaan om problemen op te lossen. Beveiliging is ingebouwd om te voorkomen dat hackers je gegevens lezen of ongewenste opdrachten versturen. Ze leveren ook hoge prestaties en kunnen dagelijks vele miljoenen berichten verwerken, waarbij ze de schaalbaarheid van de cloud benutten om aan de behoeften te voldoen.
 
-> 💁 Hoewel je voor deze voordelen een maandelijkse vergoeding betaalt, bieden de meeste cloudproviders een gratis versie van hun IoT-dienst aan met een beperkt aantal berichten per dag of apparaten die kunnen verbinden. Deze gratis versie is meestal meer dan genoeg voor een ontwikkelaar om de dienst te leren kennen. In deze les gebruik je een gratis versie.
+> 💁 Voor deze voordelen betaal je een maandelijks bedrag, maar de meeste cloudproviders bieden een gratis versie van hun IoT-service aan, met een beperkt aantal berichten per dag of een beperkt aantal apparaten dat verbinding kan maken. Deze gratis versie is doorgaans ruim voldoende om als ontwikkelaar met de service te leren werken. In deze les gebruik je een gratis versie.
 
-IoT-apparaten verbinden met een clouddienst via een apparaat-SDK (een bibliotheek die code biedt om te werken met de functies van de dienst) of rechtstreeks via een communicatieprotocol zoals MQTT of HTTP. De apparaat-SDK is meestal de gemakkelijkste route omdat deze alles voor je afhandelt, zoals weten welke onderwerpen gepubliceerd of geabonneerd moeten worden en hoe beveiliging moet worden afgehandeld.
+IoT-apparaten maken verbinding met een cloudservice met behulp van een apparaat-SDK (een bibliotheek met code om met de functies van de service te werken), of rechtstreeks via een communicatieprotocol zoals MQTT of HTTP. De apparaat-SDK is meestal de eenvoudigste optie, omdat die alles voor je regelt, zoals bepalen welke topics je publiceert of waarop je je abonneert en hoe de beveiliging wordt afgehandeld.
 
-![Apparaten verbinden met een dienst via een apparaat-SDK. Servercode verbindt ook met de dienst via een SDK](../../../../../translated_images/nl/iot-service-connectivity.7e873847921a5d6f.webp)
+![Apparaten maken met een apparaat-SDK verbinding met een service. Servercode maakt ook verbinding met de service via een SDK](../../../../../translated_images/nl/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Je apparaat communiceert vervolgens met andere onderdelen van je applicatie via deze dienst - vergelijkbaar met hoe je telemetrie verzond en commando's ontving via MQTT. Dit gebeurt meestal via een dienst-SDK of een vergelijkbare bibliotheek. Berichten komen van je apparaat naar de dienst waar andere onderdelen van je applicatie ze kunnen lezen, en berichten kunnen vervolgens terug naar je apparaat worden gestuurd.
+Je apparaat communiceert vervolgens via deze service met andere onderdelen van je toepassing. Dit werkt vergelijkbaar met hoe je via MQTT telemetrie verstuurde en opdrachten ontving. Meestal gebeurt dit met een service-SDK of een vergelijkbare bibliotheek. Berichten gaan van je apparaat naar de service, waar andere onderdelen van je toepassing ze kunnen lezen. Berichten kunnen vervolgens terug naar je apparaat worden gestuurd.
 
-![Apparaten zonder een geldige geheime sleutel kunnen niet verbinden met de IoT-dienst](../../../../../translated_images/nl/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Apparaten zonder geldige geheime sleutel kunnen geen verbinding maken met de IoT-service](../../../../../translated_images/nl/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Deze diensten implementeren beveiliging door te weten welke apparaten kunnen verbinden en gegevens kunnen verzenden, ofwel door de apparaten vooraf te registreren bij de dienst, of door de apparaten geheime sleutels of certificaten te geven die ze kunnen gebruiken om zichzelf te registreren bij de dienst de eerste keer dat ze verbinden. Onbekende apparaten kunnen niet verbinden; als ze proberen, weigert de dienst de verbinding en negeert de berichten die door hen worden verzonden.
+Deze services zorgen voor beveiliging door te weten welke apparaten verbinding mogen maken en gegevens mogen verzenden. Ze kunnen apparaten vooraf bij de service registreren, of apparaten geheime sleutels of certificaten geven waarmee ze zich bij de eerste verbinding bij de service kunnen registreren. Onbekende apparaten kunnen geen verbinding maken: als ze dat proberen, weigert de service de verbinding en negeert deze berichten die ze versturen.
 
-✅ Doe wat onderzoek: Wat is het nadeel van een open IoT-dienst waar elk apparaat of code kan verbinden? Kun je specifieke voorbeelden vinden van hackers die hiervan misbruik hebben gemaakt?
+✅ Doe wat onderzoek: wat is het nadeel van een open IoT-service waarmee elk apparaat of elke code verbinding kan maken? Kun je concrete voorbeelden vinden van hackers die hier misbruik van maken?
 
-Andere onderdelen van je applicatie kunnen verbinden met de IoT-dienst en leren over alle apparaten die verbonden of geregistreerd zijn, en rechtstreeks communiceren met hen, individueel of in bulk.
-💁 IoT-diensten implementeren ook extra mogelijkheden, en de cloudproviders hebben aanvullende diensten en applicaties die aan de dienst kunnen worden gekoppeld. Bijvoorbeeld, als je alle telemetrieberichten die door alle apparaten worden verzonden in een database wilt opslaan, is het meestal slechts een paar klikken in het configuratiehulpmiddel van de cloudprovider om de dienst aan een database te koppelen en de gegevens erin te streamen.
-## Maak een IoT-service in de cloud
+Andere onderdelen van je toepassing kunnen verbinding maken met de IoT-service, zien welke apparaten verbonden of geregistreerd zijn en rechtstreeks met apparaten communiceren, afzonderlijk of in groepen.
+
+> 💁 IoT-services bieden ook aanvullende mogelijkheden, en cloudproviders hebben extra services en toepassingen die je met de service kunt verbinden. Als je bijvoorbeeld alle telemetrieberichten van alle apparaten in een database wilt opslaan, hoef je meestal maar een paar keer te klikken in het configuratiehulpmiddel van de cloudprovider om de service met een database te verbinden en de gegevens ernaartoe te streamen.
+
+## Een IoT-service in de cloud aanmaken
 
 Nu je een Azure-abonnement hebt, kun je je aanmelden voor een IoT-service. De IoT-service van Microsoft heet Azure IoT Hub.
 
@@ -128,41 +130,41 @@ Nu je een Azure-abonnement hebt, kun je je aanmelden voor een IoT-service. De Io
 
 De onderstaande video geeft een kort overzicht van Azure IoT Hub:
 
-[![Overzicht van Azure IoT Hub video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Video met een overzicht van Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Klik op de afbeelding hierboven om de video te bekijken
+> 🎥 Klik op de bovenstaande afbeelding om een video te bekijken
 
-✅ Neem even de tijd om onderzoek te doen en lees het overzicht van IoT Hub in de [Microsoft IoT Hub-documentatie](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Neem even de tijd om wat onderzoek te doen en het overzicht van IoT Hub te lezen in de [Microsoft IoT Hub-documentatie](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-De cloudservices die beschikbaar zijn in Azure kunnen worden geconfigureerd via een webgebaseerd portaal of via een command-line interface (CLI). Voor deze taak gebruik je de CLI.
+De cloudservices die beschikbaar zijn in Azure kun je configureren via een webportal of via een opdrachtregelinterface (CLI). Voor deze taak gebruik je de CLI.
 
-### Taak - installeer de Azure CLI
+### Taak - de Azure CLI installeren
 
-Om de Azure CLI te gebruiken, moet deze eerst op je pc of Mac worden geïnstalleerd.
+Om de Azure CLI te gebruiken, moet je deze eerst installeren op je pc of Mac.
 
 1. Volg de instructies in de [Azure CLI-documentatie](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) om de CLI te installeren.
 
-1. De Azure CLI ondersteunt een aantal extensies die mogelijkheden toevoegen om een breed scala aan Azure-services te beheren. Installeer de IoT-extensie door het volgende commando uit te voeren in je command-line of terminal:
+1. De Azure CLI ondersteunt een aantal extensies die mogelijkheden toevoegen voor het beheren van allerlei Azure-services. Installeer de IoT-extensie door de volgende opdracht uit te voeren in je opdrachtregel of terminal:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Voer vanuit je command-line of terminal het volgende commando uit om in te loggen op je Azure-abonnement via de Azure CLI.
+1. Voer de volgende opdracht uit in je opdrachtregel of terminal om je vanuit de Azure CLI aan te melden bij je Azure-abonnement.
 
     ```sh
     az login
     ```
 
-    Er wordt een webpagina geopend in je standaardbrowser. Log in met het account dat je hebt gebruikt om je aan te melden voor je Azure-abonnement. Zodra je bent ingelogd, kun je het browsertabblad sluiten.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Als je meerdere Azure-abonnementen hebt, zoals een door school verstrekt abonnement en je eigen Azure for Students-abonnement, moet je degene selecteren die je wilt gebruiken. Voer het volgende commando uit om alle abonnementen te zien waartoe je toegang hebt:
+1. Als je meerdere Azure-abonnementen hebt, bijvoorbeeld een abonnement dat door je school is verstrekt en je eigen Azure for Students-abonnement, moet je het abonnement selecteren dat je wilt gebruiken. Voer de volgende opdracht uit om alle abonnementen weer te geven waartoe je toegang hebt:
 
     ```sh
     az account list --output table
     ```
 
-    In de uitvoer zie je de naam van elk abonnement samen met de `SubscriptionId`.
+    In de uitvoer zie je de naam van elk abonnement en de bijbehorende `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Om de Azure CLI te gebruiken, moet deze eerst op je pc of Mac worden geïnstalle
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Gebruik het volgende commando om het abonnement te selecteren dat je wilt gebruiken:
+    Gebruik de volgende opdracht om het abonnement te selecteren dat je wilt gebruiken:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Vervang `<SubscriptionId>` door de Id van het abonnement dat je wilt gebruiken. Nadat je dit commando hebt uitgevoerd, voer je opnieuw het commando uit om je accounts te bekijken. Je ziet dat de kolom `IsDefault` is gemarkeerd als `True` voor het abonnement dat je zojuist hebt ingesteld.
+    Vervang `<SubscriptionId>` door de Id van het abonnement dat je wilt gebruiken. Voer na deze opdracht de opdracht om je accounts weer te geven opnieuw uit. Je ziet dat de kolom `IsDefault` de waarde `True` heeft voor het abonnement dat je zojuist hebt ingesteld.
 
-### Taak - maak een resourcegroep
+### Taak - een resourcegroep maken
 
-Azure-services, zoals IoT Hub-instanties, virtuele machines, databases of AI-services, worden aangeduid als **resources**. Elke resource moet zich bevinden in een **Resource Group**, een logische groepering van een of meer resources.
+Azure-services, zoals IoT Hub-instanties, virtuele machines, databases of AI-services, worden **resources**. Elke resource moet deel uitmaken van een **Resourcegroep**, een logische groepering van een of meer resources.
 
-> 💁 Het gebruik van resourcegroepen betekent dat je meerdere services tegelijk kunt beheren. Bijvoorbeeld, zodra je alle lessen voor dit project hebt voltooid, kun je de resourcegroep verwijderen, en alle resources erin worden automatisch verwijderd.
+> 💁 Met resourcegroepen kun je meerdere services tegelijk beheren. Zodra je bijvoorbeeld alle lessen voor dit project hebt afgerond, kun je de resourcegroep verwijderen. Alle resources daarin worden dan automatisch verwijderd.
 
-1. Er zijn meerdere Azure-datacenters over de hele wereld, verdeeld in regio's. Wanneer je een Azure-resource of resourcegroep maakt, moet je specificeren waar je deze wilt maken. Voer het volgende commando uit om de lijst met locaties te krijgen:
+1. Er zijn overal ter wereld meerdere Azure-datacenters, verdeeld over regio's. Wanneer je een Azure-resource of resourcegroep maakt, moet je opgeven waar je deze wilt maken. Voer de volgende opdracht uit om de lijst met locaties op te halen:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Je ziet een lijst met locaties. Deze lijst zal lang zijn.
+    Je ziet een lijst met locaties. Deze lijst is lang.
 
-    > 💁 Op het moment van schrijven zijn er 65 locaties waar je naar kunt implementeren.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,9 +208,9 @@ Azure-services, zoals IoT Hub-instanties, virtuele machines, databases of AI-ser
     ...
     ```
 
-    Noteer de waarde uit de kolom `Name` van de regio die het dichtst bij jou in de buurt is. Je kunt de regio's op een kaart vinden op de [Azure geografiepagina](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Noteer de waarde uit de kolom `Name` voor de regio die het dichtst bij je ligt. Je kunt de regio's op een kaart bekijken op de pagina [Azure-geografieën](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Voer het volgende commando uit om een resourcegroep genaamd `soil-moisture-sensor` te maken. Namen van resourcegroepen moeten uniek zijn binnen je abonnement.
+1. Voer de volgende opdracht uit om een resourcegroep met de naam `soil-moisture-sensor`te maken. Namen van resourcegroepen moeten uniek zijn binnen je abonnement.
 
     ```sh
     az group create --name soil-moisture-sensor \
@@ -217,11 +219,11 @@ Azure-services, zoals IoT Hub-instanties, virtuele machines, databases of AI-ser
 
     Vervang `<location>` door de locatie die je in de vorige stap hebt geselecteerd.
 
-### Taak - maak een IoT Hub
+### Taak - een IoT Hub maken
 
 Je kunt nu een IoT Hub-resource maken in je resourcegroep.
 
-1. Gebruik het volgende commando om je IoT Hub-resource te maken:
+1. Gebruik de volgende opdracht om je IoT Hub-resource te maken:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Je kunt nu een IoT Hub-resource maken in je resourcegroep.
                       --name <hub_name>
     ```
 
-    Vervang `<hub_name>` door een naam voor je hub. Deze naam moet wereldwijd uniek zijn - dat wil zeggen dat geen enkele andere IoT Hub, gemaakt door wie dan ook, dezelfde naam mag hebben. Deze naam wordt gebruikt in een URL die naar de hub verwijst, dus moet uniek zijn. Gebruik iets als `soil-moisture-sensor-` en voeg een unieke identificator toe, zoals een paar willekeurige woorden of je naam.
+    Vervang `<hub_name>` door een naam voor je hub. Deze naam moet wereldwijd uniek zijn: geen enkele andere IoT Hub die iemand heeft gemaakt, mag dezelfde naam hebben. De naam wordt gebruikt in een URL die naar de hub verwijst en moet daarom uniek zijn. Gebruik bijvoorbeeld `soil-moisture-sensor-` en voeg aan het einde een unieke aanduiding toe, zoals een paar willekeurige woorden of je naam.
 
-    De optie `--sku F1` geeft aan dat de gratis laag moet worden gebruikt. De gratis laag ondersteunt 8.000 berichten per dag samen met de meeste functies van de volledige betaalde lagen.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Verschillende prijscategorieën van Azure-services worden aangeduid als lagen. Elke laag heeft een andere kostprijs en biedt verschillende functies of datavolumes.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Als je meer wilt leren over prijzen, kun je de [Azure IoT Hub-prijsgids](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn) bekijken.
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    De optie `--partition-count 2` definieert hoeveel datastromen de IoT Hub ondersteunt. Meer partities verminderen datablokkering wanneer meerdere dingen lezen en schrijven vanuit de IoT Hub. Partities vallen buiten de scope van deze lessen, maar deze waarde moet worden ingesteld om een gratis IoT Hub te maken.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Je kunt slechts één gratis IoT Hub per abonnement hebben.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-De IoT Hub wordt gemaakt. Dit kan een minuut of zo duren.
+De IoT Hub wordt gemaakt. Het kan een minuut of zo duren voordat dit is voltooid.
 
-## Communiceer met IoT Hub
+## Communiceren met IoT Hub
 
-In de vorige les heb je MQTT gebruikt en berichten heen en weer gestuurd over verschillende onderwerpen, waarbij de verschillende onderwerpen verschillende doeleinden hadden. In plaats van berichten over verschillende onderwerpen te sturen, heeft IoT Hub een aantal gedefinieerde manieren voor het apparaat om te communiceren met de Hub, of voor de Hub om te communiceren met het apparaat.
+In de vorige les heb je MQTT gebruikt en berichten heen en weer gestuurd over verschillende onderwerpen, waarbij elk onderwerp een ander doel had. In plaats van berichten over verschillende onderwerpen te verzenden, biedt IoT Hub een aantal vastgelegde manieren waarop het apparaat met de Hub kan communiceren, of waarop de Hub met het apparaat kan communiceren.
 
-> 💁 Onder de motorkap kan deze communicatie tussen IoT Hub en je apparaat gebruik maken van MQTT, HTTPS of AMQP.
+> 💁 Achter de schermen kan deze communicatie tussen IoT Hub en je apparaat gebruikmaken van MQTT, HTTPS of AMQP.
 
-* Device to cloud (D2C) berichten - dit zijn berichten die van een apparaat naar IoT Hub worden gestuurd, zoals telemetrie. Ze kunnen vervolgens door je applicatiecode van de IoT Hub worden gelezen.
+* Van apparaat naar cloud (D2C) berichten - dit zijn berichten die vanaf een apparaat naar IoT Hub worden verzonden, zoals telemetrie. Je toepassingscode kan deze berichten vervolgens uit IoT Hub lezen.
 
-    > 🎓 Onder de motorkap gebruikt IoT Hub een Azure-service genaamd [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Wanneer je code schrijft om berichten te lezen die naar de hub zijn gestuurd, worden deze vaak evenementen genoemd.
+    > 🎓 Achter de schermen gebruikt IoT Hub een Azure-service die [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn)heet. Wanneer je code schrijft om berichten te lezen die naar de hub zijn verzonden, worden deze vaak gebeurtenissen genoemd.
 
-* Cloud to device (C2D) berichten - dit zijn berichten die door applicatiecode via een IoT Hub naar een IoT-apparaat worden gestuurd.
+* Van cloud naar apparaat (C2D) berichten - dit zijn berichten die vanuit toepassingscode via een IoT Hub naar een IoT-apparaat worden verzonden
 
-* Directe methodeverzoeken - dit zijn berichten die door applicatiecode via een IoT Hub naar een IoT-apparaat worden gestuurd om te verzoeken dat het apparaat iets doet, zoals het bedienen van een actuator. Deze berichten vereisen een reactie zodat je applicatiecode kan zien of het succesvol is verwerkt.
+* Aanvragen voor directe methoden - dit zijn berichten die vanuit toepassingscode via een IoT Hub naar een IoT-apparaat worden verzonden om het apparaat iets te laten doen, zoals een actuator bedienen. Deze berichten vereisen een antwoord, zodat je toepassingscode kan vaststellen of de aanvraag succesvol is verwerkt.
 
-* Device twins - dit zijn JSON-documenten die gesynchroniseerd worden gehouden tussen het apparaat en IoT Hub, en worden gebruikt om instellingen of andere eigenschappen op te slaan die door het apparaat worden gerapporteerd, of die op het apparaat moeten worden ingesteld (bekend als gewenst) door de IoT Hub.
+* Device twins - dit zijn JSON-documenten die tussen het apparaat en IoT Hub gesynchroniseerd worden gehouden. Ze worden gebruikt om instellingen of andere eigenschappen op te slaan die door het apparaat zijn gemeld of op het apparaat moeten worden ingesteld (die bekendstaan als gewenste eigenschappen) door IoT Hub.
 
-IoT Hub kan berichten en directe methodeverzoeken opslaan voor een configureerbare periode (standaard één dag), zodat als een apparaat of applicatiecode de verbinding verliest, het nog steeds berichten kan ophalen die zijn verzonden terwijl het offline was, nadat het opnieuw verbinding maakt. Device twins worden permanent opgeslagen in de IoT Hub, zodat een apparaat op elk moment opnieuw verbinding kan maken en de nieuwste device twin kan ophalen.
+IoT Hub kan berichten en aanvragen voor directe methoden gedurende een configureerbare periode opslaan (standaard één dag). Als een apparaat of toepassingscode dus de verbinding verliest, kunnen berichten die tijdens de offlineperiode zijn verzonden na het opnieuw verbinden alsnog worden opgehaald. Device twins worden permanent bewaard in IoT Hub, zodat een apparaat op elk moment opnieuw verbinding kan maken en de meest recente device twin kan ophalen.
 
-✅ Doe wat onderzoek: Lees meer over deze berichttypen in de [Device-to-cloud communicatiehandleiding](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) en de [Cloud-to-device communicatiehandleiding](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) in de IoT Hub-documentatie.
+✅ Doe wat onderzoek: lees meer over deze berichttypen in de [richtlijnen voor communicatie van apparaat naar cloud](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)en de [richtlijnen voor communicatie van cloud naar apparaat](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) in de IoT Hub-documentatie.
 
-## Verbind je apparaat met de IoT-service
+## Je apparaat verbinden met de IoT-service
 
-Zodra de hub is gemaakt, kan je IoT-apparaat ermee verbinden. Alleen geregistreerde apparaten kunnen verbinding maken met een service, dus je moet je apparaat eerst registreren. Wanneer je registreert, kun je een verbindingsreeks terugkrijgen die het apparaat kan gebruiken om verbinding te maken. Deze verbindingsreeks is apparaat specifiek en bevat informatie over de IoT Hub, het apparaat en een geheime sleutel waarmee dit apparaat verbinding kan maken.
+Zodra de hub is gemaakt, kan je IoT-apparaat ermee verbinding maken. Alleen geregistreerde apparaten kunnen verbinding maken met een service, dus je moet je apparaat eerst registreren. Bij de registratie krijg je een verbindingsreeks die het apparaat kan gebruiken om verbinding te maken. Deze verbindingsreeks is specifiek voor het apparaat en bevat informatie over de IoT Hub, het apparaat en een geheime sleutel waarmee dit apparaat verbinding kan maken.
 
-> 🎓 Een verbindingsreeks is een algemene term voor een stuk tekst dat verbindingsdetails bevat. Deze worden gebruikt bij het verbinden met IoT Hubs, databases en vele andere services. Ze bestaan meestal uit een identificator voor de service, zoals een URL, en beveiligingsinformatie zoals een geheime sleutel. Deze worden doorgegeven aan SDK's om verbinding te maken met de service.
+> 🎓 Een verbindingsreeks is een algemene term voor een stuk tekst met verbindingsgegevens. Deze worden gebruikt bij het verbinden met IoT Hubs, databases en veel andere services. Ze bestaan meestal uit een identificatie voor de service, zoals een URL, en beveiligingsinformatie, zoals een geheime sleutel. Deze gegevens worden doorgegeven aan SDK's om verbinding te maken met de service.
 
-> ⚠️ Verbindingsreeksen moeten veilig worden bewaard! Beveiliging wordt in een toekomstige les in meer detail behandeld.
+> ⚠️ Verbindingsreeksen moeten veilig worden bewaard! Beveiliging wordt in een toekomstige les uitgebreider behandeld.
 
-### Taak - registreer je IoT-apparaat
+### Taak - je IoT-apparaat registreren
 
-Het IoT-apparaat kan worden geregistreerd bij je IoT Hub met behulp van de Azure CLI.
+Je kunt het IoT-apparaat bij je IoT Hub registreren met de Azure CLI.
 
-1. Voer het volgende commando uit om een apparaat te registreren:
+1. Voer de volgende opdracht uit om een apparaat te registreren:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-    Dit maakt een apparaat met een ID van `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Wanneer je IoT-apparaat verbinding maakt met je IoT Hub met behulp van de SDK, moet het een verbindingsreeks gebruiken die de URL van de hub geeft, samen met een geheime sleutel. Voer het volgende commando uit om de verbindingsreeks te krijgen:
+1. Wanneer je IoT-apparaat met behulp van de SDK verbinding maakt met je IoT Hub, moet het een verbindingsreeks gebruiken met de URL van de hub en een geheime sleutel. Voer de volgende opdracht uit om de verbindingsreeks op te halen:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ Het IoT-apparaat kan worden geregistreerd bij je IoT Hub met behulp van de Azure
                                                       --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-1. Sla de verbindingsreeks op die in de uitvoer wordt weergegeven, want je hebt deze later nodig.
+1. Bewaar de verbindingsreeks die in de uitvoer wordt weergegeven; je hebt deze later nodig.
 
-### Taak - verbind je IoT-apparaat met de cloud
+### Taak - je IoT-apparaat verbinden met de cloud
 
-Werk de relevante handleiding door om je IoT-apparaat met de cloud te verbinden:
+Volg de relevante handleiding om je IoT-apparaat met de cloud te verbinden:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-connect-hub.md)
+* [Computer met één board - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-connect-hub.md)
 
-### Taak - monitor gebeurtenissen
+### Taak - gebeurtenissen bewaken
 
-Voor nu ga je je servercode niet bijwerken. In plaats daarvan kun je de Azure CLI gebruiken om gebeurtenissen van je IoT-apparaat te monitoren.
+Voorlopig hoef je je servercode niet bij te werken. In plaats daarvan kun je de Azure CLI gebruiken om gebeurtenissen van je IoT-apparaat te bewaken.
 
-1. Zorg ervoor dat je IoT-apparaat actief is en waarden voor bodemvochtigheidstelemetrie verzendt.
+1. Zorg ervoor dat je IoT-apparaat actief is en telemetriewaarden voor bodemvocht verzendt
 
-1. Voer het volgende commando uit in je command-prompt of terminal om berichten te monitoren die naar je IoT Hub worden verzonden:
+1. Voer de volgende opdracht uit in de opdrachtprompt of terminal om berichten te bewaken die naar je IoT Hub worden verzonden:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-    Je ziet berichten verschijnen in de console-uitvoer terwijl ze door je IoT-apparaat worden verzonden.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Voor nu ga je je servercode niet bijwerken. In plaats daarvan kun je de Azure CL
     }
     ```
 
-    De inhoud van de `payload` komt overeen met het bericht dat door je IoT-apparaat is verzonden.
+    De inhoud van `payload` komt overeen met het bericht dat door je IoT-apparaat is verzonden.
 
-    > Op het moment van schrijven werkt de `az iot` extensie niet volledig op Apple Silicon. Als je een Apple Silicon-apparaat gebruikt, moet je de berichten op een andere manier monitoren, zoals met behulp van de [Azure IoT Tools voor Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Deze berichten hebben een aantal eigenschappen die automatisch aan hen worden toegevoegd, zoals de tijdstempel waarop ze zijn verzonden. Deze worden *annotaties* genoemd. Gebruik het volgende commando om alle berichtannotaties te bekijken:
+1. Aan deze berichten worden automatisch verschillende eigenschappen toegevoegd, zoals het tijdstip waarop ze zijn verzonden. Deze staan bekend als *annotaties*. Gebruik de volgende opdracht om alle berichtannotaties te bekijken:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Vervang `<hub_name>` door de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-    Je ziet berichten verschijnen in de console-uitvoer terwijl ze door je IoT-apparaat worden verzonden.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Voor nu ga je je servercode niet bijwerken. In plaats daarvan kun je de Azure CL
     }
     ```
 
-    De tijdwaarden in de annotaties zijn in [UNIX-tijd](https://wikipedia.org/wiki/Unix_time), wat het aantal seconden sinds middernacht op 1<sup>e</sup> januari 1970 vertegenwoordigt.
+    De tijdwaarden in de annotaties zijn in [UNIX-tijd](https://wikipedia.org/wiki/Unix_time), die het aantal seconden sinds middernacht op 1<sup>januari</sup> 1970 weergeeft.
 
-    Verlaat de gebeurtenismonitor wanneer je klaar bent.
+    Exit the event monitor when you are done.
 
-### Taak - bestuur je IoT-apparaat
+### Taak - je IoT-apparaat bedienen
 
-Je kunt ook de Azure CLI gebruiken om directe methoden op je IoT-apparaat aan te roepen.
+Je kunt de Azure CLI ook gebruiken om directe methoden aan te roepen op je IoT-apparaat.
 
-1. Voer het volgende commando uit in je command-prompt of terminal om de methode `relay_on` op het IoT-apparaat aan te roepen:
+1. Voer de volgende opdracht uit in de opdrachtprompt of terminal om de methode `relay_on` op het IoT-apparaat aan te roepen:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ Je kunt ook de Azure CLI gebruiken om directe methoden op je IoT-apparaat aan te
                                     --hub-name <hub_name>
     ```
 
-    Vervang `
-<hub_naam>
-` met de naam die je hebt gebruikt voor je IoT Hub.
+    Vervang `<hub_name>` door de naam die je voor je IoT Hub hebt gebruikt.
 
-    Dit stuurt een directe methode-aanroep voor de methode die is gespecificeerd door `method-name`. Directe methoden kunnen een payload bevatten met gegevens voor de methode, en dit kan worden opgegeven in de parameter `method-payload` als JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Je zult zien dat het relais wordt ingeschakeld, en de bijbehorende uitvoer van je IoT-apparaat:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Herhaal de bovenstaande stap, maar stel `--method-name` in op `relay_off`. Je zult zien dat het relais wordt uitgeschakeld en de bijbehorende uitvoer van het IoT-apparaat.
+1. Herhaal de bovenstaande stap, maar stel `--method-name` in op `relay_off`. Je ziet het relais uitschakelen en de bijbehorende uitvoer van het IoT-apparaat.
 
 ---
 
 ## 🚀 Uitdaging
 
-De gratis laag van IoT Hub staat 8.000 berichten per dag toe. De code die je hebt geschreven stuurt elke 10 seconden een telemetrisch bericht. Hoeveel berichten per dag is één bericht elke 10 seconden?
+De gratis laag van IoT Hub staat 8.000 berichten per dag toe. De code die je hebt geschreven, verzendt elke 10 seconden een telemetriebericht. Hoeveel berichten per dag zijn dat?
 
-Denk na over hoe vaak metingen van bodemvochtigheid moeten worden verzonden. Hoe kun je je code aanpassen om binnen de gratis laag te blijven en zo vaak als nodig te controleren, maar niet te vaak? Wat als je een tweede apparaat wilt toevoegen?
+Bedenk hoe vaak bodemvochtmetingen moeten worden verzonden. Hoe kun je je code aanpassen zodat je binnen de gratis laag blijft en zo vaak als nodig, maar niet te vaak, controleert? Wat als je een tweede apparaat wilt toevoegen?
 
-## Quiz na de les
+## Kennistoets na de les
 
-[Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Kennistoets na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Herziening & Zelfstudie
+## Evaluatie en zelfstudie
 
-De IoT Hub SDK is open source voor zowel Arduino als Python. In de code-repositories op GitHub zijn er een aantal voorbeelden die laten zien hoe je met verschillende functies van IoT Hub kunt werken.
+De IoT Hub SDK is open source voor zowel Arduino als Python. In de codeopslagplaatsen op GitHub staan verschillende voorbeelden die laten zien hoe je met uiteenlopende functies van IoT Hub werkt.
 
 * Als je een Wio Terminal gebruikt, bekijk dan de [Arduino-voorbeelden op GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
 * Als je een Raspberry Pi of virtueel apparaat gebruikt, bekijk dan de [Python-voorbeelden op GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Opdracht
 
-[Leer over cloudservices](assignment.md)
+[Meer leren over cloudservices](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,15 +1,19 @@
-# Configure o seu microfone e altifalantes - Hardware Virtual IoT
+# Configure o microfone e os altifalantes - Hardware IoT virtual
 
-O hardware virtual IoT utilizará um microfone e altifalantes ligados ao seu computador.
+O hardware IoT virtual utilizará um microfone e altifalantes ligados ao computador.
 
-Se o seu computador não tiver um microfone e altifalantes integrados, será necessário ligar estes dispositivos utilizando o hardware da sua escolha, como por exemplo:
+Se o computador não tiver um microfone e altifalantes incorporados, terá de ligar estes dispositivos à sua escolha, por exemplo:
 
-* Microfone USB  
-* Altifalantes USB  
-* Altifalantes integrados no monitor e ligados via HDMI  
-* Auriculares Bluetooth  
+* Microfone USB
+* Altifalantes USB
+* Altifalantes incorporados no monitor e ligados por HDMI
+* Auscultadores Bluetooth
 
-Consulte as instruções do fabricante do seu hardware para instalar e configurar estes dispositivos.
+Consulte as instruções dos fabricantes do hardware para instalar e configurar este equipamento.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

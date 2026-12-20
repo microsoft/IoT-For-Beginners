@@ -1,195 +1,200 @@
-# Trainiere einen Lagerbestand-Detektor
+# Einen Bestandsdetektor trainieren
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-19.cf6973cecadf080c.webp)
+![Eine Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um eine größere Version anzuzeigen.
 
-Dieses Video gibt einen Überblick über die Objekterkennung mit dem Azure Custom Vision Service, einem Dienst, der in dieser Lektion behandelt wird.
+Dieses Video gibt einen Überblick über die Objekterkennung mit dem Azure Custom Vision-Dienst, der in dieser Lektion behandelt wird.
 
-[![Custom Vision 2 - Objekterkennung leicht gemacht | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – Objekterkennung leicht gemacht | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
-> 🎥 Klicken Sie auf das Bild oben, um das Video anzusehen.
+> 🎥 Klicke auf das Bild oben, um das Video anzusehen
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
 ## Einführung
 
-Im vorherigen Projekt haben Sie KI verwendet, um einen Bildklassifikator zu trainieren – ein Modell, das erkennen kann, ob ein Bild etwas enthält, wie z. B. reife oder unreife Früchte. Eine andere Art von KI-Modell, die mit Bildern verwendet werden kann, ist die Objekterkennung. Diese Modelle klassifizieren ein Bild nicht anhand von Tags, sondern werden darauf trainiert, Objekte zu erkennen und sie in Bildern zu finden. Sie erkennen nicht nur, dass das Objekt vorhanden ist, sondern auch, wo es sich im Bild befindet. Dies ermöglicht das Zählen von Objekten in Bildern.
+Im vorherigen Projekt hast du KI verwendet, um einen Bildklassifikator zu trainieren – ein Modell, das erkennen kann, ob ein Bild etwas wie reifes oder unreifes Obst enthält. Eine weitere Art von KI-Modell, das mit Bildern verwendet werden kann, ist die Objekterkennung. Diese Modelle klassifizieren ein Bild nicht anhand von Tags, sondern werden darauf trainiert, Objekte zu erkennen und sie in Bildern zu finden. Sie erkennen also nicht nur, dass das Objekt im Bild vorhanden ist, sondern auch, wo es sich im Bild befindet. Dadurch kannst du Objekte in Bildern zählen.
 
-In dieser Lektion lernen Sie die Objekterkennung kennen, einschließlich ihrer Anwendung im Einzelhandel. Außerdem erfahren Sie, wie Sie einen Objekterkenner in der Cloud trainieren können.
+In dieser Lektion lernst du die Objekterkennung kennen und erfährst, wie sie im Einzelhandel eingesetzt werden kann. Außerdem lernst du, wie du einen Objektdetektor in der Cloud trainierst.
 
 In dieser Lektion behandeln wir:
 
-* [Objekterkennung](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objekterkennung im Einzelhandel einsetzen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Einen Objekterkenner trainieren](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Den Objekterkenner testen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Den Objekterkenner erneut trainieren](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objekterkennung](#object-detection)
+* [Objekterkennung im Einzelhandel einsetzen](#use-object-detection-in-retail)
+* [Einen Objektdetektor trainieren](#train-an-object-detector)
+* [Deinen Objektdetektor testen](#test-your-object-detector)
+* [Deinen Objektdetektor erneut trainieren](#retrain-your-object-detector)
 
 ## Objekterkennung
 
-Die Objekterkennung umfasst das Erkennen von Objekten in Bildern mithilfe von KI. Im Gegensatz zum Bildklassifikator, den Sie im letzten Projekt trainiert haben, geht es bei der Objekterkennung nicht darum, das beste Tag für ein Bild als Ganzes vorherzusagen, sondern darum, ein oder mehrere Objekte in einem Bild zu finden.
+Bei der Objekterkennung werden Objekte in Bildern mithilfe von KI erkannt. Anders als bei dem Bildklassifikator, den du im letzten Projekt trainiert hast, geht es bei der Objekterkennung nicht darum, das beste Tag für ein gesamtes Bild vorherzusagen, sondern ein oder mehrere Objekte in einem Bild zu finden.
 
-### Objekterkennung vs. Bildklassifikation
+### Objekterkennung im Vergleich zur Bildklassifizierung
 
-Die Bildklassifikation dient dazu, ein Bild als Ganzes zu klassifizieren – welche Wahrscheinlichkeiten bestehen, dass das gesamte Bild mit jedem Tag übereinstimmt. Sie erhalten Wahrscheinlichkeiten für jedes Tag, das zum Trainieren des Modells verwendet wurde.
+Bei der Bildklassifizierung wird ein Bild als Ganzes klassifiziert – also ermittelt, mit welcher Wahrscheinlichkeit das gesamte Bild zu jedem Tag passt. Du erhältst Wahrscheinlichkeiten für jedes Tag, das zum Trainieren des Modells verwendet wurde.
 
-![Bildklassifikation von Cashewkernen und Tomatenmark](../../../../../translated_images/de/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Bildklassifizierung von Cashewkernen und Tomatenmark](../../../../../translated_images/de/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Im obigen Beispiel werden zwei Bilder mit einem Modell klassifiziert, das darauf trainiert wurde, Dosen mit Cashewkernen oder Tomatenmark zu klassifizieren. Das erste Bild zeigt eine Dose Cashewkerne und hat zwei Ergebnisse vom Bildklassifikator:
-
-| Tag            | Wahrscheinlichkeit |
-| -------------- | ------------------: |
-| `Cashewkerne`  | 98,4%              |
-| `Tomatenmark`  | 1,6%               |
-
-Das zweite Bild zeigt eine Dose Tomatenmark, und die Ergebnisse sind:
+Im obigen Beispiel werden zwei Bilder mithilfe eines Modells klassifiziert, das darauf trainiert wurde, Behälter mit Cashewkernen oder Dosen mit Tomatenmark zu erkennen. Das erste Bild zeigt einen Behälter mit Cashewkernen. Der Bildklassifikator liefert zwei Ergebnisse:
 
 | Tag            | Wahrscheinlichkeit |
-| -------------- | ------------------: |
-| `Cashewkerne`  | 0,7%               |
-| `Tomatenmark`  | 99,3%              |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Sie könnten diese Werte mit einem Schwellenwert verwenden, um vorherzusagen, was im Bild enthalten ist. Aber was, wenn ein Bild mehrere Dosen Tomatenmark oder sowohl Cashewkerne als auch Tomatenmark enthält? Die Ergebnisse würden wahrscheinlich nicht das liefern, was Sie möchten. Hier kommt die Objekterkennung ins Spiel.
+Das zweite Bild zeigt eine Dose Tomatenmark. Die Ergebnisse lauten:
 
-Die Objekterkennung umfasst das Trainieren eines Modells, um Objekte zu erkennen. Anstatt ihm Bilder mit dem Objekt zu geben und ihm zu sagen, dass jedes Bild ein Tag oder ein anderes ist, markieren Sie den Abschnitt eines Bildes, der das spezifische Objekt enthält, und taggen diesen. Sie können ein einzelnes Objekt in einem Bild oder mehrere taggen. Auf diese Weise lernt das Modell, wie das Objekt selbst aussieht, nicht nur, wie Bilder aussehen, die das Objekt enthalten.
+| Tag            | Wahrscheinlichkeit |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Wenn Sie es dann zur Vorhersage von Bildern verwenden, erhalten Sie anstelle einer Liste von Tags und Prozentsätzen eine Liste von erkannten Objekten mit ihrem Begrenzungsrahmen und der Wahrscheinlichkeit, dass das Objekt mit dem zugewiesenen Tag übereinstimmt.
+Du könntest diese Werte zusammen mit einem Schwellenwert verwenden, um vorherzusagen, was auf dem Bild zu sehen ist. Aber was, wenn ein Bild mehrere Dosen Tomatenmark oder sowohl Cashewkerne als auch Tomatenmark enthält? Die Ergebnisse würden wahrscheinlich nicht das liefern, was du möchtest. Hier kommt die Objekterkennung ins Spiel.
+
+Bei der Objekterkennung wird ein Modell darauf trainiert, Objekte zu erkennen. Statt ihm Bilder zu zeigen, die das Objekt enthalten, und jedes Bild einem von mehreren Tags zuzuordnen, markierst du den Bildbereich, der das jeweilige Objekt enthält, und versiehst ihn mit einem Tag. Du kannst ein einzelnes Objekt oder mehrere Objekte in einem Bild markieren. So lernt das Modell, wie das Objekt selbst aussieht, und nicht nur, wie Bilder aussehen, die das Objekt enthalten.
+
+Wenn du das Modell anschließend zur Vorhersage für Bilder verwendest, erhältst du statt einer Liste mit Tags und Prozentwerten eine Liste erkannter Objekte mit ihren Begrenzungsrahmen und der Wahrscheinlichkeit, dass das Objekt dem zugewiesenen Tag entspricht.
 
 > 🎓 *Begrenzungsrahmen* sind die Rahmen um ein Objekt.
 
 ![Objekterkennung von Cashewkernen und Tomatenmark](../../../../../translated_images/de/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Das obige Bild enthält sowohl eine Dose Cashewkerne als auch drei Dosen Tomatenmark. Der Objekterkenner hat die Cashewkerne erkannt und den Begrenzungsrahmen zurückgegeben, der die Cashewkerne mit der prozentualen Wahrscheinlichkeit enthält, dass der Begrenzungsrahmen das Objekt enthält, in diesem Fall 97,6%. Der Objekterkenner hat auch drei Dosen Tomatenmark erkannt und liefert drei separate Begrenzungsrahmen, einen für jede erkannte Dose, und jeder hat eine prozentuale Wahrscheinlichkeit, dass der Begrenzungsrahmen eine Dose Tomatenmark enthält.
+Das Bild oben enthält sowohl einen Behälter mit Cashewkernen als auch drei Dosen Tomatenmark. Der Objektdetektor hat die Cashewkerne erkannt und den Begrenzungsrahmen zurückgegeben, der sie umschließt, sowie die Wahrscheinlichkeit, dass dieser Rahmen das Objekt enthält – in diesem Fall 97,6 %. Der Objektdetektor hat außerdem drei Dosen Tomatenmark erkannt und drei separate Begrenzungsrahmen ausgegeben, einen für jede erkannte Dose. Für jeden Rahmen wird die Wahrscheinlichkeit angegeben, dass er eine Dose Tomatenmark enthält.
 
-✅ Überlegen Sie sich einige verschiedene Szenarien, für die Sie bildbasierte KI-Modelle verwenden möchten. Welche würden eine Klassifikation benötigen und welche eine Objekterkennung?
+✅ Überlege dir verschiedene Szenarien, in denen du bildbasierte KI-Modelle einsetzen könntest. Für welche wäre eine Klassifizierung und für welche eine Objekterkennung erforderlich?
 
-### Wie funktioniert die Objekterkennung?
+### So funktioniert die Objekterkennung
 
-Die Objekterkennung verwendet komplexe ML-Modelle. Diese Modelle funktionieren, indem sie das Bild in mehrere Zellen unterteilen und dann überprüfen, ob das Zentrum des Begrenzungsrahmens das Zentrum eines Bildes ist, das mit einem der Bilder übereinstimmt, die zum Trainieren des Modells verwendet wurden. Sie können sich das wie eine Art Bildklassifikator vorstellen, der über verschiedene Teile des Bildes läuft, um Übereinstimmungen zu finden.
+Bei der Objekterkennung kommen komplexe ML-Modelle zum Einsatz. Diese Modelle unterteilen das Bild in mehrere Zellen und prüfen dann, ob sich der Mittelpunkt des Begrenzungsrahmens in der Mitte eines Bildbereichs befindet, der einem der zum Trainieren des Modells verwendeten Bilder entspricht. Du kannst dir das so vorstellen, als würde ein Bildklassifikator über verschiedene Bildbereiche ausgeführt, um Übereinstimmungen zu finden.
 
-> 💁 Dies ist eine drastische Vereinfachung. Es gibt viele Techniken zur Objekterkennung, und Sie können mehr darüber auf der [Wikipedia-Seite zur Objekterkennung](https://wikipedia.org/wiki/Object_detection) lesen.
+> 💁 Das ist eine starke Vereinfachung. Es gibt viele Techniken zur Objekterkennung. Mehr darüber erfährst du auf der [Wikipedia-Seite zur Objekterkennung](https://wikipedia.org/wiki/Object_detection).
 
-Es gibt eine Reihe verschiedener Modelle, die Objekterkennung durchführen können. Ein besonders bekanntes Modell ist [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), das unglaublich schnell ist und 20 verschiedene Objektklassen erkennen kann, wie Personen, Hunde, Flaschen und Autos.
+Es gibt verschiedene Modelle, die Objekterkennung durchführen können. Ein besonders bekanntes Modell ist [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), das unglaublich schnell ist und 20 verschiedene Objektklassen wie Menschen, Hunde, Flaschen und Autos erkennen kann.
 
-✅ Lesen Sie mehr über das YOLO-Modell auf [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Informiere dich über das YOLO-Modell auf [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objekterkennungsmodelle können mithilfe von Transfer-Learning neu trainiert werden, um benutzerdefinierte Objekte zu erkennen.
+Objekterkennungsmodelle können mithilfe von Transfer Learning erneut trainiert werden, um benutzerdefinierte Objekte zu erkennen.
 
 ## Objekterkennung im Einzelhandel einsetzen
 
-Die Objekterkennung hat viele Einsatzmöglichkeiten im Einzelhandel. Einige davon sind:
+Die Objekterkennung lässt sich im Einzelhandel vielfältig einsetzen. Dazu gehören:
 
-* **Bestandsprüfung und Zählung** – Erkennen, wenn der Bestand in den Regalen niedrig ist. Wenn der Bestand zu niedrig ist, können Benachrichtigungen an Mitarbeiter oder Roboter gesendet werden, um die Regale wieder aufzufüllen.
-* **Maskenerkennung** – In Geschäften mit Maskenpflicht während gesundheitlicher Ereignisse kann die Objekterkennung Personen mit und ohne Masken erkennen.
-* **Automatisierte Abrechnung** – Erkennen von Artikeln, die aus Regalen genommen werden, in automatisierten Geschäften und entsprechende Abrechnung der Kunden.
-* **Gefahrenerkennung** – Erkennen von zerbrochenen Gegenständen auf Böden oder verschütteten Flüssigkeiten und Benachrichtigung von Reinigungsteams.
+* **Bestände prüfen und zählen** – erkennen, wenn die Waren in den Regalen zur Neige gehen. Bei zu niedrigem Bestand können Benachrichtigungen an Mitarbeitende oder Roboter gesendet werden, damit die Regale wieder aufgefüllt werden.
+* **Maskenerkennung** – in Geschäften mit Maskenpflicht während gesundheitlicher Krisen kann die Objekterkennung Personen mit und ohne Maske erkennen.
+* **Automatisierte Abrechnung** – Artikel erkennen, die in automatisierten Geschäften aus den Regalen genommen werden, und den Kundinnen und Kunden den passenden Betrag berechnen.
+* **Gefahrenerkennung** – zerbrochene Gegenstände auf dem Boden oder verschüttete Flüssigkeiten erkennen und Reinigungskräfte benachrichtigen.
 
-✅ Recherchieren Sie: Welche weiteren Anwendungsfälle für die Objekterkennung im Einzelhandel gibt es?
+✅ Recherchiere: Welche weiteren Einsatzmöglichkeiten gibt es für die Objekterkennung im Einzelhandel?
 
-## Einen Objekterkenner trainieren
+## Einen Objektdetektor trainieren
 
-Sie können einen Objekterkenner mit Custom Vision trainieren, ähnlich wie Sie einen Bildklassifikator trainiert haben.
+Du kannst einen Objektdetektor mit Custom Vision trainieren – ähnlich wie du einen Bildklassifikator trainiert hast.
 
-### Aufgabe – einen Objekterkenner erstellen
+### Aufgabe – einen Objektdetektor erstellen
 
-1. Erstellen Sie eine Ressourcengruppe für dieses Projekt mit dem Namen `stock-detector`.
+1. Erstelle für dieses Projekt eine Ressourcengruppe mit dem Namen `stock-detector`
 
-1. Erstellen Sie eine kostenlose Custom Vision Trainingsressource und eine kostenlose Custom Vision Vorhersageressource in der Ressourcengruppe `stock-detector`. Nennen Sie sie `stock-detector-training` und `stock-detector-prediction`.
+1. Erstelle eine kostenlose Custom Vision-Trainingsressource und eine kostenlose Custom Vision-Vorhersageressource in der `stock-detector` Ressourcengruppe. Nenne sie `stock-detector-training` und `stock-detector-prediction`.
 
-    > 💁 Sie können nur eine kostenlose Trainings- und Vorhersageressource haben, stellen Sie also sicher, dass Sie Ihr Projekt aus den vorherigen Lektionen bereinigt haben.
+    > 💁 Du kannst jeweils nur eine kostenlose Trainings- und Vorhersageressource haben. Stelle also sicher, dass du die Ressourcen aus den vorherigen Lektionen bereinigt hast.
 
-    > ⚠️ Sie können [die Anweisungen zum Erstellen von Trainings- und Vorhersageressourcen aus Projekt 4, Lektion 1 bei Bedarf](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource) nachlesen.
+    > ⚠️ Bei Bedarf findest du [hier die Anweisungen zum Erstellen von Trainings- und Vorhersageressourcen aus Projekt 4, Lektion 1](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Starten Sie das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai) und melden Sie sich mit dem Microsoft-Konto an, das Sie für Ihr Azure-Konto verwendet haben.
+1. Öffne das Custom Vision-Portal unter [CustomVision.ai](https://customvision.ai)und melde dich mit dem Microsoft-Konto an, das du für dein Azure-Konto verwendet hast.
 
-1. Folgen Sie dem Abschnitt [Ein neues Projekt erstellen im Quickstart für den Aufbau eines Objekterkenners in den Microsoft-Dokumenten](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project), um ein neues Custom Vision-Projekt zu erstellen. Die Benutzeroberfläche kann sich ändern, und diese Dokumente sind immer die aktuellste Referenz.
+1. Folge dem Abschnitt [Neues Projekt erstellen des Schnellstarts „Build an object detector“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) um ein neues Custom Vision-Projekt zu erstellen. Die Benutzeroberfläche kann sich ändern; diese Dokumentation ist immer die aktuellste Referenz.
 
-    Nennen Sie Ihr Projekt `stock-detector`.
+    Nenne dein Projekt `stock-detector`.
 
-    Wenn Sie Ihr Projekt erstellen, stellen Sie sicher, dass Sie die zuvor erstellte Ressource `stock-detector-training` verwenden. Verwenden Sie den Projekttyp *Objekterkennung* und die Domäne *Produkte in Regalen*.
+    Achte beim Erstellen deines Projekts darauf, die zuvor erstellte `stock-detector-training` Ressource zu verwenden. Wähle den Projekttyp *Objekterkennung* und die Domäne *Produkte in Regalen* .
 
-    ![Die Einstellungen für das Custom Vision-Projekt mit dem Namen fruit-quality-detector, keine Beschreibung, die Ressource auf fruit-quality-detector-training gesetzt, der Projekttyp auf Klassifikation gesetzt, die Klassifikationstypen auf Multi-Klasse gesetzt und die Domänen auf Lebensmittel gesetzt](../../../../../translated_images/de/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Die Einstellungen für das Custom Vision-Projekt mit dem Namen fruit-quality-detector, ohne Beschreibung, der Ressource fruit-quality-detector-training, dem Projekttyp „Klassifizierung“, dem Klassifizierungstyp „Mehrklassen“ und der Domäne „Lebensmittel“](../../../../../translated_images/de/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Die Domäne "Produkte in Regalen" ist speziell darauf ausgerichtet, Bestände in Ladenregalen zu erkennen. Lesen Sie mehr über die verschiedenen Domänen in der [Dokumentation zur Auswahl einer Domäne auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection).
+    ✅ Die Domäne „Produkte in Regalen“ ist speziell für die Erkennung von Warenbeständen in Verkaufsregalen vorgesehen. Weitere Informationen zu den verschiedenen Domänen findest du in der Dokumentation [Domäne auswählen in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Nehmen Sie sich Zeit, um die Benutzeroberfläche von Custom Vision für Ihren Objekterkenner zu erkunden.
+✅ Nimm dir etwas Zeit, um die Custom Vision-Benutzeroberfläche für deinen Objektdetektor zu erkunden.
 
-### Aufgabe – Ihren Objekterkenner trainieren
+### Aufgabe – deinen Objektdetektor trainieren
 
-Um Ihr Modell zu trainieren, benötigen Sie eine Reihe von Bildern, die die Objekte enthalten, die Sie erkennen möchten.
+Zum Trainieren deines Modells benötigst du eine Reihe von Bildern, auf denen die zu erkennenden Objekte zu sehen sind.
 
-1. Sammeln Sie Bilder, die das zu erkennende Objekt enthalten. Sie benötigen mindestens 15 Bilder, die jedes zu erkennende Objekt aus verschiedenen Blickwinkeln und unter unterschiedlichen Lichtbedingungen zeigen, aber je mehr, desto besser. Dieser Objekterkenner verwendet die Domäne *Produkte in Regalen*, versuchen Sie also, die Objekte so zu arrangieren, als ob sie in einem Ladenregal wären. Sie benötigen auch einige Bilder, um das Modell zu testen. Wenn Sie mehr als ein Objekt erkennen, sollten einige Testbilder alle Objekte enthalten.
+1. Sammle Bilder, auf denen das zu erkennende Objekt zu sehen ist. Du benötigst mindestens 15 Bilder pro Objekt, aufgenommen aus verschiedenen Blickwinkeln und bei unterschiedlichen Lichtverhältnissen. Je mehr, desto besser. Dieser Objektdetektor verwendet die Domäne *Produkte in Regalen* . Richte die Objekte daher so ein, als befänden sie sich in einem Verkaufsregal. Außerdem benötigst du einige Bilder, um das Modell zu testen. Wenn du mehrere Objekte erkennen möchtest, solltest du Testbilder verwenden, auf denen alle Objekte zu sehen sind.
 
-    > 💁 Bilder mit mehreren verschiedenen Objekten zählen zu den 15 Mindestbildern für alle Objekte im Bild.
+    > 💁 Bilder mit mehreren verschiedenen Objekten zählen für jedes darauf abgebildete Objekt zur Mindestanzahl von 15 Bildern.
 
-    Ihre Bilder sollten PNG oder JPEG sein, kleiner als 6 MB. Wenn Sie sie beispielsweise mit einem iPhone erstellen, können sie hochauflösende HEIC-Bilder sein, die konvertiert und möglicherweise verkleinert werden müssen. Je mehr Bilder, desto besser, und Sie sollten eine ähnliche Anzahl von reifen und unreifen Objekten haben.
+    Deine Bilder sollten im PNG- oder JPEG-Format vorliegen und kleiner als 6 MB sein. Wenn du sie zum Beispiel mit einem iPhone aufnimmst, sind sie möglicherweise hochauflösende HEIC-Bilder, die konvertiert und eventuell verkleinert werden müssen. Je mehr Bilder, desto besser. Außerdem solltest du ungefähr gleich viele reife und unreife Früchte haben.
 
-    Das Modell ist für Produkte in Regalen konzipiert, versuchen Sie also, die Fotos der Objekte in Regalen zu machen.
+    Das Modell wurde für Produkte in Regalen entwickelt. Versuche daher, die Objekte in Regalen zu fotografieren.
 
-    Sie finden einige Beispielbilder, die Sie verwenden können, im [images](../../../../../5-retail/lessons/1-train-stock-detector/images)-Ordner von Cashewkernen und Tomatenmark, die Sie verwenden können.
+    Beispielbilder, die du verwenden kannst, findest du im Ordner [Bilder](../../../../../5-retail/lessons/1-train-stock-detector/images) mit Cashewkernen und Tomatenmark.
 
-1. Folgen Sie dem Abschnitt [Bilder hochladen und taggen im Quickstart für den Aufbau eines Objekterkenners in den Microsoft-Dokumenten](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images), um Ihre Trainingsbilder hochzuladen. Erstellen Sie relevante Tags je nach den Arten von Objekten, die Sie erkennen möchten.
+1. Folge dem Abschnitt [Bilder hochladen und taggen des Schnellstarts „Build an object detector“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) um deine Trainingsbilder hochzuladen. Erstelle passende Tags für die Arten von Objekten, die du erkennen möchtest.
 
-    ![Die Upload-Dialoge zeigen den Upload von Bildern reifer und unreifer Bananen](../../../../../translated_images/de/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Die Dialogfelder zum Hochladen von Bildern reifer und unreifer Bananen](../../../../../translated_images/de/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Wenn Sie Begrenzungsrahmen für Objekte zeichnen, halten Sie sie schön eng um das Objekt. Es kann eine Weile dauern, alle Bilder zu umreißen, aber das Tool erkennt, was es für Begrenzungsrahmen hält, was es schneller macht.
+    Achte beim Zeichnen der Begrenzungsrahmen darauf, dass sie eng am Objekt anliegen. Es kann eine Weile dauern, alle Bilder zu umranden. Das Tool erkennt jedoch automatisch, wo es Begrenzungsrahmen vermutet, und beschleunigt so den Vorgang.
 
-    ![Taggen von Tomatenmark](../../../../../translated_images/de/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Einige Dosen Tomatenmark mit Tags versehen](../../../../../translated_images/de/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Wenn Sie mehr als 15 Bilder für jedes Objekt haben, können Sie nach 15 trainieren und dann die Funktion **Vorgeschlagene Tags** verwenden. Dies wird das trainierte Modell verwenden, um die Objekte in den nicht getaggten Bildern zu erkennen. Sie können dann die erkannten Objekte bestätigen oder ablehnen und die Begrenzungsrahmen neu zeichnen. Dies kann eine *Menge* Zeit sparen.
+    > 💁 Wenn du mehr als 15 Bilder pro Objekt hast, kannst du nach den ersten 15 Bildern trainieren und anschließend die Funktion **Vorgeschlagene Tags** verwenden. Damit erkennt das trainierte Modell die Objekte in den Bildern ohne Tags. Du kannst die erkannten Objekte dann bestätigen oder ablehnen und die Begrenzungsrahmen neu zeichnen. Das kann eine *Menge* Zeit sparen.
 
-1. Folgen Sie dem Abschnitt [Den Erkenner trainieren im Quickstart für den Aufbau eines Objekterkenners in den Microsoft-Dokumenten](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector), um den Objekterkenner mit Ihren getaggten Bildern zu trainieren.
+1. Folge dem Abschnitt [Detektor trainieren des Schnellstarts „Build an object detector“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) um den Objektdetektor mit deinen getaggten Bildern zu trainieren.
 
-    Sie haben die Wahl zwischen verschiedenen Trainingsarten. Wählen Sie **Schnelles Training**.
+    Du kannst zwischen verschiedenen Trainingsarten wählen. Wähle **Schnelltraining**.
 
-Der Objekterkenner wird dann trainiert. Es dauert einige Minuten, bis das Training abgeschlossen ist.
+Anschließend wird der Objektdetektor trainiert. Das Training dauert einige Minuten.
 
-## Den Objekterkenner testen
+## Deinen Objektdetektor testen
 
-Sobald Ihr Objekterkenner trainiert ist, können Sie ihn testen, indem Sie ihm neue Bilder geben, um Objekte darin zu erkennen.
+Sobald dein Objektdetektor trainiert ist, kannst du ihn testen, indem du ihm neue Bilder gibst, in denen er Objekte erkennen soll.
 
-### Aufgabe – Ihren Objekterkenner testen
+### Aufgabe – deinen Objektdetektor testen
 
-1. Verwenden Sie die Schaltfläche **Schneller Test**, um Testbilder hochzuladen und zu überprüfen, ob die Objekte erkannt werden. Verwenden Sie die Testbilder, die Sie zuvor erstellt haben, nicht die Bilder, die Sie zum Trainieren verwendet haben.
+1. Verwende die Schaltfläche **Schnelltest** um Testbilder hochzuladen und zu prüfen, ob die Objekte erkannt werden. Verwende die zuvor erstellten Testbilder und keine der zum Trainieren verwendeten Bilder.
 
-    ![3 Dosen Tomatenmark erkannt mit Wahrscheinlichkeiten von 38%, 35,5% und 34,6%](../../../../../translated_images/de/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 Dosen Tomatenmark mit Wahrscheinlichkeiten von 38 %, 35,5 % und 34,6 % erkannt](../../../../../translated_images/de/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Testen Sie alle Testbilder, die Ihnen zur Verfügung stehen, und beobachten Sie die Wahrscheinlichkeiten.
+1. Probiere alle verfügbaren Testbilder aus und beobachte die Wahrscheinlichkeiten.
 
-## Den Objekterkenner erneut trainieren
+## Deinen Objektdetektor erneut trainieren
 
-Wenn Sie Ihren Objekterkenner testen, liefert er möglicherweise nicht die erwarteten Ergebnisse, ähnlich wie bei Bildklassifikatoren im vorherigen Projekt. Sie können Ihren Objekterkenner verbessern, indem Sie ihn mit Bildern erneut trainieren, bei denen er Fehler macht.
+Wenn du deinen Objektdetektor testest, liefert er möglicherweise nicht die erwarteten Ergebnisse – genau wie die Bildklassifikatoren im vorherigen Projekt. Du kannst deinen Objektdetektor verbessern, indem du ihn mit Bildern erneut trainierst, bei denen er falsche Ergebnisse liefert.
 
-Jedes Mal, wenn Sie eine Vorhersage mit der Option "Schneller Test" machen, werden das Bild und die Ergebnisse gespeichert. Sie können diese Bilder verwenden, um Ihr Modell erneut zu trainieren.
+Jedes Mal, wenn du mithilfe der Schnelltestoption eine Vorhersage erstellst, werden das Bild und die Ergebnisse gespeichert. Du kannst diese Bilder verwenden, um dein Modell erneut zu trainieren.
 
-1. Verwenden Sie die Registerkarte **Vorhersagen**, um die Bilder zu finden, die Sie für Tests verwendet haben.
+1. Verwende die Registerkarte **Vorhersagen** um die Bilder zu finden, die du zum Testen verwendet hast.
 
-1. Bestätigen Sie alle genauen Erkennungen, löschen Sie falsche und fügen Sie fehlende Objekte hinzu.
+1. Bestätige alle korrekten Erkennungen, lösche falsche und füge fehlende Objekte hinzu.
 
-1. Trainieren und testen Sie das Modell erneut.
+1. Trainiere das Modell erneut und teste es noch einmal.
 
 ---
 
 ## 🚀 Herausforderung
 
-Was würde passieren, wenn Sie den Objekterkenner mit ähnlich aussehenden Artikeln verwenden, wie z. B. Dosen derselben Marke mit Tomatenmark und gehackten Tomaten?
+Was würde passieren, wenn du den Objektdetektor mit ähnlich aussehenden Artikeln verwendest, etwa Dosen derselben Marke mit Tomatenmark und gehackten Tomaten?
 
-Wenn Sie ähnliche Artikel haben, testen Sie es aus, indem Sie Bilder davon zu Ihrem Objekterkenner hinzufügen.
+Wenn du ähnlich aussehende Artikel hast, teste den Detektor, indem du Bilder davon hinzufügst.
 
-## Quiz nach der Vorlesung
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Quiz nach der Lektion
 
-## Überprüfung & Selbststudium
+[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Beim Training deines Objekterkennungsmodells hast du Werte für *Precision*, *Recall* und *mAP* gesehen, die die Qualität des erstellten Modells bewerten. Lies nach, was diese Werte bedeuten, indem du den [Abschnitt "Evaluate the detector" im Schnellstart zur Erstellung eines Objekterkennungsmodells in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector) durchgehst.
-* Erfahre mehr über Objekterkennung auf der [Wikipedia-Seite zur Objekterkennung](https://wikipedia.org/wiki/Object_detection).
+## Rückblick und Selbststudium
+
+* Beim Trainieren deines Objektdetektors wurden dir wahrscheinlich die Werte für *Präzision*, *Trefferquote*, und *mAP* angezeigt, mit denen das erstellte Modell bewertet wird. Informiere dich anhand des Abschnitts [Detektor auswerten des Schnellstarts „Build an object detector“ in der Microsoft-Dokumentation](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Weitere Informationen zur Objekterkennung findest du auf der [Wikipedia-Seite zur Objekterkennung](https://wikipedia.org/wiki/Object_detection)
 
 ## Aufgabe
 
 [Domänen vergleichen](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

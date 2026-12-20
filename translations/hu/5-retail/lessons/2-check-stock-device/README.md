@@ -1,178 +1,184 @@
-# Készletellenőrzés egy IoT eszközzel
+# Készlet ellenőrzése IoT-eszközről
 
-![Egy vázlatos ábra a leckéről](../../../../../translated_images/hu/lesson-20.0211df9551a8abb3.webp)
+![Az óra áttekintése vázlatrajzon](../../../../../translated_images/hu/lesson-20.0211df9551a8abb3.webp)
 
-> Vázlat: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Vázlatrajz készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb méretű változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Bevezetés
 
-Az előző leckében megismerkedtél az objektumfelismerés különböző kiskereskedelmi felhasználási módjaival. Azt is megtanultad, hogyan képezz ki egy objektumfelismerőt a készlet azonosítására. Ebben a leckében megtanulod, hogyan használd az objektumfelismerőt az IoT eszközödről a készlet számlálására.
+Az előző leckében megismerkedtél az objektumészlelés különféle kiskereskedelmi felhasználási módjaival. Azt is megtanultad, hogyan taníts be egy objektumészlelőt a készlet azonosítására. Ebben a leckében megtanulod, hogyan használhatod az objektumészlelőt az IoT-eszközödről a készlet megszámlálásához.
 
-Ebben a leckében a következőket tárgyaljuk:
+Ebben a leckében a következőket vesszük át:
 
-* [Készletszámlálás](../../../../../5-retail/lessons/2-check-stock-device)
-* [Az objektumfelismerő hívása az IoT eszközödről](../../../../../5-retail/lessons/2-check-stock-device)
-* [Határoló dobozok](../../../../../5-retail/lessons/2-check-stock-device)
-* [A modell újratanítása](../../../../../5-retail/lessons/2-check-stock-device)
-* [Készlet számlálása](../../../../../5-retail/lessons/2-check-stock-device)
+* [Készletszámlálás](#stock-counting)
+* [Az objektumészlelő meghívása az IoT-eszközről](#call-your-object-detector-from-your-iot-device)
+* [Határolókeretek](#bounding-boxes)
+* [A modell újbóli betanítása](#retrain-the-model)
+* [Készlet megszámlálása](#count-stock)
 
-> 🗑 Ez a projekt utolsó leckéje, így a lecke és a feladat befejezése után ne felejtsd el törölni a felhőszolgáltatásokat. A feladat elvégzéséhez szükséged lesz ezekre a szolgáltatásokra, ezért először fejezd be a feladatot.
+> 🗑 Ez a projekt utolsó leckéje, ezért a lecke és a feladat elvégzése után ne felejtsd el törölni a felhőszolgáltatásaidat. A feladat elvégzéséhez szükséged lesz ezekre a szolgáltatásokra, ezért először mindenképpen végezd el a feladatot.
 >
-> Ha szükséges, nézd meg [a projekt törlésének útmutatóját](../../../clean-up.md) az utasításokért.
+> Szükség esetén olvasd el a [projekt törléséről szóló útmutatót](../../../clean-up.md) a művelet végrehajtására vonatkozó utasításokért.
 
 ## Készletszámlálás
 
-Az objektumfelismerők használhatók készletellenőrzésre, akár a készlet számlálására, akár annak biztosítására, hogy a készlet a megfelelő helyen legyen. Kamerával felszerelt IoT eszközöket lehet telepíteni az üzlet különböző pontjaira a készlet figyelésére, kezdve azokon a forró pontokon, ahol fontos az áruk újratöltése, például olyan területeken, ahol kis mennyiségű, nagy értékű árukat tárolnak.
+Az objektumészlelők készletellenőrzésre használhatók: a készlet megszámlálására vagy annak ellenőrzésére, hogy a készlet a megfelelő helyen van-e. A kamerával felszerelt IoT-eszközök az üzlet különböző pontjain helyezhetők el a készlet figyeléséhez. Kezdésként azokra a kiemelt területekre érdemes összpontosítani, ahol fontos a termékek újratöltése, például ott, ahol kis mennyiségben tárolnak nagy értékű termékeket.
 
-Például, ha egy kamera egy olyan polcra néz, amelyen 8 paradicsompüré konzerv fér el, és az objektumfelismerő csak 7 konzervet észlel, akkor egy hiányzik, és újra kell tölteni.
+Ha például egy kamera egy olyan polcsorra irányul, amelyen 8 konzerv paradicsompüré fér el, és az objektumészlelő csak 7 konzervet észlel, akkor egy hiányzik, és fel kell tölteni a készletet.
 
-![7 paradicsompüré konzerv egy polcon, 4 a felső sorban, 3 alatta](../../../../../translated_images/hu/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 konzerv paradicsompüré egy polcon, 4 a felső sorban, 3 alatta](../../../../../translated_images/hu/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-A fenti képen az objektumfelismerő 7 paradicsompüré konzervet észlelt egy polcon, amelyen 8 konzerv fér el. Az IoT eszköz nemcsak értesítést küldhet az újratöltés szükségességéről, hanem még a hiányzó elem helyét is megadhatja, ami fontos adat, ha robotokat használsz a polcok újratöltésére.
+A fenti képen egy objektumészlelő 7 konzerv paradicsompürét észlelt egy olyan polcon, amelyen 8 konzerv fér el. Az IoT-eszköz nemcsak értesítést küldhet arról, hogy fel kell tölteni a készletet, hanem a hiányzó termék helyéről is tájékoztatást adhat. Ez fontos adat, ha robotokkal töltöd fel a polcokat.
 
-> 💁 Az üzlettől és az áru népszerűségétől függően valószínűleg nem történik újratöltés, ha csak 1 konzerv hiányzik. Algoritmust kell készítened, amely meghatározza, mikor kell újratölteni az áruk, vásárlók és egyéb kritériumok alapján.
+> 💁 Az üzlettől és a termék népszerűségétől függően valószínűleg nem töltenék fel a készletet, ha csak 1 konzerv hiányzik. Olyan algoritmust kell készítened, amely a termékeid, a vásárlók és más szempontok alapján meghatározza, mikor kell újratölteni a készletet.
 
-✅ Milyen más helyzetekben lehetne kombinálni az objektumfelismerést és a robotokat?
+✅ Milyen más helyzetekben kombinálhatnád az objektumészlelést és a robotokat?
 
-Néha rossz áruk kerülhetnek a polcokra. Ez lehet emberi hiba az újratöltés során, vagy vásárlók, akik meggondolják magukat, és az árut az első elérhető helyre teszik vissza. Ha ez nem romlandó áru, például konzerv, akkor ez bosszantó. Ha viszont romlandó áru, például fagyasztott vagy hűtött termék, akkor előfordulhat, hogy a terméket már nem lehet eladni, mivel lehetetlen megállapítani, mennyi ideig volt a fagyasztón kívül.
+Előfordulhat, hogy nem megfelelő termék kerül a polcra. Ennek oka lehet emberi hiba a készlet feltöltésekor, vagy az, hogy egy vásárló meggondolja magát, és egy terméket az első szabad helyre tesz vissza. Ha nem romlandó termékről, például konzervekről van szó, ez csak kellemetlenséget okoz. Ha viszont romlandó termékről, például fagyasztott vagy hűtött áruról van szó, előfordulhat, hogy a termék már nem értékesíthető, mert nem lehet megállapítani, mennyi ideig volt a fagyasztón kívül.
 
-Az objektumfelismerés használható váratlan áruk észlelésére, és értesítheti az embert vagy a robotot, hogy az árut azonnal visszahelyezze.
+Az objektumészlelés a nem odaillő termékek felismerésére is használható. Így értesíthető egy ember vagy robot, hogy a terméket észlelés után a lehető leghamarabb tegye vissza a helyére.
 
-![Egy eltévedt bébikukorica konzerv a paradicsompüré polcon](../../../../../translated_images/hu/stock-rogue-corn.be1f3ada8c457854.webp)
+![Egy oda nem illő kukoricakonzerv a paradicsompürék polcán](../../../../../translated_images/hu/stock-rogue-corn.be1f3ada8c457854.webp)
 
-A fenti képen egy bébikukorica konzerv került a paradicsompüré polcra. Az objektumfelismerő ezt észlelte, lehetővé téve az IoT eszköz számára, hogy értesítse az embert vagy a robotot, hogy helyezze vissza a konzervet a megfelelő helyére.
+A fenti képen egy kukoricakonzervet tettek a paradicsompürék mellé a polcra. Az objektumészlelő ezt észlelte, így az IoT-eszköz értesíthet egy embert vagy robotot, hogy a konzervet tegye vissza a megfelelő helyre.
 
-## Az objektumfelismerő hívása az IoT eszközödről
+## Az objektumészlelő meghívása az IoT-eszközről
 
-Az előző leckében kiképzett objektumfelismerő hívható az IoT eszközödről.
+Az előző leckében betanított objektumészlelő az IoT-eszközödről is meghívható.
 
-### Feladat - az objektumfelismerő iterációjának közzététele
+### Feladat – az objektumészlelő egy iterációjának közzététele
 
-Az iterációkat a Custom Vision portálról lehet közzétenni.
+Az iterációk a Custom Vision portálon tehetők közzé.
 
-1. Nyisd meg a Custom Vision portált a [CustomVision.ai](https://customvision.ai) oldalon, és jelentkezz be, ha még nincs nyitva. Ezután nyisd meg a `stock-detector` projektedet.
+1. Nyisd meg a Custom Vision portált itt: [CustomVision.ai](https://customvision.ai) és jelentkezz be, ha még nincs megnyitva. Ezután nyisd meg a `stock-detector` projektedet.
 
-1. Válaszd ki a **Performance** fület a felső menüből.
+1. Válaszd ki a felül található lehetőségek közül a **Teljesítmény** lapot.
 
-1. Válaszd ki a legújabb iterációt az oldalsó *Iterations* listából.
+1. Válaszd ki a legújabb iterációt az oldalsó *Iterációk* listából.
 
-1. Kattints az iteráció **Publish** gombjára.
+1. Válaszd ki az iterációhoz tartozó **Közzététel** gombot.
 
-    ![A közzététel gomb](../../../../../translated_images/hu/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![A Közzététel gomb](../../../../../translated_images/hu/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. A *Publish Model* párbeszédablakban állítsd be a *Prediction resource*-t az előző leckében létrehozott `stock-detector-prediction` erőforrásra. Hagyd meg a nevet `Iteration2`-ként, majd kattints a **Publish** gombra.
+1. A *Modell közzététele* párbeszédpanelen állítsd be az *Előrejelzési erőforrást* az előző leckében létrehozott `stock-detector-prediction` erőforrásra. Hagyd meg a nevet `Iteration2`, majd válaszd a **Közzététel** gombot.
 
-1. A közzététel után kattints a **Prediction URL** gombra. Ez megjeleníti az előrejelzési API részleteit, amelyeket az IoT eszközödről kell hívnod. Az alsó rész az *If you have an image file* címkével van ellátva, és ezek az adatok szükségesek. Másold ki a megjelenített URL-t, amely valami ilyesmi lesz:
+1. A közzététel után válaszd ki az **Előrejelzési URL** gombot. Ekkor megjelennek az előrejelzési API adatai, amelyekre szükséged lesz ahhoz, hogy meghívd a modellt az IoT-eszközödről. Az alsó szakasz felirata: *Ha képfájlod van*, – ezekre az adatokra van szükséged. Másold ki a megjelenő URL-t, amely valahogy így fog kinézni:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Ahol `<location>` az a hely, amelyet a Custom Vision erőforrás létrehozásakor használtál, és `<id>` egy hosszú azonosító, amely betűkből és számokból áll.
+    Ahol a `<location>` az a hely, amelyet az egyéni látási erőforrás létrehozásakor használtál, a `<id>` pedig egy betűkből és számokból álló hosszú azonosító.
 
-    Másold ki a *Prediction-Key* értéket is. Ez egy biztonsági kulcs, amelyet meg kell adnod a modell hívásakor. Csak azok az alkalmazások használhatják a modellt, amelyek megadják ezt a kulcsot, minden más alkalmazást elutasítanak.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Az előrejelzési API párbeszédablak az URL-lel és a kulccsal](../../../../../translated_images/hu/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/hu/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Amikor egy új iterációt közzétesznek, annak más neve lesz. Hogyan gondolod, hogy megváltoztatnád az IoT eszköz által használt iterációt?
+✅ Ha közzéteszel egy új iterációt, annak más lesz a neve. Szerinted hogyan módosíthatnád, hogy az IoT-eszköz melyik iterációt használja?
 
-### Feladat - az objektumfelismerő hívása az IoT eszközödről
+### Feladat – az objektumészlelő meghívása az IoT-eszközről
 
-Kövesd az alábbi megfelelő útmutatót az objektumfelismerő használatához az IoT eszközödről:
+Az alábbi megfelelő útmutatót követve használd az objektumészlelőt az IoT-eszközödről:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtual device](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Egylapkás számítógép – Raspberry Pi/Virtuális eszköz](single-board-computer-object-detector.md)
 
-## Határoló dobozok
+## Határolókeretek
 
-Amikor használod az objektumfelismerőt, nemcsak az észlelt objektumokat kapod vissza a címkéikkel és valószínűségeikkel, hanem az objektumok határoló dobozait is. Ezek határozzák meg, hogy az objektumfelismerő hol észlelte az adott valószínűséggel az objektumot.
+Az objektumészlelő használatakor nemcsak az észlelt objektumokat kapod vissza a címkéikkel és valószínűségeikkel együtt, hanem az objektumok határolókereteit is. Ezek megadják, hogy az objektumészlelő hol észlelte az objektumot az adott valószínűséggel.
 
-> 💁 A határoló doboz egy olyan doboz, amely meghatározza az objektum által elfoglalt területet, az objektum határát.
+> 💁 A határolókeret egy olyan keret, amely kijelöli az észlelt objektumot tartalmazó területet, vagyis az objektum körvonalát.
 
-A **Predictions** fülön az előrejelzés eredményei tartalmazzák a határoló dobozokat az előrejelzésre küldött képen.
+Az előrejelzés eredményei a Custom Vision **Előrejelzések** lapján jelennek meg; a képen kirajzolódnak az előrejelzéshez beküldött képen található határolókeretek.
 
-![4 paradicsompüré konzerv egy polcon, az előrejelzések 35.8%, 33.5%, 25.7% és 16.6% valószínűséggel](../../../../../translated_images/hu/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 konzerv paradicsompüré egy polcon; az észlelt 4 objektum előrejelzési értékei: 35,8%, 33,5%, 25,7% és 16,6%](../../../../../translated_images/hu/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-A fenti képen 4 paradicsompüré konzervet észleltek. Az eredményekben egy piros négyzet van ráhelyezve minden észlelt objektumra, jelezve a kép határoló dobozát.
+A fenti képen 4 konzerv paradicsompürét észlelt a rendszer. Az eredményeken az egyes észlelt objektumok fölött egy-egy piros négyzet látható, amely az objektum határolókeretét jelzi.
 
-✅ Nyisd meg az előrejelzéseket a Custom Vision-ben, és nézd meg a határoló dobozokat.
+✅ Nyisd meg az előrejelzéseket a Custom Visionben, és nézd meg a határolókereteket.
 
-A határoló dobozokat 4 érték határozza meg: top, left, height és width. Ezek az értékek 0-1 skálán vannak, az értékek a kép méretének százalékos arányát képviselik. Az origó (a 0,0 pozíció) a kép bal felső sarka, így a top érték a távolság a tetejétől, az alsó érték pedig a top plusz a height.
+A határolókereteket 4 érték határozza meg: a felső él, a bal él, a magasság és a szélesség. Ezek az értékek 0 és 1 közötti skálán mozognak, és a kép méretéhez viszonyított pozíciókat jelölik százalékban. A koordinátarendszer kezdőpontja (a 0,0 pozíció) a kép bal felső sarka. Így a felső él értéke a kép felső szélétől mért távolságot jelöli, a határolókeret alsó széle pedig a felső él és a magasság összege.
 
-![Egy határoló doboz egy paradicsompüré konzerv körül](../../../../../translated_images/hu/bounding-box.1420a7ea0d3d15f7.webp)
+![Határolókeret egy paradicsompürés konzerv körül](../../../../../translated_images/hu/bounding-box.1420a7ea0d3d15f7.webp)
 
-A fenti kép 600 pixel széles és 800 pixel magas. A határoló doboz 320 pixellel lejjebb kezdődik, ami 0.4-es top koordinátát ad (800 x 0.4 = 320). A bal oldaltól a határoló doboz 240 pixellel kezdődik, ami 0.4-es left koordinátát ad (600 x 0.4 = 240). A határoló doboz magassága 240 pixel, ami 0.3-as height értéket ad (800 x 0.3 = 240). A határoló doboz szélessége 120 pixel, ami 0.2-es width értéket ad (600 x 0.2 = 120).
+A fenti kép 600 képpont széles és 800 képpont magas. A határolókeret 320 képponttal lejjebb kezdődik, így a felső él koordinátája 0,4 (800 × 0,4 = 320). A bal oldaltól mérve a határolókeret 240 képpontnál kezdődik, így a bal él koordinátája 0,4 (600 × 0,4 = 240). A határolókeret magassága 240 képpont, így a magasság értéke 0,3 (800 × 0,3 = 240). A határolókeret szélessége 120 képpont, így a szélesség értéke 0,2 (600 × 0,2 = 120).
 
 | Koordináta | Érték |
 | ---------- | ----: |
-| Top        | 0.4   |
-| Left       | 0.4   |
-| Height     | 0.3   |
-| Width      | 0.2   |
+| Felső él        | 0.4   |
+| Bal él       | 0.4   |
+| Magasság     | 0.3   |
+| Szélesség      | 0.2   |
 
-A 0-1 közötti százalékos értékek használata azt jelenti, hogy függetlenül attól, hogy a kép milyen méretre van skálázva, a határoló doboz 0.4-gyel kezdődik mindkét irányban, és a magasság 0.3, a szélesség pedig 0.2.
+A 0 és 1 közötti százalékos értékek használatával a kép méretétől függetlenül a határolókeret mindig a kép hosszának és magasságának 0,4-ed részénél kezdődik, és a kép magasságának 0,3-ed, illetve szélességének 0,2-ed részét teszi ki.
 
-A határoló dobozokat a valószínűségekkel kombinálva értékelheted az észlelés pontosságát. Például egy objektumfelismerő több, egymást átfedő objektumot is észlelhet, például egy konzervet egy másik belsejében. A kódod megvizsgálhatja a határoló dobozokat, megértheti, hogy ez lehetetlen, és figyelmen kívül hagyhatja azokat az objektumokat, amelyek jelentős átfedésben vannak más objektumokkal.
+A határolókereteket valószínűségekkel együtt használva kiértékelheted, mennyire pontos az észlelés. Például előfordulhat, hogy az objektumészlelő több egymást átfedő objektumot észlel, például egy konzervet egy másikban. A kódod megvizsgálhatja a határolókereteket, megállapíthatja, hogy ez lehetetlen, és figyelmen kívül hagyhat minden olyan objektumot, amely jelentősen átfed más objektumokkal.
 
-![Két átfedő határoló doboz egy paradicsompüré konzerv körül](../../../../../translated_images/hu/overlap-object-detection.d431e03cae75072a.webp)
+![Két átfedő határolókeret egy paradicsompürés konzerv körül](../../../../../translated_images/hu/overlap-object-detection.d431e03cae75072a.webp)
 
-A fenti példában az egyik határoló doboz egy paradicsompüré konzervet jelez 78.3%-os valószínűséggel. Egy másik határoló doboz valamivel kisebb, és az első határoló dobozon belül van, 64.3%-os valószínűséggel. A kódod ellenőrizheti a határoló dobozokat, láthatja, hogy teljesen átfedik egymást, és figyelmen kívül hagyhatja az alacsonyabb valószínűséget, mivel lehetetlen, hogy egy konzerv egy másik belsejében legyen.
+A fenti példában az egyik határolókeret 78,3%-os valószínűséggel jelzett egy paradicsompürés konzervet. Egy második határolókeret valamivel kisebb, és az elsőn belül helyezkedik el, 64,3%-os valószínűséggel. A kódod ellenőrizheti a határolókereteket, észreveheti, hogy teljesen átfedik egymást, majd figyelmen kívül hagyhatja az alacsonyabb valószínűségű észlelést, hiszen egy konzerv nem lehet egy másik belsejében.
 
-✅ Tudsz olyan helyzetet elképzelni, amikor érvényes, hogy egy objektum egy másik belsejében legyen?
+✅ Eszedbe jut olyan helyzet, amikor helyes egy objektumot egy másik objektumon belül észlelni?
 
-## A modell újratanítása
+## A modell újbóli betanítása
 
-Az image classifierhez hasonlóan az IoT eszköz által rögzített adatokkal újra lehet tanítani a modellt. Ezeknek a valós adatoknak a használata biztosítja, hogy a modell jól működjön az IoT eszközről történő használat során.
+A képosztályozóhoz hasonlóan a modell IoT-eszközöddel rögzített adatokkal is újratanítható. A valós körülmények között gyűjtött adatok biztosítják, hogy a modell megfelelően működjön az IoT-eszközödről használva.
 
-Az image classifierrel ellentétben nem elég csak címkézni egy képet. Ehelyett minden, a modell által észlelt határoló dobozt át kell vizsgálni. Ha a doboz rossz dolgot fog körül, törölni kell, ha rossz helyen van, akkor módosítani kell.
+A képosztályozóval ellentétben nem elég egyszerűen címkéket rendelni a képhez. Ehelyett át kell nézned a modell által észlelt összes határolókeretet. Ha a keret rossz objektumot vesz körül, törölni kell; ha pedig rossz helyen van, módosítani kell.
 
-### Feladat - a modell újratanítása
+### Feladat – a modell újbóli betanítása
 
-1. Győződj meg róla, hogy az IoT eszközöddel rögzítettél egy sor képet.
+1. Készíts különféle képeket az IoT-eszközöddel.
 
-1. A **Predictions** fülön válassz ki egy képet. Piros dobozokat fogsz látni, amelyek az észlelt objektumok határoló dobozait jelzik.
+1. Az **Előrejelzések** lapon válassz ki egy képet. A felismert objektumok határolókereteit piros keretek jelzik.
 
-1. Dolgozd át az összes határoló dobozt. Először válaszd ki, és egy felugró ablakban látni fogod a címkét. Használd a határoló doboz sarkain lévő fogantyúkat a méret módosításához, ha szükséges. Ha a címke rossz, távolítsd el az **X** gombbal, és add hozzá a helyes címkét. Ha a határoló doboz nem tartalmaz objektumot, töröld a kuka gombbal.
+1. Ellenőrizd az összes határolókeretet. Először válaszd ki a keretet; ekkor megjelenik egy felugró ablak a címkével. Ha szükséges, a határolókeret sarkainál található fogantyúkkal módosítsd a méretét. Ha a címke hibás, távolítsd el az **X** gombbal, és add meg a helyes címkét. Ha a határolókeret nem tartalmaz objektumot, töröld a kuka gombbal.
 
-1. Zárd be a szerkesztőt, amikor kész vagy, és a kép átkerül a **Training Images** fülre. Ismételd meg a folyamatot az összes előrejelzésnél.
+1. Ha elkészültél, zárd be a szerkesztőt. A kép ekkor átkerül az **Előrejelzések** lapról a **Tanítóképek** lapra. Ismételd meg a folyamatot az összes előrejelzésnél.
 
-1. Használd a **Train** gombot a modell újratanításához. Miután a modell kiképződött, tedd közzé az iterációt, és frissítsd az IoT eszközödet az új iteráció URL-jének használatára.
+1. A modell újbóli betanításához használd a **Betanítás** gombot. A betanítás után tedd közzé az iterációt, és állítsd be az IoT-eszközödön az új iteráció URL-címét.
 
-1. Telepítsd újra a kódot, és teszteld az IoT eszközödet.
+1. Telepítsd újra a kódodat, és teszteld az IoT-eszközödet.
 
-## Készlet számlálása
+## Készlet megszámlálása
 
-Az észlelt objektumok száma és a határoló dobozok kombinációjával megszámolhatod a polcon lévő készletet.
+Az észlelt objektumok száma és a határolókeretek együtt használhatók a polcon lévő készlet megszámlálására.
 
-### Feladat - készlet számlálása
+### Feladat – készlet megszámlálása
 
-Kövesd az alábbi megfelelő útmutatót a készlet számlálásához az IoT eszközödről származó objektumfelismerő eredményei alapján:
+Az alábbi megfelelő útmutató követésével számold meg a készletet az IoT-eszközöd objektumészlelőjének eredményei alapján:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Egylapkás számítógép - Raspberry Pi/Virtual device](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Egylapkás számítógép – Raspberry Pi/Virtuális eszköz](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Kihívás
 
-Tudsz helytelen készletet észlelni? Tanítsd a modelledet több objektumra, majd frissítsd az alkalmazásodat, hogy értesítsen, ha rossz készletet észlel.
+Fel tudod ismerni a nem megfelelő termékeket? Tanítsd be a modellt többféle objektummal, majd módosítsd az alkalmazásodat úgy, hogy értesítsen, ha nem megfelelő terméket észlel.
 
-Esetleg menj tovább, és észleld az egymás mellett lévő készleteket ugyanazon a polcon, és nézd meg, ha valami rossz helyre került, határoló dobozok korlátainak meghatározásával.
+Akár tovább is fejlesztheted a megoldást: észlelheted egymás mellett a polcon lévő termékeket, és a határolókeretek határértékeinek megadásával megállapíthatod, ha valamit rossz helyre tettek.
 
-## Előadás utáni kvíz
+## Óra utáni kvíz
 
-[Előadás utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Óra utáni kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
 ## Áttekintés és önálló tanulás
 
-* Tudj meg többet arról, hogyan lehet egy végponttól végpontig terjedő készletészlelési rendszert felépíteni a [Készlethiány észlelése az élvonalban mintázat útmutatóból a Microsoft Docs-on](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn).
-* Ismerj meg más módszereket a végponttól végpontig terjedő kiskereskedelmi megoldások építésére, amelyek IoT és felhőszolgáltatások kombinációját használják, nézd meg ezt a [Behind the scenes of a retail solution - Hands On! videót a YouTube-on
+* A teljes körű készletészlelő rendszer felépítéséről többet is megtudhatsz a következő útmutatóból: [Készlethiány észlelése a peremhálózaton – útmutató a Microsoft Docs webhelyén](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Nézd meg ezt a videót, és ismerj meg más módszereket is a különféle IoT- és felhőszolgáltatásokat kombináló, teljes körű kiskereskedelmi megoldások létrehozására: [Egy kiskereskedelmi megoldás kulisszatitkai – gyakorlati bemutató! videó a YouTube-on](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+
+## Feladat
+
+[Használd az objektumészlelődet a peremhálózaton](assignment.md)
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

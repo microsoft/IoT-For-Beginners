@@ -1,20 +1,20 @@
-# Klassificera en bild - Wio Terminal
+# Klassificera en bild – Wio Terminal
 
-I den här delen av lektionen kommer du att skicka bilden som kameran fångat till Custom Vision-tjänsten för att klassificera den.
+I den här delen av lektionen skickar du bilden som tagits av kameran till Custom Vision-tjänsten för att klassificera den.
 
 ## Klassificera en bild
 
-Custom Vision-tjänsten har ett REST API som du kan anropa från Wio Terminal för att klassificera bilder. Detta REST API nås via en HTTPS-anslutning - en säker HTTP-anslutning.
+Custom Vision-tjänsten har ett REST-API som du kan anropa från Wio Terminal för att klassificera bilder. REST-API:t används via en HTTPS-anslutning – en säker HTTP-anslutning.
 
-När du interagerar med HTTPS-slutpunkter behöver klientkoden begära det offentliga nyckelcertifikatet från servern som nås och använda det för att kryptera trafiken som skickas. Din webbläsare gör detta automatiskt, men mikrokontroller gör det inte. Du måste begära detta certifikat manuellt och använda det för att skapa en säker anslutning till REST API:t. Dessa certifikat ändras inte, så när du väl har ett certifikat kan det hårdkodas i din applikation.
+När du ansluter till HTTPS-slutpunkter måste klientkoden begära den offentliga nyckelns certifikat från servern som ansluts till och använda det för att kryptera trafiken som skickas. Webbläsaren gör det här automatiskt, men mikrokontroller gör det inte. Du måste begära det här certifikatet manuellt och använda det för att skapa en säker anslutning till REST-API:t. Certifikaten ändras inte, så när du väl har ett certifikat kan det hårdkodas i programmet.
 
-Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra. Du kan använda dem i din källkod och dela dem offentligt på platser som GitHub.
+Certifikaten innehåller offentliga nycklar och behöver inte hållas hemliga. Du kan använda dem i källkoden och dela dem offentligt på platser som GitHub.
 
-### Uppgift - ställ in en SSL-klient
+### Uppgift – konfigurera en SSL-klient
 
-1. Öppna projektet `fruit-quality-detector` om det inte redan är öppet.
+1. Öppna `fruit-quality-detector` app-projektet om det inte redan är öppet.
 
-1. Öppna header-filen `config.h` och lägg till följande:
+1. Öppna `config.h` header-filen och lägg till följande:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,15 +54,15 @@ Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Detta är *Microsoft Azure DigiCert Global Root G2-certifikatet* - det är ett av de certifikat som används av många Azure-tjänster globalt.
+    Det här är *Microsoft Azure DigiCert Global Root G2-certifikatet* – det är ett av certifikaten som används av många Azure-tjänster världen över.
 
-    > 💁 För att se att detta är certifikatet som ska användas, kör följande kommando på macOS eller Linux. Om du använder Windows kan du köra detta kommando med [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Utdata kommer att lista DigiCert Global Root G2-certifikatet.
+    > Utdata visar DigiCert Global Root G2-certifikatet.
 
 1. Öppna `main.cpp` och lägg till följande include-direktiv:
 
@@ -70,46 +70,46 @@ Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra
     #include <WiFiClientSecure.h>
     ```
 
-1. Under include-direktiven, deklarera en instans av `WifiClientSecure`:
+1. Deklarera en instans av `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Denna klass innehåller kod för att kommunicera med webbsidor via HTTPS.
+    Den här klassen innehåller kod för att kommunicera med webbtjänsters slutpunkter via HTTPS.
 
-1. I metoden `connectWiFi`, ställ in WiFiClientSecure att använda DigiCert Global Root G2-certifikatet:
+1. I `connectWiFi` metoden anger du att WiFiClientSecure ska använda DigiCert Global Root G2-certifikatet:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Uppgift - klassificera en bild
+### Uppgift – klassificera en bild
 
-1. Lägg till följande som en extra rad i listan `lib_deps` i filen `platformio.ini`:
+1. Lägg till följande som en extra rad i `lib_deps` listan i `platformio.ini` filen:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Detta importerar [ArduinoJson](https://arduinojson.org), ett Arduino JSON-bibliotek, som kommer att användas för att avkoda JSON-svaret från REST API:t.
+    Detta importerar [ArduinoJson](https://arduinojson.org), ett Arduino-bibliotek för JSON, som används för att avkoda JSON-svaret från REST-API:t.
 
-1. I `config.h`, lägg till konstanter för prediktions-URL och nyckel från Custom Vision-tjänsten:
+1. I `config.h`lägger du till konstanter för förutsägelse-URL:en och nyckeln från Custom Vision-tjänsten:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Ersätt `<PREDICTION_URL>` med prediktions-URL:en från Custom Vision. Ersätt `<PREDICTION_KEY>` med prediktionsnyckeln.
+    Ersätt `<PREDICTION_URL>` med förutsägelse-URL:en från Custom Vision. Ersätt `<PREDICTION_KEY>` med förutsägelsenyckeln.
 
-1. I `main.cpp`, lägg till ett include-direktiv för ArduinoJson-biblioteket:
+1. I `main.cpp`lägger du till ett include-direktiv för ArduinoJson-biblioteket:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Lägg till följande funktion i `main.cpp`, ovanför funktionen `buttonPressed`.
+1. Lägg till följande funktion i `main.cpp`, ovanför `buttonPressed` funktionen.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra
     }
     ```
 
-    Denna kod börjar med att deklarera en `HTTPClient` - en klass som innehåller metoder för att interagera med REST API:er. Den ansluter sedan klienten till prediktions-URL:en med hjälp av instansen `WiFiClientSecure` som ställdes in med Azures offentliga nyckel.
+    Den här koden börjar med att deklarera en `HTTPClient` – en klass som innehåller metoder för att interagera med REST-API:er. Därefter ansluter den klienten till förutsägelse-URL:en med hjälp av instansen av `WiFiClientSecure` som konfigurerades med Azures offentliga nyckel.
 
-    När anslutningen är upprättad skickas headers - information om den kommande begäran som kommer att göras mot REST API:t. Headern `Content-Type` indikerar att API-anropet kommer att skicka rå binär data, och headern `Prediction-Key` skickar Custom Vision-prediktionsnyckeln.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Därefter görs en POST-begäran till HTTP-klienten, där en byte-array laddas upp. Denna kommer att innehålla JPEG-bilden som fångats av kameran när denna funktion anropas.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST-begäran används för att skicka data och få ett svar. Det finns andra typer av begäran, som GET-begäran, som hämtar data. GET-begäran används av din webbläsare för att ladda webbsidor.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST-begäran returnerar en svarskod. Dessa är väldefinierade värden, där 200 betyder **OK** - POST-begäran lyckades.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Du kan se alla svarskoder på sidan [List of HTTP status codes på Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Om en 200 returneras läses resultatet från HTTP-klienten. Detta är ett textbaserat svar från REST API:t med resultaten av prediktionen som ett JSON-dokument. JSON ser ut så här:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra
     }
     ```
 
-    Den viktiga delen här är arrayen `predictions`. Den innehåller prediktionerna, med en post för varje tagg som innehåller taggnamnet och sannolikheten. Sannolikheterna som returneras är flyttal mellan 0-1, där 0 är 0% chans att matcha taggen och 1 är 100% chans.
+    Den viktiga delen här är `predictions` arrayen. Den innehåller förutsägelserna, med en post för varje tagg som innehåller taggens namn och sannolikhet. Sannolikheterna som returneras är flyttal mellan 0 och 1, där 0 innebär 0 % sannolikhet för att taggen stämmer och 1 innebär 100 % sannolikhet.
 
-    > 💁 Bildklassificerare returnerar procentandelar för alla taggar som har använts. Varje tagg kommer att ha en sannolikhet att bilden matchar den taggen.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Denna JSON avkodas, och sannolikheterna för varje tagg skickas till seriemonitorn.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. I funktionen `buttonPressed`, ersätt antingen koden som sparar till SD-kortet med ett anrop till `classifyImage`, eller lägg till det efter att bilden har skrivits, men **innan** bufferten raderas:
+1. I `buttonPressed` funktionen ersätter du antingen koden som sparar till SD-kortet med ett anrop till `classifyImage`, eller lägger till anropet efter att bilden har skrivits, men **innan** bufferten tas bort:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Om du ersätter koden som sparar till SD-kortet kan du städa upp din kod genom att ta bort funktionerna `setupSDCard` och `saveToSDCard`.
+    > 💁 Om du ersätter koden som sparar till SD-kortet kan du städa upp koden genom att ta bort funktionerna `setupSDCard` och `saveToSDCard` .
 
-1. Ladda upp och kör din kod. Rikta kameran mot någon frukt och tryck på C-knappen. Du kommer att se utdata i seriemonitorn:
+1. Ladda upp och kör koden. Rikta kameran mot någon frukt och tryck på C-knappen. Utdata visas i den seriella monitorn:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Dessa certifikat innehåller offentliga nycklar och behöver inte hållas säkra
     unripe: 43.16%
     ```
 
-    Du kommer att kunna se bilden som togs och dessa värden i fliken **Predictions** i Custom Vision.
+    Du kan se bilden som togs och de här värdena på fliken **Förutsägelser** i Custom Vision.
 
-    ![En banan i Custom Vision förutspådd som mogen med 56,8% och omogen med 43,1%](../../../../../translated_images/sv/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sv/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Du kan hitta denna kod i mappen [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Du hittar den här koden i mappen [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Ditt program för att klassificera fruktkvalitet blev en framgång!
+😀 Programmet för klassificering av fruktkvalitet fungerade!!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,141 +1,142 @@
 # Spustenie detekcie kvality ovocia zo senzora
 
-![Prehľad lekcie v sketchnote](../../../../../translated_images/sk/lesson-18.92c32ed1d354caa5.webp)
+![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Úvod
 
-IoT aplikácia nie je len jedno zariadenie, ktoré zachytáva dáta a posiela ich do cloudu. Často ide o viacero zariadení, ktoré spolupracujú na zachytávaní dát z fyzického sveta pomocou senzorov, rozhodujú na základe týchto dát a interagujú späť s fyzickým svetom prostredníctvom akčných členov alebo vizualizácií.
+Aplikácia IoT nie je len jedno zariadenie, ktoré zaznamenáva údaje a odosiela ich do cloudu. Častejšie ide o viacero zariadení, ktoré spolupracujú pri zhromažďovaní údajov z fyzického sveta pomocou senzorov, rozhodovaní na základe týchto údajov a interakcii s fyzickým svetom prostredníctvom akčných členov alebo vizualizácií.
 
-V tejto lekcii sa dozviete viac o navrhovaní komplexných IoT aplikácií, ktoré zahŕňajú viacero senzorov, cloudových služieb na analýzu a ukladanie dát, a odpoveď prostredníctvom akčného člena. Naučíte sa, ako navrhnúť prototyp systému kontroly kvality ovocia, vrátane použitia senzorov na spustenie IoT aplikácie a aká by bola architektúra tohto prototypu.
+V tejto lekcii sa dozviete viac o navrhovaní komplexných aplikácií IoT, ktoré zahŕňajú viacero senzorov a cloudových služieb na analýzu a ukladanie údajov, a o zobrazovaní odozvy prostredníctvom akčného člena. Naučíte sa navrhnúť prototyp systému na kontrolu kvality ovocia vrátane použitia snímačov blízkosti na spustenie aplikácie IoT a architektúry tohto prototypu.
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Navrhovanie komplexných IoT aplikácií](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Návrh systému kontroly kvality ovocia](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Spustenie kontroly kvality ovocia zo senzora](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Dáta používané na detekciu kvality ovocia](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Použitie vývojárskych zariadení na simuláciu viacerých IoT zariadení](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Prechod do produkcie](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Navrhnutie komplexných aplikácií IoT](#architect-complex-iot-applications)
+* [Návrh systému na kontrolu kvality ovocia](#design-a-fruit-quality-control-system)
+* [Spustenie kontroly kvality ovocia zo senzora](#trigger-fruit-quality-checking-from-a-sensor)
+* [Údaje používané detektorom kvality ovocia](#data-used-for-a-fruit-quality-detector)
+* [Používanie vývojových zariadení na simuláciu viacerých zariadení IoT](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Prechod do produkcie](#moving-to-production)
 
-> 🗑 Toto je posledná lekcia v tomto projekte, takže po dokončení tejto lekcie a úlohy nezabudnite vyčistiť svoje cloudové služby. Budete ich potrebovať na dokončenie úlohy, takže sa uistite, že ju najprv dokončíte.
+> 🗑 Toto je posledná lekcia v tomto projekte. Po dokončení tejto lekcie a zadania nezabudnite odstrániť svoje cloudové služby. Na dokončenie zadania ich budete potrebovať, preto ho najprv dokončite.
 >
-> Ak je to potrebné, pozrite si [príručku na vyčistenie projektu](../../../clean-up.md) pre pokyny, ako to urobiť.
+> V prípade potreby si pozrite [príručku na vyčistenie projektu](../../../clean-up.md) s pokynmi, ako to urobiť.
 
-## Navrhovanie komplexných IoT aplikácií
+## Navrhnutie komplexných aplikácií IoT
 
-IoT aplikácie pozostávajú z mnohých komponentov. To zahŕňa rôzne zariadenia a internetové služby.
+Aplikácie IoT sa skladajú z mnohých komponentov. Patria medzi ne rôzne zariadenia a rozličné internetové služby.
 
-IoT aplikácie môžeme opísať ako *zariadenia* (things), ktoré posielajú dáta, čím generujú *poznatky* (insights). Tieto *poznatky* generujú *akcie* (actions) na zlepšenie podnikania alebo procesu. Príkladom je motor (zariadenie), ktorý posiela údaje o teplote. Tieto údaje sa používajú na vyhodnotenie, či motor funguje podľa očakávaní (poznatok). Na základe poznatku sa proaktívne upravuje harmonogram údržby motora (akcia).
+Aplikácie IoT možno opísať ako *zariadenia* (zariadenia) odosielajúce údaje, z ktorých vznikajú *poznatky*. Tieto *poznatky* vytvárajú *akcie* na zlepšenie podnikania alebo procesov. Príkladom je motor (zariadenie) odosielajúci údaje o teplote. Tieto údaje sa používajú na vyhodnotenie, či motor funguje podľa očakávania (poznatok). Tento poznatok sa používa na proaktívne určenie priorít plánu údržby motora (akcia).
 
-* Rôzne zariadenia zhromažďujú rôzne typy dát.
-* IoT služby poskytujú poznatky na základe týchto dát, niekedy ich dopĺňajú dátami z ďalších zdrojov.
-* Tieto poznatky vedú k akciám, vrátane ovládania akčných členov v zariadeniach alebo vizualizácie dát.
+* Rôzne zariadenia zhromažďujú rôzne údaje.
+* Služby IoT poskytujú poznatky založené na týchto údajoch a niekedy ich dopĺňajú údajmi z ďalších zdrojov.
+* Tieto poznatky vedú k akciám vrátane ovládania akčných členov v zariadeniach alebo vizualizácie údajov.
 
-### Referenčná IoT architektúra
+### Referenčná architektúra IoT
 
-![Referenčná IoT architektúra](../../../../../translated_images/sk/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Referenčná architektúra IoT](../../../../../translated_images/sk/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Vyššie uvedený diagram zobrazuje referenčnú IoT architektúru.
+Vyššie uvedený diagram znázorňuje referenčnú architektúru IoT.
 
-> 🎓 *Referenčná architektúra* je príklad architektúry, ktorú môžete použiť ako referenciu pri navrhovaní nových systémov. V tomto prípade, ak by ste budovali nový IoT systém, môžete sa riadiť referenčnou architektúrou a nahradiť vlastné zariadenia a služby tam, kde je to vhodné.
+> 🎓 *Referenčná architektúra* je príklad architektúry, ktorý môžete použiť ako vzor pri navrhovaní nových systémov. Ak by ste v tomto prípade vytvárali nový systém IoT, môžete postupovať podľa referenčnej architektúry a podľa potreby nahradiť jej zariadenia a služby vlastnými.
 
-* **Zariadenia** sú zariadenia, ktoré zhromažďujú dáta zo senzorov, možno interagujú s edge službami na interpretáciu týchto dát, ako napríklad klasifikátory obrázkov na interpretáciu obrazových dát. Dáta zo zariadení sa posielajú do IoT služby.
-* **Poznatky** pochádzajú zo serverless aplikácií alebo z analýz uložených dát.
-* **Akcie** môžu byť príkazy poslané zariadeniam alebo vizualizácia dát, ktorá umožňuje ľuďom robiť rozhodnutia.
+* **Zariadenia** sú zariadenia, ktoré zhromažďujú údaje zo senzorov a môžu komunikovať so službami na okraji siete, ktoré tieto údaje interpretujú, napríklad s klasifikátormi obrázkov na interpretáciu obrazových údajov. Údaje zo zariadení sa odosielajú do služby IoT.
+* **Poznatky** pochádzajú z bezserverových aplikácií alebo z analýz vykonaných nad uloženými údajmi.
+* **Akcie** môžu byť príkazmi odoslanými zariadeniam alebo vizualizáciou údajov, ktorá ľuďom umožňuje rozhodovať sa.
 
-![Referenčná IoT architektúra](../../../../../translated_images/sk/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Referenčná architektúra IoT](../../../../../translated_images/sk/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Vyššie uvedený diagram zobrazuje niektoré komponenty a služby, ktoré sme doteraz pokryli v týchto lekciách, a ako sa spájajú v referenčnej IoT architektúre.
+Vyššie uvedený diagram znázorňuje niektoré z komponentov a služieb, ktorým sme sa doteraz venovali v týchto lekciách, a ich prepojenie v referenčnej architektúre IoT.
 
-* **Zariadenia** - napísali ste kód zariadenia na zachytávanie dát zo senzorov a analýzu obrázkov pomocou Custom Vision, ktorý beží v cloude aj na edge zariadení. Tieto dáta boli poslané do IoT Hub.
-* **Poznatky** - použili ste Azure Functions na reakciu na správy poslané do IoT Hub a uložili dáta na neskoršiu analýzu do Azure Storage.
-* **Akcie** - ovládali ste akčné členy na základe rozhodnutí urobených v cloude a príkazov poslaných zariadeniam, a vizualizovali ste dáta pomocou Azure Maps.
+* **Zariadenia** – napísali ste kód zariadenia na zachytávanie údajov zo senzorov a analýzu obrázkov pomocou služby Custom Vision spustenej v cloude aj na zariadení na okraji siete. Tieto údaje sa odosielali do IoT Hub.
+* **Poznatky** – použili ste Azure Functions na reakciu na správy odoslané do IoT Hub a uložili ste údaje na neskoršiu analýzu v Azure Storage.
+* **Akcie** – ovládali ste akčné členy na základe rozhodnutí prijatých v cloude a príkazov odoslaných zariadeniam a vizualizovali ste údaje pomocou Azure Maps.
 
-✅ Zamyslite sa nad inými IoT zariadeniami, ktoré ste používali, ako sú inteligentné domáce spotrebiče. Aké sú zariadenia, poznatky a akcie spojené s týmto zariadením a jeho softvérom?
 
-Tento vzor môže byť rozšírený na takú veľkosť, akú potrebujete, pridávaním ďalších zariadení a služieb.
+✅ Zamyslite sa nad ďalšími zariadeniami IoT, ktoré ste používali, napríklad nad inteligentnými domácimi spotrebičmi. Aké zariadenia, poznatky a akcie sa spájajú s daným zariadením a jeho softvérom?
 
-### Dáta a bezpečnosť
+Tento vzor možno podľa potreby rozšíriť na veľké alebo malé riešenie pridaním ďalších zariadení a služieb.
 
-Pri definovaní architektúry vášho systému musíte neustále zvažovať dáta a bezpečnosť.
+### Údaje a zabezpečenie
 
-* Aké dáta vaše zariadenie posiela a prijíma?
-* Ako by mali byť tieto dáta zabezpečené a chránené?
-* Ako by mal byť kontrolovaný prístup k zariadeniu a cloudovej službe?
+Pri definovaní architektúry systému musíte neustále zohľadňovať údaje a zabezpečenie.
 
-✅ Zamyslite sa nad bezpečnosťou dát akýchkoľvek IoT zariadení, ktoré vlastníte. Koľko z týchto dát je osobných a malo by byť uchovávaných v súkromí, či už počas prenosu alebo pri ukladaní? Aké dáta by nemali byť ukladané?
+* Aké údaje vaše zariadenie odosiela a prijíma?
+* Ako by sa mali tieto údaje zabezpečiť a chrániť?
+* Ako by sa mal riadiť prístup k zariadeniu a cloudovej službe?
 
-## Návrh systému kontroly kvality ovocia
+✅ Zamyslite sa nad zabezpečením údajov všetkých zariadení IoT, ktoré vlastníte. Koľko z týchto údajov je osobných a malo by zostať súkromných, či už pri prenose alebo počas ukladania? Ktoré údaje by sa nemali ukladať?
 
-Teraz si vezmime túto myšlienku zariadení, poznatkov a akcií a aplikujme ju na náš detektor kvality ovocia, aby sme navrhli väčšiu end-to-end aplikáciu.
+## Návrh systému na kontrolu kvality ovocia
 
-Predstavte si, že vám bola zadaná úloha vybudovať detektor kvality ovocia, ktorý sa bude používať v spracovateľskom závode. Ovocie sa pohybuje na dopravníkovom páse, kde zamestnanci momentálne ručne kontrolujú ovocie a odstraňujú nezrelé ovocie, keď dorazí. Na zníženie nákladov chce majiteľ závodu automatizovaný systém.
+Teraz uplatníme myšlienku zariadení, poznatkov a akcií na náš detektor kvality ovocia a navrhneme rozsiahlejšiu aplikáciu od začiatku až do konca.
 
-✅ Jedným z trendov s rastom IoT (a technológie všeobecne) je, že manuálne práce sú nahrádzané strojmi. Urobte si prieskum: Koľko pracovných miest sa odhaduje, že bude stratených kvôli IoT? Koľko nových pracovných miest bude vytvorených pri budovaní IoT zariadení?
+Predstavte si, že máte za úlohu vytvoriť detektor kvality ovocia pre spracovateľský závod. Ovocie sa pohybuje po dopravníkovom páse, kde zamestnanci v súčasnosti ručne kontrolujú ovocie a odstraňujú nezrelé kusy, keď sa objavia. Vlastník závodu chce automatizovaný systém na zníženie nákladov.
 
-Musíte vybudovať systém, kde sa ovocie deteguje, keď dorazí na dopravníkový pás, následne sa fotografuje a kontroluje pomocou AI modelu bežiaceho na edge zariadení. Výsledky sa potom posielajú do cloudu na uloženie, a ak je ovocie nezrelé, je vydané upozornenie, aby sa nezrelé ovocie odstránilo.
+✅ Jedným z trendov súvisiacich s rozmachom IoT (a technológií vo všeobecnosti) je nahrádzanie manuálnej práce strojmi. Zistite si viac: Koľko pracovných miest má podľa odhadov zaniknúť v dôsledku IoT? Koľko nových pracovných miest vznikne pri vývoji zariadení IoT?
+
+Musíte vytvoriť systém, ktorý rozpozná ovocie pri jeho príchode na dopravníkový pás, odfotografuje ho a skontroluje pomocou modelu AI spusteného na okrajovom zariadení. Výsledky sa potom odošlú do cloudu na uloženie. Ak je ovocie nezrelé, odošle sa upozornenie, aby ho bolo možné odstrániť.
 
 |   |   |
 | - | - |
-| **Zariadenia** | Detektor príchodu ovocia na dopravníkový pás<br>Fotoaparát na fotografovanie a klasifikáciu ovocia<br>Edge zariadenie bežiace klasifikátor<br>Zariadenie na upozornenie na nezrelé ovocie |
-| **Poznatky** | Rozhodnutie o kontrole zrelosti ovocia<br>Uloženie výsledkov klasifikácie zrelosti<br>Určenie potreby upozorniť na nezrelé ovocie |
-| **Akcie** | Poslanie príkazu zariadeniu na fotografovanie ovocia a kontrolu pomocou klasifikátora obrázkov<br>Poslanie príkazu zariadeniu na upozornenie, že ovocie je nezrelé |
+| **Zariadenia** | Detektor ovocia prichádzajúceho na dopravníkový pás<br>Kamera na fotografovanie a klasifikáciu ovocia<br>Okrajové zariadenie so spusteným klasifikátorom<br>Zariadenie upozorňujúce na nezrelé ovocie |
+| **Poznatky** | Rozhodnutie skontrolovať zrelosť ovocia<br>Uloženie výsledkov klasifikácie zrelosti<br>Určenie, či treba upozorniť na nezrelé ovocie |
+| **Akcie** | Odoslanie príkazu zariadeniu, aby odfotografovalo ovocie a skontrolovalo ho pomocou klasifikátora obrázkov<br>Odoslanie príkazu zariadeniu, aby upozornilo, že ovocie je nezrelé |
 
 ### Prototypovanie aplikácie
 
-![Referenčná IoT architektúra pre kontrolu kvality ovocia](../../../../../translated_images/sk/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Referenčná architektúra IoT na kontrolu kvality ovocia](../../../../../translated_images/sk/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Vyššie uvedený diagram zobrazuje referenčnú architektúru pre túto prototypovú aplikáciu.
+Vyššie uvedený diagram znázorňuje referenčnú architektúru tejto prototypovej aplikácie.
 
-* IoT zariadenie s proximity senzorom deteguje príchod ovocia. Posiela správu do cloudu, že ovocie bolo detegované.
-* Serverless aplikácia v cloude posiela príkaz inému zariadeniu na fotografovanie a klasifikáciu obrázku.
-* IoT zariadenie s fotoaparátom urobí fotografiu a pošle ju klasifikátoru obrázkov bežiacemu na edge zariadení. Výsledky sa potom posielajú do cloudu.
-* Serverless aplikácia v cloude ukladá tieto informácie na neskoršiu analýzu, aby zistila, aké percento ovocia je nezrelé. Ak je ovocie nezrelé, posiela príkaz inému IoT zariadeniu na upozornenie pracovníkov závodu prostredníctvom LED.
+* Zariadenie IoT so snímačom blízkosti rozpozná príchod ovocia. Do cloudu odošle správu, že bolo rozpoznané ovocie.
+* Bezserverová aplikácia v cloude odošle príkaz inému zariadeniu, aby odfotografovalo ovocie a klasifikovalo obrázok.
+* Zariadenie IoT s kamerou odfotografuje ovocie a odošle obrázok klasifikátoru obrázkov spustenému na okrajovom zariadení. Výsledky sa potom odošlú do cloudu.
+* Bezserverová aplikácia v cloude uloží tieto informácie na neskoršiu analýzu, ktorá určí, aké percento ovocia je nezrelé. Ak je ovocie nezrelé, aplikácia odošle príkaz inému zariadeniu IoT, aby prostredníctvom LED upozornilo pracovníkov závodu.
 
-> 💁 Celá táto IoT aplikácia by mohla byť implementovaná ako jedno zariadenie, s celou logikou na spustenie klasifikácie obrázkov a ovládanie LED zabudovanou. Mohla by používať IoT Hub len na sledovanie počtu detegovaných nezrelých plodov a konfiguráciu zariadenia. V tejto lekcii je rozšírená, aby demonštrovala koncepty pre veľké IoT aplikácie.
+> 💁 Celú túto aplikáciu IoT by bolo možné implementovať na jednom zariadení, ktoré by malo zabudovanú všetku logiku na spustenie klasifikácie obrázkov a ovládanie LED. Služba IoT Hub by sa mohla používať iba na sledovanie počtu rozpoznaných nezrelých kusov ovocia a konfiguráciu zariadenia. V tejto lekcii je aplikácia rozšírená, aby sa ukázali koncepty rozsiahlych aplikácií IoT.
 
-Pre prototyp budete implementovať všetko na jednom zariadení. Ak používate mikrokontrolér, použijete samostatné edge zariadenie na spustenie klasifikátora obrázkov.
+V rámci prototypu budete toto všetko implementovať na jednom zariadení. Ak používate mikrokontrolér, na spustenie klasifikátora obrázkov použijete samostatné okrajové zariadenie. Väčšinu potrebných prvkov na vytvorenie tohto riešenia ste sa už naučili.
 
 ## Spustenie kontroly kvality ovocia zo senzora
 
-IoT zariadenie potrebuje nejaký druh spúšťača, ktorý indikuje, kedy je ovocie pripravené na klasifikáciu. Jedným zo spúšťačov by bolo meranie, keď je ovocie na správnom mieste na dopravníkovom páse, pomocou merania vzdialenosti k senzoru.
+Zariadenie IoT potrebuje nejaký spúšťač, ktorý signalizuje, že ovocie je pripravené na klasifikáciu. Jedným zo spôsobov je zmerať, kedy sa ovocie nachádza na správnom mieste na dopravníkovom páse, a to meraním vzdialenosti od senzora.
 
-![Proximity senzory posielajú laserové lúče na objekty ako banány a merajú čas, kým sa lúč odrazí späť](../../../../../translated_images/sk/proximity-sensor.f5cd752c77fb62fe.webp)
+![Snímače blízkosti vysielajú laserové lúče na objekty, napríklad banány, a merajú čas, za ktorý sa lúč odrazí späť](../../../../../translated_images/sk/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Proximity senzory môžu byť použité na meranie vzdialenosti od senzora k objektu. Zvyčajne vysielajú lúč elektromagnetického žiarenia, ako je laserový lúč alebo infračervené svetlo, a potom detegujú žiarenie odrazené od objektu. Čas medzi vyslaním laserového lúča a signálom odrazeným späť môže byť použitý na výpočet vzdialenosti k senzoru.
+Snímače blízkosti možno použiť na meranie vzdialenosti medzi senzorom a objektom. Zvyčajne vysielajú lúč elektromagnetického žiarenia, napríklad laserový lúč alebo infračervené svetlo, a potom zisťujú žiarenie odrazené od objektu. Čas medzi vyslaním laserového lúča a návratom odrazeného signálu možno použiť na výpočet vzdialenosti od senzora.
 
-> 💁 Pravdepodobne ste používali proximity senzory bez toho, aby ste o tom vedeli. Väčšina smartfónov vypne obrazovku, keď ich držíte pri uchu, aby ste náhodou neukončili hovor ušným lalokom. Toto funguje pomocou proximity senzora, ktorý deteguje objekt blízko obrazovky počas hovoru a deaktivuje dotykové funkcie, kým je telefón v určitej vzdialenosti.
+> 💁 Pravdepodobne ste snímače blízkosti používali bez toho, aby ste o tom vedeli. Väčšina smartfónov vypne obrazovku, keď si ich priložíte k uchu, aby ste omylom neukončili hovor ušným lalôčikom. Funguje to pomocou snímača blízkosti, ktorý počas hovoru rozpozná objekt blízko obrazovky a vypne dotykové ovládanie, kým sa telefón nedostane do určitej vzdialenosti.
 
-### Úloha - spustenie detekcie kvality ovocia pomocou senzora vzdialenosti
+### Úloha – spustenie detekcie kvality ovocia pomocou snímača vzdialenosti
 
-Prejdite si relevantnú príručku na použitie proximity senzora na detekciu objektu pomocou vášho IoT zariadenia:
+Postupujte podľa príslušnej príručky a pomocou snímača blízkosti rozpoznajte objekt zariadením IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-proximity.md)
-* [Jednodoskový počítač - Raspberry Pi](pi-proximity.md)
-* [Jednodoskový počítač - Virtuálne zariadenie](virtual-device-proximity.md)
+* [Arduino – Wio Terminal](wio-terminal-proximity.md)
+* [Jednodoskový počítač – Raspberry Pi](pi-proximity.md)
+* [Jednodoskový počítač – virtuálne zariadenie](virtual-device-proximity.md)
 
-## Dáta používané na detekciu kvality ovocia
+## Údaje používané detektorom kvality ovocia
 
-Prototyp detektora ovocia má viacero komponentov, ktoré medzi sebou komunikujú.
+Prototypový detektor ovocia obsahuje viacero komponentov, ktoré medzi sebou komunikujú.
 
-![Komponenty komunikujúce medzi sebou](../../../../../translated_images/sk/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Komponenty, ktoré medzi sebou komunikujú](../../../../../translated_images/sk/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Proximity senzor meria vzdialenosť k ovociu a posiela ju do IoT Hub
-* Príkaz na ovládanie fotoaparátu prichádza z IoT Hub do zariadenia s fotoaparátom
-* Výsledky klasifikácie obrázkov sa posielajú do IoT Hub
-* Príkaz na ovládanie LED na upozornenie, že ovocie je nezrelé, sa posiela z IoT Hub do zariadenia s LED
+* Snímač blízkosti meria vzdialenosť od kusa ovocia a odosiela ju do IoT Hub
+* Príkaz na ovládanie kamery prichádzajúci z IoT Hub do zariadenia s kamerou
+* Výsledky klasifikácie obrázkov odosielané do IoT Hub
+* Príkaz na ovládanie LED upozorňujúcej na nezrelé ovocie sa odosiela z IoT Hub do zariadenia s LED
 
-Je dobré definovať štruktúru týchto správ vopred, predtým než začnete budovať aplikáciu.
+Štruktúru týchto správ je vhodné definovať vopred, ešte pred vytvorením aplikácie.
 
-> 💁 Takmer každý skúsený vývojár sa niekedy vo svojej kariére stretol s problémami spôsobenými rozdielmi medzi dátami, ktoré sa posielajú, a tým, čo sa očakáva.
+> 💁 Takmer každý skúsený vývojár strávil počas svojej kariéry hodiny, dni alebo dokonca týždne hľadaním chýb spôsobených rozdielmi medzi odosielanými a očakávanými údajmi.
 
-Napríklad - ak posielate informácie o teplote, ako by ste definovali JSON? Mohli by ste mať pole nazvané `temperature`, alebo by ste mohli použiť bežnú skratku `temp`.
+Napríklad, ak odosielate informácie o teplote, ako by ste definovali JSON? Mohli by ste mať pole s názvom `temperature`alebo použiť bežnú skratku `temp`.
 
 ```json
 {
@@ -151,74 +152,78 @@ v porovnaní s:
 }
 ```
 
-Musíte tiež zvážiť jednotky - je teplota v °C alebo °F? Ak meriate teplotu pomocou spotrebiteľského zariadenia a používateľ zmení jednotky zobrazenia, musíte zabezpečiť, aby jednotky posielané do cloudu zostali konzistentné.
+Musíte zvážiť aj jednotky – je teplota uvedená v °C alebo °F? Ak meriate teplotu pomocou spotrebiteľského zariadenia a používateľ zmení jednotky zobrazenia, musíte zabezpečiť, aby jednotky odosielané do cloudu zostali rovnaké.
 
-✅ Urobte si prieskum: Ako problémy s jednotkami spôsobili haváriu Mars Climate Orbiter v hodnote 125 miliónov dolárov?
+✅ Zistite si viac: Ako problémy s jednotkami spôsobili haváriu sondy $125 million Mars Climate Orbiter?
 
-Zamyslite sa nad dátami, ktoré sa posielajú pre detektor kvality ovocia. Ako by ste definovali každú správu? Kde by ste analyzovali dáta a robili rozhodnutia o tom, aké dáta poslať?
+Zamyslite sa nad údajmi odosielanými detektorom kvality ovocia. Ako by ste definovali jednotlivé správy? Kde by ste analyzovali údaje a rozhodovali o tom, ktoré údaje odoslať?
 
-Napríklad - spustenie klasifikácie obrázkov pomocou proximity senzora. IoT zariadenie meria vzdialenosť, ale kde sa robí rozhodnutie? Rozhodne zariadenie, že ovocie je dostatočne blízko, a pošle správu IoT Hub na spustenie klasifikácie? Alebo posiela merania vzdialenosti a nechá IoT Hub rozhodnúť?
+Napríklad spustenie klasifikácie obrázkov pomocou snímača blízkosti. Zariadenie IoT meria vzdialenosť, ale kde sa prijíma rozhodnutie? Rozhodne zariadenie, že ovocie je dostatočne blízko, a odošle správu, ktorá požiada IoT Hub o spustenie klasifikácie? Alebo odošle merania vzdialenosti a rozhodnutie nechá na IoT Hub?
 
-Odpoveď na otázky ako táto je - záleží. Každý prípad použitia je iný, preto ako IoT vývojár musíte pochopiť systém, ktorý budujete, ako sa používa a dáta, ktoré deteguje.
+Odpoveď na podobné otázky znie: závisí to od situácie. Každý prípad použitia je iný, a preto musíte ako vývojár IoT rozumieť systému, ktorý vytvárate, jeho používaniu a údajom, ktoré sa zaznamenávajú.
 
-* Ak sa rozhodnutie robí IoT Hub, musíte posielať viacero meraní vzdialenosti.
-* Ak posielate príliš veľa správ, zvyšuje to náklady na IoT Hub a množstvo šírky pásma potrebnej vašimi IoT zariadeniami (najmä vo fabrike s miliónmi zariadení). Môže to tiež spomaliť vaše zariadenie.
-* Ak robíte rozhodnutie na zariadení, budete musieť poskytnúť spôsob konfigurácie zariadenia na jemné doladenie stroja.
+* Ak rozhodnutie prijíma IoT Hub, musíte odoslať viacero meraní vzdialenosti.
+* Odosielanie príliš veľkého množstva správ zvyšuje náklady na IoT Hub a požadovanú šírku pásma zariadení IoT (najmä v závode s miliónmi zariadení). Môže to tiež spomaliť vaše zariadenie.
+* Ak rozhodnutie prijímate v zariadení, musíte zabezpečiť spôsob konfigurácie zariadenia, aby ste mohli doladiť stroj.
 
-## Použitie vývojárskych zariadení na simuláciu viacerých IoT zariadení
+## Používanie vývojových zariadení na simuláciu viacerých zariadení IoT
 
-Na vytvorenie vášho prototypu budete potrebovať, aby váš IoT vývojársky kit fungoval ako viacero zariadení, posielal telemetriu a reagoval na príkazy.
+Na vytvorenie prototypu budete potrebovať vývojovú súpravu IoT, ktorá bude fungovať ako viacero zariadení a odosielať telemetrické údaje aj reagovať na príkazy.
 
-### Simulácia viacerých IoT zariadení na Raspberry Pi alebo virtuálnom IoT hardvéri
+### Simulácia viacerých zariadení IoT na Raspberry Pi alebo virtuálnom hardvéri IoT
 
-Pri použití jednodoskového počítača, ako je Raspberry Pi, môžete spustiť viacero aplikácií naraz. To znamená, že môžete simulovať viacero IoT zariadení vytvorením viacerých aplikácií, jednej pre každé 'IoT zariadenie'. Napríklad, môžete implementovať každé zariadenie ako samostatný Python súbor a spustiť ich v rôznych terminálových reláciách.
-> 💁 Uvedomte si, že niektorý hardvér nebude fungovať, ak k nemu pristupuje viacero aplikácií súčasne.
+Pri používaní jednodoskového počítača, ako je Raspberry Pi, môžete súčasne spúšťať viacero aplikácií. To znamená, že môžete simulovať viacero zariadení IoT vytvorením viacerých aplikácií, jednej pre každé „zariadenie IoT“. Každé zariadenie môžete napríklad implementovať ako samostatný súbor Pythonu a spustiť ho v samostatnej relácii terminálu.
+
+> 💁 Upozorňujeme, že niektorý hardvér nebude fungovať, ak k nemu súčasne pristupuje viacero spustených aplikácií.
+
 ### Simulácia viacerých zariadení na mikrokontroléri
 
-Mikrokontroléry sú zložitejšie na simuláciu viacerých zariadení. Na rozdiel od jednodeskových počítačov nemôžete spúšťať viacero aplikácií naraz, musíte zahrnúť všetku logiku pre všetky samostatné IoT zariadenia do jednej aplikácie.
+Simulácia viacerých zariadení pomocou mikrokontrolérov je zložitejšia. Na rozdiel od jednodoskových počítačov nemôžete súčasne spúšťať viacero aplikácií. Všetku logiku jednotlivých zariadení IoT musíte zahrnúť do jednej aplikácie.
 
-Niekoľko návrhov, ako tento proces uľahčiť:
+Tu je niekoľko návrhov, ktoré vám tento proces uľahčia:
 
-* Vytvorte jednu alebo viac tried pre každé IoT zariadenie – napríklad triedy nazvané `DistanceSensor`, `ClassifierCamera`, `LEDController`. Každá z nich môže mať svoje vlastné metódy `setup` a `loop`, ktoré sú volané hlavnými funkciami `setup` a `loop`.
-* Spracovávajte príkazy na jednom mieste a presmerujte ich do relevantnej triedy zariadenia podľa potreby.
-* V hlavnej funkcii `loop` budete musieť zvážiť načasovanie pre každé zariadenie. Napríklad, ak máte jednu triedu zariadenia, ktorá potrebuje spracovávať každých 10 sekúnd, a inú, ktorá potrebuje spracovávať každú 1 sekundu, potom v hlavnej funkcii `loop` použite oneskorenie 1 sekundu. Každé volanie `loop` spustí relevantný kód pre zariadenie, ktoré potrebuje spracovávať každú sekundu, a použite čítač na počítanie každého cyklu, pričom druhé zariadenie spracujete, keď čítač dosiahne hodnotu 10 (následne čítač resetujete).
+* Vytvorte jednu alebo viac tried pre každé zariadenie IoT – napríklad triedy s názvami `DistanceSensor`, `ClassifierCamera`, `LEDController`. Každá z nich môže mať vlastné `setup` a `loop` metódy volané hlavnou funkciou `setup` a `loop` funkciami.
+* Spracúvajte príkazy na jednom mieste a podľa potreby ich smerujte do príslušnej triedy zariadenia.
+* Vo funkcii `loop` musíte zvážiť časovanie pre každé zariadenie. Napríklad, ak máte jednu triedu zariadenia, ktorá potrebuje spracovanie každých 10 sekúnd, a inú, ktorá potrebuje spracovanie každú 1 sekundu, potom v hlavnej funkcii `loop` použite oneskorenie 1 sekundu. Každé volanie `loop` spustí príslušný kód pre zariadenie, ktoré potrebuje spracovanie každú sekundu. Pomocou počítadla počítajte jednotlivé cykly a spracujte druhé zariadenie, keď počítadlo dosiahne hodnotu 10 (a potom počítadlo vynulujte).
 
-## Prechod do produkcie
+## Prechod do produkčnej fázy
 
-Prototyp bude základom finálneho produkčného systému. Niektoré rozdiely pri prechode do produkcie zahŕňajú:
+Prototyp bude základom konečného produkčného systému. Pri prechode do produkčnej fázy sa niektoré veci zmenia:
 
-* Odolné komponenty – použitie hardvéru navrhnutého na odolávanie hluku, teplu, vibráciám a stresu vo výrobnom prostredí.
-* Použitie interných komunikácií – niektoré komponenty by komunikovali priamo, čím by sa vyhli prenosu do cloudu, pričom by do cloudu posielali iba údaje na uloženie. Ako sa to realizuje, závisí od nastavenia továrne, buď priamou komunikáciou, alebo spustením časti IoT služby na okraji pomocou bránového zariadenia.
-* Možnosti konfigurácie – každá továreň a prípad použitia je iný, takže hardvér by mal byť konfigurovateľný. Napríklad senzor blízkosti môže potrebovať detekovať rôzne druhy ovocia na rôznych vzdialenostiach. Namiesto pevného kódovania vzdialenosti na spustenie klasifikácie by ste chceli, aby to bolo konfigurovateľné cez cloud, napríklad pomocou dvojníka zariadenia.
-* Automatizované odstraňovanie ovocia – namiesto LED diódy, ktorá upozorňuje, že ovocie nie je zrelé, by automatizované zariadenia ovocie odstránili.
+* Odolné komponenty – použitie hardvéru navrhnutého tak, aby odolával rušeniu, teplu, vibráciám a záťaži vo výrobnom závode.
+* Používanie internej komunikácie – niektoré komponenty by komunikovali priamo, čím by sa vyhli prenosu cez cloud a do cloudu by posielali iba údaje na uloženie. Spôsob realizácie závisí od usporiadania výrobného závodu: môže ísť o priamu komunikáciu alebo o spustenie časti služby IoT na okraji siete pomocou bránového zariadenia.
+* Možnosti konfigurácie – každý výrobný závod a každý prípad použitia sú iné, preto by sa hardvér musel dať konfigurovať. Napríklad snímač priblíženia môže potrebovať rozpoznávať rôzne druhy ovocia na rôzne vzdialenosti. Namiesto pevného zakódovania vzdialenosti, pri ktorej sa spustí klasifikácia, by ste mali umožniť jej konfiguráciu cez cloud, napríklad pomocou dvojníka zariadenia
+* Automatizované odstraňovanie ovocia – namiesto LED diódy, ktorá upozorňuje na nezrelé ovocie, by ho odstraňovali automatizované zariadenia.
 
-✅ Urobte si prieskum: Akými ďalšími spôsobmi by sa produkčné zariadenia líšili od vývojárskych súprav?
+✅ Urobte si prieskum: V čom ďalšom by sa produkčné zariadenia líšili od vývojových súprav?
 
 ---
 
 ## 🚀 Výzva
 
-V tejto lekcii ste sa naučili niektoré koncepty, ktoré potrebujete vedieť o tom, ako navrhnúť IoT systém. Spomeňte si na predchádzajúce projekty. Ako by zapadli do referenčnej architektúry uvedenej vyššie?
+V tejto lekcii ste sa naučili niektoré koncepty potrebné na návrh architektúry systému IoT. Zamyslite sa nad predchádzajúcimi projektmi. Ako by zapadali do referenčnej architektúry zobrazenej vyššie?
 
-Vyberte si jeden z doterajších projektov a zamyslite sa nad návrhom zložitejšieho riešenia, ktoré spája viacero schopností nad rámec toho, čo bolo pokryté v projektoch. Nakreslite architektúru a premýšľajte o všetkých zariadeniach a službách, ktoré by ste potrebovali.
+Vyberte jeden z doterajších projektov a zamyslite sa nad návrhom komplexnejšieho riešenia, ktoré by spájalo viacero možností nad rámec toho, čo ste si v projektoch vyskúšali. Nakreslite architektúru a premyslite si všetky potrebné zariadenia a služby.
 
-Napríklad – zariadenie na sledovanie vozidiel, ktoré kombinuje GPS so senzormi na monitorovanie vecí, ako sú teploty v chladiarenskom kamióne, časy zapnutia a vypnutia motora a identita vodiča. Aké zariadenia sú zapojené, aké služby sú zapojené, aké údaje sa prenášajú a aké sú bezpečnostné a súkromné aspekty?
+Napríklad zariadenie na sledovanie vozidla, ktoré spája GPS so snímačmi na monitorovanie napríklad teploty v chladiarenskom aute, časov zapnutia a vypnutia motora a totožnosti vodiča. Aké zariadenia a služby by boli potrebné, aké údaje by sa prenášali a na čo treba myslieť z hľadiska bezpečnosti a ochrany súkromia?
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-* Prečítajte si viac o IoT architektúre v [dokumentácii referenčnej architektúry Azure IoT na Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Prečítajte si viac o dvojníkoch zariadení v [dokumentácii IoT Hub na Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Prečítajte si o OPC-UA, komunikačnom protokole medzi strojmi používanom v priemyselnej automatizácii na [stránke OPC-UA na Wikipédii](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Prečítajte si viac o architektúre IoT v dokumentácii [Referenčná architektúra Azure IoT v dokumentácii Microsoftu](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Prečítajte si viac o dvojníkoch zariadení v dokumentácii [Pochopenie a používanie dvojníkov zariadení v IoT Hub v dokumentácii Microsoftu](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Prečítajte si o OPC-UA, komunikačnom protokole medzi strojmi používanom v priemyselnej automatizácii, na stránke [OPC-UA na Wikipédii](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Zadanie
 
-[Postavte detektor kvality ovocia](assignment.md)
+[Vytvorte detektor kvality ovocia](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

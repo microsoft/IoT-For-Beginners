@@ -1,27 +1,29 @@
-# Spotrebiteľské IoT - vytvorte inteligentného hlasového asistenta
+# Spotrebiteľský IoT – vytvorte inteligentného hlasového asistenta
 
-Jedlo bolo vypestované, prevezené do spracovateľského závodu, triedené podľa kvality, predané v obchode a teraz je čas variť! Jedným z hlavných prvkov každej kuchyne je časovač. Na začiatku to boli presýpacie hodiny – jedlo bolo hotové, keď sa všetok piesok presypal do spodnej nádoby. Neskôr sa prešlo na mechanické hodiny, potom elektrické.
+Jedlo vypestovali, odviezli do spracovateľského závodu, skontrolovali jeho kvalitu, predali v obchode a teraz je čas uvariť! Jednou zo základných súčastí každej kuchyne je časovač. Spočiatku to boli presýpacie hodiny – jedlo bolo hotové, keď sa všetok piesok presypal do dolnej banky. Potom prišli hodinové strojčeky a neskôr elektrické časovače.
 
-Najnovšie verzie sú teraz súčasťou našich inteligentných zariadení. V kuchyniach po celom svete počuť kuchárov, ako kričia: „Hej Siri - nastav 10-minútový časovač“ alebo „Alexa - zruš môj časovač na chlieb“. Už nemusíte chodiť späť do kuchyne, aby ste skontrolovali časovač, môžete to urobiť zo svojho telefónu alebo jednoducho zavolať cez miestnosť.
+Najnovšie verzie sú teraz súčasťou našich inteligentných zariadení. V kuchyniach domácností po celom svete počuť kuchárov, ako volajú: „Hey Siri, nastav časovač na 10 minút“ alebo „Alexa, zruš časovač na chlieb.“ Už nemusíte chodiť späť do kuchyne, aby ste skontrolovali časovač. Môžete to urobiť z telefónu alebo zavolať cez miestnosť.
 
-V týchto 4 lekciách sa naučíte, ako vytvoriť inteligentný časovač, ktorý využíva AI na rozpoznanie vášho hlasu, pochopenie toho, čo požadujete, a odpovedanie s informáciami o vašom časovači. Pridáte tiež podporu pre viacero jazykov.
+V týchto 4 lekciách sa naučíte vytvoriť inteligentný časovač, ktorý pomocou umelej inteligencie rozpozná váš hlas, pochopí, čo požadujete, a odpovie informáciami o časovači. Pridáte aj podporu viacerých jazykov.
 
-> ⚠️ Práca s hlasovými a mikrofónovými dátami vyžaduje veľa pamäte, čo znamená, že je ľahké naraziť na limity mikrokontrolérov. Projekt tu obchádza tieto problémy, ale majte na pamäti, že laboratóriá s Wio Terminal sú zložité a môžu trvať viac času ako iné laboratóriá v tomto kurze.
+> ⚠️ Práca s rečou a údajmi z mikrofónu spotrebúva veľa pamäte, takže na mikrokontroléroch sa ľahko narazí na limity. Tento projekt tieto problémy obchádza, ale majte na pamäti, že lekcie pre Wio Terminal sú zložité a môžu trvať dlhšie než ostatné lekcie v tomto učebnom pláne.
 
-> 💁 Tieto lekcie budú využívať niektoré cloudové zdroje. Ak nedokončíte všetky lekcie v tomto projekte, nezabudnite [vyčistiť svoj projekt](../clean-up.md).
+> 💁 V týchto lekciách sa využijú niektoré cloudové zdroje. Ak nedokončíte všetky lekcie v tomto projekte, nezabudnite [upratať svoj projekt](../clean-up.md).
 
 ## Témy
 
-1. [Rozpoznávanie reči pomocou IoT zariadenia](./lessons/1-speech-recognition/README.md)
+1. [Rozpoznávanie reči pomocou zariadenia IoT](./lessons/1-speech-recognition/README.md)
 1. [Porozumenie jazyku](./lessons/2-language-understanding/README.md)
-1. [Nastavenie časovača a poskytovanie hlasovej spätnej väzby](./lessons/3-spoken-feedback/README.md)
+1. [Nastavenie časovača a hlasová odozva](./lessons/3-spoken-feedback/README.md)
 1. [Podpora viacerých jazykov](./lessons/4-multiple-language-support/README.md)
 
-## Kredity
+## Poďakovanie
 
-Všetky lekcie boli napísané s ♥️ od [Jim Bennett](https://GitHub.com/JimBobBennett)
+Všetky lekcie napísal s ♥️ [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

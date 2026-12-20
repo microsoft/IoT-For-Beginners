@@ -1,41 +1,41 @@
-# Vizualizați datele de locație
+# Vizualizarea datelor de localizare
 
-![O prezentare grafică a acestei lecții](../../../../../translated_images/ro/lesson-13.a259db1485021be7.webp)
+![Prezentare generală a lecției, sub formă de schiță vizuală](../../../../../translated_images/ro/lesson-13.a259db1485021be7.webp)
 
-> Prezentare grafică de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
+> Schiță vizuală de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru a o vedea la dimensiune mai mare.
 
-Acest videoclip oferă o prezentare generală a Azure Maps cu IoT, un serviciu care va fi acoperit în această lecție.
+Acest videoclip oferă o prezentare generală a Azure Maps cu IoT, un serviciu despre care vom discuta în această lecție.
 
-[![Azure Maps - Platforma de locație enterprise Microsoft Azure](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – platforma Microsoft Azure pentru servicii de localizare la nivel de întreprindere](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
 > 🎥 Faceți clic pe imaginea de mai sus pentru a viziona videoclipul
 
-## Chestionar înainte de lecție
+## Test înainte de lecție
 
-[Chestionar înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Test înainte de lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Introducere
 
-În lecția anterioară, ați învățat cum să obțineți date GPS de la senzori pentru a le salva în cloud într-un container de stocare folosind cod serverless. Acum veți descoperi cum să vizualizați acele puncte pe o hartă Azure. Veți învăța cum să creați o hartă pe o pagină web, să aflați despre formatul de date GeoJSON și cum să îl utilizați pentru a plota toate punctele GPS capturate pe harta voastră.
+În lecția anterioară, ați învățat cum să preluați date GPS de la senzori și să le salvați în cloud, într-un container de stocare, folosind cod fără server. Acum veți descoperi cum să vizualizați acele puncte pe o hartă Azure. Veți învăța să creați o hartă pe o pagină web, să aflați despre formatul de date GeoJSON și cum să îl folosiți pentru a reprezenta pe hartă toate punctele GPS capturate.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Ce este vizualizarea datelor](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Servicii de hărți](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Crearea unei resurse Azure Maps](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Afișarea unei hărți pe o pagină web](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Formatul GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Plotarea datelor GPS pe o hartă folosind GeoJSON](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Ce este vizualizarea datelor](#what-is-data-visualization)
+* [Servicii de hărți](#map-services)
+* [Crearea unei resurse Azure Maps](#create-an-azure-maps-resource)
+* [Afișarea unei hărți pe o pagină web](#show-a-map-on-a-web-page)
+* [Formatul GeoJSON](#the-geojson-format)
+* [Reprezentarea datelor GPS pe o hartă folosind GeoJSON](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Această lecție va implica o mică cantitate de HTML și JavaScript. Dacă doriți să aflați mai multe despre dezvoltarea web folosind HTML și JavaScript, consultați [Dezvoltare web pentru începători](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 În această lecție veți folosi puțin HTML și JavaScript. Dacă doriți să aflați mai multe despre dezvoltarea web folosind HTML și JavaScript, consultați [Dezvoltare web pentru începători](https://github.com/microsoft/Web-Dev-For-Beginners).
 
 ## Ce este vizualizarea datelor
 
-Vizualizarea datelor, așa cum sugerează numele, se referă la reprezentarea datelor în moduri care le fac mai ușor de înțeles pentru oameni. Este asociată de obicei cu grafice și diagrame, dar reprezintă orice modalitate de a reprezenta datele vizual pentru a ajuta oamenii să le înțeleagă mai bine și să ia decizii.
+Vizualizarea datelor, după cum sugerează și numele, înseamnă reprezentarea datelor în moduri care le fac mai ușor de înțeles pentru oameni. De obicei, este asociată cu diagrame și grafice, dar poate fi orice reprezentare vizuală a datelor care îi ajută pe oameni nu doar să le înțeleagă mai bine, ci și să ia decizii.
 
-Luând un exemplu simplu - în proiectul de fermă ați capturat setările de umiditate a solului. Un tabel cu datele de umiditate a solului capturate în fiecare oră pentru 1 iunie 2021 ar putea arăta astfel:
+Să luăm un exemplu simplu: în proiectul despre fermă, ați capturat valorile umidității solului. Un tabel cu date despre umiditatea solului, înregistrate din oră în oră la 1 iunie 2021, ar putea arăta astfel:
 
-| Data             | Citire  |
+| Data             | Valoare |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@ Luând un exemplu simplu - în proiectul de fermă ați capturat setările de um
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Pentru un om, înțelegerea acestor date poate fi dificilă. Este un perete de numere fără sens. Ca prim pas pentru vizualizarea acestor date, ele pot fi reprezentate pe un grafic liniar:
+Pentru oameni, poate fi dificil să înțeleagă aceste date. Sunt doar o mulțime de numere lipsite de sens. Ca prim pas în vizualizarea acestor date, le putem reprezenta într-un grafic liniar:
 
-![Un grafic liniar al datelor de mai sus](../../../../../translated_images/ro/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Grafic liniar al datelor de mai sus](../../../../../translated_images/ro/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Acesta poate fi îmbunătățit prin adăugarea unei linii care indică momentul în care sistemul automat de irigare a fost activat la o citire de umiditate a solului de 450:
+Îl putem îmbunătăți și mai mult adăugând o linie care să indice momentul în care a fost pornit sistemul automat de irigare, la o valoare a umidității solului de 450:
 
-![Un grafic liniar al umidității solului cu o linie la 450](../../../../../translated_images/ro/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Grafic liniar al umidității solului, cu o linie la valoarea 450](../../../../../translated_images/ro/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Acest grafic arată foarte rapid nu doar nivelurile de umiditate ale solului, ci și punctele în care sistemul de irigare a fost activat.
+Acest grafic arată rapid nu doar care au fost nivelurile de umiditate ale solului, ci și punctele în care a fost pornit sistemul de irigare.
 
-Graficele nu sunt singurul instrument pentru vizualizarea datelor. Dispozitivele IoT care urmăresc condițiile meteorologice pot avea aplicații web sau mobile care vizualizează condițiile meteorologice folosind simboluri, cum ar fi un simbol de nor pentru zilele înnorate, un nor de ploaie pentru zilele ploioase și așa mai departe. Există o mulțime de modalități de a vizualiza datele, unele serioase, altele distractive.
+Graficele nu sunt singurul instrument de vizualizare a datelor. Dispozitivele IoT care monitorizează vremea pot avea aplicații web sau mobile care vizualizează condițiile meteorologice folosind simboluri, cum ar fi un nor pentru zilele înnorate, un nor cu ploaie pentru zilele ploioase și așa mai departe. Există foarte multe moduri de a vizualiza datele, unele serioase, altele distractive.
 
-✅ Gândiți-vă la modalitățile în care ați văzut datele vizualizate. Care metode au fost cele mai clare și v-au permis să luați decizii cel mai rapid?
+✅ Gândiți-vă la modurile în care ați văzut datele vizualizate. Care metode au fost cele mai clare și v-au ajutat să luați decizii cel mai repede?
 
-Cele mai bune vizualizări permit oamenilor să ia decizii rapid. De exemplu, a avea un perete de indicatoare care arată tot felul de citiri de la mașinile industriale este greu de procesat, dar o lumină roșie intermitentă atunci când ceva nu funcționează permite unei persoane să ia o decizie. Uneori, cea mai bună vizualizare este o lumină intermitentă!
+Cele mai bune vizualizări îi ajută pe oameni să ia decizii rapid. De exemplu, este greu să interpretezi un panou cu o mulțime de indicatoare care afișează tot felul de valori de la utilaje industriale, dar un indicator luminos roșu intermitent, care se aprinde când apare o problemă, îi permite unei persoane să ia o decizie. Uneori, cea mai bună vizualizare este un indicator luminos intermitent!
 
-Când lucrați cu date GPS, cea mai clară vizualizare poate fi să plotați datele pe o hartă. O hartă care arată camioanele de livrare, de exemplu, poate ajuta lucrătorii de la o fabrică de procesare să vadă când vor ajunge camioanele. Dacă această hartă arată mai mult decât doar imagini ale camioanelor în locațiile lor actuale, dar oferă o idee despre conținutul unui camion, atunci lucrătorii de la fabrică pot planifica în consecință - dacă văd un camion frigorific aproape, știu să pregătească spațiu într-un frigider.
+Când lucrați cu date GPS, cel mai clar mod de a le vizualiza poate fi reprezentarea lor pe o hartă. De exemplu, o hartă cu camioanele de livrare îi poate ajuta pe angajații unei fabrici să vadă când vor ajunge camioanele. Dacă harta arată mai mult decât simple imagini ale camioanelor în locațiile lor actuale și oferă informații despre încărcătura acestora, angajații fabricii se pot pregăti în consecință: dacă văd că se apropie un camion frigorific, știu că trebuie să pregătească spațiu într-un frigider.
 
 ## Servicii de hărți
 
-Lucrul cu hărți este un exercițiu interesant, iar opțiunile sunt numeroase, cum ar fi Bing Maps, Leaflet, Open Street Maps și Google Maps. În această lecție, veți învăța despre [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) și cum pot afișa datele voastre GPS.
+Lucrul cu hărți este interesant și există multe opțiuni, precum Bing Maps, Leaflet, Open Street Maps și Google Maps. În această lecție, veți afla despre [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) și despre cum vă poate afișa datele GPS.
 
-![Logo-ul Azure Maps](../../../../../translated_images/ro/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Sigla Azure Maps](../../../../../translated_images/ro/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps este "o colecție de servicii geospațiale și SDK-uri care utilizează date de cartografiere actualizate pentru a oferi context geografic aplicațiilor web și mobile." Dezvoltatorii sunt furnizați cu instrumente pentru a crea hărți frumoase, interactive, care pot face lucruri precum oferirea de rute de trafic recomandate, informații despre incidente de trafic, navigare interioară, capacități de căutare, informații despre altitudine, servicii meteorologice și multe altele.
+Azure Maps este „o colecție de servicii geospațiale și SDK-uri care folosesc date cartografice actualizate pentru a oferi context geografic aplicațiilor web și mobile”. Dezvoltatorii au la dispoziție instrumente pentru a crea hărți frumoase și interactive, care pot, de exemplu, să ofere rute recomandate în funcție de trafic, informații despre incidentele rutiere, navigare în interiorul clădirilor, funcții de căutare, informații despre altitudine, servicii meteorologice și multe altele.
 
 ✅ Experimentați cu câteva [exemple de cod pentru hărți](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Puteți afișa hărțile ca o pânză goală, imagini satelitare, imagini satelitare cu drumuri suprapuse, diverse tipuri de hărți în tonuri de gri, hărți cu relief umbrit pentru a arăta altitudinea, hărți de noapte și o hartă cu contrast ridicat. Puteți obține actualizări în timp real pe hărțile voastre prin integrarea lor cu [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Puteți controla comportamentul și aspectul hărților voastre activând diverse controale pentru a permite hărții să reacționeze la evenimente precum pinch, drag și click. Pentru a controla aspectul hărții, puteți adăuga straturi care includ bule, linii, poligoane, hărți de căldură și altele. Stilul hărții pe care îl implementați depinde de alegerea SDK-ului.
+Puteți afișa hărțile ca o suprafață goală, sub formă de dale, imagini din satelit, imagini din satelit cu drumurile suprapuse, diverse tipuri de hărți în tonuri de gri, hărți cu relief umbrit pentru a indica altitudinea, hărți cu vizualizare nocturnă și hărți cu contrast ridicat. Puteți primi actualizări în timp real pe hărți integrându-le cu [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Puteți controla comportamentul și aspectul hărților activând diverse controale, astfel încât harta să reacționeze la gesturi precum ciupirea, tragerea și clicul. Pentru a controla aspectul hărții, puteți adăuga straturi cu bule, linii, poligoane, hărți termice și multe altele. Stilul de hartă pe care îl implementați depinde de SDK-ul ales.
 
-Puteți accesa API-urile Azure Maps utilizând [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) sau, dacă construiți o aplicație mobilă, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
+Puteți accesa API-urile Azure Maps folosind [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)sau, dacă dezvoltați o aplicație mobilă, [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-În această lecție, veți utiliza Web SDK pentru a desena o hartă și a afișa traseul locațiilor GPS ale senzorului vostru.
+În această lecție, veți folosi SDK-ul web pentru a desena o hartă și a afișa traseul locațiilor GPS ale senzorului.
 
 ## Crearea unei resurse Azure Maps
 
 Primul pas este să creați un cont Azure Maps.
 
-### Sarcină - creați o resursă Azure Maps
+### Sarcină – crearea unei resurse Azure Maps
 
-1. Rulați următoarea comandă din Terminal sau Command Prompt pentru a crea o resursă Azure Maps în grupul de resurse `gps-sensor`:
+1. Rulați următoarea comandă din Terminal sau din Linia de comandă pentru a crea o resursă Azure Maps în `gps-sensor` grupul de resurse:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Primul pas este să creați un cont Azure Maps.
                            --sku S1
     ```
 
-    Aceasta va crea o resursă Azure Maps numită `gps-sensor`. Nivelul utilizat este `S1`, care este un nivel plătit ce include o gamă de funcții, dar cu un număr generos de apeluri gratuite.
+    Aceasta va crea o resursă Azure Maps numită `gps-sensor`. Se folosește nivelul `S1`, un nivel cu plată care include o gamă de funcționalități, dar și un număr generos de apeluri gratuite.
 
-    > 💁 Pentru a vedea costul utilizării Azure Maps, consultați [pagina de prețuri Azure Maps](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Veți avea nevoie de o cheie API pentru resursa de hărți. Utilizați următoarea comandă pentru a obține această cheie:
+1. Veți avea nevoie de o cheie API pentru resursa de hărți. Folosiți următoarea comandă pentru a obține cheia:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Primul pas este să creați un cont Azure Maps.
                               --output table
     ```
 
-    Luați o copie a valorii `PrimaryKey`.
+    Copiați valoarea `PrimaryKey` .
 
 ## Afișarea unei hărți pe o pagină web
 
-Acum puteți face următorul pas, care este să afișați harta pe o pagină web. Vom folosi doar un fișier `html` pentru mica voastră aplicație web; țineți cont că într-un mediu de producție sau echipă, aplicația voastră web va avea probabil mai multe componente!
+Acum puteți trece la pasul următor, care constă în afișarea hărții pe o pagină web. Vom folosi un singur `html` fișier pentru mica aplicație web; rețineți că, într-un mediu de producție sau de echipă, aplicația web va avea, cel mai probabil, mai multe componente!
 
-### Sarcină - afișați o hartă pe o pagină web
+### Sarcină – afișarea unei hărți pe o pagină web
 
-1. Creați un fișier numit index.html într-un folder undeva pe computerul vostru local. Adăugați marcaj HTML pentru a ține o hartă:
+1. Creați un fișier numit index.html într-un folder de pe computerul local. Adăugați marcaj HTML pentru a afișa o hartă:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Acum puteți face următorul pas, care este să afișați harta pe o pagină web
     </html>
     ```
 
-    Harta se va încărca în `div`-ul `myMap`. Câteva stiluri permit să se întindă pe lățimea și înălțimea paginii.
+    Harta se va încărca în `myMap` `div`. Câteva stiluri îi permit să ocupe întreaga lățime și înălțime a paginii.
 
-    > 🎓 un `div` este o secțiune a unei pagini web care poate fi numită și stilizată.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Sub eticheta de deschidere `<head>`, adăugați o foaie de stil externă pentru a controla afișarea hărții și un script extern din Web SDK pentru a gestiona comportamentul acesteia:
+1. Sub eticheta de deschidere `<head>` , adăugați o foaie de stiluri externe pentru a controla afișarea hărții și un script extern din Web SDK pentru a-i gestiona comportamentul:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Această foaie de stil conține setările pentru cum arată harta, iar fișierul script conține cod pentru a încărca harta. Adăugarea acestui cod este similară cu includerea fișierelor header C++ sau importarea modulelor Python.
+    Această foaie de stiluri conține setările pentru aspectul hărții, iar fișierul script conține codul necesar pentru încărcarea acesteia. Adăugarea acestui cod este similară includerii fișierelor antet C++ sau importării modulelor Python.
 
-1. Sub acel script, adăugați un bloc de script pentru a lansa harta.
+1. Sub acel script, adăugați un bloc de script pentru a inițializa harta.
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Acum puteți face următorul pas, care este să afișați harta pe o pagină web
     </script>
     ```
 
-    Înlocuiți `<subscription_key>` cu cheia API pentru contul vostru Azure Maps.
+    Înlocuiți `<subscription_key>` cu cheia API pentru contul dvs. Azure Maps.
 
-    Dacă deschideți pagina `index.html` într-un browser web, ar trebui să vedeți o hartă încărcată, concentrată pe zona Seattle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![O hartă care arată Seattle, un oraș din statul Washington, SUA](../../../../../translated_images/ro/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/ro/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Experimentați cu parametrii de zoom și centru pentru a schimba afișarea hărții. Puteți adăuga coordonate diferite corespunzătoare latitudinii și longitudinii datelor voastre pentru a re-centra harta.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 O modalitate mai bună de a lucra cu aplicații web local este să instalați [http-server](https://www.npmjs.com/package/http-server). Veți avea nevoie de [node.js](https://nodejs.org/) și [npm](https://www.npmjs.com/) instalate înainte de a utiliza acest instrument. Odată ce aceste instrumente sunt instalate, puteți naviga la locația fișierului vostru `index.html` și să tastați `http-server`. Aplicația web se va deschide pe un server web local [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 O modalitate mai bună de a lucra local cu aplicații web este să instalați [http-server](https://www.npmjs.com/package/http-server). Veți avea nevoie de [node.js](https://nodejs.org/) și de [npm](https://www.npmjs.com/) instalate înainte de a folosi acest instrument. După instalarea acestor instrumente, puteți naviga la locația fișierului `index.html` și să tastați `http-server`. Aplicația web se va deschide pe un server web local [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Formatul GeoJSON
 
-Acum că aveți aplicația web configurată cu harta afișată, trebuie să extrageți datele GPS din contul vostru de stocare și să le afișați într-un strat de marcatori deasupra hărții. Înainte de a face asta, să analizăm formatul [GeoJSON](https://wikipedia.org/wiki/GeoJSON) necesar de Azure Maps.
+Acum că ați configurat aplicația web și harta este afișată, trebuie să extrageți datele GPS din contul de stocare și să le afișați într-un strat de marcatori deasupra hărții. Înainte de a face acest lucru, să vedem formatul [GeoJSON](https://wikipedia.org/wiki/GeoJSON) necesar pentru Azure Maps.
 
-[GeoJSON](https://geojson.org/) este un standard deschis de specificație JSON cu formatare specială concepută pentru a gestiona datele specifice geografiei. Puteți învăța despre el testând datele de exemplu folosind [geojson.io](https://geojson.io), care este de asemenea un instrument util pentru a depana fișierele GeoJSON.
+[GeoJSON](https://geojson.org/) este o specificație JSON cu standard deschis și cu o formatare specială, concepută pentru a gestiona date specifice geografice. Puteți afla mai multe testând datele exemplu folosind [geojson.io](https://geojson.io), un instrument util și pentru depanarea fișierelor GeoJSON.
 
-Datele GeoJSON de exemplu arată astfel:
+Datele exemplu GeoJSON arată astfel:
 
 ```json
 {
@@ -217,24 +217,25 @@ Datele GeoJSON de exemplu arată astfel:
 }
 ```
 
-De interes deosebit este modul în care datele sunt structurate ca un `Feature` în cadrul unui `FeatureCollection`. În cadrul acelui obiect se găsește `geometry` cu `coordinates` care indică latitudinea și longitudinea.
+Un aspect deosebit de interesant este modul în care datele sunt imbricate ca `Feature` în interiorul unui `FeatureCollection`În acel obiect se pot găsi `geometry` cu `coordinates` care indică latitudinea și longitudinea.
 
-✅ Când construiți GeoJSON-ul vostru, acordați atenție ordinii `latitude` și `longitude` în obiect, altfel punctele voastre nu vor apărea unde ar trebui! GeoJSON așteaptă date în ordinea `lon,lat` pentru puncte, nu `lat,lon`.
+✅ Când construiți GeoJSON-ul, acordați atenție ordinii valorilor `latitude` și `longitude` din obiect; altfel, punctele nu vor apărea în locurile potrivite! GeoJSON așteaptă coordonatele punctelor în ordinea `lon,lat` , nu în ordinea `lat,lon`.
 
-`Geometry` poate avea diferite tipuri, cum ar fi un singur punct sau un poligon. În acest exemplu, este un punct cu două coordonate specificate, longitudinea și latitudinea.
-✅ Azure Maps acceptă GeoJSON standard, plus câteva [funcționalități extinse](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), inclusiv abilitatea de a desena cercuri și alte geometriei.
+`Geometry` poate avea tipuri diferite, cum ar fi un singur punct sau un poligon. În acest exemplu, este un punct cu două coordonate specificate: longitudinea și latitudinea.
 
-## Plotează date GPS pe o hartă folosind GeoJSON
+✅ Azure Maps acceptă GeoJSON standard, precum și câteva [funcționalități extinse](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) inclusiv posibilitatea de a desena cercuri și alte forme geometrice.
 
-Acum ești pregătit să utilizezi datele din spațiul de stocare pe care l-ai construit în lecția anterioară. Ca o reamintire, acestea sunt stocate sub formă de fișiere în blob storage, așa că va trebui să recuperezi fișierele și să le analizezi pentru ca Azure Maps să poată folosi datele.
+## Reprezentarea datelor GPS pe o hartă folosind GeoJSON
 
-### Sarcină - configurează spațiul de stocare pentru a fi accesat dintr-o pagină web
+Acum sunteți gata să preluați datele din spațiul de stocare configurat în lecția anterioară. Rețineți că datele sunt stocate într-o serie de fișiere în stocarea de tip blob, așa că va trebui să preluați fișierele și să le analizați pentru ca Azure Maps să poată folosi datele.
 
-Dacă faci o cerere către spațiul de stocare pentru a prelua datele, s-ar putea să fii surprins să vezi erori apărând în consola browserului tău. Acest lucru se întâmplă deoarece trebuie să setezi permisiuni pentru [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) pe acest spațiu de stocare pentru a permite aplicațiilor web externe să citească datele.
+### Sarcină – configurarea accesului la spațiul de stocare dintr-o pagină web
 
-> 🎓 CORS înseamnă "Cross-Origin Resource Sharing" și, de obicei, trebuie setat explicit în Azure din motive de securitate. Acesta împiedică site-urile neașteptate să acceseze datele tale.
+Dacă efectuați un apel către spațiul de stocare pentru a prelua datele, s-ar putea să fiți surprins să vedeți erori în consola browserului. Acest lucru se întâmplă deoarece trebuie să setați permisiunile pentru [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) în acest spațiu de stocare, pentru a permite aplicațiilor web externe să îi citească datele.
 
-1. Rulează următoarea comandă pentru a activa CORS:
+> 🎓 CORS înseamnă „Cross-Origin Resource Sharing” (partajarea resurselor între origini diferite) și, de obicei, trebuie configurat explicit în Azure din motive de securitate. Împiedică site-urile la care nu vă așteptați să vă acceseze datele.
+
+1. Rulați următoarea comandă pentru a activa CORS:
 
     ```sh
     az storage cors add --methods GET \
@@ -244,13 +245,13 @@ Dacă faci o cerere către spațiul de stocare pentru a prelua datele, s-ar pute
                         --account-key <key1>
     ```
 
-    Înlocuiește `<storage_name>` cu numele contului tău de stocare. Înlocuiește `<key1>` cu cheia contului tău de stocare.
+    Înlocuiți `<storage_name>` cu numele contului dvs. de stocare. Înlocuiți `<key1>` cu cheia contului pentru contul dvs. de stocare.
 
-    Această comandă permite oricărui site web (caracterul wildcard `*` înseamnă orice) să facă o cerere *GET*, adică să obțină date, din contul tău de stocare. `--services b` înseamnă că această setare se aplică doar pentru blobs.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Sarcină - încarcă datele GPS din spațiul de stocare
+### Sarcină - încărcați datele GPS din spațiul de stocare
 
-1. Înlocuiește întregul conținut al funcției `init` cu următorul cod:
+1. Înlocuiți întregul conținut al funcției `init` cu următorul cod:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Dacă faci o cerere către spațiul de stocare pentru a prelua datele, s-ar pute
     })
     ```
 
-    Înlocuiește `<storage_name>` cu numele contului tău de stocare. Înlocuiește `<subscription_key>` cu cheia API pentru contul tău Azure Maps.
+    Înlocuiți `<storage_name>` cu numele contului dvs. de stocare. Înlocuiți `<subscription_key>` cu cheia API pentru contul dvs. Azure Maps.
 
-    Se întâmplă mai multe lucruri aici. Mai întâi, codul preia datele GPS din containerul blob folosind un endpoint URL construit cu numele contului tău de stocare. Acest URL recuperează din `gps-data`, indicând că tipul resursei este un container (`restype=container`), și listează informații despre toate blob-urile. Această listă nu va returna blob-urile în sine, ci va returna un URL pentru fiecare blob care poate fi folosit pentru a încărca datele blob-ului.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Poți introduce acest URL în browserul tău pentru a vedea detalii despre toate blob-urile din containerul tău. Fiecare element va avea o proprietate `Url` pe care o poți încărca și în browser pentru a vedea conținutul blob-ului.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Acest cod apoi încarcă fiecare blob, apelând o funcție `loadJSON`, care va fi creată în pasul următor. Apoi creează controlul hărții și adaugă cod la evenimentul `ready`. Acest eveniment este apelat când harta este afișată pe pagina web.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Evenimentul `ready` creează o sursă de date Azure Maps - un container care conține date GeoJSON ce vor fi populate ulterior. Această sursă de date este apoi folosită pentru a crea un strat de bule - adică un set de cercuri pe hartă centrate pe fiecare punct din GeoJSON.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Adaugă funcția `loadJSON` în blocul tău de script, sub funcția `init`:
+1. Adăugați funcția `loadJSON` în blocul scriptului, sub funcția `init` :
 
     ```javascript
     var map, features;
@@ -314,37 +315,39 @@ Dacă faci o cerere către spațiul de stocare pentru a prelua datele, s-ar pute
     }    
     ```
 
-    Această funcție este apelată de rutina de preluare pentru a analiza datele JSON și a le converti pentru a fi citite ca coordonate longitudine și latitudine în format GeoJSON.
-    După ce sunt analizate, datele sunt setate ca parte a unui `Feature` GeoJSON. Harta va fi inițializată și mici bule vor apărea de-a lungul traseului pe care datele tale îl plotează:
+    Această funcție este apelată de rutina de preluare pentru a parcurge datele JSON și a le converti astfel încât să poată fi citite ca coordonate de longitudine și latitudine în format geoJSON.
+    După analizare, datele sunt setate ca parte a unui obiect geoJSON `Feature`. Harta va fi inițializată și vor apărea bule mici de-a lungul traseului reprezentat de datele dvs.:
 
-1. Încarcă pagina HTML în browserul tău. Aceasta va încărca harta, apoi va încărca toate datele GPS din spațiul de stocare și le va plota pe hartă.
+1. Încărcați pagina HTML în browser. Se va încărca harta, apoi toate datele GPS din spațiul de stocare, care vor fi reprezentate pe hartă.
 
-    ![O hartă a Saint Edward State Park lângă Seattle, cu cercuri care arată un traseu în jurul marginii parcului](../../../../../translated_images/ro/map-path.896832e72dc696ff.webp)
+    ![O hartă a parcului de stat Saint Edward, lângă Seattle, cu cercuri care arată un traseu de-a lungul marginii parcului](../../../../../translated_images/ro/map-path.896832e72dc696ff.webp)
 
-> 💁 Poți găsi acest cod în [code](../../../../../3-transport/lessons/3-visualize-location-data/code) folder.
+> 💁 Puteți găsi acest cod în folderul [cod](../../../../../3-transport/lessons/3-visualize-location-data/code) .
 
 ---
 
 ## 🚀 Provocare
 
-Este plăcut să poți afișa date statice pe o hartă sub formă de marcatori. Poți îmbunătăți această aplicație web pentru a adăuga animație și a arăta traseul markerilor în timp, folosind fișierele JSON cu timestamp? Iată [câteva exemple](https://azuremapscodesamples.azurewebsites.net/) de utilizare a animației în hărți.
+Este util să putem afișa date statice pe o hartă ca marcaje. Puteți îmbunătăți această aplicație web pentru a adăuga animație și a afișa traseul marcajelor în timp, folosind fișierele json cu marcaj temporal? Iată [câteva exemple](https://azuremapscodesamples.azurewebsites.net/) de utilizare a animației în hărți.
 
-## Test de verificare după lecție
+## Chestionar de după lecție
 
-[Test de verificare după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Chestionar de după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
 ## Recapitulare și studiu individual
 
 Azure Maps este deosebit de util pentru lucrul cu dispozitive IoT.
 
-* Cercetează câteva dintre utilizările în [documentația Azure Maps pe Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Aprofundează-ți cunoștințele despre crearea hărților și punctelor de referință cu [modulul de învățare ghidat "creați prima aplicație de găsire a traseului cu Azure Maps" pe Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Cercetați câteva dintre utilizările din [documentația Azure Maps de pe Microsoft docs](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Aprofundați-vă cunoștințele despre realizarea hărților și punctele de reper cu ajutorul [modulului de învățare ghidată „Creați prima aplicație de găsire a traseelor cu Azure Maps” de pe Microsoft Learn](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Temă
 
-[Deploiază aplicația ta](assignment.md)
+[Implementați aplicația](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

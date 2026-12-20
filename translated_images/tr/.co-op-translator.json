@@ -1,2198 +1,2564 @@
 {
   "IMG_5305.aa291c8812a9f1e5.webp": {
-    "original_hash": "fc0711c2be2774ab6089d59dc597260b",
-    "translation_date": "2026-01-16T13:23:25+00:00",
+    "original_hash": "8d44b09556f9c45ea7ff72fb5410d1bb8e9b1a0f9a56e130f7e246e664b2dfa4",
+    "translation_date": "2026-12-19T17:50:05+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/testing/IMG_5305.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5306.d575b9ab7025877b.webp": {
-    "original_hash": "4e37695a9ad976c862b785afb2bb7c2e",
-    "translation_date": "2026-01-16T13:23:04+00:00",
+    "original_hash": "29441ccda5d5d6168a6f1656959056ba2659a988352406ed67aa111e05a2a93c",
+    "translation_date": "2026-12-19T17:49:12+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/testing/IMG_5306.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5307.f9c9b8361a8aa734.webp": {
-    "original_hash": "cab390c38e0b27852ef90122d6dc4a8a",
-    "translation_date": "2026-01-16T13:24:36+00:00",
+    "original_hash": "6aa99895c2485a4d40e8ae1a4928c10f299b40a8b0e455f67edc45ba72a87bc6",
+    "translation_date": "2026-12-19T17:45:16+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5307.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5308.cbd6ed7007e69060.webp": {
-    "original_hash": "0ba29462f9494cbdec73138d13555eeb",
-    "translation_date": "2026-01-16T13:27:44+00:00",
+    "original_hash": "c8b75b8599f83b2c3edce1d026d1d3b229d9a888c2cc0a3d74743b444399b547",
+    "translation_date": "2026-12-19T17:44:28+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5308.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5309.23fbc3b6667bfb64.webp": {
-    "original_hash": "489a940aac2fae4a3a1e497781cba5a8",
-    "translation_date": "2026-01-16T13:24:41+00:00",
+    "original_hash": "6e7465dca02d76c03739403ef15cdcfc8f64595dc6142cf84b47999c7a0c12cd",
+    "translation_date": "2026-12-19T17:43:50+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5309.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5310.0ee0eb2fbc1c2d0e.webp": {
-    "original_hash": "44821d181f6a6dfc59fce6430ea543c3",
-    "translation_date": "2026-01-16T13:27:03+00:00",
+    "original_hash": "eb58e78480113aa4f10b26836f2f844a8ab04175c69ed2676912c132e4449974",
+    "translation_date": "2026-12-19T17:41:02+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5310.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5311.8c90da6446c2d8c2.webp": {
-    "original_hash": "68d840516ae36a03715a432e9dac3856",
-    "translation_date": "2026-01-16T13:25:52+00:00",
+    "original_hash": "1256d6b07737823e7966eba4e5039a1608958e21cb38ced7f1e9b79dbd8fd2db",
+    "translation_date": "2026-12-19T17:40:14+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5311.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5312.a45550ddd8ce8e65.webp": {
-    "original_hash": "254b4fd54e9fe80a51a191ce9f654c85",
-    "translation_date": "2026-01-16T13:24:17+00:00",
+    "original_hash": "eccc63db03eb444279955e81b3b0d639b942633a88fb0483d5b061a2f6a15319",
+    "translation_date": "2026-12-19T17:47:17+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5312.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5313.ed1b45211271dbd2.webp": {
-    "original_hash": "86bea69b269add926a2da7a91bd68191",
-    "translation_date": "2026-01-16T13:24:20+00:00",
+    "original_hash": "330cafcda48d4fce83a1fd48c8d669cefe75d140d3dccbb38885d4b7921bf08a",
+    "translation_date": "2026-12-19T17:45:05+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5313.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5314.c2203206a05a74b5.webp": {
-    "original_hash": "168cc384e8f57b7bdd2469769fddced6",
-    "translation_date": "2026-01-16T13:26:11+00:00",
+    "original_hash": "5bb11198e392a258e30f3862e920ff120d3dfbbb4d03534749f9aec0d7c4b40d",
+    "translation_date": "2026-12-19T17:44:41+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5314.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5315.f698228e0e031bd4.webp": {
-    "original_hash": "4975f6e8e46204674362e3686f994433",
-    "translation_date": "2026-01-16T13:26:59+00:00",
+    "original_hash": "4918e835a6b87540aff0b5b2097d9d8e9ae8e943b2d010d103ec5160c3431072",
+    "translation_date": "2026-12-19T17:46:20+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5315.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5316.29dc70d802ce8349.webp": {
-    "original_hash": "ba7dbbd6975e2bd39c4b37e1a12867da",
-    "translation_date": "2026-01-16T13:23:46+00:00",
+    "original_hash": "aa74bc4e8c1ab7d12c9e3ab30d4e068c2bfd0d2efdc4cf478a61ef3642ea2498",
+    "translation_date": "2026-12-19T17:42:13+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5316.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5317.ed81e4c1ca5046dc.webp": {
-    "original_hash": "1418135512d05bb5a5e8295c3ca27e4e",
-    "translation_date": "2026-01-16T13:24:55+00:00",
+    "original_hash": "de46a4dfdf14b02a77d8178db501f256ae6b7be6500a4eb74762dbfbb806c397",
+    "translation_date": "2026-12-19T17:44:54+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5317.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5318.15dfffeb7f47abf7.webp": {
-    "original_hash": "6d55d50694cfb9d88f84167f245a5d51",
-    "translation_date": "2026-01-16T13:24:11+00:00",
+    "original_hash": "25209fb5c6c7fdb64fe94d05b0873303ead76effad3849343a395ca10174d6ea",
+    "translation_date": "2026-12-19T17:41:15+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5318.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5319.b549b1fff0dcf143.webp": {
-    "original_hash": "cd73355ae901d57470404f12f3e14d8f",
-    "translation_date": "2026-01-16T13:26:46+00:00",
+    "original_hash": "ec663d2fedeb9f20cbe561f12bd62de142a637725ac8900a57f601eb2ca7df49",
+    "translation_date": "2026-12-19T17:40:51+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5319.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5320.8268d3f61972f348.webp": {
-    "original_hash": "a6db3613b3615430929eec1d26541f23",
-    "translation_date": "2026-01-16T13:26:28+00:00",
+    "original_hash": "d026e4af2f68391129d90470a547f2df019268bd79e9055f3c35b64664d96dd3",
+    "translation_date": "2026-12-19T17:40:36+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5320.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5321.b207cf143a59458d.webp": {
-    "original_hash": "d5626c8d5686c0fb0b71774b18b5799e",
-    "translation_date": "2026-01-16T13:23:21+00:00",
+    "original_hash": "c610ccaf2458e1e0fdad5584e91c47b0eb534c1ea50d4ca8b13ecd011b5092e7",
+    "translation_date": "2026-12-19T17:49:35+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/testing/IMG_5321.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5322.974809b9461a9e20.webp": {
-    "original_hash": "12e8057af8ca375668ac69dd83d3df9e",
-    "translation_date": "2026-01-16T13:26:54+00:00",
+    "original_hash": "351344217fbc656e46b70e64c6569141cee35be206aab138825fefc5063e3269",
+    "translation_date": "2026-12-19T17:45:50+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5322.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5323.4939fa17958f291b.webp": {
-    "original_hash": "e7b6ccd025636efe16234fde1583ac2f",
-    "translation_date": "2026-01-16T13:27:17+00:00",
+    "original_hash": "360dfa168533b6b34a2620147989741e8366304af6561c7d0130d81df2bb2adc",
+    "translation_date": "2026-12-19T17:40:04+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5323.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5324.0afbc6f0caceb1a3.webp": {
-    "original_hash": "2d32f160ad94adf82b14722b5a4750de",
-    "translation_date": "2026-01-16T13:24:49+00:00",
+    "original_hash": "eb2caefadd9cd4d86578babb02f55e7ae70f977cd0d0c780f7c3105bb42fa295",
+    "translation_date": "2026-12-19T17:46:37+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5324.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5325.9e9d9e9b85a10b06.webp": {
-    "original_hash": "797e68cbe795ca2b3bcefb017cde1e88",
-    "translation_date": "2026-01-16T13:26:07+00:00",
+    "original_hash": "e49db14e86164f33295ab62245da85e6d2437627de588cf470ded9bdda7c4ea6",
+    "translation_date": "2026-12-19T17:48:47+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5325.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5326.35bbc9e054c704d0.webp": {
-    "original_hash": "34cd6fb13bd85e2bc35a2113b89aecd1",
-    "translation_date": "2026-01-16T13:24:32+00:00",
+    "original_hash": "d54ff38f3c397e4274235fc1f6d1b45af5665a408fbc77e10e05f59960f31f7c",
+    "translation_date": "2026-12-19T17:43:39+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5326.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5327.804b63a605b5a77a.webp": {
-    "original_hash": "7f20dfc038fa8b756cf381c0d13cc764",
-    "translation_date": "2026-01-16T13:25:27+00:00",
+    "original_hash": "69f62cfa6bf21db6ae59e368143677b4ad5f66ba1894f7abc17aa1acc012f826",
+    "translation_date": "2026-12-19T17:42:41+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5327.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5328.925a9da23d96759f.webp": {
-    "original_hash": "d2038a13e44588a9bfbf8901b11d00e2",
-    "translation_date": "2026-01-16T13:24:03+00:00",
+    "original_hash": "bf8027a8abbb01fa03edf2e02f322f6602b8277a7c9468d357caef7c765f0f59",
+    "translation_date": "2026-12-19T17:48:31+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5328.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5329.27da5fcbc3336773.webp": {
-    "original_hash": "fd75c4e9e16aeb231b2f10c94d10d608",
-    "translation_date": "2026-01-16T13:27:10+00:00",
+    "original_hash": "c69b68848b1a19f76c2e1054bba47d1ee9a3b60a4295710e7a40bfcccefcb335",
+    "translation_date": "2026-12-19T17:43:10+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5329.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5330.3db3d5ea01c8cca2.webp": {
-    "original_hash": "148147aa52a66e9d9e77c17a4b6fb50b",
-    "translation_date": "2026-01-16T13:25:47+00:00",
+    "original_hash": "b486af85e3130c3137f0d1fa5e3d41f6bb32b02497a3e53ec749519b141d4456",
+    "translation_date": "2026-12-19T17:44:17+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5330.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5331.181987d3d094472f.webp": {
-    "original_hash": "2272482bed9dbf36b7798a41324d008f",
-    "translation_date": "2026-01-16T13:27:25+00:00",
+    "original_hash": "2f8101fbfbbb75021aeefd1266271946df1f1d69104588ed714ebd70d32ad825",
+    "translation_date": "2026-12-19T17:48:14+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5331.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5332.4beed56eaa5158e3.webp": {
-    "original_hash": "445a83687357d2bf3749e23583768407",
-    "translation_date": "2026-01-16T13:27:34+00:00",
+    "original_hash": "0a338c463ac956d79ce61a1ddfa8762addbb794c4d24cf604f1d324bfb0cbe86",
+    "translation_date": "2026-12-19T17:45:32+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5332.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5333.53c3364c2ee0e7bb.webp": {
-    "original_hash": "018ac6ada7c30b62d168689b8865c5cd",
-    "translation_date": "2026-01-16T13:26:36+00:00",
+    "original_hash": "8cde27df9e9f78397c3e8dd1e406fa9777508da299f26a344b04e60aa2251532",
+    "translation_date": "2026-12-19T17:41:32+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5333.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5334.979472e433948c10.webp": {
-    "original_hash": "13d55902d7f4025e4c0b4ec92d7e5c38",
-    "translation_date": "2026-01-16T13:26:16+00:00",
+    "original_hash": "acc187dfccdd4830d6e2f4dafa42ff905960dd1cb3cda4bf35a4282a53dc5d36",
+    "translation_date": "2026-12-19T17:42:55+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5334.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5335.9f5bfba69a8d5a90.webp": {
-    "original_hash": "d896d7a763d29c0da589c8dbc77c9ed3",
-    "translation_date": "2026-01-16T13:25:12+00:00",
+    "original_hash": "decb053a931cbf4e8ee9e6cff114c0269a2d40ca4ec3eeb17e476680c21c5806",
+    "translation_date": "2026-12-19T17:39:46+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5335.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5336.1b46586fdec95767.webp": {
-    "original_hash": "e40e7f6dcb13a7f78508a3751ce2f071",
-    "translation_date": "2026-01-16T13:25:01+00:00",
+    "original_hash": "4b31244f6cf3d6215ae7262a37458c9c50111c16f60f0848094704b61544f347",
+    "translation_date": "2026-12-19T17:42:25+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5336.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5337.91c82be4d37029b0.webp": {
-    "original_hash": "17697be963b005f6961b32d72072d6af",
-    "translation_date": "2026-01-16T13:25:07+00:00",
+    "original_hash": "cd3654758c40c3b893e36cdd68f3c33d7a8e3d612a5657625cc404836766a58c",
+    "translation_date": "2026-12-19T17:49:00+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5337.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5338.9ab356541448923b.webp": {
-    "original_hash": "c6112e9cf630cc63b828dcbdde845de3",
-    "translation_date": "2026-01-16T13:27:39+00:00",
+    "original_hash": "b01b545570db5031b55b222cc795ee6f9f3c16ea9428dc759efea8312ee30cca",
+    "translation_date": "2026-12-19T17:43:24+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5338.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5340.8440651b3ce1dd35.webp": {
-    "original_hash": "24b34e210b680dcdd7f84c7b819e5af2",
-    "translation_date": "2026-01-16T13:23:54+00:00",
+    "original_hash": "549e37474b3c956a7b57260b567d78fe457a5f2dc0c51a808945f961bbdfb2d1",
+    "translation_date": "2026-12-19T17:39:33+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5340.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5341.a1aa041c42dbc534.webp": {
-    "original_hash": "a5bce966ff8f378c7ac2c3ae3263f629",
-    "translation_date": "2026-01-16T13:25:39+00:00",
+    "original_hash": "4bcb37081ed4a7e98ad0a66cea260c4758b40d266df7343d28f50b32d657e768",
+    "translation_date": "2026-12-19T17:41:47+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5341.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5342.9f3b93d9fab90d3b.webp": {
-    "original_hash": "5d05e1e08f6e5aaf21891368d22fcfb5",
-    "translation_date": "2026-01-16T13:25:20+00:00",
+    "original_hash": "0635a67a5d7b7b1641465398746e9dea6def4d6cf70db1a731db0bd5e684d704",
+    "translation_date": "2026-12-19T17:46:07+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5342.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5343.fa30105d3c10cad2.webp": {
-    "original_hash": "a41290e37e030928a002529f04f9387f",
-    "translation_date": "2026-01-16T13:23:10+00:00",
+    "original_hash": "71adc2373e6fb9b187e842d11b0c8e944bb41c5955d11b77696269bcb303c4a4",
+    "translation_date": "2026-12-19T17:49:51+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/testing/IMG_5343.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5344.acfcd61ee5281321.webp": {
-    "original_hash": "a376d539df9a174bfdaadbab9dbc1cfd",
-    "translation_date": "2026-01-16T13:25:31+00:00",
+    "original_hash": "4ec458dc50a87f4fb746ee57de5a915ee91355d9f95c83cbb44da0c9661aced4",
+    "translation_date": "2026-12-19T17:46:52+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5344.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5345.3d305ee2bb4ee804.webp": {
-    "original_hash": "a511a224fa17db01684e0e63921ff020",
-    "translation_date": "2026-01-16T13:23:30+00:00",
+    "original_hash": "75a77ecfd81e771b0825cac67b76c98b02e372220f5f20553a140fa4018f80e3",
+    "translation_date": "2026-12-19T17:47:32+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5345.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5346.281dcc267f69c70b.webp": {
-    "original_hash": "4772f5cabda119b12f676ad35147320e",
-    "translation_date": "2026-01-16T13:26:40+00:00",
+    "original_hash": "ae517f7b14f150a0f433dcc3f71d3ec7c0a25ed46f2f8a87c415b344a0f45344",
+    "translation_date": "2026-12-19T17:47:47+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5346.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5347.48a4a981e76910ae.webp": {
-    "original_hash": "7b0d15e3f5e8ec289aff74d74a6dbf6e",
-    "translation_date": "2026-01-16T13:24:24+00:00",
+    "original_hash": "3de57f0847920190f4dce3296ada1e0234af06e5a1b5b04344d7568127213f77",
+    "translation_date": "2026-12-19T17:47:03+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5347.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5348.3961d3b444537c13.webp": {
-    "original_hash": "312f940de37e3d8b548a5ff7e0ef59ce",
-    "translation_date": "2026-01-16T13:25:57+00:00",
+    "original_hash": "4a56bf16b9735d5c46e4d438a584dcfe7caa42b134fbdcf72c8729fea7e3aa5b",
+    "translation_date": "2026-12-19T17:47:57+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5348.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "IMG_5349.1f0ec7fbf8807b3b.webp": {
-    "original_hash": "d12db74e18cfb01344a6f47e93341d6e",
-    "translation_date": "2026-01-16T13:23:34+00:00",
+    "original_hash": "837cc4f08a322d1e3f7e2b2b149c14200e01b7cba0d349035dcc7e5c21ca9ee8",
+    "translation_date": "2026-12-19T17:44:01+00:00",
     "source_file": "5-retail/lessons/1-train-stock-detector/images/training/IMG_5349.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "Roadmap.bb1dec285dda0eda.webp": {
-    "original_hash": "c49112726cdadd69ca0ec203a13e4689",
-    "translation_date": "2026-01-16T13:12:01+00:00",
+    "original_hash": "82c1dc19824aa51f0ba63581df1c91732975335cddcb79b5656a98e7f5ff8947",
+    "translation_date": "2026-12-19T16:42:38+00:00",
     "source_file": "sketchnotes/Roadmap.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "amqp.804bd4fce8330157.webp": {
-    "original_hash": "692b3edd9d3704d946d527027dd7c551",
-    "translation_date": "2026-01-16T13:04:17+00:00",
+    "original_hash": "012c6246973bac8136224d1bc32e130c32cce608c6e78305cc17be74f6cc734d",
+    "translation_date": "2026-12-19T16:47:42+00:00",
     "source_file": "images/amqp.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "analog-sensor-voltage.3b6f315392247399.webp": {
-    "original_hash": "04c17740d5a42b6ee113d71605d6a0a8",
-    "translation_date": "2026-01-16T12:57:52+00:00",
+    "original_hash": "d4f19da04a2be5face529644d949faf725edbfd899929c493aa5e0da1e7e7710",
+    "translation_date": "2026-12-19T17:04:00+00:00",
     "source_file": "images/analog-sensor-voltage.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp": {
-    "original_hash": "01f69e3dc5f29479230a13a7c0f0efe0",
-    "translation_date": "2026-01-16T13:04:12+00:00",
+    "original_hash": "035a905e7617a7e777ce49c8cd31d08442902ed5b62a56298938f8a6563d4fde",
+    "translation_date": "2026-12-19T16:56:59+00:00",
     "source_file": "images/arducam-wio-terminal-connections.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "arducam.20e4e4cbb2682965.webp": {
-    "original_hash": "f17393656663c080b68a3ed2b41c0fc2",
-    "translation_date": "2026-01-16T13:03:11+00:00",
+    "original_hash": "3bcc4d69c2d6d7474ba5a4ec03db020fc33cf5b67c5a5673063f8e6fb0bcacd8",
+    "translation_date": "2026-12-19T17:26:36+00:00",
     "source_file": "images/arducam.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "arduino-sketch.79590cb837ff7a7c.webp": {
-    "original_hash": "a1ff6ddb0db8a676992dd9f958c6a5af",
-    "translation_date": "2026-01-16T13:03:21+00:00",
+    "original_hash": "aebc2e42e54291256172cc0fa9a07cccdf24edfbf5f7dcaf7109f99d0220b4c8",
+    "translation_date": "2026-12-19T16:57:46+00:00",
     "source_file": "images/arduino-sketch.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "assignment-1-flow.7552a51acb1a5ec8.webp": {
-    "original_hash": "b3991eeb7b7d7ab00b21d1b95cbbd2c1",
-    "translation_date": "2026-01-16T12:53:31+00:00",
+    "original_hash": "dc63d9e6728ef0defc3c9ddb5bd08f3c94d32c88cb42d13867239850cab9bd73",
+    "translation_date": "2026-12-19T17:15:30+00:00",
     "source_file": "images/assignment-1-flow.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "assignment-1-internet-flow.3256feab5f052fd2.webp": {
-    "original_hash": "46d80a9e43b81a385c223c1fc12f39c6",
-    "translation_date": "2026-01-16T12:46:54+00:00",
+    "original_hash": "2c367b39be67d716f8036617f03a4169579d1e1e49b82e79c13b0db79f4f67e1",
+    "translation_date": "2026-12-19T17:11:37+00:00",
     "source_file": "images/assignment-1-internet-flow.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-container-registry-logo.09494206991d4b29.webp": {
-    "original_hash": "adbc9655bf044bdf906e0f58fb36fbe1",
-    "translation_date": "2026-01-16T12:52:14+00:00",
+    "original_hash": "8121dbe0e4a27ec236e1637f970ec852567827e5ce88f3c61714bae31a2c7f21",
+    "translation_date": "2026-12-19T17:24:14+00:00",
     "source_file": "images/azure-container-registry-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-functions-logo.1cfc8e3204c9c44a.webp": {
-    "original_hash": "7e62e90fe4cbd4f81b7db92c1f52933a",
-    "translation_date": "2026-01-16T12:59:24+00:00",
+    "original_hash": "545d4263682d9a842a4e6a402c7e55297890d529c63c95c30d246a7f8c3541d9",
+    "translation_date": "2026-12-19T16:46:25+00:00",
     "source_file": "images/azure-functions-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-iot-edge-logo.c1c076749b5cba2e.webp": {
-    "original_hash": "bda41e5883dffedc3baf5efd20f09b49",
-    "translation_date": "2026-01-16T13:03:17+00:00",
+    "original_hash": "1e956ea5f2f454c558882ec7050024b20693b84d9d0b2048b78d3978ef8af6f0",
+    "translation_date": "2026-12-19T17:23:47+00:00",
     "source_file": "images/azure-iot-edge-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-iot-hub-logo.28a19de76d0a1932.webp": {
-    "original_hash": "25526337ac38c5da2187ec953308a1a0",
-    "translation_date": "2026-01-16T13:00:30+00:00",
+    "original_hash": "dcbd6c38a9983a95afc9494114b2f87722ba83eb11c45980997099a4c40e3a67",
+    "translation_date": "2026-12-19T17:21:39+00:00",
     "source_file": "images/azure-iot-hub-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-maps-logo.35d01dcfbd81fe61.webp": {
-    "original_hash": "0b44d4f0596a033eb687e0a23d231428",
-    "translation_date": "2026-01-16T12:40:10+00:00",
+    "original_hash": "83a6337a49d037c044f9db17c3bf8e481a776517b697e5c32a8922300c0a8619",
+    "translation_date": "2026-12-19T16:54:17+00:00",
     "source_file": "images/azure-maps-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-region-existing.73f704604f2aa6cb.webp": {
-    "original_hash": "663095f6754e78da000aecf8b255f56a",
-    "translation_date": "2026-01-16T12:54:17+00:00",
+    "original_hash": "11bcca52cd41ec0ef45310832abcd06366989d83401dbf030df90b51181b5513",
+    "translation_date": "2026-12-19T17:22:19+00:00",
     "source_file": "images/azure-region-existing.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-region-planned-expansion.a5074a1e8af74f15.webp": {
-    "original_hash": "e7b04b7641a855f6ab0461b9814c5bfa",
-    "translation_date": "2026-01-16T12:58:23+00:00",
+    "original_hash": "26a3c7285253ca97f425beef5d2922c4475f37e9de61a5dd0f601163adde3a92",
+    "translation_date": "2026-12-19T17:28:51+00:00",
     "source_file": "images/azure-region-planned-expansion.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-speech-logo.a1f08c4befb0159f.webp": {
-    "original_hash": "c0515d2fc1d34b7de4da2ae6f6af07e6",
-    "translation_date": "2026-01-16T12:53:57+00:00",
+    "original_hash": "1eaeefa34d7076b6a80e99c4e945c1fd5d8d97af1f968b0ceb5aea0fe390eed8",
+    "translation_date": "2026-12-19T17:22:42+00:00",
     "source_file": "images/azure-speech-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-storage-logo.605c0f602c640d48.webp": {
-    "original_hash": "1b40b8e787f4058533cbfe7371dc400c",
-    "translation_date": "2026-01-16T12:50:17+00:00",
+    "original_hash": "f9f3fef2055851051368ea1d701625fe391571f0e3db887302f0f9cdc553269a",
+    "translation_date": "2026-12-19T17:33:02+00:00",
     "source_file": "images/azure-storage-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "azure-translator-logo.c6ed3a4a433edfd2.webp": {
-    "original_hash": "e6f188b64083c3f1814719c5b31a2128",
-    "translation_date": "2026-01-16T12:51:30+00:00",
+    "original_hash": "07e34d20af9ab511dadb181788133b6f163f199ece01fdfa6eb050751765601e",
+    "translation_date": "2026-12-19T17:03:13+00:00",
     "source_file": "images/azure-translator-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-arducam.be1b32d4267a8194.webp": {
-    "original_hash": "ab405c9f67c6a168e156dd3de2e4c9be",
-    "translation_date": "2026-01-16T13:03:41+00:00",
+    "original_hash": "1707e917ac939535383d54a0bf4a1ece74f38383088964d1425aa15d3c08e121",
+    "translation_date": "2026-12-19T17:32:23+00:00",
     "source_file": "images/banana-arducam.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-picture-compare.174df164dc326a42.webp": {
-    "original_hash": "1c539ac9dde011622cb841c9d1ac7991",
-    "translation_date": "2026-01-16T12:53:17+00:00",
+    "original_hash": "c0594e6e83dd42074188664e2143a93bb209f667504527b280b20a3be0b5c755",
+    "translation_date": "2026-12-19T16:57:26+00:00",
     "source_file": "images/banana-picture-compare.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-1.6ed72365ffc92300.webp": {
-    "original_hash": "b669c7b079f11e40ccf403bca27420a6",
-    "translation_date": "2026-01-16T13:27:46+00:00",
+    "original_hash": "f28c056368263e630f624b86f3c9b499a4adaba6a3107ff2eefd0f606fd81cf0",
+    "translation_date": "2026-12-19T17:39:11+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/testing/ripe/banana-ripe-1.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-1.780e9be3a60d8879.webp": {
-    "original_hash": "e1657ae830ee7346983e1ca04f185e0e",
-    "translation_date": "2026-01-16T13:28:05+00:00",
+    "original_hash": "a75396184020bdc3cba152d7dbaeeeda1e273a934ce7a7b3cad101b504066f0b",
+    "translation_date": "2026-12-19T17:38:10+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-1.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-10.c3d98eb280e7464f.webp": {
-    "original_hash": "1fd32bdc31ba975c91484494cc3ef395",
-    "translation_date": "2026-01-16T13:28:06+00:00",
+    "original_hash": "f112d8aeab8856fbdcba79d7bd0084bae72251147dcf045f4f9452e4e5b49145",
+    "translation_date": "2026-12-19T17:36:42+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-10.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-11.3d932f292b95b9a2.webp": {
-    "original_hash": "10d419a7eb4916eb20ab86a2d5704359",
-    "translation_date": "2026-01-16T13:27:48+00:00",
+    "original_hash": "9c165162067e26dc5914f793e21d65f95935cb07b821d48743cc22b9839bbac0",
+    "translation_date": "2026-12-19T17:36:47+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-11.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-12.9f87e663b9da6c85.webp": {
-    "original_hash": "8e8d0158457b243d442b06713947d089",
-    "translation_date": "2026-01-16T13:28:03+00:00",
+    "original_hash": "2f189d86882ffcca3be300c6dd32ba04f8cfa701e3685630fc8911bf29cb76ca",
+    "translation_date": "2026-12-19T17:38:54+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-12.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-13.b7402e05160f4543.webp": {
-    "original_hash": "9f3ebf2203aaa657357ba262990bbb21",
-    "translation_date": "2026-01-16T13:27:53+00:00",
+    "original_hash": "2aacf00134f6fde730d2b48984920e666803815b29e1de927012f6a473373ef2",
+    "translation_date": "2026-12-19T17:38:48+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-13.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-14.85cf309aa702cfa8.webp": {
-    "original_hash": "c45e36f248a3dace32791bfca32d6aed",
-    "translation_date": "2026-01-16T13:28:00+00:00",
+    "original_hash": "1ff764281acdadb11cc484d4f144b9bd832c69f4737aa65dee51c60fad86b157",
+    "translation_date": "2026-12-19T17:36:36+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-14.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-15.933412eb14a3f8e4.webp": {
-    "original_hash": "efaa40a12e710aa6bbb1a1d0bb2052a4",
-    "translation_date": "2026-01-16T13:28:02+00:00",
+    "original_hash": "0230c35ab4a12df87a950c40c33feb132ab802bcaa416509aa04fe2f162ee71c",
+    "translation_date": "2026-12-19T17:38:22+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-15.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-16.781a68a01401f89e.webp": {
-    "original_hash": "29f95cc922f22691d9804dae4672b387",
-    "translation_date": "2026-01-16T13:27:55+00:00",
+    "original_hash": "1c304bd12250d658d407287c65ade3355b070e3e681fe9fe6117fbab8af37a3e",
+    "translation_date": "2026-12-19T17:37:58+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-16.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-17.f8e2853a40d3ac45.webp": {
-    "original_hash": "8f0a9f7b93505876f7bd290b3679099d",
-    "translation_date": "2026-01-16T13:27:58+00:00",
+    "original_hash": "7a84da0722109bc2c86b3117757afb32e6ca4de39bbcd6f1f8e78026345372be",
+    "translation_date": "2026-12-19T17:37:23+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-17.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-18.3d05f5f78ecf6f0d.webp": {
-    "original_hash": "cae1792a648b1486d2e3590866d11980",
-    "translation_date": "2026-01-16T13:27:58+00:00",
+    "original_hash": "67fa1e0f80effb9fe61af7ac614d3f45101c63140858a85e16969c1e126add43",
+    "translation_date": "2026-12-19T17:37:17+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-18.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-19.ac3b0fc6cf6fdfd5.webp": {
-    "original_hash": "2390f2cc5023984a9682ec5f96f2bd6e",
-    "translation_date": "2026-01-16T13:28:03+00:00",
+    "original_hash": "0ad376abe8c1bbdcfa9eaed6e12eee7c3429c7d6e9f8a46ffcafe1af0485271d",
+    "translation_date": "2026-12-19T17:38:05+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-19.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-2.8ab96da692df69f1.webp": {
-    "original_hash": "ae966eeff29fbf1a867a864baa149780",
-    "translation_date": "2026-01-16T13:27:45+00:00",
+    "original_hash": "c68731d5d49fbe86eaf8ea6615563cf1c6d1bbeb49d742e4d60441c957c2e807",
+    "translation_date": "2026-12-19T17:39:16+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/testing/ripe/banana-ripe-2.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-2.96ddc53114c5f020.webp": {
-    "original_hash": "c7c3b976043accf6fff757e50afed132",
-    "translation_date": "2026-01-16T13:27:52+00:00",
+    "original_hash": "7395e5d93bc724ba9be4545abe96321a559fe75d996b95ea9cadf49d364775d5",
+    "translation_date": "2026-12-19T17:38:36+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-2.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-20.a4d0ad33a7e6f037.webp": {
-    "original_hash": "aa2539f64cd978be437a294ef56b38ec",
-    "translation_date": "2026-01-16T13:27:56+00:00",
+    "original_hash": "ccb8dbb2456cffd5d3c7b1212c12a311cb4628af7674793ad36f4e31c0dfee90",
+    "translation_date": "2026-12-19T17:37:52+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-20.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-21.07e03d64f265d55d.webp": {
-    "original_hash": "2c1528b1de4d0572dd8e3813ec38a591",
-    "translation_date": "2026-01-16T13:27:50+00:00",
+    "original_hash": "39df839e21664d6fef8d53878bea1bcdad8696171c17530ad97c162123c1bee3",
+    "translation_date": "2026-12-19T17:37:11+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-21.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-22.a63c05aeb7f866fc.webp": {
-    "original_hash": "1b4c8cac0fb4d88e2fac6e10a401b567",
-    "translation_date": "2026-01-16T13:28:07+00:00",
+    "original_hash": "a09b257cc36c480077320428ac05259545531efb1a0f183a23aed6992548d73f",
+    "translation_date": "2026-12-19T17:36:59+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-22.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-23.6f3364afcab19e57.webp": {
-    "original_hash": "28dcfffcd92c957991aca002f7afb9f5",
-    "translation_date": "2026-01-16T13:28:01+00:00",
+    "original_hash": "b8cf9dec3bc99b9aa2c7b1fa610ce888ac72fa8f103dc9a34f5a2b43aa125f4c",
+    "translation_date": "2026-12-19T17:37:40+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-23.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-24.ff2c02cc80a9c430.webp": {
-    "original_hash": "cffff187f53978527516f37fbdb528b6",
-    "translation_date": "2026-01-16T13:28:04+00:00",
+    "original_hash": "a38e5067d2c790c59ff3765ba931433a36de4a29345b2d03fde1a9833466191e",
+    "translation_date": "2026-12-19T17:36:53+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-24.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-25.65ce63418cdc4de2.webp": {
-    "original_hash": "773b4a997e31a2a512b75f51941d594d",
-    "translation_date": "2026-01-16T13:27:53+00:00",
+    "original_hash": "1186bcf5a82c49eb5535f28d13d698f8ae9ecb4552affb795a37eaf1b4cc9931",
+    "translation_date": "2026-12-19T17:37:46+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-25.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-3.4fae05a0a1d2b5f0.webp": {
-    "original_hash": "4810eae16d8cd35405bd23a7630d4c1c",
-    "translation_date": "2026-01-16T13:27:59+00:00",
+    "original_hash": "eefde2ac948259a88c826881c7cd9425c150e1f297819e4c967dbf02cf2b461f",
+    "translation_date": "2026-12-19T17:37:05+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-3.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-5.c762086879ccec4c.webp": {
-    "original_hash": "b70a07b7c7fe7a6e38624ecf409ecb39",
-    "translation_date": "2026-01-16T13:27:49+00:00",
+    "original_hash": "a3d345628f810402f6c782ff5be817b4db461a43a36405a068bb609f798d16fd",
+    "translation_date": "2026-12-19T17:37:29+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-5.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-6.5131bcbf492980cb.webp": {
-    "original_hash": "54da747610520d477d2ce3ab576ac125",
-    "translation_date": "2026-01-16T13:27:51+00:00",
+    "original_hash": "29f6dac256126778ae83092c317d90337a56cedbcd4b15a6f604325f8fa2cbbc",
+    "translation_date": "2026-12-19T17:37:35+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-6.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-7.5fc18dfe7b7ae9dc.webp": {
-    "original_hash": "ab45157090d3fb253fc262e1ac44cd36",
-    "translation_date": "2026-01-16T13:28:08+00:00",
+    "original_hash": "7090e3b4dbb39645ff1316c68897aa37750a12ba7662ff502436e5f6b7876a23",
+    "translation_date": "2026-12-19T17:38:16+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-7.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-8.dba1d33bd34d4830.webp": {
-    "original_hash": "12afa64eebbc95b9536e6f3bbccdb345",
-    "translation_date": "2026-01-16T13:27:54+00:00",
+    "original_hash": "36bb268225e268e4f06fbf9be3f68c8fe30bb7358f591ca04bf54d87c689ddda",
+    "translation_date": "2026-12-19T17:38:29+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-8.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-ripe-9.32f91462c8b0e2d3.webp": {
-    "original_hash": "a380e69917059d3401d09c9e00e289f6",
-    "translation_date": "2026-01-16T13:27:57+00:00",
+    "original_hash": "89df17b9729714851690e9e2afa92a56204a454958509ae670df59f99fc7fe54",
+    "translation_date": "2026-12-19T17:38:41+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/ripe/banana-ripe-9.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-training-images.530eb203346d73bc.webp": {
-    "original_hash": "c93a7b2b58562500f7eaf9385e7c0d58",
-    "translation_date": "2026-01-16T12:50:29+00:00",
+    "original_hash": "0235d26935746397d4904a3eb8485540ee029b9da9fcfcf589cedf05a035f6a2",
+    "translation_date": "2026-12-19T17:22:46+00:00",
     "source_file": "images/banana-training-images.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-1.910c8606a300fa20.webp": {
-    "original_hash": "6d91493fcc6ed717266d0a58ed4ba97d",
-    "translation_date": "2026-01-16T13:28:27+00:00",
+    "original_hash": "ccb20d656d66cbfa31f7e1c7c9e69a7daf537e6cb469579016550cca728f3176",
+    "translation_date": "2026-12-19T17:33:56+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-1.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-1.b2c7051d9c8a4e61.webp": {
-    "original_hash": "a4cc0cccd0bd9e129367a314c3d97e3a",
-    "translation_date": "2026-01-16T13:27:48+00:00",
+    "original_hash": "c59dd7f98bb327533a442d8a3e4a984c16bc7e7c10363629f13ec0f73da2f4d1",
+    "translation_date": "2026-12-19T17:38:59+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/testing/unripe/banana-unripe-1.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-10.38dab0db918a2487.webp": {
-    "original_hash": "3fbe312ca683ffb4130c21bb5f8faf67",
-    "translation_date": "2026-01-16T13:28:12+00:00",
+    "original_hash": "5c890e4a26848d3a3774511bf23f2342b016bf68a4bc9e05ce76db065c73052f",
+    "translation_date": "2026-12-19T17:34:31+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-10.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-11.ec8d0eefe63e10b9.webp": {
-    "original_hash": "fafe54a9660b5ea8811d8df8dfe375ad",
-    "translation_date": "2026-01-16T13:28:31+00:00",
+    "original_hash": "1b960ae91065a931480463d287325d9162fd8f800602ab834ec5dc30808fed95",
+    "translation_date": "2026-12-19T17:35:38+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-11.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-12.b95a088ccae935db.webp": {
-    "original_hash": "26ff82ce86b8b10f54fc97c7227aa131",
-    "translation_date": "2026-01-16T13:28:20+00:00",
+    "original_hash": "db143ed5e9986e0aea00c3a90ecca97f1f01969c94b55c859b6fe6fe3400cdd0",
+    "translation_date": "2026-12-19T17:33:51+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-12.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-13.37e5a7cac5aa0920.webp": {
-    "original_hash": "ad62ee1af2830d972b9d933e94c8f592",
-    "translation_date": "2026-01-16T13:28:17+00:00",
+    "original_hash": "33ea846370581b27e38f4f427e1da72ce9e159582ce08df966657b268b11216e",
+    "translation_date": "2026-12-19T17:36:07+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-13.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-14.d19ddd6bbf63a259.webp": {
-    "original_hash": "df691d75f8bdf20269d642704fa81233",
-    "translation_date": "2026-01-16T13:28:26+00:00",
+    "original_hash": "789d5f96e9db11ed759cad336501a3448ff30f9ef8e31ccf6bcf98d2e82cd0dc",
+    "translation_date": "2026-12-19T17:36:18+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-14.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-15.274e48544326077a.webp": {
-    "original_hash": "1bf43279e1d99527a05e3fd05b6ac035",
-    "translation_date": "2026-01-16T13:28:28+00:00",
+    "original_hash": "3f4caf5adb4ca03445eb712b7e30b31b5cff161fbd723b574dbc34ca029aa089",
+    "translation_date": "2026-12-19T17:36:13+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-15.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-16.bd058f64bd7ec014.webp": {
-    "original_hash": "a57dba0a4221e68a916b8d6b39ee88b3",
-    "translation_date": "2026-01-16T13:28:09+00:00",
+    "original_hash": "3c22affc17f1d88847dc7f99669a42a942d5f4fc80432d0945d0afe1d2af380c",
+    "translation_date": "2026-12-19T17:34:54+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-16.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-17.408382d679bfa079.webp": {
-    "original_hash": "9b487f26ef0c7cfb561c472902c5d96b",
-    "translation_date": "2026-01-16T13:28:22+00:00",
+    "original_hash": "f187783486ddd704ad19ea8b55f840f2a31158af6597707ae2fe501f4c571ef4",
+    "translation_date": "2026-12-19T17:33:45+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-17.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-18.39c0eb79d7b3b9ba.webp": {
-    "original_hash": "5e5522a34ce418404df666003c42058e",
-    "translation_date": "2026-01-16T13:28:18+00:00",
+    "original_hash": "934e7c2bbee94ee9e55d2d254ce3f34967c769fbc3fea3d3e682cd76d61f6c0f",
+    "translation_date": "2026-12-19T17:34:02+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-18.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-19.e61e6d7efaf2d8c8.webp": {
-    "original_hash": "9412ba91c9eca98b84c86de22b51631f",
-    "translation_date": "2026-01-16T13:28:21+00:00",
+    "original_hash": "218cf9fd6067a8f661a767d4cad411e627a2d56c4d181d6c4e2d6714e8dc9ba6",
+    "translation_date": "2026-12-19T17:34:19+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-19.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-2.43a73b544521afc7.webp": {
-    "original_hash": "191f77cd53ad268a98fc833365c67fc5",
-    "translation_date": "2026-01-16T13:27:47+00:00",
+    "original_hash": "7c3232bf014dc6510f59b4f0dc29182436dda09722232c2b7668505ee40c67c5",
+    "translation_date": "2026-12-19T17:39:05+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/testing/unripe/banana-unripe-2.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-2.9591d1a6aa27deeb.webp": {
-    "original_hash": "b414558382a2640d15611bd29ed8f5f0",
-    "translation_date": "2026-01-16T13:28:19+00:00",
+    "original_hash": "5cef3b3ce9faf481007448270df13795fd195ef9ec8db420b4fad1754c8bf03d",
+    "translation_date": "2026-12-19T17:34:25+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-2.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-20.85b7a74eaab5634e.webp": {
-    "original_hash": "cf0067ebc713ffa4be85f95463639d68",
-    "translation_date": "2026-01-16T13:28:16+00:00",
+    "original_hash": "9c985f48788fdd3f06c3debe9a7655d010c43a7d1e69f1c4c659285c498d0bfb",
+    "translation_date": "2026-12-19T17:35:00+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-20.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-21.ccc1333439b344bc.webp": {
-    "original_hash": "6ee44eae72d211d164828835be1dd7c5",
-    "translation_date": "2026-01-16T13:28:23+00:00",
+    "original_hash": "b615ff87f1d81bca580bfbb5e7785bdf0e3a23aee7b95361f844bd462767033c",
+    "translation_date": "2026-12-19T17:36:30+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-21.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-22.27dff4b438163080.webp": {
-    "original_hash": "a9a930c9ba5f72daa2205105248afd86",
-    "translation_date": "2026-01-16T13:28:15+00:00",
+    "original_hash": "9a20cb7271b7ce4b1c18eda6fc97dbf27d6f12d73a18ad01918f0125b6dc6803",
+    "translation_date": "2026-12-19T17:35:18+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-22.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-23.c4c9067f23370e90.webp": {
-    "original_hash": "141fdca6d816f53efd73fe0ae59d0a43",
-    "translation_date": "2026-01-16T13:28:08+00:00",
+    "original_hash": "75aef945c24ffe2ffd1e4aa138facb66786e81804c10082312a9099b134663be",
+    "translation_date": "2026-12-19T17:36:24+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-23.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-24.6f0b781c309da62f.webp": {
-    "original_hash": "c36781ac98c350de305cc9864e4e4b67",
-    "translation_date": "2026-01-16T13:28:30+00:00",
+    "original_hash": "7cdbdf3563ccf1563aec565c1384adefa187c435248479b6c0f7b1a0bd85e2b1",
+    "translation_date": "2026-12-19T17:35:12+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-24.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-25.21d553d84880ac4f.webp": {
-    "original_hash": "534e54b877de9b3bc7c5e67e6fb426b5",
-    "translation_date": "2026-01-16T13:28:26+00:00",
+    "original_hash": "8b3f2514fb68c73a998a7464665880e8acb5d0cb5b2ded3adc8f6fe3b8f4625f",
+    "translation_date": "2026-12-19T17:35:25+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-25.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-26.823c48b61feb1d5c.webp": {
-    "original_hash": "f541d556eff5be42991bba984ca305f9",
-    "translation_date": "2026-01-16T13:28:30+00:00",
+    "original_hash": "306035bc011ca2e3b0605f784c2805a62889008793cac3d3aed2b5e1cd11729c",
+    "translation_date": "2026-12-19T17:34:37+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-26.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-27.f98fd272deeb02d9.webp": {
-    "original_hash": "32ffe72a780f2ae97ac1b189d0fb9a44",
-    "translation_date": "2026-01-16T13:28:11+00:00",
+    "original_hash": "98b536fecd7ceef6f43bbbed8421e3b33b0476f53b6365d6edea6d7f1470ded8",
+    "translation_date": "2026-12-19T17:34:13+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-27.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-28.5331ba409ce41c07.webp": {
-    "original_hash": "75f6d0f1ad3d2ca875d31421b8f35deb",
-    "translation_date": "2026-01-16T13:28:14+00:00",
+    "original_hash": "4f6ed61d40113a12c3fc7377836776e9b829e09c7f0fcc71814ee0ec30bb8560",
+    "translation_date": "2026-12-19T17:35:44+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-28.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-29.84e126f389bf627e.webp": {
-    "original_hash": "fad512ccb4e4129d91a10b915bc55829",
-    "translation_date": "2026-01-16T13:28:24+00:00",
+    "original_hash": "41c09e52d3d2c9008502dd6f6801cbd739b104d392ca725faaa93f28a975c777",
+    "translation_date": "2026-12-19T17:35:06+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-29.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-3.896df8fb2c3b8f51.webp": {
-    "original_hash": "16d53ba9a1f72a431e04901214d53f2e",
-    "translation_date": "2026-01-16T13:28:16+00:00",
+    "original_hash": "e9c50230d0def7187a2d34c43ecae0149f97002b8e9d51eb0108eba93456addb",
+    "translation_date": "2026-12-19T17:34:48+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-3.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-4.483e740d6fd7b5a6.webp": {
-    "original_hash": "e0ff72cd82b8c7c4595e1beec806b8cb",
-    "translation_date": "2026-01-16T13:28:12+00:00",
+    "original_hash": "b4d81578ef5250c21dfe93bafe1faa096a01ab7705fef4e6163d90425706f5d9",
+    "translation_date": "2026-12-19T17:35:32+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-4.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-5.e9923cf1ffcfc1c9.webp": {
-    "original_hash": "c46c19087503e1173c9c214750b06c8f",
-    "translation_date": "2026-01-16T13:28:25+00:00",
+    "original_hash": "a99f4fa2fe43112b49a1f26740fcb075ed98efbc3bf53f17f1d59ba4c67dcea5",
+    "translation_date": "2026-12-19T17:36:02+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-5.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-6.e3a73307558caecc.webp": {
-    "original_hash": "29d58bf3f0290ac98d5c748f467ab900",
-    "translation_date": "2026-01-16T13:28:10+00:00",
+    "original_hash": "46755b2cdd8c1c6d7afac24e6f2d738401395982ab35ef83ef29f614c04bed2b",
+    "translation_date": "2026-12-19T17:34:08+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-6.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-7.634ca89acc17d68f.webp": {
-    "original_hash": "90677247facc68c33c17c37f03d6531d",
-    "translation_date": "2026-01-16T13:28:13+00:00",
+    "original_hash": "7e1bcaf707c9aada3aac57aa6af2765640d6b12ecdcfd44ace66b4c7faee320d",
+    "translation_date": "2026-12-19T17:35:50+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-7.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-8.75720b4cdebac8c3.webp": {
-    "original_hash": "b2c3f312e05c258ea969ea1510c9e8d7",
-    "translation_date": "2026-01-16T13:28:22+00:00",
+    "original_hash": "bf0da2d551a22fbf043e2935f51e84a47668b27dc9018fa7763cbe68312b4c74",
+    "translation_date": "2026-12-19T17:35:55+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-8.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-9.e8076983351d2f54.webp": {
-    "original_hash": "93eac8be89da4c1db40c38166f18d515",
-    "translation_date": "2026-01-16T13:28:29+00:00",
+    "original_hash": "5427c2b30da91cfae1cd9d829fad8377c794fce37ec138554ed518daabf1bebf",
+    "translation_date": "2026-12-19T17:34:42+00:00",
     "source_file": "4-manufacturing/lessons/1-train-fruit-detector/images/training/unripe/banana-unripe-9.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "banana-unripe-quick-test-prediction.dae9b5e1c4ef7c64.webp": {
-    "original_hash": "7351b0cf725cfdc62e6b44d3c25ece0b",
-    "translation_date": "2026-01-16T12:55:25+00:00",
+    "original_hash": "158b63f99572306580c874e1b1cd74fe347f1d913df2a46dce7f5348fdf5ec1a",
+    "translation_date": "2026-12-19T16:47:57+00:00",
     "source_file": "images/banana-unripe-quick-test-prediction.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "bananas-ripe-vs-unripe-predictions.8d0e2034014aa50e.webp": {
-    "original_hash": "43cbf29c310e7358f9ac1baa54fcf34f",
-    "translation_date": "2026-01-16T13:03:16+00:00",
+    "original_hash": "2df487302fda97f48d0e19eacf8b48ab26d8f40f097d461cfcbeeaca1776b129",
+    "translation_date": "2026-12-19T17:11:24+00:00",
     "source_file": "images/bananas-ripe-vs-unripe-predictions.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "basic-thermostat.a923217fd1f37e5a.webp": {
-    "original_hash": "50447b3cb751fb0fe9d4d79b89e2b923",
-    "translation_date": "2026-01-16T12:59:31+00:00",
+    "original_hash": "54e690346c8433d1b4290a22349ac32505f5e3c018c25b787e3032163019acfc",
+    "translation_date": "2026-12-19T17:06:41+00:00",
     "source_file": "images/basic-thermostat.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "bing-translate.348aa796d6efe2a9.webp": {
-    "original_hash": "357040ee1345ab2473e9b5284f85e81b",
-    "translation_date": "2026-01-16T12:40:20+00:00",
+    "original_hash": "dc0fb09722f3534ba54290712b1d1dcdd366ec7aac328f5c990e719a41a5c3ff",
+    "translation_date": "2026-12-19T17:15:52+00:00",
     "source_file": "images/bing-translate.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "bounding-box.1420a7ea0d3d15f7.webp": {
-    "original_hash": "6e8d5968c9badbf125027b02a8f5cacd",
-    "translation_date": "2026-01-16T13:02:57+00:00",
+    "original_hash": "be7e267e5a25b26e56727c3a2fbe6213dc94eb633c90251333d539196b187c30",
+    "translation_date": "2026-12-19T17:18:41+00:00",
     "source_file": "images/bounding-box.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "bricked-car.dc38f8efadc6c59d.webp": {
-    "original_hash": "67716470d43e5717406c6ef7ce6f51e4",
-    "translation_date": "2026-01-16T12:58:47+00:00",
+    "original_hash": "b8c3982b9232bb650e7daee52a4276dcb8e45af69ccef59f6868800da9457406",
+    "translation_date": "2026-12-19T17:24:07+00:00",
     "source_file": "images/bricked-car.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "button-with-digital.3749edea8eb885af.webp": {
-    "original_hash": "c71d7fe1263b112c755f3d0442406df8",
-    "translation_date": "2026-01-16T12:50:28+00:00",
+    "original_hash": "380ff66f54423313a371051c2aacd2c1295f42b33328bdb6123f5a2f008bcae2",
+    "translation_date": "2026-12-19T17:21:16+00:00",
     "source_file": "images/button-with-digital.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "button.eadb560b77ac45e5.webp": {
-    "original_hash": "85b6123798803252b7f30ffce7dc58c8",
-    "translation_date": "2026-01-16T12:40:03+00:00",
+    "original_hash": "6a5571c9be9b71b4d1eb5140dc4ca7a212df4a1cff7e9fcdfa3e667375ed8594",
+    "translation_date": "2026-12-19T17:15:38+00:00",
     "source_file": "images/button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "chart-soil-moisture-relay.fbb391236d34a64d.webp": {
-    "original_hash": "2528b9288bbb1201b87058b75d516b0a",
-    "translation_date": "2026-01-16T12:43:10+00:00",
+    "original_hash": "679ac6922db7d04e850753588d1b98b4db3508e8933f99a44bcb3e9a21c2689b",
+    "translation_date": "2026-12-19T17:18:28+00:00",
     "source_file": "images/chart-soil-moisture-relay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "chart-soil-moisture.fd6d9d0cdc0b5f75.webp": {
-    "original_hash": "7dfa7af1913187ec9700073ccfac2d7e",
-    "translation_date": "2026-01-16T12:51:17+00:00",
+    "original_hash": "7b8d00f6680885c4b751b9b3e9682d1a16aa440d9ffce98daf906f960a439b2e",
+    "translation_date": "2026-12-19T17:07:11+00:00",
     "source_file": "images/chart-soil-moisture.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "child-watering-garden.9a5d3f1bfe6d0d8d.webp": {
-    "original_hash": "c547237141a5201756db33e5e977a363",
-    "translation_date": "2026-01-16T12:44:45+00:00",
+    "original_hash": "d2f768a9b2b2f95ea2db6175e2bebb77d7ee0b308bd28fa4aa2f4742c007da3f",
+    "translation_date": "2026-12-19T17:15:20+00:00",
     "source_file": "images/child-watering-garden.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "cloud-with-edge.1e26462c62c126fe.webp": {
-    "original_hash": "5f1262d7eaa6699d85c7b7c89ed6eeb0",
-    "translation_date": "2026-01-16T12:44:11+00:00",
+    "original_hash": "3667a23106923338b45b5bc4d185f505abce495f72336b93771cd7482b4296b7",
+    "translation_date": "2026-12-19T17:03:37+00:00",
     "source_file": "images/cloud-with-edge.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "cloud-without-edge.b4da641f6022c95e.webp": {
-    "original_hash": "7788335416c9ad8abd402188a02680b2",
-    "translation_date": "2026-01-16T12:52:47+00:00",
+    "original_hash": "9c70c0272d7bbbde0a1133c3446d7bc2cd9ce9bcfa02cf43f829b36086f65e8e",
+    "translation_date": "2026-12-19T17:03:25+00:00",
     "source_file": "images/cloud-without-edge.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "cmos-sensor.75f9cd74decb1371.webp": {
-    "original_hash": "955bcd3e34765f989cd7c0df5909560d",
-    "translation_date": "2026-01-16T13:00:24+00:00",
+    "original_hash": "f1015791ff62800e53caac7980bc36500f43a4178239f62547b13e2910b01c0a",
+    "translation_date": "2026-12-19T17:24:18+00:00",
     "source_file": "images/cmos-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "commands.d6c06bbbb3a02cce.webp": {
-    "original_hash": "8390a0fb6de9ed7ea485aa8b7885d107",
-    "translation_date": "2026-01-16T13:05:05+00:00",
+    "original_hash": "0cad4bf3f0bb7c387267fdaa60bf6df89f343c801251746168bfc873db09f8e7",
+    "translation_date": "2026-12-19T17:32:56+00:00",
     "source_file": "images/commands.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "condenser-mic.6f6ed5b76ca19e0e.webp": {
-    "original_hash": "b1b138069d34d7c5c124b0d8e69a8089",
-    "translation_date": "2026-01-16T12:54:51+00:00",
+    "original_hash": "bb0db934f177fcd45576e7ee48c25eee9983fab671ddab24902d75d85eff5fa8",
+    "translation_date": "2026-12-19T16:54:36+00:00",
     "source_file": "images/condenser-mic.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "consumer-groups.a3262e26fc27ba20.webp": {
-    "original_hash": "052b922d0ba2c50c83132074572c68e3",
-    "translation_date": "2026-01-16T12:55:58+00:00",
+    "original_hash": "1c1ec2f801f8a6248d70ec3fb57535d6186425a38cad3244bfb249dbe6a0f56e",
+    "translation_date": "2026-12-19T17:25:40+00:00",
     "source_file": "images/consumer-groups.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "container-edge-flow.c246050dd60ceefd.webp": {
-    "original_hash": "82e97f8c96fa7aa5acddb9e2bace544b",
-    "translation_date": "2026-01-16T12:53:11+00:00",
+    "original_hash": "14932b3a5b21e7e1f351f4f9dfcd94c427a28a213d7023195edac8b57a29a611",
+    "translation_date": "2026-12-19T16:49:34+00:00",
     "source_file": "images/container-edge-flow.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "container-web-browser.4ee81dd4f0d8838c.webp": {
-    "original_hash": "ed428a4061a9c8a7bd3b46eb92709603",
-    "translation_date": "2026-01-16T12:50:05+00:00",
+    "original_hash": "f9e8351702672ad06b90bf3efa58bd9d7058bdc732f67d804e428f2571b84e41",
+    "translation_date": "2026-12-19T17:27:25+00:00",
     "source_file": "images/container-web-browser.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-camera-options.eb3bd5150a8e7dff.webp": {
-    "original_hash": "bad454364357d90492676e610b7bfaaf",
-    "translation_date": "2026-01-16T12:56:36+00:00",
+    "original_hash": "dda88e8d1a8c0cd4ee310f2c0aae499df9b61acffd6dcfde933b58fcf1398e87",
+    "translation_date": "2026-12-19T17:16:37+00:00",
     "source_file": "images/counterfit-camera-options.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-camera.001ec52194c8ee5d.webp": {
-    "original_hash": "ce27314b8b055207bd6d020cd0f16403",
-    "translation_date": "2026-01-16T12:53:55+00:00",
+    "original_hash": "8aedbafd6570396485ae83b2920056e05b3fd7324a442e28ccc1057b41f89786",
+    "translation_date": "2026-12-19T16:46:59+00:00",
     "source_file": "images/counterfit-camera.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-connected.ed30b46d8f79b092.webp": {
-    "original_hash": "9deaaeb5131e9a263fbbecb01f7997f6",
-    "translation_date": "2026-01-16T12:57:43+00:00",
+    "original_hash": "a2e7772baffc8243a56870655440c333bdd3fdcfcad9a9d3d750b84b00b5b6e8",
+    "translation_date": "2026-12-19T17:14:43+00:00",
     "source_file": "images/counterfit-connected.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-camera.a5de97f59c0bd3cb.webp": {
-    "original_hash": "d90405c8dbb6738e0e11a8ed2fea2b56",
-    "translation_date": "2026-01-16T12:46:16+00:00",
+    "original_hash": "d570a4d4a425194d17e4412e3aba2becd65aba0746da25b58eac650c0f054026",
+    "translation_date": "2026-12-19T17:32:50+00:00",
     "source_file": "images/counterfit-create-camera.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-distance-sensor.967c9fb98f27888d.webp": {
-    "original_hash": "fc393748f2ddbae005330e640d841c41",
-    "translation_date": "2026-01-16T12:47:02+00:00",
+    "original_hash": "9aaa0a9fa63673862dd5873461c948ab57ce8a8a72705bbf57131624e06553c7",
+    "translation_date": "2026-12-19T16:47:22+00:00",
     "source_file": "images/counterfit-create-distance-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-gps-sensor.6385dc9357d85ad1.webp": {
-    "original_hash": "57eef4bdcf582fa280abe6860d6605c9",
-    "translation_date": "2026-01-16T12:47:07+00:00",
+    "original_hash": "d8ba40515f626afc909843cde4e45f4c4ba0dc7331d97f7b28dac45bbaa80531",
+    "translation_date": "2026-12-19T17:11:05+00:00",
     "source_file": "images/counterfit-create-gps-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-humidity-sensor.2750e27b6f30e09c.webp": {
-    "original_hash": "2678e71d9f5f0b887059244ceb0747e2",
-    "translation_date": "2026-01-16T13:00:43+00:00",
+    "original_hash": "fce818d76246125807bb74f1128db5af19d3b806dd8e63e9fbcb35f559b280b6",
+    "translation_date": "2026-12-19T16:48:20+00:00",
     "source_file": "images/counterfit-create-humidity-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-led.ba9db1c9b8c622a6.webp": {
-    "original_hash": "748880e7a96e6fe87be2d253398d1d8a",
-    "translation_date": "2026-01-16T12:48:33+00:00",
+    "original_hash": "a7b72204b3fe52a46ffa586f593b5e5c135703eab0f158e57ccf3236848179a5",
+    "translation_date": "2026-12-19T16:52:11+00:00",
     "source_file": "images/counterfit-create-led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-light-sensor.9f36a5e0d4458d8d.webp": {
-    "original_hash": "8906d361868d0342fccec9bb4952c74b",
-    "translation_date": "2026-01-16T12:59:06+00:00",
+    "original_hash": "8cc0d3731ae9292a646d136279ae867f4106f9eb0d8abd76a4409b959f243e6d",
+    "translation_date": "2026-12-19T17:02:54+00:00",
     "source_file": "images/counterfit-create-light-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-relay.fa7c40fd0f2f6afc.webp": {
-    "original_hash": "69d09420bf11407584ef8f7c2a4b6934",
-    "translation_date": "2026-01-16T12:52:40+00:00",
+    "original_hash": "39f0299f484fe3c65a2dd6025ee418faf40d41058a431dba9fa905d2e5dbe06d",
+    "translation_date": "2026-12-19T17:00:39+00:00",
     "source_file": "images/counterfit-create-relay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp": {
-    "original_hash": "0d5b89d4e4a3e0fcd2b30cb15aa9c37f",
-    "translation_date": "2026-01-16T12:59:50+00:00",
+    "original_hash": "3c6c9e53d1097aea1a6c4c1dc47037423f7ea2242a2ade836c5417365f20a250",
+    "translation_date": "2026-12-19T17:06:54+00:00",
     "source_file": "images/counterfit-create-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-create-temperature-sensor.199350ed34f7343d.webp": {
-    "original_hash": "24a54b9c88c3efc0a31bb9d9db572985",
-    "translation_date": "2026-01-16T12:50:01+00:00",
+    "original_hash": "2bcf33c8b5317a0773d9d03c28881ba43a59b42936e3a26ecff851b2981316fb",
+    "translation_date": "2026-12-19T16:51:09+00:00",
     "source_file": "images/counterfit-create-temperature-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-distance-sensor.079eefeeea0b68af.webp": {
-    "original_hash": "87337c291c694bf955c4ea27d16b527b",
-    "translation_date": "2026-01-16T12:44:58+00:00",
+    "original_hash": "d52bb6740f2b1404b02694cc5a46c3835f7a90403f6629e45e9f205d812a0b8c",
+    "translation_date": "2026-12-19T17:16:06+00:00",
     "source_file": "images/counterfit-distance-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-first-run.433326358b669b31.webp": {
-    "original_hash": "af69e87134afcc0b94a0ee13d7127e83",
-    "translation_date": "2026-01-16T12:43:39+00:00",
+    "original_hash": "99492eef9e11c73b1d6668f3f4bdbea7580a190b627cdff441bf5106763a9026",
+    "translation_date": "2026-12-19T16:48:56+00:00",
     "source_file": "images/counterfit-first-run.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp": {
-    "original_hash": "0160890d86b609909702f86540b4d7df",
-    "translation_date": "2026-01-16T12:46:24+00:00",
+    "original_hash": "392406bb586fc24925e0df2ff2dcc8adda1e3efa614a8d22a5c86e34bbf6b25e",
+    "translation_date": "2026-12-19T17:10:09+00:00",
     "source_file": "images/counterfit-gps-sensor-gpxfile.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-gps-sensor-latlon.008c867d75464fbe.webp": {
-    "original_hash": "176d91894e0da37cc78d56aed5858fac",
-    "translation_date": "2026-01-16T12:58:39+00:00",
+    "original_hash": "2cc3c837a7357595a36816dc687c66ecf34353d3d6ee4a28fec06d7278a9a3a1",
+    "translation_date": "2026-12-19T17:32:19+00:00",
     "source_file": "images/counterfit-gps-sensor-latlon.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-gps-sensor-nmea.c62eea442171e17e.webp": {
-    "original_hash": "afbf9dca4a4c89c0b21abb6a6d163635",
-    "translation_date": "2026-01-16T12:40:51+00:00",
+    "original_hash": "a54b553dc0d2f0b8ddd5bf7b9f1aa4ccbd8cfb364a1c6eccd7d2ee32f3fe3052",
+    "translation_date": "2026-12-19T17:20:59+00:00",
     "source_file": "images/counterfit-gps-sensor-nmea.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-gps-sensor.3fbb15af0a536756.webp": {
-    "original_hash": "f5317788426731587cefceac202102ed",
-    "translation_date": "2026-01-16T12:52:54+00:00",
+    "original_hash": "9d328b719f830611bbf34c05c5462eb3d57fd1957e6b2109b68bbb7882847066",
+    "translation_date": "2026-12-19T17:05:06+00:00",
     "source_file": "images/counterfit-gps-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-humidity-sensor.7b12f7f339e430cb.webp": {
-    "original_hash": "7bb1b1afc76c63ba7cf4c7f7bf9a134c",
-    "translation_date": "2026-01-16T13:05:04+00:00",
+    "original_hash": "a2f66eb56614722b222205ceaffc193628b50782a3a316777d999841df54fdbd",
+    "translation_date": "2026-12-19T17:29:28+00:00",
     "source_file": "images/counterfit-humidity-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-led.c0ab02de6d256ad8.webp": {
-    "original_hash": "c03cf80f7745d1caf7b7ece187e3ac7b",
-    "translation_date": "2026-01-16T13:04:29+00:00",
+    "original_hash": "46f23812c9957f73712747d61f1f58fff5a1edecebb2fbfb2f34ba1e154b7ef0",
+    "translation_date": "2026-12-19T16:48:33+00:00",
     "source_file": "images/counterfit-led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-light-sensor.5d0f5584df56b90f.webp": {
-    "original_hash": "938da9f71fb2820061acca73bb053a68",
-    "translation_date": "2026-01-16T12:47:16+00:00",
+    "original_hash": "9441064485770034e090448e9287d2339f35738783da14d9049b59bf55e9f673",
+    "translation_date": "2026-12-19T17:10:37+00:00",
     "source_file": "images/counterfit-light-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-relay.bbf74c1dbdc8b9ac.webp": {
-    "original_hash": "0a28fe42b27b9898e0eba6e65faef94a",
-    "translation_date": "2026-01-16T13:04:33+00:00",
+    "original_hash": "a56664c190c9508f37aa4bb6ec057cbb127b7d207c8723ca721d30d17517a21d",
+    "translation_date": "2026-12-19T17:12:50+00:00",
     "source_file": "images/counterfit-relay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-soil-moisture-sensor.81742b2de0e9de60.webp": {
-    "original_hash": "54613df49c9e3c09be6ddc351dae1875",
-    "translation_date": "2026-01-16T13:00:50+00:00",
+    "original_hash": "9708a2b1856517b75d30f70bc1f7e40d436f530b7a616819be82d1b7389d6eb2",
+    "translation_date": "2026-12-19T16:46:07+00:00",
     "source_file": "images/counterfit-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "counterfit-temperature-sensor.f0560236c96a9016.webp": {
-    "original_hash": "52e9ae650e824d9c36c419fcf6febef7",
-    "translation_date": "2026-01-16T12:44:44+00:00",
+    "original_hash": "2f26fd78418aebfa185abfd4635e7fb3f0ff2fa0cc8e5433bcfe43c8dfba504e",
+    "translation_date": "2026-12-19T16:50:50+00:00",
     "source_file": "images/counterfit-temperature-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-banana-prediction.30cdff4e1d72db5d.webp": {
-    "original_hash": "1962f0cce26ba3d8a180acaec2972895",
-    "translation_date": "2026-01-16T12:59:11+00:00",
+    "original_hash": "96df03cfec9ee2f1443998396c2d3b2f276f60a504727c1e541120dc475a7f36",
+    "translation_date": "2026-12-19T17:02:04+00:00",
     "source_file": "images/custom-vision-banana-prediction.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp": {
-    "original_hash": "052a80c8a99c7f2a0400338775c8c132",
-    "translation_date": "2026-01-16T12:46:12+00:00",
+    "original_hash": "1319dd3ce0b682a14cd1602ef147c092422b154eadbd45ce2a2dd2b605317d86",
+    "translation_date": "2026-12-19T17:01:24+00:00",
     "source_file": "images/custom-vision-create-object-detector-project.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-create-project.cf46325b92d8b131.webp": {
-    "original_hash": "4471516b6b46ce7920ac178930397ccc",
-    "translation_date": "2026-01-16T12:50:50+00:00",
+    "original_hash": "b719a4e8a35224dd3b507bf117e3e1bc8b102a6e76c01c010f0a9b6adfbe5498",
+    "translation_date": "2026-12-19T17:28:17+00:00",
     "source_file": "images/custom-vision-create-project.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-logo.d3d4e7c8a87ec9da.webp": {
-    "original_hash": "b67626a2dbc98e461f19f42db2de3a5b",
-    "translation_date": "2026-01-16T12:59:45+00:00",
+    "original_hash": "43ad35f20d7352e9f042518ff6f46e805f5b037ea6c25391dbbd0a87fa1a62a4",
+    "translation_date": "2026-12-19T17:25:32+00:00",
     "source_file": "images/custom-vision-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp": {
-    "original_hash": "dd33f3d305ce96a1831bd1726dc9353b",
-    "translation_date": "2026-01-16T12:57:24+00:00",
+    "original_hash": "37e40cf465b5b06c411581e892c63057e77cb11c43682eb0ace5b2947b24ed84",
+    "translation_date": "2026-12-19T16:58:21+00:00",
     "source_file": "images/custom-vision-object-detector-publish-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-prediction-key-endpoint.30c569ffd0338864.webp": {
-    "original_hash": "99d1145bc97ed96e187d6a5590c4332c",
-    "translation_date": "2026-01-16T12:48:06+00:00",
+    "original_hash": "a8e7151b0c8f90d02052b56f06f48734abe07f634223864026aa5b9b07ba93d5",
+    "translation_date": "2026-12-19T17:10:22+00:00",
     "source_file": "images/custom-vision-prediction-key-endpoint.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-publish-button.b7174e1977b0c33b.webp": {
-    "original_hash": "60c4e9f0efc81552bf0ad33db2688757",
-    "translation_date": "2026-01-16T12:46:43+00:00",
+    "original_hash": "d38cc4bd98777804a4bbaadf29f759c278e072689c81679e47d841d4bc878339",
+    "translation_date": "2026-12-19T17:13:46+00:00",
     "source_file": "images/custom-vision-publish-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "custom-vision-stock-prediction.942266ab1bcca341.webp": {
-    "original_hash": "0c70587ccdba9496866b14ffe90cfd7b",
-    "translation_date": "2026-01-16T12:56:09+00:00",
+    "original_hash": "95e1c6f93f29cd520e8e00b3ed74bbcf3e2a2ed56209a246473110ecfb5d1ced",
+    "translation_date": "2026-12-19T16:52:42+00:00",
     "source_file": "images/custom-vision-stock-prediction.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "dimmable-light.9ceffeb195dec1a8.webp": {
-    "original_hash": "d64c8b23c012ebdbcacfb9bc0ac88b78",
-    "translation_date": "2026-01-16T12:56:28+00:00",
+    "original_hash": "1fdfef126cdcbcb8f3cb8f3aea84b8fdd34682f214fb4f1f38b8d89093b33a28",
+    "translation_date": "2026-12-19T16:55:22+00:00",
     "source_file": "images/dimmable-light.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "dmac-adc-buffers.4509aee49145c90b.webp": {
-    "original_hash": "1351cbaad314ff7f81234448cdc5a1c9",
-    "translation_date": "2026-01-16T12:48:14+00:00",
+    "original_hash": "b0c68e4ed0b516679affe28516516047bf4e6e38d0528fc19c641d6508937224",
+    "translation_date": "2026-12-19T16:57:18+00:00",
     "source_file": "images/dmac-adc-buffers.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "dynamic-mic.8babac890a2d80df.webp": {
-    "original_hash": "56710f289e88457d2e977fc9d3806569",
-    "translation_date": "2026-01-16T13:00:02+00:00",
+    "original_hash": "b96b38afb8671af3e78847b49947430ba7bee43c06abb2af8f5577e0f321581d",
+    "translation_date": "2026-12-19T17:13:53+00:00",
     "source_file": "images/dynamic-mic.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "favicon.37b561214b36d454.webp": {
-    "original_hash": "228faa6584f8ba1f7e9a75e3200112e9",
-    "translation_date": "2026-01-16T12:44:44+00:00",
+    "original_hash": "3af52d8dfe0dc4f57dd65f0c4af29e24ff7ca81303d5e2e5fc68e3172e443436",
+    "translation_date": "2026-12-19T16:53:20+00:00",
     "source_file": "images/favicon.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "fetch-decode-execute.2fd6f150f6280392.webp": {
-    "original_hash": "5bf630278697e98b9d322229d98d403c",
-    "translation_date": "2026-01-16T12:39:13+00:00",
+    "original_hash": "70a5715564061347a6f5d9af01a6fb0c4e2d8346e52481c950dd1ce01cd172bb",
+    "translation_date": "2026-12-19T17:12:59+00:00",
     "source_file": "images/fetch-decode-execute.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "fruit-quality-detector-message-flow.adf2a65da8fd8741.webp": {
-    "original_hash": "a7dab1140d82034626bb8de5f186131e",
-    "translation_date": "2026-01-16T12:48:54+00:00",
+    "original_hash": "d6346a3e804370b1c3aa483fa355e488fca52a978800385219c022181666978d",
+    "translation_date": "2026-12-19T16:54:51+00:00",
     "source_file": "images/fruit-quality-detector-message-flow.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gdd-calculation-corn.64a58b7a7afcd0df.webp": {
-    "original_hash": "313f7af564decf12984266f48531ca25",
-    "translation_date": "2026-01-16T12:54:21+00:00",
+    "original_hash": "f8cadb00472425e30420e6758ad98e5baa409bb7708742aad910b7baf21637aa",
+    "translation_date": "2026-12-19T17:21:08+00:00",
     "source_file": "images/gdd-calculation-corn.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gdd-calculation-strawberries.59f57db94b22adb8.webp": {
-    "original_hash": "8bbc10fc92e798cafb77786f7fee2fec",
-    "translation_date": "2026-01-16T12:46:19+00:00",
+    "original_hash": "804dff966d8939234e31a94c938bd51d2014836dbdfaf1db0516474212a9dd93",
+    "translation_date": "2026-12-19T17:07:47+00:00",
     "source_file": "images/gdd-calculation-strawberries.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gdd-calculation.79b3660f9c5757aa.webp": {
-    "original_hash": "bf4227ba3a7cfaae2a832050d904960e",
-    "translation_date": "2026-01-16T12:51:20+00:00",
+    "original_hash": "67ceff7a6901b0b91bcb9679adc80ed27561e2a3879b553d4c80676720fa51f7",
+    "translation_date": "2026-12-19T16:50:33+00:00",
     "source_file": "images/gdd-calculation.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gdd-jupyter-notebook.c5b52cf21094f158.webp": {
-    "original_hash": "85379646b4bef7edbfb10f7f457a3fda",
-    "translation_date": "2026-01-16T12:47:56+00:00",
+    "original_hash": "b8b8bf1009e285783f0fec6883886f4df0d3f92bde6e4877000a08208da64f87",
+    "translation_date": "2026-12-19T17:05:37+00:00",
     "source_file": "images/gdd-jupyter-notebook.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp": {
-    "original_hash": "478511d89755e68ad1b0a8cd6cb72eef",
-    "translation_date": "2026-01-16T12:57:00+00:00",
+    "original_hash": "557ae0caf5e16b01edc9b68652c96072f2a6e0721d09c5217f70c01e44a2e35d",
+    "translation_date": "2026-12-19T17:09:22+00:00",
     "source_file": "images/geofence-crossing-inaccurate-gps.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "geofence-examples.172fbc534665769f.webp": {
-    "original_hash": "e836773107dcaf3aa2dcbf4b072bf1d0",
-    "translation_date": "2026-01-16T12:45:29+00:00",
+    "original_hash": "c0b5d6631c081936e1cac41160faa105e37957979d0cf625c151a9c82e4653c9",
+    "translation_date": "2026-12-19T16:49:24+00:00",
     "source_file": "images/geofence-examples.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gps-satellites.04acf1148fe25fbf.webp": {
-    "original_hash": "af44157de12f3de1e84ea34fc9da6647",
-    "translation_date": "2026-01-16T13:02:11+00:00",
+    "original_hash": "e5a040bde12abcc836daaf55e62757aa3cdd864625d0ae7088965c1f83b81b06",
+    "translation_date": "2026-12-19T17:23:41+00:00",
     "source_file": "images/gps-satellites.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp": {
-    "original_hash": "fe6ecba627bb1ac7c0f7123dcdc89c1c",
-    "translation_date": "2026-01-16T12:40:14+00:00",
+    "original_hash": "35403298253ada646aa6207a13988e7405962b2a357263f3b321981bbfae7970",
+    "translation_date": "2026-12-19T16:56:47+00:00",
     "source_file": "images/gps-telemetry-iot-hub-functions.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gps-telemetry-iot-hub.8115335d51cd2c12.webp": {
-    "original_hash": "594448866b50836b5d5d664571ae8144",
-    "translation_date": "2026-01-16T12:52:34+00:00",
+    "original_hash": "56e566e3b28942bb9b9c5e7d7bf3720a924e21d0bc00efc8a7d7c15fd952193f",
+    "translation_date": "2026-12-19T16:59:13+00:00",
     "source_file": "images/gps-telemetry-iot-hub.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-base-hat-ribbon-cable.501fed202fcf73b1.webp": {
-    "original_hash": "aa2a325edef2b1fbd2d7639853d310fd",
-    "translation_date": "2026-01-16T12:56:19+00:00",
+    "original_hash": "d3657a2bd91f5810325056ed13083df681271e13b78c973c9d1927f3f1075205",
+    "translation_date": "2026-12-19T17:30:34+00:00",
     "source_file": "images/grove-base-hat-ribbon-cable.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-button.a70cfbb809a85636.webp": {
-    "original_hash": "63615c1ec61dcf1763b1c406298bb67c",
-    "translation_date": "2026-01-16T12:56:53+00:00",
+    "original_hash": "38313c409c559133233d3cfe59b75ad99acc064600772fc18ec3296778237948",
+    "translation_date": "2026-12-19T17:04:40+00:00",
     "source_file": "images/grove-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp": {
-    "original_hash": "f1a5ee679e4c05c2b3047ef0d69f85f0",
-    "translation_date": "2026-01-16T12:57:34+00:00",
+    "original_hash": "f89f5a07de8b9e44618f0d68c29e125493de3f219c460434039ffc06f2273655",
+    "translation_date": "2026-12-19T17:17:49+00:00",
     "source_file": "images/grove-capacitive-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-dht11.07f8eafceee17004.webp": {
-    "original_hash": "e66c4f14e29b96bcd1d5a8c86c19288d",
-    "translation_date": "2026-01-16T12:40:34+00:00",
+    "original_hash": "d9e4b52c5c4c7a05c31f20efdaa3a7db0825d65feb9e0ffb9fb3a1f135c72c64",
+    "translation_date": "2026-12-19T17:06:37+00:00",
     "source_file": "images/grove-dht11.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-gps-sensor.247943bf69b03f0d.webp": {
-    "original_hash": "2cdf74787c6cf892a6b1a0f1753f8b24",
-    "translation_date": "2026-01-16T12:49:35+00:00",
+    "original_hash": "3bc5232a7d9522eb061537d3cc4977e922404c3ccac46f746a6c29d4c6185724",
+    "translation_date": "2026-12-19T17:02:43+00:00",
     "source_file": "images/grove-gps-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-led.6c853be93f473cf2.webp": {
-    "original_hash": "ccf9fb22df3755582b81bae02335135b",
-    "translation_date": "2026-01-16T12:57:28+00:00",
+    "original_hash": "a9015b3739bd6cb40cf7de27bb91c150a2e65a35dc98597ab51e9678d2c0c150",
+    "translation_date": "2026-12-19T17:14:23+00:00",
     "source_file": "images/grove-led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-light-sensor.b8127b7c434e632d.webp": {
-    "original_hash": "1e6e9a840b1f0b0dd777593c38d31109",
-    "translation_date": "2026-01-16T12:48:40+00:00",
+    "original_hash": "370c041cc844122ef6ad8a94f339d4f92baad5fed8187a920495013c5eee75d4",
+    "translation_date": "2026-12-19T17:05:50+00:00",
     "source_file": "images/grove-light-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-relay-labelled.293e068f5c3c2a19.webp": {
-    "original_hash": "b75dcabfa78bcfca34b6cce74323e178",
-    "translation_date": "2026-01-16T12:45:51+00:00",
+    "original_hash": "7ef3caff2edc3af11c34c24915fa5d70b2112fcd8c5559d6f420b5c87171bcc0",
+    "translation_date": "2026-12-19T17:12:43+00:00",
     "source_file": "images/grove-relay-labelled.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-relay.d426958ca210fbd0.webp": {
-    "original_hash": "ceed414ceb65226b0e91bf1147d1fa01",
-    "translation_date": "2026-01-16T12:49:12+00:00",
+    "original_hash": "2673a26ba3ba7262b856054ba4eeeb41fceb5535c651ee2f9deb0fd499dbd7fc",
+    "translation_date": "2026-12-19T17:31:27+00:00",
     "source_file": "images/grove-relay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "grove-time-of-flight-sensor.d82ff2165bfded9f.webp": {
-    "original_hash": "dcc2dfd53862a2533a34b9bb7913ae90",
-    "translation_date": "2026-01-16T13:02:38+00:00",
+    "original_hash": "cc9a10cebc1637273721faff12543e3dd2d5fcb2e0ecf4aa567452ee7a876f07",
+    "translation_date": "2026-12-19T17:01:06+00:00",
     "source_file": "images/grove-time-of-flight-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gsm-calculation-example.99f9803b4f29e976.webp": {
-    "original_hash": "0421a50ee61d76fda1380f899c4fd99c",
-    "translation_date": "2026-01-16T13:03:26+00:00",
+    "original_hash": "323f5ec0e0865193c1a11fbec7847d0800d05d948824f03dc258279b0dae0137",
+    "translation_date": "2026-12-19T17:22:55+00:00",
     "source_file": "images/gsm-calculation-example.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "gsm-calculation.6da38c6201eec14e.webp": {
-    "original_hash": "9b2287a653a1fd6ee0480021a98bca3b",
-    "translation_date": "2026-01-16T13:02:33+00:00",
+    "original_hash": "0d308d5c6b2c6e86142e380789995ab4bf4fa23507c8998cde682d0b2d3d85cc",
+    "translation_date": "2026-12-19T17:12:23+00:00",
     "source_file": "images/gsm-calculation.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "i2c.83da845dde02256b.webp": {
-    "original_hash": "198d21e02d4c69b84028bd69172ffa8e",
-    "translation_date": "2026-01-16T12:52:28+00:00",
+    "original_hash": "f630f571d492b7428e11713a614c3741d4ab5ce7eb37a9a07c6c9e8bfddf6f8a",
+    "translation_date": "2026-12-19T16:51:19+00:00",
     "source_file": "images/i2c.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp": {
-    "original_hash": "1b245f1520995579839a00cb93a09242",
-    "translation_date": "2026-01-16T12:59:40+00:00",
+    "original_hash": "96de1d8705f292af8a0af07a7dbf8598baf727d875865a94ffed425ac146ac11",
+    "translation_date": "2026-12-19T17:08:24+00:00",
     "source_file": "images/image-classifier-cashews-tomato.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "image-upload-bananas.0751639f3815e0ec.webp": {
-    "original_hash": "a293096ce03324bb0282c712610f6892",
-    "translation_date": "2026-01-16T12:55:36+00:00",
+    "original_hash": "931053931a6003eef87623c923a863c1147111523cd46df8b86739d07cfa8e3a",
+    "translation_date": "2026-12-19T17:10:54+00:00",
     "source_file": "images/image-upload-bananas.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "image-upload-object-detector.77c7892c3093cb59.webp": {
-    "original_hash": "d66ff14cd73c4acfbb2ce4b15a256850",
-    "translation_date": "2026-01-16T12:40:08+00:00",
+    "original_hash": "ae0c975a444ba6df10ff4ac39d7376c1260dd83793438e8959cb8284fe34fc20",
+    "translation_date": "2026-12-19T17:06:00+00:00",
     "source_file": "images/image-upload-object-detector.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp": {
-    "original_hash": "b55ce16301f8b389703a495e87d30f89",
-    "translation_date": "2026-01-16T13:03:06+00:00",
+    "original_hash": "7f162a7858c5a4dfdfc6e3f29c59e6e6ccc2e76817784ed6bdf018ded3e30a53",
+    "translation_date": "2026-12-19T16:55:05+00:00",
     "source_file": "images/iot-device-and-hacked-device-connecting-encryption.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp": {
-    "original_hash": "4424245692fededc88fa35415899b600",
-    "translation_date": "2026-01-16T12:59:59+00:00",
+    "original_hash": "3aa8023a97b6274c311c100348032a08968ece3496385277863008fdc947db47",
+    "translation_date": "2026-12-19T17:27:58+00:00",
     "source_file": "images/iot-device-and-hacked-device-connecting.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-for-beginners.95958e2ed1900917.webp": {
-    "original_hash": "0ee1737da60391e3b1d48686e1d7c893",
-    "translation_date": "2026-01-16T12:45:46+00:00",
+    "original_hash": "4147cd9f3f87ccf5f28935c46ef365380058f0d5a60a0c78a1956b66c2bbf7aa",
+    "translation_date": "2026-12-19T17:27:32+00:00",
     "source_file": "images/iot-for-beginners.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-hub-cloud-to-device-message.f4f21fea772cc20b.webp": {
-    "original_hash": "d5e70a4a54a0038278c5bdc2b4988f8e",
-    "translation_date": "2026-01-16T13:05:10+00:00",
+    "original_hash": "40ab2a80876c781bb33b779ecea24aa31492d866bcdc2641e086c5a00277dcd6",
+    "translation_date": "2026-12-19T16:51:48+00:00",
     "source_file": "images/iot-hub-cloud-to-device-message.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-hub-device-to-cloud-message.e46e584d87f35fd9.webp": {
-    "original_hash": "f080414808052183955ae04971260ebb",
-    "translation_date": "2026-01-16T13:04:25+00:00",
+    "original_hash": "2a0ac209e39f3b6a62a46288b65ceae208fc6614cd760c093af616922f7a12f9",
+    "translation_date": "2026-12-19T16:52:21+00:00",
     "source_file": "images/iot-hub-device-to-cloud-message.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-hub-device-twins.7055a60fc5e2331c.webp": {
-    "original_hash": "ddaade630edadb655820875bc6a7a398",
-    "translation_date": "2026-01-16T12:40:57+00:00",
+    "original_hash": "3e64ee554ffd7d56fcb9f9f4bb8aefc0ff6b3e53c350159fa7180fb77acda788",
+    "translation_date": "2026-12-19T17:28:30+00:00",
     "source_file": "images/iot-hub-device-twins.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-hub-direct-method-request.86a5026e91f4ca18.webp": {
-    "original_hash": "8940e81543500cb4f065eed262888ba0",
-    "translation_date": "2026-01-16T13:00:14+00:00",
+    "original_hash": "ccc6ae5f167e2c755e1bdc661f513b287d3974126c9edb2c7a8f8dd26fd82511",
+    "translation_date": "2026-12-19T17:15:14+00:00",
     "source_file": "images/iot-hub-direct-method-request.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-messages-to-serverless.0194da1cc0732bb7.webp": {
-    "original_hash": "b845f5d76ec996b99ee19d76c7254e4f",
-    "translation_date": "2026-01-16T12:49:22+00:00",
+    "original_hash": "1caa643a02796a8641199c6bf614f863847d6b829f5379db96001120be2d5cf0",
+    "translation_date": "2026-12-19T17:30:06+00:00",
     "source_file": "images/iot-messages-to-serverless.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-reference-architecture-azure.0b8d2161af924cb1.webp": {
-    "original_hash": "cf394dd153db645ed55d362824b4beff",
-    "translation_date": "2026-01-16T12:51:52+00:00",
+    "original_hash": "3cc73eb09b57eceb1968faea9bb3250e96e0d8873f3a722cb7c3ff4e5414af76",
+    "translation_date": "2026-12-19T17:09:56+00:00",
     "source_file": "images/iot-reference-architecture-azure.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp": {
-    "original_hash": "23d41791f8c62c0f91da0979160cada7",
-    "translation_date": "2026-01-16T12:47:25+00:00",
+    "original_hash": "e61af2385f6bce68a65bff3a86334096c6a0d9bc5753f9b62335646292b15716",
+    "translation_date": "2026-12-19T17:30:54+00:00",
     "source_file": "images/iot-reference-architecture-fruit-quality.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-reference-architecture.2278b98b55c6d4e8.webp": {
-    "original_hash": "a06f575f400e2323f68d231b4867cee4",
-    "translation_date": "2026-01-16T12:55:42+00:00",
+    "original_hash": "75ba80449c15eed08ae3ee952e4c58a59bf6d55a1205bb566d5d52362bc92e49",
+    "translation_date": "2026-12-19T16:55:17+00:00",
     "source_file": "images/iot-reference-architecture.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-service-allowed-denied-connection.818b0063ac213fb8.webp": {
-    "original_hash": "e39609b2a6e0a6f3a09f869f30654e4c",
-    "translation_date": "2026-01-16T13:00:08+00:00",
+    "original_hash": "9a0a9410a7236c4b159b8fa336395ef0b7df49176297c01643b1343bd41383fe",
+    "translation_date": "2026-12-19T17:04:50+00:00",
     "source_file": "images/iot-service-allowed-denied-connection.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "iot-service-connectivity.7e873847921a5d6f.webp": {
-    "original_hash": "b69786f576a7862abc86d0d03a68ebb7",
-    "translation_date": "2026-01-16T12:50:35+00:00",
+    "original_hash": "8f9287b180b4d62c0375a919bab13b072e9202fcf0a000b0e59534791c6712f6",
+    "translation_date": "2026-12-19T16:47:33+00:00",
     "source_file": "images/iot-service-connectivity.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "latitude-equator.feccc3214b7d9fb1.webp": {
-    "original_hash": "56a4f9ad1e573c57538578c32f9d86da",
-    "translation_date": "2026-01-16T12:48:55+00:00",
+    "original_hash": "14595729c8bb7ad838912d11ba5c26468d274446f09a5857caba84a6ea2c352b",
+    "translation_date": "2026-12-19T16:47:03+00:00",
     "source_file": "images/latitude-equator.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "latitude-lines.11d8d91dfb2014a5.webp": {
-    "original_hash": "a0c885ec44be899480f5e591ff23f911",
-    "translation_date": "2026-01-16T12:43:45+00:00",
+    "original_hash": "94b10d49840936c97addc060d61cb927e0af29aa04d9e3dbfaa178db2a85e37e",
+    "translation_date": "2026-12-19T16:46:14+00:00",
     "source_file": "images/latitude-lines.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "led-digital-control.13b9be14077ea49f.webp": {
-    "original_hash": "48875cd4b26e07780599d8a068c0bf83",
-    "translation_date": "2026-01-16T12:54:48+00:00",
+    "original_hash": "46dbe076dd2d58d8aabb114ca38c8901a83ba34ca27ac32c0d33206f54b656b8",
+    "translation_date": "2026-12-19T17:21:33+00:00",
     "source_file": "images/led-digital-control.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "led.ec6d94f66676a174.webp": {
-    "original_hash": "8dd1438a3970c2bd893f35af372b1a60",
-    "translation_date": "2026-01-16T12:58:51+00:00",
+    "original_hash": "6c41660e9cafe0a2dc7b790960325561ecf72e2d466676987b2c1cad0a596b28",
+    "translation_date": "2026-12-19T17:26:59+00:00",
     "source_file": "images/led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-1.2606670fa61ee904.webp": {
-    "original_hash": "84859c69fb3a2f18ffbe095a2102d7f6",
-    "translation_date": "2026-01-16T13:22:31+00:00",
+    "original_hash": "c22acc0f8fd32f9b0550565a5145c53a24853da741db3b8a8c5bb7c8241c2611",
+    "translation_date": "2026-12-19T16:23:38+00:00",
     "source_file": "sketchnotes/lesson-1.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-10.829c86b80b9403bb.webp": {
-    "original_hash": "d01fb71820808d72515cf0b7d68bab41",
-    "translation_date": "2026-01-16T13:22:38+00:00",
+    "original_hash": "5a65d96056289fb90de309944ddfff427516f887360759a5b69a6d6a339658da",
+    "translation_date": "2026-12-19T16:43:21+00:00",
     "source_file": "sketchnotes/lesson-10.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-11.9fddbac4b664c6d5.webp": {
-    "original_hash": "b1f802eab377a9252f62e9309f8e592a",
-    "translation_date": "2026-01-16T13:22:59+00:00",
+    "original_hash": "09b471569b716493b79a0ce8fadd02b0a09020a60df5af534a60f9578d0127a6",
+    "translation_date": "2026-12-19T16:17:09+00:00",
     "source_file": "sketchnotes/lesson-11.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-12.ca7f53039712a3ec.webp": {
-    "original_hash": "967e8e3853bc164050b097ea16490057",
-    "translation_date": "2026-01-16T13:13:02+00:00",
+    "original_hash": "f865f981eb3660d0937ad3ab7053f5171eb3be6dda8fa1ef3e3a945fee450e0d",
+    "translation_date": "2026-12-19T16:24:57+00:00",
     "source_file": "sketchnotes/lesson-12.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-13.a259db1485021be7.webp": {
-    "original_hash": "49048659f9a44917256f7b4b7f864f62",
-    "translation_date": "2026-01-16T13:12:08+00:00",
+    "original_hash": "e297d4e9b72b504942970b290d8cb71dfea677bf972c074a5a8b45f281bf0797",
+    "translation_date": "2026-12-19T16:38:36+00:00",
     "source_file": "sketchnotes/lesson-13.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-14.63980c5150ae3c15.webp": {
-    "original_hash": "b6ce8e2bb49d1616057ee45f2e37fe8f",
-    "translation_date": "2026-01-16T13:19:09+00:00",
+    "original_hash": "d43c64be4ff1b4746be90d6b784ee05a8a72b16ca3f3e148a35ebdd8368f2b72",
+    "translation_date": "2026-12-19T16:18:02+00:00",
     "source_file": "sketchnotes/lesson-14.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-15.843d21afdc6fb2bb.webp": {
-    "original_hash": "c44ff172164fdfbafabf0c806f5e8593",
-    "translation_date": "2026-01-16T13:05:39+00:00",
+    "original_hash": "1bca8760c3fa723f31e79893249896dbffcd0597b04ec7fc679bf7a050293552",
+    "translation_date": "2026-12-19T16:17:49+00:00",
     "source_file": "sketchnotes/lesson-15.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-16.215daf18b00631fb.webp": {
-    "original_hash": "0bd07a79a71954ad4f5b585972d4deb9",
-    "translation_date": "2026-01-16T13:13:15+00:00",
+    "original_hash": "79dafb47cdf5718e1c3a6affd5e945fcb6cca06f382decae7c646efa18b4186a",
+    "translation_date": "2026-12-19T16:42:51+00:00",
     "source_file": "sketchnotes/lesson-16.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-17.bc333c3c35ba8e42.webp": {
-    "original_hash": "5f7d869576300be85ed519ef16ff6a39",
-    "translation_date": "2026-01-16T13:12:40+00:00",
+    "original_hash": "b5faae21a1df4599772d0a84268cd0056e96e71a05b039f7de5faf3b52ed94fa",
+    "translation_date": "2026-12-19T16:39:10+00:00",
     "source_file": "sketchnotes/lesson-17.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-18.92c32ed1d354caa5.webp": {
-    "original_hash": "89d2f47ae6201d70aec617d32cd09f53",
-    "translation_date": "2026-01-16T13:22:53+00:00",
+    "original_hash": "4d2962941e5e850a2f6a87e6178def1677422047d29f9cb89c01675322301bdb",
+    "translation_date": "2026-12-19T16:16:55+00:00",
     "source_file": "sketchnotes/lesson-18.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-19.cf6973cecadf080c.webp": {
-    "original_hash": "7e8769bcee6aeb9ebbb9c1752847f908",
-    "translation_date": "2026-01-16T13:09:08+00:00",
+    "original_hash": "ce509e8fece4d6af9bf4b1763112e49708d9a5f2b3d5c98e3e402554f2a86498",
+    "translation_date": "2026-12-19T16:45:53+00:00",
     "source_file": "sketchnotes/lesson-19.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-2.324b0580d620c25e.webp": {
-    "original_hash": "ec89ab3c7a4154d500a4249e4b611ce3",
-    "translation_date": "2026-01-16T13:18:57+00:00",
+    "original_hash": "eeeb95938a56e10ab833b7fef84c2522a48cfe0ddd331b1969019dec75885f1a",
+    "translation_date": "2026-12-19T16:45:33+00:00",
     "source_file": "sketchnotes/lesson-2.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-20.0211df9551a8abb3.webp": {
-    "original_hash": "6955631846f6c3a04436440cbe55ec9e",
-    "translation_date": "2026-01-16T13:05:31+00:00",
+    "original_hash": "0c9c7319e56c841425c8b619104278bf5a8b1503bdc73869efee34772306e708",
+    "translation_date": "2026-12-19T16:39:40+00:00",
     "source_file": "sketchnotes/lesson-20.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-21.e34de51354d6606f.webp": {
-    "original_hash": "918fab6c83b650cf67a39f5a9e740609",
-    "translation_date": "2026-01-16T13:12:16+00:00",
+    "original_hash": "56003db95b25198ff58a73fafd795532d9921be42afac70538773ff07eb83ef4",
+    "translation_date": "2026-12-19T16:24:36+00:00",
     "source_file": "sketchnotes/lesson-21.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-22.6148ea28500d9e00.webp": {
-    "original_hash": "744a23c671043c5538445857370ea60e",
-    "translation_date": "2026-01-16T13:12:26+00:00",
+    "original_hash": "8181676b4ac6574757bb1c79aba27c0a72bb1d7fc552f071d67e047204e9dcb1",
+    "translation_date": "2026-12-19T16:25:34+00:00",
     "source_file": "sketchnotes/lesson-22.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-23.f38483e1d4df4828.webp": {
-    "original_hash": "cef842f7b80b336838233fcf1be1029c",
-    "translation_date": "2026-01-16T13:19:29+00:00",
+    "original_hash": "3dd3c76dad0948a5721b4e67e83d99d26841a4e7bc8da862c39fb24d8a8c3aa5",
+    "translation_date": "2026-12-19T16:17:34+00:00",
     "source_file": "sketchnotes/lesson-23.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-24.4246968ed058510a.webp": {
-    "original_hash": "08ff9d2f7cd0d595eb30e96375add9f3",
-    "translation_date": "2026-01-16T13:12:52+00:00",
+    "original_hash": "677569631553ea96a2a6cfe43cba35a0060338f8b5afcb7d0f6a9a1474866d8d",
+    "translation_date": "2026-12-19T16:24:17+00:00",
     "source_file": "sketchnotes/lesson-24.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-3.cc3b7b4cd646de59.webp": {
-    "original_hash": "4ef30b3fb0ed4914bfc4753db2e99a7b",
-    "translation_date": "2026-01-16T13:08:56+00:00",
+    "original_hash": "3b8b5a36bff29b2c946bcff08a5d48daae5d3d80fcd9aed74335fe2e7c04ad18",
+    "translation_date": "2026-12-19T16:31:53+00:00",
     "source_file": "sketchnotes/lesson-3.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-4.7344e074ea68fa54.webp": {
-    "original_hash": "8fec62a3c5722c6c9adeb713c30d685c",
-    "translation_date": "2026-01-16T13:16:00+00:00",
+    "original_hash": "bba448b7e003ca75d6b07d3701a27ac83d0e386f421ed23c7d08723fa80098b6",
+    "translation_date": "2026-12-19T16:38:07+00:00",
     "source_file": "sketchnotes/lesson-4.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-5.42b234299279d263.webp": {
-    "original_hash": "691cf783fe7ef6b40bf300481e7326d2",
-    "translation_date": "2026-01-16T13:05:45+00:00",
+    "original_hash": "4975b929f25907e5babebae33940bd073224654a3d4e9daa1a536e65332e7545",
+    "translation_date": "2026-12-19T16:39:24+00:00",
     "source_file": "sketchnotes/lesson-5.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-6.3e493b60eee85adc.webp": {
-    "original_hash": "94d827c7b07c857cf86360f7a42734e0",
-    "translation_date": "2026-01-16T13:19:03+00:00",
+    "original_hash": "94e77718bad8c98f1a0eaf9b6f8739faf6390dd514c25ef339e4b0b6f2e2285f",
+    "translation_date": "2026-12-19T16:25:12+00:00",
     "source_file": "sketchnotes/lesson-6.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-7.30b5f577d3cb8e03.webp": {
-    "original_hash": "65e26ac18d8f2455e8c5241431133288",
-    "translation_date": "2026-01-16T13:05:20+00:00",
+    "original_hash": "079b2fd360a1cd24b6d615033c3e919a1212dd97b29f54a585dea1058415239e",
+    "translation_date": "2026-12-19T16:43:07+00:00",
     "source_file": "sketchnotes/lesson-7.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-8.3f21f3c11159e6a0.webp": {
-    "original_hash": "43f49f9a260610f3e5493dfdc6dc0d7f",
-    "translation_date": "2026-01-16T13:13:08+00:00",
+    "original_hash": "f2816c589260a8ac84e885876d0a7857cd972de4bbb79d4400cf807044d2dea7",
+    "translation_date": "2026-12-19T16:23:55+00:00",
     "source_file": "sketchnotes/lesson-8.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lesson-9.dfe99c8e891f48e1.webp": {
-    "original_hash": "7d6641c90a95897e05e60033cf61367f",
-    "translation_date": "2026-01-16T13:19:17+00:00",
+    "original_hash": "d70a430301fec3e5afd64618df96143d6cc591f9580260da4e073b082e8b1904",
+    "translation_date": "2026-12-19T16:38:21+00:00",
     "source_file": "sketchnotes/lesson-9.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "light-switch.760317ad6ab8bd6d.webp": {
-    "original_hash": "41d49f69f3e43729085745abb67167b8",
-    "translation_date": "2026-01-16T12:39:18+00:00",
+    "original_hash": "1a601fca1edb51abf1825539baecf7233ecd465f16e5711b481e5bd10cbc2cb1",
+    "translation_date": "2026-12-19T17:11:59+00:00",
     "source_file": "images/light-switch.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "lines-of-longitude-and-latitude.032aca9d3e402c4e.webp": {
-    "original_hash": "f8604251b9319c765df2a2046e4d5f93",
-    "translation_date": "2026-01-16T12:59:30+00:00",
+    "original_hash": "fac750f6431adfffa2e6cae5db978b5b841b5ee5fb761cc4e33b85400b23e85c",
+    "translation_date": "2026-12-19T17:25:27+00:00",
     "source_file": "images/lines-of-longitude-and-latitude.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "longitude-meridians.ab4ef1c91c064586.webp": {
-    "original_hash": "dc8d5df51066d4009ed1696d40ae016d",
-    "translation_date": "2026-01-16T12:47:10+00:00",
+    "original_hash": "503720bd701cf3b12b6efac480f9080e814af26bc39fb53409e8572d8f8b6d1b",
+    "translation_date": "2026-12-19T16:51:25+00:00",
     "source_file": "images/longitude-meridians.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "longitude-prime-meridian.33b01b41ce615f9d.webp": {
-    "original_hash": "470be2d3dacf49b2a2a6ce93ac32169a",
-    "translation_date": "2026-01-16T13:02:35+00:00",
+    "original_hash": "46576f28fd184a45fc60ee55427db76f7525f8276a60be1d9336dc9ad3bd2686",
+    "translation_date": "2026-12-19T17:15:42+00:00",
     "source_file": "images/longitude-prime-meridian.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "luis-intent-examples.25716580b2d2723c.webp": {
-    "original_hash": "10c4351eab0a8d50545a8ae5dab7e893",
-    "translation_date": "2026-01-16T12:53:02+00:00",
+    "original_hash": "f8e8338c2955fb24c2fbc74b0a656c8026a606e30860d45ddb37c14546eda20e",
+    "translation_date": "2026-12-19T17:31:09+00:00",
     "source_file": "images/luis-intent-examples.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "luis-logo.5cb4f3e88c020ee6.webp": {
-    "original_hash": "501332df88cd55536be18754a26caffd",
-    "translation_date": "2026-01-16T12:51:43+00:00",
+    "original_hash": "1c453f7a7813dd9f013154c1e95d04d2a09173e0cd855f4e54268e7333e3e0cb",
+    "translation_date": "2026-12-19T17:22:25+00:00",
     "source_file": "images/luis-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "map-image.8fb2c53eb23ef39c.webp": {
-    "original_hash": "77c5609ccd32add2358d07375e1fb4ae",
-    "translation_date": "2026-01-16T13:02:30+00:00",
+    "original_hash": "eab73e8448879822545721383a08312261b9d8154b74b6eb9ddd5f0001bd926d",
+    "translation_date": "2026-12-19T16:58:51+00:00",
     "source_file": "images/map-image.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "map-path.896832e72dc696ff.webp": {
-    "original_hash": "208641a804743048d5172bdcb674c6ce",
-    "translation_date": "2026-01-16T13:04:49+00:00",
+    "original_hash": "d7e0da57a61c15f1a034389d5296686749f00bf90b9d7df10313c2234c9a7c48",
+    "translation_date": "2026-12-19T17:22:15+00:00",
     "source_file": "images/map-path.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "mems-microphone.80574019e1f5e4d9.webp": {
-    "original_hash": "9fcdab93cb1a5f075fd7a7b87ee53ebd",
-    "translation_date": "2026-01-16T12:51:23+00:00",
+    "original_hash": "9eb02a0624fc177d34ac83bf964461ca525283b8922cbdfd5ca198eab17a227a",
+    "translation_date": "2026-12-19T17:04:27+00:00",
     "source_file": "images/mems-microphone.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "microsoft-gps-location-world.a321d481b010f6ad.webp": {
-    "original_hash": "deb0e7f79cc481afac238c73149d2f22",
-    "translation_date": "2026-01-16T12:44:36+00:00",
+    "original_hash": "ce30e669873baace5b877c308b3c91592bbbbd80a385329a83e62fce0dff7ebd",
+    "translation_date": "2026-12-19T17:20:41+00:00",
     "source_file": "images/microsoft-gps-location-world.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "microsoft-gps-location.9eb77a13b22b7e70.webp": {
-    "original_hash": "657b30303221896c044fd9e1b9477c95",
-    "translation_date": "2026-01-16T12:49:57+00:00",
+    "original_hash": "1b1bf0abcbca758f19dd33b4f61a8b00647540f061463f07e2b22fe34fe90014",
+    "translation_date": "2026-12-19T16:55:52+00:00",
     "source_file": "images/microsoft-gps-location.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "mobile-controlled-thermostat.4a994010473d8d6a.webp": {
-    "original_hash": "e5d3e7697b231ed03c0c9fcb05a79862",
-    "translation_date": "2026-01-16T13:04:58+00:00",
+    "original_hash": "8c8b942fdb6302a61c1f4f69256929408aa58bc52c13d73c03beb9288b4ff821",
+    "translation_date": "2026-12-19T17:26:40+00:00",
     "source_file": "images/mobile-controlled-thermostat.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "mqtt.cbf7f21d9adc3e17.webp": {
-    "original_hash": "2622674075f6379bb851806552374257",
-    "translation_date": "2026-01-16T13:03:30+00:00",
+    "original_hash": "5a916f313f549fa870423f60eeca41f23c69d0e2e92091e155df3f44f340e32f",
+    "translation_date": "2026-12-19T17:08:34+00:00",
     "source_file": "images/mqtt.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "noqsl-database.62d24ccf5b73f60d.webp": {
-    "original_hash": "64109b6306a3c464b6e2b8bfb6a45665",
-    "translation_date": "2026-01-16T12:52:17+00:00",
+    "original_hash": "1a879676d2423d455cadd01605db5fde0a7b15fdd2e68f33f89e34d6729b7e5e",
+    "translation_date": "2026-12-19T16:49:58+00:00",
     "source_file": "images/noqsl-database.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "object-detector-cashews-tomato.1af7c26686b4db0e.webp": {
-    "original_hash": "3cb4f511cff4896b333181b8c0d19aa1",
-    "translation_date": "2026-01-16T12:59:22+00:00",
+    "original_hash": "00f0d4f4e3761465025ae652d3cf13ba7ca88783aa322e975b9ca6076a34d8ac",
+    "translation_date": "2026-12-19T17:18:12+00:00",
     "source_file": "images/object-detector-cashews-tomato.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "object-detector-detected-tomato-paste.52656fe87af4c37b.webp": {
-    "original_hash": "5957b9bcae573e01c045354fc978f5e8",
-    "translation_date": "2026-01-16T12:51:09+00:00",
+    "original_hash": "74caa67484ad2e8ddf863d79b711001a401f1c9f8f105d24b7b0aa461fe83a1f",
+    "translation_date": "2026-12-19T17:09:00+00:00",
     "source_file": "images/object-detector-detected-tomato-paste.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp": {
-    "original_hash": "453f6250e67659d363e7933e3999cd64",
-    "translation_date": "2026-01-16T12:52:10+00:00",
+    "original_hash": "1bce02064fbf9ab71a622c2ae1edbe7cd3ff0fc927bf7aca52c76b00985e68de",
+    "translation_date": "2026-12-19T17:29:45+00:00",
     "source_file": "images/object-detector-tag-tomato-paste.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "optical-tomato-sorting.61aa134bdda4e5b1.webp": {
-    "original_hash": "ded722d4e89f50699032f038b439866d",
-    "translation_date": "2026-01-16T12:39:24+00:00",
+    "original_hash": "529fc7800495aea0a7d801d341734d8a3d33788ebac1a1aadeb49c9498b45191",
+    "translation_date": "2026-12-19T16:51:37+00:00",
     "source_file": "images/optical-tomato-sorting.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "overlap-object-detection.d431e03cae75072a.webp": {
-    "original_hash": "9948ca331a7cbbf2ac9d7bb692603b20",
-    "translation_date": "2026-01-16T12:55:52+00:00",
+    "original_hash": "bd8ed797073076d3417ca01d77c8db17d5b405b129f68b8851b53c8372856771",
+    "translation_date": "2026-12-19T17:23:37+00:00",
     "source_file": "images/overlap-object-detection.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-button.c7a1a4f55943341c.webp": {
-    "original_hash": "94a08cd32cf5d198961e75bfb4ccd2d1",
-    "translation_date": "2026-01-16T12:51:40+00:00",
+    "original_hash": "42c2fde25881162ce5ee4daece5a3bd2bf2ce9350b64f36bb6c2d9c94dd817de",
+    "translation_date": "2026-12-19T17:23:09+00:00",
     "source_file": "images/pi-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-camera-module.4278753c31bd6e75.webp": {
-    "original_hash": "296dbc7764a334c9eea6e07d2bdf5228",
-    "translation_date": "2026-01-16T12:54:46+00:00",
+    "original_hash": "72b4f4a891b516bb76525fe28b6652b07b90929f9af95cebf62714b40fdb1ac4",
+    "translation_date": "2026-12-19T16:48:08+00:00",
     "source_file": "images/pi-camera-module.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-camera-ribbon-cable.0bf82acd251611c2.webp": {
-    "original_hash": "3ac274f1a38658e40c3c392746941cbd",
-    "translation_date": "2026-01-16T12:53:15+00:00",
+    "original_hash": "677538ec5f69154ea419ee28b6056118bdfd6c549beffef4041419d74edbd64d",
+    "translation_date": "2026-12-19T17:04:18+00:00",
     "source_file": "images/pi-camera-ribbon-cable.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-camera-socket-ribbon-cable.a18309920b118009.webp": {
-    "original_hash": "b34d7c3590218945fe8ac3cae8e30a50",
-    "translation_date": "2026-01-16T12:44:51+00:00",
+    "original_hash": "d424c17723378efa6456f9214cdf074a4aa8790a9c00852f21fcb0357641ab14",
+    "translation_date": "2026-12-19T17:14:35+00:00",
     "source_file": "images/pi-camera-socket-ribbon-cable.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-camera-upside-down.5376961ba3145988.webp": {
-    "original_hash": "b242672b0a16425dc0c42e3458102e8c",
-    "translation_date": "2026-01-16T13:02:51+00:00",
+    "original_hash": "8a5d2d961d386eefbb49985833b1df8fab601b9f95a7c7b94a088f6502eecfbe",
+    "translation_date": "2026-12-19T17:06:25+00:00",
     "source_file": "images/pi-camera-upside-down.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-gps-sensor.1f99ee2b2f652891.webp": {
-    "original_hash": "8096ac9ce04e5268b552024983283a21",
-    "translation_date": "2026-01-16T12:51:28+00:00",
+    "original_hash": "e3001695bda0bada539185be7fee87d6f8ebd7a26690ce7ee62660d39f5d6c49",
+    "translation_date": "2026-12-19T17:00:55+00:00",
     "source_file": "images/pi-gps-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-hardware-kit.26dbadaedb7dd44c.webp": {
-    "original_hash": "ff01874bf7ab355748ac69e0d18cc3a8",
-    "translation_date": "2026-01-16T12:43:28+00:00",
+    "original_hash": "f7e770917ba95559e422455caf3680a4390cb1100ff9e9eea677c62e3a07fc24",
+    "translation_date": "2026-12-19T16:52:59+00:00",
     "source_file": "images/pi-hardware-kit.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-led.97f1d474981dc35d.webp": {
-    "original_hash": "8c9c44daca0bb84fff271932128548e7",
-    "translation_date": "2026-01-16T12:54:24+00:00",
+    "original_hash": "f14151ecd2c323beee0b1369380209a35b8be839f113ad34570df685a79ca055",
+    "translation_date": "2026-12-19T17:21:50+00:00",
     "source_file": "images/pi-led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-light-sensor.66cc1e31fa48cd7d.webp": {
-    "original_hash": "24c2a1d065061a13b890b6808abf158f",
-    "translation_date": "2026-01-16T12:52:31+00:00",
+    "original_hash": "9f334fdfe26fafbd76e04d16ea8c06b46305202084fb1a6bc64f8f1d7d0fb4d1",
+    "translation_date": "2026-12-19T16:52:02+00:00",
     "source_file": "images/pi-light-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp": {
-    "original_hash": "dc129413981ef906b6edd50f837a9e01",
-    "translation_date": "2026-01-16T12:46:49+00:00",
+    "original_hash": "d8f6647e289e8270911bf943c44106a90080a12b3234c2a02263d2fcb97523f9",
+    "translation_date": "2026-12-19T17:24:56+00:00",
     "source_file": "images/pi-relay-and-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-respeaker-hat.f00fabe7dd039a93.webp": {
-    "original_hash": "831331e5010f14df7262034ca67a316d",
-    "translation_date": "2026-01-16T12:45:02+00:00",
+    "original_hash": "8b406d6f56db84c20447e8dc12b1e98222e4abb66bdd11b7e74fb841999196e5",
+    "translation_date": "2026-12-19T17:28:44+00:00",
     "source_file": "images/pi-respeaker-hat.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-soil-moisture-sensor.fdd7eb2393792cf6.webp": {
-    "original_hash": "c50b9b78b749af1958d574aa38253e66",
-    "translation_date": "2026-01-16T12:55:48+00:00",
+    "original_hash": "796dcad0d1e70ca73d891bd4f5e98d1e681d84350a6e5be4ff0fe142150f9bde",
+    "translation_date": "2026-12-19T17:12:15+00:00",
     "source_file": "images/pi-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-temperature-sensor.3ff82fff672c8e56.webp": {
-    "original_hash": "feb99d03e3c82faf6a583cafea990fba",
-    "translation_date": "2026-01-16T12:58:54+00:00",
+    "original_hash": "f6b2bc0f359ffb1ec12b75b474bc20a2f1fba4faa0c5538c536976f3bbbce199",
+    "translation_date": "2026-12-19T17:30:42+00:00",
     "source_file": "images/pi-temperature-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp": {
-    "original_hash": "ddc354c7922b02d7be67a7bbca792ad8",
-    "translation_date": "2026-01-16T12:57:55+00:00",
+    "original_hash": "4c7e182a86a64c597062a8fa6c38647c630949041f55497b9467fe511c2d4a22",
+    "translation_date": "2026-12-19T16:53:15+00:00",
     "source_file": "images/pi-time-of-flight-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "plant-growth-temp-graph copy.65baa28afd9b7f5f.webp": {
-    "original_hash": "af7d47772297c3a84f2c2f4c519a98ee",
-    "translation_date": "2026-01-16T12:43:31+00:00",
+    "original_hash": "c28979231acbd16518d16a596644f888c093c2c97b31584b4b9a8fa247269ddf",
+    "translation_date": "2026-12-19T16:54:25+00:00",
     "source_file": "images/plant-growth-temp-graph copy.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "plant-growth-temp-graph.c6d69c9478e6ca83.webp": {
-    "original_hash": "af7d47772297c3a84f2c2f4c519a98ee",
-    "translation_date": "2026-01-16T13:00:28+00:00",
+    "original_hash": "c28979231acbd16518d16a596644f888c093c2c97b31584b4b9a8fa247269ddf",
+    "translation_date": "2026-12-19T17:26:09+00:00",
     "source_file": "images/plant-growth-temp-graph.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "polygon-points.302193da381cb415.webp": {
-    "original_hash": "01b6fa2d97b4fecb638b5162873f5ea9",
-    "translation_date": "2026-01-16T12:50:25+00:00",
+    "original_hash": "3594c81e92f5dccda9b044b2b9f72ec5239370a24678321799ad32e5041f54f1",
+    "translation_date": "2026-12-19T16:50:23+00:00",
     "source_file": "images/polygon-points.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "potentiometer.35a348b9ce22f6ec.webp": {
-    "original_hash": "1fb25de33028ef905bf4cce330a9e6df",
-    "translation_date": "2026-01-16T13:04:03+00:00",
+    "original_hash": "24e65f306af38595281c2396be7c6be9cf136c99cf1011667445c10fa8144eec",
+    "translation_date": "2026-12-19T16:46:20+00:00",
     "source_file": "images/potentiometer.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "proximity-sensor.f5cd752c77fb62fe.webp": {
-    "original_hash": "46a4e21d2d633afa6120896b66b1b1f3",
-    "translation_date": "2026-01-16T13:03:46+00:00",
+    "original_hash": "0c18ad03d1b40c36aca2fe7d72385b26a5705458595675d24850b9ed0f8b4995",
+    "translation_date": "2026-12-19T16:50:03+00:00",
     "source_file": "images/proximity-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pub-sub.7c7ed43fe9fd15d4.webp": {
-    "original_hash": "e5ec0def10a72676eb757b830b8ae56e",
-    "translation_date": "2026-01-16T12:57:39+00:00",
+    "original_hash": "f3e9b28b4a524f219c99d82ae1275f81a48cacc4cc0888d8848a14187934374d",
+    "translation_date": "2026-12-19T17:23:21+00:00",
     "source_file": "images/pub-sub.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pump-wired-to-relay.66c5cfc0d8918990.webp": {
-    "original_hash": "84a8c5f06d634c142ee4764b91ec4f59",
-    "translation_date": "2026-01-16T13:03:34+00:00",
+    "original_hash": "8297eaf21d3cd755757575aee2dcdd2f769568fdd921046e97e485737caec050",
+    "translation_date": "2026-12-19T17:07:39+00:00",
     "source_file": "images/pump-wired-to-relay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pwm-motor-150rpm.83347ac04ca38482.webp": {
-    "original_hash": "f829c583c9b05918631c9afec52dfad9",
-    "translation_date": "2026-01-16T12:50:14+00:00",
+    "original_hash": "1d1024893f00bfb5bd96b70674141d57cc70ded036826bdf1e7e9b799cad4b19",
+    "translation_date": "2026-12-19T17:29:13+00:00",
     "source_file": "images/pwm-motor-150rpm.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "pwm-motor-75rpm.a5e4c939934b6e14.webp": {
-    "original_hash": "27174930eae0dd1d408ca7474099ebed",
-    "translation_date": "2026-01-16T12:57:04+00:00",
+    "original_hash": "8f72d904397228f1cab6cea21b593882f7b7803d7bfd7eb2065d00ba7ee9843a",
+    "translation_date": "2026-12-19T17:23:55+00:00",
     "source_file": "images/pwm-motor-75rpm.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "ram-comparison.6beb73541b42ac6f.webp": {
-    "original_hash": "178bedf746f370deb9b3600fe15afeb1",
-    "translation_date": "2026-01-16T12:50:19+00:00",
+    "original_hash": "0ae12be6b72e085d22e0a2f6ab769bd20e93585f41233c7549130a9cf1cb6964",
+    "translation_date": "2026-12-19T16:59:03+00:00",
     "source_file": "images/ram-comparison.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "raspberry-pi-4.fd4590d308c3d456.webp": {
-    "original_hash": "a6546a4c48ae28af3154546daeec43b2",
-    "translation_date": "2026-01-16T12:39:16+00:00",
+    "original_hash": "0929caee6e26c4968d7ff03c13d1e5af40e713f38361936f916137ab906b041c",
+    "translation_date": "2026-12-19T17:16:20+00:00",
     "source_file": "images/raspberry-pi-4.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "raspberry-pi-imager.24aedeab9e233d84.webp": {
-    "original_hash": "d60a21f44e34a41ca0b925837b7822d2",
-    "translation_date": "2026-01-16T12:54:41+00:00",
+    "original_hash": "2607c8278e9180ff14deb164f476cbdabb246a996ff64063d827566b30644f2a",
+    "translation_date": "2026-12-19T17:08:09+00:00",
     "source_file": "images/raspberry-pi-imager.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "raspberry-pi-logo.4efaa16605cee054.webp": {
-    "original_hash": "6dc3ec9908411f01f40bdb144eb0352d",
-    "translation_date": "2026-01-16T12:59:26+00:00",
+    "original_hash": "366865ef02d04c9f3e55112c8f0e2af9c4c45a82c591c68368bf9939d58d975e",
+    "translation_date": "2026-12-19T16:58:01+00:00",
     "source_file": "images/raspberry-pi-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "raspberry-pi-zero.f7a4133e1e7d54bb.webp": {
-    "original_hash": "a65b4f80e337bb75907ba9668d0ec4ec",
-    "translation_date": "2026-01-16T12:53:47+00:00",
+    "original_hash": "6024998cda0b66ae662ec3feac02f306a7cc52c2d5b98cc76fcfd6dee7822b4e",
+    "translation_date": "2026-12-19T17:33:12+00:00",
     "source_file": "images/raspberry-pi-zero.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "relay-off.c34a178a2960fecd.webp": {
-    "original_hash": "695bf246ae769e65b44448d48b762bd1",
-    "translation_date": "2026-01-16T12:40:00+00:00",
+    "original_hash": "73fcb54249953d60ecb1249f68204f2cea4b60359e29151d43461a985265eb78",
+    "translation_date": "2026-12-19T16:57:52+00:00",
     "source_file": "images/relay-off.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "relay-on.4db16a0fd6b66926.webp": {
-    "original_hash": "9845f9c1489a850aa549e224cbe72d2a",
-    "translation_date": "2026-01-16T12:43:42+00:00",
+    "original_hash": "dc14cacf7f11fea783daa9f46e8a33da5eecf8bcff740e5488135ab9676af45e",
+    "translation_date": "2026-12-19T16:46:40+00:00",
     "source_file": "images/relay-on.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "resistive-soil-moisture-sensor.728a138a3d109e06.webp": {
-    "original_hash": "10868a092da0bc909f5cc4639401c811",
-    "translation_date": "2026-01-16T12:57:09+00:00",
+    "original_hash": "dc8b21fcb9a029bed416f5ee009a46fc30de21114c548700afa0710748b43918",
+    "translation_date": "2026-12-19T17:17:38+00:00",
     "source_file": "images/resistive-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "respeaker-35mm-speaker.ad79ef4f128c7751.webp": {
-    "original_hash": "8df5ce34dedc6d09c1b32061af983e1a",
-    "translation_date": "2026-01-16T12:59:01+00:00",
+    "original_hash": "f7ab97502735cd141135c5a8a3a0a0a96c9923f557338ef07285121aa3c1f1ef",
+    "translation_date": "2026-12-19T16:54:12+00:00",
     "source_file": "images/respeaker-35mm-speaker.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "respeaker-jst-speaker.a441d177809df945.webp": {
-    "original_hash": "c4dff6a9a83d65415477d8b77818c184",
-    "translation_date": "2026-01-16T12:53:42+00:00",
+    "original_hash": "66bc960447a7af3a79c560999bd897139627059c8a73a048390f01d51fabb4fa",
+    "translation_date": "2026-12-19T17:03:48+00:00",
     "source_file": "images/respeaker-jst-speaker.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "respeaker.f5d19d1c6b14ab16.webp": {
-    "original_hash": "f096205f8ed79a62c0b3223ca9760485",
-    "translation_date": "2026-01-16T12:41:03+00:00",
+    "original_hash": "1c27ceed71ca6bda803c019391b5d80fa0bc46d599e6ece8263e44e01a70100e",
+    "translation_date": "2026-12-19T17:27:13+00:00",
     "source_file": "images/respeaker.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "ribbon-mic.eacc8e092c7441ca.webp": {
-    "original_hash": "2d5dac0dede2c3bee039d05cb8d5eb01",
-    "translation_date": "2026-01-16T12:46:56+00:00",
+    "original_hash": "ada0295cd9590d0d4bc2396640284123486dc15de88c91c201ca51adcddb8778",
+    "translation_date": "2026-12-19T16:50:58+00:00",
     "source_file": "images/ribbon-mic.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp": {
-    "original_hash": "d801ce817c0839b0f611e0b73bf4f05d",
-    "translation_date": "2026-01-16T12:54:05+00:00",
+    "original_hash": "619a6dc6537a1ee57eb0a0c8f4ee61303d62afde0607e513371d24c6b439b8f7",
+    "translation_date": "2026-12-19T16:59:57+00:00",
     "source_file": "images/rpi-stock-with-bounding-boxes.jpg",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "sampling.6f4fadb3f2d9dfe7.webp": {
-    "original_hash": "0873e1919ecfcd1fac59791d08b2458f",
-    "translation_date": "2026-01-16T12:58:40+00:00",
+    "original_hash": "c65b6a3cc4b81029c0fcc7ebeea3dd0a4fc7001f16597a35591f052caedf2d51",
+    "translation_date": "2026-12-19T17:18:50+00:00",
     "source_file": "images/sampling.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "save-telemetry-database.ddc9c6bea0c5ba39.webp": {
-    "original_hash": "161b3f7c079d04498fbc0d900788510e",
-    "translation_date": "2026-01-16T13:04:06+00:00",
+    "original_hash": "d6fa749870751d8d8daae45974230aa5cc36cdff51935833d238d6affd87427d",
+    "translation_date": "2026-12-19T17:00:28+00:00",
     "source_file": "images/save-telemetry-database.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp": {
-    "original_hash": "a03847815181206801649c4168cec3a1",
-    "translation_date": "2026-01-16T12:58:32+00:00",
+    "original_hash": "6b1d18c755a99168cb0938735b62d6807ffcde9b968b5ec44438d5fe78fc2810",
+    "translation_date": "2026-12-19T16:59:42+00:00",
     "source_file": "images/save-telemetry-to-storage-from-functions.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "search-buffer-and-distance.e6a79af3898183c7.webp": {
-    "original_hash": "4fa75893d571e0dd38a6d9835877b318",
-    "translation_date": "2026-01-16T13:03:56+00:00",
+    "original_hash": "776c3b7d40c6c1e2796ec69ba803d1e02eabd1fbed33aba59238ca29f2599f83",
+    "translation_date": "2026-12-19T16:53:47+00:00",
     "source_file": "images/search-buffer-and-distance.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "seeed-logo.74732b6b482b6e8e.webp": {
-    "original_hash": "c7479fe98cfdb3be95dda1ceee7a2b0f",
-    "translation_date": "2026-01-16T12:57:46+00:00",
+    "original_hash": "198cfc738e786c83a235c63af2ed11a4a3dbf4aa16529b7720494054ce8e3126",
+    "translation_date": "2026-12-19T17:07:21+00:00",
     "source_file": "images/seeed-logo.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp": {
-    "original_hash": "38727cd537789a1b4e18ca8277ee85b1",
-    "translation_date": "2026-01-16T13:04:57+00:00",
+    "original_hash": "060ee64427b3431b55abbdd159e19a2ed75328f202273e483e005b6771203806",
+    "translation_date": "2026-12-19T17:32:40+00:00",
     "source_file": "images/select-the-random-checkbox-and-set-a-range.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "send-message-asymmetric.7abe327c62615b8c.webp": {
-    "original_hash": "0873f3deafa225ede589e282db569fd3",
-    "translation_date": "2026-01-16T12:56:26+00:00",
+    "original_hash": "1824544cd9486448c295d52b899e01dddeded0110a34f1663ca4b796cd6984be",
+    "translation_date": "2026-12-19T17:27:46+00:00",
     "source_file": "images/send-message-asymmetric.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "send-message-certificate.9cc576ac1e46b76e.webp": {
-    "original_hash": "df8c0a10f8e11172061fb4bbde04cec0",
-    "translation_date": "2026-01-16T12:48:30+00:00",
+    "original_hash": "131b1dba8a2d5d33e0660293a917ea55b2253b522a9644339e4facb14202d109",
+    "translation_date": "2026-12-19T17:26:01+00:00",
     "source_file": "images/send-message-certificate.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "send-message-symmetric-key-hacker.e7cb53db1707adfb.webp": {
-    "original_hash": "da84d1704f66fc3573b68394cd8d63ab",
-    "translation_date": "2026-01-16T12:54:13+00:00",
+    "original_hash": "de56cb88c16ef01e678be0d68eccd174f7c88ae89ce09cb0eee5f17c7d656270",
+    "translation_date": "2026-12-19T16:53:35+00:00",
     "source_file": "images/send-message-symmetric-key-hacker.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "send-message-symmetric-key.a2e8ad0d495896ff.webp": {
-    "original_hash": "ea8f8a45fea06564fb75f7444db90d6d",
-    "translation_date": "2026-01-16T12:49:18+00:00",
+    "original_hash": "43c6608b1aad948a77765fd4f37dd67c019bd1cd4b762f1a78ed2e37b6256f14",
+    "translation_date": "2026-12-19T17:14:05+00:00",
     "source_file": "images/send-message-symmetric-key.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "sentence-as-intent-entities.301401696f992259.webp": {
-    "original_hash": "20bc069192582a5b8ba4a45d60362dd1",
-    "translation_date": "2026-01-16T13:00:37+00:00",
+    "original_hash": "a765c169302b963f0a5c0e2db02fdccbec3411ef68c9986b4c94ff789a711ea1",
+    "translation_date": "2026-12-19T17:12:34+00:00",
     "source_file": "images/sentence-as-intent-entities.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "serverless-scaling.f8c769adf0413fd1.webp": {
-    "original_hash": "bfa04832aefaa493dbb81bda0fe64bf8",
-    "translation_date": "2026-01-16T12:39:53+00:00",
+    "original_hash": "6f1b5ffaebd332ae75eba79a7b06af689d34346c50d74a568881bdb3ee44af0c",
+    "translation_date": "2026-12-19T17:29:58+00:00",
     "source_file": "images/serverless-scaling.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "shapes-to-images.1a309f0ea88dd66f.webp": {
-    "original_hash": "4673701d4985ae9110e41a793f89d7a2",
-    "translation_date": "2026-01-16T13:03:23+00:00",
+    "original_hash": "482b1d56eb6dca7f69a4a43e3dbd21bd511bbb3b2150847b228ba987556370f8",
+    "translation_date": "2026-12-19T17:13:06+00:00",
     "source_file": "images/shapes-to-images.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "smarter-thermostat.a75855f15d2d9e63.webp": {
-    "original_hash": "7e07ad6473af5b68b49b1fb8b18be243",
-    "translation_date": "2026-01-16T13:04:19+00:00",
+    "original_hash": "0b25f7a200aa48133cdad37a9028c2164b734ea22c4dd81cf0934631ad0d9e6d",
+    "translation_date": "2026-12-19T16:57:05+00:00",
     "source_file": "images/smarter-thermostat.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "soil-moisture-delay.865f3fae206db01d.webp": {
-    "original_hash": "2fbb54ffd35ea4b7bab4232986add7ff",
-    "translation_date": "2026-01-16T12:53:39+00:00",
+    "original_hash": "05688c0d176860b48b09406236e038ff0f84f33c75f156bda39e42e08a8819af",
+    "translation_date": "2026-12-19T17:25:17+00:00",
     "source_file": "images/soil-moisture-delay.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "soil-moisture-sensor-in-soil.bfad91002bda5e96.webp": {
-    "original_hash": "2b3a8b0115e4a957fc188dcd60aecbae",
-    "translation_date": "2026-01-16T12:52:00+00:00",
+    "original_hash": "4ccf7eb4adaa094a82f9c22bd5fba2c926bd297cbd675f47402c087bdf94ebd2",
+    "translation_date": "2026-12-19T16:47:10+00:00",
     "source_file": "images/soil-moisture-sensor-in-soil.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "soil-moisture-to-voltage-with-reading.681cb3e1f8b68caf.webp": {
-    "original_hash": "feedc1062e7650b1033eae28a4718f5c",
-    "translation_date": "2026-01-16T12:57:49+00:00",
+    "original_hash": "a053fbf2fde8751d66b1acf86b884e877df58ab4c8b52c77f1d03cdf790f2fa3",
+    "translation_date": "2026-12-19T16:53:07+00:00",
     "source_file": "images/soil-moisture-to-voltage-with-reading.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "soil-moisture-to-voltage.df86d80cda158700.webp": {
-    "original_hash": "a8deda9a89889040b0802aacaf02c0db",
-    "translation_date": "2026-01-16T12:51:47+00:00",
+    "original_hash": "e871abacdd2da9643e36b222496fbae472ec04a3bdb09f6469b2ef47446dccd8",
+    "translation_date": "2026-12-19T17:30:15+00:00",
     "source_file": "images/soil-moisture-to-voltage.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "soil-moisture-travel.a0e31af222cf1438.webp": {
-    "original_hash": "dacaf2385f73dadd43abdacd4812399d",
-    "translation_date": "2026-01-16T12:59:43+00:00",
+    "original_hash": "87e79eac8c4d52f26787fa1a965802aa2f937c3fa65871b15ff82e48c31ae64b",
+    "translation_date": "2026-12-19T16:58:57+00:00",
     "source_file": "images/soil-moisture-travel.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "spi.297431d6f98b386b.webp": {
-    "original_hash": "69b6cd30118f966b9a2646d6ec34944f",
-    "translation_date": "2026-01-16T12:51:35+00:00",
+    "original_hash": "4cc2fdae5013ad729d4ac70e3d48a83e69d6f83bb026e22967783474bd1c6ec8",
+    "translation_date": "2026-12-19T17:21:26+00:00",
     "source_file": "images/spi.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "sql-database.be160f12bfccefd3.webp": {
-    "original_hash": "eab9c93e1f46ee7f1520b61a9486c9c0",
-    "translation_date": "2026-01-16T13:04:01+00:00",
+    "original_hash": "a016de9471257ca111360c5815ba3a94cb408573c0baaa30d202b50cc807fe93",
+    "translation_date": "2026-12-19T17:01:38+00:00",
     "source_file": "images/sql-database.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "stock-7-cans-tomato-paste.f86059cc573d7bec.webp": {
-    "original_hash": "01dac6278467a7ebc669ccde8d957954",
-    "translation_date": "2026-01-16T12:39:47+00:00",
+    "original_hash": "57ac636d1358eb66984d785c74078e183334888d7de48377dc1d3159f9efb19e",
+    "translation_date": "2026-12-19T17:19:41+00:00",
     "source_file": "images/stock-7-cans-tomato-paste.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "stock-rogue-corn.be1f3ada8c457854.webp": {
-    "original_hash": "76a508a11e7a91138b7a515e6c1cd93c",
-    "translation_date": "2026-01-16T12:55:17+00:00",
+    "original_hash": "f81827a9420daf4b8ccdba496882a9795e51d486f7d0e16f4251f3025643121d",
+    "translation_date": "2026-12-19T17:17:15+00:00",
     "source_file": "images/stock-rogue-corn.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "strawberry-with-pump.b410fc72ac6aabad.webp": {
-    "original_hash": "af6fbb23fcab01f826392b6944dea49e",
-    "translation_date": "2026-01-16T12:52:12+00:00",
+    "original_hash": "3f79ba853a2143a358276fe40e064f98978c0e5100cf52764578a8d7004ece7e",
+    "translation_date": "2026-12-19T17:03:54+00:00",
     "source_file": "images/strawberry-with-pump.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "telemetry.21e5d8b97649d2eb.webp": {
-    "original_hash": "65fa3e3b915dbebffbab7d72f200e4e7",
-    "translation_date": "2026-01-16T12:47:17+00:00",
+    "original_hash": "2bb99caa577bae2ec23c33c7d9e1dd76f795786782c27383a66c4af369725cd5",
+    "translation_date": "2026-12-19T17:33:22+00:00",
     "source_file": "images/telemetry.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "temperature-as-digital.85004491b977bae1.webp": {
-    "original_hash": "cd1fed630adeb671a51171136afe0a11",
-    "translation_date": "2026-01-16T12:53:50+00:00",
+    "original_hash": "567f7d05b0acbdab77f0b99060848bdf49ef274eae5d3ccf62a2c9377e4cb8f4",
+    "translation_date": "2026-12-19T17:26:47+00:00",
     "source_file": "images/temperature-as-digital.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "time-of-flight-banana.079921ad8b1496e4.webp": {
-    "original_hash": "2617486ad1d365e9272698f6c8e80523",
-    "translation_date": "2026-01-16T12:56:39+00:00",
+    "original_hash": "7548b2821518e74a6f26501c67dbf288eed7b54111240dcf8611c56a559d0195",
+    "translation_date": "2026-12-19T17:25:47+00:00",
     "source_file": "images/time-of-flight-banana.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "traditional-vs-ml.5c20c169621fa539.webp": {
-    "original_hash": "7ba80f8ce61fc58a79619972640123b7",
-    "translation_date": "2026-01-16T12:50:11+00:00",
+    "original_hash": "33f9181f2229ec2f5b254b9c26a3c7900b09e979e7ada5e4487985b3e81899e4",
+    "translation_date": "2026-12-19T17:32:03+00:00",
     "source_file": "images/traditional-vs-ml.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "translated-smart-timer.08ac20057fdc5c37.webp": {
-    "original_hash": "f0bc8a93e3e880f4362f14db64377b44",
-    "translation_date": "2026-01-16T12:49:30+00:00",
+    "original_hash": "f7cf6c226e390a32749da20c85bccdc512fecd25822648f5bd612e414e763628",
+    "translation_date": "2026-12-19T17:29:05+00:00",
     "source_file": "images/translated-smart-timer.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "transpiration.b735aa34e4372e65.webp": {
-    "original_hash": "cdaa5c2392fbae09e27cecbd2163fead",
-    "translation_date": "2026-01-16T13:00:22+00:00",
+    "original_hash": "69522d3bf6661a0eb66faed45cd49b48169b6b6c264af550b1f577737b0ab70e",
+    "translation_date": "2026-12-19T17:02:15+00:00",
     "source_file": "images/transpiration.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "tts-overview.193843cf3f5ee09f.webp": {
-    "original_hash": "60bcfe389948c72835cba3d41cc92643",
-    "translation_date": "2026-01-16T12:58:58+00:00",
+    "original_hash": "0d34b36d3f42492a234e1c66ac42fa5ab040c7666d4cd3b251d50e58de5c3d17",
+    "translation_date": "2026-12-19T17:33:33+00:00",
     "source_file": "images/tts-overview.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "uart.d0dbd3fb9e3728c6.webp": {
-    "original_hash": "69f7d23a9049bf351ed17aaf49400cce",
-    "translation_date": "2026-01-16T12:56:38+00:00",
+    "original_hash": "b9b39b8eb65ae40b721d94c4e822622c55eb8017f593bbdbe59d861f4842fdf1",
+    "translation_date": "2026-12-19T16:50:11+00:00",
     "source_file": "images/uart.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-azure-functions-init-notification.bd19b49229963edb.webp": {
-    "original_hash": "631bfd744e57eadbdf63c0bf59b5addf",
-    "translation_date": "2026-01-16T13:03:40+00:00",
+    "original_hash": "07bb7d4ea1e5194b28028d3be4c6c6e469b7a631c1c3b67761be416f22156277",
+    "translation_date": "2026-12-19T17:03:07+00:00",
     "source_file": "images/vscode-azure-functions-init-notification.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-kill-terminal.1cc4de7c6f25ee08.webp": {
-    "original_hash": "b22d79cb8cfc5bfb5adea2ab797d1498",
-    "translation_date": "2026-01-16T12:53:55+00:00",
+    "original_hash": "913018b3c2b4c99ecd80bb678a2c53f1eb008ae64319cdcbafa913c1aac422bf",
+    "translation_date": "2026-12-19T16:46:32+00:00",
     "source_file": "images/vscode-kill-terminal.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-new-file-button.182702340fe6723c.webp": {
-    "original_hash": "f53b77090608588ce1aea6e28ac7534b",
-    "translation_date": "2026-01-16T12:58:28+00:00",
+    "original_hash": "811bc58059ead9a7314ec2e16ae9cd57a33e67fbc5287691b8e3e04fb3d41a63",
+    "translation_date": "2026-12-19T17:25:06+00:00",
     "source_file": "images/vscode-new-file-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-new-terminal.77db8fc0f9cd3182.webp": {
-    "original_hash": "a692e413071b4224d251842fc4a95050",
-    "translation_date": "2026-01-16T12:48:45+00:00",
+    "original_hash": "cbe3dde79ca50c80a73263713b9e4c7463f2cfd9b582e3b4909e3968391cadd2",
+    "translation_date": "2026-12-19T17:01:54+00:00",
     "source_file": "images/vscode-new-terminal.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-open-nightlight-remote.d3d2a4011e30d535.webp": {
-    "original_hash": "863d50888f94713346469b8afa0a56b3",
-    "translation_date": "2026-01-16T12:40:30+00:00",
+    "original_hash": "69d8da65bacdeb7e9cea3f4e4f72c9ac39fe95ee030a710da9fd16b6b64b3805",
+    "translation_date": "2026-12-19T17:11:55+00:00",
     "source_file": "images/vscode-open-nightlight-remote.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-build-command-palette.7708e7ec7d75d7ee.webp": {
-    "original_hash": "24236a76bf00a861dbf80d37b29265ce",
-    "translation_date": "2026-01-16T12:49:38+00:00",
+    "original_hash": "e39a24cc2ab5d5f23a4b0f8bee0c691887cfd323dedaf31f4d0d373afad61e74",
+    "translation_date": "2026-12-19T17:13:15+00:00",
     "source_file": "images/vscode-platformio-build-command-palette.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-home-open.3f9a41bfd3f4da1c.webp": {
-    "original_hash": "68285f83d33fcd0a4b1e3141ef0afead",
-    "translation_date": "2026-01-16T12:46:29+00:00",
+    "original_hash": "efd2d472d6293e718fe1d194d2de55c3deec54dffa0f79cf6b582441dce75307",
+    "translation_date": "2026-12-19T17:00:19+00:00",
     "source_file": "images/vscode-platformio-home-open.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-menu.297be26b9733e5c4.webp": {
-    "original_hash": "690ba1bf727223328bae1da7aef65b59",
-    "translation_date": "2026-01-16T12:50:32+00:00",
+    "original_hash": "40966023458ee9a3244ada0dbcd94f916eb825d6a8d5681f9df738cee5e72bdb",
+    "translation_date": "2026-12-19T16:48:25+00:00",
     "source_file": "images/vscode-platformio-menu.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp": {
-    "original_hash": "d55f8f702d005d082ea301248f7b70f9",
-    "translation_date": "2026-01-16T12:48:22+00:00",
+    "original_hash": "b352e066ad6f9656d4c81e4ff52db9ecaaa367d82cf50489dcefbf7e00ab5bd6",
+    "translation_date": "2026-12-19T17:02:29+00:00",
     "source_file": "images/vscode-platformio-nightlight-project-wizard.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp": {
-    "original_hash": "02340f15877c75b8ca3f08222c32b679",
-    "translation_date": "2026-01-16T12:57:31+00:00",
+    "original_hash": "13fcfd42c64c1032ae86bc047d67e8d3e127679229141849405d442f3c53dd2f",
+    "translation_date": "2026-12-19T17:31:51+00:00",
     "source_file": "images/vscode-platformio-serial-monitor-command-palette.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp": {
-    "original_hash": "ad07a4dbd27f86bd480dcfbbc1a56a01",
-    "translation_date": "2026-01-16T12:53:06+00:00",
+    "original_hash": "735ed6df70525f9a002d0db40a474bc99bdde7adcccd94de9b8015317d72cb02",
+    "translation_date": "2026-12-19T17:14:56+00:00",
     "source_file": "images/vscode-platformio-upload-command-palette.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp": {
-    "original_hash": "c3bd57b44fe7628cc688f4d4fd814416",
-    "translation_date": "2026-01-16T12:40:43+00:00",
+    "original_hash": "e84a5b57ba45e01e894b7406723796a5f12d18395ec7a3d12177cf5d2b6c8784",
+    "translation_date": "2026-12-19T16:49:49+00:00",
     "source_file": "images/vscode-platformio-welcome-new-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "vscode-virtual-env.8ba42e04c3d533cf.webp": {
-    "original_hash": "f79cd090b385dfdfe774452b7d89eb84",
-    "translation_date": "2026-01-16T12:52:55+00:00",
+    "original_hash": "63a877d977705ea7f25aa087636c54802e35a230c467255411850abb78c36315",
+    "translation_date": "2026-12-19T17:15:02+00:00",
     "source_file": "images/vscode-virtual-env.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "what-is-azure-video-thumbnail.20174db09e03bbb8.webp": {
-    "original_hash": "ca9324cf5205832042b050d641f904b3",
-    "translation_date": "2026-01-16T12:47:19+00:00",
+    "original_hash": "3aa9aac6121fb208eb529fbf59f45733b6b2f9ea23e0bce15aab2b98715f030a",
+    "translation_date": "2026-12-19T17:31:34+00:00",
     "source_file": "images/what-is-azure-video-thumbnail.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-gps-sensor.19fd52b81ce58095.webp": {
-    "original_hash": "71ac9146b7ea28e48f6ee5b636cd1109",
-    "translation_date": "2026-01-16T12:52:21+00:00",
+    "original_hash": "646057a9d4581f31aa7c83ccccf25ee15db2f4d2ff8bcc05c91c5f523fa9e419",
+    "translation_date": "2026-12-19T17:13:27+00:00",
     "source_file": "images/wio-gps-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-hardware-kit.4c70c48b85e4283a.webp": {
-    "original_hash": "e428f5e0754412af1a8664ea7baff212",
-    "translation_date": "2026-01-16T12:56:50+00:00",
+    "original_hash": "f04fa349ba3ae158d13fa872c93329161379b027835c04a8cb9798b0197493c2",
+    "translation_date": "2026-12-19T17:19:04+00:00",
     "source_file": "images/wio-hardware-kit.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-led.265a1897e72d7f21.webp": {
-    "original_hash": "047202c8d9ddd146add1c33301f91d0e",
-    "translation_date": "2026-01-16T13:04:22+00:00",
+    "original_hash": "97e4ffe87788ee0768d88a9b056502c1828d693a150dd89718860250b680a713",
+    "translation_date": "2026-12-19T17:00:08+00:00",
     "source_file": "images/wio-led.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-light-sensor.b1f529f3c95f5165.webp": {
-    "original_hash": "7d3c253db81dc7f1b0fcd4554ae4bb1f",
-    "translation_date": "2026-01-16T12:53:27+00:00",
+    "original_hash": "d076ff6b261ee8b2732a5affda0c77dd4867ab98025d60a2d580eb784040d287",
+    "translation_date": "2026-12-19T17:09:46+00:00",
     "source_file": "images/wio-light-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-mic.3f8c843dbe8ad917.webp": {
-    "original_hash": "eb90afd4b3953d38218422601ae677b5",
-    "translation_date": "2026-01-16T12:48:46+00:00",
+    "original_hash": "3099da5a89d1931ee0cc3184506fac25918dd684fa09984be57f354dd77cda34",
+    "translation_date": "2026-12-19T17:18:46+00:00",
     "source_file": "images/wio-mic.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp": {
-    "original_hash": "ca90c734c88176a89d703b243c280333",
-    "translation_date": "2026-01-16T12:39:57+00:00",
+    "original_hash": "19496ac4835f545fd6be373ea6f3b59e9216d192c997188d6dd02e26dbef8af5",
+    "translation_date": "2026-12-19T16:53:58+00:00",
     "source_file": "images/wio-relay-and-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-hat.bd54917d446e6f6f.webp": {
-    "original_hash": "040868428b85d90d767351cbbc89a23d",
-    "translation_date": "2026-01-16T12:58:24+00:00",
+    "original_hash": "37b747d28c47d151a400b9f9d344e661e01fcee72b0fe59b414e5cb0de2cc8a0",
+    "translation_date": "2026-12-19T16:48:41+00:00",
     "source_file": "images/wio-respeaker-hat.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-0.767f80aa65081038.webp": {
-    "original_hash": "47daeac252937c129a4000dd216c04d8",
-    "translation_date": "2026-01-16T12:58:22+00:00",
+    "original_hash": "c7a0def3e65673080faae0e4491fe90fb133658383fe7bd128f9db4b57006cb9",
+    "translation_date": "2026-12-19T16:56:37+00:00",
     "source_file": "images/wio-respeaker-wiring-0.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-1.8d894727f2ba2400.webp": {
-    "original_hash": "192d03a7a2cd1eab078ef6afa28a39c9",
-    "translation_date": "2026-01-16T12:51:57+00:00",
+    "original_hash": "8b05def04d3db33989683123a622c49531e5dce234efc134f530054b540c857f",
+    "translation_date": "2026-12-19T17:11:15+00:00",
     "source_file": "images/wio-respeaker-wiring-1.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-2.329e1cbd306e754f.webp": {
-    "original_hash": "76a795bfad251f217e7822f14ebd85e3",
-    "translation_date": "2026-01-16T12:55:55+00:00",
+    "original_hash": "a8fff486b2696893aaca0f62aa5f1483c6cb98fabcc0307a9fc95a9ecc837e15",
+    "translation_date": "2026-12-19T17:26:19+00:00",
     "source_file": "images/wio-respeaker-wiring-2.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-3.75b0be447e2fa930.webp": {
-    "original_hash": "430c8ab68fc9ee2c6bedae1d41325002",
-    "translation_date": "2026-01-16T12:48:37+00:00",
+    "original_hash": "60f35223cd56a08db3b002dd140133030001a8eda71eb1efd8183fee40ee1129",
+    "translation_date": "2026-12-19T16:59:29+00:00",
     "source_file": "images/wio-respeaker-wiring-3.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-4.aa9cd434d8779437.webp": {
-    "original_hash": "c8febc847beb4a69180b745d5e718281",
-    "translation_date": "2026-01-16T12:39:25+00:00",
+    "original_hash": "f79acffbf3763903950990f0f7f51548665004fd629a42b57f28656719dcba1e",
+    "translation_date": "2026-12-19T17:33:17+00:00",
     "source_file": "images/wio-respeaker-wiring-4.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-respeaker-wiring-5.af117c20acf622f3.webp": {
-    "original_hash": "1953600b09247d9302e7011dceed8f28",
-    "translation_date": "2026-01-16T12:52:24+00:00",
+    "original_hash": "9451d35afbf907922ee6a24e8f1687bff5c394b93abd1b0c8a2e628a512df3bc",
+    "translation_date": "2026-12-19T16:57:36+00:00",
     "source_file": "images/wio-respeaker-wiring-5.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-sd-card.acdcbe322fa4ee7f.webp": {
-    "original_hash": "88bd7dd4bc8b4c181e7b3743945a2edd",
-    "translation_date": "2026-01-16T12:46:31+00:00",
+    "original_hash": "9c005de6984ef8bc38a1949f7fd69b0673a8eee6a6266f5710834f8a59222bdc",
+    "translation_date": "2026-12-19T17:06:12+00:00",
     "source_file": "images/wio-sd-card.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-soil-moisture-sensor.46919b61c3f6cb74.webp": {
-    "original_hash": "19186ea8705744d6f7ef80dd49a31037",
-    "translation_date": "2026-01-16T12:50:39+00:00",
+    "original_hash": "41ea67c6dbc0d3b7982894409bd6888d1ac4a2b28173b457f0f545170fd92133",
+    "translation_date": "2026-12-19T17:22:36+00:00",
     "source_file": "images/wio-soil-moisture-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-temperature-sensor.2934928f38c7f79a.webp": {
-    "original_hash": "9e8e3bc7a39149547dcfcce2493e151e",
-    "translation_date": "2026-01-16T12:53:33+00:00",
+    "original_hash": "b61b510fc81ea112e8eb3e01ade9924da1d621746ea4ff619e4b5da16a81a664",
+    "translation_date": "2026-12-19T16:46:47+00:00",
     "source_file": "images/wio-temperature-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-terminal-c-button.73df3cb1c1445ea0.webp": {
-    "original_hash": "7e8c595998491210a3ffd21ee338afe6",
-    "translation_date": "2026-01-16T12:53:32+00:00",
+    "original_hash": "182f1681bda65931560516aaa438c2680240528978e83d4fc036acb1e9a3389e",
+    "translation_date": "2026-12-19T17:17:22+00:00",
     "source_file": "images/wio-terminal-c-button.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-terminal-pin-sticker.b90b1535937b84bd.webp": {
-    "original_hash": "beeae0399efc567f78b9771eb986710a",
-    "translation_date": "2026-01-16T12:49:06+00:00",
+    "original_hash": "bc87ab7406d50890e766bc38bddf63de7926ec3eda1014667f868b16bfe96caa",
+    "translation_date": "2026-12-19T17:24:41+00:00",
     "source_file": "images/wio-terminal-pin-sticker.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-terminal.b8299ee16587db9a.webp": {
-    "original_hash": "e031f14d743539d41b871e8da6c516f7",
-    "translation_date": "2026-01-16T12:42:57+00:00",
+    "original_hash": "b70169c697f8b95277782386b64bd921f058663b8c15ac45b71d55960670fafc",
+    "translation_date": "2026-12-19T17:26:54+00:00",
     "source_file": "images/wio-terminal.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   },
   "wio-time-of-flight-sensor.c4c182131d2ea73d.webp": {
-    "original_hash": "fe6b9bb1afee16f03bab8f6ddc3512b3",
-    "translation_date": "2026-01-16T12:50:15+00:00",
+    "original_hash": "0ba3bffcabf5b085c5467181a98274a9ac466fa75ed531361e52705aa6f34662",
+    "translation_date": "2026-12-19T17:33:39+00:00",
     "source_file": "images/wio-time-of-flight-sensor.png",
-    "language_code": "tr"
+    "language_code": "tr",
+    "status": "succeeded"
   }
 }

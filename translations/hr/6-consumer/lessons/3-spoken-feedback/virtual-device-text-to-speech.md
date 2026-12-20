@@ -1,24 +1,24 @@
-# Pretvaranje teksta u govor - Virtualni IoT uređaj
+# Pretvaranje teksta u govor – virtualni IoT uređaj
 
-U ovom dijelu lekcije napisat ćete kod za pretvaranje teksta u govor koristeći uslugu za govor.
+U ovom ćete dijelu lekcije napisati kod za pretvaranje teksta u govor pomoću govorne usluge.
 
 ## Pretvaranje teksta u govor
 
-SDK za usluge govora koji ste koristili u prethodnoj lekciji za pretvaranje govora u tekst može se koristiti i za pretvaranje teksta natrag u govor. Prilikom zahtjeva za govorom, potrebno je odabrati glas koji će se koristiti, jer govor može biti generiran koristeći razne glasove.
+SDK za govorne usluge koji ste upotrijebili u prethodnoj lekciji za pretvaranje govora u tekst može se upotrijebiti i za pretvaranje teksta natrag u govor. Prilikom zahtjeva za govor trebate navesti glas koji želite upotrijebiti jer se govor može generirati različitim glasovima.
 
-Svaki jezik podržava niz različitih glasova, a popis podržanih glasova za svaki jezik možete dobiti putem SDK-a za usluge govora.
+Svaki jezik podržava niz različitih glasova, a popis podržanih glasova za svaki jezik možete dobiti putem SDK-a za govorne usluge.
 
-### Zadatak - pretvaranje teksta u govor
+### Zadatak – pretvaranje teksta u govor
 
-1. Otvorite projekt `smart-timer` u VS Code-u i provjerite je li virtualno okruženje učitano u terminalu.
+1. Otvorite `smart-timer` projekt u VS Codeu i provjerite je li virtualno okruženje učitano u terminalu.
 
-1. Uvezite `SpeechSynthesizer` iz paketa `azure.cognitiveservices.speech` dodajući ga postojećim uvozima:
+1. Uvezite `SpeechSynthesizer` iz paketa `azure.cognitiveservices.speech` tako da ga dodate postojećim naredbama za uvoz:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Iznad funkcije `say`, kreirajte konfiguraciju za govor koja će se koristiti s govorom sintetizatora:
+1. Iznad funkcije `say` izradite konfiguraciju govora koju ćete upotrijebiti s sintetizatorom govora:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Svaki jezik podržava niz različitih glasova, a popis podržanih glasova za sva
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Ovo koristi isti API ključ, lokaciju i jezik koji je koristio prepoznavač.
+    Time se upotrebljavaju isti API ključ, lokacija i jezik kao i za prepoznavanje govora.
 
-1. Ispod toga dodajte sljedeći kod za dohvaćanje glasa i postavljanje na konfiguraciju za govor:
+1. Ispod toga dodajte sljedeći kod da biste dohvatili glas i postavili ga u konfiguraciji govora:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Svaki jezik podržava niz različitih glasova, a popis podržanih glasova za sva
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Ovaj kod dohvaća popis svih dostupnih glasova, a zatim pronalazi prvi glas koji odgovara jeziku koji se koristi.
+    Time se dohvaća popis svih dostupnih glasova, a zatim se pronalazi prvi glas koji odgovara jeziku koji se upotrebljava.
 
-    > 💁 Cijeli popis podržanih glasova možete pronaći u [dokumentaciji o podršci za jezike i glasove na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ako želite koristiti određeni glas, možete ukloniti ovu funkciju i ručno unijeti ime glasa iz te dokumentacije. Na primjer:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Ažurirajte sadržaj funkcije `say` kako biste generirali SSML za odgovor:
+1. Ažurirajte sadržaj funkcije `say` da biste generirali SSML za odgovor:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -63,17 +63,19 @@ Svaki jezik podržava niz različitih glasova, a popis podržanih glasova za sva
     recognizer.start_continuous_recognition()
     ```
 
-    Prepoznavanje se zaustavlja dok se tekst izgovara kako bi se izbjeglo da najava pokretanja timera bude prepoznata, poslana LUIS-u i potencijalno interpretirana kao zahtjev za postavljanje novog timera.
+    Prepoznavanje se zaustavlja dok se tekst izgovara kako bi se izbjeglo da se najava pokretanja mjerača vremena detektira, pošalje u LUIS i eventualno protumači kao zahtjev za postavljanje novog mjerača vremena.
 
-    > 💁 Ovo možete testirati tako da komentirate linije za zaustavljanje i ponovno pokretanje prepoznavanja. Postavite jedan timer i možda ćete primijetiti da najava postavlja novi timer, što uzrokuje novu najavu, koja postavlja novi timer, i tako dalje u beskonačnost!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Pokrenite aplikaciju i provjerite je li funkcijska aplikacija također pokrenuta. Postavite nekoliko timera i čut ćete glasovni odgovor koji kaže da je vaš timer postavljen, a zatim još jedan glasovni odgovor kada timer završi.
+1. Pokrenite aplikaciju i provjerite radi li i aplikacija funkcije. Postavite nekoliko mjerača vremena i čut ćete govorni odgovor s potvrdom da je mjerač vremena postavljen, a zatim još jedan govorni odgovor kada mjerač vremena istekne.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) mapi.
 
-😀 Vaš program za timere bio je uspješan!
+😀 Vaš je program za mjerač vremena uspješno dovršen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

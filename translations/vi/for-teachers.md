@@ -1,32 +1,34 @@
-# Dành cho giáo viên
+# Dành cho nhà giáo dục
 
-Bạn có muốn sử dụng chương trình học này trong lớp học của mình không? Hãy thoải mái nhé!
+Bạn có muốn sử dụng chương trình học này trong lớp học của mình không? Xin cứ tự nhiên nhé!
 
-Thực tế, bạn có thể sử dụng nó ngay trên GitHub bằng cách sử dụng GitHub Classroom.
+Thực ra, bạn có thể sử dụng chương trình này ngay trong GitHub bằng cách dùng GitHub Classroom.
 
-Để làm điều đó, hãy fork repo này. Bạn sẽ cần tạo một repo cho mỗi bài học, vì vậy bạn sẽ cần tách từng thư mục thành một repo riêng biệt. Bằng cách đó, [GitHub Classroom](https://classroom.github.com/classrooms) có thể nhận từng bài học một cách riêng biệt.
+Để làm vậy, hãy fork repo này. Bạn cần tạo một repo cho mỗi bài học, vì vậy cần trích xuất từng thư mục thành một repo riêng. Như vậy, [GitHub Classroom](https://classroom.github.com/classrooms) có thể nhận diện từng bài học riêng biệt.
 
-Những [hướng dẫn đầy đủ](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) này sẽ giúp bạn hình dung cách thiết lập lớp học của mình.
+Những [hướng dẫn đầy đủ này](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sẽ giúp bạn hình dung cách thiết lập lớp học.
 
-## Mô hình học tập được khuyến nghị
+## Mô hình học tập được đề xuất
 
-Bạn có thể tìm hiểu thêm về mô hình học tập được khuyến nghị khi giảng dạy chương trình học này trong [hướng dẫn mô hình học tập được khuyến nghị](recommended-learning-model.md).
+Bạn có thể đọc thêm về mô hình học tập được đề xuất khi giảng dạy chương trình này trong [hướng dẫn về mô hình học tập được đề xuất](recommended-learning-model.md).
 
-## Sử dụng repo như hiện tại
+## Sử dụng repo nguyên trạng
 
-Nếu bạn muốn sử dụng repo này như hiện tại, mà không cần sử dụng GitHub Classroom, điều đó cũng hoàn toàn khả thi. Bạn sẽ cần thông báo cho học sinh của mình biết bài học nào cần cùng nhau thực hiện.
+Bạn cũng có thể sử dụng repo này như hiện tại mà không cần dùng GitHub Classroom. Bạn cần thông báo cho học viên biết sẽ cùng nhau học bài nào.
 
-Trong hình thức học trực tuyến (Zoom, Teams, hoặc các nền tảng khác), bạn có thể tạo các phòng thảo luận nhỏ để làm bài kiểm tra, và hướng dẫn học sinh chuẩn bị sẵn sàng để học. Sau đó, mời học sinh tham gia làm bài kiểm tra và nộp câu trả lời dưới dạng 'issues' vào một thời điểm nhất định. Bạn cũng có thể làm tương tự với các bài tập, nếu muốn học sinh làm việc cùng nhau một cách công khai.
+Trong hình thức trực tuyến (Zoom, Teams hoặc nền tảng khác) bạn có thể tạo các phòng thảo luận nhóm cho phần câu đố và hướng dẫn học viên để giúp họ chuẩn bị học. Sau đó, hãy mời học viên làm câu đố và gửi câu trả lời dưới dạng 'issues' vào một thời điểm nhất định. Bạn cũng có thể làm tương tự với bài tập nếu muốn học viên cùng nhau làm việc công khai.
 
-Nếu bạn thích hình thức riêng tư hơn, hãy yêu cầu học sinh fork chương trình học, từng bài học một, vào các repo GitHub riêng của họ dưới dạng repo riêng tư, và cấp quyền truy cập cho bạn. Sau đó, họ có thể hoàn thành bài kiểm tra và bài tập một cách riêng tư và gửi cho bạn thông qua issues trên repo lớp học của bạn.
+Nếu muốn giữ kín hơn, hãy yêu cầu học viên fork chương trình học, từng bài một, vào repo GitHub riêng tư của mình rồi cấp quyền truy cập cho bạn. Sau đó, họ có thể làm câu đố và bài tập riêng tư rồi gửi cho bạn qua issues trên repo lớp học của bạn.
 
-Có rất nhiều cách để làm cho điều này hoạt động trong môi trường lớp học trực tuyến. Hãy cho chúng tôi biết cách nào phù hợp nhất với bạn!
+Có nhiều cách để triển khai việc này trong lớp học trực tuyến. Hãy cho chúng tôi biết cách nào phù hợp nhất với bạn!
 
-## Xin hãy cho chúng tôi ý kiến của bạn!
+## Hãy chia sẻ ý kiến với chúng tôi nhé!
 
-Chúng tôi muốn làm cho chương trình học này phù hợp với bạn và học sinh của bạn. Xin hãy gửi [phản hồi](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u) cho chúng tôi.
+Chúng tôi muốn chương trình học này phù hợp với bạn và học viên của bạn. Hãy gửi cho chúng tôi [phản hồi](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

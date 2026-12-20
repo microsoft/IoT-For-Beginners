@@ -1,182 +1,184 @@
-# Skontrolujte zásoby pomocou IoT zariadenia
+# Kontrola zásob zo zariadenia IoT
 
-![Prehľad lekcie v sketchnote](../../../../../translated_images/sk/lesson-20.0211df9551a8abb3.webp)
+![Prehľad lekcie vo forme sketchnotu](../../../../../translated_images/sk/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknite na obrázok pre väčšiu verziu.
+> Sketchnot vytvorila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-## Kvíz pred prednáškou
+## Kvíz pred lekciou
 
-[Kvíz pred prednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Kvíz pred lekciou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Úvod
 
-V predchádzajúcej lekcii ste sa naučili o rôznych využitiach detekcie objektov v maloobchode. Tiež ste sa naučili, ako vytrénovať detektor objektov na identifikáciu zásob. V tejto lekcii sa naučíte, ako používať váš detektor objektov z IoT zariadenia na počítanie zásob.
+V predchádzajúcej lekcii ste sa dozvedeli o rôznych spôsoboch využitia detekcie objektov v maloobchode. Naučili ste sa tiež trénovať detektor objektov na rozpoznávanie zásob. V tejto lekcii sa dozviete, ako používať detektor objektov zo zariadenia IoT na počítanie zásob.
 
-V tejto lekcii sa zameriame na:
+V tejto lekcii sa budeme venovať týmto témam:
 
-* [Počítanie zásob](../../../../../5-retail/lessons/2-check-stock-device)
-* [Volanie detektora objektov z IoT zariadenia](../../../../../5-retail/lessons/2-check-stock-device)
-* [Ohraničujúce boxy](../../../../../5-retail/lessons/2-check-stock-device)
-* [Opätovné trénovanie modelu](../../../../../5-retail/lessons/2-check-stock-device)
-* [Počítanie zásob](../../../../../5-retail/lessons/2-check-stock-device)
+* [Počítanie zásob](#stock-counting)
+* [Volanie detektora objektov zo zariadenia IoT](#call-your-object-detector-from-your-iot-device)
+* [Orámovacie rámčeky](#bounding-boxes)
+* [Opätovné trénovanie modelu](#retrain-the-model)
+* [Počítanie zásob](#count-stock)
 
-> 🗑 Toto je posledná lekcia v tomto projekte, takže po jej dokončení a splnení úlohy nezabudnite vyčistiť svoje cloudové služby. Budete ich potrebovať na splnenie úlohy, takže najskôr dokončite úlohu.
+> 🗑 Toto je posledná lekcia v tomto projekte, preto po jej dokončení a vypracovaní zadania nezabudnite odstrániť svoje cloudové služby. Na dokončenie zadania ich budete potrebovať, takže ho najprv vypracujte.
 >
-> Ak je to potrebné, pozrite si [príručku na vyčistenie projektu](../../../clean-up.md) pre pokyny, ako to urobiť.
+> V prípade potreby si pozrite [príručku na vyčistenie projektu](../../../clean-up.md) s pokynmi, ako to urobiť.
 
 ## Počítanie zásob
 
-Detektory objektov môžu byť použité na kontrolu zásob, či už na ich počítanie alebo na zabezpečenie, že zásoby sú tam, kde by mali byť. IoT zariadenia s kamerami môžu byť nasadené po celom obchode na monitorovanie zásob, začínajúc na miestach, kde je dôležité mať položky doplnené, ako sú oblasti, kde sa skladujú malé množstvá drahých položiek.
+Detektory objektov možno použiť na kontrolu zásob – na ich spočítanie alebo overenie, či sa nachádzajú na správnom mieste. Zariadenia IoT s kamerami možno rozmiestniť po celom obchode na monitorovanie zásob, počnúc frekventovanými miestami, kde je dôležité dopĺňať tovar, napríklad v oblastiach s malým množstvom skladovaného tovaru s vysokou hodnotou.
 
-Napríklad, ak kamera smeruje na poličky, ktoré môžu držať 8 plechoviek paradajkového pretlaku, a detektor objektov detekuje iba 7 plechoviek, jedna chýba a je potrebné ju doplniť.
+Napríklad ak kamera sníma súpravu regálov, na ktoré sa zmestí 8 plechoviek paradajkového pretlaku, a detektor objektov zaznamená iba 7 plechoviek, jedna chýba a treba ju doplniť.
 
-![7 plechoviek paradajkového pretlaku na poličke, 4 na hornom rade, 3 na spodnom](../../../../../translated_images/sk/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 plechoviek paradajkového pretlaku na polici, 4 v hornom rade, 3 na vrchu](../../../../../translated_images/sk/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Na obrázku vyššie detektor objektov detekoval 7 plechoviek paradajkového pretlaku na poličke, ktorá môže držať 8 plechoviek. IoT zariadenie môže nielen poslať upozornenie na potrebu doplnenia, ale môže dokonca poskytnúť informáciu o umiestnení chýbajúcej položky, čo je dôležitý údaj, ak používate roboty na dopĺňanie poličiek.
+Na obrázku vyššie detektor objektov zaznamenal 7 plechoviek paradajkového pretlaku na polici, na ktorú sa ich zmestí 8. Zariadenie IoT môže nielen odoslať upozornenie, že treba doplniť zásoby, ale môže dokonca uviesť aj polohu chýbajúcej položky. Je to dôležitý údaj, ak na dopĺňanie regálov používate roboty.
 
-> 💁 V závislosti od obchodu a popularity položky by sa dopĺňanie pravdepodobne neuskutočnilo, ak by chýbala iba jedna plechovka. Museli by ste vytvoriť algoritmus, ktorý určí, kedy doplniť zásoby na základe vašich produktov, zákazníkov a ďalších kritérií.
+> 💁 V závislosti od obchodu a obľúbenosti položky by sa zásoby pravdepodobne nedopĺňali, ak by chýbala iba 1 plechovka. Museli by ste vytvoriť algoritmus, ktorý určí, kedy doplniť zásoby, na základe vášho tovaru, zákazníkov a ďalších kritérií.
 
-✅ V akých ďalších scenároch by ste mohli kombinovať detekciu objektov a roboty?
+✅ V akých ďalších situáciách by ste mohli skombinovať detekciu objektov a roboty?
 
-Niekedy sa na poličkách môže nachádzať nesprávny tovar. Môže to byť ľudská chyba pri dopĺňaní alebo zákazníci, ktorí si zmenia názor na nákup a vrátia položku na prvé dostupné miesto. Ak ide o neporušiteľný tovar, ako sú konzervy, je to nepríjemnosť. Ak ide o porušiteľný tovar, ako sú mrazené alebo chladené produkty, môže to znamenať, že produkt už nie je možné predať, pretože môže byť nemožné určiť, ako dlho bol mimo mrazničky.
+Niekedy sa na regáloch môže nachádzať nesprávny tovar. Môže to byť dôsledok ľudskej chyby pri dopĺňaní alebo toho, že si zákazník nákup rozmyslel a položil tovar na prvé voľné miesto. Pri trvanlivom tovare, napríklad konzervách, je to nepríjemnosť. Ak ide o tovar podliehajúci skaze, napríklad mrazené alebo chladené potraviny, môže to znamenať, že výrobok už nemožno predávať, pretože nemusí byť možné zistiť, ako dlho bol mimo mrazničky.
 
-Detekcia objektov môže byť použitá na detekciu neočakávaných položiek, opäť upozorňujúc človeka alebo robota, aby položku vrátil hneď, ako je detekovaná.
+Detekciu objektov možno použiť na rozpoznanie neočakávaných položiek a upozorniť človeka alebo robota, aby ich po zistení čo najskôr vrátil na správne miesto.
 
-![Nepatriaca plechovka baby kukurice na poličke s paradajkovým pretlakom](../../../../../translated_images/sk/stock-rogue-corn.be1f3ada8c457854.webp)
+![Zatúlaná plechovka mladej kukurice na polici s paradajkovým pretlakom](../../../../../translated_images/sk/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Na obrázku vyššie bola na poličku vedľa paradajkového pretlaku umiestnená plechovka baby kukurice. Detektor objektov to detekoval, čo umožňuje IoT zariadeniu upozorniť človeka alebo robota, aby plechovku vrátil na správne miesto.
+Na obrázku vyššie je na polici vedľa paradajkového pretlaku položená plechovka mladej kukurice. Detektor objektov ju zaznamenal, takže zariadenie IoT môže upozorniť človeka alebo robota, aby plechovku vrátil na správne miesto.
 
-## Volanie detektora objektov z IoT zariadenia
+## Volanie detektora objektov zo zariadenia IoT
 
-Detektor objektov, ktorý ste vytrénovali v poslednej lekcii, môže byť volaný z vášho IoT zariadenia.
+Detektor objektov, ktorý ste natrénovali v predchádzajúcej lekcii, možno volať zo zariadenia IoT.
 
-### Úloha - publikovanie iterácie vášho detektora objektov
+### Úloha – publikovanie iterácie detektora objektov
 
-Iterácie sa publikujú z portálu Custom Vision.
+Iterácie sa publikujú na portáli Custom Vision.
 
-1. Spustite portál Custom Vision na [CustomVision.ai](https://customvision.ai) a prihláste sa, ak ho ešte nemáte otvorený. Potom otvorte váš projekt `stock-detector`.
+1. Otvorte portál Custom Vision na stránke [CustomVision.ai](https://customvision.ai) a prihláste sa, ak ho ešte nemáte otvorený. Potom otvorte svoj `stock-detector` projekt.
 
-1. Vyberte kartu **Performance** z možností v hornej časti.
+1. Vyberte kartu **Výkon** z možností v hornej časti
 
-1. Vyberte najnovšiu iteráciu zo zoznamu *Iterations* na strane.
+1. Vyberte najnovšiu iteráciu zo zoznamu *Iterácie* na bočnom paneli
 
-1. Kliknite na tlačidlo **Publish** pre danú iteráciu.
+1. Vyberte tlačidlo **Publikovať** pre danú iteráciu
 
-    ![Tlačidlo publikovania](../../../../../translated_images/sk/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Tlačidlo Publikovať](../../../../../translated_images/sk/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. V dialógovom okne *Publish Model* nastavte *Prediction resource* na zdroj `stock-detector-prediction`, ktorý ste vytvorili v poslednej lekcii. Názov ponechajte ako `Iteration2` a kliknite na tlačidlo **Publish**.
+1. V dialógovom okne *Publikovať model* nastavte položku *Prostriedok predikcie* na `stock-detector-prediction` prostriedok, ktorý ste vytvorili v predchádzajúcej lekcii. Ponechajte názov `Iteration2`a vyberte tlačidlo **Publikovať** .
 
-1. Po publikovaní kliknite na tlačidlo **Prediction URL**. Zobrazia sa podrobnosti o predikčnom API, ktoré budete potrebovať na volanie modelu z vášho IoT zariadenia. Spodná časť je označená *If you have an image file*, a to sú detaily, ktoré potrebujete. Skopírujte URL, ktoré bude vyzerať približne takto:
+1. Po publikovaní vyberte tlačidlo **Adresa URL predikcie** . Zobrazia sa podrobnosti rozhrania API predikcie, ktoré budete potrebovať na volanie modelu zo zariadenia IoT. Dolná časť je označená názvom *Ak máte súbor obrázka*, a práve tieto podrobnosti potrebujete. Skopírujte zobrazenú adresu URL, ktorá bude vyzerať približne takto:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Kde `<location>` bude lokalita, ktorú ste použili pri vytváraní vášho zdroja Custom Vision, a `<id>` bude dlhé ID zložené z písmen a čísel.
+    Kde `<location>` bude umiestnenie, ktoré ste použili pri vytváraní prostriedku Custom Vision, a `<id>` bude dlhé ID zložené z písmen a číslic.
 
-    Tiež si skopírujte hodnotu *Prediction-Key*. Toto je bezpečnostný kľúč, ktorý musíte odoslať pri volaní modelu. Iba aplikácie, ktoré odosielajú tento kľúč, môžu používať model, všetky ostatné aplikácie sú odmietnuté.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Dialógové okno predikčného API zobrazujúce URL a kľúč](../../../../../translated_images/sk/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/sk/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Keď je publikovaná nová iterácia, bude mať iný názov. Ako si myslíte, že by ste zmenili iteráciu, ktorú IoT zariadenie používa?
+✅ Pri publikovaní novej iterácie bude mať táto iterácia iný názov. Ako by ste podľa vás zmenili iteráciu, ktorú používa zariadenie IoT?
 
-### Úloha - volanie detektora objektov z IoT zariadenia
+### Úloha – volanie detektora objektov zo zariadenia IoT
 
-Postupujte podľa relevantného návodu nižšie na použitie detektora objektov z vášho IoT zariadenia:
+Podľa príslušného návodu nižšie použite detektor objektov zo svojho zariadenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Jednodoskový počítač - Raspberry Pi/virtuálne zariadenie](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie](single-board-computer-object-detector.md)
 
-## Ohraničujúce boxy
+## Orámovacie rámčeky
 
-Keď používate detektor objektov, nielenže získate späť detekované objekty s ich značkami a pravdepodobnosťami, ale tiež získate ohraničujúce boxy objektov. Tieto definujú, kde detektor objektov detekoval objekt s danou pravdepodobnosťou.
+Pri použití detektora objektov získate nielen zistené objekty s ich značkami a pravdepodobnosťami, ale aj ich orámovacie rámčeky. Tie určujú, kde detektor objektov zaznamenal objekt s danou pravdepodobnosťou.
 
-> 💁 Ohraničujúci box je box, ktorý definuje oblasť obsahujúcu detekovaný objekt, box, ktorý definuje hranicu pre objekt.
+> 💁 Orámovací rámček je obdĺžnik, ktorý vymedzuje oblasť obsahujúcu zistený objekt, teda jeho hranice.
 
-Výsledky predikcie na karte **Predictions** v Custom Vision majú ohraničujúce boxy nakreslené na obrázku, ktorý bol odoslaný na predikciu.
+Výsledky predikcie na karte **Predikcie** v aplikácii Custom Vision zobrazujú orámovacie rámčeky vykreslené na obrázku, ktorý bol odoslaný na predikciu.
 
-![4 plechovky paradajkového pretlaku na poličke s predikciami pre 4 detekcie s pravdepodobnosťami 35.8%, 33.5%, 25.7% a 16.6%](../../../../../translated_images/sk/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 plechovky paradajkového pretlaku na polici s predikciami 4 zistených objektov: 35,8 %, 33,5 %, 25,7 % a 16,6 %](../../../../../translated_images/sk/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Na obrázku vyššie boli detekované 4 plechovky paradajkového pretlaku. Vo výsledkoch je na každom detekovanom objekte nakreslený červený štvorec, ktorý označuje ohraničujúci box pre obrázok.
+Na obrázku vyššie boli zistené 4 plechovky paradajkového pretlaku. Vo výsledkoch je okolo každého zisteného objektu prekreslený červený štvorec, ktorý označuje orámovací rámček objektu na obrázku.
 
-✅ Otvorte predikcie v Custom Vision a pozrite si ohraničujúce boxy.
+✅ Otvorte predikcie v aplikácii Custom Vision a prezrite si orámovacie rámčeky.
 
-Ohraničujúce boxy sú definované pomocou 4 hodnôt - top, left, height a width. Tieto hodnoty sú na škále od 0 do 1, reprezentujúce pozície ako percento veľkosti obrázka. Pôvod (pozícia 0,0) je v ľavom hornom rohu obrázka, takže hodnota top je vzdialenosť od vrchu a spodná časť ohraničujúceho boxu je top plus height.
+Orámovacie rámčeky sú definované 4 hodnotami – horným okrajom, ľavým okrajom, výškou a šírkou. Tieto hodnoty sú na stupnici od 0 do 1 a predstavujú polohu ako percento veľkosti obrázka. Počiatok (poloha 0,0) sa nachádza v ľavom hornom rohu obrázka, takže hodnota horného okraja udáva vzdialenosť od vrchu a spodný okraj rámčeka sa vypočíta ako horný okraj plus výška.
 
-![Ohraničujúci box okolo plechovky paradajkového pretlaku](../../../../../translated_images/sk/bounding-box.1420a7ea0d3d15f7.webp)
+![Orámovací rámček okolo plechovky paradajkového pretlaku](../../../../../translated_images/sk/bounding-box.1420a7ea0d3d15f7.webp)
 
-Obrázok vyššie má šírku 600 pixelov a výšku 800 pixelov. Ohraničujúci box začína 320 pixelov dole, čo dáva hodnotu top 0.4 (800 x 0.4 = 320). Zľava začína ohraničujúci box 240 pixelov, čo dáva hodnotu left 0.4 (600 x 0.4 = 240). Výška ohraničujúceho boxu je 240 pixelov, čo dáva hodnotu height 0.3 (800 x 0.3 = 240). Šírka ohraničujúceho boxu je 120 pixelov, čo dáva hodnotu width 0.2 (600 x 0.2 = 120).
+Obrázok vyššie má šírku 600 pixelov a výšku 800 pixelov. Orámovací rámček sa začína 320 pixelov od vrchu, takže súradnica horného okraja je 0,4 (800 × 0,4 = 320). Zľava sa orámovací rámček začína vo vzdialenosti 240 pixelov, takže súradnica ľavého okraja je 0,4 (600 × 0,4 = 240). Výška orámovacieho rámčeka je 240 pixelov, takže hodnota výšky je 0,3 (800 × 0,3 = 240). Šírka orámovacieho rámčeka je 120 pixelov, takže hodnota šírky je 0,2 (600 × 0,2 = 120).
 
-| Koordinát | Hodnota |
+| Súradnica | Hodnota |
 | ---------- | ----: |
-| Top        | 0.4   |
-| Left       | 0.4   |
-| Height     | 0.3   |
-| Width      | 0.2   |
+| Horný okraj        | 0.4   |
+| Ľavý okraj       | 0.4   |
+| Výška     | 0.3   |
+| Šírka      | 0.2   |
 
-Použitie percentuálnych hodnôt od 0 do 1 znamená, že bez ohľadu na to, na akú veľkosť je obrázok škálovaný, ohraničujúci box začína 0.4 cesty pozdĺž a dole a má výšku 0.3 a šírku 0.2.
+Použitie percentuálnych hodnôt od 0 do 1 znamená, že bez ohľadu na veľkosť, na ktorú sa obrázok zmení, sa orámovací rámček začína vo vzdialenosti 0,4 od ľavého okraja aj od vrchu a jeho výška predstavuje 0,3 a šírka 0,2 rozmerov obrázka.
 
-Môžete použiť ohraničujúce boxy v kombinácii s pravdepodobnosťami na vyhodnotenie, aká presná je detekcia. Napríklad detektor objektov môže detekovať viacero objektov, ktoré sa prekrývajú, napríklad detekciu jednej plechovky vo vnútri druhej. Váš kód by mohol skontrolovať ohraničujúce boxy, pochopiť, že to nie je možné, a ignorovať akékoľvek objekty, ktoré majú významný prekrýv s inými objektmi.
+Orámovacie rámčeky môžete kombinovať s pravdepodobnosťami a vyhodnotiť tak presnosť detekcie. Detektor objektov môže napríklad zaznamenať viacero prekrývajúcich sa objektov, napríklad jednu plechovku vo vnútri druhej. Váš kód môže skontrolovať orámovacie rámčeky, zistiť, že to nie je možné, a ignorovať objekty, ktoré sa výrazne prekrývajú s inými objektmi.
 
-![Dva ohraničujúce boxy prekrývajúce plechovku paradajkového pretlaku](../../../../../translated_images/sk/overlap-object-detection.d431e03cae75072a.webp)
+![Dva prekrývajúce sa orámovacie rámčeky okolo plechovky paradajkového pretlaku](../../../../../translated_images/sk/overlap-object-detection.d431e03cae75072a.webp)
 
-V príklade vyššie jeden ohraničujúci box označuje predikovanú plechovku paradajkového pretlaku s pravdepodobnosťou 78.3%. Druhý ohraničujúci box je o niečo menší a je vo vnútri prvého boxu s pravdepodobnosťou 64.3%. Váš kód môže skontrolovať ohraničujúce boxy, vidieť, že sa úplne prekrývajú, a ignorovať nižšiu pravdepodobnosť, pretože nie je možné, aby jedna plechovka bola vo vnútri druhej.
+V príklade vyššie jeden orámovací rámček označil predikovanú plechovku paradajkového pretlaku s pravdepodobnosťou 78,3 %. Druhý rámček je o niečo menší a nachádza sa vo vnútri prvého, pričom jeho pravdepodobnosť je 64,3 %. Váš kód môže skontrolovať orámovacie rámčeky, zistiť, že sa úplne prekrývajú, a ignorovať nižšiu pravdepodobnosť, pretože jedna plechovka nemôže byť vo vnútri druhej.
 
-✅ Dokážete si predstaviť situáciu, kde je platné detekovať jeden objekt vo vnútri druhého?
+✅ Napadá vám situácia, v ktorej je správne zistiť jeden objekt vo vnútri druhého?
 
 ## Opätovné trénovanie modelu
 
-Rovnako ako pri klasifikátore obrázkov, môžete opätovne vytrénovať váš model pomocou údajov zachytených vaším IoT zariadením. Použitie týchto údajov z reálneho sveta zabezpečí, že váš model bude dobre fungovať pri použití z vášho IoT zariadenia.
+Podobne ako pri klasifikátore obrázkov môžete model znova natrénovať pomocou údajov zachytených zariadením IoT. Použitím týchto údajov z reálneho sveta zaistíte, že model bude pri používaní zo zariadenia IoT fungovať správne.
 
-Na rozdiel od klasifikátora obrázkov nemôžete jednoducho označiť obrázok. Namiesto toho musíte skontrolovať každý ohraničujúci box detekovaný modelom. Ak je box okolo nesprávnej veci, musí byť odstránený, ak je na nesprávnom mieste, musí byť upravený.
+Na rozdiel od klasifikátora obrázkov nemôžete obrázok jednoducho označiť. Namiesto toho musíte skontrolovať každý orámovací rámček zistený modelom. Ak rámček obklopuje nesprávny objekt, treba ho odstrániť; ak sa nachádza na nesprávnom mieste, treba ho upraviť.
 
-### Úloha - opätovné trénovanie modelu
+### Úloha – opätovné natrénovanie modelu
 
-1. Uistite sa, že ste zachytili rôzne obrázky pomocou vášho IoT zariadenia.
+1. Uistite sa, že ste pomocou zariadenia IoT zachytili rôzne obrázky.
 
-1. Na karte **Predictions** vyberte obrázok. Uvidíte červené boxy označujúce ohraničujúce boxy detekovaných objektov.
+1. Na karte **Predikcie** vyberte obrázok. Uvidíte červené rámčeky označujúce orámovacie rámčeky zistených objektov.
 
-1. Prejdite každý ohraničujúci box. Najskôr ho vyberte a uvidíte vyskakovacie okno zobrazujúce značku. Použite úchyty na rohoch ohraničujúceho boxu na úpravu veľkosti, ak je to potrebné. Ak je značka nesprávna, odstráňte ju pomocou tlačidla **X** a pridajte správnu značku. Ak ohraničujúci box neobsahuje objekt, odstráňte ho pomocou tlačidla koša.
+1. Postupne skontrolujte každý orámovací rámček. Najprv ho vyberte a zobrazí sa kontextové okno so značkou. V prípade potreby upravte veľkosť pomocou úchytov v rohoch rámčeka. Ak je značka nesprávna, odstráňte ju pomocou tlačidla **X** a pridajte správnu značku. Ak orámovací rámček neobsahuje objekt, odstráňte ho tlačidlom koša.
 
-1. Po dokončení zatvorte editor a obrázok sa presunie z karty **Predictions** na kartu **Training Images**. Opakujte proces pre všetky predikcie.
+1. Po dokončení zavrite editor a obrázok sa presunie z karty **Predikcie** na kartu **Tréningové obrázky** . Opakujte postup pre všetky predikcie.
 
-1. Použite tlačidlo **Train** na opätovné vytrénovanie vášho modelu. Po jeho vytrénovaní publikujte iteráciu a aktualizujte vaše IoT zariadenie na použitie URL novej iterácie.
+1. Pomocou tlačidla **Trénovať** znova natrénujte model. Po dokončení tréningu publikujte iteráciu a aktualizujte zariadenie IoT tak, aby používalo adresu URL novej iterácie.
 
-1. Znovu nasadte váš kód a otestujte vaše IoT zariadenie.
+1. Znova nasaďte svoj kód a otestujte zariadenie IoT.
 
 ## Počítanie zásob
 
-Pomocou kombinácie počtu detekovaných objektov a ohraničujúcich boxov môžete počítať zásoby na poličke.
+Kombináciou počtu zistených objektov a orámovacích rámčekov môžete spočítať zásoby na polici.
 
-### Úloha - počítanie zásob
+### Úloha – počítanie zásob
 
-Postupujte podľa relevantného návodu nižšie na počítanie zásob pomocou výsledkov z detektora objektov z vášho IoT zariadenia:
+Podľa príslušného návodu nižšie spočítajte zásoby pomocou výsledkov detektora objektov zo zariadenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Jednodoskový počítač - Raspberry Pi/virtuálne zariadenie](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Výzva
 
-Dokážete detekovať nesprávne zásoby? Vytrénujte váš model na viacerých objektoch, potom aktualizujte vašu aplikáciu, aby vás upozornila, ak sú detekované nesprávne zásoby.
+Dokážete zistiť nesprávne umiestnený tovar? Natrénujte model na viacerých objektoch a potom aktualizujte aplikáciu tak, aby vás upozornila na zistenie nesprávneho tovaru.
 
-Možno to posuňte ešte ďalej a detekujte zásoby vedľa seba na tej istej poličke a zistite, či niečo bolo umiestnené na nesprávne miesto definovaním limitov na ohraničujúcich boxoch.
+Môžete zájsť ešte ďalej a zisťovať vedľa seba uložené zásoby na tej istej polici a pomocou vymedzenia hraníc orámovacích rámčekov zistiť, či niečo nebolo položené na nesprávne miesto.
 
-## Kvíz po prednáške
+## Kvíz po lekcii
 
-[Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-* Zistite viac o tom, ako navrhnúť end-to-end systém detekcie zásob z [príručky vzoru detekcie nedostatku zásob na okraji na Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Zistite ďalšie spôsoby, ako vytvoriť end-to-end maloobchodné riešenia kombinujúce rôzne IoT a cloudové služby sledovaním [Behind the scenes of a retail solution - Hands On! videa na YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Ďalšie informácie o návrhu komplexného systému detekcie zásob nájdete v príručke k vzoru [detekcie vypredaných zásob na okraji siete v dokumentácii Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Ďalšie spôsoby vytvárania komplexných maloobchodných riešení kombinujúcich rôzne služby IoT a cloudu spoznáte vo videu [Zákulisie maloobchodného riešenia – praktická ukážka! na YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
-## Úloha
+## Zadanie
 
-[Použite váš detektor objektov na okraji](assignment.md)
+[Použite svoj detektor objektov na okraji siete](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

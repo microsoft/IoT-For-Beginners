@@ -1,58 +1,58 @@
 # Geoaidat
 
-![Tämän oppitunnin yleiskatsaus sketchnotena](../../../../../translated_images/fi/lesson-14.63980c5150ae3c15.webp)
+![Tämän oppitunnin yleiskatsaus sketchnote-muodossa](../../../../../translated_images/fi/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvan teki [Nitya Narasimhan](https://github.com/nitya). Suurenna kuva napsauttamalla sitä.
 
-Tämä video tarjoaa yleiskatsauksen geoaidoista ja niiden käytöstä Azure Mapsissa, aiheita, joita käsitellään tässä oppitunnissa:
+Tässä videossa esitellään geoaidat ja niiden käyttö Azure Mapsissa. Näitä aiheita käsitellään tässä oppitunnissa:
 
-[![Geoaidat Azure Mapsissa Microsoft Developer IoT -ohjelmassa](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Geoaidat Azure Mapsin avulla – Microsoft Developer IoT -ohjelma](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa
 
-## Ennakkokysely
+## Oppituntia edeltävä tietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Oppituntia edeltävä tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Johdanto
 
-Viimeisten kolmen oppitunnin aikana olet käyttänyt IoT:ta paikantamaan kuorma-autoja, jotka kuljettavat tuotteitasi maatilaltasi käsittelykeskukseen. Olet tallentanut GPS-tiedot pilveen ja visualisoinut ne kartalla. Seuraava askel toimitusketjun tehokkuuden parantamisessa on saada ilmoitus, kun kuorma-auto on saapumassa käsittelykeskukseen, jotta purkamisesta vastaava tiimi voi olla valmiina trukkien ja muiden laitteiden kanssa heti ajoneuvon saapuessa. Näin purkaminen sujuu nopeasti, eikä sinun tarvitse maksaa kuorma-auton ja kuljettajan odotusajasta.
+Kolmen edellisen oppitunnin aikana olet käyttänyt IoT:tä maatilaltasi käsittelykeskukseen tuotteitasi kuljettavien kuorma-autojen sijainnin selvittämiseen. Olet tallentanut GPS-tietoja pilveen ja visualisoinut ne kartalla. Seuraava askel toimitusketjusi tehostamisessa on saada ilmoitus, kun kuorma-auto on saapumassa käsittelykeskukseen. Näin purkamiseen tarvittava henkilöstö voi valmistautua trukkien ja muiden laitteiden kanssa heti ajoneuvon saapuessa. Tällä tavoin kuorma-auto voidaan purkaa nopeasti, eikä sinun tarvitse maksaa kuorma-autosta ja kuljettajasta, jotka joutuvat odottamaan.
 
-Tässä oppitunnissa opit geoaidoista – määritellyistä maantieteellisistä alueista, kuten alueesta, joka on 2 km ajomatkan päässä käsittelykeskuksesta – ja siitä, miten testata, ovatko GPS-koordinaatit geoaidan sisä- vai ulkopuolella, jotta voit nähdä, onko GPS-anturi saapunut alueelle tai poistunut sieltä.
+Tässä oppitunnissa tutustut geoaidoihin eli määriteltyihin maantieteellisiin alueisiin, kuten alueeseen, joka sijaitsee enintään kahden minuutin ajomatkan päässä käsittelykeskuksesta. Opit myös tarkistamaan, ovatko GPS-koordinaatit geoaidan sisä- vai ulkopuolella, jotta voit selvittää, onko GPS-anturi saapunut alueelle tai poistunut sieltä.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [Mitä geoaidat ovat](../../../../../3-transport/lessons/4-geofences)
-* [Geoaidan määrittäminen](../../../../../3-transport/lessons/4-geofences)
-* [Pisteiden testaaminen geoaidan suhteen](../../../../../3-transport/lessons/4-geofences)
-* [Geoaidan käyttö palvelimettomassa koodissa](../../../../../3-transport/lessons/4-geofences)
+* [Mitä geoaidat ovat](#what-are-geofences)
+* [Geoaidan määrittäminen](#defining-a-geofence)
+* [Pisteiden tarkistaminen geoaidan suhteen](#testing-points-against-a-geofence)
+* [Geoaidan käyttäminen palvelimettomassa koodissa](#use-geofences-from-serverless-code)
 
-> 🗑 Tämä on projektin viimeinen oppitunti, joten kun olet suorittanut tämän oppitunnin ja tehtävän, muista siivota pilvipalvelusi. Tarvitset palvelut tehtävän suorittamiseen, joten varmista, että teet sen ensin.
+> 🗑 Tämä on projektin viimeinen oppitunti. Muista siis oppitunnin ja tehtävän suorittamisen jälkeen poistaa pilvipalvelusi. Tarvitset palveluita tehtävän suorittamiseen, joten varmista, että teet sen ensin.
 >
-> Katso tarvittaessa [projektin siivousopas](../../../clean-up.md) saadaksesi ohjeita.
+> Katso tarvittaessa ohjeet siitä, miten tämä tehdään, oppaasta [projektin siivoaminen](../../../clean-up.md) .
 
 ## Mitä geoaidat ovat
 
-Geoaidat ovat virtuaalisia rajoja todellisille maantieteellisille alueille. Geoaidat voivat olla ympyröitä, jotka määritellään pisteenä ja säteenä (esimerkiksi 100 m leveä ympyrä rakennuksen ympärillä), tai monikulmioita, jotka kattavat alueen, kuten koulun alueen, kaupungin rajat tai yliopiston tai toimiston kampuksen.
+Geoaidalla tarkoitetaan todellisen maantieteellisen alueen ympärille määritettyä virtuaalista rajaa. Geoaidat voivat olla ympyröitä, jotka määritetään pisteen ja säteen avulla (esimerkiksi rakennuksen ympärillä oleva 100 metrin levyinen ympyrä), tai monikulmioita, jotka kattavat esimerkiksi koulun piha-alueen, kaupungin rajat tai yliopiston tai toimistokampuksen.
 
-![Esimerkkejä geoaidoista: ympyrä Microsoftin yrityskaupan ympärillä ja monikulmio Microsoftin länsikampuksen ympärillä](../../../../../translated_images/fi/geofence-examples.172fbc534665769f.webp)
+![Esimerkkejä geoaidoista: ympyränmuotoinen geoaidata Microsoftin yrityskaupan ympärillä ja monikulmiogeoaidata Microsoftin läntisen kampuksen ympärillä](../../../../../translated_images/fi/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Olet ehkä jo käyttänyt geoaidoja tietämättäsi. Jos olet asettanut muistutuksen iOS-muistutussovelluksessa tai Google Keepissä sijainnin perusteella, olet käyttänyt geoaitaa. Nämä sovellukset luovat geoaidan annetun sijainnin perusteella ja ilmoittavat sinulle, kun puhelimesi saapuu geoaidan sisälle.
+> 💁 Olet ehkä jo käyttänyt geoaidat tietämättäsi. Jos olet asettanut sijaintiin perustuvan muistutuksen iOS:n Muistutukset-apissa tai Google Keepissä, olet käyttänyt geoaidan. Nämä sovellukset määrittävät geoaidan annetun sijainnin ympärille ja ilmoittavat, kun puhelimesi saapuu geoaidan sisäpuolelle.
 
 On monia syitä, miksi haluaisit tietää, onko ajoneuvo geoaidan sisä- vai ulkopuolella:
 
-* Purkamisen valmistelu – ilmoitus ajoneuvon saapumisesta paikalle mahdollistaa tiimin valmistautumisen ajoneuvon purkamiseen, mikä vähentää ajoneuvon odotusaikaa. Tämä voi mahdollistaa kuljettajan tekemään enemmän toimituksia päivässä vähemmällä odotusajalla.
-* Veronmukaisuus – jotkut maat, kuten Uusi-Seelanti, perivät dieselajoneuvoilta tiekuluja ajoneuvon painon perusteella vain julkisilla teillä ajettaessa. Geoaidat mahdollistavat julkisilla teillä ajetun matkan seuraamisen verrattuna yksityisteihin, kuten maatiloilla tai hakkuualueilla.
-* Varkauden valvonta – jos ajoneuvon pitäisi pysyä tietyllä alueella, kuten maatilalla, ja se poistuu geoaidan ulkopuolelle, se on voitu varastaa.
-* Sijaintimukaisuus – tietyt työmaan, maatilan tai tehtaan osat voivat olla kiellettyjä tietyiltä ajoneuvoilta, kuten ajoneuvoilta, jotka kuljettavat keinotekoisia lannoitteita ja torjunta-aineita, jotta ne eivät pääse orgaanista tuotantoa kasvattaville pelloille. Jos geoaidan sisälle mennään, ajoneuvo on sääntöjen vastainen, ja kuljettajalle voidaan ilmoittaa.
+* Valmistautuminen lastin purkamiseen – ilmoitus ajoneuvon saapumisesta paikalle antaa henkilöstölle mahdollisuuden valmistautua purkamaan kuorma, mikä lyhentää ajoneuvon odotusaikaa. Näin kuljettaja voi tehdä useampia toimituksia päivässä ja odottaa vähemmän.
+* Verosäännösten noudattaminen – joissakin maissa, kuten Uudessa-Seelannissa, dieselajoneuvoilta peritään maantieveroa ajoneuvon painon perusteella vain yleisillä teillä ajettaessa. Geoaidoilla voidaan seurata yleisillä teillä ajettuja kilometrejä yksityisteillä, kuten maatiloilla tai hakkuualueilla, ajettujen kilometrien sijaan.
+* Varkauksien valvonta – jos ajoneuvon pitäisi pysyä tietyllä alueella, kuten maatilalla, mutta se poistuu geoaidan alueelta, se on saatettu varastaa.
+* Sijaintisääntöjen noudattaminen – jotkin työmaan, maatilan tai tehtaan alueet voivat olla kiellettyjä tietyiltä ajoneuvoilta. Esimerkiksi keinolannoitteita ja torjunta-aineita kuljettavat ajoneuvot voidaan pitää poissa luomutuotteita kasvattavilta pelloilta. Jos ajoneuvo saapuu geoaidan rajaamalle alueelle, se rikkoo sääntöjä, ja kuljettajalle voidaan ilmoittaa asiasta.
 
-✅ Keksitkö muita käyttötarkoituksia geoaidoille?
+✅ Keksitkö muita geoaidan käyttötapoja?
 
-Azure Maps, palvelu, jota käytit viime oppitunnissa GPS-tietojen visualisointiin, mahdollistaa geoaidan määrittämisen ja pisteen testaamisen geoaidan suhteen.
+Azure Maps -palvelussa, jota käytit edellisellä oppitunnilla GPS-tietojen visualisointiin, voit määrittää geoaidat ja tarkistaa, onko piste niiden sisä- vai ulkopuolella.
 
 ## Geoaidan määrittäminen
 
-Geoaidat määritellään GeoJSON-muodossa, kuten edellisessä oppitunnissa kartalle lisätyt pisteet. Tässä tapauksessa kyseessä ei ole `FeatureCollection`, joka sisältää `Point`-arvoja, vaan `FeatureCollection`, joka sisältää `Polygon`.
+Geoaidat määritetään GeoJSON-muodossa samaan tapaan kuin edellisellä oppitunnilla karttaan lisätyt pisteet. Tässä tapauksessa kyseessä ei ole `FeatureCollection` koostuva `Point` vaan `FeatureCollection` sisältävä `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geoaidat määritellään GeoJSON-muodossa, kuten edellisessä oppitunnissa kart
 }
 ```
 
-Jokainen monikulmion piste määritellään pituus- ja leveysasteparina taulukossa, ja nämä pisteet ovat taulukossa, joka asetetaan `coordinates`-elementiksi. Edellisessä oppitunnissa `Point`-elementin `coordinates` oli taulukko, joka sisälsi kaksi arvoa, leveys- ja pituusasteen. `Polygon`-elementissä se on taulukko taulukoita, jotka sisältävät kaksi arvoa, pituus- ja leveysasteen.
+Monikulmion kukin piste määritetään pituus- ja leveysasteparina taulukossa. Nämä pisteet ovat taulukossa, joka asetetaan arvoksi `coordinates`Edellisen oppitunnin `Point` kohteessa `coordinates` oli taulukko, joka sisälsi kaksi arvoa, leveys- ja pituusasteen, kun taas `Polygon` se on taulukkojen taulukko, joka sisältää kaksi arvoa: pituus- ja leveysasteen.
 
-> 💁 Muista, että GeoJSON käyttää pisteille `pituus, leveys`, ei `leveys, pituus`.
+> 💁 Muista, että GeoJSON käyttää pisteissä `longitude, latitude` -arvoja, ei `latitude, longitude`
 
-Monikulmion koordinaattitaulukossa on aina yksi merkintä enemmän kuin monikulmion pisteiden lukumäärä, ja viimeinen merkintä on sama kuin ensimmäinen, sulkien monikulmion. Esimerkiksi suorakulmiossa olisi viisi pistettä.
+Monikulmion koordinaattitaulukossa on aina yksi alkio enemmän kuin monikulmiossa on pisteitä. Viimeinen alkio on sama kuin ensimmäinen, jolloin monikulmio sulkeutuu. Esimerkiksi suorakulmiossa olisi viisi pistettä.
 
 ![Suorakulmio koordinaatteineen](../../../../../translated_images/fi/polygon-points.302193da381cb415.webp)
 
-Yllä olevassa kuvassa on suorakulmio. Monikulmion koordinaatit alkavat vasemmasta yläkulmasta kohdasta 47,-122, sitten siirtyvät oikealle kohtaan 47,-121, sitten alas kohtaan 46,-121, sitten vasemmalle kohtaan 46,-122 ja lopuksi takaisin alkuun kohtaan 47,-122. Tämä antaa monikulmiolle viisi pistettä – vasen yläkulma, oikea yläkulma, oikea alakulma, vasen alakulma ja vasen yläkulma sulkemaan sen.
+Yllä olevassa kuvassa on suorakulmio. Monikulmion koordinaatit alkavat vasemmasta yläkulmasta kohdasta 47,-122, siirtyvät sitten oikealle kohtaan 47,-121, alas kohtaan 46,-121, vasemmalle kohtaan 46,-122 ja lopuksi takaisin ylös aloituspisteeseen 47,-122. Näin monikulmiossa on viisi pistettä: vasen yläkulma, oikea yläkulma, oikea alakulma, vasen alakulma ja lopuksi vasen yläkulma monikulmion sulkemiseksi.
 
-✅ Kokeile luoda GeoJSON-monikulmio kotisi tai koulusi ympärille. Käytä työkalua, kuten [GeoJSON.io](https://geojson.io/).
+✅ Kokeile luoda GeoJSON-monikulmio kotisi tai koulusi ympärille. Käytä esimerkiksi työkalua [GeoJSON.io](https://geojson.io/).
 
 ### Tehtävä – geoaidan määrittäminen
 
-Jotta geoaidan voi käyttää Azure Mapsissa, se täytyy ensin ladata Azure Maps -tilillesi. Kun se on ladattu, saat yksilöllisen tunnuksen, jota voit käyttää pisteen testaamiseen geoaidan suhteen. Geoaidat ladataan Azure Mapsiin käyttämällä karttojen verkkosovellusliittymää. Voit kutsua Azure Mapsin verkkosovellusliittymää työkalulla nimeltä [curl](https://curl.se).
+Jotta voit käyttää geoaidan Azure Mapsissa, se täytyy ensin ladata Azure Maps -tilillesi. Lataamisen jälkeen saat yksilöllisen tunnuksen, jonka avulla voit tarkistaa pisteen geoaidan suhteen. Geoaidan lataamiseen Azure Mapsiin tarvitaan Mapsin verkkosovellusliittymää. Voit kutsua Azure Mapsin verkkosovellusliittymää työkalulla nimeltä [curl](https://curl.se).
 
-> 🎓 Curl on komentorivityökalu, jolla voi tehdä pyyntöjä verkkopäätepisteisiin.
+> 🎓 Curl on komentorivityökalu, jolla lähetetään pyyntöjä verkkopäätepisteisiin
 
-1. Jos käytät Linuxia, macOS:ia tai Windows 10:n uudempaa versiota, curl on todennäköisesti jo asennettu. Suorita seuraava komento terminaalissasi tai komentorivillä tarkistaaksesi:
+1. Jos käytät Linuxia, macOS:ää tai Windows 10:n uudempaa versiota, curl on luultavasti jo asennettu. Tarkista asia suorittamalla seuraava komento päätteessä tai komentorivillä:
 
     ```sh
     curl --version
     ```
 
-    Jos curl-versiotietoja ei näy, sinun täytyy asentaa se [curl-lataussivulta](https://curl.se/download.html).
+    Jos curlin versiotietoja ei näy, sinun täytyy asentaa se sivulta [curlin lataussivu](https://curl.se/download.html).
 
-    > 💁 Jos olet kokenut Postmanin käyttäjä, voit käyttää sitä vaihtoehtoisesti.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Luo GeoJSON-tiedosto, joka sisältää monikulmion. Testaat tätä GPS-anturin avulla, joten luo monikulmio nykyisen sijaintisi ympärille. Voit joko luoda sen manuaalisesti muokkaamalla yllä annettua GeoJSON-esimerkkiä tai käyttää työkalua, kuten [GeoJSON.io](https://geojson.io).
+1. Luo GeoJSON-tiedosto, joka sisältää monikulmion. Testaat sitä GPS-anturillasi, joten luo monikulmio nykyisen sijaintisi ympärille. Voit luoda sen itse muokkaamalla yllä olevaa GeoJSON-esimerkkiä tai käyttää esimerkiksi työkalua [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON-tiedoston täytyy sisältää `FeatureCollection`, joka sisältää `Feature`-elementin, jonka `geometry`-tyyppi on `Polygon`.
+    GeoJSON-tiedoston tulee sisältää `FeatureCollection`, joka sisältää `Feature` jossa on `geometry` tyyppiä `Polygon`.
 
-    Sinun **TÄYTYY** myös lisätä `properties`-elementti samalle tasolle kuin `geometry`-elementti, ja sen täytyy sisältää `geometryId`:
+    Sinun **TÄYTYY** lisätä myös `properties` elementti samalle tasolle kuin `geometry` elementti. Sen tulee sisältää `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Jotta geoaidan voi käyttää Azure Mapsissa, se täytyy ensin ladata Azure Maps
     }
     ```
 
-    Jos käytät [GeoJSON.io](https://geojson.io), sinun täytyy manuaalisesti lisätä tämä elementti tyhjään `properties`-elementtiin joko ladattuasi JSON-tiedoston tai sovelluksen JSON-editorissa.
+    Jos käytät työkalua [GeoJSON.io](https://geojson.io/), sinun täytyy lisätä tämä kohde manuaalisesti tyhjään `properties` elementtiin joko JSON-tiedoston lataamisen jälkeen tai sovelluksen JSON-editorissa.
 
-    Tämä `geometryId` täytyy olla yksilöllinen tässä tiedostossa. Voit ladata useita geoaidat useina `Feature`-elementteinä `FeatureCollection`-elementissä samassa GeoJSON-tiedostossa, kunhan jokaisella on eri `geometryId`. Monikulmioilla voi olla sama `geometryId`, jos ne ladataan eri tiedostosta eri aikaan.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Tallenna tämä tiedosto nimellä `geofence.json` ja siirry sen tallennuspaikkaan terminaalissasi tai konsolissasi.
+1. Tallenna tämä tiedosto nimellä `geofence.json`ja siirry sitten päätteessä tai konsolissa kansioon, johon se on tallennettu.
 
-1. Suorita seuraava curl-komento luodaksesi geoaidan:
+1. Luo geoaidata suorittamalla seuraava curl-komento:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -152,9 +152,9 @@ Jotta geoaidan voi käyttää Azure Mapsissa, se täytyy ensin ladata Azure Maps
 
     Korvaa `<subscription_key>` URL-osoitteessa Azure Maps -tilisi API-avaimella.
 
-    URL-osoitetta käytetään karttatietojen lataamiseen `https://atlas.microsoft.com/mapData/upload`-sovellusliittymän kautta. Kutsussa on mukana `api-version`-parametri, joka määrittää, mitä Azure Maps -sovellusliittymää käytetään. Tämä mahdollistaa sovellusliittymän muuttumisen ajan myötä säilyttäen taaksepäin yhteensopivuuden. Ladattavan datan muoto on asetettu `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Tämä suorittaa POST-pyynnön lataussovellusliittymään ja palauttaa vastausotsikoiden listan, joka sisältää otsikon nimeltä `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Jotta geoaidan voi käyttää Azure Mapsissa, se täytyy ensin ladata Azure Maps
     content-length: 0
     ```
 
-    > 🎓 Kun kutsut verkkopäätepistettä, voit välittää parametreja kutsuun lisäämällä `?` ja sen jälkeen avain-arvoparit muodossa `avain=arvo`, erottaen avain-arvoparit `&`-merkillä.
+    > 🎓 Kun kutsut verkkopäätepistettä, voit välittää kutsulle parametreja lisäämällä siihen `?` ja sen jälkeen avain-arvopareja muodossa `key=value`, erottamalla avain-arvoparit toisistaan merkillä `&`.
 
-1. Azure Maps ei käsittele tätä välittömästi, joten sinun täytyy tarkistaa, onko latauspyyntö valmis käyttämällä `location`-otsikossa annettua URL-osoitetta. Tee GET-pyyntö tähän sijaintiin nähdäksesi tilan. Sinun täytyy lisätä tilausavaimesi `location`-URL-osoitteen loppuun lisäämällä `&subscription-key=<subscription_key>` URL-osoitteen loppuun, korvaten `<subscription_key>` Azure Maps -tilisi API-avaimella. Suorita seuraava komento:
+1. Azure Maps ei käsittele tätä heti, joten sinun täytyy tarkistaa, onko latauspyyntö valmistunut. Käytä tähän URL-osoitetta, joka annettiin `location` otsakkeessa. Tarkista tila lähettämällä GET-pyyntö tähän osoitteeseen. Sinun täytyy lisätä tilausavaimesi `location` URL-osoitteen loppuun lisäämällä `&subscription-key=<subscription_key>` loppuun ja korvaamalla `<subscription_key>` Azure Maps -tilisi API-avaimella. Suorita seuraava komento:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Korvaa `<location>` `location`-otsikon arvolla ja `<subscription_key>` Azure Maps -tilisi API-avaimella.
+    Korvaa `<location>` -otsakkeen arvolla ja `location` Azure Maps -tilisi API-avaimella. `<subscription_key>` Tarkista vastauksesta arvon
 
-1. Tarkista vastauksen `status`-arvo. Jos se ei ole `Succeeded`, odota minuutti ja yritä uudelleen.
+1. arvo `status` . Jos se ei ole `Succeeded`, odota minuutti ja yritä uudelleen.
 
-1. Kun tila palautuu arvolla `Succeeded`, katso vastauksen `resourceLocation`. Tämä sisältää yksityiskohdat GeoJSON-objektin yksilöllisestä tunnuksesta (tunnetaan nimellä UDID). UDID on arvo `metadata/`-kohdan jälkeen, mutta ei sisällä `api-version`-kohtaa. Esimerkiksi, jos `resourceLocation` oli:
+1. Kun tilaksi palautuu `Succeeded`, tarkista vastauksesta `resourceLocation` . Se sisältää tiedot yksilöllisestä tunnuksesta (jota kutsutaan UDID-tunnukseksi) GeoJSON-objektille. UDID-tunnus on arvo merkin `metadata/`jälkeen, mutta sitä seuraava `api-version`ei sisälly siihen. Jos esimerkiksi `resourceLocation` oli:
 
     ```json
     {
@@ -187,39 +187,40 @@ Jotta geoaidan voi käyttää Azure Mapsissa, se täytyy ensin ladata Azure Maps
     }
     ```
 
-    UDID olisi `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    UDID-tunnus olisi `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Pidä kopio tästä UDID:stä, sillä tarvitset sitä geoaidan testaamiseen.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Pisteiden testaaminen geoaidan suhteen
+## Pisteiden tarkistaminen geoaidan suhteen
 
-Kun monikulmio on ladattu Azure Mapsiin, voit testata pisteen nähdäksesi, onko se geoaidan sisä- vai ulkopuolella. Tämä tehdään tekemällä verkkosovellusliittymäpyyntö, jossa välitetään geoaidan UDID sekä testattavan pisteen leveys- ja pituusaste.
+Kun monikulmio on ladattu Azure Mapsiin, voit tarkistaa pisteen avulla, onko se geoaidan sisä- vai ulkopuolella. Tämä tehdään verkkosovellusliittymäpyynnöllä, johon välitetään geoaidan UDID-tunnus sekä tarkistettavan pisteen leveys- ja pituusaste.
 
-Kun teet tämän pyynnön, voit myös välittää arvon nimeltä `searchBuffer`. Tämä kertoo Maps-sovellusliittymälle, kuinka tarkka sen tulisi olla tuloksia palauttaessaan. Syynä tähän on, että GPS ei ole täysin tarkka, ja joskus sijainnit voivat olla metrejä tai enemmän pielessä. Oletusarvo hakupuskurille on 50 m, mutta voit asettaa arvot 0 m:stä 500 m:iin.
+Tätä pyyntöä tehdessäsi voit välittää myös arvon nimeltä `searchBuffer`. Se määrittää, kuinka tarkkoja tuloksia Mapsin sovellusliittymä palauttaa. Tämä on tarpeen, koska GPS ei ole täysin tarkka, ja sijainnit voivat joskus poiketa useita metrejä tai enemmänkin. Hakupuskurin oletusarvo on 50 m, mutta sen arvoksi voi asettaa 0–500 m.
 
-Kun tulokset palautetaan sovellusliittymäpyynnöstä, yksi tuloksen osista on `distance`, joka mitataan lähimpään pisteeseen geoaidan reunalla. Positiivinen arvo tarkoittaa, että piste on geoaidan ulkopuolella, negatiivinen arvo tarkoittaa, että se on geoaidan sisällä. Jos tämä etäisyys on pienempi kuin hakupuskuri, todellinen etäisyys palautetaan metreinä, muuten arvo on 999 tai -999. 999 tarkoittaa, että piste on geoaidan ulkopuolella enemmän kuin hakupuskuri, -999 tarkoittaa, että se on geoaidan sisällä enemmän kuin hakupuskuri.
+Kun sovellusliittymäkutsu palauttaa tuloksia, yksi tuloksen osista on `distance` geoaidan reunan lähimpään kohtaan mitattu etäisyys. Arvo on positiivinen, jos piste on geoaidan ulkopuolella, ja negatiivinen, jos se on geoaidan sisäpuolella. Jos etäisyys on hakupuskuria pienempi, palautetaan todellinen etäisyys metreinä. Muussa tapauksessa arvo on 999 tai -999. Arvo 999 tarkoittaa, että piste on geoaidan ulkopuolella hakupuskuria kauempana, ja -999 tarkoittaa, että se on geoaidan sisäpuolella hakupuskuria kauempana.
 
-![Geoaidan ympärillä 50 m hakupuskuri](../../../../../translated_images/fi/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geoaidata, jonka ympärillä on 50 metrin hakupuskuri](../../../../../translated_images/fi/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Yllä olevassa kuvassa geoaidalla on 50 m hakupuskuri.
+Yllä olevassa kuvassa geoaidan hakupuskuri on 50 m.
 
-* Piste geoaidan keskellä, hyvin hakupuskurin sisällä, on etäisyydellä **-999**
-* Piste hyvin hakupuskurin ulkopuolella on etäisyydellä **999**
-* Piste geoaidan sisällä ja hakupuskurin sisällä, 6 m päässä geoaidasta, on etäisyydellä **6 m**
-* Piste geoaidan ulkopuolella ja hakupuskurin sisällä, 39 m päässä geoaidasta, on etäisyydellä **39 m**
+* Geoaidan keskellä oleva piste, joka on selvästi hakupuskurin sisäpuolella, on etäisyydellä **-999**
+* Piste, joka on selvästi hakupuskurin ulkopuolella, on etäisyydellä **999**
+* Geoaidan ja hakupuskurin sisällä oleva piste, joka on 6 m:n päässä geoaidasta, on etäisyydellä **6 m**
+* Geoaidan ulkopuolella mutta hakupuskurin sisällä oleva piste, joka on 39 m:n päässä geoaidasta, on etäisyydellä **39 m**
 
-On tärkeää tietää etäisyys geoaidan reunaan ja yhdistää tämä tieto muihin tietoihin, kuten muihin GPS-lukemiin, nopeuteen ja tiekarttatietoihin, kun tehdään päätöksiä ajoneuvon sijainnin perusteella.
+On tärkeää tietää etäisyys geoaidan reunaan ja ottaa se huomioon yhdessä muiden tietojen, kuten muiden GPS-lukemien, nopeuden ja tietietojen kanssa, kun ajoneuvon sijaintiin perustuvia päätöksiä tehdään.
 
-Esimerkiksi, kuvittele GPS-lukemia, jotka osoittavat ajoneuvon ajavan tietä pitkin, joka kulkee geoaidan vieressä. Jos yksi GPS-arvo on epätarkka ja sijoittaa ajoneuvon geoaidan sisälle, vaikka sinne ei ole ajoneuvoyhteyttä, se voidaan jättää huomiotta.
+Kuvitellaan esimerkiksi, että GPS-lukemien mukaan ajoneuvo kulkee tietä pitkin, joka kulkee geoaidan vierestä. Jos yksittäinen GPS-arvo on epätarkka ja sijoittaa ajoneuvon geoaidan sisäpuolelle, vaikka alueelle ei pääse ajoneuvolla, virheellinen tieto voidaan sivuuttaa.
 
-![GPS-jälki, joka näyttää ajoneuvon kulkevan Microsoftin kampuksen ohi 520-tietä pitkin, GPS-lukemat tien varrella paitsi yksi kampuksella, geoaidan sisällä](../../../../../translated_images/fi/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Yllä olevassa kuvassa on geofence Microsoftin kampuksen osan päällä. Punainen viiva näyttää rekan ajavan pitkin 520-tietä, ja ympyrät osoittavat GPS-lukemat. Suurin osa näistä lukemista on tarkkoja ja sijaitsee 520-tien varrella, mutta yksi epätarkka lukema on geofencen sisällä. Tämä lukema ei voi olla oikea – ei ole teitä, joiden kautta rekka voisi yhtäkkiä poiketa 520-tieltä kampukselle ja palata sitten takaisin 520-tielle. Geofencen tarkistava koodi tarvitsee ottaa huomioon aiemmat lukemat ennen kuin se toimii geofencen testitulosten perusteella.
+![GPS-jälki, jossa ajoneuvo ohittaa Microsoftin kampuksen 520-tiellä. GPS-lukemat ovat tien varrella yhtä kampuksella, geofence-alueen sisällä olevaa lukemaa lukuun ottamatta](../../../../../translated_images/fi/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Mitä lisätietoja tarvitsisit tarkistaaksesi, voiko GPS-lukema olla oikea?
+Yllä olevassa kuvassa geofence-alue kattaa osan Microsoftin kampuksesta. Punainen viiva näyttää kuorma-auton ajavan 520-tiellä, ja ympyrät kuvaavat GPS-lukemia. Useimmat lukemat ovat tarkkoja ja 520-tien varrella, mutta yksi lukema on virheellinen ja sijaitsee geofence-alueen sisällä. Lukema ei mitenkään voi pitää paikkaansa: kuorma-autolle ei ole teitä, joita pitkin se voisi yhtäkkiä poiketa 520-tieltä kampukselle ja palata sitten takaisin 520-tielle. Geofence-aluetta tarkistavan koodin on otettava aiemmat lukemat huomioon ennen geofence-testin tulosten perusteella toimimista.
 
-### Tehtävä - testaa pisteitä geofenceä vastaan
+✅ Mitä lisätietoja sinun pitäisi tarkistaa, jotta voisit arvioida, onko GPS-lukema oikea?
 
-1. Aloita rakentamalla URL web-API-kyselyä varten. Muoto on:
+### Tehtävä – testaa pisteitä geofence-aluetta vasten
+
+1. Aloita muodostamalla verkko-API-kyselyn URL-osoite. Muoto on seuraava:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
@@ -227,29 +228,29 @@ Yllä olevassa kuvassa on geofence Microsoftin kampuksen osan päällä. Punaine
 
     Korvaa `<subscription_key>` Azure Maps -tilisi API-avaimella.
 
-    Korvaa `<UDID>` geofencen UDID:llä edellisestä tehtävästä.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Korvaa `<lat>` ja `<lon>` testattavalla leveys- ja pituusasteella.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Tämä URL käyttää `https://atlas.microsoft.com/spatial/geofence/json` API:a kysyäkseen GeoJSON:lla määriteltyä geofenceä. Se kohdistuu `1.0` API-versioon. `deviceId`-parametri on pakollinen ja sen tulee olla laitteen nimi, josta leveys- ja pituusaste tulevat.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Oletushakupuskuri on 50 m, ja voit muuttaa tätä lisäämällä lisäparametrin `searchBuffer=<distance>`, jossa `<distance>` on hakupuskurin etäisyys metreinä, välillä 0–500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Käytä curlia tehdäksesi GET-pyynnön tähän URL:iin:
+1. Tee GET-pyyntö tähän URL-osoitteeseen curl-komennolla:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Jos saat vastauskoodin `BadRequest` ja virheen:
+    > 💁 Jos saat vastauskoodin `BadRequest`, jonka virhe on:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > GeoJSON-tiedostostasi puuttuu `properties`-osio, jossa on `geometryId`. Sinun täytyy korjata GeoJSON-tiedostosi ja toistaa yllä olevat vaiheet uudelleen lataamiseksi ja uuden UDID:n saamiseksi.
+    > GeoJSON-tiedostostasi puuttuu tällöin `properties` osio, jossa on `geometryId`. Sinun on korjattava GeoJSON-tiedostosi ja toistettava sitten yllä olevat vaiheet ladataksesi sen uudelleen ja saadaksesi uuden UDID-tunnisteen.
 
-1. Vastaus sisältää listan `geometries`, yhden jokaiselle GeoJSON:lla määritetylle polygonille, joita käytettiin geofencen luomiseen. Jokaisella geometrialla on kolme kiinnostavaa kenttää: `distance`, `nearestLat` ja `nearestLon`.
+1. Vastauksessa on luettelo `geometries`, yksi kullekin geofence-alueen luomiseen käytetyssä GeoJSON-tiedostossa määritellylle polygonille. Jokaisessa geometriassa on kolme kiinnostavaa kenttää: `distance`, `nearestLat` ja `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Yllä olevassa kuvassa on geofence Microsoftin kampuksen osan päällä. Punaine
     }
     ```
 
-    * `nearestLat` ja `nearestLon` ovat geofencen reunalla olevan pisteen leveys- ja pituusaste, joka on lähimpänä testattavaa sijaintia.
+    * `nearestLat` sekä `nearestLon` ovat sen pisteen leveys- ja pituusasteet, joka sijaitsee geofence-alueen reunalla lähimpänä testattavaa sijaintia.
 
-    * `distance` on etäisyys testattavasta sijainnista lähimpään pisteeseen geofencen reunalla. Negatiiviset arvot tarkoittavat geofencen sisällä, positiiviset ulkopuolella. Tämä arvo on alle 50 (oletushakupuskuri) tai 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Toista tämä useita kertoja sijainneilla geofencen sisällä ja ulkopuolella.
+1. Toista tämä useita kertoja geofence-alueen sisä- ja ulkopuolisilla sijainneilla.
 
-## Käytä geofencejä serverittömästä koodista
+## Geofence-alueiden käyttö palvelimettomassa koodissa
 
-Voit nyt lisätä uuden triggerin Functions-sovellukseesi testataksesi IoT Hubin GPS-tapahtumatietoja geofenceä vastaan.
+Voit nyt lisätä Functions-sovellukseesi uuden käynnistimen, joka testaa IoT Hubin GPS-tapahtumatietoja geofence-aluetta vasten.
 
 ### Kuluttajaryhmät
 
-Kuten muistat aiemmista oppitunneista, IoT Hub mahdollistaa tapahtumien uudelleen toistamisen, jotka on vastaanotettu hubissa mutta joita ei ole käsitelty. Mutta mitä tapahtuu, jos useita triggereitä yhdistetään? Miten se tietää, mikä niistä on käsitellyt mitkä tapahtumat?
+Kuten muistat aiemmista oppitunneista, IoT Hubissa voit toistaa tapahtumia, jotka keskus on vastaanottanut mutta joita ei ole käsitelty. Mutta mitä tapahtuu, jos useita käynnistimiä yhdistetään? Mistä se tietää, mikä niistä on käsitellyt mitkäkin tapahtumat?
 
-Vastaus on, että se ei tiedä! Sen sijaan voit määritellä useita erillisiä yhteyksiä tapahtumien lukemiseen, ja jokainen niistä voi hallita lukemattomien viestien uudelleen toistoa. Näitä kutsutaan *kuluttajaryhmiksi*. Kun yhdistät päätepisteeseen, voit määrittää, mihin kuluttajaryhmään haluat yhdistää. Sovelluksesi jokainen komponentti yhdistyy eri kuluttajaryhmään.
+Vastaus on, ettei se voi tietää.! Sen sijaan voit määrittää useita erillisiä yhteyksiä tapahtumien lukemista varten, ja kukin niistä voi hallita lukemattomien viestien toistamista. Näitä kutsutaan *kuluttajaryhmiksi*. Kun muodostat yhteyden päätepisteeseen, voit määrittää, mihin kuluttajaryhmään haluat muodostaa yhteyden. Sovelluksesi kukin osa muodostaa yhteyden eri kuluttajaryhmään.
 
-![Yksi IoT Hub, jossa 3 kuluttajaryhmää jakaa samat viestit 3 eri Functions-sovellukseen](../../../../../translated_images/fi/consumer-groups.a3262e26fc27ba20.webp)
+![Yksi IoT Hub, jossa on kolme kuluttajaryhmää, jotka jakavat samat viestit kolmelle eri Functions-sovellukselle](../../../../../translated_images/fi/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoriassa jopa 5 sovellusta voi yhdistyä jokaiseen kuluttajaryhmään, ja ne kaikki vastaanottavat viestejä niiden saapuessa. Paras käytäntö on, että vain yksi sovellus käyttää kutakin kuluttajaryhmää välttääkseen viestien kaksoiskäsittelyn ja varmistaakseen, että kaikki jonossa olevat viestit käsitellään oikein uudelleenkäynnistyksen yhteydessä. Esimerkiksi, jos käynnistäisit Functions-sovelluksesi paikallisesti sekä pilvessä, ne molemmat käsittelisivät viestejä, mikä johtaisi kaksoiskopioihin tallennustilin blob-tallennuksessa.
+Teoriassa kuhunkin kuluttajaryhmään voi yhdistää enintään viisi sovellusta, ja kaikki ne vastaanottavat viestit niiden saapuessa. On suositeltavaa, että kuhunkin kuluttajaryhmään käyttää vain yksi sovellus. Näin vältetään viestien käsittely useaan kertaan ja varmistetaan, että uudelleenkäynnistyksen yhteydessä kaikki jonossa olevat viestit käsitellään oikein. Jos esimerkiksi käynnistäisit Functions-sovelluksesi paikallisesti ja ajaisit sitä samalla pilvessä, molemmat käsittelisivät viestejä, jolloin tallennustilille tallentuisi päällekkäisiä blob-objekteja.
 
-Jos tarkastelet IoT Hub -triggerin `function.json`-tiedostoa, jonka loit aiemmassa oppitunnissa, näet kuluttajaryhmän tapahtumahub-triggerin sitomisosiossa:
+Jos tarkastelet `function.json` tiedostoa aiemmassa oppitunnissa luomaasi IoT Hub -käynnistintä varten, näet kuluttajaryhmän tapahtumakeskuksen käynnistimen sidontaosiossa:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Kun luot IoT Hubin, saat `$Default`-kuluttajaryhmän oletuksena. Jos haluat lisätä uuden triggerin, voit lisätä sen käyttämällä uutta kuluttajaryhmää.
+Kun luot IoT Hubin, saat oletusarvoisesti luodun `$Default` kuluttajaryhmän. Jos haluat lisätä toisen käynnistimen, voit tehdä sen luomalla uuden kuluttajaryhmän.
 
-> 💁 Tässä oppitunnissa käytät eri funktiota geofencen testaamiseen kuin GPS-tietojen tallentamiseen. Tämä on tarkoitettu näyttämään, miten kuluttajaryhmiä käytetään ja koodin erottaminen helpottamaan lukemista ja ymmärtämistä. Tuotantosovelluksessa on monia tapoja, joilla voit suunnitella tämän – laittamalla molemmat yhteen funktioon, käyttämällä triggeriä tallennustilillä funktiota geofencen tarkistamiseen tai käyttämällä useita funktioita. Ei ole yhtä "oikeaa tapaa", vaan se riippuu sovelluksesi muusta rakenteesta ja tarpeistasi.
+> 💁 Tässä oppitunnissa käytät eri funktiota geofence-alueen testaamiseen kuin sitä, jota käytetään GPS-tietojen tallentamiseen. Näin näet, miten kuluttajaryhmiä käytetään ja miten koodi voidaan erottaa osiin, jotta sitä on helpompi lukea ja ymmärtää. Tuotantosovelluksessa tämän voi toteuttaa monella tavalla: molemmat voidaan sijoittaa yhteen funktioon, tallennustilille voidaan määrittää käynnistin, joka suorittaa geofence-alueen tarkistavan funktion, tai voidaan käyttää useita funktioita. Yhtä oikeaa tapaa ei ole, vaan sopiva ratkaisu riippuu sovelluksesi muista osista ja tarpeistasi.
 
-### Tehtävä - luo uusi kuluttajaryhmä
+### Tehtävä – luo uusi kuluttajaryhmä
 
-1. Suorita seuraava komento luodaksesi uuden kuluttajaryhmän nimeltä `geofence` IoT Hubillesi:
+1. Luo IoT Hubiisi uusi kuluttajaryhmä nimeltä `geofence` suorittamalla seuraava komento:
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubin nimellä, jota käytit.
+    Korvaa `<hub_name>` IoT Hubillesi antamallasi nimellä.
 
-1. Jos haluat nähdä kaikki kuluttajaryhmät IoT Hubille, suorita seuraava komento:
+1. Jos haluat nähdä kaikki IoT Hubin kuluttajaryhmät, suorita seuraava komento:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Korvaa `<hub_name>` IoT Hubin nimellä, jota käytit. Tämä listaa kaikki kuluttajaryhmät.
+    Korvaa `<hub_name>` IoT Hubillesi antamallasi nimellä. Komento luettelee kaikki kuluttajaryhmät.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Kun luot IoT Hubin, saat `$Default`-kuluttajaryhmän oletuksena. Jos haluat lis�
     geofence  gps-sensor
     ```
 
-> 💁 Kun suoritat IoT Hub -tapahtumamonitorin aiemmassa oppitunnissa, se yhdistyi `$Default`-kuluttajaryhmään. Tämän vuoksi et voi suorittaa tapahtumamonitoria ja tapahtumatriggeriä samanaikaisesti. Jos haluat suorittaa molemmat, voit käyttää muita kuluttajaryhmiä kaikille Functions-sovelluksillesi ja pitää `$Default` tapahtumamonitorille.
+> 💁 Kun suoritit aiemmassa oppitunnissa IoT Hubin tapahtumavalvonnan, se muodosti yhteyden `$Default` kuluttajaryhmään. Siksi et voi suorittaa tapahtumavalvontaa ja tapahtumakäynnistintä yhtä aikaa. Jos haluat käyttää molempia, voit määrittää kaikille funktiosovelluksillesi muut kuluttajaryhmät ja jättää `$Default` tapahtumavalvonnan käyttöön.
 
-### Tehtävä - luo uusi IoT Hub -triggeri
+### Tehtävä – luo uusi IoT Hub -käynnistin
 
-1. Lisää uusi IoT Hub -tapahtumatriggeri `gps-trigger`-Functions-sovellukseen, jonka loit aiemmassa oppitunnissa. Nimeä tämä funktio `geofence-trigger`.
+1. Lisää uusi IoT Hubin tapahtumakäynnistin aiemmin luomaasi `gps-trigger` funktiosovellukseen. Nimeä tämä funktio `geofence-trigger`.
 
-    > ⚠️ Voit viitata [ohjeisiin IoT Hub -tapahtumatriggerin luomisesta projektista 2, oppitunti 5 tarvittaessa](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet IoT Hubin tapahtumakäynnistimen luomiseen projektin 2 oppitunnista 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Määritä IoT Hub -yhteysmerkkijono `function.json`-tiedostossa. `local.settings.json` jaetaan kaikkien Functions-sovelluksen triggerien kesken.
+1. Määritä IoT Hubin yhteysmerkkijono `function.json` tiedostossa. Arvo `local.settings.json` on yhteinen Function Appin kaikille käynnistimille.
 
-1. Päivitä `function.json`-tiedoston `consumerGroup`-arvo viittaamaan uuteen `geofence`-kuluttajaryhmään:
+1. Päivitä arvon `consumerGroup` määritys `function.json` tiedostossa siten, että se viittaa uuteen `geofence` kuluttajaryhmään:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Tarvitset Azure Maps -tilisi tilausavaimen tässä triggerissä, joten lisää uusi merkintä `local.settings.json`-tiedostoon nimeltä `MAPS_KEY`.
+1. Tässä käynnistimessä sinun on käytettävä Azure Maps -tilisi tilausavainta, joten lisää uusi merkintä `local.settings.json` tiedostoon nimellä `MAPS_KEY`.
 
-1. Suorita Functions-sovellus varmistaaksesi, että se yhdistyy ja käsittelee viestejä. Aiemman oppitunnin `iot-hub-trigger` suoritetaan myös ja lataa blobit tallennukseen.
+1. Varmista suorittamalla Functions-sovellus, että se muodostaa yhteyden ja käsittelee viestejä. Myös aiemman oppitunnin `iot-hub-trigger` suoritetaan ja blob-objekteja ladataan tallennustilaan.
 
-    > Välttääksesi GPS-lukemien kaksoiskappaleet blob-tallennuksessa, voit pysäyttää pilvessä toimivan Functions-sovelluksen. Voit tehdä tämän seuraavalla komennolla:
+    > Voit välttää päällekkäiset GPS-lukemat blob-tallennustilassa pysäyttämällä pilvessä käynnissä olevan Functions-sovelluksen. Suorita tätä varten seuraava komento:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Korvaa `<functions_app_name>` Functions-sovelluksen nimellä, jota käytit.
+    > Korvaa `<functions_app_name>` Functions-sovelluksellesi antamallasi nimellä.
     >
-    > Voit käynnistää sen uudelleen seuraavalla komennolla:
+    > Voit käynnistää sen myöhemmin uudelleen seuraavalla komennolla:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Korvaa `<functions_app_name>` Functions-sovelluksen nimellä, jota käytit.
+    > Korvaa `<functions_app_name>` Functions-sovelluksellesi antamallasi nimellä.
 
-### Tehtävä - testaa geofenceä triggeristä
+### Tehtävä – testaa geofence-aluetta käynnistimestä
 
-Aiemmin tässä oppitunnissa käytit curlia kysyäksesi geofenceä nähdäksesi, sijaitseeko piste sisällä vai ulkona. Voit tehdä samanlaisen web-pyynnön triggerisi sisältä.
+Aiemmin tässä oppitunnissa käytit curl-komentoa kysyäksesi, sijaitsiko piste geofence-alueen sisä- vai ulkopuolella. Voit tehdä vastaavan verkkopyynnön myös käynnistimestäsi.
 
-1. Geofencen kysymiseen tarvitset sen UDID:n. Lisää uusi merkintä `local.settings.json`-tiedostoon nimeltä `GEOFENCE_UDID` tämän arvon kanssa.
+1. Geofence-alueen kyselyä varten tarvitset sen UDID-tunnisteen. Lisää `local.settings.json` tiedostoon uusi merkintä nimeltä `GEOFENCE_UDID` ja anna sille tämä arvo.
 
-1. Avaa uuden `geofence-trigger`-triggerin `__init__.py`-tiedosto.
+1. Avaa uuden `__init__.py` käynnistimen `geofence-trigger` tiedosto.
 
-1. Lisää seuraava tuonti tiedoston alkuun:
+1. Lisää seuraava import-rivi tiedoston alkuun:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Aiemmin tässä oppitunnissa käytit curlia kysyäksesi geofenceä nähdäksesi,
     import requests
     ```
 
-    `requests`-paketti mahdollistaa web-API-kutsujen tekemisen. Azure Mapsilla ei ole Python SDK:ta, joten sinun täytyy tehdä web-API-kutsuja käyttääksesi sitä Python-koodista.
+    -paketin `requests` avulla voit tehdä verkko-API-kutsuja. Azure Mapsilla ei ole Python SDK:ta, joten sen käyttämiseen Python-koodissa sinun on tehtävä verkko-API-kutsuja.
 
-1. Lisää seuraavat 2 riviä `main`-metodin alkuun saadaksesi Maps-tilausavaimen:
+1. Lisää seuraavat kaksi riviä `main` metodin alkuun Mapsin tilausavaimen hakemista varten:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Lisää `for event in events`-silmukan sisään seuraava koodi saadaksesi leveys- ja pituusasteen jokaisesta tapahtumasta:
+1. -silmukan `for event in events` sisään lisää seuraava koodi, jolla saat jokaisesta tapahtumasta leveys- ja pituusasteet:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Aiemmin tässä oppitunnissa käytit curlia kysyäksesi geofenceä nähdäksesi,
     lon = event_body['gps']['lon']
     ```
 
-    Tämä koodi muuntaa tapahtuman rungon JSON-muodosta sanakirjaksi ja poimii `lat` ja `lon` `gps`-kentästä.
+    Tämä koodi muuntaa tapahtuman rungon JSON-tiedot sanakirjaksi ja poimii sitten `lat` ja `lon` kentästä `gps` .
 
-1. Kun käytät `requests`-kirjastoa, pitkän URL:n rakentamisen sijaan, kuten teit curlilla, voit käyttää vain URL-osaa ja välittää parametrit sanakirjana. Lisää seuraava koodi määrittääksesi kutsuttavan URL:n ja konfiguroidaksesi parametrit:
+1. Kun käytät `requests`-toimintoa, sinun ei tarvitse muodostaa pitkää URL-osoitetta kuten curl-komennolla. Voit käyttää pelkkää URL-osaa ja välittää parametrit sanakirjana. Lisää seuraava koodi kutsuttavan URL-osoitteen määrittämistä ja parametrien asettamista varten:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,16 +414,16 @@ Aiemmin tässä oppitunnissa käytit curlia kysyäksesi geofenceä nähdäksesi,
     }
     ```
 
-    `params`-sanakirjan kohteet vastaavat avain-arvopareja, joita käytit kutsuessasi web-API:a curlilla.
+    -sanakirjan `params` alkiot vastaavat avain-arvopareja, joita käytit kutsuessasi verkko-API:a curl-komennolla.
 
-1. Lisää seuraavat koodirivit kutsuaksesi web-API:a:
+1. Lisää seuraavat rivit verkko-API:n kutsumista varten:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Tämä kutsuu URL:ia parametreilla ja saa takaisin vastausobjektin.
+    Tämä kutsuu URL-osoitetta parametreineen ja saa vastaukseksi vastausobjektin.
 
 1. Lisää tämän alle seuraava koodi:
 
@@ -439,35 +440,35 @@ Aiemmin tässä oppitunnissa käytit curlia kysyäksesi geofenceä nähdäksesi,
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Tämä koodi olettaa yhden geometrian ja poimii etäisyyden tästä yksittäisestä geometriasta. Se sitten kirjaa eri viestejä etäisyyden perusteella.
+    Tässä koodissa oletetaan, että geometrioita on yksi, ja poimitaan etäisyys kyseisestä geometriasta. Tämän jälkeen lokiin kirjataan etäisyyden perusteella eri viestejä.
 
-1. Suorita tämä koodi. Näet lokitulosteessa, ovatko GPS-koordinaatit geofencen sisällä vai ulkopuolella, etäisyyden kanssa, jos piste on 50 metrin sisällä. Kokeile tätä koodia eri geofenceillä GPS-anturin sijainnin perusteella, kokeile siirtää anturia (esimerkiksi WiFi-yhteyden kautta mobiilipuhelimesta tai eri koordinaateilla virtuaalisessa IoT-laitteessa) nähdäksesi muutoksen.
+1. Suorita tämä koodi. Lokitulosteesta näet, ovatko GPS-koordinaatit geofence-alueen sisä- vai ulkopuolella. Jos piste on enintään 50 metrin päässä, näet myös etäisyyden. Kokeile koodia eri geofence-alueilla GPS-anturin sijainnin mukaan ja kokeile anturin siirtämistä (esimerkiksi jakamalla mobiilipuhelimen Wi-Fi-yhteys tai käyttämällä virtuaalisen IoT-laitteen eri koordinaatteja) nähdäksesi, miten tulos muuttuu.
 
-1. Kun olet valmis, ota tämä koodi käyttöön Functions-sovelluksessasi pilvessä. Älä unohda ottaa käyttöön uusia sovellusasetuksia.
+1. Kun olet valmis, ota tämä koodi käyttöön pilvessä olevassa Functions-sovelluksessasi. Muista ottaa käyttöön myös uudet sovellusasetukset.
 
-    > ⚠️ Voit viitata [ohjeisiin sovellusasetusten lataamisesta projektista 2, oppitunti 5 tarvittaessa](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet sovellusasetusten lataamiseen projektin 2 oppitunnista 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Voit viitata [ohjeisiin Functions-sovelluksen käyttöönotosta projektista 2, oppitunti 5 tarvittaessa](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Voit tarvittaessa katsoa [ohjeet Functions-sovelluksen käyttöönottoon projektin 2 oppitunnista 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Löydät tämän koodin [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) -kansiosta.
+> 💁 Löydät tämän koodin [koodin/functions](../../../../../3-transport/lessons/4-geofences/code/functions) kansiosta.
 
 ---
 
 ## 🚀 Haaste
 
-Tässä oppitunnissa lisäsit yhden geofencen käyttämällä GeoJSON-tiedostoa, jossa on yksi polygoni. Voit ladata useita polygoneja samanaikaisesti, kunhan niillä on eri `geometryId`-arvot `properties`-osiossa.
+Tässä oppitunnissa lisäsit yhden geofence-alueen käyttämällä GeoJSON-tiedostoa, jossa oli yksi polygoni. Voit ladata useita polygoneja samalla kertaa, kunhan niillä on eri `geometryId` arvot `properties` osiossa.
 
-Kokeile ladata GeoJSON-tiedosto, jossa on useita polygoneja, ja säädä koodiasi löytääksesi, mikä polygoni on lähimpänä GPS-koordinaatteja tai missä ne sijaitsevat.
+Kokeile ladata GeoJSON-tiedosto, jossa on useita polygoneja, ja muokkaa koodiasi selvittämään, minkä polygonin sisällä GPS-koordinaatit ovat tai mitä polygonia ne lähimpänä ovat.
 
-## Oppitunnin jälkeinen kysely
+## Oppitunnin jälkeinen tietovisa
 
-[Oppitunnin jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Oppitunnin jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
 ## Kertaus ja itseopiskelu
 
-* Lue lisää geofenceistä ja niiden käyttötapauksista [Geofencing-sivulta Wikipediassa](https://en.wikipedia.org/wiki/Geo-fence).
-* Lue lisää Azure Maps geofencing API:sta [Microsoft Azure Maps Spatial - Get Geofence -dokumentaatiosta](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Lue lisää kuluttajaryhmistä [Azure Event Hubs -ominaisuudet ja terminologia - Event consumers -dokumentaatiosta Microsoft Docsissa](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Lue lisää geofence-alueista ja niiden käyttökohteista [Wikipedian Geofencing-sivulta](https://en.wikipedia.org/wiki/Geo-fence).
+* Lue lisää Azure Mapsin geofencing-rajapinnasta [Microsoft Azure Maps Spatial - Get Geofence -dokumentaatiosta](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Lue lisää kuluttajaryhmistä [Microsoftin dokumentaation Azure Event Hubsin ominaisuudet ja terminologia – tapahtumien kuluttajat -osiosta](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Tehtävä
 
@@ -475,5 +476,7 @@ Kokeile ladata GeoJSON-tiedosto, jossa on useita polygoneja, ja säädä koodias
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

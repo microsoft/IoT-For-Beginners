@@ -1,17 +1,19 @@
-# Usporedba i kontrast mikrokontrolera i jednopločnih računala
+# Usporedite mikrokontrolere i jednopločna računala te istaknite njihove razlike
 
 ## Upute
 
-Ova lekcija obuhvatila je mikrokontrolere i jednopločna računala. Izradite tablicu koja uspoređuje i kontrastira ove dvije tehnologije te navedite barem 2 razloga zašto biste koristili mikrokontroler umjesto jednopločnog računala, i barem 2 razloga zašto biste koristili jednopločno računalo umjesto mikrokontrolera.
+U ovoj su lekciji obrađeni mikrokontroleri i jednopločna računala. Izradite tablicu u kojoj ćete ih usporediti i istaknuti njihove razlike. Navedite najmanje 2 razloga zašto biste odabrali mikrokontroler umjesto jednopločnog računala i najmanje 2 razloga zašto biste odabrali jednopločno računalo umjesto mikrokontrolera.
 
 ## Rubrika
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Izrada tablice za usporedbu mikrokontrolera i jednopločnih računala | Izrađen popis s više stavki koje ispravno uspoređuju i kontrastiraju | Izrađen popis s samo nekoliko stavki | Izrađen samo jedan ili nijedan element za usporedbu i kontrast |
-| Razlozi za korištenje jednog u odnosu na drugo | Navedena 2 ili više razloga za mikrokontrolere i 2 ili više razloga za jednopločna računala | Navedeno samo 1-2 razloga za mikrokontrolere i 1-2 razloga za jednopločna računala | Nije navedeno 1 ili više razloga za mikrokontrolere ili jednopločna računala |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Izradite tablicu za usporedbu mikrokontrolera i jednopločnih računala | Izrađena je lista s više stavki koje točno uspoređuju mikrokontrolere i jednopločna računala te ističu njihove razlike | Izrađena je lista sa samo nekoliko stavki | Navedena je samo jedna stavka ili nije navedena nijedna stavka za usporedbu i isticanje razlika |
+| Razlozi za odabir jedne mogućnosti umjesto druge | Navedena su 2 ili više razloga za odabir mikrokontrolera i 2 ili više razloga za odabir jednopločnih računala | Navedeno je samo 1–2 razloga za odabir mikrokontrolera i 1–2 razloga za odabir jednopločnog računala | Nije naveden nijedan razlog za odabir mikrokontrolera ili jednopločnog računala |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

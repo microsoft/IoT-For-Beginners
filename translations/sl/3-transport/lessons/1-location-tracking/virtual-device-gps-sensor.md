@@ -1,69 +1,69 @@
-# Branje GPS podatkov - Virtualna IoT strojna oprema
+# Branje podatkov GPS – navidezna strojna oprema IoT
 
-V tem delu lekcije boste svoji virtualni IoT napravi dodali GPS senzor in prebrali vrednosti iz njega.
+V tem delu lekcije boste navidezni napravi IoT dodali senzor GPS in odčitavali njegove vrednosti.
 
-## Virtualna strojna oprema
+## Navidezna strojna oprema
 
-Virtualna IoT naprava bo uporabljala simuliran GPS senzor, ki je dostopen prek UART preko serijskega porta.
+Navidezna naprava IoT bo uporabljala simuliran senzor GPS, do katerega je mogoče dostopati prek UART-a prek zaporednih vrat.
 
-Fizični GPS senzor ima anteno za sprejemanje radijskih valov iz GPS satelitov in pretvarjanje GPS signalov v GPS podatke. Virtualna različica to simulira tako, da omogoča nastavitev zemljepisne širine in dolžine, pošiljanje surovih NMEA stavkov ali nalaganje GPX datoteke z več lokacijami, ki se lahko vračajo zaporedno.
+Fizični senzor GPS ima anteno za sprejem radijskih valov satelitov GPS in pretvorbo signalov GPS v podatke GPS. Navidezna različica to simulira tako, da lahko nastavite zemljepisno širino in dolžino, pošljete surove stavke NMEA ali naložite datoteko GPX z več lokacijami, ki jih je mogoče vračati zaporedoma.
 
-> 🎓 NMEA stavki bodo obravnavani kasneje v tej lekciji
+> 🎓 Stavke NMEA bomo obravnavali pozneje v tej lekciji
 
 ### Dodajanje senzorja v CounterFit
 
-Za uporabo virtualnega GPS senzorja ga morate dodati v aplikacijo CounterFit.
+Če želite uporabiti navidezni senzor GPS, ga morate dodati v aplikacijo CounterFit.
 
-#### Naloga - dodajte senzor v CounterFit
+#### Naloga – dodajte senzor v CounterFit
 
-Dodajte GPS senzor v aplikacijo CounterFit.
+Dodajte senzor GPS v aplikacijo CounterFit.
 
-1. Ustvarite novo Python aplikacijo na svojem računalniku v mapi `gps-sensor` z eno datoteko `app.py` in Python virtualnim okoljem ter dodajte CounterFit pip pakete.
+1. V računalniku ustvarite novo aplikacijo Python v mapi z imenom `gps-sensor` z eno samo datoteko z imenom `app.py` in navideznim okoljem Python ter dodajte pakete pip za CounterFit.
 
-    > ⚠️ Lahko se sklicujete na [navodila za ustvarjanje in nastavitev CounterFit Python projekta v lekciji 1, če je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje in nastavitev projekta CounterFit Python v 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Namestite dodatni Pip paket za namestitev CounterFit shima, ki lahko komunicira s senzorji na osnovi UART preko serijske povezave. Prepričajte se, da to nameščate iz terminala z aktiviranim virtualnim okoljem.
+1. Namestite dodaten paket Pip, da namestite prilagoditveni modul CounterFit, ki lahko komunicira s senzorji, ki uporabljajo UART, prek zaporedne povezave. Paket namestite v terminalu, v katerem je aktivirano navidezno okolje.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Prepričajte se, da je CounterFit spletna aplikacija zagnana.
+1. Prepričajte se, da se spletna aplikacija CounterFit izvaja.
 
-1. Ustvarite GPS senzor:
+1. Ustvarite senzor GPS:
 
-    1. V polju *Create sensor* v podoknu *Sensors* izberite *Sensor type* in izberite *UART GPS*.
+    1. V polju *Ustvari senzor* v podoknu *Senzorji* odprite spustni seznam v polju *Vrsta senzorja* in izberite *UART GPS*.
 
-    1. Pustite *Port* nastavljen na */dev/ttyAMA0*.
+    1. Pustite vrednost za *Vrata* nastavljeno na */dev/ttyAMA0*
 
-    1. Izberite gumb **Add**, da ustvarite GPS senzor na portu `/dev/ttyAMA0`.
+    1. Izberite gumb **Dodaj** za ustvarjanje senzorja GPS na vratih `/dev/ttyAMA0`
 
-    ![Nastavitve GPS senzorja](../../../../../translated_images/sl/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
+    ![Nastavitve senzorja GPS](../../../../../translated_images/sl/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    GPS senzor bo ustvarjen in se bo pojavil na seznamu senzorjev.
+    Senzor GPS bo ustvarjen in prikazan na seznamu senzorjev.
 
-    ![Ustvarjen GPS senzor](../../../../../translated_images/sl/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![Ustvarjeni senzor GPS](../../../../../translated_images/sl/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Programiranje GPS senzorja
+## Programiranje senzorja GPS
 
-Virtualna IoT naprava je zdaj pripravljena za programiranje za uporabo virtualnega GPS senzorja.
+Navidezno napravo IoT lahko zdaj programirate za uporabo navideznega senzorja GPS.
 
-### Naloga - programirajte GPS senzor
+### Naloga – programirajte senzor GPS
 
-Programirajte aplikacijo za GPS senzor.
+Programirajte aplikacijo za senzor GPS.
 
-1. Prepričajte se, da je aplikacija `gps-sensor` odprta v VS Code.
+1. Prepričajte se, da je aplikacija `gps-sensor` odprta v VS Code
 
-1. Odprite datoteko `app.py`.
+1. Odprite `app.py` datoteko
 
-1. Dodajte naslednjo kodo na vrh datoteke `app.py`, da povežete aplikacijo s CounterFit:
+1. Na vrh datoteke dodajte to kodo `app.py` za povezavo aplikacije s CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodajte naslednjo kodo pod to, da uvozite nekaj potrebnih knjižnic, vključno s knjižnico za CounterFit serijski port:
+1. Pod to kodo dodajte naslednjo kodo za uvoz nekaterih potrebnih knjižnic, vključno s knjižnico za zaporedna vrata CounterFit:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Programirajte aplikacijo za GPS senzor.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Ta koda uvozi modul `serial` iz Pip paketa `counterfit_shims_serial`. Nato se poveže na serijski port `/dev/ttyAMA0` - to je naslov serijskega porta, ki ga virtualni GPS senzor uporablja za svoj UART port.
+    Ta koda uvozi modul `serial` iz paketa pip `counterfit_shims_serial` . Nato se poveže z `/dev/ttyAMA0` zaporednimi vrati – to je naslov zaporednih vrat, ki jih navidezni senzor GPS uporablja za svoja vrata UART.
 
-1. Dodajte naslednjo kodo pod to, da preberete iz serijskega porta in izpišete vrednosti v konzolo:
+1. Pod to kodo dodajte naslednjo kodo za branje podatkov iz zaporednih vrat in izpis vrednosti v konzolo:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Programirajte aplikacijo za GPS senzor.
         time.sleep(1)
     ```
 
-    Definirana je funkcija `print_gps_data`, ki izpiše vrstico, posredovano vanjo, v konzolo.
+    Določena je funkcija z imenom `print_gps_data` , ki v konzolo izpiše vrstico, ki ji je posredovana.
 
-    Nato koda neskončno zanko bere toliko vrstic besedila, kolikor jih lahko prebere iz serijskega porta v vsakem zagonu zanke. Za vsako vrstico pokliče funkcijo `print_gps_data`.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Ko so vsi podatki prebrani, zanka spi 1 sekundo, nato poskusi znova.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Zaženite to kodo, pri čemer uporabite drug terminal kot tistega, na katerem teče aplikacija CounterFit, da aplikacija CounterFit ostane zagnana.
+1. Zaženite to kodo v drugem terminalu, kot je tisti, v katerem se izvaja aplikacija CounterFit, da bo aplikacija CounterFit še naprej delovala.
 
-1. V aplikaciji CounterFit spremenite vrednost GPS senzorja. To lahko storite na enega od naslednjih načinov:
+1. V aplikaciji CounterFit spremenite vrednost senzorja GPS. To lahko storite na enega od naslednjih načinov:
 
-    * Nastavite **Source** na `Lat/Lon` in določite natančno zemljepisno širino, dolžino in število satelitov, uporabljenih za GPS fiks. Ta vrednost bo poslana samo enkrat, zato označite polje **Repeat**, da se podatki ponavljajo vsako sekundo.
+    * Nastavite **Vir** na `Lat/Lon`, nato pa nastavite izrecno zemljepisno širino, dolžino in število satelitov, uporabljenih za določitev položaja GPS. Ta vrednost bo poslana samo enkrat, zato potrdite polje **Ponavljaj** da se bodo podatki ponavljali vsako sekundo.
 
-      ![GPS senzor z izbrano možnostjo lat lon](../../../../../translated_images/sl/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![Senzor GPS z izbrano možnostjo zemljepisne širine in dolžine](../../../../../translated_images/sl/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Nastavite **Source** na `NMEA` in dodajte nekaj NMEA stavkov v besedilno polje. Vse te vrednosti bodo poslane, z zamikom 1 sekunde pred vsakim novim GGA (pozicijski fiks) stavkom.
+    * Nastavite **Vir** na `NMEA` in v besedilno polje dodajte nekaj stavkov NMEA. Vse te vrednosti bodo poslane z 1-sekundnim zamikom pred vsakim novim stavkom GGA za (določitev položaja) ki ga je mogoče prebrati.
 
-      ![GPS senzor z nastavljenimi NMEA stavki](../../../../../translated_images/sl/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![Senzor GPS z nastavljenimi stavki NMEA](../../../../../translated_images/sl/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Uporabite lahko orodje, kot je [nmeagen.org](https://www.nmeagen.org), za generiranje teh stavkov z risanjem na zemljevidu. Te vrednosti bodo poslane samo enkrat, zato označite polje **Repeat**, da se podatki ponavljajo eno sekundo po tem, ko so vsi poslani.
+      Za ustvarjanje teh stavkov lahko uporabite orodje, kot je [nmeagen.org](https://www.nmeagen.org) , tako da jih narišete na zemljevid. Te vrednosti bodo poslane samo enkrat, zato potrdite polje **Ponavljaj** da se bodo podatki ponovili eno sekundo po tem, ko bodo vsi poslani.
 
-    * Nastavite **Source** na GPX datoteko in naložite GPX datoteko z lokacijami poti. GPX datoteke lahko prenesete z različnih priljubljenih spletnih mest za zemljevide in pohodništvo, kot je [AllTrails](https://www.alltrails.com/). Te datoteke vsebujejo več GPS lokacij kot pot, GPS senzor pa bo vrnil vsako novo lokacijo v intervalih po 1 sekundo.
+    * Nastavite **Vir** na datoteko GPX in naložite datoteko GPX z lokacijami poti. Datoteke GPX lahko prenesete z več priljubljenih spletnih mest za zemljevide in pohodništvo, kot je [AllTrails](https://www.alltrails.com/). Te datoteke vsebujejo več lokacij GPS, ki sestavljajo pot, senzor GPS pa bo vsako novo lokacijo vrnil v 1-sekundnih intervalih.
 
-      ![GPS senzor z nastavljeno GPX datoteko](../../../../../translated_images/sl/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![Senzor GPS z nastavljeno datoteko GPX](../../../../../translated_images/sl/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Te vrednosti bodo poslane samo enkrat, zato označite polje **Repeat**, da se podatki ponavljajo eno sekundo po tem, ko so vsi poslani.
+      Te vrednosti bodo poslane samo enkrat, zato potrdite polje **Ponavljaj** da se bodo podatki ponovili eno sekundo po tem, ko bodo vsi poslani.
 
-    Ko konfigurirate nastavitve GPS, izberite gumb **Set**, da te vrednosti shranite v senzor.
+    Ko nastavite možnosti GPS, izberite gumb **Nastavi** za uporabo teh vrednosti v senzorju.
 
-1. Videli boste surov izhod iz GPS senzorja, nekaj takega:
+1. Prikazal se bo neobdelani izhod senzorja GPS, podoben temu:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 To kodo najdete v mapi [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Vaš program za GPS senzor je bil uspešen!
+😀 Program za senzor GPS je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

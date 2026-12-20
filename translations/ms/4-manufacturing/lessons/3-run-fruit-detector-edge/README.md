@@ -1,12 +1,12 @@
-# Jalankan pengesan buah anda di tepi
+# Jalankan pengesan buah anda pada pinggir
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-17.bc333c3c35ba8e42.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk nota lakaran](../../../../../translated_images/ms/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
+> Nota lakaran oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk melihat versi yang lebih besar.
 
-Video ini memberikan gambaran tentang menjalankan pengklasifikasi imej pada peranti IoT, topik yang dibincangkan dalam pelajaran ini.
+Video ini memberikan gambaran keseluruhan tentang cara menjalankan pengelas imej pada peranti IoT, iaitu topik yang dibincangkan dalam pelajaran ini.
 
-[![Custom Vision AI di Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Custom Vision AI pada Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
 ## Kuiz sebelum kuliah
 
@@ -14,108 +14,108 @@ Video ini memberikan gambaran tentang menjalankan pengklasifikasi imej pada pera
 
 ## Pengenalan
 
-Dalam pelajaran sebelumnya, anda menggunakan pengklasifikasi imej anda untuk mengklasifikasikan buah yang masak dan tidak masak, dengan menghantar imej yang ditangkap oleh kamera pada peranti IoT anda melalui internet ke perkhidmatan awan. Panggilan ini mengambil masa, memerlukan kos, dan bergantung pada jenis data imej yang anda gunakan, mungkin mempunyai implikasi privasi.
+Dalam pelajaran lepas, anda menggunakan pengelas imej untuk mengelaskan buah masak dan belum masak dengan menghantar imej yang ditangkap oleh kamera pada peranti IoT anda melalui internet ke perkhidmatan awan. Panggilan ini mengambil masa, memerlukan wang dan, bergantung pada jenis data imej yang anda gunakan, boleh membawa implikasi terhadap privasi.
 
-Dalam pelajaran ini, anda akan belajar bagaimana menjalankan model pembelajaran mesin (ML) di tepi - pada peranti IoT yang berjalan di rangkaian anda sendiri dan bukannya di awan. Anda akan mempelajari manfaat dan kelemahan pengkomputeran tepi berbanding pengkomputeran awan, cara untuk menyebarkan model AI anda ke tepi, dan cara mengaksesnya dari peranti IoT anda.
+Dalam pelajaran ini anda akan mempelajari cara menjalankan model pembelajaran mesin (ML) pada pinggir - pada peranti IoT yang berjalan pada rangkaian anda sendiri dan bukannya dalam awan. Anda akan mempelajari kelebihan dan kekurangan pengkomputeran pinggir berbanding pengkomputeran awan, cara menggunakan model AI anda pada pinggir dan cara mengaksesnya daripada peranti IoT anda.
 
-Dalam pelajaran ini, kita akan membincangkan:
+Dalam pelajaran ini kita akan membincangkan:
 
-* [Pengkomputeran tepi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Daftar peranti IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sediakan peranti IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Eksport model anda](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sediakan kontena anda untuk penyebaran](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Sebarkan kontena anda](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Gunakan peranti IoT Edge anda](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Pengkomputeran pinggir](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Daftarkan peranti IoT Edge](#register-an-iot-edge-device)
+* [Sediakan peranti IoT Edge](#set-up-an-iot-edge-device)
+* [Eksport model anda](#export-your-model)
+* [Sediakan kontena anda untuk penggunaan](#prepare-your-container-for-deployment)
+* [Gunakan kontena anda](#deploy-your-container)
+* [Gunakan peranti IoT Edge anda](#use-your-iot-edge-device)
 
-## Pengkomputeran tepi
+## Pengkomputeran pinggir
 
-Pengkomputeran tepi melibatkan penggunaan komputer yang memproses data IoT sedekat mungkin dengan tempat data itu dihasilkan. Daripada memproses data di awan, ia dipindahkan ke tepi awan - rangkaian dalaman anda.
+Pengkomputeran pinggir melibatkan penggunaan komputer yang memproses data IoT sedekat mungkin dengan tempat data itu dijana. Daripada pemprosesan ini dilakukan dalam awan, ia dipindahkan ke pinggir awan - rangkaian dalaman anda.
 
-![Rajah seni bina menunjukkan perkhidmatan internet di awan dan peranti IoT di rangkaian tempatan](../../../../../translated_images/ms/cloud-without-edge.b4da641f6022c95e.webp)
+![Gambar rajah seni bina yang menunjukkan perkhidmatan internet dalam awan dan peranti IoT pada rangkaian setempat](../../../../../translated_images/ms/cloud-without-edge.b4da641f6022c95e.webp)
 
-Dalam pelajaran sebelum ini, anda mempunyai peranti yang mengumpul data dan menghantar data ke awan untuk dianalisis, menjalankan fungsi tanpa pelayan atau model AI di awan.
+Dalam pelajaran setakat ini, anda telah menggunakan peranti yang mengumpulkan data dan menghantarnya ke awan untuk dianalisis, dengan menjalankan fungsi tanpa pelayan atau model AI dalam awan.
 
-![Rajah seni bina menunjukkan peranti IoT di rangkaian tempatan yang berhubung dengan peranti tepi, dan peranti tepi tersebut berhubung dengan awan](../../../../../translated_images/ms/cloud-with-edge.1e26462c62c126fe.webp)
+![Gambar rajah seni bina yang menunjukkan peranti IoT pada rangkaian setempat yang bersambung kepada peranti pinggir, dan peranti pinggir tersebut bersambung ke awan](../../../../../translated_images/ms/cloud-with-edge.1e26462c62c126fe.webp)
 
-Pengkomputeran tepi melibatkan pemindahan beberapa perkhidmatan awan keluar dari awan dan ke komputer yang berjalan di rangkaian yang sama dengan peranti IoT, hanya berkomunikasi dengan awan jika diperlukan. Sebagai contoh, anda boleh menjalankan model AI pada peranti tepi untuk menganalisis kematangan buah, dan hanya menghantar analitik kembali ke awan, seperti jumlah buah yang masak berbanding yang tidak masak.
+Pengkomputeran pinggir melibatkan pemindahan sebahagian perkhidmatan awan keluar dari awan ke komputer yang berjalan pada rangkaian yang sama dengan peranti IoT, dan hanya berkomunikasi dengan awan jika perlu. Contohnya, anda boleh menjalankan model AI pada peranti pinggir untuk menganalisis kematangan buah, dan hanya menghantar hasil analisis kembali ke awan, seperti bilangan buah masak berbanding buah yang belum masak.
 
-✅ Fikirkan tentang aplikasi IoT yang telah anda bina setakat ini. Bahagian mana yang boleh dipindahkan ke tepi.
+✅ Fikirkan tentang aplikasi IoT yang telah anda bina setakat ini. Bahagian manakah yang boleh dipindahkan ke pinggir?
 
 ### Kelebihan
 
-Kelebihan pengkomputeran tepi adalah:
+Kelebihan pengkomputeran pinggir ialah:
 
-1. **Kelajuan** - pengkomputeran tepi sesuai untuk data yang sensitif masa kerana tindakan dilakukan pada rangkaian yang sama dengan peranti, bukannya membuat panggilan melalui internet. Ini membolehkan kelajuan yang lebih tinggi kerana rangkaian dalaman boleh berjalan pada kelajuan yang jauh lebih tinggi daripada sambungan internet, dengan data bergerak pada jarak yang lebih pendek.
+1. **Kelajuan** - pengkomputeran pinggir sesuai untuk data yang sensitif terhadap masa kerana tindakan dilakukan pada rangkaian yang sama dengan peranti, bukannya membuat panggilan melalui internet. Ini membolehkan kelajuan yang lebih tinggi kerana rangkaian dalaman boleh beroperasi jauh lebih pantas daripada sambungan internet, dan data bergerak pada jarak yang lebih pendek.
 
-    > 💁 Walaupun kabel optik digunakan untuk sambungan internet yang membolehkan data bergerak pada kelajuan cahaya, data boleh mengambil masa untuk bergerak di seluruh dunia ke penyedia awan. Sebagai contoh, jika anda menghantar data dari Eropah ke perkhidmatan awan di AS, ia mengambil sekurang-kurangnya 28ms untuk data melintasi Atlantik dalam kabel optik, dan itu tidak termasuk masa yang diambil untuk mendapatkan data ke kabel transatlantik, menukar dari isyarat elektrik ke cahaya dan kembali lagi di sisi lain, kemudian dari kabel optik ke penyedia awan.
+    > 💁 Walaupun kabel optik yang digunakan untuk sambungan internet membolehkan data bergerak pada kelajuan cahaya, data boleh mengambil masa untuk bergerak merentasi dunia ke penyedia awan. Contohnya, jika anda menghantar data dari Eropah ke perkhidmatan awan di AS, data mengambil sekurang-kurangnya 28 ms untuk merentasi Atlantik melalui kabel optik. Ini belum mengambil kira masa yang diperlukan untuk membawa data ke kabel transatlantik, menukar isyarat elektrik kepada isyarat cahaya dan menukarkannya semula di hujung satu lagi, kemudian menghantarnya dari kabel optik ke penyedia awan.
 
-    Pengkomputeran tepi juga memerlukan trafik rangkaian yang lebih sedikit, mengurangkan risiko data anda menjadi perlahan akibat kesesakan pada jalur lebar yang terhad untuk sambungan internet.
+    Pengkomputeran pinggir juga memerlukan kurang trafik rangkaian, sekali gus mengurangkan risiko data anda menjadi perlahan akibat kesesakan pada lebar jalur sambungan internet yang terhad.
 
-1. **Akses jauh** - pengkomputeran tepi berfungsi apabila anda mempunyai sambungan yang terhad atau tiada sambungan, atau sambungan terlalu mahal untuk digunakan secara berterusan. Sebagai contoh, apabila bekerja di kawasan bencana kemanusiaan di mana infrastruktur adalah terhad, atau di negara membangun.
+1. **Kebolehcapaian di lokasi terpencil** - pengkomputeran pinggir berfungsi apabila sambungan anda terhad atau tiada, atau apabila sambungan terlalu mahal untuk digunakan secara berterusan. Contohnya, ketika bekerja di kawasan bencana kemanusiaan yang mempunyai infrastruktur terhad atau di negara membangun.
 
-1. **Kos lebih rendah** - pengumpulan data, penyimpanan, analisis, dan pencetus tindakan pada peranti tepi mengurangkan penggunaan perkhidmatan awan yang boleh mengurangkan kos keseluruhan aplikasi IoT anda. Terdapat peningkatan baru-baru ini dalam peranti yang direka untuk pengkomputeran tepi, seperti papan pemecut AI seperti [Jetson Nano dari NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), yang boleh menjalankan beban kerja AI menggunakan perkakasan berasaskan GPU pada peranti yang berharga kurang daripada US$100.
+1. **Kos yang lebih rendah** - melaksanakan pengumpulan, penyimpanan dan analisis data serta mencetuskan tindakan pada peranti pinggir mengurangkan penggunaan perkhidmatan awan, yang boleh mengurangkan kos keseluruhan aplikasi IoT anda. Sejak kebelakangan ini, semakin banyak peranti direka untuk pengkomputeran pinggir, seperti papan pemecut AI [Jetson Nano daripada NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), yang boleh menjalankan beban kerja AI menggunakan perkakasan berasaskan GPU pada peranti yang berharga kurang daripada AS$100.
 
-1. **Privasi dan keselamatan** - dengan pengkomputeran tepi, data kekal di rangkaian anda dan tidak dimuat naik ke awan. Ini sering menjadi pilihan untuk maklumat sensitif dan yang boleh dikenal pasti secara peribadi, terutamanya kerana data tidak perlu disimpan selepas ia dianalisis, yang sangat mengurangkan risiko kebocoran data. Contohnya termasuk data perubatan dan rakaman kamera keselamatan.
+1. **Privasi dan keselamatan** - dengan pengkomputeran pinggir, data kekal pada rangkaian anda dan tidak dimuat naik ke awan. Ini sering diutamakan untuk maklumat sensitif dan maklumat yang boleh mengenal pasti individu, terutamanya kerana data tidak perlu disimpan selepas dianalisis, sekali gus mengurangkan risiko kebocoran data dengan ketara. Contohnya termasuk data perubatan dan rakaman kamera keselamatan.
 
-1. **Pengendalian peranti yang tidak selamat** - jika anda mempunyai peranti dengan kelemahan keselamatan yang diketahui yang anda tidak mahu sambungkan secara langsung ke rangkaian anda atau internet, maka anda boleh menyambungkannya ke rangkaian berasingan ke peranti gerbang IoT Edge. Peranti tepi ini kemudian juga boleh mempunyai sambungan ke rangkaian yang lebih luas atau internet, dan menguruskan aliran data ke depan dan ke belakang.
+1. **Mengendalikan peranti yang tidak selamat** - jika anda mempunyai peranti dengan kelemahan keselamatan yang diketahui dan anda tidak mahu menyambungkannya secara langsung ke rangkaian anda atau internet, anda boleh menyambungkannya pada rangkaian berasingan kepada peranti IoT Edge yang bertindak sebagai get laluan. Peranti pinggir ini juga boleh mempunyai sambungan ke rangkaian anda yang lebih luas atau internet, dan mengurus aliran data dua hala.
 
-1. **Sokongan untuk peranti yang tidak serasi** - jika anda mempunyai peranti yang tidak boleh disambungkan ke IoT Hub, contohnya peranti yang hanya boleh disambungkan menggunakan sambungan HTTP atau peranti yang hanya mempunyai Bluetooth untuk disambungkan, anda boleh menggunakan peranti tepi IoT sebagai peranti gerbang, meneruskan mesej ke IoT Hub.
+1. **Sokongan untuk peranti yang tidak serasi** - jika anda mempunyai peranti yang tidak dapat bersambung ke IoT Hub, contohnya peranti yang hanya boleh bersambung menggunakan sambungan HTTP atau peranti yang hanya mempunyai Bluetooth untuk bersambung, anda boleh menggunakan peranti IoT Edge sebagai peranti get laluan untuk memajukan mesej ke IoT Hub.
 
-✅ Lakukan penyelidikan: Apakah kelebihan lain yang mungkin ada untuk pengkomputeran tepi?
+✅ Buat sedikit kajian: Apakah kelebihan lain yang mungkin ada pada pengkomputeran pinggir?
 
-### Kelemahan
+### Kekurangan
 
-Terdapat kelemahan pengkomputeran tepi, di mana awan mungkin menjadi pilihan yang lebih baik:
+Pengkomputeran pinggir mempunyai kekurangan, dan awan mungkin menjadi pilihan yang lebih baik dalam keadaan berikut:
 
-1. **Skala dan fleksibiliti** - pengkomputeran awan boleh menyesuaikan keperluan rangkaian dan data secara masa nyata dengan menambah atau mengurangkan pelayan dan sumber lain. Untuk menambah lebih banyak komputer tepi memerlukan penambahan peranti secara manual.
+1. **Skala dan fleksibiliti** - pengkomputeran awan boleh menyesuaikan diri dengan keperluan rangkaian dan data dalam masa nyata dengan menambah atau mengurangkan pelayan dan sumber lain. Untuk menambah komputer pinggir, lebih banyak peranti perlu ditambah secara manual.
 
-1. **Kebolehpercayaan dan ketahanan** - pengkomputeran awan menyediakan pelbagai pelayan yang sering berada di pelbagai lokasi untuk redundansi dan pemulihan bencana. Untuk mempunyai tahap redundansi yang sama di tepi memerlukan pelaburan besar dan banyak kerja konfigurasi.
+1. **Kebolehpercayaan dan daya tahan** - pengkomputeran awan menyediakan berbilang pelayan, selalunya di beberapa lokasi, untuk redundansi dan pemulihan bencana. Untuk mendapatkan tahap redundansi yang sama pada pinggir, pelaburan yang besar dan banyak kerja konfigurasi diperlukan.
 
-1. **Penyelenggaraan** - penyedia perkhidmatan awan menyediakan penyelenggaraan sistem dan kemas kini.
+1. **Penyelenggaraan** - penyedia perkhidmatan awan menyediakan penyelenggaraan dan kemas kini sistem.
 
-✅ Lakukan penyelidikan: Apakah kelemahan lain yang mungkin ada untuk pengkomputeran tepi?
+✅ Buat sedikit kajian: Apakah kekurangan lain yang mungkin ada pada pengkomputeran pinggir?
 
-Kelemahan ini sebenarnya adalah kebalikan daripada kelebihan menggunakan awan - anda perlu membina dan menguruskan peranti ini sendiri, bukannya bergantung pada kepakaran dan skala penyedia awan.
+Kekurangan ini sebenarnya bertentangan dengan kelebihan penggunaan awan - anda perlu membina dan mengurus peranti ini sendiri, dan bukannya bergantung pada kepakaran dan skala penyedia awan.
 
-Beberapa risiko dapat dikurangkan oleh sifat pengkomputeran tepi itu sendiri. Sebagai contoh, jika anda mempunyai peranti tepi yang berjalan di kilang yang mengumpul data dari mesin, anda tidak perlu memikirkan beberapa senario pemulihan bencana. Jika bekalan kuasa ke kilang terputus, maka anda tidak memerlukan peranti tepi sandaran kerana mesin yang menghasilkan data yang diproses oleh peranti tepi juga akan kehilangan kuasa.
+Sesetengah risiko dikurangkan oleh sifat pengkomputeran pinggir itu sendiri. Contohnya, jika anda mempunyai peranti pinggir yang berjalan di kilang untuk mengumpulkan data daripada mesin, anda tidak perlu memikirkan sesetengah senario pemulihan bencana. Jika bekalan elektrik ke kilang terputus, anda tidak memerlukan peranti pinggir sandaran kerana mesin yang menjana data untuk diproses oleh peranti pinggir juga tidak mempunyai bekalan elektrik.
 
-Untuk sistem IoT, anda sering memerlukan gabungan pengkomputeran awan dan tepi, memanfaatkan setiap perkhidmatan berdasarkan keperluan sistem, pelanggannya, dan penyelenggaranya.
+Untuk sistem IoT, anda selalunya memerlukan gabungan pengkomputeran awan dan pinggir, dengan memanfaatkan setiap perkhidmatan berdasarkan keperluan sistem, pelanggan dan penyelenggaranya.
 
 ## Azure IoT Edge
 
 ![Logo Azure IoT Edge](../../../../../translated_images/ms/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge adalah perkhidmatan yang dapat membantu anda memindahkan beban kerja keluar dari awan ke tepi. Anda menyediakan peranti sebagai peranti tepi, dan dari awan anda boleh menyebarkan kod ke peranti tepi tersebut. Ini membolehkan anda menggabungkan keupayaan awan dan tepi.
+Azure IoT Edge ialah perkhidmatan yang boleh membantu anda memindahkan beban kerja keluar dari awan ke pinggir. Anda menyediakan peranti sebagai peranti pinggir dan boleh menggunakan kod pada peranti pinggir itu dari awan. Ini membolehkan anda menggabungkan keupayaan awan dan pinggir.
 
-> 🎓 *Beban kerja* adalah istilah untuk sebarang perkhidmatan yang melakukan kerja tertentu, seperti model AI, aplikasi, atau fungsi tanpa pelayan.
+> 🎓 *Beban kerja* ialah istilah untuk sebarang perkhidmatan yang melakukan sesuatu tugas, seperti model AI, aplikasi atau fungsi tanpa pelayan.
 
-Sebagai contoh, anda boleh melatih pengklasifikasi imej di awan, kemudian dari awan menyebarkannya ke peranti tepi. Peranti IoT anda kemudian menghantar imej ke peranti tepi untuk pengklasifikasian, bukannya menghantar imej melalui internet. Jika anda perlu menyebarkan iterasi baru model, anda boleh melatihnya di awan dan menggunakan IoT Edge untuk mengemas kini model pada peranti tepi kepada iterasi baru anda.
+Contohnya, anda boleh melatih pengelas imej dalam awan, kemudian menggunakannya pada peranti pinggir dari awan. Peranti IoT anda kemudian menghantar imej ke peranti pinggir untuk pengelasan, dan bukannya menghantar imej melalui internet. Jika anda perlu menggunakan lelaran baharu model tersebut, anda boleh melatihnya dalam awan dan menggunakan IoT Edge untuk mengemas kini model pada peranti pinggir kepada lelaran baharu itu.
 
-> 🎓 Perisian yang disebarkan ke IoT Edge dikenali sebagai *modul*. Secara lalai IoT Edge menjalankan modul yang berkomunikasi dengan IoT Hub, seperti modul `edgeAgent` dan `edgeHub`. Apabila anda menyebarkan pengklasifikasi imej, ini disebarkan sebagai modul tambahan.
+> 🎓 Perisian yang digunakan pada IoT Edge dikenali sebagai *modul*. Secara lalai, IoT Edge menjalankan modul yang berkomunikasi dengan IoT Hub, seperti modul `edgeAgent` dan `edgeHub` . Apabila anda menggunakan pengelas imej, ia digunakan sebagai modul tambahan.
 
-IoT Edge dibina ke dalam IoT Hub, jadi anda boleh menguruskan peranti tepi menggunakan perkhidmatan yang sama yang anda gunakan untuk menguruskan peranti IoT, dengan tahap keselamatan yang sama.
+IoT Edge terbina dalam IoT Hub, jadi anda boleh mengurus peranti pinggir menggunakan perkhidmatan yang sama seperti yang anda gunakan untuk mengurus peranti IoT, dengan tahap keselamatan yang sama.
 
-IoT Edge menjalankan kod dari *kontena* - aplikasi yang berdiri sendiri yang dijalankan secara terasing daripada aplikasi lain pada komputer anda. Apabila anda menjalankan kontena, ia bertindak seperti komputer berasingan yang berjalan di dalam komputer anda, dengan perisian, perkhidmatan, dan aplikasi sendiri. Kebanyakan masa kontena tidak dapat mengakses apa-apa pada komputer anda kecuali anda memilih untuk berkongsi perkara seperti folder dengan kontena. Kontena kemudian mendedahkan perkhidmatan melalui port terbuka yang boleh anda sambungkan atau dedahkan kepada rangkaian anda.
+IoT Edge menjalankan kod daripada *kontena* - aplikasi kendiri yang dijalankan secara terasing daripada aplikasi lain pada komputer anda. Apabila anda menjalankan kontena, ia bertindak seperti komputer berasingan yang berjalan di dalam komputer anda, dengan perisian, perkhidmatan dan aplikasinya sendiri. Kebanyakan masa, kontena tidak dapat mengakses apa-apa pada komputer anda melainkan anda memilih untuk berkongsi sesuatu seperti folder dengan kontena itu. Kontena kemudian mendedahkan perkhidmatan melalui port terbuka yang boleh anda sambungkan atau dedahkan kepada rangkaian anda.
 
-![Permintaan web dialihkan ke kontena](../../../../../translated_images/ms/container-web-browser.4ee81dd4f0d8838c.webp)
+![Permintaan web yang dialihkan ke kontena](../../../../../translated_images/ms/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Sebagai contoh, anda boleh mempunyai kontena dengan laman web yang berjalan pada port 80, port HTTP lalai, dan anda kemudian boleh mendedahkannya dari komputer anda juga pada port 80.
+Contohnya, anda boleh mempunyai kontena dengan laman web yang berjalan pada port 80, iaitu port HTTP lalai, dan kemudian mendedahkannya daripada komputer anda juga pada port 80.
 
-✅ Lakukan penyelidikan: Baca tentang kontena dan perkhidmatan seperti Docker atau Moby.
+✅ Buat sedikit kajian: Baca tentang kontena dan perkhidmatan seperti Docker atau Moby.
 
-Anda boleh menggunakan Custom Vision untuk memuat turun pengklasifikasi imej dan menyebarkannya sebagai kontena, sama ada berjalan terus ke peranti atau disebarkan melalui IoT Edge. Setelah ia berjalan dalam kontena, ia boleh diakses menggunakan API REST yang sama seperti versi awan, tetapi dengan titik akhir yang menunjuk ke peranti tepi yang menjalankan kontena.
+Anda boleh menggunakan Custom Vision untuk memuat turun pengelas imej dan menggunakannya sebagai kontena, sama ada berjalan terus pada peranti atau digunakan melalui IoT Edge. Setelah berjalan dalam kontena, pengelas tersebut boleh diakses menggunakan REST API yang sama seperti versi awan, tetapi dengan titik akhir yang menghala ke peranti Edge yang menjalankan kontena itu.
 
-## Daftar peranti IoT Edge
+## Daftarkan peranti IoT Edge
 
-Untuk menggunakan peranti IoT Edge, ia perlu didaftarkan dalam IoT Hub.
+Untuk menggunakan peranti IoT Edge, peranti itu perlu didaftarkan dalam IoT Hub.
 
-### Tugas - daftar peranti IoT Edge
+### Tugas - daftarkan peranti IoT Edge
 
-1. Buat IoT Hub dalam kumpulan sumber `fruit-quality-detector`. Berikan nama unik berdasarkan `fruit-quality-detector`.
+1. Cipta IoT Hub dalam kumpulan sumber `fruit-quality-detector` . Berikannya nama unik berdasarkan `fruit-quality-detector`.
 
-1. Daftar peranti IoT Edge yang dipanggil `fruit-quality-detector-edge` dalam IoT Hub anda. Perintah untuk melakukan ini adalah serupa dengan yang digunakan untuk mendaftarkan peranti bukan tepi, kecuali anda menambahkan bendera `--edge-enabled`.
+1. Daftarkan peranti IoT Edge bernama `fruit-quality-detector-edge` dalam IoT Hub anda. Perintah untuk melakukannya serupa dengan yang digunakan untuk mendaftarkan peranti bukan pinggir, kecuali anda memberikan bendera `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ Untuk menggunakan peranti IoT Edge, ia perlu didaftarkan dalam IoT Hub.
 
     Gantikan `<hub_name>` dengan nama IoT Hub anda.
 
-1. Dapatkan string sambungan untuk peranti anda menggunakan perintah berikut:
+1. Dapatkan rentetan sambungan untuk peranti anda menggunakan perintah berikut:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,88 +135,88 @@ Untuk menggunakan peranti IoT Edge, ia perlu didaftarkan dalam IoT Hub.
 
     Gantikan `<hub_name>` dengan nama IoT Hub anda.
 
-    Ambil salinan string sambungan yang ditunjukkan dalam output.
+    Take a copy of the connection string that is shown in the output.
 
 ## Sediakan peranti IoT Edge
 
-Setelah anda membuat pendaftaran peranti tepi dalam IoT Hub anda, anda boleh menyediakan peranti tepi.
+Setelah anda mendaftarkan peranti pinggir dalam IoT Hub anda, anda boleh menyediakan peranti pinggir tersebut.
 
 ### Tugas - Pasang dan mulakan IoT Edge Runtime
 
-**IoT Edge runtime hanya menjalankan kontena Linux.** Ia boleh dijalankan pada Linux, atau pada Windows menggunakan Mesin Maya Linux.
+**Masa jalan IoT Edge hanya menjalankan kontena Linux.** Ia boleh dijalankan pada Linux atau pada Windows menggunakan Mesin Maya Linux.
 
-* Jika anda menggunakan Raspberry Pi sebagai peranti IoT anda, maka ini menjalankan versi Linux yang disokong dan boleh menjadi hos IoT Edge runtime. Ikuti [panduan memasang Azure IoT Edge untuk Linux di Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) untuk memasang IoT Edge dan menetapkan string sambungan.
+* Jika anda menggunakan Raspberry Pi sebagai peranti IoT anda, peranti ini menjalankan versi Linux yang disokong dan boleh mengehoskan masa jalan IoT Edge. Ikuti [panduan memasang Azure IoT Edge untuk Linux dalam Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) untuk memasang IoT Edge dan menetapkan rentetan sambungan.
 
-    > 💁 Ingat, Raspberry Pi OS adalah varian Debian Linux.
+    > 💁 Ingat, Raspberry Pi OS ialah varian Debian Linux.
 
-* Jika anda tidak menggunakan Raspberry Pi, tetapi mempunyai komputer Linux, anda boleh menjalankan IoT Edge runtime. Ikuti [panduan memasang Azure IoT Edge untuk Linux di Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) untuk memasang IoT Edge dan menetapkan string sambungan.
+* Jika anda tidak menggunakan Raspberry Pi tetapi mempunyai komputer Linux, anda boleh menjalankan masa jalan IoT Edge. Ikuti [panduan memasang Azure IoT Edge untuk Linux dalam Microsoft docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) untuk memasang IoT Edge dan menetapkan rentetan sambungan.
 
-* Jika anda menggunakan Windows, anda boleh memasang IoT Edge runtime dalam Mesin Maya Linux dengan mengikuti [bahagian memasang dan memulakan IoT Edge runtime dari panduan cepat menyebarkan modul IoT Edge pertama anda ke peranti Windows di Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Anda boleh berhenti apabila mencapai bahagian *Sebarkan modul*.
+* Jika anda menggunakan Windows, anda boleh memasang masa jalan IoT Edge dalam Mesin Maya Linux dengan mengikuti [bahagian pemasangan dan permulaan masa jalan IoT Edge dalam panduan mula pantas menggunakan modul IoT Edge pertama anda pada peranti Windows dalam Microsoft docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Anda boleh berhenti apabila sampai ke bahagian *Deploy a module* .
 
-* Jika anda menggunakan macOS, anda boleh membuat mesin maya (VM) di awan untuk digunakan sebagai peranti IoT Edge anda. Ini adalah komputer yang boleh anda buat di awan dan akses melalui internet. Anda boleh membuat VM Linux yang mempunyai IoT Edge dipasang. Ikuti [panduan membuat mesin maya yang menjalankan IoT Edge](vm-iotedge.md) untuk arahan tentang cara melakukannya.
+* Jika anda menggunakan macOS, anda boleh mencipta mesin maya (VM) dalam awan untuk digunakan sebagai peranti IoT Edge anda. Ini ialah komputer yang boleh anda cipta dalam awan dan akses melalui internet. Anda boleh mencipta VM Linux yang telah dipasang IoT Edge. Ikuti [panduan mencipta mesin maya yang menjalankan IoT Edge](vm-iotedge.md) untuk mendapatkan arahan tentang cara melakukannya.
 
 ## Eksport model anda
 
-Untuk menjalankan pengklasifikasi di tepi, ia perlu dieksport dari Custom Vision. Custom Vision boleh menghasilkan dua jenis model - model standard dan model kompak. Model kompak menggunakan pelbagai teknik untuk mengurangkan saiz model, menjadikannya cukup kecil untuk dimuat turun dan disebarkan pada peranti IoT.
+Untuk menjalankan pengelas pada pinggir, ia perlu dieksport daripada Custom Vision. Custom Vision boleh menjana dua jenis model - model standard dan model padat. Model padat menggunakan pelbagai teknik untuk mengurangkan saiz model, menjadikannya cukup kecil untuk dimuat turun dan digunakan pada peranti IoT.
 
-Apabila anda membuat pengklasifikasi imej, anda menggunakan domain *Food*, versi model yang dioptimumkan untuk latihan pada imej makanan. Dalam Custom Vision, anda menukar domain projek anda, menggunakan data latihan anda untuk melatih model baru dengan domain baru. Semua domain yang disokong oleh Custom Vision tersedia sebagai standard dan kompak.
+Apabila anda mencipta pengelas imej, anda menggunakan domain *Food* , iaitu versi model yang dioptimumkan untuk latihan menggunakan imej makanan. Dalam Custom Vision, anda menukar domain projek anda dan menggunakan data latihan anda untuk melatih model baharu dengan domain baharu tersebut. Semua domain yang disokong oleh Custom Vision tersedia dalam versi standard dan padat.
 
-### Tugas - latih model anda menggunakan domain Food (kompak)
-1. Lancarkan portal Custom Vision di [CustomVision.ai](https://customvision.ai) dan log masuk jika anda belum membukanya. Kemudian buka projek `fruit-quality-detector` anda.
+### Tugas - latih model anda menggunakan Food (padat) sebagai domain
 
-1. Pilih butang **Settings** (ikon ⚙).
+1. Buka portal Custom Vision di [CustomVision.ai](https://customvision.ai) dan log masuk jika anda belum membukanya. Kemudian buka projek `fruit-quality-detector` anda.
 
-1. Dalam senarai *Domains*, pilih *Food (compact)*.
+1. Pilih butang **Settings** tersebut (ikon ⚙)
 
-1. Di bawah *Export Capabilities*, pastikan *Basic platforms (Tensorflow, CoreML, ONNX, ...)* dipilih.
+1. Dalam senarai *Domains* , pilih *Food (compact)*
 
-1. Di bahagian bawah halaman Settings, pilih **Save Changes**.
+1. Di bawah *Keupayaan Eksport*, pastikan *Platform asas (Tensorflow, CoreML, ONNX, ...)* dipilih.
 
-1. Latih semula model dengan butang **Train**, pilih *Quick training*.
+1. Di bahagian bawah halaman Settings, pilih **Simpan Perubahan**.
+
+1. Latih semula model dengan butang **Latih** dengan memilih *Latihan pantas*.
 
 ### Tugasan - eksport model anda
 
-Setelah model dilatih, ia perlu dieksport sebagai kontena.
+Setelah model dilatih, model itu perlu dieksport sebagai bekas.
 
-1. Pilih tab **Performance**, dan cari iterasi terbaru anda yang dilatih menggunakan domain compact.
+1. Pilih tab **Prestasi** dan cari lelaran terbaharu anda yang dilatih menggunakan domain padat.
 
-1. Pilih butang **Export** di bahagian atas.
+1. Pilih butang **Eksport** di bahagian atas.
 
-1. Pilih **DockerFile**, kemudian pilih versi yang sesuai dengan peranti edge anda:
+1. Pilih **DockerFile**, kemudian pilih versi yang sepadan dengan peranti edge anda:
 
-    * Jika anda menjalankan IoT Edge pada komputer Linux, komputer Windows atau Mesin Maya, pilih versi *Linux*.
-    * Jika anda menjalankan IoT Edge pada Raspberry Pi, pilih versi *ARM (Raspberry Pi 3)*.
+    * Jika anda menjalankan IoT Edge pada komputer Linux, komputer Windows atau Mesin Maya, pilih versi *Linux* .
+    * Jika anda menjalankan IoT Edge pada Raspberry Pi, pilih versi *ARM (Raspberry Pi 3)* .
 
-    
-> 🎓 Docker adalah salah satu alat paling popular untuk menguruskan kontena, dan DockerFile adalah set arahan tentang cara menyediakan kontena.
+    > 🎓 Docker ialah salah satu alat yang paling popular untuk mengurus bekas, dan DockerFile ialah set arahan tentang cara menyediakan bekas tersebut.
 
-1. Pilih **Export** untuk membolehkan Custom Vision mencipta fail yang relevan, kemudian **Download** untuk memuat turun fail tersebut dalam bentuk zip.
+1. Pilih **Eksport** untuk meminta Custom Vision mencipta fail yang berkaitan, kemudian **Muat Turun** untuk memuat turunnya dalam fail zip.
 
-1. Simpan fail ke komputer anda, kemudian unzip folder tersebut.
+1. Simpan fail itu ke komputer anda, kemudian nyahzip folder tersebut.
 
-## Sediakan kontena anda untuk deployment
+## Sediakan bekas anda untuk pelaksanaan
 
-![Kontena dibina kemudian ditolak ke container registry, kemudian dideploy dari container registry ke peranti edge menggunakan IoT Edge](../../../../../translated_images/ms/container-edge-flow.c246050dd60ceefd.webp)
+![Bekas dibina, kemudian dihantar ke pendaftaran bekas, lalu dilaksanakan pada peranti edge daripada pendaftaran bekas menggunakan IoT Edge](../../../../../translated_images/ms/container-edge-flow.c246050dd60ceefd.webp)
 
-Setelah anda memuat turun model anda, ia perlu dibina menjadi kontena, kemudian ditolak ke container registry - lokasi dalam talian di mana anda boleh menyimpan kontena. IoT Edge kemudian boleh memuat turun kontena dari registry dan menolaknya ke peranti anda.
+Selepas memuat turun model anda, model itu perlu dibina menjadi bekas, kemudian dihantar ke pendaftaran bekas — lokasi dalam talian tempat anda boleh menyimpan bekas. IoT Edge kemudian boleh memuat turun bekas daripada pendaftaran itu dan menghantarnya ke peranti anda.
 
 ![Logo Azure Container Registry](../../../../../translated_images/ms/azure-container-registry-logo.09494206991d4b29.webp)
 
-Container registry yang akan anda gunakan untuk pelajaran ini adalah Azure Container Registry. Ini bukan perkhidmatan percuma, jadi untuk menjimatkan wang pastikan anda [membersihkan projek anda](../../../clean-up.md) setelah selesai.
+Pendaftaran bekas yang akan anda gunakan untuk pelajaran ini ialah Azure Container Registry. Perkhidmatan ini tidak percuma, jadi untuk menjimatkan wang, pastikan anda [membersihkan projek anda](../../../clean-up.md) setelah selesai.
 
-> 💁 Anda boleh melihat kos menggunakan Azure Container Registry di [halaman harga Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Anda boleh melihat kos penggunaan Azure Container Registry pada [halaman harga Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
 ### Tugasan - pasang Docker
 
-Untuk membina dan deploy classifier, anda mungkin perlu memasang [Docker](https://www.docker.com/).
+Untuk membina dan melaksanakan pengelas, anda mungkin perlu memasang [Docker](https://www.docker.com/).
 
-Anda hanya perlu melakukan ini jika anda merancang untuk membina kontena dari peranti yang berbeza daripada yang anda pasang IoT Edge - sebagai sebahagian daripada pemasangan IoT Edge, Docker dipasang untuk anda.
+Anda hanya perlu melakukan ini jika anda merancang untuk membina bekas anda pada peranti yang berbeza daripada peranti tempat anda memasang IoT Edge — Docker dipasang untuk anda sebagai sebahagian daripada pemasangan IoT Edge.
 
-1. Jika anda membina kontena docker pada peranti yang berbeza daripada peranti IoT Edge anda, ikuti arahan pemasangan Docker di [halaman pemasangan Docker](https://www.docker.com/products/docker-desktop) untuk memasang Docker Desktop atau enjin Docker. Pastikan ia berjalan selepas pemasangan.
+1. Jika anda membina bekas Docker pada peranti yang berbeza daripada peranti IoT Edge anda, ikut arahan pemasangan Docker pada [halaman pemasangan Docker](https://www.docker.com/products/docker-desktop) untuk memasang Docker Desktop atau enjin Docker. Pastikan ia berjalan selepas pemasangan.
 
-### Tugasan - buat sumber container registry
+### Tugasan - cipta sumber pendaftaran bekas
 
-1. Jalankan arahan berikut dari Terminal atau command prompt anda untuk membuat sumber Azure Container Registry:
+1. Jalankan arahan berikut daripada Terminal atau gesaan arahan anda untuk mencipta sumber Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -224,7 +224,7 @@ Anda hanya perlu melakukan ini jika anda merancang untuk membina kontena dari pe
                   --name <Container registry name>
     ```
 
-    Gantikan `<Container registry name>` dengan nama unik untuk container registry anda, menggunakan huruf dan nombor sahaja. Asaskan nama ini kepada `fruitqualitydetector`. Nama ini menjadi sebahagian daripada URL untuk mengakses container registry, jadi ia perlu unik secara global.
+    Gantikan `<Container registry name>` dengan nama unik untuk pendaftaran bekas anda, menggunakan huruf dan nombor sahaja. Gunakan nama `fruitqualitydetector`sebagai asas. Nama ini menjadi sebahagian daripada URL untuk mengakses pendaftaran bekas, jadi nama itu mestilah unik di seluruh dunia.
 
 1. Log masuk ke Azure Container Registry dengan arahan berikut:
 
@@ -232,18 +232,18 @@ Anda hanya perlu melakukan ini jika anda merancang untuk membina kontena dari pe
     az acr login --name <Container registry name>
     ```
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk pendaftaran bekas anda.
 
-1. Tetapkan container registry ke mod admin supaya anda boleh menjana kata laluan dengan arahan berikut:
+1. Tetapkan pendaftaran bekas kepada mod pentadbir supaya anda boleh menjana kata laluan dengan arahan berikut:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk pendaftaran bekas anda.
 
-1. Jana kata laluan untuk container registry anda dengan arahan berikut:
+1. Jana kata laluan untuk pendaftaran bekas anda dengan arahan berikut:
 
     ```sh
      az acr credential renew --password-name password \
@@ -251,33 +251,33 @@ Anda hanya perlu melakukan ini jika anda merancang untuk membina kontena dari pe
                              --name <Container registry name>
     ```
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk pendaftaran bekas anda.
 
-    Ambil salinan nilai `PASSWORD`, kerana anda akan memerlukannya kemudian.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Tugasan - bina kontena anda
+### Tugasan - bina bekas anda
 
-Apa yang anda muat turun dari Custom Vision adalah DockerFile yang mengandungi arahan tentang cara kontena harus dibina, bersama dengan kod aplikasi yang akan dijalankan di dalam kontena untuk menghoskan model Custom Vision anda, bersama dengan REST API untuk memanggilnya. Anda boleh menggunakan Docker untuk membina kontena yang ditag dari DockerFile, kemudian menolaknya ke container registry anda.
+Fail yang anda muat turun daripada Custom Vision ialah DockerFile yang mengandungi arahan tentang cara membina bekas, bersama kod aplikasi yang akan dijalankan di dalam bekas untuk menjadi hos model Custom Vision anda, serta REST API untuk memanggilnya. Anda boleh menggunakan Docker untuk membina bekas bertag daripada DockerFile, kemudian menghantarnya ke pendaftaran bekas anda.
 
-> 🎓 Kontena diberikan tag yang menentukan nama dan versi untuknya. Apabila anda perlu mengemas kini kontena, anda boleh membinanya dengan tag yang sama tetapi versi yang lebih baru.
+> 🎓 Bekas diberikan tag yang menetapkan nama dan versinya. Apabila anda perlu mengemas kini bekas, anda boleh membinanya dengan tag yang sama tetapi versi yang lebih baharu.
 
-1. Buka terminal atau command prompt anda dan navigasi ke model yang telah di-unzip yang anda muat turun dari Custom Vision.
+1. Buka terminal atau gesaan arahan anda dan pergi ke model yang telah dinyahzip dan dimuat turun daripada Custom Vision.
 
-1. Jalankan arahan berikut untuk membina dan menandai imej:
+1. Jalankan arahan berikut untuk membina dan menandakan imej:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Gantikan `<platform>` dengan platform yang akan menjalankan kontena ini. Jika anda menjalankan IoT Edge pada Raspberry Pi, tetapkan ini kepada `linux/armhf`, jika tidak tetapkan ini kepada `linux/amd64`.
+    Gantikan `<platform>` dengan platform tempat bekas ini akan dijalankan. Jika anda menjalankan IoT Edge pada Raspberry Pi, tetapkan nilai ini kepada `linux/armhf`, jika tidak, tetapkan kepada `linux/amd64`.
 
-    > 💁 Jika anda menjalankan arahan ini dari peranti yang anda jalankan IoT Edge, seperti menjalankan ini dari Raspberry Pi anda, anda boleh mengabaikan bahagian `--platform <platform>` kerana ia secara automatik menggunakan platform semasa.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Jika anda menjalankan Linux atau Raspberry Pi OS, anda mungkin perlu menggunakan `sudo` untuk menjalankan arahan ini.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker akan membina imej, mengkonfigurasi semua perisian yang diperlukan. Imej kemudian akan ditag sebagai `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -315,19 +315,19 @@ Apa yang anda muat turun dari Custom Vision adalah DockerFile yang mengandungi a
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Tugasan - tolak kontena anda ke container registry anda
+### Tugasan - hantar bekas anda ke pendaftaran bekas
 
-1. Gunakan arahan berikut untuk menolak kontena anda ke container registry anda:
+1. Gunakan arahan berikut untuk menghantar bekas anda ke pendaftaran bekas:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk pendaftaran bekas anda.
 
-    > 💁 Jika anda menjalankan Linux, anda mungkin perlu menggunakan `sudo` untuk menjalankan arahan ini.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontena akan ditolak ke container registry.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -345,14 +345,14 @@ Apa yang anda muat turun dari Custom Vision adalah DockerFile yang mengandungi a
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Untuk mengesahkan penolakan, anda boleh menyenaraikan kontena dalam registry anda dengan arahan berikut:
+1. Untuk mengesahkan penghantaran, anda boleh menyenaraikan bekas dalam pendaftaran anda dengan arahan berikut:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda.
+    Gantikan `<Container registry name>` dengan nama yang anda gunakan untuk pendaftaran bekas anda.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -361,17 +361,17 @@ Apa yang anda muat turun dari Custom Vision adalah DockerFile yang mengandungi a
     classifier
     ```
 
-    Anda akan melihat classifier anda disenaraikan dalam output.
+    Anda akan melihat pengelas anda disenaraikan dalam output.
 
-## Deploy kontena anda
+## Laksanakan bekas anda
 
-Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda perlu menentukan deployment manifest - dokumen JSON yang menyenaraikan modul yang akan dideploy ke peranti edge.
+Bekas anda kini boleh dilaksanakan pada peranti IoT Edge anda. Untuk melaksanakannya, anda perlu menentukan manifes pelaksanaan — dokumen JSON yang menyenaraikan modul yang akan dilaksanakan pada peranti edge.
 
-### Tugasan - buat deployment manifest
+### Tugasan - cipta manifes pelaksanaan
 
-1. Buat fail baru bernama `deployment.json` di mana-mana lokasi di komputer anda.
+1. Cipta fail baharu bernama `deployment.json` di suatu tempat pada komputer anda.
 
-1. Tambahkan perkara berikut ke fail ini:
+1. Tambahkan perkara berikut pada fail ini:
 
     ```json
     {
@@ -442,13 +442,13 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
     }
     ```
 
-    > 💁 Anda boleh mencari fail ini dalam folder [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Anda boleh menemui fail ini dalam folder [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Gantikan tiga instance `<Container registry name>` dengan nama yang anda gunakan untuk container registry anda. Satu berada di bahagian modul `ImageClassifier`, dua lagi berada di bahagian `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Gantikan `<Container registry password>` dalam bahagian `registryCredentials` dengan kata laluan container registry anda.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Dari folder yang mengandungi deployment manifest anda, jalankan arahan berikut:
+1. Daripada folder yang mengandungi manifes pelaksanaan anda, jalankan arahan berikut:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -458,15 +458,15 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
 
     Gantikan `<hub_name>` dengan nama IoT Hub anda.
 
-    Modul image classifier akan dideploy ke peranti edge anda.
+    The image classifier module will be deployed to your edge device.
 
-### Tugasan - sahkan classifier sedang berjalan
+### Tugasan - sahkan pengelas sedang berjalan
 
-1. Sambungkan ke peranti IoT edge:
+1. Sambungkan ke peranti edge IoT:
 
-    * Jika anda menggunakan Raspberry Pi untuk menjalankan IoT Edge, sambungkan menggunakan ssh sama ada dari terminal anda, atau melalui sesi SSH jauh di VS Code.
-    * Jika anda menjalankan IoT Edge dalam kontena Linux di Windows, ikuti langkah-langkah dalam [panduan pengesahan konfigurasi berjaya](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) untuk menyambung ke peranti IoT Edge.
-    * Jika anda menjalankan IoT Edge pada mesin maya, anda boleh SSH ke mesin menggunakan `adminUsername` dan `password` yang anda tetapkan semasa membuat VM, dan menggunakan sama ada alamat IP atau nama DNS:
+    * Jika anda menggunakan Raspberry Pi untuk menjalankan IoT Edge, sambungkan menggunakan ssh daripada terminal anda atau melalui sesi SSH jauh dalam VS Code
+    * Jika anda menjalankan IoT Edge dalam bekas Linux pada Windows, ikut langkah dalam [panduan mengesahkan konfigurasi berjaya](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) untuk menyambung ke peranti IoT Edge.
+    * Jika anda menjalankan IoT Edge pada mesin maya, anda boleh menggunakan SSH untuk menyambung ke mesin itu dengan `adminUsername` dan `password` yang anda tetapkan semasa mencipta VM, serta menggunakan alamat IP atau nama DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -478,9 +478,9 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Masukkan kata laluan anda apabila diminta.
+        Masukkan kata laluan anda apabila diminta
 
-1. Setelah anda disambungkan, jalankan arahan berikut untuk mendapatkan senarai modul IoT Edge:
+1. Setelah disambungkan, jalankan arahan berikut untuk mendapatkan senarai modul IoT Edge:
 
     ```sh
     iotedge list
@@ -488,7 +488,7 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
 
     > 💁 Anda mungkin perlu menjalankan arahan ini dengan `sudo`.
 
-    Anda akan melihat modul yang sedang berjalan:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -498,7 +498,7 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Periksa log untuk modul Image classifier dengan arahan berikut:
+1. Semak log untuk modul Image classifier dengan arahan berikut:
 
     ```sh
     iotedge logs ImageClassifier
@@ -522,18 +522,18 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Tugasan - uji image classifier
+### Tugasan - uji pengelas imej
 
-1. Anda boleh menggunakan CURL untuk menguji image classifier menggunakan alamat IP atau nama host komputer yang menjalankan agen IoT Edge. Cari alamat IP:
+1. Anda boleh menggunakan CURL untuk menguji pengelas imej menggunakan alamat IP atau nama hos komputer yang menjalankan ejen IoT Edge. Cari alamat IP:
 
-    * Jika anda berada di mesin yang sama dengan IoT Edge sedang berjalan, anda boleh menggunakan `localhost` sebagai nama host.
-    * Jika anda menggunakan VM, anda boleh menggunakan sama ada alamat IP atau nama DNS VM.
+    * Jika anda menggunakan mesin yang sama dengan mesin tempat IoT Edge berjalan, anda boleh menggunakan `localhost` sebagai nama hos.
+    * Jika anda menggunakan VM, anda boleh menggunakan alamat IP atau nama DNS VM
     * Jika tidak, anda boleh mendapatkan alamat IP mesin yang menjalankan IoT Edge:
-      * Pada Windows 10, ikuti [panduan mencari alamat IP anda](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Pada macOS, ikuti [panduan cara mencari alamat IP anda di Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Pada Linux, ikuti bahagian tentang mencari alamat IP peribadi dalam [panduan cara mencari alamat IP anda di Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * Pada Windows 10, ikut panduan [mencari alamat IP anda](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Pada macOS, ikut panduan [cara mencari alamat IP anda pada Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Pada Linux, ikut bahagian tentang mencari alamat IP peribadi anda dalam [panduan cara mencari alamat IP anda dalam Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Anda boleh menguji kontena dengan fail tempatan dengan menjalankan arahan curl berikut:
+1. Anda boleh menguji bekas menggunakan fail setempat dengan menjalankan arahan curl berikut:
 
     ```sh
     curl --location \
@@ -542,9 +542,9 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
          --data-binary '@<file_Name>' 
     ```
 
-    Gantikan `<IP address or name>` dengan alamat IP atau nama host komputer yang menjalankan IoT Edge. Gantikan `<file_Name>` dengan nama fail untuk diuji.
+    Gantikan `<IP address or name>` dengan alamat IP atau nama hos komputer yang menjalankan IoT Edge. Gantikan `<file_Name>` dengan nama fail yang hendak diuji.
 
-    Anda akan melihat hasil ramalan dalam output:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -569,50 +569,52 @@ Kontena anda kini boleh dideploy ke peranti IoT Edge anda. Untuk deploy, anda pe
     }
     ```
 
-    > 💁 Tidak perlu memberikan kunci ramalan di sini, kerana ini tidak menggunakan sumber Azure. Sebaliknya, keselamatan akan dikonfigurasi pada rangkaian dalaman berdasarkan keperluan keselamatan dalaman, dan bukannya bergantung pada endpoint awam dan kunci API.
+    > 💁 Anda tidak perlu memberikan kunci ramalan di sini kerana ini tidak menggunakan sumber Azure. Sebaliknya, keselamatan akan dikonfigurasikan pada rangkaian dalaman berdasarkan keperluan keselamatan dalaman, dan bukannya bergantung pada titik akhir awam dan kunci API.
 
 ## Gunakan peranti IoT Edge anda
 
-Sekarang bahawa Image Classifier anda telah dideploy ke peranti IoT Edge, anda boleh menggunakannya dari peranti IoT anda.
+Kini setelah Image Classifier anda dilaksanakan pada peranti IoT Edge, anda boleh menggunakannya daripada peranti IoT anda.
 
 ### Tugasan - gunakan peranti IoT Edge anda
 
-Ikuti panduan yang relevan untuk mengklasifikasikan imej menggunakan IoT Edge classifier:
+Ikuti panduan yang berkaitan untuk mengelaskan imej menggunakan pengelas IoT Edge:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Komputer papan tunggal - Raspberry Pi/Peranti IoT Maya](single-board-computer.md)
+* [Komputer papan tunggal - Raspberry Pi/Peranti IoT maya](single-board-computer.md)
 
-### Latihan semula model
+### Latih semula model
 
-Salah satu kelemahan menjalankan image classifier pada IoT Edge adalah ia tidak disambungkan ke projek Custom Vision anda. Jika anda melihat tab **Predictions** dalam Custom Vision, anda tidak akan melihat imej yang diklasifikasikan menggunakan classifier berasaskan Edge.
+Salah satu kelemahan menjalankan pengelas imej pada IoT Edge ialah pengelas tersebut tidak disambungkan kepada projek Custom Vision anda. Jika anda melihat tab **Ramalan** dalam Custom Vision, anda tidak akan melihat imej yang dikelaskan menggunakan pengelas berasaskan Edge.
 
-Ini adalah tingkah laku yang dijangka - imej tidak dihantar ke cloud untuk klasifikasi, jadi ia tidak akan tersedia di cloud. Salah satu kelebihan menggunakan IoT Edge adalah privasi, memastikan imej tidak meninggalkan rangkaian anda, satu lagi adalah dapat bekerja secara offline, jadi tidak bergantung pada memuat naik imej apabila peranti tidak mempunyai sambungan internet. Kelemahannya adalah meningkatkan model anda - anda perlu melaksanakan cara lain untuk menyimpan imej yang boleh diklasifikasikan semula secara manual untuk meningkatkan dan melatih semula image classifier.
+Inilah tingkah laku yang dijangka — imej tidak dihantar ke awan untuk pengelasan, jadi imej tersebut tidak akan tersedia di awan. Salah satu kelebihan menggunakan IoT Edge ialah privasi, yang memastikan imej tidak meninggalkan rangkaian anda. Selain itu, anda boleh bekerja di luar talian tanpa perlu memuat naik imej apabila peranti tidak mempunyai sambungan internet. Kelemahannya ialah penambahbaikan model anda — anda perlu melaksanakan cara lain untuk menyimpan imej supaya imej itu boleh dikelaskan semula secara manual bagi menambah baik dan melatih semula pengelas imej.
 
-✅ Fikirkan cara untuk memuat naik imej bagi melatih semula classifier.
+✅ Fikirkan cara untuk memuat naik imej bagi melatih semula pengelas.
 
 ---
 
 ## 🚀 Cabaran
 
-Menjalankan model AI pada peranti edge boleh lebih pantas daripada di cloud - jarak jaringan lebih pendek. Ia juga boleh lebih perlahan kerana perkakasan yang menjalankan model mungkin tidak sekuat cloud.
+Menjalankan model AI pada peranti edge boleh menjadi lebih pantas berbanding di awan — laluan rangkaiannya lebih pendek. Model itu juga boleh menjadi lebih perlahan kerana perkakasan yang menjalankannya mungkin tidak sekuat perkakasan awan.
 
-Lakukan pengukuran masa dan bandingkan sama ada panggilan ke peranti edge anda lebih pantas atau lebih perlahan daripada panggilan ke cloud? Fikirkan sebab untuk menjelaskan perbezaan, atau ketiadaan perbezaan. Kajian cara untuk menjalankan model AI lebih pantas di edge menggunakan perkakasan khusus.
+Lakukan beberapa pengukuran masa dan bandingkan sama ada panggilan kepada peranti edge anda lebih pantas atau lebih perlahan berbanding panggilan kepada awan. Fikirkan sebab yang dapat menjelaskan perbezaan itu, atau sebab tiada perbezaan. Buat kajian tentang cara menjalankan model AI dengan lebih pantas pada edge menggunakan perkakasan khusus.
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Ulasan & Kajian Kendiri
+## Ulang kaji & pembelajaran kendiri
 
-* Baca lebih lanjut tentang kontena di [halaman virtualisasi peringkat OS di Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Baca lebih lanjut mengenai pengkomputeran tepi, dengan penekanan pada bagaimana 5G boleh membantu mengembangkan pengkomputeran tepi dalam [artikel apa itu pengkomputeran tepi dan mengapa ia penting? di NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Ketahui lebih lanjut tentang menjalankan perkhidmatan AI di IoT Edge dengan menonton [episod belajar cara menggunakan Azure IoT Edge pada perkhidmatan AI sedia bina di Tepi untuk melakukan pengesanan bahasa dalam Learn Live di Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Baca lebih lanjut tentang bekas pada [halaman pemayaan peringkat OS di Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization)
+* Baca lebih lanjut tentang pengkomputeran edge, dengan penekanan pada cara 5G boleh membantu mengembangkan pengkomputeran edge dalam [artikel apakah itu pengkomputeran edge dan mengapa ia penting? di NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Ketahui lebih lanjut tentang menjalankan perkhidmatan AI dalam IoT Edge dengan menonton [episod Learn Live di Microsoft Channel9 tentang cara menggunakan Azure IoT Edge pada perkhidmatan AI siap bina pada Edge untuk mengesan bahasa](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Tugasan
 
-[Jalankan perkhidmatan lain di tepi](assignment.md)
+[Jalankan perkhidmatan lain pada edge](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

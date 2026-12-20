@@ -1,46 +1,46 @@
-# Spusťte svůj detektor objektů z vašeho IoT zařízení - Wio Terminal
+# Volání detektoru objektů ze zařízení IoT – Wio Terminal
 
-Jakmile je váš detektor objektů publikován, můžete jej použít na svém IoT zařízení.
+Po publikování detektoru objektů jej můžete používat ze zařízení IoT.
 
-## Zkopírujte projekt klasifikátoru obrázků
+## Zkopírování projektu klasifikátoru obrázků
 
-Většina vašeho detektoru zásob je stejná jako klasifikátor obrázků, který jste vytvořili v předchozí lekci.
+Většina detektoru zásob je stejná jako klasifikátor obrázků, který jste vytvořili v předchozí lekci.
 
-### Úkol - zkopírujte projekt klasifikátoru obrázků
+### Úkol – zkopírujte projekt klasifikátoru obrázků
 
-1. Připojte svůj ArduCam k Wio Terminalu podle kroků z [lekce 2 výrobního projektu](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Připojte ArduCam k zařízení Wio Terminal podle kroků z [lekce 2 projektu výroby](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Možná budete chtít kameru upevnit do jedné polohy, například zavěšením kabelu přes krabici nebo plechovku, nebo připevněním kamery na krabici pomocí oboustranné pásky.
+    Možná budete chtít kameru také upevnit na jednom místě, například zavěšením kabelu přes krabici nebo plechovku, případně připevněním kamery ke krabici oboustrannou lepicí páskou.
 
-1. Vytvořte zcela nový projekt pro Wio Terminal pomocí PlatformIO. Tento projekt nazvěte `stock-counter`.
+1. Vytvořte zcela nový projekt Wio Terminal pomocí PlatformIO. Pojmenujte tento projekt `stock-counter`.
 
-1. Zopakujte kroky z [lekce 2 výrobního projektu](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pro zachycení obrázků z kamery.
+1. Zopakujte kroky z [lekce 2 projektu výroby](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pro pořizování snímků kamerou.
 
-1. Zopakujte kroky z [lekce 2 výrobního projektu](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pro volání klasifikátoru obrázků. Většina tohoto kódu bude znovu použita pro detekci objektů.
+1. Zopakujte kroky z [lekce 2 projektu výroby](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pro volání klasifikátoru obrázků. Většinu tohoto kódu znovu použijete k detekci objektů.
 
-## Změňte kód z klasifikátoru na detektor obrázků
+## Změna kódu z klasifikátoru na detektor obrázků
 
-Kód, který jste použili pro klasifikaci obrázků, je velmi podobný kódu pro detekci objektů. Hlavní rozdíl je v URL, které jste získali z Custom Vision, a ve výsledcích volání.
+Kód, který jste použili ke klasifikaci obrázků, je velmi podobný kódu pro detekci objektů. Hlavním rozdílem je adresa URL, kterou voláte a kterou jste získali v Custom Vision, a výsledky volání.
 
-### Úkol - změňte kód z klasifikátoru na detektor obrázků
+### Úkol – změňte kód z klasifikátoru na detektor obrázků
 
-1. Přidejte následující direktivu `include` na začátek souboru `main.cpp`:
+1. Na začátek souboru přidejte následující direktivu include `main.cpp` souboru:
 
     ```cpp
     #include <vector>
     ```
 
-1. Přejmenujte funkci `classifyImage` na `detectStock`, a to jak název funkce, tak volání ve funkci `buttonPressed`.
+1. Přejmenujte funkci `classifyImage` na `detectStock`, a to jak název funkce, tak její volání ve funkci `buttonPressed` .
 
-1. Nad funkci `detectStock` deklarujte práh pro filtrování detekcí s nízkou pravděpodobností:
+1. Nad funkcí `detectStock` deklarujte prahovou hodnotu pro odfiltrování detekcí s nízkou pravděpodobností:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Na rozdíl od klasifikátoru obrázků, který vrací pouze jeden výsledek na štítek, detektor objektů vrací více výsledků, takže je třeba filtrovat ty s nízkou pravděpodobností.
+    Na rozdíl od klasifikátoru obrázků, který vrací pouze jeden výsledek pro každý tag, detektor objektů vrací více výsledků, takže ty s nízkou pravděpodobností je třeba odfiltrovat.
 
-1. Nad funkci `detectStock` deklarujte funkci pro zpracování predikcí:
+1. Nad funkcí `detectStock` deklarujte funkci pro zpracování predikcí:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Kód, který jste použili pro klasifikaci obrázků, je velmi podobný kódu pr
     }
     ```
 
-    Tato funkce vezme seznam predikcí a vypíše je do sériového monitoru.
+    Tato funkce přijímá seznam predikcí a vypisuje je na sériový monitor.
 
-1. Ve funkci `detectStock` nahraďte obsah smyčky `for`, která prochází predikce, následujícím:
+1. Ve funkci `detectStock` nahraďte obsah `for` cyklu, který prochází predikce, následujícím kódem:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Kód, který jste použili pro klasifikaci obrázků, je velmi podobný kódu pr
     processPredictions(passed_predictions);
     ```
 
-    Tato smyčka prochází predikce a porovnává pravděpodobnost s prahem. Všechny predikce s pravděpodobností vyšší než práh jsou přidány do `list` a předány funkci `processPredictions`.
+    Tento kód prochází predikce a porovnává pravděpodobnost s prahovou hodnotou. Všechny predikce s pravděpodobností vyšší než prahová hodnota se přidají do proměnné `list` a předají funkci `processPredictions` .
 
-1. Nahrajte a spusťte svůj kód. Namiřte kameru na objekty na polici a stiskněte tlačítko C. Výstup uvidíte v sériovém monitoru:
+1. Nahrajte a spusťte kód. Namiřte kameru na objekty na polici a stiskněte tlačítko C. Výstup se zobrazí na sériovém monitoru:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Kód, který jste použili pro klasifikaci obrázků, je velmi podobný kódu pr
     tomato paste:   35.16%
     ```
 
-    > 💁 Možná budete muset upravit hodnotu `threshold` na vhodnou hodnotu pro vaše obrázky.
+    > 💁 Možná bude potřeba upravit hodnotu `threshold` na vhodnou hodnotu pro vaše snímky.
 
-    Budete moci vidět obrázek, který byl pořízen, a tyto hodnoty na kartě **Predictions** v Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 plechovky rajčatového protlaku na polici s predikcemi pro 4 detekce: 35,8 %, 33,5 %, 25,7 % a 16,6 %](../../../../../translated_images/cs/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/cs/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Tento kód najdete ve složce [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Váš program pro počítání zásob byl úspěšný!
+😀 Program pro počítání zásob byl úspěšně dokončen!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o co největší přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

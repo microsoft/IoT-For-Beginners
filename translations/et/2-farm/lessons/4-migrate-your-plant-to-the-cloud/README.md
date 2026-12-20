@@ -1,169 +1,170 @@
-# Viige oma taim pilve
+# Vii oma taim pilve
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-8.3f21f3c11159e6a0.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-8.3f21f3c11159e6a0.webp)
 
-> Visuaal autorilt [Nitya Narasimhan](https://github.com/nitya). Klõpsake pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsa pildil.
 
-See õppetund oli osa [IoT algajatele: Projekt 2 - Digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) sarjast, mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Seda õppetundi õpetati osana sarjast [IoT algajatele: projekt 2 – digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) organisatsioonilt [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Ühendage oma seade pilvega Azure IoT Hubi abil](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Ühenda oma seade pilvega Azure IoT Hubi abil](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Eel-loengu viktoriin
+## Eeltest
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite, kuidas ühendada oma taim MQTT brokeriga ja juhtida releed serverikoodiga, mis töötab lokaalselt. See moodustab tuuma internetiga ühendatud automaatse kastmissüsteemi jaoks, mida kasutatakse nii kodus üksikute taimede kui ka kommertspõllumajanduse jaoks.
+Eelmises õppetunnis õppisid, kuidas ühendada oma taim MQTT-vahendajaga ja juhtida releed lokaalselt töötava serverikoodi abil. See on sellise internetti ühendatud automaatse kastmissüsteemi tuum, mida kasutatakse nii üksikute kodutaimede kui ka suurte kommertsfarmide puhul.
 
-IoT-seade suhtles avaliku MQTT brokeriga, et demonstreerida põhimõtteid, kuid see pole kõige usaldusväärsem ega turvalisem viis. Selles õppetunnis õpite tundma pilveteenuseid ja IoT-võimalusi, mida pakuvad avalikud pilveteenused. Samuti õpite, kuidas viia oma taim avalikust MQTT brokerist ühe sellise pilveteenuse juurde.
+Põhimõtete tutvustamiseks suhtles IoT-seade avaliku MQTT-vahendajaga, kuid see pole kõige töökindlam ega turvalisem viis. Selles õppetunnis saad teada, mis on pilv ja milliseid IoT-võimalusi pakuvad avalikud pilveteenused. Samuti õpid, kuidas viia oma taim avalikult MQTT-vahendajalt üle ühele neist pilveteenustest.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Mis on pilv?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Loo pilvetellimus](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Pilve IoT-teenused](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Loo IoT-teenus pilves](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Suhtlemine IoT Hubiga](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Ühendage oma seade IoT-teenusega](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Mis on pilv?](#what-is-the-cloud)
+* [Loo pilvetellimus](#create-a-cloud-subscription)
+* [Pilve IoT-teenused](#cloud-iot-services)
+* [Loo pilves IoT-teenus](#create-an-iot-service-in-the-cloud)
+* [Suhtle IoT Hubiga](#communicate-with-iot-hub)
+* [Ühenda oma seade IoT-teenusega](#connect-your-device-to-the-iot-service)
 
 ## Mis on pilv?
 
-Enne pilve kasutuselevõttu, kui ettevõte soovis pakkuda teenuseid oma töötajatele (näiteks andmebaasid või failisalvestus) või avalikkusele (näiteks veebisaidid), ehitati ja haldati andmekeskust. See võis ulatuda väikesest arvutite ruumist kuni suure hooneni, kus oli palju arvuteid. Ettevõte haldas kõike, sealhulgas:
+Enne pilve tulekut ehitasid ja haldasid ettevõtted andmekeskuse, kui soovisid pakkuda teenuseid oma töötajatele (näiteks andmebaase või failisalvestust)või avalikkusele (näiteks veebisaite). See võis olla kõike alates mõne arvutiga ruumist kuni suure arvutitega hooneni. Ettevõte haldas kõike, sealhulgas järgmist:
 
 * Arvutite ostmine
 * Riistvara hooldus
-* Elektri- ja jahutussüsteemid
+* Toide ja jahutus
 * Võrgundus
-* Turvalisus, sealhulgas hoone ja tarkvara turvalisus
+* Turvalisus, sealhulgas nii hoone kui ka arvutites oleva tarkvara kaitsmine
 * Tarkvara paigaldamine ja uuendamine
 
-See võis olla väga kallis, nõuda laia valikut oskustega töötajaid ja olla aeglane muutuste tegemisel. Näiteks, kui veebipood pidi valmistuma kiireks pühadehooajaks, tuli neil mitu kuud ette planeerida, et osta rohkem riistvara, seda seadistada ja paigaldada müügiprotsessi tarkvara. Pärast pühadehooaja lõppu, kui müük vähenes, jäid arvutid, mille eest oli makstud, seisma kuni järgmise kiire hooajani.
+See võis olla väga kulukas, nõuda paljude erinevate oskustega töötajate palkamist ja vajaduse korral muudatuste tegemine võis olla väga aeglane. Näiteks kui veebipood pidi valmistuma kiireks pühadehooajaks, tuli mitu kuud ette planeerida, et osta rohkem riistvara, see seadistada, paigaldada ja müügiprotsessi käitamiseks vajalik tarkvara installida. Kui pühadehooaeg lõppes ja müük taas vähenes, jäid neile arvutid, mille eest oli makstud, kuid mis seisid jõude kuni järgmise kiire hooajani.
 
-✅ Kas arvate, et see võimaldaks ettevõtetel kiiresti reageerida? Kui veebipoe riided muutuksid populaarseks tänu kuulsusele, kas nad suudaksid piisavalt kiiresti suurendada arvutusvõimsust, et toetada tellimuste järsku kasvu?
+✅ Kas sinu arvates võimaldaks see ettevõtetel kiiresti tegutseda? Kui veebirõivapood muutuks ootamatult populaarseks, sest kuulsust nähti nende rõivaid kandmas, kas nad suudaksid arvutusvõimsust piisavalt kiiresti suurendada, et järsku saabunud tellimustega toime tulla?
 
 ### Kellegi teise arvuti
 
-Pilve nimetatakse tihti naljatades "kellegi teise arvutiks". Algne idee oli lihtne - arvutite ostmise asemel rentida kellegi teise arvutit. Keegi teine, pilveteenuse pakkuja, haldaks suuri andmekeskusi. Nad vastutaksid riistvara ostmise ja paigaldamise, elektri ja jahutuse, võrgunduse, hoone turvalisuse, riist- ja tarkvarauuenduste eest, kõige eest. Kliendina rendiksite vajalikke arvuteid, rentides rohkem, kui nõudlus kasvab, ja vähendades renditud arvuteid, kui nõudlus langeb. Need pilve andmekeskused asuvad üle kogu maailma.
+Pilve kohta öeldakse naljatledes sageli „kellegi teise arvuti“. Algne idee oli lihtne: arvutite ostmise asemel rendid kellegi teise arvutit. Keegi teine – pilvandmetöötluse teenusepakkuja – haldaks tohutuid andmekeskusi. Tema vastutaks riistvara ostmise ja paigaldamise, toite ja jahutuse, võrgunduse, hoone turvalisuse, riist- ja tarkvarauuenduste ning kõige muu eest. Kliendina rendiksid vajalikke arvuteid, nõudluse hüppeliselt kasvades rendiksid neid juurde ja nõudluse vähenedes vähendaksid renditavate arvutite arvu. Need pilveandmekeskused asuvad üle kogu maailma.
 
-![Microsofti pilve andmekeskus](../../../../../translated_images/et/azure-region-existing.73f704604f2aa6cb.webp)
-![Microsofti pilve andmekeskuse plaanitud laienemine](../../../../../translated_images/et/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Microsofti pilveandmekeskus](../../../../../translated_images/et/azure-region-existing.73f704604f2aa6cb.webp)
+![Microsofti pilveandmekeskuse kavandatud laiendus](../../../../../translated_images/et/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Need andmekeskused võivad olla mitme ruutkilomeetri suurused. Ülaltoodud pildid on tehtud mõned aastad tagasi Microsofti pilve andmekeskuses ja näitavad algset suurust koos plaanitud laienemisega. Laienemiseks puhastatud ala on üle 5 ruutkilomeetri.
+Need andmekeskused võivad olla mitme ruutkilomeetri suurused. Ülaltoodud pildid tehti mõni aasta tagasi Microsofti pilveandmekeskuses ning neil on näha nii selle algne suurus kui ka kavandatud laiendus. Laienduseks ettevalmistatud ala on üle 5 ruutkilomeetri suurune.
 
-> 💁 Need andmekeskused vajavad nii suurt elektrienergiat, et mõnel on oma elektrijaamad. Tänu nende suurusele ja pilveteenuse pakkujate investeeringutele on need tavaliselt väga keskkonnasõbralikud. Nad on efektiivsemad kui suured arvukad väikesed andmekeskused, töötavad peamiselt taastuvenergia abil ja pilveteenuse pakkujad teevad kõvasti tööd, et vähendada jäätmeid, vähendada veekasutust ja istutada uuesti metsi, mis on maha raiutud andmekeskuste ehitamiseks. Lisateavet selle kohta, kuidas üks pilveteenuse pakkuja töötab jätkusuutlikkuse nimel, leiate [Azure'i jätkusuutlikkuse lehelt](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Need andmekeskused vajavad nii palju energiat, et mõnel neist on oma elektrijaam. Oma suuruse ja pilveteenuse pakkujate suure investeeringu tõttu on need tavaliselt väga keskkonnasõbralikud. Need on tõhusamad kui suur hulk väikeseid andmekeskusi, töötavad peamiselt taastuvenergial ning pilveteenuse pakkujad teevad kõvasti tööd jäätmete vähendamiseks, veekasutuse piiramiseks ja metsade taastamiseks, et kompenseerida neid metsi, mis andmekeskuste ehitamiseks maha võetakse. Lisateavet selle kohta, kuidas üks pilveteenuse pakkuja kestlikkuse nimel tegutseb, leiad [Azure'i kestlikkuse veebisaidilt](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Tehke veidi uurimistööd: Lugege suuremate pilveteenuste kohta, nagu [Microsofti Azure](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) või [Google'i GCP](https://cloud.google.com). Kui palju andmekeskusi neil on ja kus need asuvad?
+✅ Uuri veidi: tutvu suuremate pilveteenustega, näiteks [Microsofti Azure'iga](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) või [Google'i GCP-ga](https://cloud.google.com). Kui palju andmekeskusi neil on ja kus need maailmas asuvad?
 
-Pilve kasutamine hoiab ettevõtete kulud madalal ja võimaldab neil keskenduda sellele, mida nad kõige paremini teevad, jättes pilvearvutuse ekspertteadmised teenusepakkuja kätte. Ettevõtted ei pea enam rentima või ostma andmekeskuse ruumi, maksma erinevatele teenusepakkujatele ühenduvuse ja elektri eest ega palkama eksperte. Selle asemel saavad nad maksta ühe igakuise arve pilveteenuse pakkujale, et kõik oleks hooldatud.
+Pilve kasutamine aitab ettevõtetel kulusid vähendada ja keskenduda sellele, mida nad kõige paremini oskavad, jättes pilvandmetöötluse asjatundlikkuse teenusepakkuja hooleks. Ettevõtetel pole enam vaja andmekeskuse ruume rentida või osta, maksta eri teenusepakkujatele ühenduvuse ja elektri eest ega eksperte palgata. Selle asemel saavad nad maksta pilveteenuse pakkujale ühe kuuarvega kõige vajaliku eest.
 
-Pilveteenuse pakkuja saab seejärel kasutada mastaabisäästu, et kulusid vähendada, ostes arvuteid hulgi madalama hinnaga, investeerides tööriistadesse, et vähendada hooldustöökoormust, ja isegi projekteerides ja ehitades oma riistvara, et parandada pilveteenust.
+Pilveteenuse pakkuja saab mastaabisäästu abil kulusid vähendada: osta arvuteid hulgi ja odavamalt, investeerida tööriistadesse, mis vähendavad hooldusega seotud töökoormust, ning isegi projekteerida ja ehitada ise riistvara, et pilveteenust paremaks muuta.
 
 ### Microsoft Azure
 
-Azure on Microsofti arendajate pilv, mida kasutate nende õppetundide jaoks. Allolev video annab lühikese ülevaate Azure'ist:
+Azure on Microsofti arendajatele mõeldud pilv ja seda pilveteenust kasutad nendes õppetundides. Allolev video annab Azure'ist lühikese ülevaate:
 
-[![Azure'i ülevaate video](../../../../../translated_images/et/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Azure'i tutvustusvideo](../../../../../translated_images/et/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Loo pilvetellimus
 
-Pilveteenuste kasutamiseks peate registreeruma pilveteenuse pakkuja juures. Selles õppetunnis registreerute Microsoft Azure'i tellimuse jaoks. Kui teil on juba Azure'i tellimus, võite selle ülesande vahele jätta. Siin kirjeldatud tellimuse üksikasjad on kirjutamise ajal õiged, kuid võivad muutuda.
+Pilveteenuste kasutamiseks tuleb pilveteenuse pakkuja juures tellimus registreerida. Selles õppetunnis registreerid Microsoft Azure'i tellimuse. Kui sul on Azure'i tellimus juba olemas, võid selle ülesande vahele jätta. Siin kirjeldatud tellimuse üksikasjad kehtivad kirjutamise ajal, kuid võivad muutuda.
 
-> 💁 Kui pääsete nendele õppetundidele oma kooli kaudu, võib teil juba olla Azure'i tellimus. Kontrollige oma õpetajaga.
+> 💁 Kui läbid neid õppetunde oma kooli kaudu, võib sul Azure'i tellimus juba olemas olla. Küsi õpetajalt.
 
-Azure'i tasuta tellimusi on kahte tüüpi, millele saate registreeruda:
+Registreeruda saab kahte tüüpi tasuta Azure'i tellimusele:
 
-* **Azure for Students** - See tellimus on mõeldud 18+ vanustele õpilastele. Registreerumiseks ei ole vaja krediitkaarti ja õpilase staatuse kinnitamiseks kasutatakse kooli e-posti aadressi. Registreerumisel saate 100 USA dollarit, mida kulutada pilveressurssidele, koos tasuta teenustega, sealhulgas IoT-teenuse tasuta versiooniga. See kestab 12 kuud ja seda saab uuendada igal aastal, kui olete endiselt õpilane.
+* **Azure for Students** – See on mõeldud vähemalt 18-aastastele õpilastele. Registreerumiseks pole vaja krediitkaarti ning õpilasstaatuse tõendamiseks kasutad kooli e-posti aadressi. Registreerumisel saad pilveressursside kasutamiseks$100 USA dollarit ning tasuta teenuseid, sealhulgas IoT-teenuse tasuta versiooni. Tellimus kehtib 12 kuud ja seda saab igal aastal uuendada, kuni oled õpilane.
 
-* **Azure'i tasuta tellimus** - See tellimus on mõeldud kõigile, kes ei ole õpilased. Registreerumiseks on vaja krediitkaarti, kuid teie kaarti ei arveldata, seda kasutatakse ainult selleks, et kinnitada, et olete päris inimene, mitte bot. Esimesel 30 päeval saate 200 dollarit krediiti, mida kasutada mis tahes teenuse jaoks, koos Azure'i teenuste tasuta tasemetega. Kui teie krediit on ära kasutatud, ei arveldata teie kaarti, kui te ei muuda tellimust tasulise tellimuse vastu.
+* **Azure'i tasuta tellimus** – See tellimus on mõeldud kõigile, kes pole õpilased. Tellimuse registreerimiseks on vaja krediitkaarti, kuid sellelt kaardilt tasu ei võeta – seda kasutatakse vaid kontrollimiseks, et oled päris inimene, mitte robot. Saad $200 krediiti, mida saad esimese 30 päeva jooksul kasutada mis tahes teenusele, ning Azure'i teenuste tasuta kasutustasemed. Kui krediit on ära kasutatud, ei võeta kaardilt tasu, välja arvatud juhul, kui lähed üle jooksva kasutuse järgi makstavale tellimusele.
 
-> 💁 Microsoft pakub alla 18-aastastele õpilastele Azure for Students Starter tellimust, kuid kirjutamise ajal ei toeta see IoT-teenuseid.
+> 💁 Microsoft pakub ka alla 18-aastastele õpilastele mõeldud Azure for Students Starteri tellimust, kuid selle kirjutamise ajal ei toetanud see ühtegi IoT-teenust.
 
-### Ülesanne - registreeru tasuta pilvetellimuse jaoks
+### Ülesanne – registreeru tasuta pilvetellimusele
 
-Kui olete 18+ vanune õpilane, saate registreeruda Azure for Students tellimuse jaoks. Teil tuleb kinnitada oma kooli e-posti aadress. Seda saab teha kahel viisil:
+Kui oled vähemalt 18-aastane õpilane, saad registreeruda Azure for Studentsi tellimusele. Pead oma staatuse tõendama kooli e-posti aadressiga. Selleks on kaks võimalust:
 
-* Registreeruge GitHubi õpilaste arendajapaketi jaoks aadressil [education.github.com/pack](https://education.github.com/pack). See annab teile juurdepääsu mitmesugustele tööriistadele ja pakkumistele, sealhulgas GitHubile ja Microsoft Azure'ile. Kui olete arendajapaketi jaoks registreerunud, saate seejärel aktiveerida Azure for Students pakkumise.
+* Registreeru GitHub Student Developer Packi kasutajaks aadressil [education.github.com/pack](https://education.github.com/pack). See annab juurdepääsu mitmesugustele tööriistadele ja pakkumistele, sealhulgas GitHubile ja Microsoft Azure'ile. Kui oled arendajapaketi kasutajaks registreerunud, saad aktiveerida Azure for Studentsi pakkumise.
 
-* Registreeruge otse Azure for Students konto jaoks aadressil [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Registreeru otse Azure for Studentsi kontole aadressil [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Kui teie kooli e-posti aadressi ei tunnustata, tõstke [probleem selles repos](https://github.com/Microsoft/IoT-For-Beginners/issues) ja me vaatame, kas see saab lisatud Azure for Students lubatud nimekirja.
+> ⚠️ Kui sinu kooli e-posti aadressi ei tunta ära, esita [probleem selles repos](https://github.com/Microsoft/IoT-For-Beginners/issues) ja vaatame, kas selle saab lisada Azure for Studentsi lubatud aadresside loendisse.
 
-Kui te ei ole õpilane või teil pole kehtivat kooli e-posti aadressi, saate registreeruda Azure'i tasuta tellimuse jaoks.
+Kui sa pole õpilane või sul pole kehtivat kooli e-posti aadressi, saad registreeruda Azure'i tasuta tellimusele.
 
-* Registreeruge Azure'i tasuta tellimuse jaoks aadressil [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Registreeru Azure'i tasuta tellimusele aadressil [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
 ## Pilve IoT-teenused
 
-Avalik test-MQTT broker, mida olete kasutanud, on suurepärane tööriist õppimiseks, kuid sellel on mitmeid puudusi, kui seda kasutada kommertskeskkonnas:
+Avalik MQTT testivahendaja, mida oled kasutanud, on õppimiseks suurepärane tööriist, kuid kommertskasutuseks on sellel mitu puudust:
 
-* Usaldusväärsus - see on tasuta teenus ilma garantiideta ja võib igal ajal välja lülituda
-* Turvalisus - see on avalik, seega võib igaüks teie telemeetriat kuulata või saata käske teie riistvara juhtimiseks
-* Jõudlus - see on mõeldud ainult mõne test-sõnumi jaoks, seega ei suudaks see toime tulla suure hulga sõnumitega
-* Avastamine - pole võimalust teada, millised seadmed on ühendatud
+* Töökindlus – see on tasuta teenus, millel pole garantiisid ja mille võib igal ajal välja lülitada
+* Turvalisus – see on avalik, seega võib igaüks sinu telemeetriat kuulata või riistvara juhtimiseks käske saata
+* Jõudlus – see on mõeldud vaid mõne testteate jaoks ega tule toime suure hulga saadetavate sõnumitega
+* Avastamine – pole võimalik teada saada, millised seadmed on ühendatud
 
-Pilve IoT-teenused lahendavad need probleemid. Neid haldavad suured pilveteenuse pakkujad, kes investeerivad tugevalt usaldusväärsusse ja on valmis lahendama tekkivaid probleeme. Neil on sisseehitatud turvalisus, et takistada häkkeritel teie andmeid lugemast või saata pahatahtlikke käske. Nad on ka suure jõudlusega, suutes toime tulla miljonite sõnumitega iga päev, kasutades pilve vajadusel skaleerimiseks.
+Pilve IoT-teenused lahendavad need probleemid. Neid haldavad suured pilveteenuse pakkujad, kes investeerivad palju töökindlusse ja on valmis tekkivaid probleeme lahendama. Neil on sisseehitatud turvameetmed, mis takistavad häkkeritel sinu andmeid lugemast või omavolilisi käske saatmast. Teenustel on ka suur jõudlus: need suudavad iga päev töödelda miljoneid sõnumeid ja kasutada vajaduse korral skaleerimiseks pilve võimalusi.
 
-> 💁 Kuigi nende eeliste eest makstakse igakuist tasu, pakuvad enamik pilveteenuse pakkujaid oma IoT-teenuse tasuta versiooni, millel on piiratud arv sõnumeid päevas või seadmeid, mis saavad ühenduda. See tasuta versioon on tavaliselt rohkem kui piisav, et arendaja saaks teenust õppida. Selles õppetunnis kasutate tasuta versiooni.
+> 💁 Kuigi nende eeliste eest tuleb maksta kuutasu, pakub enamik pilveteenuse pakkujaid oma IoT-teenusest tasuta versiooni, millel on piiratud arv päevaseid sõnumeid või ühendatavaid seadmeid. See tasuta versioon on tavaliselt enam kui piisav, et arendaja saaks teenust tundma õppida. Selles õppetunnis kasutad tasuta versiooni.
 
-IoT-seadmed ühenduvad pilveteenusega kas seadme SDK (teek, mis pakub koodi teenuse funktsioonidega töötamiseks) või otse suhtlusprotokolli, näiteks MQTT või HTTP kaudu. Seadme SDK on tavaliselt lihtsaim tee, kuna see haldab kõike teie eest, näiteks teab, milliseid teemasid avaldada või tellida ja kuidas turvalisust hallata.
+IoT-seadmed ühenduvad pilveteenusega kas seadme SDK abil (teek, mis sisaldab teenuse võimalustega töötamiseks vajalikku koodi)või otse sideprotokolli, näiteks MQTT või HTTP kaudu. Seadme SDK kasutamine on tavaliselt lihtsaim viis, sest see teeb kõik sinu eest ära: teab näiteks, milliseid teemasid avaldada või tellida ning kuidas turvalisust hallata.
 
-![Seadmed ühenduvad teenusega seadme SDK kaudu. Serveri kood ühendub teenusega samuti SDK kaudu](../../../../../translated_images/et/iot-service-connectivity.7e873847921a5d6f.webp)
+![Seadmed ühenduvad teenusega seadme SDK abil. Serverikood ühendub teenusega samuti SDK kaudu](../../../../../translated_images/et/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Teie seade suhtleb seejärel teie rakenduse teiste osadega selle teenuse kaudu - sarnaselt sellele, kuidas te saatsite telemeetriat ja saite käske MQTT kaudu. Tavaliselt kasutatakse selleks teenuse SDK-d või sarnast teeki. Sõnumid tulevad teie seadmest teenusesse, kus rakenduse muud komponendid saavad neid lugeda, ja sõnumeid saab saata tagasi teie seadmesse.
+Seejärel suhtleb sinu seade selle teenuse kaudu sinu rakenduse muude osadega – sarnaselt sellele, kuidas sa MQTT kaudu telemeetriat saatsid ja käske vastu võtsid. Tavaliselt kasutatakse selleks teenuse SDK-d või sarnast teeki. Sõnumid liiguvad sinu seadmest teenusesse, kus sinu rakenduse muud komponendid saavad neid lugeda, ning seejärel saab sõnumeid seadmele tagasi saata.
 
-![Seadmed, millel pole kehtivat salajast võtit, ei saa IoT-teenusega ühenduda](../../../../../translated_images/et/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Kehtiva salajase võtmeta seadmed ei saa IoT-teenusega ühendust luua](../../../../../translated_images/et/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Need teenused rakendavad turvalisust, teades kõiki seadmeid, mis saavad ühenduda ja andmeid saata, kas seadmete eelregistreerimise kaudu teenuses või andes seadmetele salajased võtmed või sertifikaadid, mida nad saavad kasutada teenusega registreerimiseks esmakordsel ühendamisel. Tundmatud seadmed ei saa ühenduda; kui nad proovivad, teenus lükkab ühenduse tagasi ja ignoreerib nende saadetud sõnumeid.
+Need teenused tagavad turvalisuse sellega, et teavad kõiki seadmeid, mis võivad ühenduda ja andmeid saata. Selleks registreeritakse seadmed teenuses eelnevalt või antakse neile salajased võtmed või sertifikaadid, mille abil saavad nad teenusesse esmakordsel ühendamisel end ise registreerida. Tundmatud seadmed ei saa ühendust luua: kui nad seda proovivad, lükkab teenus ühenduse tagasi ja eirab nende saadetud sõnumeid.
 
-✅ Tehke veidi uurimistööd: Mis on avatud IoT-teenuse puudused, kus iga seade või kood saab ühenduda? Kas leiate konkreetseid näiteid häkkeritest, kes on seda ära kasutanud?
+✅ Uuri veidi: mis on sellise avatud IoT-teenuse puuduseks, millega saab ühenduda mis tahes seade või kood? Kas leiad konkreetseid näiteid häkkeritest, kes on seda ära kasutanud?
 
-Teie rakenduse muud komponendid saavad ühenduda IoT-teenusega ja saada teavet kõigi ühendatud või registreeritud seadmete kohta ning suhelda nendega otse, kas massiliselt või individuaalselt.
+Sinu rakenduse muud komponendid saavad IoT-teenusega ühenduda, saada teada kõigist ühendatud või registreeritud seadmetest ning nendega otse suures koguses või ükshaaval suhelda.
 
-> 💁 IoT-teenused rakendavad ka täiendavaid võimalusi ning pilveteenuse pakkujatel on täiendavad teenused ja rakendused, mida saab teenusega ühendada. Näiteks kui soovite salvestada kõik telemeetria sõnumid, mida kõik seadmed saadavad, andmebaasi, on tavaliselt pilveteenuse pakkuja konfiguratsioonitööriistas vaid mõne klõpsuga võimalik teenus andmebaasiga ühendada ja andmeid sinna voogesitada.
+> 💁 IoT-teenustel on ka lisavõimalusi ning pilveteenuse pakkujatel on täiendavaid teenuseid ja rakendusi, mida saab teenusega ühendada. Näiteks kui soovid salvestada kõigi seadmete saadetud telemeetriasõnumid andmebaasi, piisab tavaliselt vaid mõnest klõpsust pilveteenuse pakkuja seadistustööriistas, et teenus andmebaasiga ühendada ja andmeid sinna voogedastada.
 
-## Loo IoT-teenus pilves
+## Loo pilves IoT-teenus
 
-Nüüd, kui teil on Azure'i tellimus, saate registreeruda IoT-teenuse jaoks. Microsofti IoT-teenus on nimega Azure IoT Hub.
+Nüüd, kui sul on Azure'i tellimus, saad registreeruda IoT-teenuse kasutajaks. Microsofti IoT-teenuse nimi on Azure IoT Hub.
 
 ![Azure IoT Hubi logo](../../../../../translated_images/et/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
-Allolev video annab lühikese ülevaate Azure IoT Hubist:
+Allolev video annab Azure IoT Hubist lühikese ülevaate:
 
-[![Azure IoT Hubi ülevaate video](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Azure IoT Hubi tutvustusvideo](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Klõpsake ülaltoodud pildil, et vaadata videot
+> 🎥 Video vaatamiseks klõpsa ülaloleval pildil
 
-✅ Võtke hetk, et teha veidi uurimistööd ja lugeda IoT Hubi ülevaadet [Microsofti IoT Hubi dokumentatsioonist](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
-Azure'i pilveteenuseid saab seadistada veebipõhise portaali või käsurealiidese (CLI) kaudu. Selle ülesande jaoks kasutad CLI-d.
+✅ Võta hetk, et uurida ja lugeda IoT Hubi ülevaadet [Microsofti IoT Hubi dokumentatsioonist](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-### Ülesanne - Azure CLI installimine
+Azure'i saadaolevaid pilveteenuseid saab seadistada veebipõhise portaali või käsurealiidese kaudu (CLI). Selles ülesandes kasutad CLI-d.
 
-Azure CLI kasutamiseks tuleb see esmalt installida oma arvutisse või Maci.
+### Ülesanne – installi Azure CLI
 
-1. Järgi [Azure CLI dokumentatsioonis](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) toodud juhiseid CLI installimiseks.
+Azure CLI kasutamiseks tuleb see esmalt arvutisse või Maci installida.
 
-1. Azure CLI toetab mitmeid laiendusi, mis lisavad võimalusi hallata erinevaid Azure'i teenuseid. Installi IoT laiendus, käivitades oma käsurealt või terminalist järgmise käsu:
+1. Järgi juhiseid [Azure CLI dokumentatsioonis](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) CLI installimiseks.
+
+1. Azure CLI toetab mitmeid laiendusi, mis lisavad võimalusi paljude Azure'i teenuste haldamiseks. Installi IoT-laiendus, käivitades käsureal või terminalis järgmise käsu:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Logi oma Azure'i tellimusse sisse, käivitades käsurealt või terminalist järgmise käsu:
+1. Azure'i tellimusse sisselogimiseks käivita Azure CLI kaudu käsureal või terminalis järgmine käsk.
 
     ```sh
     az login
     ```
 
-    Avaneb veebileht sinu vaikimisi brauseris. Logi sisse kontoga, mida kasutasid Azure'i tellimuse registreerimiseks. Kui oled sisse loginud, võid brauseri vahekaardi sulgeda.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Kui sul on mitu Azure'i tellimust, näiteks kooli poolt antud ja oma isiklik Azure for Students tellimus, pead valima, millist soovid kasutada. Käivita järgmine käsk, et näha kõiki tellimusi, millele sul on juurdepääs:
+1. Kui teil on mitu Azure'i tellimust, näiteks kooli pakutud tellimus ja teie enda Azure for Studenti tellimus, peate valima selle, mida soovite kasutada. Kõigi tellimuste loetlemiseks, millele teil on juurdepääs, käivitage järgmine käsk:
 
     ```sh
     az account list --output table
     ```
 
-    Väljundis näed iga tellimuse nime koos selle `SubscriptionId`-ga.
+    Väljundis näete iga tellimuse nime ja selle `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -173,29 +174,29 @@ Azure CLI kasutamiseks tuleb see esmalt installida oma arvutisse või Maci.
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Tellimuse valimiseks, mida soovid kasutada, kasuta järgmist käsku:
+    Kasutatava tellimuse valimiseks kasutage järgmist käsku:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Asenda `<SubscriptionId>` selle tellimuse ID-ga, mida soovid kasutada. Pärast käsu käivitamist käivita uuesti käsk, et loetleda oma kontod. Näed, et `IsDefault` veerg on märgitud `True` tellimuse jaoks, mille just määrasid.
+    Asendage `<SubscriptionId>` selle tellimuse ID-ga, mida soovite kasutada. Pärast selle käsu käivitamist käivitage uuesti kontode loetlemise käsk. Näete, et `IsDefault` veeru väärtuseks on märgitud `True` äsja määratud tellimuse puhul.
 
-### Ülesanne - ressursigrupi loomine
+### Ülesanne – ressursirühma loomine
 
-Azure'i teenuseid, nagu IoT Hubi instantsid, virtuaalmasinad, andmebaasid või AI-teenused, nimetatakse **ressurssideks**. Iga ressurss peab kuuluma **ressursigruppi**, mis on loogiline grupp ühe või mitme ressursi jaoks.
+Azure'i teenuseid, näiteks IoT Hubi eksemplare, virtuaalmasinaid, andmebaase või tehisintellekti teenuseid, nimetatakse **ressurssideks**. Iga ressurss peab asuma **ressursirühmas**, mis on ühe või mitme ressursi loogiline rühmitus.
 
-> 💁 Ressursigruppide kasutamine võimaldab hallata mitut teenust korraga. Näiteks, kui oled kõik selle projekti õppetunnid lõpetanud, saad ressursigrupi kustutada ja kõik selles olevad ressursid kustutatakse automaatselt.
+> 💁 Ressursirühmade abil saate hallata mitut teenust korraga. Näiteks kui olete kõik selle projekti õppetunnid läbinud, saate ressursirühma kustutada ning kõik selles olevad ressursid kustutatakse automaatselt.
 
-1. Azure'il on mitmeid andmekeskusi üle maailma, mis on jagatud regioonideks. Kui lood Azure'i ressursi või ressursigrupi, pead määrama, kuhu soovid selle luua. Käivita järgmine käsk, et saada asukohtade loetelu:
+1. Üle maailma on mitu Azure'i andmekeskust, mis on jaotatud piirkondadeks. Azure'i ressursi või ressursirühma loomisel peate määrama, kus see luuakse. Asukohtade loendi kuvamiseks käivitage järgmine käsk:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Näed asukohtade loetelu. See loetelu on pikk.
+    Näete asukohtade loendit. See loend on pikk.
 
-    > 💁 Kirjutamise ajal on saadaval 65 asukohta, kuhu saab ressursse paigutada.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -207,22 +208,22 @@ Azure'i teenuseid, nagu IoT Hubi instantsid, virtuaalmasinad, andmebaasid või A
     ...
     ```
 
-    Pane tähele `Name` veerus olevat väärtust sinu lähima regiooni jaoks. Regioonide kaarti leiad [Azure geograafia lehelt](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Kirjutage üles väärtus `Name` veerust selle piirkonna kohta, mis asub teile kõige lähemal. Piirkonnad leiate kaardilt [Azure'i geograafiapiirkondade lehelt](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Käivita järgmine käsk, et luua ressursigrupp nimega `soil-moisture-sensor`. Ressursigrupi nimed peavad olema tellimuses unikaalsed.
+1. Ressursirühma nimega loomiseks käivitage järgmine käsk: `soil-moisture-sensor`. Ressursirühmade nimed peavad teie tellimuses olema kordumatud.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Asenda `<location>` asukohaga, mille valisid eelnevas etapis.
+    Asendage `<location>` eelmises etapis valitud asukohaga.
 
-### Ülesanne - IoT Hubi loomine
+### Ülesanne – IoT Hubi loomine
 
-Nüüd saad luua IoT Hubi ressursi oma ressursigrupis.
+Nüüd saate luua oma ressursirühma IoT Hubi ressursi.
 
-1. Kasuta järgmist käsku, et luua oma IoT Hubi ressurss:
+1. IoT Hubi ressursi loomiseks kasutage järgmist käsku:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -231,64 +232,64 @@ Nüüd saad luua IoT Hubi ressursi oma ressursigrupis.
                       --name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mille valid oma hubi jaoks. See nimi peab olema globaalselt unikaalne - keegi teine ei tohi olla loonud IoT Hubi sama nimega. Seda nime kasutatakse URL-is, mis viitab hubile, seega peab see olema unikaalne. Kasuta midagi nagu `soil-moisture-sensor-` ja lisa lõppu unikaalne identifikaator, näiteks mõned juhuslikud sõnad või oma nimi.
+    Asendage `<hub_name>` oma jaoturi nimega. See nimi peab olema globaalselt kordumatu – ükski teine kellegi loodud IoT Hub ei tohi kanda sama nime. Nime kasutatakse jaoturile viitavas URL-is, seega peab see olema kordumatu. Kasutage näiteks midagi sellist nagu `soil-moisture-sensor-` ja lisage lõppu kordumatu tunnus, näiteks juhuslikud sõnad või oma nimi.
 
-    `--sku F1` valik määrab, et kasutatakse tasuta taset. Tasuta tase toetab 8,000 sõnumit päevas koos enamiku täishinna tasemete funktsioonidega.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Azure'i teenuste erinevaid hinnatasemeid nimetatakse tasemeteks. Igal tasemel on erinev hind ja see pakub erinevaid funktsioone või andmemahtusid.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Kui soovid rohkem teada saada hinnakujunduse kohta, vaata [Azure IoT Hubi hinnakujunduse juhendit](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    `--partition-count 2` valik määrab, kui palju andmevooge IoT Hub toetab. Rohkem partitsioone vähendab andmete blokeerimist, kui mitu asja loevad ja kirjutavad IoT Hubi. Partitsioonid jäävad nende õppetundide ulatusest välja, kuid see väärtus tuleb määrata, et luua tasuta taseme IoT Hub.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Iga tellimuse kohta saab olla ainult üks tasuta taseme IoT Hub.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub luuakse. Selleks võib kuluda minut või kaks.
+IoT Hub luuakse. Selleks võib kuluda umbes minut.
 
-## Suhtlemine IoT Hubiga
+## IoT Hubiga suhtlemine
 
-Eelmises õppetunnis kasutasid MQTT-d ja saatsid sõnumeid erinevatel teemadel, kusjuures erinevatel teemadel olid erinevad eesmärgid. IoT Hubis ei saadeta sõnumeid erinevatel teemadel, vaid seadmel ja hubil on määratletud viisid suhtlemiseks.
+Eelmises õppetunnis kasutasite MQTT-d ning saatsite sõnumeid eri teemadel edasi-tagasi, kusjuures eri teemadel oli erinev eesmärk. Selle asemel, et saata sõnumeid eri teemadel, pakub IoT Hub mitut kindlaksmääratud viisi, kuidas seade saab jaoturiga suhelda või jaotur seadmega suhelda.
 
-> 💁 IoT Hubi ja sinu seadme vaheline suhtlus võib toimuda MQTT, HTTPS või AMQP kaudu.
+> 💁 IoT Hubi ja teie seadme vahelises suhtluses kasutatakse kapoti all MQTT-d, HTTPS-i või AMQP-d.
 
-* Seadmelt pilvele (D2C) sõnumid - need on sõnumid, mida seade saadab IoT Hubi, näiteks telemeetria. Neid saab rakenduse koodiga IoT Hubist lugeda.
+* Seadmest pilve (D2C) sõnumid – need on seadmest IoT Hubi saadetavad sõnumid, näiteks telemeetria. Seejärel saab teie rakenduse kood need IoT Hubist lugeda.
 
-    > 🎓 IoT Hub kasutab taustal Azure'i teenust nimega [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kui kirjutad koodi, et lugeda sõnumeid, mis saadetakse hubi, nimetatakse neid sageli sündmusteks.
+    > 🎓 Kapoti all kasutab IoT Hub Azure'i teenust nimega [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Kui kirjutate jaoturisse saadetud sõnumite lugemiseks koodi, nimetatakse neid sageli sündmusteks.
 
-* Pilvest seadmele (C2D) sõnumid - need on sõnumid, mida rakenduse kood saadab IoT Hubi kaudu IoT seadmele.
+* Pilvest seadmesse (C2D) sõnumid – need on rakenduse koodist IoT Hubi kaudu IoT-seadmesse saadetavad sõnumid
 
-* Otsese meetodi päringud - need on sõnumid, mida rakenduse kood saadab IoT Hubi kaudu IoT seadmele, et paluda seadmel midagi teha, näiteks juhtida aktuaatorit. Need sõnumid nõuavad vastust, et rakenduse kood saaks teada, kas päring õnnestus.
+* Otsemeetodi päringud – need on rakenduse koodist IoT Hubi kaudu IoT-seadmesse saadetavad sõnumid, millega palutakse seadmel midagi teha, näiteks täiturmehhanismi juhtida. Need sõnumid nõuavad vastust, et teie rakenduse kood saaks teada, kas päringut töödeldi edukalt.
 
-* Seadme kaksikud - need on JSON-dokumendid, mis hoitakse sünkroonis seadme ja IoT Hubi vahel ning neid kasutatakse seadete või muude omaduste salvestamiseks, mida kas seade raporteerib või mida IoT Hub peaks seadmele määrama (nn soovitud omadused).
+* Seadmekaksikud – need on JSON-dokumendid, mida hoitakse seadme ja IoT Hubi vahel sünkroonituna ning mida kasutatakse seadme teatatud või seadmele määratavate seadete ja muude omaduste salvestamiseks (mida IoT Hub nimetab soovituteks) .
 
-IoT Hub saab sõnumeid ja otsese meetodi päringuid salvestada konfigureeritava aja jooksul (vaikimisi üks päev), nii et kui seade või rakenduse kood kaotab ühenduse, saab see pärast uuesti ühenduse loomist kätte sõnumid, mis saadeti, kui see oli offline. Seadme kaksikud hoitakse IoT Hubis püsivalt, nii et igal ajal saab seade uuesti ühenduse luua ja saada viimased seadme kaksikud.
+IoT Hub saab sõnumeid ja otsemeetodi päringuid seadistatava ajavahemiku jooksul talletada (vaikimisi ühe päeva)jooksul, nii et kui seadme või rakenduse koodi ühendus katkeb, saab see pärast taasühendumist kätte ka ühenduseta oleku ajal saadetud sõnumid. Seadmekaksikuid hoitakse IoT Hubis alaliselt, nii et seade saab igal ajal uuesti ühenduda ja hankida uusima seadmekaksiku.
 
-✅ Tee veidi uurimistööd: Loe rohkem nende sõnumitüüpide kohta [Seadmelt pilvele suhtluse juhendist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) ja [Pilvest seadmele suhtluse juhendist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) IoT Hubi dokumentatsioonis.
+✅ Uurige ise: lugege nende sõnumitüüpide kohta lisateavet [seadmest pilve suhtluse juhendist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn)ning [pilvest seadmesse suhtluse juhendist](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) IoT Hubi dokumentatsioonis.
 
-## Ühenda oma seade IoT teenusega
+## Seadme ühendamine IoT-teenusega
 
-Kui hub on loodud, saab sinu IoT seade sellega ühenduse luua. Ainult registreeritud seadmed saavad teenusega ühenduse luua, seega pead esmalt seadme registreerima. Registreerimisel saad ühenduse stringi, mida seade saab kasutada ühenduse loomiseks. See ühenduse string on seadmespetsiifiline ja sisaldab teavet IoT Hubi, seadme ja salajase võtme kohta, mis võimaldab seadmel ühenduse luua.
+Kui jaotur on loodud, saab teie IoT-seade sellega ühenduse luua. Teenusega saavad ühenduse luua ainult registreeritud seadmed, seega peate seadme esmalt registreerima. Registreerimisel saate ühendusstringi, mida seade saab ühenduse loomiseks kasutada. See ühendusstring on seadmekohane ning sisaldab teavet IoT Hubi ja seadme kohta ning salajast võtit, mis võimaldab seadmel ühenduse luua.
 
-> 🎓 Ühenduse string on üldine termin tekstile, mis sisaldab ühenduse üksikasju. Neid kasutatakse IoT Hubidega, andmebaasidega ja paljude teiste teenustega ühenduse loomiseks. Need koosnevad tavaliselt teenuse identifikaatorist, näiteks URL-ist, ja turvateabest, näiteks salajasest võtme. Need edastatakse SDK-dele teenusega ühenduse loomiseks.
+> 🎓 Ühendusstring on üldnimetus tekstile, mis sisaldab ühenduse üksikasju. Selliseid stringe kasutatakse IoT Hubide, andmebaaside ja paljude muude teenustega ühenduse loomisel. Tavaliselt sisaldavad need teenuse identifikaatorit (näiteks URL-i) ning turbeinfot (näiteks salajast võtit). Teenusega ühenduse loomiseks edastatakse need SDK-dele.
 
-> ⚠️ Ühenduse stringid tuleks hoida turvaliselt! Turvalisust käsitletakse üksikasjalikumalt tulevases õppetunnis.
+> ⚠️ Ühendusstringe tuleb hoida turvaliselt! Turvalisust käsitletakse põhjalikumalt ühes tulevases õppetunnis.
 
-### Ülesanne - registreeri oma IoT seade
+### Ülesanne – IoT-seadme registreerimine
 
-IoT seade saab registreerida IoT Hubiga Azure CLI abil.
+IoT-seadme saab Azure CLI abil IoT Hubis registreerida.
 
-1. Käivita järgmine käsk, et registreerida seade:
+1. Seadme registreerimiseks käivitage järgmine käsk:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi jaoks kasutatud nimega.
 
-    See loob seadme ID-ga `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Kui sinu IoT seade ühendub IoT Hubiga SDK kaudu, peab see kasutama ühenduse stringi, mis annab hubi URL-i koos salajase võtmega. Käivita järgmine käsk, et saada ühenduse string:
+1. Kui teie IoT-seade loob SDK abil ühenduse IoT Hubiga, peab see kasutama ühendusstringi, mis sisaldab jaoturi URL-i ja salajast võtit. Ühendusstringi hankimiseks käivitage järgmine käsk:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -296,32 +297,32 @@ IoT seade saab registreerida IoT Hubiga Azure CLI abil.
                                                       --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi jaoks kasutatud nimega.
 
-1. Salvesta väljundis kuvatud ühenduse string, kuna vajad seda hiljem.
+1. Salvestage väljundis kuvatav ühendusstring, sest vajate seda hiljem.
 
-### Ülesanne - ühenda oma IoT seade pilvega
+### Ülesanne – IoT-seadme ühendamine pilvega
 
-Järgi vastavat juhendit, et ühendada oma IoT seade pilvega:
+IoT-seadme pilvega ühendamiseks järgige sobivat juhendit:
 
-* [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Üheplaadiarvuti - Raspberry Pi/virtuaalne IoT seade](single-board-computer-connect-hub.md)
+* [Arduino – Wio Terminal](wio-terminal-connect-hub.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-connect-hub.md)
 
-### Ülesanne - jälgi sündmusi
+### Ülesanne – sündmuste jälgimine
 
-Praegu ei uuenda sa oma serveri koodi. Selle asemel saad kasutada Azure CLI-d, et jälgida sündmusi oma IoT seadmest.
+Praegu ei uuenda te oma serveri koodi. Selle asemel saate Azure CLI abil jälgida IoT-seadme sündmusi.
 
-1. Veendu, et sinu IoT seade töötab ja saadab mulla niiskuse telemeetria väärtusi.
+1. Veenduge, et teie IoT-seade töötab ja saadab mulla niiskuse telemeetria väärtusi
 
-1. Käivita oma käsureal või terminalis järgmine käsk, et jälgida sõnumeid, mis saadetakse sinu IoT Hubi:
+1. IoT Hubi saadetavate sõnumite jälgimiseks käivitage käsuviibas või terminalis järgmine käsk:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi jaoks kasutatud nimega.
 
-    Näed sõnumeid ilmumas konsooli väljundis, kui need saadetakse sinu IoT seadme poolt.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -345,19 +346,19 @@ Praegu ei uuenda sa oma serveri koodi. Selle asemel saad kasutada Azure CLI-d, e
     }
     ```
 
-    `payload` sisu vastab sõnumile, mille sinu IoT seade saatis.
+    Sisu `payload` vastab teie IoT-seadme saadetud sõnumile.
 
-    > Kirjutamise ajal ei tööta `az iot` laiendus täielikult Apple Siliconi seadmetel. Kui kasutad Apple Siliconi seadet, pead sõnumeid jälgima teisel viisil, näiteks kasutades [Azure IoT tööriistu Visual Studio Code'i jaoks](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Nendel sõnumitel on automaatselt lisatud mitmeid omadusi, näiteks ajatempli, millal need saadeti. Neid nimetatakse *annotatsioonideks*. Kõigi sõnumi annotatsioonide vaatamiseks kasuta järgmist käsku:
+1. Nendele sõnumitele lisatakse automaatselt mitu atribuuti, näiteks nende saatmise ajatempel. Neid nimetatakse *annotatsioonideks*. Kõigi sõnumi annotatsioonide kuvamiseks kasutage järgmist käsku:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi jaoks kasutatud nimega.
 
-    Näed sõnumeid ilmumas konsooli väljundis, kui need saadetakse sinu IoT seadme poolt.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -383,15 +384,15 @@ Praegu ei uuenda sa oma serveri koodi. Selle asemel saad kasutada Azure CLI-d, e
     }
     ```
 
-    Annotatsioonides olevad ajaväärtused on [UNIX aeg](https://wikipedia.org/wiki/Unix_time), mis tähistab sekundite arvu alates 1. jaanuari 1970 keskööst.
+    Annotatsioonides olevad aja väärtused on vormingus [UNIX-i aeg](https://wikipedia.org/wiki/Unix_time), mis näitab sekundite arvu alates 1. jaanuari südaööst<sup>-st</sup> 1970.
 
-    Lõpeta sündmuste jälgimine, kui oled valmis.
+    Exit the event monitor when you are done.
 
-### Ülesanne - juhi oma IoT seadet
+### Ülesanne – IoT-seadme juhtimine
 
-Saad kasutada Azure CLI-d, et kutsuda oma IoT seadmel otseseid meetodeid.
+Azure CLI abil saate kutsuda oma IoT-seadmes ka otsemeetodeid.
 
-1. Käivita oma käsureal või terminalis järgmine käsk, et käivitada `relay_on` meetod IoT seadmel:
+1. IoT-seadme meetodi `relay_on` käivitamiseks käivitage käsuviibas või terminalis järgmine käsk:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -400,42 +401,44 @@ Saad kasutada Azure CLI-d, et kutsuda oma IoT seadmel otseseid meetodeid.
                                     --hub-name <hub_name>
     ```
 
-    Asenda `<hub_name>` nimega, mida kasutasid oma IoT Hubi jaoks.
+    Asendage `<hub_name>` oma IoT Hubi jaoks kasutatud nimega.
 
-    See saadab otsese meetodi päringu meetodi jaoks, mis on määratud `method-name` abil. Otsesed meetodid võivad võtta meetodi jaoks andmeid sisaldava `method-payload` parameetri JSON-vormingus.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Näed, kuidas relee lülitub sisse, ja vastavat väljundit oma IoT seadmest:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Korda eelmist sammu, kuid määra `--method-name` väärtuseks `relay_off`. Näed, kuidas relee lülitub välja, ja vastavat väljundit IoT seadmest.
+1. Korrake eelmist sammu, kuid määrake `--method-name` väärtuseks `relay_off`. Relee lülitub välja ja näete IoT-seadme vastavat väljundit.
 
 ---
 
 ## 🚀 Väljakutse
 
-IoT Hubi tasuta tase võimaldab 8,000 sõnumit päevas. Kood, mille kirjutasid, saadab telemeetria sõnumeid iga 10 sekundi järel. Kui palju sõnumeid päevas saadetakse, kui üks sõnum saadetakse iga 10 sekundi järel?
+IoT Hubi tasuta tasand võimaldab saata 8000 sõnumit päevas. Teie kirjutatud kood saadab telemeetriasõnumeid iga 10 sekundi järel. Mitu sõnumit päevas saadetakse, kui sõnum saadetakse iga 10 sekundi järel?
 
-Mõtle, kui tihti peaks mulla niiskuse mõõtmisi saatma? Kuidas saad oma koodi muuta, et jääda tasuta taseme piiridesse ja kontrollida nii tihti kui vaja, kuid mitte liiga tihti? Mis siis, kui soovid lisada teise seadme?
+Mõelge, kui sageli tuleks mulla niiskust mõõta. Kuidas muuta koodi nii, et jääksite tasuta tasandi piiridesse ja kontrolliksite niiskust nii sageli kui vaja, kuid mitte liiga sageli? Mis siis, kui sooviksite lisada teise seadme?
 
-## Loengu järgnev test
+## Loengujärgne viktoriin
 
-[Loengu järgnev test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-IoT Hub SDK on avatud lähtekoodiga nii Arduino kui Python jaoks. GitHubi koodirepositooriumides on mitmeid näiteid, mis näitavad, kuidas töötada erinevate IoT Hubi funktsioonidega.
+Arduino ja Pythoni IoT Hubi SDK on avatud lähtekoodiga. GitHubi koodihoidlates on mitu näidet, mis näitavad, kuidas kasutada IoT Hubi eri funktsioone.
 
-* Kui kasutad Wio Terminali, vaata [Arduino näiteid GitHubis](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Kui kasutad Raspberry Pi või virtuaalset seadet, vaata [Python näidiseid GitHubis](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Kui kasutate Wio Terminali, vaadake [Arduino näiteid GitHubis](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Kui kasutate Raspberry Pi-d või virtuaalseadet, vaadake [Pythoni näiteid GitHubis](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
-## Ülesanne
+## Kodutöö
 
-[Uuri pilveteenuste kohta](assignment.md)
+[Tutvuge pilveteenustega](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

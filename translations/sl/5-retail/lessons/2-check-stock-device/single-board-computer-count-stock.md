@@ -1,22 +1,22 @@
-# Štetje zalog z vašo IoT napravo - Virtualna IoT strojna oprema in Raspberry Pi
+# Štetje zaloge z napravo IoT – navidezna strojna oprema IoT in Raspberry Pi
 
-Kombinacija napovedi in njihovih okvirjev (bounding boxes) se lahko uporabi za štetje zalog na sliki.
+S kombinacijo napovedi in njihovih omejitvenih okvirjev lahko preštejete zalogo na sliki
 
-## Prikaz okvirjev (bounding boxes)
+## Prikaz omejitvenih okvirjev
 
-Kot korak za odpravljanje napak lahko ne samo izpišete okvirje, temveč jih tudi narišete na sliko, ki je bila shranjena na disk, ko je bila slika zajeta.
+Za lažje odpravljanje napak lahko omejitvene okvirje ne le izpišete, temveč jih tudi narišete na sliko, ki je bila shranjena na disk ob zajemu slike.
 
-### Naloga - izpis okvirjev
+### Naloga – izpis omejitvenih okvirjev
 
-1. Prepričajte se, da je projekt `stock-counter` odprt v VS Code in da je virtualno okolje aktivirano, če uporabljate virtualno IoT napravo.
+1. Prepričajte se, da je `stock-counter` projekt odprt v VS Code in da je navidezno okolje aktivirano, če uporabljate navidezno napravo IoT.
 
-1. Spremenite ukaz `print` v zanki `for` v naslednjega, da izpišete okvirje v konzolo:
+1. Spremenite stavek `print` v zanki `for` tako, da bo izpisoval omejitvene okvirje v konzolo:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Zaženite aplikacijo s kamero, usmerjeno na nekaj zalog na polici. Okvirji bodo izpisani v konzolo z vrednostmi za levo, zgornjo, širino in višino v razponu od 0 do 1.
+1. Zaženite aplikacijo, pri čemer naj bo kamera usmerjena proti zalogi na polici. Omejitveni okvirji bodo izpisani v konzolo; vrednosti za levo stran, vrh, širino in višino bodo v razponu od 0 do 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Kot korak za odpravljanje napak lahko ne samo izpišete okvirje, temveč jih tud
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Naloga - risanje okvirjev na sliko
+### Naloga – risanje omejitvenih okvirjev na sliki
 
-1. Paket Pip [Pillow](https://pypi.org/project/Pillow/) se lahko uporabi za risanje na slikah. Namestite ga z naslednjim ukazom:
+1. Paket Pip [Pillow](https://pypi.org/project/Pillow/) lahko uporabite za risanje po slikah. Namestite ga z naslednjim ukazom:
 
     ```sh
     pip3 install pillow
     ```
 
-    Če uporabljate virtualno IoT napravo, poskrbite, da to zaženete znotraj aktiviranega virtualnega okolja.
+    Če uporabljate navidezno napravo IoT, ta ukaz zaženite znotraj aktiviranega navideznega okolja.
 
-1. Dodajte naslednji ukaz za uvoz na vrh datoteke `app.py`:
+1. Na vrh datoteke `app.py` dodajte naslednji stavek za uvoz:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Ta ukaz uvozi kodo, potrebno za urejanje slike.
+    Ta stavek uvozi kodo, potrebno za urejanje slike.
 
-1. Dodajte naslednjo kodo na konec datoteke `app.py`:
+1. Na konec datoteke `app.py` dodajte naslednjo kodo:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Kot korak za odpravljanje napak lahko ne samo izpišete okvirje, temveč jih tud
         im.save('image.jpg')
     ```
 
-    Ta koda odpre prej shranjeno sliko za urejanje. Nato prehodi skozi napovedi, pridobi okvirje in izračuna spodnjo desno koordinato z uporabo vrednosti okvirja od 0 do 1. Te vrednosti se nato pretvorijo v koordinate slike z množenjem z ustrezno dimenzijo slike. Na primer, če je leva vrednost 0,5 na sliki, ki je široka 600 slikovnih pik, se to pretvori v 300 (0,5 x 600 = 300).
+    Ta koda odpre prej shranjeno sliko za urejanje. Nato pregleda napovedi, pridobi omejitvene okvirje in izračuna koordinate spodnjega desnega kota z uporabo vrednosti omejitvenega okvirja v razponu od 0 do 1. Te vrednosti nato pretvori v koordinate slike tako, da jih pomnoži z ustrezno dimenzijo slike. Če bi bila na primer vrednost za levo stran 0,5 na sliki, široki 600 slikovnih pik, bi se pretvorila v 300 (0,5 × 600 = 300).
 
-    Vsak okvir je narisan na sliko z rdečo črto. Na koncu se urejena slika shrani, pri čemer prepiše izvirno sliko.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Zaženite aplikacijo s kamero, usmerjeno na nekaj zalog na polici. Videli boste datoteko `image.jpg` v raziskovalcu VS Code in jo boste lahko izbrali za ogled okvirjev.
+1. Zaženite aplikacijo, pri čemer naj bo kamera usmerjena proti zalogi na polici. V raziskovalcu VS Code boste videli datoteko `image.jpg` in jo lahko izberete, da si ogledate omejitvene okvirje.
 
-    ![4 pločevinke paradižnikove paste z okvirji okoli vsake pločevinke](../../../../../translated_images/sl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 pločevinke paradižnikove mezge, vsaka obdana z omejitvenim okvirjem](../../../../../translated_images/sl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Štetje zalog
+## Štetje zaloge
 
-Na zgornji sliki imajo okvirji majhno prekrivanje. Če bi bilo to prekrivanje veliko večje, bi okvirji lahko nakazovali isti predmet. Da bi pravilno prešteli predmete, morate ignorirati okvirje z znatnim prekrivanjem.
+Na zgornji sliki se omejitveni okvirji nekoliko prekrivajo. Če bi bilo prekrivanje veliko večje, bi lahko omejitveni okvirji označevali isti predmet. Za pravilno štetje predmetov morate prezreti okvirje, ki se znatno prekrivajo.
 
-### Naloga - štetje zalog z ignoriranjem prekrivanja
+### Naloga – štetje zaloge brez upoštevanja prekrivanj
 
-1. Paket Pip [Shapely](https://pypi.org/project/Shapely/) se lahko uporabi za izračun preseka. Če uporabljate Raspberry Pi, boste morali najprej namestiti knjižnično odvisnost:
+1. Paket Pip [Shapely](https://pypi.org/project/Shapely/) lahko uporabite za izračun preseka. Če uporabljate Raspberry Pi, morate najprej namestiti odvisnost knjižnice:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Namestite paket Shapely:
+1. Namestite paket Pip Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Če uporabljate virtualno IoT napravo, poskrbite, da to zaženete znotraj aktiviranega virtualnega okolja.
+    Če uporabljate navidezno napravo IoT, ta ukaz zaženite znotraj aktiviranega navideznega okolja.
 
-1. Dodajte naslednji ukaz za uvoz na vrh datoteke `app.py`:
+1. Na vrh datoteke `app.py` dodajte naslednji stavek za uvoz:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Ta ukaz uvozi kodo, potrebno za ustvarjanje poligonov za izračun prekrivanja.
+    Ta stavek uvozi kodo, potrebno za ustvarjanje mnogokotnikov za izračun prekrivanja.
 
-1. Nad kodo, ki riše okvirje, dodajte naslednjo kodo:
+1. Nad kodo, ki riše omejitvene okvirje, dodajte naslednjo kodo:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Ta določa odstotek prekrivanja, ki je dovoljen, preden se okvirji štejejo za isti predmet. 0,20 določa 20-odstotno prekrivanje.
+    Ta določa dovoljen odstotek prekrivanja, preden se omejitveni okvirji obravnavajo kot okvirji istega predmeta. Vrednost 0,20 pomeni 20-odstotno prekrivanje.
 
-1. Za izračun prekrivanja z uporabo Shapely je treba okvirje pretvoriti v poligone Shapely. Dodajte naslednjo funkcijo za to:
+1. Če želite s knjižnico Shapely izračunati prekrivanje, morate omejitvene okvirje pretvoriti v mnogokotnike Shapely. Dodajte naslednjo funkcijo:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Na zgornji sliki imajo okvirji majhno prekrivanje. Če bi bilo to prekrivanje ve
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Ta funkcija ustvari poligon z uporabo okvirja napovedi.
+    Ta ustvari mnogokotnik z uporabo omejitvenega okvirja napovedi.
 
-1. Logika za odstranjevanje prekrivajočih se predmetov vključuje primerjavo vseh okvirjev, in če ima kateri koli par napovedi okvirje, ki se prekrivajo več kot prag, izbrišite eno od napovedi. Za primerjavo vseh napovedi primerjate napoved 1 z 2, 3, 4 itd., nato 2 z 3, 4 itd. Naslednja koda to naredi:
+1. Logika za odstranjevanje prekrivajočih se predmetov primerja vse omejitvene okvirje; če se omejitvena okvirja katerega koli para napovedi prekrivata bolj, kot dovoljuje prag, se ena od napovedi izbriše. Za primerjavo vseh napovedi primerjate napoved 1 z napovedmi 2, 3, 4 itd., nato napoved 2 z napovedmi 3, 4 itd. To naredi naslednja koda:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Na zgornji sliki imajo okvirji majhno prekrivanje. Če bi bilo to prekrivanje ve
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Prekrivanje se izračuna z metodo Shapely `Polygon.intersection`, ki vrne poligon, ki predstavlja prekrivanje. Površina se nato izračuna iz tega poligona. Ta prag prekrivanja ni absolutna vrednost, temveč mora biti odstotek okvirja, zato se najde najmanjši okvir, in prag prekrivanja se uporabi za izračun, kolikšna površina prekrivanja je dovoljena, da ne preseže odstotnega praga prekrivanja najmanjšega okvirja. Če prekrivanje preseže to vrednost, se napoved označi za izbris.
+    Prekrivanje se izračuna z uporabo metode Shapely `Polygon.intersection` ki vrne mnogokotnik območja prekrivanja. Nato se izračuna površina tega mnogokotnika. Prag prekrivanja ni absolutna vrednost, temveč mora biti izražen kot odstotek omejitvenega okvirja. Zato poiščemo najmanjši omejitveni okvir in s pragom prekrivanja izračunamo največjo površino prekrivanja, ki ne presega dovoljenega odstotka najmanjšega omejitvenega okvirja. Če je prekrivanje večje, se napoved označi za izbris.
 
-    Ko je napoved označena za izbris, je ni treba ponovno preverjati, zato se notranja zanka prekine, da preveri naslednjo napoved. Elementov iz seznama ni mogoče brisati med iteracijo, zato se okvirji, ki se prekrivajo več kot prag, dodajo na seznam `to_delete`, nato pa izbrišejo na koncu.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Na koncu se število zalog izpiše v konzolo. To bi se nato lahko poslalo IoT storitvi za opozarjanje, če so zaloge nizke. Vsa ta koda je pred risanjem okvirjev, zato boste na ustvarjenih slikah videli napovedi zalog brez prekrivanj.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 To je zelo preprost način za odstranjevanje prekrivanj, saj se odstrani le prvi v paru prekrivajočih se okvirjev. Za produkcijsko kodo bi želeli dodati več logike, kot je upoštevanje prekrivanj med več predmeti ali če je en okvir v celoti vsebovan v drugem.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Zaženite aplikacijo s kamero, usmerjeno na nekaj zalog na polici. Izhod bo pokazal število okvirjev brez prekrivanj, ki presegajo prag. Poskusite prilagoditi vrednost `overlap_threshold`, da vidite, kako se napovedi ignorirajo.
+1. Zaženite aplikacijo, pri čemer naj bo kamera usmerjena proti zalogi na polici. Izhod bo prikazal število omejitvenih okvirjev brez prekrivanj, ki presegajo prag. Poskusite spremeniti vrednost `overlap_threshold` in preverite, katere napovedi bodo prezrte.
 
-> 💁 To kodo lahko najdete v mapi [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) ali [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 To kodo najdete v mapi [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) ali [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Vaš program za štetje zalog je bil uspešen!
+😀 Vaš program za štetje zaloge je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

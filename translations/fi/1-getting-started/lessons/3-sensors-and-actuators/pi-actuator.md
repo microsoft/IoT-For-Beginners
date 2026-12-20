@@ -1,12 +1,12 @@
-# Rakenna yövalo - Raspberry Pi
+# Rakenna yövalo – Raspberry Pi
 
-Tässä osassa oppituntia lisäät LED-valon Raspberry Pi:hin ja käytät sitä yövalon luomiseen.
+Tässä oppitunnin osassa lisäät Raspberry Piihin LEDin ja käytät sitä yövalon tekemiseen.
 
 ## Laitteisto
 
 Yövalo tarvitsee nyt toimilaitteen.
 
-Toimilaite on **LED**, [valoa emittoiva diodi](https://wikipedia.org/wiki/Light-emitting_diode), joka tuottaa valoa, kun sen läpi kulkee virta. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen kytkee LED-valon päälle, ja arvo 0 kytkee sen pois päältä. LED on ulkoinen Grove-toimilaite, joka täytyy liittää Grove Base -hattuun Raspberry Pi:ssä.
+Toimilaite on **LED**, eli [valodiodi](https://wikipedia.org/wiki/Light-emitting_diode) joka säteilee valoa, kun sen läpi kulkee virtaa. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen sytyttää LEDin, ja arvon 0 lähettäminen sammuttaa sen. LED on ulkoinen Grove-toimilaite, ja se on liitettävä Raspberry Piin Grove Base Hatiin.
 
 Yövalon logiikka pseudokoodina:
 
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Liitä LED
+### LEDin liittäminen
 
-Grove LED tulee moduulina, jossa on valikoima LED-valoja, joten voit valita haluamasi värin.
+Grove-LED toimitetaan moduulina, jossa on valikoima LEDejä, joten voit valita värin.
 
-#### Tehtävä - liitä LED
+#### Tehtävä – liitä LED
 
 Liitä LED.
 
-![Grove LED](../../../../../translated_images/fi/grove-led.6c853be93f473cf2.webp)
+![Grove-LED](../../../../../translated_images/fi/grove-led.6c853be93f473cf2.webp)
 
-1. Valitse suosikkisi LED-valo ja aseta sen jalat LED-moduulin kahteen reikään.
+1. Valitse suosikki-LEDisi ja aseta sen jalat LED-moduulin kahteen reikään.
 
-    LED-valot ovat valoa emittoivia diodeja, ja diodit ovat elektronisia komponentteja, jotka voivat kuljettaa virtaa vain yhteen suuntaan. Tämä tarkoittaa, että LED täytyy liittää oikein päin, muuten se ei toimi.
+    LEDit ovat valodiodeja, ja diodit ovat elektronisia laitteita, joissa virta voi kulkea vain yhteen suuntaan. Siksi LED on liitettävä oikein päin, muuten se ei toimi.
 
-    Yksi LED-valon jaloista on positiivinen pinni, toinen negatiivinen pinni. LED ei ole täysin pyöreä ja on hieman litteämpi toiselta puolelta. Litteämpi puoli on negatiivinen pinni. Kun liität LED-valon moduuliin, varmista, että pyöreämmän puolen pinni on liitetty moduulin ulkopuolella olevaan **+**-merkittyyn liittimeen ja litteämpi puoli on liitetty moduulin keskellä olevaan liittimeen.
+    LEDin toinen jalka on positiivinen napa ja toinen negatiivinen napa. LED ei ole täysin pyöreä, vaan hieman litteämpi toiselta sivultaan. Litteämpi puoli on negatiivinen napa. Kun liität LEDin moduuliin, varmista, että pyöristetyn puolen vieressä oleva napa liitetään liitäntään, jossa on merkintä **+** moduulin ulkoreunassa, ja litteämpi puoli liitetään moduulin keskiosaa lähempänä olevaan liitäntään.
 
-1. LED-moduulissa on pyörityspainike, jolla voi säätää kirkkautta. Käännä tämä aluksi täysin auki kiertämällä sitä vastapäivään niin pitkälle kuin se menee pienellä ristipääruuvimeisselillä.
+1. LED-moduulissa on kirkkauden säätönuppi. Säädä kirkkaus aluksi täysille kiertämällä nuppia vastapäivään niin pitkälle kuin se menee pienellä ristipääruuvimeisselillä.
 
-1. Aseta Grove-kaapelin toinen pää LED-moduulin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää LED-moduulin liitäntään. Se sopii paikalleen vain yhdellä tavalla.
 
-1. Kun Raspberry Pi on sammutettu, liitä Grove-kaapelin toinen pää Grove Base -hatun digitaaliseen liittimeen, joka on merkitty **D5**. Tämä liitin on toinen vasemmalta GPIO-pinnien vieressä olevassa liitinrivissä.
+1. Kun Raspberry Pi on sammutettuna, liitä Grove-kaapelin toinen pää digitaaliseen liitäntään, jossa on merkintä **D5** Piihin kiinnitetyssä Grove Base Hatissa. Tämä on toinen liitäntä vasemmalta GPIO-nastojen vieressä olevassa liitäntärivissä.
 
-![Grove LED liitettynä D5-liittimeen](../../../../../translated_images/fi/pi-led.97f1d474981dc35d.webp)
+![Grove-LED liitettynä D5-liitäntään](../../../../../translated_images/fi/pi-led.97f1d474981dc35d.webp)
 
-## Ohjelmoi yövalo
+## Yövalon ohjelmointi
 
-Yövalo voidaan nyt ohjelmoida käyttämällä Grove-valoanturia ja Grove-LED-valoa.
+Nyt yövalo voidaan ohjelmoida Grove-valoanturin ja Grove-LEDin avulla.
 
-### Tehtävä - ohjelmoi yövalo
+### Tehtävä – ohjelmoi yövalo
 
 Ohjelmoi yövalo.
 
-1. Käynnistä Pi ja odota, että se käynnistyy.
+1. Käynnistä Pi ja odota, että se käynnistyy
 
-1. Avaa yövaloprojekti VS Code -editorissa, jonka loit tämän tehtävän aiemmassa osassa, joko suoraan Pi:llä tai Remote SSH -laajennuksen avulla.
+1. Avaa tämän tehtävän aiemmassa osassa luomasi yövaloprojekti VS Codessa joko suoraan Piissä tai muodostamalla yhteys Remote SSH -laajennuksella.
 
-1. Lisää seuraava koodi `app.py`-tiedostoon tuodaksesi tarvittavan kirjaston. Tämä tulisi lisätä yläosaan muiden `import`-rivien alle.
+1. Lisää seuraava koodi tiedostoon `app.py` tuodaksesi tarvittavan kirjaston. Tämä tulee lisätä tiedoston alkuun muiden `import` rivien alapuolelle.
 
     ```python
     from grove.grove_led import GroveLed
     ```
 
-    `from grove.grove_led import GroveLed` -lause tuo `GroveLed`-luokan Grove Python -kirjastoista. Tämä kirjasto sisältää koodia Grove-LED-valon kanssa toimimiseen.
+    Lause `from grove.grove_led import GroveLed` tuo `GroveLed` Grove Python -kirjastoista. Tämä kirjasto sisältää koodia Grove-LEDin ohjaamiseen.
 
-1. Lisää seuraava koodi `light_sensor`-määrittelyn jälkeen luodaksesi instanssin luokasta, joka hallitsee LED-valoa:
+1. Lisää seuraava koodi `light_sensor` määrityksen jälkeen luodaksesi LEDiä ohjaavan luokan ilmentymän:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Rivi `led = GroveLed(5)` luo instanssin `GroveLed`-luokasta, joka on liitetty pinniin **D5** - digitaaliseen Grove-pinniin, johon LED on liitetty.
+    Rivi `led = GroveLed(5)` luo ilmentymän `GroveLed` luokasta, joka yhdistetään nastaan **D5** – digitaaliseen Grove-nastaan, johon LED on liitetty.
 
-    > 💁 Kaikilla liittimillä on yksilölliset pinninumerot. Pinnit 0, 2, 4 ja 6 ovat analogisia pinnejä, pinnit 5, 16, 18, 22, 24 ja 26 ovat digitaalisia pinnejä.
+    > 💁 All the sockets have unique pin numbers. Pins 0, 2, 4, and 6 are analog pins, pins 5, 16, 18, 22, 24, and 26 are digital pins.
 
-1. Lisää tarkistus `while`-silmukan sisään ja ennen `time.sleep`-riviä tarkistaaksesi valotasot ja kytkeäksesi LED-valon päälle tai pois päältä:
+1. Lisää tarkistus `while` silmukan sisään ja ennen `time.sleep` tarkistaaksesi valotasot ja kytkeäksesi LEDin päälle tai pois päältä:
 
     ```python
     if light < 300:
@@ -81,13 +81,13 @@ Ohjelmoi yövalo.
         led.off()
     ```
 
-    Tämä koodi tarkistaa `light`-arvon. Jos arvo on alle 300, se kutsuu `GroveLed`-luokan `on`-metodia, joka lähettää digitaalisen arvon 1 LED-valolle, kytkien sen päälle. Jos valon arvo on 300 tai enemmän, se kutsuu `off`-metodia, joka lähettää digitaalisen arvon 0 LED-valolle, kytkien sen pois päältä.
+    Tämä koodi tarkistaa `light` arvon. Jos se on alle 300, se kutsuu luokan `on` metodia `GroveLed` joka lähettää LEDille digitaalisen arvon 1 ja sytyttää sen. Jos valoarvo on vähintään 300, se kutsuu `off` metodia ja lähettää LEDille digitaalisen arvon 0, jolloin se sammuu.
 
-    > 💁 Tämä koodi tulisi sisentää samalle tasolle kuin `print('Light level:', light)`-rivi, jotta se on `while`-silmukan sisällä!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-    > 💁 Kun digitaalisia arvoja lähetetään toimilaitteille, arvo 0 vastaa 0V, ja arvo 1 vastaa laitteen maksimijännitettä. Raspberry Pi:ssä Grove-antureiden ja -toimilaitteiden kanssa arvo 1 vastaa 3.3V.
+    > 💁 When sending digital values to actuators, a 0 value is 0V, and a 1 value is the max voltage for the device. For the Raspberry Pi with Grove sensors and actuators, the 1 voltage is 3.3V.
 
-1. Suorita seuraava komento VS Code -editorin terminaalista käynnistääksesi Python-sovelluksesi:
+1. Suorita Python-sovelluksesi ajamalla seuraava komento VS Coden terminaalissa:
 
     ```sh
     python3 app.py
@@ -105,17 +105,19 @@ Ohjelmoi yövalo.
     Light level: 290
     ```
 
-1. Peitä ja paljasta valoanturi. Huomaa, kuinka LED-valo syttyy, jos valotaso on 300 tai vähemmän, ja sammuu, kun valotaso on yli 300.
+1. Peitä valoanturi ja paljasta se. Huomaa, että LED syttyy, kun valotaso on 300 tai vähemmän, ja sammuu, kun valotaso on yli 300.
 
-    > 💁 Jos LED ei syty, varmista, että se on liitetty oikein päin ja pyörityspainike on asetettu täysille.
+    > 💁 Jos LED ei syty, varmista, että se on liitetty oikein päin ja että säätönuppi on käännetty täysille.
 
-![LED liitettynä Pi:hin syttyy ja sammuu valotason muuttuessa](../../../../../images/pi-running-assignment-1-1.gif)
+![Piihin liitetty LED syttyy ja sammuu valotason muuttuessa](../../../../../images/pi-running-assignment-1-1.gif)
 
-> 💁 Löydät tämän koodin [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) -kansiosta.
+> 💁 Löydät tämän koodin [code-actuator/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/pi) kansiosta.
 
-😀 Yövaloprojektisi onnistui!
+😀 Yövalo-ohjelmasi onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

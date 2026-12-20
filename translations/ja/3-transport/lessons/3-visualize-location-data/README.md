@@ -1,41 +1,41 @@
-# 位置データの可視化
+# 位置データを可視化する
 
 ![このレッスンの概要を示すスケッチノート](../../../../../translated_images/ja/lesson-13.a259db1485021be7.webp)
 
-> スケッチノート作成者：[Nitya Narasimhan](https://github.com/nitya)。画像をクリックすると拡大表示されます。
+> スケッチノート： [Nitya Narasimhan](https://github.com/nitya)。画像をクリックすると拡大表示されます。
 
-このビデオでは、Azure MapsとIoTの概要を説明します。このレッスンで取り上げるサービスです。
+この動画では、このレッスンで取り上げるサービス、Azure Maps と IoT の概要を説明します。
 
-[![Azure Maps - Microsoft Azureのエンタープライズ位置情報プラットフォーム](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps - Microsoft Azure のエンタープライズ向け位置情報プラットフォーム](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 上の画像をクリックしてビデオを視聴してください
+> 🎥 上の画像をクリックして動画を視聴してください
 
-## 講義前のクイズ
+## 事前学習クイズ
 
-[講義前のクイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[事前学習クイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## はじめに
 
-前回のレッスンでは、センサーからGPSデータを取得し、サーバーレスコードを使用してクラウドのストレージコンテナに保存する方法を学びました。今回は、そのポイントをAzureマップ上で可視化する方法を学びます。ウェブページ上でマップを作成し、GeoJSONデータ形式について学び、それを使用してキャプチャしたGPSポイントをマップ上にプロットする方法を学びます。
+前回のレッスンでは、サーバーレスコードを使ってセンサーから GPS データを取得し、ストレージコンテナーに保存する方法を学びました。今回は、Azure マップ上でそれらの地点を可視化する方法を見ていきます。Web ページ上にマップを作成する方法、GeoJSON データ形式、および取得したすべての GPS 地点をマップ上にプロットするための使い方を学びます。
 
-このレッスンでは以下を取り上げます：
+このレッスンでは、次の内容を取り上げます。
 
-* [データ可視化とは](../../../../../3-transport/lessons/3-visualize-location-data)
-* [マップサービス](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Azure Mapsリソースの作成](../../../../../3-transport/lessons/3-visualize-location-data)
-* [ウェブページにマップを表示する](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON形式](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSONを使用してGPSデータをマップにプロットする](../../../../../3-transport/lessons/3-visualize-location-data)
+* [データの可視化とは](#what-is-data-visualization)
+* [マップサービス](#map-services)
+* [Azure Maps リソースを作成する](#create-an-azure-maps-resource)
+* [Web ページにマップを表示する](#show-a-map-on-a-web-page)
+* [GeoJSON 形式](#the-geojson-format)
+* [GeoJSON を使ってマップ上に GPS データをプロットする](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 このレッスンでは少量のHTMLとJavaScriptを使用します。HTMLとJavaScriptを使用したウェブ開発について詳しく学びたい場合は、[Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners)をチェックしてください。
+> 💁 このレッスンでは、HTML と JavaScript を少し使います。HTML と JavaScript を使った Web 開発について詳しく学びたい場合は、こちらをご覧ください： [初心者向け Web 開発](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## データ可視化とは
+## データの可視化とは
 
-データ可視化とは、その名の通り、データを人間が理解しやすい形で視覚化することです。通常はチャートやグラフと関連付けられますが、データを図式的に表現することで、人間がデータをよりよく理解し、意思決定を助ける方法全般を指します。
+データの可視化とは、その名のとおり、人が理解しやすい形でデータを視覚的に表現することです。通常はチャートやグラフと関連付けられますが、データをより理解しやすくするだけでなく、人が意思決定するのに役立つ、データを図で表すあらゆる方法を指します。
 
-簡単な例を挙げると、農場プロジェクトでは土壌の湿度データをキャプチャしました。2021年6月1日に毎時キャプチャされた土壌湿度データの表は以下のようになります：
+簡単な例を見てみましょう。農場のプロジェクトでは、土壌水分の測定値を取得しました。2021 年 6 月 1 日に1時間ごとに取得した土壌水分データの表は、次のようになります。
 
-| 日付             | 測定値 |
+| 日時             | 測定値 |
 | ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
@@ -62,47 +62,47 @@
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-人間にとって、このデータを理解するのは難しいです。数字の壁でしかありません。このデータを視覚化する最初のステップとして、折れ線グラフにプロットすることができます：
+人間にとって、このデータを理解するのは難しい場合があります。意味のない数字が延々と並んでいるように見えるからです。このデータを可視化する最初のステップとして、折れ線グラフにプロットできます。
 
-![上記データの折れ線グラフ](../../../../../translated_images/ja/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![上記のデータを示す折れ線グラフ](../../../../../translated_images/ja/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-さらに、土壌湿度が450に達した時点で自動給水システムが作動したことを示す線を追加することで、グラフを改善できます：
+土壌水分の測定値が450になったときに自動散水システムが作動したことを示す線を追加すれば、さらに分かりやすくなります。
 
-![土壌湿度の折れ線グラフと450のライン](../../../../../translated_images/ja/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![450の位置に線を引いた土壌水分の折れ線グラフ](../../../../../translated_images/ja/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-このグラフは、土壌湿度レベルだけでなく、給水システムが作動したポイントも迅速に示しています。
+このグラフを見ると、土壌水分のレベルだけでなく、散水システムが作動した時点もすぐに分かります。
 
-チャートはデータを視覚化する唯一のツールではありません。天気を追跡するIoTデバイスは、ウェブアプリやモバイルアプリを使用して、曇りの日には雲のシンボル、雨の日には雨雲のシンボルなど、天気の状況を視覚化することができます。データを視覚化する方法は非常に多く、真面目なものから楽しいものまで様々です。
+データを可視化するためのツールは、チャートだけではありません。天候を追跡する IoT デバイスの Web アプリやモバイルアプリでは、曇りの日を雲の記号で、雨の日を雨雲の記号で表すなど、記号を使って気象状況を可視化できます。データを可視化する方法は非常に多く、真面目なものもあれば、楽しいものもあります。
 
-✅ データが視覚化されている方法について考えてみてください。どの方法が最も明確で、最も迅速に意思決定を可能にしましたか？
+✅ データが可視化されているのを見たことがあるか、考えてみましょう。最も分かりやすく、最も素早い意思決定に役立った方法はどれでしたか？
 
-最良の視覚化は、人間が迅速に意思決定できるようにするものです。例えば、産業機械のすべての読み取り値を示すゲージの壁は処理が難しいですが、何か問題が発生したときに赤いライトが点滅することで、人間は迅速に意思決定を行うことができます。時には、最良の視覚化は点滅するライトかもしれません！
+優れた可視化は、人がすばやく意思決定できるようにします。たとえば、産業機械のあらゆる測定値を示す計器がずらりと並んでいても、状況を把握するのは困難です。しかし、異常が起きたときに赤いランプが点滅すれば、人はすぐに判断できます。点滅するランプが最適な可視化である場合もあります!
 
-GPSデータを扱う場合、最も明確な視覚化方法はデータを地図上にプロットすることです。例えば、配送トラックを示す地図は、処理工場の作業員がトラックが到着する時間を確認するのに役立ちます。この地図が現在のトラックの位置だけでなく、トラックの内容物の情報も示している場合、工場の作業員は計画を立てることができます。例えば、冷蔵トラックが近くにあることがわかれば、冷蔵庫のスペースを準備することができます。
+GPS データを扱う場合、最も分かりやすい可視化方法は、データをマップ上にプロットすることです。たとえば、配送トラックを示すマップがあれば、処理施設のスタッフはトラックがいつ到着するかを確認できます。マップに現在位置のトラックの絵だけでなく、積み荷の内容も示されていれば、施設のスタッフはそれに応じた準備ができます。近くに冷蔵トラックがあると分かれば、冷蔵庫の空きを用意できます。
 
 ## マップサービス
 
-地図を扱うことは興味深い課題であり、Bing Maps、Leaflet、Open Street Maps、Google Mapsなど、多くの選択肢があります。このレッスンでは、[Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn)について学び、GPSデータを表示する方法を学びます。
+マップを扱うのは興味深い演習です。Bing Maps、Leaflet、Open Street Maps、Google Maps など、選択肢も数多くあります。このレッスンでは、 [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) について学び、GPS データを表示する方法を紹介します。
 
-![Azure Mapsのロゴ](../../../../../translated_images/ja/azure-maps-logo.35d01dcfbd81fe61.webp)
+![Azure Maps のロゴ](../../../../../translated_images/ja/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Mapsは「最新の地図データを使用して、ウェブおよびモバイルアプリケーションに地理的コンテキストを提供する地理空間サービスとSDKのコレクション」です。開発者は、美しいインタラクティブな地図を作成するためのツールを提供され、推奨される交通ルート、交通事故情報、屋内ナビゲーション、検索機能、標高情報、天気サービスなどを提供することができます。
+Azure Maps は、「新しい地図データを使用して Web アプリケーションやモバイルアプリケーションに地理的なコンテキストを提供する、地理空間サービスと SDK のコレクション」です。開発者は、美しくインタラクティブなマップを作成するためのツールを利用できます。マップでは、推奨される交通ルートの提示、交通事故に関する情報の提供、屋内ナビゲーション、検索機能、標高情報、気象サービスなどを利用できます。
 
-✅ [マッピングコードサンプル](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)を試してみてください
+✅ いくつかの [マッピングのコードサンプル](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-地図は空白のキャンバス、タイル、衛星画像、道路が重ねられた衛星画像、さまざまな種類のグレースケール地図、標高を示す陰影付き地図、夜間表示地図、高コントラスト地図として表示できます。[Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn)と統合することで、地図にリアルタイムの更新を追加することができます。地図がピンチ、ドラッグ、クリックなどのイベントに反応するようにするためのさまざまなコントロールを有効にすることで、地図の動作と外観を制御できます。地図の外観を制御するために、バブル、線、ポリゴン、ヒートマップなどのレイヤーを追加することができます。どのスタイルの地図を実装するかは、選択するSDKによります。
+マップは、何も表示されていないキャンバス、タイル、衛星画像、道路を重ねた衛星画像、さまざまな種類のグレースケールマップ、標高を示す陰影起伏図、夜景マップ、高コントラストマップとして表示できます。マップを [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn)と統合することで、リアルタイムの更新を取得できます。ピンチ、ドラッグ、クリックなどのイベントにマップが反応するよう、さまざまなコントロールを有効にして、マップの動作や外観を制御できます。マップの外観を制御するには、バブル、線、多角形、ヒートマップなどを含むレイヤーを追加できます。実装するマップのスタイルは、選択した SDK によって異なります。
 
-Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest)、[Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)、またはモバイルアプリを構築する場合は[Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android)を利用してアクセスできます。
+Azure Maps API には、次の方法でアクセスできます。 [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest)、 [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn)、またはモバイルアプリを構築する場合は [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-このレッスンでは、Web SDKを使用して地図を描画し、センサーのGPS位置の経路を表示します。
+このレッスンでは、Web SDK を使ってマップを描画し、センサーの GPS 位置の経路を表示します。
 
-## Azure Mapsリソースの作成
+## Azure Maps リソースを作成する
 
-最初のステップはAzure Mapsアカウントを作成することです。
+最初のステップは、Azure Maps アカウントを作成することです。
 
-### タスク - Azure Mapsリソースを作成する
+### 課題 - Azure Maps リソースを作成する
 
-1. ターミナルまたはコマンドプロンプトから以下のコマンドを実行して、`gps-sensor`リソースグループにAzure Mapsリソースを作成します：
+1. ターミナルまたはコマンドプロンプトで次のコマンドを実行して、次の `gps-sensor` リソース グループ
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
                            --sku S1
     ```
 
-    これにより、`gps-sensor`という名前のAzure Mapsリソースが作成されます。使用されるティアは`S1`で、有料ティアですが、無料で利用できるコール数が十分にあります。
+    という名前の Azure Maps リソースを作成します `gps-sensor`。使用するレベルは `S1`です。これは有料レベルで、さまざまな機能が含まれていますが、無料で利用できる呼び出し回数も十分にあります。
 
-    > 💁 Azure Mapsの使用コストについては、[Azure Maps料金ページ](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn)を確認してください。
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. マップリソースのAPIキーが必要です。以下のコマンドを使用してこのキーを取得してください：
+1. マップ リソースの API キーが必要です。次のコマンドを使ってキーを取得してください。
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
                               --output table
     ```
 
-    `PrimaryKey`の値をコピーしてください。
+    次の `PrimaryKey` 値をコピーします。
 
-## ウェブページにマップを表示する
+## Web ページにマップを表示する
 
-次のステップは、ウェブページにマップを表示することです。小規模なウェブアプリでは、1つの`html`ファイルを使用しますが、実際のプロダクション環境やチーム環境では、ウェブアプリにはもっと多くの要素が含まれる可能性があります。
+次は、Web ページにマップを表示します。小さな Web アプリには、 `html` ファイルを1つだけ使います。本番環境やチームで開発する場合は、Web アプリにさらに多くの要素が含まれることに注意してください。!
 
-### タスク - ウェブページにマップを表示する
+### 課題 - Web ページにマップを表示する
 
-1. ローカルコンピュータの任意のフォルダに`index.html`という名前のファイルを作成します。マップを保持するHTMLマークアップを追加してください：
+1. ローカルコンピューター上のフォルダーに index.html という名前のファイルを作成します。マップを配置する HTML マークアップを追加します。
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
     </html>
     ```
 
-    マップは`myMap`という`div`内にロードされます。いくつかのスタイルを使用してページの幅と高さを占めるようにします。
+    マップは次の場所に読み込まれます `myMap` `div`。いくつかのスタイルを指定すると、ページの幅と高さ全体に広げられます。
 
-    > 🎓 `div`はウェブページのセクションで、名前を付けたりスタイルを適用したりできます。
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. 開始`<head>`タグの下に、マップ表示を制御する外部スタイルシートと、その動作を管理するWeb SDKの外部スクリプトを追加してください：
+1. 開始タグ `<head>` の下に、マップの表示を制御する外部スタイルシートと、その動作を管理する Web SDK の外部スクリプトを追加します。
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    このスタイルシートにはマップの外観設定が含まれており、スクリプトファイルにはマップをロードするコードが含まれています。このコードを追加することは、C++のヘッダーファイルを含めたり、Pythonモジュールをインポートしたりするのと似ています。
+    このスタイルシートにはマップの外観に関する設定が含まれ、スクリプトファイルにはマップを読み込むコードが含まれています。このコードの追加は、C++ のヘッダーファイルをインクルードしたり、Python のモジュールをインポートしたりするのと似ています。
 
-1. そのスクリプトの下に、マップを起動するスクリプトブロックを追加してください。
+1. そのスクリプトの下に、マップを起動するためのスクリプトブロックを追加します。
 
     ```javascript
     <script type='text/javascript'>
@@ -181,23 +181,23 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
     </script>
     ```
 
-    `<subscription_key>`をAzure MapsアカウントのAPIキーに置き換えてください。
+    次の部分を置き換えます： `<subscription_key>` Azure Maps アカウントの API キーに置き換えてください。
 
-    `index.html`ページをウェブブラウザで開くと、シアトル地域にフォーカスしたマップが表示されるはずです。
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![アメリカ合衆国ワシントン州の都市シアトルを示す地図](../../../../../translated_images/ja/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/ja/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ ズームや中心座標のパラメータを変更してマップ表示を試してみてください。データの緯度と経度に対応する異なる座標を追加してマップを再中心化することができます。
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 ローカルでウェブアプリを操作するより良い方法は、[http-server](https://www.npmjs.com/package/http-server)をインストールすることです。[node.js](https://nodejs.org/)と[npm](https://www.npmjs.com/)をインストールする必要があります。これらのツールをインストールした後、`index.html`ファイルの場所に移動して`http-server`と入力してください。ウェブアプリはローカルウェブサーバー[http://127.0.0.1:8080/](http://127.0.0.1:8080/)で開きます。
+> 💁 Web アプリをローカルで扱うには、 [http-server](https://www.npmjs.com/package/http-server)をインストールするのがおすすめです。 [node.js](https://nodejs.org/) と [npm](https://www.npmjs.com/) をあらかじめインストールしておく必要があります。これらのツールをインストールしたら、次の場所に移動し、 `index.html` ファイルの場所で `http-server`と入力します。Web アプリがローカル Web サーバー上で開きます [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
-## GeoJSON形式
+## GeoJSON 形式
 
-ウェブアプリがマップを表示するようになったら、ストレージアカウントからGPSデータを抽出し、マップ上にマーカーのレイヤーとして表示する必要があります。その前に、Azure Mapsで必要な[GeoJSON](https://wikipedia.org/wiki/GeoJSON)形式について見てみましょう。
+これでマップを表示する Web アプリが用意できました。次は、ストレージ アカウントから GPS データを抽出し、マップの上にマーカーのレイヤーとして表示する必要があります。その前に、Azure Maps で必要となる [GeoJSON](https://wikipedia.org/wiki/GeoJSON) 形式を確認しましょう。
 
-[GeoJSON](https://geojson.org/)は、地理的データを扱うために設計された特別なフォーマットを持つオープンスタンダードのJSON仕様です。[geojson.io](https://geojson.io)を使用してサンプルデータをテストすることで学ぶことができ、GeoJSONファイルをデバッグするための便利なツールでもあります。
+[GeoJSON](https://geojson.org/) は、地理固有のデータを扱うために特別な書式を定めた、オープン標準の JSON 仕様です。サンプルデータを使って試しながら学べます。 [geojson.io](https://geojson.io)は、GeoJSON ファイルのデバッグにも役立つツールです。
 
-サンプルGeoJSONデータは以下のようになります：
+GeoJSON のサンプルデータは、次のようになります。
 
 ```json
 {
@@ -217,24 +217,25 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
 }
 ```
 
-特に注目すべきは、データが`FeatureCollection`内の`Feature`としてネストされている方法です。その中に`geometry`があり、`coordinates`が緯度と経度を示しています。
+特に注目したいのは、データがどのようにネストされているかです。データは `Feature` の中に `FeatureCollection`として格納されています。そのオブジェクト内には `geometry` があり、その値は `coordinates` で緯度と経度を表します。
 
-✅ GeoJSONを構築する際には、オブジェクト内の`latitude`と`longitude`の順序に注意してください。順序が正しくないとポイントが正しい場所に表示されません！GeoJSONではポイントのデータを`lon,lat`の順序で期待しており、`lat,lon`ではありません。
+✅ GeoJSON を作成する際は、次の順序に注意してください。 `latitude` と `longitude` の順序を間違えると、地点が正しい位置に表示されません。! GeoJSON では、地点の座標は `lon,lat` ではなく、次の順序で指定します。 `lat,lon`.
 
-`Geometry`には異なるタイプがあり、単一のポイントやポリゴンなどがあります。この例では、2つの座標（経度と緯度）が指定されたポイントです。
-✅ Azure Mapsは標準的なGeoJSONをサポートしており、円やその他のジオメトリを描画する機能を含む[拡張機能](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn)も提供しています。
+`Geometry` には、単一の地点や多角形など、さまざまな種類があります。この例では、経度と緯度という2つの座標を指定した地点です。
 
-## GeoJSONを使用してGPSデータを地図上にプロットする
+✅ Azure Maps は標準の GeoJSON に加え、いくつかの [拡張機能](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) にも対応しており、円やその他のジオメトリを描画できます。
 
-前のレッスンで構築したストレージからデータを利用する準備が整いました。復習すると、このデータはBlobストレージ内の複数のファイルとして保存されています。そのため、ファイルを取得して解析し、Azure Mapsがデータを使用できるようにする必要があります。
+## GeoJSON を使ってマップ上に GPS データをプロットする
 
-### タスク - ストレージをウェブページからアクセス可能に設定する
+これで、前回のレッスンで構築したストレージからデータを利用する準備ができました。確認のために説明すると、データは Blob Storage 内の複数のファイルとして保存されています。そのため、ファイルを取得して解析し、Azure Maps でデータを利用できるようにする必要があります。
 
-ストレージにデータを取得するためのリクエストを送信すると、ブラウザのコンソールにエラーが表示されるかもしれません。これは、外部のウェブアプリがデータを読み取れるようにするために、このストレージで[CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS)の権限を設定する必要があるためです。
+### 課題 - Web ページからアクセスできるようにストレージを設定する
 
-> 🎓 CORSは「クロスオリジンリソース共有」を意味し、通常はセキュリティ上の理由からAzureで明示的に設定する必要があります。これにより、予期しないサイトがデータにアクセスするのを防ぐことができます。
+ストレージからデータを取得するリクエストを送ると、ブラウザーのコンソールにエラーが表示されて驚くかもしれません。これは、 [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) をこのストレージで設定し、外部のウェブアプリがデータを読み取れるようにする必要があるためです。
 
-1. 以下のコマンドを実行してCORSを有効にします：
+> 🎓 CORSは「Cross-Origin Resource Sharing（クロスオリジンリソース共有）」の略で、セキュリティ上の理由から、通常はAzureで明示的に設定する必要があります。想定していないサイトがデータにアクセスできないようにします。
+
+1. 次のコマンドを実行してCORSを有効にします。
 
     ```sh
     az storage cors add --methods GET \
@@ -244,13 +245,13 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
                         --account-key <key1>
     ```
 
-    `<storage_name>`をストレージアカウントの名前に置き換えてください。`<key1>`をストレージアカウントのアカウントキーに置き換えてください。
+    を `<storage_name>` に置き換えます。 `<key1>` をストレージアカウントのアカウントキーに置き換えます。
 
-    このコマンドは、任意のウェブサイト（ワイルドカード`*`は任意を意味します）がストレージアカウントからデータを取得するための*GET*リクエストを送信できるようにします。`--services b`は、この設定をBlobにのみ適用することを意味します。
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### タスク - ストレージからGPSデータを読み込む
+### 課題 - ストレージからGPSデータを読み込む
 
-1. `init`関数の内容全体を以下のコードに置き換えてください：
+1. の内容全体を次のコードに置き換えます。 `init` 関数を
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -281,17 +282,17 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
     })
     ```
 
-    `<storage_name>`をストレージアカウントの名前に置き換えてください。`<subscription_key>`をAzure MapsアカウントのAPIキーに置き換えてください。
+    を `<storage_name>` に置き換えます。 `<subscription_key>` をAzure MapsアカウントのAPIキーに置き換えます。
 
-    ここではいくつかの処理が行われています。まず、コードはストレージアカウント名を使用して構築されたURLエンドポイントを介してBlobコンテナからGPSデータを取得します。このURLは`gps-data`からデータを取得し、リソースタイプがコンテナであることを示す`restype=container`を含み、すべてのBlobに関する情報をリストします。このリストはBlob自体を返すのではなく、Blobデータを読み込むために使用できるURLを返します。
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 このURLをブラウザに入力すると、コンテナ内のすべてのBlobの詳細を確認できます。各項目には`Url`プロパティがあり、ブラウザでBlobの内容を確認するために使用できます。
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    このコードは次に各Blobを読み込み、次に作成する`loadJSON`関数を呼び出します。その後、地図コントロールを作成し、`ready`イベントにコードを追加します。このイベントは地図がウェブページに表示されたときに呼び出されます。
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    `ready`イベントはAzure Mapsのデータソースを作成します。これは後でGeoJSONデータで埋められるコンテナです。このデータソースは次にバブルレイヤーを作成するために使用されます。バブルレイヤーは、GeoJSON内の各ポイントを中心とした地図上の円のセットです。
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. `init`関数の下に、`loadJSON`関数をスクリプトブロックに追加してください：
+1. スクリプトブロックにある `loadJSON` 関数の下に `init` 追加します。
 
     ```javascript
     var map, features;
@@ -314,35 +315,39 @@ Azure Maps APIには、[REST API](https://docs.microsoft.com/javascript/api/azur
     }    
     ```
 
-    この関数は、フェッチルーチンによって呼び出され、JSONデータを解析して、経度と緯度の座標としてGeoJSONとして読み取れるように変換します。
-    解析後、データはGeoJSONの`Feature`として設定されます。地図が初期化され、データがプロットしている経路の周りに小さなバブルが表示されます：
+    この関数は、fetchルーチンから呼び出され、JSONデータを解析して、GeoJSON形式の経度と緯度の座標として読み取れるように変換します。
+    解析後、データはGeoJSONの一部として設定されます `Feature`。地図が初期化され、データが描く経路に沿って小さな円が表示されます。
 
-1. HTMLページをブラウザで読み込んでください。地図が読み込まれ、ストレージからすべてのGPSデータが読み込まれ、地図上にプロットされます。
+1. HTMLページをブラウザーで読み込みます。地図が表示され、ストレージからすべてのGPSデータが読み込まれて地図上に描画されます。
 
-    ![シアトル近郊のセントエドワード州立公園の地図。公園の端を囲む経路に沿って円が表示されている](../../../../../translated_images/ja/map-path.896832e72dc696ff.webp)
+    ![シアトル近郊のセント・エドワード州立公園の地図。公園の外周に沿った経路を円で表示](../../../../../translated_images/ja/map-path.896832e72dc696ff.webp)
 
-> 💁 このコードは[code](../../../../../3-transport/lessons/3-visualize-location-data/code)フォルダーにあります。
+> 💁 このコードは [code](../../../../../3-transport/lessons/3-visualize-location-data/code) フォルダーにあります。
 
 ---
 
 ## 🚀 チャレンジ
 
-地図上に静的なデータをマーカーとして表示するのは便利ですが、このウェブアプリを拡張してアニメーションを追加し、タイムスタンプ付きのJSONファイルを使用してマーカーの経路を時間経過とともに表示できるようにしてみてください。[いくつかのサンプル](https://azuremapscodesamples.azurewebsites.net/)で地図内でのアニメーションの使用方法を確認できます。
+地図上に静的データをマーカーとして表示できると便利です。タイムスタンプ付きのjsonファイルを使って、このウェブアプリにアニメーションを追加し、時間の経過に伴うマーカーの経路を表示できるでしょうか？以下に [いくつかのサンプル](https://azuremapscodesamples.azurewebsites.net/) を示します。地図でアニメーションを使う方法を確認してください。
 
 ## 講義後のクイズ
 
 [講義後のクイズ](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## 復習と自己学習
+## 復習と自主学習
 
-Azure MapsはIoTデバイスを扱う際に特に役立ちます。
+Azure MapsはIoTデバイスを扱う際に特に便利です。
 
-* [Microsoft DocsのAzure Mapsドキュメント](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn)でその用途について調査してください。
-* [Microsoft LearnのAzure Mapsを使用した最初のルート検索アプリを作成する自己学習モジュール](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn)で地図作成とウェイポイントの知識を深めてください。
+* Microsoft Docsの [Azure Mapsのドキュメント](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* を使って地図作成と経由地点についての知識を深めるには、 [Microsoft Learnの自習型学習モジュール「Azure Mapsで初めてのルート検索アプリを作成する」](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## 課題
 
 [アプリをデプロイする](assignment.md)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確さが含まれる可能性があることをご承知おきください。元の言語で記載された原文が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤認について、当社は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

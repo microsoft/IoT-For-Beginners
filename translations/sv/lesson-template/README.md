@@ -1,10 +1,10 @@
-# [Lektionens ämne]
+# [Lesson Topic]
 
 ![Bädda in en video här](../../../lesson-template/video-url)
 
-## [Quiz före föreläsningen](../../../lesson-template/quiz-url)
+## [Quiz före lektionen](../../../lesson-template/quiz-url)
 
-[Beskriv vad vi kommer att lära oss]
+[Describe what we will learn]
 
 ### Introduktion
 
@@ -14,43 +14,45 @@ Beskriv vad som kommer att tas upp
 
 ### Förkunskaper
 
-Vilka steg bör ha täckts innan denna lektion?
+Vilka steg bör ha gåtts igenom före den här lektionen?
 
-### Förberedelse
+### Förberedelser
 
-Förberedande steg för att starta denna lektion
+Förberedande steg för att komma igång med den här lektionen
 
 ---
 
-[Stega igenom innehållet i block]
+[Step through content in blocks]
 
-## [Ämne 1]
+## [Topic 1]
 
 ### Uppgift:
 
-Arbeta tillsammans för att successivt förbättra er kodbas och bygga projektet med delad kod:
+Samarbeta för att stegvis förbättra er kodbas så att projektet byggs med delad kod:
 
 ```html
 code blocks
 ```
 
-✅ Kunskapskontroll - använd detta tillfälle för att utmana elevernas kunskaper med öppna frågor
+✅ Kunskapskontroll – använd det här tillfället för att utmana elevernas kunskaper med öppna frågor
 
-## [Ämne 2]
+## [Topic 2]
 
-## [Ämne 3]
+## [Topic 3]
 
-🚀 Utmaning: Lägg till en utmaning för eleverna att arbeta med tillsammans i klassen för att förbättra projektet
+🚀 Utmaning: Lägg till en utmaning som eleverna kan arbeta med tillsammans i klassrummet för att förbättra projektet
 
-Valfritt: lägg till en skärmdump av den färdiga lektionens användargränssnitt om det är lämpligt
+Valfritt: lägg till en skärmbild av användargränssnittet för den färdiga lektionen om det passar
 
-## [Quiz efter föreläsningen](../../../lesson-template/quiz-url)
+## [Quiz efter lektionen](../../../lesson-template/quiz-url)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-**Uppgift ska lämnas in [MM/YY]**: [Uppgiftsnamn](assignment.md)
+**Uppgiften ska lämnas in [MM/YY]**: [Uppgiftens namn](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

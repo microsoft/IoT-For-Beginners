@@ -1,60 +1,60 @@
-# Lees GPS-gegevens - Wio Terminal
+# GPS-gegevens uitlezen - Wio Terminal
 
-In dit deel van de les voeg je een GPS-sensor toe aan je Wio Terminal en lees je gegevens ervan uit.
+In dit deel van de les voeg je een GPS-sensor toe aan je Wio Terminal en lees je de waarden ervan uit.
 
 ## Hardware
 
-De Wio Terminal heeft een GPS-sensor nodig.
+Voor de Wio Terminal is een GPS-sensor nodig.
 
-De sensor die je gaat gebruiken is een [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Deze sensor kan verbinding maken met meerdere GPS-systemen voor een snelle en nauwkeurige positiebepaling. De sensor bestaat uit twee delen: de kern van de elektronica en een externe antenne die via een dunne draad is verbonden om radiosignalen van satellieten op te vangen.
+De sensor die je gaat gebruiken is een [Grove GPS Air530-sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Deze sensor kan verbinding maken met meerdere GPS-systemen voor een snelle, nauwkeurige positiebepaling. De sensor bestaat uit 2 onderdelen: de kernelektronica van de sensor en een externe antenne die met een dunne draad is verbonden om de radiogolven van de satellieten op te vangen.
 
-Dit is een UART-sensor, wat betekent dat GPS-gegevens via UART worden verzonden.
+Dit is een UART-sensor en verstuurt dus GPS-gegevens via UART.
 
-### Verbind de GPS-sensor
+### De GPS-sensor aansluiten
 
-De Grove GPS-sensor kan worden aangesloten op de Wio Terminal.
+De Grove GPS-sensor kan op de Wio Terminal worden aangesloten.
 
-#### Taak - verbind de GPS-sensor
+#### Taak - de GPS-sensor aansluiten
 
-Verbind de GPS-sensor.
+Sluit de GPS-sensor aan.
 
 ![Een Grove GPS-sensor](../../../../../translated_images/nl/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Steek één uiteinde van een Grove-kabel in de aansluiting op de GPS-sensor. De kabel past maar op één manier.
+1. Steek één uiteinde van een Grove-kabel in de aansluiting op de GPS-sensor. De kabel past er maar op één manier in.
 
-1. Zorg ervoor dat de Wio Terminal niet is aangesloten op je computer of een andere stroombron. Verbind het andere uiteinde van de Grove-kabel met de linker Grove-aansluiting op de Wio Terminal (als je naar het scherm kijkt). Dit is de aansluiting die het dichtst bij de aan/uit-knop zit.
+1. Koppel de Wio Terminal los van je computer of een andere voedingsbron en sluit het andere uiteinde van de Grove-kabel aan op de Grove-aansluiting aan de linkerkant van de Wio Terminal, wanneer je naar het scherm kijkt. Dit is de aansluiting die het dichtst bij de aan-uitknop zit.
 
-    ![De Grove GPS-sensor aangesloten op de linker aansluiting](../../../../../translated_images/nl/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![De Grove GPS-sensor aangesloten op de aansluiting aan de linkerkant](../../../../../translated_images/nl/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Plaats de GPS-sensor zo dat de aangesloten antenne zicht heeft op de lucht - bij voorkeur naast een open raam of buiten. Het is makkelijker om een duidelijk signaal te krijgen als er niets tussen de antenne en de lucht zit.
+1. Plaats de GPS-sensor zo dat de aangesloten antenne vrij zicht op de hemel heeft, bij voorkeur naast een open raam of buiten. Het signaal is duidelijker als er niets tussen de antenne en de hemel staat.
 
-1. Je kunt nu de Wio Terminal aansluiten op je computer.
+1. Je kunt de Wio Terminal nu op je computer aansluiten.
 
-1. De GPS-sensor heeft twee LED's: een blauwe LED die knippert wanneer gegevens worden verzonden, en een groene LED die elke seconde knippert wanneer gegevens van satellieten worden ontvangen. Zorg ervoor dat de blauwe LED knippert wanneer je de Wio Terminal inschakelt. Na een paar minuten zal de groene LED gaan knipperen - als dit niet gebeurt, moet je mogelijk de antenne verplaatsen.
+1. De GPS-sensor heeft 2 leds: een blauwe led die knippert wanneer gegevens worden verzonden, en een groene led die elke seconde knippert wanneer er gegevens van satellieten worden ontvangen. Controleer of de blauwe led knippert wanneer je de Wio Terminal inschakelt. Na enkele minuten gaat de groene led knipperen. Gebeurt dat niet, dan moet je de antenne mogelijk verplaatsen.
 
-## Programmeer de GPS-sensor
+## De GPS-sensor programmeren
 
-De Wio Terminal kan nu worden geprogrammeerd om de aangesloten GPS-sensor te gebruiken.
+Je kunt de Wio Terminal nu programmeren om de aangesloten GPS-sensor te gebruiken.
 
-### Taak - programmeer de GPS-sensor
+### Taak - de GPS-sensor programmeren
 
-Programmeur het apparaat.
+Programmeer het apparaat.
 
-1. Maak een nieuw Wio Terminal-project aan met PlatformIO. Noem dit project `gps-sensor`. Voeg code toe in de `setup`-functie om de seriële poort te configureren.
+1. Maak een gloednieuw Wio Terminal-project met PlatformIO. Noem dit project `gps-sensor`. Voeg code toe aan de `setup` functie om de seriële poort te configureren.
 
-1. Voeg de volgende include-richtlijn toe aan de bovenkant van het bestand `main.cpp`. Hiermee wordt een headerbestand opgenomen met functies om de linker Grove-poort voor UART te configureren.
+1. Voeg de volgende include-richtlijn toe bovenaan het `main.cpp` bestand. Hiermee wordt een headerbestand met functies toegevoegd om de linker Grove-poort voor UART te configureren.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Voeg hieronder de volgende regel code toe om een seriële poortverbinding met de UART-poort te declareren:
+1. Voeg hieronder de volgende coderegel toe om een seriële poortverbinding met de UART-poort te declareren:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Je moet wat code toevoegen om enkele interne signaalhandlers naar deze seriële poort te leiden. Voeg de volgende code toe onder de `Serial3`-declaratie:
+1. Voeg code toe om enkele interne signaalhandlers naar deze seriële poort om te leiden. Voeg de volgende code toe onder de `Serial3` declaratie:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programmeur het apparaat.
     }
     ```
 
-1. Configureer in de `setup`-functie, onder de configuratie van de `Serial`-poort, de UART-seriële poort met de volgende code:
+1. Configureer in de `setup` functie hieronder, waar de `Serial` poort is geconfigureerd, de UART-seriële poort met de volgende code:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programmeur het apparaat.
     delay(1000);
     ```
 
-1. Voeg hieronder in de `setup`-functie de volgende code toe om de Grove-pin met de seriële poort te verbinden:
+1. Voeg onder deze code in de `setup` functie de volgende code toe om de Grove-pin met de seriële poort te verbinden:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Voeg de volgende functie toe vóór de `loop`-functie om de GPS-gegevens naar de seriële monitor te sturen:
+1. Voeg de volgende functie toe vóór de `loop` functie om de GPS-gegevens naar de seriële monitor te sturen:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programmeur het apparaat.
     }
     ```
 
-1. Voeg in de `loop`-functie de volgende code toe om gegevens van de UART-seriële poort te lezen en deze naar de seriële monitor te sturen:
+1. Voeg in de `loop` functie de volgende code toe om gegevens uit de UART-seriële poort te lezen en de uitvoer naar de seriële monitor af te drukken:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programmeur het apparaat.
     delay(1000);
     ```
 
-    Deze code leest gegevens van de UART-seriële poort. De functie `readStringUntil` leest tot een afsluitend teken, in dit geval een nieuwe regel. Dit leest een volledige NMEA-zin (NMEA-zinnen worden afgesloten met een nieuwe regel). Zolang er gegevens van de UART-seriële poort kunnen worden gelezen, worden deze gelezen en via de `printGPSData`-functie naar de seriële monitor gestuurd. Zodra er geen gegevens meer kunnen worden gelezen, wacht de `loop`-functie 1 seconde (1.000 ms).
+    Deze code leest gegevens uit de UART-seriële poort. De `readStringUntil` functie leest tot aan een terminatieteken, in dit geval een nieuwe regel. Hiermee wordt een volledige NMEA-zin gelezen (NMEA-zinnen eindigen met een nieuweregelteken). Zolang er gegevens uit de UART-seriële poort kunnen worden gelezen, worden deze gelezen en via de `printGPSData` functie naar de seriële monitor verzonden. Zodra er geen gegevens meer kunnen worden gelezen, wacht de `loop` functie 1 seconde (1.000 ms).
 
-1. Bouw en upload de code naar de Wio Terminal.
+1. Bouw de code en upload deze naar de Wio Terminal.
 
-1. Zodra de code is geüpload, kun je de GPS-gegevens bekijken met de seriële monitor.
+1. Na het uploaden kun je de GPS-gegevens bekijken met de seriële monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programmeur het apparaat.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Je kunt deze code vinden in de map [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Je vindt deze code in de [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) map.
 
-😀 Je GPS-sensorprogramma is een succes!
+😀 Het programma voor je GPS-sensor werkt!!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

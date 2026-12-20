@@ -1,32 +1,32 @@
-# Construiește o lampă de veghe - Hardware IoT Virtual
+# Construiește o lampă de veghe - Hardware IoT virtual
 
-În această parte a lecției, vei adăuga un senzor de lumină dispozitivului tău IoT virtual.
+În această parte a lecției, vei adăuga un senzor de lumină la dispozitivul tău IoT virtual.
 
-## Hardware Virtual
+## Hardware virtual
 
-Lampa de veghe necesită un senzor, creat în aplicația CounterFit.
+Lampa de veghe are nevoie de un senzor, creat în aplicația CounterFit.
 
-Senzorul este un **senzor de lumină**. Într-un dispozitiv IoT fizic, acesta ar fi un [fotodiod](https://wikipedia.org/wiki/Photodiode) care transformă lumina într-un semnal electric. Senzorii de lumină sunt senzori analogici care trimit o valoare întreagă ce indică o cantitate relativă de lumină, fără a se raporta la o unitate standard de măsură, cum ar fi [lux](https://wikipedia.org/wiki/Lux).
+Senzorul este un **senzor de lumină**. Într-un dispozitiv IoT fizic, acesta ar fi o [fotodiodă](https://wikipedia.org/wiki/Photodiode) care transformă lumina într-un semnal electric. Senzorii de lumină sunt senzori analogici care trimit o valoare întreagă ce indică o cantitate relativă de lumină, fără să o raporteze la vreo unitate de măsură standard, precum [lux](https://wikipedia.org/wiki/Lux).
 
 ### Adaugă senzorii în CounterFit
 
-Pentru a utiliza un senzor de lumină virtual, trebuie să-l adaugi în aplicația CounterFit.
+Pentru a folosi un senzor de lumină virtual, trebuie să îl adaugi în aplicația CounterFit
 
 #### Sarcină - adaugă senzorii în CounterFit
 
 Adaugă senzorul de lumină în aplicația CounterFit.
 
-1. Asigură-te că aplicația web CounterFit rulează din partea anterioară a acestui exercițiu. Dacă nu, pornește-o.
+1. Asigură-te că aplicația web CounterFit rulează din partea anterioară a acestei teme. Dacă nu, pornește-o.
 
 1. Creează un senzor de lumină:
 
-    1. În caseta *Create sensor* din panoul *Sensors*, deschide lista derulantă *Sensor type* și selectează *Light*.
+    1. În caseta *Creează senzor* din panoul *Senzori* derulează caseta *Tip senzor* și selectează *Lumină*.
 
-    1. Lasă *Units* setat pe *NoUnits*.
+    1. Lasă *Unități* setat la *NoUnits*
 
-    1. Asigură-te că *Pin* este setat pe *0*.
+    1. Asigură-te că *Pin* este setat la *0*
 
-    1. Selectează butonul **Add** pentru a crea senzorul de lumină pe Pin 0.
+    1. Selectează butonul **Adaugă** pentru a crea senzorul de lumină pe pinul 0
 
     ![Setările senzorului de lumină](../../../../../translated_images/ro/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
@@ -36,26 +36,26 @@ Adaugă senzorul de lumină în aplicația CounterFit.
 
 ## Programează senzorul de lumină
 
-Dispozitivul poate fi acum programat pentru a utiliza senzorul de lumină integrat.
+Dispozitivul poate fi acum programat să folosească senzorul de lumină încorporat.
 
 ### Sarcină - programează senzorul de lumină
 
 Programează dispozitivul.
 
-1. Deschide proiectul lămpii de veghe în VS Code pe care l-ai creat în partea anterioară a acestui exercițiu. Oprește și recreează terminalul pentru a te asigura că rulează folosind mediul virtual, dacă este necesar.
+1. Deschide în VS Code proiectul nightlight pe care l-ai creat în partea anterioară a acestei teme. Dacă este necesar, închide și recreează terminalul pentru a te asigura că rulează folosind mediul virtual.
 
-1. Deschide fișierul `app.py`.
+1. Deschide `app.py` fișierul
 
-1. Adaugă următorul cod în partea de sus a fișierului `app.py`, alături de celelalte declarații `import`, pentru a importa biblioteci necesare:
+1. Adaugă următorul cod în partea de sus a `app.py` fișierului împreună cu restul instrucțiunilor `import` pentru a importa unele biblioteci necesare:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Declarația `import time` importă modulul Python `time`, care va fi utilizat mai târziu în acest exercițiu.
+    Instrucțiunea `import time` importă modulul Python `time` care va fi folosit ulterior în această temă.
 
-    Declarația `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` importă `GroveLightSensor` din bibliotecile Python CounterFit Grove shim. Această bibliotecă conține cod pentru a interacționa cu un senzor de lumină creat în aplicația CounterFit.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
 1. Adaugă următorul cod la sfârșitul fișierului pentru a crea instanțe ale claselor care gestionează senzorul de lumină:
 
@@ -63,9 +63,9 @@ Programează dispozitivul.
     light_sensor = GroveLightSensor(0)
     ```
 
-    Linia `light_sensor = GroveLightSensor(0)` creează o instanță a clasei `GroveLightSensor`, conectându-se la pinul **0** - pinul CounterFit Grove la care este conectat senzorul de lumină.
+    Linia `light_sensor = GroveLightSensor(0)` creează o instanță a clasei `GroveLightSensor` care se conectează la pinul **0** - pinul Grove CounterFit la care este conectat senzorul de lumină.
 
-1. Adaugă un ciclu infinit după codul de mai sus pentru a interoga valoarea senzorului de lumină și a o afișa în consolă:
+1. Adaugă o buclă infinită după codul de mai sus pentru a interoga valoarea senzorului de lumină și a o afișa în consolă:
 
     ```python
     while True:
@@ -73,15 +73,15 @@ Programează dispozitivul.
         print('Light level:', light)
     ```
 
-    Acest cod va citi nivelul curent de lumină folosind proprietatea `light` a clasei `GroveLightSensor`. Această proprietate citește valoarea analogică de la pin. Valoarea este apoi afișată în consolă.
+    Aceasta va citi nivelul actual al luminii folosind proprietatea `light` a clasei `GroveLightSensor` Această proprietate citește valoarea analogică de la pin. Apoi, această valoare este afișată în consolă.
 
-1. Adaugă o pauză scurtă de o secundă la sfârșitul buclei `while`, deoarece nivelurile de lumină nu trebuie verificate continuu. O pauză reduce consumul de energie al dispozitivului.
+1. Adaugă o scurtă pauză de o secundă la sfârșitul buclei `while` deoarece nivelurile de lumină nu trebuie verificate continuu. O pauză reduce consumul de energie al dispozitivului.
 
     ```python
     time.sleep(1)
     ```
 
-1. Din terminalul VS Code, rulează următoarea comandă pentru a rula aplicația Python:
+1. Din Terminalul VS Code, rulează următoarea comandă pentru a porni aplicația Python:
 
     ```sh
     python3 app.py
@@ -89,13 +89,13 @@ Programează dispozitivul.
 
     Valorile luminii vor fi afișate în consolă. Inițial, această valoare va fi 0.
 
-1. Din aplicația CounterFit, modifică valoarea senzorului de lumină care va fi citită de aplicație. Poți face acest lucru în două moduri:
+1. Din aplicația CounterFit, schimbă valoarea senzorului de lumină care va fi citită de aplicație. Poți face acest lucru în unul dintre două moduri:
 
-    * Introdu un număr în caseta *Value* pentru senzorul de lumină, apoi selectează butonul **Set**. Numărul introdus va fi valoarea returnată de senzor.
+    * Introdu un număr în caseta *Valoare* pentru senzorul de lumină, apoi selectează butonul **Setează** buton. Numărul introdus va fi valoarea returnată de senzor.
 
-    * Bifează caseta *Random* și introdu valori *Min* și *Max*, apoi selectează butonul **Set**. De fiecare dată când senzorul citește o valoare, aceasta va fi un număr aleator între *Min* și *Max*.
+    * Bifează caseta *Aleatoriu* și introdu o valoare pentru *Min* și *Max* apoi selectează butonul **Setează** buton. De fiecare dată când senzorul citește o valoare, va citi un număr aleatoriu între *Min* și *Max*.
 
-    Valorile setate vor fi afișate în consolă. Modifică setările *Value* sau *Random* pentru a face ca valoarea să se schimbe.
+    Valorile pe care le setezi vor fi afișate în consolă. Schimbă *Valoare* sau setările *Aleatoriu* pentru a face valoarea să se schimbe.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Programează dispozitivul.
     Light level: 253
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device).
+> 💁 Poți găsi acest cod în folderul [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) folder.
 
-😀 Programul tău pentru lampă de veghe a fost un succes!
+😀 Programul lămpii tale de veghe a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

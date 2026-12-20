@@ -1,20 +1,20 @@
-# [Sujet de la leçon]
+# [Lesson Topic]
 
-![Intégrer une vidéo ici](../../../lesson-template/video-url)
+![Intégrez une vidéo ici](../../../lesson-template/video-url)
 
-## [Quiz pré-lecture](../../../lesson-template/quiz-url)
+## [Quiz avant le cours](../../../lesson-template/quiz-url)
 
-[Décrivez ce que nous allons apprendre]
+[Describe what we will learn]
 
 ### Introduction
 
-Décrivez ce qui sera abordé
+Décrivez les notions qui seront abordées
 
 > Notes
 
 ### Prérequis
 
-Quelles étapes devraient avoir été couvertes avant cette leçon ?
+Quelles étapes auraient dû être abordées avant cette leçon ?
 
 ### Préparation
 
@@ -22,33 +22,37 @@ Quelles étapes devraient avoir été couvertes avant cette leçon ?
 
 ---
 
-[Avancez dans le contenu par blocs]
+[Step through content in blocks]
 
-## [Sujet 1]
+## [Topic 1]
 
 ### Tâche :
 
-Travaillez ensemble pour améliorer progressivement votre base de code afin de construire le projet avec du code partagé :
+Travaillez ensemble pour améliorer progressivement votre base de code afin de créer le projet à l’aide de code partagé :
 
 ```html
 code blocks
 ```
 
-✅ Vérification des connaissances - profitez de ce moment pour élargir les connaissances des étudiants avec des questions ouvertes
+✅ Vérification des connaissances — profitez de ce moment pour approfondir les connaissances des élèves à l’aide de questions ouvertes
 
-## [Sujet 2]
+## [Topic 2]
 
-## [Sujet 3]
+## [Topic 3]
 
-🚀 Défi : Ajoutez un défi pour que les étudiants travaillent en collaboration en classe afin d'améliorer le projet
+🚀 Défi : proposez aux élèves un défi à relever en collaboration pendant le cours pour améliorer le projet
 
-Optionnel : ajoutez une capture d'écran de l'interface utilisateur de la leçon terminée si cela est pertinent
+Facultatif : ajoutez une capture d’écran de l’interface utilisateur de la leçon terminée, si cela convient
 
-## [Quiz post-lecture](../../../lesson-template/quiz-url)
+## [Quiz après le cours](../../../lesson-template/quiz-url)
 
-## Révision & Auto-apprentissage
+## Révision et étude autonome
 
-**Devoir à rendre [MM/AA]** : [Nom du devoir](assignment.md)
+**Devoir à rendre [MM/YY]**: [Nom du devoir](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

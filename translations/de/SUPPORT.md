@@ -1,14 +1,18 @@
-# Unterstützung
+# Support
 
-## So melden Sie Probleme und erhalten Hilfe  
+## Wie Sie Issues melden und Hilfe erhalten  
 
-Dieses Projekt verwendet GitHub Issues, um Fehler und Funktionsanfragen zu verfolgen. Bitte durchsuchen Sie die vorhandenen Issues, bevor Sie neue erstellen, um Duplikate zu vermeiden. Für neue Issues melden Sie Ihren Fehler oder Ihre Funktionsanfrage als neues Issue.
+Dieses Projekt verwendet GitHub Issues, um Fehler und Feature-Anfragen nachzuverfolgen. Bitte durchsuchen Sie die bestehenden Issues, bevor Sie neue melden, um Duplikate zu vermeiden. Melden Sie neue Fehler oder Feature-Anfragen als neues Issue.
 
-Für Hilfe und Fragen zur Nutzung dieses Projekts kontaktieren Sie uns, indem Sie ein Issue in diesem Repository erstellen.
+Bei Fragen und wenn Sie Hilfe zur Nutzung dieses Projekts benötigen, kontaktieren Sie uns bitte, indem Sie ein Issue in diesem Repository erstellen.
 
 ## Microsoft-Support-Richtlinie  
 
-Der Support für dieses **PROJEKT oder PRODUKT** ist auf die oben aufgeführten Ressourcen beschränkt.
+Support für dieses **PROJEKT oder PRODUKT** ist auf die oben aufgeführten Ressourcen beschränkt.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

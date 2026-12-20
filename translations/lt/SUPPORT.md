@@ -1,16 +1,18 @@
 # Palaikymas
 
-## Kaip pranešti apie problemas ir gauti pagalbą  
+## Kaip pateikti problemas ir gauti pagalbos  
 
-Šis projektas naudoja „GitHub Issues“ klaidoms ir funkcijų užklausoms sekti. Prieš pateikdami naują problemą, peržiūrėkite esamas problemas, kad išvengtumėte dublikatų. Naujas problemas pateikite kaip naują klaidos ar funkcijos užklausą.
+Šiame projekte klaidoms ir funkcijų užklausoms sekti naudojama GitHub Issues. Prieš pateikdami naują užklausą, pirmiausia peržiūrėkite esamas, kad išvengtumėte dublikatų. Norėdami pateikti naują užklausą, užregistruokite klaidą arba funkcijos užklausą kaip naują problemą.
 
-Jei reikia pagalbos ar turite klausimų apie šio projekto naudojimą, susisiekite su mumis, pateikdami problemą šiame saugykloje.
+Jei reikia pagalbos ar turite klausimų apie šio projekto naudojimą, susisiekite su mumis pateikdami problemą šioje saugykloje.
 
-## „Microsoft“ palaikymo politika  
+## Microsoft palaikymo politika  
 
-Šio **PROJEKTO ar PRODUKTO** palaikymas apsiriboja aukščiau išvardytais ištekliais.
+Šio **PROJEKTO arba PRODUKTO** palaikymas apsiriboja pirmiau išvardytais ištekliais.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

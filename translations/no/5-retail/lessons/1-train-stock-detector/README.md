@@ -1,12 +1,12 @@
-# Tren en lagerdetektor
+# Tren en objektdetektor
 
-![En sketchnote oversikt over denne leksjonen](../../../../../translated_images/no/lesson-19.cf6973cecadf080c.webp)
+![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-Denne videoen gir en oversikt over objektdeteksjon med Azure Custom Vision-tjenesten, en tjeneste som vil bli dekket i denne leksjonen.
+Denne videoen gir en oversikt over objektdeteksjon med Azure Custom Vision, en tjeneste som blir gjennomgått i denne leksjonen.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 – objektdeteksjon gjort enkelt | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
 > 🎥 Klikk på bildet ovenfor for å se videoen
 
@@ -16,176 +16,177 @@ Denne videoen gir en oversikt over objektdeteksjon med Azure Custom Vision-tjene
 
 ## Introduksjon
 
-I det forrige prosjektet brukte du AI til å trene en bildekategoriserer – en modell som kan avgjøre om et bilde inneholder noe, som modne eller umodne frukter. En annen type AI-modell som kan brukes med bilder er objektdeteksjon. Disse modellene klassifiserer ikke et bilde med merkelapper, men trenes til å gjenkjenne objekter og kan finne dem i bilder, ikke bare oppdage at objektet er til stede, men også hvor det er i bildet. Dette gjør det mulig å telle objekter i bilder.
+I det forrige prosjektet brukte du kunstig intelligens til å trene en bildegjenkjenningsmodell – en modell som kan avgjøre om et bilde inneholder noe, for eksempel moden eller umoden frukt. En annen type KI-modell som kan brukes med bilder, er objektdeteksjon. Disse modellene klassifiserer ikke et bilde etter merkelapper. I stedet trenes de til å gjenkjenne objekter og finne dem i bilder. De oppdager ikke bare at objektet finnes i bildet, men også hvor i bildet det befinner seg. Dermed kan du telle objekter i bilder.
 
-I denne leksjonen vil du lære om objektdeteksjon, inkludert hvordan det kan brukes i detaljhandel. Du vil også lære hvordan du trener en objektdetektor i skyen.
+I denne leksjonen lærer du om objektdeteksjon, blant annet hvordan det kan brukes i detaljhandelen. Du lærer også hvordan du trener en objektdetektor i skyen.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Objektdeteksjon](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Bruk objektdeteksjon i detaljhandel](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Tren en objektdetektor](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Test din objektdetektor](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Tren din objektdetektor på nytt](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objektdeteksjon](#object-detection)
+* [Bruk objektdeteksjon i detaljhandelen](#use-object-detection-in-retail)
+* [Tren en objektdetektor](#train-an-object-detector)
+* [Test objektdetektoren](#test-your-object-detector)
+* [Tren objektdetektoren på nytt](#retrain-your-object-detector)
 
 ## Objektdeteksjon
 
-Objektdeteksjon innebærer å oppdage objekter i bilder ved hjelp av AI. I motsetning til bildekategoriseringen du trente i det forrige prosjektet, handler objektdeteksjon ikke om å forutsi den beste merkelappen for et bilde som helhet, men om å finne ett eller flere objekter i et bilde.
+Objektdeteksjon innebærer å oppdage objekter i bilder ved hjelp av KI. I motsetning til bildegjenkjenningsmodellen du trente i det forrige prosjektet, handler ikke objektdeteksjon om å forutsi den beste merkelappen for bildet som helhet, men om å finne ett eller flere objekter i et bilde.
 
-### Objektdeteksjon vs bildekategorisering
+### Objektdeteksjon kontra bildegjenkjenning
 
-Bildekategorisering handler om å klassifisere et bilde som helhet – hva er sannsynligheten for at hele bildet samsvarer med hver merkelapp. Du får tilbake sannsynligheter for hver merkelapp som ble brukt til å trene modellen.
+Bildegjenkjenning handler om å klassifisere et bilde som helhet – hvor sannsynlig det er at hele bildet samsvarer med hver merkelapp. Du får sannsynligheter for alle merkelappene som ble brukt til å trene modellen.
 
-![Bildekategorisering av cashewnøtter og tomatpuré](../../../../../translated_images/no/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Bildegjenkjenning av cashewnøtter og tomatpuré](../../../../../translated_images/no/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-I eksempelet ovenfor blir to bilder klassifisert ved hjelp av en modell trent til å klassifisere bokser med cashewnøtter eller bokser med tomatpuré. Det første bildet er en boks med cashewnøtter og har to resultater fra bildekategoriseringen:
+I eksemplet ovenfor klassifiseres to bilder med en modell som er trent til å klassifisere bokser med cashewnøtter eller hermetikkbokser med tomatpuré. Det første bildet viser en boks med cashewnøtter, og bildegjenkjenningsmodellen gir to resultater:
 
-| Merkelapp       | Sannsynlighet |
-| --------------- | ------------: |
-| `cashewnøtter`  | 98.4%         |
-| `tomatpuré`     | 1.6%          |
+| Merkelapp            | Sannsynlighet |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Det andre bildet er av en boks med tomatpuré, og resultatene er:
+Det andre bildet viser en hermetikkboks med tomatpuré, og resultatene er:
 
-| Merkelapp       | Sannsynlighet |
-| --------------- | ------------: |
-| `cashewnøtter`  | 0.7%          |
-| `tomatpuré`     | 99.3%         |
+| Merkelapp            | Sannsynlighet |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Du kunne brukt disse verdiene med en terskelprosent for å forutsi hva som var i bildet. Men hva om et bilde inneholdt flere bokser med tomatpuré, eller både cashewnøtter og tomatpuré? Resultatene ville sannsynligvis ikke gi deg det du ønsker. Det er her objektdeteksjon kommer inn.
+Du kan bruke disse verdiene sammen med en prosentbasert terskel for å forutsi hva bildet inneholder. Men hva om et bilde inneholdt flere hermetikkbokser med tomatpuré, eller både cashewnøtter og tomatpuré? Resultatene ville sannsynligvis ikke gitt deg det du ønsker. Det er her objektdeteksjon kommer inn.
 
-Objektdeteksjon innebærer å trene en modell til å gjenkjenne objekter. I stedet for å gi den bilder som inneholder objektet og fortelle den at hvert bilde er én merkelapp eller en annen, fremhever du delen av et bilde som inneholder det spesifikke objektet og merker det. Du kan merke ett enkelt objekt i et bilde eller flere. På denne måten lærer modellen hvordan selve objektet ser ut, ikke bare hvordan bilder som inneholder objektet ser ut.
+Objektdeteksjon innebærer å trene en modell til å gjenkjenne objekter. I stedet for å gi modellen bilder som inneholder objektet og fortelle den at hvert bilde tilhører én eller en annen merkelapp, markerer du området i bildet som inneholder det bestemte objektet, og merker det. Du kan merke ett eller flere objekter i et bilde. På denne måten lærer modellen hvordan selve objektet ser ut, ikke bare hvordan bilder som inneholder objektet ser ut.
 
-Når du deretter bruker den til å forutsi bilder, får du ikke tilbake en liste med merkelapper og prosenter, men en liste med oppdagede objekter, med deres avgrensningsbokser og sannsynligheten for at objektet samsvarer med den tildelte merkelappen.
+Når du deretter bruker modellen til å forutsi innholdet i bilder, får du ikke en liste over merkelapper og prosentverdier, men en liste over objekter som er oppdaget, med avgrensningsboksene deres og sannsynligheten for at objektet samsvarer med den tilordnede merkelappen.
 
 > 🎓 *Avgrensningsbokser* er boksene rundt et objekt.
 
 ![Objektdeteksjon av cashewnøtter og tomatpuré](../../../../../translated_images/no/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Bildet ovenfor inneholder både en boks med cashewnøtter og tre bokser med tomatpuré. Objektdetektoren oppdaget cashewnøttene og returnerte avgrensningsboksen som inneholder cashewnøttene med sannsynligheten for at avgrensningsboksen inneholder objektet, i dette tilfellet 97.6%. Objektdetektoren har også oppdaget tre bokser med tomatpuré og gir tre separate avgrensningsbokser, én for hver oppdaget boks, og hver har en sannsynlighetsprosent for at avgrensningsboksen inneholder en boks med tomatpuré.
+Bildet ovenfor inneholder både en boks med cashewnøtter og tre hermetikkbokser med tomatpuré. Objektdetektoren oppdaget cashewnøttene og returnerte avgrensningsboksen som omslutter dem, sammen med sannsynligheten for at boksen inneholder objektet – i dette tilfellet 97,6 %. Objektdetektoren oppdaget også tre hermetikkbokser med tomatpuré og viser tre separate avgrensningsbokser, én for hver oppdagede boks. Hver boks har en sannsynlighetsprosent for at avgrensningsboksen inneholder en hermetikkboks med tomatpuré.
 
-✅ Tenk på noen forskjellige scenarier der du kanskje vil bruke bildebaserte AI-modeller. Hvilke ville trenge klassifisering, og hvilke ville trenge objektdeteksjon?
+✅ Tenk på noen ulike situasjoner der du kanskje vil bruke KI-modeller som arbeider med bilder. Hvilke av dem krever bildegjenkjenning, og hvilke krever objektdeteksjon?
 
-### Hvordan objektdeteksjon fungerer
+### Slik fungerer objektdeteksjon
 
-Objektdeteksjon bruker komplekse ML-modeller. Disse modellene fungerer ved å dele opp bildet i flere celler, og deretter sjekke om midten av avgrensningsboksen er midten av et bilde som samsvarer med ett av bildene som ble brukt til å trene modellen. Du kan tenke på dette som en slags bildekategorisering over forskjellige deler av bildet for å lete etter treff.
+Objektdeteksjon bruker komplekse ML-modeller. Disse modellene deler bildet inn i flere celler og kontrollerer deretter om sentrum av avgrensningsboksen er sentrum av et bilde som samsvarer med ett av bildene som ble brukt til å trene modellen. Du kan tenke på det som å kjøre en bildegjenkjenningsmodell over ulike deler av bildet for å lete etter treff.
 
-> 💁 Dette er en drastisk forenkling. Det finnes mange teknikker for objektdeteksjon, og du kan lese mer om dem på [Objektdeteksjon-siden på Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Dette er en kraftig forenkling. Det finnes mange metoder for objektdeteksjon, og du kan lese mer om dem på [Wikipedia-siden om objektdeteksjon](https://wikipedia.org/wiki/Object_detection).
 
-Det finnes en rekke forskjellige modeller som kan utføre objektdeteksjon. En spesielt kjent modell er [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), som er utrolig rask og kan oppdage 20 forskjellige klasser av objekter, som mennesker, hunder, flasker og biler.
+Det finnes en rekke ulike modeller som kan utføre objektdeteksjon. En særlig kjent modell er [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), som er svært rask og kan oppdage 20 ulike objektklasser, for eksempel mennesker, hunder, flasker og biler.
 
 ✅ Les om YOLO-modellen på [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objektdeteksjonsmodeller kan trenes på nytt ved hjelp av overføringslæring for å oppdage tilpassede objekter.
+Objektdeteksjonsmodeller kan trenes på nytt ved hjelp av overføringslæring for å oppdage egendefinerte objekter.
 
-## Bruk objektdeteksjon i detaljhandel
+## Bruk objektdeteksjon i detaljhandelen
 
-Objektdeteksjon har flere bruksområder i detaljhandel. Noen inkluderer:
+Objektdeteksjon har mange bruksområder i detaljhandelen. Noen eksempler er:
 
-* **Lagerkontroll og telling** - gjenkjenne når lageret er lavt på hyllene. Hvis lageret er for lavt, kan varsler sendes til ansatte eller roboter for å fylle opp hyllene.
-* **Maskedeteksjon** - i butikker med maskepolitikk under offentlige helsehendelser kan objektdeteksjon gjenkjenne personer med masker og de uten.
-* **Automatisk fakturering** - oppdage varer som tas fra hyllene i automatiserte butikker og fakturere kundene riktig.
-* **Faredeteksjon** - gjenkjenne ødelagte gjenstander på gulvet eller sølte væsker, og varsle rengjøringspersonell.
+* **Lagerkontroll og opptelling** – gjenkjenne når det er lite varer igjen i butikkhyllene. Hvis lagerbeholdningen er for lav, kan ansatte eller roboter varsles slik at hyllene fylles opp igjen.
+* **Maskegjenkjenning** – i butikker med krav om munnbind under folkehelsehendelser kan objektdeteksjon gjenkjenne personer med og uten munnbind.
+* **Automatisert betaling** – oppdage varer som tas fra hyllene i automatiserte butikker og belaste kundene på riktig måte.
+* **Fareoppdagelse** – oppdage ødelagte gjenstander på gulvet eller sølte væsker og varsle rengjøringspersonalet.
 
-✅ Gjør litt research: Hva er noen flere bruksområder for objektdeteksjon i detaljhandel?
+✅ Undersøk saken: Hvilke andre bruksområder kan objektdeteksjon ha i detaljhandelen?
 
 ## Tren en objektdetektor
 
-Du kan trene en objektdetektor ved hjelp av Custom Vision, på en lignende måte som du trente en bildekategoriserer.
+Du kan trene en objektdetektor med Custom Vision på omtrent samme måte som du trente en bildegjenkjenningsmodell.
 
-### Oppgave - opprett en objektdetektor
+### Oppgave – opprett en objektdetektor
 
-1. Opprett en ressursgruppe for dette prosjektet kalt `stock-detector`.
+1. Opprett en ressursgruppe for dette prosjektet, og kall den `stock-detector`
 
-1. Opprett en gratis Custom Vision-treningsressurs og en gratis Custom Vision-prediksjonsressurs i ressursgruppen `stock-detector`. Gi dem navnene `stock-detector-training` og `stock-detector-prediction`.
+1. Opprett en gratis Custom Vision-treningsressurs og en gratis Custom Vision-prediksjonsressurs i `stock-detector` ressursgruppen. Gi dem navnene `stock-detector-training` og `stock-detector-prediction`.
 
-    > 💁 Du kan bare ha én gratis trenings- og prediksjonsressurs, så sørg for at du har ryddet opp i prosjektet fra de tidligere leksjonene.
+    > 💁 Du kan bare ha én gratis treningsressurs og én gratis prediksjonsressurs, så pass på at du har ryddet opp etter prosjektene fra de tidligere leksjonene.
 
-    > ⚠️ Du kan referere til [instruksjonene for å opprette trenings- og prediksjonsressurser fra prosjekt 4, leksjon 1 hvis nødvendig](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Du kan se på [instruksjonene for å opprette trenings- og prediksjonsressurser fra prosjekt 4, leksjon 1 hvis du trenger det](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Start Custom Vision-portalen på [CustomVision.ai](https://customvision.ai), og logg inn med Microsoft-kontoen du brukte for din Azure-konto.
+1. Åpne Custom Vision-portalen på [CustomVision.ai](https://customvision.ai), og logg på med Microsoft-kontoen du brukte for Azure-kontoen din.
 
-1. Følg [seksjonen Opprett et nytt prosjekt i hurtigstarten for å bygge en objektdetektor på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) for å opprette et nytt Custom Vision-prosjekt. Brukergrensesnittet kan endres, og disse dokumentene er alltid den mest oppdaterte referansen.
+1. Følg delen [Opprett et nytt prosjekt i hurtigstartveiledningen for å bygge en objektdetektor i Microsoft-dokumentasjonen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) for å opprette et nytt Custom Vision-prosjekt. Brukergrensesnittet kan endres, og denne dokumentasjonen er alltid den mest oppdaterte referansen.
 
     Kall prosjektet ditt `stock-detector`.
 
-    Når du oppretter prosjektet, sørg for å bruke ressursen `stock-detector-training` som du opprettet tidligere. Bruk prosjekttypen *Objektdeteksjon* og domenet *Produkter på hyller*.
+    Når du oppretter prosjektet, må du passe på å bruke `stock-detector-training` ressursen du opprettet tidligere. Bruk *Objektdeteksjon* som prosjekttype, og *Produkter i hyller* som domene.
 
-    ![Innstillingene for Custom Vision-prosjektet med navnet satt til fruit-quality-detector, ingen beskrivelse, ressursen satt til fruit-quality-detector-training, prosjekttypen satt til klassifisering, klassifiseringstypene satt til multi class og domenene satt til food](../../../../../translated_images/no/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Innstillingene for Custom Vision-prosjektet med navnet fruit-quality-detector, uten beskrivelse, ressursen fruit-quality-detector-training, prosjekttypen klassifisering, klassifiseringstypen flerk klasse og domenet mat](../../../../../translated_images/no/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Domenet produkter på hyller er spesielt rettet mot å oppdage lager på butikkhyller. Les mer om de forskjellige domenene i [Velg et domene-dokumentasjonen på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Domenet for produkter i hyller er spesielt beregnet på å oppdage varer i butikkhyller. Les mer om de ulike domenene i [dokumentasjonen Velg et domene på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Ta deg tid til å utforske Custom Vision-brukergrensesnittet for din objektdetektor.
+✅ Bruk litt tid på å utforske Custom Vision-brukergrensesnittet for objektdetektoren din.
 
-### Oppgave - tren din objektdetektor
+### Oppgave – tren objektdetektoren
 
-For å trene modellen din trenger du et sett med bilder som inneholder objektene du vil oppdage.
+For å trene modellen trenger du et sett med bilder som inneholder objektene du vil oppdage.
 
-1. Samle bilder som inneholder objektet du vil oppdage. Du trenger minst 15 bilder som inneholder hvert objekt du vil oppdage fra forskjellige vinkler og i forskjellige lysforhold, men jo flere jo bedre. Denne objektdetektoren bruker domenet *Produkter på hyller*, så prøv å sette opp objektene som om de var på en butikkhylle. Du vil også trenge noen bilder for å teste modellen. Hvis du oppdager mer enn ett objekt, vil du ha noen testbilder som inneholder alle objektene.
+1. Samle inn bilder som inneholder objektet du vil oppdage. Du trenger minst 15 bilder av hvert objekt fra ulike vinkler og under ulike lysforhold, men jo flere, desto bedre. Denne objektdetektoren bruker domenet *Produkter i hyller* så prøv å plassere objektene som om de sto i en butikkhylle. Du trenger også noen bilder for å teste modellen. Hvis du skal oppdage mer enn ett objekt, trenger du testbilder som inneholder alle objektene.
 
-    > 💁 Bilder med flere forskjellige objekter teller mot minimumskravet på 15 bilder for alle objektene i bildet.
+    > 💁 Bilder med flere ulike objekter teller med i minstekravet på 15 bilder for hvert objekt i bildet.
 
-    Bildene dine bør være png eller jpeg, mindre enn 6MB. Hvis du lager dem med en iPhone, for eksempel, kan de være høyoppløselige HEIC-bilder, så de må konverteres og muligens krympes. Jo flere bilder jo bedre, og du bør ha et lignende antall modne og umodne.
+    Bildene bør være PNG- eller JPEG-filer og mindre enn 6 MB. Hvis du for eksempel tar dem med en iPhone, kan de være HEIC-bilder med høy oppløsning, og må derfor konverteres og kanskje gjøres mindre. Jo flere bilder, desto bedre, og du bør ha omtrent like mange modne og umodne.
 
-    Modellen er designet for produkter på hyller, så prøv å ta bildene av objektene på hyller.
+    Modellen er utviklet for produkter i hyller, så prøv å ta bilder av objektene i hyller.
 
-    Du kan finne noen eksempler på bilder du kan bruke i [images](../../../../../5-retail/lessons/1-train-stock-detector/images)-mappen av cashewnøtter og tomatpuré som du kan bruke.
+    Du finner noen eksempelbilder du kan bruke, i [images](../../../../../5-retail/lessons/1-train-stock-detector/images) -mappen med cashewnøtter og tomatpuré.
 
-1. Følg [seksjonen Last opp og merk bilder i hurtigstarten for å bygge en objektdetektor på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) for å laste opp treningsbildene dine. Opprett relevante merkelapper avhengig av hvilke typer objekter du vil oppdage.
+1. Følg delen [Last opp og merk bilder i hurtigstartveiledningen for å bygge en objektdetektor i Microsoft-dokumentasjonen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) for å laste opp treningsbildene dine. Opprett relevante merkelapper ut fra hvilke typer objekter du vil oppdage.
 
-    ![Opplastingsdialogene som viser opplastingen av bilder av modne og umodne bananer](../../../../../translated_images/no/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Opplastingsdialogene som viser opplasting av bilder av modne og umodne bananer](../../../../../translated_images/no/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Når du tegner avgrensningsbokser for objekter, hold dem stramme rundt objektet. Det kan ta en stund å markere alle bildene, men verktøyet vil oppdage hva det tror er avgrensningsboksene, noe som gjør det raskere.
+    Når du tegner avgrensningsbokser rundt objekter, må de sitte tett rundt objektet. Det kan ta litt tid å markere alle bildene, men verktøyet oppdager hva det tror er avgrensningsboksene, slik at arbeidet går raskere.
 
     ![Merking av tomatpuré](../../../../../translated_images/no/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Hvis du har mer enn 15 bilder for hvert objekt, kan du trene etter 15 og deretter bruke funksjonen **Foreslåtte merkelapper**. Dette vil bruke den trente modellen til å oppdage objektene i det umerkede bildet. Du kan deretter bekrefte de oppdagede objektene, eller avvise og tegne avgrensningsboksene på nytt. Dette kan spare *mye* tid.
+    > 💁 Hvis du har mer enn 15 bilder av hvert objekt, kan du trene etter 15 bilder og deretter bruke funksjonen **Foreslåtte merkelapper** Denne funksjonen bruker den trente modellen til å oppdage objektene i bilder som ikke er merket. Du kan deretter bekrefte de oppdagede objektene eller avvise dem og tegne avgrensningsboksene på nytt. Dette kan spare deg for *mye* tid.
 
-1. Følg [seksjonen Tren detektoren i hurtigstarten for å bygge en objektdetektor på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) for å trene objektdetektoren på de merkede bildene dine.
+1. Følg delen [Tren detektoren i hurtigstartveiledningen for å bygge en objektdetektor i Microsoft-dokumentasjonen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) for å trene objektdetektoren med de merkede bildene dine.
 
-    Du vil få et valg av treningstype. Velg **Rask trening**.
+    Du får velge en treningstype. Velg **Hurtigtrening**.
 
-Objektdetektoren vil deretter trenes. Det vil ta noen minutter før treningen er fullført.
+Objektdetektoren trenes deretter. Det tar noen minutter å fullføre treningen.
 
-## Test din objektdetektor
+## Test objektdetektoren
 
-Når objektdetektoren din er trent, kan du teste den ved å gi den nye bilder for å oppdage objekter i.
+Når objektdetektoren er trent, kan du teste den ved å gi den nye bilder der den skal oppdage objekter.
 
-### Oppgave - test din objektdetektor
+### Oppgave – test objektdetektoren
 
-1. Bruk knappen **Rask test** for å laste opp testbilder og verifisere at objektene blir oppdaget. Bruk testbildene du opprettet tidligere, ikke noen av bildene du brukte til trening.
+1. Bruk knappen **Hurtigtest** til å laste opp testbilder og kontrollere at objektene blir oppdaget. Bruk testbildene du opprettet tidligere, ikke noen av bildene du brukte til trening.
 
-    ![3 bokser med tomatpuré oppdaget med sannsynligheter på 38%, 35.5% og 34.6%](../../../../../translated_images/no/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 hermetikkbokser med tomatpuré oppdaget med sannsynligheter på 38 %, 35,5 % og 34,6 %](../../../../../translated_images/no/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Prøv alle testbildene du har tilgang til og observer sannsynlighetene.
+1. Prøv alle testbildene du har tilgang til, og se på sannsynlighetene.
 
-## Tren din objektdetektor på nytt
+## Tren objektdetektoren på nytt
 
-Når du tester objektdetektoren din, kan det hende den ikke gir de resultatene du forventer, det samme som med bildekategoriseringen i det forrige prosjektet. Du kan forbedre objektdetektoren din ved å trene den på nytt med bilder den gjør feil.
+Når du tester objektdetektoren, gir den kanskje ikke resultatene du forventer, akkurat som med bildegjenkjenningsmodellene i det forrige prosjektet. Du kan forbedre objektdetektoren ved å trene den på nytt med bilder den klassifiserer feil.
 
-Hver gang du gjør en prediksjon ved hjelp av rask test-alternativet, lagres bildet og resultatene. Du kan bruke disse bildene til å trene modellen din på nytt.
+Hver gang du utfører en prediksjon med hurtigtestalternativet, lagres bildet og resultatene. Du kan bruke disse bildene til å trene modellen på nytt.
 
-1. Bruk fanen **Prediksjoner** for å finne bildene du brukte til testing.
+1. Bruk fanen **Prediksjoner** til å finne bildene du brukte til testing
 
-1. Bekreft eventuelle nøyaktige oppdagelser, slett eventuelle feilaktige og legg til eventuelle manglende objekter.
+1. Bekreft alle riktige deteksjoner, slett de feilaktige, og legg til eventuelle manglende objekter.
 
-1. Tren og test modellen på nytt.
+1. Tren modellen på nytt, og test den igjen.
 
 ---
 
 ## 🚀 Utfordring
 
-Hva ville skje hvis du brukte objektdetektoren med lignende utseende gjenstander, som bokser med tomatpuré og hakkede tomater fra samme merke?
+Hva tror du skjer hvis du bruker objektdetektoren på gjenstander som ligner på hverandre, for eksempel hermetikkbokser med tomatpuré og hakkede tomater fra samme merke?
 
-Hvis du har noen lignende utseende gjenstander, test det ut ved å legge til bilder av dem i objektdetektoren.
+Hvis du har gjenstander som ligner på hverandre, kan du teste dette ved å legge til bilder av dem i objektdetektoren.
 
 ## Quiz etter leksjonen
-[Etter-forelesningsquiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+
+[Quiz etter leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
 ## Gjennomgang og selvstudium
 
-* Da du trente objektgjenkjenneren din, så du verdier for *Precision*, *Recall* og *mAP* som vurderer modellen som ble laget. Les om hva disse verdiene betyr ved å bruke [seksjonen Evaluer gjenkjenneren i Hurtigstart for å bygge en objektgjenkjenner på Microsoft-dokumentasjonen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Les mer om objektgjenkjenning på [siden om objektgjenkjenning på Wikipedia](https://wikipedia.org/wiki/Object_detection)
+* Da du trente objektdetektoren, så du verdier for *presisjon*, *gjenfinning*, og *mAP* som måler kvaliteten på modellen du opprettet. Les om hva disse verdiene betyr i [delen Evaluer detektoren i hurtigstartveiledningen for å bygge en objektdetektor i Microsoft-dokumentasjonen](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Les mer om objektdeteksjon på [Wikipedia-siden om objektdeteksjon](https://wikipedia.org/wiki/Object_detection)
 
 ## Oppgave
 
@@ -193,5 +194,7 @@ Hvis du har noen lignende utseende gjenstander, test det ut ved å legge til bil
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

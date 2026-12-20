@@ -1,18 +1,18 @@
-# Dhibiti taa yako ya usiku kupitia Mtandao - Vifaa vya IoT vya Kijumlishi na Raspberry Pi
+# Dhibiti taa yako ya usiku kupitia Intaneti - Vifaa pepe vya IoT na Raspberry Pi
 
-Katika sehemu hii ya somo, utajiandikisha kupokea amri zinazotumwa kutoka kwa MQTT broker kwenda kwa Raspberry Pi yako au kifaa chako cha IoT cha kijumlishi.
+Katika sehemu hii ya somo, utajisajili kupokea amri zinazotumwa kutoka kwa wakala wa MQTT kwenda kwenye Raspberry Pi yako au kifaa chako pepe cha IoT.
 
-## Jiandikishe kwa amri
+## Jisajili kupokea amri
 
-Hatua inayofuata ni kujiandikisha kupokea amri zinazotumwa kutoka kwa MQTT broker na kujibu amri hizo.
+Hatua inayofuata ni kujisajili kupokea amri zinazotumwa kutoka kwa wakala wa MQTT na kuzijibu.
 
 ### Kazi
 
-Jiandikishe kupokea amri.
+Jisajili kupokea amri.
 
-1. Fungua mradi wa taa ya usiku kwenye VS Code.
+1. Fungua mradi wa taa ya usiku katika VS Code.
 
-1. Ikiwa unatumia kifaa cha IoT cha kijumlishi, hakikisha terminal inatumia mazingira ya kijumlishi. Ikiwa unatumia Raspberry Pi, hautatumia mazingira ya kijumlishi.
+1. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba terminal inaendesha mazingira pepe. Ikiwa unatumia Raspberry Pi, hutatumia mazingira pepe.
 
 1. Ongeza msimbo ufuatao baada ya ufafanuzi wa `client_telemetry_topic`:
 
@@ -20,9 +20,9 @@ Jiandikishe kupokea amri.
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` ni mada ya MQTT ambayo kifaa kitaandikisha ili kupokea amri za LED.
+    Kigezo `server_command_topic` ndicho mada ya MQTT ambayo kifaa kitajisajili kupokea amri za LED.
 
-1. Ongeza msimbo ufuatao juu ya kitanzi kikuu, baada ya mstari wa `mqtt_client.loop_start()`:
+1. Ongeza msimbo ufuatao juu kidogo ya kitanzi kikuu, baada ya `mqtt_client.loop_start()` mstari:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Jiandikishe kupokea amri.
     mqtt_client.on_message = handle_command
     ```
 
-    Msimbo huu unafafanua kazi, `handle_command`, inayosoma ujumbe kama hati ya JSON na kutafuta thamani ya mali ya `led_on`. Ikiwa imewekwa kuwa `True`, LED inawashwa, vinginevyo inazimwa.
+    Msimbo huu unafafanua chaguo la kukokotoa, `handle_command`ambalo husoma ujumbe kama hati ya JSON na kutafuta thamani ya `led_on` sifa. Ikiwa imewekwa kuwa `True` taa ya LED huwashwa, la sivyo huzimwa.
 
-    Mteja wa MQTT hujiandikisha kwenye mada ambayo seva itatuma ujumbe na huweka kazi ya `handle_command` kuitwa wakati ujumbe unapokelewa.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Kipangaji cha `on_message` huita kwa mada zote zilizoandikishwa. Ikiwa baadaye utaandika msimbo unaosikiliza mada nyingi, unaweza kupata mada ambayo ujumbe ulitumwa kutoka kwa kitu cha `message` kilichopitishwa kwa kazi ya kipangaji.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Endesha msimbo kwa njia ile ile kama ulivyoendesha msimbo kutoka sehemu ya awali ya kazi. Ikiwa unatumia kifaa cha IoT cha kijumlishi, hakikisha programu ya CounterFit inaendesha na sensor ya mwanga na LED zimeundwa kwenye pini sahihi.
+1. Endesha msimbo kwa njia ileile uliyotumia kuendesha msimbo kutoka sehemu iliyotangulia ya kazi. Ikiwa unatumia kifaa pepe cha IoT, hakikisha kwamba programu ya CounterFit inaendeshwa na kwamba kihisi mwanga na LED vimeundwa kwenye pini sahihi.
 
-1. Rekebisha viwango vya mwanga vinavyogunduliwa na kifaa chako halisi au cha kijumlishi. Ujumbe unaopokelewa na amri zinazotumwa zitaandikwa kwenye terminal. LED pia itawashwa na kuzimwa kulingana na kiwango cha mwanga.
+1. Rekebisha viwango vya mwanga vinavyotambuliwa na kifaa chako halisi au pepe. Ujumbe unaopokelewa na amri zinazotumwa vitaandikwa kwenye terminal. LED pia itawashwa na kuzimwa kulingana na kiwango cha mwanga.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) au folda ya [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) au folda ya [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Umefanikiwa kuandika msimbo wa kifaa chako ili kujibu amri kutoka kwa MQTT broker.
+😀 Umefanikiwa kupanga kifaa chako kujibu amri kutoka kwa wakala wa MQTT.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

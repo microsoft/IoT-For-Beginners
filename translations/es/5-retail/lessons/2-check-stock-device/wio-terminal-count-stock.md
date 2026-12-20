@@ -1,26 +1,26 @@
-# Contar inventario desde tu dispositivo IoT - Wio Terminal
+# Cuenta el inventario desde tu dispositivo IoT - Wio Terminal
 
-Una combinación de las predicciones y sus cuadros delimitadores puede ser utilizada para contar inventario en una imagen.
+Se pueden usar una combinación de las predicciones y sus cuadros delimitadores para contar el inventario de una imagen.
 
-## Contar inventario
+## Cuenta el inventario
 
 ![4 latas de pasta de tomate con cuadros delimitadores alrededor de cada lata](../../../../../translated_images/es/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solapamiento. Si este solapamiento fuera mucho mayor, entonces los cuadros delimitadores podrían indicar el mismo objeto. Para contar los objetos correctamente, necesitas ignorar los cuadros con un solapamiento significativo.
+En la imagen de arriba, los cuadros delimitadores se superponen un poco. Si esta superposición fuera mucho mayor, los cuadros delimitadores podrían indicar el mismo objeto. Para contar los objetos correctamente, debes ignorar los cuadros con una superposición considerable.
 
-### Tarea - contar inventario ignorando solapamientos
+### Tarea: contar el inventario ignorando las superposiciones
 
-1. Abre tu proyecto `stock-counter` si no está abierto ya.
+1. Abre tu `stock-counter` proyecto si aún no está abierto.
 
-1. Encima de la función `processPredictions`, agrega el siguiente código:
+1. Encima de la `processPredictions` función, añade el siguiente código:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Esto define el porcentaje de solapamiento permitido antes de que los cuadros delimitadores sean considerados como el mismo objeto. 0.20 define un solapamiento del 20%.
+    Esto define el porcentaje de superposición permitido antes de que se considere que los cuadros delimitadores corresponden al mismo objeto. 0.20 define una superposición del 20 %.
 
-1. Debajo de esto, y encima de la función `processPredictions`, agrega el siguiente código para calcular el solapamiento entre dos rectángulos:
+1. Debajo de esto y encima de la `processPredictions` función, añade el siguiente código para calcular la superposición entre dos rectángulos:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     }
     ```
 
-    Este código define una estructura `Point` para almacenar puntos en la imagen, y una estructura `Rect` para definir un rectángulo usando una coordenada superior izquierda y una inferior derecha. Luego define una función `area` que calcula el área de un rectángulo a partir de una coordenada superior izquierda e inferior derecha.
+    Este código define una `Point` struct para almacenar puntos en la imagen y una `Rect` struct para definir un rectángulo mediante las coordenadas superior izquierda e inferior derecha. Luego define una `area` función que calcula el área de un rectángulo a partir de las coordenadas superior izquierda e inferior derecha.
 
-    A continuación, define una función `overlappingArea` que calcula el área de solapamiento de 2 rectángulos. Si no se solapan, devuelve 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Debajo de la función `overlappingArea`, declara una función para convertir un cuadro delimitador en un `Rect`:
+1. Debajo de la `overlappingArea` función, declara una función para convertir un cuadro delimitador en un `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     }
     ```
 
-    Esto toma una predicción del detector de objetos, extrae el cuadro delimitador y utiliza los valores del cuadro delimitador para definir un rectángulo. El lado derecho se calcula sumando el ancho al lado izquierdo. La parte inferior se calcula sumando la altura a la parte superior.
+    Esto toma una predicción del detector de objetos, extrae el cuadro delimitador y usa sus valores para definir un rectángulo. El lado derecho se calcula sumando el ancho al lado izquierdo. La parte inferior se calcula sumando la altura a la parte superior.
 
-1. Las predicciones necesitan ser comparadas entre sí, y si 2 predicciones tienen un solapamiento mayor al umbral, una de ellas debe ser eliminada. El umbral de solapamiento es un porcentaje, por lo que necesita ser multiplicado por el tamaño del cuadro delimitador más pequeño para verificar que el solapamiento exceda el porcentaje dado del cuadro delimitador, no el porcentaje dado de toda la imagen. Comienza eliminando el contenido de la función `processPredictions`.
+1. Las predicciones deben compararse entre sí y, si dos predicciones se superponen más que el umbral, hay que eliminar una de ellas. El umbral de superposición es un porcentaje, así que debe multiplicarse por el tamaño del cuadro delimitador más pequeño para comprobar que la superposición supera el porcentaje indicado del cuadro delimitador, no el porcentaje indicado de toda la imagen. Empieza por borrar el contenido de la `processPredictions` función.
 
-1. Agrega lo siguiente a la función `processPredictions` vacía:
+1. Añade lo siguiente a la `processPredictions` función vacía:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     }
     ```
 
-    Este código declara un vector para almacenar las predicciones que no se solapan. Luego recorre todas las predicciones, creando un `Rect` a partir del cuadro delimitador.
+    Este código declara un vector para almacenar las predicciones que no se superponen. Luego recorre todas las predicciones y crea un `Rect` a partir del cuadro delimitador.
 
-    A continuación, este código recorre las predicciones restantes, comenzando con la que está después de la predicción actual. Esto evita que las predicciones sean comparadas más de una vez: una vez que se han comparado 1 y 2, no hay necesidad de comparar 2 con 1, solo con 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Para cada par de predicciones, se calcula el área de solapamiento. Esto se compara con el área del cuadro delimitador más pequeño: si el solapamiento excede el porcentaje umbral del cuadro delimitador más pequeño, la predicción se marca como no aprobada. Si después de comparar todos los solapamientos, la predicción pasa las verificaciones, se agrega a la colección `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Este es un método muy simplista para eliminar solapamientos, simplemente eliminando el primero en un par de solapamientos. Para código de producción, querrías agregar más lógica aquí, como considerar los solapamientos entre múltiples objetos, o si un cuadro delimitador está contenido dentro de otro.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Después de esto, agrega el siguiente código para enviar detalles de las predicciones aprobadas al monitor serial:
+1. Después, añade el siguiente código para enviar los detalles de las predicciones aprobadas al monitor serie:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     }
     ```
 
-    Este código recorre las predicciones aprobadas y imprime sus detalles en el monitor serial.
+    Este código recorre las predicciones aprobadas e imprime sus detalles en el monitor serie.
 
-1. Debajo de esto, agrega código para imprimir el número de elementos contados en el monitor serial:
+1. Debajo de esto, añade código para imprimir en el monitor serie el número de elementos contados:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     Serial.println(" stock items.");
     ```
 
-    Esto podría ser enviado a un servicio IoT para alertar si los niveles de inventario son bajos.
+    Luego, esto podría enviarse a un servicio de IoT para alertar si los niveles de inventario son bajos.
 
-1. Sube y ejecuta tu código. Apunta la cámara a objetos en un estante y presiona el botón C. Intenta ajustar el valor de `overlap_threshold` para ver cómo se ignoran las predicciones.
+1. Sube y ejecuta el código. Apunta la cámara a los objetos de un estante y pulsa el botón C. Prueba a ajustar el valor de `overlap_threshold` para ver cómo se ignoran las predicciones.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     Counted 4 stock items.
     ```
 
-> 💁 Puedes encontrar este código en la carpeta [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Puedes encontrar este código en la carpeta [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 ¡Tu programa para contar inventario fue un éxito!
+😀 El programa para contar el inventario funcionó correctamente!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

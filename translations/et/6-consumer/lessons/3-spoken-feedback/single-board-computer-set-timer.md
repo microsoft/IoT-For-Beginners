@@ -1,32 +1,32 @@
-# Taimeri seadistamine - Virtuaalne IoT riistvara ja Raspberry Pi
+# Sea taimer – virtuaalne IoT-riistvara ja Raspberry Pi
 
-Selles õppetunni osas kutsud serverivaba koodi, et mõista kõnet ja seadistada taimer oma virtuaalses IoT seadmes või Raspberry Pi-s saadud tulemuste põhjal.
+Selles õppetunni osas kutsud serverita koodi, et tuvastada kõne sisu ja seada tulemuse põhjal taimer oma virtuaalses IoT-seadmes või Raspberry Pi-s.
 
 ## Taimeri seadistamine
 
-Kõneteksti kõneks muundamise tulemusena saadud tekst tuleb saata serverivabale koodile, et seda LUIS-i abil töödelda ja saada tagasi taimeri sekundite arv. Seda sekundite arvu saab kasutada taimeri seadistamiseks.
+Kõne tekstiks teisendamise päringu vastus tuleb saata sinu serverita koodile, et LUIS saaks seda töödelda ja tagastada taimeri kestuse sekundites. Seda sekundite arvu saab kasutada taimeri seadistamiseks.
 
-Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass võtab viivituse aja ja funktsiooni ning pärast viivituse aega käivitatakse funktsioon.
+Taimereid saab seadistada Pythoni `threading.Timer` klassiga. See klass võtab viiteaja ja funktsiooni ning käivitab funktsiooni pärast viiteaja möödumist.
 
-### Ülesanne - teksti saatmine serverivabale funktsioonile
+### Ülesanne – saada tekst serverita funktsioonile
 
-1. Ava projekt `smart-timer` VS Code'is ja veendu, et virtuaalne keskkond on terminalis laaditud, kui kasutad virtuaalset IoT seadet.
+1. Ava `smart-timer` projekt VS Code'is ja veendu, et kui kasutad virtuaalset IoT-seadet, oleks terminalis virtuaalne keskkond aktiveeritud.
 
-1. Deklareeri funktsiooni `process_text` kohal funktsioon nimega `get_timer_time`, et kutsuda REST lõpp-punkti, mille sa lõid:
+1. Deklareeri enne `process_text` funktsiooni funktsioon nimega `get_timer_time` loodud REST-lõpp-punkti väljakutsumiseks:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Lisa sellele funktsioonile järgmine kood, et määrata URL, mida kutsuda:
+1. Lisa sellesse funktsiooni järgmine kood, et määrata väljakutsutava URL-i väärtus:
 
     ```python
     url = '<URL>'
     ```
 
-   Asenda `<URL>` URL-iga, mis viitab sinu eelmises õppetunnis loodud REST lõpp-punktile, kas sinu arvutis või pilves.
+    Asenda `<URL>` eelmises õppetunnis loodud REST-lõpp-punkti URL-iga, mis asub kas sinu arvutis või pilves.
 
-1. Lisa järgmine kood, et määrata tekst JSON-omadusena, mis edastatakse kõnes:
+1. Lisa järgmine kood, et määrata tekst päringule JSON-ina edastatavaks atribuudiks:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
     response = requests.post(url, json=body)
     ```
 
-1. Selle alla lisa kood, et saada vastuse andmestikust `seconds`, tagastades 0, kui kõne ebaõnnestus:
+1. Selle alla loe vastuse andmetest `seconds` ja tagasta 0, kui päring ebaõnnestus:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
     return payload['seconds']
     ```
 
-   Edukad HTTP-kutsed tagastavad staatusekoodi vahemikus 200, ja sinu serverivaba kood tagastab 200, kui tekst on töödeldud ja tuvastatud taimeri seadistamise kavatsusena.
+    Edukate HTTP-päringute olekukood jääb vahemikku 200 ning sinu serverita kood tagastab koodi 200, kui tekst on töödeldud ja tuvastatud taimeri seadistamise kavatsusena.
 
-### Ülesanne - taimeri seadistamine taustalõimes
+### Ülesanne – seadista taimer taustlõimes
 
-1. Lisa faili algusesse järgmine import-lause, et importida Pythoni threading teek:
+1. Lisa faili algusesse järgmine import-lause, et importida Pythoni threading-teek:
 
     ```python
     import threading
     ```
 
-1. Lisa funktsiooni `process_text` kohale funktsioon, mis räägib vastuse. Praegu kirjutab see lihtsalt konsooli, kuid hiljem selles õppetunnis räägib see teksti.
+1. Lisa enne `process_text` funktsiooni vastuse ettelugemiseks funktsioon. Esialgu kirjutab see lihtsalt konsooli, kuid hiljem selles õppetunnis loeb see teksti ette.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Selle alla lisa funktsioon, mida taimer kutsub, et teatada taimeri lõppemisest:
+1. Lisa selle alla funktsioon, mille taimer käivitab, et teatada taimeri lõppemisest:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
         say(announcement)
     ```
 
-   See funktsioon võtab taimeri minutite ja sekundite arvu ning koostab lause, mis teatab, et taimer on lõppenud. See kontrollib minutite ja sekundite arvu ning lisab sõnumisse ainult need ajaühikud, millel on väärtus. Näiteks, kui minutite arv on 0, siis lisatakse sõnumisse ainult sekundid. See lause saadetakse seejärel funktsioonile `say`.
+    See funktsioon saab taimeri minutite ja sekundite arvu ning koostab lause, mis teatab taimeri lõppemisest. See kontrollib minutite ja sekundite arvu ning lisab iga ajaühiku ainult siis, kui sellel on väärtus. Näiteks kui minutite arv on 0, lisatakse sõnumisse ainult sekundid. See lause saadetakse seejärel `say` funktsioonile.
 
-1. Selle alla lisa järgmine funktsioon `create_timer`, et luua taimer:
+1. Lisa selle alla järgmine `create_timer` funktsioon taimeri loomiseks:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-   See funktsioon võtab taimeri jaoks määratud sekundite koguarvu ja teisendab selle minutiteks ja sekunditeks. Seejärel loob ja käivitab taimeri objekti, kasutades sekundite koguarvu, edastades funktsiooni `announce_timer` ja loendi, mis sisaldab minuteid ja sekundeid. Kui taimer aegub, kutsub see funktsiooni `announce_timer` ja edastab selle loendi sisu parameetritena - nii et loendi esimene element edastatakse parameetrina `minutes` ja teine element parameetrina `seconds`.
+    See funktsioon saab käsus edastatava taimeri kogukestuse sekundites ning teisendab selle minutiteks ja sekunditeks. Seejärel loob ja käivitab taimeriobjekti, kasutades sekundite koguarvu ning edastades `announce_timer` funktsiooni ja minuteid ning sekundeid sisaldava loendi. Kui taimer aegub, kutsub see välja `announce_timer` funktsiooni ning edastab loendi sisu parameetritena – loendi esimene element edastatakse `minutes` parameetrina ja teine element `seconds` parameetrina.
 
-1. Lisa funktsiooni `create_timer` lõppu kood, et koostada sõnum, mis teatab kasutajale taimeri käivitamisest:
+1. Lisa `create_timer` funktsiooni lõppu kood, mis koostab kasutajale etteloetava sõnumi, et teatada taimeri käivitumisest:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
     say(announcement)
     ```
 
-   Jällegi, see sisaldab ainult ajaühikut, millel on väärtus. See lause saadetakse seejärel funktsioonile `say`.
+    Ka siin lisatakse ainult väärtusega ajaühik. See lause saadetakse seejärel `say` funktsioonile.
 
-1. Lisa järgmine kood funktsiooni `process_text` lõppu, et saada tekstist taimeri aeg ja seejärel luua taimer:
+1. Lisa `process_text` funktsiooni lõppu järgmine kood, et saada tekstist taimeri kestus ja seejärel taimer luua:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
         create_timer(seconds)
     ```
 
-   Taimer luuakse ainult siis, kui sekundite arv on suurem kui 0.
+    Taimer luuakse ainult siis, kui sekundite arv on suurem kui 0.
 
-1. Käivita rakendus ja veendu, et funktsiooni rakendus töötab samuti. Seadista mõned taimerid ja väljund näitab taimeri seadistamist ning seejärel, kui see aegub:
+1. Käivita rakendus ja veendu, et ka funktsioonirakendus töötab. Seadista mõned taimerid; väljund näitab taimeri seadistamist ja seejärel selle aegumist:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Taimerid saab seadistada, kasutades Pythoni `threading.Timer` klassi. See klass 
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Selle koodi leiad kaustast [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) või [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 Selle koodi leiad kaustast [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) või [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) folder.
 
-😀 Sinu taimeri programm oli edukas!
+😀 Sinu taimerirakendus töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsuse, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

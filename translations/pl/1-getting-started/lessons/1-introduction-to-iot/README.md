@@ -1,231 +1,237 @@
 # Wprowadzenie do IoT
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-1.2606670fa61ee904.webp)
+![Ilustrowany przegląd tej lekcji](../../../../../translated_images/pl/lesson-1.2606670fa61ee904.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obrazek, aby zobaczyć większą wersję.
+> Ilustracja autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby wyświetlić go w większym rozmiarze.
 
-Ta lekcja była częścią serii [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) organizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja została podzielona na dwa filmy: godzinny wykład oraz godzinne konsultacje, podczas których szczegółowo omówiono wybrane tematy i odpowiadano na pytania.
+Ta lekcja była prowadzona w ramach [serii Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) z [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja składała się z 2 filmów: godzinnej lekcji oraz godzinnego dyżuru, podczas którego dokładniej omawiano wybrane zagadnienia i odpowiadano na pytania.
 
 [![Lekcja 1: Wprowadzenie do IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Lekcja 1: Wprowadzenie do IoT - Konsultacje](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Lekcja 1: Wprowadzenie do IoT — dyżur](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Kliknij powyższe obrazy, aby obejrzeć filmy
 
-## Quiz przed wykładem
+## Quiz przed lekcją
 
-[Quiz przed wykładem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Quiz przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Wprowadzenie
 
-Ta lekcja obejmuje podstawowe zagadnienia związane z Internetem Rzeczy (IoT) i pomoże Ci rozpocząć konfigurację sprzętu.
+Ta lekcja obejmuje podstawowe zagadnienia związane z Internetem rzeczy i pomoże Ci rozpocząć konfigurację sprzętu.
 
 W tej lekcji omówimy:
 
-* [Czym jest 'Internet Rzeczy'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Urządzenia IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Konfiguracja urządzenia](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Zastosowania IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Przykłady urządzeń IoT wokół Ciebie](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Czym jest „Internet rzeczy”?](#what-is-the-internet-of-things)
+* [Urządzenia IoT](#iot-devices)
+* [Konfiguracja urządzenia](#set-up-your-device)
+* [Zastosowania IoT](#applications-of-iot)
+* [Przykłady urządzeń IoT, które mogą znajdować się w Twoim otoczeniu](#examples-of-iot-devices-you-may-have-around-you)
 
-## Czym jest 'Internet Rzeczy'?
+## Czym jest „Internet rzeczy”?
 
-Termin 'Internet Rzeczy' został wprowadzony przez [Kevina Ashtona](https://wikipedia.org/wiki/Kevin_Ashton) w 1999 roku, aby opisać połączenie Internetu ze światem fizycznym za pomocą sensorów. Od tego czasu termin ten odnosi się do każdego urządzenia, które wchodzi w interakcję ze światem fizycznym, zbierając dane z sensorów lub wykonując działania w świecie rzeczywistym za pomocą aktuatorów (urządzeń, które wykonują coś, np. włączają przełącznik lub zapalają diodę LED), zazwyczaj połączonych z innymi urządzeniami lub Internetem.
+Termin „Internet rzeczy” został ukuty przez [Kevina Ashtona](https://wikipedia.org/wiki/Kevin_Ashton) w 1999 roku na określenie łączenia Internetu ze światem fizycznym za pomocą czujników. Od tego czasu termin ten jest używany do opisywania dowolnego urządzenia, które wchodzi w interakcję z otaczającym je światem fizycznym — zbiera dane z czujników lub umożliwia rzeczywiste interakcje za pomocą elementów wykonawczych (urządzenia wykonujące takie czynności jak włączanie przełącznika lub diody LED), zazwyczaj połączone z innymi urządzeniami lub Internetem.
 
-> **Sensory** zbierają informacje ze świata, takie jak pomiar prędkości, temperatury czy lokalizacji.
+> **Czujniki** gromadzą informacje ze świata, na przykład mierzą prędkość, temperaturę lub lokalizację.
 >
-> **Aktuatory** przekształcają sygnały elektryczne w działania w świecie rzeczywistym, takie jak uruchamianie przełącznika, włączanie świateł, wydawanie dźwięków czy wysyłanie sygnałów sterujących do innych urządzeń, np. w celu włączenia gniazdka elektrycznego.
+> **Elementy wykonawcze** przekształcają sygnały elektryczne w rzeczywiste działania, takie jak uruchomienie przełącznika, włączenie świateł, odtwarzanie dźwięków lub wysyłanie sygnałów sterujących do innego sprzętu, na przykład w celu włączenia gniazdka elektrycznego.
 
-IoT jako dziedzina technologii obejmuje nie tylko urządzenia, ale także usługi w chmurze, które mogą przetwarzać dane z sensorów lub wysyłać polecenia do aktuatorów podłączonych do urządzeń IoT. Obejmuje również urządzenia, które nie mają lub nie potrzebują połączenia z Internetem, często nazywane urządzeniami brzegowymi. Są to urządzenia, które mogą samodzielnie przetwarzać i reagować na dane z sensorów, zazwyczaj korzystając z modeli AI trenowanych w chmurze.
+IoT jako dziedzina technologii to coś więcej niż same urządzenia — obejmuje usługi w chmurze, które mogą przetwarzać dane z czujników lub wysyłać polecenia do elementów wykonawczych podłączonych do urządzeń IoT. Obejmuje też urządzenia, które nie mają połączenia z Internetem lub go nie potrzebują; często określa się je mianem urządzeń brzegowych. Urządzenia te mogą samodzielnie przetwarzać dane z czujników i reagować na nie, zwykle przy użyciu modeli AI trenowanych w chmurze.
 
-IoT to szybko rozwijająca się dziedzina technologii. Szacuje się, że pod koniec 2020 roku na świecie działało 30 miliardów urządzeń IoT podłączonych do Internetu. Patrząc w przyszłość, przewiduje się, że do 2025 roku urządzenia IoT będą zbierać prawie 80 zettabajtów danych, czyli 80 bilionów gigabajtów. To ogromna ilość danych!
+IoT to szybko rozwijająca się dziedzina technologii. Szacuje się, że do końca 2020 roku wdrożono i podłączono do Internetu 30 miliardów urządzeń IoT. Przewiduje się, że do 2025 roku urządzenia IoT będą gromadzić niemal 80 zettabajtów danych, czyli 80 bilionów gigabajtów. To naprawdę dużo danych!
 
-![Wykres pokazujący liczbę aktywnych urządzeń IoT w czasie, z tendencją wzrostową od mniej niż 5 miliardów w 2015 roku do ponad 30 miliardów w 2025 roku](../../../../../images/connected-iot-devices.svg)
+![Wykres przedstawiający liczbę aktywnych urządzeń IoT na przestrzeni lat, ze wzrostem od poniżej 5 miliardów w 2015 roku do ponad 30 miliardów w 2025 roku](../../../../../images/connected-iot-devices.svg)
 
-✅ Zrób małe badanie: Jak dużo danych generowanych przez urządzenia IoT jest faktycznie wykorzystywanych, a ile jest marnowanych? Dlaczego tak wiele danych jest ignorowanych?
+✅ Poszukaj informacji: Jaka część danych generowanych przez urządzenia IoT jest faktycznie wykorzystywana, a jaka marnowana? Dlaczego tak wiele danych jest ignorowanych?
 
-Te dane są kluczem do sukcesu IoT. Aby być skutecznym deweloperem IoT, musisz zrozumieć, jakie dane należy zbierać, jak je zbierać, jak podejmować decyzje na ich podstawie i jak wykorzystać te decyzje do interakcji ze światem fizycznym, jeśli zajdzie taka potrzeba.
+Te dane są kluczem do sukcesu IoT. Aby odnieść sukces jako programista IoT, musisz zrozumieć, jakie dane należy gromadzić, jak je gromadzić, jak podejmować na ich podstawie decyzje oraz jak w razie potrzeby wykorzystywać te decyzje do oddziaływania na świat fizyczny.
 
 ## Urządzenia IoT
 
-**T** w IoT oznacza **Rzeczy** - urządzenia, które wchodzą w interakcję ze światem fizycznym, zbierając dane z sensorów lub wykonując działania w świecie rzeczywistym za pomocą aktuatorów.
+Litera **T** w IoT oznacza **rzeczy** — urządzenia, które wchodzą w interakcję z otaczającym je światem fizycznym, zbierając dane z czujników lub umożliwiając rzeczywiste interakcje za pomocą elementów wykonawczych.
 
-Urządzenia produkcyjne lub komercyjne, takie jak konsumenckie opaski fitness czy przemysłowe kontrolery maszyn, są zazwyczaj projektowane na zamówienie. Korzystają z niestandardowych płyt obwodowych, a czasem nawet niestandardowych procesorów, zaprojektowanych tak, aby spełniać wymagania konkretnego zadania, czy to w celu zmieszczenia się na nadgarstku, czy wytrzymania wysokich temperatur, dużych obciążeń lub wibracji w środowisku fabrycznym.
+Urządzenia przeznaczone do zastosowań produkcyjnych lub komercyjnych, takie jak konsumenckie opaski fitness czy sterowniki maszyn przemysłowych, są zazwyczaj projektowane na zamówienie. Wykorzystują niestandardowe płytki drukowane, a czasem nawet niestandardowe procesory, zaprojektowane z myślą o konkretnym zadaniu — czy to na tyle małe, by zmieścić się na nadgarstku, czy wystarczająco wytrzymałe, by działać w fabryce o wysokiej temperaturze, dużym obciążeniu lub silnych wibracjach.
 
-Jako deweloper uczący się IoT lub tworzący prototyp urządzenia, będziesz potrzebować zestawu deweloperskiego. Są to uniwersalne urządzenia IoT zaprojektowane dla deweloperów, często z funkcjami, które nie byłyby dostępne w urządzeniach produkcyjnych, takimi jak zestaw zewnętrznych pinów do podłączania sensorów lub aktuatorów, sprzęt wspierający debugowanie czy dodatkowe zasoby, które zwiększyłyby koszt produkcji w dużej skali.
+Jako programista uczący się o IoT lub tworzący prototyp urządzenia musisz zacząć od zestawu dla programistów. To uniwersalne urządzenia IoT zaprojektowane z myślą o programistach, często wyposażone w funkcje, których nie ma w urządzeniu produkcyjnym, takie jak zestaw zewnętrznych pinów do podłączania czujników lub elementów wykonawczych, sprzęt ułatwiający debugowanie czy dodatkowe zasoby, które niepotrzebnie zwiększałyby koszty produkcji na dużą skalę.
 
-Te zestawy deweloperskie zazwyczaj dzielą się na dwie kategorie - mikrokontrolery i komputery jednopłytkowe. Zostaną one tutaj wprowadzone, a w kolejnej lekcji omówimy je bardziej szczegółowo.
+Takie zestawy dla programistów zazwyczaj dzielą się na dwie kategorie: mikrokontrolery i komputery jednopłytkowe. Przedstawimy je tutaj, a w następnej lekcji omówimy je bardziej szczegółowo.
 
-> 💁 Twój telefon również można uznać za uniwersalne urządzenie IoT, z wbudowanymi sensorami i aktuatorami, które różne aplikacje wykorzystują na różne sposoby, współpracując z różnymi usługami w chmurze. Możesz nawet znaleźć niektóre samouczki IoT, które używają aplikacji na telefonie jako urządzenia IoT.
+> 💁 Twój telefon również można uznać za uniwersalne urządzenie IoT z wbudowanymi czujnikami i elementami wykonawczymi. Różne aplikacje korzystają z nich na różne sposoby i łączą się z różnymi usługami w chmurze. Możesz nawet znaleźć samouczki IoT, które wykorzystują aplikację na telefonie jako urządzenie IoT.
 
 ### Mikrokontrolery
 
-Mikrokontroler (często nazywany MCU, od ang. microcontroller unit) to mały komputer składający się z:
+Mikrokontroler (nazywany również MCU, skrót od microcontroller unit) to mały komputer składający się z:
 
-🧠 Jednego lub więcej procesorów centralnych (CPU) - "mózgu" mikrokontrolera, który wykonuje Twój program
+🧠 Jednego lub kilku procesorów (CPU) — „mózgu” mikrokontrolera, który uruchamia program
 
-💾 Pamięci (RAM i pamięci programu) - miejsca, gdzie przechowywane są Twój program, dane i zmienne
+💾 Pamięci (RAM i pamięci programu) — w której przechowywane są program, dane i zmienne
 
-🔌 Programowalnych połączeń wejścia/wyjścia (I/O) - do komunikacji z zewnętrznymi urządzeniami peryferyjnymi (podłączonymi urządzeniami), takimi jak sensory i aktuatory
+🔌 Programowalnych pinów wejściowych/i wyjściowych (I/O) — połączeń umożliwiających komunikację z urządzeniami peryferyjnymi (podłączonymi urządzeniami) takimi jak czujniki i elementy wykonawcze
 
-Mikrokontrolery są zazwyczaj tanimi urządzeniami obliczeniowymi, z przeciętnymi cenami dla tych używanych w niestandardowym sprzęcie spadającymi do około 0,50 USD, a niektóre urządzenia kosztują nawet 0,03 USD. Zestawy deweloperskie mogą zaczynać się od 4 USD, a ich koszt rośnie wraz z dodawaniem kolejnych funkcji. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), zestaw deweloperski mikrokontrolera od [Seeed studios](https://www.seeedstudio.com), który ma sensory, aktuatory, WiFi i ekran, kosztuje około 30 USD.
+Mikrokontrolery to zazwyczaj niedrogie urządzenia obliczeniowe, a średnie ceny tych wykorzystywanych w sprzęcie projektowanym na zamówienie spadły do około US$0.50, a niektóre urządzenia kosztują zaledwie US$0.03. Ceny zestawów dla programistów zaczynają się już od US$4, a rosną wraz z dodawaniem kolejnych funkcji. Zestaw [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), zestaw dla programistów z mikrokontrolerem od [Seeed studios](https://www.seeedstudio.com) wyposażony w czujniki, elementy wykonawcze, Wi-Fi i ekran, kosztuje około US$30.
 
 ![Wio Terminal](../../../../../translated_images/pl/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Szukając w Internecie mikrokontrolerów, uważaj na wyszukiwanie terminu **MCU**, ponieważ może to zwrócić wiele wyników dotyczących Marvel Cinematic Universe, a nie mikrokontrolerów.
+> 💁 Szukając informacji o mikrokontrolerach w Internecie, uważaj na wyszukiwanie terminu **MCU** , ponieważ znajdziesz wtedy wiele wyników dotyczących Marvel Cinematic Universe, a nie mikrokontrolerów.
 
-Mikrokontrolery są zaprojektowane do wykonywania ograniczonej liczby bardzo specyficznych zadań, a nie do bycia komputerami ogólnego przeznaczenia, takimi jak PC czy Mac. Z wyjątkiem bardzo specyficznych scenariuszy, nie można podłączyć do nich monitora, klawiatury i myszy, aby używać ich do ogólnych zadań.
+Mikrokontrolery projektuje się tak, aby można je było zaprogramować do wykonywania ograniczonej liczby bardzo konkretnych zadań, a nie jako komputery ogólnego przeznaczenia, takie jak komputery PC czy Mac. Poza bardzo specyficznymi przypadkami nie można podłączyć do nich monitora, klawiatury i myszy, by używać ich do typowych zadań.
 
-Zestawy deweloperskie mikrokontrolerów zazwyczaj mają dodatkowe sensory i aktuatory na pokładzie. Większość płyt ma jedną lub więcej diod LED, które można zaprogramować, wraz z innymi urządzeniami, takimi jak standardowe złącza do dodawania kolejnych sensorów lub aktuatorów w ekosystemach różnych producentów czy wbudowane sensory (zazwyczaj najpopularniejsze, takie jak sensory temperatury). Niektóre mikrokontrolery mają wbudowaną łączność bezprzewodową, taką jak Bluetooth czy WiFi, lub dodatkowe mikrokontrolery na płytce, aby dodać tę łączność.
+Zestawy dla programistów z mikrokontrolerami są zazwyczaj wyposażone w dodatkowe czujniki i elementy wykonawcze. Większość płytek ma co najmniej jedną diodę LED, którą można zaprogramować, a także inne elementy, takie jak standardowe złącza umożliwiające dodawanie czujników lub elementów wykonawczych z różnych ekosystemów producentów albo wbudowane czujniki (zwykle te najpopularniejsze, na przykład czujniki temperatury). Niektóre mikrokontrolery mają wbudowaną łączność bezprzewodową, na przykład Bluetooth lub Wi-Fi, albo dodatkowe mikrokontrolery na płytce, które ją zapewniają.
 
-> 💁 Mikrokontrolery są zazwyczaj programowane w językach C/C++.
+> 💁 Mikrokontrolery programuje się zazwyczaj w języku C/C++.
 
 ### Komputery jednopłytkowe
 
-Komputer jednopłytkowy to małe urządzenie obliczeniowe, które zawiera wszystkie elementy pełnoprawnego komputera na jednej małej płytce. Są to urządzenia o specyfikacjach zbliżonych do komputerów stacjonarnych lub laptopów, które działają na pełnym systemie operacyjnym, ale są mniejsze, zużywają mniej energii i są znacznie tańsze.
+Komputer jednopłytkowy to niewielkie urządzenie obliczeniowe, które zawiera wszystkie elementy kompletnego komputera na jednej małej płytce. Jego parametry są zbliżone do parametrów komputera stacjonarnego lub laptopa PC albo Mac. Urządzenie uruchamia pełny system operacyjny, ale jest niewielkie, zużywa mniej energii i jest znacznie tańsze.
 
 ![Raspberry Pi 4](../../../../../translated_images/pl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi jest jednym z najpopularniejszych komputerów jednopłytkowych.
+Raspberry Pi to jeden z najpopularniejszych komputerów jednopłytkowych.
 
-Podobnie jak mikrokontroler, komputer jednopłytkowy ma CPU, pamięć i piny wejścia/wyjścia, ale ma dodatkowe funkcje, takie jak układ graficzny umożliwiający podłączenie monitorów, wyjścia audio i porty USB do podłączenia klawiatur, myszy i innych standardowych urządzeń USB, takich jak kamery internetowe czy zewnętrzne pamięci. Programy są przechowywane na kartach SD lub dyskach twardych wraz z systemem operacyjnym, zamiast na wbudowanym chipie pamięci.
+Podobnie jak mikrokontrolery, komputery jednopłytkowe mają procesor, pamięć oraz piny wejściowe/i wyjściowe, ale są też wyposażone w dodatkowe funkcje, takie jak układ graficzny umożliwiający podłączenie monitorów, wyjścia audio i porty USB do podłączenia klawiatur, myszy oraz innych standardowych urządzeń USB, na przykład kamer internetowych lub zewnętrznych nośników danych. Programy są przechowywane na kartach SD lub dyskach twardych razem z systemem operacyjnym, a nie w układzie pamięci wbudowanym w płytkę.
 
-> 🎓 Możesz pomyśleć o komputerze jednopłytkowym jako o mniejszej, tańszej wersji PC lub Maca, na którym czytasz ten tekst, z dodatkowymi pinami GPIO (ogólnego przeznaczenia wejścia/wyjścia) do interakcji z sensorami i aktuatorami.
+> 🎓 Możesz myśleć o komputerze jednopłytkowym jako o mniejszej i tańszej wersji komputera PC lub Mac, na którym czytasz ten tekst, wyposażonej dodatkowo w piny GPIO (wejścia ogólnego przeznaczenia/i wyjścia) umożliwiające interakcję z czujnikami i elementami wykonawczymi.
 
-Komputery jednopłytkowe są pełnoprawnymi komputerami, więc można je programować w dowolnym języku. Urządzenia IoT są zazwyczaj programowane w Pythonie.
+Komputery jednopłytkowe to w pełni funkcjonalne komputery, więc można je programować w dowolnym języku. Urządzenia IoT programuje się zazwyczaj w języku Python.
 
-### Wybór sprzętu na kolejne lekcje
+### Wybór sprzętu na potrzeby pozostałych lekcji
 
-Wszystkie kolejne lekcje zawierają zadania z użyciem urządzenia IoT do interakcji ze światem fizycznym i komunikacji z chmurą. Każda lekcja wspiera 3 opcje urządzeń - Arduino (z użyciem Seeed Studios Wio Terminal) lub komputer jednopłytkowy, fizyczny (Raspberry Pi 4) lub wirtualny komputer jednopłytkowy działający na Twoim PC lub Macu.
+We wszystkich kolejnych lekcjach znajdziesz zadania, w których urządzenie IoT będzie służyło do interakcji ze światem fizycznym i komunikacji z chmurą. Każda lekcja uwzględnia 3 opcje urządzeń: Arduino (z wykorzystaniem Wio Terminal firmy Seeed Studios), komputer jednopłytkowy — fizyczne urządzenie (Raspberry Pi 4) lub wirtualny komputer jednopłytkowy działający na komputerze PC lub Mac.
 
-Możesz przeczytać o sprzęcie potrzebnym do wykonania wszystkich zadań w [przewodniku sprzętowym](../../../hardware.md).
+Informacje o sprzęcie potrzebnym do wykonania wszystkich zadań znajdziesz w [przewodniku po sprzęcie](../../../hardware.md).
 
-> 💁 Nie musisz kupować żadnego sprzętu IoT, aby wykonać zadania - wszystko możesz zrobić, używając wirtualnego komputera jednopłytkowego.
+> 💁 Nie musisz kupować żadnego sprzętu IoT, aby wykonać zadania — możesz zrobić wszystko, korzystając z wirtualnego komputera jednopłytkowego.
 
-Wybór sprzętu zależy od Ciebie - od tego, co masz dostępne w domu lub w szkole, oraz od języka programowania, który znasz lub planujesz się nauczyć. Oba warianty sprzętu będą korzystać z tego samego ekosystemu sensorów, więc jeśli zaczniesz od jednej opcji, możesz przejść na drugą bez konieczności wymiany większości zestawu. Wirtualny komputer jednopłytkowy będzie odpowiednikiem nauki na Raspberry Pi, a większość kodu będzie można przenieść na Pi, jeśli w przyszłości zdobędziesz urządzenie i sensory.
+Wybór sprzętu należy do Ciebie — zależy od tego, co masz dostępne w domu lub szkole oraz jaki język programowania znasz lub chcesz poznać. Oba warianty sprzętu korzystają z tego samego ekosystemu czujników, więc jeśli zaczniesz od jednego, możesz przejść na drugi bez konieczności wymiany większości zestawu. Wirtualny komputer jednopłytkowy pozwoli Ci uczyć się tak, jakbyś korzystał z Raspberry Pi, a większość kodu będzie można przenieść na Pi, jeśli później zdobędziesz urządzenie i czujniki.
 
-### Zestaw deweloperski Arduino
+### Zestaw Arduino dla programistów
 
-Jeśli interesuje Cię nauka programowania mikrokontrolerów, możesz wykonać zadania, używając urządzenia Arduino. Będziesz potrzebować podstawowej znajomości programowania w językach C/C++, ponieważ lekcje będą uczyć tylko kodu związanego z frameworkiem Arduino, używanymi sensorami i aktuatorami oraz bibliotekami współpracującymi z chmurą.
+Jeśli chcesz nauczyć się programowania mikrokontrolerów, możesz wykonywać zadania z użyciem urządzenia Arduino. Potrzebujesz podstawowej znajomości języka C/C++ jako języków programowania, ponieważ lekcje będą omawiać tylko kod związany z platformą Arduino, używanymi czujnikami i elementami wykonawczymi oraz bibliotekami służącymi do komunikacji z chmurą.
 
-Zadania będą korzystać z [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) z rozszerzeniem [PlatformIO do programowania mikrokontrolerów](https://platformio.org). Możesz również używać Arduino IDE, jeśli masz doświadczenie z tym narzędziem, ponieważ instrukcje nie będą dostarczane.
+W zadaniach będziemy używać [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) z [rozszerzeniem PlatformIO do programowania mikrokontrolerów](https://platformio.org). Jeśli dobrze znasz to narzędzie, możesz też używać Arduino IDE, ale nie będą dostępne instrukcje.
 
-### Zestaw deweloperski komputera jednopłytkowego
+### Zestaw dla programistów z komputerem jednopłytkowym
 
-Jeśli interesuje Cię nauka programowania IoT z użyciem komputerów jednopłytkowych, możesz wykonać zadania, używając Raspberry Pi lub wirtualnego urządzenia działającego na Twoim PC lub Macu.
+Jeśli chcesz nauczyć się programowania IoT na komputerach jednopłytkowych, możesz wykonywać zadania z użyciem Raspberry Pi lub urządzenia wirtualnego działającego na komputerze PC albo Mac.
 
-Będziesz potrzebować podstawowej znajomości programowania w Pythonie, ponieważ lekcje będą uczyć tylko kodu związanego z używanymi sensorami i aktuatorami oraz bibliotekami współpracującymi z chmurą.
+Potrzebujesz podstawowej znajomości programowania w Pythonie, ponieważ lekcje będą omawiać tylko kod związany z używanymi czujnikami i elementami wykonawczymi oraz bibliotekami służącymi do komunikacji z chmurą.
 
-> 💁 Jeśli chcesz nauczyć się programowania w Pythonie, sprawdź następujące serie wideo:
+> 💁 Jeśli chcesz nauczyć się programować w Pythonie, obejrzyj te dwie serie filmów:
 >
 > * [Python dla początkujących](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Więcej Python dla początkujących](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Więcej materiałów o Pythonie dla początkujących](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Zadania będą korzystać z [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+W zadaniach będziemy używać [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Jeśli używasz Raspberry Pi, możesz uruchomić Pi z pełną wersją desktopową Raspberry Pi OS i programować bezpośrednio na Pi, używając [wersji VS Code dla Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), lub uruchomić Pi jako urządzenie bezgłowe i programować z PC lub Maca, używając VS Code z rozszerzeniem [Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), które pozwala na połączenie z Pi i edytowanie, debugowanie oraz uruchamianie kodu tak, jakbyś programował bezpośrednio na nim.
+Jeśli używasz Raspberry Pi, możesz uruchomić je w pełnej, desktopowej wersji Raspberry Pi OS i programować bezpośrednio na Pi za pomocą [wersji VS Code dla Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), albo uruchomić Pi w trybie bez monitora, klawiatury i myszy, a programować na komputerze PC lub Mac za pomocą VS Code z [rozszerzeniem Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) , które umożliwia połączenie z Pi oraz edytowanie, debugowanie i uruchamianie kodu tak, jakby programowało się bezpośrednio na tym urządzeniu.
 
-Jeśli korzystasz z opcji wirtualnego urządzenia, będziesz programować bezpośrednio na swoim komputerze. Zamiast korzystać z sensorów i aktuatorów, użyjesz narzędzia do symulacji tego sprzętu, które pozwoli Ci definiować wartości sensorów i wyświetlać wyniki aktuatorów na ekranie.
+Jeśli wybierzesz urządzenie wirtualne, będziesz programować bezpośrednio na swoim komputerze. Zamiast uzyskiwać dostęp do czujników i elementów wykonawczych, użyjesz narzędzia symulującego ten sprzęt: będzie ono dostarczać określone przez Ciebie wartości z czujników i wyświetlać na ekranie wyniki działania elementów wykonawczych.
 
 ## Konfiguracja urządzenia
 
-Zanim zaczniesz programować swoje urządzenie IoT, musisz wykonać niewielką konfigurację. Postępuj zgodnie z odpowiednimi instrukcjami w zależności od używanego urządzenia.
-💁 Jeśli jeszcze nie masz urządzenia, zajrzyj do [przewodnika sprzętowego](../../../hardware.md), aby zdecydować, którego urządzenia będziesz używać i jaki dodatkowy sprzęt musisz zakupić. Nie musisz kupować sprzętu, ponieważ wszystkie projekty można uruchomić na wirtualnym sprzęcie.
-Te instrukcje zawierają linki do stron internetowych twórców sprzętu lub narzędzi, których będziesz używać. Ma to na celu zapewnienie, że zawsze korzystasz z najbardziej aktualnych instrukcji dotyczących różnych narzędzi i sprzętu.
+Zanim zaczniesz programować urządzenie IoT, musisz wykonać kilka czynności konfiguracyjnych. Postępuj zgodnie z odpowiednimi instrukcjami poniżej, zależnie od tego, jakiego urządzenia będziesz używać.
 
-Przejdź przez odpowiedni przewodnik, aby skonfigurować swoje urządzenie i ukończyć projekt "Hello World". Będzie to pierwszy krok w tworzeniu nocnej lampki IoT w ciągu 4 lekcji w tej części wprowadzającej.
+> 💁 Jeśli nie masz jeszcze urządzenia, zajrzyj do [przewodnika po sprzęcie](../../../hardware.md) , który pomoże Ci zdecydować, jakiego urządzenia użyć i jaki dodatkowy sprzęt kupić. Nie musisz kupować sprzętu — wszystkie projekty można uruchomić na sprzęcie wirtualnym.
 
-* [Arduino - Wio Terminal](wio-terminal.md)  
-* [Komputer jednopłytkowy - Raspberry Pi](pi.md)  
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device.md)  
+Instrukcje zawierają linki do zewnętrznych stron internetowych twórców używanego sprzętu lub narzędzi. Dzięki temu zawsze będziesz korzystać z aktualnych instrukcji dotyczących różnych narzędzi i urządzeń.
 
-✅ Będziesz używać VS Code zarówno dla Arduino, jak i komputerów jednopłytkowych. Jeśli wcześniej go nie używałeś, przeczytaj więcej na stronie [VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Wykonaj odpowiednie instrukcje konfiguracji urządzenia i ukończ projekt „Hello World”. Będzie to pierwszy krok do stworzenia lampki nocnej IoT w ciągu 4 lekcji tej części kursu wprowadzającego.
+
+* [Arduino — Wio Terminal](wio-terminal.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device.md)
+
+✅ Zarówno z Arduino, jak i z komputerami jednopłytkowymi będziesz używać VS Code. Jeśli jeszcze go nie używałeś, przeczytaj więcej na [stronie VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Zastosowania IoT
 
-IoT obejmuje ogromny zakres zastosowań, w kilku szerokich grupach:
+IoT obejmuje bardzo wiele zastosowań, które można podzielić na kilka szerokich kategorii:
 
-* Konsumenckie IoT  
-* Komercyjne IoT  
-* Przemysłowe IoT  
-* Infrastrukturalne IoT  
+* Konsumenckie IoT
+* Komercyjne IoT
+* Przemysłowe IoT
+* Infrastrukturalne IoT
 
-✅ Zrób małe badanie: Dla każdego z opisanych poniżej obszarów znajdź jeden konkretny przykład, który nie został podany w tekście.
+✅ Przeprowadź krótkie rozeznanie: dla każdego z opisanych poniżej obszarów znajdź jeden konkretny przykład, którego nie ma w tekście.
 
 ### Konsumenckie IoT
 
-Konsumenckie IoT odnosi się do urządzeń IoT, które konsumenci kupują i używają w domu. Niektóre z tych urządzeń są niezwykle przydatne, takie jak inteligentne głośniki, inteligentne systemy grzewcze i robotyczne odkurzacze. Inne budzą wątpliwości co do swojej użyteczności, na przykład krany sterowane głosem, które nie pozwalają ich wyłączyć, gdy sterowanie głosowe nie słyszy cię przez dźwięk płynącej wody.
+Konsumenckie IoT obejmuje urządzenia IoT, które konsumenci kupują i używają w domu. Niektóre z tych urządzeń są niezwykle przydatne, na przykład inteligentne głośniki, inteligentne systemy ogrzewania i roboty odkurzające. Przydatność innych jest wątpliwa, na przykład sterowane głosem krany, których nie da się potem zakręcić, bo polecenia głosowego nie słychać przez szum płynącej wody.
 
-Urządzenia konsumenckie IoT umożliwiają ludziom osiąganie więcej w ich otoczeniu, szczególnie miliardowi osób z niepełnosprawnościami. Robotyczne odkurzacze mogą zapewnić czyste podłogi osobom z problemami z poruszaniem się, które nie mogą samodzielnie odkurzać, piekarniki sterowane głosem pozwalają osobom z ograniczonym wzrokiem lub kontrolą motoryczną nagrzewać piekarniki tylko za pomocą głosu, a monitory zdrowia umożliwiają pacjentom samodzielne monitorowanie przewlekłych schorzeń z bardziej regularnymi i szczegółowymi aktualizacjami ich stanu. Te urządzenia stają się tak powszechne, że nawet małe dzieci używają ich w codziennym życiu, na przykład uczniowie uczący się zdalnie podczas pandemii COVID ustawiają timery na inteligentnych urządzeniach domowych, aby śledzić swoją naukę lub ustawiać alarmy przypominające o nadchodzących zajęciach.
+Urządzenia konsumenckiego IoT pomagają ludziom lepiej funkcjonować w swoim otoczeniu, zwłaszcza miliardowi osób z niepełnosprawnościami. Roboty odkurzające mogą zapewnić czyste podłogi osobom z ograniczoną mobilnością, które nie mogą odkurzać samodzielnie; piekarniki sterowane głosem pozwalają osobom z ograniczonym wzrokiem lub sprawnością ruchową podgrzewać piekarniki za pomocą samego głosu; monitory zdrowia umożliwiają pacjentom samodzielne monitorowanie przewlekłych chorób, zapewniając częstsze i bardziej szczegółowe informacje o ich stanie. Urządzenia te stają się tak powszechne, że używają ich nawet małe dzieci, na przykład uczniowie uczący się zdalnie podczas pandemii COVID-19, którzy ustawiają minutniki w urządzeniach inteligentnego domu, by kontrolować czas nauki, albo alarmy przypominające o nadchodzących lekcjach.
 
-✅ Jakie urządzenia konsumenckie IoT masz przy sobie lub w swoim domu?
+✅ Jakie urządzenia konsumenckiego IoT masz przy sobie lub w domu?
 
 ### Komercyjne IoT
 
-Komercyjne IoT obejmuje wykorzystanie IoT w miejscu pracy. W biurze mogą znajdować się czujniki obecności i detektory ruchu, które zarządzają oświetleniem i ogrzewaniem, aby działały tylko wtedy, gdy są potrzebne, co zmniejsza koszty i emisję dwutlenku węgla. W fabryce urządzenia IoT mogą monitorować zagrożenia bezpieczeństwa, takie jak pracownicy nie noszący kasków ochronnych lub hałas osiągający niebezpieczne poziomy. W handlu detalicznym urządzenia IoT mogą mierzyć temperaturę w chłodniach, ostrzegając właściciela sklepu, jeśli lodówka lub zamrażarka przekroczy wymaganą temperaturę, lub monitorować produkty na półkach, aby skierować pracowników do uzupełnienia sprzedanych towarów. Branża transportowa coraz częściej polega na IoT do monitorowania lokalizacji pojazdów, śledzenia przebiegu na drogach w celu naliczania opłat drogowych, monitorowania godzin pracy kierowców i przestrzegania przerw, lub powiadamiania personelu, gdy pojazd zbliża się do magazynu, aby przygotować się do załadunku lub rozładunku.
+Komercyjne IoT obejmuje wykorzystanie IoT w miejscu pracy. W biurze mogą być używane czujniki obecności i ruchu, które sterują oświetleniem i ogrzewaniem, aby wyłączać światła i ogrzewanie, gdy nie są potrzebne, ograniczając koszty i emisję dwutlenku węgla. W fabryce urządzenia IoT mogą wykrywać zagrożenia dla bezpieczeństwa, takie jak pracownicy bez kasków ochronnych lub hałas przekraczający niebezpieczny poziom. W handlu detalicznym urządzenia IoT mogą mierzyć temperaturę w chłodniach i ostrzegać właściciela sklepu, gdy temperatura w lodówce lub zamrażarce wykracza poza wymagany zakres, albo monitorować towary na półkach, aby wskazywać pracownikom, które produkty trzeba uzupełnić. Branża transportowa coraz częściej polega na IoT do monitorowania lokalizacji pojazdów, rejestrowania przebiegu na potrzeby opłat drogowych, kontrolowania czasu pracy kierowców i przestrzegania przez nich przerw albo powiadamiania personelu o zbliżaniu się pojazdu do bazy, aby przygotować załadunek lub rozładunek.
 
-✅ Jakie urządzenia komercyjne IoT znajdują się w twojej szkole lub miejscu pracy?
+✅ Jakie komercyjne urządzenia IoT znajdują się w Twojej szkole lub miejscu pracy?
 
 ### Przemysłowe IoT (IIoT)
 
-Przemysłowe IoT, czyli IIoT, to wykorzystanie urządzeń IoT do kontrolowania i zarządzania maszynami na dużą skalę. Obejmuje to szeroki zakres zastosowań, od fabryk po cyfrowe rolnictwo.
+Przemysłowe IoT, czyli IIoT, to wykorzystanie urządzeń IoT do sterowania maszynami i zarządzania nimi na dużą skalę. Obejmuje ono szeroki zakres zastosowań — od fabryk po rolnictwo cyfrowe.
 
-Fabryki wykorzystują urządzenia IoT na wiele różnych sposobów. Maszyny mogą być monitorowane za pomocą wielu czujników, które śledzą takie parametry jak temperatura, wibracje i prędkość obrotowa. Dane te mogą być monitorowane, aby zatrzymać maszynę, jeśli wyjdzie poza określone tolerancje - na przykład, gdy zbytnio się nagrzewa i zostaje wyłączona. Dane te mogą być również gromadzone i analizowane w czasie, aby przeprowadzać konserwację predykcyjną, gdzie modele AI analizują dane prowadzące do awarii i wykorzystują je do przewidywania innych awarii, zanim się wydarzą.
+Fabryki wykorzystują urządzenia IoT na wiele sposobów. Maszyny można monitorować za pomocą wielu czujników, które śledzą takie parametry jak temperatura, drgania i prędkość obrotowa. Następnie można analizować te dane i zatrzymać maszynę, gdy jej parametry wykraczają poza określone tolerancje — na przykład gdy pracuje zbyt gorąca i zostaje wyłączona. Dane te można także gromadzić i analizować przez dłuższy czas, aby prowadzić konserwację predykcyjną. Modele AI analizują wtedy dane z okresu poprzedzającego awarię i wykorzystują je do przewidywania kolejnych awarii, zanim do nich dojdzie.
 
-Cyfrowe rolnictwo jest kluczowe, jeśli planeta ma wyżywić rosnącą populację, szczególnie 2 miliardy ludzi w 500 milionach gospodarstw domowych, które utrzymują się z [rolnictwa na własne potrzeby](https://wikipedia.org/wiki/Subsistence_agriculture). Cyfrowe rolnictwo może obejmować zarówno tanie czujniki za kilka dolarów, jak i ogromne komercyjne instalacje. Rolnik może zacząć od monitorowania temperatur i korzystania z [dni stopni wzrostu](https://wikipedia.org/wiki/Growing_degree-day), aby przewidzieć, kiedy plon będzie gotowy do zbioru. Może połączyć monitorowanie wilgotności gleby z automatycznymi systemami nawadniania, aby dostarczyć roślinom tyle wody, ile potrzebują, ale nie więcej, aby zapewnić, że ich uprawy nie wyschną, nie marnując przy tym wody. Rolnicy idą jeszcze dalej, używając dronów, danych satelitarnych i AI do monitorowania wzrostu upraw, chorób i jakości gleby na ogromnych obszarach ziemi uprawnej.
+Rolnictwo cyfrowe ma kluczowe znaczenie dla wyżywienia rosnącej populacji planety, zwłaszcza dwóch miliardów ludzi w 500 milionach gospodarstw domowych, które utrzymują się z [rolnictwa na własne potrzeby](https://wikipedia.org/wiki/Subsistence_agriculture). Rolnictwo cyfrowe może obejmować zarówno pojedyncze czujniki kosztujące kilka dolarów, jak i ogromne instalacje komercyjne. Rolnik może zacząć od monitorowania temperatur i wykorzystywania [stopniodni](https://wikipedia.org/wiki/Growing_degree-day) do przewidywania, kiedy plony będą gotowe do zbioru. Może połączyć monitorowanie wilgotności gleby z automatycznymi systemami nawadniania, aby dostarczać roślinom tyle wody, ile potrzebują — ani mniej, ani więcej — i zapobiegać wysychaniu upraw bez marnowania wody. Rolnicy idą nawet o krok dalej i wykorzystują drony, dane satelitarne oraz AI do monitorowania wzrostu upraw, chorób i jakości gleby na rozległych terenach rolniczych.
 
 ✅ Jakie inne urządzenia IoT mogłyby pomóc rolnikom?
 
-### Infrastrukturalne IoT
+### IoT w infrastrukturze
 
-Infrastrukturalne IoT to monitorowanie i kontrolowanie lokalnej i globalnej infrastruktury, z której ludzie korzystają na co dzień.
+IoT w infrastrukturze polega na monitorowaniu i kontrolowaniu lokalnej oraz globalnej infrastruktury, z której ludzie korzystają na co dzień.
 
-[Smart Cities](https://wikipedia.org/wiki/Smart_city) to obszary miejskie, które wykorzystują urządzenia IoT do zbierania danych o mieście i wykorzystywania ich do poprawy funkcjonowania miasta. Miasta te są zazwyczaj zarządzane we współpracy między lokalnymi władzami, środowiskiem akademickim i lokalnymi firmami, monitorując i zarządzając różnymi aspektami, od transportu po parkowanie i zanieczyszczenie. Na przykład w Kopenhadze w Danii zanieczyszczenie powietrza jest ważne dla lokalnych mieszkańców, więc jest ono mierzone, a dane są wykorzystywane do dostarczania informacji o najczystszych trasach rowerowych i joggingowych.
+[Inteligentne miasta](https://wikipedia.org/wiki/Smart_city) to obszary miejskie, które wykorzystują urządzenia IoT do gromadzenia danych o mieście i poprawiania jego funkcjonowania. W zarządzaniu tymi miastami zwykle współpracują samorządy, środowiska akademickie i lokalne firmy, monitorując i zarządzając różnymi zagadnieniami — od transportu po parkowanie i zanieczyszczenie. Na przykład w Kopenhadze w Danii zanieczyszczenie powietrza jest istotne dla mieszkańców, dlatego jest mierzone, a dane służą do wskazywania tras rowerowych i biegowych o najczystszym powietrzu.
 
-[Inteligentne sieci energetyczne](https://wikipedia.org/wiki/Smart_grid) pozwalają na lepszą analizę zapotrzebowania na energię dzięki zbieraniu danych o zużyciu na poziomie indywidualnych domów. Dane te mogą kierować decyzjami na poziomie kraju, w tym gdzie budować nowe elektrownie, oraz na poziomie osobistym, dostarczając użytkownikom informacji o tym, ile energii zużywają, kiedy ją zużywają, a nawet sugestii, jak obniżyć koszty, na przykład ładując samochody elektryczne w nocy.
+[Inteligentne sieci energetyczne](https://wikipedia.org/wiki/Smart_grid) umożliwiają dokładniejszą analizę zapotrzebowania na energię dzięki gromadzeniu danych o zużyciu na poziomie poszczególnych gospodarstw domowych. Dane te pomagają podejmować decyzje na szczeblu krajowym, na przykład dotyczące lokalizacji nowych elektrowni, a także na poziomie indywidualnym, dostarczając użytkownikom informacji o tym, ile energii zużywają i kiedy, a nawet podpowiedzi, jak obniżyć koszty, na przykład ładując samochody elektryczne w nocy.
 
-✅ Gdybyś mógł dodać urządzenia IoT do pomiaru czegokolwiek w miejscu, w którym mieszkasz, co by to było?
+✅ Gdyby można było dodać urządzenia IoT do pomiaru dowolnej rzeczy w Twojej okolicy, co by to było?
 
-## Przykłady urządzeń IoT, które mogą być wokół ciebie
+## Przykłady urządzeń IoT, które mogą znajdować się wokół Ciebie
 
-Byłbyś zdziwiony, jak wiele urządzeń IoT znajduje się wokół ciebie. Piszę to z domu i mam następujące urządzenia podłączone do Internetu z inteligentnymi funkcjami, takimi jak sterowanie aplikacją, sterowanie głosowe lub możliwość wysyłania danych na mój telefon:
+Zdziwiłbyś się, jak wiele urządzeń IoT znajduje się wokół Ciebie. Piszę to z domu i mam następujące urządzenia połączone z Internetem, wyposażone w inteligentne funkcje, takie jak sterowanie za pomocą aplikacji lub głosu albo możliwość wysyłania danych na mój telefon:
 
-* Wiele inteligentnych głośników  
-* Lodówka, zmywarka, piekarnik i mikrofalówka  
-* Monitor energii dla paneli słonecznych  
-* Inteligentne gniazdka  
-* Wideodomofon i kamery bezpieczeństwa  
-* Inteligentny termostat z wieloma czujnikami w pomieszczeniach  
-* Otwieracz do drzwi garażowych  
-* Systemy rozrywki domowej i telewizory sterowane głosem  
-* Oświetlenie  
-* Trackery fitness i zdrowia  
+* Kilka inteligentnych głośników
+* Lodówka, zmywarka, piekarnik i kuchenka mikrofalowa
+* Monitor zużycia energii z paneli słonecznych
+* Inteligentne gniazdka
+* Wideodomofon i kamery bezpieczeństwa
+* Inteligentny termostat z wieloma inteligentnymi czujnikami pokojowymi
+* Napęd do bramy garażowej
+* Domowe systemy rozrywki i telewizory sterowane głosem
+* Oświetlenie
+* Opaski i urządzenia do monitorowania kondycji i zdrowia
 
-Wszystkie te urządzenia mają czujniki i/lub siłowniki i komunikują się z Internetem. Mogę sprawdzić na telefonie, czy drzwi garażowe są otwarte, i poprosić inteligentny głośnik, aby je zamknął. Mogę nawet ustawić timer, aby jeśli są otwarte w nocy, zamknęły się automatycznie. Gdy dzwoni mój dzwonek do drzwi, mogę zobaczyć na telefonie, kto tam jest, gdziekolwiek jestem na świecie, i rozmawiać z nimi przez głośnik i mikrofon wbudowany w dzwonek. Mogę monitorować poziom glukozy we krwi, tętno i wzorce snu, szukając wzorców w danych, aby poprawić swoje zdrowie. Mogę sterować oświetleniem przez chmurę i siedzieć w ciemności, gdy połączenie z Internetem przestaje działać.
+Wszystkie te typy urządzeń mają czujniki i/lub siłowniki oraz łączą się z Internetem. Mogę sprawdzić w telefonie, czy brama garażowa jest otwarta, i poprosić inteligentny głośnik, żeby ją zamknął. Mogę nawet ustawić minutnik, żeby brama zamknęła się automatycznie, jeśli w nocy nadal będzie otwarta. Gdy dzwoni dzwonek, mogę zobaczyć w telefonie, kto stoi przed drzwiami, niezależnie od tego, gdzie jestem na świecie, i porozmawiać z tą osobą przez głośnik i mikrofon wbudowane w dzwonek. Mogę monitorować poziom glukozy we krwi, tętno i rytm snu, szukając w danych zależności, które pomogą mi poprawić zdrowie. Mogę sterować oświetleniem przez chmurę i siedzieć po ciemku, gdy przestaje działać moje połączenie z Internetem.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Wypisz jak najwięcej urządzeń IoT, które znajdują się w twoim domu, szkole lub miejscu pracy - może być ich więcej, niż myślisz!
+Wymień jak najwięcej urządzeń IoT znajdujących się w Twoim domu, szkole lub miejscu pracy — może ich być więcej, niż myślisz!
 
-## Quiz po wykładzie
+## Test po wykładzie
 
-[Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Test po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Przeczytaj o korzyściach i porażkach projektów konsumenckich IoT. Sprawdź strony z wiadomościami w poszukiwaniu artykułów o przypadkach, gdy coś poszło nie tak, takich jak problemy z prywatnością, problemy sprzętowe lub problemy spowodowane brakiem łączności.
+Dowiedz się więcej o korzyściach i niepowodzeniach projektów konsumenckiego IoT. Poszukaj w serwisach informacyjnych artykułów o przypadkach, w których coś poszło nie tak, na przykład o problemach z prywatnością, sprzętem lub brakiem łączności.
 
 Kilka przykładów:
 
-* Sprawdź konto na Twitterze **[Internet of Sh*t](https://twitter.com/internetofshit)** *(ostrzeżenie o wulgaryzmach)*, aby zobaczyć dobre przykłady porażek w konsumenckim IoT.  
-* [c|net - Mój Apple Watch uratował mi życie: 5 osób dzieli się swoimi historiami](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)  
-* [c|net - Technik ADT przyznaje się do winy za szpiegowanie klientów przez lata](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(ostrzeżenie o treściach dotyczących niekonsensualnego podglądania)*  
+* Sprawdź konto na Twitterze **[Internet of Sh*t](https://twitter.com/internetofshit)** *(ostrzeżenie: wulgaryzmy)* — znajdziesz tam dobre przykłady nieudanych projektów konsumenckiego IoT.
+* [c|net — Mój Apple Watch uratował mi życie: 5 osób opowiada swoje historie](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net — Technik ADT przyznaje się do podglądania przez lata obrazu z kamer klientów](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(ostrzeżenie: podglądanie bez zgody)*
 
 ## Zadanie
 
-[Zbadaj projekt IoT](assignment.md)  
+[Zbadaj projekt IoT](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

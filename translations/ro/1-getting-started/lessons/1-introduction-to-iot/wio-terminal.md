@@ -1,89 +1,89 @@
-# Wio Terminal
+# Terminalul Wio
 
-[Wio Terminal de la Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) este un microcontroller compatibil cu Arduino, care include WiFi, câțiva senzori și actuatori, precum și porturi pentru a adăuga mai mulți senzori și actuatori, utilizând un ecosistem hardware numit [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Terminalul [Wio Terminal de la Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) este un microcontroler compatibil cu Arduino, cu WiFi și câțiva senzori și actuatoare integrate, precum și porturi pentru a adăuga mai mulți senzori și actuatoare, folosind un ecosistem hardware numit [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Un Wio Terminal de la Seeed Studios](../../../../../translated_images/ro/wio-terminal.b8299ee16587db9a.webp)
+![Un terminal Wio de la Seeed Studios](../../../../../translated_images/ro/wio-terminal.b8299ee16587db9a.webp)
 
 ## Configurare
 
-Pentru a utiliza Wio Terminal, va trebui să instalați câteva programe gratuite pe computerul dvs. De asemenea, va trebui să actualizați firmware-ul Wio Terminal înainte de a-l conecta la WiFi.
+Pentru a folosi Wio Terminal, va trebui să instalezi un software gratuit pe computer. De asemenea, va trebui să actualizezi firmware-ul Wio Terminal înainte să îl poți conecta la WiFi.
 
 ### Sarcină - configurare
 
-Instalați software-ul necesar și actualizați firmware-ul.
+Instalează software-ul necesar și actualizează firmware-ul.
 
-1. Instalați Visual Studio Code (VS Code). Acesta este editorul pe care îl veți folosi pentru a scrie codul dispozitivului în C/C++. Consultați [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) pentru instrucțiuni despre instalarea VS Code.
+1. Instalează Visual Studio Code (VS Code). Acesta este editorul pe care îl vei folosi pentru a scrie codul dispozitivului în C/C++. Consultă documentația [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) pentru instrucțiuni privind instalarea VS Code.
 
-    > 💁 Un alt IDE popular pentru dezvoltarea Arduino este [Arduino IDE](https://www.arduino.cc/en/software). Dacă sunteți deja familiarizat cu acest instrument, îl puteți folosi în loc de VS Code și PlatformIO, dar lecțiile vor oferi instrucțiuni bazate pe utilizarea VS Code.
+    > 💁 Un alt IDE popular pentru dezvoltarea Arduino este [Arduino IDE](https://www.arduino.cc/en/software). Dacă ești deja familiarizat cu acest instrument, îl poți folosi în locul VS Code și PlatformIO, dar lecțiile vor oferi instrucțiuni bazate pe utilizarea VS Code.
 
-1. Instalați extensia PlatformIO pentru VS Code. Aceasta este o extensie pentru VS Code care permite programarea microcontrollerelor în C/C++. Consultați [documentația extensiei PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) pentru instrucțiuni despre instalarea acestei extensii în VS Code. Această extensie depinde de extensia Microsoft C/C++ pentru a lucra cu codul C și C++, iar extensia C/C++ este instalată automat odată cu PlatformIO.
+1. Instalează extensia PlatformIO pentru VS Code. Este o extensie pentru VS Code care permite programarea microcontrolerelor în C/C++. Consultă documentația extensiei [documentația extensiei PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) pentru instrucțiuni privind instalarea acestei extensii în VS Code. Pentru a funcționa cu cod C și C++, această extensie depinde de extensia Microsoft C/C++, iar extensia C/C++ se instalează automat când instalezi PlatformIO.
 
-1. Conectați Wio Terminal la computerul dvs. Wio Terminal are un port USB-C în partea de jos, care trebuie conectat la un port USB de pe computerul dvs. Wio Terminal vine cu un cablu USB-C la USB-A, dar dacă computerul dvs. are doar porturi USB-C, veți avea nevoie fie de un cablu USB-C, fie de un adaptor USB-A la USB-C.
+1. Conectează Wio Terminal la computer. Wio Terminal are un port USB-C în partea de jos, care trebuie conectat la un port USB al computerului. Wio Terminal este livrat cu un cablu USB-C la USB-A, dar dacă computerul are doar porturi USB-C, vei avea nevoie fie de un cablu USB-C, fie de un adaptor USB-A la USB-C.
 
-1. Urmați instrucțiunile din [documentația Wiki WiFi Overview pentru Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) pentru a configura Wio Terminal și a actualiza firmware-ul.
+1. Urmează instrucțiunile din documentația [documentația WiFi Overview din Wiki-ul Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) pentru a configura Wio Terminal și a actualiza firmware-ul.
 
-## Hello world
+## Salut, lume
 
-Este tradițional ca atunci când începeți să lucrați cu un nou limbaj de programare sau tehnologie să creați o aplicație 'Hello World' - o aplicație mică care afișează textul `"Hello World"` pentru a demonstra că toate instrumentele sunt configurate corect.
+În mod tradițional, atunci când începi să folosești un limbaj de programare sau o tehnologie nouă, creezi o aplicație „Salut, lume” - o aplicație mică ce afișează ceva precum textul `"Hello World"` pentru a arăta că toate instrumentele sunt configurate corect.
 
-Aplicația Hello World pentru Wio Terminal va asigura că aveți Visual Studio Code instalat corect cu PlatformIO și configurat pentru dezvoltarea microcontrollerelor.
+Aplicația Salut, lume pentru Wio Terminal va asigura că Visual Studio Code este instalat corect, cu PlatformIO, și configurat pentru dezvoltarea de microcontrolere.
 
-### Crearea unui proiect PlatformIO
+### Creează un proiect PlatformIO
 
-Primul pas este să creați un nou proiect folosind PlatformIO configurat pentru Wio Terminal.
+Primul pas este să creezi un proiect nou folosind PlatformIO, configurat pentru Wio Terminal.
 
-#### Sarcină - crearea unui proiect PlatformIO
+#### Sarcină - creează un proiect PlatformIO
 
-Creați proiectul PlatformIO.
+Creează proiectul PlatformIO.
 
-1. Conectați Wio Terminal la computerul dvs.
+1. Conectează Wio Terminal la computer
 
-1. Lansați VS Code.
+1. Lansează VS Code
 
-1. Iconița PlatformIO va fi pe bara de meniu laterală:
+1. Pictograma PlatformIO va apărea în bara de meniu laterală:
 
     ![Opțiunea de meniu PlatformIO](../../../../../translated_images/ro/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Selectați această opțiune de meniu, apoi selectați *PIO Home -> Open*.
+    Selectează acest element de meniu, apoi selectează *Pagina principală PIO -> Deschide*
 
     ![Opțiunea de deschidere PlatformIO](../../../../../translated_images/ro/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Din ecranul de bun venit, selectați butonul **+ New Project**.
+1. În ecranul de bun venit, selectează butonul **+ Proiect nou** butonul
 
     ![Butonul pentru proiect nou](../../../../../translated_images/ro/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Configurați proiectul în *Project Wizard*:
+1. Configurează proiectul în *Expertul de proiect*:
 
-    1. Denumiți proiectul `nightlight`.
+    1. Dă un nume proiectului `nightlight`
 
-    1. Din meniul derulant *Board*, tastați `WIO` pentru a filtra plăcile și selectați *Seeeduino Wio Terminal*.
+    1. Din lista derulantă *Placă* introdu `WIO` pentru a filtra plăcile și selectează *Seeeduino Wio Terminal*
 
-    1. Lăsați *Framework* ca *Arduino*.
+    1. Lasă *Framework* ca *Arduino*
 
-    1. Fie lăsați bifată caseta *Use default location*, fie debifați-o și selectați o locație pentru proiectul dvs.
+    1. Fie lasă bifată caseta de selectare *Folosește locația implicită* fie debifeaz-o și selectează o locație pentru proiect
 
-    1. Selectați butonul **Finish**.
+    1. Selectează butonul **Terminare** butonul
 
-    ![Asistentul de configurare completat](../../../../../translated_images/ro/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![Expertul de proiect completat](../../../../../translated_images/ro/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO va descărca componentele necesare pentru a compila codul pentru Wio Terminal și va crea proiectul dvs. Acest proces poate dura câteva minute.
+    PlatformIO va descărca componentele necesare pentru a compila codul pentru Wio Terminal și va crea proiectul. Acest lucru poate dura câteva minute.
 
-### Investigarea proiectului PlatformIO
+### Explorează proiectul PlatformIO
 
-Explorer-ul din VS Code va afișa o serie de fișiere și foldere create de asistentul PlatformIO.
+Exploratorul VS Code va afișa mai multe fișiere și dosare create de expertul PlatformIO.
 
-#### Foldere
+#### Dosare
 
-* `.pio` - acest folder conține date temporare necesare PlatformIO, cum ar fi biblioteci sau cod compilat. Este recreat automat dacă este șters și nu trebuie să-l adăugați la controlul sursei dacă partajați proiectul pe site-uri precum GitHub.
-* `.vscode` - acest folder conține configurația utilizată de PlatformIO și VS Code. Este recreat automat dacă este șters și nu trebuie să-l adăugați la controlul sursei dacă partajați proiectul pe site-uri precum GitHub.
-* `include` - acest folder este pentru fișierele header externe necesare atunci când adăugați biblioteci suplimentare în codul dvs. Nu veți folosi acest folder în aceste lecții.
-* `lib` - acest folder este pentru bibliotecile externe pe care doriți să le apelați din codul dvs. Nu veți folosi acest folder în aceste lecții.
-* `src` - acest folder conține codul sursă principal pentru aplicația dvs. Inițial, va conține un singur fișier - `main.cpp`.
-* `test` - acest folder este locul unde ați pune orice teste unitare pentru codul dvs.
+* `.pio` - acest dosar conține date temporare necesare pentru PlatformIO, precum biblioteci sau cod compilat. Este recreat automat dacă este șters și nu trebuie adăugat la sistemul de control al codului sursă dacă partajezi proiectul pe site-uri precum GitHub.
+* `.vscode` - acest dosar conține configurația utilizată de PlatformIO și VS Code. Este recreat automat dacă este șters și nu trebuie adăugat la sistemul de control al codului sursă dacă partajezi proiectul pe site-uri precum GitHub.
+* `include` - acest dosar este destinat fișierelor antet externe necesare atunci când adaugi biblioteci suplimentare la cod. Nu vei folosi acest dosar în niciuna dintre aceste lecții.
+* `lib` - acest dosar este destinat bibliotecilor externe pe care vrei să le apelezi din cod. Nu vei folosi acest dosar în niciuna dintre aceste lecții.
+* `src` - acest dosar conține codul sursă principal al aplicației. Inițial, va conține un singur fișier - `main.cpp`.
+* `test` - acest dosar este locul în care ai pune testele unitare pentru cod
 
 #### Fișiere
 
-* `main.cpp` - acest fișier din folderul `src` conține punctul de intrare pentru aplicația dvs. Deschideți acest fișier, și va conține următorul cod:
+* `main.cpp` - acest fișier din dosarul `src` conține punctul de intrare al aplicației. Deschide acest fișier; va conține următorul cod:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ Explorer-ul din VS Code va afișa o serie de fișiere și foldere create de asis
     }
     ```
 
-    Când dispozitivul pornește, cadrul Arduino va rula funcția `setup` o dată, apoi va rula funcția `loop` în mod repetat până când dispozitivul este oprit.
+    La pornirea dispozitivului, framework-ul Arduino va rula funcția `setup` o singură dată, apoi va rula funcția `loop` în mod repetat, până când dispozitivul este oprit.
 
-* `.gitignore` - acest fișier listează fișierele și directoarele care trebuie ignorate atunci când adăugați codul la controlul sursei git, cum ar fi încărcarea într-un depozit pe GitHub.
+* `.gitignore` - acest fișier enumeră fișierele și directoarele care trebuie ignorate când adaugi codul în sistemul de control al codului sursă git, de exemplu la încărcarea într-un depozit pe GitHub.
 
-* `platformio.ini` - acest fișier conține configurația pentru dispozitivul și aplicația dvs. Deschideți acest fișier, și va conține următorul cod:
+* `platformio.ini` - acest fișier conține configurația dispozitivului și a aplicației. Deschide acest fișier; va conține următorul cod:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ Explorer-ul din VS Code va afișa o serie de fișiere și foldere create de asis
     framework = arduino
     ```
 
-    Secțiunea `[env:seeed_wio_terminal]` are configurația pentru Wio Terminal. Puteți avea mai multe secțiuni `env` astfel încât codul dvs. să poată fi compilat pentru mai multe plăci.
+    Secțiunea `[env:seeed_wio_terminal]` conține configurația pentru Wio Terminal. Poți avea mai multe secțiuni `env` pentru ca codul să poată fi compilat pentru mai multe plăci.
 
-    Celelalte valori corespund configurației din asistentul de proiect:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` definește hardware-ul pe care îl folosește Wio Terminal (un microcontroller bazat pe ATSAMD51).
-  * `board = seeed_wio_terminal` definește tipul de placă microcontroller (Wio Terminal).
-  * `framework = arduino` definește că acest proiect folosește cadrul Arduino.
+  * `platform = atmelsam` definește hardware-ul folosit de Wio Terminal (un microcontroler bazat pe ATSAMD51)
+  * `board = seeed_wio_terminal` definește tipul plăcii cu microcontroler (Wio Terminal)
+  * `framework = arduino` definește faptul că acest proiect folosește framework-ul Arduino.
 
-### Scrierea aplicației Hello World
+### Scrie aplicația Salut, lume
 
-Acum sunteți gata să scrieți aplicația Hello World.
+Acum ești gata să scrii aplicația Salut, lume.
 
-#### Sarcină - scrierea aplicației Hello World
+#### Sarcină - scrie aplicația Salut, lume
 
-Scrieți aplicația Hello World.
+Scrie aplicația Salut, lume.
 
-1. Deschideți fișierul `main.cpp` în VS Code.
+1. Deschide fișierul `main.cpp` în VS Code
 
-1. Modificați codul astfel încât să corespundă următorului:
+1. Modifică codul astfel încât să corespundă următorului exemplu:
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Scrieți aplicația Hello World.
     }
     ```
 
-    Funcția `setup` inițializează o conexiune la portul serial - în acest caz, portul USB utilizat pentru a conecta Wio Terminal la computerul dvs. Parametrul `9600` este [baud rate](https://wikipedia.org/wiki/Symbol_rate) (cunoscut și ca rată de simboluri), sau viteza cu care datele vor fi trimise prin portul serial în biți pe secundă. Această setare înseamnă 9.600 biți (0 și 1) de date trimise pe secundă. Apoi așteaptă ca portul serial să fie gata.
+    Funcția `setup` inițializează o conexiune la portul serial - în acest caz, portul USB folosit pentru a conecta Wio Terminal la computer. Parametrul `9600` este [rata de baud](https://wikipedia.org/wiki/Symbol_rate) (cunoscută și ca rata de simboluri), sau viteza cu care datele vor fi trimise prin portul serial, în biți pe secundă. Această setare înseamnă 9.600 de biți (0 și 1) de date trimiși în fiecare secundă. Apoi așteaptă ca portul serial să fie gata.
 
-    Funcția `loop` trimite linia `Hello World!` la portul serial, astfel încât caracterele `Hello World!` împreună cu un caracter de linie nouă. Apoi doarme timp de 5.000 de milisecunde sau 5 secunde. După ce `loop` se termină, este rulat din nou, și din nou, și așa mai departe, cât timp microcontrollerul este alimentat.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Puneți Wio Terminal în modul de încărcare. Va trebui să faceți acest lucru de fiecare dată când încărcați cod nou pe dispozitiv:
+1. Pune Wio Terminal în modul de încărcare. Va trebui să faci acest lucru de fiecare dată când încarci cod nou pe dispozitiv:
 
-    1. Trageți de două ori rapid comutatorul de alimentare în jos - acesta va reveni automat la poziția pornit de fiecare dată.
+    1. Trage în jos de două ori, rapid, comutatorul de alimentare - acesta va reveni de fiecare dată în poziția pornit.
 
-    1. Verificați LED-ul albastru de stare din partea dreaptă a portului USB. Ar trebui să pulseze.
+    1. Verifică LED-ul albastru de stare din dreapta portului USB. Ar trebui să pulseze.
     
-    [![Un videoclip care arată cum să puneți Wio Terminal în modul de încărcare](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Un videoclip care arată cum se pune Wio Terminal în modul de încărcare](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    Faceți clic pe imaginea de mai sus pentru un videoclip care arată cum să faceți acest lucru.
+    Fă clic pe imaginea de mai sus pentru un videoclip care arată cum se procedează.
 
-1. Compilați și încărcați codul pe Wio Terminal.
+1. Compilează și încarcă codul pe Wio Terminal
 
-    1. Deschideți paleta de comenzi din VS Code.
+    1. Deschide paleta de comenzi VS Code
 
-    1. Tastați `PlatformIO Upload` pentru a căuta opțiunea de încărcare și selectați *PlatformIO: Upload*.
+    1. Tastează `PlatformIO Upload` pentru a căuta opțiunea de încărcare și selectează *PlatformIO: Încarcă*
 
-        ![Opțiunea de încărcare PlatformIO în paleta de comenzi](../../../../../translated_images/ro/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![Opțiunea de încărcare PlatformIO din paleta de comenzi](../../../../../translated_images/ro/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO va compila automat codul dacă este necesar înainte de a-l încărca.
+        PlatformIO va compila automat codul, dacă este necesar, înainte de a-l încărca.
 
-    1. Codul va fi compilat și încărcat pe Wio Terminal.
+    1. Codul va fi compilat și încărcat pe Wio Terminal
 
-        > 💁 Dacă utilizați macOS, va apărea o notificare despre *DISK NOT EJECTED PROPERLY*. Acest lucru se întâmplă deoarece Wio Terminal este montat ca un drive ca parte a procesului de flash și este deconectat când codul compilat este scris pe dispozitiv. Puteți ignora această notificare.
+        > 💁 Dacă folosești macOS, va apărea o notificare despre *DISK NOT EJECTED PROPERLY* . Acest lucru se întâmplă deoarece Wio Terminal este montat ca unitate în timpul procesului de programare și este deconectat când codul compilat este scris pe dispozitiv. Poți ignora această notificare.
 
-    ⚠️ Dacă primiți erori despre portul de încărcare indisponibil, asigurați-vă mai întâi că aveți Wio Terminal conectat la computerul dvs., pornit folosind comutatorul din partea stângă a ecranului și setat în modul de încărcare. Lumina verde de jos ar trebui să fie aprinsă, iar lumina albastră ar trebui să pulseze. Dacă încă primiți eroarea, trageți comutatorul de pornire/oprit de două ori rapid din nou pentru a forța Wio Terminal în modul de încărcare și încercați din nou încărcarea.
+    ⚠️ Dacă primești erori care indică faptul că portul de încărcare nu este disponibil, asigură-te mai întâi că Wio Terminal este conectat la computer, pornit cu ajutorul comutatorului din partea stângă a ecranului și setat în modul de încărcare. Lumina verde din partea de jos ar trebui să fie aprinsă, iar lumina albastră ar trebui să pulseze. Dacă eroarea persistă, trage din nou comutatorul pornit/oprit în jos de două ori, rapid, pentru a forța Wio Terminal să intre în modul de încărcare, apoi încearcă din nou să încarci codul.
 
-PlatformIO are un Serial Monitor care poate monitoriza datele trimise prin cablul USB de la Wio Terminal. Acest lucru vă permite să monitorizați datele trimise de comanda `Serial.println("Hello World");`.
+PlatformIO are un Monitor serial care poate monitoriza datele trimise prin cablul USB de la Wio Terminal. Acesta îți permite să monitorizezi datele trimise de comanda `Serial.println("Hello World");` .
 
-1. Deschideți paleta de comenzi din VS Code.
+1. Deschide paleta de comenzi VS Code
 
-1. Tastați `PlatformIO Serial` pentru a căuta opțiunea Serial Monitor și selectați *PlatformIO: Serial Monitor*.
+1. Tastează `PlatformIO Serial` pentru a căuta opțiunea Monitor serial și selectează *PlatformIO: Monitor serial*
 
-    ![Opțiunea PlatformIO Serial Monitor în paleta de comenzi](../../../../../translated_images/ro/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![Opțiunea Monitor serial PlatformIO din paleta de comenzi](../../../../../translated_images/ro/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Se va deschide un nou terminal, iar datele trimise prin portul serial vor fi transmise în acest terminal:
+    Se va deschide un terminal nou, iar datele trimise prin portul serial vor fi transmise în acest terminal:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO are un Serial Monitor care poate monitoriza datele trimise prin cablu
     Hello World
     ```
 
-    `Hello World` va fi afișat în monitorul serial la fiecare 5 secunde.
+    `Hello World` va afișa date în monitorul serial la fiecare 5 secunde.
 
-> 💁 Puteți găsi acest cod în folderul [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 Poți găsi acest cod în dosarul [cod/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 Programul dvs. 'Hello World' a fost un succes!
+😀 Programul tău „Salut, lume” a fost un succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

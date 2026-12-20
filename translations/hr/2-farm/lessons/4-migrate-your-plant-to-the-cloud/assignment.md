@@ -2,23 +2,25 @@
 
 ## Upute
 
-Oblaci, poput Azurea od Microsofta, nude više od samog najma računalnih resursa. Glavne vrste ponuda u oblaku uključuju:
+Usluge u oblaku, kao što je Microsoftov Azure, nude više od samih računalnih resursa za najam. Glavne vrste usluga u oblaku uključuju:
 
 * Infrastruktura kao usluga (IaaS)
 * Platforma kao usluga (PaaS)
-* Serverless
+* Računalstvo bez poslužitelja
 * Softver kao usluga (SaaS)
 
-Saznajte više o ovim različitim vrstama ponuda i objasnite što su i kako se razlikuju. Objasnite koje su ponude relevantne za IoT programere.
+Saznajte više o ovim različitim vrstama usluga te objasnite što su i po čemu se razlikuju. Objasnite koje su usluge relevantne za razvojne programere za IoT.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Objasnite različite ponude u oblaku | Jasno su objašnjene sve 4 vrste ponuda | Objašnjene su 3 vrste ponuda | Objašnjene su samo 1 ili 2 vrste ponuda |
-| Objasnite koja je ponuda relevantna za IoT | Pruženo je objašnjenje koje ponude su relevantne za IoT programere i zašto | Pruženo je objašnjenje koje ponude su relevantne za IoT programere, ali bez objašnjenja zašto | Nije pruženo objašnjenje koje ponude su relevantne za IoT programere |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšati |
+| -------- | --------- | -------- | ----------------- |
+| Objasniti različite usluge u oblaku | Jasno su objašnjene sve 4 vrste usluga | Uspješno su objašnjene 3 vrste usluga | Uspješno je objašnjena samo 1 ili 2 vrste usluga |
+| Objasniti koje su usluge relevantne za IoT | Objašnjeno je koje su usluge relevantne za razvojne programere za IoT i zašto | Objašnjeno je koje su usluge relevantne za razvojne programere za IoT, ali ne i zašto | Nije bilo moguće objasniti koje su usluge relevantne za razvojne programere za IoT |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,33 @@
 # Vodič za rješavanje problema
 
-Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curriculumom za početnike. Problemi su organizirani po kategorijama radi lakše navigacije.
+Ovaj vam vodič pomaže riješiti uobičajene probleme pri radu s nastavnim programom IoT for Beginners. Problemi su organizirani po kategorijama radi lakšeg snalaženja.
 
 ## Sadržaj
 
-- [Problemi s instalacijom](../..)
-  - [Instalacija Pythona](../..)
-  - [VS Code i dodaci](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Grove biblioteke](../..)
-- [Problemi s hardverom](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtualni uređaj (CounterFit)](../..)
-- [Problemi s povezivošću](../..)
-  - [WiFi veza](../..)
-  - [Cloud servisi](../..)
-  - [MQTT](../..)
-- [Problemi sa senzorima i aktuatorima](../..)
-  - [Grove senzori](../..)
-  - [Kamera](../..)
-  - [Mikrofon i zvučnik](../..)
-- [Problemi s razvojnom okolinom](../..)
-  - [VS Code](../..)
-  - [Python virtualna okruženja](../..)
-  - [Ovisnosti](../..)
-- [Problemi s performansama](../..)
-- [Česte poruke o greškama](../..)
-- [Dobivanje pomoći](../..)
+- [Problemi s instalacijom](#installation-issues)
+  - [Instalacija Pythona](#python-installation)
+  - [VS Code i proširenja](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Grove biblioteke](#grove-libraries)
+- [Problemi s hardverom](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtualni uređaj (CounterFit)](#virtual-device-counterfit)
+- [Problemi s povezivanjem](#connectivity-issues)
+  - [Wi-Fi veza](#wifi-connection)
+  - [Usluge u oblaku](#cloud-services)
+  - [MQTT](#mqtt)
+- [Problemi sa senzorima i aktuatorima](#sensor-and-actuator-issues)
+  - [Grove senzori](#grove-sensors)
+  - [Kamera](#camera)
+  - [Mikrofon i zvučnik](#microphone-and-speaker)
+- [Problemi s razvojnim okruženjem](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Python virtualna okruženja](#python-virtual-environments)
+  - [Ovisnosti](#dependencies)
+- [Problemi s performansama](#performance-issues)
+- [Uobičajene poruke o pogreškama](#common-error-messages)
+- [Zatražite pomoć](#getting-help)
 
 ---
 
@@ -36,80 +36,80 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 ### Instalacija Pythona
 
 #### Problem: Verzija Pythona je prestara
-**Greška:** `Potrebna je verzija Python 3.6 ili novija`
+**Pogreška:** `Python 3.6 or higher is required`
 
 **Rješenje:**
-1. Preuzmite najnoviji Python 3 s [python.org](https://www.python.org/downloads/)
-2. Tijekom instalacije na Windowsu označite "Add Python to PATH"
+1. Preuzmite najnoviju verziju Pythona 3 s [python.org](https://www.python.org/downloads/)
+2. Tijekom instalacije u sustavu Windows označite „Add Python to PATH”
 3. Provjerite instalaciju:
    ```bash
    python3 --version
    ```
 
-#### Problem: Više verzija Pythona uzrokuje konflikte
-**Simptomi:** Pokreće se pogrešna verzija Pythona, paketi se instaliraju na krivu lokaciju
+#### Problem: Više verzija Pythona uzrokuje sukobe
+**Simptomi:** Pokreće se pogrešna verzija Pythona, paketi se instaliraju na pogrešno mjesto
 
 **Rješenje:**
-- **Windows:** Koristite `py -3` umjesto `python` za eksplicitno pokretanje Python 3
-- **macOS/Linux:** Koristite `python3` umjesto `python`
-- Uvijek kreirajte i koristite virtualna okruženja za projekte
+- **Windows:** Upotrijebite `py -3` umjesto `python` kako biste izričito pozvali Python 3
+- **macOS/Linux:** Upotrijebite `python3` umjesto `python`
+- Za projekte uvijek stvarajte i koristite virtualna okruženja
 
 #### Problem: Naredba pip nije pronađena
-**Greška:** `'pip' nije prepoznata kao interna ili vanjska naredba`
+**Pogreška:** `'pip' is not recognized as an internal or external command`
 
 **Rješenje:**
-1. Pokušajte s `pip3` umjesto `pip`
-2. Ili koristite `python -m pip` ili `python3 -m pip`
-3. Provjerite je li Python dodan u PATH (ponovno instalirajte i uključite opciju)
+1. Pokušajte upotrijebiti `pip3` umjesto `pip`
+2. Ili upotrijebite `python -m pip` ili `python3 -m pip`
+3. Provjerite je li Python dodan u PATH (ponovno instalirajte Python i označite tu mogućnost)
 
-### VS Code i dodaci
+### VS Code i proširenja
 
-#### Problem: Pylance dodatak ne radi
-**Simptomi:** Nema Python IntelliSense, dovršetka koda ili provjere tipova
+#### Problem: Proširenje Pylance ne radi
+**Simptomi:** Nema Python IntelliSensea, dovršavanja koda ni provjere tipova
 
 **Rješenje:**
-1. Otvorite Command Palette u VS Code (`Ctrl+Shift+P` ili `Cmd+Shift+P`)
-2. Pokrenite "Python: Select Interpreter"
-3. Odaberite ispravan Python interpreter (virtualno okruženje ako koristite)
-4. Ponovno učitajte VS Code prozor
+1. Otvorite paletu naredbi u VS Codeu (`Ctrl+Shift+P` ili `Cmd+Shift+P`)
+2. Pokrenite „Python: Select Interpreter”
+3. Odaberite odgovarajući interpreter za Python (virtualno okruženje ako ga koristite)
+4. Ponovno učitajte prozor VS Codea
 
 #### Problem: VS Code ne prepoznaje virtualno okruženje
-**Simptomi:** Odabrani je krivi Python interpreter
+**Simptomi:** Odabran je pogrešan interpreter za Python
 
 **Rješenje:**
 1. Provjerite jeste li aktivirali virtualno okruženje u terminalu
-2. Otvorite Command Palette i pokrenite "Python: Select Interpreter"
-3. Odaberite interpreter iz `.venv` mape
-4. Provjerite statusnu traku (dolje lijevo) gdje treba pisati ispravna verzija Pythona
+2. Otvorite paletu naredbi i pokrenite „Python: Select Interpreter”
+3. Odaberite interpreter iz mape `.venv` mapa
+4. Provjerite traku stanja (dolje lijevo) prikazuje li ispravnu verziju Pythona
 
 ### PlatformIO (Wio Terminal)
 
-#### Problem: Instalacija PlatformIO ne uspijeva
-**Greška:** Razne greške tijekom instalacije PlatformIO
+#### Problem: Instalacija PlatformIOa ne uspijeva
+**Pogreška:** Razne pogreške tijekom instalacije PlatformIOa
 
 **Rješenje:**
 1. Provjerite je li VS Code ažuriran
-2. Prvo instalirajte C/C++ dodatak
-3. Ponovno pokrenite VS Code nakon instalacije PlatformIO
-4. Provjerite internet vezu (PlatformIO preuzima velike datoteke)
+2. Najprije instalirajte proširenje C/C++
+3. Nakon instalacije PlatformIOa ponovno pokrenite VS Code
+4. Provjerite internetsku vezu (PlatformIO preuzima velike datoteke)
 
-#### Problem: PlatformIO ne prepoznaje ploču
-**Simptomi:** Ne može se poslati kod na Wio Terminal
-
-**Rješenje:**
-1. Isprobajte drugi USB kabel (neki su samo za punjenje)
-2. Provjerite Device Manager (Windows) ili `ls /dev/tty*` (macOS/Linux)
-3. Instalirajte ili ažurirajte USB drivere
-4. Isprobajte drugi USB port
-5. Brzo dvaput pomaknite prekidač za napajanje na Wio Terminalu da uđete u bootloader mod
-
-#### Problem: Greške u kompilaciji na PlatformIO
-**Greška:** `fatal error: Arduino.h: No such file or directory`
+#### Problem: PlatformIO ne prepoznaje pločicu
+**Simptomi:** Nije moguće učitati kod na Wio Terminal
 
 **Rješenje:**
-1. Obrišite `.pio` mapu u projektu
-2. Pokrenite "PlatformIO: Rebuild" iz Command Palette
-3. Provjerite je li `platformio.ini` s ispravnom konfiguracijom ploče:
+1. Pokušajte upotrijebiti drugi USB kabel (neki kabeli služe samo za punjenje)
+2. Provjerite Upravitelj uređaja (Windows) ili `ls /dev/tty*` (macOS/Linux)
+3. Instalirajte ili ažurirajte USB upravljačke programe
+4. Pokušajte s drugim USB priključkom
+5. Brzo dvaput pomaknite prekidač napajanja na Wio Terminalu kako biste ušli u način rada bootloadera
+
+#### Problem: Pogreške pri prevođenju u PlatformIOu
+**Pogreška:** `fatal error: Arduino.h: No such file or directory`
+
+**Rješenje:**
+1. Izbrišite mapu `.pio` u svojem projektu
+2. Pokrenite „PlatformIO: Rebuild” iz palete naredbi
+3. Provjerite ima li datoteka `platformio.ini` ispravnu konfiguraciju pločice:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
@@ -119,8 +119,8 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 
 ### Grove biblioteke
 
-#### Problem: Neuspješan import Grove biblioteke na Raspberry Pi
-**Greška:** `ModuleNotFoundError: No module named 'grove'`
+#### Problem: Uvoz Grove biblioteke ne uspijeva na Raspberry Piju
+**Pogreška:** `ModuleNotFoundError: No module named 'grove'`
 
 **Rješenje:**
 1. Ponovno instalirajte Grove biblioteke:
@@ -130,18 +130,18 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
    cd grove.py
    sudo pip3 install .
    ```
-2. Ako koristite virtualno okruženje, možda trebate instalirati globalno ili kopirati biblioteke
+2. Ako koristite virtualno okruženje, možda ćete biblioteke morati instalirati globalno ili ih kopirati
 3. Provjerite je li I2C omogućen: `sudo raspi-config nonint do_i2c 0`
 
 #### Problem: Grove senzor nije prepoznat
-**Greška:** `IOError: [Errno 121] Remote I/O error`
+**Pogreška:** `IOError: [Errno 121] Remote I/O error`
 
 **Rješenje:**
-1. Provjerite fizičke veze (provjerite je li Grove kabel potpuno umetnut)
-2. Provjerite je li senzor povezan na ispravan port (analogni, digitalni, I2C, UART)
-3. Pokrenite `i2cdetect -y 1` da vidite pojavljuje li se uređaj na I2C busu
-4. Isprobajte drugi Grove kabel
-5. Provjerite je li Grove Base Hat pravilno postavljen na GPIO pinove Raspberry Pi
+1. Provjerite fizičke spojeve (provjerite je li Grove kabel do kraja utaknut)
+2. Provjerite je li senzor spojen na odgovarajući priključak (analogni, digitalni, I2C, UART)
+3. Pokrenite `i2cdetect -y 1` kako biste provjerili pojavljuje li se uređaj na sabirnici I2C
+4. Pokušajte s drugim Grove kabelom
+5. Provjerite je li Grove Base Hat pravilno postavljen na GPIO pinove Raspberry Pija
 
 ---
 
@@ -149,40 +149,40 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 
 ### Raspberry Pi
 
-#### Problem: Raspberry Pi se ne pali
-**Simptomi:** Nema prikaza, nema aktivnosti LED-a ili ekran je u duginim bojama
+#### Problem: Raspberry Pi se ne pokreće
+**Simptomi:** Nema prikaza ni aktivnosti LED-a ili se prikazuje zaslon duginih boja
 
 **Rješenje:**
-1. **Provjerite napajanje:** Koristite službeni 5V 3A USB-C napajanje za Pi 4
+1. **Provjerite napajanje:** Za Pi 4 upotrijebite službeno USB-C napajanje od 5 V i 3 A
 2. **Problemi sa SD karticom:** 
-   - Formatirajte SD karticu i ponovno instalirajte Raspberry Pi OS
-   - Isprobajte drugu SD karticu (koristite preporučene marke)
+   - Ponovno formatirajte SD karticu i ponovno instalirajte Raspberry Pi OS
+   - Pokušajte s drugom SD karticom (koristite preporučene marke)
    - Provjerite je li SD kartica pravilno umetnuta
-3. **Provjerite HDMI vezu:** Isprobajte oba HDMI porta na Pi 4, koristite port bliže napajanju
+3. **Provjerite HDMI vezu:** Pokušajte s oba HDMI priključka na Pi 4; koristite HDMI priključak najbliži napajanju
 
-#### Problem: Ne može se spojiti na Raspberry Pi putem SSH-a
-**Simptomi:** Veza odbijena ili je isteklo vrijeme
+#### Problem: Nije moguće povezati se s Raspberry Pijem putem SSH-a
+**Simptomi:** Veza je odbijena ili je isteklo vrijeme čekanja
 
 **Rješenje:**
 1. Omogućite SSH:
-   - Prilikom pisanja OS na SD karticu uz Raspberry Pi Imager, konfigurirajte SSH u naprednim opcijama
-   - Ili kreirajte praznu datoteku nazvanu `ssh` (bez ekstenzije) u boot particiji
-2. Pronađite IP adresu Pi-ja:
-   - Provjerite spojene uređaje na vašem routeru
-   - Koristite `ping raspberrypi.local` (ako mDNS radi)
-   - Koristite alate za skeniranje mreže kao `nmap` ili Angry IP Scanner
+   - Prilikom zapisivanja slike na SD karticu pomoću Raspberry Pi Imagera konfigurirajte SSH u naprednim postavkama
+   - Ili izradite praznu datoteku naziva `ssh` (bez nastavka) na particiji za pokretanje
+2. Pronađite IP adresu Pi uređaja:
+   - Provjerite povezane uređaje na usmjerivaču
+   - Upotrijebite `ping raspberrypi.local` (ako mDNS radi)
+   - Upotrijebite alate za skeniranje mreže kao što je `nmap` ili Angry IP Scanner
 3. Provjerite mrežu:
-   - Provjerite da je Pi na istoj mreži kao računalo
-   - Pokušajte kabelsku vezu umjesto WiFi-ja
-4. Provjerite korisničko ime/lozinku (zadano: korisnik `pi`, lozinka `raspberry`)
+   - Provjerite je li Pi na istoj mreži kao i vaše računalo
+   - Umjesto Wi-Fi veze pokušajte s Ethernet vezom
+4. Provjerite korisničko ime/lozinku (zadano: korisničko ime `pi`, lozinka `raspberry`)
 
 #### Problem: Grove Base Hat nije prepoznat
-**Simptomi:** Senzori ne rade, I2C greške
+**Simptomi:** Senzori ne rade, pojavljuju se pogreške I2C
 
 **Rješenje:**
 1. Provjerite je li Base Hat pravilno postavljen na sve GPIO pinove
-2. Provjerite ima li savijenih pinova na Pi-ju ili Base Hatu
-3. Omogućite I2C sučelje:
+2. Provjerite jesu li pinovi na Pi uređaju ili Base Hatu savijeni
+3. Omogućite sučelje I2C:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
@@ -190,22 +190,22 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 4. Provjerite radi li I2C: `i2cdetect -y 1`
 
 #### Problem: Raspberry Pi radi sporo
-**Simptomi:** Sučelje zaostaje, spora reakcija
+**Simptomi:** Sučelje je tromo, odziv je spor
 
 **Rješenje:**
-1. Provjerite brzinu SD kartice (koristite Class 10 ili bolju, ili SSD preko USB-a)
-2. Oslobodite prostor na disku: `df -h` za provjeru, izbrišite nepotrebne datoteke
-3. Smanjite memoriju za GPU u `raspi-config` ako ne koristite intenzivno kameru/prikaz
+1. Provjerite brzinu SD kartice (koristite karticu klase 10 ili bolju, ili SSD putem USB-a)
+2. Oslobodite prostor na disku: `df -h` kako biste provjerili; izbrišite nepotrebne datoteke
+3. Smanjite memoriju GPU-a u `raspi-config` ako ne koristite kameru/intenzivno koristite zaslon
 4. Zatvorite nepotrebne aplikacije
-5. Razmislite o nadogradnji na Pi 4 s većom količinom RAM-a ako koristite Pi 3 ili stariji
+5. Ako koristite Pi 3 ili stariji model, razmislite o nadogradnji na Pi 4 s više RAM-a
 
 ### Wio Terminal
 
-#### Problem: Ekran Wio Terminala ostaje prazan
+#### Problem: Zaslon Wio Terminala ostaje prazan
 **Simptomi:** Nema prikaza nakon učitavanja koda
 
 **Rješenje:**
-1. Provjerite pokreće li kod inicijalizaciju zaslona (TFT_eSPI knjižnica)
+1. Provjerite inicijalizira li kod zaslon (TFT_eSPI biblioteka)
 2. Ažurirajte firmver Wio Terminala s [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
 3. Dodajte kod za inicijalizaciju zaslona:
    ```cpp
@@ -214,44 +214,44 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Pokušajte učitati primjer iz PlatformIO za testiranje hardvera
+4. Pokušajte učitati primjer skice iz PlatformIOa kako biste testirali hardver
 
-#### Problem: WiFi ne radi na Wio Terminalu
-**Simptomi:** Ne može se spojiti na WiFi, mrežne greške
-
-**Rješenje:**
-1. **Ažurirajte WiFi firmver:** Slijedite [Wio Terminal WiFi firmver vodič](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Provjerite WiFi pristupne podatke:** Provjerite jesu li SSID i lozinka ispravni
-3. **WiFi frekvencija:** Wio Terminal podržava samo 2.4GHz WiFi (ne 5GHz)
-4. **Jačina signala:** Približite se routeru
-5. **Postavke routera:** Neki enterprise/WPA-Enterprise mreže možda neće raditi
-
-#### Problem: Wio Terminal nije prepoznat na računalu
-**Simptomi:** USB uređaj nije detektiran
+#### Problem: Wi-Fi ne radi na Wio Terminalu
+**Simptomi:** Nije moguće povezati se s Wi-Fi mrežom, mrežne pogreške
 
 **Rješenje:**
-1. **Isprobajte drugi USB kabel:** Koristite kabel za podatke, ne samo za punjenje
-2. **Uđite u bootloader mod:** Brzo dvaput pomaknite prekidač za napajanje prema dolje
-   - Plava LED treba pulsirati, uređaj se prikazuje kao "Arduino" u Device Manageru
-3. **Instalirajte drivere (Windows):**
+1. **Ažurirajte Wi-Fi firmver:** Slijedite upute u vodiču za ažuriranje Wi-Fi firmvera za [Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **Provjerite vjerodajnice za Wi-Fi:** Provjerite jesu li SSID i lozinka točni
+3. **Wi-Fi frekvencijski pojas:** Wio Terminal podržava samo Wi-Fi od 2,4 GHz (ne 5 GHz)
+4. **Jačina signala:** Približite se usmjerivaču
+5. **Postavke usmjerivača:** Neke poslovne/mreže WPA-Enterprise možda neće raditi
+
+#### Problem: Računalo ne prepoznaje Wio Terminal
+**Simptomi:** USB uređaj nije prepoznat
+
+**Rješenje:**
+1. **Pokušajte s drugim USB kabelom:** Upotrijebite podatkovni kabel, a ne kabel namijenjen samo punjenju
+2. **Uđite u način rada bootloadera:** Brzo dvaput pomaknite prekidač napajanja prema dolje
+   - Plava LED lampica trebala bi pulsirati, a uređaj bi se u Upravitelju uređaja trebao pojaviti kao „Arduino”
+3. **Instalirajte upravljačke programe (Windows):**
    - Preuzmite i instalirajte [Seeed USB driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Isprobajte drugi USB port:** Izbjegavajte USB hubove, koristite direktnu vezu
-5. **Ažurirajte USB drivere sustava**
+4. **Pokušajte s drugim USB priključkom:** Izbjegavajte USB čvorišta, spojite uređaj izravno
+5. **Ažurirajte USB upravljačke programe sustava**
 
 #### Problem: Senzori ne rade na Wio Terminalu
-**Simptomi:** Grove senzori ne evidentiraju podatke
+**Simptomi:** Grove senzori ne očitavaju podatke
 
 **Rješenje:**
-1. Provjerite veze Grove kabela
-2. Provjerite koristite li ispravan Grove port (lijevi ili desni)
-3. Uključite odgovarajuće knjižnice za senzor
+1. Provjerite spojeve Grove kabela
+2. Provjerite koristite li odgovarajući Grove priključak (lijevi ili desni)
+3. Uključite odgovarajuće biblioteke za senzor
 4. Provjerite zahtjeve senzora za napajanje
-5. Testirajte senzor s primjerom iz knjižnice
+5. Testirajte senzor pomoću primjera koda iz biblioteke
 
 ### Virtualni uređaj (CounterFit)
 
-#### Problem: CounterFit aplikacija se ne pokreće
-**Greška:** Razne Python greške pri pokretanju CounterFit
+#### Problem: Aplikacija CounterFit se ne pokreće
+**Pogreška:** Razne Python pogreške pri pokretanju aplikacije CounterFit
 
 **Rješenje:**
 1. Provjerite je li virtualno okruženje aktivirano
@@ -259,113 +259,114 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
    ```bash
    pip install CounterFit
    ```
-3. Provjerite nije li port 5000 već zauzet:
+3. Provjerite nije li priključak 5000 već zauzet:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Ubijte proces koji koristi port 5000 ili koristite drugi port:
+4. Zaustavite proces koji koristi priključak 5000 ili upotrijebite drugi priključak:
    ```bash
    counterfit --port 5001
    ```
 
-#### Problem: Ne može se spojiti na CounterFit iz koda
-**Greška:** Veza odbijena ili isteklo vrijeme
+#### Problem: Nije moguće povezati se s CounterFitom iz koda
+**Pogreška:** Veza je odbijena ili je isteklo vrijeme čekanja
 
 **Rješenje:**
-1. Provjerite radi li CounterFit: otvorite preglednik na `http://127.0.0.1:5000`
-2. Provjerite URL veze u kodu da odgovara adresi CounterFit-a
-3. Provjerite da firewall ne blokira vezu
-4. Pokušajte ponovno pokrenuti CounterFit aplikaciju i vaš kod
+1. Provjerite radi li CounterFit: otvorite u pregledniku `http://127.0.0.1:5000`
+2. Provjerite podudara li se URL veze u kodu s adresom CounterFita
+3. Provjerite ne blokira li vatrozid vezu
+4. Pokušajte ponovno pokrenuti aplikaciju CounterFit i svoj kod
 
-#### Problem: Senzori se ne pojavljuju u CounterFitu
-**Simptomi:** Kreirani senzori se ne prikazuju u korisničkom sučelju
+#### Problem: Senzori se ne prikazuju u CounterFitu
+**Simptomi:** Stvoreni senzori ne prikazuju se u sučelju CounterFita
 
 **Rješenje:**
-1. Kreirajte senzore u korisničkom sučelju CounterFit prije pokretanja koda
+1. Stvorite senzore u sučelju CounterFita prije pokretanja koda
 2. Osvježite stranicu preglednika
-3. Provjerite odgovara li tip senzora onome što kod očekuje
-4. Očistite cache preglednika
+3. Provjerite podudara li se vrsta senzora s onom koju kod očekuje
+4. Očistite predmemoriju preglednika
 
 ---
 
-## Problemi s povezivošću
+## Problemi s povezivanjem
 
-### WiFi veza
+### Wi-Fi veza
 
-#### Problem: Uređaj se ne može spojiti na WiFi
-**Simptomi:** Vremensko ograničenje veze, neuspjela autentikacija
+#### Problem: Uređaj se ne može povezati s Wi-Fi mrežom
+**Simptomi:** Isteklo je vrijeme čekanja na vezu, provjera autentičnosti nije uspjela
 
 **Rješenje:**
-1. **Provjerite SSID i lozinku:** Provjerite jesu li pristupni podaci ispravni
-2. **WiFi frekvencija:** Većina IoT uređaja podržava samo 2.4GHz (ne 5GHz)
-3. **Postavke routera:**
-   - Onemogućite AP izolaciju ako je uključena
-   - Koristite WPA2-PSK zaštitu (izbjegavajte WPA3, WEP ili otvorene mreže)
+1. **Provjerite SSID i lozinku:** Provjerite jesu li vjerodajnice točne
+2. **Wi-Fi frekvencijski pojas:** Većina IoT uređaja podržava samo 2,4 GHz (ne 5 GHz)
+3. **Postavke usmjerivača:**
+   - Onemogućite izolaciju pristupne točke ako je uključena
+   - Koristite sigurnost WPA2-PSK (izbjegavajte WPA3, WEP ili otvorene mreže)
    - Provjerite je li DHCP omogućen
-4. **Skrivene mreže:** Ako je SSID skriven, možda ćete ga morati eksplicitno konfigurirati
-5. **Jačina signala:** Približite uređaj routeru
-6. **Interferencija:** Drugi uređaji, mikrovalne pećnice ili zidovi mogu smetati
+4. **Skrivene mreže:** Ako je SSID skriven, možda ćete ga morati izričito konfigurirati
+5. **Jačina signala:** Približite uređaj usmjerivaču
+6. **Smetnje:** Drugi uređaji, mikrovalne pećnice ili zidovi mogu uzrokovati smetnje
 
-#### Problem: WiFi veza često pada
-**Simptomi:** Prekinuta i uspostavljena veza
+#### Problem: Wi-Fi veza često se prekida
+**Simptomi:** Povremeni prekidi veze
 
 **Rješenje:**
-1. Provjerite stabilnost routera, razmislite o ponovnom pokretanju
+1. Provjerite stabilnost usmjerivača i razmislite o ponovnom pokretanju
 2. Ažurirajte firmver uređaja
-3. Koristite statičku IP adresu umjesto DHCP-a
-4. Smanjite udaljenost do routera ili dodajte WiFi extender
-5. Provjerite je li smetnja od drugih uređaja
-6. Provjerite je li napajanje dovoljno (posebno za Raspberry Pi)
+3. Umjesto DHCP-a koristite statičku IP adresu
+4. Smanjite udaljenost od usmjerivača ili dodajte Wi-Fi pojačivač signala
+5. Provjerite ometaju li vezu drugi uređaji
+6. Provjerite je li napajanje dovoljno snažno (osobito za Raspberry Pi)
 
-### Cloud servisi
+### Usluge u oblaku
 
-#### Problem: Ne može se spojiti na Azure IoT Hub
-**Greška:** Neuspjela autentikacija, veza odbijena
+#### Problem: Nije moguće povezati se s Azure IoT Hubom
+**Pogreška:** Provjera autentičnosti nije uspjela, veza je odbijena
 
 **Rješenje:**
-1. **Provjerite pristupne podatke:**
-   - Provjerite je li connection string ispravan
-   - Provjerite da nema dodatnih razmaka ili prijeloma linije u connection stringu
+1. **Provjerite vjerodajnice:**
+   - Provjerite je li niz veze točan
+   - Provjerite da u nizu veze nema dodatnih razmaka ni prijeloma redaka
 2. **Provjerite registraciju uređaja:** Uređaj mora biti registriran u IoT Hubu
-3. **Firewall/proxy:** Osigurajte dopuštenje izlaznog MQTT (port 8883) ili HTTPS (port 443)
-4. **Regija IoT Huba:** Provjerite je li IoT Hub aktivan i nije u drugoj regiji koja uzrokuje latenciju
-5. **Ograničenja kvota:** Provjerite niste li premašili limite besplatnog nivoa
+3. **Vatrozid/proxy:** Provjerite jesu li odlazne MQTT veze (priključak 8883) ili HTTPS veze (priključak 443) dopuštene
+4. **Regija IoT Huba:** Provjerite radi li IoT Hub i nije li u drugoj regiji koja uzrokuje kašnjenje
+5. **Ograničenja kvote:** Provjerite jesu li prekoračena ograničenja besplatne tarife
 6. **Testirajte vezu:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
 #### Problem: Azure Functions se ne pokreću
-**Simptomi:** Poruke se šalju, ali funkcija se ne izvršava
+**Simptomi:** Poruke su poslane, ali funkcija se ne izvršava
 
 **Rješenje:**
 1. Provjerite radi li Function App (nije zaustavljen)
-2. Provjerite connection string u postavkama Function App-a
-3. Provjerite zapise funkcije u Azure Portalu
-4. Osigurajte ispravnu konfiguraciju endpointa kompatibilnog s Event Hubom
-5. Provjerite format poruke odgovara očekivanjima funkcije
-6. Provjerite plan usluge Function App-a (potrošnja vs. dedikirano)
+2. Provjerite niz veze u postavkama aplikacije Function App
+3. Provjerite zapisnike funkcije na portalu Azure
+4. Provjerite je li krajnja točka kompatibilna s Event Hubom pravilno konfigurirana
+5. Provjerite odgovara li format poruke očekivanjima funkcije
+6. Provjerite plan usluge Function Appa (potrošni ili namjenski)
 
 ### MQTT
+
 #### Problem: MQTT veza ne uspijeva
-**Greška:** Veza odbijena, autentikacija nije uspjela
+**Pogreška:** Veza je odbijena, provjera autentičnosti nije uspjela
 
 **Rješenje:**
-1. **Adresa brokera:** Provjerite je li URL/IP brokera točan
-2. **Port:** Provjerite broj porta (1883 za nešifrirano, 8883 za TLS)
-3. **Autentikacija:** Provjerite korisničko ime/lozinku ako je potrebno
-4. **TLS/SSL:** Osigurajte da su certifikati važeći i pouzdani
-5. **Vatrozid:** Provjerite da port nije blokiran
-6. **Testirajte s MQTT klijentom:** Koristite MQTT Explorer ili mosquitto_pub/sub za testiranje
+1. **Adresa posrednika:** Provjerite URL posrednika/IP adresa je točna
+2. **Priključak:** Provjerite broj priključka (1883 za nešifriranu vezu, 8883 za TLS)
+3. **Provjera autentičnosti:** Provjerite korisničko ime/lozinku ako je potrebna
+4. **TLS/SSL:** Provjerite jesu li certifikati valjani i pouzdani
+5. **Vatrozid:** Provjerite da priključak nije blokiran
+6. **Testirajte MQTT klijentom:** Upotrijebite MQTT Explorer ili mosquitto_pub/sub za testiranje
 
 #### Problem: MQTT poruke se ne primaju
 **Simptomi:** Poruke su objavljene, ali ih pretplatnici ne primaju
 
 **Rješenje:**
 1. **Nazivi tema:** Provjerite podudara li se tema pretplatnika točno s temom izdavača
-2. **Razina QoS:** Pokušajte s QoS 1 ili 2 umjesto 0
-3. **Wildcard znakovi:** Provjerite koriste li se wildcards ispravno (`+` za jednu razinu, `#` za višerazinsku)
-4. **Zadržane poruke:** Izdavač može postaviti zastavicu retenzije za zadržavanje zadnje poruke
-5. **Vrijeme veze:** Osigurajte da se pretplatnik spoji prije nego što su poruke objavljene
+2. **Razina QoS-a:** Pokušajte s QoS-om 1 ili 2 umjesto 0
+3. **Zamjenski znakovi:** Provjerite upotrebljavaju li se zamjenski znakovi tema ispravno (`+` za jednu razinu, `#` za više razina)
+4. **Zadržane poruke:** Izdavač može postaviti zastavicu retain kako bi se zadržala zadnja poruka
+5. **Vrijeme povezivanja:** Provjerite je li se pretplatnik povezao prije objavljivanja poruka
 
 ---
 
@@ -377,51 +378,51 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 **Simptomi:** Očitavanja su 0, -1 ili besmislene vrijednosti
 
 **Rješenje:**
-1. **Provjerite veze:** Osigurajte da je senzor pravilno spojen
-2. **Ispravan port:** Provjerite je li senzor na ispravnom tipu porta:
-   - Analogni senzori → Analogni portovi (A0, A2, A4)
-   - Digitalni senzori → Digitalni portovi (D5, D16, D18, itd.)
-   - I2C senzori → I2C portovi
-3. **Kalibracija:** Neki senzori trebaju kalibraciju (vlažnost tla, svjetlo)
-4. **Isključivanje/uključivanje:** Isključite i ponovno priključite senzor
-5. **Datasheet senzora:** Provjerite specifikacije i zahtjeve senzora
+1. **Provjerite spojeve:** Provjerite je li senzor pravilno spojen
+2. **Odgovarajući priključak:** Provjerite je li senzor u odgovarajućoj vrsti priključka:
+   - Analogni senzori → analogni priključci (A0, A2, A4)
+   - Digitalni senzori → digitalni priključci (D5, D16, D18 itd.)
+   - I2C senzori → I2C priključci
+3. **Kalibracija:** Neke senzore treba kalibrirati (vlažnost tla, svjetlost)
+4. **Isključivanje i ponovno uključivanje napajanja:** Odspojite i ponovno spojite senzor
+5. **Podatkovna tablica senzora:** Provjerite specifikacije i zahtjeve senzora
 
-#### Problem: Kapacitivni senzor vlage tla uvijek čita vlažno
-**Simptomi:** Senzor mjeri visoku vlažnost čak i kad je suho
+#### Problem: Kapacitivni senzor vlažnosti tla stalno očitava mokro tlo
+**Simptomi:** Senzor očitava visoku vlažnost čak i kad je tlo suho
 
 **Rješenje:**
-1. **Potrebna kalibracija:** Senzori tla zahtijevaju kalibraciju:
-   - Očitati vrijednost na zraku (suha referenca)
-   - Očitati vrijednost u vodi (vlažna referenca)
-   - Mapirati očitanja između tih vrijednosti
-2. **Provjerite zaštitni sloj senzora:** Vlažni senzori mogu se oštetiti ako je zaštita oštećena
-3. **Postavljanje:** Osigurajte da je senzor u potpunosti umetnut u tlo
+1. **Potrebna je kalibracija:** Senzore tla potrebno je kalibrirati:
+   - Očitajte vrijednost na zraku (suha referentna vrijednost)
+   - Očitajte vrijednost u vodi (mokra referentna vrijednost)
+   - Mapirajte očitanja između tih vrijednosti
+2. **Provjerite premaz senzora:** Senzori vlažnosti mogu se oštetiti ako je premaz oštećen
+3. **Položaj:** Provjerite je li senzor u cijelosti umetnut u tlo
 
-#### Problem: Netočna očitanja senzora temperature/vlage
+#### Problem: Netočna očitanja/senzora temperature i vlažnosti
 **Simptomi:** DHT11/DHT22 prikazuje pogrešnu temperaturu ili vlažnost
 
 **Rješenje:**
-1. **Postavljanje senzora:** Izbjegavajte direktno sunčevo svjetlo, izvore topline ili protok zraka
-2. **Vrijeme zagrijavanja:** Dajte senzoru 2 sekunde nakon uključivanja prije očitanja
-3. **Učestalost očitanja:** DHT senzori trebaju vrijeme između očitanja (barem 2 sekunde)
-4. **Provjerite kondenzaciju:** Može utjecati na očitanja
+1. **Položaj senzora:** Izbjegavajte izravnu sunčevu svjetlost, izvore topline i strujanje zraka
+2. **Vrijeme zagrijavanja:** Pričekajte 2 sekunde nakon uključivanja napajanja senzora prije očitavanja
+3. **Učestalost očitavanja:** Senzorima DHT potrebno je vrijeme između očitavanja (najmanje 2 sekunde)
+4. **Provjerite ima li kondenzacije:** Može utjecati na očitanja
 5. **Kvaliteta senzora:** DHT11 je manje precizan od DHT22
 
 ### Kamera
 
-#### Problem: Kamera nije prepoznata na Raspberry Pi-ju
-**Greška:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
+#### Problem: Kamera nije prepoznata na Raspberry Piju
+**Pogreška:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
 **Rješenje:**
-1. **Omogućite kameru:**
+1. **Omogućite sučelje kamere:**
    ```bash
    sudo raspi-config
    ```
    Idite na Interface Options → Camera → Enable
-2. **Provjerite vrpcu:** Provjerite je li kabel kamere pravilno umetnut
-   - Plava strana okrenuta prema USB portovima na Pi Zero
-   - Plava strana okrenuta od USB portova na Pi 4
-3. **Ažurirajte firmware:**
+2. **Provjerite trakasti kabel:** Provjerite je li kabel kamere pravilno umetnut
+   - Plava strana okrenuta je prema USB priključcima na Pi Zero
+   - Plava strana okrenuta je od USB priključaka na Pi 4
+3. **Ažurirajte firmver:**
    ```bash
    sudo apt update
    sudo apt full-upgrade
@@ -432,127 +433,127 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
    raspistill -o test.jpg
    ```
 
-#### Problem: Slike s kamere su loše kvalitete
+#### Problem: Slike s kamere loše su kvalitete
 **Simptomi:** Mutne, tamne ili isprane slike
 
 **Rješenje:**
-1. **Fokus:** Uklonite zaštitnu foliju s leće, podesite fokus ako je moguće
-2. **Osvjetljenje:** Osigurajte dovoljno svjetla
-3. **Postavke kamere:** Podesite ekspoziciju, ISO, balans bijele u kodu
-4. **Stabilnost:** Držite kameru mirno, koristite stalak ako je potrebno
-5. **Rezolucija:** Nemojte prekoračiti maksimalnu rezoluciju kamere
+1. **Fokus:** Uklonite zaštitnu foliju s leće i prilagodite fokus ako je podesiv
+2. **Osvjetljenje:** Provjerite je li osvjetljenje dovoljno
+3. **Postavke kamere:** U kodu prilagodite ekspoziciju, ISO i ravnotežu bijele boje
+4. **Stabilnost:** Držite kameru mirno; po potrebi upotrijebite stativ
+5. **Razlučivost:** Nemojte premašiti najveću razlučivost kamere
 
 ### Mikrofon i zvučnik
 
-#### Problem: Nema audio ulaza/izlaza
-**Simptomi:** Mikrofon ne snima, zvučnik ne reproducira
+#### Problem: Nema audio ulaza/ni izlaza
+**Simptomi:** Mikrofon ne snima, zvučnik ne reproducira zvuk
 
 **Rješenje:**
-1. **Provjerite veze:** Provjerite jesu li audio uređaji ispravno spojeni
+1. **Provjerite spojeve:** Provjerite jesu li audiouređaji pravilno spojeni
 2. **Testirajte hardver:**
    - Zvučnik: `speaker-test -t wav -c 2`
-   - Mikrofon: `arecord -l` za popis, `arecord test.wav` za snimanje
-3. **Postavke glasnoće:** Provjerite i podesite glasnoću:
+   - Mikrofon: `arecord -l` za prikaz popisa, `arecord test.wav` za snimanje
+3. **Postavke glasnoće:** Provjerite i prilagodite glasnoću:
    ```bash
    alsamixer
    ```
-4. **Izaberite audio uređaj:** Odredite ispravan audio uređaj u kodu
-5. **Problemi s upravljačkim programima:** Ažurirajte ALSA ili ponovo instalirajte audio drivere
+4. **Odaberite audiouređaj:** U kodu navedite točan audiouređaj
+5. **Problemi s upravljačkim programima:** Ažurirajte ALSA-u ili ponovno instalirajte audioupravljačke programe
 
-#### Problem: ReSpeaker hat ne radi
-**Simptomi:** Audio uređaj nije prepoznat
+#### Problem: ReSpeaker HAT ne radi
+**Simptomi:** Audiouređaj nije prepoznat
 
 **Rješenje:**
-1. **Instalirajte drivere:**
+1. **Instalirajte upravljačke programe:**
    ```bash
    git clone https://github.com/HinTak/seeed-voicecard
    cd seeed-voicecard
    sudo ./install.sh
    sudo reboot
    ```
-2. **Provjerite instalaciju:** `arecord -l` bi trebao prikazati ReSpeaker
-3. **Ažurirajte firmware:** Neke verzije Pi OS trebaju ažuriranje drivera
-4. **Provjerite spajanje:** Osigurajte da je hat pravilno spojena na GPIO pinove
+2. **Provjerite instalaciju:** `arecord -l` trebao bi prikazati ReSpeaker
+3. **Ažurirajte firmver:** Neke verzije Pi OS-a zahtijevaju ažuriranja upravljačkih programa
+4. **Provjerite je li pravilno postavljen:** Provjerite je li HAT pravilno spojen na GPIO priključke
 
 ---
 
-## Problemi razvojnog okruženja
+## Problemi s razvojnim okruženjem
 
 ### VS Code
 
-#### Problem: Terminal automatski ne aktivira virtualno okruženje
+#### Problem: Terminal ne aktivira automatski virtualno okruženje
 **Simptomi:** Terminal se otvara, ali venv nije aktiviran
 
 **Rješenje:**
-1. **Postavite Python interpreter:** Command Palette → "Python: Select Interpreter" → Odaberite venv
+1. **Postavite interpreter za Python:** Command Palette → „Python: Select Interpreter” → Odaberite venv
 2. **Ponovno pokrenite VS Code** nakon odabira interpretera
-3. **Provjerite postavke:** U `settings.json` dodajte:
+3. **Provjerite postavke:** U `settings.json`dodajte:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### Problem: Kod se ne izvršava na uređaju
-**Simptomi:** Kod se pokreće, ali nema učinka na uređaju
+#### Problem: Kod se ne pokreće na uređaju
+**Simptomi:** Kod se pokreće, ali na uređaju se ništa ne događa
 
 **Rješenje:**
 1. **Provjerite je li kod spremljen** (provjerite točku na kartici datoteke)
-2. **Provjerite koji Python se koristi:** `which python` ili `where python`
-3. **Za Wio Terminal:** Provjerite da je kod učitan preko PlatformIO-a (kliknite tipku za učitavanje)
-4. **Za Raspberry Pi:** SSH na Pi i pokrenite kod tamo
-5. **Provjerite izlazni prozor** za greške
+2. **Provjerite koja se verzija Pythona pokreće:** `which python` ili `where python`
+3. **Za Wio Terminal:** Provjerite je li kod prenesen putem PlatformIO-a (kliknite gumb za prijenos)
+4. **Za Raspberry Pi:** Povežite se s Pi-jem putem SSH-a i ondje pokrenite kod
+5. **Provjerite izlazni prozor** ima li pogrešaka
 
 #### Problem: IntelliSense ne prikazuje funkcije biblioteke
 **Simptomi:** Nema automatskog dovršavanja za uvezene module
 
 **Rješenje:**
-1. Provjerite je li biblioteka instalirana u trenutno aktivnom okruženju
-2. Ponovno učitajte VS Code prozor
-3. Provjerite da je Python interpreter ispravan
-4. Instalirajte tipove ako su dostupni: `pip install types-<naziv-biblioteke>`
+1. Provjerite je li biblioteka instalirana u trenutačnom okruženju
+2. Ponovno učitajte prozor VS Codea
+3. Provjerite je li odabran točan interpreter za Python
+4. Instalirajte datoteke sa stubovima tipova ako su dostupne: `pip install types-<library-name>`
 
-### Python virtualna okruženja
+### Virtualna okruženja za Python
 
-#### Problem: Ne može kreirati virtualno okruženje
-**Greška:** `The virtual environment was not created successfully`
+#### Problem: Nije moguće stvoriti virtualno okruženje
+**Pogreška:** `The virtual environment was not created successfully`
 
 **Rješenje:**
 1. **Instalirajte modul venv:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Trebao bi biti uključen s Pythonom
+   - macOS: trebao bi biti uključen uz Python
    - Windows: Ponovno instalirajte Python sa svim komponentama
-2. **Provjerite instalaciju Pythona:** Provjerite da je Python pravilno instaliran
-3. **Koristite puni put:** Pokušajte `python3 -m venv .venv` s eksplicitnim pozivom python3
+2. **Provjerite instalaciju Pythona:** Provjerite je li Python pravilno instaliran
+3. **Upotrijebite punu putanju:** Pokušajte s `python3 -m venv .venv` uz izričit poziv python3
 
-#### Problem: Paketi se instaliraju na krivo mjesto
-**Simptomi:** Greška pri uvozu nakon instalacije paketa
+#### Problem: Paketi su instalirani na pogrešno mjesto
+**Simptomi:** Pogreška pri uvozu nakon instalacije paketa
 
 **Rješenje:**
-1. **Provjerite je li venv aktivan:** Prompt naredbenog retka treba prikazivati `(.venv)`
-2. **Provjerite lokaciju pip-a:** `which pip` treba pokazivati na `.venv/bin/pip`
-3. **Ponovno instalirajte u venv:** Aktivirajte venv pa `pip install <package>`
-4. **Ne koristite sudo s pip** u virtualnom okruženju
+1. **Provjerite je li venv aktiviran:** U naredbenom retku trebao bi se prikazivati `(.venv)`
+2. **Provjerite lokaciju pip-a:** `which pip` trebao bi upućivati na `.venv/bin/pip`
+3. **Ponovno instalirajte u venv:** Aktivirajte venv, a zatim `pip install <package>`
+4. **Nemojte upotrebljavati sudo s pip-om** u virtualnom okruženju
 
 #### Problem: Virtualno okruženje nije prenosivo
 **Simptomi:** Venv ne radi nakon premještanja ili na drugom računalu
 
 **Rješenje:**
-1. **Nemojte premještati venv:** Izbrišite i ponovo napravite na novoj lokaciji
-2. **Koristite requirements.txt:**
+1. **Nemojte premještati venv-ove:** Izbrišite i ponovno izradite na novoj lokaciji
+2. **Upotrijebite requirements.txt:**
    ```bash
    pip freeze > requirements.txt
    pip install -r requirements.txt
    ```
-3. **Ponovo kreirajte venv:**
+3. **Ponovno izradite venv:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # ili activate.bat na Windowsu
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
 ### Ovisnosti
 
 #### Problem: Instalacija paketa ne uspijeva
-**Greška:** Razne pip greške tijekom instalacije
+**Pogreška:** Razne pogreške pip-a tijekom instalacije
 
 **Rješenje:**
 1. **Ažurirajte pip:**
@@ -564,65 +565,65 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
    - macOS: `xcode-select --install`
    - Windows: Instalirajte Visual Studio Build Tools
 3. **Provjerite internetsku vezu**
-4. **Koristite drugi package index:** `pip install --index-url https://pypi.org/simple/ <package>`
-5. **Instalirajte specifičnu verziju:** `pip install <package>==<version>`
+4. **Pokušajte s drugim indeksom paketa:** `pip install --index-url https://pypi.org/simple/ <package>`
+5. **Instalirajte određenu verziju:** `pip install <package>==<version>`
 
-#### Problem: Sukobi ovisnosti
-**Greška:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
+#### Problem: Sukobi među ovisnostima
+**Pogreška:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
 **Rješenje:**
-1. **Koristite novo virtualno okruženje** za svaki projekt
+1. **Upotrijebite novo virtualno okruženje** za svaki projekt
 2. **Ažurirajte pakete:** `pip install --upgrade <package>`
-3. **Provjerite zahtjeve:** Koristite `pip check` za pronalaženje sukoba
-4. **Instalirajte kompatibilne verzije:** Navedite raspon verzija u requirements.txt
+3. **Provjerite zahtjeve:** Upotrijebite `pip check` za pronalaženje sukoba
+4. **Instalirajte kompatibilne verzije:** Navedite raspone verzija u datoteci requirements.txt
 
 ---
 
-## Problemi s izvedbom
+## Problemi s performansama
 
-### Problem: Kod radi sporo
-**Simptomi:** Kašnjenja, timeouti, neodzivno ponašanje
+### Problem: Kod se sporo izvršava
+**Simptomi:** Kašnjenja, vremenska ograničenja, nereagiranje
 
 **Rješenje:**
-1. **Smanjite učestalost očitanja senzora:** Nemojte osjetnike čitati prečesto
-2. **Optimizirajte petlje:** Izbjegavajte aktivno čekanje, koristite sleep() ili kašnjenja
+1. **Smanjite učestalost očitavanja senzora:** Nemojte prečesto očitavati senzore
+2. **Optimizirajte petlje:** Izbjegavajte aktivno čekanje, upotrijebite sleep() ili odgode
 3. **Problemi s memorijom:**
    - Zatvorite nepotrebne aplikacije
-   - Oslobodite prostor na disku
-   - Pratite s `top` ili `htop` na Pi-ju
-4. **Brzina SD kartice:** Koristite bržu SD karticu ili SSD za Raspberry Pi
-5. **Mrežna kašnjenja:** Koristite asinhrone operacije za mrežne pozive
+   - Oslobodite prostor za pohranu
+   - Pratite stanje pomoću `top` ili `htop` na Pi-ju
+4. **Brzina SD kartice:** Za Raspberry Pi upotrijebite bržu SD karticu ili SSD
+5. **Mrežna kašnjenja:** Za mrežne pozive upotrijebite asinkrone operacije
 
-### Problem: Nedostatak memorije
-**Greška:** `MemoryError` ili zamrzavanje sustava
+### Problem: Pogreške zbog nedostatka memorije
+**Pogreška:** `MemoryError` ili zamrzavanje sustava
 
 **Rješenje:**
 1. **Za Raspberry Pi:**
    - Zatvorite nepotrebne aplikacije
-   - Povećajte swap prostor
-   - Koristite laganiji OS (Lite verzija)
-   - Nadogradite RAM (Pi 4 ima opcije 2/4/8GB)
+   - Povećajte prostor za swap
+   - Upotrijebite lakši OS (verzija Lite)
+   - Nadogradite RAM (Pi 4 ima mogućnosti od 2/4/do 8 GB)
 2. **Za Wio Terminal:**
-   - Smanjite veličine bafera
-   - Koristite manje slike
-   - Optimizirajte korištenje stringova
-   - Provjerite curenje memorije (neoslobodjena memorija)
+   - Smanjite veličine međuspremnika
+   - Upotrijebite manje slike
+   - Optimizirajte upotrebu nizova znakova
+   - Provjerite curenje memorije (neoslobođena memorija)
 
 ### Problem: Gubitak ili oštećenje podataka
 **Simptomi:** Nedostajuće poruke, oštećene datoteke
 
 **Rješenje:**
 1. **Problemi sa SD karticom:**
-   - Koristite kvalitetne SD kartice (izbjegavajte jeftine/lažne)
-   - Redovito pravite sigurnosne kopije
-   - Ispravno isključivanje (nemojte isključivati napajanje sile)
-2. **Preljev bafera:** Povećajte veličine bafera u kodu
-3. **Pouzdanost mreže:** Implementirajte logiku ponovnog pokušaja i obradu grešaka
-4. **Kvaliteta usluge:** Koristite MQTT QoS 1 ili 2 za važne poruke
+   - Upotrijebite kvalitetne SD kartice (izbjegavajte jeftine/krivotvorene kartice)
+   - Redovito izrađujte sigurnosne kopije
+   - Ispravno isključivanje (nemojte iskopčavati napajanje)
+2. **Preljev međuspremnika:** Povećajte veličine međuspremnika u kodu
+3. **Pouzdanost mreže:** Uvedite logiku ponovnih pokušaja i obradu pogrešaka
+4. **Kvaliteta usluge:** Za važne poruke upotrijebite MQTT QoS 1 ili 2
 
 ---
 
-## Uobičajene poruke o greškama
+## Uobičajene poruke o pogreškama
 
 ### `ModuleNotFoundError: No module named 'X'`
 **Uzrok:** Paket nije instaliran ili virtualno okruženje nije aktivirano
@@ -631,37 +632,37 @@ Ovaj vodič pomaže vam u rješavanju uobičajenih problema pri radu s IoT curri
 ```bash
 pip install X
 ```
-Prvo osigurajte da je virtualno okruženje aktivirano.
+Najprije provjerite je li aktivirano virtualno okruženje.
 
-### `Permission denied` na Linux/macOS
-**Uzrok:** Potrebna povišena dopuštenja ili problem s dopuštenjima datoteke
+### `Permission denied` na Linuxu/macOS
+**Uzrok:** Potrebne su povišene ovlasti ili postoji problem s dozvolama datoteke
 
 **Rješenje:**
-- Za sistemske operacije: Koristite `sudo`
-- Za pip: NE koristite sudo s venv, prvo aktivirajte venv
-- Za serijski port: Dodajte korisnika u dialout grupu: `sudo usermod -a -G dialout $USER`, zatim odjavite/prijavite se
+- Za operacije sustava: upotrijebite `sudo`
+- Za pip: NEMOJTE upotrebljavati sudo s venv-om; najprije aktivirajte venv
+- Za serijski priključak: dodajte korisnika u grupu dialout: `sudo usermod -a -G dialout $USER`, zatim se odjavite/i prijavite
 
 ### `OSError: [Errno 98] Address already in use`
-**Uzrok:** Port je već zauzet od strane drugog procesa
+**Uzrok:** Drugi proces već upotrebljava priključak
 
 **Rješenje:**
-1. Pronađite proces koji koristi port: `lsof -i :<port>` ili `netstat -ano | findstr :<port>`
-2. Ubijte proces ili koristite drugačiji port u svom kodu
+1. Pronađite proces koji upotrebljava priključak: `lsof -i :<port>` ili `netstat -ano | findstr :<port>`
+2. Ukinite proces ili u kodu upotrijebite drugi priključak
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Uzrok:** Neuspjeh verifikacije SSL certifikata
+**Uzrok:** Provjera SSL certifikata ne uspijeva
 
 **Rješenje:**
 1. Ažurirajte certifikate: `pip install --upgrade certifi`
-2. Provjerite je li sustavno vrijeme točno: `date`
-3. Samo za razvoj (ne za proizvodnju): Onemogućite verifikaciju u kodu
+2. Provjerite je li vrijeme sustava točno: `date`
+3. Samo za razvoj (ne za produkciju): Onemogućite provjeru u kodu
 
 ### `IndentationError: unexpected indent`
-**Uzrok:** Problemi s indentacijom u Pythonu (miješanje tabova i razmaka)
+**Uzrok:** Problemi s uvlačenjem u Pythonu (miješanje tabulatora/i razmaka)
 
 **Rješenje:**
-1. Koristite dosljednu indentaciju (4 razmaka je standard za Python)
-2. Konfigurirajte uređivač da koristi razmake umjesto tabova
+1. Dosljedno uvlačite tekst (4 razmaka standard su za Python)
+2. Konfigurirajte uređivač da upotrebljava razmake umjesto tabulatora
 3. VS Code: Postavite `"editor.insertSpaces": true` i `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` ili `UnicodeEncodeError`
@@ -669,54 +670,54 @@ Prvo osigurajte da je virtualno okruženje aktivirano.
 
 **Rješenje:**
 ```python
-# Prilikom čitanja datoteka
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Prilikom pisanja datoteka
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
 
 ---
 
-## Dobivanje pomoći
+## Zatražite pomoć
 
-Ako ste isprobali ove korake za rješavanje problema i još uvijek imate poteškoća:
+Ako ste isprobali ove korake za otklanjanje poteškoća, a problemi i dalje postoje:
 
-### 1. Provjerite postojeće izvore
-- **Dokumentacija:** Pregledajte [README](README.md) i upute za lekcije
-- **Vodiči za hardver:** Provjerite [hardware.md](hardware.md) za hardverske informacije
-- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) za Grove komponente
+### 1. Provjerite postojeće resurse
+- **Dokumentacija:** Pogledajte [README](README.md) i upute za lekciju
+- **Vodiči za hardver:** Pogledajte [hardware.md](hardware.md) za informacije o određenom hardveru
+- **Wiki Seeed Studija:** [Wiki Seeed Studija](https://wiki.seeedstudio.com/) za komponente Grove
 
-### 2. Pretražite slične probleme
+### 2. Potražite slične probleme
 - **GitHub Issues:** Pretražite [postojeće probleme](https://github.com/microsoft/IoT-For-Beginners/issues)
-- **Stack Overflow:** Pretražite poruke o greškama
-- **Forumi uređaja:** Provjerite Raspberry Pi forume ili Arduino forume
+- **Stack Overflow:** Potražite poruke o pogreškama
+- **Forumi za uređaje:** Pogledajte forume Raspberry Pi ili Arduino
 
-### 3. Kreirajte GitHub Issue
+### 3. Otvorite problem na GitHubu
 Ako ne možete pronaći rješenje:
 1. Idite na [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-2. Kliknite "New Issue"
+2. Kliknite „New Issue”
 3. Navedite:
-   - Jasni opis problema
-   - Korake za reprodukciju
-   - Poruke o greškama (puni tekst)
-   - Verzije hardvera i softvera
+   - Jasan opis problema
+   - Korake za ponavljanje problema
+   - Poruke o pogreškama (cijeli tekst)
+   - verzije hardvera/i softvera
    - Što ste već pokušali
-   - Snimke zaslona ako su relevantne
+   - Snimi zaslona ako su relevantne
 
 ### 4. Pridružite se zajednici
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Pružite dobre izvještaje o bugovima
-Dobar izvještaj o bugovima uključuje:
-- **Okruženje:** OS, verzija Pythona, korišteni hardver
-- **Koraci za reproduciranje:** Točni koraci koji uzrokuju problem
+### 5. Prijavite pogreške na kvalitetan način
+Kvalitetna prijava pogreške uključuje:
+- **Okruženje:** OS, verziju Pythona i upotrijebljeni hardver
+- **Korake za ponavljanje problema:** Točne korake koji uzrokuju problem
 - **Očekivano ponašanje:** Što bi se trebalo dogoditi
 - **Stvarno ponašanje:** Što se zapravo događa
-- **Poruke o pogrešci:** Kompletan tekst pogreške, ne snimke zaslona
+- **Poruke o pogreškama:** Cijeli tekst pogreške, a ne snimke zaslona
 - **Kod:** Minimalni primjer koda koji reproducira problem
 
 ---
@@ -724,29 +725,29 @@ Dobar izvještaj o bugovima uključuje:
 ## Savjeti za prevenciju
 
 ### Opće najbolje prakse
-1. **Napravite sigurnosne kopije:** Redovite sigurnosne kopije radnih SD kartica/koda
-2. **Dokumentirajte promjene:** Zabilježite što radi u komentarima
-3. **Kontrola verzija:** Koristite git za praćenje promjena koda
-4. **Testirajte inkrementalno:** Testirajte male promjene prije kombiniranja
-5. **Čitajte poruke o pogrešci:** Često vam kažu točno što nije u redu
-6. **Redovito ažurirajte:** Održavajte softver/firmware ažurnim
-7. **Koristite kvalitetne komponente:** Izbjegavajte jeftine kabele/napajanja
-8. **Stabilno napajanje:** Koristite odgovarajuće napajanje (posebno za Pi)
+1. **Izrađujte sigurnosne kopije:** Redovite sigurnosne kopije ispravnih SD kartica/koda
+2. **Dokumentirajte promjene:** Zabilježite u komentarima što funkcionira
+3. **Kontrola verzija:** Upotrijebite git za praćenje promjena koda
+4. **Testirajte postupno:** Testirajte male promjene prije njihova objedinjavanja
+5. **Pročitajte poruke o pogreškama:** Često vam točno govore što nije u redu
+6. **Redovito ažurirajte:** softver/firmver
+7. **Upotrebljavajte kvalitetne komponente:** Izbjegavajte jeftine kabele/napajanja
+8. **Stabilno napajanje:** Upotrijebite odgovarajuće napajanje (osobito za Pi)
 
-### Radni tijek razvoja
-1. **Započnite jednostavno:** Počnite s primjerom koda koji radi
-2. **Jedna promjena odjednom:** Lakše je pronaći što je uzrok problema
-3. **Često testirajte:** Otkrivajte probleme rano
-4. **Održavajte urednost:** Organizirajte datoteke i kod logično
-5. **Komentirajte kod:** Vaša buduća verzija će vam biti zahvalna
+### Tijek rada pri razvoju
+1. **Počnite jednostavno:** Počnite s primjerom koda koji funkcionira
+2. **Mijenjajte jednu stvar odjednom:** Lakše je otkriti što uzrokuje problem
+3. **Često testirajte:** Rano uočite probleme
+4. **Održavajte urednost:** Logično organizirajte datoteke i kod
+5. **Komentirajte kod:** Vaše buduće ja bit će vam zahvalno
 
 ---
 
-*Ovaj vodič za rješavanje problema održava zajednica. Ako pronađete rješenje za problem koji ovdje nije naveden, razmislite o [doprinosu](CONTRIBUTING.md) kako biste pomogli drugima!*
+*Ovaj vodič za rješavanje problema održava zajednica. Ako pronađete rješenje problema koji ovdje nije naveden, razmislite o tome da [doprinesete](CONTRIBUTING.md) kako biste pomogli drugima!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Izjava o odricanju od odgovornosti**:
-Ovaj dokument preveden je korištenjem AI usluge prevođenja [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo postići točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni ljudski prijevod. Ne snosimo odgovornost za bilo kakve nesporazume ili kriva tumačenja koja proizlaze iz korištenja ovog prijevoda.
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

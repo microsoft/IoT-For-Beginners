@@ -2,15 +2,17 @@
 
 ## Hướng dẫn
 
-Trong dự án trước, bạn đã triển khai bộ phân loại hình ảnh của mình lên thiết bị biên. Hãy làm tương tự với bộ phát hiện đối tượng của bạn, xuất nó dưới dạng một mô hình gọn nhẹ và chạy nó trên thiết bị biên, truy cập phiên bản trên biên từ thiết bị IoT của bạn.
+Trong dự án trước, bạn đã triển khai bộ phân loại hình ảnh lên thiết bị biên. Hãy làm tương tự với bộ phát hiện đối tượng, xuất mô hình dưới dạng gọn nhẹ và chạy mô hình trên thiết bị biên, đồng thời truy cập phiên bản trên thiết bị biên từ thiết bị IoT của bạn.
 
-## Tiêu chí đánh giá
+## Thang đánh giá
 
 | Tiêu chí | Xuất sắc | Đạt yêu cầu | Cần cải thiện |
-| -------- | --------- | ----------- | ------------- |
-| Triển khai bộ phát hiện đối tượng lên thiết bị biên | Có thể sử dụng đúng miền gọn nhẹ, xuất bộ phát hiện đối tượng và chạy nó trên thiết bị biên | Có thể sử dụng đúng miền gọn nhẹ, xuất bộ phát hiện đối tượng, nhưng không thể chạy nó trên thiết bị biên | Không thể sử dụng đúng miền gọn nhẹ, xuất bộ phát hiện đối tượng và chạy nó trên thiết bị biên |
+| -------- | --------- | -------- | ----------------- |
+| Triển khai bộ phát hiện đối tượng của bạn lên thiết bị biên | Đã sử dụng đúng miền compact, xuất bộ phát hiện đối tượng và chạy bộ phát hiện này trên thiết bị biên | Đã sử dụng đúng miền compact và xuất bộ phát hiện đối tượng, nhưng không thể chạy bộ phát hiện này trên thiết bị biên | Không thể sử dụng đúng miền compact, xuất bộ phát hiện đối tượng và chạy bộ phát hiện này trên thiết bị biên  |
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

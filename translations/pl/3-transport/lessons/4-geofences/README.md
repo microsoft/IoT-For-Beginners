@@ -1,58 +1,58 @@
-# Geofences
+# Geostrefy
 
 ![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-14.63980c5150ae3c15.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-Ten film przedstawia przegląd geofencing i sposobu ich użycia w Azure Maps, tematy, które zostaną omówione w tej lekcji:
+Ten film przedstawia geostrefy i sposób korzystania z nich w usłudze Azure Maps — tematy, które zostaną omówione w tej lekcji:
 
 [![Geofencing z Azure Maps w programie Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Kliknij obraz powyżej, aby obejrzeć film
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film
 
-## Quiz przed lekcją
+## Test przed lekcją
 
-[Quiz przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Test przed lekcją](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Wprowadzenie
 
-W ostatnich trzech lekcjach używałeś IoT do lokalizowania ciężarówek przewożących produkty z Twojej farmy do centrum przetwarzania. Zarejestrowałeś dane GPS, wysłałeś je do chmury, aby je przechować, i zwizualizowałeś je na mapie. Kolejnym krokiem w zwiększaniu efektywności Twojego łańcucha dostaw jest otrzymanie alertu, gdy ciężarówka zbliża się do centrum przetwarzania, aby załoga potrzebna do rozładunku mogła być gotowa z wózkami widłowymi i innym sprzętem, gdy pojazd dotrze na miejsce. Dzięki temu rozładunek będzie szybki, a Ty nie będziesz płacić za czas oczekiwania ciężarówki i kierowcy.
+W ciągu ostatnich 3 lekcji korzystałeś z IoT, aby śledzić ciężarówki przewożące produkty z Twojego gospodarstwa do zakładu przetwórczego. Zarejestrowałeś dane GPS, wysłałeś je do chmury w celu przechowywania i zwizualizowałeś je na mapie. Kolejnym krokiem w zwiększaniu wydajności łańcucha dostaw jest otrzymywanie alertu, gdy ciężarówka zbliża się do zakładu przetwórczego, aby ekipa potrzebna do rozładunku mogła przygotować wózki widłowe i inny sprzęt przed przyjazdem pojazdu. Dzięki temu rozładunek będzie szybki, a Ty nie będziesz płacić za oczekiwanie ciężarówki i kierowcy.
 
-W tej lekcji dowiesz się o geofencing - zdefiniowanych obszarach geograficznych, takich jak obszar w promieniu 2 km od centrum przetwarzania, oraz o tym, jak sprawdzić, czy współrzędne GPS znajdują się wewnątrz czy na zewnątrz geofence, aby zobaczyć, czy Twój czujnik GPS dotarł do obszaru lub go opuścił.
+W tej lekcji dowiesz się o geostrefach — zdefiniowanych obszarach geograficznych, takich jak teren znajdujący się w odległości 2 minut jazdy od zakładu przetwórczego — oraz o tym, jak sprawdzić, czy współrzędne GPS znajdują się wewnątrz geostrefy czy poza nią, aby ustalić, czy czujnik GPS dotarł do danego obszaru, czy go opuścił.
 
 W tej lekcji omówimy:
 
-* [Czym są geofencing](../../../../../3-transport/lessons/4-geofences)
-* [Definiowanie geofence](../../../../../3-transport/lessons/4-geofences)
-* [Testowanie punktów względem geofence](../../../../../3-transport/lessons/4-geofences)
-* [Użycie geofence w kodzie bezserwerowym](../../../../../3-transport/lessons/4-geofences)
+* [Czym są geostrefy](#what-are-geofences)
+* [Definiowanie geostrefy](#defining-a-geofence)
+* [Sprawdzanie punktów względem geostrefy](#testing-points-against-a-geofence)
+* [Korzystanie z geostref w kodzie bezserwerowym](#use-geofences-from-serverless-code)
 
-> 🗑 To jest ostatnia lekcja w tym projekcie, więc po jej ukończeniu i wykonaniu zadania, nie zapomnij posprzątać swoich usług w chmurze. Usługi będą potrzebne do ukończenia zadania, więc upewnij się, że najpierw je wykonasz.
+> 🗑 To ostatnia lekcja w tym projekcie, więc po jej ukończeniu i wykonaniu zadania nie zapomnij usunąć usług w chmurze. Będziesz ich potrzebować do wykonania zadania, więc najpierw je ukończ.
 >
-> Jeśli potrzebujesz instrukcji, zapoznaj się z [przewodnikiem czyszczenia projektu](../../../clean-up.md).
+> W razie potrzeby skorzystaj z [przewodnika dotyczącego czyszczenia projektu](../../../clean-up.md) , aby dowiedzieć się, jak to zrobić.
 
-## Czym są Geofencing
+## Czym są geostrefy
 
-Geofence to wirtualny obwód dla rzeczywistego obszaru geograficznego. Geofencing mogą być okręgami zdefiniowanymi jako punkt i promień (na przykład okrąg o średnicy 100 m wokół budynku) lub wielokątami obejmującymi obszar, taki jak strefa szkolna, granice miasta, kampus uniwersytecki lub biurowy.
+Geostrefa to wirtualna granica rzeczywistego obszaru geograficznego. Geostrefy mogą mieć kształt okręgów zdefiniowanych przez punkt i promień (na przykład okręgu o średnicy 100 m wokół budynku)lub wielokątów obejmujących obszar, taki jak strefa szkolna, granice miasta albo kampus uniwersytecki lub biurowy.
 
-![Przykłady geofence pokazujące okrągły geofence wokół sklepu Microsoft oraz wielokąt wokół zachodniego kampusu Microsoft](../../../../../translated_images/pl/geofence-examples.172fbc534665769f.webp)
+![Przykłady geostref: okrągła geostrefa wokół firmowego sklepu Microsoft i wielokątna geostrefa wokół zachodniego kampusu Microsoft](../../../../../translated_images/pl/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Mogłeś już korzystać z geofence, nie zdając sobie z tego sprawy. Jeśli ustawiłeś przypomnienie w aplikacji przypomnień iOS lub Google Keep na podstawie lokalizacji, użyłeś geofence. Te aplikacje ustawiają geofence na podstawie podanej lokalizacji i powiadamiają Cię, gdy Twój telefon wejdzie w obszar geofence.
+> 💁 Być może korzystałeś już z geostref, nawet o tym nie wiedząc. Jeśli ustawiałeś przypomnienie oparte na lokalizacji w aplikacji Przypomnienia na iOS lub Google Keep, korzystałeś z geostrefy. Te aplikacje tworzą geostrefę na podstawie podanej lokalizacji i wysyłają alert, gdy telefon wkracza do tej strefy.
 
-Istnieje wiele powodów, dla których warto wiedzieć, czy pojazd znajduje się wewnątrz czy na zewnątrz geofence:
+Istnieje wiele powodów, dla których warto wiedzieć, czy pojazd znajduje się wewnątrz geostrefy, czy poza nią:
 
-* Przygotowanie do rozładunku - otrzymanie powiadomienia, że pojazd dotarł na miejsce, pozwala załodze przygotować się do rozładunku, skracając czas oczekiwania pojazdu. Dzięki temu kierowca może wykonać więcej dostaw w ciągu dnia przy mniejszym czasie oczekiwania.
-* Zgodność podatkowa - niektóre kraje, takie jak Nowa Zelandia, pobierają podatki drogowe od pojazdów z silnikiem diesla na podstawie ich wagi, ale tylko podczas jazdy po drogach publicznych. Korzystanie z geofence pozwala śledzić przebyty dystans na drogach publicznych w porównaniu do prywatnych, takich jak farmy czy obszary leśne.
-* Monitorowanie kradzieży - jeśli pojazd powinien pozostać w określonym obszarze, na przykład na farmie, a opuści geofence, może zostać skradziony.
-* Zgodność lokalizacyjna - niektóre części miejsca pracy, farmy lub fabryki mogą być niedostępne dla określonych pojazdów, na przykład utrzymanie pojazdów przewożących sztuczne nawozy i pestycydy z dala od pól uprawiających produkty organiczne. Jeśli geofence zostanie naruszony, pojazd znajduje się poza zgodnością, a kierowca może zostać powiadomiony.
+* Przygotowanie do rozładunku — powiadomienie o przyjeździe pojazdu na miejsce pozwala ekipie przygotować się do jego rozładunku, skracając czas oczekiwania pojazdu. Dzięki temu kierowca może zrealizować więcej dostaw w ciągu dnia i mniej czasu spędzać na oczekiwaniu.
+* Zgodność z przepisami podatkowymi — niektóre kraje, takie jak Nowa Zelandia, naliczają podatek drogowy dla pojazdów z silnikiem Diesla na podstawie masy pojazdu, ale tylko podczas jazdy po drogach publicznych. Geostrefy umożliwiają śledzenie przebiegu po drogach publicznych, a nie prywatnych drogach na terenach takich jak gospodarstwa rolne czy obszary wyrębu.
+* Monitorowanie kradzieży — jeśli pojazd powinien pozostawać na określonym obszarze, na przykład na terenie gospodarstwa, a opuści geostrefę, mógł zostać skradziony.
+* Zgodność z ograniczeniami lokalizacji — niektóre części terenu zakładu pracy, gospodarstwa lub fabryki mogą być niedostępne dla określonych pojazdów. Na przykład pojazdy przewożące sztuczne nawozy i pestycydy nie powinny wjeżdżać na pola, na których uprawia się produkty ekologiczne. Jeśli pojazd wjedzie do takiej geostrefy, oznacza to naruszenie zasad, o czym można powiadomić kierowcę.
 
-✅ Czy potrafisz wymyślić inne zastosowania geofence?
+✅ Czy przychodzą Ci do głowy inne zastosowania geostref?
 
-Azure Maps, usługa, której używałeś w poprzedniej lekcji do wizualizacji danych GPS, pozwala definiować geofence, a następnie sprawdzać, czy punkt znajduje się wewnątrz czy na zewnątrz geofence.
+Azure Maps, czyli usługa użyta w poprzedniej lekcji do wizualizacji danych GPS, pozwala definiować geostrefy, a następnie sprawdzać, czy punkt znajduje się wewnątrz geostrefy, czy poza nią.
 
-## Definiowanie geofence
+## Definiowanie geostrefy
 
-Geofencing są definiowane za pomocą GeoJSON, tak samo jak punkty dodane do mapy w poprzedniej lekcji. W tym przypadku, zamiast być `FeatureCollection` wartości `Point`, jest to `FeatureCollection` zawierające `Polygon`.
+Geostrefy definiuje się za pomocą GeoJSON, tak samo jak punkty dodane do mapy w poprzedniej lekcji. W tym przypadku zamiast być obiektem typu `FeatureCollection` składającym się z `Point` wartości, jest obiektem typu `FeatureCollection` zawierającym `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geofencing są definiowane za pomocą GeoJSON, tak samo jak punkty dodane do map
 }
 ```
 
-Każdy punkt na wielokącie jest definiowany jako para długości i szerokości geograficznej w tablicy, a te punkty znajdują się w tablicy ustawionej jako `coordinates`. W przypadku `Point` w poprzedniej lekcji, `coordinates` było tablicą zawierającą 2 wartości, szerokość i długość geograficzną, dla `Polygon` jest to tablica tablic zawierających 2 wartości, długość i szerokość geograficzną.
+Każdy punkt wielokąta jest zdefiniowany jako para długości i szerokości geograficznej w tablicy, a punkty te znajdują się w tablicy ustawionej jako `coordinates`. W `Point` z poprzedniej lekcji `coordinates` była tablicą zawierającą 2 wartości: szerokość i długość geograficzną, natomiast dla `Polygon` jest to tablica tablic zawierających 2 wartości: długość i szerokość geograficzną.
 
-> 💁 Pamiętaj, GeoJSON używa `długość, szerokość` dla punktów, a nie `szerokość, długość`
+> 💁 Pamiętaj, że GeoJSON używa `longitude, latitude` dla punktów, a nie `latitude, longitude`
 
-Tablica współrzędnych wielokąta zawsze ma o 1 więcej wpis niż liczba punktów na wielokącie, z ostatnim wpisem będącym takim samym jak pierwszy, zamykającym wielokąt. Na przykład dla prostokąta byłoby 5 punktów.
+Tablica współrzędnych wielokąta zawsze zawiera o jeden wpis więcej niż liczba jego punktów. Ostatni wpis jest taki sam jak pierwszy, co zamyka wielokąt. Na przykład prostokąt ma 5 punktów.
 
-![Prostokąt z współrzędnymi](../../../../../translated_images/pl/polygon-points.302193da381cb415.webp)
+![Prostokąt ze współrzędnymi](../../../../../translated_images/pl/polygon-points.302193da381cb415.webp)
 
-Na powyższym obrazku znajduje się prostokąt. Współrzędne wielokąta zaczynają się w lewym górnym rogu na 47,-122, następnie przesuwają się w prawo do 47,-121, potem w dół do 46,-121, następnie w lewo do 46, -122, a potem z powrotem do punktu początkowego na 47, -122. Daje to wielokąt o 5 punktach - lewy górny, prawy górny, prawy dolny, lewy dolny, a następnie lewy górny, aby go zamknąć.
+Na powyższym obrazie znajduje się prostokąt. Współrzędne wielokąta zaczynają się w lewym górnym rogu od 47,-122, następnie biegną w prawo do 47,-121, w dół do 46,-121, w prawo do 46,-122, a potem z powrotem do punktu początkowego 47,-122. Wielokąt ma więc 5 punktów: lewy górny, prawy górny, prawy dolny, lewy dolny, a następnie lewy górny, który zamyka kształt.
 
-✅ Spróbuj stworzyć wielokąt GeoJSON wokół swojego domu lub szkoły. Użyj narzędzia takiego jak [GeoJSON.io](https://geojson.io/).
+✅ Spróbuj utworzyć wielokąt GeoJSON obejmujący Twój dom lub szkołę. Użyj narzędzia takiego jak [GeoJSON.io](https://geojson.io/).
 
-### Zadanie - definiowanie geofence
+### Zadanie — zdefiniuj geostrefę
 
-Aby użyć geofence w Azure Maps, najpierw musi zostać przesłany do Twojego konta Azure Maps. Po przesłaniu otrzymasz unikalny identyfikator, który możesz użyć do testowania punktu względem geofence. Aby przesłać geofencing do Azure Maps, musisz użyć web API map. Możesz wywołać web API Azure Maps za pomocą narzędzia o nazwie [curl](https://curl.se).
+Aby korzystać z geostrefy w Azure Maps, najpierw trzeba ją przekazać na konto Azure Maps. Po przekazaniu otrzymasz unikatowy identyfikator, który pozwoli sprawdzić punkt względem geostrefy. Aby przekazać geostrefy do Azure Maps, musisz użyć internetowego interfejsu API usługi Maps. Możesz wywołać internetowy interfejs API Azure Maps za pomocą narzędzia o nazwie [curl](https://curl.se).
 
-> 🎓 Curl to narzędzie wiersza poleceń do wykonywania żądań do punktów końcowych w sieci
+> 🎓 Curl to narzędzie wiersza poleceń służące do wysyłania żądań do punktów końcowych sieci
 
-1. Jeśli używasz Linuxa, macOS lub najnowszej wersji Windows 10, prawdopodobnie masz curl już zainstalowany. Uruchom następujące polecenie z terminala lub wiersza poleceń, aby sprawdzić:
+1. Jeśli używasz systemu Linux, macOS lub nowszej wersji systemu Windows 10, prawdopodobnie masz już zainstalowany curl. Uruchom w terminalu lub wierszu poleceń następujące polecenie, aby to sprawdzić:
 
     ```sh
     curl --version
     ```
 
-    Jeśli nie widzisz informacji o wersji curl, będziesz musiał go zainstalować ze [strony pobierania curl](https://curl.se/download.html).
+    Jeśli nie widzisz informacji o wersji curl, musisz zainstalować go ze strony [pobierania curl](https://curl.se/download.html).
 
-    > 💁 Jeśli masz doświadczenie z Postmanem, możesz go użyć zamiast curl, jeśli wolisz.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Utwórz plik GeoJSON zawierający wielokąt. Będziesz testować go za pomocą swojego czujnika GPS, więc stwórz wielokąt wokół swojej obecnej lokalizacji. Możesz go stworzyć ręcznie, edytując podany powyżej przykład GeoJSON, lub użyć narzędzia takiego jak [GeoJSON.io](https://geojson.io/).
+1. Utwórz plik GeoJSON zawierający wielokąt. Będziesz go testować za pomocą czujnika GPS, więc utwórz wielokąt wokół swojej bieżącej lokalizacji. Możesz utworzyć go ręcznie, edytując podany powyżej przykład GeoJSON, albo użyć narzędzia takiego jak [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON musi zawierać `FeatureCollection`, zawierające `Feature` z `geometry` typu `Polygon`.
+    Plik GeoJSON musi zawierać obiekt `FeatureCollection`, zawierający obiekt `Feature` z elementem `geometry` typu `Polygon`.
 
-    Musisz również dodać element `properties` na tym samym poziomie co element `geometry`, a ten musi zawierać `geometryId`:
+    Musisz **KONIECZNIE** dodać również element `properties` na tym samym poziomie co element `geometry` , który musi zawierać element `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Aby użyć geofence w Azure Maps, najpierw musi zostać przesłany do Twojego ko
     }
     ```
 
-    Jeśli używasz [GeoJSON.io](https://geojson.io/), będziesz musiał ręcznie dodać ten element do pustego `properties`, albo po pobraniu pliku JSON, albo w edytorze JSON w aplikacji.
+    Jeśli użyjesz [GeoJSON.io](https://geojson.io/), musisz ręcznie dodać ten element do pustego `properties` elementu — po pobraniu pliku JSON albo w edytorze JSON aplikacji.
 
-    Ten `geometryId` musi być unikalny w tym pliku. Możesz przesłać wiele geofencing jako wiele `Features` w `FeatureCollection` w tym samym pliku GeoJSON, pod warunkiem, że każdy z nich ma inny `geometryId`. Wielokąty mogą mieć ten sam `geometryId`, jeśli są przesyłane z innego pliku w innym czasie.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Zapisz ten plik jako `geofence.json` i przejdź do miejsca, w którym został zapisany w terminalu lub konsoli.
+1. Zapisz ten plik jako `geofence.json`, a następnie w terminalu lub konsoli przejdź do miejsca, w którym został zapisany.
 
-1. Uruchom następujące polecenie curl, aby utworzyć GeoFence:
+1. Uruchom następujące polecenie curl, aby utworzyć geostrefę:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Aby użyć geofence w Azure Maps, najpierw musi zostać przesłany do Twojego ko
          --data @geofence.json
     ```
 
-    Zamień `<subscription_key>` w URL na klucz API dla swojego konta Azure Maps.
+    Zastąp `<subscription_key>` w adresie URL kluczem API konta Azure Maps.
 
-    URL jest używany do przesyłania danych map za pomocą API `https://atlas.microsoft.com/mapData/upload`. Wywołanie zawiera parametr `api-version`, aby określić, której wersji API Azure Maps użyć, co pozwala na zmiany w API w czasie przy zachowaniu kompatybilności wstecznej. Format danych przesyłanych jest ustawiony na `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    To uruchomi żądanie POST do API przesyłania i zwróci listę nagłówków odpowiedzi, która zawiera nagłówek o nazwie `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Aby użyć geofence w Azure Maps, najpierw musi zostać przesłany do Twojego ko
     content-length: 0
     ```
 
-    > 🎓 Podczas wywoływania punktu końcowego w sieci możesz przekazywać parametry do wywołania, dodając `?` po którym następują pary klucz-wartość jako `klucz=wartość`, oddzielając pary klucz-wartość za pomocą `&`.
+    > 🎓 Podczas wywoływania internetowego punktu końcowego można przekazywać parametry do wywołania, dodając `?` a następnie pary klucz-wartość w postaci `key=value`, oddzielone znakiem `&`.
 
-1. Azure Maps nie przetwarza tego natychmiast, więc będziesz musiał sprawdzić, czy żądanie przesyłania zostało zakończone, używając URL podanego w nagłówku `location`. Wykonaj żądanie GET do tego URL, aby sprawdzić status. Będziesz musiał dodać swój klucz subskrypcji na końcu URL `location`, dodając `&subscription-key=<subscription_key>` na końcu, zastępując `<subscription_key>` kluczem API dla swojego konta Azure Maps. Uruchom następujące polecenie:
+1. Azure Maps nie przetwarza tego natychmiast, dlatego musisz sprawdzić, czy żądanie przekazania danych zostało ukończone, korzystając z adresu URL podanego w nagłówku `location` . Wykonaj żądanie GET do tej lokalizacji, aby sprawdzić stan. Klucz subskrypcji należy dodać na końcu `location` adresu URL, dodając `&subscription-key=<subscription_key>` na końcu i zastępując `<subscription_key>` kluczem API konta Azure Maps. Uruchom następujące polecenie:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Zamień `<location>` na wartość nagłówka `location`, a `<subscription_key>` na klucz API dla swojego konta Azure Maps.
+    Zastąp `<location>` wartością z nagłówka `location` , a `<subscription_key>` kluczem API konta Azure Maps.
 
-1. Sprawdź wartość `status` w odpowiedzi. Jeśli nie jest `Succeeded`, poczekaj minutę i spróbuj ponownie.
+1. Sprawdź wartość `status` w odpowiedzi. Jeśli nie wynosi `Succeeded`, odczekaj minutę i spróbuj ponownie.
 
-1. Gdy status wróci jako `Succeeded`, spójrz na `resourceLocation` z odpowiedzi. Zawiera szczegóły dotyczące unikalnego identyfikatora (znanego jako UDID) dla obiektu GeoJSON. UDID to wartość po `metadata/`, nie uwzględniając `api-version`. Na przykład, jeśli `resourceLocation` wynosi:
+1. Gdy stan zmieni się na `Succeeded`, sprawdź `resourceLocation` w odpowiedzi. Zawiera on szczegóły dotyczące unikatowego identyfikatora (znanego jako UDID) obiektu GeoJSON. UDID to wartość po `metadata/`, bez uwzględnienia `api-version`. Na przykład, jeśli `resourceLocation` ma wartość:
 
     ```json
     {
@@ -187,69 +187,70 @@ Aby użyć geofence w Azure Maps, najpierw musi zostać przesłany do Twojego ko
     }
     ```
 
-    Wtedy UDID wynosi `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    UDID będzie mieć wartość `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Zachowaj kopię tego UDID, ponieważ będziesz go potrzebować do testowania geofence.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Testowanie punktów względem geofence
+## Sprawdzanie punktów względem geostrefy
 
-Po przesłaniu wielokąta do Azure Maps możesz przetestować punkt, aby sprawdzić, czy znajduje się wewnątrz czy na zewnątrz geofence. Robisz to, wykonując żądanie web API, przekazując UDID geofence oraz szerokość i długość geograficzną punktu do testowania.
+Po przekazaniu wielokąta do Azure Maps możesz sprawdzić punkt, aby ustalić, czy znajduje się on wewnątrz geostrefy, czy poza nią. W tym celu wysyłasz żądanie do internetowego interfejsu API, przekazując UDID geostrefy oraz szerokość i długość geograficzną sprawdzanego punktu.
 
-Podczas wykonywania tego żądania możesz również przekazać wartość zwaną `searchBuffer`. Określa ona, jak dokładne mają być wyniki. Powodem tego jest fakt, że GPS nie jest idealnie dokładny i czasami lokalizacje mogą być przesunięte o metry lub więcej. Domyślnie search buffer wynosi 50 m, ale możesz ustawić wartości od 0 m do 500 m.
+Wysyłając to żądanie, możesz również przekazać wartość o nazwie `searchBuffer`. Określa ona dokładność wyników zwracanych przez interfejs API usługi Maps. Wynika to z faktu, że GPS nie jest idealnie dokładny, a wskazywane lokalizacje mogą czasami odbiegać o kilka metrów lub więcej. Domyślna wartość buforu wyszukiwania wynosi 50 m, ale można ustawić wartość od 0 m do 500 m.
 
-Gdy wyniki zostaną zwrócone z wywołania API, jedna z części wyniku to `distance` mierzona do najbliższego punktu na krawędzi geofence, z wartością dodatnią, jeśli punkt znajduje się na zewnątrz geofence, ujemną, jeśli znajduje się wewnątrz geofence. Jeśli ta odległość jest mniejsza niż search buffer, rzeczywista odległość jest zwracana w metrach, w przeciwnym razie wartość wynosi 999 lub -999. 999 oznacza, że punkt znajduje się na zewnątrz geofence o więcej niż search buffer, -999 oznacza, że znajduje się wewnątrz geofence o więcej niż search buffer.
+Wśród wyników zwróconych przez wywołanie interfejsu API znajduje się `distance` odległość mierzona do najbliższego punktu na krawędzi geostrefy. Jest dodatnia, gdy punkt znajduje się poza geostrefą, i ujemna, gdy jest wewnątrz niej. Jeśli odległość jest mniejsza niż bufor wyszukiwania, zwracana jest rzeczywista odległość w metrach; w przeciwnym razie wartość wynosi 999 lub -999. Wartość 999 oznacza, że punkt znajduje się poza geostrefą w odległości większej niż bufor wyszukiwania, a -999 — że jest wewnątrz geostrefy w odległości większej niż bufor wyszukiwania.
 
-![Geofence z buforem wyszukiwania 50 m wokół niego](../../../../../translated_images/pl/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Geostrefa z buforem wyszukiwania 50 m wokół niej](../../../../../translated_images/pl/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Na powyższym obrazku geofence ma bufor wyszukiwania 50 m.
+Na powyższym obrazie geostrefa ma bufor wyszukiwania o szerokości 50 m.
 
-* Punkt w centrum geofence, dobrze wewnątrz bufora wyszukiwania, ma odległość **-999**
-* Punkt dobrze poza buforem wyszukiwania ma odległość **999**
-* Punkt wewnątrz geofence i wewnątrz bufora wyszukiwania, 6 m od geofence, ma odległość **6 m**
-* Punkt na zewnątrz geofence i wewnątrz bufora wyszukiwania, 39 m od geofence, ma odległość **39 m**
+* Punkt w środku geostrefy, daleko wewnątrz buforu wyszukiwania, ma odległość równą **-999**
+* Punkt położony daleko poza buforem wyszukiwania ma odległość równą **999**
+* Punkt wewnątrz geostrefy i buforu wyszukiwania, w odległości 6 m od geostrefy, ma odległość równą **6 m**
+* Punkt poza geostrefą, ale wewnątrz buforu wyszukiwania, w odległości 39 m od geostrefy, ma odległość równą **39 m**
 
-Ważne jest, aby znać odległość do krawędzi geofence i łączyć ją z innymi informacjami, takimi jak inne odczyty GPS, prędkość i dane drogowe, podczas podejmowania decyzji na podstawie lokalizacji pojazdu.
+Podejmując decyzje na podstawie lokalizacji pojazdu, należy znać odległość od krawędzi geostrefy i uwzględniać ją wraz z innymi informacjami, takimi jak inne odczyty GPS, prędkość i dane o drogach.
 
-Na przykład, wyobraź sobie odczyty GPS pokazujące, że pojazd jechał drogą, która kończy się obok geofence. Jeśli pojedyncza wartość GPS jest niedokładna i umieszcza pojazd wewnątrz geofence, mimo że nie ma tam dostępu dla pojazdów, można ją zignorować.
+Wyobraź sobie na przykład, że odczyty GPS wskazują, iż pojazd porusza się drogą biegnącą wzdłuż geostrefy. Jeśli pojedynczy niedokładny odczyt GPS umieści pojazd wewnątrz geostrefy, mimo że nie ma tam dostępu dla pojazdów, taki odczyt można zignorować.
 
-![Ślad GPS pokazujący pojazd przejeżdżający obok kampusu Microsoft na 520, z odczytami GPS wzdłuż drogi, z wyjątkiem jednego na kampusie, wewnątrz geofence](../../../../../translated_images/pl/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Na powyższym obrazku widoczny jest geofence obejmujący część kampusu Microsoft. Czerwona linia pokazuje trasę ciężarówki jadącej wzdłuż drogi 520, z okręgami oznaczającymi odczyty GPS. Większość z nich jest dokładna i znajduje się wzdłuż drogi 520, ale jeden niedokładny odczyt znajduje się wewnątrz geofence. Nie ma możliwości, aby ten odczyt był poprawny - nie ma dróg, które pozwoliłyby ciężarówce nagle zjechać z drogi 520 na kampus, a potem wrócić na drogę 520. Kod sprawdzający ten geofence będzie musiał uwzględnić poprzednie odczyty przed podjęciem działań na podstawie wyników testu geofence.
+![Ślad GPS pokazujący pojazd jadący drogą 520 obok kampusu Microsoft, z odczytami GPS wzdłuż drogi, z wyjątkiem jednego odczytu na terenie kampusu, wewnątrz geofence](../../../../../translated_images/pl/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Jakie dodatkowe dane byłyby potrzebne, aby sprawdzić, czy odczyt GPS można uznać za poprawny?
+Na powyższym obrazie widać geofence obejmujący część kampusu Microsoft. Czerwona linia pokazuje ciężarówkę jadącą drogą 520, a kółka wskazują odczyty GPS. Większość z nich jest dokładna i znajduje się przy drodze 520, ale jeden niedokładny odczyt znajduje się wewnątrz geofence. Nie ma możliwości, aby ten odczyt był prawidłowy — nie ma żadnych dróg, którymi ciężarówka mogłaby nagle zjechać z drogi 520 na teren kampusu, a następnie wrócić na drogę 520. Kod sprawdzający tę geofence musi uwzględniać poprzednie odczyty, zanim zareaguje na wyniki testu geofence.
 
-### Zadanie - testowanie punktów względem geofence
+✅ Jakie dodatkowe dane trzeba sprawdzić, aby ocenić, czy odczyt GPS można uznać za prawidłowy?
 
-1. Zacznij od zbudowania URL dla zapytania do API. Format wygląda następująco:
+### Zadanie — testowanie punktów względem geofence
+
+1. Zacznij od utworzenia adresu URL zapytania do internetowego interfejsu API. Ma on następujący format:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Zamień `<subscription_key>` na klucz API dla swojego konta Azure Maps.
+    Zastąp `<subscription_key>` kluczem API dla konta Azure Maps.
 
-    Zamień `<UDID>` na UDID geofence z poprzedniego zadania.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Zamień `<lat>` i `<lon>` na szerokość i długość geograficzną, które chcesz przetestować.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Ten URL używa API `https://atlas.microsoft.com/spatial/geofence/json`, aby zapytać o geofence zdefiniowany za pomocą GeoJSON. Celuje w wersję API `1.0`. Parametr `deviceId` jest wymagany i powinien być nazwą urządzenia, z którego pochodzi szerokość i długość geograficzna.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Domyślny bufor wyszukiwania wynosi 50 m, ale możesz go zmienić, przekazując dodatkowy parametr `searchBuffer=<distance>`, ustawiając `<distance>` na odległość bufora wyszukiwania w metrach, od 0 do 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Użyj curl, aby wykonać żądanie GET do tego URL:
+1. Użyj curl, aby wysłać żądanie GET pod ten adres URL:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Jeśli otrzymasz kod odpowiedzi `BadRequest` z błędem:
+    > 💁 Jeśli otrzymasz kod odpowiedzi `BadRequest`, z błędem:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > oznacza to, że Twój GeoJSON nie zawiera sekcji `properties` z `geometryId`. Musisz poprawić swój GeoJSON, a następnie powtórzyć powyższe kroki, aby ponownie przesłać i uzyskać nowy UDID.
+    > oznacza to, że w pliku GeoJSON brakuje sekcji `properties` z elementem `geometryId`. Popraw plik GeoJSON, a następnie ponownie wykonaj powyższe kroki, aby przesłać go ponownie i uzyskać nowy UDID.
 
-1. Odpowiedź będzie zawierać listę `geometries`, po jednej dla każdego wielokąta zdefiniowanego w GeoJSON użytym do stworzenia geofence. Każda geometria ma 3 interesujące pola: `distance`, `nearestLat` i `nearestLon`.
+1. Odpowiedź będzie zawierać listę `geometries`, po jednym dla każdego wielokąta zdefiniowanego w pliku GeoJSON użytym do utworzenia geofence. Każda geometria ma 3 interesujące pola: `distance`, `nearestLat` oraz `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Na powyższym obrazku widoczny jest geofence obejmujący część kampusu Micros
     }
     ```
 
-    * `nearestLat` i `nearestLon` to szerokość i długość geograficzna punktu na krawędzi geofence, który jest najbliżej testowanej lokalizacji.
+    * `nearestLat` i `nearestLon` to szerokość i długość geograficzna punktu na krawędzi geofence, który znajduje się najbliżej testowanej lokalizacji.
 
-    * `distance` to odległość od testowanej lokalizacji do najbliższego punktu na krawędzi geofence. Liczby ujemne oznaczają, że punkt znajduje się wewnątrz geofence, liczby dodatnie - na zewnątrz. Ta wartość będzie mniejsza niż 50 (domyślny bufor wyszukiwania) lub wynosić 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Powtórz to wielokrotnie z lokalizacjami wewnątrz i na zewnątrz geofence.
+1. Powtórz te czynności wielokrotnie dla lokalizacji wewnątrz geofence i poza nim.
 
-## Użycie geofence w kodzie bezserwerowym
+## Korzystanie z geofence w kodzie bezserwerowym
 
-Teraz możesz dodać nowy wyzwalacz do swojej aplikacji Functions, aby testować dane GPS z IoT Hub względem geofence.
+Możesz teraz dodać nowy wyzwalacz do aplikacji Functions, aby sprawdzać dane zdarzeń GPS z IoT Hub względem geofence.
 
-### Grupy konsumenckie
+### Grupy odbiorców
 
-Jak pamiętasz z poprzednich lekcji, IoT Hub pozwala na odtwarzanie zdarzeń, które zostały odebrane przez hub, ale nie przetworzone. Ale co się stanie, jeśli podłączysz wiele wyzwalaczy? Skąd hub będzie wiedział, które zdarzenia zostały przetworzone przez który wyzwalacz?
+Jak pamiętasz z poprzednich lekcji, IoT Hub umożliwia ponowne odtwarzanie zdarzeń, które zostały odebrane przez centrum, ale nie zostały przetworzone. Co jednak się stanie, jeśli połączy się wiele wyzwalaczy? Skąd centrum będzie wiedzieć, który z nich przetworzył poszczególne zdarzenia?
 
-Odpowiedź brzmi: nie będzie wiedział! Zamiast tego możesz zdefiniować wiele oddzielnych połączeń do odczytu zdarzeń, a każde z nich może zarządzać odtwarzaniem nieprzeczytanych wiadomości. Są one nazywane *grupami konsumenckimi*. Podczas łączenia się z punktem końcowym możesz określić, z którą grupą konsumencką chcesz się połączyć. Każdy komponent Twojej aplikacji będzie łączył się z inną grupą konsumencką.
+Odpowiedź brzmi: nie potrafi! Możesz za to zdefiniować wiele oddzielnych połączeń do odczytywania zdarzeń, z których każde może zarządzać ponownym odtwarzaniem nieprzeczytanych komunikatów. Są one nazywane *grupami odbiorców*. Podczas łączenia się z punktem końcowym możesz określić, z którą grupą odbiorców chcesz się połączyć. Każdy składnik aplikacji będzie łączyć się z inną grupą odbiorców
 
-![Jeden IoT Hub z 3 grupami konsumenckimi rozdzielającymi te same wiadomości do 3 różnych aplikacji Functions](../../../../../translated_images/pl/consumer-groups.a3262e26fc27ba20.webp)
+![Jeden IoT Hub z 3 grupami odbiorców rozsyłającymi te same komunikaty do 3 różnych aplikacji Functions](../../../../../translated_images/pl/consumer-groups.a3262e26fc27ba20.webp)
 
-Teoretycznie do każdej grupy konsumenckiej może podłączyć się do 5 aplikacji, a wszystkie będą otrzymywać wiadomości, gdy tylko się pojawią. Najlepszą praktyką jest, aby tylko jedna aplikacja miała dostęp do każdej grupy konsumenckiej, aby uniknąć duplikacji przetwarzania wiadomości i zapewnić, że po ponownym uruchomieniu wszystkie zakolejkowane wiadomości zostaną poprawnie przetworzone. Na przykład, jeśli uruchomisz swoją aplikację Functions lokalnie, a także w chmurze, obie będą przetwarzać wiadomości, co doprowadzi do duplikacji blobów przechowywanych w koncie magazynu.
+Teoretycznie z każdą grupą odbiorców może połączyć się maksymalnie 5 aplikacji i wszystkie będą otrzymywać przychodzące komunikaty. Zgodnie z najlepszymi praktykami tylko jedna aplikacja powinna uzyskiwać dostęp do każdej grupy odbiorców. Pozwala to uniknąć wielokrotnego przetwarzania komunikatów i zapewnia prawidłowe przetworzenie wszystkich zakolejkowanych komunikatów po ponownym uruchomieniu. Jeśli na przykład uruchomisz aplikację Functions lokalnie, a jednocześnie będzie ona działać w chmurze, obie aplikacje będą przetwarzać komunikaty, co doprowadzi do wielokrotnego zapisywania obiektów blob na koncie magazynu.
 
-Jeśli przejrzysz plik `function.json` dla wyzwalacza IoT Hub, który utworzyłeś we wcześniejszej lekcji, zobaczysz grupę konsumencką w sekcji wiązania wyzwalacza Event Hub:
+Jeśli przejrzysz plik `function.json` dla wyzwalacza IoT Hub utworzonego we wcześniejszej lekcji, w sekcji wiązania wyzwalacza event hub zobaczysz grupę odbiorców:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Podczas tworzenia IoT Hub, domyślnie tworzona jest grupa konsumencka `$Default`. Jeśli chcesz dodać dodatkowy wyzwalacz, możesz to zrobić, używając nowej grupy konsumenckiej.
+Podczas tworzenia IoT Hub otrzymujesz domyślnie utworzoną grupę odbiorców `$Default` . Jeśli chcesz dodać kolejny wyzwalacz, możesz to zrobić, używając nowej grupy odbiorców.
 
-> 💁 W tej lekcji użyjesz innej funkcji do testowania geofence niż tej używanej do przechowywania danych GPS. Ma to na celu pokazanie, jak używać grup konsumenckich i rozdzielać kod, aby był łatwiejszy do odczytania i zrozumienia. W aplikacji produkcyjnej istnieje wiele sposobów, w jakie można to zaprojektować - umieszczenie obu w jednej funkcji, użycie wyzwalacza na koncie magazynu do uruchomienia funkcji sprawdzającej geofence lub użycie wielu funkcji. Nie ma "jednego właściwego sposobu", wszystko zależy od reszty Twojej aplikacji i Twoich potrzeb.
+> 💁 W tej lekcji użyjesz innej funkcji do testowania geofence niż tej, która służy do przechowywania danych GPS. Ma to pokazać, jak korzystać z grup odbiorców oraz oddzielać kod, aby był łatwiejszy do odczytania i zrozumienia. W aplikacji produkcyjnej można zaprojektować architekturę na wiele sposobów — umieścić oba zadania w jednej funkcji, użyć wyzwalacza na koncie magazynu, aby uruchomić funkcję sprawdzającą geofence, albo użyć wielu funkcji. Nie ma jednego „właściwego sposobu” — wybór zależy od pozostałej części aplikacji i Twoich potrzeb.
 
-### Zadanie - utwórz nową grupę konsumencką
+### Zadanie — tworzenie nowej grupy odbiorców
 
-1. Uruchom następujące polecenie, aby utworzyć nową grupę konsumencką o nazwie `geofence` dla swojego IoT Hub:
+1. Uruchom następujące polecenie, aby utworzyć dla IoT Hub nową grupę odbiorców o nazwie `geofence` :
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę, której użyłeś dla swojego IoT Hub.
+    Zastąp `<hub_name>` nazwą używaną dla IoT Hub.
 
-1. Jeśli chcesz zobaczyć wszystkie grupy konsumenckie dla IoT Hub, uruchom następujące polecenie:
+1. Aby wyświetlić wszystkie grupy odbiorców IoT Hub, uruchom następujące polecenie:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Zamień `<hub_name>` na nazwę, której użyłeś dla swojego IoT Hub. To polecenie wyświetli wszystkie grupy konsumenckie.
+    Zastąp `<hub_name>` nazwą używaną dla IoT Hub. Zostanie wyświetlona lista wszystkich grup odbiorców.
 
     ```output
     Name      ResourceGroup
@@ -325,34 +326,34 @@ Podczas tworzenia IoT Hub, domyślnie tworzona jest grupa konsumencka `$Default`
     geofence  gps-sensor
     ```
 
-> 💁 Kiedy uruchomiłeś monitor zdarzeń IoT Hub we wcześniejszej lekcji, połączył się on z grupą konsumencką `$Default`. Dlatego nie możesz uruchomić monitora zdarzeń i wyzwalacza zdarzeń jednocześnie. Jeśli chcesz uruchomić oba, możesz użyć innych grup konsumenckich dla wszystkich swoich aplikacji Functions i zachować `$Default` dla monitora zdarzeń.
+> 💁 Gdy we wcześniejszej lekcji uruchomiono monitor zdarzeń IoT Hub, połączył się on z grupą odbiorców `$Default` . Dlatego nie można jednocześnie uruchomić monitora zdarzeń i wyzwalacza zdarzeń. Jeśli chcesz uruchomić oba, możesz użyć innych grup odbiorców dla wszystkich aplikacji funkcji, a dla monitora zdarzeń pozostawić `$Default` .
 
-### Zadanie - utwórz nowy wyzwalacz IoT Hub
+### Zadanie — tworzenie nowego wyzwalacza IoT Hub
 
-1. Dodaj nowy wyzwalacz zdarzeń IoT Hub do swojej aplikacji `gps-trigger`, którą utworzyłeś we wcześniejszej lekcji. Nazwij tę funkcję `geofence-trigger`.
+1. Dodaj nowy wyzwalacz zdarzeń IoT Hub do aplikacji funkcji `gps-trigger` utworzonej we wcześniejszej lekcji. Nazwij tę funkcję `geofence-trigger`.
 
-    > ⚠️ Możesz odwołać się do [instrukcji tworzenia wyzwalacza zdarzeń IoT Hub z projektu 2, lekcja 5, jeśli potrzebujesz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia wyzwalacza zdarzeń IoT Hub z projektu 2, lekcji 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Skonfiguruj ciąg połączenia IoT Hub w pliku `function.json`. Plik `local.settings.json` jest współdzielony między wszystkimi wyzwalaczami w aplikacji Functions.
+1. Skonfiguruj parametry połączenia IoT Hub w pliku `function.json` . Wartość `local.settings.json` jest współdzielona przez wszystkie wyzwalacze w aplikacji Function App.
 
-1. Zaktualizuj wartość `consumerGroup` w pliku `function.json`, aby odwoływała się do nowej grupy konsumenckiej `geofence`:
+1. Zaktualizuj wartość `consumerGroup` w pliku `function.json` , aby wskazywała nową `geofence` grupę odbiorców:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Będziesz potrzebować klucza subskrypcji dla swojego konta Azure Maps w tym wyzwalaczu, więc dodaj nowy wpis do pliku `local.settings.json` o nazwie `MAPS_KEY`.
+1. W tym wyzwalaczu musisz użyć klucza subskrypcji konta Azure Maps, więc dodaj nowy wpis do pliku `local.settings.json` o nazwie `MAPS_KEY`.
 
-1. Uruchom aplikację Functions, aby upewnić się, że łączy się i przetwarza wiadomości. Wyzwalacz `iot-hub-trigger` z wcześniejszej lekcji również będzie działał i przesyłał bloby do magazynu.
+1. Uruchom aplikację Functions, aby sprawdzić, czy łączy się z usługą i przetwarza komunikaty. Uruchomiona zostanie również funkcja `iot-hub-trigger` z poprzedniej lekcji, która będzie przesyłać obiekty blob do magazynu.
 
-    > Aby uniknąć duplikacji odczytów GPS w magazynie blobów, możesz zatrzymać aplikację Functions, którą masz uruchomioną w chmurze. Aby to zrobić, użyj następującego polecenia:
+    > Aby uniknąć zduplikowanych odczytów GPS w magazynie obiektów blob, możesz zatrzymać aplikację Functions działającą w chmurze. W tym celu użyj następującego polecenia:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Zamień `<functions_app_name>` na nazwę, której użyłeś dla swojej aplikacji Functions.
+    > Zastąp `<functions_app_name>` nazwą używaną dla aplikacji Functions.
     >
     > Możesz ją później ponownie uruchomić za pomocą następującego polecenia:
     >
@@ -361,15 +362,15 @@ Podczas tworzenia IoT Hub, domyślnie tworzona jest grupa konsumencka `$Default`
     >                     --name <functions_app_name>
     > ```
     >
-    > Zamień `<functions_app_name>` na nazwę, której użyłeś dla swojej aplikacji Functions.
+    > Zastąp `<functions_app_name>` nazwą używaną dla aplikacji Functions.
 
-### Zadanie - testowanie geofence z wyzwalacza
+### Zadanie — testowanie geofence z poziomu wyzwalacza
 
-We wcześniejszej części lekcji użyłeś curl, aby zapytać o geofence i sprawdzić, czy punkt znajduje się wewnątrz czy na zewnątrz. Możesz wykonać podobne zapytanie webowe z wnętrza swojego wyzwalacza.
+Wcześniej w tej lekcji użyto curl do wysłania zapytania dotyczącego geofence, aby sprawdzić, czy punkt znajduje się wewnątrz niej, czy poza nią. Podobne żądanie internetowe można wysłać z poziomu wyzwalacza.
 
-1. Aby zapytać o geofence, potrzebujesz jego UDID. Dodaj nowy wpis do pliku `local.settings.json` o nazwie `GEOFENCE_UDID` z tą wartością.
+1. Aby wysłać zapytanie dotyczące geofence, potrzebujesz jej UDID. Dodaj nowy wpis do pliku `local.settings.json` o nazwie `GEOFENCE_UDID` i ustaw tę wartość.
 
-1. Otwórz plik `__init__.py` z nowego wyzwalacza `geofence-trigger`.
+1. Otwórz plik `__init__.py` z nowego wyzwalacza `geofence-trigger` .
 
 1. Dodaj następujący import na początku pliku:
 
@@ -379,16 +380,16 @@ We wcześniejszej części lekcji użyłeś curl, aby zapytać o geofence i spra
     import requests
     ```
 
-    Pakiet `requests` pozwala na wykonywanie zapytań do API webowych. Azure Maps nie ma SDK dla Pythona, więc musisz wykonywać zapytania webowe, aby używać go w kodzie Pythona.
+    Pakiet `requests` umożliwia wykonywanie wywołań internetowych interfejsów API. Azure Maps nie ma zestawu SDK dla języka Python, dlatego aby korzystać z niego w kodzie Pythona, musisz wykonywać wywołania internetowych interfejsów API.
 
-1. Dodaj następujące 2 linie na początku metody `main`, aby uzyskać klucz subskrypcji Maps:
+1. Dodaj następujące 2 wiersze na początku metody `main` , aby pobrać klucz subskrypcji Maps:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Wewnątrz pętli `for event in events` dodaj następujący kod, aby uzyskać szerokość i długość geograficzną z każdego zdarzenia:
+1. W pętli `for event in events` dodaj poniższy kod, aby pobrać szerokość i długość geograficzną z każdego zdarzenia:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ We wcześniejszej części lekcji użyłeś curl, aby zapytać o geofence i spra
     lon = event_body['gps']['lon']
     ```
 
-    Ten kod konwertuje JSON z treści zdarzenia na słownik, a następnie wyodrębnia `lat` i `lon` z pola `gps`.
+    Ten kod konwertuje dane JSON z treści zdarzenia na słownik, a następnie wyodrębnia `lat` oraz `lon` z pola `gps` .
 
-1. Podczas używania `requests`, zamiast budować długi URL, jak to robiłeś za pomocą curl, możesz użyć tylko części URL i przekazać parametry jako słownik. Dodaj następujący kod, aby zdefiniować URL do wywołania i skonfigurować parametry:
+1. Podczas korzystania z `requests`zamiast budować długi adres URL, tak jak w przypadku curl, możesz użyć samej części adresu URL i przekazać parametry jako słownik. Dodaj poniższy kod, aby zdefiniować wywoływany adres URL i skonfigurować parametry:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ We wcześniejszej części lekcji użyłeś curl, aby zapytać o geofence i spra
     }
     ```
 
-    Elementy w słowniku `params` będą odpowiadać parom klucz-wartość, które używałeś podczas wywoływania API webowego za pomocą curl.
+    Elementy słownika `params` będą odpowiadać parom klucz-wartość użytym podczas wywoływania internetowego interfejsu API za pomocą curl.
 
-1. Dodaj następujące linie kodu, aby wywołać API webowe:
+1. Dodaj poniższe wiersze kodu, aby wywołać internetowy interfejs API:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    To wywołuje URL z parametrami i zwraca obiekt odpowiedzi.
+    Ten kod wywołuje adres URL z parametrami i otrzymuje obiekt odpowiedzi.
 
-1. Dodaj następujący kod poniżej tego:
+1. Dodaj poniższy kod:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,25 +440,25 @@ We wcześniejszej części lekcji użyłeś curl, aby zapytać o geofence i spra
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Ten kod zakłada 1 geometrię i wyodrębnia odległość z tej pojedynczej geometrii. Następnie loguje różne wiadomości w zależności od odległości.
+    Ten kod zakłada, że istnieje 1 geometria, i pobiera odległość z tej pojedynczej geometrii. Następnie rejestruje różne komunikaty w zależności od odległości.
 
-1. Uruchom ten kod. W logach zobaczysz, czy współrzędne GPS znajdują się wewnątrz czy na zewnątrz geofence, z odległością, jeśli punkt znajduje się w odległości 50 m. Wypróbuj ten kod z różnymi geofence w zależności od lokalizacji swojego czujnika GPS, spróbuj przesunąć czujnik (na przykład podłączony do WiFi z telefonu komórkowego lub z różnymi współrzędnymi na wirtualnym urządzeniu IoT), aby zobaczyć tę zmianę.
+1. Uruchom ten kod. W wynikach rejestrowania zobaczysz, czy współrzędne GPS znajdują się wewnątrz geofence, czy poza nią; jeśli punkt jest oddalony o mniej niż 50 m, zobaczysz również odległość. Wypróbuj ten kod z różnymi geofence odpowiadającymi lokalizacji czujnika GPS; spróbuj przemieszczać czujnik (na przykład podłączony przez Wi-Fi do telefonu komórkowego, lub użyć różnych współrzędnych na wirtualnym urządzeniu IoT) i sprawdź, jak to wpływa na wynik.
 
-1. Gdy będziesz gotowy, wdroż ten kod do swojej aplikacji Functions w chmurze. Nie zapomnij wdrożyć nowych ustawień aplikacji.
+1. Gdy wszystko będzie gotowe, wdróż ten kod do aplikacji Functions w chmurze. Pamiętaj o wdrożeniu nowych ustawień aplikacji.
 
-    > ⚠️ Możesz odwołać się do [instrukcji przesyłania ustawień aplikacji z projektu 2, lekcja 5, jeśli potrzebujesz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji przesyłania ustawień aplikacji z projektu 2, lekcji 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Możesz odwołać się do [instrukcji wdrażania aplikacji Functions z projektu 2, lekcja 5, jeśli potrzebujesz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji wdrażania aplikacji Functions z projektu 2, lekcji 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Kod ten znajdziesz w folderze [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions).
+> 💁 Ten kod znajdziesz w folderze [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Wyzwanie
 
-W tej lekcji dodałeś jeden geofence za pomocą pliku GeoJSON z jednym wielokątem. Możesz przesłać wiele wielokątów jednocześnie, pod warunkiem, że mają różne wartości `geometryId` w sekcji `properties`.
+W tej lekcji dodano jedną geofence za pomocą pliku GeoJSON zawierającego pojedynczy wielokąt. Można jednocześnie przesłać wiele wielokątów, pod warunkiem że mają różne wartości `geometryId` w sekcji `properties` .
 
-Spróbuj przesłać plik GeoJSON z wieloma wielokątami i dostosuj swój kod, aby znaleźć, który wielokąt jest najbliższy współrzędnym GPS lub w którym się znajdują.
+Spróbuj przesłać plik GeoJSON zawierający wiele wielokątów i zmodyfikować kod tak, aby znajdował wielokąt, do którego współrzędne GPS są najbliżej lub w którego obrębie się znajdują.
 
 ## Quiz po lekcji
 
@@ -465,13 +466,17 @@ Spróbuj przesłać plik GeoJSON z wieloma wielokątami i dostosuj swój kod, ab
 
 ## Przegląd i samodzielna nauka
 
-* Przeczytaj więcej o geofence i ich zastosowaniach na [stronie Geofencing na Wikipedii](https://en.wikipedia.org/wiki/Geo-fence).
-* Przeczytaj więcej o API geofence Azure Maps na [dokumentacji Microsoft Azure Maps Spatial - Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Przeczytaj więcej o grupach konsumenckich w [Funkcje i terminologia w Azure Event Hubs - dokumentacja Event consumers na Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers).
+* Więcej informacji o geofence i niektórych przypadkach ich użycia znajdziesz na stronie [Geofencing w Wikipedii](https://en.wikipedia.org/wiki/Geo-fence).
+* Więcej informacji o interfejsie API geofence Azure Maps znajdziesz w dokumentacji [Microsoft Azure Maps Spatial — Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Więcej informacji o grupach odbiorców znajdziesz w dokumentacji [Funkcje i terminologia w Azure Event Hubs — odbiorcy zdarzeń w dokumentacji Microsoft](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Zadanie
 
 [Wysyłanie powiadomień za pomocą Twilio](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

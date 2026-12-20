@@ -1,17 +1,19 @@
-# Palyginkite ir kontrastuokite mikrovaldiklius bei vieno plokštės kompiuterius
+# Palyginkite mikrovaldiklius ir vienos plokštės kompiuterius
 
 ## Instrukcijos
 
-Ši pamoka apėmė mikrovaldiklius ir vieno plokštės kompiuterius. Sukurkite lentelę, kurioje palygintumėte ir kontrastuotumėte juos, ir nurodykite bent 2 priežastis, kodėl naudotumėte mikrovaldiklį vietoj vieno plokštės kompiuterio, bei bent 2 priežastis, kodėl naudotumėte vieno plokštės kompiuterį vietoj mikrovaldiklio.
+Šioje pamokoje aptarėme mikrovaldiklius ir vienos plokštės kompiuterius. Sudarykite lentelę, kurioje juos palygintumėte, ir nurodykite bent 2 priežastis, kodėl rinktumėtės mikrovaldiklį, o ne vienos plokštės kompiuterį, ir bent 2 priežastis, kodėl rinktumėtės vienos plokštės kompiuterį, o ne mikrovaldiklį.
 
 ## Vertinimo kriterijai
 
 | Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
-| ---------- | ------- | ---------- | ---------------- |
-| Sukurti lentelę, palyginančią mikrovaldiklius su vieno plokštės kompiuteriais | Sukurtas sąrašas su keliais elementais, teisingai palyginant ir kontrastuojant | Sukurtas sąrašas su tik keliais elementais | Sukurtas sąrašas su vienu elementu arba nepavyko sukurti sąrašo |
-| Priežastys, kodėl naudoti vieną vietoj kito | Pateiktos 2 ar daugiau priežasčių mikrovaldikliams ir 2 ar daugiau priežasčių vieno plokštės kompiuteriams | Pateiktos tik 1-2 priežastys mikrovaldikliams ir 1-2 priežastys vieno plokštės kompiuteriams | Nepavyko pateikti bent 1 priežasties mikrovaldikliams arba vieno plokštės kompiuteriams |
+| -------- | --------- | -------- | ----------------- |
+| Sudarykite lentelę, kurioje palygintumėte mikrovaldiklius ir vienos plokštės kompiuterius | Teisingai sudarė sąrašą, kuriame keliais aspektais juos palygino ir nurodė skirtumus | Sudarė tik kelių punktų sąrašą | Sugebėjo nurodyti tik vieną palyginimo aspektą arba negalėjo nurodyti nė vieno |
+| Priežastys, kodėl verta rinktis vieną, o ne kitą | Pateikė 2 ar daugiau priežasčių, kodėl verta rinktis mikrovaldiklius, ir 2 ar daugiau priežasčių, kodėl verta rinktis vienos plokštės kompiuterius | Pateikė tik 1–2 priežastis, kodėl verta rinktis mikrovaldiklį, ir 1–2 priežastis, kodėl verta rinktis vienos plokštės kompiuterį | Negalėjo pateikti nė vienos ar daugiau priežasčių, kodėl verta rinktis mikrovaldiklį arba vienos plokštės kompiuterį |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

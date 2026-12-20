@@ -1,60 +1,60 @@
-# Lue GPS-data - Wio Terminal
+# GPS-tietojen lukeminen – Wio Terminal
 
-Tässä osassa oppituntia lisäät GPS-anturin Wio Terminal -laitteeseesi ja luet sen antamia arvoja.
+Tässä oppitunnin osassa lisäät Wio Terminaliin GPS-anturin ja luet siitä arvoja.
 
 ## Laitteisto
 
 Wio Terminal tarvitsee GPS-anturin.
 
-Käytettävä anturi on [Grove GPS Air530 -anturi](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tämä anturi voi yhdistyä useisiin GPS-järjestelmiin nopeaa ja tarkkaa paikannusta varten. Anturi koostuu kahdesta osasta - anturin ydinelektroniikasta ja ohuella johdolla liitetystä ulkoisesta antennista, joka vastaanottaa satelliittien radiotaajuuksia.
+Käyttämäsi anturi on [Grove GPS Air530 -anturi](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Tämä anturi voi muodostaa yhteyden useisiin GPS-järjestelmiin, mikä mahdollistaa nopean ja tarkan paikannuksen. Anturissa on kaksi osaa: anturin elektroniikka ja ulkoinen antenni, joka on yhdistetty siihen ohuella johdolla satelliittien lähettämien radioaaltojen vastaanottamiseksi.
 
-Tämä on UART-anturi, joten se lähettää GPS-dataa UARTin kautta.
+Tämä on UART-anturi, joten se lähettää GPS-tietoja UARTin kautta.
 
-### Yhdistä GPS-anturi
+### GPS-anturin liittäminen
 
-Grove GPS -anturi voidaan liittää Wio Terminal -laitteeseen.
+Grove GPS -anturin voi liittää Wio Terminaliin.
 
-#### Tehtävä - yhdistä GPS-anturi
+#### Tehtävä – GPS-anturin liittäminen
 
-Yhdistä GPS-anturi.
+Liitä GPS-anturi.
 
 ![Grove GPS -anturi](../../../../../translated_images/fi/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Työnnä Grove-kaapelin toinen pää GPS-anturin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Liitä Grove-kaapelin toinen pää GPS-anturin liitäntään. Se sopii paikalleen vain yhdellä tavalla.
 
-1. Kun Wio Terminal ei ole kytketty tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin vasemmanpuoleiseen Grove-liittimeen, kun katsot näyttöä. Tämä liitin on lähimpänä virtapainiketta.
+1. Kun Wio Terminal ei ole liitettynä tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminalin vasemmanpuoleiseen Grove-liitäntään, kun katsot näyttöä. Tämä on virtapainiketta lähinnä oleva liitäntä.
 
-    ![Grove GPS -anturi liitetty vasempaan liittimeen](../../../../../translated_images/fi/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Grove GPS -anturi liitettynä vasemmanpuoleiseen liitäntään](../../../../../translated_images/fi/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Aseta GPS-anturi niin, että siihen liitetty antenni on näkyvissä taivaalle - mieluiten avoimen ikkunan vieressä tai ulkona. On helpompi saada selkeä signaali, kun antennin edessä ei ole esteitä.
+1. Aseta GPS-anturi niin, että siihen liitetyllä antennilla on esteetön näkymä taivaalle – mieluiten avoimen ikkunan viereen tai ulos. Signaali on selkeämpi, kun antennin ja taivaan välissä ei ole esteitä.
 
-1. Nyt voit liittää Wio Terminalin tietokoneeseesi.
+1. Voit nyt liittää Wio Terminalin tietokoneeseesi.
 
-1. GPS-anturissa on kaksi LED-valoa - sininen LED vilkkuu, kun dataa lähetetään, ja vihreä LED vilkkuu sekunnin välein, kun se vastaanottaa dataa satelliiteista. Varmista, että sininen LED vilkkuu, kun käynnistät Wio Terminalin. Muutaman minuutin kuluttua vihreän LEDin pitäisi alkaa vilkkua - jos ei, saatat joutua siirtämään antennia.
+1. GPS-anturissa on kaksi merkkivaloa: sininen LED vilkkuu, kun tietoja lähetetään, ja vihreä LED vilkkuu sekunnin välein, kun satelliiteista vastaanotetaan tietoja. Varmista, että sininen LED vilkkuu, kun käynnistät Wio Terminalin. Vihreä LED alkaa vilkkua muutaman minuutin kuluttua. Jos näin ei tapahdu, antennin paikkaa on ehkä muutettava.
 
-## Ohjelmoi GPS-anturi
+## GPS-anturin ohjelmointi
 
-Nyt Wio Terminal voidaan ohjelmoida käyttämään liitettyä GPS-anturia.
+Wio Terminal voidaan nyt ohjelmoida käyttämään siihen liitettyä GPS-anturia.
 
-### Tehtävä - ohjelmoi GPS-anturi
+### Tehtävä – GPS-anturin ohjelmointi
 
 Ohjelmoi laite.
 
-1. Luo uusi Wio Terminal -projekti käyttämällä PlatformIO:ta. Nimeä tämä projekti `gps-sensor`. Lisää koodi `setup`-funktioon sarjaportin konfiguroimiseksi.
+1. Luo PlatformIO:lla uusi Wio Terminal -projekti. Anna projektille nimeksi `gps-sensor`. Lisää koodia `setup` -funktioon sarjaportin määrittämiseksi.
 
-1. Lisää seuraava include-direktiivi `main.cpp`-tiedoston alkuun. Tämä sisältää otsikkotiedoston, jossa on funktioita vasemman Grove-portin konfiguroimiseksi UARTille.
+1. Lisää seuraava include-direktiivi `main.cpp` tiedoston alkuun. Se tuo mukaan otsikkotiedoston, jossa on funktioita vasemmanpuoleisen Grove-portin määrittämiseen UARTia varten.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Tämän jälkeen lisää seuraava koodirivi määrittääksesi sarjaporttiyhteyden UART-porttiin:
+1. Lisää tämän alle seuraava koodirivi UART-portin sarjaporttiyhteyden määrittämiseksi:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Sinun täytyy lisätä koodia ohjaamaan joitakin sisäisiä signaalinkäsittelijöitä tähän sarjaporttiin. Lisää seuraava koodi `Serial3`-määrittelyn alle:
+1. Lisää koodia, joka ohjaa jotkin sisäiset signaalinkäsittelijät tähän sarjaporttiin. Lisää seuraava koodi `Serial3` määrityksen alle:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Ohjelmoi laite.
     }
     ```
 
-1. `setup`-funktiossa, kohdassa, jossa `Serial`-portti konfiguroidaan, konfiguroi UART-sarjaportti seuraavalla koodilla:
+1. Määritä UART-sarjaportti seuraavalla koodilla `setup` -funktion sisällä siinä kohdassa, jossa `Serial` portti määritetään:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Ohjelmoi laite.
     delay(1000);
     ```
 
-1. Tämän koodin alle `setup`-funktiossa lisää seuraava koodi yhdistääksesi Grove-pinnin sarjaporttiin:
+1. Lisää tämän koodin alle `setup` -funktioon seuraava koodi Grove-nastan liittämiseksi sarjaporttiin:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Lisää seuraava funktio ennen `loop`-funktiota lähettääksesi GPS-dataa sarjamonitoriin:
+1. Lisää seuraava funktio ennen `loop` -funktiota GPS-tietojen lähettämiseksi sarjamonitoriin:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Ohjelmoi laite.
     }
     ```
 
-1. Lisää `loop`-funktioon seuraava koodi lukeaksesi UART-sarjaportista ja tulostaaksesi tulosteen sarjamonitoriin:
+1. Lisää `loop` -funktioon seuraava koodi UART-sarjaportista lukemista ja tulosteen näyttämistä sarjamonitorissa varten:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Ohjelmoi laite.
     delay(1000);
     ```
 
-    Tämä koodi lukee UART-sarjaportista. `readStringUntil`-funktio lukee, kunnes se kohtaa lopetusmerkin, tässä tapauksessa rivinvaihdon. Tämä lukee kokonaisen NMEA-lauseen (NMEA-lauseet päättyvät rivinvaihtomerkkiin). Niin kauan kuin dataa voidaan lukea UART-sarjaportista, se luetaan ja lähetetään sarjamonitoriin `printGPSData`-funktion kautta. Kun dataa ei enää voida lukea, `loop` viivästyy yhden sekunnin (1 000 ms).
+    Tämä koodi lukee UART-sarjaportista. `readStringUntil` -funktio lukee merkkiin asti, joka päättää lukemisen; tässä tapauksessa se on rivinvaihto. Näin luetaan kokonainen NMEA-lause (NMEA-lauseet päätetään rivinvaihtomerkillä). Niin kauan kuin UART-sarjaportista voidaan lukea tietoja, ne luetaan ja lähetetään sarjamonitoriin `printGPSData` -funktion kautta. Kun uusia tietoja ei enää voida lukea, `loop` viivyttää yhden sekunnin ajan (1 000 ms).
 
-1. Rakenna ja lataa koodi Wio Terminal -laitteeseen.
+1. Käännä koodi ja lataa se Wio Terminaliin.
 
-1. Kun koodi on ladattu, voit tarkastella GPS-dataa sarjamonitorin avulla.
+1. Kun koodi on ladattu, voit tarkastella GPS-tietoja sarjamonitorissa.
 
     ```output
     > Executing task: platformio device monitor <
@@ -137,9 +137,11 @@ Ohjelmoi laite.
 
 > 💁 Löydät tämän koodin [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) -kansiosta.
 
-😀 GPS-anturiohjelmasi onnistui!
+😀 GPS-anturin ohjelma toimi onnistuneesti!!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

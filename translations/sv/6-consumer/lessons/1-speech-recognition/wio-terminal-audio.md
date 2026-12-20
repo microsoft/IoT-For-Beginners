@@ -1,26 +1,26 @@
-# Fånga ljud - Wio Terminal
+# Spela in ljud – Wio Terminal
 
-I den här delen av lektionen kommer du att skriva kod för att fånga ljud på din Wio Terminal. Ljudinspelningen kommer att styras av en av knapparna på ovansidan av Wio Terminal.
+I den här delen av lektionen skriver du kod för att spela in ljud på din Wio Terminal. Ljudinspelningen styrs med en av knapparna på ovansidan av Wio Terminal.
 
-## Programmera enheten för att fånga ljud
+## Programmera enheten för att spela in ljud
 
-Du kan fånga ljud från mikrofonen med hjälp av C++-kod. Wio Terminal har endast 192KB RAM, vilket inte räcker för att fånga mer än ett par sekunder av ljud. Den har dock 4MB flashminne, vilket kan användas istället för att spara inspelat ljud.
+Du kan spela in ljud från mikrofonen med C++-kod. Wio Terminal har bara 192 KB RAM, vilket inte räcker för att spela in mer än ett par sekunders ljud. Den har också 4 MB flashminne, som därför kan användas i stället för att spara inspelat ljud.
 
-Den inbyggda mikrofonen fångar en analog signal som omvandlas till en digital signal som Wio Terminal kan använda. När ljud fångas måste datan samlas in vid rätt tidpunkt – till exempel, för att fånga ljud vid 16KHz måste ljudet samplas exakt 16 000 gånger per sekund, med lika stora intervall mellan varje prov. Istället för att använda din kod för detta kan du använda Direct Memory Access Controller (DMAC). Detta är en krets som kan fånga en signal från en källa och skriva till minnet utan att avbryta koden som körs på processorn.
+Den inbyggda mikrofonen fångar upp en analog signal, som omvandlas till en digital signal som Wio Terminal kan använda. När ljud spelas in måste data samlas in vid rätt tidpunkter – om du till exempel vill spela in ljud med 16 kHz måste ljudet samlas in exakt 16 000 gånger per sekund, med lika långa intervall mellan varje sampling. I stället för att låta din kod göra detta kan du använda styrenheten för direkt minnesåtkomst (DMAC). Det är en krets som kan fånga upp en signal från någonstans och skriva den till minnet utan att avbryta koden som körs på processorn.
 
-✅ Läs mer om DMA på [Wikipedia-sidan om direktminnesåtkomst](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Läs mer om DMA på [Wikipedias sida om direkt minnesåtkomst](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Ljud från mikrofonen går till en ADC och sedan till DMAC. Detta skriver till en buffert. När denna buffert är full bearbetas den och DMAC skriver till en andra buffert](../../../../../translated_images/sv/dmac-adc-buffers.4509aee49145c90b.webp)
+![Ljudet från mikrofonen går till en ADC och sedan till DMAC. Den skriver till en buffert. När bufferten är full bearbetas den, och DMAC skriver till en andra buffert](../../../../../translated_images/sv/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC kan fånga ljud från ADC vid fasta intervall, till exempel 16 000 gånger per sekund för 16KHz-ljud. Den kan skriva denna inspelade data till en förallokerad minnesbuffert, och när denna är full görs den tillgänglig för din kod att bearbeta. Användning av detta minne kan fördröja ljudinspelningen, men du kan ställa in flera buffertar. DMAC skriver till buffert 1, och när den är full meddelar den din kod att bearbeta buffert 1, medan DMAC skriver till buffert 2. När buffert 2 är full meddelar den din kod och går tillbaka till att skriva till buffert 1. På så sätt, så länge du bearbetar varje buffert snabbare än det tar att fylla en, kommer du inte att förlora någon data.
+DMAC kan spela in ljud från ADC:n med fasta intervall, till exempel 16 000 gånger per sekund för ljud med 16 kHz. Den kan skriva de insamlade data till en förallokerad minnesbuffert och göra dem tillgängliga för din kod när bufferten är full. Att använda det här minnet kan fördröja ljudinspelningen, men du kan konfigurera flera buffertar. DMAC skriver till buffert 1 och meddelar sedan din kod att bearbeta buffert 1 när den är full, medan DMAC skriver till buffert 2. När buffert 2 är full meddelar den din kod och börjar åter skriva till buffert 1. Så länge du bearbetar varje buffert på kortare tid än det tar att fylla en buffert förlorar du inga data.
 
-När varje buffert har fångats kan den skrivas till flashminnet. Flashminne måste skrivas till med definierade adresser, där du specificerar var och hur mycket som ska skrivas, liknande att uppdatera en array av bytes i minnet. Flashminne har granularitet, vilket innebär att raderings- och skrivoperationer inte bara måste vara av en fast storlek utan också anpassas till den storleken. Till exempel, om granulariteten är 4096 bytes och du begär en radering vid adress 4200, kan det radera all data från adress 4096 till 8192. Detta innebär att när du skriver ljuddata till flashminnet måste det ske i rätt storleksblock.
+När varje buffert har fyllts kan den skrivas till flashminnet. Flashminne måste skrivas med angivna adresser, där man anger var och hur mycket som ska skrivas, ungefär som när man uppdaterar en byte-array i minnet. Flashminne har en kornighet, vilket innebär att raderings- och skrivåtgärder inte bara måste ha en fast storlek, utan även vara justerade efter den storleken. Om kornigheten till exempel är 4 096 byte och du begär en radering vid adress 4 200 kan alla data från adress 4 096 till 8 192 raderas. Därför måste ljuddata delas upp i delar av rätt storlek när de skrivs till flashminnet.
 
-### Uppgift - konfigurera flashminne
+### Uppgift – konfigurera flashminnet
 
-1. Skapa ett helt nytt Wio Terminal-projekt med PlatformIO. Kalla detta projekt `smart-timer`. Lägg till kod i `setup`-funktionen för att konfigurera seriell port.
+1. Skapa ett helt nytt Wio Terminal-projekt med PlatformIO. Ge projektet namnet `smart-timer`. Lägg till kod i `setup` funktionen för att konfigurera serieporten.
 
-1. Lägg till följande biblioteksberoenden i `platformio.ini`-filen för att få åtkomst till flashminnet:
+1. Lägg till följande biblioteksberoenden i `platformio.ini` filen för att få åtkomst till flashminnet:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Öppna filen `main.cpp` och lägg till följande inkluderingsdirektiv för flashminnesbiblioteket högst upp i filen:
+1. Öppna `main.cpp` filen och lägg till följande include-direktiv högst upp i filen för flashminnesbiblioteket:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD står för Serial Flash Universal Driver och är ett bibliotek designat för att fungera med alla flashminneskretsar.
+    > 🎓 SFUD står för Serial Flash Universal Driver och är ett bibliotek som är utformat för att fungera med alla flashminneskretsar
 
-1. I `setup`-funktionen, lägg till följande kod för att konfigurera flashlagringsbiblioteket:
+1. I `setup` funktionen lägger du till följande kod för att konfigurera flashlagringsbiblioteket:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Detta loopar tills SFUD-biblioteket är initierat och aktiverar sedan snabba läsningar. Det inbyggda flashminnet kan nås med hjälp av ett Queued Serial Peripheral Interface (QSPI), en typ av SPI-kontroller som möjliggör kontinuerlig åtkomst via en kö med minimal processoranvändning. Detta gör det snabbare att läsa och skriva till flashminnet.
+    Detta körs i en loop tills SFUD-biblioteket har initierats och aktiverar sedan snabbläsning. Det inbyggda flashminnet kan nås via ett Queued Serial Peripheral Interface (QSPI), en typ av SPI-styrenhet som möjliggör kontinuerlig åtkomst via en kö med minimal processoranvändning. Det gör läsning och skrivning till flashminnet snabbare.
 
 1. Skapa en ny fil i mappen `src` som heter `flash_writer.h`.
 
-1. Lägg till följande högst upp i denna fil:
+1. Lägg till följande högst upp i filen:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     #include <sfud.h>
     ```
 
-    Detta inkluderar några nödvändiga headerfiler, inklusive headerfilen för SFUD-biblioteket för att interagera med flashminnet.
+    Detta inkluderar några nödvändiga headerfiler, bland annat headerfilen för SFUD-biblioteket som används för att kommunicera med flashminnet
 
-1. Definiera en klass i denna nya headerfil som heter `FlashWriter`:
+1. Definiera en klass i den här nya headerfilen som heter `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     };
     ```
 
-1. I den privata sektionen, lägg till följande kod:
+1. I `private` avsnittet lägger du till följande kod:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     const sfud_flash *_flash;
     ```
 
-    Detta definierar några fält för bufferten som används för att lagra data innan den skrivs till flashminnet. Det finns en byte-array, `_sfudBuffer`, för att skriva data till, och när denna är full skrivs datan till flashminnet. Fältet `_sfudBufferPos` lagrar den aktuella positionen att skriva till i denna buffert, och `_sfudBufferWritePos` lagrar positionen i flashminnet att skriva till. `_flash` är en pekare till flashminnet att skriva till – vissa mikrokontroller har flera flashminneskretsar.
+    Detta definierar några fält för bufferten som används för att lagra data innan de skrivs till flashminnet. Det finns en byte-array, `_sfudBuffer`, dit data skrivs. När den är full skrivs data till flashminnet. Fältet `_sfudBufferPos` lagrar den aktuella platsen att skriva till i den här bufferten, och fältet `_sfudBufferWritePos` lagrar platsen i flashminnet som data ska skrivas till. `_flash` är en pekare till flashminnet som data ska skrivas till – vissa mikrokontroller har flera flashminneskretsar.
 
-1. Lägg till följande metod i den publika sektionen för att initiera denna klass:
+1. Lägg till följande metod i avsnittet `public` för att initiera den här klassen:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Detta konfigurerar flashminnet på Wio Terminal för att skriva till och ställer in buffertarna baserat på flashminnets granularitet. Detta är i en `init`-metod istället för en konstruktor eftersom detta måste anropas efter att flashminnet har konfigurerats i `setup`-funktionen.
+    Detta konfigurerar flashminnet i Wio Terminal för skrivning och ställer in buffertarna utifrån flashminnets kornstorlek. Detta görs i en `init` metod i stället för i en konstruktor, eftersom den måste anropas efter att flashminnet har konfigurerats i `setup` funktionen.
 
-1. Lägg till följande kod i den publika sektionen:
+1. Lägg till följande kod i avsnittet `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Denna kod definierar metoder för att skriva bytes till flashlagringssystemet. Det fungerar genom att skriva till en minnesbuffert som har rätt storlek för flashminnet, och när denna är full skrivs den till flashminnet, vilket raderar eventuell befintlig data på den platsen. Det finns också en `flushSfudBuffer` för att skriva en ofullständig buffert, eftersom den data som fångas inte kommer att vara exakta multiplar av granulariteten, så den sista delen av datan måste skrivas.
+    Den här koden definierar metoder för att skriva byte till flashlagringssystemet. Den fungerar genom att skriva till en minnesbuffert som har rätt storlek för flashminnet. När bufferten är full skrivs den till flashminnet och eventuella befintliga data på den platsen raderas. Det finns också en `flushSfudBuffer` för att skriva en ofullständig buffert, eftersom de insamlade data inte kommer att vara en exakt multipel av kornstorleken. Därför måste den sista delen av data skrivas.
 
-    > 💁 Den sista delen av datan kommer att skriva ytterligare oönskad data, men detta är okej eftersom endast den data som behövs kommer att läsas.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Uppgift - konfigurera ljudinspelning
+### Uppgift – konfigurera ljudinspelning
 
 1. Skapa en ny fil i mappen `src` som heter `config.h`.
 
-1. Lägg till följande högst upp i denna fil:
+1. Lägg till följande högst upp i filen:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     #define ADC_BUF_LEN 1600
     ```
 
-    Denna kod ställer in några konstanter för ljudinspelningen.
+    Den här koden definierar några konstanter för ljudinspelningen.
 
-    | Konstant              | Värde  | Beskrivning |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Samplingsfrekvensen för ljudet. 16 000 är 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Längden på ljudet som ska spelas in. Detta är inställt på 4 sekunder. För att spela in längre ljud, öka detta. |
-    | SAMPLES               | 64000  | Det totala antalet ljudprover som kommer att spelas in. Inställt på samplingsfrekvensen * antalet sekunder |
-    | BUFFER_SIZE           | 128044 | Storleken på ljudbufferten som ska fångas. Ljudet kommer att spelas in som en WAV-fil, som är 44 bytes header och sedan 128 000 bytes ljuddata (varje prov är 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | Storleken på buffertarna som används för att fånga ljud från DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Om du tycker att 4 sekunder är för kort för att begära en timer kan du öka värdet på `SAMPLE_LENGTH_SECONDS`, och alla andra värden kommer att räknas om.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
 1. Skapa en ny fil i mappen `src` som heter `mic.h`.
 
-1. Lägg till följande högst upp i denna fil:
+1. Lägg till följande högst upp i filen:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     #include "flash_writer.h"
     ```
 
-    Detta inkluderar några nödvändiga headerfiler, inklusive `config.h` och `FlashWriter`-headerfilerna.
+    Detta inkluderar några nödvändiga headerfiler, däribland `config.h` och `FlashWriter` headerfilerna.
 
-1. Lägg till följande för att definiera en `Mic`-klass som kan fånga från mikrofonen:
+1. Lägg till följande för att definiera en `Mic` klass som kan spela in ljud från mikrofonen:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     Mic mic;
     ```
 
-    Denna klass har för närvarande endast ett par fält för att spåra om inspelningen har startat och om en inspelning är redo att användas. När DMAC är konfigurerad skriver den kontinuerligt till minnesbuffertar, så flaggan `_isRecording` avgör om dessa ska bearbetas eller ignoreras. Flaggan `_isRecordingReady` kommer att sättas när de nödvändiga 4 sekunderna av ljud har spelats in. Fältet `_writer` används för att spara ljuddata till flashminnet.
+    Den här klassen har för närvarande bara ett par fält för att hålla reda på om inspelningen har startat och om en inspelning är redo att användas. När DMAC har konfigurerats skriver den kontinuerligt till minnesbuffertar, så `_isRecording` flaggan avgör om dessa ska bearbetas eller ignoreras. Flaggan `_isRecordingReady` ställs in när de nödvändiga fyra sekunderna av ljud har spelats in. Fältet `_writer` används för att spara ljuddata i flashminnet.
 
-    En global variabel deklareras sedan för en instans av `Mic`-klassen.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Lägg till följande kod i den privata sektionen av `Mic`-klassen:
+1. Lägg till följande kod i avsnittet `private` i `Mic` klassen:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Denna kod definierar en `configureDmaAdc`-metod som konfigurerar DMAC, kopplar den till ADC och ställer in den för att fylla två olika alternerande buffertar, `_adc_buf_0` och `_adc_buf_1`.
+    Den här koden definierar en `configureDmaAdc` metod som konfigurerar DMAC, ansluter den till ADC:n och ställer in den så att den fyller två olika buffertar växelvis, `_adc_buf_0` och `_adc_buf_0`.
 
-    > 💁 En av nackdelarna med mikrokontrollerutveckling är komplexiteten i koden som behövs för att interagera med hårdvaran, eftersom din kod körs på en mycket låg nivå och interagerar direkt med hårdvaran. Denna kod är mer komplex än vad du skulle skriva för en enkortsdator eller stationär dator eftersom det inte finns något operativsystem som hjälper till. Det finns vissa bibliotek som kan förenkla detta, men det finns fortfarande mycket komplexitet.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Nedanför detta, lägg till följande kod:
+1. Lägg till följande kod nedanför:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Denna kod definierar WAV-headern som en struktur som tar upp 44 bytes minne. Den skriver detaljer till den om ljudfilens frekvens, storlek och antal kanaler. Denna header skrivs sedan till flashminnet.
+    Den här koden definierar WAV-headern som en struct som upptar 44 byte minne. Den innehåller information om ljudfilens samplingsfrekvens, storlek och antal kanaler. Headern skrivs sedan till flashminnet
 
-1. Nedanför denna kod, lägg till följande för att deklarera en metod som ska anropas när ljudbuffertarna är redo att bearbetas:
+1. Lägg till följande kod nedanför för att deklarera en metod som anropas när ljudbuffertarna är redo att bearbetas:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Ljudbuffertarna är arrayer av 16-bitars heltal som innehåller ljudet från ADC. ADC returnerar 12-bitars osignerade värden (0-1023), så dessa måste konverteras till 16-bitars signerade värden och sedan konverteras till 2 bytes för att lagras som rå binär data.
+    Ljudbuffertarna är arrayer med 16-bitars heltal som innehåller ljudet från ADC:n. ADC:n returnerar 12-bitars osignerade värden (0-1023), så dessa måste konverteras till 16-bitars signerade värden och sedan till två byte för att lagras som rå binärdata.
 
-    Dessa bytes skrivs till flashminnesbuffertarna. Skrivningen börjar vid index 44 – detta är offseten från de 44 bytes som skrivits som WAV-filens header. När alla bytes som behövs för den önskade ljudlängden har fångats skrivs den återstående datan till flashminnet.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. I den publika sektionen av `Mic`-klassen, lägg till följande kod:
+1. I avsnittet `public` i `Mic` klassen lägger du till följande kod:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Denna kod kommer att anropas av DMAC för att meddela din kod att bearbeta buffertarna. Den kontrollerar att det finns data att bearbeta och anropar metoden `audioCallback` med relevant buffert.
+    Den här koden anropas av DMAC för att tala om för din kod att bearbeta buffertarna. Den kontrollerar om det finns data att bearbeta och anropar metoden `audioCallback` med den relevanta bufferten.
 
-1. Utanför klassen, efter deklarationen `Mic mic;`, lägg till följande kod:
+1. Utanför klassen, efter deklarationen av `Mic mic;` lägger du till följande kod:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    `DMAC_1_Handler` kommer att anropas av DMAC när buffertarna är redo att bearbetas. Denna funktion hittas via namn, så den behöver bara existera för att anropas.
+    funktionen `DMAC_1_Handler` anropas av DMAC när buffertarna är redo att bearbetas. Funktionen hittas med hjälp av namnet, så den behöver bara finnas för att kunna anropas.
 
-1. Lägg till följande två metoder i den publika sektionen av `Mic`-klassen:
+1. Lägg till följande två metoder i avsnittet `public` i `Mic` klassen:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    `init`-metoden innehåller kod för att initiera `Mic`-klassen. Denna metod ställer in rätt spänning för Mic-pinnen, konfigurerar flashminnesskrivaren, skriver WAV-filens header och konfigurerar DMAC. `reset`-metoden återställer flashminnet och skriver om headern efter att ljudet har fångats och använts.
+    Metoden `init` innehåller kod för att initiera klassen `Mic` . Metoden ställer in rätt spänning för mikrofonnålen, konfigurerar flashminnesskrivaren, skriver WAV-filens header och konfigurerar DMAC. Metoden `reset` återställer flashminnet och skriver om headern när ljudet har spelats in och använts.
 
-### Uppgift - fånga ljud
+### Uppgift – spela in ljud
 
-1. I filen `main.cpp`, lägg till ett inkluderingsdirektiv för headerfilen `mic.h`:
+1. I `main.cpp` filen lägger du till ett include-direktiv för headerfilen `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. I `setup`-funktionen, initiera C-knappen. Ljudinspelningen startar när denna knapp trycks in och fortsätter i 4 sekunder:
+1. I funktionen `setup` initierar du C-knappen. Ljudinspelningen börjar när knappen trycks ned och fortsätter i fyra sekunder:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Nedanför detta, initiera mikrofonen och skriv sedan till konsolen att ljud är redo att fångas:
+1. Nedanför initierar du mikrofonen och skriver sedan ut ett meddelande i konsolen om att ljudet är redo att spelas in:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     Serial.println("Ready.");
     ```
 
-1. Ovanför `loop`-funktionen, definiera en funktion för att bearbeta det inspelade ljudet. För tillfället gör denna funktion ingenting, men senare i lektionen kommer den att skicka talet för att omvandlas till text:
+1. Ovanför funktionen `loop` definierar du en funktion som bearbetar det inspelade ljudet. För tillfället gör den ingenting, men senare i lektionen skickar den talet för att omvandlas till text:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-1. Lägg till följande i `loop`-funktionen:
+1. Lägg till följande i funktionen `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     }
     ```
 
-    Denna kod kontrollerar C-knappen, och om denna trycks in och inspelningen inte har startat, sätts fältet `_isRecording` i `Mic`-klassen till true. Detta kommer att göra att metoden `audioCallback` i `Mic`-klassen lagrar ljud tills 4 sekunder har spelats in. När 4 sekunder av ljud har spelats in sätts fältet `_isRecording` till false och fältet `_isRecordingReady` till true. Detta kontrolleras sedan i `loop`-funktionen, och när det är sant anropas funktionen `processAudio`, och sedan återställs `Mic`-klassen.
+    Den här koden kontrollerar C-knappen. Om den trycks ned och inspelningen inte har startat, ställs fältet `_isRecording` i `Mic` klassen in på true. Då lagrar metoden `audioCallback` i `Mic` klassen ljud tills fyra sekunder har spelats in. När fyra sekunder ljud har spelats in ställs fältet `_isRecording` in på false och fältet `_isRecordingReady` in på true. Detta kontrolleras sedan i funktionen `loop` , och när värdet är true anropas funktionen `processAudio` varefter mikrofonklassen återställs.
 
-1. Bygg denna kod, ladda upp den till din Wio Terminal och testa den via seriell monitor. Tryck på C-knappen (den till vänster, närmast strömbrytaren) och prata. 4 sekunder av ljud kommer att spelas in.
+1. Bygg koden, ladda upp den till din Wio Terminal och testa den i den seriella monitorn. Tryck på C-knappen (den som sitter till vänster, närmast strömbrytaren)och prata. Fyra sekunder ljud spelas in.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ När varje buffert har fångats kan den skrivas till flashminnet. Flashminne må
     Starting recording...
     Finished recording
     ```
-> 💁 Du kan hitta denna kod i mappen [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
-😀 Ditt ljudinspelningsprogram blev en framgång!
+
+> 💁 Du hittar den här koden i [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mappen.
+
+😀 Ditt ljudinspelningsprogram blev en succé!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

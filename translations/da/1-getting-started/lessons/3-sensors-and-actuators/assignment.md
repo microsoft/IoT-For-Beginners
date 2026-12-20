@@ -1,22 +1,24 @@
-# Forskning i sensorer og aktuatorer
+# Undersøg sensorer og aktuatorer
 
 ## Instruktioner
 
-Denne lektion dækkede sensorer og aktuatorer. Undersøg og beskriv en sensor og en aktuator, der kan bruges med et IoT-udviklingssæt, inklusive:
+Denne lektion dækkede sensorer og aktuatorer. Undersøg og beskriv én sensor og én aktuator, der kan bruges sammen med et IoT-udviklingssæt, herunder:
 
 * Hvad den gør
-* Den elektronik/hardware, der bruges indeni
+* Elektronikken/hardwaren, der bruges indeni
 * Om den er analog eller digital
-* Hvad enhederne og området for input eller målinger er
+* Hvilke enheder der bruges, og hvilket interval input eller målinger dækker
 
-## Vurderingskriterier
+## Bedømmelseskriterier
 
-| Kriterier | Fremragende | Tilstrækkelig | Kræver forbedring |
-| --------- | ----------- | ------------- | ----------------- |
-| Beskriv en sensor | Beskrev en sensor med detaljer for alle 4 sektioner nævnt ovenfor. | Beskrev en sensor, men kunne kun give detaljer for 2-3 af sektionerne ovenfor. | Beskrev en sensor, men kunne kun give detaljer for 1 af sektionerne ovenfor. |
-| Beskriv en aktuator | Beskrev en aktuator med detaljer for alle 4 sektioner nævnt ovenfor. | Beskrev en aktuator, men kunne kun give detaljer for 2-3 af sektionerne ovenfor. | Beskrev en aktuator, men kunne kun give detaljer for 1 af sektionerne ovenfor. |
+| Kriterier | Fremragende | Tilstrækkelig | Skal forbedres |
+| -------- | --------- | -------- | ----------------- |
+| Beskriv en sensor | Har beskrevet en sensor med detaljer om alle 4 afsnit ovenfor. | Har beskrevet en sensor, men kunne kun give oplysninger om 2-3 af afsnittene ovenfor | Har beskrevet en sensor, men kunne kun give oplysninger om 1 af afsnittene ovenfor |
+| Beskriv en aktuator | Har beskrevet en aktuator med detaljer om alle 4 afsnit ovenfor. | Har beskrevet en aktuator, men kunne kun give oplysninger om 2-3 af afsnittene ovenfor | Har beskrevet en aktuator, men kunne kun give oplysninger om 1 af afsnittene ovenfor |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

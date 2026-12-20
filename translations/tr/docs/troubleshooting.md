@@ -1,21 +1,21 @@
 # Raspberry Pi Sorun Giderme Kılavuzu
 
-Bu kılavuz, Raspberry Pi cihazlarında IoT projeleri çalıştırırken karşılaşılan yaygın sorunlara çözümler sunar.  
-IoT-For-Beginners müfredatını izleyen yeni başlayanlar için tasarlanmıştır, ancak genel Pi geliştirme çalışmaları için de yararlıdır.
+Bu kılavuz, Raspberry Pi aygıtlarında IoT projelerini çalıştırırken karşılaşılan yaygın sorunlara çözümler sunar.  
+IoT-For-Beginners müfredatını izleyen yeni başlayanlar için hazırlanmıştır; genel Pi geliştirme çalışmaları için de kullanışlıdır.
 
 ---
 
 ## 1. Kurulum ve Bağımlılık Hataları
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Bu durum, gerekli Python modülleri yüklü olmadığında meydana gelir.
+Bu durum, gerekli Python modülleri yüklenmediğinde ortaya çıkar.
 
 **Çözüm:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ Komut dosyalarını çalıştırırken izin reddedildi
+### ❗ Betikler çalıştırılırken izin reddedildi
 Genellikle GPIO, I2C veya sistem donanımına yükseltilmiş ayrıcalıklar olmadan erişmeye çalışmaktan kaynaklanır.
 
 **Hızlı çözüm:**
@@ -23,7 +23,7 @@ Genellikle GPIO, I2C veya sistem donanımına yükseltilmiş ayrıcalıklar olma
 sudo python3 script.py
 ```
 
-**Önerilen çözüm (kullanmaktan kaçınır `sudo` her seferinde):**
+**Önerilen çözüm (kullanma gereksinimini `sudo` her seferinde ortadan kaldırır):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / SPI cihazları algılanmıyor
+❗ I2C / SPI aygıtları algılanmıyor
 
 1. Arayüzleri etkinleştirin:
    ```bash
@@ -49,8 +49,8 @@ sudo reboot
    ```
    → **Arayüz Seçenekleri**
    
-   → **I2C'yi etkinleştirin** / **SPI'yi etkinleştirin**
-2. I2C cihazının görünüp görünmediğini kontrol edin:
+   → **I2C'yi etkinleştir** / **SPI'yi etkinleştir**
+2. I2C aygıtının görünüp görünmediğini kontrol edin:
    ```bash
    i2cdetect -y 1
    ```
@@ -69,7 +69,7 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. Kameranın görünür olup olmadığını kontrol edin:
+3. Kameranın görünüp görünmediğini kontrol edin:
    ```bash
    vcgencmd get_camera
    ```
@@ -79,9 +79,9 @@ sudo reboot
 | Sorun                          | Çözüm                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH bağlantısı reddedildi           | `sudo raspi-config → Interface Options → SSH` |
-| Cihaz ağda görünmüyor    | IP'yi şu komutla kontrol edin: `hostname -I`                 |
+| Aygıt ağda görünmüyor    | IP adresini şu komutla kontrol edin: `hostname -I`                 |
 | Yavaş Wi-Fi / kararsız bağlantı | 2,4 GHz bandını tercih edin, işletim sistemini güncelleyin                |
-| Pi'ye başsız erişilemiyor     | Ekleyin `ssh` dosyasını önyükleme bölümüne              |
+| Pi'ye ekransız erişilemiyor     | Önyükleme bölümüne `ssh` dosyasını ekleyin              |
 
 ---
 
@@ -93,11 +93,11 @@ Kullanılmayan uygulamaları kapatın
 
 Arka plan hizmetlerini azaltın
 
-Masaüstüne ihtiyacınız yoksa Lite OS kullanın
+Masaüstü gerekmiyorsa Lite OS kullanın
 
-Yeterli güç kaynağı olduğundan emin olun (5V/3A veya üzeri)
+Güç kaynağının yeterli olduğundan emin olun (5V/3A veya üzeri)
 
-* **CPU yükünü / Bellek yükünü kontrol edin:** 
+* **CPU kullanımını / bellek yükünü kontrol edin:** 
   ```bash
   top
   htop

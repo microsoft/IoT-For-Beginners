@@ -1,19 +1,21 @@
-# Otkaži mjerač vremena
+# Otkazivanje mjerača vremena
 
 ## Upute
 
-Do sada ste u ovoj lekciji trenirali model za razumijevanje postavljanja mjerača vremena. Još jedna korisna funkcija je otkazivanje mjerača vremena - možda je kruh gotov i može se izvaditi iz pećnice prije nego što mjerač vremena istekne.
+U ovoj ste lekciji dosad uvježbali model da razumije postavljanje mjerača vremena. Još jedna korisna mogućnost jest otkazivanje mjerača vremena — možda je vaš kruh gotov pa ga možete izvaditi iz pećnice prije nego što mjerač vremena istekne.
 
-Dodajte novi intent u svoju LUIS aplikaciju za otkazivanje mjerača vremena. Neće trebati nikakve entitete, ali će trebati nekoliko primjera rečenica. Obradite ovo u svom serverless kodu ako je to glavni intent, zabilježite da je intent prepoznat i vratite odgovarajući odgovor.
+Dodajte novu namjeru u svoju aplikaciju LUIS za otkazivanje mjerača vremena. Neće joj trebati entiteti, ali trebat će joj nekoliko primjera rečenica. Obradite to u svom serverless kodu ako je to glavna namjera, zabilježite da je namjera prepoznata i vratite odgovarajući odgovor.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
 | Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | -------- | --------------- | -------------------- |
-| Dodavanje intenta za otkazivanje mjerača vremena u LUIS aplikaciju | Uspješno dodan intent i model je treniran | Uspješno dodan intent, ali model nije treniran | Nije uspjelo dodavanje intenta i treniranje modela |
-| Obrada intenta u serverless aplikaciji | Uspješno prepoznat intent kao glavni i zabilježen | Uspješno prepoznat intent kao glavni | Nije uspjelo prepoznavanje intenta kao glavnog |
+| -------- | --------- | -------- | ----------------- |
+| Dodavanje namjere za otkazivanje mjerača vremena u aplikaciju LUIS | Uspješno je dodao/la namjeru i uvježbao/la model | Uspješno je dodao/la namjeru, ali nije uvježbao/la model | Nije uspio/la dodati namjeru i uvježbati model  |
+| Obrada namjere u aplikaciji bez poslužitelja | Uspješno je prepoznao/la namjeru kao glavnu namjeru i zabilježio/la je | Uspješno je prepoznao/la namjeru kao glavnu namjeru | Nije uspio/la prepoznati namjeru kao glavnu namjeru |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

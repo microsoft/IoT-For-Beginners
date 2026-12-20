@@ -1,47 +1,47 @@
-# Menangkap Audio - Raspberry Pi
+# Rekam audio - Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan menulis kode untuk menangkap audio pada Raspberry Pi Anda. Penangkapan audio akan dikendalikan oleh sebuah tombol.
+Pada bagian pelajaran ini, Anda akan menulis kode untuk merekam audio di Raspberry Pi. Perekaman audio akan dikendalikan oleh tombol.
 
-## Perangkat Keras
+## Perangkat keras
 
-Raspberry Pi memerlukan tombol untuk mengendalikan penangkapan audio.
+Raspberry Pi memerlukan tombol untuk mengendalikan perekaman audio.
 
-Tombol yang akan Anda gunakan adalah tombol Grove. Ini adalah sensor digital yang menghidupkan atau mematikan sinyal. Tombol ini dapat dikonfigurasi untuk mengirimkan sinyal tinggi saat tombol ditekan, dan rendah saat tidak ditekan, atau sebaliknya.
+Tombol yang akan Anda gunakan adalah tombol Grove. Ini adalah sensor digital yang mengaktifkan atau menonaktifkan sinyal. Tombol ini dapat dikonfigurasi untuk mengirim sinyal tinggi saat ditekan dan rendah saat tidak ditekan, atau rendah saat ditekan dan tinggi saat tidak ditekan.
 
-Jika Anda menggunakan ReSpeaker 2-Mics Pi HAT sebagai mikrofon, maka tidak perlu menghubungkan tombol karena HAT ini sudah memiliki tombol bawaan. Langsung lanjut ke bagian berikutnya.
+Jika Anda menggunakan ReSpeaker 2-Mics Pi HAT sebagai mikrofon, Anda tidak perlu menyambungkan tombol karena HAT ini sudah dilengkapi tombol. Lewati ke bagian berikutnya.
 
-### Menghubungkan Tombol
+### Sambungkan tombol
 
-Tombol dapat dihubungkan ke Grove base hat.
+Tombol dapat disambungkan ke Grove Base Hat.
 
-#### Tugas - Menghubungkan Tombol
+#### Tugas - sambungkan tombol
 
 ![Tombol Grove](../../../../../translated_images/id/grove-button.a70cfbb809a85636.webp)
 
-1. Masukkan salah satu ujung kabel Grove ke soket pada modul tombol. Kabel hanya dapat masuk dengan satu arah.
+1. Masukkan salah satu ujung kabel Grove ke soket pada modul tombol. Kabel hanya dapat dimasukkan dengan satu arah.
 
-1. Dengan Raspberry Pi dalam keadaan mati, hubungkan ujung lain kabel Grove ke soket digital yang diberi tanda **D5** pada Grove Base hat yang terpasang di Pi. Soket ini adalah soket kedua dari kiri, pada baris soket di sebelah pin GPIO.
+1. Saat Raspberry Pi dimatikan, sambungkan ujung kabel Grove yang lain ke soket digital bertanda **D5** pada Grove Base Hat yang terpasang ke Pi. Soket ini adalah soket kedua dari kiri, pada baris soket di sebelah pin GPIO.
 
-![Tombol Grove terhubung ke soket D5](../../../../../translated_images/id/pi-button.c7a1a4f55943341c.webp)
+![Tombol Grove yang tersambung ke soket D5](../../../../../translated_images/id/pi-button.c7a1a4f55943341c.webp)
 
-## Menangkap Audio
+## Rekam audio
 
-Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
+Anda dapat merekam audio dari mikrofon menggunakan kode Python.
 
-### Tugas - Menangkap Audio
+### Tugas - rekam audio
 
-1. Nyalakan Pi dan tunggu hingga selesai booting.
+1. Nyalakan Pi dan tunggu hingga proses boot selesai
 
-1. Buka VS Code, baik langsung di Pi, atau sambungkan melalui ekstensi Remote SSH.
+1. Jalankan VS Code langsung di Pi, atau sambungkan melalui ekstensi Remote SSH.
 
-1. Paket PyAudio Pip memiliki fungsi untuk merekam dan memutar ulang audio. Paket ini bergantung pada beberapa pustaka audio yang perlu diinstal terlebih dahulu. Jalankan perintah berikut di terminal untuk menginstalnya:
+1. Paket PyAudio Pip memiliki fungsi untuk merekam dan memutar audio. Paket ini bergantung pada beberapa pustaka audio yang perlu dipasang terlebih dahulu. Jalankan perintah berikut di terminal untuk memasangnya:
 
     ```sh
     sudo apt update
     sudo apt install libportaudio0 libportaudio2 libportaudiocpp0 portaudio19-dev libasound2-plugins --yes 
     ```
 
-1. Instal paket PyAudio Pip.
+1. Pasang paket PyAudio Pip.
 
     ```sh
     pip3 install pyaudio
@@ -49,7 +49,7 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
 
 1. Buat folder baru bernama `smart-timer` dan tambahkan file bernama `app.py` ke folder ini.
 
-1. Tambahkan impor berikut ke bagian atas file ini:
+1. Tambahkan impor berikut di bagian atas file ini:
 
     ```python
     import io
@@ -60,7 +60,7 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     from grove.factory import Factory
     ```
 
-    Ini mengimpor modul `pyaudio`, beberapa modul Python standar untuk menangani file wave, dan modul `grove.factory` untuk mengimpor `Factory` guna membuat kelas tombol.
+    Ini mengimpor modul `pyaudio` , beberapa modul Python standar untuk menangani file wave, dan modul `grove.factory` untuk mengimpor `Factory` guna membuat kelas tombol.
 
 1. Di bawah ini, tambahkan kode untuk membuat tombol Grove.
 
@@ -71,15 +71,15 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     button = Factory.getButton("GPIO-LOW", 17)
     ```
 
-    Ini membuat tombol pada port **D17**, port tempat tombol pada ReSpeaker 2-Mics Pi HAT terhubung. Tombol ini diatur untuk mengirimkan sinyal rendah saat ditekan.
+    Kode ini membuat tombol pada port **D17**, , yaitu port tempat tombol pada ReSpeaker 2-Mics Pi HAT tersambung. Tombol ini diatur untuk mengirim sinyal rendah saat ditekan.
 
-    Jika Anda tidak menggunakan ReSpeaker 2-Mics Pi HAT, dan menggunakan tombol Grove yang terhubung ke base hat, gunakan kode ini.
+    If you are not using the ReSpeaker 2-Mics Pi HAT, and are using a Grove button connected to the base hat, use this code.
 
     ```python
     button = Factory.getButton("GPIO-HIGH", 5)
     ```
 
-    Ini membuat tombol pada port **D5** yang diatur untuk mengirimkan sinyal tinggi saat ditekan.
+    Kode ini membuat tombol pada port **D5** yang diatur untuk mengirim sinyal tinggi saat ditekan.
 
 1. Di bawah ini, buat instance kelas PyAudio untuk menangani audio:
 
@@ -87,7 +87,7 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     audio = pyaudio.PyAudio()
     ```
 
-1. Deklarasikan nomor kartu perangkat keras untuk mikrofon dan speaker. Ini akan menjadi nomor kartu yang Anda temukan dengan menjalankan `arecord -l` dan `aplay -l` sebelumnya dalam pelajaran ini.
+1. Nyatakan nomor kartu perangkat keras untuk mikrofon dan speaker. Ini adalah nomor kartu yang Anda temukan dengan menjalankan `arecord -l` dan `aplay -l` sebelumnya dalam pelajaran ini.
 
     ```python
     microphone_card_number = <microphone card number>
@@ -96,23 +96,23 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
 
     Ganti `<microphone card number>` dengan nomor kartu mikrofon Anda.
 
-    Ganti `<speaker card number>` dengan nomor kartu speaker Anda, nomor yang sama yang Anda atur di file `alsa.conf`.
+    Replace `<speaker card number>` with the number of your speakers card, the same number you set in the `alsa.conf` file.
 
-1. Di bawah ini, deklarasikan tingkat sampel yang akan digunakan untuk penangkapan dan pemutaran audio. Anda mungkin perlu mengubah ini tergantung pada perangkat keras yang Anda gunakan.
+1. Di bawah ini, nyatakan laju sampel yang akan digunakan untuk perekaman dan pemutaran audio. Anda mungkin perlu mengubahnya, bergantung pada perangkat keras yang digunakan.
 
     ```python
     rate = 48000 #48KHz
     ```
 
-    Jika Anda mendapatkan kesalahan tingkat sampel saat menjalankan kode ini nanti, ubah nilai ini menjadi `44100` atau `16000`. Semakin tinggi nilainya, semakin baik kualitas suara.
+    Jika terjadi kesalahan laju sampel saat menjalankan kode ini nanti, ubah nilai ini menjadi `44100` atau `16000`. Semakin tinggi nilainya, semakin baik kualitas suaranya.
 
-1. Di bawah ini, buat fungsi baru bernama `capture_audio`. Fungsi ini akan dipanggil untuk menangkap audio dari mikrofon:
+1. Di bawah ini, buat fungsi baru bernama `capture_audio`. Fungsi ini akan dipanggil untuk merekam audio dari mikrofon:
 
     ```python
     def capture_audio():
     ```
 
-1. Di dalam fungsi ini, tambahkan kode berikut untuk menangkap audio:
+1. Di dalam fungsi ini, tambahkan kode berikut untuk merekam audio:
 
     ```python
     stream = audio.open(format = pyaudio.paInt16,
@@ -131,13 +131,13 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     stream.close()
     ```
 
-    Kode ini membuka aliran input audio menggunakan objek PyAudio. Aliran ini akan menangkap audio dari mikrofon pada 16KHz, menangkapnya dalam buffer berukuran 4096 byte.
+    Kode ini membuka aliran input audio menggunakan objek PyAudio. Aliran ini akan merekam audio dari mikrofon pada 16KHz, dengan membaginya menjadi buffer berukuran 4096 byte.
 
-    Kode kemudian melakukan loop selama tombol Grove ditekan, membaca buffer 4096 byte ini ke dalam array setiap kali.
+    The code then loops whilst the Grove button is pressed, reading these 4096 byte buffers into an array each time.
 
-    > 💁 Anda dapat membaca lebih lanjut tentang opsi yang diteruskan ke metode `open` di [dokumentasi PyAudio](https://people.csail.mit.edu/hubert/pyaudio/docs/).
+    > 💁 You can read more on the options passed to the `open` method in the [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/docs/).
 
-    Setelah tombol dilepaskan, aliran dihentikan dan ditutup.
+    Once the button is released, the stream is stopped and closed.
 
 1. Tambahkan kode berikut di akhir fungsi ini:
 
@@ -153,9 +153,9 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     return wav_buffer
     ```
 
-    Kode ini membuat buffer biner, dan menulis semua audio yang ditangkap ke dalamnya sebagai [file WAV](https://wikipedia.org/wiki/WAV). Ini adalah cara standar untuk menulis audio tanpa kompresi ke file. Buffer ini kemudian dikembalikan.
+    Kode ini membuat buffer biner dan menuliskan semua audio yang direkam ke dalamnya sebagai file [WAV](https://wikipedia.org/wiki/WAV). Ini adalah cara standar untuk menulis audio tanpa kompresi ke file. Buffer ini kemudian dikembalikan.
 
-1. Tambahkan fungsi `play_audio` berikut untuk memutar ulang buffer audio:
+1. Tambahkan fungsi `play_audio` berikut untuk memutar buffer audio:
 
     ```python
     def play_audio(buffer):
@@ -175,9 +175,9 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
             stream.close()
     ```
 
-    Fungsi ini membuka aliran audio lain, kali ini untuk output - untuk memutar audio. Fungsi ini menggunakan pengaturan yang sama dengan aliran input. Buffer kemudian dibuka sebagai file wave dan ditulis ke aliran output dalam potongan 4096 byte, memutar audio. Aliran kemudian ditutup.
+    Fungsi ini membuka aliran audio lain, kali ini untuk output—memutar audio. Fungsi ini menggunakan pengaturan yang sama dengan aliran input. Buffer kemudian dibuka sebagai file wave dan ditulis ke aliran output dalam potongan berukuran 4096 byte untuk memutar audio. Setelah itu, aliran ditutup.
 
-1. Tambahkan kode berikut di bawah fungsi `capture_audio` untuk melakukan loop hingga tombol ditekan. Setelah tombol ditekan, audio ditangkap, lalu diputar.
+1. Tambahkan kode berikut di bawah fungsi `capture_audio` untuk melakukan perulangan hingga tombol ditekan. Setelah tombol ditekan, audio direkam lalu diputar.
 
     ```python
     while True:
@@ -188,9 +188,9 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
         play_audio(buffer)
     ```
 
-1. Jalankan kode. Tekan tombol dan berbicaralah ke mikrofon. Lepaskan tombol saat selesai, dan Anda akan mendengar rekaman.
+1. Jalankan kode. Tekan tombol dan berbicaralah ke mikrofon. Lepaskan tombol setelah selesai, lalu Anda akan mendengar rekamannya.
 
-    Anda mungkin mendapatkan beberapa kesalahan ALSA saat instance PyAudio dibuat. Ini disebabkan oleh konfigurasi pada Pi untuk perangkat audio yang tidak Anda miliki. Anda dapat mengabaikan kesalahan ini.
+    Anda mungkin mendapatkan beberapa kesalahan ALSA saat instance PyAudio dibuat. Ini disebabkan oleh konfigurasi perangkat audio di Pi yang tidak Anda miliki. Anda dapat mengabaikan kesalahan ini.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -206,13 +206,15 @@ Anda dapat menangkap audio dari mikrofon menggunakan kode Python.
     OSError: [Errno -9997] Invalid sample rate
     ```
 
-    maka ubah `rate` menjadi 44100 atau 16000.
+    ubah `rate` menjadi 44100 atau 16000.
 
-> 💁 Anda dapat menemukan kode ini di folder [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi).
+> 💁 Anda dapat menemukan kode ini di folder [code-record/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-record/pi) .
 
 😀 Program perekaman audio Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

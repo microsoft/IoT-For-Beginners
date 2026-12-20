@@ -1,68 +1,68 @@
-# Bir Görüntü Yakalama - Wio Terminal
+# Görüntü yakalama - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal'inize bir kamera ekleyecek ve bu kameradan görüntüler yakalayacaksınız.
+Bu ders bölümünde Wio Terminal'inize bir kamera ekleyecek ve kamerayla görüntüler yakalayacaksınız.
 
 ## Donanım
 
-Wio Terminal bir kameraya ihtiyaç duyar.
+Wio Terminal için bir kamera gerekir.
 
-Kullanacağınız kamera bir [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Bu, OV2640 görüntü sensörüne dayalı 2 megapiksel bir kameradır. Görüntüleri yakalamak için bir SPI arayüzü üzerinden iletişim kurar ve sensörü yapılandırmak için I2C kullanır.
+Kullanacağınız kamera bir [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)kamerasıdır. OV2640 görüntü sensörünü temel alan 2 megapiksellik bir kameradır. Görüntü yakalamak için SPI arabirimi üzerinden iletişim kurar ve sensörü yapılandırmak için I<sup>2</sup>C kullanır.
 
-## Kamerayı Bağlama
+## Kamerayı bağlama
 
-ArduCam bir Grove soketine sahip değildir, bunun yerine SPI ve I2C veri yollarına Wio Terminal'in GPIO pinleri üzerinden bağlanır.
+ArduCam'de Grove soketi yoktur; bunun yerine Wio Terminal'deki GPIO pinleri üzerinden hem SPI hem de I<sup>2</sup>C veriyollarına bağlanır.
 
-### Görev - Kamerayı bağlayın
+### Görev - kamerayı bağlama
 
 Kamerayı bağlayın.
 
 ![Bir ArduCam sensörü](../../../../../translated_images/tr/arducam.20e4e4cbb2682965.webp)
 
-1. ArduCam'in altındaki pinler, Wio Terminal'in GPIO pinlerine bağlanmalıdır. Doğru pinleri bulmayı kolaylaştırmak için, Wio Terminal ile birlikte gelen GPIO pin etiketini pinlerin etrafına yapıştırın:
+1. ArduCam'in tabanındaki pinlerin Wio Terminal'deki GPIO pinlerine bağlanması gerekir. Doğru pinleri bulmayı kolaylaştırmak için Wio Terminal ile birlikte gelen GPIO pin etiketini pinlerin çevresine yapıştırın:
 
-    ![GPIO pin etiketi takılmış Wio Terminal](../../../../../translated_images/tr/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![GPIO pin etiketi yapıştırılmış Wio Terminal](../../../../../translated_images/tr/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
 1. Jumper kabloları kullanarak aşağıdaki bağlantıları yapın:
 
-    | ArduCAM pini | Wio Terminal pini | Açıklama                                |
-    | ------------ | ----------------- | --------------------------------------- |
-    | CS           | 24 (SPI_CS)       | SPI Yonga Seçimi                        |
-    | MOSI         | 19 (SPI_MOSI)     | SPI Kontrolcü Çıkışı, Çevresel Giriş    |
-    | MISO         | 21 (SPI_MISO)     | SPI Kontrolcü Girişi, Çevresel Çıkış    |
-    | SCK          | 23 (SPI_SCLK)     | SPI Seri Saat                          |
-    | GND          | 6 (GND)           | Topraklama - 0V                         |
-    | VCC          | 4 (5V)            | 5V güç kaynağı                          |
-    | SDA          | 3 (I2C1_SDA)      | I2C Seri Veri                           |
-    | SCL          | 5 (I2C1_SCL)      | I2C Seri Saat                           |
+    | ArduCAM pini | Wio Terminal pini | Açıklama                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | SPI Çip Seçimi                         |
+    | MOSI        | 19 (SPI_MOSI)    | SPI Denetleyici Çıkışı, Çevre Birimi Girişi |
+    | MISO        | 21 (SPI_MISO)    | SPI Denetleyici Girişi, Çevre Birimi Çıkışı |
+    | SCK         | 23 (SPI_SCLK)    | SPI Seri Saati                        |
+    | GND         | 6 (GND)          | Toprak - 0V                             |
+    | VCC         | 4 (5V)           | 5V güç kaynağı                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C Seri Verisi              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C Seri Saati             |
 
-    ![Jumper kablolarla ArduCam'e bağlanmış Wio Terminal](../../../../../translated_images/tr/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Jumper kablolarıyla ArduCam'e bağlanmış Wio Terminal](../../../../../translated_images/tr/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    GND ve VCC bağlantıları, ArduCam'e 5V güç sağlar. Bu, 3V ile çalışan Grove sensörlerinden farklı olarak 5V ile çalışır. Bu güç, cihazı besleyen USB-C bağlantısından gelir.
+    GND ve VCC bağlantıları ArduCam'e 5V güç sağlar. Grove sensörleri 3V ile çalışırken ArduCam 5V ile çalışır. Bu güç, cihaza güç veren USB-C bağlantısından doğrudan gelir.
 
-    > 💁 SPI bağlantısı için, ArduCam üzerindeki pin etiketleri ve Wio Terminal pin adları kodda eski adlandırma düzenini kullanır. Bu dersteki talimatlar, kodda kullanılan pin adları hariç, yeni adlandırma düzenini kullanacaktır.
+    > 💁 SPI bağlantısı için ArduCam'deki pin etiketleri ve kodda kullanılan Wio Terminal pin adları hâlâ eski adlandırma kuralını kullanır. Bu dersteki yönergelerde, pin adlarının kodda kullanıldığı durumlar dışında yeni adlandırma kuralı kullanılacaktır.
 
 1. Artık Wio Terminal'i bilgisayarınıza bağlayabilirsiniz.
 
-## Kameraya Bağlanmak için Cihazı Programlama
+## Cihaza kameraya bağlanacak şekilde program yazma
 
-Wio Terminal artık bağlı ArduCAM kamerayı kullanacak şekilde programlanabilir.
+Artık Wio Terminal, bağlı ArduCAM kamerayı kullanacak şekilde programlanabilir.
 
-### Görev - Kameraya bağlanmak için cihazı programlayın
+### Görev - cihaza kameraya bağlanacak şekilde program yazma
 
-1. PlatformIO kullanarak yeni bir Wio Terminal projesi oluşturun. Bu projeye `fruit-quality-detector` adını verin. Seri portu yapılandırmak için `setup` fonksiyonuna kod ekleyin.
+1. PlatformIO kullanarak yepyeni bir Wio Terminal projesi oluşturun. Projeye şu adı verin: `fruit-quality-detector`. `setup` işlevine seri bağlantı noktasını yapılandıracak kodu ekleyin.
 
-1. WiFi'ye bağlanmak için kod ekleyin ve WiFi kimlik bilgilerinizi `config.h` adlı bir dosyada saklayın. Gerekli kütüphaneleri `platformio.ini` dosyasına eklemeyi unutmayın.
+1. WiFi kimlik bilgilerinizi adlı bir dosyaya koyarak WiFi'ye bağlanacak kodu ekleyin: `config.h`. Gerekli kitaplıkları `platformio.ini` dosyasına eklemeyi unutmayın.
 
-1. ArduCam kütüphanesi, `platformio.ini` dosyasından yüklenebilecek bir Arduino kütüphanesi olarak mevcut değildir. Bunun yerine, GitHub sayfasından kaynak kod olarak yüklenmesi gerekir. Bunu şu şekilde yapabilirsiniz:
+1. ArduCam kitaplığı, `platformio.ini` dosyasından yüklenebilen bir Arduino kitaplığı olarak mevcut değildir. Bunun yerine GitHub sayfalarındaki kaynak koddan yüklenmesi gerekir. Bunu şu yollardan biriyle edinebilirsiniz:
 
-    * [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git) adresinden repo'yu klonlayarak
-    * GitHub'daki repo'ya giderek [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ve **Code** düğmesinden kodu zip olarak indirerek
+    * Depoyu şu adresten klonlayın: [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * GitHub'daki depoya şu adresten gidin: [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) ve kodu **Code** düğmesinden ZIP dosyası olarak indirin.
 
-1. Bu koddan yalnızca `ArduCAM` klasörüne ihtiyacınız var. Tüm klasörü projenizin `lib` klasörüne kopyalayın.
+1. Bu kodun yalnızca `ArduCAM` klasörüne ihtiyacınız var. Klasörün tamamını projenizdeki `lib` klasörüne kopyalayın.
 
-    > ⚠️ Tüm klasör kopyalanmalıdır, böylece kod `lib/ArduCam` içinde olur. `ArduCam` klasörünün içeriğini `lib` klasörüne kopyalamayın, tüm klasörü taşıyın.
+    > ⚠️ Kodun `lib/ArduCam`içinde olması için klasörün tamamı kopyalanmalıdır. Yalnızca `ArduCam` klasörünün içeriğini `lib` klasörüne kopyalamayın; klasörün tamamını kopyalayın.
 
-1. ArduCam kütüphane kodu, birden fazla kamera türü için çalışır. Kullanmak istediğiniz kamera türü, derleyici bayrakları kullanılarak yapılandırılır - bu, kullanmadığınız kameralar için olan kodu kaldırarak oluşturulan kütüphaneyi olabildiğince küçük tutar. OV2640 kamera için kütüphaneyi yapılandırmak için, `platformio.ini` dosyasının sonuna aşağıdakileri ekleyin:
+1. ArduCam kitaplık kodu birden fazla kamera türüyle çalışır. Kullanmak istediğiniz kamera türü derleyici bayraklarıyla yapılandırılır. Böylece kullanmadığınız kameraların kodu kaldırılarak derlenen kitaplık olabildiğince küçük tutulur. Kitaplığı OV2640 kamera için yapılandırmak üzere aşağıdakileri `platformio.ini` dosyasının sonuna ekleyin:
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal artık bağlı ArduCAM kamerayı kullanacak şekilde programlanabil
         -DOV2640_CAM
     ```
 
-    Bu, 2 derleyici bayrağı ayarlar:
+    Bu, iki derleyici bayrağı ayarlar:
 
-      * `ARDUCAM_SHIELD_V2`, kütüphaneye kameranın bir Arduino kartında (shield) olduğunu söyler.
-      * `OV2640_CAM`, kütüphaneye yalnızca OV2640 kamera için kod eklemesini söyler.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. `src` klasörüne `camera.h` adlı bir başlık dosyası ekleyin. Bu dosya, kamera ile iletişim kurmak için kod içerecektir. Bu dosyaya şu kodu ekleyin:
+1. Şu `src` klasörüne adlı bir başlık dosyası ekleyin: `camera.h`. Bu dosya, kamerayla iletişim kuracak kodu içerir. Aşağıdaki kodu bu dosyaya ekleyin:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal artık bağlı ArduCAM kamerayı kullanacak şekilde programlanabil
     };
     ```
 
-    Bu, ArduCam kütüphanelerini kullanarak kamerayı yapılandıran ve gerektiğinde SPI veri yolu üzerinden görüntüleri çıkaran düşük seviyeli bir koddur. Bu kod, ArduCam'e çok özeldir, bu yüzden şu anda nasıl çalıştığını anlamanız gerekmez.
+    Bu, ArduCam kitaplıklarını kullanarak kamerayı yapılandıran ve gerektiğinde SPI veriyolunu kullanarak görüntüleri alan düşük seviyeli bir koddur. Bu kod ArduCam'e özgüdür, bu nedenle şu aşamada nasıl çalıştığı konusunda endişelenmenize gerek yoktur.
 
-1. `main.cpp` dosyasında, diğer `include` ifadelerinin altına bu yeni dosyayı dahil etmek ve bir kamera sınıfı örneği oluşturmak için şu kodu ekleyin:
+1. Dosyada `main.cpp`diğer `include` ifadelerinin altına aşağıdaki kodu ekleyerek bu yeni dosyayı içe aktarın ve kamera sınıfının bir örneğini oluşturun:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal artık bağlı ArduCAM kamerayı kullanacak şekilde programlanabil
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Bu, görüntüleri 640x480 çözünürlükte JPEG olarak kaydeden bir `Camera` oluşturur. Daha yüksek çözünürlükler desteklenir (3280x2464'e kadar), ancak görüntü sınıflandırıcı çok daha küçük görüntülerde (227x227) çalışır, bu nedenle daha büyük görüntüleri yakalamaya ve göndermeye gerek yoktur.
+    Bu, görüntüleri JPEG olarak `Camera` 640 x 480 çözünürlükte kaydeder. Daha yüksek çözünürlükler desteklense de (3280x2464'e kadar), görüntü sınıflandırıcısı çok daha küçük görüntülerle çalışır (227x227) ; bu nedenle daha büyük görüntüleri yakalayıp göndermeye gerek yoktur.
 
-1. Kamerayı kurmak için bir fonksiyon tanımlamak üzere aşağıdaki kodu ekleyin:
+1. Kamerayı kuracak bir işlev tanımlamak için bunun altına aşağıdaki kodu ekleyin:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal artık bağlı ArduCAM kamerayı kullanacak şekilde programlanabil
     }
     ```
 
-    Bu `setupCamera` fonksiyonu, SPI yonga seçme pinini (`PIN_SPI_SS`) yüksek olarak yapılandırarak Wio Terminal'i SPI kontrolcüsü yapar. Daha sonra I2C ve SPI veri yollarını başlatır. Son olarak, kamera sensör ayarlarını yapılandıran ve her şeyin doğru şekilde bağlandığından emin olan kamera sınıfını başlatır.
+    Bu `setupCamera` işlevi, SPI çip seçme pinini önce yüksek olarak yapılandırarak başlar (`PIN_SPI_SS`) ; böylece Wio Terminal SPI denetleyicisi olur. Ardından I<sup>2</sup>C ve SPI veriyollarını başlatır. Son olarak, kamera sensörü ayarlarını yapılandıran ve tüm bağlantıların doğru şekilde yapıldığından emin olan kamera sınıfını başlatır.
 
-1. Bu fonksiyonu `setup` fonksiyonunun sonunda çağırın:
+1. Bu işlevi `setup` işlevinin sonunda çağırın:
 
     ```cpp
     setupCamera();
     ```
 
-1. Bu kodu derleyin ve yükleyin, ardından seri monitörden çıktıyı kontrol edin. Eğer `Error setting up the camera!` mesajını görürseniz, tüm kabloların ArduCam üzerindeki doğru pinlere ve Wio Terminal'in GPIO pinlerine bağlandığından ve tüm jumper kabloların düzgün oturduğundan emin olun.
+1. Bu kodu derleyip yükleyin ve seri monitör çıktısını kontrol edin. Şunu görürseniz: `Error setting up the camera!` kabloların tümünün ArduCam'deki doğru pinlerle Wio Terminal'deki doğru GPIO pinlerini birbirine bağladığını ve tüm jumper kablolarının doğru şekilde takıldığını kontrol edin.
 
-## Bir Görüntü Yakalama
+## Görüntü yakalama
 
-Wio Terminal artık bir düğmeye basıldığında bir görüntü yakalayacak şekilde programlanabilir.
+Artık Wio Terminal, bir düğmeye basıldığında görüntü yakalayacak şekilde programlanabilir.
 
-### Görev - Bir görüntü yakalayın
+### Görev - görüntü yakalama
 
-1. Mikrodenetleyiciler kodunuzu sürekli çalıştırır, bu nedenle bir fotoğraf çekmek gibi bir işlemi tetiklemek için bir sensöre tepki vermek gerekir. Wio Terminal'in düğmeleri vardır, bu nedenle kamera, düğmelerden biriyle tetiklenecek şekilde ayarlanabilir. Güç anahtarına en yakın olan üstteki üç düğmeden biri olan C düğmesini yapılandırmak için `setup` fonksiyonunun sonuna şu kodu ekleyin:
+1. Mikrodenetleyiciler kodunuzu sürekli çalıştırır; bu nedenle bir sensörden tepki almadan fotoğraf çekme gibi bir işlemi tetiklemek kolay değildir. Wio Terminal'de düğmeler bulunur; bu nedenle kamera düğmelerden biriyle tetiklenecek şekilde ayarlanabilir. Aşağıdaki kodu `setup` işlevinin sonuna ekleyerek C düğmesini yapılandırın (üstteki üç düğmeden, güç düğmesine en yakın olanı).
 
-    ![Güç anahtarına en yakın C düğmesi](../../../../../translated_images/tr/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Güç düğmesine en yakın üstteki C düğmesi](../../../../../translated_images/tr/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    `INPUT_PULLUP` modu, bir girişi tersine çevirir. Örneğin, normalde bir düğme basılmadığında düşük bir sinyal, basıldığında ise yüksek bir sinyal gönderir. `INPUT_PULLUP` olarak ayarlandığında, basılmadığında yüksek bir sinyal, basıldığında ise düşük bir sinyal gönderir.
+    modu `INPUT_PULLUP` bir girişi temelde tersine çevirir. Örneğin, normalde bir düğme basılı değilken düşük, basılıyken yüksek sinyal gönderir. Şu değere ayarlandığında `INPUT_PULLUP`, basılı değilken yüksek, basılıyken düşük sinyal gönderir.
 
-1. `loop` fonksiyonundan önce düğme basılmasına yanıt verecek boş bir fonksiyon ekleyin:
+1. Düğmeye basılmasına tepki verecek boş bir işlevi `loop` işlevinden önce ekleyin:
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal artık bir düğmeye basıldığında bir görüntü yakalayacak ş
     }
     ```
 
-1. Düğme basıldığında bu fonksiyonu `loop` metodunda çağırın:
+1. Düğmeye basıldığında bu işlevi `loop` yönteminde çağırın:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal artık bir düğmeye basıldığında bir görüntü yakalayacak ş
     }
     ```
 
-    Bu kod, düğmenin basılıp basılmadığını kontrol eder. Eğer basılmışsa, `buttonPressed` fonksiyonu çağrılır ve döngü 2 saniye gecikir. Bu, düğmenin bırakılması için zaman tanır, böylece uzun bir basış iki kez kaydedilmez.
+    Bu kod, düğmeye basılı olup olmadığını kontrol eder. Düğmeye basılmışsa `buttonPressed` işlevi çağrılır ve uzun basışın iki kez algılanmaması için döngü 2 saniye bekletilir; böylece düğmenin bırakılmasına zaman tanınır.
 
-    > 💁 Wio Terminal üzerindeki düğme `INPUT_PULLUP` olarak ayarlanmıştır, bu nedenle basılmadığında yüksek bir sinyal, basıldığında ise düşük bir sinyal gönderir.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. `buttonPressed` fonksiyonuna şu kodu ekleyin:
+1. Aşağıdaki kodu `buttonPressed` işlevine ekleyin:
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal artık bir düğmeye basıldığında bir görüntü yakalayacak ş
     }
     ```
 
-    Bu kod, `startCapture` çağrısıyla kamera yakalamayı başlatır. Kamera donanımı, verileri talep ettiğinizde döndürmek yerine, bir görüntü yakalamayı başlatma talimatı gönderir ve kamera arka planda görüntüyü yakalamak, JPEG'e dönüştürmek ve kameranın kendi yerel tamponunda saklamak için çalışır. Daha sonra `captureReady` çağrısı, görüntü yakalamanın tamamlanıp tamamlanmadığını kontrol eder.
+    Bu kod, `startCapture`çağrısıyla kamera yakalamasını başlatır. Kamera donanımı, verileri istendiğinde döndürerek çalışmaz. Bunun yerine, yakalamayı başlatma talimatı gönderirsiniz; kamera da arka planda görüntüyü yakalar, JPEG'e dönüştürür ve kameranın kendisindeki yerel bir arabelleğe kaydeder. Ardından `captureReady` çağrısı, görüntü yakalamanın tamamlanıp tamamlanmadığını kontrol eder.
 
-    Yakalama tamamlandıktan sonra, görüntü verileri kameranın tamponundan yerel bir tampona (bayt dizisi) `readImageToBuffer` çağrısıyla kopyalanır. Tamponun uzunluğu daha sonra seri monitöre gönderilir.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Bu kodu derleyin ve yükleyin, ardından seri monitördeki çıktıyı kontrol edin. Her C düğmesine bastığınızda bir görüntü yakalanacak ve görüntü boyutu seri monitöre gönderilecektir.
+1. Bu kodu derleyip yükleyin ve seri monitör çıktısını kontrol edin. C düğmesine her bastığınızda bir görüntü yakalanır ve görüntünün boyutunun seri monitöre gönderildiğini görürsünüz.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal artık bir düğmeye basıldığında bir görüntü yakalayacak ş
     Image read to buffer with length 11272
     ```
 
-    Farklı görüntülerin farklı boyutları olacaktır. Bunlar JPEG olarak sıkıştırılmıştır ve belirli bir çözünürlükteki bir JPEG dosyasının boyutu, görüntünün içeriğine bağlıdır.
+    Farklı görüntülerin boyutları farklı olur. Görüntüler JPEG olarak sıkıştırılır ve belirli bir çözünürlükteki JPEG dosyasının boyutu, görüntüde ne olduğuna bağlıdır.
 
-> 💁 Bu kodu [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Wio Terminal ile başarıyla görüntü yakaladınız.
+😀 Wio Terminal'inizle başarıyla görüntüler yakaladınız.
 
-## İsteğe Bağlı - Kamera Görüntülerini Bir SD Kart Kullanarak Doğrulama
+## İsteğe bağlı - kamera görüntülerini SD kart kullanarak doğrulama
 
-Kamera tarafından yakalanan görüntüleri görmenin en kolay yolu, bunları Wio Terminal'deki bir SD karta yazmak ve ardından bilgisayarınızda görüntülemektir. Bu adımı, yedek bir microSD kartınız ve bilgisayarınızda bir microSD kart yuvası veya bir adaptör varsa yapabilirsiniz.
+Kamerayla yakalanan görüntüleri görmenin en kolay yolu, görüntüleri Wio Terminal'deki bir SD karta yazıp ardından bilgisayarınızda görüntülemektir. Yedek bir microSD kartınız ve bilgisayarınızda microSD kart yuvası ya da bir adaptör varsa bu adımı uygulayın.
 
-Wio Terminal yalnızca 16GB'a kadar microSD kartları destekler. Daha büyük bir SD kartınız varsa çalışmaz.
+Wio Terminal yalnızca 16 GB'a kadar microSD kartları destekler. Daha büyük bir SD kartınız varsa çalışmaz.
 
-### Görev - Kamera görüntülerini bir SD kart kullanarak doğrulayın
+### Görev - kamera görüntülerini SD kart kullanarak doğrulama
 
-1. Bilgisayarınızdaki ilgili uygulamaları (macOS'ta Disk Utility, Windows'ta File Explorer veya Linux'ta komut satırı araçları) kullanarak bir microSD kartı FAT32 veya exFAT olarak biçimlendirin.
+1. Bilgisayarınızdaki uygun uygulamaları kullanarak bir microSD kartı FAT32 veya exFAT olarak biçimlendirin (macOS'te Disk Utility, Windows'ta Dosya Gezgini veya Linux'ta komut satırı araçlarını kullanın)
 
-1. MicroSD kartı güç anahtarının hemen altındaki yuvaya yerleştirin. Yerine oturup tıklayana kadar tamamen yerleştirdiğinizden emin olun, bunu yapmak için bir tırnak veya ince bir araç kullanmanız gerekebilir.
+1. microSD kartı güç düğmesinin hemen altındaki yuvaya takın. Tıklayıp yerine oturana kadar tamamen içeri girdiğinden emin olun; itmek için tırnağınızı veya ince bir aleti kullanmanız gerekebilir.
 
-1. `main.cpp` dosyasının en üstüne şu include ifadelerini ekleyin:
+1. Aşağıdaki include ifadelerini `main.cpp` dosyasının en üstüne ekleyin:
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. `setup` fonksiyonundan önce şu fonksiyonu ekleyin:
+1. Aşağıdaki işlevi `setup` işlevinden önce ekleyin:
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal yalnızca 16GB'a kadar microSD kartları destekler. Daha büyük bi
     }
     ```
 
-    Bu, SPI veri yolunu kullanarak SD kartı yapılandırır.
+    Bu, SD kartı SPI veriyolunu kullanarak yapılandırır.
 
-1. Bunu `setup` fonksiyonundan çağırın:
+1. Bunu `setup` işlevinden çağırın:
 
     ```cpp
     setupSDCard();
     ```
 
-1. `buttonPressed` fonksiyonunun üstüne şu kodu ekleyin:
+1. Aşağıdaki kodu `buttonPressed` işlevinin üstüne ekleyin:
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal yalnızca 16GB'a kadar microSD kartları destekler. Daha büyük bi
     }
     ```
 
-    Bu, bir dosya sayacı için bir global değişken tanımlar. Bu, görüntü dosya adları için kullanılır, böylece birden fazla görüntü artan dosya adlarıyla yakalanabilir - `1.jpg`, `2.jpg` ve benzeri.
+    Bu, dosya sayısı için genel bir değişken tanımlar. Bu değişken, artan dosya adlarıyla birden fazla görüntünün yakalanabilmesi için görüntü dosyalarının adlarında kullanılır: `1.jpg`, `2.jpg` ve bu şekilde devam eder.
 
-    Daha sonra, bir bayt veri tamponu ve tamponun uzunluğunu alan `saveToSDCard` fonksiyonunu tanımlar. Bir dosya adı dosya sayacını kullanarak oluşturulur ve dosya sayacı bir sonraki dosya için artırılır. Tampondaki ikili veriler daha sonra dosyaya yazılır.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. `saveToSDCard` fonksiyonunu `buttonPressed` fonksiyonundan çağırın. Çağrı **tampon silinmeden önce** yapılmalıdır:
+1. İşlevi `saveToSDCard` işlevinden çağırın. Çağrı `buttonPressed` işlevinde yapılmalıdır. Çağrı **önce** arabellek silinmelidir:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal yalnızca 16GB'a kadar microSD kartları destekler. Daha büyük bi
     delete(buffer);
     ```
 
-1. Bu kodu derleyin ve yükleyin, ardından seri monitördeki çıktıyı kontrol edin. Her C düğmesine bastığınızda bir görüntü yakalanacak ve SD karta kaydedilecektir.
+1. Bu kodu derleyip yükleyin ve seri monitör çıktısını kontrol edin. C düğmesine her bastığınızda bir görüntü yakalanıp SD karta kaydedilir.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal yalnızca 16GB'a kadar microSD kartları destekler. Daha büyük bi
     Image written to file 2.jpg
     ```
 
-1. MicroSD kartı kapatın ve hafifçe içeri itip serbest bırakarak çıkarın, kart dışarı fırlayacaktır. Bunu yapmak için ince bir araç kullanmanız gerekebilir. MicroSD kartı bilgisayarınıza takarak görüntüleri görüntüleyin.
+1. microSD kartın gücünü kesin ve hafifçe içeri itip bırakarak çıkarın; kart dışarı fırlayacaktır. Bunu yapmak için ince bir alet kullanmanız gerekebilir. Görüntüleri görüntülemek için microSD kartı bilgisayarınıza takın.
 
-    ![ArduCam kullanılarak çekilmiş bir muz resmi](../../../../../translated_images/tr/banana-arducam.be1b32d4267a8194.webp)
-💁 Kameranın beyaz dengesinin kendini ayarlaması birkaç görüntü alabilir. Bunu, çekilen görüntülerin renginden fark edeceksiniz, ilk birkaç görüntü renk açısından farklı görünebilir. Bunu her zaman `setup` fonksiyonunda birkaç görüntü yakalayıp bunları görmezden gelecek şekilde kodu değiştirerek aşabilirsiniz.
+    ![ArduCam ile yakalanmış bir muz görüntüsü](../../../../../translated_images/tr/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Kameranın beyaz dengesinin ayarlanması birkaç görüntü sürebilir. Bunu, yakalanan görüntülerin renklerinden fark edebilirsiniz; ilk birkaç görüntünün renkleri doğru görünmeyebilir. Bunu, `setup` işlevinde yok sayılacak birkaç görüntü yakalayacak şekilde kodu değiştirerek her zaman çözebilirsiniz.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

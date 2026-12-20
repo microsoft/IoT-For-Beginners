@@ -1,49 +1,49 @@
-# Tafsiri hotuba - Raspberry Pi
+# Tafsiri matamshi - Raspberry Pi
 
-Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri maandishi ukitumia huduma ya mtafsiri.
+Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri maandishi kwa kutumia huduma ya tafsiri.
 
-## Badilisha maandishi kuwa hotuba ukitumia huduma ya mtafsiri
+## Badilisha maandishi kuwa matamshi kwa kutumia huduma ya tafsiri
 
-API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala yake unaweza kutumia huduma ya Translator kutafsiri maandishi yanayotokana na huduma ya hotuba hadi maandishi, na maandishi ya majibu yanayozungumzwa. Huduma hii ina API ya REST unayoweza kutumia kutafsiri maandishi.
+REST API ya huduma ya matamshi haitumii tafsiri za moja kwa moja. Badala yake, unaweza kutumia huduma ya Translator kutafsiri maandishi yaliyotengenezwa na huduma ya kubadilisha matamshi kuwa maandishi, pamoja na maandishi ya jibu linalozungumzwa. Huduma hii ina REST API unayoweza kutumia kutafsiri maandishi.
 
-### Kazi - tumia rasilimali ya mtafsiri kutafsiri maandishi
+### Jukumu - tumia rasilimali ya Translator kutafsiri maandishi
 
-1. Kipima muda chako mahiri kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumika kufundisha LUIS (lugha hiyo hiyo pia hutumika kuunda ujumbe wa kuzungumza na mtumiaji), na lugha inayozungumzwa na mtumiaji. Sasisha kigezo cha `language` kuwa lugha itakayozungumzwa na mtumiaji, na ongeza kigezo kipya kinachoitwa `server_language` kwa lugha iliyotumika kufundisha LUIS:
+1. Kipima muda chako mahiri kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumiwa kufunza LUIS (lugha hiyo hiyo pia hutumiwa kutengeneza ujumbe wa kumwambia mtumiaji), na lugha inayozungumzwa na mtumiaji. Sasisha `language` kigezo kiwe lugha ambayo mtumiaji atazungumza, na uongeze kigezo kipya kinachoitwa `server_language` kwa lugha iliyotumiwa kufunza LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Badilisha `<user language>` na jina la eneo kwa lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kantonese.
+    Badilisha `<user language>` kwa jina la eneo la lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kikantoni.
 
-    Badilisha `<server language>` na jina la eneo kwa lugha iliyotumika kufundisha LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Unaweza kupata orodha ya lugha zinazoungwa mkono na majina yao ya eneo katika [Nyaraka za msaada wa lugha na sauti kwenye Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ikiwa huzungumzi lugha nyingi, unaweza kutumia huduma kama [Bing Translate](https://www.bing.com/translator) au [Google Translate](https://translate.google.com) kutafsiri kutoka lugha unayopendelea hadi lugha unayochagua. Huduma hizi zinaweza pia kucheza sauti ya maandishi yaliyotafsiriwa.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Kwa mfano, ikiwa umefundisha LUIS kwa Kiingereza, lakini unataka kutumia Kifaransa kama lugha ya mtumiaji, unaweza kutafsiri sentensi kama "set a 2 minute and 27 second timer" kutoka Kiingereza hadi Kifaransa ukitumia Bing Translate, kisha tumia kitufe cha **Listen translation** kuzungumza tafsiri hiyo kwenye kipaza sauti chako.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Kitufe cha kusikiliza tafsiri kwenye Bing Translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
 
-1. Ongeza ufunguo wa API wa mtafsiri chini ya `speech_api_key`:
+1. Ongeza ufunguo wa API wa Translator chini ya `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Badilisha `<key>` na ufunguo wa API wa rasilimali yako ya huduma ya mtafsiri.
+    Badilisha `<key>` kwa ufunguo wa API wa rasilimali yako ya huduma ya Translator.
 
-1. Juu ya kazi ya `say`, fafanua kazi ya `translate_text` ambayo itatafsiri maandishi kutoka lugha ya seva hadi lugha ya mtumiaji:
+1. Juu ya `say` function, fafanua `translate_text` function ambayo itatafsiri maandishi kutoka lugha ya seva kwenda lugha ya mtumiaji:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Lugha za kutoka na kwenda zinapokelewa na kazi hii - programu yako inahitaji kubadilisha kutoka lugha ya mtumiaji hadi lugha ya seva wakati wa kutambua hotuba, na kutoka lugha ya seva hadi lugha ya mtumiaji wakati wa kutoa maoni ya hotuba.
+    Lugha za chanzo na lengwa hupitishwa kwa function hii - programu yako inahitaji kubadilisha kutoka lugha ya mtumiaji kwenda lugha ya seva inapotambua matamshi, na kutoka lugha ya seva kwenda lugha ya mtumiaji inapotoa mrejesho wa matamshi.
 
-1. Ndani ya kazi hii, fafanua URL na vichwa vya API ya REST:
+1. Ndani ya function hii, fafanua URL na vichwa vya ombi la REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
     }
     ```
 
-    URL ya API hii si maalum kwa eneo, badala yake eneo linapokelewa kama kichwa. Ufunguo wa API unatumika moja kwa moja, kwa hivyo tofauti na huduma ya hotuba, hakuna haja ya kupata tokeni ya ufikiaji kutoka kwa API ya mtoaji wa tokeni.
+    URL ya API hii haitegemei eneo; badala yake, eneo hupitishwa kama kichwa. Ufunguo wa API hutumiwa moja kwa moja, kwa hiyo tofauti na huduma ya matamshi, hakuna haja ya kupata tokeni ya ufikiaji kutoka kwa API ya mtoa tokeni.
 
-1. Chini ya hii, fafanua vigezo na mwili wa simu:
+1. Chini ya hapa fafanua vigezo na mwili wa ombi:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
     }]
     ```
 
-    `params` hufafanua vigezo vya kupitisha kwa simu ya API, ikipitia lugha za kutoka na kwenda. Simu hii itatafsiri maandishi katika lugha ya `from` hadi lugha ya `to`.
+    The `params` hufafanua vigezo vya kupitisha kwenye ombi la API, ikipitisha lugha za chanzo na lengwa. Ombi hili litatafsiri maandishi katika lugha ya `from` kuwa lugha ya `to` .
 
-    `body` inajumuisha maandishi ya kutafsiri. Hii ni safu, kwani vitalu vingi vya maandishi vinaweza kutafsiriwa katika simu moja.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Fanya simu ya API ya REST, na upate majibu:
+1. Tuma ombi kwa REST API, kisha upate jibu:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Jibu linalorudi ni safu ya JSON, na kipengele kimoja kinachojumuisha tafsiri. Kipengele hiki kina safu ya tafsiri za vitu vyote vilivyopitishwa kwenye mwili.
+    Jibu linalorejeshwa ni safu ya JSON yenye kipengee kimoja ambacho kina tafsiri. Kipengee hiki kina safu ya tafsiri za vipengee vyote vilivyopitishwa kwenye mwili wa ombi.
 
     ```json
     [
@@ -95,13 +95,13 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
     ]
     ```
 
-1. Rudisha mali ya `test` kutoka kwa tafsiri ya kwanza kutoka kipengele cha kwanza kwenye safu:
+1. Rejesha `test` sifa kutoka kwa tafsiri ya kwanza ya kipengee cha kwanza katika safu:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Sasisha kitanzi cha `while True` kutafsiri maandishi kutoka kwa simu ya `convert_speech_to_text` kutoka lugha ya mtumiaji hadi lugha ya seva:
+1. Sasisha `while True` loop ili kutafsiri maandishi kutoka kwenye ombi kwenda `convert_speech_to_text` kutoka lugha ya mtumiaji kwenda lugha ya seva:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
         device_client.send_message(message)
     ```
 
-    Msimbo huu pia unachapisha matoleo ya awali na yaliyotafsiriwa ya maandishi kwenye koni.
+    Msimbo huu pia huchapisha matoleo asilia na yaliyotafsiriwa ya maandishi kwenye koni.
 
-1. Sasisha kazi ya `say` kutafsiri maandishi ya kusema kutoka lugha ya seva hadi lugha ya mtumiaji:
+1. Sasisha `say` function ili kutafsiri maandishi yatakayosemwa kutoka lugha ya seva kwenda lugha ya mtumiaji:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
         play_speech(speech)
     ```
 
-    Msimbo huu pia unachapisha matoleo ya awali na yaliyotafsiriwa ya maandishi kwenye koni.
+    Msimbo huu pia huchapisha matoleo asilia na yaliyotafsiriwa ya maandishi kwenye koni.
 
-1. Endesha msimbo wako. Hakikisha programu yako ya kazi inafanya kazi, na omba kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe, au kwa kutumia programu ya tafsiri.
+1. Endesha msimbo wako. Hakikisha programu yako ya function inafanya kazi, kisha omba kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe au kwa kutumia programu ya kutafsiri.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja, badala y
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Kutokana na njia tofauti za kusema kitu katika lugha tofauti, unaweza kupata tafsiri ambazo ni tofauti kidogo na mifano uliyotoa kwa LUIS. Ikiwa ni hivyo, ongeza mifano zaidi kwa LUIS, fundisha tena kisha chapisha tena mfano huo.
+    > 💁 Kwa sababu ya tofauti za namna ya kusema jambo katika lugha mbalimbali, unaweza kupata tafsiri zinazotofautiana kidogo na mifano uliyotoa kwa LUIS. Hili likitokea, ongeza mifano zaidi kwenye LUIS, funza upya modeli kisha uichapishe tena.
 
-> 💁 Unaweza kupata msimbo huu katika [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) folda.
+> 💁 Unaweza kupata msimbo huu katika folda ya [msimbo/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Programu yako ya kipima muda cha lugha nyingi imefanikiwa!
+😀 Programu yako ya kipima muda cha lugha nyingi imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,25 +1,27 @@
-# Vähittäiskauppa - IoT:n käyttö varastotasojen hallinnassa
+# Vähittäiskauppa – IoT:n käyttö varastotasojen hallintaan
 
-Viimeinen vaihe ennen kuin rehu päätyy kuluttajille on vähittäiskauppa - markkinat, vihanneskaupat, supermarketit ja myymälät, jotka myyvät tuotteita kuluttajille. Nämä myymälät haluavat varmistaa, että hyllyillä on tuotteita, joita kuluttajat voivat nähdä ja ostaa.
+Elintarvikkeiden viimeinen vaihe ennen kuluttajille päätymistä on vähittäiskauppa – torit, vihanneskaupat, supermarketit ja muut liikkeet, jotka myyvät tuotteita kuluttajille. Nämä liikkeet haluavat varmistaa, että tuotteita on esillä hyllyillä kuluttajien nähtävillä ja ostettavissa.
 
-Yksi ruokakauppojen, erityisesti suurten supermarketien, aikaa vievimmistä ja manuaalisimmista tehtävistä on varmistaa, että hyllyt ovat täynnä. Yksittäisten hyllyjen tarkistaminen, jotta mahdolliset aukot täytetään varastohuoneista tuoduilla tuotteilla.
+Yksi elintarvikeliikkeiden aikaa vievimmistä ja eniten käsityötä vaativista tehtävistä, erityisesti suurissa supermarketeissa, on hyllyjen pitäminen täysinä. Hyllyt on tarkistettava yksitellen, jotta kaikki tyhjät kohdat saadaan täytettyä varastotiloista tuoduilla tuotteilla.
 
-IoT voi auttaa tässä käyttämällä IoT-laitteilla toimivia tekoälymalleja varaston laskemiseen. Koneoppimismallit eivät pelkästään luokittele kuvia, vaan voivat myös tunnistaa yksittäisiä esineitä ja laskea niitä.
+IoT voi auttaa tässä: IoT-laitteissa toimivilla tekoälymalleilla voidaan laskea tuotteiden määrä. Niissä käytetään koneoppimismalleja, jotka eivät vain luokittele kuvia vaan myös havaitsevat yksittäisiä esineitä ja laskevat ne.
 
-Näissä kahdessa oppitunnissa opit kouluttamaan kuvapohjaisia tekoälymalleja varaston laskemiseen ja käyttämään näitä malleja IoT-laitteilla.
+Näissä kahdessa oppitunnissa opit kouluttamaan kuviin perustuvia tekoälymalleja tuotteiden laskemiseen ja käyttämään näitä malleja IoT-laitteissa.
 
-> 💁 Näissä oppitunneissa käytetään joitakin pilvipalveluresursseja. Jos et suorita kaikkia projektin oppitunteja, muista [siivota projektisi](../clean-up.md).
+> 💁 Näissä oppitunneissa käytetään pilvipalveluresursseja. Jos et suorita kaikkia tämän projektin oppitunteja, muista [siivota projektisi](../clean-up.md).
 
 ## Aiheet
 
-1. [Kouluta varaston tunnistusmalli](./lessons/1-train-stock-detector/README.md)
-1. [Tarkista varasto IoT-laitteella](./lessons/2-check-stock-device/README.md)
+1. [Tuotelaskurin kouluttaminen](./lessons/1-train-stock-detector/README.md)
+1. [Varaston tarkistaminen IoT-laitteella](./lessons/2-check-stock-device/README.md)
 
-## Tekijät
+## Kiitokset
 
-Kaikki oppitunnit on kirjoitettu ♥️:lla [Jim Bennett](https://GitHub.com/JimBobBennett)
+Kaikki oppitunnit on kirjoittanut ♥️ [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

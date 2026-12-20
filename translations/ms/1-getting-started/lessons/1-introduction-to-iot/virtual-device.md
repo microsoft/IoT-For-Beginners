@@ -1,6 +1,6 @@
-# Komputer Papan Tunggal Maya
+# Komputer papan tunggal maya
 
-Daripada membeli peranti IoT bersama sensor dan aktuator, anda boleh menggunakan komputer anda untuk mensimulasikan perkakasan IoT. Projek [CounterFit](https://github.com/CounterFit-IoT/CounterFit) membolehkan anda menjalankan aplikasi secara tempatan yang mensimulasikan perkakasan IoT seperti sensor dan aktuator, serta mengakses sensor dan aktuator tersebut daripada kod Python tempatan yang ditulis dengan cara yang sama seperti kod yang anda tulis pada Raspberry Pi menggunakan perkakasan fizikal.
+Daripada membeli peranti IoT bersama penderia dan penggerak, anda boleh menggunakan komputer anda untuk mensimulasikan perkakasan IoT. Projek [CounterFit](https://github.com/CounterFit-IoT/CounterFit) membolehkan anda menjalankan aplikasi secara setempat yang mensimulasikan perkakasan IoT seperti penderia dan penggerak, serta mengakses penderia dan penggerak daripada kod Python setempat yang ditulis dengan cara yang sama seperti kod yang akan anda tulis pada Raspberry Pi menggunakan perkakasan fizikal.
 
 ## Persediaan
 
@@ -10,55 +10,55 @@ Untuk menggunakan CounterFit, anda perlu memasang beberapa perisian percuma pada
 
 Pasang perisian yang diperlukan.
 
-1. Pasang Python. Rujuk [halaman muat turun Python](https://www.python.org/downloads/) untuk arahan memasang versi terkini Python.
+1. Pasang Python. Rujuk [halaman muat turun Python](https://www.python.org/downloads/) untuk mendapatkan arahan tentang pemasangan versi Python terkini.
 
-1. Pasang Visual Studio Code (VS Code). Ini adalah editor yang akan anda gunakan untuk menulis kod peranti maya anda dalam Python. Rujuk [dokumentasi VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) untuk arahan memasang VS Code.
+1. Pasang Visual Studio Code (VS Code). Ini ialah editor yang akan anda gunakan untuk menulis kod peranti maya dalam Python. Rujuk [dokumentasi VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) untuk mendapatkan arahan tentang pemasangan VS Code.
 
-    > 💁 Anda bebas menggunakan mana-mana IDE atau editor Python untuk pelajaran ini jika anda mempunyai alat pilihan, tetapi pelajaran ini akan memberikan arahan berdasarkan penggunaan VS Code.
+    > 💁 Anda boleh menggunakan mana-mana IDE atau editor Python untuk pelajaran ini jika anda mempunyai alat pilihan, tetapi arahan dalam pelajaran ini adalah berdasarkan penggunaan VS Code.
 
-1. Pasang sambungan Pylance untuk VS Code. Ini adalah sambungan untuk VS Code yang menyediakan sokongan bahasa Python. Rujuk [dokumentasi sambungan Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) untuk arahan memasang sambungan ini dalam VS Code.
+1. Pasang sambungan Pylance VS Code. Sambungan ini menyediakan sokongan bahasa Python untuk VS Code. Rujuk [dokumentasi sambungan Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) untuk mendapatkan arahan tentang pemasangan sambungan ini dalam VS Code.
 
-Arahan untuk memasang dan mengkonfigurasi aplikasi CounterFit akan diberikan pada masa yang sesuai dalam arahan tugasan kerana ia dipasang berdasarkan setiap projek.
+Arahan untuk memasang dan mengkonfigurasi aplikasi CounterFit akan diberikan pada masa yang sesuai dalam arahan tugasan, kerana aplikasi ini dipasang untuk setiap projek.
 
-## Hello World
+## Hello world
 
-Adalah tradisi apabila memulakan dengan bahasa pengaturcaraan atau teknologi baru untuk mencipta aplikasi 'Hello World' - aplikasi kecil yang mengeluarkan sesuatu seperti teks `"Hello World"` untuk menunjukkan bahawa semua alat telah dikonfigurasi dengan betul.
+Apabila mula menggunakan bahasa pengaturcaraan atau teknologi baharu, sudah menjadi kebiasaan untuk mencipta aplikasi 'Hello World' - aplikasi kecil yang memaparkan sesuatu seperti teks `"Hello World"` untuk menunjukkan bahawa semua alat dikonfigurasi dengan betul.
 
-Aplikasi Hello World untuk perkakasan IoT maya akan memastikan bahawa anda telah memasang Python dan Visual Studio Code dengan betul. Ia juga akan menyambung ke CounterFit untuk sensor dan aktuator IoT maya. Ia tidak akan menggunakan sebarang perkakasan, ia hanya akan menyambung untuk membuktikan semuanya berfungsi.
+Aplikasi Hello World untuk perkakasan IoT maya akan memastikan Python dan Visual Studio Code dipasang dengan betul. Aplikasi ini juga akan bersambung kepada CounterFit untuk penderia dan penggerak IoT maya. Aplikasi ini tidak akan menggunakan sebarang perkakasan; ia hanya akan bersambung untuk membuktikan bahawa semuanya berfungsi.
 
-Aplikasi ini akan berada dalam folder bernama `nightlight`, dan ia akan digunakan semula dengan kod yang berbeza dalam bahagian tugasan seterusnya untuk membina aplikasi lampu malam.
+Aplikasi ini akan berada dalam folder bernama `nightlight`, dan folder ini akan digunakan semula dengan kod yang berbeza dalam bahagian tugasan yang seterusnya untuk membina aplikasi lampu malam.
 
-### Konfigurasi Persekitaran Maya Python
+### Konfigurasikan persekitaran maya Python
 
-Salah satu ciri kuat Python ialah keupayaan untuk memasang [pakej Pip](https://pypi.org) - ini adalah pakej kod yang ditulis oleh orang lain dan diterbitkan di Internet. Anda boleh memasang pakej Pip pada komputer anda dengan satu arahan, kemudian menggunakan pakej itu dalam kod anda. Anda akan menggunakan Pip untuk memasang pakej untuk berkomunikasi dengan CounterFit.
+Salah satu ciri Python yang hebat ialah keupayaan untuk memasang [pakej Pip](https://pypi.org) - pakej ini ialah pakej kod yang ditulis oleh orang lain dan diterbitkan di Internet. Anda boleh memasang pakej Pip pada komputer anda dengan satu arahan, kemudian menggunakan pakej itu dalam kod anda. Anda akan menggunakan Pip untuk memasang pakej bagi berkomunikasi dengan CounterFit.
 
-Secara lalai, apabila anda memasang pakej, ia tersedia di mana-mana sahaja pada komputer anda, dan ini boleh menyebabkan masalah dengan versi pakej - seperti satu aplikasi bergantung pada satu versi pakej yang rosak apabila anda memasang versi baru untuk aplikasi lain. Untuk mengatasi masalah ini, anda boleh menggunakan [persekitaran maya Python](https://docs.python.org/3/library/venv.html), yang pada dasarnya adalah salinan Python dalam folder khusus, dan apabila anda memasang pakej Pip, ia hanya dipasang pada folder tersebut.
+Secara lalai, apabila anda memasang pakej, pakej itu tersedia di seluruh komputer anda. Hal ini boleh menyebabkan masalah dengan versi pakej - contohnya, apabila sesuatu aplikasi bergantung pada satu versi pakej yang rosak setelah anda memasang versi baharu untuk aplikasi lain. Untuk mengatasi masalah ini, anda boleh menggunakan [persekitaran maya Python](https://docs.python.org/3/library/venv.html), iaitu salinan Python dalam folder khusus. Apabila anda memasang pakej Pip, pakej itu hanya dipasang dalam folder tersebut.
 
-> 💁 Jika anda menggunakan Raspberry Pi, anda tidak menyediakan persekitaran maya pada peranti itu untuk menguruskan pakej Pip, sebaliknya anda menggunakan pakej global, kerana pakej Grove dipasang secara global oleh skrip pemasang.
+> 💁 Jika anda menggunakan Raspberry Pi, anda tidak menyediakan persekitaran maya pada peranti itu untuk menguruskan pakej Pip. Sebaliknya, anda menggunakan pakej global, kerana pakej Grove dipasang secara global oleh skrip pemasang.
 
 #### Tugasan - konfigurasi persekitaran maya Python
 
 Konfigurasikan persekitaran maya Python dan pasang pakej Pip untuk CounterFit.
 
-1. Dari terminal atau baris arahan anda, jalankan arahan berikut di lokasi pilihan anda untuk mencipta dan menavigasi ke direktori baru:
+1. Daripada terminal atau baris arahan, jalankan arahan berikut di lokasi pilihan anda untuk mencipta direktori baharu dan beralih ke direktori itu:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Sekarang jalankan arahan berikut untuk mencipta persekitaran maya dalam folder `.venv`:
+1. Sekarang jalankan arahan berikut untuk mencipta persekitaran maya dalam folder `.venv` folder
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Anda perlu secara eksplisit memanggil `python3` untuk mencipta persekitaran maya sekiranya anda mempunyai Python 2 yang dipasang selain Python 3 (versi terkini). Jika anda mempunyai Python 2 yang dipasang, maka memanggil `python` akan menggunakan Python 2 dan bukannya Python 3.
+    > 💁 Anda perlu memanggil secara jelas `python3` untuk mencipta persekitaran maya sekiranya Python 2 turut dipasang selain Python 3 (versi terkini). Jika Python2 dipasang, memanggil `python` akan menggunakan Python 2 dan bukannya Python 3
 
 1. Aktifkan persekitaran maya:
 
     * Pada Windows:
-        * Jika anda menggunakan Command Prompt, atau Command Prompt melalui Windows Terminal, jalankan:
+        * Jika anda menggunakan Command Prompt atau Command Prompt melalui Windows Terminal, jalankan:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -70,40 +70,40 @@ Konfigurasikan persekitaran maya Python dan pasang pakej Pip untuk CounterFit.
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Jika anda mendapat ralat tentang skrip yang tidak dibenarkan dijalankan pada sistem ini, anda perlu membenarkan skrip dijalankan dengan menetapkan dasar pelaksanaan yang sesuai. Anda boleh melakukannya dengan melancarkan PowerShell sebagai pentadbir, kemudian menjalankan arahan berikut:
+            > Jika anda mendapat ralat yang menyatakan bahawa skrip tidak dibenarkan berjalan pada sistem ini, anda perlu membenarkan skrip dijalankan dengan menetapkan dasar pelaksanaan yang sesuai. Anda boleh melakukannya dengan melancarkan PowerShell sebagai pentadbir, kemudian menjalankan arahan berikut:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Masukkan `Y` apabila diminta untuk mengesahkan. Kemudian lancarkan semula PowerShell dan cuba lagi.
+            Masukkan `Y` apabila diminta untuk mengesahkan. Kemudian lancarkan semula PowerShell dan cuba sekali lagi.
 
-            Anda boleh menetapkan semula dasar pelaksanaan ini pada masa akan datang jika diperlukan. Anda boleh membaca lebih lanjut mengenainya di [halaman Dasar Pelaksanaan di Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * Pada macOS atau Linux, jalankan:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Arahan ini harus dijalankan dari lokasi yang sama di mana anda menjalankan arahan untuk mencipta persekitaran maya. Anda tidak perlu menavigasi ke dalam folder `.venv`, anda hanya perlu menjalankan arahan pengaktifan dan sebarang arahan untuk memasang pakej atau menjalankan kod dari folder tempat anda mencipta persekitaran maya.
+    > 💁 Arahan ini hendaklah dijalankan dari lokasi yang sama dengan lokasi anda menjalankan arahan untuk mencipta persekitaran maya. Anda tidak perlu beralih ke folder `.venv` , anda hendaklah sentiasa menjalankan arahan pengaktifan serta sebarang arahan untuk memasang pakej atau menjalankan kod dari folder tempat anda mencipta persekitaran maya.
 
-1. Setelah persekitaran maya diaktifkan, arahan `python` lalai akan menjalankan versi Python yang digunakan untuk mencipta persekitaran maya. Jalankan arahan berikut untuk mendapatkan versinya:
+1. Setelah persekitaran maya diaktifkan, arahan `python` lalai akan menjalankan versi Python yang digunakan untuk mencipta persekitaran maya. Jalankan arahan berikut untuk mendapatkan versi tersebut:
 
     ```sh
     python --version
     ```
 
-    Outputnya seharusnya mengandungi perkara berikut:
+    Output sepatutnya mengandungi perkara berikut:
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 Versi Python anda mungkin berbeza - selagi ia versi 3.6 atau lebih tinggi, anda sudah bersedia. Jika tidak, hapuskan folder ini, pasang versi Python yang lebih baru dan cuba lagi.
+    > 💁 Versi Python anda mungkin berbeza - asalkan versi 3.6 atau lebih tinggi, semuanya baik. Jika tidak, padamkan folder ini, pasang versi Python yang lebih baharu dan cuba sekali lagi.
 
-1. Jalankan arahan berikut untuk memasang pakej Pip untuk CounterFit. Pakej ini termasuk aplikasi utama CounterFit serta shims untuk perkakasan Grove. Shims ini membolehkan anda menulis kod seolah-olah anda sedang memprogram menggunakan sensor dan aktuator fizikal dari ekosistem Grove tetapi disambungkan ke peranti IoT maya.
+1. Jalankan arahan berikut untuk memasang pakej Pip bagi CounterFit. Pakej ini merangkumi aplikasi CounterFit utama serta shim untuk perkakasan Grove. Shim ini membolehkan anda menulis kod seolah-olah anda memprogram menggunakan penderia dan penggerak fizikal daripada ekosistem Grove, tetapi disambungkan kepada peranti IoT maya.
 
     ```sh
     pip install CounterFit
@@ -111,19 +111,19 @@ Konfigurasikan persekitaran maya Python dan pasang pakej Pip untuk CounterFit.
     pip install counterfit-shims-grove
     ```
 
-    Pakej Pip ini hanya akan dipasang dalam persekitaran maya, dan tidak akan tersedia di luar persekitaran ini.
+    Pakej pip ini hanya akan dipasang dalam persekitaran maya dan tidak akan tersedia di luarnya.
 
-### Tulis Kod
+### Tulis kod
 
-Setelah persekitaran maya Python sedia, anda boleh menulis kod untuk aplikasi 'Hello World'.
+Setelah persekitaran maya Python tersedia, anda boleh menulis kod untuk aplikasi 'Hello World'
 
 #### Tugasan - tulis kod
 
 Cipta aplikasi Python untuk mencetak `"Hello World"` ke konsol.
 
-1. Dari terminal atau baris arahan anda, jalankan arahan berikut di dalam persekitaran maya untuk mencipta fail Python bernama `app.py`:
+1. Daripada terminal atau baris arahan, jalankan arahan berikut dalam persekitaran maya untuk mencipta fail Python bernama `app.py`:
 
-    * Dari Windows jalankan:
+    * Jalankan arahan berikut pada Windows:
 
         ```cmd
         type nul > app.py
@@ -141,46 +141,46 @@ Cipta aplikasi Python untuk mencetak `"Hello World"` ke konsol.
     code .
     ```
 
-    > 💁 Jika terminal anda mengembalikan `command not found` pada macOS, ini bermakna VS Code belum ditambahkan ke PATH anda. Anda boleh menambahkan VS Code ke PATH dengan mengikuti arahan dalam [bahagian Melancarkan dari baris arahan dalam dokumentasi VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) dan jalankan arahan selepas itu. VS Code ditambahkan ke PATH secara lalai pada Windows dan Linux.
+    > 💁 Jika terminal anda memaparkan `command not found` pada macOS, ini bermakna VS Code belum ditambahkan pada PATH anda. Anda boleh menambahkan VS Code pada PATH dengan mengikuti arahan dalam [bahagian Melancarkan daripada baris arahan dalam dokumentasi VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) dan menjalankan arahan itu selepas itu. VS Code dipasang pada PATH anda secara lalai dalam Windows dan Linux.
 
-1. Apabila VS Code dilancarkan, ia akan mengaktifkan persekitaran maya Python. Persekitaran maya yang dipilih akan muncul di bar status bawah:
+1. Apabila VS Code dilancarkan, persekitaran maya Python akan diaktifkan. Persekitaran maya yang dipilih akan dipaparkan dalam bar status di bahagian bawah:
 
-    ![VS Code menunjukkan persekitaran maya yang dipilih](../../../../../translated_images/ms/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code memaparkan persekitaran maya yang dipilih](../../../../../translated_images/ms/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Jika Terminal VS Code sudah berjalan semasa VS Code dimulakan, ia tidak akan mempunyai persekitaran maya yang diaktifkan di dalamnya. Cara paling mudah ialah mematikan terminal menggunakan butang **Kill the active terminal instance**:
+1. Jika Terminal VS Code sudah berjalan semasa VS Code dimulakan, persekitaran maya tidak akan diaktifkan di dalamnya. Cara paling mudah ialah menamatkan terminal menggunakan butang **Tamatkan tika terminal aktif** :
 
-    ![Butang VS Code Kill the active terminal instance](../../../../../translated_images/ms/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Butang Tamatkan tika terminal aktif dalam VS Code](../../../../../translated_images/ms/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Anda boleh mengetahui jika terminal mempunyai persekitaran maya yang diaktifkan kerana nama persekitaran maya akan menjadi awalan pada prompt terminal. Sebagai contoh, ia mungkin:
+    Anda boleh mengetahui sama ada persekitaran maya diaktifkan dalam terminal dengan melihat nama persekitaran maya sebagai awalan pada gesaan terminal. Contohnya, mungkin tertera:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Jika anda tidak mempunyai `.venv` sebagai awalan pada prompt, persekitaran maya tidak diaktifkan dalam terminal.
+    Jika anda tidak melihat `.venv` sebagai awalan pada gesaan, persekitaran maya tidak aktif dalam terminal.
 
-1. Lancarkan terminal VS Code baru dengan memilih *Terminal -> New Terminal*, atau menekan `` CTRL+` ``. Terminal baru akan memuatkan persekitaran maya, dan panggilan untuk mengaktifkan ini akan muncul dalam terminal. Prompt juga akan mempunyai nama persekitaran maya (`.venv`):
+1. Lancarkan Terminal VS Code baharu dengan memilih *Terminal -> New Terminal, atau menekan `` CTRL+` ``. Terminal baharu akan memuatkan persekitaran maya dan arahan untuk mengaktifkannya akan dipaparkan dalam terminal. Gesaan itu juga akan memaparkan nama persekitaran maya (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Buka fail `app.py` dari penjelajah VS Code dan tambahkan kod berikut:
+1. Buka fail `app.py` daripada penjelajah VS Code dan tambahkan kod berikut:
 
     ```python
     print('Hello World!')
     ```
 
-    Fungsi `print` mencetak apa sahaja yang dihantar kepadanya ke konsol.
+    Fungsi `print` mencetak apa sahaja yang diberikan kepadanya ke konsol.
 
-1. Dari terminal VS Code, jalankan arahan berikut untuk menjalankan aplikasi Python anda:
+1. Daripada terminal VS Code, jalankan arahan berikut untuk menjalankan aplikasi Python anda:
 
     ```sh
     python app.py
     ```
 
-    Output berikut akan muncul:
+    Perkara berikut akan dipaparkan dalam output:
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -189,13 +189,13 @@ Cipta aplikasi Python untuk mencetak `"Hello World"` ke konsol.
 
 😀 Program 'Hello World' anda berjaya!
 
-### Sambungkan 'Perkakasan'
+### Sambungkan 'perkakasan'
 
-Sebagai langkah kedua 'Hello World', anda akan menjalankan aplikasi CounterFit dan menyambungkan kod anda kepadanya. Ini adalah setara maya dengan menyambungkan beberapa perkakasan IoT ke kit pembangunan.
+Sebagai langkah 'Hello World' yang kedua, anda akan menjalankan aplikasi CounterFit dan menyambungkan kod anda kepadanya. Ini ialah padanan maya bagi menyambungkan perkakasan IoT kepada kit pembangunan.
 
 #### Tugasan - sambungkan 'perkakasan'
 
-1. Dari terminal VS Code, lancarkan aplikasi CounterFit dengan arahan berikut:
+1. Daripada terminal VS Code, lancarkan aplikasi CounterFit dengan arahan berikut:
 
     ```sh
     counterfit
@@ -203,34 +203,36 @@ Sebagai langkah kedua 'Hello World', anda akan menjalankan aplikasi CounterFit d
 
     Aplikasi akan mula berjalan dan dibuka dalam pelayar web anda:
 
-    ![Aplikasi Counter Fit berjalan dalam pelayar](../../../../../translated_images/ms/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/ms/counterfit-first-run.433326358b669b31.webp)
 
-    Ia akan ditandakan sebagai *Disconnected*, dengan LED di sudut kanan atas dimatikan.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Tambahkan kod berikut ke bahagian atas `app.py`:
+1. Tambahkan kod berikut pada bahagian atas `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Kod ini mengimport kelas `CounterFitConnection` dari modul `counterfit_connection`, yang berasal dari pakej pip `counterfit-connection` yang anda pasang sebelum ini. Ia kemudian memulakan sambungan ke aplikasi CounterFit yang berjalan pada `127.0.0.1`, yang merupakan alamat IP yang sentiasa boleh anda gunakan untuk mengakses komputer tempatan anda (sering dirujuk sebagai *localhost*), pada port 5000.
+    Kod ini mengimport `CounterFitConnection` kelas daripada modul `counterfit_connection` , yang berasal daripada pakej `counterfit-connection` pip yang anda pasang sebelum ini. Kemudian kod ini memulakan sambungan kepada aplikasi CounterFit yang berjalan pada `127.0.0.1`, iaitu alamat IP yang boleh anda gunakan pada bila-bila masa untuk mengakses komputer setempat anda (yang sering dirujuk sebagai *localhost*), pada port 5000.
 
-    > 💁 Jika anda mempunyai aplikasi lain yang berjalan pada port 5000, anda boleh menukarnya dengan mengemas kini port dalam kod, dan menjalankan CounterFit menggunakan `CounterFit --port <port_number>`, menggantikan `<port_number>` dengan port yang anda mahu gunakan.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Anda perlu melancarkan terminal VS Code baru dengan memilih butang **Create a new integrated terminal**. Ini kerana aplikasi CounterFit sedang berjalan dalam terminal semasa.
+1. Anda perlu melancarkan terminal VS Code baharu dengan memilih butang **Cipta terminal bersepadu baharu** . Hal ini kerana aplikasi CounterFit sedang berjalan dalam terminal semasa.
 
-    ![Butang VS Code Create a new integrated terminal](../../../../../translated_images/ms/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![Butang Cipta terminal bersepadu baharu dalam VS Code](../../../../../translated_images/ms/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Dalam terminal baru ini, jalankan fail `app.py` seperti sebelumnya. Status CounterFit akan berubah kepada **Connected** dan LED akan menyala.
+1. Dalam terminal baharu ini, jalankan fail `app.py` seperti sebelum ini. Status CounterFit akan berubah kepada **Bersambung** dan LED akan menyala.
 
-    ![Counter Fit menunjukkan sebagai connected](../../../../../translated_images/ms/counterfit-connected.ed30b46d8f79b092.webp)
+    ![CounterFit menunjukkan status bersambung](../../../../../translated_images/ms/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Anda boleh menemui kod ini dalam folder [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device).
+> 💁 Anda boleh menemui kod ini dalam folder [kod/peranti-maya](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Sambungan anda ke perkakasan berjaya!
+😀 Sambungan anda kepada perkakasan berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

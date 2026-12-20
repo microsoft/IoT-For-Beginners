@@ -1,62 +1,62 @@
-# Kudhibiti relay - Raspberry Pi
+# Dhibiti rele - Raspberry Pi
 
-Katika sehemu hii ya somo, utaongeza relay kwenye Raspberry Pi yako pamoja na kihisi cha unyevu wa udongo, na kuikontrol kulingana na kiwango cha unyevu wa udongo.
+Katika sehemu hii ya somo, utaongeza rele kwenye Raspberry Pi yako pamoja na kihisi cha unyevunyevu wa udongo, na kuidhibiti kulingana na kiwango cha unyevunyevu wa udongo.
 
-## Vifaa vya Kielektroniki
+## Vifaa
 
-Raspberry Pi inahitaji relay.
+Raspberry Pi inahitaji rele.
 
-Relay utakayotumia ni [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), relay ya kawaida-iliyofunguliwa (inamaanisha mzunguko wa pato uko wazi, au haujaunganishwa wakati hakuna ishara inayotumwa kwa relay) ambayo inaweza kushughulikia mizunguko ya pato hadi 250V na 10A.
+Rele utakayotumia ni [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), rele ambayo kwa kawaida huwa wazi (ikimaanisha kuwa saketi ya matokeo huwa wazi, au haijaunganishwa, wakati hakuna ishara inayotumwa kwenye rele) ambayo inaweza kushughulikia saketi za matokeo za hadi 250V na 10A.
 
-Hii ni actuator ya kidigitali, kwa hivyo inaunganishwa kwenye pini ya kidigitali kwenye Grove Base Hat.
+Hiki ni kifaa cha kiwezeshaji cha kidijitali, kwa hivyo huunganishwa kwenye pini ya kidijitali kwenye Grove Base Hat.
 
-### Unganisha relay
+### Unganisha rele
 
-Relay ya Grove inaweza kuunganishwa kwenye Raspberry Pi.
+Grove relay inaweza kuunganishwa kwenye Raspberry Pi.
 
 #### Kazi
 
-Unganisha relay.
+Unganisha rele.
 
-![Relay ya Grove](../../../../../translated_images/sw/grove-relay.d426958ca210fbd0.webp)
+![Rele ya Grove](../../../../../translated_images/sw/grove-relay.d426958ca210fbd0.webp)
 
-1. Ingiza mwisho mmoja wa kebo ya Grove kwenye soketi ya relay. Itaingia kwa njia moja tu.
+1. Chomeka ncha moja ya kebo ya Grove kwenye tundu la rele. Itaingia kwa mwelekeo mmoja tu.
 
-1. Ukiwa na Raspberry Pi imezimwa, unganisha mwisho mwingine wa kebo ya Grove kwenye soketi ya kidigitali iliyoandikwa **D5** kwenye Grove Base Hat iliyounganishwa na Pi. Soketi hii ni ya pili kutoka kushoto, kwenye safu ya soketi karibu na pini za GPIO. Acha kihisi cha unyevu wa udongo kikiwa kimeunganishwa kwenye soketi ya **A0**.
+1. Raspberry Pi ikiwa imezimwa, unganisha ncha nyingine ya kebo ya Grove kwenye tundu la kidijitali lililoandikwa **D5** kwenye Grove Base Hat iliyounganishwa kwenye Pi. Tundu hili ni la pili kutoka kushoto, katika mstari wa matundu yaliyo karibu na pini za GPIO. Acha kihisi cha unyevunyevu wa udongo kikiwa kimeunganishwa kwenye tundu la **A0** .
 
-![Relay ya Grove imeunganishwa kwenye soketi ya D5, na kihisi cha unyevu wa udongo kimeunganishwa kwenye soketi ya A0](../../../../../translated_images/sw/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![Rele ya Grove imeunganishwa kwenye tundu la D5, na kihisi cha unyevunyevu wa udongo kimeunganishwa kwenye tundu la A0](../../../../../translated_images/sw/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. Ingiza kihisi cha unyevu wa udongo kwenye udongo, ikiwa hakijaingizwa tayari kutoka somo la awali.
+1. Chomeka kihisi cha unyevunyevu wa udongo kwenye udongo, ikiwa bado hujakifanya hivyo tangu somo lililopita.
 
-## Programu ya relay
+## Panga programu ya rele
 
-Raspberry Pi sasa inaweza kupangwa kutumia relay iliyounganishwa.
+Sasa Raspberry Pi inaweza kupangiwa programu ili kutumia rele iliyounganishwa.
 
 ### Kazi
 
-Panga kifaa.
+Panga programu ya kifaa.
 
-1. Washa Pi na subiri ianze.
+1. Washa Pi na usubiri iwake
 
-1. Fungua mradi wa `soil-moisture-sensor` kutoka somo la mwisho kwenye VS Code ikiwa haujafunguliwa tayari. Utaongeza kwenye mradi huu.
+1. Fungua `soil-moisture-sensor` mradi wa somo lililopita katika VS Code ikiwa bado haujafunguliwa. Utaongeza kwenye mradi huu.
 
-1. Ongeza msimbo ufuatao kwenye faili ya `app.py` chini ya sehemu ya uingizaji iliyopo:
+1. Ongeza msimbo ufuatao kwenye `app.py` faili, chini ya maagizo yaliyopo ya uingizaji:
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    Tamko hili linaingiza `GroveRelay` kutoka maktaba za Python za Grove ili kuingiliana na relay ya Grove.
+    Taarifa hii huingiza `GroveRelay` kutoka kwenye maktaba za Grove za Python ili kuwasiliana na Grove relay.
 
-1. Ongeza msimbo ufuatao chini ya tamko la darasa la `ADC` ili kuunda mfano wa `GroveRelay`:
+1. Ongeza msimbo ufuatao chini ya tamko la `ADC` darasa ili kuunda mfano wa `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Hii inaunda relay kwa kutumia pini **D5**, pini ya kidigitali uliyoiunganisha na relay.
+    Hii huunda rele kwa kutumia pini ya **D5**, pini ya kidijitali ambayo uliunganisha rele nayo.
 
-1. Ili kujaribu kama relay inafanya kazi, ongeza yafuatayo kwenye kitanzi cha `while True:`:
+1. Ili kujaribu kama rele inafanya kazi, ongeza yafuatayo kwenye `while True:` kitanzi:
 
     ```python
     relay.on()
@@ -64,21 +64,21 @@ Panga kifaa.
     relay.off()
     ```
 
-    Msimbo huu unawasha relay, unasubiri sekunde 0.5, kisha unazima relay.
+    Msimbo huu huwasha rele, husubiri sekunde 0.5, kisha huizima.
 
-1. Endesha programu ya Python. Relay itawashwa na kuzimwa kila sekunde 10, na kuchelewa kwa nusu sekunde kati ya kuwasha na kuzima. Utasikia relay ikibonyeza kuwasha kisha kuzima. LED kwenye bodi ya Grove itawaka wakati relay imewashwa, kisha itazima wakati relay imezimwa.
+1. Endesha programu ya Python. Rele itawashwa na kuzimwa kila baada ya sekunde 10, kukiwa na kuchelewa kwa nusu sekunde kati ya kuiwasha na kuizima. Utasikia rele ikibofya inapowashwa, kisha ikibofya tena inapozimwa. LED kwenye ubao wa Grove itawaka rele ikiwa imewashwa, kisha itazima rele inapozimwa.
 
-    ![Relay ikiwashwa na kuzimwa](../../../../../images/relay-turn-on-off.gif)
+    ![Rele ikiendelea kuwashwa na kuzimwa](../../../../../images/relay-turn-on-off.gif)
 
-## Kudhibiti relay kutoka unyevu wa udongo
+## Dhibiti rele kwa kutumia unyevunyevu wa udongo
 
-Sasa relay inafanya kazi, inaweza kudhibitiwa kulingana na usomaji wa unyevu wa udongo.
+Sasa kwa kuwa rele inafanya kazi, inaweza kudhibitiwa kulingana na vipimo vya unyevunyevu wa udongo.
 
 ### Kazi
 
-Dhibiti relay.
+Dhibiti rele.
 
-1. Futa mistari 3 ya msimbo uliyoongeza ili kujaribu relay. Badilisha na msimbo ufuatao:
+1. Futa mistari 3 ya msimbo uliyoongeza ili kujaribu rele. Ibadilishe kwa msimbo ufuatao:
 
     ```python
     if soil_moisture > 450:
@@ -89,11 +89,11 @@ Dhibiti relay.
         relay.off()
     ```
 
-    Msimbo huu unakagua kiwango cha unyevu wa udongo kutoka kwa kihisi cha unyevu wa udongo. Ikiwa kiko juu ya 450, inawasha relay, na inazima ikiwa kiko chini ya 450.
+    Msimbo huu hukagua kiwango cha unyevunyevu wa udongo kutoka kwenye kihisi cha unyevunyevu wa udongo. Ikiwa kiko juu ya 450, huwasha rele, na huizima kinaposhuka chini ya 450.
 
-    > 💁 Kumbuka kihisi cha unyevu wa udongo cha capacitive husoma kwamba kiwango cha chini cha unyevu wa udongo, kuna unyevu zaidi kwenye udongo na kinyume chake.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Endesha programu ya Python. Utaona relay ikiwashwa au kuzimwa kulingana na kiwango cha unyevu wa udongo. Jaribu kwenye udongo mkavu, kisha ongeza maji.
+1. Endesha programu ya Python. Utaona rele ikiwashwa au kuzimwa kulingana na kiwango cha unyevunyevu wa udongo. Ijaribu kwenye udongo mkavu, kisha ongeza maji.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +104,13 @@ Dhibiti relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) .
 
-😀 Programu yako ya kihisi cha unyevu wa udongo kudhibiti relay imefanikiwa!
+😀 Umefaulu kutengeneza programu inayotumia kihisi cha unyevunyevu wa udongo kudhibiti rele!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

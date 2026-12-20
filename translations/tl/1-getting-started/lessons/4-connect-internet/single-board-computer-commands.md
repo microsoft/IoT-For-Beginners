@@ -1,28 +1,28 @@
-# Kontrolin ang iyong nightlight gamit ang Internet - Virtual IoT Hardware at Raspberry Pi
+# Kontrolin ang iyong nightlight sa Internet - Virtual IoT Hardware at Raspberry Pi
 
-Sa bahaging ito ng aralin, mag-subscribe ka sa mga utos na ipinapadala mula sa isang MQTT broker papunta sa iyong Raspberry Pi o virtual na IoT device.
+Sa bahaging ito ng aralin, mag-su-subscribe ka sa mga command na ipinapadala mula sa MQTT broker papunta sa iyong Raspberry Pi o virtual IoT device.
 
-## Mag-subscribe sa mga utos
+## Mag-subscribe sa mga command
 
-Ang susunod na hakbang ay mag-subscribe sa mga utos na ipinapadala mula sa MQTT broker at tumugon sa mga ito.
+Ang susunod na hakbang ay mag-subscribe sa mga command na ipinapadala mula sa MQTT broker at tumugon sa mga ito.
 
 ### Gawain
 
-Mag-subscribe sa mga utos.
+Mag-subscribe sa mga command.
 
 1. Buksan ang nightlight project sa VS Code.
 
-1. Kung gumagamit ka ng virtual na IoT device, siguraduhing tumatakbo ang terminal sa virtual environment. Kung gumagamit ka ng Raspberry Pi, hindi mo kailangang gumamit ng virtual environment.
+1. Kung virtual IoT device ang ginagamit mo, tiyaking pinapatakbo ng terminal ang virtual environment. Kung Raspberry Pi ang ginagamit mo, hindi ka gagamit ng virtual environment.
 
-1. Idagdag ang sumusunod na code pagkatapos ng mga definition ng `client_telemetry_topic`:
+1. Idagdag ang sumusunod na code pagkatapos ng mga depinisyon ng `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    Ang `server_command_topic` ay ang MQTT topic na susubscribe ng device upang makatanggap ng mga utos para sa LED.
+    Ang `server_command_topic` ay ang MQTT topic kung saan mag-su-subscribe ang device para makatanggap ng mga LED command.
 
-1. Idagdag ang sumusunod na code sa itaas ng main loop, pagkatapos ng linya na `mqtt_client.loop_start()`:
+1. Idagdag ang sumusunod na code sa itaas mismo ng main loop, pagkatapos ng `mqtt_client.loop_start()` linya:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Mag-subscribe sa mga utos.
     mqtt_client.on_message = handle_command
     ```
 
-    Ang code na ito ay nagde-define ng isang function, `handle_command`, na nagbabasa ng mensahe bilang isang JSON document at hinahanap ang halaga ng property na `led_on`. Kung ito ay nakatakda sa `True`, ang LED ay iilaw, kung hindi, ito ay papatayin.
+    Tinutukoy ng code na ito ang isang function `handle_command`, na nagbabasa ng mensahe bilang JSON document at hinahanap ang value ng `led_on` property. Kung nakatakda ito sa `True` bubuksan ang LED; kung hindi, papatayin ito.
 
-    Ang MQTT client ay nag-subscribe sa topic kung saan magpapadala ng mga mensahe ang server at itinatakda ang function na `handle_command` upang tawagin kapag may natanggap na mensahe.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Ang `on_message` handler ay tinatawag para sa lahat ng mga topic na naka-subscribe. Kung magsusulat ka ng code na nakikinig sa maraming topic sa hinaharap, maaari mong makuha ang topic kung saan ipinadala ang mensahe mula sa `message` object na ipinapasa sa handler function.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Patakbuhin ang code sa parehong paraan tulad ng ginawa mo sa nakaraang bahagi ng assignment. Kung gumagamit ka ng virtual na IoT device, siguraduhing tumatakbo ang CounterFit app at ang light sensor at LED ay nalikha sa tamang mga pin.
+1. Patakbuhin ang code gaya ng pagpapatakbo mo sa code mula sa nakaraang bahagi ng takdang-aralin. Kung virtual IoT device ang ginagamit mo, tiyaking tumatakbo ang CounterFit app at nagawa ang light sensor at LED sa mga tamang pin.
 
-1. Ayusin ang mga antas ng liwanag na nadedetect ng iyong pisikal o virtual na device. Ang mga mensaheng natatanggap at mga utos na ipinapadala ay isusulat sa terminal. Ang LED ay iilaw o papatayin depende sa antas ng liwanag.
+1. Isaayos ang mga antas ng liwanag na natutukoy ng iyong pisikal o virtual na device. Isusulat sa terminal ang mga natatanggap na mensahe at ipinapadalang command. Bubuksan at papatayin din ang LED depende sa antas ng liwanag.
 
-> 💁 Makikita mo ang code na ito sa [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) folder o sa [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) folder.
+> Mahahanap mo ang code na ito sa [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) na folder o sa [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) na folder.
 
-😀 Matagumpay mong na-code ang iyong device upang tumugon sa mga utos mula sa isang MQTT broker.
+😀 Matagumpay mong na-code ang iyong device upang tumugon sa mga command mula sa isang MQTT broker.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

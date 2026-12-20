@@ -1,52 +1,52 @@
-# Upravljanje releja - Wio Terminal
+# Upravljanje releja – Wio Terminal
 
-V tem delu lekcije boste poleg senzorja za vlažnost tal dodali rele na vaš Wio Terminal in ga upravljali glede na raven vlažnosti tal.
+V tem delu lekcije boste poleg senzorja vlage v tleh napravi Wio Terminal dodali rele in ga upravljali glede na raven vlage v tleh.
 
 ## Strojna oprema
 
-Wio Terminal potrebuje rele.
+Za napravo Wio Terminal potrebujete rele.
 
-Rele, ki ga boste uporabili, je [Grove rele](https://www.seeedstudio.com/Grove-Relay.html), običajno odprt rele (kar pomeni, da je izhodni krog odprt ali prekinjen, ko ni signala, poslanega na rele), ki lahko obvladuje izhodne kroge do 250V in 10A.
+Uporabili boste rele [Grove](https://www.seeedstudio.com/Grove-Relay.html), običajno odprt rele (kar pomeni, da je izhodni tokokrog odprt oziroma odklopljen, kadar rele ne prejme signala) ki lahko upravlja izhodne tokokroge do 250 V in 10 A.
 
-To je digitalni aktuator, zato se povezuje na digitalne pine na Wio Terminalu. Kombinirani analogni/digitalni priključek je že v uporabi s senzorjem za vlažnost tal, zato se ta priključi na drugi priključek, ki je kombinirani I2C in digitalni priključek.
+To je digitalni aktuator, zato se poveže z digitalnimi pini naprave Wio Terminal. Kombinirana analogna/in digitalna vrata so že v uporabi s senzorjem vlage v tleh, zato ga priključite na druga vrata, ki so kombinirana vrata I<sub>2</sub>C in digitalna vrata.
 
-### Povežite rele
+### Priključite rele
 
-Grove rele lahko povežete na digitalni priključek Wio Terminala.
+Rele Grove lahko priključite na digitalna vrata naprave Wio Terminal.
 
 #### Naloga
 
-Povežite rele.
+Priključite rele.
 
-![Grove rele](../../../../../translated_images/sl/grove-relay.d426958ca210fbd0.webp)
+![Rele Grove](../../../../../translated_images/sl/grove-relay.d426958ca210fbd0.webp)
 
-1. Vstavite en konec Grove kabla v vtičnico na releju. Kabel bo šel noter samo v eno smer.
+1. En konec kabla Grove vstavite v vtičnico na releju. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Wio Terminal odklopljen od računalnika ali drugega napajalnika, povežite drugi konec Grove kabla na levo vtičnico Grove na Wio Terminalu, gledano na zaslon. Senzor za vlažnost tal pustite povezan na desni vtičnici.
+1. Ko naprava Wio Terminal ni povezana z računalnikom ali drugim virom napajanja, drugi konec kabla Grove priključite v levo vtičnico Grove na napravi Wio Terminal, ko gledate v zaslon. Senzor vlage v tleh naj ostane priključen v desno vtičnico.
 
-![Grove rele povezan na levo vtičnico, senzor za vlažnost tal povezan na desno vtičnico](../../../../../translated_images/sl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Rele Grove je priključen v levo vtičnico, senzor vlage v tleh pa v desno vtičnico](../../../../../translated_images/sl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Vstavite senzor za vlažnost tal v zemljo, če to ni že narejeno v prejšnji lekciji.
+1. Senzor vlage v tleh vstavite v zemljo, če tega še niste storili v prejšnji lekciji.
 
-## Programiranje releja
+## Programirajte rele
 
-Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeni rele.
+Zdaj lahko napravo Wio Terminal programirate za uporabo priključenega releja.
 
 ### Naloga
 
 Programirajte napravo.
 
-1. Odprite projekt `soil-moisture-sensor` iz prejšnje lekcije v VS Code, če ni že odprt. Dodali boste k temu projektu.
+1. Odprite `soil-moisture-sensor` projekt iz prejšnje lekcije v VS Code, če še ni odprt. Dodali boste kodo v ta projekt.
 
-2. Za ta aktuator ni knjižnice - gre za digitalni aktuator, ki ga upravljate z visokim ali nizkim signalom. Za vklop pošljete visok signal na pin (3.3V), za izklop pa nizki signal (0V). To lahko storite z vgrajeno funkcijo Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/). Začnite tako, da na dno funkcije `setup` dodate naslednje, da nastavite kombinirani I2C/digitalni priključek kot izhodni pin za pošiljanje napetosti na rele:
+2. Za ta aktuator ni knjižnice – gre za digitalni aktuator, ki ga upravlja visok ali nizek signal. Če ga želite vklopiti, pošljete visok signal v pin (3,3 V), če ga želite izklopiti, pošljete nizek signal (0 V). To lahko storite z vgrajeno funkcijo Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) funkcijo. Za začetek na dno funkcije dodajte naslednje `setup` za nastavitev kombiniranih vrat I<sub>2</sub>C//digitalnih vrat kot izhodnega pina za pošiljanje napetosti releju:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` je številka priključka za kombinirani I2C/digitalni priključek.
+    `PIN_WIRE_SCL` je številka vrat za kombinirana vrata I<sub>2</sub>C//digitalna vrata.
 
-1. Da preverite, ali rele deluje, dodajte naslednje v funkcijo `loop`, pod zadnjim `delay`:
+1. Če želite preveriti, ali rele deluje, dodajte naslednje v `loop` funkcijo, pod zadnjo `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Programirajte napravo.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Koda pošlje visok signal na pin, na katerega je povezan rele, da ga vklopi, počaka 500ms (pol sekunde), nato pošlje nizki signal, da rele izklopi.
+    Koda pošlje visok signal v pin, na katerega je priključen rele, da ga vklopi, počaka 500 ms (pol sekunde), nato pa pošlje nizek signal, da izklopi rele.
 
-1. Sestavite in naložite kodo na Wio Terminal.
+1. Zgradite in naložite kodo v Wio Terminal.
 
-1. Ko je koda naložena, se bo rele vklapljal in izklapljal vsakih 10 sekund, s polsekundnim zamikom med vklopom in izklopom. Slišali boste klik releja ob vklopu in izklopu. LED na Grove plošči bo zasvetila, ko je rele vklopljen, in ugasnila, ko je rele izklopljen.
+1. Ko je koda naložena, se bo rele vklopil in izklopil vsakih 10 sekund, z zakasnitvijo pol sekunde med vklopom in izklopom. Slišali boste klik ob vklopu in nato ob izklopu releja. Ko je rele vklopljen, zasveti lučka LED na plošči Grove, ko je izklopljen, pa ugasne.
 
     ![Rele se vklaplja in izklaplja](../../../../../images/relay-turn-on-off.gif)
 
-## Upravljanje releja glede na vlažnost tal
+## Upravljanje releja glede na vlago v tleh
 
-Zdaj, ko rele deluje, ga lahko upravljate glede na odčitke vlažnosti tal.
+Zdaj, ko rele deluje, ga je mogoče upravljati glede na odčitke vlage v tleh.
 
 ### Naloga
 
 Upravljajte rele.
 
-1. Izbrišite 3 vrstice kode, ki ste jih dodali za testiranje releja. Zamenjajte jih z naslednjo kodo:
+1. Izbrišite 3 vrstice kode, ki ste jih dodali za preizkus releja. Zamenjajte jih z naslednjo kodo:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Upravljajte rele.
     }
     ```
 
-    Ta koda preveri raven vlažnosti tal iz senzorja za vlažnost tal. Če je nad 450, vklopi rele, in ga izklopi, ko pade pod 450.
+    Ta koda preverja raven vlage v tleh s senzorjem vlage v tleh. Če je višja od 450, vklopi rele, in ga izklopi, ko pade pod 450.
 
-    > 💁 Ne pozabite, da kapacitivni senzor za vlažnost tal bere tako, da nižja kot je raven vlažnosti tal, več vlage je v tleh, in obratno.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Sestavite in naložite kodo na Wio Terminal.
+1. Zgradite in naložite kodo v Wio Terminal.
 
-1. Spremljajte napravo prek serijskega monitorja. Videli boste, kako se rele vklopi ali izklopi glede na raven vlažnosti tal. Preizkusite v suhih tleh, nato dodajte vodo.
+1. Spremljajte napravo prek serijskega monitorja. Videli boste, kako se rele vklaplja ali izklaplja glede na raven vlage v tleh. Preizkusite v suhi zemlji, nato dodajte vodo.
 
     ```output
     Soil Moisture: 638
@@ -102,11 +102,13 @@ Upravljajte rele.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 To kodo najdete v mapi [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 To kodo najdete v mapi [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Vaš program za upravljanje releja glede na senzor za vlažnost tal je bil uspešen!
+😀 Program, v katerem vaš senzor vlage v tleh upravlja rele, je uspešno deloval!!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

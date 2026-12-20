@@ -1,32 +1,32 @@
-# Sterowanie przekaźnikiem - Wirtualny sprzęt IoT
+# Sterowanie przekaźnikiem — wirtualny sprzęt IoT
 
-W tej części lekcji dodasz przekaźnik do swojego wirtualnego urządzenia IoT, oprócz czujnika wilgotności gleby, i będziesz nim sterować w zależności od poziomu wilgotności gleby.
+W tej części lekcji dodasz do swojego wirtualnego urządzenia IoT przekaźnik, oprócz czujnika wilgotności gleby, i będziesz nim sterować w zależności od poziomu wilgotności gleby.
 
 ## Wirtualny sprzęt
 
-Wirtualne urządzenie IoT będzie korzystać z symulowanego przekaźnika Grove. Dzięki temu laboratorium pozostaje takie samo, jak w przypadku użycia Raspberry Pi z fizycznym przekaźnikiem Grove.
+Wirtualne urządzenie IoT będzie korzystać z symulowanego przekaźnika Grove. Dzięki temu to laboratorium będzie działać tak samo jak na Raspberry Pi z fizycznym przekaźnikiem Grove.
 
-W fizycznym urządzeniu IoT przekaźnik byłby przekaźnikiem normalnie otwartym (co oznacza, że obwód wyjściowy jest otwarty lub rozłączony, gdy nie jest wysyłany sygnał do przekaźnika). Taki przekaźnik może obsługiwać obwody wyjściowe do 250V i 10A.
+W fizycznym urządzeniu IoT przekaźnik byłby przekaźnikiem normalnie otwartym (co oznacza, że obwód wyjściowy jest otwarty lub odłączony, gdy do przekaźnika nie jest wysyłany żaden sygnał). Taki przekaźnik może obsługiwać obwody wyjściowe o napięciu do 250 V i natężeniu 10 A.
 
-### Dodanie przekaźnika do CounterFit
+### Dodawanie przekaźnika do CounterFit
 
-Aby użyć wirtualnego przekaźnika, musisz dodać go do aplikacji CounterFit.
+Aby użyć wirtualnego przekaźnika, musisz dodać go do aplikacji CounterFit
 
 #### Zadanie
 
 Dodaj przekaźnik do aplikacji CounterFit.
 
-1. Otwórz projekt `soil-moisture-sensor` z poprzedniej lekcji w VS Code, jeśli nie jest jeszcze otwarty. Będziesz dodawać do tego projektu.
+1. Otwórz `soil-moisture-sensor` projekt z poprzedniej lekcji w VS Code, jeśli nie jest już otwarty. Będziesz dodawać elementy do tego projektu.
 
-1. Upewnij się, że aplikacja webowa CounterFit jest uruchomiona.
+1. Upewnij się, że aplikacja internetowa CounterFit jest uruchomiona
 
 1. Utwórz przekaźnik:
 
-    1. W polu *Create actuator* w panelu *Actuators* rozwiń pole *Actuator type* i wybierz *Relay*.
+    1. W polu *Utwórz aktuator* w panelu *Aktuatory* rozwiń pole *Typ aktuatora* i wybierz *Przekaźnik*.
 
-    1. Ustaw *Pin* na *5*.
+    1. Ustaw *Pin* na *5*
 
-    1. Wybierz przycisk **Add**, aby utworzyć przekaźnik na Pinie 5.
+    1. Wybierz **Dodaj** przycisk, aby utworzyć przekaźnik na pinie 5
 
     ![Ustawienia przekaźnika](../../../../../translated_images/pl/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
@@ -36,31 +36,31 @@ Dodaj przekaźnik do aplikacji CounterFit.
 
 ## Programowanie przekaźnika
 
-Aplikacja czujnika wilgotności gleby może teraz zostać zaprogramowana do korzystania z wirtualnego przekaźnika.
+Aplikację czujnika wilgotności gleby można teraz zaprogramować tak, aby korzystała z wirtualnego przekaźnika.
 
 ### Zadanie
 
 Zaprogramuj wirtualne urządzenie.
 
-1. Otwórz projekt `soil-moisture-sensor` z poprzedniej lekcji w VS Code, jeśli nie jest jeszcze otwarty. Będziesz dodawać do tego projektu.
+1. Otwórz `soil-moisture-sensor` projekt z poprzedniej lekcji w VS Code, jeśli nie jest już otwarty. Będziesz dodawać elementy do tego projektu.
 
-1. Dodaj poniższy kod do pliku `app.py` poniżej istniejących importów:
+1. Dodaj poniższy kod do pliku `app.py` poniżej istniejących instrukcji importu:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Ten kod importuje `GroveRelay` z bibliotek Grove Python shim, aby umożliwić interakcję z wirtualnym przekaźnikiem Grove.
+    Ta instrukcja importuje `GroveRelay` z bibliotek Grove Python shim, aby umożliwić komunikację z wirtualnym przekaźnikiem Grove.
 
-1. Dodaj poniższy kod poniżej deklaracji klasy `ADC`, aby utworzyć instancję `GroveRelay`:
+1. Dodaj poniższy kod pod deklaracją klasy `ADC` aby utworzyć instancję `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Tworzy to przekaźnik używający pinu **5**, do którego podłączyłeś przekaźnik.
+    Tworzy to przekaźnik z użyciem pinu **5**, , do którego podłączono przekaźnik.
 
-1. Aby przetestować działanie przekaźnika, dodaj poniższy kod do pętli `while True:`:
+1. Aby sprawdzić, czy przekaźnik działa, dodaj poniższy kod do pętli `while True:` :
 
     ```python
     relay.on()
@@ -68,9 +68,9 @@ Zaprogramuj wirtualne urządzenie.
     relay.off()
     ```
 
-    Kod włącza przekaźnik, czeka 0,5 sekundy, a następnie wyłącza przekaźnik.
+    Kod włącza przekaźnik, czeka 0,5 sekundy, a następnie go wyłącza.
 
-1. Uruchom aplikację w Pythonie. Przekaźnik będzie włączał się i wyłączał co 10 sekund, z półsekundowym opóźnieniem między włączeniem a wyłączeniem. Zobaczysz, jak wirtualny przekaźnik w aplikacji CounterFit zamyka się i otwiera, gdy przekaźnik jest włączany i wyłączany.
+1. Uruchom aplikację Python. Przekaźnik będzie włączać się i wyłączać co 10 sekund, z półsekundowym odstępem między włączeniem a wyłączeniem. W aplikacji CounterFit zobaczysz, jak wirtualny przekaźnik zamyka się i otwiera, gdy jest włączany i wyłączany.
 
     ![Wirtualny przekaźnik włączający się i wyłączający](../../../../../images/virtual-relay-turn-on-off.gif)
 
@@ -82,7 +82,7 @@ Teraz, gdy przekaźnik działa, można nim sterować w odpowiedzi na odczyty wil
 
 Steruj przekaźnikiem.
 
-1. Usuń 3 linie kodu, które dodałeś do testowania przekaźnika. Zastąp je poniższym kodem:
+1. Usuń 3 linie kodu dodane w celu przetestowania przekaźnika. Zastąp je poniższym kodem:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Steruj przekaźnikiem.
         relay.off()
     ```
 
-    Ten kod sprawdza poziom wilgotności gleby z czujnika wilgotności. Jeśli poziom jest powyżej 450, włącza przekaźnik, a jeśli spada poniżej 450, wyłącza go.
+    Ten kod sprawdza poziom wilgotności gleby odczytany przez czujnik. Jeśli wartość przekracza 450, włącza przekaźnik, a jeśli spadnie poniżej 450 — wyłącza go.
 
-    > 💁 Pamiętaj, że pojemnościowy czujnik wilgotności gleby odczytuje: im niższy poziom wilgotności gleby, tym więcej wilgoci znajduje się w glebie i odwrotnie.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Uruchom aplikację w Pythonie. Zobaczysz, jak przekaźnik włącza się lub wyłącza w zależności od poziomów wilgotności gleby. Zmień ustawienia *Value* lub *Random* dla czujnika wilgotności gleby, aby zobaczyć zmiany wartości.
+1. Uruchom aplikację Python. Zobaczysz, że przekaźnik włącza się lub wyłącza w zależności od poziomu wilgotności gleby. Zmień *Wartość* lub ustawienia *Losowe* czujnika wilgotności gleby, aby zobaczyć zmianę wartości.
 
     ```output
     Soil Moisture: 638
@@ -108,9 +108,13 @@ Steruj przekaźnikiem.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 Ten kod znajdziesz w [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) folderze.
 
-😀 Twój program wirtualnego czujnika wilgotności gleby sterujący przekaźnikiem zakończył się sukcesem!
+😀 Udało Ci się utworzyć program, w którym wirtualny czujnik wilgotności gleby steruje przekaźnikiem!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

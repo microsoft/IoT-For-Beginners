@@ -1,121 +1,121 @@
-# Spusťte detektor ovoce na okraji
+# Spusťte detektor ovoce na okrajovém zařízení
 
 ![Přehled této lekce ve formě sketchnote](../../../../../translated_images/cs/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Klikněte na obrázek pro větší verzi.
+> Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázek zobrazíte větší verzi.
 
-Toto video poskytuje přehled o spuštění klasifikátorů obrázků na IoT zařízeních, což je téma této lekce.
+Toto video přináší přehled spouštění klasifikátorů obrázků na zařízeních IoT, což je tématem této lekce.
 
 [![Custom Vision AI na Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
-## Kvíz před přednáškou
+## Kvíz před lekcí
 
-[Kvíz před přednáškou](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
+[Kvíz před lekcí](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
 ## Úvod
 
-V minulé lekci jste použili svůj klasifikátor obrázků k rozlišení zralého a nezralého ovoce, přičemž jste odesílali obrázky zachycené kamerou na vašem IoT zařízení přes internet do cloudové služby. Tyto požadavky zabírají čas, stojí peníze a v závislosti na typu obrazových dat, která používáte, mohou mít dopady na soukromí.
+V minulé lekci jste pomocí klasifikátoru obrázků rozlišovali zralé a nezralé ovoce. Obrázek pořízený kamerou zařízení IoT jste přitom přes internet odesílali do cloudové služby. Tato volání zaberou čas, stojí peníze a v závislosti na druhu používaných obrazových dat mohou mít dopad na ochranu soukromí.
 
-V této lekci se naučíte, jak spouštět modely strojového učení (ML) na okraji - na IoT zařízeních, která běží ve vaší vlastní síti, nikoli v cloudu. Naučíte se výhody a nevýhody edge computingu oproti cloud computingu, jak nasadit svůj AI model na okraj a jak k němu přistupovat z vašeho IoT zařízení.
+V této lekci se dozvíte, jak spouštět modely strojového učení (ML) na okraji sítě – na zařízeních IoT ve vlastní síti, nikoli v cloudu. Dozvíte se o výhodách a nevýhodách edge computingu oproti cloud computingu, o nasazení modelu AI na okrajové zařízení a o přístupu k němu ze zařízení IoT.
 
-V této lekci se zaměříme na:
+V této lekci se budeme věnovat těmto tématům:
 
-* [Edge computing](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Registrace IoT Edge zařízení](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Nastavení IoT Edge zařízení](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Export vašeho modelu](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Příprava kontejneru pro nasazení](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Nasazení kontejneru](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Použití IoT Edge zařízení](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Edge computing](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Registrace zařízení IoT Edge](#register-an-iot-edge-device)
+* [Nastavení zařízení IoT Edge](#set-up-an-iot-edge-device)
+* [Export modelu](#export-your-model)
+* [Příprava kontejneru k nasazení](#prepare-your-container-for-deployment)
+* [Nasazení kontejneru](#deploy-your-container)
+* [Použití zařízení IoT Edge](#use-your-iot-edge-device)
 
 ## Edge computing
 
-Edge computing zahrnuje použití počítačů, které zpracovávají data IoT co nejblíže místu, kde jsou data generována. Místo zpracování v cloudu se přesouvá na okraj cloudu - do vaší interní sítě.
+Edge computing znamená zpracování dat IoT na počítačích co nejblíže místu, kde se data vytvářejí. Toto zpracování se namísto cloudu přesouvá na okraj cloudové sítě – do vaší interní sítě.
 
-![Diagram architektury zobrazující internetové služby v cloudu a IoT zařízení v lokální síti](../../../../../translated_images/cs/cloud-without-edge.b4da641f6022c95e.webp)
+![Diagram architektury zobrazující internetové služby v cloudu a zařízení IoT v místní síti](../../../../../translated_images/cs/cloud-without-edge.b4da641f6022c95e.webp)
 
-V dosavadních lekcích jste měli zařízení, která shromažďovala data a odesílala je do cloudu k analýze, kde běžely serverless funkce nebo AI modely.
+V předchozích lekcích jste měli zařízení, která shromažďovala data a odesílala je do cloudu k analýze, kde se spouštěly funkce bez serveru nebo modely AI.
 
-![Diagram architektury zobrazující IoT zařízení v lokální síti připojená k edge zařízením, která se připojují k cloudu](../../../../../translated_images/cs/cloud-with-edge.1e26462c62c126fe.webp)
+![Diagram architektury zobrazující zařízení IoT v místní síti, která se připojují k okrajovým zařízením, jež jsou připojena ke cloudu](../../../../../translated_images/cs/cloud-with-edge.1e26462c62c126fe.webp)
 
-Edge computing zahrnuje přesun některých cloudových služeb z cloudu na počítače běžící ve stejné síti jako IoT zařízení, přičemž komunikace s cloudem probíhá pouze v případě potřeby. Například můžete spouštět AI modely na edge zařízeních pro analýzu zralosti ovoce a do cloudu odesílat pouze analytická data, jako je počet zralých kusů ovoce oproti nezralým.
+Edge computing spočívá v přesunu některých cloudových služeb z cloudu do počítačů ve stejné síti jako zařízení IoT. S cloudem komunikují pouze v případě potřeby. Na okrajových zařízeních můžete například spouštět modely AI, které vyhodnocují zralost ovoce, a do cloudu odesílat pouze analytické údaje, například počet zralých a nezralých kusů ovoce.
 
-✅ Zamyslete se nad IoT aplikacemi, které jste dosud vytvořili. Které jejich části by mohly být přesunuty na okraj?
+✅ Zamyslete se nad aplikacemi IoT, které jste dosud vytvořili. Které jejich části by bylo možné přesunout na okraj sítě?
 
 ### Výhody
 
 Výhody edge computingu jsou:
 
-1. **Rychlost** - edge computing je ideální pro časově citlivá data, protože akce se provádějí ve stejné síti jako zařízení, místo aby se volaly přes internet. To umožňuje vyšší rychlosti, protože interní sítě mohou běžet podstatně rychleji než internetové připojení, přičemž data cestují mnohem kratší vzdálenost.
+1. **Rychlost** – edge computing je ideální pro časově citlivá data, protože se akce provádějí ve stejné síti jako zařízení, místo aby bylo nutné volat přes internet. Díky tomu lze dosáhnout vyšší rychlosti, protože interní sítě mohou být podstatně rychlejší než internetová připojení a data urazí mnohem kratší vzdálenost.
 
-    > 💁 Přestože optické kabely používané pro internetové připojení umožňují přenos dat rychlostí světla, data mohou potřebovat čas na cestu kolem světa k poskytovatelům cloudových služeb. Například pokud odesíláte data z Evropy do cloudových služeb v USA, trvá to minimálně 28 ms, než data překonají Atlantik v optickém kabelu, a to bez započítání času potřebného k přenosu dat do transatlantického kabelu, konverzi z elektrických na světelné signály a zpět na druhé straně, a následně z optického kabelu k poskytovateli cloudových služeb.
+    > 💁 Přestože optické kabely používané pro internetové připojení umožňují přenos dat rychlostí světla, cesta dat ke cloudovým poskytovatelům může trvat dlouho. Například při odesílání dat z Evropy do cloudových služeb v USA trvá datům nejméně 28 ms, než překonají Atlantik optickým kabelem. To navíc nezahrnuje dobu potřebnou k dopravení dat k transatlantickému kabelu, převod elektrických signálů na světelné a zpět na druhé straně ani cestu z optického kabelu ke cloudovému poskytovateli.
 
-    Edge computing také vyžaduje méně síťového provozu, což snižuje riziko zpomalení dat kvůli přetížení omezené šířky pásma dostupné pro internetové připojení.
+    Edge computing také vyžaduje menší síťový provoz, čímž snižuje riziko zpomalení dat kvůli zahlcení omezené šířky pásma internetového připojení.
 
-1. **Dostupnost v odlehlých oblastech** - edge computing funguje, když máte omezené nebo žádné připojení, nebo je připojení příliš drahé na neustálé používání. Například při práci v oblastech postižených humanitárními katastrofami, kde je infrastruktura omezená, nebo v rozvojových zemích.
+1. **Vzdálená dostupnost** – edge computing funguje i při omezeném nebo žádném připojení, případně když je průběžné připojení příliš drahé. Například při práci v oblastech zasažených humanitární katastrofou, kde je infrastruktura omezená, nebo v rozvojových zemích.
 
-1. **Nižší náklady** - shromažďování, ukládání, analýza dat a spouštění akcí na edge zařízení snižuje využití cloudových služeb, což může snížit celkové náklady na vaši IoT aplikaci. V poslední době se objevily zařízení navržená pro edge computing, jako jsou AI akcelerátory, například [Jetson Nano od NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), které mohou spouštět AI úlohy pomocí hardwaru založeného na GPU na zařízeních, která stojí méně než 100 USD.
+1. **Nižší náklady** – shromažďování a ukládání dat, jejich analýza i spouštění akcí na okrajovém zařízení snižují využívání cloudových služeb, což může snížit celkové náklady na vaši aplikaci IoT. V poslední době přibývá zařízení určených pro edge computing, například desek s akcelerátory AI, jako je [Jetson Nano od NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), které mohou spouštět úlohy AI pomocí hardwaru založeného na GPU v zařízeních, jež stojí méně než$100.
 
-1. **Soukromí a bezpečnost** - s edge computingem data zůstávají ve vaší síti a nejsou nahrávána do cloudu. To je často preferováno pro citlivé a osobně identifikovatelné informace, zejména proto, že data nemusí být ukládána po jejich analýze, což výrazně snižuje riziko úniku dat. Příklady zahrnují lékařská data a záznamy z bezpečnostních kamer.
+1. **Ochrana soukromí a zabezpečení** – při edge computingu zůstávají data ve vaší síti a nenahrávají se do cloudu. To se často upřednostňuje u citlivých osobních údajů, zejména proto, že po analýze není nutné data dále ukládat, což výrazně snižuje riziko úniku dat. Patří sem například zdravotní údaje a záznamy z bezpečnostních kamer.
 
-1. **Řešení problémů s nebezpečnými zařízeními** - pokud máte zařízení s známými bezpečnostními chybami, která nechcete připojit přímo k vaší síti nebo internetu, můžete je připojit k samostatné síti k bráně IoT Edge zařízení. Toto edge zařízení může mít také připojení k vaší širší síti nebo internetu a spravovat tok dat tam a zpět.
+1. **Zabezpečení nezabezpečených zařízení** – pokud máte zařízení se známými bezpečnostními nedostatky, která nechcete připojovat přímo k síti nebo internetu, můžete je připojit k oddělené síti s bránovým zařízením IoT Edge. Toto okrajové zařízení pak může být připojeno i k vaší širší síti nebo internetu a spravovat přenos dat oběma směry.
 
-1. **Podpora nekompatibilních zařízení** - pokud máte zařízení, která se nemohou připojit k IoT Hubu, například zařízení, která se mohou připojit pouze pomocí HTTP nebo mají pouze Bluetooth, můžete použít IoT Edge zařízení jako bránu, která přeposílá zprávy do IoT Hubu.
+1. **Podpora nekompatibilních zařízení** – pokud máte zařízení, která se nemohou připojit ke službě IoT Hub, například zařízení podporující pouze připojení HTTP nebo zařízení s možností připojení pouze přes Bluetooth, můžete jako bránu použít zařízení IoT Edge a přeposílat přes něj zprávy do služby IoT Hub.
 
-✅ Proveďte výzkum: Jaké další výhody by mohl mít edge computing?
+✅ Proveďte průzkum: Jaké další výhody může edge computing mít?
 
 ### Nevýhody
 
-Existují nevýhody edge computingu, kdy může být cloud preferovanou volbou:
+Edge computing má také nevýhody; v některých případech může být vhodnější cloud:
 
-1. **Škálovatelnost a flexibilita** - cloud computing se může přizpůsobit potřebám sítě a dat v reálném čase přidáním nebo snížením serverů a dalších zdrojů. Přidání více edge počítačů vyžaduje manuální přidání dalších zařízení.
+1. **Škálovatelnost a flexibilita** – cloud computing dokáže v reálném čase reagovat na potřeby sítě a dat přidáváním nebo odebíráním serverů a dalších prostředků. Přidání dalších okrajových počítačů vyžaduje ruční instalaci dalších zařízení.
 
-1. **Spolehlivost a odolnost** - cloud computing poskytuje více serverů často na více místech pro redundanci a obnovu po havárii. Pro dosažení stejné úrovně redundance na okraji jsou potřeba velké investice a mnoho konfigurační práce.
+1. **Spolehlivost a odolnost** – cloud computing poskytuje více serverů, často na různých místech, kvůli redundanci a obnově po havárii. Stejná úroveň redundance na okraji sítě vyžaduje značné investice a mnoho konfigurační práce.
 
-1. **Údržba** - poskytovatelé cloudových služeb zajišťují údržbu systému a aktualizace.
+1. **Údržba** – poskytovatelé cloudových služeb zajišťují údržbu a aktualizace systémů.
 
-✅ Proveďte výzkum: Jaké další nevýhody by mohl mít edge computing?
+✅ Proveďte průzkum: Jaké další nevýhody může edge computing mít?
 
-Nevýhody jsou vlastně opakem výhod používání cloudu - musíte tato zařízení sami budovat a spravovat, místo abyste se spoléhali na odborné znalosti a škálovatelnost poskytovatelů cloudových služeb.
+Nevýhody jsou v podstatě opakem výhod cloudu – tato zařízení musíte sami vytvářet a spravovat, namísto toho, abyste se spoléhali na zkušenosti a rozsah cloudových poskytovatelů.
 
-Některá rizika jsou zmírněna samotnou povahou edge computingu. Například pokud máte edge zařízení běžící ve výrobním závodě, které shromažďuje data ze strojů, nemusíte přemýšlet o některých scénářích obnovy po havárii. Pokud dojde k výpadku elektrické energie v závodě, nepotřebujete záložní edge zařízení, protože stroje, které generují data, která edge zařízení zpracovává, budou také bez energie.
+Některá rizika zmírňuje samotná povaha edge computingu. Pokud například okrajové zařízení ve výrobním závodě shromažďuje data ze strojů, nemusíte řešit některé scénáře obnovy po havárii. Když vypadne proud v závodě, nepotřebujete záložní okrajové zařízení, protože bez napájení budou i stroje, které vytvářejí data zpracovávaná tímto zařízením.
 
-Pro IoT systémy budete často chtít kombinaci cloudového a edge computingu, využívající každou službu na základě potřeb systému, jeho zákazníků a jeho správců.
+V systémech IoT se často hodí kombinovat cloud computing a edge computing a využívat jednotlivé služby podle potřeb systému, jeho zákazníků a správců.
 
 ## Azure IoT Edge
 
 ![Logo Azure IoT Edge](../../../../../translated_images/cs/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge je služba, která vám může pomoci přesunout pracovní zátěže z cloudu na okraj. Nastavíte zařízení jako edge zařízení a z cloudu můžete na toto edge zařízení nasadit kód. To vám umožňuje kombinovat schopnosti cloudu a okraje.
+Azure IoT Edge je služba, která vám pomůže přesunout úlohy z cloudu na okraj sítě. Zařízení nastavíte jako okrajové a z cloudu do něj můžete nasazovat kód. Díky tomu můžete kombinovat možnosti cloudu a okrajové sítě.
 
-> 🎓 *Pracovní zátěže* je termín pro jakoukoli službu, která provádí nějakou práci, jako jsou AI modely, aplikace nebo serverless funkce.
+> 🎓 *Úlohy* je označení pro jakoukoli službu, která vykonává určitou práci, například modely AI, aplikace nebo funkce bez serveru.
 
-Například můžete trénovat klasifikátor obrázků v cloudu a poté jej z cloudu nasadit na edge zařízení. Vaše IoT zařízení pak odesílá obrázky na edge zařízení ke klasifikaci, místo aby je odesílalo přes internet. Pokud potřebujete nasadit novou iteraci modelu, můžete ji trénovat v cloudu a pomocí IoT Edge aktualizovat model na edge zařízení na novou iteraci.
+Můžete například natrénovat klasifikátor obrázků v cloudu a pak jej z cloudu nasadit na okrajové zařízení. Zařízení IoT pak místo odesílání obrázků přes internet posílá obrázky k roztřídění okrajovému zařízení. Pokud potřebujete nasadit novou verzi modelu, můžete ji natrénovat v cloudu a pomocí IoT Edge aktualizovat model na okrajovém zařízení.
 
-> 🎓 Software, který je nasazen na IoT Edge, je známý jako *moduly*. Ve výchozím nastavení IoT Edge spouští moduly, které komunikují s IoT Hubem, jako jsou moduly `edgeAgent` a `edgeHub`. Když nasadíte klasifikátor obrázků, je nasazen jako další modul.
+> 🎓 Software nasazený do IoT Edge se označuje jako *moduly*. IoT Edge ve výchozím nastavení spouští moduly, které komunikují se službou IoT Hub, například `edgeAgent` a `edgeHub` moduly. Při nasazení klasifikátoru obrázků se nasadí jako další modul.
 
-IoT Edge je součástí IoT Hubu, takže můžete spravovat edge zařízení pomocí stejné služby, kterou byste použili ke správě IoT zařízení, se stejnou úrovní zabezpečení.
+IoT Edge je součástí IoT Hub, takže okrajová zařízení můžete spravovat pomocí stejné služby jako zařízení IoT a se stejnou úrovní zabezpečení.
 
-IoT Edge spouští kód z *kontejnerů* - samostatných aplikací, které běží izolovaně od ostatních aplikací na vašem počítači. Když spustíte kontejner, chová se jako samostatný počítač běžící uvnitř vašeho počítače, se svým vlastním softwarem, službami a aplikacemi. Většinou kontejnery nemohou přistupovat k ničemu na vašem počítači, pokud se nerozhodnete sdílet například složku s kontejnerem. Kontejner pak zpřístupňuje služby prostřednictvím otevřeného portu, ke kterému se můžete připojit nebo jej zpřístupnit vaší síti.
+IoT Edge spouští kód z *kontejnerů* – samostatných aplikací, které se spouštějí odděleně od ostatních aplikací v počítači. Když spustíte kontejner, chová se jako samostatný počítač běžící uvnitř vašeho počítače, s vlastním softwarem, službami a aplikacemi. Kontejnery většinou nemají přístup k ničemu ve vašem počítači, pokud jim nesdílíte například složku. Kontejner pak zpřístupňuje služby prostřednictvím otevřeného portu, ke kterému se můžete připojit nebo jej zpřístupnit ve své síti.
 
 ![Webový požadavek přesměrovaný do kontejneru](../../../../../translated_images/cs/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Například můžete mít kontejner s webovou stránkou běžící na portu 80, což je výchozí HTTP port, a můžete jej zpřístupnit z vašeho počítače také na portu 80.
+Můžete například mít kontejner s webovou stránkou spuštěnou na portu 80, což je výchozí port HTTP, a zpřístupnit ji z počítače také na portu 80.
 
-✅ Proveďte výzkum: Přečtěte si o kontejnerech a službách, jako je Docker nebo Moby.
+✅ Proveďte průzkum: Přečtěte si o kontejnerech a službách, jako jsou Docker nebo Moby.
 
-Custom Vision umožňuje stáhnout klasifikátory obrázků a nasadit je jako kontejnery, buď přímo na zařízení, nebo prostřednictvím IoT Edge. Jakmile běží v kontejneru, lze k nim přistupovat pomocí stejného REST API jako u cloudové verze, ale s endpointem směřujícím na edge zařízení, které kontejner provozuje.
+Pomocí Custom Vision můžete stáhnout klasifikátory obrázků a nasadit je jako kontejnery, které lze spouštět přímo na zařízení nebo nasadit prostřednictvím IoT Edge. Jakmile běží v kontejneru, lze k nim přistupovat pomocí stejného rozhraní REST API jako ke cloudové verzi, pouze koncový bod bude směřovat na okrajové zařízení, na kterém kontejner běží.
 
-## Registrace IoT Edge zařízení
+## Registrace zařízení IoT Edge
 
-Pro použití IoT Edge zařízení je třeba jej zaregistrovat v IoT Hubu.
+Chcete-li používat zařízení IoT Edge, je třeba ho zaregistrovat v IoT Hub.
 
-### Úkol - registrace IoT Edge zařízení
+### Úkol – registrace zařízení IoT Edge
 
-1. Vytvořte IoT Hub ve skupině prostředků `fruit-quality-detector`. Dejte mu jedinečný název založený na `fruit-quality-detector`.
+1. Vytvořte IoT Hub ve skupině prostředků `fruit-quality-detector` . Zvolte jedinečný název založený na `fruit-quality-detector`.
 
-1. Zaregistrujte IoT Edge zařízení s názvem `fruit-quality-detector-edge` ve vašem IoT Hubu. Příkaz k tomu je podobný tomu, který se používá k registraci zařízení bez edge, kromě toho, že přidáte příznak `--edge-enabled`.
+1. Zaregistrujte ve službě IoT Hub zařízení IoT Edge s názvem `fruit-quality-detector-edge` . Příkaz pro registraci je podobný příkazu použitému k registraci běžného zařízení, ale předáte mu příznak `--edge-enabled` .
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ Pro použití IoT Edge zařízení je třeba jej zaregistrovat v IoT Hubu.
                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvem vašeho IoT Hubu.
+    Nahraďte `<hub_name>` názvem vašeho IoT Hub.
 
-1. Získejte připojovací řetězec pro vaše zařízení pomocí následujícího příkazu:
+1. Získejte připojovací řetězec pro zařízení pomocí následujícího příkazu:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,89 +133,90 @@ Pro použití IoT Edge zařízení je třeba jej zaregistrovat v IoT Hubu.
                                                       --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvem vašeho IoT Hubu.
+    Nahraďte `<hub_name>` názvem vašeho IoT Hub.
 
-    Zkopírujte připojovací řetězec, který se zobrazí ve výstupu.
+    Take a copy of the connection string that is shown in the output.
 
-## Nastavení IoT Edge zařízení
+## Nastavení zařízení IoT Edge
 
-Jakmile vytvoříte registraci edge zařízení ve vašem IoT Hubu, můžete nastavit edge zařízení.
+Po vytvoření registrace okrajového zařízení ve službě IoT Hub můžete okrajové zařízení nastavit.
 
-### Úkol - Instalace a spuštění IoT Edge Runtime
+### Úkol – instalace a spuštění modulu runtime IoT Edge
 
-**IoT Edge runtime běží pouze na Linuxových kontejnerech.** Může být spuštěn na Linuxu nebo na Windows pomocí Linuxových virtuálních strojů.
+**Modul runtime IoT Edge spouští pouze kontejnery Linux.** Lze ho spustit v systému Linux nebo ve Windows pomocí virtuálních počítačů se systémem Linux.
 
-* Pokud používáte Raspberry Pi jako vaše IoT zařízení, pak toto zařízení běží na podporované verzi Linuxu a může hostovat IoT Edge runtime. Postupujte podle [průvodce instalací Azure IoT Edge pro Linux na Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pro instalaci IoT Edge a nastavení připojovacího řetězce.
+* Pokud jako zařízení IoT používáte Raspberry Pi, běží na něm podporovaná verze systému Linux a může hostovat modul runtime IoT Edge. Postupujte podle průvodce [Instalace Azure IoT Edge pro Linux v dokumentaci Microsoftu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) a nainstalujte IoT Edge a nastavte připojovací řetězec.
 
-    > 💁 Pamatujte, Raspberry Pi OS je varianta Debian Linuxu.
+    > 💁 Nezapomeňte, že Raspberry Pi OS je variantou systému Debian Linux.
 
-* Pokud nepoužíváte Raspberry Pi, ale máte Linuxový počítač, můžete spustit IoT Edge runtime. Postupujte podle [průvodce instalací Azure IoT Edge pro Linux na Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) pro instalaci IoT Edge a nastavení připojovacího řetězce.
+* Pokud nepoužíváte Raspberry Pi, ale máte počítač se systémem Linux, můžete na něm spustit modul runtime IoT Edge. Postupujte podle průvodce [Instalace Azure IoT Edge pro Linux v dokumentaci Microsoftu](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) a nainstalujte IoT Edge a nastavte připojovací řetězec.
 
-* Pokud používáte Windows, můžete nainstalovat IoT Edge runtime v Linuxovém virtuálním stroji podle [sekce instalace a spuštění IoT Edge runtime v rychlém startu nasazení prvního IoT Edge modulu na Windows zařízení na Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Můžete přestat, když dosáhnete sekce *Nasazení modulu*.
+* Pokud používáte Windows, můžete modul runtime IoT Edge nainstalovat do virtuálního počítače se systémem Linux podle pokynů v části [Instalace a spuštění modulu runtime IoT Edge v rychlém startu Nasazení prvního modulu IoT Edge do zařízení s Windows v dokumentaci Microsoftu](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Zastavte se, až se dostanete k části *Nasazení modulu* .
 
-* Pokud používáte macOS, můžete vytvořit virtuální stroj (VM) v cloudu, který použijete jako vaše IoT Edge zařízení. Tyto počítače můžete vytvořit v cloudu a přistupovat k nim přes internet. Můžete vytvořit Linuxový VM, který má nainstalovaný IoT Edge. Postupujte podle [průvodce vytvořením virtuálního stroje běžícího IoT Edge](vm-iotedge.md) pro pokyny, jak to udělat.
+* Pokud používáte macOS, můžete vytvořit virtuální počítač (VM) v cloudu, který použijete jako zařízení IoT Edge. Jde o počítače, které můžete vytvořit v cloudu a přistupovat k nim přes internet. Můžete vytvořit virtuální počítač se systémem Linux, na kterém je nainstalovaný IoT Edge. Postupujte podle průvodce [Vytvoření virtuálního počítače se spuštěným IoT Edge](vm-iotedge.md) s pokyny, jak na to.
 
-## Export vašeho modelu
+## Export modelu
 
-Pro spuštění klasifikátoru na okraji je třeba jej exportovat z Custom Vision. Custom Vision může generovat dva typy modelů - standardní modely a kompaktní modely. Kompaktní modely používají různé techniky ke snížení velikosti modelu, což jej činí dostatečně malým pro stažení a nasazení na IoT zařízení.
+Chcete-li klasifikátor spouštět na okraji sítě, je třeba ho exportovat z Custom Vision. Custom Vision může vytvořit dva typy modelů – standardní a kompaktní. Kompaktní modely využívají různé techniky ke zmenšení velikosti modelu, aby byl dostatečně malý pro stažení a nasazení na zařízeních IoT.
 
-Když jste vytvořili klasifikátor obrázků, použili jste doménu *Food*, verzi modelu optimalizovanou pro trénování na obrázcích jídla. V Custom Vision změníte doménu svého projektu, použijete svá tréninková data k trénování nového modelu s novou doménou. Všechny domény podporované Custom Vision jsou dostupné jako standardní i kompaktní.
+Při vytváření klasifikátoru obrázků jste použili doménu *Food* , tedy verzi modelu optimalizovanou pro trénování na obrázcích jídla. V Custom Vision můžete změnit doménu projektu a pomocí trénovacích dat natrénovat nový model s novou doménou. Všechny domény podporované službou Custom Vision jsou dostupné ve standardní i kompaktní variantě.
 
-### Úkol - trénujte svůj model pomocí domény Food (kompaktní)
-1. Spusťte portál Custom Vision na [CustomVision.ai](https://customvision.ai) a přihlaste se, pokud jej ještě nemáte otevřený. Poté otevřete svůj projekt `fruit-quality-detector`.
+### Úkol – natrénování modelu pomocí kompaktní domény (kompaktní) Food
 
-1. Vyberte tlačítko **Settings** (ikona ⚙).
+1. Otevřete portál Custom Vision na adrese [CustomVision.ai](https://customvision.ai) a přihlaste se, pokud už nejste přihlášeni. Poté otevřete svůj `fruit-quality-detector` projekt.
 
-1. V seznamu *Domains* vyberte *Food (compact)*.
+1. Vyberte tlačítko **Nastavení** – (ikonu ⚙)
 
-1. V části *Export Capabilities* se ujistěte, že je vybrána možnost *Basic platforms (Tensorflow, CoreML, ONNX, ...)*.
+1. V seznamu *Domény* vyberte *Food (kompaktní)*
 
-1. Na spodní části stránky Nastavení vyberte **Save Changes**.
+1. V části *Možnosti exportu*, zkontrolujte, zda je vybrána možnost *Základní platformy (TensorFlow, CoreML, ONNX, ...)* .
 
-1. Znovu natrénujte model pomocí tlačítka **Train**, přičemž zvolte *Quick training*.
+1. V dolní části stránky Nastavení vyberte **Uložit změny**.
 
-### Úkol - exportujte svůj model
+1. Znovu natrénujte model pomocí tlačítka **Trénovat** a vyberte možnost *Rychlý trénink*.
 
-Jakmile je model natrénován, je třeba jej exportovat jako kontejner.
+### Úkol – export modelu
 
-1. Vyberte kartu **Performance** a najděte svou nejnovější iteraci, která byla natrénována pomocí kompaktní domény.
+Po natrénování je třeba model exportovat jako kontejner.
 
-1. Klikněte na tlačítko **Export** nahoře.
+1. Vyberte kartu **Výkon** a najděte svou nejnovější iteraci natrénovanou pomocí kompaktní domény.
 
-1. Vyberte **DockerFile** a zvolte verzi, která odpovídá vašemu edge zařízení:
+1. Vyberte tlačítko **Exportovat** v horní části.
 
-    * Pokud provozujete IoT Edge na počítači s Linuxem, Windows nebo na virtuálním stroji, vyberte verzi *Linux*.
-    * Pokud provozujete IoT Edge na Raspberry Pi, vyberte verzi *ARM (Raspberry Pi 3)*.
+1. Vyberte možnost **DockerFile**, a pak zvolte verzi odpovídající vašemu zařízení na okraji sítě:
 
-> 🎓 Docker je jedním z nejpopulárnějších nástrojů pro správu kontejnerů a DockerFile je sada instrukcí, jak nastavit kontejner.
+    * Pokud používáte IoT Edge na počítači se systémem Linux, Windows nebo na virtuálním počítači, vyberte verzi *Linux* .
+    * Pokud používáte IoT Edge na zařízení Raspberry Pi, vyberte verzi *ARM (Raspberry Pi 3)* .
 
-1. Klikněte na **Export**, aby Custom Vision vytvořil příslušné soubory, a poté na **Download**, abyste je stáhli jako zip soubor.
+    > 🎓 Docker je jedním z nejoblíbenějších nástrojů pro správu kontejnerů a soubor DockerFile obsahuje pokyny, jak kontejner nastavit.
 
-1. Uložte soubory do svého počítače a rozbalte složku.
+1. Vyberte **Exportovat** a nechte službu Custom Vision vytvořit příslušné soubory. Poté vyberte možnost **Stáhnout** a stáhněte je v souboru ZIP.
 
-## Příprava kontejneru pro nasazení
+1. Uložte soubory do počítače a rozbalte složku.
 
-![Kontejnery jsou vytvořeny, poté nahrány do registru kontejnerů a nasazeny na edge zařízení pomocí IoT Edge](../../../../../translated_images/cs/container-edge-flow.c246050dd60ceefd.webp)
+## Příprava kontejneru k nasazení
 
-Jakmile stáhnete svůj model, je třeba jej sestavit do kontejneru a poté nahrát do registru kontejnerů – online úložiště, kde můžete kontejnery uchovávat. IoT Edge poté může stáhnout kontejner z registru a nasadit jej na vaše zařízení.
+![Kontejnery se sestaví, nahrají do registru kontejnerů a odtud se pomocí IoT Edge nasadí do zařízení na okraji sítě](../../../../../translated_images/cs/container-edge-flow.c246050dd60ceefd.webp)
+
+Po stažení modelu je třeba z něj sestavit kontejner a nahrát ho do registru kontejnerů – online umístění, kde můžete kontejnery ukládat. IoT Edge pak může kontejner stáhnout z registru a nahrát ho do vašeho zařízení.
 
 ![Logo Azure Container Registry](../../../../../translated_images/cs/azure-container-registry-logo.09494206991d4b29.webp)
 
-Registr kontejnerů, který budete používat v této lekci, je Azure Container Registry. Tato služba není zdarma, takže abyste ušetřili peníze, ujistěte se, že [vyčistíte svůj projekt](../../../clean-up.md), jakmile skončíte.
+Pro tuto lekci použijete Azure Container Registry. Tato služba není bezplatná, a proto nezapomeňte ušetřit peníze a [odstranit prostředky projektu](../../../clean-up.md) po dokončení.
 
-> 💁 Náklady na používání Azure Container Registry si můžete prohlédnout na [stránce s cenami Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Náklady na používání služby Azure Container Registry najdete na stránce [Ceny služby Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Úkol - instalace Dockeru
+### Úkol – instalace Dockeru
 
-Pro sestavení a nasazení klasifikátoru možná budete muset nainstalovat [Docker](https://www.docker.com/).
+Abyste mohli sestavit a nasadit klasifikátor, možná budete muset nainstalovat [Docker](https://www.docker.com/).
 
-Toto budete potřebovat pouze v případě, že plánujete sestavit svůj kontejner na jiném zařízení, než na kterém jste nainstalovali IoT Edge – součástí instalace IoT Edge je i instalace Dockeru.
+To bude potřeba pouze v případě, že plánujete sestavit kontejner na jiném zařízení, než na kterém jste nainstalovali IoT Edge. Při instalaci IoT Edge se totiž Docker nainstaluje automaticky.
 
-1. Pokud sestavujete docker kontejner na jiném zařízení než na vašem IoT Edge zařízení, postupujte podle pokynů k instalaci Dockeru na [stránce instalace Dockeru](https://www.docker.com/products/docker-desktop) a nainstalujte Docker Desktop nebo Docker engine. Po instalaci se ujistěte, že Docker běží.
+1. Pokud sestavujete kontejner Docker na jiném zařízení, než je zařízení IoT Edge, nainstalujte Docker podle pokynů na stránce [Instalace Dockeru](https://www.docker.com/products/docker-desktop) a nainstalujte Docker Desktop nebo modul Docker. Po instalaci zkontrolujte, zda je spuštěný.
 
-### Úkol - vytvoření zdroje registru kontejnerů
+### Úkol – vytvoření prostředku registru kontejnerů
 
-1. Spusťte následující příkaz z vašeho terminálu nebo příkazového řádku pro vytvoření zdroje Azure Container Registry:
+1. V terminálu nebo příkazovém řádku spusťte následující příkaz a vytvořte prostředek Azure Container Registry:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Toto budete potřebovat pouze v případě, že plánujete sestavit svůj kontej
                   --name <Container registry name>
     ```
 
-    Nahraďte `<Container registry name>` jedinečným názvem pro váš registr kontejnerů, použijte pouze písmena a čísla. Základem může být `fruitqualitydetector`. Tento název se stane součástí URL pro přístup k registru kontejnerů, takže musí být globálně jedinečný.
+    Nahraďte `<Container registry name>` jedinečným názvem registru kontejnerů, který bude obsahovat pouze písmena a číslice. Odvoďte ho od `fruitqualitydetector`. Tento název bude součástí adresy URL pro přístup k registru kontejnerů, takže musí být celosvětově jedinečný.
 
-1. Přihlaste se do Azure Container Registry pomocí následujícího příkazu:
+1. Přihlaste se k Azure Container Registry pomocí následujícího příkazu:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Nahraďte `<Container registry name>` názvem, který jste použili pro registr kontejnerů.
 
-1. Nastavte registr kontejnerů do režimu správce, abyste mohli vygenerovat heslo pomocí následujícího příkazu:
+1. Nastavte registr kontejnerů do režimu správce, abyste mohli vygenerovat heslo. Použijte následující příkaz:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Nahraďte `<Container registry name>` názvem, který jste použili pro registr kontejnerů.
 
-1. Vygenerujte hesla pro váš registr kontejnerů pomocí následujícího příkazu:
+1. Pomocí následujícího příkazu vygenerujte hesla pro registr kontejnerů:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Toto budete potřebovat pouze v případě, že plánujete sestavit svůj kontej
                              --name <Container registry name>
     ```
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Nahraďte `<Container registry name>` názvem, který jste použili pro registr kontejnerů.
 
-    Zkopírujte hodnotu `PASSWORD`, protože ji budete později potřebovat.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Úkol - sestavení vašeho kontejneru
+### Úkol – sestavení kontejneru
 
-To, co jste stáhli z Custom Vision, byl DockerFile obsahující instrukce, jak by měl být kontejner sestaven, spolu s aplikačním kódem, který bude spuštěn uvnitř kontejneru pro hostování vašeho modelu Custom Vision, spolu s REST API pro jeho volání. Pomocí Dockeru můžete sestavit označený kontejner z DockerFile a poté jej nahrát do vašeho registru kontejnerů.
+Stažený soubor ze služby Custom Vision byl soubor DockerFile s pokyny k sestavení kontejneru a kódem aplikace, která se v kontejneru spustí a bude hostovat váš vlastní model Custom Vision a rozhraní REST API pro jeho volání. Pomocí Dockeru můžete ze souboru DockerFile sestavit označený kontejner a pak ho nahrát do registru kontejnerů.
 
-> 🎓 Kontejnery jsou označeny tagem, který definuje jejich název a verzi. Když potřebujete aktualizovat kontejner, můžete jej sestavit se stejným tagem, ale s novější verzí.
+> 🎓 Kontejnery mají značku, která určuje jejich název a verzi. Pokud potřebujete kontejner aktualizovat, můžete ho sestavit se stejnou značkou, ale s novější verzí.
 
-1. Otevřete svůj terminál nebo příkazový řádek a přejděte do rozbalené složky modelu, kterou jste stáhli z Custom Vision.
+1. Otevřete terminál nebo příkazový řádek a přejděte do složky s rozbaleným modelem, který jste stáhli ze služby Custom Vision.
 
-1. Spusťte následující příkaz pro sestavení a označení obrazu:
+1. Spuštěním následujícího příkazu sestavte a označte image:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Nahraďte `<platform>` platformou, na které bude tento kontejner spuštěn. Pokud provozujete IoT Edge na Raspberry Pi, nastavte to na `linux/armhf`, jinak nastavte na `linux/amd64`.
+    Nahraďte `<platform>` platformou, na které tento kontejner poběží. Pokud používáte IoT Edge na zařízení Raspberry Pi, nastavte tuto hodnotu na `linux/armhf`, jinak ji nastavte na `linux/amd64`.
 
-    > 💁 Pokud tento příkaz spouštíte ze zařízení, na kterém provozujete IoT Edge, například z Raspberry Pi, můžete vynechat část `--platform <platform>`, protože výchozí hodnota je aktuální platforma.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Pokud používáte Linux nebo Raspberry Pi OS, možná budete muset použít `sudo` pro spuštění tohoto příkazu.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker sestaví obraz, nakonfiguruje veškerý potřebný software. Obraz bude poté označen jako `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ To, co jste stáhli z Custom Vision, byl DockerFile obsahující instrukce, jak 
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Úkol - nahrání vašeho kontejneru do registru kontejnerů
+### Úkol – nahrání kontejneru do registru kontejnerů
 
-1. Použijte následující příkaz pro nahrání vašeho kontejneru do registru kontejnerů:
+1. Pomocí následujícího příkazu nahrajte kontejner do registru kontejnerů:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Nahraďte `<Container registry name>` názvem, který jste použili pro registr kontejnerů.
 
-    > 💁 Pokud používáte Linux, možná budete muset použít `sudo` pro spuštění tohoto příkazu.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    Kontejner bude nahrán do registru kontejnerů.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ To, co jste stáhli z Custom Vision, byl DockerFile obsahující instrukce, jak 
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Pro ověření nahrání můžete vypsat kontejnery ve vašem registru pomocí následujícího příkazu:
+1. Nahrání můžete ověřit výpisem kontejnerů v registru pomocí následujícího příkazu:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Nahraďte `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů.
+    Nahraďte `<Container registry name>` názvem, který jste použili pro registr kontejnerů.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,17 +361,17 @@ To, co jste stáhli z Custom Vision, byl DockerFile obsahující instrukce, jak 
     classifier
     ```
 
-    Ve výstupu uvidíte váš klasifikátor.
+    Ve výstupu se zobrazí váš klasifikátor.
 
-## Nasazení vašeho kontejneru
+## Nasazení kontejneru
 
-Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nasazení je třeba definovat nasazovací manifest – JSON dokument, který uvádí moduly, které budou nasazeny na edge zařízení.
+Kontejner nyní můžete nasadit do zařízení IoT Edge. K nasazení je třeba definovat manifest nasazení – dokument JSON se seznamem modulů, které se nasadí do zařízení na okraji sítě.
 
-### Úkol - vytvoření nasazovacího manifestu
+### Úkol – vytvoření manifestu nasazení
 
-1. Vytvořte nový soubor s názvem `deployment.json` někde na vašem počítači.
+1. Vytvořte nový soubor s názvem `deployment.json` někde v počítači.
 
-1. Přidejte do tohoto souboru následující:
+1. Přidejte do tohoto souboru následující obsah:
 
     ```json
     {
@@ -441,13 +442,13 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
     }
     ```
 
-    > 💁 Tento soubor najdete ve složce [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Tento soubor najdete ve složce [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Nahraďte tři instance `<Container registry name>` názvem, který jste použili pro váš registr kontejnerů. Jeden je v sekci modulu `ImageClassifier`, další dva jsou v sekci `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Nahraďte `<Container registry password>` v sekci `registryCredentials` vaším heslem k registru kontejnerů.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Ze složky obsahující váš nasazovací manifest spusťte následující příkaz:
+1. Ve složce obsahující manifest nasazení spusťte následující příkaz:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -455,17 +456,17 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
                             --hub-name <hub_name>
     ```
 
-    Nahraďte `<hub_name>` názvem vašeho IoT Hubu.
+    Nahraďte `<hub_name>` názvem svého centra IoT.
 
-    Modul klasifikátoru obrázků bude nasazen na vaše edge zařízení.
+    The image classifier module will be deployed to your edge device.
 
-### Úkol - ověření, že klasifikátor běží
+### Úkol – ověření spuštění klasifikátoru
 
-1. Připojte se k IoT Edge zařízení:
+1. Připojte se k zařízení IoT Edge:
 
-    * Pokud používáte Raspberry Pi pro provoz IoT Edge, připojte se pomocí ssh buď z vašeho terminálu, nebo prostřednictvím vzdálené SSH relace ve VS Code.
-    * Pokud provozujete IoT Edge v Linuxovém kontejneru na Windows, postupujte podle kroků v [průvodci ověřením úspěšné konfigurace](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) pro připojení k IoT Edge zařízení.
-    * Pokud provozujete IoT Edge na virtuálním stroji, můžete se připojit pomocí SSH na stroj pomocí `adminUsername` a `password`, které jste nastavili při vytváření VM, a pomocí IP adresy nebo DNS názvu:
+    * Pokud ke spuštění IoT Edge používáte zařízení Raspberry Pi, připojte se přes SSH z terminálu nebo prostřednictvím vzdálené relace SSH ve VS Code.
+    * Pokud používáte IoT Edge v kontejneru Linuxu v systému Windows, postupujte podle pokynů v průvodci [ověření úspěšné konfigurace](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) a připojte se k zařízení IoT Edge.
+    * Pokud používáte IoT Edge na virtuálním počítači, můžete se k němu připojit přes SSH pomocí `adminUsername` a `password` které jste nastavili při vytváření virtuálního počítače, a to buď pomocí IP adresy, nebo názvu DNS:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -477,17 +478,17 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
         ssh <adminUsername>@<DNS Name>
         ```
 
-        Zadejte své heslo, když budete vyzváni.
+        Po vyzvání zadejte heslo
 
-1. Jakmile jste připojeni, spusťte následující příkaz pro získání seznamu modulů IoT Edge:
+1. Po připojení spusťte následující příkaz a zobrazte seznam modulů IoT Edge:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Možná budete muset tento příkaz spustit s `sudo`.
+    > 💁 Možná budete muset tento příkaz spustit pomocí `sudo`.
 
-    Uvidíte běžící moduly:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Zkontrolujte logy modulu Image classifier pomocí následujícího příkazu:
+1. Pomocí následujícího příkazu zkontrolujte protokoly modulu klasifikátoru obrázků:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Možná budete muset tento příkaz spustit s `sudo`.
+    > 💁 Možná budete muset tento příkaz spustit pomocí `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Úkol - testování klasifikátoru obrázků
+### Úkol – otestování klasifikátoru obrázků
 
-1. Můžete použít CURL pro testování klasifikátoru obrázků pomocí IP adresy nebo názvu hostitele počítače, na kterém běží IoT Edge agent. Najděte IP adresu:
+1. K otestování klasifikátoru obrázků můžete použít CURL a IP adresu nebo název hostitele počítače, na kterém běží agent IoT Edge. Zjistěte IP adresu:
 
-    * Pokud jste na stejném zařízení, na kterém běží IoT Edge, můžete použít `localhost` jako název hostitele.
-    * Pokud používáte VM, můžete použít buď IP adresu, nebo DNS název VM.
-    * Jinak můžete získat IP adresu zařízení, na kterém běží IoT Edge:
-      * Na Windows 10 postupujte podle [průvodce nalezením IP adresy](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Na macOS postupujte podle [průvodce nalezením IP adresy na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Na Linuxu postupujte podle sekce o nalezení soukromé IP adresy v [průvodci nalezením IP adresy v Linuxu](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Pokud používáte stejný počítač, na kterém běží IoT Edge, můžete jako název hostitele použít `localhost` .
+    * Pokud používáte virtuální počítač, můžete použít jeho IP adresu nebo název DNS.
+    * Jinak můžete zjistit IP adresu počítače se spuštěným IoT Edge:
+      * V systému Windows 10 postupujte podle průvodce [zjištění IP adresy](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * V systému macOS postupujte podle průvodce [jak zjistit IP adresu na Macu](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * V systému Linux si v průvodci [jak zjistit IP adresu v Linuxu](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Kontejner můžete otestovat s lokálním souborem spuštěním následujícího příkazu curl:
+1. přečtěte část o zjištění soukromé IP adresy.
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
          --data-binary '@<file_Name>' 
     ```
 
-    Nahraďte `<IP address or name>` IP adresou nebo názvem hostitele počítače, na kterém běží IoT Edge. Nahraďte `<file_Name>` názvem souboru, který chcete otestovat.
+    Kontejner můžete otestovat pomocí místního souboru spuštěním následujícího příkazu curl: `<IP address or name>` Nahraďte `<file_Name>` IP adresou nebo názvem hostitele počítače, na kterém běží IoT Edge. Nahraďte
 
-    Ve výstupu uvidíte výsledky predikce:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Váš kontejner nyní může být nasazen na vaše IoT Edge zařízení. Pro nas
     }
     ```
 
-    > 💁 Zde není třeba poskytovat klíč predikce, protože se nejedná o použití Azure zdroje. Místo toho by byla bezpečnost nakonfigurována na interní síti na základě interních bezpečnostních potřeb, spíše než spoléhání na veřejný endpoint a API klíč.
+    > názvem souboru, který chcete otestovat.
 
-## Použití vašeho IoT Edge zařízení
+## 💁 Zde není třeba zadávat predikční klíč, protože se nepoužívá prostředek Azure. Zabezpečení by se místo toho nastavilo v interní síti podle jejích bezpečnostních požadavků, nikoli pomocí veřejného koncového bodu a klíče rozhraní API.
 
-Nyní, když byl váš klasifikátor obrázků nasazen na IoT Edge zařízení, můžete jej používat ze svého IoT zařízení.
+Použití zařízení IoT Edge
 
-### Úkol - použití vašeho IoT Edge zařízení
+### Nyní, když je klasifikátor obrázků nasazený do zařízení IoT Edge, můžete ho používat ze svého zařízení IoT.
 
-Projděte si relevantní průvodce pro klasifikaci obrázků pomocí IoT Edge klasifikátoru:
+Úkol – použití zařízení IoT Edge
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Jednodeskový počítač - Raspberry Pi/virtuální IoT zařízení](single-board-computer.md)
+* [Pro klasifikaci obrázků pomocí klasifikátoru IoT Edge postupujte podle příslušného průvodce:](wio-terminal.md)
+* [Arduino – Wio Terminal/Jednodeskový počítač – Raspberry Pi](single-board-computer.md)
 
-### Přetrénování modelu
+### Virtuální zařízení IoT
 
-Jednou z nevýhod provozování klasifikátorů obrázků na IoT Edge je, že nejsou propojeny s vaším projektem Custom Vision. Pokud se podíváte na kartu **Predictions** v Custom Vision, neuvidíte obrázky, které byly klasifikovány pomocí klasifikátoru na Edge.
+Opětovné trénování modelu **Jednou z nevýhod provozování klasifikátorů obrázků v IoT Edge je, že nejsou propojené s vaším projektem Custom Vision. Pokud se podíváte na kartu** Predikce
 
-Toto je očekávané chování – obrázky nejsou odesílány do cloudu pro klasifikaci, takže nebudou dostupné v cloudu. Jednou z výhod používání IoT Edge je ochrana soukromí, která zajišťuje, že obrázky neopustí vaši síť, další výhodou je možnost pracovat offline, takže není nutné nahrávat obrázky, když zařízení nemá připojení k internetu. Nevýhodou je zlepšování vašeho modelu – museli byste implementovat jiný způsob ukládání obrázků, které lze ručně překlasifikovat pro zlepšení a přetrénování klasifikátoru obrázků.
+ve službě Custom Vision, neuvidíte obrázky klasifikované pomocí klasifikátoru na zařízení Edge.
 
-✅ Přemýšlejte o způsobech, jak nahrávat obrázky pro přetrénování klasifikátoru.
+Toto chování je očekávané – obrázky se neposílají do cloudu ke klasifikaci, takže tam nebudou k dispozici. Jednou z výhod používání IoT Edge je ochrana soukromí, protože obrázky neopouštějí vaši síť. Další výhodou je možnost pracovat offline, takže není nutné nahrávat obrázky, když zařízení nemá připojení k internetu. Nevýhodou je vylepšování modelu – budete muset zavést jiný způsob ukládání obrázků, aby je bylo možné ručně znovu klasifikovat a klasifikátor obrázků vylepšovat a znovu trénovat.
 
 ---
 
-## 🚀 Výzva
+## ✅ Zamyslete se nad způsoby, jak nahrávat obrázky pro opětovné trénování klasifikátoru.
 
-Provozování AI modelů na edge zařízeních může být rychlejší než v cloudu – síťový přenos je kratší. Mohou být ale také pomalejší, protože hardware, na kterém model běží, nemusí být tak výkonný jako cloud.
+🚀 Výzva
 
-Proveďte měření a porovnejte, zda je volání vašeho edge zařízení rychlejší nebo pomalejší než volání do cloudu? Přemýšlejte o důvodech, které vysvětlují rozdíl, nebo jeho absenci. Prozkoumejte způsoby, jak spouštět AI modely rychleji na edge pomocí specializovaného hardwaru.
+Spouštění modelů umělé inteligence na zařízeních na okraji sítě může být rychlejší než v cloudu – síťová trasa je kratší. Může však být i pomalejší, protože hardware, na kterém model běží, nemusí být tak výkonný jako cloud.
 
-## Kvíz po přednášce
+## Změřte časy a porovnejte, zda je volání zařízení na okraji sítě rychlejší, nebo pomalejší než volání cloudu. Zamyslete se nad důvody, které by rozdíl nebo jeho absenci mohly vysvětlit. Prozkoumejte způsoby, jak pomocí specializovaného hardwaru zrychlit běh modelů umělé inteligence na okraji sítě.
 
 [Kvíz po přednášce](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Recenze a samostudium
+## Kvíz po přednášce
 
-* Přečtěte si více o kontejnerech na [stránce o virtualizaci na úrovni OS na Wikipedii](https://wikipedia.org/wiki/OS-level_virtualization).
-* Přečtěte si více o edge computingu, se zaměřením na to, jak může 5G pomoci rozšířit edge computing, v [článku na NetworkWorld: Co je edge computing a proč na něm záleží?](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Zjistěte více o provozování AI služeb na IoT Edge sledováním [epizody Learn Live na Microsoft Channel9: Naučte se používat Azure IoT Edge na předem připravené AI službě na Edge pro detekci jazyka](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Opakování a samostudium [Více informací o kontejnerech najdete na stránce](https://wikipedia.org/wiki/OS-level_virtualization)
+* Virtualizace na úrovni operačního systému na Wikipedii [Další informace o edge computingu, zejména o tom, jak může 5G pomoci jeho rozšíření, najdete v článku](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Co je edge computing a proč je důležitý? na webu NetworkWorld [Více informací o spouštění služeb umělé inteligence v IoT Edge najdete v epizodě Learn Live na Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
-## Úkol
+## Zadání
 
-[Provozujte další služby na edge](assignment.md)
+[Spouštění dalších služeb na okraji sítě](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
 # Gece lambanızı İnternet üzerinden kontrol edin - Sanal IoT Donanımı ve Raspberry Pi
 
-Bu dersin bu bölümünde, bir MQTT brokerından Raspberry Pi'nize veya sanal IoT cihazınıza gönderilen komutlara abone olacaksınız.
+Bu ders bölümünde, MQTT aracısından Raspberry Pi'nize veya sanal IoT cihazınıza gönderilen komutlara abone olacaksınız.
 
-## Komutlara Abone Olun
+## Komutlara abone olma
 
-Bir sonraki adım, MQTT brokerından gönderilen komutlara abone olmak ve bunlara yanıt vermektir.
+Sonraki adım, MQTT aracısından gönderilen komutlara abone olmak ve bunlara yanıt vermektir.
 
 ### Görev
 
@@ -12,17 +12,17 @@ Komutlara abone olun.
 
 1. VS Code'da gece lambası projesini açın.
 
-1. Eğer bir sanal IoT cihazı kullanıyorsanız, terminalin sanal ortamı çalıştırdığından emin olun. Eğer bir Raspberry Pi kullanıyorsanız, sanal bir ortam kullanmayacaksınız.
+1. Sanal IoT cihazı kullanıyorsanız terminalde sanal ortamın çalıştığından emin olun. Raspberry Pi kullanıyorsanız sanal ortam kullanmayacaksınız.
 
-1. `client_telemetry_topic` tanımlarından sonra aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu şu tanımların hemen arkasına ekleyin: `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic`, cihazın LED komutlarını almak için abone olacağı MQTT konusudur.
+    Bu `server_command_topic` cihazın LED komutlarını almak için abone olacağı MQTT konusudur.
 
-1. Ana döngünün hemen üstüne, `mqtt_client.loop_start()` satırından sonra aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu ana döngünün hemen üstüne, şu satırın arkasına ekleyin: `mqtt_client.loop_start()` satırı:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Komutlara abone olun.
     mqtt_client.on_message = handle_command
     ```
 
-    Bu kod, bir mesajı JSON belgesi olarak okuyan ve `led_on` özelliğinin değerini arayan bir `handle_command` fonksiyonunu tanımlar. Eğer `True` olarak ayarlanmışsa LED açılır, aksi takdirde kapanır.
+    Bu kod, `handle_command`, bir iletiyi JSON belgesi olarak okuyan ve `led_on` özelliğinin değerini arayan bir işlev tanımlar. Değer `True` olarak ayarlanmışsa LED yakılır, aksi takdirde söndürülür.
 
-    MQTT istemcisi, sunucunun mesaj göndereceği konuya abone olur ve bir mesaj alındığında çağrılacak `handle_command` fonksiyonunu ayarlar.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 `on_message` işleyicisi, abone olunan tüm konular için çağrılır. Daha sonra birden fazla konuyu dinleyen bir kod yazarsanız, mesajın gönderildiği konuyu işleyici fonksiyonuna iletilen `message` nesnesinden alabilirsiniz.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Eğer bir sanal IoT cihazı kullanıyorsanız, CounterFit uygulamasının çalıştığından ve ışık sensörü ile LED'in doğru pinlerde oluşturulduğundan emin olun.
+1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal IoT cihazı kullanıyorsanız CounterFit uygulamasının çalıştığından ve ışık sensörüyle LED'in doğru pinlerde oluşturulduğundan emin olun.
 
-1. Fiziksel veya sanal cihazınız tarafından algılanan ışık seviyelerini ayarlayın. Alınan mesajlar ve gönderilen komutlar terminale yazılacaktır. Ayrıca, ışık seviyesine bağlı olarak LED açılıp kapanacaktır.
+1. Fiziksel veya sanal cihazınızın algıladığı ışık düzeylerini ayarlayın. Alınan iletiler ve gönderilen komutlar terminale yazılır. Işık düzeyine bağlı olarak LED de yakılıp söndürülür.
 
-> 💁 Bu kodu [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) klasöründe veya [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) klasöründe veya şu [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) klasöründe.
 
-😀 Cihazınızı bir MQTT brokerından gelen komutlara yanıt verecek şekilde başarıyla kodladınız.
+😀 Cihazınızı, MQTT aracısından gelen komutlara yanıt verecek şekilde başarıyla programladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
 # Uvod u IoT
 
-![Pregled lekcije u obliku sketchnotea](../../../../../translated_images/hr/lesson-1.2606670fa61ee904.webp)
+![Ilustrirani sažetak ove lekcije](../../../../../translated_images/hr/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote autorice [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Ilustraciju izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veći prikaz.
 
-Ova lekcija je dio serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iz [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcija je podijeljena u dva videa - jedan sat predavanja i jedan sat dodatnih pitanja i dubljeg objašnjavanja dijelova lekcije.
+Ova je lekcija održana u sklopu serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) na platformi [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcija je održana u obliku dvaju videozapisa – jednosatne lekcije i jednosatnog termina za pitanja, u kojem su detaljnije obrađeni dijelovi lekcije i odgovoreno na pitanja.
 
 [![Lekcija 1: Uvod u IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Lekcija 1: Uvod u IoT - Dodatna pitanja](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Lekcija 1: Uvod u IoT – termin za pitanja](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
-> 🎥 Kliknite na slike iznad za gledanje videa
+> 🎥 Kliknite slike iznad da biste pogledali videozapise
 
 ## Kviz prije predavanja
 
@@ -18,216 +18,220 @@ Ova lekcija je dio serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfd
 
 ## Uvod
 
-Ova lekcija pokriva osnovne teme vezane uz Internet stvari (IoT) i pomaže vam u postavljanju vašeg hardvera.
+Ova lekcija obrađuje neke od uvodnih tema o internetu stvari i vodi vas kroz početno postavljanje hardvera.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Što je 'Internet stvari'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT uređaji](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Postavljanje vašeg uređaja](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Primjene IoT-a](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Primjeri IoT uređaja oko vas](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Što je „internet stvari”?](#what-is-the-internet-of-things)
+* [IoT uređaji](#iot-devices)
+* [Postavljanje uređaja](#set-up-your-device)
+* [Primjene IoT-a](#applications-of-iot)
+* [Primjeri IoT uređaja koje možda imate oko sebe](#examples-of-iot-devices-you-may-have-around-you)
 
-## Što je 'Internet stvari'?
+## Što je „internet stvari”?
 
-Pojam 'Internet stvari' skovao je [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) 1999. godine, kako bi opisao povezivanje Interneta s fizičkim svijetom putem senzora. Od tada, ovaj pojam se koristi za opisivanje bilo kojeg uređaja koji komunicira s fizičkim svijetom oko sebe, bilo prikupljanjem podataka putem senzora ili pružanjem interakcija u stvarnom svijetu putem aktuatora (uređaja koji obavljaju radnje poput uključivanja prekidača ili paljenja LED svjetla), obično povezanih s drugim uređajima ili Internetom.
+Pojam „internet stvari” skovao je [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) 1999. godine kako bi opisao povezivanje interneta s fizičkim svijetom putem senzora. Otad se taj pojam upotrebljava za opisivanje bilo kojeg uređaja koji djeluje na fizički svijet oko sebe – prikupljanjem podataka sa senzora ili ostvarivanjem interakcija u stvarnom svijetu putem aktuatora (uređajima koji obavljaju radnje poput uključivanja prekidača ili LED žaruljice), obično povezanima s drugim uređajima ili internetom.
 
-> **Senzori** prikupljaju informacije iz svijeta, poput mjerenja brzine, temperature ili lokacije.
+> **Senzori** prikupljaju informacije iz svijeta, primjerice mjere brzinu, temperaturu ili lokaciju.
 >
-> **Aktuatori** pretvaraju električne signale u interakcije u stvarnom svijetu, poput aktiviranja prekidača, paljenja svjetla, stvaranja zvukova ili slanja kontrolnih signala drugim hardverskim uređajima, na primjer, za uključivanje utičnice.
+> **Aktuatori** pretvaraju električne signale u interakcije u stvarnom svijetu, primjerice aktiviraju prekidač, pale svjetla, proizvode zvukove ili šalju upravljačke signale drugom hardveru, primjerice za uključivanje električne utičnice.
 
-IoT kao tehnološko područje obuhvaća više od samih uređaja - uključuje usluge u oblaku koje mogu obrađivati podatke senzora ili slati zahtjeve aktuatorima povezanim s IoT uređajima. Također uključuje uređaje koji nemaju ili ne trebaju internetsku povezanost, često nazvane rubni uređaji. To su uređaji koji mogu sami obrađivati i reagirati na podatke senzora, obično koristeći AI modele trenirane u oblaku.
+IoT kao tehnološko područje obuhvaća više od samih uređaja – uključuje usluge u oblaku koje mogu obrađivati podatke sa senzora ili slati zahtjeve aktuatorima povezanima s IoT uređajima. Obuhvaća i uređaje koji nemaju internetsku vezu ili im ona nije potrebna, a često ih nazivamo rubnim uređajima. Ti uređaji mogu sami obrađivati podatke sa senzora i reagirati na njih, obično pomoću AI modela treniranih u oblaku.
 
-IoT je jedno od najbrže rastućih tehnoloških područja. Procjenjuje se da je do kraja 2020. godine bilo implementirano i povezano na Internet 30 milijardi IoT uređaja. Gledajući u budućnost, procjenjuje se da će do 2025. IoT uređaji prikupljati gotovo 80 zettabajta podataka, odnosno 80 trilijuna gigabajta. To je ogromna količina podataka!
+IoT je brzorastuće tehnološko područje. Procjenjuje se da je do kraja 2020. bilo postavljeno i povezano s internetom 30 milijardi IoT uređaja. U budućnosti bi IoT uređaji do 2025. mogli prikupljati gotovo 80 zetabajta podataka, odnosno 80 bilijuna gigabajta. To je doista mnogo podataka!
 
-![Graf koji prikazuje aktivne IoT uređaje tijekom vremena, s rastućim trendom od manje od 5 milijardi u 2015. do preko 30 milijardi u 2025.](../../../../../images/connected-iot-devices.svg)
+![Grafikon prikazuje broj aktivnih IoT uređaja tijekom vremena, s rastom s manje od 5 milijardi 2015. na više od 30 milijardi 2025.](../../../../../images/connected-iot-devices.svg)
 
-✅ Malo istražite: Koliko podataka generiranih od strane IoT uređaja se zapravo koristi, a koliko se zanemaruje? Zašto se toliko podataka ignorira?
+✅ Malo istražite: Koliko se podataka koje generiraju IoT uređaji doista upotrebljava, a koliko ih se gubi? Zašto se toliko podataka zanemaruje?
 
-Ti podaci su ključ uspjeha IoT-a. Da biste postali uspješan IoT programer, morate razumjeti koje podatke trebate prikupljati, kako ih prikupljati, kako donositi odluke na temelju tih podataka i kako koristiti te odluke za interakciju s fizičkim svijetom, ako je potrebno.
+Ti su podaci ključni za uspjeh IoT-a. Da biste bili uspješan IoT programer, trebate razumjeti koje podatke treba prikupiti, kako ih prikupiti, kako na temelju njih donositi odluke i kako te odluke, prema potrebi, upotrijebiti za djelovanje na fizički svijet.
 
 ## IoT uređaji
 
-**T** u IoT-u označava **Things** (stvari) - uređaje koji komuniciraju s fizičkim svijetom oko sebe bilo prikupljanjem podataka putem senzora ili pružanjem interakcija u stvarnom svijetu putem aktuatora.
+Slovo **T** u IoT-u označava riječ **stvari** – uređaje koji djeluju na fizički svijet oko sebe prikupljanjem podataka sa senzora ili ostvarivanjem interakcija u stvarnom svijetu putem aktuatora.
 
-Uređaji za proizvodnju ili komercijalnu upotrebu, poput potrošačkih fitness narukvica ili industrijskih kontrolera strojeva, obično su izrađeni po narudžbi. Koriste prilagođene elektroničke ploče, možda čak i prilagođene procesore, dizajnirane da zadovolje potrebe određenog zadatka, bilo da su dovoljno mali da stanu na zapešće ili dovoljno izdržljivi da rade u visokotemperaturnom, stresnom ili vibracijskom okruženju tvornice.
+Uređaji za proizvodnju ili komercijalnu upotrebu, kao što su osobni uređaji za praćenje tjelesne aktivnosti ili industrijski upravljači strojevima, obično se izrađuju po mjeri. Upotrebljavaju prilagođene tiskane pločice, a možda čak i prilagođene procesore, osmišljene za potrebe određenog zadatka – bilo da uređaj mora biti dovoljno malen da stane na zapešće ili dovoljno izdržljiv za rad u tvornici s visokim temperaturama, velikim opterećenjem ili snažnim vibracijama.
 
-Kao programer koji uči o IoT-u ili stvara prototip uređaja, trebat ćete započeti s razvojnim kompletom. To su univerzalni IoT uređaji dizajnirani za programere, često s funkcijama koje ne biste imali na proizvodnom uređaju, poput seta vanjskih pinova za povezivanje senzora ili aktuatora, hardvera za podršku otklanjanju grešaka ili dodatnih resursa koji bi dodali nepotrebne troškove pri velikoj proizvodnji.
+Ako ste programer koji uči o IoT-u ili izrađuje prototip uređaja, trebat će vam razvojni komplet. To su višenamjenski IoT uređaji namijenjeni programerima, često s mogućnostima koje ne bi bile dostupne u uređaju za proizvodnju, kao što su skup vanjskih pinova za povezivanje senzora ili aktuatora, hardver za otklanjanje pogrešaka ili dodatni resursi koji bi nepotrebno povećali troškove masovne proizvodnje.
 
-Ovi razvojni kompleti obično spadaju u dvije kategorije - mikrokontrolere i jednopločne računala. Ovdje će biti predstavljeni, a u sljedećoj lekciji ćemo ih detaljnije obraditi.
+Ti razvojni kompleti obično se dijele u dvije kategorije – mikrokontrolere i jednopločna računala. Ovdje ćemo ih predstaviti, a detaljnije ćemo ih obraditi u sljedećoj lekciji.
 
-> 💁 Vaš telefon također se može smatrati univerzalnim IoT uređajem, s ugrađenim senzorima i aktuatorima, pri čemu različite aplikacije koriste senzore i aktuatore na različite načine uz različite usluge u oblaku. Možete čak pronaći neke IoT tutorijale koji koriste aplikaciju na telefonu kao IoT uređaj.
+> 💁 Vaš se telefon također može smatrati višenamjenskim IoT uređajem s ugrađenim senzorima i aktuatorima. Različite aplikacije upotrebljavaju senzore i aktuatore na različite načine te se povezuju s različitim uslugama u oblaku. Postoje čak i IoT vodiči u kojima se kao IoT uređaj upotrebljava telefonska aplikacija.
 
 ### Mikrokontroleri
 
-Mikrokontroler (također poznat kao MCU, skraćeno od microcontroller unit) je mali računalni uređaj koji se sastoji od:
+Mikrokontroler (koji se naziva i MCU, što je kratica za microcontroller unit) malo je računalo koje se sastoji od:
 
-🧠 Jednog ili više centralnih procesorskih jedinica (CPU-a) - 'mozga' mikrokontrolera koji pokreće vaš program
+🧠 jednog ili više središnjih procesora (CPU-a) – „mozga” mikrokontrolera koji pokreće vaš program
 
-💾 Memorije (RAM i memorije programa) - gdje se pohranjuju vaš program, podaci i varijable
+💾 memorije (RAM-a i programske memorije) – mjesta na kojem se pohranjuju vaš program, podaci i varijable
 
-🔌 Programabilnih ulazno/izlaznih (I/O) priključaka - za komunikaciju s vanjskim perifernim uređajima (povezanim uređajima) poput senzora i aktuatora
+🔌 programabilnih ulazno/izlaznih (I/O) priključaka za komunikaciju s vanjskim perifernim uređajima (povezanim uređajima) kao što su senzori i aktuatori
 
-Mikrokontroleri su obično jeftini računalni uređaji, s prosječnim cijenama za one koji se koriste u prilagođenom hardveru padajući na oko 0,50 USD, a neki uređaji su jeftini i do 0,03 USD. Razvojni kompleti mogu početi od 4 USD, a cijene rastu kako dodajete više funkcija. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), razvojni komplet mikrokontrolera iz [Seeed Studios](https://www.seeedstudio.com) koji ima senzore, aktuatore, WiFi i ekran, košta oko 30 USD.
+Mikrokontroleri su obično jeftini računalni uređaji. Prosječne cijene onih koji se upotrebljavaju u prilagođenom hardveru pale su na oko$0,50 američkih dolara, a neki uređaji stoje svega 0,03 američka dolara. Razvojni kompleti mogu stajati već od$4 američka dolara, a cijena raste dodavanjem novih značajki. Komplet$za razvoj mikrokontrolera [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), koji proizvodi Seeed Studios [Seeed Studios](https://www.seeedstudio.com) i koji ima senzore, aktuatore, Wi-Fi i zaslon, stoji oko 30 američkih dolara.$30.
 
 ![Wio Terminal](../../../../../translated_images/hr/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Kada pretražujete Internet za mikrokontrolere, budite oprezni s pretraživanjem pojma **MCU**, jer će vam se vratiti puno rezultata vezanih uz Marvel Cinematic Universe, a ne mikrokontrolere.
+> 💁 Kada na internetu tražite mikrokontrolere, pripazite ako tražite pojam **MCU** jer ćete tako pronaći mnogo rezultata o Marvelovu filmskom svemiru, a ne o mikrokontrolerima.
 
-Mikrokontroleri su dizajnirani da budu programirani za obavljanje ograničenog broja vrlo specifičnih zadataka, umjesto da budu univerzalna računala poput PC-a ili Maca. Osim u vrlo specifičnim scenarijima, ne možete povezati monitor, tipkovnicu i miš i koristiti ih za opće zadatke.
+Mikrokontroleri su namijenjeni programiranju za obavljanje ograničenog broja vrlo specifičnih zadataka, a ne općoj upotrebi poput osobnih računala PC ili Mac. Osim u vrlo specifičnim slučajevima, na njih ne možete priključiti monitor, tipkovnicu i miš te ih upotrebljavati za općenite zadatke.
 
-Razvojni kompleti mikrokontrolera obično dolaze s dodatnim senzorima i aktuatorima na ploči. Većina ploča će imati jedan ili više LED svjetala koje možete programirati, zajedno s drugim uređajima poput standardnih priključaka za dodavanje više senzora ili aktuatora koristeći ekosustave različitih proizvođača ili ugrađene senzore (obično najpopularnije poput senzora temperature). Neki mikrokontroleri imaju ugrađenu bežičnu povezanost poput Bluetootha ili WiFi-a ili imaju dodatne mikrokontrolere na ploči za dodavanje ove povezanosti.
+Razvojni kompleti za mikrokontrolere obično imaju ugrađene dodatne senzore i aktuatore. Većina pločica ima jednu ili više LED žaruljica koje možete programirati te druge uređaje, kao što su standardni priključci za dodavanje senzora ili aktuatora iz različitih proizvođačkih ekosustava, ili ugrađene senzore (obično one najpopularnije, kao što su temperaturni senzori). Neki mikrokontroleri imaju ugrađenu bežičnu vezu, primjerice Bluetooth ili Wi-Fi, ili dodatne mikrokontrolere na pločici koji omogućuju takvu vezu.
 
-> 💁 Mikrokontroleri se obično programiraju u C/C++.
+> 💁 Mikrokontroleri se obično programiraju u jeziku/C/C++.
 
 ### Jednopločna računala
 
-Jednopločno računalo je mali računalni uređaj koji ima sve elemente kompletnog računala sadržane na jednoj maloj ploči. To su uređaji koji imaju specifikacije bliske stolnim ili prijenosnim računalima, pokreću puni operativni sustav, ali su mali, troše manje energije i znatno su jeftiniji.
+Jednopločno je računalo mali računalni uređaj sa svim elementima potpunog računala smještenima na jednoj maloj pločici. Njegove su specifikacije slične onima stolnog ili prijenosnog računala PC ili Mac, pokreće potpuni operacijski sustav, ali je uređaj malen, troši manje energije i znatno je jeftiniji.
 
 ![Raspberry Pi 4](../../../../../translated_images/hr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi je jedno od najpopularnijih jednopločnih računala.
+Raspberry Pi jedno je od najpopularnijih jednopločnih računala.
 
-Poput mikrokontrolera, jednopločna računala imaju CPU, memoriju i ulazno/izlazne pinove, ali imaju dodatne funkcije poput grafičkog čipa za povezivanje monitora, audio izlaza i USB priključaka za povezivanje tipkovnica, miševa i drugih standardnih USB uređaja poput web kamera ili vanjske pohrane. Programi se pohranjuju na SD kartice ili tvrde diskove zajedno s operativnim sustavom, umjesto na memorijski čip ugrađen u ploču.
+Poput mikrokontrolera, jednopločna računala imaju CPU, memoriju i ulazne//izlazne pinove, ali imaju i dodatne značajke, kao što je grafički čip koji omogućuje priključivanje monitora, audioizlaze i USB priključke za povezivanje tipkovnica, miševa i drugih standardnih USB uređaja, primjerice web-kamera ili vanjskih uređaja za pohranu. Programi se pohranjuju na SD karticama ili tvrdim diskovima zajedno s operacijskim sustavom, umjesto na memorijskom čipu ugrađenom u pločicu.
 
-> 🎓 Jednopločno računalo možete zamisliti kao manju, jeftiniju verziju PC-a ili Maca na kojem čitate ovaj tekst, s dodatkom GPIO (general-purpose input/output) pinova za interakciju sa senzorima i aktuatorima.
+> 🎓 Jednopločno računalo možete zamisliti kao manju i jeftiniju inačicu računala PC ili Mac na kojem čitate ovaj tekst, uz dodatak GPIO (ulazno/izlaznih) pinova za interakciju sa senzorima i aktuatorima.
 
-Jednopločna računala su potpuno funkcionalna računala, pa se mogu programirati u bilo kojem jeziku. IoT uređaji se obično programiraju u Pythonu.
+Jednopločna računala potpuno su opremljena računala pa se mogu programirati na bilo kojem jeziku. IoT uređaji obično se programiraju u jeziku Python.
 
-### Izbor hardvera za ostatak lekcija
+### Odabir hardvera za preostale lekcije
 
-Sve sljedeće lekcije uključuju zadatke koji koriste IoT uređaj za interakciju s fizičkim svijetom i komunikaciju s oblakom. Svaka lekcija podržava 3 izbora uređaja - Arduino (koristeći Seeed Studios Wio Terminal), ili jednopločno računalo, bilo fizički uređaj (Raspberry Pi 4) ili virtualno jednopločno računalo koje radi na vašem PC-u ili Macu.
+Sve sljedeće lekcije sadrže zadatke u kojima se IoT uređaj upotrebljava za interakciju s fizičkim svijetom i komunikaciju s oblakom. Svaka lekcija podržava tri vrste uređaja – Arduino (uz Seeed Studios Wio Terminal)ili jednopločno računalo, bilo fizički uređaj (Raspberry Pi 4) ili virtualno jednopločno računalo koje radi na vašem PC-ju ili Macu.
 
-Možete pročitati o potrebnom hardveru za dovršavanje svih zadataka u [vodiču za hardver](../../../hardware.md).
+O hardveru potrebnom za dovršetak svih zadataka možete pročitati u [vodiču za hardver](../../../hardware.md).
 
-> 💁 Ne trebate kupiti nikakav IoT hardver za dovršavanje zadataka, sve možete napraviti koristeći virtualno jednopločno računalo.
+> 💁 Za dovršetak zadataka ne morate kupiti IoT hardver; sve možete napraviti pomoću virtualnog jednopločnog računala.
 
-Koji hardver odaberete ovisi o tome što imate dostupno kod kuće ili u školi, te koji programski jezik poznajete ili planirate naučiti. Oba hardverska varijanta koristit će isti ekosustav senzora, pa ako započnete s jednim putem, možete se prebaciti na drugi bez potrebe za zamjenom većine opreme. Virtualno jednopločno računalo bit će ekvivalent učenju na Raspberry Pi-u, s većinom koda koji se može prenijeti na Pi ako ga kasnije nabavite zajedno sa senzorima.
+Koji ćete hardver odabrati ovisi o vama – o tome što vam je dostupno kod kuće ili u školi te koji programski jezik poznajete ili želite naučiti. Obje vrste hardvera upotrebljavaju isti ekosustav senzora, pa možete prijeći s jednog pristupa na drugi bez zamjene većine kompleta. Virtualno jednopločno računalo omogućit će vam učenje kao da upotrebljavate Raspberry Pi, a većinu koda možete prenijeti na Pi ako poslije nabavite uređaj i senzore.
 
-### Arduino razvojni komplet
+### Razvojni komplet Arduino
 
-Ako ste zainteresirani za učenje razvoja mikrokontrolera, zadatke možete dovršiti koristeći Arduino uređaj. Trebat ćete osnovno razumijevanje programiranja u C/C++, jer lekcije će podučavati samo kod koji je relevantan za Arduino okvir, senzore i aktuatore koji se koriste, te biblioteke koje komuniciraju s oblakom.
+Ako vas zanima razvoj za mikrokontrolere, zadatke možete obavljati pomoću uređaja Arduino. Trebat će vam osnovno razumijevanje jezika C/i programiranja u C++, jer će lekcije obrađivati samo kod povezan s okvirom Arduino, senzorima i aktuatorima koji se upotrebljavaju te bibliotekama koje komuniciraju s oblakom.
 
-Zadaci će koristiti [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) s [PlatformIO ekstenzijom za razvoj mikrokontrolera](https://platformio.org). Također možete koristiti Arduino IDE ako ste iskusni s ovim alatom, jer upute neće biti pružene.
+U zadacima ćete upotrebljavati [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) s proširenjem [PlatformIO za razvoj mikrokontrolera](https://platformio.org). Ako već imate iskustva s alatom Arduino IDE, možete upotrebljavati i njega jer upute za njega neće biti dostupne.
 
-### Razvojni komplet jednopločnog računala
+### Razvojni komplet za jednopločno računalo
 
-Ako ste zainteresirani za učenje razvoja IoT-a koristeći jednopločna računala, zadatke možete dovršiti koristeći Raspberry Pi ili virtualni uređaj koji radi na vašem PC-u ili Macu.
+Ako vas zanima razvoj IoT-a pomoću jednopločnih računala, zadatke možete obavljati uz Raspberry Pi ili virtualni uređaj koji radi na vašem PC-ju ili Macu.
 
-Trebat ćete osnovno razumijevanje programiranja u Pythonu, jer lekcije će podučavati samo kod koji je relevantan za senzore i aktuatore koji se koriste, te biblioteke koje komuniciraju s oblakom.
+Trebat će vam osnovno znanje programiranja u Pythonu, jer će lekcije obrađivati samo kod povezan sa senzorima i aktuatorima koji se upotrebljavaju te bibliotekama koje komuniciraju s oblakom.
 
-> 💁 Ako želite naučiti programirati u Pythonu, pogledajte sljedeće dvije serije videa:
+> 💁 Ako želite naučiti programirati u Pythonu, pogledajte ove dvije videoserije:
 >
 > * [Python za početnike](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Više o Pythonu za početnike](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Još sadržaja za početnike u Pythonu](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Zadaci će koristiti [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+U zadacima ćete upotrebljavati [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Ako koristite Raspberry Pi, možete pokrenuti svoj Pi koristeći punu desktop verziju Raspberry Pi OS-a i raditi sav kod direktno na Pi-u koristeći [verziju VS Code-a za Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), ili pokrenuti svoj Pi kao uređaj bez monitora i kodirati s vašeg PC-a ili Maca koristeći VS Code s [Remote SSH ekstenzijom](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) koja vam omogućuje povezivanje s vašim Pi-jem i uređivanje, otklanjanje grešaka i pokretanje koda kao da ga direktno kodirate na njemu.
+Ako upotrebljavate Raspberry Pi, možete pokrenuti Pi s punom stolnom verzijom sustava Raspberry Pi OS i programirati izravno na njemu pomoću [verzije VS Codea za Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), ili pokrenuti Pi kao uređaj bez zaslona i programirati na PC-ju ili Macu pomoću VS Codea s proširenjem [Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) koje vam omogućuje povezivanje s Pi-jem te uređivanje, otklanjanje pogrešaka i pokretanje koda kao da programirate izravno na njemu.
 
-Ako koristite opciju virtualnog uređaja, kodirat ćete direktno na svom računalu. Umjesto pristupa senzorima i aktuatorima, koristit ćete alat za simulaciju ovog hardvera koji pruža vrijednosti senzora koje možete definirati i prikazuje rezultate aktuatora na ekranu.
+Ako odaberete virtualni uređaj, programirat ćete izravno na računalu. Umjesto pristupa senzorima i aktuatorima, upotrebljavat ćete alat koji simulira taj hardver, prikazuje vrijednosti senzora koje možete definirati i prikazuje rezultate djelovanja aktuatora na zaslonu.
 
-## Postavljanje vašeg uređaja
+## Postavljanje uređaja
 
-Prije nego što započnete s programiranjem vašeg IoT uređaja, trebate napraviti malo postavljanja. Slijedite relevantne upute u nastavku ovisno o tome koji uređaj ćete koristiti.
-💁 Ako još nemate uređaj, pogledajte [vodič za hardver](../../../hardware.md) kako biste odlučili koji uređaj ćete koristiti i koji dodatni hardver trebate kupiti. Nije potrebno kupovati hardver, jer se svi projekti mogu pokrenuti na virtualnom hardveru.
-Ove upute uključuju poveznice na web stranice trećih strana koje su kreirali proizvođači hardvera ili alata koje ćete koristiti. Cilj je osigurati da uvijek koristite najnovije upute za različite alate i hardver.
+Prije nego što počnete programirati IoT uređaj, morat ćete obaviti nekoliko jednostavnih koraka za postavljanje. Slijedite odgovarajuće upute u nastavku, ovisno o uređaju koji ćete upotrebljavati.
 
-Prođite kroz relevantni vodič kako biste postavili svoj uređaj i dovršili projekt 'Hello World'. Ovo će biti prvi korak u stvaranju IoT noćnog svjetla tijekom 4 lekcije u ovom uvodnom dijelu.
+> 💁 Ako još nemate uređaj, pogledajte [vodič za hardver](../../../hardware.md) kako biste lakše odlučili koji ćete uređaj upotrebljavati i koji dodatni hardver trebate kupiti. Hardver ne morate kupovati jer se svi projekti mogu izvoditi na virtualnom hardveru.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Jednoplano računalo - Raspberry Pi](pi.md)
-* [Jednoplano računalo - Virtualni uređaj](virtual-device.md)
+Ove upute sadrže poveznice na web-mjesta trećih strana koje su izradili proizvođači hardvera ili alata koje ćete upotrebljavati. Tako ćete uvijek imati najnovije upute za različite alate i hardver.
 
-✅ Koristit ćete VS Code za Arduino i jednoplana računala. Ako ga dosad niste koristili, pročitajte više o njemu na [VS Code stranici](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Slijedite odgovarajući vodič za postavljanje uređaja i dovršite projekt „Hello World”. To će biti prvi korak u izradi IoT noćne svjetiljke tijekom četiriju lekcija ovog uvodnog dijela.
+
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Jednopločno računalo – Raspberry Pi](pi.md)
+* [Jednopločno računalo – virtualni uređaj](virtual-device.md)
+
+✅ Za Arduino i jednopločna računala upotrebljavat ćete VS Code. Ako ga dosad niste upotrebljavali, više o njemu pročitajte na [web-mjestu VS Codea](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Primjene IoT-a
 
-IoT pokriva širok raspon primjena, podijeljenih u nekoliko glavnih skupina:
+IoT obuhvaća velik raspon slučajeva upotrebe, raspoređenih u nekoliko širokih skupina:
 
-* Potrošački IoT
+* IoT za potrošače
 * Komercijalni IoT
 * Industrijski IoT
 * Infrastrukturni IoT
 
-✅ Malo istražite: Za svako od područja opisanih u nastavku pronađite jedan konkretan primjer koji nije naveden u tekstu.
+✅ Malo istražite: za svako od područja opisanih u nastavku pronađite jedan konkretan primjer koji nije naveden u tekstu.
 
 ### Potrošački IoT
 
-Potrošački IoT odnosi se na IoT uređaje koje potrošači kupuju i koriste u kućanstvu. Neki od ovih uređaja su iznimno korisni, poput pametnih zvučnika, pametnih sustava grijanja i robotskih usisavača. Drugi su upitni u svojoj korisnosti, poput slavina koje se kontroliraju glasom, a koje se ne mogu isključiti jer glasovna kontrola ne čuje preko zvuka tekuće vode.
+Potrošački IoT odnosi se na IoT uređaje koje potrošači kupuju i upotrebljavaju kod kuće. Neki od tih uređaja iznimno su korisni, primjerice pametni zvučnici, pametni sustavi grijanja i robotski usisavači. Korisnost drugih je upitna, kao što su slavine kojima se upravlja glasom, a koje zatim ne možete zatvoriti jer glasovno upravljanje ne može čuti vaš glas od zvuka tekuće vode.
 
-Potrošački IoT uređaji omogućuju ljudima da postignu više u svom okruženju, posebno milijardu ljudi koji imaju neku vrstu invaliditeta. Robotski usisavači mogu osigurati čiste podove osobama s poteškoćama u kretanju koje ne mogu sami usisavati, pećnice koje se kontroliraju glasom omogućuju osobama s ograničenim vidom ili motoričkom kontrolom da zagriju pećnicu samo glasom, a zdravstveni monitori omogućuju pacijentima praćenje kroničnih stanja s redovitijim i detaljnijim ažuriranjima o njihovom stanju. Ovi uređaji postaju toliko uobičajeni da ih čak i mala djeca koriste u svakodnevnom životu, primjerice učenici koji tijekom pandemije COVID-a postavljaju timere na pametnim kućnim uređajima kako bi pratili školske zadatke ili alarme za podsjetnike na nadolazeće sastanke razreda.
+Potrošački IoT uređaji omogućuju ljudima da više toga postignu u svojoj okolini, a posebno milijardi ljudi koji imaju invaliditet. Robotski usisavači mogu održavati podove čistima osobama s poteškoćama u kretanju koje ne mogu same usisavati, pećnice kojima se upravlja glasom omogućuju osobama s ograničenim vidom ili motoričkim sposobnostima da zagriju pećnicu samo glasovnom naredbom, a uređaji za praćenje zdravlja pacijentima omogućuju da sami prate kronična stanja te dobivaju češća i detaljnija ažuriranja o njima. Ti uređaji postaju toliko sveprisutni da ih čak i mala djeca upotrebljavaju u svakodnevnom životu. Primjerice, učenici koji su tijekom pandemije bolesti COVID-19 nastavu pohađali virtualno postavljali su mjerače vremena na pametnim kućnim uređajima kako bi pratili školske zadatke ili alarme koji su ih podsjećali na nadolazeće razredne sastanke.
 
-✅ Koje potrošačke IoT uređaje imate kod kuće ili na sebi?
+✅ Koje potrošačke IoT uređaje imate uz sebe ili kod kuće?
 
 ### Komercijalni IoT
 
-Komercijalni IoT obuhvaća upotrebu IoT-a na radnom mjestu. U uredskom okruženju mogu postojati senzori za prisutnost i detektori pokreta za upravljanje rasvjetom i grijanjem, kako bi se svjetla i grijanje uključivali samo kada su potrebni, smanjujući troškove i emisiju ugljika. U tvornici, IoT uređaji mogu pratiti sigurnosne opasnosti, poput radnika koji ne nose zaštitne kacige ili buke koja je dosegnula opasne razine. U maloprodaji, IoT uređaji mogu mjeriti temperaturu hladnog skladišta, upozoravajući vlasnika trgovine ako hladnjak ili zamrzivač izađu iz potrebnog temperaturnog raspona, ili mogu pratiti artikle na policama kako bi usmjerili zaposlenike da dopune proizvode koji su prodani. Transportna industrija sve više koristi IoT za praćenje lokacija vozila, praćenje kilometraže na cesti za naplatu korištenja cesta, praćenje sati vozača i poštivanje pauza, ili obavještavanje osoblja kada se vozilo približava skladištu kako bi se pripremilo za utovar ili istovar.
+Komercijalni IoT obuhvaća upotrebu IoT-a na radnome mjestu. U uredima senzori prisutnosti i detektori pokreta mogu upravljati rasvjetom i grijanjem tako da se svjetla i grijanje uključuju samo kada su potrebni, čime se smanjuju troškovi i emisije ugljika. U tvornici IoT uređaji mogu nadzirati sigurnosne rizike, primjerice radnike koji ne nose zaštitne kacige ili buku koja je dosegla opasnu razinu. U maloprodaji IoT uređaji mogu mjeriti temperaturu rashladnih prostora i upozoriti vlasnika trgovine ako je temperatura hladnjaka ili zamrzivača izvan propisanog raspona, a mogu i nadzirati artikle na policama kako bi zaposlenicima javili koje proizvode treba nadopuniti. Prometna industrija sve se više oslanja na IoT za praćenje lokacija vozila, kilometraže na cesti radi naplate korištenja cesta, radnih sati vozača i poštovanja obveznih stanki ili za obavještavanje osoblja kada se vozilo približava depou kako bi se pripremili za utovar ili istovar.
 
-✅ Koje komercijalne IoT uređaje imate u školi ili na radnom mjestu?
+✅ Koje komercijalne IoT uređaje imate u svojoj školi ili na radnome mjestu?
 
 ### Industrijski IoT (IIoT)
 
-Industrijski IoT, ili IIoT, odnosi se na upotrebu IoT uređaja za upravljanje i kontrolu strojeva na velikoj skali. Ovo pokriva širok raspon primjena, od tvornica do digitalne poljoprivrede.
+Industrijski IoT ili IIoT upotreba je IoT uređaja za upravljanje strojevima i nadzor nad njima u velikom opsegu. Obuhvaća širok raspon primjena, od tvornica do digitalne poljoprivrede.
 
-Tvornice koriste IoT uređaje na mnogo različitih načina. Strojevi se mogu pratiti pomoću više senzora za praćenje stvari poput temperature, vibracija i brzine rotacije. Ovi podaci mogu se pratiti kako bi se omogućilo zaustavljanje stroja ako izađe iz određenih tolerancija - primjerice, ako se pregrije, može se automatski isključiti. Ovi podaci također se mogu prikupljati i analizirati tijekom vremena za prediktivno održavanje, gdje AI modeli analiziraju podatke koji prethode kvaru i koriste ih za predviđanje drugih kvarova prije nego što se dogode.
+Tvornice upotrebljavaju IoT uređaje na mnogo različitih načina. Strojevi se mogu nadzirati pomoću više senzora koji prate čimbenike poput temperature, vibracija i brzine vrtnje. Ti se podaci zatim mogu nadzirati kako bi se stroj zaustavio ako prijeđe određene dopuštene granice – primjerice, ako se previše zagrije pa se isključi. Podaci se mogu i prikupljati te analizirati tijekom vremena radi prediktivnog održavanja, pri kojem modeli umjetne inteligencije analiziraju podatke koji su prethodili kvaru i upotrebljavaju ih za predviđanje drugih kvarova prije nego što se dogode.
 
-Digitalna poljoprivreda je važna ako planet želi nahraniti rastuću populaciju, posebno za 2 milijarde ljudi u 500 milijuna kućanstava koji ovise o [samoodrživoj poljoprivredi](https://wikipedia.org/wiki/Subsistence_agriculture). Digitalna poljoprivreda može se kretati od nekoliko senzora koji koštaju nekoliko dolara do velikih komercijalnih sustava. Poljoprivrednik može započeti praćenjem temperatura i korištenjem [dana rasta](https://wikipedia.org/wiki/Growing_degree-day) za predviđanje kada će usjev biti spreman za berbu. Mogu povezati praćenje vlažnosti tla s automatiziranim sustavima navodnjavanja kako bi svojim biljkama dali onoliko vode koliko im je potrebno, ali ne više, kako bi osigurali da njihovi usjevi ne presuše bez rasipanja vode. Poljoprivrednici idu i dalje koristeći dronove, satelitske podatke i AI za praćenje rasta usjeva, bolesti i kvalitete tla na velikim područjima poljoprivrednog zemljišta.
+Digitalna poljoprivreda važna je kako bi planet mogao prehraniti rastuće stanovništvo, a posebno 2 milijarde ljudi u 500 milijuna kućanstava koji preživljavaju od [poljoprivrede za vlastite potrebe](https://wikipedia.org/wiki/Subsistence_agriculture). Digitalna poljoprivreda može obuhvaćati sve, od nekoliko senzora koji koštaju po nekoliko dolara do golemih komercijalnih sustava. Poljoprivrednik može početi praćenjem temperature i upotrebom [stupanj-dana rasta](https://wikipedia.org/wiki/Growing_degree-day) za predviđanje vremena kada će usjev biti spreman za žetvu. Može povezati sustav za praćenje vlažnosti tla s automatiziranim sustavom navodnjavanja kako bi biljke dobivale onoliko vode koliko im je potrebno, ali ne više od toga, čime se sprječava njihovo isušivanje bez nepotrebnog trošenja vode. Poljoprivrednici idu i korak dalje te upotrebljavaju dronove, satelitske podatke i umjetnu inteligenciju za praćenje rasta usjeva, bolesti i kvalitete tla na golemim poljoprivrednim površinama.
 
-✅ Koji drugi IoT uređaji bi mogli pomoći poljoprivrednicima?
+✅ Koji bi još IoT uređaji mogli pomoći poljoprivrednicima?
 
-### Infrastrukturni IoT
+### IoT infrastrukture
 
-Infrastrukturni IoT odnosi se na praćenje i upravljanje lokalnom i globalnom infrastrukturom koju ljudi koriste svakodnevno.
+IoT infrastrukture odnosi se na nadzor i upravljanje lokalnom i globalnom infrastrukturom koju ljudi svakodnevno upotrebljavaju.
 
-[Pametni gradovi](https://wikipedia.org/wiki/Smart_city) su urbane zone koje koriste IoT uređaje za prikupljanje podataka o gradu i korištenje tih podataka za poboljšanje funkcioniranja grada. Ovi gradovi obično se vode suradnjom lokalnih vlasti, akademske zajednice i lokalnih poduzeća, prateći i upravljajući stvarima poput transporta, parkiranja i zagađenja. Na primjer, u Kopenhagenu, Danska, zagađenje zraka je važno lokalnim stanovnicima, pa se mjeri i podaci se koriste za pružanje informacija o najčišćim rutama za bicikliranje i trčanje.
+[Pametni gradovi](https://wikipedia.org/wiki/Smart_city) urbana su područja koja upotrebljavaju IoT uređaje za prikupljanje podataka o gradu i njihovu primjenu radi poboljšanja funkcioniranja grada. Tim se gradovima obično upravlja suradnjom lokalnih vlasti, akademske zajednice i lokalnih poduzeća, a prati se i upravlja svime, od prometa do parkiranja i onečišćenja. Primjerice, u Kopenhagenu u Danskoj onečišćenje zraka važno je lokalnom stanovništvu, pa se ono mjeri, a podaci se upotrebljavaju za prikaz najčišćih ruta za vožnju biciklom i trčanje.
 
-[Pametne električne mreže](https://wikipedia.org/wiki/Smart_grid) omogućuju bolje analize potražnje za električnom energijom prikupljanjem podataka o potrošnji na razini pojedinačnih kućanstava. Ovi podaci mogu voditi odluke na razini države, uključujući gdje izgraditi nove elektrane, i na osobnoj razini, dajući korisnicima uvid u to koliko energije koriste, kada je koriste, pa čak i prijedloge kako smanjiti troškove, poput punjenja električnih automobila noću.
+[Pametne električne mreže](https://wikipedia.org/wiki/Smart_grid) omogućuju bolju analizu potražnje za električnom energijom prikupljanjem podataka o potrošnji u pojedinačnim kućanstvima. Ti podaci mogu usmjeravati odluke na državnoj razini, uključujući odluke o tome gdje graditi nove elektrane, ali i na osobnoj razini, tako što korisnicima daju uvid u to koliko električne energije troše i kada je troše, pa čak i prijedloge za smanjenje troškova, primjerice punjenje električnih automobila noću.
 
-✅ Kada biste mogli dodati IoT uređaje za mjerenje bilo čega u vašem mjestu, što bi to bilo?
+✅ Kad biste mogli dodati IoT uređaje za mjerenje bilo čega u mjestu u kojem živite, što biste mjerili?
 
-## Primjeri IoT uređaja koje možda imate oko sebe
+## Primjeri IoT uređaja koji se možda nalaze oko vas
 
-Iznenadili biste se koliko IoT uređaja imate oko sebe. Ovo pišem od kuće i imam sljedeće uređaje povezane na Internet s pametnim značajkama poput kontrole putem aplikacije, glasovne kontrole ili mogućnosti slanja podataka na moj telefon:
+Zapanjit će vas koliko se IoT uređaja nalazi oko vas. Ovo pišem kod kuće, a sljedeći su uređaji povezani s internetom i imaju pametne značajke kao što su upravljanje aplikacijom ili glasom te mogućnost slanja podataka na moj telefon:
 
-* Više pametnih zvučnika
-* Hladnjak, perilica posuđa, pećnica i mikrovalna
-* Monitor električne energije za solarne panele
+* Nekoliko pametnih zvučnika
+* Hladnjak, perilica posuđa, pećnica i mikrovalna pećnica
+* Mjerač potrošnje električne energije za solarne panele
 * Pametne utičnice
-* Video portafon i sigurnosne kamere
-* Pametni termostat s više pametnih senzora za prostorije
-* Otvarač garažnih vrata
-* Kućni zabavni sustavi i televizori s glasovnom kontrolom
-* Rasvjeta
-* Fitness i zdravstveni monitori
+* Videopozivno zvono i nadzorne kamere
+* Pametni termostat s više pametnih sobnih senzora
+* Uređaj za otvaranje garažnih vrata
+* Kućni sustavi za zabavu i televizori kojima se upravlja glasom
+* Svjetla
+* Uređaji za praćenje tjelesne kondicije i zdravlja
 
-Svi ovi uređaji imaju senzore i/ili aktuatore i komuniciraju s Internetom. Mogu saznati putem telefona je li moja garažna vrata otvorena i zamoliti pametni zvučnik da ih zatvori. Čak mogu postaviti timer tako da se, ako su još otvorena noću, automatski zatvore. Kada mi zvoni portafon, mogu vidjeti tko je tamo putem telefona, gdje god se nalazim u svijetu, i razgovarati s njima putem zvučnika i mikrofona ugrađenih u portafon. Mogu pratiti razinu glukoze u krvi, otkucaje srca i obrasce spavanja, tražeći obrasce u podacima kako bih poboljšao svoje zdravlje. Mogu upravljati rasvjetom putem oblaka i sjediti u mraku kada mi se prekine internetska veza.
+Sve te vrste uređaja imaju senzore i/ili aktuatore te komuniciraju s internetom. Na telefonu mogu provjeriti jesu li garažna vrata otvorena i zamoliti pametni zvučnik da ih zatvori. Mogu čak postaviti mjerač vremena tako da se vrata automatski zatvore ako su još otvorena noću. Kad mi zazvoni zvono na vratima, mogu na telefonu vidjeti tko je pred vratima, gdje god se nalazio u svijetu, i razgovarati s tom osobom putem zvučnika i mikrofona ugrađenih u zvono. Mogu pratiti razinu glukoze u krvi, srčani ritam i obrasce spavanja te tražiti obrasce u podacima kako bih poboljšao svoje zdravlje. Mogu upravljati svjetlima putem oblaka i sjediti u mraku kad mi se prekine internetska veza.
 
 ---
 
 ## 🚀 Izazov
 
-Nabrojite što više IoT uređaja koje imate kod kuće, u školi ili na radnom mjestu - možda ih ima više nego što mislite!
+Navedite što više IoT uređaja koji se nalaze u vašem domu, školi ili na radnome mjestu – možda ih ima više nego što mislite!
 
 ## Kviz nakon predavanja
 
 [Kviz nakon predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-Pročitajte o prednostima i neuspjesima potrošačkih IoT projekata. Provjerite vijesti za članke o tome kada su stvari krenule po zlu, poput problema s privatnošću, hardverskih problema ili problema uzrokovanih nedostatkom povezivosti.
+Istražite prednosti i neuspjehe projekata potrošačkog IoT-a. Potražite članke na informativnim stranicama o slučajevima u kojima je nešto pošlo po zlu, primjerice zbog problema s privatnošću, hardverom ili nedostatkom povezivosti.
 
 Neki primjeri:
 
-* Pogledajte Twitter račun **[Internet of Sh*t](https://twitter.com/internetofshit)** *(upozorenje na nepristojan jezik)* za dobre primjere neuspjeha potrošačkog IoT-a.
-* [c|net - Moj Apple Watch mi je spasio život: 5 ljudi dijeli svoje priče](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT tehničar priznao krivnju za špijuniranje kamera kupaca godinama](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(upozorenje na osjetljiv sadržaj - neovlašteno voajerstvo)*
+* Pogledajte Twitter račun **[Internet of Sh*t](https://twitter.com/internetofshit)** *(upozorenje na psovke)* za neke dobre primjere neuspjeha potrošačkog IoT-a.
+* [c|net – Moj Apple Watch spasio mi je život: 5 ljudi dijeli svoje priče](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net – Tehničar tvrtke ADT priznao krivnju za višegodišnje špijuniranje snimki korisničkih kamera](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(upozorenje na uznemirujući sadržaj – voajerizam bez pristanka)*
 
 ## Zadatak
 
-[Istražite IoT projekt](assignment.md)
+[Istražite jedan IoT projekt](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

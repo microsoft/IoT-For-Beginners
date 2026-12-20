@@ -1,26 +1,26 @@
 # Bilangin ang stock mula sa iyong IoT device - Wio Terminal
 
-Ang kombinasyon ng mga prediksyon at kanilang bounding boxes ay maaaring gamitin upang bilangin ang stock sa isang imahe.
+Maaaring gamitin ang kombinasyon ng mga prediksyon at ng mga bounding box ng mga ito upang bilangin ang stock sa isang larawan.
 
 ## Bilangin ang stock
 
-![4 na lata ng tomato paste na may bounding boxes sa paligid ng bawat lata](../../../../../translated_images/tl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 na lata ng tomato paste na may mga bounding box sa paligid ng bawat lata](../../../../../translated_images/tl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. Kung mas malaki ang overlap, maaaring ipahiwatig ng mga bounding boxes na ito ay iisang bagay. Upang mabilang nang tama ang mga bagay, kailangan mong huwag pansinin ang mga kahon na may malaking overlap.
+Sa larawang ipinakita sa itaas, bahagyang nagkakapatong ang mga bounding box. Kung mas malaki ang pagkakapatong na ito, maaaring tumukoy ang mga bounding box sa iisang bagay. Upang mabilang nang tama ang mga bagay, kailangan mong balewalain ang mga kahong malaki ang pagkakapatong.
 
-### Gawain - bilangin ang stock na hindi isinasaalang-alang ang overlap
+### Gawain - bilangin ang stock nang hindi isinasaalang-alang ang pagkakapatong
 
-1. Buksan ang iyong proyekto na `stock-counter` kung hindi pa ito nakabukas.
+1. Buksan ang iyong `stock-counter` proyekto kung hindi pa ito bukas.
 
-1. Sa itaas ng function na `processPredictions`, idagdag ang sumusunod na code:
+1. Sa itaas ng `processPredictions` function, idagdag ang sumusunod na code:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Tinutukoy nito ang porsyento ng overlap na pinapayagan bago ituring na iisang bagay ang mga bounding boxes. Ang 0.20 ay tumutukoy sa 20% overlap.
+    Tinutukoy nito ang porsiyento ng pagkakapatong na pinapayagan bago ituring na iisang bagay ang mga bounding box. Ang 0.20 ay nangangahulugang 20% na pagkakapatong.
 
-1. Sa ibaba nito, at sa itaas ng function na `processPredictions`, idagdag ang sumusunod na code upang kalkulahin ang overlap sa pagitan ng dalawang parihaba:
+1. Sa ibaba nito, at sa itaas ng `processPredictions` function, idagdag ang sumusunod na code upang kalkulahin ang pagkakapatong ng dalawang parihaba:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     }
     ```
 
-    Ang code na ito ay tumutukoy sa isang `Point` struct upang mag-imbak ng mga punto sa imahe, at isang `Rect` struct upang tukuyin ang isang parihaba gamit ang isang top left at bottom right na coordinate. Pagkatapos, tinutukoy nito ang isang `area` function na kinakalkula ang lugar ng isang parihaba mula sa top left at bottom right na coordinate.
+    Tinutukoy ng code na ito ang isang `Point` struct para mag-imbak ng mga punto sa larawan, at isang `Rect` struct para tumukoy ng parihaba gamit ang mga koordinat ng kaliwang sulok sa itaas at kanang sulok sa ibaba. Pagkatapos, tinutukoy nito ang isang `area` function na kinakalkula ang lawak ng parihaba mula sa mga koordinat ng kaliwang sulok sa itaas at kanang sulok sa ibaba.
 
-    Susunod, tinutukoy nito ang isang `overlappingArea` function na kinakalkula ang overlapping area ng 2 parihaba. Kung hindi sila nag-o-overlap, nagbabalik ito ng 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Sa ibaba ng function na `overlappingArea`, magdeklara ng isang function upang i-convert ang isang bounding box sa isang `Rect`:
+1. Sa ibaba ng `overlappingArea` function, magdeklara ng function para gawing `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     }
     ```
 
-    Kinukuha nito ang isang prediksyon mula sa object detector, kinukuha ang bounding box at ginagamit ang mga halaga sa bounding box upang tukuyin ang isang parihaba. Ang kanang bahagi ay kinakalkula mula sa kaliwa kasama ang lapad. Ang ibaba ay kinakalkula bilang taas kasama ang taas.
+    Kinukuha nito ang isang prediksyon mula sa object detector, kinukuha ang bounding box nito at ginagamit ang mga value sa bounding box upang tumukoy ng parihaba. Kinakalkula ang kanang gilid sa pamamagitan ng pagdaragdag ng lapad sa kaliwang gilid. Kinakalkula ang ibaba sa pamamagitan ng pagdaragdag ng taas sa itaas.
 
-1. Kailangang ihambing ang mga prediksyon sa isa't isa, at kung ang 2 prediksyon ay may overlap na higit sa threshold, kailangang tanggalin ang isa sa mga ito. Ang overlap threshold ay isang porsyento, kaya kailangang i-multiply ito sa laki ng pinakamaliit na bounding box upang suriin kung ang overlap ay lumampas sa ibinigay na porsyento ng bounding box, hindi ang ibinigay na porsyento ng buong imahe. Simulan sa pamamagitan ng pagtanggal ng nilalaman ng function na `processPredictions`.
+1. Kailangang ihambing ang mga prediksyon sa isa't isa, at kung higit sa threshold ang pagkakapatong ng 2 prediksyon, kailangang burahin ang isa sa mga ito. Porsiyento ang threshold ng pagkakapatong, kaya kailangang imultiplika ito sa laki ng pinakamaliit na bounding box upang matiyak na lampas sa itinakdang porsiyento ng bounding box ang pagkakapatong, hindi sa itinakdang porsiyento ng buong larawan. Magsimula sa pagbura ng laman ng `processPredictions` function.
 
-1. Idagdag ang sumusunod sa walang laman na function na `processPredictions`:
+1. Idagdag ang sumusunod sa walang lamang `processPredictions` function:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     }
     ```
 
-    Ang code na ito ay nagdedeklara ng isang vector upang mag-imbak ng mga prediksyon na walang overlap. Pagkatapos ay inuulit nito ang lahat ng prediksyon, lumilikha ng isang `Rect` mula sa bounding box.
+    Nagdedeklara ang code na ito ng vector para mag-imbak ng mga prediksyong hindi nagkakapatong. Pagkatapos, iniikutan nito ang lahat ng prediksyon at gumagawa ng `Rect` mula sa bounding box.
 
-    Susunod, inuulit ng code na ito ang natitirang mga prediksyon, simula sa isa pagkatapos ng kasalukuyang prediksyon. Pinipigilan nito ang mga prediksyon na maihambing nang higit sa isang beses - kapag ang 1 at 2 ay naihambing na, hindi na kailangang ihambing ang 2 sa 1, kundi sa 3, 4, at iba pa.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Para sa bawat pares ng prediksyon, kinakalkula ang overlapping area. Pagkatapos ay inihahambing ito sa lugar ng pinakamaliit na bounding box - kung ang overlap ay lumampas sa threshold na porsyento ng pinakamaliit na bounding box, ang prediksyon ay minamarkahan bilang hindi pumasa. Kung pagkatapos ng paghahambing ng lahat ng overlap, ang prediksyon ay pumasa sa mga pagsusuri, idinadagdag ito sa koleksyon ng `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Napaka-simpleng paraan ito upang alisin ang mga overlap, basta't tinatanggal ang una sa isang pares na nag-o-overlap. Para sa production code, mas maraming lohika ang nais mong idagdag dito, tulad ng pagsasaalang-alang sa mga overlap sa pagitan ng maraming bagay, o kung ang isang bounding box ay nasa loob ng isa pa.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Pagkatapos nito, idagdag ang sumusunod na code upang ipadala ang mga detalye ng mga prediksyon na pumasa sa serial monitor:
+1. Pagkatapos nito, idagdag ang sumusunod na code para magpadala ng mga detalye ng mga pumasa na prediksyon sa serial monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     }
     ```
 
-    Ang code na ito ay inuulit ang mga prediksyon na pumasa at iniimprenta ang kanilang mga detalye sa serial monitor.
+    Iniikutan ng code na ito ang mga pumasa na prediksyon at ipinapakita ang mga detalye ng mga ito sa serial monitor.
 
-1. Sa ibaba nito, magdagdag ng code upang i-print ang bilang ng mga nabilang na item sa serial monitor:
+1. Sa ibaba nito, magdagdag ng code para ipakita sa serial monitor ang bilang ng mga nabilang na item:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     Serial.println(" stock items.");
     ```
 
-    Maaari itong ipadala sa isang IoT service upang magbigay ng alerto kung mababa na ang antas ng stock.
+    Pagkatapos, maaari itong ipadala sa isang IoT service upang magbigay ng alerto kapag mababa na ang antas ng stock.
 
-1. I-upload at patakbuhin ang iyong code. Itutok ang camera sa mga bagay sa isang istante at pindutin ang C button. Subukang ayusin ang halaga ng `overlap_threshold` upang makita ang mga prediksyon na hindi pinapansin.
+1. I-upload at patakbuhin ang iyong code. Itutok ang camera sa mga bagay sa isang estante at pindutin ang C button. Subukang baguhin ang value na `overlap_threshold` upang makita kung aling mga prediksyon ang hindi isasama.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Sa imahe na ipinakita sa itaas, ang mga bounding boxes ay may kaunting overlap. 
     Counted 4 stock items.
     ```
 
-> 💁 Maaari mong mahanap ang code na ito sa [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) na folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Tagumpay ang iyong stock counter program!
+😀 Matagumpay ang iyong programa sa pagbibilang ng stock!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

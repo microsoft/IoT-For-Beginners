@@ -1,14 +1,14 @@
-# Teksto pavertimas į kalbą - Wio Terminal
+# Tekstas į kalbą – Wio Terminal
 
-Šioje pamokos dalyje tekstą paversite kalba, kad būtų galima pateikti garsinį atsiliepimą.
+Šioje pamokos dalyje tekstą paversite kalba, kad būtų pateikiamas garsinis atsakas.
 
-## Teksto pavertimas į kalbą
+## Teksto vertimas į kalbą
 
-Kalbos paslaugų SDK, kurį naudojote paskutinėje pamokoje tekstui paversti į kalbą, taip pat gali būti naudojamas tekstui paversti atgal į kalbą.
+Kalbos paslaugų SDK, kurį praėjusioje pamokoje naudojote kalbai į tekstą versti, galima naudoti ir tekstui atgal į kalbą versti.
 
 ## Gauti balsų sąrašą
 
-Prašant kalbos, reikia nurodyti balsą, kurį norite naudoti, nes kalba gali būti generuojama naudojant įvairius balsus. Kiekviena kalba palaiko skirtingus balsus, o kalbos paslaugų SDK leidžia gauti palaikomų balsų sąrašą kiekvienai kalbai. Čia atsiranda mikrovaldiklių apribojimai - užklausa, skirta gauti balsų sąrašą, yra JSON dokumentas, kurio dydis viršija 77 KB, per didelis, kad būtų apdorotas Wio Terminal. Rašymo metu visas sąrašas apima 215 balsų, kiekvienas apibrėžtas JSON dokumentu, panašiu į šį:
+Norėdami generuoti kalbą, turite nurodyti naudojamą balsą, nes kalbą galima generuoti įvairiais balsais. Kiekviena kalba palaiko daugybę skirtingų balsų, o kiekvienos kalbos palaikomų balsų sąrašą galite gauti iš kalbos paslaugų SDK. Čia susiduriame su mikrovaldiklių apribojimais – norint gauti teksto vertimo į kalbą paslaugų palaikomų balsų sąrašą, gaunamas didesnis nei 77 KB JSON dokumentas, per didelis, kad Wio Terminal galėtų jį apdoroti. Rašymo metu visą sąrašą sudaro 215 balsų, kurių kiekvienas aprašytas tokiu JSON dokumentu:
 
 ```json
 {
@@ -33,32 +33,32 @@ Prašant kalbos, reikia nurodyti balsą, kurį norite naudoti, nes kalba gali b�
 }
 ```
 
-Šis JSON dokumentas skirtas **Aria** balsui, kuris turi kelis balso stilius. Viskas, ko reikia tekstui paversti į kalbą, yra trumpasis pavadinimas, `en-US-AriaNeural`.
+Šis JSON skirtas **Aria** balsui, kuris turi kelis kalbėjimo stilius. Verčiant tekstą į kalbą reikia tik trumpojo pavadinimo, `en-US-AriaNeural`.
 
-Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite parašyti daugiau serverless kodo, kad gautumėte balsų sąrašą kalbai, kurią naudojate, ir iškviestumėte tai iš savo Wio Terminal. Jūsų kodas gali pasirinkti tinkamą balsą iš sąrašo, pavyzdžiui, pirmąjį, kurį randa.
+Užuot atsisiuntę ir iškodavę visą šį sąrašą mikrovaldiklyje, turėsite parašyti daugiau serverless kodo, kad gautumėte naudojamos kalbos balsų sąrašą, ir iškviesti jį iš Wio Terminal. Tada jūsų kodas galės pasirinkti tinkamą balsą iš sąrašo, pavyzdžiui, pirmą rastą.
 
-### Užduotis - sukurti serverless funkciją balsų sąrašui gauti
+### Užduotis – sukurti serverless funkciją balsų sąrašui gauti
 
-1. Atidarykite savo `smart-timer-trigger` projektą VS Code ir terminale įsitikinkite, kad virtuali aplinka yra aktyvuota. Jei ne, uždarykite ir iš naujo sukurkite terminalą.
+1. Atverkite savo `smart-timer-trigger` projektą programoje VS Code ir atverkite terminalą, įsitikindami, kad aktyvuota virtualioji aplinka. Jei ne, uždarykite terminalą ir sukurkite jį iš naujo.
 
-1. Atidarykite `local.settings.json` failą ir pridėkite nustatymus kalbos API raktui ir vietai:
+1. Atverkite `local.settings.json` failą ir įtraukite kalbos API rakto bei vietos nustatymus:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Pakeiskite `<key>` į savo kalbos paslaugos resurso API raktą. Pakeiskite `<location>` į vietą, kurią naudojote kurdami kalbos paslaugos resursą.
+    Pakeiskite `<key>` savo kalbos paslaugos ištekliaus API raktu. Pakeiskite `<location>` vieta, kurią nurodėte kurdami kalbos paslaugos išteklių.
 
-1. Pridėkite naują HTTP trigerį šiai programai, pavadintą `get-voices`, naudodami šią komandą iš VS Code terminalo, esančio funkcijų programos projekto šakniniame aplanke:
+1. Pridėkite prie šios programos naują HTTP aktyviklį pavadinimu `get-voices` naudodami šią komandą, įvestą VS Code terminale, atvertame funkcijų programos projekto šakniniame aplanke:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Tai sukurs HTTP trigerį, pavadintą `get-voices`.
+    Taip bus sukurtas HTTP aktyviklis pavadinimu `get-voices`.
 
-1. Pakeiskite `get-voices` aplanke esančio `__init__.py` failo turinį šiuo kodu:
+1. Pakeiskite failo `__init__.py` turinį aplanke `get-voices` šiuo turiniu:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Šis kodas atlieka HTTP užklausą į galinį tašką, kad gautų balsus. Balsų sąrašas yra didelis JSON blokas su balsais visoms kalboms, todėl balsai, atitinkantys užklausos kūne nurodytą kalbą, yra filtruojami, tada trumpasis pavadinimas išgaunamas ir grąžinamas kaip JSON sąrašas. Trumpasis pavadinimas yra vertė, reikalinga tekstui paversti į kalbą, todėl grąžinama tik ši vertė.
+    Šis kodas siunčia HTTP užklausą į galinį tašką, kad gautų balsus. Balsų sąrašas yra didelis JSON blokas su visų kalbų balsais, todėl išfiltruojami užklausos turinyje nurodytos kalbos balsai, iš jų ištraukiami trumpieji pavadinimai ir grąžinami kaip JSON sąrašas. Trumpasis pavadinimas yra reikšmė, reikalinga tekstui į kalbą versti, todėl grąžinama tik ši reikšmė.
 
-    > 💁 Galite pakeisti filtrą, jei reikia, kad pasirinktumėte tik norimus balsus.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Tai sumažina duomenų dydį nuo 77 KB (rašymo metu) iki daug mažesnio JSON dokumento. Pavyzdžiui, JAV balsams tai yra 408 baitai.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Vietoje paleiskite savo funkcijų programą. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat kaip testavote savo `text-to-timer` HTTP trigerį. Įsitikinkite, kad perduodate savo kalbą kaip JSON kūną:
+1. Paleiskite funkcijų programą vietoje. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat, kaip tikrinote savo `text-to-timer` HTTP aktyviklį. Nepamirškite JSON turinyje nurodyti kalbą:
 
     ```json
     {
@@ -103,25 +103,25 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     }
     ```
 
-    Pakeiskite `<language>` į savo kalbą, pavyzdžiui, `en-GB` arba `zh-CN`.
+    Pakeiskite `<language>` savo kalba, pavyzdžiui, `en-GB`, arba `zh-CN`.
 
-> 💁 Šį kodą galite rasti [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) aplanke.
+> 💁 Šį kodą rasite aplanke [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Užduotis - gauti balsą iš savo Wio Terminal
+### Užduotis – gauti balsą iš Wio Terminal
 
-1. Atidarykite `smart-timer` projektą VS Code, jei jis dar neatidarytas.
+1. Atverkite `smart-timer` projektą programoje VS Code, jei jis dar neatvertas.
 
-1. Atidarykite `config.h` antraštės failą ir pridėkite savo funkcijų programos URL:
+1. Atverkite `config.h` antraštės failą ir įtraukite savo funkcijų programos URL:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Pakeiskite `<URL>` į `get-voices` HTTP trigerio URL savo funkcijų programoje. Tai bus tas pats kaip `TEXT_TO_TIMER_FUNCTION_URL` reikšmė, išskyrus funkcijos pavadinimą `get-voices` vietoj `text-to-timer`.
+    Pakeiskite `<URL>` savo `get-voices` HTTP aktyviklio URL funkcijų programoje. Jis bus toks pat kaip reikšmė `TEXT_TO_TIMER_FUNCTION_URL`, tik funkcijos pavadinimas bus `get-voices` vietoj `text-to-timer`.
 
-1. Sukurkite naują failą `src` aplanke, pavadintą `text_to_speech.h`. Jis bus naudojamas klasei apibrėžti, kuri konvertuos tekstą į kalbą.
+1. Aplanke `src` sukurkite naują failą pavadinimu `text_to_speech.h`. Jame bus apibrėžta klasė, skirta tekstui į kalbą versti.
 
-1. Pridėkite šiuos įtraukimo direktyvas į naujo `text_to_speech.h` failo viršų:
+1. Naujo failo `text_to_speech.h` viršuje pridėkite šias įtraukimo direktyvas:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     #include "speech_to_text.h"
     ```
 
-1. Pridėkite šį kodą žemiau, kad deklaruotumėte `TextToSpeech` klasę, kartu su egzemplioriumi, kuris gali būti naudojamas likusioje programoje:
+1. Po jomis pridėkite šį kodą, kad deklaruotumėte `TextToSpeech` klasę ir jos egzempliorių, kurį būtų galima naudoti likusioje programos dalyje:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     TextToSpeech textToSpeech;
     ```
 
-1. Norėdami iškviesti savo funkcijų programą, turite deklaruoti WiFi klientą. Pridėkite šį kodą į klasės `private` sekciją:
+1. Norėdami iškviesti funkcijų programą, turite deklaruoti WiFi klientą. Įtraukite šį kodą į klasės `private` sekciją:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `private` sekcijoje pridėkite lauką pasirinktam balsui:
+1. Sekcijoje `private` pridėkite lauką pasirinktam balsui:
 
     ```cpp
     String _voice;
     ```
 
-1. `public` sekcijoje pridėkite `init` funkciją, kuri gaus pirmąjį balsą:
+1. Į sekciją `public` pridėkite `init` funkciją, kuri gaus pirmąjį balsą:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     }
     ```
 
-1. Norėdami gauti balsus, JSON dokumentas turi būti išsiųstas funkcijų programai su kalba. Pridėkite šį kodą į `init` funkciją, kad sukurtumėte šį JSON dokumentą:
+1. Norint gauti balsus, funkcijų programai reikia siųsti JSON dokumentą su kalba. Pridėkite šį kodą prie `init` funkcijos, kad sukurtumėte šį JSON dokumentą:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     serializeJson(doc, body);
     ```
 
-1. Toliau sukurkite `HTTPClient`, tada naudokite jį funkcijų programos iškvietimui, kad gautumėte balsus, siunčiant JSON dokumentą:
+1. Tada sukurkite `HTTPClient`ir naudokite jį funkcijų programai iškviesti bei balsams gauti, pateikdami JSON dokumentą:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Žemiau pridėkite kodą, kad patikrintumėte atsakymo kodą, ir jei jis yra 200 (sėkmė), išgaukite balsų sąrašą, gaudami pirmąjį iš sąrašo:
+1. Po šiuo kodu pridėkite kodą, kuris patikrins atsakymo kodą ir, jei jis yra 200 (sėkmė), ištrauks balsų sąrašą ir paims iš jo pirmąjį balsą:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     }
     ```
 
-1. Po to užbaikite HTTP kliento ryšį:
+1. Po to uždarykite HTTP kliento ryšį:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Atidarykite `main.cpp` failą ir pridėkite šią įtraukimo direktyvą viršuje, kad įtrauktumėte šį naują antraštės failą:
+1. Atverkite `main.cpp` failą ir viršuje pridėkite šią įtraukimo direktyvą, kad įtrauktumėte šį naują antraštės failą:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. `setup` funkcijoje, po `speechToText.init();` iškvietimo, pridėkite šį kodą, kad inicializuotumėte `TextToSpeech` klasę:
+1. Funkcijoje `setup` po iškvietimo `speechToText.init();`pridėkite šį kodą, kad inicializuotumėte `TextToSpeech` klasę:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Sukurkite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite per serijinį monitorių. Įsitikinkite, kad jūsų funkcijų programa veikia.
+1. Sukompiliuokite šį kodą, įkelkite jį į Wio Terminal ir išbandykite naudodami nuoseklųjį monitorių. Įsitikinkite, kad funkcijų programa veikia.
 
-    Pamatysite funkcijų programos grąžintą galimų balsų sąrašą kartu su pasirinktu balsu.
+    Pamatysite iš funkcijų programos grąžintą galimų balsų sąrašą ir pasirinktą balsą.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Užuot atsisiuntę ir dekodavę visą šį sąrašą mikrovaldiklyje, turėsite 
     Ready.
     ```
 
-## Teksto pavertimas į kalbą
+## Versti tekstą į kalbą
 
-Kai turite balsą, kurį norite naudoti, jis gali būti naudojamas tekstui paversti į kalbą. Tie patys atminties apribojimai, kurie taikomi balsams, taip pat taikomi tekstui paversti į kalbą, todėl kalbą reikės įrašyti į SD kortelę, kad ją būtų galima atkurti per ReSpeaker.
+Kai turėsite naudojamą balsą, galėsite jį naudoti tekstui į kalbą versti. Verčiant kalbą į tekstą taikomi tie patys atminties apribojimai, kaip ir dirbant su balsais, todėl kalbą turėsite įrašyti į SD kortelę, kad ją būtų galima atkurti per ReSpeaker.
 
-> 💁 Ankstesnėse šio projekto pamokose naudojote flash atmintį, kad išsaugotumėte mikrofono užfiksuotą kalbą. Šioje pamokoje naudojama SD kortelė, nes ją lengviau naudoti garsui atkurti naudojant Seeed garso bibliotekas.
+> 💁 Ankstesnėse šio projekto pamokose kalbai, įrašytai mikrofonu, saugoti naudojote „flash“ atmintį. Šioje pamokoje naudojama SD kortelė, nes garsą iš jos lengviau atkurti naudojant Seeed garso bibliotekas.
 
-Taip pat yra dar vienas apribojimas, kurį reikia apsvarstyti - galimi garso duomenys iš kalbos paslaugos ir formatų, kuriuos palaiko Wio Terminal, suderinamumas. Skirtingai nei pilni kompiuteriai, mikrovaldiklių garso bibliotekos gali būti labai ribotos palaikomų garso formatų atžvilgiu. Pavyzdžiui, Seeed Arduino Audio biblioteka, kuri gali atkurti garsą per ReSpeaker, palaiko tik 44.1KHz pavyzdžių dažnį. Azure kalbos paslaugos gali pateikti garsą įvairiais formatais, tačiau nė vienas iš jų nenaudoja šio pavyzdžių dažnio - jie teikia tik 8KHz, 16KHz, 24KHz ir 48KHz. Tai reiškia, kad garsą reikia perrašyti į 44.1KHz, o tam reikėtų daugiau resursų, nei turi Wio Terminal, ypač atminties.
+Taip pat reikia atsižvelgti į kitą apribojimą – kalbos paslaugos pateikiamus garso duomenis ir Wio Terminal palaikomus formatus. Skirtingai nuo įprastų kompiuterių, mikrovaldikliams skirtos garso bibliotekos gali palaikyti labai nedaug garso formatų. Pavyzdžiui, Seeed Arduino Audio biblioteka, galinti atkurti garsą per ReSpeaker, palaiko tik 44,1 kHz diskretizavimo dažnio garsą. „Azure“ kalbos paslaugos gali pateikti kelių formatų garsą, tačiau nė vienas jų nenaudoja šio diskretizavimo dažnio – palaikomi tik 8 kHz, 16 kHz, 24 kHz ir 48 kHz dažniai. Tai reiškia, kad garsą reikia perskaičiuoti į 44,1 kHz, o tam reikia daugiau išteklių, nei turi Wio Terminal, ypač atminties.
 
-Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless kodą, ypač jei duomenys gaunami per interneto užklausą. Wio Terminal gali iškviesti serverless funkciją, perduodant tekstą konvertuoti, o serverless funkcija gali tiek iškviesti kalbos paslaugą tekstui paversti į kalbą, tiek perrašyti garsą į reikiamą pavyzdžių dažnį. Tada ji gali grąžinti garsą forma, kurios reikia Wio Terminal, kad jis būtų išsaugotas SD kortelėje ir atkurtas per ReSpeaker.
+Kai reikia taip apdoroti duomenis, dažnai geriau naudoti serverless kodą, ypač jei duomenys gaunami žiniatinklio užklausa. Wio Terminal gali iškviesti serverless funkciją ir perduoti jai verčiamą tekstą. Serverless funkcija gali iškviesti kalbos paslaugą tekstui į kalbą versti ir perskaičiuoti garso diskretizavimo dažnį. Tada ji gali grąžinti garsą tokiu formatu, kokio reikia Wio Terminal, kad garsą būtų galima įrašyti į SD kortelę ir atkurti per ReSpeaker.
 
-### Užduotis - sukurti serverless funkciją tekstui paversti į kalbą
+### Užduotis – sukurti serverless funkciją tekstui į kalbą versti
 
-1. Atidarykite savo `smart-timer-trigger` projektą VS Code ir terminale įsitikinkite, kad virtuali aplinka yra aktyvuota. Jei ne, uždarykite ir iš naujo sukurkite terminalą.
+1. Atverkite savo `smart-timer-trigger` projektą programoje VS Code ir atverkite terminalą, įsitikindami, kad aktyvuota virtualioji aplinka. Jei ne, uždarykite terminalą ir sukurkite jį iš naujo.
 
-1. Pridėkite naują HTTP trigerį šiai programai, pavadintą `text-to-speech`, naudodami šią komandą iš VS Code terminalo, esančio funkcijų programos projekto šakniniame aplanke:
+1. Pridėkite prie šios programos naują HTTP aktyviklį pavadinimu `text-to-speech` naudodami šią komandą, įvestą VS Code terminale, atvertame funkcijų programos projekto šakniniame aplanke:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Tai sukurs HTTP trigerį, pavadintą `text-to-speech`.
+    Taip bus sukurtas HTTP aktyviklis pavadinimu `text-to-speech`.
 
-1. [librosa](https://librosa.org) Pip paketas turi funkcijas garsui perrašyti, todėl pridėkite jį į `requirements.txt` failą:
+1. Pip paketas [librosa](https://librosa.org) turi garso diskretizavimo dažniui perskaičiuoti skirtų funkcijų, todėl įtraukite jį į failą `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Kai tai bus pridėta, įdiekite Pip paketus naudodami šią komandą iš VS Code terminalo:
+    Tai atlikę, įdiekite Pip paketus naudodami šią komandą VS Code terminale:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Jei naudojate Linux, įskaitant Raspberry Pi OS, gali tekti įdiegti `libsndfile` naudodami šią komandą:
+    > ⚠️ Jei naudojate Linux, įskaitant Raspberry Pi OS, gali reikėti įdiegti `libsndfile` naudojant šią komandą:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Norėdami tekstą paversti į kalbą, negalite tiesiogiai naudoti kalbos API rakto, vietoj to turite paprašyti prieigos žetono, naudodami API raktą prieigos žetono užklausos autentifikavimui. Atidarykite `__init__.py` failą iš `text-to-speech` aplanko ir pakeiskite visą jo kodą šiuo:
+1. Norėdami tekstą versti į kalbą, negalite tiesiogiai naudoti kalbos API rakto. Vietoj to turite paprašyti prieigos atpažinimo ženklo, o API raktu patvirtinti šią užklausą. Atverkite failą `__init__.py` aplanke `text-to-speech` ir pakeiskite visą jo kodą šiuo turiniu:
 
     ```python
     import io
@@ -313,9 +313,9 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
         return str(response.text)
     ```
 
-    Tai apibrėžia konstantas vietai ir kalbos raktui, kurie bus skaitomi iš nustatymų. Tada apibrėžia `get_access_token` funkciją, kuri gaus prieigos žetoną kalbos paslaugai.
+    Čia apibrėžiamos vietos ir kalbos rakto konstantos, kurios bus nuskaitytos iš nustatymų. Tada apibrėžiama `get_access_token` funkcija, kuri gaus kalbos paslaugos prieigos atpažinimo ženklą.
 
-1. Žemiau šio kodo pridėkite šį:
+1. Po šiuo kodu pridėkite:
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Tai apibrėžia HTTP trigerį, kuris konvertuoja tekstą į kalbą. Jis ištraukia tekstą konvertuoti, kalbą ir balsą iš JSON kūno, nurodyto užklausoje, sukuria SSML, kad paprašytų kalbos, tada iškviečia atitinkamą REST API, autentifikuodamas naudodamas prieigos žetoną. Šis REST API iškvietimas grąžina garsą, užkoduotą kaip 16-bitų, 48KHz mono WAV failą, apibrėžtą `playback_format` reikšme, kuri siunčiama REST API iškvietimui.
+    Čia apibrėžiamas HTTP aktyviklis, kuris verčia tekstą į kalbą. Jis iš JSON užklausos turinio ištraukia verčiamą tekstą, kalbą ir balsą, sukuria SSML kalbos generavimo užklausai ir iškviečia atitinkamą REST API, autentifikuodamasis prieigos atpažinimo ženklu. REST API iškvietimas grąžina garsą, užkoduotą kaip 16 bitų, 48 kHz vieno kanalo WAV failą, apibrėžtą reikšme `playback_format`, kuri perduodama REST API iškvietimui.
 
-    Tada šis garsas perrašomas `librosa` iš 48KHz pavyzdžių dažnio į 44.1KHz pavyzdžių dažnį, tada šis garsas išsaugomas į dvejetainį buferį, kuris vėliau grąžinamas.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Vietoje paleiskite savo funkcijų programą arba įdiekite ją debesyje. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat kaip testavote savo `text-to-timer` HTTP trigerį. Įsitikinkite, kad perduodate kalbą, balsą ir tekstą kaip JSON kūną:
+1. Paleiskite funkcijų programą vietoje arba įdiekite ją debesyje. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat, kaip tikrinote savo `text-to-timer` HTTP aktyviklį. Nepamirškite JSON turinyje nurodyti kalbą, balsą ir tekstą:
 
     ```json
     {
@@ -366,9 +366,9 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     }
     ```
 
-    Pakeiskite `<language>` į savo kalbą, pavyzdžiui, `en-GB` arba `zh-CN`. Pakeiskite `<voice>` į balsą, kurį norite naudoti. Pakeiskite `<text>` į tekstą, kurį norite paversti į kalbą. Galite išsaugoti rezultatą į failą ir atkurti jį bet kuriuo garso grotuvu, kuris gali atkurti WAV failus.
+    Pakeiskite `<language>` savo kalba, pavyzdžiui, `en-GB`, arba `zh-CN`. Pakeiskite `<voice>` balsu, kurį norite naudoti. Pakeiskite `<text>` tekstu, kurį norite versti į kalbą. Išvestį galite įrašyti į failą ir paleisti bet kuriuo WAV failus galinčiu atkurti garso grotuvu.
 
-    Pavyzdžiui, norėdami paversti "Hello" į kalbą, naudodami JAV anglų kalbą su Jenny Neural balsu, kai funkcijų programa veikia vietoje, galite naudoti šią curl komandą:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
          }'
     ```
 
-    Tai išsaugos garsą į `hello.wav` dabartiniame kataloge.
+    Taip garsas bus įrašytas į failą `hello.wav` dabartiniame aplanke.
 
-> 💁 Šį kodą galite rasti [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) aplanke.
+> 💁 Šį kodą rasite aplanke [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Užduotis - gauti kalbą iš savo Wio Terminal
+### Užduotis – gauti kalbą iš Wio Terminal
 
-1. Atidarykite `smart-timer` projektą VS Code, jei jis dar neatidarytas.
+1. Atverkite `smart-timer` projektą programoje VS Code, jei jis dar neatvertas.
 
-1. Atidarykite `config.h` antraštės failą ir pridėkite savo funkcijų programos URL:
+1. Atverkite `config.h` antraštės failą ir įtraukite savo funkcijų programos URL:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Pakeiskite `<URL>` į `text-to-speech` HTTP trigerio URL savo funkcijų programoje. Tai bus tas pats kaip `TEXT_TO_TIMER_FUNCTION_URL` reikšmė, išskyrus funkcijos pavadinimą `text-to-speech` vietoj `text-to-timer`.
+    Pakeiskite `<URL>` savo `text-to-speech` HTTP aktyviklio URL funkcijų programoje. Jis bus toks pat kaip reikšmė `TEXT_TO_TIMER_FUNCTION_URL`, tik funkcijos pavadinimas bus `text-to-speech` vietoj `text-to-timer`.
 
-1. Atidarykite `text_to_speech.h` antraštės failą ir pridėkite šį metodą į `public` sekciją `TextToSpeech` klasėje:
+1. Atverkite `text_to_speech.h` antraštės failą ir įtraukite šį metodą į `public` sekciją `TextToSpeech` klasės:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     }
     ```
 
-1. `convertTextToSpeech` metode pridėkite šį kodą, kad sukurtumėte JSON, kurį reikia išsiųsti funkcijų programai:
+1. Metode `convertTextToSpeech` pridėkite šį kodą, kad sukurtumėte funkcijų programai siunčiamą JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     serializeJson(doc, body);
     ```
 
-    Tai rašo kalbą, balsą ir tekstą į JSON dokumentą, tada serializuoja jį į eilutę.
+    Taip į JSON dokumentą įrašoma kalba, balsas ir tekstas, o tada jis serializuojamas į eilutę.
 
-1. Žemiau pridėkite šį kodą, kad iškviestumėte funkcijų programą:
+1. Po šiuo kodu pridėkite šį kodą funkcijų programai iškviesti:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tai sukuria HTTPClient, tada atlieka POST užklausą, naudodamas JSON dokumentą, į tekstą į kalbą HTTP trigerį.
+    Taip sukuriamas HTTPClient ir pateikiama POST užklausa teksto vertimo į kalbą HTTP aktyvikliui, naudojant JSON dokumentą.
 
-1. Jei užklausa veikia, žali dvejetainiai duomenys, grąžinti iš funkcijų programos iškvietimo, gali būti perduoti į failą SD kortelėje. Pridėkite šį kodą, kad tai padarytumėte:
+1. Jei iškvietimas pavyksta, funkcijų programos grąžintus neapdorotus dvejetainius duomenis galima srautiniu būdu įrašyti į SD kortelės failą. Pridėkite šį kodą:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,7 +446,7 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     }
     ```
 
-    Šis kodas patikrina atsakymą, ir jei jis yra 200 (sėkmė), dvejetainiai duomenys perduodami į failą SD kortelės šaknyje, pavadintą `SPEECH.WAV`.
+    Šis kodas patikrina atsakymą ir, jei jis yra 200 (sėkmė), dvejetainiai duomenys srautiniu būdu įrašomi į failą SD kortelės šakniniame aplanke pavadinimu `SPEECH.WAV`.
 
 1. Šio metodo pabaigoje uždarykite HTTP ryšį:
 
@@ -454,26 +454,27 @@ Kai reikia manipuliuoti tokiais duomenimis, dažnai geriau naudoti serverless ko
     httpClient.end();
     ```
 
-1. Dabar tekstas, kurį reikia pasakyti, gali būti paverstas į garsą. `main.cpp` faile pridėkite šią eilutę į `say` funkcijos pabaigą, kad tekstas būtų paverstas į garsą:
-```cpp
+1. Ištariamą tekstą dabar galima konvertuoti į garsą. Į `main.cpp` failą įrašykite šią eilutę jo pabaigoje, kad `say` funkcija ištariamą tekstą konvertuotų į garsą:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Užduotis - paleisti garsą iš savo Wio Terminal
+### Užduotis – paleisti garsą iš Wio Terminal
 
-**Greitai pasirodys**
+**Netrukus**
 
-## Funkcijų programos diegimas debesyje
+## Funkcijų programėlės diegimas debesyje
 
-Priežastis, kodėl funkcijų programa vykdoma lokaliai, yra ta, kad `librosa` Pip paketas Linux sistemoje priklauso nuo bibliotekos, kuri nėra įdiegta pagal numatytuosius nustatymus, ir ją reikės įdiegti prieš paleidžiant funkcijų programą. Funkcijų programos yra be serverių - nėra serverių, kuriuos galėtumėte valdyti patys, todėl nėra galimybės iš anksto įdiegti šią biblioteką.
+Funkcijų programėlė lokaliai paleidžiama todėl, kad `librosa` Linux sistemoje naudojamam Pip paketui reikia bibliotekos, kuri pagal numatytuosius nustatymus nėra įdiegta, todėl ją reikia įdiegti prieš paleidžiant funkcijų programėlę. Funkcijų programėlės veikia be serverių – nėra serverių, kuriuos galėtumėte patys valdyti, todėl šios bibliotekos neįmanoma įdiegti iš anksto.
 
-Tam, kad tai padarytumėte, funkcijų programą reikia diegti naudojant „Docker“ konteinerį. Šis konteineris yra diegiamas debesyje, kai reikia paleisti naują funkcijų programos instanciją (pavyzdžiui, kai paklausa viršija turimus resursus arba jei funkcijų programa ilgą laiką nebuvo naudojama ir buvo uždaryta).
+Todėl funkcijų programėlę reikia įdiegti naudojant Docker konteinerį. Debesis įdiegia šį konteinerį kaskart, kai reikia paleisti naują funkcijų programėlės egzempliorių (pavyzdžiui, kai paklausa viršija turimus išteklius arba kai funkcijų programėlė kurį laiką nenaudojama ir yra išjungiama).
 
-Instrukcijas, kaip sukurti funkcijų programą ir diegti ją per „Docker“, galite rasti [Microsoft Docs dokumentacijoje apie funkcijų kūrimą Linux sistemoje naudojant pasirinktinius konteinerius](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Nurodymus, kaip nustatyti funkcijų programėlę ir ją įdiegti naudojant Docker, rasite [Microsoft Docs dokumentacijoje „Funkcijos kūrimas sistemoje Linux naudojant pasirinktinį konteinerį“](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Kai tai bus įdiegta, galite perkelti savo Wio Terminal kodą, kad pasiektumėte šią funkciją:
+Įdiegę funkcijų programėlę, galite pritaikyti Wio Terminal kodą, kad jis galėtų pasiekti šią funkciją:
 
-1. Pridėkite Azure Functions sertifikatą į `config.h`:
+1. Pridėkite Azure Functions sertifikatą prie `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,8 +511,7 @@ Kai tai bus įdiegta, galite perkelti savo Wio Terminal kodą, kad pasiektumėte
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Pakeiskite visus `
-<WiFiClient.h>` į `<WiFiClientSecure.h>`.
+1. Pakeiskite visas `<WiFiClient.h>` į `<WiFiClientSecure.h>`.
 
 1. Pakeiskite visus `WiFiClient` laukus į `WiFiClientSecure`.
 
@@ -523,5 +523,7 @@ Kai tai bus įdiegta, galite perkelti savo Wio Terminal kodą, kad pasiektumėte
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

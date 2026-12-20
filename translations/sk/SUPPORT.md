@@ -1,16 +1,18 @@
 # Podpora
 
-## Ako nahlásiť problémy a získať pomoc  
+## Ako nahlasovať problémy a získať pomoc  
 
-Tento projekt používa GitHub Issues na sledovanie chýb a požiadaviek na funkcie. Pred nahlásením nového problému si prosím prejdite existujúce problémy, aby ste sa vyhli duplicite. Pre nové problémy nahláste svoju chybu alebo požiadavku na funkciu ako nový Issue.
+Tento projekt používa GitHub Issues na sledovanie chýb a požiadaviek na nové funkcie. Pred nahlásením nového problému vyhľadajte existujúce problémy, aby ste predišli duplicitám. Ak chcete nahlásiť nový problém, vytvorte nový Issue so svojím hlásením chyby alebo požiadavkou na novú funkciu.
 
-Ak potrebujete pomoc alebo máte otázky týkajúce sa používania tohto projektu, kontaktujte nás vytvorením Issue v tomto repozitári.
+Ak potrebujete pomoc alebo máte otázky o používaní tohto projektu, kontaktujte nás vytvorením problému v tomto repozitári.
 
-## Politika podpory spoločnosti Microsoft  
+## Zásady podpory spoločnosti Microsoft  
 
-Podpora pre tento **PROJEKT alebo PRODUKT** je obmedzená na zdroje uvedené vyššie.
+Podpora tohto **PROJEKTU alebo PRODUKTU** je obmedzená na zdroje uvedené vyššie.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, uvedomte si, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

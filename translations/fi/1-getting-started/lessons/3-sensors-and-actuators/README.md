@@ -1,58 +1,58 @@
 # Vuorovaikutus fyysisen maailman kanssa antureiden ja toimilaitteiden avulla
 
-![Tämän oppitunnin sketchnote-yhteenveto](../../../../../translated_images/fi/lesson-3.cc3b7b4cd646de59.webp)
+![Piirrosmuistiinpanot tämän oppitunnin aiheista](../../../../../translated_images/fi/lesson-3.cc3b7b4cd646de59.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Piirrosmuistiinpanot: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi sen suurempana.
 
-Tämä oppitunti oli osa [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactorilta](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta toimistotunnista, jossa syvennyttiin oppitunnin osiin ja vastattiin kysymyksiin.
+Tämä oppitunti pidettiin osana [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) Microsoft Reactorin [tilaisuuksia](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti opetettiin kahtena videona: tunnin mittainen oppitunti ja tunnin mittainen kyselytunti, jossa käsiteltiin oppitunnin aiheita syvemmin ja vastattiin kysymyksiin.
 
 [![Oppitunti 3: Vuorovaikutus fyysisen maailman kanssa antureiden ja toimilaitteiden avulla](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Oppitunti 3: Vuorovaikutus fyysisen maailman kanssa antureiden ja toimilaitteiden avulla - Toimistotunti](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Oppitunti 3: Vuorovaikutus fyysisen maailman kanssa antureiden ja toimilaitteiden avulla – kyselytunti](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
 > 🎥 Klikkaa yllä olevia kuvia katsoaksesi videot
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Johdanto
 
-Tässä oppitunnissa tutustutaan kahteen tärkeään IoT-laitteen käsitteeseen: antureihin ja toimilaitteisiin. Pääset myös käytännössä kokeilemaan molempia lisäämällä valosensorin IoT-projektiisi ja sen jälkeen LED-valon, joka reagoi valon määrään, käytännössä luoden yövalon.
+Tässä oppitunnissa esitellään kaksi IoT-laitteiden tärkeää käsitettä: anturit ja toimilaitteet. Pääset myös kokeilemaan molempia käytännössä lisäämällä IoT-projektiisi valoanturin ja sen jälkeen valon määrän mukaan ohjattavan LED-valon, jolloin rakennat käytännössä yövalon.
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsittelemme seuraavia aiheita:
 
-* [Mitä anturit ovat?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Anturin käyttö](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Anturityypit](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Mitä toimilaitteet ovat?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Toimilaitteen käyttö](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Toimilaitetyypit](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Mitä anturit ovat?](#what-are-sensors)
+* [Anturin käyttäminen](#use-a-sensor)
+* [Anturityypit](#sensor-types)
+* [Mitä toimilaitteet ovat?](#what-are-actuators)
+* [Toimilaitteen käyttäminen](#use-an-actuator)
+* [Toimilaitetyypit](#actuator-types)
 
 ## Mitä anturit ovat?
 
-Anturit ovat laitteita, jotka havaitsevat fyysisen maailman - ne mittaavat yhtä tai useampaa ominaisuutta ympäristöstään ja lähettävät tiedot IoT-laitteelle. Antureita on valtava määrä, koska mitattavia asioita on niin paljon, kuten luonnollisia ominaisuuksia, kuten ilman lämpötila, tai fyysisiä vuorovaikutuksia, kuten liike.
+Anturit ovat laitteita, jotka havainnoivat fyysistä maailmaa eli mittaavat yhtä tai useampaa ympäristöön liittyvää ominaisuutta ja lähettävät tiedot IoT-laitteelle. Antureita on valtavan laaja valikoima, sillä mitattavia asioita on paljon: luonnonilmiöistä, kuten ilman lämpötilasta, fyysisiin vuorovaikutuksiin, kuten liikkeeseen.
 
-Joidenkin yleisten antureiden esimerkkejä:
+Yleisiä antureita ovat esimerkiksi:
 
-* Lämpötila-anturit - mittaavat ilman lämpötilaa tai sen kohteen lämpötilaa, johon ne on upotettu. Harrastelijoille ja kehittäjille nämä yhdistetään usein ilmanpaine- ja kosteusantureihin yhdeksi sensoriksi.
-* Painikkeet - havaitsevat, kun niitä painetaan.
-* Valoanturit - mittaavat valon määrää ja voivat olla erikoistuneita tiettyihin väreihin, UV-valoon, IR-valoon tai yleiseen näkyvään valoon.
-* Kamerat - havaitsevat visuaalisen esityksen maailmasta ottamalla valokuvan tai suoratoistamalla videota.
-* Kiihtyvyysanturit - mittaavat liikettä useissa suunnissa.
-* Mikrofonit - havaitsevat ääntä, joko yleistä äänenvoimakkuutta tai suunnattua ääntä.
+* Lämpötila-anturit – ne mittaavat ilman tai sen aineen lämpötilaa, johon ne on upotettu. Harrastajille ja kehittäjille suunnatuissa laitteissa lämpötila-anturi yhdistetään usein samaan anturiin ilmanpaineen ja kosteuden mittauksen kanssa.
+* Painikkeet – ne tunnistavat, kun niitä painetaan.
+* Valoanturit – ne tunnistavat valon määrän, ja ne voivat olla tarkoitettu tietyn väriselle valolle, UV-valolle, IR-valolle tai yleisesti näkyvälle valolle.
+* Kamerat – ne havainnoivat maailmaa visuaalisesti ottamalla valokuvia tai suoratoistamalla videota.
+* Kiihtyvyysanturit – ne tunnistavat liikkeen useissa suunnissa.
+* Mikrofonit – ne tunnistavat äänen joko yleisenä äänenvoimakkuutena tai suunnattuna äänenä.
 
-✅ Tee tutkimusta. Mitä antureita puhelimessasi on?
+✅ Ota selvää: mitä antureita puhelimessasi on?
 
-Kaikilla antureilla on yksi yhteinen piirre - ne muuntavat havaitsemansa asian sähköiseksi signaaliksi, jonka IoT-laite voi tulkita. Sähköisen signaalin tulkinta riippuu anturista sekä viestintäprotokollasta, jota käytetään IoT-laitteen kanssa kommunikointiin.
+Kaikilla antureilla on yksi yhteinen ominaisuus: ne muuntavat havaitsemansa asian sähköiseksi signaaliksi, jonka IoT-laite voi tulkita. Sähköisen signaalin tulkinta riippuu anturista sekä tiedonsiirtoprotokollasta, jota käytetään viestintään IoT-laitteen kanssa.
 
-## Anturin käyttö
+## Anturin käyttäminen
 
-Seuraa alla olevia ohjeita lisätäksesi anturin IoT-laitteeseesi:
+Lisää anturi IoT-laitteeseesi alla olevan ohjeen avulla:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-sensor.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Yksilevytietokone – Raspberry Pi](pi-sensor.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-sensor.md)
 
 ## Anturityypit
 
@@ -60,156 +60,157 @@ Anturit ovat joko analogisia tai digitaalisia.
 
 ### Analogiset anturit
 
-Yksinkertaisimmat anturit ovat analogisia antureita. Nämä anturit vastaanottavat jännitteen IoT-laitteelta, anturikomponentit säätävät tätä jännitettä, ja anturista palaava jännite mitataan anturiarvon saamiseksi.
+Jotkin yksinkertaisimmista antureista ovat analogisia. IoT-laite syöttää anturiin jännitteen, anturin osat muuttavat sitä, ja anturista palaava jännite mitataan anturin arvon määrittämiseksi.
 
-> 🎓 Jännite mittaa, kuinka paljon voimaa on sähkövirran siirtämiseksi paikasta toiseen, kuten pariston positiivisesta navasta negatiiviseen napaan. Esimerkiksi tavallinen AA-paristo on 1,5V (V on volttien symboli) ja voi siirtää sähköä 1,5V voimalla positiivisesta navasta negatiiviseen napaan. Eri sähkökomponentit vaativat eri jännitteitä toimiakseen, esimerkiksi LED-valo voi syttyä 2-3V:lla, mutta 100W hehkulamppu tarvitsee 240V. Voit lukea lisää jännitteestä [Wikipedia-sivulta](https://wikipedia.org/wiki/Voltage).
+> 🎓 Jännite ilmaisee, kuinka voimakkaasti sähköä pyritään siirtämään paikasta toiseen, esimerkiksi akun positiivisesta navasta negatiiviseen napaan. Tavallisen AA-pariston jännite on esimerkiksi 1,5 V (V on voltin tunnus) ja se voi siirtää sähköä 1,5 voltin voimalla positiivisesta navasta negatiiviseen napaan. Erilaiset sähkölaitteet tarvitsevat toimiakseen eri jännitteitä. Esimerkiksi LED-valo voi syttyä 2–3 voltilla, mutta 100 W:n hehkulamppu tarvitsee 240 V. Voit lukea lisää jännitteestä [Wikipedian jännitesivulta](https://wikipedia.org/wiki/Voltage).
 
-Yksi esimerkki on potentiometri. Tämä on säädin, jota voi kiertää kahden asennon välillä, ja anturi mittaa kiertokulman.
+Esimerkki tästä on potentiometri. Se on säädin, jota voi kääntää kahden asennon välillä, ja anturi mittaa kääntymisen.
 
-![Potentiometri asetettuna keskiasentoon, vastaanottaa 5 volttia ja palauttaa 3,8 volttia](../../../../../translated_images/fi/potentiometer.35a348b9ce22f6ec.webp)
+![Potentiometri keskiasennossa: siihen syötetään 5 volttia ja siitä saadaan 3,8 volttia](../../../../../translated_images/fi/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT-laite lähettää sähköisen signaalin potentiometrille tietyllä jännitteellä, kuten 5 volttia (5V). Kun potentiometriä säädetään, se muuttaa ulostulevaa jännitettä. Kuvittele, että sinulla on potentiometri, joka on merkitty asteikolla 0–[11](https://wikipedia.org/wiki/Up_to_eleven), kuten vahvistimen äänenvoimakkuuden säädin. Kun potentiometri on täysin pois päältä (0), ulos tulee 0V (0 volttia). Kun se on täysin päällä (11), ulos tulee 5V (5 volttia).
+IoT-laite lähettää potentiometriin sähköisen signaalin tietyllä jännitteellä, esimerkiksi (5 V). Potentiometrin säätäminen muuttaa toiselta puolelta tulevaa jännitettä. Kuvittele potentiometri, jonka asteikko ulottuu nollasta [11](https://wikipedia.org/wiki/Up_to_eleven), kuten vahvistimen äänenvoimakkuuden säädin. Kun potentiometri on kokonaan pois päältä, (0) tällöin 0 V ((0 volttia)) tulee ulos. Kun se on kokonaan päällä, (11), 5 V ((5 volttia)) tulee ulos.
 
-> 🎓 Tämä on yksinkertaistus, ja voit lukea lisää potentiometreistä ja muuttuvista vastuksista [Wikipedia-sivulta](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 Tämä on yksinkertaistus. Voit lukea lisää potentiometreistä ja säädettävistä vastuksista [Wikipedian potentiometrejä käsittelevältä sivulta](https://wikipedia.org/wiki/Potentiometer).
 
-Anturista tuleva jännite luetaan IoT-laitteella, ja laite voi reagoida siihen. Riippuen anturista, tämä jännite voi olla mielivaltainen arvo tai se voi vastata standardiyksikköä. Esimerkiksi analoginen lämpötila-anturi, joka perustuu [termistoriin](https://wikipedia.org/wiki/Thermistor), muuttaa vastustaan lämpötilan mukaan. Ulostulojännite voidaan sitten muuntaa lämpötilaksi Kelvinissä ja vastaavasti °C tai °F yksiköiksi laskemalla koodissa.
+Anturista tuleva jännite luetaan sitten IoT-laitteella, joka voi reagoida siihen. Anturista riippuen jännite voi olla mielivaltainen arvo tai vastata jotakin yleisesti käytettyä yksikköä. Esimerkiksi [termistoriin](https://wikipedia.org/wiki/Thermistor) perustuva analoginen lämpötila-anturi muuttaa resistanssiaan lämpötilan mukaan. Lähtöjännite voidaan muuntaa koodissa tehtävillä laskutoimituksilla lämpötilaksi kelvineinä ja vastaavasti celsius- tai fahrenheitasteina.
 
-✅ Mitä luulet tapahtuvan, jos anturi palauttaa korkeamman jännitteen kuin mitä sille lähetettiin (esimerkiksi ulkoisesta virtalähteestä)? ⛔️ ÄLÄ testaa tätä.
+✅ Mitä arvelet tapahtuvan, jos anturista tulee suurempi jännite kuin siihen syötettiin (esimerkiksi ulkoisesta virtalähteestä)? ⛔️ ÄLÄ kokeile tätä.
 
-#### Analogisen signaalin muuntaminen digitaaliseksi
+#### Analogisesta digitaaliseen muunnos
 
-IoT-laitteet ovat digitaalisia - ne eivät voi käsitellä analogisia arvoja, vaan toimivat vain 0:lla ja 1:llä. Tämä tarkoittaa, että analogiset anturiarvot täytyy muuntaa digitaaliseksi signaaliksi ennen niiden käsittelyä. Monilla IoT-laitteilla on analogi-digitaalimuuntimia (ADC), jotka muuntavat analogiset syötteet niiden digitaalisiksi vastineiksi. Anturit voivat myös toimia ADC:n kanssa liitäntälevyn kautta. Esimerkiksi Seeed Grove -ekosysteemissä Raspberry Pi:n kanssa analogiset anturit liitetään tiettyihin portteihin "hatissa", joka istuu Pi:n GPIO-pinnien päällä, ja tämä hattu sisältää ADC:n, joka muuntaa jännitteen digitaaliseksi signaaliksi, joka voidaan lähettää Pi:n GPIO-pinnien kautta.
+IoT-laitteet ovat digitaalisia: ne eivät pysty käsittelemään analogisia arvoja, vaan toimivat vain nollilla ja ykkösillä. Siksi analogiset anturiarvot on muunnettava digitaaliseksi signaaliksi ennen niiden käsittelyä. Monissa IoT-laitteissa on analogia-digitaalimuuntimia (ADC-muuntimia) analogisten tulojen muuntamiseen digitaalisiksi arvoiksi. Anturit voivat käyttää ADC-muuntimia myös liitäntäkortin kautta. Esimerkiksi Raspberry Pi -laitteen kanssa käytettävässä Seeed Grove -ekosysteemissä analogiset anturit kytketään tiettyihin portteihin Pi:n päälle asetettavassa hat-laajennuskortissa, joka liitetään Pi:n GPIO-nastoihin. Kortissa on ADC-muunnin, joka muuntaa jännitteen digitaaliseksi signaaliksi, joka voidaan lähettää Pi:n GPIO-nastojen kautta.
 
-Kuvittele, että sinulla on analoginen valoanturi, joka on kytketty IoT-laitteeseen, joka käyttää 3,3V ja palauttaa arvon 1V. Tämä 1V ei tarkoita mitään digitaalisessa maailmassa, joten se täytyy muuntaa. Jännite muunnetaan analogiseksi arvoksi asteikolla, joka riippuu laitteesta ja anturista. Yksi esimerkki on Seeed Grove -valoanturi, joka tuottaa arvoja välillä 0–1 023. Tälle anturille, joka toimii 3,3V:lla, 1V ulostulo olisi arvo 300. IoT-laite ei voi käsitellä 300:aa analogisena arvona, joten arvo muunnettaisiin `0000000100101100`:ksi, joka on 300:n binääriesitys Grove-hatilla. Tämä käsiteltäisiin sitten IoT-laitteella.
+Kuvittele, että IoT-laitteeseen on kytketty analoginen valoanturi, joka käyttää 3,3 V:n jännitettä ja jonka antama arvo on 1 V. Tällä 1 V:n arvolla ei ole digitaalimaailmassa merkitystä, joten se täytyy muuntaa. Jännite muunnetaan analogiseksi arvoksi laitteen ja anturin mukaan määräytyvällä asteikolla. Esimerkiksi Seeed Grove -valoanturi antaa arvoja väliltä 0–1 023. Kun tämä anturi toimii 3,3 V:n jännitteellä, 1 V:n lähtö vastaa arvoa 300. IoT-laite ei pysty käsittelemään arvoa 300 analogisena arvona, joten Grove-hat-laajennuskortti muuntaisi arvon `0000000100101100`arvon 300 binääriesitykseksi. IoT-laite käsittelisi tämän sitten.
 
-✅ Jos et tunne binäärijärjestelmää, tee pieni tutkimus oppiaksesi, miten numerot esitetään 0:lla ja 1:llä. [BBC Bitesize -binäärijärjestelmän johdanto](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) on hyvä paikka aloittaa.
+✅ Jos binäärijärjestelmä ei ole sinulle tuttu, selvitä hieman, miten luvut esitetään nollilla ja ykkösillä. Hyvä paikka aloittaa on [BBC Bitesizen binäärilukujärjestelmää käsittelevä johdanto](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Koodauksen näkökulmasta kaikki tämä hoidetaan yleensä antureiden mukana tulevilla kirjastoilla, joten sinun ei tarvitse huolehtia tästä muunnoksesta itse. Grove-valoanturin tapauksessa käyttäisit Python-kirjastoa ja kutsuisit `light`-ominaisuutta tai Arduino-kirjastoa ja kutsuisit `analogRead`-funktiota saadaksesi arvon 300.
+Ohjelmoinnissa tämän kaiken hoitavat yleensä anturien mukana tulevat kirjastot, joten sinun ei tarvitse huolehtia tästä muunnoksesta itse. Grove-valoanturin kanssa käyttäisit Python-kirjastoa ja kutsuisit `light` -ominaisuutta tai käyttäisit Arduino-kirjastoa ja kutsuisit `analogRead` saadaksesi arvon 300.
 
 ### Digitaaliset anturit
 
-Digitaaliset anturit, kuten analogiset anturit, havaitsevat ympäröivän maailman sähköisen jännitteen muutosten avulla. Erona on, että ne tuottavat digitaalisen signaalin joko mittaamalla vain kaksi tilaa tai käyttämällä sisäänrakennettua ADC:tä. Digitaaliset anturit ovat yhä yleisempiä, jotta ADC:tä ei tarvitse käyttää liitäntälevyssä tai IoT-laitteessa.
+Digitaaliset anturit havainnoivat ympäristöä analogisten anturien tavoin sähköjännitteen muutosten avulla. Erona on, että ne lähettävät digitaalisen signaalin joko mittaamalla vain kahta tilaa tai käyttämällä sisäänrakennettua ADC-muunninta. Digitaaliset anturit yleistyvät jatkuvasti, sillä niiden avulla voidaan välttää ADC-muuntimen käyttö liitäntäkortissa tai itse IoT-laitteessa.
 
-Yksinkertaisin digitaalinen anturi on painike tai kytkin. Tämä on anturi, jolla on kaksi tilaa: päällä tai pois päältä.
+Yksinkertaisin digitaalinen anturi on painike tai kytkin. Tällaisella anturilla on kaksi tilaa: päällä tai pois päältä.
 
-![Painike vastaanottaa 5 volttia. Kun sitä ei paineta, se palauttaa 0 volttia, kun sitä painetaan, se palauttaa 5 volttia](../../../../../translated_images/fi/button.eadb560b77ac45e5.webp)
+![Painikkeeseen syötetään 5 volttia. Kun sitä ei paineta, siitä tulee ulos 0 volttia, ja kun sitä painetaan, siitä tulee ulos 5 volttia](../../../../../translated_images/fi/button.eadb560b77ac45e5.webp)
 
-IoT-laitteiden pinnit, kuten GPIO-pinnit, voivat mitata tämän signaalin suoraan 0:na tai 1:nä. Jos lähetetty jännite on sama kuin palautettu jännite, luettu arvo on 1, muuten luettu arvo on 0. Signaalia ei tarvitse muuntaa, sillä se voi olla vain 1 tai 0.
+IoT-laitteen nastat, kuten GPIO-nastat, voivat mitata tämän signaalin suoraan nollana tai ykkösenä. Jos syötetty ja palautuva jännite ovat samat, luettu arvo on 1. Muussa tapauksessa luettu arvo on 0. Signaalia ei tarvitse muuntaa, sillä se voi olla vain 1 tai 0.
 
-> 💁 Jännitteet eivät koskaan ole täysin tarkkoja, erityisesti koska anturin komponentit aiheuttavat jonkin verran vastusta, joten yleensä on olemassa toleranssi. Esimerkiksi Raspberry Pi:n GPIO-pinnit toimivat 3,3V:lla ja lukevat palautussignaalin yli 1,8V:na 1:ksi, alle 1,8V:na 0:ksi.
+> 💁 Jännitteet eivät ole koskaan täysin tarkkoja, varsinkaan koska anturin osissa on jonkin verran vastusta, joten niissä on yleensä toleranssi. Esimerkiksi Raspberry Pi:n GPIO-nastat toimivat 3,3 V:n jännitteellä ja tulkitsevat yli 1,8 V:n paluusignaalin ykköseksi ja alle 1,8 V:n signaalin nollaksi.
 
-* 3,3V menee painikkeeseen. Painike on pois päältä, joten ulos tulee 0V, mikä antaa arvon 0.
-* 3,3V menee painikkeeseen. Painike on päällä, joten ulos tulee 3,3V, mikä antaa arvon 1.
+* Painikkeeseen syötetään 3,3 V. Painike on pois päältä, joten siitä tulee ulos 0 V ja arvoksi saadaan 0
+* Painikkeeseen syötetään 3,3 V. Painike on päällä, joten siitä tulee ulos 3,3 V ja arvoksi saadaan 1
 
-Kehittyneemmät digitaaliset anturit lukevat analogisia arvoja ja muuntavat ne sisäänrakennetuilla ADC:illä digitaalisiksi signaaleiksi. Esimerkiksi digitaalinen lämpötila-anturi käyttää edelleen termoelementtiä samalla tavalla kuin analoginen anturi ja mittaa edelleen jännitteen muutosta, joka johtuu termoelementin vastuksesta nykyisessä lämpötilassa. Sen sijaan, että se palauttaisi analogisen arvon ja luottaisi laitteen tai liitäntälevyn muuntavan sen digitaaliseksi signaaliksi, anturiin sisäänrakennettu ADC muuntaa arvon ja lähettää sen sarjana 0:ia ja 1:iä IoT-laitteelle. Nämä 0:t ja 1:t lähetetään samalla tavalla kuin painikkeen digitaalinen signaali, jossa 1 on täysi jännite ja 0 on 0V.
+Kehittyneemmät digitaaliset anturit lukevat analogisia arvoja ja muuntavat ne sitten sisäisillä ADC-muuntimilla digitaalisiksi signaaleiksi. Esimerkiksi digitaalinen lämpötila-anturi käyttää edelleen termoparia analogisen anturin tavoin ja mittaa yhä lämpötilan vaikutuksesta termoparin resistanssiin aiheutuvan jännitteen muutoksen. Sen sijaan, että anturi palauttaisi analogisen arvon ja jättäisi digitaaliseen signaaliin muuntamisen laitteen tai liitäntäkortin tehtäväksi, anturiin sisäänrakennettu ADC-muunnin muuntaa arvon ja lähettää sen IoT-laitteelle nollien ja ykkösten sarjana. Nämä nollat ja ykköset lähetetään samalla tavalla kuin painikkeen digitaalinen signaali: 1 vastaa täyttä jännitettä ja 0 vastaa 0 V:ta.
 
-![Digitaalinen lämpötila-anturi muuntaa analogisen lukeman binääridataksi, jossa 0 on 0 volttia ja 1 on 5 volttia ennen sen lähettämistä IoT-laitteelle](../../../../../translated_images/fi/temperature-as-digital.85004491b977bae1.webp)
+![Digitaalinen lämpötila-anturi muuntaa analogisen lukeman binääridataksi, jossa 0 vastaa 0 volttia ja 1 vastaa 5 volttia, ennen tiedon lähettämistä IoT-laitteelle](../../../../../translated_images/fi/temperature-as-digital.85004491b977bae1.webp)
 
-Digitaalisen datan lähettäminen mahdollistaa antureiden monimutkaistumisen ja yksityiskohtaisemman datan lähettämisen, jopa salatun datan turvallisille antureille. Yksi esimerkki on kamera. Tämä on anturi, joka tallentaa kuvan ja lähettää sen digitaalisena datana, joka sisältää kuvan, yleensä pakatussa muodossa, kuten JPEG, IoT-laitteen luettavaksi. Se voi jopa suoratoistaa videota tallentamalla kuvia ja lähettämällä joko täydellisen kuvan kehys kerrallaan tai pakatun videovirran.
+Digitaalisen datan lähettäminen mahdollistaa monimutkaisempien anturien käytön ja yksityiskohtaisemman tiedon lähettämisen. Tiedot voivat olla jopa salattuja turvallisuuden parantamiseksi. Yksi esimerkki on kamera. Se on anturi, joka tallentaa kuvan ja lähettää sen IoT-laitteelle digitaalisena datana, joka sisältää kuvan yleensä JPEG:n kaltaisessa pakatussa muodossa. Kamera voi myös suoratoistaa videota tallentamalla kuvia ja lähettämällä joko kokonaiset kuvat ruutu kerrallaan tai pakatun videovirran.
 
 ## Mitä toimilaitteet ovat?
 
-Toimilaitteet ovat antureiden vastakohta - ne muuntavat IoT-laitteelta tulevan sähköisen signaalin vuorovaikutukseksi fyysisen maailman kanssa, kuten valon tai äänen tuottamiseksi tai moottorin liikuttamiseksi.
+Toimilaitteet ovat antureiden vastakohta: ne muuntavat IoT-laitteelta tulevan sähköisen signaalin vuorovaikutukseksi fyysisen maailman kanssa, esimerkiksi valon tai äänen tuottamiseksi tai moottorin liikuttamiseksi.
 
-Joidenkin yleisten toimilaitteiden esimerkkejä:
+Yleisiä toimilaitteita ovat esimerkiksi:
 
-* LED - tuottaa valoa, kun se kytketään päälle.
-* Kaiutin - tuottaa ääntä lähetetyn signaalin perusteella, yksinkertaisesta summerista musiikkia soittavaan kaiuttimeen.
-* Askelmoottori - muuntaa signaalin määritettyyn määrään kiertoa, kuten säätimen kääntämiseen 90°.
-* Rele - kytkimiä, jotka voidaan kytkeä päälle tai pois päältä sähköisellä signaalilla. Ne mahdollistavat IoT-laitteen pienen jännitteen kytkemisen suurempiin jännitteisiin.
-* Näytöt - monimutkaisempia toimilaitteita, jotka näyttävät tietoa monisegmenttinäytöllä. Näytöt vaihtelevat yksinkertaisista LED-näytöistä korkearesoluutioisiin videomonitoriin.
+* LED-valot – ne tuottavat valoa, kun ne kytketään päälle
+* Kaiuttimet – ne tuottavat niille lähetetyn signaalin mukaista ääntä yksinkertaisesta summerista musiikkia toistavaan kaiuttimeen
+* Askelmoottorit – ne muuntavat signaalin määritellyksi kiertymäksi, esimerkiksi säätimen kääntämiseksi 90°
+* Releet – ne ovat kytkimiä, jotka voidaan kytkeä päälle tai pois päältä sähköisellä signaalilla. Niiden avulla IoT-laitteen pieni jännite voi kytkeä suuremman jännitteen päälle.
+* Näytöt – ne ovat monimutkaisempia toimilaitteita, jotka esittävät tietoa moniosaisella näytöllä. Näyttöjä on yksinkertaisista LED-näytöistä tarkkoihin videonäyttöihin.
 
-✅ Tee tutkimusta. Mitä toimilaitteita puhelimessasi on?
+✅ Ota selvää: mitä toimilaitteita puhelimessasi on?
 
-## Toimilaitteen käyttö
+## Toimilaitteen käyttäminen
 
-Seuraa alla olevia ohjeita lisätäksesi toimilaitteen IoT-laitteeseesi, jota ohjataan anturilla, rakentaaksesi IoT-yövalon. Se kerää valon määrän valoanturista ja käyttää toimilaitetta, kuten LED-valoa, tuottamaan valoa, kun havaittu valon määrä on liian alhainen.
+Lisää toimilaite IoT-laitteeseesi alla olevan ohjeen avulla ja ohjaa sitä anturin avulla, jotta voit rakentaa IoT-yövalon. Se mittaa valoanturin avulla valon määrää ja käyttää toimilaitteena LED-valoa, joka tuottaa valoa, kun havaittu valon määrä on liian pieni.
 
-![Tehtävän vuokaavio, joka näyttää valon määrän lukemisen ja tarkistamisen sekä LED-valon ohjaamisen](../../../../../translated_images/fi/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Vuokaavio tehtävästä: valon määrä luetaan ja tarkistetaan, minkä jälkeen LED sytytetään](../../../../../translated_images/fi/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-actuator.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device-actuator.md)
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Yksilevytietokone – Raspberry Pi](pi-actuator.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-actuator.md)
 
 ## Toimilaitetyypit
 
-Kuten anturit, toimilaitteet ovat joko analogisia tai digitaalisia.
+Antureiden tavoin toimilaitteet ovat joko analogisia tai digitaalisia.
 
 ### Analogiset toimilaitteet
 
-Analogiset toimilaitteet ottavat analogisen signaalin ja muuntavat sen jonkinlaiseksi vuorovaikutukseksi, jossa vuorovaikutus muuttuu syötetyn jännitteen mukaan.
+Analogiset toimilaitteet vastaanottavat analogisen signaalin ja muuntavat sen jonkinlaiseksi toiminnaksi, jonka voimakkuus muuttuu syötetyn jännitteen mukaan.
 
-Yksi esimerkki on himmennettävä valo, kuten ne, joita saatat käyttää kotonasi. Valon kirkkaus määräytyy syötetyn jännitteen mukaan.
-![Valo himmennetty matalalla jännitteellä ja kirkkaampi korkeammalla jännitteellä](../../../../../translated_images/fi/dimmable-light.9ceffeb195dec1a8.webp)
+Esimerkki tästä on himmennettävä valo, jollainen saattaa olla kotonasi. Valolle syötetty jännite määrää, kuinka kirkkaasti se palaa.
 
-Kuten antureiden kanssa, varsinainen IoT-laite toimii digitaalisilla signaaleilla, ei analogisilla. Tämä tarkoittaa, että analogisen signaalin lähettämiseksi IoT-laitteessa täytyy olla digitaalista analogiseksi muuntava laite (DAC), joko suoraan IoT-laitteessa tai liitäntälevyssä. Tämä muuntaa IoT-laitteen 0:t ja 1:t analogiseksi jännitteeksi, jota toimilaite voi käyttää.
+![Valo himmennettynä pienellä jännitteellä ja kirkkaampana suuremmalla jännitteellä](../../../../../translated_images/fi/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Mitä luulet tapahtuvan, jos IoT-laite lähettää suuremman jännitteen kuin toimilaite pystyy käsittelemään?  
+Kuten antureidenkin kohdalla, varsinainen IoT-laite käsittelee digitaalisia signaaleja, ei analogisia. Tämä tarkoittaa, että analogisen signaalin lähettämiseen IoT-laite tarvitsee digitaali-analogiamuuntimen (DAC), joko suoraan IoT-laitteessa tai liitinkortilla. Se muuntaa IoT-laitteen nollat ja ykköset analogiseksi jännitteeksi, jota toimilaite voi käyttää.
+
+✅ Mitä luulet tapahtuvan, jos IoT-laite lähettää korkeamman jännitteen kuin toimilaite kestää?
 ⛔️ ÄLÄ kokeile tätä.
 
 #### Pulssinleveysmodulaatio
 
-Toinen vaihtoehto IoT-laitteen digitaalisten signaalien muuntamiseksi analogiseksi signaaliksi on pulssinleveysmodulaatio (PWM). Tämä tarkoittaa, että lähetetään paljon lyhyitä digitaalisia pulsseja, jotka toimivat ikään kuin ne olisivat analogisia signaaleja.
+Toinen tapa muuntaa IoT-laitteen digitaaliset signaalit analogiseksi signaaliksi on pulssinleveysmodulaatio. Siinä lähetetään useita lyhyitä digitaalisia pulsseja, jotka toimivat ikään kuin ne olisivat analoginen signaali.
 
-Esimerkiksi PWM:ää voidaan käyttää moottorin nopeuden säätämiseen.
+Voit esimerkiksi ohjata moottorin nopeutta PWM:n avulla.
 
-Kuvittele, että ohjaat moottoria 5V:n virtalähteellä. Lähetät lyhyen pulssin moottorillesi, jolloin jännite nousee korkeaksi (5V) kahden sadasosan sekunnin ajaksi (0,02s). Tänä aikana moottori voi pyöriä yhden kymmenesosan kierroksesta eli 36°. Signaali sitten taukoaa kahden sadasosan sekunnin ajaksi (0,02s), jolloin lähetetään matala signaali (0V). Jokainen sykli, jossa jännite on ensin päällä ja sitten pois, kestää 0,04s. Sykli toistuu.
+Kuvittele, että ohjaat moottoria 5 V:n syöttöjännitteellä. Lähetät moottorille lyhyen pulssin ja kytket jännitteen korkeaksi (5V) kahdeksi sadasosasekunniksi (0.02s). Tuona aikana moottorisi voi pyörähtää kymmenesosan kierroksesta eli 36°. Signaali keskeytyy sitten kahdeksi sadasosasekunniksi (0.02s), jolloin lähetetään matala signaali (0V). Jokainen päälle- ja poiskytkennän jakso kestää 0,04 s. Jakso toistuu sitten.
 
-![Pulssinleveysmodulaatio moottorin pyörimisessä 150 RPM](../../../../../translated_images/fi/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Pulssinleveysmodulaatio moottorin pyörimisessä nopeudella 150 kierrosta minuutissa](../../../../../translated_images/fi/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-Tämä tarkoittaa, että yhdessä sekunnissa lähetetään 25 5V:n pulssia, jotka kestävät 0,02s ja pyörittävät moottoria, ja jokaisen pulssin jälkeen on 0,02s tauko, jolloin moottori ei pyöri. Jokainen pulssi pyörittää moottoria yhden kymmenesosan kierroksesta, mikä tarkoittaa, että moottori tekee 2,5 kierrosta sekunnissa. Olet käyttänyt digitaalista signaalia pyörittämään moottoria 2,5 kierrosta sekunnissa eli 150 [kierrosta minuutissa](https://wikipedia.org/wiki/Revolutions_per_minute) (RPM, epästandardi pyörimisnopeuden mitta).
+Tämä tarkoittaa, että yhden sekunnin aikana lähetetään 25 5 V:n pulssia, joista kukin kestää 0,02 s ja saa moottorin pyörimään. Jokaisen pulssin jälkeen moottori on 0,02 sekuntia pysähdyksissä, kun signaali on 0 V. Kukin pulssi pyöräyttää moottoria kymmenesosan kierroksesta, joten moottori pyörähtää 2,5 kierrosta sekunnissa eli 150 [kierrosta minuutissa](https://wikipedia.org/wiki/Revolutions_per_minute) (pyörimisnopeuden epästandardi mittayksikkö).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Kun PWM-signaali on päällä puolet ajasta ja pois päältä puolet ajasta, sitä kutsutaan [50% työsykliksi](https://wikipedia.org/wiki/Duty_cycle). Työsyklit mitataan prosenttiosuutena ajasta, jolloin signaali on päällä verrattuna aikaan, jolloin se on pois päältä.
+> 🎓 Kun PWM-signaali on päällä puolet ajasta ja pois päältä puolet ajasta, sitä kutsutaan [50 %:n käyttöasteeksi](https://wikipedia.org/wiki/Duty_cycle). Käyttöaste ilmaistaan prosenttiosuutena ajasta, jonka signaali on päällä suhteessa aikaan, jonka se on pois päältä.
 
-![Pulssinleveysmodulaatio moottorin pyörimisessä 75 RPM](../../../../../translated_images/fi/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Pulssinleveysmodulaatio moottorin pyörimisessä nopeudella 75 kierrosta minuutissa](../../../../../translated_images/fi/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Voit muuttaa moottorin nopeutta muuttamalla pulssien kokoa. Esimerkiksi saman moottorin kanssa voit pitää syklin ajan samana, 0,04s, mutta puolittaa päällä olevan pulssin ajan 0,01s:iin ja lisätä pois päältä olevan pulssin ajan 0,03s:iin. Pulssien määrä sekunnissa pysyy samana (25), mutta jokainen päällä oleva pulssi on puolet lyhyempi. Puolikas pulssi pyörittää moottoria vain yhden kahdeskymmenesosan kierroksesta, ja 25 pulssilla sekunnissa moottori tekee 1,25 kierrosta sekunnissa eli 75 RPM. Muuttamalla digitaalisen signaalin pulssin nopeutta olet puolittanut analogisen moottorin nopeuden.
+Voit muuttaa moottorin nopeutta muuttamalla pulssien pituutta. Voit esimerkiksi pitää samalla moottorilla jakson keston samana, 0,04 sekunnissa, mutta puolittaa päälläolopulssin 0,01 sekuntiin ja pidentää pois päältä -pulssin 0,03 sekuntiin. Pulssien määrä sekunnissa pysyy samana (25), mutta kukin päälläolopulssi on puolet lyhyempi. Puolipitkä pulssi pyöräyttää moottoria vain kahdeskymmenesosan kierroksesta, joten 25 pulssia sekunnissa saa sen pyörähtämään 1,25 kierrosta sekunnissa eli 75 kierrosta minuutissa. Muuttamalla digitaalisen signaalin pulssinopeutta olet puolittanut analogisen moottorin nopeuden.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Miten pitäisit moottorin pyörimisen tasaisena, erityisesti alhaisilla nopeuksilla? Käyttäisitkö pientä määrää pitkiä pulsseja ja pitkiä taukoja vai paljon hyvin lyhyitä pulsseja ja hyvin lyhyitä taukoja?
+✅ Miten pitäisit moottorin pyörimisen tasaisena etenkin alhaisilla nopeuksilla? Käyttäisitkö pientä määrää pitkiä pulsseja ja pitkiä taukoja vai paljon hyvin lyhyitä pulsseja ja hyvin lyhyitä taukoja?
 
-> 💁 Jotkut anturit käyttävät myös PWM:ää muuntaakseen analogiset signaalit digitaalisiksi.
+> 💁 Jotkin anturit käyttävät myös PWM:ää analogisten signaalien muuntamiseen digitaalisiksi signaaleiksi.
 
-> 🎓 Voit lukea lisää pulssinleveysmodulaatiosta [Wikipedia-sivulta pulssinleveysmodulaatio](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Voit lukea lisää pulssinleveysmodulaatiosta [Wikipedian pulssinleveysmodulaatiosivulta](https://wikipedia.org/wiki/Pulse-width_modulation).
 
 ### Digitaaliset toimilaitteet
 
-Digitaaliset toimilaitteet, kuten digitaaliset anturit, ovat joko kahdessa tilassa, joita ohjataan korkealla tai matalalla jännitteellä, tai niissä on sisäänrakennettu DAC, joka voi muuntaa digitaalisen signaalin analogiseksi.
+Digitaalisissa toimilaitteissa on digitaalisten antureiden tapaan joko kaksi tilaa, joita ohjataan korkealla tai matalalla jännitteellä, tai niissä on sisäänrakennettu DAC, joka voi muuntaa digitaalisen signaalin analogiseksi.
 
-Yksi yksinkertainen digitaalinen toimilaite on LED. Kun laite lähettää digitaalisen signaalin 1, lähetetään korkea jännite, joka sytyttää LEDin. Kun lähetetään digitaalinen signaali 0, jännite laskee 0V:iin ja LED sammuu.
+Yksi yksinkertainen digitaalinen toimilaite on LED. Kun laite lähettää digitaalisen signaalin 1, lähetetään korkea jännite, joka sytyttää LEDin. Kun lähetetään digitaalinen signaali 0, jännite laskee 0 volttiin ja LED sammuu.
 
-![LED on pois päältä 0 voltilla ja päällä 5V:lla](../../../../../translated_images/fi/led.ec6d94f66676a174.webp)
+![LED ei pala 0 voltin jännitteellä, mutta palaa 5 V:n jännitteellä](../../../../../translated_images/fi/led.ec6d94f66676a174.webp)
 
-✅ Mitä muita yksinkertaisia kaksitilaisia toimilaitteita keksit? Yksi esimerkki on solenoidi, joka on sähkömagneetti, jota voidaan aktivoida tekemään asioita, kuten siirtämään oven salpaa lukitsemalla/avaamalla oven.
+✅ Mitä muita yksinkertaisia, kaksitilaisia toimilaitteita tulee mieleesi? Yksi esimerkki on solenoidi eli sähkömagneetti, joka voidaan aktivoida tekemään esimerkiksi liikuttamaan oven salpaa oven lukitsemiseksi/tai lukituksen avaamiseksi.
 
-Kehittyneemmät digitaaliset toimilaitteet, kuten näytöt, vaativat digitaalisen datan lähettämistä tietyissä formaateissa. Niissä on yleensä mukana kirjastoja, jotka helpottavat oikean datan lähettämistä niiden ohjaamiseksi.
+Kehittyneemmät digitaaliset toimilaitteet, kuten näytöt, edellyttävät, että digitaaliset tiedot lähetetään tietyissä muodoissa. Niiden mukana toimitetaan yleensä kirjastoja, jotka helpottavat oikean tiedon lähettämistä niiden ohjaamiseksi.
 
 ---
 
 ## 🚀 Haaste
 
-Viimeisten kahden oppitunnin haasteena oli listata niin monta IoT-laitetta kuin mahdollista, jotka ovat kotonasi, koulussasi tai työpaikallasi, ja päättää, onko ne rakennettu mikro-ohjaimien vai yksikorttitietokoneiden ympärille, vai jopa näiden yhdistelmään.
+Kahden edellisen oppitunnin haasteena oli luetella mahdollisimman monta kotona, koulussa tai työpaikalla olevaa IoT-laitetta ja päätellä, perustuvatko ne mikrokontrollereihin, yksilevytietokoneisiin vai kenties molempien yhdistelmään.
 
-Jokaisen listaamasi laitteen kohdalla, mihin antureihin ja toimilaitteisiin ne ovat kytketty? Mikä on kunkin anturin ja toimilaitteen tarkoitus näissä laitteissa?
+Mihin antureihin ja toimilaitteisiin kukin luettelemasi laite on kytketty? Mikä on kuhunkin laitteeseen kytketyn anturin ja toimilaitteen tarkoitus?
 
-## Oppitunnin jälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Oppitunnin jälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue sähköstä ja virtapiireistä [ThingLearn-sivustolla](http://thinglearn.jenlooper.com/curriculum/).  
-* Lue eri tyyppisistä lämpötila-antureista [Seeed Studiosin lämpötila-antureiden oppaassa](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)  
-* Lue LED-valoista [Wikipedia LED-sivulla](https://wikipedia.org/wiki/Light-emitting_diode)  
+* Lue sähköstä ja virtapiireistä [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Lue erityyppisistä lämpötila-antureista [Seeed Studiosin lämpötila-antureiden oppaasta](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Lue LEDeistä [Wikipedian LED-sivulta](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Tehtävä
 
@@ -217,5 +218,7 @@ Jokaisen listaamasi laitteen kohdalla, mihin antureihin ja toimilaitteisiin ne o
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

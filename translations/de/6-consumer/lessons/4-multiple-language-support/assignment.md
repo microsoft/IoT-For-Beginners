@@ -1,20 +1,24 @@
-# Erstelle einen universellen Übersetzer
+# Einen universellen Übersetzer bauen
 
-## Anweisungen
+## Anleitung
 
-Ein universeller Übersetzer ist ein Gerät, das zwischen mehreren Sprachen übersetzen kann, sodass Menschen, die unterschiedliche Sprachen sprechen, miteinander kommunizieren können. Nutze das, was du in den letzten Lektionen gelernt hast, um einen universellen Übersetzer mit 2 IoT-Geräten zu erstellen.
+Ein universeller Übersetzer ist ein Gerät, das zwischen mehreren Sprachen übersetzen kann und so Menschen, die unterschiedliche Sprachen sprechen, die Kommunikation ermöglicht. Nutze das, was du in den letzten Lektionen gelernt hast, um mit 2 IoT-Geräten einen universellen Übersetzer zu bauen.
 
-> Wenn du keine 2 Geräte hast, folge den Schritten in den letzten Lektionen, um ein virtuelles IoT-Gerät als eines der IoT-Geräte einzurichten.
+> Wenn du keine 2 Geräte hast, befolge die Schritte aus den vorherigen Lektionen, um ein virtuelles IoT-Gerät als eines der IoT-Geräte einzurichten.
 
-Du solltest ein Gerät für eine Sprache und das andere für eine andere Sprache konfigurieren. Jedes Gerät sollte Spracheingaben akzeptieren, diese in Text umwandeln, den Text über IoT Hub und eine Functions-App an das andere Gerät senden, ihn übersetzen und die übersetzte Sprache abspielen.
+Konfiguriere ein Gerät für eine Sprache und das andere für eine weitere. Jedes Gerät sollte Sprache entgegennehmen, in Text umwandeln und über IoT Hub und eine Functions-App an das andere Gerät senden. Dort wird der Text übersetzt und die übersetzte Sprache ausgegeben.
 
-> 💁 Tipp: Wenn du die Sprache von einem Gerät zum anderen sendest, sende auch die Sprache mit, in der sie vorliegt, um die Übersetzung zu erleichtern. Du könntest sogar jedes Gerät zuerst über IoT Hub und eine Functions-App registrieren lassen, wobei die unterstützte Sprache in Azure Storage gespeichert wird. Anschließend könntest du eine Functions-App verwenden, um die Übersetzungen durchzuführen und den übersetzten Text an das IoT-Gerät zu senden.
+> 💁 Tipp: Wenn du Sprache von einem Gerät an ein anderes sendest, übermittle auch die Sprache, in der sie gesprochen wird. So lässt sie sich leichter übersetzen. Du könntest sogar jedes Gerät zuerst über IoT Hub und eine Functions-App registrieren lassen und dabei die unterstützte Sprache übermitteln, damit sie in Azure Storage gespeichert wird. Anschließend könntest du eine Functions-App für die Übersetzungen verwenden und den übersetzten Text an das IoT-Gerät senden.
 
 ## Bewertungskriterien
 
-| Kriterium | Vorbildlich | Ausreichend | Verbesserungswürdig |
-| --------- | ----------- | ----------- | -------------------- |
-| Universellen Übersetzer erstellen | Hat es geschafft, einen universellen Übersetzer zu bauen, der Sprache, die von einem Gerät erkannt wird, in Sprache auf einem anderen Gerät in einer anderen Sprache umwandelt | Hat es geschafft, einige Komponenten zum Laufen zu bringen, wie z. B. die Spracherfassung oder die Übersetzung, konnte aber keine vollständige End-to-End-Lösung erstellen | War nicht in der Lage, funktionierende Teile eines universellen Übersetzers zu erstellen |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Einen universellen Übersetzer erstellen | Konnte einen universellen Übersetzer bauen, der von einem Gerät erkannte Sprache in eine andere Sprache übersetzt und über ein anderes Gerät ausgibt | Konnte einige Komponenten zum Funktionieren bringen, etwa die Spracherfassung oder die Übersetzung, aber keine vollständige Lösung erstellen | Konnte keine funktionierenden Bestandteile eines universellen Übersetzers erstellen |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

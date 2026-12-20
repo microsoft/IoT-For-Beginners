@@ -1,26 +1,26 @@
-# Hangrögzítés - Wio Terminal
+# Hangrögzítés – Wio Terminal
 
-Ebben a leckében kódot fogsz írni, hogy hangot rögzíts a Wio Terminal eszközön. A hangrögzítést a Wio Terminal tetején található egyik gomb fogja vezérelni.
+A lecke ezen részében kódot írsz a Wio Terminalon történő hangrögzítéshez. A hangrögzítést a Wio Terminal tetején található egyik gomb vezérli.
 
-## Programozd az eszközt hangrögzítésre
+## Az eszköz programozása hangrögzítésre
 
-A mikrofonról hangot C++ kóddal lehet rögzíteni. A Wio Terminal csak 192KB RAM-mal rendelkezik, ami nem elég több mint néhány másodpercnyi hang rögzítésére. Viszont van 4MB flash memóriája, amelyet használhatsz a rögzített hang tárolására.
+C++ kóddal hangot rögzíthetsz a mikrofonról. A Wio Terminal mindössze 192 KB RAM-mal rendelkezik, ami nem elegendő néhány másodpercnél hosszabb hang rögzítésére. Emellett 4 MB flashmemóriája van, így azt is használhatod: a rögzített hangot a flashmemóriába mentheted.
 
-A beépített mikrofon analóg jelet rögzít, amelyet digitális jellé alakít át, amit a Wio Terminal használni tud. Hangrögzítéskor az adatokat megfelelő időben kell rögzíteni - például 16KHz-es hang rögzítéséhez pontosan 16,000-szer másodpercenként kell mintát venni, egyenlő időközönként. Ahelyett, hogy a kódod végezné ezt, használhatod a közvetlen memória-hozzáférés vezérlőt (DMAC). Ez egy olyan áramkör, amely jelet tud rögzíteni és memóriába írni anélkül, hogy megszakítaná a processzoron futó kódot.
+A beépített mikrofon analóg jelet rögzít, amelyet a Wio Terminal által használható digitális jellé alakít át. Hang rögzítésekor az adatokat a megfelelő időzítéssel kell rögzíteni – például 16 kHz-es hang rögzítéséhez másodpercenként pontosan 16 000 mintát kell venni, az egyes minták között egyenlő időközökkel. Ahelyett, hogy ezt a kódoddal végeznéd, használhatod a közvetlen memória-hozzáférési vezérlőt (DMAC). Ez egy olyan áramkör, amely képes valahonnan jelet rögzíteni, majd a memóriába írni anélkül, hogy megszakítaná a processzoron futó kódot.
 
-✅ Olvass többet a DMA-ról a [közvetlen memória-hozzáférés Wikipedia oldalán](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Olvass többet a DMA-ról a [közvetlen memória-hozzáférés Wikipédia-oldalán](https://wikipedia.org/wiki/Direct_memory_access).
 
-![A mikrofonból érkező hang az ADC-n keresztül a DMAC-hoz jut. Ez egy pufferbe ír. Amikor ez a puffer megtelik, feldolgozásra kerül, és a DMAC egy második pufferbe ír](../../../../../translated_images/hu/dmac-adc-buffers.4509aee49145c90b.webp)
+![A mikrofonból érkező hang egy ADC-n keresztül jut a DMAC-hoz, amely egy pufferbe írja. Amikor ez a puffer megtelik, feldolgozásra kerül, a DMAC pedig a második pufferbe kezd írni](../../../../../translated_images/hu/dmac-adc-buffers.4509aee49145c90b.webp)
 
-A DMAC képes hangot rögzíteni az ADC-től fix időközönként, például 16,000-szer másodpercenként 16KHz-es hang esetén. A rögzített adatokat egy előre lefoglalt memória pufferbe írja, és amikor ez megtelik, elérhetővé teszi a kódod számára feldolgozásra. A memória használata késleltetheti a hangrögzítést, de több puffert is beállíthatsz. A DMAC az 1-es pufferbe ír, majd amikor ez megtelik, értesíti a kódodat, hogy dolgozza fel az 1-es puffert, miközben a DMAC a 2-es pufferbe ír. Amikor a 2-es puffer megtelik, értesíti a kódodat, és visszatér az 1-es pufferbe íráshoz. Így, amíg minden puffert gyorsabban dolgozol fel, mint amennyi idő alatt megtelik, nem veszítesz adatot.
+A DMAC rögzíthet hangot az ADC-ről rögzített időközönként – például 16 kHz-es hang esetén másodpercenként 16 000-szer. A rögzített adatokat egy előre lefoglalt memóriapufferbe írhatja, és amikor az megtelik, feldolgozásra elérhetővé teheti a kódod számára. A memória használata késleltetheti a hangrögzítést, de több puffert is beállíthatsz. A DMAC az 1. pufferbe ír, majd amikor az megtelik, értesíti a kódodat, hogy dolgozza fel az 1. puffert, miközben a DMAC a 2. pufferbe ír. Amikor a 2. puffer megtelik, értesíti a kódodat, majd visszatér az 1. puffer írásához. Így amíg az egyes puffereket rövidebb idő alatt dolgozod fel, mint amennyi a megtelésükhöz kell, nem veszítesz adatot.
 
-Miután minden puffer rögzítésre került, az flash memóriába írható. A flash memóriát meghatározott címekkel kell írni, megadva, hogy hova és mekkora méretben írjon, hasonlóan egy bájt tömb frissítéséhez a memóriában. A flash memóriának van granularitása, ami azt jelenti, hogy a törlési és írási műveletek nemcsak fix méretűek, hanem igazodniuk kell ehhez a mérethez. Például, ha a granularitás 4096 bájt, és törlést kérsz a 4200-as címen, akkor törölheti az összes adatot a 4096-tól 8192-ig terjedő címek között. Ez azt jelenti, hogy amikor a hangadatokat flash memóriába írod, megfelelő méretű darabokban kell írni.
+Miután egy puffer megtelt, az adatokat a flashmemóriába lehet írni. A flashmemóriába előre meghatározott címek használatával kell írni, megadva, hogy hová és mekkora mennyiséget írjon, hasonlóan egy memóriában tárolt bájttömb frissítéséhez. A flashmemória szemcsézettséggel rendelkezik, vagyis a törlési és írási műveleteknek nemcsak rögzített méretűnek kell lenniük, hanem ehhez a mérethez igazodó címről is kell indulniuk. Például ha a szemcseméret 4096 bájt, és a 4200-as címen kérsz törlést, akkor a 4096 és 8192 közötti összes adat törlődhet. Ez azt jelenti, hogy a hangadatokat a megfelelő méretű darabokban kell a flashmemóriába írni.
 
-### Feladat - flash memória konfigurálása
+### Feladat – a flashmemória konfigurálása
 
-1. Hozz létre egy új Wio Terminal projektet a PlatformIO használatával. Nevezd el ezt a projektet `smart-timer`-nek. Adj hozzá kódot a `setup` függvényben a soros port konfigurálásához.
+1. Hozz létre egy teljesen új Wio Terminal-projektet a PlatformIO használatával. Nevezd el a projektet `smart-timer`. Adj hozzá kódot a `setup` függvényhez a soros port konfigurálására.
 
-1. Add hozzá a következő könyvtárfüggőségeket a `platformio.ini` fájlhoz, hogy hozzáférj a flash memóriához:
+1. Add hozzá a következő könyvtárfüggőségeket a `platformio.ini` fájlhoz, hogy hozzáférj a flashmemóriához:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő include direktívát a flash memória könyvtárhoz a fájl tetején:
+1. Nyisd meg a `main.cpp` fájlt, és add hozzá a következő include direktívát a fájl elejéhez a flashmemória-könyvtár használatához:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 Az SFUD a Serial Flash Universal Driver rövidítése, amely egy könyvtár, amely minden flash memória chiphez használható.
+    > 🎓 Az SFUD a Serial Flash Universal Driver rövidítése; egy olyan könyvtár, amelyet úgy terveztek, hogy minden flashmemória-chippel működjön
 
-1. A `setup` függvényben add hozzá a következő kódot a flash tároló könyvtár beállításához:
+1. A `setup` függvényben add hozzá a következő kódot a flashmemória-tároló könyvtár beállításához:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Ez addig ismétlődik, amíg az SFUD könyvtár inicializálódik, majd bekapcsolja a gyors olvasást. A beépített flash memória Queued Serial Peripheral Interface (QSPI) segítségével érhető el, amely egy olyan SPI vezérlő, amely minimális processzorhasználattal folyamatos hozzáférést biztosít egy soron keresztül. Ez gyorsabbá teszi a flash memóriába való olvasást és írást.
+    Ez addig ismétlődik, amíg az SFUD-könyvtár inicializálása be nem fejeződik, majd bekapcsolja a gyors olvasást. A beépített flashmemória egy Queued Serial Peripheral Interface-en keresztül érhető el (QSPI)– ez az SPI-vezérlő egy olyan típusa, amely sor használatával, minimális processzorterhelés mellett teszi lehetővé a folyamatos hozzáférést. Ez gyorsabbá teszi a flashmemória olvasását és írását.
 
-1. Hozz létre egy új fájlt a `src` mappában `flash_writer.h` néven.
+1. Hozz létre egy új fájlt a `src` mappában, ennek a neve legyen `flash_writer.h`.
 
-1. Add hozzá a következőket a fájl tetejéhez:
+1. Add hozzá a következőt a fájl elejéhez:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     #include <sfud.h>
     ```
 
-    Ez néhány szükséges fejlécfájlt tartalmaz, beleértve az SFUD könyvtár fejlécfájlját a flash memóriával való interakcióhoz.
+    Ez beemel néhány szükséges fejlécfájlt, köztük az SFUD-könyvtár fejlécfájlját is, amellyel a flashmemóriával lehet kommunikálni
 
-1. Definiálj egy osztályt ebben az új fejlécfájlban `FlashWriter` néven:
+1. Definiálj egy osztályt ebben az új fejlécfájlban, ennek neve legyen `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     };
     ```
 
-1. A `private` szekcióban add hozzá a következő kódot:
+1. A `private` szakaszba add hozzá a következő kódot:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     const sfud_flash *_flash;
     ```
 
-    Ez néhány mezőt definiál a pufferhez, amelyet az adatok flash memóriába írása előtt használnak. Van egy bájt tömb, `_sfudBuffer`, amelybe adatokat írnak, és amikor ez megtelik, az adatokat flash memóriába írják. Az `_sfudBufferPos` mező tárolja az aktuális helyet, ahová írni kell ebben a pufferben, az `_sfudBufferWritePos` pedig azt a helyet tárolja, ahová flash memóriába kell írni. `_flash` egy mutató a flash memóriára, amelybe írni kell - néhány mikrokontroller több flash memória chipet is tartalmaz.
+    Ez néhány mezőt határoz meg a flashmemóriába írás előtti adattárolásra használt pufferhez. A bájttömb `_sfudBuffer`az adatok írására szolgál; amikor megtelik, az adatok a flashmemóriába kerülnek. A `_sfudBufferPos` mező a pufferen belüli aktuális írási helyet tárolja, a `_sfudBufferWritePos` pedig a flashmemórián belüli írási helyet tárolja. `_flash` a flashmemóriára mutató pointer, mivel egyes mikrokontrollerek több flashmemória-chippel rendelkeznek.
 
-1. Add hozzá a következő metódust a `public` szekcióhoz az osztály inicializálásához:
+1. Add hozzá a következő metódust a `public` szakaszhoz az osztály inicializálásához:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Ez konfigurálja a Wio Terminal flash memóriáját írásra, és beállítja a puffereket a flash memória granularitása alapján. Ez egy `init` metódusban van, nem pedig egy konstruktorban, mivel ezt a flash memória beállítása után kell meghívni a `setup` függvényben.
+    Ez konfigurálja a Wio Terminal flashmemóriáját az íráshoz, és beállítja a puffereket a flashmemória szemcsemérete alapján. Ez egy `init` metódus, nem pedig konstruktor, mivel csak azután szabad meghívni, hogy a flashmemóriát beállítottad a `setup` függvényben.
 
-1. Add hozzá a következő kódot a `public` szekcióhoz:
+1. Add hozzá a következő kódot a `public` szakaszhoz:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Ez a kód metódusokat definiál a bájtok flash tárolórendszerbe való írására. Ez úgy működik, hogy egy memóriapufferbe ír, amely megfelelő méretű a flash memóriához, és amikor ez megtelik, ezt írja a flash memóriába, törölve az adott helyen lévő meglévő adatokat. Van egy `flushSfudBuffer` is, amely egy nem teljes puffert ír, mivel a rögzített adatok nem lesznek pontosan a granularitás többszörösei, így az adatok végső része is írásra kerül.
+    Ez a kód olyan metódusokat definiál, amelyekkel bájtokat lehet írni a flashmemória-tárolóba. A flashmemória méretének megfelelő memóriapufferbe ír, majd amikor az megtelik, annak tartalmát a flashmemóriába írja, az adott helyen lévő korábbi adatokat pedig törli. Van egy `flushSfudBuffer` metódus is, amellyel a nem teljes puffert lehet kiírni, mivel a rögzített adatok mérete nem lesz a szemcseméret pontos többszöröse, így az adatok utolsó részét is ki kell írni.
 
-    > 💁 Az adatok végső része további nem kívánt adatokat fog írni, de ez nem probléma, mivel csak a szükséges adatokat fogják olvasni.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Feladat - hangrögzítés beállítása
+### Feladat – a hangrögzítés beállítása
 
-1. Hozz létre egy új fájlt a `src` mappában `config.h` néven.
+1. Hozz létre egy új fájlt a `src` mappában, ennek a neve legyen `config.h`.
 
-1. Add hozzá a következőket a fájl tetejéhez:
+1. Add hozzá a következőt a fájl elejéhez:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     #define ADC_BUF_LEN 1600
     ```
 
-    Ez a kód néhány konstansot állít be a hangrögzítéshez.
+    Ez a kód néhány állandót állít be a hangrögzítéshez.
 
-    | Konstans              | Érték  | Leírás |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | A hang mintavételi sebessége. 16,000 az 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | A rögzítendő hang hossza. Ez 4 másodpercre van állítva. Ha hosszabb hangot szeretnél rögzíteni, növeld ezt az értéket. |
-    | SAMPLES               | 64000  | Az összes rögzítendő hangminta száma. A mintavételi sebesség * másodpercek száma |
-    | BUFFER_SIZE           | 128044 | A hangpuffer mérete a rögzítéshez. A hang WAV fájlként lesz rögzítve, amely 44 bájt fejlécet, majd 128,000 bájt hangadatot tartalmaz (minden minta 2 bájt) |
-    | ADC_BUF_LEN           | 1600   | A pufferek mérete, amelyeket a DMAC használ a hang rögzítéséhez |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Ha úgy találod, hogy 4 másodperc túl rövid egy időzítő kéréséhez, növelheted a `SAMPLE_LENGTH_SECONDS` értéket, és az összes többi érték újraszámolódik.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Hozz létre egy új fájlt a `src` mappában `mic.h` néven.
+1. Hozz létre egy új fájlt a `src` mappában, ennek a neve legyen `mic.h`.
 
-1. Add hozzá a következőket a fájl tetejéhez:
+1. Add hozzá a következőt a fájl elejéhez:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     #include "flash_writer.h"
     ```
 
-    Ez néhány szükséges fejlécfájlt tartalmaz, beleértve a `config.h` és `FlashWriter` fejlécfájlokat.
+    Ez beemel néhány szükséges fejlécfájlt, köztük a `config.h` és a `FlashWriter` fejlécfájlokat.
 
-1. Add hozzá a következőket, hogy definiálj egy `Mic` osztályt, amely képes a mikrofonról rögzíteni:
+1. Add hozzá a következő kódot egy olyan `Mic` osztály definiálásához, amely képes a mikrofonról rögzíteni:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     Mic mic;
     ```
 
-    Ez az osztály jelenleg csak néhány mezőt tartalmaz, amelyek nyomon követik, hogy elkezdődött-e a rögzítés, és hogy a rögzítés készen áll-e a használatra. Amikor a DMAC be van állítva, folyamatosan ír memóriapufferekbe, így az `_isRecording` jelző határozza meg, hogy ezeket feldolgozni kell-e vagy sem. Az `_isRecordingReady` jelző akkor lesz beállítva, amikor a szükséges 4 másodpercnyi hang rögzítésre került. A `_writer` mező a hangadatok flash memóriába való mentésére szolgál.
+    Ez az osztály jelenleg csak néhány mezőt tartalmaz annak nyomon követésére, hogy elkezdődött-e a felvétel, illetve hogy egy felvétel készen áll-e a használatra. A DMAC beállítása után folyamatosan memóriapufferekbe ír, ezért a `_isRecording` jelző határozza meg, hogy ezeket fel kell-e dolgozni vagy figyelmen kívül kell-e hagyni. A `_isRecordingReady` jelző akkor kap értéket, amikor rögzült a szükséges 4 másodpercnyi hang. A `_writer` mező a hangadatok flashmemóriába mentésére szolgál.
 
-    Ezután egy globális változó kerül deklarálásra a `Mic` osztály egy példányához.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Add hozzá a következő kódot a `Mic` osztály `private` szekciójához:
+1. Add hozzá a következő kódot a `private` szakaszába, a `Mic` osztályon belül:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Ez a kód definiál egy `configureDmaAdc` metódust, amely konfigurálja a DMAC-t, csatlakoztatva az ADC-hez, és beállítva, hogy két különböző váltakozó puffert töltsön ki, `_adc_buf_0` és `_adc_buf_1`.
+    Ez a kód egy `configureDmaAdc` metódust definiál, amely konfigurálja a DMAC-ot, összekapcsolja az ADC-vel, és beállítja, hogy két váltakozó puffert töltsön fel: `_adc_buf_0` és `_adc_buf_0`.
 
-    > 💁 Az egyik hátránya a mikrokontroller fejlesztésnek a hardverrel való interakcióhoz szükséges kód összetettsége, mivel a kódod nagyon alacsony szinten fut, közvetlenül a hardverrel interakcióban. Ez a kód bonyolultabb, mint amit egy egykártyás számítógéphez vagy asztali számítógéphez írnál, mivel nincs operációs rendszer, amely segítene. Vannak elérhető könyvtárak, amelyek egyszerűsíthetik ezt, de még mindig sok a bonyolultság.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Ez alatt add hozzá a következő kódot:
+1. Alább add hozzá a következő kódot:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Ez a kód definiálja a WAV fejlécet egy 44 bájtos memóriát foglaló struktúraként. Részleteket ír bele a hangfájl sebességéről, méretéről és csatornáinak számáról. Ez a fejléc ezután flash memóriába kerül.
+    Ez a kód egy 44 bájtnyi memóriát elfoglaló struktúraként definiálja a WAV-fejlécet. A struktúra a hangfájl mintavételezési frekvenciájával, méretével és csatornáinak számával kapcsolatos adatokat tárol. Ez a fejléc ezután a flashmemóriába kerül
 
-1. Ez alatt a kód alatt add hozzá a következőket, hogy deklarálj egy metódust, amelyet akkor hívnak meg, amikor a hangpufferek készen állnak a feldolgozásra:
+1. A kód alá add hozzá a következő részt egy olyan metódus deklarálásához, amelyet akkor kell meghívni, amikor a hangpufferek feldolgozásra készek:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    A hangpufferek 16 bites egész számok tömbjei, amelyek az ADC-től származó hangot tartalmazzák. Az ADC 12 bites előjel nélküli értékeket (0-1023) ad vissza, így ezeket 16 bites előjeles értékekké kell konvertálni, majd 2 bájttá alakítani, hogy nyers bináris adatként tárolhatók legyenek.
+    A hangpufferek 16 bites egész számok tömbjei, amelyek az ADC-ről származó hangot tartalmazzák. Az ADC 12 bites előjel nélküli értékeket ad vissza (0-1023), ezért ezeket 16 bites előjeles értékekké, majd 2 bájtos nyers bináris adatokká kell alakítani a tároláshoz.
 
-    Ezeket a bájtokat a flash memória puffereibe írják. Az írás a 44-es indexnél kezdődik - ez az eltolás a WAV fájl fejlécének 44 bájtjától. Miután az összes szükséges bájt rögzítésre került a kívánt hanghosszhoz, a fennmaradó adatokat flash memóriába írják.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. A `Mic` osztály `public` szekciójában add hozzá a következő kódot:
+1. A `public` szakaszában, a `Mic` osztályon belül add hozzá a következő kódot:
 
     ```cpp
     void dmaHandler()
@@ -425,7 +425,7 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Ez a kódot a DMAC hívja meg, hogy értesítse a kódodat a pufferek feldolgozásáról. Ellenőrzi, hogy van-e adat feldolgozásra, és meghívja az `audioCallback` metódust a megfelelő pufferrel.
+    A DMAC ezt a kódot hívja meg, hogy jelezze a kódodnak a pufferek feldolgozását. Ellenőrzi, hogy van-e feldolgozandó adat, majd meghívja a `audioCallback` metódust a megfelelő pufferrel.
 
 1. Az osztályon kívül, a `Mic mic;` deklaráció után add hozzá a következő kódot:
 
@@ -436,9 +436,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    A `DMAC_1_Handler`-t a DMAC hívja meg, amikor a pufferek készen állnak a feldolgozásra. Ez a függvény név alapján található meg, így csak léteznie kell, hogy meghívható legyen.
+    A `DMAC_1_Handler` metódust a DMAC hívja meg, amikor a pufferek készen állnak a feldolgozásra. Ezt a függvényt név alapján keresi, így csak léteznie kell ahhoz, hogy meghívhassa.
 
-1. Add hozzá a következő két metódust a `Mic` osztály `public` szekciójához:
+1. Add hozzá a következő két metódust a `public` szakaszához, a `Mic` osztályon belül:
 
     ```cpp
     void init()
@@ -462,9 +462,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Az `init` metódus tartalmazza a `Mic` osztály inicializálásához szükséges kódot. Ez a metódus beállítja a Mic pin megfelelő feszültségét, beállítja a flash memória írót, megírja a WAV fájl fejlécét, és konfigurálja a DMAC-t. A `reset` metódus visszaállítja a flash memóriát, és újraírja a fejlécet, miután a hang rögzítésre került és felhasználásra került.
+    A `init` metódus az `Mic` osztály inicializálásához szükséges kódot tartalmazza. Ez a metódus beállítja a Mic érintkező megfelelő feszültségét, beállítja a flashmemória-írót, kiírja a WAV-fájl fejlécét, és konfigurálja a DMAC-ot. A `reset` metódus alaphelyzetbe állítja a flashmemóriát, és újra kiírja a fejlécet a hang rögzítése és felhasználása után.
 
-### Feladat - hang rögzítése
+### Feladat – hang rögzítése
 
 1. A `main.cpp` fájlban adj hozzá egy include direktívát a `mic.h` fejlécfájlhoz:
 
@@ -472,13 +472,13 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     #include "mic.h"
     ```
 
-1. A `setup` függvényben inicializáld a C gombot. A hangrögzítés akkor kezdődik, amikor ezt a gombot megnyomják, és 4 másodpercig folytatódik:
+1. A `setup` függvényben inicializáld a C gombot. A hangrögzítés a gomb megnyomásakor indul el, és 4 másodpercig tart:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Ez alatt inicializáld a mikrofont, majd írd ki a konzolra, hogy a hang rögzítésre kész:
+1. Ez alá inicializáld a mikrofont, majd írd ki a konzolra, hogy készen áll a hang rögzítésére:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     Serial.println("Ready.");
     ```
 
-1. A `loop` függvény fölött definiálj egy függvényt a rögzített hang feldolgozására. Egyelőre ez nem csinál semmit, de később a leckében a beszéd szöveggé alakítására fogja küldeni:
+1. A `loop` függvény fölött definiálj egy függvényt a rögzített hang feldolgozására. Egyelőre nem csinál semmit, de a lecke későbbi részében elküldi a beszédet szöveggé alakításra:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-1. Add hozzá a következőket a `loop` függvényhez:
+1. Add hozzá a következő kódot a `loop` függvényhez:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     }
     ```
 
-    Ez a kód ellenőrzi a C gombot, és ha ezt megnyomják, és a rögzítés még nem kezdődött el, akkor a `Mic` osztály `_isRecording` mezője `true` értékre van állítva. Ez azt eredményezi, hogy a `Mic` osztály `audioCallback` metódusa hangot tárol, amíg 4 másodpercnyi hang rögzítésre nem kerül. Miután 4 másodpercnyi hang rögzítésre került, az `_isRecording` mező `false` értékre van állítva, és az `_isRecordingReady` mező `true` értékre van állítva. Ezután ezt ellenőrzi a `loop` függvény, és amikor igaz, meghívja a `processAudio` függvényt, majd visszaállítja a mic osztályt.
+    Ez a kód ellenőrzi a C gombot, és ha megnyomták, de a felvétel még nem kezdődött el, akkor a `_isRecording` mező értékét az `Mic` osztályban igazra állítja. Ennek hatására az `audioCallback` metódus az `Mic` osztályban addig tárolja a hangot, amíg össze nem gyűlik 4 másodpercnyi felvétel. Ha ez megtörtént, a `_isRecording` mező értéke hamisra, a `_isRecordingReady` mező értéke pedig igazra változik. Ezt a `loop` függvény ellenőrzi, és ha az érték igaz, meghívja a `processAudio` függvényt, majd alaphelyzetbe állítja a mikrofonosztályt.
 
-1. Építsd meg ezt a kódot, töltsd fel a Wio Terminal eszközre, és teszteld a soros monitoron keresztül. Nyomd meg a C gombot (a bal oldalon található, legközelebb a bekapcsoló kapcsolóhoz), és beszélj. 4 másodpercnyi hang rögzítésre kerül.
+1. Fordítsd le ezt a kódot, töltsd fel a Wio Terminalra, majd teszteld a soros monitoron keresztül. Nyomd meg a C gombot (a bal oldalit, amelyik a legközelebb van a főkapcsolóhoz), és beszélj. 4 másodpercnyi hang kerül rögzítésre.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Miután minden puffer rögzítésre került, az flash memóriába írható. A fl
     Starting recording...
     Finished recording
     ```
-💁 Ezt a kódot megtalálhatod a [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mappában.
-😀 Az audiofelvételi programod sikeres volt!
+
+> 💁 Ezt a kódot a [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mappában találod.
+
+😀 Sikeres volt a hangfelvevő programod!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

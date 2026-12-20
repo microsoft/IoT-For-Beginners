@@ -1,26 +1,26 @@
-# Räkna lager från din IoT-enhet - Wio Terminal
+# Räkna lager från din IoT-enhet – Wio Terminal
 
-En kombination av förutsägelser och deras begränsningsramar kan användas för att räkna lager i en bild.
+En kombination av förutsägelserna och deras begränsningsrutor kan användas för att räkna lager i en bild.
 
 ## Räkna lager
 
-![4 burkar tomatpuré med begränsningsramar runt varje burk](../../../../../translated_images/sv/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 burkar tomatpuré med begränsningsrutor runt varje burk](../../../../../translated_images/sv/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlappning var mycket större, kan begränsningsramarna indikera samma objekt. För att räkna objekten korrekt behöver du ignorera ramar med en betydande överlappning.
+I bilden ovan överlappar begränsningsrutorna en aning. Om överlappningen vore mycket större skulle begränsningsrutorna kunna ange samma objekt. För att räkna objekten korrekt måste du ignorera rutor med betydande överlappning.
 
-### Uppgift - räkna lager och ignorera överlappning
+### Uppgift – räkna lager utan att ta hänsyn till överlappning
 
-1. Öppna ditt `stock-counter`-projekt om det inte redan är öppet.
+1. Öppna ditt `stock-counter` projekt om det inte redan är öppet.
 
-1. Ovanför funktionen `processPredictions`, lägg till följande kod:
+1. Ovanför `processPredictions` funktionen lägger du till följande kod:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Detta definierar den procentuella överlappning som är tillåten innan begränsningsramarna anses vara samma objekt. 0.20 definierar en 20% överlappning.
+    Detta definierar den tillåtna procentuella överlappningen innan begränsningsrutorna betraktas som samma objekt. 0.20 anger en överlappning på 20 %.
 
-1. Nedanför detta, och ovanför funktionen `processPredictions`, lägg till följande kod för att beräkna överlappningen mellan två rektanglar:
+1. Nedanför detta och ovanför `processPredictions` funktionen lägger du till följande kod för att beräkna överlappningen mellan två rektanglar:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     }
     ```
 
-    Denna kod definierar en `Point`-struktur för att lagra punkter på bilden och en `Rect`-struktur för att definiera en rektangel med hjälp av en övre vänster och nedre höger koordinat. Den definierar sedan en `area`-funktion som beräknar arean av en rektangel från en övre vänster och nedre höger koordinat.
+    Den här koden definierar en `Point` struktur för att lagra punkter i bilden och en `Rect` struktur för att definiera en rektangel med hjälp av en övre vänsterkoordinat och en nedre högerkoordinat. Därefter definierar den en `area` funktion som beräknar arean av en rektangel utifrån en övre vänsterkoordinat och en nedre högerkoordinat.
 
-    Därefter definierar den en `overlappingArea`-funktion som beräknar överlappningsarean mellan två rektanglar. Om de inte överlappar returnerar den 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Nedanför funktionen `overlappingArea`, deklarera en funktion för att konvertera en begränsningsram till en `Rect`:
+1. Under `overlappingArea` funktionen deklarerar du en funktion för att konvertera en begränsningsruta till en `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     }
     ```
 
-    Denna funktion tar en förutsägelse från objektidentifieraren, extraherar begränsningsramen och använder värdena från begränsningsramen för att definiera en rektangel. Den högra sidan beräknas från vänster plus bredden. Den nedre sidan beräknas som toppen plus höjden.
+    Den tar en förutsägelse från objektdetektorn, extraherar begränsningsrutan och använder värdena i begränsningsrutan för att definiera en rektangel. Den högra sidan beräknas som vänster plus bredd. Nederkanten beräknas som toppen plus höjden.
 
-1. Förutsägelserna behöver jämföras med varandra, och om två förutsägelser har en överlappning som överstiger tröskelvärdet, måste en av dem tas bort. Överlappningströskeln är en procentandel, så den måste multipliceras med storleken på den minsta begränsningsramen för att kontrollera att överlappningen överstiger den angivna procentandelen av begränsningsramen, inte den angivna procentandelen av hela bilden. Börja med att ta bort innehållet i funktionen `processPredictions`.
+1. Förutsägelserna måste jämföras med varandra, och om två förutsägelser överlappar mer än tröskelvärdet måste en av dem tas bort. Överlappningströskeln är en procentandel, så den måste multipliceras med den minsta begränsningsrutans storlek för att kontrollera att överlappningen överstiger den angivna procentandelen av begränsningsrutan, inte den angivna procentandelen av hela bilden. Börja med att ta bort innehållet i `processPredictions` funktionen.
 
-1. Lägg till följande i den tomma funktionen `processPredictions`:
+1. Lägg till följande i den tomma `processPredictions` funktionen:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     }
     ```
 
-    Denna kod deklarerar en vektor för att lagra förutsägelser som inte överlappar. Den loopar sedan igenom alla förutsägelser och skapar en `Rect` från begränsningsramen.
+    Den här koden deklarerar en vektor för att lagra förutsägelserna som inte överlappar. Därefter går den igenom alla förutsägelser och skapar en `Rect` utifrån begränsningsrutan.
 
-    Därefter loopar denna kod igenom de återstående förutsägelserna, med start från den som kommer efter den aktuella förutsägelsen. Detta förhindrar att förutsägelser jämförs mer än en gång - när 1 och 2 har jämförts, finns det ingen anledning att jämföra 2 med 1, bara med 3, 4, etc.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    För varje par av förutsägelser beräknas överlappningsarean. Detta jämförs sedan med arean av den minsta begränsningsramen - om överlappningen överstiger tröskelvärdet för procentandelen av den minsta begränsningsramen, markeras förutsägelsen som inte godkänd. Om förutsägelsen klarar kontrollerna efter att alla överlappningar har jämförts, läggs den till i samlingen `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Detta är ett mycket enkelt sätt att ta bort överlappningar, där endast den första i ett överlappande par tas bort. För produktionskod skulle du vilja lägga till mer logik här, såsom att överväga överlappningar mellan flera objekt eller om en begränsningsram är helt innesluten av en annan.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Efter detta, lägg till följande kod för att skicka detaljer om de godkända förutsägelserna till den seriella monitorn:
+1. Lägg därefter till följande kod för att skicka information om godkända förutsägelser till den seriella monitorn:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     }
     ```
 
-    Denna kod loopar igenom de godkända förutsägelserna och skriver ut deras detaljer till den seriella monitorn.
+    Den här koden går igenom de godkända förutsägelserna och skriver ut informationen om dem till den seriella monitorn.
 
-1. Nedanför detta, lägg till kod för att skriva ut antalet räknade objekt till den seriella monitorn:
+1. Nedanför detta lägger du till kod för att skriva ut antalet räknade objekt till den seriella monitorn:
 
     ```cpp
     Serial.print("Counted ");
@@ -148,7 +148,7 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
 
     Detta kan sedan skickas till en IoT-tjänst för att varna om lagernivåerna är låga.
 
-1. Ladda upp och kör din kod. Rikta kameran mot objekt på en hylla och tryck på C-knappen. Prova att justera värdet för `overlap_threshold` för att se förutsägelser ignoreras.
+1. Ladda upp och kör koden. Rikta kameran mot objekt på en hylla och tryck på C-knappen. Prova att justera `overlap_threshold` värdet för att se förutsägelser ignoreras.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     Counted 4 stock items.
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Du hittar den här koden i [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) -mappen.
 
-😀 Ditt lagerräknarprogram blev en framgång!
+😀 Ditt program för lagerräkning lyckades!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som kan uppstå vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

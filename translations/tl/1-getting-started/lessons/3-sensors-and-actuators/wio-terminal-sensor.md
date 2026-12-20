@@ -1,38 +1,38 @@
 # Magdagdag ng sensor - Wio Terminal
 
-Sa bahaging ito ng aralin, gagamitin mo ang light sensor sa iyong Wio Terminal.
+Sa bahaging ito ng aralin, gagamitin mo ang sensor ng liwanag ng iyong Wio Terminal.
 
-## Kagamitan
+## Hardware
 
-Ang sensor para sa araling ito ay isang **light sensor** na gumagamit ng [photodiode](https://wikipedia.org/wiki/Photodiode) upang i-convert ang liwanag sa isang electrical signal. Ito ay isang analog sensor na nagpapadala ng integer value mula 0 hanggang 1,023 na nagpapahiwatig ng dami ng liwanag na hindi tumutugma sa anumang standard na yunit ng pagsukat tulad ng [lux](https://wikipedia.org/wiki/Lux).
+Ang sensor para sa araling ito ay isang **sensor ng liwanag** na gumagamit ng [photodiode](https://wikipedia.org/wiki/Photodiode) upang gawing elektrikal na signal ang liwanag. Isa itong analog na sensor na nagpapadala ng integer na halaga mula 0 hanggang 1,023 na nagpapahiwatig ng relatibong dami ng liwanag at hindi tumutugma sa anumang karaniwang yunit ng pagsukat gaya ng [lux](https://wikipedia.org/wiki/Lux).
 
-Ang light sensor ay naka-built-in sa Wio Terminal at makikita sa pamamagitan ng malinaw na plastik na bintana sa likod.
+Nakasama na sa Wio Terminal ang sensor ng liwanag at makikita ito sa likod, sa pamamagitan ng malinaw na plastik na bintana.
 
-![Ang light sensor sa likod ng Wio Terminal](../../../../../translated_images/tl/wio-light-sensor.b1f529f3c95f5165.webp)
+![Ang sensor ng liwanag sa likod ng Wio Terminal](../../../../../translated_images/tl/wio-light-sensor.b1f529f3c95f5165.webp)
 
-## I-program ang light sensor
+## I-program ang sensor ng liwanag
 
-Ang device ay maaari nang i-program upang magamit ang built-in na light sensor.
+Maaari nang i-program ang device para gamitin ang nakapaloob na sensor ng liwanag.
 
 ### Gawain
 
 I-program ang device.
 
-1. Buksan ang nightlight project sa VS Code na ginawa mo sa nakaraang bahagi ng assignment.
+1. Buksan sa VS Code ang proyektong nightlight na ginawa mo sa naunang bahagi ng gawaing ito
 
-1. Idagdag ang sumusunod na linya sa ilalim ng `setup` function:
+1. Idagdag ang sumusunod na linya sa pinakailalim ng `setup` function:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Ang linyang ito ay nagko-configure ng mga pin na ginagamit upang makipag-ugnayan sa sensor hardware.
+    Kino-configure ng linyang ito ang mga pin na ginagamit para makipag-ugnayan sa hardware ng sensor.
 
-    Ang `WIO_LIGHT` pin ay ang numero ng GPIO pin na konektado sa on-board light sensor. Ang pin na ito ay naka-set sa `INPUT`, ibig sabihin ay nakakonekta ito sa isang sensor at ang data ay babasahin mula sa pin.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Tanggalin ang nilalaman ng `loop` function.
+1. Burahin ang laman ng `loop` function.
 
-1. Idagdag ang sumusunod na code sa ngayon ay walang laman na `loop` function.
+1. Idagdag ang sumusunod na code sa function na wala nang laman `loop` function.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ I-program ang device.
     Serial.println(light);
     ```
 
-    Ang code na ito ay nagbabasa ng analog value mula sa `WIO_LIGHT` pin. Binabasa nito ang value mula 0-1,023 mula sa on-board light sensor. Ang value na ito ay ipinapadala sa serial port upang mabasa mo ito sa Serial Monitor kapag tumatakbo ang code na ito. Ang `Serial.print` ay nagsusulat ng teksto nang walang bagong linya sa dulo, kaya ang bawat linya ay magsisimula sa `Light value:` at magtatapos sa aktwal na light value.
+    Binabasa ng code na ito ang analog na halaga mula sa `WIO_LIGHT` pin. Nagbabasa ito ng halagang 0–1,023 mula sa nakapaloob na sensor ng liwanag. Ipinapadala ang halagang ito sa serial port upang mabasa mo ito sa Serial Monitor habang tumatakbo ang code na ito. `Serial.print` isinusulat ang teksto nang walang bagong linya sa dulo, kaya magsisimula ang bawat linya sa `Light value:` at magtatapos sa aktuwal na halaga ng liwanag.
 
-1. Magdagdag ng maliit na delay na isang segundo (1,000ms) sa dulo ng `loop` dahil hindi kailangang suriin ang light levels nang tuloy-tuloy. Ang delay ay nakakapagpababa ng power consumption ng device.
+1. Magdagdag ng maikling isang segundong pagkaantala (1,000ms) sa dulo ng `loop` dahil hindi kailangang patuloy na suriin ang antas ng liwanag. Binabawasan ng pagkaantala ang konsumo ng kuryente ng device.
 
     ```cpp
     delay(1000);
     ```
 
-1. Ikonekta muli ang Wio Terminal sa iyong computer, at i-upload ang bagong code tulad ng ginawa mo dati.
+1. Ikonekta muli ang Wio Terminal sa iyong computer, at i-upload ang bagong code gaya ng ginawa mo kanina.
 
-1. Ikonekta ang Serial Monitor. Ang mga light value ay ipapakita sa terminal. Takpan at alisin ang takip ng light sensor sa likod ng Wio Terminal, at magbabago ang mga value.
+1. Ikonekta ang Serial Monitor. Ipapakita sa terminal ang mga halaga ng liwanag. Takpan at alisin ang takip sa sensor ng liwanag sa likod ng Wio Terminal, at magbabago ang mga halaga.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ I-program ang device.
     Light value: 344
     ```
 
-> 💁 Makikita mo ang code na ito sa [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Tagumpay ang pagdaragdag ng sensor sa iyong nightlight program!
+😀 Matagumpay ang pagdaragdag ng sensor sa iyong programa para sa nightlight!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

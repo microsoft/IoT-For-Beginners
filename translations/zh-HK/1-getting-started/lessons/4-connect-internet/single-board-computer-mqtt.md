@@ -1,12 +1,12 @@
-# 透過互聯網控制夜燈－虛擬 IoT 硬件和 Raspberry Pi
+# 透過互聯網控制你的夜燈 - 虛擬 IoT 硬件和 Raspberry Pi
 
-IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQTT 傳送包含光線感應器讀數的遙測數值，並接收控制 LED 的指令。
+IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQTT 傳送包含光線感應器讀數的遙測值，並接收控制 LED 的指令。
 
-在本部分課堂中，你會將 Raspberry Pi 或虛擬 IoT 裝置連接至 MQTT 代理伺服器。
+在本課程的這部分，你會將 Raspberry Pi 或虛擬 IoT 裝置連接至 MQTT 訊息代理程式。
 
 ## 安裝 MQTT 用戶端套件
 
-要與 MQTT 代理伺服器通訊，你需要在 Raspberry Pi 上，或在使用虛擬裝置時於虛擬環境中，安裝 MQTT 程式庫 pip 套件。
+要與 MQTT 訊息代理程式通訊，你需要在 Raspberry Pi 上，或在使用虛擬裝置時於虛擬環境中，安裝 MQTT 程式庫的 pip 套件。
 
 ### 任務
 
@@ -22,15 +22,15 @@ IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQ
     pip3 install "paho-mqtt>=2.1,<3"
     ```
 
-## 編寫裝置程式
+## 編寫裝置程式碼
 
-裝置已準備好編寫程式。
+裝置已準備好編寫程式碼。
 
 ### 任務
 
 編寫裝置程式碼。
 
-1. 在 `app.py` 檔案頂部加入以下 import：
+1. 在 `app.py` 檔案的頂部加入以下匯入語句：
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQ
 
     這個 `paho.mqtt.client` 程式庫可讓你的應用程式透過 MQTT 通訊。
 
-1. 在光線感應器和 LED 的定義後加入以下程式碼：
+1. 在光線感應器和 LED 的定義之後加入以下程式碼：
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQ
     client_name = id + 'nightlight_client'
     ```
 
-    將 `<ID>` 替換為一個唯一 ID，作為此裝置用戶端的名稱，稍後亦會用於此裝置發佈和訂閱的主題。 *test.mosquitto.org* 代理伺服器是公開的，很多人都會使用，包括其他正在完成這份作業的學生。使用唯一的 MQTT 用戶端名稱和主題名稱，可確保你的程式碼不會與其他人的程式碼衝突。稍後在這份作業中編寫伺服器程式碼時，你也會需要這個 ID。
+    將 `<ID>` 替換為一個唯一 ID，用作此裝置用戶端的名稱，之後亦會用於此裝置發佈和訂閱的主題。 *test.mosquitto.org* 訊息代理程式是公開的，有很多人都會使用，包括其他正在完成這項作業的學生。使用唯一的 MQTT 用戶端名稱和主題名稱，可確保你的程式碼不會與其他人的程式碼衝突。之後在這項作業中編寫伺服器程式碼時，你也會需要這個 ID。
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. 在這段新程式碼下方加入以下程式碼，以建立 MQTT 用戶端物件並連接至 MQTT 代理伺服器：
+1. 在這段新程式碼下方加入以下程式碼，以建立 MQTT 用戶端物件並連接至 MQTT 訊息代理程式：
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQ
     print("MQTT connected!")
     ```
 
-    這段程式碼使用 Paho 的第 2 版回呼 API 建立用戶端物件，並將 `client_id` 設定為你的唯一用戶端名稱。它會連接至公開的 MQTT 代理伺服器，並啟動在背景執行緒中運作的處理循環，監聽任何已訂閱主題的訊息。Paho 2 需要 Python 3.7 或更新版本；請使用目前仍受支援的 Python 版本。
+    此程式碼使用 Paho 第 2 版回呼 API 建立用戶端物件，並將 `client_id` 設定為你的唯一用戶端名稱。它會連接至公開的 MQTT 訊息代理程式，並啟動一個在背景執行緒中運行的處理迴圈，監聽任何已訂閱主題上的訊息。Paho 2 需要 Python 3.7 或更新版本；請使用目前仍受支援的 Python 版本。
 
-1. 按照上一部分作業中執行程式碼的方法執行此程式碼。如果你使用虛擬 IoT 裝置，請確保 CounterFit 應用程式正在執行，而且光線感應器和 LED 已建立在正確的接腳上。
+1. 按照你執行作業上一部分程式碼的方式執行程式。如果你使用虛擬 IoT 裝置，請確保 CounterFit app 正在執行，而且光線感應器和 LED 已建立在正確的接腳上。
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,9 +74,9 @@ IoT 裝置需要編寫程式，才能與 *test.mosquitto.org* 通訊，使用 MQ
     Light level: 0
     ```
 
-> 💁 你可以在 [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) 資料夾或 [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) 資料夾中找到這段程式碼。
+> 💁 你可以在 [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) 資料夾，或在 [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) 資料夾中找到這段程式碼。
 
-😀 你已成功將裝置連接至 MQTT 代理伺服器。
+😀 你已成功將裝置連接至 MQTT 訊息代理程式。
 
 ---
 

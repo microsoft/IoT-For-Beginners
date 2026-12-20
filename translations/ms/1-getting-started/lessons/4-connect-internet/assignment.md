@@ -1,19 +1,21 @@
-# Bandingkan dan Bezakan MQTT dengan Protokol Komunikasi Lain
+# Bandingkan dan bezakan MQTT dengan protokol komunikasi lain
 
 ## Arahan
 
 Pelajaran ini membincangkan MQTT sebagai protokol komunikasi. Terdapat protokol lain, termasuk AMQP dan HTTP/HTTPS.
 
-Lakukan kajian tentang kedua-duanya dan bandingkan/bezakan dengan MQTT. Fikirkan tentang penggunaan kuasa, keselamatan, dan ketekalan mesej jika sambungan terputus.
+Kaji kedua-duanya dan bandingkan/kedua-duanya dengan MQTT. Pertimbangkan penggunaan kuasa, keselamatan dan pengekalan mesej sekiranya sambungan terputus.
 
 ## Rubrik
 
 | Kriteria | Cemerlang | Memadai | Perlu Penambahbaikan |
-| -------- | --------- | -------- | -------------------- |
-| Bandingkan AMQP dengan MQTT | Mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi kuasa, keselamatan, dan ketekalan mesej. | Sebahagiannya mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi dua daripada kuasa, keselamatan, dan ketekalan mesej. | Sebahagiannya mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi satu daripada kuasa, keselamatan, dan ketekalan mesej. |
-| Bandingkan HTTP/HTTPS dengan MQTT | Mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi kuasa, keselamatan, dan ketekalan mesej. | Sebahagiannya mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi dua daripada kuasa, keselamatan, dan ketekalan mesej. | Sebahagiannya mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi satu daripada kuasa, keselamatan, dan ketekalan mesej. |
+| -------- | --------- | -------- | ----------------- |
+| Bandingkan AMQP dengan MQTT | Mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi penggunaan kuasa, keselamatan dan pengekalan mesej. | Agak mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi dua daripada aspek penggunaan kuasa, keselamatan dan pengekalan mesej. | Agak mampu membandingkan dan membezakan AMQP dengan MQTT serta merangkumi satu daripada aspek penggunaan kuasa, keselamatan dan pengekalan mesej. |
+| Bandingkan HTTP/HTTPS dengan MQTT | Mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi penggunaan kuasa, keselamatan dan pengekalan mesej. | Agak mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi dua daripada aspek penggunaan kuasa, keselamatan dan pengekalan mesej. | Agak mampu membandingkan dan membezakan HTTP/HTTPS dengan MQTT serta merangkumi satu daripada aspek penggunaan kuasa, keselamatan dan pengekalan mesej. |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

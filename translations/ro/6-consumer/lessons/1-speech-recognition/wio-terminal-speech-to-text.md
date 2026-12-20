@@ -1,16 +1,16 @@
-# Conversie vorbire în text - Wio Terminal
+# Vorbire în text - Wio Terminal
 
-În această parte a lecției, vei scrie cod pentru a converti vorbirea din audio capturat în text folosind serviciul de vorbire.
+În această parte a lecției, veți scrie cod pentru a converti în text vorbirea din înregistrarea audio, folosind serviciul de recunoaștere vocală.
 
-## Trimite audio către serviciul de vorbire
+## Trimiteți fișierul audio către serviciul de recunoaștere vocală
 
-Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru a folosi serviciul de vorbire, mai întâi trebuie să soliciți un token de acces, apoi să folosești acel token pentru a accesa API-ul REST. Aceste tokenuri de acces expiră după 10 minute, așa că codul tău ar trebui să le solicite în mod regulat pentru a se asigura că sunt mereu actualizate.
+Fișierul audio poate fi trimis către serviciul de recunoaștere vocală folosind API-ul REST. Pentru a utiliza serviciul, trebuie mai întâi să solicitați un token de acces, apoi să folosiți acel token pentru a accesa API-ul REST. Tokenurile de acces expiră după 10 minute, așa că, pentru a vă asigura că sunt mereu actualizate, codul trebuie să le solicite periodic.
 
-### Sarcină - obține un token de acces
+### Sarcină - obținerea unui token de acces
 
-1. Deschide proiectul `smart-timer` dacă nu este deja deschis.
+1. Deschideți fișierul `smart-timer` al proiectului, dacă nu este deja deschis.
 
-1. Adaugă următoarele dependențe de bibliotecă în fișierul `platformio.ini` pentru a accesa WiFi și a gestiona JSON:
+1. Adăugați următoarele dependențe de bibliotecă în fișierul `platformio.ini` pentru a accesa Wi-Fi și a gestiona JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Adaugă următorul cod în fișierul header `config.h`:
+1. Adăugați următorul cod în fișierul `config.h` header:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Înlocuiește `<SSID>` și `<PASSWORD>` cu valorile relevante pentru WiFi-ul tău.
+    Înlocuiți `<SSID>` și `<PASSWORD>` cu valorile corespunzătoare pentru rețeaua Wi-Fi.
 
-    Înlocuiește `<API_KEY>` cu cheia API pentru resursa serviciului de vorbire. Înlocuiește `<LOCATION>` cu locația pe care ai folosit-o când ai creat resursa serviciului de vorbire.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Înlocuiește `<LANGUAGE>` cu numele localizării pentru limba în care vei vorbi, de exemplu `en-GB` pentru engleză sau `zn-HK` pentru cantoneză. Poți găsi o listă a limbilor suportate și a numelor lor de localizare în [documentația despre suportul pentru limbă și voce pe Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Constanta `TOKEN_URL` este URL-ul emitentului de token fără locație. Acesta va fi combinat cu locația mai târziu pentru a obține URL-ul complet.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. La fel ca la conectarea la Custom Vision, va trebui să folosești o conexiune HTTPS pentru a te conecta la serviciul de emitere a tokenurilor. La sfârșitul fișierului `config.h`, adaugă următorul cod:
+1. La fel ca în cazul conectării la Custom Vision, va trebui să folosiți o conexiune HTTPS pentru a vă conecta la serviciul care emite tokenuri. La sfârșitul lui `config.h`, adăugați următorul cod:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Acesta este același certificat pe care l-ai folosit când te-ai conectat la Custom Vision.
+    Acesta este același certificat pe care l-ați folosit când v-ați conectat la Custom Vision.
 
-1. Adaugă un include pentru fișierul header WiFi și fișierul header config în partea de sus a fișierului `main.cpp`:
+1. Adăugați directivele include pentru fișierul header Wi-Fi și fișierul header de configurare la începutul fișierului `main.cpp` :
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     #include "config.h"
     ```
 
-1. Adaugă cod pentru a te conecta la WiFi în `main.cpp` deasupra funcției `setup`:
+1. Adăugați codul pentru conectarea la Wi-Fi în `main.cpp` , deasupra funcției `setup` :
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. Apelează această funcție din funcția `setup` după ce conexiunea serială a fost stabilită:
+1. Apelați această funcție din funcția `setup` după stabilirea conexiunii seriale:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Creează un nou fișier header în folderul `src` numit `speech_to_text.h`. În acest fișier header, adaugă următorul cod:
+1. Creați un fișier header nou în dosarul `src` numit `speech_to_text.h`. Adăugați următorul cod în acest fișier header:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     SpeechToText speechToText;
     ```
 
-    Acesta include câteva fișiere header necesare pentru o conexiune HTTP, configurare și fișierul header `mic.h`, și definește o clasă numită `SpeechToText`, înainte de a declara o instanță a acestei clase care poate fi utilizată mai târziu.
+    Acesta include câteva fișiere header necesare pentru o conexiune HTTP, configurare și fișierul header `mic.h` , definește o clasă numită `SpeechToText`și declară o instanță a acelei clase, care poate fi folosită ulterior.
 
-1. Adaugă următoarele 2 câmpuri în secțiunea `private` a acestei clase:
+1. Adăugați următoarele 2 câmpuri în secțiunea `private` a acestei clase:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` este un WiFi Client care folosește HTTPS și va fi utilizat pentru a obține tokenul de acces. Acest token va fi apoi stocat în `_access_token`.
+    Obiectul `_token_client` este un client Wi-Fi care folosește HTTPS și va fi utilizat pentru a obține tokenul de acces. Tokenul va fi apoi stocat în `_access_token`.
 
-1. Adaugă următoarea metodă în secțiunea `private`:
+1. Adăugați următoarea metodă în secțiunea `private` :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-    Acest cod construiește URL-ul pentru API-ul emitentului de tokenuri folosind locația resursei de vorbire. Apoi creează un `HTTPClient` pentru a face cererea web, configurându-l să folosească clientul WiFi configurat cu certificatul punctului final al tokenului. Setează cheia API ca header pentru apel. Apoi face o cerere POST pentru a obține certificatul, încercând din nou dacă întâmpină erori. În final, tokenul de acces este returnat.
+    Acest cod construiește URL-ul pentru API-ul emitentului de tokenuri, folosind locația resursei de recunoaștere vocală. Apoi creează un `HTTPClient` pentru a efectua solicitarea web și îl configurează să utilizeze clientul Wi-Fi configurat cu certificatul punctelor finale ale tokenului. Setează cheia API ca antet pentru apel. Apoi efectuează o solicitare POST pentru a obține certificatul și reîncearcă dacă apar erori. În final, returnează tokenul de acces.
 
-1. În secțiunea `public`, adaugă o metodă pentru a obține tokenul de acces. Aceasta va fi necesară în lecțiile ulterioare pentru a converti textul în vorbire.
+1. În secțiunea `public` , adăugați o metodă pentru obținerea tokenului de acces. Aceasta va fi necesară în lecțiile următoare pentru a converti textul în vorbire.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. În secțiunea `public`, adaugă o metodă `init` care configurează clientul de tokenuri:
+1. În secțiunea `public` , adăugați o metodă `init` care configurează clientul pentru tokenuri:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-    Aceasta setează certificatul pe clientul WiFi, apoi obține tokenul de acces.
+    Aceasta setează certificatul pe clientul Wi-Fi, apoi obține tokenul de acces.
 
-1. În `main.cpp`, adaugă acest nou fișier header la directivele include:
+1. În fișierul `main.cpp`, adăugați acest fișier header nou la directivele include:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inițializează clasa `SpeechToText` la sfârșitul funcției `setup`, după apelul `mic.init`, dar înainte ca `Ready` să fie scris pe monitorul serial:
+1. Inițializați clasa `SpeechToText` la sfârșitul funcției `setup` , după apelul `mic.init` , dar înainte ca `Ready` să fie scris în monitorul serial:
 
     ```cpp
     speechToText.init();
     ```
 
-### Sarcină - citește audio din memoria flash
+### Sarcină - citirea datelor audio din memoria flash
 
-1. Într-o parte anterioară a lecției, audio a fost înregistrat în memoria flash. Acest audio va trebui trimis către API-ul REST al Serviciului de Vorbire, așa că trebuie citit din memoria flash. Nu poate fi încărcat într-un buffer în memorie deoarece ar fi prea mare. Clasa `HTTPClient` care face apeluri REST poate transmite date folosind un Arduino Stream - o clasă care poate încărca date în blocuri mici, trimițând blocurile unul câte unul ca parte a cererii. De fiecare dată când apelezi `read` pe un stream, acesta returnează următorul bloc de date. Poate fi creat un stream Arduino care poate citi din memoria flash. Creează un nou fișier numit `flash_stream.h` în folderul `src` și adaugă următorul cod în el:
+1. Într-o parte anterioară a acestei lecții, fișierul audio a fost înregistrat în memoria flash. Acest fișier audio trebuie trimis către API-ul REST Speech Services, așa că trebuie citit din memoria flash. Nu poate fi încărcat într-un buffer din memoria RAM, deoarece ar fi prea mare. Clasa `HTTPClient` care efectuează apeluri REST poate transmite date folosind un flux Arduino Stream - o clasă care poate încărca date în fragmente mici și le poate trimite unul câte unul ca parte a solicitării. De fiecare dată când apelați `read` pentru un flux, acesta returnează următorul bloc de date. Se poate crea un flux Arduino care citește din memoria flash. Creați un fișier nou numit `flash_stream.h` în dosarul `src` și adăugați în el următorul cod:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     };
     ```
 
-    Acesta declară clasa `FlashStream`, derivată din clasa `Stream` Arduino. Aceasta este o clasă abstractă - clasele derivate trebuie să implementeze câteva metode înainte ca clasa să poată fi instanțiată, iar aceste metode sunt definite în această clasă.
+    Acesta declară clasa `FlashStream` , care moștenește clasa Arduino `Stream` . Aceasta este o clasă abstractă - clasele derivate trebuie să implementeze câteva metode înainte ca o instanță a clasei să poată fi creată, iar aceste metode sunt definite în această clasă.
 
-    ✅ Citește mai multe despre Stream-urile Arduino în [documentația despre Stream Arduino](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Adaugă următoarele câmpuri în secțiunea `private`:
+1. Adăugați următoarele câmpuri în secțiunea `private` :
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Acesta definește un buffer temporar pentru a stoca datele citite din memoria flash, împreună cu câmpuri pentru a stoca poziția curentă la citirea din buffer, adresa curentă pentru citirea din memoria flash și dispozitivul de memorie flash.
+    Acesta definește un buffer temporar în care se stochează datele citite din memoria flash, precum și câmpuri pentru poziția curentă la citirea din buffer, adresa curentă de citit din memoria flash și dispozitivul de memorie flash.
 
-1. În secțiunea `private`, adaugă următoarea metodă:
+1. În secțiunea `private` , adăugați următoarea metodă:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-    Acest cod citește din memoria flash la adresa curentă și stochează datele într-un buffer. Apoi incrementează adresa, astfel încât următorul apel să citească următorul bloc de memorie. Bufferul este dimensionat pe baza celui mai mare bloc pe care `HTTPClient` îl va trimite la API-ul REST într-un moment dat.
+    Acest cod citește din memoria flash de la adresa curentă și stochează datele într-un buffer. Apoi incrementează adresa, astfel încât următorul apel să citească următorul bloc de memorie. Dimensiunea bufferului se bazează pe cel mai mare fragment pe care `HTTPClient` îl va trimite către API-ul REST la un moment dat.
 
-    > 💁 Ștergerea memoriei flash trebuie făcută folosind dimensiunea grainului, citirea pe de altă parte nu.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. În secțiunea `public` a acestei clase, adaugă un constructor:
+1. În secțiunea `public` a acestei clase, adăugați un constructor:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-    Acest constructor configurează toate câmpurile pentru a începe citirea de la începutul blocului de memorie flash și încarcă primul bloc de date în buffer.
+    Acest constructor configurează toate câmpurile pentru a începe citirea de la începutul blocului de memorie flash și încarcă primul fragment de date în buffer.
 
-1. Implementează metoda `write`. Acest stream va citi doar date, așa că aceasta poate să nu facă nimic și să returneze 0:
+1. Implementați metoda `write` . Acest flux va citi doar date, așa că metoda nu trebuie să facă nimic și poate returna 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. Implementează metoda `peek`. Aceasta returnează datele la poziția curentă fără a muta stream-ul mai departe. Apelarea `peek` de mai multe ori va returna mereu aceleași date atât timp cât nu se citesc date din stream.
+1. Implementați metoda `peek` . Aceasta returnează datele de la poziția curentă fără a avansa în flux. Apelarea `peek` de mai multe ori va returna întotdeauna aceleași date, atât timp cât nu se citesc date din flux.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. Implementează funcția `available`. Aceasta returnează câți octeți pot fi citiți din stream sau -1 dacă stream-ul este complet. Pentru această clasă, maximul disponibil nu va fi mai mare decât dimensiunea blocului clientului HTTP. Când acest stream este utilizat în clientul HTTP, acesta apelează această funcție pentru a vedea câte date sunt disponibile, apoi solicită acele date pentru a le trimite la API-ul REST. Nu dorim ca fiecare bloc să fie mai mare decât dimensiunea blocului clientului HTTP, așa că dacă mai mult decât atât este disponibil, se returnează dimensiunea blocului. Dacă mai puțin, atunci ceea ce este disponibil este returnat. Odată ce toate datele au fost transmise, se returnează -1.
+1. Implementați funcția `available` . Aceasta returnează numărul de octeți care pot fi citiți din flux sau -1 dacă fluxul s-a încheiat. Pentru această clasă, numărul maxim disponibil nu va depăși dimensiunea fragmentului HTTPClient. Când acest flux este folosit în clientul HTTP, acesta apelează funcția pentru a vedea câte date sunt disponibile, apoi solicită acea cantitate de date pentru a o trimite către API-ul REST. Nu dorim ca niciun fragment să depășească dimensiunea fragmentului clientului HTTP, așa că, dacă sunt disponibile mai multe date, se returnează dimensiunea fragmentului. Dacă sunt disponibile mai puține, se returnează cantitatea disponibilă. După ce toate datele au fost transmise în flux, se returnează -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. Implementează metoda `read` pentru a returna următorul octet din buffer, incrementând poziția. Dacă poziția depășește dimensiunea bufferului, acesta populează bufferul cu următorul bloc din memoria flash și resetează poziția.
+1. Implementați metoda `read` pentru a returna următorul octet din buffer și a incrementa poziția. Dacă poziția depășește dimensiunea bufferului, metoda îl completează cu următorul bloc din memoria flash și resetează poziția.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. În fișierul header `speech_to_text.h`, adaugă o directivă include pentru acest nou fișier header:
+1. În fișierul `speech_to_text.h` header, adăugați o directivă include pentru acest fișier header nou:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Sarcină - convertește vorbirea în text
+### Sarcină - convertirea vorbirii în text
 
-1. Vorbirea poate fi convertită în text prin trimiterea audio-ului către Serviciul de Vorbire printr-un API REST. Acest API REST are un certificat diferit față de emitentul de tokenuri, așa că adaugă următorul cod în fișierul header `config.h` pentru a defini acest certificat:
+1. Vorbirea poate fi convertită în text prin trimiterea fișierului audio către Speech Service printr-un API REST. Acest API REST folosește un certificat diferit de cel al emitentului de tokenuri, așa că adăugați următorul cod în fișierul `config.h` header pentru a defini acest certificat:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Adaugă o constantă în acest fișier pentru URL-ul vorbirii fără locație. Acesta va fi combinat cu locația și limba mai târziu pentru a obține URL-ul complet.
+1. Adăugați în acest fișier o constantă pentru URL-ul serviciului de recunoaștere vocală, fără locație. Mai târziu, aceasta va fi combinată cu locația și limba pentru a obține URL-ul complet.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. În fișierul header `speech_to_text.h`, în secțiunea `private` a clasei `SpeechToText`, definește un câmp pentru un WiFi Client folosind certificatul vorbirii:
+1. În fișierul `speech_to_text.h` header, în secțiunea `private` a clasei `SpeechToText` , definiți un câmp pentru un client Wi-Fi care folosește certificatul serviciului de recunoaștere vocală:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. În metoda `init`, setează certificatul pe acest WiFi Client:
+1. În metoda `init` , setați certificatul pe acest client Wi-Fi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Adaugă următorul cod în secțiunea `public` a clasei `SpeechToText` pentru a defini o metodă de conversie a vorbirii în text:
+1. Adăugați următorul cod în secțiunea `public` a clasei `SpeechToText` pentru a defini o metodă care convertește vorbirea în text:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     }
     ```
 
-1. Adaugă următorul cod în această metodă pentru a crea un client HTTP folosind clientul WiFi configurat cu certificatul vorbirii și folosind URL-ul vorbirii setat cu locația și limba:
+1. Adăugați următorul cod în această metodă pentru a crea un client HTTP folosind clientul Wi-Fi configurat cu certificatul serviciului de recunoaștere vocală și URL-ul acestuia, completat cu locația și limba:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     httpClient.begin(_speech_client, url);
     ```
 
-1. Unele headere trebuie setate pe conexiune:
+1. Trebuie setate câteva antete pentru conexiune:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Acesta setează headere pentru autorizare folosind tokenul de acces, formatul audio folosind rata de eșantionare și setează că clientul așteaptă rezultatul ca JSON.
+    Acesta setează antetele pentru autorizare folosind tokenul de acces, formatul audio folosind rata de eșantionare și indică faptul că clientul așteaptă rezultatul în format JSON.
 
-1. După aceasta, adaugă următorul cod pentru a face apelul API REST:
+1. După aceasta, adăugați următorul cod pentru a efectua apelul API REST:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     Serial.println("Speech sent!");
     ```
 
-    Acesta creează un `FlashStream` și îl folosește pentru a transmite date către API-ul REST.
+    Acesta creează un obiect `FlashStream` și îl folosește pentru a transmite date către API-ul REST.
 
-1. Sub acest cod, adaugă următorul cod:
+1. Mai jos, adăugați următorul cod:
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
 
     Acest cod verifică codul de răspuns.
 
-    Dacă este 200, codul pentru succes, atunci rezultatul este preluat, decodat din JSON, și proprietatea `DisplayText` este setată în variabila `text`. Aceasta este proprietatea în care textul vorbirii este returnat.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Dacă codul de răspuns este 401, atunci tokenul de acces a expirat (aceste tokenuri durează doar 10 minute). Se solicită un nou token de acces și apelul este făcut din nou.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    În caz contrar, o eroare este trimisă pe monitorul serial, iar `text` rămâne gol.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Adaugă următorul cod la sfârșitul acestei metode pentru a închide clientul HTTP și a returna textul:
+1. Adăugați următorul cod la sfârșitul acestei metode pentru a închide clientul HTTP și a returna textul:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     return text;
     ```
 
-1. În `main.cpp`, apelează această nouă metodă `convertSpeechToText` în funcția `processAudio`, apoi afișează vorbirea pe monitorul serial:
+1. În funcția `main.cpp` , apelați această metodă nouă `convertSpeechToText` în funcția `processAudio` și apoi afișați vorbirea în monitorul serial:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Construiește acest cod, încarcă-l pe Wio Terminal și testează-l prin monitorul serial. Odată ce vezi `Ready` pe monitorul serial, apasă butonul C (cel din partea stângă, cel mai aproape de comutatorul de alimentare) și vorbește. Vor fi capturate 4 secunde de audio, apoi convertite în text.
+1. Compilați acest cod, încărcați-l pe Wio Terminal și testați-l folosind monitorul serial. După ce vedeți `Ready` în monitorul serial, apăsați butonul C (cel din stânga, cel mai apropiat de întrerupătorul de alimentare)și vorbiți. Se vor înregistra 4 secunde de sunet, apoi acesta va fi convertit în text.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Audio poate fi trimis către serviciul de vorbire utilizând API-ul REST. Pentru
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Puteți găsi acest cod în dosarul [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Programul tău de conversie vorbire în text a fost un succes!
+😀 Programul de conversie a vorbirii în text a funcționat cu succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus utilizând serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să aveți în vedere că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

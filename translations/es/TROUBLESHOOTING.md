@@ -346,6 +346,7 @@ Esta guía te ayuda a resolver problemas comunes al trabajar con el plan de estu
 6. Revisa el plan de servicio de la Function App (consumo vs dedicado)
 
 ### MQTT
+
 #### Problema: La conexión MQTT falla  
 **Error:** Conexión rechazada, autenticación fallida
 
@@ -431,7 +432,7 @@ Esta guía te ayuda a resolver problemas comunes al trabajar con el plan de estu
    ```bash
    raspistill -o test.jpg
    ```
-  
+
 #### Problema: Imagen de cámara de baja calidad  
 **Síntomas:** Imágenes borrosas, oscuras o deslavadas
 
@@ -490,7 +491,7 @@ Esta guía te ayuda a resolver problemas comunes al trabajar con el plan de estu
    ```json
    "python.terminal.activateEnvironment": true
    ```
-  
+
 #### Problema: Código no se ejecuta en dispositivo  
 **Síntomas:** Código corre pero no pasa nada en el dispositivo
 
@@ -548,7 +549,7 @@ Esta guía te ayuda a resolver problemas comunes al trabajar con el plan de estu
    source .venv/bin/activate  # o activate.bat en Windows
    pip install -r requirements.txt
    ```
-  
+
 ### Dependencias
 
 #### Problema: Fallo al instalar paquete  
@@ -747,6 +748,6 @@ Un buen reporte de bug incluye:
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos responsabilizamos por malentendidos o interpretaciones erróneas que resulten del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

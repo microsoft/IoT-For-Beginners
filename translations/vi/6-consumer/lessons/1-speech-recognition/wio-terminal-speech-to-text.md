@@ -1,16 +1,16 @@
 # Chuyển giọng nói thành văn bản - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi giọng nói trong âm thanh đã thu thành văn bản bằng cách sử dụng dịch vụ giọng nói.
+Trong phần bài học này, bạn sẽ viết mã để chuyển lời nói trong âm thanh đã ghi thành văn bản bằng dịch vụ nhận dạng giọng nói.
 
-## Gửi âm thanh đến dịch vụ giọng nói
+## Gửi âm thanh đến dịch vụ nhận dạng giọng nói
 
-Âm thanh có thể được gửi đến dịch vụ giọng nói bằng cách sử dụng REST API. Để sử dụng dịch vụ giọng nói, trước tiên bạn cần yêu cầu một mã truy cập, sau đó sử dụng mã đó để truy cập REST API. Các mã truy cập này hết hạn sau 10 phút, vì vậy mã của bạn cần yêu cầu chúng thường xuyên để đảm bảo chúng luôn được cập nhật.
+Có thể gửi âm thanh đến dịch vụ nhận dạng giọng nói bằng REST API. Để sử dụng dịch vụ này, trước tiên bạn cần yêu cầu mã thông báo truy cập, sau đó dùng mã thông báo đó để truy cập REST API. Các mã thông báo truy cập này hết hạn sau 10 phút, vì vậy mã của bạn nên yêu cầu mã mới định kỳ để đảm bảo chúng luôn được cập nhật.
 
-### Nhiệm vụ - lấy mã truy cập
+### Tác vụ - lấy mã thông báo truy cập
 
-1. Mở dự án `smart-timer` nếu nó chưa được mở.
+1. Mở `smart-timer` dự án nếu dự án chưa được mở.
 
-1. Thêm các thư viện phụ thuộc sau vào tệp `platformio.ini` để truy cập WiFi và xử lý JSON:
+1. Thêm các phần phụ thuộc thư viện sau vào `platformio.ini` tệp để truy cập WiFi và xử lý JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Thêm mã sau vào tệp tiêu đề `config.h`:
+1. Thêm đoạn mã sau vào `config.h` tệp tiêu đề:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Thay thế `<SSID>` và `<PASSWORD>` bằng các giá trị tương ứng cho WiFi của bạn.
+    Thay thế `<SSID>` và `<PASSWORD>` bằng các giá trị WiFi thích hợp.
 
-    Thay thế `<API_KEY>` bằng khóa API cho tài nguyên dịch vụ giọng nói của bạn. Thay thế `<LOCATION>` bằng vị trí bạn đã sử dụng khi tạo tài nguyên dịch vụ giọng nói.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Thay thế `<LANGUAGE>` bằng tên ngôn ngữ mà bạn sẽ nói, ví dụ `en-GB` cho tiếng Anh, hoặc `zn-HK` cho tiếng Quảng Đông. Bạn có thể tìm danh sách các ngôn ngữ được hỗ trợ và tên ngôn ngữ của chúng trong [tài liệu hỗ trợ ngôn ngữ và giọng nói trên Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Hằng số `TOKEN_URL` là URL của nhà phát hành mã mà không có vị trí. URL này sẽ được kết hợp với vị trí sau để tạo URL đầy đủ.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Tương tự như kết nối với Custom Vision, bạn sẽ cần sử dụng kết nối HTTPS để kết nối với dịch vụ phát hành mã. Thêm mã sau vào cuối `config.h`:
+1. Tương tự như khi kết nối với Custom Vision, bạn cần sử dụng kết nối HTTPS để kết nối với dịch vụ cấp mã thông báo. Ở cuối `config.h`, hãy thêm đoạn mã sau:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Đây là chứng chỉ giống như bạn đã sử dụng khi kết nối với Custom Vision.
+    Đây là cùng chứng chỉ mà bạn đã dùng khi kết nối với Custom Vision.
 
-1. Thêm một chỉ thị bao gồm tệp tiêu đề WiFi và tệp tiêu đề cấu hình vào đầu tệp `main.cpp`:
+1. Thêm lệnh include cho tệp tiêu đề WiFi và tệp tiêu đề cấu hình vào đầu `main.cpp` tệp:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     #include "config.h"
     ```
 
-1. Thêm mã để kết nối với WiFi trong `main.cpp` phía trên hàm `setup`:
+1. Thêm mã để kết nối WiFi trong `main.cpp` phía trên hàm `setup` :
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Gọi hàm này từ hàm `setup` sau khi kết nối serial đã được thiết lập:
+1. Gọi hàm này từ hàm `setup` sau khi kết nối nối tiếp được thiết lập:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Tạo một tệp tiêu đề mới trong thư mục `src` có tên `speech_to_text.h`. Trong tệp tiêu đề này, thêm mã sau:
+1. Tạo một tệp tiêu đề mới trong thư mục `src` có tên là `speech_to_text.h`. Trong tệp tiêu đề này, thêm đoạn mã sau:
 
     ```cpp
     #pragma once
@@ -137,7 +137,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     SpeechToText speechToText;
     ```
 
-    Điều này bao gồm một số tệp tiêu đề cần thiết cho kết nối HTTP, cấu hình và tệp tiêu đề `mic.h`, và định nghĩa một lớp có tên `SpeechToText`, trước khi khai báo một thể hiện của lớp này để sử dụng sau.
+    Đoạn mã này bao gồm một số tệp tiêu đề cần thiết cho kết nối HTTP, cấu hình và tệp tiêu đề `mic.h` , đồng thời định nghĩa một lớp có tên là `SpeechToText`, trước khi khai báo một thể hiện của lớp đó để sử dụng sau này.
 
 1. Thêm 2 trường sau vào phần `private` của lớp này:
 
@@ -146,9 +146,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     String _access_token;
     ```
 
-    `_token_client` là một WiFi Client sử dụng HTTPS và sẽ được sử dụng để lấy mã truy cập. Mã này sau đó sẽ được lưu trữ trong `_access_token`.
+    Đối tượng `_token_client` là một WiFi Client sử dụng HTTPS và sẽ được dùng để lấy mã thông báo truy cập. Sau đó mã thông báo này sẽ được lưu trong `_access_token`.
 
-1. Thêm phương thức sau vào phần `private`:
+1. Thêm phương thức sau vào phần `private` :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-    Mã này xây dựng URL cho API nhà phát hành mã bằng cách sử dụng vị trí của tài nguyên giọng nói. Sau đó, nó tạo một `HTTPClient` để thực hiện yêu cầu web, thiết lập nó để sử dụng WiFi client được cấu hình với chứng chỉ của điểm cuối mã. Nó đặt khóa API làm tiêu đề cho cuộc gọi. Sau đó, nó thực hiện yêu cầu POST để lấy chứng chỉ, thử lại nếu gặp lỗi. Cuối cùng, mã truy cập được trả về.
+    Đoạn mã này tạo URL cho API cấp mã thông báo bằng cách sử dụng vị trí của tài nguyên nhận dạng giọng nói. Sau đó, đoạn mã tạo một `HTTPClient` để thực hiện yêu cầu web, cấu hình để sử dụng WiFi client đã thiết lập với chứng chỉ của các điểm cuối cấp mã thông báo. Khóa API được đặt làm tiêu đề cho lệnh gọi. Sau đó, đoạn mã gửi yêu cầu POST để lấy mã thông báo, thử lại nếu gặp lỗi. Cuối cùng, mã thông báo truy cập được trả về.
 
-1. Trong phần `public`, thêm một phương thức để lấy mã truy cập. Phương thức này sẽ được sử dụng trong các bài học sau để chuyển đổi văn bản thành giọng nói.
+1. Trong phần `public` , thêm một phương thức để lấy mã thông báo truy cập. Phương thức này sẽ cần dùng trong các bài học sau để chuyển văn bản thành giọng nói.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Trong phần `public`, thêm một phương thức `init` để thiết lập client mã:
+1. Trong phần `public` , thêm một phương thức `init` để thiết lập token client:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-    Phương thức này đặt chứng chỉ trên WiFi client, sau đó lấy mã truy cập.
+    Đoạn mã này thiết lập chứng chỉ trên WiFi client, sau đó lấy mã thông báo truy cập.
 
-1. Trong `main.cpp`, thêm tệp tiêu đề mới này vào các chỉ thị bao gồm:
+1. Trong `main.cpp`, thêm tệp tiêu đề mới này vào các chỉ thị include:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Khởi tạo lớp `SpeechToText` ở cuối hàm `setup`, sau khi gọi `mic.init` nhưng trước khi `Ready` được ghi vào serial monitor:
+1. Khởi tạo lớp `SpeechToText` ở cuối hàm `setup` , sau lệnh gọi `mic.init` nhưng trước khi `Ready` được ghi ra màn hình giám sát nối tiếp:
 
     ```cpp
     speechToText.init();
     ```
 
-### Nhiệm vụ - đọc âm thanh từ bộ nhớ flash
+### Tác vụ - đọc âm thanh từ bộ nhớ flash
 
-1. Trong phần trước của bài học, âm thanh đã được ghi vào bộ nhớ flash. Âm thanh này sẽ cần được gửi đến REST API của Dịch vụ Giọng nói, vì vậy nó cần được đọc từ bộ nhớ flash. Nó không thể được tải vào bộ đệm trong bộ nhớ vì sẽ quá lớn. Lớp `HTTPClient` thực hiện các cuộc gọi REST có thể truyền dữ liệu bằng một Arduino Stream - một lớp có thể tải dữ liệu theo từng phần nhỏ, gửi từng phần một tại một thời điểm như một phần của yêu cầu. Mỗi lần bạn gọi `read` trên một stream, nó trả về khối dữ liệu tiếp theo. Một Arduino stream có thể được tạo để đọc từ bộ nhớ flash. Tạo một tệp mới có tên `flash_stream.h` trong thư mục `src`, và thêm mã sau vào đó:
+1. Trong phần trước của bài học này, âm thanh đã được ghi vào bộ nhớ flash. Âm thanh này cần được gửi đến REST API của Speech Services, vì vậy cần đọc âm thanh từ bộ nhớ flash. Không thể tải âm thanh vào bộ đệm trong bộ nhớ vì dữ liệu quá lớn. Lớp `HTTPClient` thực hiện các lệnh gọi REST có thể truyền dữ liệu bằng Arduino Stream - một lớp có thể tải dữ liệu thành các khối nhỏ và gửi từng khối một trong yêu cầu. Mỗi khi bạn gọi `read` trên một luồng, nó sẽ trả về khối dữ liệu tiếp theo. Có thể tạo một Arduino stream để đọc dữ liệu từ bộ nhớ flash. Tạo một tệp mới có tên là `flash_stream.h` trong thư mục `src` , rồi thêm đoạn mã sau vào tệp đó:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     };
     ```
 
-    Điều này khai báo lớp `FlashStream`, kế thừa từ lớp `Stream` của Arduino. Đây là một lớp trừu tượng - các lớp kế thừa phải triển khai một vài phương thức trước khi lớp có thể được khởi tạo, và các phương thức này được định nghĩa trong lớp này.
+    Đoạn mã này khai báo lớp `FlashStream` , kế thừa từ lớp Arduino `Stream` . Đây là một lớp trừu tượng - các lớp dẫn xuất phải triển khai một số phương thức trước khi có thể khởi tạo lớp, và những phương thức này được định nghĩa trong lớp này.
 
-    ✅ Đọc thêm về Arduino Streams trong [tài liệu Arduino Stream](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Thêm các trường sau vào phần `private`:
+1. Thêm các trường sau vào phần `private` :
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Điều này định nghĩa một bộ đệm tạm thời để lưu trữ dữ liệu đọc từ bộ nhớ flash, cùng với các trường để lưu trữ vị trí hiện tại khi đọc từ bộ đệm, địa chỉ hiện tại để đọc từ bộ nhớ flash, và thiết bị bộ nhớ flash.
+    Đoạn mã này định nghĩa một bộ đệm tạm thời để lưu dữ liệu đọc từ bộ nhớ flash, cùng với các trường lưu vị trí hiện tại khi đọc từ bộ đệm, địa chỉ hiện tại cần đọc trong bộ nhớ flash và thiết bị bộ nhớ flash.
 
-1. Trong phần `private`, thêm phương thức sau:
+1. Trong phần `private` , thêm phương thức sau:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-    Mã này đọc từ bộ nhớ flash tại địa chỉ hiện tại và lưu dữ liệu vào bộ đệm. Sau đó, nó tăng địa chỉ, để lần gọi tiếp theo đọc khối bộ nhớ tiếp theo. Bộ đệm được định kích thước dựa trên khối lớn nhất mà `HTTPClient` sẽ gửi đến REST API tại một thời điểm.
+    Đoạn mã này đọc dữ liệu từ bộ nhớ flash tại địa chỉ hiện tại và lưu dữ liệu vào bộ đệm. Sau đó, đoạn mã tăng địa chỉ để lần gọi tiếp theo đọc khối bộ nhớ tiếp theo. Kích thước bộ đệm được xác định dựa trên kích thước khối lớn nhất mà `HTTPClient` sẽ gửi đến REST API mỗi lần.
 
-    > 💁 Xóa bộ nhớ flash phải được thực hiện bằng kích thước hạt, trong khi đọc thì không.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Trong phần `public` của lớp này, thêm một constructor:
+1. Trong phần `public` của lớp này, thêm hàm khởi tạo:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-    Constructor này thiết lập tất cả các trường để bắt đầu đọc từ đầu khối bộ nhớ flash, và tải khối dữ liệu đầu tiên vào bộ đệm.
+    Hàm khởi tạo này thiết lập tất cả các trường để bắt đầu đọc từ đầu khối bộ nhớ flash, rồi tải khối dữ liệu đầu tiên vào bộ đệm.
 
-1. Triển khai phương thức `write`. Stream này chỉ đọc dữ liệu, vì vậy phương thức này có thể không làm gì và trả về 0:
+1. Triển khai phương thức `write` . Luồng này chỉ đọc dữ liệu, vì vậy phương thức này không cần làm gì và có thể trả về 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Triển khai phương thức `peek`. Phương thức này trả về dữ liệu tại vị trí hiện tại mà không di chuyển stream. Gọi `peek` nhiều lần sẽ luôn trả về cùng một dữ liệu miễn là không có dữ liệu nào được đọc từ stream.
+1. Triển khai phương thức `peek` . Phương thức này trả về dữ liệu tại vị trí hiện tại mà không di chuyển luồng. Gọi `peek` nhiều lần sẽ luôn trả về cùng dữ liệu, miễn là không có dữ liệu nào được đọc từ luồng.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Triển khai hàm `available`. Hàm này trả về số byte có thể đọc từ stream, hoặc -1 nếu stream đã hoàn thành. Đối với lớp này, số byte tối đa có thể đọc sẽ không lớn hơn kích thước khối của HTTPClient. Khi stream này được sử dụng trong HTTP client, nó gọi hàm này để xem có bao nhiêu dữ liệu có sẵn, sau đó yêu cầu lượng dữ liệu đó để gửi đến REST API. Chúng ta không muốn mỗi khối lớn hơn kích thước khối của HTTP client, vì vậy nếu có nhiều hơn kích thước khối, kích thước khối sẽ được trả về. Nếu ít hơn, thì lượng dữ liệu có sẵn sẽ được trả về. Khi tất cả dữ liệu đã được truyền, -1 sẽ được trả về.
+1. Triển khai hàm `available` . Hàm này trả về số byte có thể đọc từ luồng hoặc -1 nếu luồng đã hoàn tất. Với lớp này, số byte có thể đọc tối đa không vượt quá kích thước khối của HTTPClient. Khi luồng này được dùng trong HTTP client, hàm này sẽ được gọi để kiểm tra lượng dữ liệu hiện có, sau đó yêu cầu lượng dữ liệu đó để gửi đến REST API. Ta không muốn mỗi khối lớn hơn kích thước khối của HTTP client, vì vậy nếu lượng dữ liệu hiện có lớn hơn mức đó thì kích thước khối sẽ được trả về. Nếu ít hơn thì lượng dữ liệu hiện có sẽ được trả về. Khi toàn bộ dữ liệu đã được truyền qua luồng, -1 sẽ được trả về.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Triển khai phương thức `read` để trả về byte tiếp theo từ bộ đệm, tăng vị trí. Nếu vị trí vượt quá kích thước của bộ đệm, nó sẽ tải bộ đệm với khối tiếp theo từ bộ nhớ flash và đặt lại vị trí.
+1. Triển khai phương thức `read` để trả về byte tiếp theo từ bộ đệm và tăng vị trí lên. Nếu vị trí vượt quá kích thước bộ đệm, phương thức sẽ nạp khối tiếp theo từ bộ nhớ flash vào bộ đệm và đặt lại vị trí.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Trong tệp tiêu đề `speech_to_text.h`, thêm một chỉ thị bao gồm tệp tiêu đề mới này:
+1. Trong tệp tiêu đề `speech_to_text.h` , thêm chỉ thị include cho tệp tiêu đề mới này:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Nhiệm vụ - chuyển đổi giọng nói thành văn bản
+### Tác vụ - chuyển giọng nói thành văn bản
 
-1. Giọng nói có thể được chuyển đổi thành văn bản bằng cách gửi âm thanh đến Dịch vụ Giọng nói thông qua REST API. REST API này có chứng chỉ khác với nhà phát hành mã, vì vậy thêm mã sau vào tệp tiêu đề `config.h` để định nghĩa chứng chỉ này:
+1. Có thể chuyển lời nói thành văn bản bằng cách gửi âm thanh đến Speech Service thông qua REST API. REST API này sử dụng chứng chỉ khác với dịch vụ cấp mã thông báo, vì vậy hãy thêm đoạn mã sau vào tệp `config.h` tiêu đề để định nghĩa chứng chỉ này:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Thêm một hằng số vào tệp này cho URL giọng nói mà không có vị trí. URL này sẽ được kết hợp với vị trí và ngôn ngữ sau để tạo URL đầy đủ.
+1. Thêm một hằng số vào tệp này cho URL của Speech Service không bao gồm vị trí. Sau đó, URL này sẽ được kết hợp với vị trí và ngôn ngữ để tạo URL đầy đủ.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Trong tệp tiêu đề `speech_to_text.h`, trong phần `private` của lớp `SpeechToText`, định nghĩa một trường cho WiFi Client sử dụng chứng chỉ giọng nói:
+1. Trong tệp `speech_to_text.h` tiêu đề, ở phần `private` của lớp `SpeechToText` , định nghĩa một trường cho WiFi Client sử dụng chứng chỉ của Speech Service:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Trong phương thức `init`, đặt chứng chỉ trên WiFi Client này:
+1. Trong phương thức `init` , thiết lập chứng chỉ trên WiFi Client này:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Thêm mã sau vào phần `public` của lớp `SpeechToText` để định nghĩa một phương thức chuyển đổi giọng nói thành văn bản:
+1. Thêm đoạn mã sau vào phần `public` của lớp `SpeechToText` để định nghĩa phương thức chuyển giọng nói thành văn bản:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-1. Thêm mã sau vào phương thức này để tạo một HTTP client sử dụng WiFi client được cấu hình với chứng chỉ giọng nói, và sử dụng URL giọng nói được đặt với vị trí và ngôn ngữ:
+1. Thêm đoạn mã sau vào phương thức này để tạo HTTP client sử dụng WiFi client đã cấu hình với chứng chỉ của Speech Service, đồng thời dùng URL của Speech Service đã được thiết lập với vị trí và ngôn ngữ:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     httpClient.begin(_speech_client, url);
     ```
 
-1. Một số tiêu đề cần được đặt trên kết nối:
+1. Cần thiết lập một số tiêu đề trên kết nối:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Điều này đặt các tiêu đề cho việc ủy quyền sử dụng mã truy cập, định dạng âm thanh sử dụng tốc độ mẫu, và đặt rằng client mong đợi kết quả dưới dạng JSON.
+    Đoạn mã này thiết lập các tiêu đề để xác thực bằng mã thông báo truy cập, chỉ định định dạng âm thanh bằng tốc độ lấy mẫu và cho biết client mong nhận kết quả ở dạng JSON.
 
-1. Sau đó, thêm mã sau để thực hiện cuộc gọi REST API:
+1. Sau đó, thêm đoạn mã sau để thực hiện lệnh gọi REST API:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     Serial.println("Speech sent!");
     ```
 
-    Điều này tạo một `FlashStream` và sử dụng nó để truyền dữ liệu đến REST API.
+    Đoạn mã này tạo một `FlashStream` và dùng nó để truyền dữ liệu đến REST API.
 
-1. Bên dưới đoạn mã này, thêm mã sau:
+1. Bên dưới đoạn này, thêm đoạn mã sau:
 
     ```cpp
     String text = "";
@@ -483,15 +483,15 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     }
     ```
 
-    Mã này kiểm tra mã phản hồi.
+    Đoạn mã này kiểm tra mã phản hồi.
 
-    Nếu mã phản hồi là 200, mã cho thành công, thì kết quả được lấy, giải mã từ JSON, và thuộc tính `DisplayText` được đặt vào biến `text`. Đây là thuộc tính mà phiên bản văn bản của giọng nói được trả về.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Nếu mã phản hồi là 401, thì mã truy cập đã hết hạn (các mã này chỉ tồn tại trong 10 phút). Một mã truy cập mới được yêu cầu, và cuộc gọi được thực hiện lại.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Nếu không, một lỗi được gửi đến serial monitor, và `text` được để trống.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Thêm mã sau vào cuối phương thức này để đóng HTTP client và trả về văn bản:
+1. Thêm đoạn mã sau vào cuối phương thức này để đóng HTTP client và trả về văn bản:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     return text;
     ```
 
-1. Trong `main.cpp`, gọi phương thức `convertSpeechToText` mới này trong hàm `processAudio`, sau đó ghi giọng nói ra serial monitor:
+1. Trong `main.cpp` gọi phương thức mới `convertSpeechToText` này trong hàm `processAudio` , sau đó ghi lời nói ra màn hình giám sát nối tiếp:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Biên dịch mã này, tải nó lên Wio Terminal của bạn và kiểm tra qua serial monitor. Khi bạn thấy `Ready` trong serial monitor, nhấn nút C (nút ở bên trái, gần công tắc nguồn nhất), và nói. 4 giây âm thanh sẽ được thu, sau đó chuyển đổi thành văn bản.
+1. Biên dịch mã này, tải lên Wio Terminal và kiểm tra bằng màn hình giám sát nối tiếp. Khi thấy `Ready` trên màn hình giám sát nối tiếp, hãy nhấn nút C (nút ở bên trái, gần công tắc nguồn nhất), rồi nói. Âm thanh sẽ được ghi lại trong 4 giây, sau đó được chuyển thành văn bản.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Trong phần này của bài học, bạn sẽ viết mã để chuyển đổi 
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Bạn có thể tìm mã này trong thư mục [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Chương trình chuyển đổi giọng nói thành văn bản của bạn đã thành công!
+😀 Chương trình chuyển giọng nói thành văn bản của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

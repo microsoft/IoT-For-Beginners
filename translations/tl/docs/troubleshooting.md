@@ -1,7 +1,7 @@
 # Gabay sa Pag-troubleshoot ng Raspberry Pi
 
-Nagbibigay ang gabay na ito ng mga solusyon sa karaniwang problemang nararanasan habang nagpapatakbo ng mga proyektong IoT sa mga Raspberry Pi device.  
-Idinisenyo ito para sa mga baguhan na sumusunod sa kurikulum ng IoT-For-Beginners, ngunit kapaki-pakinabang din ito para sa pangkalahatang pag-develop sa Pi.
+Nagbibigay ang gabay na ito ng mga solusyon sa mga karaniwang isyung nararanasan habang nagpapatakbo ng mga proyektong IoT sa mga Raspberry Pi device.  
+Dinisenyo ito para sa mga baguhang sumusunod sa kurikulum ng IoT-For-Beginners, ngunit kapaki-pakinabang din ito para sa pangkalahatang pag-develop sa Pi.
 
 ---
 
@@ -10,20 +10,20 @@ Idinisenyo ito para sa mga baguhan na sumusunod sa kurikulum ng IoT-For-Beginner
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
 Nangyayari ito kapag hindi naka-install ang mga kinakailangang Python module.
 
-**Solusyon:**
+**Ayos:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ Permission denied kapag nagpapatakbo ng mga script
-Kadalasang sanhi ito ng pag-access sa GPIO, I2C o hardware ng system nang walang mataas na pribilehiyo.
+### ❗ Tinanggihan ang pahintulot kapag nagpapatakbo ng mga script
+Madalas itong sanhi ng pag-access sa GPIO, I2C o hardware ng system nang walang mga pribilehiyong pang-administrator.
 
-**Mabilis na solusyon:**
+**Mabilisang ayos:**
 ```bash
 sudo python3 script.py
 ```
 
-**Inirerekomendang solusyon (iniiwasan ang paggamit ng `sudo` sa bawat pagkakataon):**
+**Inirerekomendang ayos (iniiwasang gumamit ng `sudo` sa bawat pagkakataon):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -31,34 +31,34 @@ sudo reboot
 
 ---
 
-## 2. GPIO / I2C / Hindi Gumagana ang SPI
+## 2. Hindi Gumagana ang GPIO / I2C / o SPI
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-Idagdag ang user sa grupong GPIO:
+Idagdag ang user sa pangkat na GPIO:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Hindi natutukoy ang mga SPI device
+❗ Hindi natutukoy ang mga I2C / at SPI device
 
 1. Paganahin ang mga interface:
    ```bash
    sudo raspi-config
    ```
-   → **Mga Opsyon ng Interface**
+   → **Mga Opsyon sa Interface**
    
    → **Paganahin ang I2C** / **Paganahin ang SPI**
-2. Suriin kung lumilitaw ang I2C device:
+2. Tingnan kung lumilitaw ang I2C device:
    ```bash
    i2cdetect -y 1
    ```
 
 ---
 
-## 3. Camera / Mga Isyu sa Video
-❗ Hindi natutukoy ang camera o hindi ito nagsisimula
+## 3. Mga Isyu sa Camera / at Video
+❗ Hindi natutukoy o hindi nagsisimula ang camera
 
 1. Paganahin ang interface ng camera:
    ```bash
@@ -69,40 +69,40 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. Suriin kung nakikita ang camera:
+3. Tingnan kung nakikita ang camera:
    ```bash
    vcgencmd get_camera
    ```
 
-4. Wi-Fi / SSH / Mga Problema sa Koneksyon
+4. Wi-Fi / SSH / at Mga Problema sa Koneksyon
 
-| Problema                          | Solusyon                                           |
+| Problema                          | Ayos                                           |
 | -------------------------------- | --------------------------------------------- |
 | Tinanggihan ang koneksyon sa SSH           | `sudo raspi-config → Interface Options → SSH` |
-| Hindi lumalabas ang device sa network    | Suriin ang IP gamit ang: `hostname -I`                 |
-| Mabagal na Wi-Fi / hindi matatag na koneksyon | Mas piliin ang 2.4 GHz band, i-update ang OS                |
-| Hindi ma-access ang Pi nang headless     | Idagdag ang `ssh` file sa boot partition              |
+| Hindi lumilitaw ang device sa network    | Tingnan ang IP gamit ang: `hostname -I`                 |
+| Mabagal na Wi-Fi / hindi matatag na koneksyon | Mas piliin ang 2.4 GHz band at i-update ang OS                |
+| Hindi ma-access ang Pi nang walang monitor     | Idagdag ang `ssh` file sa boot partition              |
 
 ---
 
-## 5. Mga Isyu sa Performance
+## 5. Mga Isyu sa Pagganap
 
-### ❗ Mabagal tumakbo ang Raspberry Pi / may lag
+### ❗ Mabagal tumakbo ang Raspberry Pi / at mabagal tumugon
 
-Isara ang mga hindi ginagamit na application
+Isara ang mga application na hindi ginagamit
 
-Bawasan ang mga serbisyo sa background
+Bawasan ang mga serbisyong tumatakbo sa background
 
 Gumamit ng Lite OS kung hindi kailangan ng desktop
 
 Tiyaking sapat ang suplay ng kuryente (5V/3A o mas mataas)
 
-* **Suriin ang paggamit ng CPU / paggamit ng memory:** 
+* **Tingnan ang paggamit ng CPU / at memorya:** 
   ```bash
   top
   htop
   ```
-* **mga isyu sa storage:**
+* **Mga isyu sa storage:**
   ```bash
   sudo apt autoremove
   sudo apt clean

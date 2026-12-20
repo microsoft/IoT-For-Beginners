@@ -1,28 +1,28 @@
-# Ustaw timer - Wio Terminal
+# Ustawianie minutnika — Wio Terminal
 
-W tej części lekcji wywołasz swój kod serverless, aby zrozumieć mowę i ustawić timer na Wio Terminal na podstawie wyników.
+W tej części lekcji wywołasz swój kod bezserwerowy, aby rozpoznać wypowiedź, a następnie na podstawie uzyskanych wyników ustawisz minutnik na urządzeniu Wio Terminal.
 
-## Ustaw timer
+## Ustawianie minutnika
 
-Tekst, który wraca z wywołania funkcji zamiany mowy na tekst, musi zostać przesłany do Twojego kodu serverless, aby został przetworzony przez LUIS, który zwróci liczbę sekund dla timera. Ta liczba sekund może być użyta do ustawienia timera.
+Tekst otrzymany z wywołania zamiany mowy na tekst trzeba wysłać do kodu bezserwerowego, aby został przetworzony przez LUIS. W odpowiedzi otrzymamy liczbę sekund, którą można wykorzystać do ustawienia minutnika.
 
-Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc nie ma standardowych klas timerów, jak w Pythonie czy innych językach wyższego poziomu. Zamiast tego możesz użyć bibliotek timerów, które działają poprzez mierzenie upływu czasu w funkcji `loop` i wywoływanie funkcji, gdy czas się skończy.
+Mikrokontrolery nie obsługują natywnie wielu wątków w Arduino, więc nie ma standardowych klas minutników, jakie można znaleźć podczas programowania w Pythonie lub innych językach wysokiego poziomu. Zamiast tego możesz użyć bibliotek minutników, które mierzą upływający czas za pomocą funkcji `loop` i wywołują funkcje po upływie określonego czasu.
 
-### Zadanie - wyślij tekst do funkcji serverless
+### Zadanie — wysłanie tekstu do funkcji bezserwerowej
 
-1. Otwórz projekt `smart-timer` w VS Code, jeśli nie jest już otwarty.
+1. Otwórz `smart-timer` projekt w VS Code, jeśli nie jest już otwarty.
 
-1. Otwórz plik nagłówkowy `config.h` i dodaj URL dla swojej aplikacji funkcji:
+1. Otwórz plik `config.h` nagłówkowy i dodaj adres URL aplikacji funkcji:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Zamień `<URL>` na URL dla swojej aplikacji funkcji, który uzyskałeś w ostatnim kroku poprzedniej lekcji, wskazując adres IP lokalnej maszyny, na której działa aplikacja funkcji.
+    Zastąp `<URL>` adresem URL aplikacji funkcji uzyskanym w poprzednim kroku poprzedniej lekcji, wskazującym adres IP komputera lokalnego, na którym działa aplikacja funkcji.
 
-1. Utwórz nowy plik w folderze `src` o nazwie `language_understanding.h`. Będzie on używany do zdefiniowania klasy, która wyśle rozpoznaną mowę do Twojej aplikacji funkcji, aby została przekształcona na sekundy za pomocą LUIS.
+1. Utwórz nowy plik w folderze `src` o nazwie `language_understanding.h`. Posłuży on do zdefiniowania klasy, która wyśle rozpoznaną mowę do aplikacji funkcji, aby za pomocą LUIS przekształcić ją w liczbę sekund.
 
-1. Dodaj następujące elementy na początku tego pliku:
+1. Dodaj na początku tego pliku następujący kod:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     #include "config.h"
     ```
 
-    To zawiera potrzebne pliki nagłówkowe.
+    Dołącza on wymagane pliki nagłówkowe.
 
-1. Zdefiniuj klasę o nazwie `LanguageUnderstanding` i zadeklaruj instancję tej klasy:
+1. Zdefiniuj klasę o nazwie `LanguageUnderstanding`i zadeklaruj jej instancję:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Aby wywołać aplikację funkcji, musisz zadeklarować klienta WiFi. Dodaj następujące elementy do sekcji `private` klasy:
+1. Aby wywołać aplikację funkcji, musisz zadeklarować klienta Wi-Fi. Dodaj poniższy kod do sekcji `private` tej klasy:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. W sekcji `public` zadeklaruj metodę o nazwie `GetTimerDuration`, aby wywołać aplikację funkcji:
+1. W sekcji `public` zadeklaruj metodę o nazwie `GetTimerDuration` służącą do wywołania aplikacji funkcji:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     }
     ```
 
-1. W metodzie `GetTimerDuration` dodaj następujący kod, aby zbudować JSON, który zostanie wysłany do aplikacji funkcji:
+1. W metodzie `GetTimerDuration` dodaj poniższy kod, aby utworzyć obiekt JSON do wysłania do aplikacji funkcji:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     serializeJson(doc, body);
     ```
 
-    To konwertuje tekst przekazany do metody `GetTimerDuration` na następujący JSON:
+    Kod ten przekształca tekst przekazany do metody `GetTimerDuration` w następujący obiekt JSON:
 
     ```json
     {
@@ -83,7 +83,7 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
 
     gdzie `<text>` to tekst przekazany do funkcji.
 
-1. Poniżej tego dodaj następujący kod, aby wywołać aplikację funkcji:
+1. Poniżej dodaj następujący kod, aby wywołać aplikację funkcji:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    To wykonuje żądanie POST do aplikacji funkcji, przekazując ciało JSON i uzyskując kod odpowiedzi.
+    Kod ten wysyła do aplikacji funkcji żądanie POST z treścią JSON i pobiera kod odpowiedzi.
 
-1. Dodaj następujący kod poniżej tego:
+1. Dodaj poniższy kod:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     }
     ```
 
-    Ten kod sprawdza kod odpowiedzi. Jeśli wynosi 200 (sukces), liczba sekund dla timera jest pobierana z ciała odpowiedzi. W przeciwnym razie błąd jest wysyłany do monitora szeregowego, a liczba sekund jest ustawiana na 0.
+    Kod ten sprawdza kod odpowiedzi. Jeśli wynosi on 200 (— czyli oznacza powodzenie —)z treści odpowiedzi pobierana jest liczba sekund minutnika. W przeciwnym razie do monitora portu szeregowego wysyłany jest komunikat o błędzie, a liczba sekund jest ustawiana na 0.
 
-1. Dodaj następujący kod na końcu tej metody, aby zamknąć połączenie HTTP i zwrócić liczbę sekund:
+1. Dodaj poniższy kod na końcu tej metody, aby zamknąć połączenie HTTP i zwrócić liczbę sekund:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Mikrokontrolery nie mają natywnego wsparcia dla wielu wątków w Arduino, więc
     return seconds;
     ```
 
-1. W pliku `main.cpp` dołącz ten nowy nagłówek:
+1. W pliku `main.cpp` dołącz ten nowy plik nagłówkowy:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Na końcu funkcji `processAudio` wywołaj metodę `GetTimerDuration`, aby uzyskać czas trwania timera:
+1. Na końcu funkcji `processAudio` wywołaj metodę `GetTimerDuration` aby pobrać czas działania minutnika:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    To konwertuje tekst z wywołania klasy `SpeechToText` na liczbę sekund dla timera.
+    Kod ten przekształca tekst uzyskany z wywołania klasy `SpeechToText` w liczbę sekund działania minutnika.
 
-### Zadanie - ustaw timer
+### Zadanie — ustawienie minutnika
 
-Liczba sekund może być użyta do ustawienia timera.
+Liczbę sekund można wykorzystać do ustawienia minutnika.
 
-1. Dodaj następującą zależność biblioteki do pliku `platformio.ini`, aby dodać bibliotekę do ustawienia timera:
+1. Dodaj poniższą zależność biblioteki do pliku `platformio.ini` aby dodać bibliotekę do obsługi minutnika:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Dodaj dyrektywę `include` dla tej biblioteki do pliku `main.cpp`:
+1. Dodaj dyrektywę include tej biblioteki do pliku `main.cpp` :
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Nad funkcją `processAudio` dodaj następujący kod:
+1. Powyżej funkcji `processAudio` dodaj następujący kod:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Ten kod deklaruje timer o nazwie `timer`.
+    Kod ten deklaruje minutnik o nazwie `timer`.
 
-1. Poniżej tego dodaj następujący kod:
+1. Poniżej dodaj następujący kod:
 
     ```cpp
     void say(String text)
@@ -174,7 +174,7 @@ Liczba sekund może być użyta do ustawienia timera.
     }
     ```
 
-    Ta funkcja `say` ostatecznie przekształci tekst na mowę, ale na razie będzie tylko zapisywać przekazany tekst do monitora szeregowego.
+    Ta funkcja `say` ostatecznie będzie przekształcać tekst na mowę, ale na razie po prostu zapisuje przekazany tekst w monitorze portu szeregowego.
 
 1. Poniżej funkcji `say` dodaj następujący kod:
 
@@ -186,9 +186,9 @@ Liczba sekund może być użyta do ustawienia timera.
     }
     ```
 
-    To jest funkcja zwrotna, która zostanie wywołana, gdy timer wygaśnie. Przekazywana jest wiadomość do wypowiedzenia, gdy timer wygaśnie. Timery mogą się powtarzać, a to może być kontrolowane przez wartość zwrotną tej funkcji zwrotnej - tutaj zwraca `false`, aby poinformować timer, że nie ma się uruchamiać ponownie.
+    Jest to funkcja wywołania zwrotnego, która zostanie wywołana po upływie czasu minutnika. Przekazywany jest jej komunikat informujący o zakończeniu odliczania. Minutniki mogą się powtarzać, a steruje tym wartość zwracana przez tę funkcję wywołania zwrotnego — zwraca ona `false`, aby poinformować minutnik, że nie ma uruchamiać się ponownie.
 
-1. Dodaj następujący kod na końcu funkcji `processAudio`:
+1. Dodaj poniższy kod na końcu funkcji `processAudio` :
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Liczba sekund może być użyta do ustawienia timera.
     int seconds = total_seconds % 60;
     ```
 
-    Ten kod sprawdza całkowitą liczbę sekund, a jeśli wynosi 0, zwraca się z wywołania funkcji, aby nie ustawiać timerów. Następnie konwertuje całkowitą liczbę sekund na minuty i sekundy.
+    Kod ten sprawdza łączną liczbę sekund i jeśli wynosi ona 0, kończy działanie funkcji, dzięki czemu nie zostanie ustawiony żaden minutnik. Następnie przekształca łączną liczbę sekund na minuty i sekundy.
 
-1. Poniżej tego kodu dodaj następujący kod, aby utworzyć wiadomość do wypowiedzenia, gdy timer zostanie uruchomiony:
+1. Poniżej tego kodu dodaj poniższy fragment, aby utworzyć komunikat informujący o rozpoczęciu odliczania:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Liczba sekund może być użyta do ustawienia timera.
     begin_message += "timer started.";
     ```
 
-1. Poniżej tego dodaj podobny kod, aby utworzyć wiadomość do wypowiedzenia, gdy timer wygaśnie:
+1. Poniżej dodaj podobny kod, aby utworzyć komunikat informujący o zakończeniu odliczania:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Liczba sekund może być użyta do ustawienia timera.
     end_message += "timer.";
     ```
 
-1. Po tym wypowiedz wiadomość o uruchomieniu timera:
+1. Następnie wyświetl komunikat o rozpoczęciu odliczania:
 
     ```cpp
     say(begin_message);
     ```
 
-1. Na końcu tej funkcji uruchom timer:
+1. Na końcu tej funkcji uruchom minutnik:
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    To uruchamia timer. Timer jest ustawiany w milisekundach, więc całkowita liczba sekund jest mnożona przez 1,000, aby przekształcić ją na milisekundy. Funkcja `timerExpired` jest przekazywana jako funkcja zwrotna, a `end_message` jest przekazywana jako argument do funkcji zwrotnej. Ta funkcja zwrotna przyjmuje tylko argumenty typu `void *`, więc ciąg znaków jest odpowiednio konwertowany.
+    Uruchamia to minutnik. Czas minutnika podaje się w milisekundach, dlatego łączną liczbę sekund mnoży się przez 1000, aby przeliczyć ją na milisekundy. Funkcja `timerExpired` jest przekazywana jako funkcja wywołania zwrotnego, a `end_message` jest przekazywany jako argument dla tej funkcji. Ta funkcja wywołania zwrotnego przyjmuje tylko `void *` argument, dlatego ciąg znaków jest odpowiednio konwertowany.
 
-1. Na koniec timer musi *tykać*, a to jest robione w funkcji `loop`. Dodaj następujący kod na końcu funkcji `loop`:
+1. Na koniec minutnik musi *tykać*, — odbywa się to w funkcji `loop` . Dodaj poniższy kod na końcu funkcji `loop` :
 
     ```cpp
     timer.tick();
     ```
 
-1. Zbuduj ten kod, wgraj go na swój Wio Terminal i przetestuj go przez monitor szeregowy. Gdy zobaczysz `Ready` w monitorze szeregowym, naciśnij przycisk C (ten po lewej stronie, najbliżej przełącznika zasilania) i mów. 4 sekundy dźwięku zostaną przechwycone, przekształcone na tekst, a następnie przesłane do Twojej aplikacji funkcji, a timer zostanie ustawiony. Upewnij się, że Twoja aplikacja funkcji działa lokalnie.
+1. Skompiluj ten kod, wgraj go na urządzenie Wio Terminal i przetestuj za pomocą monitora portu szeregowego. Gdy zobaczysz `Ready` w monitorze portu szeregowego, naciśnij przycisk C (ten po lewej stronie, najbliżej przełącznika zasilania), i zacznij mówić. Zostaną zarejestrowane 4 sekundy dźwięku, który zostanie przekształcony na tekst, a następnie wysłany do aplikacji funkcji; uruchomiony zostanie minutnik. Upewnij się, że aplikacja funkcji działa lokalnie.
 
-    Zobaczysz, kiedy timer się uruchomi i kiedy się zakończy.
+    Zobaczysz komunikat o rozpoczęciu, a następnie o zakończeniu odliczania.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,9 +282,13 @@ Liczba sekund może być użyta do ustawienia timera.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Twój program timera zakończył się sukcesem!
+😀 Program minutnika działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż staramy się zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,23 @@
-# Kaastöö
+# Kaastöö tegemine
 
-See projekt tervitab kaastööd ja ettepanekuid. Enamik kaastöid nõuab, et te nõustuksite Kaastöö Litsentsilepinguga (CLA), mis kinnitab, et teil on õigus anda meile luba teie panuse kasutamiseks ja et te seda tegelikult teete. Lisateabe saamiseks külastage https://cla.microsoft.com.
+See projekt ootab kaastöid ja ettepanekuid. Enamiku kaastööde tegemiseks peate
+nõustuma kaastöölise litsentsilepinguga (CLA) kinnitades, et teil on õigus
+ning annate meile tegelikult õiguse oma kaastööd kasutada. Lisateavet leiate aadressilt
+https://cla.microsoft.com.
 
-> Tähtis: selle repo teksti tõlkimisel veenduge, et te ei kasutaks masintõlget. Me kontrollime tõlkeid kogukonna kaudu, seega palun tehke tõlkeid ainult keeltes, milles olete vilunud.
+> Tähtis! Selles hoidlas teksti tõlkides ärge kasutage masintõlget. Kontrollime tõlkeid kogukonna abiga, seega pakkuge end tõlkima ainult keeltesse, mida oskate hästi.
 
-Kui esitate pull request'i, määrab CLA-bot automaatselt, kas peate CLA-d esitama, ja lisab PR-le vastavad märgised (nt silt, kommentaar). Järgige lihtsalt boti antud juhiseid. Seda peate tegema ainult üks kord kõigi meie CLA-d kasutavate repositooriumide puhul.
+Kui esitate pull request'i, teeb CLA-bot automaatselt kindlaks, kas peate
+esitama CLA ja lisab pull request'ile asjakohase märgistuse (nt sildi või kommentaari). Järgige lihtsalt
+boti antud juhiseid. Seda tuleb teha ainult üks kord kõigi meie CLA-d kasutavate hoidlate jaoks.
 
-See projekt on omaks võtnud [Microsofti avatud lähtekoodi käitumisjuhendi](https://opensource.microsoft.com/codeofconduct/).
-Lisateabe saamiseks lugege [käitumisjuhendi KKK-d](https://opensource.microsoft.com/codeofconduct/faq/) 
-või võtke ühendust [opencode@microsoft.com](mailto:opencode@microsoft.com), kui teil on täiendavaid küsimusi või kommentaare.
+See projekt on kasutusele võtnud [Microsofti avatud lähtekoodi käitumisjuhendi](https://opensource.microsoft.com/codeofconduct/).
+Lisateavet leiate [käitumisjuhendi KKK-st](https://opensource.microsoft.com/codeofconduct/faq/)
+või võtke ühendust aadressil [opencode@microsoft.com](mailto:opencode@microsoft.com) kui teil on veel küsimusi või kommentaare.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

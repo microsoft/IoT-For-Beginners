@@ -1,18 +1,18 @@
 # Sterowanie przekaźnikiem — Wio Terminal
 
-W tej części lekcji dodasz do urządzenia Wio Terminal przekaźnik oraz czujnik wilgotności gleby, a następnie będziesz sterować przekaźnikiem na podstawie poziomu wilgotności gleby.
+W tej części lekcji dodasz do Wio Terminala przekaźnik, oprócz czujnika wilgotności gleby, i będziesz nim sterować na podstawie poziomu wilgotności gleby.
 
 ## Sprzęt
 
-Do urządzenia Wio Terminal potrzebny jest przekaźnik.
+Do Wio Terminala potrzebny jest przekaźnik.
 
-Użyjesz [przekaźnika Grove](https://www.seeedstudio.com/Grove-Relay.html), czyli przekaźnika normalnie otwartego (co oznacza, że obwód wyjściowy jest otwarty lub rozłączony, gdy do przekaźnika nie jest wysyłany sygnał) który obsługuje obwody wyjściowe o parametrach do 250 V i 10 A.
+Przekaźnik, którego użyjesz, to [przekaźnik Grove](https://www.seeedstudio.com/Grove-Relay.html), czyli przekaźnik normalnie otwarty (co oznacza, że obwód wyjściowy jest otwarty lub rozłączony, gdy do przekaźnika nie jest wysyłany żaden sygnał) który może obsługiwać obwody wyjściowe o napięciu do 250 V i natężeniu 10 A.
 
-To cyfrowy element wykonawczy, dlatego podłącza się go do pinów cyfrowych urządzenia Wio Terminal. Wspólny port analogowo-/cyfrowy jest już używany przez czujnik wilgotności gleby, więc przekaźnik podłącza się do drugiego portu, który jest wspólnym portem I<sub>2</sub>C i portem cyfrowym.
+To cyfrowy element wykonawczy, więc podłącza się go do cyfrowych pinów Wio Terminala. Połączony port analogowy/cyfrowy jest już używany przez czujnik wilgotności gleby, więc podłącz przekaźnik do drugiego portu, będącego połączonym portem I<sub>2</sub>C i cyfrowym.
 
 ### Podłącz przekaźnik
 
-Przekaźnik Grove można podłączyć do cyfrowego portu urządzenia Wio Terminal.
+Przekaźnik Grove można podłączyć do cyfrowego portu Wio Terminala.
 
 #### Zadanie
 
@@ -20,31 +20,31 @@ Podłącz przekaźnik.
 
 ![Przekaźnik Grove](../../../../../translated_images/pl/grove-relay.d426958ca210fbd0.webp)
 
-1. Podłącz jeden koniec kabla Grove do gniazda w przekaźniku. Pasuje tylko w jednym kierunku.
+1. Włóż jeden koniec przewodu Grove do gniazda przekaźnika. Można go włożyć tylko w jeden sposób.
 
-1. Odłącz urządzenie Wio Terminal od komputera i innych źródeł zasilania, a następnie podłącz drugi koniec kabla Grove do lewego gniazda Grove urządzenia Wio Terminal, patrząc na ekran. Pozostaw czujnik wilgotności gleby podłączony do prawego gniazda.
+1. Gdy Wio Terminal jest odłączony od komputera i innych źródeł zasilania, podłącz drugi koniec przewodu Grove do lewego gniazda Grove w Wio Terminalu, patrząc na ekran. Pozostaw czujnik wilgotności gleby podłączony do prawego gniazda.
 
-![Przekaźnik Grove podłączony do lewego gniazda, a czujnik wilgotności gleby do prawego gniazda](../../../../../translated_images/pl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Przekaźnik Grove podłączony do lewego gniazda, a czujnik wilgotności gleby do prawego](../../../../../translated_images/pl/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Umieść czujnik wilgotności gleby w ziemi, jeśli nie został tam umieszczony podczas poprzedniej lekcji.
+1. Włóż czujnik wilgotności gleby do ziemi, jeśli nie został tam jeszcze umieszczony podczas poprzedniej lekcji.
 
 ## Programowanie przekaźnika
 
-Możesz teraz zaprogramować urządzenie Wio Terminal, aby korzystało z podłączonego przekaźnika.
+Możesz teraz zaprogramować Wio Terminal tak, aby korzystał z podłączonego przekaźnika.
 
 ### Zadanie
 
 Zaprogramuj urządzenie.
 
-1. Otwórz `soil-moisture-sensor` projekt z poprzedniej lekcji w VS Code, jeśli nie jest jeszcze otwarty. Będziesz go teraz rozbudowywać.
+1. Otwórz `soil-moisture-sensor` projekt z poprzedniej lekcji w VS Code, jeśli nie jest już otwarty. Będziesz go rozbudowywać.
 
-2. Dla tego elementu wykonawczego nie ma biblioteki — jest to cyfrowy element wykonawczy sterowany sygnałem wysokim lub niskim. Aby go włączyć, wysyłasz do pinu sygnał wysoki (3,3 V), a aby go wyłączyć, wysyłasz sygnał niski (0 V). Możesz to zrobić za pomocą wbudowanej funkcji Arduino. Zacznij od dodania poniższego kodu na końcu funkcji [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Na początek dodaj poniższy kod na końcu funkcji `setup` aby skonfigurować wspólny port I<sub>2</sub>C/i port cyfrowy jako pin wyjściowy, który będzie wysyłać napięcie do przekaźnika:
+2. Dla tego elementu wykonawczego nie ma biblioteki — jest to cyfrowy element wykonawczy sterowany sygnałem wysokim lub niskim. Aby go włączyć, wysyła się do pinu sygnał wysoki (3,3 V), a aby go wyłączyć — sygnał niski (0 V). Możesz do tego użyć wbudowanej funkcji Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Zacznij od dodania poniższego kodu na końcu funkcji `setup` służącej do konfiguracji połączonego portu I<sub>2</sub>C/cyfrowego jako pinu wyjściowego, który będzie wysyłać napięcie do przekaźnika:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` to numer portu wspólnego portu I<sub>2</sub>C/i portu cyfrowego.
+    `PIN_WIRE_SCL` to numer portu połączonego portu I<sub>2</sub>C/cyfrowego.
 
 1. Aby sprawdzić, czy przekaźnik działa, dodaj poniższy kod do funkcji `loop` , poniżej ostatniego `delay`:
 
@@ -54,17 +54,17 @@ Zaprogramuj urządzenie.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Kod wysyła sygnał wysoki do pinu, do którego podłączony jest przekaźnik, aby go włączyć, czeka 500 ms (pół sekundy), a następnie wysyła sygnał niski, aby wyłączyć przekaźnik.
+    Kod zapisuje sygnał wysoki na pinie, do którego podłączony jest przekaźnik, aby go włączyć, odczekuje 500 ms (pół sekundy), a następnie zapisuje sygnał niski, aby wyłączyć przekaźnik.
 
-1. Skompiluj kod i wgraj go do urządzenia Wio Terminal.
+1. Skompiluj kod i wgraj go do Wio Terminala.
 
-1. Po wgraniu kodu przekaźnik będzie włączać się i wyłączać co 10 sekund, z półsekundowym odstępem między włączeniem a wyłączeniem. Usłyszysz kliknięcie przekaźnika przy włączaniu i wyłączaniu. Dioda LED na płytce Grove zaświeci się, gdy przekaźnik będzie włączony, i zgaśnie, gdy będzie wyłączony.
+1. Po wgraniu kodu przekaźnik będzie włączać się i wyłączać co 10 sekund, z półsekundowym odstępem między włączeniem a wyłączeniem. Usłyszysz kliknięcie przy włączaniu i wyłączaniu przekaźnika. Dioda LED na płytce Grove zaświeci się, gdy przekaźnik będzie włączony, i zgaśnie po jego wyłączeniu.
 
-    ![Przekaźnik włączający się i wyłączający](../../../../../images/relay-turn-on-off.gif)
+    ![Włączanie i wyłączanie przekaźnika](../../../../../images/relay-turn-on-off.gif)
 
 ## Sterowanie przekaźnikiem na podstawie wilgotności gleby
 
-Skoro przekaźnik działa, możesz sterować nim na podstawie odczytów wilgotności gleby.
+Teraz, gdy przekaźnik działa, można sterować nim w odpowiedzi na odczyty wilgotności gleby.
 
 ### Zadanie
 
@@ -85,13 +85,13 @@ Steruj przekaźnikiem.
     }
     ```
 
-    Ten kod sprawdza poziom wilgotności gleby odczytany przez czujnik. Jeśli wartość przekracza 450, włącza przekaźnik, a gdy spadnie poniżej 450 — wyłącza go.
+    Ten kod sprawdza poziom wilgotności gleby odczytany przez czujnik. Jeśli wartość przekracza 450, włącza przekaźnik, a wyłącza go, gdy spadnie poniżej 450.
 
     > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Skompiluj kod i wgraj go do urządzenia Wio Terminal.
+1. Skompiluj kod i wgraj go do Wio Terminala.
 
-1. Monitoruj urządzenie za pomocą monitora portu szeregowego. Zobaczysz, jak przekaźnik włącza się i wyłącza zależnie od poziomu wilgotności gleby. Wypróbuj go w suchej ziemi, a następnie podlej ją.
+1. Monitoruj urządzenie za pomocą monitora portu szeregowego. Zobaczysz, że przekaźnik włącza się lub wyłącza w zależności od poziomu wilgotności gleby. Sprawdź działanie w suchej glebie, a następnie dodaj wody.
 
     ```output
     Soil Moisture: 638
@@ -104,7 +104,7 @@ Steruj przekaźnikiem.
 
 > 💁 Ten kod znajdziesz w folderze [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Udało się! Twój program sterujący przekaźnikiem za pomocą czujnika wilgotności gleby działa.!
+😀 Udało się — Twój program sterujący przekaźnikiem za pomocą czujnika wilgotności gleby działa!!
 
 ---
 

@@ -1,14 +1,14 @@
-# תרגום דיבור - התקן IoT וירטואלי
+# תרגום דיבור — מכשיר IoT וירטואלי
 
-בחלק זה של השיעור, תכתבו קוד לתרגום דיבור בעת המרתו לטקסט באמצעות שירות הדיבור, ולאחר מכן תתרגמו את הטקסט באמצעות שירות התרגום לפני יצירת תגובה מדוברת.
+בחלק זה של השיעור תכתבו קוד לתרגום דיבור בזמן ההמרה שלו לטקסט באמצעות שירות הדיבור, ולאחר מכן לתרגום הטקסט באמצעות שירות Translator לפני יצירת מענה מדובר.
 
 ## שימוש בשירות הדיבור לתרגום דיבור
 
-שירות הדיבור יכול לקחת דיבור ולהמיר אותו לא רק לטקסט באותה שפה, אלא גם לתרגם את הפלט לשפות אחרות.
+שירות הדיבור יכול לקבל דיבור ולהמיר אותו לטקסט לא רק באותה שפה, אלא גם לתרגם את הפלט לשפות אחרות.
 
-### משימה - שימוש בשירות הדיבור לתרגום דיבור
+### משימה — שימוש בשירות הדיבור לתרגום דיבור
 
-1. פתחו את פרויקט `smart-timer` ב-VS Code, וודאו שהסביבה הווירטואלית נטענה בטרמינל.
+1. פתחו את `smart-timer` הפרויקט ב־VS Code, וודאו שהסביבה הווירטואלית נטענה במסוף.
 
 1. הוסיפו את פקודות הייבוא הבאות מתחת לפקודות הייבוא הקיימות:
 
@@ -18,28 +18,28 @@
     import requests
     ```
 
-    פקודות אלו מייבאות מחלקות המשמשות לתרגום דיבור, וספריית `requests` שתשמש לביצוע קריאה לשירות התרגום בהמשך השיעור.
+    פעולה זו מייבאת מחלקות המשמשות לתרגום דיבור, וכן ספריית `requests` שתשמש בהמשך השיעור לביצוע קריאה לשירות Translator.
 
-1. הטיימר החכם שלכם יוגדר עם שתי שפות - השפה של השרת ששימשה לאימון LUIS (אותה שפה משמשת גם לבניית ההודעות המדוברות למשתמש), והשפה המדוברת על ידי המשתמש. עדכנו את המשתנה `language` לשפה שתדובר על ידי המשתמש, והוסיפו משתנה חדש בשם `server_language` עבור השפה ששימשה לאימון LUIS:
+1. לטיימר החכם שלכם יהיו שתי שפות מוגדרות — שפת השרת ששימשה לאימון LUIS (באותה שפה משתמשים גם ליצירת ההודעות שיושמעו למשתמש), והשפה שבה המשתמש מדבר. עדכנו את המשתנה `language` כך שייצג את השפה שבה המשתמש ידבר, והוסיפו משתנה חדש בשם `server_language` עבור השפה ששימשה לאימון LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    החליפו את `<user language>` בשם האזור של השפה שבה תדברו, לדוגמה `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
+    החליפו את `<user language>` בשם המקומי של השפה שבה תדברו, לדוגמה `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
 
-    החליפו את `<server language>` בשם האזור של השפה ששימשה לאימון LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    תוכלו למצוא רשימה של השפות הנתמכות ושמות האזורים שלהן בתיעוד [Language and voice support](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) באתר Microsoft Docs.
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 אם אינכם דוברים מספר שפות, תוכלו להשתמש בשירות כמו [Bing Translate](https://www.bing.com/translator) או [Google Translate](https://translate.google.com) כדי לתרגם מהשפה המועדפת עליכם לשפה אחרת. שירותים אלו יכולים גם להשמיע את הטקסט המתורגם. שימו לב שמזהה הדיבור עשוי להתעלם מחלק מהפלט הקולי של המכשיר שלכם, ולכן ייתכן שתצטרכו להשתמש במכשיר נוסף כדי להשמיע את הטקסט המתורגם.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > לדוגמה, אם אימנתם את LUIS באנגלית, אך ברצונכם להשתמש בצרפתית כשפת המשתמש, תוכלו לתרגם משפטים כמו "הגדר טיימר של 2 דקות ו-27 שניות" מאנגלית לצרפתית באמצעות Bing Translate, ואז להשתמש בכפתור **Listen translation** כדי לדבר את התרגום למיקרופון שלכם.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![כפתור האזנה לתרגום ב-Bing Translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
 
-1. החליפו את ההצהרות `recognizer_config` ו-`recognizer` עם הבאות:
+1. החליפו את ההכרזות על `recognizer_config` ועל `recognizer` בהכרזות הבאות:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    קוד זה יוצר תצורת תרגום לזיהוי דיבור בשפת המשתמש, ויצירת תרגומים בשפת המשתמש ובשפת השרת. לאחר מכן, הוא משתמש בתצורה זו כדי ליצור מזהה תרגום - מזהה דיבור שיכול לתרגם את הפלט של זיהוי הדיבור לשפות מרובות.
+    פעולה זו יוצרת הגדרת תרגום לזיהוי דיבור בשפת המשתמש וליצירת תרגומים בשפת המשתמש ובשפת השרת. לאחר מכן היא משתמשת בהגדרה זו כדי ליצור מזהה תרגום — מזהה דיבור שיכול לתרגם את הפלט של זיהוי הדיבור למספר שפות.
 
-    > 💁 יש לציין את השפה המקורית ב-`target_languages`, אחרת לא תקבלו תרגומים.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. עדכנו את הפונקציה `recognized`, והחליפו את כל תוכן הפונקציה עם הבאות:
+1. עדכנו את `recognized` הפונקציה, והחליפו את כל תוכנה בתוכן הבא:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@
             device_client.send_message(message)
     ```
 
-    קוד זה בודק אם האירוע של זיהוי הופעל בגלל שדיבור תורגם (אירוע זה יכול להיות מופעל בזמנים אחרים, כמו כאשר הדיבור זוהה אך לא תורגם). אם הדיבור תורגם, הוא מוצא את התרגום במילון `args.result.translations` שמתאים לשפת השרת.
+    הקוד הזה בודק אם אירוע הזיהוי הופעל בעקבות תרגום הדיבור (אירוע זה יכול להתרחש גם במקרים אחרים, למשל כשהדיבור זוהה אך לא תורגם). אם הדיבור תורגם, הקוד מוצא במילון `args.result.translations` את התרגום שתואם לשפת השרת.
 
-    מילון `args.result.translations` מקודד לפי חלק השפה של הגדרת האזור, ולא לפי ההגדרה המלאה. לדוגמה, אם תבקשו תרגום ל-`fr-FR` עבור צרפתית, המילון יכיל ערך עבור `fr`, ולא `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    הטקסט המתורגם נשלח לאחר מכן ל-IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. הריצו את הקוד כדי לבדוק את התרגומים. וודאו שהאפליקציה הפונקציונלית שלכם פועלת, ובקשו טיימר בשפת המשתמש, או על ידי דיבור בשפה זו בעצמכם, או באמצעות אפליקציית תרגום.
+1. הריצו את הקוד כדי לבדוק את התרגומים. ודאו שאפליקציית הפונקציות פועלת, ובקשו להגדיר טיימר בשפת המשתמש — אם תדברו בעצמכם בשפה הזאת או תשתמשו באפליקציית תרגום.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## תרגום טקסט באמצעות שירות התרגום
+## תרגום טקסט באמצעות שירות Translator
 
-שירות הדיבור אינו תומך בתרגום טקסט חזרה לדיבור, במקום זאת תוכלו להשתמש בשירות התרגום כדי לתרגם את הטקסט. לשירות זה יש ממשק API REST שתוכלו להשתמש בו לתרגום הטקסט.
+שירות הדיבור אינו תומך בתרגום טקסט בחזרה לדיבור. במקום זאת, אפשר להשתמש בשירות Translator כדי לתרגם את הטקסט. לשירות הזה יש REST API שבאמצעותו תוכלו לתרגם טקסט.
 
-### משימה - שימוש במשאב התרגום לתרגום טקסט
+### משימה — שימוש במשאב Translator לתרגום טקסט
 
-1. הוסיפו את מפתח ה-API של שירות התרגום מתחת ל-`speech_api_key`:
+1. הוסיפו את מפתח ה־API של Translator מתחת ל `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    החליפו את `<key>` במפתח ה-API של משאב שירות התרגום שלכם.
+    החליפו את `<key>` במפתח ה־API של משאב שירות Translator שלכם.
 
-1. מעל הפונקציה `say`, הגדירו פונקציה בשם `translate_text` שתתרגם טקסט משפת השרת לשפת המשתמש:
+1. מעל ל `say` הפונקציה, הגדירו פונקציה `translate_text` שתתרגם טקסט משפת השרת לשפת המשתמש:
 
     ```python
     def translate_text(text):
     ```
 
-1. בתוך הפונקציה הזו, הגדירו את ה-URL והכותרות לקריאת ה-API REST:
+1. בתוך הפונקציה הזאת, הגדירו את כתובת ה־URL ואת הכותרות לקריאת REST API:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@
     }
     ```
 
-    ה-URL עבור API זה אינו תלוי מיקום, במקום זאת המיקום מועבר ככותרת. מפתח ה-API משמש ישירות, ולכן בניגוד לשירות הדיבור אין צורך לקבל אסימון גישה מ-API מנפיק האסימונים.
+    כתובת ה־URL של ה־API הזה אינה תלויה במיקום; במקום זאת, המיקום מועבר בכותרת. משתמשים ישירות במפתח ה־API, ולכן בניגוד לשירות הדיבור, אין צורך לקבל אסימון גישה מ־API של מנפיק אסימונים.
 
-1. מתחת לכך, הגדירו את הפרמטרים והגוף לקריאה:
+1. מתחת להגדרות האלה, הגדירו את הפרמטרים ואת גוף הבקשה:
 
     ```python
     params = {
@@ -129,17 +129,17 @@
     }]
     ```
 
-    `params` מגדיר את הפרמטרים שיש להעביר לקריאת ה-API, ומעביר את השפות המקורית והיעד. קריאה זו תתרגם טקסט בשפה `from` לשפה `to`.
+    ה `params` מגדיר את הפרמטרים שיש להעביר לקריאת ה־API, כולל שפת המקור ושפת היעד. הקריאה הזאת תתרגם טקסט בשפה `from` לשפה `to` .
 
-    `body` מכיל את הטקסט לתרגום. זהו מערך, שכן ניתן לתרגם מספר בלוקים של טקסט באותה קריאה.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. בצעו את הקריאה ל-API REST, וקבלו את התגובה:
+1. בצעו את הקריאה ל־REST API וקבלו את התגובה:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    התגובה שמתקבלת היא מערך JSON, עם פריט אחד שמכיל את התרגומים. פריט זה כולל מערך של תרגומים לכל הפריטים שהועברו בגוף הקריאה.
+    התגובה שמתקבלת היא מערך JSON ובו פריט אחד שמכיל את התרגומים. בפריט הזה יש מערך של תרגומים לכל הפריטים שהועברו בגוף הבקשה.
 
     ```json
     [
@@ -154,13 +154,13 @@
     ]
     ```
 
-1. החזירו את המאפיין `text` מהתרגום הראשון מהפריט הראשון במערך:
+1. החזירו את המאפיין `test` מהתרגום הראשון שבפריט הראשון במערך:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. עדכנו את הפונקציה `say` כדי לתרגם את הטקסט לפני יצירת ה-SSML:
+1. עדכנו את הפונקציה `say` כדי לתרגם את הטקסט שיושמע לפני יצירת ה־SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@
     print('Translated:', text)
     ```
 
-    קוד זה גם מדפיס את הגרסאות המקוריות והמתורגמות של הטקסט לקונסול.
+    הקוד הזה גם מדפיס למסוף את הגרסאות המקורית והמתורגמת של הטקסט.
 
-1. הריצו את הקוד שלכם. וודאו שהאפליקציה הפונקציונלית שלכם פועלת, ובקשו טיימר בשפת המשתמש, או על ידי דיבור בשפה זו בעצמכם, או באמצעות אפליקציית תרגום.
+1. הריצו את הקוד. ודאו שאפליקציית הפונקציות פועלת, ובקשו להגדיר טיימר בשפת המשתמש — אם תדברו בעצמכם בשפה הזאת או תשתמשו באפליקציית תרגום.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 בשל הדרכים השונות לומר דברים בשפות שונות, ייתכן שתקבלו תרגומים השונים מעט מהדוגמאות שנתתם ל-LUIS. אם זה המקרה, הוסיפו עוד דוגמאות ל-LUIS, אימנו מחדש ואז פרסמו את המודל מחדש.
+    > 💁 מכיוון שיש דרכים שונות לומר דברים בשפות שונות, ייתכן שתקבלו תרגומים שונים מעט מהדוגמאות שסיפקתם ל־LUIS. במקרה כזה, הוסיפו דוגמאות נוספות ל־LUIS, אמנו מחדש ולאחר מכן פרסמו מחדש את המודל.
 
-> 💁 תוכלו למצוא את הקוד הזה בתיקיית [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 תוכלו למצוא את הקוד הזה בתיקייה [קוד/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 תוכנית הטיימר הרב-לשונית שלכם הייתה הצלחה!
+😀 יצרתם בהצלחה תוכנית טיימר רב־לשונית!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

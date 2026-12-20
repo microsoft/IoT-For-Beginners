@@ -1,19 +1,21 @@
-# MQTT'yi Diğer İletişim Protokolleriyle Karşılaştırma ve Kıyaslama
+# MQTT'yi diğer iletişim protokolleriyle karşılaştırın ve aralarındaki farkları inceleyin
 
-## Talimatlar
+## Yönergeler
 
-Bu ders, bir iletişim protokolü olarak MQTT'yi ele aldı. Bunun dışında AMQP ve HTTP/HTTPS gibi başka protokoller de bulunmaktadır.
+Bu derste bir iletişim protokolü olan MQTT ele alındı. AMQP ve HTTP/HTTPS dahil başka protokoller de vardır.
 
-Bu protokolleri araştırın ve MQTT ile karşılaştırın/kıyaslayın. Güç tüketimi, güvenlik ve bağlantılar kesildiğinde mesaj sürekliliği gibi konuları düşünün.
+Her ikisini de araştırın ve karşılaştırın/MQTT ile aralarındaki farkları inceleyin. Güç tüketimini, güvenliği ve bağlantı kesildiğinde mesajların kalıcılığını göz önünde bulundurun.
 
 ## Değerlendirme Ölçütleri
 
-| Kriter | Mükemmel | Yeterli | Geliştirmeye Açık |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
 | -------- | --------- | -------- | ----------------- |
-| AMQP'yi MQTT ile Karşılaştırma | AMQP'yi MQTT ile karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularını kapsar. | AMQP'yi MQTT ile kısmen karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularından ikisini kapsar. | AMQP'yi MQTT ile kısmen karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularından birini kapsar. |
-| HTTP/HTTPS'yi MQTT ile Karşılaştırma | HTTP/HTTPS'yi MQTT ile karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularını kapsar. | HTTP/HTTPS'yi MQTT ile kısmen karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularından ikisini kapsar. | HTTP/HTTPS'yi MQTT ile kısmen karşılaştırabilir ve güç, güvenlik ve mesaj sürekliliği konularından birini kapsar. |
+| AMQP'yi MQTT ile karşılaştırma | AMQP'yi MQTT ile karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimini, güvenliği ve mesaj kalıcılığını ele alır. | AMQP'yi MQTT ile kısmen karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimi, güvenlik ve mesaj kalıcılığı konularından ikisini ele alır. | AMQP'yi MQTT ile kısmen karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimi, güvenlik ve mesaj kalıcılığı konularından birini ele alır. |
+| HTTP/HTTPS'yi MQTT ile karşılaştırma | HTTP/HTTPS'yi MQTT ile karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimini, güvenliği ve mesaj kalıcılığını ele alır. | HTTP/HTTPS'yi MQTT ile kısmen karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimi, güvenlik ve mesaj kalıcılığı konularından ikisini ele alır. | HTTP/HTTPS'yi MQTT ile kısmen karşılaştırıp aralarındaki farkları ortaya koyabilir; güç tüketimi, güvenlik ve mesaj kalıcılığı konularından birini ele alır. |
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

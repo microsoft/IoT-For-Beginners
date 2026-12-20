@@ -1,168 +1,170 @@
-# Migrasikan Tumbuhan Anda ke Awan
+# Pindahkan tanaman anda ke awan
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-8.3f21f3c11159e6a0.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/ms/lesson-8.3f21f3c11159e6a0.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk melihat versi yang lebih besar.
 
-Pelajaran ini diajar sebagai sebahagian daripada [Projek IoT untuk Pemula 2 - Siri Pertanian Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) dari [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Pelajaran ini diajar sebagai sebahagian daripada [Siri Projek 2 IoT untuk Pemula - Pertanian Digital](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) daripada [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![Sambungkan peranti anda ke awan dengan Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
-## Kuiz Pra-Kuliah
+## Kuiz pra-pelajaran
 
-[Kuiz Pra-Kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
+[Kuiz pra-pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/15)
 
 ## Pengenalan
 
-Dalam pelajaran sebelumnya, anda telah belajar cara menyambungkan tumbuhan anda ke broker MQTT dan mengawal relay menggunakan kod pelayan yang dijalankan secara tempatan. Ini membentuk asas sistem penyiraman automatik yang disambungkan ke internet, yang digunakan dari tumbuhan individu di rumah hingga ke ladang komersial.
+Dalam pelajaran yang lalu, anda telah mempelajari cara menyambungkan tanaman anda kepada broker MQTT dan mengawal geganti daripada kod pelayan yang dijalankan secara setempat. Ini membentuk teras sistem penyiraman automatik bersambung Internet yang digunakan untuk segala-galanya, daripada tanaman individu di rumah hingga ladang komersial.
 
-Peranti IoT berkomunikasi dengan broker MQTT awam sebagai cara untuk menunjukkan prinsip asas, tetapi ini bukanlah cara yang paling boleh dipercayai atau selamat. Dalam pelajaran ini, anda akan belajar tentang awan dan keupayaan IoT yang disediakan oleh perkhidmatan awan awam. Anda juga akan belajar cara memindahkan tumbuhan anda ke salah satu perkhidmatan awan ini daripada broker MQTT awam.
+Peranti IoT berkomunikasi dengan broker MQTT awam untuk menunjukkan prinsip-prinsipnya, tetapi ini bukan cara yang paling boleh dipercayai atau selamat. Dalam pelajaran ini anda akan mempelajari tentang awan dan keupayaan IoT yang disediakan oleh perkhidmatan awan awam. Anda juga akan mempelajari cara memindahkan tanaman anda daripada broker MQTT awam kepada salah satu perkhidmatan awan ini.
 
-Dalam pelajaran ini, kita akan membincangkan:
+Dalam pelajaran ini kita akan membincangkan:
 
-* [Apa itu awan?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cipta langganan awan](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Perkhidmatan IoT awan](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Cipta perkhidmatan IoT di awan](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Berkomunikasi dengan IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Sambungkan peranti anda ke perkhidmatan IoT](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Apakah itu awan?](#what-is-the-cloud)
+* [Cipta langganan awan](#create-a-cloud-subscription)
+* [Perkhidmatan IoT awan](#cloud-iot-services)
+* [Cipta perkhidmatan IoT di awan](#create-an-iot-service-in-the-cloud)
+* [Berkomunikasi dengan IoT Hub](#communicate-with-iot-hub)
+* [Sambungkan peranti anda kepada perkhidmatan IoT](#connect-your-device-to-the-iot-service)
 
-## Apa itu awan?
+## Apakah itu awan?
 
-Sebelum adanya awan, apabila sesebuah syarikat ingin menyediakan perkhidmatan kepada pekerja mereka (seperti pangkalan data atau penyimpanan fail), atau kepada orang awam (seperti laman web), mereka akan membina dan mengurus pusat data. Ini boleh berkisar dari sebuah bilik dengan beberapa komputer, hingga sebuah bangunan dengan banyak komputer. Syarikat tersebut perlu menguruskan segalanya, termasuk:
+Sebelum adanya awan, apabila sesebuah syarikat mahu menyediakan perkhidmatan kepada pekerjanya (seperti pangkalan data atau storan fail), atau kepada orang awam (seperti laman web), mereka akan membina dan mengendalikan pusat data. Saiznya boleh merangkumi sebuah bilik dengan beberapa komputer hinggalah sebuah bangunan yang menempatkan banyak komputer. Syarikat itu akan menguruskan segala-galanya, termasuk:
 
 * Membeli komputer
 * Penyelenggaraan perkakasan
 * Bekalan kuasa dan penyejukan
 * Rangkaian
-* Keselamatan, termasuk keselamatan bangunan dan perisian pada komputer
+* Keselamatan, termasuk mengamankan bangunan dan perisian pada komputer
 * Pemasangan dan kemas kini perisian
 
-Ini boleh menjadi sangat mahal, memerlukan pelbagai pekerja yang mahir, dan sangat lambat untuk berubah apabila diperlukan. Sebagai contoh, jika sebuah kedai dalam talian perlu merancang untuk musim cuti yang sibuk, mereka perlu merancang berbulan-bulan lebih awal untuk membeli lebih banyak perkakasan, mengkonfigurasinya, memasangnya, dan memasang perisian untuk menjalankan proses jualan mereka. Selepas musim cuti berakhir dan jualan menurun, mereka akan dibiarkan dengan komputer yang telah dibayar tetapi tidak digunakan sehingga musim sibuk berikutnya.
+Ini boleh menjadi sangat mahal, memerlukan pelbagai pekerja mahir dan mengambil masa yang lama untuk diubah apabila perlu. Contohnya, jika kedai dalam talian perlu membuat persediaan untuk musim cuti yang sibuk, mereka perlu merancang beberapa bulan lebih awal untuk membeli lebih banyak perkakasan, mengkonfigurasikannya, memasangnya serta memasang perisian untuk menjalankan proses jualan mereka. Selepas musim cuti berakhir dan jualan kembali menurun, komputer yang telah dibayar itu akan terbiar sehingga musim sibuk yang seterusnya.
 
-✅ Adakah anda fikir ini membolehkan syarikat bergerak dengan pantas? Jika sebuah peruncit pakaian dalam talian tiba-tiba menjadi popular kerana seorang selebriti dilihat memakai pakaian mereka, adakah mereka dapat meningkatkan kuasa pengkomputeran mereka dengan cukup cepat untuk menyokong lonjakan pesanan secara tiba-tiba?
+✅ Pada pendapat anda, adakah ini membolehkan syarikat bergerak dengan pantas? Jika peruncit pakaian dalam talian tiba-tiba menjadi popular kerana seorang selebriti dilihat memakai pakaian mereka, adakah mereka dapat meningkatkan kuasa pengkomputeran dengan cukup pantas untuk menampung lonjakan pesanan yang mendadak?
 
-### Komputer orang lain
+### Komputer milik orang lain
 
-Awan sering kali disebut secara bergurau sebagai 'komputer orang lain'. Idea asalnya mudah - daripada membeli komputer, anda menyewa komputer orang lain. Orang lain, iaitu penyedia pengkomputeran awan, akan menguruskan pusat data yang besar. Mereka akan bertanggungjawab membeli dan memasang perkakasan, menguruskan bekalan kuasa dan penyejukan, rangkaian, keselamatan bangunan, kemas kini perkakasan dan perisian, segalanya. Sebagai pelanggan, anda akan menyewa komputer yang anda perlukan, menyewa lebih banyak apabila permintaan meningkat, kemudian mengurangkan jumlah yang anda sewa jika permintaan menurun. Pusat data awan ini terletak di seluruh dunia.
+Awan sering disebut secara bergurau sebagai 'komputer milik orang lain'. Idea asalnya mudah - daripada membeli komputer, anda menyewa komputer milik orang lain. Pihak lain, iaitu penyedia pengkomputeran awan, akan menguruskan pusat data yang besar. Mereka bertanggungjawab membeli dan memasang perkakasan, menguruskan bekalan kuasa dan penyejukan, rangkaian, keselamatan bangunan, kemas kini perkakasan dan perisian, serta segala-galanya. Sebagai pelanggan, anda menyewa komputer yang diperlukan, menyewa lebih banyak apabila permintaan meningkat, kemudian mengurangkan jumlah sewaan apabila permintaan menurun. Pusat data awan ini terdapat di seluruh dunia.
 
 ![Pusat data awan Microsoft](../../../../../translated_images/ms/azure-region-existing.73f704604f2aa6cb.webp)
-![Perancangan pengembangan pusat data awan Microsoft](../../../../../translated_images/ms/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Pengembangan terancang pusat data awan Microsoft](../../../../../translated_images/ms/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Pusat data ini boleh berukuran beberapa kilometer persegi. Imej di atas diambil beberapa tahun lalu di pusat data awan Microsoft, dan menunjukkan saiz awal, bersama dengan perancangan pengembangan. Kawasan yang telah dibersihkan untuk pengembangan adalah lebih dari 5 kilometer persegi.
+Pusat data ini boleh meliputi kawasan seluas beberapa kilometer persegi. Imej di atas diambil beberapa tahun lalu di pusat data awan Microsoft dan menunjukkan saiz awalnya serta pengembangan yang dirancang. Kawasan yang dibersihkan untuk pengembangan itu melebihi 5 kilometer persegi.
 
-> 💁 Pusat data ini memerlukan jumlah kuasa yang sangat besar sehingga ada yang mempunyai stesen janakuasa mereka sendiri. Disebabkan saiz dan tahap pelaburan daripada penyedia awan, mereka biasanya sangat mesra alam. Mereka lebih cekap daripada sejumlah besar pusat data kecil, mereka kebanyakannya menggunakan tenaga boleh diperbaharui, dan penyedia awan bekerja keras untuk mengurangkan pembaziran, mengurangkan penggunaan air, dan menanam semula hutan untuk menggantikan yang ditebang untuk menyediakan ruang membina pusat data. Anda boleh membaca lebih lanjut tentang bagaimana salah satu penyedia awan bekerja ke arah kelestarian di [laman kelestarian Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Pusat data ini memerlukan jumlah kuasa yang begitu besar sehingga sesetengahnya mempunyai stesen janakuasa sendiri. Oleh sebab saiznya dan tahap pelaburan daripada penyedia awan, pusat data ini biasanya sangat mesra alam. Pusat data ini lebih cekap berbanding sejumlah besar pusat data kecil, kebanyakannya menggunakan tenaga boleh baharu, dan penyedia awan berusaha keras untuk mengurangkan sisa, mengurangkan penggunaan air serta menanam semula hutan bagi menggantikan hutan yang ditebang untuk menyediakan ruang bagi pembinaan pusat data. Anda boleh membaca lebih lanjut tentang usaha salah satu penyedia awan dalam bidang kemampanan di [laman kemampanan Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Lakukan penyelidikan: Baca tentang awan utama seperti [Azure dari Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) atau [GCP dari Google](https://cloud.google.com). Berapa banyak pusat data yang mereka miliki, dan di mana lokasinya di dunia?
+✅ Buat kajian: Baca tentang perkhidmatan awan utama seperti [Azure daripada Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) atau [GCP daripada Google](https://cloud.google.com). Berapa banyak pusat data yang mereka miliki, dan di manakah lokasinya di seluruh dunia?
 
-Menggunakan awan membantu syarikat mengurangkan kos, dan membolehkan mereka fokus pada apa yang mereka lakukan dengan baik, meninggalkan kepakaran pengkomputeran awan kepada penyedia. Syarikat tidak lagi perlu menyewa atau membeli ruang pusat data, membayar penyedia yang berbeza untuk sambungan dan kuasa, atau menggaji pakar. Sebaliknya, mereka boleh membayar satu bil bulanan kepada penyedia awan untuk menguruskan segalanya.
+Penggunaan awan membantu mengurangkan kos syarikat dan membolehkan mereka menumpukan perhatian pada perkara yang mereka lakukan dengan terbaik, sementara kepakaran pengkomputeran awan diserahkan kepada penyedia. Syarikat tidak lagi perlu menyewa atau membeli ruang pusat data, membayar penyedia yang berbeza untuk sambungan dan kuasa, atau menggaji pakar. Sebaliknya, mereka boleh membayar satu bil bulanan kepada penyedia awan untuk menguruskan semuanya.
 
-Penyedia awan kemudian boleh menggunakan skala ekonomi untuk mengurangkan kos, membeli komputer secara pukal dengan harga yang lebih rendah, melabur dalam alat untuk mengurangkan beban kerja mereka untuk penyelenggaraan, malah mereka bentuk dan membina perkakasan mereka sendiri untuk meningkatkan tawaran awan mereka.
+Penyedia awan kemudiannya boleh memanfaatkan ekonomi skala untuk mengurangkan kos, membeli komputer secara pukal dengan harga lebih rendah, melabur dalam peralatan untuk mengurangkan beban kerja penyelenggaraan, malah mereka bentuk dan membina perkakasan sendiri untuk menambah baik tawaran awan mereka.
 
 ### Microsoft Azure
 
-Azure ialah awan untuk pembangun dari Microsoft, dan ini adalah awan yang akan anda gunakan untuk pelajaran ini. Video di bawah memberikan gambaran ringkas tentang Azure:
+Azure ialah awan pembangun daripada Microsoft, dan inilah awan yang akan anda gunakan untuk pelajaran ini. Video di bawah memberikan gambaran ringkas tentang Azure:
 
-[![Video gambaran Azure](../../../../../translated_images/ms/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Video gambaran keseluruhan Azure](../../../../../translated_images/ms/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
 ## Cipta langganan awan
 
-Untuk menggunakan perkhidmatan di awan, anda perlu mendaftar untuk langganan dengan penyedia awan. Untuk pelajaran ini, anda akan mendaftar untuk langganan Microsoft Azure. Jika anda sudah mempunyai langganan Azure, anda boleh melangkau tugasan ini. Butiran langganan yang diterangkan di sini adalah betul pada masa penulisan, tetapi mungkin berubah.
+Untuk menggunakan perkhidmatan di awan, anda perlu mendaftar untuk mendapatkan langganan dengan penyedia awan. Untuk pelajaran ini, anda akan mendaftar untuk langganan Microsoft Azure. Jika anda sudah mempunyai langganan Azure, anda boleh melangkau tugasan ini. Butiran langganan yang diterangkan di sini adalah tepat pada masa penulisan, tetapi mungkin berubah.
 
-> 💁 Jika anda mengakses pelajaran ini melalui sekolah anda, anda mungkin sudah mempunyai langganan Azure yang tersedia untuk anda. Periksa dengan guru anda.
+> 💁 Jika anda mengikuti pelajaran ini melalui sekolah anda, anda mungkin sudah mempunyai langganan Azure. Semak dengan guru anda.
 
 Terdapat dua jenis langganan Azure percuma yang boleh anda daftar:
 
-* **Azure untuk Pelajar** - Ini adalah langganan yang direka untuk pelajar berumur 18+. Anda tidak memerlukan kad kredit untuk mendaftar, dan anda menggunakan alamat e-mel sekolah anda untuk mengesahkan bahawa anda seorang pelajar. Apabila anda mendaftar, anda mendapat US$100 untuk dibelanjakan pada sumber awan, bersama dengan perkhidmatan percuma termasuk versi percuma perkhidmatan IoT. Ini berlangsung selama 12 bulan, dan anda boleh memperbaharui setiap tahun selagi anda kekal sebagai pelajar.
+* **Azure for Students** - Ini ialah langganan yang direka untuk pelajar berumur 18 tahun ke atas. Anda tidak memerlukan kad kredit untuk mendaftar, dan anda menggunakan alamat e-mel sekolah untuk mengesahkan bahawa anda seorang pelajar. Apabila mendaftar, anda akan mendapat US$100 untuk dibelanjakan pada sumber awan, berserta perkhidmatan percuma termasuk versi percuma perkhidmatan IoT. Langganan ini sah selama 12 bulan dan boleh diperbaharui setiap tahun selagi anda masih seorang pelajar.
 
-* **Langganan percuma Azure** - Ini adalah langganan untuk sesiapa sahaja yang bukan pelajar. Anda memerlukan kad kredit untuk mendaftar langganan ini, tetapi kad anda tidak akan dicaj, ini hanya digunakan untuk mengesahkan bahawa anda adalah manusia sebenar, bukan bot. Anda mendapat $200 kredit untuk digunakan dalam 30 hari pertama pada mana-mana perkhidmatan, bersama dengan tahap percuma perkhidmatan Azure. Setelah kredit anda habis digunakan, kad anda tidak akan dicaj kecuali anda menukar kepada langganan bayar mengikut penggunaan.
+* **Langganan percuma Azure** - Ini ialah langganan untuk sesiapa sahaja yang bukan pelajar. Anda memerlukan kad kredit untuk mendaftar langganan ini, tetapi kad anda tidak akan dikenakan caj; kad ini hanya digunakan untuk mengesahkan bahawa anda manusia sebenar, bukannya bot. Anda akan mendapat $200 kredit untuk digunakan pada mana-mana perkhidmatan dalam 30 hari pertama, serta peringkat percuma perkhidmatan Azure. Setelah kredit anda habis digunakan, kad anda tidak akan dikenakan caj melainkan anda beralih kepada langganan bayar mengikut penggunaan.
 
-> 💁 Microsoft juga menawarkan langganan Azure untuk Pelajar Starter untuk pelajar di bawah umur 18 tahun, tetapi pada masa penulisan ini, ia tidak menyokong sebarang perkhidmatan IoT.
+> 💁 Microsoft memang menawarkan langganan Azure for Students Starter untuk pelajar di bawah umur 18 tahun, tetapi pada masa penulisan ini, langganan tersebut tidak menyokong sebarang perkhidmatan IoT.
 
-### Tugasan - daftar untuk langganan awan percuma
+### Tugasan - daftar untuk mendapatkan langganan awan percuma
 
-Jika anda seorang pelajar berumur 18+, anda boleh mendaftar untuk langganan Azure untuk Pelajar. Anda perlu mengesahkan dengan alamat e-mel sekolah. Anda boleh melakukannya dengan dua cara:
+Jika anda pelajar berumur 18 tahun ke atas, anda boleh mendaftar untuk langganan Azure for Students. Anda perlu mengesahkan status anda menggunakan alamat e-mel sekolah. Anda boleh melakukannya melalui salah satu daripada dua cara:
 
-* Daftar untuk pakej pembangun pelajar GitHub di [education.github.com/pack](https://education.github.com/pack). Ini memberi anda akses kepada pelbagai alat dan tawaran, termasuk GitHub dan Microsoft Azure. Setelah anda mendaftar untuk pakej pembangun, anda boleh mengaktifkan tawaran Azure untuk Pelajar.
+* Daftar untuk pek pembangun pelajar GitHub di [education.github.com/pack](https://education.github.com/pack). Pek ini memberikan anda akses kepada pelbagai alat dan tawaran, termasuk GitHub dan Microsoft Azure. Selepas mendaftar untuk pek pembangun, anda boleh mengaktifkan tawaran Azure for Students.
 
-* Daftar terus untuk akaun Azure untuk Pelajar di [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Daftar terus untuk akaun Azure for Students di [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Jika alamat e-mel sekolah anda tidak dikenali, laporkan [isu dalam repo ini](https://github.com/Microsoft/IoT-For-Beginners/issues) dan kami akan melihat jika ia boleh ditambahkan ke senarai benarkan Azure untuk Pelajar.
+> ⚠️ Jika alamat e-mel sekolah anda tidak dikenali, laporkan [isu dalam repo ini](https://github.com/Microsoft/IoT-For-Beginners/issues) dan kami akan cuba menambahkannya ke dalam senarai kebenaran Azure for Students.
 
-Jika anda bukan seorang pelajar, atau anda tidak mempunyai alamat e-mel sekolah yang sah, anda boleh mendaftar untuk langganan Percuma Azure.
+Jika anda bukan pelajar, atau tidak mempunyai alamat e-mel sekolah yang sah, anda boleh mendaftar untuk langganan Azure Free.
 
-* Daftar untuk Langganan Percuma Azure di [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Daftar untuk Langganan Azure Free di [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
 ## Perkhidmatan IoT awan
 
-Broker MQTT ujian awam yang anda gunakan adalah alat yang hebat untuk pembelajaran, tetapi mempunyai beberapa kelemahan sebagai alat untuk digunakan dalam persekitaran komersial:
+Broker MQTT ujian awam yang anda gunakan ialah alat yang bagus untuk pembelajaran, tetapi mempunyai beberapa kelemahan jika digunakan dalam persekitaran komersial:
 
-* Kebolehpercayaan - ia adalah perkhidmatan percuma tanpa jaminan, dan boleh dimatikan pada bila-bila masa
-* Keselamatan - ia adalah awam, jadi sesiapa sahaja boleh mendengar telemetri anda atau menghantar arahan untuk mengawal perkakasan anda
-* Prestasi - ia direka untuk hanya beberapa mesej ujian, jadi tidak akan mampu menangani sejumlah besar mesej yang dihantar
-* Penemuan - tiada cara untuk mengetahui peranti apa yang disambungkan
+* Kebolehpercayaan - ini perkhidmatan percuma tanpa sebarang jaminan dan boleh dihentikan pada bila-bila masa
+* Keselamatan - perkhidmatan ini terbuka kepada umum, jadi sesiapa sahaja boleh mendengar telemetri anda atau menghantar arahan untuk mengawal perkakasan anda
+* Prestasi - perkhidmatan ini direka untuk hanya beberapa mesej ujian, jadi tidak mampu mengendalikan jumlah mesej yang banyak
+* Penemuan - tiada cara untuk mengetahui peranti yang disambungkan
 
-Perkhidmatan IoT di awan menyelesaikan masalah ini. Ia diselenggara oleh penyedia awan besar yang melabur banyak dalam kebolehpercayaan dan bersedia untuk membaiki sebarang isu yang mungkin timbul. Ia mempunyai keselamatan yang tertanam untuk menghalang penggodam membaca data anda atau menghantar arahan palsu. Ia juga berprestasi tinggi, mampu menangani berjuta-juta mesej setiap hari, memanfaatkan awan untuk skala mengikut keperluan.
+Perkhidmatan IoT di awan menyelesaikan masalah ini. Perkhidmatan ini diselenggara oleh penyedia awan besar yang melabur banyak dalam kebolehpercayaan dan bersedia untuk menyelesaikan sebarang isu yang mungkin timbul. Ciri keselamatan terbina dalam menghalang penggodam daripada membaca data anda atau menghantar arahan berniat jahat. Perkhidmatan ini juga berprestasi tinggi, mampu mengendalikan berjuta-juta mesej setiap hari dan memanfaatkan awan untuk meningkatkan skala mengikut keperluan.
 
-> 💁 Walaupun anda perlu membayar kelebihan ini dengan yuran bulanan, kebanyakan penyedia awan menawarkan versi percuma perkhidmatan IoT mereka dengan jumlah mesej harian atau peranti yang boleh disambungkan yang terhad. Versi percuma ini biasanya lebih daripada mencukupi untuk pembangun mempelajari perkhidmatan tersebut. Dalam pelajaran ini, anda akan menggunakan versi percuma.
+> 💁 Walaupun manfaat ini dikenakan bayaran bulanan, kebanyakan penyedia awan menawarkan versi percuma perkhidmatan IoT mereka dengan jumlah mesej harian atau bilangan peranti yang boleh disambungkan yang terhad. Versi percuma ini biasanya lebih daripada mencukupi untuk pembangun mempelajari perkhidmatan tersebut. Dalam pelajaran ini anda akan menggunakan versi percuma.
 
-Peranti IoT menyambung ke perkhidmatan awan sama ada menggunakan SDK peranti (pustaka yang menyediakan kod untuk bekerja dengan ciri perkhidmatan), atau secara langsung melalui protokol komunikasi seperti MQTT atau HTTP. SDK peranti biasanya merupakan laluan termudah kerana ia menguruskan segalanya untuk anda, seperti mengetahui topik apa yang perlu diterbitkan atau dilanggan, dan cara menguruskan keselamatan.
+Peranti IoT bersambung kepada perkhidmatan awan sama ada menggunakan SDK peranti (pustaka yang menyediakan kod untuk menggunakan ciri-ciri perkhidmatan), atau secara langsung melalui protokol komunikasi seperti MQTT atau HTTP. SDK peranti biasanya merupakan pilihan yang paling mudah kerana SDK ini mengendalikan segala-galanya untuk anda, seperti mengetahui topik yang perlu diterbitkan atau dilanggan, serta cara mengendalikan keselamatan.
 
-![Peranti menyambung ke perkhidmatan menggunakan SDK peranti. Kod pelayan juga menyambung ke perkhidmatan melalui SDK](../../../../../translated_images/ms/iot-service-connectivity.7e873847921a5d6f.webp)
+![Peranti bersambung kepada perkhidmatan menggunakan SDK peranti. Kod pelayan juga bersambung kepada perkhidmatan melalui SDK](../../../../../translated_images/ms/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Peranti anda kemudian berkomunikasi dengan bahagian lain aplikasi anda melalui perkhidmatan ini - serupa dengan cara anda menghantar telemetri dan menerima arahan melalui MQTT. Ini biasanya menggunakan SDK perkhidmatan atau pustaka serupa. Mesej datang dari peranti anda ke perkhidmatan di mana komponen lain aplikasi anda kemudian boleh membacanya, dan mesej boleh dihantar kembali ke peranti anda.
+Peranti anda kemudian berkomunikasi dengan bahagian lain aplikasi anda melalui perkhidmatan ini - serupa dengan cara anda menghantar telemetri dan menerima arahan melalui MQTT. Ini biasanya dilakukan menggunakan SDK perkhidmatan atau pustaka yang serupa. Mesej daripada peranti anda dihantar kepada perkhidmatan, lalu komponen lain aplikasi anda boleh membacanya, dan mesej juga boleh dihantar semula kepada peranti anda.
 
-![Peranti tanpa kunci rahsia yang sah tidak dapat menyambung ke perkhidmatan IoT](../../../../../translated_images/ms/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
+![Peranti tanpa kunci rahsia yang sah tidak dapat bersambung kepada perkhidmatan IoT](../../../../../translated_images/ms/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Perkhidmatan ini melaksanakan keselamatan dengan mengetahui semua peranti yang boleh menyambung dan menghantar data, sama ada dengan mendaftarkan peranti terlebih dahulu dengan perkhidmatan, atau dengan memberikan peranti kunci rahsia atau sijil yang boleh mereka gunakan untuk mendaftarkan diri mereka dengan perkhidmatan pada kali pertama mereka menyambung. Peranti yang tidak dikenali tidak dapat menyambung, jika mereka mencuba, perkhidmatan akan menolak sambungan dan mengabaikan mesej yang dihantar oleh mereka.
+Perkhidmatan ini melaksanakan keselamatan dengan mengetahui semua peranti yang boleh bersambung dan menghantar data, sama ada dengan mendaftarkan peranti terlebih dahulu pada perkhidmatan atau dengan memberikan kunci rahsia atau sijil kepada peranti untuk digunakan bagi mendaftarkan diri pada perkhidmatan itu apabila pertama kali bersambung. Peranti yang tidak dikenali tidak dapat bersambung; jika cuba berbuat demikian, perkhidmatan akan menolak sambungan dan mengabaikan mesej yang dihantar oleh peranti tersebut.
 
-✅ Lakukan penyelidikan: Apakah kelemahan mempunyai perkhidmatan IoT terbuka di mana mana-mana peranti atau kod boleh menyambung? Bolehkah anda mencari contoh spesifik penggodam yang mengambil kesempatan daripada ini?
+✅ Buat kajian: Apakah keburukan perkhidmatan IoT terbuka yang membolehkan sebarang peranti atau kod bersambung? Bolehkah anda menemui contoh khusus penggodam yang mengambil kesempatan daripada keadaan ini?
 
-Komponen lain aplikasi anda boleh menyambung ke perkhidmatan IoT dan mengetahui semua peranti yang disambungkan atau didaftarkan, serta berkomunikasi dengan mereka secara langsung secara pukal atau individu.
-💁 Perkhidmatan IoT juga melaksanakan keupayaan tambahan, dan penyedia awan mempunyai perkhidmatan serta aplikasi tambahan yang boleh disambungkan kepada perkhidmatan tersebut. Sebagai contoh, jika anda ingin menyimpan semua mesej telemetri yang dihantar oleh semua peranti dalam pangkalan data, biasanya hanya memerlukan beberapa klik dalam alat konfigurasi penyedia awan untuk menyambungkan perkhidmatan kepada pangkalan data dan menyalurkan data ke dalamnya.
-## Membuat perkhidmatan IoT di awan
+Komponen lain aplikasi anda boleh bersambung kepada perkhidmatan IoT, mengetahui semua peranti yang bersambung atau berdaftar, dan berkomunikasi dengan peranti tersebut secara langsung, sama ada secara pukal atau satu demi satu.
 
-Sekarang anda mempunyai langganan Azure, anda boleh mendaftar untuk perkhidmatan IoT. Perkhidmatan IoT dari Microsoft dipanggil Azure IoT Hub.
+> 💁 Perkhidmatan IoT juga melaksanakan keupayaan tambahan, dan penyedia awan mempunyai perkhidmatan serta aplikasi tambahan yang boleh disambungkan kepada perkhidmatan tersebut. Contohnya, jika anda mahu menyimpan semua mesej telemetri yang dihantar oleh semua peranti dalam pangkalan data, biasanya anda hanya perlu membuat beberapa klik dalam alat konfigurasi penyedia awan untuk menyambungkan perkhidmatan itu kepada pangkalan data dan menstrimkan data ke dalamnya.
+
+## Cipta perkhidmatan IoT di awan
+
+Memandangkan anda kini mempunyai langganan Azure, anda boleh mendaftar untuk perkhidmatan IoT. Perkhidmatan IoT daripada Microsoft dipanggil Azure IoT Hub.
 
 ![Logo Azure IoT Hub](../../../../../translated_images/ms/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
 Video di bawah memberikan gambaran ringkas tentang Azure IoT Hub:
 
-[![Video gambaran Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Video gambaran keseluruhan Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
 > 🎥 Klik imej di atas untuk menonton video
 
-✅ Luangkan masa untuk membuat penyelidikan dan baca gambaran keseluruhan IoT Hub dalam [dokumentasi Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Luangkan sedikit masa untuk membuat kajian dan membaca gambaran keseluruhan IoT Hub dalam [dokumentasi Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Perkhidmatan awan yang tersedia di Azure boleh dikonfigurasi melalui portal berasaskan web, atau melalui antara muka baris perintah (CLI). Untuk tugasan ini, anda akan menggunakan CLI.
+Perkhidmatan awan yang tersedia dalam Azure boleh dikonfigurasikan melalui portal berasaskan web atau antara muka baris perintah (CLI). Untuk tugasan ini, anda akan menggunakan CLI.
 
 ### Tugasan - pasang Azure CLI
 
-Untuk menggunakan Azure CLI, ia perlu dipasang terlebih dahulu pada PC atau Mac anda.
+Untuk menggunakan Azure CLI, anda perlu memasangnya terlebih dahulu pada PC atau Mac anda.
 
-1. Ikuti arahan dalam [dokumentasi Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) untuk memasang CLI.
+1. Ikut arahan dalam [dokumentasi Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) untuk memasang CLI.
 
-1. Azure CLI menyokong beberapa sambungan yang menambah keupayaan untuk mengurus pelbagai perkhidmatan Azure. Pasang sambungan IoT dengan menjalankan arahan berikut dari baris perintah atau terminal anda:
+1. Azure CLI menyokong beberapa sambungan yang menambahkan keupayaan untuk mengurus pelbagai perkhidmatan Azure. Pasang sambungan IoT dengan menjalankan arahan berikut daripada baris perintah atau terminal anda:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Dari baris perintah atau terminal anda, jalankan arahan berikut untuk log masuk ke langganan Azure anda dari Azure CLI.
+1. Jalankan arahan berikut daripada baris perintah atau terminal anda untuk log masuk ke langganan Azure anda melalui Azure CLI.
 
     ```sh
     az login
     ```
 
-    Halaman web akan dilancarkan dalam pelayar lalai anda. Log masuk menggunakan akaun yang anda gunakan untuk mendaftar langganan Azure anda. Setelah anda log masuk, anda boleh menutup tab pelayar.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Jika anda mempunyai beberapa langganan Azure, seperti langganan yang disediakan oleh sekolah, dan langganan Azure untuk Pelajar anda sendiri, anda perlu memilih yang ingin digunakan. Jalankan arahan berikut untuk menyenaraikan semua langganan yang anda ada akses:
+1. Jika anda mempunyai beberapa langganan Azure, seperti langganan yang disediakan oleh sekolah dan langganan Azure for Students anda sendiri, anda perlu memilih langganan yang ingin digunakan. Jalankan perintah berikut untuk menyenaraikan semua langganan yang boleh anda akses:
 
     ```sh
     az account list --output table
     ```
 
-    Dalam output, anda akan melihat nama setiap langganan bersama `SubscriptionId` masing-masing.
+    Dalam output, anda akan melihat nama setiap langganan berserta `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,21 +174,21 @@ Untuk menggunakan Azure CLI, ia perlu dipasang terlebih dahulu pada PC atau Mac 
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Untuk memilih langganan yang ingin digunakan, gunakan arahan berikut:
+    Untuk memilih langganan yang ingin digunakan, gunakan perintah berikut:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Gantikan `<SubscriptionId>` dengan Id langganan yang ingin anda gunakan. Selepas menjalankan arahan ini, jalankan semula arahan untuk menyenaraikan akaun anda. Anda akan melihat lajur `IsDefault` ditandai sebagai `True` untuk langganan yang baru anda tetapkan.
+    Gantikan `<SubscriptionId>` dengan Id langganan yang ingin anda gunakan. Selepas menjalankan perintah ini, jalankan semula perintah untuk menyenaraikan akaun anda. Anda akan melihat lajur `IsDefault` ditandakan sebagai `True` untuk langganan yang baru sahaja anda tetapkan.
 
-### Tugasan - buat kumpulan sumber
+### Tugas - cipta kumpulan sumber
 
-Perkhidmatan Azure, seperti contoh IoT Hub, mesin maya, pangkalan data, atau perkhidmatan AI, dirujuk sebagai **sumber**. Setiap sumber mesti berada dalam **Kumpulan Sumber**, kumpulan logik satu atau lebih sumber.
+Perkhidmatan Azure, seperti tika IoT Hub, mesin maya, pangkalan data atau perkhidmatan AI, dirujuk sebagai **sumber**. Setiap sumber mesti berada dalam **Kumpulan Sumber**, pengumpulan logik bagi satu atau lebih sumber.
 
-> 💁 Menggunakan kumpulan sumber bermaksud anda boleh menguruskan pelbagai perkhidmatan sekaligus. Sebagai contoh, setelah anda menyelesaikan semua pelajaran untuk projek ini, anda boleh memadamkan kumpulan sumber, dan semua sumber di dalamnya akan dipadamkan secara automatik.
+> 💁 Dengan menggunakan kumpulan sumber, anda boleh mengurus berbilang perkhidmatan serentak. Contohnya, setelah anda menyelesaikan semua pelajaran untuk projek ini, anda boleh memadamkan kumpulan sumber tersebut dan semua sumber di dalamnya akan dipadamkan secara automatik.
 
-1. Terdapat beberapa pusat data Azure di seluruh dunia, dibahagikan kepada wilayah. Apabila anda membuat sumber atau kumpulan sumber Azure, anda perlu menentukan di mana anda mahu ia dibuat. Jalankan arahan berikut untuk mendapatkan senarai lokasi:
+1. Terdapat beberapa pusat data Azure di seluruh dunia yang dibahagikan kepada rantau. Apabila anda mencipta sumber atau kumpulan sumber Azure, anda perlu menentukan lokasi penciptaannya. Jalankan perintah berikut untuk mendapatkan senarai lokasi:
 
     ```sh
     az account list-locations --output table
@@ -194,7 +196,7 @@ Perkhidmatan Azure, seperti contoh IoT Hub, mesin maya, pangkalan data, atau per
 
     Anda akan melihat senarai lokasi. Senarai ini akan panjang.
 
-    > 💁 Pada masa penulisan, terdapat 65 lokasi yang boleh anda gunakan.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,9 +208,9 @@ Perkhidmatan Azure, seperti contoh IoT Hub, mesin maya, pangkalan data, atau per
     ...
     ```
 
-    Catat nilai dari lajur `Name` wilayah yang paling dekat dengan anda. Anda boleh mencari wilayah pada peta di [halaman geografi Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Catat nilai daripada lajur `Name` bagi rantau yang paling hampir dengan anda. Anda boleh melihat rantau-rantau itu pada peta di [halaman geografi Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Jalankan arahan berikut untuk membuat kumpulan sumber yang dipanggil `soil-moisture-sensor`. Nama kumpulan sumber mesti unik dalam langganan anda.
+1. Jalankan perintah berikut untuk mencipta kumpulan sumber bernama `soil-moisture-sensor`. Nama kumpulan sumber mestilah unik dalam langganan anda.
 
     ```sh
     az group create --name soil-moisture-sensor \
@@ -217,11 +219,11 @@ Perkhidmatan Azure, seperti contoh IoT Hub, mesin maya, pangkalan data, atau per
 
     Gantikan `<location>` dengan lokasi yang anda pilih dalam langkah sebelumnya.
 
-### Tugasan - buat IoT Hub
+### Tugas - cipta IoT Hub
 
-Anda kini boleh membuat sumber IoT Hub dalam kumpulan sumber anda.
+Kini anda boleh mencipta sumber IoT Hub dalam kumpulan sumber anda.
 
-1. Gunakan arahan berikut untuk membuat sumber IoT Hub anda:
+1. Gunakan perintah berikut untuk mencipta sumber IoT Hub anda:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,53 +232,53 @@ Anda kini boleh membuat sumber IoT Hub dalam kumpulan sumber anda.
                       --name <hub_name>
     ```
 
-    Gantikan `<hub_name>` dengan nama untuk hub anda. Nama ini perlu unik secara global - iaitu tiada IoT Hub lain yang dibuat oleh sesiapa pun boleh mempunyai nama yang sama. Nama ini digunakan dalam URL yang menunjuk ke hub, jadi perlu unik. Gunakan sesuatu seperti `soil-moisture-sensor-` dan tambahkan pengenal pasti unik di hujungnya, seperti beberapa perkataan rawak atau nama anda.
+    Gantikan `<hub_name>` dengan nama untuk hab anda. Nama ini mestilah unik di seluruh dunia - iaitu, tiada IoT Hub lain yang dicipta oleh sesiapa pun boleh mempunyai nama yang sama. Nama ini digunakan dalam URL yang menuju ke hab, jadi nama tersebut perlu unik. Gunakan sesuatu seperti `soil-moisture-sensor-` dan tambahkan pengecam unik di hujungnya, seperti beberapa perkataan rawak atau nama anda.
 
-    Pilihan `--sku F1` memberitahu untuk menggunakan tier percuma. Tier percuma menyokong 8,000 mesej sehari bersama kebanyakan ciri tier berbayar penuh.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Tahap harga perkhidmatan Azure dirujuk sebagai tier. Setiap tier mempunyai kos yang berbeza dan menyediakan ciri atau jumlah data yang berbeza.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Jika anda ingin mengetahui lebih lanjut tentang harga, anda boleh melihat [panduan harga Azure IoT Hub](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Pilihan `--partition-count 2` menentukan berapa banyak aliran data yang disokong oleh IoT Hub, lebih banyak partisi mengurangkan penyekatan data apabila pelbagai perkara membaca dan menulis dari IoT Hub. Partisi berada di luar skop pelajaran ini, tetapi nilai ini perlu ditetapkan untuk membuat IoT Hub tier percuma.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Anda hanya boleh mempunyai satu IoT Hub tier percuma bagi setiap langganan.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub akan dibuat. Ia mungkin mengambil masa satu minit atau lebih untuk selesai.
+IoT Hub akan dicipta. Proses ini mungkin mengambil masa kira-kira seminit.
 
 ## Berkomunikasi dengan IoT Hub
 
-Dalam pelajaran sebelumnya, anda menggunakan MQTT dan menghantar mesej ke depan dan ke belakang pada topik yang berbeza, dengan topik yang berbeza mempunyai tujuan yang berbeza. Daripada menghantar mesej melalui topik yang berbeza, IoT Hub mempunyai beberapa cara yang ditentukan untuk peranti berkomunikasi dengan Hub, atau Hub berkomunikasi dengan peranti.
+Dalam pelajaran sebelumnya, anda menggunakan MQTT dan menghantar mesej berulang-alik pada topik yang berbeza, dengan tujuan yang berbeza bagi setiap topik. Daripada menghantar mesej melalui topik yang berbeza, IoT Hub menyediakan beberapa cara yang ditetapkan untuk peranti berkomunikasi dengan Hub, atau untuk Hub berkomunikasi dengan peranti.
 
-> 💁 Di belakang tabir, komunikasi antara IoT Hub dan peranti anda boleh menggunakan MQTT, HTTPS atau AMQP.
+> 💁 Di sebalik tabir, komunikasi antara IoT Hub dengan peranti anda ini boleh menggunakan MQTT, HTTPS atau AMQP.
 
-* Mesej dari peranti ke awan (D2C) - ini adalah mesej yang dihantar dari peranti ke IoT Hub, seperti telemetri. Ia kemudian boleh dibaca dari IoT Hub oleh kod aplikasi anda.
+* Peranti ke awan (D2C) mesej - ini ialah mesej yang dihantar daripada peranti ke IoT Hub, seperti telemetri. Mesej ini kemudiannya boleh dibaca daripada IoT Hub oleh kod aplikasi anda.
 
-    > 🎓 Di belakang tabir, IoT Hub menggunakan perkhidmatan Azure yang dipanggil [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Apabila anda menulis kod untuk membaca mesej yang dihantar ke hub, ini sering dipanggil acara.
+    > 🎓 Di sebalik tabir, IoT Hub menggunakan perkhidmatan Azure yang dipanggil [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Apabila anda menulis kod untuk membaca mesej yang dihantar ke hab, mesej ini sering dipanggil peristiwa.
 
-* Mesej dari awan ke peranti (C2D) - ini adalah mesej yang dihantar dari kod aplikasi, melalui IoT Hub ke peranti IoT
+* Awan ke peranti (C2D) mesej - ini ialah mesej yang dihantar daripada kod aplikasi, melalui IoT Hub, ke peranti IoT
 
-* Permintaan kaedah langsung - ini adalah mesej yang dihantar dari kod aplikasi melalui IoT Hub ke peranti IoT untuk meminta peranti melakukan sesuatu, seperti mengawal penggerak. Mesej ini memerlukan respons supaya kod aplikasi anda dapat mengetahui jika ia berjaya diproses.
+* Permintaan kaedah langsung - ini ialah mesej yang dihantar daripada kod aplikasi melalui IoT Hub ke peranti IoT untuk meminta peranti melakukan sesuatu, seperti mengawal penggerak. Mesej ini memerlukan respons supaya kod aplikasi anda dapat mengetahui sama ada permintaan itu berjaya diproses.
 
-* Kembar peranti - ini adalah dokumen JSON yang diselaraskan antara peranti dan IoT Hub, dan digunakan untuk menyimpan tetapan atau sifat lain sama ada dilaporkan oleh peranti, atau harus ditetapkan pada peranti (dikenali sebagai yang diinginkan) oleh IoT Hub.
+* Kembar peranti - ini ialah dokumen JSON yang disegerakkan antara peranti dengan IoT Hub, dan digunakan untuk menyimpan tetapan atau sifat lain yang sama ada dilaporkan oleh peranti atau perlu ditetapkan pada peranti (yang dikenali sebagai yang dikehendaki) oleh IoT Hub.
 
-IoT Hub boleh menyimpan mesej dan permintaan kaedah langsung untuk tempoh masa yang boleh dikonfigurasi (lalai satu hari), jadi jika peranti atau kod aplikasi kehilangan sambungan, ia masih boleh mendapatkan mesej yang dihantar semasa ia tidak dalam talian selepas ia menyambung semula. Kembar peranti disimpan secara kekal dalam IoT Hub, jadi pada bila-bila masa peranti boleh menyambung semula dan mendapatkan kembar peranti terkini.
+IoT Hub boleh menyimpan mesej dan permintaan kaedah langsung untuk tempoh yang boleh dikonfigurasikan (secara lalai selama satu hari), jadi jika peranti atau kod aplikasi terputus sambungan, mesej yang dihantar semasa ia luar talian masih boleh diambil selepas sambungan dipulihkan. Kembar peranti disimpan secara kekal dalam IoT Hub, jadi peranti boleh menyambung semula pada bila-bila masa dan mendapatkan kembar peranti terkini.
 
-✅ Buat penyelidikan: Baca lebih lanjut tentang jenis mesej ini di [panduan komunikasi peranti-ke-awan](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), dan [panduan komunikasi awan-ke-peranti](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) dalam dokumentasi IoT Hub.
+✅ Buat sedikit kajian: Baca lebih lanjut tentang jenis mesej ini dalam [panduan komunikasi peranti ke awan](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), dan [panduan komunikasi awan ke peranti](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) dalam dokumentasi IoT Hub.
 
-## Sambungkan peranti anda ke perkhidmatan IoT
+## Sambungkan peranti anda kepada perkhidmatan IoT
 
-Setelah hub dibuat, peranti IoT anda boleh menyambung kepadanya. Hanya peranti yang didaftarkan boleh menyambung ke perkhidmatan, jadi anda perlu mendaftarkan peranti anda terlebih dahulu. Apabila anda mendaftar, anda boleh mendapatkan kembali rentetan sambungan yang boleh digunakan oleh peranti untuk menyambung. Rentetan sambungan ini adalah khusus peranti, dan mengandungi maklumat tentang IoT Hub, peranti, dan kunci rahsia yang akan membolehkan peranti ini menyambung.
+Setelah hab dicipta, peranti IoT anda boleh menyambung kepadanya. Hanya peranti yang berdaftar boleh menyambung kepada perkhidmatan, jadi anda perlu mendaftarkan peranti anda terlebih dahulu. Selepas mendaftar, anda boleh mendapatkan rentetan sambungan yang boleh digunakan oleh peranti untuk menyambung. Rentetan sambungan ini khusus untuk peranti dan mengandungi maklumat tentang IoT Hub, peranti serta kunci rahsia yang membolehkan peranti ini menyambung.
 
-> 🎓 Rentetan sambungan adalah istilah umum untuk sekeping teks yang mengandungi butiran sambungan. Ini digunakan semasa menyambung ke IoT Hub, pangkalan data dan banyak perkhidmatan lain. Ia biasanya terdiri daripada pengenal pasti untuk perkhidmatan, seperti URL, dan maklumat keselamatan seperti kunci rahsia. Ini diserahkan kepada SDK untuk menyambung ke perkhidmatan.
+> 🎓 Rentetan sambungan ialah istilah umum bagi teks yang mengandungi butiran sambungan. Rentetan ini digunakan semasa menyambung kepada IoT Hub, pangkalan data dan banyak perkhidmatan lain. Biasanya, rentetan ini mengandungi pengecam perkhidmatan, seperti URL, dan maklumat keselamatan seperti kunci rahsia. Maklumat ini dihantar kepada SDK untuk menyambung kepada perkhidmatan.
 
-> ⚠️ Rentetan sambungan harus disimpan dengan selamat! Keselamatan akan dibincangkan dengan lebih terperinci dalam pelajaran akan datang.
+> ⚠️ Rentetan sambungan hendaklah disimpan dengan selamat! Keselamatan akan dibincangkan dengan lebih terperinci dalam pelajaran akan datang.
 
-### Tugasan - daftar peranti IoT anda
+### Tugas - daftarkan peranti IoT anda
 
 Peranti IoT boleh didaftarkan dengan IoT Hub anda menggunakan Azure CLI.
 
-1. Jalankan arahan berikut untuk mendaftarkan peranti:
+1. Jalankan perintah berikut untuk mendaftarkan peranti:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
@@ -285,9 +287,9 @@ Peranti IoT boleh didaftarkan dengan IoT Hub anda menggunakan Azure CLI.
 
     Gantikan `<hub_name>` dengan nama yang anda gunakan untuk IoT Hub anda.
 
-    Ini akan membuat peranti dengan ID `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Apabila peranti IoT anda menyambung ke IoT Hub anda menggunakan SDK, ia perlu menggunakan rentetan sambungan yang memberikan URL hub, bersama dengan kunci rahsia. Jalankan arahan berikut untuk mendapatkan rentetan sambungan:
+1. Apabila peranti IoT anda menyambung kepada IoT Hub menggunakan SDK, peranti itu perlu menggunakan rentetan sambungan yang memberikan URL hab berserta kunci rahsia. Jalankan perintah berikut untuk mendapatkan rentetan sambungan:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -297,22 +299,22 @@ Peranti IoT boleh didaftarkan dengan IoT Hub anda menggunakan Azure CLI.
 
     Gantikan `<hub_name>` dengan nama yang anda gunakan untuk IoT Hub anda.
 
-1. Simpan rentetan sambungan yang ditunjukkan dalam output kerana anda akan memerlukannya nanti.
+1. Simpan rentetan sambungan yang dipaparkan dalam output kerana anda akan memerlukannya kemudian.
 
-### Tugasan - sambungkan peranti IoT anda ke awan
+### Tugas - sambungkan peranti IoT anda kepada awan
 
-Ikuti panduan yang relevan untuk menyambungkan peranti IoT anda ke awan:
+Ikuti panduan yang berkaitan untuk menyambungkan peranti IoT anda kepada awan:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
 * [Komputer papan tunggal - Raspberry Pi/Peranti IoT maya](single-board-computer-connect-hub.md)
 
-### Tugasan - pantau acara
+### Tugas - pantau peristiwa
 
-Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda boleh menggunakan Azure CLI untuk memantau acara dari peranti IoT anda.
+Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda boleh menggunakan Azure CLI untuk memantau peristiwa daripada peranti IoT anda.
 
-1. Pastikan peranti IoT anda berjalan dan menghantar nilai telemetri kelembapan tanah
+1. Pastikan peranti IoT anda sedang berjalan dan menghantar nilai telemetri kelembapan tanah
 
-1. Jalankan arahan berikut dalam command prompt atau terminal anda untuk memantau mesej yang dihantar ke IoT Hub anda:
+1. Jalankan perintah berikut dalam gesaan perintah atau terminal anda untuk memantau mesej yang dihantar ke IoT Hub anda:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
@@ -320,7 +322,7 @@ Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda 
 
     Gantikan `<hub_name>` dengan nama yang anda gunakan untuk IoT Hub anda.
 
-    Anda akan melihat mesej muncul dalam output konsol semasa ia dihantar oleh peranti IoT anda.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -346,9 +348,9 @@ Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda 
 
     Kandungan `payload` akan sepadan dengan mesej yang dihantar oleh peranti IoT anda.
 
-    > Pada masa penulisan, sambungan `az iot` tidak berfungsi sepenuhnya pada Apple Silicon. Jika anda menggunakan peranti Apple Silicon, anda perlu memantau mesej dengan cara lain, seperti menggunakan [Azure IoT Tools untuk Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Mesej ini mempunyai beberapa sifat yang dilampirkan secara automatik, seperti cap masa ia dihantar. Ini dikenali sebagai *annotasi*. Untuk melihat semua annotasi mesej, gunakan arahan berikut:
+1. Mesej ini mempunyai beberapa sifat yang ditambahkan secara automatik, seperti cap masa penghantarannya. Sifat ini dikenali sebagai *anotasi*. Untuk melihat semua anotasi mesej, gunakan perintah berikut:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
@@ -356,7 +358,7 @@ Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda 
 
     Gantikan `<hub_name>` dengan nama yang anda gunakan untuk IoT Hub anda.
 
-    Anda akan melihat mesej muncul dalam output konsol semasa ia dihantar oleh peranti IoT anda.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,52 +384,61 @@ Buat masa ini, anda tidak akan mengemas kini kod pelayan anda. Sebaliknya, anda 
     }
     ```
 
-    Nilai masa dalam annotasi adalah dalam [masa UNIX](https://wikipedia.org/wiki/Unix_time), mewakili bilangan saat sejak tengah malam pada 1<sup>hb</sup> Januari 1970.
+    Nilai masa dalam anotasi menggunakan [masa UNIX](https://wikipedia.org/wiki/Unix_time), yang mewakili bilangan saat sejak tengah malam pada 1<sup>hb</sup> Januari 1970.
 
-    Keluar dari pemantau acara apabila anda selesai.
+    Exit the event monitor when you are done.
 
-### Tugasan - kawal peranti IoT anda
+### Tugas - kawal peranti IoT anda
 
 Anda juga boleh menggunakan Azure CLI untuk memanggil kaedah langsung pada peranti IoT anda.
 
-1. Jalankan arahan berikut dalam command prompt atau terminal anda untuk memanggil kaedah `relay_on` pada peranti IoT:
-<hub_name>
-` dengan nama yang anda gunakan untuk IoT Hub anda.
+1. Jalankan perintah berikut dalam gesaan perintah atau terminal anda untuk memanggil kaedah `relay_on` pada peranti IoT:
 
-Ini menghantar permintaan kaedah langsung untuk kaedah yang ditentukan oleh `method-name`. Kaedah langsung boleh mengambil payload yang mengandungi data untuk kaedah tersebut, dan ini boleh ditentukan dalam parameter `method-payload` sebagai JSON.
+    ```sh
+    az iot hub invoke-device-method --device-id soil-moisture-sensor \
+                                    --method-name relay_on \
+                                    --method-payload '{}' \
+                                    --hub-name <hub_name>
+    ```
 
-Anda akan melihat relay dihidupkan, dan output yang sepadan daripada peranti IoT anda:
+    Gantikan `<hub_name>` dengan nama yang anda gunakan untuk IoT Hub anda.
 
-```output
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
+
+    You will see the relay turn on, and the corresponding output from your IoT device:
+
+    ```output
     Direct method received -  relay_on
     ```
 
-1. Ulangi langkah di atas, tetapi tetapkan `--method-name` kepada `relay_off`. Anda akan melihat relay dimatikan dan output yang sepadan daripada peranti IoT.
+1. Ulangi langkah di atas, tetapi tetapkan `--method-name` kepada `relay_off`. Anda akan melihat geganti dimatikan dan output yang sepadan daripada peranti IoT.
 
 ---
 
 ## 🚀 Cabaran
 
-Tahap percuma IoT Hub membenarkan 8,000 mesej sehari. Kod yang anda tulis menghantar mesej telemetri setiap 10 saat. Berapa banyak mesej sehari jika satu mesej dihantar setiap 10 saat?
+Peringkat percuma IoT Hub membenarkan 8,000 mesej sehari. Kod yang anda tulis menghantar mesej telemetri setiap 10 saat. Berapakah jumlah mesej sehari jika satu mesej dihantar setiap 10 saat?
 
-Fikirkan tentang seberapa kerap pengukuran kelembapan tanah perlu dihantar? Bagaimana anda boleh mengubah kod anda untuk kekal dalam tahap percuma dan memeriksa sekerap yang diperlukan tetapi tidak terlalu kerap? Bagaimana jika anda ingin menambah peranti kedua?
+Fikirkan tentang kekerapan ukuran kelembapan tanah patut dihantar. Bagaimanakah anda boleh mengubah kod anda supaya kekal dalam had peringkat percuma dan membuat semakan sekerap yang diperlukan tetapi tidak terlalu kerap? Bagaimana pula jika anda ingin menambah peranti kedua?
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & pembelajaran kendiri
 
-SDK IoT Hub adalah sumber terbuka untuk Arduino dan Python. Dalam repositori kod di GitHub terdapat beberapa contoh yang menunjukkan cara bekerja dengan ciri-ciri IoT Hub yang berbeza.
+SDK IoT Hub ialah sumber terbuka untuk Arduino dan Python. Dalam repositori kod di GitHub, terdapat beberapa contoh yang menunjukkan cara menggunakan pelbagai ciri IoT Hub.
 
 * Jika anda menggunakan Wio Terminal, lihat [contoh Arduino di GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
 * Jika anda menggunakan Raspberry Pi atau peranti maya, lihat [contoh Python di GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Tugasan
 
-[Belajar tentang perkhidmatan awan](assignment.md)
+[Ketahui tentang perkhidmatan awan](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

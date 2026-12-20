@@ -1,12 +1,12 @@
-# Construir una luz nocturna - Hardware IoT Virtual
+# Crear una luz nocturna - Hardware IoT virtual
 
-En esta parte de la lección, agregarás un LED a tu dispositivo IoT virtual y lo usarás para crear una luz nocturna.
+En esta parte de la lección, añadirás un LED a tu dispositivo IoT virtual y lo usarás para crear una luz nocturna.
 
-## Hardware Virtual
+## Hardware virtual
 
-La luz nocturna necesita un actuador, creado en la aplicación CounterFit.
+La luz nocturna necesita un actuador, que se crea en la aplicación CounterFit.
 
-El actuador es un **LED**. En un dispositivo IoT físico, sería un [diodo emisor de luz](https://wikipedia.org/wiki/Light-emitting_diode) que emite luz cuando la corriente fluye a través de él. Este es un actuador digital que tiene 2 estados: encendido y apagado. Enviar un valor de 1 enciende el LED, y un valor de 0 lo apaga.
+El actuador es un **LED**. En un dispositivo IoT físico, sería un [diodo emisor de luz](https://wikipedia.org/wiki/Light-emitting_diode) que emite luz cuando la corriente pasa por él. Es un actuador digital que tiene 2 estados: encendido y apagado. Al enviar un valor de 1, se enciende el LED; al enviar un 0, se apaga.
 
 La lógica de la luz nocturna en pseudocódigo es:
 
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Agregar el actuador a CounterFit
+### Añadir el actuador a CounterFit
 
-Para usar un LED virtual, necesitas agregarlo a la aplicación CounterFit.
+Para usar un LED virtual, debes añadirlo a la aplicación CounterFit
 
-#### Tarea - agregar el actuador a CounterFit
+#### Tarea: añadir el actuador a CounterFit
 
-Agrega el LED a la aplicación CounterFit.
+Añade el LED a la aplicación CounterFit.
 
-1. Asegúrate de que la aplicación web CounterFit esté ejecutándose desde la parte anterior de esta tarea. Si no, iníciala y vuelve a agregar el sensor de luz.
+1. Asegúrate de que la aplicación web CounterFit siga ejecutándose desde la parte anterior de esta tarea. Si no es así, iníciala y vuelve a añadir el sensor de luz.
 
 1. Crea un LED:
 
-    1. En el cuadro *Create actuator* en el panel *Actuator*, despliega el cuadro *Actuator type* y selecciona *LED*.
+    1. En el cuadro *Crear actuador* del panel *Actuador* , despliega el cuadro *Tipo de actuador* y selecciona *LED*.
 
-    1. Configura el *Pin* en *5*.
+    1. Establece el *Pin* en *5*
 
-    1. Selecciona el botón **Add** para crear el LED en el Pin 5.
+    1. Selecciona el botón **Añadir** para crear el LED en el pin 5
 
-    ![Configuración del LED](../../../../../translated_images/es/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![La configuración del LED](../../../../../translated_images/es/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    El LED será creado y aparecerá en la lista de actuadores.
+    Se creará el LED y aparecerá en la lista de actuadores.
 
-    ![LED creado](../../../../../translated_images/es/counterfit-led.c0ab02de6d256ad8.webp)
+    ![El LED creado](../../../../../translated_images/es/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Una vez que el LED haya sido creado, puedes cambiar el color usando el selector *Color*. Selecciona el botón **Set** para cambiar el color después de haberlo seleccionado.
+    Una vez creado el LED, puedes cambiar el color con el *selector de* color. Selecciona el botón **Establecer** para cambiar el color después de seleccionarlo.
 
 ### Programar la luz nocturna
 
-La luz nocturna ahora puede ser programada usando el sensor de luz y el LED de CounterFit.
+Ahora se puede programar la luz nocturna con el sensor de luz CounterFit y el LED.
 
-#### Tarea - programar la luz nocturna
+#### Tarea: programar la luz nocturna
 
 Programa la luz nocturna.
 
-1. Abre el proyecto de luz nocturna en VS Code que creaste en la parte anterior de esta tarea. Mata y vuelve a crear el terminal para asegurarte de que se esté ejecutando usando el entorno virtual si es necesario.
+1. Abre en VS Code el proyecto de la luz nocturna que creaste en la parte anterior de esta tarea. Si es necesario, cierra y vuelve a crear el terminal para asegurarte de que se esté ejecutando en el entorno virtual.
 
-1. Abre el archivo `app.py`.
+1. Abre el `app.py` archivo
 
-1. Agrega el siguiente código al archivo `app.py` para importar una biblioteca requerida. Esto debe ser agregado al principio, debajo de las otras líneas de `import`.
+1. Añade el siguiente código al `app.py` archivo para conectarte e importar una biblioteca necesaria. Debe añadirse al principio, debajo de las demás `import` líneas.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    La declaración `from counterfit_shims_grove.grove_led import GroveLed` importa el `GroveLed` de las bibliotecas shim de Python de CounterFit Grove. Esta biblioteca tiene código para interactuar con un LED creado en la aplicación CounterFit.
+    La `from counterfit_shims_grove.grove_led import GroveLed` instrucción `GroveLed` importa la biblioteca de las bibliotecas Python shim de CounterFit Grove. Esta biblioteca contiene código para interactuar con un LED creado en la aplicación CounterFit.
 
-1. Agrega el siguiente código después de la declaración de `light_sensor` para crear una instancia de la clase que gestiona el LED:
+1. Añade el siguiente código después de la declaración `light_sensor` para crear una instancia de la clase que controla el LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    La línea `led = GroveLed(5)` crea una instancia de la clase `GroveLed` conectándose al pin **5** - el pin de CounterFit Grove al que está conectado el LED.
+    La línea `led = GroveLed(5)` crea una instancia de la clase `GroveLed` que se conecta al pin **5** : el pin de CounterFit Grove al que está conectado el LED.
 
-1. Agrega una verificación dentro del bucle `while`, y antes de `time.sleep`, para verificar los niveles de luz y encender o apagar el LED:
+1. Añade una comprobación dentro del bucle `while` y antes de la instrucción `time.sleep` para comprobar los niveles de luz y encender o apagar el LED:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Programa la luz nocturna.
         led.off()
     ```
 
-    Este código verifica el valor de `light`. Si este es menor que 300, llama al método `on` de la clase `GroveLed`, que envía un valor digital de 1 al LED, encendiéndolo. Si el valor de luz es mayor o igual a 300, llama al método `off`, enviando un valor digital de 0 al LED, apagándolo.
+    Este código comprueba el valor de `light` . Si es inferior a 300, llama al método `on` de la clase `GroveLed` , que envía un valor digital de 1 al LED y lo enciende. Si el valor de luz es mayor o igual que 300, llama al método `off` , que envía un valor digital de 0 al LED y lo apaga.
 
-    > 💁 Este código debe estar indentado al mismo nivel que la línea `print('Light level:', light)` para estar dentro del bucle while.
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Desde el terminal de VS Code, ejecuta lo siguiente para ejecutar tu aplicación de Python:
+1. En el terminal de VS Code, ejecuta lo siguiente para ejecutar tu aplicación Python:
 
     ```sh
     python3 app.py
     ```
 
-    Los valores de luz serán mostrados en la consola.
+    Los valores de luz se mostrarán en la consola.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Programa la luz nocturna.
     Light level: 253
     ```
 
-1. Cambia la configuración de *Value* o *Random* para variar el nivel de luz por encima y por debajo de 300. El LED se encenderá y apagará.
+1. Cambia el ajuste *Valor* o el ajuste *Aleatorio* para variar el nivel de luz por encima y por debajo de 300. El LED se encenderá y apagará.
 
-![El LED en la aplicación CounterFit encendiéndose y apagándose a medida que cambia el nivel de luz](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![El LED de la aplicación CounterFit se enciende y se apaga a medida que cambia el nivel de luz](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Puedes encontrar este código en la carpeta [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device).
+> 💁 Puedes encontrar este código en la carpeta [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
-😀 ¡Tu programa de luz nocturna fue un éxito!
+😀 ¡El programa de la luz nocturna funcionó correctamente!!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

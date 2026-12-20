@@ -1,33 +1,33 @@
-# Tafsiri hotuba - Wio Terminal
+# Tafsiri ya usemi - Wio Terminal
 
-Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri maandishi ukitumia huduma ya mtafsiri.
+Katika sehemu hii ya somo, utaandika msimbo wa kutafsiri maandishi kwa kutumia huduma ya kutafsiri.
 
-## Badilisha maandishi kuwa hotuba ukitumia huduma ya mtafsiri
+## Badilisha maandishi kuwa usemi kwa kutumia huduma ya kutafsiri
 
-API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala yake, unaweza kutumia huduma ya Translator kutafsiri maandishi yanayotokana na huduma ya hotuba hadi maandishi, pamoja na maandishi ya majibu yanayozungumzwa. Huduma hii ina API ya REST unayoweza kutumia kutafsiri maandishi, lakini ili iwe rahisi kutumia, itafungwa ndani ya trigger nyingine ya HTTP kwenye programu yako ya functions.
+Speech service REST API haitumii tafsiri za moja kwa moja; badala yake, unaweza kutumia huduma ya Translator kutafsiri maandishi yaliyotolewa na huduma ya speech to text, pamoja na maandishi ya jibu linalozungumzwa. Huduma hii ina REST API unayoweza kutumia kutafsiri maandishi, lakini ili kurahisisha matumizi, itafungwa ndani ya kichochezi kingine cha HTTP kwenye programu yako ya functions.
 
-### Kazi - unda function isiyo na server ya kutafsiri maandishi
+### Kazi - unda function isiyo na seva ya kutafsiri maandishi
 
-1. Fungua mradi wako wa `smart-timer-trigger` kwenye VS Code, na fungua terminal ukihakikisha mazingira ya virtual yamewashwa. Ikiwa hayajawashwa, zima na uunde upya terminal.
+1. Fungua `smart-timer-trigger` mradi wako katika VS Code, kisha ufungue terminal na uhakikishe kuwa mazingira pepe yamewashwa. Ikiwa sivyo, funga terminal na uunde nyingine upya.
 
-1. Fungua faili ya `local.settings.json` na ongeza mipangilio ya API key ya mtafsiri na eneo:
+1. Fungua faili ya `local.settings.json` na uongeze mipangilio ya ufunguo wa API na eneo la Translator:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Badilisha `<key>` na API key ya rasilimali yako ya huduma ya mtafsiri. Badilisha `<location>` na eneo ulilotumia ulipounda rasilimali ya huduma ya mtafsiri.
+    Badilisha `<key>` kwa ufunguo wa API wa rasilimali yako ya huduma ya Translator. Badilisha `<location>` kwa eneo ulilotumia ulipounda rasilimali ya huduma ya Translator.
 
-1. Ongeza trigger mpya ya HTTP kwenye programu hii inayoitwa `translate-text` ukitumia amri ifuatayo kutoka ndani ya terminal ya VS Code kwenye folda kuu ya mradi wa programu ya functions:
+1. Ongeza kichochezi kipya cha HTTP kwenye programu hii kinachoitwa `translate-text` kwa kutumia amri ifuatayo ndani ya terminal ya VS Code, kwenye folda ya msingi ya mradi wa programu ya functions:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Hii itaunda trigger ya HTTP inayoitwa `translate-text`.
+    Hii itaunda kichochezi cha HTTP kinachoitwa `translate-text`.
 
-1. Badilisha yaliyomo ya faili ya `__init__.py` kwenye folda ya `translate-text` na yafuatayo:
+1. Badilisha yaliyomo kwenye faili ya `__init__.py` iliyo kwenye folda ya `translate-text` kwa yafuatayo:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Msimbo huu unatoa maandishi na lugha kutoka kwenye ombi la HTTP. Kisha unatuma ombi kwa API ya REST ya mtafsiri, ukipita lugha kama vigezo vya URL na maandishi ya kutafsiri kama mwili. Hatimaye, tafsiri inarudishwa.
+    Msimbo huu hutoa maandishi na lugha kutoka kwenye ombi la HTTP. Kisha hutuma ombi kwa Translator REST API, na kupitisha lugha kama vigezo vya URL na maandishi ya kutafsiri kama mwili wa ombi. Hatimaye, tafsiri hurudishwa.
 
-1. Endesha programu yako ya functions kwa ndani. Unaweza kisha kuiita ukitumia zana kama curl kwa njia ile ile ulivyopima trigger ya HTTP ya `text-to-timer`. Hakikisha unapita maandishi ya kutafsiri na lugha kama mwili wa JSON:
+1. Endesha programu yako ya functions kwenye kompyuta yako. Kisha unaweza kuiita kwa kutumia zana kama curl, kwa njia ile ile uliyotumia kujaribu kichochezi chako cha `text-to-timer` HTTP. Hakikisha umepitisha maandishi ya kutafsiri na lugha kama mwili wa JSON:
 
     ```json
     {
@@ -80,53 +80,53 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     }
     ```
 
-    Mfano huu unatafsiri *Définir une minuterie de 30 secondes* kutoka Kifaransa hadi Kiingereza cha Marekani. Itarudisha *Set a 30-second timer*.
+    Mfano huu hutafsiri *Weka kipima muda cha sekunde 30* kutoka Kifaransa kwenda Kiingereza cha Marekani. Utarudisha *Weka kipima muda cha sekunde 30*.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [msimbo/ya](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Kazi - tumia function ya mtafsiri kutafsiri maandishi
+### Kazi - tumia function ya Translator kutafsiri maandishi
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code ikiwa haujafunguliwa tayari.
+1. Fungua mradi wa `smart-timer` katika VS Code ikiwa bado haujaufungua.
 
-1. Kipima muda chako cha smart kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumika kufundisha LUIS (lugha hiyo hiyo pia hutumika kujenga ujumbe wa kuzungumza na mtumiaji), na lugha inayozungumzwa na mtumiaji. Sasisha thamani ya `LANGUAGE` kwenye faili ya kichwa ya `config.h` kuwa lugha itakayozungumzwa na mtumiaji, na ongeza thamani mpya inayoitwa `SERVER_LANGUAGE` kwa lugha iliyotumika kufundisha LUIS:
+1. Kipima muda chako mahiri kitakuwa na lugha 2 zilizowekwa - lugha ya seva iliyotumika kufunza LUIS (lugha hiyo hiyo pia inatumika kuunda ujumbe wa kumwambia mtumiaji), na lugha inayozungumzwa na mtumiaji. Sasisha constant ya `LANGUAGE` kwenye faili ya kichwa ya `config.h` iwe lugha itakayozungumzwa na mtumiaji, na uongeze constant mpya inayoitwa `SERVER_LANGUAGE` kwa lugha iliyotumika kufunza LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Badilisha `<user language>` na jina la locale kwa lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kantonese.
+    Badilisha `<user language>` kwa jina la eneo la lugha utakayozungumza, kwa mfano `fr-FR` kwa Kifaransa, au `zn-HK` kwa Kikantoni.
 
-    Badilisha `<server language>` na jina la locale kwa lugha iliyotumika kufundisha LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Unaweza kupata orodha ya lugha zinazoungwa mkono na majina yao ya locale kwenye [Nyaraka za msaada wa lugha na sauti kwenye Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ikiwa huzungumzi lugha nyingi, unaweza kutumia huduma kama [Bing Translate](https://www.bing.com/translator) au [Google Translate](https://translate.google.com) kutafsiri kutoka lugha unayopendelea hadi lugha unayochagua. Huduma hizi zinaweza pia kucheza sauti ya maandishi yaliyotafsiriwa.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Kwa mfano, ikiwa unafundisha LUIS kwa Kiingereza, lakini unataka kutumia Kifaransa kama lugha ya mtumiaji, unaweza kutafsiri sentensi kama "set a 2 minute and 27 second timer" kutoka Kiingereza hadi Kifaransa ukitumia Bing Translate, kisha tumia kitufe cha **Listen translation** kuzungumza tafsiri hiyo kwenye kipaza sauti chako.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Kitufe cha listen translation kwenye Bing translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/sw/bing-translate.348aa796d6efe2a9.webp)
 
-1. Ongeza API key ya mtafsiri na eneo chini ya `SPEECH_LOCATION`:
+1. Ongeza ufunguo wa API na eneo la Translator chini ya `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Badilisha `<KEY>` na API key ya rasilimali yako ya huduma ya mtafsiri. Badilisha `<LOCATION>` na eneo ulilotumia ulipounda rasilimali ya huduma ya mtafsiri.
+    Badilisha `<KEY>` kwa ufunguo wa API wa rasilimali yako ya huduma ya Translator. Badilisha `<LOCATION>` kwa eneo ulilotumia ulipounda rasilimali ya huduma ya Translator.
 
-1. Ongeza URL ya trigger ya mtafsiri chini ya `VOICE_URL`:
+1. Ongeza URL ya kichochezi cha Translator chini ya `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Badilisha `<URL>` na URL ya trigger ya HTTP ya `translate-text` kwenye programu yako ya functions. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa na jina la function la `translate-text` badala ya `text-to-timer`.
+    Badilisha `<URL>` kwa URL ya kichochezi cha `translate-text` HTTP kwenye programu yako ya functions. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa jina la function liwe `translate-text` badala ya `text-to-timer`.
 
-1. Ongeza faili mpya kwenye folda ya `src` inayoitwa `text_translator.h`.
+1. Ongeza faili mpya kwenye folda ya `src` iitwayo `text_translator.h`.
 
-1. Faili hii mpya ya kichwa ya `text_translator.h` itakuwa na darasa la kutafsiri maandishi. Ongeza yafuatayo kwenye faili hii kutangaza darasa hili:
+1. Faili hii mpya ya `text_translator.h` kichwa itakuwa na darasa la kutafsiri maandishi. Ongeza yafuatayo kwenye faili hii ili kutangaza darasa hili:
 
     ```cpp
     #pragma once
@@ -148,7 +148,7 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     TextTranslator textTranslator;
     ```
 
-    Hii inatangaza darasa la `TextTranslator`, pamoja na mfano wa darasa hili. Darasa lina uwanja mmoja kwa mteja wa WiFi.
+    Hii hutangaza darasa la `TextTranslator` , pamoja na mfano wa darasa hili. Darasa lina sehemu moja ya kuhifadhi mteja wa WiFi.
 
 1. Kwenye sehemu ya `public` ya darasa hili, ongeza mbinu ya kutafsiri maandishi:
 
@@ -158,9 +158,9 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     }
     ```
 
-    Mbinu hii inachukua lugha ya kutafsiri kutoka, na lugha ya kutafsiri kwenda. Wakati wa kushughulikia hotuba, hotuba itatafsiriwa kutoka lugha ya mtumiaji hadi lugha ya seva ya LUIS, na wakati wa kutoa majibu itatafsiri kutoka lugha ya seva ya LUIS hadi lugha ya mtumiaji.
+    Mbinu hii hupokea lugha ya kutafsiri kutoka na lugha ya kutafsiri kwenda. Wakati wa kushughulikia usemi, usemi utatafsiriwa kutoka lugha ya mtumiaji kwenda lugha ya seva ya LUIS; na wakati wa kutoa majibu, utatafsiriwa kutoka lugha ya seva ya LUIS kwenda lugha ya mtumiaji.
 
-1. Kwenye mbinu hii, ongeza msimbo wa kuunda mwili wa JSON unaoelezea maandishi ya kutafsiri na lugha:
+1. Katika mbinu hii, ongeza msimbo wa kuunda mwili wa JSON wenye maandishi ya kutafsiri na lugha:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     Serial.print(to_language);
     ```
 
-1. Chini ya hii, ongeza msimbo wa kutuma mwili kwa programu ya functions isiyo na server:
+1. Chini ya hili, ongeza msimbo ufuatao ili kutuma mwili wa ombi kwenye programu ya functions isiyo na seva:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Kisha, ongeza msimbo wa kupata majibu:
+1. Kisha, ongeza msimbo wa kupata jibu:
 
     ```cpp
     String translated_text = "";
@@ -214,34 +214,34 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     return translated_text;
     ```
 
-### Kazi - tafsiri hotuba iliyotambuliwa na majibu
+### Kazi - tafsiri usemi uliotambuliwa na majibu
 
-1. Fungua faili ya `main.cpp`.
+1. Fungua faili ya `main.cpp` .
 
-1. Ongeza agizo la kujumuisha mwanzoni mwa faili kwa faili ya kichwa ya darasa la `TextTranslator`:
+1. Ongeza agizo la include juu ya faili kwa `TextTranslator` faili ya kichwa ya darasa:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Maandishi yanayosemwa wakati kipima muda kimewekwa au kinapomalizika yanahitaji kutafsiriwa. Ili kufanya hivyo, ongeza yafuatayo kama mstari wa kwanza wa kazi ya `say`:
+1. Maandishi yanayosemwa kipima muda kinapowekwa au muda wake unapokwisha yanahitaji kutafsiriwa. Ili kufanya hivi, ongeza yafuatayo kama mstari wa kwanza wa `say` function:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Hii itatafsiri maandishi kwa lugha ya mtumiaji.
+    Hii itatafsiri maandishi kwenda kwenye lugha ya mtumiaji.
 
-1. Kwenye kazi ya `processAudio`, maandishi yanapatikana kutoka kwa sauti iliyorekodiwa kwa wito wa `String text = speechToText.convertSpeechToText();`. Baada ya wito huu, tafsiri maandishi:
+1. Katika function ya `processAudio` , maandishi hupatikana kutoka kwenye sauti iliyonaswa kwa kutumia wito wa `String text = speechToText.convertSpeechToText();` . Baada ya wito huu, tafsiri maandishi:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Hii itatafsiri maandishi kutoka lugha ya mtumiaji hadi lugha inayotumika kwenye seva.
+    Hii itatafsiri maandishi kutoka kwenye lugha ya mtumiaji kwenda kwenye lugha inayotumika kwenye seva.
 
-1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia serial monitor. Mara tu unapoona `Ready` kwenye serial monitor, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu na swichi ya nguvu), na uzungumze. Hakikisha programu yako ya functions inaendesha, na omba kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe, au ukitumia programu ya kutafsiri.
+1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia kifuatiliaji cha mfululizo. Mara tu utakapoona `Ready` kwenye kifuatiliaji cha mfululizo, bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu zaidi na swichi ya kuwasha), kisha zungumza. Hakikisha programu yako ya functions inaendeshwa, na uombe kuwekwa kwa kipima muda kwa lugha ya mtumiaji, ama kwa kuzungumza lugha hiyo mwenyewe au kwa kutumia programu ya tafsiri.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ API ya REST ya huduma ya hotuba haiungi mkono tafsiri za moja kwa moja. Badala y
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [msimbo/ya](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Programu yako ya kipima muda cha lugha nyingi imefanikiwa!
+😀 Programu yako ya kipima muda inayotumia lugha nyingi imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

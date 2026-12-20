@@ -1,26 +1,26 @@
-# Klasyfikacja obrazu za pomocą klasyfikatora obrazów opartego na IoT Edge - Wio Terminal
+# Klasyfikowanie obrazu za pomocą klasyfikatora obrazów działającego na IoT Edge — Wio Terminal
 
 W tej części lekcji użyjesz klasyfikatora obrazów działającego na urządzeniu IoT Edge.
 
-## Użyj klasyfikatora IoT Edge
+## Używanie klasyfikatora IoT Edge
 
-Urządzenie IoT może zostać przekierowane do użycia klasyfikatora obrazów IoT Edge. URL dla klasyfikatora obrazów to `http://<adres IP lub nazwa>/image`, gdzie `<adres IP lub nazwa>` należy zastąpić adresem IP lub nazwą hosta komputera, na którym działa IoT Edge.
+Urządzenie IoT można skonfigurować tak, aby korzystało z klasyfikatora obrazów IoT Edge. Adres URL klasyfikatora obrazów to `http://<IP address or name>/image`, zastępując `<IP address or name>` adresem IP lub nazwą hosta komputera, na którym działa IoT Edge.
 
-### Zadanie - użycie klasyfikatora IoT Edge
+### Zadanie — używanie klasyfikatora IoT Edge
 
-1. Otwórz projekt aplikacji `fruit-quality-detector`, jeśli nie jest już otwarty.
+1. Otwórz `fruit-quality-detector` projekt aplikacji, jeśli nie jest jeszcze otwarty.
 
-1. Klasyfikator obrazów działa jako REST API używając HTTP, a nie HTTPS, więc wywołanie musi korzystać z klienta WiFi, który obsługuje tylko połączenia HTTP. Oznacza to, że certyfikat nie jest potrzebny. Usuń `CERTIFICATE` z pliku `config.h`.
+1. Klasyfikator obrazów działa jako interfejs REST API używający HTTP, a nie HTTPS, dlatego żądanie musi korzystać z klienta WiFi obsługującego wyłącznie żądania HTTP. Oznacza to, że certyfikat nie jest potrzebny. Usuń `CERTIFICATE` z pliku `config.h` .
 
-1. URL predykcji w pliku `config.h` musi zostać zaktualizowany do nowego URL. Możesz również usunąć `PREDICTION_KEY`, ponieważ nie jest potrzebny.
+1. Adres URL do przewidywania w pliku `config.h` należy zaktualizować, podając nowy adres URL. Możesz również usunąć `PREDICTION_KEY` ponieważ nie jest potrzebny.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Zamień `<URL>` na URL swojego klasyfikatora.
+    Zastąp `<URL>` adresem URL swojego klasyfikatora.
 
-1. W pliku `main.cpp` zmień dyrektywę include dla WiFi Client Secure, aby zaimportować standardową wersję HTTP:
+1. W pliku `main.cpp`zmień dyrektywę include, aby zaimportować standardową wersję klienta HTTP zamiast klienta WiFi Secure:
 
     ```cpp
     #include <WiFiClient.h>
@@ -32,11 +32,11 @@ Urządzenie IoT może zostać przekierowane do użycia klasyfikatora obrazów Io
     WiFiClient client;
     ```
 
-1. Znajdź linię, która ustawia certyfikat na kliencie WiFi. Usuń linię `client.setCACert(CERTIFICATE);` z funkcji `connectWiFi`.
+1. Wybierz wiersz ustawiający certyfikat klienta WiFi. Usuń wiersz `client.setCACert(CERTIFICATE);` z funkcji `connectWiFi` .
 
-1. W funkcji `classifyImage` usuń linię `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);`, która ustawia klucz predykcji w nagłówku.
+1. W funkcji `classifyImage` usuń wiersz `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` ustawiający klucz przewidywania w nagłówku.
 
-1. Wgraj i uruchom swój kod. Skieruj kamerę na jakiś owoc i naciśnij przycisk C. Zobaczysz wynik w monitorze szeregowym:
+1. Prześlij i uruchom kod. Skieruj kamerę na owoce i naciśnij przycisk C. Wynik pojawi się w monitorze portu szeregowego:
 
     ```output
     Connecting to WiFi..
@@ -47,9 +47,13 @@ Urządzenie IoT może zostać przekierowane do użycia klasyfikatora obrazów Io
     unripe: 43.16%
     ```
 
-> 💁 Kod znajdziesz w folderze [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) .
 
-😀 Twój program klasyfikatora jakości owoców zakończył się sukcesem!
+😀 Program klasyfikujący jakość owoców działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,37 @@
-# Decodifică datele GPS - Wio Terminal
+# Decodarea datelor GPS - Wio Terminal
 
-În această parte a lecției, vei decodifica mesajele NMEA citite de senzorul GPS de către Wio Terminal și vei extrage latitudinea și longitudinea.
+În această parte a lecției, veți decodifica mesajele NMEA citite de Wio Terminal de la senzorul GPS și veți extrage latitudinea și longitudinea.
 
-## Decodifică datele GPS
+## Decodarea datelor GPS
 
-După ce datele brute NMEA au fost citite de pe portul serial, acestea pot fi decodificate folosind o bibliotecă NMEA open source.
+După ce datele NMEA brute au fost citite de la portul serial, acestea pot fi decodificate folosind o bibliotecă NMEA open source.
 
-### Sarcină - decodifică datele GPS
+### Sarcină - decodarea datelor GPS
 
-Programează dispozitivul pentru a decodifica datele GPS.
+Programați dispozitivul să decodeze datele GPS.
 
-1. Deschide proiectul aplicației `gps-sensor` dacă nu este deja deschis.
+1. Deschideți `gps-sensor` proiectul aplicației dacă nu este deja deschis
 
-1. Adaugă o dependență de bibliotecă pentru biblioteca [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) în fișierul `platformio.ini` al proiectului. Această bibliotecă conține cod pentru decodificarea datelor NMEA.
+1. Adăugați o dependență de bibliotecă pentru [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) în fișierul proiectului `platformio.ini` Această bibliotecă conține cod pentru decodarea datelor NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. În `main.cpp`, adaugă o directivă include pentru biblioteca TinyGPSPlus:
+1. În `main.cpp`, adăugați o directivă de includere pentru biblioteca TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Sub declarația `Serial3`, declară un obiect TinyGPSPlus pentru procesarea propozițiilor NMEA:
+1. Sub declarația lui `Serial3`, declarați un obiect TinyGPSPlus pentru a procesa propozițiile NMEA:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Modifică conținutul funcției `printGPSData` astfel încât să fie următorul:
+1. Modificați conținutul funcției `printGPSData` după cum urmează:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programează dispozitivul pentru a decodifica datele GPS.
     }
     ```
 
-    Acest cod citește următorul caracter de pe portul serial UART în decodorul NMEA `gps`. După fiecare caracter, va verifica dacă decodorul a citit o propoziție validă, apoi va verifica dacă a citit o locație validă. Dacă locația este validă, o trimite către monitorul serial, împreună cu numărul de sateliți care au contribuit la această fixare.
+    Acest cod citește următorul caracter de la portul serial UART și îl introduce în `gps` decodorul NMEA. După fiecare caracter, verifică dacă decodorul a citit o propoziție validă, apoi verifică dacă a citit o locație validă. Dacă locația este validă, o trimite la monitorul serial, împreună cu numărul de sateliți care au contribuit la determinarea acesteia.
 
-1. Construiește și încarcă codul pe Wio Terminal.
+1. Compilați și încărcați codul pe Wio Terminal.
 
-1. După ce codul a fost încărcat, poți monitoriza datele de locație GPS folosind monitorul serial.
+1. După încărcare, puteți monitoriza datele despre locația GPS folosind monitorul serial.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programează dispozitivul pentru a decodifica datele GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Puteți găsi acest cod în [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) folder.
 
-😀 Programul senzorului GPS cu decodificarea datelor a fost un succes!
+😀 Programul senzorului GPS, cu decodarea datelor, a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

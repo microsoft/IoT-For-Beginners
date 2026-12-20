@@ -1,26 +1,26 @@
-# Zähle Lagerbestand mit deinem IoT-Gerät - Wio Terminal
+# Bestand mit deinem IoT-Gerät zählen – Wio Terminal
 
-Eine Kombination aus den Vorhersagen und ihren Begrenzungsrahmen kann verwendet werden, um den Lagerbestand in einem Bild zu zählen.
+Eine Kombination aus den Vorhersagen und ihren Begrenzungsrahmen kann verwendet werden, um den Bestand in einem Bild zu zählen.
 
-## Lagerbestand zählen
+## Bestand zählen
 
 ![4 Dosen Tomatenmark mit Begrenzungsrahmen um jede Dose](../../../../../translated_images/de/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wenn diese Überlappung viel größer wäre, könnten die Begrenzungsrahmen dasselbe Objekt anzeigen. Um die Objekte korrekt zu zählen, müssen Sie Rahmen mit einer signifikanten Überlappung ignorieren.
+Im oben gezeigten Bild überlappen sich die Begrenzungsrahmen geringfügig. Wäre diese Überlappung deutlich größer, könnten die Begrenzungsrahmen dasselbe Objekt anzeigen. Um die Objekte korrekt zu zählen, musst du Rahmen mit einer erheblichen Überlappung ignorieren.
 
-### Aufgabe - Lagerbestand zählen und Überlappung ignorieren
+### Aufgabe – Bestand zählen und Überlappungen ignorieren
 
-1. Öffnen Sie Ihr `stock-counter`-Projekt, falls es nicht bereits geöffnet ist.
+1. Öffne dein `stock-counter` Projekt, falls es noch nicht geöffnet ist.
 
-1. Fügen Sie oberhalb der Funktion `processPredictions` den folgenden Code hinzu:
+1. Füge oberhalb der `processPredictions` Funktion den folgenden Code ein:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Dies definiert den Prozentsatz der erlaubten Überlappung, bevor die Begrenzungsrahmen als dasselbe Objekt betrachtet werden. 0.20 definiert eine Überlappung von 20%.
+    Damit wird der zulässige prozentuale Überlappungsbereich festgelegt, bevor die Begrenzungsrahmen als dasselbe Objekt betrachtet werden. 0.20 entspricht einer Überlappung von 20 %.
 
-1. Fügen Sie darunter, und oberhalb der Funktion `processPredictions`, den folgenden Code hinzu, um die Überlappung zwischen zwei Rechtecken zu berechnen:
+1. Füge darunter und oberhalb der `processPredictions` Funktion den folgenden Code ein, um die Überlappung zwischen zwei Rechtecken zu berechnen:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     }
     ```
 
-    Dieser Code definiert eine `Point`-Struktur, um Punkte im Bild zu speichern, und eine `Rect`-Struktur, um ein Rechteck mit einer oberen linken und unteren rechten Koordinate zu definieren. Anschließend wird eine `area`-Funktion definiert, die die Fläche eines Rechtecks aus einer oberen linken und unteren rechten Koordinate berechnet.
+    Dieser Code definiert eine `Point` Struktur zum Speichern von Punkten im Bild sowie eine `Rect` Struktur, die ein Rechteck anhand einer oberen linken und einer unteren rechten Koordinate definiert. Anschließend wird eine `area` Funktion definiert, die die Fläche eines Rechtecks anhand einer oberen linken und einer unteren rechten Koordinate berechnet.
 
-    Danach wird eine `overlappingArea`-Funktion definiert, die die überlappende Fläche von zwei Rechtecken berechnet. Wenn sie sich nicht überlappen, wird 0 zurückgegeben.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Deklarieren Sie unterhalb der Funktion `overlappingArea` eine Funktion, um einen Begrenzungsrahmen in ein `Rect` umzuwandeln:
+1. Deklariere unterhalb der `overlappingArea` Funktion eine Funktion, die einen Begrenzungsrahmen in ein `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     }
     ```
 
-    Diese Funktion nimmt eine Vorhersage des Objekterkennungsmodells, extrahiert den Begrenzungsrahmen und verwendet die Werte des Begrenzungsrahmens, um ein Rechteck zu definieren. Die rechte Seite wird aus der linken Seite plus der Breite berechnet. Der untere Bereich wird als die obere Seite plus die Höhe berechnet.
+    Dabei wird eine Vorhersage des Objektdetektors übernommen, der Begrenzungsrahmen extrahiert und anhand seiner Werte ein Rechteck definiert. Die rechte Seite wird berechnet, indem die Breite zur linken Seite addiert wird. Der untere Rand wird berechnet, indem die Höhe zum oberen Rand addiert wird.
 
-1. Die Vorhersagen müssen miteinander verglichen werden, und wenn zwei Vorhersagen eine Überlappung haben, die den Schwellenwert überschreitet, muss eine von ihnen gelöscht werden. Der Überlappungsschwellenwert ist ein Prozentsatz, der mit der Größe des kleinsten Begrenzungsrahmens multipliziert werden muss, um zu überprüfen, ob die Überlappung den angegebenen Prozentsatz des Begrenzungsrahmens überschreitet, nicht den Prozentsatz des gesamten Bildes. Löschen Sie zunächst den Inhalt der Funktion `processPredictions`.
+1. Die Vorhersagen müssen miteinander verglichen werden. Wenn sich zwei Vorhersagen stärker als bis zum Schwellenwert überlappen, muss eine davon gelöscht werden. Der Überlappungsschwellenwert ist ein Prozentsatz und muss daher mit der Größe des kleinsten Begrenzungsrahmens multipliziert werden. So wird geprüft, ob die Überlappung den vorgegebenen Prozentsatz des Begrenzungsrahmens überschreitet und nicht den vorgegebenen Prozentsatz des gesamten Bildes. Lösche zunächst den Inhalt der `processPredictions` Funktion.
 
-1. Fügen Sie der leeren Funktion `processPredictions` Folgendes hinzu:
+1. Füge Folgendes in die leere `processPredictions` Funktion ein:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     }
     ```
 
-    Dieser Code deklariert einen Vektor, um die Vorhersagen zu speichern, die sich nicht überlappen. Anschließend wird durch alle Vorhersagen geschleift, wobei ein `Rect` aus dem Begrenzungsrahmen erstellt wird.
+    Dieser Code deklariert einen Vektor zum Speichern der Vorhersagen, die sich nicht überlappen. Anschließend durchläuft er alle Vorhersagen und erstellt aus dem Begrenzungsrahmen eine `Rect` .
 
-    Danach wird durch die verbleibenden Vorhersagen geschleift, beginnend mit derjenigen nach der aktuellen Vorhersage. Dies verhindert, dass Vorhersagen mehr als einmal verglichen werden - sobald 1 und 2 verglichen wurden, besteht keine Notwendigkeit, 2 mit 1 zu vergleichen, sondern nur mit 3, 4 usw.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Für jedes Paar von Vorhersagen wird die überlappende Fläche berechnet. Diese wird dann mit der Fläche des kleinsten Begrenzungsrahmens verglichen - wenn die Überlappung den Schwellenwertprozentsatz des kleinsten Begrenzungsrahmens überschreitet, wird die Vorhersage als nicht bestanden markiert. Wenn die Vorhersage nach dem Vergleich aller Überlappungen die Prüfungen besteht, wird sie der Sammlung `passed_predictions` hinzugefügt.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Dies ist eine sehr einfache Methode, um Überlappungen zu entfernen, indem einfach die erste in einem überlappenden Paar entfernt wird. Für Produktionscode sollten Sie hier mehr Logik einfügen, z. B. die Überlappungen zwischen mehreren Objekten berücksichtigen oder prüfen, ob ein Begrenzungsrahmen vollständig in einem anderen enthalten ist.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Fügen Sie danach den folgenden Code hinzu, um Details der bestandenen Vorhersagen an den seriellen Monitor zu senden:
+1. Füge anschließend den folgenden Code hinzu, um Details zu den bestandenen Vorhersagen an den seriellen Monitor zu senden:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     }
     ```
 
-    Dieser Code schleift durch die bestandenen Vorhersagen und druckt deren Details auf den seriellen Monitor.
+    Dieser Code durchläuft die bestandenen Vorhersagen und gibt ihre Details im seriellen Monitor aus.
 
-1. Fügen Sie darunter Code hinzu, um die Anzahl der gezählten Objekte auf den seriellen Monitor zu drucken:
+1. Füge darunter Code hinzu, um die Anzahl der gezählten Objekte im seriellen Monitor auszugeben:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     Serial.println(" stock items.");
     ```
 
-    Dies könnte dann an einen IoT-Dienst gesendet werden, um zu alarmieren, wenn die Lagerbestände niedrig sind.
+    Diese Daten könnten dann an einen IoT-Dienst gesendet werden, der bei niedrigem Bestand eine Warnung ausgibt.
 
-1. Laden Sie Ihren Code hoch und führen Sie ihn aus. Richten Sie die Kamera auf Objekte in einem Regal und drücken Sie die C-Taste. Versuchen Sie, den Wert von `overlap_threshold` anzupassen, um zu sehen, wie Vorhersagen ignoriert werden.
+1. Lade deinen Code hoch und führe ihn aus. Richte die Kamera auf Objekte in einem Regal und drücke die C-Taste. Ändere probeweise den `overlap_threshold` Wert, um zu sehen, wie Vorhersagen ignoriert werden.
 
     ```output
     Connecting to WiFi..
@@ -162,9 +162,13 @@ Im oben gezeigten Bild haben die Begrenzungsrahmen eine kleine Überlappung. Wen
     Counted 4 stock items.
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Du findest diesen Code im Ordner [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Ihr Lagerzähler-Programm war ein Erfolg!
+😀 Dein Programm zum Zählen des Bestands funktioniert!!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

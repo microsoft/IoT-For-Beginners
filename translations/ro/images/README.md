@@ -1,10 +1,10 @@
 # Imagini
 
-Unele diagrame folosesc pictograme de la [Noun Project](https://thenounproject.com). Creatorii și creditele lor sunt menționate în [Atribuiri pentru imagini](../attributions.md). Nu există un folder separat numit `icons` în acest depozit; folosiți documentul existent [Diagrams.sketch](../../../images/Diagrams.sketch) ca punct de plecare pentru imagini consecvente și păstrați creditele necesare atunci când reutilizați o pictogramă.
+Unele diagrame folosesc pictograme de la [Noun Project](https://thenounproject.com). Creatorii și creditele lor sunt menționate în [Atribuiri pentru imagini](../attributions.md). Nu există un `icons` separat în acest depozit; folosiți documentul existent [Diagrams.sketch](../../../images/Diagrams.sketch) ca punct de plecare pentru imagini coerente și păstrați creditele necesare atunci când reutilizați o pictogramă.
 
-Fișierul [Diagrams.sketch](../../../images/Diagrams.sketch) este un document [Sketch](https://www.sketch.com) care conține toate diagramele folosite în lecții și proiecte. Dacă participați la o traducere, vă rugăm să le traduceți și pe acestea, fie copiind și actualizând documentul, fie furnizând o listă cu termenii pe care doriți să îi traduceți într-o problemă GitHub.
+Fișierul [Diagrams.sketch](../../../images/Diagrams.sketch) este un document [Sketch](https://www.sketch.com) care conține toate diagramele folosite în lecții și proiecte. Dacă participați la o traducere, vă rugăm să le traduceți și pe acestea, fie copiind și actualizând documentul, fie furnizând o listă cu cuvintele pe care doriți să le traduceți, sub forma unui issue pe GitHub.
 
-Restul imaginilor sunt folosite în lecții și proiecte.
+Restul imaginilor sunt folosite în cadrul lecțiilor și proiectelor.
 
 ---
 

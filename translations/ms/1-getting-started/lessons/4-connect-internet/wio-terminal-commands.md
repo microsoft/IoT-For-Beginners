@@ -1,32 +1,32 @@
 # Kawal lampu malam anda melalui Internet - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan melanggan arahan yang dihantar dari broker MQTT ke Wio Terminal anda.
+Dalam bahagian pelajaran ini, anda akan melanggan arahan yang dihantar daripada broker MQTT ke Wio Terminal anda.
 
 ## Langgan arahan
 
-Langkah seterusnya adalah melanggan arahan yang dihantar dari broker MQTT, dan bertindak balas terhadapnya.
+Langkah seterusnya ialah melanggan arahan yang dihantar daripada broker MQTT dan memberikan respons kepadanya.
 
-### Tugas
+### Tugasan
 
 Langgan arahan.
 
 1. Buka projek lampu malam dalam VS Code.
 
-1. Tambahkan kod berikut ke bahagian bawah fail `config.h` untuk mentakrifkan nama topik bagi arahan:
+1. Tambahkan kod berikut di bahagian bawah `config.h` fail untuk menentukan nama topik bagi arahan:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` adalah topik yang akan dilanggan oleh peranti untuk menerima arahan LED.
+    Nama `SERVER_COMMAND_TOPIC` ialah topik yang akan dilanggan oleh peranti untuk menerima arahan LED.
 
-1. Tambahkan baris berikut ke penghujung fungsi `reconnectMQTTClient` untuk melanggan topik arahan apabila klien MQTT disambungkan semula:
+1. Tambahkan baris berikut pada penghujung `reconnectMQTTClient` fungsi untuk melanggan topik arahan apabila klien MQTT disambungkan semula:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Tambahkan kod berikut di bawah fungsi `reconnectMQTTClient`.
+1. Tambahkan kod berikut di bawah `reconnectMQTTClient` fungsi.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Langgan arahan.
     }
     ```
 
-    Fungsi ini akan menjadi callback yang akan dipanggil oleh klien MQTT apabila ia menerima mesej dari pelayan.
+    Fungsi ini akan menjadi panggilan balik yang akan dipanggil oleh klien MQTT apabila menerima mesej daripada pelayan.
 
-    Mesej diterima sebagai array integer 8-bit tanpa tanda, jadi ia perlu ditukar kepada array aksara untuk diproses sebagai teks.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Mesej mengandungi dokumen JSON, dan ia dinyahkod menggunakan perpustakaan ArduinoJson. Properti `led_on` dalam dokumen JSON dibaca, dan bergantung pada nilainya, LED akan dihidupkan atau dimatikan.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Tambahkan kod berikut ke fungsi `createMQTTClient`:
+1. Tambahkan kod berikut pada `createMQTTClient` fungsi:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Kod ini menetapkan `clientCallback` sebagai callback yang akan dipanggil apabila mesej diterima dari broker MQTT.
+    Kod ini menetapkan `clientCallback` sebagai panggilan balik yang akan dipanggil apabila mesej diterima daripada broker MQTT.
 
-    > 💁 Handler `clientCallback` dipanggil untuk semua topik yang dilanggan. Jika anda menulis kod yang mendengar kepada pelbagai topik kemudian, anda boleh mendapatkan topik yang mesej dihantar kepadanya dari parameter `topic` yang dihantar ke fungsi callback.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Muat naik kod ke Wio Terminal anda, dan gunakan Serial Monitor untuk melihat tahap cahaya yang dihantar ke broker MQTT.
+1. Muat naik kod ke Wio Terminal anda, kemudian gunakan Serial Monitor untuk melihat aras cahaya yang dihantar kepada broker MQTT.
 
-1. Laraskan tahap cahaya yang dikesan oleh peranti fizikal atau maya anda. Anda akan melihat mesej diterima dan arahan dihantar dalam terminal. Anda juga akan melihat LED dihidupkan dan dimatikan bergantung pada tahap cahaya.
+1. Laraskan aras cahaya yang dikesan oleh peranti fizikal atau maya anda. Anda akan melihat mesej diterima dan arahan dihantar dalam terminal. Anda juga akan melihat LED dihidupkan dan dimatikan bergantung pada aras cahaya.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) .
 
-😀 Anda telah berjaya menulis kod untuk peranti anda supaya ia dapat bertindak balas terhadap arahan dari broker MQTT.
+😀 Anda telah berjaya menulis kod untuk peranti anda supaya memberikan respons kepada arahan daripada broker MQTT.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

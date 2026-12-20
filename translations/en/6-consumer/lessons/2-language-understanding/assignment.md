@@ -2,18 +2,13 @@
 
 ## Instructions
 
-In this lesson, you've trained a model to understand how to set a timer. Another useful feature is the ability to cancel a timer—perhaps your bread is ready and can be taken out of the oven before the timer runs out.
+So far in this lesson you have trained a model to understand setting a timer. Another useful feature is cancelling a timer - maybe your bread is ready and can be taken out of the oven before the timer is elapsed.
 
-Add a new intent to your LUIS app for canceling the timer. This intent won't require any entities, but it will need some example sentences. In your serverless code, handle this intent if it is identified as the top intent, log that the intent was recognized, and return an appropriate response.
+Add a new intent to your LUIS app to cancel the timer. It won't need any entities, but will need some example sentences. Handle this in your serverless code if it is the top intent, logging that the intent was recognized and returning an appropriate response.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Add the cancel timer intent to the LUIS app | Successfully added the intent and trained the model | Successfully added the intent but did not train the model | Failed to add the intent and train the model |
-| Handle the intent in the serverless app | Successfully detected the intent as the top intent and logged it | Successfully detected the intent as the top intent | Failed to detect the intent as the top intent |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Add the cancel timer intent to the LUIS app | Was able to add the intent and train the model | Was able to add the intent but not train the model | Was unable to add the intent and train the model  |
+| Handle the intent in the serverless app | Was able to detect the intent as the top intent and log it | Was able to detect the intent as the top intent | Was unable to detect the intent as the top intent |

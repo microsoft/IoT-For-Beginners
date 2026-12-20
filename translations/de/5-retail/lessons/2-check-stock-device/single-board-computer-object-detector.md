@@ -1,29 +1,29 @@
-# Rufen Sie Ihren Objektdetektor von Ihrem IoT-Gerät auf - Virtuelle IoT-Hardware und Raspberry Pi
+# Rufen Sie Ihren Objektdetektor von Ihrem IoT-Gerät aus auf – virtuelle IoT-Hardware und Raspberry Pi
 
-Sobald Ihr Objektdetektor veröffentlicht wurde, kann er von Ihrem IoT-Gerät aus verwendet werden.
+Sobald Ihr Objektdetektor veröffentlicht wurde, können Sie ihn von Ihrem IoT-Gerät aus verwenden.
 
-## Kopieren Sie das Bildklassifizierungsprojekt
+## Bildklassifizierungsprojekt kopieren
 
-Der Großteil Ihres Lagerdetektors ist identisch mit dem Bildklassifizierer, den Sie in einer vorherigen Lektion erstellt haben.
+Der Großteil Ihres Bestandsdetektors ist identisch mit dem Bildklassifizierer, den Sie in einer früheren Lektion erstellt haben.
 
-### Aufgabe - Kopieren Sie das Bildklassifizierungsprojekt
+### Aufgabe – Bildklassifizierungsprojekt kopieren
 
-1. Erstellen Sie einen Ordner namens `stock-counter` entweder auf Ihrem Computer, wenn Sie ein virtuelles IoT-Gerät verwenden, oder auf Ihrem Raspberry Pi. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass Sie eine virtuelle Umgebung einrichten.
+1. Erstellen Sie einen Ordner namens `stock-counter` entweder auf Ihrem Computer, wenn Sie ein virtuelles IoT-Gerät verwenden, oder auf Ihrem Raspberry Pi. Wenn Sie ein virtuelles IoT-Gerät verwenden, müssen Sie eine virtuelle Umgebung einrichten.
 
-1. Richten Sie die Kamerahardware ein.
+1. Richten Sie die Kamera-Hardware ein.
 
-    * Wenn Sie einen Raspberry Pi verwenden, müssen Sie die PiCamera anbringen. Sie könnten die Kamera auch in einer festen Position fixieren, z. B. indem Sie das Kabel über eine Box oder Dose hängen oder die Kamera mit doppelseitigem Klebeband an einer Box befestigen.
-    * Wenn Sie ein virtuelles IoT-Gerät verwenden, müssen Sie CounterFit und das CounterFit PyCamera-Shim installieren. Wenn Sie Standbilder verwenden möchten, erfassen Sie einige Bilder, die Ihr Objektdetektor noch nicht gesehen hat. Wenn Sie Ihre Webcam verwenden möchten, stellen Sie sicher, dass sie so positioniert ist, dass sie die zu erkennenden Lagerbestände sehen kann.
+    * Wenn Sie einen Raspberry Pi verwenden, müssen Sie die PiCamera einbauen. Vielleicht möchten Sie die Kamera auch an einer festen Position befestigen, zum Beispiel, indem Sie das Kabel über eine Schachtel oder Dose hängen oder die Kamera mit doppelseitigem Klebeband an einer Schachtel befestigen.
+    * Wenn Sie ein virtuelles IoT-Gerät verwenden, müssen Sie CounterFit und den CounterFit-PyCamera-Shim installieren. Wenn Sie Standbilder verwenden möchten, nehmen Sie einige Bilder auf, die Ihr Objektdetektor noch nicht kennt. Wenn Sie Ihre Webcam verwenden möchten, richten Sie sie so aus, dass sie den zu erkennenden Bestand erfasst.
 
-1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), um Bilder von der Kamera aufzunehmen.
+1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) um Bilder mit der Kamera aufzunehmen.
 
-1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), um den Bildklassifizierer aufzurufen. Der Großteil dieses Codes wird wiederverwendet, um Objekte zu erkennen.
+1. Wiederholen Sie die Schritte aus [Lektion 2 des Fertigungsprojekts](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) um den Bildklassifizierer aufzurufen. Der Großteil dieses Codes wird wiederverwendet, um Objekte zu erkennen.
 
 ## Ändern Sie den Code von einem Klassifizierer zu einem Objektdetektor
 
-Der Code, den Sie zur Klassifizierung von Bildern verwendet haben, ist dem Code zur Objekterkennung sehr ähnlich. Der Hauptunterschied liegt in der Methode, die im Custom Vision SDK aufgerufen wird, und den Ergebnissen des Aufrufs.
+Der Code, den Sie zur Klassifizierung von Bildern verwendet haben, ähnelt dem Code zur Erkennung von Objekten sehr. Der Hauptunterschied besteht in der Methode, die im Custom Vision SDK aufgerufen wird, und in den Ergebnissen des Aufrufs.
 
-### Aufgabe - Ändern Sie den Code von einem Klassifizierer zu einem Objektdetektor
+### Aufgabe – Code von einem Klassifizierer zu einem Objektdetektor ändern
 
 1. Löschen Sie die drei Codezeilen, die das Bild klassifizieren und die Vorhersagen verarbeiten:
 
@@ -49,11 +49,11 @@ Der Code, den Sie zur Klassifizierung von Bildern verwendet haben, ist dem Code 
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Dieser Code ruft die Methode `detect_image` auf dem Prädiktor auf, um den Objektdetektor auszuführen. Anschließend werden alle Vorhersagen mit einer Wahrscheinlichkeit über einem Schwellenwert gesammelt und in der Konsole ausgegeben.
+    Dieser Code ruft die `detect_image` Methode des Predictors auf, um den Objektdetektor auszuführen. Anschließend sammelt er alle Vorhersagen mit einer Wahrscheinlichkeit oberhalb eines Schwellenwerts und gibt sie in der Konsole aus.
 
-    Im Gegensatz zu einem Bildklassifizierer, der nur ein Ergebnis pro Tag zurückgibt, liefert der Objektdetektor mehrere Ergebnisse. Daher müssen alle mit einer niedrigen Wahrscheinlichkeit herausgefiltert werden.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Führen Sie diesen Code aus. Er wird ein Bild aufnehmen, es an den Objektdetektor senden und die erkannten Objekte ausgeben. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass Sie ein geeignetes Bild in CounterFit eingestellt haben oder Ihre Webcam ausgewählt ist. Wenn Sie einen Raspberry Pi verwenden, stellen Sie sicher, dass Ihre Kamera auf Objekte in einem Regal zeigt.
+1. Führen Sie diesen Code aus. Er nimmt ein Bild auf, sendet es an den Objektdetektor und gibt die erkannten Objekte aus. Wenn Sie ein virtuelles IoT-Gerät verwenden, stellen Sie sicher, dass in CounterFit ein geeignetes Bild festgelegt ist oder dass Ihre Webcam ausgewählt ist. Wenn Sie einen Raspberry Pi verwenden, richten Sie Ihre Kamera auf Objekte in einem Regal.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,15 +63,19 @@ Der Code, den Sie zur Klassifizierung von Bildern verwendet haben, ist dem Code 
     tomato paste:   32.80%
     ```
 
-    > 💁 Möglicherweise müssen Sie den `threshold` an einen geeigneten Wert für Ihre Bilder anpassen.
+    > 💁 Möglicherweise müssen Sie `threshold` auf einen für Ihre Bilder geeigneten Wert einstellen.
 
-    Sie können das aufgenommene Bild und diese Werte im **Predictions**-Tab in Custom Vision sehen.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 Dosen Tomatenmark auf einem Regal mit Vorhersagen für die 4 Erkennungen von 35,8 %, 33,5 %, 25,7 % und 16,6 %](../../../../../translated_images/de/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/de/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Sie finden diesen Code im Ordner [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) oder [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device).
+> 💁 Diesen Code finden Sie im [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) oder im [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) Ordner.
 
-😀 Ihr Lagerzähler-Programm war ein Erfolg!
+😀 Ihr Programm zur Bestandszählung war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

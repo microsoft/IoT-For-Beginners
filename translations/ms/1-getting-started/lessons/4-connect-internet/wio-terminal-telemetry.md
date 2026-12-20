@@ -1,50 +1,50 @@
 # Kawal lampu malam anda melalui Internet - Wio Terminal
 
-Dalam bahagian pelajaran ini, anda akan menghantar telemetri dengan tahap cahaya dari Wio Terminal anda ke broker MQTT.
+Dalam bahagian pelajaran ini, anda akan menghantar telemetri dengan aras cahaya daripada Wio Terminal anda kepada broker MQTT.
 
-## Pasang perpustakaan JSON Arduino
+## Pasang pustaka JSON Arduino
 
-Satu cara popular untuk menghantar mesej melalui MQTT adalah dengan menggunakan JSON. Terdapat perpustakaan Arduino untuk JSON yang memudahkan pembacaan dan penulisan dokumen JSON.
+Cara popular untuk menghantar mesej melalui MQTT adalah dengan menggunakan JSON. Terdapat pustaka Arduino untuk JSON yang memudahkan pembacaan dan penulisan dokumen JSON.
 
-### Tugas
+### Tugasan
 
-Pasang perpustakaan Arduino JSON.
+Pasang pustaka Arduino JSON.
 
 1. Buka projek lampu malam dalam VS Code.
 
-1. Tambahkan baris berikut sebagai baris tambahan ke senarai `lib_deps` dalam fail `platformio.ini`:
+1. Tambahkan baris berikut sebagai baris tambahan pada `lib_deps` senarai dalam `platformio.ini` fail:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Ini mengimport [ArduinoJson](https://arduinojson.org), sebuah perpustakaan JSON untuk Arduino.
+    Ini mengimport [ArduinoJson](https://arduinojson.org), iaitu pustaka Arduino JSON.
 
 ## Terbitkan telemetri
 
-Langkah seterusnya adalah untuk mencipta dokumen JSON dengan telemetri dan menghantarnya ke broker MQTT.
+Langkah seterusnya ialah mencipta dokumen JSON yang mengandungi telemetri dan menghantarnya kepada broker MQTT.
 
-### Tugas - terbitkan telemetri
+### Tugasan - terbitkan telemetri
 
-Terbitkan telemetri ke broker MQTT.
+Terbitkan telemetri kepada broker MQTT.
 
-1. Tambahkan kod berikut ke bahagian bawah fail `config.h` untuk menentukan nama topik telemetri untuk broker MQTT:
+1. Tambahkan kod berikut pada bahagian bawah `config.h` fail untuk mentakrifkan nama topik telemetri bagi broker MQTT:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` adalah topik di mana peranti akan menerbitkan tahap cahaya.
+    Topik `CLIENT_TELEMETRY_TOPIC` ialah topik yang akan digunakan oleh peranti untuk menerbitkan aras cahaya.
 
-1. Buka fail `main.cpp`
+1. Buka `main.cpp` fail
 
-1. Tambahkan arahan `#include` berikut ke bahagian atas fail:
+1. Tambahkan yang berikut `#include` arahan pada bahagian atas fail:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Tambahkan kod berikut di dalam fungsi `loop`, tepat sebelum `delay`:
+1. Tambahkan kod berikut di dalam fungsi `loop` , sejurus sebelum `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Terbitkan telemetri ke broker MQTT.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Kod ini membaca tahap cahaya, dan mencipta dokumen JSON menggunakan ArduinoJson yang mengandungi tahap ini. Dokumen ini kemudian diserialkan ke dalam bentuk string dan diterbitkan pada topik telemetri MQTT oleh klien MQTT.
+    Kod ini membaca aras cahaya dan mencipta dokumen JSON menggunakan ArduinoJson yang mengandungi aras tersebut. Dokumen ini kemudiannya disirikan menjadi rentetan dan diterbitkan pada topik MQTT telemetri oleh klien MQTT.
 
-1. Muat naik kod ke Wio Terminal anda, dan gunakan Serial Monitor untuk melihat tahap cahaya yang dihantar ke broker MQTT.
+1. Muat naik kod ke Wio Terminal anda, dan gunakan Serial Monitor untuk melihat aras cahaya yang dihantar kepada broker MQTT.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Terbitkan telemetri ke broker MQTT.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
-😀 Anda telah berjaya menghantar telemetri dari peranti anda.
+😀 Anda telah berjaya menghantar telemetri daripada peranti anda.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat penting, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

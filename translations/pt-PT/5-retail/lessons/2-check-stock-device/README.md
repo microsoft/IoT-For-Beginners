@@ -1,8 +1,8 @@
-# Verificar stock a partir de um dispositivo IoT
+# Verificar o stock a partir de um dispositivo IoT
 
-![Uma visão geral ilustrada desta lição](../../../../../translated_images/pt-PT/lesson-20.0211df9551a8abb3.webp)
+![Visão geral desta lição em formato de sketchnote](../../../../../translated_images/pt-PT/lesson-20.0211df9551a8abb3.webp)
 
-> Ilustração por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para uma versão maior.
+> Sketchnote de [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para ver uma versão maior.
 
 ## Questionário pré-aula
 
@@ -10,147 +10,147 @@
 
 ## Introdução
 
-Na lição anterior, aprendeste sobre os diferentes usos da deteção de objetos no setor de retalho. Também aprendeste a treinar um detetor de objetos para identificar stock. Nesta lição, vais aprender a usar o teu detetor de objetos a partir de um dispositivo IoT para contar stock.
+Na lição anterior, aprendeste sobre as diferentes utilizações da deteção de objetos no retalho. Também aprendeste a treinar um detetor de objetos para identificar stock. Nesta lição, vais aprender a utilizar o teu detetor de objetos a partir do teu dispositivo IoT para contar o stock.
 
 Nesta lição, vamos abordar:
 
-* [Contagem de stock](../../../../../5-retail/lessons/2-check-stock-device)
-* [Chamar o teu detetor de objetos a partir do teu dispositivo IoT](../../../../../5-retail/lessons/2-check-stock-device)
-* [Caixas delimitadoras](../../../../../5-retail/lessons/2-check-stock-device)
-* [Re-treinar o modelo](../../../../../5-retail/lessons/2-check-stock-device)
-* [Contar stock](../../../../../5-retail/lessons/2-check-stock-device)
+* [Contagem de stock](#stock-counting)
+* [Chamar o detetor de objetos a partir do dispositivo IoT](#call-your-object-detector-from-your-iot-device)
+* [Caixas delimitadoras](#bounding-boxes)
+* [Voltar a treinar o modelo](#retrain-the-model)
+* [Contar o stock](#count-stock)
 
-> 🗑 Esta é a última lição deste projeto, por isso, depois de completares esta lição e o exercício, não te esqueças de limpar os serviços na nuvem. Vais precisar dos serviços para completar o exercício, por isso certifica-te de que o fazes primeiro.
+> 🗑 Esta é a última lição deste projeto. Por isso, depois de concluíres esta lição e a tarefa, não te esqueças de limpar os serviços na cloud. Vais precisar dos serviços para concluir a tarefa, por isso, certifica-te de que a concluis primeiro.
 >
-> Consulta [o guia para limpar o teu projeto](../../../clean-up.md) se necessário para obter instruções sobre como fazer isso.
+> Consulta o [guia para limpar o teu projeto](../../../clean-up.md) se precisares de instruções sobre como o fazer.
 
 ## Contagem de stock
 
-Os detetores de objetos podem ser usados para verificar stock, seja contando os itens ou garantindo que estão no local correto. Dispositivos IoT com câmaras podem ser instalados por toda a loja para monitorizar o stock, começando por áreas críticas onde é importante repor os itens, como zonas onde são armazenados poucos produtos de alto valor.
+Os detetores de objetos podem ser utilizados para verificar o stock, quer contando os artigos, quer garantindo que estão onde deveriam estar. Os dispositivos IoT com câmaras podem ser implementados em toda a loja para monitorizar o stock, começando pelas zonas de maior movimento, onde é importante repor os artigos, como as áreas onde estão armazenadas pequenas quantidades de artigos de elevado valor.
 
-Por exemplo, se uma câmara estiver apontada para uma prateleira que pode conter 8 latas de polpa de tomate, e o detetor de objetos apenas detetar 7 latas, então falta uma e precisa de ser reposta.
+Por exemplo, se uma câmara estiver apontada para um conjunto de prateleiras com capacidade para 8 latas de concentrado de tomate e um detetor de objetos detetar apenas 7 latas, então falta uma e é necessário repor o stock.
 
-![7 latas de polpa de tomate numa prateleira, 4 na fila de cima, 3 na de baixo](../../../../../translated_images/pt-PT/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 latas de concentrado de tomate numa prateleira, 4 na fila superior, 3 em cima](../../../../../translated_images/pt-PT/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Na imagem acima, um detetor de objetos detetou 7 latas de polpa de tomate numa prateleira que pode conter 8 latas. Não só o dispositivo IoT pode enviar uma notificação sobre a necessidade de reposição, como também pode indicar a localização do item em falta, informação importante caso estejas a usar robôs para repor prateleiras.
+Na imagem acima, um detetor de objetos detetou 7 latas de concentrado de tomate numa prateleira com capacidade para 8 latas. O dispositivo IoT pode não só enviar uma notificação a indicar que é necessário repor o stock, como também indicar a localização do artigo em falta, um dado importante se estiveres a utilizar robôs para repor as prateleiras.
 
-> 💁 Dependendo da loja e da popularidade do produto, provavelmente não seria necessário repor se apenas uma lata estivesse em falta. Terias de construir um algoritmo que determine quando repor com base nos teus produtos, clientes e outros critérios.
+> 💁 Dependendo da loja e da popularidade do artigo, provavelmente não seria necessário repor o stock se faltasse apenas 1 lata. Terias de criar um algoritmo que determinasse quando repor o stock com base nos teus produtos, nos clientes e noutros critérios.
 
-✅ Em que outros cenários poderias combinar deteção de objetos e robôs?
+✅ Em que outros cenários poderias combinar a deteção de objetos com robôs?
 
-Por vezes, o stock errado pode estar nas prateleiras. Isto pode acontecer devido a erro humano ao repor, ou clientes que mudam de ideia sobre uma compra e colocam um item no primeiro espaço disponível. Quando se trata de um item não perecível, como produtos enlatados, isto é apenas um incómodo. Se for um item perecível, como produtos congelados ou refrigerados, pode significar que o produto já não pode ser vendido, pois pode ser impossível determinar quanto tempo esteve fora do congelador.
+Por vezes, pode haver artigos errados nas prateleiras. Isto pode dever-se a um erro humano ao repor o stock ou a clientes que mudam de ideias sobre uma compra e deixam um artigo no primeiro espaço disponível. No caso de um artigo não perecível, como os enlatados, isto é apenas um incómodo. Se for um artigo perecível, como um produto congelado ou refrigerado, pode deixar de ser possível vendê-lo, pois poderá ser impossível saber quanto tempo esteve fora do congelador.
 
-A deteção de objetos pode ser usada para identificar itens inesperados, alertando novamente um humano ou robô para devolver o item assim que for detetado.
+A deteção de objetos pode ser utilizada para detetar artigos inesperados, alertando novamente uma pessoa ou um robô para devolver o artigo assim que for detetado.
 
-![Uma lata de milho bebé fora do lugar na prateleira de polpa de tomate](../../../../../translated_images/pt-PT/stock-rogue-corn.be1f3ada8c457854.webp)
+![Uma lata de milho para bebé perdida na prateleira do concentrado de tomate](../../../../../translated_images/pt-PT/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Na imagem acima, uma lata de milho bebé foi colocada na prateleira ao lado da polpa de tomate. O detetor de objetos detetou isto, permitindo que o dispositivo IoT notifique um humano ou robô para devolver a lata ao local correto.
+Na imagem acima, foi colocada uma lata de milho para bebé na prateleira, ao lado do concentrado de tomate. O detetor de objetos detetou-a, permitindo que o dispositivo IoT avise uma pessoa ou um robô para devolver a lata ao local correto.
 
-## Chamar o teu detetor de objetos a partir do teu dispositivo IoT
+## Chamar o detetor de objetos a partir do dispositivo IoT
 
-O detetor de objetos que treinaste na última lição pode ser chamado a partir do teu dispositivo IoT.
+Podes chamar, a partir do teu dispositivo IoT, o detetor de objetos que treinaste na lição anterior.
 
-### Tarefa - publicar uma iteração do teu detetor de objetos
+### Tarefa - publicar uma iteração do detetor de objetos
 
-As iterações são publicadas a partir do portal Custom Vision.
+As iterações são publicadas no portal Custom Vision.
 
-1. Abre o portal Custom Vision em [CustomVision.ai](https://customvision.ai) e inicia sessão se ainda não o tiveres aberto. Depois, abre o teu projeto `stock-detector`.
+1. Acede ao portal Custom Vision em [CustomVision.ai](https://customvision.ai) e inicia sessão, caso ainda não tenhas a sessão iniciada. Em seguida, abre o teu `stock-detector` projeto.
 
-1. Seleciona o separador **Performance** nas opções no topo.
+1. Seleciona o separador **Desempenho** nas opções na parte superior
 
-1. Seleciona a última iteração na lista *Iterations* na lateral.
+1. Seleciona a iteração mais recente na lista de *Iterações* na barra lateral
 
-1. Clica no botão **Publish** para a iteração.
+1. Seleciona o botão **Publicar** da iteração
 
-    ![O botão de publicação](../../../../../translated_images/pt-PT/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![O botão Publicar](../../../../../translated_images/pt-PT/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. No diálogo *Publish Model*, define o *Prediction resource* como o recurso `stock-detector-prediction` que criaste na última lição. Mantém o nome como `Iteration2` e clica no botão **Publish**.
+1. Na caixa de diálogo *Publicar modelo* , define o *recurso de previsão* como o `stock-detector-prediction` recurso que criaste na lição anterior. Mantém o nome atual `Iteration2`e seleciona o botão **Publicar** .
 
-1. Depois de publicado, clica no botão **Prediction URL**. Isto mostrará os detalhes da API de previsão, e vais precisar deles para chamar o modelo a partir do teu dispositivo IoT. A secção inferior está rotulada como *If you have an image file*, e são esses os detalhes que precisas. Copia o URL mostrado, que será algo como:
+1. Depois de publicar, seleciona o botão **URL de previsão** . Serão apresentados os detalhes da API de previsão, de que precisarás para chamar o modelo a partir do teu dispositivo IoT. A secção inferior tem o nome *Se tiveres um ficheiro de imagem*, e estes são os detalhes que pretendes. Copia o URL apresentado, que será semelhante a:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Onde `<location>` será a localização que usaste ao criar o recurso Custom Vision, e `<id>` será um ID longo composto por letras e números.
+    Onde `<location>` será a localização que utilizaste ao criar o teu recurso do Custom Vision, e `<id>` será um ID longo composto por letras e números.
 
-    Também copia o valor *Prediction-Key*. Esta é uma chave segura que tens de passar ao chamar o modelo. Apenas aplicações que passam esta chave podem usar o modelo; quaisquer outras aplicações serão rejeitadas.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![O diálogo da API de previsão mostrando o URL e a chave](../../../../../translated_images/pt-PT/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/pt-PT/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Quando uma nova iteração é publicada, terá um nome diferente. Como achas que poderias alterar a iteração que um dispositivo IoT está a usar?
+✅ Quando é publicada uma nova iteração, esta tem um nome diferente. Como achas que poderias alterar a iteração utilizada por um dispositivo IoT?
 
-### Tarefa - chamar o teu detetor de objetos a partir do teu dispositivo IoT
+### Tarefa - chamar o detetor de objetos a partir do dispositivo IoT
 
-Segue o guia relevante abaixo para usar o detetor de objetos a partir do teu dispositivo IoT:
+Segue o guia adequado abaixo para utilizar o detetor de objetos a partir do teu dispositivo IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
 * [Computador de placa única - Raspberry Pi/Dispositivo virtual](single-board-computer-object-detector.md)
 
 ## Caixas delimitadoras
 
-Quando usas o detetor de objetos, não só recebes os objetos detetados com as suas etiquetas e probabilidades, mas também as caixas delimitadoras dos objetos. Estas definem onde o detetor de objetos identificou o objeto com a probabilidade dada.
+Quando utilizas o detetor de objetos, não só recebes os objetos detetados, juntamente com as respetivas etiquetas e probabilidades, como também as caixas delimitadoras dos objetos. Estas definem onde o detetor de objetos detetou o objeto com a probabilidade indicada.
 
-> 💁 Uma caixa delimitadora é uma área que define os limites do objeto detetado.
+> 💁 Uma caixa delimitadora é uma caixa que define a área que contém o objeto detetado, ou seja, uma caixa que define os limites do objeto.
 
-Os resultados de uma previsão no separador **Predictions** no Custom Vision têm as caixas delimitadoras desenhadas na imagem enviada para previsão.
+Os resultados de uma previsão no separador **Previsões** do Custom Vision apresentam as caixas delimitadoras desenhadas sobre a imagem enviada para previsão.
 
-![4 latas de polpa de tomate numa prateleira com previsões para as 4 deteções de 35.8%, 33.5%, 25.7% e 16.6%](../../../../../translated_images/pt-PT/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 latas de concentrado de tomate numa prateleira, com previsões para as 4 deteções: 35,8%, 33,5%, 25,7% e 16,6%](../../../../../translated_images/pt-PT/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Na imagem acima, foram detetadas 4 latas de polpa de tomate. Nos resultados, um quadrado vermelho é sobreposto para cada objeto detetado na imagem, indicando a caixa delimitadora para o objeto.
+Na imagem acima, foram detetadas 4 latas de concentrado de tomate. Nos resultados, é sobreposto um quadrado vermelho a cada objeto detetado na imagem, que indica a caixa delimitadora do objeto.
 
 ✅ Abre as previsões no Custom Vision e verifica as caixas delimitadoras.
 
-As caixas delimitadoras são definidas com 4 valores - topo, esquerda, altura e largura. Estes valores estão numa escala de 0-1, representando as posições como uma percentagem do tamanho da imagem. A origem (posição 0,0) é o canto superior esquerdo da imagem, então o valor de topo é a distância desde o topo, e o fundo da caixa delimitadora é o topo mais a altura.
+As caixas delimitadoras são definidas por 4 valores: topo, esquerda, altura e largura. Estes valores estão numa escala de 0 a 1 e representam as posições como percentagem do tamanho da imagem. A origem (a posição 0,0) é o canto superior esquerdo da imagem. Assim, o valor do topo corresponde à distância a partir do topo, e a parte inferior da caixa delimitadora fica no topo mais a altura.
 
-![Uma caixa delimitadora em torno de uma lata de polpa de tomate](../../../../../translated_images/pt-PT/bounding-box.1420a7ea0d3d15f7.webp)
+![Uma caixa delimitadora em torno de uma lata de concentrado de tomate](../../../../../translated_images/pt-PT/bounding-box.1420a7ea0d3d15f7.webp)
 
-A imagem acima tem 600 pixels de largura e 800 pixels de altura. A caixa delimitadora começa a 320 pixels abaixo, dando uma coordenada de topo de 0.4 (800 x 0.4 = 320). A partir da esquerda, a caixa delimitadora começa a 240 pixels, dando uma coordenada de esquerda de 0.4 (600 x 0.4 = 240). A altura da caixa delimitadora é de 240 pixels, dando um valor de altura de 0.3 (800 x 0.3 = 240). A largura da caixa delimitadora é de 120 pixels, dando um valor de largura de 0.2 (600 x 0.2 = 120).
+A imagem acima tem 600 píxeis de largura e 800 píxeis de altura. A caixa delimitadora começa a 320 píxeis do topo, o que corresponde a uma coordenada de topo de 0,4 (800 x 0,4 = 320). A partir da esquerda, a caixa delimitadora começa a 240 píxeis, o que corresponde a uma coordenada à esquerda de 0,4 (600 x 0,4 = 240). A altura da caixa delimitadora é de 240 píxeis, o que corresponde a um valor de altura de 0,3 (800 x 0,3 = 240). A largura da caixa delimitadora é de 120 píxeis, o que corresponde a um valor de largura de 0,2 (600 x 0,2 = 120).
 
 | Coordenada | Valor |
 | ---------- | ----: |
-| Topo       | 0.4   |
-| Esquerda   | 0.4   |
+| Topo        | 0.4   |
+| Esquerda       | 0.4   |
 | Altura     | 0.3   |
-| Largura    | 0.2   |
+| Largura      | 0.2   |
 
-Usar valores percentuais de 0-1 significa que, independentemente do tamanho da imagem, a caixa delimitadora começa a 0.4 do caminho ao longo e abaixo, e tem 0.3 da altura e 0.2 da largura.
+A utilização de valores percentuais entre 0 e 1 significa que, independentemente do tamanho para o qual a imagem seja redimensionada, a caixa delimitadora começa a 0,4 do percurso na horizontal e na vertical, e tem 0,3 da altura e 0,2 da largura.
 
-Podes usar caixas delimitadoras combinadas com probabilidades para avaliar a precisão de uma deteção. Por exemplo, um detetor de objetos pode detetar múltiplos objetos que se sobrepõem, como detetar uma lata dentro de outra. O teu código pode analisar as caixas delimitadoras, perceber que isso é impossível e ignorar quaisquer objetos que tenham uma sobreposição significativa com outros objetos.
+Podes utilizar caixas delimitadoras em conjunto com as probabilidades para avaliar a precisão de uma deteção. Por exemplo, um detetor de objetos pode detetar vários objetos sobrepostos, como detetar uma lata dentro de outra. O teu código pode analisar as caixas delimitadoras, perceber que isso é impossível e ignorar os objetos que se sobrepõem significativamente a outros objetos.
 
-![Duas caixas delimitadoras sobrepondo-se a uma lata de polpa de tomate](../../../../../translated_images/pt-PT/overlap-object-detection.d431e03cae75072a.webp)
+![Duas caixas delimitadoras sobrepostas a uma lata de concentrado de tomate](../../../../../translated_images/pt-PT/overlap-object-detection.d431e03cae75072a.webp)
 
-No exemplo acima, uma caixa delimitadora indicou uma lata de polpa de tomate prevista com 78.3%. Uma segunda caixa delimitadora é ligeiramente menor e está dentro da primeira, com uma probabilidade de 64.3%. O teu código pode verificar as caixas delimitadoras, ver que se sobrepõem completamente e ignorar a probabilidade mais baixa, pois não há como uma lata estar dentro de outra.
+No exemplo acima, uma caixa delimitadora indica uma lata de concentrado de tomate prevista com 78,3%. Uma segunda caixa delimitadora é ligeiramente mais pequena e está dentro da primeira, com uma probabilidade de 64,3%. O teu código pode verificar as caixas delimitadoras, constatar que se sobrepõem totalmente e ignorar a de menor probabilidade, pois não é possível uma lata estar dentro de outra.
 
-✅ Consegues pensar numa situação em que seria válido detetar um objeto dentro de outro?
+✅ Consegues imaginar uma situação em que seja válido detetar um objeto dentro de outro?
 
-## Re-treinar o modelo
+## Voltar a treinar o modelo
 
-Tal como com o classificador de imagens, podes re-treinar o teu modelo usando dados capturados pelo teu dispositivo IoT. Usar estes dados do mundo real garantirá que o teu modelo funciona bem quando usado a partir do teu dispositivo IoT.
+Tal como acontece com o classificador de imagens, podes voltar a treinar o teu modelo utilizando dados capturados pelo teu dispositivo IoT. A utilização destes dados do mundo real garante que o modelo funciona bem quando é utilizado a partir do dispositivo IoT.
 
-Ao contrário do classificador de imagens, não podes simplesmente etiquetar uma imagem. Em vez disso, precisas de rever cada caixa delimitadora detetada pelo modelo. Se a caixa estiver em torno do objeto errado, precisa de ser eliminada; se estiver na localização errada, precisa de ser ajustada.
+Ao contrário do classificador de imagens, não podes simplesmente etiquetar uma imagem. Em vez disso, tens de rever todas as caixas delimitadoras detetadas pelo modelo. Se uma caixa estiver em torno do objeto errado, tem de ser eliminada; se estiver na localização errada, tem de ser ajustada.
 
-### Tarefa - re-treinar o modelo
+### Tarefa - voltar a treinar o modelo
 
-1. Certifica-te de que capturaste uma variedade de imagens usando o teu dispositivo IoT.
+1. Certifica-te de que capturaste uma variedade de imagens com o teu dispositivo IoT.
 
-1. No separador **Predictions**, seleciona uma imagem. Vais ver caixas vermelhas indicando as caixas delimitadoras dos objetos detetados.
+1. No separador **Previsões** , seleciona uma imagem. Verás caixas vermelhas que indicam as caixas delimitadoras dos objetos detetados.
 
-1. Analisa cada caixa delimitadora. Seleciona-a primeiro e vais ver um pop-up mostrando a etiqueta. Usa os controlos nos cantos da caixa delimitadora para ajustar o tamanho, se necessário. Se a etiqueta estiver errada, remove-a com o botão **X** e adiciona a etiqueta correta. Se a caixa delimitadora não contiver um objeto, elimina-a com o botão de caixote do lixo.
+1. Verifica cada caixa delimitadora. Seleciona-a primeiro para veres uma janela de contexto com a etiqueta. Se necessário, utiliza as alças nos cantos da caixa delimitadora para ajustar o tamanho. Se a etiqueta estiver errada, remove-a com o botão **X** e adiciona a etiqueta correta. Se a caixa delimitadora não contiver um objeto, elimina-a com o botão do caixote do lixo.
 
-1. Fecha o editor quando terminares e a imagem será movida do separador **Predictions** para o separador **Training Images**. Repete o processo para todas as previsões.
+1. Quando terminares, fecha o editor e a imagem passará do separador **Previsões** para o separador **Imagens de treino** . Repete o processo para todas as previsões.
 
-1. Usa o botão **Train** para re-treinar o teu modelo. Depois de treinado, publica a iteração e atualiza o teu dispositivo IoT para usar o URL da nova iteração.
+1. Utiliza o botão **Treinar** para voltar a treinar o modelo. Depois de o treino terminar, publica a iteração e atualiza o dispositivo IoT para utilizar o URL da nova iteração.
 
-1. Reimplementa o teu código e testa o teu dispositivo IoT.
+1. Implementa novamente o teu código e testa o dispositivo IoT.
 
-## Contar stock
+## Contar o stock
 
-Usando uma combinação do número de objetos detetados e das caixas delimitadoras, podes contar o stock numa prateleira.
+Combinando o número de objetos detetados com as caixas delimitadoras, podes contar o stock numa prateleira.
 
-### Tarefa - contar stock
+### Tarefa - contar o stock
 
-Segue o guia relevante abaixo para contar stock usando os resultados do detetor de objetos a partir do teu dispositivo IoT:
+Segue o guia adequado abaixo para contar o stock utilizando os resultados do detetor de objetos no teu dispositivo IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Computador de placa única - Raspberry Pi/Dispositivo virtual](single-board-computer-count-stock.md)
@@ -159,22 +159,26 @@ Segue o guia relevante abaixo para contar stock usando os resultados do detetor 
 
 ## 🚀 Desafio
 
-Consegues detetar stock incorreto? Treina o teu modelo com múltiplos objetos e depois atualiza a tua aplicação para te alertar se for detetado o stock errado.
+Consegues detetar stock incorreto? Treina o teu modelo com vários objetos e, em seguida, atualiza a tua aplicação para te alertar se for detetado stock incorreto.
 
-Talvez até possas levar isto mais longe e detetar stock lado a lado na mesma prateleira, verificando se algo foi colocado no lugar errado ao definir limites nas caixas delimitadoras.
+Podes até ir mais longe e detetar stock lado a lado na mesma prateleira, verificando se algum artigo foi colocado no sítio errado ao definir limites para as caixas delimitadoras.
 
 ## Questionário pós-aula
 
 [Questionário pós-aula](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autónomo
 
-* Aprende mais sobre como arquitetar um sistema de deteção de stock de ponta a ponta no guia [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Descobre outras formas de construir soluções de retalho de ponta a ponta combinando uma variedade de serviços IoT e na nuvem assistindo ao vídeo [Behind the scenes of a retail solution - Hands On! no YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Sabe mais sobre como conceber um sistema de ponta a ponta para a deteção de stock no [guia de padrões para deteção de ruturas de stock na periferia, na documentação da Microsoft](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Descobre outras formas de criar soluções de retalho de ponta a ponta que combinam vários serviços IoT e cloud, vendo este vídeo [Por detrás dos bastidores de uma solução de retalho - demonstração prática! no YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
-## Exercício
+## Tarefa
 
-[Usa o teu detetor de objetos na ponta](assignment.md)
+[Utiliza o teu detetor de objetos na periferia](assignment.md)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

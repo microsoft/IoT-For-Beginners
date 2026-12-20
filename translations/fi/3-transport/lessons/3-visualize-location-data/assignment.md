@@ -2,16 +2,18 @@
 
 ## Ohjeet
 
-Sovelluksesi voi ottaa käyttöön ja jakaa maailmalle useilla tavoilla, kuten käyttämällä GitHub-sivuja tai jotakin monista palveluntarjoajista. Erinomainen tapa tehdä tämä on käyttää Azure Static Web Apps -palvelua. Tässä tehtävässä rakenna verkkosovelluksesi ja ota se käyttöön pilvessä seuraamalla [näitä ohjeita](https://github.com/Azure/static-web-apps-cli) tai katsomalla [näitä videoita](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).  
-Azure Static Web Apps -palvelun etuna on, että voit piilottaa API-avaimet portaalissa, joten käytä tätä tilaisuutta refaktoroidaksesi subscriptionKey muuttujaksi ja tallentaaksesi sen pilveen.
+Voit ottaa sovelluksesi käyttöön useilla tavoilla ja jakaa sen maailmalle, esimerkiksi käyttämällä GitHub Pagesia tai jotakin monista palveluntarjoajista. Azure Static Web Apps on tähän erinomainen vaihtoehto. Tässä tehtävässä rakenna verkkosovelluksesi ja ota se käyttöön pilvessä seuraamalla [näitä ohjeita](https://github.com/Azure/static-web-apps-cli) tai katsomalla [näitä videoita](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).
+Azure Static Web Appsin käytön etuna on, että voit piilottaa API-avaimet portaalissa. Käytä siis tätä tilaisuutta refaktoroidaksesi subscriptionKey muuttujaksi ja tallentaaksesi sen pilveen.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                                                                                                             | Riittävä                                                                                                           | Parannettavaa                                    |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-|          | Toimiva verkkosovellus on esitetty dokumentoidussa GitHub-repositoriossa, ja sen subscriptionKey on tallennettu pilveen ja kutsuttu muuttujan kautta | Toimiva verkkosovellus on esitetty dokumentoidussa GitHub-repositoriossa, mutta sen subscriptionKey ei ole tallennettu pilveen | Verkkosovellus sisältää virheitä tai ei toimi kunnolla |
+| Kriteerit | Erinomainen                                                                                                                               | Riittävä                                                                                                            | Parannettavaa                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+|          | Toimiva verkkosovellus esitellään dokumentoidussa GitHub-repositoriossa, ja sen subscriptionKey on tallennettu pilveen ja siihen viitataan muuttujan kautta | Toimiva verkkosovellus esitellään dokumentoidussa GitHub-repositoriossa, mutta sen subscriptionKey-tunnusta ei ole tallennettu pilveen | Verkkosovelluksessa on virheitä tai se ei toimi oikein |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Isalin ang pagsasalita - Virtual IoT Device
+# Pagsasalin ng pagsasalita - Virtual IoT Device
 
-Sa bahaging ito ng aralin, magsusulat ka ng code upang isalin ang pagsasalita kapag nagko-convert sa text gamit ang speech service, pagkatapos ay isalin ang text gamit ang Translator service bago bumuo ng sagot na binibigkas.
+Sa bahaging ito ng aralin, magsusulat ka ng code para magsalin ng pagsasalita kapag kino-convert ito sa text gamit ang speech service, at pagkatapos ay magsasalin ng text gamit ang Translator service bago bumuo ng pasalitang tugon.
 
-## Gamitin ang speech service upang isalin ang pagsasalita
+## Gamitin ang speech service para magsalin ng pagsasalita
 
-Ang speech service ay maaaring kumuha ng pagsasalita at hindi lamang i-convert ito sa text sa parehong wika, kundi pati na rin isalin ang output sa ibang mga wika.
+Kayang tumanggap ng speech ang speech service at hindi lamang ito i-convert sa text sa parehong wika, kundi isalin din ang output sa iba pang mga wika.
 
-### Gawain - gamitin ang speech service upang isalin ang pagsasalita
+### Gawain - gamitin ang speech service para magsalin ng pagsasalita
 
-1. Buksan ang proyekto na `smart-timer` sa VS Code, at tiyaking naka-load ang virtual environment sa terminal.
+1. Buksan ang `smart-timer` proyekto sa VS Code, at tiyaking na-load ang virtual environment sa terminal.
 
-1. Idagdag ang mga sumusunod na import statements sa ibaba ng mga umiiral na imports:
+1. Idagdag ang mga sumusunod na import statement sa ibaba ng mga kasalukuyang import:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Ang speech service ay maaaring kumuha ng pagsasalita at hindi lamang i-convert i
     import requests
     ```
 
-    Ini-import nito ang mga klase na ginagamit upang isalin ang pagsasalita, at ang `requests` library na gagamitin upang gumawa ng tawag sa Translator service sa susunod na bahagi ng aralin.
+    Ini-import nito ang mga class na ginagamit para magsalin ng pagsasalita, at isang `requests` library na gagamitin para tumawag sa Translator service mamaya sa araling ito.
 
-1. Ang iyong smart timer ay magkakaroon ng 2 wika na nakatakda - ang wika ng server na ginamit upang sanayin ang LUIS (ang parehong wika ay ginagamit din upang bumuo ng mga mensahe para makipag-usap sa user), at ang wika na sinasalita ng user. I-update ang variable na `language` upang maging wika na gagamitin ng user, at magdagdag ng bagong variable na tinatawag na `server_language` para sa wika na ginamit upang sanayin ang LUIS:
+1. Magkakaroon ng 2 wika ang iyong smart timer - ang wika ng server na ginamit para sanayin ang LUIS (ginagamit din ang wikang ito sa pagbuo ng mga mensaheng sasabihin sa user), at ang wikang sinasalita ng user. I-update ang `language` variable para maging wikang gagamitin ng user sa pagsasalita, at magdagdag ng bagong variable na tatawaging `server_language` para sa wikang ginamit sa pagsasanay ng LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Palitan ang `<user language>` ng pangalan ng locale para sa wika na iyong gagamitin, halimbawa `fr-FR` para sa French, o `zn-HK` para sa Cantonese.
+    Palitan ang `<user language>` ng locale name ng wikang gagamitin mo sa pagsasalita, halimbawa `fr-FR` para sa French, o `zn-HK` para sa Cantonese.
 
-    Palitan ang `<server language>` ng pangalan ng locale para sa wika na ginamit upang sanayin ang LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Makakahanap ka ng listahan ng mga suportadong wika at kanilang mga pangalan ng locale sa [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Kung hindi ka nagsasalita ng maraming wika, maaari kang gumamit ng serbisyo tulad ng [Bing Translate](https://www.bing.com/translator) o [Google Translate](https://translate.google.com) upang isalin mula sa iyong gustong wika patungo sa wika na iyong pinili. Ang mga serbisyong ito ay maaari ring magpatugtog ng audio ng isinaling text. Tandaan na ang speech recognizer ay maaaring balewalain ang ilang audio output mula sa iyong device, kaya maaaring kailanganin mong gumamit ng karagdagang device upang patugtugin ang isinaling text.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > Halimbawa, kung sinanay mo ang LUIS sa English, ngunit nais mong gamitin ang French bilang wika ng user, maaari mong isalin ang mga pangungusap tulad ng "set a 2 minute and 27 second timer" mula sa English patungo sa French gamit ang Bing Translate, pagkatapos ay gamitin ang **Listen translation** button upang magsalita ng isinalin na text sa iyong mikropono.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Ang listen translation button sa Bing translate](../../../../../translated_images/tl/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/tl/bing-translate.348aa796d6efe2a9.webp)
 
-1. Palitan ang mga deklarasyon ng `recognizer_config` at `recognizer` ng mga sumusunod:
+1. Palitan ang `recognizer_config` at `recognizer` mga deklarasyon ng sumusunod:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Ang speech service ay maaaring kumuha ng pagsasalita at hindi lamang i-convert i
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Gumagawa ito ng translation config upang kilalanin ang pagsasalita sa wika ng user, at lumikha ng mga pagsasalin sa wika ng user at server. Pagkatapos ay ginagamit ang config na ito upang lumikha ng translation recognizer - isang speech recognizer na maaaring isalin ang output ng speech recognition sa maraming wika.
+    Gumagawa ito ng translation config para makilala ang pagsasalita sa wika ng user, at makalikha ng mga pagsasalin sa wika ng user at ng server. Pagkatapos, ginagamit nito ang config na ito para gumawa ng translation recognizer - isang speech recognizer na kayang magsalin ng output ng speech recognition sa maraming wika.
 
-    > 💁 Ang orihinal na wika ay kailangang tukuyin sa `target_languages`, kung hindi, wala kang makukuhang mga pagsasalin.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. I-update ang function na `recognized`, palitan ang buong nilalaman ng function ng mga sumusunod:
+1. I-update ang `recognized` function, at palitan ang buong laman nito ng sumusunod:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Ang speech service ay maaaring kumuha ng pagsasalita at hindi lamang i-convert i
             device_client.send_message(message)
     ```
 
-    Ang code na ito ay nagche-check kung ang recognized event ay na-trigger dahil sa pagsasalin ng pagsasalita (ang event na ito ay maaaring ma-trigger sa ibang mga pagkakataon, tulad ng kapag ang pagsasalita ay kinilala ngunit hindi isinalin). Kung ang pagsasalita ay isinalin, hinahanap nito ang pagsasalin sa `args.result.translations` dictionary na tumutugma sa wika ng server.
+    Tinitingnan ng code na ito kung na-trigger ang recognized event dahil isinalin ang pagsasalita (maaaring ma-trigger ang event na ito sa ibang pagkakataon, gaya ng kapag nakilala ang pagsasalita ngunit hindi ito isinalin). Kung isinalin ang pagsasalita, hinahanap nito ang pagsasalin sa `args.result.translations` dictionary na tumutugma sa wika ng server.
 
-    Ang `args.result.translations` dictionary ay naka-key sa bahagi ng wika ng setting ng locale, hindi ang buong setting. Halimbawa, kung humiling ka ng pagsasalin sa `fr-FR` para sa French, ang dictionary ay maglalaman ng entry para sa `fr`, hindi `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Ang isinaling text ay pagkatapos ay ipinapadala sa IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Patakbuhin ang code na ito upang subukan ang mga pagsasalin. Tiyaking tumatakbo ang iyong function app, at humiling ng timer sa wika ng user, alinman sa pamamagitan ng pagsasalita ng wika na iyon mismo, o gamit ang translation app.
+1. Patakbuhin ang code na ito para subukan ang mga pagsasalin. Tiyaking tumatakbo ang iyong function app, at humiling ng timer sa wika ng user, sa pamamagitan ng pagsasalita mismo sa wikang iyon o paggamit ng translation app.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,13 +82,13 @@ Ang speech service ay maaaring kumuha ng pagsasalita at hindi lamang i-convert i
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Isalin ang text gamit ang translator service
+## Magsalin ng text gamit ang translator service
 
-Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasalita, sa halip maaari mong gamitin ang Translator service upang isalin ang text. Ang serbisyong ito ay may REST API na maaari mong gamitin upang isalin ang text.
+Hindi sinusuportahan ng speech service ang pagsasalin ng text pabalik sa pagsasalita. Sa halip, maaari mong gamitin ang Translator service para isalin ang text. May REST API ang serbisyong ito na magagamit mo para isalin ang text.
 
-### Gawain - gamitin ang translator resource upang isalin ang text
+### Gawain - gamitin ang translator resource para magsalin ng text
 
-1. Idagdag ang translator API key sa ibaba ng `speech_api_key`:
+1. Idagdag ang API key ng translator sa ibaba ng `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
@@ -96,13 +96,13 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
 
     Palitan ang `<key>` ng API key para sa iyong translator service resource.
 
-1. Sa itaas ng function na `say`, tukuyin ang function na `translate_text` na mag-i-translate ng text mula sa wika ng server patungo sa wika ng user:
+1. Sa itaas ng `say` function, magtakda ng `translate_text` function na magsasalin ng text mula sa wika ng server papunta sa wika ng user:
 
     ```python
     def translate_text(text):
     ```
 
-1. Sa loob ng function na ito, tukuyin ang URL at headers para sa REST API call:
+1. Sa loob ng function na ito, itakda ang URL at mga header para sa REST API call:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
     }
     ```
 
-    Ang URL para sa API na ito ay hindi location specific, sa halip ang lokasyon ay ipinapasa bilang header. Ang API key ay direktang ginagamit, kaya hindi tulad ng speech service, walang pangangailangan na kumuha ng access token mula sa token issuer API.
+    Hindi partikular sa lokasyon ang URL para sa API na ito; sa halip, ipinapasa ang lokasyon bilang header. Direktang ginagamit ang API key, kaya hindi tulad ng speech service, hindi kailangang kumuha ng access token mula sa token issuer API.
 
-1. Sa ibaba nito, tukuyin ang parameters at body para sa tawag:
+1. Sa ibaba nito, tukuyin ang mga parameter at body para sa call:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
     }]
     ```
 
-    Ang `params` ay tumutukoy sa mga parameter na ipapasa sa API call, na ipinapasa ang mula at patungo sa mga wika. Ang tawag na ito ay mag-i-translate ng text sa `from` na wika patungo sa `to` na wika.
+    Ang `params` ang nagtatakda ng mga parameter na ipapasa sa API call, kasama ang mga wikang pinagmulan at patutunguhan. Isasalin ng call na ito ang text sa wikang `from` papunta sa wikang `to` .
 
-    Ang `body` ay naglalaman ng text na isasalin. Ito ay isang array, dahil maraming mga bloke ng text ang maaaring isalin sa parehong tawag.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Gawin ang tawag sa REST API, at kunin ang response:
+1. Isagawa ang REST API call at kunin ang tugon:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Ang response na bumabalik ay isang JSON array, na may isang item na naglalaman ng mga pagsasalin. Ang item na ito ay may array para sa mga pagsasalin ng lahat ng mga item na ipinasa sa body.
+    Isang JSON array ang tugon, na may isang item na naglalaman ng mga pagsasalin. May array ang item na ito para sa mga pagsasalin ng lahat ng item na ipinasa sa body.
 
     ```json
     [
@@ -154,13 +154,13 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
     ]
     ```
 
-1. Ibalik ang `text` property mula sa unang pagsasalin mula sa unang item sa array:
+1. Ibalik ang `test` property mula sa unang pagsasalin ng unang item sa array:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. I-update ang function na `say` upang isalin ang text na sasabihin bago ang SSML ay mabuo:
+1. I-update ang `say` function para isalin ang text na sasabihin bago buuin ang SSML:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
     print('Translated:', text)
     ```
 
-    Ang code na ito ay nagpi-print din ng orihinal at isinaling bersyon ng text sa console.
+    Pini-print din ng code na ito sa console ang orihinal at isinaling bersyon ng text.
 
-1. Patakbuhin ang iyong code. Tiyaking tumatakbo ang iyong function app, at humiling ng timer sa wika ng user, alinman sa pamamagitan ng pagsasalita ng wika na iyon mismo, o gamit ang translation app.
+1. Patakbuhin ang iyong code. Tiyaking tumatakbo ang iyong function app, at humiling ng timer sa wika ng user, sa pamamagitan ng pagsasalita mismo sa wikang iyon o paggamit ng translation app.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Ang speech service ay hindi sumusuporta sa pagsasalin ng text pabalik sa pagsasa
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Dahil sa iba't ibang paraan ng pagsasabi ng isang bagay sa iba't ibang wika, maaari kang makakuha ng mga pagsasalin na bahagyang naiiba sa mga halimbawa na ibinigay mo sa LUIS. Kung ganito ang kaso, magdagdag ng mas maraming halimbawa sa LUIS, muling sanayin, pagkatapos ay muling i-publish ang modelo.
+    > 💁 Dahil magkakaiba ang paraan ng pagpapahayag ng isang bagay sa iba’t ibang wika, maaaring bahagyang magkaiba ang makuhang pagsasalin sa mga halimbawang ibinigay mo sa LUIS. Kung mangyari ito, magdagdag ng higit pang mga halimbawa sa LUIS, sanayin itong muli, at pagkatapos ay muling i-publish ang modelo.
 
-> 💁 Makikita mo ang code na ito sa [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) folder.
+> 💁 Mahahanap mo ang code na ito sa [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) na folder.
 
-😀 Tagumpay ang iyong multilingual timer program!
+😀 Tagumpay ang iyong programang timer na maraming wika!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,7 +1,7 @@
 # Raspberry Pi trikčių šalinimo vadovas
 
-Šiame vadove pateikiami dažniausių problemų, kylančių vykdant IoT projektus Raspberry Pi įrenginiuose, sprendimai.  
-Jis skirtas pradedantiesiems, kurie mokosi pagal IoT-For-Beginners mokymo programą, tačiau pravers ir kuriant įvairias programas Pi įrenginiams.
+Šiame vadove pateikiami dažnai pasitaikančių problemų, kylančių vykdant IoT projektus Raspberry Pi įrenginiuose, sprendimai.  
+Jis skirtas pradedantiesiems, besimokantiems pagal IoT-For-Beginners mokymo programą, tačiau taip pat pravers ir kuriant įvairias programas Raspberry Pi įrenginiams.
 
 ---
 
@@ -15,15 +15,15 @@ Taip nutinka, kai neįdiegti reikalingi Python moduliai.
 pip3 install <module_name>
 ```
 
-### ❗ Permission denied vykdant scenarijus
-Dažnai taip nutinka bandant pasiekti GPIO, I2C arba sistemos aparatinę įrangą be padidintų teisių.
+### ❗ Nepakanka teisių vykdyti scenarijus
+Dažniausiai taip nutinka bandant pasiekti GPIO, I2C arba sistemos aparatinę įrangą neturint aukštesnio lygio teisių.
 
 **Greitas sprendimas:**
 ```bash
 sudo python3 script.py
 ```
 
-**Rekomenduojamas sprendimas (leidžia išvengti `sudo` kiekvieną kartą):**
+**Rekomenduojamas sprendimas (nereikia naudoti `sudo` kiekvieną kartą):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -58,7 +58,7 @@ sudo reboot
 ---
 
 ## 3. Kamera / Vaizdo problemos
-❗ Kamera neaptinkama arba nepavyksta jos paleisti
+❗ Kamera neaptinkama arba nepasileidžia
 
 1. Įjunkite kameros sąsają:
    ```bash
@@ -74,14 +74,14 @@ sudo reboot
    vcgencmd get_camera
    ```
 
-4. Wi-Fi / SSH / Ryšio problemos
+4. „Wi-Fi“ / SSH / Ryšio problemos
 
 | Problema                          | Sprendimas                                           |
 | -------------------------------- | --------------------------------------------- |
-| Atsisakoma SSH ryšio           | `sudo raspi-config → Interface Options → SSH` |
-| Įrenginys nerodomas tinkle    | Patikrinkite IP naudodami: `hostname -I`                 |
-| Lėtas Wi-Fi / nestabilus ryšys | Rinkitės 2,4 GHz dažnių juostą, atnaujinkite OS                |
-| Nepavyksta pasiekti Pi be monitoriaus ir klaviatūros     | Pridėkite `ssh` failą į įkrovos skaidinį              |
+| Nepavyksta užmegzti SSH ryšio           | `sudo raspi-config → Interface Options → SSH` |
+| Įrenginys nerodomas tinkle    | Patikrinkite IP adresą naudodami: `hostname -I`                 |
+| Lėtas „Wi-Fi“ / nestabilus ryšys | Pirmenybę teikite 2,4 GHz dažnių juostai, atnaujinkite OS                |
+| Nepavyksta pasiekti Pi be monitoriaus     | Įtraukite `ssh` failą į įkrovos skaidinį              |
 
 ---
 
@@ -91,13 +91,13 @@ sudo reboot
 
 Uždarykite nenaudojamas programas
 
-Sumažinkite foninių tarnybų skaičių
+Sumažinkite fone veikiančių paslaugų skaičių
 
-Jei nereikia darbalaukio, naudokite Lite OS
+Jei darbalaukio aplinkos nereikia, naudokite „Lite OS“
 
-Įsitikinkite, kad maitinimo šaltinis pakankamai galingas (5 V/3 A ar daugiau)
+Įsitikinkite, kad maitinimo šaltinis yra pakankamai galingas (5 V/3 A arba daugiau)
 
-* **Procesoriaus / atminties apkrova:** 
+* **Procesoriaus / ir atminties apkrova:** 
   ```bash
   top
   htop

@@ -1,16 +1,16 @@
-# Johdanto IoT:hen
+# Johdanto esineiden internetiin
 
-![Tämän oppitunnin sketchnote-yhteenveto](../../../../../translated_images/fi/lesson-1.2606670fa61ee904.webp)
+![Tämän oppitunnin yleiskatsaus sketchnote-muodossa](../../../../../translated_images/fi/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnoten on tehnyt [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Suurenna kuva napsauttamalla sitä.
 
-Tämä oppitunti oli osa [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactorilta](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti koostui kahdesta videosta: tunnin mittaisesta oppitunnista ja tunnin mittaisesta toimistotunnista, jossa syvennyttiin oppitunnin osiin ja vastattiin kysymyksiin.
+Tämä oppitunti pidettiin osana [Hello IoT -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) järjestäjänä [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Oppitunti opetettiin kahtena videona: tunnin mittaisena oppituntina ja tunnin mittaisena kyselytuntina, jossa perehdyttiin oppitunnin aiheisiin syvemmin ja vastattiin kysymyksiin.
 
-[![Oppitunti 1: Johdanto IoT:hen](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
+[![Oppitunti 1: Johdanto esineiden internetiin](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Oppitunti 1: Johdanto IoT:hen - Toimistotunti](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Oppitunti 1: Johdanto esineiden internetiin – kyselytunti](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
-> 🎥 Klikkaa yllä olevia kuvia katsoaksesi videot
+> 🎥 Katso videot napsauttamalla yllä olevia kuvia
 
 ## Ennakkokysely
 
@@ -18,216 +18,220 @@ Tämä oppitunti oli osa [Hello IoT -sarjaa](https://youtube.com/playlist?list=P
 
 ## Johdanto
 
-Tässä oppitunnissa käsitellään joitakin Internet of Thingsin (IoT) perusaiheita ja opastetaan laitteiston käyttöönotossa.
+Tällä oppitunnilla käsitellään esineiden internetiin liittyviä perusteita ja aloitetaan laitteiston käyttöönotto.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-* [Mikä on 'Internet of Things'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT-laitteet](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Laitteen käyttöönotto](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT:n sovellukset](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Esimerkkejä IoT-laitteista ympärilläsi](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Mitä esineiden internet tarkoittaa?](#what-is-the-internet-of-things)
+* [IoT-laitteet](#iot-devices)
+* [Laitteen käyttöönotto](#set-up-your-device)
+* [IoT:n sovellukset](#applications-of-iot)
+* [Esimerkkejä lähelläsi olevista IoT-laitteista](#examples-of-iot-devices-you-may-have-around-you)
 
-## Mikä on 'Internet of Things'?
+## Mitä esineiden internet tarkoittaa?
 
-Termi 'Internet of Things' (IoT) lanseerattiin vuonna 1999 [Kevin Ashtonin](https://wikipedia.org/wiki/Kevin_Ashton) toimesta, ja sillä viitattiin Internetin yhdistämiseen fyysiseen maailmaan sensoreiden avulla. Sittemmin termiä on käytetty kuvaamaan mitä tahansa laitetta, joka on vuorovaikutuksessa ympäröivän fyysisen maailman kanssa joko keräämällä tietoa sensoreilla tai tarjoamalla reaalimaailman toimintoja aktuaattoreilla (laitteilla, jotka tekevät jotain, kuten kytkevät kytkimen päälle tai sytyttävät LEDin), yleensä yhteydessä muihin laitteisiin tai Internetiin.
+Termin ”esineiden internet” keksi [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) vuonna 1999 kuvaamaan internetin yhdistämistä fyysiseen maailmaan antureiden avulla. Sittemmin termillä on kuvattu mitä tahansa laitetta, joka on vuorovaikutuksessa sitä ympäröivän fyysisen maailman kanssa joko keräämällä tietoa antureista tai tarjoamalla todellisia vuorovaikutuksia toimilaitteiden avulla (laitteita, jotka tekevät jotakin, kuten kytkevät kytkimen tai sytyttävät LED-valon), ja jotka ovat yleensä yhteydessä muihin laitteisiin tai internetiin.
 
-> **Sensorit** keräävät tietoa maailmasta, kuten mittaavat nopeutta, lämpötilaa tai sijaintia.
+> **Anturit** keräävät tietoa ympäristöstä esimerkiksi mittaamalla nopeutta, lämpötilaa tai sijaintia.
 >
-> **Aktuaattorit** muuntavat sähköiset signaalit reaalimaailman toiminnoiksi, kuten kytkimen laukaisemiseksi, valojen sytyttämiseksi, äänten tuottamiseksi tai ohjaussignaalien lähettämiseksi muille laitteille, esimerkiksi pistorasian kytkemiseksi päälle.
+> **Toimilaitteet** muuntavat sähköisiä signaaleja todellisiksi toiminnoiksi, kuten kytkimen laukaisemiseksi, valojen sytyttämiseksi, äänten tuottamiseksi tai ohjaussignaalien lähettämiseksi muille laitteille, esimerkiksi pistorasian kytkemiseksi päälle.
 
-IoT on enemmän kuin vain laitteita - siihen kuuluu pilvipohjaisia palveluita, jotka voivat käsitellä sensoritietoja tai lähettää pyyntöjä IoT-laitteisiin kytketyille aktuaattoreille. Se sisältää myös laitteita, joilla ei ole tai jotka eivät tarvitse Internet-yhteyttä, ja joita kutsutaan usein reunalaitteiksi. Nämä laitteet voivat käsitellä ja vastata sensoritietoihin itsenäisesti, yleensä pilvessä koulutettujen tekoälymallien avulla.
+IoT teknologiana tarkoittaa muutakin kuin laitteita: siihen kuuluvat pilvipalvelut, jotka voivat käsitellä anturidataa tai lähettää pyyntöjä IoT-laitteisiin liitetyille toimilaitteille. Siihen kuuluvat myös laitteet, joilla ei ole internetyhteyttä tai jotka eivät tarvitse sitä. Niitä kutsutaan usein reunalaitteiksi. Ne voivat käsitellä anturidataa ja reagoida siihen itse, yleensä pilvessä koulutettujen tekoälymallien avulla.
 
-IoT on nopeasti kasvava teknologia-alue. Arvioiden mukaan vuoden 2020 loppuun mennessä oli otettu käyttöön ja yhdistetty Internetiin 30 miljardia IoT-laitetta. Tulevaisuudessa arvioidaan, että vuoteen 2025 mennessä IoT-laitteet keräävät lähes 80 zettatavua dataa eli 80 biljoonaa gigatavua. Se on valtava määrä dataa!
+IoT on nopeasti kasvava teknologia-ala. Arvioiden mukaan vuoden 2020 loppuun mennessä internetiin oli otettu käyttöön ja yhdistetty 30 miljardia IoT-laitetta. Tulevaisuutta koskevien arvioiden mukaan IoT-laitteet keräävät vuoteen 2025 mennessä lähes 80 tsettatavua dataa eli 80 biljoonaa gigatavua. Se on valtava määrä dataa!
 
-![Kaavio, joka näyttää aktiivisten IoT-laitteiden määrän kasvun ajan myötä, alle 5 miljardista vuonna 2015 yli 30 miljardiin vuonna 2025](../../../../../images/connected-iot-devices.svg)
+![Kaavio aktiivisten IoT-laitteiden määrän kehityksestä: määrä kasvaa alle viidestä miljardista vuonna 2015 yli 30 miljardiin vuonna 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Tee hieman tutkimusta: Kuinka suuri osa IoT-laitteiden tuottamasta datasta todella käytetään, ja kuinka paljon menee hukkaan? Miksi niin paljon dataa jätetään huomiotta?
+✅ Tee hieman tutkimusta: Kuinka paljon IoT-laitteiden tuottamasta datasta todella käytetään ja kuinka paljon menee hukkaan? Miksi niin paljon dataa sivuutetaan?
 
-Tämä data on avain IoT:n menestykseen. Jotta voisit olla menestyksekäs IoT-kehittäjä, sinun täytyy ymmärtää, mitä dataa sinun täytyy kerätä, miten kerätä sitä, miten tehdä päätöksiä sen perusteella ja miten käyttää näitä päätöksiä vuorovaikutuksessa fyysisen maailman kanssa tarvittaessa.
+Tämä data on IoT:n menestyksen avain. Menestyäksesi IoT-kehittäjänä sinun on ymmärrettävä, mitä dataa pitää kerätä ja miten sitä kerätään, miten sen perusteella tehdään päätöksiä ja miten päätösten avulla voidaan tarvittaessa vaikuttaa fyysiseen maailmaan.
 
 ## IoT-laitteet
 
-IoT:n **T** tarkoittaa **Things** eli laitteita, jotka ovat vuorovaikutuksessa ympäröivän fyysisen maailman kanssa joko keräämällä tietoa sensoreilla tai tarjoamalla reaalimaailman toimintoja aktuaattoreilla.
+IoT-termin **T** tarkoittaa sanaa **Things** eli asioita – laitteita, jotka ovat vuorovaikutuksessa ympäröivän fyysisen maailman kanssa joko keräämällä tietoa antureista tai tarjoamalla todellisia vuorovaikutuksia toimilaitteiden avulla.
 
-Tuotanto- tai kaupalliseen käyttöön tarkoitetut laitteet, kuten kuluttajien kuntoseurantalaitteet tai teollisuuden koneiden ohjaimet, ovat yleensä räätälöityjä. Ne käyttävät räätälöityjä piirilevyjä, mahdollisesti jopa räätälöityjä prosessoreita, jotka on suunniteltu vastaamaan tietyn tehtävän tarpeita, olipa kyseessä sitten riittävän pieni koko ranteeseen sopimiseksi tai kestävyys korkeassa lämpötilassa, kovassa rasituksessa tai tärinässä tehtaassa.
+Tuotantoon tai kaupalliseen käyttöön tarkoitetut laitteet, kuten kuluttajien aktiivisuusrannekkeet tai teollisuuskoneiden ohjaimet, ovat yleensä mittatilaustyönä tehtyjä. Niissä käytetään omia piirilevyjä ja ehkä jopa omia prosessoreita, jotka on suunniteltu tietyn tehtävän tarpeisiin. Laitteen on ehkä oltava niin pieni, että se mahtuu ranteeseen, tai niin kestävä, että se toimii kuumassa, kovassa rasituksessa tai voimakkaasti tärisevässä tehdasympäristössä.
 
-Kehittäjänä, joka joko opettelee IoT:ta tai luo laitteen prototyyppiä, sinun täytyy aloittaa kehityspaketilla. Nämä ovat yleiskäyttöisiä IoT-laitteita, jotka on suunniteltu kehittäjien käyttöön, ja niissä on usein ominaisuuksia, joita tuotantolaitteessa ei olisi, kuten ulkoisia liittimiä sensoreiden tai aktuaattoreiden kytkemiseksi, laitteistoa virheenkorjaukseen tai lisäresursseja, jotka lisäisivät tarpeettomia kustannuksia suurissa valmistuserissä.
+Kun opiskelet IoT:tä tai kehität laitteen prototyyppiä, sinun kannattaa aloittaa kehitysalustasta. Nämä ovat yleiskäyttöisiä IoT-laitteita, jotka on suunniteltu kehittäjien käyttöön. Niissä on usein ominaisuuksia, joita tuotantolaitteessa ei olisi, kuten ulkoisia liitäntänastoja antureiden tai toimilaitteiden kytkemiseen, virheenjäljitystä tukevia laitteistoja tai lisäresursseja, jotka aiheuttaisivat turhia kustannuksia suuressa tuotantoerässä.
 
-Nämä kehityspaketit jakautuvat yleensä kahteen kategoriaan - mikrokontrollereihin ja yhden piirilevyn tietokoneisiin. Näitä esitellään tässä, ja seuraavassa oppitunnissa mennään yksityiskohtaisemmin.
+Kehitysalustat jaetaan yleensä kahteen luokkaan: mikro-ohjaimiin ja yksilevytietokoneisiin. Esittelemme ne tässä, ja seuraavalla oppitunnilla käsittelemme niitä tarkemmin.
 
-> 💁 Puhelintasi voidaan myös pitää yleiskäyttöisenä IoT-laitteena, jossa on sisäänrakennettuja sensoreita ja aktuaattoreita. Eri sovellukset käyttävät näitä sensoreita ja aktuaattoreita eri tavoin eri pilvipalveluiden kanssa. Löydät jopa IoT-opetusohjelmia, joissa käytetään puhelinsovellusta IoT-laitteena.
+> 💁 Puhelintakin voidaan pitää yleiskäyttöisenä IoT-laitteena, jossa on sisäänrakennettuja antureita ja toimilaitteita. Eri sovellukset käyttävät niitä eri tavoin erilaisten pilvipalveluiden kanssa. Löydät jopa IoT-opetusohjelmia, joissa puhelinsovellusta käytetään IoT-laitteena.
 
-### Mikrokontrollerit
+### Mikro-ohjaimet
 
-Mikrokontrolleri (tunnetaan myös nimellä MCU, lyhenne sanoista microcontroller unit) on pieni tietokone, joka koostuu:
+Mikro-ohjain (josta käytetään myös lyhennettä MCU (microcontroller unit)) on pieni tietokone, jossa on:
 
-🧠 Yhdestä tai useammasta keskusyksiköstä (CPU) - mikrokontrollerin "aivot", jotka suorittavat ohjelmasi
+🧠 yksi tai useampi keskusyksikkö (CPU) – mikro-ohjaimen ”aivot”, jotka suorittavat ohjelmaasi
 
-💾 Muistista (RAM ja ohjelmamuisti) - paikka, jossa ohjelmasi, datasi ja muuttujasi säilytetään
+💾 muistia (RAM-muisti ja ohjelmamuisti) – joissa säilytetään ohjelma, data ja muuttujat
 
-🔌 Ohjelmoitavista tulo-/lähtöliitännöistä (I/O) - ulkoisten oheislaitteiden (kuten sensoreiden ja aktuaattoreiden) kanssa kommunikointiin
+🔌 ohjelmoitavia tulo-/ja lähtö- (I/O) liitäntöjä ulkoisiin oheislaitteisiin yhdistämistä varten (liitetyt laitteet) kuten anturit ja toimilaitteet
 
-Mikrokontrollerit ovat tyypillisesti edullisia laskentalaitteita, joiden keskimääräiset hinnat mukautetussa laitteistossa ovat noin 0,50 USD, ja jotkut laitteet maksavat vain 0,03 USD. Kehityspaketit voivat maksaa alkaen 4 USD, ja hinnat nousevat ominaisuuksien lisääntyessä. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), mikrokontrollerikehityspaketti [Seeed Studiosilta](https://www.seeedstudio.com), jossa on sensoreita, aktuaattoreita, WiFi ja näyttö, maksaa noin 30 USD.
+Mikro-ohjaimet ovat yleensä edullisia laskentalaitteita. Mukautetuissa laitteissa käytettävien mikro-ohjainten keskihinnat ovat laskeneet noin Yhdysvaltain dollariin$0.50, ja jotkin laitteet maksavat vain Yhdysvaltain dollaria$0.03. Kehitysalustojen hinnat alkavat noin Yhdysvaltain dollarista$4, ja hinta nousee ominaisuuksia lisättäessä. Esimerkiksi [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), Seeed studiosin mikro-ohjainten kehitysalusta, jossa on antureita, toimilaitteita, WiFi ja näyttö, maksaa noin Yhdysvaltain dollaria [Seeed studios](https://www.seeedstudio.com) sisältävä$30.
 
 ![Wio Terminal](../../../../../translated_images/fi/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Kun etsit mikrokontrollereita Internetistä, ole varovainen hakusanalla **MCU**, sillä se tuo paljon tuloksia Marvelin elokuvauniversumista, ei mikrokontrollereista.
+> 💁 Kun etsit tietoa mikro-ohjaimista internetistä, varo hakemasta termillä **MCU** , sillä tuloksissa näkyy paljon Marvel Cinematic Universeen liittyvää sisältöä mikro-ohjainten sijaan.
 
-Mikrokontrollerit on suunniteltu ohjelmoitaviksi suorittamaan rajallinen määrä hyvin spesifisiä tehtäviä, eikä niitä ole tarkoitettu yleiskäyttöisiksi tietokoneiksi kuten PC:t tai Macit. Paitsi hyvin erityisissä tilanteissa, et voi liittää niihin näyttöä, näppäimistöä ja hiirtä ja käyttää niitä yleiskäyttöisiin tehtäviin.
+Mikro-ohjaimet on suunniteltu ohjelmoitaviksi rajalliseen määrään hyvin tarkasti määriteltyjä tehtäviä, eikä niitä ole tarkoitettu yleiskäyttöisiksi tietokoneiksi kuten PC- tai Mac-tietokoneet. Muutamia hyvin erityisiä tilanteita lukuun ottamatta niihin ei voi kytkeä näyttöä, näppäimistöä ja hiirtä ja käyttää niitä yleisiin tehtäviin.
 
-Mikrokontrollerikehityspaketeissa on yleensä mukana lisäsensoreita ja aktuaattoreita. Useimmissa korteissa on yksi tai useampi ohjelmoitava LED sekä muita laitteita, kuten standardiliittimiä lisäsensoreiden tai aktuaattoreiden liittämiseen eri valmistajien ekosysteemeihin tai sisäänrakennettuja sensoreita (yleensä suosituimpia, kuten lämpötila-antureita). Joissakin mikrokontrollereissa on sisäänrakennettu langaton yhteys, kuten Bluetooth tai WiFi, tai lisämikrokontrollereita, jotka lisäävät tämän yhteyden.
+Mikro-ohjainten kehitysalustoissa on yleensä valmiiksi asennettuja lisäantureita ja -toimilaitteita. Useimmissa levyissä on vähintään yksi ohjelmoitava LED-valo sekä muita laitteita, kuten tavallisia liittimiä, joihin voi lisätä antureita tai toimilaitteita eri valmistajien ekosysteemeistä, tai sisäänrakennettuja antureita (yleensä suosituimpia, kuten lämpötila-antureita). Joissakin mikro-ohjaimissa on sisäänrakennettu langaton yhteys, kuten Bluetooth tai WiFi, tai levylle on lisätty mikro-ohjaimia yhteyden mahdollistamiseksi.
 
-> 💁 Mikrokontrollereita ohjelmoidaan yleensä C/C++-kielellä.
+> 💁 Mikro-ohjaimet ohjelmoidaan yleensä C-/C++-kielillä.
 
-### Yhden piirilevyn tietokoneet
+### Yksilevytietokoneet
 
-Yhden piirilevyn tietokone on pieni laskentalaite, joka sisältää kaikki täysimittaisen tietokoneen osat yhdellä pienellä piirilevyllä. Nämä laitteet ovat ominaisuuksiltaan lähellä pöytätietokonetta tai kannettavaa, käyttävät täysimittaista käyttöjärjestelmää, mutta ovat pienempiä, kuluttavat vähemmän virtaa ja ovat huomattavasti halvempia.
+Yksilevytietokone on pieni laskentalaite, jossa kaikki kokonaisen tietokoneen osat sijaitsevat yhdellä pienellä piirilevyllä. Niiden tekniset ominaisuudet vastaavat pitkälti pöytätietokoneiden tai kannettavien PC- tai Mac-tietokoneiden ominaisuuksia. Ne käyttävät täyttä käyttöjärjestelmää, mutta ovat pienempiä, kuluttavat vähemmän virtaa ja ovat huomattavasti edullisempia.
 
 ![Raspberry Pi 4](../../../../../translated_images/fi/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi on yksi suosituimmista yhden piirilevyn tietokoneista.
+Raspberry Pi on yksi suosituimmista yksilevytietokoneista.
 
-Kuten mikrokontrollerit, yhden piirilevyn tietokoneissa on CPU, muisti ja tulo-/lähtöliitännät, mutta niissä on myös lisäominaisuuksia, kuten grafiikkapiiri näyttöjen liittämiseen, äänilähdöt ja USB-portit näppäimistöjen, hiirien ja muiden standardien USB-laitteiden, kuten verkkokameroiden tai ulkoisten tallennuslaitteiden, liittämiseen. Ohjelmat tallennetaan SD-korteille tai kiintolevyille käyttöjärjestelmän kanssa, eikä piirilevyyn sisäänrakennettuun muistiin.
+Mikro-ohjainten tavoin yksilevytietokoneissa on suoritin, muisti sekä tulo-/ja lähtönastoja. Niissä on kuitenkin myös lisäominaisuuksia, kuten grafiikkapiiri näyttöjen liittämiseen, äänilähdöt sekä USB-portteja näppäimistöjen, hiirien ja muiden tavallisten USB-laitteiden, kuten verkkokameroiden tai ulkoisten tallennuslaitteiden, liittämiseen. Ohjelmat tallennetaan SD-korteille tai kiintolevyille yhdessä käyttöjärjestelmän kanssa, ei levylle sisäänrakennetulle muistisirulle.
 
-> 🎓 Voit ajatella yhden piirilevyn tietokonetta pienempänä, halvempana versiona PC:stä tai Macista, jolla luet tätä, ja jolla on lisäksi GPIO (yleiskäyttöiset tulo-/lähtöliitännät) sensoreiden ja aktuaattoreiden kanssa vuorovaikutukseen.
+> 🎓 Yksilevytietokonetta voi ajatella pienempänä ja edullisempana versiona siitä PC- tai Mac-tietokoneesta, jolla luet tätä. Lisäksi siinä on GPIO- (yleiskäyttöisiä tulo-/ja lähtö-) nastat antureiden ja toimilaitteiden käyttöön.
 
-Yhden piirilevyn tietokoneet ovat täysimittaisia tietokoneita, joten niitä voidaan ohjelmoida millä tahansa kielellä. IoT-laitteita ohjelmoidaan tyypillisesti Pythonilla.
+Yksilevytietokoneet ovat täysiverisiä tietokoneita, joten niitä voi ohjelmoida millä tahansa kielellä. IoT-laitteet ohjelmoidaan yleensä Pythonilla.
 
-### Laitteistovalinnat loppuoppitunneille
+### Laitteistovaihtoehdot oppituntien loppuosaa varten
 
-Kaikki seuraavat oppitunnit sisältävät tehtäviä, joissa käytetään IoT-laitetta vuorovaikutukseen fyysisen maailman kanssa ja kommunikointiin pilven kanssa. Jokainen oppitunti tukee kolmea laitevalintaa - Arduino (käyttäen Seeed Studiosin Wio Terminalia) tai yhden piirilevyn tietokonetta, joko fyysistä laitetta (Raspberry Pi 4) tai virtuaalista yhden piirilevyn tietokonetta, joka toimii PC:llä tai Macilla.
+Kaikissa seuraavissa oppitunneissa on tehtäviä, joissa IoT-laitetta käytetään vuorovaikutukseen fyysisen maailman kanssa ja yhteydenpitoon pilvipalveluun. Kullakin oppitunnilla voi valita kolmesta laitevaihtoehdosta: Arduino (käyttäen Seeed Studiosin Wio Terminalia)tai yksilevytietokone, joko fyysinen laite (Raspberry Pi 4) tai virtuaalinen yksilevytietokone, joka toimii PC- tai Mac-tietokoneellasi.
 
-Voit lukea tarvittavasta laitteistosta kaikkien tehtävien suorittamiseksi [laitteisto-oppaasta](../../../hardware.md).
+Kaikkien tehtävien suorittamiseen tarvittavasta laitteistosta kerrotaan [laitteisto-oppaassa](../../../hardware.md).
 
-> 💁 Sinun ei tarvitse ostaa mitään IoT-laitteistoa tehtävien suorittamiseksi, voit tehdä kaiken virtuaalisella yhden piirilevyn tietokoneella.
+> 💁 Tehtävien suorittamiseen ei tarvitse ostaa IoT-laitteistoa, sillä kaiken voi tehdä virtuaalisella yksilevytietokoneella.
 
-Minkä laitteiston valitset, riippuu siitä, mitä sinulla on saatavilla kotona tai koulussa, ja mitä ohjelmointikieltä osaat tai haluat oppia. Molemmat laitevaihtoehdot käyttävät samaa sensoriekosysteemiä, joten jos aloitat yhdellä polulla, voit vaihtaa toiseen ilman, että suurin osa laitteistosta täytyy korvata. Virtuaalinen yhden piirilevyn tietokone vastaa oppimista Raspberry Pi:llä, ja suurin osa koodista on siirrettävissä Pi:lle, jos hankit laitteen ja sensorit myöhemmin.
+Laitteistovaihtoehdon voit valita itse sen mukaan, mitä sinulla on kotona tai koulussa käytettävissä ja mitä ohjelmointikieltä osaat tai aiot opetella. Molemmissa laitevaihtoehdoissa käytetään samaa anturiekosysteemiä, joten voit vaihtaa polulta toiselle ilman, että suurin osa laitteistosta täytyy korvata. Virtuaalisen yksilevytietokoneen avulla opit käyttämään Raspberry Pi:tä vastaavaa laitetta, ja suurimman osan koodista voi siirtää Pi:lle, jos hankit myöhemmin laitteen ja anturit.
 
-### Arduino-kehityspaketti
+### Arduino-kehitysalusta
 
-Jos olet kiinnostunut oppimaan mikrokontrollerikehitystä, voit suorittaa tehtävät Arduino-laitteella. Sinun täytyy ymmärtää perusteet C/C++-ohjelmoinnista, sillä oppitunnit opettavat vain koodia, joka liittyy Arduino-kehykseen, käytettäviin sensoreihin ja aktuaattoreihin sekä pilven kanssa vuorovaikuttaviin kirjastoihin.
+Jos haluat oppia kehittämään mikro-ohjaimille, voit tehdä tehtävät Arduino-laitteella. Tarvitset perustiedot C-/ja C++-ohjelmoinnista, sillä oppitunneilla opetetaan vain Arduino-kehykseen, käytettäviin antureihin ja toimilaitteisiin sekä pilvipalveluun yhteyttä pitäviin kirjastoihin liittyvää koodia.
 
-Tehtävissä käytetään [Visual Studio Codea](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) ja [PlatformIO-laajennusta mikrokontrollerikehitykseen](https://platformio.org). Voit myös käyttää Arduino IDE:tä, jos olet kokenut tämän työkalun käyttäjä, sillä ohjeita ei anneta.
+Tehtävissä käytetään [Visual Studio Codea](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) ja sen [PlatformIO-laajennusta mikro-ohjainten kehitykseen](https://platformio.org). Voit käyttää myös Arduino IDE:tä, jos olet tottunut siihen, mutta sen käyttöön ei anneta ohjeita.
 
-### Yhden piirilevyn tietokoneen kehityspaketti
+### Yksilevytietokoneen kehitysalusta
 
-Jos olet kiinnostunut oppimaan IoT-kehitystä yhden piirilevyn tietokoneilla, voit suorittaa tehtävät Raspberry Pi:llä tai virtuaalisella laitteella, joka toimii PC:llä tai Macilla.
+Jos haluat oppia IoT-kehitystä yksilevytietokoneilla, voit tehdä tehtävät Raspberry Pi:llä tai PC- tai Mac-tietokoneellasi toimivalla virtuaalilaitteella.
 
-Sinun täytyy ymmärtää Python-ohjelmoinnin perusteet, sillä oppitunnit opettavat vain koodia, joka liittyy käytettäviin sensoreihin ja aktuaattoreihin sekä pilven kanssa vuorovaikuttaviin kirjastoihin.
+Tarvitset Python-ohjelmoinnin perustiedot, sillä oppitunneilla opetetaan vain käytettäviin antureihin ja toimilaitteisiin sekä pilvipalveluun yhteyttä pitäviin kirjastoihin liittyvää koodia.
 
-> 💁 Jos haluat oppia Python-ohjelmointia, tutustu seuraaviin kahteen videosarjaan:
+> 💁 Jos haluat oppia ohjelmoimaan Pythonilla, tutustu näihin kahteen videosarjaan:
 >
-> * [Python aloittelijoille](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
+> * [Pythonia aloittelijoille](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
 > * [Lisää Pythonia aloittelijoille](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
 Tehtävissä käytetään [Visual Studio Codea](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Jos käytät Raspberry Pi:tä, voit joko käyttää Pi:täsi täysimittaisella Raspberry Pi OS -työpöytäversiolla ja tehdä kaiken koodauksen suoraan Pi:llä käyttäen [Raspberry Pi OS -versiota VS Codesta](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), tai käyttää Pi:täsi päätelaitteena ja koodata PC:ltäsi tai Maciltasi käyttäen VS Codea ja [Remote SSH -laajennusta](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), joka mahdollistaa yhteyden Pi:hin ja koodin muokkaamisen, virheenkorjauksen ja suorittamisen aivan kuin koodaisit suoraan sillä.
+Jos käytät Raspberry Pi:tä, voit joko käyttää Pi:tä Raspberry Pi OS:n täydellä työpöytäversiolla ja kirjoittaa kaiken koodin suoraan Pi:llä käyttäen [Raspberry Pi OS:n VS Code -versiota](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), tai käyttää Pi:tä näytöttömänä laitteena ja kirjoittaa koodia PC- tai Mac-tietokoneellasi VS Codella ja [Remote SSH -laajennuksella](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) , jonka avulla voit muodostaa yhteyden Pi:hin sekä muokata, virheenjäljittää ja suorittaa koodia aivan kuin kirjoittaisit sitä suoraan Pi:llä.
 
-Jos käytät virtuaalilaitetta, koodaat suoraan tietokoneellasi. Sensoreiden ja aktuaattoreiden sijaan käytät työkalua, joka simuloi tätä laitteistoa tarjoamalla sensoriarvoja, jotka voit määrittää, ja näyttämällä aktuaattoreiden tulokset näytöllä.
+Jos valitset virtuaalilaitteen, kirjoitat koodia suoraan tietokoneellasi. Antureiden ja toimilaitteiden käyttämisen sijaan simuloit laitteistoa työkalulla, joka tuottaa määrittelemiäsi anturiarvoja ja näyttää toimilaitteiden tulokset näytöllä.
 
 ## Laitteen käyttöönotto
 
-Ennen kuin voit aloittaa IoT-laitteesi ohjelmoinnin, sinun täytyy tehdä pieni määrä asetuksia. Seuraa alla olevia ohjeita riippuen siitä, mitä laitetta käytät.
-💁 Jos sinulla ei vielä ole laitetta, tutustu [laitteisto-oppaaseen](../../../hardware.md) auttaaksesi päättämään, mitä laitetta aiot käyttää ja mitä lisälaitteita sinun täytyy hankkia. Sinun ei tarvitse ostaa laitteistoa, sillä kaikki projektit voidaan suorittaa virtuaalisella laitteistolla.
-Nämä ohjeet sisältävät linkkejä kolmansien osapuolien verkkosivustoille, jotka ovat laitteiden tai työkalujen valmistajien luomia. Tämä varmistaa, että käytät aina ajantasaisimpia ohjeita eri työkaluille ja laitteille.
+Ennen IoT-laitteen ohjelmoinnin aloittamista sinun on tehtävä hieman valmisteluja. Noudata alla olevia ohjeita sen mukaan, mitä laitetta käytät.
 
-Käy läpi asiaankuuluva opas asentaaksesi laitteesi ja suorittaaksesi "Hello World" -projektin. Tämä on ensimmäinen askel IoT-yövalon luomisessa neljän oppitunnin aikana tässä aloitusosiossa.
+> 💁 Jos sinulla ei vielä ole laitetta, tutustu [laitteisto-oppaaseen](../../../hardware.md) ja päätä sen avulla, mitä laitetta käytät ja mitä lisälaitteita sinun on hankittava. Laitteistoa ei tarvitse ostaa, sillä kaikki projektit voi suorittaa virtuaalisella laitteistolla.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Yksikorttitietokone - Raspberry Pi](pi.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device.md)
+Ohjeissa on linkkejä kolmansien osapuolten verkkosivustoille, jotka ovat käyttämiisi laitteisiin tai työkaluihin liittyvien valmistajien ylläpitämiä. Näin varmistetaan, että käytössäsi on aina uusimmat ohjeet eri työkaluille ja laitteille.
 
-✅ Käytät VS Codea sekä Arduinolle että yksikorttitietokoneille. Jos et ole käyttänyt sitä aiemmin, lue lisää [VS Code -sivustolta](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Käy läpi sopiva opas, ota laite käyttöön ja tee ”Hello World” -projekti. Tämä on ensimmäinen vaihe IoT-yövalon rakentamisessa tämän aloitusosan neljän oppitunnin aikana.
+
+* [Arduino – Wio Terminal](wio-terminal.md)
+* [Yksilevytietokone – Raspberry Pi](pi.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device.md)
+
+✅ Käytät VS Codea sekä Arduinon että yksilevytietokoneiden kanssa. Jos et ole käyttänyt sitä aiemmin, lue siitä lisää [VS Code -sivustolta](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## IoT:n sovellukset
 
-IoT kattaa valtavan määrän käyttötapauksia, jotka jakautuvat muutamaan laajaan ryhmään:
+IoT:llä on valtava määrä käyttötarkoituksia, jotka voidaan jakaa muutamaan laajaan ryhmään:
 
 * Kuluttaja-IoT
 * Kaupallinen IoT
 * Teollinen IoT
 * Infrastruktuuri-IoT
 
-✅ Tee hieman tutkimusta: Etsi jokaiselle alla kuvatulle alueelle yksi konkreettinen esimerkki, jota ei ole mainittu tekstissä.
+✅ Tee hieman tutkimusta: Etsi jokaiselta alla kuvatulta alueelta yksi konkreettinen esimerkki, jota tekstissä ei mainita.
 
-### Kuluttaja-IoT
+### Kuluttajien esineiden internet
 
-Kuluttaja-IoT viittaa IoT-laitteisiin, joita kuluttajat ostavat ja käyttävät kotonaan. Jotkut näistä laitteista ovat erittäin hyödyllisiä, kuten älykaiuttimet, älylämmitysjärjestelmät ja robottipölynimurit. Toiset taas ovat kyseenalaisia hyödyllisyydessään, kuten ääniohjatut hanat, joita ei voi sulkea, koska ääniohjaus ei kuule sinua juoksevan veden äänen yli.
+Kuluttajien esineiden internetillä tarkoitetaan esineiden internetiin liitettyjä laitteita, joita kuluttajat ostavat ja käyttävät kotona. Jotkin näistä laitteista ovat erittäin hyödyllisiä, kuten älykaiuttimet, älylämmitysjärjestelmät ja robotti-imurit. Toisten hyödyllisyys on kyseenalainen, kuten ääniohjattavien hanojen: niitä ei voi sulkea, koska ääniohjaus ei kuule puhetta juoksevan veden äänen yli.
 
-Kuluttaja-IoT-laitteet antavat ihmisille mahdollisuuden saavuttaa enemmän ympäristössään, erityisesti miljardille ihmiselle, joilla on jokin vamma. Robottipölynimurit voivat tarjota puhtaat lattiat liikuntarajoitteisille, jotka eivät voi imuroida itse, ääniohjatut uunit mahdollistavat näkö- tai motoriikkarajoitteisille uunin lämmittämisen pelkällä äänellä, ja terveydenseurantalaitteet antavat potilaille mahdollisuuden seurata kroonisia sairauksiaan säännöllisemmin ja yksityiskohtaisemmin. Nämä laitteet ovat niin yleisiä, että jopa pienet lapset käyttävät niitä osana päivittäistä elämäänsä, esimerkiksi virtuaalikoulutusta käyvät oppilaat COVID-pandemian aikana asettavat ajastimia älykotilaitteilla seuratakseen koulutehtäviään tai muistutuksia tulevista oppitunneista.
+Kuluttajien esineiden internetiin kuuluvat laitteet auttavat ihmisiä saamaan enemmän aikaan ympäristössään, erityisesti niitä miljardia ihmistä, joilla on jokin vamma. Robotti-imurit voivat pitää lattiat puhtaina sellaisille liikuntarajoitteisille, jotka eivät pysty imuroimaan itse. Ääniohjattavien uunien avulla heikkonäköiset tai motoriikaltaan rajoittuneet ihmiset voivat lämmittää uunin pelkällä äänellään. Terveysmittarit puolestaan voivat auttaa potilaita seuraamaan kroonisia sairauksiaan itse ja saamaan niistä säännöllisempiä ja yksityiskohtaisempia tietoja. Näistä laitteista on tulossa niin yleisiä, että jopa pienet lapset käyttävät niitä osana jokapäiväistä elämäänsä. Esimerkiksi COVID-pandemian aikana etäopetuksessa olleet oppilaat asettivat älykotilaitteisiin ajastimia koulutehtäviensä seuraamiseksi tai hälytyksiä muistuttamaan tulevista oppitunneista.
 
-✅ Mitä kuluttaja-IoT-laitteita sinulla on kotonasi tai mukanasi?
+✅ Mitä kuluttajien esineiden internetiin kuuluvia laitteita sinulla on mukanasi tai kotonasi?
 
-### Kaupallinen IoT
+### Kaupallinen esineiden internet
 
-Kaupallinen IoT kattaa IoT:n käytön työpaikoilla. Toimistoympäristössä voi olla tilan käyttöä mittaavia sensoreita ja liiketunnistimia, jotka hallitsevat valaistusta ja lämmitystä niin, että valot ja lämpö ovat päällä vain tarvittaessa, mikä vähentää kustannuksia ja hiilidioksidipäästöjä. Tehtaassa IoT-laitteet voivat valvoa turvallisuusriskejä, kuten työntekijöitä, jotka eivät käytä kypärää, tai melua, joka on saavuttanut vaarallisen tason. Kaupan alalla IoT-laitteet voivat mitata kylmäsäilytyksen lämpötilaa ja ilmoittaa kaupan omistajalle, jos jääkaappi tai pakastin on vaaditun lämpötila-alueen ulkopuolella, tai ne voivat seurata hyllyjen tuotteita ohjaten työntekijöitä täyttämään myytyjä tuotteita. Kuljetusalalla IoT:ta käytetään yhä enemmän ajoneuvojen sijainnin seuraamiseen, tienkäyttömaksujen kilometriseurantaan, kuljettajien työaikojen ja taukojen noudattamisen valvontaan tai henkilökunnan ilmoittamiseen, kun ajoneuvo lähestyy terminaalia lastausta tai purkua varten.
+Kaupallisella esineiden internetillä tarkoitetaan esineiden internetin käyttöä työpaikoilla. Toimistossa voi olla läsnäolotunnistimia ja liiketunnistimia, joiden avulla valaistusta ja lämmitystä ohjataan niin, että valot ja lämmitys ovat päällä vain tarvittaessa. Näin vähennetään kustannuksia ja hiilidioksidipäästöjä. Tehtaassa esineiden internetiin kuuluvat laitteet voivat valvoa turvallisuusriskejä, kuten sitä, etteivät työntekijät käytä suojakypärää, tai sitä, että melutaso on noussut vaaralliseksi. Vähittäiskaupassa laitteet voivat mitata kylmävarastojen lämpötilaa ja ilmoittaa kauppiaalle, jos jääkaapin tai pakastimen lämpötila ei ole vaaditulla tasolla. Ne voivat myös valvoa hyllyillä olevia tuotteita ja ohjata työntekijöitä täydentämään loppuun myytyjä tuotteita. Kuljetusalalla esineiden internetiä hyödynnetään yhä enemmän ajoneuvojen sijainnin ja maantieajon kilometrien seuraamiseen tiemaksuja varten, kuljettajien työaikojen ja taukojen valvontaan sekä henkilökunnan ilmoittamiseen, kun ajoneuvo lähestyy varikkoa ja sen lastaukseen tai purkamiseen on valmistauduttava.
 
-✅ Mitä kaupallisia IoT-laitteita sinulla on koulussasi tai työpaikallasi?
+✅ Mitä esineiden internetiin kuuluvia kaupallisia laitteita koulussasi tai työpaikallasi on?
 
-### Teollinen IoT (IIoT)
+### Teollinen esineiden internet (IIoT)
 
-Teollinen IoT, eli IIoT, tarkoittaa IoT-laitteiden käyttöä koneiden hallintaan ja ohjaukseen suuressa mittakaavassa. Tämä kattaa laajan valikoiman käyttötapauksia, tehtaista digitaaliseen maatalouteen.
+Teollisella esineiden internetillä eli IIoT:llä tarkoitetaan esineiden internetiin kuuluvien laitteiden käyttöä koneiden ohjaamiseen ja hallintaan suuressa mittakaavassa. Käyttökohteita on paljon tehtaista digitaaliseen maatalouteen.
 
-Tehtaissa IoT-laitteita käytetään monin eri tavoin. Koneita voidaan valvoa useilla sensoreilla, jotka seuraavat esimerkiksi lämpötilaa, värähtelyä ja pyörimisnopeutta. Näitä tietoja voidaan valvoa, jotta kone voidaan pysäyttää, jos se ylittää tietyt toleranssit - esimerkiksi jos se käy liian kuumana, se voidaan sammuttaa. Näitä tietoja voidaan myös kerätä ja analysoida ajan mittaan ennakoivaa huoltoa varten, jossa tekoälymallit tarkastelevat tietoja, jotka johtavat vikaantumiseen, ja käyttävät niitä ennustamaan muita vikoja ennen niiden tapahtumista.
+Tehtaissa esineiden internetiin kuuluvia laitteita käytetään monin eri tavoin. Koneita voidaan valvoa useilla antureilla, joilla seurataan esimerkiksi lämpötilaa, tärinää ja pyörimisnopeutta. Näitä tietoja voidaan valvoa, jotta kone voidaan pysäyttää, jos sen toiminta ylittää tietyt rajat – esimerkiksi jos se käy liian kuumana. Tietoja voidaan myös kerätä ja analysoida ajan mittaan ennakoivaa kunnossapitoa varten. Tällöin tekoälymallit tarkastelevat vikaa edeltäviä tietoja ja ennustavat niiden perusteella muita vikoja ennen niiden tapahtumista.
 
-Digitaalinen maatalous on tärkeää, jotta planeetta pystyy ruokkimaan kasvavan väestön, erityisesti 2 miljardia ihmistä 500 miljoonassa kotitaloudessa, jotka elävät [omavaraisviljelyllä](https://wikipedia.org/wiki/Subsistence_agriculture). Digitaalinen maatalous voi vaihdella muutaman dollarin sensoreista massiivisiin kaupallisiin järjestelmiin. Viljelijä voi aloittaa seuraamalla lämpötiloja ja käyttämällä [kasvupäiväasteita](https://wikipedia.org/wiki/Growing_degree-day) ennustaakseen, milloin sato on valmis korjattavaksi. He voivat yhdistää maaperän kosteuden seurannan automatisoituihin kastelujärjestelmiin antaakseen kasveilleen juuri tarvittavan määrän vettä, mutta ei enempää, jotta heidän satonsa eivät kuivu ilman veden tuhlausta. Viljelijät menevät jopa pidemmälle ja käyttävät droneja, satelliittidataa ja tekoälyä valvoakseen sadon kasvua, sairauksia ja maaperän laatua valtavilla viljelyalueilla.
+Digitaalinen maatalous on tärkeää, jotta planeetta pystyy ruokkimaan kasvavan väestön, erityisesti 2 miljardia ihmistä 500 miljoonassa kotitaloudessa, joiden toimeentulo perustuu [omavaraiseen viljelyyn](https://wikipedia.org/wiki/Subsistence_agriculture). Digitaalinen maatalous voi tarkoittaa muutamaa muutaman dollarin hintaista anturia tai valtavia kaupallisia järjestelmiä. Viljelijä voi aloittaa seuraamalla lämpötiloja ja käyttämällä [kasvukauden lämpösummaa](https://wikipedia.org/wiki/Growing_degree-day) ennustaakseen, milloin sato on valmis korjattavaksi. Viljelijä voi yhdistää maaperän kosteuden seurannan automaattisiin kastelujärjestelmiin, jotta kasvit saavat tarvitsemansa määrän vettä – ei enempää – ja sato ei kuivu vettä tuhlaamatta. Viljelijät vievät tätä vielä pidemmälle ja käyttävät drooneja, satelliittitietoja ja tekoälyä viljelykasvien kasvun, tautien ja maaperän laadun seuraamiseen valtavilla viljelyalueilla.
 
-✅ Mitä muita IoT-laitteita voisi auttaa viljelijöitä?
+✅ Mitkä muut esineiden internetiin kuuluvat laitteet voisivat auttaa viljelijöitä?
 
-### Infrastruktuuri-IoT
+### Infrastruktuurin esineiden internet
 
-Infrastruktuuri-IoT tarkoittaa paikallisen ja globaalin infrastruktuurin valvontaa ja hallintaa, jota ihmiset käyttävät päivittäin.
+Infrastruktuurin esineiden internetillä seurataan ja ohjataan paikallista ja maailmanlaajuista infrastruktuuria, jota ihmiset käyttävät päivittäin.
 
-[Älykaupungit](https://wikipedia.org/wiki/Smart_city) ovat kaupunkialueita, jotka käyttävät IoT-laitteita kerätäkseen tietoa kaupungista ja käyttävät sitä kaupungin toiminnan parantamiseen. Näitä kaupunkeja hallinnoidaan yleensä paikallishallinnon, akateemisten tahojen ja paikallisten yritysten yhteistyönä, ja niissä seurataan ja hallitaan asioita, kuten liikennettä, pysäköintiä ja saastumista. Esimerkiksi Kööpenhaminassa, Tanskassa, ilman saastuminen on tärkeää paikallisille asukkaille, joten sitä mitataan ja tietoja käytetään tarjoamaan tietoa puhtaimmista pyöräily- ja lenkkeilyreiteistä.
+[Älykaupungit](https://wikipedia.org/wiki/Smart_city) ovat kaupunkialueita, joissa esineiden internetiin kuuluvilla laitteilla kerätään tietoa kaupungista ja parannetaan sen toimintaa. Näitä kaupunkeja kehitetään yleensä paikallishallinnon, tiedeyhteisön ja paikallisten yritysten yhteistyönä. Seurannan ja hallinnan kohteita ovat esimerkiksi liikenne, pysäköinti ja saasteet. Esimerkiksi Kööpenhaminassa Tanskassa ilman saasteet ovat paikallisille asukkaille tärkeä asia, joten niitä mitataan ja tietojen avulla kerrotaan puhtaimmat pyöräily- ja lenkkeilyreitit.
 
-[Älykkäät sähköverkot](https://wikipedia.org/wiki/Smart_grid) mahdollistavat paremman analytiikan sähkönkulutuksesta keräämällä käyttödataa yksittäisten kotien tasolla. Näitä tietoja voidaan käyttää päätöksentekoon maanlaajuisesti, kuten uusien voimalaitosten rakentamispaikkojen valintaan, ja henkilökohtaisella tasolla antamalla käyttäjille tietoa siitä, kuinka paljon sähköä he käyttävät, milloin he käyttävät sitä, ja jopa ehdotuksia kustannusten vähentämiseksi, kuten sähköautojen lataaminen yöllä.
+[Älykkäät sähköverkot](https://wikipedia.org/wiki/Smart_grid) mahdollistavat sähkön kysynnän paremman analysoinnin keräämällä käyttötietoja yksittäisten kotien tasolla. Tietojen avulla voidaan tehdä päätöksiä maan tasolla, esimerkiksi siitä, minne uusia voimaloita rakennetaan. Yksittäiset käyttäjät taas saavat tietoa siitä, kuinka paljon sähköä he käyttävät ja milloin, sekä ehdotuksia kustannusten pienentämiseksi, kuten sähköauton lataamisesta yöllä.
 
-✅ Jos voisit lisätä IoT-laitteita mittaamaan mitä tahansa asuinalueellasi, mitä se olisi?
+✅ Jos voisit lisätä asuinpaikallesi esineiden internetiin kuuluvia laitteita mittaamaan mitä tahansa, mitä ne mittaisivat?
 
-## Esimerkkejä IoT-laitteista, joita sinulla saattaa olla ympärilläsi
+## Esimerkkejä esineiden internetiin kuuluvista laitteista ympärilläsi
 
-Olisit yllättynyt siitä, kuinka monta IoT-laitetta sinulla on ympärilläsi. Kirjoitan tätä kotona, ja minulla on seuraavat laitteet yhdistettynä Internetiin älyominaisuuksilla, kuten sovellusten ohjaus, ääniohjaus tai kyky lähettää tietoja puhelimeeni:
+Yllättyisit siitä, kuinka paljon esineiden internetiin kuuluvia laitteita ympärilläsi on. Kirjoitan tätä kotoa käsin, ja minulla on seuraavat internetiin yhdistetyt laitteet, joissa on älyominaisuuksia, kuten sovellus- tai ääniohjaus tai mahdollisuus lähettää tietoja puhelimeeni:
 
 * Useita älykaiuttimia
 * Jääkaappi, astianpesukone, uuni ja mikroaaltouuni
-* Sähkömittari aurinkopaneeleille
-* Älypistorasiat
-* Videokello ja turvakamerat
-* Älytermostaatti, jossa on useita älyhuonesensoreita
+* Aurinkopaneelien sähköntuotannon mittari
+* Älypistorasioita
+* Videolla varustettu ovikello ja valvontakameroita
+* Älytermostaatti ja useita älykkäitä huoneantureita
 * Autotallin oven avaaja
-* Kodin viihdejärjestelmät ja ääniohjatut televisiot
+* Kodin viihdejärjestelmät ja ääniohjattavat televisiot
 * Valot
-* Kunto- ja terveydenseurantalaitteet
+* Kunto- ja terveysmittarit
 
-Kaikilla näillä laitteilla on sensoreita ja/tai toimilaitteita, ja ne kommunikoivat Internetin kautta. Voin tarkistaa puhelimestani, onko autotallin ovi auki, ja pyytää älykaiutinta sulkemaan sen puolestani. Voin jopa asettaa sen ajastimelle, jotta jos se on vielä auki yöllä, se sulkeutuu automaattisesti. Kun ovikello soi, voin nähdä puhelimestani, kuka siellä on, missä tahansa olenkin maailmassa, ja puhua heille ovikelloon sisäänrakennetun kaiuttimen ja mikrofonin kautta. Voin seurata verensokeriani, sydämen sykettäni ja uneni laatua, etsiä datasta kaavoja parantaakseni terveyttäni. Voin ohjata valojani pilven kautta ja istua pimeässä, kun Internet-yhteys katkeaa.
+Kaikissa tällaisissa laitteissa on antureita ja/tai toimilaitteita, ja ne ovat yhteydessä internetiin. Näen puhelimestani, onko autotallin ovi auki, ja voin pyytää älykaiutinta sulkemaan sen. Voin myös asettaa ajastimen niin, että ovi sulkeutuu automaattisesti, jos se on vielä yöllä auki. Kun ovikello soi, näen puhelimestani, kuka ovella on, missä päin maailmaa sitten olenkin, ja voin puhua hänen kanssaan ovikelloon sisäänrakennetun kaiuttimen ja mikrofonin kautta. Voin seurata verensokeriani, sykettäni ja unirytmiäni sekä etsiä tiedoista kaavoja terveyteni parantamiseksi. Voin ohjata valojani pilvipalvelun kautta ja istua pimeässä, kun internetyhteyteni katkeaa.
 
 ---
 
 ## 🚀 Haaste
 
-Listaa niin monta IoT-laitetta kuin voit, jotka ovat kotonasi, koulussasi tai työpaikallasi - niitä saattaa olla enemmän kuin luulet!
+Listaa niin monta esineiden internetiin kuuluvaa laitetta kuin keksit kodistasi, koulustasi tai työpaikaltasi – niitä voi olla enemmän kuin arvaatkaan!
 
-## Luentojälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Lue kuluttaja-IoT-projektien hyödyistä ja epäonnistumisista. Tarkista uutissivustoilta artikkeleita siitä, milloin ne ovat menneet pieleen, kuten yksityisyysongelmat, laitteisto-ongelmat tai ongelmat, jotka johtuvat yhteyden puutteesta.
+Tutustu kuluttajien esineiden internetiin liittyvien hankkeiden hyötyihin ja epäonnistumisiin. Etsi uutissivustoilta artikkeleita tilanteista, joissa jokin on mennyt pieleen, kuten tietosuojaongelmista, laitteisto-ongelmista tai yhteyden puutteesta johtuvista ongelmista.
 
-Joistakin esimerkkejä:
+Muutamia esimerkkejä:
 
-* Katso Twitter-tili **[Internet of Sh*t](https://twitter.com/internetofshit)** *(varoitus: kielenkäyttö)*, jossa on hyviä esimerkkejä kuluttaja-IoT:n epäonnistumisista.
-* [c|net - Apple Watch pelasti henkeni: 5 ihmistä jakaa tarinansa](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT-teknikko myöntää syyllisyytensä asiakkaiden kamerasyötteiden vakoiluun vuosien ajan](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(varoitus: ei-toivottu voyeurismi)*
+* Tutustu Twitter-tiliin **[Internet of Sh*t](https://twitter.com/internetofshit)** *(varoitus kiroilusta)* hyviä esimerkkejä kuluttajien esineiden internetin epäonnistumisista.
+* [c|net - Apple Watch pelasti henkeni: viisi ihmistä kertoo kokemuksistaan](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net - ADT:n teknikko myöntää syyllisyytensä asiakkaiden kamerasyötteiden vakoilemiseen vuosien ajan](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(sisältövaroitus – luvaton tirkistely)*
 
 ## Tehtävä
 
-[Tutki IoT-projektia](assignment.md)
+[Tutki esineiden internetiin liittyvää hanketta](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

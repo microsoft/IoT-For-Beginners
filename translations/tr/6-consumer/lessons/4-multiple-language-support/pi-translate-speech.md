@@ -1,49 +1,49 @@
-# Konuşmayı Çevir - Raspberry Pi
+# Konuşmayı çevirme - Raspberry Pi
 
-Bu dersin bu bölümünde, çevirmen hizmetini kullanarak metni çevirmek için kod yazacaksınız.
+Dersin bu bölümünde, çeviri hizmetini kullanarak metni çevirmek için kod yazacaksınız.
 
-## Çevirmen hizmetini kullanarak metni sese dönüştürme
+## Çeviri hizmetini kullanarak metni konuşmaya dönüştürme
 
-Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine konuşmadan metne hizmeti tarafından oluşturulan metni ve konuşulan yanıtın metnini çevirmek için Çevirmen hizmetini kullanabilirsiniz. Bu hizmet, metni çevirmek için kullanabileceğiniz bir REST API sunar.
+Speech hizmetinin REST API'si doğrudan çevirileri desteklemez. Bunun yerine, speech-to-text hizmetinin oluşturduğu metni ve konuşulan yanıtın metnini çevirmek için Translator hizmetini kullanabilirsiniz. Bu hizmette, metni çevirmek için kullanabileceğiniz bir REST API bulunur.
 
-### Görev - Çevirmen kaynağını kullanarak metni çevirme
+### Görev - metni çevirmek için Translator kaynağını kullanma
 
-1. Akıllı zamanlayıcınızda 2 dil ayarlanacak - LUIS'i eğitmek için kullanılan sunucu dili (aynı dil, kullanıcıya konuşulacak mesajları oluşturmak için de kullanılır) ve kullanıcının konuştuğu dil. `language` değişkenini, kullanıcının konuşacağı dil olacak şekilde güncelleyin ve LUIS'i eğitmek için kullanılan dil için `server_language` adında yeni bir değişken ekleyin:
+1. Akıllı zamanlayıcınızda iki dil ayarlanmış olacak: LUIS'i eğitmek için kullanılan sunucunun dili (aynı dil, kullanıcıya söylenecek mesajları oluşturmak için de kullanılır), bir de kullanıcının konuştuğu dil. Şu `language` değişkenini, kullanıcının konuşacağı dil olarak ayarlayın ve LUIS'i eğitmek için kullanılan dili belirten yeni bir değişken ekleyin: `server_language` LUIS'i eğitmek için kullanılan dil:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    `<user language>` öğesini, konuşacağınız dil için yerel adla değiştirin, örneğin Fransızca için `fr-FR` veya Kantonca için `zn-HK`.
+    Şunu `<user language>` konuşacağınız dilin yerel ayar adıyla değiştirin; örneğin `fr-FR` Fransızca için `zn-HK` veya Kantonca için.
 
-    `<server language>` öğesini, LUIS'i eğitmek için kullanılan dilin yerel adıyla değiştirin.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Desteklenen dillerin ve yerel adlarının bir listesini [Microsoft belgelerinde Dil ve ses desteği dokümantasyonunda](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) bulabilirsiniz.
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Birden fazla dil konuşmuyorsanız, tercih ettiğiniz dilden seçtiğiniz bir dile çevirmek için [Bing Translate](https://www.bing.com/translator) veya [Google Translate](https://translate.google.com) gibi bir hizmeti kullanabilirsiniz. Bu hizmetler, çevrilen metnin sesini çalabilir.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Örneğin, LUIS'i İngilizce olarak eğitirseniz ancak kullanıcı dili olarak Fransızca kullanmak isterseniz, Bing Translate'i kullanarak "2 dakika ve 27 saniyelik bir zamanlayıcı ayarla" gibi cümleleri İngilizceden Fransızcaya çevirebilirsiniz, ardından çeviriyi mikrofonunuza konuşmak için **Dinle çeviri** düğmesini kullanabilirsiniz.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate'deki dinle çeviri düğmesi](../../../../../translated_images/tr/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/tr/bing-translate.348aa796d6efe2a9.webp)
 
-1. `speech_api_key` altına çevirmen API anahtarını ekleyin:
+1. Translator API anahtarını şu değişkenin altına ekleyin `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    `<key>` öğesini çevirmen hizmeti kaynağınızın API anahtarıyla değiştirin.
+    Şunu `<key>` Translator hizmeti kaynağınızın API anahtarıyla değiştirin.
 
-1. `say` fonksiyonunun üstünde, sunucu dilinden kullanıcı diline metni çevirecek bir `translate_text` fonksiyonu tanımlayın:
+1. ... işlevinin üstünde `say` sunucu dilindeki metni kullanıcı diline çevirecek bir işlev tanımlayın: `translate_text` sunucu dilinden kullanıcı diline metin çevirecek bir işlev:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Bu fonksiyona, çevrilecek diller aktarılır - uygulamanız, konuşmayı tanırken kullanıcı dilinden sunucu diline ve konuşulan geri bildirim sağlarken sunucu dilinden kullanıcı diline dönüştürmelidir.
+    Kaynak ve hedef diller bu işleve aktarılır. Uygulamanızın, konuşmayı tanırken kullanıcı dilinden sunucu diline, sözlü yanıt verirken ise sunucu dilinden kullanıcı diline çeviri yapması gerekir.
 
-1. Bu fonksiyonun içinde, REST API çağrısı için URL ve başlıkları tanımlayın:
+1. Bu işlevin içinde, REST API çağrısı için URL'yi ve üstbilgileri tanımlayın:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,7 +55,7 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
     }
     ```
 
-    Bu API'nin URL'si konuma özgü değildir, bunun yerine konum bir başlık olarak iletilir. API anahtarı doğrudan kullanılır, bu nedenle konuşma hizmetinden farklı olarak, token sağlayıcı API'den bir erişim tokeni almanıza gerek yoktur.
+    Bu API'nin URL'si konuma özgü değildir; bunun yerine konum bir üstbilgi olarak aktarılır. API anahtarı doğrudan kullanılır; bu nedenle Speech hizmetinden farklı olarak token issuer API'sinden erişim belirteci almanız gerekmez.
 
 1. Bunun altında çağrı için parametreleri ve gövdeyi tanımlayın:
 
@@ -70,17 +70,17 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
     }]
     ```
 
-    `params`, API çağrısına iletilecek parametreleri tanımlar ve kaynak ve hedef dilleri iletir. Bu çağrı, `from` dilindeki metni `to` diline çevirecektir.
+    Bu `params` API çağrısına aktarılacak parametreleri tanımlar ve kaynak ile hedef dilleri belirtir. Bu çağrı, `from` dilindeki metni `to` diline çevirir.
 
-    `body`, çevrilecek metni içerir. Bu bir dizidir, çünkü aynı çağrıda birden fazla metin bloğu çevrilebilir.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. REST API'yi çağırın ve yanıtı alın:
+1. REST API çağrısını yapın ve yanıtı alın:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Gelen yanıt, bir JSON dizisidir ve bir öğe çevirileri içerir. Bu öğe, gövdede iletilen tüm öğelerin çevirileri için bir dizi içerir.
+    Dönen yanıt, çevirileri içeren bir öğeden oluşan JSON dizisidir. Bu öğede, gövdede aktarılan tüm öğelerin çevirilerini içeren bir dizi bulunur.
 
     ```json
     [
@@ -95,13 +95,13 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
     ]
     ```
 
-1. Dizideki ilk öğeden ilk çevirinin `test` özelliğini döndürün:
+1. Dizideki ilk öğenin ilk çevirisinden `test` özelliğini döndürün:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. `while True` döngüsünü, kullanıcı dilinden sunucu diline `convert_speech_to_text` çağrısından metni çevirmek için güncelleyin:
+1. Güncelleyin `while True` döngüsünü; çağrıdan gelen metni `convert_speech_to_text` kullanıcı dilinden sunucu diline çevirecek şekilde:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
         device_client.send_message(message)
     ```
 
-    Bu kod ayrıca metnin orijinal ve çevrilmiş versiyonlarını konsola yazdırır.
+    Bu kod ayrıca metnin özgün ve çevrilmiş hâllerini konsola yazdırır.
 
-1. `say` fonksiyonunu, sunucu dilinden kullanıcı diline söylenecek metni çevirmek için güncelleyin:
+1. Güncelleyin `say` işlevini, söylenecek metni sunucu dilinden kullanıcı diline çevirecek şekilde:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
         play_speech(speech)
     ```
 
-    Bu kod ayrıca metnin orijinal ve çevrilmiş versiyonlarını konsola yazdırır.
+    Bu kod ayrıca metnin özgün ve çevrilmiş hâllerini konsola yazdırır.
 
-1. Kodunuzu çalıştırın. Fonksiyon uygulamanızın çalıştığından emin olun ve ya kendiniz o dili konuşarak ya da bir çeviri uygulaması kullanarak kullanıcı dilinde bir zamanlayıcı isteyin.
+1. Kodunuzu çalıştırın. Function uygulamanızın çalıştığından emin olun ve kendi konuşmanızla ya da bir çeviri uygulaması kullanarak kullanıcı dilinde bir zamanlayıcı isteyin.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ Konuşma hizmeti REST API'si doğrudan çevirileri desteklemez, bunun yerine kon
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Farklı dillerde bir şey söylemenin farklı yolları nedeniyle, LUIS'e verdiğiniz örneklerden biraz farklı çeviriler alabilirsiniz. Bu durumda, LUIS'e daha fazla örnek ekleyin, yeniden eğitin ve modeli yeniden yayınlayın.
+    > 💁 Farklı dillerde bir şeyi ifade etmenin farklı yolları olduğundan, LUIS'e verdiğiniz örneklerden biraz farklı çeviriler elde edebilirsiniz. Böyle olursa LUIS'e daha fazla örnek ekleyin, modeli yeniden eğitin ve ardından yeniden yayımlayın.
 
-> 💁 Bu kodu [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) klasöründe bulabilirsiniz.
 
-😀 Çok dilli zamanlayıcı programınız başarılı oldu!
+😀 Çok dilli zamanlayıcı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

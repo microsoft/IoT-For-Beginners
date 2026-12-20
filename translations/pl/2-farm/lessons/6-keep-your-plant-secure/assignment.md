@@ -2,17 +2,21 @@
 
 ## Instrukcje
 
-W ciągu ostatnich 6 lekcji nauczyłeś się o cyfrowym rolnictwie oraz o tym, jak używać urządzeń IoT do zbierania danych w celu przewidywania wzrostu roślin i automatyzacji podlewania na podstawie odczytów wilgotności gleby.
+W ciągu ostatnich 6 lekcji poznano zagadnienia związane z cyfrowym rolnictwem oraz sposoby wykorzystywania urządzeń IoT do gromadzenia danych, przewidywania wzrostu roślin i automatyzacji podlewania na podstawie odczytów wilgotności gleby.
 
-Wykorzystaj zdobytą wiedzę, aby zbudować nowe urządzenie IoT, używając wybranego sensora i aktuatora. Wyślij dane telemetryczne do IoT Hub i użyj ich do sterowania aktuatorami za pomocą kodu bezserwerowego. Możesz użyć sensora i aktuatora, które już były używane w tym lub poprzednim projekcie, albo, jeśli masz inne komponenty, spróbuj czegoś nowego.
+Wykorzystaj zdobytą wiedzę, aby zbudować nowe urządzenie IoT z wybranym czujnikiem i elementem wykonawczym. Wysyłaj dane telemetryczne do usługi IoT Hub i użyj ich do sterowania elementem wykonawczym za pomocą kodu bezserwerowego. Możesz użyć czujnika i elementu wykonawczego, z których korzystano już w tym projekcie lub w poprzednim, albo spróbować czegoś nowego, jeśli masz inny sprzęt.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe | Wystarczające | Wymaga poprawy |
-| --------- | ------- | ------------- | -------------- |
-| Zaprogramowanie urządzenia IoT do użycia sensora i aktuatora | Zaprogramowano urządzenie IoT, które działa z sensorem i aktuatorem | Zaprogramowano urządzenie IoT, które działa z sensorem lub aktuatorem | Nie udało się zaprogramować urządzenia IoT do użycia sensora lub aktuatora |
-| Połączenie urządzenia IoT z IoT Hub | Udało się wdrożyć IoT Hub, wysyłać do niego dane telemetryczne i odbierać polecenia | Udało się wdrożyć IoT Hub i wysyłać dane telemetryczne lub odbierać polecenia | Nie udało się wdrożyć IoT Hub ani nawiązać komunikacji z urządzeniem IoT |
-| Sterowanie aktuatorami za pomocą kodu bezserwerowego | Udało się wdrożyć funkcję Azure do sterowania urządzeniem wyzwalaną przez zdarzenia telemetryczne | Udało się wdrożyć funkcję Azure wyzwalaną przez zdarzenia telemetryczne, ale nie udało się sterować aktuatorami | Nie udało się wdrożyć funkcji Azure |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
+| -------- | --------- | -------- | ----------------- |
+| Zaprogramowanie urządzenia IoT do korzystania z czujnika i elementu wykonawczego | Zaprogramowano urządzenie IoT współpracujące z czujnikiem i elementem wykonawczym | Zaprogramowano urządzenie IoT współpracujące z czujnikiem lub elementem wykonawczym | Nie udało się zaprogramować urządzenia IoT do korzystania z czujnika ani elementu wykonawczego |
+| Połączenie urządzenia IoT z usługą IoT Hub | Udało się wdrożyć usługę IoT Hub, wysyłać do niej dane telemetryczne i odbierać z niej polecenia | Udało się wdrożyć usługę IoT Hub oraz wysyłać do niej dane telemetryczne lub odbierać z niej polecenia | Nie udało się wdrożyć usługi IoT Hub ani nawiązać z nią komunikacji z urządzenia IoT |
+| Sterowanie elementem wykonawczym za pomocą kodu bezserwerowego | Udało się wdrożyć usługę Azure Function, która steruje urządzeniem po wyzwoleniu zdarzeniami telemetrycznymi | Udało się wdrożyć usługę Azure Function wyzwalaną zdarzeniami telemetrycznymi, ale nie udało się sterować elementem wykonawczym | Nie udało się wdrożyć usługi Azure Function |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

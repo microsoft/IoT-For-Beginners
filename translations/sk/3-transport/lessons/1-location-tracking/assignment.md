@@ -1,20 +1,22 @@
-# Preskúmajte ďalšie GPS údaje
+# Preskúmajte ďalšie údaje GPS
 
 ## Pokyny
 
-NMEA vety, ktoré pochádzajú z vášho GPS senzora, obsahujú okrem polohy aj ďalšie údaje. Preskúmajte tieto dodatočné údaje a využite ich vo svojom IoT zariadení.
+Vety NMEA zo snímača GPS obsahujú okrem polohy aj ďalšie údaje. Preskúmajte tieto dodatočné údaje a použite ich vo svojom zariadení IoT.
 
-Napríklad - dokážete získať aktuálny dátum a čas? Ak používate mikrokontrolér, dokážete nastaviť hodiny pomocou GPS údajov rovnakým spôsobom, ako ste ich nastavovali pomocou NTP signálov v predchádzajúcom projekte? Dokážete získať nadmorskú výšku (vašu výšku nad hladinou mora) alebo vašu aktuálnu rýchlosť?
+Napríklad – dokážete získať aktuálny dátum a čas? Ak používate mikrokontrolér, dokážete nastaviť hodiny pomocou údajov GPS rovnakým spôsobom, ako ste ich v predchádzajúcom projekte nastavovali pomocou signálov NTP? Dokážete získať nadmorskú výšku (výšku nad hladinou mora), alebo vašu aktuálnu rýchlosť?
 
-Ak používate virtuálne IoT zariadenie, niektoré z týchto údajov môžete získať odoslaním NMEA viet, ktoré sú generované pomocou nástrojov [nmeagen.org](https://www.nmeagen.org).
+Ak používate virtuálne zariadenie IoT, niektoré z týchto údajov môžete získať odosielaním viet NMEA vygenerovaných pomocou nástrojov [nmeagen.org](https://www.nmeagen.org).
 
-## Hodnotiace kritériá
+## Hodnotiaca rubrika
 
-| Kritérium | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
-| --------- | ---------- | ---------- | ------------------ |
-| Získanie ďalších GPS údajov | Dokáže získať a využiť ďalšie GPS údaje, buď ako telemetriu, alebo na nastavenie IoT zariadenia | Dokáže získať ďalšie GPS údaje, ale nedokáže ich využiť | Nedokáže získať ďalšie GPS údaje |
+| Kritériá | Vynikajúce | Dostatočné | Vyžaduje zlepšenie |
+| -------- | --------- | -------- | ----------------- |
+| Získanie ďalších údajov GPS | Dokáže získať a použiť ďalšie údaje GPS, či už ako telemetriu, alebo na nastavenie zariadenia IoT | Dokáže získať ďalšie údaje GPS, ale nedokáže ich použiť | Nedokáže získať ďalšie údaje GPS |
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

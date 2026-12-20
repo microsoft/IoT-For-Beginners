@@ -1,233 +1,237 @@
 # Pengenalan kepada IoT
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-1.2606670fa61ee904.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk nota lakaran](../../../../../translated_images/ms/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
+> Nota lakaran oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
 
-Pelajaran ini diajar sebagai sebahagian daripada siri [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) dari [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pelajaran ini disampaikan dalam 2 video - satu pelajaran selama 1 jam, dan satu sesi soal jawab selama 1 jam yang mendalami bahagian pelajaran dan menjawab soalan.
+Pelajaran ini disampaikan sebagai sebahagian daripada [siri Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) daripada [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pelajaran ini disampaikan dalam 2 video — pelajaran selama 1 jam dan sesi waktu pejabat selama 1 jam untuk mendalami bahagian-bahagian tertentu dalam pelajaran serta menjawab soalan.
 
 [![Pelajaran 1: Pengenalan kepada IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Pelajaran 1: Pengenalan kepada IoT - Sesi soal jawab](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Pelajaran 1: Pengenalan kepada IoT - Sesi waktu pejabat](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Klik imej di atas untuk menonton video
 
-## Kuiz sebelum pelajaran
+## Kuiz sebelum kuliah
 
-[Kuiz sebelum pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Kuiz sebelum kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Pengenalan
 
-Pelajaran ini merangkumi beberapa topik pengenalan berkaitan Internet of Things, dan membantu anda memulakan persediaan perkakasan anda.
+Pelajaran ini merangkumi beberapa topik pengenalan tentang Internet Benda dan membimbing anda untuk menyediakan perkakasan anda.
 
-Dalam pelajaran ini, kita akan membincangkan:
+Dalam pelajaran ini kita akan membincangkan:
 
-* [Apakah 'Internet of Things'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Peranti IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Sediakan peranti anda](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Aplikasi IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Contoh peranti IoT di sekeliling anda](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Apakah itu 'Internet Benda'?](#what-is-the-internet-of-things)
+* [Peranti IoT](#iot-devices)
+* [Sediakan peranti anda](#set-up-your-device)
+* [Aplikasi IoT](#applications-of-iot)
+* [Contoh peranti IoT yang mungkin ada di sekeliling anda](#examples-of-iot-devices-you-may-have-around-you)
 
-## Apakah 'Internet of Things'?
+## Apakah itu 'Internet Benda'?
 
-Istilah 'Internet of Things' diperkenalkan oleh [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) pada tahun 1999, untuk merujuk kepada penyambungan Internet dengan dunia fizikal melalui sensor. Sejak itu, istilah ini digunakan untuk menggambarkan mana-mana peranti yang berinteraksi dengan dunia fizikal di sekelilingnya, sama ada dengan mengumpul data daripada sensor, atau menyediakan interaksi dunia nyata melalui aktuator (peranti yang melakukan sesuatu seperti menghidupkan suis atau menyalakan LED), biasanya disambungkan kepada peranti lain atau Internet.
+Istilah 'Internet Benda' dicipta oleh [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) pada tahun 1999, untuk merujuk kepada penyambungan Internet kepada dunia fizikal melalui penderia. Sejak itu, istilah ini digunakan untuk menerangkan sebarang peranti yang berinteraksi dengan dunia fizikal di sekelilingnya, sama ada dengan mengumpulkan data daripada penderia atau memberikan interaksi dunia sebenar melalui penggerak (peranti yang melakukan sesuatu seperti menghidupkan suis atau menyalakan LED), yang biasanya disambungkan kepada peranti lain atau Internet.
 
-> **Sensor** mengumpul maklumat dari dunia, seperti mengukur kelajuan, suhu atau lokasi.
+> **Penderia** mengumpulkan maklumat daripada persekitaran, seperti mengukur kelajuan, suhu atau lokasi.
 >
-> **Aktuator** menukar isyarat elektrik kepada interaksi dunia nyata seperti menghidupkan suis, menyalakan lampu, menghasilkan bunyi, atau menghantar isyarat kawalan kepada perkakasan lain, contohnya, untuk menghidupkan soket kuasa.
+> **Penggerak** menukarkan isyarat elektrik kepada interaksi dunia sebenar seperti mengaktifkan suis, menyalakan lampu, menghasilkan bunyi atau menghantar isyarat kawalan kepada perkakasan lain, contohnya untuk menghidupkan soket kuasa.
 
-IoT sebagai bidang teknologi lebih daripada sekadar peranti - ia merangkumi perkhidmatan berasaskan awan yang boleh memproses data sensor, atau menghantar permintaan kepada aktuator yang disambungkan kepada peranti IoT. Ia juga merangkumi peranti yang tidak mempunyai atau tidak memerlukan sambungan Internet, yang sering dirujuk sebagai peranti tepi. Ini adalah peranti yang boleh memproses dan bertindak balas terhadap data sensor sendiri, biasanya menggunakan model AI yang dilatih di awan.
+IoT sebagai bidang teknologi merangkumi lebih daripada sekadar peranti — ia turut merangkumi perkhidmatan berasaskan awan yang boleh memproses data penderia atau menghantar permintaan kepada penggerak yang disambungkan kepada peranti IoT. Ia juga merangkumi peranti yang tidak mempunyai atau tidak memerlukan sambungan Internet, yang sering dirujuk sebagai peranti pinggir. Peranti ini boleh memproses dan memberikan tindak balas kepada data penderia sendiri, biasanya menggunakan model AI yang dilatih di awan.
 
-IoT adalah bidang teknologi yang berkembang pesat. Dianggarkan menjelang akhir tahun 2020, 30 bilion peranti IoT telah digunakan dan disambungkan ke Internet. Melihat ke masa depan, dianggarkan menjelang 2025, peranti IoT akan mengumpul hampir 80 zettabait data atau 80 trilion gigabait. Itu adalah jumlah data yang sangat besar!
+IoT ialah bidang teknologi yang berkembang pesat. Dianggarkan bahawa menjelang akhir tahun 2020, 30 bilion peranti IoT telah digunakan dan disambungkan kepada Internet. Pada masa hadapan, dianggarkan menjelang tahun 2025, peranti IoT akan mengumpulkan hampir 80 zettabait data atau 80 trilion gigabait. Itu jumlah data yang sangat besar!
 
-![Graf menunjukkan peranti IoT aktif dari masa ke masa, dengan trend menaik dari bawah 5 bilion pada 2015 kepada lebih 30 bilion pada 2025](../../../../../images/connected-iot-devices.svg)
+![Graf yang menunjukkan jumlah peranti IoT aktif dari semasa ke semasa, dengan trend menaik daripada kurang 5 bilion pada tahun 2015 kepada lebih 30 bilion pada tahun 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Lakukan sedikit penyelidikan: Berapa banyak data yang dihasilkan oleh peranti IoT sebenarnya digunakan, dan berapa banyak yang terbuang? Mengapa begitu banyak data diabaikan?
+✅ Buat sedikit kajian: Berapa banyak data yang dijana oleh peranti IoT sebenarnya digunakan, dan berapa banyak yang dibazirkan? Mengapakah begitu banyak data diabaikan?
 
-Data ini adalah kunci kepada kejayaan IoT. Untuk menjadi pembangun IoT yang berjaya, anda perlu memahami data yang perlu dikumpulkan, cara mengumpulkannya, cara membuat keputusan berdasarkan data tersebut, dan cara menggunakan keputusan tersebut untuk berinteraksi dengan dunia fizikal jika diperlukan.
+Data ini ialah kunci kepada kejayaan IoT. Untuk menjadi pembangun IoT yang berjaya, anda perlu memahami data yang perlu dikumpulkan, cara mengumpulkannya, cara membuat keputusan berdasarkan data tersebut dan cara menggunakan keputusan itu untuk berinteraksi dengan dunia fizikal jika perlu.
 
 ## Peranti IoT
 
-Huruf **T** dalam IoT merujuk kepada **Things** - peranti yang berinteraksi dengan dunia fizikal di sekelilingnya sama ada dengan mengumpul data daripada sensor atau menyediakan interaksi dunia nyata melalui aktuator.
+Huruf **T** dalam IoT bermaksud **Things** — peranti yang berinteraksi dengan dunia fizikal di sekelilingnya sama ada dengan mengumpulkan data daripada penderia atau memberikan interaksi dunia sebenar melalui penggerak.
 
-Peranti untuk kegunaan pengeluaran atau komersial, seperti penjejak kecergasan pengguna, atau pengawal mesin industri, biasanya dibuat khusus. Ia menggunakan papan litar khusus, mungkin juga pemproses khusus, yang direka untuk memenuhi keperluan tugas tertentu, sama ada cukup kecil untuk dipakai di pergelangan tangan, atau cukup tahan lasak untuk berfungsi dalam persekitaran kilang yang bersuhu tinggi, tekanan tinggi atau getaran tinggi.
+Peranti untuk kegunaan pengeluaran atau komersial, seperti penjejak kecergasan pengguna atau pengawal mesin industri, biasanya dibuat khas. Peranti ini menggunakan papan litar tersuai, malah mungkin pemproses tersuai, yang direka untuk memenuhi keperluan tugas tertentu, sama ada cukup kecil untuk dipakai pada pergelangan tangan atau cukup tahan lasak untuk berfungsi dalam persekitaran kilang yang bersuhu tinggi, bertekanan tinggi atau bergetaran kuat.
 
-Sebagai pembangun yang sama ada sedang belajar tentang IoT atau mencipta prototaip peranti, anda perlu bermula dengan kit pembangun. Ini adalah peranti IoT serba guna yang direka untuk pembangun gunakan, selalunya dengan ciri-ciri yang tidak akan ada pada peranti pengeluaran, seperti set pin luaran untuk menyambungkan sensor atau aktuator, perkakasan untuk menyokong penyahpepijatan, atau sumber tambahan yang akan menambah kos yang tidak perlu semasa pengeluaran besar-besaran.
+Sebagai pembangun yang sedang mempelajari IoT atau mencipta prototaip peranti, anda perlu bermula dengan kit pembangun. Ini ialah peranti IoT serbaguna yang direka untuk digunakan oleh pembangun, selalunya dengan ciri yang tidak terdapat pada peranti pengeluaran, seperti satu set pin luaran untuk menyambungkan penderia atau penggerak, perkakasan untuk menyokong penyahpepijatan atau sumber tambahan yang akan menambah kos yang tidak perlu apabila pengeluaran dibuat secara besar-besaran.
 
-Kit pembangun ini biasanya terbahagi kepada dua kategori - mikropengawal dan komputer papan tunggal. Ini akan diperkenalkan di sini, dan kita akan membincangkannya dengan lebih terperinci dalam pelajaran seterusnya.
+Kit pembangun ini biasanya terbahagi kepada dua kategori — mikropengawal dan komputer papan tunggal. Kedua-duanya akan diperkenalkan di sini dan akan dibincangkan dengan lebih terperinci dalam pelajaran seterusnya.
 
-> 💁 Telefon anda juga boleh dianggap sebagai peranti IoT serba guna, dengan sensor dan aktuator terbina dalam, dengan aplikasi yang berbeza menggunakan sensor dan aktuator dengan cara yang berbeza bersama perkhidmatan awan yang berbeza. Anda juga boleh menemui beberapa tutorial IoT yang menggunakan aplikasi telefon sebagai peranti IoT.
+> 💁 Telefon anda juga boleh dianggap sebagai peranti IoT serbaguna, dengan penderia dan penggerak terbina dalam. Aplikasi yang berbeza menggunakan penderia dan penggerak tersebut dengan cara yang berbeza serta menggunakan perkhidmatan awan yang berlainan. Anda juga boleh menemui beberapa tutorial IoT yang menggunakan aplikasi telefon sebagai peranti IoT.
 
 ### Mikropengawal
 
-Mikropengawal (juga dirujuk sebagai MCU, singkatan untuk unit mikropengawal) adalah komputer kecil yang terdiri daripada:
+Mikropengawal (juga dikenali sebagai MCU, singkatan bagi unit mikropengawal) ialah komputer kecil yang terdiri daripada:
 
-🧠 Satu atau lebih unit pemprosesan pusat (CPU) - 'otak' mikropengawal yang menjalankan program anda
+🧠 Satu atau lebih unit pemprosesan pusat (CPU) — 'otak' mikropengawal yang menjalankan program anda
 
-💾 Memori (RAM dan memori program) - tempat program, data dan pembolehubah anda disimpan
+💾 Memori (RAM dan memori program) — tempat program, data dan pemboleh ubah anda disimpan
 
-🔌 Sambungan input/output (I/O) yang boleh diprogramkan - untuk berkomunikasi dengan peranti luaran (peranti yang disambungkan) seperti sensor dan aktuator
+🔌 Sambungan input/output (I/O) — untuk berkomunikasi dengan peranti luaran (peranti yang disambungkan) seperti penderia dan penggerak
 
-Mikropengawal biasanya adalah peranti pengkomputeran kos rendah, dengan harga purata untuk yang digunakan dalam perkakasan khusus menurun kepada sekitar AS$0.50, dan beberapa peranti serendah AS$0.03. Kit pembangun boleh bermula serendah AS$4, dengan kos meningkat apabila anda menambah lebih banyak ciri. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), sebuah kit pembangun mikropengawal dari [Seeed studios](https://www.seeedstudio.com) yang mempunyai sensor, aktuator, WiFi dan skrin berharga sekitar AS$30.
+Mikropengawal biasanya merupakan peranti pengkomputeran berkos rendah. Harga purata mikropengawal yang digunakan dalam perkakasan tersuai telah turun kepada sekitar US$0.50, dan sesetengah peranti berharga serendah US$4, dengan kos meningkat apabila lebih banyak ciri ditambahkan. Kit pembangun$boleh bermula serendah US [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), kit pembangun mikropengawal daripada [Seeed studios](https://www.seeedstudio.com) yang mempunyai penderia, penggerak, WiFi dan skrin, berharga sekitar US$30.
 
 ![Wio Terminal](../../../../../translated_images/ms/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Apabila mencari mikropengawal di Internet, berhati-hati mencari istilah **MCU** kerana ini akan membawa banyak hasil untuk Marvel Cinematic Universe, bukan mikropengawal.
+> 💁 Apabila mencari maklumat tentang mikropengawal di Internet, berhati-hati jika mencari istilah **MCU** kerana hasil carian akan memaparkan banyak maklumat tentang Marvel Cinematic Universe, bukannya mikropengawal.
 
-Mikropengawal direka untuk diprogramkan untuk melakukan sejumlah kecil tugas yang sangat spesifik, bukannya menjadi komputer serba guna seperti PC atau Mac. Kecuali untuk senario yang sangat spesifik, anda tidak boleh menyambungkan monitor, papan kekunci dan tetikus dan menggunakannya untuk tugas serba guna.
+Mikropengawal direka untuk diprogramkan bagi melaksanakan bilangan tugas yang sangat khusus dan terhad, bukannya bertindak sebagai komputer serbaguna seperti PC atau Mac. Kecuali dalam keadaan yang sangat khusus, anda tidak boleh menyambungkan monitor, papan kekunci dan tetikus lalu menggunakannya untuk tugas umum.
 
-Kit pembangun mikropengawal biasanya dilengkapi dengan sensor dan aktuator tambahan di atas papan. Kebanyakan papan akan mempunyai satu atau lebih LED yang boleh anda programkan, bersama dengan peranti lain seperti palam standard untuk menambah lebih banyak sensor atau aktuator menggunakan ekosistem pelbagai pengeluar atau sensor terbina dalam (biasanya yang paling popular seperti sensor suhu). Sesetengah mikropengawal mempunyai sambungan tanpa wayar terbina dalam seperti Bluetooth atau WiFi atau mempunyai mikropengawal tambahan di atas papan untuk menambah sambungan ini.
+Kit pembangun mikropengawal biasanya disertakan dengan penderia dan penggerak tambahan pada papan. Kebanyakan papan mempunyai satu atau lebih LED yang boleh anda programkan, bersama peranti lain seperti soket standard untuk menambah penderia atau penggerak menggunakan pelbagai ekosistem pengeluar, atau penderia terbina dalam (biasanya yang paling popular seperti penderia suhu). Sesetengah mikropengawal mempunyai sambungan wayarles terbina dalam seperti Bluetooth atau WiFi, atau mikropengawal tambahan pada papan untuk menambah sambungan ini.
 
 > 💁 Mikropengawal biasanya diprogramkan dalam C/C++.
 
 ### Komputer papan tunggal
 
-Komputer papan tunggal adalah peranti pengkomputeran kecil yang mempunyai semua elemen komputer lengkap yang terkandung pada satu papan kecil. Ini adalah peranti yang mempunyai spesifikasi hampir dengan PC atau Mac desktop atau komputer riba, menjalankan sistem pengendalian penuh, tetapi kecil, menggunakan kuasa yang lebih rendah, dan jauh lebih murah.
+Komputer papan tunggal ialah peranti pengkomputeran kecil yang mempunyai semua komponen sebuah komputer lengkap pada satu papan kecil. Peranti ini mempunyai spesifikasi yang hampir sama dengan PC atau Mac meja atau komputer riba, menjalankan sistem pengendalian penuh, tetapi bersaiz kecil, menggunakan kurang kuasa dan jauh lebih murah.
 
 ![Raspberry Pi 4](../../../../../translated_images/ms/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Raspberry Pi adalah salah satu komputer papan tunggal yang paling popular.
+Raspberry Pi ialah antara komputer papan tunggal yang paling popular.
 
-Seperti mikropengawal, komputer papan tunggal mempunyai CPU, memori dan pin input/output, tetapi ia mempunyai ciri tambahan seperti cip grafik untuk membolehkan anda menyambungkan monitor, output audio, dan port USB untuk menyambungkan papan kekunci, tetikus dan peranti USB standard lain seperti kamera web atau storan luaran. Program disimpan pada kad SD atau cakera keras bersama sistem pengendalian, bukannya cip memori yang dibina ke dalam papan.
+Seperti mikropengawal, komputer papan tunggal mempunyai CPU, memori serta pin input/output, tetapi ia turut mempunyai ciri tambahan seperti cip grafik untuk menyambungkan monitor, output audio dan port USB untuk menyambungkan papan kekunci, tetikus serta peranti USB standard lain seperti kamera web atau storan luaran. Program disimpan pada kad SD atau cakera keras bersama sistem pengendalian, bukannya pada cip memori yang terbina dalam papan.
 
-> 🎓 Anda boleh menganggap komputer papan tunggal sebagai versi lebih kecil dan lebih murah daripada PC atau Mac yang anda gunakan sekarang, dengan tambahan pin GPIO (input/output serba guna) untuk berinteraksi dengan sensor dan aktuator.
+> 🎓 Anda boleh menganggap komputer papan tunggal sebagai versi PC atau Mac yang lebih kecil dan murah daripada komputer yang anda gunakan untuk membaca ini, dengan tambahan GPIO (input serbaguna/output) untuk berinteraksi dengan penderia dan penggerak.
 
-Komputer papan tunggal adalah komputer yang lengkap, jadi boleh diprogramkan dalam mana-mana bahasa. Peranti IoT biasanya diprogramkan dalam Python.
+Komputer papan tunggal ialah komputer berciri penuh, jadi ia boleh diprogramkan dalam apa-apa bahasa. Peranti IoT biasanya diprogramkan dalam Python.
 
 ### Pilihan perkakasan untuk pelajaran seterusnya
 
-Semua pelajaran seterusnya termasuk tugasan menggunakan peranti IoT untuk berinteraksi dengan dunia fizikal dan berkomunikasi dengan awan. Setiap pelajaran menyokong 3 pilihan peranti - Arduino (menggunakan Seeed Studios Wio Terminal), atau komputer papan tunggal, sama ada peranti fizikal (Raspberry Pi 4) atau komputer papan tunggal maya yang dijalankan pada PC atau Mac anda.
+Semua pelajaran seterusnya merangkumi tugasan yang menggunakan peranti IoT untuk berinteraksi dengan dunia fizikal dan berkomunikasi dengan awan. Setiap pelajaran menyokong 3 pilihan peranti — Arduino (menggunakan Seeed Studios Wio Terminal), atau komputer papan tunggal, sama ada peranti fizikal (Raspberry Pi 4) atau komputer papan tunggal maya yang berjalan pada PC atau Mac anda.
 
-Anda boleh membaca tentang perkakasan yang diperlukan untuk melengkapkan semua tugasan dalam [panduan perkakasan](../../../hardware.md).
+Anda boleh membaca tentang perkakasan yang diperlukan untuk menyelesaikan semua tugasan dalam [panduan perkakasan](../../../hardware.md).
 
-> 💁 Anda tidak perlu membeli sebarang perkakasan IoT untuk melengkapkan tugasan, anda boleh melakukan semuanya menggunakan komputer papan tunggal maya.
+> 💁 Anda tidak perlu membeli sebarang perkakasan IoT untuk menyelesaikan tugasan; anda boleh melakukan semuanya menggunakan komputer papan tunggal maya.
 
-Pilihan perkakasan yang anda pilih bergantung kepada apa yang anda ada di rumah atau di sekolah, dan bahasa pengaturcaraan yang anda tahu atau ingin pelajari. Kedua-dua varian perkakasan akan menggunakan ekosistem sensor yang sama, jadi jika anda memulakan satu laluan, anda boleh beralih ke laluan lain tanpa perlu menggantikan kebanyakan kit. Komputer papan tunggal maya akan menjadi setara dengan belajar menggunakan Raspberry Pi, dengan kebanyakan kod boleh dipindahkan ke Pi jika anda akhirnya mendapatkan peranti dan sensor.
+Pilihan perkakasan terpulang kepada anda — ia bergantung pada perkakasan yang tersedia di rumah atau sekolah anda, serta bahasa pengaturcaraan yang anda ketahui atau ingin pelajari. Kedua-dua jenis perkakasan menggunakan ekosistem penderia yang sama, jadi jika anda bermula dengan satu pilihan, anda boleh beralih kepada pilihan yang lain tanpa perlu menggantikan kebanyakan kit. Komputer papan tunggal maya setara dengan belajar menggunakan Raspberry Pi, dan kebanyakan kod boleh dipindahkan ke Pi jika anda akhirnya mendapatkan peranti dan penderia.
 
 ### Kit pembangun Arduino
 
-Jika anda berminat untuk mempelajari pembangunan mikropengawal, anda boleh melengkapkan tugasan menggunakan peranti Arduino. Anda memerlukan pemahaman asas tentang pengaturcaraan C/C++, kerana pelajaran hanya akan mengajar kod yang berkaitan dengan kerangka Arduino, sensor dan aktuator yang digunakan, serta perpustakaan yang berinteraksi dengan awan.
+Jika anda berminat mempelajari pembangunan mikropengawal, anda boleh menyelesaikan tugasan menggunakan peranti Arduino. Anda memerlukan pemahaman asas tentang pengaturcaraan C/C++; pelajaran ini hanya akan mengajar kod yang berkaitan dengan rangka kerja Arduino, penderia dan penggerak yang digunakan serta pustaka yang berinteraksi dengan awan.
 
-Tugasan akan menggunakan [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) dengan [sambungan PlatformIO untuk pembangunan mikropengawal](https://platformio.org). Anda juga boleh menggunakan Arduino IDE jika anda berpengalaman dengan alat ini, kerana arahan tidak akan disediakan.
+Tugasan ini akan menggunakan [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) dengan [sambungan PlatformIO untuk pembangunan mikropengawal](https://platformio.org). Anda juga boleh menggunakan Arduino IDE jika anda berpengalaman dengan alat ini, kerana arahan tidak akan disediakan.
 
 ### Kit pembangun komputer papan tunggal
 
-Jika anda berminat untuk mempelajari pembangunan IoT menggunakan komputer papan tunggal, anda boleh melengkapkan tugasan menggunakan Raspberry Pi, atau peranti maya yang dijalankan pada PC atau Mac anda.
+Jika anda berminat mempelajari pembangunan IoT menggunakan komputer papan tunggal, anda boleh menyelesaikan tugasan menggunakan Raspberry Pi atau peranti maya yang berjalan pada PC atau Mac anda.
 
-Anda memerlukan pemahaman asas tentang pengaturcaraan Python, kerana pelajaran hanya akan mengajar kod yang berkaitan dengan sensor dan aktuator yang digunakan, serta perpustakaan yang berinteraksi dengan awan.
+Anda memerlukan pemahaman asas tentang pengaturcaraan Python, kerana pelajaran ini hanya akan mengajar kod yang berkaitan dengan penderia dan penggerak yang digunakan serta pustaka yang berinteraksi dengan awan.
 
-> 💁 Jika anda ingin belajar mengatur kod dalam Python, lihat dua siri video berikut:
+> 💁 Jika anda ingin belajar menulis kod dalam Python, lihat dua siri video berikut:
 >
 > * [Python untuk pemula](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Lebih banyak Python untuk pemula](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Lagi Python untuk pemula](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Tugasan akan menggunakan [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+Tugasan ini akan menggunakan [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Jika anda menggunakan Raspberry Pi, anda boleh menjalankan Pi anda menggunakan versi desktop penuh Raspberry Pi OS, dan melakukan semua pengaturcaraan terus pada Pi menggunakan [versi Raspberry Pi OS VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), atau menjalankan Pi anda sebagai peranti tanpa kepala dan mengatur kod dari PC atau Mac anda menggunakan VS Code dengan [sambungan Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) yang membolehkan anda menyambung ke Pi anda dan mengedit, menyahpepijat dan menjalankan kod seolah-olah anda mengatur kod terus pada Pi.
+Jika anda menggunakan Raspberry Pi, anda boleh menjalankan Pi dengan versi desktop penuh Raspberry Pi OS dan melakukan semua pengekodan terus pada Pi menggunakan [versi Raspberry Pi OS bagi VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), atau jalankan Pi sebagai peranti tanpa kepala dan menulis kod daripada PC atau Mac anda menggunakan VS Code dengan [sambungan Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) yang membolehkan anda menyambung kepada Pi dan mengedit, menyahpepijat serta menjalankan kod seolah-olah anda menulis kod terus padanya.
 
-Jika anda menggunakan pilihan peranti maya, anda akan mengatur kod terus pada komputer anda. Sebagai ganti mengakses sensor dan aktuator, anda akan menggunakan alat untuk mensimulasikan perkakasan ini dengan menyediakan nilai sensor yang anda boleh tentukan, dan menunjukkan hasil aktuator pada skrin.
+Jika anda memilih pilihan peranti maya, anda akan menulis kod terus pada komputer anda. Daripada mengakses penderia dan penggerak, anda akan menggunakan alat untuk mensimulasikan perkakasan ini, menyediakan nilai penderia yang boleh anda tentukan dan memaparkan hasil penggerak pada skrin.
 
 ## Sediakan peranti anda
 
-Sebelum anda boleh memulakan pengaturcaraan peranti IoT anda, anda perlu melakukan sedikit persediaan. Ikuti arahan yang berkaitan di bawah bergantung pada peranti yang akan anda gunakan.
-💁 Jika anda belum mempunyai peranti, rujuk [panduan perkakasan](../../../hardware.md) untuk membantu menentukan peranti yang akan anda gunakan, dan perkakasan tambahan yang perlu anda beli. Anda tidak perlu membeli perkakasan, kerana semua projek boleh dijalankan pada perkakasan maya.
-Arahan ini termasuk pautan ke laman web pihak ketiga daripada pencipta perkakasan atau alat yang akan anda gunakan. Ini bertujuan untuk memastikan anda sentiasa menggunakan arahan terkini untuk pelbagai alat dan perkakasan.
+Sebelum mula memprogramkan peranti IoT anda, anda perlu melakukan sedikit persediaan. Ikuti arahan yang berkaitan di bawah, bergantung pada peranti yang akan anda gunakan.
 
-Ikuti panduan yang berkaitan untuk menyediakan peranti anda dan selesaikan projek 'Hello World'. Ini akan menjadi langkah pertama dalam mencipta lampu malam IoT sepanjang 4 pelajaran dalam bahagian pengenalan ini.
+> 💁 Jika anda belum mempunyai peranti, rujuk [panduan perkakasan](../../../hardware.md) untuk membantu anda menentukan peranti yang akan digunakan dan perkakasan tambahan yang perlu dibeli. Anda tidak perlu membeli perkakasan, kerana semua projek boleh dijalankan menggunakan perkakasan maya.
+
+Arahan ini menyertakan pautan ke laman web pihak ketiga daripada pencipta perkakasan atau alat yang akan anda gunakan. Ini bagi memastikan anda sentiasa menggunakan arahan terkini untuk pelbagai alat dan perkakasan.
+
+Ikuti panduan yang berkaitan untuk menyediakan peranti anda dan melengkapkan projek 'Hello World'. Ini merupakan langkah pertama untuk mencipta lampu malam IoT sepanjang 4 pelajaran dalam bahagian pengenalan ini.
 
 * [Arduino - Wio Terminal](wio-terminal.md)
 * [Komputer papan tunggal - Raspberry Pi](pi.md)
 * [Komputer papan tunggal - Peranti maya](virtual-device.md)
 
-✅ Anda akan menggunakan VS Code untuk kedua-dua Arduino dan komputer papan tunggal. Jika anda belum pernah menggunakannya sebelum ini, baca lebih lanjut di [laman VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+✅ Anda akan menggunakan VS Code untuk Arduino dan komputer papan tunggal. Jika anda belum pernah menggunakannya, baca maklumat lanjut di [laman VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Aplikasi IoT
 
-IoT meliputi pelbagai kegunaan, merangkumi beberapa kumpulan utama:
+IoT merangkumi pelbagai kes penggunaan yang luas dalam beberapa kumpulan utama:
 
-* IoT Pengguna
-* IoT Komersial
-* IoT Industri
-* IoT Infrastruktur
+* IoT pengguna
+* IoT komersial
+* IoT perindustrian
+* IoT infrastruktur
 
-✅ Lakukan sedikit penyelidikan: Untuk setiap kawasan yang diterangkan di bawah, cari satu contoh konkrit yang tidak diberikan dalam teks.
+✅ Buat sedikit kajian: Bagi setiap bidang yang diterangkan di bawah, cari satu contoh konkrit yang tidak diberikan dalam teks.
 
 ### IoT Pengguna
 
-IoT Pengguna merujuk kepada peranti IoT yang dibeli dan digunakan oleh pengguna di rumah. Beberapa peranti ini sangat berguna, seperti pembesar suara pintar, sistem pemanasan pintar dan pembersih vakum robotik. Yang lain pula dipersoalkan kegunaannya, seperti paip yang dikawal suara yang menyebabkan anda tidak dapat mematikannya kerana kawalan suara tidak dapat mendengar anda di atas bunyi air yang mengalir.
+IoT pengguna merujuk kepada peranti IoT yang dibeli dan digunakan oleh pengguna di rumah. Sesetengah peranti ini amat berguna, seperti pembesar suara pintar, sistem pemanasan pintar dan pembersih vakum robot. Kegunaan peranti lain pula boleh dipersoalkan, seperti pili yang dikawal suara, yang menyebabkan anda tidak dapat menutupnya kerana kawalan suara tidak dapat mendengar suara anda apabila air sedang mengalir.
 
-Peranti IoT Pengguna memberi kuasa kepada orang ramai untuk mencapai lebih banyak dalam persekitaran mereka, terutamanya 1 bilion orang yang mempunyai kecacatan. Pembersih vakum robotik boleh menyediakan lantai yang bersih kepada mereka yang mempunyai masalah mobiliti yang tidak dapat membersihkan sendiri, ketuhar yang dikawal suara membolehkan mereka yang mempunyai penglihatan atau kawalan motor yang terhad untuk memanaskan ketuhar mereka hanya dengan suara, monitor kesihatan membolehkan pesakit memantau keadaan kronik mereka sendiri dengan kemas kini yang lebih kerap dan lebih terperinci tentang keadaan mereka. Peranti ini menjadi sangat meluas sehingga kanak-kanak kecil juga menggunakannya sebagai sebahagian daripada kehidupan harian mereka, contohnya, pelajar yang menjalani pembelajaran maya semasa pandemik COVID menetapkan pemasa pada peranti rumah pintar untuk menjejaki kerja sekolah mereka atau penggera untuk mengingatkan mereka tentang mesyuarat kelas yang akan datang.
+Peranti IoT pengguna membolehkan orang ramai melakukan lebih banyak perkara dalam persekitaran mereka, terutamanya 1 bilion orang yang mempunyai ketidakupayaan. Pembersih vakum robot boleh membantu memastikan lantai bersih bagi mereka yang mempunyai masalah pergerakan dan tidak dapat menyedut hampagas sendiri; ketuhar kawalan suara membolehkan orang yang mempunyai penglihatan atau kawalan motor yang terhad memanaskan ketuhar hanya dengan suara mereka; pemantau kesihatan membolehkan pesakit memantau sendiri keadaan kronik mereka dengan kemas kini yang lebih kerap dan terperinci tentang keadaan mereka. Peranti ini semakin lazim sehingga kanak-kanak kecil pun menggunakannya dalam kehidupan harian. Contohnya, pelajar yang mengikuti persekolahan maya semasa pandemik COVID menetapkan pemasa pada peranti rumah pintar untuk menjejaki tugasan sekolah mereka atau menetapkan penggera untuk mengingatkan mereka tentang kelas yang akan datang.
 
-✅ Apakah peranti IoT Pengguna yang anda miliki di rumah atau pada diri anda?
+✅ Apakah peranti IoT pengguna yang anda miliki atau pakai, atau yang terdapat di rumah anda?
 
 ### IoT Komersial
 
-IoT Komersial meliputi penggunaan IoT di tempat kerja. Dalam persekitaran pejabat, mungkin terdapat sensor penghunian dan pengesan gerakan untuk menguruskan pencahayaan dan pemanasan supaya lampu dan pemanasan hanya dihidupkan apabila diperlukan, mengurangkan kos dan pelepasan karbon. Di kilang, peranti IoT boleh memantau bahaya keselamatan seperti pekerja yang tidak memakai topi keledar atau bunyi yang telah mencapai tahap berbahaya. Dalam peruncitan, peranti IoT boleh mengukur suhu penyimpanan sejuk, memberi amaran kepada pemilik kedai jika peti sejuk atau pembeku berada di luar julat suhu yang diperlukan, atau mereka boleh memantau item di rak untuk mengarahkan pekerja mengisi semula produk yang telah dijual. Industri pengangkutan semakin bergantung pada IoT untuk memantau lokasi kenderaan, menjejaki jarak perjalanan di jalan raya untuk caj pengguna jalan raya, menjejaki jam pemandu dan pematuhan rehat, atau memberitahu kakitangan apabila kenderaan menghampiri depot untuk persediaan memuat atau memunggah.
+IoT komersial merangkumi penggunaan IoT di tempat kerja. Dalam persekitaran pejabat, penderia kehadiran dan pengesan gerakan boleh digunakan untuk mengurus pencahayaan dan pemanasan, supaya lampu dan pemanas hanya dihidupkan apabila diperlukan, sekali gus mengurangkan kos dan pelepasan karbon. Di kilang, peranti IoT boleh memantau bahaya keselamatan seperti pekerja yang tidak memakai topi keselamatan atau tahap bunyi yang telah mencapai paras berbahaya. Dalam peruncitan, peranti IoT boleh mengukur suhu storan sejuk dan memaklumkan pemilik kedai jika peti sejuk atau peti beku berada di luar julat suhu yang diperlukan. Peranti tersebut juga boleh memantau barangan di rak untuk mengarahkan pekerja mengisi semula hasil jualan yang telah habis. Industri pengangkutan semakin bergantung pada IoT untuk memantau lokasi kenderaan, menjejaki jarak perjalanan di jalan raya bagi mengenakan caj kepada pengguna jalan raya, menjejaki waktu pemandu dan pematuhan waktu rehat, atau memberitahu kakitangan apabila kenderaan menghampiri depoh supaya mereka boleh bersedia untuk memuatkan atau memunggah barang.
 
-✅ Apakah peranti IoT Komersial yang anda miliki di sekolah atau tempat kerja anda?
+✅ Apakah peranti IoT komersial yang terdapat di sekolah atau tempat kerja anda?
 
 ### IoT Industri (IIoT)
 
-IoT Industri, atau IIoT, adalah penggunaan peranti IoT untuk mengawal dan menguruskan mesin pada skala besar. Ini meliputi pelbagai kegunaan, dari kilang hingga pertanian digital.
+IoT industri, atau IIoT, ialah penggunaan peranti IoT untuk mengawal dan mengurus jentera pada skala besar. Penggunaannya merangkumi pelbagai bidang, daripada kilang hingga pertanian digital.
 
-Kilang menggunakan peranti IoT dalam pelbagai cara. Mesin boleh dipantau dengan pelbagai sensor untuk menjejaki perkara seperti suhu, getaran dan kelajuan putaran. Data ini kemudian boleh dipantau untuk membolehkan mesin dihentikan jika ia berada di luar toleransi tertentu - contohnya, ia terlalu panas dan dimatikan. Data ini juga boleh dikumpulkan dan dianalisis dari masa ke masa untuk penyelenggaraan ramalan, di mana model AI akan melihat data sebelum kegagalan, dan menggunakannya untuk meramalkan kegagalan lain sebelum ia berlaku.
+Kilang menggunakan peranti IoT dalam pelbagai cara. Jentera boleh dipantau dengan berbilang penderia untuk menjejaki perkara seperti suhu, getaran dan kelajuan putaran. Data ini kemudiannya boleh dipantau supaya mesin boleh dihentikan jika beroperasi di luar had tertentu—contohnya, jika mesin menjadi terlalu panas, mesin itu akan dimatikan. Data ini juga boleh dikumpulkan dan dianalisis dari semasa ke semasa untuk melakukan penyelenggaraan ramalan. Dalam kaedah ini, model AI akan meneliti data sebelum kerosakan berlaku dan menggunakannya untuk meramalkan kerosakan lain sebelum berlaku.
 
-Pertanian digital adalah penting jika planet ini ingin memberi makan kepada populasi yang semakin meningkat, terutamanya untuk 2 bilion orang dalam 500 juta isi rumah yang bergantung kepada [pertanian sara diri](https://wikipedia.org/wiki/Subsistence_agriculture). Pertanian digital boleh berkisar daripada sensor bernilai beberapa dolar kepada sistem komersial yang besar. Seorang petani boleh bermula dengan memantau suhu dan menggunakan [hari darjah pertumbuhan](https://wikipedia.org/wiki/Growing_degree-day) untuk meramalkan bila tanaman akan siap dituai. Mereka boleh menyambungkan pemantauan kelembapan tanah kepada sistem penyiraman automatik untuk memberikan tanaman mereka sebanyak air yang diperlukan, tetapi tidak lebih untuk memastikan tanaman mereka tidak kering tanpa membazirkan air. Petani bahkan membawa ini lebih jauh dengan menggunakan dron, data satelit dan AI untuk memantau pertumbuhan tanaman, penyakit dan kualiti tanah di kawasan ladang yang luas.
+Pertanian digital penting jika planet ini ingin membekalkan makanan kepada populasi yang semakin meningkat, terutamanya bagi 2 bilion orang dalam 500 juta isi rumah yang bergantung pada [pertanian sara diri](https://wikipedia.org/wiki/Subsistence_agriculture). Pertanian digital boleh terdiri daripada beberapa penderia yang berharga beberapa dolar hingga sistem komersial berskala besar. Petani boleh bermula dengan memantau suhu dan menggunakan [darjah hari pertumbuhan](https://wikipedia.org/wiki/Growing_degree-day) untuk meramalkan masa tanaman sedia dituai. Mereka boleh menyambungkan pemantauan kelembapan tanah kepada sistem penyiraman automatik untuk membekalkan tanaman mereka dengan air secukupnya, tanpa berlebihan, bagi memastikan tanaman tidak kering dan air tidak dibazirkan. Petani juga melangkah lebih jauh dengan menggunakan dron, data satelit dan AI untuk memantau pertumbuhan tanaman, penyakit dan kualiti tanah di kawasan ladang yang sangat luas.
 
 ✅ Apakah peranti IoT lain yang boleh membantu petani?
 
 ### IoT Infrastruktur
 
-IoT Infrastruktur adalah pemantauan dan kawalan infrastruktur tempatan dan global yang digunakan oleh orang ramai setiap hari.
+IoT infrastruktur ialah pemantauan dan pengawalan infrastruktur setempat dan global yang digunakan oleh orang ramai setiap hari.
 
-[Bandar Pintar](https://wikipedia.org/wiki/Smart_city) adalah kawasan bandar yang menggunakan peranti IoT untuk mengumpul data tentang bandar dan menggunakannya untuk memperbaiki cara bandar itu berfungsi. Bandar-bandar ini biasanya dijalankan dengan kerjasama antara kerajaan tempatan, akademia dan perniagaan tempatan, menjejaki dan menguruskan perkara yang berbeza seperti pengangkutan, tempat letak kereta dan pencemaran. Sebagai contoh, di Copenhagen, Denmark, pencemaran udara adalah penting kepada penduduk tempatan, jadi ia diukur dan data digunakan untuk memberikan maklumat tentang laluan berbasikal dan berjoging yang paling bersih.
+[Bandar Pintar](https://wikipedia.org/wiki/Smart_city) ialah kawasan bandar yang menggunakan peranti IoT untuk mengumpulkan data tentang bandar dan menggunakannya bagi menambah baik cara bandar itu beroperasi. Bandar ini biasanya diurus melalui kerjasama antara kerajaan tempatan, ahli akademik dan perniagaan tempatan, dengan menjejaki dan mengurus pelbagai perkara daripada pengangkutan hingga tempat letak kereta dan pencemaran. Contohnya, pencemaran udara penting kepada penduduk setempat di Copenhagen, Denmark, maka pencemaran itu diukur dan datanya digunakan untuk memberikan maklumat tentang laluan berbasikal dan berjoging yang paling bersih.
 
-[Grid kuasa pintar](https://wikipedia.org/wiki/Smart_grid) membolehkan analitik yang lebih baik tentang permintaan kuasa dengan mengumpul data penggunaan di peringkat rumah individu. Data ini boleh membimbing keputusan di peringkat negara termasuk di mana untuk membina stesen janakuasa baru, dan di peringkat peribadi dengan memberikan pengguna pandangan tentang berapa banyak kuasa yang mereka gunakan, bila mereka menggunakannya, dan juga cadangan tentang cara mengurangkan kos, seperti mengecas kereta elektrik pada waktu malam.
+[Grid kuasa pintar](https://wikipedia.org/wiki/Smart_grid) membolehkan analisis permintaan kuasa yang lebih baik dengan mengumpulkan data penggunaan pada peringkat rumah individu. Data ini boleh membantu membuat keputusan di peringkat negara, termasuk menentukan lokasi untuk membina stesen janakuasa baharu, serta di peringkat individu dengan memberikan maklumat kepada pengguna tentang jumlah kuasa yang digunakan, masa penggunaannya, malah cadangan untuk mengurangkan kos, seperti mengecas kereta elektrik pada waktu malam.
 
-✅ Jika anda boleh menambah peranti IoT untuk mengukur apa-apa di tempat anda tinggal, apakah yang akan anda ukur?
+✅ Jika anda boleh menambahkan peranti IoT untuk mengukur apa-apa sahaja di tempat tinggal anda, apakah yang akan anda ukur?
 
 ## Contoh peranti IoT yang mungkin ada di sekitar anda
 
-Anda akan terkejut dengan betapa banyak peranti IoT yang anda miliki di sekitar anda. Saya menulis ini dari rumah dan saya mempunyai peranti berikut yang disambungkan ke Internet dengan ciri pintar seperti kawalan aplikasi, kawalan suara, atau keupayaan untuk menghantar data kepada saya melalui telefon:
+Anda pasti terkejut melihat betapa banyaknya peranti IoT di sekitar anda. Saya sedang menulis dari rumah dan saya mempunyai peranti berikut yang disambungkan ke Internet dengan ciri pintar seperti kawalan aplikasi, kawalan suara atau keupayaan menghantar data kepada saya melalui telefon:
 
-* Pelbagai pembesar suara pintar
+* Beberapa pembesar suara pintar
 * Peti sejuk, mesin basuh pinggan mangkuk, ketuhar dan ketuhar gelombang mikro
 * Pemantau elektrik untuk panel solar
 * Palam pintar
 * Loceng pintu video dan kamera keselamatan
-* Termostat pintar dengan pelbagai sensor bilik pintar
+* Termostat pintar dengan beberapa penderia bilik pintar
 * Pembuka pintu garaj
-* Sistem hiburan rumah dan TV yang dikawal suara
+* Sistem hiburan rumah dan TV kawalan suara
 * Lampu
 * Penjejak kecergasan dan kesihatan
 
-Semua jenis peranti ini mempunyai sensor dan/atau aktuator dan bercakap dengan Internet. Saya boleh mengetahui dari telefon saya jika pintu garaj saya terbuka, dan meminta pembesar suara pintar saya untuk menutupnya untuk saya. Saya juga boleh menetapkannya pada pemasa supaya jika ia masih terbuka pada waktu malam, ia akan ditutup secara automatik. Apabila loceng pintu saya berbunyi, saya boleh melihat dari telefon saya siapa yang berada di sana di mana sahaja saya berada di dunia, dan bercakap dengan mereka melalui pembesar suara dan mikrofon yang dibina dalam loceng pintu. Saya boleh memantau glukosa darah, kadar jantung dan corak tidur saya, mencari corak dalam data untuk meningkatkan kesihatan saya. Saya boleh mengawal lampu saya melalui awan, dan duduk dalam gelap apabila sambungan Internet saya terputus.
+Semua jenis peranti ini mempunyai penderia dan/atau penggerak serta berkomunikasi dengan Internet. Saya boleh mengetahui melalui telefon jika pintu garaj saya terbuka, dan meminta pembesar suara pintar saya menutupnya. Saya juga boleh menetapkan pemasa supaya jika pintu itu masih terbuka pada waktu malam, pintu itu akan tertutup secara automatik. Apabila loceng pintu saya berbunyi, saya boleh melihat melalui telefon siapa yang berada di situ, tidak kira di mana saya berada di dunia, dan bercakap dengan mereka melalui pembesar suara dan mikrofon yang terbina dalam loceng pintu itu. Saya boleh memantau glukosa darah, kadar denyutan jantung dan corak tidur saya, serta mencari corak dalam data untuk meningkatkan kesihatan saya. Saya boleh mengawal lampu melalui awan dan duduk dalam gelap apabila sambungan Internet saya terputus.
 
 ---
 
 ## 🚀 Cabaran
 
-Senaraikan sebanyak mungkin peranti IoT yang anda boleh yang terdapat di rumah, sekolah atau tempat kerja anda - mungkin lebih banyak daripada yang anda fikirkan!
+Senaraikan sebanyak mungkin peranti IoT yang terdapat di rumah, sekolah atau tempat kerja anda—mungkin jumlahnya lebih banyak daripada yang anda sangka!
 
 ## Kuiz selepas kuliah
 
 [Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Baca tentang manfaat dan kegagalan projek IoT pengguna. Semak laman berita untuk artikel tentang apabila ia gagal, seperti isu privasi, masalah perkakasan atau masalah yang disebabkan oleh kekurangan sambungan.
+Baca tentang manfaat dan kegagalan projek IoT pengguna. Semak laman berita untuk mencari artikel tentang kejadian yang tidak diingini, seperti isu privasi, masalah perkakasan atau masalah yang disebabkan oleh kekurangan sambungan.
 
 Beberapa contoh:
 
-* Lihat akaun Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(amaran bahasa kasar)* untuk beberapa contoh kegagalan dengan IoT pengguna.
-* [c|net - Jam Tangan Apple saya menyelamatkan nyawa saya: 5 orang berkongsi kisah mereka](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - Juruteknik ADT mengaku bersalah mengintip suapan kamera pelanggan selama bertahun-tahun](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(amaran pencetus - voyeurisme tanpa persetujuan)*
+* Lihat akaun Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(amaran kata-kata kesat)* untuk melihat beberapa contoh kegagalan IoT pengguna yang menarik.
+* [c|net - Apple Watch saya menyelamatkan nyawa saya: 5 orang berkongsi kisah mereka](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net - Juruteknik ADT mengaku bersalah kerana mengintip rakaman kamera pelanggan selama bertahun-tahun](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(amaran pencetus - pengintipan tanpa persetujuan)*
 
 ## Tugasan
 
-[Selidik projek IoT](assignment.md)
+[Kaji satu projek IoT](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

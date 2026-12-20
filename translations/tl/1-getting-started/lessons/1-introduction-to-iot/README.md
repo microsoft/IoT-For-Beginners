@@ -1,233 +1,237 @@
 # Panimula sa IoT
 
-![Isang sketchnote overview ng araling ito](../../../../../translated_images/tl/lesson-1.2606670fa61ee904.webp)
+![Isang sketchnote na buod ng araling ito](../../../../../translated_images/tl/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang imahe para sa mas malaking bersyon.
+> Sketchnote ni [Nitya Narasimhan](https://github.com/nitya). I-click ang larawan para sa mas malaking bersyon.
 
-Ang araling ito ay itinuro bilang bahagi ng [Hello IoT series](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Ang aralin ay itinuro sa 2 video - isang 1 oras na leksyon, at isang 1 oras na office hour na mas malalim na tinalakay ang mga bahagi ng aralin at sinagot ang mga tanong.
+Itinuro ang araling ito bilang bahagi ng [serye ng Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) mula sa [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Itinuro ang aralin sa 2 video — isang 1-oras na aralin at isang 1-oras na konsultasyon para talakayin nang mas malalim ang ilang bahagi ng aralin at sagutin ang mga tanong.
 
 [![Aralin 1: Panimula sa IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Aralin 1: Panimula sa IoT - Office hours](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Aralin 1: Panimula sa IoT - Oras ng konsultasyon](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
-> 🎥 I-click ang mga imahe sa itaas upang mapanood ang mga video
+> 🎥 I-click ang mga larawan sa itaas para panoorin ang mga video
 
-## Pre-lecture quiz
+## Pagsusulit bago ang aralin
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Pagsusulit bago ang aralin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Panimula
 
-Tatalakayin ng araling ito ang ilang mga pangunahing paksa tungkol sa Internet of Things, at tutulungan kang magsimula sa pag-set up ng iyong hardware.
+Sinasaklaw ng araling ito ang ilan sa mga panimulang paksa tungkol sa Internet of Things at gagabayan ka nito sa pagse-set up ng hardware mo.
 
-Sa araling ito, tatalakayin natin ang:
+Tatalakayin natin sa araling ito ang:
 
-* [Ano ang 'Internet of Things'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Mga IoT device](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Pag-set up ng iyong device](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Mga aplikasyon ng IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Mga halimbawa ng IoT device na maaaring nasa paligid mo](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Ano ang 'Internet of Things'?](#what-is-the-internet-of-things)
+* [Mga IoT device](#iot-devices)
+* [I-set up ang device mo](#set-up-your-device)
+* [Mga aplikasyon ng IoT](#applications-of-iot)
+* [Mga halimbawa ng IoT device na maaaring nasa paligid mo](#examples-of-iot-devices-you-may-have-around-you)
 
 ## Ano ang 'Internet of Things'?
 
-Ang terminong 'Internet of Things' ay unang ginamit ni [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) noong 1999, upang tukuyin ang pagkonekta ng Internet sa pisikal na mundo gamit ang mga sensor. Mula noon, ang terminong ito ay ginamit upang ilarawan ang anumang device na nakikipag-ugnayan sa pisikal na mundo sa paligid nito, alinman sa pamamagitan ng pagkolekta ng data mula sa mga sensor, o pagbibigay ng mga interaksyon sa totoong mundo gamit ang mga actuator (mga device na gumagawa ng isang bagay tulad ng pag-on ng switch o pagpapailaw ng LED), na karaniwang konektado sa iba pang mga device o sa Internet.
+Ang terminong 'Internet of Things' ay nilikha ni [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) noong 1999, para tukuyin ang pagkonekta ng Internet sa pisikal na mundo gamit ang mga sensor. Simula noon, ginamit na ang termino para ilarawan ang anumang device na nakikipag-ugnayan sa pisikal na mundong nakapaligid dito, sa pamamagitan man ng pangangalap ng datos gamit ang mga sensor o pagbibigay ng mga interaksiyon sa totoong mundo gamit ang mga actuator (mga device na gumagawa ng mga bagay gaya ng pag-on ng switch o pagpapailaw ng LED), na karaniwang nakakonekta sa iba pang device o sa Internet.
 
-> **Sensors** ay nangongolekta ng impormasyon mula sa mundo, tulad ng pagsukat ng bilis, temperatura, o lokasyon.
+> **Mga sensor** nangangalap ng impormasyon mula sa mundo, gaya ng pagsukat sa bilis, temperatura o lokasyon.
 >
-> **Actuators** ay nagko-convert ng mga signal ng kuryente sa mga interaksyon sa totoong mundo tulad ng pag-trigger ng switch, pag-on ng ilaw, paggawa ng tunog, o pagpapadala ng mga signal ng kontrol sa iba pang hardware, halimbawa, upang i-on ang isang power socket.
+> **Mga actuator** nagko-convert ng mga de-koryenteng signal tungo sa mga interaksiyon sa totoong mundo, gaya ng pag-trigger ng switch, pag-on ng mga ilaw, paggawa ng mga tunog o pagpapadala ng mga control signal sa iba pang hardware, halimbawa, para buksan ang saksakan ng kuryente.
 
-Ang IoT bilang isang teknolohiyang larangan ay higit pa sa mga device - kasama rin dito ang mga cloud-based na serbisyo na maaaring magproseso ng data mula sa sensor, o magpadala ng mga kahilingan sa mga actuator na konektado sa mga IoT device. Kasama rin dito ang mga device na walang o hindi nangangailangan ng koneksyon sa Internet, na madalas tawaging edge devices. Ang mga ito ay mga device na maaaring magproseso at tumugon sa data mula sa sensor mismo, karaniwang gamit ang mga AI model na sinanay sa cloud.
+Higit pa sa mga device ang IoT bilang larangan ng teknolohiya — kabilang dito ang mga serbisyong nakabatay sa cloud na maaaring magproseso ng datos ng sensor o magpadala ng mga kahilingan sa mga actuator na nakakonekta sa mga IoT device. Kabilang din dito ang mga device na walang koneksiyon sa Internet o hindi nangangailangan nito, na kadalasang tinatawag na mga edge device. Mga device ang mga ito na kayang magproseso at tumugon sa datos ng sensor nang mag-isa, karaniwan sa pamamagitan ng mga AI model na sinanay sa cloud.
 
-Ang IoT ay isang mabilis na lumalagong teknolohiyang larangan. Tinatayang sa pagtatapos ng 2020, 30 bilyong IoT device ang na-deploy at konektado sa Internet. Sa hinaharap, tinatayang sa 2025, ang mga IoT device ay mangongolekta ng halos 80 zettabytes ng data o 80 trilyong gigabytes. Napakaraming data niyan!
+Mabilis lumalago ang larangan ng teknolohiya ng IoT. Tinatayang sa pagtatapos ng 2020, 30 bilyong IoT device ang nailagay at nakakonekta sa Internet. Sa hinaharap, tinatayang pagsapit ng 2025, halos 80 zettabytes ng datos, o 80 trilyong gigabyte, ang makakalap ng mga IoT device. Napakaraming datos niyan!
 
-![Isang graph na nagpapakita ng aktibong IoT device sa paglipas ng panahon, na may pataas na trend mula sa mas mababa sa 5 bilyon noong 2015 hanggang higit sa 30 bilyon noong 2025](../../../../../images/connected-iot-devices.svg)
+![Isang grap na nagpapakita ng dami ng aktibong IoT device sa paglipas ng panahon, na tumataas mula sa mas mababa sa 5 bilyon noong 2015 tungo sa mahigit 30 bilyon noong 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Mag-research ng kaunti: Gaano karami sa data na nalilikha ng mga IoT device ang talagang nagagamit, at gaano karami ang nasasayang? Bakit maraming data ang hindi napapansin?
+✅ Magsaliksik nang kaunti: Gaano karami sa datos na nalilikha ng mga IoT device ang talagang ginagamit, at gaano karami ang nasasayang? Bakit napakaraming datos ang hindi pinapansin?
 
-Ang data na ito ang susi sa tagumpay ng IoT. Upang maging matagumpay na IoT developer, kailangan mong maunawaan ang data na kailangan mong kolektahin, kung paano ito kokolektahin, kung paano gagawa ng mga desisyon batay dito, at kung paano gagamitin ang mga desisyong iyon upang makipag-ugnayan sa pisikal na mundo kung kinakailangan.
+Ang datos na ito ang susi sa tagumpay ng IoT. Para maging matagumpay na IoT developer, kailangan mong maunawaan kung anong datos ang kailangan mong tipunin, kung paano ito titipunin, kung paano gagawa ng mga desisyon batay rito, at kung paano gagamitin ang mga desisyong iyon para makipag-ugnayan sa pisikal na mundo kung kinakailangan.
 
 ## Mga IoT device
 
-Ang **T** sa IoT ay nangangahulugang **Things** - mga device na nakikipag-ugnayan sa pisikal na mundo sa paligid nila alinman sa pamamagitan ng pagkolekta ng data mula sa mga sensor o pagbibigay ng mga interaksyon sa totoong mundo gamit ang mga actuator.
+Ang **T** sa IoT ay nangangahulugang **Mga bagay** — mga device na nakikipag-ugnayan sa pisikal na mundong nakapaligid sa mga ito sa pamamagitan man ng pangangalap ng datos gamit ang mga sensor o pagbibigay ng mga interaksiyon sa totoong mundo gamit ang mga actuator.
 
-Ang mga device para sa produksyon o komersyal na paggamit, tulad ng mga consumer fitness tracker, o mga industrial machine controller, ay karaniwang custom-made. Gumagamit ang mga ito ng mga custom circuit board, at minsan pati mga custom processor, na idinisenyo upang matugunan ang mga pangangailangan ng isang partikular na gawain, maging ito man ay sapat na maliit upang magkasya sa pulso, o matibay upang gumana sa mataas na temperatura, mataas na stress, o mataas na vibration na kapaligiran ng pabrika.
+Karaniwang pasadyang ginagawa ang mga device para sa produksyon o komersiyal na paggamit, gaya ng mga fitness tracker para sa mamimili o mga pang-industriyang controller ng makina. Gumagamit ang mga ito ng mga pasadyang circuit board, at marahil ay mga pasadyang processor pa, na idinisenyo para matugunan ang mga pangangailangan ng isang partikular na gawain, maging iyon man ay kasya sa pulso o matibay para gumana sa pabrikang may mataas na temperatura, matinding stress o malakas na panginginig.
 
-Bilang isang developer na nag-aaral tungkol sa IoT o gumagawa ng prototype ng device, kakailanganin mong magsimula sa isang developer kit. Ang mga ito ay mga general-purpose IoT device na idinisenyo para sa mga developer, madalas na may mga tampok na hindi mo makikita sa isang production device, tulad ng isang set ng external pins upang ikonekta ang mga sensor o actuator, hardware para sa debugging, o karagdagang mga resources na magpapataas ng gastos kung gagawa ng malaking manufacturing run.
+Bilang developer na nag-aaral tungkol sa IoT o gumagawa ng prototype ng device, kakailanganin mong magsimula sa isang developer kit. Mga pangkalahatang gamit na IoT device ang mga ito na idinisenyo para gamitin ng mga developer. Madalas na may mga feature ang mga ito na wala sa panghuling produkto, gaya ng mga panlabas na pin para ikonekta ang mga sensor o actuator, hardware para suportahan ang pag-debug o mga karagdagang resource na magpapataas nang di-kinakailangan sa gastos kapag maramihan ang paggawa.
 
-Ang mga developer kit na ito ay karaniwang nahahati sa dalawang kategorya - microcontrollers at single-board computers. Ipapakilala ang mga ito dito, at tatalakayin nang mas detalyado sa susunod na aralin.
+Karaniwang nabibilang sa dalawang kategorya ang mga developer kit na ito — mga microcontroller at single-board computer. Ipakikilala ang mga ito rito at tatalakayin natin nang mas detalyado sa susunod na aralin.
 
-> 💁 Ang iyong telepono ay maaari ring ituring na isang general-purpose IoT device, na may mga sensor at actuator na built-in, na ginagamit ng iba't ibang app sa iba't ibang paraan kasama ang iba't ibang cloud services. Maaari ka ring makahanap ng ilang IoT tutorial na gumagamit ng phone app bilang isang IoT device.
+> 💁 Maituturing ding pangkalahatang gamit na IoT device ang telepono mo, na may mga built-in na sensor at actuator. Iba't ibang app ang gumagamit sa mga sensor at actuator sa sari-saring paraan at kumokonekta sa iba't ibang serbisyo sa cloud. Makakakita ka pa nga ng ilang tutorial sa IoT na gumagamit ng app sa telepono bilang IoT device.
 
-### Microcontrollers
+### Mga microcontroller
 
-Ang microcontroller (tinatawag ding MCU, maikli para sa microcontroller unit) ay isang maliit na computer na binubuo ng:
+Ang microcontroller (na tinatawag ding MCU, maikli para sa microcontroller unit) ay isang maliit na computer na binubuo ng:
 
-🧠 Isa o higit pang central processing units (CPUs) - ang 'utak' ng microcontroller na nagpapatakbo ng iyong programa
+🧠 Isa o higit pang central processing unit (mga CPU) — ang 'utak' ng microcontroller na nagpapatakbo sa program mo
 
-💾 Memorya (RAM at program memory) - kung saan nakaimbak ang iyong programa, data, at mga variable
+💾 Memorya (RAM at memorya ng program) — kung saan nakaimbak ang program, datos at mga variable mo
 
-🔌 Programmable input/output (I/O) connections - upang makipag-usap sa mga external peripherals (mga nakakonektang device) tulad ng mga sensor at actuator
+Programmable na input/output (I/O) mga koneksiyon — para makipag-ugnayan sa mga panlabas na peripheral (mga nakakonektang device) gaya ng mga sensor at actuator
 
-Ang mga microcontroller ay karaniwang mababa ang halaga, na may average na presyo para sa mga ginagamit sa custom hardware na bumababa sa humigit-kumulang US$0.50, at ang ilan ay kasing mura ng US$0.03. Ang mga developer kit ay maaaring magsimula sa halagang US$4, na tumataas habang nadaragdagan ang mga tampok. Ang [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), isang microcontroller developer kit mula sa [Seeed studios](https://www.seeedstudio.com) na may mga sensor, actuator, WiFi, at screen ay nagkakahalaga ng humigit-kumulang US$30.
+Karaniwang murang computing device ang mga microcontroller. Bumaba na sa humigit-kumulang US$0.50 ang karaniwang presyo ng mga ginagamit sa pasadyang hardware, at may ilang device na nagkakahalaga lang ng US$0.03. Nagsisimula sa US$4 ang presyo ng mga developer kit, at tumataas ito kapag nagdagdag ka ng mga feature. Ang [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), isang developer kit ng microcontroller mula sa [Seeed studios](https://www.seeedstudio.com) na may mga sensor, actuator, WiFi at screen ay nagkakahalaga ng humigit-kumulang US$30.
 
 ![Isang Wio Terminal](../../../../../translated_images/tl/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Kapag naghahanap sa Internet ng mga microcontroller, mag-ingat sa paghahanap gamit ang terminong **MCU** dahil maaaring magbalik ito ng maraming resulta tungkol sa Marvel Cinematic Universe, hindi microcontrollers.
+> 💁 Kapag naghahanap ka sa Internet ng mga microcontroller, mag-ingat sa paghahanap gamit ang terminong **MCU** dahil maraming resulta ang tungkol sa Marvel Cinematic Universe, hindi sa mga microcontroller.
 
-Ang mga microcontroller ay idinisenyo upang ma-program para sa limitadong bilang ng mga tiyak na gawain, sa halip na maging general-purpose computers tulad ng mga PC o Mac. Maliban sa napaka-espesipikong mga sitwasyon, hindi mo maaaring ikonekta ang isang monitor, keyboard, at mouse upang gamitin ang mga ito para sa mga general-purpose na gawain.
+Dinisenyo ang mga microcontroller para i-program upang magsagawa ng limitadong bilang ng mga partikular na gawain, sa halip na maging mga computer na pangkalahatang gamit gaya ng mga PC o Mac. Maliban sa mga partikular na sitwasyon, hindi ka makakapagkonekta ng monitor, keyboard at mouse at makakagamit ng mga ito para sa mga pangkalahatang gawain.
 
-Ang mga microcontroller developer kit ay karaniwang may kasamang karagdagang mga sensor at actuator na naka-built-in. Karamihan sa mga board ay may isa o higit pang mga LED na maaari mong i-program, kasama ang iba pang mga device tulad ng mga standard plug para sa pagdaragdag ng higit pang mga sensor o actuator gamit ang iba't ibang ecosystem ng mga manufacturer o mga built-in sensor (karaniwang ang pinakapopular tulad ng mga temperature sensor). Ang ilang mga microcontroller ay may built-in na wireless connectivity tulad ng Bluetooth o WiFi o may karagdagang microcontroller sa board upang magdagdag ng connectivity na ito.
+Karaniwang may kasama nang mga karagdagang sensor at actuator ang mga developer kit ng microcontroller. Karamihan sa mga board ay may isa o higit pang LED na maaari mong i-program, pati na rin ang iba pang device gaya ng mga karaniwang plug para magdagdag ng mga sensor o actuator gamit ang mga ecosystem ng iba't ibang manufacturer o mga built-in na sensor (karaniwang ang mga pinakasikat, gaya ng mga sensor ng temperatura). May built-in na wireless connectivity gaya ng Bluetooth o WiFi ang ilang microcontroller, o may mga karagdagang microcontroller sa board para maidagdag ang ganitong koneksiyon.
 
-> 💁 Ang mga microcontroller ay karaniwang na-program gamit ang C/C++.
+> 💁 Karaniwang naka-program ang mga microcontroller sa C/C++.
 
-### Single-board computers
+### Mga single-board computer
 
-Ang single-board computer ay isang maliit na computing device na may lahat ng elemento ng isang kumpletong computer na nakapaloob sa isang maliit na board. Ang mga ito ay mga device na may mga specification na malapit sa isang desktop o laptop PC o Mac, nagpapatakbo ng isang buong operating system, ngunit maliit, mas mababa ang konsumo sa kuryente, at mas mura.
+Ang single-board computer ay isang maliit na computing device na naglalaman sa iisang maliit na board ng lahat ng bahagi ng isang kumpletong computer. Halos katulad ng mga desktop o laptop PC o Mac ang mga espesipikasyon ng mga device na ito. Nagpapatakbo ang mga ito ng buong operating system, pero maliit ang mga ito, mas kaunti ang ginagamit na kuryente at mas mura nang malaki.
 
 ![Isang Raspberry Pi 4](../../../../../translated_images/tl/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Ang Raspberry Pi ay isa sa mga pinakasikat na single-board computers.
+Isa ang Raspberry Pi sa mga pinakasikat na single-board computer.
 
-Tulad ng microcontroller, ang single-board computers ay may CPU, memorya, at input/output pins, ngunit mayroon silang karagdagang mga tampok tulad ng graphics chip upang payagan kang ikonekta ang mga monitor, audio outputs, at USB ports upang ikonekta ang mga keyboard, mouse, at iba pang standard USB devices tulad ng webcams o external storage. Ang mga programa ay nakaimbak sa SD cards o hard drives kasama ang operating system, sa halip na isang memory chip na built-in sa board.
+Tulad ng microcontroller, may CPU, memorya at mga pin para sa input/output ang mga single-board computer, pero may mga karagdagang feature din ang mga ito gaya ng graphics chip para makakonekta ka ng mga monitor, audio output at USB port para magkonekta ng mga keyboard, mouse at iba pang karaniwang USB device gaya ng webcam o panlabas na storage. Nakaimbak ang mga program sa mga SD card o hard drive kasama ng operating system, sa halip na nasa memory chip na nakapaloob sa board.
 
-> 🎓 Maaari mong isipin ang single-board computer bilang isang mas maliit, mas murang bersyon ng PC o Mac na binabasa mo ngayon, na may karagdagang GPIO (general-purpose input/output) pins upang makipag-ugnayan sa mga sensor at actuator.
+> 🎓 Maituturing mo ang single-board computer bilang mas maliit at mas murang bersyon ng PC o Mac na ginagamit mo para basahin ito, na may dagdag na GPIO (general-purpose input/output) pin para makipag-ugnayan sa mga sensor at actuator.
 
-Ang single-board computers ay mga fully-featured computers, kaya maaaring i-program sa anumang wika. Ang mga IoT device ay karaniwang na-program gamit ang Python.
+Mga computer na kumpleto ang mga feature ng single-board computer, kaya maaari silang i-program sa anumang wika. Karaniwang Python ang ginagamit sa pag-program ng mga IoT device.
 
-### Mga pagpipilian sa hardware para sa natitirang mga aralin
+### Mga pagpipilian sa hardware para sa mga natitirang aralin
 
-Ang lahat ng mga susunod na aralin ay may kasamang mga assignment gamit ang isang IoT device upang makipag-ugnayan sa pisikal na mundo at makipag-usap sa cloud. Ang bawat aralin ay sumusuporta sa 3 pagpipilian ng device - Arduino (gamit ang Seeed Studios Wio Terminal), o isang single-board computer, alinman sa isang pisikal na device (isang Raspberry Pi 4) o isang virtual single-board computer na tumatakbo sa iyong PC o Mac.
+May mga takdang-aralin sa lahat ng susunod na aralin na gumagamit ng IoT device para makipag-ugnayan sa pisikal na mundo at sa cloud. Sinusuportahan ng bawat aralin ang 3 pagpipilian ng device — Arduino (gamit ang Seeed Studios Wio Terminal), o isang single-board computer, maaaring pisikal na device (isang Raspberry Pi 4) o isang virtual na single-board computer na tumatakbo sa PC o Mac mo.
 
-Maaari mong basahin ang tungkol sa hardware na kinakailangan upang makumpleto ang lahat ng mga assignment sa [hardware guide](../../../hardware.md).
+Mababasa mo ang tungkol sa hardware na kailangan para makumpleto ang lahat ng takdang-aralin sa [gabay sa hardware](../../../hardware.md).
 
-> 💁 Hindi mo kailangang bumili ng anumang IoT hardware upang makumpleto ang mga assignment, maaari mong gawin ang lahat gamit ang isang virtual single-board computer.
+> 💁 Hindi mo kailangang bumili ng anumang IoT hardware para makumpleto ang mga takdang-aralin; magagawa mo ang lahat gamit ang virtual na single-board computer.
 
-Ang pagpili ng hardware ay nakasalalay sa iyo - depende ito sa kung ano ang mayroon ka sa bahay o sa iyong paaralan, at kung anong programming language ang alam mo o plano mong matutunan. Parehong hardware variants ay gagamit ng parehong sensor ecosystem, kaya kung magsisimula ka sa isang landas, maaari kang lumipat sa isa pa nang hindi kailangang palitan ang karamihan ng kit. Ang virtual single-board computer ay magiging katumbas ng pag-aaral sa isang Raspberry Pi, na may karamihan ng code na maaaring ilipat sa Pi kung sa kalaunan ay makakakuha ka ng device at mga sensor.
+Ikaw ang bahalang pumili kung aling hardware ang gagamitin mo — nakadepende ito sa kung ano ang mayroon ka sa bahay o sa paaralan mo, at sa kung anong programming language ang alam mo o balak mong pag-aralan. Gagamit ng iisang sensor ecosystem ang dalawang uri ng hardware, kaya kung magsisimula ka sa isa, maaari kang lumipat sa isa pa nang hindi kailangang palitan ang karamihan sa kit. Katumbas ng pag-aaral gamit ang Raspberry Pi ang paggamit ng virtual na single-board computer, at maililipat ang karamihan sa code sa Pi kung magkakaroon ka kalaunan ng device at mga sensor.
 
 ### Arduino developer kit
 
-Kung interesado kang matutunan ang microcontroller development, maaari mong kumpletuhin ang mga assignment gamit ang isang Arduino device. Kakailanganin mo ng pangunahing kaalaman sa C/C++ programming, dahil ang mga aralin ay magtuturo lamang ng code na may kaugnayan sa Arduino framework, mga sensor at actuator na ginagamit, at mga library na nakikipag-ugnayan sa cloud.
+Kung interesado kang matuto tungkol sa pagbuo ng mga microcontroller, maaari mong kumpletuhin ang mga takdang-aralin gamit ang Arduino device. Kailangan mo ng batayang kaalaman sa C/C++ programming, dahil code lang na may kaugnayan sa Arduino framework, sa mga sensor at actuator na gagamitin, at sa mga library na nakikipag-ugnayan sa cloud ang ituturo sa mga aralin.
 
-Ang mga assignment ay gagamit ng [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) na may [PlatformIO extension para sa microcontroller development](https://platformio.org). Maaari mo ring gamitin ang Arduino IDE kung sanay ka na sa tool na ito, dahil hindi ibibigay ang mga instruksyon.
+Gagamitin sa mga takdang-aralin ang [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) kasama ang [PlatformIO extension para sa pagbuo ng microcontroller](https://platformio.org). Maaari mo ring gamitin ang Arduino IDE kung sanay ka na sa tool na ito, dahil walang ibibigay na mga tagubilin para rito.
 
-### Single-board computer developer kit
+### Developer kit para sa single-board computer
 
-Kung interesado kang matutunan ang IoT development gamit ang single-board computers, maaari mong kumpletuhin ang mga assignment gamit ang isang Raspberry Pi, o isang virtual device na tumatakbo sa iyong PC o Mac.
+Kung interesado kang matuto tungkol sa pagbuo ng IoT gamit ang mga single-board computer, maaari mong kumpletuhin ang mga takdang-aralin gamit ang Raspberry Pi o virtual na device na tumatakbo sa PC o Mac mo.
 
-Kakailanganin mo ng pangunahing kaalaman sa Python programming, dahil ang mga aralin ay magtuturo lamang ng code na may kaugnayan sa mga sensor at actuator na ginagamit, at mga library na nakikipag-ugnayan sa cloud.
+Kailangan mo ng batayang kaalaman sa Python programming, dahil code lang na may kaugnayan sa mga sensor at actuator na gagamitin, at sa mga library na nakikipag-ugnayan sa cloud ang ituturo sa mga aralin.
 
-> 💁 Kung nais mong matutong mag-code sa Python, tingnan ang sumusunod na dalawang video series:
+> 💁 Kung gusto mong matutong mag-code sa Python, panoorin ang sumusunod na dalawang serye ng video:
 >
 > * [Python para sa mga baguhan](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
 > * [Higit pang Python para sa mga baguhan](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Ang mga assignment ay gagamit ng [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+Gagamitin sa mga takdang-aralin ang [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Kung gumagamit ka ng Raspberry Pi, maaari mong patakbuhin ang iyong Pi gamit ang buong desktop na bersyon ng Raspberry Pi OS, at gawin ang lahat ng coding nang direkta sa Pi gamit ang [bersyon ng Raspberry Pi OS ng VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), o patakbuhin ang iyong Pi bilang isang headless device at mag-code mula sa iyong PC o Mac gamit ang VS Code na may [Remote SSH extension](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) na nagpapahintulot sa iyo na kumonekta sa iyong Pi at mag-edit, mag-debug, at magpatakbo ng code na parang nagko-code ka nang direkta dito.
+Kung Raspberry Pi ang ginagamit mo, maaari mong patakbuhin ang Pi gamit ang buong desktop na bersyon ng Raspberry Pi OS at gawin ang lahat ng pag-code nang direkta sa Pi gamit ang [bersyon ng VS Code para sa Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), o patakbuhin ang Pi bilang headless device at mag-code mula sa PC o Mac mo gamit ang VS Code at ang [Remote SSH extension](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) na nagbibigay-daan sa iyong kumonekta sa Pi at mag-edit, mag-debug at magpatakbo ng code na para bang direkta kang nagko-code rito.
 
-Kung gagamitin mo ang virtual device option, magko-code ka nang direkta sa iyong computer. Sa halip na ma-access ang mga sensor at actuator, gagamit ka ng tool upang i-simulate ang hardware na ito na nagbibigay ng mga sensor value na maaari mong tukuyin, at ipinapakita ang mga resulta ng mga actuator sa screen.
+Kung virtual na device ang pipiliin mo, direkta kang magko-code sa computer mo. Sa halip na gumamit ng mga sensor at actuator, gagamit ka ng tool para gayahin ang hardware na ito, magbigay ng mga value ng sensor na maaari mong tukuyin at ipakita sa screen ang mga resulta ng mga actuator.
 
-## Pag-set up ng iyong device
+## I-set up ang device mo
 
-Bago ka makapagsimula sa pag-program ng iyong IoT device, kakailanganin mong gawin ang kaunting setup. Sundin ang mga kaukulang instruksyon sa ibaba depende sa kung aling device ang gagamitin mo.
-💁 Kung wala ka pang device, tingnan ang [hardware guide](../../../hardware.md) para makatulong sa pagpili kung anong device ang gagamitin mo, at kung anong karagdagang hardware ang kailangan mong bilhin. Hindi mo kailangang bumili ng hardware, dahil lahat ng proyekto ay maaaring patakbuhin gamit ang virtual hardware.
-Ang mga instruksyong ito ay naglalaman ng mga link sa mga third-party na website mula sa mga tagalikha ng hardware o mga tool na gagamitin mo. Ito ay upang masiguro na palagi kang gumagamit ng pinakabagong mga instruksyon para sa iba't ibang mga tool at hardware.
+Bago ka makapagsimulang mag-program ng IoT device mo, kakailanganin mong magsagawa ng kaunting pagse-set up. Sundin ang mga nauugnay na tagubilin sa ibaba depende sa device na gagamitin mo.
 
-Sundin ang kaukulang gabay upang i-set up ang iyong device at kumpletuhin ang isang 'Hello World' na proyekto. Ito ang magiging unang hakbang sa paggawa ng isang IoT nightlight sa loob ng 4 na aralin sa bahaging ito ng pagsisimula.
+> 💁 Kung wala ka pang device, sumangguni sa [gabay sa hardware](../../../hardware.md) para matulungan kang magpasya kung aling device ang gagamitin mo at kung anong karagdagang hardware ang kailangan mong bilhin. Hindi mo kailangang bumili ng hardware, dahil maaaring patakbuhin ang lahat ng proyekto gamit ang virtual na hardware.
+
+May mga link din sa mga third-party na website mula sa mga gumawa ng hardware o tool na gagamitin mo sa mga tagubiling ito. Tinitiyak nito na palagi mong ginagamit ang pinakabagong mga tagubilin para sa iba't ibang tool at hardware.
+
+Sundin ang nauugnay na gabay para i-set up ang device mo at kumpletuhin ang proyektong 'Hello World'. Ito ang magiging unang hakbang sa paggawa ng IoT nightlight sa loob ng 4 na aralin sa bahaging ito para makapagsimula.
 
 * [Arduino - Wio Terminal](wio-terminal.md)
 * [Single-board computer - Raspberry Pi](pi.md)
-* [Single-board computer - Virtual device](virtual-device.md)
+* [Single-board computer - Virtual na device](virtual-device.md)
 
-✅ Gagamitin mo ang VS Code para sa parehong Arduino at Single-board computers. Kung hindi mo pa ito nagagamit, basahin ang higit pa tungkol dito sa [VS Code site](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
+✅ Gagamit ka ng VS Code para sa Arduino at mga single-board computer. Kung hindi mo pa ito nagagamit, magbasa pa tungkol dito sa [site ng VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-## Mga Aplikasyon ng IoT
+## Mga aplikasyon ng IoT
 
-Ang IoT ay sumasaklaw sa napakaraming mga kaso ng paggamit, sa ilang malalawak na grupo:
+Saklaw ng IoT ang napakaraming gamit sa ilang malalawak na pangkat:
 
-* Consumer IoT
-* Commercial IoT
-* Industrial IoT
-* Infrastructure IoT
+* IoT para sa mamimili
+* Komersiyal na IoT
+* Pang-industriyang IoT
+* IoT para sa imprastraktura
 
-✅ Mag-research ng kaunti: Para sa bawat lugar na inilarawan sa ibaba, maghanap ng isang konkretong halimbawa na hindi binanggit sa teksto.
+✅ Magsaliksik nang kaunti: Para sa bawat larangang inilalarawan sa ibaba, humanap ng isang konkretong halimbawang hindi binanggit sa teksto.
 
 ### Consumer IoT
 
-Ang Consumer IoT ay tumutukoy sa mga IoT device na binibili at ginagamit ng mga mamimili sa kanilang mga tahanan. Ang ilan sa mga device na ito ay napaka-kapaki-pakinabang, tulad ng mga smart speaker, smart heating systems, at robotic vacuum cleaners. Ang iba naman ay may kaduda-dudang pakinabang, tulad ng mga voice-controlled na gripo na hindi mo na maaaring patayin kapag hindi ka naririnig ng voice control dahil sa tunog ng umaagos na tubig.
+Tumutukoy ang Consumer IoT sa mga IoT device na binibili at ginagamit ng mga mamimili sa bahay. Napakalaking tulong ng ilan sa mga device na ito, gaya ng mga smart speaker, smart heating system at robotic vacuum cleaner. Kaduda-duda naman ang pakinabang ng iba, gaya ng mga gripo na kinokontrol ng boses—dahil hindi mo na maisasara ang mga ito kapag hindi marinig ng voice control ang utos mo dahil sa tunog ng umaagos na tubig.
 
-Ang mga Consumer IoT device ay nagbibigay-kakayahan sa mga tao na makamit ang higit pa sa kanilang kapaligiran, lalo na ang 1 bilyong tao na may kapansanan. Ang mga robotic vacuum cleaner ay maaaring magbigay ng malinis na sahig sa mga taong may problema sa paggalaw na hindi kayang maglinis ng sahig. Ang mga voice-controlled na oven ay nagbibigay-daan sa mga taong may limitadong paningin o kontrol sa motor na painitin ang kanilang oven gamit lamang ang kanilang boses. Ang mga health monitor ay nagbibigay-daan sa mga pasyente na subaybayan ang kanilang mga kondisyon nang mas madalas at mas detalyado. Ang mga device na ito ay nagiging karaniwan na kahit ang mga bata ay ginagamit na ito sa kanilang pang-araw-araw na buhay, tulad ng mga estudyanteng nag-aaral online noong pandemya ng COVID na gumagamit ng smart home devices para mag-set ng timer para sa kanilang mga gawain o alarm para sa mga paparating na klase.
+Binibigyang-kakayahan ng mga Consumer IoT device ang mga tao na higit pang magawa sa kanilang paligid, lalo na ang 1 bilyong taong may kapansanan. Nakapagbibigay ang mga robotic vacuum cleaner ng malilinis na sahig sa mga taong hirap kumilos at hindi kayang mag-vacuum nang mag-isa. Hinahayaan naman ng mga oven na kinokontrol ng boses ang mga taong mahina ang paningin o hirap kumilos na painitin ang oven sa pamamagitan lang ng pagsasalita. Nagbibigay-daan din ang mga health monitor sa mga pasyente na subaybayan mismo ang mga malalang kondisyon nila sa pamamagitan ng mas madalas at mas detalyadong mga update. Laganap na laganap na ang mga device na ito kaya maging ang maliliit na bata ay ginagamit na ang mga ito sa pang-araw-araw nilang buhay. Halimbawa, nagtakda ang mga estudyanteng nag-aaral nang virtual noong pandemya ng COVID ng mga timer sa mga smart home device para subaybayan ang mga gawain nila sa paaralan, o nagtakda ng mga alarm para ipaalala sa kanila ang mga paparating na klase.
 
-✅ Anong mga Consumer IoT device ang mayroon ka sa iyong sarili o sa iyong tahanan?
+✅ Anong mga Consumer IoT device ang dala mo o mayroon sa bahay ninyo?
 
 ### Commercial IoT
 
-Ang Commercial IoT ay sumasaklaw sa paggamit ng IoT sa lugar ng trabaho. Sa isang opisina, maaaring may mga occupancy sensor at motion detector upang pamahalaan ang ilaw at pag-init, na pinapanatili lamang ang mga ito kapag kinakailangan, na nagbabawas ng gastos at carbon emissions. Sa isang pabrika, ang mga IoT device ay maaaring mag-monitor ng mga panganib sa kaligtasan tulad ng mga manggagawang hindi nagsusuot ng hard hats o ingay na umabot sa mapanganib na antas. Sa retail, ang mga IoT device ay maaaring sukatin ang temperatura ng cold storage, na nagbibigay-alam sa may-ari ng tindahan kung ang isang refrigerator o freezer ay nasa labas ng kinakailangang temperatura, o maaari nilang i-monitor ang mga item sa mga istante upang gabayan ang mga empleyado na punan ang mga naibentang produkto. Ang industriya ng transportasyon ay lalong umaasa sa IoT upang subaybayan ang lokasyon ng mga sasakyan, subaybayan ang mileage sa kalsada para sa road user charging, subaybayan ang oras ng driver at pagsunod sa pahinga, o ipaalam sa mga tauhan kapag ang isang sasakyan ay papalapit sa depot upang maghanda para sa paglo-load o pag-unload.
+Saklaw ng Commercial IoT ang paggamit ng IoT sa lugar ng trabaho. Sa isang opisina, maaaring gumamit ng mga occupancy sensor at motion detector para kontrolin ang ilaw at init, nang sa gayon ay patay lamang ang mga ito kapag hindi kailangan—na nagpapababa sa gastos at carbon emissions. Sa isang pabrika, maaaring subaybayan ng mga IoT device ang mga panganib sa kaligtasan, gaya ng mga manggagawang walang suot na hard hat o ingay na umabot na sa mapanganib na antas. Sa retail, maaaring sukatin ng mga IoT device ang temperatura ng cold storage at abisuhan ang may-ari ng tindahan kapag lumampas sa kinakailangang saklaw ng temperatura ang refrigerator o freezer. Maaari rin nilang subaybayan ang mga paninda sa mga estante para malaman ng mga empleyado kung aling mga produktong naubos na ang kailangang lagyan muli. Lalong umaasa ang industriya ng transportasyon sa IoT para subaybayan ang lokasyon ng mga sasakyan, itala ang kilometrong tinakbo sa kalsada para sa singil sa paggamit nito, subaybayan ang oras ng pagmamaneho at pagsunod sa mga pahinga ng drayber, o abisuhan ang mga tauhan kapag papalapit na ang sasakyan sa depot upang makapaghanda sa pagkarga o pagbababa ng kargamento.
 
-✅ Anong mga Commercial IoT device ang mayroon sa iyong paaralan o lugar ng trabaho?
+✅ Anong mga Commercial IoT device ang mayroon sa paaralan o lugar ng trabaho ninyo?
 
 ### Industrial IoT (IIoT)
 
-Ang Industrial IoT, o IIoT, ay ang paggamit ng mga IoT device upang kontrolin at pamahalaan ang mga makinarya sa malakihang antas. Sinasaklaw nito ang malawak na hanay ng mga kaso ng paggamit, mula sa mga pabrika hanggang sa digital agriculture.
+Ang Industrial IoT, o IIoT, ay ang paggamit ng mga IoT device para kontrolin at pamahalaan ang mga makina sa malawakang saklaw. Maraming iba’t ibang gamit ito, mula sa mga pabrika hanggang sa digital na agrikultura.
 
-Ang mga pabrika ay gumagamit ng mga IoT device sa maraming iba't ibang paraan. Ang mga makinarya ay maaaring i-monitor gamit ang maraming sensor upang subaybayan ang mga bagay tulad ng temperatura, vibration, at bilis ng pag-ikot. Ang data na ito ay maaaring i-monitor upang payagan ang makina na itigil kung ito ay lumampas sa ilang mga limitasyon - halimbawa, kung ito ay masyadong uminit, ito ay awtomatikong papatayin. Ang data na ito ay maaari ring kolektahin at suriin sa paglipas ng panahon upang magsagawa ng predictive maintenance, kung saan ang mga AI model ay titingnan ang data bago ang isang pagkasira, at gagamitin ito upang hulaan ang iba pang mga pagkasira bago ito mangyari.
+Maraming iba’t ibang paraan ng paggamit ng mga IoT device sa mga pabrika. Maaaring subaybayan ang mga makina gamit ang maraming sensor para itala ang mga bagay gaya ng temperatura, pagyanig at bilis ng pag-ikot. Pagkatapos, maaaring subaybayan ang datos na ito upang maihinto ang makina kapag lumampas ito sa itinakdang mga limitasyon—halimbawa, kapag sobrang uminit ito. Maaari ring tipunin at suriin ang datos na ito sa paglipas ng panahon para maisagawa ang predictive maintenance. Dito, sinusuri ng mga AI model ang datos bago magkaroon ng sira at ginagamit ito para mahulaan ang iba pang pagkasira bago pa mangyari ang mga ito.
 
-Ang digital agriculture ay mahalaga upang mapakain ang lumalaking populasyon, lalo na para sa 2 bilyong tao sa 500 milyong kabahayan na nabubuhay sa [subsistence farming](https://wikipedia.org/wiki/Subsistence_agriculture). Ang digital agriculture ay maaaring magsimula sa ilang murang sensor hanggang sa malalaking komersyal na setup. Ang isang magsasaka ay maaaring magsimula sa pag-monitor ng temperatura at paggamit ng [growing degree days](https://wikipedia.org/wiki/Growing_degree-day) upang hulaan kung kailan handa na ang ani para sa pag-aani. Maaari nilang ikonekta ang soil moisture monitoring sa automated watering systems upang bigyan ang kanilang mga halaman ng tamang dami ng tubig, ngunit hindi sobra upang masiguro na hindi matutuyo ang kanilang mga pananim nang hindi nasasayang ang tubig. Ang mga magsasaka ay gumagamit pa ng drones, satellite data, at AI upang i-monitor ang paglago ng pananim, sakit, at kalidad ng lupa sa malalaking lugar ng sakahan.
+Mahalaga ang digital na agrikultura para mapakain ng planeta ang lumalaking populasyon, lalo na ang 2 bilyong tao sa 500 milyong sambahayang umaasa sa [pagsasakang pansarili](https://wikipedia.org/wiki/Subsistence_agriculture). Maaaring gumamit ang digital na agrikultura ng iilang sensor na nagkakahalaga ng ilang dolyar lang bawat isa, o ng malalaking komersyal na sistema. Maaaring magsimula ang isang magsasaka sa pagsubaybay sa temperatura at paggamit ng [growing degree days](https://wikipedia.org/wiki/Growing_degree-day) para mahulaan kung kailan handa nang anihin ang pananim. Maaari nilang ikonekta ang pagsubaybay sa kahalumigmigan ng lupa sa mga awtomatikong sistema ng patubig upang mabigyan ng sapat na tubig ang mga halaman, pero hindi sosobra, para hindi matuyo ang mga pananim at hindi rin masayang ang tubig. Mas pinalalawak pa ito ng mga magsasaka sa paggamit ng mga drone, datos ng satellite at AI para subaybayan ang paglaki ng pananim, sakit ng halaman at kalidad ng lupa sa malalawak na sakahan.
 
-✅ Anong iba pang IoT device ang maaaring makatulong sa mga magsasaka?
+✅ Ano pang mga IoT device ang makatutulong sa mga magsasaka?
 
 ### Infrastructure IoT
 
-Ang Infrastructure IoT ay ang pag-monitor at pagkontrol sa lokal at pandaigdigang imprastraktura na ginagamit ng mga tao araw-araw.
+Ang Infrastructure IoT ay ang pagsubaybay at pagkontrol sa lokal at pandaigdigang imprastrakturang ginagamit ng mga tao araw-araw.
 
-Ang [Smart Cities](https://wikipedia.org/wiki/Smart_city) ay mga urban area na gumagamit ng mga IoT device upang mangolekta ng data tungkol sa lungsod at gamitin ito upang mapabuti kung paano pinapatakbo ang lungsod. Ang mga lungsod na ito ay karaniwang pinapatakbo sa pakikipagtulungan ng mga lokal na pamahalaan, akademya, at lokal na negosyo, na sinusubaybayan at pinamamahalaan ang iba't ibang bagay mula sa transportasyon hanggang sa paradahan at polusyon. Halimbawa, sa Copenhagen, Denmark, mahalaga ang air pollution sa mga lokal na residente, kaya ito ay sinusukat at ang data ay ginagamit upang magbigay ng impormasyon sa pinakamalinis na ruta para sa pagbibisikleta at jogging.
+[Mga Smart City](https://wikipedia.org/wiki/Smart_city) ang mga urbanong lugar na gumagamit ng mga IoT device para mangalap ng datos tungkol sa lungsod at gamitin ito para mapahusay ang pagpapatakbo rito. Karaniwang pinamamahalaan ang mga lungsod na ito sa pakikipagtulungan ng mga lokal na pamahalaan, akademya at lokal na negosyo. Sinusubaybayan at pinamamahalaan ang iba’t ibang bagay, mula sa transportasyon hanggang sa paradahan at polusyon. Halimbawa, mahalaga sa mga lokal na residente sa Copenhagen, Denmark, ang polusyon sa hangin, kaya sinusukat ito at ginagamit ang datos para tukuyin ang pinakamalinis na mga ruta para sa pagbibisikleta at pagtakbo.
 
-Ang [Smart power grids](https://wikipedia.org/wiki/Smart_grid) ay nagbibigay-daan sa mas mahusay na analytics ng pangangailangan sa kuryente sa pamamagitan ng pagkolekta ng data ng paggamit sa antas ng bawat bahay. Ang data na ito ay maaaring gumabay sa mga desisyon sa antas ng bansa tulad ng kung saan magtatayo ng mga bagong planta ng kuryente, at sa personal na antas sa pamamagitan ng pagbibigay sa mga gumagamit ng mga pananaw sa kung gaano karaming kuryente ang kanilang ginagamit, kailan nila ito ginagamit, at kahit mga mungkahi kung paano bawasan ang gastos, tulad ng pagsingil ng mga electric car sa gabi.
+[Mga smart power grid](https://wikipedia.org/wiki/Smart_grid) ay nagbibigay-daan sa mas mahusay na pagsusuri sa pangangailangan sa kuryente sa pamamagitan ng pangangalap ng datos sa paggamit nito sa bawat tahanan. Makagagabay ang datos na ito sa mga pagpapasya sa antas ng bansa, gaya ng kung saan magtatayo ng mga bagong planta ng kuryente. Makapagbibigay rin ito sa mga indibidwal na gumagamit ng impormasyon tungkol sa kung gaano karaming kuryente ang ginagamit nila at kung kailan nila ito ginagamit, pati ng mga mungkahi kung paano makatipid, gaya ng pag-charge ng mga de-kuryenteng sasakyan sa gabi.
 
-✅ Kung maaari kang magdagdag ng mga IoT device upang sukatin ang anumang bagay kung saan ka nakatira, ano ito?
+✅ Kung maaari kang magdagdag ng mga IoT device para sukatin ang kahit ano sa lugar na tinitirhan mo, ano ang susukatin mo?
 
-## Mga Halimbawa ng IoT Device na Maaaring Nasa Paligid Mo
+## Mga halimbawa ng IoT device na maaaring nasa paligid mo
 
-Magugulat ka kung gaano karaming IoT device ang nasa paligid mo. Isinusulat ko ito mula sa bahay at mayroon akong mga sumusunod na device na konektado sa Internet na may mga smart feature tulad ng app control, voice control, o kakayahang magpadala ng data sa akin sa pamamagitan ng aking telepono:
+Magugulat ka kung gaano karaming IoT device ang nasa paligid mo. Isinusulat ko ito mula sa bahay, at mayroon akong mga sumusunod na device na nakakonekta sa Internet at may mga smart feature gaya ng pagkontrol sa pamamagitan ng app o boses, o kakayahang magpadala ng datos sa telepono ko:
 
-* Maraming smart speaker
-* Refrigerator, dishwasher, oven, at microwave
-* Monitor ng kuryente para sa solar panels
-* Smart plugs
-* Video doorbell at security cameras
-* Smart thermostat na may maraming smart room sensors
-* Garage door opener
-* Home entertainment systems at voice-controlled TVs
-* Ilaw
-* Fitness at health trackers
+* Ilang smart speaker
+* Refrigerator, dishwasher, oven at microwave
+* Metro ng kuryente para sa mga solar panel
+* Mga smart plug
+* Video doorbell at mga security camera
+* Smart thermostat na may maraming smart room sensor
+* Pambukas ng pinto ng garahe
+* Mga home entertainment system at TV na kinokontrol ng boses
+* Mga ilaw
+* Mga tracker ng kalusugan at fitness
 
-Ang lahat ng mga uri ng device na ito ay may mga sensor at/o actuators at konektado sa Internet. Malalaman ko mula sa aking telepono kung bukas ang aking pintuan ng garahe, at maaari kong hilingin sa aking smart speaker na isara ito para sa akin. Maaari ko pa itong i-set sa timer upang kung bukas pa rin ito sa gabi, awtomatiko itong magsasara. Kapag tumunog ang aking doorbell, makikita ko mula sa aking telepono kung sino ang naroon kahit nasaan ako sa mundo, at makipag-usap sa kanila sa pamamagitan ng speaker at mikropono na naka-built-in sa doorbell. Maaari kong i-monitor ang aking blood glucose, heart rate, at sleep patterns, na tinitingnan ang mga pattern sa data upang mapabuti ang aking kalusugan. Maaari kong kontrolin ang aking mga ilaw sa pamamagitan ng cloud, at manatili sa dilim kapag nawalan ng koneksyon sa Internet.
+May mga sensor ang lahat ng ganitong uri ng device at/o mga actuator, at kumokonekta ang mga ito sa Internet. Malalaman ko sa telepono ko kung bukas ang pinto ng garahe ko, at maaari kong utusan ang smart speaker ko na isara ito. Maaari ko pa itong itakda sa timer para awtomatiko itong magsara kapag bukas pa rin sa gabi. Kapag tumunog ang doorbell ko, makikita ko sa telepono ko kung sino ang naroon saanman ako sa mundo, at makakausap ko sila gamit ang speaker at mikroponong nakakabit sa doorbell. Nasusubaybayan ko ang blood glucose, tibok ng puso at mga pattern ng pagtulog ko, at hinahanap ko ang mga pattern sa datos para mapabuti ang kalusugan ko. Nakokontrol ko ang mga ilaw ko sa cloud, at nauupo ako sa dilim kapag napuputol ang koneksyon ko sa Internet.
 
 ---
 
 ## 🚀 Hamon
 
-Maglista ng maraming IoT device na mayroon ka sa iyong bahay, paaralan, o lugar ng trabaho - maaaring mas marami ito kaysa sa iyong iniisip!
+Maglista ng pinakamaraming IoT device na kaya mong makita sa bahay, paaralan o lugar ng trabaho ninyo—maaaring mas marami ang mga ito kaysa sa inaakala mo!!
 
-## Post-lecture quiz
+## Pagsusulit pagkatapos ng leksiyon
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Pagsusulit pagkatapos ng leksiyon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Magbasa tungkol sa mga benepisyo at kabiguan ng mga consumer IoT project. Maghanap ng mga artikulo sa mga news site tungkol sa mga pagkakataong nagkaroon ng problema, tulad ng mga isyu sa privacy, problema sa hardware, o mga problemang dulot ng kawalan ng koneksyon.
+Magbasa tungkol sa mga pakinabang at pagkabigo ng mga proyekto ng Consumer IoT. Maghanap sa mga site ng balita ng mga artikulo tungkol sa mga pagkakataong pumalpak ito, gaya ng mga isyu sa privacy, problema sa hardware o problemang dulot ng kawalan ng koneksyon.
 
-Ilang halimbawa:
+Ilan sa mga halimbawa:
 
-* Tingnan ang Twitter account **[Internet of Sh*t](https://twitter.com/internetofshit)** *(babala sa malaswang salita)* para sa ilang magagandang halimbawa ng mga kabiguan sa consumer IoT.
-* [c|net - My Apple Watch saved my life: 5 people share their stories](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT technician pleads guilty to spying on customer camera feeds for years](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(babala sa sensitibong nilalaman - hindi kusang-loob na voyeurism)*
+* Silipin ang Twitter account na **[Internet of Sh*t](https://twitter.com/internetofshit)** *(babala: may pagmumura)* para sa ilang magagandang halimbawa ng mga pumalyang Consumer IoT.
+* [c|net - Iniligtas ng Apple Watch ko ang buhay ko: Nagbahagi ng kanilang mga kuwento ang 5 tao](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net - Inamin ng teknisyan ng ADT ang pag-espiya sa mga feed ng camera ng mga customer sa loob ng maraming taon](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(babala: pamboboso nang walang pahintulot)*
 
-## Gawain
+## Takdang-aralin
 
-[Mag-imbestiga ng isang IoT project](assignment.md)
+[Magsiyasat ng isang proyekto ng IoT](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

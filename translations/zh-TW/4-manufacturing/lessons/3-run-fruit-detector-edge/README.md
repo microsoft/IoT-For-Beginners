@@ -1,12 +1,12 @@
-# 在邊緣設備上運行水果檢測器
+# 在邊緣裝置上執行水果偵測器
 
-![本課程的手繪筆記概覽](../../../../../translated_images/zh-TW/lesson-17.bc333c3c35ba8e42.webp)
+![本課程概覽的速寫筆記](../../../../../translated_images/zh-TW/lesson-17.bc333c3c35ba8e42.webp)
 
-> 手繪筆記由 [Nitya Narasimhan](https://github.com/nitya) 提供。點擊圖片查看更大版本。
+> 速寫筆記作者： [Nitya Narasimhan](https://github.com/nitya)。點擊圖片可查看較大版本。
 
-這段影片概述了如何在物聯網設備上運行圖像分類器，這是本課程的主題。
+這部影片概述如何在 IoT 裝置上執行影像分類器，這也是本課程的主題。
 
-[![Azure IoT Edge 上的自訂視覺 AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
+[![Azure IoT Edge 上的 Custom Vision AI](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
 ## 課前測驗
 
@@ -14,108 +14,108 @@
 
 ## 簡介
 
-在上一課中，你使用了圖像分類器來分類成熟和未成熟的水果，將物聯網設備上的相機捕獲的圖像通過網際網路發送到雲端服務。這些操作需要時間、成本，並且根據所使用的圖像數據類型，可能會涉及隱私問題。
+在上一課中，您使用影像分類器辨識成熟與未成熟的水果，並透過網際網路將 IoT 裝置上的相機拍攝的影像傳送至雲端服務。這些呼叫需要時間，也會產生費用；此外，視您使用的影像資料類型而定，還可能涉及隱私問題。
 
-在本課中，你將學習如何在邊緣設備上運行機器學習（ML）模型——即在運行於你自己網路上的物聯網設備上，而不是在雲端。你將了解邊緣計算與雲端計算的優缺點，如何將 AI 模型部署到邊緣設備，以及如何從物聯網設備訪問它。
+在本課程中，您將了解如何在邊緣執行機器學習 (ML) 模型，也就是在您自己的網路中執行的 IoT 裝置上執行，而不是在雲端執行。您將了解邊緣運算相較於雲端運算的優缺點、如何將 AI 模型部署至邊緣，以及如何從 IoT 裝置存取模型。
 
-本課將涵蓋以下內容：
+本課程將涵蓋：
 
-* [邊緣計算](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [註冊 IoT Edge 設備](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [設置 IoT Edge 設備](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [導出模型](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [準備容器以進行部署](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [部署容器](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [使用 IoT Edge 設備](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [邊緣運算](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [註冊 IoT Edge 裝置](#register-an-iot-edge-device)
+* [設定 IoT Edge 裝置](#set-up-an-iot-edge-device)
+* [匯出模型](#export-your-model)
+* [準備容器以進行部署](#prepare-your-container-for-deployment)
+* [部署容器](#deploy-your-container)
+* [使用 IoT Edge 裝置](#use-your-iot-edge-device)
 
-## 邊緣計算
+## 邊緣運算
 
-邊緣計算是指在盡可能靠近數據生成位置的地方處理物聯網數據。與其將處理放在雲端，不如將其移動到雲的邊緣——即你的內部網路。
+邊緣運算是指讓電腦盡可能靠近 IoT 資料的產生位置來處理資料。這項處理不在雲端進行，而是移至雲端邊緣，也就是您的內部網路。
 
-![一個展示雲端網路服務和本地網路上的物聯網設備的架構圖](../../../../../translated_images/zh-TW/cloud-without-edge.b4da641f6022c95e.webp)
+![顯示雲端中的網際網路服務，以及區域網路上 IoT 裝置的架構圖](../../../../../translated_images/zh-TW/cloud-without-edge.b4da641f6022c95e.webp)
 
-到目前為止的課程中，你的設備一直在收集數據並將其發送到雲端進行分析，運行無伺服器函數或 AI 模型。
+在目前為止的課程中，您讓裝置收集資料並傳送至雲端進行分析，並在雲端執行無伺服器函式或 AI 模型。
 
-![一個展示本地網路上的物聯網設備連接到邊緣設備，這些邊緣設備再連接到雲端的架構圖](../../../../../translated_images/zh-TW/cloud-with-edge.1e26462c62c126fe.webp)
+![顯示區域網路上的 IoT 裝置連線至邊緣裝置，而這些邊緣裝置再連線至雲端的架構圖](../../../../../translated_images/zh-TW/cloud-with-edge.1e26462c62c126fe.webp)
 
-邊緣計算將部分雲端服務移到與物聯網設備相同網路上的計算機上，僅在需要時與雲端通信。例如，你可以在邊緣設備上運行 AI 模型來分析水果的成熟度，並僅將分析結果（如成熟水果與未成熟水果的數量）發送回雲端。
+邊緣運算是將部分雲端服務從雲端移至與 IoT 裝置位於同一網路的電腦上，只有在需要時才與雲端通訊。例如，您可以在邊緣裝置上執行 AI 模型，分析水果是否成熟，並只將分析結果傳回雲端，例如成熟與未成熟水果的數量。
 
-✅ 思考一下你迄今為止構建的物聯網應用程序。哪些部分可以移動到邊緣？
+✅ 想想目前為止您建置的 IoT 應用程式。當中哪些部分可以移至邊緣？
 
 ### 優點
 
-邊緣計算的優點包括：
+邊緣運算的優點如下：
 
-1. **速度** - 邊緣計算非常適合處理時間敏感的數據，因為操作是在與設備相同的網路上完成的，而不是通過網際網路進行調用。這使得速度更快，因為內部網路的運行速度通常比網際網路連接快得多，數據傳輸的距離也更短。
+1. <strong>速度</strong> - 邊緣運算非常適合處理有時效性的資料，因為動作是在與裝置相同的網路上執行，而不必透過網際網路呼叫服務。這能提升速度，因為內部網路的速度遠高於網際網路連線，且資料傳輸距離也短得多。
 
-    > 💁 儘管網際網路連接使用光纖電纜，數據可以以光速傳輸，但數據在全球範圍內傳輸到雲端提供商仍需要時間。例如，從歐洲向美國的雲端服務發送數據，僅橫跨大西洋的光纖電纜就需要至少 28 毫秒，這還不包括數據到達光纖電纜的時間、電信號與光信號的轉換時間，以及從光纖電纜到雲端提供商的時間。
+    > 💁 雖然網際網路連線使用光纖纜線，讓資料能以光速傳輸，但資料傳送至世界各地的雲端服務供應商仍可能需要時間。例如，若您從歐洲將資料傳送至美國的雲端服務，資料至少需要 28 毫秒才能透過光纖纜線跨越大西洋；這還未計入資料傳送至跨大西洋纜線、轉換成光訊號再轉回電訊號，以及從光纖纜線傳送至雲端服務供應商所需的時間。
 
-    邊緣計算還需要更少的網路流量，減少了因網際網路連接的有限頻寬擁堵而導致數據減速的風險。
+    邊緣運算也能減少網路流量，降低有限的網際網路連線頻寬因壅塞而拖慢資料傳輸速度的風險。
 
-1. **遠程可訪問性** - 邊緣計算在連接有限或無法連接的情況下仍然有效，或者當連接成本過高而無法持續使用時。例如，在基礎設施有限的人道主義災區或發展中國家工作時。
+1. <strong>遠端存取</strong> - 當連線有限、沒有連線，或持續連線的成本過高時，邊緣運算仍可運作。例如，在基礎設施有限的人道救災地區工作，或在發展中國家工作時。
 
-1. **成本更低** - 在邊緣設備上執行數據收集、存儲、分析和觸發操作可以減少雲端服務的使用，從而降低物聯網應用程序的總體成本。最近出現了許多專為邊緣計算設計的設備，例如 [NVIDIA 的 Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)，這些設備可以使用 GPU 硬體以不到 100 美元的價格運行 AI 工作負載。
+1. <strong>降低成本</strong> - 在邊緣裝置上執行資料收集、儲存、分析及觸發動作，可減少雲端服務的使用量，進而降低 IoT 應用程式的整體成本。近來有愈來愈多專為邊緣運算設計的裝置，例如 AI 加速器板卡 [NVIDIA 的 Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit)，可使用 GPU 硬體在價格低於 US$100.
 
-1. **隱私和安全性** - 使用邊緣計算，數據保留在你的網路上，不會上傳到雲端。這對於敏感和個人可識別的信息尤為重要，因為數據在分析後不需要存儲，這大大降低了數據洩露的風險。例如醫療數據和安全攝像頭錄像。
+1. <strong>隱私與安全性</strong> - 使用邊緣運算時，資料會留在您的網路中，不會上傳至雲端。對於敏感資料及可識別個人身分的資訊，通常會偏好採用這種方式；尤其是資料分析後不必儲存，可大幅降低資料外洩的風險。醫療資料和安全攝影機影像就是這類資料的例子。
 
-1. **處理不安全設備** - 如果你有已知存在安全漏洞的設備，不希望它們直接連接到你的網路或網際網路，那麼你可以將它們連接到一個單獨的網路，該網路連接到一個網關 IoT Edge 設備。這個邊緣設備還可以連接到更廣泛的網路或網際網路，並管理數據的流入和流出。
+1. <strong>處理安全性不足的裝置</strong> - 如果裝置存在已知的安全性漏洞，而您不希望它們直接連線至您的網路或網際網路，就可以將它們連線至另一個網路，並透過 IoT Edge 閘道裝置連接。這個邊緣裝置也可以連線至您的更大範圍網路或網際網路，並管理資料的雙向傳輸。
 
-1. **支持不兼容設備** - 如果你有無法連接到 IoT Hub 的設備，例如只能使用 HTTP 連接的設備或只能通過藍牙連接的設備，你可以使用 IoT 邊緣設備作為網關設備，將消息轉發到 IoT Hub。
+1. <strong>支援不相容的裝置</strong> - 如果有些裝置無法連線至 IoT Hub，例如只能透過 HTTP 連線，或只能使用 Bluetooth 連線的裝置，您可以將 IoT Edge 裝置作為閘道裝置，將訊息轉送至 IoT Hub。
 
-✅ 做一些研究：邊緣計算還可能有哪些其他優點？
+✅ 請自行研究：邊緣運算還有哪些其他優點？
 
 ### 缺點
 
-邊緣計算也有缺點，在某些情況下雲端可能是更好的選擇：
+邊緣運算也有一些缺點；在這些情況下，雲端可能是較好的選擇：
 
-1. **規模和靈活性** - 雲端計算可以根據網路和數據需求實時調整，增加或減少伺服器和其他資源。增加更多邊緣計算機則需要手動添加更多設備。
+1. <strong>擴充性與彈性</strong> - 雲端運算可透過即時增加或減少伺服器及其他資源，因應網路和資料需求。若要增加邊緣電腦，則需要手動新增更多裝置。
 
-1. **可靠性和彈性** - 雲端計算通常提供多個伺服器，甚至分佈在多個地點，以實現冗餘和災難恢復。在邊緣實現相同級別的冗餘需要大量投資和配置工作。
+1. <strong>可靠性與復原能力</strong> - 雲端運算通常會在多個位置提供多台伺服器，以便進行備援和災難復原。若要讓邊緣運算具備相同程度的備援能力，則需要大量投資和許多設定工作。
 
-1. **維護** - 雲端服務提供商提供系統維護和更新。
+1. <strong>維護</strong> - 雲端服務供應商會負責系統維護和更新。
 
-✅ 做一些研究：邊緣計算還可能有哪些其他缺點？
+✅ 請自行研究：邊緣運算還有哪些其他缺點？
 
-這些缺點實際上是使用雲端的優點的反面——你需要自己構建和管理這些設備，而不是依賴雲端提供商的專業知識和規模。
+邊緣運算的缺點，基本上正好與使用雲端的優點相反：您必須自行建置和管理這些裝置，而不是仰賴雲端服務供應商的專業知識和規模優勢。
 
-一些風險可以通過邊緣計算的特性來減輕。例如，如果你有一個在工廠中運行的邊緣設備，從機器收集數據，你不需要考慮某些災難恢復場景。如果工廠停電，那麼你不需要備份邊緣設備，因為生成數據的機器也會因停電而停止運行。
+邊緣運算的特性本身就能降低某些風險。例如，如果您在工廠中使用邊緣裝置收集機器資料，就不必考慮某些災難復原情境。如果工廠停電，您就不需要備用的邊緣裝置，因為產生資料的機器也會停電，而邊緣裝置正是用來處理這些資料。
 
-對於物聯網系統，你通常需要雲端和邊緣計算的結合，根據系統、客戶和維護者的需求來利用每種服務。
+對於 IoT 系統，通常會希望結合雲端與邊緣運算，並依據系統、客戶及維護人員的需求，善用各種服務。
 
 ## Azure IoT Edge
 
 ![Azure IoT Edge 標誌](../../../../../translated_images/zh-TW/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge 是一項服務，可以幫助你將工作負載從雲端移動到邊緣。你可以將設備設置為邊緣設備，並從雲端向該邊緣設備部署代碼。這使你能夠結合雲端和邊緣的功能。
+Azure IoT Edge 是一項服務，可協助您將工作負載從雲端移至邊緣。您可以將裝置設定為邊緣裝置，然後從雲端將程式碼部署至該裝置。如此一來，您就能結合雲端和邊緣的功能。
 
-> 🎓 *工作負載* 是指執行某種工作的任何服務，例如 AI 模型、應用程序或無伺服器函數。
+> 🎓 <em>工作負載</em> 是指執行某種工作的任何服務，例如 AI 模型、應用程式或無伺服器函式。
 
-例如，你可以在雲端訓練一個圖像分類器，然後從雲端將其部署到邊緣設備。你的物聯網設備隨後將圖像發送到邊緣設備進行分類，而不是通過網際網路發送圖像。如果需要部署模型的新版本，你可以在雲端訓練它，並使用 IoT Edge 將新版本更新到邊緣設備。
+例如，您可以在雲端訓練影像分類器，然後從雲端將它部署至邊緣裝置。接著，IoT 裝置會將影像傳送至邊緣裝置進行分類，而不是透過網際網路傳送影像。如果您需要部署模型的新版本，可以在雲端訓練模型，並使用 IoT Edge 將邊緣裝置上的模型更新為新版本。
 
-> 🎓 部署到 IoT Edge 的軟體被稱為 *模組*。默認情況下，IoT Edge 運行與 IoT Hub 通信的模組，例如 `edgeAgent` 和 `edgeHub` 模組。當你部署圖像分類器時，它會作為一個額外的模組進行部署。
+> 部署至 IoT Edge 的軟體稱為 <em>模組</em>. 根據預設，IoT Edge 會執行與 IoT Hub 通訊的模組，例如 `edgeAgent` 和 `edgeHub` 模組。部署影像分類器時，它會以額外模組的形式部署。
 
-IoT Edge 集成在 IoT Hub 中，因此你可以使用與管理物聯網設備相同的服務來管理邊緣設備，並具有相同的安全級別。
+IoT Edge 已整合至 IoT Hub，因此您可以使用管理 IoT 裝置的相同服務來管理邊緣裝置，並享有相同等級的安全性。
 
-IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用程序隔離運行的自包含應用程序。運行容器時，它就像一台在你的計算機內部運行的獨立計算機，擁有自己的軟體、服務和應用程序。大多數情況下，容器無法訪問計算機上的任何內容，除非你選擇與容器共享某些內容（例如文件夾）。容器通過一個開放的端口暴露服務，你可以連接到該端口或將其暴露到網路。
+IoT Edge 會執行以 <em>容器</em> 形式提供的程式碼。容器是與電腦上的其他應用程式隔離執行的獨立應用程式。容器執行時，就像是在您的電腦中執行的另一台獨立電腦，擁有自己的軟體、服務和應用程式。除非您選擇與容器共用資料夾等項目，否則容器通常無法存取電腦上的任何內容。接著，容器會透過開啟的連接埠公開服務，讓您可以連線至該服務，或將服務公開至您的網路。
 
-![一個網頁請求被重定向到容器](../../../../../translated_images/zh-TW/container-web-browser.4ee81dd4f0d8838c.webp)
+![重新導向至容器的 Web 要求](../../../../../translated_images/zh-TW/container-web-browser.4ee81dd4f0d8838c.webp)
 
-例如，你可以有一個在端口 80（默認 HTTP 端口）上運行網站的容器，然後你可以將其從計算機的端口 80 暴露出來。
+例如，您可以在容器中執行網站，並使用連接埠 80（預設的 HTTP 連接埠）；接著，您也可以在電腦上透過連接埠 80 公開網站。
 
-✅ 做一些研究：閱讀有關容器和 Docker 或 Moby 等服務的資料。
+✅ 請自行研究：深入了解容器，以及 Docker 或 Moby 等服務。
 
-你可以使用 Custom Vision 下載圖像分類器並將其作為容器部署，無論是直接運行在設備上還是通過 IoT Edge 部署。一旦它們在容器中運行，你可以使用與雲端版本相同的 REST API 訪問它們，但端點指向運行容器的邊緣設備。
+您可以使用 Custom Vision 下載影像分類器，並將它們部署為容器；容器可以直接在裝置上執行，也可以透過 IoT Edge 部署。容器執行後，您可以使用與雲端版本相同的 REST API 存取它們，只要將端點指向執行容器的邊緣裝置即可。
 
-## 註冊 IoT Edge 設備
+## 註冊 IoT Edge 裝置
 
-要使用 IoT Edge 設備，必須在 IoT Hub 中註冊它。
+若要使用 IoT Edge 裝置，必須先在 IoT Hub 中註冊。
 
-### 任務 - 註冊 IoT Edge 設備
+### 工作 - 註冊 IoT Edge 裝置
 
-1. 在 `fruit-quality-detector` 資源組中創建一個 IoT Hub。給它一個基於 `fruit-quality-detector` 的唯一名稱。
+1. 在 `fruit-quality-detector` 資源群組中建立 IoT Hub，並以 `fruit-quality-detector`.
 
-1. 在你的 IoT Hub 中註冊一個名為 `fruit-quality-detector-edge` 的 IoT Edge 設備。執行此操作的命令與註冊非邊緣設備的命令類似，只需添加 `--edge-enabled` 標誌。
+1. 為基礎，為它取一個唯一名稱。在 IoT Hub 中註冊名為 `fruit-quality-detector-edge` 的 IoT Edge 裝置。執行此操作的命令與註冊非邊緣裝置時所用的命令類似，但要加入 `--edge-enabled` 旗標。
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -123,9 +123,9 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
                                       --hub-name <hub_name>
     ```
 
-    將 `<hub_name>` 替換為你的 IoT Hub 的名稱。
+    將 `<hub_name>` 替換為 IoT Hub 的名稱。
 
-1. 使用以下命令獲取設備的連接字串：
+1. 使用以下命令取得裝置的連接字串：
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -133,89 +133,90 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
                                                       --hub-name <hub_name>
     ```
 
-    將 `<hub_name>` 替換為你的 IoT Hub 的名稱。
+    將 `<hub_name>` 替換為 IoT Hub 的名稱。
 
-    複製輸出中顯示的連接字串。
+    Take a copy of the connection string that is shown in the output.
 
-## 設置 IoT Edge 設備
+## 設定 IoT Edge 裝置
 
-在你的 IoT Hub 中創建邊緣設備註冊後，你可以設置邊緣設備。
+在 IoT Hub 中建立邊緣裝置註冊項目後，就可以設定邊緣裝置。
 
-### 任務 - 安裝並啟動 IoT Edge 運行時
+### 工作 - 安裝並啟動 IoT Edge 執行階段
 
-**IoT Edge 運行時僅運行 Linux 容器。** 它可以在 Linux 上運行，也可以在 Windows 上使用 Linux 虛擬機。
+**IoT Edge 執行階段只會執行 Linux 容器.** 它可以在 Linux 上執行，也可以在 Windows 上透過 Linux 虛擬機器執行。
 
-* 如果你使用 Raspberry Pi 作為物聯網設備，那麼它運行的是受支持的 Linux 版本，可以承載 IoT Edge 運行時。按照 [Microsoft Docs 上的 Azure IoT Edge for Linux 安裝指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 安裝 IoT Edge 並設置連接字串。
+* 如果您使用 Raspberry Pi 作為 IoT 裝置，它會執行受支援的 Linux 版本，並可承載 IoT Edge 執行階段。請依照 [Microsoft 文件中的「安裝適用於 Linux 的 Azure IoT Edge」指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 安裝 IoT Edge 並設定連接字串。
 
-    > 💁 請記住，Raspberry Pi OS 是 Debian Linux 的一個變體。
+    > 💁 請記住，Raspberry Pi OS 是 Debian Linux 的一種版本。
 
-* 如果你沒有使用 Raspberry Pi，但有一台 Linux 計算機，你可以運行 IoT Edge 運行時。按照 [Microsoft Docs 上的 Azure IoT Edge for Linux 安裝指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 安裝 IoT Edge 並設置連接字串。
+* 如果您沒有使用 Raspberry Pi，但有一台 Linux 電腦，您可以在上面執行 IoT Edge 執行階段。請依照 [Microsoft 文件中的「安裝適用於 Linux 的 Azure IoT Edge」指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) 安裝 IoT Edge 並設定連接字串。
 
-* 如果你使用的是 Windows，你可以通過在 Linux 虛擬機中安裝 IoT Edge 運行時，按照 [Microsoft Docs 上的快速入門指南](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime) 中的相關部分進行操作。當你到達 *部署模組* 部分時可以停止。
+<em> 如果您使用 Windows，可以依照 [Microsoft 文件中「將第一個 IoT Edge 模組部署至 Windows 裝置」快速入門的「安裝並啟動 IoT Edge 執行階段」一節](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime)進行操作，在到達 </em>部署模組* 一節時即可停止。
 
-* 如果你使用的是 macOS，你可以在雲端創建一個虛擬機（VM）作為你的 IoT Edge 設備。這些是你可以在雲端創建並通過網際網路訪問的計算機。你可以創建一個安裝了 IoT Edge 的 Linux VM。按照 [創建運行 IoT Edge 的虛擬機指南](vm-iotedge.md) 獲取相關指導。
+* 如果您使用 macOS，可以在雲端建立一部虛擬機器 (VM) 作為 IoT Edge 裝置使用。您可以在雲端建立這類電腦，並透過網際網路存取。您可以建立一部已安裝 IoT Edge 的 Linux VM。請依照 [建立執行 IoT Edge 的虛擬機器指南](vm-iotedge.md) 中的指示操作。
 
-## 導出模型
+## 匯出模型
 
-要在邊緣運行分類器，需要從 Custom Vision 導出它。Custom Vision 可以生成兩種類型的模型——標準模型和緊湊型模型。緊湊型模型使用各種技術減小模型的大小，使其足夠小以便下載並部署到物聯網設備上。
+若要在邊緣執行分類器，必須先從 Custom Vision 匯出。Custom Vision 可以產生兩種類型的模型：標準模型和精簡模型。精簡模型會運用各種技術縮小模型大小，使其小到足以下載並部署至 IoT 裝置。
 
-當你創建圖像分類器時，你使用了 *Food* 域，這是針對食品圖像訓練優化的模型版本。在 Custom Vision 中，你可以更改專案的域，使用你的訓練數據來訓練具有新域的新模型。Custom Vision 支援的所有域都提供標準和緊湊型版本。
+建立影像分類器時，您使用了 *Food* 網域，這個模型版本經過最佳化，適合使用食物影像進行訓練。在 Custom Vision 中，您可以變更專案的網域，並使用訓練資料，以新的網域訓練新模型。Custom Vision 支援的所有網域都有標準和精簡版本。
 
-### 任務 - 使用 Food（緊湊型）域訓練模型
-1. 開啟 [CustomVision.ai](https://customvision.ai) 的 Custom Vision 入口網站，並登入（如果尚未開啟）。然後打開你的 `fruit-quality-detector` 專案。
+### 工作 - 使用 Food (精簡) 網域訓練模型
 
-1. 選擇 **Settings** 按鈕（⚙ 圖示）。
+1. 前往 [CustomVision.ai](https://customvision.ai) 登入（如果您尚未登入），然後開啟您的 `fruit-quality-detector` 專案。
 
-1. 在 *Domains* 清單中，選擇 *Food (compact)*。
+1. 選取 **Settings** 按鈕 (⚙ 圖示)
 
-1. 在 *Export Capabilities* 下，確認選擇了 *Basic platforms (Tensorflow, CoreML, ONNX, ...)*。
+1. 在 *Domains* 清單中，選取 *Food (精簡)*
 
-1. 在設定頁面的底部，選擇 **Save Changes**。
+1. 在 <em>匯出功能</em>, 確認 *基本平台 (Tensorflow、CoreML、ONNX 等)* 已選取。
 
-1. 使用 **Train** 按鈕重新訓練模型，選擇 *Quick training*。
+1. 在「設定」頁面底部，選取 <strong>儲存變更</strong>.
 
-### 任務 - 匯出你的模型
+1. 使用 <strong>訓練</strong> 按鈕重新訓練模型，並選取 <em>快速訓練</em>.
 
-模型訓練完成後，需要將其匯出為容器。
+### 工作 - 匯出模型
 
-1. 選擇 **Performance** 標籤，找到使用 compact domain 訓練的最新迭代版本。
+模型訓練完成後，必須將它匯出為容器。
 
-1. 點擊頂部的 **Export** 按鈕。
+1. 選取 <strong>效能</strong> 索引標籤，並找到使用精簡網域訓練的最新反覆項目。
 
-1. 選擇 **DockerFile**，然後選擇與你的邊緣設備匹配的版本：
+1. 選取 <strong>匯出</strong> 按鈕。
 
-    * 如果你在 Linux 電腦、Windows 電腦或虛擬機上運行 IoT Edge，選擇 *Linux* 版本。
-    * 如果你在 Raspberry Pi 上運行 IoT Edge，選擇 *ARM (Raspberry Pi 3)* 版本。
+1. 選取 **DockerFile**, 然後選擇符合邊緣裝置的版本：
 
-> 🎓 Docker 是管理容器最受歡迎的工具之一，而 DockerFile 是一組用於設置容器的指令。
+    * 如果您在 Linux 電腦、Windows 電腦或虛擬機器上執行 IoT Edge，請選取 *Linux* 版本。
+    * 如果您在 Raspberry Pi 上執行 IoT Edge，請選取 *ARM (Raspberry Pi 3)* 版本。
 
-1. 選擇 **Export** 讓 Custom Vision 創建相關文件，然後點擊 **Download** 下載它們為壓縮檔案。
+    > 🎓 Docker 是最受歡迎的容器管理工具之一，而 DockerFile 是一組設定容器的指示。
 
-1. 將文件保存到你的電腦，然後解壓縮該資料夾。
+1. 選取 <strong>匯出</strong> 讓 Custom Vision 建立相關檔案，然後 <strong>下載</strong> 以 zip 檔案下載。
 
-## 為部署準備容器
+1. 將檔案儲存到電腦，然後解壓縮資料夾。
 
-![容器被構建後推送到容器註冊表，然後通過 IoT Edge 從容器註冊表部署到邊緣設備](../../../../../translated_images/zh-TW/container-edge-flow.c246050dd60ceefd.webp)
+## 準備要部署的容器
 
-下載模型後，需要將其構建為容器，然後推送到容器註冊表——一個可以存儲容器的線上位置。IoT Edge 可以從註冊表下載容器並推送到你的設備。
+![容器會先建置並推送至容器登錄，接著透過 IoT Edge 從容器登錄部署到邊緣裝置](../../../../../translated_images/zh-TW/container-edge-flow.c246050dd60ceefd.webp)
+
+下載模型後，必須將它建置成容器，然後推送至容器登錄，也就是用來儲存容器的線上位置。接著 IoT Edge 可以從登錄下載容器，並推送到您的裝置。
 
 ![Azure Container Registry 標誌](../../../../../translated_images/zh-TW/azure-container-registry-logo.09494206991d4b29.webp)
 
-本課程中使用的容器註冊表是 Azure Container Registry。這不是免費服務，因此為了節省費用，請確保在完成後[清理你的專案](../../../clean-up.md)。
+本課程將使用 Azure Container Registry 作為容器登錄。這不是免費服務，因此為了節省費用，請務必在完成後 [清除您的專案](../../../clean-up.md) 。
 
-> 💁 你可以在 [Azure Container Registry 價格頁面](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn) 查看使用 Azure Container Registry 的費用。
+> 💁 您可以在此查看使用 Azure Container Registry 的費用： [Azure Container Registry 定價頁面](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### 任務 - 安裝 Docker
+### 工作 - 安裝 Docker
 
-要構建和部署分類器，你可能需要安裝 [Docker](https://www.docker.com/)。
+若要建置及部署分類器，您可能需要安裝 [Docker](https://www.docker.com/).
 
-只有當你計劃從與安裝 IoT Edge 的設備不同的設備構建容器時，才需要這樣做——安裝 IoT Edge 的過程中已經為你安裝了 Docker。
+只有在您打算使用與安裝 IoT Edge 的裝置不同的裝置來建置容器時，才需要執行此步驟；安裝 IoT Edge 時會一併為您安裝 Docker。
 
-1. 如果你在與 IoT Edge 設備不同的設備上構建 Docker 容器，請按照 [Docker 安裝頁面](https://www.docker.com/products/docker-desktop) 的指示安裝 Docker Desktop 或 Docker 引擎。安裝後確保其正在運行。
+1. 如果您是在不同於 IoT Edge 裝置的另一台裝置上建置 Docker 容器，請依照 [Docker 安裝頁面](https://www.docker.com/products/docker-desktop) 上的 Docker 安裝指示安裝 Docker Desktop 或 Docker 引擎。安裝後請確認它正在執行。
 
-### 任務 - 創建容器註冊表資源
+### 工作 - 建立容器登錄資源
 
-1. 從終端或命令提示符運行以下命令以創建 Azure Container Registry 資源：
+1. 在終端機或命令提示字元中執行下列命令，以建立 Azure Container Registry 資源：
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
                   --name <Container registry name>
     ```
 
-    將 `<Container registry name>` 替換為容器註冊表的唯一名稱，只能使用字母和數字。可以基於 `fruitqualitydetector` 命名。此名稱將成為訪問容器註冊表的 URL 的一部分，因此需要全域唯一。
+    將 `<Container registry name>` 替換為容器登錄的唯一名稱，只能使用字母和數字。名稱可根據 `fruitqualitydetector`來命名。此名稱會成為存取容器登錄之 URL 的一部分，因此必須是全域唯一的。
 
-1. 使用以下命令登入 Azure Container Registry：
+1. 使用下列命令登入 Azure Container Registry：
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    將 `<Container registry name>` 替換為您為容器登錄使用的名稱。
 
-1. 將容器註冊表設置為管理模式，以便生成密碼，使用以下命令：
+1. 使用下列命令將容器登錄設為管理員模式，以便產生密碼：
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    將 `<Container registry name>` 替換為您為容器登錄使用的名稱。
 
-1. 使用以下命令生成容器註冊表的密碼：
+1. 使用下列命令為容器登錄產生密碼：
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
                              --name <Container registry name>
     ```
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    將 `<Container registry name>` 替換為您為容器登錄使用的名稱。
 
-    複製 `PASSWORD` 的值，稍後會用到。
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### 任務 - 構建你的容器
+### 工作 - 建置容器
 
-從 Custom Vision 下載的內容是一個 DockerFile，包含如何構建容器的指令，以及將在容器內運行的應用程式代碼，用於託管你的 Custom Vision 模型和一個 REST API。你可以使用 Docker 從 DockerFile 構建一個標記的容器，然後將其推送到容器註冊表。
+您從 Custom Vision 下載的內容包含 DockerFile，其中提供容器的建置指示，以及會在容器內執行的應用程式程式碼，用來裝載自訂視覺模型，並提供呼叫模型的 REST API。您可以使用 Docker，從 DockerFile 建置已加上標籤的容器，然後將它推送至容器登錄。
 
-> 🎓 容器會被賦予一個標籤，定義其名稱和版本。當需要更新容器時，可以使用相同的標籤但較新的版本進行構建。
+> 🎓 容器會有一個標籤，用來定義其名稱和版本。需要更新容器時，您可以使用相同標籤建置較新版本。
 
-1. 打開終端或命令提示符，導航到從 Custom Vision 下載的解壓縮模型。
+1. 開啟終端機或命令提示字元，並前往從 Custom Vision 下載後解壓縮的模型資料夾。
 
-1. 運行以下命令來構建和標記映像：
+1. 執行下列命令以建置映像並加上標籤：
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    將 `<platform>` 替換為此容器將運行的平台。如果你在 Raspberry Pi 上運行 IoT Edge，設置為 `linux/armhf`，否則設置為 `linux/amd64`。
+    將 `<platform>` 替換為此容器將執行的平台。如果您在 Raspberry Pi 上執行 IoT Edge，請設為 `linux/armhf`；否則請設為 `linux/amd64`.
 
-    > 💁 如果你在運行 IoT Edge 的設備上運行此命令，例如在 Raspberry Pi 上運行，可以省略 `--platform <platform>` 部分，因為它默認為當前平台。
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 如果你在 Linux 或 Raspberry Pi OS 上運行，可能需要使用 `sudo` 運行此命令。
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker 將構建映像，配置所需的所有軟件。映像將被標記為 `classifier:v1`。
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### 任務 - 將容器推送到容器註冊表
+### 工作 - 將容器推送至容器登錄
 
-1. 使用以下命令將容器推送到容器註冊表：
+1. 使用下列命令將容器推送至容器登錄：
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    將 `<Container registry name>` 替換為您為容器登錄使用的名稱。
 
-    > 💁 如果你在 Linux 上運行，可能需要使用 `sudo` 運行此命令。
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    容器將被推送到容器註冊表。
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. 為了驗證推送，可以使用以下命令列出註冊表中的容器：
+1. 若要確認推送成功，可以使用下列命令列出登錄中的容器：
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    將 `<Container registry name>` 替換為你用於容器註冊表的名稱。
+    將 `<Container registry name>` 替換為您為容器登錄使用的名稱。
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -360,17 +361,17 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
     classifier
     ```
 
-    你將在輸出中看到你的分類器。
+    輸出中會列出您的分類器。
 
-## 部署你的容器
+## 部署容器
 
-現在可以將容器部署到你的 IoT Edge 設備。要部署，你需要定義一個部署清單——一個列出將部署到邊緣設備的模組的 JSON 文件。
+現在可以將容器部署至 IoT Edge 裝置。若要部署，您必須定義部署資訊清單，也就是列出將部署至邊緣裝置之模組的 JSON 文件。
 
-### 任務 - 創建部署清單
+### 工作 - 建立部署資訊清單
 
-1. 在電腦上某處創建一個名為 `deployment.json` 的新文件。
+1. 在電腦上的某個位置建立名為 `deployment.json` 的新檔案。
 
-1. 在此文件中添加以下內容：
+1. 將以下內容新增至此檔案：
 
     ```json
     {
@@ -441,13 +442,13 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
     }
     ```
 
-    > 💁 你可以在 [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) 資料夾中找到此文件。
+    > 💁 您可以在 [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) 資料夾中找到此檔案。
 
-    將三個 `<Container registry name>` 替換為你用於容器註冊表的名稱。一個在 `ImageClassifier` 模組部分，另外兩個在 `registryCredentials` 部分。
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    將 `registryCredentials` 部分中的 `<Container registry password>` 替換為你的容器註冊表密碼。
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. 從包含部署清單的資料夾運行以下命令：
+1. 在包含部署資訊清單的資料夾中，執行下列命令：
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -455,39 +456,39 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
                             --hub-name <hub_name>
     ```
 
-    將 `<hub_name>` 替換為你的 IoT Hub 的名稱。
+    將 `<hub_name>` 替換為您的 IoT Hub 名稱。
 
-    圖像分類器模組將被部署到你的邊緣設備。
+    The image classifier module will be deployed to your edge device.
 
-### 任務 - 驗證分類器是否正在運行
+### 工作 - 確認分類器正在執行
 
-1. 連接到 IoT Edge 設備：
+1. 連線至 IoT Edge 裝置：
 
-    * 如果你使用 Raspberry Pi 運行 IoT Edge，通過終端使用 ssh 連接，或者通過 VS Code 的遠程 SSH 會話連接。
-    * 如果你在 Windows 上的 Linux 容器中運行 IoT Edge，按照 [驗證成功配置指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) 的步驟連接到 IoT Edge 設備。
-    * 如果你在虛擬機上運行 IoT Edge，可以使用創建虛擬機時設置的 `adminUsername` 和 `password`，以及 IP 地址或 DNS 名稱通過 SSH 進行連接：
+    * 如果您使用 Raspberry Pi 執行 IoT Edge，請從終端機使用 SSH 連線，或在 VS Code 中透過遠端 SSH 工作階段連線
+    * 如果您是在 Windows 上的 Linux 容器中執行 IoT Edge，請依照 [確認設定成功指南](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) 中的步驟連線至 IoT Edge 裝置。
+    * 如果您是在虛擬機器上執行 IoT Edge，可以使用 `adminUsername` 和 `password` 在建立 VM 時設定的資訊透過 SSH 登入該機器，並使用 IP 位址或 DNS 名稱：
 
         ```sh
         ssh <adminUsername>@<IP address>
         ```
 
-        或：
+        或者：
 
         ```sh
         ssh <adminUsername>@<DNS Name>
         ```
 
-        當提示時輸入你的密碼。
+        出現提示時輸入密碼
 
-1. 連接後，運行以下命令以獲取 IoT Edge 模組列表：
+1. 連線後，執行下列命令以取得 IoT Edge 模組清單：
 
     ```sh
     iotedge list
     ```
 
-    > 💁 你可能需要使用 `sudo` 運行此命令。
+    > 💁 您可能需要使用 `sudo`.
 
-    你將看到正在運行的模組：
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. 使用以下命令檢查圖像分類器模組的日誌：
+1. 搭配下列命令查看影像分類器模組的記錄：
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 你可能需要使用 `sudo` 運行此命令。
+    > 💁 您可能需要使用 `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### 任務 - 測試圖像分類器
+### 工作 - 測試影像分類器
 
-1. 你可以使用 CURL 測試圖像分類器，使用運行 IoT Edge 代理的電腦的 IP 地址或主機名。找到 IP 地址：
+1. 您可以使用 CURL，以執行 IoT Edge 代理程式之電腦的 IP 位址或主機名稱測試影像分類器。找出 IP 位址：
 
-    * 如果你在運行 IoT Edge 的同一台機器上，可以使用 `localhost` 作為主機名。
-    * 如果你使用虛擬機，可以使用虛擬機的 IP 地址或 DNS 名稱。
-    * 否則，你可以獲取運行 IoT Edge 的機器的 IP 地址：
-      * 在 Windows 10 上，請參考 [查找你的 IP 地址指南](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)。
-      * 在 macOS 上，請參考 [如何在 Mac 上查找 IP 地址指南](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)。
-      * 在 Linux 上，請參考 [如何在 Linux 中查找 IP 地址指南](https://opensource.com/article/18/5/how-find-ip-address-linux) 中的查找私有 IP 地址部分。
+    * 如果您使用的就是執行 IoT Edge 的同一台電腦，可以使用 `localhost` 作為主機名稱。
+    * 如果您使用 VM，可以使用 VM 的 IP 位址或 DNS 名稱
+    * 否則，您可以取得執行 IoT Edge 之電腦的 IP 位址：
+      * 在 Windows 10 上，請依照 [尋找 IP 位址指南](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * 在 macOS 上，請參閱 [如何在 Mac 上尋找 IP 位址指南](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * 在 Linux 上，請參閱 [如何在 Linux 中尋找 IP 位址指南](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. 你可以使用本地文件運行以下 curl 命令測試容器：
+1. 您可以執行下列 curl 命令，使用本機檔案測試容器：
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
          --data-binary '@<file_Name>' 
     ```
 
-    將 `<IP address or name>` 替換為運行 IoT Edge 的電腦的 IP 地址或主機名。將 `<file_Name>` 替換為要測試的文件名稱。
+    將 `<IP address or name>` 替換為執行 IoT Edge 之電腦的 IP 位址或主機名稱。將 `<file_Name>` 替換為要測試的檔案名稱。
 
-    你將在輸出中看到預測結果：
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,48 +569,52 @@ IoT Edge 從 *容器* 運行代碼——這些是與計算機上的其他應用�
     }
     ```
 
-    > 💁 這裡不需要提供預測金鑰，因為這不是使用 Azure 資源。相反，安全性將基於內部網絡的內部安全需求進行配置，而不是依賴公共端點和 API 金鑰。
+    > 💁 此處不需要提供預測金鑰，因為這裡沒有使用 Azure 資源。相反地，安全性會根據內部安全需求在內部網路上進行設定，而不是依賴公用端點和 API 金鑰。
 
-## 使用你的 IoT Edge 設備
+## 使用 IoT Edge 裝置
 
-現在你的圖像分類器已部署到 IoT Edge 設備，你可以從 IoT 設備使用它。
+現在，影像分類器已部署至 IoT Edge 裝置，您可以從 IoT 裝置使用它。
 
-### 任務 - 使用你的 IoT Edge 設備
+### 工作 - 使用 IoT Edge 裝置
 
-按照相關指南使用 IoT Edge 分類器進行圖像分類：
+依照相關指南，使用 IoT Edge 分類器分類影像：
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [單板電腦 - Raspberry Pi/虛擬 IoT 設備](single-board-computer.md)
+* [單板電腦 - Raspberry Pi/虛擬 IoT 裝置](single-board-computer.md)
 
-### 模型重新訓練
+### 重新訓練模型
 
-在 IoT Edge 上運行圖像分類器的一個缺點是它們不會連接到你的 Custom Vision 專案。如果你查看 Custom Vision 的 **Predictions** 標籤，將看不到使用基於 Edge 的分類器分類的圖像。
+在 IoT Edge 上執行影像分類器的缺點之一，是它們不會連線至您的 Custom Vision 專案。如果您查看 Custom Vision 中的 <strong>預測</strong> 索引標籤，就不會看到使用以 Edge 為基礎的分類器分類的影像。
 
-這是預期行為——圖像不會被發送到雲端進行分類，因此它們不會在雲端可用。使用 IoT Edge 的一個優勢是隱私，確保圖像不會離開你的網絡，另一個優勢是可以離線工作，因此不依賴於設備無法連接網絡時上傳圖像。缺點是改進你的模型——你需要實現另一種方式來存儲圖像，這些圖像可以手動重新分類以改進和重新訓練圖像分類器。
+這是預期的行為：影像不會傳送到雲端進行分類，因此不會出現在雲端中。使用 IoT Edge 的優點之一是保障隱私，確保影像不會離開您的網路；另一個優點是能夠離線運作，因此在裝置沒有網際網路連線時，不必依賴上傳影像。缺點是改進模型較為困難：您需要採用其他方式儲存影像，才能手動重新分類，進而改進並重新訓練影像分類器。
 
-✅ 思考如何上傳圖像以重新訓練分類器。
+✅ 思考如何上傳影像以重新訓練分類器。
 
 ---
 
 ## 🚀 挑戰
 
-在邊緣設備上運行 AI 模型可能比在雲端更快——網絡跳躍更短。但也可能更慢，因為運行模型的硬件可能不如雲端強大。
+在邊緣裝置上執行 AI 模型可能比在雲端更快，因為網路傳輸距離較短。但速度也可能較慢，因為執行模型的硬體可能不如雲端強大。
 
-進行一些計時，並比較調用邊緣設備是否比調用雲端更快或更慢？思考解釋差異或缺乏差異的原因。研究如何使用專用硬件在邊緣上更快地運行 AI 模型。
+進行一些計時，比較呼叫邊緣裝置和呼叫雲端哪一個較快。思考造成差異或沒有差異的原因。研究如何使用專用硬體加快在邊緣執行 AI 模型的速度。
 
 ## 課後測驗
 
 [課後測驗](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## 回顧與自學
+## 複習與自學
 
-* 閱讀更多關於容器的內容，請參考 [Wikipedia 上的作業系統級虛擬化頁面](https://wikipedia.org/wiki/OS-level_virtualization)。
-* 閱讀更多有關邊緣計算的內容，重點探討5G如何幫助擴展邊緣計算，請參考[NetworkWorld上的文章「什麼是邊緣計算及其重要性？」](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* 透過觀看[Microsoft Channel9上的Learn Live節目「學習如何在邊緣上的預建AI服務中使用Azure IoT Edge進行語言檢測」](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)，了解更多在IoT Edge上運行AI服務的知識
+* 深入了解容器，請參閱 [維基百科上的作業系統層級虛擬化頁面](https://wikipedia.org/wiki/OS-level_virtualization)
+* 深入了解邊緣運算，特別是 5G 如何協助擴展邊緣運算，請參閱 [NetworkWorld 上「什麼是邊緣運算，以及為何重要？」一文](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* 觀看以下影片，進一步了解在 IoT Edge 中執行 AI 服務： [Microsoft Channel9 Learn Live 節目「了解如何在 Edge 上使用 Azure IoT Edge 預先建置的 AI 服務進行語言偵測」](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## 作業
 
-[在邊緣上運行其他服務](assignment.md)
+[在邊緣執行其他服務](assignment.md)
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

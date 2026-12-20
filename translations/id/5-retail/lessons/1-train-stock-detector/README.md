@@ -1,12 +1,12 @@
-# Melatih Detektor Stok
+# Latih detektor stok
 
-![Ikhtisar sketchnote dari pelajaran ini](../../../../../translated_images/id/lesson-19.cf6973cecadf080c.webp)
+![Gambaran umum pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/id/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk versi yang lebih besar.
+> Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik gambar untuk melihat versi yang lebih besar.
 
-Video ini memberikan gambaran tentang Deteksi Objek menggunakan layanan Azure Custom Vision, layanan yang akan dibahas dalam pelajaran ini.
+Video ini memberikan gambaran umum tentang Deteksi Objek menggunakan layanan Azure Custom Vision, layanan yang akan dibahas dalam pelajaran ini.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Deteksi Objek Jadi Mudah | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
 > 🎥 Klik gambar di atas untuk menonton video
 
@@ -14,160 +14,160 @@ Video ini memberikan gambaran tentang Deteksi Objek menggunakan layanan Azure Cu
 
 [Kuis sebelum pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
-## Pengantar
+## Pendahuluan
 
-Dalam proyek sebelumnya, Anda menggunakan AI untuk melatih pengklasifikasi gambar - model yang dapat menentukan apakah sebuah gambar mengandung sesuatu, seperti buah matang atau buah yang belum matang. Jenis model AI lain yang dapat digunakan dengan gambar adalah deteksi objek. Model ini tidak mengklasifikasikan gambar berdasarkan tag, melainkan dilatih untuk mengenali objek, dan dapat menemukannya dalam gambar, tidak hanya mendeteksi bahwa gambar tersebut ada, tetapi juga mendeteksi di mana objek tersebut berada dalam gambar. Hal ini memungkinkan Anda untuk menghitung jumlah objek dalam gambar.
+Pada proyek sebelumnya, Anda menggunakan AI untuk melatih pengklasifikasi gambar—model yang dapat mengetahui apakah sebuah gambar berisi sesuatu, seperti buah matang atau buah mentah. Jenis model AI lain yang dapat digunakan dengan gambar adalah deteksi objek. Model ini tidak mengklasifikasikan gambar berdasarkan tag, melainkan dilatih untuk mengenali objek dan menemukannya di dalam gambar. Model ini tidak hanya mendeteksi keberadaan objek di dalam gambar, tetapi juga lokasinya. Dengan demikian, Anda dapat menghitung objek dalam gambar.
 
-Dalam pelajaran ini, Anda akan mempelajari tentang deteksi objek, termasuk bagaimana hal itu dapat digunakan dalam ritel. Anda juga akan belajar cara melatih detektor objek di cloud.
+Dalam pelajaran ini, Anda akan mempelajari deteksi objek, termasuk penggunaannya dalam ritel. Anda juga akan mempelajari cara melatih detektor objek di cloud.
 
-Dalam pelajaran ini kita akan membahas:
+Dalam pelajaran ini, kita akan membahas:
 
-* [Deteksi objek](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Menggunakan deteksi objek dalam ritel](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Melatih detektor objek](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Menguji detektor objek Anda](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Melatih ulang detektor objek Anda](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Deteksi objek](#object-detection)
+* [Menggunakan deteksi objek dalam ritel](#use-object-detection-in-retail)
+* [Melatih detektor objek](#train-an-object-detector)
+* [Menguji detektor objek](#test-your-object-detector)
+* [Melatih ulang detektor objek](#retrain-your-object-detector)
 
 ## Deteksi objek
 
-Deteksi objek melibatkan pendeteksian objek dalam gambar menggunakan AI. Berbeda dengan pengklasifikasi gambar yang Anda latih dalam proyek terakhir, deteksi objek bukan tentang memprediksi tag terbaik untuk keseluruhan gambar, tetapi untuk menemukan satu atau lebih objek dalam gambar.
+Deteksi objek melibatkan penggunaan AI untuk mendeteksi objek dalam gambar. Berbeda dengan pengklasifikasi gambar yang Anda latih pada proyek sebelumnya, deteksi objek bukan tentang memprediksi tag terbaik untuk gambar secara keseluruhan, melainkan menemukan satu atau beberapa objek dalam gambar.
 
-### Deteksi objek vs klasifikasi gambar
+### Deteksi objek vs. klasifikasi gambar
 
-Klasifikasi gambar adalah tentang mengklasifikasikan keseluruhan gambar - apa probabilitas bahwa keseluruhan gambar cocok dengan setiap tag. Anda akan mendapatkan kembali probabilitas untuk setiap tag yang digunakan untuk melatih model.
+Klasifikasi gambar adalah tentang mengklasifikasikan gambar secara keseluruhan—berapa probabilitas bahwa seluruh gambar cocok dengan setiap tag. Anda akan mendapatkan probabilitas untuk setiap tag yang digunakan untuk melatih model.
 
 ![Klasifikasi gambar kacang mete dan pasta tomat](../../../../../translated_images/id/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-Dalam contoh di atas, dua gambar diklasifikasikan menggunakan model yang dilatih untuk mengklasifikasikan wadah kacang mete atau kaleng pasta tomat. Gambar pertama adalah wadah kacang mete, dan memiliki dua hasil dari pengklasifikasi gambar:
+Pada contoh di atas, dua gambar diklasifikasikan menggunakan model yang dilatih untuk mengklasifikasikan wadah kacang mete atau kaleng pasta tomat. Gambar pertama adalah wadah kacang mete, dan pengklasifikasi gambar memberikan dua hasil:
 
 | Tag            | Probabilitas |
 | -------------- | ----------: |
-| `kacang mete`  | 98.4%       |
-| `pasta tomat`  | 1.6%        |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
 Gambar kedua adalah kaleng pasta tomat, dan hasilnya adalah:
 
 | Tag            | Probabilitas |
 | -------------- | ----------: |
-| `kacang mete`  | 0.7%        |
-| `pasta tomat`  | 99.3%       |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Anda dapat menggunakan nilai-nilai ini dengan persentase ambang batas untuk memprediksi apa yang ada dalam gambar. Tetapi bagaimana jika sebuah gambar berisi beberapa kaleng pasta tomat, atau baik kacang mete maupun pasta tomat? Hasilnya mungkin tidak memberikan apa yang Anda inginkan. Di sinilah deteksi objek berperan.
+Anda dapat menggunakan nilai-nilai ini dengan persentase ambang untuk memprediksi isi gambar. Namun, bagaimana jika sebuah gambar berisi beberapa kaleng pasta tomat, atau kacang mete sekaligus pasta tomat? Hasilnya mungkin tidak akan memberikan informasi yang Anda inginkan. Di sinilah deteksi objek berguna.
 
-Deteksi objek melibatkan pelatihan model untuk mengenali objek. Alih-alih memberikan gambar yang berisi objek dan memberitahunya bahwa setiap gambar adalah satu tag atau lainnya, Anda menyoroti bagian gambar yang berisi objek tertentu, dan memberi tag pada bagian tersebut. Anda dapat memberi tag pada satu objek dalam gambar atau beberapa objek. Dengan cara ini model belajar seperti apa objek itu sendiri, bukan hanya seperti apa gambar yang berisi objek tersebut.
+Deteksi objek melibatkan pelatihan model untuk mengenali objek. Alih-alih memberinya gambar yang berisi objek dan memberi tahu bahwa setiap gambar memiliki satu tag atau tag lainnya, Anda menandai bagian gambar yang berisi objek tertentu, lalu memberi tag pada bagian tersebut. Anda dapat menandai satu objek atau beberapa objek dalam satu gambar. Dengan demikian, model mempelajari seperti apa objek itu sendiri, bukan hanya seperti apa gambar yang memuat objek tersebut.
 
-Ketika Anda kemudian menggunakannya untuk memprediksi gambar, alih-alih mendapatkan kembali daftar tag dan persentase, Anda mendapatkan kembali daftar objek yang terdeteksi, dengan kotak pembatas dan probabilitas bahwa objek tersebut cocok dengan tag yang diberikan.
+Saat Anda menggunakannya untuk memprediksi isi gambar, hasilnya bukan lagi daftar tag dan persentase, melainkan daftar objek yang terdeteksi beserta kotak pembatas dan probabilitas bahwa objek tersebut cocok dengan tag yang ditetapkan.
 
-> 🎓 *Kotak pembatas* adalah kotak di sekitar objek.
+> 🎓 *Kotak pembatas* adalah kotak yang mengelilingi suatu objek.
 
 ![Deteksi objek kacang mete dan pasta tomat](../../../../../translated_images/id/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-Gambar di atas berisi wadah kacang mete dan tiga kaleng pasta tomat. Detektor objek mendeteksi kacang mete, mengembalikan kotak pembatas yang berisi kacang mete dengan persentase kemungkinan bahwa kotak pembatas berisi objek, dalam hal ini 97.6%. Detektor objek juga mendeteksi tiga kaleng pasta tomat, dan memberikan tiga kotak pembatas terpisah, satu untuk setiap kaleng yang terdeteksi, dan masing-masing memiliki probabilitas persentase bahwa kotak pembatas berisi kaleng pasta tomat.
+Gambar di atas berisi sebuah wadah kacang mete dan tiga kaleng pasta tomat. Detektor objek mendeteksi kacang mete dan mengembalikan kotak pembatas yang mencakup kacang mete, beserta persentase kemungkinan bahwa kotak pembatas tersebut berisi objek itu—dalam kasus ini, 97,6%. Detektor objek juga mendeteksi tiga kaleng pasta tomat dan memberikan tiga kotak pembatas terpisah, satu untuk setiap kaleng yang terdeteksi, masing-masing dengan persentase probabilitas bahwa kotak pembatas tersebut berisi kaleng pasta tomat.
 
-✅ Pikirkan beberapa skenario berbeda di mana Anda mungkin ingin menggunakan model AI berbasis gambar. Mana yang membutuhkan klasifikasi, dan mana yang membutuhkan deteksi objek?
+✅ Pikirkan beberapa skenario berbeda yang mungkin ingin Anda gunakan untuk model AI berbasis gambar. Skenario mana yang memerlukan klasifikasi, dan mana yang memerlukan deteksi objek?
 
-### Bagaimana deteksi objek bekerja
+### Cara kerja deteksi objek
 
-Deteksi objek menggunakan model ML yang kompleks. Model ini bekerja dengan membagi gambar menjadi beberapa sel, lalu memeriksa apakah pusat kotak pembatas adalah pusat gambar yang cocok dengan salah satu gambar yang digunakan untuk melatih model. Anda dapat menganggap ini seperti menjalankan pengklasifikasi gambar di berbagai bagian gambar untuk mencari kecocokan.
+Deteksi objek menggunakan model ML yang kompleks. Model ini bekerja dengan membagi gambar menjadi beberapa sel, lalu memeriksa apakah titik tengah kotak pembatas merupakan titik tengah gambar yang cocok dengan salah satu gambar yang digunakan untuk melatih model. Anda dapat membayangkannya seperti menjalankan pengklasifikasi gambar pada berbagai bagian gambar untuk mencari kecocokan.
 
-> 💁 Ini adalah penyederhanaan yang sangat drastis. Ada banyak teknik untuk deteksi objek, dan Anda dapat membaca lebih lanjut tentangnya di [halaman Deteksi Objek di Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Ini adalah penyederhanaan yang sangat drastis. Ada banyak teknik untuk deteksi objek, dan Anda dapat membaca lebih lanjut di [halaman Deteksi objek di Wikipedia](https://wikipedia.org/wiki/Object_detection).
 
-Ada sejumlah model berbeda yang dapat melakukan deteksi objek. Salah satu model yang terkenal adalah [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), yang sangat cepat dan dapat mendeteksi 20 kelas objek berbeda, seperti orang, anjing, botol, dan mobil.
+Ada sejumlah model berbeda yang dapat melakukan deteksi objek. Salah satu model yang sangat terkenal adalah [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), yang sangat cepat dan dapat mendeteksi 20 kelas objek berbeda, seperti orang, anjing, botol, dan mobil.
 
-✅ Baca lebih lanjut tentang model YOLO di [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
+✅ Pelajari model YOLO di [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Model deteksi objek dapat dilatih ulang menggunakan transfer learning untuk mendeteksi objek khusus.
+Model deteksi objek dapat dilatih ulang menggunakan pembelajaran transfer untuk mendeteksi objek khusus.
 
 ## Menggunakan deteksi objek dalam ritel
 
-Deteksi objek memiliki banyak kegunaan dalam ritel. Beberapa di antaranya termasuk:
+Deteksi objek memiliki banyak kegunaan dalam ritel. Beberapa di antaranya:
 
-* **Pemeriksaan dan penghitungan stok** - mengenali ketika stok rendah di rak. Jika stok terlalu rendah, notifikasi dapat dikirim ke staf atau robot untuk mengisi ulang rak.
-* **Deteksi masker** - di toko dengan kebijakan masker selama acara kesehatan masyarakat, deteksi objek dapat mengenali orang dengan masker dan tanpa masker.
-* **Penagihan otomatis** - mendeteksi barang yang diambil dari rak di toko otomatis dan menagih pelanggan dengan tepat.
-* **Deteksi bahaya** - mengenali barang yang rusak di lantai, atau cairan yang tumpah, dan memberi tahu kru pembersih.
+* **Memeriksa dan menghitung stok** — mengenali saat stok di rak menipis. Jika stok terlalu sedikit, pemberitahuan dapat dikirim kepada staf atau robot untuk mengisi kembali rak.
+* **deteksi masker** — di toko yang menerapkan kebijakan masker selama kejadian kesehatan masyarakat, deteksi objek dapat mengenali orang yang memakai masker dan yang tidak.
+* **Penagihan otomatis** — mendeteksi barang yang diambil dari rak di toko otomatis dan menagih pelanggan dengan tepat.
+* **Deteksi bahaya** — mengenali barang pecah di lantai atau cairan yang tumpah, lalu memberi tahu petugas kebersihan.
 
-✅ Lakukan penelitian: Apa saja kegunaan lain dari deteksi objek dalam ritel?
+✅ Lakukan riset: Apa lagi kegunaan deteksi objek dalam ritel?
 
 ## Melatih detektor objek
 
-Anda dapat melatih detektor objek menggunakan Custom Vision, dengan cara yang mirip dengan bagaimana Anda melatih pengklasifikasi gambar.
+Anda dapat melatih detektor objek menggunakan Custom Vision, dengan cara yang mirip seperti saat melatih pengklasifikasi gambar.
 
 ### Tugas - membuat detektor objek
 
-1. Buat Resource Group untuk proyek ini dengan nama `stock-detector`.
+1. Buat Grup Sumber Daya untuk proyek ini bernama `stock-detector`
 
-1. Buat sumber daya pelatihan Custom Vision gratis, dan sumber daya prediksi Custom Vision gratis di grup sumber daya `stock-detector`. Beri nama mereka `stock-detector-training` dan `stock-detector-prediction`.
+1. Buat sumber daya pelatihan Custom Vision gratis dan sumber daya prediksi Custom Vision gratis di `stock-detector` grup sumber daya. Beri nama `stock-detector-training` dan `stock-detector-prediction`.
 
     > 💁 Anda hanya dapat memiliki satu sumber daya pelatihan dan prediksi gratis, jadi pastikan Anda telah membersihkan proyek dari pelajaran sebelumnya.
 
-    > ⚠️ Anda dapat merujuk ke [instruksi untuk membuat sumber daya pelatihan dan prediksi dari proyek 4, pelajaran 1 jika diperlukan](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Anda dapat merujuk ke [petunjuk untuk membuat sumber daya pelatihan dan prediksi dari proyek 4, pelajaran 1 jika diperlukan](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Luncurkan portal Custom Vision di [CustomVision.ai](https://customvision.ai), dan masuk dengan akun Microsoft yang Anda gunakan untuk akun Azure Anda.
+1. Buka portal Custom Vision di [CustomVision.ai](https://customvision.ai), lalu masuk dengan akun Microsoft yang Anda gunakan untuk akun Azure.
 
-1. Ikuti [Bagian Buat Proyek Baru dari panduan cepat Membangun detektor objek di dokumen Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) untuk membuat proyek Custom Vision baru. UI dapat berubah dan dokumen ini selalu menjadi referensi yang paling mutakhir.
+1. Ikuti bagian [Membuat proyek baru pada panduan cepat Membuat detektor objek di dokumentasi Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) untuk membuat proyek Custom Vision baru. Antarmuka pengguna mungkin berubah, dan dokumentasi ini selalu menjadi acuan terbaru.
 
     Beri nama proyek Anda `stock-detector`.
 
-    Saat Anda membuat proyek Anda, pastikan untuk menggunakan sumber daya `stock-detector-training` yang Anda buat sebelumnya. Gunakan tipe proyek *Object Detection*, dan domain *Products on Shelves*.
+    Saat membuat proyek, pastikan untuk menggunakan sumber daya `stock-detector-training` yang Anda buat sebelumnya. Gunakan jenis proyek *Deteksi Objek* dan domain *Produk di Rak* .
 
-    ![Pengaturan untuk proyek Custom Vision dengan nama diatur ke fruit-quality-detector, tanpa deskripsi, sumber daya diatur ke fruit-quality-detector-training, tipe proyek diatur ke classification, tipe klasifikasi diatur ke multi class dan domain diatur ke food](../../../../../translated_images/id/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![Pengaturan proyek Custom Vision dengan nama fruit-quality-detector, tanpa deskripsi, sumber daya fruit-quality-detector-training, jenis proyek klasifikasi, jenis klasifikasi multi kelas, dan domain makanan](../../../../../translated_images/id/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Domain produk di rak secara khusus ditargetkan untuk mendeteksi stok di rak toko. Baca lebih lanjut tentang berbagai domain di [Dokumentasi Pilih Domain di Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Domain produk di rak secara khusus ditujukan untuk mendeteksi stok di rak toko. Baca selengkapnya tentang berbagai domain di dokumentasi [Memilih domain di Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
-✅ Luangkan waktu untuk menjelajahi UI Custom Vision untuk detektor objek Anda.
+✅ Luangkan waktu untuk menjelajahi antarmuka pengguna Custom Vision bagi detektor objek Anda.
 
-### Tugas - melatih detektor objek Anda
+### Tugas - melatih detektor objek
 
-Untuk melatih model Anda, Anda akan membutuhkan serangkaian gambar yang berisi objek yang ingin Anda deteksi.
+Untuk melatih model, Anda memerlukan kumpulan gambar yang berisi objek yang ingin dideteksi.
 
-1. Kumpulkan gambar yang berisi objek untuk dideteksi. Anda akan membutuhkan setidaknya 15 gambar yang berisi setiap objek untuk dideteksi dari berbagai sudut dan dalam kondisi pencahayaan yang berbeda, tetapi semakin banyak semakin baik. Detektor objek ini menggunakan domain *Products on shelves*, jadi cobalah untuk mengatur objek seolah-olah mereka berada di rak toko. Anda juga akan membutuhkan beberapa gambar untuk menguji model. Jika Anda mendeteksi lebih dari satu objek, Anda akan membutuhkan beberapa gambar pengujian yang berisi semua objek.
+1. Kumpulkan gambar yang berisi objek yang ingin dideteksi. Anda memerlukan setidaknya 15 gambar untuk setiap objek yang akan dideteksi, dari berbagai sudut dan kondisi pencahayaan. Semakin banyak semakin baik. Detektor objek ini menggunakan domain *Produk di rak* , jadi cobalah menata objek seolah-olah berada di rak toko. Anda juga memerlukan beberapa gambar untuk menguji model. Jika Anda mendeteksi lebih dari satu objek, sediakan gambar pengujian yang berisi semua objek tersebut.
 
-    > 💁 Gambar dengan beberapa objek berbeda dihitung terhadap minimum 15 gambar untuk semua objek dalam gambar.
+    > 💁 Gambar dengan beberapa objek berbeda dihitung untuk memenuhi minimum 15 gambar bagi semua objek yang ada di dalam gambar.
 
-    Gambar Anda harus berupa png atau jpeg, lebih kecil dari 6MB. Jika Anda membuatnya dengan iPhone misalnya, mereka mungkin berupa gambar HEIC resolusi tinggi, jadi perlu dikonversi dan mungkin diperkecil. Semakin banyak gambar semakin baik, dan Anda harus memiliki jumlah yang serupa untuk objek matang dan belum matang.
+    Gambar Anda harus berformat png atau jpeg dan berukuran kurang dari 6 MB. Jika Anda membuatnya dengan iPhone, misalnya, gambar mungkin beresolusi tinggi dan berformat HEIC, sehingga perlu dikonversi dan mungkin diperkecil. Semakin banyak gambar semakin baik, dan jumlah gambar buah matang dan mentah sebaiknya seimbang.
 
-    Model ini dirancang untuk produk di rak, jadi cobalah untuk mengambil foto objek di rak.
+    Model ini dirancang untuk produk di rak, jadi cobalah memotret objek di rak.
 
-    Anda dapat menemukan beberapa gambar contoh yang dapat Anda gunakan di folder [images](../../../../../5-retail/lessons/1-train-stock-detector/images) dari kacang mete dan pasta tomat yang dapat Anda gunakan.
+    Anda dapat menemukan beberapa contoh gambar yang bisa digunakan di [folder images](../../../../../5-retail/lessons/1-train-stock-detector/images) berisi kacang mete dan pasta tomat yang dapat Anda gunakan.
 
-1. Ikuti [Bagian Unggah dan beri tag gambar dari panduan cepat Membangun detektor objek di dokumen Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) untuk mengunggah gambar pelatihan Anda. Buat tag yang relevan tergantung pada jenis objek yang ingin Anda deteksi.
+1. Ikuti bagian [Mengunggah dan memberi tag pada gambar di panduan cepat Membuat detektor objek pada dokumentasi Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) untuk mengunggah gambar pelatihan. Buat tag yang sesuai dengan jenis objek yang ingin dideteksi.
 
-    ![Dialog unggahan menunjukkan unggahan gambar pisang matang dan belum matang](../../../../../translated_images/id/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![Dialog pengunggahan yang menampilkan proses mengunggah gambar pisang matang dan mentah](../../../../../translated_images/id/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Saat Anda menggambar kotak pembatas untuk objek, buatlah kotak tersebut pas di sekitar objek. Mungkin membutuhkan waktu untuk menggambar semua gambar, tetapi alat ini akan mendeteksi apa yang dianggap sebagai kotak pembatas, membuatnya lebih cepat.
+    Saat menggambar kotak pembatas untuk objek, buatlah kotak yang pas mengelilingi objek. Membuat garis tepi pada semua gambar bisa memakan waktu, tetapi alat ini akan mendeteksi kotak pembatas yang diperkirakannya sehingga prosesnya lebih cepat.
 
     ![Memberi tag pada beberapa pasta tomat](../../../../../translated_images/id/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Jika Anda memiliki lebih dari 15 gambar untuk setiap objek, Anda dapat melatih setelah 15 gambar lalu menggunakan fitur **Suggested tags**. Fitur ini akan menggunakan model yang dilatih untuk mendeteksi objek dalam gambar yang belum diberi tag. Anda kemudian dapat mengonfirmasi objek yang terdeteksi, atau menolak dan menggambar ulang kotak pembatas. Ini dapat menghemat *banyak* waktu.
+    > 💁 Jika Anda memiliki lebih dari 15 gambar untuk setiap objek, Anda dapat melatih model setelah 15 gambar, lalu menggunakan fitur **Tag yang Disarankan** . Fitur ini akan menggunakan model yang telah dilatih untuk mendeteksi objek dalam gambar yang belum diberi tag. Anda kemudian dapat mengonfirmasi objek yang terdeteksi, atau menolak dan menggambar ulang kotak pembatasnya. Ini dapat menghemat *banyak* waktu.
 
-1. Ikuti [Bagian Latih detektor dari panduan cepat Membangun detektor objek di dokumen Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) untuk melatih detektor objek pada gambar yang telah diberi tag.
+1. Ikuti bagian [Melatih detektor di panduan cepat Membuat detektor objek pada dokumentasi Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) untuk melatih detektor objek menggunakan gambar yang telah diberi tag.
 
-    Anda akan diberikan pilihan jenis pelatihan. Pilih **Quick Training**.
+    Anda akan diberi pilihan jenis pelatihan. Pilih **Pelatihan Cepat**.
 
-Detektor objek kemudian akan dilatih. Pelatihan akan memakan waktu beberapa menit untuk selesai.
+Detektor objek kemudian akan dilatih. Pelatihan akan memerlukan waktu beberapa menit hingga selesai.
 
-## Menguji detektor objek Anda
+## Menguji detektor objek
 
-Setelah detektor objek Anda dilatih, Anda dapat mengujinya dengan memberikan gambar baru untuk mendeteksi objek di dalamnya.
+Setelah detektor objek dilatih, Anda dapat mengujinya dengan memberinya gambar baru untuk mendeteksi objek.
 
-### Tugas - menguji detektor objek Anda
+### Tugas - menguji detektor objek
 
-1. Gunakan tombol **Quick Test** untuk mengunggah gambar pengujian dan memverifikasi objek yang terdeteksi. Gunakan gambar pengujian yang Anda buat sebelumnya, bukan gambar yang Anda gunakan untuk pelatihan.
+1. Gunakan tombol **Uji Cepat** untuk mengunggah gambar pengujian dan memverifikasi bahwa objek terdeteksi. Gunakan gambar pengujian yang Anda buat sebelumnya, bukan gambar yang digunakan untuk pelatihan.
 
-    ![3 kaleng pasta tomat terdeteksi dengan probabilitas 38%, 35.5%, dan 34.6%](../../../../../translated_images/id/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 kaleng pasta tomat terdeteksi dengan probabilitas 38%, 35,5%, dan 34,6%](../../../../../translated_images/id/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Cobalah semua gambar pengujian yang Anda miliki dan amati probabilitasnya.
+1. Coba semua gambar pengujian yang Anda miliki dan amati probabilitasnya.
 
-## Melatih ulang detektor objek Anda
+## Melatih ulang detektor objek
 
-Ketika Anda menguji detektor objek Anda, mungkin hasilnya tidak sesuai dengan yang Anda harapkan, sama seperti dengan pengklasifikasi gambar dalam proyek sebelumnya. Anda dapat meningkatkan detektor objek Anda dengan melatih ulang menggunakan gambar yang salah.
+Saat menguji detektor objek, hasilnya mungkin tidak sesuai harapan, sama seperti pengklasifikasi gambar pada proyek sebelumnya. Anda dapat meningkatkan detektor objek dengan melatihnya ulang menggunakan gambar yang salah dikenali.
 
-Setiap kali Anda membuat prediksi menggunakan opsi pengujian cepat, gambar dan hasilnya disimpan. Anda dapat menggunakan gambar-gambar ini untuk melatih ulang model Anda.
+Setiap kali membuat prediksi menggunakan opsi uji cepat, gambar dan hasilnya akan disimpan. Anda dapat menggunakan gambar-gambar ini untuk melatih ulang model.
 
-1. Gunakan tab **Predictions** untuk menemukan gambar yang Anda gunakan untuk pengujian.
+1. Gunakan tab **Prediksi** untuk menemukan gambar yang Anda gunakan untuk pengujian
 
-1. Konfirmasi deteksi yang akurat, hapus yang salah, dan tambahkan objek yang hilang.
+1. Konfirmasikan deteksi yang akurat, hapus deteksi yang salah, dan tambahkan objek yang terlewat.
 
 1. Latih ulang dan uji kembali model.
 
@@ -175,23 +175,26 @@ Setiap kali Anda membuat prediksi menggunakan opsi pengujian cepat, gambar dan h
 
 ## 🚀 Tantangan
 
-Apa yang akan terjadi jika Anda menggunakan detektor objek dengan barang yang terlihat mirip, seperti kaleng pasta tomat dan tomat cincang dari merek yang sama?
+Apa yang akan terjadi jika Anda menggunakan detektor objek pada barang-barang yang tampak serupa, seperti kaleng pasta tomat dan tomat cincang dari merek yang sama?
 
-Jika Anda memiliki barang yang terlihat mirip, cobalah dengan menambahkan gambar mereka ke detektor objek Anda.
+Jika Anda memiliki barang-barang yang tampak serupa, cobalah dengan menambahkan gambarnya ke detektor objek.
 
 ## Kuis setelah pelajaran
-[Quiz setelah kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+
+[Kuis setelah pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
 ## Tinjauan & Belajar Mandiri
 
-* Ketika Anda melatih pendeteksi objek Anda, Anda akan melihat nilai *Precision*, *Recall*, dan *mAP* yang menilai model yang telah dibuat. Pelajari lebih lanjut tentang apa arti nilai-nilai ini dengan membaca [bagian Evaluasi pendeteksi pada panduan cepat Membangun pendeteksi objek di dokumen Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Saat melatih detektor objek, Anda akan melihat nilai untuk *Presisi*, *Recall*, dan *mAP* yang mengukur kualitas model yang dibuat. Pelajari arti nilai-nilai ini melalui [bagian Mengevaluasi detektor pada panduan cepat Membuat detektor objek di dokumentasi Microsoft](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
 * Baca lebih lanjut tentang deteksi objek di [halaman Deteksi objek di Wikipedia](https://wikipedia.org/wiki/Object_detection)
 
 ## Tugas
 
-[Bandingkan domain](assignment.md)
+[Membandingkan domain](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,20 @@
-# Respond to classification results
+# Respond to di classification results
 
 ## Instructions
 
-Your device don classify images, and e get di values for di predictions. Your device fit use dis information do somtin - e fit send am go IoT Hub make other systems process am, or e fit control actuator like LED wey go light up wen di fruit no ripe.
+Your device don classify images, and e get values for di predictions. Your device fit use dis information do something — e fit send am go IoT Hub make oda systems process am, or e fit control an actuator like an LED wey go light up when di fruit never ripe.
 
-Add code for your device make e respond anyhow wey you choose - either send data go IoT Hub, control actuator, or join di two and send data go IoT Hub wit some serverless code wey go determine if di fruit don ripe or no ripe, den e go send back command to control actuator.
+Add code to your device make e respond any way wey you choose — either send data to an IoT Hub, control an actuator, or combine both and send data to an IoT Hub with some serverless code wey go decide whether di fruit don ripe or not and send back command to control an actuator.
 
-## Rubric
+## Marking guide
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Good enough | Needs improvement |
 | -------- | --------- | -------- | ----------------- |
-| Respond to predictions | E fit implement response to predictions wey dey work well well wit predictions wey get di same value. | E fit implement response wey no depend on di predictions, like just dey send raw data go IoT Hub | E no fit program di device make e respond to di predictions |
+| Respond to predictions | Fit implement one response to predictions wey dey work consistently with predictions wey get di same value. | Fit implement one response wey no depend on di predictions, like just sending raw data to an IoT Hub. | No fit program di device to respond to di predictions |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go fit trust. For important informate, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

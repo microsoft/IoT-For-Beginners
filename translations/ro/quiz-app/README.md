@@ -1,24 +1,24 @@
 # Chestionare
 
-Acestea sunt chestionarele de dinaintea și de după curs pentru [IoT pentru începători](https://aka.ms/iot-beginners). Aplicația folosește Vue 3, Vue Router 4 și Vue I18n 11, cu Vite pentru dezvoltare și compilări de producție.
+Acestea sunt chestionarele de dinaintea și de după curs pentru [IoT for Beginners](https://aka.ms/iot-beginners). Aplicația folosește Vue 3, Vue Router 4 și Vue I18n 11, iar Vite este folosit pentru dezvoltare și compilările de producție.
 
-Întrebările chestionarelor sunt incluse în pachet din `src/assets/translations`. Păstrați formatul JSON existent atunci când editați întrebările; textul întrebărilor este afișat ca text simplu, nu ca HTML sau expresii pentru mesaje de traducere.
+Întrebările chestionarului sunt incluse din `src/assets/translations`. Păstrați formatul JSON existent atunci când editați întrebările; textul întrebărilor este afișat ca text simplu, nu ca HTML sau expresii de mesaje de traducere.
 
 ## Configurarea proiectului
 
-Instalați Node.js 22.12 sau o versiune mai nouă din seria Node 22, ori Node 24 sau o versiune mai nouă. Din `quiz-app` director, instalați versiunile exacte înregistrate în fișierul lock:
+Instalați Node.js 22.12 sau o versiune mai nouă din linia Node 22, ori Node 24 sau o versiune mai nouă. Din directorul `quiz-app` instalați versiunile exacte înregistrate în fișierul de blocare:
 
 ```sh
 npm ci
 ```
 
-Porniți serverul de dezvoltare, apoi deschideți adresa URL localhost afișată în terminal:
+Porniți serverul de dezvoltare, apoi deschideți URL-ul localhost afișat în terminal:
 
 ```sh
 npm run serve
 ```
 
-Serverul de dezvoltare ascultă pe `127.0.0.1`. Păstrați-l local: nu este un server de producție și nu trebuie expus la internet.
+Serverul de dezvoltare ascultă la `127.0.0.1`. Păstrați-l local: nu este un server de producție și nu trebuie expus pe Internet.
 
 ## Compilare și verificare
 
@@ -29,9 +29,9 @@ npm run build
 npm run lint
 ```
 
-Pentru a testa local compilarea de producție, rulați `npm run preview`. Atât comenzile de dezvoltare, cât și cele de previzualizare sunt destinate exclusiv utilizării locale.
+Pentru a testa local compilarea de producție, rulați `npm run preview`. Atât comenzile de dezvoltare, cât și cele de previzualizare sunt doar pentru utilizare locală.
 
-Testele de regresie în browser acoperă toate cele patru limbi acceptate, răspunsurile și finalizarea chestionarelor, navigarea și valorile de limbă nesuportate. După compilarea aplicației de chestionare de mai sus, rulați aceste comenzi din rădăcina depozitului pentru a instala dependențele și browserul necesare testelor, apoi rulați testele:
+Testele de regresie în browser acoperă toate cele patru locale acceptate, răspunsurile și finalizarea chestionarelor, navigarea și intrările pentru locale neacceptate. După compilarea aplicației de chestionare de mai sus, rulați aceste comenzi din rădăcina depozitului pentru a instala dependențele de testare și browserul, apoi rulați testele:
 
 ```sh
 npm ci
@@ -39,20 +39,20 @@ npx playwright install chromium
 npm run test:quiz
 ```
 
-## Implementarea pe Azure
+## Implementarea în Azure
 
-Implementați conținutul din `quiz-app/dist`, nu arborele sursă sau serverul de dezvoltare. În [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), conectați-vă fork-ul și folosiți aceste setări de compilare:
+Implementați conținutul din `quiz-app/dist`, nu arborele sursă sau serverul de dezvoltare. În [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), conectați fork-ul și folosiți aceste setări de compilare:
 
 | Setare | Valoare |
 | --- | --- |
 | Locația aplicației | `quiz-app` |
 | Locația API-ului | Lăsați necompletat |
-| Locația rezultatului | `dist` |
+| Locația de ieșire | `dist` |
 | Node.js | O versiune acceptată de `package.json` |
 
-Permiteți Azure să genereze fluxul de lucru pentru implementare și să salveze tokenul de implementare ca secret în GitHub Actions. Nu includeți niciodată tokenul în codul sursă.
+Lăsați Azure să genereze fluxul de lucru de implementare și să stocheze tokenul de implementare ca secret GitHub Actions. Nu includeți niciodată tokenul în codul sursă.
 
-Fișierul inclus `public/staticwebapp.config.json` rescrie rutele de pe partea clientului, precum `/quiz/1` către `index.html`, astfel încât reîncărcarea unei adrese URL de chestionar să funcționeze. Alte gazde statice au nevoie de aceeași redirecționare de rezervă pentru istoricul navigării. Pentru a implementa într-un subdirector, setați opțiunea Vite `base` în `vite.config.mjs`; routerul folosește automat această cale de bază.
+Fișierul inclus `public/staticwebapp.config.json` rescrie rutele de pe partea clientului, precum `/quiz/1` către `index.html`, astfel încât reîmprospătarea unui URL de chestionar să funcționeze. Alte gazde statice au nevoie de aceeași rezervă pentru istoricul navigării. Pentru a implementa într-un subdirector, setați opțiunea `base` din `vite.config.mjs`; routerul folosește automat această bază.
 
 Credite: Bazat pe [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

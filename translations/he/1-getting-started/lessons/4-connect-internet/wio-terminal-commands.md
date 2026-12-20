@@ -1,32 +1,32 @@
-# שלוט באור הלילה שלך דרך האינטרנט - Wio Terminal
+# שלוט במנורת הלילה שלך דרך האינטרנט - Wio Terminal
 
-בחלק זה של השיעור, תתחבר לפקודות שנשלחות ממתווך MQTT אל ה-Wio Terminal שלך.
+בחלק הזה של השיעור תירשם לקבלת פקודות שנשלחות ממתווך MQTT אל ה-Wio Terminal שלך.
 
-## התחברות לפקודות
+## הירשם לקבלת פקודות
 
-השלב הבא הוא להתחבר לפקודות שנשלחות ממתווך MQTT, ולהגיב אליהן.
+השלב הבא הוא להירשם לקבלת הפקודות שנשלחות ממתווך MQTT ולהגיב להן.
 
 ### משימה
 
-התחבר לפקודות.
+הירשם לקבלת פקודות.
 
-1. פתח את פרויקט אור הלילה ב-VS Code.
+1. פתח את פרויקט מנורת הלילה ב-VS Code.
 
-1. הוסף את הקוד הבא לתחתית קובץ `config.h` כדי להגדיר את שם הנושא עבור הפקודות:
+1. הוסף את הקוד הבא בתחתית הקובץ `config.h` כדי להגדיר את שם הנושא עבור הפקודות:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` הוא הנושא שהמכשיר יתחבר אליו כדי לקבל פקודות להפעלת ה-LED.
+    ה- `SERVER_COMMAND_TOPIC` הוא הנושא שאליו המכשיר יירשם כדי לקבל פקודות LED.
 
-1. הוסף את השורה הבאה לסוף הפונקציה `reconnectMQTTClient` כדי להתחבר לנושא הפקודות כאשר לקוח ה-MQTT מתחבר מחדש:
+1. הוסף את השורה הבאה בסוף הפונקציה `reconnectMQTTClient` כדי להירשם לנושא הפקודות כאשר לקוח MQTT מתחבר מחדש:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. הוסף את הקוד הבא מתחת לפונקציה `reconnectMQTTClient`.
+1. הוסף את הקוד הבא מתחת לפונקציה `reconnectMQTTClient` זו.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@
     }
     ```
 
-    פונקציה זו תהיה פונקציית callback שהלקוח MQTT יקרא לה כאשר הוא מקבל הודעה מהשרת.
+    הפונקציה הזאת תשמש כ-callback שלקוח MQTT יקרא לה כאשר הוא יקבל הודעה מהשרת.
 
-    ההודעה מתקבלת כמערך של מספרים שלמים בגודל 8 ביט, ולכן יש להמיר אותה למערך תווים כדי להתייחס אליה כטקסט.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    ההודעה מכילה מסמך JSON, והיא מפוענחת באמצעות ספריית ArduinoJson. תכונת `led_on` של מסמך ה-JSON נקראת, ובהתאם לערך שלה ה-LED נדלק או נכבה.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. הוסף את הקוד הבא לפונקציה `createMQTTClient`:
+1. הוסף את הקוד הבא לפונקציה `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    קוד זה מגדיר את `clientCallback` כ-callback שיקרא כאשר מתקבלת הודעה ממתווך ה-MQTT.
+    הקוד הזה מגדיר את `clientCallback` כפונקציית callback שתיקרא כאשר מתקבלת הודעה ממתווך MQTT.
 
-    > 💁 פונקציית `clientCallback` נקראת עבור כל הנושאים שהתחברת אליהם. אם תכתוב בהמשך קוד שמאזין למספר נושאים, תוכל לקבל את הנושא שההודעה נשלחה אליו מהפרמטר `topic` שמועבר לפונקציית ה-callback.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. העלה את הקוד ל-Wio Terminal שלך, והשתמש ב-Serial Monitor כדי לראות את רמות האור שנשלחות למתווך ה-MQTT.
+1. העלה את הקוד ל-Wio Terminal שלך והשתמש ב-Serial Monitor כדי לראות את רמות האור שנשלחות למתווך MQTT.
 
-1. התאם את רמות האור שמזוהות על ידי המכשיר הפיזי או הווירטואלי שלך. תראה הודעות שמתקבלות ופקודות שנשלחות בטרמינל. כמו כן, תראה את ה-LED נדלק ונכבה בהתאם לרמת האור.
+1. שנה את רמות האור שהמכשיר הפיזי או הווירטואלי שלך מזהה. תראה הודעות מתקבלות ופקודות נשלחות במסוף. כמו כן, תראה את ה-LED נדלק ונכבה בהתאם לרמת האור.
 
-> 💁 תוכל למצוא את הקוד הזה בתיקיית [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בנתיב [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) של התיקייה.
 
-😀 הצלחת לקודד את המכשיר שלך כך שיגיב לפקודות ממתווך MQTT.
+😀 תכנתת בהצלחה את המכשיר שלך להגיב לפקודות ממתווך MQTT.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש להיות מודעים לכך שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,31 @@
-# Transport fra gård til fabrikk - bruk av IoT for å spore matleveranser
+# Transport fra gård til fabrikk – bruk av IoT til å spore matleveranser
 
-Mange bønder dyrker mat for å selge - enten de er kommersielle bønder som selger alt de dyrker, eller de er selvforsynte bønder som selger overskuddet for å kjøpe nødvendigheter. På en eller annen måte må maten komme fra gården til forbrukeren, og dette innebærer vanligvis transport i store mengder fra gårder, til knutepunkter eller prosesseringsanlegg, og deretter til butikker. For eksempel vil en tomatbonde høste tomater, pakke dem i kasser, laste kassene på en lastebil og levere dem til et prosesseringsanlegg. Tomatene vil deretter bli sortert, og fra der levert til forbrukerne i form av bearbeidet mat, detaljhandel eller konsumert på restauranter.
+Mange bønder dyrker mat for å selge den – enten er de kommersielle bønder som selger alt de dyrker, eller så er de selvbergingsbønder som selger overskuddsproduktene sine for å kjøpe nødvendige varer. På en eller annen måte må maten komme fra gården til forbrukeren, og dette er vanligvis avhengig av bulktransport fra gårder til knutepunkter eller foredlingsanlegg, og deretter til butikker. En tomatbonde vil for eksempel høste tomater, pakke dem i esker, laste eskene på en lastebil og deretter levere dem til et foredlingsanlegg. Tomatene sorteres så, og derfra leveres de til forbrukerne som bearbeidet mat, selges i butikker eller serveres på restauranter.
 
-IoT kan hjelpe med denne forsyningskjeden ved å spore maten under transport - sikre at sjåførene kjører dit de skal, overvåke kjøretøyets plassering, og få varsler når kjøretøyene ankommer slik at maten kan lastes av og være klar for prosessering så raskt som mulig.
+IoT kan bidra i denne forsyningskjeden ved å spore maten under transport – sørge for at sjåførene kjører dit de skal, overvåke hvor kjøretøyene befinner seg og varsle når kjøretøyene ankommer, slik at maten kan losses og klargjøres for foredling så raskt som mulig.
 
-> 🎓 En *forsyningskjede* er sekvensen av aktiviteter for å lage og levere noe. For eksempel, i tomatdyrking dekker det frø, jord, gjødsel og vannforsyning, dyrking av tomater, levering av tomater til et sentralt knutepunkt, transport til et supermarkeds lokale knutepunkt, transport til det individuelle supermarkedet, utstilling i butikken, deretter solgt til en forbruker og tatt med hjem for å spise. Hvert steg er som leddene i en kjede.
+> 🎓 En *forsyningskjede* er en rekke aktiviteter for å lage og levere noe. I tomatdyrking omfatter den for eksempel levering av frø, jord, gjødsel og vann, dyrking av tomater, levering av tomater til et sentralt knutepunkt, transport av dem til et lokalt knutepunkt for et supermarked, transport videre til det enkelte supermarkedet, utstilling av dem for salg, salg til en forbruker og til slutt at de tas med hjem for å spises. Hvert trinn er som et ledd i en kjede.
 
 > 🎓 Transportdelen av forsyningskjeden kalles *logistikk*.
 
-I disse 4 leksjonene vil du lære hvordan du kan bruke Internet of Things for å forbedre forsyningskjeden ved å overvåke mat mens den lastes på en (virtuell) lastebil, som spores mens den beveger seg mot sin destinasjon. Du vil lære om GPS-sporing, hvordan lagre og visualisere GPS-data, og hvordan bli varslet når en lastebil ankommer destinasjonen.
+I disse fire leksjonene lærer du hvordan du kan bruke tingenes internett til å forbedre forsyningskjeden ved å overvåke mat mens den lastes på en (virtuell) lastebil, som spores mens den beveger seg mot bestemmelsesstedet. Du lærer om GPS-sporing, hvordan du lagrer og visualiserer GPS-data, og hvordan du kan få et varsel når en lastebil ankommer bestemmelsesstedet.
 
-> 💁 Disse leksjonene vil bruke noen skyressurser. Hvis du ikke fullfører alle leksjonene i dette prosjektet, sørg for å [rydde opp i prosjektet ditt](../clean-up.md).
+> 💁 I disse leksjonene bruker du noen skyressurser. Hvis du ikke fullfører alle leksjonene i dette prosjektet, må du passe på å [rydde opp i prosjektet ditt](../clean-up.md).
 
 ## Emner
 
-1. [Plassering sporing](lessons/1-location-tracking/README.md)
-1. [Lagre plasseringsdata](lessons/2-store-location-data/README.md)
-1. [Visualisere plasseringsdata](lessons/3-visualize-location-data/README.md)
+1. [Posisjonssporing](lessons/1-location-tracking/README.md)
+1. [Lagre posisjonsdata](lessons/2-store-location-data/README.md)
+1. [Visualisere posisjonsdata](lessons/3-visualize-location-data/README.md)
 1. [Geogjerder](lessons/4-geofences/README.md)
 
-## Kreditering
+## Bidragsytere
 
 Alle leksjonene er skrevet med ♥️ av [Jen Looper](https://github.com/jlooper) og [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

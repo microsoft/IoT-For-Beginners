@@ -1,10 +1,10 @@
 # Picha
 
-Baadhi ya michoro hutumia ikoni kutoka kwa [Noun Project](https://thenounproject.com). Majina ya waundaji wake na sifa zao yameorodheshwa katika [Sifa za picha](../attributions.md). Hakuna folda tofauti ya `icons` katika hazina hii; tumia hati iliyopo [Diagrams.sketch](../../../images/Diagrams.sketch) kama mwanzo wa kupata picha zinazolingana, na uhifadhi sifa zinazohitajika unapotumia tena ikoni.
+Baadhi ya michoro hutumia aikoni kutoka kwa [Noun Project](https://thenounproject.com). Majina ya waundaji na sifa zao yameorodheshwa katika [Sifa za Picha](../attributions.md). Hakuna folda tofauti ya `icons` katika hazina hii; tumia iliyopo [Diagrams.sketch](../../../images/Diagrams.sketch) hati kama mahali pa kuanzia kwa picha zenye mwonekano unaolingana, na hifadhi sifa zinazohitajika unapotumia tena aikoni.
 
-Faili ya [Diagrams.sketch](../../../images/Diagrams.sketch) ni hati ya [Sketch](https://www.sketch.com) iliyo na michoro yote inayotumika katika masomo na miradi. Ikiwa unashiriki katika tafsiri, tafadhali itafsiri pia kwa kunakili na kusasisha hati hiyo, au kwa kutoa orodha ya maneno unayohitaji yatafsiriwe kama suala la GitHub.
+Faili ya [Diagrams.sketch](../../../images/Diagrams.sketch) ni hati ya [Sketch](https://www.sketch.com) yenye michoro yote inayotumiwa katika masomo na miradi. Ikiwa unashiriki katika tafsiri, tafadhali tafsiri hii pia kwa kunakili na kusasisha hati, au kwa kutoa orodha ya maneno unayohitaji yatafsiriwe kama suala la GitHub.
 
-Picha nyingine hutumika katika masomo na miradi yote.
+Picha zilizosalia hutumiwa katika masomo na miradi.
 
 ---
 

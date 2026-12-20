@@ -1,35 +1,35 @@
-# Převod řeči na text - Virtuální IoT zařízení
+# Převod řeči na text – virtuální zařízení IoT
 
-V této části lekce napíšete kód pro převod řeči zachycené z vašeho mikrofonu na text pomocí služby pro rozpoznávání řeči.
+V této části lekce napíšete kód, který pomocí služby pro rozpoznávání řeči převede řeč zachycenou mikrofonem na text.
 
 ## Převod řeči na text
 
-Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznávání řeči, které poslouchá váš mikrofon a převádí detekovanou řeč na text. SDK poslouchá nepřetržitě, detekuje úrovně zvuku a odesílá řeč k převodu na text, když úroveň zvuku klesne, například na konci bloku řeči.
+V systémech Windows, Linux a macOS lze pomocí sady Python SDK pro služby řeči naslouchat mikrofonu a převádět rozpoznanou řeč na text. Služba bude nepřetržitě naslouchat, sledovat úroveň zvuku a odesílat řeč k převodu na text, když úroveň zvuku klesne, například na konci bloku řeči.
 
-### Úkol - převod řeči na text
+### Úkol – převod řeči na text
 
-1. Vytvořte novou Python aplikaci na svém počítači ve složce nazvané `smart-timer` s jediným souborem nazvaným `app.py` a Python virtuálním prostředím.
+1. Vytvořte v počítači novou aplikaci Python v adresáři s názvem `smart-timer` s jediným souborem s názvem `app.py` a virtuálním prostředím Python.
 
-1. Nainstalujte balíček Pip pro služby rozpoznávání řeči. Ujistěte se, že instalaci provádíte z terminálu s aktivovaným virtuálním prostředím.
+1. Nainstalujte balíček Pip pro služby řeči. Ujistěte se, že jej instalujete z terminálu s aktivovaným virtuálním prostředím.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Pokud obdržíte následující chybu:
+    > ⚠️ Pokud se zobrazí následující chyba:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Budete muset aktualizovat Pip. Udělejte to pomocí následujícího příkazu a poté zkuste balíček znovu nainstalovat:
+    > Budete muset aktualizovat Pip. Proveďte to následujícím příkazem a potom zkuste balíček nainstalovat znovu
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Přidejte následující importy do souboru `app.py`:
+1. Do souboru `app.py` přidejte následující importy:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznává
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Tyto importy zahrnují některé třídy používané k rozpoznávání řeči.
+    Tím se importují některé třídy používané k rozpoznávání řeči.
 
-1. Přidejte následující kód pro deklaraci konfigurace:
+1. Přidejte následující kód, kterým deklarujete konfiguraci:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznává
                                      speech_recognition_language=language)
     ```
 
-    Nahraďte `<key>` API klíčem pro vaši službu rozpoznávání řeči. Nahraďte `<location>` místem, které jste použili při vytvoření zdroje služby rozpoznávání řeči.
+    Nahraďte `<key>` klíčem API služby pro rozpoznávání řeči. Nahraďte `<location>` umístěním, které jste použili při vytváření prostředku služby pro rozpoznávání řeči.
 
-    Nahraďte `<language>` názvem místního nastavení jazyka, ve kterém budete mluvit, například `en-GB` pro angličtinu nebo `zn-HK` pro kantonštinu. Seznam podporovaných jazyků a jejich názvů místních nastavení najdete v [dokumentaci o podpoře jazyků a hlasů na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Tato konfigurace se poté použije k vytvoření objektu `SpeechConfig`, který bude použit k nastavení služeb rozpoznávání řeči.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Přidejte následující kód pro vytvoření rozpoznávače řeči:
+1. Přidejte následující kód, kterým vytvoříte rozpoznávač řeči:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Rozpoznávač řeči běží na pozadí, poslouchá zvuk a převádí jakoukoli řeč v něm na text. Text můžete získat pomocí funkce zpětného volání - funkce, kterou definujete a předáte rozpoznávači. Pokaždé, když je detekována řeč, je volána zpětná funkce. Přidejte následující kód pro definici zpětné funkce a předání této funkce rozpoznávači, stejně jako definici funkce pro zpracování textu, která jej zapíše do konzole:
+1. Rozpoznávač řeči běží ve vlákně na pozadí, naslouchá zvuku a převádí v něm rozpoznanou řeč na text. Text můžete získat pomocí funkce zpětného volání – funkce, kterou definujete a předáte rozpoznávači. Pokaždé, když je rozpoznána řeč, funkce zpětného volání se zavolá. Přidejte následující kód, kterým definujete funkci zpětného volání a předáte ji rozpoznávači. Zároveň definujte funkci, která zpracuje text a vypíše jej do konzole:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznává
     recognizer.recognized.connect(recognized)
     ```
 
-1. Rozpoznávač začne poslouchat pouze tehdy, když jej explicitně spustíte. Přidejte následující kód pro spuštění rozpoznávání. To běží na pozadí, takže vaše aplikace bude také potřebovat nekonečnou smyčku, která bude spát, aby aplikace zůstala spuštěná.
+1. Rozpoznávač začne naslouchat, až když jej výslovně spustíte. Přidejte následující kód, kterým spustíte rozpoznávání. Běží na pozadí, takže aplikace bude také potřebovat nekonečnou smyčku, která čeká, aby aplikace zůstala spuštěná.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznává
         time.sleep(1)
     ```
 
-1. Spusťte tuto aplikaci. Mluvte do mikrofonu a zvuk převedený na text bude vypsán do konzole.
+1. Spusťte tuto aplikaci. Mluvte do mikrofonu a zvuk převedený na text se bude vypisovat do konzole.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Na Windows, Linuxu a macOS můžete použít Python SDK pro služby rozpoznává
     Welcome to IoT for beginners.
     ```
 
-    Vyzkoušejte různé typy vět, spolu s větami, kde slova znějí stejně, ale mají různé významy. Například pokud mluvíte anglicky, řekněte 'I want to buy two bananas and an apple too' a všimněte si, jak bude použito správné to, two a too na základě kontextu slova, nejen jeho zvuku.
+    Vyzkoušejte různé typy vět, včetně vět, ve kterých slova znějí stejně, ale mají různé významy. Pokud například mluvíte anglicky, řekněte „I want to buy two bananas and an apple too“ a všimněte si, že podle kontextu slova, nejen podle jeho zvuku, správně rozliší to, two a too.
 
-> 💁 Tento kód najdete ve složce [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Tento kód najdete ve složce [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Váš program pro převod řeči na text byl úspěšný!
+😀 Váš program pro převod řeči na text funguje!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

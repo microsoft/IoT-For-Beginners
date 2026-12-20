@@ -1,49 +1,49 @@
-# スピーチを翻訳する - Raspberry Pi
+# 音声を翻訳する - Raspberry Pi
 
-このレッスンのこの部分では、翻訳サービスを使用してテキストを翻訳するコードを書きます。
+このレッスンでは、翻訳サービスを使ってテキストを翻訳するコードを作成します。
 
-## 翻訳サービスを使用してテキストを音声に変換する
+## 翻訳サービスを使ってテキストを音声に変換する
 
-スピーチサービスのREST APIは直接の翻訳をサポートしていません。その代わりに、スピーチからテキストへのサービスで生成されたテキストや、話された応答のテキストを翻訳するためにTranslatorサービスを使用できます。このサービスには、テキストを翻訳するために使用できるREST APIがあります。
+音声サービスのREST APIは直接の翻訳をサポートしていません。代わりに、Translatorサービスを使って、音声テキスト変換サービスで生成されたテキストや、読み上げる応答のテキストを翻訳できます。このサービスには、テキストの翻訳に使えるREST APIがあります。
 
-### タスク - Translatorリソースを使用してテキストを翻訳する
+### タスク - Translatorリソースを使ってテキストを翻訳する
 
-1. スマートタイマーには2つの言語が設定されます。1つはLUISをトレーニングするために使用されたサーバーの言語（この言語はユーザーに話しかけるメッセージを作成するためにも使用されます）、もう1つはユーザーが話す言語です。`language`変数をユーザーが話す言語に更新し、LUISをトレーニングするために使用された言語用に`server_language`という新しい変数を追加してください：
+1. スマートタイマーには2つの言語を設定します。1つは、LUISのトレーニングに使用したサーバーの言語 (ユーザーに読み上げるメッセージの作成にも同じ言語を使用します)、もう1つはユーザーが話す言語です。次の変数を更新して、 `language` ユーザーが話す言語に設定し、LUISのトレーニングに使用した言語用の新しい変数 `server_language` を追加します。
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    `<user language>`を、話す予定の言語のロケール名に置き換えてください。例えば、フランス語の場合は`fr-FR`、広東語の場合は`zn-HK`です。
+    を `<user language>` 話す言語のロケール名に置き換えます。たとえば、 `fr-FR` フランス語の場合は `zn-HK` 、広東語の場合です。
 
-    `<server language>`を、LUISをトレーニングするために使用された言語のロケール名に置き換えてください。
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    サポートされている言語とそのロケール名のリストは、[Microsoft Docsの言語と音声のサポートドキュメント](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text)で確認できます。
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 複数の言語を話せない場合は、[Bing Translate](https://www.bing.com/translator)や[Google Translate](https://translate.google.com)のようなサービスを使用して、好みの言語から選択した言語に翻訳することができます。これらのサービスは翻訳されたテキストの音声を再生することもできます。
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > 例えば、LUISを英語でトレーニングし、ユーザー言語としてフランス語を使用したい場合、Bing Translateを使用して「2分27秒のタイマーを設定して」という文を英語からフランス語に翻訳し、その後**Listen translation**ボタンを使用して翻訳をマイクに話すことができます。
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing TranslateのListen translationボタン](../../../../../translated_images/ja/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/ja/bing-translate.348aa796d6efe2a9.webp)
 
-1. `speech_api_key`の下にTranslator APIキーを追加してください：
+1. Translator APIキーを `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    `<key>`をTranslatorサービスリソースのAPIキーに置き換えてください。
+    を置き換え、 `<key>` TranslatorサービスのリソースのAPIキーを指定します。
 
-1. `say`関数の上に、サーバー言語からユーザー言語へテキストを翻訳する`translate_text`関数を定義してください：
+1. の上に `say` 関数を定義し、 `translate_text` サーバーの言語からユーザーの言語へテキストを翻訳する関数を作成します。
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    この関数には、翻訳元と翻訳先の言語が渡されます。アプリは、スピーチを認識する際にユーザー言語からサーバー言語へ変換し、話されたフィードバックを提供する際にサーバー言語からユーザー言語へ変換する必要があります。
+    送信元言語と送信先言語はこの関数に渡されます。音声を認識するときはユーザーの言語からサーバーの言語に変換し、音声で応答するときはサーバーの言語からユーザーの言語に変換する必要があります。
 
-1. この関数内で、REST API呼び出しのURLとヘッダーを定義してください：
+1. この関数の中で、REST API呼び出し用のURLとヘッダーを定義します。
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@
     }
     ```
 
-    このAPIのURLは場所に依存せず、代わりに場所はヘッダーとして渡されます。APIキーは直接使用されるため、スピーチサービスのようにトークン発行APIからアクセストークンを取得する必要はありません。
+    このAPIのURLは場所によって異なるものではなく、場所はヘッダーとして渡されます。APIキーを直接使用するため、音声サービスとは異なり、トークン発行APIからアクセストークンを取得する必要はありません。
 
-1. 次に、呼び出しのパラメータと本文を定義してください：
+1. この下に、呼び出し用のパラメーターと本文を定義します。
 
     ```python
     params = {
@@ -70,17 +70,17 @@
     }]
     ```
 
-    `params`はAPI呼び出しに渡すパラメータを定義し、翻訳元と翻訳先の言語を渡します。この呼び出しは、`from`言語のテキストを`to`言語に翻訳します。
+    この `params` では、API呼び出しに渡すパラメーターを定義し、送信元言語と送信先言語を渡します。この呼び出しでは、テキストを `from` 言語から `to` 言語へ翻訳します。
 
-    `body`は翻訳するテキストを含みます。これは配列であり、同じ呼び出しで複数のテキストブロックを翻訳できます。
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. REST APIを呼び出し、レスポンスを取得してください：
+1. REST APIを呼び出し、応答を取得します。
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    戻ってくるレスポンスはJSON配列であり、翻訳を含む1つのアイテムがあります。このアイテムには、本文で渡されたすべてのアイテムの翻訳の配列があります。
+    返される応答はJSON配列で、翻訳を含む項目が1つあります。この項目には、本文で渡したすべての項目の翻訳を格納する配列があります。
 
     ```json
     [
@@ -95,13 +95,13 @@
     ]
     ```
 
-1. 配列内の最初のアイテムから最初の翻訳の`test`プロパティを返してください：
+1. 配列内の最初の項目にある最初の翻訳から `test` プロパティを返します。
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. `while True`ループを更新して、ユーザー言語からサーバー言語へ`convert_speech_to_text`呼び出しのテキストを翻訳してください：
+1. を更新し、 `while True` ループで呼び出しからのテキストを `convert_speech_to_text` ユーザーの言語からサーバーの言語へ翻訳します。
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@
         device_client.send_message(message)
     ```
 
-    このコードは、元のテキストと翻訳されたテキストをコンソールに出力します。
+    このコードは、テキストの原文と翻訳文もコンソールに出力します。
 
-1. `say`関数を更新して、サーバー言語からユーザー言語へ話すテキストを翻訳してください：
+1. を更新し、 `say` 関数で読み上げるテキストをサーバーの言語からユーザーの言語へ翻訳します。
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@
         play_speech(speech)
     ```
 
-    このコードは、元のテキストと翻訳されたテキストをコンソールに出力します。
+    このコードは、テキストの原文と翻訳文もコンソールに出力します。
 
-1. コードを実行してください。関数アプリが実行されていることを確認し、ユーザー言語でタイマーをリクエストしてください。自分でその言語を話すか、翻訳アプリを使用してください。
+1. コードを実行します。関数アプリが実行中であることを確認し、ユーザーの言語でタイマーをリクエストします。自分でその言語を話すか、翻訳アプリを使ってください。
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,11 +143,15 @@
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 言語によって表現方法が異なるため、LUISに与えた例とは少し異なる翻訳が得られる場合があります。その場合は、LUISにさらに例を追加し、再トレーニングしてモデルを再公開してください。
+    > 💁 言語によって表現の仕方が異なるため、LUISに指定した例とは少し異なる翻訳になることがあります。その場合は、LUISに例を追加し、再トレーニングしてからモデルを再公開してください。
 
-> 💁 このコードは[code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi)フォルダーにあります。
+> 💁 このコードは [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) フォルダーにあります。
 
-😀 あなたの多言語タイマーアプリは成功しました！
+😀 多言語タイマープログラムが完成しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

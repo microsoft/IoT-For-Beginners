@@ -1,24 +1,24 @@
-# Tekst naar spraak - Virtueel IoT-apparaat
+# Tekst naar spraak - virtueel IoT-apparaat
 
-In dit deel van de les schrijf je code om tekst om te zetten in spraak met behulp van de spraakservice.
+In dit deel van de les schrijf je code om tekst met de spraakservice om te zetten in spraak.
 
-## Tekst omzetten naar spraak
+## Tekst naar spraak omzetten
 
-De spraakservices SDK die je in de vorige les hebt gebruikt om spraak om te zetten naar tekst, kan ook worden gebruikt om tekst weer om te zetten naar spraak. Bij het aanvragen van spraak moet je de stem opgeven die gebruikt moet worden, aangezien spraak kan worden gegenereerd met verschillende stemmen.
+De SDK voor spraakservices die je in de vorige les hebt gebruikt om spraak om te zetten in tekst, kan ook worden gebruikt om tekst weer om te zetten in spraak. Wanneer je spraak aanvraagt, moet je de te gebruiken stem opgeven, omdat spraak met verschillende stemmen kan worden gegenereerd.
 
-Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met ondersteunde stemmen voor elke taal ophalen via de spraakservices SDK.
+Elke taal ondersteunt verschillende stemmen. Je kunt de lijst met ondersteunde stemmen voor elke taal ophalen via de SDK voor spraakservices.
 
-### Taak - tekst omzetten naar spraak
+### Opdracht - tekst naar spraak omzetten
 
-1. Open het `smart-timer`-project in VS Code en zorg ervoor dat de virtuele omgeving is geladen in de terminal.
+1. Open het `smart-timer` project in VS Code en zorg ervoor dat de virtuele omgeving in de terminal is geactiveerd.
 
-1. Importeer de `SpeechSynthesizer` uit het `azure.cognitiveservices.speech`-pakket door deze toe te voegen aan de bestaande imports:
+1. Importeer de `SpeechSynthesizer` uit het `azure.cognitiveservices.speech` pakket door deze aan de bestaande imports toe te voegen:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Maak boven de `say`-functie een spraakconfiguratie aan om te gebruiken met de spraaksynthesizer:
+1. Boven de `say` functie maak je een spraakconfiguratie die je met de spraaksynthesizer kunt gebruiken:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met o
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Dit gebruikt dezelfde API-sleutel, locatie en taal die door de herkenner werd gebruikt.
+    Hierbij worden dezelfde API-sleutel, locatie en taal gebruikt als voor de spraakherkenner.
 
-1. Voeg hieronder de volgende code toe om een stem op te halen en deze in te stellen in de spraakconfiguratie:
+1. Voeg hieronder de volgende code toe om een stem op te halen en deze in te stellen voor de spraakconfiguratie:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met o
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Dit haalt een lijst op van alle beschikbare stemmen en vindt vervolgens de eerste stem die overeenkomt met de gebruikte taal.
+    Hiermee wordt een lijst met alle beschikbare stemmen opgehaald, waarna de eerste stem wordt gezocht die overeenkomt met de gebruikte taal.
 
-    > 💁 Je kunt de volledige lijst met ondersteunde stemmen vinden in de [documentatie over taal- en stemondersteuning op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Als je een specifieke stem wilt gebruiken, kun je deze functie verwijderen en de stemnaam uit deze documentatie hardcoderen. Bijvoorbeeld:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Werk de inhoud van de `say`-functie bij om SSML te genereren voor de reactie:
+1. Werk de inhoud van de `say` functie bij om SSML voor het antwoord te genereren:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met o
     ssml += '</speak>'
     ```
 
-1. Stop hieronder de spraakherkenning, spreek de SSML uit en start vervolgens de herkenning opnieuw:
+1. Stop hieronder de spraakherkenning, spreek de SSML uit en start de herkenning vervolgens opnieuw:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Elke taal ondersteunt een reeks verschillende stemmen, en je kunt de lijst met o
     recognizer.start_continuous_recognition()
     ```
 
-    De herkenning wordt gestopt terwijl de tekst wordt uitgesproken om te voorkomen dat de aankondiging van het starten van de timer wordt gedetecteerd, naar LUIS wordt gestuurd en mogelijk wordt geïnterpreteerd als een verzoek om een nieuwe timer in te stellen.
+    De herkenning wordt gestopt terwijl de tekst wordt uitgesproken. Zo voorkom je dat de aankondiging dat de timer is gestart wordt gedetecteerd, naar LUIS wordt verzonden en mogelijk wordt geïnterpreteerd als een verzoek om een nieuwe timer in te stellen.
 
-    > 💁 Je kunt dit testen door de regels om de herkenning te stoppen en opnieuw te starten uit te commentariëren. Stel een timer in, en je zult merken dat de aankondiging een nieuwe timer instelt, wat weer een nieuwe aankondiging veroorzaakt, wat leidt tot een nieuwe timer, en zo verder, eindeloos!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Voer de app uit en zorg ervoor dat de function app ook draait. Stel een paar timers in, en je hoort een gesproken reactie die zegt dat je timer is ingesteld, gevolgd door een andere gesproken reactie wanneer de timer is voltooid.
+1. Voer de app uit en zorg ervoor dat de functie-app ook actief is. Stel een paar timers in. Je hoort dan een gesproken antwoord dat meldt dat je timer is ingesteld, gevolgd door een ander gesproken antwoord wanneer de timer afloopt.
 
-> 💁 Je kunt deze code vinden in de map [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Je vindt deze code in de map [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) .
 
-😀 Je timerprogramma was een succes!
+😀 Je timerprogramma is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

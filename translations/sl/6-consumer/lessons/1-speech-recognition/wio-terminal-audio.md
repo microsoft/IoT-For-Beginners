@@ -1,26 +1,26 @@
-# Zajem zvoka - Wio Terminal
+# Zajem zvoka – Wio Terminal
 
-V tem delu lekcije boste napisali kodo za zajem zvoka na vašem Wio Terminalu. Zajem zvoka bo nadzorovan z enim od gumbov na vrhu Wio Terminala.
+V tem delu lekcije boste napisali kodo za zajem zvoka z napravo Wio Terminal. Zajem zvoka bo upravljal eden od gumbov na vrhu naprave Wio Terminal.
 
 ## Programiranje naprave za zajem zvoka
 
-Zvok lahko zajamete z mikrofona z uporabo kode v jeziku C++. Wio Terminal ima le 192 KB RAM-a, kar ni dovolj za zajem več kot nekaj sekund zvoka. Ima pa tudi 4 MB flash pomnilnika, ki ga lahko uporabite za shranjevanje zajetega zvoka.
+Zvok iz mikrofona lahko zajemate s kodo C++. Naprava Wio Terminal ima le 192 KB RAM-a, kar ne zadostuje za zajem več kot nekaj sekund zvoka. Ima pa tudi 4 MB bliskovnega pomnilnika, ki ga lahko uporabite namesto tega in vanj shranite zajeti zvok.
 
-Vgrajeni mikrofon zajema analogni signal, ki se pretvori v digitalni signal, ki ga lahko uporabi Wio Terminal. Pri zajemu zvoka je treba podatke zajeti ob pravem času - na primer, če želite zajeti zvok pri 16 kHz, je treba zvok zajeti natanko 16.000-krat na sekundo, z enakimi intervali med vzorci. Namesto da bi vaša koda to počela, lahko uporabite krmilnik za neposreden dostop do pomnilnika (DMAC). To je vezje, ki lahko zajame signal od nekod in ga zapiše v pomnilnik, ne da bi prekinilo izvajanje vaše kode na procesorju.
+Vgrajeni mikrofon zajame analogni signal, ki se pretvori v digitalni signal, ki ga naprava Wio Terminal lahko uporablja. Pri zajemu zvoka je treba podatke zajemati ob pravem času – če želite na primer zajemati zvok pri 16 kHz, ga je treba zajeti natanko 16.000-krat na sekundo, v enakih časovnih presledkih med posameznimi vzorci. Namesto da za to poskrbi vaša koda, lahko uporabite krmilnik za neposredni dostop do pomnilnika (DMAC). To je vezje, ki lahko zajame signal iz nekega vira in ga zapiše v pomnilnik, ne da bi prekinilo izvajanje kode v procesorju.
 
-✅ Preberite več o DMA na [strani o neposrednem dostopu do pomnilnika na Wikipediji](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Več o DMA si preberite na strani [o neposrednem dostopu do pomnilnika na Wikipediji](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Zvok iz mikrofona gre v ADC, nato v DMAC. Ta piše v en medpomnilnik. Ko je ta poln, se obdela, DMAC pa piše v drugi medpomnilnik](../../../../../translated_images/sl/dmac-adc-buffers.4509aee49145c90b.webp)
+![Zvok iz mikrofona gre v ADC, nato pa v DMAC. Ta zapisuje podatke v en medpomnilnik. Ko je medpomnilnik poln, se obdela, DMAC pa začne zapisovati v drugi medpomnilnik](../../../../../translated_images/sl/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC lahko zajame zvok iz ADC-ja v fiksnih intervalih, na primer 16.000-krat na sekundo za zvok pri 16 kHz. Zajete podatke lahko zapiše v vnaprej dodeljen pomnilniški medpomnilnik, in ko je ta poln, jih vaša koda lahko obdela. Uporaba tega pomnilnika lahko povzroči zamudo pri zajemu zvoka, vendar lahko nastavite več medpomnilnikov. DMAC piše v medpomnilnik 1, nato pa, ko je ta poln, obvesti vašo kodo, da obdela medpomnilnik 1, medtem ko DMAC piše v medpomnilnik 2. Ko je medpomnilnik 2 poln, obvesti vašo kodo in se vrne k pisanju v medpomnilnik 1. Na ta način, dokler obdelate vsak medpomnilnik v krajšem času, kot je potreben za polnjenje enega, ne boste izgubili nobenih podatkov.
+DMAC lahko zajema zvok iz ADC-ja v določenih časovnih presledkih, na primer 16.000-krat na sekundo za zvok s frekvenco 16 kHz. Zajete podatke lahko zapisuje v vnaprej dodeljen pomnilniški medpomnilnik. Ko je ta poln, ga da na voljo vaši kodi za obdelavo. Med uporabo tega pomnilnika se lahko zajem zvoka zakasni, vendar lahko nastavite več medpomnilnikov. DMAC zapisuje v medpomnilnik 1, nato pa, ko je ta poln, obvesti vašo kodo, naj obdela medpomnilnik 1, medtem ko DMAC zapisuje v medpomnilnik 2. Ko je medpomnilnik 2 poln, obvesti vašo kodo in začne znova zapisovati v medpomnilnik 1. Če torej vsak medpomnilnik obdelate v krajšem času, kot je potreben za njegovo polnjenje, ne boste izgubili nobenih podatkov.
 
-Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomnilnik je treba zapisati z določenimi naslovi, pri čemer določite, kam in koliko zapisati, podobno kot pri posodabljanju polja bajtov v pomnilniku. Flash pomnilnik ima granularnost, kar pomeni, da operacije brisanja in pisanja ne temeljijo le na fiksni velikosti, temveč tudi na poravnavi s to velikostjo. Na primer, če je granularnost 4096 bajtov in zahtevate brisanje na naslovu 4200, lahko izbriše vse podatke od naslova 4096 do 8192. To pomeni, da je treba pri zapisovanju podatkov o zvoku v flash pomnilnik to storiti v ustrezno velikih kosih.
+Ko je vsak medpomnilnik zajet, ga lahko zapišete v bliskovni pomnilnik. V bliskovni pomnilnik je treba zapisovati na določene naslove, pri čemer določite, kam in koliko podatkov želite zapisati, podobno kot pri posodabljanju polja bajtov v pomnilniku. Bliskovni pomnilnik ima določeno granularnost, kar pomeni, da so postopki brisanja in zapisovanja odvisni od določene velikosti in poravnave na to velikost. Če je na primer granularnost 4096 bajtov in zahtevate brisanje na naslovu 4200, se lahko izbrišejo vsi podatki od naslova 4096 do 8192. Zato je treba pri zapisovanju zvočnih podatkov v bliskovni pomnilnik uporabiti ustrezno velike bloke.
 
-### Naloga - konfiguracija flash pomnilnika
+### Naloga – konfiguracija bliskovnega pomnilnika
 
-1. Ustvarite povsem nov projekt za Wio Terminal z uporabo PlatformIO. Projekt poimenujte `smart-timer`. Dodajte kodo v funkcijo `setup` za konfiguracijo serijskega porta.
+1. Ustvarite povsem nov projekt Wio Terminal s PlatformIO. Projekt poimenujte `smart-timer`. V funkcijo `setup` dodajte kodo za konfiguracijo serijskih vrat.
 
-1. Dodajte naslednje knjižnične odvisnosti v datoteko `platformio.ini`, da omogočite dostop do flash pomnilnika:
+1. Datoteki `platformio.ini` dodajte naslednje odvisnosti knjižnic, da omogočite dostop do bliskovnega pomnilnika:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Odprite datoteko `main.cpp` in na vrh datoteke dodajte naslednjo direktivo za vključitev knjižnice flash pomnilnika:
+1. Odprite datoteko `main.cpp` in na začetek dodajte naslednjo direktivo include za knjižnico bliskovnega pomnilnika:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD pomeni Serial Flash Universal Driver in je knjižnica, zasnovana za delo z vsemi čipi flash pomnilnika.
+    > 🎓 SFUD je kratica za Serial Flash Universal Driver. To je knjižnica, zasnovana za delo z vsemi čipi bliskovnega pomnilnika
 
-1. V funkciji `setup` dodajte naslednjo kodo za nastavitev knjižnice za flash pomnilnik:
+1. V funkcijo `setup` dodajte naslednjo kodo za nastavitev knjižnice za shranjevanje v bliskovni pomnilnik:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Ta koda se izvaja, dokler knjižnica SFUD ni inicializirana, nato pa omogoči hitrejše branje. Vgrajeni flash pomnilnik je mogoče dostopati z uporabo Queued Serial Peripheral Interface (QSPI), vrste SPI krmilnika, ki omogoča neprekinjen dostop prek vrste z minimalno uporabo procesorja. To omogoča hitrejše branje in pisanje v flash pomnilnik.
+    Ta zanka se ponavlja, dokler se knjižnica SFUD ne inicializira, nato pa vklopi hitro branje. Do vgrajenega bliskovnega pomnilnika je mogoče dostopati prek vmesnika Queued Serial Peripheral Interface (QSPI), vrste krmilnika SPI, ki omogoča neprekinjen dostop prek vrste z minimalno obremenitvijo procesorja. Zato je branje in zapisovanje v bliskovni pomnilnik hitrejše.
 
-1. Ustvarite novo datoteko v mapi `src`, imenovano `flash_writer.h`.
+1. V mapi `src` ustvarite novo datoteko z imenom `flash_writer.h`.
 
-1. Na vrh te datoteke dodajte naslednje:
+1. Na začetek te datoteke dodajte naslednje:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     #include <sfud.h>
     ```
 
-    To vključuje nekaj potrebnih glavičnih datotek, vključno z glavično datoteko za knjižnico SFUD za interakcijo s flash pomnilnikom.
+    To vključuje nekaj potrebnih datotek z glavami, med drugim datoteko z glavo za knjižnico SFUD, ki omogoča delo z bliskovnim pomnilnikom
 
-1. V tej novi glavični datoteki definirajte razred z imenom `FlashWriter`:
+1. V tej novi datoteki z glavo definirajte razred z imenom `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     };
     ```
 
-1. V razdelku `private` dodajte naslednjo kodo:
+1. V razdelek `private` dodajte naslednjo kodo:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     const sfud_flash *_flash;
     ```
 
-    To definira nekaj polj za medpomnilnik, ki se uporablja za shranjevanje podatkov pred zapisovanjem v flash pomnilnik. Obstaja polje bajtov `_sfudBuffer`, kamor se zapisujejo podatki, in ko je to polno, se podatki zapišejo v flash pomnilnik. Polje `_sfudBufferPos` shranjuje trenutno lokacijo za zapisovanje v ta medpomnilnik, `_sfudBufferWritePos` pa lokacijo v flash pomnilniku za zapisovanje. `_flash` je kazalec na flash pomnilnik za zapisovanje - nekateri mikrokrmilniki imajo več čipov flash pomnilnika.
+    S tem določite nekaj polj za medpomnilnik, v katerega boste shranjevali podatke pred zapisom v bliskovni pomnilnik. Na voljo je polje bajtov `_sfudBuffer`, v katerega se zapisujejo podatki; ko je polno, se podatki zapišejo v bliskovni pomnilnik. Polje `_sfudBufferPos` shranjuje trenutno mesto za zapis v tem medpomnilniku, polje `_sfudBufferWritePos` pa shranjuje mesto v bliskovnem pomnilniku, kamor je treba zapisati podatke. `_flash` je kazalec na bliskovni pomnilnik, v katerega želite zapisovati – nekateri mikrokontrolerji imajo več čipov bliskovnega pomnilnika.
 
-1. Dodajte naslednjo metodo v razdelek `public` za inicializacijo tega razreda:
+1. V razdelek `public` dodajte naslednjo metodo za inicializacijo tega razreda:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    To konfigurira flash pomnilnik na Wio Terminalu za zapisovanje in nastavi medpomnilnike glede na velikost granularnosti flash pomnilnika. To je v metodi `init`, namesto v konstruktorju, saj je treba to poklicati po tem, ko je flash pomnilnik nastavljen v funkciji `setup`.
+    S tem konfigurirate bliskovni pomnilnik naprave Wio Terminal za zapisovanje in nastavite medpomnilnike glede na velikost enote bliskovnega pomnilnika. To je v metodi `init` , ne pa v konstruktorju, saj jo je treba poklicati šele po nastavitvi bliskovnega pomnilnika v funkciji `setup` .
 
-1. Dodajte naslednjo kodo v razdelek `public`:
+1. V razdelek `public` dodajte naslednjo kodo:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Ta koda definira metode za zapisovanje bajtov v sistem za shranjevanje flash pomnilnika. Deluje tako, da zapisuje v medpomnilnik v pomnilniku, ki je prave velikosti za flash pomnilnik, in ko je ta poln, se zapiše v flash pomnilnik, pri čemer izbriše vse obstoječe podatke na tej lokaciji. Obstaja tudi metoda `flushSfudBuffer` za zapisovanje nepopolnega medpomnilnika, saj zajeti podatki ne bodo natančno večkratniki velikosti granularnosti, zato je treba zapisati končni del podatkov.
+    Ta koda določa metode za zapisovanje bajtov v sistem za shranjevanje v bliskovni pomnilnik. Podatke zapisuje v pomnilniški medpomnilnik ustrezne velikosti za bliskovni pomnilnik. Ko je medpomnilnik poln, se njegova vsebina zapiše v bliskovni pomnilnik, pri čemer se izbrišejo morebitni obstoječi podatki na tem mestu. Na voljo je tudi metoda `flushSfudBuffer` za zapis nepopolnega medpomnilnika, saj zajeti podatki ne bodo natančen večkratnik velikosti enote, zato je treba zapisati tudi končni del podatkov.
 
-    > 💁 Končni del podatkov bo zapisal dodatne neželene podatke, vendar je to v redu, saj se bodo prebrali le potrebni podatki.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Naloga - nastavitev zajema zvoka
+### Naloga – nastavitev zajema zvoka
 
-1. Ustvarite novo datoteko v mapi `src`, imenovano `config.h`.
+1. V mapi `src` ustvarite novo datoteko z imenom `config.h`.
 
-1. Na vrh te datoteke dodajte naslednje:
+1. Na začetek te datoteke dodajte naslednje:
 
     ```cpp
     #pragma once
@@ -155,19 +155,19 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
 
     Ta koda nastavi nekaj konstant za zajem zvoka.
 
-    | Konstantna            | Vrednost | Opis |
-    | --------------------- | -------: | - |
-    | RATE                  | 16000    | Vzorec za zajem zvoka. 16.000 je 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4        | Dolžina zajetega zvoka. Nastavljeno na 4 sekunde. Če želite zajeti daljši zvok, povečajte to vrednost. |
-    | SAMPLES               | 64000    | Skupno število vzorcev zvoka, ki bodo zajeti. Nastavljeno na vzorec * število sekund |
-    | BUFFER_SIZE           | 128044   | Velikost medpomnilnika za zajem zvoka. Zvok bo zajet kot datoteka WAV, ki ima 44 bajtov glave, nato pa 128.000 bajtov podatkov o zvoku (vsak vzorec je 2 bajta) |
-    | ADC_BUF_LEN           | 1600     | Velikost medpomnilnikov za zajem zvoka iz DMAC |
+    | Constant              | Value  | Description |
+    | --------------------- | -----: | - |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Če ugotovite, da so 4 sekunde prekratke za zahtevo časovnika, lahko povečate vrednost `SAMPLE_LENGTH_SECONDS`, in vse druge vrednosti se bodo preračunale.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Ustvarite novo datoteko v mapi `src`, imenovano `mic.h`.
+1. V mapi `src` ustvarite novo datoteko z imenom `mic.h`.
 
-1. Na vrh te datoteke dodajte naslednje:
+1. Na začetek te datoteke dodajte naslednje:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     #include "flash_writer.h"
     ```
 
-    To vključuje nekaj potrebnih glavičnih datotek, vključno z glavičnimi datotekami `config.h` in `FlashWriter`.
+    To vključuje nekaj potrebnih datotek z glavami, vključno z datotekama `config.h` in `FlashWriter` .
 
-1. Dodajte naslednje za definiranje razreda `Mic`, ki lahko zajema zvok iz mikrofona:
+1. Dodajte naslednjo kodo za definiranje razreda `Mic` , ki omogoča zajem zvoka z mikrofonom:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     Mic mic;
     ```
 
-    Ta razred trenutno vsebuje le nekaj polj za sledenje, ali je snemanje začelo, in ali je posnetek pripravljen za uporabo. Ko je DMAC nastavljen, neprekinjeno piše v pomnilniške medpomnilnike, zato zastavica `_isRecording` določa, ali naj se ti obdelajo ali ignorirajo. Zastavica `_isRecordingReady` bo nastavljena, ko bo zajetih potrebnih 4 sekunde zvoka. Polje `_writer` se uporablja za shranjevanje podatkov o zvoku v flash pomnilnik.
+    Ta razred trenutno vsebuje le nekaj polj za spremljanje, ali se je snemanje začelo in ali je posnetek pripravljen za uporabo. Ko je nastavljen DMAC, neprekinjeno zapisuje v pomnilniške medpomnilnike, zato zastavica `_isRecording` določa, ali je treba te medpomnilnike obdelati ali prezreti. Zastavica `_isRecordingReady` se nastavi, ko so zajete zahtevane 4 sekunde zvoka. Polje `_writer` se uporablja za shranjevanje zvočnih podatkov v bliskovni pomnilnik.
 
-    Nato je deklarirana globalna spremenljivka za instanco razreda `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Dodajte naslednjo kodo v razdelek `private` razreda `Mic`:
+1. V razdelek `private` razreda `Mic` dodajte naslednjo kodo:
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Ta koda definira metodo `configureDmaAdc`, ki konfigurira DMAC, ga poveže z ADC-jem in nastavi, da izmenično polni dva različna medpomnilnika, `_adc_buf_0` in `_adc_buf_1`.
+    Ta koda določa metodo `configureDmaAdc` , ki konfigurira DMAC, ga poveže z ADC-jem in nastavi tako, da izmenično polni dva različna medpomnilnika, `_adc_buf_0` in `_adc_buf_0`.
 
-    > 💁 Ena od slabosti razvoja za mikrokrmilnike je kompleksnost kode, potrebne za interakcijo s strojno opremo, saj vaša koda deluje na zelo nizki ravni in neposredno komunicira s strojno opremo. Ta koda je bolj zapletena kot tista, ki bi jo napisali za enojno ploščo ali namizni računalnik, saj ni operacijskega sistema, ki bi pomagal. Na voljo so nekatere knjižnice, ki lahko to poenostavijo, vendar je še vedno veliko kompleksnosti.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Pod to kodo dodajte naslednje:
 
@@ -363,9 +363,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Ta koda definira glavo datoteke WAV kot strukturo, ki zavzame 44 bajtov pomnilnika. V glavo zapiše podrobnosti o hitrosti datoteke zvoka, velikosti in številu kanalov. Nato se ta glava zapiše v flash pomnilnik.
+    Ta koda definira glavo WAV kot strukturo, ki zavzame 44 bajtov pomnilnika. Vanjo zapiše podatke o frekvenci, velikosti in številu kanalov zvočne datoteke. Glava se nato zapiše v bliskovni pomnilnik
 
-1. Pod to kodo dodajte naslednje za deklaracijo metode, ki se bo poklicala, ko bodo medpomnilniki zvoka pripravljeni za obdelavo:
+1. Pod to kodo dodajte naslednjo deklaracijo metode, ki bo poklicana, ko bodo zvočni medpomnilniki pripravljeni za obdelavo:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,9 +395,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Medpomnilniki zvoka so polja 16-bitnih celih števil, ki vsebujejo zvok iz ADC-ja. ADC vrne 12-bitne nenegativne vrednosti (0-1023), zato jih je treba pretvoriti v 16-bitne predznačene vrednosti, nato pa pretvoriti v 2 bajta za shranjevanje kot surovi binarni podatki.
+    Zvočni medpomnilniki so polja 16-bitnih celih števil, ki vsebujejo zvok iz ADC-ja. ADC vrača 12-bitne vrednosti brez predznaka (0-1023), zato jih je treba pretvoriti v 16-bitne vrednosti s predznakom, nato pa v 2 bajta, da jih lahko shranimo kot surove binarne podatke.
 
-    Ti bajti se zapišejo v medpomnilnike flash pomnilnika. Zapis se začne na indeksu 44 - to je odmik od 44 bajtov, zapisanih kot glava datoteke WAV. Ko so zajeti vsi bajti, potrebni za zahtevano dolžino zvoka, se preostali podatki zapišejo v flash pomnilnik.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
 1. V razdelek `public` razreda `Mic` dodajte naslednjo kodo:
 
@@ -425,9 +425,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Ta koda bo poklicana s strani DMAC, da vaši kodi sporoči, da so medpomnilniki pripravljeni za obdelavo. Preveri, ali so podatki za obdelavo, in pokliče metodo `audioCallback` z ustreznim medpomnilnikom.
+    DMAC bo s to kodo sporočil vaši kodi, naj obdela medpomnilnike. Preveri, ali so na voljo podatki za obdelavo, in pokliče metodo `audioCallback` z ustreznim medpomnilnikom.
 
-1. Zunaj razreda, po deklaraciji `Mic mic;`, dodajte naslednjo kodo:
+1. Zunaj razreda, za deklaracijo `Mic mic;` dodajte naslednjo kodo:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Funkcija `DMAC_1_Handler` bo poklicana s strani DMAC, ko bodo medpomnilniki pripravljeni za obdelavo. Ta funkcija se najde po imenu, zato mora samo obstajati, da se pokliče.
+    DMAC bo poklical `DMAC_1_Handler` , ko bodo medpomnilniki pripravljeni za obdelavo. Funkcija se poišče po imenu, zato mora samo obstajati, da jo je mogoče poklicati.
 
-1. Dodajte naslednji dve metodi v razdelek `public` razreda `Mic`:
+1. V razdelek `public` razreda `Mic` dodajte naslednji metodi:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Metoda `init` vsebuje kodo za inicializacijo razreda `Mic`. Ta metoda nastavi pravilno napetost za pin mikrofona, nastavi pisalnik flash pomnilnika, zapiše glavo datoteke WAV in konfigurira DMAC. Metoda `reset` ponastavi flash pomnilnik in ponovno zapiše glavo po tem, ko je zvok zajet in uporabljen.
+    Metoda `init` vsebuje kodo za inicializacijo razreda `Mic` . Ta metoda nastavi ustrezno napetost za priključek mikrofona, nastavi zapisovalnik v bliskovni pomnilnik, zapiše glavo datoteke WAV in konfigurira DMAC. Metoda `reset` ponastavi bliskovni pomnilnik in znova zapiše glavo, ko je zvok zajet in uporabljen.
 
-### Naloga - zajem zvoka
+### Naloga – zajem zvoka
 
-1. V datoteki `main.cpp` dodajte direktivo za vključitev glavične datoteke `mic.h`:
+1. V datoteko `main.cpp` dodajte direktivo include za datoteko z glavo `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. V funkciji `setup` inicializirajte gumb C. Zajem zvoka se bo začel, ko bo ta gumb pritisnjen, in trajal 4 sekunde:
+1. V funkciji `setup` inicializirajte gumb C. Zajem zvoka se bo začel ob pritisku tega gumba in bo trajal 4 sekunde:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Pod tem inicializirajte mikrofon, nato pa na konzolo natisnite, da je zvok pripravljen za zajem:
+1. Pod to kodo inicializirajte mikrofon, nato pa v konzolo izpišite, da je zvok pripravljen za zajem:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     Serial.println("Ready.");
     ```
 
-1. Nad funkcijo `loop` definirajte funkcijo za obdelavo zajetega zvoka. Za zdaj ta ne počne ničesar, vendar bo kasneje v tej lekciji poslala govor za pretvorbo v besedilo:
+1. Nad funkcijo `loop` definirajte funkcijo za obdelavo zajetega zvoka. Za zdaj ne bo naredila ničesar, pozneje v tej lekciji pa bo poslala govor v pretvorbo v besedilo:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-1. V funkcijo `loop` dodajte naslednje:
+1. Funkciji `loop` dodajte naslednje:
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     }
     ```
 
-    Ta koda preveri gumb C, in če je ta pritisnjen in snemanje ni začelo, se polje `_isRecording` razreda `Mic` nastavi na true. To bo povzročilo, da metoda `audioCallback` razreda `Mic` shrani zvok, dokler ni zajetih 4 sekunde. Ko je zajetih 4 sekunde zvoka, se polje `_isRecording` nastavi na false, polje `_isRecordingReady` pa na true. To se nato preveri v funkciji `loop`, in ko je true, se pokliče funkcija `processAudio`, nato pa se razred `Mic` ponastavi.
+    Ta koda preveri, ali je pritisnjen gumb C in ali se snemanje še ni začelo. Če velja oboje, se polje `_isRecording` razreda `Mic` nastavi na true. To povzroči, da metoda `audioCallback` razreda `Mic` shranjuje zvok, dokler niso zajete 4 sekunde. Ko so zajete 4 sekunde zvoka, se polje `_isRecording` nastavi na false, polje `_isRecordingReady` pa na true. To se nato preveri v funkciji `loop` , in ko je vrednost true, se pokliče funkcija `processAudio` , nato pa se razred mikrofona ponastavi.
 
-1. Sestavite to kodo, naložite jo na vaš Wio Terminal in jo preizkusite prek serijskega monitorja. Pritisnite gumb C (tisti na levi strani, najbližje stikalu za vklop), in govorite. Zajetih bo 4 sekunde zvoka.
+1. Sestavite to kodo, naložite jo v napravo Wio Terminal in jo preizkusite prek serijskega monitorja. Pritisnite gumb C (tistega na levi strani, najbližje stikalu za vklop), in spregovorite. Zajele se bodo 4 sekunde zvoka.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Ko je vsak medpomnilnik zajet, ga lahko zapišete v flash pomnilnik. Flash pomni
     Starting recording...
     Finished recording
     ```
-💁 Ta koda se nahaja v mapi [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
+
+> 💁 To kodo najdete v [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mapi.
+
 😀 Vaš program za snemanje zvoka je bil uspešen!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

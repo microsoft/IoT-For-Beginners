@@ -1,12 +1,12 @@
 # Automatyczne podlewanie roślin
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-7.30b5f577d3cb8e03.webp)
+![Schematyczny przegląd tej lekcji](../../../../../translated_images/pl/lesson-7.30b5f577d3cb8e03.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Schemat autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-Ta lekcja była częścią [Projektu IoT dla początkujących 2 - Cyfrowe rolnictwo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) z [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Ta lekcja została poprowadzona w ramach serii [IoT dla początkujących: Projekt 2 — cyfrowe rolnictwo](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) zorganizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Automatyczne podlewanie roślin zasilane IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
+[![Automatyczne podlewanie roślin z wykorzystaniem IoT](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
 ## Quiz przed lekcją
 
@@ -14,208 +14,210 @@ Ta lekcja była częścią [Projektu IoT dla początkujących 2 - Cyfrowe rolnic
 
 ## Wprowadzenie
 
-W poprzedniej lekcji nauczyłeś się, jak monitorować wilgotność gleby. W tej lekcji dowiesz się, jak zbudować podstawowe elementy automatycznego systemu nawadniania, który reaguje na wilgotność gleby. Poznasz również zagadnienia związane z czasem - jak czujniki mogą potrzebować chwili na reakcję na zmiany oraz jak siłowniki mogą potrzebować czasu na zmianę właściwości mierzonych przez czujniki.
+Na poprzedniej lekcji dowiedziałeś się, jak monitorować wilgotność gleby. Na tej lekcji dowiesz się, jak zbudować podstawowe elementy automatycznego systemu podlewania, który reaguje na wilgotność gleby. Dowiesz się również o opóźnieniach — o tym, że czujniki mogą potrzebować czasu, aby zareagować na zmiany, a elementy wykonawcze mogą potrzebować czasu, aby zmienić właściwości mierzone przez czujniki.
 
-W tej lekcji omówimy:
+Na tej lekcji omówimy:
 
-* [Sterowanie urządzeniami o dużej mocy za pomocą urządzenia IoT o niskiej mocy](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Sterowanie przekaźnikiem](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Sterowanie rośliną za pomocą MQTT](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Czas reakcji czujników i siłowników](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Dodanie czasu do serwera sterującego rośliną](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Sterowanie urządzeniami dużej mocy za pomocą urządzenia IoT małej mocy](#control-high-power-devices-from-a-low-power-iot-device)
+* [Sterowanie przekaźnikiem](#control-a-relay)
+* [Sterowanie rośliną za pomocą MQTT](#control-a-relay)
+* [Opóźnienia czujników i elementów wykonawczych](#sensor-and-actuator-timing)
+* [Dodawanie opóźnień do serwera sterującego rośliną](#add-timing-to-your-plant-control-server)
 
-## Sterowanie urządzeniami o dużej mocy za pomocą urządzenia IoT o niskiej mocy
+## Sterowanie urządzeniami dużej mocy za pomocą urządzenia IoT małej mocy
 
-Urządzenia IoT korzystają z niskiego napięcia. Chociaż jest ono wystarczające dla czujników i siłowników o niskim poborze mocy, takich jak diody LED, to jest zbyt niskie, aby sterować większym sprzętem, takim jak pompa wodna używana do nawadniania. Nawet małe pompy, które można wykorzystać do podlewania roślin doniczkowych, pobierają zbyt dużo prądu dla zestawu deweloperskiego IoT i mogłyby go uszkodzić.
+Urządzenia IoT działają przy niskim napięciu. Wystarcza ono do obsługi czujników i elementów wykonawczych o małej mocy, takich jak diody LED, ale jest zbyt niskie, by sterować większym sprzętem, na przykład pompą wodną używaną do nawadniania. Nawet niewielkie pompy, których można używać do roślin doniczkowych, pobierają zbyt duży prąd dla zestawu deweloperskiego IoT i mogłyby go przepalić.
 
-> 🎓 Prąd, mierzony w amperach (A), to ilość elektryczności przepływającej przez obwód. Napięcie zapewnia "popych", a prąd określa, ile jest "popychane". Więcej o prądzie możesz przeczytać na [stronie o prądzie elektrycznym w Wikipedii](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Prąd, mierzony w amperach (A), to ilość energii elektrycznej przepływającej przez obwód. Napięcie zapewnia siłę napędową, a prąd określa, jak dużo energii jest przepychane. Więcej o prądzie przeczytasz na stronie Wikipedii poświęconej [prądowi elektrycznemu](https://wikipedia.org/wiki/Electric_current).
 
-Rozwiązaniem tego problemu jest podłączenie pompy do zewnętrznego źródła zasilania i użycie siłownika do włączania pompy, podobnie jak włączasz światło. Wymaga to niewielkiej ilości energii (w postaci energii z twojego ciała), aby palcem przełączyć włącznik, co łączy światło z siecią elektryczną o napięciu 110V/240V.
+Rozwiązaniem jest podłączenie pompy do zewnętrznego źródła zasilania i użycie elementu wykonawczego do włączania pompy, podobnie jak w przypadku włączania światła. Przełączenie przełącznika wymaga niewielkiej ilości energii (pochodzącej z energii twojego ciała) , a w ten sposób światło zostaje podłączone do sieci elektrycznej o napięciu 110 V/240 V.
 
-![Włącznik światła włącza zasilanie do lampy](../../../../../translated_images/pl/light-switch.760317ad6ab8bd6d.webp)
+![Przełącznik włącza zasilanie światła](../../../../../translated_images/pl/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Prąd sieciowy](https://wikipedia.org/wiki/Mains_electricity) odnosi się do elektryczności dostarczanej do domów i firm przez infrastrukturę krajową w wielu częściach świata.
+> 🎓 [Prąd z sieci](https://wikipedia.org/wiki/Mains_electricity) to energia elektryczna dostarczana do domów i firm przez krajową infrastrukturę w wielu częściach świata.
 
-✅ Urządzenia IoT zazwyczaj dostarczają 3,3V lub 5V, przy prądzie mniejszym niż 1 amper (1A). Dla porównania, prąd sieciowy to najczęściej 230V (120V w Ameryce Północnej i 100V w Japonii) i może zasilać urządzenia pobierające prąd o natężeniu 30A.
+✅ Urządzenia IoT zazwyczaj mogą dostarczać napięcie 3,3 V lub 5 V przy natężeniu poniżej 1 ampera (1 A) prądu. Dla porównania, napięcie sieciowe wynosi najczęściej 230 V (120 V w Ameryce Północnej i 100 V w Japonii), a sieć może zasilać urządzenia pobierające 30 A.
 
-Istnieje wiele siłowników, które mogą to zrobić, w tym urządzenia mechaniczne, które można przymocować do istniejących przełączników, naśladując ruch palca. Najpopularniejszym rozwiązaniem jest przekaźnik.
+Można do tego użyć wielu różnych elementów wykonawczych, w tym urządzeń mechanicznych, które można przymocować do istniejących przełączników i które naśladują włączanie ich palcem. Najpopularniejszym rozwiązaniem jest przekaźnik.
 
 ### Przekaźniki
 
-Przekaźnik to elektromechaniczny przełącznik, który przekształca sygnał elektryczny w ruch mechaniczny, włączając przełącznik. Rdzeniem przekaźnika jest elektromagnes.
+Przekaźnik to przełącznik elektromechaniczny, który przekształca sygnał elektryczny w ruch mechaniczny przełączający obwód. Podstawowym elementem przekaźnika jest elektromagnes.
 
-> 🎓 [Elektromagnesy](https://wikipedia.org/wiki/Electromagnet) to magnesy tworzone przez przepływ prądu przez cewkę drutu. Gdy prąd jest włączony, cewka staje się namagnesowana. Gdy prąd jest wyłączony, cewka traci swoje właściwości magnetyczne.
+> 🎓 [Elektromagnesy](https://wikipedia.org/wiki/Electromagnet) to magnesy powstające w wyniku przepływu prądu przez cewkę z drutu. Po włączeniu prądu cewka staje się namagnesowana. Po wyłączeniu prądu cewka traci swoje właściwości magnetyczne.
 
-![Gdy włączony, elektromagnes tworzy pole magnetyczne, włączając przełącznik dla obwodu wyjściowego](../../../../../translated_images/pl/relay-on.4db16a0fd6b66926.webp)
+![Po włączeniu elektromagnes wytwarza pole magnetyczne, które zamyka przełącznik obwodu wyjściowego](../../../../../translated_images/pl/relay-on.4db16a0fd6b66926.webp)
 
-W przekaźniku obwód sterujący zasila elektromagnes. Gdy elektromagnes jest włączony, przyciąga dźwignię, która porusza przełącznik, zamykając parę styków i zamykając obwód wyjściowy.
+W przekaźniku obwód sterujący zasila elektromagnes. Gdy elektromagnes jest włączony, przyciąga dźwignię, która porusza przełącznikiem, zamyka parę styków i zamyka obwód wyjściowy.
 
-![Gdy wyłączony, elektromagnes nie tworzy pola magnetycznego, wyłączając przełącznik dla obwodu wyjściowego](../../../../../translated_images/pl/relay-off.c34a178a2960fecd.webp)
+![Po wyłączeniu elektromagnes nie wytwarza pola magnetycznego, co otwiera przełącznik obwodu wyjściowego](../../../../../translated_images/pl/relay-off.c34a178a2960fecd.webp)
 
-Gdy obwód sterujący jest wyłączony, elektromagnes wyłącza się, zwalniając dźwignię i otwierając styki, wyłączając obwód wyjściowy. Przekaźniki są cyfrowymi siłownikami - wysoki sygnał włącza przekaźnik, niski sygnał go wyłącza.
+Gdy obwód sterujący jest wyłączony, elektromagnes przestaje działać, zwalniając dźwignię i otwierając styki, co wyłącza obwód wyjściowy. Przekaźniki to cyfrowe elementy wykonawcze — wysoki sygnał włącza przekaźnik, a niski go wyłącza.
 
-Obwód wyjściowy może zasilać dodatkowy sprzęt, taki jak system nawadniania. Urządzenie IoT może włączyć przekaźnik, zamykając obwód wyjściowy, który zasila system nawadniania, a rośliny zostają podlane. Następnie urządzenie IoT może wyłączyć przekaźnik, odcinając zasilanie systemu nawadniania i wyłączając wodę.
+Obwód wyjściowy może służyć do zasilania dodatkowego sprzętu, na przykład systemu nawadniania. Urządzenie IoT może włączyć przekaźnik, zamykając obwód wyjściowy zasilający system nawadniania, dzięki czemu rośliny zostaną podlane. Następnie urządzenie IoT może wyłączyć przekaźnik, odcinając zasilanie systemu nawadniania i zatrzymując przepływ wody.
 
-![Przekaźnik włączający pompę, która dostarcza wodę do rośliny](../../../../../images/strawberry-pump.gif)
+![Przekaźnik włącza się, uruchamiając pompę, która dostarcza wodę do rośliny](../../../../../images/strawberry-pump.gif)
 
-Na powyższym filmie przekaźnik jest włączany. Dioda LED na przekaźniku zapala się, wskazując, że jest włączony (niektóre płytki przekaźników mają diody LED wskazujące, czy przekaźnik jest włączony, czy wyłączony), a zasilanie jest przesyłane do pompy, która włącza się i pompuje wodę do rośliny.
+Na powyższym filmie włącza się przekaźnik. Dioda LED na przekaźniku świeci, sygnalizując, że jest on włączony (niektóre płytki z przekaźnikami mają diody LED sygnalizujące, czy przekaźnik jest włączony, czy wyłączony), a do pompy doprowadzane jest zasilanie, które ją uruchamia i pompuje wodę do rośliny.
 
-> 💁 Przekaźniki mogą być również używane do przełączania między dwoma obwodami wyjściowymi zamiast włączania i wyłączania jednego. Gdy dźwignia się porusza, przełącza obwód z jednego obwodu wyjściowego na inny, zwykle dzieląc wspólne zasilanie lub wspólną masę.
+> 💁 Przekaźniki mogą też służyć do przełączania między dwoma obwodami wyjściowymi, zamiast włączania i wyłączania jednego obwodu. Gdy dźwignia się porusza, przełącza obwód z jednego wyjścia na drugie; obwody te zwykle współdzielą wspólne zasilanie lub wspólne połączenie z masą.
 
-✅ Zrób badania: Istnieje wiele typów przekaźników, różniących się np. tym, czy obwód sterujący włącza lub wyłącza przekaźnik po podaniu zasilania, lub liczbą obwodów wyjściowych. Dowiedz się więcej o tych różnych typach.
+✅ Zbierz informacje: Istnieje wiele typów przekaźników, które różnią się między innymi tym, czy obwód sterujący włącza, czy wyłącza przekaźnik po podaniu zasilania, oraz liczbą obwodów wyjściowych. Dowiedz się więcej o tych typach.
 
-Gdy dźwignia się porusza, zwykle można usłyszeć charakterystyczny klik, gdy styka się z elektromagnesem.
+Gdy dźwignia się porusza, zwykle słychać wyraźne kliknięcie, gdy styka się z elektromagnesem.
 
-> 💁 Przekaźnik można podłączyć w taki sposób, że połączenie faktycznie przerywa zasilanie przekaźnika, wyłączając go, co następnie ponownie wysyła zasilanie do przekaźnika, włączając go ponownie, i tak dalej. Oznacza to, że przekaźnik będzie klikał bardzo szybko, wydając dźwięk brzęczenia. W ten sposób działały niektóre z pierwszych brzęczyków używanych w dzwonkach elektrycznych.
+> 💁 Przekaźnik można podłączyć tak, by zamknięcie połączenia odcinało zasilanie przekaźnika i go wyłączało, co z kolei przywraca zasilanie i ponownie go włącza, i tak dalej. Oznacza to, że przekaźnik będzie klikać niezwykle szybko, wydając brzęczący dźwięk. Tak działały niektóre z pierwszych brzęczyków stosowanych w elektrycznych dzwonkach do drzwi.
 
 ### Zasilanie przekaźnika
 
-Elektromagnes nie potrzebuje dużo mocy, aby się aktywować i przyciągnąć dźwignię, można go sterować za pomocą 3,3V lub 5V z urządzenia IoT. Obwód wyjściowy może przenosić znacznie większą moc, w zależności od przekaźnika, w tym napięcie sieciowe lub nawet wyższe poziomy mocy dla zastosowań przemysłowych. Dzięki temu zestaw IoT może sterować systemem nawadniania, od małej pompy dla pojedynczej rośliny, po ogromny system przemysłowy dla całej farmy komercyjnej.
+Elektromagnes nie potrzebuje dużo energii, aby się aktywować i przyciągnąć dźwignię — można nim sterować za pomocą wyjścia 3,3 V lub 5 V zestawu deweloperskiego IoT. Obwód wyjściowy może obsługiwać znacznie większą moc, zależnie od przekaźnika, w tym napięcie sieciowe, a nawet wyższe poziomy mocy stosowane w przemyśle. Dzięki temu zestaw deweloperski IoT może sterować systemem nawadniania — od małej pompy dla pojedynczej rośliny po ogromny system przemysłowy obsługujący całe gospodarstwo rolne.
 
 ![Przekaźnik Grove z oznaczonym obwodem sterującym, obwodem wyjściowym i przekaźnikiem](../../../../../translated_images/pl/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Na powyższym obrazie pokazano przekaźnik Grove. Obwód sterujący łączy się z urządzeniem IoT i włącza lub wyłącza przekaźnik za pomocą 3,3V lub 5V. Obwód wyjściowy ma dwa terminale, z których każdy może być zasilaniem lub masą. Obwód wyjściowy może obsługiwać do 250V przy 10A, co wystarcza dla szeregu urządzeń zasilanych z sieci. Można również znaleźć przekaźniki obsługujące jeszcze wyższe poziomy mocy.
+Powyższy obraz przedstawia przekaźnik Grove. Obwód sterujący łączy się z urządzeniem IoT i włącza lub wyłącza przekaźnik za pomocą napięcia 3,3 V lub 5 V. Obwód wyjściowy ma dwa zaciski — każdy z nich może służyć jako zasilanie lub masa. Obwód wyjściowy może obsłużyć napięcie do 250 V przy natężeniu 10 A, co wystarcza do zasilania różnych urządzeń sieciowych. Dostępne są przekaźniki obsługujące jeszcze większą moc.
 
 ![Pompa podłączona przez przekaźnik](../../../../../translated_images/pl/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Na powyższym obrazie zasilanie jest dostarczane do pompy przez przekaźnik. Czerwony przewód łączy terminal +5V zasilacza USB z jednym terminalem obwodu wyjściowego przekaźnika, a inny czerwony przewód łączy drugi terminal obwodu wyjściowego z pompą. Czarny przewód łączy pompę z masą zasilacza USB. Gdy przekaźnik się włącza, zamyka obwód, przesyłając 5V do pompy, włączając ją.
+Na powyższym obrazie zasilanie jest doprowadzane do pompy przez przekaźnik. Czerwony przewód łączy zacisk +5 V zasilacza USB z jednym zaciskiem obwodu wyjściowego przekaźnika, a drugi czerwony przewód łączy drugi zacisk obwodu wyjściowego z pompą. Czarny przewód łączy pompę z masą zasilacza USB. Gdy przekaźnik się włącza, zamyka obwód, doprowadzając do pompy napięcie 5 V, co ją uruchamia.
 
 ## Sterowanie przekaźnikiem
 
-Możesz sterować przekaźnikiem za pomocą swojego zestawu IoT.
+Możesz sterować przekaźnikiem za pomocą zestawu deweloperskiego IoT.
 
-### Zadanie - sterowanie przekaźnikiem
+### Zadanie — sterowanie przekaźnikiem
 
-Przejdź przez odpowiedni przewodnik, aby sterować przekaźnikiem za pomocą swojego urządzenia IoT:
+Skorzystaj z odpowiedniego przewodnika, aby sterować przekaźnikiem za pomocą urządzenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Komputer jednopłytkowy - Raspberry Pi](pi-relay.md)
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device-relay.md)
+* [Arduino — Wio Terminal](wio-terminal-relay.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi-relay.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device-relay.md)
 
 ## Sterowanie rośliną za pomocą MQTT
 
-Do tej pory przekaźnik był sterowany bezpośrednio przez urządzenie IoT na podstawie pojedynczego odczytu wilgotności gleby. W komercyjnym systemie nawadniania logika sterowania jest scentralizowana, co pozwala podejmować decyzje o podlewaniu na podstawie danych z wielu czujników i umożliwia zmianę konfiguracji w jednym miejscu. Aby to zasymulować, możesz sterować przekaźnikiem za pomocą MQTT.
+Dotychczas przekaźnikiem sterowało bezpośrednio urządzenie IoT, na podstawie pojedynczego odczytu wilgotności gleby. W komercyjnym systemie nawadniania logika sterowania jest scentralizowana, co umożliwia podejmowanie decyzji o podlewaniu na podstawie danych z wielu czujników oraz zmianę wszystkich ustawień w jednym miejscu. Aby to zasymulować, możesz sterować przekaźnikiem przez MQTT.
 
-### Zadanie - sterowanie przekaźnikiem za pomocą MQTT
+### Zadanie — sterowanie przekaźnikiem przez MQTT
 
-1. Dodaj odpowiednie biblioteki MQTT/pakiety pip i kod do swojego projektu `soil-moisture-sensor`, aby połączyć się z MQTT. Nazwij identyfikator klienta jako `soilmoisturesensor_client` z prefiksem swojego ID.
+1. Dodaj odpowiednie biblioteki MQTT/pakiety pip i kod do swojego `soil-moisture-sensor` projektu, aby połączyć się z MQTT. Ustaw identyfikator klienta na `soilmoisturesensor_client` z przedrostkiem zawierającym Twój identyfikator.
 
-    > ⚠️ Możesz odwołać się do [instrukcji dotyczących łączenia się z MQTT w projekcie 1, lekcja 4, jeśli to konieczne](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ W razie potrzeby skorzystaj z [instrukcji nawiązywania połączenia z MQTT z projektu 1, lekcji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Dodaj odpowiedni kod urządzenia, aby wysyłać telemetrię z ustawieniami wilgotności gleby. Dla wiadomości telemetrii nazwij właściwość `soil_moisture`.
+1. Dodaj odpowiedni kod urządzenia, aby wysyłać dane telemetryczne zawierające ustawienia wilgotności gleby. W wiadomości telemetrycznej nazwij właściwość `soil_moisture`.
 
-    > ⚠️ Możesz odwołać się do [instrukcji dotyczących wysyłania telemetrii do MQTT w projekcie 1, lekcja 4, jeśli to konieczne](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ W razie potrzeby skorzystaj z [instrukcji wysyłania danych telemetrycznych do MQTT z projektu 1, lekcji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Utwórz lokalny kod serwera, aby subskrybować telemetrię i wysyłać polecenie sterujące przekaźnikiem w folderze `soil-moisture-sensor-server`. Nazwij właściwość w wiadomości polecenia `relay_on`, a identyfikator klienta jako `soilmoisturesensor_server` z prefiksem swojego ID. Zachowaj tę samą strukturę, co kod serwera, który napisałeś w projekcie 1, lekcja 4, ponieważ będziesz dodawać do tego kodu później w tej lekcji.
+1. Utwórz lokalny kod serwera, który będzie subskrybować dane telemetryczne i wysyłać polecenie sterujące przekaźnikiem, w folderze o nazwie `soil-moisture-sensor-server`. Nadaj właściwości w wiadomości polecenia nazwę `relay_on`, a identyfikator klienta ustaw na `soilmoisturesensor_server` z przedrostkiem zawierającym Twój identyfikator. Zachowaj tę samą strukturę co w kodzie serwera napisanym do projektu 1, lekcji 4, ponieważ później na tej lekcji będziesz go rozbudowywać.
 
-    > ⚠️ Możesz odwołać się do [instrukcji dotyczących wysyłania telemetrii do MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) i [wysyłania poleceń przez MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) w projekcie 1, lekcja 4, jeśli to konieczne.
+    > ⚠️ W razie potrzeby skorzystaj z [instrukcji wysyłania danych telemetrycznych do MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) oraz [wysyłania poleceń przez MQTT](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) z projektu 1, lekcji 4.
 
-1. Dodaj odpowiedni kod urządzenia, aby sterować przekaźnikiem na podstawie odebranych poleceń, używając właściwości `relay_on` z wiadomości. Wyślij wartość true dla `relay_on`, jeśli `soil_moisture` jest większe niż 450, w przeciwnym razie wyślij false, zgodnie z logiką, którą dodałeś wcześniej dla urządzenia IoT.
+1. Dodaj odpowiedni kod urządzenia, aby sterować przekaźnikiem na podstawie odebranych poleceń, używając `relay_on` właściwości z wiadomości. Wysyłaj wartość true dla `relay_on` , jeśli `soil_moisture` jest większa niż 450; w przeciwnym razie wysyłaj wartość false — tak samo jak w logice dodanej wcześniej do urządzenia IoT.
 
-    > ⚠️ Możesz odwołać się do [instrukcji dotyczących reagowania na polecenia z MQTT w projekcie 1, lekcja 4, jeśli to konieczne](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ W razie potrzeby skorzystaj z [instrukcji reagowania na polecenia z MQTT z projektu 1, lekcji 4](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Kod znajdziesz w folderze [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt).
+> 💁 Ten kod znajdziesz w folderze [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Upewnij się, że kod działa na twoim urządzeniu i lokalnym serwerze, i przetestuj go, zmieniając poziomy wilgotności gleby, albo zmieniając wartości wysyłane przez wirtualny czujnik, albo zmieniając poziomy wilgotności gleby, dodając wodę lub usuwając czujnik z gleby.
+Upewnij się, że kod działa na urządzeniu i lokalnym serwerze, a następnie przetestuj go, zmieniając poziom wilgotności gleby — możesz zmienić wartości wysyłane przez czujnik wirtualny albo zmienić wilgotność gleby, dolewając wody lub wyjmując czujnik z gleby.
 
-## Czas reakcji czujników i siłowników
+## Opóźnienia czujników i elementów wykonawczych
 
-W lekcji 3 zbudowałeś lampkę nocną - diodę LED, która włącza się, gdy czujnik światła wykryje niski poziom światła. Czujnik światła wykrywał zmiany poziomu światła natychmiast, a urządzenie mogło szybko reagować, ograniczone jedynie długością opóźnienia w funkcji `loop` lub pętli `while True:`. Jako programista IoT, nie zawsze możesz polegać na tak szybkim sprzężeniu zwrotnym.
+Na lekcji 3 zbudowałeś lampkę nocną — diodę LED, która włącza się, gdy tylko czujnik światła wykryje niski poziom oświetlenia. Czujnik światła natychmiast wykrywał zmianę poziomu oświetlenia, a urządzenie mogło szybko zareagować; jedynym ograniczeniem była długość opóźnienia w `loop` funkcji lub `while True:` . Jako programista IoT nie zawsze możesz liczyć na tak szybką pętlę sprzężenia zwrotnego.
 
-### Czas reakcji dla wilgotności gleby
+### Opóźnienia związane z wilgotnością gleby
 
-Jeśli wykonałeś poprzednią lekcję dotyczącą wilgotności gleby za pomocą fizycznego czujnika, zauważyłeś, że odczyt wilgotności gleby spadał przez kilka sekund po podlaniu rośliny. Nie wynika to z powolności czujnika, lecz z czasu, jaki woda potrzebuje, aby wsiąknąć w glebę.
-💁 Jeśli podlewałeś zbyt blisko czujnika, mogłeś zauważyć szybki spadek odczytu, a następnie jego powrót do poprzedniego poziomu - dzieje się tak, ponieważ woda w pobliżu czujnika rozprzestrzenia się w pozostałej części gleby, zmniejszając wilgotność gleby w okolicy czujnika.
-![Pomiar wilgotności gleby wynoszący 658 nie zmienia się podczas podlewania, spada dopiero do 320 po podlewaniu, gdy woda przesiąknie przez glebę](../../../../../translated_images/pl/soil-moisture-travel.a0e31af222cf1438.webp)
+Jeśli na poprzedniej lekcji używałeś fizycznego czujnika wilgotności gleby, zapewne zauważyłeś, że po podlaniu rośliny odczyt wilgotności gleby spadał dopiero po kilku sekundach. Nie wynika to z powolnego działania czujnika, lecz z tego, że woda potrzebuje czasu, aby przeniknąć przez glebę.
 
-Na powyższym diagramie odczyt wilgotności gleby wynosi 658. Roślina jest podlewana, ale odczyt ten nie zmienia się od razu, ponieważ woda jeszcze nie dotarła do czujnika. Podlewanie może nawet zakończyć się, zanim woda dotrze do czujnika, a wartość spadnie, odzwierciedlając nowy poziom wilgotności.
+> 💁 Jeśli podlewałeś roślinę zbyt blisko czujnika, odczyt mógł szybko spaść, a potem ponownie wzrosnąć — dzieje się tak, ponieważ woda znajdująca się w pobliżu czujnika rozprzestrzenia się w pozostałej części gleby, zmniejszając wilgotność gleby przy czujniku.
 
-Jeśli pisałbyś kod do sterowania systemem nawadniania za pomocą przekaźnika na podstawie poziomów wilgotności gleby, musiałbyś uwzględnić to opóźnienie i wprowadzić inteligentniejsze sterowanie czasem w swoim urządzeniu IoT.
+![Pomiar wilgotności gleby wynoszący 658 nie zmienia się podczas podlewania; spada do 320 dopiero po podlaniu, gdy woda przeniknie przez glebę](../../../../../translated_images/pl/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Zastanów się, jak mógłbyś to zrobić.
+Na powyższym diagramie odczyt wilgotności gleby wynosi 658. Roślina zostaje podlana, ale odczyt nie zmienia się od razu, ponieważ woda nie dotarła jeszcze do czujnika. Podlewanie może się nawet zakończyć, zanim woda dotrze do czujnika, a wartość spadnie, odzwierciedlając nowy poziom wilgotności.
 
-### Sterowanie czasem czujnika i aktuatora
+Jeśli piszesz kod sterujący systemem nawadniania za pomocą przekaźnika na podstawie poziomu wilgotności gleby, musisz uwzględnić to opóźnienie i zaprogramować inteligentniejsze sterowanie czasem w urządzeniu IoT.
 
-Wyobraź sobie, że masz za zadanie zbudować system nawadniania dla farmy. Na podstawie rodzaju gleby idealny poziom wilgotności dla uprawianych roślin odpowiada analogowemu odczytowi napięcia w zakresie 400-450.
+✅ Zastanów się przez chwilę, jak można to zrobić.
 
-Możesz zaprogramować urządzenie w taki sam sposób jak lampkę nocną – za każdym razem, gdy czujnik odczytuje wartość powyżej 450, włącz przekaźnik, aby uruchomić pompę. Problem polega na tym, że woda potrzebuje czasu, aby dotrzeć z pompy przez glebę do czujnika. Czujnik zatrzyma wodę, gdy wykryje poziom 450, ale poziom wilgotności będzie nadal spadał, ponieważ pompowana woda wciąż przesiąka przez glebę. W efekcie marnuje się woda, a korzenie roślin są narażone na uszkodzenie.
+### Sterowanie z uwzględnieniem opóźnień czujników i elementów wykonawczych
 
-✅ Pamiętaj – zbyt dużo wody może być równie szkodliwe dla roślin, co jej niedobór, a dodatkowo marnuje cenny zasób.
+Wyobraź sobie, że masz zbudować system nawadniania dla gospodarstwa rolnego. Ustalono, że optymalny poziom wilgotności gleby dla uprawianych roślin, zależnie od rodzaju gleby, odpowiada analogowemu odczytowi napięcia 400–450.
 
-Lepszym rozwiązaniem jest zrozumienie, że istnieje opóźnienie między włączeniem aktuatora a zmianą właściwości odczytywanej przez czujnik. Oznacza to, że nie tylko czujnik powinien poczekać chwilę przed ponownym pomiarem wartości, ale także aktuator musi być wyłączony na jakiś czas przed kolejnym pomiarem czujnika.
+Możesz zaprogramować urządzenie tak samo jak lampkę nocną — za każdym razem, gdy czujnik odczyta wartość powyżej 450, włącz przekaźnik, aby uruchomić pompę. Problem polega na tym, że woda potrzebuje czasu, aby przepłynąć z pompy przez glebę do czujnika. Czujnik zatrzyma dopływ wody po wykryciu poziomu 450, ale poziom wilgotności będzie nadal spadać, ponieważ doprowadzona woda wciąż będzie wsiąkać w glebę. W rezultacie marnuje się wodę i istnieje ryzyko uszkodzenia korzeni.
 
-Jak długo przekaźnik powinien być włączony za każdym razem? Lepiej być ostrożnym i włączać przekaźnik na krótki czas, a następnie poczekać, aż woda przesiąknie, i ponownie sprawdzić poziom wilgotności. W końcu zawsze można włączyć pompę ponownie, aby dodać więcej wody, ale nie można usunąć wody z gleby.
+✅ Pamiętaj — zbyt duża ilość wody może być dla roślin równie szkodliwa jak jej niedobór, a ponadto marnuje cenne zasoby.
 
-> 💁 Tego rodzaju sterowanie czasem jest bardzo specyficzne dla urządzenia IoT, które budujesz, właściwości, którą mierzysz, oraz używanych czujników i aktuatorów.
+Lepszym rozwiązaniem jest zrozumienie, że między włączeniem siłownika a zmianą właściwości odczytywanej przez czujnik występuje opóźnienie. Oznacza to, że czujnik powinien odczekać chwilę przed ponownym pomiarem, a siłownik powinien być wyłączony przez pewien czas przed wykonaniem kolejnego pomiaru.
 
-![Roślina truskawki podłączona do wody za pomocą pompy, z pompą podłączoną do przekaźnika. Przekaźnik i czujnik wilgotności gleby w roślinie są podłączone do Raspberry Pi](../../../../../translated_images/pl/strawberry-with-pump.b410fc72ac6aabad.webp)
+Jak długo przekaźnik powinien być za każdym razem włączony? Lepiej zachować ostrożność: włączaj przekaźnik na krótko, a potem poczekaj, aż woda wsiąknie, i ponownie sprawdź poziom wilgotności. W końcu zawsze możesz włączyć go ponownie, aby dodać więcej wody, ale nie możesz usunąć jej z gleby.
 
-Na przykład mam roślinę truskawki z czujnikiem wilgotności gleby i pompą sterowaną przekaźnikiem. Zauważyłem, że gdy dodaję wodę, potrzeba około 20 sekund, aby odczyt wilgotności gleby się ustabilizował. Oznacza to, że muszę wyłączyć przekaźnik i poczekać 20 sekund przed sprawdzeniem poziomu wilgotności. Wolę mieć za mało wody niż za dużo – zawsze mogę włączyć pompę ponownie, ale nie mogę usunąć wody z rośliny.
+> 💁 Ten rodzaj sterowania czasowego jest ściśle związany z budowanym urządzeniem IoT, mierzoną właściwością oraz używanymi czujnikami i siłownikami.
 
-![Krok 1: wykonaj pomiar. Krok 2: dodaj wodę. Krok 3: poczekaj, aż woda przesiąknie przez glebę. Krok 4: wykonaj ponowny pomiar](../../../../../translated_images/pl/soil-moisture-delay.865f3fae206db01d.webp)
+![Roślina truskawki podłączona do źródła wody za pomocą pompy, która jest podłączona do przekaźnika. Zarówno przekaźnik, jak i czujnik wilgotności gleby w doniczce są podłączone do Raspberry Pi](../../../../../translated_images/pl/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Oznacza to, że najlepszy proces podlewania wyglądałby mniej więcej tak:
+Na przykład mam roślinę truskawki z czujnikiem wilgotności gleby i pompą sterowaną przez przekaźnik. Zauważyłem, że po dodaniu wody odczyt wilgotności gleby stabilizuje się po około 20 sekundach. Oznacza to, że muszę wyłączyć przekaźnik i odczekać 20 sekund przed sprawdzeniem poziomu wilgotności. Wolę dodać za mało wody niż za dużo — pompę zawsze mogę włączyć ponownie, ale nie mogę usunąć wody z rośliny.
+
+![Krok 1: wykonaj pomiar. Krok 2: dodaj wodę. Krok 3: poczekaj, aż woda wsiąknie w glebę. Krok 4: wykonaj ponowny pomiar](../../../../../translated_images/pl/soil-moisture-delay.865f3fae206db01d.webp)
+
+Oznacza to, że najlepszym rozwiązaniem byłby cykl podlewania przebiegający mniej więcej tak:
 
 * Włącz pompę na 5 sekund
-* Poczekaj 20 sekund
+* Odczekaj 20 sekund
 * Sprawdź wilgotność gleby
-* Jeśli poziom nadal jest powyżej wymaganego, powtórz powyższe kroki
+* Jeśli poziom nadal przekracza wymaganą wartość, powtórz powyższe kroki
 
-5 sekund może być zbyt długim czasem dla pompy, szczególnie jeśli poziom wilgotności jest tylko nieznacznie powyżej wymaganego poziomu. Najlepszym sposobem na ustalenie odpowiedniego czasu jest wypróbowanie, a następnie dostosowanie na podstawie danych z czujnika, z ciągłym cyklem sprzężenia zwrotnego. Może to nawet prowadzić do bardziej precyzyjnego sterowania czasem, na przykład włączania pompy na 1 sekundę za każde 100 powyżej wymaganego poziomu wilgotności gleby, zamiast stałych 5 sekund.
+5 sekund może być zbyt długim czasem pracy pompy, zwłaszcza jeśli poziom wilgotności tylko nieznacznie przekracza wymaganą wartość. Najlepiej sprawdzić to w praktyce, a następnie dostosować czas na podstawie danych z czujnika, stale korygując ustawienia. Można nawet zastosować dokładniejsze sterowanie, na przykład włączać pompę na 1 s na każde 100 jednostek powyżej wymaganego poziomu wilgotności gleby, zamiast korzystać ze stałego czasu 5 sekund.
 
-✅ Zrób badania: Czy istnieją inne kwestie związane z czasem? Czy roślinę można podlewać w dowolnym momencie, gdy wilgotność gleby jest zbyt niska, czy są określone pory dnia, które są dobre lub złe do podlewania roślin?
+✅ Zrób rozeznanie: Czy należy uwzględnić inne kwestie związane z czasem? Czy roślinę można podlewać zawsze, gdy wilgotność gleby jest zbyt niska, czy też są pory dnia bardziej lub mniej odpowiednie do podlewania roślin?
 
-> 💁 Prognozy pogody również mogą być brane pod uwagę przy sterowaniu automatycznymi systemami nawadniania na zewnątrz. Jeśli spodziewany jest deszcz, podlewanie można wstrzymać do czasu jego zakończenia. Wtedy gleba może być wystarczająco wilgotna, aby nie wymagała podlewania, co jest znacznie bardziej efektywne niż marnowanie wody przez podlewanie tuż przed deszczem.
+> 💁 Podczas sterowania automatycznymi systemami nawadniania upraw na zewnątrz można również uwzględnić prognozę pogody. Jeśli spodziewany jest deszcz, podlewanie można wstrzymać do czasu, aż przestanie padać. Wtedy gleba może być już wystarczająco wilgotna i nie będzie wymagała podlewania. Jest to znacznie wydajniejsze niż marnowanie wody przez podlewanie tuż przed deszczem.
 
-## Dodaj sterowanie czasem do serwera kontrolującego rośliny
+## Dodaj sterowanie czasowe do serwera sterującego rośliną
 
-Kod serwera można zmodyfikować, aby dodać kontrolę nad czasem cyklu podlewania i oczekiwaniem na zmianę poziomów wilgotności gleby. Logika serwera kontrolująca czas przekaźnika wygląda następująco:
+Kod serwera można zmodyfikować, aby sterować czasem cyklu podlewania i odczekiwaniem na zmianę poziomu wilgotności gleby. Logika serwera sterująca czasem pracy przekaźnika wygląda następująco:
 
-1. Odebrano wiadomość telemetryczną
+1. Odbierz komunikat telemetryczny
 1. Sprawdź poziom wilgotności gleby
-1. Jeśli jest w porządku, nic nie rób. Jeśli odczyt jest zbyt wysoki (co oznacza, że wilgotność gleby jest zbyt niska), to:
+1. Jeśli jest prawidłowy, nic nie rób. Jeśli odczyt jest zbyt wysoki (czyli wilgotność gleby jest zbyt niska) to:
     1. Wyślij polecenie włączenia przekaźnika
-    1. Poczekaj 5 sekund
+    1. Odczekaj 5 sekund
     1. Wyślij polecenie wyłączenia przekaźnika
-    1. Poczekaj 20 sekund, aby poziomy wilgotności gleby się ustabilizowały
+    1. Odczekaj 20 sekund, aż poziom wilgotności gleby się ustabilizuje
 
-Cykl podlewania, proces od odebrania wiadomości telemetrycznej do gotowości do ponownego przetwarzania poziomów wilgotności gleby, trwa około 25 sekund. Wysyłamy poziomy wilgotności gleby co 10 sekund, więc istnieje nakładanie się, gdzie wiadomość jest odbierana, podczas gdy serwer czeka na stabilizację poziomów wilgotności gleby, co może rozpocząć kolejny cykl podlewania.
+Cykl podlewania, czyli czas od odebrania komunikatu telemetrycznego do ponownej gotowości do przetwarzania poziomu wilgotności gleby, trwa około 25 sekund. Wysyłamy informacje o poziomie wilgotności gleby co 10 sekund, więc może się zdarzyć, że komunikat zostanie odebrany, gdy serwer czeka na ustabilizowanie się poziomu wilgotności gleby. Może to rozpocząć kolejny cykl podlewania.
 
-Istnieją dwa rozwiązania tego problemu:
+Można temu zaradzić na dwa sposoby:
 
-* Zmień kod urządzenia IoT, aby wysyłał telemetrię co minutę, dzięki czemu cykl podlewania zostanie zakończony przed wysłaniem kolejnej wiadomości
-* Wyłącz subskrypcję telemetrii podczas cyklu podlewania
+* Zmienić kod urządzenia IoT tak, aby wysyłało dane telemetryczne tylko raz na minutę. Dzięki temu cykl podlewania zakończy się przed wysłaniem kolejnego komunikatu.
+* Zrezygnować z subskrypcji danych telemetrycznych na czas cyklu podlewania
 
-Pierwsza opcja nie zawsze jest dobrym rozwiązaniem dla dużych farm. Rolnik może chcieć rejestrować poziomy wilgotności gleby podczas podlewania, aby później je analizować, na przykład aby być świadomym przepływu wody w różnych obszarach farmy i kierować bardziej precyzyjnym podlewaniem. Druga opcja jest lepsza – kod po prostu ignoruje telemetrię, gdy nie może jej użyć, ale telemetria nadal jest dostępna dla innych usług, które mogą ją subskrybować.
+Pierwsze rozwiązanie nie zawsze sprawdza się na dużych farmach. Rolnik może chcieć rejestrować poziom wilgotności gleby podczas podlewania, aby później go analizować, na przykład by poznać przepływ wody w różnych częściach farmy i lepiej ukierunkować nawadnianie. Drugie rozwiązanie jest lepsze — kod po prostu ignoruje dane telemetryczne, gdy nie może ich wykorzystać, ale nadal są one dostępne dla innych usług, które mogą je subskrybować.
 
-> 💁 Dane IoT nie są wysyłane tylko z jednego urządzenia do jednej usługi, zamiast tego wiele urządzeń może wysyłać dane do brokera, a wiele usług może odbierać dane z brokera. Na przykład jedna usługa może odbierać dane o wilgotności gleby i przechowywać je w bazie danych do późniejszej analizy. Inna usługa może również odbierać tę samą telemetrię, aby sterować systemem nawadniania.
+> 💁 Dane IoT nie są przesyłane tylko z jednego urządzenia do jednej usługi. Wiele urządzeń może wysyłać dane do brokera, a wiele usług może je z niego odbierać. Na przykład jedna usługa może odbierać dane o wilgotności gleby i zapisywać je w bazie danych do późniejszej analizy. Inna usługa może odbierać te same dane telemetryczne, aby sterować systemem nawadniania.
 
-### Zadanie - dodaj sterowanie czasem do serwera kontrolującego rośliny
+### Zadanie — dodaj sterowanie czasowe do serwera sterującego rośliną
 
-Zaktualizuj kod serwera, aby uruchamiał przekaźnik na 5 sekund, a następnie czekał 20 sekund.
+Zaktualizuj kod serwera tak, aby przekaźnik działał przez 5 sekund, a następnie odczekaj 20 sekund.
 
-1. Otwórz folder `soil-moisture-sensor-server` w VS Code, jeśli nie jest już otwarty. Upewnij się, że środowisko wirtualne jest aktywowane.
+1. Otwórz folder `soil-moisture-sensor-server` w VS Code, jeśli nie jest już otwarty. Upewnij się, że środowisko wirtualne jest aktywne.
 
-1. Otwórz plik `app.py`
+1. Otwórz `app.py` plik
 
-1. Dodaj poniższy kod do pliku `app.py` poniżej istniejących importów:
+1. Dodaj następujący kod do `app.py` pliku poniżej istniejących instrukcji importu:
 
     ```python
     import threading
     ```
 
-    Ten kod importuje `threading` z bibliotek Pythona, co pozwala na wykonywanie innych kodów podczas oczekiwania.
+    Ta instrukcja importuje `threading` z bibliotek Pythona. Moduł threading pozwala Pythonowi wykonywać inny kod podczas oczekiwania.
 
-1. Dodaj poniższy kod przed funkcją `handle_telemetry`, która obsługuje wiadomości telemetryczne odbierane przez kod serwera:
+1. Dodaj następujący kod przed `handle_telemetry` funkcją obsługującą komunikaty telemetryczne odbierane przez kod serwera:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    To definiuje, jak długo uruchamiać przekaźnik (`water_time`) i jak długo czekać po tym, aby sprawdzić wilgotność gleby (`wait_time`).
+    Określa to, jak długo ma działać przekaźnik (`water_time`)oraz jak długo należy potem odczekać przed sprawdzeniem wilgotności gleby (`wait_time`).
 
-1. Poniżej tego kodu dodaj następujący fragment:
+1. Poniżej tego kodu dodaj:
 
     ```python
     def send_relay_command(client, state):
@@ -224,7 +226,7 @@ Zaktualizuj kod serwera, aby uruchamiał przekaźnik na 5 sekund, a następnie c
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Ten kod definiuje funkcję `send_relay_command`, która wysyła polecenie przez MQTT do sterowania przekaźnikiem. Telemetria jest tworzona jako słownik, a następnie konwertowana na ciąg JSON. Wartość przekazana do `state` określa, czy przekaźnik powinien być włączony czy wyłączony.
+    Ten kod definiuje funkcję o nazwie `send_relay_command` która wysyła przez MQTT polecenie sterujące przekaźnikiem. Dane telemetryczne są tworzone jako słownik, a następnie konwertowane na ciąg JSON. Wartość przekazana do `state` określa, czy przekaźnik ma być włączony, czy wyłączony.
 
 1. Po funkcji `send_relay_code` dodaj następujący kod:
 
@@ -243,7 +245,7 @@ Zaktualizuj kod serwera, aby uruchamiał przekaźnik na 5 sekund, a następnie c
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Ten kod definiuje funkcję do sterowania przekaźnikiem na podstawie wymaganego czasu. Zaczyna od wyłączenia subskrypcji telemetrii, aby wiadomości o wilgotności gleby nie były przetwarzane podczas podlewania. Następnie wysyła polecenie włączenia przekaźnika. Potem czeka przez `water_time`, zanim wyśle polecenie wyłączenia przekaźnika. Na końcu czeka przez `wait_time`, aby poziomy wilgotności gleby się ustabilizowały, a następnie ponownie subskrybuje telemetrię.
+    Ten kod definiuje funkcję sterującą przekaźnikiem zgodnie z wymaganymi ustawieniami czasu. Najpierw rezygnuje z subskrypcji danych telemetrycznych, aby podczas podlewania nie przetwarzać komunikatów o wilgotności gleby. Następnie wysyła polecenie włączenia przekaźnika. Potem czeka `water_time` przed wysłaniem polecenia wyłączenia przekaźnika. Na koniec czeka, aż poziom wilgotności gleby się ustabilizuje, przez `wait_time` sekund. Następnie ponownie subskrybuje dane telemetryczne.
 
 1. Zmień funkcję `handle_telemetry` na następującą:
 
@@ -256,9 +258,9 @@ Zaktualizuj kod serwera, aby uruchamiał przekaźnik na 5 sekund, a następnie c
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Ten kod sprawdza poziom wilgotności gleby. Jeśli jest większy niż 450, gleba wymaga podlewania, więc wywołuje funkcję `control_relay`. Ta funkcja jest uruchamiana w osobnym wątku, działającym w tle.
+    Ten kod sprawdza poziom wilgotności gleby. Jeśli jest on większy niż 450, gleba wymaga podlewania, więc wywoływana jest funkcja `control_relay` Funkcja ta działa w osobnym wątku, w tle.
 
-1. Upewnij się, że Twoje urządzenie IoT działa, a następnie uruchom ten kod. Zmień poziomy wilgotności gleby i obserwuj, co dzieje się z przekaźnikiem – powinien włączać się na 5 sekund, a następnie pozostawać wyłączony przez co najmniej 20 sekund, włączając się tylko wtedy, gdy poziomy wilgotności gleby są niewystarczające.
+1. Upewnij się, że urządzenie IoT działa, a następnie uruchom ten kod. Zmień poziom wilgotności gleby i obserwuj, co dzieje się z przekaźnikiem — powinien włączyć się na 5 sekund, a następnie pozostać wyłączony przez co najmniej 20 sekund. Może włączyć się ponownie tylko wtedy, gdy poziom wilgotności gleby jest niewystarczający.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,34 +272,38 @@ Zaktualizuj kod serwera, aby uruchamiał przekaźnik na 5 sekund, a następnie c
     Message received: {'soil_moisture': 302}
     ```
 
-    Dobrym sposobem na przetestowanie tego w symulowanym systemie nawadniania jest użycie suchej gleby, a następnie ręczne dolewanie wody podczas włączonego przekaźnika, zatrzymując dolewanie, gdy przekaźnik się wyłącza.
+    Dobrym sposobem na przetestowanie tego rozwiązania w symulowanym systemie nawadniania jest użycie suchej gleby, a następnie ręczne dolewanie wody, gdy przekaźnik jest włączony. Przestań dolewać wodę, gdy przekaźnik się wyłączy.
 
-> 💁 Ten kod znajdziesz w folderze [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing).
+> 💁 Ten kod znajdziesz w folderze [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Jeśli chcesz użyć pompy do zbudowania prawdziwego systemu nawadniania, możesz użyć [6V mini pompy wodnej](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) z [zasilaczem USB](https://www.adafruit.com/product/3628). Upewnij się, że zasilanie do lub z pompy jest podłączone przez przekaźnik.
+> 💁 Jeśli chcesz użyć pompy do zbudowania prawdziwego systemu nawadniania, możesz skorzystać z [pompy wodnej 6 V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) z [zasilaczem USB z zaciskami](https://www.adafruit.com/product/3628). Upewnij się, że zasilanie pompy jest podłączone przez przekaźnik.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Czy możesz pomyśleć o innych urządzeniach IoT lub elektrycznych, które mają podobny problem, gdzie potrzeba czasu, aby wyniki aktuatora dotarły do czujnika? Prawdopodobnie masz kilka w swoim domu lub szkole.
+Czy przychodzą Ci do głowy inne urządzenia IoT lub urządzenia elektryczne, w których występuje podobny problem — od chwili zadziałania siłownika do dotarcia skutków jego działania do czujnika upływa trochę czasu? Prawdopodobnie masz kilka takich urządzeń w domu lub szkole.
 
 * Jakie właściwości mierzą?
-* Jak długo trwa zmiana właściwości po użyciu aktuatora?
-* Czy jest w porządku, jeśli właściwość zmienia się poza wymagany poziom?
-* Jak można ją przywrócić do wymaganego poziomu, jeśli zajdzie taka potrzeba?
+* Jak długo po użyciu siłownika trwa zmiana mierzonej właściwości?
+* Czy to problem, jeśli wartość właściwości przekroczy wymaganą wartość?
+* Jak w razie potrzeby można przywrócić wymaganą wartość?
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
 * Przeczytaj więcej o przekaźnikach, w tym o ich historycznym zastosowaniu w centralach telefonicznych, na [stronie Wikipedii o przekaźnikach](https://wikipedia.org/wiki/Relay).
 
 ## Zadanie
 
-[Zbuduj bardziej efektywny cykl podlewania](assignment.md)
+[Zbuduj wydajniejszy cykl podlewania](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

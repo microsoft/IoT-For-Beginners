@@ -1,16 +1,16 @@
 # Speech to text - Raspberry Pi
 
-In this part of the lesson, you will write code to convert speech from the captured audio into text using the speech service.
+In this part of the lesson, you will write code to convert speech in the captured audio to text using the speech service.
 
 ## Send the audio to the speech service
 
-The audio can be sent to the speech service using the REST API. To use the speech service, you first need to request an access token, then use that token to access the REST API. These access tokens expire after 10 minutes, so your code should request them regularly to ensure they remain valid.
+The audio can be sent to the speech service using the REST API. To use the speech service, first you need to request an access token, then use that token to access the REST API. These access tokens expire after 10 minutes, so your code should request them on a regular basis to ensure they are always up to date.
 
-### Task - Get an access token
+### Task - get an access token
 
 1. Open the `smart-timer` project on your Pi.
 
-1. Remove the `play_audio` function. This is no longer needed since you don’t want the smart timer to repeat back what you said.
+1. Remove the `play_audio` function. This is no longer needed as you don't want a smart timer to repeat back to you what you said.
 
 1. Add the following import to the top of the `app.py` file:
 
@@ -28,7 +28,7 @@ The audio can be sent to the speech service using the REST API. To use the speec
 
     Replace `<key>` with the API key for your speech service resource. Replace `<location>` with the location you used when you created the speech service resource.
 
-    Replace `<language>` with the locale name for the language you will be speaking in, for example, `en-GB` for English or `zn-HK` for Cantonese. You can find a list of supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
 1. Below this, add the following function to get an access token:
 
@@ -43,9 +43,9 @@ The audio can be sent to the speech service using the REST API. To use the speec
         return str(response.text)
     ```
 
-    This calls a token-issuing endpoint, passing the API key as a header. The call returns an access token that can be used to call the speech services.
+    This calls a token issuing endpoint, passing the API key as a header. This call returns an access token that can be used to call the speech services.
 
-1. Below this, declare a function to convert speech from the captured audio into text using the REST API:
+1. Below this, declare a function to convert speech in the captured audio to text using the REST API:
 
     ```python
     def convert_speech_to_text(buffer):
@@ -67,9 +67,9 @@ The audio can be sent to the speech service using the REST API. To use the speec
     }
     ```
 
-    This builds a URL using the location of the speech services resource. It then populates the headers with the access token from the `get_access_token` function, as well as the sample rate used to capture the audio. Finally, it defines some parameters to be passed with the URL, including the language of the audio.
+    This builds a URL using the location of the speech services resource. It then populates the headers with the access token from the `get_access_token` function, as well as the sample rate used to capture the audio. Finally it defines some parameters to be passed with the URL containing the language in the audio.
 
-1. Below this, add the following code to call the REST API and retrieve the text:
+1. Below this, add the following code to call the REST API and get back the text:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,16 +81,16 @@ The audio can be sent to the speech service using the REST API. To use the speec
         return ''
     ```
 
-    This calls the URL and decodes the JSON value returned in the response. The `RecognitionStatus` value in the response indicates whether the call successfully converted speech into text. If the status is `Success`, the text is returned from the function; otherwise, an empty string is returned.
+    This calls the URL and decodes the JSON value that comes in the response. The `RecognitionStatus` value in the response indicates if the call was able to extract speech into text successfully, and if this is `Success` then the text is returned from the function, otherwise an empty string is returned.
 
-1. Above the `while True:` loop, define a function to process the text returned from the speech-to-text service. For now, this function will simply print the text to the console.
+1. Above the `while True:` loop, define a function to process the text returned from the speech to text service. This function will just print the text to the console for now.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Finally, replace the call to `play_audio` in the `while True` loop with a call to the `convert_speech_to_text` function, passing the text to the `process_text` function:
+1. Finally replace the call to `play_audio` in the `while True` loop with a call to the `convert_speech_to_text` function, passing the text to the `process_text` function:
 
     ```python
     text = convert_speech_to_text(buffer)
@@ -105,13 +105,8 @@ The audio can be sent to the speech service using the REST API. To use the speec
     Welcome to IoT for beginners.
     ```
 
-    Try different types of sentences, including sentences where words sound the same but have different meanings. For example, if you are speaking in English, say, "I want to buy two bananas and an apple too," and notice how it uses the correct "to," "two," and "too" based on the context of the sentence, not just the sound of the words.
+    Try different types of sentences, along with sentences where words sound the same but have different meanings. For example, if you are speaking in English, say 'I want to buy two bananas and an apple too', and notice how it will use the correct to, two and too based on the context of the word, not just it's sound.
 
 > 💁 You can find this code in the [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) folder.
 
-😀 Your speech-to-text program was a success!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Your speech to text program was a success!

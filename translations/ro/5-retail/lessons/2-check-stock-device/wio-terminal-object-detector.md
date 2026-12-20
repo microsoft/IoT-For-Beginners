@@ -1,46 +1,46 @@
-# Apelarea detectorului de obiecte de pe dispozitivul IoT - Wio Terminal
+# Apelați detectorul de obiecte de pe dispozitivul IoT - Wio Terminal
 
-După ce detectorul de obiecte a fost publicat, acesta poate fi utilizat de pe dispozitivul tău IoT.
+După ce detectorul de obiecte a fost publicat, acesta poate fi utilizat de pe dispozitivul IoT.
 
-## Copiază proiectul de clasificare a imaginilor
+## Copiați proiectul de clasificare a imaginilor
 
-Majoritatea codului pentru detectorul de stocuri este similar cu cel al clasificatorului de imagini pe care l-ai creat într-o lecție anterioară.
+Majoritatea detectorului de inventar este identică cu clasificatorul de imagini pe care l-ați creat într-o lecție anterioară.
 
-### Sarcină - copiază proiectul de clasificare a imaginilor
+### Sarcină - copiați proiectul de clasificare a imaginilor
 
-1. Conectează camera ArduCam la Wio Terminal, urmând pașii din [lecția 2 a proiectului de producție](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Conectați ArduCam la Wio Terminal, urmând pașii din [lecția 2 a proiectului de fabricație](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    De asemenea, ai putea fixa camera într-o poziție stabilă, de exemplu, prin agățarea cablului peste o cutie sau o conservă, sau prin lipirea camerei de o cutie cu bandă dublu adezivă.
+    De asemenea, poate doriți să fixați camera într-o singură poziție, de exemplu, agățând cablul peste o cutie sau o conservă ori fixând camera de o cutie cu bandă dublu adezivă.
 
-1. Creează un proiect nou pentru Wio Terminal folosind PlatformIO. Denumește acest proiect `stock-counter`.
+1. Creați un proiect complet nou pentru Wio Terminal folosind PlatformIO. Denumiți acest proiect `stock-counter`.
 
-1. Repetă pașii din [lecția 2 a proiectului de producție](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pentru a captura imagini de la cameră.
+1. Repetați pașii din [lecția 2 a proiectului de fabricație](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) pentru a captura imagini cu camera.
 
-1. Repetă pașii din [lecția 2 a proiectului de producție](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pentru a apela clasificatorul de imagini. Majoritatea acestui cod va fi reutilizat pentru detectarea obiectelor.
+1. Repetați pașii din [lecția 2 a proiectului de fabricație](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) pentru a apela clasificatorul de imagini. Majoritatea acestui cod va fi reutilizată pentru detectarea obiectelor.
 
-## Modifică codul de la clasificator la detector de imagini
+## Schimbați codul dintr-un clasificator într-un detector de imagini
 
-Codul utilizat pentru clasificarea imaginilor este foarte asemănător cu cel pentru detectarea obiectelor. Principala diferență constă în URL-ul apelat, pe care l-ai obținut din Custom Vision, și rezultatele apelului.
+Codul folosit pentru clasificarea imaginilor este foarte asemănător cu cel pentru detectarea obiectelor. Principala diferență constă în URL-ul apelat, pe care l-ați obținut de la Custom Vision, și în rezultatele apelului.
 
-### Sarcină - modifică codul de la clasificator la detector de imagini
+### Sarcină - schimbați codul dintr-un clasificator într-un detector de imagini
 
-1. Adaugă următoarea directivă `include` în partea de sus a fișierului `main.cpp`:
+1. Adăugați următoarea directivă include în partea de sus a `main.cpp` fișierului:
 
     ```cpp
     #include <vector>
     ```
 
-1. Redenumește funcția `classifyImage` în `detectStock`, atât numele funcției, cât și apelul din funcția `buttonPressed`.
+1. Redenumiți `classifyImage` funcția în `detectStock`, atât numele funcției, cât și apelul din `buttonPressed` funcție.
 
-1. Deasupra funcției `detectStock`, declară un prag pentru a filtra orice detecții cu o probabilitate scăzută:
+1. Deasupra funcției `detectStock` declarați un prag pentru a filtra toate detecțiile cu probabilitate scăzută:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Spre deosebire de un clasificator de imagini care returnează un singur rezultat pentru fiecare etichetă, detectorul de obiecte va returna mai multe rezultate, astfel încât cele cu o probabilitate scăzută trebuie filtrate.
+    Spre deosebire de un clasificator de imagini, care returnează un singur rezultat pentru fiecare etichetă, detectorul de obiecte returnează mai multe rezultate, așa că trebuie filtrate cele cu probabilitate scăzută.
 
-1. Deasupra funcției `detectStock`, declară o funcție pentru procesarea predicțiilor:
+1. Deasupra funcției `detectStock` declarați o funcție pentru procesarea predicțiilor:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Codul utilizat pentru clasificarea imaginilor este foarte asemănător cu cel pe
     }
     ```
 
-    Aceasta primește o listă de predicții și le afișează în monitorul serial.
+    Aceasta preia o listă de predicții și le afișează pe monitorul serial.
 
-1. În funcția `detectStock`, înlocuiește conținutul buclei `for` care parcurge predicțiile cu următorul cod:
+1. În funcția `detectStock` înlocuiți conținutul buclei `for` care parcurge predicțiile cu următorul cod:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Codul utilizat pentru clasificarea imaginilor este foarte asemănător cu cel pe
     processPredictions(passed_predictions);
     ```
 
-    Aceasta parcurge predicțiile, comparând probabilitatea cu pragul. Toate predicțiile care au o probabilitate mai mare decât pragul sunt adăugate într-o `list` și transmise funcției `processPredictions`.
+    Această buclă parcurge predicțiile și compară probabilitatea cu pragul. Toate predicțiile cu o probabilitate mai mare decât pragul sunt adăugate într-un `list` și transmise funcției `processPredictions` .
 
-1. Încarcă și rulează codul. Îndreaptă camera spre obiecte de pe un raft și apasă butonul C. Vei vedea rezultatele în monitorul serial:
+1. Încărcați și rulați codul. Îndreptați camera spre obiecte de pe un raft și apăsați butonul C. Veți vedea rezultatul în monitorul serial:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Codul utilizat pentru clasificarea imaginilor este foarte asemănător cu cel pe
     tomato paste:   35.16%
     ```
 
-    > 💁 Este posibil să fie nevoie să ajustezi valoarea `threshold` pentru a se potrivi imaginilor tale.
+    > 💁 Este posibil să fie nevoie să ajustați `threshold` la o valoare potrivită pentru imaginile dvs.
 
-    Vei putea vedea imaginea capturată și aceste valori în fila **Predictions** din Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 conserve de pastă de roșii pe un raft cu predicții pentru cele 4 detecții de 35.8%, 33.5%, 25.7% și 16.6%](../../../../../translated_images/ro/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/ro/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Poți găsi acest cod în folderul [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Puteți găsi acest cod în dosarul [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Programul tău de numărare a stocurilor a fost un succes!
+😀 Programul contorului de inventar a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,65 +1,65 @@
-# Detekcia blízkosti - Virtuálny IoT hardvér
+# Detekcia blízkosti – virtuálny hardvér IoT
 
-V tejto časti lekcie pridáte k svojmu virtuálnemu IoT zariadeniu senzor blízkosti a budete z neho čítať vzdialenosť.
+V tejto časti lekcie pridáte do svojho virtuálneho zariadenia IoT snímač blízkosti a budete z neho čítať vzdialenosť.
 
 ## Hardvér
 
-Virtuálne IoT zariadenie bude používať simulovaný senzor vzdialenosti.
+Virtuálne zariadenie IoT bude používať simulovaný snímač vzdialenosti.
 
-Na fyzickom IoT zariadení by ste použili senzor s laserovým modulom na meranie vzdialenosti.
+Vo fyzickom zariadení IoT by ste na detekciu vzdialenosti použili snímač s laserovým modulom na meranie vzdialenosti.
 
-### Pridanie senzora vzdialenosti do CounterFit
+### Pridanie snímača vzdialenosti do CounterFit
 
-Na použitie virtuálneho senzora vzdialenosti je potrebné pridať ho do aplikácie CounterFit.
+Ak chcete použiť virtuálny snímač vzdialenosti, musíte ho pridať do aplikácie CounterFit
 
-#### Úloha - pridanie senzora vzdialenosti do CounterFit
+#### Úloha – pridanie snímača vzdialenosti do CounterFit
 
-Pridajte senzor vzdialenosti do aplikácie CounterFit.
+Pridajte snímač vzdialenosti do aplikácie CounterFit.
 
-1. Otvorte kód `fruit-quality-detector` vo VS Code a uistite sa, že virtuálne prostredie je aktivované.
+1. Otvorte `fruit-quality-detector` kód vo VS Code a uistite sa, že je aktivované virtuálne prostredie.
 
-1. Nainštalujte ďalší balík Pip na inštaláciu CounterFit shim, ktorý dokáže komunikovať so senzormi vzdialenosti simulovaním balíka [rpi-vl53l0x Pip](https://pypi.org/project/rpi-vl53l0x/), Python balíka, ktorý interaguje s [VL53L0X senzorom vzdialenosti typu time-of-flight](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Uistite sa, že inštalujete tento balík z terminálu s aktivovaným virtuálnym prostredím.
+1. Nainštalujte ďalší balík Pip, ktorý nainštaluje shim CounterFit umožňujúci komunikovať so snímačmi vzdialenosti simulovaním balíka [balík Pip rpi-vl53l0x](https://pypi.org/project/rpi-vl53l0x/), balíka Python, ktorý komunikuje so [snímačom vzdialenosti s dobou letu VL53L0X](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/). Uistite sa, že ho inštalujete v termináli s aktivovaným virtuálnym prostredím.
 
     ```sh
     pip install counterfit-shims-rpi-vl53l0x
     ```
 
-1. Uistite sa, že webová aplikácia CounterFit je spustená.
+1. Uistite sa, že je spustená webová aplikácia CounterFit
 
-1. Vytvorte senzor vzdialenosti:
+1. Vytvorte snímač vzdialenosti:
 
-    1. V poli *Create sensor* v paneli *Sensors* rozbaľte pole *Sensor type* a vyberte *Distance*.
+    1. V poli *Vytvoriť snímač* na paneli *Snímače* rozbaľte pole *Typ snímača* a vyberte možnosť *Vzdialenosť*.
 
-    1. Nechajte *Units* nastavené na `Millimeter`.
+    1. Ponechajte *Jednotky* na hodnote `Millimeter`
 
-    1. Tento senzor je senzor typu I²C, takže nastavte adresu na `0x29`. Ak by ste použili fyzický senzor VL53L0X, táto adresa by bola pevne nastavená.
+    1. Tento snímač je snímač I<sup>2</sup>C, preto nastavte adresu na `0x29`. Ak by ste použili fyzický snímač VL53L0X, táto adresa by bola pevne nastavená.
 
-    1. Kliknite na tlačidlo **Add**, aby ste vytvorili senzor vzdialenosti.
+    1. Vyberte tlačidlo **Pridať** a vytvorte snímač vzdialenosti
 
-    ![Nastavenia senzora vzdialenosti](../../../../../translated_images/sk/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
+    ![Nastavenia snímača vzdialenosti](../../../../../translated_images/sk/counterfit-create-distance-sensor.967c9fb98f27888d.webp)
 
-    Senzor vzdialenosti bude vytvorený a zobrazí sa v zozname senzorov.
+    Snímač vzdialenosti sa vytvorí a zobrazí v zozname snímačov.
 
-    ![Vytvorený senzor vzdialenosti](../../../../../translated_images/sk/counterfit-distance-sensor.079eefeeea0b68af.webp)
+    ![Vytvorený snímač vzdialenosti](../../../../../translated_images/sk/counterfit-distance-sensor.079eefeeea0b68af.webp)
 
-## Programovanie senzora vzdialenosti
+## Programovanie snímača vzdialenosti
 
-Virtuálne IoT zariadenie teraz môže byť naprogramované na použitie simulovaného senzora vzdialenosti.
+Virtuálne zariadenie IoT možno teraz naprogramovať tak, aby používalo simulovaný snímač vzdialenosti.
 
-### Úloha - programovanie senzora typu time-of-flight
+### Úloha – programovanie snímača s dobou letu
 
-1. V projekte `fruit-quality-detector` vytvorte nový súbor s názvom `distance-sensor.py`.
+1. Vytvorte nový súbor v `fruit-quality-detector` projekte s názvom `distance-sensor.py`.
 
-    > 💁 Jednoduchý spôsob simulácie viacerých IoT zariadení je vytvoriť každé v samostatnom Python súbore a potom ich spustiť súčasne.
+    > 💁 Jednoduchý spôsob simulovania viacerých zariadení IoT je vytvoriť pre každé z nich samostatný súbor Pythonu a potom ich spustiť súčasne.
 
-1. Spustite pripojenie k CounterFit pomocou nasledujúceho kódu:
+1. Pomocou nasledujúceho kódu vytvorte pripojenie k CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Pod tento kód pridajte nasledujúci:
+1. Pod tento kód pridajte nasledujúci kód:
 
     ```python
     import time
@@ -67,16 +67,16 @@ Virtuálne IoT zariadenie teraz môže byť naprogramované na použitie simulov
     from counterfit_shims_rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Tento kód importuje knižnicu shim pre senzor VL53L0X typu time-of-flight.
+    Týmto sa importuje shim knižnice snímača pre snímač s dobou letu VL53L0X.
 
-1. Pod tento kód pridajte nasledujúci kód na prístup k senzoru:
+1. Pod tento kód pridajte nasledujúci kód na prístup k snímaču:
 
     ```python
     distance_sensor = VL53L0X()
     distance_sensor.begin()
     ```
 
-    Tento kód deklaruje senzor vzdialenosti a potom ho spustí.
+    Tento kód deklaruje snímač vzdialenosti a potom ho spustí.
 
 1. Nakoniec pridajte nekonečnú slučku na čítanie vzdialeností:
 
@@ -87,13 +87,13 @@ Virtuálne IoT zariadenie teraz môže byť naprogramované na použitie simulov
         time.sleep(1)
     ```
 
-    Tento kód čaká na hodnotu pripravenú na čítanie zo senzora a potom ju vypíše do konzoly.
+    Tento kód čaká, kým bude zo snímača možné načítať hodnotu, a potom ju vypíše do konzoly.
 
 1. Spustite tento kód.
 
-    > 💁 Nezabudnite, že tento súbor sa volá `distance-sensor.py`! Uistite sa, že ho spúšťate cez Python, nie `app.py`.
+    > 💁 Nezabudnite, že tento súbor sa volá `distance-sensor.py`! Uistite sa, že ho spúšťate pomocou Pythonu, nie `app.py`.
 
-1. V konzole sa zobrazia merania vzdialenosti. Zmeňte hodnotu v CounterFit, aby ste videli, ako sa táto hodnota mení, alebo použite náhodné hodnoty.
+1. V konzole sa zobrazia namerané vzdialenosti. Zmeňte hodnotu v CounterFit a sledujte, ako sa zmení, alebo použite náhodné hodnoty.
 
     ```output
     (.venv) ➜  fruit-quality-detector python distance-sensor.py 
@@ -102,11 +102,13 @@ Virtuálne IoT zariadenie teraz môže byť naprogramované na použitie simulov
     Distance = 29 mm
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device).
+> 💁 Tento kód nájdete v priečinku [code-proximity/virtual-iot-device](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/virtual-iot-device) .
 
-😀 Program senzora blízkosti bol úspešný!
+😀 Program snímača blízkosti úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

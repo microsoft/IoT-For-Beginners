@@ -1,26 +1,26 @@
-# Publikasikan Suhu - Perangkat IoT Virtual dan Raspberry Pi
+# Publikasikan suhu - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Dalam bagian pelajaran ini, Anda akan mempublikasikan nilai suhu yang terdeteksi oleh Raspberry Pi atau Perangkat IoT Virtual melalui MQTT sehingga dapat digunakan nanti untuk menghitung GDD.
+Pada bagian pelajaran ini, Anda akan memublikasikan nilai suhu yang terdeteksi oleh Raspberry Pi atau Perangkat IoT Virtual melalui MQTT agar dapat digunakan nanti untuk menghitung GDD.
 
-## Publikasikan Suhu
+## Publikasikan suhu
 
-Setelah suhu dibaca, data tersebut dapat dipublikasikan melalui MQTT ke beberapa kode 'server' yang akan membaca nilai tersebut dan menyimpannya untuk digunakan dalam perhitungan GDD.
+Setelah suhu dibaca, suhu dapat dipublikasikan melalui MQTT ke beberapa kode 'server' yang akan membaca nilai-nilai tersebut dan menyimpannya agar siap digunakan untuk perhitungan GDD.
 
-### Tugas - Publikasikan Suhu
+### Tugas - publikasikan suhu
 
-Program perangkat untuk mempublikasikan data suhu.
+Program perangkat agar memublikasikan data suhu.
 
-1. Buka proyek aplikasi `temperature-sensor` jika belum terbuka.
+1. Buka `temperature-sensor` proyek aplikasi jika belum terbuka
 
-1. Ulangi langkah-langkah yang Anda lakukan di pelajaran 4 untuk terhubung ke MQTT dan mengirim telemetri. Anda akan menggunakan broker Mosquitto publik yang sama.
+1. Ulangi langkah-langkah yang Anda lakukan pada pelajaran 4 untuk terhubung ke MQTT dan mengirim telemetri. Anda akan menggunakan broker Mosquitto publik yang sama.
 
     Langkah-langkahnya adalah:
 
     - Tambahkan paket pip MQTT
     - Tambahkan kode untuk terhubung ke broker MQTT
-    - Tambahkan kode untuk mempublikasikan telemetri
+    - Tambahkan kode untuk memublikasikan telemetri
 
-    > ⚠️ Lihat [instruksi untuk terhubung ke MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) dan [instruksi untuk mengirim telemetri](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) dari pelajaran 4 jika diperlukan.
+    > ⚠️ Lihat [petunjuk untuk terhubung ke MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) dan [petunjuk untuk mengirim telemetri](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) dari pelajaran 4 jika diperlukan.
 
 1. Pastikan `client_name` mencerminkan nama proyek ini:
 
@@ -28,22 +28,22 @@ Program perangkat untuk mempublikasikan data suhu.
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Untuk telemetri, alih-alih mengirim nilai cahaya, kirim nilai suhu yang dibaca dari sensor DHT dalam properti pada dokumen JSON yang disebut `temperature`:
+1. Untuk telemetri, alih-alih mengirim nilai cahaya, kirim nilai suhu yang dibaca dari sensor DHT dalam properti pada dokumen JSON bernama `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Nilai suhu tidak perlu dibaca terlalu sering - suhu tidak akan banyak berubah dalam waktu singkat, jadi atur `time.sleep` menjadi 10 menit:
+1. Nilai suhu tidak perlu dibaca terlalu sering—nilainya tidak akan banyak berubah dalam waktu singkat, jadi atur `time.sleep` menjadi 10 menit:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 Fungsi `sleep` menerima waktu dalam detik, sehingga untuk mempermudah pembacaan, nilai tersebut diberikan sebagai hasil dari perhitungan. 60 detik dalam satu menit, jadi 10 x (60 detik dalam satu menit) memberikan jeda 10 menit.
+    > 💁 `sleep` fungsi tersebut menerima waktu dalam detik, jadi agar lebih mudah dibaca, nilai tersebut diberikan sebagai hasil perhitungan. Ada 60 detik dalam satu menit, jadi 10 x (60 detik dalam satu menit) menghasilkan jeda 10 menit.
 
-1. Jalankan kode dengan cara yang sama seperti Anda menjalankan kode dari bagian tugas sebelumnya. Jika Anda menggunakan perangkat IoT virtual, pastikan aplikasi CounterFit berjalan dan sensor kelembapan serta suhu telah dibuat pada pin yang benar.
+1. Jalankan kode dengan cara yang sama seperti saat menjalankan kode dari bagian tugas sebelumnya. Jika Anda menggunakan perangkat IoT virtual, pastikan aplikasi CounterFit sedang berjalan dan sensor kelembapan serta suhu telah dibuat pada pin yang benar.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Program perangkat untuk mempublikasikan data suhu.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Anda dapat menemukan kode ini di folder [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) atau folder [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi).
+> 💁 Anda dapat menemukan kode ini di folder [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) atau folder [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Anda telah berhasil mempublikasikan suhu sebagai telemetri dari perangkat Anda.
+😀 Anda berhasil memublikasikan suhu sebagai telemetri dari perangkat Anda.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

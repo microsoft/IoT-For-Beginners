@@ -1,21 +1,25 @@
-# Senden von Benachrichtigungen mit Twilio
+# Benachrichtigungen mit Twilio senden
 
 ## Anweisungen
 
-Bisher haben Sie in Ihrem Code nur die Entfernung zum Geofence protokolliert. In dieser Aufgabe müssen Sie eine Benachrichtigung hinzufügen, entweder eine SMS oder eine E-Mail, wenn sich die GPS-Koordinaten innerhalb des Geofence befinden.
+Bisher hast du in deinem Code lediglich die Entfernung zum Geofence protokolliert. In dieser Aufgabe musst du eine Benachrichtigung hinzufügen, entweder eine SMS oder eine E-Mail, wenn sich die GPS-Koordinaten innerhalb des Geofence befinden.
 
-Azure Functions bietet viele Optionen für Bindungen, einschließlich zu Drittanbieterdiensten wie Twilio, einer Kommunikationsplattform.
+Azure Functions bietet viele Optionen für Bindungen, darunter auch für Dienste von Drittanbietern wie Twilio, einer Kommunikationsplattform.
 
-* Registrieren Sie sich für ein kostenloses Konto auf [Twilio.com](https://www.twilio.com)
-* Lesen Sie die Dokumentation zur Bindung von Azure Functions an Twilio SMS auf der [Microsoft-Dokumentationsseite zur Twilio-Bindung für Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lesen Sie die Dokumentation zur Bindung von Azure Functions an Twilio SendGrid, um E-Mails zu senden, auf der [Microsoft-Dokumentationsseite zu Azure Functions SendGrid-Bindungen](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Fügen Sie die Bindung zu Ihrer Functions-App hinzu, um bei GPS-Koordinaten entweder innerhalb oder außerhalb des Geofence benachrichtigt zu werden – aber nicht bei beiden.
+* Registriere dich kostenlos bei [Twilio.com](https://www.twilio.com)
+* Lies die Dokumentation zur Bindung von Azure Functions an Twilio SMS auf der Seite [der Microsoft-Dokumentation zur Twilio-Bindung für Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Lies die Dokumentation zur Bindung von Azure Functions an Twilio SendGrid zum Versenden von E-Mails auf der Seite [der Microsoft-Dokumentation zu SendGrid-Bindungen für Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Füge die Bindung zu deiner Functions-App hinzu, um benachrichtigt zu werden, wenn sich die GPS-Koordinaten entweder innerhalb oder außerhalb des Geofence befinden – nicht beides.
 
-## Bewertungskriterien
+## Bewertungsschema
 
-| Kriterium | Vorbildlich | Angemessen | Verbesserungswürdig |
-| --------- | ----------- | ---------- | -------------------- |
-| Konfiguration der Functions-Bindungen und Empfang einer E-Mail oder SMS | War in der Lage, die Functions-Bindungen zu konfigurieren und eine E-Mail oder SMS zu erhalten, wenn sich die Koordinaten innerhalb oder außerhalb des Geofence befinden, aber nicht bei beiden | War in der Lage, die Bindungen zu konfigurieren, konnte jedoch keine E-Mail oder SMS senden, oder konnte nur senden, wenn sich die Koordinaten sowohl innerhalb als auch außerhalb des Geofence befanden | War nicht in der Lage, die Bindungen zu konfigurieren und eine E-Mail oder SMS zu senden |
+| Kriterien | Hervorragend | Ausreichend | Verbesserungsbedarf |
+| -------- | --------- | -------- | ----------------- |
+| Die Funktionsbindungen konfigurieren und eine E-Mail oder SMS empfangen | Die Funktionsbindungen konnten konfiguriert und eine E-Mail oder SMS empfangen werden, wenn sich die Koordinaten innerhalb oder außerhalb des Geofence befanden, aber nicht beides | Die Bindungen konnten konfiguriert werden, aber die E-Mail oder SMS konnte nicht versendet werden, oder sie konnte nur versendet werden, wenn sich die Koordinaten sowohl innerhalb als auch außerhalb des Geofence befanden | Die Bindungen konnten nicht konfiguriert und keine E-Mail oder SMS versendet werden |
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

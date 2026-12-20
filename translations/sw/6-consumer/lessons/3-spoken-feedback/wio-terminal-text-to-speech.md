@@ -1,14 +1,14 @@
-# Uandishi wa maandishi hadi sauti - Wio Terminal
+# Maandishi kwenda sauti - Wio Terminal
 
-Katika sehemu hii ya somo, utabadilisha maandishi kuwa sauti ili kutoa maoni ya sauti.
+Katika sehemu hii ya somo, utabadilisha maandishi kuwa sauti ili kutoa mrejesho wa kusemwa.
 
-## Uandishi wa maandishi hadi sauti
+## Maandishi kwenda sauti
 
-SDK ya huduma za sauti uliyotumia katika somo lililopita kubadilisha sauti kuwa maandishi inaweza pia kutumika kubadilisha maandishi kuwa sauti.
+SDK ya huduma za usemi uliyotumia katika somo lililopita kubadilisha usemi kuwa maandishi inaweza kutumika kubadilisha maandishi kuwa usemi tena.
 
-## Kupata orodha ya sauti
+## Pata orodha ya sauti
 
-Unapoomba sauti, unahitaji kutoa sauti itakayotumika kwa kuwa sauti inaweza kuzalishwa kwa kutumia sauti mbalimbali. Kila lugha inaunga mkono aina mbalimbali za sauti, na unaweza kupata orodha ya sauti zinazoungwa mkono kwa kila lugha kutoka kwa SDK ya huduma za sauti. Hapa ndipo vikwazo vya microcontrollers vinapokuja - ombi la kupata orodha ya sauti zinazoungwa mkono na huduma za maandishi hadi sauti ni hati ya JSON yenye ukubwa wa zaidi ya 77KB, ambayo ni kubwa sana kushughulikiwa na Wio Terminal. Wakati wa kuandika, orodha kamili ina sauti 215, kila moja ikifafanuliwa na hati ya JSON kama ifuatavyo:
+Unapoomba usemi, unahitaji kutoa sauti ya kutumia, kwa kuwa usemi unaweza kuzalishwa kwa sauti mbalimbali. Kila lugha inaauni sauti tofauti tofauti, na unaweza kupata orodha ya sauti zinazoungwa mkono kwa kila lugha kutoka kwenye SDK ya huduma za usemi. Hapa ndipo vikwazo vya vidhibiti vidogo vinapoanza kutumika - ombi la kupata orodha ya sauti zinazoungwa mkono na huduma za kubadilisha maandishi kuwa usemi ni hati ya JSON yenye ukubwa unaozidi 77KB, ambayo ni kubwa mno kuchakatwa na Wio Terminal. Wakati wa kuandika haya, orodha kamili ina sauti 215, kila moja ikiwa imefafanuliwa na hati ya JSON kama ifuatayo:
 
 ```json
 {
@@ -33,32 +33,32 @@ Unapoomba sauti, unahitaji kutoa sauti itakayotumika kwa kuwa sauti inaweza kuza
 }
 ```
 
-Hii ni JSON ya sauti ya **Aria**, ambayo ina mitindo mbalimbali ya sauti. Kinachohitajika tu wakati wa kubadilisha maandishi kuwa sauti ni jina fupi, `en-US-AriaNeural`.
+JSON hii ni ya sauti ya **Aria** , ambayo ina mitindo mingi ya sauti. Unachohitaji tu unapobadilisha maandishi kuwa usemi ni shortname, `en-US-AriaNeural`.
 
-Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utahitaji kuandika msimbo wa serverless ili kupata orodha ya sauti kwa lugha unayotumia, na kuita hii kutoka kwa Wio Terminal yako. Msimbo wako unaweza kisha kuchagua sauti inayofaa kutoka kwenye orodha, kama vile ya kwanza inayopatikana.
+Badala ya kupakua na kusimbua orodha hii yote kwenye kidhibiti chako kidogo, utahitaji kuandika msimbo mwingine wa serverless ili kupata orodha ya sauti za lugha unayotumia, na kupiga simu hii kutoka kwenye Wio Terminal yako. Kisha msimbo wako unaweza kuchagua sauti inayofaa kutoka kwenye orodha, kama vile sauti ya kwanza inayopatikana.
 
-### Kazi - unda kazi ya serverless kupata orodha ya sauti
+### Kazi - unda chaguo la kukokotoa la serverless ili kupata orodha ya sauti
 
-1. Fungua mradi wako wa `smart-timer-trigger` kwenye VS Code, na fungua terminal ukihakikisha mazingira ya virtual yamewashwa. Ikiwa sivyo, zima na uunde upya terminal.
+1. Fungua `smart-timer-trigger` mradi wako katika VS Code, na ufungue terminal huku ukihakikisha mazingira pepe yamewashwa. Ikiwa hayajawashwa, funga terminal na uunde nyingine.
 
-1. Fungua faili ya `local.settings.json` na ongeza mipangilio ya API key ya sauti na eneo:
+1. Fungua faili ya `local.settings.json` na uongeze mipangilio ya ufunguo na eneo la API ya speech:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Badilisha `<key>` na API key ya rasilimali yako ya huduma za sauti. Badilisha `<location>` na eneo ulilotumia ulipounda rasilimali ya huduma za sauti.
+    Badilisha `<key>` kwa ufunguo wa API wa rasilimali yako ya huduma ya usemi. Badilisha `<location>` kwa eneo ulilotumia ulipounda rasilimali ya huduma ya usemi.
 
-1. Ongeza trigger mpya ya HTTP kwenye programu hii inayoitwa `get-voices` kwa kutumia amri ifuatayo kutoka ndani ya terminal ya VS Code kwenye folda kuu ya mradi wa programu za functions:
+1. Ongeza kichochezi kipya cha HTTP kwenye programu hii kinachoitwa `get-voices` kwa kutumia amri ifuatayo kutoka ndani ya terminal ya VS Code, katika folda kuu ya mradi wa programu ya functions:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Hii itaunda trigger ya HTTP inayoitwa `get-voices`.
+    Hii itaunda kichochezi cha HTTP kinachoitwa `get-voices`.
 
-1. Badilisha yaliyomo ya faili ya `__init__.py` kwenye folda ya `get-voices` na yafuatayo:
+1. Badilisha yaliyomo kwenye faili ya `__init__.py` katika folda ya `get-voices` kwa yafuatayo:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Msimbo huu hufanya ombi la HTTP kwa endpoint ili kupata sauti. Orodha hii ya sauti ni block kubwa ya JSON yenye sauti kwa lugha zote, kwa hivyo sauti za lugha iliyotumwa kwenye mwili wa ombi huchujwa, kisha jina fupi linatolewa na kurudishwa kama orodha ya JSON. Jina fupi ndilo thamani inayohitajika kubadilisha maandishi kuwa sauti, kwa hivyo ni thamani hii pekee inayorudishwa.
+    Msimbo huu hutuma ombi la HTTP kwenye endpoint ili kupata sauti. Orodha hii ya sauti ni kipande kikubwa cha JSON chenye sauti za lugha zote, kwa hiyo sauti za lugha iliyotumwa kwenye sehemu ya mwili wa ombi huchujwa, kisha shortname hutolewa na kurejeshwa kama orodha ya JSON. Shortname ndiyo thamani inayohitajika kubadilisha maandishi kuwa usemi, kwa hiyo thamani hii pekee ndiyo hurejeshwa.
 
-    > 💁 Unaweza kubadilisha kichujio kama inavyohitajika kuchagua tu sauti unazotaka.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Hii inapunguza ukubwa wa data kutoka 77KB (wakati wa kuandika), hadi hati ndogo zaidi ya JSON. Kwa mfano, kwa sauti za Marekani hii ni bytes 408.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Endesha programu yako ya functions kwa ndani. Unaweza kisha kuita hii kwa kutumia zana kama curl kwa njia ile ile ulivyopima trigger ya HTTP ya `text-to-timer`. Hakikisha unapita lugha yako kama mwili wa JSON:
+1. Endesha programu yako ya function ndani ya kompyuta yako. Kisha unaweza kupiga simu hii kwa kutumia zana kama curl, kwa njia ileile uliyotumia kujaribu kichochezi chako cha `text-to-timer` HTTP. Hakikisha umetuma lugha yako kama sehemu ya mwili ya JSON:
 
     ```json
     {
@@ -103,25 +103,25 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     }
     ```
 
-    Badilisha `<language>` na lugha yako, kama `en-GB`, au `zh-CN`.
+    Badilisha `<language>` kwa lugha yako, kama vile `en-GB`, au `zh-CN`.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Kazi - pata sauti kutoka kwa Wio Terminal yako
+### Kazi - pata sauti kutoka kwenye Wio Terminal yako
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code ikiwa haujafunguliwa tayari.
+1. Fungua `smart-timer` mradi katika VS Code ikiwa bado haujaufungua.
 
-1. Fungua faili ya kichwa `config.h` na ongeza URL ya programu yako ya functions:
+1. Fungua faili ya `config.h` header na uongeze URL ya programu yako ya function:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Badilisha `<URL>` na URL ya trigger ya HTTP ya `get-voices` kwenye programu yako ya functions. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa na jina la function `get-voices` badala ya `text-to-timer`.
+    Badilisha `<URL>` kwa URL ya kichochezi cha `get-voices` HTTP kwenye programu yako ya function. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa jina la function litakuwa `get-voices` badala ya `text-to-timer`.
 
-1. Unda faili mpya kwenye folda ya `src` inayoitwa `text_to_speech.h`. Hii itatumika kufafanua darasa la kubadilisha kutoka maandishi hadi sauti.
+1. Unda faili mpya katika folda ya `src` inayoitwa `text_to_speech.h`. Faili hii itatumika kufafanua darasa la kubadilisha maandishi kuwa usemi.
 
-1. Ongeza maagizo ya kujumuisha yafuatayo juu ya faili mpya ya `text_to_speech.h`:
+1. Ongeza maagizo yafuatayo ya include juu ya faili mpya ya `text_to_speech.h` :
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     #include "speech_to_text.h"
     ```
 
-1. Ongeza msimbo ufuatao chini ya haya ili kutangaza darasa la `TextToSpeech`, pamoja na mfano ambao unaweza kutumika katika programu nzima:
+1. Ongeza msimbo ufuatao hapa chini ili kutangaza darasa la `TextToSpeech` , pamoja na mfano unaoweza kutumika katika sehemu nyingine za programu:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     TextToSpeech textToSpeech;
     ```
 
-1. Ili kuita programu yako ya functions, unahitaji kutangaza mteja wa WiFi. Ongeza yafuatayo kwenye sehemu ya `private` ya darasa:
+1. Ili kupiga simu kwenye programu yako ya functions, unahitaji kutangaza mteja wa WiFi. Ongeza yafuatayo kwenye sehemu ya `private` ya darasa:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Katika sehemu ya `private`, ongeza uwanja wa sauti iliyochaguliwa:
+1. Katika sehemu ya `private` , ongeza sehemu ya sauti iliyochaguliwa:
 
     ```cpp
     String _voice;
     ```
 
-1. Kwa sehemu ya `public`, ongeza kazi ya `init` ambayo itapata sauti ya kwanza:
+1. Katika sehemu ya `public` , ongeza chaguo la kukokotoa la `init` litakalopata sauti ya kwanza:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     }
     ```
 
-1. Ili kupata sauti, hati ya JSON inahitaji kutumwa kwa programu ya functions na lugha. Ongeza msimbo ufuatao kwenye kazi ya `init` ili kuunda hati hii ya JSON:
+1. Ili kupata sauti, hati ya JSON yenye lugha inahitaji kutumwa kwenye programu ya function. Ongeza msimbo ufuatao kwenye chaguo la kukokotoa la `init` ili kuunda hati hii ya JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     serializeJson(doc, body);
     ```
 
-1. Kisha unda `HTTPClient`, kisha uitumie kuita programu ya functions ili kupata sauti, ukituma hati ya JSON:
+1. Kisha unda `HTTPClient`, halafu itumie kupiga simu kwenye programu ya functions ili kupata sauti, kwa kutuma hati ya JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Chini ya hii, ongeza msimbo wa kuangalia msimbo wa majibu, na ikiwa ni 200 (mafanikio), toa orodha ya sauti, ukipata ya kwanza kutoka kwenye orodha:
+1. Chini ya hapa ongeza msimbo wa kuangalia msimbo wa jibu, na ikiwa ni 200 (mafanikio), kisha utoe orodha ya sauti na uchukue sauti ya kwanza kutoka kwenye orodha:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     }
     ```
 
-1. Baada ya hii, maliza muunganisho wa mteja wa HTTP:
+1. Baada ya hapo, funga muunganisho wa mteja wa HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Fungua faili ya `main.cpp`, na ongeza maagizo ya kujumuisha yafuatayo juu ili kujumuisha faili hii mpya ya kichwa:
+1. Fungua faili ya `main.cpp` , na uongeze maagizo yafuatayo ya include juu yake ili kujumuisha faili hii mpya ya header:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Katika kazi ya `setup`, chini ya wito wa `speechToText.init();`, ongeza yafuatayo ili kuanzisha darasa la `TextToSpeech`:
+1. Katika chaguo la kukokotoa la `setup` , chini ya mwito wa `speechToText.init();`, ongeza yafuatayo ili kuanzisha darasa la `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia serial monitor. Hakikisha programu yako ya functions inaendeshwa.
+1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia kifuatiliaji cha serial. Hakikisha programu yako ya function inaendeshwa.
 
-    Utaona orodha ya sauti zinazopatikana zikirudishwa kutoka kwa programu ya functions, pamoja na sauti iliyochaguliwa.
+    Utaona orodha ya sauti zinazopatikana ikirejeshwa kutoka kwenye programu ya function, pamoja na sauti iliyochaguliwa.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Badala ya kupakua na kufafanua orodha hii yote kwenye microcontroller yako, utah
     Ready.
     ```
 
-## Badilisha maandishi kuwa sauti
+## Badilisha maandishi kuwa usemi
 
-Mara unapokuwa na sauti ya kutumia, inaweza kutumika kubadilisha maandishi kuwa sauti. Vikwazo sawa vya kumbukumbu na sauti pia vinatumika wakati wa kubadilisha sauti kuwa maandishi, kwa hivyo utahitaji kuandika sauti kwenye kadi ya SD tayari kuchezwa kupitia ReSpeaker.
+Ukishakuwa na sauti ya kutumia, inaweza kutumika kubadilisha maandishi kuwa usemi. Vikwazo vilevile vya kumbukumbu vinavyohusu sauti pia hutumika unapobadilisha usemi kuwa maandishi, kwa hiyo utahitaji kuhifadhi usemi kwenye kadi ya SD tayari kuchezwa kupitia ReSpeaker.
 
-> 💁 Katika masomo ya awali ya mradi huu ulitumia kumbukumbu ya flash kuhifadhi sauti iliyorekodiwa kutoka kwa kipaza sauti. Somo hili linatumia kadi ya SD kwa kuwa ni rahisi kucheza sauti kutoka kwake kwa kutumia maktaba za sauti za Seeed.
+> 💁 Katika masomo yaliyotangulia ya mradi huu ulitumia kumbukumbu ya flash kuhifadhi usemi uliorekodiwa kutoka kwenye maikrofoni. Somo hili linatumia kadi ya SD kwa kuwa ni rahisi zaidi kucheza sauti kutoka humo kwa kutumia maktaba za sauti za Seeed.
 
-Kuna pia kikwazo kingine cha kuzingatia, data ya sauti inayopatikana kutoka kwa huduma za sauti, na miundo ambayo Wio Terminal inasaidia. Tofauti na kompyuta kamili, maktaba za sauti kwa microcontrollers zinaweza kuwa na mipaka sana katika miundo ya sauti wanayounga mkono. Kwa mfano, maktaba ya Seeed Arduino Audio inayoweza kucheza sauti kupitia ReSpeaker inaunga mkono tu sauti kwa kiwango cha sampuli cha 44.1KHz. Huduma za sauti za Azure zinaweza kutoa sauti katika miundo kadhaa, lakini hakuna hata moja inayotumia kiwango hiki cha sampuli, zinatoa tu 8KHz, 16KHz, 24KHz na 48KHz. Hii inamaanisha sauti inahitaji kubadilishwa kuwa 44.1KHz, jambo ambalo lingehitaji rasilimali zaidi kuliko Wio Terminal inavyoweza, hasa kumbukumbu.
+Pia kuna kizuizi kingine cha kuzingatia: data ya sauti inayopatikana kutoka kwenye huduma ya usemi, na miundo inayoungwa mkono na Wio Terminal. Tofauti na kompyuta za kawaida, maktaba za sauti za vidhibiti vidogo zinaweza kuwa na vikwazo vingi kuhusu miundo ya sauti inayoungwa mkono. Kwa mfano, maktaba ya Seeed Arduino Audio inayoweza kucheza sauti kupitia ReSpeaker inaauni sauti yenye kiwango cha sampuli cha 44.1KHz pekee. Huduma za usemi za Azure zinaweza kutoa sauti katika miundo mbalimbali, lakini hakuna inayotumia kiwango hiki cha sampuli; zinatoa 8KHz, 16KHz, 24KHz na 48KHz pekee. Hii inamaanisha kuwa sauti inahitaji kusampuliwa upya hadi 44.1KHz, jambo linalohitaji rasilimali zaidi kuliko zile ambazo Wio Terminal inazo, hasa kumbukumbu.
 
-Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serverless, hasa ikiwa data inatolewa kupitia wito wa wavuti. Wio Terminal inaweza kuita kazi ya serverless, ikipitisha maandishi ya kubadilisha, na kazi ya serverless inaweza kuita huduma ya sauti kubadilisha maandishi kuwa sauti, pamoja na kubadilisha sampuli ya sauti kwa kiwango kinachohitajika. Inaweza kisha kurudisha sauti katika fomu ambayo Wio Terminal inahitaji kuhifadhi kwenye kadi ya SD na kucheza kupitia ReSpeaker.
+Unapohitaji kubadilisha data ya aina hii, mara nyingi ni bora kutumia msimbo wa serverless, hasa ikiwa data inapatikana kupitia mwito wa wavuti. Wio Terminal inaweza kupiga simu kwenye chaguo la kukokotoa la serverless na kutuma maandishi ya kubadilisha; chaguo hilo la kukokotoa linaweza kupiga simu kwenye huduma ya usemi ili kubadilisha maandishi kuwa usemi, na pia kusampuli upya sauti hadi kiwango cha sampuli kinachohitajika. Kisha linaweza kurejesha sauti katika muundo ambao Wio Terminal inahitaji ili ihifadhiwe kwenye kadi ya SD na ichezwe kupitia ReSpeaker.
 
-### Kazi - unda kazi ya serverless kubadilisha maandishi kuwa sauti
+### Kazi - unda chaguo la kukokotoa la serverless ili kubadilisha maandishi kuwa usemi
 
-1. Fungua mradi wako wa `smart-timer-trigger` kwenye VS Code, na fungua terminal ukihakikisha mazingira ya virtual yamewashwa. Ikiwa sivyo, zima na uunde upya terminal.
+1. Fungua `smart-timer-trigger` mradi wako katika VS Code, na ufungue terminal huku ukihakikisha mazingira pepe yamewashwa. Ikiwa hayajawashwa, funga terminal na uunde nyingine.
 
-1. Ongeza trigger mpya ya HTTP kwenye programu hii inayoitwa `text-to-speech` kwa kutumia amri ifuatayo kutoka ndani ya terminal ya VS Code kwenye folda kuu ya mradi wa programu za functions:
+1. Ongeza kichochezi kipya cha HTTP kwenye programu hii kinachoitwa `text-to-speech` kwa kutumia amri ifuatayo kutoka ndani ya terminal ya VS Code, katika folda kuu ya mradi wa programu ya functions:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Hii itaunda trigger ya HTTP inayoitwa `text-to-speech`.
+    Hii itaunda kichochezi cha HTTP kinachoitwa `text-to-speech`.
 
-1. Pakiti ya Pip ya [librosa](https://librosa.org) ina kazi za kubadilisha sampuli ya sauti, kwa hivyo ongeza hii kwenye faili ya `requirements.txt`:
+1. Kifurushi cha [librosa](https://librosa.org) cha Pip kina chaguo za kukokotoa za kusampuli upya sauti, kwa hiyo ongeza hiki kwenye faili ya `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Mara hii imeongezwa, sakinisha pakiti za Pip kwa kutumia amri ifuatayo kutoka terminal ya VS Code:
+    Baada ya kuongeza hiki, sakinisha vifurushi vya Pip kwa kutumia amri ifuatayo kutoka kwenye terminal ya VS Code:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Ikiwa unatumia Linux, ikiwa ni pamoja na Raspberry Pi OS, unaweza kuhitaji kusakinisha `libsndfile` kwa amri ifuatayo:
+    > ⚠️ Ikiwa unatumia Linux, ikiwemo Raspberry Pi OS, huenda ukahitaji kusakinisha `libsndfile` kwa kutumia amri ifuatayo:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Ili kubadilisha maandishi kuwa sauti, huwezi kutumia API key ya sauti moja kwa moja, badala yake unahitaji kuomba tokeni ya ufikiaji, ukitumia API key kuthibitisha ombi la tokeni ya ufikiaji. Fungua faili ya `__init__.py` kutoka folda ya `text-to-speech` na badilisha msimbo wote ndani yake na yafuatayo:
+1. Ili kubadilisha maandishi kuwa usemi, huwezi kutumia ufunguo wa API ya speech moja kwa moja; badala yake unahitaji kuomba tokeni ya ufikiaji, ukitumia ufunguo wa API kuthibitisha ombi la tokeni ya ufikiaji. Fungua faili ya `__init__.py` kutoka kwenye folda ya `text-to-speech` na ubadilishe msimbo wote uliomo kwa yafuatayo:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
         return str(response.text)
     ```
 
-    Hii inafafanua constants za eneo na API key ya sauti ambayo itasomwa kutoka mipangilio. Kisha inafafanua kazi ya `get_access_token` ambayo itapata tokeni ya ufikiaji kwa huduma ya sauti.
+    Hii inafafanua viambajengo vya kudumu vya eneo na ufunguo wa speech ambavyo vitasomwa kutoka kwenye mipangilio. Kisha inafafanua chaguo la kukokotoa la `get_access_token` litakalopata tokeni ya ufikiaji ya huduma ya usemi.
 
 1. Chini ya msimbo huu, ongeza yafuatayo:
 
@@ -352,11 +352,11 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Hii inafafanua trigger ya HTTP inayobadilisha maandishi kuwa sauti. Inatoa maandishi ya kubadilisha, lugha na sauti kutoka mwili wa JSON uliowekwa kwenye ombi, inajenga SSML kuomba sauti, kisha inaita REST API husika ikithibitisha kwa kutumia tokeni ya ufikiaji. Wito huu wa REST API unarudisha sauti iliyosimbwa kama faili ya WAV ya mono ya 16-bit, 48KHz, iliyofafanuliwa na thamani ya `playback_format`, ambayo inatumwa kwa wito wa REST API.
+    Hii inafafanua kichochezi cha HTTP kinachobadilisha maandishi kuwa usemi. Hutoa maandishi ya kubadilisha, lugha na sauti kutoka kwenye sehemu ya mwili ya JSON iliyowekwa kwenye ombi, huunda SSML ya kuomba usemi, kisha hupiga simu kwenye REST API husika na kuthibitisha kwa kutumia tokeni ya ufikiaji. Mwito huu wa REST API hurejesha sauti iliyosimbwa kama faili ya WAV ya mono ya biti 16, 48KHz, inayofafanuliwa na thamani ya `playback_format`, ambayo hutumwa kwenye mwito wa REST API.
 
-    Hii kisha inabadilishwa sampuli na `librosa` kutoka kiwango cha sampuli cha 48KHz hadi kiwango cha sampuli cha 44.1KHz, kisha sauti hii inaokolewa kwenye buffer ya binary ambayo kisha inarudishwa.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Endesha programu yako ya functions kwa ndani, au ipeleke kwenye wingu. Unaweza kisha kuita hii kwa kutumia zana kama curl kwa njia ile ile ulivyopima trigger ya HTTP ya `text-to-timer`. Hakikisha unapita lugha, sauti na maandishi kama mwili wa JSON:
+1. Endesha programu yako ya function ndani ya kompyuta yako, au isambaze kwenye wingu. Kisha unaweza kupiga simu hii kwa kutumia zana kama curl, kwa njia ileile uliyotumia kujaribu kichochezi chako cha `text-to-timer` HTTP. Hakikisha umetuma lugha, sauti na maandishi kama sehemu ya mwili ya JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
     }
     ```
 
-    Badilisha `<language>` na lugha yako, kama `en-GB`, au `zh-CN`. Badilisha `<voice>` na sauti unayotaka kutumia. Badilisha `<text>` na maandishi unayotaka kubadilisha kuwa sauti. Unaweza kuhifadhi matokeo kwenye faili na kuyacheza kwa mchezaji wowote wa sauti anayeweza kucheza faili za WAV.
+    Badilisha `<language>` kwa lugha yako, kama vile `en-GB`, au `zh-CN`. Badilisha `<voice>` kwa sauti unayotaka kutumia. Badilisha `<text>` kwa maandishi unayotaka kubadilisha kuwa usemi. Unaweza kuhifadhi matokeo kwenye faili na kuyacheza kwa kutumia kicheza sauti chochote kinachoweza kucheza faili za WAV.
 
-    Kwa mfano, kubadilisha "Hello" kuwa sauti kwa kutumia Kiingereza cha Marekani na sauti ya Jenny Neural, na programu ya functions ikiendeshwa kwa ndani, unaweza kutumia amri ya curl ifuatayo:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
          }'
     ```
 
-    Hii itaokoa sauti kwenye `hello.wav` kwenye saraka ya sasa.
+    Hii itahifadhi sauti kwenye `hello.wav` katika saraka ya sasa.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Kazi - pata sauti kutoka kwa Wio Terminal yako
+### Kazi - pata usemi kutoka kwenye Wio Terminal yako
 
-1. Fungua mradi wa `smart-timer` kwenye VS Code ikiwa haujafunguliwa tayari.
+1. Fungua `smart-timer` mradi katika VS Code ikiwa bado haujaufungua.
 
-1. Fungua faili ya kichwa `config.h` na ongeza URL ya programu yako ya functions:
+1. Fungua faili ya `config.h` header na uongeze URL ya programu yako ya function:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Badilisha `<URL>` na URL ya trigger ya HTTP ya `text-to-speech` kwenye programu yako ya functions. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa na jina la function `text-to-speech` badala ya `text-to-timer`.
+    Badilisha `<URL>` kwa URL ya kichochezi cha `text-to-speech` HTTP kwenye programu yako ya function. Hii itakuwa sawa na thamani ya `TEXT_TO_TIMER_FUNCTION_URL`, isipokuwa jina la function litakuwa `text-to-speech` badala ya `text-to-timer`.
 
-1. Fungua faili ya kichwa `text_to_speech.h`, na ongeza njia ifuatayo kwenye sehemu ya `public` ya darasa la `TextToSpeech`:
+1. Fungua faili ya `text_to_speech.h` header, na uongeze mbinu ifuatayo kwenye sehemu ya `public` ya darasa la `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
     }
     ```
 
-1. Kwa njia ya `convertTextToSpeech`, ongeza msimbo ufuatao kuunda JSON ya kutuma kwa programu ya functions:
+1. Katika mbinu ya `convertTextToSpeech` , ongeza msimbo ufuatao ili kuunda JSON ya kutuma kwenye programu ya function:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
     serializeJson(doc, body);
     ```
 
-    Hii inaandika lugha, sauti na maandishi kwenye hati ya JSON, kisha inaiandika kama kamba.
+    Hii huandika lugha, sauti na maandishi kwenye hati ya JSON, kisha huisimbua kuwa mfuatano wa herufi.
 
-1. Chini ya hii, ongeza msimbo ufuatao kuita programu ya functions:
+1. Chini ya hapa, ongeza msimbo ufuatao wa kupiga simu kwenye programu ya function:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Hii inaunda `HTTPClient`, kisha inafanya ombi la POST kwa kutumia hati ya JSON kwa trigger ya HTTP ya maandishi hadi sauti.
+    Hii huunda HTTPClient, kisha hutuma ombi la POST kwa kutumia hati ya JSON kwenye kichochezi cha HTTP cha kubadilisha maandishi kuwa usemi.
 
-1. Ikiwa wito unafanikiwa, data ya binary mbichi inayorudishwa kutoka kwa wito wa programu ya functions inaweza kufululizwa kwenye faili kwenye kadi ya SD. Ongeza msimbo ufuatao kufanya hivi:
+1. Ikiwa mwito utafanikiwa, data ghafi ya mfumo wa jozi iliyorejeshwa kutoka kwenye mwito wa programu ya function inaweza kutiririshwa hadi kwenye faili kwenye kadi ya SD. Ongeza msimbo ufuatao kufanya hivyo:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,32 +446,33 @@ Unapohitaji kudhibiti data kama hii, mara nyingi ni bora kutumia msimbo wa serve
     }
     ```
 
-    Msimbo huu unakagua majibu, na ikiwa ni 200 (mafanikio), data ya binary inafululizwa kwenye faili kwenye mzizi wa Kadi ya SD inayoitwa `SPEECH.WAV`.
+    Msimbo huu hukagua jibu, na ikiwa ni 200 (mafanikio), data ya mfumo wa jozi hutiririshwa hadi kwenye faili katika saraka kuu ya Kadi ya SD inayoitwa `SPEECH.WAV`.
 
-1. Mwishoni mwa njia hii, funga muunganisho wa HTTP:
+1. Mwishoni mwa mbinu hii, funga muunganisho wa HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Maandishi ya kusema sasa yanaweza kubadilishwa kuwa sauti. Katika faili ya `main.cpp`, ongeza mstari ufuatao mwishoni mwa kazi ya `say` kubadilisha maandishi ya kusema kuwa sauti:
-```cpp
+1. Maandishi yatakayosemwa sasa yanaweza kubadilishwa kuwa sauti. Katika `main.cpp` faili, ongeza mstari ufuatao mwishoni mwa `say` kitendaji ili kubadilisha maandishi yatakayosemwa kuwa sauti:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Kazi - kucheza sauti kutoka kwa Wio Terminal yako
+### Kazi - cheza sauti kutoka kwenye Wio Terminal yako
 
 **Inakuja hivi karibuni**
 
-## Kuweka programu yako ya kazi kwenye wingu
+## Kusambaza programu yako ya functions kwenye wingu
 
-Sababu ya kuendesha programu ya kazi kwa ndani ni kwamba kifurushi cha Pip `librosa` kwenye Linux kina utegemezi wa maktaba ambayo haijasakinishwa kwa chaguo-msingi, na itahitaji kusakinishwa kabla ya programu ya kazi kuweza kuendeshwa. Programu za kazi ni bila seva - hakuna seva unazoweza kudhibiti mwenyewe, kwa hivyo hakuna njia ya kusakinisha maktaba hii mapema.
+Sababu ya kuendesha programu ya functions ndani ya kompyuta yako ni kwamba `librosa` kifurushi cha Pip kwenye Linux kinategemea maktaba ambayo haijasakinishwa kwa chaguomsingi, na ambayo itahitaji kusakinishwa kabla ya programu ya functions kuweza kuendeshwa. Programu za functions hazina seva maalumu za kusimamia, kwa hiyo hakuna njia ya kusakinisha maktaba hii mapema.
 
-Njia ya kufanya hili ni badala yake kuweka programu yako ya kazi kwa kutumia kontena la Docker. Kontena hili linawekwa na wingu kila wakati linapohitaji kuanzisha mfano mpya wa programu yako ya kazi (kama vile wakati mahitaji yanazidi rasilimali zilizopo, au ikiwa programu ya kazi haijatumika kwa muda na imefungwa).
+Badala yake, unaweza kusambaza programu yako ya functions kwa kutumia kontena ya Docker. Kontena hili husambazwa na wingu kila linapohitaji kuanzisha mfano mpya wa programu yako ya functions (kwa mfano, mahitaji yanapozidi rasilimali zinazopatikana, au ikiwa programu ya functions haijatumika kwa muda na kuzimwa).
 
-Unaweza kupata maelekezo ya kuanzisha programu ya kazi na kuweka kupitia Docker katika [undaa kazi kwenye Linux kwa kutumia nyaraka za kontena maalum kwenye Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Unaweza kupata maagizo ya kusanidi programu ya functions na kuisambaza kupitia Docker kwenye [nyaraka za kuunda function kwenye Linux kwa kutumia kontena maalum kwenye Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Baada ya hii kuwekwa, unaweza kuhamisha msimbo wa Wio Terminal yako ili kufikia kazi hii:
+Baada ya kusambazwa, unaweza kurekebisha msimbo wako wa Wio Terminal ili ufikie function hii:
 
 1. Ongeza cheti cha Azure Functions kwenye `config.h`:
 
@@ -510,12 +511,11 @@ Baada ya hii kuwekwa, unaweza kuhamisha msimbo wa Wio Terminal yako ili kufikia 
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Badilisha viingizo vyote vya `
-<WiFiClient.h>` kuwa `<WiFiClientSecure.h>`.
+1. Badilisha maagizo yote ya include ya `<WiFiClient.h>` kuwa `<WiFiClientSecure.h>`.
 
 1. Badilisha sehemu zote za `WiFiClient` kuwa `WiFiClientSecure`.
 
-1. Katika kila darasa lenye sehemu ya `WiFiClientSecure`, ongeza konstrukta na weka cheti katika konstrukta hiyo:
+1. Katika kila darasa lenye `WiFiClientSecure` sehemu, ongeza kijenzi na uweke cheti ndani ya kijenzi hicho:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -523,5 +523,7 @@ Baada ya hii kuwekwa, unaweza kuhamisha msimbo wa Wio Terminal yako ili kufikia 
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya mtafsiri wa kibinadamu mtaalamu. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

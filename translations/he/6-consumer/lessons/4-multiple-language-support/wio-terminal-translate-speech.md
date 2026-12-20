@@ -1,25 +1,25 @@
 # תרגום דיבור - Wio Terminal
 
-בחלק זה של השיעור, תכתבו קוד לתרגום טקסט באמצעות שירות התרגום.
+בחלק זה של השיעור תכתבו קוד לתרגום טקסט באמצעות שירות התרגום.
 
 ## המרת טקסט לדיבור באמצעות שירות התרגום
 
-ממשק ה-REST API של שירות הדיבור אינו תומך בתרגומים ישירים. במקום זאת, ניתן להשתמש בשירות התרגום כדי לתרגם את הטקסט שנוצר על ידי שירות הדיבור לטקסט, ואת הטקסט של התגובה המדוברת. לשירות זה יש ממשק REST API שניתן להשתמש בו לתרגום הטקסט, אך כדי להקל על השימוש, נעטוף אותו בטריגר HTTP נוסף באפליקציית הפונקציות שלכם.
+ממשק ה-REST API של שירות הדיבור אינו תומך בתרגום ישיר. במקום זאת, אפשר להשתמש בשירות Translator כדי לתרגם את הטקסט שנוצר על ידי שירות הדיבור לטקסט, וכן את הטקסט של התגובה המוקראת. לשירות הזה יש REST API שאפשר להשתמש בו כדי לתרגם טקסט, אך כדי להקל על השימוש בו הוא יעטף בטריגר HTTP נוסף באפליקציית הפונקציות שלכם.
 
 ### משימה - יצירת פונקציה ללא שרת לתרגום טקסט
 
-1. פתחו את הפרויקט `smart-timer-trigger` ב-VS Code, ופתחו את הטרמינל תוך וידוא שהסביבה הווירטואלית מופעלת. אם לא, סגרו וצרו מחדש את הטרמינל.
+1. פתחו את `smart-timer-trigger` פרויקט ב-VS Code ופתחו את הטרמינל, תוך וידוא שהסביבה הווירטואלית מופעלת. אם לא, סגרו את הטרמינל ופתחו אותו מחדש.
 
-1. פתחו את הקובץ `local.settings.json` והוסיפו הגדרות עבור מפתח ה-API של שירות התרגום והמיקום:
+1. פתחו את הקובץ `local.settings.json` והוסיפו הגדרות עבור מפתח ה-API והמיקום של שירות התרגום:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    החליפו `<key>` במפתח ה-API של משאב שירות התרגום שלכם. החליפו `<location>` במיקום שבו יצרתם את משאב שירות התרגום.
+    החליפו את `<key>` במפתח ה-API של משאב שירות התרגום שלכם. החליפו את `<location>` במיקום שבו השתמשתם כשיצרתם את משאב שירות התרגום.
 
-1. הוסיפו טריגר HTTP חדש לאפליקציה זו בשם `translate-text` באמצעות הפקודה הבאה מתוך הטרמינל של VS Code בתיקיית השורש של פרויקט אפליקציית הפונקציות:
+1. הוסיפו לאפליקציה טריגר HTTP חדש בשם `translate-text` באמצעות הפקודה הבאה, מתוך הטרמינל של VS Code בתיקיית השורש של פרויקט אפליקציית הפונקציות:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
@@ -27,7 +27,7 @@
 
     פעולה זו תיצור טריגר HTTP בשם `translate-text`.
 
-1. החליפו את תוכן הקובץ `__init__.py` בתיקיית `translate-text` בקוד הבא:
+1. החליפו את התוכן של הקובץ `__init__.py` בתיקייה `translate-text` בתוכן הבא:
 
     ```python
     import logging
@@ -68,9 +68,9 @@
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    קוד זה מוציא את הטקסט והשפות מבקשת ה-HTTP. לאחר מכן, הוא שולח בקשה ל-REST API של שירות התרגום, מעביר את השפות כפרמטרים ל-URL ואת הטקסט לתרגום כגוף הבקשה. לבסוף, התרגום מוחזר.
+    הקוד הזה מחלץ את הטקסט ואת השפות מבקשת ה-HTTP. לאחר מכן הוא שולח בקשה ל-REST API של שירות התרגום, מעביר את השפות כפרמטרים של כתובת ה-URL ואת הטקסט לתרגום בגוף הבקשה. לבסוף, התרגום מוחזר.
 
-1. הריצו את אפליקציית הפונקציות שלכם באופן מקומי. לאחר מכן, תוכלו לקרוא לה באמצעות כלי כמו curl באותו אופן שבו בדקתם את טריגר ה-HTTP `text-to-timer`. ודאו שאתם מעבירים את הטקסט לתרגום והשפות כגוף JSON:
+1. הריצו את אפליקציית הפונקציות שלכם באופן מקומי. לאחר מכן תוכלו לקרוא לה באמצעות כלי כמו curl, באותו אופן שבו בדקתם את טריגר ה-HTTP `text-to-timer` . הקפידו להעביר את הטקסט לתרגום ואת השפות בגוף בקשת JSON:
 
     ```json
     {
@@ -80,53 +80,53 @@
     }
     ```
 
-    דוגמה זו מתרגמת את *Définir une minuterie de 30 secondes* מצרפתית לאנגלית אמריקאית. היא תחזיר את *Set a 30-second timer*.
+    בדוגמה הזו מתורגם הטקסט *הגדר טיימר של 30 שניות* מצרפתית לאנגלית אמריקאית. התוצאה שתוחזר תהיה *הגדר טיימר של 30 שניות*.
 
-> 💁 ניתן למצוא את הקוד הזה בתיקיית [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 אפשר למצוא את הקוד הזה בתיקיית [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
 ### משימה - שימוש בפונקציית התרגום לתרגום טקסט
 
-1. פתחו את הפרויקט `smart-timer` ב-VS Code אם הוא עדיין לא פתוח.
+1. פתחו את `smart-timer` הפרויקט ב-VS Code, אם הוא עדיין לא פתוח.
 
-1. הטיימר החכם שלכם יוגדר עם 2 שפות - השפה של השרת ששימשה לאימון LUIS (אותה שפה משמשת גם לבניית ההודעות שמדברות עם המשתמש), והשפה שבה מדבר המשתמש. עדכנו את הקבוע `LANGUAGE` בקובץ הכותרת `config.h` לשפה שבה ידבר המשתמש, והוסיפו קבוע חדש בשם `SERVER_LANGUAGE` עבור השפה ששימשה לאימון LUIS:
+1. לטיימר החכם שלכם יהיו שתי שפות מוגדרות - השפה של השרת ששימשה לאימון LUIS (אותה שפה משמשת גם ליצירת ההודעות שיוקראו למשתמש), והשפה שבה המשתמש מדבר. עדכנו את הקבוע `LANGUAGE` בקובץ הכותרת `config.h` כך שייצג את השפה שבה המשתמש ידבר, והוסיפו קבוע חדש בשם `SERVER_LANGUAGE` עבור השפה ששימשה לאימון LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    החליפו `<user language>` בשם האזור של השפה שבה תדברו, לדוגמה `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
+    החליפו את `<user language>` בשם האזור של השפה שבה תדברו, למשל `fr-FR` עבור צרפתית, או `zn-HK` עבור קנטונזית.
 
-    החליפו `<server language>` בשם האזור של השפה ששימשה לאימון LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    ניתן למצוא רשימה של השפות הנתמכות ושמות האזורים שלהן בתיעוד [Language and voice support במיקרוסופט](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 אם אינכם דוברים מספר שפות, תוכלו להשתמש בשירות כמו [Bing Translate](https://www.bing.com/translator) או [Google Translate](https://translate.google.com) כדי לתרגם מהשפה המועדפת עליכם לשפה אחרת. שירותים אלו יכולים גם להשמיע את הטקסט המתורגם.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > לדוגמה, אם אימנתם את LUIS באנגלית, אך רוצים להשתמש בצרפתית כשפת המשתמש, תוכלו לתרגם משפטים כמו "set a 2 minute and 27 second timer" מאנגלית לצרפתית באמצעות Bing Translate, ואז להשתמש בכפתור **Listen translation** כדי להשמיע את התרגום למיקרופון שלכם.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![כפתור השמעת התרגום ב-Bing Translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/he/bing-translate.348aa796d6efe2a9.webp)
 
-1. הוסיפו את מפתח ה-API של שירות התרגום והמיקום מתחת ל-`SPEECH_LOCATION`:
+1. הוסיפו את מפתח ה-API והמיקום של שירות התרגום מתחת ל- `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    החליפו `<KEY>` במפתח ה-API של משאב שירות התרגום שלכם. החליפו `<LOCATION>` במיקום שבו יצרתם את משאב שירות התרגום.
+    החליפו את `<KEY>` במפתח ה-API של משאב שירות התרגום שלכם. החליפו את `<LOCATION>` במיקום שבו השתמשתם כשיצרתם את משאב שירות התרגום.
 
-1. הוסיפו את כתובת ה-URL של טריגר התרגום מתחת ל-`VOICE_URL`:
+1. הוסיפו את כתובת ה-URL של טריגר התרגום מתחת ל- `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    החליפו `<URL>` בכתובת ה-URL של טריגר ה-HTTP `translate-text` באפליקציית הפונקציות שלכם. זה יהיה זהה לערך של `TEXT_TO_TIMER_FUNCTION_URL`, למעט שם הפונקציה `translate-text` במקום `text-to-timer`.
+    החליפו את `<URL>` בכתובת ה-URL של טריגר ה-HTTP `translate-text` באפליקציית הפונקציות שלכם. הערך הזה יהיה זהה לערך של `TEXT_TO_TIMER_FUNCTION_URL`, מלבד שם הפונקציה, שיהיה `translate-text` במקום `text-to-timer`.
 
-1. הוסיפו קובץ חדש לתיקיית `src` בשם `text_translator.h`.
+1. הוסיפו קובץ חדש לתיקייה `src` בשם `text_translator.h`.
 
-1. קובץ הכותרת החדש `text_translator.h` יכיל מחלקה לתרגום טקסט. הוסיפו את הקוד הבא לקובץ זה כדי להכריז על המחלקה:
+1. קובץ הכותרת החדש `text_translator.h` יכיל מחלקה לתרגום טקסט. הוסיפו לקובץ את התוכן הבא כדי להצהיר על המחלקה:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@
     TextTranslator textTranslator;
     ```
 
-    זה מכריז על המחלקה `TextTranslator`, יחד עם מופע של מחלקה זו. למחלקה יש שדה יחיד עבור לקוח ה-WiFi.
+    פעולה זו מצהירה על המחלקה `TextTranslator` וכן על מופע של המחלקה. במחלקה יש שדה יחיד עבור לקוח ה-WiFi.
 
-1. לחלק ה-`public` של מחלקה זו, הוסיפו שיטה לתרגום טקסט:
+1. במקטע `public` של המחלקה, הוסיפו מתודה לתרגום טקסט:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@
     }
     ```
 
-    שיטה זו מקבלת את השפה שממנה מתרגמים ואת השפה שאליה מתרגמים. בעת טיפול בדיבור, הדיבור יתורגם משפת המשתמש לשפת שרת LUIS, ובעת מתן תגובות הוא יתורגם משפת שרת LUIS לשפת המשתמש.
+    המתודה הזו מקבלת את השפה שממנה מתרגמים ואת השפה שאליה מתרגמים. בעת טיפול בדיבור, הדיבור יתורגם משפת המשתמש לשפת שרת LUIS, ובמתן תגובות הוא יתורגם משפת שרת LUIS לשפת המשתמשים.
 
-1. בשיטה זו, הוסיפו קוד לבניית גוף JSON המכיל את הטקסט לתרגום והשפות:
+1. במתודה הזו, הוסיפו קוד ליצירת גוף JSON שיכיל את הטקסט לתרגום ואת השפות:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@
     Serial.print(to_language);
     ```
 
-1. מתחת לזה, הוסיפו את הקוד הבא לשליחת הגוף לאפליקציית הפונקציות ללא שרת:
+1. מתחת לכך, הוסיפו את הקוד הבא כדי לשלוח את הגוף לאפליקציית הפונקציות ללא שרת:
 
     ```cpp
     HTTPClient httpClient;
@@ -206,7 +206,7 @@
     }
     ```
 
-1. לבסוף, הוסיפו קוד לסגירת החיבור והחזרת הטקסט המתורגם:
+1. לבסוף, הוסיפו קוד לסגירת החיבור ולהחזרת הטקסט המתורגם:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@
     return translated_text;
     ```
 
-### משימה - תרגום הדיבור המוכר והתגובות
+### משימה - תרגום הדיבור שזוהה והתגובות
 
-1. פתחו את הקובץ `main.cpp`.
+1. פתחו את הקובץ `main.cpp` .
 
-1. הוסיפו הנחיית include בראש הקובץ עבור קובץ הכותרת של מחלקת `TextTranslator`:
+1. הוסיפו בראש הקובץ הוראת include עבור `TextTranslator` קובץ הכותרת של המחלקה:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. הטקסט שנאמר כאשר טיימר מוגדר או פג תוקפו צריך להיות מתורגם. לשם כך, הוסיפו את השורה הבאה כקו הראשון של הפונקציה `say`:
+1. יש לתרגם את הטקסט שנאמר בעת הגדרת טיימר או פקיעתו. כדי לעשות זאת, הוסיפו את השורה הבאה כשורה הראשונה של הפונקציה `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    זה יתרגם את הטקסט לשפת המשתמש.
+    פעולה זו תתרגם את הטקסט לשפת המשתמשים.
 
-1. בפונקציה `processAudio`, הטקסט נשלף מהאודיו שנלכד עם הקריאה `String text = speechToText.convertSpeechToText();`. לאחר קריאה זו, תרגמו את הטקסט:
+1. בפונקציה `processAudio` הטקסט מתקבל מהשמע שנלכד באמצעות הקריאה ל- `String text = speechToText.convertSpeechToText();` . לאחר הקריאה הזו, תרגמו את הטקסט:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    זה יתרגם את הטקסט משפת המשתמש לשפה שבה נעשה שימוש בשרת.
+    פעולה זו תתרגם את הטקסט משפת המשתמשים לשפה שבה משתמשים בשרת.
 
-1. בנו את הקוד הזה, העלו אותו ל-Wio Terminal שלכם ובדקו אותו דרך המוניטור הסדרתי. ברגע שתראו `Ready` במוניטור הסדרתי, לחצו על כפתור C (הכפתור בצד שמאל, הקרוב ביותר למתג ההפעלה), ודברו. ודאו שאפליקציית הפונקציות שלכם פועלת, ובקשו טיימר בשפת המשתמש, או על ידי דיבור בשפה זו בעצמכם, או באמצעות אפליקציית תרגום.
+1. בנו את הקוד, העלו אותו ל-Wio Terminal ובדקו אותו באמצעות הצג הטורי. כשתראו את `Ready` בצג הטורי, לחצו על כפתור C (זה שנמצא בצד שמאל, הקרוב ביותר למתג ההפעלה), ודברו. ודאו שאפליקציית הפונקציות שלכם פועלת, ובקשו להגדיר טיימר בשפת המשתמש, אם על ידי דיבור בשפה הזו בעצמכם ואם באמצעות אפליקציית תרגום.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 ניתן למצוא את הקוד הזה בתיקיית [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בתיקיית [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 תוכנית הטיימר הרב-לשונית שלכם הייתה הצלחה!
+😀 תוכנית הטיימר הרב-לשונית שלכם פעלה בהצלחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

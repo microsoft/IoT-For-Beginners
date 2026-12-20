@@ -1,24 +1,24 @@
-# Texto a voz - Dispositivo IoT virtual
+# Texto a voz: dispositivo IoT virtual
 
-En esta parte de la lección, escribirás código para convertir texto a voz utilizando el servicio de voz.
+En esta parte de la lección, escribirás código para convertir texto en voz mediante el servicio de voz.
 
-## Convertir texto a voz
+## Convertir texto en voz
 
-El SDK de servicios de voz que utilizaste en la última lección para convertir voz a texto también puede ser usado para convertir texto a voz. Al solicitar la conversión a voz, necesitas proporcionar la voz que se utilizará, ya que la voz puede generarse utilizando una variedad de opciones diferentes.
+El SDK de servicios de voz que usaste en la lección anterior para convertir voz en texto también puede convertir texto en voz. Al solicitar voz, debes proporcionar la voz que quieres usar, ya que se puede generar voz con una variedad de voces diferentes.
 
-Cada idioma admite una gama de voces distintas, y puedes obtener la lista de voces compatibles para cada idioma desde el SDK de servicios de voz.
+Cada idioma admite una variedad de voces, y puedes obtener la lista de voces admitidas para cada idioma desde el SDK de servicios de voz.
 
-### Tarea - convertir texto a voz
+### Tarea: convertir texto en voz
 
-1. Abre el proyecto `smart-timer` en VS Code y asegúrate de que el entorno virtual esté cargado en la terminal.
+1. Abre el `smart-timer` proyecto en VS Code y asegúrate de que el entorno virtual esté cargado en la terminal.
 
-1. Importa el `SpeechSynthesizer` del paquete `azure.cognitiveservices.speech` añadiéndolo a las importaciones existentes:
+1. Importa el `SpeechSynthesizer` desde el `azure.cognitiveservices.speech` paquete añadiéndolo a las importaciones existentes:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Encima de la función `say`, crea una configuración de voz para usar con el sintetizador de voz:
+1. Antes de la `say` función, crea una configuración de voz para usar con el sintetizador de voz:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Cada idioma admite una gama de voces distintas, y puedes obtener la lista de voc
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Esto utiliza la misma clave de API, ubicación e idioma que se usaron con el reconocedor.
+    Esto usa la misma clave de API, ubicación e idioma que usó el reconocedor.
 
-1. Debajo de esto, agrega el siguiente código para obtener una voz y configurarla en la configuración de voz:
+1. Debajo de esto, añade el siguiente código para obtener una voz y configurarla en la configuración de voz:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Cada idioma admite una gama de voces distintas, y puedes obtener la lista de voc
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Esto recupera una lista de todas las voces disponibles y luego encuentra la primera voz que coincide con el idioma que se está utilizando.
+    Esto recupera una lista de todas las voces disponibles y, a continuación, busca la primera que coincida con el idioma que se está usando.
 
-    > 💁 Puedes obtener la lista completa de voces compatibles en la [documentación de soporte de idiomas y voces en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Si deseas usar una voz específica, puedes eliminar esta función y codificar directamente el nombre de la voz desde esta documentación. Por ejemplo:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Actualiza el contenido de la función `say` para generar SSML para la respuesta:
+1. Actualiza el contenido de la `say` función para generar SSML para la respuesta:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Cada idioma admite una gama de voces distintas, y puedes obtener la lista de voc
     ssml += '</speak>'
     ```
 
-1. Debajo de esto, detén el reconocimiento de voz, reproduce el SSML, y luego reinicia el reconocimiento:
+1. Debajo de esto, detén el reconocimiento de voz, reproduce el SSML y, a continuación, vuelve a iniciar el reconocimiento:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Cada idioma admite una gama de voces distintas, y puedes obtener la lista de voc
     recognizer.start_continuous_recognition()
     ```
 
-    El reconocimiento se detiene mientras se reproduce el texto para evitar que el anuncio de inicio del temporizador sea detectado, enviado a LUIS y posiblemente interpretado como una solicitud para configurar un nuevo temporizador.
+    El reconocimiento se detiene mientras se pronuncia el texto para evitar que se detecte el anuncio de que se inicia el temporizador, se envíe a LUIS y posiblemente se interprete como una solicitud para configurar un nuevo temporizador.
 
-    > 💁 Puedes probar esto comentando las líneas para detener y reiniciar el reconocimiento. Configura un temporizador y es posible que el anuncio configure un nuevo temporizador, lo que provoca un nuevo anuncio, que a su vez configura otro temporizador, y así sucesivamente indefinidamente.
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Ejecuta la aplicación y asegúrate de que la función de la aplicación también esté en ejecución. Configura algunos temporizadores y escucharás una respuesta hablada indicando que tu temporizador ha sido configurado, y luego otra respuesta hablada cuando el temporizador se complete.
+1. Ejecuta la aplicación y asegúrate de que la aplicación de función también esté en ejecución. Configura algunos temporizadores y oirás una respuesta hablada que indica que se ha configurado el temporizador, seguida de otra respuesta hablada cuando este termine.
 
-> 💁 Puedes encontrar este código en la carpeta [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Puedes encontrar este código en la carpeta [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) carpeta.
 
 😀 ¡Tu programa de temporizador fue un éxito!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

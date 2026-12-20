@@ -1,32 +1,34 @@
 # Oktatóknak
 
-Szeretné használni ezt a tananyagot az osztályában? Nyugodtan tegye meg!
+Szeretnéd ezt a tananyagot használni az osztályodban? Bátran használd!
 
-Valójában a GitHubon belül is használhatja, a GitHub Classroom segítségével.
+Sőt, közvetlenül a GitHubon is használhatod a GitHub Classroom segítségével.
 
-Ehhez fork-olja ezt a repót. Minden leckéhez létre kell hoznia egy külön repót, így ki kell emelnie minden mappát egy-egy külön repóba. Így a [GitHub Classroom](https://classroom.github.com/classrooms) külön-külön tudja kezelni az egyes leckéket.
+Ehhez forkold ezt a repót. Minden leckéhez külön repót kell létrehoznod, ezért minden mappát külön repóba kell helyezned. Így a [GitHub Classroom](https://classroom.github.com/classrooms) külön-külön tudja kezelni az egyes leckéket.
 
-Ezek az [részletes útmutatók](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) segítenek abban, hogyan állítsa be az osztályát.
+Ezek a [részletes útmutatók](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ötletet adnak ahhoz, hogyan állítsd be az osztálytermedet.
 
 ## Ajánlott tanulási modell
 
-További információt az ajánlott tanulási modellről, amely segíthet ennek a tananyagnak az oktatásában, a [Recommended learning model guide](recommended-learning-model.md) dokumentumban talál.
+A tananyag oktatásához ajánlott tanulási modellről bővebben olvashatsz az általunk készített [Ajánlott tanulási modell útmutatóban](recommended-learning-model.md).
 
-## A repó használata jelenlegi formájában
+## A repó változatlan használata
 
-Ha szeretné a repót a jelenlegi formájában használni, GitHub Classroom nélkül, az is lehetséges. Ebben az esetben kommunikálnia kell a diákjaival, hogy melyik leckén dolgozzanak együtt.
+Ha a repót a jelenlegi formájában, GitHub Classroom használata nélkül szeretnéd használni, arra is van lehetőség. Meg kell mondanod a tanulóidnak, melyik leckén dolgozzanak együtt.
 
-Online formátumban (Zoom, Teams vagy más platform) létrehozhat kisebb csoportokat a kvízekhez, és mentorálhatja a diákokat, hogy felkészüljenek a tanulásra. Ezután meghívhatja őket a kvízekre, és kérheti, hogy 'issues' formájában adják be a válaszaikat egy meghatározott időpontban. Ugyanezt megteheti a feladatokkal is, ha azt szeretné, hogy a diákok nyíltan, együttműködve dolgozzanak.
+Online formátumban (Zoom, Teams vagy más platformon) kisebb csoportokat hozhatsz létre a kvízekhez, és segíthetsz a tanulóknak felkészülni a tanulásra. Ezután egy adott időpontban kérd meg őket, hogy töltsék ki a kvízeket, és „issue”-ként küldjék be a válaszaikat. Ugyanezt teheted a feladatokkal is, ha azt szeretnéd, hogy a tanulók együtt, nyilvánosan dolgozzanak.
 
-Ha inkább privát formátumot részesít előnyben, kérje meg a diákjait, hogy fork-olják a tananyagot, leckéről leckére, saját GitHub repóikba, privát repóként, és adjanak hozzáférést Önnek. Így a kvízeket és a feladatokat privát módon is elvégezhetik, és azokat az Ön osztálytermi repóján keresztül, 'issues' formájában nyújthatják be.
+Ha inkább privát formátumot szeretnél, kérd meg a tanulóidat, hogy leckénként fork-olják a tananyagot a saját GitHub-repóikba, privát repóként, és adjanak hozzáférést neked. Ezután privát módon oldhatják meg a kvízeket és a feladatokat, majd issue-ként beküldhetik neked az osztálytermi repódban.
 
-Számos módja van annak, hogy ez működjön egy online osztálytermi formátumban. Kérjük, ossza meg velünk, hogy Önnek mi vált be a legjobban!
+Sokféleképpen megvalósítható ez online osztálytermi formában. Kérjük, oszd meg velünk, neked mi működik a legjobban!
 
-## Kérjük, ossza meg velünk a véleményét!
+## Oszd meg velünk a véleményed!
 
-Szeretnénk, hogy ez a tananyag Önnek és a diákjainak is megfelelő legyen. Kérjük, ossza meg velünk a [visszajelzését](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Szeretnénk, ha ez a tananyag neked és a tanulóidnak is hasznos lenne. Kérjük, küldd el nekünk a [visszajelzésedet](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

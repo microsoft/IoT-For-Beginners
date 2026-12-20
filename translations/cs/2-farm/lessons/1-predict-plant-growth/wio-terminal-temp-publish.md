@@ -1,37 +1,37 @@
-# Publikování teploty - Wio Terminal
+# Publikování teploty – Wio Terminal
 
-V této části lekce budete publikovat hodnoty teploty detekované Wio Terminalem přes MQTT, aby mohly být později použity k výpočtu GDD.
+V této části lekce budete přes MQTT publikovat hodnoty teploty naměřené zařízením Wio Terminal, aby je bylo možné později použít k výpočtu GDD.
 
 ## Publikování teploty
 
-Jakmile je teplota přečtena, může být publikována přes MQTT do nějakého "serverového" kódu, který hodnoty přečte a uloží je, aby mohly být použity pro výpočet GDD. Mikrokontroléry standardně nečtou čas z internetu a nesledují čas pomocí reálného časového modulu, zařízení musí být naprogramováno, aby to zvládlo, za předpokladu, že má potřebný hardware.
+Jakmile je teplota načtena, lze ji publikovat přes MQTT do nějakého kódu „serveru“, který hodnoty načte a uloží, aby byly připravené k použití při výpočtu GDD. Mikrokontroléry ve výchozím nastavení nezískávají čas z internetu ani jej nesledují pomocí hodin reálného času. Zařízení je třeba naprogramovat, aby to dělalo, pokud má potřebný hardware.
 
-Abychom věci v této lekci zjednodušili, čas nebude odesílán spolu s daty ze senzoru, místo toho může být přidán serverovým kódem později, když přijme zprávy.
+Abychom tuto lekci zjednodušili, čas se nebude odesílat spolu s daty ze senzoru. Kód serveru jej místo toho může přidat později, až zprávy přijme.
 
 ### Úkol
 
-Naprogramujte zařízení tak, aby publikovalo data o teplotě.
+Naprogramujte zařízení tak, aby publikovalo údaje o teplotě.
 
-1. Otevřete projekt `temperature-sensor` pro Wio Terminal.
+1. Otevřete `temperature-sensor` projekt Wio Terminal
 
-1. Opakujte kroky, které jste provedli v lekci 4, abyste se připojili k MQTT a odeslali telemetrii. Budete používat stejný veřejný Mosquitto broker.
+1. Zopakujte kroky z lekce 4, ve které jste se připojili k MQTT a odesílali telemetrii. Budete používat stejný veřejný broker Mosquitto.
 
-    Kroky jsou následující:
+    Postup je následující:
 
-    - Přidejte knihovny Seeed WiFi a MQTT do souboru `.ini`.
-    - Přidejte konfigurační soubor a kód pro připojení k WiFi.
-    - Přidejte kód pro připojení k MQTT brokeru.
-    - Přidejte kód pro publikování telemetrie.
+    - Přidejte knihovny Seeed WiFi a MQTT do `.ini` souboru
+    - Přidejte konfigurační soubor a kód pro připojení k WiFi
+    - Přidejte kód pro připojení k brokeru MQTT
+    - Přidejte kód pro publikování telemetrie
 
-    > ⚠️ Podívejte se na [instrukce pro připojení k MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) a [instrukce pro odesílání telemetrie](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) z lekce 4, pokud je to potřeba.
+    > ⚠️ V případě potřeby se podívejte na [pokyny k připojení k MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) a na [pokyny k odesílání telemetrie](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) z lekce 4.
 
-1. Ujistěte se, že `CLIENT_NAME` v hlavičkovém souboru `config.h` odpovídá tomuto projektu:
+1. Ujistěte se, že `CLIENT_NAME` v `config.h` hlavičkovém souboru odpovídá tomuto projektu:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Pro telemetrii, místo odesílání hodnoty světla, odešlete hodnotu teploty přečtenou ze senzoru DHT jako vlastnost v JSON dokumentu nazvanou `temperature` změnou funkce `loop` v souboru `main.cpp`:
+1. Namísto hodnoty osvětlení odešlete v rámci telemetrie hodnotu teploty načtenou ze senzoru DHT jako vlastnost dokumentu JSON s názvem `temperature` změnou funkce `loop` v `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Naprogramujte zařízení tak, aby publikovalo data o teplotě.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Hodnota teploty nemusí být čtena příliš často - v krátkém časovém úseku se příliš nezmění, takže nastavte `delay` ve funkci `loop` na 10 minut:
+1. nastavte `delay` ve `loop` funkci interval na 10 minut:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 Funkce `delay` bere čas v milisekundách, takže pro snadnější čtení je hodnota předána jako výsledek výpočtu. 1 000 ms je jedna sekunda, 60 sekund je jedna minuta, takže 10 x (60 sekund v minutě) x (1 000 ms v sekundě) dává zpoždění 10 minut.
+    > 💁 Funkce `delay` přijímá čas v milisekundách. Aby se hodnota snadněji četla, předává se jako výsledek výpočtu. Jedna sekunda má 1 000 ms, minuta 60 s, takže 10 × (60 s v minutě) × (1 000 ms v sekundě) dává prodlevu 10 minut.
 
-1. Nahrajte tento kód do svého Wio Terminalu a použijte sériový monitor, abyste viděli, jak se teplota odesílá do MQTT brokeru.
+1. Nahrajte tento program do zařízení Wio Terminal a pomocí sériového monitoru sledujte odesílání teploty do brokeru MQTT.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Naprogramujte zařízení tak, aby publikovalo data o teplotě.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Tento kód najdete ve složce [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Úspěšně jste publikovali teplotu jako telemetrii ze svého zařízení.
+😀 Úspěšně jste ze svého zařízení publikovali teplotu jako telemetrii.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,30 +1,30 @@
-# Dekoodaa GPS-data - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# GPS-datan purkaminen – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Tässä oppitunnin osassa dekoodaat NMEA-viestit, jotka Raspberry Pi tai virtuaalinen IoT-laite lukee GPS-anturista, ja poimit niistä leveys- ja pituusasteet.
+Tässä oppitunnin osassa purat Raspberry Pi:n tai virtuaalisen IoT-laitteen GPS-anturista lukemat NMEA-viestit ja poimit niistä leveys- ja pituusasteet.
 
-## Dekoodaa GPS-data
+## GPS-datan purkaminen
 
-Kun raakadata NMEA-muodossa on luettu sarjaportista, se voidaan dekoodata avoimen lähdekoodin NMEA-kirjaston avulla.
+Kun raakamuotoinen NMEA-data on luettu sarjaportista, se voidaan purkaa avoimen lähdekoodin NMEA-kirjaston avulla.
 
-### Tehtävä - dekoodaa GPS-data
+### Tehtävä – GPS-datan purkaminen
 
-Ohjelmoi laite dekoodaamaan GPS-data.
+Ohjelmoi laite purkamaan GPS-data.
 
-1. Avaa `gps-sensor`-sovellusprojekti, jos se ei ole jo avoinna.
+1. Avaa `gps-sensor` sovellusprojekti, jos se ei ole jo avoinna
 
-1. Asenna `pynmea2`-Pip-paketti. Tämä paketti sisältää koodin NMEA-viestien dekoodaamiseen.
+1. Asenna `pynmea2` Pip-paketti. Tämä paketti sisältää koodin NMEA-viestien purkamiseen.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Lisää seuraava koodi `app.py`-tiedoston tuontiosioon tuodaksesi `pynmea2`-moduulin:
+1. Lisää seuraava koodi tiedoston `app.py` import-lauseisiin, jotta voit tuoda `pynmea2` moduulin:
 
     ```python
     import pynmea2
     ```
 
-1. Korvaa `print_gps_data`-funktion sisältö seuraavalla koodilla:
+1. Korvaa `print_gps_data` funktion sisältö seuraavalla:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,13 +41,13 @@ Ohjelmoi laite dekoodaamaan GPS-data.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Tämä koodi käyttää `pynmea2`-kirjastoa jäsentämään UART-sarjaportista luetun rivin.
+    Tämä koodi käyttää `pynmea2` kirjastoa UART-sarjaportista luetun rivin jäsentämiseen.
 
-    Jos viestin lauseen tyyppi on `GGA`, kyseessä on sijaintitietoviesti, ja se käsitellään. Viestistä luetaan leveys- ja pituusasteet, jotka muunnetaan desimaaliasteiksi NMEA-muodosta `(d)ddmm.mmmm`. `dm_to_sd`-funktio suorittaa tämän muunnoksen.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Tämän jälkeen tarkistetaan leveysasteen suunta, ja jos leveysaste on etelässä, arvo muunnetaan negatiiviseksi. Sama pätee pituusasteeseen: jos se on lännessä, se muunnetaan negatiiviseksi.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Lopuksi koordinaatit tulostetaan konsoliin yhdessä sijainnin määrittämiseen käytettyjen satelliittien lukumäärän kanssa.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
 1. Suorita koodi. Jos käytät virtuaalista IoT-laitetta, varmista, että CounterFit-sovellus on käynnissä ja GPS-dataa lähetetään.
 
@@ -56,11 +56,13 @@ Ohjelmoi laite dekoodaamaan GPS-data.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Löydät tämän koodin [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device)-kansiosta tai [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi)-kansiosta.
+> 💁 Löydät tämän koodin [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) kansiosta tai [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) kansiosta.
 
-😀 GPS-anturin ohjelmasi datan dekoodauksella onnistui!
+😀 GPS-sensoriohjelmasi, joka purkaa dataa, toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

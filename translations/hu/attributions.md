@@ -1,45 +1,47 @@
-# Képjogosultságok
+# Képkreditek
 
-* Banánok: abderraouf omara a [Noun Project](https://thenounproject.com) oldalról
-* Agy: Icon Market a [Noun Project](https://thenounproject.com) oldalról
-* Adás: RomStu a [Noun Project](https://thenounproject.com) oldalról
-* Gomb: Dan Hetteix a [Noun Project](https://thenounproject.com) oldalról
-* C451B kis membrános kondenzátor mikrofon: AKG Acoustics. [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy) az [en.wikipedia](https://en.wikipedia.org/) oldalon / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* Naptár: Alice-vector a [Noun Project](https://thenounproject.com) oldalról
-* Tanúsítvány: alimasykurm a [Noun Project](https://thenounproject.com) oldalról
-* Chip: Astatine Lab a [Noun Project](https://thenounproject.com) oldalról
-* Felhő: Debi Alpa Nugraha a [Noun Project](https://thenounproject.com) oldalról
-* Konténer: ProSymbols a [Noun Project](https://thenounproject.com) oldalról
-* CPU: Icon Lauk a [Noun Project](https://thenounproject.com) oldalról
-* Adatbázis: Icons Bazaar a [Noun Project](https://thenounproject.com) oldalról
-* Tárcsa: Jamie Dickinson a [Noun Project](https://thenounproject.com) oldalról
-* GPS: mim studio a [Noun Project](https://thenounproject.com) oldalról
-* Fűtőtest: Pascal Heß a [Noun Project](https://thenounproject.com) oldalról
-* Ötlet: Pause08 a [Noun Project](https://thenounproject.com) oldalról
-* IoT: Adrien Coquet a [Noun Project](https://thenounproject.com) oldalról
-* LED: abderraouf omara a [Noun Project](https://thenounproject.com) oldalról
-* LDR: Eucalyp a [Noun Project](https://thenounproject.com) oldalról
-* Villanykörte: Maxim Kulikov a [Noun Project](https://thenounproject.com) oldalról
-* Mikrokontroller: Template a [Noun Project](https://thenounproject.com) oldalról
-* Mobiltelefon: Alice-vector a [Noun Project](https://thenounproject.com) oldalról
-* Motor: Bakunetsu Kaito a [Noun Project](https://thenounproject.com) oldalról
-* Patti Smith énekel egy Shure SM58 (dinamikus kardioid típusú) mikrofonba. Beni Köhler / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* Növény: Alex Muravev a [Noun Project](https://thenounproject.com) oldalról
-* Növényi sejt: Léa Lortal a [Noun Project](https://thenounproject.com) oldalról
-* Szonda: Adnen Kadri a [Noun Project](https://thenounproject.com) oldalról
-* RAM: Atif Arshad a [Noun Project](https://thenounproject.com) oldalról
+* Banánok – abderraouf omara alkotása, innen: [Noun Project](https://thenounproject.com)
+* Agy – Icon Market alkotása, innen: [Noun Project](https://thenounproject.com)
+* Műsorszórás – RomStu alkotása, innen: [Noun Project](https://thenounproject.com)
+* Gomb – Dan Hetteix alkotása, innen: [Noun Project](https://thenounproject.com)
+* C451B kis membrános kondenzátormikrofon, az AKG Acoustics gyártmánya. [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy) itt [en.wikipedia](https://en.wikipedia.org/) / [Creative Commons Nevezd meg! – Így add tovább! 3.0 Nem portolt](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Naptár – Alice-vector alkotása, innen: [Noun Project](https://thenounproject.com)
+* Tanúsítvány – alimasykurm alkotása, innen: [Noun Project](https://thenounproject.com)
+* chip – Astatine Lab alkotása, innen: [Noun Project](https://thenounproject.com)
+* Felhő – Debi Alpa Nugraha alkotása, innen: [Noun Project](https://thenounproject.com)
+* konténer – ProSymbols alkotása, innen: [Noun Project](https://thenounproject.com)
+* CPU – Icon Lauk alkotása, innen: [Noun Project](https://thenounproject.com)
+* adatbázis – Icons Bazaar alkotása, innen: [Noun Project](https://thenounproject.com)
+* tárcsa – Jamie Dickinson alkotása, innen: [Noun Project](https://thenounproject.com)
+* GPS – mim studio alkotása, innen: [Noun Project](https://thenounproject.com)
+* fűtőtest – Pascal Heß alkotása, innen: [Noun Project](https://thenounproject.com)
+* Ötlet – Pause08 alkotása, innen: [Noun Project](https://thenounproject.com)
+* IoT – Adrien Coquet alkotása, innen: [Noun Project](https://thenounproject.com)
+* LED – abderraouf omara alkotása, innen: [Noun Project](https://thenounproject.com)
+* ldr – Eucalyp alkotása, innen: [Noun Project](https://thenounproject.com)
+* villanykörte – Maxim Kulikov alkotása, innen: [Noun Project](https://thenounproject.com)
+* Mikrokontroller – Template alkotása, innen: [Noun Project](https://thenounproject.com)
+* mobiltelefon – Alice-vector alkotása, innen: [Noun Project](https://thenounproject.com)
+* motor – Bakunetsu Kaito alkotása, innen: [Noun Project](https://thenounproject.com)
+* Patti Smith énekel egy Shure SM58-ba (dinamikus, kardioid típusú) mikrofonba. Beni Köhler / [Creative Commons Nevezd meg! – Így add tovább! 3.0 Nem portolt](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Növény – Alex Muravev alkotása, innen: [Noun Project](https://thenounproject.com)
+* Növényi sejt – Léa Lortal alkotása, innen: [Noun Project](https://thenounproject.com)
+* szonda – Adnen Kadri alkotása, innen: [Noun Project](https://thenounproject.com)
+* RAM – Atif Arshad alkotása, innen: [Noun Project](https://thenounproject.com)
 * Raspberry Pi 4. Michael Henzler / [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* Felvétel: Aybige Speaker a [Noun Project](https://thenounproject.com) oldalról
-* Műhold: Noura Mbarki a [Noun Project](https://thenounproject.com) oldalról
-* Okos szenzor: Andrei Yushchenko a [Noun Project](https://thenounproject.com) oldalról
-* Hangszóró: Gregor Cresnar a [Noun Project](https://thenounproject.com) oldalról
-* Kapcsoló: Chattapat a [Noun Project](https://thenounproject.com) oldalról
-* Hőmérséklet: Vectors Market a [Noun Project](https://thenounproject.com) oldalról
-* Paradicsom: parkjisun a [Noun Project](https://thenounproject.com) oldalról
-* Locsolókanna: Daria Moskvina a [Noun Project](https://thenounproject.com) oldalról
-* Időjárás: Adrien Coquet a [Noun Project](https://thenounproject.com) oldalról
+* hangfelvétel – Aybige Speaker alkotása, innen: [Noun Project](https://thenounproject.com)
+* Műhold – Noura Mbarki alkotása, innen: [Noun Project](https://thenounproject.com)
+* okosérzékelő – Andrei Yushchenko alkotása, innen: [Noun Project](https://thenounproject.com)
+* Hangszóró – Gregor Cresnar alkotása, innen: [Noun Project](https://thenounproject.com)
+* kapcsoló – Chattapat alkotása, innen: [Noun Project](https://thenounproject.com)*
+* Hőmérséklet – Vectors Market alkotása, innen: [Noun Project](https://thenounproject.com)
+* paradicsom – parkjisun alkotása, a Noun Project oldaláról, innen: [Noun Project](https://thenounproject.com)
+* Öntözőkanna – Daria Moskvina alkotása, innen: [Noun Project](https://thenounproject.com)
+* időjárás – Adrien Coquet alkotása, innen: [Noun Project](https://thenounproject.com)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

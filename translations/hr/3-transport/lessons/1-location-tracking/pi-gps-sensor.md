@@ -1,60 +1,60 @@
-# Čitanje GPS podataka - Raspberry Pi
+# Čitanje GPS podataka – Raspberry Pi
 
-U ovom dijelu lekcije, dodati ćete GPS senzor na svoj Raspberry Pi i očitati vrijednosti s njega.
+U ovom dijelu lekcije dodat ćete GPS senzor na Raspberry Pi i očitavati podatke s njega.
 
 ## Hardver
 
 Raspberry Pi treba GPS senzor.
 
-Senzor koji ćete koristiti je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ovaj senzor može se povezati s više GPS sustava za brzo i precizno određivanje lokacije. Senzor se sastoji od 2 dijela - osnovne elektronike senzora i vanjske antene povezane tankim kabelom za primanje radio valova sa satelita.
+Senzor koji ćete koristiti je [Grove GPS Air530 senzor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ovaj se senzor može povezati s više GPS sustava radi brzog i preciznog određivanja položaja. Sastoji se od 2 dijela – osnovne elektronike senzora i vanjske antene povezane tankom žicom koja prima radiovalove sa satelita.
 
-Ovo je UART senzor, što znači da šalje GPS podatke putem UART-a.
+Ovo je UART senzor, pa šalje GPS podatke putem UART-a.
 
 ## Povezivanje GPS senzora
 
 Grove GPS senzor može se povezati s Raspberry Pi-jem.
 
-### Zadatak - povezivanje GPS senzora
+### Zadatak – povezivanje GPS senzora
 
 Povežite GPS senzor.
 
 ![Grove GPS senzor](../../../../../translated_images/hr/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Umetnite jedan kraj Grove kabela u utičnicu na GPS senzoru. Kabel će ući samo na jedan način.
+1. Umetnite jedan kraj Grove kabela u utičnicu na GPS senzoru. Može se umetnuti samo na jedan način.
 
-1. Dok je Raspberry Pi isključen, povežite drugi kraj Grove kabela s UART utičnicom označenom **UART** na Grove Base hatu pričvršćenom na Pi. Ova utičnica nalazi se u srednjem redu, na strani najbližoj utoru za SD karticu, na suprotnoj strani od USB portova i ethernet utičnice.
+1. Dok je Raspberry Pi isključen, spojite drugi kraj Grove kabela na UART utičnicu označenu **UART** na Grove Base Hatu pričvršćenom na Pi. Ta se utičnica nalazi u srednjem redu, na strani najbližoj utoru za SD karticu, na suprotnom kraju od USB priključaka i Ethernet utičnice.
 
-    ![Grove GPS senzor povezan s UART utičnicom](../../../../../translated_images/hr/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![Grove GPS senzor spojen na UART utičnicu](../../../../../translated_images/hr/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Postavite GPS senzor tako da povezana antena ima vidljivost prema nebu - idealno pored otvorenog prozora ili vani. Lakše je dobiti jasniji signal bez prepreka između antene i neba.
+1. Postavite GPS senzor tako da njegova antena ima nesmetan pogled na nebo – najbolje pokraj otvorenog prozora ili na otvorenom. Lakše je dobiti jasniji signal ako ništa ne zaklanja antenu.
 
 ## Programiranje GPS senzora
 
-Raspberry Pi sada se može programirati za korištenje povezanog GPS senzora.
+Sada se Raspberry Pi može programirati za upotrebu spojenog GPS senzora.
 
-### Zadatak - programiranje GPS senzora
+### Zadatak – programiranje GPS senzora
 
 Programirajte uređaj.
 
-1. Uključite Pi i pričekajte da se pokrene.
+1. Uključite Pi i pričekajte da se pokrene
 
-1. GPS senzor ima 2 LED diode - plavu LED diodu koja treperi kada se podaci prenose i zelenu LED diodu koja treperi svake sekunde kada prima podatke sa satelita. Provjerite treperi li plava LED dioda kada uključite Pi. Nakon nekoliko minuta, zelena LED dioda će početi treperiti - ako ne, možda ćete morati premjestiti antenu.
+1. GPS senzor ima 2 LED diode – plavu koja treperi pri prijenosu podataka i zelenu koja treperi svake sekunde pri primanju podataka sa satelita. Provjerite treperi li plava LED dioda kad uključite Pi. Nakon nekoliko minuta zelena LED dioda počet će treperiti; ako ne počne, možda ćete morati premjestiti antenu.
 
-1. Pokrenite VS Code, bilo direktno na Pi-ju ili se povežite putem Remote SSH ekstenzije.
+1. Pokrenite VS Code izravno na Pi-ju ili se povežite putem proširenja Remote SSH.
 
-    > ⚠️ Možete se referirati na [upute za postavljanje i pokretanje VS Code-a u lekciji 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Ako je potrebno, pogledajte [upute za postavljanje i pokretanje VS Codea u 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Kod novijih verzija Raspberry Pi-ja koje podržavaju Bluetooth, postoji konflikt između serijskog porta koji koristi Bluetooth i onog koji koristi Grove UART port. Da biste to riješili, učinite sljedeće:
+1. Noviji modeli Raspberry Pi-ja koji podržavaju Bluetooth imaju sukob između serijskog priključka koji upotrebljava Bluetooth i onoga koji upotrebljava Grove UART priključak. Da biste to riješili, učinite sljedeće:
 
-    1. Iz terminala u VS Code-u, uredite datoteku `/boot/config.txt` koristeći `nano`, ugrađeni terminalski tekst editor, s naredbom:
+    1. U terminalu VS Codea uredite `/boot/config.txt` datoteku pomoću `nano`, ugrađenog uređivača teksta u terminalu, sljedećom naredbom:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Ovu datoteku ne možete uređivati putem VS Code-a jer je potrebno koristiti `sudo` dozvole, odnosno povišene dozvole. VS Code ne radi s tim dozvolama.
+        > Ovu datoteku ne možete uređivati u VS Codeu jer je morate urediti pomoću `sudo` povišenih ovlasti. VS Code se ne pokreće s tim ovlastima.
 
-    1. Koristite tipke sa strelicama za navigaciju do kraja datoteke, zatim kopirajte kod ispod i zalijepite ga na kraj datoteke:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Programirajte uređaj.
         enable_uart=1
         ```
 
-        Možete zalijepiti koristeći uobičajene prečace na tipkovnici za vaš uređaj (`Ctrl+v` na Windows, Linux ili Raspberry Pi OS, `Cmd+v` na macOS).
+        Možete zalijepiti tekst uobičajenim tipkovnim prečacima za svoj uređaj (`Ctrl+v` u sustavima Windows, Linux ili Raspberry Pi OS, `Cmd+v` u sustavu macOS).
 
-    1. Spremite ovu datoteku i izađite iz nano-a pritiskom na `Ctrl+x`. Pritisnite `y` kada vas pita želite li spremiti izmijenjeni buffer, zatim pritisnite `enter` za potvrdu da želite prebrisati `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Ako napravite grešku, možete izaći bez spremanja, zatim ponoviti ove korake.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Uredite datoteku `/boot/cmdline.txt` u nano-u s naredbom:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Ova datoteka ima niz parova ključ/vrijednost odvojenih razmacima. Uklonite sve parove ključ/vrijednost za ključ `console`. Oni će vjerojatno izgledati ovako:
+    1. Ova datoteka sadrži nekoliko parova ključ/vrijednost razdvojenih razmacima. Uklonite sve parove ključ/vrijednost za ključ `console`. Vjerojatno će izgledati otprilike ovako:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Možete navigirati do ovih unosa koristeći tipke sa strelicama, zatim ih obrisati koristeći uobičajene tipke `del` ili `backspace`.
+        Do ovih unosa možete doći pomoću tipki sa strelicama, a zatim ih izbrisati uobičajenim tipkama `del` ili `backspace` tipkama.
 
-        Na primjer, ako vaša originalna datoteka izgleda ovako:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        Nova verzija će izgledati ovako:
+        Nova verzija izgledat će ovako:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Slijedite gore navedene korake za spremanje ove datoteke i izlazak iz nano-a.
+    1. Slijedite gore navedene korake da biste spremili ovu datoteku i izašli iz nano uređivača
 
-    1. Ponovno pokrenite svoj Pi, zatim se ponovno povežite u VS Code nakon što se Pi ponovno pokrene.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. Iz terminala, kreirajte novu mapu u home direktoriju korisnika `pi` nazvanu `gps-sensor`. Kreirajte datoteku u ovoj mapi nazvanu `app.py`.
+1. U terminalu izradite novu mapu u `pi` korisničkom početnom direktoriju pod nazivom `gps-sensor`. Izradite datoteku u toj mapi pod nazivom `app.py`.
 
-1. Otvorite ovu mapu u VS Code-u.
+1. Otvorite ovu mapu u VS Codeu
 
-1. GPS modul šalje UART podatke preko serijskog porta. Instalirajte `pyserial` Pip paket za komunikaciju sa serijskim portom iz vašeg Python koda:
+1. GPS modul šalje UART podatke putem serijskog priključka. Instalirajte `pyserial` Pip paket za komunikaciju sa serijskim priključkom iz Python koda:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Dodajte sljedeći kod u svoju datoteku `app.py`:
+1. Dodajte sljedeći kod u svoju `app.py` datoteku:
 
     ```python
     import time
@@ -131,15 +131,15 @@ Programirajte uređaj.
         time.sleep(1)
     ```
 
-    Ovaj kod uvozi modul `serial` iz `pyserial` Pip paketa. Zatim se povezuje na serijski port `/dev/ttyAMA0` - ovo je adresa serijskog porta koji Grove Pi Base Hat koristi za svoj UART port. Zatim briše sve postojeće podatke s ove serijske veze.
+    Ovaj kod uvozi `serial` modul iz `pyserial` Pip paketa. Zatim se povezuje sa `/dev/ttyAMA0` serijskim priključkom – to je adresa serijskog priključka koji Grove Pi Base Hat upotrebljava za svoj UART priključak. Zatim briše sve postojeće podatke iz te serijske veze.
 
-    Zatim se definira funkcija `print_gps_data` koja ispisuje liniju proslijeđenu njoj na konzolu.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    Nakon toga, kod se beskonačno ponavlja, čitajući što više linija teksta može sa serijskog porta u svakom ciklusu. Poziva funkciju `print_gps_data` za svaku liniju.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Nakon što su svi podaci pročitani, petlja spava 1 sekundu, zatim pokušava ponovno.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Pokrenite ovaj kod. Vidjet ćete sirovi izlaz s GPS senzora, nešto poput sljedećeg:
+1. Pokrenite ovaj kod. Vidjet ćete sirovi izlaz GPS senzora, otprilike ovakav:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Programirajte uređaj.
     $BDGSV,1,1,00*68
     ```
 
-    > Ako dobijete jednu od sljedećih grešaka prilikom zaustavljanja i ponovnog pokretanja koda, dodajte `try - except` blok u svoju while petlju.
+    > Ako pri zaustavljanju i ponovnom pokretanju koda dobijete neku od sljedećih pogrešaka, dodajte `try - except` blok u svoju while petlju.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,11 +174,13 @@ Programirajte uređaj.
     time.sleep(1)
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi).
+> 💁 Ovaj kod možete pronaći u mapi [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) mapi.
 
-😀 Vaš program za GPS senzor je uspješno završen!
+😀 Vaš program za GPS senzor uspješno radi!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

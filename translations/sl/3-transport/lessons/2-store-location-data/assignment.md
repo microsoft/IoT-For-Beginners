@@ -1,24 +1,26 @@
-# Preiskovanje vezav funkcij
+# Raziščite vezave funkcij
 
 ## Navodila
 
-Vezave funkcij omogočajo, da vaša koda shranjuje blob podatke v blob shrambo tako, da jih vrne iz funkcije `main`. Azure Storage račun, zbirka in druge podrobnosti so konfigurirane v datoteki `function.json`.
+Vezave funkcij omogočajo, da vaša koda shrani blob-e v shrambo blobov tako, da jih vrne iz `main` funkcije. Račun Azure Storage, zbirka in druge podrobnosti so konfigurirani v datoteki `function.json` .
 
-Pri delu z Azure ali drugimi Microsoftovimi tehnologijami so najboljši vir informacij [Microsoftova dokumentacija na docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). V tej nalogi boste morali prebrati dokumentacijo o vezavah za Azure Functions, da ugotovite, kako nastaviti izhodno vezavo.
+Pri delu z Azure ali drugimi Microsoftovimi tehnologijami je najboljši vir informacij [Microsoftova dokumentacija na docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Pri tej nalogi boste morali prebrati dokumentacijo o vezavah za Azure Functions in ugotoviti, kako nastaviti izhodno vezavo.
 
-Nekatere strani, ki jih lahko pregledate za začetek, so:
+Za začetek si oglejte te strani:
 
-* [Koncepti sprožilcev in vezav za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Pregled vezav za Azure Blob shrambo za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Izhodna vezava za Azure Blob shrambo za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Koncepti sprožilcev in vezav v Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Pregled vezav za Azure Blob Storage v Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Izhodna vezava za Azure Blob Storage v Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Merila
+## Merila ocenjevanja
 
-| Merila | Odlično | Zadostno | Potrebne izboljšave |
-| ------- | -------- | -------- | ------------------- |
-| Konfiguracija izhodne vezave za blob shrambo | Uspešno konfigurirana izhodna vezava, vrnjen blob in uspešno shranjen v blob shrambo | Uspešno konfigurirana izhodna vezava ali vrnjen blob, vendar ni bil uspešno shranjen v blob shrambo | Ni uspelo konfigurirati izhodne vezave |
+| Merila | Odlično | Zadostno | Potrebno izboljšati |
+| -------- | --------- | -------- | ----------------- |
+| Konfiguriranje izhodne vezave za shrambo blobov | Izhodno vezavo je bilo mogoče konfigurirati, vrniti blob in ga uspešno shraniti v shrambo blobov | Izhodno vezavo je bilo mogoče konfigurirati ali vrniti blob, vendar ga ni bilo mogoče uspešno shraniti v shrambo blobov |  Izhodne vezave ni bilo mogoče konfigurirati |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

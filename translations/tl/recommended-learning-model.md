@@ -1,46 +1,48 @@
-# Inirerekomendang Modelo ng Pagkatuto
+# Inirerekomendang modelo ng pagkatuto
 
-Para sa mas epektibong resulta ng pagkatuto, **inirerekomenda namin ang isang “Flipped Model" na diskarte** tulad ng mga science lab: ang mga mag-aaral ay gumagawa ng mga proyekto sa oras ng klase, na may mga pagkakataon para sa talakayan, tanong at sagot, at tulong sa proyekto, habang ang mga bahagi ng lektura ay ginagawa bilang mga pre-read sa kanilang sariling oras.
+Para sa pinakamabisang resulta ng pagkatuto, **inirerekomenda namin ang pamamaraang “Baligtad na Modelo”** tulad ng mga laboratoryo sa agham: gumagawa ang mga mag-aaral ng mga proyekto habang nasa klase, at nagkakaroon ng pagkakataong magtalakayan, magtanong at sumagot, at humingi ng tulong sa proyekto; pinag-aaralan naman nila ang mga bahagi ng lektura bago ang klase sa sarili nilang oras.
 
-## Bakit Flipped Learning?
+## Bakit Baligtad na Pagkatuto?
 
-1. Ang ganitong paraan ng pagtuturo ay gumagamit ng iba't ibang pamamaraan ng pagkatuto – biswal, pandinig, praktikal, paglutas ng problema, at iba pa.[[1]](../..)  
-2. Napatunayan na ang flipped classrooms ay nagpapataas ng pokus, pakikilahok, motibasyon, kakayahang mag-sarili, pagkatuto ng kaalaman, at komunikasyon (parehong guro-sa-mag-aaral at mag-aaral-sa-mag-aaral).[[2,3]](../..)  
-3. Bilang mga guro, maaari kayong maglaan ng mas maraming oras sa mga mag-aaral na nahihirapan habang binibigyan ng kalayaan ang mga mas advanced na mag-aaral na magpatuloy sa kanilang sariling bilis.[[4]](../..)  
+1. Gumagamit ang paraang ito ng pagtuturo ng iba’t ibang paraan ng pagkatuto – biswal, pandinig, praktikal, paglutas ng problema, at iba pa.[[1]](#references)
+2. Napatunayang napapataas ng mga baligtad na silid-aralan ang pokus, pakikilahok, motibasyon, kakayahang matuto nang mag-isa, pagpapanatili ng kaalaman, at komunikasyon (sa pagitan ng guro at mag-aaral, gayundin ng mga mag-aaral sa isa’t isa).[[2,3]](#references)
+3. Bilang mga tagapagturo, maaari kayong maglaan ng mas maraming oras sa mga mag-aaral na nahihirapan, habang binibigyan naman ng kalayaan ang mas mahuhusay na mag-aaral na magpatuloy nang mas mabilis.[[4]](#references)
 
-Inirerekomenda rin namin na ang mga guro ay gumanap bilang **“Co-Facilitator"** na natututo kasabay ng mga mag-aaral at sumusuporta sa kanila habang nilulutas nila ang mga tanong at pagsasaliksik na hinihimok ng kanilang sariling interes at pananaw.
+Inirerekomenda rin namin na gumanap ang mga tagapagturo bilang **“Kasamang Tagapagpadaloy"** na natututo kasama ng mga mag-aaral at sumusuporta sa kanila habang sinasagot nila ang mga tanong at nagsasagawa ng mga pagsasaliksik batay sa sarili nilang mga interes at kabatiran.
 
-Walang “tamang paraan" para gawin ang mga bagay dito. Minsan, hindi mo malalaman ang lahat ng sagot. Maaaring hindi matapos ng ilang mag-aaral ang lahat ng proyekto. Ang layunin mo ay tulungan ang iyong mga mag-aaral na natural na matutunan ang mga paraan ng paglutas ng problema na maaaring mas masaya, kolaboratibo, o self-directed kaysa sa inaasahan nila.
+Walang iisang “tamang paraan” para gumawa ng isang bagay dito. May mga pagkakataong hindi ninyo masasagot ang lahat ng tanong. Maaaring hindi matapos ng ilang mag-aaral ang lahat ng proyekto. Layunin ninyong tulungan ang mga mag-aaral na kusang makahanap ng mga paraan ng paglutas ng problema na maaaring mas mapaglaro, mas kolaboratibo, o higit na pinamamahalaan nila kaysa sa inaasahan nila noong una.
 
-## Mga Kapaki-pakinabang na Tip sa Pagpapadali:
+## Mga Kapaki-pakinabang na Tip sa Pagpapadaloy:
 
-* Magmuni-muni sa iyong mga napapansin, magtanong, at magbigay ng obserbasyon.  
-* Gumamit ng mga parirala tulad ng “Napansin ko…" at “Nagtataka ako kung…"  
-* Ikonekta ang mga mag-aaral na nahihirapan sa mga nakahanap na ng solusyon.  
-* Ituro ang mga bahagi o magbigay ng mungkahi tungkol sa iba't ibang bagay na maaaring subukan kung ang isang mag-aaral ay nahihirapan. Sabihin sa mag-aaral na baguhin ang isang bagay sa bawat pagkakataon at obserbahan ang mangyayari.  
-* Kilalanin ang kanilang pagkadismaya at pahalagahan ang kanilang pagsisikap.  
-* Iwasang ikaw mismo ang gumawa o mag-code para sa mga mag-aaral, maliban kung kailangan nila ng pisikal na tulong.  
+* Pag-isipan ang mga napapansin ninyo, magtanong, at maglahad ng mga obserbasyon.
+* Gumamit ng mga pariralang tulad ng “Napapansin ko…” at “Naiisip ko kung…”
+* Pag-ugnayin ang mga nahihirapang mag-aaral at ang mga nakahanap na ng mga solusyon.
+* Ituro ang mga bahagi o piyesa, o magmungkahi ng iba’t ibang bagay na maaaring subukan kung nahihirapan ang isang mag-aaral. Hilingin sa mag-aaral na baguhin ang isang bagay sa bawat pagkakataon at obserbahan kung ano ang mangyayari.
+* Kilalanin ang pagkadismaya at pahalagahan ang pagsisikap.
+* Iwasang ikaw ang gumawa o mag-code para sa mga mag-aaral, maliban kung kailangan nila ng pisikal na tulong.
 
-## Halimbawa ng Wika sa Pagpapadali:
+## Mga Halimbawa ng Pananalita sa Pagpapadaloy:
 
-* “Magtanong muna sa dalawa pang tao bago ka magtanong sa akin."  
-* “Subukan mo pa ng dalawang minuto…"  
-* “Subukan nating magpahinga muna dito. Siguro maaari kang tumulong sa ibang mag-aaral sa kanilang electrical connections dahil nalaman mo na ito?"  
-* “Nagtataka ako kung may ibang mag-aaral na nagkaroon ng parehong problema. Tingnan natin!"  
-* "Talagang pinagsikapan mo ito at nalaman mo ang sagot! Maaari ko bang ipadala ang iba sa iyo para humingi ng tulong tungkol dito?"  
-* “Nakakatuwa, hindi rin ito malinaw sa akin. Siguro maaari tayong magtanong sa ibang mag-aaral, o kung malaman mo ang sagot, maaari mo bang ibahagi ito sa klase?"  
+* “Magtanong muna sa dalawa pang iba bago kayo magtanong sa akin.”
+* “Subukan pa nang dalawang minuto…”
+* “Magpahinga muna tayo rito. Baka puwede mong tulungan ang ibang mag-aaral sa pagkonekta ng mga kable dahil alam mo na kung paano iyon gawin?”
+* “Naiisip ko kung may iba pang mag-aaral na nakaranas ng ganitong problema. Tingnan natin!"
+* “Talagang pinag-ukulan mo ito ng oras at nalutas mo ito! Maaari ko bang papuntahin sa iyo ang iba para humingi ng tulong dito?”
+* “Kakaiba iyon, hindi rin ito maintindihan. Baka puwede tayong magtanong sa ibang mag-aaral, o kung malutas mo ito, maibabahagi mo ba sa klase?”
 
 ## Mga Sanggunian
 
-[1] [An empirical study on the effectiveness of College English Reading classroom teaching in the flipped classroom paradigm (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Na-access noong 4/21/21.  
+[1] [Isang empirikal na pag-aaral tungkol sa pagiging epektibo ng pagtuturo ng Pagbasa sa Ingles sa kolehiyo gamit ang paradigma ng baligtad na silid-aralan (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Binisita noong 4/21/21.
 
-[2] [Flipped Classroom adapted to the ARCS Model of Motivation and applied to a Physics Course (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Na-access noong 4/21/21.  
+[2] [Baligtad na Silid-aralan na iniangkop sa Modelo ng Motibasyon ng ARCS at inilapat sa isang Kurso sa Pisika (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Binisita noong 4/21/21.
 
-[3] [How Does Flipping Classroom Foster the STEM Education: A Case Study of the FPD Model | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Na-access noong 4/21/21.  
+[3] [Paano Pinauunlad ng Baligtad na Silid-aralan ang Edukasyong STEM: Isang Pag-aaral ng Kaso ng Modelong FPD | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Binisita noong 4/21/21
 
-[4] [An Introduction to Flipped Learning | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Na-access noong 4/21/21.  
+[4] [Isang Panimula sa Baligtad na Pagkatuto | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Binisita noong 4/21/21.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

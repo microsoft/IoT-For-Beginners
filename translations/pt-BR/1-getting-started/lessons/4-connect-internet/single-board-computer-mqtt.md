@@ -4,9 +4,9 @@ O dispositivo IoT precisa ser programado para se comunicar com *test.mosquitto.o
 
 Nesta parte da lição, você conectará seu Raspberry Pi ou dispositivo IoT virtual a um broker MQTT.
 
-## Instalar o pacote cliente MQTT
+## Instale o pacote do cliente MQTT
 
-Para se comunicar com o broker MQTT, você precisa instalar um pacote pip de biblioteca MQTT no seu Pi ou no seu ambiente virtual, caso esteja usando um dispositivo virtual.
+Para se comunicar com o broker MQTT, você precisa instalar um pacote pip de biblioteca MQTT no seu Pi ou no ambiente virtual, caso esteja usando um dispositivo virtual.
 
 ### Tarefa
 
@@ -14,7 +14,7 @@ Instale o pacote pip
 
 1. Abra o projeto da luz noturna no VS Code.
 
-1. Se estiver usando um dispositivo IoT virtual, verifique se o terminal está executando o ambiente virtual. Se estiver usando um Raspberry Pi, você não usará um ambiente virtual.
+1. Se estiver usando um dispositivo IoT virtual, certifique-se de que o terminal esteja executando o ambiente virtual. Se estiver usando um Raspberry Pi, você não usará um ambiente virtual.
 
 1. Execute o seguinte comando para instalar o pacote pip MQTT:
 
@@ -30,7 +30,7 @@ O dispositivo está pronto para ser programado.
 
 Escreva o código do dispositivo.
 
-1. Adicione a seguinte importação no início do `app.py` arquivo:
+1. Adicione a seguinte importação ao início do `app.py` arquivo:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -46,13 +46,13 @@ Escreva o código do dispositivo.
     client_name = id + 'nightlight_client'
     ```
 
-    Substitua `<ID>` por um ID exclusivo que será usado como nome deste cliente do dispositivo e, posteriormente, para os tópicos nos quais este dispositivo publica e dos quais recebe inscrições. O broker *test.mosquitto.org* é público e usado por muitas pessoas, incluindo outros alunos que estão fazendo esta tarefa. Ter um nome de cliente MQTT e nomes de tópicos exclusivos garante que seu código não entre em conflito com o de outras pessoas. Você também precisará deste ID ao criar o código do servidor posteriormente nesta tarefa.
+    Substitua `<ID>` por um ID exclusivo que será usado como nome deste cliente do dispositivo e, posteriormente, para os tópicos que este dispositivo publica e assina. O *test.mosquitto.org* broker é público e usado por muitas pessoas, incluindo outros alunos que estão fazendo esta atividade. Usar um nome de cliente MQTT e nomes de tópicos exclusivos garante que seu código não entre em conflito com o de outras pessoas. Você também precisará desse ID ao criar o código do servidor mais adiante nesta atividade.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Adicione o seguinte código abaixo deste novo código para criar um objeto cliente MQTT e se conectar ao broker MQTT:
+1. Adicione o seguinte código abaixo desse novo código para criar um objeto cliente MQTT e conectar-se ao broker MQTT:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Escreva o código do dispositivo.
     print("MQTT connected!")
     ```
 
-    Este código cria o objeto cliente usando a API de callback da versão 2 do Paho, com `client_id` definido como seu nome de cliente exclusivo. Ele se conecta ao broker MQTT público e inicia um loop de processamento em execução em uma thread em segundo plano, que fica ouvindo mensagens em todos os tópicos inscritos. O Paho 2 requer Python 3.7 ou mais recente; use uma versão do Python com suporte vigente.
+    Este código cria o objeto cliente usando a API de callback versão 2 do Paho, com `client_id` definido como seu nome de cliente exclusivo. Ele se conecta ao broker MQTT público e inicia um loop de processamento que é executado em uma thread em segundo plano, escutando mensagens em quaisquer tópicos assinados. O Paho 2 requer Python 3.7 ou mais recente; use uma versão do Python que ainda tenha suporte.
 
-1. Execute o código da mesma forma que você executou o código da parte anterior da tarefa. Se estiver usando um dispositivo IoT virtual, verifique se o aplicativo CounterFit está em execução e se o sensor de luz e o LED foram criados nos pinos corretos.
+1. Execute o código da mesma forma que executou o código da parte anterior da atividade. Se estiver usando um dispositivo IoT virtual, certifique-se de que o aplicativo CounterFit esteja em execução e que o sensor de luz e o LED tenham sido criados nos pinos corretos.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -74,7 +74,7 @@ Escreva o código do dispositivo.
     Light level: 0
     ```
 
-> 💁 Você encontra este código na pasta [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ou na pasta [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
+> 💁 Você pode encontrar este código na pasta [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) ou na pasta [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
 😀 Você conectou seu dispositivo a um broker MQTT com sucesso.
 

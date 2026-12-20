@@ -1,16 +1,16 @@
-# Beszéd szöveggé alakítása - Wio Terminal
+# Beszéd szöveggé alakítása – Wio Terminal
 
-Ebben a lecke részben kódot fogsz írni, amely a rögzített hangban lévő beszédet szöveggé alakítja a beszédfelismerő szolgáltatás segítségével.
+A lecke ezen részében olyan kódot fogsz írni, amely a rögzített hangban elhangzó beszédet szöveggé alakítja a beszédszolgáltatás segítségével.
 
-## Küldd el a hangot a beszédfelismerő szolgáltatásnak
+## Hang küldése a beszédszolgáltatásnak
 
-A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgáltatásnak. A szolgáltatás használatához először hozzáférési tokent kell kérned, majd ezt a tokent használva érheted el a REST API-t. Ezek a hozzáférési tokenek 10 perc után lejárnak, ezért a kódodnak rendszeresen új tokent kell kérnie, hogy mindig naprakész legyen.
+A hang a REST API használatával küldhető el a beszédszolgáltatásnak. A beszédszolgáltatás használatához először hozzáférési tokent kell kérned, majd ezzel a tokennel érheted el a REST API-t. Ezek a hozzáférési tokenek 10 perc után lejárnak, ezért a kódodnak rendszeresen le kell kérnie őket, hogy mindig naprakészek legyenek.
 
-### Feladat - hozzáférési token kérése
+### Feladat – hozzáférési token lekérése
 
 1. Nyisd meg a `smart-timer` projektet, ha még nincs megnyitva.
 
-1. Add hozzá a következő könyvtárfüggőségeket a `platformio.ini` fájlhoz a WiFi eléréséhez és a JSON kezeléséhez:
+1. Add hozzá a következő könyvtárfüggőségeket a `platformio.ini` fájlhoz a Wi-Fi eléréséhez és a JSON kezeléséhez:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -33,15 +33,15 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Cseréld ki a `<SSID>` és `<PASSWORD>` helyére a WiFi-hez tartozó megfelelő értékeket.
+    Cseréld le a `<SSID>` és a `<PASSWORD>` értékét a Wi-Fi-hálózatodnak megfelelő értékekre.
 
-    Cseréld ki az `<API_KEY>` helyére a beszédfelismerő szolgáltatás erőforrásának API kulcsát. Az `<LOCATION>` helyére pedig azt a helyet, amelyet a beszédfelismerő szolgáltatás erőforrás létrehozásakor használtál.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Az `<LANGUAGE>` helyére add meg annak a nyelvnek a helyi beállítását, amelyen beszélni fogsz, például `en-GB` angolhoz vagy `zn-HK` kantonihoz. A támogatott nyelvek és helyi beállítások listáját megtalálod a [Microsoft dokumentációjában a nyelv- és hangtámogatásról](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    A `TOKEN_URL` konstans a token kiadó URL-je hely nélkül. Ezt később kombináljuk a helyszínnel, hogy megkapjuk a teljes URL-t.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Ahogy a Custom Vision-hoz való csatlakozásnál, itt is HTTPS kapcsolatot kell használnod a token kiadó szolgáltatáshoz való csatlakozáshoz. Add hozzá a következő kódot a `config.h` végéhez:
+1. A Custom Vision szolgáltatáshoz való csatlakozáshoz hasonlóan itt is HTTPS-kapcsolatot kell használnod a tokent kibocsátó szolgáltatáshoz való csatlakozáshoz. A(z) végére `config.h`illeszd be a következő kódot:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Ez ugyanaz a tanúsítvány, amelyet a Custom Vision-hoz való csatlakozáskor használtál.
+    Ez ugyanaz a tanúsítvány, amelyet a Custom Vision szolgáltatáshoz való csatlakozáskor használtál.
 
-1. Add hozzá a WiFi fejlécfájl és a config fejlécfájl beillesztését a `main.cpp` fájl tetejéhez:
+1. Add hozzá a Wi-Fi fejlécfájlra és a konfigurációs fejlécfájlra vonatkozó include direktívákat a(z) `main.cpp` fájl elejéhez:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     #include "config.h"
     ```
 
-1. Adj hozzá kódot a WiFi-hez való csatlakozáshoz a `main.cpp` fájlban a `setup` függvény fölé:
+1. Add hozzá a Wi-Fi-kapcsolatot létrehozó kódot a(z) `main.cpp` részbe, `setup` függvény fölé:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Hívd meg ezt a függvényt a `setup` függvényben, miután a soros kapcsolat létrejött:
+1. Hívd meg ezt a függvényt a(z) `setup` függvényből, miután létrejött a soros kapcsolat:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Hozz létre egy új fejlécfájlt a `src` mappában `speech_to_text.h` néven. Ebben a fejlécfájlban add hozzá a következő kódot:
+1. Hozz létre egy új fejlécfájlt a(z) `src` mappában, ennek neve legyen `speech_to_text.h`. Add hozzá a következő kódot ehhez a fejlécfájlhoz:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     SpeechToText speechToText;
     ```
 
-    Ez tartalmazza a szükséges fejlécfájlokat egy HTTP kapcsolat létrehozásához, a konfigurációt és a `mic.h` fejlécfájlt, valamint definiál egy `SpeechToText` nevű osztályt, mielőtt deklarálná az osztály egy példányát, amelyet később használhatsz.
+    Ez tartalmaz néhány szükséges fejlécfájlt a HTTP-kapcsolathoz és a konfigurációhoz, valamint a(z) `mic.h` fejlécfájlt, továbbá definiál egy `SpeechToText`nevű osztályt, majd deklarál egy példányt ebből az osztályból, amely később használható.
 
-1. Add hozzá a következő két mezőt az osztály `private` szekciójához:
+1. Add hozzá a következő 2 mezőt az osztály `private` részéhez:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    Az `_token_client` egy WiFi kliens, amely HTTPS-t használ, és a hozzáférési token megszerzésére szolgál. Ez a token azután az `_access_token` mezőben lesz tárolva.
+    A(z) `_token_client` egy HTTPS-t használó Wi-Fi-kliens, amely a hozzáférési token lekérésére szolgál. Ezt a tokent ezután a(z) `_access_token`.
 
-1. Add hozzá a következő metódust az osztály `private` szekciójához:
+1. részéhez add hozzá a következő metódust: `private` részéhez:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-    Ez a kód összeállítja a token kiadó API URL-jét a beszéderőforrás helyének felhasználásával. Ezután létrehoz egy `HTTPClient`-et a webkéréshez, amelyet úgy állít be, hogy a WiFi klienssel használja a token végpont tanúsítványát. Az API kulcsot fejlécben állítja be a híváshoz. Ezután POST kérést küld a tanúsítvány megszerzéséhez, és hiba esetén újrapróbálkozik. Végül visszaadja a hozzáférési tokent.
+    Ez a kód a beszédszolgáltatás erőforrásának helyét használva állítja össze a tokenkibocsátó API URL-címét. Ezután létrehoz egy `HTTPClient` objektumot a webes kérés végrehajtásához, és úgy állítja be, hogy a tokenvégpontok tanúsítványával konfigurált Wi-Fi-klienst használja. A hívás fejlécében beállítja az API-kulcsot. Ezután POST-kérést küld a tanúsítvány lekéréséhez, és hiba esetén újrapróbálkozik. Végül visszaadja a hozzáférési tokent.
 
-1. Add hozzá a következő metódust az osztály `public` szekciójához a hozzáférési token megszerzéséhez. Erre a későbbi leckékben lesz szükség a szöveg beszéddé alakításához.
+1. A(z) `public` részéhez adj hozzá egy metódust a hozzáférési token lekéréséhez. Erre a későbbi leckékben lesz szükség a szöveg beszéddé alakításához.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Add hozzá az `init` metódust az osztály `public` szekciójához, amely beállítja a token klienst:
+1. A(z) `public` részéhez adj hozzá egy `init` metódust, amely beállítja a tokenklienst:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-    Ez beállítja a tanúsítványt a WiFi kliensen, majd megszerzi a hozzáférési tokent.
+    Ez beállítja a tanúsítványt a Wi-Fi-kliensen, majd lekéri a hozzáférési tokent.
 
-1. A `main.cpp` fájlban add hozzá ezt az új fejlécfájlt a beillesztési direktívákhoz:
+1. A(z) `main.cpp`fájlban add hozzá ezt az új fejlécfájlt az include direktívákhoz:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Inicializáld a `SpeechToText` osztályt a `setup` függvény végén, a `mic.init` hívás után, de mielőtt a `Ready` kiírásra kerülne a soros monitorra:
+1. Inicializáld a(z) `SpeechToText` osztályt a(z) `setup` függvény végén, a(z) `mic.init` hívás után, de még azelőtt, hogy a(z) `Ready` kiíródna a soros monitorra:
 
     ```cpp
     speechToText.init();
     ```
 
-### Feladat - hang olvasása a flash memóriából
+### Feladat – hang beolvasása a flash memóriából
 
-1. A lecke korábbi részében a hangot a flash memóriába rögzítetted. Ezt a hangot el kell küldeni a Beszédfelismerő REST API-nak, ezért ki kell olvasni a flash memóriából. Nem lehet egy memóriapufferbe betölteni, mert túl nagy lenne. Az `HTTPClient` osztály, amely REST hívásokat végez, képes adatokat streamelni egy Arduino Stream segítségével - egy olyan osztály, amely kis darabokban tud adatokat betölteni, és ezeket a darabokat egyenként küldi el a kérés részeként. Minden alkalommal, amikor meghívod a `read` metódust egy streamen, az visszaadja a következő adatblokkot. Egy Arduino stream hozható létre, amely képes olvasni a flash memóriából. Hozz létre egy új fájlt `flash_stream.h` néven a `src` mappában, és add hozzá a következő kódot:
+1. A lecke egy korábbi részében a hangot a flash memóriába rögzítetted. Ezt a hangot el kell küldeni a Speech Services REST API-nak, ezért be kell olvasni a flash memóriából. Nem lehet egy memóriabeli pufferbe betölteni, mert túl nagy lenne. A REST-hívásokat végrehajtó `HTTPClient` osztály képes adatokat továbbítani egy Arduino Stream használatával – ez egy olyan osztály, amely kis darabokban tölti be az adatokat, és a kérés részeként egyenként küldi el őket. Minden alkalommal, amikor meghívod a(z) `read` metódust egy streamen, az visszaadja a következő adatblokkot. Létrehozható olyan Arduino stream, amely be tudja olvasni az adatokat a flash memóriából. Hozz létre egy új, `flash_stream.h` nevű fájlt a(z) `src` mappában, és add hozzá a következő kódot:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     };
     ```
 
-    Ez deklarálja a `FlashStream` osztályt, amely az Arduino `Stream` osztályából származik. Ez egy absztrakt osztály - a származtatott osztályoknak néhány metódust implementálniuk kell, mielőtt az osztály példányosítható lenne, és ezek a metódusok ebben az osztályban vannak definiálva.
+    Ez deklarálja a(z) `FlashStream` osztályt, amely az Arduino `Stream` osztályból származik. Ez egy absztrakt osztály – a leszármazott osztályoknak néhány metódust meg kell valósítaniuk ahhoz, hogy példányosíthatók legyenek, ezeket a metódusokat pedig ez az osztály definiálja.
 
-    ✅ További információ az Arduino Streamekről az [Arduino Stream dokumentációjában](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Add hozzá a következő mezőket az osztály `private` szekciójához:
+1. Add hozzá a következő mezőket a(z) `private` részhez:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Ez definiál egy ideiglenes puffert az adatok tárolására, amelyeket a flash memóriából olvasott ki, valamint mezőket a jelenlegi pozíció tárolására az olvasás során, a flash memória aktuális címére, és a flash memória eszközére.
+    Ez meghatároz egy ideiglenes puffert a flash memóriából beolvasott adatok tárolására, valamint mezőket a pufferből való beolvasás aktuális pozíciójának, a flash memóriából beolvasandó aktuális címnek és a flash memóriaeszköznek a tárolására.
 
-1. Az osztály `private` szekciójában add hozzá a következő metódust:
+1. A(z) `private` részhez add hozzá a következő metódust:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-    Ez a kód a flash memória aktuális címéről olvas, és az adatokat egy pufferbe tárolja. Ezután növeli a címet, így a következő hívás a memória következő blokkját olvassa. A puffer mérete az alapján van meghatározva, hogy mekkora a legnagyobb darab, amelyet az `HTTPClient` egyszerre küldhet a REST API-nak.
+    Ez a kód a flash memóriából, az aktuális címen olvas be adatokat, és egy pufferben tárolja őket. Ezután növeli a címet, így a következő hívás a memória következő blokkját olvassa be. A puffer mérete a(z) `HTTPClient` által egy alkalommal a REST API-nak küldhető legnagyobb adatblokk méretén alapul.
 
-    > 💁 A flash memória törlését a szemcseméret alapján kell elvégezni, az olvasás viszont nem.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Az osztály `public` szekciójában adj hozzá egy konstruktort:
+1. Az osztály `public` részéhez adj hozzá egy konstruktort:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-    Ez a konstruktor beállítja az összes mezőt, hogy a flash memória blokk elejéről kezdjen olvasni, és betölti az első adatblokkot a pufferbe.
+    Ez a konstruktor úgy állítja be az összes mezőt, hogy a flash memóriablokk elejétől induljon az olvasás, majd betölti az első adatblokkot a pufferbe.
 
-1. Implementáld a `write` metódust. Ez a stream csak adatokat olvas, így ez nem csinál semmit, és 0-t ad vissza:
+1. Valósítsd meg a(z) `write` metódust. Ez a stream csak adatot olvas, ezért ez a metódus nem végez semmit, és 0-t ad vissza:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Implementáld a `peek` metódust. Ez visszaadja az aktuális pozíción lévő adatot anélkül, hogy a stream előrehaladna. A `peek` többszöri meghívása mindig ugyanazt az adatot adja vissza, amíg nem olvasol adatot a streamből.
+1. Valósítsd meg a(z) `peek` metódust. Ez visszaadja az adatot az aktuális pozíción, anélkül hogy előreléptetné a streamet. A(z) `peek` többszöri meghívása mindig ugyanazt az adatot adja vissza, amíg nem olvasol adatot a streamből.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Implementáld az `available` függvényt. Ez visszaadja, hogy hány bájt olvasható a streamből, vagy -1-et, ha a stream véget ért. Ebben az osztályban a maximálisan elérhető adat nem lehet nagyobb, mint az `HTTPClient` darabmérete. Ha több adat érhető el, mint a darabméret, akkor a darabméretet adja vissza. Ha kevesebb, akkor az elérhető adatot adja vissza. Ha az összes adatot streamelték, -1-et ad vissza.
+1. Valósítsd meg a(z) `available` függvényt. Ez visszaadja, hány bájt olvasható a streamből, vagy -1-et, ha a stream véget ért. Ennél az osztálynál a rendelkezésre álló adatok mennyisége legfeljebb a HTTPClient darabmérete lehet. Amikor ezt a streamet a HTTP-kliens használja, meghívja ezt a függvényt, hogy megtudja, mennyi adat áll rendelkezésre, majd ennyi adatot kér a REST API-nak való elküldéshez. Nem szeretnénk, hogy bármelyik adatblokk nagyobb legyen a HTTP-kliens darabméreténél, ezért ha ennél több adat áll rendelkezésre, a darabméretet adja vissza. Ha kevesebb, akkor a rendelkezésre álló mennyiséget. Miután az összes adat továbbítódott, -1-et ad vissza.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Implementáld a `read` metódust, hogy visszaadja a következő bájtot a pufferből, növelve a pozíciót. Ha a pozíció meghaladja a puffer méretét, betölti a következő blokkot a flash memóriából a pufferbe, és visszaállítja a pozíciót.
+1. Valósítsd meg a(z) `read` metódust, amely visszaadja a puffer következő bájtját, és növeli a pozíciót. Ha a pozíció túllépi a puffer méretét, feltölti a puffert a flash memória következő blokkjával, és alaphelyzetbe állítja a pozíciót.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. A `speech_to_text.h` fejlécfájlban adj hozzá egy beillesztési direktívát ehhez az új fejlécfájlhoz:
+1. A(z) `speech_to_text.h` fejlécfájlban adj hozzá egy include direktívát ehhez az új fejlécfájlhoz:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Feladat - a beszéd szöveggé alakítása
+### Feladat – beszéd szöveggé alakítása
 
-1. A beszéd szöveggé alakítható, ha a hangot elküldöd a Beszédfelismerő REST API-nak. Ez a REST API más tanúsítványt használ, mint a token kiadó, ezért add hozzá a következő kódot a `config.h` fejlécfájlhoz, hogy definiáld ezt a tanúsítványt:
+1. A beszéd úgy alakítható szöveggé, hogy hangot küldesz a Speech Service-nek egy REST API-n keresztül. Ennek a REST API-nak más a tanúsítványa, mint a tokenkibocsátó szolgáltatásé, ezért add hozzá a következő kódot a(z) `config.h` fejlécfájlhoz ennek a tanúsítványnak a definiálásához:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Adj hozzá egy konstansot ehhez a fájlhoz a beszéd URL-jéhez hely nélkül. Ezt később kombináljuk a helyszínnel és a nyelvvel, hogy megkapjuk a teljes URL-t.
+1. Adj hozzá egy konstans értéket ehhez a fájlhoz, amely a beszéd URL-címét tartalmazza a hely megadása nélkül. Ezt később a hellyel és a nyelvvel kombinálva állítható össze a teljes URL-cím.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. A `speech_to_text.h` fejlécfájlban, a `SpeechToText` osztály `private` szekciójában definiálj egy mezőt egy WiFi klienshez, amely a beszéd tanúsítványt használja:
+1. A(z) `speech_to_text.h` fejlécfájlban, a(z) `private` részében, a(z) `SpeechToText` osztályban definiálj egy mezőt a beszédtanúsítványt használó Wi-Fi-kliens számára:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Az `init` metódusban állítsd be a tanúsítványt ezen a WiFi kliensen:
+1. A(z) `init` metódusban állítsd be a tanúsítványt ezen a Wi-Fi-kliensen:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Add hozzá a következő kódot a `SpeechToText` osztály `public` szekciójához, hogy definiálj egy metódust a beszéd szöveggé alakításához:
+1. Add hozzá a következő kódot a(z) `public` részéhez, a(z) `SpeechToText` osztályban egy, a beszéd szöveggé alakítására szolgáló metódus definiálásához:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     }
     ```
 
-1. Add hozzá a következő kódot ehhez a metódushoz, hogy létrehozz egy HTTP klienst a beszéd tanúsítvánnyal konfigurált WiFi klienssel, és a beszéd URL-jével, amely a helyszínnel és a nyelvvel van beállítva:
+1. Add hozzá a következő kódot ehhez a metódushoz egy olyan HTTP-kliens létrehozásához, amely a beszédtanúsítvánnyal konfigurált Wi-Fi-klienst használja, valamint a hellyel és a nyelvvel kiegészített beszéd-URL-címet:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     httpClient.begin(_speech_client, url);
     ```
 
-1. Néhány fejlécet be kell állítani a kapcsolaton:
+1. A kapcsolathoz néhány fejlécet is be kell állítani:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Ez beállítja a fejlécet az engedélyezéshez a hozzáférési tokennel, az audio formátumhoz a mintavételi frekvenciával, és azt, hogy az ügyfél JSON formátumban várja az eredményt.
+    Ez beállítja a hitelesítéshez szükséges fejléceket a hozzáférési token használatával, a hangformátumot a mintavételi frekvencia alapján, továbbá azt is, hogy a kliens JSON-ként várja az eredményt.
 
-1. Ezután add hozzá a következő kódot a REST API hívás végrehajtásához:
+1. Ezután add hozzá a következő kódot a REST API-hívás végrehajtásához:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     Serial.println("Speech sent!");
     ```
 
-    Ez létrehoz egy `FlashStream`-et, és ezt használja az adatok streamelésére a REST API-nak.
+    Ez létrehoz egy `FlashStream` objektumot, és ezzel továbbítja az adatokat a REST API-nak.
 
-1. Ezután add hozzá a következő kódot:
+1. Ez alá add hozzá a következő kódot:
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
 
     Ez a kód ellenőrzi a válaszkódot.
 
-    Ha 200, ami a siker kódja, akkor az eredményt lekéri, JSON-ból dekódolja, és a `DisplayText` tulajdonságot beállítja a `text` változóba. Ez az a tulajdonság, amelyben a beszéd szöveges változata visszatér.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Ha a válaszkód 401, akkor a hozzáférési token lejárt (ezek a tokenek csak 10 percig érvényesek). Új hozzáférési tokent kér, és újra végrehajtja a hívást.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Egyébként hibát küld a soros monitorra, és a `text` üres marad.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Add hozzá a következő kódot ennek a metódusnak a végéhez, hogy bezárd a HTTP klienst, és visszaadd a szöveget:
+1. Add hozzá a következő kódot a metódus végéhez a HTTP-kliens bezárásához és a szöveg visszaadásához:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     return text;
     ```
 
-1. A `main.cpp` fájlban hívd meg ezt az új `convertSpeechToText` metódust a `processAudio` függvényben, majd írd ki a beszédet a soros monitorra:
+1. A(z) `main.cpp` hívásban hívd meg ezt az új `convertSpeechToText` metódust a(z) `processAudio` függvényben, majd írd ki a beszédet a soros monitorra:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Fordítsd le ezt a kódot, töltsd fel a Wio Terminal eszközödre, és teszteld a soros monitoron keresztül. Amint a `Ready` megjelenik a soros monitoron, nyomd meg a C gombot (a bal oldali, legközelebb a bekapcsoló kapcsolóhoz), és beszélj. 4 másodpercnyi hangot rögzít, majd szöveggé alakítja.
+1. Fordítsd le a kódot, töltsd fel a Wio Terminalra, és teszteld a soros monitoron keresztül. Amint meglátod a(z) `Ready` szöveget a soros monitoron, nyomd meg a C gombot, (azt, amelyik a bal oldalon, a főkapcsolóhoz legközelebb található,)és beszélj. A készülék 4 másodpercnyi hangot rögzít, majd szöveggé alakítja.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ A hangot a REST API segítségével lehet elküldeni a beszédfelismerő szolgá
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találod: [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) mappa.
 
-😀 A beszéd szöveggé alakító programod sikeres volt!
+😀 Sikeresen elkészítetted a beszédet szöveggé alakító programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

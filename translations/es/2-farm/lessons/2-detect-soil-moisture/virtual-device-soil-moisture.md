@@ -1,82 +1,82 @@
-# Medir la humedad del suelo - Hardware IoT Virtual
+# Medir la humedad del suelo: hardware virtual para IoT
 
-En esta parte de la lección, agregarás un sensor capacitivo de humedad del suelo a tu dispositivo IoT virtual y leerás valores de él.
+En esta parte de la lección, añadirás un sensor capacitivo de humedad del suelo a tu dispositivo IoT virtual y leerás sus valores.
 
-## Hardware Virtual
+## Hardware virtual
 
-El dispositivo IoT virtual utilizará un sensor capacitivo de humedad del suelo simulado Grove. Esto mantiene este laboratorio igual que usar un Raspberry Pi con un sensor capacitivo de humedad del suelo físico.
+El dispositivo IoT virtual utilizará un sensor capacitivo de humedad del suelo Grove simulado. Así, este laboratorio será igual que usar una Raspberry Pi con un sensor capacitivo de humedad del suelo Grove físico.
 
-En un dispositivo IoT físico, el sensor de humedad del suelo sería un sensor capacitivo que mide la humedad del suelo detectando la capacitancia del mismo, una propiedad que cambia a medida que cambia la humedad del suelo. A medida que aumenta la humedad del suelo, el voltaje disminuye.
+En un dispositivo IoT físico, el sensor de humedad del suelo sería un sensor capacitivo que mide la humedad detectando la capacitancia del suelo, una propiedad que cambia a medida que cambia la humedad del suelo. Cuando aumenta la humedad del suelo, el voltaje disminuye.
 
-Este es un sensor analógico, por lo que utiliza un ADC simulado de 10 bits para reportar un valor entre 1 y 1,023.
+Este es un sensor analógico, por lo que utiliza un ADC simulado de 10 bits para informar un valor de 1 a 1.023.
 
-### Agregar el sensor de humedad del suelo a CounterFit
+### Añadir el sensor de humedad del suelo a CounterFit
 
-Para usar un sensor virtual de humedad del suelo, necesitas agregarlo a la aplicación CounterFit.
+Para usar un sensor virtual de humedad del suelo, debes añadirlo a la aplicación CounterFit
 
-#### Tarea - Agregar el sensor de humedad del suelo a CounterFit
+#### Tarea: añadir el sensor de humedad del suelo a CounterFit
 
-Agrega el sensor de humedad del suelo a la aplicación CounterFit.
+Añade el sensor de humedad del suelo a la aplicación CounterFit.
 
-1. Crea una nueva aplicación de Python en tu computadora en una carpeta llamada `soil-moisture-sensor` con un único archivo llamado `app.py` y un entorno virtual de Python, y agrega los paquetes pip de CounterFit.
+1. Crea una nueva aplicación Python en tu computadora, en una carpeta llamada `soil-moisture-sensor` con un solo archivo llamado `app.py` y un entorno virtual de Python, y añade los paquetes pip de CounterFit.
 
-    > ⚠️ Puedes consultar [las instrucciones para crear y configurar un proyecto de Python en CounterFit en la lección 1 si es necesario](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Puedes consultar [las instrucciones para crear y configurar un proyecto de Python de CounterFit en la lección 1, si es necesario](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Asegúrate de que la aplicación web de CounterFit esté ejecutándose.
+1. Asegúrate de que la aplicación web CounterFit esté en ejecución
 
 1. Crea un sensor de humedad del suelo:
 
-    1. En el cuadro *Create sensor* en el panel *Sensors*, despliega el cuadro *Sensor type* y selecciona *Soil Moisture*.
+    1. En el cuadro *Crear sensor* del panel *Sensores* despliega el cuadro *Tipo de sensor* y selecciona *Humedad del suelo*.
 
-    1. Deja las *Units* configuradas en *NoUnits*.
+    1. Deja las *Unidades* configuradas como *NoUnits*
 
-    1. Asegúrate de que el *Pin* esté configurado en *0*.
+    1. Asegúrate de que el *Pin* esté configurado como *0*
 
-    1. Selecciona el botón **Add** para crear el sensor *Soil Moisture* en el Pin 0.
+    1. Selecciona el botón **Añadir** para crear el sensor de *Humedad del suelo* en el pin 0
 
-    ![Configuración del sensor de humedad del suelo](../../../../../translated_images/es/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![La configuración del sensor de humedad del suelo](../../../../../translated_images/es/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    El sensor de humedad del suelo será creado y aparecerá en la lista de sensores.
+    Se creará el sensor de humedad del suelo y aparecerá en la lista de sensores.
 
-    ![Sensor de humedad del suelo creado](../../../../../translated_images/es/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![El sensor de humedad del suelo creado](../../../../../translated_images/es/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
 ## Programar la aplicación del sensor de humedad del suelo
 
-La aplicación del sensor de humedad del suelo ahora puede ser programada utilizando los sensores de CounterFit.
+Ahora se puede programar la aplicación del sensor de humedad del suelo usando los sensores de CounterFit.
 
-### Tarea - Programar la aplicación del sensor de humedad del suelo
+### Tarea: programar la aplicación del sensor de humedad del suelo
 
 Programa la aplicación del sensor de humedad del suelo.
 
-1. Asegúrate de que la aplicación `soil-moisture-sensor` esté abierta en VS Code.
+1. Asegúrate de que la aplicación `soil-moisture-sensor` esté abierta en VS Code
 
-1. Abre el archivo `app.py`.
+1. Abre el archivo `app.py` archivo
 
-1. Agrega el siguiente código al inicio de `app.py` para conectar la aplicación a CounterFit:
+1. Añade el siguiente código al principio de `app.py` para conectar la aplicación a CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Agrega el siguiente código al archivo `app.py` para importar algunas bibliotecas necesarias:
+1. Añade el siguiente código al archivo `app.py` para importar algunas bibliotecas necesarias:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    La declaración `import time` importa el módulo `time`, que se utilizará más adelante en esta tarea.
+    La instrucción `import time` importa el módulo `time` que se utilizará más adelante en esta tarea.
 
-    La declaración `from counterfit_shims_grove.adc import ADC` importa la clase `ADC` para interactuar con un convertidor analógico a digital virtual que puede conectarse a un sensor de CounterFit.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Agrega el siguiente código debajo de esto para crear una instancia de la clase `ADC`:
+1. Añade el siguiente código debajo para crear una instancia de la clase `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Agrega un bucle infinito que lea desde este ADC en el pin 0 y escriba el resultado en la consola. Este bucle puede luego dormir durante 10 segundos entre lecturas.
+1. Añade un bucle infinito que lea de este ADC en el pin 0 y escriba el resultado en la consola. Después, el bucle puede esperar 10 segundos entre lecturas.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programa la aplicación del sensor de humedad del suelo.
         time.sleep(10)
     ```
 
-1. Desde la aplicación CounterFit, cambia el valor del sensor de humedad del suelo que será leído por la aplicación. Puedes hacerlo de dos maneras:
+1. En la aplicación CounterFit, cambia el valor del sensor de humedad del suelo que leerá la aplicación. Puedes hacerlo de dos maneras:
 
-    * Ingresa un número en el cuadro *Value* del sensor de humedad del suelo y luego selecciona el botón **Set**. El número que ingreses será el valor devuelto por el sensor.
+    * Introduce un número en el cuadro *Valor* del sensor de humedad del suelo y selecciona el botón **Establecer** . El número que introduzcas será el valor que devuelva el sensor.
 
-    * Marca la casilla *Random* y establece un valor *Min* y *Max*, luego selecciona el botón **Set**. Cada vez que el sensor lea un valor, leerá un número aleatorio entre *Min* y *Max*.
+    * Marca la casilla *Aleatorio* e introduce un valor *Mín.* y *Máx.* , luego selecciona el botón **Establecer** . Cada vez que el sensor lea un valor, obtendrá un número aleatorio entre *Mín.* y *Máx.*.
 
-1. Ejecuta la aplicación de Python. Verás las mediciones de humedad del suelo escritas en la consola. Cambia el *Value* o la configuración de *Random* para ver cómo cambia el valor.
+1. Ejecuta la aplicación Python. Verás las mediciones de humedad del suelo escritas en la consola. Cambia la configuración de *Valor* o *Aleatorio* para ver cómo cambia el valor.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programa la aplicación del sensor de humedad del suelo.
     Soil Moisture: 388
     ```
 
-> 💁 Puedes encontrar este código en la carpeta [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Puedes encontrar este código en la carpeta [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 ¡Tu programa del sensor de humedad del suelo fue un éxito!
+😀 ¡El programa del sensor de humedad del suelo se ejecutó correctamente!!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

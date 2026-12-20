@@ -1,66 +1,66 @@
-# Upravljanje releja - Virtualna IoT strojna oprema
+# Upravljanje releja – navidezna strojna oprema IoT
 
-V tem delu lekcije boste svoji virtualni IoT napravi poleg senzorja za vlago v tleh dodali rele in ga upravljali glede na raven vlage v tleh.
+V tem delu lekcije boste navidezni napravi IoT dodali rele poleg senzorja vlažnosti tal in ga upravljali glede na raven vlažnosti tal.
 
-## Virtualna strojna oprema
+## Navidezna strojna oprema
 
-Virtualna IoT naprava bo uporabljala simuliran Grove rele. To ohranja ta laboratorij enak kot pri uporabi Raspberry Pi z dejanskim Grove relejem.
+Navidezna naprava IoT bo uporabljala simulirani rele Grove. Tako bo ta laboratorijska vaja enaka vaji z Raspberry Pi in fizičnim relejem Grove.
 
-Pri fizični IoT napravi bi bil rele običajno odprt rele (kar pomeni, da je izhodni krog odprt ali prekinjen, ko releju ni poslan signal). Takšen rele lahko upravlja izhodne kroge do 250V in 10A.
+Pri fizični napravi IoT bi bil rele običajno odprt rele (kar pomeni, da je izhodni tokokrog odprt oziroma odklopljen, kadar rele ne prejme signala). Tak rele lahko upravlja izhodne tokokroge do 250 V in 10 A.
 
 ### Dodajanje releja v CounterFit
 
-Za uporabo virtualnega releja ga morate dodati v aplikacijo CounterFit.
+Če želite uporabljati navidezni rele, ga morate dodati v aplikacijo CounterFit
 
 #### Naloga
 
 Dodajte rele v aplikacijo CounterFit.
 
-1. Odprite projekt `soil-moisture-sensor` iz prejšnje lekcije v VS Code, če še ni odprt. Dodajali boste v ta projekt.
+1. Odprite `soil-moisture-sensor` projekt iz prejšnje lekcije v VS Code, če še ni odprt. Ta projekt boste dopolnili.
 
-1. Prepričajte se, da aplikacija CounterFit deluje.
+1. Prepričajte se, da se spletna aplikacija CounterFit izvaja
 
 1. Ustvarite rele:
 
-    1. V polju *Create actuator* v podoknu *Actuators* spustite polje *Actuator type* in izberite *Relay*.
+    1. V *Ustvari aktuator* polju v podoknu *Aktuatorji* spustnem seznamu *Vrsta aktuatorja* izberite *Rele*.
 
-    1. Nastavite *Pin* na *5*.
+    1. Nastavite *Zatič* na *5*
 
-    1. Izberite gumb **Add**, da ustvarite rele na pinu 5.
+    1. Izberite **Dodaj** gumb, da ustvarite rele na zatiču 5
 
     ![Nastavitve releja](../../../../../translated_images/sl/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Rele bo ustvarjen in se bo pojavil na seznamu aktuatorjev.
+    Rele bo ustvarjen in prikazan na seznamu aktuatorjev.
 
-    ![Ustvarjen rele](../../../../../translated_images/sl/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![Ustvarjeni rele](../../../../../translated_images/sl/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## Programiranje releja
 
-Aplikacijo za senzor vlage v tleh je zdaj mogoče programirati za uporabo virtualnega releja.
+Zdaj lahko aplikacijo senzorja vlažnosti tal programirate tako, da uporablja navidezni rele.
 
 ### Naloga
 
-Programirajte virtualno napravo.
+Programirajte navidezno napravo.
 
-1. Odprite projekt `soil-moisture-sensor` iz prejšnje lekcije v VS Code, če še ni odprt. Dodajali boste v ta projekt.
+1. Odprite `soil-moisture-sensor` projekt iz prejšnje lekcije v VS Code, če še ni odprt. Ta projekt boste dopolnili.
 
-1. Dodajte naslednjo kodo v datoteko `app.py` pod obstoječimi uvozi:
+1. V datoteko dodajte naslednjo kodo `app.py` pod obstoječimi uvozi:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Ta ukaz uvozi `GroveRelay` iz knjižnic Grove Python shim za interakcijo z virtualnim Grove relejem.
+    Ta stavek uvozi `GroveRelay` iz knjižnic Grove Python shim za komunikacijo z navideznim relejem Grove.
 
-1. Dodajte naslednjo kodo pod deklaracijo razreda `ADC`, da ustvarite instanco `GroveRelay`:
+1. Dodajte naslednjo kodo pod deklaracijo razreda `ADC` za ustvarjanje primerka `GroveRelay` primerka:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    To ustvari rele na pinu **5**, pinu, na katerega ste povezali rele.
+    Ta koda ustvari rele z uporabo zatiča **5**, na katerega ste priključili rele.
 
-1. Da preverite, ali rele deluje, dodajte naslednjo kodo v zanko `while True:`:
+1. Če želite preveriti, ali rele deluje, dodajte naslednjo kodo v `while True:` zanko:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ Programirajte virtualno napravo.
     relay.off()
     ```
 
-    Koda vklopi rele, počaka 0,5 sekunde, nato pa rele izklopi.
+    Koda vklopi rele, počaka 0,5 sekunde in ga nato izklopi.
 
-1. Zaženite Python aplikacijo. Rele se bo vklapljal in izklapljal vsakih 10 sekund, s polsekundnim zamikom med vklopom in izklopom. Videli boste, kako se virtualni rele v aplikaciji CounterFit zapira in odpira, ko se rele vklaplja in izklaplja.
+1. Zaženite aplikacijo Python. Rele se bo vklapljal in izklapljal vsakih 10 sekund, s polsekundnim premorom med vklopom in izklopom. V aplikaciji CounterFit boste videli, kako se navidezni rele sklene in razklene, ko se rele vklaplja in izklaplja.
 
-    ![Virtualni rele se vklaplja in izklaplja](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Navidezni rele se vklaplja in izklaplja](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Upravljanje releja glede na vlago v tleh
+## Upravljanje releja glede na vlažnost tal
 
-Zdaj, ko rele deluje, ga lahko upravljate glede na odčitke vlage v tleh.
+Zdaj, ko rele deluje, ga lahko upravljate glede na odčitke vlažnosti tal.
 
 ### Naloga
 
 Upravljajte rele.
 
-1. Izbrišite 3 vrstice kode, ki ste jih dodali za testiranje releja. Zamenjajte jih z naslednjo kodo na istem mestu:
+1. Izbrišite 3 vrstice kode, ki ste jih dodali za preizkus releja. Namesto njih dodajte naslednjo kodo:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Upravljajte rele.
         relay.off()
     ```
 
-    Ta koda preveri raven vlage v tleh s senzorjem vlage v tleh. Če je nad 450, vklopi rele, če pa pade pod 450, ga izklopi.
+    Ta koda preveri raven vlažnosti tal, ki jo odčita senzor. Če je vrednost višja od 450, vklopi rele; če pade pod 450, ga izklopi.
 
-    > 💁 Ne pozabite, da kapacitivni senzor vlage v tleh bere: nižja kot je raven vlage v tleh, več vlage je v tleh, in obratno.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Zaženite Python aplikacijo. Videli boste, kako se rele vklaplja ali izklaplja glede na raven vlage v tleh. Spremenite *Value* ali *Random* nastavitve za senzor vlage v tleh, da vidite spremembo vrednosti.
+1. Zaženite aplikacijo Python. Rele se bo vklopil ali izklopil glede na raven vlažnosti tal. Spremenite nastavitev *Vrednost* ali nastavitev *Naključno* senzorja vlažnosti tal, da vidite spremembo vrednosti.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Upravljajte rele.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device).
+> 💁 To kodo najdete v mapi [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) .
 
-😀 Vaš program za upravljanje releja z virtualnim senzorjem vlage v tleh je bil uspešen!
+😀 Program, v katerem navidezni senzor vlažnosti tal upravlja rele, je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

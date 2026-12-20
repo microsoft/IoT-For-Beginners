@@ -1,71 +1,71 @@
-# Építs egy éjszakai fényt - Virtuális IoT Hardver
+# Éjszakai fény készítése – virtuális IoT-hardver
 
-A lecke ezen részében egy fényérzékelőt fogsz hozzáadni a virtuális IoT eszközödhöz.
+A lecke ezen részében fényérzékelőt ad hozzá a virtuális IoT-eszközéhez.
 
-## Virtuális Hardver
+## Virtuális hardver
 
 Az éjszakai fényhez egy érzékelőre van szükség, amelyet a CounterFit alkalmazásban hozunk létre.
 
-Az érzékelő egy **fényérzékelő**. Egy fizikai IoT eszközben ez egy [fotodióda](https://wikipedia.org/wiki/Photodiode) lenne, amely a fényt elektromos jellé alakítja. A fényérzékelők analóg érzékelők, amelyek egy egész számot küldenek, jelezve a relatív fényerősséget. Ez az érték nem felel meg semmilyen szabványos mértékegységnek, például a [lux](https://wikipedia.org/wiki/Lux) mértékegységnek.
+Az érzékelő egy **fényérzékelő**. Egy fizikai IoT-eszközben ez egy [fotodióda](https://wikipedia.org/wiki/Photodiode) amely a fényt elektromos jellé alakítja. A fényérzékelők analóg érzékelők, amelyek egész számértéket küldenek, amely a fény relatív mennyiségét jelzi, és nem felel meg semmilyen szabványos mértékegységnek, például a [luxnak](https://wikipedia.org/wiki/Lux).
 
-### Érzékelők hozzáadása a CounterFit-hez
+### Érzékelők hozzáadása a CounterFithez
 
-Ahhoz, hogy egy virtuális fényérzékelőt használhass, hozzá kell adnod azt a CounterFit alkalmazáshoz.
+Virtuális fényérzékelő használatához hozzá kell adnia azt a CounterFit alkalmazáshoz
 
-#### Feladat - érzékelők hozzáadása a CounterFit-hez
+#### Feladat – érzékelők hozzáadása a CounterFithez
 
-Add hozzá a fényérzékelőt a CounterFit alkalmazáshoz.
+Adja hozzá a fényérzékelőt a CounterFit alkalmazáshoz.
 
-1. Győződj meg róla, hogy a CounterFit webalkalmazás fut az előző feladatból. Ha nem, indítsd el.
+1. Győződjön meg arról, hogy a CounterFit webalkalmazás fut a feladat előző részéből. Ha nem fut, indítsa el.
 
-1. Hozz létre egy fényérzékelőt:
+1. Hozzon létre egy fényérzékelőt:
 
-    1. A *Create sensor* mezőben, a *Sensors* panelen, nyisd le a *Sensor type* mezőt, és válaszd a *Light* lehetőséget.
+    1. A *Érzékelő létrehozása* mezőben, az *Érzékelők* panelen nyissa le az *Érzékelő típusa* mezőt, és válassza a *Fény*.
 
-    1. Hagyd a *Units* mezőt *NoUnits* értéken.
+    1. Hagyja az *Egységek* beállítást *NoUnits*
 
-    1. Győződj meg róla, hogy a *Pin* értéke *0*.
+    1. Győződjön meg arról, hogy a *Tű* beállítása *0*
 
-    1. Kattints az **Add** gombra, hogy létrehozd a fényérzékelőt a 0-s tűn.
+    1. Válassza a **Hozzáadás** gombot a 0-s tűre csatlakoztatott fényérzékelő létrehozásához
 
     ![A fényérzékelő beállításai](../../../../../translated_images/hu/counterfit-create-light-sensor.9f36a5e0d4458d8d.webp)
 
-    A fényérzékelő létrejön, és megjelenik az érzékelők listájában.
+    Létrejön a fényérzékelő, és megjelenik az érzékelők listájában.
 
     ![A létrehozott fényérzékelő](../../../../../translated_images/hu/counterfit-light-sensor.5d0f5584df56b90f.webp)
 
 ## A fényérzékelő programozása
 
-Most már programozhatod az eszközt, hogy használja a beépített fényérzékelőt.
+Az eszköz most már programozható a beépített fényérzékelő használatára.
 
-### Feladat - a fényérzékelő programozása
+### Feladat – a fényérzékelő programozása
 
-Programozd az eszközt.
+Programozza az eszközt.
 
-1. Nyisd meg a VS Code-ban az éjszakai fény projektet, amelyet az előző feladatban hoztál létre. Ha szükséges, állítsd le és hozd létre újra a terminált, hogy az a virtuális környezetet használja.
+1. Nyissa meg a feladat előző részében létrehozott éjszakai fény projektet a VS Code-ban. Szükség esetén zárja be, majd hozza létre újra a terminált, hogy meggyőződjön arról, hogy a virtuális környezetet használja.
 
-1. Nyisd meg az `app.py` fájlt.
+1. Nyissa meg a `app.py` fájlt
 
-1. Add hozzá a következő kódot az `app.py` fájl tetejére az `import` utasítások közé, hogy importáld a szükséges könyvtárakat:
+1. Adja hozzá a következő kódot a `app.py` fájl tetejéhez, a többi `import` utasítás mellé, hogy importálja a szükséges könyvtárakat:
 
     ```python
     import time
     from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Az `import time` utasítás importálja a Python `time` modulját, amelyet később használni fogsz ebben a feladatban.
+    Az `import time` utasítás importálja a Python `time` modult, amelyet a feladat későbbi részében használunk.
 
-    A `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` utasítás importálja a `GroveLightSensor` osztályt a CounterFit Grove shim Python könyvtárakból. Ez a könyvtár tartalmazza a kódot, amely a CounterFit alkalmazásban létrehozott fényérzékelővel való interakcióhoz szükséges.
+    The `from counterfit_shims_grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the CounterFit Grove shim Python libraries. This library has code to interact with a light sensor created in the CounterFit app.
 
-1. Add hozzá a következő kódot a fájl aljára, hogy létrehozd az osztályok példányait, amelyek a fényérzékelőt kezelik:
+1. Adja hozzá a következő kódot a fájl aljához, hogy létrehozza a fényérzékelőt kezelő osztályok példányait:
 
     ```python
     light_sensor = GroveLightSensor(0)
     ```
 
-    A `light_sensor = GroveLightSensor(0)` sor létrehoz egy példányt a `GroveLightSensor` osztályból, amely a **0**-s tűhöz csatlakozik - ez az a CounterFit Grove tű, amelyhez a fényérzékelő csatlakozik.
+    A sor `light_sensor = GroveLightSensor(0)` létrehozza a `GroveLightSensor` osztály egy példányát, amely a következő tűhöz csatlakozik: **0** a CounterFit Grove azon tűjéhez, amelyhez a fényérzékelő csatlakozik.
 
-1. Adj hozzá egy végtelen ciklust a fenti kód után, hogy lekérdezd a fényérzékelő értékét, és kiírd a konzolra:
+1. A fenti kód után adjon hozzá egy végtelen ciklust, amely lekérdezi a fényérzékelő értékét, és kiírja azt a konzolra:
 
     ```python
     while True:
@@ -73,15 +73,15 @@ Programozd az eszközt.
         print('Light level:', light)
     ```
 
-    Ez a kód a `GroveLightSensor` osztály `light` tulajdonságát használja, hogy leolvassa az aktuális fényerősséget. Ez a tulajdonság az analóg értéket olvassa ki a tűről. Az értéket ezután kiírja a konzolra.
+    Ez a `light` tulajdonság használatával olvassa be az aktuális fényerősséget a `GroveLightSensor` osztályból. Ez a tulajdonság a tű analóg értékét olvassa be. Ezután ez az érték megjelenik a konzolon.
 
-1. Adj hozzá egy rövid, egy másodperces szünetet a `while` ciklus végére, mivel a fényerősséget nem szükséges folyamatosan ellenőrizni. A szünet csökkenti az eszköz energiafogyasztását.
+1. Adjon hozzá egy rövid, egy másodperces várakozást a `while` ciklus végéhez, mivel nem szükséges folyamatosan ellenőrizni a fényerősséget. A várakozás csökkenti az eszköz energiafogyasztását.
 
     ```python
     time.sleep(1)
     ```
 
-1. A VS Code termináljában futtasd a következő parancsot, hogy elindítsd a Python alkalmazásodat:
+1. A VS Code termináljában futtassa a következő parancsot a Python-alkalmazás elindításához:
 
     ```sh
     python3 app.py
@@ -89,13 +89,13 @@ Programozd az eszközt.
 
     A fényértékek megjelennek a konzolon. Kezdetben ez az érték 0 lesz.
 
-1. A CounterFit alkalmazásban változtasd meg a fényérzékelő értékét, amelyet az alkalmazás le fog olvasni. Ezt kétféleképpen teheted meg:
+1. A CounterFit alkalmazásban módosítsa a fényérzékelő által szolgáltatott értéket. Ezt kétféleképpen teheti meg:
 
-    * Írj be egy számot a fényérzékelő *Value* mezőjébe, majd kattints a **Set** gombra. Az általad megadott szám lesz az érzékelő által visszaadott érték.
+    * Adjon meg egy számot a *Érték* mezőben a fényérzékelőnél, majd válassza a **Beállítás** gombot. A megadott szám lesz az érzékelő által visszaadott érték.
 
-    * Jelöld be a *Random* jelölőnégyzetet, és adj meg egy *Min* és *Max* értéket, majd kattints a **Set** gombra. Minden alkalommal, amikor az érzékelő értéket olvas, egy véletlenszerű számot fog visszaadni a *Min* és *Max* értékek között.
+    * Jelölje be a *Véletlenszerű* jelölőnégyzetet, majd adjon meg egy *Min* és *Max* értéket, majd válassza a **Beállítás** gombot. Az érzékelő minden egyes értékbeolvasáskor véletlenszerű számot olvas be a következő értékek között: *Min* és *Max*.
 
-    Az általad beállított értékek megjelennek a konzolon. Változtasd a *Value* vagy a *Random* beállításokat, hogy az érték változzon.
+    A beállított értékek megjelennek a konzolon. Módosítsa az *Érték* vagy a *Véletlenszerű* beállításokat az érték megváltoztatásához.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -105,11 +105,13 @@ Programozd az eszközt.
     Light level: 253
     ```
 
-> 💁 Ezt a kódot megtalálod a [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) mappában.
+> 💁 Ezt a kódot a következő mappában találja: [code-sensor/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/virtual-device) mappa.
 
-😀 Az éjszakai fény programod sikeres volt!
+😀 Sikeresen elkészítette az éjszakai fény programját!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

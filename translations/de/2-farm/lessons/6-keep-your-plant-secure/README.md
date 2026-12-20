@@ -1,186 +1,188 @@
-# Halten Sie Ihre Pflanze sicher
+# Sichere deine Pflanze
 
-![Eine Sketchnote-Übersicht dieser Lektion](../../../../../translated_images/de/lesson-10.829c86b80b9403bb.webp)
+![Sketchnote-Übersicht zu dieser Lektion](../../../../../translated_images/de/lesson-10.829c86b80b9403bb.webp)
 
-> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicken Sie auf das Bild für eine größere Version.
+> Sketchnote von [Nitya Narasimhan](https://github.com/nitya). Klicke auf das Bild, um es größer anzuzeigen.
 
-## Quiz vor der Vorlesung
+## Quiz vor der Lektion
 
-[Quiz vor der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
+[Quiz vor der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/19)
 
 ## Einführung
 
-In den letzten Lektionen haben Sie ein IoT-Gerät zur Bodenüberwachung erstellt und mit der Cloud verbunden. Aber was, wenn Hacker, die für einen konkurrierenden Landwirt arbeiten, die Kontrolle über Ihre IoT-Geräte übernehmen? Was, wenn sie hohe Bodenfeuchtigkeitswerte senden, sodass Ihre Pflanzen nie bewässert werden, oder Ihr Bewässerungssystem ständig laufen lassen, wodurch Ihre Pflanzen durch Überbewässerung sterben und Sie ein kleines Vermögen für Wasser verlieren?
+In den letzten Lektionen hast du ein IoT-Gerät zur Bodenüberwachung erstellt und mit der Cloud verbunden. Aber was wäre, wenn Hackern, die für einen konkurrierenden Landwirt arbeiten, die Kontrolle über deine IoT-Geräte gelänge? Was wäre, wenn sie hohe Bodenfeuchtigkeitswerte meldeten, sodass deine Pflanzen nie bewässert würden, oder dein Bewässerungssystem ständig laufen ließen, wodurch deine Pflanzen durch Überwässerung eingingen und du ein kleines Vermögen für Wasser ausgeben müsstest?
 
-In dieser Lektion lernen Sie, wie Sie IoT-Geräte sichern können. Da dies die letzte Lektion für dieses Projekt ist, lernen Sie auch, wie Sie Ihre Cloud-Ressourcen bereinigen, um potenzielle Kosten zu reduzieren.
+In dieser Lektion lernst du, wie man IoT-Geräte schützt. Da dies die letzte Lektion dieses Projekts ist, lernst du außerdem, wie du deine Cloud-Ressourcen bereinigst und so mögliche Kosten senkst.
 
 In dieser Lektion behandeln wir:
 
-* [Warum müssen Sie IoT-Geräte sichern?](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Kryptographie](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Sichern Sie Ihre IoT-Geräte](../../../../../2-farm/lessons/6-keep-your-plant-secure)
-* [Erstellen und verwenden Sie ein X.509-Zertifikat](../../../../../2-farm/lessons/6-keep-your-plant-secure)
+* [Warum müssen IoT-Geräte geschützt werden?](#why-do-you-need-to-secure-iot-devices)
+* [Kryptografie](#cryptography)
+* [Schütze deine IoT-Geräte](#secure-your-iot-devices)
+* [Ein X.509-Zertifikat erstellen und verwenden](#generate-and-use-an-x.509-certificates)
 
-> 🗑 Dies ist die letzte Lektion in diesem Projekt. Vergessen Sie nach Abschluss dieser Lektion und der Aufgabe nicht, Ihre Cloud-Dienste zu bereinigen. Sie benötigen die Dienste, um die Aufgabe abzuschließen, stellen Sie also sicher, dass Sie diese zuerst abschließen.
+> 🗑 Dies ist die letzte Lektion dieses Projekts. Vergiss daher nicht, deine Cloud-Dienste zu bereinigen, nachdem du diese Lektion und die Aufgabe abgeschlossen hast. Für die Aufgabe benötigst du die Dienste noch. Schließe sie also unbedingt zuerst ab.
 >
-> Konsultieren Sie bei Bedarf [den Leitfaden zur Projektbereinigung](../../../clean-up.md) für Anweisungen, wie Sie dies tun können.
+> Sieh bei Bedarf in der Anleitung [zum Bereinigen deines Projekts](../../../clean-up.md) nach, wie du dabei vorgehst.
 
-## Warum müssen Sie IoT-Geräte sichern?
+## Warum müssen IoT-Geräte geschützt werden?
 
-IoT-Sicherheit bedeutet sicherzustellen, dass nur erwartete Geräte eine Verbindung zu Ihrem Cloud-IoT-Dienst herstellen und Telemetrie senden können, und dass nur Ihr Cloud-Dienst Befehle an Ihre Geräte senden kann. IoT-Daten können auch persönlich sein, einschließlich medizinischer oder intimer Daten, sodass Ihre gesamte Anwendung die Sicherheit berücksichtigen muss, um ein Leaken dieser Daten zu verhindern.
+Bei der IoT-Sicherheit geht es darum, sicherzustellen, dass sich nur erwartete Geräte mit deinem IoT-Clouddienst verbinden und Telemetriedaten an ihn senden können und dass nur dein Clouddienst Befehle an deine Geräte senden kann. IoT-Daten können auch persönlicher Natur sein und medizinische oder intime Daten enthalten. Daher muss die Sicherheit in der gesamten Anwendung berücksichtigt werden, um zu verhindern, dass diese Daten offengelegt werden.
 
-Wenn Ihre IoT-Anwendung nicht sicher ist, gibt es eine Reihe von Risiken:
+Wenn deine IoT-Anwendung nicht sicher ist, bestehen verschiedene Risiken:
 
-* Ein gefälschtes Gerät könnte falsche Daten senden, wodurch Ihre Anwendung falsch reagiert. Zum Beispiel könnten sie ständig hohe Bodenfeuchtigkeitswerte senden, sodass Ihr Bewässerungssystem nie eingeschaltet wird und Ihre Pflanzen aufgrund von Wassermangel sterben.
-* Unbefugte Benutzer könnten Daten von IoT-Geräten lesen, einschließlich persönlicher oder geschäftskritischer Daten.
-* Hacker könnten Befehle senden, um ein Gerät auf eine Weise zu steuern, die das Gerät oder angeschlossene Hardware beschädigen könnte.
-* Durch die Verbindung zu einem IoT-Gerät könnten Hacker zusätzliche Netzwerke nutzen, um Zugang zu privaten Systemen zu erhalten.
-* Böswillige Benutzer könnten auf persönliche Daten zugreifen und diese für Erpressung verwenden.
+* Ein gefälschtes Gerät könnte falsche Daten senden und dazu führen, dass deine Anwendung falsch reagiert. Es könnte zum Beispiel ständig hohe Bodenfeuchtigkeitswerte melden, sodass sich dein Bewässerungssystem nie einschaltet und deine Pflanzen wegen Wassermangels eingehen.
+* Unbefugte Nutzer könnten Daten von IoT-Geräten lesen, darunter persönliche oder geschäftskritische Daten.
+* Hacker könnten Befehle senden, um ein Gerät so zu steuern, dass es oder angeschlossene Hardware beschädigt werden könnte.
+* Indem sie sich mit einem IoT-Gerät verbinden, können Hacker auf weitere Netzwerke zugreifen und so Zugang zu privaten Systemen erhalten.
+* Böswillige Nutzer könnten auf persönliche Daten zugreifen und diese für Erpressungen verwenden.
 
-Dies sind reale Szenarien, die ständig passieren. Einige Beispiele wurden in früheren Lektionen gegeben, aber hier sind einige weitere:
+Das sind reale Szenarien, die ständig vorkommen. Einige Beispiele wurden in früheren Lektionen genannt. Hier sind weitere:
 
-* Im Jahr 2018 nutzten Hacker einen offenen WLAN-Zugangspunkt an einem Thermostat für ein Fischbecken, um Zugang zum Netzwerk eines Casinos zu erhalten und Daten zu stehlen. [The Hacker News - Casino Gets Hacked Through Its Internet-Connected Fish Tank Thermometer](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
-* Im Jahr 2016 startete das Mirai-Botnetz einen Denial-of-Service-Angriff auf Dyn, einen Internetdienstanbieter, und legte große Teile des Internets lahm. Dieses Botnetz nutzte Malware, um sich mit IoT-Geräten wie DVRs und Kameras zu verbinden, die Standard-Benutzernamen und -Passwörter verwendeten, und startete von dort aus den Angriff. [The Guardian - DDoS attack that disrupted internet was largest of its kind in history, experts say](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
-* Spiral Toys hatte eine Datenbank von Benutzern ihrer CloudPets verbundenen Spielzeuge öffentlich über das Internet verfügbar. [Troy Hunt - Data from connected CloudPets teddy bears leaked and ransomed, exposing kids' voice messages](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
-* Strava markierte Läufer, die Sie überholten, und zeigte ihre Routen, sodass Fremde effektiv sehen konnten, wo Sie wohnen. [Kim Komndo - Fitness app could lead a stranger right to your home — change this setting](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
+* 2018 nutzten Hacker einen offenen WLAN-Zugangspunkt an einem Aquarienthermostat, um sich Zugang zum Netzwerk eines Casinos zu verschaffen und Daten zu stehlen. [The Hacker News – Casino gehackt, indem das mit dem Internet verbundene Aquarienthermometer ausgenutzt wurde](https://thehackernews.com/2018/04/iot-hacking-thermometer.html)
+* 2016 startete das Mirai-Botnet einen Denial-of-Service-Angriff gegen Dyn, einen Internetanbieter, und legte große Teile des Internets lahm. Dieses Botnet nutzte Schadsoftware, um sich mit IoT-Geräten wie DVRs und Kameras zu verbinden, bei denen die Standardbenutzernamen und -passwörter verwendet wurden, und startete von dort aus den Angriff. [The Guardian – DDoS-Angriff, der das Internet lahmlegte, war Experten zufolge der größte seiner Art in der Geschichte](https://www.theguardian.com/technology/2016/oct/26/ddos-attack-dyn-mirai-botnet)
+* Spiral Toys stellte eine Datenbank mit Nutzern seiner vernetzten CloudPets-Spielzeuge öffentlich über das Internet bereit. [Troy Hunt – Daten von vernetzten CloudPets-Teddybären offengelegt und als Lösegeld gefordert; Sprachnachrichten von Kindern betroffen](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/).
+* Strava kennzeichnete Läufer, an denen du vorbeigelaufen warst, und zeigte deren Routen an. So konnten Fremde praktisch herausfinden, wo du wohnst. [Kim Komndo – Fitness-App könnte Fremde direkt zu dir nach Hause führen – ändere diese Einstellung](https://www.komando.com/security-privacy/strava-fitness-app-privacy/755349/).
 
-✅ Machen Sie eine Recherche: Suchen Sie nach weiteren Beispielen für IoT-Hacks und Datenverletzungen bei IoT-Geräten, insbesondere bei persönlichen Gegenständen wie internetverbundenen Zahnbürsten oder Waagen. Denken Sie über die Auswirkungen dieser Hacks auf die Opfer oder Kunden nach.
+✅ Recherchiere: Suche nach weiteren Beispielen für IoT-Hacks und Sicherheitsverletzungen bei IoT-Daten, insbesondere bei persönlichen Gegenständen wie mit dem Internet verbundenen Zahnbürsten oder Waagen. Überlege, welche Folgen diese Hacks für die Opfer oder Kunden haben könnten.
 
-> 💁 Sicherheit ist ein riesiges Thema, und diese Lektion wird nur einige der Grundlagen rund um die Verbindung Ihres Geräts mit der Cloud behandeln. Andere Themen, die nicht behandelt werden, umfassen die Überwachung von Datenänderungen während der Übertragung, das direkte Hacken von Geräten oder Änderungen an Gerätekonfigurationen. IoT-Hacking ist eine so große Bedrohung, dass Tools wie [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) entwickelt wurden. Diese Tools sind ähnlich wie die Antiviren- und Sicherheitsprogramme, die Sie möglicherweise auf Ihrem Computer haben, nur für kleine, stromsparende IoT-Geräte konzipiert.
+> 💁 Sicherheit ist ein sehr umfangreiches Thema. In dieser Lektion werden nur einige Grundlagen dazu behandelt, wie du dein Gerät mit der Cloud verbindest. Andere Themen, die nicht behandelt werden, sind die Überwachung von Datenänderungen während der Übertragung, das direkte Hacken von Geräten und Änderungen an Gerätekonfigurationen. IoT-Hacking stellt eine so große Bedrohung dar, dass Tools wie [Azure Defender for IoT](https://azure.microsoft.com/services/azure-defender-for-iot/?WT.mc_id=academic-17441-jabenn) entwickelt wurden. Diese Tools ähneln den Antiviren- und Sicherheitsprogrammen, die du vielleicht auf deinem Computer hast, sind jedoch speziell für kleine IoT-Geräte mit geringem Stromverbrauch entwickelt.
 
-## Kryptographie
+## Kryptografie
 
-Wenn ein Gerät eine Verbindung zu einem IoT-Dienst herstellt, verwendet es eine ID, um sich zu identifizieren. Das Problem ist, dass diese ID geklont werden kann – ein Hacker könnte ein bösartiges Gerät einrichten, das dieselbe ID wie ein echtes Gerät verwendet, aber falsche Daten sendet.
+Wenn sich ein Gerät mit einem IoT-Dienst verbindet, verwendet es eine ID, um sich zu identifizieren. Das Problem ist, dass diese ID geklont werden kann – ein Hacker könnte ein bösartiges Gerät einrichten, das dieselbe ID wie ein echtes Gerät verwendet, aber gefälschte Daten sendet.
 
-![Sowohl gültige als auch bösartige Geräte könnten dieselbe ID verwenden, um Telemetrie zu senden](../../../../../translated_images/de/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
+![Sowohl gültige als auch bösartige Geräte könnten dieselbe ID verwenden, um Telemetriedaten zu senden](../../../../../translated_images/de/iot-device-and-hacked-device-connecting.e0671675df74d6d9.webp)
 
-Die Lösung besteht darin, die gesendeten Daten in ein verschlüsseltes Format umzuwandeln, wobei ein Wert verwendet wird, der nur dem Gerät und der Cloud bekannt ist. Dieser Prozess wird *Verschlüsselung* genannt, und der Wert, der zur Verschlüsselung der Daten verwendet wird, wird als *Verschlüsselungsschlüssel* bezeichnet.
+Eine Möglichkeit, dies zu verhindern, besteht darin, die gesendeten Daten in ein verschlüsseltes Format umzuwandeln. Dazu wird ein Wert verwendet, der nur dem Gerät und der Cloud bekannt ist. Dieser Vorgang wird als *Verschlüsselung*, bezeichnet, und der zum Verschlüsseln der Daten verwendete Wert heißt *Verschlüsselungsschlüssel*.
 
-![Wenn Verschlüsselung verwendet wird, werden nur verschlüsselte Nachrichten akzeptiert, andere werden abgelehnt](../../../../../translated_images/de/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
+![Wenn Verschlüsselung verwendet wird, werden nur verschlüsselte Nachrichten akzeptiert; andere werden abgelehnt](../../../../../translated_images/de/iot-device-and-hacked-device-connecting-encryption.5941aff601fc978f.webp)
 
-Der Cloud-Dienst kann die Daten dann mit einem Prozess namens *Entschlüsselung* wieder in ein lesbares Format umwandeln, entweder mit demselben Verschlüsselungsschlüssel oder einem *Entschlüsselungsschlüssel*. Wenn die verschlüsselte Nachricht nicht mit dem Schlüssel entschlüsselt werden kann, wurde das Gerät gehackt und die Nachricht wird abgelehnt.
+Der Clouddienst kann die Daten dann mithilfe eines als *Entschlüsselung*, bezeichneten Vorgangs wieder in ein lesbares Format umwandeln. Dabei wird entweder derselbe Verschlüsselungsschlüssel oder ein *Entschlüsselungsschlüssel*. verwendet. Kann die Nachricht mit dem Schlüssel nicht entschlüsselt werden, wurde das Gerät gehackt und die Nachricht wird abgelehnt.
 
-Die Technik zur Durchführung von Verschlüsselung und Entschlüsselung wird als *Kryptographie* bezeichnet.
+Die Technik zum Ver- und Entschlüsseln wird als *Kryptografie*.
 
-### Frühe Kryptographie
+### Frühe Kryptografie
 
-Die frühesten Arten der Kryptographie waren Substitutionschiffren, die bis vor 3.500 Jahren zurückreichen. Substitutionschiffren beinhalten das Ersetzen eines Buchstabens durch einen anderen. Zum Beispiel beinhaltet die [Caesar-Chiffre](https://wikipedia.org/wiki/Caesar_cipher) das Verschieben des Alphabets um eine definierte Anzahl, wobei nur der Sender der verschlüsselten Nachricht und der beabsichtigte Empfänger wissen, wie viele Buchstaben verschoben werden müssen.
+Zu den ältesten Formen der Kryptografie gehören Substitutionschiffren, die bis vor 3.500 Jahren zurückreichen. Bei Substitutionschiffren wird ein Buchstabe durch einen anderen ersetzt. Bei der [Caesar-Chiffre](https://wikipedia.org/wiki/Caesar_cipher) wird beispielsweise das Alphabet um eine festgelegte Anzahl von Stellen verschoben. Nur der Absender der verschlüsselten Nachricht und der vorgesehene Empfänger wissen, um wie viele Buchstaben die Verschiebung erfolgt.
 
-Die [Vigenère-Chiffre](https://wikipedia.org/wiki/Vigenère_cipher) ging noch weiter, indem Wörter verwendet wurden, um Text zu verschlüsseln, sodass jeder Buchstabe im ursprünglichen Text um eine andere Anzahl verschoben wurde, anstatt immer um dieselbe Anzahl von Buchstaben.
+Die [Vigenère-Chiffre](https://wikipedia.org/wiki/Vigenère_cipher) ging noch einen Schritt weiter und verwendete Wörter, um Text zu verschlüsseln. Dadurch wurde jeder Buchstabe des ursprünglichen Textes um eine andere Anzahl von Stellen verschoben, statt immer um dieselbe Anzahl.
 
-Kryptographie wurde für eine Vielzahl von Zwecken verwendet, wie zum Beispiel den Schutz eines Töpferglasurrezepts im alten Mesopotamien, das Schreiben geheimer Liebesbriefe in Indien oder das Geheimhalten von magischen Zaubersprüchen im alten Ägypten.
+Kryptografie wurde für viele verschiedene Zwecke eingesetzt, etwa zum Schutz eines Töpferglasurrezepts im alten Mesopotamien, zum Schreiben geheimer Liebesbotschaften in Indien oder zum Geheimhalten altägyptischer Zaubersprüche.
 
-### Moderne Kryptographie
+### Moderne Kryptografie
 
-Moderne Kryptographie ist viel fortschrittlicher und schwerer zu knacken als frühe Methoden. Sie verwendet komplizierte Mathematik, um Daten zu verschlüsseln, mit viel zu vielen möglichen Schlüsseln, um Brute-Force-Angriffe möglich zu machen.
+Moderne Kryptografie ist viel fortschrittlicher und lässt sich schwerer knacken als frühe Methoden. Sie verwendet komplexe Mathematik, um Daten mit so vielen möglichen Schlüsseln zu verschlüsseln, dass Brute-Force-Angriffe praktisch unmöglich sind.
 
-Kryptographie wird auf viele verschiedene Arten für sichere Kommunikation verwendet. Wenn Sie diese Seite auf GitHub lesen, werden Sie möglicherweise bemerken, dass die Website-Adresse mit *HTTPS* beginnt, was bedeutet, dass die Kommunikation zwischen Ihrem Browser und den Webservern von GitHub verschlüsselt ist. Wenn jemand den Internetverkehr zwischen Ihrem Browser und GitHub lesen könnte, könnte er die Daten nicht lesen, da sie verschlüsselt sind. Ihr Computer könnte sogar alle Daten auf Ihrer Festplatte verschlüsseln, sodass, wenn jemand sie stiehlt, er keine Ihrer Daten ohne Ihr Passwort lesen könnte.
+Kryptografie wird auf vielfältige Weise für sichere Kommunikation eingesetzt. Wenn du diese Seite auf GitHub liest, fällt dir vielleicht auf, dass die Website-Adresse mit *HTTPS*, beginnt. Das bedeutet, dass die Kommunikation zwischen deinem Browser und den Webservern von GitHub verschlüsselt ist. Selbst wenn jemand den Internetverkehr zwischen deinem Browser und GitHub mitlesen könnte, wären die Daten für diese Person nicht lesbar, da sie verschlüsselt sind. Vielleicht verschlüsselt dein Computer sogar alle Daten auf deiner Festplatte, sodass jemand, der sie stiehlt, ohne dein Passwort keine deiner Daten lesen kann.
 
 > 🎓 HTTPS steht für HyperText Transfer Protocol **Secure**
 
-Leider ist nicht alles sicher. Einige Geräte haben keine Sicherheit, andere sind mit leicht zu knackenden Schlüsseln gesichert, oder manchmal verwenden sogar alle Geräte desselben Typs denselben Schlüssel. Es gibt Berichte über sehr persönliche IoT-Geräte, die alle dasselbe Passwort haben, um sich über WLAN oder Bluetooth zu verbinden. Wenn Sie sich mit Ihrem eigenen Gerät verbinden können, können Sie sich auch mit dem eines anderen verbinden. Sobald Sie verbunden sind, könnten Sie auf sehr private Daten zugreifen oder die Kontrolle über deren Gerät übernehmen.
+Leider ist nicht alles sicher. Manche Geräte bieten keinerlei Sicherheit, andere sind mit leicht zu knackenden Schlüsseln geschützt oder verwenden manchmal sogar alle denselben Schlüssel für Geräte desselben Typs. Es gibt Berichte über sehr persönliche IoT-Geräte, die alle dasselbe Passwort für die Verbindung über WLAN oder Bluetooth verwenden. Wenn du dich mit deinem eigenen Gerät verbinden kannst, kannst du dich auch mit dem Gerät einer anderen Person verbinden. Nach der Verbindung könntest du auf sehr private Daten zugreifen oder das Gerät der anderen Person steuern.
 
-> 💁 Trotz der Komplexität moderner Kryptographie und der Behauptungen, dass das Knacken von Verschlüsselung Milliarden von Jahren dauern könnte, hat der Aufstieg des Quantencomputings die Möglichkeit eröffnet, alle bekannten Verschlüsselungen in sehr kurzer Zeit zu brechen!
+> 💁 Trotz der Komplexität moderner Kryptografie und der Behauptung, dass das Knacken einer Verschlüsselung Milliarden von Jahren dauern kann, hat der Aufstieg des Quantencomputings die Möglichkeit eröffnet, alle bekannten Verschlüsselungsverfahren in sehr kurzer Zeit zu knacken.!
 
 ### Symmetrische und asymmetrische Schlüssel
 
-Verschlüsselung gibt es in zwei Typen – symmetrisch und asymmetrisch.
+Es gibt zwei Arten der Verschlüsselung – symmetrische und asymmetrische.
 
-**Symmetrische** Verschlüsselung verwendet denselben Schlüssel, um die Daten zu verschlüsseln und zu entschlüsseln. Sowohl der Sender als auch der Empfänger müssen denselben Schlüssel kennen. Dies ist die am wenigsten sichere Art, da der Schlüssel irgendwie geteilt werden muss. Damit ein Sender eine verschlüsselte Nachricht an einen Empfänger senden kann, muss der Sender dem Empfänger zuerst den Schlüssel senden.
+**Symmetrische** Verschlüsselung verwendet denselben Schlüssel, um Daten zu ver- und entschlüsseln. Sowohl der Absender als auch der Empfänger müssen denselben Schlüssel kennen. Dies ist die unsicherste Art, da der Schlüssel irgendwie geteilt werden muss. Bevor ein Absender eine verschlüsselte Nachricht an einen Empfänger senden kann, muss er diesem möglicherweise zuerst den Schlüssel übermitteln.
 
-![Symmetrische Schlüsselverschlüsselung verwendet denselben Schlüssel, um eine Nachricht zu verschlüsseln und zu entschlüsseln](../../../../../translated_images/de/send-message-symmetric-key.a2e8ad0d495896ff.webp)
+![Bei der Verschlüsselung mit einem symmetrischen Schlüssel wird derselbe Schlüssel zum Ver- und Entschlüsseln einer Nachricht verwendet](../../../../../translated_images/de/send-message-symmetric-key.a2e8ad0d495896ff.webp)
 
-Wenn der Schlüssel während der Übertragung gestohlen wird oder der Sender oder Empfänger gehackt wird und der Schlüssel gefunden wird, kann die Verschlüsselung geknackt werden.
+Wird der Schlüssel während der Übertragung gestohlen oder werden der Absender oder der Empfänger gehackt und der Schlüssel entdeckt, kann die Verschlüsselung geknackt werden.
 
-![Symmetrische Schlüsselverschlüsselung ist nur sicher, wenn ein Hacker den Schlüssel nicht erhält – wenn doch, kann er die Nachricht abfangen und entschlüsseln](../../../../../translated_images/de/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
+![Die Verschlüsselung mit einem symmetrischen Schlüssel ist nur sicher, solange ein Hacker nicht an den Schlüssel gelangt – andernfalls kann er die Nachricht abfangen und entschlüsseln.](../../../../../translated_images/de/send-message-symmetric-key-hacker.e7cb53db1707adfb.webp)
 
-**Asymmetrische** Verschlüsselung verwendet 2 Schlüssel – einen Verschlüsselungsschlüssel und einen Entschlüsselungsschlüssel, die als öffentliches/privates Schlüsselpaar bezeichnet werden. Der öffentliche Schlüssel wird verwendet, um die Nachricht zu verschlüsseln, kann aber nicht verwendet werden, um sie zu entschlüsseln. Der private Schlüssel wird verwendet, um die Nachricht zu entschlüsseln, kann aber nicht verwendet werden, um sie zu verschlüsseln.
+**Asymmetrische** Verschlüsselung verwendet zwei Schlüssel – einen Verschlüsselungs- und einen Entschlüsselungsschlüssel, die als öffentlicher/privater Schlüsselpaar bezeichnet werden. Mit dem öffentlichen Schlüssel wird die Nachricht verschlüsselt, aber nicht entschlüsselt. Mit dem privaten Schlüssel wird sie entschlüsselt, aber nicht verschlüsselt.
 
-![Asymmetrische Verschlüsselung verwendet unterschiedliche Schlüssel zum Verschlüsseln und Entschlüsseln. Der Verschlüsselungsschlüssel wird an alle Nachrichtensender gesendet, damit sie eine Nachricht verschlüsseln können, bevor sie sie an den Empfänger senden, der die Schlüssel besitzt](../../../../../translated_images/de/send-message-asymmetric.7abe327c62615b8c.webp)
+![Bei der asymmetrischen Verschlüsselung werden unterschiedliche Schlüssel zum Ver- und Entschlüsseln verwendet. Der Verschlüsselungsschlüssel wird an alle Absender von Nachrichten weitergegeben, damit sie eine Nachricht vor dem Senden an den Empfänger, der die Schlüssel besitzt, verschlüsseln können.](../../../../../translated_images/de/send-message-asymmetric.7abe327c62615b8c.webp)
 
-Der Empfänger teilt seinen öffentlichen Schlüssel, und der Sender verwendet diesen, um die Nachricht zu verschlüsseln. Sobald die Nachricht gesendet wird, entschlüsselt der Empfänger sie mit seinem privaten Schlüssel. Asymmetrische Verschlüsselung ist sicherer, da der private Schlüssel vom Empfänger privat gehalten und niemals geteilt wird. Jeder kann den öffentlichen Schlüssel haben, da er nur zum Verschlüsseln von Nachrichten verwendet werden kann.
+Der Empfänger gibt seinen öffentlichen Schlüssel weiter, und der Absender verwendet ihn zum Verschlüsseln der Nachricht. Nach dem Senden entschlüsselt der Empfänger sie mit seinem privaten Schlüssel. Die asymmetrische Verschlüsselung ist sicherer, da der private Schlüssel beim Empfänger geheim bleibt und niemals weitergegeben wird. Jeder kann den öffentlichen Schlüssel besitzen, da er nur zum Verschlüsseln von Nachrichten verwendet werden kann.
 
-Symmetrische Verschlüsselung ist schneller als asymmetrische Verschlüsselung, asymmetrische ist sicherer. Einige Systeme verwenden beide – asymmetrische Verschlüsselung, um den symmetrischen Schlüssel zu verschlüsseln und zu teilen, und dann den symmetrischen Schlüssel, um alle Daten zu verschlüsseln. Dies macht es sicherer, den symmetrischen Schlüssel zwischen Sender und Empfänger zu teilen, und schneller beim Verschlüsseln und Entschlüsseln von Daten.
+Symmetrische Verschlüsselung ist schneller als asymmetrische, asymmetrische ist jedoch sicherer. Manche Systeme verwenden beides: Sie nutzen asymmetrische Verschlüsselung, um den symmetrischen Schlüssel zu verschlüsseln und weiterzugeben, und anschließend den symmetrischen Schlüssel, um alle Daten zu verschlüsseln. So lässt sich der symmetrische Schlüssel sicherer zwischen Absender und Empfänger teilen und Daten lassen sich schneller ver- und entschlüsseln.
 
-## Sichern Sie Ihre IoT-Geräte
+## Schütze deine IoT-Geräte
 
-IoT-Geräte können mit symmetrischer oder asymmetrischer Verschlüsselung gesichert werden. Symmetrisch ist einfacher, aber weniger sicher.
+IoT-Geräte lassen sich mit symmetrischer oder asymmetrischer Verschlüsselung schützen. Die symmetrische Verschlüsselung ist einfacher, aber weniger sicher.
 
 ### Symmetrische Schlüssel
 
-Als Sie Ihr IoT-Gerät eingerichtet haben, um mit IoT Hub zu interagieren, haben Sie eine Verbindungszeichenfolge verwendet. Eine Beispiel-Verbindungszeichenfolge ist:
+Als du dein IoT-Gerät für die Kommunikation mit IoT Hub eingerichtet hast, hast du eine Verbindungszeichenfolge verwendet. Eine beispielhafte Verbindungszeichenfolge sieht so aus:
 
 ```output
 HostName=soil-moisture-sensor.azure-devices.net;DeviceId=soil-moisture-sensor;SharedAccessKey=Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=
 ```
 
-Diese Verbindungszeichenfolge besteht aus drei Teilen, die durch Semikolons getrennt sind, wobei jeder Teil ein Schlüssel und ein Wert ist:
+Diese Verbindungszeichenfolge besteht aus drei durch Semikolons getrennten Teilen. Jeder Teil enthält einen Schlüssel und einen Wert:
 
 | Schlüssel | Wert | Beschreibung |
 | --- | ----- | ----------- |
-| HostName | `soil-moisture-sensor.azure-devices.net` | Die URL des IoT Hub |
+| HostName | `soil-moisture-sensor.azure-devices.net` | Die URL von IoT Hub |
 | DeviceId | `soil-moisture-sensor` | Die eindeutige ID des Geräts |
-| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Ein symmetrischer Schlüssel, der dem Gerät und dem IoT Hub bekannt ist |
+| SharedAccessKey | `Bhry+ind7kKEIDxubK61RiEHHRTrPl7HUow8cEm/mU0=` | Ein symmetrischer Schlüssel, der dem Gerät und IoT Hub bekannt ist |
 
-Der letzte Teil dieser Verbindungszeichenfolge, der `SharedAccessKey`, ist der symmetrische Schlüssel, der sowohl dem Gerät als auch dem IoT Hub bekannt ist. Dieser Schlüssel wird niemals vom Gerät an die Cloud oder von der Cloud an das Gerät gesendet. Stattdessen wird er verwendet, um gesendete oder empfangene Daten zu verschlüsseln.
+Der letzte Teil dieser Verbindungszeichenfolge, `SharedAccessKey`, ist der symmetrische Schlüssel, der sowohl dem Gerät als auch IoT Hub bekannt ist. Dieser Schlüssel wird niemals vom Gerät an die Cloud oder von der Cloud an das Gerät gesendet. Stattdessen wird er zum Verschlüsseln der gesendeten oder empfangenen Daten verwendet.
 
-✅ Machen Sie ein Experiment. Was denken Sie, wird passieren, wenn Sie den `SharedAccessKey`-Teil der Verbindungszeichenfolge ändern, wenn Sie Ihr IoT-Gerät verbinden? Probieren Sie es aus.
+✅ Führe ein Experiment durch. Was glaubst du, passiert, wenn du den `SharedAccessKey` Teil der Verbindungszeichenfolge änderst, während du dein IoT-Gerät verbindest? Probiere es aus.
 
-Wenn das Gerät zum ersten Mal versucht, eine Verbindung herzustellen, sendet es ein Shared Access Signature (SAS)-Token, das aus der URL des IoT Hub, einem Zeitstempel, zu dem die Zugriffssignatur abläuft (normalerweise 1 Tag ab der aktuellen Zeit), und einer Signatur besteht. Diese Signatur besteht aus der URL und der Ablaufzeit, die mit dem Shared Access Key aus der Verbindungszeichenfolge verschlüsselt wurden.
+Wenn das Gerät zum ersten Mal versucht, eine Verbindung herzustellen, sendet es eine Shared Access Signature ( (SAS) )-Token, das die URL von IoT Hub, einen Zeitstempel für den Ablauf der Zugriffssignatur (normalerweise einen Tag nach der aktuellen Zeit)und eine Signatur enthält. Diese Signatur besteht aus der URL und dem Ablaufzeitpunkt, die mit dem gemeinsamen Zugriffsschlüssel aus der Verbindungszeichenfolge verschlüsselt wurden.
 
-Der IoT Hub entschlüsselt diese Signatur mit dem Shared Access Key, und wenn der entschlüsselte Wert mit der URL und dem Ablauf übereinstimmt, darf das Gerät eine Verbindung herstellen. Es überprüft auch, ob die aktuelle Zeit vor dem Ablauf liegt, um zu verhindern, dass ein bösartiges Gerät das SAS-Token eines echten Geräts erfasst und verwendet.
+IoT Hub entschlüsselt diese Signatur mit dem gemeinsamen Zugriffsschlüssel. Stimmen der entschlüsselte Wert mit der URL und dem Ablaufzeitpunkt überein, darf das Gerät eine Verbindung herstellen. Außerdem wird überprüft, ob der aktuelle Zeitpunkt vor dem Ablauf liegt. So wird verhindert, dass ein bösartiges Gerät das SAS-Token eines echten Geräts abfängt und verwendet.
 
-Dies ist eine elegante Möglichkeit, den Sender zu verifizieren. Durch das Senden einiger bekannter Daten sowohl in entschlüsselter als auch verschlüsselter Form kann der Server das Gerät verifizieren, indem er sicherstellt, dass beim Entschlüsseln der verschlüsselten Daten das Ergebnis mit der entschlüsselten Version übereinstimmt, die gesendet wurde. Wenn es übereinstimmt, haben sowohl der Sender als auch der Empfänger denselben symmetrischen Verschlüsselungsschlüssel.
-💁 Aufgrund der Ablaufzeit muss Ihr IoT-Gerät die genaue Uhrzeit kennen, die normalerweise von einem [NTP](https://wikipedia.org/wiki/Network_Time_Protocol)-Server abgerufen wird. Wenn die Uhrzeit nicht korrekt ist, schlägt die Verbindung fehl.
-Nach der Verbindung werden alle Daten, die vom Gerät an den IoT Hub oder vom IoT Hub an das Gerät gesendet werden, mit dem gemeinsam genutzten Zugriffsschlüssel verschlüsselt.
+Dies ist eine elegante Möglichkeit, zu überprüfen, ob der Absender das richtige Gerät ist. Wenn bekannte Daten sowohl in entschlüsselter als auch in verschlüsselter Form gesendet werden, kann der Server das Gerät überprüfen, indem er sicherstellt, dass das Ergebnis beim Entschlüsseln der verschlüsselten Daten mit der gesendeten entschlüsselten Version übereinstimmt. Stimmt es überein, verfügen Absender und Empfänger über denselben symmetrischen Verschlüsselungsschlüssel.
 
-✅ Was denkst du, was passiert, wenn mehrere Geräte denselben Verbindungsstring verwenden?
+> 💁 Wegen des Ablaufzeitpunkts muss dein IoT-Gerät die genaue Uhrzeit kennen, die normalerweise von einem [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) Server abgerufen wird. Ist die Uhrzeit nicht korrekt, schlägt die Verbindung fehl.
 
-> 💁 Es ist eine schlechte Sicherheitspraktik, diesen Schlüssel im Code zu speichern. Wenn ein Hacker Zugriff auf deinen Quellcode erhält, kann er den Schlüssel stehlen. Außerdem wird es schwieriger, den Code zu veröffentlichen, da du den Schlüssel für jedes Gerät aktualisieren und neu kompilieren müsstest. Es ist besser, diesen Schlüssel aus einem Hardware-Sicherheitsmodul zu laden – einem Chip auf dem IoT-Gerät, der verschlüsselte Werte speichert, die von deinem Code gelesen werden können.
+Nach dem Verbindungsaufbau werden alle Daten, die vom Gerät an IoT Hub oder von IoT Hub an das Gerät gesendet werden, mit dem gemeinsamen Zugriffsschlüssel verschlüsselt.
+
+✅ Was glaubst du, passiert, wenn mehrere Geräte dieselbe Verbindungszeichenfolge verwenden?
+
+> 💁 Es ist keine gute Sicherheitspraxis, diesen Schlüssel im Code zu speichern. Wenn ein Hacker an Ihren Quellcode gelangt, kann er auch Ihren Schlüssel erhalten. Bei der Veröffentlichung des Codes ist das ebenfalls schwieriger, da Sie ihn für jedes Gerät mit einem aktualisierten Schlüssel neu kompilieren müssten. Besser ist es, diesen Schlüssel aus einem Hardware-Sicherheitsmodul zu laden – einem Chip im IoT-Gerät, der verschlüsselte Werte speichert, die von Ihrem Code gelesen werden können.
 >
-> Beim Erlernen von IoT ist es oft einfacher, den Schlüssel im Code zu speichern, wie du es in einer früheren Lektion getan hast. Du musst jedoch sicherstellen, dass dieser Schlüssel nicht in öffentlichen Quellcodekontrollsystemen eingecheckt wird.
+> Beim Erlernen von IoT ist es oft einfacher, den Schlüssel wie in einer früheren Lektion im Code zu speichern. Sie müssen jedoch sicherstellen, dass dieser Schlüssel nicht in eine öffentliche Quellcodeverwaltung eingecheckt wird.
 
-Geräte haben 2 Schlüssel und 2 entsprechende Verbindungsstrings. Dies ermöglicht es, die Schlüssel zu rotieren – also von einem Schlüssel auf einen anderen zu wechseln, falls der erste kompromittiert wird, und den ersten Schlüssel neu zu generieren.
+Geräte verfügen über zwei Schlüssel und zwei entsprechende Verbindungszeichenfolgen. So können Sie die Schlüssel rotieren, also von einem Schlüssel zu einem anderen wechseln, falls der erste kompromittiert wird, und den ersten Schlüssel neu generieren.
 
 ### X.509-Zertifikate
 
-Wenn du asymmetrische Verschlüsselung mit einem öffentlichen/privaten Schlüsselpaar verwendest, musst du deinen öffentlichen Schlüssel jedem zur Verfügung stellen, der dir Daten senden möchte. Das Problem ist: Wie kann der Empfänger deines Schlüssels sicher sein, dass es tatsächlich dein öffentlicher Schlüssel ist und nicht jemand, der sich als dich ausgibt? Anstatt einen Schlüssel bereitzustellen, kannst du deinen öffentlichen Schlüssel in einem Zertifikat bereitstellen, das von einer vertrauenswürdigen dritten Partei, einem sogenannten X.509-Zertifikat, verifiziert wurde.
+Wenn Sie asymmetrische Verschlüsselung mit einem öffentlichen/privaten Schlüsselpaar verwenden, müssen Sie Ihren öffentlichen Schlüssel allen mitteilen, die Ihnen Daten senden möchten. Das Problem ist: Wie kann der Empfänger Ihres Schlüssels sicher sein, dass es sich tatsächlich um Ihren öffentlichen Schlüssel handelt und nicht um den einer anderen Person, die sich als Sie ausgibt? Statt einen Schlüssel bereitzustellen, können Sie Ihren öffentlichen Schlüssel in einem Zertifikat bereitstellen, das von einer vertrauenswürdigen dritten Partei überprüft wurde und als X.509-Zertifikat bezeichnet wird.
 
-X.509-Zertifikate sind digitale Dokumente, die den öffentlichen Schlüsselteil des öffentlichen/privaten Schlüsselpaares enthalten. Sie werden normalerweise von einer Reihe vertrauenswürdiger Organisationen, den sogenannten [Zertifizierungsstellen](https://wikipedia.org/wiki/Certificate_authority) (CAs), ausgestellt und digital von der CA signiert, um anzuzeigen, dass der Schlüssel gültig ist und von dir stammt. Du vertraust dem Zertifikat und dem öffentlichen Schlüssel, weil du der CA vertraust – ähnlich wie du einem Reisepass oder Führerschein vertraust, weil du dem ausstellenden Land vertraust. Zertifikate kosten Geld, daher kannst du auch ein "selbstsigniertes" Zertifikat erstellen, das von dir selbst signiert wurde, z. B. für Testzwecke.
+X.509-Zertifikate sind digitale Dokumente, die den Teil des öffentlichen Schlüssels eines öffentlichen/privaten Schlüsselpaars enthalten. Sie werden üblicherweise von einer von mehreren vertrauenswürdigen Organisationen ausgestellt, den sogenannten [Zertifizierungsstellen](https://wikipedia.org/wiki/Certificate_authority) (CAs), und von der CA digital signiert, um anzugeben, dass der Schlüssel gültig ist und von Ihnen stammt. Sie vertrauen dem Zertifikat und darauf, dass der öffentliche Schlüssel von der Person stammt, die im Zertifikat genannt wird, weil Sie der CA vertrauen – ähnlich wie Sie einem Reisepass oder Führerschein vertrauen, weil Sie dem ausstellenden Land vertrauen. Zertifikate kosten Geld. Zu Testzwecken können Sie daher auch ein Zertifikat selbst erstellen und signieren – also ein selbstsigniertes Zertifikat erstellen.
 
-> 💁 Du solltest niemals ein selbstsigniertes Zertifikat für eine Produktionsumgebung verwenden.
+> 💁 Verwenden Sie niemals ein selbstsigniertes Zertifikat für eine Produktivversion.
 
-Diese Zertifikate enthalten eine Reihe von Feldern, darunter Informationen darüber, von wem der öffentliche Schlüssel stammt, Details zur ausstellenden CA, die Gültigkeitsdauer und den öffentlichen Schlüssel selbst. Bevor du ein Zertifikat verwendest, ist es eine gute Praxis, es zu überprüfen, indem du sicherstellst, dass es von der ursprünglichen CA signiert wurde.
+Diese Zertifikate enthalten mehrere Felder, darunter Angaben dazu, von wem der öffentliche Schlüssel stammt, Informationen zur ausstellenden CA, die Gültigkeitsdauer und den öffentlichen Schlüssel selbst. Es empfiehlt sich, ein Zertifikat vor der Verwendung zu überprüfen, indem Sie kontrollieren, ob es von der ursprünglichen CA signiert wurde.
 
-✅ Eine vollständige Liste der Felder im Zertifikat findest du im [Microsoft-Tutorial zu X.509-Zertifikaten](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields).
+✅ Eine vollständige Liste der Felder im Zertifikat finden Sie im [Microsoft-Tutorial Understanding X.509 Public Key Certificates](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-certificates?WT.mc_id=academic-17441-jabenn#certificate-fields)
 
-Bei der Verwendung von X.509-Zertifikaten haben sowohl der Sender als auch der Empfänger ihre eigenen öffentlichen und privaten Schlüssel sowie X.509-Zertifikate, die den öffentlichen Schlüssel enthalten. Sie tauschen dann irgendwie X.509-Zertifikate aus, verwenden die öffentlichen Schlüssel des jeweils anderen, um die gesendeten Daten zu verschlüsseln, und ihren eigenen privaten Schlüssel, um die empfangenen Daten zu entschlüsseln.
+Bei der Verwendung von X.509-Zertifikaten verfügen sowohl Sender als auch Empfänger über eigene öffentliche und private Schlüssel sowie jeweils über X.509-Zertifikate, die den öffentlichen Schlüssel enthalten. Anschließend tauschen sie ihre X.509-Zertifikate auf irgendeine Weise aus. Sie verwenden dabei die öffentlichen Schlüssel des jeweils anderen, um die gesendeten Daten zu verschlüsseln, und den eigenen privaten Schlüssel, um die empfangenen Daten zu entschlüsseln.
 
-![Anstatt einen öffentlichen Schlüssel zu teilen, kannst du ein Zertifikat teilen. Der Nutzer des Zertifikats kann überprüfen, dass es von dir stammt, indem er bei der Zertifizierungsstelle nachfragt, die es signiert hat.](../../../../../translated_images/de/send-message-certificate.9cc576ac1e46b76e.webp)
+![Anstatt einen öffentlichen Schlüssel weiterzugeben, können Sie ein Zertifikat weitergeben. Der Nutzer des Zertifikats kann überprüfen, ob es von Ihnen stammt, indem er sich an die Zertifizierungsstelle wendet, die es signiert hat.](../../../../../translated_images/de/send-message-certificate.9cc576ac1e46b76e.webp)
 
-Ein großer Vorteil der Verwendung von X.509-Zertifikaten ist, dass sie zwischen Geräten geteilt werden können. Du kannst ein Zertifikat erstellen, es in den IoT Hub hochladen und für alle deine Geräte verwenden. Jedes Gerät muss dann nur den privaten Schlüssel kennen, um die Nachrichten zu entschlüsseln, die es vom IoT Hub erhält.
+Ein großer Vorteil von X.509-Zertifikaten ist, dass sie geräteübergreifend verwendet werden können. Sie können ein Zertifikat erstellen, es in IoT Hub hochladen und für alle Ihre Geräte verwenden. Jedes Gerät muss dann nur den privaten Schlüssel kennen, um die von IoT Hub empfangenen Nachrichten zu entschlüsseln.
 
-Das Zertifikat, das dein Gerät verwendet, um Nachrichten zu verschlüsseln, die es an den IoT Hub sendet, wird von Microsoft veröffentlicht. Es ist dasselbe Zertifikat, das viele Azure-Dienste verwenden, und ist manchmal in die SDKs integriert.
+Das Zertifikat, das Ihr Gerät zum Verschlüsseln der an IoT Hub gesendeten Nachrichten verwendet, wird von Microsoft veröffentlicht. Es ist dasselbe Zertifikat, das viele Azure-Dienste verwenden, und ist manchmal in die SDKs integriert.
 
-> 💁 Denke daran: Ein öffentlicher Schlüssel ist genau das – öffentlich. Der öffentliche Schlüssel von Azure kann nur verwendet werden, um Daten zu verschlüsseln, die an Azure gesendet werden, nicht um sie zu entschlüsseln. Daher kann er überall geteilt werden, auch im Quellcode. Zum Beispiel kannst du ihn im [Azure IoT C SDK Quellcode](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c) sehen.
+> 💁 Denken Sie daran: Ein öffentlicher Schlüssel ist genau das – öffentlich. Der öffentliche Azure-Schlüssel kann nur zum Verschlüsseln von an Azure gesendeten Daten verwendet werden, nicht zum Entschlüsseln. Daher kann er überall weitergegeben werden, auch im Quellcode. Sie finden ihn zum Beispiel im [Quellcode des Azure IoT C SDK](https://github.com/Azure/azure-iot-sdk-c/blob/master/certs/certs.c).
 
-✅ Es gibt viele Fachbegriffe im Zusammenhang mit X.509-Zertifikaten. Du kannst die Definitionen einiger Begriffe im [Leitfaden für X.509-Zertifikatsjargon für Laien](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn) nachlesen.
+✅ Bei X.509-Zertifikaten gibt es viele Fachbegriffe. Definitionen einiger Begriffe, denen Sie begegnen könnten, finden Sie in [The layman’s guide to X.509 certificate jargon](https://techcommunity.microsoft.com/t5/internet-of-things/the-layman-s-guide-to-x-509-certificate-jargon/ba-p/2203540?WT.mc_id=academic-17441-jabenn)
 
-## X.509-Zertifikat erstellen und verwenden
+## Ein X.509-Zertifikat generieren und verwenden
 
-Die Schritte zur Erstellung eines X.509-Zertifikats sind:
+Die Schritte zum Generieren eines X.509-Zertifikats sind:
 
-1. Erstelle ein öffentliches/privates Schlüsselpaar. Einer der am häufigsten verwendeten Algorithmen zur Erstellung eines solchen Schlüsselpaares ist [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem)) (RSA).
+1. Erstellen Sie ein öffentliches/privates Schlüsselpaar. Einer der am weitesten verbreiteten Algorithmen zum Generieren eines öffentlichen/privaten Schlüsselpaars heißt [Rivest–Shamir–Adleman](https://wikipedia.org/wiki/RSA_(cryptosystem))(RSA).
 
-1. Reiche den öffentlichen Schlüssel mit zugehörigen Daten zur Signierung ein, entweder bei einer CA oder durch Selbstsignierung.
+1. Reichen Sie den öffentlichen Schlüssel mit den zugehörigen Daten zur Signierung ein – entweder bei einer CA oder durch Selbstsignierung.
 
-Die Azure CLI bietet Befehle, um eine neue Geräteidentität im IoT Hub zu erstellen und automatisch das öffentliche/privates Schlüsselpaar zu generieren sowie ein selbstsigniertes Zertifikat zu erstellen.
+Die Azure CLI enthält Befehle zum Erstellen einer neuen Geräteidentität in IoT Hub. Dabei werden automatisch das öffentliche/private Schlüsselpaar generiert und ein selbstsigniertes Zertifikat erstellt.
 
-> 💁 Wenn du die Schritte im Detail sehen möchtest, anstatt die Azure CLI zu verwenden, findest du sie im [OpenSSL-Tutorial zur Erstellung selbstsignierter Zertifikate in der Microsoft IoT Hub-Dokumentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn).
+> 💁 Wenn Sie die einzelnen Schritte im Detail sehen möchten, anstatt die Azure CLI zu verwenden, finden Sie diese im Tutorial [Using OpenSSL to create self-signed certificates in der Microsoft IoT Hub-Dokumentation](https://docs.microsoft.com/azure/iot-hub/tutorial-x509-self-sign?WT.mc_id=academic-17441-jabenn)
 
-### Aufgabe – Geräteidentität mit einem X.509-Zertifikat erstellen
+### Aufgabe – eine Geräteidentität mit einem X.509-Zertifikat erstellen
 
-1. Führe den folgenden Befehl aus, um die neue Geräteidentität zu registrieren und automatisch die Schlüssel und Zertifikate zu generieren:
+1. Führen Sie den folgenden Befehl aus, um die neue Geräteidentität zu registrieren und dabei automatisch Schlüssel und Zertifikate zu generieren:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor-x509 \
@@ -189,46 +191,50 @@ Die Azure CLI bietet Befehle, um eine neue Geräteidentität im IoT Hub zu erste
                                       --hub-name <hub_name>
     ```
 
-    Ersetze `<hub_name>` durch den Namen, den du für deinen IoT Hub verwendet hast.
+    Ersetzen Sie `<hub_name>` durch den Namen Ihres IoT Hub.
 
-    Dadurch wird ein Gerät mit der ID `soil-moisture-sensor-x509` erstellt, um es von der Geräteidentität zu unterscheiden, die du in der letzten Lektion erstellt hast. Dieser Befehl erstellt außerdem 2 Dateien im aktuellen Verzeichnis:
+    This will create a device with an ID of `soil-moisture-sensor-x509` to distinguish from the device identity you created in the last lesson. This command will also create 2 files in the current directory:
 
-    * `soil-moisture-sensor-x509-key.pem` – diese Datei enthält den privaten Schlüssel für das Gerät.
-    * `soil-moisture-sensor-x509-cert.pem` – dies ist die X.509-Zertifikatsdatei für das Gerät.
+    * `soil-moisture-sensor-x509-key.pem` - this file contains the private key for the device.
+    * `soil-moisture-sensor-x509-cert.pem` - this is the X.509 certificate file for the device.
 
-    Bewahre diese Dateien sicher auf! Die Datei mit dem privaten Schlüssel sollte nicht in öffentliche Quellcodekontrollsysteme eingecheckt werden.
+    Keep these files safe! The private key file should not be checked into public source code control.
 
-### Aufgabe – Verwende das X.509-Zertifikat in deinem Gerätekode
+### Aufgabe – das X.509-Zertifikat in Ihrem Gerätecode verwenden
 
-Arbeite die entsprechende Anleitung durch, um dein IoT-Gerät mit dem X.509-Zertifikat mit der Cloud zu verbinden:
+Befolgen Sie die entsprechende Anleitung, um Ihr IoT-Gerät mithilfe des X.509-Zertifikats mit der Cloud zu verbinden:
 
-* [Arduino - Wio Terminal](wio-terminal-x509.md)
-* [Einplatinencomputer - Raspberry Pi/virtuelles IoT-Gerät](single-board-computer-x509.md)
+* [Arduino – Wio Terminal](wio-terminal-x509.md)
+* [Einplatinencomputer – Raspberry Pi/Virtuelles IoT-Gerät](single-board-computer-x509.md)
 
 ---
 
 ## 🚀 Herausforderung
 
-Es gibt mehrere Möglichkeiten, Azure-Dienste wie Ressourcengruppen und IoT Hubs zu erstellen, zu verwalten und zu löschen. Eine Möglichkeit ist das [Azure-Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – eine webbasierte Oberfläche, die dir eine GUI zur Verwaltung deiner Azure-Dienste bietet.
+Es gibt mehrere Möglichkeiten, Azure-Dienste wie Ressourcengruppen und IoT Hubs zu erstellen, zu verwalten und zu löschen. Eine davon ist das [Azure-Portal](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) – eine webbasierte Oberfläche mit grafischer Benutzeroberfläche zur Verwaltung Ihrer Azure-Dienste.
 
-Gehe zu [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) und erkunde das Portal. Versuche, einen IoT Hub über das Portal zu erstellen und ihn anschließend zu löschen.
+Rufen Sie [portal.azure.com](https://portal.azure.com?WT.mc_id=academic-17441-jabenn) auf und sehen Sie sich das Portal an. Versuchen Sie, über das Portal einen IoT Hub zu erstellen und ihn anschließend zu löschen.
 
-**Tipp** – Wenn du Dienste über das Portal erstellst, musst du nicht im Voraus eine Ressourcengruppe erstellen. Eine Ressourcengruppe kann während der Diensterstellung erstellt werden. Stelle sicher, dass du sie löschst, wenn du fertig bist!
+**Tipp** – wenn Sie Dienste über das Portal erstellen, müssen Sie nicht vorab eine Ressourcengruppe anlegen. Sie können eine beim Erstellen des Dienstes erstellen. Denken Sie daran, sie nach Abschluss zu löschen.!
 
-Du findest viele Dokumentationen, Tutorials und Anleitungen zum Azure-Portal in der [Azure-Portal-Dokumentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
+Viele Dokumentationen, Tutorials und Anleitungen zum Azure-Portal finden Sie in der [Azure-Portal-Dokumentation](https://docs.microsoft.com/azure/azure-portal/?WT.mc_id=academic-17441-jabenn).
 
-## Quiz nach der Vorlesung
+## Quiz nach der Lektion
 
-[Quiz nach der Vorlesung](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
+[Quiz nach der Lektion](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/20)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-* Lies die Geschichte der Kryptographie auf der [Wikipedia-Seite zur Geschichte der Kryptographie](https://wikipedia.org/wiki/History_of_cryptography).
-* Informiere dich über X.509-Zertifikate auf der [Wikipedia-Seite zu X.509](https://wikipedia.org/wiki/X.509).
+* Lesen Sie auf der folgenden Seite mehr über die Geschichte der Kryptografie: [Wikipedia-Seite zur Geschichte der Kryptografie](https://wikipedia.org/wiki/History_of_cryptography).
+* Lesen Sie auf der folgenden Seite mehr über X.509-Zertifikate: [Wikipedia-Seite zu X.509](https://wikipedia.org/wiki/X.509).
 
 ## Aufgabe
 
-[Erstelle ein neues IoT-Gerät](assignment.md)
+[Ein neues IoT-Gerät erstellen](assignment.md)
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

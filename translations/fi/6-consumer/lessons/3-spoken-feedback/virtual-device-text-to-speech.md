@@ -1,24 +1,24 @@
-# Teksti puheeksi - Virtuaalinen IoT-laite
+# Tekstistä puheeksi – virtuaalinen IoT-laite
 
-Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tekstin puheeksi käyttämällä puhepalvelua.
+Tässä oppitunnin osassa kirjoitat koodia, joka muuntaa tekstin puheeksi puhepalvelun avulla.
 
-## Muunna teksti puheeksi
+## Tekstin muuntaminen puheeksi
 
-Puhepalveluiden SDK, jota käytit viime oppitunnilla muuntaaksesi puheen tekstiksi, voidaan käyttää tekstin muuntamiseen takaisin puheeksi. Kun pyydät puhetta, sinun täytyy määrittää käytettävä ääni, sillä puhetta voidaan tuottaa monilla eri äänillä.
+Edellisellä oppitunnilla käyttämääsi puhepalveluiden SDK:ta, jolla muunnettiin puhetta tekstiksi, voidaan käyttää myös tekstin muuntamiseen takaisin puheeksi. Puhetta pyydettäessä on määritettävä käytettävä ääni, sillä puhetta voidaan tuottaa monilla eri äänillä.
 
-Jokainen kieli tukee useita eri ääniä, ja voit saada listan tuetuista äänistä kullekin kielelle puhepalveluiden SDK:sta.
+Kukin kieli tukee useita eri ääniä, ja kunkin kielen tuettujen äänien luettelon saa puhepalveluiden SDK:sta.
 
-### Tehtävä - muunna teksti puheeksi
+### Tehtävä – tekstin muuntaminen puheeksi
 
-1. Avaa `smart-timer`-projekti VS Codessa ja varmista, että virtuaalinen ympäristö on ladattu terminaaliin.
+1. Avaa `smart-timer` -projekti VS Codessa ja varmista, että virtuaaliympäristö on aktivoitu terminaalissa.
 
-1. Tuo `SpeechSynthesizer` `azure.cognitiveservices.speech`-paketista lisäämällä se olemassa oleviin tuonteihin:
+1. Tuo `SpeechSynthesizer` -paketista `azure.cognitiveservices.speech` lisäämällä se olemassa oleviin tuonteihin:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Luo `say`-funktion yläpuolelle puhekonfiguraatio, jota käytetään puhesyntetisaattorin kanssa:
+1. Luo `say` -funktion yläpuolelle puhekonfiguraatio puhesyntetisaattorin käyttöä varten:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Jokainen kieli tukee useita eri ääniä, ja voit saada listan tuetuista äänis
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Tämä käyttää samaa API-avainta, sijaintia ja kieltä, joita käytettiin tunnistimessa.
+    Tässä käytetään samaa API-avainta, sijaintia ja kieltä kuin tunnistimessa.
 
-1. Lisää tämän alle seuraava koodi, joka hakee äänen ja asettaa sen puhekonfiguraatioon:
+1. Lisää tämän alle seuraava koodi, jolla haetaan ääni ja asetetaan se puhekonfiguraatioon:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Jokainen kieli tukee useita eri ääniä, ja voit saada listan tuetuista äänis
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Tämä hakee listan kaikista saatavilla olevista äänistä ja löytää ensimmäisen äänen, joka vastaa käytettävää kieltä.
+    Tämä hakee luettelon kaikista käytettävissä olevista äänistä ja etsii sitten ensimmäisen käytettävän kielen kanssa yhteensopivan äänen.
 
-    > 💁 Voit saada täydellisen listan tuetuista äänistä [Microsoft Docsin kieli- ja äänitukidokumentaatiosta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Jos haluat käyttää tiettyä ääntä, voit poistaa tämän funktion ja kovakoodata äänen dokumentaatiosta löytyvän äänen nimen mukaan. Esimerkiksi:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Päivitä `say`-funktion sisältö luomaan SSML vastaukselle:
+1. Päivitä `say` -funktion sisältö niin, että se luo vastaukselle SSML:n:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Jokainen kieli tukee useita eri ääniä, ja voit saada listan tuetuista äänis
     ssml += '</speak>'
     ```
 
-1. Lisää tämän alle koodi, joka pysäyttää puhetunnistuksen, puhuu SSML:n ja käynnistää tunnistuksen uudelleen:
+1. Pysäytä tämän jälkeen puheentunnistus, puhu SSML ja käynnistä tunnistus sitten uudelleen:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Jokainen kieli tukee useita eri ääniä, ja voit saada listan tuetuista äänis
     recognizer.start_continuous_recognition()
     ```
 
-    Tunnistus pysäytetään tekstin puhumisen ajaksi, jotta ajastimen käynnistymisen ilmoitusta ei havaita, lähetetä LUIS:lle ja mahdollisesti tulkita uuden ajastimen asettamiseksi.
+    Tunnistus pysäytetään puheen ajaksi, jotta ajastimen käynnistymisestä annettua ilmoitusta ei havaittaisi, lähetettäisi LUIS-palveluun ja mahdollisesti tulkittaisi uuden ajastimen asettamista koskevaksi pyynnöksi.
 
-    > 💁 Voit testata tätä kommentoimalla tunnistuksen pysäyttämisen ja uudelleenkäynnistämisen rivit. Aseta yksi ajastin, ja saatat huomata, että ilmoitus asettaa uuden ajastimen, mikä aiheuttaa uuden ilmoituksen, joka asettaa uuden ajastimen, ja niin edelleen loputtomiin!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Suorita sovellus ja varmista, että funktiosovellus on myös käynnissä. Aseta ajastimia, ja kuulet puhutun vastauksen, joka kertoo, että ajastimesi on asetettu, ja toisen puhutun vastauksen, kun ajastin on valmis.
+1. Suorita sovellus ja varmista, että myös funktiosovellus on käynnissä. Aseta muutama ajastin. Kuulet puhevastauksen, jossa kerrotaan ajastimen asetuksesta, ja toisen puhevastauksen ajastimen päättyessä.
 
 > 💁 Löydät tämän koodin [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) -kansiosta.
 
-😀 Ajastinohjelmasi oli menestys!
+😀 Ajastinohjelmasi toimi!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

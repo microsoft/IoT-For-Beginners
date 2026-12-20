@@ -1,4 +1,4 @@
-# Controlează un releu - Wio Terminal
+# Controlul unui releu - Wio Terminal
 
 În această parte a lecției, vei adăuga un releu la Wio Terminal, pe lângă senzorul de umiditate a solului, și îl vei controla în funcție de nivelul de umiditate a solului.
 
@@ -6,11 +6,11 @@
 
 Wio Terminal are nevoie de un releu.
 
-Releul pe care îl vei folosi este un [releu Grove](https://www.seeedstudio.com/Grove-Relay.html), un releu normal-deschis (ceea ce înseamnă că circuitul de ieșire este deschis sau deconectat atunci când nu este trimis niciun semnal către releu) care poate gestiona circuite de ieșire de până la 250V și 10A.
+Releul pe care îl vei folosi este un [releu Grove](https://www.seeedstudio.com/Grove-Relay.html), un releu normal deschis (ceea ce înseamnă că circuitul de ieșire este deschis sau deconectat atunci când nu se transmite niciun semnal către releu) și poate suporta circuite de ieșire de până la 250 V și 10 A.
 
-Acesta este un actuator digital, deci se conectează la pini digitali pe Wio Terminal. Portul combinat analog/digital este deja utilizat cu senzorul de umiditate a solului, așa că acesta se conectează la celălalt port, care este un port combinat I2C și digital.
+Acesta este un actuator digital, deci se conectează la pinii digitali ai Wio Terminal. Portul analogic//digital combinat este deja utilizat de senzorul de umiditate a solului, așa că acesta se conectează la celălalt port, care este un port I<sub>2</sub>C și digital.
 
-### Conectează releul
+### Conectarea releului
 
 Releul Grove poate fi conectat la portul digital al Wio Terminal.
 
@@ -20,33 +20,33 @@ Conectează releul.
 
 ![Un releu Grove](../../../../../translated_images/ro/grove-relay.d426958ca210fbd0.webp)
 
-1. Introdu un capăt al unui cablu Grove în soclul releului. Acesta va intra doar într-un singur sens.
+1. Introdu un capăt al unui cablu Grove în mufa releului. Poate fi introdus într-un singur sens.
 
-1. Cu Wio Terminal deconectat de la computer sau de la altă sursă de alimentare, conectează celălalt capăt al cablului Grove la soclul din stânga al Wio Terminal, așa cum privești ecranul. Lasă senzorul de umiditate a solului conectat la soclul din dreapta.
+1. Cu Wio Terminal deconectat de la computer sau de la altă sursă de alimentare, conectează celălalt capăt al cablului Grove la mufa Grove din partea stângă a Wio Terminal, privind ecranul. Lasă senzorul de umiditate a solului conectat la mufa din dreapta.
 
-![Releul Grove conectat la soclul din stânga, iar senzorul de umiditate a solului conectat la soclul din dreapta](../../../../../translated_images/ro/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Releul Grove conectat la mufa din stânga, iar senzorul de umiditate a solului conectat la mufa din dreapta](../../../../../translated_images/ro/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Introdu senzorul de umiditate a solului în pământ, dacă nu este deja introdus din lecția anterioară.
+1. Introdu senzorul de umiditate a solului în sol, dacă nu ai făcut deja acest lucru în lecția anterioară.
 
-## Programează releul
+## Programarea releului
 
-Acum, Wio Terminal poate fi programat pentru a utiliza releul atașat.
+Acum poți programa Wio Terminal să folosească releul conectat.
 
 ### Sarcină
 
 Programează dispozitivul.
 
-1. Deschide proiectul `soil-moisture-sensor` din lecția anterioară în VS Code, dacă nu este deja deschis. Vei adăuga la acest proiect.
+1. Deschide `soil-moisture-sensor` proiectul din lecția anterioară în VS Code, dacă nu este deja deschis. Vei adăuga la acest proiect.
 
-2. Nu există o bibliotecă pentru acest actuator - este un actuator digital controlat printr-un semnal de nivel înalt sau scăzut. Pentru a-l porni, trimiți un semnal de nivel înalt către pin (3.3V), iar pentru a-l opri trimiți un semnal de nivel scăzut (0V). Poți face acest lucru folosind funcția [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) încorporată în Arduino. Începe prin a adăuga următorul cod la sfârșitul funcției `setup` pentru a configura portul combinat I2C/digital ca pin de ieșire pentru a trimite o tensiune către releu:
+2. Nu există o bibliotecă pentru acest actuator — este un actuator digital controlat printr-un semnal de nivel ridicat sau scăzut. Pentru a-l porni, trimiți un semnal de nivel ridicat pinului (3,3 V), iar pentru a-l opri trimiți un semnal de nivel scăzut (0 V). Poți face acest lucru folosind funcția Arduino încorporată [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) . Începe prin a adăuga următoarele la sfârșitul funcției `setup` pentru a configura portul I<sub>2</sub>C/și digital combinat ca pin de ieșire, pentru a trimite o tensiune către releu:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` este numărul portului pentru portul combinat I2C/digital.
+    `PIN_WIRE_SCL` este numărul portului pentru portul I<sub>2</sub>C/și digital.
 
-1. Pentru a testa dacă releul funcționează, adaugă următorul cod în funcția `loop`, sub ultimul `delay`:
+1. Pentru a testa dacă releul funcționează, adaugă următoarele la funcția `loop` , sub ultima `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,17 +54,17 @@ Programează dispozitivul.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Codul trimite un semnal de nivel înalt către pinul la care este conectat releul pentru a-l porni, așteaptă 500ms (jumătate de secundă), apoi trimite un semnal de nivel scăzut pentru a opri releul.
+    Codul trimite un semnal de nivel HIGH pinului la care este conectat releul pentru a-l porni, apoi așteaptă 500 ms ((jumătate de secundă)), apoi trimite un semnal de nivel LOW pentru a opri releul.
 
-1. Construiește și încarcă codul pe Wio Terminal.
+1. Compilează codul și încarcă-l pe Wio Terminal.
 
-1. După ce codul este încărcat, releul se va porni și opri la fiecare 10 secunde, cu o întârziere de jumătate de secundă între pornire și oprire. Vei auzi releul făcând clic când se pornește și când se oprește. Un LED de pe placa Grove se va aprinde când releul este pornit și se va stinge când releul este oprit.
+1. După încărcare, releul se va porni și se va opri la fiecare 10 secunde, cu o pauză de o jumătate de secundă între pornire și oprire. Vei auzi releul făcând clic la pornire, apoi la oprire. Un LED de pe placa Grove se va aprinde când releul este pornit și se va stinge când releul este oprit.
 
-    ![Releul se pornește și se oprește](../../../../../images/relay-turn-on-off.gif)
+    ![Releul pornindu-se și oprindu-se](../../../../../images/relay-turn-on-off.gif)
 
-## Controlează releul în funcție de umiditatea solului
+## Controlarea releului în funcție de umiditatea solului
 
-Acum că releul funcționează, acesta poate fi controlat în funcție de citirile senzorului de umiditate a solului.
+Acum că releul funcționează, îl poți controla în funcție de valorile măsurate ale umidității solului.
 
 ### Sarcină
 
@@ -85,11 +85,11 @@ Controlează releul.
     }
     ```
 
-    Acest cod verifică nivelul de umiditate a solului de la senzorul de umiditate a solului. Dacă este peste 450, pornește releul, iar dacă scade sub 450, îl oprește.
+    Acest cod verifică nivelul de umiditate a solului măsurat de senzor. Dacă acesta depășește 450, pornește releul și îl oprește când scade sub 450.
 
-    > 💁 Reține că senzorul capacitiv de umiditate a solului citește: cu cât nivelul de umiditate a solului este mai mic, cu atât solul este mai umed și invers.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Construiește și încarcă codul pe Wio Terminal.
+1. Compilează codul și încarcă-l pe Wio Terminal.
 
 1. Monitorizează dispozitivul prin intermediul monitorului serial. Vei vedea releul pornindu-se sau oprindu-se în funcție de nivelul de umiditate a solului. Încearcă în sol uscat, apoi adaugă apă.
 
@@ -102,11 +102,13 @@ Controlează releul.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Poți găsi acest cod în folderul [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 Poți găsi acest cod în dosarul [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) .
 
-😀 Programul tău pentru controlul unui releu în funcție de senzorul de umiditate a solului a fost un succes!
+😀 Programul în care senzorul de umiditate a solului controlează un releu a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

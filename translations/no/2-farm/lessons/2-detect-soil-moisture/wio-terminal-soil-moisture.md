@@ -1,71 +1,71 @@
-# Mål jordfuktighet - Wio Terminal
+# Mål jordfuktighet – Wio Terminal
 
-I denne delen av leksjonen skal du legge til en kapasitansbasert jordfuktighetssensor til din Wio Terminal og lese verdier fra den.
+I denne delen av leksjonen legger du til en kapasitiv jordfuktighetssensor på Wio Terminal og leser av verdier fra den.
 
 ## Maskinvare
 
-Wio Terminal trenger en kapasitansbasert jordfuktighetssensor.
+Wio Terminal trenger en kapasitiv jordfuktighetssensor.
 
-Sensoren du skal bruke er en [Kapasitansbasert jordfuktighetssensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), som måler jordfuktighet ved å oppdage jordens kapasitans, en egenskap som endrer seg når jordfuktigheten endres. Når jordfuktigheten øker, synker spenningen.
+Sensoren du skal bruke, er en [Kapasitiv jordfuktighetssensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), som måler jordfuktigheten ved å registrere jordas kapasitans, en egenskap som endres når jordfuktigheten endres. Når jordfuktigheten øker, synker spenningen.
 
-Dette er en analog sensor, så den kobles til analoge pinner på Wio Terminal, og bruker en innebygd ADC for å generere en verdi fra 0-1 023.
+Dette er en analog sensor, så den kobles til analoge pinner på Wio Terminal. En innebygd ADC brukes til å lage en verdi fra 0 til 1023.
 
 ### Koble til jordfuktighetssensoren
 
-Grove jordfuktighetssensoren kan kobles til Wio Terminals konfigurerbare analog/digital-port.
+Grove-jordfuktighetssensoren kan kobles til Wio Terminals konfigurerbare analoge/digitale port.
 
-#### Oppgave - koble til jordfuktighetssensoren
+#### Oppgave – koble til jordfuktighetssensoren
 
 Koble til jordfuktighetssensoren.
 
-![En Grove jordfuktighetssensor](../../../../../translated_images/no/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![En Grove-jordfuktighetssensor](../../../../../translated_images/no/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Sett den ene enden av en Grove-kabel inn i kontakten på jordfuktighetssensoren. Den kan bare settes inn på én måte.
+1. Sett den ene enden av en Grove-kabel inn i kontakten på jordfuktighetssensoren. Den kan bare settes inn én vei.
 
-1. Med Wio Terminal frakoblet fra datamaskinen eller annen strømkilde, koble den andre enden av Grove-kabelen til den høyre Grove-kontakten på Wio Terminal når du ser på skjermen. Dette er kontakten lengst unna strømknappen.
+1. Koble Wio Terminal fra datamaskinen eller en annen strømkilde, og koble den andre enden av Grove-kabelen til Grove-kontakten på høyre side av Wio Terminal når du ser på skjermen. Dette er kontakten som er lengst fra av/på-knappen.
 
-![Grove jordfuktighetssensor koblet til høyre kontakt](../../../../../translated_images/no/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Grove-jordfuktighetssensoren koblet til kontakten på høyre side](../../../../../translated_images/no/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Sett jordfuktighetssensoren inn i jorden. Den har en "høyeste posisjonslinje" - en hvit linje på tvers av sensoren. Sett sensoren inn opp til, men ikke forbi, denne linjen.
+1. Sett jordfuktighetssensoren ned i jorda. Den har en «maksimal innsettingsdybde»-linje – en hvit linje på tvers av sensoren. Sett sensoren ned til denne linjen, men ikke forbi den.
 
-![Grove jordfuktighetssensor i jord](../../../../../translated_images/no/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Grove-jordfuktighetssensoren i jorda](../../../../../translated_images/no/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Du kan nå koble Wio Terminal til datamaskinen din.
+1. Nå kan du koble Wio Terminal til datamaskinen.
 
 ## Programmer jordfuktighetssensoren
 
-Wio Terminal kan nå programmeres til å bruke den tilkoblede jordfuktighetssensoren.
+Nå kan Wio Terminal programmeres til å bruke den tilkoblede jordfuktighetssensoren.
 
-### Oppgave - programmer jordfuktighetssensoren
+### Oppgave – programmer jordfuktighetssensoren
 
 Programmer enheten.
 
-1. Opprett et helt nytt Wio Terminal-prosjekt ved hjelp av PlatformIO. Kall dette prosjektet `soil-moisture-sensor`. Legg til kode i `setup`-funksjonen for å konfigurere seriellporten.
+1. Opprett et helt nytt Wio Terminal-prosjekt med PlatformIO. Kall dette prosjektet `soil-moisture-sensor`. Legg til kode i `setup` -funksjonen for å konfigurere serieporten.
 
-    > ⚠️ Du kan se [instruksjonene for å opprette et PlatformIO-prosjekt i prosjekt 1, leksjon 1 hvis nødvendig](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Du kan ved behov se [instruksjonene for å opprette et PlatformIO-prosjekt i prosjekt 1, leksjon 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Det finnes ikke et bibliotek for denne sensoren, men du kan lese fra den analoge pinnen ved å bruke den innebygde Arduino-funksjonen [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/). Start med å konfigurere den analoge pinnen som inngang slik at verdier kan leses fra den ved å legge til følgende i `setup`-funksjonen.
+1. Det finnes ikke noe bibliotek for denne sensoren. I stedet kan du lese fra den analoge pinnen ved hjelp av den innebygde Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) -funksjonen. Begynn med å konfigurere den analoge pinnen som inngang, slik at verdier kan leses fra den, ved å legge til følgende i `setup` -funksjonen.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Dette setter `A0`-pinnen, den kombinerte analog/digital-pinnen, som en inngangspinne som spenning kan leses fra.
+    Dette angir `A0` pinnen, den kombinerte analoge/digitale pinnen som en inngangspinne som spenningen kan leses fra.
 
-1. Legg til følgende i `loop`-funksjonen for å lese spenningen fra denne pinnen:
+1. Legg til følgende i `loop` -funksjonen for å lese spenningen fra denne pinnen:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Under denne koden, legg til følgende kode for å skrive ut verdien til seriellporten:
+1. Legg til følgende kode nedenfor denne koden for å skrive ut verdien til serieporten:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Til slutt, legg til en forsinkelse på 10 sekunder på slutten:
+1. Legg til slutt inn en forsinkelse på 10 sekunder:
 
     ```cpp
     delay(10000);
@@ -73,9 +73,9 @@ Programmer enheten.
 
 1. Bygg og last opp koden til Wio Terminal.
 
-    > ⚠️ Du kan se [instruksjonene for å opprette et PlatformIO-prosjekt i prosjekt 1, leksjon 1 hvis nødvendig](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Du kan ved behov se [instruksjonene for å opprette et PlatformIO-prosjekt i prosjekt 1, leksjon 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Når koden er lastet opp, kan du overvåke jordfuktigheten ved hjelp av seriell monitor. Tilsett litt vann i jorden, eller fjern sensoren fra jorden, og se verdien endre seg.
+1. Når koden er lastet opp, kan du overvåke jordfuktigheten med seriemonitoren. Tilsett litt vann i jorda, eller ta sensoren ut av jorda, og se hvordan verdien endres.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Programmer enheten.
     Soil Moisture: 391
     ```
 
-    I eksempelet over kan du se spenningen synke når vann tilsettes.
+    I eksempelutdataene ovenfor kan du se at spenningen synker når det tilsettes vann.
 
-> 💁 Du finner denne koden i [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal)-mappen.
+> 💁 Du finner denne koden i [kode/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) -mappen.
 
-😀 Programmet for jordfuktighetssensoren din var en suksess!
+😀 Programmet for jordfuktighetssensoren fungerer som det skal!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

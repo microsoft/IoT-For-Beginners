@@ -1,112 +1,113 @@
-# Uygulama Mantığınızı Buluta Taşıyın
+# Uygulama mantığınızı buluta taşıyın
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-9.dfe99c8e891f48e1.webp)
+![Bu derse genel bakış sunan bir sketchnote](../../../../../translated_images/tr/lesson-9.dfe99c8e891f48e1.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu ders, [IoT for Beginners Projesi 2 - Dijital Tarım serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) kapsamında [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından öğretilmiştir.
+
+Bu ders, şu serinin bir parçası olarak işlendi: [IoT for Beginners Projesi 2 - Dijital Tarım serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) kanalında [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![IoT cihazınızı sunucusuz kodla kontrol edin](https://img.youtube.com/vi/VVZDcs5u1_I/0.jpg)](https://youtu.be/VVZDcs5u1_I)
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/17)
 
 ## Giriş
 
-Son derste, bitki toprak nemi izleme ve röle kontrolünüzü bulut tabanlı bir IoT hizmetine nasıl bağlayacağınızı öğrendiniz. Bir sonraki adım, rölenin zamanlamasını kontrol eden sunucu kodunu buluta taşımaktır. Bu derste, bunu sunucusuz fonksiyonlar kullanarak nasıl yapacağınızı öğreneceksiniz.
+Son derste, bitki toprağının nemini izleme ve röle kontrolünüzü bulut tabanlı bir IoT hizmetine nasıl bağlayacağınızı öğrendiniz. Sonraki adım, rölenin zamanlamasını kontrol eden sunucu kodunu buluta taşımaktır. Bu derste, sunucusuz işlevleri kullanarak bunu nasıl yapacağınızı öğreneceksiniz.
 
-Bu derste şunları ele alacağız:
+Bu derste ele alacaklarımız:
 
-* [Sunucusuz nedir?](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Sunucusuz bir uygulama oluşturun](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Bir IoT Hub olay tetikleyicisi oluşturun](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Sunucusuz koddan doğrudan yöntem istekleri gönderin](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
-* [Sunucusuz kodunuzu buluta dağıtın](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud)
+* [Sunucusuz nedir?](#what-is-serverless)
+* [Sunucusuz bir uygulama oluşturma](#create-a-serverless-application)
+* [IoT Hub olay tetikleyicisi oluşturma](#create-an-iot-hub-event-trigger)
+* [Sunucusuz koddan doğrudan yöntem istekleri gönderme](#send-direct-method-requests-from-serverless-code)
+* [Sunucusuz kodunuzu buluta dağıtma](#deploy-your-serverless-code-to-the-cloud)
 
-## Sunucusuz Nedir?
+## Sunucusuz nedir?
 
-Sunucusuz ya da sunucusuz bilişim, farklı türdeki olaylara yanıt olarak bulutta çalışan küçük kod blokları oluşturmayı içerir. Olay gerçekleştiğinde kodunuz çalıştırılır ve olaya dair veriler kodunuza iletilir. Bu olaylar, web isteklerinden, bir kuyruğa eklenen mesajlardan, bir veritabanındaki veri değişikliklerinden veya IoT cihazları tarafından bir IoT hizmetine gönderilen mesajlardan kaynaklanabilir.
+Sunucusuz veya sunucusuz bilişim, farklı türdeki olaylara yanıt olarak bulutta çalışan küçük kod blokları oluşturmayı içerir. Olay gerçekleştiğinde kodunuz çalıştırılır ve olaya ilişkin veriler kendisine aktarılır. Bu olaylar; web istekleri, kuyruğa eklenen iletiler, veritabanındaki veri değişiklikleri veya IoT cihazlarının bir IoT hizmetine gönderdiği iletiler gibi pek çok farklı şeyden kaynaklanabilir.
 
-![IoT hizmetinden sunucusuz bir hizmete gönderilen olaylar, aynı anda birden fazla fonksiyon tarafından işleniyor](../../../../../translated_images/tr/iot-messages-to-serverless.0194da1cc0732bb7.webp)
+![Bir IoT hizmetinden sunucusuz hizmete gönderilen ve birden fazla işlev tarafından aynı anda işlenen olaylar](../../../../../translated_images/tr/iot-messages-to-serverless.0194da1cc0732bb7.webp)
 
-> 💁 Daha önce veritabanı tetikleyicileri kullandıysanız, bunu bir olay (örneğin bir satır ekleme) tarafından tetiklenen kod olarak düşünebilirsiniz.
+> 💁 Daha önce veritabanı tetikleyicilerini kullandıysanız, bunu bir satır ekleme gibi bir olay tarafından tetiklenen kod olarak düşünebilirsiniz.
 
-![Birçok olay aynı anda gönderildiğinde, sunucusuz hizmet bunları aynı anda çalıştırmak için ölçeklenir](../../../../../translated_images/tr/serverless-scaling.f8c769adf0413fd1.webp)
+![Aynı anda çok sayıda olay gönderildiğinde, sunucusuz hizmet bunların tümünü aynı anda işlemek için ölçeğini artırır](../../../../../translated_images/tr/serverless-scaling.f8c769adf0413fd1.webp)
 
-Kodunuz yalnızca olay gerçekleştiğinde çalıştırılır, diğer zamanlarda kodunuz aktif değildir. Olay gerçekleşir, kodunuz yüklenir ve çalıştırılır. Bu, sunucusuz yapıyı oldukça ölçeklenebilir hale getirir - birçok olay aynı anda gerçekleşirse, bulut sağlayıcısı fonksiyonunuzu aynı anda ihtiyaç duyduğunuz kadar çalıştırabilir. Bunun dezavantajı, olaylar arasında bilgi paylaşmanız gerekiyorsa, bunu bellekte saklamak yerine bir veritabanı gibi bir yerde saklamanız gerektiğidir.
+Kodunuz yalnızca olay gerçekleştiğinde çalıştırılır; diğer zamanlarda kodunuzu çalışır durumda tutan hiçbir şey yoktur. Olay gerçekleşir, kodunuz yüklenir ve çalıştırılır. Bu, sunucusuz yapıyı çok ölçeklenebilir kılar: aynı anda çok sayıda olay gerçekleşirse bulut sağlayıcısı, kullanılabilir sunucuları genelinde işlevinizi ihtiyaç duyduğunuz kadar çok kez aynı anda çalıştırabilir. Bunun dezavantajı, olaylar arasında bilgi paylaşmanız gerekiyorsa bunu bellekte tutmak yerine veritabanı gibi bir yere kaydetmeniz gerekmesidir.
 
-Kodunuz, olayla ilgili ayrıntıları bir parametre olarak alan bir fonksiyon olarak yazılır. Bu sunucusuz fonksiyonları yazmak için çok çeşitli programlama dillerini kullanabilirsiniz.
+Kodunuz, olayla ilgili ayrıntıları parametre olarak alan bir işlev biçiminde yazılır. Bu sunucusuz işlevleri yazmak için çok çeşitli programlama dillerini kullanabilirsiniz.
 
-> 🎓 Sunucusuz, aynı zamanda Hizmet Olarak Fonksiyonlar (FaaS) olarak da adlandırılır, çünkü her olay tetikleyicisi kodda bir fonksiyon olarak uygulanır.
+> 🎓 Sunucusuz yapı, Hizmet Olarak İşlevler olarak da adlandırılır (FaaS) çünkü her olay tetikleyicisi kodda bir işlev olarak uygulanır.
 
-Adına rağmen, sunucusuz aslında sunucular kullanır. Bu isim, bir geliştirici olarak kodunuzu çalıştırmak için gereken sunucularla ilgilenmemenizden kaynaklanır; tek önemsediğiniz, kodunuzun bir olaya yanıt olarak çalıştırılmasıdır. Bulut sağlayıcısı, kodunuzu çalıştırmak için gereken sunucuları, ağları, depolamayı, CPU'yu, belleği ve diğer her şeyi yöneten bir sunucusuz *çalışma zamanı* sağlar. Bu model, hizmet için sunucu başına ödeme yapamayacağınız anlamına gelir, çünkü bir sunucu yoktur. Bunun yerine, kodunuzun çalıştığı süre ve kullanılan bellek miktarı için ödeme yaparsınız.
+Adına rağmen sunucusuz yapı aslında sunucular kullanır. Bu adlandırmanın nedeni, geliştirici olarak kodunuzu çalıştırmak için gereken sunucularla ilgilenmemeniz; tek önemsediğinizin kodunuzun bir olaya yanıt olarak çalıştırılması olmasıdır. Bulut sağlayıcısının sunucusuz *çalışma zamanı* sunucuların, ağ iletişiminin, depolamanın, CPU'nun, belleğin ve kodunuzu çalıştırmak için gereken diğer her şeyin tahsisini yönetir. Bu modelde hizmet için sunucu başına ödeme yapamazsınız, çünkü sunucu yoktur. Bunun yerine kodunuzun çalıştığı süre ve kullanılan bellek miktarı için ödeme yaparsınız.
 
-> 💰 Sunucusuz, bulutta kod çalıştırmanın en ucuz yollarından biridir. Örneğin, yazı yazıldığı sırada, bir bulut sağlayıcısı tüm sunucusuz fonksiyonlarınızın ayda toplam 1.000.000 kez çalıştırılmasına izin verir ve bundan sonra her 1.000.000 çalıştırma için 0,20 ABD doları ücret alır. Kodunuz çalışmadığında ödeme yapmazsınız.
+> 💰 Sunucusuz yapı, bulutta kod çalıştırmanın en ucuz yollarından biridir. Örneğin, bu yazının yazıldığı sırada bir bulut sağlayıcısı, ücret almaya başlamadan önce tüm sunucusuz işlevlerinizin ayda toplam 1.000.000 kez çalıştırılmasına izin veriyor; sonrasında ise her 1.000.000 çalıştırma için$0,20 ABD doları alıyor. Kodunuz çalışmadığında ödeme yapmazsınız.
 
-Bir IoT geliştiricisi olarak, sunucusuz model idealdir. Bulut barındırmalı IoT hizmetinize bağlı herhangi bir IoT cihazından gelen mesajlara yanıt olarak çağrılan bir fonksiyon yazabilirsiniz. Kodunuz gönderilen tüm mesajları işler, ancak yalnızca gerektiğinde çalışır.
+Bir IoT geliştiricisi olarak sunucusuz model idealdir. Bulutta barındırılan IoT hizmetinize bağlı herhangi bir IoT cihazından gönderilen iletilere yanıt olarak çağrılan bir işlev yazabilirsiniz. Kodunuz gönderilen tüm iletileri işler, ancak yalnızca gerektiğinde çalışır.
 
-✅ MQTT üzerinden mesajları dinleyen sunucu kodu olarak yazdığınız koda geri dönün. Bu kodun sunucusuz olarak bulutta nasıl çalışabileceğini düşünün. Kodun sunucusuz bilişimi desteklemek için nasıl değiştirilebileceğini düşünün.
+✅ MQTT üzerinden gelen iletileri dinleyen sunucu kodu olarak yazdığınız koda tekrar bakın. Bu kod sunucusuz yapı kullanılarak bulutta nasıl çalışabilir? Sunucusuz bilişimi desteklemek için kodun nasıl değiştirilmesi gerektiğini düşünüyorsunuz?
 
-> 💁 Sunucusuz model, kod çalıştırmanın ötesine geçerek diğer bulut hizmetlerine de taşınıyor. Örneğin, sunucusuz veritabanları, sorgu veya ekleme gibi veritabanına yapılan her istek başına ödeme yapılan bir fiyatlandırma modeliyle bulutta mevcuttur. Örneğin, birincil anahtara karşı bir satırın seçilmesi, birçok tabloyu birleştiren ve binlerce satır döndüren karmaşık bir işlemden daha az maliyetlidir.
+> 💁 Sunucusuz model, kod çalıştırmanın yanı sıra diğer bulut hizmetlerine de yayılıyor. Örneğin, bulutta sunucusuz fiyatlandırma modeliyle sunulan sunucusuz veritabanları vardır. Bu modelde, veritabanına yapılan sorgu veya ekleme gibi her istek için ödeme yaparsınız; ücretler genellikle isteği karşılamak için yapılan iş miktarına göre belirlenir. Örneğin, birincil anahtara göre tek bir satır seçmek, birçok tabloyu birleştirip binlerce satır döndüren karmaşık bir işlemden daha düşük maliyetlidir.
 
-## Sunucusuz Bir Uygulama Oluşturun
+## Sunucusuz bir uygulama oluşturma
 
-Microsoft'un sunucusuz bilişim hizmeti Azure Functions olarak adlandırılır.
+Microsoft'un sunucusuz bilişim hizmetine Azure Functions adı verilir.
 
 ![Azure Functions logosu](../../../../../translated_images/tr/azure-functions-logo.1cfc8e3204c9c44a.webp)
 
-Aşağıdaki kısa video, Azure Functions hakkında bir genel bakış sunar.
+Aşağıdaki kısa videoda Azure Functions'a genel bir bakış sunuluyor
 
-[![Azure Functions genel bakış videosu](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
+[![Azure Functions tanıtım videosu](https://img.youtube.com/vi/8-jz5f_JyEQ/0.jpg)](https://www.youtube.com/watch?v=8-jz5f_JyEQ)
 
-> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın.
+> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-✅ Biraz araştırma yapın ve [Microsoft Azure Functions belgelerindeki](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn) Azure Functions genel bakışını okuyun.
+✅ Biraz araştırma yapmak ve Azure Functions'a genel bakışı şu belgelerde okumak için zaman ayırın: [Microsoft Azure Functions belgeleri](https://docs.microsoft.com/azure/azure-functions/functions-overview?WT.mc_id=academic-17441-jabenn).
 
-Azure Functions yazmak için, seçtiğiniz dilde bir Azure Functions uygulamasıyla başlarsınız. Azure Functions, Python, JavaScript, TypeScript, C#, F#, Java ve Powershell dillerini destekler. Bu derste, Python'da bir Azure Functions uygulamasının nasıl yazılacağını öğreneceksiniz.
+Azure Functions yazmak için önce istediğiniz dilde bir Azure Functions uygulaması oluşturursunuz. Azure Functions varsayılan olarak Python, JavaScript, TypeScript, C#, F#, Java ve Powershell'i destekler. Bu derste Python ile Azure Functions uygulaması yazmayı öğreneceksiniz.
 
-> 💁 Azure Functions ayrıca özel işleyicileri destekler, böylece HTTP isteklerini destekleyen herhangi bir dilde, hatta COBOL gibi eski dillerde bile fonksiyonlarınızı yazabilirsiniz.
+> 💁 Azure Functions ayrıca özel işleyicileri de destekler; böylece COBOL gibi eski diller de dahil olmak üzere HTTP isteklerini destekleyen herhangi bir dilde işlevlerinizi yazabilirsiniz.
 
-Functions uygulamaları, bir veya daha fazla *tetikleyici* içerir - olaylara yanıt veren fonksiyonlar. Bir Functions uygulamasında birden fazla tetikleyici olabilir ve hepsi ortak bir yapılandırmayı paylaşır. Örneğin, Functions uygulamanızın yapılandırma dosyasında IoT Hub bağlantı ayrıntılarını bulundurabilirsiniz ve uygulamadaki tüm fonksiyonlar bu bağlantıyı kullanarak olayları dinleyebilir.
+Functions uygulamaları bir veya daha fazla *tetikleyiciden* —olaylara yanıt veren işlevlerden— oluşur. Tek bir Functions uygulamasında, ortak yapılandırmayı paylaşan birden fazla tetikleyiciniz olabilir. Örneğin, Functions uygulamanızın yapılandırma dosyasında IoT Hub bağlantı bilgilerini tanımlayabilir ve uygulamadaki tüm işlevlerin bu bilgileri kullanarak bağlanıp olayları dinlemesini sağlayabilirsiniz.
 
-### Görev - Azure Functions Araçlarını Yükleyin
+### Görev - Azure Functions araçlarını yükleme
 
-> Yazı yazıldığı sırada, Azure Functions kod araçları Python projeleriyle Apple Silicon üzerinde tam olarak çalışmamaktadır. Bunun yerine Intel tabanlı bir Mac, Windows PC veya Linux PC kullanmanız gerekecektir.
+> Bu yazının yazıldığı sırada Azure Functions kod araçları, Python projelerinde Apple Silicon üzerinde tam olarak çalışmıyor. Bunun yerine Intel tabanlı bir Mac, Windows PC veya Linux PC kullanmanız gerekecek.
 
-Azure Functions'un harika bir özelliği, yerel olarak çalıştırılabilmesidir. Bulutta kullanılan aynı çalışma zamanı bilgisayarınızda çalıştırılabilir, bu da IoT mesajlarına yanıt veren kod yazmanıza ve bunu yerel olarak çalıştırmanıza olanak tanır. Hatta olaylar işlenirken kodunuzu hata ayıklayabilirsiniz. Kodunuzdan memnun olduğunuzda, buluta dağıtabilirsiniz.
+Azure Functions'ın harika özelliklerinden biri, işlevleri yerel olarak çalıştırabilmenizdir. Bulutta kullanılan çalışma zamanının aynısı bilgisayarınızda da çalıştırılabilir; böylece IoT iletilerine yanıt veren kodlar yazıp bunları yerel olarak çalıştırabilirsiniz. Olaylar işlenirken kodunuzda hata ayıklaması bile yapabilirsiniz. Kodunuzdan memnun kaldığınızda buluta dağıtabilirsiniz.
 
-Azure Functions araçları, Azure Functions Core Tools olarak bilinen bir CLI olarak mevcuttur.
+Azure Functions araçları, Azure Functions Core Tools olarak bilinen bir CLI aracılığıyla sunulur.
 
-1. [Azure Functions Core Tools belgelerindeki](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn) talimatları izleyerek Azure Functions core tools'u yükleyin.
+1. Azure Functions Core Tools belgelerindeki yönergeleri izleyerek Azure Functions Core Tools'u yükleyin: [Azure Functions Core Tools belgeleri](https://docs.microsoft.com/azure/azure-functions/functions-run-local?WT.mc_id=academic-17441-jabenn)
 
-1. VS Code için Azure Functions uzantısını yükleyin. Bu uzantı, Azure fonksiyonları oluşturma, hata ayıklama ve dağıtma desteği sağlar. Bu uzantıyı VS Code'a yükleme talimatları için [Azure Functions uzantı belgelerine](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) bakın.
+1. VS Code için Azure Functions uzantısını yükleyin. Bu uzantı, Azure işlevleri oluşturma, hata ayıklama ve dağıtma desteği sağlar. Yükleme yönergeleri için şu belgelere bakın: [Azure Functions uzantısı belgeleri](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-azuretools.vscode-azurefunctions) bu uzantıyı VS Code'a yükleme yönergeleri için.
 
-Azure Functions uygulamanızı buluta dağıttığınızda, uygulama dosyaları ve günlük dosyaları gibi şeyleri depolamak için küçük bir miktar bulut depolama alanı kullanması gerekir. Functions uygulamanızı yerel olarak çalıştırdığınızda, yine de bulut depolamaya bağlanmanız gerekir, ancak gerçek bulut depolama yerine, [Azurite](https://github.com/Azure/Azurite) adlı bir depolama emülatörü kullanabilirsiniz. Bu, yerel olarak çalışır ancak bulut depolama gibi davranır.
+Azure Functions uygulamanızı buluta dağıttığınızda, uygulama dosyaları ve günlük dosyaları gibi öğeleri depolamak için az miktarda bulut depolama alanı kullanması gerekir. Functions uygulamanızı yerel olarak çalıştırdığınızda da bulut depolama alanına bağlanmanız gerekir; ancak gerçek bulut depolama alanını kullanmak yerine, [Azurite](https://github.com/Azure/Azurite)adlı bir depolama öykünücüsü kullanabilirsiniz. Bu, yerel olarak çalışır ancak bulut depolama alanı gibi davranır.
 
-> 🎓 Azure'da, Azure Functions'un kullandığı depolama bir Azure Depolama Hesabıdır. Bu hesaplar dosyaları, blobları, tablolardaki verileri veya kuyruklardaki verileri depolayabilir. Bir depolama hesabını birçok uygulama arasında paylaşabilirsiniz, örneğin bir Functions uygulaması ve bir web uygulaması.
+> 🎓 Azure'da Azure Functions'ın kullandığı depolama alanı, Azure Storage Hesabıdır. Bu hesaplar dosyaları, blob'ları, tablolardaki verileri veya kuyruklardaki verileri depolayabilir. Bir Functions uygulaması ve web uygulaması gibi birçok uygulama aynı depolama hesabını paylaşabilir.
 
-1. Azurite bir Node.js uygulamasıdır, bu nedenle Node.js yüklemeniz gerekecektir. [Node.js web sitesindeki](https://nodejs.org/) indirme ve kurulum talimatlarını bulabilirsiniz. Mac kullanıyorsanız, ayrıca [Homebrew](https://formulae.brew.sh/formula/node) üzerinden de yükleyebilirsiniz.
+1. Azurite bir Node.js uygulamasıdır; bu nedenle Node.js'i yüklemeniz gerekir. İndirme ve yükleme yönergelerini şu adreste bulabilirsiniz: [Node.js web sitesi](https://nodejs.org/). Mac kullanıyorsanız, şu kaynaktan da yükleyebilirsiniz: [Homebrew](https://formulae.brew.sh/formula/node).
 
-1. Azurite'ı aşağıdaki komutla yükleyin (`npm`, Node.js yüklediğinizde kurulan bir araçtır):
+1. Azurite'i şu komutu kullanarak yükleyin (`npm` Node.js'i yüklediğinizde yüklenen bir araçtır):
 
     ```sh
     npm install -g azurite
     ```
 
-1. Azurite'ın veri depolamak için kullanacağı `azurite` adlı bir klasör oluşturun:
+1. adlı bir klasör oluşturun `azurite` Azurite'in verileri depolaması için:
 
     ```sh
     mkdir azurite
     ```
 
-1. Azurite'ı çalıştırın ve bu yeni klasörü belirtin:
+1. Yeni klasörü parametre olarak vererek Azurite'i çalıştırın:
 
     ```sh
     azurite --location azurite
     ```
 
-    Azurite depolama emülatörü başlatılacak ve yerel Functions çalışma zamanı bağlanmaya hazır hale gelecektir.
+    Azurite depolama öykünücüsü başlayacak ve yerel Functions çalışma zamanının bağlanması için hazır olacaktır.
 
     ```output
     ➜  ~ azurite --location azurite  
@@ -118,18 +119,18 @@ Azure Functions uygulamanızı buluta dağıttığınızda, uygulama dosyaları 
     Azurite Table service is successfully listening at http://127.0.0.1:10002
     ```
 
-### Görev - Bir Azure Functions Projesi Oluşturun
+### Görev - Azure Functions projesi oluşturma
 
 Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanılabilir.
 
-1. Functions uygulamanız için bir klasör oluşturun ve bu klasöre gidin. Adını `soil-moisture-trigger` koyun:
+1. Functions uygulamanız için bir klasör oluşturun ve bu klasöre gidin. Adını `soil-moisture-trigger`
 
     ```sh
     mkdir soil-moisture-trigger
     cd soil-moisture-trigger
     ```
 
-1. Bu klasörün içinde bir Python sanal ortamı oluşturun:
+1. koyun. Bu klasörün içinde bir Python sanal ortamı oluşturun:
 
     ```sh
     python3 -m venv .venv
@@ -138,13 +139,13 @@ Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanıla
 1. Sanal ortamı etkinleştirin:
 
     * Windows'ta:
-        * Komut İstemi veya Windows Terminal üzerinden Komut İstemi kullanıyorsanız, şu komutu çalıştırın:
+        * Komut İstemi'ni veya Windows Terminal üzerinden Komut İstemi'ni kullanıyorsanız şu komutu çalıştırın:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * PowerShell kullanıyorsanız, şu komutu çalıştırın:
+        * PowerShell kullanıyorsanız şu komutu çalıştırın:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
@@ -156,41 +157,41 @@ Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanıla
         source ./.venv/bin/activate
         ```
 
-    > 💁 Bu komutlar, sanal ortamı oluşturduğunuz konumdan çalıştırılmalıdır. `.venv` klasörüne asla gitmeniz gerekmez, her zaman etkinleştirme komutunu ve paketleri yüklemek veya kod çalıştırmak için gereken komutları sanal ortamı oluşturduğunuz klasörden çalıştırmalısınız.
+    > 💁 Bu komutlar, sanal ortamı oluşturmak için kullandığınız komutla aynı konumda çalıştırılmalıdır. `.venv` klasörünün içine girmeniz hiçbir zaman gerekmez; etkinleştirme komutunu, paket yükleme komutlarını veya kod çalıştırma komutlarını her zaman sanal ortamı oluşturduğunuz klasördeyken çalıştırmalısınız.
 
-1. Aşağıdaki komutu çalıştırarak bu klasörde bir Functions uygulaması oluşturun:
+1. Bu klasörde bir Functions uygulaması oluşturmak için şu komutu çalıştırın:
 
     ```sh
     func init --worker-runtime python soil-moisture-trigger
     ```
 
-    Bu, mevcut klasörün içine üç dosya oluşturacaktır:
+    Bu işlem geçerli klasörün içinde üç dosya oluşturur:
 
-    * `host.json` - Bu JSON belgesi, Functions uygulamanız için ayarları içerir. Bu ayarları değiştirmeniz gerekmeyecek.
-    * `local.settings.json` - Bu JSON belgesi, IoT Hub bağlantı dizeleri gibi uygulamanızın yerel olarak çalışırken kullanacağı ayarları içerir. Bu ayarlar yalnızca yerel olarak kullanılır ve kaynak kod kontrolüne eklenmemelidir. Uygulama buluta dağıtıldığında, bu ayarlar dağıtılmaz, bunun yerine ayarlar uygulama ayarlarından yüklenir. Bu, bu derste daha sonra ele alınacaktır.
-    * `requirements.txt` - Bu, Functions uygulamanızı çalıştırmak için gereken Pip paketlerini içeren bir [Pip gereksinimler dosyasıdır](https://pip.pypa.io/en/stable/user_guide/#requirements-files).
+    * `host.json` - this JSON document contains settings for your Functions app. You won't need to modify these settings.
+    * `local.settings.json` - this JSON document contains settings your app would use when running locally, such as connection strings for your IoT Hub. These settings are local only, and should not be added to source code control. When you deploy the app to the cloud, these settings are not deployed, instead your settings are loaded from application settings. This will be covered later in this lesson.
+    * `requirements.txt` - this is a [Pip requirements file](https://pip.pypa.io/en/stable/user_guide/#requirements-files) that contains the Pip packages needed to run your Functions app.
 
-1. `local.settings.json` dosyasında, Functions uygulamasının kullanacağı depolama hesabı için bir ayar bulunur. Bu varsayılan olarak boş bir ayardır, bu nedenle ayarlanması gerekir. Azurite yerel depolama emülatörüne bağlanmak için bu değeri aşağıdaki gibi ayarlayın:
+1. Dosya `local.settings.json` Functions uygulamasının kullanacağı depolama hesabına ilişkin bir ayar içerir. Bu ayar varsayılan olarak boştur, bu nedenle bir değer belirlenmesi gerekir. Azurite yerel depolama öykünücüsüne bağlanmak için bu değeri aşağıdaki şekilde ayarlayın:
 
     ```json
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     ```
 
-1. Gereken Pip paketlerini gereksinimler dosyasını kullanarak yükleyin:
+1. Gerekli Pip paketlerini requirements dosyasını kullanarak yükleyin:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Gerekli Pip paketlerinin bu dosyada olması gerekir, böylece Functions uygulaması buluta dağıtıldığında, çalışma zamanı doğru paketleri yüklediğinden emin olabilir.
+    > 💁 Gerekli Pip paketleri bu dosyada bulunmalıdır; böylece Functions uygulaması buluta dağıtıldığında çalışma zamanı doğru paketleri yükleyebilir.
 
-1. Her şeyin doğru çalıştığından emin olmak için Functions çalışma zamanını başlatabilirsiniz. Bunu yapmak için şu komutu çalıştırın:
+1. Her şeyin düzgün çalıştığını sınamak için Functions çalışma zamanını başlatabilirsiniz. Bunu yapmak için şu komutu çalıştırın:
 
     ```sh
     func start
     ```
 
-    Çalışma zamanının başlatıldığını ve herhangi bir iş fonksiyonu (tetikleyici) bulamadığını rapor ettiğini göreceksiniz.
+    Çalışma zamanının başlatıldığını ve herhangi bir işlev tetikleyicisi bulamadığını bildirdiğini göreceksiniz (tetikleyicisi).
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -202,10 +203,12 @@ Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanıla
     
     [2021-05-05T01:24:46.795Z] No job functions found.
     ```
-> ⚠️ Eğer bir güvenlik duvarı bildirimi alırsanız, erişim izni verin çünkü `func` uygulamasının ağınıza okuma ve yazma yetkisine sahip olması gerekiyor.
-> ⚠️ Eğer macOS kullanıyorsanız, çıktıda uyarılar olabilir:
->
-> ```output
+
+    > ⚠️ Güvenlik duvarı bildirimi alırsanız erişim izni verin; çünkü `func` uygulamanın ağınızdan veri okuyup ağa veri yazabilmesi gerekir.
+
+    > ⚠️ If you are using macOS, there may be warnings in the output:
+    >
+    > ```output
     > (.venv) ➜  soil-moisture-trigger func start
     > Found Python version 3.9.1 (python3).
     >
@@ -217,12 +220,12 @@ Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanıla
     > [2021-06-16T08:18:28.316Z] System.IO.FileSystem: Access to the path '/dev/shm/AzureFunctions' is denied. Operation not permitted.
     > [2021-06-16T08:18:30.361Z] No job functions found.
     > ```
->
-> Functions uygulaması doğru bir şekilde başlıyor ve çalışan fonksiyonları listeliyorsa bu uyarıları görmezden gelebilirsiniz. [Microsoft Docs Q&A'deki bu soruda](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) belirtildiği gibi bu uyarılar önemsenmeyebilir.
+    >
+    > Functions uygulaması doğru şekilde başlar ve çalışan işlevleri listelerse bu uyarıları yok sayabilirsiniz. Şurada belirtildiği gibi, [Microsoft Docs Soru-Cevap'taki bu soruda](https://docs.microsoft.com/answers/questions/396617/azure-functions-core-tools-error-osx-devshmazurefu.html?WT.mc_id=academic-17441-jabenn) bu uyarı yok sayılabilir.
 
-1. Functions uygulamasını `ctrl+c` tuşlarına basarak durdurun.
+1. tuşuna basarak Functions uygulamasını durdurun `ctrl+c`.
 
-1. Mevcut klasörü VS Code'da açın. Bunu ya VS Code'u açıp bu klasörü seçerek ya da aşağıdaki komutu çalıştırarak yapabilirsiniz:
+1. Geçerli klasörü VS Code'da açın. Bunun için VS Code'u açıp bu klasörü açabilir veya aşağıdaki komutu çalıştırabilirsiniz:
 
     ```sh
     code .
@@ -237,27 +240,27 @@ Azure Functions CLI, yeni bir Functions uygulaması oluşturmak için kullanıla
 
     ![Bildirim](../../../../../translated_images/tr/vscode-azure-functions-init-notification.bd19b49229963edb.webp)
 
-    Bu bildirimi seçerek **Evet** deyin.
+    Select **Yes** from this notification.
 
-1. VS Code terminalinde Python sanal ortamının çalıştığından emin olun. Gerekirse sanal ortamı sonlandırıp yeniden başlatın.
+1. VS Code terminalinde Python sanal ortamının çalıştığından emin olun. Gerekirse ortamı sonlandırıp yeniden başlatın.
 
 ## IoT Hub olay tetikleyicisi oluşturma
 
-Functions uygulaması, sunucusuz kodunuzun kabuğudur. IoT Hub olaylarına yanıt vermek için bu uygulamaya bir IoT Hub tetikleyicisi ekleyebilirsiniz. Bu tetikleyici, IoT Hub'a gönderilen mesajların akışına bağlanmalı ve bu mesajlara yanıt vermelidir. Mesaj akışını almak için tetikleyicinizin IoT Hub'ın *Event Hub uyumlu uç noktası*na bağlanması gerekir.
+Functions uygulaması, sunucusuz kodunuzun iskeletidir. IoT Hub olaylarına yanıt vermek için bu uygulamaya bir IoT Hub tetikleyicisi ekleyebilirsiniz. Bu tetikleyicinin IoT Hub'a gönderilen mesaj akışına bağlanması ve mesajlara yanıt vermesi gerekir. Bu mesaj akışını almak için tetikleyicinizin IoT Hub'ın şu uç noktasına bağlanması gerekir: *Event Hub uyumlu uç nokta*.
 
-IoT Hub, Azure Event Hubs adlı başka bir Azure hizmetine dayanır. Event Hubs, mesaj gönderip almanıza olanak tanıyan bir hizmettir; IoT Hub ise IoT cihazları için ek özellikler ekleyerek bunu genişletir. IoT Hub'dan mesajları okumak için bağlanma yöntemi, Event Hubs kullanıyormuşsunuz gibi aynıdır.
+IoT Hub, Azure Event Hubs adlı başka bir Azure hizmetini temel alır. Event Hubs, mesaj gönderip almanızı sağlayan bir hizmettir; IoT Hub ise buna IoT cihazları için özellikler ekler. IoT Hub'dan mesaj okumak için bağlanma yöntemi, Event Hubs kullanırken uygulayacağınız yöntemle aynıdır.
 
-✅ Araştırma yapın: [Azure Event Hubs belgelerinde](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn) Event Hubs'ın genel bakışını okuyun. Temel özellikler IoT Hub ile nasıl karşılaştırılıyor?
+✅ Biraz araştırma yapın: Event Hubs'a genel bakışı şu belgede okuyun: [Azure Event Hubs belgeleri](https://docs.microsoft.com/azure/event-hubs/event-hubs-about?WT.mc_id=academic-17441-jabenn). Temel özellikleri IoT Hub ile nasıl karşılaştırılıyor?
 
-Bir IoT cihazının IoT Hub'a bağlanabilmesi için yalnızca izin verilen cihazların bağlanmasını sağlayan bir gizli anahtar kullanması gerekir. Mesajları okumak için bağlanırken de aynı durum geçerlidir; kodunuzun bir gizli anahtar içeren ve IoT Hub'ın ayrıntılarını içeren bir bağlantı dizesine ihtiyacı olacaktır.
+Bir IoT cihazının IoT Hub'a bağlanabilmesi için yalnızca izin verilen cihazların bağlanmasını sağlayan gizli bir anahtar kullanması gerekir. Mesajları okumak için bağlanırken de aynı durum geçerlidir: Kodunuzun, IoT Hub ayrıntılarının yanı sıra gizli bir anahtar içeren bir bağlantı dizesine ihtiyacı olacaktır.
 
-> 💁 Varsayılan bağlantı dizesi **iothubowner** izinlerine sahiptir, bu da onu kullanan herhangi bir koda IoT Hub üzerinde tam izinler verir. İdeal olarak, yalnızca gerekli olan en düşük izin seviyesinde bağlanmalısınız. Bu, bir sonraki derste ele alınacaktır.
+> 💁 Aldığınız varsayılan bağlantı dizesi **iothubowner** izinlerine sahiptir; bu da onu kullanan her koda IoT Hub üzerinde tam yetki verir. İdeal olarak gereken en düşük izin düzeyiyle bağlanmalısınız. Bu konu sonraki derste ele alınacaktır.
 
-Tetkikleyiciniz bağlandıktan sonra, IoT Hub'a gönderilen her mesaj için fonksiyon içindeki kod çağrılacaktır; mesajın hangi cihazdan gönderildiği fark etmeksizin. Tetkikleyici, mesajı bir parametre olarak alacaktır.
+Tetikleyiciniz bağlandıktan sonra, hangi cihazın gönderdiğinden bağımsız olarak IoT Hub'a gönderilen her mesaj için işlevin içindeki kod çağrılır. Mesaj, tetikleyiciye parametre olarak aktarılır.
 
-### Görev - Event Hub uyumlu uç nokta bağlantı dizesini alın
+### Görev - Event Hub uyumlu uç noktanın bağlantı dizesini alma
 
-1. IoT Hub'ın Event Hub uyumlu uç noktası için bağlantı dizesini almak üzere VS Code terminalinden aşağıdaki komutu çalıştırın:
+1. IoT Hub'ın Event Hub uyumlu uç noktasının bağlantı dizesini almak için VS Code terminalinde aşağıdaki komutu çalıştırın:
 
     ```sh
     az iot hub connection-string show --default-eventhub \
@@ -265,33 +268,33 @@ Tetkikleyiciniz bağlandıktan sonra, IoT Hub'a gönderilen her mesaj için fonk
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` kısmını IoT Hub için kullandığınız adla değiştirin.
+    Şunu: `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-1. VS Code'da `local.settings.json` dosyasını açın. `Values` bölümüne aşağıdaki ek değeri ekleyin:
+1. VS Code'da `local.settings.json` dosyasını açın. Şu bölümün içine aşağıdaki ek değeri ekleyin: `Values` :
 
     ```json
     "IOT_HUB_CONNECTION_STRING": "<connection string>"
     ```
 
-    `<connection string>` kısmını önceki adımdan aldığınız değerle değiştirin. Bu geçerli bir JSON yapmak için yukarıdaki satırdan sonra bir virgül eklemeniz gerekecek.
+    Şunu: `<connection string>` önceki adımdaki değerle değiştirin. Bunun geçerli bir JSON olması için yukarıdaki satırın sonuna virgül eklemeniz gerekir.
 
-### Görev - bir olay tetikleyicisi oluşturun
+### Görev - olay tetikleyicisi oluşturma
 
 Artık olay tetikleyicisini oluşturmaya hazırsınız.
 
-1. VS Code terminalinden `soil-moisture-trigger` klasörünün içinden aşağıdaki komutu çalıştırın:
+1. VS Code terminalinde, şu klasörün içinden aşağıdaki komutu çalıştırın: `soil-moisture-trigger` :
 
     ```sh
     func new --name iot-hub-trigger --template "Azure Event Hub trigger"
     ```
 
-    Bu, `iot-hub-trigger` adlı yeni bir Fonksiyon oluşturur. Tetkikleyici, IoT Hub'daki Event Hub uyumlu uç noktaya bağlanacak, böylece bir Event Hub tetikleyicisi kullanabilirsiniz. IoT Hub için özel bir tetikleyici yoktur.
+    Bu işlem şu adla yeni bir Function oluşturur: `iot-hub-trigger`. Tetikleyici, IoT Hub üzerindeki Event Hub uyumlu uç noktaya bağlanacağı için bir Event Hub tetikleyicisi kullanabilirsiniz. IoT Hub'a özgü bir tetikleyici yoktur.
 
-Bu işlem, `soil-moisture-trigger` klasörünün içinde `iot-hub-trigger` adlı bir klasör oluşturur ve bu klasör şu dosyaları içerir:
+Bu işlem, şu klasörün içinde `soil-moisture-trigger` şu adla bir klasör oluşturur: `iot-hub-trigger` . Bu klasör işlevi içerir ve içinde aşağıdaki dosyalar bulunur:
 
-* `__init__.py` - Bu, tetikleyiciyi içeren Python kod dosyasıdır ve bu klasörü bir Python modülüne dönüştürmek için standart Python dosya adı sözleşmesini kullanır.
+* `__init__.py` - bu, klasörü bir Python modülüne dönüştürmek için standart Python dosya adlandırma kuralını kullanan ve tetikleyiciyi içeren Python kod dosyasıdır.
 
-    Bu dosya aşağıdaki kodu içerir:
+    Bu dosya aşağıdaki kodu içerecektir:
 
     ```python
     import logging
@@ -304,58 +307,58 @@ Bu işlem, `soil-moisture-trigger` klasörünün içinde `iot-hub-trigger` adlı
                     event.get_body().decode('utf-8'))
     ```
 
-    Tetkikleyicinin çekirdeği `main` fonksiyonudur. IoT Hub'dan gelen olaylarla bu fonksiyon çağrılır. Bu fonksiyonun `event` adlı bir parametresi vardır ve bu parametre bir `EventHubEvent` içerir. IoT Hub'a her mesaj gönderildiğinde, bu fonksiyon mesajı `event` olarak ve önceki derste gördüğünüz açıklamalarla aynı olan özelliklerle birlikte alır.
+    Tetikleyicinin temelini şu işlev oluşturur: `main` . IoT Hub'dan gelen olaylarla çağrılan işlev budur. Bu işlevin şu adla bir parametresi vardır: `event` . Bu parametre şunu içerir: `EventHubEvent`. IoT Hub'a her mesaj gönderildiğinde bu işlev çağrılır ve mesaj şu parametre olarak aktarılır: `event`. Ayrıca önceki derste gördüğünüz açıklama bilgileriyle aynı olan özellikler de aktarılır.
 
-    Bu fonksiyonun çekirdeği, olayı kaydeder.
+    The core of this function logs the event.
 
-* `function.json` - Bu dosya tetikleyici için yapılandırma içerir. Ana yapılandırma `bindings` adlı bir bölümde bulunur. Binding, Azure Functions ile diğer Azure hizmetleri arasındaki bağlantı için kullanılan terimdir. Bu fonksiyonun bir Event Hub'a giriş binding'i vardır - Event Hub'a bağlanır ve veri alır.
+* `function.json` - bu, tetikleyicinin yapılandırmasını içerir. Ana yapılandırma şu adlı bölümdedir: `bindings`. Bağlama, Azure Functions ile diğer Azure hizmetleri arasındaki bağlantıya verilen addır. Bu işlevin bir Event Hub'a giriş bağlaması vardır; Event Hub'a bağlanır ve veri alır.
 
-    > 💁 Ayrıca bir fonksiyonun çıktısının başka bir hizmete gönderilmesi için çıkış binding'leri de ekleyebilirsiniz. Örneğin, bir veritabanına bir çıkış binding'i ekleyebilir ve IoT Hub olayını fonksiyondan döndürebilir, böylece otomatik olarak veritabanına eklenir.
+    > 💁 Bir işlevin çıktısının başka bir hizmete gönderilmesi için çıkış bağlamaları da kullanabilirsiniz. Örneğin, bir veritabanına çıkış bağlaması ekleyip işlevden IoT Hub olayını döndürebilirsiniz; olay otomatik olarak veritabanına eklenir.
 
-    ✅ Araştırma yapın: [Azure Functions tetikleyiciler ve binding kavramları belgelerinde](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python) binding'ler hakkında bilgi edinin.
+    ✅ Biraz araştırma yapın: Bağlamalar hakkında şu belgede bilgi edinin: [Azure Functions tetikleyici ve bağlama kavramları belgeleri](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python).
 
-    `bindings` bölümü binding için yapılandırma içerir. İlginç olan değerler şunlardır:
+    Şu bölüm: `bindings` bağlama yapılandırmasını içerir. İlgilenmeniz gereken değerler şunlardır:
 
-  * `"type": "eventHubTrigger"` - Bu, fonksiyonun Event Hub'dan gelen olayları dinlemesi gerektiğini belirtir.
-  * `"name": "events"` - Bu, Event Hub olayları için kullanılacak parametre adıdır. Bu, Python kodundaki `main` fonksiyonundaki parametre adıyla eşleşir.
-  * `"direction": "in"` - Bu bir giriş binding'idir, Event Hub'dan gelen veri fonksiyona gelir.
-  * `"connection": ""` - Bu, bağlantı dizesini okumak için ayarın adını tanımlar. Yerel olarak çalıştırıldığında, bu ayarı `local.settings.json` dosyasından okur.
+  * `"type": "eventHubTrigger"` - bu, işleve bir Event Hub'dan gelen olayları dinlemesi gerektiğini bildirir
+  * `"name": "events"` - bu, Event Hub olayları için kullanılacak parametre adıdır. Python kodundaki şu işlevin parametre adıyla eşleşir: `main` .
+  * `"direction": "in"` - bu bir giriş bağlamasıdır; Event Hub'dan gelen veriler işleve girer
+  * `"connection": ""` - bu, bağlantı dizesinin okunacağı ayarın adını tanımlar. Yerel olarak çalıştırıldığında bu ayar şu dosyadan okunur: `local.settings.json` .
 
-    > 💁 Bağlantı dizesi `function.json` dosyasında saklanamaz, ayarlardan okunması gerekir. Bu, bağlantı dizenizi yanlışlıkla ifşa etmenizi önlemek içindir.
+    > 💁 Bağlantı dizesi şu dosyada saklanamaz: `function.json` . Ayarlardan okunması gerekir. Bu, bağlantı dizenizi yanlışlıkla açığa çıkarmanızı önlemek içindir.
 
-1. [Azure Functions şablonundaki bir hatadan](https://github.com/Azure/azure-functions-templates/issues/1250) dolayı, `function.json` dosyasındaki `cardinality` alanı yanlış bir değere sahiptir. Bu alanı `many` değerinden `one` değerine güncelleyin:
+1. Şu sorun nedeniyle: [Azure Functions şablonundaki bir hata](https://github.com/Azure/azure-functions-templates/issues/1250), `function.json` içindeki şu alanın değeri yanlıştır: `cardinality` . Bu alanın değerini şundan: `many` şuna güncelleyin: `one`:
 
     ```json
     "cardinality": "one",
     ```
 
-1. `function.json` dosyasındaki `"connection"` değerini, `local.settings.json` dosyasına eklediğiniz yeni değere işaret edecek şekilde güncelleyin:
+1. Şu değeri: `"connection"` şu dosyada güncelleyin: `function.json` . Değer, şu dosyaya eklediğiniz yeni değeri göstermelidir: `local.settings.json` :
 
     ```json
     "connection": "IOT_HUB_CONNECTION_STRING",
     ```
 
-    > 💁 Unutmayın - bu ayara işaret etmeli, gerçek bağlantı dizesini içermemelidir.
+    > 💁 Unutmayın: Bu, gerçek bağlantı dizesini içermemeli, ayarı göstermelidir.
 
-1. Bağlantı dizesi `eventHubName` değerini içerir, bu nedenle `function.json` dosyasındaki bu değerin boş bir dizeye ayarlanması gerekir. Bu değeri boş bir dizeye güncelleyin:
+1. Bağlantı dizesi şu değeri içerir: `eventHubName` . Bu nedenle, şu dosyada bu değerin temizlenmesi gerekir: `function.json` . Bu değeri boş bir dize olarak güncelleyin:
 
     ```json
     "eventHubName": "",
     ```
 
-### Görev - olay tetikleyicisini çalıştırın
+### Görev - olay tetikleyicisini çalıştırma
 
-1. IoT Hub olay monitörünün çalışmadığından emin olun. Bu, Functions uygulamasıyla aynı anda çalışıyorsa, Functions uygulaması bağlanamaz ve olayları tüketemez.
+1. IoT Hub olay izleyicisinin çalışmadığından emin olun. Bu izleyici Functions uygulamasıyla aynı anda çalışıyorsa Functions uygulaması bağlanamaz ve olayları tüketemez.
 
-    > 💁 Birden fazla uygulama, farklı *tüketici grupları* kullanarak IoT Hub uç noktalarına bağlanabilir. Bunlar ilerleyen bir derste ele alınacaktır.
+    > 💁 Birden fazla uygulama, farklı *tüketici grupları*. kullanarak IoT Hub uç noktalarına bağlanabilir. Bunlar daha sonraki bir derste ele alınacaktır.
 
-1. Functions uygulamasını çalıştırmak için VS Code terminalinden aşağıdaki komutu çalıştırın:
+1. Functions uygulamasını çalıştırmak için VS Code terminalinde aşağıdaki komutu çalıştırın
 
     ```sh
     func start
     ```
 
-    Functions uygulaması başlayacak ve `iot-hub-trigger` fonksiyonunu keşfedecektir. Ardından, IoT Hub'a son bir gün içinde gönderilen tüm olayları işleyecektir.
+    Functions uygulaması başlatılacak ve şu işlevi keşfedecektir: `iot-hub-trigger` . Ardından son bir gün içinde IoT Hub'a gönderilmiş olan tüm olayları işleyecektir.
 
     ```output
     (.venv) ➜  soil-moisture-trigger func start
@@ -378,47 +381,47 @@ Bu işlem, `soil-moisture-trigger` klasörünün içinde `iot-hub-trigger` adlı
     [2021-05-05T02:44:09.395Z] Executed 'Functions.iot-hub-trigger' (Succeeded, Id=802803a5-eae9-4401-a1f4-176631456ce4, Duration=245ms)
     ```
 
-    Her fonksiyon çağrısı, çıktıda `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` bloklarıyla çevrili olacaktır, böylece her fonksiyon çağrısında kaç mesaj işlendiğini görebilirsiniz.
+    Çıktıda her işlev çağrısı bir `Executing 'Functions.iot-hub-trigger'`/`Executed 'Functions.iot-hub-trigger'` bloğuyla çevrelenecektir; böylece her işlev çağrısında kaç mesajın işlendiğini görebilirsiniz.
 
 1. IoT cihazınızın çalıştığından emin olun. Functions uygulamasında yeni toprak nemi mesajlarının göründüğünü göreceksiniz.
 
-1. Functions uygulamasını durdurup yeniden başlatın. Önceki mesajları tekrar işlemeyeceğini, yalnızca yeni mesajları işleyeceğini göreceksiniz.
+1. Functions uygulamasını durdurup yeniden başlatın. Önceki mesajları yeniden işlemediğini, yalnızca yeni mesajları işlediğini göreceksiniz.
 
-> 💁 VS Code ayrıca Functions uygulamanızı hata ayıklamayı destekler. Kodun her satırının başındaki kenarlığa tıklayarak, kodun bir satırına imleci yerleştirip *Çalıştır -> Kesme noktası değiştir* seçeneğini seçerek veya `F9` tuşuna basarak kesme noktaları ayarlayabilirsiniz. Hata ayıklayıcıyı başlatmak için *Çalıştır -> Hata ayıklamayı başlat* seçeneğini seçebilir, `F5` tuşuna basabilir veya *Çalıştır ve hata ayıkla* panelini seçip **Hata ayıklamayı başlat** düğmesine tıklayabilirsiniz. Bunu yaparak işlenen olayların ayrıntılarını görebilirsiniz.
+> 💁 VS Code, Functions için hata ayıklamayı da destekler. Her kod satırının başındaki kenara tıklayarak veya imleci bir kod satırına yerleştirip şunu seçerek kesme noktaları ayarlayabilirsiniz: *Çalıştır -> Kesme noktasını aç/kapat*, ya da şu tuşa basabilirsiniz: `F9`. Hata ayıklayıcıyı şunu seçerek başlatabilirsiniz: *Çalıştır -> Hata ayıklamayı başlat*, şu tuşa basarak: `F5`veya şu bölmeyi seçip *Çalıştır ve hata ayıkla* şu düğmeye tıklayarak: **Hata ayıklamayı başlat** . Böylece işlenen olayların ayrıntılarını görebilirsiniz.
 
-#### Sorun Giderme
+#### Sorun giderme
 
-* Eğer şu hatayı alırsanız:
+* Aşağıdaki hatayı alırsanız:
 
     ```output
     The listener for function 'Functions.iot-hub-trigger' was unable to start. Microsoft.WindowsAzure.Storage: Connection refused. System.Net.Http: Connection refused. System.Private.CoreLib: Connection refused.
     ```
 
-    Azurite'ın çalıştığından ve `local.settings.json` dosyasındaki `AzureWebJobsStorage` ayarını `UseDevelopmentStorage=true` olarak ayarladığınızdan emin olun.
+    Azurite'ın çalıştığını ve şu değeri: `AzureWebJobsStorage` şu dosyada: `local.settings.json` şuna ayarladığınızı kontrol edin: `UseDevelopmentStorage=true`.
 
-* Eğer şu hatayı alırsanız:
+* Aşağıdaki hatayı alırsanız:
 
     ```output
     System.Private.CoreLib: Exception while executing function: Functions.iot-hub-trigger. System.Private.CoreLib: Result: Failure Exception: AttributeError: 'list' object has no attribute 'get_body'
     ```
 
-    `function.json` dosyasındaki `cardinality` değerini `one` olarak ayarladığınızdan emin olun.
+    Şu değeri: `cardinality` şu dosyada: `function.json` şuna ayarladığınızı kontrol edin: `one`.
 
-* Eğer şu hatayı alırsanız:
+* Aşağıdaki hatayı alırsanız:
 
     ```output
     Azure.Messaging.EventHubs: The path to an Event Hub may be specified as part of the connection string or as a separate value, but not both.  Please verify that your connection string does not have the `EntityPath` token if you are passing an explicit Event Hub name. (Parameter 'connectionString').
     ```
 
-    `function.json` dosyasındaki `eventHubName` değerini boş bir dize olarak ayarladığınızdan emin olun.
+    Şu değeri: `eventHubName` şu dosyada: `function.json` boş bir dizeye ayarladığınızı kontrol edin.
 
 ## Sunucusuz koddan doğrudan yöntem istekleri gönderme
 
-Şu ana kadar Functions uygulamanız, Event Hub uyumlu uç noktayı kullanarak IoT Hub'dan gelen mesajları dinliyor. Şimdi IoT cihazına komut göndermeniz gerekiyor. Bu, IoT Hub'a *Registry Manager* üzerinden farklı bir bağlantı kullanılarak yapılır. Registry Manager, IoT Hub'a kayıtlı cihazları görmenizi ve bu cihazlarla bulut cihaz mesajları, doğrudan yöntem istekleri veya cihaz ikizini güncelleyerek iletişim kurmanızı sağlar. Ayrıca IoT Hub'dan IoT cihazları kaydetmek, güncellemek veya silmek için de kullanılabilir.
+Functions uygulamanız şimdiye kadar Event Hub uyumlu uç noktayı kullanarak IoT Hub'dan gelen mesajları dinliyordu. Şimdi IoT cihazına komut göndermeniz gerekiyor. Bu işlem, IoT Hub'a şu araç üzerinden farklı bir bağlantı kullanılarak yapılır: *Registry Manager*. Registry Manager, IoT Hub'a hangi cihazların kayıtlı olduğunu görmenizi ve buluttan cihaza mesajlar, doğrudan yöntem istekleri göndererek veya cihaz ikizini güncelleyerek bu cihazlarla iletişim kurmanızı sağlayan bir araçtır. IoT Hub'a IoT cihazları kaydetmek, bunları güncellemek veya silmek için de kullanabilirsiniz.
 
-Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
+Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız vardır.
 
-### Görev - Registry Manager bağlantı dizesini alın
+### Görev - Registry Manager bağlantı dizesini alma
 
 1. Bağlantı dizesini almak için aşağıdaki komutu çalıştırın:
 
@@ -428,35 +431,35 @@ Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
                                       --hub-name <hub_name>
     ```
 
-    `<hub_name>` kısmını IoT Hub için kullandığınız adla değiştirin.
+    Şunu: `<hub_name>` IoT Hub'ınız için kullandığınız adla değiştirin.
 
-    Bağlantı dizesi, `--policy-name service` parametresi kullanılarak *ServiceConnect* politikası için istenir. Bir bağlantı dizesi talep ettiğinizde, bu bağlantı dizisinin hangi izinlere sahip olacağını belirtebilirsiniz. ServiceConnect politikası, kodunuzun bağlanmasına ve IoT cihazlarına mesaj göndermesine izin verir.
+    The connection string is requested for the *ServiceConnect* policy using the `--policy-name service` parameter. When you request a connection string, you can specify what permissions that connection string will allow. The ServiceConnect policy allows your code to connect and send messages to IoT devices.
 
-    ✅ Araştırma yapın: [IoT Hub izinleri belgelerinde](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn) farklı politikalar hakkında bilgi edinin.
+    ✅ Do some research: Read up on the different policies in the [IoT Hub permissions documentation](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-security#iot-hub-permissions?WT.mc_id=academic-17441-jabenn)
 
-1. VS Code'da `local.settings.json` dosyasını açın. `Values` bölümüne aşağıdaki ek değeri ekleyin:
+1. VS Code'da `local.settings.json` dosyasını açın. Şu bölümün içine aşağıdaki ek değeri ekleyin: `Values` :
 
     ```json
     "REGISTRY_MANAGER_CONNECTION_STRING": "<connection string>"
     ```
 
-    `<connection string>` kısmını önceki adımdan aldığınız değerle değiştirin. Bu geçerli bir JSON yapmak için yukarıdaki satırdan sonra bir virgül eklemeniz gerekecek.
+    Şunu: `<connection string>` önceki adımdaki değerle değiştirin. Bunun geçerli bir JSON olması için yukarıdaki satırın sonuna virgül eklemeniz gerekir.
 
-### Görev - bir cihaza doğrudan yöntem isteği gönderin
+### Görev - bir cihaza doğrudan yöntem isteği gönderme
 
-1. Registry Manager için SDK, bir Pip paketi aracılığıyla kullanılabilir. Bu pakete bağımlılığı eklemek için `requirements.txt` dosyasına aşağıdaki satırı ekleyin:
+1. Registry Manager SDK'sı bir Pip paketi olarak kullanılabilir. Bu pakete bağımlılığı eklemek için şu dosyaya aşağıdaki satırı ekleyin: `requirements.txt` :
 
     ```sh
     azure-iot-hub
     ```
 
-1. VS Code terminalinde sanal ortamın etkin olduğundan emin olun ve Pip paketlerini yüklemek için aşağıdaki komutu çalıştırın:
+1. VS Code terminalinde sanal ortamın etkinleştirildiğinden emin olun ve Pip paketlerini yüklemek için aşağıdaki komutu çalıştırın:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-1. `__init__.py` dosyasına aşağıdaki importları ekleyin:
+1. Aşağıdaki içe aktarmaları şu dosyaya ekleyin: `__init__.py` :
 
     ```python
     import json
@@ -465,11 +468,11 @@ Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
     from azure.iot.hub.models import CloudToDeviceMethod
     ```
 
-    Bu, sistem kütüphanelerini ve Registry Manager ile doğrudan yöntem istekleri göndermek için kütüphaneleri içe aktarır.
+    Bu işlem, bazı sistem kitaplıklarının yanı sıra Registry Manager ile etkileşim kurmak ve doğrudan yöntem istekleri göndermek için kullanılan kitaplıkları içe aktarır.
 
-1. `main` metodunun içindeki kodu kaldırın, ancak metodu kendisini koruyun.
+1. Şu yöntemin içindeki kodu kaldırın: `main` , ancak yöntemin kendisini koruyun.
 
-1. `main` metodunun içine aşağıdaki kodu ekleyin:
+1. Şu yönteme: `main` aşağıdaki kodu ekleyin:
 
     ```python
     body = json.loads(event.get_body().decode('utf-8'))
@@ -478,11 +481,11 @@ Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
     logging.info(f'Received message: {body} from {device_id}')
     ```
 
-    Bu kod, IoT cihazı tarafından gönderilen JSON mesajını içeren olayın gövdesini çıkarır.
+    Bu kod, IoT cihazı tarafından gönderilen JSON mesajını içeren olay gövdesini çıkarır.
 
-    Daha sonra, mesajla birlikte gönderilen açıklamalardan cihaz kimliğini alır. Olayın gövdesi, telemetri olarak gönderilen mesajı içerir; `iothub_metadata` sözlüğü ise IoT Hub tarafından ayarlanan cihaz kimliği ve mesajın gönderildiği zaman gibi özellikleri içerir.
+    It then gets the device ID from the annotations passed with the message. The body of the event contains the message sent as telemetry, the `iothub_metadata` dictionary contains properties set by the IoT Hub such as the device ID of the sender, and the time that the message was sent.
 
-    Bu bilgiler daha sonra kaydedilir. Functions uygulamasını yerel olarak çalıştırdığınızda bu kaydı terminalde göreceksiniz.
+    This information is then logged. You will see this logging in the terminal when you run the Function app locally.
 
 1. Bunun altına aşağıdaki kodu ekleyin:
 
@@ -495,7 +498,7 @@ Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
         direct_method = CloudToDeviceMethod(method_name='relay_off', payload='{}')
     ```
 
-    Bu kod, mesajdan toprak nemini alır. Daha sonra toprak nemini kontrol eder ve değere bağlı olarak `relay_on` veya `relay_off` doğrudan yöntem isteği için bir yardımcı sınıf oluşturur. Yöntem isteği bir yük gerektirmez, bu nedenle boş bir JSON belgesi gönderilir.
+    Bu kod, mesajdan toprak nemini alır. Ardından toprak nemini kontrol eder ve değere bağlı olarak şu doğrudan yöntemlerden biri için istek yardımcı sınıfı oluşturur: `relay_on` veya `relay_off` . Yöntem isteği bir yük gerektirmediği için boş bir JSON belgesi gönderilir.
 
 1. Bunun altına aşağıdaki kodu ekleyin:
 
@@ -505,13 +508,14 @@ Registry Manager'a bağlanmak için bir bağlantı dizesine ihtiyacınız var.
     registry_manager_connection_string = os.environ['REGISTRY_MANAGER_CONNECTION_STRING']
     registry_manager = IoTHubRegistryManager(registry_manager_connection_string)
     ```
-Bu kod, `local.settings.json` dosyasından `REGISTRY_MANAGER_CONNECTION_STRING` değerini yükler. Bu dosyadaki değerler ortam değişkenleri olarak kullanılabilir hale gelir ve `os.environ` fonksiyonu kullanılarak okunabilir. Bu fonksiyon, tüm ortam değişkenlerini içeren bir sözlük döndürür.
 
-> 💁 Bu kod buluta dağıtıldığında, `local.settings.json` dosyasındaki değerler *Uygulama Ayarları* olarak ayarlanır ve ortam değişkenlerinden okunabilir.
+    Bu kod, şu değeri: `REGISTRY_MANAGER_CONNECTION_STRING` şu dosyadan yükler: `local.settings.json` . Bu dosyadaki değerler ortam değişkenleri olarak kullanılabilir ve şu işlevle okunabilir: `os.environ` . Bu işlev, tüm ortam değişkenlerini içeren bir sözlük döndürür.
 
-Kod daha sonra bağlantı dizesini kullanarak Registry Manager yardımcı sınıfının bir örneğini oluşturur.
+    > 💁 When this code is deployed to the cloud, the values in the `local.settings.json` file will be set as *Application Settings*, and these can be read from environment variables.
 
-1. Bunun altına aşağıdaki kodu ekleyin:
+    The code then creates an instance of the Registry Manager helper class using the connection string.
+
+1. Aşağıya şu kodu ekleyin:
 
     ```python
     registry_manager.invoke_device_method(device_id, direct_method)
@@ -519,23 +523,23 @@ Kod daha sonra bağlantı dizesini kullanarak Registry Manager yardımcı sını
     logging.info('Direct method request sent!')
     ```
 
-    Bu kod, registry manager'a telemetri gönderen cihaza doğrudan yöntem isteği göndermesini söyler.
+    Bu kod, kayıt defteri yöneticisine doğrudan yöntem isteğini telemetriyi gönderen cihaza iletmesini söyler.
 
-    > 💁 Daha önceki derslerde MQTT kullanarak oluşturduğunuz uygulama sürümlerinde, röle kontrol komutları tüm cihazlara gönderiliyordu. Kod, yalnızca bir cihazınız olacağını varsayıyordu. Bu kod sürümü, yöntem isteğini tek bir cihaza gönderir, bu nedenle birden fazla nem sensörü ve röle kurulumunuz varsa doğru yöntemi doğru cihaza göndermek için çalışır.
+    > 💁 In the versions of the app you created in earlier lessons using MQTT, the relay control commands were sent to all devices. The code assumed you would only have one device. This version of the code sends the method request to a single device, so would work if you had multiple setups of moisture sensors and relays, sending the right direct method request to the right device.
 
-1. Functions uygulamasını çalıştırın ve IoT cihazınızın veri gönderdiğinden emin olun. Mesajların işlendiğini ve doğrudan yöntem isteklerinin gönderildiğini göreceksiniz. Toprak nem sensörünü toprağın içine ve dışına hareket ettirerek değerlerin değiştiğini ve rölenin açılıp kapandığını gözlemleyin.
+1. Functions uygulamasını çalıştırın ve IoT cihazınızın veri gönderdiğinden emin olun. İşlenen mesajları ve gönderilen doğrudan yöntem isteklerini göreceksiniz. Değerlerin değiştiğini ve rölenin açılıp kapandığını görmek için toprak nemi sensörünü toprağa sokup çıkarın.
 
-> 💁 Bu kodu [code/functions](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) klasöründe bulabilirsiniz.
+> 💁 Bu kodu [kod/işlevler](../../../../../2-farm/lessons/5-migrate-application-to-the-cloud/code/functions) klasöründe bulabilirsiniz.
 
 ## Sunucusuz kodunuzu buluta dağıtın
 
-Kodunuz artık yerel olarak çalışıyor, bu yüzden bir sonraki adım Functions App'i buluta dağıtmaktır.
+Kodunuz artık yerel olarak çalışıyor. Sıradaki adım, Functions App'i buluta dağıtmaktır.
 
 ### Görev - bulut kaynaklarını oluşturun
 
-Functions uygulamanızın, IoT Hub için oluşturduğunuz Resource Group içinde yer alan bir Azure Functions App kaynağına dağıtılması gerekiyor. Ayrıca, yerel olarak çalışan emüle edilmiş depolama yerine Azure'da bir Storage Account oluşturmanız gerekecek.
+Functions uygulamanızın, IoT Hub'ınız için oluşturduğunuz Kaynak Grubunun içinde yer alan bir Azure Functions App kaynağına dağıtılması gerekir. Ayrıca, yerel olarak çalıştırdığınız benzetilmiş hesabın yerine Azure'da bir Depolama Hesabı oluşturmanız gerekir.
 
-1. Bir depolama hesabı oluşturmak için aşağıdaki komutu çalıştırın:
+1. Depolama hesabı oluşturmak için şu komutu çalıştırın:
 
     ```sh
     az storage account create --resource-group soil-moisture-sensor \
@@ -543,13 +547,13 @@ Functions uygulamanızın, IoT Hub için oluşturduğunuz Resource Group içinde
                               --name <storage_name> 
     ```
 
-    `<storage_name>` yerine depolama hesabınız için bir ad yazın. Bu ad, depolama hesabına erişmek için kullanılan URL'nin bir parçasını oluşturduğu için küresel olarak benzersiz olmalıdır. Bu ad için yalnızca küçük harfler ve rakamlar kullanılabilir, başka karakterler kullanılamaz ve 24 karakterle sınırlıdır. `sms` gibi bir şey kullanın ve sonuna rastgele kelimeler veya adınızı ekleyerek benzersiz bir tanımlayıcı ekleyin.
+    Şunu `<storage_name>` depolama hesabınız için bir adla değiştirin. Depolama hesabına erişmek için kullanılan URL'nin bir parçası olacağından bu adın dünya çapında benzersiz olması gerekir. Bu ad için yalnızca küçük harfler ve rakamlar kullanabilirsiniz; başka karakter kullanılamaz ve ad en fazla 24 karakter olabilir. Şunun gibi bir ad kullanın `sms` ve sonuna bazı rastgele kelimeler veya adınız gibi benzersiz bir tanımlayıcı ekleyin.
 
-    `--sku Standard_LRS`, en düşük maliyetli genel amaçlı hesabı seçerek fiyatlandırma katmanını belirler. Depolama için ücretsiz bir katman yoktur ve kullandığınız kadar ödeme yaparsınız. Maliyetler nispeten düşüktür, en pahalı depolama gigabayt başına ayda 0,05 ABD dolarından azdır.
+    The `--sku Standard_LRS` selects the pricing tier, selecting the lowest cost general-purpose account. There isn't a free tier of storage, and you pay for what you use. The costs are relatively low, with the most expensive storage at less than US$0.05 per month per gigabyte stored.
 
-    ✅ Fiyatlandırma hakkında daha fazla bilgi edinin: [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
+    ✅ Read up on pricing on the [Azure Storage Account pricing page](https://azure.microsoft.com/pricing/details/storage/?WT.mc_id=academic-17441-jabenn)
 
-1. Bir Function App oluşturmak için aşağıdaki komutu çalıştırın:
+1. Function App oluşturmak için şu komutu çalıştırın:
 
     ```sh
     az functionapp create --resource-group soil-moisture-sensor \
@@ -561,23 +565,23 @@ Functions uygulamanızın, IoT Hub için oluşturduğunuz Resource Group içinde
                           --name <functions_app_name>
     ```
 
-    `<location>` yerine önceki derste Resource Group oluştururken kullandığınız konumu yazın.
+    Şunu `<location>` önceki derste Kaynak Grubunu oluştururken kullandığınız konumla değiştirin.
 
-    `<storage_name>` yerine bir önceki adımda oluşturduğunuz depolama hesabının adını yazın.
+    Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-    `<functions_app_name>` yerine Functions App için benzersiz bir ad yazın. Bu ad, Functions App'e erişmek için kullanılan URL'nin bir parçasını oluşturduğu için küresel olarak benzersiz olmalıdır. `soil-moisture-sensor-` gibi bir şey kullanın ve sonuna rastgele kelimeler veya adınızı ekleyerek benzersiz bir tanımlayıcı ekleyin.
+    Replace `<functions_app_name>` with a unique name for your Functions App. This will need to be globally unique as it forms part of a URL that can be used to access the Functions App. Use something like `soil-moisture-sensor-` and add a unique identifier on the end, like some random words or your name.
 
-    `--functions-version 3` seçeneği, kullanılacak Azure Functions sürümünü ayarlar. Sürüm 3 en son sürümdür.
+    The `--functions-version 3` option sets the version of Azure Functions to use. Version 3 is the latest version.
 
-    `--os-type Linux`, Functions runtime'ın bu fonksiyonları barındırmak için Linux'u kullanmasını söyler. Fonksiyonlar kullanılan programlama diline bağlı olarak Linux veya Windows üzerinde barındırılabilir. Python uygulamaları yalnızca Linux üzerinde desteklenir.
+    The `--os-type Linux` tells the Functions runtime to use Linux as the OS to host these functions. Functions can be hosted on Linux or Windows, depending on the programming language used. Python apps are only supported on Linux.
 
 ### Görev - uygulama ayarlarınızı yükleyin
 
-Functions App'inizi geliştirirken, IoT Hub bağlantı dizeleri için `local.settings.json` dosyasına bazı ayarlar kaydettiniz. Bu ayarların, kodunuz tarafından kullanılabilmesi için Azure'daki Functions App'in Uygulama Ayarlarına yazılması gerekiyor.
+Functions App'inizi geliştirirken bazı ayarları `local.settings.json` IoT Hub'ınızın bağlantı dizeleri için dosyasında saklamıştınız. Kodunuzun kullanabilmesi için bunların Azure'daki Function App'inizin Uygulama Ayarlarına yazılması gerekir.
 
-> 🎓 `local.settings.json` dosyası yalnızca yerel geliştirme ayarları içindir ve GitHub gibi kaynak kod kontrolüne eklenmemelidir. Buluta dağıtıldığında, Uygulama Ayarları kullanılır. Uygulama Ayarları, bulutta barındırılan anahtar/değer çiftleridir ve kodunuzda veya IoT Hub'a bağlanırken runtime tarafından ortam değişkenlerinden okunur.
+> 🎓 `local.settings.json` dosyası yalnızca yerel geliştirme ayarları içindir ve bu ayarlar GitHub gibi kaynak kodu denetim sistemlerine gönderilmemelidir. Buluta dağıtım yapıldığında Uygulama Ayarları kullanılır. Uygulama Ayarları, bulutta barındırılan anahtar/değer çiftleridir ve IoT Hub'a bağlanırken kodunuzda veya çalışma zamanı tarafından ortam değişkenlerinden okunur.
 
-1. Functions App Uygulama Ayarlarında `IOT_HUB_CONNECTION_STRING` ayarını belirlemek için aşağıdaki komutu çalıştırın:
+1. Function App Uygulama Ayarlarında `IOT_HUB_CONNECTION_STRING` ayarını belirlemek için şu komutu çalıştırın:
 
     ```sh
     az functionapp config appsettings set --resource-group soil-moisture-sensor \
@@ -585,29 +589,29 @@ Functions App'inizi geliştirirken, IoT Hub bağlantı dizeleri için `local.set
                                           --settings "IOT_HUB_CONNECTION_STRING=<connection string>"
     ```
 
-    `<functions_app_name>` yerine Functions App için kullandığınız adı yazın.
+    Şunu `<functions_app_name>` Functions App'iniz için kullandığınız adla değiştirin.
 
-    `<connection string>` yerine `local.settings.json` dosyasındaki `IOT_HUB_CONNECTION_STRING` değerini yazın.
+    Replace `<connection string>` with the value of `IOT_HUB_CONNECTION_STRING` from your `local.settings.json` file.
 
-1. Yukarıdaki adımı tekrarlayın, ancak `REGISTRY_MANAGER_CONNECTION_STRING` değerini `local.settings.json` dosyasındaki karşılık gelen değerle ayarlayın.
+1. Yukarıdaki adımı tekrarlayın, ancak `REGISTRY_MANAGER_CONNECTION_STRING` ayarının karşılık gelen değerini şu `local.settings.json` dosyasından alın.
 
-Bu komutları çalıştırdığınızda, aynı zamanda Functions App için tüm Uygulama Ayarlarının bir listesini de göreceksiniz. Değerlerinizin doğru ayarlandığını kontrol etmek için bu listeyi kullanabilirsiniz.
+Bu komutları çalıştırdığınızda, işlev uygulamasının tüm Uygulama Ayarlarının bir listesini de verirler. Değerlerinizin doğru ayarlandığını kontrol etmek için bu listeyi kullanabilirsiniz.
 
-> 💁 `AzureWebJobsStorage` için zaten ayarlanmış bir değer göreceksiniz. `local.settings.json` dosyanızda, bu değer yerel depolama emülatörünü kullanmak için ayarlanmıştı. Functions App oluşturduğunuzda, depolama hesabını bir parametre olarak geçersiniz ve bu ayar otomatik olarak belirlenir.
+> 💁 Şunun için önceden ayarlanmış bir değer göreceksiniz: `AzureWebJobsStorage`. `local.settings.json` dosyanızda bu, yerel depolama öykünücüsünü kullanacak şekilde ayarlanmıştı. Functions App'i oluştururken depolama hesabını parametre olarak ilettiniz ve bu değer ayara otomatik olarak atanır.
 
 ### Görev - Functions App'inizi buluta dağıtın
 
-Functions App artık hazır olduğuna göre, kodunuz dağıtılabilir.
+Functions App hazır olduğuna göre kodunuz dağıtılabilir.
 
-1. Functions App'inizi yayınlamak için VS Code terminalinden aşağıdaki komutu çalıştırın:
+1. Functions App'inizi yayımlamak için VS Code terminalinde şu komutu çalıştırın:
 
     ```sh
     func azure functionapp publish <functions_app_name>
     ```
 
-    `<functions_app_name>` yerine Functions App için kullandığınız adı yazın.
+    Şunu `<functions_app_name>` Functions App'iniz için kullandığınız adla değiştirin.
 
-Kod paketlenip Functions App'e gönderilecek, burada dağıtılacak ve başlatılacak. Konsol çıktısı oldukça fazla olacak ve dağıtımın onayı ile dağıtılan fonksiyonların bir listesini içerecek. Bu durumda liste yalnızca tetikleyiciyi içerecek.
+Kod paketlenip Functions App'e gönderilecek; burada dağıtılıp başlatılacaktır. Konsolda çok sayıda çıktı göreceksiniz; dağıtımın onaylandığına ve dağıtılan işlevlerin listelendiğine dair bir mesajla sona erecek. Bu durumda listede yalnızca tetikleyici bulunur.
 
 ```output
 Deployment successful.
@@ -617,31 +621,33 @@ Functions in soil-moisture-sensor:
     iot-hub-trigger - [eventHubTrigger]
 ```
 
-IoT cihazınızın çalıştığından emin olun. Nem seviyelerini değiştirerek toprağın nemini ayarlayın veya sensörü toprağın içine ve dışına hareket ettirin. Toprak nemi değiştikçe rölenin açılıp kapandığını göreceksiniz.
+IoT cihazınızın çalıştığından emin olun. Toprak nemini ayarlayarak veya sensörü toprağa sokup çıkararak nem seviyelerini değiştirin. Toprak nemi değiştikçe rölenin açılıp kapandığını göreceksiniz.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan Okuma
 
-Önceki derste, röle için zamanlamayı röle açıkken ve kapandıktan kısa bir süre sonra MQTT mesajlarından aboneliği kaldırarak yönettiniz. Burada bu yöntemi kullanamazsınız - IoT Hub tetikleyicinizi abonelikten çıkaramazsınız.
+Önceki derste, röle açıkken ve kapandıktan kısa bir süre boyunca MQTT mesajlarının aboneliğini iptal ederek rölenin zamanlamasını yönettiniz. Burada bu yöntemi kullanamazsınız; IoT Hub tetikleyicinizin aboneliğini iptal edemezsiniz.
 
-Functions App'inizde bunu farklı şekillerde nasıl ele alabileceğinizi düşünün.
+Functions App'inizde bunu ele almanın farklı yollarını düşünün.
 
-## Ders sonrası test
+## Ders sonu sınavı
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
+[Ders sonu sınavı](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/18)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-* Sunucusuz bilişim hakkında daha fazla bilgi edinin: [Serverless Computing page on Wikipedia](https://wikipedia.org/wiki/Serverless_computing)
-* Azure'da sunucusuz kullanımı ve daha fazla örnek hakkında bilgi edinin: [Go serverless for your IoT needs Azure blog post](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
-* Azure Functions hakkında daha fazla bilgi edinin: [Azure Functions YouTube channel](https://www.youtube.com/c/AzureFunctions)
+* Sunucusuz bilişim hakkında şu sayfadan bilgi edinin: [Wikipedia'daki Sunucusuz Bilişim sayfası](https://wikipedia.org/wiki/Serverless_computing)
+* Azure'da sunucusuz teknolojinin kullanımına ilişkin diğer örneklerle birlikte şu yazıdan bilgi edinin: [Azure blog yazısı: IoT ihtiyaçlarınız için sunucusuz teknolojiyi kullanın](https://azure.microsoft.com/blog/go-serverless-for-your-iot-needs/?WT.mc_id=academic-17441-jabenn)
+* Azure Functions hakkında şu kanaldan daha fazla bilgi edinin: [Azure Functions YouTube kanalı](https://www.youtube.com/c/AzureFunctions)
 
 ## Ödev
 
-[Manuel röle kontrolü ekleyin](assignment.md)
+[Röleyi elle kontrol etme ekleyin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

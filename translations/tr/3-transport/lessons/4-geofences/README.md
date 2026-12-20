@@ -1,58 +1,58 @@
-# Coğrafi Çitler
+# Geofence'ler
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-14.63980c5150ae3c15.webp)
+![Bu dersin çizim notu özeti](../../../../../translated_images/tr/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Çizim notu: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-Bu video, coğrafi çitlerin ne olduğunu ve Azure Maps'te nasıl kullanılacağını anlatıyor. Bu dersin konuları:
+Bu videoda geofence'ler ve Azure Maps'te bunların nasıl kullanılacağı özetleniyor; bu derste şu konular ele alınacak:
 
-[![Microsoft Developer IoT şovundan Azure Maps ile Coğrafi Çitler](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Microsoft Developer IoT programında Azure Maps ile geofencing](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Videoyu izlemek için yukarıdaki resme tıklayın
+> 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Giriş
 
-Son 3 derste, çiftliğinizden işleme merkezine ürün taşıyan kamyonların konumunu IoT kullanarak takip ettiniz. GPS verilerini yakaladınız, buluta gönderip depoladınız ve harita üzerinde görselleştirdiniz. Tedarik zincirinizin verimliliğini artırmanın bir sonraki adımı, bir kamyon işleme merkezine yaklaşırken bir uyarı almak olacaktır. Böylece, araç geldiğinde boşaltma ekibi forkliftler ve diğer ekipmanlarla hazır olabilir. Bu şekilde hızlı bir şekilde boşaltma yapılabilir ve kamyon ile sürücünün bekleme süresi için ödeme yapmanız gerekmez.
+Son 3 derste IoT'yi kullanarak çiftliğinizden işleme merkezine ürünlerinizi taşıyan kamyonların konumunu belirlediniz. GPS verilerini topladınız, depolanmaları için buluta gönderdiniz ve bir harita üzerinde görselleştirdiniz. Tedarik zincirinizin verimliliğini artırmak için atacağınız bir sonraki adım, kamyon işleme merkezine varmak üzereyken bir uyarı almaktır. Böylece boşaltma ekibi, araç gelir gelmez forkliftleri ve diğer ekipmanlarıyla hazır olabilir. Bu sayede yükü hızlıca boşaltabilirler; siz de kamyonun ve sürücünün beklemesi için ödeme yapmazsınız.
 
-Bu derste, coğrafi çitler hakkında bilgi edineceksiniz - işleme merkezine 2 km'lik bir sürüş mesafesi gibi tanımlanmış coğrafi bölgeler. Ayrıca GPS koordinatlarının bir coğrafi çitin içinde mi yoksa dışında mı olduğunu test etmeyi öğreneceksiniz. Böylece GPS sensörünüzün bir alana ulaşıp ulaşmadığını veya bir alandan ayrıldığını görebilirsiniz.
+Bu derste geofence'leri, yani işleme merkezine arabayla 2 dakikalık mesafedeki alan gibi tanımlanmış coğrafi bölgeleri öğrenecek ve GPS koordinatlarının bir geofence'in içinde mi dışında mı olduğunu test edeceksiniz. Böylece GPS sensörünüzün bir alana varıp varmadığını veya alandan ayrılıp ayrılmadığını görebilirsiniz.
 
 Bu derste şunları ele alacağız:
 
-* [Coğrafi çitler nedir](../../../../../3-transport/lessons/4-geofences)
-* [Bir coğrafi çit tanımlama](../../../../../3-transport/lessons/4-geofences)
-* [Noktaları bir coğrafi çite karşı test etme](../../../../../3-transport/lessons/4-geofences)
-* [Sunucusuz koddan coğrafi çitler kullanma](../../../../../3-transport/lessons/4-geofences)
+* [Geofence'ler nedir?](#what-are-geofences)
+* [Bir geofence tanımlama](#defining-a-geofence)
+* [Noktaları bir geofence'e göre test etme](#testing-points-against-a-geofence)
+* [Sunucusuz koddan geofence'leri kullanma](#use-geofences-from-serverless-code)
 
-> 🗑 Bu proje için son ders, bu nedenle bu dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için hizmetlere ihtiyacınız olacak, bu yüzden önce ödevi tamamladığınızdan emin olun.
+> 🗑 Bu proje kapsamındaki son ders bu olduğundan, dersi ve ödevi tamamladıktan sonra bulut hizmetlerinizi temizlemeyi unutmayın. Ödevi tamamlamak için bu hizmetlere ihtiyacınız olacak; bu nedenle önce ödevi tamamladığınızdan emin olun.
 >
-> Gerekirse [projenizi temizleme rehberine](../../../clean-up.md) başvurabilirsiniz.
+> Gerekirse bunun nasıl yapılacağına ilişkin yönergeler için [projenizi temizleme kılavuzuna](../../../clean-up.md) bakın.
 
-## Coğrafi Çitler Nedir?
+## Geofence'ler nedir?
 
-Coğrafi çit, gerçek dünyadaki bir coğrafi bölge için sanal bir sınırdır. Coğrafi çitler, bir nokta ve bir yarıçap olarak tanımlanan daireler (örneğin bir binanın etrafında 100m genişliğinde bir daire) veya bir okul bölgesi, şehir sınırları, üniversite veya ofis kampüsü gibi bir alanı kapsayan çokgenler olabilir.
+Geofence, gerçek dünyadaki bir coğrafi bölgenin sanal sınırıdır. Geofence'ler, bir nokta ve yarıçapla tanımlanan daireler olabilir (örneğin bir binanın çevresinde 100 m genişliğinde bir daire)ya da okul bölgesi, şehir sınırları veya üniversite ya da ofis yerleşkesi gibi bir alanı kapsayan bir çokgen olabilir.
 
-![Microsoft şirket mağazası etrafında dairesel bir coğrafi çit ve Microsoft batı kampüsü etrafında çokgen bir coğrafi çit örnekleri](../../../../../translated_images/tr/geofence-examples.172fbc534665769f.webp)
+![Microsoft şirket mağazasının çevresindeki dairesel bir geofence'i ve Microsoft'un batı kampüsünün çevresindeki çokgen biçimli bir geofence'i gösteren bazı geofence örnekleri](../../../../../translated_images/tr/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Belki de farkında olmadan coğrafi çitler kullanmış olabilirsiniz. iOS hatırlatıcılar uygulaması veya Google Keep'te bir konuma dayalı hatırlatıcı ayarladıysanız, bir coğrafi çit kullanmışsınızdır. Bu uygulamalar, verilen konuma dayalı bir coğrafi çit oluşturur ve telefonunuz coğrafi çite girdiğinde sizi uyarır.
+> 💁 Farkında olmadan daha önce geofence kullanmış olabilirsiniz. iOS Anımsatıcılar uygulamasını veya Google Keep'i kullanarak konuma bağlı bir anımsatıcı ayarladıysanız geofence kullanmışsınız demektir. Bu uygulamalar, verilen konuma göre bir geofence oluşturur ve telefonunuz geofence'e girdiğinde sizi uyarır.
 
-Bir aracın bir coğrafi çitin içinde mi yoksa dışında mı olduğunu bilmek istemenizin birçok nedeni vardır:
+Bir aracın geofence'in içinde mi dışında mı olduğunu bilmek istemenizin birçok nedeni olabilir:
 
-* Boşaltma hazırlığı - bir aracın sahaya geldiğine dair bir bildirim almak, ekibin aracı boşaltmaya hazır olmasını sağlar ve araç bekleme süresini azaltır. Bu, bir sürücünün daha az bekleme süresiyle bir günde daha fazla teslimat yapmasını sağlayabilir.
-* Vergi uyumu - Yeni Zelanda gibi bazı ülkeler, yalnızca kamu yollarında sürüş sırasında araç ağırlığına dayalı olarak dizel araçlar için yol vergisi alır. Coğrafi çitler kullanarak kamu yollarında sürülen kilometreyi, çiftlikler veya ağaç kesim alanları gibi özel yollarla karşılaştırabilirsiniz.
-* Hırsızlık izleme - bir araç yalnızca belirli bir alanda kalmalıysa, örneğin bir çiftlikte, ve coğrafi çitten çıkarsa, çalınmış olabilir.
-* Konum uyumu - bir iş sahasının, çiftliğin veya fabrikanın bazı bölümleri belirli araçlar için yasak olabilir. Örneğin, yapay gübre ve pestisit taşıyan araçların organik ürün yetiştirilen tarlalardan uzak tutulması gerekebilir. Bir coğrafi çite girilirse, araç uyum dışıdır ve sürücü bilgilendirilebilir.
+* Boşaltmaya hazırlık - Bir aracın tesise vardığına dair bildirim almak, ekibin aracı boşaltmaya hazır olmasını sağlar ve aracın bekleme süresini azaltır. Böylece sürücü, daha az bekleyerek günde daha fazla teslimat yapabilir.
+* Vergi uyumluluğu - Yeni Zelanda gibi bazı ülkelerde dizel araçlar için, yalnızca kamuya açık yollarda seyir hâlindeyken aracın ağırlığına göre yol vergisi alınır. Geofence kullanarak çiftlik veya ağaç kesim alanı gibi yerlerdeki özel yollar yerine kamuya açık yollarda yapılan kilometreyi izleyebilirsiniz.
+* Hırsızlık takibi - Bir araç çiftlik gibi belirli bir alanda kalması gerekirken geofence'ten çıkarsa çalınmış olabilir.
+* Konum uyumluluğu - Bir çalışma sahasının, çiftliğin veya fabrikanın bazı bölümleri; örneğin yapay gübre ve böcek ilacı taşıyan araçların organik ürün yetiştirilen tarlalardan uzak tutulması gibi nedenlerle belirli araçlara kapalı olabilir. Bir geofence'e girilirse araç kurallara uymuyor demektir ve sürücü bilgilendirilebilir.
 
-✅ Coğrafi çitler için başka kullanım alanları düşünebilir misiniz?
+✅ Geofence'lerin başka hangi amaçlarla kullanılabileceğini düşünebiliyor musunuz?
 
-Son derste GPS verilerini görselleştirmek için kullandığınız Azure Maps hizmeti, coğrafi çitler tanımlamanıza ve ardından bir noktanın coğrafi çitin içinde mi yoksa dışında mı olduğunu test etmenize olanak tanır.
+Son derste GPS verilerini görselleştirmek için kullandığınız hizmet olan Azure Maps, geofence tanımlamanıza ve ardından bir noktanın geofence'in içinde mi dışında mı olduğunu test etmenize olanak tanır.
 
-## Bir Coğrafi Çit Tanımlama
+## Bir geofence tanımlama
 
-Coğrafi çitler, önceki derste haritaya eklenen noktalarla aynı şekilde GeoJSON kullanılarak tanımlanır. Bu durumda, `Point` değerlerinden oluşan bir `FeatureCollection` yerine, bir `Polygon` içeren bir `FeatureCollection` olacaktır.
+Geofence'ler, önceki derste haritaya eklenen noktalarla aynı şekilde GeoJSON kullanılarak tanımlanır. Bu durumda, bir `FeatureCollection` değerlerinden oluşan `Point` yerine, bir `FeatureCollection` içeren `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Coğrafi çitler, önceki derste haritaya eklenen noktalarla aynı şekilde GeoJ
 }
 ```
 
-Çokgendeki her nokta, bir dizideki bir uzunluk ve enlem çifti olarak tanımlanır ve bu noktalar, `coordinates` olarak ayarlanan bir dizide bulunur. Önceki derste bir `Point` için `coordinates`, enlem ve boylam içeren bir dizi idi. Bir `Polygon` için ise, uzunluk ve enlem içeren dizilerden oluşan bir dizidir.
+Çokgen üzerindeki her nokta, bir dizide boylam ve enlem çifti olarak tanımlanır; bu noktalar da şu değer olarak ayarlanan bir dizinin içindedir: `coordinates`Bir `Point` önceki derste, `coordinates` iki değer (enlem ve boylam) içeren bir diziydi; bir `Polygon` ise iki değer (boylam ve enlem) içeren dizilerden oluşan bir dizidir.
 
-> 💁 Unutmayın, GeoJSON noktalar için `boylam, enlem` kullanır, `enlem, boylam` değil.
+> 💁 Unutmayın, GeoJSON noktalar için `longitude, latitude` kullanır; `latitude, longitude`
 
-Çokgen koordinatları dizisi, çokgendeki nokta sayısından her zaman 1 fazla girişe sahiptir. Son giriş, çokgeni kapatmak için ilk girişle aynıdır. Örneğin, bir dikdörtgen için 5 nokta olacaktır.
+Çokgen koordinatları dizisindeki öğe sayısı, çokgen üzerindeki nokta sayısından her zaman 1 fazladır; son öğe ilk öğeyle aynıdır ve böylece çokgen kapatılır. Örneğin bir dikdörtgen için 5 nokta olur.
 
-![Koordinatları olan bir dikdörtgen](../../../../../translated_images/tr/polygon-points.302193da381cb415.webp)
+![Koordinatlarıyla birlikte bir dikdörtgen](../../../../../translated_images/tr/polygon-points.302193da381cb415.webp)
 
-Yukarıdaki resimde bir dikdörtgen var. Çokgen koordinatları, sol üstteki 47,-122'den başlar, sonra sağa 47,-121'e gider, sonra aşağıya 46,-121'e, sonra sola 46,-122'ye ve sonra başlangıç noktasına, yani 47,-122'ye geri döner. Bu, çokgene 5 nokta verir - sol üst, sağ üst, sağ alt, sol alt ve sonra sol üst noktayı kapatmak için.
+Yukarıdaki görselde bir dikdörtgen bulunuyor. Çokgen koordinatları sol üst köşedeki 47,-122 noktasından başlar, ardından sağa 47,-121 noktasına, aşağı 46,-121 noktasına, sonra sağa 46, -122 noktasına ilerler ve ardından başlangıç noktası olan 47, -122'ye geri döner. Böylece çokgenin 5 noktası olur: sol üst, sağ üst, sağ alt, sol alt ve çokgeni kapatmak için yeniden sol üst.
 
-✅ Evinizin veya okulunuzun etrafında bir GeoJSON çokgeni oluşturmaya çalışın. [GeoJSON.io](https://geojson.io) gibi bir araç kullanabilirsiniz.
+✅ Evinizin veya okulunuzun çevresinde bir GeoJSON çokgeni oluşturmayı deneyin. Şu araçlardan birini kullanın: [GeoJSON.io](https://geojson.io/).
 
-### Görev - Bir Coğrafi Çit Tanımlama
+### Görev - geofence tanımlama
 
-Azure Maps'te bir coğrafi çit kullanmak için önce Azure Maps hesabınıza yüklenmesi gerekir. Yüklendikten sonra, coğrafi çite karşı bir noktayı test etmek için kullanabileceğiniz benzersiz bir kimlik alırsınız. Coğrafi çitleri Azure Maps'e yüklemek için haritalar web API'sini kullanmanız gerekir. Azure Maps web API'sini [curl](https://curl.se) adlı bir araç kullanarak çağırabilirsiniz.
+Azure Maps'te geofence kullanmak için önce Azure Maps hesabınıza yüklemeniz gerekir. Yükledikten sonra, bir noktayı geofence'e göre test etmek için kullanabileceğiniz benzersiz bir kimlik alırsınız. Azure Maps'e geofence yüklemek için Maps web API'sini kullanmanız gerekir. Azure Maps web API'sini [curl](https://curl.se).
 
-> 🎓 Curl, web uç noktalarına karşı istekler yapmak için bir komut satırı aracıdır.
+> 🎓 Curl, web uç noktalarına istek göndermek için kullanılan bir komut satırı aracıdır
 
-1. Linux, macOS veya Windows 10'un yeni bir sürümünü kullanıyorsanız, muhtemelen curl zaten yüklüdür. Curl'ün yüklü olup olmadığını kontrol etmek için terminalinizden veya komut satırından aşağıdaki komutu çalıştırın:
+1. Linux, macOS veya Windows 10'un yeni bir sürümünü kullanıyorsanız curl büyük olasılıkla zaten yüklüdür. Kontrol etmek için terminalinizde veya komut satırınızda aşağıdakini çalıştırın:
 
     ```sh
     curl --version
     ```
 
-    Curl için sürüm bilgilerini görmüyorsanız, [curl indirme sayfasından](https://curl.se/download.html) yüklemeniz gerekir.
+    curl sürüm bilgilerini görmüyorsanız, curl'ü şu adresten yüklemeniz gerekir: [curl indirme sayfası](https://curl.se/download.html).
 
-    > 💁 Postman konusunda deneyimliyseniz, tercihinize bağlı olarak onu kullanabilirsiniz.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Bir çokgen içeren bir GeoJSON dosyası oluşturun. Bunu GPS sensörünüzle test edeceğiniz için, mevcut konumunuzun etrafında bir çokgen oluşturun. Bunu, yukarıda verilen GeoJSON örneğini manuel olarak düzenleyerek veya [GeoJSON.io](https://geojson.io) gibi bir araç kullanarak yapabilirsiniz.
+1. Bir çokgen içeren GeoJSON dosyası oluşturun. Bunu GPS sensörünüzü kullanarak test edeceğiniz için bulunduğunuz konumun çevresinde bir çokgen oluşturun. Yukarıda verilen GeoJSON örneğini düzenleyerek kendiniz oluşturabilir veya şu araçlardan birini kullanabilirsiniz: [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON, `Polygon` türünde bir `geometry` içeren bir `FeatureCollection` içermelidir.
+    GeoJSON şu öğeyi içermelidir: `FeatureCollection`şu öğeyi içeren bir `Feature` şu türde bir `geometry` türündeki `Polygon`.
 
-    Ayrıca, `geometry` öğesiyle aynı seviyede bir `properties` öğesi eklemeniz **GEREKİR** ve bu öğe bir `geometryId` içermelidir:
+    Aynı düzeyde, **MUTLAKA** ayrıca bir `properties` öğesiyle aynı düzeyde bir öğe ekleyin; bu öğe şunu içermelidir: `geometry` öğesi ve bu öğe şunu içermelidir: `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Azure Maps'te bir coğrafi çit kullanmak için önce Azure Maps hesabınıza y�
     }
     ```
 
-    [GeoJSON.io](https://geojson.io) kullanıyorsanız, bu öğeyi boş `properties` öğesine manuel olarak eklemeniz gerekecektir. Bunu, JSON dosyasını indirdikten sonra veya uygulamadaki JSON düzenleyicisinde yapabilirsiniz.
+    Şunu kullanırsanız: [GeoJSON.io](https://geojson.io/)boş öğeye bu öğeyi el ile eklemeniz gerekir: `properties` JSON dosyasını indirdikten sonra veya uygulamadaki JSON düzenleyicisinde.
 
-    Bu `geometryId` bu dosyada benzersiz olmalıdır. Birden fazla coğrafi çiti, aynı GeoJSON dosyasındaki bir `FeatureCollection` içindeki birden fazla `Feature` olarak yükleyebilirsiniz. Ancak her birinin farklı bir `geometryId` olması gerekir. Çokgenler, farklı bir dosyadan farklı bir zamanda yüklendiyse aynı `geometryId`ye sahip olabilir.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Bu dosyayı `geofence.json` olarak kaydedin ve terminalinizde veya konsolunuzda kaydedildiği yere gidin.
+1. Bu dosyayı şu adla kaydedin: `geofence.json`ve terminalinizde veya konsolunuzda dosyanın kaydedildiği konuma gidin.
 
-1. Coğrafi Çit oluşturmak için aşağıdaki curl komutunu çalıştırın:
+1. GeoFence'i oluşturmak için aşağıdaki curl komutunu çalıştırın:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Azure Maps'te bir coğrafi çit kullanmak için önce Azure Maps hesabınıza y�
          --data @geofence.json
     ```
 
-    URL'deki `<subscription_key>` öğesini Azure Maps hesabınızın API anahtarıyla değiştirin.
+    URL'deki `<subscription_key>` yerine Azure Maps hesabınızın API anahtarını yazın.
 
-    URL, `https://atlas.microsoft.com/mapData/upload` API'si aracılığıyla harita verilerini yüklemek için kullanılır. Çağrı, hangi Azure Maps API'sinin kullanılacağını belirtmek için bir `api-version` parametresi içerir. Bu, API'nin zaman içinde değişmesine ancak geriye dönük uyumluluğu korumasına olanak tanır. Yüklenen veri formatı `geojson` olarak ayarlanır.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Bu, yükleme API'sine POST isteğini çalıştırır ve `location` adlı bir başlık içeren yanıt başlıklarının bir listesini döndürür.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Azure Maps'te bir coğrafi çit kullanmak için önce Azure Maps hesabınıza y�
     content-length: 0
     ```
 
-    > 🎓 Bir web uç noktasını çağırırken, çağrıya `?` ardından `key=value` olarak anahtar-değer çiftleri ekleyerek parametreler geçirebilirsiniz. Anahtar-değer çiftlerini `&` ile ayırabilirsiniz.
+    > 🎓 Bir web uç noktasını çağırırken, çağrıya parametreleri şu şekilde ekleyebilirsiniz: `?` ardından anahtar-değer çiftlerini `key=value`olarak ekleyin; anahtar-değer çiftlerini birbirinden ayırmak için şu karakteri kullanın: `&`.
 
-1. Azure Maps bunu hemen işlemez, bu nedenle yükleme isteğinin tamamlanıp tamamlanmadığını kontrol etmek için `location` başlığında verilen URL'yi kullanmanız gerekir. Bu konuma bir GET isteği yaparak durumu görebilirsiniz. Azure Maps hesabınızın API anahtarını ekleyerek `location` URL'sinin sonuna `&subscription-key=<subscription_key>` eklemeniz gerekir. `<subscription_key>` öğesini Azure Maps hesabınızın API anahtarıyla değiştirin ve aşağıdaki komutu çalıştırın:
+1. Azure Maps bunu hemen işlemez. Bu nedenle yükleme isteğinin tamamlanıp tamamlanmadığını, `location` üstbilgisinde verilen URL'yi kullanarak kontrol etmeniz gerekir. Durumu görmek için bu konuma bir GET isteği gönderin. Abonelik anahtarınızı `location` URL'sinin sonuna `&subscription-key=<subscription_key>` eklemeniz ve `<subscription_key>` yerine Azure Maps hesabınızın API anahtarını yazmanız gerekir. Aşağıdaki komutu çalıştırın:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    `<location>` öğesini `location` başlığının değeriyle ve `<subscription_key>` öğesini Azure Maps hesabınızın API anahtarıyla değiştirin.
+    Şunu `<location>` yanıt üstbilgisinin `location` değeriyle, şunu da `<subscription_key>` Azure Maps hesabınızın API anahtarıyla değiştirin.
 
-1. Yanıttaki `status` değerini kontrol edin. Eğer `Succeeded` değilse, bir dakika bekleyin ve tekrar deneyin.
+1. Yanıttaki `status` değerini kontrol edin. Değer `Succeeded`değilse bir dakika bekleyip tekrar deneyin.
 
-1. Durum `Succeeded` olarak döndüğünde, yanıttaki `resourceLocation` öğesine bakın. Bu, GeoJSON nesnesi için benzersiz kimlik (UDID) ayrıntılarını içerir. UDID, `metadata/` öğesinden sonra gelen ve `api-version` öğesini içermeyen değerdir. Örneğin, `resourceLocation` şu şekilde olsaydı:
+1. Durum `Succeeded`olarak döndüğünde yanıttaki `resourceLocation` değerine bakın. Bu, benzersiz kimliğe ilişkin ayrıntıları içerir: (UDID olarak da bilinir) GeoJSON nesnesi için. UDID, `metadata/`öğesinden sonra gelen ve `api-version`öğesini içermeyen değerdir. Örneğin, `resourceLocation` şöyleyse:
 
     ```json
     {
@@ -187,69 +187,70 @@ Azure Maps'te bir coğrafi çit kullanmak için önce Azure Maps hesabınıza y�
     }
     ```
 
-    UDID `7c3776eb-da87-4c52-ae83-caadf980323a` olurdu.
+    UDID şu olur: `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Bu UDID'nin bir kopyasını saklayın, çünkü coğrafi çiti test etmek için buna ihtiyacınız olacak.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Noktaları Bir Coğrafi Çite Karşı Test Etme
+## Noktaları bir geofence'e göre test etme
 
-Çokgen Azure Maps'e yüklendikten sonra, bir noktanın coğrafi çitin içinde mi yoksa dışında mı olduğunu test edebilirsiniz. Bunu, coğrafi çitin UDID'sini ve test edilecek noktanın enlem ve boylamını geçirerek bir web API isteği yaparak gerçekleştirirsiniz.
+Çokgen Azure Maps'e yüklendikten sonra bir noktanın geofence'in içinde mi dışında mı olduğunu test edebilirsiniz. Bunun için bir web API isteği gönderir, geofence'in UDID'sini ve test edilecek noktanın enlem ile boylamını iletirsiniz.
 
-Bu isteği yaparken, `searchBuffer` adlı bir değer de geçirebilirsiniz. Bu, sonuçları döndürürken Maps API'nin ne kadar hassas olması gerektiğini belirtir. Bunun nedeni, GPS'in mükemmel bir şekilde doğru olmaması ve bazen konumların metrelerce veya daha fazla sapma gösterebilmesidir. Arama tamponu için varsayılan değer 50m'dir, ancak 0m ile 500m arasında değerler ayarlayabilirsiniz.
+Bu isteği gönderirken, `searchBuffer`adlı bir değer de iletebilirsiniz. Bu değer, Maps API'sine sonuçları ne kadar hassas döndüreceğini belirtir. Bunun nedeni, GPS'in kusursuz doğrulukta olmaması ve konumların bazen birkaç metre, hatta daha fazla sapabilmesidir. Arama arabelleğinin varsayılanı 50 m'dir; ancak 0 m ile 500 m arasında bir değer ayarlayabilirsiniz.
 
-API çağrısından dönen sonuçlarda, sonuçlardan biri coğrafi çitin kenarına en yakın noktaya ölçülen bir `distance` değeridir. Bu değer, nokta coğrafi çitin dışındaysa pozitif, içindeyse negatif olur. Bu mesafe arama tamponundan küçükse, gerçek mesafe metre cinsinden döndürülür. Aksi takdirde değer 999 veya -999 olur. 999, noktanın coğrafi çitin dışında arama tamponundan daha fazla olduğu anlamına gelir. -999, noktanın coğrafi çitin içinde arama tamponundan daha fazla olduğu anlamına gelir.
+API çağrısından sonuçlar döndüğünde, sonuçların bölümlerinden biri `distance` geofence'in kenarındaki en yakın noktaya olan mesafedir. Nokta geofence'in dışındaysa bu değer pozitif, içindeyse negatiftir. Bu mesafe arama arabelleğinden küçükse gerçek mesafe metre cinsinden döndürülür; aksi takdirde değer 999 veya -999 olur. 999, noktanın geofence'in dışında ve arama arabelleğinden daha uzakta olduğu; -999 ise geofence'in içinde ve arama arabelleğinden daha uzakta olduğu anlamına gelir.
 
-![Etrafında 50m arama tamponu olan bir coğrafi çit](../../../../../translated_images/tr/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Çevresinde 50 m'lik arama arabelleği bulunan bir geofence](../../../../../translated_images/tr/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Yukarıdaki resimde, coğrafi çitin etrafında 50m arama tamponu var.
+Yukarıdaki görselde geofence'in çevresinde 50 m'lik bir arama arabelleği var.
 
-* Coğrafi çitin merkezindeki bir nokta, arama tamponunun içinde, mesafesi **-999**.
-* Arama tamponunun dışında olan bir nokta, mesafesi **999**.
-* Coğrafi çitin içinde ve arama tamponunun içinde olan bir nokta, coğrafi çitten 6m uzaklıkta, mesafesi **6m**.
-* Coğrafi çitin dışında ve arama tamponunun içinde olan bir nokta, coğrafi çitten 39m uzaklıkta, mesafesi **39m**.
+* Geofence'in merkezinde, arama arabelleğinin oldukça içinde bulunan bir noktanın mesafe değeri **-999**
+* Arama arabelleğinin oldukça dışında bulunan bir noktanın mesafe değeri **999**
+* Geofence'in içinde ve arama arabelleğinin içinde, geofence'ten 6 m uzaktaki bir noktanın mesafe değeri **6 m**
+* Geofence'in dışında ve arama arabelleğinin içinde, geofence'ten 39 m uzaktaki bir noktanın mesafe değeri **39 m**
 
-Coğrafi çitin kenarına olan mesafeyi bilmek ve bunu araç konumuna dayalı kararlar alırken diğer bilgilerle, örneğin diğer GPS okumaları, hız ve yol verileriyle birleştirmek önemlidir.
+Geofence'in kenarına olan mesafeyi bilmek ve bir aracın konumuna göre karar verirken bunu diğer GPS okumaları, hız ve yol verileri gibi bilgilerle birlikte değerlendirmek önemlidir.
 
-Örneğin, bir aracın bir coğrafi çitin yanından geçen bir yolda ilerlediğini gösteren GPS okumalarını hayal edin. Eğer tek bir GPS değeri yanlışsa ve aracı coğrafi çitin içinde gösteriyorsa, bu değer görmezden gelinebilir.
+Örneğin, GPS okumalarının bir aracın geofence'in yanından geçen bir yolda ilerlediğini gösterdiğini düşünün. Tek bir GPS değeri hatalı olup araç için yola erişim olmadığı hâlde onu geofence'in içinde gösteriyorsa bu değer göz ardı edilebilir.
 
-![Microsoft kampüsünün yanından geçen 520 yolunda bir aracın GPS izi, yol boyunca GPS okumaları, ancak bir tanesi kampüste, bir coğrafi çitin içinde](../../../../../translated_images/tr/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Yukarıdaki görselde, Microsoft kampüsünün bir kısmını kapsayan bir jeoçit bulunmaktadır. Kırmızı çizgi, 520 boyunca ilerleyen bir kamyonu ve GPS okumalarını gösteren daireleri temsil eder. Bu okumaların çoğu doğru ve 520 boyunca yer alırken, bir tanesi jeoçitin içinde yanlış bir okuma olarak görünmektedir. Bu okumanın doğru olması mümkün değildir - kamyonun 520'den kampüse aniden sapıp, ardından tekrar 520'ye dönmesi için yollar yoktur. Bu jeoçiti kontrol eden kod, jeoçit testi sonuçlarına göre işlem yapmadan önce önceki okumaları dikkate almalıdır.
+![520 otoyolunda Microsoft kampüsünün yanından geçen bir aracı gösteren, yol boyunca GPS okumaları bulunan ancak bunlardan biri kampüsün içinde, bir coğrafi sınırın içinde yer alan GPS izi](../../../../../translated_images/tr/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Bir GPS okumasının doğru kabul edilip edilemeyeceğini kontrol etmek için hangi ek verilere ihtiyaç duyarsınız?
+Yukarıdaki görselde Microsoft kampüsünün bir kısmını çevreleyen bir coğrafi sınır var. Kırmızı çizgi, 520 boyunca ilerleyen bir kamyonu gösteriyor; daireler ise GPS okumalarını gösteriyor. Bunların çoğu doğru ve 520 boyunca, ancak hatalı bir okuma coğrafi sınırın içinde. Bu okumanın doğru olması mümkün değil; kamyonun 520'den kampüse sapıp sonra tekrar 520'ye dönmesini sağlayacak bir yol yok. Bu coğrafi sınırı denetleyen kodun, coğrafi sınır testi sonuçlarına göre işlem yapmadan önce önceki okumaları dikkate alması gerekir.
 
-### Görev - noktaları bir jeoçite karşı test etme
+✅ Bir GPS okumasının doğru kabul edilip edilemeyeceğini anlamak için hangi ek verileri denetlemeniz gerekir?
 
-1. Web API sorgusu için URL'yi oluşturmakla başlayın. Format şu şekildedir:
+### Görev - noktaları coğrafi sınıra göre test etme
+
+1. Önce web API sorgusu için URL'yi oluşturun. Biçimi şöyledir:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    `<subscription_key>` kısmını Azure Maps hesabınızın API anahtarı ile değiştirin.
+    Şunu değiştirin: `<subscription_key>` Azure Maps hesabınızın API anahtarıyla.
 
-    `<UDID>` kısmını önceki görevdeki jeoçitin UDID'si ile değiştirin.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    `<lat>` ve `<lon>` kısmını test etmek istediğiniz enlem ve boylam ile değiştirin.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    Bu URL, GeoJSON kullanılarak tanımlanan bir jeoçiti sorgulamak için `https://atlas.microsoft.com/spatial/geofence/json` API'sini kullanır. `1.0` API sürümünü hedefler. `deviceId` parametresi gereklidir ve enlem ve boylamın geldiği cihazın adı olmalıdır.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Varsayılan arama tamponu 50m'dir ve bunu `searchBuffer=<distance>` ek parametresini geçirerek değiştirebilirsiniz. `<distance>` değerini metre cinsinden 0 ile 500 arasında bir mesafeye ayarlayın.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Bu URL'ye bir GET isteği yapmak için curl kullanın:
+1. Bu URL'ye GET isteği göndermek için curl kullanın:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Eğer `BadRequest` yanıt kodu alırsanız ve hata şu şekilde olursa:
+    > 💁 Şu yanıt kodunu alırsanız: `BadRequest`, hata şu olur:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > GeoJSON'unuzda `geometryId` içeren `properties` bölümü eksiktir. GeoJSON'unuzu düzeltmeniz, ardından yukarıdaki adımları tekrarlayarak yeniden yüklemeniz ve yeni bir UDID almanız gerekecek.
+    > GeoJSON dosyanızda `properties` bölümü eksiktir: `geometryId`. GeoJSON dosyanızı düzeltmeniz, ardından yukarıdaki adımları tekrarlayarak dosyayı yeniden yükleyip yeni bir UDID almanız gerekir.
 
-1. Yanıt, jeoçiti oluşturmak için kullanılan GeoJSON'da tanımlanan her bir çokgen için bir `geometries` listesi içerecektir. Her bir geometri, `distance`, `nearestLat` ve `nearestLon` olmak üzere 3 ilgi alanına sahip alana sahiptir.
+1. Yanıt, bir liste içerecektir: `geometries`, GeoJSON dosyasında tanımlanan her çokgen için bir tane. Her geometrinin ilgilenmeniz gereken 3 alanı vardır: `distance`, `nearestLat` ve `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Yukarıdaki görselde, Microsoft kampüsünün bir kısmını kapsayan bir jeoç
     }
     ```
 
-    * `nearestLat` ve `nearestLon`, test edilen konuma en yakın jeoçitin kenarındaki bir noktanın enlem ve boylamıdır.
+    * `nearestLat` ve `nearestLon` test edilen konuma en yakın olan, coğrafi sınırın kenarındaki bir noktanın enlem ve boylamıdır.
 
-    * `distance`, test edilen konumdan jeoçitin kenarındaki en yakın noktaya olan mesafedir. Negatif sayılar jeoçitin içinde, pozitif sayılar dışında anlamına gelir. Bu değer 50'den (varsayılan arama tamponu) küçük veya 999 olacaktır.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Bu işlemi jeoçitin içinde ve dışında bulunan konumlarla birden fazla kez tekrarlayın.
+1. Bunu, coğrafi sınırın içindeki ve dışındaki konumlarla birkaç kez tekrarlayın.
 
-## Sunucusuz koddan jeoçitleri kullanma
+## Sunucusuz koddan coğrafi sınırları kullanma
 
-Artık IoT Hub GPS olay verilerini jeoçite karşı test etmek için Functions uygulamanıza yeni bir tetikleyici ekleyebilirsiniz.
+Artık IoT Hub GPS olay verilerini coğrafi sınıra göre test etmek için Functions uygulamanıza yeni bir tetikleyici ekleyebilirsiniz.
 
 ### Tüketici grupları
 
-Önceki derslerden hatırlayacağınız gibi, IoT Hub, hub tarafından alınan ancak işlenmeyen olayları yeniden oynatmanıza izin verir. Ancak birden fazla tetikleyici bağlanırsa ne olur? Hangi tetikleyicinin hangi olayları işlediğini nasıl bilecek?
+Önceki derslerden hatırlayacağınız gibi, IoT Hub, hub tarafından alınmış ancak işlenmemiş olayları yeniden oynatmanıza olanak tanır. Peki birden fazla tetikleyici bağlanırsa ne olur? Hangi tetikleyicinin hangi olayları işlediğini nasıl bilecek?
 
-Cevap şu ki, bilemez! Bunun yerine, olayları okumak için birden fazla ayrı bağlantı tanımlayabilirsiniz ve her biri okunmamış mesajların yeniden oynatılmasını yönetebilir. Bunlara *tüketici grupları* denir. Uç noktaya bağlandığınızda, bağlanmak istediğiniz tüketici grubunu belirtebilirsiniz. Uygulamanızın her bir bileşeni farklı bir tüketici grubuna bağlanacaktır.
+Yanıt şu: bunu bilemez.! Bunun yerine, olayları okumak için birden fazla ayrı bağlantı tanımlayabilirsiniz ve her biri okunmamış iletilerin yeniden oynatılmasını yönetebilir. Bunlara *tüketici grupları*. denir. Uç noktaya bağlandığınızda hangi tüketici grubuna bağlanmak istediğinizi belirtebilirsiniz. Uygulamanızın her bileşeni farklı bir tüketici grubuna bağlanır.
 
-![Tek bir IoT Hub, aynı mesajları 3 farklı Functions uygulamasına dağıtan 3 tüketici grubuna sahip](../../../../../translated_images/tr/consumer-groups.a3262e26fc27ba20.webp)
+![Aynı iletileri 3 farklı Functions uygulamasına dağıtan, 3 tüketici grubuna sahip tek bir IoT Hub](../../../../../translated_images/tr/consumer-groups.a3262e26fc27ba20.webp)
 
-Teorik olarak her tüketici grubuna 5 uygulama bağlanabilir ve mesajlar geldiğinde hepsi mesajları alır. En iyi uygulama, her tüketici grubuna yalnızca bir uygulamanın erişmesini sağlamak, böylece yinelenen mesaj işleme önlenir ve yeniden başlatıldığında tüm sıraya alınmış mesajlar doğru şekilde işlenir. Örneğin, Functions uygulamanızı hem yerel olarak hem de bulutta çalıştırırsanız, her ikisi de mesajları işler ve bu da depolama hesabında yinelenen blobların saklanmasına yol açar.
+Teoride her tüketici grubuna en fazla 5 uygulama bağlanabilir ve gelen iletilerin tümünü alabilirler. Yinelenen ileti işlemeyi önlemek ve yeniden başlatma sırasında sıraya alınmış tüm iletilerin doğru şekilde işlenmesini sağlamak için her tüketici grubuna yalnızca bir uygulamanın erişmesi en iyi uygulamadır. Örneğin, Functions uygulamanızı hem yerel olarak başlatıp hem de bulutta çalıştırırsanız, her ikisi de iletileri işler ve depolama hesabında yinelenen blob'ların saklanmasına neden olur.
 
-Önceki derste oluşturduğunuz IoT Hub tetikleyicisinin `function.json` dosyasını incelerseniz, olay hub tetikleyici bağlama bölümünde tüketici grubunu göreceksiniz:
+Daha önceki bir derste oluşturduğunuz IoT Hub tetikleyicisine ait `function.json` dosyasını incelerseniz, olay hub'ı tetikleyici bağlama bölümünde tüketici grubunu görürsünüz:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Bir IoT Hub oluşturduğunuzda, varsayılan olarak `$Default` tüketici grubu oluşturulur. Ek bir tetikleyici eklemek isterseniz, bunu yeni bir tüketici grubu kullanarak ekleyebilirsiniz.
+Bir IoT Hub oluşturduğunuzda varsayılan olarak `$Default` tüketici grubu oluşturulur. Ek bir tetikleyici eklemek isterseniz, bunu yeni bir tüketici grubu kullanarak yapabilirsiniz.
 
-> 💁 Bu derste, GPS verilerini depolamak için kullanılan işlevden farklı bir işlev kullanarak jeoçiti test edeceksiniz. Bu, tüketici gruplarını nasıl kullanacağınızı ve kodu daha okunabilir ve anlaşılır hale getirmek için nasıl ayıracağınızı göstermek içindir. Üretim uygulamasında bunu yapmanın birçok yolu vardır - her ikisini bir işlevde birleştirmek, depolama hesabındaki bir tetikleyiciyi kullanarak jeoçiti kontrol etmek için bir işlev çalıştırmak veya birden fazla işlev kullanmak. 'Doğru yol' yoktur, bu uygulamanızın geri kalanına ve ihtiyaçlarınıza bağlıdır.
+> 💁 Bu derste, GPS verilerini depolamak için kullanılan işlevden farklı bir işlev kullanarak coğrafi sınırı test edeceksiniz. Bunun amacı, tüketici gruplarının nasıl kullanılacağını ve kodu daha kolay okunup anlaşılabilir hâle getirmek için nasıl ayırabileceğinizi göstermektir. Üretim uygulamalarında bunu tasarlamanın birçok yolu vardır: her ikisini de tek bir işlevde toplamak, coğrafi sınırı denetleyen bir işlevi çalıştırmak için depolama hesabında bir tetikleyici kullanmak ya da birden fazla işlev kullanmak. Tek bir 'doğru yol' yoktur; bu, uygulamanızın geri kalanına ve ihtiyaçlarınıza bağlıdır.
 
 ### Görev - yeni bir tüketici grubu oluşturma
 
-1. IoT Hub için `geofence` adlı yeni bir tüketici grubu oluşturmak için aşağıdaki komutu çalıştırın:
+1. IoT Hub'ınız için `geofence` adlı yeni bir tüketici grubu oluşturmak üzere şu komutu çalıştırın:
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    `<hub_name>` kısmını IoT Hub için kullandığınız ad ile değiştirin.
+    Şunu değiştirin: `<hub_name>` IoT Hub'ınız için kullandığınız adla.
 
-1. IoT Hub için tüm tüketici gruplarını görmek isterseniz, aşağıdaki komutu çalıştırın:
+1. Bir IoT Hub için tüm tüketici gruplarını görmek isterseniz şu komutu çalıştırın:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    `<hub_name>` kısmını IoT Hub için kullandığınız ad ile değiştirin. Bu, tüm tüketici gruplarını listeleyecektir.
+    Şunu değiştirin: `<hub_name>` IoT Hub'ınız için kullandığınız adla. Bu komut tüm tüketici gruplarını listeler.
 
     ```output
     Name      ResourceGroup
@@ -325,53 +326,53 @@ Bir IoT Hub oluşturduğunuzda, varsayılan olarak `$Default` tüketici grubu ol
     geofence  gps-sensor
     ```
 
-> 💁 Önceki derste IoT Hub olay monitörünü çalıştırdığınızda, `$Default` tüketici grubuna bağlandı. Bu nedenle olay monitörünü ve bir olay tetikleyicisini aynı anda çalıştıramazsınız. Her işlev uygulaması için diğer tüketici gruplarını kullanabilir ve `$Default` grubunu olay monitörü için saklayabilirsiniz.
+> 💁 Önceki bir derste IoT Hub olay izleyicisini çalıştırdığınızda, `$Default` tüketici grubuna bağlanmıştı. Bu nedenle olay izleyicisini ve bir olay tetikleyicisini aynı anda çalıştıramazsınız. İkisini de çalıştırmak isterseniz tüm işlev uygulamalarınız için başka tüketici grupları kullanabilir ve `$Default` grubunu olay izleyicisine ayırabilirsiniz.
 
-### Görev - yeni bir IoT Hub tetikleyici oluşturma
+### Görev - yeni bir IoT Hub tetikleyicisi oluşturma
 
-1. Daha önceki derste oluşturduğunuz `gps-trigger` işlev uygulamasına yeni bir IoT Hub olay tetikleyici ekleyin. Bu işlevi `geofence-trigger` olarak adlandırın.
+1. Daha önceki bir derste oluşturduğunuz `gps-trigger` işlev uygulamasına yeni bir IoT Hub olay tetikleyicisi ekleyin. Bu işlevi şu adla adlandırın: `geofence-trigger`.
 
-    > ⚠️ [Proje 2, ders 5'teki IoT Hub olay tetikleyici oluşturma talimatlarına gerekirse buradan bakabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Gerekirse [2. proje, 5. dersteki IoT Hub olay tetikleyicisi oluşturma yönergelerine başvurabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. `function.json` dosyasındaki IoT Hub bağlantı dizesini yapılandırın. `local.settings.json` dosyası, Functions uygulamasındaki tüm tetikleyiciler arasında paylaşılır.
+1. IoT Hub bağlantı dizesini `function.json` dosyasında yapılandırın. Bu `local.settings.json` Function App'teki tüm tetikleyiciler arasında paylaşılır.
 
-1. `function.json` dosyasındaki `consumerGroup` değerini yeni `geofence` tüketici grubunu referans alacak şekilde güncelleyin:
+1. Şu değeri güncelleyin: `consumerGroup` dosyasındaki `function.json` yeni `geofence` tüketici grubuna başvuracak şekilde:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Bu tetikleyicide Azure Maps hesabınızın abonelik anahtarını kullanmanız gerekecek, bu yüzden `local.settings.json` dosyasına `MAPS_KEY` adlı yeni bir giriş ekleyin.
+1. Bu tetikleyicide Azure Maps hesabınızın abonelik anahtarını kullanmanız gerekir. Bu nedenle `local.settings.json` dosyasına `MAPS_KEY`.
 
-1. Functions uygulamasını çalıştırarak bağlandığından ve mesajları işlediğinden emin olun. Önceki dersten `iot-hub-trigger` da çalışacak ve blobları depolamaya yükleyecektir.
+1. adlı yeni bir girdi ekleyin. Functions uygulamasını çalıştırarak bağlandığından ve iletileri işlediğinden emin olun. Önceki dersteki `iot-hub-trigger` de çalışarak blob'ları depolama alanına yükleyecektir.
 
-    > Blob depolamada yinelenen GPS okumalarını önlemek için bulutta çalışan Functions uygulamanızı durdurabilirsiniz. Bunu yapmak için aşağıdaki komutu kullanın:
+    > Blob depolama alanındaki yinelenen GPS okumalarını önlemek için bulutta çalışan Functions uygulamasını durdurabilirsiniz. Bunu yapmak için şu komutu kullanın:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > `<functions_app_name>` kısmını Functions uygulamanız için kullandığınız ad ile değiştirin.
+    > Şunu değiştirin: `<functions_app_name>` Functions uygulamanız için kullandığınız adla.
     >
-    > Daha sonra aşağıdaki komutla yeniden başlatabilirsiniz:
+    > Daha sonra şu komutla yeniden başlatabilirsiniz:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > `<functions_app_name>` kısmını Functions uygulamanız için kullandığınız ad ile değiştirin.
+    > Şunu değiştirin: `<functions_app_name>` Functions uygulamanız için kullandığınız adla.
 
-### Görev - tetikleyiciden jeoçiti test etme
+### Görev - tetikleyiciden coğrafi sınırı test etme
 
-Bu derste daha önce bir noktanın jeoçitin içinde mi dışında mı olduğunu görmek için curl kullanarak bir jeoçiti sorguladınız. Benzer bir web isteğini tetikleyicinizin içinden yapabilirsiniz.
+Bu dersin başlarında, bir noktanın içeride mi yoksa dışarıda mı olduğunu görmek için coğrafi sınırı curl kullanarak sorguladınız. Benzer bir web isteğini tetikleyicinizin içinden de gönderebilirsiniz.
 
-1. Jeoçiti sorgulamak için UDID'sine ihtiyacınız var. `local.settings.json` dosyasına `GEOFENCE_UDID` adlı yeni bir giriş ekleyin ve bu değeri girin.
+1. Coğrafi sınırı sorgulamak için UDID'sine ihtiyacınız var. Şu adlı yeni bir girdi ekleyin: `local.settings.json` dosyasına `GEOFENCE_UDID` ve bu değeri atayın.
 
-1. Yeni `geofence-trigger` tetikleyicisinin `__init__.py` dosyasını açın.
+1. Yeni `__init__.py` tetikleyicisine ait `geofence-trigger` dosyasını açın.
 
-1. Dosyanın üst kısmına aşağıdaki import'u ekleyin:
+1. Dosyanın en üstüne şu import'u ekleyin:
 
     ```python
     import json
@@ -379,16 +380,16 @@ Bu derste daha önce bir noktanın jeoçitin içinde mi dışında mı olduğunu
     import requests
     ```
 
-    `requests` paketi, web API çağrıları yapmanıza olanak tanır. Azure Maps'in bir Python SDK'sı yoktur, Python kodundan kullanmak için web API çağrıları yapmanız gerekir.
+    paketi, `requests` web API çağrıları yapmanızı sağlar. Azure Maps'in Python SDK'sı yoktur; Python kodundan kullanmak için web API çağrıları yapmanız gerekir.
 
-1. `main` metodunun başına aşağıdaki 2 satırı ekleyerek Maps abonelik anahtarını alın:
+1. Şu dosyanın başına aşağıdaki 2 satırı ekleyin: `main` Maps abonelik anahtarını almak için
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. `for event in events` döngüsünün içine aşağıdaki kodu ekleyerek her olaydan enlem ve boylamı alın:
+1. yönteminin içinde, her olaydan enlem ve boylamı almak üzere şu kodu ekleyin: `for event in events` döngüsüne, her olaydan enlem ve boylamı almak için şu kodu ekleyin:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Bu derste daha önce bir noktanın jeoçitin içinde mi dışında mı olduğunu
     lon = event_body['gps']['lon']
     ```
 
-    Bu kod, olay gövdesindeki JSON'u bir sözlüğe dönüştürür ve ardından `gps` alanından `lat` ve `lon` değerlerini çıkarır.
+    Bu kod, olay gövdesindeki JSON'u bir sözlüğe dönüştürür ve ardından `lat` ile `lon` alanından `gps` değerlerini çıkarır.
 
-1. `requests` kullanırken, curl ile yaptığınız gibi uzun bir URL oluşturmak yerine, yalnızca URL kısmını kullanabilir ve parametreleri bir sözlük olarak geçirebilirsiniz. Çağrılacak URL'yi tanımlamak ve parametreleri yapılandırmak için aşağıdaki kodu ekleyin:
+1. kullanırken, curl ile yaptığınız gibi uzun bir URL oluşturmak yerine yalnızca URL kısmını kullanıp parametreleri sözlük olarak iletebilirsiniz. Çağrılacak URL'yi tanımlamak ve parametreleri yapılandırmak için şu kodu ekleyin: `requests`kullanırken, curl ile yaptığınız gibi uzun bir URL oluşturmak yerine yalnızca URL kısmını kullanıp parametreleri sözlük olarak iletebilirsiniz. Çağrılacak URL'yi tanımlamak ve parametreleri yapılandırmak için şu kodu ekleyin:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Bu derste daha önce bir noktanın jeoçitin içinde mi dışında mı olduğunu
     }
     ```
 
-    `params` sözlüğündeki öğeler, curl ile web API'yi çağırırken kullandığınız anahtar-değer çiftleriyle eşleşecektir.
+    Sözlükteki öğeler, `params` web API'sini curl ile çağırırken kullandığınız anahtar-değer çiftleriyle eşleşir.
 
-1. Web API'yi çağırmak için aşağıdaki kod satırlarını ekleyin:
+1. Web API'sini çağırmak için aşağıdaki kod satırlarını ekleyin:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Bu, URL'yi parametrelerle çağırır ve bir yanıt nesnesi alır.
+    Bu, parametrelerle URL'yi çağırır ve bir yanıt nesnesi döndürür.
 
-1. Bunun altına aşağıdaki kodu ekleyin:
+1. Bunun altına şu kodu ekleyin:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,39 +440,43 @@ Bu derste daha önce bir noktanın jeoçitin içinde mi dışında mı olduğunu
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Bu kod, 1 geometri varsayar ve bu tek geometriden mesafeyi çıkarır. Ardından mesafeye göre farklı mesajlar kaydeder.
+    Bu kod tek bir geometri olduğunu varsayar ve o geometriden uzaklığı çıkarır. Ardından uzaklığa göre farklı iletiler kaydeder.
 
-1. Bu kodu çalıştırın. GPS koordinatlarının jeoçitin içinde mi dışında mı olduğunu, eğer 50m içinde ise mesafeyi günlük çıktısında göreceksiniz. GPS sensörünüzün konumuna göre farklı jeoçitlerle bu kodu deneyin, sensörü hareket ettirmeyi deneyin (örneğin bir mobil telefonun WiFi'sine bağlı veya sanal IoT cihazında farklı koordinatlarla) ve değişimi gözlemleyin.
+1. Bu kodu çalıştırın. Günlük çıktısında GPS koordinatlarının coğrafi sınırın içinde mi dışında mı olduğunu ve nokta 50 m içindeyse uzaklığı görebilirsiniz. Bu kodu GPS algılayıcınızın konumuna göre farklı coğrafi sınırlarla deneyin; algılayıcıyı hareket ettirmeyi deneyin (örneğin bir cep telefonundan Wi-Fi üzerinden internet paylaşımıyla ya da sanal IoT cihazında farklı koordinatlar kullanarak) değişikliği görmek için.
 
-1. Hazır olduğunuzda, bu kodu buluttaki Functions uygulamanıza dağıtın. Yeni Uygulama Ayarlarını dağıtmayı unutmayın.
+1. Hazır olduğunuzda bu kodu buluttaki Functions uygulamanıza dağıtın. Yeni Uygulama Ayarları'nı dağıtmayı unutmayın.
 
-    > ⚠️ [Proje 2, ders 5'teki Uygulama Ayarlarını yükleme talimatlarına gerekirse buradan bakabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Gerekirse [2. proje, 5. dersteki Uygulama Ayarları'nı yükleme yönergelerine başvurabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ [Proje 2, ders 5'teki Functions uygulamanızı buluta dağıtma talimatlarına gerekirse buradan bakabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Gerekirse [2. proje, 5. dersteki Functions uygulamanızı dağıtma yönergelerine başvurabilirsiniz](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Bu kodu [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu konumda bulabilirsiniz: [kod/functions](../../../../../3-transport/lessons/4-geofences/code/functions) klasörü.
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Bu derste, tek bir çokgen içeren bir GeoJSON dosyası kullanarak bir jeoçit eklediniz. Farklı `geometryId` değerlerine sahip birden fazla çokgen içeren bir GeoJSON dosyası yüklemeyi deneyin ve GPS koordinatlarının hangi çokgene en yakın veya içinde olduğunu bulmak için kodunuzu ayarlayın.
+Bu derste tek bir çokgen içeren bir GeoJSON dosyası kullanarak bir coğrafi sınır eklediniz. Birden fazla çokgeni aynı anda yükleyebilirsiniz; yeter ki farklı `geometryId` değerleri `properties` bölümünde olsun.
 
-## Ders Sonrası Test
+Birden fazla çokgen içeren bir GeoJSON dosyası yüklemeyi ve GPS koordinatlarının hangi çokgene en yakın olduğunu veya hangi çokgenin içinde bulunduğunu bulacak şekilde kodunuzu değiştirmeyi deneyin.
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+## Ders sonu sınavı
 
-## İnceleme ve Kendi Kendine Çalışma
+[Ders sonu sınavı](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-* Jeoçitler ve bazı kullanım alanları hakkında daha fazla bilgi için [Wikipedia'daki Jeoçit sayfasını](https://en.wikipedia.org/wiki/Geo-fence) okuyun.
-* Azure Maps jeoçit API'si hakkında daha fazla bilgi için [Microsoft Azure Maps Spatial - Get Geofence belgelerini](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn) okuyun.
-* Tüketici grupları hakkında daha fazla bilgi için [Azure Event Hubs'daki Özellikler ve Terminoloji - Olay Tüketicileri belgelerini](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers) okuyun.
+## Gözden geçirme ve bireysel çalışma
+
+* Coğrafi sınırlar ve bazı kullanım alanları hakkında daha fazla bilgiyi şu sayfada okuyun: [Wikipedia'daki Geofencing sayfası](https://en.wikipedia.org/wiki/Geo-fence).
+* Azure Maps coğrafi sınır API'si hakkında daha fazla bilgiyi şu sayfada okuyun: [Microsoft Azure Maps Spatial - Get Geofence belgeleri](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Tüketici grupları hakkında daha fazla bilgiyi şu belgede okuyun: [Microsoft belgelerindeki Azure Event Hubs özellikleri ve terminolojisi - Olay tüketicileri belgeleri](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
 ## Ödev
 
-[Twilio kullanarak bildirim gönderin](assignment.md)
+[Twilio kullanarak bildirim gönderme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

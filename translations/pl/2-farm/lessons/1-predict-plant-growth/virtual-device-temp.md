@@ -1,42 +1,42 @@
-# Mierz temperaturę - Wirtualny sprzęt IoT
+# Pomiar temperatury — wirtualny sprzęt IoT
 
 W tej części lekcji dodasz czujnik temperatury do swojego wirtualnego urządzenia IoT.
 
 ## Wirtualny sprzęt
 
-Wirtualne urządzenie IoT będzie korzystać z symulowanego czujnika Grove Digital Humidity and Temperature. Dzięki temu laboratorium pozostaje takie samo, jak przy użyciu Raspberry Pi z fizycznym czujnikiem Grove DHT11.
+Wirtualne urządzenie IoT będzie korzystać z symulowanego czujnika Grove Digital Humidity and Temperature. Dzięki temu laboratorium będzie przebiegać tak samo jak w przypadku Raspberry Pi z fizycznym czujnikiem Grove DHT11.
 
-Czujnik łączy **czujnik temperatury** z **czujnikiem wilgotności**, ale w tym laboratorium interesuje Cię tylko komponent czujnika temperatury. W fizycznym urządzeniu IoT czujnik temperatury byłby [termistorem](https://wikipedia.org/wiki/Thermistor), który mierzy temperaturę, wykrywając zmiany oporu w zależności od zmian temperatury. Czujniki temperatury są zazwyczaj cyfrowe i wewnętrznie przekształcają zmierzony opór na temperaturę w stopniach Celsjusza (lub Kelwina, lub Fahrenheita).
+Czujnik łączy **czujnik temperatury** z **czujnikiem wilgotności**, ale w tym laboratorium interesuje Cię tylko komponent czujnika temperatury. W fizycznym urządzeniu IoT czujnikiem temperatury byłby [termistor](https://wikipedia.org/wiki/Thermistor) mierzący temperaturę przez wykrywanie zmiany oporu wraz ze zmianą temperatury. Czujniki temperatury są zazwyczaj czujnikami cyfrowymi, które wewnętrznie przekształcają zmierzony opór na temperaturę wyrażoną w stopniach Celsjusza (lub Kelvina albo Fahrenheita).
 
-### Dodaj czujniki do CounterFit
+### Dodawanie czujników do CounterFit
 
-Aby użyć wirtualnego czujnika wilgotności i temperatury, musisz dodać oba czujniki do aplikacji CounterFit.
+Aby używać wirtualnego czujnika wilgotności i temperatury, musisz dodać oba czujniki do aplikacji CounterFit
 
-#### Zadanie - dodaj czujniki do CounterFit
+#### Zadanie — dodaj czujniki do CounterFit
 
 Dodaj czujniki wilgotności i temperatury do aplikacji CounterFit.
 
-1. Utwórz nową aplikację Python na swoim komputerze w folderze `temperature-sensor` z jednym plikiem o nazwie `app.py` oraz wirtualnym środowiskiem Python, a następnie dodaj pakiety pip CounterFit.
+1. Utwórz na komputerze nową aplikację Python w folderze o nazwie `temperature-sensor` z jednym plikiem o nazwie `app.py` oraz środowiskiem wirtualnym Python, a następnie dodaj pakiety pip CounterFit.
 
-    > ⚠️ Możesz odwołać się do [instrukcji dotyczących tworzenia i konfiguracji projektu Python dla CounterFit w lekcji 1, jeśli zajdzie taka potrzeba](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ W razie potrzeby możesz skorzystać z [instrukcji tworzenia i konfigurowania projektu Python CounterFit z lekcji 1](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Zainstaluj dodatkowy pakiet Pip, aby zainstalować CounterFit shim dla czujnika DHT11. Upewnij się, że instalujesz go z terminala z aktywowanym wirtualnym środowiskiem.
+1. Zainstaluj dodatkowy pakiet Pip, aby zainstalować shim CounterFit dla czujnika DHT11. Pamiętaj, aby instalować go z terminala, w którym aktywowano środowisko wirtualne.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Upewnij się, że aplikacja webowa CounterFit działa.
+1. Upewnij się, że aplikacja internetowa CounterFit jest uruchomiona
 
 1. Utwórz czujnik wilgotności:
 
-    1. W polu *Create sensor* w panelu *Sensors* rozwiń pole *Sensor type* i wybierz *Humidity*.
+    1. W polu *Utwórz czujnik* w panelu *Czujniki* rozwiń pole *Typ czujnika* i wybierz *Wilgotność*.
 
-    1. Pozostaw *Units* ustawione na *Percentage*.
+    1. Pozostaw *Jednostki* ustawione na *Procenty*
 
-    1. Upewnij się, że *Pin* jest ustawiony na *5*.
+    1. Upewnij się, że *Pin* jest ustawiony na *5*
 
-    1. Wybierz przycisk **Add**, aby utworzyć czujnik wilgotności na pinie 5.
+    1. Wybierz przycisk **Dodaj** aby utworzyć czujnik wilgotności na pinie 5
 
     ![Ustawienia czujnika wilgotności](../../../../../translated_images/pl/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
@@ -46,13 +46,13 @@ Dodaj czujniki wilgotności i temperatury do aplikacji CounterFit.
 
 1. Utwórz czujnik temperatury:
 
-    1. W polu *Create sensor* w panelu *Sensors* rozwiń pole *Sensor type* i wybierz *Temperature*.
+    1. W polu *Utwórz czujnik* w panelu *Czujniki* rozwiń pole *Typ czujnika* i wybierz *Temperatura*.
 
-    1. Pozostaw *Units* ustawione na *Celsius*.
+    1. Pozostaw *Jednostki* ustawione na *Celsjusz*
 
-    1. Upewnij się, że *Pin* jest ustawiony na *6*.
+    1. Upewnij się, że *Pin* jest ustawiony na *6*
 
-    1. Wybierz przycisk **Add**, aby utworzyć czujnik temperatury na pinie 6.
+    1. Wybierz przycisk **Dodaj** aby utworzyć czujnik temperatury na pinie 6
 
     ![Ustawienia czujnika temperatury](../../../../../translated_images/pl/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
@@ -62,43 +62,43 @@ Dodaj czujniki wilgotności i temperatury do aplikacji CounterFit.
 
 ## Programowanie aplikacji czujnika temperatury
 
-Teraz możesz zaprogramować aplikację czujnika temperatury, korzystając z czujników CounterFit.
+Teraz można zaprogramować aplikację czujnika temperatury, korzystając z czujników CounterFit.
 
-### Zadanie - zaprogramuj aplikację czujnika temperatury
+### Zadanie — zaprogramuj aplikację czujnika temperatury
 
 Zaprogramuj aplikację czujnika temperatury.
 
-1. Upewnij się, że aplikacja `temperature-sensor` jest otwarta w VS Code.
+1. Upewnij się, że aplikacja `temperature-sensor` jest otwarta w VS Code
 
-1. Otwórz plik `app.py`.
+1. Otwórz plik `app.py` plik
 
-1. Dodaj następujący kod na początku pliku `app.py`, aby połączyć aplikację z CounterFit:
+1. Dodaj poniższy kod na początku pliku `app.py` aby połączyć aplikację z CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodaj następujący kod do pliku `app.py`, aby zaimportować wymagane biblioteki:
+1. Dodaj poniższy kod do pliku `app.py` aby zaimportować wymagane biblioteki:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    Instrukcja `from seeed_dht import DHT` importuje klasę `DHT`, która umożliwia interakcję z wirtualnym czujnikiem Grove temperatury za pomocą shima z modułu `counterfit_shims_seeed_python_dht`.
+    Instrukcja `from seeed_dht import DHT` importuje `DHT` klasę czujnika, która umożliwia interakcję z wirtualnym czujnikiem temperatury Grove za pomocą shima z modułu `counterfit_shims_seeed_python_dht` .
 
-1. Dodaj następujący kod po powyższym, aby utworzyć instancję klasy zarządzającej wirtualnym czujnikiem wilgotności i temperatury:
+1. Dodaj poniższy kod po powyższym, aby utworzyć instancję klasy obsługującej wirtualny czujnik wilgotności i temperatury:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    To deklaruje instancję klasy `DHT`, która zarządza wirtualnym **D**igital **H**umidity and **T**emperature sensor. Pierwszy parametr informuje kod, że używany czujnik to wirtualny *DHT11*. Drugi parametr informuje kod, że czujnik jest podłączony do portu `5`.
+    Ten kod deklaruje instancję klasy `DHT` obsługującej wirtualny czujnik **C**yfrowym **W**ilgotności i **T**emperatury. Pierwszy parametr informuje kod, że używany czujnik to wirtualny *czujnik DHT11* . Drugi parametr informuje kod, że czujnik jest podłączony do portu `5`.
 
-    > 💁 CounterFit symuluje ten połączony czujnik wilgotności i temperatury, łącząc się z dwoma czujnikami: czujnikiem wilgotności na pinie podanym podczas tworzenia klasy `DHT` oraz czujnikiem temperatury działającym na następnym pinie. Jeśli czujnik wilgotności jest na pinie 5, shim oczekuje, że czujnik temperatury będzie na pinie 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Dodaj nieskończoną pętlę po powyższym kodzie, aby odczytywać wartość czujnika temperatury i wyświetlać ją w konsoli:
+1. Dodaj po powyższym kodzie nieskończoną pętlę, która będzie odczytywać wartość czujnika temperatury i wyświetlać ją w konsoli:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ Zaprogramuj aplikację czujnika temperatury.
         print(f'Temperature {temp}°C')
     ```
 
-    Wywołanie `sensor.read()` zwraca krotkę zawierającą wilgotność i temperaturę. Potrzebujesz tylko wartości temperatury, więc wilgotność jest ignorowana. Wartość temperatury jest następnie wyświetlana w konsoli.
+    Wywołanie `sensor.read()` zwraca krotkę zawierającą wilgotność i temperaturę. Potrzebujesz tylko wartości temperatury, więc wilgotność jest pomijana. Następnie wartość temperatury jest wyświetlana w konsoli.
 
-1. Dodaj krótką pauzę trwającą dziesięć sekund na końcu pętli, ponieważ poziomy temperatury nie muszą być sprawdzane ciągle. Pauza zmniejsza zużycie energii przez urządzenie.
+1. Na końcu pliku `loop` dodaj krótkie, dziesięciosekundowe uśpienie, ponieważ nie trzeba stale sprawdzać poziomu temperatury. Uśpienie zmniejsza zużycie energii przez urządzenie.
 
     ```python
     time.sleep(10)
     ```
 
-1. Z terminala VS Code z aktywowanym wirtualnym środowiskiem uruchom następujące polecenie, aby uruchomić swoją aplikację Python:
+1. W terminalu VS Code, przy aktywnym środowisku wirtualnym, uruchom aplikację Python za pomocą poniższego polecenia:
 
     ```sh
     python app.py
     ```
 
-1. W aplikacji CounterFit zmień wartość czujnika temperatury, która będzie odczytywana przez aplikację. Możesz to zrobić na dwa sposoby:
+1. W aplikacji CounterFit zmień wartość czujnika temperatury, którą odczyta aplikacja. Możesz to zrobić na jeden z dwóch sposobów:
 
-    * Wpisz liczbę w polu *Value* dla czujnika temperatury, a następnie wybierz przycisk **Set**. Liczba, którą wpiszesz, będzie wartością zwracaną przez czujnik.
+    * Wpisz liczbę w polu *Wartość* czujnika temperatury, a następnie wybierz przycisk **Ustaw** . Wpisana liczba będzie wartością zwracaną przez czujnik.
 
-    * Zaznacz pole *Random*, wpisz wartości *Min* i *Max*, a następnie wybierz przycisk **Set**. Za każdym razem, gdy czujnik odczytuje wartość, będzie to losowa liczba pomiędzy *Min* a *Max*.
+    * Zaznacz pole wyboru *Losowo* i wpisz wartość *Min* oraz *Max* , a następnie wybierz przycisk **Ustaw** . Za każdym razem, gdy czujnik odczyta wartość, będzie to losowa liczba z zakresu od *Min* do *Max*.
 
-    Powinieneś zobaczyć wartości, które ustawiłeś, pojawiające się w konsoli. Zmień *Value* lub ustawienia *Random*, aby zobaczyć zmieniające się wartości.
+    Ustawione wartości powinny pojawić się w konsoli. Zmień ustawienia *Wartość* lub *Losowo* , aby zobaczyć zmianę wartości.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,9 +135,13 @@ Zaprogramuj aplikację czujnika temperatury.
     Temperature 25.17°C
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device).
+> 💁 Ten kod znajdziesz w folderze [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) .
 
-😀 Twoja aplikacja czujnika temperatury zakończyła się sukcesem!
+😀 Program czujnika temperatury działa poprawnie!!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

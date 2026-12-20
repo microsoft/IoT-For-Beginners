@@ -1,14 +1,14 @@
-# 將您的 IoT 裝置連接到雲端 - 虛擬 IoT 硬體與 Raspberry Pi
+# 將 IoT 裝置連接至雲端 - 虛擬 IoT 硬件及 Raspberry Pi
 
-在本課程的這部分，您將把虛擬 IoT 裝置或 Raspberry Pi 連接到 IoT Hub，以傳送遙測數據並接收指令。
+在本課程的這部分，你會將虛擬 IoT 裝置或 Raspberry Pi 連接至 IoT Hub，以傳送遙測資料及接收命令。
 
-## 將裝置連接到 IoT Hub
+## 將裝置連接至 IoT Hub
 
-下一步是將您的裝置連接到 IoT Hub。
+下一步是將裝置連接至 IoT Hub。
 
-### 任務 - 連接到 IoT Hub
+### 工作 - 連接至 IoT Hub
 
-1. 在 VS Code 中打開 `soil-moisture-sensor` 資料夾。如果您使用的是虛擬 IoT 裝置，請確保終端中虛擬環境已啟動。
+1. 在 VS Code 中開啟 `soil-moisture-sensor` 資料夾。若你使用虛擬 IoT 裝置，請確保終端機中的虛擬環境正在執行。
 
 1. 安裝一些額外的 Pip 套件：
 
@@ -16,29 +16,29 @@
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` 是一個用於與 IoT Hub 通訊的函式庫。
+    `azure-iot-device` 是用來與 IoT Hub 通訊的程式庫。
 
-1. 在 `app.py` 文件的頂部，現有的匯入語句下方，添加以下匯入語句：
+1. 在 `app.py` 檔案現有的匯入語句下方，於檔案頂部加入以下匯入語句：
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    此程式碼匯入了與 IoT Hub 通訊的 SDK。
+    此程式碼會匯入用來與 IoT Hub 通訊的 SDK。
 
-1. 移除 `import paho.mqtt.client as mqtt` 這行，因為此函式庫已不再需要。移除所有 MQTT 相關程式碼，包括主題名稱、所有使用 `mqtt_client` 的程式碼以及 `handle_command`。保留 `while True:` 迴圈，只需刪除該迴圈中的 `mqtt_client.publish` 行即可。
+1. 移除 `import paho.mqtt.client as mqtt` 這一行，因為不再需要這個程式庫。移除所有 MQTT 程式碼，包括主題名稱，以及所有使用 `mqtt_client` 和 `handle_command`。保留 `while True:` 迴圈，只需刪除這個迴圈中的 `mqtt_client.publish` 行即可。
 
-1. 在匯入語句下方添加以下程式碼：
+1. 在匯入語句下方加入以下程式碼：
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    將 `<connection string>` 替換為您在本課程早些時候為裝置檢索到的連接字串。
+    將 `<connection string>` 替換為你在本課程稍早取得的裝置連接字串。
 
-    > 💁 這並非最佳做法。連接字串不應存儲在原始程式碼中，因為它可能被檢入版本控制系統並被任何人發現。我們在此處這樣做是為了簡化操作。理想情況下，您應使用環境變數和像 [`python-dotenv`](https://pypi.org/project/python-dotenv/) 這樣的工具。您將在後續課程中學到更多相關內容。
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. 在此程式碼下方，添加以下程式碼以建立一個可以與 IoT Hub 通訊的裝置客戶端物件並連接它：
+1. 在此程式碼下方加入以下內容，以建立可與 IoT Hub 通訊的裝置用戶端物件，並連接該物件：
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@
     print('Connected')
     ```
 
-1. 執行此程式碼。您將看到您的裝置已成功連接。
+1. 執行此程式碼。你會看到裝置已連接。
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -57,28 +57,28 @@
     Soil moisture: 379
     ```
 
-## 傳送遙測數據
+## 傳送遙測資料
 
-現在您的裝置已連接，您可以將遙測數據傳送到 IoT Hub，而不是 MQTT broker。
+裝置連接後，你便可以將遙測資料傳送至 IoT Hub，而非 MQTT 訊息代理程式。
 
-### 任務 - 傳送遙測數據
+### 工作 - 傳送遙測資料
 
-1. 在 `while True` 迴圈內，睡眠之前添加以下程式碼：
+1. 在 `while True` 迴圈內、sleep 語句之前加入以下程式碼：
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    此程式碼建立了一個包含土壤濕度讀數的 JSON 字串的 IoT Hub `Message`，然後將其作為裝置到雲端的訊息傳送到 IoT Hub。
+    此程式碼會建立一則 IoT Hub `Message` ，其中包含以 JSON 字串表示的土壤濕度讀數，然後將其作為裝置到雲端訊息傳送至 IoT Hub。
 
-## 處理指令
+## 處理命令
 
-您的裝置需要處理來自伺服器程式碼的指令，以控制繼電器。這是通過直接方法請求發送的。
+裝置需要處理來自伺服器程式碼的命令，以控制繼電器。此命令會以直接方法請求傳送。
 
-## 任務 - 處理直接方法請求
+## 工作 - 處理直接方法請求
 
-1. 在 `while True` 迴圈之前添加以下程式碼：
+1. 在 `while True` 迴圈之前加入以下程式碼：
 
     ```python
     def handle_method_request(request):
@@ -90,32 +90,34 @@
             relay.off()    
     ```
 
-    此程式碼定義了一個方法 `handle_method_request`，當 IoT Hub 呼叫直接方法時會執行。每個直接方法都有一個名稱，此程式碼預期方法名稱為 `relay_on` 用於打開繼電器，以及 `relay_off` 用於關閉繼電器。
+    這會定義一個方法， `handle_method_request`，當 IoT Hub 呼叫直接方法時便會執行。每個直接方法都有一個名稱，而此程式碼預期會呼叫名為 `relay_on` 的方法來開啟繼電器，以及名為 `relay_off` 的方法來關閉繼電器。
 
-    > 💁 這也可以通過單一的直接方法請求來實現，將繼電器的期望狀態作為有效負載傳遞，該有效負載可以通過方法請求傳遞並從 `request` 物件中獲取。
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. 直接方法需要一個回應，以告知呼叫程式碼該方法已被處理。在 `handle_method_request` 函數的末尾添加以下程式碼，以建立對請求的回應：
+1. 直接方法需要傳回回應，讓呼叫端程式碼知道已處理該方法。在 `handle_method_request` 函式的結尾加入以下程式碼，以建立對請求的回應：
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    此程式碼向直接方法請求發送一個 HTTP 狀態碼為 200 的回應，並將其返回給 IoT Hub。
+    此程式碼會以 HTTP 狀態碼 200 回應直接方法請求，並將回應傳回 IoT Hub。
 
-1. 在此函數定義下方添加以下程式碼：
+1. 在此函式定義下方加入以下程式碼：
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    此程式碼告訴 IoT Hub 客戶端在呼叫直接方法時執行 `handle_method_request` 函數。
+    此程式碼會告知 IoT Hub 用戶端，在呼叫直接方法時執行 `handle_method_request` 函式。
 
-> 💁 您可以在 [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) 或 [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) 資料夾中找到此程式碼。
+> 💁 你可以在 [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) 或 [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) 資料夾中找到此程式碼。
 
-😀 您的土壤濕度感測器程式已成功連接到您的 IoT Hub！
+😀 你的土壤濕度感應器程式已連接至 IoT Hub!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

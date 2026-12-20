@@ -1,80 +1,82 @@
-# Nastavte mikrofón a reproduktory - Wio Terminal
+# Nastavenie mikrofónu a reproduktorov – Wio Terminal
 
-V tejto časti lekcie pridáte reproduktory k vášmu Wio Terminal. Wio Terminal už má zabudovaný mikrofón, ktorý môžete použiť na zachytávanie reči.
+V tejto časti lekcie pridáte do svojho Wio Terminalu reproduktory. Wio Terminal už má vstavaný mikrofón, ktorý možno použiť na zachytávanie reči.
 
 ## Hardvér
 
-Wio Terminal už má zabudovaný mikrofón, ktorý môžete použiť na zachytávanie zvuku pre rozpoznávanie reči.
+Wio Terminal už má vstavaný mikrofón, ktorý možno použiť na zachytávanie zvuku na rozpoznávanie reči.
 
-![Mikrofón na Wio Terminal](../../../../../translated_images/sk/wio-mic.3f8c843dbe8ad917.webp)
+![Mikrofón vo Wio Terminali](../../../../../translated_images/sk/wio-mic.3f8c843dbe8ad917.webp)
 
-Na pridanie reproduktora môžete použiť [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Ide o externú dosku, ktorá obsahuje 2 MEMS mikrofóny, konektor na reproduktor a konektor na slúchadlá.
+Ak chcete pridať reproduktor, môžete použiť dosku [ReSpeaker 2-Mics Pi Hat](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html). Ide o externú dosku, ktorá obsahuje 2 mikrofóny MEMS, ako aj konektor na reproduktor a konektor na slúchadlá.
 
-![ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/sk/respeaker.f5d19d1c6b14ab16.webp)
+![Doska ReSpeaker 2-Mics Pi Hat](../../../../../translated_images/sk/respeaker.f5d19d1c6b14ab16.webp)
 
-Budete potrebovať pripojiť buď slúchadlá, reproduktor s 3,5mm jackom, alebo reproduktor s JST konektorom, ako napríklad [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
+Budete potrebovať buď slúchadlá, reproduktor s 3,5 mm konektorom alebo reproduktor s konektorom JST, napríklad [Mono Enclosed Speaker – 2 W, 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html).
 
-Na pripojenie ReSpeaker 2-Mics Pi Hat budete potrebovať 40 pin-to-pin (tiež označované ako samec-samec) prepojovacie káble.
+Na pripojenie dosky ReSpeaker 2-Mics Pi Hat budete potrebovať 40 prepojovacích káblov (označovaných aj ako káble samec-samec) .
 
-> 💁 Ak ste zruční v spájkovaní, môžete použiť [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) na pripojenie ReSpeaker.
+> 💁 Ak viete spájkovať, môžete použiť dosku [40 Pin Raspberry Pi Hat Adapter Board For Wio Terminal](https://www.seeedstudio.com/40-Pin-Raspberry-Pi-Hat-Adapter-Board-For-Wio-Terminal-p-4730.html) na pripojenie dosky ReSpeaker.
 
-Budete tiež potrebovať SD kartu na sťahovanie a prehrávanie zvuku. Wio Terminal podporuje SD karty do veľkosti 16GB, ktoré musia byť naformátované ako FAT32 alebo exFAT.
+Na stiahnutie a prehrávanie zvuku budete potrebovať aj kartu SD. Wio Terminal podporuje iba karty SD s kapacitou do 16 GB, ktoré musia byť naformátované na FAT32 alebo exFAT.
 
-### Úloha - pripojenie ReSpeaker Pi Hat
+### Úloha – pripojenie dosky ReSpeaker Pi Hat
 
-1. Pri vypnutom Wio Terminal pripojte ReSpeaker 2-Mics Pi Hat k Wio Terminal pomocou prepojovacích káblov a GPIO konektorov na zadnej strane Wio Terminal:
+1. Keď je Wio Terminal vypnutý, pripojte dosku ReSpeaker 2-Mics Pi Hat k Wio Terminalu pomocou prepojovacích káblov a konektorov GPIO na zadnej strane Wio Terminalu:
 
-    Piny musia byť pripojené týmto spôsobom:
+    Kolíky musia byť pripojené takto:
 
-    ![Schéma pinov](../../../../../translated_images/sk/wio-respeaker-wiring-0.767f80aa65081038.webp)
+    ![Schéma zapojenia kolíkov](../../../../../translated_images/sk/wio-respeaker-wiring-0.767f80aa65081038.webp)
 
-1. Umiestnite ReSpeaker a Wio Terminal tak, aby GPIO konektory smerovali nahor a boli na ľavej strane.
+1. Umiestnite dosku ReSpeaker a Wio Terminal tak, aby konektory GPIO smerovali nahor a boli na ľavej strane.
 
-1. Začnite od konektora v ľavom hornom rohu GPIO konektora na ReSpeaker. Pripojte prepojovací kábel z ľavého horného konektora ReSpeaker do ľavého horného konektora Wio Terminal.
+1. Začnite pri konektore vľavo hore na konektore GPIO dosky ReSpeaker. Pripojte prepojovací kábel z konektora vľavo hore na doske ReSpeaker ku konektoru vľavo hore na Wio Terminali.
 
-1. Pokračujte týmto spôsobom po celej ľavej strane GPIO konektorov. Uistite sa, že piny sú pevne zasunuté.
+1. Rovnakým spôsobom pokračujte až na koniec konektorov GPIO na ľavej strane. Skontrolujte, či sú kolíky pevne zasunuté.
 
-    ![ReSpeaker s ľavými pinmi pripojenými k ľavým pinom Wio Terminal](../../../../../translated_images/sk/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
+    ![Doska ReSpeaker s kolíkmi na ľavej strane prepojenými s kolíkmi na ľavej strane Wio Terminalu](../../../../../translated_images/sk/wio-respeaker-wiring-1.8d894727f2ba2400.webp)
 
-    ![ReSpeaker s ľavými pinmi pripojenými k ľavým pinom Wio Terminal](../../../../../translated_images/sk/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
+    ![Doska ReSpeaker s kolíkmi na ľavej strane prepojenými s kolíkmi na ľavej strane Wio Terminalu](../../../../../translated_images/sk/wio-respeaker-wiring-2.329e1cbd306e754f.webp)
 
-    > 💁 Ak sú vaše prepojovacie káble spojené do pásov, nechajte ich spolu - uľahčí to zabezpečenie správneho pripojenia všetkých káblov.
+    > 💁 Ak sú vaše prepojovacie káble spojené do pásov, nechajte ich pokope – ľahšie tak skontrolujete, či ste všetky káble pripojili v správnom poradí.
 
-1. Opakujte proces pomocou pravých GPIO konektorov na ReSpeaker a Wio Terminal. Tieto káble musia obísť už pripojené káble.
+1. Rovnaký postup zopakujte s konektormi GPIO na pravej strane dosky ReSpeaker a Wio Terminalu. Tieto káble musia viesť okolo už zapojených káblov.
 
-    ![ReSpeaker s pravými pinmi pripojenými k pravým pinom Wio Terminal](../../../../../translated_images/sk/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
+    ![Doska ReSpeaker s kolíkmi na pravej strane prepojenými s kolíkmi na pravej strane Wio Terminalu](../../../../../translated_images/sk/wio-respeaker-wiring-3.75b0be447e2fa930.webp)
 
-    ![ReSpeaker s pravými pinmi pripojenými k pravým pinom Wio Terminal](../../../../../translated_images/sk/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
+    ![Doska ReSpeaker s kolíkmi na pravej strane prepojenými s kolíkmi na pravej strane Wio Terminalu](../../../../../translated_images/sk/wio-respeaker-wiring-4.aa9cd434d8779437.webp)
 
-    > 💁 Ak sú vaše prepojovacie káble spojené do pásov, rozdeľte ich na dva pásy. Jeden preveďte na každú stranu existujúcich káblov.
+    > 💁 Ak sú vaše prepojovacie káble spojené do pásov, rozdeľte ich na dva pásy. Každý veďte po jednej strane už zapojených káblov.
 
-    > 💁 Na upevnenie pinov do bloku môžete použiť lepiacu pásku, aby ste zabránili ich vypadnutiu počas pripojenia.
+    > 💁 Kolíky môžete zlepiť páskou do jedného celku, aby sa pri pripájaní všetkých káblov nejaký neuvoľnil.
     >
-    > ![Piny upevnené páskou](../../../../../translated_images/sk/wio-respeaker-wiring-5.af117c20acf622f3.webp)
+    > ![Kolíky upevnené páskou](../../../../../translated_images/sk/wio-respeaker-wiring-5.af117c20acf622f3.webp)
 
-1. Budete musieť pridať reproduktor.
+1. Budete musieť pripojiť reproduktor.
 
-    * Ak používate reproduktor s JST káblom, pripojte ho k JST portu na ReSpeaker.
+    * Ak používate reproduktor s káblom JST, pripojte ho ku konektoru JST na doske ReSpeaker.
 
-      ![Reproduktor pripojený k ReSpeaker pomocou JST kábla](../../../../../translated_images/sk/respeaker-jst-speaker.a441d177809df945.webp)
+      ![Reproduktor pripojený k doske ReSpeaker pomocou kábla JST](../../../../../translated_images/sk/respeaker-jst-speaker.a441d177809df945.webp)
 
-    * Ak používate reproduktor s 3,5mm jackom alebo slúchadlá, vložte ich do konektora 3,5mm jack.
+    * Ak používate reproduktor s 3,5 mm konektorom alebo slúchadlá, zapojte ich do 3,5 mm konektora.
 
-      ![Reproduktor pripojený k ReSpeaker cez konektor 3,5mm jack](../../../../../translated_images/sk/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
+      ![Reproduktor pripojený k doske ReSpeaker cez 3,5 mm konektor](../../../../../translated_images/sk/respeaker-35mm-speaker.ad79ef4f128c7751.webp)
 
-### Úloha - nastavenie SD karty
+### Úloha – príprava karty SD
 
-1. Pripojte SD kartu k vášmu počítaču, pomocou externého čítača, ak nemáte slot na SD kartu.
+1. Pripojte kartu SD k počítaču. Ak počítač nemá slot na kartu SD, použite externú čítačku.
 
-1. Naformátujte SD kartu pomocou vhodného nástroja na vašom počítači, pričom sa uistite, že používate súborový systém FAT32 alebo exFAT.
+1. Naformátujte kartu SD pomocou príslušného nástroja v počítači a použite súborový systém FAT32 alebo exFAT.
 
-1. Vložte SD kartu do slotu na SD kartu na ľavej strane Wio Terminal, tesne pod tlačidlom napájania. Uistite sa, že karta je úplne zasunutá a zacvakne - možno budete potrebovať tenký nástroj alebo inú SD kartu na jej úplné zasunutie.
+1. Vložte kartu SD do slotu na ľavej strane Wio Terminalu, hneď pod tlačidlom napájania. Zasuňte ju úplne dovnútra, až kým nezacvakne – možno budete potrebovať tenký nástroj alebo inú kartu SD, ktorou ju zatlačíte až na doraz.
 
-    ![Vkladanie SD karty do slotu na SD kartu pod vypínačom](../../../../../translated_images/sk/wio-sd-card.acdcbe322fa4ee7f.webp)
+    ![Vloženie karty SD do slotu pod vypínačom](../../../../../translated_images/sk/wio-sd-card.acdcbe322fa4ee7f.webp)
 
-    > 💁 Na vysunutie SD karty ju musíte mierne zatlačiť, aby sa vysunula. Budete potrebovať tenký nástroj, ako je plochý skrutkovač alebo inú SD kartu.
+    > 💁 Ak chcete kartu SD vysunúť, mierne na ňu zatlačte a vysunie sa. Budete na to potrebovať tenký nástroj, napríklad plochý skrutkovač alebo inú kartu SD.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,50 +1,50 @@
-# Gece Lambanızı İnternet Üzerinden Kontrol Edin - Wio Terminal
+# Gece lambanızı İnternet üzerinden kontrol edin - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal cihazınızdan ışık seviyeleriyle ilgili telemetriyi MQTT brokerına göndereceksiniz.
+Bu ders bölümünde, Wio Terminal'inizden MQTT aracısına ışık seviyelerini içeren telemetri göndereceksiniz.
 
-## JSON Arduino Kütüphanelerini Yükleyin
+## JSON Arduino kitaplıklarını yükleyin
 
-MQTT üzerinden mesaj göndermenin popüler bir yolu JSON kullanmaktır. JSON belgelerini okumayı ve yazmayı kolaylaştıran bir Arduino kütüphanesi bulunmaktadır.
+MQTT üzerinden ileti göndermenin yaygın bir yolu JSON kullanmaktır. JSON belgelerini okumayı ve yazmayı kolaylaştıran bir Arduino JSON kitaplığı vardır.
 
 ### Görev
 
-Arduino JSON kütüphanesini yükleyin.
+Arduino JSON kitaplığını yükleyin.
 
 1. VS Code'da gece lambası projesini açın.
 
-1. `platformio.ini` dosyasındaki `lib_deps` listesine şu ek satırı ekleyin:
+1. Aşağıdakini, `lib_deps` listesine ek bir satır olarak `platformio.ini` dosyasına ekleyin:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Bu, bir Arduino JSON kütüphanesi olan [ArduinoJson](https://arduinojson.org)'u içe aktarır.
+    Bu, [ArduinoJson](https://arduinojson.org)adlı bir Arduino JSON kitaplığını içe aktarır.
 
-## Telemetri Yayınlayın
+## Telemetriyi yayımlayın
 
-Bir sonraki adım, telemetri ile bir JSON belgesi oluşturmak ve bunu MQTT brokerına göndermektir.
+Sonraki adım, telemetri içeren bir JSON belgesi oluşturup bunu MQTT aracısına göndermektir.
 
-### Görev - telemetri yayınlama
+### Görev - telemetriyi yayımlayın
 
-Telemetriyi MQTT brokerına yayınlayın.
+Telemetriyi MQTT aracısına yayımlayın.
 
-1. MQTT brokerı için telemetri konu adını tanımlamak üzere `config.h` dosyasının sonuna şu kodu ekleyin:
+1. Aşağıdaki kodu `config.h` dosyasının en altına ekleyerek MQTT aracısı için telemetri konu adını tanımlayın:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC`, cihazın ışık seviyelerini yayınlayacağı konudur.
+    Bu `CLIENT_TELEMETRY_TOPIC` cihazın ışık seviyelerini yayımlayacağı konudur.
 
-1. `main.cpp` dosyasını açın.
+1. Dosyayı açın: `main.cpp` dosyasını açın
 
-1. Dosyanın en üstüne şu `#include` yönergesini ekleyin:
+1. Aşağıdaki `#include` yönergesini dosyanın en üstüne ekleyin:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `loop` fonksiyonunun içine, `delay` satırından hemen önce şu kodu ekleyin:
+1. Aşağıdaki kodu `loop` işlevinin içine, hemen öncesine ekleyin: `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Telemetriyi MQTT brokerına yayınlayın.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Bu kod, ışık seviyesini okur ve ArduinoJson kullanarak bu seviyeyi içeren bir JSON belgesi oluşturur. Daha sonra bu belge bir dizeye dönüştürülür ve MQTT istemcisi tarafından telemetri MQTT konusunda yayınlanır.
+    Bu kod, ışık seviyesini okur ve bu seviyeyi içeren bir JSON belgesini ArduinoJson kullanarak oluşturur. Ardından bu belge bir dizgeye serileştirilir ve MQTT istemcisi tarafından telemetri MQTT konusunda yayımlanır.
 
-1. Kodu Wio Terminal cihazınıza yükleyin ve ışık seviyelerinin MQTT brokerına gönderildiğini görmek için Seri Monitör'ü kullanın.
+1. Kodu Wio Terminal'inize yükleyin ve MQTT aracısına gönderilen ışık seviyelerini görmek için Seri Monitör'ü kullanın.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Telemetriyi MQTT brokerına yayınlayın.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Bu kodu [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) klasöründe.
 
-😀 Cihazınızdan başarıyla telemetri gönderdiniz.
+😀 Cihazınızdan telemetriyi başarıyla gönderdiniz.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

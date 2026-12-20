@@ -1,37 +1,37 @@
-# Sıcaklık Yayınlama - Wio Terminal
+# Sıcaklığı yayımlama - Wio Terminal
 
-Bu dersin bu bölümünde, Wio Terminal tarafından algılanan sıcaklık değerlerini MQTT üzerinden yayınlayarak, daha sonra GDD hesaplaması için kullanılabilir hale getireceksiniz.
+Bu ders bölümünde, Wio Terminal tarafından algılanan sıcaklık değerlerini MQTT üzerinden yayımlayacaksınız; böylece bu değerler daha sonra GDD hesaplamak için kullanılabilir.
 
-## Sıcaklığı Yayınlama
+## Sıcaklığı yayımlama
 
-Sıcaklık okunduktan sonra, MQTT üzerinden bir 'sunucu' koduna yayınlanabilir. Bu kod, değerleri okuyacak ve GDD hesaplaması için hazır bir şekilde saklayacaktır. Mikrodenetleyiciler, kutudan çıktığı haliyle internetten zaman okuyamaz ve gerçek zamanlı bir saatle zamanı takip edemez; cihazın gerekli donanıma sahip olduğu varsayılarak bu şekilde programlanması gerekir.
+Sıcaklık okunduktan sonra, değerleri okuyup GDD hesaplamasında kullanılmak üzere saklayacak bir sunucu koduna MQTT üzerinden yayımlanabilir. Mikrodenetleyiciler kutudan çıktığı hâliyle zamanı İnternet'ten okumaz ve gerçek zamanlı saatle takip etmez; gerekli donanıma sahip olduğu varsayımıyla, cihazın bunu yapacak şekilde programlanması gerekir.
 
-Bu dersi basitleştirmek için, sensör verileriyle birlikte zaman gönderilmeyecek. Bunun yerine, mesajlar alındığında zaman bilgisi sunucu kodu tarafından eklenebilir.
+Bu derste işleri basitleştirmek için sensör verileriyle birlikte zaman gönderilmeyecek; bunun yerine sunucu kodu, mesajları aldığında zamanı sonradan ekleyebilir.
 
 ### Görev
 
-Cihazı sıcaklık verilerini yayınlayacak şekilde programlayın.
+Cihazı sıcaklık verilerini yayımlayacak şekilde programlayın.
 
-1. `temperature-sensor` Wio Terminal projesini açın.
+1. Şunu açın: `temperature-sensor` Wio Terminal projesini
 
-1. MQTT'ye bağlanmak ve telemetri göndermek için ders 4'te yaptığınız adımları tekrarlayın. Aynı genel Mosquitto broker'ını kullanacaksınız.
+1. MQTT'ye bağlanmak ve telemetri göndermek için 4. derste uyguladığınız adımları tekrarlayın. Aynı herkese açık Mosquitto aracısını kullanacaksınız.
 
-    Bu adımlar şunlardır:
+    Bunun için izlenecek adımlar:
 
-    - `.ini` dosyasına Seeed WiFi ve MQTT kütüphanelerini ekleyin.
-    - WiFi'ye bağlanmak için yapılandırma dosyasını ve kodu ekleyin.
-    - MQTT broker'ına bağlanmak için kodu ekleyin.
-    - Telemetri yayınlamak için kodu ekleyin.
+    - Seeed WiFi ve MQTT kütüphanelerini `.ini` dosyasına ekleyin
+    - WiFi'ye bağlanmak için yapılandırma dosyasını ve kodu ekleyin
+    - MQTT aracısına bağlanmak için kodu ekleyin
+    - Telemetri yayımlamak için kodu ekleyin
 
-    > ⚠️ Gerekirse [MQTT'ye bağlanma talimatlarına](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ve [telemetri gönderme talimatlarına](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) ders 4'ten başvurun.
+    > ⚠️ Gerekirse [MQTT'ye bağlanma talimatlarına](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ve [telemetri gönderme talimatlarına](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) başvurmak için 4. derse bakın.
 
-1. `config.h` başlık dosyasındaki `CLIENT_NAME`'in bu projeyi yansıttığından emin olun:
+1. ... öğesinin `CLIENT_NAME` ... başlık dosyasındaki `config.h` bu projeye uygun olduğundan emin olun:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Telemetri için, bir ışık değeri göndermek yerine, DHT sensöründen okunan sıcaklık değerini JSON belgesindeki `temperature` adlı bir özelliğe gönderin. Bunun için `main.cpp` dosyasındaki `loop` fonksiyonunu değiştirin:
+1. Telemetri için, bir ışık değeri göndermek yerine, DHT sensöründen okunan sıcaklık değerini JSON belgesindeki ... adlı bir özellikte gönderin: `temperature` ... işlevini `loop` ... dosyasında değiştirerek `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Cihazı sıcaklık verilerini yayınlayacak şekilde programlayın.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Sıcaklık değeri çok sık okunmasına gerek yoktur - kısa bir süre içinde çok fazla değişmeyecektir. Bu nedenle, `loop` fonksiyonundaki `delay` değerini 10 dakikaya ayarlayın:
+1. Sıcaklık değerinin çok sık okunması gerekmez; kısa sürede fazla değişmeyeceğinden, `delay` ... içindeki `loop` işlevdeki ... değerini 10 dakika olarak ayarlayın:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay` fonksiyonu zamanı milisaniye cinsinden alır, bu yüzden okunabilirliği artırmak için değer bir hesaplama sonucu olarak geçirilir. Bir saniyede 1.000ms, bir dakikada 60s olduğundan, 10 x (bir dakikadaki 60s) x (bir saniyedeki 1000ms) 10 dakikalık bir gecikme sağlar.
+    > 💁 `delay` işlevi zamanı milisaniye cinsinden alır; bu nedenle değerin okunmasını kolaylaştırmak için bir hesaplamanın sonucu iletilir. Bir saniyede 1.000 ms, bir dakikada 60 sn olduğundan, 10 × (bir dakikadaki 60 sn) × (bir saniyedeki 1.000 ms) 10 dakikalık bir gecikme sağlar.
 
-1. Bunu Wio Terminal'inize yükleyin ve sıcaklığın MQTT broker'ına gönderildiğini görmek için seri monitörü kullanın.
+1. Bunu Wio Terminal'inize yükleyin ve MQTT aracısına gönderilen sıcaklığı görmek için seri monitörü kullanın.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Cihazı sıcaklık verilerini yayınlayacak şekilde programlayın.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Bu kodu [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Cihazınızdan sıcaklığı telemetri olarak başarıyla yayınladınız.
+😀 Sıcaklığı cihazınızdan telemetri olarak başarıyla yayımladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

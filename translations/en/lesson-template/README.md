@@ -4,53 +4,48 @@
 
 ## [Pre-lecture quiz](../../../lesson-template/quiz-url)
 
-[Overview of what will be learned]
+[Describe what we will learn]
 
 ### Introduction
 
-Outline of the topics that will be covered.
+Describe what will be covered
 
 > Notes
 
 ### Prerequisite
 
-What steps or knowledge should have been completed before starting this lesson?
+What steps should have been covered before this lesson?
 
 ### Preparation
 
-Steps to prepare for this lesson.
+Preparatory steps to start this lesson
 
 ---
 
-[Go through the content step by step]
+[Step through content in blocks]
 
 ## [Topic 1]
 
 ### Task:
 
-Collaborate to gradually improve your codebase and develop the project using shared code:
+Work together to progressively enhance your codebase to build the project with shared code:
 
 ```html
 code blocks
 ```
 
-✅ Knowledge Check - take this opportunity to challenge students with open-ended questions.
+✅ Knowledge Check - use this moment to stretch students' knowledge with open questions
 
 ## [Topic 2]
 
 ## [Topic 3]
 
-🚀 Challenge: Present a collaborative challenge for students to work on during class to further develop the project.
+🚀 Challenge: Add a challenge for students to work on collaboratively in class to enhance the project
 
-Optional: Include a screenshot of the final UI from the lesson if relevant.
+Optional: add a screenshot of the completed lesson's UI if appropriate
 
 ## [Post-lecture quiz](../../../lesson-template/quiz-url)
 
 ## Review & Self Study
 
 **Assignment Due [MM/YY]**: [Assignment Name](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

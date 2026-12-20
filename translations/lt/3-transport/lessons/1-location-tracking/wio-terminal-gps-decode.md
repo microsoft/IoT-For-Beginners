@@ -1,37 +1,37 @@
-# Dekoduokite GPS duomenis - Wio Terminal
+# GPS duomenų dekodavimas – Wio Terminal
 
-Šioje pamokos dalyje jūs dekoduosite NMEA pranešimus, gautus iš GPS jutiklio naudojant Wio Terminal, ir ištrauksite platumos bei ilgumos koordinates.
+Šioje pamokos dalyje Wio Terminal dekoduos iš GPS jutiklio nuskaitytus NMEA pranešimus ir iš jų išgaus platumą bei ilgumą.
 
 ## GPS duomenų dekodavimas
 
-Kai neapdoroti NMEA duomenys yra nuskaityti iš nuosekliojo prievado, juos galima dekoduoti naudojant atvirojo kodo NMEA biblioteką.
+Nuskaičius neapdorotus NMEA duomenis iš nuosekliojo prievado, juos galima dekoduoti naudojant atvirojo kodo NMEA biblioteką.
 
-### Užduotis - dekoduoti GPS duomenis
+### Užduotis – dekoduoti GPS duomenis
 
-Užprogramuokite įrenginį, kad jis galėtų dekoduoti GPS duomenis.
+Užprogramuokite įrenginį dekoduoti GPS duomenis.
 
-1. Atidarykite `gps-sensor` programos projektą, jei jis dar neatidarytas.
+1. Atverkite `gps-sensor` programos projektą, jei jis dar neatidarytas
 
-1. Pridėkite bibliotekos priklausomybę [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) bibliotekai į projekto `platformio.ini` failą. Ši biblioteka turi kodą, skirtą NMEA duomenų dekodavimui.
+1. Pridėkite bibliotekos [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) bibliotekos priklausomybę prie projekto `platformio.ini` failo. Šioje bibliotekoje yra NMEA duomenų dekodavimo kodas.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. Faile `main.cpp` pridėkite `include` direktyvą TinyGPSPlus bibliotekai:
+1. Faile `main.cpp`, pridėkite TinyGPSPlus bibliotekos įtraukimo direktyvą:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Po `Serial3` deklaracijos, deklaruokite TinyGPSPlus objektą, skirtą NMEA sakinių apdorojimui:
+1. Po `Serial3`, deklaruokite TinyGPSPlus objektą, kuris apdoros NMEA sakinius:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Pakeiskite `printGPSData` funkcijos turinį į šį:
+1. Pakeiskite funkcijos `printGPSData` turinį taip:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Užprogramuokite įrenginį, kad jis galėtų dekoduoti GPS duomenis.
     }
     ```
 
-    Šis kodas nuskaito kitą simbolį iš UART nuosekliojo prievado į `gps` NMEA dekoderį. Po kiekvieno simbolio jis patikrina, ar dekoderis perskaitė galiojantį sakinį, tada patikrina, ar buvo perskaityta galiojanti vieta. Jei vieta yra galiojanti, ji siunčiama į nuoseklųjį monitorių kartu su palydovų, kurie prisidėjo prie šio fiksavimo, skaičiumi.
+    Šis kodas nuskaito kitą simbolį iš UART nuosekliojo prievado į `gps` NMEA dekoderį. Po kiekvieno simbolio patikrinama, ar dekoderis perskaitė taisyklingą sakinį, o tada – ar perskaitė galiojančius vietos duomenis. Jei vietos duomenys galioja, jie siunčiami į nuosekliojo prievado monitorių kartu su palydovų, padėjusių nustatyti buvimo vietą, skaičiumi.
 
-1. Sukurkite ir įkelkite kodą į Wio Terminal.
+1. Sukompiliuokite kodą ir įkelkite jį į Wio Terminal.
 
-1. Kai kodas bus įkeltas, galite stebėti GPS vietos duomenis naudodami nuoseklųjį monitorių.
+1. Įkėlę kodą, GPS vietos duomenis galite stebėti naudodami nuosekliojo prievado monitorių.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Užprogramuokite įrenginį, kad jis galėtų dekoduoti GPS duomenis.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Šį kodą galite rasti [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) aplanke.
+> 💁 Šį kodą rasite [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) aplanke.
 
-😀 Jūsų GPS jutiklio programa su duomenų dekodavimu buvo sėkminga!
+😀 GPS jutiklio programa su duomenų dekodavimu sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

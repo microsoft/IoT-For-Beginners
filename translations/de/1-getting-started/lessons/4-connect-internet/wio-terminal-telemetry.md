@@ -1,50 +1,50 @@
-# Steuern Sie Ihr Nachtlicht über das Internet - Wio Terminal
+# Steuere dein Nachtlicht über das Internet – Wio Terminal
 
-In diesem Teil der Lektion senden Sie Telemetriedaten mit Lichtwerten von Ihrem Wio Terminal an den MQTT-Broker.
+In diesem Teil der Lektion sendest du Telemetriedaten mit Lichtstärken von deinem Wio Terminal an den MQTT-Broker.
 
-## Installieren der JSON Arduino-Bibliotheken
+## Installiere die JSON-Arduino-Bibliotheken
 
 Eine beliebte Methode, Nachrichten über MQTT zu senden, ist die Verwendung von JSON. Es gibt eine Arduino-Bibliothek für JSON, die das Lesen und Schreiben von JSON-Dokumenten erleichtert.
 
 ### Aufgabe
 
-Installieren Sie die Arduino JSON-Bibliothek.
+Installiere die Arduino-JSON-Bibliothek.
 
-1. Öffnen Sie das Nachtlicht-Projekt in VS Code.
+1. Öffne das Nachtlichtprojekt in VS Code.
 
-1. Fügen Sie die folgende Zeile als zusätzliche Zeile zur `lib_deps`-Liste in der Datei `platformio.ini` hinzu:
+1. Füge Folgendes als zusätzliche Zeile zur `lib_deps` Liste in der `platformio.ini` Datei hinzu:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Dies importiert [ArduinoJson](https://arduinojson.org), eine Arduino JSON-Bibliothek.
+    Dies importiert [ArduinoJson](https://arduinojson.org), eine Arduino-Bibliothek für JSON.
 
-## Telemetrie veröffentlichen
+## Telemetriedaten veröffentlichen
 
-Der nächste Schritt besteht darin, ein JSON-Dokument mit Telemetriedaten zu erstellen und es an den MQTT-Broker zu senden.
+Im nächsten Schritt erstellst du ein JSON-Dokument mit Telemetriedaten und sendest es an den MQTT-Broker.
 
-### Aufgabe - Telemetrie veröffentlichen
+### Aufgabe – Telemetriedaten veröffentlichen
 
-Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
+Veröffentliche Telemetriedaten beim MQTT-Broker.
 
-1. Fügen Sie den folgenden Code am Ende der Datei `config.h` hinzu, um den Telemetrie-Themennamen für den MQTT-Broker zu definieren:
+1. Füge den folgenden Code am Ende der `config.h` Datei ein, um den Namen des Telemetrie-Themas für den MQTT-Broker festzulegen:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    Das `CLIENT_TELEMETRY_TOPIC` ist das Thema, auf dem das Gerät die Lichtwerte veröffentlichen wird.
+    Das `CLIENT_TELEMETRY_TOPIC` ist das Thema, an das das Gerät Lichtstärken veröffentlicht.
 
-1. Öffnen Sie die Datei `main.cpp`.
+1. Öffne die `main.cpp` Datei
 
-1. Fügen Sie die folgende `#include`-Direktive am Anfang der Datei hinzu:
+1. Füge die folgende `#include` Direktive am Anfang der Datei hinzu:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Fügen Sie den folgenden Code in die `loop`-Funktion ein, direkt vor dem `delay`:
+1. Füge den folgenden Code in die `loop` Funktion ein, direkt vor dem `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Dieser Code liest den Lichtwert aus und erstellt ein JSON-Dokument mit ArduinoJson, das diesen Wert enthält. Dieses wird dann in einen String serialisiert und vom MQTT-Client im Telemetrie-MQTT-Thema veröffentlicht.
+    Dieser Code liest die Lichtstärke aus und erstellt mit ArduinoJson ein JSON-Dokument, das diesen Wert enthält. Anschließend wird es in eine Zeichenfolge serialisiert und vom MQTT-Client im MQTT-Telemetrie-Thema veröffentlicht.
 
-1. Laden Sie den Code auf Ihr Wio Terminal hoch und verwenden Sie den Serial Monitor, um die Lichtwerte zu sehen, die an den MQTT-Broker gesendet werden.
+1. Lade den Code auf dein Wio Terminal hoch und verwende den seriellen Monitor, um die an den MQTT-Broker gesendeten Lichtstärken anzuzeigen.
 
     ```output
     Connecting to WiFi..
@@ -74,9 +74,13 @@ Veröffentlichen Sie Telemetriedaten auf dem MQTT-Broker.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Diesen Code findest du im [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) Ordner.
 
-😀 Sie haben erfolgreich Telemetriedaten von Ihrem Gerät gesendet.
+😀 Du hast erfolgreich Telemetriedaten von deinem Gerät gesendet.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

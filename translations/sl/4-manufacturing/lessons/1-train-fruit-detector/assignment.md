@@ -1,21 +1,23 @@
-# Usposabljanje vašega klasifikatorja za več vrst sadja in zelenjave
+# Naučite svoj klasifikator za več vrst sadja in zelenjave
 
 ## Navodila
 
-V tej lekciji ste usposobili slikovni klasifikator, da lahko razlikuje med zrelim in nezrelim sadjem, vendar samo za eno vrsto sadja. Klasifikator je mogoče usposobiti za prepoznavanje več vrst sadja, pri čemer je uspešnost odvisna od vrste sadja in razlike med zrelim in nezrelim.
+V tej lekciji ste naučili slikovni klasifikator razlikovati med zrelim in nezrelim sadjem, vendar le pri eni vrsti sadja. Klasifikator lahko naučite prepoznavati več vrst sadja, pri čemer je uspešnost odvisna od vrste sadja in razlike med zrelim in nezrelim.
 
-Na primer, pri sadju, ki spremeni barvo, ko dozori, so slikovni klasifikatorji morda manj učinkoviti kot barvni senzorji, saj običajno delujejo na sivinskih slikah namesto na slikah v polni barvi.
+Pri sadju, ki ob zorenju spremeni barvo, so na primer slikovni klasifikatorji lahko manj učinkoviti kot barvni senzorji, saj običajno obdelujejo slike v sivinskih odtenkih namesto barvnih slik.
 
-Usposobite svoj klasifikator z drugimi vrstami sadja, da vidite, kako dobro deluje, še posebej, ko je sadje videti podobno. Na primer, jabolka in paradižniki.
+Naučite svoj klasifikator z drugimi vrstami sadja in preverite, kako dobro deluje, zlasti kadar so si sadeži podobni. Na primer jabolka in paradižniki.
 
-## Merila ocenjevanja
+## Ocenjevalna lestvica
 
-| Merilo | Odlično | Zadostno | Potrebna izboljšava |
-| ------- | -------- | -------- | ------------------- |
-| Usposabljanje klasifikatorja za več vrst sadja | Uspešno usposobljen klasifikator za več vrst sadja | Uspešno usposobljen klasifikator za eno dodatno vrsto sadja | Ni uspelo usposobiti klasifikatorja za več vrst sadja |
-| Določanje, kako dobro klasifikator deluje | Uspešno podano pravilno mnenje o tem, kako dobro klasifikator deluje z različnimi vrstami sadja | Uspešno opazovanje in podajanje predlogov glede delovanja klasifikatorja | Ni uspelo podati mnenja o tem, kako dobro klasifikator deluje |
+| Merila | Odlično | Zadostno | Potrebno izboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Naučiti klasifikator za več vrst sadja | Klasifikator je bilo mogoče naučiti za več vrst sadja | Klasifikator je bilo mogoče naučiti za še eno vrsto sadja | Klasifikatorja ni bilo mogoče naučiti za več vrst sadja |
+| Ugotoviti, kako dobro deluje klasifikator | Uspelo je pravilno oceniti, kako dobro je klasifikator deloval pri različnih vrstah sadja | Uspelo je opazovati delovanje in podati predloge, kako dobro deluje | Ni bilo mogoče oceniti, kako dobro je deloval klasifikator |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

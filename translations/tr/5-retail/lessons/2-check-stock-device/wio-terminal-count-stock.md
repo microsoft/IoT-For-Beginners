@@ -1,26 +1,26 @@
-# IoT Cihazınızla Stok Sayımı - Wio Terminal
+# IoT cihazınızdan stok sayımı yapın - Wio Terminal
 
-Tahminler ve bunlara ait sınırlayıcı kutuların kombinasyonu, bir görüntüdeki stokları saymak için kullanılabilir.
+Tahminler ve bunların sınırlayıcı kutularının birleşimi, bir görüntüdeki stokları saymak için kullanılabilir.
 
-## Stok Sayımı
+## Stok sayımı
 
-![Her bir kutunun etrafında sınırlayıcı kutular olan 4 domates salçası kutusu](../../../../../translated_images/tr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![Her bir kutunun etrafında sınırlayıcı kutular bulunan 4 kutu domates salçası](../../../../../translated_images/tr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi var. Eğer bu örtüşme çok daha büyük olsaydı, sınırlayıcı kutular aynı nesneyi gösterebilirdi. Nesneleri doğru bir şekilde saymak için, önemli ölçüde örtüşen kutuları görmezden gelmeniz gerekir.
+Yukarıdaki görüntüde sınırlayıcı kutular bir miktar çakışıyor. Bu çakışma çok daha büyük olsaydı, sınırlayıcı kutular aynı nesneyi gösteriyor olabilirdi. Nesneleri doğru saymak için belirgin ölçüde çakışan kutuları yok saymanız gerekir.
 
-### Görev - Örtüşmeyi göz ardı ederek stok sayımı
+### Görev - çakışmaları yok sayarak stok sayma
 
-1. `stock-counter` projenizi henüz açmadıysanız açın.
+1. Açın `stock-counter` projesini, zaten açık değilse.
 
-1. `processPredictions` fonksiyonunun üstüne aşağıdaki kodu ekleyin:
+1. Şunun üstüne `processPredictions` işlevinin, aşağıdaki kodu ekleyin:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Bu, sınırlayıcı kutuların aynı nesne olarak kabul edilmeden önce izin verilen örtüşme yüzdesini tanımlar. 0.20, %20'lik bir örtüşmeyi ifade eder.
+    Bu, sınırlayıcı kutuların aynı nesne olarak kabul edilmeden önce izin verilen çakışma yüzdesini tanımlar. 0.20, %20 çakışmayı tanımlar.
 
-1. Bunun altına ve `processPredictions` fonksiyonunun üstüne, iki dikdörtgen arasındaki örtüşmeyi hesaplamak için aşağıdaki kodu ekleyin:
+1. Bunun altına ve şunun `processPredictions` işlevinin üstüne, iki dikdörtgen arasındaki çakışmayı hesaplamak için aşağıdaki kodu ekleyin:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     }
     ```
 
-    Bu kod, görüntüdeki noktaları saklamak için bir `Point` yapısı ve bir dikdörtgeni sol üst ve sağ alt koordinatlarla tanımlamak için bir `Rect` yapısı tanımlar. Daha sonra, bir dikdörtgenin alanını sol üst ve sağ alt koordinatlarından hesaplayan bir `area` fonksiyonu tanımlar.
+    Bu kod bir `Point` görüntüdeki noktaları depolayan struct ve bir `Rect` sol üst ve sağ alt koordinatları kullanarak bir dikdörtgen tanımlayan struct tanımlar. Ardından bir `area` işlevi tanımlar; bu işlev, sol üst ve sağ alt koordinatlarından bir dikdörtgenin alanını hesaplar.
 
-    Ardından, iki dikdörtgenin örtüşen alanını hesaplayan bir `overlappingArea` fonksiyonu tanımlar. Eğer örtüşme yoksa, 0 döner.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. `overlappingArea` fonksiyonunun altına, bir sınırlayıcı kutuyu `Rect`e dönüştürmek için bir fonksiyon tanımlayın:
+1. Şu `overlappingArea` işlevinin altına, sınırlayıcı kutuyu bir ...'a dönüştürecek bir işlev bildirin: `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     }
     ```
 
-    Bu, nesne algılayıcıdan bir tahmin alır, sınırlayıcı kutuyu çıkarır ve sınırlayıcı kutudaki değerleri kullanarak bir dikdörtgen tanımlar. Sağ taraf, sol taraf artı genişlikten hesaplanır. Alt taraf ise üst taraf artı yükseklikten hesaplanır.
+    Bu, nesne algılayıcıdan bir tahmin alır, sınırlayıcı kutuyu çıkarır ve bir dikdörtgen tanımlamak için sınırlayıcı kutudaki değerleri kullanır. Sağ taraf, sol tarafa genişlik eklenerek hesaplanır. Alt taraf ise üst tarafa yükseklik eklenerek hesaplanır.
 
-1. Tahminlerin birbirleriyle karşılaştırılması gerekir ve eğer iki tahmin, eşik değerinden daha fazla örtüşüyorsa, bunlardan biri silinmelidir. Örtüşme eşiği bir yüzdedir, bu yüzden en küçük sınırlayıcı kutunun boyutuyla çarpılması gerekir. Böylece örtüşmenin, sınırlayıcı kutunun belirli bir yüzdesini aşıp aşmadığı kontrol edilir, tüm görüntünün yüzdesini değil. `processPredictions` fonksiyonunun içeriğini silerek başlayın.
+1. Tahminlerin birbirleriyle karşılaştırılması gerekir ve iki tahminin çakışması eşik değerini aşarsa bunlardan biri silinmelidir. Çakışma eşiği bir yüzde olduğundan, çakışmanın görüntünün tamamının verilen yüzdesini değil, en küçük sınırlayıcı kutunun verilen yüzdesini aştığını kontrol etmek için eşik değeri en küçük sınırlayıcı kutunun boyutuyla çarpılmalıdır. Önce `processPredictions` işlevinin içeriğini silin.
 
-1. Boş `processPredictions` fonksiyonuna aşağıdakileri ekleyin:
+1. Boş `processPredictions` işlevine aşağıdakileri ekleyin:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     }
     ```
 
-    Bu kod, örtüşmeyen tahminleri saklamak için bir vektör tanımlar. Daha sonra tüm tahminler arasında döngü yapar ve sınırlayıcı kutudan bir `Rect` oluşturur.
+    Bu kod, çakışmayan tahminleri depolamak için bir vektör tanımlar. Ardından tüm tahminler üzerinde döngü kurarak, sınırlayıcı kutudan bir `Rect` oluşturur.
 
-    Ardından, kalan tahminler arasında döngü yapar ve mevcut tahminden sonrakilerle başlar. Bu, tahminlerin birden fazla kez karşılaştırılmasını önler - bir kez 1 ve 2 karşılaştırıldıktan sonra, 2'nin 1 ile tekrar karşılaştırılmasına gerek yoktur, yalnızca 3, 4, vb. ile karşılaştırılır.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Her tahmin çifti için örtüşen alan hesaplanır. Bu, en küçük sınırlayıcı kutunun alanıyla karşılaştırılır - eğer örtüşme, en küçük sınırlayıcı kutunun eşik yüzdesini aşarsa, tahmin geçerli olarak işaretlenmez. Tüm örtüşmeler karşılaştırıldıktan sonra, tahmin kontrolleri geçerse `passed_predictions` koleksiyonuna eklenir.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Bu, örtüşmeleri kaldırmanın oldukça basit bir yoludur, sadece örtüşen çiftteki ilkini kaldırır. Üretim kodu için, birden fazla nesne arasındaki örtüşmeleri dikkate almak veya bir sınırlayıcı kutunun başka bir kutunun içinde olup olmadığını kontrol etmek gibi daha fazla mantık eklemek isteyebilirsiniz.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Bundan sonra, geçen tahminlerin detaylarını seri monitöre göndermek için aşağıdaki kodu ekleyin:
+1. Bunun ardından, geçen tahminlerin ayrıntılarını seri monitöre göndermek için aşağıdaki kodu ekleyin:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     }
     ```
 
-    Bu kod, geçen tahminler arasında döngü yapar ve detaylarını seri monitöre yazdırır.
+    Bu kod, geçen tahminler üzerinde döngü kurar ve ayrıntılarını seri monitöre yazdırır.
 
-1. Bunun altına, sayılan öğelerin sayısını seri monitöre yazdırmak için kod ekleyin:
+1. Bunun altına, sayılan öğelerin sayısını seri monitöre yazdıracak kodu ekleyin:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     Serial.println(" stock items.");
     ```
 
-    Bu, stok seviyelerinin düşük olduğunu bildirmek için bir IoT hizmetine gönderilebilir.
+    Bu daha sonra, stok düzeyleri düşükse uyarı vermek üzere bir IoT hizmetine gönderilebilir.
 
-1. Kodunuzu yükleyin ve çalıştırın. Kamerayı bir raftaki nesnelere doğrultun ve C düğmesine basın. Tahminlerin göz ardı edildiğini görmek için `overlap_threshold` değerini ayarlamayı deneyin.
+1. Kodunuzu yükleyip çalıştırın. Kamerayı raftaki nesnelere doğrultun ve C düğmesine basın. Tahminlerin yok sayıldığını görmek için `overlap_threshold` değerini değiştirmeyi deneyin.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Yukarıdaki görüntüde, sınırlayıcı kutuların küçük bir örtüşmesi v
     Counted 4 stock items.
     ```
 
-> 💁 Bu kodu [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) klasöründe bulabilirsiniz.
+> Bu kodu [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) klasöründe bulabilirsiniz.
 
-😀 Stok sayacı programınız başarılı oldu!
+😀 Stok sayacı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

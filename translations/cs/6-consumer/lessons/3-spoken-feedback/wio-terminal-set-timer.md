@@ -1,28 +1,28 @@
-# Nastavení časovače - Wio Terminal
+# Nastavení časovače – Wio Terminal
 
-V této části lekce zavoláte svůj serverless kód, abyste porozuměli řeči, a na základě výsledků nastavíte časovač na svém Wio Terminalu.
+V této části lekce zavoláte svůj serverless kód, aby rozpoznal řeč, a podle výsledků nastavíte časovač na zařízení Wio Terminal.
 
 ## Nastavení časovače
 
-Text, který se vrátí z volání převodu řeči na text, je třeba odeslat do vašeho serverless kódu, aby jej zpracoval LUIS a vrátil počet sekund pro časovač. Tento počet sekund lze použít k nastavení časovače.
+Text získaný voláním převodu řeči na text je třeba odeslat do serverless kódu, kde ho zpracuje LUIS a vrátí počet sekund pro časovač. Tento počet sekund lze použít k nastavení časovače.
 
-Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zde nejsou standardní třídy časovačů, jaké byste mohli najít při programování v Pythonu nebo jiných vyšších programovacích jazycích. Místo toho můžete použít knihovny časovačů, které fungují měřením uplynulého času ve funkci `loop` a voláním funkcí, když čas vyprší.
+Mikrokontroléry v Arduinu nativně nepodporují více vláken, takže neexistují standardní třídy časovačů, jaké můžete znát z programování v Pythonu nebo jiných vysokoúrovňových jazycích. Místo toho můžete použít knihovny časovače, které měří uplynulý čas ve funkci `loop` a po vypršení času volají funkce.
 
-### Úkol - odeslání textu do serverless funkce
+### Úloha – odeslání textu do serverless funkce
 
-1. Otevřete projekt `smart-timer` ve VS Code, pokud již není otevřený.
+1. Otevřete `smart-timer` projekt ve VS Code, pokud ještě není otevřený.
 
-1. Otevřete hlavičkový soubor `config.h` a přidejte URL pro vaši funkci:
+1. Otevřete `config.h` soubor hlavičky a přidejte adresu URL své aplikace Function:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Nahraďte `<URL>` URL adresou vaší funkce, kterou jste získali v posledním kroku předchozí lekce, a která ukazuje na IP adresu vašeho lokálního počítače, kde běží funkce.
+    Nahraďte `<URL>` adresou URL aplikace Function, kterou jste získali v posledním kroku předchozí lekce. Měla by odkazovat na IP adresu místního počítače, na kterém aplikace Function běží.
 
-1. Vytvořte nový soubor ve složce `src` s názvem `language_understanding.h`. Tento soubor bude použit k definování třídy, která odešle rozpoznanou řeč do vaší funkce a převede ji na sekundy pomocí LUIS.
+1. Vytvořte nový soubor ve složce `src` s názvem `language_understanding.h`. Tento soubor bude sloužit k definování třídy, která odešle rozpoznanou řeč do vaší aplikace Function, kde se pomocí LUIS převede na počet sekund.
 
-1. Přidejte následující na začátek tohoto souboru:
+1. Na začátek tohoto souboru přidejte následující:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     #include "config.h"
     ```
 
-    To zahrnuje potřebné hlavičkové soubory.
+    Tím se zahrne několik potřebných souborů hlaviček.
 
-1. Definujte třídu s názvem `LanguageUnderstanding` a deklarujte instanci této třídy:
+1. Definujte třídu s názvem `LanguageUnderstanding`a deklarujte instanci této třídy:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Pro volání vaší funkce je třeba deklarovat WiFi klienta. Přidejte následující do sekce `private` třídy:
+1. Abyste mohli volat aplikaci Functions, musíte deklarovat klienta Wi-Fi. Do `private` části třídy přidejte následující:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. V sekci `public` deklarujte metodu s názvem `GetTimerDuration` pro volání funkce:
+1. V `public` části deklarujte metodu s názvem `GetTimerDuration` která bude volat aplikaci Functions:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     }
     ```
 
-1. V metodě `GetTimerDuration` přidejte následující kód pro sestavení JSON, který bude odeslán do funkce:
+1. Do metody `GetTimerDuration` přidejte následující kód, který vytvoří JSON k odeslání do aplikace Functions:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     serializeJson(doc, body);
     ```
 
-    Tento kód převede text předaný metodě `GetTimerDuration` na následující JSON:
+    Tím se text předaný metodě `GetTimerDuration` převede na následující JSON:
 
     ```json
     {
@@ -83,7 +83,7 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
 
     kde `<text>` je text předaný funkci.
 
-1. Pod tímto kódem přidejte následující kód pro volání funkce:
+1. Níže přidejte následující kód, který zavolá aplikaci Functions:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tento kód provede POST požadavek na funkci, předá JSON tělo a získá kód odpovědi.
+    Tím se do aplikace Functions odešle požadavek POST s tělem JSON a získá se kód odpovědi.
 
-1. Přidejte následující kód pod tento blok:
+1. Níže přidejte následující kód:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     }
     ```
 
-    Tento kód zkontroluje kód odpovědi. Pokud je 200 (úspěch), pak se počet sekund pro časovač získá z těla odpovědi. Jinak se do sériového monitoru odešle chyba a počet sekund se nastaví na 0.
+    Tento kód kontroluje kód odpovědi. Pokud je 200 (úspěch), načte se z těla odpovědi počet sekund pro časovač. V opačném případě se na sériový monitor vypíše chyba a počet sekund se nastaví na 0.
 
-1. Přidejte následující kód na konec této metody pro uzavření HTTP připojení a vrácení počtu sekund:
+1. Na konec této metody přidejte následující kód, který ukončí připojení HTTP a vrátí počet sekund:
 
     ```cpp
     httpClient.end();
@@ -126,37 +126,37 @@ Mikrokontroléry nemají nativní podporu pro více vláken v Arduino, takže zd
     return seconds;
     ```
 
-1. V souboru `main.cpp` zahrňte tento nový hlavičkový soubor:
+1. Do souboru `main.cpp` přidejte tento nový soubor hlavičky:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Na konci funkce `processAudio` zavolejte metodu `GetTimerDuration`, abyste získali dobu trvání časovače:
+1. Na konec funkce `processAudio` zavolejte metodu `GetTimerDuration` pro získání délky časovače:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Tento kód převede text z volání třídy `SpeechToText` na počet sekund pro časovač.
+    Tím se text z volání třídy `SpeechToText` převede na počet sekund časovače.
 
-### Úkol - nastavení časovače
+### Úloha – nastavení časovače
 
 Počet sekund lze použít k nastavení časovače.
 
-1. Přidejte následující závislost knihovny do souboru `platformio.ini`, abyste přidali knihovnu pro nastavení časovače:
+1. Do souboru `platformio.ini` přidejte následující závislost na knihovně, která umožňuje nastavit časovač:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Přidejte direktivu pro zahrnutí této knihovny do souboru `main.cpp`:
+1. Do souboru `main.cpp` přidejte direktivu include pro tuto knihovnu:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. Nad funkcí `processAudio` přidejte následující kód:
+1. Nad funkci `processAudio` přidejte následující kód:
 
     ```cpp
     auto timer = timer_create_default();
@@ -164,7 +164,7 @@ Počet sekund lze použít k nastavení časovače.
 
     Tento kód deklaruje časovač s názvem `timer`.
 
-1. Pod tímto kódem přidejte následující:
+1. Níže přidejte následující kód:
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Počet sekund lze použít k nastavení časovače.
     }
     ```
 
-    Tato funkce `say` nakonec převede text na řeč, ale prozatím pouze zapíše předaný text do sériového monitoru.
+    Tato `say` funkce nakonec převede text na řeč, ale zatím pouze vypíše předaný text na sériový monitor.
 
-1. Pod funkcí `say` přidejte následující kód:
+1. Pod funkci `say` přidejte následující kód:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Počet sekund lze použít k nastavení časovače.
     }
     ```
 
-    Toto je zpětně volaná funkce, která bude volána, když časovač vyprší. Je jí předána zpráva, která se má říct, když časovač vyprší. Časovače se mohou opakovat, a to lze ovládat návratovou hodnotou této funkce - zde vrací `false`, aby časovač neběžel znovu.
+    Jedná se o funkci zpětného volání, která se zavolá po vypršení časovače. Předá se jí zpráva, která se má při vypršení časovače vyslovit. Časovače se mohou opakovat a lze to řídit návratovou hodnotou této funkce zpětného volání – ta vrací `false`, čímž časovači sdělí, aby se znovu nespouštěl.
 
-1. Přidejte následující kód na konec funkce `processAudio`:
+1. Na konec funkce `processAudio` přidejte následující kód:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Počet sekund lze použít k nastavení časovače.
     int seconds = total_seconds % 60;
     ```
 
-    Tento kód zkontroluje celkový počet sekund, a pokud je 0, vrátí se z funkce, aby se žádné časovače nenastavily. Poté převede celkový počet sekund na minuty a sekundy.
+    Tento kód kontroluje celkový počet sekund a pokud je 0, ukončí volání funkce, takže se nenastaví žádné časovače. Poté převede celkový počet sekund na minuty a sekundy.
 
-1. Pod tento kód přidejte následující pro vytvoření zprávy, která se má říct při spuštění časovače:
+1. Pod tento kód přidejte následující část, která vytvoří zprávu oznamující spuštění časovače:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Počet sekund lze použít k nastavení časovače.
     begin_message += "timer started.";
     ```
 
-1. Pod tento kód přidejte podobný kód pro vytvoření zprávy, která se má říct, když časovač vyprší:
+1. Pod ni přidejte podobný kód, který vytvoří zprávu oznamující vypršení časovače:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Počet sekund lze použít k nastavení časovače.
     end_message += "timer.";
     ```
 
-1. Poté řekněte zprávu o spuštění časovače:
+1. Poté nechte zaznít zprávu o spuštění časovače:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Počet sekund lze použít k nastavení časovače.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Tento kód spustí časovač. Časovač je nastaven pomocí milisekund, takže celkový počet sekund je vynásoben 1 000 pro převod na milisekundy. Funkce `timerExpired` je předána jako zpětně volaná funkce a `end_message` je předána jako argument pro zpětné volání. Toto zpětné volání přijímá pouze argumenty typu `void *`, takže řetězec je odpovídajícím způsobem převeden.
+    Tím se spustí časovač. Časovač se nastavuje v milisekundách, takže se celkový počet sekund vynásobí číslem 1 000, aby se převedl na milisekundy. Funkce `timerExpired` se předává jako funkce zpětného volání a `end_message` se předává jako argument, který se této funkci zpětného volání předá. Tato funkce zpětného volání přijímá pouze `void *` argumenty, takže se řetězec odpovídajícím způsobem převede.
 
-1. Nakonec je třeba, aby časovač "tiknul", což se provádí ve funkci `loop`. Přidejte následující kód na konec funkce `loop`:
+1. Nakonec je třeba, aby časovač *odtikával*, a to se provádí ve funkci `loop` funkce. Na konec funkce `loop` přidejte následující kód:
 
     ```cpp
     timer.tick();
     ```
 
-1. Sestavte tento kód, nahrajte jej do svého Wio Terminalu a otestujte jej prostřednictvím sériového monitoru. Jakmile uvidíte `Ready` v sériovém monitoru, stiskněte tlačítko C (to vlevo, nejblíže k vypínači) a mluvte. 4 sekundy zvuku budou zachyceny, převedeny na text, poté odeslány do vaší funkce a časovač bude nastaven. Ujistěte se, že vaše funkce běží lokálně.
+1. Sestavte tento kód, nahrajte ho do zařízení Wio Terminal a vyzkoušejte ho prostřednictvím sériového monitoru. Jakmile na sériovém monitoru uvidíte `Ready` , stiskněte tlačítko C (to vlevo, nejblíže vypínači)a promluvte. Zachytí se 4 sekundy zvuku, převedou se na text a odešlou do aplikace Function, kde se nastaví časovač. Ujistěte se, že aplikace Functions běží místně.
 
-    Uvidíte, kdy časovač začne a kdy skončí.
+    Uvidíte, kdy se časovač spustí a kdy skončí.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Počet sekund lze použít k nastavení časovače.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Tento kód najdete ve složce [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Tento kód najdete ve složce [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) .
 
-😀 Váš program časovače byl úspěšný!
+😀 Program s časovačem funguje správně!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

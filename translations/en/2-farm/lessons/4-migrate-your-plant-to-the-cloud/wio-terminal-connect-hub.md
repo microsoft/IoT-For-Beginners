@@ -1,16 +1,16 @@
 # Connect your IoT device to the cloud - Wio Terminal
 
-In this part of the lesson, you will connect your Wio Terminal to your IoT Hub to send telemetry data and receive commands.
+In this part of the lesson, you will connect your Wio Terminal to your IoT Hub, to send telemetry and receive commands.
 
 ## Connect your device to IoT Hub
 
 The next step is to connect your device to IoT Hub.
 
-### Task - Connect to IoT Hub
+### Task - connect to IoT Hub
 
-1. Open the `soil-moisture-sensor` project in VS Code.
+1. Open the `soil-moisture-sensor` project in VS Code
 
-1. Open the `platformio.ini` file. Remove the `knolleary/PubSubClient` library dependency. This library was used to connect to the public MQTT broker, but it is not required for connecting to IoT Hub.
+1. Open the `platformio.ini` file. Remove the `knolleary/PubSubClient` library dependency. This was used to connect to the public MQTT broker, and is not needed to connect to IoT Hub.
 
 1. Add the following library dependencies:
 
@@ -23,16 +23,16 @@ The next step is to connect your device to IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    The `Seeed Arduino RTC` library provides functionality to interact with the real-time clock in the Wio Terminal, which is used to keep track of time. The other libraries enable your IoT device to connect to IoT Hub.
+    The `Seeed Arduino RTC` library provides code to interact with a real-time clock in the Wio Terminal, used to track the time. The remaining libraries allow your IoT device to connect to IoT Hub.
 
-1. Add the following line to the bottom of the `platformio.ini` file:
+1. Add the following to the bottom of the `platformio.ini` file:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    This sets a compiler flag required for compiling the Arduino IoT Hub code.
+    This sets a compiler flag that is needed when compiling the Arduino IoT Hub code.
 
 1. Open the `config.h` header file. Remove all the MQTT settings and add the following constant for the device connection string:
 
@@ -41,9 +41,9 @@ The next step is to connect your device to IoT Hub.
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Replace `<connection string>` with the connection string for your device that you copied earlier.
+    Replace `<connection string>` with the connection string for your device you copied earlier.
 
-1. The connection to IoT Hub uses a time-based token, which means the IoT device needs to know the current time. Unlike operating systems such as Windows, macOS, or Linux, microcontrollers don't automatically synchronize the current time over the Internet. Therefore, you need to add code to retrieve the current time from an [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Once the time is retrieved, it can be stored in the Wio Terminal's real-time clock, allowing the device to request the correct time later, as long as it doesn't lose power. Add a new file called `ntp.h` with the following code:
+1. The connection to IoT Hub uses a time-based token. This means the IoT device needs to know the current time. Unlike operating systems like Windows, macOS or Linux, microcontrollers don't automatically synchronize the current time over the Internet. This means you will need to add code to get the current time from an [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Once the time has been retrieved, it can be stored in a real-time clock in the Wio Terminal, allowing the correct time to be requested at a later date, assuming the device doesn't lose power. Add a new file called `ntp.h` with the following code:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ The next step is to connect your device to IoT Hub.
     }
     ```
 
-    The details of this code are beyond the scope of this lesson. It defines a function called `initTime` that retrieves the current time from an NTP server and sets the clock on the Wio Terminal.
+    The details of this code are outside the scope of this lesson. It defines a function called `initTime` that gets the current time from an NTP server and uses it to set the clock on the Wio Terminal.
 
-1. Open the `main.cpp` file and remove all the MQTT-related code, including the `PubSubClient.h` header file, the declaration of the `PubSubClient` variable, the `reconnectMQTTClient` and `createMQTTClient` methods, and any calls to these variables and methods. This file should only contain code for connecting to WiFi, retrieving soil moisture data, and creating a JSON document with the data.
+1. Open the `main.cpp` file and remove all the MQTT code, including the `PubSubClient.h` header file, the declaration of the `PubSubClient` variable, the `reconnectMQTTClient` and `createMQTTClient` methods, and any calls to these variables and methods. This file should only contain code to connect to WiFi, get the soil moisture and create a JSON document with it in.
 
-1. Add the following `#include` directives to the top of the `main.cpp` file to include header files for the IoT Hub libraries and for setting the time:
+1. Add the following `#include` directives to the top of the `main.cpp` file to include header files for the IoT Hub libraries, and for setting the time:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -116,7 +116,7 @@ The next step is to connect your device to IoT Hub.
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    This declares an `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, which is a handle for the connection to IoT Hub.
+    This declares an `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, a handle to a connection to the IoT Hub.
 
 1. Below this, add the following code:
 
@@ -134,7 +134,7 @@ The next step is to connect your device to IoT Hub.
     }
     ```
 
-    This declares a callback function that will be triggered when the connection to IoT Hub changes status, such as connecting or disconnecting. The status will be printed to the serial port.
+    This declares a callback function that will be called when the connection to the IoT Hub changes status, such as connecting or disconnecting. The status is sent to the serial port.
 
 1. Below this, add a function to connect to IoT Hub:
 
@@ -155,21 +155,21 @@ The next step is to connect your device to IoT Hub.
     }
     ```
 
-    This code initializes the IoT Hub library, then creates a connection using the connection string from the `config.h` header file. The connection is based on MQTT. If the connection fails, the error will be printed to the serial port—check the connection string if you see this in the output. Finally, the connection status callback is set up.
+    This code initializes the IoT Hub library code, then creates a connection using the connection string in the `config.h` header file. This connection is based on MQTT. If the connection fails, this is sent to the serial port - if you see this in the output, check the connection string. Finally the connection status callback is set up.
 
-1. Call this function in the `setup` function, below the call to `initTime`:
+1. Call this function in the `setup` function below the call to `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Similar to the MQTT client, this code runs on a single thread and requires time to process messages sent by and to the hub. Add the following to the top of the `loop` function to handle this:
+1. Just like with the MQTT client, this code runs on a single thread so needs time to process messages being sent by the hub, and sent to the hub. Add the following to the top of the `loop` function to do this:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Build and upload the code. You will see the connection status in the serial monitor:
+1. Build and upload this code. You will see the connection in the serial monitor:
 
     ```output
     Connecting to WiFi..
@@ -179,15 +179,15 @@ The next step is to connect your device to IoT Hub.
     The device client is connected to iothub
     ```
 
-    In the output, you will see the NTP time being fetched, followed by the device client connecting. It may take a few seconds to connect, so you might see soil moisture data in the output while the device is still connecting.
+    In the output you can see the NTP time being fetched, followed by the device client connecting. It can take a few seconds to connect, so you may see the soil moisture in the output whilst the device is connecting.
 
-    > 💁 You can convert the UNIX time from the NTP server into a more readable format using a website like [unixtimestamp.com](https://www.unixtimestamp.com).
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Send telemetry
 
-Now that your device is connected, you can send telemetry data to IoT Hub instead of the MQTT broker.
+Now that your device is connected, you can send telemetry to the IoT Hub instead of the MQTT broker.
 
-### Task - Send telemetry
+### Task - send telemetry
 
 1. Add the following function above the `setup` function:
 
@@ -200,9 +200,9 @@ Now that your device is connected, you can send telemetry data to IoT Hub instea
     }
     ```
 
-    This code creates an IoT Hub message from a string passed as a parameter, sends it to the hub, and then cleans up the message object.
+    This code creates an IoT Hub message from a string passed as a parameter, sends it to the hub, then cleans up the message object.
 
-1. Call this function in the `loop` function, just after the line where telemetry data is sent to the serial port:
+1. Call this code in the `loop` function, just after the line where the telemetry is sent to the serial port:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,9 +210,9 @@ Now that your device is connected, you can send telemetry data to IoT Hub instea
 
 ## Handle commands
 
-Your device needs to handle commands from the server code to control the relay. These commands are sent as direct method requests.
+Your device needs to handle a command from the server code to control the relay. This is sent as a direct method request.
 
-### Task - Handle a direct method request
+## Task - handle a direct method request
 
 1. Add the following code before the `connectIoTHub` function:
 
@@ -232,9 +232,9 @@ Your device needs to handle commands from the server code to control the relay. 
     }
     ```
 
-    This code defines a callback function that the IoT Hub library can call when it receives a direct method request. The requested method is passed in the `method_name` parameter. This function prints the method name to the serial port and turns the relay on or off based on the method name.
+    This code defines a callback method that the IoT Hub library can call when it receives a direct method request. The method that is requested is sent in the `method_name` parameter. This function prints the method called to the serial port, then turns the relay on or off depending on the method name.
 
-    > 💁 This could also be implemented using a single direct method request, where the desired relay state is passed in a payload available from the `payload` parameter.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
 1. Add the following code to the end of the `directMethodCallback` function:
 
@@ -248,7 +248,7 @@ Your device needs to handle commands from the server code to control the relay. 
     return IOTHUB_CLIENT_OK;
     ```
 
-    Direct method requests require a response, which consists of two parts: a response message and a return code. This code creates a result in the form of the following JSON document:
+    Direct method requests need a response, and the response is in two parts - a response as text, and a return code. This code will create a result as the following JSON document:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Your device needs to handle commands from the server code to control the relay. 
     }
     ```
 
-    The result is copied into the `response` parameter, and the size of the response is set in the `response_size` parameter. The function then returns `IOTHUB_CLIENT_OK` to indicate that the method was handled successfully.
+    This is then copied into the `response` parameter, and the size of this response is set in the `response_size` parameter. This code then returns `IOTHUB_CLIENT_OK` to show the method was handled correctly.
 
-1. Wire up the callback by adding the following line to the end of the `connectIoTHub` function:
+1. Wire up the callback by adding the following to the end of the `connectIoTHub` function:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. The `loop` function calls the `IoTHubDeviceClient_LL_DoWork` function to process events sent by IoT Hub. Currently, this is only called every 10 seconds due to the `delay`, meaning direct methods are processed only every 10 seconds. To make this more efficient, the 10-second delay can be implemented as multiple shorter delays, calling `IoTHubDeviceClient_LL_DoWork` each time. Add the following code above the `loop` function:
+1. The `loop` function will call the `IoTHubDeviceClient_LL_DoWork` function to process events send by IoT Hub. This is only called every 10 seconds due to the `delay`, meaning direct methods are only processed every 10 seconds. To make this more efficient, the 10 second delay can be implemented as many shorter delays, calling `IoTHubDeviceClient_LL_DoWork` each time. To do this, add the following code above the `loop` function:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,9 +279,9 @@ Your device needs to handle commands from the server code to control the relay. 
     }
     ```
 
-    This code loops repeatedly, calling `IoTHubDeviceClient_LL_DoWork` and delaying for 100ms each time. It repeats this process as many times as needed to achieve the delay specified in the `delay_time` parameter. This ensures the device waits no longer than 100ms to process direct method requests.
+    This code will loop repeatedly, calling `IoTHubDeviceClient_LL_DoWork` and delaying for 100ms each time. It will do this as many times as needed to delay for the amount of time given in the  `delay_time` parameter. This means the device is waiting at most 100ms to process direct method requests.
 
-1. In the `loop` function, remove the call to `IoTHubDeviceClient_LL_DoWork` and replace the `delay(10000)` call with the following line to use the new function:
+1. In the `loop` function, remove the call to `IoTHubDeviceClient_LL_DoWork`, and replace the `delay(10000)` call with the following to call this new function:
 
     ```cpp
     work_delay(10000);
@@ -289,9 +289,4 @@ Your device needs to handle commands from the server code to control the relay. 
 
 > 💁 You can find this code in the [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) folder.
 
-😀 Your soil moisture sensor program is now connected to your IoT Hub!
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 Your soil moisture sensor program is connected to your IoT Hub!

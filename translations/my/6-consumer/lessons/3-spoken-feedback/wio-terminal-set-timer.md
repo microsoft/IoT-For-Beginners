@@ -1,28 +1,28 @@
-# Wio Terminal - Timer သတ်မှတ်ခြင်း
+# အချိန်တိုင်းကိရိယာတစ်ခု သတ်မှတ်ခြင်း - Wio Terminal
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင့် serverless code ကိုခေါ်ပြီး စကားလုံးများကိုနားလည်စေကာ ရလဒ်အပေါ်မူတည်ပြီး Wio Terminal မှာ timer တစ်ခုကို သတ်မှတ်ပါမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် စကားသံကို နားလည်ရန် သင်၏ serverless ကုဒ်ကို ခေါ်ဆိုပြီး၊ ရလဒ်များအပေါ်မူတည်၍ သင်၏ Wio Terminal တွင် အချိန်တိုင်းကိရိယာတစ်ခု သတ်မှတ်မည်ဖြစ်သည်။
 
-## Timer သတ်မှတ်ခြင်း
+## အချိန်တိုင်းကိရိယာတစ်ခု သတ်မှတ်ခြင်း
 
-Speech-to-text call မှ ပြန်လာသော စာသားကို serverless code သို့ ပို့ရန်လိုအပ်ပြီး LUIS မှ အချိန်(seconds) ကို ပြန်ပေးပါမည်။ ဒီ seconds ကို အသုံးပြု၍ timer တစ်ခုကို သတ်မှတ်နိုင်ပါသည်။
+speech to text ခေါ်ဆိုမှုမှ ပြန်လာသောစာသားကို LUIS ဖြင့် လုပ်ဆောင်ကာ အချိန်တိုင်းကိရိယာအတွက် စက္ကန့်အရေအတွက်ကို ရယူရန် သင်၏ serverless ကုဒ်ထံ ပေးပို့ရမည်။ ဤစက္ကန့်အရေအတွက်ကို အချိန်တိုင်းကိရိယာ သတ်မှတ်ရန် အသုံးပြုနိုင်သည်။
 
-Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို native support မရှိပါသဖြင့် Python သို့မဟုတ် အခြား high-level programming languages တွေမှာတွေ့ရတဲ့ standard timer classes မရှိပါ။ အစား timer libraries တွေကို loop function မှာ အချိန်ကျော်လွန်မှုကိုတိုင်းတာပြီး အချိန်ကုန်သွားသောအခါ function တွေကို ခေါ်ရန် အသုံးပြုနိုင်ပါသည်။
+Arduino တွင် microcontroller များ၌ thread အများအပြားအတွက် မူလထောက်ပံ့မှုမရှိသောကြောင့် Python သို့မဟုတ် အဆင့်မြင့်ဘာသာစကားများဖြင့် ကုဒ်ရေးရာတွင် တွေ့ရသည့် ပုံမှန် timer class များ မရှိပါ။ ၎င်းအစား ကြာသွားသောအချိန်ကို တိုင်းတာသည့် `loop` function ကို အသုံးပြုပြီး အချိန်ပြည့်သည့်အခါ function များကို ခေါ်ဆိုနိုင်သော timer library များကို အသုံးပြုနိုင်သည်။
 
-### Task - စာသားကို serverless function သို့ ပို့ပါ
+### လုပ်ငန်း - စာသားကို serverless function သို့ ပေးပို့ခြင်း
 
-1. `smart-timer` project ကို VS Code မှာ ဖွင့်ပါ (ဖွင့်ထားမရှိသေးပါက)။
+1. မဖွင့်ရသေးပါက `smart-timer` project ကို VS Code တွင် ဖွင့်ပါ။
 
-1. `config.h` header ဖိုင်ကို ဖွင့်ပြီး function app အတွက် URL ကို ထည့်ပါ။
+1. ဖွင့်ပြီး `config.h` header file တွင် သင်၏ function app အတွက် URL ကို ထည့်ပါ။
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` ကို function app အတွက် URL ဖြင့် အစားထိုးပါ။ ဒီ URL ကို နောက်ဆုံးသင်ခန်းစာမှာ local machine ရဲ့ IP address ကို ရယူထားပြီး function app ကို run လုပ်ထားသောနေရာကို ရည်ညွှန်းပါ။
+    အစားထိုးပါ `<URL>` ပြီးခဲ့သည့် သင်ခန်းစာ၏ နောက်ဆုံးအဆင့်တွင် ရရှိခဲ့သော သင်၏ function app URL ဖြင့် အစားထိုးပါ။ ၎င်းသည် function app ကို လုပ်ဆောင်နေသော သင့်စက်၏ IP လိပ်စာကို ညွှန်ပြရမည်။
 
-1. `src` folder မှာ `language_understanding.h` ဆိုတဲ့ ဖိုင်အသစ်တစ်ခု ဖန်တီးပါ။ ဒီဖိုင်ကို အသုံးပြု၍ recognized speech ကို function app သို့ ပို့ပြီး LUIS ကို အသုံးပြုကာ seconds အဖြစ် ပြောင်းရန် class ကို သတ်မှတ်ပါမည်။
+1. ဖိုင်အသစ်တစ်ခုကို `src` ဖိုဒါတွင် ဖန်တီးပြီး ၎င်းကို `language_understanding.h`ဟု အမည်ပေးပါ။ ၎င်းကို LUIS ကို အသုံးပြု၍ အသိအမှတ်ပြုထားသော စကားသံကို စက္ကန့်အရေအတွက်အဖြစ် ပြောင်းလဲရန် function app သို့ ပေးပို့မည့် class ကို သတ်မှတ်ရာတွင် အသုံးပြုမည်။
 
-1. ဒီဖိုင်ရဲ့ အပေါ်ပိုင်းမှာ အောက်ပါ code ကို ထည့်ပါ။
+1. ဤဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါတို့ကို ထည့်ပါ။
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     #include "config.h"
     ```
 
-    ဒီမှာလိုအပ်သော header files တွေကို ထည့်သွင်းထားပါသည်။
+    ၎င်းတွင် လိုအပ်သော header file အချို့ ပါဝင်သည်။
 
-1. `LanguageUnderstanding` ဆိုတဲ့ class ကို သတ်မှတ်ပြီး ဒီ class ရဲ့ instance ကို ကြေညာပါ။
+1. အမည် `LanguageUnderstanding`ရှိသော class တစ်ခုကို သတ်မှတ်ပြီး၊ ဤ class ၏ instance တစ်ခုကို ကြေညာပါ။
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Function app ကို ခေါ်ရန် WiFi client ကို ကြေညာရန်လိုအပ်ပါသည်။ Class ရဲ့ `private` section မှာ အောက်ပါ code ကို ထည့်ပါ။
+1. သင်၏ functions app ကို ခေါ်ဆိုရန် WiFi client တစ်ခုကို ကြေညာရန် လိုအပ်သည်။ အောက်ပါတို့ကို class ၏ `private` အပိုင်းတွင် ထည့်ပါ။
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `public` section မှာ `GetTimerDuration` ဆိုတဲ့ method ကို ကြေညာပါ။ ဒီ method က function app ကို ခေါ်ရန် အသုံးပြုမည်။
+1. class ၏ `public` အပိုင်းတွင် functions app ကို ခေါ်ဆိုရန် `GetTimerDuration` အမည်ရှိ method တစ်ခုကို ကြေညာပါ။
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     }
     ```
 
-1. `GetTimerDuration` method မှာ function app သို့ ပို့ရန် JSON ကို ဖန်တီးရန် အောက်ပါ code ကို ထည့်ပါ။
+1. class ၏ `GetTimerDuration` method တွင် functions app သို့ ပေးပို့မည့် JSON ကို တည်ဆောက်ရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     serializeJson(doc, body);
     ```
 
-    ဒီ code က `GetTimerDuration` method သို့ ပို့သော စာသားကို အောက်ပါ JSON အဖြစ် ပြောင်းပါမည်။
+    ဤကုဒ်သည် `GetTimerDuration` method သို့ ပေးပို့ထားသော စာသားကို အောက်ပါ JSON အဖြစ် ပြောင်းပေးသည်။
 
     ```json
     {
@@ -81,9 +81,9 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     }
     ```
 
-    `<text>` ဆိုသည်မှာ function သို့ ပို့သော စာသားဖြစ်သည်။
+    ဤနေရာတွင် `<text>` သည် function သို့ ပေးပို့ထားသော စာသားဖြစ်သည်။
 
-1. ဒီ code အောက်မှာ function app ကို POST request လုပ်ရန် အောက်ပါ code ကို ထည့်ပါ။
+1. ဤအောက်တွင် functions app ကို ခေါ်ဆိုရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    ဒီ code က JSON body ကို function app သို့ ပို့ပြီး response code ကို ရယူပါမည်။
+    ၎င်းသည် JSON body ကို ပေးပို့ပြီး response code ကို ရယူကာ functions app သို့ POST request တစ်ခု ပေးပို့သည်။
 
-1. အောက်ပါ code ကို ထည့်ပါ။
+1. ဤအောက်တွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     }
     ```
 
-    Response code ကို စစ်ဆေးပါ။ 200 (success) ဖြစ်ပါက timer အတွက် seconds ကို response body မှ ရယူပါမည်။ အခြားသော error ဖြစ်ပါက serial monitor မှာ error message ကို ပေးပြီး seconds ကို 0 အဖြစ် သတ်မှတ်ပါမည်။
+    ဤကုဒ်သည် response code ကို စစ်ဆေးသည်။ ၎င်းသည် 200 ဖြစ်ပြီး (အောင်မြင်မှု)ဖြစ်ပါက အချိန်အတွက် စက္ကန့်အရေအတွက်ကို response body မှ ရယူသည်။ မဟုတ်ပါက serial monitor သို့ အမှားတစ်ခု ပေးပို့ပြီး စက္ကန့်အရေအတွက်ကို 0 သတ်မှတ်သည်။
 
-1. HTTP connection ကို ပိတ်ပြီး seconds ကို ပြန်ပေးရန် အောက်ပါ code ကို ထည့်ပါ။
+1. HTTP ချိတ်ဆက်မှုကို ပိတ်ပြီး စက္ကန့်အရေအတွက်ကို ပြန်ပေးရန် ဤ method ၏ အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ Microcontrollers တွေမှာ Arduino မှာ multiple threads ကို
     return seconds;
     ```
 
-1. `main.cpp` ဖိုင်မှာ ဒီ header ကို include လုပ်ပါ။
+1. ဖိုင် `main.cpp` တွင် ဤ header အသစ်ကို ထည့်သွင်းပါ။
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. `processAudio` function ရဲ့ အဆုံးမှာ `GetTimerDuration` method ကို ခေါ်ပြီး timer duration ကို ရယူပါ။
+1. ၏ အဆုံးတွင် `processAudio` function ကို ခေါ်ဆိုပြီး timer ကြာချိန်ကို ရယူရန် `GetTimerDuration` method ကို ခေါ်ပါ။
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    SpeechToText class မှ text ကို timer အတွက် seconds အဖြစ် ပြောင်းပါမည်။
+    ဤကုဒ်သည် `SpeechToText` class သို့ ခေါ်ဆိုမှုမှ ရရှိသောစာသားကို timer အတွက် စက္ကန့်အရေအတွက်အဖြစ် ပြောင်းပေးသည်။
 
-### Task - Timer သတ်မှတ်ခြင်း
+### လုပ်ငန်း - အချိန်တိုင်းကိရိယာ သတ်မှတ်ခြင်း
 
-Seconds ကို timer သတ်မှတ်ရန် အသုံးပြုနိုင်ပါသည်။
+စက္ကန့်အရေအတွက်ကို အသုံးပြု၍ အချိန်တိုင်းကိရိယာတစ်ခု သတ်မှတ်နိုင်သည်။
 
-1. Timer သတ်မှတ်ရန် library dependency ကို `platformio.ini` ဖိုင်မှာ ထည့်ပါ။
+1. အောက်ပါ library dependency ကို `platformio.ini` ဖိုင်တွင် ထည့်၍ timer သတ်မှတ်ရန် library တစ်ခု ထည့်ပါ။
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. ဒီ library ကို `main.cpp` ဖိုင်မှာ include လုပ်ပါ။
+1. ဤ library အတွက် include directive ကို `main.cpp` ဖိုင်တွင် ထည့်ပါ။
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. `processAudio` function ရဲ့ အပေါ်မှာ အောက်ပါ code ကို ထည့်ပါ။
+1. function ၏ အပေါ်တွင် `processAudio` အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Timer ကို `timer` အဖြစ် ကြေညာပါ။
+    ဤကုဒ်သည် `timer`.
 
-1. အောက်မှာ အောက်ပါ code ကို ထည့်ပါ။
+1. ဟုခေါ်သော timer တစ်ခုကို ကြေညာသည်။
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     }
     ```
 
-    `say` function က text-to-speech ပြောင်းရန် အသုံးပြုမည်။ ယာယီအားဖြင့် passed-in text ကို serial monitor မှာ ရေးသားပါမည်။
+    ဤ `say` function သည် နောက်ပိုင်းတွင် စာသားကို speech အဖြစ် ပြောင်းပေးမည်ဖြစ်သော်လည်း ယခုအခါ ပေးပို့ထားသောစာသားကို serial monitor တွင်သာ ရေးပြမည်ဖြစ်သည်။
 
-1. `say` function အောက်မှာ အောက်ပါ code ကို ထည့်ပါ။
+1. function ၏ အောက်တွင် `say` အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     }
     ```
 
-    Timer ကုန်ဆုံးသောအခါ ခေါ်ရန် callback function ဖြစ်သည်။ Timer ကို ပြန်လည် run မလုပ်ရန် `false` ကို return ပြန်ပါမည်။
+    ဤသည် timer သက်တမ်းကုန်ဆုံးသည့်အခါ ခေါ်ဆိုမည့် callback function ဖြစ်သည်။ Timer သက်တမ်းကုန်ဆုံးသည့်အခါ ပြောရန် message တစ်ခုကို ၎င်းထံ ပေးပို့သည်။ Timer များကို ထပ်ခါတလဲလဲ လုပ်ဆောင်စေနိုင်ပြီး ၎င်းကို ဤ callback ၏ return value ဖြင့် ထိန်းချုပ်နိုင်သည်။ ဤ callback သည် `false`ကို return ပြန်ပေးကာ timer ကို ထပ်မံမလုပ်ဆောင်ရန် ညွှန်ပြသည်။
 
-1. `processAudio` function ရဲ့ အဆုံးမှာ အောက်ပါ code ကို ထည့်ပါ။
+1. function ၏ အဆုံးတွင် `processAudio` အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     int seconds = total_seconds % 60;
     ```
 
-    Seconds က 0 ဖြစ်ပါက function call မှ ပြန်ထွက်ပါမည်။ Seconds ကို minutes နှင့် seconds အဖြစ် ပြောင်းပါမည်။
+    ဤကုဒ်သည် စုစုပေါင်းစက္ကန့်အရေအတွက်ကို စစ်ဆေးပြီး 0 ဖြစ်ပါက function ခေါ်ဆိုမှုမှ ပြန်ထွက်ကာ timer များကို မသတ်မှတ်စေပါ။ ထို့နောက် စုစုပေါင်းစက္ကန့်အရေအတွက်ကို မိနစ်နှင့် စက္ကန့်များအဖြစ် ပြောင်းပေးသည်။
 
-1. Timer စတင်သောအခါ ပြောရန် message ဖန်တီးရန် အောက်ပါ code ကို ထည့်ပါ။
+1. ဤကုဒ်၏ အောက်တွင် timer စတင်သည့်အခါ ပြောရန် message တစ်ခု ဖန်တီးရန် အောက်ပါတို့ကို ထည့်ပါ။
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     begin_message += "timer started.";
     ```
 
-1. Timer ကုန်ဆုံးသောအခါ ပြောရန် message ဖန်တီးရန် အောက်ပါ code ကို ထည့်ပါ။
+1. ဤအောက်တွင် timer သက်တမ်းကုန်ဆုံးသည့်အခါ ပြောရန် message တစ်ခုကို အလားတူကုဒ်ဖြင့် ဖန်တီးပါ။
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,29 +238,29 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     end_message += "timer.";
     ```
 
-1. Timer စတင် message ကို ပြောရန် အောက်ပါ code ကို ထည့်ပါ။
+1. ၎င်းနောက် timer စတင်ကြောင်း ပြောသည့် message ကို ပြောပါ။
 
     ```cpp
     say(begin_message);
     ```
 
-1. Function ရဲ့ အဆုံးမှာ timer ကို စတင်ပါ။
+1. ဤ function ၏ အဆုံးတွင် timer ကို စတင်ပါ။
 
     ```cpp
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Timer ကို milliseconds ဖြင့် သတ်မှတ်ပါ။ Seconds ကို milliseconds အဖြစ် ပြောင်းရန် 1,000 ဖြင့် မကြိမ်ပါ။ Callback function အဖြစ် `timerExpired` ကို ပေးပြီး callback သို့ `end_message` ကို argument အဖြစ် ပေးပါ။ Callback function သည် `void *` arguments ကိုသာ လက်ခံနိုင်သဖြင့် string ကို သင့်တော်အောင် ပြောင်းပါ။
+    ဤကုဒ်သည် timer ကို စတင်စေသည်။ Timer ကို မီလီစက္ကန့်ဖြင့် သတ်မှတ်သောကြောင့် စုစုပေါင်းစက္ကန့်အရေအတွက်ကို 1,000 ဖြင့် မြှောက်၍ မီလီစက္ကန့်သို့ ပြောင်းသည်။ `timerExpired` function ကို callback အဖြစ် ပေးပို့ပြီး `end_message` ကို callback သို့ ပေးပို့မည့် argument အဖြစ် ပေးပို့သည်။ ဤ callback သည် `void *` ခုသာ လက်ခံသောကြောင့် string ကို သင့်လျော်သည့်ပုံစံသို့ ပြောင်းပေးသည်။
 
-1. Timer ကို tick လုပ်ရန် `loop` function ရဲ့ အဆုံးမှာ အောက်ပါ code ကို ထည့်ပါ။
+1. နောက်ဆုံးအနေဖြင့် timer သည် *tick*, လုပ်ရန် လိုအပ်ပြီး ၎င်းကို `loop` function တွင် လုပ်ဆောင်သည်။ `loop` function ၏ အဆုံးတွင် အောက်ပါကုဒ်ကို ထည့်ပါ။
 
     ```cpp
     timer.tick();
     ```
 
-1. Code ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။ Serial monitor မှာ စမ်းသပ်ပါ။ `Ready` ဆိုတာကို serial monitor မှာ မြင်လျှင် C button ကို နှိပ်ပါ (power switch အနီးမှာရှိသော ဘယ်ဘက် button)။ 4 seconds audio ကို ဖမ်းယူပြီး text အဖြစ် ပြောင်းကာ function app သို့ ပို့ပြီး timer ကို သတ်မှတ်ပါမည်။ Function app ကို locally run လုပ်ထားပါ။
+1. ဤကုဒ်ကို build လုပ်ပြီး သင်၏ Wio Terminal သို့ upload လုပ်ကာ serial monitor မှတစ်ဆင့် စမ်းသပ်ပါ။ serial monitor တွင် `Ready` ကို မြင်ရသည်နှင့် C ခလုတ်ကို နှိပ်ပါ။ (၎င်းသည် ဘယ်ဘက်ခြမ်းတွင်ရှိပြီး power switch နှင့် အနီးဆုံးဖြစ်သော ခလုတ်ဖြစ်သည်။)ထို့နောက် စကားပြောပါ။ အသံ 4 စက္ကန့်ကို ဖမ်းယူပြီး စာသားအဖြစ် ပြောင်းလဲကာ သင်၏ function app သို့ ပေးပို့ပြီး timer တစ်ခု သတ်မှတ်မည်ဖြစ်သည်။ သင်၏ functions app သည် စက်တွင်းတွင် လုပ်ဆောင်နေကြောင်း သေချာပါစေ။
 
-    Timer စတင်သောအချိန်နှင့် ကုန်ဆုံးသောအချိန်ကို မြင်ရပါမည်။
+    Timer စတင်သည့်အချိန်နှင့် ပြီးဆုံးသည့်အချိန်ကို သင်မြင်ရမည်။
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Seconds ကို timer သတ်မှတ်ရန် အသုံးပြု�
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 ဒီ code ကို [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) folder မှာ ရှာနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) ဖိုဒါတွင် တွေ့နိုင်သည်။
 
-😀 သင့် timer program အောင်မြင်ခဲ့ပါသည်!
+😀 သင်၏ timer ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်ကြောင်း သတိပြုပါ။ မူလဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတည်သော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားများ သို့မဟုတ် အဓိပ္ပာယ်မှားများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

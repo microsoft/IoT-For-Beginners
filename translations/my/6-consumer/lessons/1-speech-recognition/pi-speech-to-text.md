@@ -1,24 +1,24 @@
-# အသံမှ စာသား - Raspberry Pi
+# Speech to text - Raspberry Pi
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင်ရဲ့အော်ဒီယိုမှတစ်ဆင့် အသံကို စာသားအဖြစ်ပြောင်းလဲပေးနိုင်ရန် ကုဒ်ရေးသားပါမည်။
+ဤသင်ခန်းစာအပိုင်းတွင် အသံဖမ်းယူထားသော အသံထဲရှိ စကားကို စာသားအဖြစ် ပြောင်းရန် speech service ကို အသုံးပြုသည့် ကုဒ်ကို ရေးသားပါမည်။
 
-## အသံကို အသံဝန်ဆောင်မှုဆီသို့ ပို့ပါ
+## အသံကို speech service သို့ ပေးပို့ခြင်း
 
-အသံကို REST API ကို အသုံးပြု၍ အသံဝန်ဆောင်မှုဆီသို့ ပို့နိုင်သည်။ အသံဝန်ဆောင်မှုကို အသုံးပြုရန်အတွက် အရင်ဆုံး access token တစ်ခုကို တောင်းဆိုရမည်၊ ထို့နောက် token ကို အသုံးပြု၍ REST API ကို အသုံးပြုနိုင်သည်။ ဒီ access tokens များသည် ၁၀ မိနစ်အတွင်း သက်တမ်းကုန်သွားနိုင်သောကြောင့် သင့်ရဲ့ကုဒ်သည် အမြဲတမ်း update ဖြစ်နေစေရန် regular interval တွင် token များကို တောင်းဆိုရမည်။
+REST API ကို အသုံးပြုပြီး အသံကို speech service သို့ ပေးပို့နိုင်သည်။ speech service ကို အသုံးပြုရန် ပထမဦးစွာ access token တစ်ခု တောင်းယူပြီးနောက် REST API ကို အသုံးပြုရန် ထို token ကို အသုံးပြုရမည်။ ဤ access token များသည် ၁၀ မိနစ်အကြာတွင် သက်တမ်းကုန်သွားသောကြောင့် ၎င်းတို့ကို အမြဲနောက်ဆုံးအခြေအနေဖြစ်နေစေရန် သင့်ကုဒ်က ပုံမှန်တောင်းယူသင့်သည်။
 
-### လုပ်ငန်း - access token ရယူပါ
+### လုပ်ဆောင်ရန် - access token ရယူခြင်း
 
-1. သင့် Pi မှာ `smart-timer` project ကို ဖွင့်ပါ။
+1. ဖွင့်ပါ `smart-timer` သင့် Pi ပေါ်ရှိ ပရောဂျက်ကို။
 
-1. `play_audio` function ကို ဖယ်ရှားပါ။ ဒီ function ကို မလိုအပ်တော့ပါ၊ အကြောင်းမှာ smart timer သည် သင်ပြောသောအရာကို ပြန်ပြောမည်မဟုတ်ပါ။
+1. ဖယ်ရှားပါ `play_audio` ဖန်ရှင်ကို။ သင်ပြောခဲ့သည့်အရာကို smart timer က ပြန်ပြောစေလိုခြင်းမရှိသောကြောင့် ၎င်းကို ယခု မလိုအပ်တော့ပါ။
 
-1. `app.py` ဖိုင်၏ အပေါ်ဆုံးတွင် အောက်ပါ import ကို ထည့်ပါ။
+1. အောက်ပါ import ကို `app.py` ဖိုင်၏အစတွင် ထည့်ပါ-
 
     ```python
     import requests
     ```
 
-1. `while True` loop အပေါ်တွင် အသံဝန်ဆောင်မှုအတွက် settings များကို ကြေညာရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. အောက်ပါကုဒ်ကို `while True` loop မတိုင်မီ ထည့်ပြီး speech service အတွက် ဆက်တင်အချို့ကို ကြေညာပါ-
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@
     language = '<language>'
     ```
 
-    `<key>` ကို သင့်အသံဝန်ဆောင်မှု resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<location>` ကို သင်အသံဝန်ဆောင်မှု resource ကို ဖန်တီးခဲ့သောနေရာဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<key>` သင့် speech service resource အတွက် API key ဖြင့် အစားထိုးပါ။ `<location>` speech service resource ကို ဖန်တီးစဉ် အသုံးပြုခဲ့သော တည်နေရာဖြင့် အစားထိုးပါ။
 
-    `<language>` ကို သင်ပြောမည့်ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ၊ ဥပမာ `en-GB` သည် အင်္ဂလိပ်ဘာသာစကားအတွက်ဖြစ်သည်၊ `zn-HK` သည် Cantonese အတွက်ဖြစ်သည်။ Microsoft docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) တွင် locale names များနှင့် supported languages များကို ရှာဖွေကြည့်နိုင်သည်။
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. အောက်တွင် access token ရယူရန် function ကို ထည့်ပါ။
+1. ၎င်းအောက်တွင် access token ရယူရန် အောက်ပါဖန်ရှင်ကို ထည့်ပါ-
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@
         return str(response.text)
     ```
 
-    ဒီ function သည် token issuing endpoint ကို API key ကို header အဖြစ်ပေးပို့ပြီး ခေါ်သုံးသည်။ ဒီ call သည် အသံဝန်ဆောင်မှုများကို ခေါ်ရန် အသုံးပြုနိုင်သော access token ကို ပြန်ပေးသည်။
+    ဤဖန်ရှင်သည် API key ကို header အဖြစ် ပေးပို့ပြီး token ထုတ်ပေးသည့် endpoint ကို ခေါ်ဆိုသည်။ ဤခေါ်ဆိုမှုက speech service များကို ခေါ်ဆိုရာတွင် အသုံးပြုနိုင်သည့် access token တစ်ခုကို ပြန်ပေးသည်။
 
-1. အောက်တွင် REST API ကို အသုံးပြု၍ အသံကို စာသားအဖြစ်ပြောင်းလဲရန် function ကို ကြေညာပါ။
+1. ၎င်းအောက်တွင် REST API ကို အသုံးပြုပြီး အသံဖမ်းယူထားသော အသံထဲရှိ စကားကို စာသားအဖြစ် ပြောင်းရန် ဖန်ရှင်တစ်ခုကို ကြေညာပါ-
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. ဒီ function အတွင်း REST API URL နှင့် headers များကို စီစဉ်ပါ။
+1. ဤဖန်ရှင်အတွင်း REST API URL နှင့် headers များကို သတ်မှတ်ပါ-
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@
     }
     ```
 
-    ဒီ function သည် အသံဝန်ဆောင်မှု resource ၏ location ကို အသုံးပြု၍ URL တစ်ခုကို ဖန်တီးသည်။ ထို့နောက် `get_access_token` function မှ access token ကို headers တွင် ထည့်သွင်းပြီး အသံဖမ်းယူမှု sample rate ကို ထည့်သွင်းသည်။ နောက်ဆုံးတွင် URL နှင့် language parameters များကို သတ်မှတ်သည်။
+    ဤလုပ်ဆောင်ချက်သည် speech service resource ၏ တည်နေရာကို အသုံးပြု၍ URL တစ်ခုကို တည်ဆောက်သည်။ ထို့နောက် `get_access_token` ဖန်ရှင်မှ ရရှိသော access token နှင့် အသံဖမ်းယူရာတွင် အသုံးပြုသည့် sample rate ကို headers များတွင် ဖြည့်သွင်းသည်။ နောက်ဆုံးတွင် အသံထဲရှိ ဘာသာစကားပါဝင်သော URL နှင့်အတူ ပေးပို့မည့် parameter အချို့ကို သတ်မှတ်သည်။
 
-1. အောက်တွင် REST API ကို ခေါ်သုံးပြီး text ကို ပြန်ရယူရန် အောက်ပါကုဒ်ကို ထည့်ပါ။
+1. ၎င်းအောက်တွင် REST API ကို ခေါ်ဆိုပြီး စာသားကို ပြန်လည်ရယူရန် အောက်ပါကုဒ်ကို ထည့်ပါ-
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@
         return ''
     ```
 
-    ဒီ function သည် URL ကို ခေါ်သုံးပြီး ပြန်လာသော JSON response ကို decode လုပ်သည်။ response အတွင်း `RecognitionStatus` value သည် အသံကို စာသားအဖြစ်အောင်မြင်စွာ extract လုပ်နိုင်ခဲ့သည်ကို ပြသသည်။ `Success` ဖြစ်ပါက text ကို function မှ ပြန်ပေးသည်၊ မဟုတ်ပါက အလွတ် string ကို ပြန်ပေးသည်။
+    ဤလုပ်ဆောင်ချက်သည် URL ကို ခေါ်ဆိုပြီး တုံ့ပြန်မှုတွင် ပါလာသော JSON တန်ဖိုးကို decode လုပ်သည်။ တုံ့ပြန်မှုရှိ `RecognitionStatus` တန်ဖိုးက ခေါ်ဆိုမှုသည် စကားကို စာသားအဖြစ် အောင်မြင်စွာ ထုတ်ယူနိုင်ခဲ့ခြင်း ရှိမရှိကို ဖော်ပြသည်။ အကယ်၍ `Success` ဖြစ်ပါက စာသားကို ဖန်ရှင်မှ ပြန်ပေးမည်ဖြစ်ပြီး၊ မဟုတ်ပါက ဗလာစာကြောင်းကို ပြန်ပေးမည်။
 
-1. `while True:` loop အပေါ်တွင် အသံမှ text ပြန်ရလာသောအရာကို process လုပ်ရန် function ကို ကြေညာပါ။ ဒီ function သည် text ကို console တွင် print လုပ်ရန်သာ ဖြစ်ပါမည်။
+1. အပေါ်တွင် `while True:` loop၊ speech to text service မှ ပြန်ပေးသော စာသားကို လုပ်ဆောင်ရန် ဖန်ရှင်တစ်ခုကို သတ်မှတ်ပါ။ ယခုအချိန်တွင် ဤဖန်ရှင်သည် စာသားကို console တွင်သာ ပုံနှိပ်ပြမည်။
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. နောက်ဆုံးတွင် `while True` loop အတွင်း `play_audio` ကို ဖယ်ရှားပြီး `convert_speech_to_text` function ကို ခေါ်သုံးပါ၊ text ကို `process_text` function သို့ ပေးပို့ပါ။
+1. နောက်ဆုံးတွင် `play_audio` ကို `while True` loop အတွင်းရှိ ခေါ်ဆိုမှုနေရာတွင် `convert_speech_to_text` ဖန်ရှင်ကို ခေါ်ဆိုပြီး စာသားကို `process_text` ဖန်ရှင်သို့ ပေးပို့ရန် အစားထိုးပါ-
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. ကုဒ်ကို run လုပ်ပါ။ ခလုတ်ကို နှိပ်ပြီး မိုက်ခရိုဖုန်းထဲသို့ ပြောပါ။ ပြောပြီးပါက ခလုတ်ကို လွှတ်ပါ၊ အသံကို စာသားအဖြစ်ပြောင်းပြီး console တွင် print လုပ်ပါမည်။
+1. ကုဒ်ကို run ပါ။ ခလုတ်ကို နှိပ်ပြီး မိုက်ခရိုဖုန်းထဲသို့ ပြောပါ။ ပြောပြီးသွားသောအခါ ခလုတ်ကို လွှတ်လိုက်ပါ။ အသံကို စာသားအဖြစ် ပြောင်းပြီး console တွင် ပုံနှိပ်ပြပါလိမ့်မည်။
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@
     Welcome to IoT for beginners.
     ```
 
-    အမျိုးမျိုးသော စာကြောင်းများကို စမ်းကြည့်ပါ၊ အသံတူသော စကားလုံးများပါဝင်သော စာကြောင်းများကိုပါ စမ်းကြည့်ပါ။ ဥပမာ အင်္ဂလိပ်ဘာသာစကားဖြင့် ပြောပါက 'I want to buy two bananas and an apple too' ဟု ပြောပါ၊ ထို့နောက် context အပေါ်မူတည်၍ to, two, too ကို မှန်ကန်စွာ အသုံးပြုထားသည်ကို သတိပြုပါ။
+    ဝါကျအမျိုးမျိုးကို စမ်းကြည့်ပါ။ စကားလုံးများ၏ အသံတူသော်လည်း အဓိပ္ပာယ်မတူသော ဝါကျများကိုလည်း စမ်းကြည့်ပါ။ ဥပမာ၊ အင်္ဂလိပ်လို ပြောနေပါက “I want to buy two bananas and an apple too” ဟု ပြောပြီး စကားလုံး၏ အသံကိုသာမက အကြောင်းအရာအလိုက် မှန်ကန်သော to၊ two နှင့် too ကို အသုံးပြုပုံကို သတိပြုပါ။
 
-> 💁 ဒီကုဒ်ကို [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) folder တွင် ရှာဖွေနိုင်ပါသည်။
+> ဤကုဒ်ကို [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) ဖိုင်တွဲတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင့်ရဲ့ အသံမှ စာသား ပြောင်းလဲမှု အစီအစဉ်အောင်မြင်ခဲ့ပါပြီ!
+😀 သင်၏ speech to text ပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါရှိနိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာတရ အရင်းအမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်အချော်များအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,21 @@
-# Comparar e contrastar MQTT com outros protocolos de comunicação
+# Comparar e contrastar o MQTT com outros protocolos de comunicação
 
 ## Instruções
 
-Esta lição abordou o MQTT como um protocolo de comunicação. Existem outros, incluindo AMQP e HTTP/HTTPS.
+Esta aula abordou o MQTT como protocolo de comunicação. Existem outros, incluindo AMQP e HTTP/HTTPS.
 
-Pesquise ambos e compare/contraste-os com o MQTT. Considere o consumo de energia, segurança e persistência de mensagens caso as conexões sejam perdidas.
+Pesquise ambos e compare/contraste-os com o MQTT. Pense no consumo de energia, na segurança e na persistência das mensagens caso as ligações se percam.
 
-## Rubrica
+## Grelha de avaliação
 
-| Critério | Exemplar | Adequado | Necessita Melhorias |
-| -------- | --------- | -------- | ------------------- |
-| Comparar AMQP com MQTT | Consegue comparar e contrastar AMQP com MQTT e aborda consumo de energia, segurança e persistência de mensagens. | Consegue parcialmente comparar e contrastar AMQP com MQTT e aborda dois dos seguintes: consumo de energia, segurança e persistência de mensagens. | Consegue parcialmente comparar e contrastar AMQP com MQTT e aborda um dos seguintes: consumo de energia, segurança e persistência de mensagens. |
-| Comparar HTTP/HTTPS com MQTT | Consegue comparar e contrastar HTTP/HTTPS com MQTT e aborda consumo de energia, segurança e persistência de mensagens. | Consegue parcialmente comparar e contrastar HTTP/HTTPS com MQTT e aborda dois dos seguintes: consumo de energia, segurança e persistência de mensagens. | Consegue parcialmente comparar e contrastar HTTP/HTTPS com MQTT e aborda um dos seguintes: consumo de energia, segurança e persistência de mensagens. |
+| Critérios | Excelente | Adequado | Precisa de melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Comparar AMQP com MQTT | Consegue comparar e contrastar AMQP com MQTT e aborda o consumo de energia, a segurança e a persistência das mensagens. | Consegue, em parte, comparar e contrastar AMQP com MQTT e aborda dois dos seguintes aspetos: consumo de energia, segurança e persistência das mensagens. | Consegue, em parte, comparar e contrastar AMQP com MQTT e aborda um dos seguintes aspetos: consumo de energia, segurança e persistência das mensagens. |
+| Comparar HTTP/HTTPS com MQTT | Consegue comparar e contrastar HTTP/HTTPS com MQTT e aborda o consumo de energia, a segurança e a persistência das mensagens. | Consegue, em parte, comparar e contrastar HTTP/HTTPS com MQTT e aborda dois dos seguintes aspetos: consumo de energia, segurança e persistência das mensagens. | Consegue, em parte, comparar e contrastar HTTP/HTTPS com MQTT e aborda um dos seguintes aspetos: consumo de energia, segurança e persistência das mensagens. |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

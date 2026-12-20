@@ -1,10 +1,10 @@
-# Voer je fruitdetector uit aan de rand
+# Voer je fruitdetector uit aan de edge
 
-![Een schetsmatige samenvatting van deze les](../../../../../translated_images/nl/lesson-17.bc333c3c35ba8e42.webp)
+![Een schetsnotitie met een overzicht van deze les](../../../../../translated_images/nl/lesson-17.bc333c3c35ba8e42.webp)
 
-> Sketchnote door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schetsnotitie door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze video geeft een overzicht van het uitvoeren van beeldclassificators op IoT-apparaten, het onderwerp dat in deze les wordt behandeld.
+Deze video geeft een overzicht van het uitvoeren van afbeeldingsclassificatoren op IoT-apparaten, het onderwerp van deze les.
 
 [![Custom Vision AI op Azure IoT Edge](https://img.youtube.com/vi/_K5fqGLO8us/0.jpg)](https://www.youtube.com/watch?v=_K5fqGLO8us)
 
@@ -12,110 +12,110 @@ Deze video geeft een overzicht van het uitvoeren van beeldclassificators op IoT-
 
 [Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/33)
 
-## Introductie
+## Inleiding
 
-In de vorige les gebruikte je je beeldclassificator om rijp en onrijp fruit te classificeren, waarbij een afbeelding die door de camera op je IoT-apparaat werd vastgelegd via het internet naar een clouddienst werd verzonden. Deze oproepen kosten tijd, geld en kunnen, afhankelijk van het soort beeldgegevens dat je gebruikt, privacyproblemen veroorzaken.
+In de vorige les heb je je afbeeldingsclassificator gebruikt om rijp en onrijp fruit te classificeren. Je stuurde een afbeelding die met de camera op je IoT-apparaat was gemaakt via internet naar een cloudservice. Dit soort aanroepen kost tijd en geld en kan, afhankelijk van het soort afbeeldingsgegevens dat je gebruikt, gevolgen hebben voor de privacy.
 
-In deze les leer je hoe je machine learning (ML)-modellen aan de rand kunt uitvoeren - op IoT-apparaten die op je eigen netwerk draaien in plaats van in de cloud. Je leert de voordelen en nadelen van edge computing versus cloud computing, hoe je je AI-model naar de rand kunt implementeren en hoe je er toegang toe krijgt vanaf je IoT-apparaat.
+In deze les leer je hoe je machinelearning- (ML) modellen aan de edge uitvoert: op IoT-apparaten in je eigen netwerk, in plaats van in de cloud. Je leert wat de voordelen en nadelen van edge computing zijn ten opzichte van cloudcomputing, hoe je je AI-model aan de edge implementeert en hoe je het vanaf je IoT-apparaat kunt gebruiken.
 
 In deze les behandelen we:
 
-* [Edge computing](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Azure IoT Edge](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Een IoT Edge-apparaat registreren](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Een IoT Edge-apparaat instellen](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Je model exporteren](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Je container voorbereiden voor implementatie](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Je container implementeren](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
-* [Je IoT Edge-apparaat gebruiken](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge)
+* [Edge computing](#edge-computing)
+* [Azure IoT Edge](#Azure-IoT-Edge)
+* [Een IoT Edge-apparaat registreren](#register-an-iot-edge-device)
+* [Een IoT Edge-apparaat instellen](#set-up-an-iot-edge-device)
+* [Je model exporteren](#export-your-model)
+* [Je container voorbereiden op implementatie](#prepare-your-container-for-deployment)
+* [Je container implementeren](#deploy-your-container)
+* [Je IoT Edge-apparaat gebruiken](#use-your-iot-edge-device)
 
 ## Edge computing
 
-Edge computing houdt in dat computers IoT-gegevens zo dicht mogelijk bij de plaats waar de gegevens worden gegenereerd verwerken. In plaats van deze verwerking in de cloud te laten plaatsvinden, wordt deze verplaatst naar de rand van de cloud - je interne netwerk.
+Bij edge computing worden computers gebruikt om IoT-gegevens zo dicht mogelijk bij de bron te verwerken. In plaats van deze verwerking in de cloud uit te voeren, wordt deze naar de rand van de cloud verplaatst: je interne netwerk.
 
-![Een architectuurdiagram dat internetdiensten in de cloud en IoT-apparaten op een lokaal netwerk toont](../../../../../translated_images/nl/cloud-without-edge.b4da641f6022c95e.webp)
+![Een architectuurdiagram met internetservices in de cloud en IoT-apparaten op een lokaal netwerk](../../../../../translated_images/nl/cloud-without-edge.b4da641f6022c95e.webp)
 
-In de lessen tot nu toe heb je apparaten gehad die gegevens verzamelen en naar de cloud sturen om te worden geanalyseerd, waarbij serverloze functies of AI-modellen in de cloud worden uitgevoerd.
+In de lessen tot nu toe heb je apparaten gegevens laten verzamelen en naar de cloud laten sturen om ze daar te analyseren en serverloze functies of AI-modellen in de cloud uit te voeren.
 
-![Een architectuurdiagram dat IoT-apparaten op een lokaal netwerk toont die verbinding maken met edge-apparaten, en die edge-apparaten maken verbinding met de cloud](../../../../../translated_images/nl/cloud-with-edge.1e26462c62c126fe.webp)
+![Een architectuurdiagram met IoT-apparaten op een lokaal netwerk die verbinding maken met edge-apparaten, en die edge-apparaten die verbinding maken met de cloud](../../../../../translated_images/nl/cloud-with-edge.1e26462c62c126fe.webp)
 
-Edge computing houdt in dat sommige clouddiensten van de cloud worden verplaatst naar computers die op hetzelfde netwerk draaien als de IoT-apparaten, en alleen communiceren met de cloud indien nodig. Bijvoorbeeld, je kunt AI-modellen op edge-apparaten uitvoeren om fruit te analyseren op rijpheid, en alleen analyses naar de cloud sturen, zoals het aantal rijpe stukken fruit versus onrijpe.
+Bij edge computing worden sommige cloudservices uit de cloud verplaatst naar computers op hetzelfde netwerk als de IoT-apparaten. Alleen indien nodig communiceren ze met de cloud. Je kunt bijvoorbeeld AI-modellen op edge-apparaten uitvoeren om de rijpheid van fruit te analyseren en alleen analyses naar de cloud sturen, zoals het aantal rijpe tegenover onrijpe stukken fruit.
 
-✅ Denk na over de IoT-toepassingen die je tot nu toe hebt gebouwd. Welke onderdelen daarvan zouden naar de rand kunnen worden verplaatst?
+✅ Denk na over de IoT-toepassingen die je tot nu toe hebt gebouwd. Welke onderdelen daarvan kunnen naar de edge worden verplaatst?
 
 ### Voordelen
 
 De voordelen van edge computing zijn:
 
-1. **Snelheid** - edge computing is ideaal voor tijdgevoelige gegevens, omdat acties worden uitgevoerd op hetzelfde netwerk als het apparaat, in plaats van oproepen via het internet te doen. Dit zorgt voor hogere snelheden, omdat interne netwerken aanzienlijk sneller kunnen werken dan internetverbindingen, met gegevens die een veel kortere afstand afleggen.
+1. **Snelheid** - edge computing is ideaal voor tijdgevoelige gegevens, omdat acties op hetzelfde netwerk als het apparaat worden uitgevoerd in plaats van via internet. Dit zorgt voor hogere snelheden, omdat interne netwerken aanzienlijk sneller kunnen zijn dan internetverbindingen en de gegevens een veel kortere afstand afleggen.
 
-    > 💁 Ondanks dat optische kabels worden gebruikt voor internetverbindingen waardoor gegevens met de snelheid van het licht kunnen reizen, kan het tijd kosten om gegevens over de wereld naar cloudproviders te sturen. Bijvoorbeeld, als je gegevens vanuit Europa naar clouddiensten in de VS stuurt, duurt het minstens 28 ms voordat de gegevens de Atlantische Oceaan oversteken in een optische kabel, en dat is zonder rekening te houden met de tijd die nodig is om de gegevens naar de trans-Atlantische kabel te krijgen, om te zetten van elektrische naar lichtsignalen en weer terug aan de andere kant, en vervolgens van de optische kabel naar de cloudprovider.
+    > 💁 Hoewel glasvezelkabels internetverbindingen mogelijk maken waarbij gegevens zich met de lichtsnelheid verplaatsen, kan het even duren voordat gegevens de cloudproviders aan de andere kant van de wereld bereiken. Als je bijvoorbeeld gegevens vanuit Europa naar cloudservices in de VS stuurt, duurt het minstens 28 ms voordat de gegevens via een glasvezelkabel de Atlantische Oceaan zijn overgestoken. Daarbij is geen rekening gehouden met de tijd die nodig is om de gegevens naar de trans-Atlantische kabel te sturen, ze om te zetten van elektrische signalen naar lichtsignalen en aan de andere kant weer terug, en ze vervolgens vanuit de glasvezelkabel naar de cloudprovider te sturen.
 
-    Edge computing vereist ook minder netwerkverkeer, waardoor het risico dat je gegevens vertragen door congestie op de beperkte bandbreedte van een internetverbinding wordt verminderd.
+    Bij edge computing is ook minder netwerkverkeer nodig. Daardoor is de kans kleiner dat je gegevens vertragen door congestie op de beperkte bandbreedte van een internetverbinding.
 
-1. **Toegankelijkheid op afstand** - edge computing werkt wanneer je beperkte of geen connectiviteit hebt, of wanneer connectiviteit te duur is om continu te gebruiken. Bijvoorbeeld bij het werken in humanitaire rampgebieden waar infrastructuur beperkt is, of in ontwikkelingslanden.
+1. **Toegang op afstand** - edge computing werkt wanneer je weinig of geen verbinding hebt, of wanneer een verbinding te duur is om voortdurend te gebruiken. Bijvoorbeeld bij hulpverlening in rampgebieden met beperkte infrastructuur of in ontwikkelingslanden.
 
-1. **Lagere kosten** - het verzamelen, opslaan, analyseren en activeren van acties op edge-apparaten vermindert het gebruik van clouddiensten, wat de totale kosten van je IoT-toepassing kan verlagen. Er is een recente toename van apparaten die zijn ontworpen voor edge computing, zoals AI-versnellingsborden zoals de [Jetson Nano van NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), die AI-werkbelastingen kunnen uitvoeren met GPU-gebaseerde hardware op apparaten die minder dan US$100 kosten.
+1. **Lagere kosten** - door gegevens op het edge-apparaat te verzamelen, op te slaan en te analyseren en er acties te starten, gebruik je minder cloudservices. Daardoor kunnen de totale kosten van je IoT-toepassing dalen. Er zijn de laatste tijd steeds meer apparaten ontworpen voor edge computing, zoals AI-versnellingsborden zoals de [Jetson Nano van NVIDIA](https://developer.nvidia.com/embedded/jetson-nano-developer-kit), waarop AI-workloads met GPU-hardware kunnen worden uitgevoerd op apparaten die minder dan US$100.
 
-1. **Privacy en beveiliging** - met edge computing blijven gegevens op je netwerk en worden ze niet geüpload naar de cloud. Dit heeft vaak de voorkeur voor gevoelige en persoonlijk identificeerbare informatie, vooral omdat gegevens niet hoeven te worden opgeslagen nadat ze zijn geanalyseerd, wat het risico op datalekken aanzienlijk vermindert. Voorbeelden zijn medische gegevens en beveiligingscamera-opnamen.
+1. **Privacy en beveiliging** - met edge computing blijven gegevens op je netwerk en worden ze niet naar de cloud geüpload. Dit heeft vaak de voorkeur voor gevoelige en persoonlijk identificeerbare informatie, vooral omdat gegevens na analyse niet hoeven te worden opgeslagen. Dat verkleint het risico op datalekken aanzienlijk. Voorbeelden zijn medische gegevens en beelden van beveiligingscamera's.
 
-1. **Omgaan met onveilige apparaten** - als je apparaten hebt met bekende beveiligingsproblemen die je niet rechtstreeks op je netwerk of het internet wilt aansluiten, kun je ze aansluiten op een apart netwerk met een gateway IoT Edge-apparaat. Dit edge-apparaat kan dan ook een verbinding hebben met je bredere netwerk of het internet, en de gegevensstromen heen en weer beheren.
+1. **Onveilige apparaten verwerken** - als je apparaten hebt met bekende beveiligingsproblemen die je niet rechtstreeks met je netwerk of internet wilt verbinden, kun je ze verbinden met een apart netwerk waarop een IoT Edge-gatewayapparaat is aangesloten. Dit edge-apparaat kan vervolgens ook verbinding maken met je bredere netwerk of internet en het gegevensverkeer in beide richtingen beheren.
 
-1. **Ondersteuning voor incompatibele apparaten** - als je apparaten hebt die geen verbinding kunnen maken met IoT Hub, bijvoorbeeld apparaten die alleen verbinding kunnen maken via HTTP-verbindingen of apparaten die alleen Bluetooth hebben, kun je een IoT Edge-apparaat gebruiken als een gateway-apparaat dat berichten doorstuurt naar IoT Hub.
+1. **Ondersteuning voor incompatibele apparaten** - als je apparaten hebt die geen verbinding kunnen maken met IoT Hub, bijvoorbeeld apparaten die alleen HTTP-verbindingen ondersteunen of apparaten die alleen Bluetooth hebben, kun je een IoT Edge-apparaat als gateway gebruiken om berichten door te sturen naar IoT Hub.
 
-✅ Doe wat onderzoek: Welke andere voordelen kunnen er zijn van edge computing?
+✅ Doe wat onderzoek: welke andere voordelen kan edge computing hebben?
 
 ### Nadelen
 
-Er zijn nadelen aan edge computing, waarbij de cloud soms een betere optie kan zijn:
+Edge computing heeft ook nadelen; in sommige gevallen heeft de cloud de voorkeur:
 
-1. **Schaal en flexibiliteit** - cloud computing kan zich in realtime aanpassen aan netwerk- en gegevensbehoeften door servers en andere middelen toe te voegen of te verminderen. Om meer edge-computers toe te voegen, moet je handmatig meer apparaten toevoegen.
+1. **Schaalbaarheid en flexibiliteit** - cloudcomputing kan zich in realtime aanpassen aan de netwerk- en gegevensbehoeften door servers en andere resources toe te voegen of te verminderen. Om meer edge-computers toe te voegen, moet je handmatig meer apparaten installeren.
 
-1. **Betrouwbaarheid en veerkracht** - cloud computing biedt meerdere servers, vaak op meerdere locaties, voor redundantie en rampenherstel. Om hetzelfde niveau van redundantie aan de rand te hebben, zijn grote investeringen en veel configuratiewerk nodig.
+1. **Betrouwbaarheid en veerkracht** - cloudcomputing biedt meerdere servers, vaak op meerdere locaties, voor redundantie en herstel na calamiteiten. Om aan de edge hetzelfde niveau van redundantie te bereiken, zijn grote investeringen en veel configuratiewerk nodig.
 
-1. **Onderhoud** - cloudserviceproviders bieden systeemonderhoud en updates.
+1. **Onderhoud** - cloudserviceproviders verzorgen systeemonderhoud en updates.
 
-✅ Doe wat onderzoek: Welke andere nadelen kunnen er zijn van edge computing?
+✅ Doe wat onderzoek: welke andere nadelen kan edge computing hebben?
 
-De nadelen zijn eigenlijk het tegenovergestelde van de voordelen van het gebruik van de cloud - je moet deze apparaten zelf bouwen en beheren, in plaats van te vertrouwen op de expertise en schaal van cloudproviders.
+De nadelen zijn eigenlijk het tegenovergestelde van de voordelen van de cloud: je moet deze apparaten zelf bouwen en beheren, in plaats van te vertrouwen op de expertise en schaal van cloudproviders.
 
-Sommige risico's worden beperkt door de aard van edge computing. Bijvoorbeeld, als je een edge-apparaat hebt dat in een fabriek draait en gegevens verzamelt van machines, hoef je niet na te denken over sommige rampenherstelscenario's. Als de stroom in de fabriek uitvalt, hoef je geen back-up edge-apparaat te hebben, omdat de machines die de gegevens genereren die het edge-apparaat verwerkt ook zonder stroom zullen zitten.
+Sommige risico's worden beperkt door de aard van edge computing. Als je bijvoorbeeld een edge-apparaat in een fabriek hebt dat gegevens van machines verzamelt, hoef je niet met bepaalde scenario's voor herstel na calamiteiten rekening te houden. Als de stroom in de fabriek uitvalt, heb je geen reserve-edge-apparaat nodig, omdat de machines die de gegevens genereren die het edge-apparaat verwerkt, ook geen stroom hebben.
 
-Voor IoT-systemen wil je vaak een mix van cloud- en edge computing, waarbij je elke dienst gebruikt op basis van de behoeften van het systeem, zijn klanten en zijn beheerders.
+Voor IoT-systemen wil je vaak een combinatie van cloud- en edge computing, waarbij je elke dienst inzet op basis van de behoeften van het systeem, de klanten en de beheerders ervan.
 
 ## Azure IoT Edge
 
-![Het Azure IoT Edge-logo](../../../../../translated_images/nl/azure-iot-edge-logo.c1c076749b5cba2e.webp)
+![Het logo van Azure IoT Edge](../../../../../translated_images/nl/azure-iot-edge-logo.c1c076749b5cba2e.webp)
 
-Azure IoT Edge is een dienst die je kan helpen om werkbelastingen uit de cloud naar de rand te verplaatsen. Je stelt een apparaat in als een edge-apparaat, en vanuit de cloud kun je code naar dat edge-apparaat implementeren. Dit stelt je in staat om de mogelijkheden van de cloud en de rand te combineren.
+Azure IoT Edge is een service waarmee je workloads uit de cloud naar de edge kunt verplaatsen. Je stelt een apparaat in als edge-apparaat en kunt vanuit de cloud code naar dat apparaat implementeren. Zo kun je de mogelijkheden van de cloud en de edge combineren.
 
-> 🎓 *Werkbelastingen* is een term voor elke dienst die een soort werk uitvoert, zoals AI-modellen, applicaties of serverloze functies.
+> 🎓 *Workloads* is een term voor elke service die een bepaalde taak uitvoert, zoals AI-modellen, toepassingen of serverloze functies.
 
-Bijvoorbeeld, je kunt een beeldclassificator in de cloud trainen en deze vervolgens vanuit de cloud implementeren naar een edge-apparaat. Je IoT-apparaat stuurt dan afbeeldingen naar het edge-apparaat voor classificatie, in plaats van de afbeeldingen via het internet te sturen. Als je een nieuwe versie van het model moet implementeren, kun je het in de cloud trainen en IoT Edge gebruiken om het model op het edge-apparaat bij te werken naar je nieuwe versie.
+Je kunt bijvoorbeeld een afbeeldingsclassificator in de cloud trainen en die vervolgens vanuit de cloud naar een edge-apparaat implementeren. Je IoT-apparaat stuurt dan afbeeldingen naar het edge-apparaat om ze te classificeren, in plaats van de afbeeldingen via internet te versturen. Als je een nieuwe versie van het model wilt implementeren, kun je het in de cloud trainen en IoT Edge gebruiken om het model op het edge-apparaat bij te werken naar de nieuwe versie.
 
-> 🎓 Software die wordt geïmplementeerd op IoT Edge wordt *modules* genoemd. Standaard draait IoT Edge modules die communiceren met IoT Hub, zoals de `edgeAgent` en `edgeHub` modules. Wanneer je een beeldclassificator implementeert, wordt deze geïmplementeerd als een extra module.
+> 🎓 Software die naar IoT Edge wordt geïmplementeerd, wordt *modules*. genoemd. IoT Edge voert standaard modules uit die communiceren met IoT Hub, zoals de `edgeAgent` en `edgeHub` modules. Wanneer je een afbeeldingsclassificator implementeert, wordt deze als een extra module geïmplementeerd.
 
-IoT Edge is ingebouwd in IoT Hub, zodat je edge-apparaten kunt beheren met dezelfde dienst die je zou gebruiken om IoT-apparaten te beheren, met hetzelfde niveau van beveiliging.
+IoT Edge is ingebouwd in IoT Hub. Je kunt edge-apparaten dus beheren met dezelfde service die je gebruikt om IoT-apparaten te beheren, met hetzelfde beveiligingsniveau.
 
-IoT Edge draait code vanuit *containers* - zelfstandige applicaties die geïsoleerd worden uitgevoerd van de rest van de applicaties op je computer. Wanneer je een container uitvoert, gedraagt deze zich als een aparte computer die binnen je computer draait, met zijn eigen software, diensten en applicaties. Meestal kunnen containers niets op je computer benaderen, tenzij je ervoor kiest om bijvoorbeeld een map te delen met de container. De container biedt vervolgens diensten aan via een open poort die je kunt verbinden of blootstellen aan je netwerk.
+IoT Edge voert code uit in *containers* - zelfstandige toepassingen die geïsoleerd van de andere toepassingen op je computer worden uitgevoerd. Wanneer je een container uitvoert, gedraagt deze zich als een aparte computer in je computer, met eigen software, services en toepassingen. Meestal hebben containers geen toegang tot iets op je computer, tenzij je ervoor kiest om bijvoorbeeld een map met de container te delen. De container biedt vervolgens services aan via een open poort waarmee je verbinding kunt maken of die je beschikbaar kunt maken op je netwerk.
 
-![Een webverzoek omgeleid naar een container](../../../../../translated_images/nl/container-web-browser.4ee81dd4f0d8838c.webp)
+![Een webverzoek dat wordt omgeleid naar een container](../../../../../translated_images/nl/container-web-browser.4ee81dd4f0d8838c.webp)
 
-Bijvoorbeeld, je kunt een container hebben met een website die draait op poort 80, de standaard HTTP-poort, en je kunt deze vervolgens blootstellen vanaf je computer ook op poort 80.
+Je kunt bijvoorbeeld een container hebben waarop een website op poort 80 draait, de standaardpoort voor HTTP. Je kunt de website vervolgens ook beschikbaar maken vanaf je computer op poort 80.
 
-✅ Doe wat onderzoek: Lees meer over containers en diensten zoals Docker of Moby.
+✅ Doe wat onderzoek: lees meer over containers en services zoals Docker of Moby.
 
-Je kunt Custom Vision gebruiken om beeldclassificators te downloaden en deze te implementeren als containers, ofwel direct naar een apparaat of geïmplementeerd via IoT Edge. Zodra ze draaien in een container, kunnen ze worden benaderd met dezelfde REST API als de cloudversie, maar met het eindpunt dat verwijst naar het edge-apparaat dat de container uitvoert.
+Je kunt Custom Vision gebruiken om afbeeldingsclassificatoren te downloaden en als containers te implementeren, rechtstreeks op een apparaat of via IoT Edge. Zodra ze in een container draaien, zijn ze toegankelijk via dezelfde REST API als de cloudversie, maar dan met het eindpunt dat verwijst naar het edge-apparaat waarop de container draait.
 
 ## Een IoT Edge-apparaat registreren
 
-Om een IoT Edge-apparaat te gebruiken, moet het worden geregistreerd in IoT Hub.
+Om een IoT Edge-apparaat te gebruiken, moet het zijn geregistreerd in IoT Hub.
 
 ### Taak - een IoT Edge-apparaat registreren
 
-1. Maak een IoT Hub in de resourcegroep `fruit-quality-detector`. Geef het een unieke naam gebaseerd op `fruit-quality-detector`.
+1. Maak een IoT Hub in de `fruit-quality-detector` resourcegroep. Geef deze een unieke naam die is gebaseerd op `fruit-quality-detector`.
 
-1. Registreer een IoT Edge-apparaat genaamd `fruit-quality-detector-edge` in je IoT Hub. De opdracht om dit te doen is vergelijkbaar met de opdracht die wordt gebruikt om een niet-edge-apparaat te registreren, behalve dat je de vlag `--edge-enabled` doorgeeft.
+1. Registreer in je IoT Hub een IoT Edge-apparaat met de naam `fruit-quality-detector-edge` De opdracht hiervoor lijkt op de opdracht die wordt gebruikt om een apparaat zonder edge te registreren, behalve dat je de vlag `--edge-enabled` meegeeft.
 
     ```sh
     az iot hub device-identity create --edge-enabled \
@@ -125,7 +125,7 @@ Om een IoT Edge-apparaat te gebruiken, moet het worden geregistreerd in IoT Hub.
 
     Vervang `<hub_name>` door de naam van je IoT Hub.
 
-1. Haal de verbindingsreeks voor je apparaat op met de volgende opdracht:
+1. Haal de verbindingsreeks van je apparaat op met de volgende opdracht:
 
     ```sh
     az iot hub device-identity connection-string show --device-id fruit-quality-detector-edge \
@@ -135,87 +135,88 @@ Om een IoT Edge-apparaat te gebruiken, moet het worden geregistreerd in IoT Hub.
 
     Vervang `<hub_name>` door de naam van je IoT Hub.
 
-    Maak een kopie van de verbindingsreeks die in de uitvoer wordt weergegeven.
+    Take a copy of the connection string that is shown in the output.
 
 ## Een IoT Edge-apparaat instellen
 
-Zodra je de edge-apparaatregistratie in je IoT Hub hebt gemaakt, kun je het edge-apparaat instellen.
+Nadat je de registratie van het edge-apparaat in IoT Hub hebt aangemaakt, kun je het edge-apparaat instellen.
 
-### Taak - Installeer en start de IoT Edge Runtime
+### Taak - de IoT Edge-runtime installeren en starten
 
-**De IoT Edge runtime draait alleen Linux-containers.** Het kan worden uitgevoerd op Linux, of op Windows met behulp van Linux Virtual Machines.
+**De IoT Edge-runtime voert alleen Linux-containers uit.** Deze kan op Linux worden uitgevoerd, of op Windows met behulp van Linux-virtuele machines.
 
-* Als je een Raspberry Pi gebruikt als je IoT-apparaat, dan draait deze een ondersteunde versie van Linux en kan de IoT Edge runtime hosten. Volg de [installatiehandleiding voor Azure IoT Edge voor Linux op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) om IoT Edge te installeren en de verbindingsreeks in te stellen.
+* Als je een Raspberry Pi als IoT-apparaat gebruikt, draait daarop een ondersteunde versie van Linux en kan deze de IoT Edge-runtime uitvoeren. Volg de handleiding [Azure IoT Edge voor Linux installeren op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) om IoT Edge te installeren en de verbindingsreeks in te stellen.
 
-    > 💁 Vergeet niet, Raspberry Pi OS is een variant van Debian Linux.
+    > 💁 Vergeet niet dat Raspberry Pi OS een variant van Debian Linux is.
 
-* Als je geen Raspberry Pi gebruikt, maar een Linux-computer hebt, kun je de IoT Edge runtime uitvoeren. Volg de [installatiehandleiding voor Azure IoT Edge voor Linux op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) om IoT Edge te installeren en de verbindingsreeks in te stellen.
+* Als je geen Raspberry Pi gebruikt, maar wel een Linux-computer hebt, kun je de IoT Edge-runtime uitvoeren. Volg de handleiding [Azure IoT Edge voor Linux installeren op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge?WT.mc_id=academic-17441-jabenn) om IoT Edge te installeren en de verbindingsreeks in te stellen.
 
-* Als je Windows gebruikt, kun je de IoT Edge runtime installeren in een Linux Virtual Machine door de [installatie- en startsectie van de IoT Edge runtime in de quickstart voor het implementeren van je eerste IoT Edge-module op een Windows-apparaat op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime) te volgen. Je kunt stoppen wanneer je het gedeelte *Een module implementeren* bereikt.
+* Als je Windows gebruikt, kun je de IoT Edge-runtime installeren in een Linux-virtuele machine. Volg hiervoor het onderdeel [De IoT Edge-runtime installeren en starten van de snelstartgids voor het implementeren van je eerste IoT Edge-module op een Windows-apparaat op Microsoft Docs](https://docs.microsoft.com/azure/iot-edge/quickstart?WT.mc_id=academic-17441-jabenn#install-and-start-the-iot-edge-runtime). Je kunt stoppen zodra je bij het onderdeel *Een module implementeren* bent.
 
-* Als je macOS gebruikt, kun je een virtuele machine (VM) in de cloud maken om te gebruiken voor je IoT Edge-apparaat. Dit zijn computers die je in de cloud kunt maken en via het internet kunt benaderen. Je kunt een Linux VM maken die IoT Edge heeft geïnstalleerd. Volg de [handleiding voor het maken van een virtuele machine met IoT Edge](vm-iotedge.md) voor instructies over hoe je dit kunt doen.
+* Als je macOS gebruikt, kun je een virtuele machine (VM) in de cloud maken voor gebruik als IoT Edge-apparaat. Dit zijn computers die je in de cloud kunt maken en via internet kunt gebruiken. Je kunt een Linux-VM maken waarop IoT Edge is geïnstalleerd. Volg de handleiding [Een virtuele machine maken waarop IoT Edge draait](vm-iotedge.md) voor instructies.
 
 ## Je model exporteren
 
-Om de classificator aan de rand uit te voeren, moet deze worden geëxporteerd vanuit Custom Vision. Custom Vision kan twee soorten modellen genereren - standaardmodellen en compacte modellen. Compacte modellen gebruiken verschillende technieken om de grootte van het model te verkleinen, zodat het klein genoeg is om te worden gedownload en geïmplementeerd op IoT-apparaten.
+Om de classificator aan de edge uit te voeren, moet deze uit Custom Vision worden geëxporteerd. Custom Vision kan twee soorten modellen genereren: standaardmodellen en compacte modellen. Compacte modellen gebruiken verschillende technieken om de modelgrootte te verkleinen, zodat ze klein genoeg zijn om te downloaden en op IoT-apparaten te implementeren.
 
-Toen je de beeldclassificator maakte, gebruikte je het *Food*-domein, een versie van het model die is geoptimaliseerd voor training op voedselafbeeldingen. In Custom Vision kun je het domein van je project wijzigen, waarbij je je trainingsgegevens gebruikt om een nieuw model te trainen met het nieuwe domein. Alle domeinen die door Custom Vision worden ondersteund, zijn beschikbaar als standaard en compact.
+Toen je de afbeeldingsclassificator maakte, gebruikte je het *Voedsel* domein, een modelversie die is geoptimaliseerd voor training met afbeeldingen van voedsel. In Custom Vision kun je het domein van je project wijzigen en je trainingsgegevens gebruiken om een nieuw model met het nieuwe domein te trainen. Alle domeinen die door Custom Vision worden ondersteund, zijn beschikbaar als standaard- en compacte versie.
 
-### Taak - train je model met behulp van het Food (compact) domein
-1. Open het Custom Vision-portaal op [CustomVision.ai](https://customvision.ai) en log in als je dat nog niet hebt gedaan. Open vervolgens je `fruit-quality-detector`-project.
+### Taak - train je model met het compacte domein (compacte) voor voedsel
 
-1. Selecteer de knop **Instellingen** (het ⚙-icoon).
+1. Open de Custom Vision-portal op [CustomVision.ai](https://customvision.ai) en meld je aan als deze nog niet geopend is. Open vervolgens je `fruit-quality-detector` project.
 
-1. Kies in de lijst *Domeinen* voor *Voedsel (compact)*.
+1. Selecteer de knop **Instellingen** (de (-pictogram).)
 
-1. Zorg ervoor dat onder *Exportmogelijkheden* de optie *Basisplatforms (Tensorflow, CoreML, ONNX, ...)* is geselecteerd.
+1. Selecteer in de lijst *Domeinen* de optie *Voedsel (compact)*
 
-1. Klik onderaan de Instellingen-pagina op **Wijzigingen opslaan**.
+1. Selecteer onder *Exportmogelijkheden*, en zorg ervoor dat *Basisplatforms (Tensorflow, CoreML, ONNX, ...)* is geselecteerd.
 
-1. Train het model opnieuw met de knop **Train**, en kies voor *Snelle training*.
+1. Selecteer onderaan de pagina Instellingen **Wijzigingen opslaan**.
 
-### Taak - Exporteer je model
+1. Train het model opnieuw met de knop **Train** en selecteer *Snel trainen*.
 
-Zodra het model is getraind, moet het worden geëxporteerd als een container.
+### Taak - je model exporteren
 
-1. Selecteer het tabblad **Prestaties** en zoek je meest recente iteratie die is getraind met het compacte domein.
+Zodra het model is getraind, moet het als container worden geëxporteerd.
 
-1. Klik bovenaan op de knop **Exporteren**.
+1. Selecteer het tabblad **Prestaties** en zoek de meest recente iteratie die met het compacte domein is getraind.
 
-1. Kies **DockerFile** en selecteer een versie die overeenkomt met je edge-apparaat:
+1. Selecteer de knop **Exporteren** bovenaan.
 
-    * Als je IoT Edge uitvoert op een Linux-computer, een Windows-computer of een virtuele machine, kies dan de *Linux*-versie.
-    * Als je IoT Edge uitvoert op een Raspberry Pi, kies dan de *ARM (Raspberry Pi 3)*-versie.
+1. Selecteer **DockerFile**, en kies vervolgens een versie die overeenkomt met je edge-apparaat:
 
-> 🎓 Docker is een van de populairste tools voor het beheren van containers, en een DockerFile is een set instructies om de container in te stellen.
+    * Als je IoT Edge uitvoert op een Linux-computer, een Windows-computer of een virtuele machine, selecteer je de versie *Linux* .
+    * Als je IoT Edge uitvoert op een Raspberry Pi, selecteer je de versie *ARM (Raspberry Pi 3)* .
 
-1. Klik op **Exporteren** om Custom Vision de benodigde bestanden te laten maken en vervolgens op **Downloaden** om ze in een zip-bestand te downloaden.
+    > 🎓 Docker is een van de populairste hulpmiddelen voor het beheren van containers. Een DockerFile is een reeks instructies voor het instellen van de container.
+
+1. Selecteer **Exporteren** om Custom Vision de relevante bestanden te laten maken, en **Downloaden** om ze als zipbestand te downloaden.
 
 1. Sla de bestanden op je computer op en pak de map uit.
 
-## Bereid je container voor op implementatie
+## Je container voorbereiden voor implementatie
 
-![Containers worden gebouwd, vervolgens naar een containerregister gepusht, en daarna vanaf het register naar een edge-apparaat geïmplementeerd met IoT Edge](../../../../../translated_images/nl/container-edge-flow.c246050dd60ceefd.webp)
+![Containers worden gebouwd en vervolgens naar een containerregister gepusht. Daarna worden ze vanuit het containerregister met IoT Edge op een edge-apparaat geïmplementeerd.](../../../../../translated_images/nl/container-edge-flow.c246050dd60ceefd.webp)
 
-Nadat je je model hebt gedownload, moet het worden opgebouwd in een container en vervolgens worden gepusht naar een containerregister - een online locatie waar je containers kunt opslaan. IoT Edge kan de container vervolgens downloaden van het register en naar je apparaat pushen.
+Zodra je je model hebt gedownload, moet het in een container worden gebouwd en vervolgens naar een containerregister worden gepusht: een online locatie waar je containers kunt opslaan. IoT Edge kan de container vervolgens uit het register downloaden en naar je apparaat pushen.
 
-![Het Azure Container Registry-logo](../../../../../translated_images/nl/azure-container-registry-logo.09494206991d4b29.webp)
+![Het logo van Azure Container Registry](../../../../../translated_images/nl/azure-container-registry-logo.09494206991d4b29.webp)
 
-Het containerregister dat je in deze les gebruikt, is Azure Container Registry. Dit is geen gratis service, dus om kosten te besparen, zorg ervoor dat je [je project opruimt](../../../clean-up.md) zodra je klaar bent.
+Het containerregister dat je voor deze les gebruikt, is Azure Container Registry. Dit is geen gratis service. Zorg er dus voor dat je [je project opruimt](../../../clean-up.md) wanneer je klaar bent.
 
-> 💁 Je kunt de kosten van het gebruik van een Azure Container Registry bekijken op de [Azure Container Registry-prijspagina](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn).
+> 💁 Je kunt de kosten voor het gebruik van Azure Container Registry bekijken op de [prijspagina van Azure Container Registry](https://azure.microsoft.com/pricing/details/container-registry/?WT.mc_id=academic-17441-jabenn)
 
-### Taak - Installeer Docker
+### Taak - Docker installeren
 
-Om de classifier te bouwen en te implementeren, moet je mogelijk [Docker](https://www.docker.com/) installeren.
+Om de classifier te bouwen en te implementeren, moet je mogelijk [Docker](https://www.docker.com/).
 
-Dit is alleen nodig als je van plan bent de container te bouwen op een ander apparaat dan waarop je IoT Edge hebt geïnstalleerd - Docker wordt namelijk al geïnstalleerd als onderdeel van de IoT Edge-installatie.
+installeren. Je hoeft dit alleen te doen als je van plan bent je container te bouwen op een ander apparaat dan het apparaat waarop je IoT Edge hebt geïnstalleerd. Bij de installatie van IoT Edge wordt Docker voor je geïnstalleerd.
 
-1. Als je de Docker-container bouwt op een ander apparaat dan je IoT Edge-apparaat, volg dan de installatie-instructies op de [Docker-installatiepagina](https://www.docker.com/products/docker-desktop) om Docker Desktop of de Docker-engine te installeren. Zorg ervoor dat Docker na installatie actief is.
+1. Als je de Docker-container bouwt op een ander apparaat dan je IoT Edge-apparaat, volg je de installatie-instructies voor Docker op de [installatiepagina van Docker](https://www.docker.com/products/docker-desktop) om Docker Desktop of de Docker-engine te installeren. Zorg er na de installatie voor dat Docker actief is.
 
-### Taak - Maak een containerregisterresource
+### Taak - een containerregisterresource maken
 
-1. Voer het volgende commando uit in je terminal of opdrachtprompt om een Azure Container Registry-resource te maken:
+1. Voer de volgende opdracht uit in je terminal of opdrachtprompt om een Azure Container Registry-resource te maken:
 
     ```sh
     az acr create --resource-group fruit-quality-detector \
@@ -223,26 +224,26 @@ Dit is alleen nodig als je van plan bent de container te bouwen op een ander app
                   --name <Container registry name>
     ```
 
-    Vervang `<Container registry name>` door een unieke naam voor je containerregister, gebruikmakend van alleen letters en cijfers. Baseer dit op `fruitqualitydetector`. Deze naam wordt onderdeel van de URL om toegang te krijgen tot het containerregister, dus het moet wereldwijd uniek zijn.
+    Vervang `<Container registry name>` door een unieke naam voor je containerregister, met alleen letters en cijfers. Gebruik `fruitqualitydetector`als uitgangspunt. Deze naam wordt onderdeel van de URL voor toegang tot het containerregister en moet daarom wereldwijd uniek zijn.
 
-1. Log in op het Azure Container Registry met het volgende commando:
+1. Meld je met de volgende opdracht aan bij Azure Container Registry:
 
     ```sh
     az acr login --name <Container registry name>
     ```
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Vervang `<Container registry name>` door de naam die je voor je containerregister hebt gebruikt.
 
-1. Zet het containerregister in de beheermodus zodat je een wachtwoord kunt genereren met het volgende commando:
+1. Schakel de beheerdersmodus in voor het containerregister, zodat je met de volgende opdracht een wachtwoord kunt genereren:
 
     ```sh
     az acr update --admin-enabled true \
                  --name <Container registry name>
     ```
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Vervang `<Container registry name>` door de naam die je voor je containerregister hebt gebruikt.
 
-1. Genereer wachtwoorden voor je containerregister met het volgende commando:
+1. Genereer met de volgende opdracht wachtwoorden voor je containerregister:
 
     ```sh
      az acr credential renew --password-name password \
@@ -250,33 +251,33 @@ Dit is alleen nodig als je van plan bent de container te bouwen op een ander app
                              --name <Container registry name>
     ```
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Vervang `<Container registry name>` door de naam die je voor je containerregister hebt gebruikt.
 
-    Noteer de waarde van `PASSWORD`, want je hebt dit later nodig.
+    Take a copy of the value of `PASSWORD`, as you will need this later.
 
-### Taak - Bouw je container
+### Taak - je container bouwen
 
-Wat je hebt gedownload van Custom Vision is een DockerFile met instructies over hoe de container moet worden gebouwd, samen met applicatiecode die binnen de container wordt uitgevoerd om je Custom Vision-model te hosten, inclusief een REST API om het aan te roepen. Je kunt Docker gebruiken om een getagde container te bouwen vanuit de DockerFile en deze vervolgens naar je containerregister te pushen.
+Wat je van Custom Vision hebt gedownload, is een DockerFile met instructies voor het bouwen van de container, samen met toepassingscode die in de container wordt uitgevoerd. Die code host je Custom Vision-model en biedt een REST API om het aan te roepen. Je kunt Docker gebruiken om vanuit de DockerFile een container met een tag te bouwen en deze vervolgens naar je containerregister te pushen.
 
-> 🎓 Containers krijgen een tag die een naam en versie voor hen definieert. Wanneer je een container moet bijwerken, kun je deze bouwen met dezelfde tag maar een nieuwere versie.
+> 🎓 Containers krijgen een tag toegewezen die de naam en versie ervan aangeeft. Wanneer je een container moet bijwerken, kun je deze met dezelfde tag maar met een nieuwere versie bouwen.
 
-1. Open je terminal of opdrachtprompt en navigeer naar het uitgepakte model dat je hebt gedownload van Custom Vision.
+1. Open je terminal of opdrachtprompt en ga naar het uitgepakte model dat je van Custom Vision hebt gedownload.
 
-1. Voer het volgende commando uit om de afbeelding te bouwen en te taggen:
+1. Voer de volgende opdracht uit om de image te bouwen en van een tag te voorzien:
 
     ```sh
     docker build --platform <platform> -t <Container registry name>.azurecr.io/classifier:v1 .
     ```
 
-    Vervang `<platform>` door het platform waarop deze container zal draaien. Als je IoT Edge uitvoert op een Raspberry Pi, stel dit dan in op `linux/armhf`, anders stel je dit in op `linux/amd64`.
+    Vervang `<platform>` door het platform waarop deze container wordt uitgevoerd. Als je IoT Edge op een Raspberry Pi uitvoert, stel je dit in op `linux/armhf`, anders stel je dit in op `linux/amd64`.
 
-    > 💁 Als je dit commando uitvoert vanaf het apparaat waarop je IoT Edge draait, zoals een Raspberry Pi, kun je het deel `--platform <platform>` weglaten, omdat het standaard het huidige platform gebruikt.
+    > 💁 If you are running this command from the device you are running IoT Edge from, such as running this from your Raspberry Pi, you can omit the `--platform <platform>` part as it defaults to the current platform.
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Replace `<Container registry name>` with the name you used for your container registry.
 
-    > 💁 Als je Linux of Raspberry Pi OS gebruikt, moet je mogelijk `sudo` gebruiken om dit commando uit te voeren.
+    > 💁 If you are running on Linux or Raspberry Pi OS you nay need to use `sudo` to run this command.
 
-    Docker bouwt de afbeelding en configureert alle benodigde software. De afbeelding wordt vervolgens getagd als `classifier:v1`.
+    Docker will build the image, configuring all the software needed. The image will then be tagged as `classifier:v1`.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker build --platform linux/amd64 -t  fruitqualitydetectorjimb.azurecr.io/classifier:v1 .
@@ -314,19 +315,19 @@ Wat je hebt gedownload van Custom Vision is een DockerFile met instructies over 
      => => naming to fruitqualitydetectorjimb.azurecr.io/classifier:v1
     ```
 
-### Taak - Push je container naar je containerregister
+### Taak - je container naar je containerregister pushen
 
-1. Gebruik het volgende commando om je container naar je containerregister te pushen:
+1. Gebruik de volgende opdracht om je container naar je containerregister te pushen:
 
     ```sh
     docker push <Container registry name>.azurecr.io/classifier:v1
     ```
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Vervang `<Container registry name>` door de naam die je voor je containerregister hebt gebruikt.
 
-    > 💁 Als je Linux gebruikt, moet je mogelijk `sudo` gebruiken om dit commando uit te voeren.
+    > 💁 If you are running Linux you nay need to use `sudo` to run this command.
 
-    De container wordt naar het containerregister gepusht.
+    The container will be pushed to the container registry.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux docker push fruitqualitydetectorjimb.azurecr.io/classifier:v1
@@ -344,14 +345,14 @@ Wat je hebt gedownload van Custom Vision is een DockerFile met instructies over 
     v1: digest: sha256:ea7894652e610de83a5a9e429618e763b8904284253f4fa0c9f65f0df3a5ded8 size: 2423
     ```
 
-1. Om te verifiëren dat de push is gelukt, kun je de containers in je register weergeven met het volgende commando:
+1. Je kunt controleren of het pushen is gelukt door met de volgende opdracht de containers in je register weer te geven:
 
     ```sh
     az acr repository list --output table \
                            --name <Container registry name> 
     ```
 
-    Vervang `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister.
+    Vervang `<Container registry name>` door de naam die je voor je containerregister hebt gebruikt.
 
     ```output
     ➜  d4ccc45da0bb478bad287128e1274c3c.DockerFile.Linux az acr repository list --name fruitqualitydetectorjimb --output table
@@ -362,13 +363,13 @@ Wat je hebt gedownload van Custom Vision is een DockerFile met instructies over 
 
     Je ziet je classifier in de uitvoer staan.
 
-## Implementeer je container
+## Je container implementeren
 
-Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te implementeren, moet je een implementatiemanifest definiëren - een JSON-document dat de modules opsomt die op het edge-apparaat worden geïmplementeerd.
+Je container kan nu op je IoT Edge-apparaat worden geïmplementeerd. Daarvoor moet je een implementatiemanifest definiëren: een JSON-document met een lijst van de modules die op het edge-apparaat worden geïmplementeerd.
 
-### Taak - Maak het implementatiemanifest
+### Taak - het implementatiemanifest maken
 
-1. Maak een nieuw bestand genaamd `deployment.json` ergens op je computer.
+1. Maak een nieuw bestand met de naam `deployment.json` ergens op je computer.
 
 1. Voeg het volgende toe aan dit bestand:
 
@@ -441,13 +442,13 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
     }
     ```
 
-    > 💁 Je kunt dit bestand vinden in de map [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment).
+    > 💁 Je vindt dit bestand in de map [code-deployment/deployment](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-deployment/deployment) .
 
-    Vervang de drie instanties van `<Container registry name>` door de naam die je hebt gebruikt voor je containerregister. Eén bevindt zich in de sectie `ImageClassifier`-module, de andere twee in de sectie `registryCredentials`.
+    Replace the three instances of`<Container registry name>` with the name you used for your container registry. One is in the `ImageClassifier` module section, the other two are in the `registryCredentials` section.
 
-    Vervang `<Container registry password>` in de sectie `registryCredentials` door je containerregisterwachtwoord.
+    Replace `<Container registry password>` in the `registryCredentials` section with your container registry password.
 
-1. Voer vanuit de map met je implementatiemanifest het volgende commando uit:
+1. Voer vanuit de map met je implementatiemanifest de volgende opdracht uit:
 
     ```sh
     az iot edge set-modules --device-id fruit-quality-detector-edge \
@@ -457,15 +458,15 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
 
     Vervang `<hub_name>` door de naam van je IoT Hub.
 
-    De image classifier-module wordt geïmplementeerd op je edge-apparaat.
+    The image classifier module will be deployed to your edge device.
 
-### Taak - Verifieer dat de classifier draait
+### Taak - controleren of de classifier actief is
 
 1. Maak verbinding met het IoT Edge-apparaat:
 
-    * Als je een Raspberry Pi gebruikt om IoT Edge uit te voeren, maak verbinding via ssh vanuit je terminal of via een externe SSH-sessie in VS Code.
-    * Als je IoT Edge uitvoert in een Linux-container op Windows, volg dan de stappen in de [gids voor succesvolle configuratieverificatie](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) om verbinding te maken met het IoT Edge-apparaat.
-    * Als je IoT Edge uitvoert op een virtuele machine, kun je SSH gebruiken naar de machine met de `adminUsername` en `password` die je hebt ingesteld bij het maken van de VM, en met behulp van het IP-adres of de DNS-naam:
+    * Als je IoT Edge op een Raspberry Pi uitvoert, maak je verbinding via SSH vanuit je terminal of via een externe SSH-sessie in VS Code.
+    * Als je IoT Edge uitvoert in een Linux-container op Windows, volg je de stappen in de handleiding [Configuratie succesvol controleren](https://docs.microsoft.com/azure/iot-edge/how-to-install-iot-edge-on-windows?WT.mc_id=academic-17441-jabenn&view=iotedge-2018-06&tabs=powershell#verify-successful-configuration) om verbinding te maken met het IoT Edge-apparaat.
+    * Als je IoT Edge uitvoert op een virtuele machine, kun je via SSH verbinding maken met de machine met `adminUsername` en `password` die je hebt ingesteld bij het maken van de VM, en met het IP-adres of de DNS-naam:
 
         ```sh
         ssh <adminUsername>@<IP address>
@@ -479,15 +480,15 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
 
         Voer je wachtwoord in wanneer daarom wordt gevraagd.
 
-1. Zodra je bent verbonden, voer je het volgende commando uit om de lijst met IoT Edge-modules te krijgen:
+1. Zodra je verbinding hebt, voer je de volgende opdracht uit om de lijst met IoT Edge-modules op te halen:
 
     ```sh
     iotedge list
     ```
 
-    > 💁 Mogelijk moet je dit commando uitvoeren met `sudo`.
+    > 💁 Mogelijk moet je deze opdracht uitvoeren met `sudo`.
 
-    Je ziet de draaiende modules:
+    You will see the running modules:
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge list
@@ -497,13 +498,13 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
     edgeHub          running          Up 42 minutes    mcr.microsoft.com/azureiotedge-hub:1.1
     ```
 
-1. Controleer de logs voor de Image Classifier-module met het volgende commando:
+1. Controleer de logboeken van de module Image classifier met de volgende opdracht:
 
     ```sh
     iotedge logs ImageClassifier
     ```
 
-    > 💁 Mogelijk moet je dit commando uitvoeren met `sudo`.
+    > 💁 Mogelijk moet je deze opdracht uitvoeren met `sudo`.
 
     ```output
     jim@fruit-quality-detector-jimb:~$ iotedge logs ImageClassifier
@@ -521,18 +522,18 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
      * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
     ```
 
-### Taak - Test de image classifier
+### Taak - de imageclassifier testen
 
-1. Je kunt CURL gebruiken om de image classifier te testen met behulp van het IP-adres of de hostnaam van de computer waarop de IoT Edge-agent draait. Zoek het IP-adres:
+1. Je kunt CURL gebruiken om de imageclassifier te testen met het IP-adres of de hostnaam van de computer waarop de IoT Edge-agent wordt uitgevoerd. Zoek het IP-adres op:
 
-    * Als je op dezelfde machine bent als waarop IoT Edge draait, kun je `localhost` gebruiken als hostnaam.
+    * Als je op dezelfde computer zit waarop IoT Edge wordt uitgevoerd, kun je `localhost` als hostnaam gebruiken.
     * Als je een VM gebruikt, kun je het IP-adres of de DNS-naam van de VM gebruiken.
-    * Anders kun je het IP-adres van de machine waarop IoT Edge draait verkrijgen:
-      * Op Windows 10, volg de [gids om je IP-adres te vinden](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * Op macOS, volg de [gids om je IP-adres op een Mac te vinden](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * Op Linux, volg de sectie over het vinden van je privé-IP-adres in de [gids om je IP-adres in Linux te vinden](https://opensource.com/article/18/5/how-find-ip-address-linux).
+    * Anders kun je het IP-adres opvragen van de computer waarop IoT Edge wordt uitgevoerd:
+      * Volg in Windows 10 de handleiding [Je IP-adres zoeken](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * Volg op macOS de handleiding [Je IP-adres zoeken op een Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * Volg op Linux het gedeelte over het vinden van je privé-IP-adres in de handleiding [Je IP-adres zoeken in Linux](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-1. Je kunt de container testen met een lokaal bestand door het volgende curl-commando uit te voeren:
+1. Je kunt de container testen met een lokaal bestand door de volgende curl-opdracht uit te voeren:
 
     ```sh
     curl --location \
@@ -541,9 +542,9 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
          --data-binary '@<file_Name>' 
     ```
 
-    Vervang `<IP address or name>` door het IP-adres of de hostnaam van de computer waarop IoT Edge draait. Vervang `<file_Name>` door de naam van het bestand dat je wilt testen.
+    Vervang `<IP address or name>` door het IP-adres of de hostnaam van de computer waarop IoT Edge wordt uitgevoerd. Vervang `<file_Name>` door de naam van het bestand dat je wilt testen.
 
-    Je ziet de voorspellingsresultaten in de uitvoer:
+    You will see the prediction results in the output:
 
     ```output
     {
@@ -568,50 +569,52 @@ Je container kan nu worden geïmplementeerd op je IoT Edge-apparaat. Om te imple
     }
     ```
 
-    > 💁 Er is hier geen voorspelsleutel nodig, omdat dit geen gebruik maakt van een Azure-resource. In plaats daarvan wordt beveiliging geconfigureerd op het interne netwerk op basis van interne beveiligingsbehoeften, in plaats van te vertrouwen op een openbare eindpunt en een API-sleutel.
+    > 💁 Je hoeft hier geen voorspellingssleutel op te geven, omdat hierbij geen Azure-resource wordt gebruikt. In plaats daarvan wordt de beveiliging op het interne netwerk afgestemd op de interne beveiligingsbehoeften, in plaats van te vertrouwen op een openbaar eindpunt en een API-sleutel.
 
-## Gebruik je IoT Edge-apparaat
+## Je IoT Edge-apparaat gebruiken
 
-Nu je Image Classifier is geïmplementeerd op een IoT Edge-apparaat, kun je het gebruiken vanaf je IoT-apparaat.
+Nu je Image Classifier op een IoT Edge-apparaat is geïmplementeerd, kun je deze vanaf je IoT-apparaat gebruiken.
 
-### Taak - Gebruik je IoT Edge-apparaat
+### Taak - je IoT Edge-apparaat gebruiken
 
-Werk de relevante gids door om afbeeldingen te classificeren met behulp van de IoT Edge-classifier:
+Volg de relevante handleiding om afbeeldingen te classificeren met de IoT Edge-classifier:
 
 * [Arduino - Wio Terminal](wio-terminal.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer.md)
+* [Computer met één printplaat - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer.md)
 
-### Model opnieuw trainen
+### Het model opnieuw trainen
 
-Een van de nadelen van het uitvoeren van image classifiers op IoT Edge is dat ze niet zijn verbonden met je Custom Vision-project. Als je kijkt naar het tabblad **Voorspellingen** in Custom Vision, zie je niet de afbeeldingen die zijn geclassificeerd met de Edge-gebaseerde classifier.
+Een van de nadelen van het uitvoeren van imageclassifiers op IoT Edge is dat ze niet verbonden zijn met je Custom Vision-project. Als je in Custom Vision naar het tabblad **Voorspellingen** kijkt, zie je daar geen afbeeldingen die met de edge-classifier zijn geclassificeerd.
 
-Dit is het verwachte gedrag - afbeeldingen worden niet naar de cloud verzonden voor classificatie, dus ze zijn niet beschikbaar in de cloud. Een van de voordelen van het gebruik van IoT Edge is privacy, waardoor wordt gegarandeerd dat afbeeldingen je netwerk niet verlaten. Een ander voordeel is dat je offline kunt werken, zonder afhankelijk te zijn van het uploaden van afbeeldingen wanneer het apparaat geen internetverbinding heeft. Het nadeel is het verbeteren van je model - je zou een andere manier moeten implementeren om afbeeldingen op te slaan die handmatig opnieuw kunnen worden geclassificeerd om de image classifier te verbeteren en opnieuw te trainen.
+Dit is te verwachten: afbeeldingen worden niet naar de cloud gestuurd om te worden geclassificeerd en zijn daarom niet beschikbaar in de cloud. Een van de voordelen van IoT Edge is privacy: afbeeldingen verlaten je netwerk niet. Een ander voordeel is dat je offline kunt werken, zonder afhankelijk te zijn van het uploaden van afbeeldingen wanneer het apparaat geen internetverbinding heeft. Het nadeel is dat je je model moeilijker kunt verbeteren: je moet een andere manier implementeren om afbeeldingen op te slaan, zodat ze handmatig opnieuw kunnen worden geclassificeerd om de imageclassifier te verbeteren en opnieuw te trainen.
 
-✅ Denk na over manieren om afbeeldingen te uploaden om de classifier opnieuw te trainen.
+✅ Bedenk manieren om afbeeldingen te uploaden om de classifier opnieuw te trainen.
 
 ---
 
 ## 🚀 Uitdaging
 
-AI-modellen uitvoeren op edge-apparaten kan sneller zijn dan in de cloud - de netwerkhop is korter. Ze kunnen ook langzamer zijn omdat de hardware die het model uitvoert mogelijk niet zo krachtig is als de cloud.
+AI-modellen uitvoeren op edge-apparaten kan sneller zijn dan in de cloud, omdat de netwerkverbinding korter is. Het kan ook langzamer zijn, omdat de hardware waarop het model wordt uitgevoerd mogelijk niet zo krachtig is als de cloud.
 
-Doe wat metingen en vergelijk of de oproep naar je edge-apparaat sneller of langzamer is dan de oproep naar de cloud? Denk na over redenen om het verschil, of het gebrek aan verschil, te verklaren. Onderzoek manieren om AI-modellen sneller uit te voeren op de edge met behulp van gespecialiseerde hardware.
+Voer enkele tijdmetingen uit en vergelijk of een aanroep naar je edge-apparaat sneller of langzamer is dan een aanroep naar de cloud. Bedenk mogelijke redenen voor het verschil, of het ontbreken daarvan. Onderzoek manieren om AI-modellen op edge-apparaten sneller uit te voeren met gespecialiseerde hardware.
 
 ## Quiz na de les
 
 [Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/34)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-* Lees meer over containers op de [OS-niveau virtualisatiepagina op Wikipedia](https://wikipedia.org/wiki/OS-level_virtualization).
-* Lees meer over edge computing, met de nadruk op hoe 5G kan helpen edge computing uit te breiden in het [wat is edge computing en waarom is het belangrijk? artikel op NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-its-changing-the-network.html)
-* Leer meer over het uitvoeren van AI-diensten in IoT Edge door te kijken naar de [leer hoe je Azure IoT Edge kunt gebruiken op een vooraf gebouwde AI-dienst op de Edge om taalherkenning te doen aflevering van Learn Live op Microsoft Channel9](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
+* Lees meer over containers op de [Wikipedia-pagina over virtualisatie op besturingssysteemniveau](https://wikipedia.org/wiki/OS-level_virtualization)
+* Lees meer over edge computing, met nadruk op hoe 5G kan bijdragen aan de uitbreiding ervan, in het artikel [Wat is edge computing en waarom is het belangrijk? op NetworkWorld](https://www.networkworld.com/article/3224893/what-is-edge-computing-and-how-it-s-changing-the-network.html)
+* Bekijk de video [Leer Azure IoT Edge gebruiken met een vooraf gebouwde AI-service op Edge voor taaldetectie](https://channel9.msdn.com/Shows/Learn-Live/Sharpen-Your-AI-Edge-Skills-Episode-4-Learn-How-to-Use-Azure-IoT-Edge-on-a-Pre-Built-AI-Service-on-t?WT.mc_id=academic-17441-jabenn)
 
 ## Opdracht
 
-[Voer andere diensten uit op de edge](assignment.md)
+[Andere services op de edge uitvoeren](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

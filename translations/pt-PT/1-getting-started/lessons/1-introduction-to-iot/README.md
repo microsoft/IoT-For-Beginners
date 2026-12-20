@@ -1,16 +1,16 @@
-# Introdução ao IoT
+# Introdução à IoT
 
-![Uma visão geral ilustrada desta lição](../../../../../translated_images/pt-PT/lesson-1.2606670fa61ee904.webp)
+![Visão geral desta lição em sketchnote](../../../../../translated_images/pt-PT/lesson-1.2606670fa61ee904.webp)
 
-> Ilustração por [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para uma versão maior.
+> Sketchnote de [Nitya Narasimhan](https://github.com/nitya). Clique na imagem para ver uma versão maior.
 
-Esta lição foi apresentada como parte da série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) do [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). A lição foi dividida em 2 vídeos - uma aula de 1 hora e uma sessão de perguntas e respostas de 1 hora, explorando mais a fundo partes da lição e respondendo a dúvidas.
+Esta lição foi lecionada como parte da série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) do [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). A lição foi lecionada em 2 vídeos: uma sessão de 1 hora e uma hora de atendimento, que aprofundou partes da lição e respondeu a perguntas.
 
-[![Lição 1: Introdução ao IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
+[![Lição 1: Introdução à IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Lição 1: Introdução ao IoT - Sessão de perguntas e respostas](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Lição 1: Introdução à IoT — sessão de atendimento](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
-> 🎥 Clique nas imagens acima para assistir aos vídeos
+> 🎥 Clique nas imagens acima para ver os vídeos
 
 ## Questionário pré-aula
 
@@ -18,196 +18,198 @@ Esta lição foi apresentada como parte da série [Hello IoT](https://youtube.co
 
 ## Introdução
 
-Esta lição aborda alguns dos tópicos introdutórios sobre a Internet das Coisas (IoT) e ajuda você a configurar o seu hardware.
+Esta lição aborda alguns dos tópicos introdutórios relacionados com a Internet das Coisas e ajuda-o a começar a configurar o seu hardware.
 
-Nesta lição, abordaremos:
+Nesta lição, vamos abordar:
 
-* [O que é a 'Internet das Coisas'?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Dispositivos IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Configurar o seu dispositivo](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Aplicações do IoT](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Exemplos de dispositivos IoT ao seu redor](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [O que é a «Internet das Coisas»?](#what-is-the-internet-of-things)
+* [Dispositivos IoT](#iot-devices)
+* [Configurar o seu dispositivo](#set-up-your-device)
+* [Aplicações da IoT](#applications-of-iot)
+* [Exemplos de dispositivos IoT que poderá ter por perto](#examples-of-iot-devices-you-may-have-around-you)
 
-## O que é a 'Internet das Coisas'?
+## O que é a «Internet das Coisas»?
 
-O termo 'Internet das Coisas' foi cunhado por [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) em 1999, para se referir à conexão da Internet com o mundo físico por meio de sensores. Desde então, o termo tem sido usado para descrever qualquer dispositivo que interaja com o mundo físico ao seu redor, seja coletando dados de sensores ou realizando interações no mundo real por meio de atuadores (dispositivos que fazem algo, como ligar um interruptor ou acender um LED), geralmente conectados a outros dispositivos ou à Internet.
+O termo «Internet das Coisas» foi criado por [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) em 1999, para designar a ligação da Internet ao mundo físico através de sensores. Desde então, o termo tem sido usado para descrever qualquer dispositivo que interaja com o mundo físico à sua volta, quer recolhendo dados de sensores, quer proporcionando interações com o mundo real através de atuadores (dispositivos que fazem algo como ligar um interruptor ou acender um LED), geralmente ligados a outros dispositivos ou à Internet.
 
-> **Sensores** coletam informações do mundo, como medir velocidade, temperatura ou localização.
+> **Os sensores** recolhem informações do mundo, como a velocidade, a temperatura ou a localização.
 >
-> **Atuadores** convertem sinais elétricos em interações no mundo real, como acionar um interruptor, ligar luzes, emitir sons ou enviar sinais de controle para outros dispositivos, por exemplo, para ligar uma tomada.
+> **Os atuadores** convertem sinais elétricos em interações com o mundo real, como acionar um interruptor, acender luzes, produzir sons ou enviar sinais de controlo para outro hardware, por exemplo, para ligar uma tomada elétrica.
 
-IoT como área tecnológica vai além de dispositivos - inclui serviços baseados na nuvem que podem processar os dados dos sensores ou enviar comandos para atuadores conectados a dispositivos IoT. Também inclui dispositivos que não possuem ou não precisam de conectividade com a Internet, frequentemente chamados de dispositivos de borda. Estes são dispositivos que podem processar e responder aos dados dos sensores por conta própria, geralmente usando modelos de IA treinados na nuvem.
+A IoT, enquanto área tecnológica, é mais do que apenas dispositivos: inclui serviços na cloud que podem processar os dados dos sensores ou enviar pedidos aos atuadores ligados a dispositivos IoT. Inclui também dispositivos que não têm ou não precisam de ligação à Internet, muitas vezes chamados dispositivos de edge. Estes dispositivos conseguem processar e responder aos dados dos sensores por si próprios, normalmente recorrendo a modelos de IA treinados na cloud.
 
-IoT é um campo tecnológico em rápido crescimento. Estima-se que, até o final de 2020, 30 bilhões de dispositivos IoT estavam implantados e conectados à Internet. Olhando para o futuro, estima-se que, até 2025, os dispositivos IoT estarão coletando quase 80 zettabytes de dados, ou 80 trilhões de gigabytes. Isso é muito dado!
+A IoT é uma área tecnológica em rápido crescimento. Estima-se que, no final de 2020, estivessem implementados e ligados à Internet 30 mil milhões de dispositivos IoT. Olhando para o futuro, estima-se que, em 2025, os dispositivos IoT recolham quase 80 zettabytes de dados, ou 80 biliões de gigabytes. É uma enorme quantidade de dados!
 
-![Um gráfico mostrando o aumento de dispositivos IoT ativos ao longo do tempo, de menos de 5 bilhões em 2015 para mais de 30 bilhões em 2025](../../../../../images/connected-iot-devices.svg)
+![Gráfico que mostra o número de dispositivos IoT ativos ao longo do tempo, com uma tendência crescente de menos de 5 mil milhões em 2015 para mais de 30 mil milhões em 2025](../../../../../images/connected-iot-devices.svg)
 
-✅ Faça uma pequena pesquisa: Quanto dos dados gerados por dispositivos IoT é realmente utilizado e quanto é desperdiçado? Por que tantos dados são ignorados?
+✅ Pesquise um pouco: que parte dos dados gerados pelos dispositivos IoT é realmente utilizada e que parte é desperdiçada? Porque é que tantos dados são ignorados?
 
-Esses dados são a chave para o sucesso do IoT. Para ser um desenvolvedor de IoT bem-sucedido, você precisa entender quais dados coletar, como coletá-los, como tomar decisões com base neles e como usar essas decisões para interagir com o mundo físico, se necessário.
+Estes dados são fundamentais para o sucesso da IoT. Para ser um programador de IoT bem-sucedido, tem de compreender que dados precisa de recolher, como os recolher, como tomar decisões com base neles e como usar essas decisões para interagir com o mundo físico, se necessário.
 
 ## Dispositivos IoT
 
-O **T** em IoT significa **Things** (Coisas) - dispositivos que interagem com o mundo físico ao seu redor, seja coletando dados de sensores ou realizando interações no mundo real por meio de atuadores.
+O **T** em IoT significa **Things** — dispositivos que interagem com o mundo físico à sua volta, quer recolhendo dados de sensores, quer proporcionando interações com o mundo real através de atuadores.
 
-Dispositivos para uso comercial ou de produção, como rastreadores de fitness para consumidores ou controladores de máquinas industriais, geralmente são feitos sob medida. Eles utilizam placas de circuito personalizadas, talvez até processadores personalizados, projetados para atender às necessidades de uma tarefa específica, seja ser pequeno o suficiente para caber no pulso ou robusto o suficiente para operar em ambientes de alta temperatura, alta pressão ou alta vibração.
+Os dispositivos destinados à produção ou à utilização comercial, como os monitores de atividade física para consumidores ou os controladores de máquinas industriais, são normalmente feitos à medida. Utilizam placas de circuitos personalizadas, talvez até processadores personalizados, concebidos para satisfazer as necessidades de uma tarefa específica, quer se trate de serem suficientemente pequenos para caberem num pulso ou suficientemente resistentes para funcionarem num ambiente fabril com temperaturas elevadas, grande pressão ou muita vibração.
 
-Como desenvolvedor aprendendo sobre IoT ou criando um protótipo de dispositivo, você precisará começar com um kit de desenvolvimento. Estes são dispositivos IoT de uso geral projetados para desenvolvedores, frequentemente com recursos que não estariam presentes em um dispositivo de produção, como pinos externos para conectar sensores ou atuadores, hardware para suporte à depuração ou recursos adicionais que aumentariam o custo desnecessariamente em uma produção em larga escala.
+Enquanto programador que está a aprender sobre IoT ou a criar um protótipo de dispositivo, terá de começar por um kit de desenvolvimento. Estes são dispositivos IoT de uso geral, concebidos para serem utilizados por programadores, e muitas vezes incluem funcionalidades que não existiriam num dispositivo de produção, como um conjunto de pinos externos para ligar sensores ou atuadores, hardware para suportar a depuração ou recursos adicionais que aumentariam desnecessariamente o custo numa produção em grande escala.
 
-Esses kits de desenvolvimento geralmente se dividem em duas categorias - microcontroladores e computadores de placa única. Eles serão apresentados aqui, e entraremos em mais detalhes na próxima lição.
+Estes kits de desenvolvimento dividem-se geralmente em duas categorias: microcontroladores e computadores de placa única. Vamos apresentá-los aqui e abordá-los com mais detalhe na próxima lição.
 
-> 💁 O seu telemóvel também pode ser considerado um dispositivo IoT de uso geral, com sensores e atuadores integrados, sendo que diferentes aplicações utilizam esses sensores e atuadores de maneiras diferentes com serviços na nuvem. Você pode até encontrar alguns tutoriais de IoT que usam uma aplicação de telemóvel como dispositivo IoT.
+> 💁 O seu telemóvel também pode ser considerado um dispositivo IoT de uso geral, com sensores e atuadores incorporados. As diferentes aplicações utilizam esses sensores e atuadores de diferentes formas e com diferentes serviços na cloud. Existem até tutoriais de IoT que utilizam uma aplicação de telemóvel como dispositivo IoT.
 
 ### Microcontroladores
 
-Um microcontrolador (também chamado de MCU, abreviação de microcontroller unit) é um pequeno computador composto por:
+Um microcontrolador (também designado por MCU, abreviatura de microcontroller unit) é um pequeno computador constituído por:
 
-🧠 Um ou mais processadores centrais (CPUs) - o 'cérebro' do microcontrolador que executa o seu programa
+🧠 Uma ou mais unidades centrais de processamento (CPUs) — o «cérebro» do microcontrolador, que executa o seu programa
 
-💾 Memória (RAM e memória de programa) - onde o seu programa, dados e variáveis são armazenados
+💾 Memória (RAM e memória de programa) — onde são armazenados o seu programa, os dados e as variáveis
 
-🔌 Conexões de entrada/saída (I/O) programáveis - para comunicação com periféricos externos (dispositivos conectados), como sensores e atuadores
+Entrada/saída (I/O) — ligações para comunicar com periféricos externos (dispositivos ligados) como sensores e atuadores
 
-Os microcontroladores são dispositivos de computação de baixo custo, com preços médios para aqueles usados em hardware personalizado caindo para cerca de US$0,50, e alguns dispositivos custando apenas US$0,03. Kits de desenvolvimento podem começar a partir de US$4, com os custos aumentando à medida que mais recursos são adicionados. O [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), um kit de desenvolvimento de microcontrolador da [Seeed Studios](https://www.seeedstudio.com) que possui sensores, atuadores, WiFi e uma tela, custa cerca de US$30.
+Os microcontroladores são normalmente dispositivos informáticos de baixo custo, com os preços médios dos utilizados em hardware personalizado a descer para cerca de US$0.50, e alguns dispositivos custam apenas US$0.03. Os kits de desenvolvimento podem custar apenas US$4, aumentando o custo à medida que adiciona mais funcionalidades. O [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), um kit de desenvolvimento com microcontrolador da [Seeed studios](https://www.seeedstudio.com) que inclui sensores, atuadores, Wi-Fi e um ecrã, custa cerca de US$30.
 
 ![Um Wio Terminal](../../../../../translated_images/pt-PT/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Ao pesquisar na Internet por microcontroladores, tenha cuidado ao procurar pelo termo **MCU**, pois isso trará muitos resultados relacionados ao Universo Cinematográfico da Marvel, e não a microcontroladores.
+> 💁 Ao pesquisar microcontroladores na Internet, tenha cuidado ao pesquisar pelo termo **MCU** , pois os resultados serão sobretudo sobre o Universo Cinematográfico da Marvel, e não sobre microcontroladores.
 
-Os microcontroladores são projetados para serem programados para realizar um número limitado de tarefas muito específicas, em vez de serem computadores de uso geral como PCs ou Macs. Exceto em cenários muito específicos, você não pode conectar um monitor, teclado e rato e usá-los para tarefas gerais.
+Os microcontroladores são concebidos para serem programados para executar um número limitado de tarefas muito específicas, em vez de serem computadores de uso geral, como os PCs ou os Macs. Exceto em situações muito específicas, não é possível ligar-lhes um monitor, um teclado e um rato e utilizá-los para tarefas de uso geral.
 
-Os kits de desenvolvimento de microcontroladores geralmente vêm com sensores e atuadores adicionais integrados. A maioria das placas terá um ou mais LEDs que você pode programar, juntamente com outros dispositivos, como conectores padrão para adicionar mais sensores ou atuadores usando os ecossistemas de vários fabricantes ou sensores integrados (geralmente os mais populares, como sensores de temperatura). Alguns microcontroladores possuem conectividade sem fios integrada, como Bluetooth ou WiFi, ou têm microcontroladores adicionais na placa para adicionar essa conectividade.
+Os kits de desenvolvimento com microcontroladores costumam incluir sensores e atuadores adicionais integrados. A maioria das placas inclui um ou mais LEDs que pode programar, bem como outros dispositivos, como conectores padrão para adicionar mais sensores ou atuadores através dos ecossistemas de vários fabricantes, ou sensores integrados (normalmente os mais populares, como os sensores de temperatura). Alguns microcontroladores têm conectividade sem fios integrada, como Bluetooth ou Wi-Fi, ou incluem microcontroladores adicionais na placa para acrescentar essa conectividade.
 
-> 💁 Os microcontroladores geralmente são programados em C/C++.
+> 💁 Os microcontroladores são normalmente programados em C/C++.
 
 ### Computadores de placa única
 
-Um computador de placa única é um pequeno dispositivo de computação que contém todos os elementos de um computador completo em uma única placa pequena. Estes dispositivos possuem especificações próximas a um PC ou Mac de secretária ou portátil, executam um sistema operativo completo, mas são menores, consomem menos energia e são substancialmente mais baratos.
+Um computador de placa única é um pequeno dispositivo informático que reúne todos os elementos de um computador completo numa única placa pequena. Tem especificações próximas das de um PC ou Mac de secretária ou portátil e executa um sistema operativo completo, mas é pequeno, consome menos energia e é consideravelmente mais barato.
 
 ![Um Raspberry Pi 4](../../../../../translated_images/pt-PT/raspberry-pi-4.fd4590d308c3d456.webp)
 
 O Raspberry Pi é um dos computadores de placa única mais populares.
 
-Assim como um microcontrolador, os computadores de placa única possuem uma CPU, memória e pinos de entrada/saída, mas têm recursos adicionais, como um chip gráfico para permitir a conexão de monitores, saídas de áudio e portas USB para conectar teclados, ratos e outros dispositivos USB padrão, como webcams ou armazenamento externo. Os programas são armazenados em cartões SD ou discos rígidos, juntamente com um sistema operativo, em vez de um chip de memória integrado na placa.
+Tal como um microcontrolador, os computadores de placa única têm uma CPU, memória e pinos de entrada/saída, mas incluem funcionalidades adicionais, como um chip gráfico que permite ligar monitores, saídas de áudio e portas USB para ligar teclados, ratos e outros dispositivos USB padrão, como webcams ou unidades de armazenamento externas. Os programas são armazenados em cartões SD ou discos rígidos juntamente com um sistema operativo, em vez de ficarem num chip de memória integrado na placa.
 
-> 🎓 Você pode pensar em um computador de placa única como uma versão menor e mais barata do PC ou Mac que está a usar, com a adição de pinos GPIO (entrada/saída de uso geral) para interagir com sensores e atuadores.
+> 🎓 Pode pensar num computador de placa única como uma versão mais pequena e barata do PC ou Mac em que está a ler isto, com a adição de pinos GPIO para (entrada de uso geral/saída) interagir com sensores e atuadores.
 
-Os computadores de placa única são computadores completos, por isso podem ser programados em qualquer linguagem. Os dispositivos IoT geralmente são programados em Python.
+Os computadores de placa única são computadores completos, pelo que podem ser programados em qualquer linguagem. Os dispositivos IoT são normalmente programados em Python.
 
-### Escolha de hardware para as próximas lições
+### Opções de hardware para as restantes lições
 
-Todas as lições subsequentes incluem tarefas usando um dispositivo IoT para interagir com o mundo físico e comunicar com a nuvem. Cada lição suporta 3 opções de dispositivos - Arduino (usando um Seeed Studios Wio Terminal) ou um computador de placa única, seja um dispositivo físico (um Raspberry Pi 4) ou um computador de placa única virtual executado no seu PC ou Mac.
+Todas as lições seguintes incluem exercícios que utilizam um dispositivo IoT para interagir com o mundo físico e comunicar com a cloud. Cada lição suporta 3 opções de dispositivos: Arduino (utilizando um Wio Terminal da Seeed Studios)ou um computador de placa única, que pode ser um dispositivo físico (um Raspberry Pi 4) ou um computador de placa única virtual executado no seu PC ou Mac.
 
-Você pode ler sobre o hardware necessário para concluir todas as tarefas no [guia de hardware](../../../hardware.md).
+Pode consultar o guia de hardware para saber de que hardware precisa para concluir todos os exercícios [guia de hardware](../../../hardware.md).
 
-> 💁 Não é necessário adquirir nenhum hardware IoT para concluir as tarefas, você pode fazer tudo usando um computador de placa única virtual.
+> 💁 Não precisa de comprar hardware IoT para concluir os exercícios; pode fazer tudo utilizando um computador de placa única virtual.
 
-A escolha do hardware depende de você - depende do que tem disponível em casa ou na escola e da linguagem de programação que conhece ou planeia aprender. Ambas as variantes de hardware usarão o mesmo ecossistema de sensores, então, se começar com uma, pode mudar para a outra sem precisar substituir a maior parte do kit. O computador de placa única virtual será equivalente a aprender em um Raspberry Pi, com a maior parte do código transferível para o Pi caso eventualmente adquira um dispositivo e sensores.
+A escolha do hardware é sua: depende do que tem disponível em casa ou na escola e da linguagem de programação que conhece ou pretende aprender. Ambas as variantes de hardware utilizarão o mesmo ecossistema de sensores. Assim, se começar por uma opção, poderá mudar para a outra sem ter de substituir a maior parte do kit. O computador de placa única virtual equivale a aprender com um Raspberry Pi, e a maior parte do código poderá ser transferida para o Pi se, mais tarde, adquirir um dispositivo e sensores.
 
 ### Kit de desenvolvimento Arduino
 
-Se estiver interessado em aprender desenvolvimento de microcontroladores, pode concluir as tarefas usando um dispositivo Arduino. Será necessário ter um conhecimento básico de programação em C/C++, pois as lições ensinarão apenas o código relevante para o framework Arduino, os sensores e atuadores utilizados e as bibliotecas que interagem com a nuvem.
+Se tiver interesse em aprender a desenvolver para microcontroladores, pode concluir os exercícios utilizando um dispositivo Arduino. Terá de ter conhecimentos básicos de programação em C/C++; as lições ensinarão apenas o código relevante para a plataforma Arduino, os sensores e atuadores utilizados e as bibliotecas que comunicam com a cloud.
 
-As tarefas usarão o [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) com a [extensão PlatformIO para desenvolvimento de microcontroladores](https://platformio.org). Também pode usar o Arduino IDE se já tiver experiência com esta ferramenta, mas as instruções não serão fornecidas.
+Nos exercícios, será utilizado o [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) com a [extensão PlatformIO para desenvolvimento de microcontroladores](https://platformio.org). Também pode utilizar o Arduino IDE, se já tiver experiência com esta ferramenta, mas não serão fornecidas instruções.
 
-### Kit de desenvolvimento de computador de placa única
+### Kit de desenvolvimento com computador de placa única
 
-Se estiver interessado em aprender desenvolvimento IoT usando computadores de placa única, pode concluir as tarefas usando um Raspberry Pi ou um dispositivo virtual executado no seu PC ou Mac.
+Se tiver interesse em aprender a desenvolver para IoT com computadores de placa única, pode concluir os exercícios utilizando um Raspberry Pi ou um dispositivo virtual executado no seu PC ou Mac.
 
-Será necessário ter um conhecimento básico de programação em Python, pois as lições ensinarão apenas o código relevante para os sensores e atuadores utilizados e as bibliotecas que interagem com a nuvem.
+Terá de ter conhecimentos básicos de programação em Python, pois as lições ensinarão apenas o código relevante para os sensores e atuadores utilizados e para as bibliotecas que comunicam com a cloud.
 
-> 💁 Se quiser aprender a programar em Python, confira as seguintes séries de vídeos:
+> 💁 Se quiser aprender a programar em Python, consulte estas duas séries de vídeos:
 >
-> * [Python para iniciantes](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Mais Python para iniciantes](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Python para principiantes](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
+> * [Mais Python para principiantes](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-As tarefas usarão o [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+Nos exercícios, será utilizado o [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Se estiver a usar um Raspberry Pi, pode executar o Pi com a versão completa do sistema operativo Raspberry Pi OS e fazer toda a programação diretamente no Pi usando [a versão do VS Code para Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), ou executar o Pi como um dispositivo sem cabeça e programar a partir do seu PC ou Mac usando o VS Code com a [extensão Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), que permite conectar-se ao Pi e editar, depurar e executar código como se estivesse a programar diretamente nele.
+Se estiver a utilizar um Raspberry Pi, pode executá-lo com a versão completa para computador de secretária do Raspberry Pi OS e programar diretamente no Pi utilizando [a versão do VS Code para Raspberry Pi OS](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), ou executá-lo como um dispositivo sem interface gráfica e programar a partir do seu PC ou Mac, utilizando o VS Code com a [extensão Remote SSH](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) que lhe permite ligar-se ao Pi e editar, depurar e executar código como se estivesse a programar diretamente nele.
 
-Se optar pelo dispositivo virtual, programará diretamente no seu computador. Em vez de acessar sensores e atuadores, usará uma ferramenta para simular este hardware, fornecendo valores de sensores que pode definir e mostrando os resultados dos atuadores no ecrã.
+Se optar pelo dispositivo virtual, programará diretamente no seu computador. Em vez de aceder a sensores e atuadores, utilizará uma ferramenta para simular este hardware, fornecendo valores de sensores que pode definir e mostrando no ecrã os resultados dos atuadores.
 
 ## Configurar o seu dispositivo
 
-Antes de começar a programar o seu dispositivo IoT, será necessário realizar uma pequena configuração. Siga as instruções relevantes abaixo, dependendo do dispositivo que irá utilizar.
-> 💁 Se ainda não tens um dispositivo, consulta o [guia de hardware](../../../hardware.md) para te ajudar a decidir qual dispositivo vais usar e que hardware adicional precisas de adquirir. Não é necessário comprar hardware, pois todos os projetos podem ser executados em hardware virtual.
-Estas instruções incluem links para websites de terceiros dos criadores do hardware ou ferramentas que irá utilizar. Isto garante que está sempre a usar as instruções mais atualizadas para as várias ferramentas e hardware.
+Antes de começar a programar o seu dispositivo IoT, terá de fazer algumas configurações. Siga as instruções relevantes abaixo, consoante o dispositivo que vai utilizar.
 
-Siga o guia relevante para configurar o seu dispositivo e completar um projeto 'Hello World'. Este será o primeiro passo para criar uma luz noturna IoT ao longo das 4 lições desta parte introdutória.
+> 💁 Se ainda não tiver um dispositivo, consulte o [guia de hardware](../../../hardware.md) para ajudar a decidir que dispositivo vai utilizar e que hardware adicional precisa de comprar. Não precisa de comprar hardware, pois todos os projetos podem ser executados em hardware virtual.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Computador de placa única - Raspberry Pi](pi.md)
-* [Computador de placa única - Dispositivo virtual](virtual-device.md)
+Estas instruções incluem ligações para sites de terceiros, criados pelos fabricantes do hardware ou das ferramentas que vai utilizar. Assim, poderá ter a certeza de que está sempre a seguir as instruções mais atualizadas para as várias ferramentas e para o hardware.
 
-✅ Irá utilizar o VS Code tanto para Arduino como para computadores de placa única. Se nunca utilizou esta ferramenta antes, leia mais sobre ela no [site do VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Siga o guia relevante para configurar o seu dispositivo e concluir um projeto «Hello World». Este será o primeiro passo para criar uma luz noturna IoT ao longo das 4 lições desta parte introdutória.
+
+* [Arduino — Wio Terminal](wio-terminal.md)
+* [Computador de placa única — Raspberry Pi](pi.md)
+* [Computador de placa única — dispositivo virtual](virtual-device.md)
+
+✅ Vai utilizar o VS Code tanto para Arduino como para computadores de placa única. Se ainda não o utilizou, saiba mais no [site do VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## Aplicações da IoT
 
-A IoT abrange uma vasta gama de casos de uso, divididos em alguns grupos principais:
+A IoT abrange uma enorme variedade de casos de utilização, distribuídos por alguns grandes grupos:
 
-* IoT para consumidores
+* IoT de consumo
 * IoT comercial
 * IoT industrial
-* IoT de infraestrutura
+* IoT de infraestruturas
 
-✅ Faça uma pequena pesquisa: Para cada uma das áreas descritas abaixo, encontre um exemplo concreto que não esteja mencionado no texto.
+✅ Faça uma pequena pesquisa: para cada uma das áreas descritas abaixo, encontre um exemplo concreto que não seja referido no texto.
 
-### IoT para consumidores
+### IoT de consumo
 
-IoT para consumidores refere-se a dispositivos IoT que os consumidores compram e utilizam em casa. Alguns destes dispositivos são extremamente úteis, como altifalantes inteligentes, sistemas de aquecimento inteligentes e aspiradores robóticos. Outros têm uma utilidade questionável, como torneiras controladas por voz que depois não podem ser desligadas porque o controlo por voz não consegue ouvir devido ao som da água a correr.
+A IoT de consumo refere-se a dispositivos IoT que os consumidores compram e utilizam em casa. Alguns destes dispositivos são extremamente úteis, como colunas inteligentes, sistemas de aquecimento inteligentes e aspiradores robóticos. A utilidade de outros é questionável, como as torneiras controladas por voz, que depois não se conseguem desligar porque o controlo por voz não consegue ouvir-nos por cima do som da água a correr.
 
-Os dispositivos IoT para consumidores estão a capacitar as pessoas a fazer mais no seu ambiente, especialmente os 1 bilião de pessoas que têm uma deficiência. Aspiradores robóticos podem proporcionar pisos limpos a pessoas com problemas de mobilidade que não conseguem aspirar sozinhas, fornos controlados por voz permitem que pessoas com visão limitada ou dificuldades motoras aqueçam os seus fornos apenas com a voz, monitores de saúde permitem que pacientes acompanhem condições crónicas com atualizações mais regulares e detalhadas sobre o seu estado. Estes dispositivos estão a tornar-se tão comuns que até crianças pequenas os utilizam como parte do seu dia-a-dia, por exemplo, estudantes que fazem ensino virtual durante a pandemia de COVID a definir temporizadores em dispositivos inteligentes para acompanhar o trabalho escolar ou alarmes para lembrar reuniões de aulas.
+Os dispositivos IoT de consumo permitem às pessoas fazer mais no seu ambiente, em especial às mil milhões de pessoas com deficiência. Os aspiradores robóticos podem proporcionar pisos limpos a pessoas com mobilidade reduzida que não conseguem aspirar sozinhas; os fornos controlados por voz permitem a pessoas com visão ou controlo motor limitados aquecer os fornos apenas com a voz; e os monitores de saúde podem permitir aos pacientes acompanhar por si próprios doenças crónicas, com atualizações mais regulares e detalhadas sobre o seu estado. Estes dispositivos estão a tornar-se tão omnipresentes que até as crianças pequenas os utilizam no dia a dia. Por exemplo, durante a pandemia de COVID, alunos que tinham aulas virtuais programavam temporizadores em dispositivos domésticos inteligentes para acompanharem os trabalhos escolares ou alarmes para os lembrarem das próximas aulas.
 
-✅ Que dispositivos IoT para consumidores tem consigo ou em sua casa?
+✅ Que dispositivos IoT de consumo tem consigo ou em casa?
 
 ### IoT comercial
 
-IoT comercial abrange o uso de IoT no local de trabalho. Num ambiente de escritório, podem existir sensores de ocupação e detetores de movimento para gerir a iluminação e o aquecimento, mantendo as luzes e o calor desligados quando não são necessários, reduzindo custos e emissões de carbono. Numa fábrica, dispositivos IoT podem monitorizar perigos de segurança, como trabalhadores sem capacetes ou níveis de ruído perigosos. No comércio, dispositivos IoT podem medir a temperatura de armazenamento a frio, alertando o proprietário da loja se um frigorífico ou congelador estiver fora da faixa de temperatura necessária, ou podem monitorizar itens nas prateleiras para direcionar os funcionários a reabastecer produtos vendidos. A indústria de transportes está a depender cada vez mais da IoT para monitorizar a localização de veículos, rastrear quilometragem em estrada para cobrança de utilizadores, acompanhar horas de condução e cumprimento de pausas, ou notificar funcionários quando um veículo está a aproximar-se de um depósito para preparar o carregamento ou descarregamento.
+A IoT comercial abrange a utilização da IoT no local de trabalho. Num escritório, podem existir sensores de ocupação e detetores de movimento para gerir a iluminação e o aquecimento, mantendo as luzes e o aquecimento desligados sempre que não são necessários, o que reduz os custos e as emissões de carbono. Numa fábrica, os dispositivos IoT podem detetar riscos de segurança, como trabalhadores sem capacete ou níveis de ruído perigosos. No comércio, os dispositivos IoT podem medir a temperatura das câmaras frigoríficas, alertando o proprietário da loja se um frigorífico ou congelador estiver fora do intervalo de temperatura exigido, ou podem monitorizar os artigos nas prateleiras para indicar aos funcionários quais os produtos que é preciso repor. A indústria dos transportes depende cada vez mais da IoT para monitorizar a localização dos veículos, registar a quilometragem percorrida na estrada para efeitos de cobrança pela utilização das vias, acompanhar as horas de condução e o cumprimento das pausas, ou avisar os funcionários quando um veículo se aproxima de um depósito, para prepararem a carga ou a descarga.
 
-✅ Que dispositivos IoT comerciais tem na sua escola ou local de trabalho?
+✅ Que dispositivos IoT comerciais existem na sua escola ou local de trabalho?
 
 ### IoT industrial (IIoT)
 
-IoT industrial, ou IIoT, é o uso de dispositivos IoT para controlar e gerir máquinas em grande escala. Isto abrange uma ampla gama de casos de uso, desde fábricas até agricultura digital.
+A IoT industrial, ou IIoT, consiste na utilização de dispositivos IoT para controlar e gerir maquinaria em grande escala. Abrange uma vasta gama de aplicações, desde fábricas à agricultura digital.
 
-As fábricas utilizam dispositivos IoT de várias formas. Máquinas podem ser monitorizadas com múltiplos sensores para acompanhar coisas como temperatura, vibração e velocidade de rotação. Estes dados podem ser monitorizados para permitir que a máquina seja desligada se ultrapassar certos limites - por exemplo, se estiver demasiado quente e for desligada. Estes dados também podem ser recolhidos e analisados ao longo do tempo para realizar manutenção preditiva, onde modelos de IA analisam os dados que antecedem uma falha e utilizam isso para prever outras falhas antes que aconteçam.
+As fábricas utilizam dispositivos IoT de muitas formas diferentes. A maquinaria pode ser monitorizada com vários sensores para acompanhar aspetos como a temperatura, a vibração e a velocidade de rotação. Estes dados podem depois ser monitorizados para permitir que a máquina seja parada se ultrapassar determinados limites — por exemplo, se aquecer demasiado, é desligada. Os dados também podem ser recolhidos e analisados ao longo do tempo para realizar manutenção preditiva: os modelos de IA analisam os dados anteriores a uma avaria e utilizam-nos para prever outras avarias antes de estas acontecerem.
 
-A agricultura digital é importante para alimentar a população crescente, especialmente para os 2 biliões de pessoas em 500 milhões de lares que dependem da [agricultura de subsistência](https://wikipedia.org/wiki/Subsistence_agriculture). A agricultura digital pode variar desde sensores de poucos dólares até grandes instalações comerciais. Um agricultor pode começar por monitorizar temperaturas e usar [dias de grau de crescimento](https://wikipedia.org/wiki/Growing_degree-day) para prever quando uma colheita estará pronta para ser colhida. Pode ligar a monitorização da humidade do solo a sistemas de rega automatizados para dar às plantas a quantidade de água necessária, mas sem desperdiçar, garantindo que as colheitas não secam. Alguns agricultores estão a ir ainda mais longe, utilizando drones, dados de satélite e IA para monitorizar o crescimento das colheitas, doenças e qualidade do solo em grandes áreas de terreno agrícola.
+A agricultura digital é importante para que o planeta consiga alimentar uma população crescente, em especial os 2 mil milhões de pessoas de 500 milhões de agregados familiares que sobrevivem da [agricultura de subsistência](https://wikipedia.org/wiki/Subsistence_agriculture). A agricultura digital pode ir de alguns sensores que custam poucos dólares a enormes instalações comerciais. Um agricultor pode começar por monitorizar as temperaturas e utilizar [graus-dia de crescimento](https://wikipedia.org/wiki/Growing_degree-day) para prever quando uma cultura estará pronta para a colheita. Pode ligar a monitorização da humidade do solo a sistemas de rega automatizados, para fornecer às plantas toda a água de que precisam, mas não mais do que isso, evitando que as culturas sequem sem desperdiçar água. Os agricultores estão a ir ainda mais longe e a utilizar drones, dados de satélite e IA para monitorizar o crescimento das culturas, as doenças e a qualidade do solo em vastas áreas agrícolas.
 
 ✅ Que outros dispositivos IoT poderiam ajudar os agricultores?
 
-### IoT de infraestrutura
+### IoT de infraestruturas
 
-IoT de infraestrutura é a monitorização e controlo da infraestrutura local e global que as pessoas utilizam diariamente.
+A IoT de infraestruturas consiste em monitorizar e controlar as infraestruturas locais e globais que as pessoas utilizam todos os dias.
 
-[Cidades inteligentes](https://wikipedia.org/wiki/Smart_city) são áreas urbanas que utilizam dispositivos IoT para recolher dados sobre a cidade e utilizá-los para melhorar o funcionamento da mesma. Estas cidades geralmente são geridas com colaborações entre governos locais, academia e empresas locais, monitorizando e gerindo coisas como transporte, estacionamento e poluição. Por exemplo, em Copenhaga, Dinamarca, a poluição do ar é importante para os residentes locais, sendo medida e os dados utilizados para fornecer informações sobre as rotas mais limpas para ciclismo e jogging.
+[As cidades inteligentes](https://wikipedia.org/wiki/Smart_city) são áreas urbanas que utilizam dispositivos IoT para recolher dados sobre a cidade e melhorar o seu funcionamento. Estas cidades são geralmente geridas através da colaboração entre governos locais, universidades e empresas locais, acompanhando e gerindo aspetos que vão dos transportes ao estacionamento e à poluição. Por exemplo, em Copenhaga, na Dinamarca, a poluição atmosférica é uma preocupação importante para os habitantes, por isso é medida e os dados são utilizados para indicar os percursos mais limpos para andar de bicicleta ou correr.
 
-[Redes elétricas inteligentes](https://wikipedia.org/wiki/Smart_grid) permitem melhores análises da procura de energia ao recolher dados de utilização ao nível de residências individuais. Estes dados podem orientar decisões a nível nacional, como onde construir novas centrais elétricas, e a nível pessoal, dando aos utilizadores informações sobre o consumo de energia, quando o utilizam e até sugestões para reduzir custos, como carregar carros elétricos à noite.
+[As redes elétricas inteligentes](https://wikipedia.org/wiki/Smart_grid) permitem analisar melhor a procura de energia através da recolha de dados de consumo ao nível de cada habitação. Estes dados podem orientar decisões a nível nacional, incluindo onde construir novas centrais elétricas, e a nível individual, dando aos utilizadores informações sobre quanta energia consomem, quando a consomem e até sugestões para reduzir os custos, como carregar os carros elétricos durante a noite.
 
-✅ Se pudesse adicionar dispositivos IoT para medir algo onde vive, o que seria?
+✅ Se pudesse instalar dispositivos IoT para medir qualquer coisa no local onde vive, o que mediria?
 
-## Exemplos de dispositivos IoT que pode ter à sua volta
+## Exemplos de dispositivos IoT que poderá ter à sua volta
 
-Ficaria surpreendido com a quantidade de dispositivos IoT que tem à sua volta. Estou a escrever isto de casa e tenho os seguintes dispositivos conectados à Internet com funcionalidades inteligentes, como controlo por aplicação, controlo por voz ou a capacidade de enviar dados para mim através do telemóvel:
+Ficaria surpreendido com a quantidade de dispositivos IoT que tem à sua volta. Estou a escrever isto em casa e tenho os seguintes dispositivos ligados à Internet, com funcionalidades inteligentes como controlo por aplicação, controlo por voz ou a capacidade de me enviarem dados para o telemóvel:
 
-* Vários altifalantes inteligentes
+* Várias colunas inteligentes
 * Frigorífico, máquina de lavar loiça, forno e micro-ondas
 * Monitor de eletricidade para painéis solares
 * Tomadas inteligentes
-* Campainha de vídeo e câmaras de segurança
-* Termóstato inteligente com vários sensores inteligentes de divisão
+* Vídeo porteiro e câmaras de segurança
+* Termóstato inteligente com vários sensores inteligentes para as divisões
 * Abridor de porta de garagem
-* Sistemas de entretenimento doméstico e televisões controladas por voz
+* Sistemas de entretenimento doméstico e televisores controlados por voz
 * Luzes
-* Rastreadores de fitness e saúde
+* Dispositivos de monitorização da condição física e da saúde
 
-Todos estes tipos de dispositivos têm sensores e/ou atuadores e comunicam com a Internet. Posso verificar no meu telemóvel se a porta da garagem está aberta e pedir ao meu altifalante inteligente para a fechar. Posso até configurá-la para um temporizador, para que, se ainda estiver aberta à noite, feche automaticamente. Quando a minha campainha toca, posso ver no meu telemóvel quem está lá, onde quer que esteja no mundo, e falar com eles através de um altifalante e microfone embutidos na campainha. Posso monitorizar a minha glicose no sangue, frequência cardíaca e padrões de sono, procurando padrões nos dados para melhorar a minha saúde. Posso controlar as minhas luzes através da nuvem e ficar no escuro quando a minha ligação à Internet falha.
+Todos estes tipos de dispositivos têm sensores e/ou atuadores e comunicam com a Internet. Consigo ver no telemóvel se a porta da garagem está aberta e pedir à minha coluna inteligente que a feche. Posso até programar um temporizador para que, se continuar aberta à noite, se feche automaticamente. Quando a campainha toca, consigo ver no telemóvel quem está à porta, onde quer que esteja no mundo, e falar com essa pessoa através do altifalante e do microfone integrados na campainha. Posso monitorizar a glicemia, o ritmo cardíaco e os padrões de sono, procurando padrões nos dados para melhorar a minha saúde. Posso controlar as luzes através da nuvem e ficar às escuras quando a ligação à Internet falha.
 
 ---
 
 ## 🚀 Desafio
 
-Liste o maior número possível de dispositivos IoT que tem em casa, na escola ou no local de trabalho - pode haver mais do que imagina!
+Faça uma lista do maior número possível de dispositivos IoT que existam em sua casa, na escola ou no local de trabalho — poderá haver mais do que imagina!
 
 ## Questionário pós-aula
 
@@ -215,17 +217,21 @@ Liste o maior número possível de dispositivos IoT que tem em casa, na escola o
 
 ## Revisão e estudo autónomo
 
-Leia sobre os benefícios e falhas de projetos de IoT para consumidores. Consulte sites de notícias para artigos sobre quando algo correu mal, como questões de privacidade, problemas de hardware ou problemas causados pela falta de conectividade.
+Leia sobre os benefícios e os fracassos de projetos de IoT de consumo. Consulte sites de notícias para encontrar artigos sobre casos em que algo correu mal, como problemas de privacidade, problemas de hardware ou problemas causados pela falta de ligação.
 
 Alguns exemplos:
 
-* Consulte a conta de Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(aviso de linguagem imprópria)* para alguns bons exemplos de falhas em IoT para consumidores.
-* [c|net - O meu Apple Watch salvou a minha vida: 5 pessoas partilham as suas histórias](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - Técnico da ADT declara-se culpado de espiar feeds de câmaras de clientes durante anos](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(aviso de conteúdo - voyeurismo não consensual)*
+* Consulte a conta do Twitter **[Internet of Sh*t](https://twitter.com/internetofshit)** *(aviso: linguagem ofensiva)* para ver alguns bons exemplos de falhas na IoT de consumo.
+* [c|net — O meu Apple Watch salvou-me a vida: 5 pessoas contam as suas histórias](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net — Técnico da ADT declara-se culpado de espiar durante anos as imagens das câmaras dos clientes](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(aviso de conteúdo — voyeurismo sem consentimento)*
 
-## Tarefa
+## Trabalho
 
 [Investigue um projeto de IoT](assignment.md)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

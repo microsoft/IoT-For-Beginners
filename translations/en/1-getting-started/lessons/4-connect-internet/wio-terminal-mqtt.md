@@ -1,16 +1,16 @@
 # Control your nightlight over the Internet - Wio Terminal
 
-The IoT device needs to be programmed to communicate with *test.mosquitto.org* using MQTT to send telemetry data based on the light sensor readings and receive commands to control the LED.
+The IoT device needs to be coded to communicate with *test.mosquitto.org* using MQTT to send telemetry values with the light sensor reading, and receive commands to control the LED.
 
 In this part of the lesson, you will connect your Wio Terminal to an MQTT broker.
 
 ## Install the WiFi and MQTT Arduino libraries
 
-To communicate with the MQTT broker, you need to install some Arduino libraries to use the WiFi chip in the Wio Terminal and interact with MQTT. When developing for Arduino devices, you can leverage a wide range of libraries containing open-source code that implement various functionalities. Seeed provides libraries for the Wio Terminal that enable WiFi communication. Other developers have created libraries for interacting with MQTT brokers, which you will use with your device.
+To communicate with the MQTT broker, you need to install some Arduino libraries to use the WiFi chip in the Wio Terminal, and communicate with MQTT. When developing for Arduino devices, you can use a wide range of libraries that contain open-source code and implement a huge range of capabilities. Seeed publishes libraries for the Wio Terminal that allows it to communicate over WiFi. Other developers have published libraries to communicate with MQTT brokers, and you will be using these with your device.
 
-These libraries are available as source code that can be automatically imported into PlatformIO and compiled for your device. This ensures Arduino libraries work on any device supporting the Arduino framework, provided the device has the necessary hardware for the library. Some libraries, like the Seeed WiFi libraries, are specific to certain hardware.
+These libraries are provided as source code that can be imported automatically into PlatformIO and compiled for your device. This way Arduino libraries will work on any device that supports the Arduino framework, assuming that the device has any specific hardware needed by that library. Some libraries, such as the Seeed WiFi libraries, are specific to certain hardware.
 
-Libraries can be installed globally for reuse or directly into a specific project. For this assignment, the libraries will be installed into the project.
+Libraries can be installed globally and compiled if needed, or into a specific project. For this assignment, the libraries will be installed into the project.
 
 ✅ You can learn more about library management and how to find and install libraries in the [PlatformIO library documentation](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
@@ -31,11 +31,11 @@ Install the Arduino libraries.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    This imports the Seeed WiFi libraries. The `@ <number>` syntax specifies a particular version of the library.
+    This imports the Seeed WiFi libraries. The `@ <number>` syntax refers to a specific version number of the library.
 
-    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there’s no guarantee that newer versions will work with the code below. The code provided here has been tested with this specific version of the libraries.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    This is all you need to do to add the libraries. The next time PlatformIO builds the project, it will download the source code for these libraries and compile them into your project.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
 1. Add the following to the `lib_deps`:
 
@@ -43,7 +43,7 @@ Install the Arduino libraries.
     knolleary/PubSubClient @ 2.8
     ```
 
-    This imports [PubSubClient](https://github.com/knolleary/pubsubclient), an Arduino MQTT client.
+    This imports [PubSubClient](https://github.com/knolleary/pubsubclient), an Arduino MQTT client
 
 ## Connect to WiFi
 
@@ -53,7 +53,7 @@ The Wio Terminal can now be connected to WiFi.
 
 Connect the Wio Terminal to WiFi.
 
-1. Create a new file in the `src` folder called `config.h`. You can do this by selecting the `src` folder or the `main.cpp` file inside it, and clicking the **New file** button in the explorer. This button appears when your cursor hovers over the explorer.
+1. Create a new file in the `src` folder called `config.h`. You can do this by selecting the `src` folder, or the `main.cpp` file inside, and selecting the **New file** button from the explorer. This button only appears when your cursor is over the explorer.
 
     ![The new file button](../../../../../translated_images/en/vscode-new-file-button.182702340fe6723c.webp)
 
@@ -71,9 +71,9 @@ Connect the Wio Terminal to WiFi.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    Replace `<SSID>` with your WiFi network name. Replace `<PASSWORD>` with your WiFi password.
+    Replace `<SSID>` with the SSID of your WiFi. Replace `<PASSWORD>` with your WiFi password.
 
-1. Open the `main.cpp` file.
+1. Open the `main.cpp` file
 
 1. Add the following `#include` directives to the top of the file:
 
@@ -85,7 +85,7 @@ Connect the Wio Terminal to WiFi.
     #include "config.h"
     ```
 
-    This includes header files for the libraries you added earlier, as well as the config header file. These header files are necessary to instruct PlatformIO to include the code from the libraries. Without explicitly including these header files, some code won’t be compiled, resulting in compiler errors.
+    This includes header files for the libraries you added earlier, as well as the config header file. These header files are needed to tell PlatformIO to bring in the code from the libraries. Without explicitly including these header files, some code won't be compiled in and you will get compiler errors.
 
 1. Add the following code above the `setup` function:
 
@@ -103,7 +103,7 @@ Connect the Wio Terminal to WiFi.
     }
     ```
 
-    This code loops while the device is not connected to WiFi and attempts to connect using the SSID and password from the config header file.
+    This code loops whilst the device is not connected to WiFi, and tries the connecting using the SSID and password from the config header file.
 
 1. Add a call to this function at the bottom of the `setup` function, after the pins have been configured.
 
@@ -111,7 +111,7 @@ Connect the Wio Terminal to WiFi.
     connectWiFi();
     ```
 
-1. Upload this code to your device to verify the WiFi connection. You should see the output in the serial monitor.
+1. Upload this code to your device to check the WiFi connection is working. You should see this in the serial monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -142,7 +142,7 @@ Connect to the MQTT broker.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Replace `<ID>` with a unique ID that will serve as the name of this device client and later for the topics this device publishes and subscribes to. The *test.mosquitto.org* broker is public and used by many people, including other students working on this assignment. Using a unique MQTT client name and topic names ensures your code won’t interfere with others. You will also need this ID when creating the server code later in this assignment.
+    Replace `<ID>` with a unique ID that will be used the name of this device client, and later for the topics that this device publishes and subscribes to. The *test.mosquitto.org* broker is public and used by many people, including other students working through this assignment. Having a unique MQTT client name and topic names ensures your code won't clash with anyone else's. You will also need this ID when you are creating the server code later in this assignment.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
@@ -157,7 +157,7 @@ Connect to the MQTT broker.
     PubSubClient client(wioClient);
     ```
 
-    This code creates a WiFi client using the Wio Terminal WiFi libraries and uses it to create an MQTT client.
+    This code creates a WiFi client using the Wio Terminal WiFI libraries and uses it to create an MQTT client.
 
 1. Below this code, add the following:
 
@@ -183,7 +183,7 @@ Connect to the MQTT broker.
     }
     ```
 
-    This function tests the connection to the MQTT broker and reconnects if it is not connected. It loops continuously while disconnected and attempts to connect using the unique client name defined in the config header file.
+    This function tests the connection to the MQTT broker and reconnects if it is not connected. It loops all the time it is not connected and attempts to connect using the unique client name defined in the config header file.
 
     If the connection fails, it retries after 5 seconds.
 
@@ -197,9 +197,9 @@ Connect to the MQTT broker.
     }
     ```
 
-    This code sets the MQTT broker for the client, configures the callback for incoming messages, and attempts to connect to the broker.
+    This code sets the MQTT broker for the client, as well as setting up the callback when a message is received. It then attempts to connect to the broker.
 
-1. Call the `createMQTTClient` function in the `setup` function after the WiFi connection is established.
+1. Call the `createMQTTClient` function in the `setup` function after the WiFi is connected.
 
 1. Replace the entire `loop` function with the following:
 
@@ -213,11 +213,11 @@ Connect to the MQTT broker.
     }
     ```
 
-    This code starts by reconnecting to the MQTT broker. MQTT connections can be easily disrupted, so it’s important to regularly check and reconnect if necessary. It then calls the `loop` method on the MQTT client to process any incoming messages on the subscribed topic. Since this app is single-threaded, messages cannot be received in the background, so time on the main thread must be allocated to handle any waiting messages.
+    This code starts by reconnecting to the MQTT broker. These connections can be broken easily, so it's worth regularly checking and reconnecting if necessary. It then calls the `loop` method on the MQTT client to process any messages that are coming in on the topic subscribed to. This app is single-threaded, so messages cannot be received on a background thread, therefore time on the main thread needs to be allocated to processing any messages that are waiting on the network connection.
 
-    Finally, a 2-second delay ensures the light levels are not sent too frequently, reducing the device’s power consumption.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Upload the code to your Wio Terminal, and use the Serial Monitor to observe the device connecting to WiFi and MQTT.
+1. Upload the code to your Wio Terminal, and use the Serial Monitor to see the device connecting to WiFi and MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -235,8 +235,3 @@ Connect to the MQTT broker.
 > 💁 You can find this code in the [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) folder.
 
 😀 You have successfully connected your device to an MQTT broker.
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

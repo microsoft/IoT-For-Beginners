@@ -1,221 +1,223 @@
 # Automaattinen kasvien kastelu
 
-![Yleiskatsaus oppitunnista sketchnotena](../../../../../translated_images/fi/lesson-7.30b5f577d3cb8e03.webp)
+![Tämän oppitunnin yleiskuva sketchnote-muodossa](../../../../../translated_images/fi/lesson-7.30b5f577d3cb8e03.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnote-kuvitus: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi sen suurempana.
 
-Tämä oppitunti on osa [IoT for Beginners Project 2 - Digital Agriculture -sarjaa](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx), joka on peräisin [Microsoft Reactorilta](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Tämä oppitunti opetettiin osana [IoT for Beginners -projektin 2. osaa – digitaalista maataloutta](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) Microsoft Reactorin [järjestämää sarjaa](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![IoT-pohjainen automaattinen kasvien kastelu](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
 
 ## Johdanto
 
-Edellisessä oppitunnissa opit seuraamaan maaperän kosteutta. Tässä oppitunnissa opit rakentamaan automaattisen kastelujärjestelmän keskeiset komponentit, jotka reagoivat maaperän kosteuteen. Opit myös ajastuksesta – kuinka anturit voivat reagoida hitaasti muutoksiin ja kuinka toimilaitteet voivat vaikuttaa mitattaviin ominaisuuksiin ajan kuluessa.
+Edellisellä oppitunnilla opit seuraamaan maaperän kosteutta. Tällä oppitunnilla opit rakentamaan automaattisen kastelujärjestelmän keskeiset osat niin, että järjestelmä reagoi maaperän kosteuteen. Opit myös ajoituksesta: siitä, kuinka antureiden reagointi muutoksiin voi kestää ja kuinka toimilaitteiden toiminta voi muuttaa antureiden mittaamia ominaisuuksia viiveellä.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Ohjaa suuritehoisia laitteita pienitehoisella IoT-laitteella](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Ohjaa relettä](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Ohjaa kasvejasi MQTT:n kautta](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Anturin ja toimilaitteen ajastus](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Lisää ajastus kasvien ohjauspalvelimeen](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Suuritehoisten laitteiden ohjaaminen pienitehoisella IoT-laitteella](#control-high-power-devices-from-a-low-power-iot-device)
+* [Releen ohjaaminen](#control-a-relay)
+* [Kasvin ohjaaminen MQTT:n kautta](#control-a-relay)
+* [Anturien ja toimilaitteiden ajoitus](#sensor-and-actuator-timing)
+* [Ajoituksen lisääminen kasvin ohjauspalvelimeen](#add-timing-to-your-plant-control-server)
 
-## Ohjaa suuritehoisia laitteita pienitehoisella IoT-laitteella
+## Suuritehoisten laitteiden ohjaaminen pienitehoisella IoT-laitteella
 
-IoT-laitteet käyttävät matalaa jännitettä. Vaikka tämä riittää antureille ja pienitehoisille toimilaitteille, kuten LED-valoille, se ei riitä suurempien laitteiden, kuten kasteluun käytettävän vesipumpun, ohjaamiseen. Jopa pienet pumput, joita voisit käyttää huonekasveihin, kuluttavat liikaa virtaa IoT-kehitysalustalle ja saattaisivat vahingoittaa sen komponentteja.
+IoT-laitteet käyttävät matalaa jännitettä. Se riittää antureille ja pienitehoisille toimilaitteille, kuten LED-valoille, mutta ei suurempien laitteiden, kuten kastelussa käytettävän vesipumpun, ohjaamiseen. Jopa pienet huonekasveille sopivat pumput kuluttavat liikaa virtaa IoT-kehityssarjalle ja polttaisivat sen piirilevyn.
 
-> 🎓 Virta, joka mitataan ampeereina (A), kuvaa sähkövirran määrää, joka kulkee piirin läpi. Jännite antaa työntövoiman, kun taas virta kuvaa, kuinka paljon työntöä tapahtuu. Voit lukea lisää virrasta [Wikipedia-sivulta sähkövirta](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Ampeereina mitattu sähkövirta (A)on piirissä kulkevan sähkön määrä. Jännite saa sähkön liikkeelle, ja sähkövirta kertoo, kuinka paljon sitä kulkee. Voit lukea lisää sähkövirrasta Wikipedian [sähkövirtaa käsittelevältä sivulta](https://wikipedia.org/wiki/Electric_current).
 
-Ratkaisuna on kytkeä pumppu ulkoiseen virtalähteeseen ja käyttää toimilaitetta pumpun käynnistämiseen, aivan kuten valon kytkemisessä päälle. Sormesi tarvitsee vain pienen määrän energiaa kytkimen kääntämiseen, mikä yhdistää valon kotitaloussähköön, joka toimii 110v/240v jännitteellä.
+Ratkaisuna on kytkeä pumppu ulkoiseen virtalähteeseen ja käyttää toimilaitetta pumpun käynnistämiseen samalla tavalla kuin sytyttäisit valon. Siihen tarvitaan vain pieni määrä energiaa (kehosi tuottamana) sormen kääntäessä kytkintä, joka yhdistää valon 110 voltin verkkojännitteeseen/240 volttiin.
 
-![Valokytkin kytkee valon päälle](../../../../../translated_images/fi/light-switch.760317ad6ab8bd6d.webp)
+![Valokatkaisin sytyttää valon](../../../../../translated_images/fi/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Kotitaloussähkö](https://wikipedia.org/wiki/Mains_electricity) viittaa sähköön, joka toimitetaan koteihin ja yrityksiin kansallisen infrastruktuurin kautta monissa maailman osissa.
+> 🎓 [Verkkosähkö](https://wikipedia.org/wiki/Mains_electricity) tarkoittaa monissa osissa maailmaa kansallisen infrastruktuurin kautta koteihin ja yrityksiin toimitettavaa sähköä.
 
-✅ IoT-laitteet voivat yleensä tarjota 3.3V tai 5V, alle 1 ampeerin (1A) virralla. Vertaa tätä kotitaloussähköön, joka on useimmiten 230V (120V Pohjois-Amerikassa ja 100V Japanissa) ja voi tarjota virtaa laitteille, jotka kuluttavat jopa 30A.
+✅ IoT-laitteet voivat yleensä tuottaa 3,3 V:n tai 5 V:n jännitteen ja alle 1 ampeerin (1 A:n) sähkövirran. Vertaa tätä verkkosähköön, jonka jännite on useimmiten 230 V (Pohjois-Amerikassa 120 V ja Japanissa 100 V)ja jolla voidaan syöttää virtaa laitteille, joiden kulutus on 30 A.
 
-Toimilaitteita, jotka voivat tehdä tämän, on useita, mukaan lukien mekaaniset laitteet, jotka voidaan kiinnittää olemassa oleviin kytkimiin ja jäljitellä sormen liikettä. Suosituin näistä on rele.
+Tähän voidaan käyttää useita toimilaitteita, kuten olemassa oleviin kytkimiin kiinnitettäviä mekaanisia laitteita, jotka jäljittelevät kytkimen kääntämistä sormella. Yleisin niistä on rele.
 
 ### Releet
 
-Rele on sähkömekaaninen kytkin, joka muuntaa sähköisen signaalin mekaaniseksi liikkeeksi, joka kytkee kytkimen päälle. Releen ydin on sähkömagneetti.
+Rele on sähkömekaaninen kytkin, joka muuntaa sähköisen signaalin mekaaniseksi liikkeeksi ja kytkee siten kytkimen päälle. Releen keskeinen osa on sähkömagneetti.
 
-> 🎓 [Sähkömagneetit](https://wikipedia.org/wiki/Electromagnet) ovat magneetteja, jotka syntyvät, kun sähkö kulkee käämin läpi. Kun sähkö kytketään päälle, käämi magnetisoituu. Kun sähkö kytketään pois päältä, käämi menettää magnetisminsa.
+> 🎓 [Sähkömagneetit](https://wikipedia.org/wiki/Electromagnet) ovat magneetteja, jotka syntyvät, kun sähkö kulkee lankakelan läpi. Kun sähkö kytketään päälle, kela magnetisoituu. Kun sähkö katkaistaan, kela menettää magneettisuutensa.
 
-![Kun rele on päällä, sähkömagneetti luo magneettikentän, joka kytkee ulostulopiirin päälle](../../../../../translated_images/fi/relay-on.4db16a0fd6b66926.webp)
+![Päällä ollessaan sähkömagneetti luo magneettikentän, joka kytkee lähtöpiirin päälle](../../../../../translated_images/fi/relay-on.4db16a0fd6b66926.webp)
 
-Releessä ohjauspiiri syöttää sähkömagneetille virtaa. Kun sähkömagneetti on päällä, se vetää vivun, joka liikuttaa kytkintä, sulkee kontaktit ja täydentää ulostulopiirin.
+Releessä ohjauspiiri syöttää virtaa sähkömagneetille. Kun sähkömagneetti on päällä, se vetää vipua, joka liikuttaa kytkintä. Tällöin kosketinpari sulkeutuu ja lähtöpiiri täydentyy.
 
-![Kun rele on pois päältä, sähkömagneetti ei luo magneettikenttää, joka kytkisi ulostulopiirin päälle](../../../../../translated_images/fi/relay-off.c34a178a2960fecd.webp)
+![Pois päältä ollessaan sähkömagneetti ei luo magneettikenttää, joten lähtöpiirin kytkin on pois päältä](../../../../../translated_images/fi/relay-off.c34a178a2960fecd.webp)
 
-Kun ohjauspiiri on pois päältä, sähkömagneetti sammuu, vapauttaa vivun ja avaa kontaktit, katkaisten ulostulopiirin. Releet ovat digitaalisia toimilaitteita – korkea signaali kytkee releen päälle, matala signaali kytkee sen pois päältä.
+Kun ohjauspiiri on pois päältä, sähkömagneetti sammuu, vipu vapautuu ja koskettimet avautuvat, jolloin lähtöpiiri katkeaa. Releet ovat digitaalisia toimilaitteita: suuri signaali kytkee releen päälle ja pieni signaali sammuttaa sen.
 
-Ulostulopiiriä voidaan käyttää lisälaitteiden, kuten kastelujärjestelmän, virransyöttöön. IoT-laite voi kytkeä releen päälle, täydentää ulostulopiirin, joka syöttää kastelujärjestelmää, ja kasvit saavat vettä. IoT-laite voi sitten kytkeä releen pois päältä, katkaista kastelujärjestelmän virran ja lopettaa veden virtauksen.
+Lähtöpiirillä voidaan syöttää virtaa muille laitteille, kuten kastelujärjestelmälle. IoT-laite voi kytkeä releen päälle, jolloin kastelujärjestelmään virtaa sähköä ja kasvit saavat vettä. Sen jälkeen IoT-laite voi sammuttaa releen, katkaista kastelujärjestelmän virransyötön ja sulkea veden.
 
-![Rele kytkee pumpun päälle, joka lähettää vettä kasville](../../../../../images/strawberry-pump.gif)
+![Rele käynnistää pumpun, joka pumppaa vettä kasville](../../../../../images/strawberry-pump.gif)
 
-Yllä olevassa videossa rele kytketään päälle. Releen LED-valo syttyy osoittamaan, että se on päällä (joissakin relekortteissa on LED-valot, jotka osoittavat releen tilan), ja virta lähetetään pumpulle, joka käynnistyy ja pumppaa vettä kasville.
+Yllä olevassa videossa rele kytketään päälle. Releessä oleva LED-valo syttyy osoittamaan, että rele on päällä (joissakin relekorteissa on LED-valot, jotka osoittavat, onko rele päällä vai pois päältä)ja pumppuun syötetään virtaa, jolloin se käynnistyy ja pumppaa vettä kasville.
 
-> 💁 Releitä voidaan käyttää myös vaihtamaan kahden ulostulopiirin välillä sen sijaan, että yksi kytkettäisiin päälle ja pois päältä. Kun vipu liikkuu, se siirtää kytkimen täydentämään yhtä ulostulopiiriä toisen sijasta, yleensä jakamalla yhteisen virtayhteyden tai yhteisen maayhteyden.
+> 💁 Releillä voidaan myös vaihtaa kahden lähtöpiirin välillä sen sijaan, että yksi piiri vain kytkettäisiin päälle ja pois. Vivun liikkuessa kytkin siirtyy täydentämään yhtä lähtöpiiriä ja sitten toista. Piireillä on yleensä yhteinen virtaliitäntä tai maadoitusliitäntä.
 
-✅ Tee tutkimusta: Releitä on useita tyyppejä, joilla on eroja, kuten se, kytkeekö ohjauspiiri releen päälle vai pois päältä, kun virta kytketään, tai onko niissä useita ulostulopiirejä. Ota selvää näistä eri tyypeistä.
+✅ Ota selvää: Releitä on useita tyyppejä, jotka eroavat toisistaan esimerkiksi sen suhteen, kytkeekö ohjauspiiri releen päälle vai pois päältä, kun siihen syötetään virtaa, tai onko releessä useita lähtöpiirejä. Tutustu näihin eri tyyppeihin.
 
-Kun vipu liikkuu, voit yleensä kuulla sen osuvan sähkömagneettiin selkeällä napsahduksella.
+Kun vipu liikkuu, sen osumisesta sähkömagneettiin kuuluu yleensä selkeä napsahdus.
 
-> 💁 Rele voidaan kytkeä niin, että yhteyden muodostaminen itse asiassa katkaisee releen virran, jolloin rele sammuu, mikä sitten lähettää virtaa releelle kytkien sen takaisin päälle, ja niin edelleen. Tämä tarkoittaa, että rele napsahtaa erittäin nopeasti, mikä aiheuttaa surisevan äänen. Näin jotkut ensimmäiset sähköiset ovikellot toimivat.
+> 💁 Rele voidaan kytkeä niin, että liitännän muodostuminen katkaisee releen virransyötön ja sammuttaa sen. Tällöin releen virransyöttö palautuu ja se käynnistyy uudelleen, ja niin edelleen. Rele napsuu tällöin erittäin nopeasti ja surisee. Näin toimivat eräät ensimmäisistä sähköovikellojen summerimalleista.
 
-### Releen virta
+### Releen tehonsyöttö
 
-Sähkömagneetti ei tarvitse paljon virtaa aktivoituakseen ja vetääkseen vivun, ja sitä voidaan ohjata IoT-kehitysalustan 3.3V tai 5V ulostulolla. Ulostulopiiri voi kantaa paljon enemmän virtaa, riippuen releestä, mukaan lukien kotitaloussähkö tai jopa korkeammat tehot teollisuuskäyttöön. Näin IoT-kehitysalusta voi ohjata kastelujärjestelmää, pienestä pumpusta yksittäiselle kasville aina massiiviseen teollisuusjärjestelmään koko kaupalliselle tilalle.
+Sähkömagneetti ei tarvitse paljon virtaa vivun vetämiseen, joten sitä voidaan ohjata IoT-kehityssarjan 3,3 V:n tai 5 V:n lähdöllä. Lähtöpiiristä voidaan releen mukaan syöttää paljon enemmän tehoa, jopa verkkosähköä tai teollisuuskäyttöön tarkoitettuja erittäin suuria tehoja. Näin IoT-kehityssarjalla voidaan ohjata kastelujärjestelmää: yhden kasvin pienestä pumpusta aina valtavan kaupallisen maatilan teollisuusjärjestelmään.
 
-![Grove-rele, jossa ohjauspiiri, ulostulopiiri ja rele on merkitty](../../../../../translated_images/fi/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Grove-rele, jossa ohjauspiiri, lähtöpiiri ja rele on merkitty](../../../../../translated_images/fi/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Yllä olevassa kuvassa näkyy Grove-rele. Ohjauspiiri yhdistetään IoT-laitteeseen ja kytkee releen päälle tai pois päältä 3.3V tai 5V avulla. Ulostulopiirissä on kaksi liitintä, joista kumpi tahansa voi olla virtalähde tai maa. Ulostulopiiri voi käsitellä jopa 250V ja 10A, mikä riittää monille kotitaloussähköllä toimiville laitteille. Saatavilla on myös releitä, jotka kestävät vielä suurempia tehoja.
+Yllä olevassa kuvassa on Grove-rele. Ohjauspiiri yhdistetään IoT-laitteeseen, joka kytkee releen päälle tai pois päältä 3,3 V:n tai 5 V:n jännitteellä. Lähtöpiirissä on kaksi liitintä, joista kumpi tahansa voi olla virtaliitäntä tai maadoitus. Lähtöpiiri kestää enintään 250 V:n jännitteen ja 10 A:n virran, mikä riittää monenlaisille verkkovirralla toimiville laitteille. Saatavilla on myös releitä, jotka kestävät vielä suurempia tehoja.
 
-![Pumppu kytketty releen kautta](../../../../../translated_images/fi/pump-wired-to-relay.66c5cfc0d8918990.webp)
+![Releellä kytketty pumppu](../../../../../translated_images/fi/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Yllä olevassa kuvassa pumppu saa virtansa releen kautta. Punainen johto yhdistää USB-virtalähteen +5V-liittimen releen ulostulopiirin yhteen liittimeen, ja toinen punainen johto yhdistää ulostulopiirin toisen liittimen pumppuun. Musta johto yhdistää pumpun USB-virtalähteen maahan. Kun rele kytketään päälle, se täydentää piirin, lähettää 5V pumpulle ja käynnistää pumpun.
+Yllä olevassa kuvassa pumppuun syötetään virtaa releen kautta. Punainen johto yhdistää USB-virtalähteen +5 V:n liittimen releen lähtöpiirin toiseen liittimeen, ja toinen punainen johto yhdistää lähtöpiirin toisen liittimen pumppuun. Musta johto yhdistää pumpun USB-virtalähteen maadoitukseen. Kun rele kytkeytyy päälle, piiri täydentyy ja pumppuun syötetään 5 V:n jännite, jolloin se käynnistyy.
 
-## Ohjaa relettä
+## Releen ohjaaminen
 
-Voit ohjata relettä IoT-kehitysalustaltasi.
+Voit ohjata relettä IoT-kehityssarjallasi.
 
-### Tehtävä - ohjaa relettä
+### Tehtävä – releen ohjaaminen
 
-Käy läpi asiaankuuluva opas releen ohjaamiseksi IoT-laitteellasi:
+Ohjaa relettä IoT-laitteellasi tekemällä aiheeseen liittyvä opas:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-relay.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Yksilevytietokone – Raspberry Pi](pi-relay.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-relay.md)
 
-## Ohjaa kasvejasi MQTT:n kautta
+## Kasvin ohjaaminen MQTT:n kautta
 
-Tähän mennessä relettä on ohjattu IoT-laitteelta suoraan yhden maaperän kosteuslukeman perusteella. Kaupallisessa kastelujärjestelmässä ohjauslogiikka on keskitetty, jolloin se voi tehdä kastelupäätöksiä useiden antureiden tietojen perusteella ja mahdollistaa asetusten muuttamisen yhdestä paikasta. Tätä simuloidaksesi voit ohjata relettä MQTT:n kautta.
+Tähän asti relettä on ohjannut suoraan IoT-laite yhden maaperän kosteuslukeman perusteella. Kaupallisessa kastelujärjestelmässä ohjauslogiikka keskitetään, jolloin kastelupäätökset voidaan tehdä useiden anturien tietojen perusteella ja kaikkia asetuksia voidaan muuttaa yhdessä paikassa. Voit simuloida tätä ohjaamalla relettä MQTT:n kautta.
 
-### Tehtävä - ohjaa relettä MQTT:n kautta
+### Tehtävä – releen ohjaaminen MQTT:n kautta
 
-1. Lisää asiaankuuluvat MQTT-kirjastot/pip-paketit ja koodi `soil-moisture-sensor`-projektiisi MQTT-yhteyttä varten. Nimeä asiakas-ID `soilmoisturesensor_client`-muotoon, jonka etuliitteenä on oma ID:si.
+1. Lisää tarvittavat MQTT-kirjastot,/pip-paketit ja koodi `soil-moisture-sensor` projektiisi, jotta se voi muodostaa yhteyden MQTT:hen. Anna asiakastunnukseksi `soilmoisturesensor_client` ID:lläsi etuliitetty nimi.
 
-    > ⚠️ Voit viitata [ohjeisiin MQTT-yhteyden muodostamisesta projektin 1, oppitunnin 4 kohdassa](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt), jos tarvitset apua.
+    > ⚠️ Tarvittaessa voit katsoa [projektin 1 oppitunnin 4 ohjeita MQTT-yhteyden muodostamiseen](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Lisää asiaankuuluva laitekoodi lähettääksesi telemetriatietoja maaperän kosteusasetuksista. Telemetriaviestissä nimeä ominaisuus `soil_moisture`.
+1. Lisää tarvittava laitekoodi, jolla lähetetään telemetriatietoja maaperän kosteusasetuksista. Anna telemetriaviestin ominaisuudelle nimeksi `soil_moisture`.
 
-    > ⚠️ Voit viitata [ohjeisiin telemetrian lähettämisestä MQTT:hen projektin 1, oppitunnin 4 kohdassa](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device), jos tarvitset apua.
+    > ⚠️ Tarvittaessa voit katsoa [projektin 1 oppitunnin 4 ohjeita telemetriatietojen lähettämiseen MQTT:hen](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Luo paikallinen palvelinkoodi, joka tilaa telemetriatiedot ja lähettää komennon releen ohjaamiseksi kansioon nimeltä `soil-moisture-sensor-server`. Nimeä komento-ominaisuus `relay_on` ja aseta asiakas-ID `soilmoisturesensor_server`-muotoon, jonka etuliitteenä on oma ID:si. Pidä sama rakenne kuin projektin 1, oppitunnin 4 palvelinkoodissa, sillä lisäät tähän koodiin myöhemmin tässä oppitunnissa.
+1. Luo paikallisen palvelimen koodi, joka tilaa telemetriatietoja ja lähettää komennon releen ohjaamiseen kansioon `soil-moisture-sensor-server`. Anna komennon viestin ominaisuudelle nimeksi `relay_on`ja asiakastunnukseksi `soilmoisturesensor_server` ID:lläsi etuliitetty nimi. Käytä samaa rakennetta kuin projektin 1 oppitunnin 4 palvelinkoodissa, sillä lisäät siihen koodia myöhemmin tällä oppitunnilla.
 
-    > ⚠️ Voit viitata [ohjeisiin telemetrian lähettämisestä MQTT:hen](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ja [komentojen lähettämisestä MQTT:n kautta](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) projektin 1, oppitunnin 4 kohdassa, jos tarvitset apua.
+    > ⚠️ Tarvittaessa voit katsoa [ohjeita telemetriatietojen lähettämiseen MQTT:hen](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ja [komentojen lähettämiseen MQTT:n kautta](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) projektin 1 oppitunnilla 4.
 
-1. Lisää asiaankuuluva laitekoodi releen ohjaamiseksi vastaanotettujen komentojen perusteella, käyttäen viestin `relay_on`-ominaisuutta. Lähetä `true` `relay_on`-ominaisuudelle, jos `soil_moisture` on suurempi kuin 450, muuten lähetä `false`, samalla logiikalla kuin lisäsit IoT-laitteelle aiemmin.
+1. Lisää tarvittavaan laitekoodiin releen ohjaus vastaanotettujen komentojen perusteella käyttämällä viestin `relay_on` ominaisuutta. Lähetä arvo true, jos `relay_on` on `soil_moisture` suurempi kuin 450, muussa tapauksessa lähetä arvo false. Käytä samaa logiikkaa, jonka lisäsit aiemmin IoT-laitteeseen.
 
-    > ⚠️ Voit viitata [ohjeisiin MQTT-komentojen käsittelystä IoT-laitteella projektin 1, oppitunnin 4 kohdassa](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device), jos tarvitset apua.
+    > ⚠️ Tarvittaessa voit katsoa [projektin 1 oppitunnin 4 ohjeita MQTT:stä vastaanotettuihin komentoihin vastaamiseen](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Löydät tämän koodin [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt)-kansiosta.
+> 💁 Löydät tämän koodin [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) kansiosta.
 
-Varmista, että koodi toimii laitteellasi ja paikallisella palvelimella, ja testaa sitä muuttamalla maaperän kosteustasoja joko muuttamalla virtuaalianturin lähettämiä arvoja tai lisäämällä vettä maaperään tai poistamalla anturi maaperästä.
+Varmista, että koodi on käynnissä laitteessasi ja paikallisessa palvelimessasi, ja testaa sitä muuttamalla maaperän kosteustasoa. Voit muuttaa virtuaalianturin lähettämiä arvoja tai lisätä vettä maahan tai poistaa anturin siitä.
 
-## Anturin ja toimilaitteen ajastus
+## Anturien ja toimilaitteiden ajoitus
 
-Oppitunnissa 3 rakensit yövalon – LED-valon, joka syttyy heti, kun valotason aleneminen havaitaan valosensorilla. Valosensori havaitsi muutoksen valotasossa välittömästi, ja laite pystyi reagoimaan nopeasti, rajoittuen vain `loop`-funktion tai `while True:`-silmukan viiveeseen. IoT-kehittäjänä et voi aina luottaa näin nopeaan palautesilmukkaan.
+Oppitunnilla 3 rakensit yövalon eli LED-valon, joka syttyy heti, kun valoanturi havaitsee heikon valaistuksen. Valoanturi havaitsi valaistustason muutoksen välittömästi, joten laite pystyi reagoimaan nopeasti. Ainoana rajoituksena oli `loop` funktion tai `while True:` silmukan viive. IoT-kehittäjänä et kuitenkaan voi aina luottaa näin nopeaan takaisinkytkentään.
 
-### Maaperän kosteuden ajastus
+### Maaperän kosteuden ajoitus
 
-Jos teit edellisen oppitunnin maaperän kosteudesta fyysisellä sensorilla, huomasit, että maaperän kosteuslukeman laskeminen kesti muutaman sekunnin sen jälkeen, kun kastelit kasvia. Tämä ei johdu sensorin hitaudesta, vaan siitä, että veden imeytyminen maaperään vie aikaa.
-💁 Jos kastelit liian lähelle anturia, saatat huomata lukeman laskevan nopeasti ja sitten nousevan takaisin – tämä johtuu siitä, että vesi anturin lähellä leviää muualle maaperään, mikä vähentää anturin havaitsemaa maaperän kosteutta.
-![Maaperän kosteusmittaus, joka näyttää lukeman 658, ei muutu kastelun aikana. Lukema laskee vasta 320:een, kun vesi on imeytynyt maaperään](../../../../../translated_images/fi/soil-moisture-travel.a0e31af222cf1438.webp)
+Jos teit edellisen oppitunnin maaperän kosteusosuuden fyysisellä anturilla, huomasit ehkä, että maaperän kosteuslukeman laskeminen kastelun jälkeen kesti muutaman sekunnin. Tämä ei johdu anturin hitaudesta, vaan siitä, että veden imeytyminen maaperään vie aikaa.
 
-Yllä olevassa kaaviossa maaperän kosteusmittari näyttää lukeman 658. Kasvia kastellaan, mutta lukema ei muutu heti, koska vesi ei ole vielä saavuttanut anturia. Kastelu voi jopa päättyä ennen kuin vesi saavuttaa anturin ja lukema laskee heijastamaan uutta kosteustasoa.
+> 💁 Jos kastelit aivan anturin lähellä, lukema saattoi laskea nopeasti ja sitten nousta taas. Tämä johtuu siitä, että anturin lähellä oleva vesi leviää muualle maaperään ja vähentää anturin kohdalla mitattua kosteutta.
 
-Jos kirjoittaisit koodia kastelujärjestelmän ohjaamiseen releen avulla maaperän kosteustasojen perusteella, sinun pitäisi ottaa tämä viive huomioon ja rakentaa älykkäämpi ajoitus IoT-laitteeseesi.
+![Maaperän kosteuslukema 658 ei muutu kastelun aikana, vaan laskee arvoon 320 vasta, kun vesi on imeytynyt maaperään](../../../../../translated_images/fi/soil-moisture-travel.a0e31af222cf1438.webp)
 
-✅ Mieti hetki, miten voisit tehdä tämän.
+Yllä olevassa kaaviossa maaperän kosteuslukema on 658. Kasvia kastellaan, mutta lukema ei muutu heti, koska vesi ei ole vielä ehtinyt anturille. Kastelu voi jopa päättyä ennen kuin vesi saavuttaa anturin ja lukema laskee vastaamaan uutta kosteustasoa.
 
-### Ohjaa anturin ja toimilaitteen ajoitusta
+Jos kirjoittaisit koodia kastelujärjestelmän ohjaamiseen releellä maaperän kosteustasojen perusteella, sinun pitäisi ottaa tämä viive huomioon ja rakentaa IoT-laitteeseen älykkäämpi ajoitus.
 
-Kuvittele, että sinulle on annettu tehtäväksi rakentaa kastelujärjestelmä maatilalle. Maaperän tyypin perusteella ihanteellinen maaperän kosteustaso kasvatettaville kasveille vastaa analogista jännitelukemaa 400-450.
+✅ Pohdi hetki, miten voisit toteuttaa tämän.
 
-Voisit ohjelmoida laitteen samalla tavalla kuin yövalon - aina kun anturi lukee yli 450, kytke rele päälle ja käynnistä pumppu. Ongelma on, että vesi kestää hetken päästä pumpusta maaperän läpi anturiin. Anturi pysäyttää veden, kun se havaitsee tason 450, mutta veden taso jatkaa laskuaan, kun pumpattu vesi imeytyy maaperään. Lopputuloksena on veden tuhlausta ja juurivaurion riski.
+### Anturien ja toimilaitteiden ajoituksen ohjaaminen
 
-✅ Muista - liiallinen vesi voi olla yhtä haitallista kasveille kuin liian vähäinen, ja se tuhlaa arvokasta resurssia.
+Kuvittele, että sinut on pyydetty rakentamaan maatilalle kastelujärjestelmä. Maaperän tyypin perusteella kasvien ihanteelliseksi kosteustasoksi on todettu analoginen jännitelukema 400–450.
 
-Parempi ratkaisu on ymmärtää, että toimilaitteen käynnistämisen ja anturin lukeman muuttumisen välillä on viive. Tämä tarkoittaa, että anturin ei pitäisi vain odottaa hetken ennen kuin se mittaa arvon uudelleen, vaan myös toimilaitteen pitäisi olla pois päältä hetken ennen seuraavaa anturin mittausta.
+Voisit ohjelmoida laitteen samalla tavalla kuin yövalon: aina kun anturin lukema on yli 450, käynnistetään rele, joka puolestaan käynnistää pumpun. Ongelmana on, että veden siirtyminen pumpusta maaperän läpi anturille kestää aikansa. Anturi pysäyttää kastelun havaitessaan lukeman 450, mutta kosteustaso jatkaa laskuaan, kun pumpattu vesi imeytyy maaperään. Lopputuloksena vettä menee hukkaan ja juuret voivat vahingoittua.
 
-Kuinka kauan releen pitäisi olla päällä kerrallaan? On parempi olla varovainen ja kytkeä rele päälle vain lyhyeksi ajaksi, odottaa veden imeytymistä ja tarkistaa sitten kosteustasot uudelleen. Loppujen lopuksi voit aina kytkeä sen uudelleen päälle lisätäksesi vettä, mutta et voi poistaa vettä maaperästä.
+✅ Muista: liika vesi voi olla kasveille yhtä haitallista kuin liian vähäinen vesi, ja samalla tuhlaat arvokasta luonnonvaraa.
 
-> 💁 Tällainen ajoituksen hallinta on hyvin spesifistä IoT-laitteelle, jota rakennat, mitattavalle ominaisuudelle sekä käytetyille antureille ja toimilaitteille.
+Parempi ratkaisu on ymmärtää, että toimilaitteen käynnistymisen ja anturin mittaaman ominaisuuden muuttumisen välillä on viive. Tämä tarkoittaa, että anturin pitäisi odottaa hetki ennen arvon seuraavaa mittausta, mutta toimilaite pitäisi myös sammuttaa hetkeksi ennen seuraavaa anturimittausta.
 
-![Mansikkakasvi, joka on yhdistetty veteen pumpun kautta. Pumppu on kytketty releeseen, ja sekä rele että maaperän kosteusanturi ovat kytketty Raspberry Pi:hin](../../../../../translated_images/fi/strawberry-with-pump.b410fc72ac6aabad.webp)
+Kuinka kauan releen pitäisi olla kerrallaan päällä? Kannattaa olla varovainen ja pitää rele päällä vain lyhyen aikaa, odottaa sitten veden imeytymistä ja tarkistaa sen jälkeen kosteustasot uudelleen. Voit aina käynnistää releen uudelleen lisätäksesi vettä, mutta et voi poistaa vettä mullasta.
 
-Esimerkiksi minulla on mansikkakasvi, jossa on maaperän kosteusanturi ja pumppu, jota ohjataan releellä. Olen havainnut, että kun lisään vettä, kestää noin 20 sekuntia, ennen kuin maaperän kosteuslukema vakiintuu. Tämä tarkoittaa, että minun täytyy kytkeä rele pois päältä ja odottaa 20 sekuntia ennen kosteustasojen tarkistamista. Mieluummin liian vähän vettä kuin liikaa - voin aina kytkeä pumpun uudelleen päälle, mutta en voi poistaa vettä kasvista.
+> 💁 Tällainen ajoituksen hallinta riippuu hyvin paljon rakennettavasta IoT-laitteesta, mitattavasta ominaisuudesta sekä käytetyistä antureista ja toimilaitteista.
 
-![Vaihe 1: ota mittaus. Vaihe 2: lisää vettä. Vaihe 3: odota veden imeytymistä maaperään. Vaihe 4: ota uusi mittaus](../../../../../translated_images/fi/soil-moisture-delay.865f3fae206db01d.webp)
+![Mansikkakasvi, joka on yhdistetty veteen pumpun avulla. Pumppu on yhdistetty releeseen. Sekä rele että kasvin mullan kosteusanturi on yhdistetty Raspberry Pi -laitteeseen](../../../../../translated_images/fi/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-Tämä tarkoittaa, että paras prosessi olisi kastelusykli, joka on jotakuinkin seuraava:
+Minulla on esimerkiksi mansikkakasvi, jossa on mullan kosteusanturi ja releellä ohjattava pumppu. Olen havainnut, että veden lisäämisen jälkeen mullan kosteusarvon vakiintumiseen kuluu noin 20 sekuntia. Siksi minun täytyy sammuttaa rele ja odottaa 20 sekuntia ennen kosteustasojen tarkistamista. Vettä on mieluummin liian vähän kuin liikaa – voin aina käynnistää pumpun uudelleen, mutta en voi ottaa vettä pois kasvista.
+
+![Vaihe 1: mittaa arvo. Vaihe 2: lisää vettä. Vaihe 3: odota veden imeytymistä multaan. Vaihe 4: mittaa arvo uudelleen](../../../../../translated_images/fi/soil-moisture-delay.865f3fae206db01d.webp)
+
+Tämän perusteella paras toimintatapa olisi suunnilleen tällainen kastelujakso:
 
 * Käynnistä pumppu 5 sekunniksi
 * Odota 20 sekuntia
-* Tarkista maaperän kosteus
-* Jos taso on edelleen liian korkea, toista yllä olevat vaiheet
+* Tarkista mullan kosteus
+* Jos kosteustaso on edelleen tarvitsemaani korkeampi, toista yllä olevat vaiheet
 
-5 sekuntia voi olla liian pitkä aika pumpulle, erityisesti jos kosteustasot ovat vain hieman yli vaaditun tason. Paras tapa tietää, mitä ajoitusta käyttää, on kokeilla ja säätää, kun sinulla on anturidataa, jatkuvalla palautesilmukalla. Tämä voi jopa johtaa tarkempaan ajoitukseen, kuten pumpun käynnistämiseen 1 sekunniksi jokaista 100 yli vaaditun maaperän kosteustason sijaan, sen sijaan että käytettäisiin kiinteää 5 sekuntia.
+Viisi sekuntia voi olla pumpulle liian pitkä aika, varsinkin jos kosteustaso ylittää tarvittavan tason vain hieman. Sopivan ajoituksen voi selvittää kokeilemalla ja säätämällä sitä anturidatan perusteella jatkuvan palautesilmukan avulla. Näin voidaan käyttää myös tarkempaa ajoitusta: pumppu voidaan esimerkiksi käynnistää sekunniksi jokaista vaaditun mullan kosteustason ylittävää 100 yksikköä kohden sen sijaan, että käytettäisiin aina kiinteää viiden sekunnin aikaa.
 
-✅ Tee tutkimusta: Onko muita ajoitukseen liittyviä huomioita? Voiko kasvia kastella milloin tahansa, kun maaperän kosteus on liian alhainen, vai onko olemassa tiettyjä vuorokaudenaikoja, jotka ovat hyviä tai huonoja kasteluun?
+✅ Ota selvää: Onko ajoituksessa muita huomioon otettavia asioita? Voiko kasvia kastella aina, kun mullan kosteus on liian alhainen, vai onko kasvien kasteluun tiettyjä hyviä ja huonoja vuorokaudenaikoja?
 
-> 💁 Sääennusteet voidaan myös ottaa huomioon ulkokasvien automaattisten kastelujärjestelmien ohjauksessa. Jos sadetta odotetaan, kastelu voidaan keskeyttää, kunnes sade on ohi. Tällöin maaperä voi olla tarpeeksi kostea, ettei kastelua tarvita, mikä on paljon tehokkaampaa kuin veden tuhlaaminen juuri ennen sadetta.
+> 💁 Sääennusteet voidaan ottaa huomioon myös ulkokasvatuksen automaattisia kastelujärjestelmiä ohjattaessa. Jos sadetta on odotettavissa, kastelun voi keskeyttää sateen loppumiseen asti. Siihen mennessä multa saattaa olla riittävän kosteaa, eikä sitä tarvitse kastella. Näin veden tuhlaaminen juuri ennen sadetta vältetään tehokkaammin.
 
-## Lisää ajoitus kasvien ohjauspalvelimeen
+## Lisää ajoitus kasvin ohjauspalvelimeen
 
-Palvelinkoodia voidaan muokata lisäämään ohjausta kastelusyklin ajoituksen ympärille ja odottamaan maaperän kosteustasojen muuttumista. Palvelimen logiikka releen ajoituksen ohjaamiseksi on:
+Palvelimen koodia voidaan muokata niin, että kastelujakson ajoitusta hallitaan ja mullan kosteustasojen muuttumista odotetaan. Releen ajoitusta ohjaavan palvelinlogiikan vaiheet ovat seuraavat:
 
-1. Telemetriaviesti vastaanotettu
-1. Tarkista maaperän kosteustaso
-1. Jos taso on kunnossa, älä tee mitään. Jos lukema on liian korkea (eli maaperän kosteus on liian alhainen), niin:
-    1. Lähetä komento releen käynnistämiseksi
+1. Telemetriaviesti vastaanotetaan
+1. Tarkista mullan kosteustaso
+1. Jos taso on sopiva, älä tee mitään. Jos lukema on liian korkea (eli mullan kosteus on liian alhainen) toimi näin:
+    1. Lähetä komento, joka käynnistää releen
     1. Odota 5 sekuntia
-    1. Lähetä komento releen sammuttamiseksi
-    1. Odota 20 sekuntia, jotta maaperän kosteustasot vakiintuvat
+    1. Lähetä komento, joka sammuttaa releen
+    1. Odota 20 sekuntia, jotta mullan kosteustasot ehtivät vakiintua
 
-Kastelusykli, prosessi telemetriaviestin vastaanottamisesta siihen, että ollaan valmiita käsittelemään maaperän kosteustasoja uudelleen, kestää noin 25 sekuntia. Lähetämme maaperän kosteustasot joka 10 sekunti, joten on päällekkäisyyttä, jossa viesti vastaanotetaan samalla kun palvelin odottaa maaperän kosteustasojen vakiintumista, mikä voisi käynnistää uuden kastelusyklin.
+Kastelujakso eli aika telemetriaviestin vastaanottamisesta siihen, että mullan kosteustasojen käsittelyä voidaan jatkaa, kestää noin 25 sekuntia. Lähetämme mullan kosteustasoja 10 sekunnin välein, joten viestit menevät päällekkäin: palvelimen odottaessa kosteustasojen vakiintumista vastaanotetaan uusi viesti, joka voi käynnistää toisen kastelujakson.
 
-Tämän kiertämiseksi on kaksi vaihtoehtoa:
+Tämän voi kiertää kahdella tavalla:
 
-* Muuta IoT-laitteen koodia lähettämään telemetriaa vain kerran minuutissa, jolloin kastelusykli ehtii valmistua ennen seuraavan viestin lähettämistä
-* Peruuta telemetrian tilaus kastelusyklin aikana
+* Muuta IoT-laitteen koodia niin, että telemetriaa lähetetään vain minuutin välein. Näin kastelujakso ehtii päättyä ennen seuraavan viestin lähettämistä.
+* Lopeta telemetrian tilaus kastelujakson ajaksi
 
-Ensimmäinen vaihtoehto ei aina ole hyvä ratkaisu suurille maatiloille. Viljelijä saattaa haluta tallentaa maaperän kosteustasot kastelun aikana myöhempää analyysiä varten, esimerkiksi ollakseen tietoinen veden virtauksesta eri alueilla tilalla ohjatakseen tarkempaa kastelua. Toinen vaihtoehto on parempi - koodi vain jättää telemetrian huomiotta, kun sitä ei voida käyttää, mutta telemetria on silti olemassa muille palveluille, jotka saattavat tilata sen.
+Ensimmäinen vaihtoehto ei ole aina hyvä ratkaisu suurilla maatiloilla. Viljelijä saattaa haluta tallentaa mullan kosteustasot kastelun aikana myöhempää analysointia varten, esimerkiksi voidakseen tarkastella veden virtausta maatilan eri alueilla ja kohdentaa kastelua paremmin. Toinen vaihtoehto on parempi: koodi jättää telemetrian huomiotta silloin, kun se ei voi hyödyntää sitä, mutta telemetria on silti muiden siihen tilaavien palvelujen käytettävissä.
 
-> 💁 IoT-dataa ei lähetetä vain yhdestä laitteesta vain yhdelle palvelulle, vaan monet laitteet voivat lähettää dataa välittäjälle, ja monet palvelut voivat kuunnella dataa välittäjältä. Esimerkiksi yksi palvelu voisi kuunnella maaperän kosteusdataa ja tallentaa sen tietokantaan myöhempää analyysiä varten. Toinen palvelu voi myös kuunnella samaa telemetriaa ohjatakseen kastelujärjestelmää.
+> 💁 IoT-dataa ei lähetetä vain yhdestä laitteesta yhdelle palvelulle. Sen sijaan monet laitteet voivat lähettää dataa välittäjälle, ja monet palvelut voivat kuunnella välittäjän kautta saatavaa dataa. Yksi palvelu voi esimerkiksi kuunnella mullan kosteustietoja ja tallentaa ne tietokantaan myöhempää analysointia varten. Toinen palvelu voi kuunnella samaa telemetriaa kastelujärjestelmän ohjaamiseksi.
 
-### Tehtävä - lisää ajoitus kasvien ohjauspalvelimeen
+### Tehtävä – lisää ajoitus kasvin ohjauspalvelimeen
 
-Päivitä palvelinkoodisi käynnistämään rele 5 sekunniksi ja odottamaan sitten 20 sekuntia.
+Päivitä palvelimesi koodi niin, että se pitää releen päällä 5 sekuntia ja odottaa sen jälkeen 20 sekuntia.
 
-1. Avaa `soil-moisture-sensor-server`-kansio VS Codessa, jos se ei ole jo auki. Varmista, että virtuaaliympäristö on aktivoitu.
+1. Avaa `soil-moisture-sensor-server` kansio VS Codessa, jos se ei ole jo avoinna. Varmista, että virtuaaliympäristö on aktivoitu.
 
-1. Avaa `app.py`-tiedosto
+1. Avaa `app.py` tiedosto
 
-1. Lisää seuraava koodi `app.py`-tiedostoon olemassa olevien tuontien alle:
+1. Lisää seuraava koodi `app.py` tiedostoon olemassa olevien tuontilauseiden alapuolelle:
 
     ```python
     import threading
     ```
 
-    Tämä lause tuo Python-kirjastoista `threading`-moduulin, joka mahdollistaa Pythonin suorittamaan muuta koodia odotuksen aikana.
+    Tämä lause tuo `threading` Python-kirjastoista. threading sallii Pythonin suorittaa muuta koodia odottamisen aikana.
 
-1. Lisää seuraava koodi ennen `handle_telemetry`-funktiota, joka käsittelee palvelinkoodin vastaanottamia telemetriaviestejä:
+1. Lisää seuraava koodi ennen palvelimen vastaanottamien telemetriaviestien käsittelystä vastaavaa `handle_telemetry` funktiota:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    Tämä määrittää, kuinka kauan releen tulisi olla päällä (`water_time`) ja kuinka kauan odottaa sen jälkeen kosteustasojen tarkistamista (`wait_time`).
+    Tämä määrittää, kuinka kauan relettä käytetään (`water_time`)ja kuinka kauan sen jälkeen odotetaan ennen mullan kosteuden tarkistamista (`wait_time`).
 
-1. Lisää tämän koodin alle seuraava:
+1. Lisää tämän koodin alapuolelle seuraava:
 
     ```python
     def send_relay_command(client, state):
@@ -224,9 +226,9 @@ Päivitä palvelinkoodisi käynnistämään rele 5 sekunniksi ja odottamaan sitt
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Tämä koodi määrittää funktion nimeltä `send_relay_command`, joka lähettää MQTT-komennon releen ohjaamiseksi. Telemetria luodaan sanakirjana ja muunnetaan JSON-merkkijonoksi. `state`-parametri määrittää, pitäisikö releen olla päällä vai pois päältä.
+    Tässä koodissa määritetään funktio nimeltä `send_relay_command` joka lähettää MQTT:n kautta komennon releen ohjaamiseksi. Telemetria luodaan sanakirjana ja muunnetaan sitten JSON-merkkijonoksi. Kohteelle `state` välitetty arvo määrittää, pitääkö releen olla päällä vai pois päältä.
 
-1. Lisää `send_relay_code`-funktion jälkeen seuraava koodi:
+1. Lisää seuraava koodi `send_relay_code` funktion jälkeen:
 
     ```python
     def control_relay(client):
@@ -243,9 +245,9 @@ Päivitä palvelinkoodisi käynnistämään rele 5 sekunniksi ja odottamaan sitt
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    Tämä määrittää funktion releen ohjaamiseksi vaaditun ajoituksen perusteella. Se alkaa peruuttamalla telemetrian tilauksen, jotta maaperän kosteustasoviestejä ei käsitellä kastelun aikana. Seuraavaksi se lähettää komennon releen käynnistämiseksi. Sitten se odottaa `water_time`-ajan ennen kuin lähettää komennon releen sammuttamiseksi. Lopuksi se odottaa maaperän kosteustasojen vakiintumista `wait_time` sekuntia. Lopuksi se tilaa telemetrian uudelleen.
+    Tässä määritetään funktio, joka ohjaa relettä vaaditun ajoituksen mukaisesti. Aluksi se lopettaa telemetrian tilauksen, jotta mullan kosteutta koskevia viestejä ei käsitellä kastelun aikana. Seuraavaksi se lähettää komennon releen käynnistämiseksi. Sitten se odottaa `water_time` ennen kuin lähettää komennon releen sammuttamiseksi. Lopuksi se odottaa, että mullan kosteustasot vakiintuvat, `wait_time` sekuntia. Sen jälkeen se tilaa telemetrian uudelleen.
 
-1. Muuta `handle_telemetry`-funktio seuraavaksi:
+1. Muuta `handle_telemetry` funktio seuraavanlaiseksi:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -256,9 +258,9 @@ Päivitä palvelinkoodisi käynnistämään rele 5 sekunniksi ja odottamaan sitt
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    Tämä koodi tarkistaa maaperän kosteustason. Jos se on yli 450, maaperä tarvitsee kastelua, joten se kutsuu `control_relay`-funktion. Tämä funktio suoritetaan erillisessä säikeessä, joka toimii taustalla.
+    Tämä koodi tarkistaa mullan kosteustason. Jos se on yli 450, multa tarvitsee kastelua, joten koodi kutsuu `control_relay` funktiota. Funktio suoritetaan erillisessä säikeessä taustalla.
 
-1. Varmista, että IoT-laitteesi on käynnissä, ja suorita tämä koodi. Muuta maaperän kosteustasoja ja tarkkaile, mitä releelle tapahtuu - sen pitäisi käynnistyä 5 sekunniksi ja pysyä pois päältä vähintään 20 sekuntia, käynnistyen vain, jos maaperän kosteustasot eivät ole riittävät.
+1. Varmista, että IoT-laitteesi on käynnissä, ja suorita sitten tämä koodi. Muuta mullan kosteustasoja ja tarkkaile, mitä releelle tapahtuu: sen pitäisi käynnistyä 5 sekunniksi ja pysyä sitten sammutettuna vähintään 20 sekuntia. Se käynnistyy uudelleen vain, jos mullan kosteustaso ei ole riittävä.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -270,36 +272,38 @@ Päivitä palvelinkoodisi käynnistämään rele 5 sekunniksi ja odottamaan sitt
     Message received: {'soil_moisture': 302}
     ```
 
-    Hyvä tapa testata tätä simuloidussa kastelujärjestelmässä on käyttää kuivaa maaperää ja kaataa vettä manuaalisesti releen ollessa päällä, lopettaen kaatamisen, kun rele sammuu.
+    Hyvä tapa testata tätä simuloidussa kastelujärjestelmässä on käyttää kuivaa multaa ja kaataa siihen vettä käsin releen ollessa päällä. Lopeta kaataminen, kun rele sammuu.
 
-> 💁 Löydät tämän koodin [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing)-kansiosta.
+> 💁 Löydät tämän koodin [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) kansiosta.
 
-> 💁 Jos haluat käyttää pumppua rakentaaksesi oikean kastelujärjestelmän, voit käyttää [6V vesipumppua](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) ja [USB-virtalähdettä](https://www.adafruit.com/product/3628). Varmista, että pumpun virta on kytketty releen kautta.
+> 💁 Jos haluat käyttää pumppua oikean kastelujärjestelmän rakentamiseen, voit käyttää [6 V:n vesipumppua](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) ja [USB-liitännällä varustettua virtalähdettä](https://www.adafruit.com/product/3628). Varmista, että pumpulle tuleva tai siitä lähtevä virta kulkee releen kautta.
 
 ---
 
 ## 🚀 Haaste
 
-Voitko keksiä muita IoT- tai sähköisiä laitteita, joissa on samanlainen ongelma, että toimilaitteen vaikutusten saavuttaminen anturiin kestää hetken? Sinulla on todennäköisesti muutama kotona tai koulussa.
+Keksitkö muita IoT-laitteita tai muita sähkölaitteita, joissa on samanlainen ongelma eli toimilaitteen vaikutuksen välittyminen anturille kestää hetken? Kotona tai koulussa on luultavasti muutama tällainen laite.
 
 * Mitä ominaisuuksia ne mittaavat?
-* Kuinka kauan kestää, että ominaisuus muuttuu toimilaitteen käytön jälkeen?
-* Onko ok, että ominaisuus muuttuu vaaditun arvon ohi?
-* Kuinka se voidaan palauttaa takaisin vaadittuun arvoon, jos tarpeen?
+* Kuinka kauan ominaisuuden muuttuminen kestää toimilaitteen käytön jälkeen?
+* Saako ominaisuus muuttua vaaditun arvon yli?
+* Miten se voidaan tarvittaessa palauttaa vaadittuun arvoon?
 
-## Luentojälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää releistä, mukaan lukien niiden historiallinen käyttö puhelinkeskuksissa, [rele Wikipedia-sivulta](https://wikipedia.org/wiki/Relay).
+* Lue lisää releistä, mukaan lukien niiden historiallisesta käytöstä puhelinkeskuksissa, [releitä käsittelevältä Wikipedian sivulta](https://wikipedia.org/wiki/Relay).
 
 ## Tehtävä
 
-[Rakenna tehokkaampi kastelusykli](assignment.md)
+[Rakenna tehokkaampi kastelujakso](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

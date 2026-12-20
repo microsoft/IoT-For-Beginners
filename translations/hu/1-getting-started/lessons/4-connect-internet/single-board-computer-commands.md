@@ -1,28 +1,28 @@
-# Vezéreld az éjszakai fényedet az interneten keresztül - Virtuális IoT eszköz és Raspberry Pi
+# Az éjjeli fény vezérlése az interneten keresztül – Virtuális IoT-hardver és Raspberry Pi
 
-A lecke ezen részében feliratkozol az MQTT broker által küldött parancsokra, hogy azokat a Raspberry Pi vagy virtuális IoT eszközöd fogadja.
+A lecke ezen részében feliratkozik az MQTT-közvetítőtől a Raspberry Pi-re vagy a virtuális IoT-eszközére küldött parancsokra.
 
 ## Feliratkozás parancsokra
 
-A következő lépés az, hogy feliratkozz az MQTT broker által küldött parancsokra, és válaszolj rájuk.
+A következő lépés az MQTT-közvetítőtől küldött parancsokra való feliratkozás és az azokra adott válasz.
 
 ### Feladat
 
-Iratkozz fel a parancsokra.
+Iratkozzon fel a parancsokra.
 
-1. Nyisd meg az éjszakai fény projektet a VS Code-ban.
+1. Nyissa meg az éjjeli fény projektjét a VS Code-ban.
 
-1. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a terminál a virtuális környezetet futtatja. Ha Raspberry Pi-t használsz, akkor nem fogsz virtuális környezetet használni.
+1. Ha virtuális IoT-eszközt használ, győződjön meg arról, hogy a terminálban fut a virtuális környezet. Raspberry Pi használatakor nem kell virtuális környezetet használnia.
 
-1. Add hozzá a következő kódot a `client_telemetry_topic` definíciói után:
+1. Adja hozzá a következő kódot a következők definíciói után `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    A `server_command_topic` az az MQTT téma, amelyre az eszköz feliratkozik, hogy LED parancsokat fogadjon.
+    A(z) `server_command_topic` az az MQTT-téma, amelyre az eszköz feliratkozik a LED-parancsok fogadásához.
 
-1. Add hozzá a következő kódot közvetlenül a fő ciklus fölé, a `mqtt_client.loop_start()` sor után:
+1. Adja hozzá a következő kódot közvetlenül a fő ciklus elé, a `mqtt_client.loop_start()` sor után:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Iratkozz fel a parancsokra.
     mqtt_client.on_message = handle_command
     ```
 
-    Ez a kód egy `handle_command` nevű függvényt definiál, amely egy üzenetet JSON dokumentumként olvas be, és megkeresi benne az `led_on` tulajdonság értékét. Ha az érték `True`, akkor a LED bekapcsol, ellenkező esetben kikapcsol.
+    Ez a kód definiál egy függvényt, `handle_command`, amely JSON-dokumentumként olvassa be az üzenetet, és megkeresi a(z) `led_on` tulajdonság értékét. Ha az értéke `True` a LED bekapcsol, különben kikapcsol.
 
-    Az MQTT kliens feliratkozik arra a témára, amelyre a szerver üzeneteket küld, és beállítja, hogy a `handle_command` függvény fusson le, amikor egy üzenet érkezik.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Az `on_message` kezelő minden feliratkozott témára lefut. Ha később olyan kódot írsz, amely több témát figyel, az üzenet objektumból, amelyet a kezelő függvény kap, kiolvashatod, hogy melyik témára érkezett az üzenet.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Futtasd a kódot ugyanúgy, ahogy a feladat előző részében futtattad. Ha virtuális IoT eszközt használsz, győződj meg róla, hogy a CounterFit alkalmazás fut, és a fényérzékelő és LED a megfelelő lábakon lett létrehozva.
+1. Futtassa a kódot ugyanúgy, ahogy a feladat előző részében futtatta. Ha virtuális IoT-eszközt használ, győződjön meg arról, hogy a CounterFit alkalmazás fut, és a fényérzékelő, valamint a LED a megfelelő pineken lett létrehozva.
 
-1. Állítsd be a fizikai vagy virtuális eszközöd által érzékelt fény szintjét. Az érkező üzenetek és küldött parancsok megjelennek a terminálban. A LED a fény szintjétől függően be- és kikapcsol.
+1. Módosítsa a fizikai vagy virtuális eszköz által érzékelt fényszinteket. A fogadott üzenetek és az elküldött parancsok megjelennek a terminálban. A LED a fényszinttől függően be- és kikapcsol.
 
-> 💁 Ezt a kódot megtalálod a [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) mappában vagy a [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) mappában.
+> 💁 Ezt a kódot a(z) [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) mappában vagy a(z) [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) mappában találja.
 
-😀 Sikeresen megírtad a kódot, amely lehetővé teszi, hogy az eszközöd reagáljon az MQTT broker parancsaira.
+😀 Sikeresen megírta az eszköz kódját, hogy az válaszoljon az MQTT-közvetítőtől érkező parancsokra.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

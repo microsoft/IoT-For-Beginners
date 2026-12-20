@@ -2,19 +2,21 @@
 
 ## Instructies
 
-In de afgelopen 6 lessen heb je geleerd over digitale landbouw en hoe je IoT-apparaten kunt gebruiken om gegevens te verzamelen om plantengroei te voorspellen en het water geven te automatiseren op basis van bodemvochtmetingen.
+In de afgelopen 6 lessen heb je geleerd over digitale landbouw en hoe je IoT-apparaten kunt gebruiken om gegevens te verzamelen waarmee je plantengroei kunt voorspellen en de bewatering kunt automatiseren op basis van metingen van het bodemvocht.
 
-Gebruik wat je hebt geleerd om een nieuw IoT-apparaat te bouwen met een sensor en actuator naar keuze. Stuur telemetrie naar een IoT Hub en gebruik die gegevens om een actuator te bedienen via serverloze code. Je kunt een sensor en actuator gebruiken die je al hebt gebruikt in dit of het vorige project, of als je andere hardware hebt, probeer dan iets nieuws.
+Gebruik wat je hebt geleerd om een nieuw IoT-apparaat te bouwen met een sensor en een actuator naar keuze. Stuur telemetrie naar een IoT Hub en gebruik die om een actuator aan te sturen via serverless code. Je kunt een sensor en een actuator gebruiken die je al in dit project of het vorige project hebt gebruikt, of iets nieuws proberen als je andere hardware hebt.
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend | Voldoende | Verbetering nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Codeer een IoT-apparaat om een sensor en actuator te gebruiken | Geprogrammeerd IoT-apparaat dat werkt met een sensor en actuator | Geprogrammeerd IoT-apparaat dat werkt met een sensor of actuator | Niet in staat om een IoT-apparaat te programmeren dat een sensor of actuator gebruikt |
-| Verbind het IoT-apparaat met IoT Hub | In staat om een IoT Hub te implementeren, telemetrie te verzenden en opdrachten te ontvangen | In staat om een IoT Hub te implementeren en telemetrie te verzenden of opdrachten te ontvangen | Niet in staat om een IoT Hub te implementeren en te communiceren met een IoT-apparaat |
-| Bedien de actuator met serverloze code | In staat om een Azure Function te implementeren om het apparaat te bedienen, geactiveerd door telemetriegebeurtenissen | In staat om een Azure Function te implementeren, geactiveerd door telemetriegebeurtenissen, maar niet in staat om de actuator te bedienen | Niet in staat om een Azure Function te implementeren |
+| Criteria | Uitstekend | Voldoende | Moet worden verbeterd |
+| -------- | --------- | -------- | ----------------- |
+| Een IoT-apparaat programmeren dat een sensor en actuator gebruikt | Een IoT-apparaat geprogrammeerd dat werkt met een sensor en actuator | Een IoT-apparaat geprogrammeerd dat werkt met een sensor of een actuator | Kon geen IoT-apparaat programmeren dat een sensor of actuator gebruikt |
+| Het IoT-apparaat verbinden met IoT Hub | Kon een IoT Hub implementeren, er telemetrie naartoe sturen en opdrachten ervan ontvangen | Kon een IoT Hub implementeren en er telemetrie naartoe sturen of opdrachten ervan ontvangen | Kon geen IoT Hub implementeren en er niet mee communiceren vanaf een IoT-apparaat |
+| De actuator aansturen met serverless code | Kon een Azure Function implementeren om het apparaat aan te sturen wanneer telemetriegebeurtenissen optreden | Kon een Azure Function implementeren die wordt geactiveerd door telemetriegebeurtenissen, maar kon de actuator niet aansturen | Kon geen Azure Function implementeren |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

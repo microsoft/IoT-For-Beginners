@@ -1,14 +1,14 @@
-# Sukurkite naktinę lemputę - Wio Terminal
+# Sukurkite naktinę lemputę – Wio Terminal
 
-Šioje pamokos dalyje pridėsite LED prie savo Wio Terminal ir naudosite jį naktinei lemputei sukurti.
+Šioje pamokos dalyje prie Wio Terminal prijungsite šviesos diodą ir panaudosite jį naktinei lemputei sukurti.
 
 ## Aparatinė įranga
 
-Dabar naktinei lemputei reikia vykdyklio.
+Naktinei lemputei dabar reikia vykdiklio.
 
-Vykdyklis yra **LED**, [šviesos diodas](https://wikipedia.org/wiki/Light-emitting_diode), kuris skleidžia šviesą, kai per jį teka srovė. Tai yra skaitmeninis vykdyklis, turintis 2 būsenas: įjungta ir išjungta. Siunčiant reikšmę 1, LED įsijungia, o siunčiant 0 - išsijungia. Tai yra išorinis Grove vykdyklis, kurį reikia prijungti prie Wio Terminal.
+Vykdiklis yra **šviesos diodas**, – [šviesos diodas](https://wikipedia.org/wiki/Light-emitting_diode) kuris skleidžia šviesą, kai juo teka srovė. Tai skaitmeninis vykdiklis, turintis 2 būsenas: įjungta ir išjungta. Nusiuntus reikšmę 1, šviesos diodas įsijungia, o nusiuntus 0 – išsijungia. Tai išorinis Grove vykdiklis, kurį reikia prijungti prie Wio Terminal.
 
-Naktinės lemputės logika pseudo-kode yra tokia:
+Naktinės lemputės logika pseudokodu:
 
 ```output
 Check the light level.
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Prijunkite LED
+### Prijunkite šviesos diodą
 
-Grove LED pateikiamas kaip modulis su kelių spalvų LED pasirinkimu, leidžiančiu pasirinkti norimą spalvą.
+Grove šviesos diodas yra modulis su įvairiais šviesos diodais, todėl galite pasirinkti spalvą.
 
-#### Užduotis - prijunkite LED
+#### Užduotis – prijunkite šviesos diodą
 
-Prijunkite LED.
+Prijunkite šviesos diodą.
 
-![Grove LED](../../../../../translated_images/lt/grove-led.6c853be93f473cf2.webp)
+![Grove šviesos diodas](../../../../../translated_images/lt/grove-led.6c853be93f473cf2.webp)
 
-1. Pasirinkite mėgstamą LED ir įstatykite jo kojeles į dvi skyles LED modulyje.
+1. Pasirinkite mėgstamą šviesos diodą ir įkiškite jo kojeles į dvi šviesos diodo modulio angas.
 
-    LED yra šviesos diodai, o diodai yra elektroniniai įrenginiai, kurie leidžia srovei tekėti tik viena kryptimi. Tai reiškia, kad LED turi būti prijungtas tinkama kryptimi, kitaip jis neveiks.
+    Šviesos diodai yra diodai, o diodai – elektroniniai komponentai, kuriais srovė gali tekėti tik viena kryptimi. Tai reiškia, kad šviesos diodą reikia prijungti tinkama kryptimi, kitaip jis neveiks.
 
-    Viena iš LED kojelių yra teigiamas kontaktas, kita - neigiamas. LED nėra visiškai apvalus ir viena jo pusė yra šiek tiek plokštesnė. Ši plokštesnė pusė yra neigiamas kontaktas. Prijungdami LED prie modulio, įsitikinkite, kad kojelė prie apvalesnės pusės yra prijungta prie lizdo, pažymėto **+** modulio išorėje, o plokštesnė pusė - prie lizdo, esančio arčiau modulio vidurio.
+    Viena šviesos diodo kojelė yra teigiamas kontaktas, kita – neigiamas. Šviesos diodas nėra visiškai apvalus: viena jo pusė yra šiek tiek plokštesnė. Plokštesnė pusė žymi neigiamą kontaktą. Prijungdami šviesos diodą prie modulio įsitikinkite, kad kojelė ties apvaliąja puse prijungta prie lizdo, pažymėto **+** modulio išorinėje pusėje, o plokštesnė pusė – prie lizdo, esančio arčiau modulio vidurio.
 
-1. LED modulis turi sukamą mygtuką, leidžiantį reguliuoti ryškumą. Pradžioje pasukite jį iki galo prieš laikrodžio rodyklę, naudodami mažą kryžminį atsuktuvą.
+1. Šviesos diodo modulyje yra sukama rankenėlė, kuria galima reguliuoti ryškumą. Iš pradžių nustatykite didžiausią ryškumą: mažu kryžminiu atsuktuvu sukite rankenėlę prieš laikrodžio rodyklę, kol ji nebesisuks.
 
-1. Įstatykite vieną Grove kabelio galą į LED modulio lizdą. Jis įsistatys tik viena kryptimi.
+1. Vieną Grove kabelio galą įkiškite į šviesos diodo modulio lizdą. Jį galima įkišti tik viena kryptimi.
 
-1. Atjungę Wio Terminal nuo kompiuterio ar kito maitinimo šaltinio, prijunkite kitą Grove kabelio galą prie dešiniojo Grove lizdo Wio Terminal, žiūrint į ekraną. Tai yra lizdas, esantis toliausiai nuo maitinimo mygtuko.
+1. Kai Wio Terminal atjungtas nuo kompiuterio ar kito maitinimo šaltinio, kitą Grove kabelio galą prijunkite prie dešiniojo Wio Terminal Grove lizdo, žiūrint į ekraną. Tai lizdas, esantis toliausiai nuo maitinimo mygtuko.
 
-    > 💁 Dešinysis Grove lizdas gali būti naudojamas su analoginiais arba skaitmeniniais jutikliais ir vykdykliais. Kairysis lizdas skirtas tik skaitmeniniams jutikliams ir vykdykliams. C bus aptarta vėlesnėje pamokoje.
+    > 💁 Dešinįjį Grove lizdą galima naudoti su analoginiais arba skaitmeniniais jutikliais ir vykdikliais. Kairysis lizdas skirtas tik I<sup>2</sup>C ir skaitmeniniams jutikliams bei vykdikliams. I<sup>2</sup>C bus aptarta vėlesnėje pamokoje.
 
-![Grove LED prijungtas prie dešiniojo lizdo](../../../../../translated_images/lt/wio-led.265a1897e72d7f21.webp)
+![Grove šviesos diodas, prijungtas prie dešiniojo lizdo](../../../../../translated_images/lt/wio-led.265a1897e72d7f21.webp)
 
-## Užprogramuokite naktinę lemputę
+## Suprogramuokite naktinę lemputę
 
-Dabar naktinę lemputę galima užprogramuoti naudojant įmontuotą šviesos jutiklį ir Grove LED.
+Dabar naktinę lemputę galima suprogramuoti naudojant įmontuotą šviesos jutiklį ir Grove šviesos diodą.
 
-### Užduotis - užprogramuokite naktinę lemputę
+### Užduotis – suprogramuokite naktinę lemputę
 
-Užprogramuokite naktinę lemputę.
+Suprogramuokite naktinę lemputę.
 
-1. Atidarykite naktinės lemputės projektą VS Code, kurį sukūrėte ankstesnėje šios užduoties dalyje.
+1. Atidarykite VS Code ankstesnėje šios užduoties dalyje sukurtą naktinės lemputės projektą
 
-1. Pridėkite šią eilutę į `setup` funkcijos apačią:
+1. Pridėkite šią eilutę į apačią `setup` funkcijos:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Ši eilutė konfigūruoja piną, naudojamą bendrauti su LED per Grove portą.
+    Ši eilutė sukonfigūruoja kontaktą, naudojamą ryšiui su šviesos diodu per Grove prievadą.
 
-    `D0` pinas yra skaitmeninis pinas dešiniajam Grove lizdui. Šis pinas nustatytas kaip `OUTPUT`, tai reiškia, kad jis jungiasi prie vykdyklio, ir duomenys bus rašomi į šį piną.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Pridėkite šį kodą iškart prieš `delay` funkciją cikle:
+1. Pridėkite šį kodą iškart prieš `delay` ciklo funkcijoje:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Užprogramuokite naktinę lemputę.
     }
     ```
 
-    Šis kodas tikrina `light` reikšmę. Jei ji yra mažesnė nei 300, į `D0` skaitmeninį piną siunčiama `HIGH` reikšmė. Ši `HIGH` reikšmė yra 1, įjungiant LED. Jei šviesos lygis yra didesnis arba lygus 300, į piną siunčiama `LOW` reikšmė, išjungiant LED.
+    Šis kodas patikrina `light` reikšmę. Jei ji mažesnė nei 300, siunčiama `HIGH` reikšmė į `D0` skaitmeninį kontaktą. Ši `HIGH` yra reikšmė 1, todėl šviesos diodas įsijungia. Jei šviesos lygis yra 300 arba didesnis, į kontaktą siunčiama `LOW` reikšmė 0, todėl šviesos diodas išsijungia.
 
-    > 💁 Siunčiant skaitmenines reikšmes vykdykliams, LOW reikšmė yra 0V, o HIGH reikšmė yra maksimali įrenginio įtampa. Wio Terminal atveju HIGH įtampa yra 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Prijunkite Wio Terminal prie kompiuterio ir įkelkite naują kodą, kaip darėte anksčiau.
+1. Vėl prijunkite Wio Terminal prie kompiuterio ir įkelkite naują kodą, kaip darėte anksčiau.
 
-1. Prijunkite Serial Monitor. Šviesos reikšmės bus išvedamos į terminalą.
+1. Prijunkite nuoseklųjį monitorių. Šviesos reikšmės bus rodomos terminale.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Užprogramuokite naktinę lemputę.
     Light value: 344
     ```
 
-1. Uždenkite ir atidenkite šviesos jutiklį. Pastebėkite, kaip LED įsijungia, jei šviesos lygis yra 300 ar mažesnis, ir išsijungia, kai šviesos lygis yra didesnis nei 300.
+1. Uždenkite ir atidenkite šviesos jutiklį. Atkreipkite dėmesį, kad šviesos diodas įsijungia, kai šviesos lygis yra 300 arba mažesnis, ir išsijungia, kai jis yra didesnis nei 300.
 
-![LED, prijungtas prie WIO, įsijungia ir išsijungia keičiantis šviesos lygiui](../../../../../images/wio-running-assignment-1-1.gif)
+![Prie Wio Terminal prijungtas šviesos diodas įsijungia ir išsijungia keičiantis šviesos lygiui](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Šį kodą galite rasti [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Jūsų naktinės lemputės programa pavyko!
+😀 Naktinės lemputės programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

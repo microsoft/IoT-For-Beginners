@@ -1,20 +1,20 @@
-# Classificar uma imagem - Wio Terminal
+# Classifique uma imagem - Wio Terminal
 
-Nesta parte da lição, você enviará a imagem capturada pela câmera para o serviço Custom Vision para classificá-la.
+Nesta parte da lição, você enviará a imagem capturada pela câmera ao serviço Custom Vision para classificá-la.
 
 ## Classificar uma imagem
 
-O serviço Custom Vision possui uma API REST que pode ser chamada a partir do Wio Terminal para classificar imagens. Essa API REST é acessada por meio de uma conexão HTTPS - uma conexão HTTP segura.
+O serviço Custom Vision tem uma API REST que você pode chamar do Wio Terminal para classificar imagens. Essa API REST é acessada por uma conexão HTTPS — uma conexão HTTP segura.
 
-Ao interagir com endpoints HTTPS, o código cliente precisa solicitar o certificado de chave pública do servidor que está sendo acessado e usá-lo para criptografar o tráfego enviado. Seu navegador faz isso automaticamente, mas microcontroladores não. Você precisará solicitar esse certificado manualmente e usá-lo para criar uma conexão segura com a API REST. Esses certificados não mudam, então, uma vez que você tenha um certificado, ele pode ser codificado diretamente no seu aplicativo.
+Ao interagir com endpoints HTTPS, o código do cliente precisa solicitar o certificado de chave pública do servidor acessado e usá-lo para criptografar o tráfego enviado. Seu navegador faz isso automaticamente, mas microcontroladores não. Você precisará solicitar esse certificado manualmente e usá-lo para criar uma conexão segura com a API REST. Esses certificados não mudam; portanto, depois de obter um certificado, você pode defini-lo diretamente no código da sua aplicação.
 
-Esses certificados contêm chaves públicas e não precisam ser mantidos em segredo. Você pode usá-los no seu código-fonte e compartilhá-los publicamente em lugares como o GitHub.
+Esses certificados contêm chaves públicas e não precisam ser mantidos em segurança. Você pode usá-los no código-fonte e compartilhá-los publicamente em lugares como o GitHub.
 
 ### Tarefa - configurar um cliente SSL
 
-1. Abra o projeto do aplicativo `fruit-quality-detector`, caso ainda não esteja aberto.
+1. Abra o `fruit-quality-detector` projeto app, se ainda não estiver aberto.
 
-1. Abra o arquivo de cabeçalho `config.h` e adicione o seguinte:
+1. Abra o `config.h` arquivo de cabeçalho e adicione o seguinte:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,9 +54,9 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Este é o *certificado Microsoft Azure DigiCert Global Root G2* - um dos certificados usados por muitos serviços Azure globalmente.
+    Este é o *certificado Microsoft Azure DigiCert Global Root G2* - é um dos certificados usados globalmente por muitos serviços do Azure.
 
-    > 💁 Para verificar que este é o certificado correto, execute o seguinte comando no macOS ou Linux. Se você estiver usando Windows, pode executar este comando usando o [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
@@ -64,21 +64,21 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
     >
     > A saída listará o certificado DigiCert Global Root G2.
 
-1. Abra `main.cpp` e adicione a seguinte diretiva de inclusão:
+1. Abra `main.cpp` e adicione a seguinte diretiva include:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Abaixo das diretivas de inclusão, declare uma instância de `WifiClientSecure`:
+1. Abaixo das diretivas include, declare uma instância de `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Esta classe contém o código para se comunicar com endpoints web via HTTPS.
+    Esta classe contém código para se comunicar com endpoints da Web por HTTPS.
 
-1. No método `connectWiFi`, configure o WiFiClientSecure para usar o certificado DigiCert Global Root G2:
+1. No `connectWiFi` método, configure o WiFiClientSecure para usar o certificado DigiCert Global Root G2:
 
     ```cpp
     client.setCACert(CERTIFICATE);
@@ -86,7 +86,7 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
 
 ### Tarefa - classificar uma imagem
 
-1. Adicione a seguinte linha adicional à lista `lib_deps` no arquivo `platformio.ini`:
+1. Adicione o seguinte como uma linha adicional à `lib_deps` lista no `platformio.ini` arquivo:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
@@ -94,7 +94,7 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
 
     Isso importa [ArduinoJson](https://arduinojson.org), uma biblioteca JSON para Arduino, que será usada para decodificar a resposta JSON da API REST.
 
-1. Em `config.h`, adicione constantes para a URL de previsão e a chave do serviço Custom Vision:
+1. Em `config.h`adicione constantes para a URL de previsão e a chave do serviço Custom Vision:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
@@ -103,13 +103,13 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
 
     Substitua `<PREDICTION_URL>` pela URL de previsão do Custom Vision. Substitua `<PREDICTION_KEY>` pela chave de previsão.
 
-1. Em `main.cpp`, adicione uma diretiva de inclusão para a biblioteca ArduinoJson:
+1. Em `main.cpp`adicione uma diretiva include para a biblioteca ArduinoJson:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Adicione a seguinte função em `main.cpp`, acima da função `buttonPressed`.
+1. Adicione a seguinte função a `main.cpp`, acima da `buttonPressed` função.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
     }
     ```
 
-    Este código começa declarando um `HTTPClient` - uma classe que contém métodos para interagir com APIs REST. Em seguida, conecta o cliente à URL de previsão usando a instância `WiFiClientSecure` configurada com a chave pública do Azure.
+    Este código começa declarando um `HTTPClient` - uma classe que contém métodos para interagir com APIs REST. Em seguida, ele conecta o cliente à URL de previsão usando a `WiFiClientSecure` instância que foi configurada com a chave pública do Azure.
 
-    Uma vez conectado, ele envia cabeçalhos - informações sobre a solicitação que será feita contra a API REST. O cabeçalho `Content-Type` indica que a chamada da API enviará dados binários brutos, e o cabeçalho `Prediction-Key` passa a chave de previsão do Custom Vision.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Em seguida, uma solicitação POST é feita ao cliente HTTP, enviando um array de bytes. Este array conterá a imagem JPEG capturada pela câmera quando esta função for chamada.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 Solicitações POST são usadas para enviar dados e obter uma resposta. Existem outros tipos de solicitações, como as solicitações GET, que recuperam dados. Solicitações GET são usadas pelo seu navegador para carregar páginas web.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    A solicitação POST retorna um código de status de resposta. Esses valores são bem definidos, sendo 200 o código para **OK** - a solicitação POST foi bem-sucedida.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Você pode ver todos os códigos de status de resposta na [página Lista de códigos de status HTTP na Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Se um código 200 for retornado, o resultado é lido do cliente HTTP. Esta é uma resposta em texto da API REST com os resultados da previsão como um documento JSON. O JSON tem o seguinte formato:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
     }
     ```
 
-    A parte importante aqui é o array `predictions`. Ele contém as previsões, com uma entrada para cada tag contendo o nome da tag e a probabilidade. As probabilidades retornadas são números de ponto flutuante de 0 a 1, sendo 0 uma chance de 0% de corresponder à tag e 1 uma chance de 100%.
+    A parte importante aqui é o `predictions` array. Ele contém as previsões, com uma entrada para cada tag contendo o nome da tag e a probabilidade. As probabilidades retornadas são números de ponto flutuante entre 0 e 1, sendo 0 uma chance de 0% de corresponder à tag e 1 uma chance de 100%.
 
-    > 💁 Classificadores de imagem retornarão as porcentagens para todas as tags que foram usadas. Cada tag terá uma probabilidade de que a imagem corresponda àquela tag.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Este JSON é decodificado, e as probabilidades de cada tag são enviadas ao monitor serial.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. Na função `buttonPressed`, substitua o código que salva no cartão SD por uma chamada para `classifyImage`, ou adicione-o após a imagem ser gravada, mas **antes** do buffer ser excluído:
+1. Na `buttonPressed` função, substitua o código que salva no cartão SD por uma chamada a `classifyImage`, ou adicione-a depois que a imagem for gravada, mas **antes** que o buffer seja excluído:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Se você substituir o código que salva no cartão SD, pode limpar seu código removendo as funções `setupSDCard` e `saveToSDCard`.
+    > 💁 Se você substituir o código que salva no cartão SD, poderá simplificar seu código removendo as funções `setupSDCard` e `saveToSDCard` .
 
-1. Faça o upload e execute seu código. Aponte a câmera para alguma fruta e pressione o botão C. Você verá a saída no monitor serial:
+1. Carregue e execute seu código. Aponte a câmera para algumas frutas e pressione o botão C. Você verá a saída no monitor serial:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Esses certificados contêm chaves públicas e não precisam ser mantidos em segr
     unripe: 43.16%
     ```
 
-    Você poderá ver a imagem que foi capturada e esses valores na aba **Predictions** no Custom Vision.
+    Você poderá ver a imagem capturada e estes valores na guia **Previsões** do Custom Vision.
 
-    ![Uma banana no Custom Vision prevista como madura com 56.8% e não madura com 43.1%](../../../../../translated_images/pt-BR/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/pt-BR/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Você pode encontrar este código na pasta [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal).
+> 💁 Você encontra este código na pasta [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) .
 
-😀 Seu programa de classificação de qualidade de frutas foi um sucesso!
+😀 Seu programa classificador da qualidade das frutas foi um sucesso!!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

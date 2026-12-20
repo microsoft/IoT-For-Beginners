@@ -1,18 +1,18 @@
-# Detectează proximitatea - Wio Terminal
+# Detectarea proximității - Wio Terminal
 
-În această parte a lecției, vei adăuga un senzor de proximitate la Wio Terminal și vei citi distanța de la acesta.
+În această parte a lecției, vei adăuga un senzor de proximitate la Wio Terminal și vei citi distanța măsurată de acesta.
 
 ## Hardware
 
 Wio Terminal are nevoie de un senzor de proximitate.
 
-Senzorul pe care îl vei folosi este un [Grove Time of Flight distance sensor](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Acest senzor utilizează un modul de măsurare cu laser pentru a detecta distanța. Senzorul are un interval de măsurare de la 10mm la 2000mm (1cm - 2m) și va raporta valorile din acest interval cu o precizie destul de mare, iar distanțele peste 1000mm vor fi raportate ca 8109mm.
+Senzorul pe care îl vei folosi este un [senzor de distanță Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Acest senzor folosește un modul de măsurare cu laser pentru a detecta distanța. Are o rază de acțiune de la 10 mm la 2000 mm (1 cm - 2 m), iar valorile din acest interval sunt raportate cu destulă precizie; distanțele de peste 1000 mm sunt raportate ca 8109 mm.
 
-Telemetrul laser se află pe partea din spate a senzorului, opusă conectorului Grove.
+Telemetrul laser se află pe spatele senzorului, pe partea opusă mufei Grove.
 
-Acesta este un socket I²C.
+Acesta este un senzor I<sup>2</sup>C.
 
-### Conectează senzorul Time of Flight
+### Conectarea senzorului Time of Flight
 
 Senzorul Grove Time of Flight poate fi conectat la Wio Terminal.
 
@@ -22,30 +22,30 @@ Conectează senzorul Time of Flight.
 
 ![Un senzor Grove Time of Flight](../../../../../translated_images/ro/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Introdu un capăt al cablului Grove în conectorul de pe senzorul Time of Flight. Acesta va intra doar într-un singur mod.
+1. Introdu un capăt al unui cablu Grove în mufa senzorului Time of Flight. Cablul poate fi introdus într-un singur sens.
 
-1. Cu Wio Terminal deconectat de la computer sau altă sursă de alimentare, conectează celălalt capăt al cablului Grove la conectorul Grove din partea stângă a Wio Terminal, așa cum privești ecranul. Acesta este conectorul cel mai apropiat de butonul de alimentare. Este un socket combinat digital și I²C.
+1. Cu Wio Terminal deconectat de la computer sau de la altă sursă de alimentare, conectează celălalt capăt al cablului Grove la mufa Grove din stânga a Wio Terminal, privind ecranul. Aceasta este mufa aflată cel mai aproape de butonul de alimentare. Este o mufă combinată digitală și I<sup>2</sup>C.
 
-![Senzorul Grove Time of Flight conectat la conectorul din stânga](../../../../../translated_images/ro/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
+![Senzorul Grove Time of Flight conectat la mufa din stânga](../../../../../translated_images/ro/wio-time-of-flight-sensor.c4c182131d2ea73d.webp)
 
-1. Acum poți conecta Wio Terminal la computerul tău.
+1. Acum poți conecta Wio Terminal la computer.
 
-## Programează senzorul Time of Flight
+## Programarea senzorului Time of Flight
 
-Wio Terminal poate fi acum programat pentru a utiliza senzorul Time of Flight atașat.
+Acum poți programa Wio Terminal pentru a utiliza senzorul Time of Flight conectat.
 
 ### Sarcină - programează senzorul Time of Flight
 
-1. Creează un proiect nou pentru Wio Terminal folosind PlatformIO. Denumește acest proiect `distance-sensor`. Adaugă cod în funcția `setup` pentru a configura portul serial.
+1. Creează un proiect Wio Terminal nou-nouț folosind PlatformIO. Denumește acest proiect `distance-sensor`. Adaugă cod în funcția `setup` pentru a configura portul serial.
 
-1. Adaugă o dependență de bibliotecă pentru biblioteca Seeed Grove Time of Flight Distance Sensor în fișierul `platformio.ini` al proiectului:
+1. Adaugă o dependență de bibliotecă pentru biblioteca senzorului de distanță Seeed Grove Time of Flight în fișierul `platformio.ini` :
 
     ```ini
     lib_deps =
         seeed-studio/Grove Ranging sensor - VL53L0X @ ^1.1.1
     ```
 
-1. În `main.cpp`, adaugă următorul cod sub directivele existente de includere pentru a declara o instanță a clasei `Seeed_vl53l0x` pentru a interacționa cu senzorul Time of Flight:
+1. În `main.cpp`, adaugă următorul cod sub directivele include existente pentru a declara o instanță a clasei `Seeed_vl53l0x` cu care vei interacționa cu senzorul Time of Flight:
 
     ```cpp
     #include "Seeed_vl53l0x.h"
@@ -60,7 +60,7 @@ Wio Terminal poate fi acum programat pentru a utiliza senzorul Time of Flight at
     VL53L0X.VL53L0X_high_accuracy_ranging_init();
     ```
 
-1. În funcția `loop`, citește o valoare de la senzor:
+1. În funcția `loop` , citește o valoare de la senzor:
 
     ```cpp
     VL53L0X_RangingMeasurementData_t RangingMeasurementData;
@@ -69,9 +69,9 @@ Wio Terminal poate fi acum programat pentru a utiliza senzorul Time of Flight at
     VL53L0X.PerformSingleRangingMeasurement(&RangingMeasurementData);
     ```
 
-    Acest cod inițializează o structură de date pentru a citi datele, apoi o transmite metodei `PerformSingleRangingMeasurement`, unde va fi populată cu măsurarea distanței.
+    Acest cod inițializează o structură de date în care vor fi citite datele, apoi o transmite metodei `PerformSingleRangingMeasurement` care va completa structura cu măsurătoarea distanței.
 
-1. Sub acest cod, scrie măsurarea distanței, apoi adaugă o întârziere de 1 secundă:
+1. Mai jos, afișează măsurătoarea distanței, apoi așteaptă o secundă:
 
     ```cpp
     Serial.print("Distance = ");
@@ -81,7 +81,7 @@ Wio Terminal poate fi acum programat pentru a utiliza senzorul Time of Flight at
     delay(1000);
     ```
 
-1. Construiește, încarcă și rulează acest cod. Vei putea vedea măsurătorile distanței în monitorul serial. Poziționează obiecte lângă senzor și vei vedea măsurarea distanței:
+1. Compilează, încarcă și rulează acest cod. Vei putea vedea măsurătorile distanței în monitorul serial. Plasează obiecte în apropierea senzorului și vei vedea măsurătoarea distanței:
 
     ```output
     Distance = 29 mm
@@ -90,15 +90,17 @@ Wio Terminal poate fi acum programat pentru a utiliza senzorul Time of Flight at
     Distance = 151 mm
     ```
 
-    Telemetrul se află pe partea din spate a senzorului, așa că asigură-te că folosești partea corectă atunci când măsori distanța.
+    Telemetrul se află pe spatele senzorului, așa că asigură-te că folosești partea corectă atunci când măsori distanța.
 
-    ![Telemetrul de pe partea din spate a senzorului Time of Flight îndreptat spre o banană](../../../../../translated_images/ro/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/ro/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Poți găsi acest cod în folderul [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal).
+> 💁 Poți găsi acest cod în folderul [code-proximity/wio-terminal](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/wio-terminal) .
 
-😀 Programul tău pentru senzorul de proximitate a fost un succes!
+😀 Programul senzorului de proximitate a funcționat cu succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru a asigura acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

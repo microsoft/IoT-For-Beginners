@@ -1,44 +1,44 @@
-# Prijunkite savo IoT įrenginį prie debesies - Virtuali IoT aparatinė įranga ir Raspberry Pi
+# Prijunkite savo IoT įrenginį prie debesies – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje prijungsite savo virtualų IoT įrenginį arba Raspberry Pi prie IoT Hub, kad galėtumėte siųsti telemetriją ir gauti komandas.
+Šioje pamokos dalyje prijungsite virtualųjį IoT įrenginį arba Raspberry Pi prie savo IoT Hub, kad galėtumėte siųsti telemetrijos duomenis ir gauti komandas.
 
-## Prijunkite savo įrenginį prie IoT Hub
+## Prijunkite įrenginį prie IoT Hub
 
-Kitas žingsnis – prijungti savo įrenginį prie IoT Hub.
+Kitas žingsnis – prijungti įrenginį prie IoT Hub.
 
-### Užduotis - prisijungti prie IoT Hub
+### Užduotis – prijungti prie IoT Hub
 
-1. Atidarykite `soil-moisture-sensor` aplanką VS Code. Įsitikinkite, kad terminale veikia virtuali aplinka, jei naudojate virtualų IoT įrenginį.
+1. Atidarykite `soil-moisture-sensor` aplanką VS Code. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka.
 
-1. Įdiekite keletą papildomų Pip paketų:
+1. Įdiekite kelis papildomus Pip paketus:
 
     ```sh
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` yra biblioteka, skirta bendrauti su jūsų IoT Hub.
+    `azure-iot-device` yra biblioteka, skirta ryšiui su IoT Hub palaikyti.
 
-1. Pridėkite šiuos importus į `app.py` failo viršų, po esamais importais:
+1. Failo `app.py` viršuje, po esamomis importavimo direktyvomis, pridėkite šias importavimo direktyvas:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Šis kodas importuoja SDK, skirtą bendrauti su jūsų IoT Hub.
+    Šis kodas importuoja SDK, skirtą ryšiui su IoT Hub palaikyti.
 
-1. Pašalinkite eilutę `import paho.mqtt.client as mqtt`, nes ši biblioteka nebėra reikalinga. Pašalinkite visą MQTT kodą, įskaitant temų pavadinimus, visą kodą, kuris naudoja `mqtt_client` ir `handle_command`. Palikite `while True:` ciklą, tiesiog ištrinkite `mqtt_client.publish` eilutę iš šio ciklo.
+1. Pašalinkite `import paho.mqtt.client as mqtt` eilutę, nes ši biblioteka nebereikalinga. Pašalinkite visą MQTT kodą, įskaitant temų pavadinimus, ir visą kodą, kuriame naudojamas `mqtt_client` ir `handle_command`. Palikite `while True:` ciklą, tik pašalinkite iš jo eilutę `mqtt_client.publish` .
 
-1. Pridėkite šį kodą po importo pareiškimais:
+1. Po importavimo direktyvomis pridėkite šį kodą:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Pakeiskite `<connection string>` ryšio eilute, kurią gavote įrenginiui anksčiau šioje pamokoje.
+    Pakeiskite `<connection string>` ryšio eilute, kurią šioje pamokoje anksčiau gavote įrenginiui.
 
-    > 💁 Tai nėra geriausia praktika. Ryšio eilutės niekada neturėtų būti saugomos šaltinio kode, nes jos gali būti įtrauktos į versijų kontrolę ir rasti bet kas. Mes tai darome čia dėl paprastumo. Idealiu atveju turėtumėte naudoti kažką panašaus į aplinkos kintamąjį ir įrankį, pvz., [`python-dotenv`](https://pypi.org/project/python-dotenv/). Apie tai sužinosite daugiau artimiausioje pamokoje.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Po šio kodo pridėkite šį kodą, kad sukurtumėte įrenginio klientą, kuris galėtų bendrauti su IoT Hub, ir prijunkite jį:
+1. Po šiuo kodu pridėkite toliau pateiktą kodą, kad sukurtumėte įrenginio kliento objektą, galintį palaikyti ryšį su IoT Hub, ir prisijungtumėte prie jo:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Kitas žingsnis – prijungti savo įrenginį prie IoT Hub.
     print('Connected')
     ```
 
-1. Paleiskite šį kodą. Pamatysite, kaip jūsų įrenginys prisijungia.
+1. Paleiskite šį kodą. Pamatysite, kad įrenginys prisijungė.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -57,26 +57,26 @@ Kitas žingsnis – prijungti savo įrenginį prie IoT Hub.
     Soil moisture: 379
     ```
 
-## Siųskite telemetriją
+## Siųskite telemetrijos duomenis
 
-Dabar, kai jūsų įrenginys prijungtas, galite siųsti telemetriją į IoT Hub, o ne į MQTT brokerį.
+Dabar, kai įrenginys prijungtas, galite siųsti telemetrijos duomenis į IoT Hub, o ne į MQTT tarpininką.
 
-### Užduotis - siųsti telemetriją
+### Užduotis – siųsti telemetrijos duomenis
 
-1. Pridėkite šį kodą į `while True` ciklą, prieš miegą:
+1. Pridėkite šį kodą į `while True` ciklo vidų, prieš miego komandą:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Šis kodas sukuria IoT Hub `Message`, kuriame yra dirvožemio drėgmės rodmenys kaip JSON eilutė, ir siunčia tai į IoT Hub kaip pranešimą iš įrenginio į debesį.
+    Šis kodas sukuria IoT Hub pranešimą `Message` su dirvožemio drėgmės rodmeniu, pateiktu kaip JSON eilutė, ir išsiunčia jį į IoT Hub kaip įrenginio į debesį pranešimą.
 
 ## Apdorokite komandas
 
-Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. Tai siunčiama kaip tiesioginio metodo užklausa.
+Įrenginys turi apdoroti serverio kodo komandą relei valdyti. Ji siunčiama kaip tiesioginio metodo užklausa.
 
-## Užduotis - apdoroti tiesioginio metodo užklausą
+## Užduotis – apdoroti tiesioginio metodo užklausą
 
 1. Pridėkite šį kodą prieš `while True` ciklą:
 
@@ -90,20 +90,20 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
             relay.off()    
     ```
 
-    Tai apibrėžia metodą `handle_method_request`, kuris bus iškviečiamas, kai tiesioginis metodas bus iškviestas IoT Hub. Kiekvienas tiesioginis metodas turi pavadinimą, ir šis kodas tikisi metodo, pavadinto `relay_on`, kad įjungtų relę, ir `relay_off`, kad ją išjungtų.
+    Taip apibrėžiamas metodas, `handle_method_request`kuris bus iškviestas, kai IoT Hub iškvies tiesioginį metodą. Kiekvienas tiesioginis metodas turi pavadinimą, o šis kodas tikisi metodo, pavadinto `relay_on` relei įjungti, ir metodo, pavadinto `relay_off` relei išjungti.
 
-    > 💁 Tai taip pat galėtų būti įgyvendinta viename tiesioginio metodo užklausoje, perduodant norimą relės būseną kaip naudingąją apkrovą, kurią galima perduoti su metodo užklausa ir pasiekti iš `request` objekto.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Tiesioginiai metodai reikalauja atsakymo, kad praneštų kviečiančiam kodui, jog jie buvo apdoroti. Pridėkite šį kodą `handle_method_request` funkcijos pabaigoje, kad sukurtumėte atsakymą į užklausą:
+1. Tiesioginiams metodams reikalingas atsakymas, kuris informuotų iškviečiantį kodą, kad jie buvo apdoroti. Pridėkite toliau pateiktą kodą funkcijos `handle_method_request` pabaigoje, kad sukurtumėte atsakymą į užklausą:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Šis kodas siunčia atsakymą į tiesioginio metodo užklausą su HTTP būsenos kodu 200 ir siunčia tai atgal į IoT Hub.
+    Šis kodas siunčia atsakymą į tiesioginio metodo užklausą su HTTP būsenos kodu 200 ir grąžina jį į IoT Hub.
 
-1. Pridėkite šį kodą po šios funkcijos apibrėžimo:
+1. Po šio funkcijos apibrėžimo pridėkite šį kodą:
 
     ```python
     device_client.on_method_request_received = handle_method_request
@@ -111,11 +111,13 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
 
     Šis kodas nurodo IoT Hub klientui iškviesti `handle_method_request` funkciją, kai iškviečiamas tiesioginis metodas.
 
-> 💁 Šį kodą galite rasti aplanke [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) arba [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device).
+> 💁 Šį kodą galite rasti aplanke [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) arba [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) aplanke.
 
-😀 Jūsų dirvožemio drėgmės jutiklio programa prijungta prie jūsų IoT Hub!
+😀 Jūsų dirvožemio drėgmės jutiklio programa prijungta prie IoT Hub!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

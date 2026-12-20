@@ -1,20 +1,20 @@
-# प्रतिमा वर्गीकृत करा - Wio Terminal
+# प्रतिमेचे वर्गीकरण करा - Wio Terminal
 
-या धड्याच्या भागात, तुम्ही कॅमेऱ्याने घेतलेली प्रतिमा Custom Vision सेवेकडे पाठवून ती वर्गीकृत कराल.
+या धड्याच्या भागात, कॅमेऱ्याने टिपलेली प्रतिमा वर्गीकृत करण्यासाठी तुम्ही ती Custom Vision सेवेकडे पाठवाल.
 
-## प्रतिमा वर्गीकृत करा
+## प्रतिमेचे वर्गीकरण करा
 
-Custom Vision सेवेमध्ये REST API आहे ज्याचा उपयोग Wio Terminal वरून प्रतिमा वर्गीकृत करण्यासाठी करता येतो. हा REST API HTTPS कनेक्शनद्वारे प्रवेश केला जातो - एक सुरक्षित HTTP कनेक्शन.
+Custom Vision सेवेमध्ये REST API आहे, ज्याला Wio Terminal वरून प्रतिमांचे वर्गीकरण करण्यासाठी कॉल करता येते. या REST API ला HTTPS कनेक्शनद्वारे—म्हणजे सुरक्षित HTTP कनेक्शनद्वारे—प्रवेश केला जातो.
 
-HTTPS endpoints शी संवाद साधताना, क्लायंट कोडला प्रवेश केलेल्या सर्व्हरकडून सार्वजनिक की प्रमाणपत्राची विनंती करावी लागते आणि त्याचा उपयोग करून पाठवलेला डेटा एन्क्रिप्ट करावा लागतो. तुमचा वेब ब्राउझर हे स्वयंचलितपणे करतो, परंतु मायक्रोकंट्रोलर्स तसे करत नाहीत. तुम्हाला हे प्रमाणपत्र हाताने मिळवावे लागेल आणि REST API शी सुरक्षित कनेक्शन तयार करण्यासाठी त्याचा उपयोग करावा लागेल. ही प्रमाणपत्रे बदलत नाहीत, त्यामुळे एकदा प्रमाणपत्र मिळाल्यावर ते तुमच्या अॅप्लिकेशनमध्ये हार्ड कोड केले जाऊ शकते.
+HTTPS एंडपॉइंटशी संवाद साधताना, क्लायंट कोडने वापरल्या जाणाऱ्या सर्व्हरकडून सार्वजनिक की प्रमाणपत्र मागवावे आणि पाठवला जाणारा डेटा एन्क्रिप्ट करण्यासाठी त्याचा वापर करावा लागतो. तुमचा वेब ब्राउझर हे आपोआप करतो, परंतु मायक्रोकंट्रोलर तसे करत नाहीत. तुम्हाला हे प्रमाणपत्र स्वतः मागवावे लागेल आणि REST API शी सुरक्षित कनेक्शन तयार करण्यासाठी त्याचा वापर करावा लागेल. ही प्रमाणपत्रे बदलत नाहीत, त्यामुळे एकदा प्रमाणपत्र मिळाल्यावर ते तुमच्या ॲप्लिकेशनमध्ये थेट कोडमध्ये समाविष्ट करता येते.
 
-ही प्रमाणपत्रे सार्वजनिक की समाविष्ट करतात आणि सुरक्षित ठेवण्याची गरज नाही. तुम्ही ती तुमच्या सोर्स कोडमध्ये वापरू शकता आणि GitHub सारख्या सार्वजनिक ठिकाणी शेअर करू शकता.
+या प्रमाणपत्रांमध्ये सार्वजनिक की असतात आणि त्यांना सुरक्षित ठेवण्याची गरज नसते. तुम्ही त्यांचा वापर तुमच्या सोर्स कोडमध्ये करू शकता आणि GitHub सारख्या ठिकाणी सार्वजनिकपणे शेअर करू शकता.
 
-### कार्य - SSL क्लायंट सेट करा
+### कार्य - SSL क्लायंट सेट अप करा
 
-1. `fruit-quality-detector` अॅप प्रकल्प उघडा, जर तो आधीच उघडलेला नसेल.
+1. उघडा `fruit-quality-detector` प्रोजेक्ट आधीच उघडा नसेल तर.
 
-1. `config.h` हेडर फाइल उघडा आणि खालील कोड जोडा:
+1. उघडा `config.h` हेडर फाइल, आणि पुढील मजकूर जोडा:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS endpoints शी संवाद साधताना, क्लायं
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    हे *Microsoft Azure DigiCert Global Root G2 प्रमाणपत्र* आहे - हे अनेक Azure सेवांद्वारे जागतिक स्तरावर वापरले जाणारे प्रमाणपत्र आहे.
+    हे आहे *Microsoft Azure DigiCert Global Root G2 प्रमाणपत्र* - जगभरातील अनेक Azure सेवांद्वारे वापरल्या जाणाऱ्या प्रमाणपत्रांपैकी हे एक आहे.
 
-    > 💁 हे प्रमाणपत्र वापरण्यासाठी आहे हे पाहण्यासाठी, macOS किंवा Linux वर खालील कमांड चालवा. जर तुम्ही Windows वापरत असाल, तर तुम्ही [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) वापरून ही कमांड चालवू शकता:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > आउटपुटमध्ये DigiCert Global Root G2 प्रमाणपत्र सूचीबद्ध असेल.
+    > आउटपुटमध्ये DigiCert Global Root G2 प्रमाणपत्र दिसेल.
 
-1. `main.cpp` उघडा आणि खालील include directive जोडा:
+1. उघडा `main.cpp` आणि पुढील include निर्देश जोडा:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. include directives च्या खाली, `WifiClientSecure` चे instance घोषित करा:
+1. include निर्देशांच्या खाली, याचे एक उदाहरण घोषित करा `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    ही class HTTPS द्वारे वेब endpoints शी संवाद साधण्यासाठी कोड समाविष्ट करते.
+    या वर्गामध्ये HTTPS द्वारे वेब एंडपॉइंटशी संवाद साधण्यासाठीचा कोड आहे.
 
-1. `connectWiFi` पद्धतीमध्ये, WiFiClientSecure ला DigiCert Global Root G2 प्रमाणपत्र वापरण्यास सेट करा:
+1. मधील `connectWiFi` मेथडमध्ये, DigiCert Global Root G2 प्रमाणपत्र वापरण्यासाठी WiFiClientSecure सेट करा:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### कार्य - प्रतिमा वर्गीकृत करा
+### कार्य - प्रतिमेचे वर्गीकरण करा
 
-1. `platformio.ini` फाइलमधील `lib_deps` यादीमध्ये खालील अतिरिक्त ओळ जोडा:
+1. पुढील ओळ अतिरिक्त म्हणून जोडा `lib_deps` यादीमध्ये `platformio.ini` फाइल:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    हे [ArduinoJson](https://arduinojson.org), एक Arduino JSON लायब्ररी आयात करते, आणि REST API कडून JSON प्रतिसाद डिकोड करण्यासाठी वापरले जाईल.
+    यामुळे आयात होते [ArduinoJson](https://arduinojson.org), ही Arduino JSON लायब्ररी आहे आणि REST API कडून मिळालेला JSON प्रतिसाद डीकोड करण्यासाठी वापरली जाईल.
 
-1. `config.h` मध्ये, Custom Vision सेवेमधून prediction URL आणि Key साठी constants जोडा:
+1. मध्ये `config.h`, Custom Vision सेवेकडून मिळालेल्या प्रेडिक्शन URL आणि कीसाठी कॉन्स्टंट जोडा:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` ला Custom Vision मधील prediction URL ने बदला. `<PREDICTION_KEY>` ला prediction key ने बदला.
+    याऐवजी `<PREDICTION_URL>` Custom Vision मधील प्रेडिक्शन URL वापरा. याऐवजी `<PREDICTION_KEY>` प्रेडिक्शन की वापरा.
 
-1. `main.cpp` मध्ये, ArduinoJson लायब्ररीसाठी include directive जोडा:
+1. मध्ये `main.cpp`, ArduinoJson लायब्ररीसाठी include निर्देश जोडा:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` मध्ये, `buttonPressed` फंक्शनच्या वर खालील फंक्शन जोडा:
+1. पुढील फंक्शन जोडा `main.cpp`, याच्या आधी `buttonPressed` फंक्शन.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS endpoints शी संवाद साधताना, क्लायं
     }
     ```
 
-    हा कोड `HTTPClient` घोषित करून सुरू होतो - एक class ज्यामध्ये REST APIs शी संवाद साधण्यासाठी पद्धती असतात. त्यानंतर क्लायंटला Azure सार्वजनिक कीसह सेट केलेल्या `WiFiClientSecure` instance वापरून prediction URL शी कनेक्ट केले जाते.
+    हा कोड सुरुवातीला एक घोषित करतो `HTTPClient` - REST API शी संवाद साधण्यासाठी मेथड असलेला वर्ग. त्यानंतर तो क्लायंटला प्रेडिक्शन URL शी जोडतो; यासाठी `WiFiClientSecure` Azure सार्वजनिक कीसह सेट अप केलेले उदाहरण वापरले जाते.
 
-    एकदा कनेक्ट झाल्यावर, headers पाठवले जातात - REST API विरुद्ध केलेल्या विनंतीबद्दल माहिती. `Content-Type` header सूचित करते की API कॉल कच्चा बायनरी डेटा पाठवेल, `Prediction-Key` header Custom Vision prediction key पास करतो.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    नंतर HTTP क्लायंटवर POST विनंती केली जाते, ज्यामध्ये बाइट array अपलोड केले जाते. हे बाइट array कॅमेऱ्याने घेतलेली JPEG प्रतिमा समाविष्ट करेल.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST विनंत्या डेटा पाठवण्यासाठी आणि प्रतिसाद मिळवण्यासाठी असतात. GET विनंत्या डेटा मिळवण्यासाठी वापरल्या जातात. GET विनंत्या तुमचा वेब ब्राउझर वेब पृष्ठे लोड करण्यासाठी वापरतो.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST विनंती प्रतिसाद स्थिती कोड परत करते. हे चांगल्या प्रकारे परिभाषित केलेले मूल्ये असतात, ज्यामध्ये 200 म्हणजे **OK** - POST विनंती यशस्वी झाली.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 तुम्ही [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) वर सर्व प्रतिसाद स्थिती कोड पाहू शकता.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    जर 200 परत आले, तर परिणाम HTTP क्लायंटकडून वाचला जातो. हा REST API कडून prediction च्या परिणामांसह JSON दस्तऐवज म्हणून पाठवलेला मजकूर प्रतिसाद आहे. JSON खालील स्वरूपात आहे:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS endpoints शी संवाद साधताना, क्लायं
     }
     ```
 
-    येथे महत्त्वाचा भाग म्हणजे `predictions` array. यात predictions असतात, प्रत्येक टॅगसाठी एक entry ज्यामध्ये टॅगचे नाव आणि probability असते. परत आलेल्या probabilities 0-1 दरम्यान असतात, 0 म्हणजे टॅगशी जुळण्याची 0% शक्यता, आणि 1 म्हणजे 100% शक्यता.
+    येथे महत्त्वाचा भाग म्हणजे `predictions` ॲरे. यात प्रेडिक्शन्स असतात; प्रत्येक टॅगसाठी एक नोंद असते, ज्यामध्ये टॅगचे नाव आणि त्याची संभाव्यता दिलेली असते. परत मिळणाऱ्या संभाव्यता 0 ते 1 मधील फ्लोटिंग-पॉइंट संख्या असतात. 0 म्हणजे टॅगशी जुळण्याची शक्यता 0%, तर 1 म्हणजे 100%.
 
-    > 💁 प्रतिमा वर्गीकर्ते वापरलेल्या सर्व टॅगसाठी टक्केवारी परत करतात. प्रत्येक टॅगसाठी प्रतिमेने त्या टॅगशी जुळण्याची probability असते.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    हा JSON डिकोड केला जातो, आणि प्रत्येक टॅगसाठी probabilities serial monitor वर पाठवले जातात.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` फंक्शनमध्ये, SD कार्डवर सेव्ह करण्यासाठी असलेला कोड `classifyImage` कॉलने बदला, किंवा तो कोड लिहिल्यानंतर जोडा, पण **buffer delete करण्याच्या आधी**:
+1. मधील `buttonPressed` फंक्शनमध्ये, SD कार्डवर सेव्ह करणारा कोड काढून त्याऐवजी याला कॉल करा `classifyImage`, किंवा प्रतिमा लिहिल्यानंतर ते जोडा, पण **याआधी** बफर हटवला जातो:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 जर तुम्ही SD कार्डवर सेव्ह करण्यासाठी असलेला कोड बदलला, तर तुम्ही तुमचा कोड साफ करून `setupSDCard` आणि `saveToSDCard` फंक्शन्स काढून टाकू शकता.
+    > 💁 SD कार्डवर सेव्ह करणारा कोड तुम्ही बदलल्यास, तुमचा कोड स्वच्छ ठेवण्यासाठी हे काढून टाकू शकता `setupSDCard` आणि `saveToSDCard` फंक्शन्स.
 
-1. तुमचा कोड अपलोड करा आणि चालवा. कॅमेरा फळांकडे निर्देशित करा आणि C बटण दाबा. तुम्हाला serial monitor मध्ये आउटपुट दिसेल:
+1. तुमचा कोड अपलोड करून चालवा. कॅमेरा काही फळांकडे रोखा आणि C बटण दाबा. तुम्हाला आउटपुट सिरियल मॉनिटरमध्ये दिसेल:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ HTTPS endpoints शी संवाद साधताना, क्लायं
     unripe: 43.16%
     ```
 
-    तुम्ही घेतलेली प्रतिमा आणि Custom Vision मधील **Predictions** टॅबमध्ये ही मूल्ये पाहू शकता.
+    टिपलेली प्रतिमा आणि ही मूल्ये तुम्हाला **Predictions** Custom Vision मधील टॅबमध्ये दिसतील.
 
-    ![Custom Vision मध्ये एक केळी, 56.8% पक्की आणि 43.1% कच्ची म्हणून वर्गीकृत](../../../../../translated_images/mr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/mr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 तुम्ही हा कोड [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फोल्डरमध्ये शोधू शकता.
+> 💁 हा कोड तुम्हाला येथे मिळेल [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) फोल्डरमध्ये.
 
-😀 तुमचा फळ गुणवत्ता वर्गीकर्ता प्रोग्राम यशस्वी झाला!
+😀 तुमचा फळांच्या गुणवत्तेचे वर्गीकरण करणारा प्रोग्राम यशस्वी झाला!
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून निर्माण होणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,16 @@
-# Dublje istraživanje IoT-a
+# Detaljniji pogled na IoT
 
-![Sketchnote pregled ove lekcije](../../../../../translated_images/hr/lesson-2.324b0580d620c25e.webp)
+![Sketchnote s pregledom ove lekcije](../../../../../translated_images/hr/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote autorice [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliku za veću verziju.
+> Sketchnote izradio/la [Nitya Narasimhan](https://github.com/nitya). Kliknite sliku za veći prikaz.
 
-Ova lekcija je dio serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iz [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcija je podijeljena u 2 videa - jednosatnu lekciju i jednosatni uredski sat za dublje istraživanje dijelova lekcije i odgovaranje na pitanja.
+Ova je lekcija održana u sklopu serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) na [Microsoft Reactoru](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcija je održana u obliku dvaju videozapisa – jednosatne lekcije i jednosatnog termina za pitanja, u kojem su detaljnije obrađeni dijelovi lekcije i odgovoreno na pitanja.
 
-[![Lekcija 2: Dublje istraživanje IoT-a](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Lekcija 2: Detaljniji pogled na IoT](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Lekcija 2: Dublje istraživanje IoT-a - Uredski sat](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Lekcija 2: Detaljniji pogled na IoT – termin za pitanja](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 Kliknite na slike iznad za gledanje videa
+> 🎥 Kliknite slike iznad za gledanje videozapisa
 
 ## Kviz prije predavanja
 
@@ -18,251 +18,256 @@ Ova lekcija je dio serije [Hello IoT](https://youtube.com/playlist?list=PLmsFUfd
 
 ## Uvod
 
-Ova lekcija dublje istražuje neke od koncepata obrađenih u prethodnoj lekciji.
+U ovoj ćemo lekciji detaljnije razmotriti neke koncepte obrađene u prethodnoj lekciji.
 
-U ovoj lekciji obradit ćemo:
+U ovoj ćemo lekciji obraditi:
 
-* [Komponente IoT aplikacije](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Dublje istraživanje mikrokontrolera](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Dublje istraživanje jednopločnih računala](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Komponente IoT aplikacije](#components-of-an-iot-application)
+* [Detaljniji pogled na mikrokontrolere](#deeper-dive-into-microcontrollers)
+* [Detaljniji pogled na jednopločna računala](#deeper-dive-into-single-board-computers)
 
 ## Komponente IoT aplikacije
 
-Dvije glavne komponente IoT aplikacije su *Internet* i *stvar*. Pogledajmo ove dvije komponente detaljnije.
+Dvije komponente IoT aplikacije su *internet* i *stvar*. Pogledajmo te dvije komponente malo detaljnije.
 
 ### Stvar
 
 ![Raspberry Pi 4](../../../../../translated_images/hr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-**Stvar** u IoT-u odnosi se na uređaj koji može komunicirati s fizičkim svijetom. Ovi uređaji su obično mali, jeftini računari, koji rade pri niskim brzinama i koriste malo energije - na primjer, jednostavni mikrokontroleri s kilobajtima RAM-a (za razliku od gigabajta u PC-ju) koji rade na samo nekoliko stotina megaherca (za razliku od gigaherca u PC-ju), ali troše toliko malo energije da mogu raditi tjednima, mjesecima ili čak godinama na baterijama.
+Dio **stvar** u IoT-u odnosi se na uređaj koji može komunicirati s fizičkim svijetom. Ti su uređaji obično mala i jeftina računala koja rade pri niskim brzinama i troše malo energije – primjerice, jednostavni mikrokontroleri s nekoliko kilobajta RAM-a (za razliku od računala s nekoliko gigabajta) koji rade na samo nekoliko stotina megaherca (za razliku od računala koja rade na gigahercima), ali ponekad troše toliko malo energije da mogu raditi na baterije tjednima, mjesecima ili čak godinama.
 
-Ovi uređaji komuniciraju s fizičkim svijetom, bilo pomoću senzora za prikupljanje podataka iz okoline ili kontroliranjem izlaza ili aktuatora za fizičke promjene. Tipičan primjer je pametni termostat - uređaj koji ima senzor temperature, način za postavljanje željene temperature poput kotačića ili zaslona osjetljivog na dodir, i vezu s grijanjem ili hlađenjem koje se može uključiti kada je detektirana temperatura izvan željenog raspona. Senzor temperature detektira da je prostorija prehladna, a aktuator uključuje grijanje.
+Ti uređaji stupaju u interakciju s fizičkim svijetom: senzorima prikupljaju podatke iz okoline ili upravljaju izlazima odnosno aktuatorima kako bi izazvali fizičke promjene. Tipičan je primjer pametni termostat – uređaj koji ima temperaturni senzor, način postavljanja željene temperature, primjerice kotačić ili zaslon osjetljiv na dodir, te vezu sa sustavom grijanja ili hlađenja koji se može uključiti kada je izmjerena temperatura izvan željenog raspona. Temperaturni senzor otkriva da je u prostoriji prehladno, a aktuator uključuje grijanje.
 
-![Dijagram koji prikazuje temperaturu i kotačić kao ulaze u IoT uređaj, te kontrolu grijalice kao izlaz](../../../../../translated_images/hr/basic-thermostat.a923217fd1f37e5a.webp)
+![Dijagram koji prikazuje temperaturu i kotačić kao ulaze u IoT uređaj te upravljanje grijalicom kao izlaz](../../../../../translated_images/hr/basic-thermostat.a923217fd1f37e5a.webp)
 
-Postoji ogroman raspon različitih stvari koje mogu djelovati kao IoT uređaji, od specijaliziranog hardvera koji detektira jednu stvar, do uređaja opće namjene, pa čak i vašeg pametnog telefona! Pametni telefon može koristiti senzore za detekciju svijeta oko sebe i aktuatora za interakciju sa svijetom - na primjer, koristeći GPS senzor za detekciju vaše lokacije i zvučnik za davanje uputa za navigaciju do odredišta.
+Postoji velik raspon različitih uređaja koji mogu služiti kao IoT uređaji, od namjenskog hardvera koji očitava jednu stvar do višenamjenskih uređaja, pa čak i vašeg pametnog telefona! Pametni telefon može upotrebljavati senzore za prepoznavanje okoline, a aktuatore za interakciju sa svijetom – primjerice, GPS senzor može utvrditi vašu lokaciju, a zvučnik vam dati upute za navigaciju do odredišta.
 
-✅ Razmislite o drugim sustavima koje imate oko sebe koji čitaju podatke sa senzora i koriste ih za donošenje odluka. Jedan primjer bio bi termostat u pećnici. Možete li pronaći još primjera?
+✅ Razmislite o drugim sustavima oko sebe koji očitavaju podatke sa senzora i na temelju njih donose odluke. Jedan je primjer termostat u pećnici. Možete li pronaći još primjera?
 
 ### Internet
 
-**Internet** strana IoT aplikacije sastoji se od aplikacija na koje se IoT uređaj može povezati za slanje i primanje podataka, kao i drugih aplikacija koje mogu obrađivati podatke s IoT uređaja i pomoći u donošenju odluka o tome koje zahtjeve poslati aktuatorima IoT uređaja.
+Strana **interneta** IoT aplikacije sastoji se od aplikacija s kojima se IoT uređaj može povezati radi slanja i primanja podataka, kao i drugih aplikacija koje mogu obrađivati podatke s IoT uređaja i pomoći pri donošenju odluka o tome koje zahtjeve treba poslati aktuatorima IoT uređaja.
 
-Jedna tipična postavka bila bi neka vrsta cloud servisa na koji se IoT uređaj povezuje, a taj cloud servis upravlja stvarima poput sigurnosti, primanja poruka od IoT uređaja i slanja poruka natrag uređaju. Taj cloud servis bi se zatim povezao s drugim aplikacijama koje mogu obrađivati ili pohranjivati podatke senzora, ili koristiti podatke senzora zajedno s podacima iz drugih sustava za donošenje odluka.
+Tipična postava mogla bi uključivati neku vrstu usluge u oblaku s kojom se IoT uređaj povezuje. Ta usluga u oblaku upravlja, primjerice, sigurnošću, prima poruke s IoT uređaja i šalje poruke natrag uređaju. Zatim se povezuje s drugim aplikacijama koje mogu obrađivati ili pohranjivati podatke senzora ili ih upotrebljavati zajedno s podacima iz drugih sustava za donošenje odluka.
 
-Uređaji također ne moraju uvijek izravno povezivati na Internet putem WiFi-a ili žičnih veza. Neki uređaji koriste mrežno umrežavanje za međusobnu komunikaciju putem tehnologija poput Bluetootha, povezujući se putem središnjeg uređaja koji ima internetsku vezu.
+Uređaji se ne povezuju uvijek izravno na internet putem Wi-Fi-ja ili žičane veze. Neki uređaji upotrebljavaju isprepletenu mrežu za međusobnu komunikaciju putem tehnologija kao što je Bluetooth, povezujući se preko čvorišnog uređaja koji ima internetsku vezu.
 
-U primjeru pametnog termostata, termostat bi se povezao putem kućnog WiFi-a na cloud servis. Poslao bi podatke o temperaturi ovom cloud servisu, a odatle bi se ti podaci zapisali u neku vrstu baze podataka, omogućujući vlasniku kuće da provjeri trenutne i prošle temperature putem aplikacije na telefonu. Drugi servis u oblaku znao bi željenu temperaturu vlasnika kuće i slao poruke natrag IoT uređaju putem cloud servisa kako bi rekao sustavu grijanja da se uključi ili isključi.
+U primjeru s pametnim termostatom, termostat bi se kućnom Wi-Fi vezom povezao s uslugom u oblaku. Podatke o temperaturi slao bi toj usluzi, a ona bi ih zapisivala u neku vrstu baze podataka kako bi vlasnik mogao putem aplikacije na telefonu provjeriti trenutačne i prethodne temperature. Druga bi usluga u oblaku znala koju temperaturu vlasnik želi i slala bi poruke IoT uređaju preko usluge u oblaku, dajući sustavu grijanja upute za uključivanje ili isključivanje.
 
-![Dijagram koji prikazuje temperaturu i kotačić kao ulaze u IoT uređaj, IoT uređaj s dvosmjernom komunikacijom s oblakom, koji zauzvrat ima dvosmjernu komunikaciju s telefonom, te kontrolu grijalice kao izlaz iz IoT uređaja](../../../../../translated_images/hr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![Dijagram koji prikazuje temperaturu i kotačić kao ulaze u IoT uređaj, dvosmjernu komunikaciju IoT uređaja s oblakom, dvosmjernu komunikaciju oblaka s telefonom te upravljanje grijalicom kao izlaz IoT uređaja](../../../../../translated_images/hr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Još pametnija verzija mogla bi koristiti AI u oblaku s podacima iz drugih senzora povezanih s drugim IoT uređajima, poput senzora prisutnosti koji detektiraju koje su prostorije u upotrebi, kao i podatke poput vremenske prognoze ili čak vašeg kalendara, za donošenje odluka o tome kako pametno postaviti temperaturu. Na primjer, mogla bi isključiti grijanje ako iz vašeg kalendara pročita da ste na odmoru, ili isključiti grijanje po sobama ovisno o tome koje prostorije koristite, učeći iz podataka kako bi s vremenom postajala sve preciznija.
+Još pametnija inačica mogla bi upotrebljavati umjetnu inteligenciju u oblaku i podatke s drugih senzora povezanih s drugim IoT uređajima, kao što su senzori prisutnosti koji otkrivaju koje se prostorije koriste, kao i podatke o vremenu, pa čak i vaš kalendar, kako bi pametno odlučila kako postaviti temperaturu. Primjerice, mogla bi isključiti grijanje ako iz vašeg kalendara zaključi da ste na odmoru ili isključivati grijanje u pojedinim prostorijama, ovisno o tome koje upotrebljavate, učeći iz podataka i s vremenom postajući sve preciznija.
 
-![Dijagram koji prikazuje više senzora temperature i kotačić kao ulaze u IoT uređaj, IoT uređaj s dvosmjernom komunikacijom s oblakom, koji zauzvrat ima dvosmjernu komunikaciju s telefonom, kalendarom i vremenskom prognozom, te kontrolu grijalice kao izlaz iz IoT uređaja](../../../../../translated_images/hr/smarter-thermostat.a75855f15d2d9e63.webp)
+![Dijagram koji prikazuje više temperaturnih senzora i kotačić kao ulaze u IoT uređaj, dvosmjernu komunikaciju IoT uređaja s oblakom, dvosmjernu komunikaciju oblaka s telefonom, kalendarom i vremenskom službom te upravljanje grijalicom kao izlaz IoT uređaja](../../../../../translated_images/hr/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ Koji bi drugi podaci mogli pomoći da Internet povezani termostat postane pametniji?
+✅ Koji bi još podaci mogli pomoći da termostat povezan s internetom bude pametniji?
 
-### IoT na rubu
+### IoT na rubu mreže
 
-Iako I u IoT-u označava Internet, ovi uređaji ne moraju se nužno povezivati na Internet. U nekim slučajevima, uređaji se mogu povezati na 'edge' uređaje - gateway uređaje koji rade na vašoj lokalnoj mreži, omogućujući obradu podataka bez poziva preko Interneta. Ovo može biti brže kada imate puno podataka ili sporu internetsku vezu, omogućuje rad offline gdje internetska povezanost nije moguća, poput broda ili područja pogođenog katastrofom, i omogućuje zadržavanje podataka privatnima. Neki uređaji će sadržavati procesni kod kreiran pomoću cloud alata i pokretati ga lokalno kako bi prikupljali i odgovarali na podatke bez korištenja internetske veze za donošenje odluka.
+Iako slovo I u kratici IoT označava internet, ti se uređaji ne moraju povezivati s internetom. U nekim se slučajevima uređaji mogu povezati s rubnim uređajima – pristupnicima koji rade u vašoj lokalnoj mreži, pa podatke možete obrađivati bez slanja zahtjeva putem interneta. To može biti brže kada imate mnogo podataka ili sporu internetsku vezu, omogućuje rad izvan mreže kada internetska veza nije dostupna, primjerice na brodu ili u području katastrofe tijekom humanitarne krize, a omogućuje i očuvanje privatnosti podataka. Neki uređaji sadržavat će kod za obradu izrađen pomoću alata u oblaku, koji se pokreće lokalno za prikupljanje podataka i odgovor na njih bez internetske veze pri donošenju odluka.
 
-Jedan primjer ovoga je pametni kućni uređaj poput Apple HomePod-a, Amazon Alexe ili Google Home-a, koji će slušati vaš glas koristeći AI modele trenirane u oblaku, ali koji se pokreću lokalno na uređaju. Ovi uređaji će se 'probuditi' kada se izgovori određena riječ ili fraza, i tek tada poslati vaš govor preko Interneta na obradu. Uređaj će prestati slati govor u odgovarajućem trenutku, poput kada detektira pauzu u vašem govoru. Sve što kažete prije buđenja uređaja s ključnom riječju i sve što kažete nakon što uređaj prestane slušati neće biti poslano preko Interneta pružatelju uređaja, i stoga će ostati privatno.
+Jedan je primjer pametni kućni uređaj kao što su Apple HomePod, Amazon Alexa ili Google Home, koji sluša vaš glas pomoću modela umjetne inteligencije treniranih u oblaku, ali pokrenutih lokalno na uređaju. Ti se uređaji „bude” kada se izgovori određena riječ ili fraza i tek tada šalju vaš govor putem interneta na obradu. Uređaj prestaje slati govor u odgovarajućem trenutku, primjerice kada otkrije stanku u vašem govoru. Sve što kažete prije nego što uređaj probudite riječju za aktivaciju i sve što kažete nakon što uređaj prestane slušati neće se slati putem interneta pružatelju usluge te će stoga ostati privatno.
 
-✅ Razmislite o drugim scenarijima gdje je privatnost važna, pa bi obrada podataka bila bolja na rubu nego u oblaku. Kao savjet - razmislite o IoT uređajima s kamerama ili drugim uređajima za snimanje slike.
+✅ Razmislite o drugim situacijama u kojima je privatnost važna i u kojima bi bilo bolje obrađivati podatke na rubu mreže, a ne u oblaku. Kao naznaku, razmislite o IoT uređajima s kamerama ili drugim uređajima za snimanje slike.
 
-### IoT sigurnost
+### Sigurnost IoT-a
 
-Kod svake internetske veze, sigurnost je važan faktor. Postoji stara šala da 'S u IoT-u označava sigurnost' - nema 'S' u IoT-u, što implicira da nije siguran.
+Sigurnost je važna stavka kod svake internetske veze. Postoji stara šala da slovo S u kratici IoT znači sigurnost (engl. Security) – u kratici IoT nema slova S, što implicira da nije siguran.
 
-IoT uređaji se povezuju na cloud servis, i stoga su sigurni samo koliko i taj cloud servis - ako vaš cloud servis dopušta bilo kojem uređaju da se poveže, tada se mogu slati zlonamjerni podaci ili se mogu dogoditi virusni napadi. Ovo može imati vrlo stvarne posljedice jer IoT uređaji komuniciraju i kontroliraju druge uređaje. Na primjer, [Stuxnet crv](https://wikipedia.org/wiki/Stuxnet) manipulirao je ventilima u centrifugama kako bi ih oštetio. Hakeri su također iskoristili [slabu sigurnost za pristup baby monitorima](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) i drugim kućnim nadzornim uređajima.
+IoT uređaji povezuju se s uslugom u oblaku i zato su sigurni samo onoliko koliko i ta usluga – ako vaša usluga u oblaku dopušta povezivanje bilo kojem uređaju, mogu se slati zlonamjerni podaci ili se mogu dogoditi napadi virusima. To može imati vrlo stvarne posljedice jer IoT uređaji komuniciraju s drugim uređajima i upravljaju njima. Primjerice, crv [Stuxnet](https://wikipedia.org/wiki/Stuxnet) manipulirao je ventilima u centrifugama kako bi ih oštetio. Hakeri su također iskoristili [slabu sigurnost za pristup monitorima za bebe](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) i drugim kućnim nadzornim uređajima.
 
-> 💁 Ponekad IoT uređaji i edge uređaji rade na mreži potpuno izoliranoj od Interneta kako bi podaci ostali privatni i sigurni. Ovo je poznato kao [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)).
+> 💁 Ponekad IoT uređaji i rubni uređaji rade u mreži koja je potpuno odvojena od interneta kako bi podaci ostali privatni i sigurni. To se naziva [fizičko odvajanje od mreže](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Dublje istraživanje mikrokontrolera
+## Detaljniji pogled na mikrokontrolere
 
-U prethodnoj lekciji predstavili smo mikrokontrolere. Sada ćemo ih detaljnije istražiti.
+U prethodnoj smo lekciji predstavili mikrokontrolere. Pogledajmo ih sada detaljnije.
 
 ### CPU
 
-CPU je 'mozak' mikrokontrolera. To je procesor koji pokreće vaš kod i može slati podatke na i primati podatke s bilo kojih povezanih uređaja. CPU-ovi mogu sadržavati jednu ili više jezgri - u osnovi jedan ili više CPU-ova koji mogu zajedno raditi na pokretanju vašeg koda.
+CPU je „mozak” mikrokontrolera. To je procesor koji pokreće vaš kod te može slati podatke povezanim uređajima i primati ih od njih. CPU može imati jednu ili više jezgri – u biti, jedan ili više CPU-a koji mogu zajedno pokretati vaš kod.
 
-CPU-ovi se oslanjaju na sat koji otkucava milijune ili milijarde puta u sekundi. Svaki otkucaj, ili ciklus, sinkronizira radnje koje CPU može poduzeti. Sa svakim otkucajem, CPU može izvršiti instrukciju iz programa, poput dohvaćanja podataka s vanjskog uređaja ili izvođenja matematičkog izračuna. Ovaj redoviti ciklus omogućuje da se sve radnje dovrše prije nego što se obradi sljedeća instrukcija.
+CPU-ovi se oslanjaju na takt koji otkucava milijunima ili milijardama puta u sekundi. Svaki takt, odnosno ciklus, usklađuje radnje koje CPU može poduzeti. Pri svakom otkucaju CPU može izvršiti naredbu iz programa, primjerice dohvatiti podatke s vanjskog uređaja ili obaviti matematički izračun. Taj pravilni ciklus omogućuje dovršetak svih radnji prije obrade sljedeće naredbe.
 
-Što je brži ciklus sata, to se više instrukcija može obraditi svake sekunde, i stoga je CPU brži. Brzine CPU-a mjere se u [Hercima (Hz)](https://wikipedia.org/wiki/Hertz), standardnoj jedinici gdje 1 Hz znači jedan ciklus ili otkucaj sata u sekundi.
+Što je takt brži, to se više naredbi može obraditi svake sekunde, pa je CPU brži. Brzine CPU-a mjere se u [hercima (Hz)](https://wikipedia.org/wiki/Hertz), standardnoj jedinici u kojoj 1 Hz znači jedan ciklus ili otkucaj takta u sekundi.
 
-> 🎓 Brzine CPU-a često se izražavaju u MHz ili GHz. 1MHz je 1 milijun Hz, 1GHz je 1 milijarda Hz.
+> 🎓 Brzine CPU-a često se navode u MHz ili GHz. 1 MHz iznosi milijun Hz, a 1 GHz milijardu Hz.
 
-> 💁 CPU-ovi izvršavaju programe koristeći [ciklus dohvaćanja-dekodiranja-izvršavanja](https://wikipedia.org/wiki/Instruction_cycle). Za svaki otkucaj sata, CPU će dohvatiti sljedeću instrukciju iz memorije, dekodirati je, a zatim je izvršiti, poput korištenja aritmetičko-logičke jedinice (ALU) za zbrajanje 2 broja. Neka izvršenja će trajati više otkucaja, pa će sljedeći ciklus započeti nakon što se instrukcija dovrši.
+> 💁 CPU-ovi izvršavaju programe pomoću [ciklusa dohvaćanja, dekodiranja i izvršavanja](https://wikipedia.org/wiki/Instruction_cycle). Pri svakom otkucaju takta CPU dohvaća sljedeću naredbu iz memorije, dekodira je, a zatim je izvršava, primjerice pomoću aritmetičko-logičke jedinice (ALU) za zbrajanje dvaju brojeva. Za izvršavanje nekih naredbi potrebno je više taktova, pa će se sljedeći ciklus pokrenuti pri otkucaju nakon dovršetka naredbe.
 
-![Ciklus dohvaćanja-dekodiranja-izvršavanja koji prikazuje dohvaćanje instrukcije iz programa pohranjenog u RAM-u, zatim dekodiranje i izvršavanje na CPU-u](../../../../../translated_images/hr/fetch-decode-execute.2fd6f150f6280392.webp)
+![Ciklusi dohvaćanja, dekodiranja i izvršavanja: dohvaćanje naredbe iz programa pohranjenog u RAM-u, zatim njezino dekodiranje i izvršavanje na CPU-u](../../../../../translated_images/hr/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrokontroleri imaju mnogo niže brzine sata od stolnih ili prijenosnih računala, pa čak i većine pametnih telefona. Na primjer, Wio Terminal ima CPU koji radi na 120MHz ili 120.000.000 ciklusa u sekundi.
+Mikrokontroleri imaju mnogo niže taktne frekvencije od stolnih ili prijenosnih računala, pa čak i od većine pametnih telefona. Primjerice, Wio Terminal ima CPU koji radi na 120 MHz, odnosno 120 000 000 ciklusa u sekundi.
 
-✅ Prosječno PC ili Mac računalo ima CPU s više jezgri koje rade na više gigaherca, što znači da sat otkucava milijarde puta u sekundi. Istražite brzinu sata vašeg računala i usporedite koliko je puta brže od Wio Terminala.
+✅ Prosječno računalo PC ili Mac ima CPU s više jezgri koje rade na nekoliko gigaherca, što znači da takt otkucava milijardama puta u sekundi. Istražite taktno frekvenciju svojeg računala i usporedite koliko je puta brže od uređaja Wio Terminal.
 
-Svaki ciklus sata troši energiju i generira toplinu. Što su otkucaji brži, to se više energije troši i više topline generira. PC-ovi imaju hladnjake i ventilatore za uklanjanje topline, bez kojih bi se pregrijali i isključili u roku od nekoliko sekundi. Mikrokontroleri često nemaju ni jedno ni drugo jer rade mnogo hladnije i stoga mnogo sporije. PC-ovi rade na mrežnom napajanju ili velikim baterijama nekoliko sati, dok mikrokontroleri mogu raditi danima, mjesecima ili čak godinama na malim baterijama. Mikrokontroleri također mogu imati jezgre koje rade na različitim brzinama, prebacujući se na sporije jezgre s niskom potrošnjom kada je opterećenje CPU-a nisko kako bi se smanjila potrošnja energije.
+Svaki taktni ciklus troši energiju i stvara toplinu. Što su otkucaji brži, troši se više energije i stvara više topline. Računala PC imaju hladnjake i ventilatore za odvođenje topline, bez kojih bi se pregrijala i ugasila u nekoliko sekundi. Mikrokontroleri ih često nemaju jer rade na nižoj temperaturi, a time i mnogo sporije. Računala PC rade na mrežnom napajanju ili velikim baterijama koje traju nekoliko sati, dok mikrokontroleri mogu raditi danima, mjesecima ili čak godinama na malim baterijama. Mikrokontroleri mogu imati i jezgre koje rade različitim brzinama, prebacujući se na sporije, štedljive jezgre kada je opterećenje CPU-a malo kako bi se smanjila potrošnja energije.
 
-> 💁 Neka PC i Mac računala usvajaju isti miks brzih jezgri visokih performansi i sporijih jezgri niske potrošnje, prebacujući se kako bi optimizirali trajanje baterije ili brzinu ovisno o zadatku koji se izvodi. Na primjer, M1 čip u najnovijim Apple prijenosnicima može se prebacivati između 4 jezgre za performanse i 4 jezgre za učinkovitost kako bi optimizirao trajanje baterije ili brzinu.
+> 💁 Neka računala PC i Mac usvajaju sličnu kombinaciju brzih jezgri visokih performansi i sporijih štedljivih jezgri te se prebacuju između njih radi uštede baterije. Primjerice, čip M1 u najnovijim prijenosnim računalima Apple može se prebacivati između 4 jezgre visokih performansi i 4 učinkovite jezgre kako bi optimizirao trajanje baterije ili brzinu, ovisno o zadatku.
 
-✅ Malo istražite: Pročitajte o CPU-ovima na [Wikipedia članku o CPU-ovima](https://wikipedia.org/wiki/Central_processing_unit)
+✅ Malo istražite: pročitajte o CPU-ovima u [članku o CPU-u na Wikipediji](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Zadatak
 
 Istražite Wio Terminal.
 
-Ako koristite Wio Terminal za ove lekcije, pokušajte pronaći CPU. Pronađite odjeljak *Pregled hardvera* na [stranici proizvoda Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) za sliku unutrašnjosti i pokušajte pronaći CPU kroz prozirni plastični prozor na stražnjoj strani.
+Ako u ovim lekcijama upotrebljavate Wio Terminal, pokušajte pronaći CPU. Pronađite odjeljak *Pregled hardvera* na stranici proizvoda [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) za sliku unutrašnjosti i pokušajte pronaći CPU kroz prozirni plastični prozorčić na stražnjoj strani.
 
 ### Memorija
 
-Mikrokontroleri obično imaju dvije vrste memorije - memoriju programa i memoriju s nasumičnim pristupom (RAM).
+Mikrokontroleri obično imaju dvije vrste memorije – programsku memoriju i memoriju s izravnim pristupom (RAM).
 
-Memorija programa je nevolatilna, što znači da sve što je zapisano u nju ostaje kada uređaj nema napajanja. Ovo je memorija koja pohranjuje vaš programski kod.
+Programska memorija nije hlapljiva, što znači da se njezin sadržaj zadržava i kada uređaj nema napajanje. U njoj se pohranjuje programski kod.
 
-RAM je memorija koju program koristi za rad, sadrži varijable koje vaš program alocira i podatke prikupljene s perifernih uređaja. RAM je volatilna memorija, što znači da se njezin sadržaj gubi kada nestane napajanja, što u biti resetira vaš program.
-🎓 Programska memorija pohranjuje vaš kod i ostaje čak i kad nema napajanja.
-🎓 RAM se koristi za pokretanje vašeg programa i resetira se kada nema napajanja
+RAM je memorija koju program upotrebljava tijekom rada, a sadrži varijable koje je program dodijelio i podatke prikupljene s perifernih uređaja. RAM je hlapljiva memorija; kada nestane napajanja, njezin se sadržaj gubi, čime se program zapravo ponovno pokreće.
 
-Kao i kod CPU-a, memorija na mikrokontroleru je za nekoliko redova veličine manja nego na PC-u ili Macu. Tipično računalo može imati 8 gigabajta (GB) RAM-a, ili 8.000.000.000 bajtova, pri čemu svaki bajt ima dovoljno prostora za pohranu jednog slova ili broja od 0-255. Mikrokontroler bi imao samo kilobajte (KB) RAM-a, pri čemu je kilobajt 1.000 bajtova. Wio terminal spomenut gore ima 192KB RAM-a, ili 192.000 bajtova - više od 40.000 puta manje od prosječnog računala!
+> 🎓 Programska memorija pohranjuje vaš kod i čuva ga kada nema napajanja.
 
-Dijagram ispod prikazuje relativnu razliku u veličini između 192KB i 8GB - mala točka u sredini predstavlja 192KB.
+> 🎓 RAM se upotrebljava za pokretanje programa i briše se kada nestane napajanja.
 
-![Usporedba između 192KB i 8GB - više od 40.000 puta veće](../../../../../translated_images/hr/ram-comparison.6beb73541b42ac6f.webp)
+Kao i procesor, memorija mikrokontrolera višestruko je manja od memorije PC-ja ili Maca. Tipični PC mogao bi imati 8 gigabajta (GB) RAM-a, odnosno 8 000 000 000 bajtova, pri čemu svaki bajt ima dovoljno prostora za pohranu jednog slova ili broja od 0 do 255. Mikrokontroler bi imao samo kilobajte (KB) RAM-a, pri čemu kilobajt iznosi 1 000 bajtova. Gore spomenuti Wio terminal ima 192 KB RAM-a, odnosno 192 000 bajtova – više od 40 000 puta manje od prosječnog PC-ja!
 
-Prostor za pohranu programa također je manji nego na PC-u. Tipično računalo može imati tvrdi disk od 500GB za pohranu programa, dok mikrokontroler može imati samo kilobajte ili možda nekoliko megabajta (MB) prostora za pohranu (1MB je 1.000KB, ili 1.000.000 bajtova). Wio terminal ima 4MB prostora za pohranu programa.
+Na donjem dijagramu prikazana je razlika u veličini između 192 KB i 8 GB – mala točka u središtu predstavlja 192 KB.
 
-✅ Istražite malo: Koliko RAM-a i prostora za pohranu ima računalo koje koristite za čitanje ovoga? Kako se to uspoređuje s mikrokontrolerom?
+![Usporedba 192 KB i 8 GB – potonje je više od 40 000 puta veće](../../../../../translated_images/hr/ram-comparison.6beb73541b42ac6f.webp)
+
+I prostor za pohranu programa manji je nego na PC-ju. Tipični PC mogao bi imati tvrdi disk od 500 GB za pohranu programa, dok bi mikrokontroler mogao imati samo kilobajte ili možda nekoliko megabajta (MB) prostora za pohranu (1 MB iznosi 1 000 KB, odnosno 1 000 000 bajtova). Wio terminal ima 4 MB prostora za pohranu programa.
+
+✅ Malo istražite: Koliko RAM-a i prostora za pohranu ima računalo na kojem čitate ovaj tekst? Kako se to uspoređuje s mikrokontrolerom?
 
 ### Ulaz/Izlaz
 
-Mikrokontrolerima su potrebne ulazne i izlazne (I/O) veze za čitanje podataka sa senzora i slanje kontrolnih signala aktuatorima. Obično sadrže određeni broj višenamjenskih ulazno/izlaznih (GPIO) pinova. Ovi pinovi mogu se konfigurirati putem softvera kao ulazni (primaju signal) ili izlazni (šalju signal).
+Mikrokontrolerima su potrebni ulazni i izlazni (I/O) priključci za očitavanje podataka sa senzora i slanje upravljačkih signala aktuatorima. Obično sadrže više višenamjenskih ulaznih/izlaznih (GPIO) pinova. Ti se pinovi mogu konfigurirati softverom kao ulazni (odnosno za primanje signala), ili kao izlazni (za slanje signala).
 
-🧠⬅️ Ulazni pinovi koriste se za čitanje vrijednosti sa senzora
+🧠⬅️ Ulazni pinovi služe za očitavanje vrijednosti sa senzora
 
-🧠➡️ Izlazni pinovi šalju upute aktuatorima
+🧠➡️ Izlazni pinovi šalju naredbe aktuatorima
 
-✅ O ovome ćete naučiti više u sljedećoj lekciji.
+✅ O tome ćete naučiti više u sljedećoj lekciji.
 
 #### Zadatak
 
 Istražite Wio Terminal.
 
-Ako koristite Wio Terminal za ove lekcije, pronađite GPIO pinove. Pronađite odjeljak *Pinout diagram* na [stranici proizvoda Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) kako biste saznali koji pinovi su koji. Wio Terminal dolazi s naljepnicom koju možete zalijepiti na stražnju stranu s brojevima pinova, pa je dodajte sada ako već niste.
+Ako za ove lekcije koristite Wio Terminal, pronađite GPIO pinove. Pronađite odjeljak *Dijagram rasporeda pinova* na stranici proizvoda [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) kako biste saznali koji je pin koji. Uz Wio Terminal dolazi naljepnica koju možete zalijepiti na stražnju stranu, a na kojoj su navedeni brojevi pinova. Ako to još niste učinili, zalijepite je sada.
 
 ### Fizička veličina
 
-Mikrokontroleri su obično malih dimenzija, a najmanji, [Freescale Kinetis KL03 MCU, dovoljno je malen da stane u udubljenje golf loptice](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Samo CPU u PC-u može mjeriti 40mm x 40mm, a to ne uključuje hladnjake i ventilatore potrebne da CPU radi dulje od nekoliko sekundi bez pregrijavanja, što je znatno veće od kompletnog mikrokontrolera. Wio terminal razvojni komplet s mikrokontrolerom, kućištem, zaslonom i nizom priključaka i komponenti nije puno veći od golog Intel i9 CPU-a, a znatno je manji od CPU-a s hladnjakom i ventilatorom!
+Mikrokontroleri su obično maleni, a najmanji, poput [mikrokontrolera Freescale Kinetis KL03, dovoljno je malen da stane u udubinu loptice za golf](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Samo procesor u PC-ju može biti dimenzija 40 mm x 40 mm, a to ne uključuje hladnjake i ventilatore potrebne da bi procesor mogao raditi dulje od nekoliko sekundi bez pregrijavanja, pa je znatno veći od cijelog mikrokontrolera. Razvojni komplet Wio Terminal, koji sadrži mikrokontroler, kućište, zaslon te niz priključaka i komponenti, nije mnogo veći od samog procesora Intel i9, a znatno je manji od procesora s hladnjakom i ventilatorom!
 
-| Uređaj                          | Veličina              |
+| Uređaj                          | Veličina                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
-| Wio terminal                    | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, hladnjak i ventilator | 136mm x 145mm x 103mm |
+| Freescale Kinetis KL03          | 1,6 mm x 2 mm x 1 mm     |
+| Wio Terminal                    | 72 mm x 57 mm x 12 mm    |
+| Procesor Intel i9, hladnjak i ventilator | 136 mm x 145 mm x 103 mm |
 
-### Okviri i operativni sustavi
+### Okviri i operacijski sustavi
 
-Zbog svoje male brzine i veličine memorije, mikrokontroleri ne koriste operativni sustav (OS) u smislu desktop računala. Operativni sustav koji pokreće vaše računalo (Windows, Linux ili macOS) zahtijeva puno memorije i procesorske snage za izvođenje zadataka koji su potpuno nepotrebni za mikrokontroler. Zapamtite da su mikrokontroleri obično programirani za obavljanje jednog ili više vrlo specifičnih zadataka, za razliku od računala opće namjene poput PC-a ili Maca koji mora podržavati korisničko sučelje, reproducirati glazbu ili filmove, pružati alate za pisanje dokumenata ili koda, igranje igara ili pregledavanje interneta.
+Zbog male brzine i male količine memorije mikrokontroleri ne pokreću operacijski sustav (OS) u uobičajenom značenju te riječi. Operacijski sustav koji pokreće vaše računalo (Windows, Linux ili macOS) za rad zahtijeva mnogo memorije i procesorske snage potrebne za izvođenje zadataka koji mikrokontroleru uopće nisu potrebni. Imajte na umu da se mikrokontroleri obično programiraju za obavljanje jednog ili više vrlo specifičnih zadataka, za razliku od računala opće namjene poput PC-ja ili Maca, koje mora podržavati korisničko sučelje, reproducirati glazbu ili filmove, nuditi alate za pisanje dokumenata ili koda, pokretati igre ili pregledavati internet.
 
-Za programiranje mikrokontrolera bez OS-a potrebni su alati koji omogućuju izgradnju vašeg koda na način da ga mikrokontroler može pokrenuti, koristeći API-je koji mogu komunicirati s perifernim uređajima. Svaki mikrokontroler je drugačiji, pa proizvođači obično podržavaju standardne okvire koji vam omogućuju da slijedite standardni 'recept' za izgradnju vašeg koda i njegovo pokretanje na bilo kojem mikrokontroleru koji podržava taj okvir.
+Za programiranje mikrokontrolera bez OS-a potrebni su vam alati koji omogućuju izgradnju koda tako da ga mikrokontroler može pokretati, koristeći API-je koji mogu komunicirati s perifernim uređajima. Svaki je mikrokontroler drukčiji, pa proizvođači obično podržavaju standardne okvire koji vam omogućuju da slijedite standardni „recept” za izgradnju koda i njegovo pokretanje na bilo kojem mikrokontroleru koji podržava taj okvir.
 
-Mikrokontroleri se mogu programirati i s OS-om - često nazvanim operativni sustav u stvarnom vremenu (RTOS), jer su dizajnirani za rukovanje slanjem podataka perifernim uređajima u stvarnom vremenu. Ovi operativni sustavi su vrlo lagani i pružaju značajke poput:
+Mikrokontrolere možete programirati i uz OS – često nazvan operacijskim sustavom u stvarnom vremenu (RTOS), jer su takvi sustavi osmišljeni za obradu slanja podataka perifernim uređajima i primanja podataka od njih u stvarnom vremenu. Ti su operacijski sustavi vrlo lagani i nude značajke kao što su:
 
-* Višezadaćnosti, omogućujući vašem kodu da istovremeno pokreće više blokova koda, bilo na više jezgri ili naizmjenično na jednoj jezgri
-* Umrežavanja za sigurnu komunikaciju putem interneta
-* Komponenti grafičkog korisničkog sučelja (GUI) za izgradnju korisničkih sučelja (UI) na uređajima koji imaju zaslone.
+* Višenitnost, koja omogućuje istodobno pokretanje više blokova koda, bilo na više jezgri ili izmjenjivanjem na jednoj jezgri
+* Umrežavanje za sigurnu komunikaciju putem interneta
+* Grafičko korisničko sučelje (GUI) komponente za izradu korisničkih sučelja (UI) na uređajima sa zaslonima.
 
-✅ Pročitajte više o različitim RTOS-ima: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Pročitajte o nekim različitim RTOS-ovima: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
-![Arduino logo](../../../../../images/arduino-logo.svg)
+![Logotip Arduina](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc) je vjerojatno najpopularniji okvir za mikrokontrolere, posebno među studentima, hobistima i entuzijastima. Arduino je platforma za elektroniku otvorenog koda koja kombinira softver i hardver. Možete kupiti Arduino kompatibilne ploče od samog Arduina ili od drugih proizvođača, a zatim ih programirati koristeći Arduino okvir.
+[Arduino](https://www.arduino.cc) vjerojatno je najpopularniji okvir za mikrokontrolere, osobito među učenicima, hobistima i kreativcima. Arduino je elektronička platforma otvorenog koda koja objedinjuje softver i hardver. Možete kupiti ploče kompatibilne s Arduinom od samog Arduina ili drugih proizvođača, a zatim pisati kod koristeći okvir Arduino.
 
-Arduino ploče programiraju se u C ili C++. Korištenje C/C++ omogućuje da vaš kod bude vrlo malen i brz, što je potrebno na uređaju s ograničenim resursima poput mikrokontrolera. Jezgra Arduino aplikacije naziva se skica i to je C/C++ kod s dvije funkcije - `setup` i `loop`. Kada se ploča pokrene, Arduino okvir će pokrenuti funkciju `setup` jednom, a zatim će funkciju `loop` pokretati iznova i iznova, kontinuirano dok se napajanje ne isključi.
+Ploče Arduino programiraju se u jeziku C ili C++. Korištenjem jezika C/C++ omogućuje da se vaš kod kompajlira u vrlo malen program i brzo izvodi, što je potrebno na uređaju s ograničenim resursima kao što je mikrokontroler. Jezgra aplikacije Arduino naziva se skica i to je kod u jeziku C/C++ s 2 funkcije – `setup` i `loop`. Kada se ploča pokrene, kod okvira Arduino jednom će izvršiti `setup` funkciju, a zatim će iznova i iznova izvršavati `loop` funkciju, neprekidno je pokrećući sve dok se napajanje ne isključi.
 
-U funkciji `setup` napisali biste kod za inicijalizaciju, poput povezivanja na WiFi i cloud usluge ili inicijalizacije pinova za ulaz i izlaz. Vaš kod u funkciji `loop` sadržavao bi obradu, poput čitanja sa senzora i slanja vrijednosti u oblak. Obično biste uključili odgodu u svaku petlju, na primjer, ako želite da se podaci senzora šalju svakih 10 sekundi, dodali biste odgodu od 10 sekundi na kraju petlje kako bi mikrokontroler mogao spavati, štedeći energiju, a zatim ponovno pokrenuti petlju kada je potrebno.
+Kod za postavljanje napisali biste u `setup` funkciji, primjerice za povezivanje s Wi-Fi mrežom i uslugama u oblaku ili inicijalizaciju pinova za ulaz i izlaz. Kod petlje zatim bi sadržavao kod za obradu, primjerice očitavanje vrijednosti sa senzora i slanje te vrijednosti u oblak. Obično biste u svaku petlju uključili čekanje; na primjer, ako želite slati podatke senzora svakih 10 sekundi, na kraj petlje dodali biste čekanje od 10 sekundi kako bi mikrokontroler mogao prijeći u stanje mirovanja i štedjeti energiju, a zatim ponovno pokrenuti petlju nakon 10 sekundi.
 
-![Arduino skica koja prvo pokreće setup, a zatim kontinuirano pokreće loop](../../../../../translated_images/hr/arduino-sketch.79590cb837ff7a7c.webp)
+![Skica za Arduino koja najprije izvršava setup, a zatim neprekidno ponavlja loop](../../../../../translated_images/hr/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Ova arhitektura programa poznata je kao *petlja događaja* ili *petlja poruka*. Mnoge aplikacije koriste ovo u pozadini i to je standard za većinu desktop aplikacija koje rade na OS-ima poput Windowsa, macOS-a ili Linuxa. `Loop` osluškuje poruke od korisničkih sučelja poput tipki ili uređaja poput tipkovnice i reagira na njih. Više možete pročitati u ovom [članku o petlji događaja](https://wikipedia.org/wiki/Event_loop).
+✅ Ova arhitektura programa poznata je kao *petlja događaja* ili *petlja poruka*. Mnoge aplikacije koriste je u pozadini, a standardna je za većinu aplikacija za stolna računala koje se izvode na operacijskim sustavima kao što su Windows, macOS ili Linux. Ona `loop` osluškuje poruke komponenti korisničkog sučelja, poput gumba, ili uređaja poput tipkovnice te reagira na njih. Više o tome možete pročitati u ovom [članku o petlji događaja](https://wikipedia.org/wiki/Event_loop).
 
-Arduino pruža standardne biblioteke za interakciju s mikrokontrolerima i GPIO pinovima, s različitim implementacijama u pozadini za rad na različitim mikrokontrolerima. Na primjer, funkcija [`delay`](https://www.arduino.cc/reference/en/language/functions/time/delay/) zaustavit će program na određeno vrijeme, dok će funkcija [`digitalRead`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) očitati vrijednost `HIGH` ili `LOW` s određenog pina, bez obzira na to na kojoj ploči se kod pokreće. Ove standardne biblioteke znače da se Arduino kod napisan za jednu ploču može ponovno kompajlirati za bilo koju drugu Arduino ploču i radit će, pod uvjetom da su pinovi isti i da ploče podržavaju iste značajke.
+Arduino nudi standardne biblioteke za interakciju s mikrokontrolerima i njihovim ulazno/izlaznim pinovima, s različitim implementacijama u pozadini za rad na različitim mikrokontrolerima. Primjerice, funkcija [`delay` funkcija](https://www.arduino.cc/reference/en/language/functions/time/delay/) pauzirat će program na određeno vrijeme, a [`digitalRead` funkcija](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) očitava vrijednost `HIGH` ili `LOW` s određenog pina, neovisno o tome na kojoj se ploči izvodi kod. Zahvaljujući tim standardnim bibliotekama, kod za Arduino napisan za jednu ploču može se ponovno kompajlirati za bilo koju drugu ploču Arduino i na njoj će se izvoditi, pod uvjetom da su pinovi isti i da ploče podržavaju iste značajke.
 
-Postoji veliki ekosustav Arduino biblioteka trećih strana koje omogućuju dodavanje dodatnih značajki vašim Arduino projektima, poput korištenja senzora i aktuatora ili povezivanja s cloud IoT uslugama.
+Postoji velik ekosustav biblioteka Arduino drugih proizvođača koje omogućuju dodavanje novih značajki u vaše projekte Arduino, primjerice upotrebu senzora i aktuatora ili povezivanje s oblačnim uslugama IoT-a.
 
 ##### Zadatak
 
 Istražite Wio Terminal.
 
-Ako koristite Wio Terminal za ove lekcije, ponovno pročitajte kod koji ste napisali u prošloj lekciji. Pronađite funkcije `setup` i `loop`. Pratite serijski izlaz za funkciju `loop` koja se poziva više puta. Pokušajte dodati kod u funkciju `setup` za pisanje na serijski port i promatrajte da se ovaj kod poziva samo jednom svaki put kada ponovno pokrenete uređaj. Pokušajte ponovno pokrenuti uređaj pomoću prekidača za napajanje sa strane kako biste pokazali da se ovo poziva svaki put kada se uređaj ponovno pokrene.
+Ako za ove lekcije koristite Wio Terminal, ponovno pročitajte kod koji ste napisali u prošloj lekciji. Pronađite funkcije `setup` i `loop` . Pratite serijski izlaz i provjerite da se funkcija loop poziva iznova i iznova. Pokušajte dodati kod u funkciju `setup` za ispis na serijski priključak i provjerite da se taj kod poziva samo jednom pri svakom ponovnom pokretanju uređaja. Ponovno pokrenite uređaj prekidačem za napajanje sa strane i provjerite da se kod izvršava pri svakom ponovnom pokretanju uređaja.
 
-## Dublje istraživanje jednopločnih računala
+## Detaljniji pregled jednopločnih računala
 
-U prošloj lekciji predstavili smo jednopločna računala. Sada ćemo ih detaljnije istražiti.
+U prošloj lekciji predstavili smo jednopločna računala. Pogledajmo ih sada pobliže.
 
 ### Raspberry Pi
 
-![Raspberry Pi logo](../../../../../translated_images/hr/raspberry-pi-logo.4efaa16605cee054.webp)
+![Logotip Raspberry Pi](../../../../../translated_images/hr/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Foundation](https://www.raspberrypi.org) je dobrotvorna organizacija iz Ujedinjenog Kraljevstva osnovana 2009. godine s ciljem promicanja proučavanja računalnih znanosti, posebno na razini škola. Kao dio ove misije, razvili su jednopločno računalo nazvano Raspberry Pi. Raspberry Pi trenutno je dostupan u 3 varijante - punoj veličini, manjem Pi Zero i računalnom modulu koji se može ugraditi u vaš konačni IoT uređaj.
+Zaklada [Raspberry Pi](https://www.raspberrypi.org) dobrotvorna je organizacija iz Ujedinjenog Kraljevstva, osnovana 2009. radi promicanja proučavanja računarstva, osobito u školama. U sklopu te misije razvila je jednopločno računalo nazvano Raspberry Pi. Raspberry Pi trenutačno je dostupan u 3 inačice – standardnoj veličini, manjem Pi Zero i računalnom modulu koji se može ugraditi u vaš konačni IoT uređaj.
 
 ![Raspberry Pi 4](../../../../../translated_images/hr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Najnovija iteracija Raspberry Pi-ja pune veličine je Raspberry Pi 4B. Ima četverojezgreni (4 jezgre) CPU koji radi na 1.5GHz, 2, 4 ili 8GB RAM-a, gigabitni ethernet, WiFi, 2 HDMI porta koji podržavaju 4k zaslone, audio i kompozitni video izlaz, USB portove (2 USB 2.0, 2 USB 3.0), 40 GPIO pinova, konektor za kameru za Raspberry Pi modul kamere i utor za SD karticu. Sve to na ploči dimenzija 88mm x 58mm x 19.5mm, napajanoj USB-C adapterom od 3A. Cijena počinje od 35 USD, što je znatno jeftinije od PC-a ili Maca.
+Najnovija inačica Raspberry Pi-ja standardne veličine jest Raspberry Pi 4B. Ima četverojezgreni procesor (s 4 jezgre) koji radi na 1,5 GHz, 2, 4 ili 8 GB RAM-a, gigabitni Ethernet, Wi-Fi, 2 HDMI priključka s podrškom za 4K zaslone, priključak za audio i kompozitni videoizlaz, USB priključke (2 USB 2.0, 2 USB 3.0), 40 GPIO pinova, priključak za kameru Raspberry Pi i utor za SD karticu. Sve to nalazi se na ploči dimenzija 88 mm x 58 mm x 19,5 mm, a napaja se putem USB-C napajanja od 3 A. Cijena počinje od$35 američkih dolara, što je mnogo jeftinije od PC-ja ili Maca.
 
-> 💁 Postoji i Pi400, sve-u-jednom računalo s Pi4 ugrađenim u tipkovnicu.
+> 💁 Postoji i Pi400, računalo sve u jednom s Pi4 ugrađenim u tipkovnicu.
 
 ![Raspberry Pi Zero](../../../../../translated_images/hr/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero je mnogo manji, s nižom snagom. Ima jednojezgreni CPU od 1GHz, 512MB RAM-a, WiFi (u modelu Zero W), jedan HDMI port, mikro-USB port, 40 GPIO pinova, konektor za kameru za Raspberry Pi modul kamere i utor za SD karticu. Dimenzije su mu 65mm x 30mm x 5mm, a troši vrlo malo energije. Zero košta 5 USD, dok verzija s WiFi-jem (Zero W) košta 10 USD.
+Pi Zero mnogo je manji i troši manje energije. Ima jednojezgreni procesor od 1 GHz, 512 MB RAM-a, Wi-Fi (u modelu Zero W), jedan HDMI priključak, mikro-USB priključak, 40 GPIO pinova, priključak za kameru Raspberry Pi i utor za SD karticu. Dimenzije su mu 65 mm x 30 mm x 5 mm i troši vrlo malo energije. Cijena modela Zero iznosi$5 američkih dolara, a inačice W s Wi-Fi mrežom$10.
 
-> 🎓 CPU-i u oba ova uređaja su ARM procesori, za razliku od Intel/AMD x86 ili x64 procesora koji se nalaze u većini PC-a i Macova. Slični su procesorima koji se nalaze u nekim mikrokontrolerima, kao i u gotovo svim mobilnim telefonima, Microsoft Surface X-u i novim Apple Silicon Macovima.
+> 🎓 Procesori u oba ova uređaja procesori su ARM, za razliku od procesora Intel/i AMD x86 ili x64 koje nalazimo u većini PC-jeva i Macova. Slični su procesorima u nekim mikrokontrolerima, kao i u gotovo svim mobilnim telefonima, uređaju Microsoft Surface X te novim Macovima Apple s čipovima Apple Silicon.
 
-Sve varijante Raspberry Pi-ja koriste verziju Debian Linuxa nazvanu Raspberry Pi OS. Dostupan je kao lagana verzija bez desktopa, što je savršeno za 'headless' projekte gdje vam ne treba zaslon, ili puna verzija s kompletnim desktop okruženjem, web preglednikom, uredskim aplikacijama, alatima za kodiranje i igrama. Budući da je OS verzija Debian Linuxa, možete instalirati bilo koju aplikaciju ili alat koji radi na Debianu i izgrađen je za ARM procesor unutar Pi-ja.
+Sve inačice Raspberry Pi-ja pokreću inačicu Linuxa Debian pod nazivom Raspberry Pi OS. Dostupna je pojednostavljena inačica bez radne površine, savršena za projekte bez zaslona, ili puna inačica s potpunim okruženjem radne površine, web-preglednikom, uredskim aplikacijama, alatima za programiranje i igrama. Budući da je taj OS inačica Linuxa Debian, možete instalirati bilo koju aplikaciju ili alat koji radi na Debianu i izrađen je za ARM procesor u uređaju Pi.
 
 #### Zadatak
 
 Istražite Raspberry Pi.
 
-Ako koristite Raspberry Pi za ove lekcije, pročitajte više o različitim hardverskim komponentama na ploči.
+Ako za ove lekcije koristite Raspberry Pi, pročitajte o različitim hardverskim komponentama na ploči.
 
-* Možete pronaći detalje o procesorima korištenim na [stranici dokumentacije o hardveru Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Pročitajte više o procesoru korištenom u Pi-ju koji koristite.
-* Pronađite GPIO pinove. Pročitajte više o njima na [dokumentaciji o GPIO pinovima Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Koristite [Vodič za korištenje GPIO pinova](https://www.raspberrypi.org/documentation/usage/gpio/README.md) kako biste identificirali različite pinove na svom Pi-ju.
+* Pojedinosti o procesorima koji se koriste možete pronaći na [stranici dokumentacije za hardver Raspberry Pi](https://www.raspberrypi.org/documentation/hardware/raspberrypi/). Pročitajte o procesoru koji se koristi u vašem modelu Pi-ja.
+* Pronađite GPIO pinove. Više o njima pročitajte u [dokumentaciji za GPIO Raspberry Pi-ja](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md). Upotrijebite [vodič za korištenje GPIO pinova](https://www.raspberrypi.org/documentation/usage/gpio/README.md) kako biste prepoznali pojedine pinove na svom uređaju Pi.
 
 ### Programiranje jednopločnih računala
 
-Jednopločna računala su puna računala koja koriste puni OS. To znači da postoji širok raspon programskih jezika, okvira i alata koje možete koristiti za njihovo programiranje, za razliku od mikrokontrolera koji ovise o podršci za ploču u okvirima poput Arduina. Većina programskih jezika ima biblioteke koje omogućuju pristup GPIO pinovima za slanje i primanje podataka sa senzora i aktuatora.
+Jednopločna računala potpuna su računala koja pokreću potpuni operacijski sustav. To znači da za njihovo programiranje možete koristiti širok raspon programskih jezika, okvira i alata, za razliku od mikrokontrolera koji ovise o podršci okvira kao što je Arduino za pojedinu ploču. Većina programskih jezika ima biblioteke koje mogu pristupiti GPIO pinovima radi slanja i primanja podataka sa senzora i aktuatora.
 
-✅ Koje programske jezike poznajete? Jesu li podržani na Linuxu?
+✅ Koje programske jezike poznajete? Podržani su na Linuxu?
 
-Najčešći programski jezik za izgradnju IoT aplikacija na Raspberry Pi-ju je Python. Postoji ogroman ekosustav hardvera dizajniranog za Pi, a gotovo svi uključuju relevantan kod potreban za njihovo korištenje kao Python biblioteke. Neki od ovih ekosustava temelje se na 'hatovima' - tako nazvanima jer sjede na vrhu Pi-ja poput šešira i povezuju se s velikim konektorom na 40 GPIO pinova. Ovi hatovi pružaju dodatne mogućnosti, poput zaslona, senzora, daljinski upravljanih automobila ili adaptera za spajanje senzora sa standardiziranim kabelima.
-### Korištenje jednopločastih računala u profesionalnim IoT implementacijama
+Najčešći programski jezik za izradu IoT aplikacija na Raspberry Pi-ju jest Python. Postoji golem ekosustav hardvera osmišljenog za Pi, a gotovo svi ti uređaji obuhvaćaju odgovarajući kod potreban za njihovu upotrebu u obliku biblioteka za Python. Neki dijelovi tog ekosustava temelje se na dodacima „hat” – tako nazvanima jer se postavljaju na Pi poput šešira i povezuju velikim priključkom s 40 GPIO pinova. Ti dodaci pružaju dodatne mogućnosti, kao što su zasloni, senzori, autići na daljinsko upravljanje ili adapteri koji omogućuju priključivanje senzora standardiziranim kabelima
 
-Jednopločasta računala koriste se za profesionalne IoT implementacije, a ne samo kao razvojni kompleti. Ona mogu pružiti snažan način za upravljanje hardverom i izvođenje složenih zadataka poput pokretanja modela strojnog učenja. Na primjer, postoji [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) koji nudi svu snagu Raspberry Pi 4, ali u kompaktnijem i jeftinijem obliku bez većine priključaka, dizajniran za ugradnju u prilagođeni hardver.
+### Upotreba jednopločnih računala u profesionalnim implementacijama IoT-a
+
+Jednopločna računala upotrebljavaju se za profesionalne implementacije IoT-a, a ne samo kao razvojni kompleti. Mogu biti moćan način upravljanja hardverom i izvršavanja složenih zadataka, primjerice pokretanja modela strojnog učenja. Primjerice, postoji [Raspberry Pi 4 Compute Module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) koji pruža svu snagu računala Raspberry Pi 4, ali u kompaktnijem i jeftinijem obliku, bez većine priključaka, a namijenjen je ugradnji u prilagođeni hardver.
 
 ---
 
 ## 🚀 Izazov
 
-Izazov u posljednjoj lekciji bio je nabrojati što više IoT uređaja koje možete pronaći u svom domu, školi ili na radnom mjestu. Za svaki uređaj na ovom popisu, mislite li da su izrađeni oko mikrokontrolera, jednopločastih računala ili čak kombinacije oboje?
+Izazov iz prošle lekcije bio je navesti što više IoT uređaja koje imate kod kuće, u školi ili na radnom mjestu. Što mislite, jesu li uređaji s tog popisa izrađeni oko mikrokontrolera ili jednopločnih računala, ili čak kombinacije obojega?
 
 ## Kviz nakon predavanja
 
 [Kviz nakon predavanja](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Pregled i samostalno učenje
+## Ponavljanje i samostalno učenje
 
-* Pročitajte [Arduino vodič za početnike](https://www.arduino.cc/en/Guide/Introduction) kako biste bolje razumjeli Arduino platformu.
-* Pročitajte [uvod u Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) kako biste saznali više o Raspberry Pi uređajima.
-* Saznajte više o nekim konceptima i akronimima u članku [Što su zapravo CPU-i, MPU-i, MCU-i i GPU-i u časopisu Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
+* Pročitajte [vodič za početak rada s Arduinom](https://www.arduino.cc/en/Guide/Introduction) kako biste saznali više o platformi Arduino.
+* Pročitajte [uvod u Raspberry Pi 4](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) kako biste saznali više o računalima Raspberry Pi.
+* Saznajte više o nekim pojmovima i kraticama u članku [„Što su, zaboga, CPU-i, MPU-i, MCU-i i GPU-i?” u časopisu Electrical Engineering Journal](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Koristite ove vodiče, zajedno s troškovima prikazanim putem poveznica u [vodiču za hardver](../../../hardware.md), kako biste odlučili koju hardversku platformu želite koristiti ili biste radije koristili virtualni uređaj.
+✅ Pomoću ovih vodiča i cijena navedenih na poveznicama u [vodiču za hardver](../../../hardware.md) odlučite koju hardversku platformu želite upotrijebiti ili biste radije koristili virtualni uređaj.
 
 ## Zadatak
 
-[Usporedite i kontrastirajte mikrokontrolere i jednopločasta računala](assignment.md)
+[Usporedite mikrokontrolere i jednopločna računala](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden korištenjem AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane stručnjaka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

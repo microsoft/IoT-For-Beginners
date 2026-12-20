@@ -1,14 +1,14 @@
-# Measure soil moisture - Raspberry Pi
+# Measure how soil dey wet - Raspberry Pi
 
-For dis part of di lesson, you go add one capacitive soil moisture sensor to your Raspberry Pi, and you go read di values wey e dey give.
+For dis part of di lesson, you go add capacitive soil moisture sensor to your Raspberry Pi, and read values from am.
 
 ## Hardware
 
-Di Raspberry Pi go need one capacitive soil moisture sensor.
+Di Raspberry Pi need capacitive soil moisture sensor.
 
-Di sensor wey you go use na [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), wey dey measure soil moisture by detecting di capacitance of di soil. Dis capacitance dey change as di soil moisture dey change. As di soil moisture dey increase, di voltage go dey reduce.
+Di sensor wey you go use na [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), wey dey measure how wet soil dey by detecting di capacitance of di soil, one property wey dey change as di soil moisture dey change. As di soil moisture increase, di voltage go decrease.
 
-Dis sensor na analog sensor, so e dey use analog pin, and di 10-bit ADC wey dey di Grove Base Hat for di Pi go convert di voltage to digital signal from 1-1,023. Di signal go then pass through I<sup>2</sup>C via di GPIO pins for di Pi.
+Dis na analog sensor, so e dey use analog pin, and di 10-bit ADC inside di Grove Base Hat on di Pi to change di voltage to digital signal from 1-1,023. Dem go then send am through I<sup>2</sup>C by di GPIO pins on di Pi.
 
 ### Connect di soil moisture sensor
 
@@ -18,54 +18,54 @@ You fit connect di Grove soil moisture sensor to di Raspberry Pi.
 
 Connect di soil moisture sensor.
 
-![A grove soil moisture sensor](../../../../../translated_images/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78be5cc5a07839385fd6718857f31b5bf5ad3d0c73c83b2f0ef.pcm.png)
+![One Grove soil moisture sensor](../../../../../translated_images/pcm/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Put one end of di Grove cable for di socket wey dey di soil moisture sensor. E go only enter one way.
+1. Put one end of Grove cable inside di socket for di soil moisture sensor. E go enter only one way.
 
-1. When di Raspberry Pi no get power, connect di other end of di Grove cable to di analog socket wey dem mark **A0** for di Grove Base hat wey dey di Pi. Dis socket na di second one from di right, for di row of sockets wey dey near di GPIO pins.
+1. As di Raspberry Pi dey off, connect di other end of di Grove cable to di analog socket wey dem mark **A0** on di Grove Base hat wey dey attached to di Pi. Dis socket na di second one from di right, for di row of sockets wey dey next to di GPIO pins.
 
-![Di grove soil moisture sensor wey dem connect to di A0 socket](../../../../../translated_images/pi-soil-moisture-sensor.fdd7eb2393792cf6739cacf1985d9f55beda16d372f30d0b5a51d586f978a870.pcm.png)
+![Di Grove soil moisture sensor wey dem connect to di A0 socket](../../../../../translated_images/pcm/pi-soil-moisture-sensor.fdd7eb2393792cf6.webp)
 
-1. Put di soil moisture sensor inside soil. E get one 'highest position line' - na white line wey dey across di sensor. Put di sensor reach di line but no pass am.
+1. Put di soil moisture sensor inside soil. E get 'highest position line' - one white line wey cross di sensor. Put di sensor reach dis line, but no pass am.
 
-![Di grove soil moisture sensor inside soil](../../../../../translated_images/pcm/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Di Grove soil moisture sensor inside soil](../../../../../translated_images/pcm/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
 ## Program di soil moisture sensor
 
-Now, you fit program di Raspberry Pi to use di soil moisture sensor wey you don attach.
+You fit program di Raspberry Pi now to use di soil moisture sensor wey you connect.
 
 ### Task - program di soil moisture sensor
 
 Program di device.
 
-1. On di Pi and wait make e boot finish.
+1. On di Pi and wait make e boot
 
-1. Open VS Code, either directly for di Pi, or connect am through di Remote SSH extension.
+1. Open VS Code, either directly for di Pi, or connect through di Remote SSH extension.
 
-    > ⚠️ You fit check [di instructions for how to set up and open VS Code for nightlight - lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ You fit check [di instructions to set up and launch VS Code for nightlight - lesson 1 if you need am](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. From di terminal, create new folder for di `pi` user home directory wey you go call `soil-moisture-sensor`. Create one file for dis folder wey you go call `app.py`.
+1. From di terminal, create new folder for di `pi` users home directory wey dem call `soil-moisture-sensor`. Create file inside dis folder wey dem call `app.py`.
 
-1. Open dis folder for VS Code.
+1. Open dis folder for VS Code
 
-1. Add di code wey dey below to di `app.py` file to import some libraries wey you go need:
+1. Add dis code to di `app.py` file to import some libraries wey you need:
 
     ```python
     import time
     from grove.adc import ADC
     ```
 
-    Di `import time` statement dey bring in di `time` module wey you go use later for dis assignment.
+    Di `import time` statement dey import di `time` module wey dem go use later for dis assignment.
 
-    Di `from grove.adc import ADC` statement dey bring in di `ADC` from di Grove Python libraries. Dis library get code wey go help you interact with di analog to digital converter wey dey di Pi base hat and read voltages from analog sensors.
+    The `from grove.adc import ADC` statement imports the `ADC` from the Grove Python libraries. This library has code to interact with the analog to digital converter on the Pi base hat and read voltages from analog sensors.
 
-1. Add di code wey dey below to create one instance of di `ADC` class:
+1. Add dis code underneath to create one instance of di `ADC` class:
 
     ```python
     adc = ADC()
     ```
 
-1. Add one infinite loop wey go dey read from dis ADC for di A0 pin, and write di result go console. Dis loop go then sleep for 10 seconds between di reads.
+1. Add infinite loop wey dey read from dis ADC on di A0 pin, and write di result to di console. After each read, di loop fit sleep for 10 seconds.
 
     ```python
     while True:
@@ -75,7 +75,7 @@ Program di device.
         time.sleep(10)
     ```
 
-1. Run di Python app. You go see di soil moisture measurements wey go dey show for di console. Add small water to di soil, or commot di sensor from di soil, and see as di value go change.
+1. Run di Python app. You go see di soil moisture measurements wey dem write to di console. Add small water to di soil, or remove di sensor from di soil, and see how di value dey change.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -87,15 +87,15 @@ Program di device.
     Soil Moisture: 388
     ```
 
-    For di example output wey dey above, you fit see as di voltage dey drop as you add water.
+    For di example output wey dey above, you fit see di voltage drop as dem dey add water.
 
-> 💁 You fit find dis code for di [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) folder.
+> 💁 You fit find dis code inside di [code/pi](../../../../../2-farm/lessons/2-detect-soil-moisture/code/pi) folder.
 
-😀 Your soil moisture sensor program work well!
+😀 Your soil moisture sensor program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg no forget say automatic translation fit get mistake or no dey 100% correct. Di original docu for di language wey dem write am first na di main correct one. For important information, e go better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

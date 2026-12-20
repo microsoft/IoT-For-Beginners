@@ -1,49 +1,49 @@
-# Publicar temperatura - Hardware IoT Virtual e Raspberry Pi
+# Publicar temperatura - Hardware IoT virtual e Raspberry Pi
 
-Nesta parte da lição, você irá publicar os valores de temperatura detectados pelo Raspberry Pi ou Dispositivo IoT Virtual via MQTT, para que possam ser usados posteriormente no cálculo de GDD.
+Nesta parte da lição, você publicará os valores de temperatura detectados pelo Raspberry Pi ou pelo dispositivo IoT virtual via MQTT, para que possam ser usados posteriormente no cálculo de GDD.
 
 ## Publicar a temperatura
 
-Depois que a temperatura for lida, ela pode ser publicada via MQTT para algum código 'servidor' que irá ler os valores e armazená-los, prontos para serem usados no cálculo de GDD.
+Depois que a temperatura for lida, ela poderá ser publicada via MQTT para algum código de “servidor” que lerá os valores e os armazenará para uso no cálculo de GDD.
 
 ### Tarefa - publicar a temperatura
 
 Programe o dispositivo para publicar os dados de temperatura.
 
-1. Abra o projeto do aplicativo `temperature-sensor` se ele ainda não estiver aberto.
+1. Abra o `temperature-sensor` projeto do app, se ainda não estiver aberto
 
-1. Repita os passos que você realizou na lição 4 para se conectar ao MQTT e enviar telemetria. Você usará o mesmo broker público do Mosquitto.
+1. Repita as etapas da lição 4 para se conectar ao MQTT e enviar telemetria. Você usará o mesmo broker público do Mosquitto.
 
-    Os passos para isso são:
+    As etapas são:
 
-    - Adicionar o pacote pip do MQTT
-    - Adicionar o código para se conectar ao broker MQTT
-    - Adicionar o código para publicar telemetria
+    - Adicione o pacote pip do MQTT
+    - Adicione o código para se conectar ao broker MQTT
+    - Adicione o código para publicar telemetria
 
-    > ⚠️ Consulte as [instruções para se conectar ao MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) e as [instruções para enviar telemetria](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) da lição 4, se necessário.
+    > ⚠️ Se necessário, consulte as [instruções para se conectar ao MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) e as [instruções para enviar telemetria](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) da lição 4.
 
-1. Certifique-se de que o `client_name` reflete o nome deste projeto:
+1. Confira se o `client_name` corresponde ao nome deste projeto:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Para a telemetria, em vez de enviar um valor de luz, envie o valor de temperatura lido do sensor DHT em uma propriedade no documento JSON chamada `temperature`:
+1. Para a telemetria, em vez de enviar um valor de luz, envie o valor de temperatura lido pelo sensor DHT em uma propriedade do documento JSON chamada `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. O valor da temperatura não precisa ser lido com muita frequência - ele não mudará muito em um curto período de tempo, então configure o `time.sleep` para 10 minutos:
+1. Não é necessário ler o valor da temperatura com muita frequência: ele não mudará muito em um curto período de tempo. Portanto, defina o `time.sleep` para 10 minutos:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 A função `sleep` recebe o tempo em segundos, então, para facilitar a leitura, o valor é passado como o resultado de um cálculo. São 60s em um minuto, então 10 x (60s em um minuto) resulta em um atraso de 10 minutos.
+    > 💁 A `sleep` função recebe o tempo em segundos. Para facilitar a leitura do valor, ele é passado como resultado de um cálculo. São 60 s em um minuto, então 10 x (60 s em um minuto) resulta em um intervalo de 10 minutos.
 
-1. Execute o código da mesma forma que você executou o código da parte anterior da tarefa. Se você estiver usando um dispositivo IoT virtual, certifique-se de que o aplicativo CounterFit esteja em execução e que os sensores de umidade e temperatura tenham sido criados nos pinos corretos.
+1. Execute o código da mesma forma que executou o código da parte anterior da tarefa. Se estiver usando um dispositivo IoT virtual, verifique se o app CounterFit está em execução e se os sensores de umidade e temperatura foram criados nos pinos corretos.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Programe o dispositivo para publicar os dados de temperatura.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) ou na pasta [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi).
+> 💁 Você pode encontrar esse código na pasta [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) ou na pasta [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Você publicou com sucesso a temperatura como telemetria do seu dispositivo.
+😀 Você publicou a temperatura com sucesso como telemetria do seu dispositivo.
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

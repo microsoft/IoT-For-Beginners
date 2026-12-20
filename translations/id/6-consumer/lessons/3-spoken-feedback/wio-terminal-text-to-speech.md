@@ -1,14 +1,14 @@
-# Teks ke Ucapan - Wio Terminal
+# Teks ke ucapan - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan mengonversi teks menjadi ucapan untuk memberikan umpan balik berupa suara.
+Pada bagian pelajaran ini, Anda akan mengubah teks menjadi ucapan untuk memberikan umpan balik lisan.
 
-## Teks ke Ucapan
+## Teks ke ucapan
 
-SDK layanan ucapan yang Anda gunakan dalam pelajaran sebelumnya untuk mengonversi ucapan menjadi teks juga dapat digunakan untuk mengonversi teks kembali menjadi ucapan.
+SDK layanan ucapan yang Anda gunakan pada pelajaran sebelumnya untuk mengubah ucapan menjadi teks juga dapat digunakan untuk mengubah teks kembali menjadi ucapan.
 
-## Mendapatkan Daftar Suara
+## Mendapatkan daftar suara
 
-Saat meminta ucapan, Anda perlu menentukan suara yang akan digunakan karena ucapan dapat dihasilkan menggunakan berbagai suara yang berbeda. Setiap bahasa mendukung berbagai suara, dan Anda dapat mendapatkan daftar suara yang didukung untuk setiap bahasa dari SDK layanan ucapan. Keterbatasan mikrocontroller berperan di sini - panggilan untuk mendapatkan daftar suara yang didukung oleh layanan teks ke ucapan adalah dokumen JSON berukuran lebih dari 77KB, terlalu besar untuk diproses oleh Wio Terminal. Pada saat penulisan, daftar lengkap berisi 215 suara, masing-masing didefinisikan oleh dokumen JSON seperti berikut:
+Saat meminta ucapan, Anda perlu menentukan suara yang akan digunakan karena ucapan dapat dihasilkan dengan beragam suara. Setiap bahasa mendukung berbagai suara, dan Anda dapat memperoleh daftar suara yang didukung untuk setiap bahasa dari SDK layanan ucapan. Keterbatasan mikrokontroler menjadi kendala di sini — panggilan untuk mendapatkan daftar suara yang didukung oleh layanan teks ke ucapan menghasilkan dokumen JSON berukuran lebih dari 77 KB, terlalu besar untuk diproses oleh Wio Terminal. Saat tulisan ini dibuat, daftar lengkapnya berisi 215 suara, masing-masing didefinisikan oleh dokumen JSON seperti berikut:
 
 ```json
 {
@@ -33,15 +33,15 @@ Saat meminta ucapan, Anda perlu menentukan suara yang akan digunakan karena ucap
 }
 ```
 
-JSON ini untuk suara **Aria**, yang memiliki beberapa gaya suara. Yang diperlukan saat mengonversi teks menjadi ucapan hanyalah `shortname`, `en-US-AriaNeural`.
+JSON ini adalah untuk suara **Aria** yang memiliki beberapa gaya suara. Saat mengubah teks menjadi ucapan, yang diperlukan hanyalah nama pendeknya, `en-US-AriaNeural`.
 
-Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, Anda perlu menulis beberapa kode serverless untuk mengambil daftar suara untuk bahasa yang Anda gunakan, dan memanggil ini dari Wio Terminal Anda. Kode Anda kemudian dapat memilih suara yang sesuai dari daftar, seperti suara pertama yang ditemukan.
+Alih-alih mengunduh dan mendekode seluruh daftar ini di mikrokontroler, Anda perlu menulis kode tanpa server tambahan untuk mengambil daftar suara bagi bahasa yang Anda gunakan, lalu memanggilnya dari Wio Terminal. Kode Anda kemudian dapat memilih suara yang sesuai dari daftar, misalnya suara pertama yang ditemukan.
 
-### Tugas - Membuat Fungsi Serverless untuk Mendapatkan Daftar Suara
+### Tugas - membuat fungsi tanpa server untuk mendapatkan daftar suara
 
-1. Buka proyek `smart-timer-trigger` Anda di VS Code, dan buka terminal memastikan lingkungan virtual diaktifkan. Jika tidak, matikan dan buat ulang terminal.
+1. Buka `smart-timer-trigger` proyek Anda di VS Code, lalu buka terminal dan pastikan lingkungan virtual sudah diaktifkan. Jika belum, tutup dan buat ulang terminal.
 
-1. Buka file `local.settings.json` dan tambahkan pengaturan untuk kunci API ucapan dan lokasi:
+1. Buka file `local.settings.json` dan tambahkan pengaturan untuk kunci API dan lokasi layanan ucapan:
 
     ```json
     "SPEECH_KEY": "<key>",
@@ -50,13 +50,13 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
 
     Ganti `<key>` dengan kunci API untuk sumber daya layanan ucapan Anda. Ganti `<location>` dengan lokasi yang Anda gunakan saat membuat sumber daya layanan ucapan.
 
-1. Tambahkan pemicu HTTP baru ke aplikasi ini bernama `get-voices` menggunakan perintah berikut dari dalam terminal VS Code di folder root proyek aplikasi fungsi:
+1. Tambahkan pemicu HTTP baru ke aplikasi ini dengan nama `get-voices` menggunakan perintah berikut dari terminal VS Code di folder akar proyek aplikasi fungsi:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Ini akan membuat pemicu HTTP bernama `get-voices`.
+    Perintah ini akan membuat pemicu HTTP bernama `get-voices`.
 
 1. Ganti isi file `__init__.py` di folder `get-voices` dengan yang berikut:
 
@@ -89,13 +89,13 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Kode ini membuat permintaan HTTP ke endpoint untuk mendapatkan suara. Daftar suara ini adalah blok besar JSON dengan suara untuk semua bahasa, sehingga suara untuk bahasa yang diteruskan dalam badan permintaan difilter, kemudian `shortname` diekstrak dan dikembalikan sebagai daftar JSON. `Shortname` adalah nilai yang diperlukan untuk mengonversi teks menjadi ucapan, sehingga hanya nilai ini yang dikembalikan.
+    Kode ini mengirim permintaan HTTP ke titik akhir untuk mendapatkan daftar suara. Daftar suara ini berupa blok JSON besar yang berisi suara untuk semua bahasa, jadi suara untuk bahasa yang dikirim dalam isi permintaan akan disaring, lalu nama pendeknya diambil dan dikembalikan sebagai daftar JSON. Nama pendek adalah nilai yang diperlukan untuk mengubah teks menjadi ucapan, jadi hanya nilai ini yang dikembalikan.
 
-    > 💁 Anda dapat mengubah filter sesuai kebutuhan untuk memilih hanya suara yang Anda inginkan.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Ini mengurangi ukuran data dari 77KB (pada saat penulisan), menjadi dokumen JSON yang jauh lebih kecil. Misalnya, untuk suara AS ini adalah 408 byte.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Jalankan aplikasi fungsi Anda secara lokal. Anda kemudian dapat memanggil ini menggunakan alat seperti curl dengan cara yang sama seperti Anda menguji pemicu HTTP `text-to-timer` Anda. Pastikan untuk meneruskan bahasa Anda sebagai badan JSON:
+1. Jalankan aplikasi fungsi Anda secara lokal. Anda kemudian dapat memanggilnya menggunakan alat seperti curl, dengan cara yang sama seperti saat menguji pemicu HTTP `text-to-timer` Anda. Pastikan untuk mengirim bahasa Anda sebagai isi JSON:
 
     ```json
     {
@@ -105,21 +105,21 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
 
     Ganti `<language>` dengan bahasa Anda, seperti `en-GB`, atau `zh-CN`.
 
-> 💁 Anda dapat menemukan kode ini di folder [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Anda dapat menemukan kode ini di folder [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tugas - Mengambil Suara dari Wio Terminal Anda
+### Tugas - mengambil suara dari Wio Terminal
 
 1. Buka proyek `smart-timer` di VS Code jika belum terbuka.
 
-1. Buka file header `config.h` dan tambahkan URL untuk aplikasi fungsi Anda:
+1. Buka file `config.h` header dan tambahkan URL untuk aplikasi fungsi Anda:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Ganti `<URL>` dengan URL untuk pemicu HTTP `get-voices` pada aplikasi fungsi Anda. Ini akan sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, kecuali dengan nama fungsi `get-voices` alih-alih `text-to-timer`.
+    Ganti `<URL>` dengan URL untuk pemicu HTTP `get-voices` di aplikasi fungsi Anda. Nilainya sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, tetapi nama fungsinya adalah `get-voices` alih-alih `text-to-timer`.
 
-1. Buat file baru di folder `src` bernama `text_to_speech.h`. File ini akan digunakan untuk mendefinisikan kelas untuk mengonversi dari teks menjadi ucapan.
+1. Buat file baru di folder `src` bernama `text_to_speech.h`. File ini akan digunakan untuk mendefinisikan kelas untuk mengubah teks menjadi ucapan.
 
 1. Tambahkan direktif include berikut di bagian atas file `text_to_speech.h` baru:
 
@@ -138,7 +138,7 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     #include "speech_to_text.h"
     ```
 
-1. Tambahkan kode berikut di bawah ini untuk mendeklarasikan kelas `TextToSpeech`, bersama dengan instance yang dapat digunakan di sisa aplikasi:
+1. Tambahkan kode berikut di bawah ini untuk mendeklarasikan kelas `TextToSpeech` beserta sebuah instans yang dapat digunakan di bagian lain aplikasi:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     TextToSpeech textToSpeech;
     ```
 
-1. Untuk memanggil aplikasi fungsi Anda, Anda perlu mendeklarasikan klien WiFi. Tambahkan yang berikut ke bagian `private` dari kelas:
+1. Untuk memanggil aplikasi fungsi, Anda perlu mendeklarasikan klien WiFi. Tambahkan kode berikut ke bagian `private` kelas:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Di bagian `private`, tambahkan field untuk suara yang dipilih:
+1. Di bagian `private` , tambahkan sebuah field untuk suara yang dipilih:
 
     ```cpp
     String _voice;
     ```
 
-1. Ke bagian `public`, tambahkan fungsi `init` yang akan mendapatkan suara pertama:
+1. Pada bagian `public` , tambahkan fungsi `init` untuk mendapatkan suara pertama:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     }
     ```
 
-1. Untuk mendapatkan suara, dokumen JSON perlu dikirim ke aplikasi fungsi dengan bahasa. Tambahkan kode berikut ke fungsi `init` untuk membuat dokumen JSON ini:
+1. Untuk mendapatkan suara, dokumen JSON yang berisi bahasa perlu dikirim ke aplikasi fungsi. Tambahkan kode berikut ke fungsi `init` untuk membuat dokumen JSON ini:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     serializeJson(doc, body);
     ```
 
-1. Selanjutnya buat `HTTPClient`, lalu gunakan untuk memanggil aplikasi fungsi untuk mendapatkan suara, memposting dokumen JSON:
+1. Selanjutnya, buat sebuah `HTTPClient`, lalu gunakan untuk memanggil aplikasi fungsi guna mendapatkan suara dengan mengirimkan dokumen JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Di bawah ini tambahkan kode untuk memeriksa kode respons, dan jika itu 200 (sukses), maka ekstrak daftar suara, mengambil suara pertama dari daftar:
+1. Di bawah ini, tambahkan kode untuk memeriksa kode respons, dan jika nilainya 200 (berhasil), ambil daftar suara, lalu ambil suara pertama dari daftar:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     }
     ```
 
-1. Setelah ini, akhiri koneksi klien HTTP:
+1. Setelah itu, akhiri koneksi klien HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Buka file `main.cpp`, dan tambahkan direktif include berikut di bagian atas untuk menyertakan file header baru ini:
+1. Buka file `main.cpp` dan tambahkan direktif include berikut di bagian atas untuk menyertakan file header baru ini:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Di fungsi `setup`, di bawah panggilan ke `speechToText.init();`, tambahkan yang berikut untuk menginisialisasi kelas `TextToSpeech`:
+1. Di dalam fungsi `setup` , di bawah pemanggilan `speechToText.init();`, tambahkan kode berikut untuk menginisialisasi kelas `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Bangun kode ini, unggah ke Wio Terminal Anda, dan uji melalui monitor serial. Pastikan aplikasi fungsi Anda berjalan.
+1. Bangun kode ini, unggah ke Wio Terminal, lalu uji melalui monitor serial. Pastikan aplikasi fungsi Anda sedang berjalan.
 
-    Anda akan melihat daftar suara yang tersedia dikembalikan dari aplikasi fungsi, bersama dengan suara yang dipilih.
+    Anda akan melihat daftar suara yang tersedia dikembalikan dari aplikasi fungsi, beserta suara yang dipilih.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,35 +248,35 @@ Daripada mengunduh dan mendekode seluruh daftar ini di mikrocontroller Anda, And
     Ready.
     ```
 
-## Mengonversi Teks ke Ucapan
+## Mengubah teks menjadi ucapan
 
-Setelah Anda memiliki suara untuk digunakan, suara tersebut dapat digunakan untuk mengonversi teks menjadi ucapan. Keterbatasan memori yang sama dengan suara juga berlaku saat mengonversi ucapan menjadi teks, sehingga Anda perlu menulis ucapan ke kartu SD agar dapat diputar melalui ReSpeaker.
+Setelah memiliki suara yang akan digunakan, Anda dapat menggunakannya untuk mengubah teks menjadi ucapan. Keterbatasan memori yang sama seperti pada daftar suara juga berlaku saat mengubah ucapan menjadi teks, jadi Anda perlu menulis ucapan ke kartu SD agar siap diputar melalui ReSpeaker.
 
-> 💁 Dalam pelajaran sebelumnya di proyek ini, Anda menggunakan memori flash untuk menyimpan ucapan yang ditangkap dari mikrofon. Pelajaran ini menggunakan kartu SD karena lebih mudah memutar audio darinya menggunakan pustaka audio Seeed.
+> 💁 Pada pelajaran sebelumnya dalam proyek ini, Anda menggunakan memori flash untuk menyimpan ucapan yang direkam dari mikrofon. Pelajaran ini menggunakan kartu SD karena audio lebih mudah diputar darinya menggunakan pustaka audio Seeed.
 
-Ada juga keterbatasan lain yang perlu dipertimbangkan, yaitu data audio yang tersedia dari layanan ucapan, dan format yang didukung oleh Wio Terminal. Tidak seperti komputer penuh, pustaka audio untuk mikrocontroller dapat sangat terbatas dalam format audio yang didukungnya. Misalnya, pustaka Seeed Arduino Audio yang dapat memutar suara melalui ReSpeaker hanya mendukung audio dengan laju sampel 44.1KHz. Layanan ucapan Azure dapat menyediakan audio dalam sejumlah format, tetapi tidak satupun dari mereka menggunakan laju sampel ini, mereka hanya menyediakan 8KHz, 16KHz, 24KHz, dan 48KHz. Ini berarti audio perlu diubah ulang ke 44.1KHz, sesuatu yang membutuhkan lebih banyak sumber daya daripada yang dimiliki Wio Terminal, terutama memori.
+Ada juga keterbatasan lain yang perlu dipertimbangkan, yaitu data audio yang tersedia dari layanan ucapan serta format yang didukung Wio Terminal. Tidak seperti komputer pada umumnya, pustaka audio untuk mikrokontroler bisa sangat terbatas dalam hal format audio yang didukung. Sebagai contoh, pustaka Seeed Arduino Audio yang dapat memutar suara melalui ReSpeaker hanya mendukung audio dengan laju sampel 44,1 KHz. Layanan ucapan Azure dapat menyediakan audio dalam beberapa format, tetapi tidak satu pun menggunakan laju sampel ini; layanan tersebut hanya menyediakan 8 KHz, 16 KHz, 24 KHz, dan 48 KHz. Artinya, audio perlu disampel ulang menjadi 44,1 KHz, sesuatu yang membutuhkan lebih banyak sumber daya daripada yang dimiliki Wio Terminal, terutama memori.
 
-Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan kode serverless, terutama jika data diperoleh melalui panggilan web. Wio Terminal dapat memanggil fungsi serverless, meneruskan teks untuk dikonversi, dan fungsi serverless dapat memanggil layanan ucapan untuk mengonversi teks menjadi ucapan, serta mengubah ulang audio ke laju sampel yang diperlukan. Fungsi ini kemudian dapat mengembalikan audio dalam bentuk yang dibutuhkan Wio Terminal untuk disimpan di kartu SD dan diputar melalui ReSpeaker.
+Saat perlu memanipulasi data seperti ini, biasanya lebih baik menggunakan kode tanpa server, terutama jika data diperoleh melalui panggilan web. Wio Terminal dapat memanggil fungsi tanpa server dan mengirimkan teks yang akan diubah. Fungsi tanpa server tersebut dapat memanggil layanan ucapan untuk mengubah teks menjadi ucapan sekaligus menyampel ulang audio ke laju sampel yang diperlukan. Fungsi itu kemudian dapat mengembalikan audio dalam bentuk yang diperlukan Wio Terminal agar dapat disimpan di kartu SD dan diputar melalui ReSpeaker.
 
-### Tugas - Membuat Fungsi Serverless untuk Mengonversi Teks ke Ucapan
+### Tugas - membuat fungsi tanpa server untuk mengubah teks menjadi ucapan
 
-1. Buka proyek `smart-timer-trigger` Anda di VS Code, dan buka terminal memastikan lingkungan virtual diaktifkan. Jika tidak, matikan dan buat ulang terminal.
+1. Buka proyek `smart-timer-trigger` Anda di VS Code, lalu buka terminal dan pastikan lingkungan virtual sudah diaktifkan. Jika belum, tutup dan buat ulang terminal.
 
-1. Tambahkan pemicu HTTP baru ke aplikasi ini bernama `text-to-speech` menggunakan perintah berikut dari dalam terminal VS Code di folder root proyek aplikasi fungsi:
+1. Tambahkan pemicu HTTP baru ke aplikasi ini dengan nama `text-to-speech` menggunakan perintah berikut dari terminal VS Code di folder akar proyek aplikasi fungsi:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Ini akan membuat pemicu HTTP bernama `text-to-speech`.
+    Perintah ini akan membuat pemicu HTTP bernama `text-to-speech`.
 
-1. Paket Pip [librosa](https://librosa.org) memiliki fungsi untuk mengubah ulang audio, jadi tambahkan ini ke file `requirements.txt`:
+1. Paket Pip [librosa](https://librosa.org) memiliki fungsi untuk menyampel ulang audio, jadi tambahkan paket ini ke file `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Setelah ini ditambahkan, instal paket Pip menggunakan perintah berikut dari terminal VS Code:
+    Setelah menambahkannya, instal paket Pip menggunakan perintah berikut dari terminal VS Code:
 
     ```sh
     pip install -r requirements.txt
@@ -289,7 +289,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Untuk mengonversi teks menjadi ucapan, Anda tidak dapat menggunakan kunci API ucapan secara langsung, melainkan Anda perlu meminta token akses, menggunakan kunci API untuk mengautentikasi permintaan token akses. Buka file `__init__.py` dari folder `text-to-speech` dan ganti semua kode di dalamnya dengan yang berikut:
+1. Untuk mengubah teks menjadi ucapan, Anda tidak dapat menggunakan kunci API ucapan secara langsung. Sebagai gantinya, Anda perlu meminta token akses dan menggunakan kunci API untuk mengautentikasi permintaan token akses tersebut. Buka file `__init__.py` dari folder `text-to-speech` dan ganti semua kode di dalamnya dengan yang berikut:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
         return str(response.text)
     ```
 
-    Ini mendefinisikan konstanta untuk lokasi dan kunci ucapan yang akan dibaca dari pengaturan. Kemudian mendefinisikan fungsi `get_access_token` yang akan mengambil token akses untuk layanan ucapan.
+    Kode ini mendefinisikan konstanta untuk lokasi dan kunci ucapan yang akan dibaca dari pengaturan. Kode ini kemudian mendefinisikan fungsi `get_access_token` yang akan mengambil token akses untuk layanan ucapan.
 
 1. Di bawah kode ini, tambahkan yang berikut:
 
@@ -352,11 +352,11 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Ini mendefinisikan pemicu HTTP yang mengonversi teks menjadi ucapan. Ini mengekstrak teks untuk dikonversi, bahasa, dan suara dari badan JSON yang dikirim ke permintaan, membangun beberapa SSML untuk meminta ucapan, lalu memanggil REST API yang relevan dengan mengautentikasi menggunakan token akses. Panggilan REST API ini mengembalikan audio yang dikodekan sebagai file WAV mono 16-bit, 48KHz, yang didefinisikan oleh nilai `playback_format`, yang dikirim ke panggilan REST API.
+    Kode ini mendefinisikan pemicu HTTP yang mengubah teks menjadi ucapan. Kode ini mengambil teks yang akan diubah, bahasa, dan suara dari isi JSON yang ditetapkan pada permintaan, menyusun SSML untuk meminta ucapan, lalu memanggil REST API terkait dengan autentikasi menggunakan token akses. Panggilan REST API ini mengembalikan audio yang dikodekan sebagai file WAV mono 16-bit 48 KHz, yang ditentukan oleh nilai `playback_format`, yang dikirim ke panggilan REST API.
 
-    Ini kemudian diubah ulang oleh `librosa` dari laju sampel 48KHz ke laju sampel 44.1KHz, lalu audio ini disimpan ke buffer biner yang kemudian dikembalikan.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Jalankan aplikasi fungsi Anda secara lokal, atau deploy ke cloud. Anda kemudian dapat memanggil ini menggunakan alat seperti curl dengan cara yang sama seperti Anda menguji pemicu HTTP `text-to-timer` Anda. Pastikan untuk meneruskan bahasa, suara, dan teks sebagai badan JSON:
+1. Jalankan aplikasi fungsi Anda secara lokal atau terapkan ke cloud. Anda kemudian dapat memanggilnya menggunakan alat seperti curl, dengan cara yang sama seperti saat menguji pemicu HTTP `text-to-timer` Anda. Pastikan untuk mengirim bahasa, suara, dan teks sebagai isi JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     }
     ```
 
-    Ganti `<language>` dengan bahasa Anda, seperti `en-GB`, atau `zh-CN`. Ganti `<voice>` dengan suara yang ingin Anda gunakan. Ganti `<text>` dengan teks yang ingin Anda konversi menjadi ucapan. Anda dapat menyimpan output ke file dan memutarnya dengan pemutar audio apa pun yang dapat memutar file WAV.
+    Ganti `<language>` dengan bahasa Anda, seperti `en-GB`, atau `zh-CN`. Ganti `<voice>` dengan suara yang ingin Anda gunakan. Ganti `<text>` dengan teks yang ingin Anda ubah menjadi ucapan. Anda dapat menyimpan keluarannya ke file dan memutarnya dengan pemutar audio apa pun yang dapat memutar file WAV.
 
-    Misalnya, untuk mengonversi "Hello" menjadi ucapan menggunakan bahasa Inggris AS dengan suara Jenny Neural, dengan aplikasi fungsi berjalan secara lokal, Anda dapat menggunakan perintah curl berikut:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
          }'
     ```
 
-    Ini akan menyimpan audio ke `hello.wav` di direktori saat ini.
+    Perintah ini akan menyimpan audio ke `hello.wav` di direktori saat ini.
 
-> 💁 Anda dapat menemukan kode ini di folder [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Anda dapat menemukan kode ini di folder [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tugas - Mengambil Ucapan dari Wio Terminal Anda
+### Tugas - mengambil ucapan dari Wio Terminal
 
 1. Buka proyek `smart-timer` di VS Code jika belum terbuka.
 
-1. Buka file header `config.h` dan tambahkan URL untuk aplikasi fungsi Anda:
+1. Buka file `config.h` header dan tambahkan URL untuk aplikasi fungsi Anda:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Ganti `<URL>` dengan URL untuk pemicu HTTP `text-to-speech` pada aplikasi fungsi Anda. Ini akan sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, kecuali dengan nama fungsi `text-to-speech` alih-alih `text-to-timer`.
+    Ganti `<URL>` dengan URL untuk pemicu HTTP `text-to-speech` di aplikasi fungsi Anda. Nilainya sama dengan nilai untuk `TEXT_TO_TIMER_FUNCTION_URL`, tetapi nama fungsinya adalah `text-to-speech` alih-alih `text-to-timer`.
 
-1. Buka file header `text_to_speech.h`, dan tambahkan metode berikut ke bagian `public` dari kelas `TextToSpeech`:
+1. Buka file `text_to_speech.h` header, lalu tambahkan metode berikut ke bagian `public` dari kelas `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     }
     ```
 
-1. Ke metode `convertTextToSpeech`, tambahkan kode berikut untuk membuat JSON yang akan dikirim ke aplikasi fungsi:
+1. Pada metode `convertTextToSpeech` , tambahkan kode berikut untuk membuat JSON yang akan dikirim ke aplikasi fungsi:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,7 +417,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     serializeJson(doc, body);
     ```
 
-    Ini menulis bahasa, suara, dan teks ke dokumen JSON, lalu menyerialkannya ke string.
+    Kode ini menulis bahasa, suara, dan teks ke dokumen JSON, lalu menserialisasikannya menjadi string.
 
 1. Di bawah ini, tambahkan kode berikut untuk memanggil aplikasi fungsi:
 
@@ -428,7 +428,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ini membuat `HTTPClient`, lalu membuat permintaan POST menggunakan dokumen JSON ke pemicu HTTP teks ke ucapan.
+    Kode ini membuat HTTPClient, lalu mengirim permintaan POST menggunakan dokumen JSON ke pemicu HTTP teks ke ucapan.
 
 1. Jika panggilan berhasil, data biner mentah yang dikembalikan dari panggilan aplikasi fungsi dapat dialirkan ke file di kartu SD. Tambahkan kode berikut untuk melakukannya:
 
@@ -446,7 +446,7 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     }
     ```
 
-    Kode ini memeriksa respons, dan jika itu 200 (sukses), data biner dialirkan ke file di root kartu SD bernama `SPEECH.WAV`.
+    Kode ini memeriksa respons, dan jika nilainya 200 (berhasil), data biner dialirkan ke file di direktori akar kartu SD yang bernama `SPEECH.WAV`.
 
 1. Di akhir metode ini, tutup koneksi HTTP:
 
@@ -454,20 +454,25 @@ Ketika perlu memanipulasi data seperti ini, seringkali lebih baik menggunakan ko
     httpClient.end();
     ```
 
-1. Teks yang akan diucapkan sekarang dapat dikonversi menjadi audio. Di file `main.cpp`, tambahkan baris berikut ke akhir fungsi `say` untuk mengonversi teks yang akan diucapkan menjadi audio:
-### Tugas - Memutar audio dari Wio Terminal
+1. Teks yang akan diucapkan kini dapat dikonversi menjadi audio. Di dalam `main.cpp` file, tambahkan baris berikut di akhir `say` fungsi untuk mengonversi teks yang akan diucapkan menjadi audio:
+
+    ```cpp
+    textToSpeech.convertTextToSpeech(text);
+    ```
+
+### Tugas - memutar audio dari Wio Terminal
 
 **Segera hadir**
 
-## Mendeploy aplikasi fungsi Anda ke cloud
+## Menerapkan aplikasi fungsi Anda ke cloud
 
-Alasan menjalankan aplikasi fungsi secara lokal adalah karena paket Pip `librosa` di Linux memiliki dependensi pada sebuah pustaka yang tidak diinstal secara default, dan perlu diinstal sebelum aplikasi fungsi dapat berjalan. Aplikasi fungsi bersifat serverless - tidak ada server yang dapat Anda kelola sendiri, sehingga tidak ada cara untuk menginstal pustaka ini sebelumnya.
+Alasan menjalankan aplikasi fungsi secara lokal adalah karena `librosa` paket Pip di Linux bergantung pada pustaka yang tidak terpasang secara default, dan perlu dipasang sebelum aplikasi fungsi dapat berjalan. Aplikasi fungsi bersifat tanpa server—tidak ada server yang dapat Anda kelola sendiri, sehingga tidak ada cara untuk memasang pustaka ini sebelumnya.
 
-Cara untuk mengatasi ini adalah dengan mendeploy aplikasi fungsi Anda menggunakan kontainer Docker. Kontainer ini akan dideploy oleh cloud setiap kali perlu memulai instance baru dari aplikasi fungsi Anda (misalnya ketika permintaan melebihi sumber daya yang tersedia, atau jika aplikasi fungsi tidak digunakan untuk beberapa waktu dan ditutup).
+Cara melakukannya adalah dengan menerapkan aplikasi fungsi menggunakan kontainer Docker. Kontainer ini diterapkan oleh cloud kapan pun perlu menjalankan instans baru aplikasi fungsi Anda (misalnya ketika permintaan melebihi sumber daya yang tersedia, atau jika aplikasi fungsi tidak digunakan selama beberapa waktu dan dihentikan).
 
-Anda dapat menemukan instruksi untuk membuat aplikasi fungsi dan mendeploy melalui Docker di [dokumentasi membuat fungsi di Linux menggunakan kontainer kustom di Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Petunjuk untuk menyiapkan aplikasi fungsi dan menerapkannya melalui Docker dapat ditemukan di [dokumentasi membuat fungsi di Linux menggunakan kontainer kustom di Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Setelah aplikasi ini dideploy, Anda dapat memporting kode Wio Terminal Anda untuk mengakses fungsi ini:
+Setelah ini diterapkan, Anda dapat menyesuaikan kode Wio Terminal agar dapat mengakses fungsi ini:
 
 1. Tambahkan sertifikat Azure Functions ke `config.h`:
 
@@ -508,9 +513,9 @@ Setelah aplikasi ini dideploy, Anda dapat memporting kode Wio Terminal Anda untu
 
 1. Ubah semua penyertaan `<WiFiClient.h>` menjadi `<WiFiClientSecure.h>`.
 
-1. Ubah semua field `WiFiClient` menjadi `WiFiClientSecure`.
+1. Ubah semua `WiFiClient` kolom menjadi `WiFiClientSecure`.
 
-1. Dalam setiap kelas yang memiliki field `WiFiClientSecure`, tambahkan konstruktor dan atur sertifikat di konstruktor tersebut:
+1. Di setiap kelas yang memiliki `WiFiClientSecure` kolom, tambahkan konstruktor dan tetapkan sertifikat di dalam konstruktor tersebut:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -518,5 +523,7 @@ Setelah aplikasi ini dideploy, Anda dapat memporting kode Wio Terminal Anda untu
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

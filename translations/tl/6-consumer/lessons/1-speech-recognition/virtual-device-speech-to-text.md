@@ -1,35 +1,35 @@
-# Speech to text - Virtual IoT device
+# Pagsasalita tungo sa teksto - Virtual IoT device
 
-Sa bahaging ito ng aralin, magsusulat ka ng code upang i-convert ang boses na nakuha mula sa iyong mikropono patungo sa text gamit ang speech service.
+Sa bahaging ito ng aralin, magsusulat ka ng code para i-convert sa teksto ang pagsasalitang nakukuha ng mikropono mo gamit ang speech service.
 
-## I-convert ang boses sa text
+## I-convert ang pagsasalita sa teksto
 
-Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services upang makinig sa iyong mikropono at i-convert ang anumang boses na madedetect sa text. Patuloy itong makikinig, idedetect ang mga antas ng audio, at ipapadala ang boses para sa conversion sa text kapag bumaba ang antas ng audio, tulad ng sa pagtatapos ng isang bloke ng pagsasalita.
+Sa Windows, Linux, at macOS, maaaring gamitin ang Speech Services Python SDK para makinig sa mikropono mo at i-convert sa teksto ang anumang pagsasalitang matukoy nito. Patuloy itong makikinig, tutukuyin ang mga antas ng audio at ipapadala ang pagsasalita para i-convert sa teksto kapag bumaba ang antas ng audio, gaya ng sa dulo ng isang bahagi ng pagsasalita.
 
-### Gawain - i-convert ang boses sa text
+### Gawain - i-convert ang pagsasalita sa teksto
 
-1. Gumawa ng bagong Python app sa iyong computer sa isang folder na tinatawag na `smart-timer` na may isang file na tinatawag na `app.py` at isang Python virtual environment.
+1. Gumawa ng bagong Python app sa computer mo sa isang folder na tinatawag na `smart-timer` na may iisang file na tinatawag na `app.py` at isang Python virtual environment.
 
-1. I-install ang Pip package para sa speech services. Siguraduhing ini-install mo ito mula sa terminal na may naka-activate na virtual environment.
+1. I-install ang Pip package para sa Speech Services. Tiyaking ini-install mo ito mula sa terminal na aktibo ang virtual environment.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Kung makakakuha ka ng sumusunod na error:
+    > ⚠️ Kung makuha mo ang sumusunod na error:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Kailangan mong i-update ang Pip. Gawin ito gamit ang sumusunod na command, pagkatapos ay subukang i-install muli ang package:
+    > Kakailanganin mong i-update ang Pip. Gawin ito gamit ang sumusunod na command, saka subukang i-install muli ang package
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Idagdag ang sumusunod na imports sa file na `app.py`:
+1. Idagdag ang mga sumusunod na import sa `app.py` file:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services 
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Ini-import nito ang ilang klase na ginagamit upang makilala ang boses.
+    Nag-i-import ito ng ilang class na ginagamit para makilala ang pagsasalita.
 
-1. Idagdag ang sumusunod na code upang magdeklara ng ilang configuration:
+1. Idagdag ang sumusunod na code para magdeklara ng ilang configuration:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services 
                                      speech_recognition_language=language)
     ```
 
-    Palitan ang `<key>` ng API key para sa iyong speech service. Palitan ang `<location>` ng lokasyon na ginamit mo nang likhain mo ang speech service resource.
+    Palitan ang `<key>` ng API key para sa speech service mo. Palitan ang `<location>` ng lokasyong ginamit mo noong ginawa mo ang resource ng speech service.
 
-    Palitan ang `<language>` ng pangalan ng locale para sa wika na iyong gagamitin, halimbawa `en-GB` para sa Ingles, o `zn-HK` para sa Cantonese. Maaari mong makita ang listahan ng mga suportadong wika at kanilang mga pangalan ng locale sa [Language and voice support documentation sa Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Ang configuration na ito ay gagamitin upang lumikha ng isang `SpeechConfig` object na gagamitin upang i-configure ang speech services.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Idagdag ang sumusunod na code upang lumikha ng isang speech recognizer:
+1. Idagdag ang sumusunod na code para gumawa ng speech recognizer:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Ang speech recognizer ay tumatakbo sa isang background thread, nakikinig para sa audio at kino-convert ang anumang boses dito sa text. Maaari mong makuha ang text gamit ang isang callback function - isang function na ide-define mo at ipapasa sa recognizer. Tuwing may madedetect na boses, tatawagin ang callback. Idagdag ang sumusunod na code upang magdeklara ng callback, at ipasa ang callback na ito sa recognizer, pati na rin ang pagde-define ng isang function upang iproseso ang text, isinusulat ito sa console:
+1. Tumatakbo sa background thread ang speech recognizer, nakikinig sa audio at kino-convert sa teksto ang anumang pagsasalitang naroon. Makukuha mo ang teksto gamit ang callback function—isang function na ikaw ang magde-define at ipapasa sa recognizer. Sa tuwing may matutukoy na pagsasalita, tatawagin ang callback. Idagdag ang sumusunod na code para magdeklara ng callback at ipasa ito sa recognizer, pati na rin magdeklara ng function para iproseso ang teksto at isulat ito sa console:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services 
     recognizer.recognized.connect(recognized)
     ```
 
-1. Ang recognizer ay magsisimulang makinig lamang kapag sinimulan mo ito nang tahasan. Idagdag ang sumusunod na code upang simulan ang recognition. Ito ay tumatakbo sa background, kaya ang iyong application ay kakailanganin din ng isang infinite loop na natutulog upang panatilihing tumatakbo ang application.
+1. Magsisimula lang makinig ang recognizer kapag tahasan mo itong sinimulan. Idagdag ang sumusunod na code para simulan ang pagkilala. Tumatakbo ito sa background, kaya kakailanganin din ng application mo ng walang-hanggang loop na natutulog para patuloy na tumakbo ang application.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services 
         time.sleep(1)
     ```
 
-1. Patakbuhin ang app na ito. Magsalita sa iyong mikropono at ang audio na na-convert sa text ay ipapakita sa console.
+1. Patakbuhin ang app na ito. Magsalita sa mikropono mo at ilalabas sa console ang audio na na-convert sa teksto.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Sa Windows, Linux, at macOS, maaaring gamitin ang Python SDK ng speech services 
     Welcome to IoT for beginners.
     ```
 
-    Subukan ang iba't ibang uri ng mga pangungusap, kasama ang mga pangungusap kung saan ang mga salita ay magkatunog ngunit may iba't ibang kahulugan. Halimbawa, kung nagsasalita ka sa Ingles, sabihin ang 'I want to buy two bananas and an apple too', at mapapansin kung paano nito gagamitin ang tamang to, two, at too batay sa konteksto ng salita, hindi lamang sa tunog nito.
+    Subukan ang iba't ibang uri ng pangungusap, pati na ang mga pangungusap na may mga salitang magkapareho ang tunog pero magkaiba ang kahulugan. Halimbawa, kung nagsasalita ka sa Ingles, sabihin ang 'I want to buy two bananas and an apple too', at pansinin kung paano nito pinipili ang wastong to, two at too batay sa konteksto ng salita, hindi lang sa tunog nito.
 
-> 💁 Maaari mong makita ang code na ito sa [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) na folder.
+> 💁 Makikita mo ang code na ito sa [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) na folder.
 
-😀 Tagumpay ang iyong speech to text program!
+😀 Matagumpay ang programa mo para sa speech to text!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

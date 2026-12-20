@@ -1,24 +1,24 @@
-# Prevod reči na text - Raspberry Pi
+# Prevod reči na text – Raspberry Pi
 
-V tejto časti lekcie napíšete kód na prevod reči zo zaznamenaného zvuku na text pomocou služby na rozpoznávanie reči.
+V tejto časti lekcie napíšete kód, ktorý pomocou služby rozpoznávania reči prevedie reč v zachytenom zvuku na text.
 
-## Odoslanie zvuku do služby na rozpoznávanie reči
+## Odoslanie zvuku do služby rozpoznávania reči
 
-Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na použitie tejto služby je najprv potrebné požiadať o prístupový token, ktorý následne použijete na prístup k REST API. Tieto prístupové tokeny vypršia po 10 minútach, takže váš kód by ich mal pravidelne obnovovať, aby boli vždy aktuálne.
+Zvuk možno odoslať do služby rozpoznávania reči pomocou rozhrania REST API. Ak chcete službu používať, najskôr si musíte vyžiadať prístupový token a potom ho použiť na prístup k rozhraniu REST API. Platnosť týchto prístupových tokenov vyprší po 10 minútach, preto by mal váš kód pravidelne žiadať o nové, aby boli vždy aktuálne.
 
-### Úloha - získanie prístupového tokenu
+### Úloha – získanie prístupového tokenu
 
-1. Otvorte projekt `smart-timer` na vašom Raspberry Pi.
+1. Otvorte `smart-timer` projekt vo svojom Pi.
 
-1. Odstráňte funkciu `play_audio`. Tá už nie je potrebná, pretože nechcete, aby inteligentný časovač opakoval to, čo ste povedali.
+1. Odstráňte `play_audio` funkciu. Už ju nepotrebujete, pretože nechcete, aby vám inteligentný časovač opakoval to, čo ste povedali.
 
-1. Pridajte nasledujúci import na začiatok súboru `app.py`:
+1. Na začiatok súboru pridajte nasledujúci import `app.py` :
 
     ```python
     import requests
     ```
 
-1. Pridajte nasledujúci kód nad cyklus `while True`, aby ste deklarovali niektoré nastavenia pre službu na rozpoznávanie reči:
+1. Nad cyklus pridajte nasledujúci kód `while True` na deklarovanie niektorých nastavení služby rozpoznávania reči:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     language = '<language>'
     ```
 
-    Nahraďte `<key>` API kľúčom pre váš zdroj služby na rozpoznávanie reči. Nahraďte `<location>` lokalitou, ktorú ste použili pri vytváraní zdroja služby na rozpoznávanie reči.
+    Nahraďte `<key>` kľúčom API pre svoj prostriedok služby rozpoznávania reči. Nahraďte `<location>` umiestnením, ktoré ste použili pri vytváraní prostriedku služby rozpoznávania reči.
 
-    Nahraďte `<language>` názvom lokality pre jazyk, ktorým budete hovoriť, napríklad `en-GB` pre angličtinu alebo `zn-HK` pre kantončinu. Zoznam podporovaných jazykov a ich názvov lokalít nájdete v [dokumentácii o podpore jazykov a hlasov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Pod týmto kódom pridajte nasledujúcu funkciu na získanie prístupového tokenu:
+1. Pod tento kód pridajte nasledujúcu funkciu na získanie prístupového tokenu:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
         return str(response.text)
     ```
 
-    Táto funkcia volá koncový bod na vydávanie tokenov, pričom API kľúč odosiela ako hlavičku. Táto výzva vráti prístupový token, ktorý je možné použiť na volanie služieb na rozpoznávanie reči.
+    Táto funkcia zavolá koncový bod na vydávanie tokenov a odovzdá mu kľúč API v hlavičke. Volanie vráti prístupový token, ktorý možno použiť na volanie služieb rozpoznávania reči.
 
-1. Pod týmto kódom deklarujte funkciu na prevod reči zo zaznamenaného zvuku na text pomocou REST API:
+1. Pod tento kód deklarujte funkciu, ktorá pomocou rozhrania REST API prevedie reč v zachytenom zvuku na text:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Vo vnútri tejto funkcie nastavte URL REST API a hlavičky:
+1. V tejto funkcii nastavte adresu URL a hlavičky rozhrania REST API:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     }
     ```
 
-    Tento kód vytvára URL pomocou lokality zdroja služby na rozpoznávanie reči. Následne naplní hlavičky prístupovým tokenom z funkcie `get_access_token`, ako aj vzorkovacou frekvenciou použitou na zaznamenanie zvuku. Nakoniec definuje niektoré parametre, ktoré sa odovzdajú spolu s URL a obsahujú jazyk v zvuku.
+    Vytvorí sa adresa URL pomocou umiestnenia prostriedku služby rozpoznávania reči. Potom sa naplnia hlavičky prístupovým tokenom z `get_access_token` funkcie, ako aj vzorkovacou frekvenciou použitou na zachytenie zvuku. Nakoniec sa definujú parametre, ktoré sa odovzdajú spolu s adresou URL a obsahujú jazyk použitý v zvukovej nahrávke.
 
-1. Pod týmto kódom pridajte nasledujúci kód na volanie REST API a získanie textu:
+1. Pod tento kód pridajte nasledujúci kód, ktorý zavolá rozhranie REST API a získa text:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
         return ''
     ```
 
-    Tento kód volá URL a dekóduje hodnotu JSON, ktorá prichádza v odpovedi. Hodnota `RecognitionStatus` v odpovedi indikuje, či sa podarilo úspešne previesť reč na text. Ak je táto hodnota `Success`, text sa vráti z funkcie, inak sa vráti prázdny reťazec.
+    Tento kód zavolá adresu URL a dekóduje hodnotu JSON, ktorá príde v odpovedi. Hodnota `RecognitionStatus` v odpovedi označuje, či sa pri volaní podarilo úspešne previesť reč na text, a ak je táto hodnota `Success` text sa vráti z funkcie, inak sa vráti prázdny reťazec.
 
-1. Nad cyklus `while True:` definujte funkciu na spracovanie textu vráteného zo služby na prevod reči na text. Táto funkcia zatiaľ iba vypíše text do konzoly.
+1. Nad cyklom `while True:` definujte funkciu na spracovanie textu vráteného službou prevodu reči na text. Táto funkcia zatiaľ iba vypíše text do konzoly.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Nakoniec nahraďte volanie `play_audio` v cykle `while True` volaním funkcie `convert_speech_to_text`, pričom text odovzdajte funkcii `process_text`:
+1. Nakoniec nahraďte volanie funkcie `play_audio` v cykle `while True` volaním funkcie `convert_speech_to_text` a odovzdajte text funkcii `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Spustite kód. Stlačte tlačidlo a hovorte do mikrofónu. Uvoľnite tlačidlo, keď skončíte, a zvuk sa prevedie na text a vypíše do konzoly.
+1. Spustite kód. Stlačte tlačidlo a hovorte do mikrofónu. Po skončení tlačidlo uvoľnite. Zvuk sa prevedie na text a vypíše do konzoly.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Zvuk je možné odoslať do služby na rozpoznávanie reči pomocou REST API. Na
     Welcome to IoT for beginners.
     ```
 
-    Vyskúšajte rôzne typy viet, ako aj vety, kde slová znejú rovnako, ale majú rôzne významy. Napríklad, ak hovoríte po anglicky, povedzte „I want to buy two bananas and an apple too“ a všimnite si, ako správne použije „to“, „two“ a „too“ na základe kontextu slova, nielen jeho zvuku.
+    Vyskúšajte rôzne typy viet vrátane viet so slovami, ktoré znejú rovnako, ale majú odlišný význam. Ak napríklad hovoríte po anglicky, povedzte „I want to buy two bananas and an apple too“ a všimnite si, ako systém podľa kontextu, nie iba podľa zvuku, správne rozlíši slová „to“, „two“ a „too“.
 
-> 💁 Tento kód nájdete v priečinku [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> Tento kód nájdete v priečinku [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Váš program na prevod reči na text bol úspešný!
+😀 Váš program na prevod reči na text funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie odporúčame profesionálny preklad vykonaný človekom. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

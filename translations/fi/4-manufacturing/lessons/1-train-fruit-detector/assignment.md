@@ -1,21 +1,23 @@
-# Kouluta luokitin useille hedelmille ja vihanneksille
+# Kouluta luokittimesi tunnistamaan useita hedelmiä ja vihanneksia
 
 ## Ohjeet
 
-Tässä oppitunnissa koulutit kuvantunnistusluokittimen erottamaan kypsät ja kypsymättömät hedelmät, mutta käytit vain yhtä hedelmälajia. Luokitin voidaan kouluttaa tunnistamaan useita hedelmiä, mutta onnistumisaste vaihtelee hedelmätyypin ja kypsän ja kypsymättömän eron mukaan.
+Tässä oppitunnissa koulutit kuvien luokittimen erottamaan kypsät hedelmät raaoista, mutta käytit vain yhtä hedelmälajia. Luokittimen voi kouluttaa tunnistamaan useita hedelmiä, mutta onnistuminen vaihtelee hedelmälajin ja kypsien ja raakojen hedelmien välisten erojen mukaan.
 
-Esimerkiksi hedelmillä, jotka muuttavat väriä kypsyessään, kuvantunnistusluokittimet voivat olla vähemmän tehokkaita kuin värianturit, koska ne toimivat yleensä harmaasävykuvilla eivätkä täysvärikuvilla.
+Esimerkiksi hedelmissä, joiden väri muuttuu kypsyessään, kuvien luokittimet saattavat toimia värisensoria huonommin, sillä ne käsittelevät yleensä harmaasävykuvia täysvärikuvien sijaan.
 
-Kouluta luokitin muilla hedelmillä nähdäksesi, kuinka hyvin se toimii, erityisesti silloin, kun hedelmät näyttävät samankaltaisilta. Esimerkiksi omenat ja tomaatit.
+Kouluta luokittimesi tunnistamaan myös muita hedelmiä ja selvitä, miten hyvin se toimii, etenkin jos hedelmät näyttävät samankaltaisilta. Esimerkiksi omenat ja tomaatit.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannettavaa |
-| -------- | ----------- | -------- | ------------- |
-| Kouluta luokitin useille hedelmille | Onnistui kouluttamaan luokittimen useille hedelmille | Onnistui kouluttamaan luokittimen yhdelle lisähedelmälle | Ei onnistunut kouluttamaan luokitinta useammille hedelmille |
-| Arvioi, kuinka hyvin luokitin toimii | Onnistui kommentoimaan oikein, kuinka hyvin luokitin toimi eri hedelmien kanssa | Onnistui havainnoimaan ja tarjoamaan ehdotuksia luokittimen toimivuudesta | Ei onnistunut kommentoimaan, kuinka hyvin luokitin toimi |
+| Kriteerit | Erinomainen | Tyydyttävä | Kaipaa parannusta |
+| -------- | --------- | -------- | ----------------- |
+| Luokittimen kouluttaminen useille hedelmille | Pystyi kouluttamaan luokittimen useille hedelmille | Pystyi kouluttamaan luokittimen yhdelle lisähedelmälle | Ei pystynyt kouluttamaan luokitinta useammille hedelmille |
+| Luokittimen toiminnan arvioiminen | Pystyi arvioimaan oikein, miten hyvin luokitin toimi eri hedelmillä | Pystyi havainnoimaan luokittimen toimintaa ja ehdottamaan, miten hyvin se toimi | Ei pystynyt arvioimaan, miten hyvin luokitin toimi |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -33,13 +33,8 @@
 * Satellite by Noura Mbarki from the [Noun Project](https://thenounproject.com)
 * smart sensor by Andrei Yushchenko from the [Noun Project](https://thenounproject.com)
 * Speaker by Gregor Cresnar from the [Noun Project](https://thenounproject.com)
-* switch by Chattapat from the [Noun Project](https://thenounproject.com)
+* switch by Chattapat from the [Noun Project](https://thenounproject.com)*
 * Temperature by Vectors Market from the [Noun Project](https://thenounproject.com)
 * tomato by parkjisun from the Noun Project from the [Noun Project](https://thenounproject.com)
 * Watering Can by Daria Moskvina from the [Noun Project](https://thenounproject.com)
 * weather by Adrien Coquet from the [Noun Project](https://thenounproject.com)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

@@ -1,56 +1,58 @@
-# [Tema Lekcije]
+# [Lesson Topic]
 
-![Umetni video ovdje](../../../lesson-template/video-url)
+![Umetnite video ovdje](../../../lesson-template/video-url)
 
 ## [Kviz prije predavanja](../../../lesson-template/quiz-url)
 
-[Opis onoga što ćemo naučiti]
+[Describe what we will learn]
 
 ### Uvod
 
-Opis onoga što će biti obuhvaćeno
+Opišite što će biti obrađeno
 
-> Bilješke
+> Napomene
 
 ### Preduvjeti
 
-Koji koraci su trebali biti obuhvaćeni prije ove lekcije?
+Koje je korake trebalo obraditi prije ove lekcije?
 
 ### Priprema
 
-Pripremni koraci za početak ove lekcije
+Koraci pripreme za početak ove lekcije
 
 ---
 
-[Prođite kroz sadržaj u blokovima]
+[Step through content in blocks]
 
-## [Tema 1]
+## [Topic 1]
 
 ### Zadatak:
 
-Radite zajedno na postupnom poboljšavanju vaše baze koda kako biste izgradili projekt s dijeljenim kodom:
+Surađujte kako biste postupno unaprijedili bazu koda i izradili projekt pomoću zajedničkog koda:
 
 ```html
 code blocks
 ```
 
-✅ Provjera znanja - iskoristite ovaj trenutak za proširenje znanja učenika otvorenim pitanjima
+✅ Provjera znanja – iskoristite ovaj trenutak da proširite znanje učenika otvorenim pitanjima
 
-## [Tema 2]
+## [Topic 2]
 
-## [Tema 3]
+## [Topic 3]
 
-🚀 Izazov: Dodajte izazov za učenike da surađuju u razredu na poboljšanju projekta
+🚀 Izazov: Osmislite izazov na kojem će učenici zajednički raditi na satu kako bi unaprijedili projekt
 
-Opcionalno: dodajte snimku zaslona korisničkog sučelja završene lekcije ako je prikladno
+Neobavezno: dodajte snimku zaslona korisničkog sučelja dovršene lekcije, ako je prikladno
 
 ## [Kviz nakon predavanja](../../../lesson-template/quiz-url)
 
-## Pregled i Samostalno Učenje
+## Ponavljanje i samostalno učenje
 
-**Rok za zadatak [MM/YY]**: [Naziv zadatka](assignment.md)
+**Rok za predaju zadatka [MM/YY]**: [Naziv zadatka](assignment.md)
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati mjerodavnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

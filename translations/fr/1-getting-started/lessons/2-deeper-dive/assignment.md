@@ -1,15 +1,19 @@
-# Comparer et contraster les microcontrôleurs et les ordinateurs monocartes
+# Comparer et opposer les microcontrôleurs et les ordinateurs monocartes
 
 ## Instructions
 
-Cette leçon a couvert les microcontrôleurs et les ordinateurs monocartes. Créez un tableau comparant et contrastant ces deux technologies, et notez au moins 2 raisons pour lesquelles vous utiliseriez un microcontrôleur plutôt qu'un ordinateur monocarte, et au moins 2 raisons pour lesquelles vous utiliseriez un ordinateur monocarte plutôt qu'un microcontrôleur.
+Cette leçon portait sur les microcontrôleurs et les ordinateurs monocartes. Créez un tableau qui les compare et les oppose, et indiquez au moins 2 raisons d’utiliser un microcontrôleur plutôt qu’un ordinateur monocarte, ainsi qu’au moins 2 raisons d’utiliser un ordinateur monocarte plutôt qu’un microcontrôleur.
 
-## Grille d'évaluation
+## Barème
 
-| Critères | Exemplaire | Adéquat | À améliorer |
-| -------- | ---------- | ------- | ----------- |
-| Créer un tableau comparant les microcontrôleurs aux ordinateurs monocartes | A créé une liste avec plusieurs éléments comparant et contrastant correctement | A créé une liste avec seulement quelques éléments | N'a pu proposer qu'un seul élément, ou aucun élément pour comparer et contraster |
-| Raisons d'utiliser l'un plutôt que l'autre | A pu fournir 2 raisons ou plus pour les microcontrôleurs, et 2 raisons ou plus pour les ordinateurs monocartes | N'a pu fournir que 1-2 raisons pour un microcontrôleur, et 1-2 raisons pour un ordinateur monocarte | N'a pas pu fournir 1 ou plusieurs raisons pour un microcontrôleur ou pour un ordinateur monocarte |
+| Critères | Excellent | Satisfaisant | À améliorer |
+| -------- | --------- | -------- | ----------------- |
+| Créer un tableau comparant les microcontrôleurs aux ordinateurs monocartes | A créé une liste comportant plusieurs éléments qui les comparent et les opposent correctement | A créé une liste ne comportant que quelques éléments | N’a trouvé qu’un seul élément, voire aucun, à comparer et à opposer |
+| Raisons d’utiliser l’un plutôt que l’autre | A fourni au moins 2 raisons en faveur des microcontrôleurs et au moins 2 en faveur des ordinateurs monocartes | N’a fourni qu’1 ou 2 raisons en faveur d’un microcontrôleur et qu’1 ou 2 en faveur d’un ordinateur monocarte | N’a pas pu fournir au moins une raison en faveur d’un microcontrôleur ou d’un ordinateur monocarte |
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

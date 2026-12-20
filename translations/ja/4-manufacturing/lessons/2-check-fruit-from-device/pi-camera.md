@@ -1,18 +1,18 @@
 # 画像を撮影する - Raspberry Pi
 
-このレッスンでは、Raspberry Piにカメラセンサーを追加し、画像を読み取る方法を学びます。
+このレッスンでは、Raspberry Piにカメラセンサーを追加し、カメラから画像を読み取ります。
 
 ## ハードウェア
 
 Raspberry Piにはカメラが必要です。
 
-使用するカメラは[Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/)です。このカメラはRaspberry Pi専用に設計されており、Piの専用コネクタに接続します。
+使用するカメラは [Raspberry Pi Camera Module](https://www.raspberrypi.org/products/camera-module-v2/)です。このカメラはRaspberry Piで動作するように設計されており、Pi専用のコネクターに接続します。
 
-> 💁 このカメラは[Camera Serial Interface（モバイル業界プロセッサインターフェースアライアンスによるプロトコル）](https://wikipedia.org/wiki/Camera_Serial_Interface)を使用します。これは画像を送信するための専用プロトコルです。
+> 💁 このカメラは、 [Mobile Industry Processor Interface AllianceのプロトコルであるCamera Serial Interface](https://wikipedia.org/wiki/Camera_Serial_Interface)を使用します。これは画像を送信するための専用プロトコルです。
 
 ## カメラを接続する
 
-カメラはリボンケーブルを使ってRaspberry Piに接続できます。
+リボンケーブルを使って、カメラをRaspberry Piに接続できます。
 
 ### タスク - カメラを接続する
 
@@ -20,64 +20,64 @@ Raspberry Piにはカメラが必要です。
 
 1. Piの電源を切ります。
 
-1. カメラに付属しているリボンケーブルをカメラに接続します。これを行うには、ホルダーの黒いプラスチッククリップを少し引っ張って外し、ケーブルをソケットに差し込みます。青い面がレンズから離れる方向、金属ピンのストリップがレンズに向かう方向にしてください。ケーブルが完全に挿入されたら、黒いプラスチッククリップを元の位置に戻します。
+1. カメラに付属のリボンケーブルをカメラに接続します。黒いプラスチック製のクリップをそっと引いて少し引き出し、ケーブルをソケットに差し込みます。このとき、青い面をレンズと反対側に向け、金属のピンが並んだ面をレンズ側に向けます。奥まで差し込んだら、黒いプラスチック製のクリップを元の位置に押し戻します。
 
-    クリップを開けてケーブルを挿入する方法を示すアニメーションは[Raspberry Pi Getting Started with the Camera module documentation](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2)で確認できます。
+    クリップを開いてケーブルを差し込む方法を示すアニメーションは、 [Raspberry Pi Getting Started with the Camera moduleのドキュメント](https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2).
 
-    ![リボンケーブルがカメラモジュールに挿入された状態](../../../../../translated_images/ja/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
+    ![カメラモジュールに差し込まれたリボンケーブル](../../../../../translated_images/ja/pi-camera-ribbon-cable.0bf82acd251611c2.webp)
 
-1. Grove Base HatをPiから取り外します。
+1. PiからGrove Base Hatを取り外します。
 
-1. Grove Base Hatのカメラスロットを通してリボンケーブルを通します。ケーブルの青い面が**A0**、**A1**などとラベル付けされたアナログポートの方向を向くようにしてください。
+1. リボンケーブルをGrove Base Hatのカメラ用スロットに通します。ケーブルの青い面が、次のように表示されたアナログポート側を向いていることを確認してください。 **A0**, **A1** など
 
-    ![Grove Base Hatを通過するリボンケーブル](../../../../../translated_images/ja/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
+    ![Grove Base Hatに通したリボンケーブル](../../../../../translated_images/ja/grove-base-hat-ribbon-cable.501fed202fcf73b1.webp)
 
-1. リボンケーブルをPiのカメラポートに挿入します。再び黒いプラスチッククリップを引き上げ、ケーブルを挿入してクリップを元に戻します。ケーブルの青い面がUSBとイーサネットポートの方向を向くようにしてください。
+1. リボンケーブルをPiのカメラポートに差し込みます。もう一度、黒いプラスチック製のクリップを引き上げてケーブルを差し込み、クリップを押し戻します。ケーブルの青い面はUSBポートとイーサネットポート側を向けます。
 
     ![Piのカメラソケットに接続されたリボンケーブル](../../../../../translated_images/ja/pi-camera-socket-ribbon-cable.a18309920b118009.webp)
 
-1. Grove Base Hatを再装着します。
+1. Grove Base Hatを元に戻します
 
 ## カメラをプログラムする
 
-Raspberry Piは[PiCamera](https://pypi.org/project/picamera/) Pythonライブラリを使用してカメラをプログラムできます。
+これで、Raspberry Piをプログラムしてカメラを使えるようになりました。 [PiCamera](https://pypi.org/project/picamera/) Pythonライブラリを使用します。
 
 ### タスク - レガシーカメラモードを有効にする
 
-残念ながら、Raspberry Pi OS Bullseyeのリリースに伴い、OSに付属していたカメラソフトウェアが変更され、デフォルトではPiCameraが動作しなくなりました。代替としてPiCamera2が開発されていますが、まだ使用可能な状態ではありません。
+残念ながら、Raspberry Pi OS Bullseyeのリリースに伴い、OSに付属するカメラソフトウェアが変更されたため、PiCameraはデフォルトでは動作しなくなりました。PiCamera2という代替ソフトウェアが開発中ですが、まだ使用できる状態ではありません。
 
-現在のところ、Piをレガシーカメラモードに設定することでPiCameraを動作させることができます。カメラソケットはデフォルトで無効になっていますが、レガシーカメラソフトウェアを有効にすると自動的にソケットも有効になります。
+当面は、PiCameraを動作させるためにPiをレガシーカメラモードに設定できます。また、カメラソケットもデフォルトでは無効になっていますが、レガシーカメラソフトウェアを有効にすると自動的に有効になります。
 
-1. Piの電源を入れ、起動を待ちます。
+1. Piの電源を入れ、起動するまで待ちます。
 
-1. VS Codeを起動します。Pi上で直接起動するか、Remote SSH拡張機能を使用して接続します。
+1. Pi上で直接、またはRemote SSH拡張機能を使って接続し、VS Codeを起動します。
 
-1. ターミナルで以下のコマンドを実行します：
+1. ターミナルから次のコマンドを実行します。
 
     ```sh
     sudo raspi-config nonint do_legacy 0
     sudo reboot
     ```
 
-    このコマンドはレガシーカメラソフトウェアを有効にする設定を切り替え、設定を反映させるためにPiを再起動します。
+    この操作でレガシーカメラソフトウェアを有効にする設定を切り替え、その設定を反映させるためにPiを再起動します。
 
-1. Piの再起動を待ち、再度VS Codeを起動します。
+1. Piが再起動するまで待ってから、VS Codeを再起動します。
 
 ### タスク - カメラをプログラムする
 
 デバイスをプログラムします。
 
-1. ターミナルで`pi`ユーザーのホームディレクトリに`fruit-quality-detector`という新しいフォルダを作成します。このフォルダ内に`app.py`というファイルを作成します。
+1. ターミナルから、 `pi` ユーザーのホームディレクトリにある `fruit-quality-detector`。このフォルダー内に、次の名前のファイルを作成します `app.py`.
 
-1. このフォルダをVS Codeで開きます。
+1. このフォルダーをVS Codeで開きます。
 
-1. カメラと対話するためにPiCamera Pythonライブラリを使用します。以下のコマンドでPipパッケージをインストールします：
+1. カメラを操作するには、PiCamera Pythonライブラリを使用できます。次のコマンドで、このライブラリのPipパッケージをインストールします。
 
     ```sh
     pip3 install picamera
     ```
 
-1. `app.py`ファイルに以下のコードを追加します：
+1. 次のコードを `app.py` ファイルに追加します。
 
     ```python
     import io
@@ -85,9 +85,9 @@ Raspberry Piは[PiCamera](https://pypi.org/project/picamera/) Pythonライブラ
     from picamera import PiCamera
     ```
 
-    このコードは必要なライブラリをインポートし、`PiCamera`ライブラリを含みます。
+    このコードでは、必要なライブラリをいくつかインポートします。その中には `PiCamera` ライブラリも含まれます。
 
-1. 次に、カメラを初期化する以下のコードを追加します：
+1. カメラを初期化するために、以下のコードを追加します。
 
     ```python
     camera = PiCamera()
@@ -97,21 +97,21 @@ Raspberry Piは[PiCamera](https://pypi.org/project/picamera/) Pythonライブラ
     time.sleep(2)
     ```
 
-    このコードはPiCameraオブジェクトを作成し、解像度を640x480に設定します。より高い解像度（最大3280x2464）もサポートされていますが、画像分類器はもっと小さい画像（227x227）で動作するため、大きな画像をキャプチャして送信する必要はありません。
+    このコードではPiCameraオブジェクトを作成し、解像度を640x480に設定します。より高い解像度にも対応していますが、 (最大3280x2464まで)、画像分類器が処理する画像ははるかに小さいサイズのため、 (227x227なので) より大きな画像を撮影して送信する必要はありません。
 
-    `camera.rotation = 0`行は画像の回転を設定します。リボンケーブルはカメラの下部に接続されますが、分類したいアイテムに向けやすくするためにカメラを回転させた場合、この行を回転角度に応じて変更できます。
+    The `camera.rotation = 0` line sets the rotation of the image. The ribbon cable comes into the bottom of the camera, but if your camera was rotated to allow it to point easier at the item you want to classify, then you can change this line to the number of degrees of rotation.
 
-    ![飲料缶の上に吊り下げられたカメラ](../../../../../translated_images/ja/pi-camera-upside-down.5376961ba3145988.webp)
+    ![The camera hanging down over a drink can](../../../../../translated_images/ja/pi-camera-upside-down.5376961ba3145988.webp)
 
-    例えば、リボンケーブルをカメラの上部に吊り下げた場合、回転を180に設定します：
+    For example, if you suspend the ribbon cable over something so that it is at the top of the camera, then set the rotation to be 180:
 
     ```python
     camera.rotation = 180
     ```
 
-    カメラは起動に数秒かかるため、`time.sleep(2)`が必要です。
+    カメラの起動には数秒かかるため、 `time.sleep(2)`
 
-1. 次に、画像をバイナリデータとしてキャプチャする以下のコードを追加します：
+1. 画像をバイナリデータとしてキャプチャするために、以下のコードを追加します。
 
     ```python
     image = io.BytesIO()
@@ -119,26 +119,30 @@ Raspberry Piは[PiCamera](https://pypi.org/project/picamera/) Pythonライブラ
     image.seek(0)
     ```
 
-    このコードはバイナリデータを保存するための`BytesIO`オブジェクトを作成します。カメラからJPEGファイルとして画像を読み取り、このオブジェクトに保存します。このオブジェクトにはデータの位置インジケータがあり、必要に応じてデータを末尾に書き込むことができます。そのため、`image.seek(0)`行で位置を先頭に戻し、後で全データを読み取れるようにします。
+    このコードでは、バイナリデータを保存するための `BytesIO` オブジェクトを作成します。画像はカメラからJPEGファイルとして読み込まれ、このオブジェクトに保存されます。このオブジェクトにはデータ内の位置を示す位置インジケーターがあり、必要に応じて末尾にデータを追加できるため、 `image.seek(0)` 行でこの位置を先頭に戻し、後からすべてのデータを読み取れるようにします。
 
-1. 次に、画像をファイルに保存する以下のコードを追加します：
+1. この下に、画像をファイルに保存するためのコードを追加します。
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    このコードは`image.jpg`という名前のファイルを開き、`BytesIO`オブジェクトからすべてのデータを読み取り、そのファイルに書き込みます。
+    このコードでは、書き込み用に `image.jpg` というファイルを開き、次に `BytesIO` オブジェクトからすべてのデータを読み取ってファイルに書き込みます。
 
-    > 💁 画像を直接ファイルにキャプチャすることもできますが、`camera.capture`呼び出しにファイル名を渡す必要があります。このレッスンの後半で画像を画像分類器に送信するために`BytesIO`オブジェクトを使用しています。
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. カメラを何かに向け、このコードを実行します。
+1. カメラを何かに向けて、このコードを実行します。
 
-1. 画像がキャプチャされ、現在のフォルダに`image.jpg`として保存されます。このファイルはVS Codeのエクスプローラーで確認できます。ファイルを選択して画像を表示します。必要に応じて`camera.rotation = 0`行を更新し、再度撮影してください。
+1. 画像が撮影され、現在のフォルダーに `image.jpg` として保存されます。このファイルはVS Codeのエクスプローラーに表示されます。ファイルを選択して画像を表示します。回転が必要な場合は、 `camera.rotation = 0` 行を適宜変更して、もう一度撮影します。
 
-> 💁 このコードは[code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi)フォルダにあります。
+> このコードは、 [code-camera/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/pi) フォルダーにあります。
 
-😀 カメラプログラムが成功しました！
+😀 カメラプログラムが正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

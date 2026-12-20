@@ -1,60 +1,60 @@
-# Ler dados de GPS - Raspberry Pi
+# Ler dados GPS — Raspberry Pi
 
-Nesta parte da lição, vais adicionar um sensor GPS ao teu Raspberry Pi e ler os valores obtidos.
+Nesta parte da lição, vai adicionar um sensor GPS ao Raspberry Pi e ler os valores fornecidos por este.
 
 ## Hardware
 
-O Raspberry Pi necessita de um sensor GPS.
+O Raspberry Pi precisa de um sensor GPS.
 
-O sensor que vais utilizar é o [sensor Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Este sensor pode conectar-se a múltiplos sistemas GPS para obter uma localização rápida e precisa. O sensor é composto por 2 partes - a eletrónica principal do sensor e uma antena externa conectada por um fio fino para captar as ondas de rádio dos satélites.
+O sensor que vai utilizar é um [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Este sensor pode ligar-se a vários sistemas GPS, permitindo obter uma localização rápida e precisa. O sensor é composto por 2 partes: os componentes eletrónicos principais e uma antena externa ligada por um fio fino, que capta as ondas de rádio dos satélites.
 
-Este é um sensor UART, o que significa que envia dados GPS através de UART.
+Este é um sensor UART, pelo que envia dados GPS através de UART.
 
-## Conectar o sensor GPS
+## Ligar o sensor GPS
 
-O sensor Grove GPS pode ser conectado ao Raspberry Pi.
+O sensor GPS Grove pode ser ligado ao Raspberry Pi.
 
-### Tarefa - conectar o sensor GPS
+### Tarefa — ligar o sensor GPS
 
-Conecta o sensor GPS.
+Ligue o sensor GPS.
 
-![Um sensor Grove GPS](../../../../../translated_images/pt-PT/grove-gps-sensor.247943bf69b03f0d.webp)
+![Um sensor GPS Grove](../../../../../translated_images/pt-PT/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Insere uma extremidade de um cabo Grove na entrada do sensor GPS. O cabo só encaixa de uma forma.
+1. Insira uma extremidade de um cabo Grove na tomada do sensor GPS. Só pode ser inserida numa posição.
 
-1. Com o Raspberry Pi desligado, conecta a outra extremidade do cabo Grove à entrada UART marcada como **UART** no Grove Base Hat ligado ao Pi. Esta entrada está na fila do meio, no lado mais próximo da ranhura do cartão SD, oposto às portas USB e à entrada Ethernet.
+1. Com o Raspberry Pi desligado, ligue a outra extremidade do cabo Grove à tomada UART identificada como **UART** na Grove Base hat ligada ao Pi. Esta tomada encontra-se na fila do meio, do lado mais próximo da ranhura do cartão SD, na extremidade oposta às portas USB e à tomada Ethernet.
 
-    ![O sensor Grove GPS conectado à entrada UART](../../../../../translated_images/pt-PT/pi-gps-sensor.1f99ee2b2f652891.webp)
+    ![O sensor GPS Grove ligado à tomada UART](../../../../../translated_images/pt-PT/pi-gps-sensor.1f99ee2b2f652891.webp)
 
-1. Posiciona o sensor GPS de forma que a antena conectada tenha visibilidade para o céu - idealmente junto a uma janela aberta ou no exterior. É mais fácil obter um sinal claro sem obstruções à antena.
+1. Posicione o sensor GPS de modo a que a antena ligada tenha visibilidade do céu — idealmente, junto a uma janela aberta ou no exterior. É mais fácil obter um sinal nítido quando não há nada a obstruir a antena.
 
 ## Programar o sensor GPS
 
-Agora podes programar o Raspberry Pi para utilizar o sensor GPS conectado.
+Agora, o Raspberry Pi pode ser programado para utilizar o sensor GPS ligado.
 
-### Tarefa - programar o sensor GPS
+### Tarefa — programar o sensor GPS
 
-Programa o dispositivo.
+Programe o dispositivo.
 
-1. Liga o Pi e espera que ele inicie.
+1. Ligue o Pi e aguarde que arranque
 
-1. O sensor GPS tem 2 LEDs - um LED azul que pisca quando os dados são transmitidos e um LED verde que pisca a cada segundo ao receber dados dos satélites. Certifica-te de que o LED azul está a piscar quando ligas o Pi. Após alguns minutos, o LED verde começará a piscar - se não, pode ser necessário reposicionar a antena.
+1. O sensor GPS tem 2 LEDs: um LED azul que pisca quando são transmitidos dados e um LED verde que pisca a cada segundo quando são recebidos dados dos satélites. Certifique-se de que o LED azul está a piscar quando liga o Pi. Após alguns minutos, o LED verde começará a piscar; caso contrário, poderá ter de reposicionar a antena.
 
-1. Abre o VS Code, diretamente no Pi ou conectando-te através da extensão Remote SSH.
+1. Inicie o VS Code diretamente no Pi ou ligue-se através da extensão Remote SSH.
 
-    > ⚠️ Podes consultar [as instruções para configurar e abrir o VS Code na lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
+    > ⚠️ Pode consultar [as instruções para configurar e iniciar o VS Code na lição 1, se necessário](../../../1-getting-started/lessons/1-introduction-to-iot/pi.md).
 
-1. Com versões mais recentes do Raspberry Pi que suportam Bluetooth, existe um conflito entre a porta serial usada para Bluetooth e a usada pela porta UART do Grove. Para resolver isto, faz o seguinte:
+1. Nas versões mais recentes do Raspberry Pi com suporte para Bluetooth, existe um conflito entre a porta série utilizada pelo Bluetooth e a utilizada pela porta Grove UART. Para resolver este problema, faça o seguinte:
 
-    1. No terminal do VS Code, edita o ficheiro `/boot/config.txt` usando o `nano`, um editor de texto integrado no terminal, com o seguinte comando:
+    1. No terminal do VS Code, edite o ficheiro `/boot/config.txt` utilizando `nano`, um editor de texto integrado no terminal, com o seguinte comando:
 
         ```sh
         sudo nano /boot/config.txt
         ```
 
-        > Este ficheiro não pode ser editado diretamente no VS Code, pois precisas de permissões elevadas (`sudo`). O VS Code não executa estas permissões.
+        > Este ficheiro não pode ser editado no VS Code, pois tem de o editar com o comando `sudo` para obter permissões elevadas. O VS Code não é executado com estas permissões.
 
-    1. Usa as teclas de seta para navegar até ao final do ficheiro. Copia o código abaixo e cola-o no final do ficheiro:
+    1. Use your cursor keys to navigate to the end of the file. then copy the code below and paste it on the end of the file:
 
         ```ini
         dtoverlay=pi3-miniuart-bt
@@ -62,53 +62,53 @@ Programa o dispositivo.
         enable_uart=1
         ```
 
-        Podes colar utilizando os atalhos normais do teu dispositivo (`Ctrl+v` no Windows, Linux ou Raspberry Pi OS, `Cmd+v` no macOS).
+        Pode colar utilizando os atalhos de teclado habituais do seu dispositivo (`Ctrl+v` no Windows, Linux ou Raspberry Pi OS, `Cmd+v` no macOS).
 
-    1. Guarda o ficheiro e sai do `nano` pressionando `Ctrl+x`. Pressiona `y` quando te for perguntado se queres guardar as alterações e, em seguida, `enter` para confirmar que queres sobrescrever o ficheiro `/boot/config.txt`.
+    1. Save this file and exit nano by pressing `Ctrl+x`. Press `y` when asked if you want to save the modified buffer, then press `enter` to confirm you want to overwrite `/boot/config.txt`.
 
-        > Se cometeres um erro, podes sair sem guardar e repetir os passos.
+        > If you make a mistake, you can exit without saving, then repeat these steps.
 
-    1. Edita o ficheiro `/boot/cmdline.txt` no `nano` com o seguinte comando:
+    1. Edit the `/boot/cmdline.txt` file in nano with the following command:
 
         ```sh
         sudo nano /boot/cmdline.txt
         ```
 
-    1. Este ficheiro contém vários pares de chave/valor separados por espaços. Remove quaisquer pares de chave/valor com a chave `console`. Provavelmente terão este aspeto:
+    1. Este ficheiro contém vários pares de chave-/valor separados por espaços. Remova quaisquer pares de chave-/valor da chave `console`. Provavelmente terão um aspeto semelhante a este:
 
         ```output
         console=serial0,115200 console=tty1 
         ```
 
-        Podes navegar até estas entradas usando as teclas de seta e apagá-las com as teclas `del` ou `backspace`.
+        Pode navegar até estas entradas com as teclas de cursor e, em seguida, eliminá-las com as teclas habituais `del` ou `backspace` .
 
-        Por exemplo, se o teu ficheiro original for assim:
+        For example, if your original file looks like this:
 
         ```output
         console=serial0,115200 console=tty1 root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-        A nova versão será:
+        A nova versão ficará assim:
 
         ```output
         root=PARTUUID=058e2867-02 rootfstype=ext4 elevator=deadline fsck.repair=yes rootwait
         ```
 
-    1. Segue os passos acima para guardar este ficheiro e sair do `nano`.
+    1. Siga os passos acima para guardar este ficheiro e sair do nano
 
-    1. Reinicia o teu Pi e volta a conectar-te no VS Code após o reinício.
+    1. Reboot your Pi, then reconnect in VS Code once the Pi has rebooted.
 
-1. No terminal, cria uma nova pasta no diretório home do utilizador `pi` chamada `gps-sensor`. Cria um ficheiro nesta pasta chamado `app.py`.
+1. No terminal, crie uma nova pasta na `pi` pasta pessoal do utilizador, com o nome `gps-sensor`. Crie nesta pasta um ficheiro com o nome `app.py`.
 
-1. Abre esta pasta no VS Code.
+1. Abra esta pasta no VS Code
 
-1. O módulo GPS envia dados UART através de uma porta serial. Instala o pacote `pyserial` do Pip para comunicar com a porta serial no teu código Python:
+1. O módulo GPS envia dados UART através de uma porta série. Instale o pacote `pyserial` Pip para comunicar com a porta série a partir do seu código Python:
 
     ```sh
     pip3 install pyserial
     ```
 
-1. Adiciona o seguinte código ao teu ficheiro `app.py`:
+1. Adicione o seguinte código ao seu ficheiro `app.py` :
 
     ```python
     import time
@@ -131,15 +131,15 @@ Programa o dispositivo.
         time.sleep(1)
     ```
 
-    Este código importa o módulo `serial` do pacote `pyserial`. Em seguida, conecta-se à porta serial `/dev/ttyAMA0` - este é o endereço da porta serial que o Grove Pi Base Hat utiliza para a sua porta UART. Depois, limpa quaisquer dados existentes desta conexão serial.
+    Este código importa o `serial` módulo do pacote `pyserial` Pip. Em seguida, liga-se à porta `/dev/ttyAMA0` série — este é o endereço da porta série que a Grove Pi Base Hat utiliza para a respetiva porta UART. Depois, limpa todos os dados existentes nesta ligação série.
 
-    A seguir, é definida uma função chamada `print_gps_data` que imprime no terminal a linha passada para ela.
+    Next a function called `print_gps_data` is defined that prints out the line passed to it to the console.
 
-    O código entra então num loop infinito, lendo o máximo de linhas de texto possível da porta serial em cada iteração. Chama a função `print_gps_data` para cada linha.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Após ler todos os dados, o loop faz uma pausa de 1 segundo e tenta novamente.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Executa este código. Verás a saída bruta do sensor GPS, algo como o seguinte:
+1. Execute este código. Verá os dados em bruto do sensor GPS, semelhantes aos seguintes:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
@@ -149,7 +149,7 @@ Programa o dispositivo.
     $BDGSV,1,1,00*68
     ```
 
-    > Se obtiveres um dos seguintes erros ao parar e reiniciar o código, adiciona um bloco `try - except` ao teu loop `while`.
+    > Se obtiver um dos seguintes erros ao parar e reiniciar o código, adicione um bloco `try - except` ao seu ciclo while.
 
       ```output
       UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid start byte
@@ -174,9 +174,13 @@ Programa o dispositivo.
     time.sleep(1)
     ```
 
-> 💁 Podes encontrar este código na pasta [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi).
+> 💁 Pode encontrar este código na pasta [code-gps/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps/pi) .
 
-😀 O teu programa para o sensor GPS foi um sucesso!
+😀 O programa do sensor GPS foi executado com sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

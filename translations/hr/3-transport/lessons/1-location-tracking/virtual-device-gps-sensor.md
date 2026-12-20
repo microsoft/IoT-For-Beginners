@@ -1,69 +1,69 @@
-# Čitanje GPS podataka - Virtualni IoT uređaj
+# Čitanje GPS podataka – virtualni IoT hardver
 
-U ovom dijelu lekcije, dodati ćete GPS senzor svom virtualnom IoT uređaju i čitati vrijednosti s njega.
+U ovom ćete dijelu lekcije virtualnom IoT uređaju dodati GPS senzor i čitati njegove vrijednosti.
 
 ## Virtualni hardver
 
-Virtualni IoT uređaj koristi simulirani GPS senzor koji je dostupan putem UART-a preko serijskog porta.
+Virtualni IoT uređaj koristit će simulirani GPS senzor kojem se pristupa putem UART-a preko serijskog priključka.
 
-Fizički GPS senzor ima antenu za primanje radio valova s GPS satelita i pretvaranje GPS signala u GPS podatke. Virtualna verzija simulira ovo omogućujući vam da postavite geografsku širinu i dužinu, pošaljete sirove NMEA rečenice ili učitate GPX datoteku s više lokacija koje se mogu uzastopno vraćati.
+Fizički GPS senzor ima antenu za primanje radiovalova sa GPS satelita i pretvaranje GPS signala u GPS podatke. Virtualna inačica simulira taj postupak tako što omogućuje postavljanje geografske širine i dužine, slanje sirovih NMEA rečenica ili prijenos GPX datoteke s više lokacija koje se mogu uzastopno dohvaćati.
 
-> 🎓 NMEA rečenice će biti objašnjene kasnije u ovoj lekciji
+> 🎓 NMEA rečenice obradit ćemo kasnije u ovoj lekciji
 
 ### Dodavanje senzora u CounterFit
 
-Za korištenje virtualnog GPS senzora, potrebno je dodati jedan u CounterFit aplikaciju.
+Da biste koristili virtualni GPS senzor, morate ga dodati u aplikaciju CounterFit
 
-#### Zadatak - dodavanje senzora u CounterFit
+#### Zadatak – dodajte senzor u CounterFit
 
-Dodajte GPS senzor u CounterFit aplikaciju.
+Dodajte GPS senzor u aplikaciju CounterFit.
 
-1. Kreirajte novu Python aplikaciju na svom računalu u mapi nazvanoj `gps-sensor` s jednim datotekama nazvanim `app.py` i Python virtualnim okruženjem, te dodajte CounterFit pip pakete.
+1. Izradite novu Python aplikaciju na računalu u mapi naziva `gps-sensor` s jednom datotekom naziva `app.py` i Python virtualnim okruženjem te dodajte pip pakete za CounterFit.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje i postavljanje CounterFit Python projekta u lekciji 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Po potrebi pogledajte [upute za izradu i postavljanje Python projekta za CounterFit u 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Instalirajte dodatni Pip paket za instalaciju CounterFit shima koji može komunicirati sa senzorima temeljenim na UART-u preko serijske veze. Provjerite da instalaciju radite iz terminala s aktiviranim virtualnim okruženjem.
+1. Instalirajte dodatni Pip paket da biste instalirali prilagodnik za CounterFit koji može komunicirati sa senzorima temeljenima na UART-u putem serijske veze. Instalirajte ga u terminalu s aktiviranim virtualnim okruženjem.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Provjerite da je CounterFit web aplikacija pokrenuta.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta
 
-1. Kreirajte GPS senzor:
+1. Izradite GPS senzor:
 
-    1. U okviru *Create sensor* u *Sensors* panelu, otvorite padajući izbornik *Sensor type* i odaberite *UART GPS*.
+    1. U okviru *Stvaranje senzora* na ploči *Senzori* otvorite padajući popis *Vrsta senzora* i odaberite *UART GPS*.
 
-    1. Ostavite *Port* postavljen na */dev/ttyAMA0*
+    1. Ostavite polje *Priključak* postavljeno na */dev/ttyAMA0*
 
-    1. Odaberite gumb **Add** za kreiranje GPS senzora na portu `/dev/ttyAMA0`.
+    1. Odaberite gumb **Dodaj** da biste izradili GPS senzor na priključku `/dev/ttyAMA0`
 
     ![Postavke GPS senzora](../../../../../translated_images/hr/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    GPS senzor će biti kreiran i pojavit će se na popisu senzora.
+    GPS senzor bit će izrađen i prikazan na popisu senzora.
 
-    ![Kreirani GPS senzor](../../../../../translated_images/hr/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![Izrađeni GPS senzor](../../../../../translated_images/hr/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
 ## Programiranje GPS senzora
 
-Virtualni IoT uređaj sada može biti programiran za korištenje virtualnog GPS senzora.
+Virtualni IoT uređaj sada se može programirati za korištenje virtualnog GPS senzora.
 
-### Zadatak - programiranje GPS senzora
+### Zadatak – programirajte GPS senzor
 
 Programirajte aplikaciju za GPS senzor.
 
-1. Provjerite da je aplikacija `gps-sensor` otvorena u VS Code-u.
+1. Provjerite je li `gps-sensor` aplikacija otvorena u VS Codeu
 
-1. Otvorite datoteku `app.py`.
+1. Otvorite `app.py` datoteku
 
-1. Dodajte sljedeći kod na vrh `app.py` za povezivanje aplikacije s CounterFit-om:
+1. Dodajte sljedeći kod na početak datoteke `app.py` da biste povezali aplikaciju s CounterFitom:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodajte sljedeći kod ispod ovog za uvoz potrebnih biblioteka, uključujući biblioteku za CounterFit serijski port:
+1. Ispod toga dodajte sljedeći kod za uvoz potrebnih biblioteka, uključujući biblioteku za serijski priključak CounterFita:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Programirajte aplikaciju za GPS senzor.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Ovaj kod uvozi modul `serial` iz Pip paketa `counterfit_shims_serial`. Zatim se povezuje na serijski port `/dev/ttyAMA0` - ovo je adresa serijskog porta koji virtualni GPS senzor koristi za svoj UART port.
+    Ovaj kod uvozi modul `serial` iz modula `counterfit_shims_serial` Pip paketa. Zatim se povezuje sa `/dev/ttyAMA0` serijskim priključkom – to je adresa serijskog priključka koji virtualni GPS senzor koristi za svoj UART priključak.
 
-1. Dodajte sljedeći kod ispod ovog za čitanje sa serijskog porta i ispis vrijednosti na konzolu:
+1. Ispod toga dodajte sljedeći kod za čitanje sa serijskog priključka i ispis vrijednosti na konzolu:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Programirajte aplikaciju za GPS senzor.
         time.sleep(1)
     ```
 
-    Definirana je funkcija `print_gps_data` koja ispisuje liniju proslijeđenu njoj na konzolu.
+    Definirana je funkcija naziva `print_gps_data` koja ispisuje redak koji joj je proslijeđen na konzolu.
 
-    Zatim kod ulazi u beskonačnu petlju, čitajući što više linija teksta može sa serijskog porta u svakom ciklusu. Poziva funkciju `print_gps_data` za svaku liniju.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Nakon što su svi podaci pročitani, petlja spava 1 sekundu, zatim pokušava ponovno.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Pokrenite ovaj kod, osiguravajući da koristite drugi terminal od onog na kojem CounterFit aplikacija radi, kako bi CounterFit aplikacija ostala pokrenuta.
+1. Pokrenite ovaj kod u drugom terminalu, a ne u onom u kojem je pokrenuta aplikacija CounterFit, kako bi aplikacija CounterFit ostala pokrenuta.
 
-1. Iz CounterFit aplikacije, promijenite vrijednost GPS senzora. To možete učiniti na jedan od sljedećih načina:
+1. U aplikaciji CounterFit promijenite vrijednost GPS senzora. To možete učiniti na jedan od sljedećih načina:
 
-    * Postavite **Source** na `Lat/Lon`, i postavite eksplicitnu geografsku širinu, dužinu i broj satelita korištenih za GPS fiks. Ova vrijednost će biti poslana samo jednom, pa označite **Repeat** okvir kako bi se podaci ponavljali svake sekunde.
+    * Postavite **Izvor** na `Lat/Lon`, a zatim postavite točnu geografsku širinu i dužinu te broj satelita korištenih za određivanje GPS položaja. Ta će se vrijednost poslati samo jednom, stoga označite okvir **Ponavljanje** kako bi se podaci ponavljali svake sekunde.
 
-      ![GPS senzor s odabranim lat lon](../../../../../translated_images/hr/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![GPS senzor s odabranom geografskom širinom i dužinom](../../../../../translated_images/hr/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Postavite **Source** na `NMEA` i dodajte neke NMEA rečenice u tekstualni okvir. Sve ove vrijednosti će biti poslane, s odgodom od 1 sekunde prije svake nove GGA (pozicijski fiks) rečenice koja se može pročitati.
+    * Postavite **Izvor** na `NMEA` i dodajte NMEA rečenice u tekstni okvir. Sve će se te vrijednosti poslati, uz odgodu od 1 sekunde prije svake nove GGA (određivanja položaja) rečenice koja se može pročitati.
 
       ![GPS senzor s postavljenim NMEA rečenicama](../../../../../translated_images/hr/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Možete koristiti alat poput [nmeagen.org](https://www.nmeagen.org) za generiranje ovih rečenica crtanjem na karti. Ove vrijednosti će biti poslane samo jednom, pa označite **Repeat** okvir kako bi se podaci ponavljali jednu sekundu nakon što su svi poslani.
+      Možete upotrijebiti alat kao što je [nmeagen.org](https://www.nmeagen.org) za generiranje tih rečenica crtanjem na karti. Te će se vrijednosti poslati samo jednom, stoga označite okvir **Ponavljanje** kako bi se podaci ponovili jednu sekundu nakon što se svi pošalju.
 
-    * Postavite **Source** na GPX datoteku i učitajte GPX datoteku s lokacijama staza. GPX datoteke možete preuzeti s brojnih popularnih stranica za kartografiju i planinarenje, poput [AllTrails](https://www.alltrails.com/). Ove datoteke sadrže više GPS lokacija kao stazu, a GPS senzor će vraćati svaku novu lokaciju u intervalima od 1 sekunde.
+    * Postavite **Izvor** na GPX datoteku i prenesite GPX datoteku s lokacijama rute. GPX datoteke možete preuzeti s brojnih popularnih stranica za kartiranje i planinarenje, kao što je [AllTrails](https://www.alltrails.com/). Te datoteke sadrže više GPS lokacija koje čine rutu, a GPS senzor vraćat će svaku novu lokaciju u razmacima od 1 sekunde.
 
       ![GPS senzor s postavljenom GPX datotekom](../../../../../translated_images/hr/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Ove vrijednosti će biti poslane samo jednom, pa označite **Repeat** okvir kako bi se podaci ponavljali jednu sekundu nakon što su svi poslani.
+      Te će se vrijednosti poslati samo jednom, stoga označite okvir **Ponavljanje** kako bi se podaci ponovili jednu sekundu nakon što se svi pošalju.
 
-    Nakon što ste konfigurirali GPS postavke, odaberite gumb **Set** za potvrdu ovih vrijednosti senzoru.
+    Nakon što konfigurirate postavke GPS-a, odaberite gumb **Postavi** da biste primijenili te vrijednosti na senzor.
 
-1. Vidjet ćete sirovi izlaz GPS senzora, nešto poput sljedećeg:
+1. Vidjet ćete sirovi izlaz GPS senzora, otprilike ovako:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Vaš program za GPS senzor je uspješno završen!
+😀 Program GPS senzora uspješno je dovršen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

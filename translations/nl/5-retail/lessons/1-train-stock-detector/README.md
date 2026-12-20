@@ -1,197 +1,200 @@
-# Train een voorraad detector
+# Een voorraad-detector trainen
 
-![Een schetsmatig overzicht van deze les](../../../../../translated_images/nl/lesson-19.cf6973cecadf080c.webp)
+![Een schetsnotitie-overzicht van deze les](../../../../../translated_images/nl/lesson-19.cf6973cecadf080c.webp)
 
-> Sketchnote door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
+> Schetsnotitie door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
-Deze video geeft een overzicht van Objectdetectie met de Azure Custom Vision-service, een dienst die in deze les wordt behandeld.
+Deze video geeft een overzicht van objectdetectie met de Azure Custom Vision-service, een service die in deze les aan bod komt.
 
-[![Custom Vision 2 - Object Detection Made Easy | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
+[![Custom Vision 2 - Objectdetectie eenvoudig gemaakt | The Xamarin Show](https://img.youtube.com/vi/wtTYSyBUpFc/0.jpg)](https://www.youtube.com/watch?v=wtTYSyBUpFc)
 
 > 🎥 Klik op de afbeelding hierboven om de video te bekijken
 
-## Pre-lecture quiz
+## Quiz voorafgaand aan de les
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
+[Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/37)
 
-## Introductie
+## Inleiding
 
-In het vorige project gebruikte je AI om een beeldclassifier te trainen - een model dat kan bepalen of een afbeelding iets bevat, zoals rijp of onrijp fruit. Een ander type AI-model dat met afbeeldingen kan worden gebruikt, is objectdetectie. Deze modellen classificeren een afbeelding niet op basis van tags, maar worden getraind om objecten te herkennen en kunnen ze in afbeeldingen lokaliseren. Ze detecteren niet alleen dat een object aanwezig is, maar ook waar het zich in de afbeelding bevindt. Dit maakt het mogelijk om objecten in afbeeldingen te tellen.
+In het vorige project heb je AI gebruikt om een afbeeldingsclassificatiemodel te trainen: een model dat kan bepalen of een afbeelding iets bevat, zoals rijp of onrijp fruit. Een ander type AI-model dat met afbeeldingen kan worden gebruikt, is objectdetectie. Deze modellen classificeren een afbeelding niet aan de hand van tags. In plaats daarvan worden ze getraind om objecten te herkennen en in afbeeldingen te vinden. Ze detecteren dus niet alleen of een object aanwezig is, maar ook waar het zich in de afbeelding bevindt. Zo kun je objecten in afbeeldingen tellen.
 
-In deze les leer je over objectdetectie, inclusief hoe het kan worden gebruikt in de detailhandel. Je leert ook hoe je een objectdetector in de cloud kunt trainen.
+In deze les leer je over objectdetectie, onder andere hoe je die kunt gebruiken in de detailhandel. Je leert ook hoe je in de cloud een objectdetector traint.
 
 In deze les behandelen we:
 
-* [Objectdetectie](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Objectdetectie gebruiken in de detailhandel](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Een objectdetector trainen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Je objectdetector testen](../../../../../5-retail/lessons/1-train-stock-detector)
-* [Je objectdetector opnieuw trainen](../../../../../5-retail/lessons/1-train-stock-detector)
+* [Objectdetectie](#object-detection)
+* [Objectdetectie gebruiken in de detailhandel](#use-object-detection-in-retail)
+* [Een objectdetector trainen](#train-an-object-detector)
+* [Je objectdetector testen](#test-your-object-detector)
+* [Je objectdetector opnieuw trainen](#retrain-your-object-detector)
 
 ## Objectdetectie
 
-Objectdetectie houdt in dat objecten in afbeeldingen worden gedetecteerd met behulp van AI. In tegenstelling tot de beeldclassifier die je in het vorige project hebt getraind, draait objectdetectie niet om het voorspellen van de beste tag voor een afbeelding als geheel, maar om het vinden van één of meer objecten in een afbeelding.
+Bij objectdetectie worden objecten in afbeeldingen gedetecteerd met behulp van AI. In tegenstelling tot de afbeeldingsclassifier die je in het vorige project hebt getraind, draait objectdetectie niet om het voorspellen van de beste tag voor een afbeelding als geheel, maar om het vinden van een of meer objecten in een afbeelding.
 
-### Objectdetectie versus beeldclassificatie
+### Objectdetectie versus afbeeldingsclassificatie
 
-Beeldclassificatie draait om het classificeren van een afbeelding als geheel - wat zijn de waarschijnlijkheden dat de hele afbeelding overeenkomt met elke tag. Je krijgt waarschijnlijkheden terug voor elke tag die is gebruikt om het model te trainen.
+Bij afbeeldingsclassificatie wordt een afbeelding als geheel geclassificeerd: hoe groot is de kans dat de hele afbeelding overeenkomt met elke tag? Je krijgt kansen terug voor elke tag die is gebruikt om het model te trainen.
 
-![Beeldclassificatie van cashewnoten en tomatenpuree](../../../../../translated_images/nl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
+![Afbeeldingsclassificatie van cashewnoten en tomatenpuree](../../../../../translated_images/nl/image-classifier-cashews-tomato.bc2e16ab8f05cf9a.webp)
 
-In het bovenstaande voorbeeld worden twee afbeeldingen geclassificeerd met behulp van een model dat is getraind om potten met cashewnoten of blikken tomatenpuree te classificeren. De eerste afbeelding is een pot met cashewnoten en heeft twee resultaten van de beeldclassifier:
-
-| Tag            | Waarschijnlijkheid |
-| -------------- | ------------------: |
-| `cashewnoten`  | 98.4%              |
-| `tomatenpuree` | 1.6%               |
-
-De tweede afbeelding is van een blik tomatenpuree, en de resultaten zijn:
+In het bovenstaande voorbeeld worden twee afbeeldingen geclassificeerd met een model dat is getraind om bakken cashewnoten of blikken tomatenpuree te classificeren. De eerste afbeelding toont een bak cashewnoten en geeft twee resultaten van de afbeeldingsclassifier:
 
 | Tag            | Waarschijnlijkheid |
-| -------------- | ------------------: |
-| `cashewnoten`  | 0.7%               |
-| `tomatenpuree` | 99.3%              |
+| -------------- | ----------: |
+| `cashew nuts`  | 98.4%       |
+| `tomato paste` | 1.6%        |
 
-Je zou deze waarden kunnen gebruiken met een drempelpercentage om te voorspellen wat er in de afbeelding zit. Maar wat als een afbeelding meerdere blikken tomatenpuree bevat, of zowel cashewnoten als tomatenpuree? De resultaten zouden waarschijnlijk niet geven wat je wilt. Hier komt objectdetectie van pas.
+De tweede afbeelding toont een blik tomatenpuree. Dit zijn de resultaten:
 
-Objectdetectie houdt in dat een model wordt getraind om objecten te herkennen. In plaats van het model afbeeldingen te geven die het object bevatten en te vertellen dat elke afbeelding één tag of een andere is, markeer je het gedeelte van een afbeelding dat het specifieke object bevat en tag je dat. Je kunt een enkel object in een afbeelding taggen of meerdere. Op deze manier leert het model hoe het object er zelf uitziet, niet alleen hoe afbeeldingen die het object bevatten eruitzien.
+| Tag            | Waarschijnlijkheid |
+| -------------- | ----------: |
+| `cashew nuts`  | 0.7%        |
+| `tomato paste` | 99.3%       |
 
-Wanneer je het vervolgens gebruikt om afbeeldingen te voorspellen, krijg je in plaats van een lijst met tags en percentages een lijst met gedetecteerde objecten terug, met hun begrenzingskader en de waarschijnlijkheid dat het object overeenkomt met de toegewezen tag.
+Je zou deze waarden met een drempelpercentage kunnen gebruiken om te voorspellen wat er op de afbeelding staat. Maar wat als een afbeelding meerdere blikken tomatenpuree bevat, of zowel cashewnoten als tomatenpuree? De resultaten zouden waarschijnlijk niet opleveren wat je zoekt. Daar komt objectdetectie van pas.
 
-> 🎓 *Begrenzingskaders* zijn de kaders rond een object.
+Bij objectdetectie train je een model om objecten te herkennen. In plaats van afbeeldingen met het object aan te bieden en te vertellen dat elke afbeelding bij de ene of de andere tag hoort, markeer je het gedeelte van een afbeelding dat het specifieke object bevat en ken je daar die tag aan toe. Je kunt één of meerdere objecten in een afbeelding taggen. Zo leert het model hoe het object er zelf uitziet, en niet alleen hoe afbeeldingen met dat object eruitzien.
+
+Wanneer je het model vervolgens gebruikt om afbeeldingen te voorspellen, krijg je geen lijst met tags en percentages terug, maar een lijst met gedetecteerde objecten, met hun begrenzingskader en de waarschijnlijkheid dat het object overeenkomt met de toegewezen tag.
+
+> 🎓 *Begrenzingskaders* zijn de kaders rondom een object.
 
 ![Objectdetectie van cashewnoten en tomatenpuree](../../../../../translated_images/nl/object-detector-cashews-tomato.1af7c26686b4db0e.webp)
 
-De bovenstaande afbeelding bevat zowel een pot met cashewnoten als drie blikken tomatenpuree. De objectdetector heeft de cashewnoten gedetecteerd en geeft het begrenzingskader dat de cashewnoten bevat terug met de kans dat het begrenzingskader het object bevat, in dit geval 97.6%. De objectdetector heeft ook drie blikken tomatenpuree gedetecteerd en biedt drie afzonderlijke begrenzingskaders, één voor elk gedetecteerd blik, en elk met een percentage waarschijnlijkheid dat het begrenzingskader een blik tomatenpuree bevat.
+De bovenstaande afbeelding bevat zowel een bak cashewnoten als drie blikken tomatenpuree. De objectdetector detecteerde de cashewnoten en gaf het begrenzingskader terug dat de cashewnoten omsluit, samen met de kans dat het begrenzingskader het object bevat; in dit geval is dat 97,6%. De objectdetector heeft ook drie blikken tomatenpuree gedetecteerd en geeft drie afzonderlijke begrenzingskaders terug, één voor elk gedetecteerd blik. Elk kader heeft een waarschijnlijkheidspercentage dat aangeeft of het een blik tomatenpuree bevat.
 
-✅ Bedenk enkele verschillende scenario's waarvoor je AI-modellen op basis van afbeeldingen zou willen gebruiken. Welke zouden classificatie nodig hebben en welke zouden objectdetectie nodig hebben?
+✅ Bedenk verschillende scenario's waarin je AI-modellen voor afbeeldingen zou willen gebruiken. Voor welke is classificatie nodig en voor welke objectdetectie?
 
 ### Hoe objectdetectie werkt
 
-Objectdetectie maakt gebruik van complexe ML-modellen. Deze modellen werken door de afbeelding op te delen in meerdere cellen en vervolgens te controleren of het midden van het begrenzingskader het midden is van een afbeelding die overeenkomt met een van de afbeeldingen die zijn gebruikt om het model te trainen. Je kunt dit zien als een soort beeldclassifier die over verschillende delen van de afbeelding wordt uitgevoerd om overeenkomsten te zoeken.
+Objectdetectie maakt gebruik van complexe ML-modellen. Deze modellen verdelen de afbeelding in meerdere cellen en controleren vervolgens of het middelpunt van het begrenzingskader het middelpunt is van een afbeelding die overeenkomt met een van de afbeeldingen waarmee het model is getraind. Je kunt dit zien als het uitvoeren van een afbeeldingsclassifier op verschillende delen van de afbeelding om overeenkomsten te vinden.
 
-> 💁 Dit is een drastische vereenvoudiging. Er zijn veel technieken voor objectdetectie, en je kunt er meer over lezen op de [Objectdetectie-pagina op Wikipedia](https://wikipedia.org/wiki/Object_detection).
+> 💁 Dit is een sterke vereenvoudiging. Er zijn veel technieken voor objectdetectie. Je kunt er meer over lezen op de [Wikipedia-pagina over objectdetectie](https://wikipedia.org/wiki/Object_detection).
 
-Er zijn een aantal verschillende modellen die objectdetectie kunnen uitvoeren. Een bijzonder bekend model is [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), dat ongelooflijk snel is en 20 verschillende klassen van objecten kan detecteren, zoals mensen, honden, flessen en auto's.
+Er zijn verschillende modellen die objectdetectie kunnen uitvoeren. Een bijzonder bekend model is [YOLO (You only look once)](https://pjreddie.com/darknet/yolo/), dat ongelooflijk snel is en 20 verschillende objectklassen kan detecteren, zoals mensen, honden, flessen en auto's.
 
 ✅ Lees meer over het YOLO-model op [pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
 
-Objectdetectiemodellen kunnen opnieuw worden getraind met behulp van transfer learning om aangepaste objecten te detecteren.
+Objectdetectiemodellen kunnen met transfer learning opnieuw worden getraind om aangepaste objecten te detecteren.
 
 ## Objectdetectie gebruiken in de detailhandel
 
-Objectdetectie heeft meerdere toepassingen in de detailhandel. Enkele voorbeelden zijn:
+Objectdetectie kan op veel manieren worden gebruikt in de detailhandel. Enkele voorbeelden:
 
-* **Voorraadcontrole en telling** - herkennen wanneer de voorraad op de planken laag is. Als de voorraad te laag is, kunnen meldingen worden verzonden naar personeel of robots om de planken opnieuw te vullen.
-* **Maskerdetectie** - in winkels met maskerbeleid tijdens openbare gezondheidsgebeurtenissen kan objectdetectie mensen met en zonder masker herkennen.
-* **Geautomatiseerde facturering** - detecteren van items die van planken worden gepakt in geautomatiseerde winkels en klanten correct factureren.
-* **Gevarendetectie** - herkennen van gebroken items op vloeren of gemorste vloeistoffen, en schoonmaakploegen waarschuwen.
+* **Voorraad controleren en tellen** - herkennen wanneer de voorraad in de schappen laag is. Als de voorraad te laag is, kunnen medewerkers of robots een melding krijgen om de schappen aan te vullen.
+* **Maskerdetectie** - in winkels waar tijdens gezondheidscrises een mondkapjesbeleid geldt, kan objectdetectie mensen met en zonder mondkapje herkennen.
+* **Geautomatiseerde afrekening** - producten detecteren die in geautomatiseerde winkels uit de schappen worden gepakt en klanten daarvoor passend laten betalen.
+* **Gevarendetectie** - kapotte voorwerpen op de vloer of gemorste vloeistoffen herkennen en schoonmaakpersoneel waarschuwen.
 
-✅ Doe wat onderzoek: Wat zijn nog meer toepassingen van objectdetectie in de detailhandel?
+✅ Doe wat onderzoek: wat zijn nog meer mogelijke toepassingen van objectdetectie in de detailhandel?
 
 ## Een objectdetector trainen
 
-Je kunt een objectdetector trainen met Custom Vision, op een vergelijkbare manier als hoe je een beeldclassifier hebt getraind.
+Je kunt een objectdetector trainen met Custom Vision, op een vergelijkbare manier als waarop je een afbeeldingsclassifier hebt getraind.
 
-### Taak - maak een objectdetector
+### Opdracht - maak een objectdetector
 
-1. Maak een Resource Group voor dit project genaamd `stock-detector`.
+1. Maak voor dit project een Resource Group met de naam `stock-detector`
 
-1. Maak een gratis Custom Vision-trainingsresource en een gratis Custom Vision-voorspellingsresource in de `stock-detector` resource group. Noem ze `stock-detector-training` en `stock-detector-prediction`.
+1. Maak een gratis Custom Vision-trainingsresource en een gratis Custom Vision-voorspellingsresource in de `stock-detector` resourcegroep. Geef ze de namen `stock-detector-training` en `stock-detector-prediction`.
 
-    > 💁 Je kunt slechts één gratis trainings- en voorspellingsresource hebben, dus zorg ervoor dat je je project van de eerdere lessen hebt opgeruimd.
+    > 💁 Je kunt maar één gratis trainingsresource en één gratis voorspellingsresource hebben. Zorg er dus voor dat je de resources van eerdere lessen hebt verwijderd.
 
-    > ⚠️ Je kunt [de instructies voor het maken van trainings- en voorspellingsresources uit project 4, les 1 indien nodig raadplegen](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
+    > ⚠️ Je kunt indien nodig de [instructies voor het maken van trainings- en voorspellingsresources uit project 4, les 1 raadplegen](../../../4-manufacturing/lessons/1-train-fruit-detector/README.md#task---create-a-cognitive-services-resource).
 
-1. Start het Custom Vision-portaal op [CustomVision.ai](https://customvision.ai) en log in met het Microsoft-account dat je hebt gebruikt voor je Azure-account.
+1. Open de Custom Vision-portal op [CustomVision.ai](https://customvision.ai)en meld je aan met het Microsoft-account dat je voor je Azure-account hebt gebruikt.
 
-1. Volg de [Sectie 'Een nieuw project maken' van de Build an object detector quickstart op de Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) om een nieuw Custom Vision-project te maken. De gebruikersinterface kan veranderen en deze documentatie is altijd de meest actuele referentie.
+1. Volg de [sectie Een nieuw project maken van de snelstartgids Een objectdetector bouwen in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#create-a-new-project) om een nieuw Custom Vision-project te maken. De gebruikersinterface kan veranderen; deze documentatie is altijd de meest actuele referentie.
 
     Noem je project `stock-detector`.
 
-    Wanneer je je project maakt, zorg ervoor dat je de `stock-detector-training` resource gebruikt die je eerder hebt gemaakt. Gebruik het projecttype *Object Detection* en het domein *Products on Shelves*.
+    Gebruik bij het maken van je project de `stock-detector-training` resource die je eerder hebt gemaakt. Gebruik het *Objectdetectie* projecttype en het *Producten in de schappen* domein.
 
-    ![De instellingen voor het Custom Vision-project met de naam ingesteld op fruit-quality-detector, geen beschrijving, de resource ingesteld op fruit-quality-detector-training, het projecttype ingesteld op classificatie, de classificatietypes ingesteld op multi class en de domeinen ingesteld op food](../../../../../translated_images/nl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
+    ![De instellingen voor het Custom Vision-project met de naam fruit-quality-detector, zonder beschrijving, de resource ingesteld op fruit-quality-detector-training, het projecttype ingesteld op classificatie, de classificatietypen ingesteld op meerdere klassen en de domeinen ingesteld op voedsel](../../../../../translated_images/nl/custom-vision-create-object-detector-project.32d4fb9aa8e7e737.webp)
 
-    ✅ Het domein 'Products on Shelves' is specifiek gericht op het detecteren van voorraad op winkelplanken. Lees meer over de verschillende domeinen in de [Select a domain documentatie op Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
+    ✅ Het domein Producten in de schappen is speciaal bedoeld voor het detecteren van voorraad in winkelschappen. Lees meer over de verschillende domeinen in de documentatie [Een domein selecteren in Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/select-domain?WT.mc_id=academic-17441-jabenn#object-detection)
 
 ✅ Neem de tijd om de Custom Vision-gebruikersinterface voor je objectdetector te verkennen.
 
-### Taak - train je objectdetector
+### Opdracht - train je objectdetector
 
-Om je model te trainen, heb je een set afbeeldingen nodig die de objecten bevatten die je wilt detecteren.
+Om je model te trainen, heb je een verzameling afbeeldingen nodig met de objecten die je wilt detecteren.
 
-1. Verzamel afbeeldingen die het te detecteren object bevatten. Je hebt minimaal 15 afbeeldingen nodig die elk object bevatten dat je wilt detecteren vanuit verschillende hoeken en in verschillende lichtomstandigheden, maar hoe meer hoe beter. Deze objectdetector gebruikt het domein *Products on Shelves*, dus probeer de objecten op te stellen alsof ze op een winkelplank staan. Je hebt ook een paar afbeeldingen nodig om het model te testen. Als je meer dan één object detecteert, wil je enkele testafbeeldingen die alle objecten bevatten.
+1. Verzamel afbeeldingen waarop het te detecteren object staat. Je hebt minstens 15 afbeeldingen van elk object nodig, vanuit verschillende hoeken en bij verschillende lichtomstandigheden. Meer is echter beter. Deze objectdetector gebruikt het domein *Producten in de schappen* , dus probeer de objecten zo op te stellen alsof ze in een winkelschap staan. Je hebt ook enkele afbeeldingen nodig om het model te testen. Als je meer dan één object detecteert, wil je testafbeeldingen hebben waarop alle objecten staan.
 
-    > 💁 Afbeeldingen met meerdere verschillende objecten tellen mee voor het minimum van 15 afbeeldingen voor alle objecten in de afbeelding.
+    > 💁 Afbeeldingen met meerdere verschillende objecten tellen mee voor het minimum van 15 afbeeldingen voor alle objecten op de afbeelding.
 
-    Je afbeeldingen moeten png of jpegs zijn, kleiner dan 6MB. Als je ze bijvoorbeeld met een iPhone maakt, kunnen ze high-resolution HEIC-afbeeldingen zijn, dus moeten ze worden geconverteerd en mogelijk verkleind. Hoe meer afbeeldingen hoe beter, en je zou een vergelijkbaar aantal rijpe en onrijpe moeten hebben.
+    Je afbeeldingen moeten png- of jpeg-bestanden zijn en kleiner dan 6 MB. Als je ze bijvoorbeeld met een iPhone maakt, kunnen het HEIC-afbeeldingen met een hoge resolutie zijn. Die moet je dan converteren en mogelijk verkleinen. Hoe meer afbeeldingen, hoe beter. Je moet ongeveer evenveel rijpe als onrijpe exemplaren hebben.
 
-    Het model is ontworpen voor producten op planken, dus probeer de foto's van de objecten op planken te maken.
+    Het model is ontworpen voor producten in schappen, dus probeer de objecten op schappen te fotograferen.
 
-    Je kunt enkele voorbeeldafbeeldingen vinden die je kunt gebruiken in de [images](../../../../../5-retail/lessons/1-train-stock-detector/images) map van cashewnoten en tomatenpuree die je kunt gebruiken.
+    Je vindt enkele voorbeeldafbeeldingen die je kunt gebruiken in de [map](../../../../../5-retail/lessons/1-train-stock-detector/images) met cashewnoten en tomatenpuree.
 
-1. Volg de [Sectie 'Afbeeldingen uploaden en taggen' van de Build an object detector quickstart op de Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) om je trainingsafbeeldingen te uploaden. Maak relevante tags afhankelijk van de soorten objecten die je wilt detecteren.
+1. Volg de [sectie Afbeeldingen uploaden en taggen van de snelstartgids Een objectdetector bouwen in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#upload-and-tag-images) om je trainingsafbeeldingen te uploaden. Maak relevante tags, afhankelijk van de soorten objecten die je wilt detecteren.
 
-    ![De uploaddialoogvensters die het uploaden van rijpe en onrijpe bananenfoto's tonen](../../../../../translated_images/nl/image-upload-object-detector.77c7892c3093cb59.webp)
+    ![De dialoogvensters voor het uploaden van afbeeldingen met foto's van rijpe en onrijpe bananen](../../../../../translated_images/nl/image-upload-object-detector.77c7892c3093cb59.webp)
 
-    Wanneer je begrenzingskaders tekent voor objecten, houd ze dan strak rond het object. Het kan even duren om alle afbeeldingen te markeren, maar de tool detecteert wat het denkt dat de begrenzingskaders zijn, waardoor het sneller gaat.
+    Teken bij het maken van begrenzingskaders voor objecten nette, strakke kaders rondom het object. Het kan even duren om alle afbeeldingen te omlijnen, maar de tool detecteert zelf waar volgens hem de begrenzingskaders liggen, waardoor het proces sneller gaat.
 
-    ![Taggen van wat tomatenpuree](../../../../../translated_images/nl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
+    ![Enkele blikken tomatenpuree taggen](../../../../../translated_images/nl/object-detector-tag-tomato-paste.f47c362fb0f0eb58.webp)
 
-    > 💁 Als je meer dan 15 afbeeldingen hebt voor elk object, kun je trainen na 15 en vervolgens de functie **Suggested tags** gebruiken. Dit zal het getrainde model gebruiken om de objecten in de niet-gemarkeerde afbeelding te detecteren. Je kunt vervolgens de gedetecteerde objecten bevestigen of afwijzen en de begrenzingskaders opnieuw tekenen. Dit kan *veel* tijd besparen.
+    > 💁 Als je voor elk object meer dan 15 afbeeldingen hebt, kun je na 15 afbeeldingen trainen en vervolgens de functie **Voorgestelde tags** gebruiken. Deze functie gebruikt het getrainde model om de objecten in niet-getagde afbeeldingen te detecteren. Je kunt de gedetecteerde objecten vervolgens bevestigen, of ze afwijzen en de begrenzingskaders opnieuw tekenen. Dit kan je *veel* tijd besparen.
 
-1. Volg de [Sectie 'Train de detector' van de Build an object detector quickstart op de Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) om de objectdetector te trainen op je gemarkeerde afbeeldingen.
+1. Volg de [sectie De detector trainen van de snelstartgids Een objectdetector bouwen in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#train-the-detector) om de objectdetector te trainen met je getagde afbeeldingen.
 
-    Je krijgt een keuze voor het type training. Selecteer **Quick Training**.
+    Je kunt een trainingstype kiezen. Selecteer **Snelle training**.
 
-De objectdetector zal dan trainen. Het duurt een paar minuten voordat de training is voltooid.
+De objectdetector wordt vervolgens getraind. Het duurt enkele minuten voordat de training is voltooid.
 
-## Test je objectdetector
+## Je objectdetector testen
 
-Zodra je objectdetector is getraind, kun je deze testen door hem nieuwe afbeeldingen te geven om objecten in te detecteren.
+Zodra je objectdetector is getraind, kun je hem testen door nieuwe afbeeldingen aan te bieden waarop objecten moeten worden gedetecteerd.
 
-### Taak - test je objectdetector
+### Opdracht - test je objectdetector
 
-1. Gebruik de **Quick Test** knop om testafbeeldingen te uploaden en te verifiëren dat de objecten worden gedetecteerd. Gebruik de testafbeeldingen die je eerder hebt gemaakt, niet de afbeeldingen die je hebt gebruikt voor training.
+1. Gebruik de knop **Snelle test** om testafbeeldingen te uploaden en te controleren of de objecten worden gedetecteerd. Gebruik de testafbeeldingen die je eerder hebt gemaakt, niet de afbeeldingen die je voor de training hebt gebruikt.
 
-    ![3 blikken tomatenpuree gedetecteerd met waarschijnlijkheden van 38%, 35.5% en 34.6%](../../../../../translated_images/nl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
+    ![3 blikken tomatenpuree gedetecteerd met waarschijnlijkheden van 38%, 35,5% en 34,6%](../../../../../translated_images/nl/object-detector-detected-tomato-paste.52656fe87af4c37b.webp)
 
-1. Probeer alle testafbeeldingen die je hebt en observeer de waarschijnlijkheden.
+1. Probeer alle testafbeeldingen waartoe je toegang hebt en bekijk de waarschijnlijkheden.
 
-## Train je objectdetector opnieuw
+## Je objectdetector opnieuw trainen
 
-Wanneer je je objectdetector test, geeft deze mogelijk niet de resultaten die je verwacht, net zoals bij beeldclassifiers in het vorige project. Je kunt je objectdetector verbeteren door hem opnieuw te trainen met afbeeldingen die hij verkeerd heeft.
+Net als bij afbeeldingsclassifiers in het vorige project geeft je objectdetector tijdens het testen mogelijk niet de resultaten die je verwacht. Je kunt je objectdetector verbeteren door hem opnieuw te trainen met afbeeldingen die hij verkeerd heeft geclassificeerd.
 
-Elke keer dat je een voorspelling doet met de optie snelle test, worden de afbeelding en resultaten opgeslagen. Je kunt deze afbeeldingen gebruiken om je model opnieuw te trainen.
+Telkens wanneer je een voorspelling doet met de optie Snelle test, worden de afbeelding en de resultaten opgeslagen. Je kunt deze afbeeldingen gebruiken om je model opnieuw te trainen.
 
-1. Gebruik het tabblad **Predictions** om de afbeeldingen te vinden die je hebt gebruikt voor testen.
+1. Gebruik het tabblad **Voorspellingen** om de afbeeldingen te vinden die je voor het testen hebt gebruikt
 
-1. Bevestig eventuele nauwkeurige detecties, verwijder onjuiste en voeg ontbrekende objecten toe.
+1. Bevestig juiste detecties, verwijder onjuiste detecties en voeg ontbrekende objecten toe.
 
-1. Train en test het model opnieuw.
+1. Train het model opnieuw en test het nogmaals.
 
 ---
 
 ## 🚀 Uitdaging
 
-Wat zou er gebeuren als je de objectdetector zou gebruiken met vergelijkbare items, zoals blikken tomatenpuree en gehakte tomaten van hetzelfde merk?
+Wat zou er gebeuren als je de objectdetector zou gebruiken voor voorwerpen die op elkaar lijken, zoals blikken tomatenpuree en tomatenblokjes van hetzelfde merk?
 
-Als je vergelijkbare items hebt, test het dan door afbeeldingen ervan toe te voegen aan je objectdetector.
+Als je voorwerpen hebt die op elkaar lijken, probeer dit dan uit door afbeeldingen ervan aan je objectdetector toe te voegen.
 
-## Post-lecture quiz
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
+## Quiz na de les
 
-## Herziening & Zelfstudie
+[Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/38)
 
-* Toen je je objectdetector trainde, zag je waarden voor *Precision*, *Recall* en *mAP* die het gemaakte model beoordelen. Lees meer over wat deze waarden betekenen via [de sectie "Evaluate the detector" in de Build an object detector quickstart op de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
-* Lees meer over objectdetectie op de [Objectdetectie-pagina op Wikipedia](https://wikipedia.org/wiki/Object_detection)
+## Herhaling en zelfstudie
+
+* Toen je je objectdetector trainde, zag je waarschijnlijk waarden voor *Precisie*, *Recall*, en *mAP* die de kwaliteit van het gemaakte model aangeven. Lees meer over deze waarden in [de sectie De detector evalueren van de snelstartgids Een objectdetector bouwen in de Microsoft-documentatie](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/get-started-build-detector?WT.mc_id=academic-17441-jabenn#evaluate-the-detector)
+* Lees meer over objectdetectie op de [Wikipedia-pagina over objectdetectie](https://wikipedia.org/wiki/Object_detection)
 
 ## Opdracht
 
-[Vergelijk domeinen](assignment.md)
+[Domeinen vergelijken](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

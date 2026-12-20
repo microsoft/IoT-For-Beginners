@@ -1,15 +1,23 @@
 # Pag-aambag
 
-Ang proyektong ito ay tumatanggap ng mga ambag at mungkahi. Karamihan sa mga ambag ay nangangailangan sa iyo na sumang-ayon sa isang Contributor License Agreement (CLA) na nagsasaad na mayroon kang karapatang, at talagang ginagawa mo, ibigay sa amin ang mga karapatan upang gamitin ang iyong ambag. Para sa mga detalye, bisitahin ang https://cla.microsoft.com.
+Tumatanggap ang proyektong ito ng mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan na
+sumang-ayon ka sa isang Kasunduan sa Lisensya ng Contributor (CLA) na nagpapahayag na may karapatan kang,
+at aktuwal mong ipinagkakaloob sa amin ang mga karapatang gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang
+https://cla.microsoft.com.
 
-> Mahalaga: Kapag nagsasalin ng teksto sa repo na ito, tiyakin na hindi ka gagamit ng machine translation. Susuriin namin ang mga salin sa pamamagitan ng komunidad, kaya magboluntaryo lamang para sa mga salin sa mga wika kung saan ka bihasa.
+> Mahalaga: kapag nagsasalin ng teksto sa repo na ito, tiyaking hindi ka gagamit ng awtomatikong pagsasalin. Beripikahin namin ang mga salin sa pamamagitan ng komunidad, kaya magboluntaryo lamang na magsalin sa mga wikang bihasa ka.
 
-Kapag nagsumite ka ng pull request, awtomatikong matutukoy ng CLA-bot kung kailangan mong magbigay ng CLA at lalagyan ng tamang dekorasyon ang PR (hal., label, komento). Sundin lamang ang mga tagubilin na ibinigay ng bot. Kailangan mo lamang gawin ito nang isang beses sa lahat ng repositories na gumagamit ng aming CLA.
+Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng CLA-bot kung kailangan mong
+magbigay ng CLA at lagyan ng naaangkop na detalye ang PR (hal., label, komento).
+Sundin lamang ang mga tagubiling ibinigay ng bot. Isang beses mo lamang itong kailangang gawin para sa lahat ng repository na gumagamit ng aming CLA.
 
-Ang proyektong ito ay nagpatibay ng [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Para sa karagdagang impormasyon, basahin ang [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa anumang karagdagang tanong o komento.
+Pinagtibay ng proyektong ito ang [Kodigo ng Pag-uugali para sa Open Source ng Microsoft](https://opensource.microsoft.com/codeofconduct/).
+Para sa higit pang impormasyon, basahin ang [Mga Madalas Itanong tungkol sa Kodigo ng Pag-uugali](https://opensource.microsoft.com/codeofconduct/faq/)
+o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) kung mayroon ka pang mga tanong o komento.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

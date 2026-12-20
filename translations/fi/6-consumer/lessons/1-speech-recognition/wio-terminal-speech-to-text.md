@@ -1,16 +1,16 @@
-# Puhe tekstiksi - Wio Terminal
+# Puhe tekstiksi – Wio Terminal
 
-Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puheen tekstiksi käyttämällä puhepalvelua.
+Tässä oppitunnin osassa kirjoitat koodia, jolla tallennetun äänen puhe muunnetaan tekstiksi puhepalvelun avulla.
 
 ## Lähetä ääni puhepalveluun
 
-Ääni voidaan lähettää puhepalveluun käyttämällä REST-rajapintaa. Puhepalvelun käyttöön tarvitset ensin käyttöoikeustunnuksen, jonka avulla pääset REST-rajapintaan. Nämä käyttöoikeustunnukset vanhenevat 10 minuutin kuluttua, joten koodisi tulisi pyytää niitä säännöllisesti varmistaakseen, että ne ovat aina ajan tasalla.
+Ääni voidaan lähettää puhepalveluun REST-rajapinnan avulla. Puhepalvelun käyttöä varten sinun on ensin pyydettävä käyttöoikeustunnus ja käytettävä sitä sitten REST-rajapinnan käyttämiseen. Nämä käyttöoikeustunnukset vanhenevat 10 minuutin kuluttua, joten koodisi tulisi pyytää ne säännöllisesti, jotta ne pysyvät aina ajan tasalla.
 
-### Tehtävä - hanki käyttöoikeustunnus
+### Tehtävä – hanki käyttöoikeustunnus
 
-1. Avaa `smart-timer`-projekti, jos se ei ole jo auki.
+1. Avaa `smart-timer` projekti, jos se ei ole jo avoinna.
 
-1. Lisää seuraavat kirjastoriippuvuudet `platformio.ini`-tiedostoon, jotta voit käyttää WiFi-yhteyttä ja käsitellä JSON-dataa:
+1. Lisää seuraavat kirjastoriippuvuudet `platformio.ini` tiedostoon, jotta voit käyttää WiFiä ja käsitellä JSON-tietoja:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Lisää seuraava koodi `config.h`-otsikkotiedostoon:
+1. Lisää seuraava koodi `config.h` otsikkotiedostoon:
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -35,13 +35,13 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
 
     Korvaa `<SSID>` ja `<PASSWORD>` WiFi-yhteytesi vastaavilla arvoilla.
 
-    Korvaa `<API_KEY>` puhepalveluresurssisi API-avaimella. Korvaa `<LOCATION>` sijainnilla, jonka valitsit luodessasi puhepalveluresurssin.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Korvaa `<LANGUAGE>` kielen paikallisella nimellä, esimerkiksi `en-GB` englannille tai `zn-HK` kantonille. Löydät tuettujen kielten ja niiden paikalliset nimet [Microsoftin dokumentaatiosta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    `TOKEN_URL`-vakio on tokenin myöntäjän URL ilman sijaintia. Tämä yhdistetään sijaintiin myöhemmin, jotta saadaan täydellinen URL.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Aivan kuten Custom Vision -yhteydessä, sinun täytyy käyttää HTTPS-yhteyttä yhdistääksesi tokenin myöntämispalveluun. Lisää `config.h`-tiedoston loppuun seuraava koodi:
+1. Kuten yhdistettäessä Custom Visioniin, sinun on käytettävä HTTPS-yhteyttä muodostaaksesi yhteyden tunnuksen myöntävään palveluun. Lisää koodin loppuun `config.h`seuraava koodi:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Tämä on sama varmenne, jota käytit yhdistäessäsi Custom Visioniin.
+    Tämä on sama varmenne, jota käytit muodostaessasi yhteyden Custom Visioniin.
 
-1. Lisää WiFi-otsikkotiedoston ja config-otsikkotiedoston sisällytys `main.cpp`-tiedoston alkuun:
+1. Lisää WiFi-otsikkotiedoston ja määritysotsikkotiedoston sisällytykset tiedoston `main.cpp` alkuun:
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     #include "config.h"
     ```
 
-1. Lisää koodi WiFi-yhteyden muodostamiseksi `main.cpp`-tiedostoon `setup`-funktion yläpuolelle:
+1. Lisää WiFi-yhteyden muodostava koodi `main.cpp` -osioon `setup` funktion yläpuolelle:
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Kutsu tätä funktiota `setup`-funktiossa sen jälkeen, kun sarjayhteys on muodostettu:
+1. Kutsu tätä funktiota `setup` funktiossa sen jälkeen, kun sarjayhteys on muodostettu:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Luo uusi otsikkotiedosto `src`-kansioon nimeltä `speech_to_text.h`. Lisää tähän otsikkotiedostoon seuraava koodi:
+1. Luo uusi otsikkotiedosto `src` kansioon nimellä `speech_to_text.h`. Lisää seuraava koodi tähän otsikkotiedostoon:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     SpeechToText speechToText;
     ```
 
-    Tämä sisältää tarvittavat otsikkotiedostot HTTP-yhteyttä, konfiguraatiota ja `mic.h`-otsikkotiedostoa varten, ja määrittelee luokan nimeltä `SpeechToText`, ennen kuin luo instanssin tästä luokasta myöhempää käyttöä varten.
+    Tämä sisältää joitakin HTTP-yhteyden ja määritysten edellyttämiä otsikkotiedostoja sekä `mic.h` otsikkotiedoston ja määrittelee luokan nimeltä `SpeechToText`, minkä jälkeen kyseisestä luokasta luodaan myöhemmin käytettävä instanssi.
 
-1. Lisää seuraavat kaksi kenttää tämän luokan `private`-osioon:
+1. Lisää seuraavat kaksi kenttää luokan `private` osioon:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    `_token_client` on HTTPS-yhteyttä käyttävä WiFi Client, jota käytetään käyttöoikeustunnuksen hankkimiseen. Tämä tunnus tallennetaan sitten `_access_token`-muuttujaan.
+    on `_token_client` HTTPS:ää käyttävä WiFi-asiakasohjelma, jota käytetään käyttöoikeustunnuksen hakemiseen. Tunnus tallennetaan tämän jälkeen muuttujaan `_access_token`.
 
-1. Lisää seuraava metodi luokan `private`-osioon:
+1. Lisää seuraava metodi `private` osioon:
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-    Tämä koodi rakentaa URL:n tokenin myöntäjän API:lle käyttäen puhepalveluresurssin sijaintia. Se luo `HTTPClient`-instanssin verkkopyyntöä varten, asettaen sen käyttämään WiFi Clientia, joka on konfiguroitu token-päätepisteen varmenteella. Se asettaa API-avaimen pyynnön otsikkoon. Lopuksi käyttöoikeustunnus palautetaan.
+    Tämä koodi muodostaa tunnuksen myöntävän API:n URL-osoitteen puheresurssin sijainnin perusteella. Sen jälkeen se luo `HTTPClient` verkkoilmoituksen tekemistä varten ja määrittää sen käyttämään WiFi-asiakasohjelmaa, joka on määritetty tunnuksen päätepisteen varmenteella. Se asettaa API-avaimen kutsun otsakkeeksi. Sen jälkeen se lähettää POST-pyynnön varmenteen hakemiseksi ja yrittää uudelleen, jos virheitä ilmenee. Lopuksi se palauttaa käyttöoikeustunnuksen.
 
-1. Lisää `public`-osioon metodi käyttöoikeustunnuksen hakemiseksi. Tätä tarvitaan myöhemmissä oppitunneissa tekstin muuntamiseksi puheeksi.
+1. Lisää `public` osioon metodi käyttöoikeustunnuksen hakemista varten. Tätä tarvitaan myöhemmissä oppitunneissa tekstin muuntamiseen puheeksi.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Lisää `public`-osioon `init`-metodi, joka asettaa token-clientin:
+1. Lisää `public` osioon `init` metodi, joka määrittää tunnusasiakasohjelman:
 
     ```cpp
     void init()
@@ -199,23 +199,23 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-    Tämä asettaa varmenteen WiFi Clientille ja hakee käyttöoikeustunnuksen.
+    Tämä asettaa varmenteen WiFi-asiakasohjelmaan ja hakee sitten käyttöoikeustunnuksen.
 
-1. Lisää tämä uusi otsikkotiedosto `main.cpp`-tiedoston sisällytysdirektiiveihin:
+1. Lisää tiedostossa `main.cpp`tämä uusi otsikkotiedosto sisällytysdirektiiveihin:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Alusta `SpeechToText`-luokka `setup`-funktion lopussa, `mic.init`-kutsun jälkeen mutta ennen kuin `Ready` kirjoitetaan sarjamonitoriin:
+1. Alusta luokan `SpeechToText` instanssi `setup` funktion lopussa, `mic.init` kutsun jälkeen mutta ennen kuin `Ready` kirjoitetaan sarjamonitoriin:
 
     ```cpp
     speechToText.init();
     ```
 
-### Tehtävä - lue ääni flash-muistista
+### Tehtävä – lue ääni flash-muistista
 
-1. Oppitunnin aiemmassa osassa ääni tallennettiin flash-muistiin. Tämä ääni täytyy lähettää Speech Services REST API:lle, joten se täytyy lukea flash-muistista. Sitä ei voida ladata muistiin kokonaisuudessaan, koska se olisi liian suuri. `HTTPClient`-luokka, joka tekee REST-kutsuja, voi suoratoistaa dataa käyttämällä Arduino Streamia - luokkaa, joka voi ladata dataa pienissä paloissa ja lähettää palat yksi kerrallaan osana pyyntöä. Joka kerta kun kutsut `read`-metodia streamissa, se palauttaa seuraavan datalohkon. Arduino-stream voidaan luoda lukemaan flash-muistista. Luo uusi tiedosto nimeltä `flash_stream.h` `src`-kansioon ja lisää siihen seuraava koodi:
+1. Tämän oppitunnin aiemmassa osassa ääni tallennettiin flash-muistiin. Ääni on lähetettävä Speech Services -palvelun REST-rajapintaan, joten se on luettava flash-muistista. Sitä ei voi ladata muistiin puskuriin, koska se olisi liian suuri. REST-kutsuja tekevä `HTTPClient` luokka voi siirtää tietoja Arduino Streamin avulla. Se on luokka, joka voi ladata tietoja pieninä paloina ja lähettää palat yksi kerrallaan osana pyyntöä. Aina kun kutsut virran `read` metodia, se palauttaa seuraavan tietolohkon. Voit luoda Arduino-virran, joka lukee tietoja flash-muistista. Luo uusi tiedosto nimeltä `flash_stream.h` kansioon `src` ja lisää siihen seuraava koodi:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     };
     ```
 
-    Tämä määrittelee `FlashStream`-luokan, joka periytyy Arduino `Stream`-luokasta. Tämä on abstrakti luokka - perityt luokat täytyy toteuttaa muutama metodi ennen kuin luokka voidaan instansioida, ja nämä metodit määritellään tässä luokassa.
+    Tämä määrittelee `FlashStream` luokan, joka periytyy Arduino `Stream` luokasta. Kyseessä on abstrakti luokka: siitä johdettujen luokkien on toteutettava muutamia metodeja, ennen kuin luokasta voidaan luoda instanssi. Nämä metodit määritellään tässä luokassa.
 
-    ✅ Lue lisää Arduino Streamista [Arduino Stream -dokumentaatiosta](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Lisää seuraavat kentät luokan `private`-osioon:
+1. Lisää seuraavat kentät `private` osioon:
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Tämä määrittelee väliaikaisen puskurin flash-muistista luetun datan tallentamiseen, sekä kentät nykyisen lukuposition, flash-muistin osoitteen ja flash-muistilaitteen tallentamiseen.
+    Tämä määrittelee väliaikaisen puskurin flash-muistista luettujen tietojen tallentamista varten sekä kentät, joihin tallennetaan puskurista luettaessa käytettävä nykyinen sijainti, flash-muistista luettava nykyinen osoite ja flash-muistilaite.
 
-1. Lisää `private`-osioon seuraava metodi:
+1. Lisää `private` osioon seuraava metodi:
 
     ```cpp
     void populateBuffer()
@@ -276,11 +276,11 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-    Tämä koodi lukee flash-muistista nykyisessä osoitteessa ja tallentaa datan puskurin. Se sitten kasvattaa osoitetta, joten seuraava kutsu lukee seuraavan muistilohkon. Puskurin koko perustuu suurimpaan lohkoon, jonka `HTTPClient` lähettää REST API:lle kerralla.
+    Tämä koodi lukee tietoja flash-muistista nykyisestä osoitteesta ja tallentaa tiedot puskuriin. Sen jälkeen osoitetta kasvatetaan, jotta seuraava kutsu lukee seuraavan muistilohkon. Puskurin koko määräytyy suurimman tietopalan mukaan, jonka `HTTPClient` lähettää REST-rajapintaan kerralla.
 
-    > 💁 Flash-muistin tyhjentäminen täytyy tehdä viljakoossa, mutta lukeminen ei.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
-1. Lisää luokan `public`-osioon konstruktori:
+1. Lisää tämän luokan `public` osioon konstruktori:
 
     ```cpp
     FlashStream()
@@ -293,9 +293,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-    Tämä konstruktori asettaa kaikki kentät aloittamaan lukemisen flash-muistilohkon alusta ja lataa ensimmäisen datalohkon puskurin.
+    Tämä konstruktori määrittää kaikki kentät niin, että lukeminen alkaa flash-muistilohkon alusta, ja lataa ensimmäisen tietopalan puskuriin.
 
-1. Toteuta `write`-metodi. Tämä stream lukee vain dataa, joten tämä voi tehdä ei mitään ja palauttaa 0:
+1. Toteuta `write` metodi. Tämä virta lukee vain tietoja, joten metodi ei tee mitään ja palauttaa arvon 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Toteuta `peek`-metodi. Tämä palauttaa datan nykyisessä positiossa siirtämättä streamia eteenpäin. `peek`-kutsut palauttavat aina saman datan, kunnes streamista luetaan dataa.
+1. Toteuta `peek` metodi. Se palauttaa nykyisessä sijainnissa olevan tiedon siirtämättä virran sijaintia. Metodin `peek` toistuva kutsuminen palauttaa aina samat tiedot, kunhan virrasta ei lueta mitään.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Toteuta `available`-funktio. Tämä palauttaa, kuinka monta tavua streamista voidaan lukea, tai -1, jos stream on valmis. Tämän luokan tapauksessa maksimimäärä on enintään HTTPClientin lohkokoko. Kun streamia käytetään HTTPClientissa, se kutsuu tätä funktiota nähdäkseen, kuinka paljon dataa on saatavilla, ja pyytää sitten sen verran dataa lähetettäväksi REST API:lle. Emme halua, että jokainen lohko on suurempi kuin HTTPClientin lohkokoko, joten jos enemmän on saatavilla, palautetaan lohkokoko. Jos vähemmän, palautetaan saatavilla oleva määrä. Kun kaikki data on suoratoistettu, palautetaan -1.
+1. Toteuta `available` funktio. Se palauttaa, kuinka monta tavua virrasta voidaan lukea, tai arvon -1, jos virta on valmis. Tässä luokassa enimmäismäärä ei voi olla suurempi kuin HTTPClientin tietopalakoko. Kun virtaa käytetään HTTP-asiakasohjelmassa, se kutsuu tätä funktiota tarkistaakseen, kuinka paljon tietoa on saatavilla, ja pyytää sitten kyseisen määrän lähetettäväksi REST-rajapintaan. Emme halua, että yksittäinen tietopala ylittää HTTP-asiakasohjelman tietopalakoon, joten jos tietoa on tätä enemmän, palautetaan tietopalan koko. Jos tietoa on vähemmän, palautetaan saatavilla oleva määrä. Kun kaikki tiedot on siirretty, palautetaan -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Toteuta `read`-metodi palauttamaan seuraava tavu puskurista, kasvattaen positiota. Jos positio ylittää puskurin koon, se täyttää puskurin seuraavalla lohkolla flash-muistista ja nollaa position.
+1. Toteuta `read` metodi, joka palauttaa puskurin seuraavan tavun ja kasvattaa sijaintia. Jos sijainti ylittää puskurin koon, metodi täyttää puskurin seuraavalla flash-muistista luettavalla lohkolla ja nollaa sijainnin.
 
     ```cpp
     virtual int read()
@@ -346,15 +346,15 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Lisää `speech_to_text.h`-otsikkotiedostoon sisällytysdirektiivi tälle uudelle otsikkotiedostolle:
+1. Lisää `speech_to_text.h` otsikkotiedostoon tämän uuden otsikkotiedoston sisällytysdirektiivi:
 
     ```cpp
     #include "flash_stream.h"
     ```
 
-### Tehtävä - muunna puhe tekstiksi
+### Tehtävä – muunna puhe tekstiksi
 
-1. Puhe voidaan muuntaa tekstiksi lähettämällä ääni puhepalveluun REST API:n kautta. Tämä REST API käyttää eri varmennetta kuin tokenin myöntäjä, joten lisää seuraava koodi `config.h`-otsikkotiedostoon määrittämään tämä varmenne:
+1. Puhe voidaan muuntaa tekstiksi lähettämällä ääni puhepalveluun REST-rajapinnan kautta. Tällä REST-rajapinnalla on eri varmenne kuin tunnuksen myöntävällä palvelulla, joten lisää seuraava koodi `config.h` otsikkotiedostoon tämän varmenteen määrittelemiseksi:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Lisää tähän tiedostoon vakio puhe-URL:lle ilman sijaintia. Tämä yhdistetään sijaintiin ja kieleen myöhemmin täydellisen URL:n saamiseksi.
+1. Lisää tähän tiedostoon vakio, joka sisältää puhepalvelun URL-osoitteen ilman sijaintia. Sijainti ja kieli lisätään myöhemmin, jotta saadaan muodostettua koko URL-osoite.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. Lisää `speech_to_text.h`-otsikkotiedostoon `private`-osioon kenttä WiFi Clientille, joka käyttää puhevarmennetta:
+1. Määrittele tiedoston `speech_to_text.h` otsikkotiedoston `private` osiossa `SpeechToText` luokkaan WiFi-asiakasohjelman kenttä, joka käyttää puhepalvelun varmennetta:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. Aseta varmenne tälle WiFi Clientille `init`-metodissa:
+1. Aseta metodissa `init` varmenne tälle WiFi-asiakasohjelmalle:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Lisää seuraava koodi `SpeechToText`-luokan `public`-osioon määrittämään metodi puheen muuntamiseksi tekstiksi:
+1. Lisää seuraava koodi luokan `public` osioon `SpeechToText` puheen tekstiksi muuntavan metodin määrittelemiseksi:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-1. Lisää tähän metodiin seuraava koodi luomaan HTTPClient WiFi Clientilla, joka on konfiguroitu puhevarmenteella, ja käyttämään puhe-URL:ää, joka on asetettu sijainnilla ja kielellä:
+1. Lisää tähän metodiin seuraava koodi, jolla luodaan HTTP-asiakasohjelma. Se käyttää puhepalvelun varmenteella määritettyä WiFi-asiakasohjelmaa sekä puhepalvelun URL-osoitetta, johon on asetettu sijainti ja kieli:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     httpClient.begin(_speech_client, url);
     ```
 
-1. Jotkut otsikot täytyy asettaa yhteydelle:
+1. Yhteydelle on asetettava joitakin otsakkeita:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Tämä asettaa otsikot käyttöoikeustunnukselle, äänen formaatille näytteenottotaajuuden mukaan ja määrittää, että asiakas odottaa tuloksen JSON-muodossa.
+    Tämä asettaa otsakkeet käyttöoikeustunnusta käyttävää todennusta ja näytteenottotaajuutta käyttävää äänimuotoa varten sekä määrittää, että asiakasohjelma odottaa tulosta JSON-muodossa.
 
-1. Tämän jälkeen lisää seuraava koodi tekemään REST API -kutsu:
+1. Lisää tämän jälkeen seuraava koodi REST-rajapintakutsun tekemiseksi:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,7 +452,7 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     Serial.println("Speech sent!");
     ```
 
-    Tämä luo `FlashStream`-instanssin ja käyttää sitä datan suoratoistamiseen REST API:lle.
+    Tämä luo olion `FlashStream` ja käyttää sitä tietojen siirtämiseen REST-rajapintaan.
 
 1. Lisää tämän alle seuraava koodi:
 
@@ -485,13 +485,13 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
 
     Tämä koodi tarkistaa vastauskoodin.
 
-    Jos koodi on 200, joka tarkoittaa onnistumista, tulos haetaan, dekoodataan JSON-muodosta, ja `DisplayText`-ominaisuus asetetaan `text`-muuttujaan. Tämä ominaisuus sisältää puheen tekstiversion.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Jos vastauskoodi on 401, käyttöoikeustunnus on vanhentunut (nämä tunnukset kestävät vain 10 minuuttia). Uusi käyttöoikeustunnus pyydetään, ja kutsu tehdään uudelleen.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Muussa tapauksessa virhe lähetetään sarjamonitoriin, ja `text` jätetään tyhjäksi.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Lisää tämän metodin loppuun seuraava koodi sulkemaan HTTPClient ja palauttamaan tekstin:
+1. Lisää tämän metodin loppuun seuraava koodi HTTP-asiakasohjelman sulkemista ja tekstin palauttamista varten:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     return text;
     ```
 
-1. Kutsu tätä uutta `convertSpeechToText`-metodia `processAudio`-funktiossa `main.cpp`-tiedostossa ja kirjaa puhe sarjamonitoriin:
+1. Kutsu tiedostossa `main.cpp` tätä uutta `convertSpeechToText` metodia funktion `processAudio` sisällä ja tulosta sitten puhe sarjamonitoriin:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Rakenna tämä koodi, lataa se Wio Terminal -laitteeseesi ja testaa sitä sarjamonitorin kautta. Kun näet `Ready` sarjamonitorissa, paina C-painiketta (vasemmanpuoleinen painike, lähimpänä virtakytkintä) ja puhu. 4 sekuntia ääntä tallennetaan ja muunnetaan tekstiksi.
+1. Rakenna tämä koodi, lataa se Wio Terminal -laitteeseesi ja testaa se sarjamonitorin avulla. Kun näet `Ready` sarjamonitorissa, paina C-painiketta (vasemmanpuoleista painiketta, joka on lähimpänä virtakytkintä)ja puhu. Ääntä tallennetaan 4 sekunnin ajan, minkä jälkeen se muunnetaan tekstiksi.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Löydät tämän koodin [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Puhe tekstiksi -ohjelmasi onnistui!
+😀 Puheen muuntaminen tekstiksi onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,70 +1,70 @@
-# Pima joto - Wio Terminal
+# Pima halijoto - Wio Terminal
 
-Katika sehemu hii ya somo, utaongeza kihisi cha joto kwenye Wio Terminal yako, na kusoma thamani za joto kutoka kwake.
+Katika sehemu hii ya somo, utaongeza kihisi cha halijoto kwenye Wio Terminal yako, na kusoma thamani za halijoto kutoka humo.
 
 ## Vifaa
 
-Wio Terminal inahitaji kihisi cha joto.
+Wio Terminal inahitaji kihisi cha halijoto.
 
-Kihisi utakachotumia ni [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kinachochanganya vihisi viwili katika kifurushi kimoja. Hiki ni maarufu sana, na kuna vihisi vingi vinavyopatikana kibiashara vinavyounganisha joto, unyevunyevu, na wakati mwingine shinikizo la anga. Sehemu ya kihisi cha joto ni thermistor ya negative temperature coefficient (NTC), thermistor ambapo upinzani hupungua kadri joto linavyoongezeka.
+Kihisi utakachotumia ni [kihisi cha unyevu na halijoto cha DHT11](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), kinachounganisha vihisi 2 katika kifurushi kimoja. Hiki kinatumika sana, huku vihisi kadhaa vinavyopatikana kibiashara vikiunganisha halijoto, unyevu na wakati mwingine shinikizo la angahewa. Sehemu ya kihisi cha halijoto ni kipingamizi chenye mgawo hasi wa halijoto (NTC) thermistor, yaani thermistor ambayo upinzani wake hupungua halijoto inapoongezeka.
 
-Hiki ni kihisi cha kidijitali, kwa hivyo kina ADC ya ndani inayounda ishara ya kidijitali inayobeba data ya joto na unyevunyevu ambayo microcontroller inaweza kusoma.
+Hiki ni kihisi cha dijitali, kwa hiyo kina ADC iliyojengewa ndani ili kutoa mawimbi ya dijitali yenye data ya halijoto na unyevu ambayo kidhibiti kidogo kinaweza kusoma.
 
-### Unganisha kihisi cha joto
+### Unganisha kihisi cha halijoto
 
-Kihisi cha joto cha Grove kinaweza kuunganishwa kwenye bandari ya kidijitali ya Wio Terminal.
+Kihisi cha halijoto cha Grove kinaweza kuunganishwa kwenye lango la dijitali la Wio Terminal.
 
-#### Kazi - unganisha kihisi cha joto
+#### Kazi - unganisha kihisi cha halijoto
 
-Unganisha kihisi cha joto.
+Unganisha kihisi cha halijoto.
 
-![Kihisi cha joto cha Grove](../../../../../translated_images/sw/grove-dht11.07f8eafceee17004.webp)
+![Kihisi cha halijoto cha Grove](../../../../../translated_images/sw/grove-dht11.07f8eafceee17004.webp)
 
-1. Ingiza mwisho mmoja wa kebo ya Grove kwenye soketi ya kihisi cha unyevunyevu na joto. Itaingia kwa njia moja tu.
+1. Chomeka mwisho mmoja wa kebo ya Grove kwenye tundu la kihisi cha unyevu na halijoto. Inaweza kuchomekwa upande mmoja tu.
 
-1. Ukiwa na Wio Terminal imekatwa kutoka kwa kompyuta yako au chanzo kingine cha nguvu, unganisha mwisho mwingine wa kebo ya Grove kwenye soketi ya kulia ya Grove kwenye Wio Terminal ukiangalia skrini. Hii ni soketi iliyo mbali zaidi na kitufe cha nguvu.
+1. Wio Terminal ikiwa haijaunganishwa kwenye kompyuta yako au chanzo kingine cha umeme, unganisha mwisho mwingine wa kebo ya Grove kwenye tundu la Grove lililo upande wa kulia wa Wio Terminal unapoitazama skrini. Hili ndilo tundu lililo mbali zaidi na kitufe cha kuwasha.
 
-![Kihisi cha joto cha Grove kimeunganishwa kwenye soketi ya kulia](../../../../../translated_images/sw/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Kihisi cha halijoto cha Grove kimeunganishwa kwenye tundu la kulia](../../../../../translated_images/sw/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## Programu ya kihisi cha joto
+## Panga kihisi cha halijoto
 
-Sasa Wio Terminal inaweza kupangwa kutumia kihisi cha joto kilichounganishwa.
+Sasa Wio Terminal inaweza kupangwa ili kutumia kihisi cha halijoto kilichounganishwa.
 
-### Kazi - panga kihisi cha joto
+### Kazi: panga kihisi cha halijoto
 
 Panga kifaa.
 
-1. Unda mradi mpya wa Wio Terminal ukitumia PlatformIO. Uite mradi huu `temperature-sensor`. Ongeza msimbo kwenye kazi ya `setup` ili kusanidi bandari ya serial.
+1. Unda mradi mpya kabisa wa Wio Terminal ukitumia PlatformIO. Uite mradi huu `temperature-sensor`. Ongeza msimbo katika `setup` kazi ya kusanidi lango la seriali.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda mradi wa PlatformIO katika mradi wa 1, somo la 1 ikiwa unahitaji](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda mradi wa PlatformIO katika mradi wa 1, somo la 1 ikihitajika](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Ongeza utegemezi wa maktaba ya Seeed Grove Humidity and Temperature sensor kwenye faili ya mradi `platformio.ini`:
+1. Ongeza utegemezi wa maktaba ya kihisi cha unyevu na halijoto cha Seeed Grove kwenye faili ya mradi `platformio.ini` faili:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuongeza maktaba kwenye mradi wa PlatformIO katika mradi wa 1, somo la 4 ikiwa unahitaji](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kuongeza maktaba kwenye mradi wa PlatformIO katika mradi wa 1, somo la 4 ikihitajika](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Ongeza maagizo yafuatayo ya `#include` juu ya faili, chini ya `#include <Arduino.h>` iliyopo:
+1. Ongeza `#include` maelekezo yafuatayo juu ya faili, chini ya yaliyopo `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Hii inaingiza faili zinazohitajika kuingiliana na kihisi. Faili ya kichwa `DHT.h` ina msimbo wa kihisi chenyewe, na kuongeza faili ya kichwa `SPI.h` inahakikisha msimbo unaohitajika kuzungumza na kihisi umeunganishwa wakati programu inakompailiwa.
+    Hii huingiza faili zinazohitajika ili kuwasiliana na kihisi. Faili ya `DHT.h` kichwa ina msimbo wa kihisi chenyewe, na kuongeza faili ya `SPI.h` kichwa huhakikisha kuwa msimbo unaohitajika kuwasiliana na kihisi unaunganishwa wakati programu inakusanywa.
 
-1. Kabla ya kazi ya `setup`, tangaza kihisi cha DHT:
+1. Kabla ya`setup` kazi, tangaza kihisi cha DHT:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Hii inatangaza mfano wa darasa la `DHT` linalosimamia kihisi cha **D**igital **H**umidity na **T**emperature. Hii imeunganishwa kwenye bandari `D0`, soketi ya kulia ya Grove kwenye Wio Terminal. Parameta ya pili inaambia msimbo kuwa kihisi kinachotumika ni kihisi cha *DHT11* - maktaba unayotumia inaunga mkono aina nyingine za kihisi hiki.
+    Hii hutangaza mfano wa `DHT` darasa linalosimamia kihisi cha **Dij**itali **U**nyevu na **H**alijoto `D0`, tundu la Grove lililo upande wa kulia wa Wio Terminal. Kigezo cha pili huiambia msimbo aina ya kihisi kinachotumika, ambacho ni *DHT11* sensor - maktaba unayotumia inasaidia aina nyingine za kihisi hiki.
 
-1. Katika kazi ya `setup`, ongeza msimbo wa kusanidi muunganisho wa serial:
+1. Katika kazi ya `setup` ongeza msimbo wa kusanidi muunganisho wa seriali:
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Panga kifaa.
     }
     ```
 
-1. Mwishoni mwa kazi ya `setup`, baada ya `delay` ya mwisho, ongeza mwito wa kuanzisha kihisi cha DHT:
+1. Mwishoni mwa kazi ya `setup` , baada ya ya mwisho `delay`, ongeza mwito wa kuanzisha kihisi cha DHT:
 
     ```cpp
     dht.begin();
     ```
 
-1. Katika kazi ya `loop`, ongeza msimbo wa kuita kihisi na kuchapisha joto kwenye bandari ya serial:
+1. Katika kazi ya `loop` ongeza msimbo wa kuita kihisi na kuchapisha halijoto kwenye lango la seriali:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Panga kifaa.
     }
     ```
 
-    Msimbo huu unatangaza safu tupu ya floats 2, na kuipitisha kwenye mwito wa `readTempAndHumidity` kwenye mfano wa `DHT`. Mwito huu unajaza safu na thamani 2 - unyevunyevu unaingia kwenye kipengele cha 0 cha safu (kumbuka katika C++ safu ni 0-based, kwa hivyo kipengele cha 0 ni 'cha kwanza' katika safu), na joto linaingia kwenye kipengele cha 1.
+    Msimbo huu hutangaza safu tupu yenye thamani 2 za aina ya float, na kuipitisha kwenye mwito wa `readTempAndHumidity` kwenye mfano wa `DHT` . Mwito huu hujaza safu kwa thamani 2 - unyevu huwekwa kwenye kipengee cha 0 cha safu (kumbuka kuwa katika C++, faharasa ya safu huanzia 0, kwa hiyo kipengee cha 0 ndicho kipengee cha 'kwanza' kwenye safu), na halijoto huwekwa kwenye kipengee cha 1.
 
-    Joto linasomwa kutoka kipengele cha 1 cha safu, na kuchapishwa kwenye bandari ya serial.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Joto linasomwa kwa Celsius. Kwa Wamarekani, kubadilisha hili kuwa Fahrenheit, gawanya thamani ya Celsius iliyosomwa kwa 5, kisha zidisha kwa 9, kisha ongeza 32. Kwa mfano, usomaji wa joto wa 20°C unakuwa ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. Jenga na pakia msimbo kwenye Wio Terminal.
+1. Jenga msimbo na upakie kwenye Wio Terminal.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda mradi wa PlatformIO katika mradi wa 1, somo la 1 ikiwa unahitaji](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda mradi wa PlatformIO katika mradi wa 1, somo la 1 ikihitajika](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Baada ya kupakiwa, unaweza kufuatilia joto ukitumia serial monitor:
+1. Baada ya kupakia, unaweza kufuatilia halijoto ukitumia kifuatiliaji cha seriali:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Panga kifaa.
     Temperature: 24.00°C
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Programu yako ya kihisi cha joto imefanikiwa!
+😀 Programu yako ya kihisi cha halijoto imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, inashauriwa kutumia huduma ya mtafsiri wa kibinadamu mtaalamu. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

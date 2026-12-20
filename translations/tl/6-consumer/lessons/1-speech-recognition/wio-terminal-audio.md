@@ -1,26 +1,26 @@
-# Mag-record ng Audio - Wio Terminal
+# Kumuha ng audio - Wio Terminal
 
-Sa bahaging ito ng aralin, magsusulat ka ng code upang mag-record ng audio gamit ang iyong Wio Terminal. Ang pag-record ng audio ay kokontrolin gamit ang isa sa mga button sa itaas ng Wio Terminal.
+Sa bahaging ito ng aralin, magsusulat ka ng code para kumuha ng audio sa iyong Wio Terminal. Kokontrolin ang pagkuha ng audio gamit ang isa sa mga button sa itaas ng Wio Terminal.
 
-## I-program ang device upang mag-record ng audio
+## I-program ang device para kumuha ng audio
 
-Maaari kang mag-record ng audio mula sa mikropono gamit ang C++ code. Ang Wio Terminal ay may 192KB lamang ng RAM, na hindi sapat upang mag-record ng higit sa ilang segundo ng audio. Mayroon din itong 4MB ng flash memory, kaya maaaring gamitin ito upang i-save ang na-record na audio.
+Maaari kang kumuha ng audio mula sa mikropono gamit ang C++ code. 192KB lang ang RAM ng Wio Terminal, na hindi sapat para kumuha ng audio nang higit sa ilang segundo. Mayroon din itong 4MB na flash memory, kaya maaari mo itong gamitin sa halip at i-save rito ang nakuhang audio.
 
-Ang built-in na mikropono ay nagre-record ng analog signal, na kino-convert sa digital signal na magagamit ng Wio Terminal. Kapag nagre-record ng audio, kailangang makuha ang data sa tamang oras - halimbawa, upang mag-record ng audio sa 16KHz, kailangang mag-record ng audio nang eksaktong 16,000 beses bawat segundo, na may pantay na pagitan sa pagitan ng bawat sample. Sa halip na gamitin ang iyong code upang gawin ito, maaari mong gamitin ang direct memory access controller (DMAC). Ito ay isang circuitry na maaaring kumuha ng signal mula sa isang lugar at magsulat sa memorya, nang hindi naaabala ang code na tumatakbo sa processor.
+Kumukuha ang built-in na mikropono ng analog signal, na kino-convert sa digital signal na magagamit ng Wio Terminal. Kapag kumukuha ng audio, kailangang makuha ang data sa tamang oras—halimbawa, para kumuha ng audio sa 16KHz, kailangang kumuha ng audio nang eksaktong 16,000 beses bawat segundo, na may magkakapantay na pagitan sa bawat sample. Sa halip na gamitin ang iyong code para gawin ito, maaari mong gamitin ang direct memory access controller (DMAC). Ito ay circuitry na kayang kumuha ng signal mula sa isang lugar at isulat ito sa memorya, nang hindi naaantala ang code na tumatakbo sa processor.
 
-✅ Basahin pa ang tungkol sa DMA sa [direct memory access page sa Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Magbasa pa tungkol sa DMA sa [pahina ng direct memory access sa Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Ang audio mula sa mikropono ay dumadaan sa ADC papunta sa DMAC. Isinusulat ito sa isang buffer. Kapag puno na ang buffer na ito, ito ay pinoproseso at ang DMAC ay nagsusulat sa pangalawang buffer](../../../../../translated_images/tl/dmac-adc-buffers.4509aee49145c90b.webp)
+![Dumadaan ang audio mula sa mikropono papunta sa ADC at pagkatapos ay sa DMAC. Isinusulat ito sa isang buffer. Kapag puno na ang buffer na ito, pinoproseso ito at nagsusulat naman ang DMAC sa pangalawang buffer](../../../../../translated_images/tl/dmac-adc-buffers.4509aee49145c90b.webp)
 
-Ang DMAC ay maaaring mag-record ng audio mula sa ADC sa mga nakatakdang pagitan, tulad ng 16,000 beses bawat segundo para sa 16KHz na audio. Maaari nitong isulat ang na-record na data sa isang pre-allocated na memory buffer, at kapag puno na ito, gagawin itong available sa iyong code upang iproseso. Ang paggamit ng memoryang ito ay maaaring magdulot ng pagkaantala sa pag-record ng audio, ngunit maaari kang mag-set up ng maraming buffer. Ang DMAC ay nagsusulat sa buffer 1, pagkatapos kapag puno na ito, ipinaalam nito sa iyong code upang iproseso ang buffer 1, habang ang DMAC ay nagsusulat sa buffer 2. Kapag puno na ang buffer 2, ipinaalam nito sa iyong code, at bumabalik sa pagsusulat sa buffer 1. Sa ganitong paraan, hangga't napoproseso mo ang bawat buffer nang mas mabilis kaysa sa oras na kinakailangan upang mapuno ang isa, hindi ka mawawalan ng data.
+Kayang kumuha ng audio ng DMAC mula sa ADC sa mga nakapirming pagitan, gaya ng 16,000 beses bawat segundo para sa 16KHz na audio. Maaari nitong isulat ang nakuhang data sa isang paunang inilaan na buffer ng memorya, at kapag puno na ito, maaari itong iproseso ng iyong code. Maaaring maantala ng paggamit sa memoryang ito ang pagkuha ng audio, pero maaari kang mag-set up ng maraming buffer. Nagsusulat ang DMAC sa buffer 1, at kapag puno na ito, inaabisuhan nito ang iyong code na iproseso ang buffer 1 habang nagsusulat naman ang DMAC sa buffer 2. Kapag puno na ang buffer 2, inaabisuhan nito ang iyong code at bumabalik sa pagsusulat sa buffer 1. Sa ganitong paraan, hangga't napoproseso mo ang bawat buffer sa panahong mas maikli sa oras na kailangan para mapuno ang isa, wala kang mawawalang data.
 
-Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang flash memory ay kailangang isulat gamit ang mga tinukoy na address, na nagsasaad kung saan isusulat at kung gaano kalaki ang isusulat, katulad ng pag-update ng isang array ng bytes sa memorya. Ang flash memory ay may granularity, ibig sabihin ang mga operasyon ng pag-erase at pagsusulat ay nakadepende hindi lamang sa pagiging fixed size, kundi pati na rin sa pag-align sa sukat na iyon. Halimbawa, kung ang granularity ay 4096 bytes at humiling ka ng pag-erase sa address 4200, maaaring ma-erase ang lahat ng data mula sa address 4096 hanggang 8192. Nangangahulugan ito na kapag isinulat mo ang audio data sa flash memory, kailangang ito ay nasa tamang laki ng mga chunks.
+Kapag nakuha na ang bawat buffer, maaari itong isulat sa flash memory. Kailangang isulat ang flash memory gamit ang mga tinukoy na address, kung saan tinutukoy kung saan magsusulat at kung gaano karami ang isusulat, katulad ng pag-update ng array ng mga byte sa memorya. May granularity ang flash memory, ibig sabihin, hindi lang nakadepende sa nakapirming laki ang mga operasyon sa pagbura at pagsusulat, kundi kailangan ding nakaayon ang mga ito sa laki na iyon. Halimbawa, kung 4096 byte ang granularity at hihilingin mong magbura sa address 4200, maaari nitong burahin ang lahat ng data mula address 4096 hanggang 8192. Ibig sabihin, kapag isinusulat mo ang audio data sa flash memory, kailangan itong hatiin sa mga chunk na may tamang laki.
 
 ### Gawain - i-configure ang flash memory
 
-1. Gumawa ng bagong Wio Terminal project gamit ang PlatformIO. Tawagin ang proyektong ito na `smart-timer`. Magdagdag ng code sa `setup` function upang i-configure ang serial port.
+1. Gumawa ng bagong Wio Terminal project gamit ang PlatformIO. Tawagin ang project na `smart-timer`. Idagdag ang code sa `setup` function para i-configure ang serial port.
 
-1. Idagdag ang sumusunod na mga library dependency sa `platformio.ini` file upang magkaroon ng access sa flash memory:
+1. Idagdag ang mga sumusunod na dependency ng library sa `platformio.ini` file para magamit ang flash memory:
 
     ```ini
     lib_deps =
@@ -35,9 +35,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     #include <SPI.h>
     ```
 
-    > 🎓 Ang SFUD ay nangangahulugang Serial Flash Universal Driver, at ito ay isang library na idinisenyo upang gumana sa lahat ng flash memory chips.
+    > 🎓 Ang ibig sabihin ng SFUD ay Serial Flash Universal Driver, at isa itong library na idinisenyong gumana sa lahat ng flash memory chip
 
-1. Sa `setup` function, idagdag ang sumusunod na code upang i-set up ang flash storage library:
+1. Sa `setup` function, idagdag ang sumusunod na code para i-set up ang flash storage library:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Ang code na ito ay mag-loop hanggang sa ma-initialize ang SFUD library, pagkatapos ay i-on ang fast reads. Ang built-in na flash memory ay maaaring ma-access gamit ang Queued Serial Peripheral Interface (QSPI), isang uri ng SPI controller na nagbibigay-daan sa tuloy-tuloy na pag-access sa pamamagitan ng queue na may minimal na paggamit ng processor. Ginagawa nitong mas mabilis ang pagbabasa at pagsusulat sa flash memory.
+    Umiikot ito hanggang ma-initialize ang SFUD library, at pagkatapos ay ino-on ang mabilisang pagbasa. Maa-access ang built-in na flash memory gamit ang Queued Serial Peripheral Interface (QSPI), isang uri ng SPI controller na nagbibigay-daan sa tuluy-tuloy na pag-access sa pamamagitan ng queue habang kaunti lang ang ginagamit na processor. Dahil dito, mas mabilis ang pagbasa at pagsusulat sa flash memory.
 
-1. Gumawa ng bagong file sa `src` folder na tinatawag na `flash_writer.h`.
+1. Gumawa ng bagong file sa `src` folder na pinangalanang `flash_writer.h`.
 
 1. Idagdag ang sumusunod sa itaas ng file na ito:
 
@@ -59,9 +59,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     #include <sfud.h>
     ```
 
-    Kasama rito ang ilang kinakailangang header files, kabilang ang header file para sa SFUD library upang makipag-ugnayan sa flash memory.
+    Isinasama nito ang ilang kinakailangang header file, kabilang ang header file para sa SFUD library na ginagamit sa pakikipag-ugnayan sa flash memory
 
-1. Mag-define ng isang class sa bagong header file na ito na tinatawag na `FlashWriter`:
+1. Mag-define ng class sa bagong header file na ito na pinangalanang `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     };
     ```
 
-1. Sa `private` section, idagdag ang sumusunod na code:
+1. Sa seksyong `private` idagdag ang sumusunod na code:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     const sfud_flash *_flash;
     ```
 
-    Ang code na ito ay nagde-define ng ilang fields para sa buffer na gagamitin upang mag-imbak ng data bago ito isulat sa flash memory. Mayroong byte array na `_sfudBuffer` upang isulat ang data, at kapag puno na ito, ang data ay isinusulat sa flash memory. Ang field na `_sfudBufferPos` ay nag-iimbak ng kasalukuyang lokasyon kung saan isusulat sa buffer na ito, at ang `_sfudBufferWritePos` ay nag-iimbak ng lokasyon sa flash memory kung saan isusulat. Ang `_flash` ay isang pointer sa flash memory kung saan isusulat - ang ilang microcontrollers ay may maraming flash memory chips.
+    Nagde-define ito ng ilang field para sa buffer na gagamitin sa pag-iimbak ng data bago ito isulat sa flash memory. May byte array na `_sfudBuffer`, kung saan isusulat ang data. Kapag puno na ito, isusulat ang data sa flash memory. Ang field na `_sfudBufferPos` ang nagtatago sa kasalukuyang lokasyong pagsusulatan sa buffer na ito, at ang `_sfudBufferWritePos` ang nagtatago sa lokasyon sa flash memory na pagsusulatan. `_flash` ay pointer sa flash memory na pagsusulatan—may ilang microcontroller na may maraming flash memory chip.
 
-1. Idagdag ang sumusunod na method sa `public` section upang i-initialize ang class na ito:
+1. Idagdag ang sumusunod na method sa seksyong `public` para i-initialize ang class na ito:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang method na ito ay nagko-configure sa flash memory sa Wio Terminal upang isulat dito, at i-set up ang buffers base sa grain size ng flash memory. Ito ay nasa isang `init` method, sa halip na constructor dahil kailangang tawagin ito pagkatapos ma-set up ang flash memory sa `setup` function.
+    Kino-configure nito ang flash memory sa Wio Terminal para sa pagsusulatan, at sine-set up ang mga buffer batay sa grain size ng flash memory. Nasa isang `init` method ito sa halip na constructor dahil kailangang tawagin ito matapos mai-set up ang flash memory sa `setup` function.
 
-1. Idagdag ang sumusunod na code sa `public` section:
+1. Idagdag ang sumusunod na code sa seksyong `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang code na ito ay nagde-define ng mga method upang magsulat ng bytes sa flash storage system. Gumagana ito sa pamamagitan ng pagsusulat sa isang in-memory buffer na tamang laki para sa flash memory, at kapag puno na ito, ito ay isinusulat sa flash memory, binubura ang anumang umiiral na data sa lokasyong iyon. Mayroon ding `flushSfudBuffer` upang isulat ang hindi kumpletong buffer, dahil ang data na na-record ay hindi eksaktong multiples ng grain size, kaya kailangang isulat ang huling bahagi ng data.
+    Nagde-define ang code na ito ng mga method para magsulat ng mga byte sa flash storage system. Gumagana ito sa pamamagitan ng pagsusulat sa isang in-memory buffer na may tamang laki para sa flash memory. Kapag puno na ito, isinusulat ito sa flash memory at binubura ang anumang umiiral na data sa lokasyong iyon. Mayroon ding `flushSfudBuffer` para magsulat ng hindi kumpletong buffer, dahil hindi magiging eksaktong multiple ng grain size ang nakukuhang data, kaya kailangang maisulat ang huling bahagi ng data.
 
-    > 💁 Ang huling bahagi ng data ay magsusulat ng karagdagang hindi kinakailangang data, ngunit ayos lang ito dahil tanging ang kinakailangang data lamang ang babasahin.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Gawain - i-set up ang pag-record ng audio
+### Gawain - i-set up ang pagkuha ng audio
 
-1. Gumawa ng bagong file sa `src` folder na tinatawag na `config.h`.
+1. Gumawa ng bagong file sa `src` folder na pinangalanang `config.h`.
 
 1. Idagdag ang sumusunod sa itaas ng file na ito:
 
@@ -153,19 +153,19 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     #define ADC_BUF_LEN 1600
     ```
 
-    Ang code na ito ay nagse-set up ng ilang constants para sa pag-record ng audio.
+    Nagse-set up ang code na ito ng ilang constant para sa pagkuha ng audio.
 
-    | Constant              | Value  | Deskripsyon |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Ang sample rate para sa audio. 16,000 ay 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Ang haba ng audio na ire-record. Ito ay naka-set sa 4 na segundo. Upang mag-record ng mas mahabang audio, taasan ang value na ito. |
-    | SAMPLES               | 64000  | Ang kabuuang bilang ng audio samples na ire-record. Naka-set sa sample rate * ang bilang ng segundo |
-    | BUFFER_SIZE           | 128044 | Ang laki ng audio buffer upang mag-record. Ang audio ay ire-record bilang isang WAV file, na may 44 bytes ng header, pagkatapos ay 128,000 bytes ng audio data (ang bawat sample ay 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | Ang laki ng buffers na gagamitin upang mag-record ng audio mula sa DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Kung sa tingin mo ay masyadong maikli ang 4 na segundo upang mag-request ng timer, maaari mong taasan ang `SAMPLE_LENGTH_SECONDS` value, at ang lahat ng iba pang values ay muling kakalkulahin.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Gumawa ng bagong file sa `src` folder na tinatawag na `mic.h`.
+1. Gumawa ng bagong file sa `src` folder na pinangalanang `mic.h`.
 
 1. Idagdag ang sumusunod sa itaas ng file na ito:
 
@@ -178,9 +178,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     #include "flash_writer.h"
     ```
 
-    Kasama rito ang ilang kinakailangang header files, kabilang ang `config.h` at `FlashWriter` header files.
+    Isinasama nito ang ilang kinakailangang header file, kabilang ang mga `config.h` at `FlashWriter` header file.
 
-1. Idagdag ang sumusunod upang mag-define ng isang `Mic` class na maaaring mag-record mula sa mikropono:
+1. Idagdag ang sumusunod para mag-define ng `Mic` class na kayang kumuha ng audio mula sa mikropono:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     Mic mic;
     ```
 
-    Ang class na ito ay kasalukuyang may ilang fields lamang upang subaybayan kung nagsimula na ang pag-record, at kung ang isang recording ay handa nang gamitin. Kapag na-set up ang DMAC, ito ay tuloy-tuloy na nagsusulat sa memory buffers, kaya ang `_isRecording` flag ay tumutukoy kung ang mga ito ay dapat iproseso o balewalain. Ang `_isRecordingReady` flag ay ise-set kapag ang kinakailangang 4 na segundo ng audio ay na-record na. Ang `_writer` field ay ginagamit upang i-save ang audio data sa flash memory.
+    Ilang field lang muna ang laman ng class na ito para subaybayan kung nagsimula na ang recording at kung handa nang gamitin ang isang recording. Kapag na-set up na ang DMAC, patuloy itong nagsusulat sa mga buffer ng memorya, kaya tinutukoy ng flag na `_isRecording` kung dapat iproseso o balewalain ang mga ito. Itatakda ang flag na `_isRecordingReady` kapag nakuha na ang kinakailangang 4 na segundo ng audio. Ginagamit ang field na `_writer` para i-save ang audio data sa flash memory.
 
-    Isang global variable ang ide-declare para sa isang instance ng `Mic` class.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Idagdag ang sumusunod na code sa `private` section ng `Mic` class:
+1. Idagdag ang sumusunod na code sa seksyong `private` ng `Mic` class:
 
     ```cpp
     typedef struct
@@ -315,9 +315,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Ang code na ito ay nagde-define ng isang `configureDmaAdc` method na nagko-configure sa DMAC, ikinokonekta ito sa ADC at sine-set ito upang mag-populate ng dalawang magkaibang alternating buffers, `_adc_buf_0` at `_adc_buf_1`.
+    Nagde-define ang code na ito ng `configureDmaAdc` method na nagko-configure sa DMAC, nagkokonekta rito sa ADC at sine-set up ito para maglagay ng data sa dalawang salit-salitang buffer, `_adc_buf_0` at `_adc_buf_0`.
 
-    > 💁 Isa sa mga downside ng microcontroller development ay ang pagiging kumplikado ng code na kinakailangan upang makipag-ugnayan sa hardware, dahil ang iyong code ay tumatakbo sa napakababang antas na direktang nakikipag-ugnayan sa hardware. Ang code na ito ay mas kumplikado kaysa sa isusulat mo para sa isang single-board computer o desktop computer dahil walang operating system na tutulong. May ilang libraries na magpapadali nito, ngunit mayroon pa ring maraming kumplikasyon.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
 1. Sa ibaba nito, idagdag ang sumusunod na code:
 
@@ -363,9 +363,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang code na ito ay nagde-define ng WAV header bilang isang struct na kumukuha ng 44 bytes ng memorya. Isinusulat nito ang mga detalye tungkol sa rate ng audio file, laki, at bilang ng mga channel. Ang header na ito ay pagkatapos ay isinusulat sa flash memory.
+    Nagde-define ang code na ito sa WAV header bilang struct na sumasakop ng 44 byte sa memorya. Isinusulat dito ang detalye tungkol sa rate, laki at bilang ng channel ng audio file. Isusulat naman ang header na ito sa flash memory
 
-1. Sa ibaba ng code na ito, idagdag ang sumusunod upang magdeklara ng isang method na tatawagin kapag ang mga audio buffers ay handa nang iproseso:
+1. Sa ibaba ng code na ito, idagdag ang sumusunod para magdeklara ng method na tatawagin kapag handa nang iproseso ang mga audio buffer:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang mga audio buffers ay arrays ng 16-bit integers na naglalaman ng audio mula sa ADC. Ang ADC ay nagbabalik ng 12-bit unsigned values (0-1023), kaya kailangang i-convert ang mga ito sa 16-bit signed values, at pagkatapos ay i-convert sa 2 bytes upang ma-store bilang raw binary data.
+    Mga array ng 16-bit integer ang mga audio buffer na naglalaman ng audio mula sa ADC. Nagbabalik ang ADC ng mga 12-bit unsigned value (0-1023), kaya kailangang i-convert ang mga ito sa 16-bit signed value, at pagkatapos ay i-convert sa 2 byte para maimbak bilang raw binary data.
 
-    Ang mga bytes na ito ay isinusulat sa flash memory buffers. Ang pagsusulat ay nagsisimula sa index 44 - ito ang offset mula sa 44 bytes na isinulat bilang WAV file header. Kapag ang lahat ng bytes na kinakailangan para sa kinakailangang haba ng audio ay na-record na, ang natitirang data ay isinusulat sa flash memory.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Sa `public` section ng `Mic` class, idagdag ang sumusunod na code:
+1. Sa seksyong `public` ng `Mic` class, idagdag ang sumusunod na code:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang code na ito ay tatawagin ng DMAC upang ipaalam sa iyong code na iproseso ang buffers. Sinusuri nito kung may data na ipoproseso, at tinatawag ang `audioCallback` method gamit ang kaukulang buffer.
+    Tatawagin ng DMAC ang code na ito para sabihan ang iyong code na iproseso ang mga buffer. Tinitingnan nito kung may data na ipoproseso, at tinatawag ang method na `audioCallback` kasama ang naaangkop na buffer.
 
-1. Sa labas ng class, pagkatapos ng `Mic mic;` declaration, idagdag ang sumusunod na code:
+1. Sa labas ng class, pagkatapos ng deklarasyong `Mic mic;` idagdag ang sumusunod na code:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang `DMAC_1_Handler` ay tatawagin ng DMAC kapag ang buffers ay handa nang iproseso. Ang function na ito ay matatagpuan sa pamamagitan ng pangalan, kaya kailangan lamang itong umiral upang matawag.
+    Tatawagin ng DMAC ang `DMAC_1_Handler` kapag handa nang iproseso ang mga buffer. Hinahanap ang function na ito ayon sa pangalan, kaya kailangan lang itong umiral para matawag.
 
-1. Idagdag ang sumusunod na dalawang methods sa `public` section ng `Mic` class:
+1. Idagdag ang sumusunod na dalawang method sa seksyong `public` ng `Mic` class:
 
     ```cpp
     void init()
@@ -462,9 +462,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang `init` method ay naglalaman ng code upang i-initialize ang `Mic` class. Ang method na ito ay sine-set ang tamang boltahe para sa Mic pin, sine-set up ang flash memory writer, isinusulat ang WAV file header, at kino-configure ang DMAC. Ang `reset` method ay nire-reset ang flash memory at muling isinusulat ang header pagkatapos magamit ang na-record na audio.
+    Ang method na `init` ay naglalaman ng code para i-initialize ang class na `Mic` . Itinatakda ng method na ito ang tamang boltahe para sa Mic pin, sine-set up ang flash memory writer, isinusulat ang WAV file header at kino-configure ang DMAC. Nire-reset ng method na `reset` ang flash memory at isinusulat muli ang header pagkatapos makuha at magamit ang audio.
 
-### Gawain - mag-record ng audio
+### Gawain - kumuha ng audio
 
 1. Sa `main.cpp` file, magdagdag ng include directive para sa `mic.h` header file:
 
@@ -472,13 +472,13 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     #include "mic.h"
     ```
 
-1. Sa `setup` function, i-initialize ang C button. Ang pag-record ng audio ay magsisimula kapag pinindot ang button na ito, at magpapatuloy sa loob ng 4 na segundo:
+1. Sa `setup` function, i-initialize ang C button. Magsisimula ang pagkuha ng audio kapag pinindot ang button na ito, at magpapatuloy ito nang 4 na segundo:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Sa ibaba nito, i-initialize ang mikropono, pagkatapos ay mag-print sa console na handa nang mag-record ng audio:
+1. Sa ibaba nito, i-initialize ang mikropono, at pagkatapos ay mag-print sa console na handa nang kunin ang audio:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     Serial.println("Ready.");
     ```
 
-1. Sa itaas ng `loop` function, magdeklara ng isang function upang iproseso ang na-record na audio. Sa ngayon, wala pa itong gagawin, ngunit sa susunod na bahagi ng aralin, ito ay magpapadala ng speech upang ma-convert sa text:
+1. Sa itaas ng function na `loop` mag-define ng function para iproseso ang nakuhang audio. Sa ngayon, wala itong ginagawa, pero sa bandang huli ng araling ito, ipapadala nito ang pananalita para i-convert sa text:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-1. Idagdag ang sumusunod sa `loop` function:
+1. Idagdag ang sumusunod sa function na `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     }
     ```
 
-    Ang code na ito ay sinusuri ang C button, at kung ito ay pinindot at hindi pa nagsisimula ang pag-record, ang `_isRecording` field ng `Mic` class ay sine-set sa true. Ito ay magdudulot sa `audioCallback` method ng `Mic` class na mag-store ng audio hanggang sa 4 na segundo ang ma-record. Kapag 4 na segundo ng audio ang na-record, ang `_isRecording` field ay sine-set sa false, at ang `_isRecordingReady` field ay sine-set sa true. Ito ay pagkatapos sinusuri sa `loop` function, at kapag true, ang `processAudio` function ay tatawagin, pagkatapos ang mic class ay ire-reset.
+    Sinusuri ng code na ito ang C button. Kung pinindot ito at hindi pa nagsisimula ang recording, itatakda ang field na `_isRecording` ng class na `Mic` sa true. Dahil dito, mag-iimbak ng audio ang method na `audioCallback` ng class na `Mic` hanggang makuha ang 4 na segundo ng audio. Kapag nakuha na ang 4 na segundo ng audio, itatakda sa false ang field na `_isRecording` at itatakda sa true ang field na `_isRecordingReady` . Pagkatapos, susuriin ito sa function na `loop` at kapag true ito, tatawagin ang function na `processAudio` at ire-reset ang mic class.
 
-1. I-build ang code na ito, i-upload ito sa iyong Wio Terminal at subukan ito sa pamamagitan ng serial monitor. Pindutin ang C button (ang nasa kaliwang bahagi, pinakamalapit sa power switch), at magsalita. 4 na segundo ng audio ang mare-record.
+1. I-build ang code na ito, i-upload ito sa iyong Wio Terminal at subukan ito gamit ang serial monitor. Pindutin ang C button (ang nasa kaliwang bahagi, na pinakamalapit sa power switch), at magsalita. Kukuha ng 4 na segundo ng audio.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Kapag na-record na ang bawat buffer, maaari itong isulat sa flash memory. Ang fl
     Starting recording...
     Finished recording
     ```
-💁 Makikita mo ang code na ito sa [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) na folder.
-😀 Ang iyong programa para sa pagre-record ng audio ay matagumpay!
+
+> Makikita mo ang code na ito sa [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) na folder.
+
+Matagumpay ang iyong programa sa pag-record ng audio!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

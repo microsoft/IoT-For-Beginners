@@ -1,14 +1,14 @@
-# Texto para fala - Wio Terminal
+# Conversão de texto em fala - Wio Terminal
 
-Nesta parte da lição, você irá converter texto em fala para fornecer feedback falado.
+Nesta parte da lição, você converterá texto em fala para fornecer respostas faladas.
 
-## Texto para fala
+## Conversão de texto em fala
 
-O SDK de serviços de fala que você utilizou na última lição para converter fala em texto também pode ser usado para converter texto de volta em fala.
+O SDK dos serviços de fala que você usou na última lição para converter fala em texto pode ser usado para converter texto de volta em fala.
 
 ## Obter uma lista de vozes
 
-Ao solicitar fala, é necessário fornecer a voz a ser usada, já que a fala pode ser gerada utilizando uma variedade de vozes diferentes. Cada idioma suporta uma gama de vozes distintas, e você pode obter a lista de vozes suportadas para cada idioma a partir do SDK de serviços de fala. Aqui entram as limitações dos microcontroladores - a chamada para obter a lista de vozes suportadas pelos serviços de texto para fala resulta em um documento JSON com mais de 77KB de tamanho, muito grande para ser processado pelo Wio Terminal. No momento da escrita, a lista completa contém 215 vozes, cada uma definida por um documento JSON como o seguinte:
+Ao solicitar fala, você precisa informar a voz a ser usada, pois a fala pode ser gerada com uma variedade de vozes diferentes. Cada idioma oferece suporte a várias vozes, e você pode obter a lista de vozes compatíveis com cada idioma no SDK dos serviços de fala. As limitações dos microcontroladores entram em cena aqui: a chamada para obter a lista de vozes compatíveis com os serviços de conversão de texto em fala retorna um documento JSON com mais de 77 KB, grande demais para ser processado pelo Wio Terminal. No momento da redação deste texto, a lista completa contém 215 vozes, cada uma definida por um documento JSON como o seguinte:
 
 ```json
 {
@@ -33,24 +33,24 @@ Ao solicitar fala, é necessário fornecer a voz a ser usada, já que a fala pod
 }
 ```
 
-Este JSON é para a voz **Aria**, que possui múltiplos estilos de voz. Tudo o que é necessário ao converter texto em fala é o nome curto, `en-US-AriaNeural`.
+Este JSON é da voz **Aria** , que tem vários estilos de voz. Para converter texto em fala, só é necessário o nome abreviado, `en-US-AriaNeural`.
 
-Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você precisará escrever mais código serverless para recuperar a lista de vozes para o idioma que está utilizando e chamar isso a partir do seu Wio Terminal. Seu código pode então escolher uma voz apropriada da lista, como a primeira que encontrar.
+Em vez de baixar e decodificar toda essa lista no microcontrolador, você precisará escrever mais código sem servidor para recuperar a lista de vozes do idioma que está usando e chamar esse código a partir do Wio Terminal. Seu código poderá então escolher uma voz adequada da lista, como a primeira que encontrar.
 
-### Tarefa - criar uma função serverless para obter uma lista de vozes
+### Tarefa - criar uma função sem servidor para obter uma lista de vozes
 
-1. Abra seu projeto `smart-timer-trigger` no VS Code e abra o terminal, garantindo que o ambiente virtual esteja ativado. Caso contrário, encerre e recrie o terminal.
+1. Abra seu `smart-timer-trigger` projeto no VS Code e abra o terminal, certificando-se de que o ambiente virtual esteja ativado. Caso contrário, encerre e recrie o terminal.
 
-1. Abra o arquivo `local.settings.json` e adicione as configurações para a chave da API de fala e a localização:
+1. Abra o arquivo `local.settings.json` e adicione as configurações da chave e da região da API de fala:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    Substitua `<key>` pela chave da API do recurso de serviço de fala. Substitua `<location>` pela localização que você utilizou ao criar o recurso de serviço de fala.
+    Substitua `<key>` pela chave de API do recurso dos serviços de fala. Substitua `<location>` pela região usada ao criar o recurso dos serviços de fala.
 
-1. Adicione um novo gatilho HTTP a este aplicativo chamado `get-voices` usando o seguinte comando no terminal do VS Code na pasta raiz do projeto de funções:
+1. Adicione um novo gatilho HTTP a este aplicativo chamado `get-voices` usando o seguinte comando no terminal do VS Code, dentro da pasta raiz do projeto do aplicativo de funções:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
@@ -89,13 +89,13 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Este código faz uma requisição HTTP ao endpoint para obter as vozes. A lista de vozes é um grande bloco de JSON com vozes para todos os idiomas, então as vozes para o idioma passado no corpo da requisição são filtradas, e o nome curto é extraído e retornado como uma lista JSON. O nome curto é o valor necessário para converter texto em fala, então apenas este valor é retornado.
+    Este código faz uma solicitação HTTP ao ponto de extremidade para obter as vozes. A lista de vozes é um grande bloco de JSON com vozes para todos os idiomas, então as vozes do idioma informado no corpo da solicitação são filtradas; em seguida, o nome abreviado é extraído e retornado como uma lista JSON. O nome abreviado é o valor necessário para converter texto em fala, por isso somente esse valor é retornado.
 
-    > 💁 Você pode alterar o filtro conforme necessário para selecionar apenas as vozes que deseja.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Isso reduz o tamanho dos dados de 77KB (no momento da escrita) para um documento JSON muito menor. Por exemplo, para vozes dos EUA, isso é 408 bytes.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Execute seu aplicativo de funções localmente. Você pode então chamá-lo usando uma ferramenta como curl da mesma forma que testou o gatilho HTTP `text-to-timer`. Certifique-se de passar seu idioma como um corpo JSON:
+1. Execute o aplicativo de funções localmente. Em seguida, você poderá chamá-lo com uma ferramenta como curl, da mesma forma que testou seu gatilho `text-to-timer` HTTP. Certifique-se de passar o idioma como corpo JSON:
 
     ```json
     {
@@ -103,25 +103,25 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     }
     ```
 
-    Substitua `<language>` pelo seu idioma, como `en-GB` ou `zh-CN`.
+    Substitua `<language>` pelo seu idioma, como `en-GB`, ou `zh-CN`.
 
-> 💁 Você pode encontrar este código na pasta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Você pode encontrar este código na pasta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tarefa - recuperar a voz do seu Wio Terminal
+### Tarefa - recuperar a voz do Wio Terminal
 
-1. Abra o projeto `smart-timer` no VS Code, caso ainda não esteja aberto.
+1. Abra o `smart-timer` projeto no VS Code, caso ainda não esteja aberto.
 
-1. Abra o arquivo de cabeçalho `config.h` e adicione a URL do seu aplicativo de funções:
+1. Abra o arquivo `config.h` de cabeçalho e adicione a URL do aplicativo de funções:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    Substitua `<URL>` pela URL do gatilho HTTP `get-voices` no seu aplicativo de funções. Este será o mesmo valor de `TEXT_TO_TIMER_FUNCTION_URL`, exceto com o nome da função `get-voices` em vez de `text-to-timer`.
+    Substitua `<URL>` pela URL do gatilho `get-voices` HTTP no seu aplicativo de funções. Ela será igual ao valor de `TEXT_TO_TIMER_FUNCTION_URL`, exceto pelo nome da função, que será `get-voices` em vez de `text-to-timer`.
 
-1. Crie um novo arquivo na pasta `src` chamado `text_to_speech.h`. Este será usado para definir uma classe para converter texto em fala.
+1. Crie um novo arquivo na pasta `src` chamado `text_to_speech.h`. Ele será usado para definir uma classe que converte texto em fala.
 
-1. Adicione as seguintes diretivas de inclusão ao topo do novo arquivo `text_to_speech.h`:
+1. Adicione as seguintes diretivas include ao início do novo arquivo `text_to_speech.h` :
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     #include "speech_to_text.h"
     ```
 
-1. Adicione o seguinte código abaixo para declarar a classe `TextToSpeech`, junto com uma instância que pode ser usada no restante do aplicativo:
+1. Adicione o seguinte código abaixo para declarar a classe `TextToSpeech` , junto com uma instância que possa ser usada no restante do aplicativo:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     TextToSpeech textToSpeech;
     ```
 
-1. Para chamar seu aplicativo de funções, você precisa declarar um cliente WiFi. Adicione o seguinte à seção `private` da classe:
+1. Para chamar o aplicativo de funções, você precisa declarar um cliente Wi-Fi. Adicione o seguinte à seção `private` da classe:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Na seção `private`, adicione um campo para a voz selecionada:
+1. Na seção `private` , adicione um campo para a voz selecionada:
 
     ```cpp
     String _voice;
     ```
 
-1. Na seção `public`, adicione uma função `init` que obterá a primeira voz:
+1. Na seção `public` , adicione uma função `init` que obtenha a primeira voz:
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     }
     ```
 
-1. Para obter as vozes, um documento JSON precisa ser enviado ao aplicativo de funções com o idioma. Adicione o seguinte código à função `init` para criar este documento JSON:
+1. Para obter as vozes, é preciso enviar um documento JSON com o idioma para o aplicativo de funções. Adicione o seguinte código à função `init` para criar esse documento JSON:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     serializeJson(doc, body);
     ```
 
-1. Em seguida, crie um `HTTPClient` e use-o para chamar o aplicativo de funções para obter as vozes, enviando o documento JSON:
+1. Em seguida, crie um `HTTPClient`, e então use-o para chamar o aplicativo de funções e obter as vozes, enviando o documento JSON:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Abaixo disso, adicione código para verificar o código de resposta e, se for 200 (sucesso), então extraia a lista de vozes, recuperando a primeira da lista:
+1. Abaixo disso, adicione código para verificar o código de resposta e, se for 200 (sucesso), extraia a lista de vozes e recupere a primeira voz da lista:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,25 +213,25 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
     }
     ```
 
-1. Após isso, encerre a conexão do cliente HTTP:
+1. Depois disso, encerre a conexão do cliente HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Abra o arquivo `main.cpp` e adicione a seguinte diretiva de inclusão no topo para incluir este novo arquivo de cabeçalho:
+1. Abra o arquivo `main.cpp` e adicione a seguinte diretiva include no início para incluir esse novo arquivo de cabeçalho:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. Na função `setup`, abaixo da chamada para `speechToText.init();`, adicione o seguinte para inicializar a classe `TextToSpeech`:
+1. Na função `setup` , abaixo da chamada para `speechToText.init();`, adicione o seguinte para inicializar a classe `TextToSpeech` :
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Compile este código, carregue-o no seu Wio Terminal e teste-o através do monitor serial. Certifique-se de que seu aplicativo de funções esteja em execução.
+1. Compile este código, carregue-o no Wio Terminal e teste-o pelo monitor serial. Certifique-se de que o aplicativo de funções esteja em execução.
 
     Você verá a lista de vozes disponíveis retornada pelo aplicativo de funções, junto com a voz selecionada.
 
@@ -250,19 +250,19 @@ Em vez de baixar e decodificar toda essa lista no seu microcontrolador, você pr
 
 ## Converter texto em fala
 
-Uma vez que você tenha uma voz para usar, ela pode ser utilizada para converter texto em fala. As mesmas limitações de memória com vozes também se aplicam ao converter fala em texto, então você precisará gravar a fala em um cartão SD para ser reproduzida pelo ReSpeaker.
+Depois de escolher uma voz, você poderá usá-la para converter texto em fala. As mesmas limitações de memória relacionadas às vozes também se aplicam à conversão de fala em texto, então você precisará gravar a fala em um cartão SD para reproduzi-la pelo ReSpeaker.
 
-> 💁 Em lições anteriores deste projeto, você utilizou memória flash para armazenar fala capturada do microfone. Esta lição utiliza um cartão SD, pois é mais fácil reproduzir áudio a partir dele usando as bibliotecas de áudio da Seeed.
+> 💁 Em lições anteriores deste projeto, você usou a memória flash para armazenar a fala capturada pelo microfone. Nesta lição, usamos um cartão SD, pois é mais fácil reproduzir áudio a partir dele usando as bibliotecas de áudio da Seeed.
 
-Há também outra limitação a considerar: os dados de áudio disponíveis no serviço de fala e os formatos que o Wio Terminal suporta. Diferentemente de computadores completos, as bibliotecas de áudio para microcontroladores podem ser muito limitadas nos formatos de áudio que suportam. Por exemplo, a biblioteca Seeed Arduino Audio que pode reproduzir som pelo ReSpeaker suporta apenas áudio com taxa de amostragem de 44.1KHz. Os serviços de fala do Azure podem fornecer áudio em vários formatos, mas nenhum deles utiliza essa taxa de amostragem, fornecendo apenas 8KHz, 16KHz, 24KHz e 48KHz. Isso significa que o áudio precisa ser reamostrado para 44.1KHz, algo que exigiria mais recursos do que o Wio Terminal possui, especialmente memória.
+Há também outra limitação a considerar: os dados de áudio disponíveis no serviço de fala e os formatos compatíveis com o Wio Terminal. Ao contrário dos computadores convencionais, as bibliotecas de áudio para microcontroladores podem ter suporte bastante limitado a formatos de áudio. Por exemplo, a biblioteca Seeed Arduino Audio, que reproduz som pelo ReSpeaker, só é compatível com áudio com taxa de amostragem de 44,1 kHz. Os serviços de fala do Azure podem fornecer áudio em vários formatos, mas nenhum deles usa essa taxa de amostragem: eles oferecem apenas 8 kHz, 16 kHz, 24 kHz e 48 kHz. Isso significa que o áudio precisa ser reamostrado para 44,1 kHz, algo que exigiria mais recursos do que o Wio Terminal tem, especialmente memória.
 
-Quando é necessário manipular dados como este, muitas vezes é melhor usar código serverless, especialmente se os dados forem obtidos por meio de uma chamada web. O Wio Terminal pode chamar uma função serverless, passando o texto a ser convertido, e a função serverless pode tanto chamar o serviço de fala para converter texto em fala quanto reamostrar o áudio para a taxa de amostragem necessária. Ela pode então retornar o áudio no formato que o Wio Terminal precisa para ser armazenado no cartão SD e reproduzido pelo ReSpeaker.
+Quando é necessário manipular dados dessa forma, geralmente é melhor usar código sem servidor, principalmente se os dados forem obtidos por meio de uma chamada web. O Wio Terminal pode chamar uma função sem servidor, passando o texto a ser convertido, e a função sem servidor pode chamar o serviço de fala para converter texto em fala e também reamostrar o áudio para a taxa de amostragem necessária. Em seguida, ela pode retornar o áudio no formato necessário para que o Wio Terminal o armazene no cartão SD e o reproduza pelo ReSpeaker.
 
-### Tarefa - criar uma função serverless para converter texto em fala
+### Tarefa - criar uma função sem servidor para converter texto em fala
 
-1. Abra seu projeto `smart-timer-trigger` no VS Code e abra o terminal, garantindo que o ambiente virtual esteja ativado. Caso contrário, encerre e recrie o terminal.
+1. Abra seu `smart-timer-trigger` projeto no VS Code e abra o terminal, certificando-se de que o ambiente virtual esteja ativado. Caso contrário, encerre e recrie o terminal.
 
-1. Adicione um novo gatilho HTTP a este aplicativo chamado `text-to-speech` usando o seguinte comando no terminal do VS Code na pasta raiz do projeto de funções:
+1. Adicione um novo gatilho HTTP a este aplicativo chamado `text-to-speech` usando o seguinte comando no terminal do VS Code, dentro da pasta raiz do projeto do aplicativo de funções:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
@@ -270,26 +270,26 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
 
     Isso criará um gatilho HTTP chamado `text-to-speech`.
 
-1. O pacote Pip [librosa](https://librosa.org) possui funções para reamostrar áudio, então adicione-o ao arquivo `requirements.txt`:
+1. O pacote [librosa](https://librosa.org) do Pip tem funções para reamostrar áudio, então adicione-o ao arquivo `requirements.txt` :
 
     ```sh
     librosa
     ```
 
-    Uma vez que isso tenha sido adicionado, instale os pacotes Pip usando o seguinte comando no terminal do VS Code:
+    Depois de adicionar isso, instale os pacotes do Pip usando o seguinte comando no terminal do VS Code:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Se você estiver usando Linux, incluindo Raspberry Pi OS, pode ser necessário instalar `libsndfile` com o seguinte comando:
+    > ⚠️ Se você estiver usando Linux, incluindo o Raspberry Pi OS, talvez seja necessário instalar `libsndfile` com o seguinte comando:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Para converter texto em fala, você não pode usar diretamente a chave da API de fala; em vez disso, é necessário solicitar um token de acesso, utilizando a chave da API para autenticar a solicitação do token de acesso. Abra o arquivo `__init__.py` na pasta `text-to-speech` e substitua todo o código nele pelo seguinte:
+1. Para converter texto em fala, não é possível usar diretamente a chave da API de fala. Em vez disso, você precisa solicitar um token de acesso, usando a chave da API para autenticar a solicitação desse token. Abra o arquivo `__init__.py` na pasta `text-to-speech` e substitua todo o código nele pelo seguinte:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
         return str(response.text)
     ```
 
-    Isso define constantes para a localização e chave de fala que serão lidas das configurações. Em seguida, define a função `get_access_token` que irá recuperar um token de acesso para o serviço de fala.
+    Isso define constantes para a região e a chave de fala, que serão lidas das configurações. Em seguida, define a função `get_access_token` que recuperará um token de acesso para o serviço de fala.
 
 1. Abaixo deste código, adicione o seguinte:
 
@@ -352,11 +352,11 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Isso define o gatilho HTTP que converte texto em fala. Ele extrai o texto a ser convertido, o idioma e a voz do corpo JSON enviado na requisição, constrói um SSML para solicitar a fala e então chama a API REST relevante, autenticando usando o token de acesso. Esta chamada à API REST retorna o áudio codificado como um arquivo WAV mono de 16 bits e 48KHz, definido pelo valor de `playback_format`, que é enviado na chamada à API REST.
+    Isso define o gatilho HTTP que converte texto em fala. Ele extrai do corpo JSON da solicitação o texto a converter, o idioma e a voz, cria SSML para solicitar a fala e, em seguida, chama a API REST correspondente, autenticando-se com o token de acesso. Essa chamada à API REST retorna o áudio codificado como um arquivo WAV mono de 16 bits e 48 kHz, definido pelo valor de `playback_format`, enviado na chamada à API REST.
 
-    Este áudio é então reamostrado por `librosa` de uma taxa de amostragem de 48KHz para uma taxa de amostragem de 44.1KHz, e este áudio é salvo em um buffer binário que é então retornado.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Execute seu aplicativo de funções localmente ou implante-o na nuvem. Você pode então chamá-lo usando uma ferramenta como curl da mesma forma que testou o gatilho HTTP `text-to-timer`. Certifique-se de passar o idioma, a voz e o texto como corpo JSON:
+1. Execute o aplicativo de funções localmente ou implante-o na nuvem. Em seguida, você poderá chamá-lo com uma ferramenta como curl, da mesma forma que testou seu gatilho `text-to-timer` HTTP. Certifique-se de passar o idioma, a voz e o texto como corpo JSON:
 
     ```json
     {
@@ -366,9 +366,9 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
     }
     ```
 
-    Substitua `<language>` pelo seu idioma, como `en-GB` ou `zh-CN`. Substitua `<voice>` pela voz que deseja usar. Substitua `<text>` pelo texto que deseja converter em fala. Você pode salvar a saída em um arquivo e reproduzi-lo com qualquer player de áudio que suporte arquivos WAV.
+    Substitua `<language>` pelo seu idioma, como `en-GB`, ou `zh-CN`. Substitua `<voice>` pela voz que deseja usar. Substitua `<text>` pelo texto que deseja converter em fala. Você pode salvar a saída em um arquivo e reproduzi-lo com qualquer reprodutor de áudio compatível com arquivos WAV.
 
-    Por exemplo, para converter "Hello" em fala usando inglês dos EUA com a voz Jenny Neural, com o aplicativo de funções rodando localmente, você pode usar o seguinte comando curl:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -383,21 +383,21 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
 
     Isso salvará o áudio em `hello.wav` no diretório atual.
 
-> 💁 Você pode encontrar este código na pasta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions).
+> 💁 Você pode encontrar este código na pasta [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) .
 
-### Tarefa - recuperar a fala do seu Wio Terminal
+### Tarefa - recuperar a fala do Wio Terminal
 
-1. Abra o projeto `smart-timer` no VS Code, caso ainda não esteja aberto.
+1. Abra o `smart-timer` projeto no VS Code, caso ainda não esteja aberto.
 
-1. Abra o arquivo de cabeçalho `config.h` e adicione a URL do seu aplicativo de funções:
+1. Abra o arquivo `config.h` de cabeçalho e adicione a URL do aplicativo de funções:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    Substitua `<URL>` pela URL do gatilho HTTP `text-to-speech` no seu aplicativo de funções. Este será o mesmo valor de `TEXT_TO_TIMER_FUNCTION_URL`, exceto com o nome da função `text-to-speech` em vez de `text-to-timer`.
+    Substitua `<URL>` pela URL do gatilho `text-to-speech` HTTP no seu aplicativo de funções. Ela será igual ao valor de `TEXT_TO_TIMER_FUNCTION_URL`, exceto pelo nome da função, que será `text-to-speech` em vez de `text-to-timer`.
 
-1. Abra o arquivo de cabeçalho `text_to_speech.h` e adicione o seguinte método à seção `public` da classe `TextToSpeech`:
+1. Abra o arquivo `text_to_speech.h` de cabeçalho e adicione o seguinte método à seção `public` da classe `TextToSpeech` :
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
     }
     ```
 
-1. No método `convertTextToSpeech`, adicione o seguinte código para criar o JSON a ser enviado ao aplicativo de funções:
+1. No método `convertTextToSpeech` , adicione o seguinte código para criar o JSON a ser enviado ao aplicativo de funções:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,7 +417,7 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
     serializeJson(doc, body);
     ```
 
-    Isso escreve o idioma, a voz e o texto no documento JSON e o serializa em uma string.
+    Isso grava o idioma, a voz e o texto no documento JSON e, em seguida, o serializa em uma string.
 
 1. Abaixo disso, adicione o seguinte código para chamar o aplicativo de funções:
 
@@ -428,9 +428,9 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Isso cria um `HTTPClient` e faz uma requisição POST usando o documento JSON ao gatilho HTTP `text-to-speech`.
+    Isso cria um HTTPClient e, em seguida, faz uma solicitação POST usando o documento JSON para o gatilho HTTP de conversão de texto em fala.
 
-1. Se a chamada funcionar, os dados binários brutos retornados pela chamada ao aplicativo de funções podem ser transmitidos para um arquivo no cartão SD. Adicione o seguinte código para fazer isso:
+1. Se a chamada funcionar, os dados binários brutos retornados pelo aplicativo de funções poderão ser transmitidos para um arquivo no cartão SD. Adicione o seguinte código para fazer isso:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -448,14 +448,15 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
 
     Este código verifica a resposta e, se for 200 (sucesso), os dados binários são transmitidos para um arquivo na raiz do cartão SD chamado `SPEECH.WAV`.
 
-1. No final deste método, feche a conexão HTTP:
+1. No final deste método, encerre a conexão HTTP:
 
     ```cpp
     httpClient.end();
     ```
 
-1. O texto a ser falado agora pode ser convertido em áudio. No arquivo `main.cpp`, adicione a seguinte linha ao final da função `say` para converter o texto a ser falado em áudio:
-```cpp
+1. O texto a ser falado agora pode ser convertido em áudio. No `main.cpp` arquivo, adicione a seguinte linha ao final da `say` função para converter em áudio o texto a ser dito:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
@@ -463,17 +464,17 @@ Quando é necessário manipular dados como este, muitas vezes é melhor usar có
 
 **Em breve**
 
-## Implantando seu aplicativo de funções na nuvem
+## Implantando seu app de funções na nuvem
 
-O motivo para executar o aplicativo de funções localmente é que o pacote Pip `librosa` no Linux tem uma dependência de uma biblioteca que não está instalada por padrão e precisará ser instalada antes que o aplicativo de funções possa ser executado. Aplicativos de funções são sem servidor - não há servidores que você possa gerenciar diretamente, então não há como instalar essa biblioteca antecipadamente.
+O motivo para executar o app de funções localmente é que o `librosa` pacote Pip no Linux depende de uma biblioteca que não é instalada por padrão e precisa ser instalada antes que o app de funções possa ser executado. Apps de funções não têm servidor: não há servidores que você possa gerenciar, então não há como instalar essa biblioteca antecipadamente.
 
-A maneira de resolver isso é implantar seu aplicativo de funções usando um contêiner Docker. Esse contêiner é implantado pela nuvem sempre que é necessário iniciar uma nova instância do seu aplicativo de funções (como quando a demanda excede os recursos disponíveis ou se o aplicativo de funções não foi usado por um tempo e foi encerrado).
+Em vez disso, implante seu app de funções usando um contêiner Docker. Esse contêiner é implantado pela nuvem sempre que ela precisa iniciar uma nova instância do seu app de funções (por exemplo, quando a demanda excede os recursos disponíveis ou quando o app de funções fica sem uso por um tempo e é encerrado).
 
-Você pode encontrar as instruções para configurar um aplicativo de funções e implantar via Docker na [documentação sobre como criar uma função no Linux usando um contêiner personalizado no Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
+Você encontra as instruções para configurar um app de funções e implantá-lo por meio do Docker na [documentação sobre como criar uma função no Linux usando um contêiner personalizado no Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Depois que isso for implantado, você pode portar o código do seu Wio Terminal para acessar essa função:
+Depois que isso for implantado, você poderá adaptar o código do seu Wio Terminal para acessar essa função:
 
-1. Adicione o certificado do Azure Functions ao `config.h`:
+1. Adicione o certificado do Azure Functions a `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -514,7 +515,7 @@ Depois que isso for implantado, você pode portar o código do seu Wio Terminal 
 
 1. Altere todos os campos `WiFiClient` para `WiFiClientSecure`.
 
-1. Em todas as classes que possuem um campo `WiFiClientSecure`, adicione um construtor e configure o certificado nesse construtor:
+1. Em toda classe que tenha um `WiFiClientSecure` campo, adicione um construtor e defina o certificado nesse construtor:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -522,5 +523,7 @@ Depois que isso for implantado, você pode portar o código do seu Wio Terminal 
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

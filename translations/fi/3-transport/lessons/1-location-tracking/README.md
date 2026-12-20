@@ -1,207 +1,211 @@
 # Sijainnin seuranta
 
-![Tämän oppitunnin luonnoskuva](../../../../../translated_images/fi/lesson-11.9fddbac4b664c6d5.webp)
+![Tämän oppitunnin yleiskuva sketchnote-muodossa](../../../../../translated_images/fi/lesson-11.9fddbac4b664c6d5.webp)
 
-> Luonnoskuva: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnoten tekijä: [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Johdanto
 
-Ruokatuotteiden kuljetus viljelijältä kuluttajalle sisältää prosessin, jossa laatikot lastataan kuorma-autoihin, laivoihin, lentokoneisiin tai muihin kaupallisiin kuljetusvälineisiin ja toimitetaan ruokaa jonnekin – joko suoraan asiakkaalle tai keskitettyyn varastoon tai käsittelykeskukseen. Koko prosessi viljelijältä kuluttajalle on osa *toimitusketjua*. Alla oleva video Arizonan osavaltion yliopiston W. P. Carey School of Business -koulusta käsittelee toimitusketjun ideaa ja sen hallintaa tarkemmin.
+Ruoan kuljettaminen viljelijältä kuluttajalle edellyttää, että tuoretuotteita sisältävät laatikot lastataan kuorma-autoihin, laivoihin, lentokoneisiin tai muihin kaupallisiin kuljetusvälineisiin ja toimitetaan johonkin – joko suoraan asiakkaalle tai käsittelyä varten keskitettyyn noutopaikkaan tai varastoon. Koko päästä päähän ulottuvaa prosessia maatilalta kuluttajalle kutsutaan *toimitusketjuksi*. Alla olevassa videossa Arizona State Universityn W. P. Carey School of Business käsittelee toimitusketjun ideaa ja sen hallintaa tarkemmin.
 
-[![Mitä on toimitusketjun hallinta? Video Arizonan osavaltion yliopiston W. P. Carey School of Business -koulusta](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Mitä toimitusketjun hallinta on? Video Arizona State Universityn W. P. Carey School of Businessilta](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa
 
-IoT-laitteiden lisääminen voi merkittävästi parantaa toimitusketjua, jolloin voit hallita, missä tuotteet ovat, suunnitella kuljetusta ja tavaroiden käsittelyä paremmin sekä reagoida nopeammin ongelmiin.
+IoT-laitteiden lisääminen voi parantaa toimitusketjuasi huomattavasti. Niiden avulla voit seurata tavaroiden sijaintia, suunnitella kuljetuksia ja tavaroiden käsittelyä paremmin sekä reagoida ongelmiin nopeammin.
 
-Kun hallitset ajoneuvokalustoa, kuten kuorma-autoja, on hyödyllistä tietää, missä kukin ajoneuvo on milloin tahansa. Ajoneuvoihin voidaan asentaa GPS-antureita, jotka lähettävät sijaintinsa IoT-järjestelmiin, jolloin omistajat voivat paikantaa ajoneuvon, nähdä sen kulkeman reitin ja tietää, milloin se saapuu määränpäähänsä. Useimmat ajoneuvot toimivat WiFi-yhteyden ulkopuolella, joten ne käyttävät matkapuhelinverkkoja tämän tyyppisen datan lähettämiseen. Joskus GPS-anturi on osa monimutkaisempia IoT-laitteita, kuten elektronisia lokikirjoja. Nämä laitteet seuraavat, kuinka kauan kuorma-auto on ollut matkalla, jotta kuljettajat noudattavat paikallisia työaikalakeja.
+Ajoneuvokalustoa, kuten kuorma-autoja, hallinnoitaessa on hyödyllistä tietää, missä kukin ajoneuvo kulloinkin on. Ajoneuvoihin voidaan asentaa GPS-anturit, jotka lähettävät sijaintitietonsa IoT-järjestelmiin. Näin omistajat voivat määrittää ajoneuvon sijainnin, nähdä sen kulkeman reitin ja tietää, milloin se saapuu määränpäähänsä. Useimmat ajoneuvot liikkuvat Wi-Fi-verkon kuuluvuusalueen ulkopuolella, joten ne käyttävät mobiiliverkkoja tällaisten tietojen lähettämiseen. Joskus GPS-anturi on osa monimutkaisempaa IoT-laitetta, kuten sähköistä ajopäiväkirjaa. Tällaiset laitteet seuraavat, kuinka kauan kuorma-auto on ollut matkalla, jotta voidaan varmistaa, että kuljettajat noudattavat paikallisia työaikalakeja.
 
-Tässä oppitunnissa opit seuraamaan ajoneuvon sijaintia käyttämällä Global Positioning System (GPS) -anturia.
+Tällä oppitunnilla opit seuraamaan ajoneuvon sijaintia maailmanlaajuisen paikannusjärjestelmän (GPS) anturin avulla.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsitellään seuraavia aiheita:
 
-* [Yhdistetyt ajoneuvot](../../../../../3-transport/lessons/1-location-tracking)
-* [Paikkatiedon koordinaatit](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Positioning Systems (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS-anturidatan lukeminen](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS-data](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS-anturidatan dekoodaus](../../../../../3-transport/lessons/1-location-tracking)
+* [Verkkoon liitetyt ajoneuvot](#connected-vehicles)
+* [Geospatiaaliset koordinaatit](#geospatial-coordinates)
+* [Maailmanlaajuiset paikannusjärjestelmät (GPS)](#global-positioning-systems-gps)
+* [GPS-anturin tietojen lukeminen](#read-gps-sensor-data)
+* [NMEA GPS -data](#nmea-gps-data)
+* [GPS-anturin tietojen dekoodaus](#decode-gps-sensor-data)
 
-## Yhdistetyt ajoneuvot
+## Verkkoon liitetyt ajoneuvot
 
-IoT muuttaa tavaroiden kuljetusta luomalla *yhdistettyjen ajoneuvojen* kalustoja. Nämä ajoneuvot ovat yhteydessä keskitettyihin IT-järjestelmiin ja raportoivat sijaintinsa sekä muita anturidatoja. Yhdistettyjen ajoneuvojen kalustolla on monia etuja:
+IoT mullistaa tavaroiden kuljetuksen muodostamalla ajoneuvokalustoja, jotka koostuvat *verkkoon liitetyistä ajoneuvoista*. Nämä ajoneuvot ovat yhteydessä keskitettyihin IT-järjestelmiin ja välittävät niille sijaintitietojaan sekä muita anturitietoja. Verkkoon liitetyistä ajoneuvoista koostuvalla kalustolla on monia etuja:
 
-* Sijainnin seuranta – voit paikantaa ajoneuvon sijainnin milloin tahansa, jolloin voit:
+* Sijainnin seuranta – voit paikantaa ajoneuvon milloin tahansa, jolloin voit:
 
-  * Saada ilmoituksia, kun ajoneuvo on saapumassa määränpäähänsä, jotta purkutiimi voi valmistautua
-  * Paikantaa varastetut ajoneuvot
-  * Yhdistää sijainti- ja reittidatan liikenneongelmiin, jolloin voit muuttaa ajoneuvon reittiä kesken matkan
-  * Noudattaa verolakeja. Joissakin maissa ajoneuvoilta peritään vero julkisilla teillä ajetun kilometrimäärän perusteella (kuten [Uuden-Seelannin RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), joten tieto siitä, milloin ajoneuvo on julkisilla teillä vs yksityisillä teillä, helpottaa verojen laskemista.
-  * Tietää, minne lähettää huoltotiimi ajoneuvon rikkoutuessa
+  * saada ilmoituksen ajoneuvon lähestyessä määränpäätä ja valmistella purkuryhmän
+  * paikantaa varastetut ajoneuvot
+  * yhdistää sijainti- ja reittitiedot liikennetilanteeseen ja ohjata ajoneuvot tarvittaessa uudelle reitille kesken matkan
+  * noudattaa vero- ja maksuvelvoitteita. Joissakin maissa ajoneuvoilta peritään maksu julkisilla teillä ajetun matkan perusteella, (kuten [Uuden-Seelannin RUC-maksussa](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)). Kun tiedetään, milloin ajoneuvo liikkuu julkisilla teillä ja milloin yksityisillä teillä, maksettavan veron laskeminen on helpompaa.
+  * tietää, minne huoltoryhmä tulee lähettää rikkoutumistilanteessa
 
-* Kuljettajan telemetria – varmistaa, että kuljettajat noudattavat nopeusrajoituksia, ajavat mutkissa sopivalla nopeudella, jarruttavat ajoissa ja tehokkaasti sekä ajavat turvallisesti. Yhdistetyissä ajoneuvoissa voi myös olla kameroita, jotka tallentavat tapahtumia. Tämä voidaan yhdistää vakuutuksiin, jolloin hyvät kuljettajat saavat alennettuja hintoja.
+* Kuljettajan telemetria – voidaan varmistaa, että kuljettajat noudattavat nopeusrajoituksia, ajavat kaarteissa sopivalla nopeudella, jarruttavat ajoissa ja tehokkaasti sekä ajavat turvallisesti. Verkkoon liitetyissä ajoneuvoissa voi olla myös kameroita, jotka tallentavat vaaratilanteita. Tiedot voidaan yhdistää vakuutukseen, jolloin hyville kuljettajille voidaan tarjota edullisempia hintoja.
 
-* Kuljettajan työaikojen noudattaminen – varmistaa, että kuljettajat ajavat vain laillisesti sallittujen tuntien ajan moottorin käynnistys- ja sammutusaikojen perusteella.
+* Kuljettajan työaikojen noudattaminen – voidaan varmistaa, että kuljettajat ajavat vain lain sallimat tunnit moottorin käynnistys- ja sammutusaikojen perusteella.
 
-Näitä etuja voidaan yhdistää – esimerkiksi yhdistämällä kuljettajan työaikojen noudattaminen sijainnin seurantaan, jolloin kuljettajat voidaan ohjata uudelleen, jos he eivät voi saavuttaa määränpäätään sallittujen ajoaikojen puitteissa. Näitä voidaan myös yhdistää muihin ajoneuvokohtaisiin telemetriatietoihin, kuten lämpötilatietoihin lämpötilasäädellyistä kuorma-autoista, jolloin ajoneuvot voidaan ohjata uudelleen, jos nykyinen reitti estäisi tavaroiden säilyttämisen oikeassa lämpötilassa.
+Näitä etuja voidaan yhdistellä. Esimerkiksi työaikojen noudattaminen voidaan yhdistää sijainnin seurantaan, jolloin kuljettaja voidaan ohjata uudelle reitille, jos hän ei ehdi määränpäähän sallitun ajoajan puitteissa. Näitä tietoja voidaan yhdistää myös muihin ajoneuvokohtaisiin telemetriatietoihin, kuten lämpötilasäädeltyjen kuorma-autojen lämpötilatietoihin. Näin ajoneuvot voidaan ohjata uudelle reitille, jos nykyisellä reitillä tavaroita ei pystyttäisi pitämään oikeassa lämpötilassa.
 
-> 🎓 Logistiikka on prosessi, jossa tavaroita kuljetetaan paikasta toiseen, esimerkiksi viljelijältä supermarkettiin yhden tai useamman varaston kautta. Viljelijä pakkaa tomaattilaatikoita, jotka lastataan kuorma-autoon, toimitetaan keskitettyyn varastoon ja siirretään toiseen kuorma-autoon, joka voi sisältää sekoituksen eri tyyppisiä tuotteita, jotka sitten toimitetaan supermarkettiin.
+> 🎓 Logistiikka tarkoittaa tavaroiden kuljettamista paikasta toiseen, esimerkiksi maatilalta supermarkettiin yhden tai useamman varaston kautta. Viljelijä pakkaa tomaatit laatikoihin, jotka lastataan kuorma-autoon ja toimitetaan keskitettyyn varastoon. Siellä ne siirretään toiseen kuorma-autoon, jossa voi olla monenlaisia tuoretuotteita. Kuorma-auto toimittaa ne sitten supermarkettiin.
 
-Ajoneuvojen seurannan ydinosa on GPS – anturit, jotka voivat paikantaa sijaintinsa missä tahansa maapallolla. Tässä oppitunnissa opit käyttämään GPS-anturia, alkaen siitä, miten sijainti määritellään maapallolla.
+Ajoneuvojen seurannan keskeinen osa on GPS: anturit, jotka voivat paikantaa sijaintinsa missä tahansa maapallolla. Tällä oppitunnilla opit käyttämään GPS-anturia. Aloitamme tutustumalla siihen, miten sijainti maapallolla määritellään.
 
-## Paikkatiedon koordinaatit
+## Geospatiaaliset koordinaatit
 
-Paikkatiedon koordinaatteja käytetään määrittämään pisteitä maapallon pinnalla, samalla tavalla kuin koordinaatteja voidaan käyttää piirtämään pikseli tietokoneen näytölle tai sijoittamaan pistoja ristipistotyöhön. Yksittäiselle pisteelle on parikoordinaatit. Esimerkiksi Microsoftin kampus Redmondissa, Washingtonissa, Yhdysvalloissa sijaitsee koordinaateissa 47.6423109, -122.1390293.
+Geospatiaalisilla koordinaateilla määritetään pisteitä maapallon pinnalla. Koordinaatteja voidaan käyttää samalla tavoin kuin tietokoneen näytöllä piirrettävän pikselin tai ristipistotyön ompeleen sijainnin määrittämiseen. Yksi piste määritellään koordinaattiparilla. Esimerkiksi Microsoftin kampus Redmondissa Washingtonin osavaltiossa Yhdysvalloissa sijaitsee koordinaateissa 47.6423109, -122.1390293.
 
 ### Leveys- ja pituusasteet
 
-Maapallo on pallo – kolmiulotteinen ympyrä. Tämän vuoksi pisteet määritellään jakamalla se 360 asteeseen, sama kuin ympyrän geometria. Leveysaste mittaa astemäärän pohjoisesta etelään, pituusaste mittaa astemäärän idästä länteen.
+Maapallo on pallo eli kolmiulotteinen ympyrä. Siksi pisteet määritellään jakamalla se 360 asteeseen ympyröiden geometrian mukaisesti. Leveysaste kertoo asteiden määrän pohjoiseen tai etelään, pituusaste taas asteiden määrän itään tai länteen.
 
-> 💁 Kukaan ei oikeastaan tiedä alkuperäistä syytä siihen, miksi ympyrät jaetaan 360 asteeseen. [Wikipedia-sivu asteista (kulma)](https://wikipedia.org/wiki/Degree_(angle)) käsittelee joitakin mahdollisia syitä.
+> 💁 Kukaan ei oikeastaan tiedä, miksi ympyrät alun perin jaettiin 360 asteeseen. Wikipedian [asteen (kulmaa käsittelevällä) sivulla](https://wikipedia.org/wiki/Degree_(angle)) kuvataan joitakin mahdollisia syitä.
 
-![Leveysasteiden linjat: 90° pohjoisnavalla, 45° puolivälissä pohjoisnavan ja päiväntasaajan välillä, 0° päiväntasaajalla, -45° puolivälissä päiväntasaajan ja etelänavan välillä ja -90° etelänavalla](../../../../../translated_images/fi/latitude-lines.11d8d91dfb2014a5.webp)
+![Leveysasteviivat: 90° pohjoisnavalla, 45° pohjoisnavan ja päiväntasaajan puolivälissä, 0° päiväntasaajalla, -45° päiväntasaajan ja etelänavan puolivälissä sekä -90° etelänavalla](../../../../../translated_images/fi/latitude-lines.11d8d91dfb2014a5.webp)
 
-Leveysaste mitataan linjoilla, jotka kiertävät maapallon ja kulkevat rinnakkain päiväntasaajan kanssa, jakaen pohjoisen ja eteläisen pallonpuoliskon 90° kumpaankin. Päiväntasaaja on 0°, pohjoisnapa on 90°, joka tunnetaan myös nimellä 90° pohjoista, ja etelänapa on -90°, eli 90° etelää.
+Leveysaste mitataan päiväntasaajan suuntaisilla viivoilla, jotka kiertävät maapallon ja jakavat pohjoisen ja eteläisen pallonpuoliskon kumpikin 90 asteeseen. Päiväntasaaja on kohdassa 0°, pohjoisnapa kohdassa 90° eli 90° pohjoista leveyttä, ja etelänapa kohdassa -90° eli 90° eteläistä leveyttä.
 
-Pituusaste mitataan astemääränä itään ja länteen. Pituusasteen 0° alkuperä, *päämeridiaani*, määriteltiin vuonna 1884 linjaksi, joka kulkee pohjoisnavalta etelänavalle ja kulkee [Britannian kuninkaallisen observatorion Greenwichissä, Englannissa](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Pituusaste mitataan itään ja länteen kuljettujen asteiden määränä. Pituusasteen nollakohtaa kutsutaan nimellä *alkumeridiaani*, ja se määriteltiin vuonna 1884 pohjoisnavalta etelänavalle kulkevaksi linjaksi, joka kulkee [Englannin Greenwichissä sijaitsevan kuninkaallisen observatorion kautta](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Pituusasteiden linjat: -180° päämeridiaanin länsipuolella, 0° päämeridiaanilla, 180° päämeridiaanin itäpuolella](../../../../../translated_images/fi/longitude-meridians.ab4ef1c91c064586.webp)
+![Pituusasteviivat kulkevat -180°:sta alkumeridiaanin länsipuolelta, 0°:sta alkumeridiaanilla, 180°:een alkumeridiaanin itäpuolella](../../../../../translated_images/fi/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Meridiaani on kuvitteellinen suora linja, joka kulkee pohjoisnavalta etelänavalle muodostaen puolikaaren.
+> 🎓 Meridiaani on kuvitteellinen suora viiva, joka kulkee pohjoisnavalta etelänavalle ja muodostaa puoliympyrän.
 
-Pituusasteen mittaamiseksi pisteelle mitataan astemäärä päiväntasaajalla päämeridiaanista meridiaaniin, joka kulkee kyseisen pisteen läpi. Pituusaste vaihtelee -180°:sta, eli 180° länteen, 0°:een päämeridiaanilla, 180°:een, eli 180° itään. 180° ja -180° viittaavat samaan pisteeseen, antimeridiaaniin tai 180. meridiaaniin. Tämä on meridiaani maapallon vastakkaisella puolella päämeridiaanista.
+Pisteen pituusaste mitataan laskemalla asteet päiväntasaajaa pitkin alkumeridiaanilta kyseisen pisteen kautta kulkevalle meridiaanille. Pituusaste ulottuu -180°:sta eli 180° läntisestä pituusasteesta alkumeridiaanin 0°:n kautta 180°:een eli 180° itäiseen pituusasteeseen. 180° ja -180° tarkoittavat samaa pistettä, vastameridiaania eli 180. meridiaania. Se sijaitsee maapallon vastakkaisella puolella alkumeridiaaniin nähden.
 
-> 💁 Antimeridiaania ei pidä sekoittaa kansainväliseen päivämäärärajaan, joka sijaitsee suunnilleen samassa kohdassa, mutta ei ole suora linja ja vaihtelee geopoliittisten rajojen mukaan.
+> 💁 Vastameridiaania ei pidä sekoittaa kansainväliseen päivämäärärajaan. Se sijaitsee suunnilleen samalla alueella, mutta ei ole suora viiva, vaan sen reitti mutkittelee geopoliittisten rajojen mukaan.
 
-✅ Tee tutkimusta: Yritä löytää nykyisen sijaintisi leveys- ja pituusasteet.
+✅ Tee hieman tutkimusta: yritä selvittää nykyisen sijaintisi leveys- ja pituusasteet.
 
-### Asteet, minuutit ja sekunnit vs desimaaliasteet
+### Asteet, minuutit ja sekunnit vs. desimaaliasteet
 
-Perinteisesti leveys- ja pituusasteiden mittaukset tehtiin seksagesimaalilukujärjestelmällä, eli 60-kantaisella järjestelmällä, jota muinaiset babylonialaiset käyttivät ensimmäisissä ajan ja etäisyyden mittauksissa ja tallennuksissa. Käytät seksagesimaalijärjestelmää todennäköisesti päivittäin huomaamatta sitä – jakamalla tunnit 60 minuuttiin ja minuutit 60 sekuntiin.
+Perinteisesti leveys- ja pituusasteet mitattiin kuusikymmenjärjestelmällä eli 60-kantaisella lukujärjestelmällä. Sitä käyttivät muinaiset babylonialaiset, jotka tekivät ensimmäiset ajan ja etäisyyden mittaukset ja kirjaukset. Käytät kuusikymmenjärjestelmää luultavasti joka päivä huomaamattasi jakamalla tunnit 60 minuuttiin ja minuutit 60 sekuntiin.
 
-Pituus- ja leveysasteet mitataan asteina, minuutteina ja sekunteina, jolloin yksi minuutti on 1/60 astetta ja yksi sekunti on 1/60 minuuttia.
+Pituus- ja leveysasteet ilmoitetaan asteina, minuutteina ja sekunteina. Yksi minuutti on 1/60 astetta, ja yksi sekunti on 1/60 minuutista.
 
 Esimerkiksi päiväntasaajalla:
 
 * 1° leveysastetta on **111,3 kilometriä**
-* 1 minuutti leveysastetta on 111,3/60 = **1,855 kilometriä**
-* 1 sekunti leveysastetta on 1,855/60 = **0,031 kilometriä**
+* 1 leveysasteminuutti on 111,3/60 = **1,855 kilometriä**
+* 1 leveysasteen sekunti on 1,855/60 = **0,031 kilometriä**
 
-Minuutin symboli on yksittäinen heittomerkki, sekunnin symboli on kaksoisheittomerkki. Esimerkiksi 2 astetta, 17 minuuttia ja 43 sekuntia kirjoitettaisiin 2°17'43". Sekunnin osat annetaan desimaaleina, esimerkiksi puoli sekuntia on 0°0'0.5".
+Minuuttia merkitään yhdellä heittomerkillä ja sekuntia kahdella heittomerkillä. Esimerkiksi 2 astetta, 17 minuuttia ja 43 sekuntia kirjoitetaan 2°17'43". Sekunnin murto-osat ilmoitetaan desimaalilukuina. Esimerkiksi puoli sekuntia on 0°0'0.5".
 
-Tietokoneet eivät toimi 60-kantaisella järjestelmällä, joten nämä koordinaatit annetaan desimaaliasteina, kun GPS-dataa käytetään useimmissa tietokonejärjestelmissä. Esimerkiksi 2°17'43" on 2.295277. Asteen symboli jätetään yleensä pois.
+Tietokoneet eivät käytä 60-kantaista lukujärjestelmää, joten GPS-tietoja käsittelevissä tietokonejärjestelmissä koordinaatit ilmoitetaan desimaaliasteina. Esimerkiksi 2°17'43" on 2.295277. Asteen symboli jätetään yleensä pois.
 
-Pisteen koordinaatit annetaan aina muodossa `leveysaste, pituusaste`, joten aiemmin mainittu esimerkki Microsoftin kampuksesta 47.6423109,-122.117198 sisältää:
+Pisteen koordinaatit ilmoitetaan aina muodossa `latitude, longitude`, joten aiemmin mainitun Microsoftin kampuksen koordinaatit 47.6423109,-122.117198 tarkoittavat seuraavaa:
 
-* Leveysasteen 47.6423109 (47.6423109 astetta pohjoiseen päiväntasaajasta)
-* Pituusasteen -122.1390293 (122.1390293 astetta länteen päämeridiaanista).
+* Leveysaste on 47.6423109 (47.6423109 astetta päiväntasaajasta pohjoiseen)
+* Pituusaste on -122.1390293 (122.1390293 astetta alkumeridiaanista länteen).
 
 ![Microsoftin kampus koordinaateissa 47.6423109,-122.117198](../../../../../translated_images/fi/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
-## Global Positioning Systems (GPS)
+## Maailmanlaajuiset paikannusjärjestelmät (GPS)
 
-GPS-järjestelmät käyttävät useita satelliitteja, jotka kiertävät maapalloa, paikantaakseen sijaintisi. Olet todennäköisesti käyttänyt GPS-järjestelmiä huomaamattasi – löytääksesi sijaintisi puhelimen karttasovelluksessa, kuten Apple Maps tai Google Maps, tai nähdäksesi, missä kyytisi on kyytipalvelusovelluksessa, kuten Uber tai Lyft, tai käyttäessäsi satelliittinavigointia (sat-nav) autossasi.
+GPS-järjestelmät käyttävät maapalloa kiertäviä satelliitteja sijaintisi määrittämiseen. Olet luultavasti käyttänyt GPS-järjestelmiä sitä huomaamattasi – esimerkiksi etsiessäsi sijaintiasi puhelimen karttasovelluksella, kuten Apple Mapsilla tai Google Mapsilla, nähdäksesi kyytipalvelusovelluksessa, kuten Uberissa tai Lyftissä, missä kyytisi on, tai käyttäessäsi auton satelliittinavigointia (eli navigaattoria) .
 
-> 🎓 'Satelliittinavigoinnin' satelliitit ovat GPS-satelliitteja!
+> 🎓 Satelliittinavigoinnissa käytetään GPS-satelliitteja!
 
-GPS-järjestelmät toimivat siten, että useat satelliitit lähettävät signaalin, joka sisältää kunkin satelliitin nykyisen sijainnin ja tarkan aikaleiman. Nämä signaalit lähetetään radiotaajuuksilla ja havaitaan GPS-anturin antennilla. GPS-anturi havaitsee nämä signaalit ja käyttää nykyistä aikaa mitatakseen, kuinka kauan signaalin saapuminen satelliitista anturiin kesti. Koska radiotaajuuksien nopeus on vakio, GPS-anturi voi käyttää lähetettyä aikaleimaa määrittääkseen, kuinka kaukana anturi on satelliitista. Yhdistämällä vähintään 3 satelliitin tiedot lähetettyjen sijaintien kanssa GPS-anturi pystyy paikantamaan sijaintinsa maapallolla.
+GPS-järjestelmässä useat satelliitit lähettävät signaalin, joka sisältää kunkin satelliitin nykyisen sijainnin ja tarkan aikaleiman. Signaalit lähetetään radioaaltoina, ja GPS-anturin antenni vastaanottaa ne. GPS-anturi havaitsee signaalit ja mittaa nykyisen ajan avulla, kuinka kauan signaalilta kesti kulkea satelliitista anturiin. Koska radioaaltojen nopeus on vakio, GPS-anturi voi lähetykseen sisältyvän aikaleiman avulla laskea, kuinka kaukana anturi on satelliitista. Yhdistämällä vähintään kolmen satelliitin tiedot niiden lähettämiin sijainteihin GPS-anturi pystyy paikantamaan sijaintinsa maapallolla.
 
-> 💁 GPS-anturit tarvitsevat antenneja havaitakseen radiotaajuuksia. Kuorma-autoihin ja autoihin sisäänrakennettujen GPS-järjestelmien antennit on sijoitettu hyvän signaalin saamiseksi, yleensä tuulilasiin tai katolle. Jos käytät erillistä GPS-järjestelmää, kuten älypuhelinta tai IoT-laitetta, sinun on varmistettava, että GPS-järjestelmään tai puhelimeen sisäänrakennettu antenni on selkeästi näkyvissä taivaalle, esimerkiksi tuulilasilla.
+> 💁 GPS-anturit tarvitsevat antenneja radioaaltojen havaitsemiseen. Kuorma-autoihin ja autoihin, joissa on sisäänrakennettu GPS, asennetut antennit sijoitetaan hyvän signaalin saamiseksi, yleensä tuulilasille tai katolle. Jos käytät erillistä GPS-järjestelmää, kuten älypuhelinta tai IoT-laitetta, varmista, että GPS-järjestelmään tai puhelimeen sisäänrakennetulla antennilla on esteetön näkymä taivaalle. Voit esimerkiksi kiinnittää laitteen tuulilasiin.
 
-![Kun anturin etäisyys useista satelliiteista tiedetään, sijainti voidaan laskea](../../../../../translated_images/fi/gps-satellites.04acf1148fe25fbf.webp)
+![Kun anturin etäisyys useista satelliiteista tunnetaan, sijainti voidaan laskea](../../../../../translated_images/fi/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS-satelliitit kiertävät maapalloa, eivät ole kiinteässä pisteessä anturin yläpuolella, joten sijaintitieto sisältää korkeuden merenpinnan yläpuolella sekä leveys- ja pituusasteen.
+GPS-satelliitit kiertävät maapalloa eivätkä pysy anturin yläpuolella samassa kohdassa. Siksi sijaintitietoihin sisältyvät leveys- ja pituusasteiden lisäksi korkeus merenpinnasta.
 
-GPS:llä oli aiemmin Yhdysvaltain armeijan asettamia tarkkuusrajoituksia, jotka rajoittivat tarkkuuden noin 5 metriin. Tämä rajoitus poistettiin vuonna 2000, jolloin tarkkuus parani 30 senttimetriin. Tämän tarkkuuden saavuttaminen ei kuitenkaan aina ole mahdollista signaalien häiriöiden vuoksi.
+Yhdysvaltain armeija rajoitti aiemmin GPS:n tarkkuutta noin viiteen metriin. Rajoitus poistettiin vuonna 2000, jolloin tarkkuus parani 30 senttimetriin. Tällaista tarkkuutta ei aina saavuteta signaalien häiriöiden vuoksi.
 
-✅ Jos sinulla on älypuhelin, avaa karttasovellus ja katso, kuinka tarkka sijaintisi on. Puhelimellasi voi kestää hetki havaita useita satelliitteja saadakseen tarkemman sijainnin.
-💁 Satelliitit sisältävät atomikelloja, jotka ovat äärimmäisen tarkkoja, mutta ne poikkeavat 38 mikrosekuntia (0,0000038 sekuntia) päivässä verrattuna Maan atomikelloihin, koska aika hidastuu nopeuden kasvaessa, kuten Einsteinin erityis- ja yleisen suhteellisuusteorian ennustukset osoittavat - satelliitit liikkuvat nopeammin kuin Maan pyörimisliike. Tämä poikkeama on käytetty erityis- ja yleisen suhteellisuusteorian ennustusten todistamiseen, ja se täytyy ottaa huomioon GPS-järjestelmien suunnittelussa. Kirjaimellisesti aika kulkee hitaammin GPS-satelliitissa.
-GPS-järjestelmiä on kehittänyt ja ottanut käyttöön useat maat ja poliittiset liitot, kuten Yhdysvallat, Venäjä, Japani, Intia, EU ja Kiina. Modernit GPS-anturit voivat yhdistyä useimpiin näistä järjestelmistä saadakseen nopeampia ja tarkempia paikannuksia.
+✅ Jos sinulla on älypuhelin, avaa karttasovellus ja tarkista sijaintisi tarkkuus. Puhelimelta voi kestää hetken havaita useita satelliitteja ja määrittää sijainti tarkemmin.
 
-> 🎓 Kunkin järjestelmän satelliittiryhmiä kutsutaan tähdistöiksi.
+> 💁 Satelliiteissa on erittäin tarkat atomikellot, mutta ne jätättävät 38 mikrosekuntia (0,0000038 sekuntia) vuorokaudessa maapallolla oleviin atomikelloihin verrattuna. Tämä johtuu ajan hidastumisesta nopeuden kasvaessa Einsteinin erityisen ja yleisen suhteellisuusteorian ennustamalla tavalla: satelliitit liikkuvat nopeammin kuin maapallo pyörii. Tätä jätättämistä on käytetty erityisen ja yleisen suhteellisuusteorian ennusteiden todistamiseen, ja se on huomioitava GPS-järjestelmien suunnittelussa. GPS-satelliitissa aika todella kulkee hitaammin.
 
-## Lue GPS-anturin dataa
+Useat maat ja poliittiset liitot, kuten Yhdysvallat, Venäjä, Japani, Intia, EU ja Kiina, ovat kehittäneet ja ottaneet käyttöön GPS-järjestelmiä. Nykyajan GPS-anturi voi muodostaa yhteyden useimpiin näistä järjestelmistä, jolloin sijainti saadaan määritettyä nopeammin ja tarkemmin.
 
-Useimmat GPS-anturit lähettävät GPS-dataa UARTin kautta.
+> 🎓 Kunkin järjestelmän satelliittiryhmää kutsutaan satelliittikonstellaatioksi.
 
-> ⚠️ UART käsiteltiin [projektissa 2, oppitunnilla 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Palaa tarvittaessa takaisin kyseiseen oppituntiin.
+## GPS-anturin tietojen lukeminen
 
-Voit käyttää GPS-anturia IoT-laitteessasi GPS-datan lukemiseen.
+Useimmat GPS-anturit lähettävät GPS-dataa UART-yhteyden kautta.
 
-### Tehtävä - yhdistä GPS-anturi ja lue GPS-dataa
+> ⚠️ UART käsiteltiin [projektin 2 oppitunnilla 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Palaa tarvittaessa kyseiseen oppituntiin.
 
-Käy läpi sopiva opas GPS-datan lukemiseksi IoT-laitteellasi:
+Voit käyttää IoT-laitteessasi GPS-anturia GPS-datan saamiseen.
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Yksikorttitietokone - Raspberry Pi](pi-gps-sensor.md)
-* [Yksikorttitietokone - Virtuaalilaite](virtual-device-gps-sensor.md)
+### Tehtävä – yhdistä GPS-anturi ja lue GPS-dataa
 
-## NMEA GPS-data
+Lue GPS-dataa IoT-laitteellasi seuraavan soveltuvan oppaan avulla:
 
-Kun suoritat koodisi, saatat nähdä tulosteessa jotain, mikä näyttää sekavalta. Tämä on itse asiassa standardoitua GPS-dataa, jolla on oma merkityksensä.
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Yksilevytietokone – Raspberry Pi](pi-gps-sensor.md)
+* [Yksilevytietokone – virtuaalilaite](virtual-device-gps-sensor.md)
 
-GPS-anturit tuottavat dataa NMEA-viestien muodossa käyttäen NMEA 0183 -standardia. NMEA on lyhenne sanoista [National Marine Electronics Association](https://www.nmea.org), yhdysvaltalainen kauppajärjestö, joka asettaa standardeja merielektroniikan väliselle viestinnälle.
+## NMEA-GPS-data
 
-> 💁 Tämä standardi on maksullinen ja sen hinta on vähintään 2 000 Yhdysvaltain dollaria, mutta julkisessa käytössä on riittävästi tietoa, jotta suurin osa standardista on voitu purkaa ja sitä voidaan käyttää avoimen lähdekoodin ja muussa ei-kaupallisessa koodissa.
+Kun suoritit koodisi, tulosteessa näkyi jotakin, joka saattoi vaikuttaa siansaksalta. Kyseessä on kuitenkin tavallista GPS-dataa, ja kaikella sillä on merkityksensä.
 
-Nämä viestit ovat tekstipohjaisia. Jokainen viesti koostuu *lauseesta*, joka alkaa `$`-merkillä, jota seuraa kaksi merkkiä viestin lähteen osoittamiseksi (esim. GP Yhdysvaltain GPS-järjestelmälle, GN GLONASSille, Venäjän GPS-järjestelmälle) ja kolme merkkiä viestityypin osoittamiseksi. Viestin loppuosa koostuu pilkuilla erotetuista kentistä, jotka päättyvät rivinvaihtomerkkiin.
+GPS-anturit tuottavat dataa NMEA-viesteinä NMEA 0183 -standardin mukaisesti. NMEA on lyhenne sanoista [National Marine Electronics Association](https://www.nmea.org), yhdysvaltalainen ammattijärjestö, joka määrittelee merielektroniikan välisiä tiedonsiirtostandardeja.
 
-Joidenkin vastaanotettavien viestityyppien kuvaukset:
+> 💁 Tämä standardi on omisteinen, ja se maksaa vähintään$2 000, mutta siitä on riittävästi tietoa julkisesti saatavilla, jotta suurin osa standardista on pystytty selvittämään käänteisesti ja sitä voidaan käyttää avoimen lähdekoodin ja muun ei-kaupallisen koodin yhteydessä.
+
+Nämä viestit ovat tekstipohjaisia. Kukin viesti koostuu *lauseesta* joka alkaa `$` merkillä, jota seuraa kaksi viestin lähteen ilmaisevaa merkkiä (esim. GP Yhdysvaltain GPS-järjestelmälle ja GN GLONASSille eli Venäjän GPS-järjestelmälle), ja kolmesta viestin tyypin ilmaisevasta merkistä. Viestin loppu koostuu pilkuilla erotetuista kentistä, ja viesti päättyy rivinvaihtomerkkiin.
+
+Vastaanotettavia viestityyppejä ovat esimerkiksi:
 
 | Tyyppi | Kuvaus |
-| ------ | ------- |
-| GGA | GPS-paikannustiedot, mukaan lukien GPS-anturin leveysaste, pituusaste ja korkeus sekä näkyvien satelliittien määrä paikannuksen laskemiseksi. |
-| ZDA | Nykyinen päivämäärä ja kellonaika, mukaan lukien paikallinen aikavyöhyke |
-| GSV | Näkyvien satelliittien tiedot - määriteltynä satelliiteiksi, joista GPS-anturi voi vastaanottaa signaaleja |
+| ---- | ----------- |
+| GGA | GPS-paikkatiedot, kuten GPS-anturin leveysaste, pituusaste ja korkeus sekä näkyvissä olevien satelliittien määrä, jonka perusteella sijainti määritetään. |
+| ZDA | Nykyinen päivämäärä ja kellonaika sekä paikallinen aikavyöhyke |
+| GSV | Näkyvissä olevien satelliittien tiedot – näkyvissä ovat satelliitit, joiden signaaleja GPS-anturi pystyy havaitsemaan |
 
-> 💁 GPS-data sisältää aikaleimat, joten IoT-laitteesi voi tarvittaessa saada ajan GPS-anturilta sen sijaan, että se luottaisi NTP-palvelimeen tai sisäiseen reaaliaikakelloon.
+> 💁 GPS-data sisältää aikaleimoja, joten IoT-laite voi tarvittaessa saada ajan GPS-anturilta NTP-palvelimeen tai sisäiseen reaaliaikakelloon luottamisen sijaan.
 
-GGA-viesti sisältää nykyisen sijainnin muodossa `(dd)dmm.mmmm`, sekä yhden merkin osoittamaan suuntaa. `d` muodossa tarkoittaa asteita, `m` minuutteja ja sekunnit ovat minuutin desimaaleina. Esimerkiksi 2°17'43" olisi 217.716666667 - 2 astetta, 17.716666667 minuuttia.
+GGA-viesti sisältää nykyisen sijainnin muodossa `(dd)dmm.mmmm` sekä suunnan ilmaisevan yksittäisen merkin. Muodossa `d` tarkoittaa asteita, ja `m` tarkoittaa minuutteja, joiden desimaaliosina sekunnit ilmaistaan. Esimerkiksi 2°17'43" olisi 217.716666667 eli 2 astetta ja 17.716666667 minuuttia.
 
-Suuntaa osoittava merkki voi olla `N` tai `S` leveysasteelle osoittamaan pohjoista tai etelää, ja `E` tai `W` pituusasteelle osoittamaan itää tai länttä. Esimerkiksi leveysaste 2°17'43" olisi `N`, kun taas -2°17'43" olisi `S`.
+Suuntamerkki voi olla `N` tai `S` leveysasteella pohjoisen tai etelän ilmaisemiseksi, ja `E` tai `W` pituusasteella idän tai lännen ilmaisemiseksi. Esimerkiksi leveysasteella 2°17'43" suuntamerkki olisi `N`, ja leveysasteella -2°17'43" suuntamerkki olisi `S`.
 
-Esimerkki - NMEA-lause `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Esimerkiksi NMEA-lause `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Leveysasteosa on `4738.538654,N`, joka muunnetaan desimaaliasteiksi 47.6423109. `4738.538654` on 47.6423109, ja suunta on `N` (pohjoinen), joten se on positiivinen leveysaste.
+* Leveysasteen osa on `4738.538654,N`, joka muunnettuna on 47.6423109 desimaaliasteina. `4738.538654` on 47.6423109, ja suunta on `N` (pohjoinen), joten leveysaste on positiivinen.
 
-* Pituusasteosa on `12208.341758,W`, joka muunnetaan desimaaliasteiksi -122.1390293. `12208.341758` on 122.1390293°, ja suunta on `W` (länsi), joten se on negatiivinen pituusaste.
+* Pituusasteen osa on `12208.341758,W`, joka muunnettuna on -122.1390293 desimaaliasteina. `12208.341758` on 122.1390293°, ja suunta on `W` (länsi), joten pituusaste on negatiivinen.
 
-## Dekoodaa GPS-anturin dataa
+## GPS-anturin datan purkaminen
 
-Sen sijaan, että käyttäisit raakaa NMEA-dataa, on parempi dekoodata se hyödyllisempään muotoon. On olemassa useita avoimen lähdekoodin kirjastoja, jotka auttavat hyödyllisen datan poimimisessa raaoista NMEA-viesteistä.
+Raakojen NMEA-tietojen käyttämisen sijaan ne kannattaa purkaa hyödyllisempään muotoon. Saatavilla on useita avoimen lähdekoodin kirjastoja, joiden avulla voit poimia hyödyllisiä tietoja raaoista NMEA-viesteistä.
 
-### Tehtävä - dekoodaa GPS-anturin dataa
+### Tehtävä – pura GPS-anturin data
 
-Käy läpi sopiva opas GPS-anturidatan dekoodaamiseksi IoT-laitteellasi:
+Käy läpi aiheeseen liittyvä opas, jossa GPS-anturin data puretaan IoT-laitteellasi:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Yksikorttitietokone - Raspberry Pi/Virtuaalinen IoT-laite](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Yksilevytietokone/virtuaalinen IoT-laite](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Haaste
 
-Kirjoita oma NMEA-dekooderisi! Voitko kolmannen osapuolen kirjastojen sijaan kirjoittaa oman dekooderisi, joka poimii leveys- ja pituusasteet NMEA-lauseista?
+Kirjoita oma NMEA-jäsennin! Sen sijaan, että käyttäisit kolmannen osapuolen kirjastoja NMEA-lauseiden purkamiseen, voisitko kirjoittaa oman jäsentimen, joka poimii NMEA-lauseista leveys- ja pituusasteen?
 
-## Oppitunnin jälkeinen testi
+## Luennon jälkeinen tietovisa
 
-[Oppitunnin jälkeinen testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-* Lue lisää maantieteellisistä koordinaateista [Wikipedia-sivulta maantieteellinen koordinaattijärjestelmä](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Tutustu muiden taivaankappaleiden nollameridiaaneihin [Wikipedia-sivulla nollameridiaani](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Tutki eri GPS-järjestelmiä, joita eri maailman hallitukset ja poliittiset liitot, kuten EU, Japani, Venäjä, Intia ja Yhdysvallat, ovat kehittäneet.
+* Lue lisää geospatiaalisista koordinaateista [Wikipedian maantieteellisten koordinaattien järjestelmää käsittelevältä sivulta](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Tutustu Maan ulkopuolisten taivaankappaleiden alkumeridiaaneihin [Wikipedian alkumeridiaaneja käsittelevällä sivulla](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Tutki eri maiden ja poliittisten liittojen GPS-järjestelmiä, kuten EU:n, Japanin, Venäjän, Intian ja Yhdysvaltojen järjestelmiä.
 
 ## Tehtävä
 
-[Tutki muuta GPS-dataa](assignment.md)
+[Tutki muita GPS-tietoja](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

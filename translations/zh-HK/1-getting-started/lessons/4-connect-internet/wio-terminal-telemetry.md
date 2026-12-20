@@ -1,50 +1,50 @@
-# 通過互聯網控制你的夜燈 - Wio Terminal
+# 透過互聯網控制你的夜燈 - Wio Terminal
 
-在這部分課程中，你將把 Wio Terminal 的光線水平數據作為遙測信息發送到 MQTT broker。
+在本課程的這部分，你會將 Wio Terminal 的光照水平遙測資料傳送至 MQTT 訊息代理程式。
 
-## 安裝 JSON Arduino 庫
+## 安裝 JSON Arduino 程式庫
 
-使用 JSON 是通過 MQTT 發送消息的一種流行方式。有一個 Arduino 的 JSON 庫，可以讓讀取和寫入 JSON 文檔變得更簡單。
+透過 MQTT 傳送訊息的一種常見方法是使用 JSON。Arduino 有一個 JSON 程式庫，讓讀取和寫入 JSON 文件變得更容易。
 
 ### 任務
 
-安裝 Arduino JSON 庫。
+安裝 Arduino JSON 程式庫。
 
-1. 在 VS Code 中打開夜燈項目。
+1. 在 VS Code 中開啟夜燈專案。
 
-1. 在 `platformio.ini` 文件的 `lib_deps` 列表中添加以下額外的一行：
+1. 將以下內容新增為 `lib_deps` 清單中的另一行，位於 `platformio.ini` 檔案內：
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    這將導入 [ArduinoJson](https://arduinojson.org)，一個 Arduino 的 JSON 庫。
+    這會匯入 [ArduinoJson](https://arduinojson.org)，一個 Arduino JSON 程式庫。
 
-## 發佈遙測信息
+## 發佈遙測資料
 
-下一步是創建一個包含遙測信息的 JSON 文檔，並將其發送到 MQTT broker。
+下一步是建立包含遙測資料的 JSON 文件，並將它傳送至 MQTT 訊息代理程式。
 
-### 任務 - 發佈遙測信息
+### 任務 - 發佈遙測資料
 
-將遙測信息發佈到 MQTT broker。
+將遙測資料發佈至 MQTT 訊息代理程式。
 
-1. 在 `config.h` 文件底部添加以下代碼，以定義 MQTT broker 的遙測主題名稱：
+1. 將以下程式碼新增至 `config.h` 檔案末尾，以定義 MQTT 訊息代理程式的遙測主題名稱：
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` 是設備將用來發佈光線水平的主題。
+    此 `CLIENT_TELEMETRY_TOPIC` 是裝置將光照水平發佈到的主題。
 
-1. 打開 `main.cpp` 文件
+1. 開啟 `main.cpp` 檔案
 
-1. 在文件頂部添加以下 `#include` 指令：
+1. 在檔案頂部新增以下 `#include` 指示：
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. 在 `loop` 函數內，`delay` 之前添加以下代碼：
+1. 在 `loop` 函式內、緊接在 `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    此代碼會讀取光線水平，並使用 ArduinoJson 創建一個包含該水平的 JSON 文檔。然後將其序列化為字符串，並通過 MQTT 客戶端發佈到遙測 MQTT 主題。
+    這段程式碼會讀取光照水平，並使用 ArduinoJson 建立一個包含此水平的 JSON 文件。然後，MQTT 用戶端會將它序列化為字串，並發佈至遙測 MQTT 主題。
 
-1. 將代碼上傳到你的 Wio Terminal，並使用串口監視器查看光線水平被發送到 MQTT broker 的情況。
+1. 將程式碼上載至 Wio Terminal，並使用 Serial Monitor 查看傳送至 MQTT 訊息代理程式的光照水平。
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@
     Sending telemetry {"light":583}
     ```
 
-> 💁 你可以在 [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) 文件夾中找到這段代碼。
+> 💁 你可以在 [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 你已成功從設備發送遙測信息。
+😀 你已成功從裝置傳送遙測資料。
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

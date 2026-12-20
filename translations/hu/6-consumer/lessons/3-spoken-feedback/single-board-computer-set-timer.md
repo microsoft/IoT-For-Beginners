@@ -1,32 +1,32 @@
-# Állíts be egy időzítőt - Virtuális IoT hardver és Raspberry Pi
+# Időzítő beállítása – Virtuális IoT-hardver és Raspberry Pi
 
-A lecke ezen részében hívni fogod a szerver nélküli kódodat, hogy megértsd a beszédet, és az eredmények alapján beállíts egy időzítőt a virtuális IoT eszközödön vagy a Raspberry Pi-n.
+A lecke ezen részében meghívod a szerver nélküli kódodat, hogy értelmezze a beszédet, majd az eredmény alapján időzítőt állítasz be a virtuális IoT-eszközödön vagy a Raspberry Pi-den.
 
 ## Időzítő beállítása
 
-A beszéd szöveggé alakításából visszakapott szöveget el kell küldeni a szerver nélküli kódodnak, hogy a LUIS feldolgozza, és visszaadja az időzítőhöz szükséges másodpercek számát. Ez a másodpercek száma használható az időzítő beállításához.
+A beszéd szöveggé alakítását végző hívásból visszakapott szöveget el kell küldeni a szerver nélküli kódodnak, hogy a LUIS feldolgozza, és visszaadja az időzítőhöz szükséges másodpercek számát. Ezt a másodpercszámot használhatod az időzítő beállításához.
 
-Az időzítők beállításához a Python `threading.Timer` osztályát használhatod. Ez az osztály egy késleltetési időt és egy függvényt vesz át, és a késleltetési idő után végrehajtja a függvényt.
+Az időzítőket a Python `threading.Timer` osztályával állíthatod be. Ez az osztály egy késleltetési időt és egy függvényt kap, majd a késleltetési idő letelte után végrehajtja a függvényt.
 
-### Feladat - küldd el a szöveget a szerver nélküli függvénynek
+### Feladat – a szöveg elküldése a szerver nélküli függvénynek
 
-1. Nyisd meg a `smart-timer` projektet a VS Code-ban, és győződj meg róla, hogy a virtuális környezet betöltődött a terminálban, ha virtuális IoT eszközt használsz.
+1. Nyisd meg a `smart-timer` projektet a VS Code-ban, és ha virtuális IoT-eszközt használsz, ellenőrizd, hogy a terminálban be van-e töltve a virtuális környezet.
 
-1. A `process_text` függvény fölött deklarálj egy `get_timer_time` nevű függvényt, amely a létrehozott REST végpontot hívja meg:
+1. A `process_text` függvény fölött deklarálj egy `get_timer_time` nevű függvényt az általad létrehozott REST-végpont meghívásához:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Adj hozzá a következő kódot ehhez a függvényhez, hogy meghatározd a hívandó URL-t:
+1. Add hozzá a következő kódot ehhez a függvényhez a meghívandó URL megadásához:
 
     ```python
     url = '<URL>'
     ```
 
-    Cseréld ki a `<URL>` helyére a REST végpontod URL-jét, amelyet az előző leckében hoztál létre, akár a számítógépeden, akár a felhőben.
+    Cseréld le a `<URL>` részt az előző leckében létrehozott REST-végpont URL-címére, amely lehet a számítógépeden vagy a felhőben.
 
-1. Adj hozzá a következő kódot, hogy a szöveget JSON tulajdonságként add át a hívásban:
+1. Add hozzá a következő kódot, hogy a szöveg a hívásnak JSON-ként átadott tulajdonság legyen:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
     response = requests.post(url, json=body)
     ```
 
-1. Ezután szerezd meg a válasz payload-jából a `seconds` értéket, és térj vissza 0-val, ha a hívás sikertelen volt:
+1. Ezután kérd le a válaszüzenetből a `seconds` értékét; ha a hívás sikertelen, 0-t adjon vissza:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
     return payload['seconds']
     ```
 
-    A sikeres HTTP hívások 200-as tartományba eső állapotkódot adnak vissza, és a szerver nélküli kódod 200-at ad vissza, ha a szöveget feldolgozták és időzítő beállítási szándékként ismerték fel.
+    A sikeres HTTP-hívások 200-as tartományba eső állapotkódot adnak vissza. A szerver nélküli kódod 200-at ad vissza, ha a szöveg feldolgozása sikeres volt, és a rendszer felismerte az időzítő beállítására vonatkozó szándékot.
 
-### Feladat - időzítő beállítása háttérszálon
+### Feladat – időzítő beállítása háttérszálon
 
-1. Add hozzá a következő import utasítást a fájl tetejére, hogy importáld a Python `threading` könyvtárát:
+1. Add hozzá a következő importutasítást a fájl elejéhez a Python threading könyvtárának importálásához:
 
     ```python
     import threading
     ```
 
-1. A `process_text` függvény fölött adj hozzá egy függvényt, amely válaszként szöveget mond ki. Egyelőre ez csak a konzolra ír, de később a leckében ez a szöveg ki lesz mondva.
+1. A `process_text` függvény fölé adj hozzá egy függvényt, amely kimond egy választ. Egyelőre csak kiírja azt a konzolra, de a lecke későbbi részében már felolvassa a szöveget.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Ezután adj hozzá egy függvényt, amelyet az időzítő hív meg, hogy bejelentse, hogy az időzítő lejárt:
+1. Ezután adj hozzá egy függvényt, amelyet az időzítő hív meg annak bejelentésére, hogy lejárt:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
         say(announcement)
     ```
 
-    Ez a függvény az időzítőhöz tartozó percek és másodpercek számát veszi át, és egy mondatot épít, amely bejelenti, hogy az időzítő lejárt. Ellenőrzi a percek és másodpercek számát, és csak azokat az időegységeket tartalmazza, amelyeknek van értéke. Például, ha a percek száma 0, akkor csak a másodpercek szerepelnek az üzenetben. Ez a mondat ezután a `say` függvénynek kerül átadásra.
+    Ez a függvény megkapja az időzítő perceinek és másodperceinek számát, majd mondatot alkot annak bejelentésére, hogy lejárt az időzítő. Ellenőrzi a percek és másodpercek értékét, és csak azt az időegységet foglalja bele, amelyhez tartozik érték. Ha például a percek száma 0, az üzenet csak a másodperceket tartalmazza. A mondatot ezután elküldi a `say` függvénynek.
 
-1. Ezután add hozzá a következő `create_timer` függvényt, hogy létrehozz egy időzítőt:
+1. Ezután add hozzá a következő `create_timer` függvényt az időzítő létrehozásához:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Ez a függvény az időzítőhöz küldött teljes másodpercek számát veszi át, és átalakítja percekké és másodpercekké. Ezután létrehoz és elindít egy időzítő objektumot a teljes másodpercek számával, átadva az `announce_timer` függvényt és egy listát, amely tartalmazza a perceket és másodperceket. Amikor az időzítő lejár, meghívja az `announce_timer` függvényt, és a lista tartalmát paraméterként adja át - így a lista első eleme a `minutes` paraméterként, a második pedig a `seconds` paraméterként kerül átadásra.
+    Ez a függvény megkapja az utasításban megadott időzítő teljes időtartamát másodpercben, és ezt percekre és másodpercekre váltja át. Ezután létrehoz és elindít egy időzítőobjektumot a másodpercek teljes számával, átadva neki a `announce_timer` függvényt és a perceket, illetve másodperceket tartalmazó listát. Az időzítő lejártakor meghívja a `announce_timer` függvényt, és a lista elemeit paraméterként adja át neki: így a lista első eleme lesz a `minutes` paraméter, a második pedig a `seconds` paraméter.
 
-1. A `create_timer` függvény végére adj hozzá néhány kódot, amely egy üzenetet épít a felhasználónak, hogy bejelentse, hogy az időzítő elindul:
+1. A `create_timer` függvény végéhez adj hozzá néhány utasítást egy, az időzítő indulását bejelentő, a felhasználónak felolvasandó üzenet összeállításához:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
     say(announcement)
     ```
 
-    Ez ismét csak azokat az időegységeket tartalmazza, amelyeknek van értéke. Ez a mondat ezután a `say` függvénynek kerül átadásra.
+    Itt is csak az az időegység szerepel, amelynek van értéke. A mondatot ezután elküldi a `say` függvénynek.
 
-1. Add hozzá a következőket a `process_text` függvény végéhez, hogy a szövegből megszerezd az időzítőhöz szükséges időt, majd létrehozd az időzítőt:
+1. Add hozzá a következőt a `process_text` függvény végéhez: kérd le a szövegből az időzítő időtartamát, majd hozd létre az időzítőt:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
         create_timer(seconds)
     ```
 
-    Az időzítő csak akkor jön létre, ha a másodpercek száma nagyobb, mint 0.
+    Az időzítő csak akkor jön létre, ha a másodpercek száma nagyobb 0-nál.
 
-1. Futtasd az alkalmazást, és győződj meg róla, hogy a függvényalkalmazás is fut. Állíts be néhány időzítőt, és a kimenet megmutatja, hogy az időzítő beállításra került, majd azt is, amikor lejár:
+1. Futtasd az alkalmazást, és ellenőrizd, hogy a függvényalkalmazás is fut-e. Állíts be néhány időzítőt: a kimenet megjeleníti az időzítő beállítását, majd azt is, amikor lejár:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -123,9 +123,11 @@ Az időzítők beállításához a Python `threading.Timer` osztályát használ
 
 > 💁 Ezt a kódot megtalálod a [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) vagy a [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) mappában.
 
-😀 Az időzítő programod sikeres volt!
+😀 Sikeresen elkészítetted az időzítőprogramot!!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

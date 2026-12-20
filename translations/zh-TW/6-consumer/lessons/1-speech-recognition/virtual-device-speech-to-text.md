@@ -1,35 +1,35 @@
-# 語音轉文字 - 虛擬物聯網設備
+# 語音轉文字 - 虛擬 IoT 裝置
 
-在本課程的這部分，你將撰寫程式碼，使用語音服務將從麥克風捕捉到的語音轉換為文字。
+在本課程的這個部分，您將撰寫程式碼，使用語音服務將麥克風收錄的語音轉換成文字。
 
-## 將語音轉換為文字
+## 將語音轉換成文字
 
-在 Windows、Linux 和 macOS 上，可以使用語音服務的 Python SDK 來監聽你的麥克風，並將檢測到的語音轉換為文字。它會持續監聽，檢測音量水平，並在音量下降（例如在一段語音結束時）時將語音發送進行文字轉換。
+在 Windows、Linux 和 macOS 上，可以使用語音服務 Python SDK 聆聽麥克風，並將偵測到的語音轉換成文字。它會持續聆聽、偵測音訊音量，並在音量降低時（例如一段語音結束時）傳送語音進行文字轉換。
 
-### 任務 - 將語音轉換為文字
+### 工作 - 將語音轉換成文字
 
-1. 在你的電腦上建立一個名為 `smart-timer` 的資料夾，並在其中建立一個名為 `app.py` 的單一檔案以及一個 Python 虛擬環境。
+1. 在電腦上建立新的 Python 應用程式，並放在名為 `smart-timer` 的資料夾中，其中包含一個名為 `app.py` 的檔案，以及一個 Python 虛擬環境。
 
-1. 安裝語音服務的 Pip 套件。確保你是在啟動虛擬環境的終端中進行安裝。
+1. 安裝語音服務的 Pip 套件。請確認您是在已啟用虛擬環境的終端機中安裝。
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ 如果你遇到以下錯誤：
+    > ⚠️ 如果您遇到以下錯誤：
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > 你需要更新 Pip。使用以下指令更新，然後再次嘗試安裝套件：
+    > 您需要更新 Pip。請使用以下命令更新，然後再次嘗試安裝套件
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. 在 `app.py` 檔案中加入以下匯入：
+1. 將以下匯入項目新增至 `app.py` 檔案：
 
     ```python
     import requests
@@ -37,9 +37,9 @@
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    這些匯入了一些用於語音識別的類別。
+    這會匯入一些用來辨識語音的類別。
 
-1. 加入以下程式碼來宣告一些配置：
+1. 新增以下程式碼以宣告一些設定：
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@
                                      speech_recognition_language=language)
     ```
 
-    將 `<key>` 替換為你的語音服務的 API 金鑰。將 `<location>` 替換為你建立語音服務資源時使用的位置。
+    請將 `<key>` 替換為語音服務的 API 金鑰。將 `<location>` 替換為您建立語音服務資源時使用的位置。
 
-    將 `<language>` 替換為你將使用的語言的地區名稱，例如 `en-GB` 表示英語，或 `zn-HK` 表示粵語。你可以在 [Microsoft Docs 的語言和語音支援文件](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) 中找到支援的語言及其地區名稱列表。
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    此配置將用於建立一個 `SpeechConfig` 物件，該物件將用於配置語音服務。
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. 加入以下程式碼來建立語音識別器：
+1. 新增以下程式碼以建立語音辨識器：
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. 語音識別器在背景執行緒上運行，監聽音頻並將其中的語音轉換為文字。你可以使用回調函數來獲取文字——定義一個函數並傳遞給識別器。每次檢測到語音時，回調函數都會被調用。加入以下程式碼來定義回調函數，並將此回調函數傳遞給識別器，同時定義一個函數來處理文字並將其輸出到控制台：
+1. 語音辨識器會在背景執行緒中執行，聆聽音訊並將其中的語音轉換成文字。您可以使用回呼函式取得文字，也就是自行定義並傳遞給辨識器的函式。每次偵測到語音時，都會呼叫回呼函式。新增以下程式碼來定義回呼函式並將它傳遞給辨識器，此外也要定義一個處理文字並將其寫入主控台的函式：
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@
     recognizer.recognized.connect(recognized)
     ```
 
-1. 識別器只有在你明確啟動時才會開始監聽。加入以下程式碼來啟動識別。這會在背景執行，因此你的應用程式還需要一個無限迴圈來保持應用程式運行。
+1. 只有在您明確啟動語音辨識器後，它才會開始聆聽。新增以下程式碼以啟動辨識。這會在背景執行，因此您的應用程式也需要一個會休眠的無限迴圈，才能持續執行。
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@
         time.sleep(1)
     ```
 
-1. 執行此應用程式。對著你的麥克風說話，轉換為文字的音頻將輸出到控制台。
+1. 執行這個應用程式。對著麥克風說話，轉換成文字的音訊就會輸出到主控台。
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,11 +92,15 @@
     Welcome to IoT for beginners.
     ```
 
-    嘗試不同類型的句子，以及一些詞語發音相同但含義不同的句子。例如，如果你使用英語，說 "I want to buy two bananas and an apple too"，並注意它如何根據詞語的上下文使用正確的 to、two 和 too，而不僅僅是根據它的發音。
+    試著說不同類型的句子，也試試包含發音相同但意思不同的詞語的句子。例如，如果您使用英文，請說「I want to buy two bananas and an apple too」，並留意它會根據詞語的上下文，而不只是發音，正確使用 to、two 和 too。
 
-> 💁 你可以在 [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) 資料夾中找到這段程式碼。
+> 💁 您可以在 [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 你的語音轉文字程式成功了！
+😀 您的語音轉文字程式成功了!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

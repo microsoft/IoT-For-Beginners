@@ -1,14 +1,14 @@
 # Translate speech - Wio Terminal
 
-For dis part of di lesson, you go write code wey go translate text using di translator service.
+For dis part of di lesson, you go write code to translate text wit di translator service.
 
-## Change text to speech using di translator service
+## Convert text to speech wit di translator service
 
-Di speech service REST API no dey support direct translations, but you fit use di Translator service to translate di text wey di speech to text service generate, and di text wey di spoken response dey. Dis service get REST API wey you fit use to translate di text, but to make am easy to use, dem go wrap am inside another HTTP trigger for your functions app.
+Di speech service REST API no dey support direct translation. Instead, you fit use di Translator service to translate di text wey di speech to text service generate, and di text of di spoken response. Dis service get REST API wey you fit use to translate di text, but to make am easier to use, we go wrap am inside another HTTP trigger for your functions app.
 
 ### Task - create serverless function to translate text
 
-1. Open your `smart-timer-trigger` project for VS Code, and open di terminal make sure say di virtual environment dey activated. If e no dey, close di terminal and open am again.
+1. Open your `smart-timer-trigger` project for VS Code, and open di terminal make sure say di virtual environment dey active. If e no dey active, close and create di terminal again.
 
 1. Open di `local.settings.json` file and add settings for di translator API key and location:
 
@@ -17,7 +17,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Change `<key>` to di API key for your translator service resource. Change `<location>` to di location wey you use when you create di translator service resource.
+    Change `<key>` to di API key for your translator service resource. Change `<location>` to di location wey you use wen you create di translator service resource.
 
 1. Add new HTTP trigger to dis app wey dem call `translate-text` using dis command from inside di VS Code terminal for di root folder of di functions app project:
 
@@ -25,9 +25,9 @@ Di speech service REST API no dey support direct translations, but you fit use d
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Dis one go create HTTP trigger wey dem call `translate-text`.
+    Dis go create HTTP trigger wey dem call `translate-text`.
 
-1. Change di content of di `__init__.py` file for di `translate-text` folder with dis one:
+1. Change di contents of di `__init__.py` file wey dey inside di `translate-text` folder to dis:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Di speech service REST API no dey support direct translations, but you fit use d
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Dis code dey extract di text and di languages from di HTTP request. E go then make request to di translator REST API, pass di languages as parameters for di URL and di text wey dem wan translate as di body. At last, e go return di translation.
+    Dis code dey extract di text and languages from di HTTP request. E come send request to di translator REST API, pass di languages as parameters for di URL and di text to translate as di body. Finally, e return di translation.
 
-1. Run your function app for your computer. You fit call am using tool like curl di same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass di text wey you wan translate and di languages as JSON body:
+1. Run your function app locally. You fit then call am wit tool like curl, the same way wey you test your `text-to-timer` HTTP trigger. Make sure say you pass di text to translate and di languages as JSON body:
 
     ```json
     {
@@ -80,32 +80,32 @@ Di speech service REST API no dey support direct translations, but you fit use d
     }
     ```
 
-    Dis example dey translate *Définir une minuterie de 30 secondes* from French to US English. E go return *Set a 30-second timer*.
+    Dis example dey translate *Set timer for 30 seconds* from French to US English. E go return *Set timer for 30 seconds*.
 
 > 💁 You fit find dis code for di [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) folder.
 
 ### Task - use di translator function to translate text
 
-1. Open di `smart-timer` project for VS Code if e no dey open already.
+1. Open di `smart-timer` project for VS Code if e no don open already.
 
-1. Your smart timer go get 2 languages - di language of di server wey dem use train LUIS (di same language dem use build di messages wey dem go talk to di user), and di language wey di user dey speak. Update di `LANGUAGE` constant for di `config.h` header file to be di language wey di user go dey speak, and add new constant wey dem call `SERVER_LANGUAGE` for di language wey dem use train LUIS:
+1. Your smart timer go get 2 languages set - di language of di server wey dem use train LUIS (dem also use di same language to build di messages wey dem go speak to di user), plus di language wey di user dey speak. Update di `LANGUAGE` constant for di `config.h` header file make e be di language wey di user go speak, and add new constant wey dem call `SERVER_LANGUAGE` for di language wey dem use train LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Change `<user language>` to di locale name for di language wey you go dey speak, like `fr-FR` for French, or `zn-HK` for Cantonese.
+    Change `<user language>` to di locale name for di language wey you go speak, for example `fr-FR` for French, or `zn-HK` for Cantonese.
 
-    Change `<server language>` to di locale name for di language wey dem use train LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    You fit find list of di supported languages and their locale names for di [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 If you no sabi speak plenty languages, you fit use service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to di language wey you choose. Dis services fit play audio of di translated text.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > For example, if you train LUIS for English, but you wan use French as di user language, you fit translate sentences like "set a 2 minute and 27 second timer" from English to French using Bing Translate, then use di **Listen translation** button to talk di translation into your microphone.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Di listen translation button for Bing translate](../../../../../translated_images/bing-translate.348aa796d6efe2a92f41ea74a5cf42bb4c63d6faaa08e7f46924e072a35daa48.pcm.png)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pcm/bing-translate.348aa796d6efe2a9.webp)
 
 1. Add di translator API key and location under di `SPEECH_LOCATION`:
 
@@ -114,7 +114,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Change `<KEY>` to di API key for your translator service resource. Change `<LOCATION>` to di location wey you use when you create di translator service resource.
+    Change `<KEY>` to di API key for your translator service resource. Change `<LOCATION>` to di location wey you use wen you create di translator service resource.
 
 1. Add di translator trigger URL under di `VOICE_URL`:
 
@@ -122,11 +122,11 @@ Di speech service REST API no dey support direct translations, but you fit use d
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Change `<URL>` to di URL for di `translate-text` HTTP trigger for your function app. Dis one go be di same as di value for `TEXT_TO_TIMER_FUNCTION_URL`, but di function name go be `translate-text` instead of `text-to-timer`.
+    Change `<URL>` to di URL for di `translate-text` HTTP trigger for your function app. E go be di same as di value for `TEXT_TO_TIMER_FUNCTION_URL`, but di function name go be `translate-text` instead of `text-to-timer`.
 
 1. Add new file to di `src` folder wey dem call `text_translator.h`.
 
-1. Dis new `text_translator.h` header file go get class wey go translate text. Add dis one to di file to declare di class:
+1. Dis new `text_translator.h` header file go get class wey dey translate text. Add dis to di file to declare dis class:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Di speech service REST API no dey support direct translations, but you fit use d
     TextTranslator textTranslator;
     ```
 
-    Dis one dey declare di `TextTranslator` class, along with one instance of dis class. Di class get one field for di WiFi client.
+    Dis dey declare di `TextTranslator` class, together wit one instance of dis class. Di class get just one field for di WiFi client.
 
-1. For di `public` section of dis class, add method wey go translate text:
+1. For di `public` section of dis class, add method to translate text:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Di speech service REST API no dey support direct translations, but you fit use d
     }
     ```
 
-    Dis method dey take di language wey dem wan translate from, and di language wey dem wan translate to. When e dey handle speech, di speech go translate from di user language to di LUIS server language, and when e dey give response, e go translate from di LUIS server language to di user language.
+    Dis method dey take di language to translate from and di language to translate to. Wen e dey handle speech, e go translate speech from di user language to di LUIS server language; wen e dey give responses, e go translate from di LUIS server language to di users' language.
 
-1. For dis method, add code wey go build JSON body wey get di text wey dem wan translate and di languages:
+1. For dis method, add code to build JSON body wey contain di text to translate and di languages:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     Serial.print(to_language);
     ```
 
-1. Under dis one, add di code wey go send di body to di serverless function app:
+1. Under dis, add dis code to send di body to di serverless function app:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Next, add code wey go collect di response:
+1. Next, add code to get di response:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     }
     ```
 
-1. At last, add code wey go close di connection and return di translated text:
+1. Finally, add code to close di connection and return di translated text:
 
     ```cpp
     httpClient.end();
@@ -214,7 +214,7 @@ Di speech service REST API no dey support direct translations, but you fit use d
     return translated_text;
     ```
 
-### Task - translate di recognized speech and di responses
+### Task - translate di speech wey e recognize and di responses
 
 1. Open di `main.cpp` file.
 
@@ -224,24 +224,24 @@ Di speech service REST API no dey support direct translations, but you fit use d
     #include "text_translator.h"
     ```
 
-1. Di text wey dem dey talk when timer don set or expire need to translate. To do dis, add dis one as di first line for di `say` function:
+1. Di text wey dem dey talk wen dem set timer or wen e expire need translation. To do dis, add dis as di first line of di `say` function:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Dis one go translate di text to di user language.
+    Dis go translate di text to di users' language.
 
-1. For di `processAudio` function, text dey collect from di captured audio with di `String text = speechToText.convertSpeechToText();` call. After dis call, translate di text:
+1. Inside di `processAudio` function, e dey collect text from di audio wey dem capture wit di `String text = speechToText.convertSpeechToText();` call. After dis call, translate di text:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Dis one go translate di text from di user language to di language wey di server dey use.
+    Dis go translate di text from di users' language enter di language wey dem dey use for di server.
 
-1. Build dis code, upload am to your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one wey dey left-hand side, near di power switch), and talk. Make sure say your function app dey run, and request timer for di user language, either by talking dat language yourself, or using translation app.
+1. Build dis code, upload am go your Wio Terminal and test am through di serial monitor. Once you see `Ready` for di serial monitor, press di C button (di one wey dey for di left side, nearest to di power switch), and talk. Make sure say your function app dey run, then request timer for di user language, either by speaking di language yourself, or by using translation app.
 
     ```output
     Connecting to WiFi..
@@ -267,11 +267,11 @@ Di speech service REST API no dey support direct translations, but you fit use d
 
 > 💁 You fit find dis code for di [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) folder.
 
-😀 Your multilingual timer program don work well!
+😀 Your multilingual timer program don succeed!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

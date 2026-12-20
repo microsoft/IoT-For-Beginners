@@ -1,173 +1,175 @@
-# Atpažinkite kalbą su IoT įrenginiu
+# Kalbos atpažinimas naudojant IoT įrenginį
 
-![Pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-21.e34de51354d6606f.webp)
+![Šios pamokos vaizdinė santrauka](../../../../../translated_images/lt/lesson-21.e34de51354d6606f.webp)
 
-> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Vaizdinę santrauką sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnį variantą.
 
-Šiame vaizdo įraše pateikiama „Azure“ kalbos paslaugos apžvalga – tema, kuri bus aptarta šioje pamokoje:
+Šiame vaizdo įraše apžvelgiama „Azure“ kalbos tarnyba – tema, kurią nagrinėsime šioje pamokoje:
 
-[![Kaip pradėti naudoti „Cognitive Services Speech“ resursą iš „Microsoft Azure“ YouTube kanalo](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
+[![Kaip pradėti naudoti „Cognitive Services Speech“ išteklių iš „Microsoft Azure“ „YouTube“ kanalo](https://img.youtube.com/vi/iW0Fw0l3mrA/0.jpg)](https://www.youtube.com/watch?v=iW0Fw0l3mrA)
 
-> 🎥 Spustelėkite paveikslėlį aukščiau, kad peržiūrėtumėte vaizdo įrašą
+> 🎥 Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte vaizdo įrašą
 
-## Klausimynas prieš paskaitą
+## Testas prieš pamoką
 
-[Klausimynas prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/41)
 
 ## Įvadas
 
-„Alexa, nustatyk 12 minučių laikmatį.“
+„Alexa, nustatyk 12 minučių laikmatį“
 
-„Alexa, koks laikmačio statusas?“
+„Alexa, kiek liko laiko?“
 
-„Alexa, nustatyk 8 minučių laikmatį, pavadintą garinti brokolius.“
+„Alexa, nustatyk 8 minučių laikmatį pavadinimu „Brokolių virimas garuose““
 
-Išmanieji įrenginiai tampa vis labiau paplitę. Ne tik kaip išmanieji garsiakalbiai, tokie kaip „HomePods“, „Echos“ ir „Google Homes“, bet ir integruoti į mūsų telefonus, laikrodžius, netgi šviestuvus ir termostatus.
+Išmanieji įrenginiai tampa vis labiau paplitę. Jie yra ne tik išmanieji garsiakalbiai, tokie kaip „HomePod“, „Echo“ ir „Google Home“, bet ir įmontuoti į mūsų telefonus, laikrodžius ir net šviestuvus bei termostatus.
 
 > 💁 Mano namuose yra bent 19 įrenginių su balso asistentais, ir tai tik tie, apie kuriuos žinau!
 
-Balso valdymas padidina prieinamumą, leidžiant žmonėms su ribotu judėjimu sąveikauti su įrenginiais. Nesvarbu, ar tai yra nuolatinė negalia, pavyzdžiui, gimimas be rankų, laikina negalia, pavyzdžiui, sulaužytos rankos, ar tiesiog užimtos rankos dėl apsipirkimo ar mažų vaikų, galimybė valdyti namus balsu, o ne rankomis, atveria naujas prieigos galimybes. Šaukti „Ei, Siri, uždaryk garažo duris“, kai keičiate kūdikį ir tvarkotės su nepaklusniu mažyliu, gali būti nedidelis, bet efektyvus gyvenimo patobulinimas.
+Valdymas balsu didina prieinamumą, nes riboto judumo žmonės gali sąveikauti su įrenginiais. Nesvarbu, ar tai nuolatinė negalia, pavyzdžiui, įgimtas rankų nebuvimas, ar laikina negalia, pavyzdžiui, lūžusios rankos, ar tiesiog pilnos rankos pirkinių arba mažų vaikų, galimybė balsu, o ne rankomis valdyti namus atveria naujų galimybių. Šūktelėti „Ei, Siri, uždaryk garažo duris“, kai keiti kūdikiui sauskelnes ir prižiūri neklusnų mažylį, gali būti nedidelis, bet reikšmingas gyvenimo pagerinimas.
 
-Viena iš populiariausių balso asistentų naudojimo sričių yra laikmačių nustatymas, ypač virtuvės laikmačių. Galimybė nustatyti kelis laikmačius vien balsu yra didelė pagalba virtuvėje – nereikia sustoti minkant tešlą, maišant sriubą ar valyti rankas nuo koldūnų įdaro, kad galėtumėte naudoti fizinį laikmatį.
+Viena populiariausių balso asistentų funkcijų – laikmačių nustatymas, ypač virtuvės laikmačių. Galimybė nustatyti kelis laikmačius vien balsu labai praverčia virtuvėje – nereikia liautis minkyti tešlos, maišyti sriubos ar nusivalyti nuo rankų koldūnų įdaro, kad galėtum naudotis įprastu laikmačiu.
 
-Šioje pamokoje sužinosite, kaip įdiegti balso atpažinimą į IoT įrenginius. Sužinosite apie mikrofonus kaip jutiklius, kaip užfiksuoti garsą iš mikrofono, prijungto prie IoT įrenginio, ir kaip naudoti dirbtinį intelektą, kad konvertuotumėte girdimą garsą į tekstą. Visame projekte sukursite išmanų virtuvės laikmatį, galintį nustatyti laikmačius balsu keliomis kalbomis.
+Šioje pamokoje sužinosite, kaip integruoti balso atpažinimą į IoT įrenginius. Sužinosite apie mikrofonus kaip jutiklius, kaip įrašyti garsą mikrofonu, prijungtu prie IoT įrenginio, ir kaip naudojant DI paversti girdimus garsus tekstu. Likusioje šio projekto dalyje sukursite išmanųjį virtuvės laikmatį, kuriame laikmačius galėsite nustatyti balsu keliomis kalbomis.
 
 Šioje pamokoje aptarsime:
 
-* [Mikrofonai](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Garso fiksavimas iš jūsų IoT įrenginio](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Kalbos konvertavimas į tekstą](../../../../../6-consumer/lessons/1-speech-recognition)
-* [Kalbos konvertavimo į tekstą procesas](../../../../../6-consumer/lessons/1-speech-recognition)
+* [Mikrofonus](#microphones)
+* [Garso įrašymą IoT įrenginyje](#capture-audio-from-your-iot-device)
+* [Kalbos vertimą į tekstą](#speech-to-text)
+* [Kalbos vertimą į tekstą](#convert-speech-to-text)
 
 ## Mikrofonai
 
-Mikrofonai yra analoginiai jutikliai, kurie garso bangas paverčia elektros signalais. Oro vibracijos sukelia mikrofono komponentų judėjimą, kuris sukelia nedidelius elektros signalų pokyčius. Šie pokyčiai sustiprinami, kad būtų sukurtas elektros išėjimas.
+Mikrofonai yra analoginiai jutikliai, garso bangas paverčiantys elektriniais signalais. Dėl ore sklindančių virpesių mikrofono dalys šiek tiek juda, o tai sukelia nedidelius elektrinių signalų pokyčius. Šie pokyčiai sustiprinami ir sukuriamas elektrinis išėjimo signalas.
 
 ### Mikrofonų tipai
 
 Mikrofonai būna įvairių tipų:
 
-* Dinaminiai – Dinaminiai mikrofonai turi magnetą, pritvirtintą prie judančios diafragmos, kuri juda vielos ritėje, sukurdama elektros srovę. Tai yra priešingybė daugumai garsiakalbių, kurie naudoja elektros srovę, kad judintų magnetą vielos ritėje, judindami diafragmą, kad sukurtų garsą. Tai reiškia, kad garsiakalbiai gali būti naudojami kaip dinaminiai mikrofonai, o dinaminiai mikrofonai – kaip garsiakalbiai. Įrenginiuose, tokiuose kaip interkomai, kur vartotojas arba klausosi, arba kalba, bet ne abu, vienas įrenginys gali veikti kaip garsiakalbis ir mikrofonas.
+* Dinaminiai – dinaminių mikrofonų judanti membrana yra sujungta su magnetu, kuris juda vielos ritėje ir sukuria elektros srovę. Tai priešingas principas nei daugumos garsiakalbių, kuriuose elektros srovė judina vielos ritėje esantį magnetą, o šis judina membraną ir sukuria garsą. Tai reiškia, kad garsiakalbius galima naudoti kaip dinaminius mikrofonus, o dinaminius mikrofonus – kaip garsiakalbius. Tokiuose įrenginiuose kaip domofonai, kuriuose naudotojas arba klausosi, arba kalba, bet nedaro abiejų dalykų vienu metu, tas pats įrenginys gali veikti ir kaip garsiakalbis, ir kaip mikrofonas.
 
-    Dinaminiai mikrofonai nereikalauja energijos, elektros signalas sukuriamas vien tik mikrofono.
+    Dinaminiams mikrofonams veikti nereikia maitinimo – elektrinis signalas sukuriamas vien pačiame mikrofone.
 
-    ![Patti Smith dainuoja į Shure SM58 (dinaminio tipo kardioidinis) mikrofoną](../../../../../translated_images/lt/dynamic-mic.8babac890a2d80df.webp)
+    ![Patti Smith dainuoja į „Shure SM58“ mikrofoną (dinaminio kardioidinio tipo) mikrofonas](../../../../../translated_images/lt/dynamic-mic.8babac890a2d80df.webp)
 
-* Juostiniai – Juostiniai mikrofonai yra panašūs į dinaminius mikrofonus, išskyrus tai, kad vietoj diafragmos jie turi metalinę juostelę. Ši juostelė juda magnetiniame lauke, generuodama elektros srovę. Kaip ir dinaminiai mikrofonai, juostiniai mikrofonai nereikalauja energijos.
+* Juostiniai – juostiniai mikrofonai panašūs į dinaminius, tik juose vietoj membranos naudojama metalinė juostelė. Ši juostelė juda magnetiniame lauke ir sukuria elektros srovę. Kaip ir dinaminiams mikrofonams, juostiniams mikrofonams veikti nereikia maitinimo.
 
-    ![Edmund Lowe, amerikiečių aktorius, stovi prie radijo mikrofono (pažymėto kaip (NBC) Blue Network), laikydamas scenarijų, 1942](../../../../../translated_images/lt/ribbon-mic.eacc8e092c7441ca.webp)
+    ![Amerikiečių aktorius Edmundas Lowe stovi prie radijo mikrofono (pažymėtas kaip (NBC) Blue Network), laiko scenarijų, 1942 m.](../../../../../translated_images/lt/ribbon-mic.eacc8e092c7441ca.webp)
 
-* Kondensatoriniai – Kondensatoriniai mikrofonai turi ploną metalinę diafragmą ir fiksuotą metalinę plokštelę. Elektrinė energija taikoma abiem, ir kai diafragma vibruoja, statinis krūvis tarp plokštelių keičiasi, generuodamas signalą. Kondensatoriniai mikrofonai reikalauja energijos – vadinamos *fantomine energija*.
+* Kondensatoriniai – kondensatoriniuose mikrofonuose yra plona metalinė membrana ir nejudanti metalinė galinė plokštelė. Joms abiem tiekiama elektros srovė, o membranai vibruojant kinta statinis krūvis tarp plokštelių ir sukuriamas signalas. Kondensatoriniams mikrofonams veikti reikia maitinimo, vadinamo *fantominiu maitinimu*.
 
-    ![C451B mažos diafragmos kondensatorinis mikrofonas, sukurtas AKG Acoustics](../../../../../translated_images/lt/condenser-mic.6f6ed5b76ca19e0e.webp)
+    ![„AKG Acoustics“ mažos diafragmos kondensatorinis mikrofonas C451B](../../../../../translated_images/lt/condenser-mic.6f6ed5b76ca19e0e.webp)
 
-* MEMS – Mikroelektromechaninės sistemos mikrofonai, arba MEMS, yra mikrofonai ant mikroschemos. Jie turi slėgiui jautrią diafragmą, išgraviruotą ant silicio mikroschemos, ir veikia panašiai kaip kondensatoriniai mikrofonai. Šie mikrofonai gali būti labai maži ir integruoti į grandines.
+* MEMS – mikroelektromechaninių sistemų (MEMS) mikrofonai yra mikroschemoje įtaisyti mikrofonai. Jų slėgiui jautri membrana išėsdinama ant silicio mikroschemos, o veikimo principas panašus į kondensatorinio mikrofono. Šie mikrofonai gali būti labai maži ir integruojami į elektronines grandines.
 
-    ![MEMS mikrofonas ant grandinės plokštės](../../../../../translated_images/lt/mems-microphone.80574019e1f5e4d9.webp)
+    ![MEMS mikrofonas montažinėje plokštėje](../../../../../translated_images/lt/mems-microphone.80574019e1f5e4d9.webp)
 
-    Aukščiau esančiame paveikslėlyje mikroschema, pažymėta **LEFT**, yra MEMS mikrofonas su mažyte diafragma, mažesne nei milimetras.
+    Aukščiau esančiame paveikslėlyje mikroschema, pažymėta **LEFT** yra MEMS mikrofonas su mažesne nei vieno milimetro pločio membrana.
 
-✅ Atlikite tyrimą: Kokius mikrofonus turite aplink save – kompiuteryje, telefone, ausinėse ar kituose įrenginiuose? Kokio tipo mikrofonai jie yra?
+✅ Pasidomėkite: kokius mikrofonus turite šalia – kompiuteryje, telefone, ausinėse ar kituose įrenginiuose? Kokio tipo jie?
 
 ### Skaitmeninis garsas
 
-Garsas yra analoginis signalas, turintis labai smulkią informaciją. Norint konvertuoti šį signalą į skaitmeninį, garsas turi būti mėginiuojamas tūkstančius kartų per sekundę.
+Garsas yra analoginis signalas, perduodantis itin smulkią informaciją. Kad šį signalą paverstume skaitmeniniu, garsą reikia daug tūkstančių kartų per sekundę diskretizuoti.
 
-> 🎓 Mėginiuojimas – tai garso signalo konvertavimas į skaitmeninę vertę, kuri atspindi signalą tam tikru momentu.
+> 🎓 Diskretizavimas – tai garso signalo pavertimas skaitmenine verte, kuri tuo laiko momentu atitinka signalą.
 
-![Linijinė diagrama, rodanti signalą su diskrečiais taškais fiksuotais intervalais](../../../../../translated_images/lt/sampling.6f4fadb3f2d9dfe7.webp)
+![Linijinė diagrama, kurioje pavaizduotas signalas ir vienodais intervalais pažymėti atskiri taškai](../../../../../translated_images/lt/sampling.6f4fadb3f2d9dfe7.webp)
 
-Skaitmeninis garsas mėginiuojamas naudojant impulsų kodavimo moduliaciją (PCM). PCM apima signalo įtampos nuskaitymą ir artimiausios diskretinės vertės pasirinkimą pagal apibrėžtą dydį.
+Skaitmeninis garsas diskretizuojamas naudojant impulsinio kodo moduliaciją (PCM). Taikant PCM nuskaitoma signalo įtampa ir pagal nustatytą skiriamąją gebą parenkama artimiausia diskrečioji vertė.
 
-> 💁 PCM galite laikyti jutiklio versija impulsų pločio moduliacijai (PWM). PWM buvo aptarta [3 pamokoje pradedančiųjų projekte](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation). PCM apima analoginio signalo konvertavimą į skaitmeninį, PWM apima skaitmeninio signalo konvertavimą į analoginį.
+> 💁 PCM galima laikyti jutikliams skirtu impulsų pločio moduliacijos (PWM) atitikmeniu (PWM aptarėme [3-ioje įvadinio projekto pamokoje](../../../1-getting-started/lessons/3-sensors-and-actuators/README.md#pulse-width-modulation)). PCM analoginį signalą paverčia skaitmeniniu, o PWM skaitmeninį signalą paverčia analoginiu.
 
-Pavyzdžiui, dauguma muzikos transliavimo paslaugų siūlo 16 bitų arba 24 bitų garsą. Tai reiškia, kad jie konvertuoja įtampą į vertę, kuri telpa į 16 bitų arba 24 bitų sveikąjį skaičių. 16 bitų garsas telpa į skaičių diapazoną nuo -32,768 iki 32,767, 24 bitų – nuo −8,388,608 iki 8,388,607. Kuo daugiau bitų, tuo mėginys artimesnis tam, ką iš tikrųjų girdi mūsų ausys.
+Pavyzdžiui, dauguma muzikos srautinio perdavimo paslaugų siūlo 16 arba 24 bitų garsą. Tai reiškia, kad įtampa paverčiama verte, kuri telpa į 16 arba 24 bitų sveikąjį skaičių. 16 bitų garso vertės svyruoja nuo -32 768 iki 32 767, o 24 bitų – nuo −8 388 608 iki 8 388 607. Kuo daugiau bitų, tuo tiksliau diskretizuotas garsas atitinka tai, ką iš tikrųjų girdi mūsų ausys.
 
-> 💁 Galbūt girdėjote apie 8 bitų garsą, dažnai vadinamą LoFi. Tai garsas, mėginiuojamas naudojant tik 8 bitus, taigi -128 iki 127. Pirmasis kompiuterinis garsas buvo apribotas iki 8 bitų dėl techninės įrangos apribojimų, todėl tai dažnai matoma retro žaidimuose.
+> 💁 Galbūt esate girdėję apie 8 bitų garsą, dažnai vadinamą „LoFi“. Tai garsas, diskretizuotas naudojant tik 8 bitus, taigi jo vertės svyruoja nuo -128 iki 127. Pirmųjų kompiuterių garsas dėl aparatinės įrangos apribojimų buvo tik 8 bitų, todėl toks garsas dažnai sutinkamas retro žaidimuose.
 
-Šie mėginiai imami tūkstančius kartų per sekundę, naudojant gerai apibrėžtus mėginių ėmimo dažnius, matuojamus KHz (tūkstančiai nuskaitymų per sekundę). Muzikos transliavimo paslaugos naudoja 48KHz daugumai garso, tačiau kai kurie „be nuostolių“ garsai naudoja iki 96KHz ar net 192KHz. Kuo didesnis mėginių ėmimo dažnis, tuo artimesnis originalui garsas, iki tam tikro taško. Yra diskusijų, ar žmonės gali atskirti skirtumą virš 48KHz.
+Šie mėginiai imami daug tūkstančių kartų per sekundę, naudojant tiksliai apibrėžtus diskretizavimo dažnius, matuojamus KHz (tūkstančiai nuskaitymų per sekundę). Muzikos srautinio perdavimo paslaugos daugumai garso įrašų naudoja 48 KHz dažnį, tačiau kai kurių „be nuostolių“ garso įrašų dažnis siekia net 96 KHz ar 192 KHz. Kuo didesnis diskretizavimo dažnis, tuo garsas tiksliau atitinka originalą, bent jau iki tam tikros ribos. Diskutuojama, ar žmonės gali išgirsti skirtumą, kai dažnis viršija 48 KHz.
 
-✅ Atlikite tyrimą: Jei naudojate muzikos transliavimo paslaugą, kokį mėginių ėmimo dažnį ir dydį ji naudoja? Jei naudojate CD, koks yra CD garso mėginių ėmimo dažnis ir dydis?
+✅ Pasidomėkite: jei naudojatės muzikos srautinio perdavimo paslauga, kokį diskretizavimo dažnį ir bitų skaičių ji naudoja? Jei klausotės CD, koks yra CD garso diskretizavimo dažnis ir bitų skaičius?
 
-Yra daugybė skirtingų garso duomenų formatų. Tikriausiai girdėjote apie mp3 failus – garso duomenis, kurie yra suspausti, kad būtų mažesni, neprarandant kokybės. Nesuspaustas garsas dažnai saugomas kaip WAV failas – tai failas su 44 baitų antraštės informacija, po kurios eina neapdoroti garso duomenys. Antraštėje yra informacija, tokia kaip mėginių ėmimo dažnis (pvz., 16000 16KHz) ir mėginių dydis (16 16 bitų), bei kanalų skaičius. Po antraštės WAV faile yra neapdoroti garso duomenys.
+Yra keli skirtingi garso duomenų formatai. Tikriausiai esate girdėję apie MP3 failus – tai garso duomenys, suspausti taip, kad užimtų mažiau vietos neprarandant kokybės. Nesuspaustas garsas dažnai saugomas WAV faile – jį sudaro 44 baitų antraštė, po kurios eina neapdoroti garso duomenys. Antraštėje pateikiama tokia informacija kaip diskretizavimo dažnis (pavyzdžiui, 16 KHz dažniui naudojama 16000) ir mėginio dydis (16, jei garsas 16 bitų), taip pat kanalų skaičius. Po antraštės WAV faile saugomi neapdoroti garso duomenys.
 
-> 🎓 Kanalai reiškia, kiek skirtingų garso srautų sudaro garsą. Pavyzdžiui, stereo garsui su kairiuoju ir dešiniuoju kanalais būtų 2 kanalai. Namų kino sistemos 7.1 erdvinio garso atveju tai būtų 8 kanalai.
+> 🎓 Kanalai nurodo, iš kelių skirtingų garso srautų sudarytas garsas. Pavyzdžiui, stereofoniniame garse yra kairysis ir dešinysis kanalai, taigi iš viso 2 kanalai. Namų kino sistemų 7.1 erdvinis garsas turi 8 kanalus.
 
 ### Garso duomenų dydis
 
-Garso duomenys yra gana dideli. Pavyzdžiui, fiksuojant nesuspaustą 16 bitų garsą 16KHz dažniu (pakankamas dažnis naudojimui su kalbos į tekstą modeliu), reikia 32KB duomenų kiekvienai garso sekundei:
+Garso duomenų apimtis gana didelė. Pavyzdžiui, įrašant nesuspaustą 16 bitų garsą 16 KHz dažniu (pakankamu dažniu kalbos vertimo į tekstą modeliui naudoti), kiekvienai garso sekundei reikia 32 KB duomenų:
 
-* 16 bitų reiškia 2 baitus kiekvienam mėginiui (1 baitas yra 8 bitai).
-* 16KHz yra 16,000 mėginių per sekundę.
-* 16,000 x 2 baitai = 32,000 baitų per sekundę.
+* 16 bitų reiškia 2 baitus vienam mėginiui (1 baitas yra 8 bitai).
+* 16 KHz reiškia 16 000 mėginių per sekundę.
+* 16 000 x 2 baitai = 32 000 baitų per sekundę.
 
-Tai atrodo kaip nedidelis duomenų kiekis, tačiau jei naudojate mikrovaldiklį su ribota atmintimi, tai gali būti daug. Pavyzdžiui, „Wio Terminal“ turi 192KB atminties, ir ji turi saugoti programos kodą ir kintamuosius. Net jei jūsų programos kodas būtų labai mažas, negalėtumėte užfiksuoti daugiau nei 5 sekundžių garso.
+Tai gali atrodyti nedaug, tačiau naudojant ribotos atminties mikrovaldiklį, duomenų gali būti labai daug. Pavyzdžiui, „Wio Terminal“ turi 192 KB atminties, kurioje dar reikia saugoti programos kodą ir kintamuosius. Net jei programos kodas būtų labai mažas, negalėtumėte įrašyti daugiau nei 5 sekundžių garso.
 
-Mikrovaldikliai gali pasiekti papildomą saugyklą, pvz., SD korteles ar „flash“ atmintį. Kurdami IoT įrenginį, kuris fiksuoja garsą, turėsite užtikrinti, kad ne tik turite papildomą saugyklą, bet ir jūsų kodas rašo užfiksuotą garsą tiesiai į saugyklą, o siunčiant jį į debesį, srautu perduodate iš saugyklos į interneto užklausą. Tokiu būdu galite išvengti atminties išsekimo, bandydami laikyti visą garso duomenų bloką atmintyje vienu metu.
+Mikrovaldikliai gali naudoti papildomą saugyklą, pavyzdžiui, SD korteles arba „flash“ atmintį. Kuriant garsą įrašantį IoT įrenginį, reikia ne tik pasirūpinti papildoma saugykla, bet ir užtikrinti, kad kodas į ją tiesiogiai įrašytų mikrofonu užfiksuotą garsą, o siunčiant jį į debesiją, duomenys būtų perduodami iš saugyklos į žiniatinklio užklausą. Taip nepritrūksite atminties, bandydami vienu metu laikyti visą garso duomenų bloką atmintyje.
 
-## Garso fiksavimas iš jūsų IoT įrenginio
+## Garso įrašymas IoT įrenginyje
 
-Jūsų IoT įrenginys gali būti prijungtas prie mikrofono, kad užfiksuotų garsą, paruoštą konvertavimui į tekstą. Jis taip pat gali būti prijungtas prie garsiakalbių, kad atkurtų garsą. Vėlesnėse pamokose tai bus naudojama garso grįžtamajam ryšiui, tačiau dabar naudinga nustatyti garsiakalbius, kad išbandytumėte mikrofoną.
+Prie IoT įrenginio galite prijungti mikrofoną ir įrašyti garsą, kurį vėliau bus galima paversti tekstu. Taip pat galite prijungti garsiakalbius garsui atkurti. Vėlesnėse pamokose jie bus naudojami garso grįžtamajam ryšiui pateikti, tačiau verta juos prijungti jau dabar, kad galėtumėte išbandyti mikrofoną.
 
 ### Užduotis – konfigūruokite mikrofoną ir garsiakalbius
 
-Atlikite atitinkamą vadovą, kad sukonfigūruotumėte mikrofoną ir garsiakalbius savo IoT įrenginiui:
+Vadovaudamiesi atitinkamomis instrukcijomis, sukonfigūruokite IoT įrenginio mikrofoną ir garsiakalbius:
 
 * [Arduino – Wio Terminal](wio-terminal-microphone.md)
-* [Vieno plokštės kompiuteris – Raspberry Pi](pi-microphone.md)
-* [Vieno plokštės kompiuteris – Virtualus įrenginys](virtual-device-microphone.md)
+* [Vienos plokštės kompiuteris – Raspberry Pi](pi-microphone.md)
+* [Vienos plokštės kompiuteris – virtualusis įrenginys](virtual-device-microphone.md)
 
-### Užduotis – fiksuokite garsą
+### Užduotis – įrašykite garsą
 
-Atlikite atitinkamą vadovą, kad užfiksuotumėte garsą savo IoT įrenginyje:
+Vadovaudamiesi atitinkamomis instrukcijomis, įrašykite garsą IoT įrenginyje:
 
 * [Arduino – Wio Terminal](wio-terminal-audio.md)
-* [Vieno plokštės kompiuteris – Raspberry Pi](pi-audio.md)
-* [Vieno plokštės kompiuteris – Virtualus įrenginys](virtual-device-audio.md)
+* [Vienos plokštės kompiuteris – Raspberry Pi](pi-audio.md)
+* [Vienos plokštės kompiuteris – virtualusis įrenginys](virtual-device-audio.md)
 
-## Kalbos konvertavimas į tekstą
+## Kalbos vertimas į tekstą
 
-Kalbos konvertavimas į tekstą, arba kalbos atpažinimas, apima dirbtinio intelekto naudojimą, kad garso signale esančius žodžius paverstų tekstu.
+Kalbos vertimas į tekstą, arba kalbos atpažinimas, – tai DI naudojimas žodžiams garso signale paversti tekstu.
 
 ### Kalbos atpažinimo modeliai
 
-Norint konvertuoti kalbą į tekstą, garso signalo mėginiai grupuojami ir perduodami mašininio mokymosi modeliui, pagrįstam pasikartojančiu neuroniniu tinklu (RNN). Tai yra mašininio mokymosi modelio tipas, kuris gali naudoti ankstesnius duomenis, kad priimtų sprendimą apie gaunamus duomenis. Pavyzdžiui, RNN galėtų aptikti vieną garso mėginių bloką kaip garsą „Hel“, o kai gauna kitą, kuris, jo manymu, yra garsas „lo“, jis gali sujungti tai su ankstesniu garsu, nustatyti, kad „Hello“ yra galiojantis žodis, ir pasirinkti jį kaip rezultatą.
+Norint kalbą paversti tekstu, garso signalo mėginiai sugrupuojami ir perduodami mašininio mokymosi modeliui, pagrįstam pasikartojančiuoju neuroniniu tinklu (RNN). Tai mašininio mokymosi modelio tipas, kuris gali pasitelkti ankstesnius duomenis, kad priimtų sprendimą dėl gaunamų duomenų. Pavyzdžiui, RNN gali atpažinti vieną garso mėginių bloką kaip garsą „Hel“, o gavęs kitą bloką, kurį atpažįsta kaip „lo“, susieti jį su ankstesniu garsu, nustatyti, kad „Hello“ yra tinkamas žodis, ir pasirinkti jį kaip rezultatą.
 
-ML modeliai visada priima vienodo dydžio duomenis kiekvieną kartą. Vaizdo klasifikatorius, kurį sukūrėte ankstesnėje pamokoje, keičia vaizdų dydį į fiksuotą dydį ir apdoroja juos. Tas pats su kalbos modeliais – jie turi apdoroti fiksuoto dydžio garso fragmentus. Kalbos modeliai turi sugebėti sujungti kelių prognozių rezultatus, kad gautų atsakymą, leidžiantį atskirti „Hi“ nuo „Highway“ arba „flock“ nuo „floccinaucinihilipilification“.
+ML modeliai kiekvieną kartą priima tokio paties dydžio duomenis. Ankstesnėje pamokoje sukurtas vaizdų klasifikatorius keičia vaizdų dydį į nustatytą ir juos apdoroja. Tas pats galioja ir kalbos modeliams – jie turi apdoroti fiksuoto dydžio garso fragmentus. Kalbos modeliai turi gebėti sujungti kelių prognozių rezultatus, kad gautų atsakymą ir galėtų atskirti, pavyzdžiui, „Hi“ nuo „Highway“ arba „flock“ nuo „floccinaucinihilipilification“.
 
-Kalbos modeliai taip pat yra pakankamai pažangūs, kad suprastų kontekstą ir galėtų taisyti aptiktus žodžius, kai apdorojama daugiau garsų. Pavyzdžiui, jei sakote „Aš nuėjau į parduotuvę nusipirkti dviejų bananų ir obuolio taip pat“, jūs naudotumėte tris žodžius, kurie skamba vienodai, bet yra rašomi skirtingai – „to“, „two“ ir „too“. Kalbos modeliai gali suprasti kontekstą ir naudoti tinkamą žodžio rašybą.
-💁 Kai kurios kalbos paslaugos leidžia pritaikyti nustatymus, kad jos geriau veiktų triukšmingoje aplinkoje, pavyzdžiui, gamyklose, arba su specifiniais pramonės žodžiais, tokiais kaip cheminių medžiagų pavadinimai. Šie pritaikymai yra mokomi pateikiant pavyzdinį garsą ir jo transkripciją, o jų veikimas grindžiamas perkėlimo mokymusi – taip pat, kaip ankstesnėje pamokoje mokėte vaizdų klasifikatorių naudodami tik kelis vaizdus.
+Kalbos modeliai taip pat pakankamai pažangūs, kad suprastų kontekstą ir apdorojant daugiau garsų galėtų pataisyti atpažintus žodžius. Pavyzdžiui, sakinyje „I went to the shops to get two bananas and an apple too“ pavartoti trys vienodai skambantys, bet skirtingai rašomi žodžiai – „to“, „two“ ir „too“. Kalbos modeliai geba suprasti kontekstą ir parinkti tinkamą žodžio rašybą.
+
+> 💁 Kai kurias kalbos tarnybas galima pritaikyti taip, kad jos geriau veiktų triukšmingoje aplinkoje, pavyzdžiui, gamyklose, arba atpažintų konkrečiai pramonės šakai būdingus žodžius, pavyzdžiui, cheminių medžiagų pavadinimus. Šios pritaikymo galimybės apmokomos pateikiant garso pavyzdžius ir jų išrašus, o veikia perkėlimo mokymosi principu – taip pat kaip ankstesnėje pamokoje išmokėte vaizdų klasifikatorių naudodami vos kelis vaizdus.
+
 ### Privatumas
 
-Naudojant kalbos atpažinimą vartotojų IoT įrenginiuose, privatumas yra nepaprastai svarbus. Šie įrenginiai nuolat klausosi garso, todėl kaip vartotojas nenorite, kad viskas, ką sakote, būtų siunčiama į debesį ir paverčiama tekstu. Tai ne tik sunaudoja daug interneto pralaidumo, bet ir turi didelių privatumo pasekmių, ypač kai kai kurie išmaniųjų įrenginių gamintojai atsitiktinai pasirenka garso įrašus, kad [žmonės galėtų patikrinti sugeneruotą tekstą ir padėti tobulinti jų modelį](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
+Naudojant kalbos vertimą į tekstą vartotojams skirtame IoT įrenginyje, privatumas yra itin svarbus. Šie įrenginiai nuolat klausosi garso, todėl vartotojai nenori, kad viskas, ką jie sako, būtų siunčiama į debesiją ir verčiama tekstu. Tai ne tik sunaudoja daug interneto duomenų, bet ir kelia rimtų privatumo problemų, ypač kai kai kurie išmaniųjų įrenginių gamintojai atsitiktinai atrenka garso įrašus, kad [žmonės palygintų juos su sugeneruotu tekstu ir padėtų tobulinti modelį](https://www.theverge.com/2019/4/10/18305378/amazon-alexa-ai-voice-assistant-annotation-listen-private-recordings).
 
-Jūs norite, kad jūsų išmanusis įrenginys siųstų garsą į debesį apdorojimui tik tada, kai jį naudojate, o ne kai jis girdi garsą jūsų namuose, garsą, kuris gali apimti privačius susitikimus ar intymias sąveikas. Dauguma išmaniųjų įrenginių veikia su *aktyvavimo žodžiu*, pagrindine fraze, tokia kaip „Alexa“, „Hey Siri“ arba „OK Google“, kuri priverčia įrenginį „atsibusti“ ir klausytis, ką sakote, kol aptinka pauzę jūsų kalboje, nurodydama, kad baigėte kalbėti su įrenginiu.
+Norite, kad išmanusis įrenginys siųstų garsą į debesiją apdoroti tik tada, kai juo naudojatės, o ne kaskart, kai jis namuose girdi garsą, kuriame gali būti privačių pokalbių ar intymių akimirkų. Dauguma išmaniųjų įrenginių veikia naudodami *žadinimo žodį*, – tai pagrindinė frazė, pavyzdžiui, „Alexa“, „Hey Siri“ arba „OK Google“, kuri pažadina įrenginį ir priverčia jį klausytis, ką sakote, kol jis aptinka kalbos pauzę, rodančią, kad baigėte kalbėti su įrenginiu.
 
-> 🎓 Aktyvavimo žodžio aptikimas taip pat vadinamas *raktažodžio aptikimu* arba *raktažodžio atpažinimu*.
+> Pažadinimo žodžio aptikimas dar vadinamas *raktinių žodžių aptikimu* arba *raktinių žodžių atpažinimu*.
 
-Šie aktyvavimo žodžiai aptinkami pačiame įrenginyje, o ne debesyje. Šie išmanieji įrenginiai turi mažus AI modelius, kurie veikia įrenginyje ir klausosi aktyvavimo žodžio, o kai jis aptinkamas, pradeda transliuoti garsą į debesį atpažinimui. Šie modeliai yra labai specializuoti ir tiesiog klausosi aktyvavimo žodžio.
+Šie pažadinimo žodžiai aptinkami įrenginyje, o ne debesyje. Šiuose išmaniuosiuose įrenginiuose veikia nedideli DI modeliai, kurie klausosi pažadinimo žodžio, o jį aptikę pradeda siųsti garso srautą į debesį, kad būtų atpažintas. Šie modeliai yra labai specializuoti ir klausosi tik pažadinimo žodžio.
 
-> 💁 Kai kurios technologijų kompanijos prideda daugiau privatumo savo įrenginiams ir dalį kalbos į tekstą konvertavimo atlieka pačiame įrenginyje. Apple paskelbė, kad kaip dalis jų 2021 m. iOS ir macOS atnaujinimų jie palaikys kalbos į tekstą konvertavimą įrenginyje ir galės apdoroti daugelį užklausų be debesies naudojimo. Tai įmanoma dėl galingų procesorių jų įrenginiuose, kurie gali vykdyti ML modelius.
+> 💁 Kai kurios technologijų įmonės didina savo įrenginių privatumą ir dalį kalbos vertimo į tekstą atlieka pačiame įrenginyje. „Apple“ paskelbė, kad 2021 m. „iOS“ ir „macOS“ naujinimuose bus palaikomas kalbos vertimas į tekstą įrenginyje, todėl daugelį užklausų bus galima apdoroti nenaudojant debesies. Tai įmanoma dėl galingų įrenginiuose esančių procesorių, galinčių vykdyti ML modelius.
 
-✅ Kokios, jūsų manymu, yra privatumo ir etikos pasekmės, susijusios su garso, siunčiamo į debesį, saugojimu? Ar šis garsas turėtų būti saugomas, ir jei taip, kaip? Ar manote, kad įrašų naudojimas teisėsaugai yra geras privatumo praradimo kompromisas?
+✅ Kaip manote, kokių privatumo ir etikos klausimų kyla saugant į debesį siunčiamą garsą? Ar šį garsą reikėtų saugoti ir, jei taip, kaip? Ar manote, kad įrašų naudojimas teisėsaugos reikmėms yra tinkamas kompromisas už prarastą privatumą?
 
-Aktyvavimo žodžio aptikimas paprastai naudoja techniką, vadinamą TinyML, tai yra ML modelių konvertavimas, kad jie galėtų veikti mikrovaldikliuose. Šie modeliai yra mažo dydžio ir sunaudoja labai mažai energijos.
+Pažadinimo žodžio aptikimui paprastai naudojama technika, vadinama TinyML. Ji leidžia pritaikyti ML modelius taip, kad jie veiktų mikrovaldikliuose. Šie modeliai yra nedideli ir jiems veikti reikia labai mažai energijos.
 
-Kad išvengtumėte aktyvavimo žodžio modelio mokymo ir naudojimo sudėtingumo, išmanusis laikmatis, kurį kuriate šioje pamokoje, naudos mygtuką kalbos atpažinimui įjungti.
+Kad nereikėtų mokyti ir naudoti pažadinimo žodžio modelio, šiame projekte kuriamas išmanusis laikmatis kalbos atpažinimą įjungs mygtuku.
 
-> 💁 Jei norite pabandyti sukurti aktyvavimo žodžio aptikimo modelį, kuris veiktų Wio Terminal arba Raspberry Pi, peržiūrėkite šį [pamoką apie atsakymą į jūsų balsą iš Edge Impulse](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Jei norite tai atlikti savo kompiuteryje, galite išbandyti [pradžios vadovą apie pasirinktinius raktažodžius Microsoft dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+> 💁 Jei norite pabandyti sukurti pažadinimo žodžio aptikimo modelį, kuris veiktų „Wio Terminal“ arba „Raspberry Pi“, peržiūrėkite šią [„Edge Impulse“ mokymo priemonę „Reagavimas į jūsų balsą“](https://docs.edgeimpulse.com/docs/responding-to-your-voice). Jei norite tai atlikti kompiuteriu, galite išbandyti [„Microsoft Docs“ greitosios pradžios vadovą „Darbo su tinkintais raktiniais žodžiais pradžia“](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
 
-## Kalbos konvertavimas į tekstą
+## Kalbos vertimas į tekstą
 
-![Kalbos paslaugų logotipas](../../../../../translated_images/lt/azure-speech-logo.a1f08c4befb0159f.webp)
+![„Speech Services“ logotipas](../../../../../translated_images/lt/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Kaip ir vaizdų klasifikavime ankstesniame projekte, yra iš anksto sukurtų AI paslaugų, kurios gali paimti kalbą kaip garso failą ir paversti ją tekstu. Viena iš tokių paslaugų yra Kalbos Paslauga, dalis Cognitive Services, iš anksto sukurtų AI paslaugų, kurias galite naudoti savo programose.
+Kaip ir ankstesniame projekte naudotoje vaizdų klasifikacijoje, yra iš anksto sukurtų DI paslaugų, kurios gali priimti garso failą su kalba ir paversti jį tekstu. Viena iš tokių paslaugų yra „Speech Service“ – „Cognitive Services“ rinkinio dalis. Tai iš anksto sukurta DI paslauga, kurią galite naudoti savo programose.
 
-### Užduotis - sukonfigūruoti kalbos AI resursą
+### Užduotis – sukonfigūruoti kalbos DI išteklių
 
-1. Sukurkite resursų grupę šiam projektui, pavadintą `smart-timer`.
+1. Sukurkite šiam projektui išteklių grupę, pavadintą `smart-timer`
 
-1. Naudokite šią komandą, kad sukurtumėte nemokamą kalbos resursą:
+1. Norėdami sukurti nemokamą kalbos išteklių, naudokite šią komandą:
 
     ```sh
     az cognitiveservices account create --name smart-timer \
@@ -178,9 +180,9 @@ Kaip ir vaizdų klasifikavime ankstesniame projekte, yra iš anksto sukurtų AI 
                                         --location <location>
     ```
 
-    Pakeiskite `<location>` vieta, kurią naudojote kurdami resursų grupę.
+    Pakeiskite `<location>` vietove, kurią nurodėte kurdami išteklių grupę.
 
-1. Jums reikės API rakto, kad galėtumėte pasiekti kalbos resursą iš savo kodo. Paleiskite šią komandą, kad gautumėte raktą:
+1. Kad galėtumėte savo kode pasiekti kalbos išteklių, reikės API rakto. Norėdami gauti raktą, paleiskite šią komandą:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer \
@@ -190,31 +192,31 @@ Kaip ir vaizdų klasifikavime ankstesniame projekte, yra iš anksto sukurtų AI 
 
     Nukopijuokite vieną iš raktų.
 
-### Užduotis - konvertuoti kalbą į tekstą
+### Užduotis – paversti kalbą tekstu
 
-Sekite atitinkamą vadovą, kad konvertuotumėte kalbą į tekstą savo IoT įrenginyje:
+Atlikite atitinkamame vadove nurodytus veiksmus, kad savo IoT įrenginyje paverstumėte kalbą tekstu:
 
-* [Arduino - Wio Terminal](wio-terminal-speech-to-text.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi](pi-speech-to-text.md)
-* [Vieno plokštės kompiuteris - virtualus įrenginys](virtual-device-speech-to-text.md)
+* [„Arduino“ – „Wio Terminal“](wio-terminal-speech-to-text.md)
+* [Vieno plokštės kompiuteris – „Raspberry Pi“](pi-speech-to-text.md)
+* [Vieno plokštės kompiuteris – virtualus įrenginys](virtual-device-speech-to-text.md)
 
 ---
 
 ## 🚀 Iššūkis
 
-Kalbos atpažinimas egzistuoja jau ilgą laiką ir nuolat tobulėja. Ištirkite dabartines galimybes ir palyginkite, kaip jos evoliucionavo laikui bėgant, įskaitant tai, kaip tiksliai mašininės transkripcijos lyginamos su žmogaus.
+Kalbos atpažinimas egzistuoja jau seniai ir nuolat tobulėja. Išsiaiškinkite, kokios yra dabartinės jo galimybės, ir palyginkite, kaip jos keitėsi laikui bėgant, įskaitant mašininio kalbos atpažinimo tikslumą, palyginti su žmogaus atliekamu atpažinimu.
 
-Ką, jūsų manymu, ateitis žada kalbos atpažinimui?
+Kaip manote, kokia kalbos atpažinimo ateitis?
 
-## Po paskaitos testas
+## Paskaitos pabaigos testas
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
+[Paskaitos pabaigos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/42)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Perskaitykite apie skirtingus mikrofonų tipus ir kaip jie veikia straipsnyje [koks skirtumas tarp dinaminio ir kondensatoriaus mikrofonų Musician's HQ](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
-* Skaitykite daugiau apie Cognitive Services kalbos paslaugą [kalbos paslaugos dokumentacijoje Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn).
-* Skaitykite apie raktažodžių aptikimą [raktažodžių atpažinimo dokumentacijoje Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn).
+* Skaitykite apie skirtingus mikrofonų tipus ir jų veikimą straipsnyje [„Kuo skiriasi dinaminiai ir kondensatoriniai mikrofonai?“ svetainėje „Musician’s HQ“](https://musicianshq.com/whats-the-difference-between-dynamic-and-condenser-microphones/).
+* Daugiau apie „Cognitive Services“ kalbos paslaugą skaitykite [„Microsoft Docs“ kalbos paslaugos dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/speech-service/?WT.mc_id=academic-17441-jabenn)
+* Apie raktinių žodžių aptikimą skaitykite [„Microsoft Docs“ raktinių žodžių atpažinimo dokumentacijoje](https://docs.microsoft.com/azure/cognitive-services/speech-service/keyword-recognition-overview?WT.mc_id=academic-17441-jabenn)
 
 ## Užduotis
 
@@ -222,5 +224,7 @@ Ką, jūsų manymu, ateitis žada kalbos atpažinimui?
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

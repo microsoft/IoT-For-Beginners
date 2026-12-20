@@ -1,10 +1,10 @@
 # Billeder
 
-Nogle diagrammer bruger ikoner fra [Noun Project](https://thenounproject.com). Deres ophavspersoner og krediteringer er angivet i [Image attributions](../attributions.md). Der findes ikke en separat `icons` mappe i dette repository; brug det eksisterende [Diagrams.sketch](../../../images/Diagrams.sketch) -dokument som udgangspunkt for ensartede billeder, og bevar de påkrævede krediteringer, når du genbruger et ikon.
+Nogle diagrammer bruger ikoner fra [Noun Project](https://thenounproject.com). Deres skabere og krediteringer er angivet i [Billedkrediteringer](../attributions.md)Der findes ikke en separat `icons` mappe i dette arkiv; brug det eksisterende [Diagrams.sketch](../../../images/Diagrams.sketch) dokument som udgangspunkt for ensartede illustrationer, og bevar de krævede krediteringer, når du genbruger et ikon.
 
-Filen [Diagrams.sketch](../../../images/Diagrams.sketch) er et [Sketch](https://www.sketch.com) -dokument, der indeholder alle diagrammerne, som bruges i undervisningsforløbene og projekterne. Hvis du er involveret i en oversættelse, bedes du også oversætte disse ved enten at kopiere og opdatere dokumentet eller ved at angive en liste over de ord, du har brug for oversat, i et GitHub-issue.
+Filen [Diagrams.sketch](../../../images/Diagrams.sketch) er et [Sketch](https://www.sketch.com) dokument, der indeholder alle diagrammerne, som bruges i undervisningsmaterialerne og projekterne. Hvis du deltager i en oversættelse, bedes du også oversætte disse ved enten at kopiere og opdatere dokumentet eller ved at oprette en GitHub-issue med en liste over de ord, der skal oversættes.
 
-De øvrige billeder bruges i undervisningsforløbene og projekterne.
+De øvrige billeder bruges på tværs af undervisningsmaterialerne og projekterne.
 
 ---
 

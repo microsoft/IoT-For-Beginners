@@ -1,40 +1,40 @@
-# Klasifikuokite vaizdą - Virtuali IoT įranga ir Raspberry Pi
+# Vaizdo klasifikavimas – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje siųsite kamerą užfiksuotą vaizdą į „Custom Vision“ paslaugą, kad jis būtų klasifikuotas.
+Šioje pamokos dalyje nusiųsite fotoaparatu užfiksuotą vaizdą į Custom Vision tarnybą, kad jį suklasifikuotumėte.
 
-## Siųskite vaizdus į „Custom Vision“
+## Vaizdų siuntimas į Custom Vision
 
-„Custom Vision“ paslauga turi Python SDK, kurį galite naudoti vaizdų klasifikavimui.
+Custom Vision tarnyba turi Python SDK, kurį galite naudoti vaizdams klasifikuoti.
 
-### Užduotis - siųsti vaizdus į „Custom Vision“
+### Užduotis – siųsti vaizdus į Custom Vision
 
-1. Atidarykite aplanką `fruit-quality-detector` VS Code programoje. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad virtuali aplinka veikia terminale.
+1. Atidarykite `fruit-quality-detector` aplanką programoje VS Code. Jei naudojate virtualųjį IoT įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka.
 
-1. Python SDK, skirtas vaizdų siuntimui į „Custom Vision“, yra prieinamas kaip Pip paketas. Įdiekite jį naudodami šią komandą:
+1. Python SDK, skirtą vaizdams siųsti į Custom Vision, galima įdiegti kaip Pip paketą. Įdiekite jį šia komanda:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Pridėkite šiuos importavimo teiginius failo `app.py` viršuje:
+1. Pridėkite šias importavimo instrukcijas šio `app.py` failo viršuje:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Tai įtraukia kai kuriuos modulius iš „Custom Vision“ bibliotekų: vieną autentifikacijai su prognozavimo raktu, o kitą - prognozavimo klientų klasės, kuri gali skambinti „Custom Vision“, teikimui.
+    Taip įtraukiami keli Custom Vision bibliotekų moduliai: vienas skirtas autentifikuotis naudojant prognozavimo raktą, o kitas – pateikti prognozavimo kliento klasę, galinčią iškviesti Custom Vision.
 
-1. Pridėkite šį kodą failo pabaigoje:
+1. Failo pabaigoje pridėkite šį kodą:
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    Pakeiskite `<prediction_url>` URL adresu, kurį nukopijavote iš *Prediction URL* dialogo anksčiau šioje pamokoje. Pakeiskite `<prediction key>` prognozavimo raktu, kurį nukopijavote iš to paties dialogo.
+    Pakeiskite `<prediction_url>` URL, kurį nukopijavote iš *dialogo lango „Prediction URL“* anksčiau šioje pamokoje. Pakeiskite `<prediction key>` prognozavimo raktu, kurį nukopijavote iš to paties dialogo lango.
 
-1. Prognozavimo URL, kurį pateikė *Prediction URL* dialogas, yra skirtas naudoti tiesiogiai skambinant REST galutiniam taškui. Python SDK naudoja dalis URL skirtingose vietose. Pridėkite šį kodą, kad suskaidytumėte šį URL į reikalingas dalis:
+1. Prognozavimo URL, kurį pateikė *Prediction URL* dialogo langas, skirtas naudoti tiesiogiai iškviečiant REST galinį tašką. Python SDK skirtingose vietose naudoja URL dalis. Pridėkite šį kodą, kad išskaidytumėte URL į reikiamas dalis:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@
     iteration_name = parts[9]
     ```
 
-    Tai suskaido URL, išskirdamas galutinį tašką `https://<location>.api.cognitive.microsoft.com`, projekto ID ir paskelbtos iteracijos pavadinimą.
+    Taip URL suskaidomas ir išgaunamas galinis taškas `https://<location>.api.cognitive.microsoft.com`, projekto ID ir paskelbtos iteracijos pavadinimas.
 
-1. Sukurkite prognozavimo objektą, kad atliktumėte prognozę naudodami šį kodą:
+1. Sukurkite prognozavimo objektą prognozei atlikti naudodami šį kodą:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` apgaubia prognozavimo raktą. Jie naudojami prognozavimo klientų objekto, nukreipto į galutinį tašką, sukūrimui.
+    Objektas `prediction_credentials` apgaubia prognozavimo raktą. Tada jie naudojami prognozavimo kliento objektui, nukreiptam į galinį tašką, sukurti.
 
-1. Siųskite vaizdą į „Custom Vision“ naudodami šį kodą:
+1. Nusiųskite vaizdą į Custom Vision naudodami šį kodą:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Tai grąžina vaizdą į pradžią, tada siunčia jį prognozavimo klientui.
+    Taip vaizdas grąžinamas į pradžią, o tada nusiunčiamas prognozavimo klientui.
 
-1. Galiausiai, parodykite rezultatus naudodami šį kodą:
+1. Galiausiai parodykite rezultatus naudodami šį kodą:
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Tai pereis per visas grąžintas prognozes ir parodys jas terminale. Grąžintos tikimybės yra slankiojo kablelio skaičiai nuo 0 iki 1, kur 0 reiškia 0% tikimybę atitikti žymą, o 1 reiškia 100% tikimybę.
+    Taip bus pereita per visas gautas prognozes ir jos bus parodytos terminale. Grąžinamos tikimybės yra slankiojo kablelio skaičiai nuo 0 iki 1: 0 reiškia 0 % tikimybę, kad žyma tinka, o 1 – 100 % tikimybę.
 
-    > 💁 Vaizdų klasifikatoriai grąžins procentus visoms žymoms, kurios buvo naudojamos. Kiekviena žyma turės tikimybę, kad vaizdas atitinka tą žymą.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Paleiskite savo kodą, nukreipdami kamerą į vaisius, tinkamą vaizdų rinkinį arba vaisius, matomus jūsų internetinėje kameroje, jei naudojate virtualią IoT įrangą. Rezultatus pamatysite konsolėje:
+1. Paleiskite kodą, nukreipę fotoaparatą į vaisių arba tinkamą vaizdų rinkinį. Jei naudojate virtualiąją IoT aparatinę įrangą, vaisius turi būti matomas internetinės kameros vaizde. Rezultatus matysite konsolėje:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@
     unripe: 43.16%
     ```
 
-    Galėsite matyti užfiksuotą vaizdą ir šias reikšmes **Predictions** skirtuke „Custom Vision“.
+    Matysite užfiksuotą vaizdą ir šias reikšmes **Prognozės** Custom Vision skirtuke.
 
-    ![Bananas „Custom Vision“ klasifikuotas kaip prinokęs su 56.8% tikimybe ir neprinokęs su 43.1% tikimybe](../../../../../translated_images/lt/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/lt/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Šį kodą galite rasti aplanke [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) arba [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Šį kodą rasite aplanke [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) arba [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) aplanke.
 
-😀 Jūsų vaisių kokybės klasifikavimo programa buvo sėkminga!
+😀 Vaisių kokybės klasifikavimo programa sėkmingai veikė!
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

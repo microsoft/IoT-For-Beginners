@@ -1,18 +1,18 @@
 # Kết nối thiết bị IoT của bạn với đám mây - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ kết nối Wio Terminal của mình với IoT Hub để gửi dữ liệu đo lường và nhận lệnh.
+Trong phần này của bài học, bạn sẽ kết nối Wio Terminal với IoT Hub để gửi dữ liệu đo từ xa và nhận lệnh.
 
-## Kết nối thiết bị của bạn với IoT Hub
+## Kết nối thiết bị với IoT Hub
 
-Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
+Bước tiếp theo là kết nối thiết bị với IoT Hub.
 
 ### Nhiệm vụ - kết nối với IoT Hub
 
-1. Mở dự án `soil-moisture-sensor` trong VS Code.
+1. Mở `soil-moisture-sensor` dự án trong VS Code
 
-1. Mở tệp `platformio.ini`. Xóa thư viện phụ thuộc `knolleary/PubSubClient`. Thư viện này được sử dụng để kết nối với MQTT broker công cộng, nhưng không cần thiết để kết nối với IoT Hub.
+1. Mở `platformio.ini` tệp. Xóa phần phụ thuộc vào thư viện `knolleary/PubSubClient` . Thư viện này được dùng để kết nối với máy chủ MQTT công cộng và không cần thiết khi kết nối với IoT Hub.
 
-1. Thêm các thư viện phụ thuộc sau:
+1. Thêm các phần phụ thuộc vào thư viện sau:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Thư viện `Seeed Arduino RTC` cung cấp mã để tương tác với đồng hồ thời gian thực trong Wio Terminal, được sử dụng để theo dõi thời gian. Các thư viện còn lại cho phép thiết bị IoT của bạn kết nối với IoT Hub.
+    Thư viện `Seeed Arduino RTC` cung cấp mã để tương tác với đồng hồ thời gian thực trong Wio Terminal, dùng để theo dõi thời gian. Các thư viện còn lại cho phép thiết bị IoT của bạn kết nối với IoT Hub.
 
-1. Thêm đoạn mã sau vào cuối tệp `platformio.ini`:
+1. Thêm nội dung sau vào cuối `platformio.ini` tệp:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Điều này thiết lập một cờ trình biên dịch cần thiết khi biên dịch mã Arduino IoT Hub.
+    Thao tác này đặt cờ trình biên dịch cần thiết khi biên dịch mã Arduino IoT Hub.
 
-1. Mở tệp tiêu đề `config.h`. Xóa tất cả các cài đặt MQTT và thêm hằng số sau cho chuỗi kết nối thiết bị:
+1. Mở `config.h` tệp tiêu đề. Xóa tất cả cài đặt MQTT và thêm hằng số sau cho chuỗi kết nối của thiết bị:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Thay thế `<connection string>` bằng chuỗi kết nối cho thiết bị của bạn mà bạn đã sao chép trước đó.
+    Thay `<connection string>` bằng chuỗi kết nối của thiết bị mà bạn đã sao chép trước đó.
 
-1. Kết nối với IoT Hub sử dụng một token dựa trên thời gian. Điều này có nghĩa là thiết bị IoT cần biết thời gian hiện tại. Không giống như các hệ điều hành như Windows, macOS hoặc Linux, các vi điều khiển không tự động đồng bộ hóa thời gian hiện tại qua Internet. Điều này có nghĩa là bạn cần thêm mã để lấy thời gian hiện tại từ một [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) server. Sau khi thời gian được lấy, nó có thể được lưu trữ trong đồng hồ thời gian thực của Wio Terminal, cho phép yêu cầu thời gian chính xác vào một ngày sau đó, giả sử thiết bị không bị mất nguồn. Thêm một tệp mới có tên `ntp.h` với đoạn mã sau:
+1. Kết nối với IoT Hub sử dụng mã thông báo dựa trên thời gian. Điều này có nghĩa là thiết bị IoT cần biết thời gian hiện tại. Không giống như các hệ điều hành như Windows, macOS hoặc Linux, vi điều khiển không tự động đồng bộ hóa thời gian hiện tại qua Internet. Do đó, bạn cần thêm mã để lấy thời gian hiện tại từ máy chủ [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Sau khi lấy được thời gian, có thể lưu thời gian đó vào đồng hồ thời gian thực trong Wio Terminal, nhờ vậy có thể yêu cầu thời gian chính xác vào lúc khác, với điều kiện thiết bị không bị mất nguồn. Thêm một tệp mới có tên `ntp.h` với mã sau:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     }
     ```
 
-    Chi tiết của đoạn mã này nằm ngoài phạm vi của bài học. Nó định nghĩa một hàm gọi là `initTime` để lấy thời gian hiện tại từ một NTP server và sử dụng nó để thiết lập đồng hồ trên Wio Terminal.
+    Phần giải thích chi tiết về mã này nằm ngoài phạm vi của bài học. Mã định nghĩa một hàm có tên `initTime` để lấy thời gian hiện tại từ máy chủ NTP và dùng thời gian đó để đặt đồng hồ trên Wio Terminal.
 
-1. Mở tệp `main.cpp` và xóa tất cả mã MQTT, bao gồm tệp tiêu đề `PubSubClient.h`, khai báo biến `PubSubClient`, các phương thức `reconnectMQTTClient` và `createMQTTClient`, và bất kỳ lời gọi nào đến các biến và phương thức này. Tệp này chỉ nên chứa mã để kết nối với WiFi, lấy độ ẩm đất và tạo một tài liệu JSON với dữ liệu đó.
+1. Mở `main.cpp` tệp và xóa toàn bộ mã MQTT, bao gồm `PubSubClient.h` tệp tiêu đề, khai báo biến `PubSubClient` , các phương thức `reconnectMQTTClient` và `createMQTTClient` , cũng như mọi lệnh gọi các biến và phương thức này. Tệp này chỉ nên chứa mã để kết nối với WiFi, lấy độ ẩm đất và tạo tài liệu JSON chứa dữ liệu đó.
 
-1. Thêm các chỉ thị `#include` sau vào đầu tệp `main.cpp` để bao gồm các tệp tiêu đề cho thư viện IoT Hub và để thiết lập thời gian:
+1. Thêm các chỉ thị `#include` sau vào đầu `main.cpp` tệp để đưa các tệp tiêu đề của thư viện IoT Hub vào và thiết lập thời gian:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     #include "ntp.h"
     ```
 
-1. Thêm lời gọi sau vào cuối hàm `setup` để thiết lập thời gian hiện tại:
+1. Thêm lệnh gọi sau vào cuối hàm `setup` để đặt thời gian hiện tại:
 
     ```cpp
     initTime();
     ```
 
-1. Thêm khai báo biến sau vào đầu tệp, ngay dưới các chỉ thị include:
+1. Thêm khai báo biến sau vào đầu tệp, ngay bên dưới các chỉ thị include:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Điều này khai báo một `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, một handle để kết nối với IoT Hub.
+    Thao tác này khai báo một `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, một trình xử lý kết nối với IoT Hub.
 
-1. Bên dưới đó, thêm đoạn mã sau:
+1. Bên dưới phần này, thêm mã sau:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     }
     ```
 
-    Điều này khai báo một hàm callback sẽ được gọi khi kết nối với IoT Hub thay đổi trạng thái, chẳng hạn như kết nối hoặc ngắt kết nối. Trạng thái sẽ được gửi đến cổng serial.
+    Thao tác này khai báo một hàm callback sẽ được gọi khi trạng thái kết nối với IoT Hub thay đổi, chẳng hạn như khi kết nối hoặc ngắt kết nối. Trạng thái được gửi đến cổng nối tiếp.
 
-1. Bên dưới đó, thêm một hàm để kết nối với IoT Hub:
+1. Bên dưới phần này, thêm một hàm để kết nối với IoT Hub:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     }
     ```
 
-    Đoạn mã này khởi tạo mã thư viện IoT Hub, sau đó tạo một kết nối sử dụng chuỗi kết nối trong tệp tiêu đề `config.h`. Kết nối này dựa trên MQTT. Nếu kết nối thất bại, thông tin này sẽ được gửi đến cổng serial - nếu bạn thấy điều này trong đầu ra, hãy kiểm tra chuỗi kết nối. Cuối cùng, callback trạng thái kết nối được thiết lập.
+    Mã này khởi tạo mã thư viện IoT Hub, sau đó tạo kết nối bằng chuỗi kết nối trong tệp tiêu đề `config.h` . Kết nối này dựa trên MQTT. Nếu kết nối không thành công, thông báo sẽ được gửi đến cổng nối tiếp - nếu thấy thông báo này trong đầu ra, hãy kiểm tra chuỗi kết nối. Cuối cùng, callback trạng thái kết nối được thiết lập.
 
-1. Gọi hàm này trong hàm `setup` bên dưới lời gọi đến `initTime`:
+1. Gọi hàm này trong hàm `setup` bên dưới lệnh gọi đến `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Giống như với MQTT client, mã này chạy trên một luồng duy nhất nên cần thời gian để xử lý các tin nhắn được gửi bởi hub và gửi đến hub. Thêm đoạn mã sau vào đầu hàm `loop` để thực hiện điều này:
+1. Giống như với ứng dụng khách MQTT, mã này chạy trên một luồng duy nhất nên cần thời gian để xử lý các thông điệp được gửi đến và gửi từ hub. Thêm nội dung sau vào đầu hàm `loop` để thực hiện việc này:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Biên dịch và tải lên mã này. Bạn sẽ thấy kết nối trong serial monitor:
+1. Biên dịch và tải mã này lên. Bạn sẽ thấy kết nối trong màn hình nối tiếp:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Bước tiếp theo là kết nối thiết bị của bạn với IoT Hub.
     The device client is connected to iothub
     ```
 
-    Trong đầu ra, bạn có thể thấy thời gian NTP được lấy, sau đó là client thiết bị kết nối. Có thể mất vài giây để kết nối, vì vậy bạn có thể thấy độ ẩm đất trong đầu ra trong khi thiết bị đang kết nối.
+    Trong đầu ra, bạn có thể thấy thời gian NTP được lấy, sau đó ứng dụng khách của thiết bị kết nối. Quá trình kết nối có thể mất vài giây, vì vậy bạn có thể thấy độ ẩm đất trong đầu ra trong khi thiết bị đang kết nối.
 
-    > 💁 Bạn có thể chuyển đổi thời gian UNIX từ NTP sang phiên bản dễ đọc hơn bằng cách sử dụng một trang web như [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## Gửi dữ liệu đo lường
+## Gửi dữ liệu đo từ xa
 
-Bây giờ thiết bị của bạn đã được kết nối, bạn có thể gửi dữ liệu đo lường đến IoT Hub thay vì MQTT broker.
+Giờ đây khi thiết bị đã kết nối, bạn có thể gửi dữ liệu đo từ xa đến IoT Hub thay vì máy chủ MQTT.
 
-### Nhiệm vụ - gửi dữ liệu đo lường
+### Nhiệm vụ - gửi dữ liệu đo từ xa
 
-1. Thêm hàm sau vào phía trên hàm `setup`:
+1. Thêm hàm sau phía trên hàm `setup` :
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Bây giờ thiết bị của bạn đã được kết nối, bạn có thể g
     }
     ```
 
-    Đoạn mã này tạo một tin nhắn IoT Hub từ một chuỗi được truyền làm tham số, gửi nó đến hub, sau đó dọn dẹp đối tượng tin nhắn.
+    Mã này tạo một thông điệp IoT Hub từ chuỗi được truyền làm tham số, gửi thông điệp đến hub, sau đó dọn dẹp đối tượng thông điệp.
 
-1. Gọi đoạn mã này trong hàm `loop`, ngay sau dòng nơi dữ liệu đo lường được gửi đến cổng serial:
+1. Gọi đoạn mã này trong hàm `loop` , ngay sau dòng gửi dữ liệu đo từ xa đến cổng nối tiếp:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Bây giờ thiết bị của bạn đã được kết nối, bạn có thể g
 
 ## Xử lý lệnh
 
-Thiết bị của bạn cần xử lý một lệnh từ mã server để điều khiển relay. Lệnh này được gửi dưới dạng yêu cầu phương thức trực tiếp.
+Thiết bị của bạn cần xử lý lệnh từ mã máy chủ để điều khiển rơ-le. Lệnh này được gửi dưới dạng yêu cầu phương thức trực tiếp.
 
 ## Nhiệm vụ - xử lý yêu cầu phương thức trực tiếp
 
-1. Thêm đoạn mã sau trước hàm `connectIoTHub`:
+1. Thêm mã sau trước hàm `connectIoTHub` :
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Thiết bị của bạn cần xử lý một lệnh từ mã server để đi�
     }
     ```
 
-    Đoạn mã này định nghĩa một hàm callback mà thư viện IoT Hub có thể gọi khi nhận được yêu cầu phương thức trực tiếp. Phương thức được yêu cầu được gửi trong tham số `method_name`. Hàm này in phương thức được gọi ra cổng serial, sau đó bật hoặc tắt relay tùy thuộc vào tên phương thức.
+    Mã này định nghĩa một phương thức callback mà thư viện IoT Hub có thể gọi khi nhận được yêu cầu phương thức trực tiếp. Phương thức được yêu cầu được gửi trong tham số `method_name` . Hàm này in phương thức được gọi ra cổng nối tiếp, sau đó bật hoặc tắt rơ-le tùy theo tên phương thức.
 
-    > 💁 Điều này cũng có thể được triển khai trong một yêu cầu phương thức trực tiếp duy nhất, truyền trạng thái mong muốn của relay trong payload có thể được truyền cùng với yêu cầu phương thức và có sẵn từ tham số `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Thêm đoạn mã sau vào cuối hàm `directMethodCallback`:
+1. Thêm mã sau vào cuối hàm `directMethodCallback` :
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Thiết bị của bạn cần xử lý một lệnh từ mã server để đi�
     return IOTHUB_CLIENT_OK;
     ```
 
-    Yêu cầu phương thức trực tiếp cần một phản hồi, và phản hồi này gồm hai phần - phản hồi dưới dạng văn bản và mã trả về. Đoạn mã này sẽ tạo một kết quả dưới dạng tài liệu JSON sau:
+    Yêu cầu phương thức trực tiếp cần có phản hồi, gồm hai phần - nội dung phản hồi dưới dạng văn bản và mã trả về. Mã này sẽ tạo kết quả dưới dạng tài liệu JSON như sau:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Thiết bị của bạn cần xử lý một lệnh từ mã server để đi�
     }
     ```
 
-    Tài liệu này sau đó được sao chép vào tham số `response`, và kích thước của phản hồi này được thiết lập trong tham số `response_size`. Đoạn mã này sau đó trả về `IOTHUB_CLIENT_OK` để cho thấy phương thức đã được xử lý thành công.
+    Sau đó, nội dung này được sao chép vào tham số `response` , và kích thước của phản hồi này được đặt trong tham số `response_size` . Sau đó, mã này trả về `IOTHUB_CLIENT_OK` để cho biết phương thức đã được xử lý chính xác.
 
-1. Kết nối callback bằng cách thêm đoạn mã sau vào cuối hàm `connectIoTHub`:
+1. Kết nối callback bằng cách thêm nội dung sau vào cuối hàm `connectIoTHub` :
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Hàm `loop` sẽ gọi hàm `IoTHubDeviceClient_LL_DoWork` để xử lý các sự kiện được gửi bởi IoT Hub. Hàm này chỉ được gọi mỗi 10 giây do `delay`, nghĩa là các phương thức trực tiếp chỉ được xử lý mỗi 10 giây. Để làm cho điều này hiệu quả hơn, thời gian chờ 10 giây có thể được triển khai dưới dạng nhiều thời gian chờ ngắn hơn, gọi `IoTHubDeviceClient_LL_DoWork` mỗi lần. Để thực hiện điều này, thêm đoạn mã sau vào phía trên hàm `loop`:
+1. Hàm `loop` sẽ gọi hàm `IoTHubDeviceClient_LL_DoWork` để xử lý các sự kiện do IoT Hub gửi đến. Hàm này chỉ được gọi mỗi 10 giây do `delay`, nghĩa là các phương thức trực tiếp chỉ được xử lý mỗi 10 giây. Để tăng hiệu quả, có thể chia khoảng chờ 10 giây thành nhiều khoảng chờ ngắn hơn, mỗi lần gọi `IoTHubDeviceClient_LL_DoWork` . Để thực hiện việc này, thêm mã sau phía trên hàm `loop` :
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Thiết bị của bạn cần xử lý một lệnh từ mã server để đi�
     }
     ```
 
-    Đoạn mã này sẽ lặp lại liên tục, gọi `IoTHubDeviceClient_LL_DoWork` và chờ 100ms mỗi lần. Nó sẽ thực hiện điều này nhiều lần như cần thiết để chờ trong khoảng thời gian được cung cấp trong tham số `delay_time`. Điều này có nghĩa là thiết bị đang chờ tối đa 100ms để xử lý các yêu cầu phương thức trực tiếp.
+    Mã này sẽ lặp đi lặp lại, gọi `IoTHubDeviceClient_LL_DoWork` và chờ 100 ms mỗi lần. Mã sẽ thực hiện việc này đủ số lần cần thiết để chờ trong khoảng thời gian được chỉ định trong tham số  `delay_time` . Điều này có nghĩa là thiết bị sẽ chờ tối đa 100 ms để xử lý các yêu cầu phương thức trực tiếp.
 
-1. Trong hàm `loop`, xóa lời gọi đến `IoTHubDeviceClient_LL_DoWork`, và thay thế lời gọi `delay(10000)` bằng đoạn mã sau để gọi hàm mới này:
+1. Trong hàm `loop` , xóa lệnh gọi đến `IoTHubDeviceClient_LL_DoWork`và thay lệnh gọi `delay(10000)` bằng nội dung sau để gọi hàm mới này:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [mã/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Chương trình cảm biến độ ẩm đất của bạn đã được kết nối với IoT Hub!
+😀 Chương trình cảm biến độ ẩm đất của bạn đã kết nối với IoT Hub!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

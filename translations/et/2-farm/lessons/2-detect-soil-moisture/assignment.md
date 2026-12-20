@@ -1,52 +1,54 @@
-# Kalibreeri oma sensor
+# Kalibreeri oma andur
 
 ## Juhised
 
-Selles õppetükis kogusid sa mulla niiskuse sensori näite, mis mõõdetakse väärtustena vahemikus 0-1023. Et need väärtused muuta tegelikeks mulla niiskuse näitudeks, tuleb sensor kalibreerida. Seda saab teha, võttes näite mullanäidistest ja arvutades nende näidiste gravimeetrilise mulla niiskusesisalduse.
+Selles õppetunnis kogusid mulla niiskusanduri näite, mille väärtused jäid vahemikku 0–1023. Nende teisendamiseks tegelikeks mulla niiskuse näitudeks tuleb andur kalibreerida. Selleks võta mullaproovidest näidud ja arvuta seejärel nende proovide põhjal gravimeetriline mulla niiskusesisaldus.
 
-Selleks tuleb samme mitu korda korrata, iga kord erineva mulla niiskustasemega.
+Peate neid samme mitu korda kordama, et saada vajalikud näidud, kasutades iga kord erineva niiskusega mulda.
 
-1. Võta mulla niiskuse näit mulla niiskuse sensoriga. Kirjuta see näit üles.
+1. Mõõda mulla niiskus mulla niiskusanduriga. Pane näit kirja.
 
-1. Võta mullaproov ja kaalu see. Kirjuta kaal üles.
+1. Võta mullaproov ja kaalu see. Pane kaal kirja.
 
-1. Kuivata muld – parim viis on kasutada sooja ahju temperatuuril 110°C (230°F) paar tundi. Seda saab teha ka päikese käes või asetades mulla sooja ja kuiva kohta, kuni see on täielikult kuivanud. Muld peaks olema pulbriline ja lahtine.
+1. Kuivata muld – kõige parem on kasutada 110°C-ni kuumutatud sooja ahju (230°F) mõne tunni jooksul. Seda saab teha päikese käes või asetada mulla sooja ja kuiva kohta, kuni see on täiesti kuiv. Muld peaks olema pulbriline ja sõmer.
 
-    > 💁 Laboris kõige täpsemate tulemuste saamiseks kuivatatakse mulda ahjus 48-72 tundi. Kui teie koolis on kuivatusahjud, uurige, kas saate neid kasutada pikemaks kuivatamiseks. Mida kauem kuivatada, seda kuivem on proov ja täpsemad tulemused.
+    > 💁 Laboris kuivatataks kõige täpsemate tulemuste saamiseks proovi ahjus 48–72 tundi. Kui teie koolis on kuivatusahjud, uuri, kas saad neid kasutada proovi pikemaks kuivatamiseks. Mida kauem proovi kuivatada, seda kuivemaks see muutub ja seda täpsemad on tulemused.
 
 1. Kaalu muld uuesti.
 
-    > 🔥 Kui kuivatasid mulda ahjus, veendu, et see oleks enne kaalumist jahtunud!
+    > 🔥 Kui kuivatasid proovi ahjus, lase sel enne kindlasti jahtuda!
 
-Gravimeetriline mulla niiskus arvutatakse järgmiselt:
+Gravimeetriline mulla niiskusesisaldus arvutatakse järgmiselt:
 
-![mulla niiskus % on märja kaalu miinus kuiva kaalu, jagatud kuiva kaaluga, korrutatud 100-ga](../../../../../translated_images/et/gsm-calculation.6da38c6201eec14e.webp)
+![mulla niiskus % = (märja mulla kaal – kuiva mulla kaal) / kuiva mulla kaal × 100](../../../../../translated_images/et/gsm-calculation.6da38c6201eec14e.webp)
 
-* W<sub>märg</sub> - märja mulla kaal
-* W<sub>kuiv</sub> - kuiva mulla kaal
+* W<sub>märg</sub> – märja mulla kaal
+* W<sub>kuiv</sub> – kuiva mulla kaal
 
-Näiteks, oletame, et sul on mullaproov, mis kaalub märjana 212g ja kuivana 197g.
+Oletame näiteks, et sul on mullaproov, mis kaalub märjana 212 g ja kuivana 197 g.
 
-![Täidetud arvutus](../../../../../translated_images/et/gsm-calculation-example.99f9803b4f29e976.webp)
+![Arvutus koos väärtustega](../../../../../translated_images/et/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W<sub>märg</sub> = 212g
-* W<sub>kuiv</sub> = 197g
+* W<sub>märg</sub> = 212 g
+* W<sub>kuiv</sub> = 197 g
 * 212 - 197 = 15
 * 15 / 197 = 0.076
 * 0.076 * 100 = 7.6%
 
-Selles näites on mulla gravimeetriline niiskus 7.6%.
+Selles näites on mulla gravimeetriline niiskusesisaldus 7,6%.
 
-Kui sul on vähemalt 3 näidise näidud, joonista graafik, kus on mulla niiskuse % ja mulla niiskuse sensori näit, ning lisa punktidele sobivaim joon. Selle abil saad arvutada gravimeetrilise mulla niiskusesisalduse antud sensori näidu korral, lugedes väärtuse graafiku joonelt.
+Kui sul on vähemalt kolme proovi näidud, joonista graafik, millel on mulla niiskuse protsent ja mulla niiskusanduri näit, ning lisa punktidele kõige paremini sobiv sirge. Seejärel saad sirgelt väärtuse lugedes arvutada antud andurinäidu põhjal gravimeetrilise mulla niiskusesisalduse.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| Kalibreerimisandmete kogumine | Kogutud vähemalt 3 kalibreerimisnäidist | Kogutud vähemalt 2 kalibreerimisnäidist | Kogutud vähemalt 1 kalibreerimisnäidis |
-| Kalibreeritud näidu tegemine | Kalibreerimisgraafik edukalt joonistatud ja sensori näit muudetud gravimeetriliseks mulla niiskusesisalduseks | Kalibreerimisgraafik edukalt joonistatud | Ei suutnud graafikut joonistada |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Kalibreerimisandmete kogumine | Kogu vähemalt 3 kalibreerimisproovi andmed | Kogu vähemalt 2 kalibreerimisproovi andmed |Kogu vähemalt 1 kalibreerimisproovi andmed |
+| Kalibreeritud näidu saamine | Koosta kalibreerimisgraafik ja võta edukalt andurilt näit ning teisenda see gravimeetriliseks mulla niiskusesisalduseks | Koosta kalibreerimisgraafik edukalt | Graafiku koostamine ei õnnestu |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

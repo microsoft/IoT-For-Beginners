@@ -1,68 +1,68 @@
-# Sukatin ang temperatura - Wio Terminal
+# Pagsukat ng temperatura - Wio Terminal
 
-Sa bahaging ito ng aralin, magdadagdag ka ng temperature sensor sa iyong Wio Terminal, at babasahin ang mga halaga ng temperatura mula rito.
+Sa bahaging ito ng aralin, magdaragdag ka ng sensor ng temperatura sa iyong Wio Terminal at babasahin ang mga halaga ng temperatura mula rito.
 
-## Kagamitan
+## Hardware
 
-Kailangan ng Wio Terminal ng temperature sensor.
+Nangangailangan ang Wio Terminal ng sensor ng temperatura.
 
-Ang sensor na gagamitin mo ay isang [DHT11 humidity at temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), na pinagsasama ang 2 sensor sa isang pakete. Ito ay medyo popular, at maraming mga sensor na komersyal na magagamit ang pinagsasama ang temperatura, halumigmig, at minsan ang atmospheric pressure. Ang temperature sensor component ay isang negative temperature coefficient (NTC) thermistor, isang thermistor kung saan bumababa ang resistance habang tumataas ang temperatura.
+Ang sensor na gagamitin mo ay isang [DHT11 humidity and temperature sensor](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html), na pinagsasama ang 2 sensor sa iisang pakete. Medyo popular ito; may ilang sensor na mabibili sa merkado na pinagsasama ang temperatura, halumigmig, at kung minsan ay presyon ng atmospera. Ang bahagi nitong sumusukat ng temperatura ay isang negative temperature coefficient (NTC) thermistor—isang thermistor na bumababa ang resistansiya habang tumataas ang temperatura.
 
-Ito ay isang digital sensor, kaya mayroon itong onboard ADC upang lumikha ng digital signal na naglalaman ng data ng temperatura at halumigmig na mababasa ng microcontroller.
+Digital ang sensor na ito, kaya mayroon itong nakalaang ADC na lumilikha ng digital na signal na naglalaman ng datos tungkol sa temperatura at halumigmig na mababasa ng microcontroller.
 
-### Ikonekta ang temperature sensor
+### Ikonekta ang sensor ng temperatura
 
-Ang Grove temperature sensor ay maaaring ikonekta sa digital port ng Wio Terminal.
+Maikokonekta ang Grove temperature sensor sa digital port ng Wio Terminal.
 
-#### Gawain - ikonekta ang temperature sensor
+#### Gawain - ikonekta ang sensor ng temperatura
 
-Ikonekta ang temperature sensor.
+Ikonekta ang sensor ng temperatura.
 
 ![Isang Grove temperature sensor](../../../../../translated_images/tl/grove-dht11.07f8eafceee17004.webp)
 
-1. Ipasok ang isang dulo ng Grove cable sa socket ng humidity at temperature sensor. Isa lang ang tamang paraan para maipasok ito.
+1. Isaksak ang isang dulo ng Grove cable sa socket ng humidity and temperature sensor. Iisa lang ang tamang direksiyon ng pagsaksak nito.
 
-1. Kapag ang Wio Terminal ay hindi nakakonekta sa iyong computer o ibang power supply, ikonekta ang kabilang dulo ng Grove cable sa Grove socket sa kanang bahagi ng Wio Terminal habang nakatingin ka sa screen. Ito ang socket na pinakamalayo sa power button.
+1. Habang hindi nakakonekta ang Wio Terminal sa computer mo o sa iba pang pinagmumulan ng kuryente, ikonekta ang kabilang dulo ng Grove cable sa kanang Grove socket ng Wio Terminal kapag nakaharap ka sa screen. Ito ang socket na pinakamalayo sa power button.
 
-![Ang Grove temperature sensor na nakakonekta sa kanang socket](../../../../../translated_images/tl/wio-temperature-sensor.2934928f38c7f79a.webp)
+![Nakakonekta ang Grove temperature sensor sa kanang socket](../../../../../translated_images/tl/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## I-program ang temperature sensor
+## Iprograma ang sensor ng temperatura
 
-Ang Wio Terminal ay maaari nang i-program upang magamit ang nakakabit na temperature sensor.
+Maaari nang iprograma ang Wio Terminal upang gamitin ang nakakabit na sensor ng temperatura.
 
-### Gawain - i-program ang temperature sensor
+### Gawain: iprograma ang sensor ng temperatura
 
-I-program ang device.
+Iprograma ang device.
 
-1. Gumawa ng bagong Wio Terminal project gamit ang PlatformIO. Tawagin ang proyektong ito na `temperature-sensor`. Magdagdag ng code sa `setup` function upang i-configure ang serial port.
+1. Gumawa ng bagong proyekto ng Wio Terminal gamit ang PlatformIO. Pangalanan ang proyektong ito `temperature-sensor`. Magdagdag ng code sa `setup` function upang i-configure ang serial port.
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Maaari kang sumangguni sa [mga tagubilin sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Magdagdag ng library dependency para sa Seeed Grove Humidity at Temperature sensor library sa `platformio.ini` file ng proyekto:
+1. Magdagdag ng dependency ng library para sa Seeed Grove Humidity and Temperature sensor library sa `platformio.ini` file ng proyekto:
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa pagdaragdag ng mga library sa isang PlatformIO project sa project 1, lesson 4 kung kinakailangan](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
+    > ⚠️ Maaari kang sumangguni sa [mga tagubilin sa pagdaragdag ng mga library sa PlatformIO project sa project 1, lesson 4 kung kinakailangan](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. Magdagdag ng mga sumusunod na `#include` directives sa itaas ng file, sa ilalim ng umiiral na `#include <Arduino.h>`:
+1. Idagdag ang sumusunod na `#include` mga direktiba sa itaas ng file, sa ilalim ng umiiral na `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    Ina-import nito ang mga file na kailangan upang makipag-ugnayan sa sensor. Ang `DHT.h` header file ay naglalaman ng code para sa sensor mismo, at ang pagdaragdag ng `SPI.h` header ay tinitiyak na ang code na kailangan upang makipag-usap sa sensor ay naka-link kapag ang app ay na-compile.
+    Ini-import nito ang mga file na kailangan upang makipag-ugnayan sa sensor. Ang `DHT.h` header file ay naglalaman ng code para mismo sa sensor, at kapag idinagdag ang `SPI.h` header, maisasama sa pag-compile ng app ang code na kailangan upang makipag-ugnayan sa sensor.
 
-1. Bago ang `setup` function, ideklara ang DHT sensor:
+1. Bago ang`setup` function, ideklara ang DHT sensor:
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    Ideklara nito ang isang instance ng `DHT` class na namamahala sa **D**igital **H**umidity at **T**emperature sensor. Ito ay nakakonekta sa port `D0`, ang Grove socket sa kanang bahagi ng Wio Terminal. Ang pangalawang parameter ay nagsasabi sa code na ang sensor na ginagamit ay ang *DHT11* sensor - sinusuportahan ng library na ginagamit mo ang iba pang mga variant ng sensor na ito.
+    Nagdedeklara ito ng instance ng `DHT` class na namamahala sa **D**igital **H**umidity at **T**emperature sensor. Nakakonekta ito sa port `D0`, ang Grove socket sa kanang bahagi ng Wio Terminal. Sinasabi ng ikalawang parameter sa code kung anong sensor ang ginagamit: ang *DHT11* sensor - sinusuportahan din ng library na ginagamit mo ang iba pang bersiyon ng sensor na ito.
 
 1. Sa `setup` function, magdagdag ng code upang i-set up ang serial connection:
 
@@ -84,7 +84,7 @@ I-program ang device.
     dht.begin();
     ```
 
-1. Sa `loop` function, magdagdag ng code upang tawagan ang sensor at i-print ang temperatura sa serial port:
+1. Sa `loop` function, magdagdag ng code upang tawagin ang sensor at i-print ang temperatura sa serial port:
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ I-program ang device.
     }
     ```
 
-    Ang code na ito ay nagdedeklara ng isang walang laman na array ng 2 floats, at ipinapasa ito sa tawag sa `readTempAndHumidity` sa `DHT` instance. Ang tawag na ito ay pinupunan ang array ng 2 halaga - ang halumigmig ay napupunta sa ika-0 item sa array (tandaan na sa C++ ang mga array ay 0-based, kaya ang ika-0 item ay ang 'unang' item sa array), at ang temperatura ay napupunta sa ika-1 item.
+    Nagdedeklara ang code na ito ng walang lamang array na may 2 float at ipinapasa ito sa tawag sa `readTempAndHumidity` sa instance na `DHT` . Pinupunan ng tawag na ito ang array ng 2 halaga - napupunta ang halumigmig sa ika-0 elemento ng array (tandaan na sa C++, nagsisimula sa 0 ang pagbilang ng mga array, kaya ang ika-0 elemento ang 'unang' elemento ng array), at napupunta naman ang temperatura sa ika-1 elemento.
 
-    Ang temperatura ay binabasa mula sa ika-1 item sa array, at ini-print sa serial port.
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 Ang temperatura ay binabasa sa Celsius. Para sa mga Amerikano, upang i-convert ito sa Fahrenheit, hatiin ang halaga ng Celsius na nabasa sa 5, pagkatapos ay i-multiply sa 9, pagkatapos ay magdagdag ng 32. Halimbawa, ang temperatura na 20°C ay nagiging ((20/5)*9) + 32 = 68°F.
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
 1. I-build at i-upload ang code sa Wio Terminal.
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Maaari kang sumangguni sa [mga tagubilin sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kapag na-upload na, maaari mong i-monitor ang temperatura gamit ang serial monitor:
+1. Pagkatapos mag-upload, masusubaybayan mo ang temperatura gamit ang serial monitor:
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ I-program ang device.
     Temperature: 24.00°C
     ```
 
-> 💁 Maaari mong mahanap ang code na ito sa [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) folder.
+> 💁 Mahahanap mo ang code na ito sa folder na [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) .
 
-😀 Tagumpay ang iyong temperature sensor program!
+😀 Matagumpay ang programa mo para sa sensor ng temperatura!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

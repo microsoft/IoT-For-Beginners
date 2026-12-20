@@ -1,37 +1,37 @@
 # Publish temperature - Wio Terminal
 
-In this part of the lesson, you will send the temperature values detected by the Wio Terminal via MQTT so they can later be used to calculate GDD.
+In this part of the lesson, you will publish the temperature values detected by the Wio Terminal over MQTT so they can be used later to calculate GDD.
 
 ## Publish the temperature
 
-After reading the temperature, it can be sent via MQTT to some 'server' code that will process the values and store them for GDD calculations. Microcontrollers don't inherently fetch time from the Internet or track it using a real-time clock; they need to be programmed to do so, provided they have the required hardware.
+Once the temperature has been read, it can be published over MQTT to some 'server' code that will read the values, and store them ready to be used for a GDD calculation. Microcontrollers don't read the time from the Internet and track the time with a real-time clock out of the box, the device needs to be programmed to do this, assuming it has the necessary hardware.
 
-To keep things simple for this lesson, the time won't be sent along with the sensor data. Instead, the server code can add the timestamp when it receives the messages.
+To simplify things for this lesson, the time won't be sent with the sensor data, instead it can be added by the server code later when it receives the messages.
 
 ### Task
 
-Program the device to send the temperature data.
+Program the device to publish the temperature data.
 
-1. Open the `temperature-sensor` Wio Terminal project.
+1. Open the `temperature-sensor` Wio Terminal project
 
-1. Repeat the steps from lesson 4 to connect to MQTT and send telemetry. You will use the same public Mosquitto broker.
+1. Repeat the steps you did in lesson 4 to connect to MQTT and send telemetry, You will be using the same public Mosquitto broker.
 
-    The steps are as follows:
+    The steps for this are:
 
-    - Add the Seeed WiFi and MQTT libraries to the `.ini` file.
-    - Include the configuration file and code to connect to WiFi.
-    - Add the code to connect to the MQTT broker.
-    - Add the code to send telemetry.
+    - Add the Seeed WiFi and MQTT libraries to the `.ini` file
+    - Add the config file and code to connect to WiFi
+    - Add the code to connect to the MQTT broker
+    - Add the code to publish telemetry
 
     > ⚠️ Refer to the [instructions for connecting to MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) and the [instructions for sending telemetry](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) from lesson 4 if needed.
 
-1. Ensure the `CLIENT_NAME` in the `config.h` header file matches this project:
+1. Make sure the `CLIENT_NAME` in the `config.h` header file reflects this project:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. For telemetry, instead of sending a light value, send the temperature value read from the DHT sensor in a property called `temperature` within the JSON document by modifying the `loop` function in `main.cpp`:
+1. For the telemetry, instead of sending a light value, send the temperature value read from the DHT sensor in a property on the JSON document called `temperature` by changing the `loop` function in `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Program the device to send the temperature data.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. The temperature doesn't need to be read frequently since it doesn't change much in a short period. Set the `delay` in the `loop` function to 10 minutes:
+1. The temperature value doesn't need to be read very often - it won't change much in a short space of time, so set the `delay` in the `loop` function to 10 minutes:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 The `delay` function takes time in milliseconds. To make it easier to understand, the value is calculated as follows: 1,000ms in a second, 60 seconds in a minute, so 10 x (60 seconds per minute) x (1,000ms per second) results in a 10-minute delay.
+    > 💁 The `delay` function takes the time in milliseconds, so to make it easier to read the value is passed as the result of a calculation. 1,000ms in a second, 60s in a minute, so 10 x (60s in a minute) x (1000ms in a second) gives a 10 minute delay.
 
-1. Upload the code to your Wio Terminal and use the serial monitor to observe the temperature being sent to the MQTT broker.
+1. Upload this to your Wio Terminal, and use the serial monitor to see the temperature being sent to the MQTT broker.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -65,9 +65,4 @@ Program the device to send the temperature data.
 
 > 💁 You can find this code in the [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) folder.
 
-😀 Congratulations! You have successfully sent the temperature as telemetry from your device.
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+😀 You have successfully published the temperature as telemetry from your device.

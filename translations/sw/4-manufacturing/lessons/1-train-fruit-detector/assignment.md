@@ -1,21 +1,23 @@
-# Fanya mafunzo ya kionyesha aina kwa matunda na mboga mbalimbali
+# Fundisha kiainishaji chako kutambua matunda na mboga nyingi
 
 ## Maelekezo
 
-Katika somo hili ulifundisha kionyesha aina ya picha ili kiweze kutofautisha kati ya matunda yaliyoiva na yasiyoiva, lakini kwa kutumia aina moja tu ya tunda. Kionyesha aina kinaweza kufundishwa kutambua matunda mbalimbali, kwa viwango tofauti vya mafanikio kulingana na aina ya tunda na tofauti kati ya yaliyoiva na yasiyoiva.
+Katika somo hili ulifundisha kiainishaji cha picha ili kiweze kutofautisha matunda yaliyoiva na yasiyoiva, lakini kwa kutumia aina moja tu ya tunda. Kiainishaji kinaweza kufundishwa kutambua matunda mengi, kwa viwango tofauti vya mafanikio kutegemea aina ya tunda na tofauti kati ya lililoiva na lisiloiva.
 
-Kwa mfano, kwa matunda yanayobadilika rangi yanapokuwa yameiva, vionyesha aina vya picha vinaweza kuwa na ufanisi mdogo ikilinganishwa na kihisi rangi kwa kuwa mara nyingi hufanya kazi na picha za rangi ya kijivu badala ya rangi kamili.
+Kwa mfano, kwa matunda yanayobadilika rangi yanapoiva, viainishaji vya picha vinaweza kuwa na ufanisi mdogo kuliko kihisi cha rangi, kwa kuwa kwa kawaida hufanya kazi kwa kutumia picha za viwango vya kijivu badala ya picha za rangi kamili.
 
-Fanya mafunzo ya kionyesha aina chako kwa kutumia matunda mengine ili kuona jinsi kinavyofanya kazi, hasa pale ambapo matunda yanafanana. Kwa mfano, tufaha na nyanya.
+Fundisha kiainishaji chako kwa kutumia matunda mengine ili kuona jinsi kinavyofanya kazi vizuri, hasa matunda yanayofanana. Kwa mfano, tufaha na nyanya.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Kigezo | Bora Zaidi | Inaridhisha | Inahitaji Kuboresha |
-| ------- | ---------- | ----------- | ------------------- |
-| Kufundisha kionyesha aina kwa matunda mbalimbali | Aliweza kufundisha kionyesha aina kwa matunda mbalimbali | Aliweza kufundisha kionyesha aina kwa tunda moja la ziada | Hakuweza kufundisha kionyesha aina kwa matunda zaidi |
-| Kuamua jinsi kionyesha aina kinavyofanya kazi | Aliweza kutoa maoni sahihi kuhusu jinsi kionyesha aina kilivyofanya kazi na matunda tofauti | Aliweza kuchunguza na kutoa mapendekezo kuhusu jinsi kilivyokuwa kikifanya kazi | Hakuweza kutoa maoni kuhusu jinsi kionyesha aina kilivyofanya kazi |
+| Kigezo | Bora sana | Inatosha | Kinahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+| Fundisha kiainishaji kutambua matunda mengi | Aliweza kufundisha kiainishaji kutambua matunda mengi | Aliweza kufundisha kiainishaji kutambua tunda moja la ziada | Hakuweza kufundisha kiainishaji kutambua matunda zaidi |
+| Bainisha jinsi kiainishaji kinavyofanya kazi vizuri | Aliweza kutoa maoni sahihi kuhusu jinsi kiainishaji kilivyofanya kazi kwa matunda tofauti | Aliweza kuchunguza na kutoa mapendekezo kuhusu jinsi kilivyokuwa kikifanya kazi | Hakuweza kutoa maoni kuhusu jinsi kiainishaji kilivyofanya kazi |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

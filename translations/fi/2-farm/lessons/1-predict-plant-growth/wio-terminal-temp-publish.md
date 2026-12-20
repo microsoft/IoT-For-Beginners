@@ -1,37 +1,37 @@
-# Julkaise lämpötila - Wio Terminal
+# Lämpötilan julkaiseminen – Wio Terminal
 
-Tässä oppitunnin osassa julkaiset Wio Terminalin havaitsemat lämpötilaarvot MQTT:n kautta, jotta niitä voidaan myöhemmin käyttää GDD:n laskemiseen.
+Tässä oppitunnin osassa julkaiset Wio Terminalin havaitsemat lämpötila-arvot MQTT:n kautta, jotta niitä voidaan myöhemmin käyttää GDD:n laskemiseen.
 
-## Julkaise lämpötila
+## Lämpötilan julkaiseminen
 
-Kun lämpötila on luettu, se voidaan julkaista MQTT:n kautta "palvelin"-koodille, joka lukee arvot ja tallentaa ne valmiiksi GDD-laskentaa varten. Mikro-ohjaimet eivät oletusarvoisesti lue aikaa Internetistä tai seuraa aikaa reaaliaikakellolla, vaan laite täytyy ohjelmoida tekemään tämä, olettaen että sillä on tarvittava laitteisto.
+Kun lämpötila on luettu, sen voi julkaista MQTT:n kautta jollekin ”palvelinkoodille”, joka lukee arvot ja tallentaa ne valmiiksi GDD-laskentaa varten. Mikrokontrollerit eivät lähtökohtaisesti hae aikaa internetistä eivätkä seuraa aikaa reaaliaikakellon avulla. Laite on ohjelmoitava tekemään niin, jos siinä on tarvittava laitteisto.
 
-Tämän oppitunnin yksinkertaistamiseksi aikaa ei lähetetä anturidatan mukana, vaan se voidaan lisätä palvelinkoodissa myöhemmin, kun viestit vastaanotetaan.
+Tämän oppitunnin yksinkertaistamiseksi aikaa ei lähetetä anturitietojen mukana, vaan palvelinkoodi voi lisätä sen myöhemmin vastaanottaessaan viestit.
 
 ### Tehtävä
 
-Ohjelmoi laite julkaisemaan lämpötiladata.
+Ohjelmoi laite julkaisemaan lämpötilatiedot.
 
 1. Avaa `temperature-sensor` Wio Terminal -projekti
 
-1. Toista oppitunnin 4 vaiheet MQTT-yhteyden muodostamiseksi ja telemetrian lähettämiseksi. Käytät samaa julkista Mosquitto-välittäjää.
+1. Toista oppitunnin 4 vaiheet, joilla yhdistit laitteen MQTT:hen ja lähetit telemetriatietoja. Käytät samaa julkista Mosquitto-välittäjää.
 
-    Vaiheet tähän ovat:
+    Toimi näin:
 
-    - Lisää Seeed WiFi- ja MQTT-kirjastot `.ini`-tiedostoon
-    - Lisää konfiguraatiotiedosto ja koodi WiFi-yhteyden muodostamiseksi
-    - Lisää koodi MQTT-välittäjään yhdistämiseksi
-    - Lisää koodi telemetrian julkaisemiseksi
+    - Lisää Seeed WiFi- ja MQTT-kirjastot `.ini` tiedostoon
+    - Lisää asetustiedosto ja WiFi-yhteyden muodostamiseen tarvittava koodi
+    - Lisää MQTT-välittäjään yhdistämiseen tarvittava koodi
+    - Lisää telemetriatietojen julkaisemiseen tarvittava koodi
 
-    > ⚠️ Katso [ohjeet MQTT-yhteyden muodostamiseen](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ja [ohjeet telemetrian lähettämiseen](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) oppitunnista 4 tarvittaessa.
+    > ⚠️ Katso tarvittaessa [MQTT:hen yhdistämistä koskevat ohjeet](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) ja [telemetriatietojen lähettämistä koskevat ohjeet](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) oppitunnilta 4.
 
-1. Varmista, että `CLIENT_NAME` `config.h`-otsikkotiedostossa vastaa tätä projektia:
+1. Varmista, että `CLIENT_NAME` -tiedoston `config.h` otsikkotiedosto vastaa tätä projektia:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Telemetriaa varten, lähetä DHT-anturin lukema lämpötilaarvo JSON-dokumentin ominaisuudessa nimeltä `temperature` muuttamalla `loop`-funktiota tiedostossa `main.cpp`:
+1. Lähetä telemetriatietona valoarvon sijaan DHT-anturista luettu lämpötila-arvo JSON-asiakirjan ominaisuudessa, jonka nimi on `temperature` muuttamalla `loop` funktiota tiedostossa `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Ohjelmoi laite julkaisemaan lämpötiladata.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Lämpötilaa ei tarvitse lukea kovin usein - se ei muutu merkittävästi lyhyessä ajassa, joten aseta `delay` `loop`-funktiossa 10 minuuttiin:
+1. Lämpötila-arvoa ei tarvitse lukea kovin usein – se ei muutu paljon lyhyessä ajassa. Aseta siis `delay` tiedoston `loop` funktiossa arvoksi 10 minuuttia:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 `delay`-funktio ottaa ajan millisekunteina, joten lukemisen helpottamiseksi arvo annetaan laskennan tuloksena. 1 000 ms sekunnissa, 60 s minuutissa, joten 10 x (60 s minuutissa) x (1 000 ms sekunnissa) antaa 10 minuutin viiveen.
+    > 💁 `delay` -funktio ottaa ajan millisekunteina, joten arvon lukemisen helpottamiseksi se annetaan laskutoimituksen tuloksena. Sekunnissa on 1 000 ms ja minuutissa 60 s, joten 10 x (60 s minuutissa) x (1 000 ms sekunnissa) antaa 10 minuutin viiveen.
 
-1. Lataa tämä Wio Terminaliin ja käytä sarjamonitoria nähdäksesi lämpötilan lähettämisen MQTT-välittäjälle.
+1. Lataa tämä Wio Terminaliin ja tarkista sarjamonitorista, että lämpötila lähetetään MQTT-välittäjälle.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Ohjelmoi laite julkaisemaan lämpötiladata.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 Löydät tämän koodin [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) -kansiosta.
+> 💁 Tämä koodi löytyy kansiosta [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Olet onnistuneesti julkaissut lämpötilan telemetriana laitteestasi.
+😀 Olet onnistuneesti julkaissut lämpötilan laitteeltasi telemetriatietona.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

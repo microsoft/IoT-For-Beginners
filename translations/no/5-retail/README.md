@@ -1,25 +1,27 @@
-# Detaljhandel - bruke IoT for å håndtere lagerbeholdning
+# Detaljhandel – bruk av IoT til å styre lagernivåer
 
-Det siste stadiet for mat før det når forbrukerne er detaljhandel - markedene, grønnsakshandlerne, supermarkedene og butikkene som selger varer til forbrukerne. Disse butikkene ønsker å sikre at de har varer ute på hyllene for at kundene skal kunne se og kjøpe.
+Det siste leddet før maten når forbrukerne, er detaljhandelen – markeder, grønnsakshandlere, supermarkeder og butikker som selger varer til forbrukerne. Disse butikkene vil sørge for at de har varer i hyllene, slik at forbrukerne kan se og kjøpe dem.
 
-En av de mest manuelle og tidkrevende oppgavene i matbutikker, spesielt i store supermarkeder, er å sørge for at hyllene er fylt opp. Å sjekke hver enkelt hylle for å sikre at eventuelle tomrom fylles med varer fra lageret.
+En av de mest manuelle og tidkrevende oppgavene i dagligvarebutikker, særlig i store supermarkeder, er å sørge for at hyllene er fylt opp. Det innebærer å sjekke hver enkelt hylle for å se om det er tomme plasser som må fylles med varer fra lagerrommene.
 
-IoT kan hjelpe med dette ved å bruke AI-modeller som kjører på IoT-enheter for å telle lagerbeholdning, ved hjelp av maskinlæringsmodeller som ikke bare klassifiserer bilder, men som også kan oppdage individuelle objekter og telle dem.
+IoT kan hjelpe med dette ved å bruke AI-modeller som kjører på IoT-enheter, til å telle varer. Modellene bruker maskinlæring og klassifiserer ikke bare bilder, men kan også oppdage enkeltobjekter og telle dem.
 
-I disse 2 leksjonene vil du lære hvordan du trener bildebaserte AI-modeller for å telle lagerbeholdning, og hvordan du kjører disse modellene på IoT-enheter.
+I disse to leksjonene lærer du å trene bildebaserte AI-modeller til å telle varer og kjøre disse modellene på IoT-enheter.
 
-> 💁 Disse leksjonene vil bruke noen skyressurser. Hvis du ikke fullfører alle leksjonene i dette prosjektet, sørg for å [rydde opp i prosjektet ditt](../clean-up.md).
+> 💁 I disse leksjonene bruker du noen skyressurser. Hvis du ikke fullfører alle leksjonene i dette prosjektet, må du sørge for at du [rydder opp i prosjektet ditt](../clean-up.md).
 
 ## Emner
 
-1. [Tren en lagerdetektor](./lessons/1-train-stock-detector/README.md)
-1. [Sjekk lager fra en IoT-enhet](./lessons/2-check-stock-device/README.md)
+1. [Tren en varegjenkjenner](./lessons/1-train-stock-detector/README.md)
+1. [Kontroller lagerbeholdningen fra en IoT-enhet](./lessons/2-check-stock-device/README.md)
 
-## Kreditering
+## Bidragsytere
 
-Alle leksjonene ble skrevet med ♥️ av [Jim Bennett](https://GitHub.com/JimBobBennett)
+Alle leksjonene er skrevet med ♥️ av [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

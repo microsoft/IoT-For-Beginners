@@ -1,58 +1,58 @@
-# Geofences
+# Uzio wa kijiografia
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-14.63980c5150ae3c15.webp)
+![Muhtasari wa somo hili kwa michoro ya sketchnote](../../../../../translated_images/sw/lesson-14.63980c5150ae3c15.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Michoro ya sketchnote imechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili uione katika ukubwa mkubwa.
 
-Video hii inatoa muhtasari wa geofences na jinsi ya kuzitumia katika Azure Maps, mada zitakazojadiliwa katika somo hili:
+Video hii inatoa muhtasari wa uzio wa kijiografia na jinsi ya kuutumia katika Azure Maps. Mada hizi zitashughulikiwa katika somo hili:
 
-[![Geofencing na Azure Maps kutoka kwa Microsoft Developer IoT show](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
+[![Matumizi ya uzio wa kijiografia katika Azure Maps kutoka kwenye kipindi cha Microsoft Developer IoT](https://img.youtube.com/vi/nsrgYhaYNVY/0.jpg)](https://www.youtube.com/watch?v=nsrgYhaYNVY)
 
-> 🎥 Bofya picha hapo juu kutazama video
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video
 
-## Maswali ya awali ya somo
+## Jaribio la kabla ya somo
 
-[Maswali ya awali ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
+[Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/27)
 
 ## Utangulizi
 
-Katika masomo matatu yaliyopita, umetumia IoT kufuatilia malori yanayobeba mazao yako kutoka shambani hadi kituo cha usindikaji. Umenasa data ya GPS, kuipeleka kwenye wingu kuhifadhi, na kuiona kwenye ramani. Hatua inayofuata ya kuongeza ufanisi wa mnyororo wako wa usambazaji ni kupata arifa wakati lori linakaribia kufika kituo cha usindikaji, ili wafanyakazi wanaohitajika kupakua wawe tayari na vifaa kama forklifts mara tu gari linapofika. Kwa njia hii wanaweza kupakua haraka, na hautalipa kwa lori na dereva kusubiri.
+Katika masomo 3 yaliyopita, umetumia IoT kufuatilia malori yanayobeba mazao yako kutoka shambani hadi kwenye kituo cha usindikaji. Umenasa data ya GPS, ukaituma kwenye wingu ili ihifadhiwe, kisha ukaionyesha kwenye ramani. Hatua inayofuata ya kuongeza ufanisi wa mnyororo wako wa ugavi ni kupata arifa lori linapokaribia kufika kwenye kituo cha usindikaji, ili wafanyakazi wanaohitajika kupakua wawe tayari kutumia magari ya kunyanyua mizigo na vifaa vingine mara tu gari linapowasili. Kwa njia hii, wanaweza kupakua haraka, na hutalipia lori na dereva kusubiri.
 
-Katika somo hili utajifunza kuhusu geofences - maeneo maalum ya kijiografia kama eneo ndani ya umbali wa dakika 2km kutoka kituo cha usindikaji, na jinsi ya kujaribu kama viwianishi vya GPS viko ndani au nje ya geofence, ili kuona kama sensor yako ya GPS imefika au kuondoka eneo fulani.
+Katika somo hili utajifunza kuhusu uzio wa kijiografia — maeneo yaliyobainishwa kwenye uso wa dunia, kama vile eneo lililo ndani ya umbali wa dakika 2 kwa gari kutoka kwenye kituo cha usindikaji — na jinsi ya kupima ikiwa viwianishi vya GPS viko ndani au nje ya uzio wa kijiografia, ili uweze kuona ikiwa kihisi chako cha GPS kimefika au kimetoka katika eneo fulani.
 
-Katika somo hili tutajadili:
+Katika somo hili tutashughulikia:
 
-* [Geofences ni nini](../../../../../3-transport/lessons/4-geofences)
-* [Kufafanua geofence](../../../../../3-transport/lessons/4-geofences)
-* [Kujaribu pointi dhidi ya geofence](../../../../../3-transport/lessons/4-geofences)
-* [Kutumia geofences kutoka kwa msimbo usio na seva](../../../../../3-transport/lessons/4-geofences)
+* [Uzio wa kijiografia ni nini](#what-are-geofences)
+* [Kufafanua uzio wa kijiografia](#defining-a-geofence)
+* [Kupima pointi dhidi ya uzio wa kijiografia](#testing-points-against-a-geofence)
+* [Kutumia uzio wa kijiografia kutoka kwenye msimbo usiohitaji seva](#use-geofences-from-serverless-code)
 
-> 🗑 Hili ni somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi, usisahau kusafisha huduma zako za wingu. Utahitaji huduma hizo kukamilisha kazi, kwa hivyo hakikisha unakamilisha hiyo kwanza.
+> 🗑 Hili ndilo somo la mwisho katika mradi huu, kwa hivyo baada ya kukamilisha somo hili na kazi ya mazoezi, usisahau kufuta huduma zako za wingu. Utahitaji huduma hizo ili kukamilisha kazi ya mazoezi, kwa hivyo hakikisha umeikamilisha kwanza.
 >
-> Rejelea [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa ni lazima kwa maelekezo ya jinsi ya kufanya hivyo.
+> Rejelea [mwongozo wa kusafisha mradi wako](../../../clean-up.md) ikiwa unahitaji maelekezo ya jinsi ya kufanya hivyo.
 
-## Geofences ni nini
+## Uzio wa kijiografia ni nini
 
-Geofence ni mpaka wa kielektroniki kwa eneo halisi la kijiografia. Geofences zinaweza kuwa duara lililofafanuliwa kama nukta na radius (kwa mfano duara lenye upana wa 100m karibu na jengo), au poligoni inayofunika eneo kama eneo la shule, mipaka ya jiji, au kampasi ya chuo kikuu au ofisi.
+Uzio wa kijiografia ni mpaka pepe unaozunguka eneo halisi la kijiografia. Uzio wa kijiografia unaweza kuwa duara linalofafanuliwa kwa pointi na eneo la kipenyo (kwa mfano, duara lenye upana wa mita 100 kuzunguka jengo), au poligoni inayofunika eneo kama vile eneo la shule, mipaka ya jiji, au kampasi ya chuo kikuu au ofisi.
 
-![Mifano ya geofence inayoonyesha geofence ya duara karibu na duka la kampuni ya Microsoft, na geofence ya poligoni karibu na kampasi ya magharibi ya Microsoft](../../../../../translated_images/sw/geofence-examples.172fbc534665769f.webp)
+![Baadhi ya mifano ya uzio wa kijiografia inayoonyesha uzio wa duara kuzunguka duka la kampuni ya Microsoft, na uzio wa poligoni kuzunguka kampasi ya magharibi ya Microsoft](../../../../../translated_images/sw/geofence-examples.172fbc534665769f.webp)
 
-> 💁 Huenda tayari umetumia geofences bila kujua. Ikiwa umewahi kuweka kikumbusho kwa kutumia programu ya iOS reminders au Google Keep kulingana na eneo, umeshatumia geofence. Programu hizi huweka geofence kulingana na eneo lililotolewa na kukuarifu simu yako inapoingia kwenye geofence.
+> 💁 Huenda tayari umetumia uzio wa kijiografia bila kujua. Ikiwa umeweka kikumbusho kinachotegemea eneo kwa kutumia programu ya vikumbusho ya iOS au Google Keep, basi umetumia uzio wa kijiografia. Programu hizi huweka uzio wa kijiografia kulingana na eneo lililotolewa na kukuarifu simu yako inapoingia kwenye uzio huo.
 
-Kuna sababu nyingi za kutaka kujua kama gari liko ndani au nje ya geofence:
+Kuna sababu nyingi za kutaka kujua ikiwa gari liko ndani au nje ya uzio wa kijiografia:
 
-* Maandalizi ya kupakua - kupata arifa kwamba gari limefika kwenye eneo huruhusu wafanyakazi kujiandaa kupakua gari, kupunguza muda wa kusubiri wa gari. Hii inaweza kuruhusu dereva kufanya usafirishaji zaidi kwa siku bila muda mwingi wa kusubiri.
-* Uzingatiaji wa kodi - baadhi ya nchi, kama New Zealand, hutoza kodi ya barabara kwa magari ya dizeli kulingana na uzito wa gari wakati wa kuendesha kwenye barabara za umma pekee. Kutumia geofences huruhusu kufuatilia umbali uliosafiri kwenye barabara za umma tofauti na barabara za kibinafsi kwenye maeneo kama mashamba au maeneo ya ukataji miti.
-* Ufuatiliaji wa wizi - ikiwa gari linapaswa kubaki tu katika eneo fulani kama shambani, na linaondoka kwenye geofence, huenda limeibiwa.
-* Uzingatiaji wa eneo - baadhi ya sehemu za eneo la kazi, shamba au kiwanda zinaweza kuwa marufuku kwa magari fulani, kama kuweka magari yanayobeba mbolea za bandia na dawa mbali na mashamba yanayolima mazao ya kikaboni. Ikiwa geofence itaingiliwa, basi gari liko nje ya uzingatiaji na dereva anaweza kuarifiwa.
+* Maandalizi ya kupakua — kupata arifa kwamba gari limewasili kwenye eneo huruhusu wafanyakazi kujiandaa kulipakua, hivyo kupunguza muda wa kusubiri wa gari. Hili linaweza kumwezesha dereva kufanya usafirishaji zaidi kwa siku kwa kusubiri kwa muda mfupi.
+* Uzingatiaji wa kodi — baadhi ya nchi, kama vile New Zealand, hutoza kodi ya barabara kwa magari ya dizeli kulingana na uzito wa gari yanapotumia barabara za umma pekee. Kutumia uzio wa kijiografia hukuwezesha kufuatilia umbali uliosafiriwa kwenye barabara za umma badala ya barabara za binafsi katika maeneo kama mashamba au maeneo ya ukataji miti.
+* Kufuatilia wizi — ikiwa gari linapaswa kubaki katika eneo fulani tu, kama vile shambani, na likatoka kwenye uzio wa kijiografia, huenda limeibwa.
+* Uzingatiaji wa maeneo — baadhi ya sehemu za eneo la kazi, shamba au kiwanda huenda zisiwe ruhusa kwa magari fulani, kama vile kuzuia magari yanayobeba mbolea za viwandani na dawa za kuulia wadudu kufika kwenye mashamba yanayozalisha mazao ya kilimo hai. Gari likiingia kwenye uzio wa kijiografia, basi halizingatii masharti na dereva anaweza kuarifiwa.
 
-✅ Je, unaweza kufikiria matumizi mengine ya geofences?
+✅ Je, unaweza kufikiria matumizi mengine ya uzio wa kijiografia?
 
-Azure Maps, huduma uliyotumia katika somo lililopita kuonyesha data ya GPS, inakuruhusu kufafanua geofences, kisha kujaribu kuona kama nukta iko ndani au nje ya geofence.
+Azure Maps, huduma uliyotumia katika somo lililopita kuonyesha data ya GPS, hukuruhusu kufafanua uzio wa kijiografia, kisha kupima ikiwa pointi iko ndani au nje ya uzio huo.
 
-## Kufafanua geofence
+## Kufafanua uzio wa kijiografia
 
-Geofences hufafanuliwa kwa kutumia GeoJSON, sawa na nukta zilizoongezwa kwenye ramani katika somo lililopita. Katika kesi hii, badala ya kuwa `FeatureCollection` ya maadili ya `Point`, ni `FeatureCollection` inayojumuisha `Polygon`.
+Uzio wa kijiografia hufafanuliwa kwa kutumia GeoJSON, sawa na pointi zilizoongezwa kwenye ramani katika somo lililopita. Katika hali hii, badala ya kuwa `FeatureCollection` ya `Point` thamani, ni `FeatureCollection` iliyo na `Polygon`.
 
 ```json
 {
@@ -95,39 +95,39 @@ Geofences hufafanuliwa kwa kutumia GeoJSON, sawa na nukta zilizoongezwa kwenye r
 }
 ```
 
-Kila nukta kwenye poligoni hufafanuliwa kama jozi la longitudo na latitudo katika safu, na nukta hizi ziko katika safu ambayo imewekwa kama `coordinates`. Katika `Point` katika somo lililopita, `coordinates` ilikuwa safu yenye maadili 2, latitudo na longitudo, kwa `Polygon` ni safu ya safu zenye maadili 2, longitudo, latitudo.
+Kila pointi kwenye poligoni hufafanuliwa kama jozi ya longitudo na latitudo katika safu, na pointi hizi zimo katika safu ambayo imewekwa kama `coordinates`Katika `Point` ya somo lililopita, `coordinates` ilikuwa safu yenye thamani 2, latitudo na longitudo, kwa `Polygon` ni safu za safu zenye thamani 2, longitudo na latitudo.
 
-> 💁 Kumbuka, GeoJSON hutumia `longitudo, latitudo` kwa nukta, si `latitudo, longitudo`
+> 💁 Kumbuka, GeoJSON hutumia `longitude, latitude` kwa pointi, si `latitude, longitude`
 
-Safu ya viwianishi vya poligoni daima ina kiingilio 1 zaidi kuliko idadi ya nukta kwenye poligoni, na kiingilio cha mwisho kuwa sawa na cha kwanza, kufunga poligoni. Kwa mfano, kwa mstatili kutakuwa na nukta 5.
+Safu ya viwianishi vya poligoni huwa na kipengee 1 zaidi ya idadi ya pointi kwenye poligoni; kipengee cha mwisho huwa sawa na cha kwanza na hivyo kufunga poligoni. Kwa mfano, mstatili ungekuwa na pointi 5.
 
-![Mstatili na viwianishi](../../../../../translated_images/sw/polygon-points.302193da381cb415.webp)
+![Mstatili wenye viwianishi](../../../../../translated_images/sw/polygon-points.302193da381cb415.webp)
 
-Katika picha hapo juu, kuna mstatili. Viwianishi vya poligoni vinaanza upande wa juu-kushoto kwa 47,-122, kisha vinaenda kulia kwa 47,-121, kisha chini kwa 46,-121, kisha kulia kwa 46, -122, kisha kurudi juu kwa nukta ya mwanzo kwa 47, -122. Hii inatoa poligoni nukta 5 - juu-kushoto, juu-kulia, chini-kulia, chini-kushoto, kisha juu-kushoto kufunga.
+Katika picha iliyo hapo juu, kuna mstatili. Viwianishi vya poligoni huanzia juu kushoto kwenye 47,-122, kisha huenda kulia hadi 47,-121, halafu chini hadi 46,-121, kisha kushoto hadi 46,-122, na hatimaye hurudi juu kwenye sehemu ya kuanzia ya 47,-122. Hii huipa poligoni pointi 5 — juu kushoto, juu kulia, chini kulia, chini kushoto, kisha juu kushoto ili kuifunga.
 
-✅ Jaribu kuunda poligoni ya GeoJSON karibu na nyumbani au shule yako. Tumia zana kama [GeoJSON.io](https://geojson.io/).
+✅ Jaribu kuunda poligoni ya GeoJSON kuzunguka nyumba yako au shule yako. Tumia zana kama vile [GeoJSON.io](https://geojson.io/).
 
-### Kazi - kufafanua geofence
+### Kazi — kufafanua uzio wa kijiografia
 
-Ili kutumia geofence katika Azure Maps, kwanza lazima ipakiwa kwenye akaunti yako ya Azure Maps. Mara baada ya kupakiwa, utapata ID ya kipekee ambayo unaweza kutumia kujaribu nukta dhidi ya geofence. Ili kupakia geofences kwenye Azure Maps, unahitaji kutumia API ya wavuti ya ramani. Unaweza kuita API ya wavuti ya Azure Maps kwa kutumia zana inayoitwa [curl](https://curl.se).
+Ili kutumia uzio wa kijiografia katika Azure Maps, kwanza unahitaji kuupakia kwenye akaunti yako ya Azure Maps. Baada ya kuupakia, utapata kitambulisho cha kipekee unachoweza kutumia kupima pointi dhidi ya uzio huo. Ili kupakia uzio wa kijiografia kwenye Azure Maps, unahitaji kutumia API ya wavuti ya ramani. Unaweza kupiga API ya wavuti ya Azure Maps kwa kutumia zana inayoitwa [curl](https://curl.se).
 
-> 🎓 Curl ni zana ya mstari wa amri kufanya maombi dhidi ya viunganishi vya wavuti
+> 🎓 Curl ni zana ya mstari wa amri ya kutuma maombi kwenye ncha za wavuti
 
-1. Ikiwa unatumia Linux, macOS, au toleo la hivi karibuni la Windows 10 huenda tayari una curl imewekwa. Endesha amri ifuatayo kutoka kwa terminal au mstari wa amri ili kuangalia:
+1. Ikiwa unatumia Linux, macOS, au toleo la hivi majuzi la Windows 10, huenda tayari una curl iliyosakinishwa. Tekeleza amri ifuatayo kwenye terminal au mstari wa amri ili kuangalia:
 
     ```sh
     curl --version
     ```
 
-    Ikiwa huoni maelezo ya toleo la curl, utahitaji kuisakinisha kutoka kwa [ukurasa wa kupakua curl](https://curl.se/download.html).
+    Usipoona maelezo ya toleo la curl, utahitaji kuisakinisha kutoka kwenye [ukurasa wa upakuaji wa curl](https://curl.se/download.html).
 
-    > 💁 Ikiwa una uzoefu na Postman, basi unaweza kutumia hiyo badala yake ikiwa unapendelea.
+    > 💁 If you are experienced with Postman, then you can use that instead if you prefer.
 
-1. Unda faili ya GeoJSON inayojumuisha poligoni. Utajaribu hii kwa kutumia sensor yako ya GPS, kwa hivyo unda poligoni karibu na eneo lako la sasa. Unaweza kuunda moja kwa mkono kwa kuhariri mfano wa GeoJSON uliotolewa hapo juu, au kutumia zana kama [GeoJSON.io](https://geojson.io).
+1. Unda faili ya GeoJSON iliyo na poligoni. Utapima poligoni hii kwa kutumia kihisi chako cha GPS, kwa hivyo unda poligoni kuzunguka eneo ulipo sasa. Unaweza kuiunda mwenyewe kwa kuhariri mfano wa GeoJSON uliotolewa hapo juu, au kutumia zana kama vile [GeoJSON.io](https://geojson.io/).
 
-    GeoJSON itahitaji kuwa na `FeatureCollection`, inayojumuisha `Feature` yenye `geometry` ya aina `Polygon`.
+    GeoJSON itahitaji kuwa na `FeatureCollection`, iliyo na `Feature` yenye `geometry` ya aina ya `Polygon`.
 
-    Lazima pia uongeze kipengele cha `properties` katika kiwango sawa na kipengele cha `geometry`, na hii lazima iwe na `geometryId`:
+    Pia **LAZIMA** uongeze kipengele cha `properties` katika kiwango sawa na kipengele cha `geometry` , na hiki lazima kiwe na `geometryId`:
 
     ```json
     "properties": {
@@ -135,13 +135,13 @@ Ili kutumia geofence katika Azure Maps, kwanza lazima ipakiwa kwenye akaunti yak
     }
     ```
 
-    Ikiwa unatumia [GeoJSON.io](https://geojson.io), basi utalazimika kuongeza kipengele hiki kwa mkono kwenye kipengele cha `properties` kilicho tupu, ama baada ya kupakua faili ya JSON, au katika mhariri wa JSON kwenye programu.
+    Ukitumia [GeoJSON.io](https://geojson.io/), basi utahitaji kuongeza kipengee hiki wewe mwenyewe kwenye kipengele tupu cha `properties` , baada ya kupakua faili ya JSON au kwenye kihariri cha JSON ndani ya programu.
 
-    Hii `geometryId` lazima iwe ya kipekee katika faili hii. Unaweza kupakia geofences nyingi kama `Features` nyingi katika `FeatureCollection` katika faili moja ya GeoJSON, mradi kila moja ina `geometryId` tofauti. Poligoni zinaweza kuwa na `geometryId` sawa ikiwa zimepakiwa kutoka faili tofauti kwa wakati tofauti.
+    This `geometryId` must be unique in this file. You can upload multiple geofences as multiple `Features` in the `FeatureCollection` in the same GeoJSON file, as long as each one has a different `geometryId`. Polygons can have the same `geometryId` if they are uploaded from a different file at a different time.
 
-1. Hifadhi faili hii kama `geofence.json`, na nenda mahali ilipo hifadhiwa kwenye terminal au console yako.
+1. Hifadhi faili hii kwa jina la `geofence.json`, kisha nenda kwenye eneo ilikohifadhiwa kwenye terminal au koni yako.
 
-1. Endesha amri ifuatayo ya curl kuunda GeoFence:
+1. Tekeleza amri ifuatayo ya curl ili kuunda GeoFence:
 
     ```sh
     curl --request POST 'https://atlas.microsoft.com/mapData/upload?api-version=1.0&dataFormat=geojson&subscription-key=<subscription_key>' \
@@ -150,11 +150,11 @@ Ili kutumia geofence katika Azure Maps, kwanza lazima ipakiwa kwenye akaunti yak
          --data @geofence.json
     ```
 
-    Badilisha `<subscription_key>` katika URL na API key ya akaunti yako ya Azure Maps.
+    Badilisha `<subscription_key>` kwenye URL na ufunguo wa API wa akaunti yako ya Azure Maps.
 
-    URL inatumika kupakia data ya ramani kupitia API ya `https://atlas.microsoft.com/mapData/upload`. Simu inajumuisha parameter ya `api-version` ili kubainisha ni API gani ya Azure Maps ya kutumia, hii ni kuruhusu API kubadilika kwa muda lakini kudumisha utangamano wa nyuma. Muundo wa data unaopakiwa umewekwa kuwa `geojson`.
+    The URL is used to upload map data via the `https://atlas.microsoft.com/mapData/upload` API. The call includes an `api-version` parameter to specify which Azure Maps API to use, this is to allow the API to change over time but maintain backwards compatibility. The data format that is uploaded is set to `geojson`.
 
-    Hii itaendesha ombi la POST kwa API ya kupakia na kurudisha orodha ya vichwa vya majibu ambavyo vinajumuisha kichwa kinachoitwa `location`.
+    This will run the POST request to the upload API and return a list of response headers which includes a header called `location`
 
     ```output
     content-type: application/json
@@ -167,19 +167,19 @@ Ili kutumia geofence katika Azure Maps, kwanza lazima ipakiwa kwenye akaunti yak
     content-length: 0
     ```
 
-    > 🎓 Wakati wa kuita kiunganishi cha wavuti, unaweza kupitisha vigezo kwa simu kwa kuongeza `?` ikifuatiwa na jozi za thamani ya ufunguo kama `key=value`, ukitenganisha jozi za thamani ya ufunguo kwa `&`.
+    > 🎓 Unapopiga ncha ya wavuti, unaweza kupitisha vigezo kwenye ombi kwa kuongeza `?` ikifuatiwa na jozi za ufunguo na thamani kama `key=value`, ukitenganisha jozi za ufunguo na thamani kwa kutumia `&`.
 
-1. Azure Maps haichakata hii mara moja, kwa hivyo utahitaji kuangalia ili kuona ikiwa ombi la kupakia limekamilika kwa kutumia URL iliyotolewa katika kichwa cha `location`. Fanya ombi la GET kwa eneo hili ili kuona hali. Utahitaji kuongeza subscription key yako mwishoni mwa URL ya `location` kwa kuongeza `&subscription-key=<subscription_key>` mwishoni, ukibadilisha `<subscription_key>` na API key ya akaunti yako ya Azure Maps. Endesha amri ifuatayo:
+1. Azure Maps haichakatii ombi hili mara moja, kwa hivyo utahitaji kuangalia ikiwa ombi la upakiaji limekamilika kwa kutumia URL iliyotolewa kwenye kichwa cha `location` . Tuma ombi la GET kwenye eneo hili ili kuona hali. Utahitaji kuongeza ufunguo wako wa usajili mwishoni mwa `location` URL kwa kuongeza `&subscription-key=<subscription_key>` mwishoni, na kubadilisha `<subscription_key>` na ufunguo wa API wa akaunti yako ya Azure Maps. Tekeleza amri ifuatayo:
 
     ```sh
     curl --request GET '<location>&subscription-key=<subscription_key>'
     ```
 
-    Badilisha `<location>` na thamani ya kichwa cha `location`, na `<subscription_key>` na API key ya akaunti yako ya Azure Maps.
+    Badilisha `<location>` na thamani ya kichwa cha `location` , na `<subscription_key>` na ufunguo wa API wa akaunti yako ya Azure Maps.
 
-1. Angalia thamani ya `status` katika majibu. Ikiwa si `Succeeded`, basi subiri dakika moja na jaribu tena.
+1. Angalia thamani ya `status` kwenye jibu. Ikiwa si `Succeeded`, subiri dakika moja kisha ujaribu tena.
 
-1. Mara hali inapokuja kama `Succeeded`, angalia `resourceLocation` kutoka kwa majibu. Hii ina maelezo kuhusu ID ya kipekee (inayojulikana kama UDID) kwa kitu cha GeoJSON. UDID ni thamani baada ya `metadata/`, na si pamoja na `api-version`. Kwa mfano, ikiwa `resourceLocation` ilikuwa:
+1. Hali ikirudi kuwa `Succeeded`, angalia `resourceLocation` kutoka kwenye jibu. Hii ina maelezo kuhusu kitambulisho cha kipekee (kinachojulikana kama UDID) cha kipengee cha GeoJSON. UDID ni thamani inayofuata baada ya `metadata/`, bila kujumuisha `api-version`. Kwa mfano, ikiwa `resourceLocation` ingekuwa:
 
     ```json
     {
@@ -187,69 +187,70 @@ Ili kutumia geofence katika Azure Maps, kwanza lazima ipakiwa kwenye akaunti yak
     }
     ```
 
-    Basi UDID itakuwa `7c3776eb-da87-4c52-ae83-caadf980323a`.
+    Basi UDID ingekuwa `7c3776eb-da87-4c52-ae83-caadf980323a`.
 
-    Hifadhi nakala ya UDID hii kwani utahitaji kuijaribu geofence.
+    Keep a copy of this UDID as you will need it to test the geofence.
 
-## Kujaribu pointi dhidi ya geofence
+## Kupima pointi dhidi ya uzio wa kijiografia
 
-Mara poligoni inapopakiwa kwenye Azure Maps, unaweza kujaribu nukta kuona kama iko ndani au nje ya geofence. Unafanya hivi kwa kufanya ombi la API ya wavuti, ukipita UDID ya geofence, na latitudo na longitudo ya nukta ya kujaribu.
+Baada ya poligoni kupakiwa kwenye Azure Maps, unaweza kupima pointi ili kuona ikiwa iko ndani au nje ya uzio wa kijiografia. Unafanya hivi kwa kutuma ombi la API ya wavuti, ukipitisha UDID ya uzio huo, pamoja na latitudo na longitudo ya pointi unayotaka kupima.
 
-Wakati unafanya ombi hili, unaweza pia kupitisha thamani inayoitwa `searchBuffer`. Hii inaambia API ya Ramani jinsi ya kuwa sahihi wakati wa kurudisha matokeo. Sababu ya hii ni kwamba GPS si sahihi kabisa, na wakati mwingine maeneo yanaweza kuwa nje kwa mita ikiwa si zaidi. Chaguo-msingi kwa search buffer ni 50m, lakini unaweza kuweka maadili kutoka 0m hadi 500m.
+Unapotuma ombi hili, unaweza pia kupitisha thamani inayoitwa `searchBuffer`. Hii huambia API ya Maps kiwango cha usahihi kinachopaswa kutumika inaporudisha matokeo. Sababu ni kwamba GPS si sahihi kabisa, na wakati mwingine maeneo yanaweza kukosewa kwa umbali wa mita kadhaa au zaidi. Thamani chaguomsingi ya bafa ya utafutaji ni mita 50, lakini unaweza kuweka thamani kati ya mita 0 na mita 500.
 
-Wakati matokeo yanarudishwa kutoka kwa simu ya API, moja ya sehemu za matokeo ni `distance` iliyopimwa hadi nukta ya karibu kwenye ukingo wa geofence, na thamani chanya ikiwa nukta iko nje ya geofence, hasi ikiwa iko ndani ya geofence. Ikiwa umbali huu ni chini ya search buffer, umbali halisi unarudishwa kwa mita, vinginevyo thamani ni 999 au -999. 999 inamaanisha kwamba nukta iko nje ya geofence kwa zaidi ya search buffer, -999 inamaanisha iko ndani ya geofence kwa zaidi ya search buffer.
+Matokeo yanaporejeshwa kutoka kwenye ombi la API, sehemu mojawapo ya matokeo ni `distance` iliyopimwa hadi kwenye sehemu iliyo karibu zaidi kwenye ukingo wa uzio wa kijiografia; thamani huwa chanya ikiwa pointi iko nje ya uzio na hasi ikiwa iko ndani ya uzio. Ikiwa umbali huu ni mdogo kuliko bafa ya utafutaji, umbali halisi hurejeshwa kwa mita; vinginevyo thamani huwa 999 au -999. 999 humaanisha kwamba pointi iko nje ya uzio kwa umbali unaozidi bafa ya utafutaji, na -999 humaanisha kwamba iko ndani ya uzio kwa umbali unaozidi bafa ya utafutaji.
 
-![Geofence na search buffer ya 50m karibu nayo](../../../../../translated_images/sw/search-buffer-and-distance.e6a79af3898183c7.webp)
+![Uzio wa kijiografia wenye bafa ya utafutaji ya mita 50 kuuzunguka](../../../../../translated_images/sw/search-buffer-and-distance.e6a79af3898183c7.webp)
 
-Katika picha hapo juu, geofence ina search buffer ya 50m.
+Katika picha iliyo hapo juu, uzio wa kijiografia una bafa ya utafutaji ya mita 50.
 
-* Nukta katikati ya geofence, ndani kabisa ya search buffer ina umbali wa **-999**
-* Nukta nje kabisa ya search buffer ina umbali wa **999**
-* Nukta ndani ya geofence na ndani ya search buffer, 6m kutoka geofence, ina umbali wa **6m**
-* Nukta nje ya geofence na ndani ya search buffer, 39m kutoka geofence, ina umbali wa **39m**
+* Pointi iliyo katikati ya uzio wa kijiografia, mbali kabisa ndani ya bafa ya utafutaji, ina umbali wa **-999**
+* Pointi iliyo nje kabisa ya bafa ya utafutaji ina umbali wa **999**
+* Pointi iliyo ndani ya uzio wa kijiografia na ndani ya bafa ya utafutaji, mita 6 kutoka kwenye uzio, ina umbali wa **mita 6**
+* Pointi iliyo nje ya uzio wa kijiografia na ndani ya bafa ya utafutaji, mita 39 kutoka kwenye uzio, ina umbali wa **mita 39**
 
-Ni muhimu kujua umbali hadi ukingo wa geofence, na kuunganisha hii na taarifa nyingine kama maelezo ya GPS mengine, kasi na data ya barabara wakati wa kufanya maamuzi kulingana na eneo la gari.
+Ni muhimu kujua umbali hadi ukingo wa uzio wa kijiografia na kuulinganisha na taarifa nyingine kama vile vipimo vingine vya GPS, kasi na data ya barabara unapofanya maamuzi kulingana na eneo la gari.
 
-Kwa mfano, fikiria maelezo ya GPS yanayoonyesha gari lilikuwa linaendesha barabara inayomalizika karibu na geofence. Ikiwa thamani moja ya GPS si sahihi na inaweka gari ndani ya geofence, licha ya kutokuwepo kwa ufikiaji wa gari, basi inaweza kupuuzwa.
+Kwa mfano, fikiria vipimo vya GPS vinavyoonyesha gari likiendesha kwenye barabara inayopita kando ya uzio wa kijiografia. Ikiwa thamani moja ya GPS si sahihi na inaonyesha gari liko ndani ya uzio huo, licha ya kutokuwa na njia ya magari kufika hapo, basi thamani hiyo inaweza kupuuzwa.
 
-![Njia ya GPS inayoonyesha gari likipita kampasi ya Microsoft kwenye 520, na maelezo ya GPS kando ya barabara isipokuwa moja kwenye kampasi, ndani ya geofence](../../../../../translated_images/sw/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
-Katika picha hapo juu, kuna geofence juu ya sehemu ya kampasi ya Microsoft. Mstari mwekundu unaonyesha lori likiendeshwa kando ya barabara ya 520, na duara zinaonyesha vipimo vya GPS. Vipimo vingi ni sahihi na viko kando ya barabara ya 520, lakini kuna kipimo kimoja kisicho sahihi ndani ya geofence. Haiwezekani kipimo hicho kuwa sahihi - hakuna barabara kwa lori kubadilisha ghafla kutoka barabara ya 520 kwenda kampasi, kisha kurudi tena kwenye barabara ya 520. Msimbo unaochunguza geofence hii utahitaji kuzingatia vipimo vya awali kabla ya kuchukua hatua kulingana na matokeo ya jaribio la geofence.
+![Njia ya GPS inayoonyesha gari likipita kampasi ya Microsoft kwenye barabara ya 520, huku vipimo vya GPS vikiwa kando ya barabara isipokuwa kimoja kilicho kwenye kampasi, ndani ya geofence](../../../../../translated_images/sw/geofence-crossing-inaccurate-gps.6a3ed911202ad9ca.webp)
 
-✅ Ni data gani ya ziada unayohitaji kuangalia ili kuthibitisha kama kipimo cha GPS kinaweza kuchukuliwa kuwa sahihi?
+Katika picha iliyo hapo juu, kuna geofence juu ya sehemu ya kampasi ya Microsoft. Mstari mwekundu unaonyesha lori likiendesha kwenye barabara ya 520, huku miduara ikionyesha vipimo vya GPS. Vipimo vingi ni sahihi na viko kando ya barabara ya 520, huku kimoja kisicho sahihi kikiwa ndani ya geofence. Haiwezekani kipimo hicho kuwa sahihi - hakuna barabara ambazo lori lingeweza kutumia kugeuka ghafla kutoka barabara ya 520 na kuingia kampasini, kisha kurudi kwenye barabara ya 520. Msimbo unaokagua geofence hii utahitaji kuzingatia vipimo vilivyotangulia kabla ya kuchukua hatua kulingana na matokeo ya jaribio la geofence.
+
+✅ Ungehitaji kuangalia data gani ya ziada ili kujua kama kipimo cha GPS kinaweza kuchukuliwa kuwa sahihi?
 
 ### Kazi - jaribu pointi dhidi ya geofence
 
-1. Anza kwa kujenga URL ya swali la API ya wavuti. Muundo ni:
+1. Anza kwa kuunda URL ya swali la web API. Muundo ni:
 
     ```output
     https://atlas.microsoft.com/spatial/geofence/json?api-version=1.0&deviceId=gps-sensor&subscription-key=<subscription-key>&udid=<UDID>&lat=<lat>&lon=<lon>
     ```
 
-    Badilisha `<subscription_key>` na ufunguo wa API wa akaunti yako ya Azure Maps.
+    Badilisha `<subscription_key>` kwa ufunguo wa API wa akaunti yako ya Azure Maps.
 
-    Badilisha `<UDID>` na UDID ya geofence kutoka kwenye kazi ya awali.
+    Replace `<UDID>` with the UDID of the geofence from the previous task.
 
-    Badilisha `<lat>` na `<lon>` na latitudo na longitudo unayotaka kujaribu.
+    Replace `<lat>` and `<lon>` with the latitude and longitude that you want to test.
 
-    URL hii inatumia API ya `https://atlas.microsoft.com/spatial/geofence/json` kuuliza geofence iliyofafanuliwa kwa kutumia GeoJSON. Inalenga toleo la API `1.0`. Kipengele cha `deviceId` kinahitajika na kinapaswa kuwa jina la kifaa ambacho latitudo na longitudo zinatoka.
+    This URL uses the `https://atlas.microsoft.com/spatial/geofence/json` API to query a geofence defined using GeoJSON. It targets the `1.0` api version. The `deviceId` parameter is required and should be the name of the device the latitude and longitude comes from.
 
-    Buffer ya utafutaji ya chaguo-msingi ni 50m, na unaweza kubadilisha hii kwa kupitisha kipengele cha ziada cha `searchBuffer=<distance>`, ukibadilisha `<distance>` na umbali wa buffer ya utafutaji kwa mita, kutoka 0 hadi 500.
+    The default search buffer is 50m, and you can change this by passing an additional parameter of `searchBuffer=<distance>`, setting `<distance>` to the search buffer distance in meters, form 0 to 500.
 
-1. Tumia curl kufanya ombi la GET kwa URL hii:
+1. Tumia curl kutuma ombi la GET kwa URL hii:
 
     ```sh
     curl --request GET '<URL>'
     ```
 
-    > 💁 Ukipata msimbo wa majibu wa `BadRequest`, na kosa la:
+    > 💁 Ukipata msimbo wa jibu wa `BadRequest`, pamoja na hitilafu ya:
     >
     > ```output
     > Invalid GeoJSON: All feature properties should contain a geometryId, which is used for identifying the geofence.
     > ```
     >
-    > basi GeoJSON yako inakosa sehemu ya `properties` yenye `geometryId`. Utahitaji kurekebisha GeoJSON yako, kisha kurudia hatua zilizo hapo juu ili kupakia tena na kupata UDID mpya.
+    > basi GeoJSON yako haina sehemu ya `properties` yenye `geometryId`. Utahitaji kurekebisha GeoJSON yako, kisha urudie hatua zilizo hapo juu ili kuipakia tena na kupata UDID mpya.
 
-1. Majibu yatakuwa na orodha ya `geometries`, moja kwa kila poligoni iliyofafanuliwa katika GeoJSON iliyotumika kuunda geofence. Kila geometry ina sehemu 3 za kuvutia, `distance`, `nearestLat` na `nearestLon`.
+1. Jibu litakuwa na orodha ya `geometries`, moja kwa kila poligoni iliyofafanuliwa kwenye GeoJSON iliyotumika kuunda geofence. Kila jiometri ina sehemu 3 zinazovutia, `distance`, `nearestLat` na `nearestLon`.
 
     ```output
     {
@@ -268,55 +269,55 @@ Katika picha hapo juu, kuna geofence juu ya sehemu ya kampasi ya Microsoft. Msta
     }
     ```
 
-    * `nearestLat` na `nearestLon` ni latitudo na longitudo ya sehemu kwenye ukingo wa geofence ambayo iko karibu zaidi na eneo linalojaribiwa.
+    * `nearestLat` na `nearestLon` ni latitudo na longitudo za pointi iliyo kwenye ukingo wa geofence na iliyo karibu zaidi na eneo linalojaribiwa.
 
-    * `distance` ni umbali kutoka eneo linalojaribiwa hadi sehemu ya karibu zaidi kwenye ukingo wa geofence. Nambari hasi zinaonyesha ndani ya geofence, nambari chanya nje. Thamani hii itakuwa chini ya 50 (buffer ya utafutaji ya chaguo-msingi), au 999.
+    * `distance` is the distance from the location being tested to the closest point on the edge of the geofence. Negative numbers mean inside the geofence, positive outside. This value will be less than 50 (the default search buffer), or 999.
 
-1. Rudia hii mara kadhaa na maeneo ndani na nje ya geofence.
+1. Rudia hili mara kadhaa kwa maeneo yaliyo ndani na nje ya geofence.
 
-## Tumia geofences kutoka kwa msimbo wa serverless
+## Tumia geofence kutoka kwenye msimbo usiohitaji seva
 
-Sasa unaweza kuongeza trigger mpya kwenye programu yako ya Functions ili kujaribu data ya tukio la GPS la IoT Hub dhidi ya geofence.
+Sasa unaweza kuongeza kichochezi kipya kwenye programu yako ya Functions ili kupima data ya tukio la GPS ya IoT Hub dhidi ya geofence.
 
 ### Vikundi vya watumiaji
 
-Kama unavyokumbuka kutoka masomo ya awali, IoT Hub itakuruhusu kurudia matukio ambayo yamepokelewa na hub lakini hayajashughulikiwa. Lakini nini kitatokea ikiwa triggers nyingi zimeunganishwa? Itawezaje kujua ni ipi imechakata matukio gani?
+Kama utakavyokumbuka kutoka kwenye masomo yaliyotangulia, IoT Hub hukuruhusu kucheza tena matukio yaliyopokelewa na kitovu lakini hayajachakatwa. Lakini nini hutokea ikiwa vichochezi vingi vitaunganishwa? Itajuaje ni kipi kimechakata matukio gani?
 
-Jibu ni kwamba haiwezi! Badala yake unaweza kufafanua miunganisho tofauti kusoma matukio, na kila moja inaweza kudhibiti kurudia kwa ujumbe ambao haujasomwa. Hizi zinaitwa *vikundi vya watumiaji*. Unapounganisha kwenye endpoint, unaweza kubainisha ni kikundi gani cha watumiaji unataka kuunganishwa nacho. Kila sehemu ya programu yako itaunganishwa na kikundi tofauti cha watumiaji.
+Jibu ni kwamba haiwezi! Badala yake, unaweza kufafanua miunganisho kadhaa tofauti ya kusoma matukio, na kila moja inaweza kudhibiti uchezaji tena wa ujumbe ambao haujasomwa. Hivi huitwa *vikundi vya watumiaji*. Unapounganisha kwenye endpoint, unaweza kubainisha ni kikundi kipi cha watumiaji unachotaka kuunganishwa nacho. Kila kipengele cha programu yako kitaunganishwa kwenye kikundi tofauti cha watumiaji
 
-![IoT Hub moja na vikundi 3 vya watumiaji vinavyosambaza ujumbe sawa kwa programu 3 tofauti za Functions](../../../../../translated_images/sw/consumer-groups.a3262e26fc27ba20.webp)
+![IoT Hub moja yenye vikundi 3 vya watumiaji vinavyosambaza ujumbe uleule kwa programu 3 tofauti za Functions](../../../../../translated_images/sw/consumer-groups.a3262e26fc27ba20.webp)
 
-Kwa nadharia, hadi programu 5 zinaweza kuunganishwa kwa kila kikundi cha watumiaji, na zote zitapokea ujumbe unapowasili. Ni bora kuwa na programu moja tu inayopata kila kikundi cha watumiaji ili kuepuka uchakataji wa ujumbe mara mbili, na kuhakikisha unapowasha tena ujumbe wote ulio kwenye foleni unachakatwa kwa usahihi. Kwa mfano, ikiwa ulizindua programu yako ya Functions kwa ndani pamoja na kuiendesha kwenye wingu, zote mbili zingechakata ujumbe, na kusababisha blobs maradufu kuhifadhiwa kwenye akaunti ya hifadhi.
+Kinadharia, hadi programu 5 zinaweza kuunganishwa kwenye kila kikundi cha watumiaji, na zote zitapokea ujumbe unapowasili. Ni desturi bora kuwa na programu moja tu inayofikia kila kikundi cha watumiaji ili kuepuka kuchakata ujumbe mara mbili, na kuhakikisha kwamba ujumbe wote uliowekwa kwenye foleni unachakatwa ipasavyo unapoanzisha upya. Kwa mfano, kama ungeanzisha programu yako ya Functions kwenye kompyuta yako pamoja na kuiendesha kwenye wingu, zote zingechakata ujumbe na kusababisha blob kuhifadhiwa mara mbili kwenye akaunti ya hifadhi.
 
-Ukikagua faili ya `function.json` kwa trigger ya IoT Hub uliyounda katika somo la awali, utaona kikundi cha watumiaji katika sehemu ya binding ya trigger ya event hub:
+Ukikagua faili ya `function.json` ya kichochezi cha IoT Hub ulichounda katika somo lililotangulia, utaona kikundi cha watumiaji katika sehemu ya uunganishaji wa kichochezi cha event hub:
 
 ```json
 "consumerGroup": "$Default"
 ```
 
-Unapounda IoT Hub, unapata kikundi cha watumiaji cha `$Default` kilichoundwa kwa chaguo-msingi. Ikiwa unataka kuongeza trigger ya ziada, unaweza kuongeza hii kwa kutumia kikundi kipya cha watumiaji.
+Unapounda IoT Hub, unapata kikundi cha watumiaji cha `$Default` kilichoundwa kwa chaguomsingi. Ukitaka kuongeza kichochezi kingine, unaweza kufanya hivyo kwa kutumia kikundi kipya cha watumiaji.
 
-> 💁 Katika somo hili, utatumia function tofauti kujaribu geofence na ile iliyotumika kuhifadhi data ya GPS. Hii ni kuonyesha jinsi ya kutumia vikundi vya watumiaji na kutenganisha msimbo ili iwe rahisi kusoma na kuelewa. Katika programu ya uzalishaji kuna njia nyingi unazoweza kupanga hili - kuweka zote kwenye function moja, kutumia trigger kwenye akaunti ya hifadhi kuendesha function ya kuangalia geofence, au kutumia functions nyingi. Hakuna 'njia sahihi', inategemea programu yako yote na mahitaji yako.
+> 💁 Katika somo hili, utatumia kitendakazi tofauti kupima geofence na kile kilichotumika kuhifadhi data ya GPS. Hii ni kuonyesha jinsi ya kutumia vikundi vya watumiaji na kutenganisha msimbo ili kurahisisha kuusoma na kuuelewa. Katika programu ya uzalishaji, kuna njia nyingi za kupanga usanifu wake - kuweka vyote kwenye kitendakazi kimoja, kutumia kichochezi kwenye akaunti ya hifadhi kuendesha kitendakazi cha kukagua geofence, au kutumia vitendakazi vingi. Hakuna 'njia sahihi' moja; inategemea programu yako nyingine na mahitaji yako.
 
 ### Kazi - unda kikundi kipya cha watumiaji
 
-1. Endesha amri ifuatayo kuunda kikundi kipya cha watumiaji kinachoitwa `geofence` kwa IoT Hub yako:
+1. Tekeleza amri ifuatayo ili kuunda kikundi kipya cha watumiaji kinachoitwa `geofence` kwa IoT Hub yako:
 
     ```sh
     az iot hub consumer-group create --name geofence \
                                      --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina ulilotumia kwa IoT Hub yako.
+    Badilisha `<hub_name>` kwa jina ulilotumia kwa IoT Hub yako.
 
-1. Ikiwa unataka kuona vikundi vyote vya watumiaji kwa IoT Hub, endesha amri ifuatayo:
+1. Ukitaka kuona vikundi vyote vya watumiaji vya IoT Hub, tekeleza amri ifuatayo:
 
     ```sh
     az iot hub consumer-group list --output table \
                                    --hub-name <hub_name>
     ```
 
-    Badilisha `<hub_name>` na jina ulilotumia kwa IoT Hub yako. Hii itaorodhesha vikundi vyote vya watumiaji.
+    Badilisha `<hub_name>` kwa jina ulilotumia kwa IoT Hub yako. Hii itaorodhesha vikundi vyote vya watumiaji.
 
     ```output
     Name      ResourceGroup
@@ -325,51 +326,51 @@ Unapounda IoT Hub, unapata kikundi cha watumiaji cha `$Default` kilichoundwa kwa
     geofence  gps-sensor
     ```
 
-> 💁 Ulipoendesha monitor ya tukio la IoT Hub katika somo la awali, iliunganishwa na kikundi cha watumiaji cha `$Default`. Hii ndiyo sababu huwezi kuendesha monitor ya tukio na trigger ya tukio. Ikiwa unataka kuendesha zote mbili, basi unaweza kutumia vikundi vingine vya watumiaji kwa programu zako zote za function, na kuweka `$Default` kwa monitor ya tukio.
+> 💁 Ulipoendesha kifuatiliaji cha matukio cha IoT Hub katika somo lililotangulia, kiliunganishwa kwenye kikundi cha watumiaji cha `$Default` Hii ndiyo sababu huwezi kuendesha kifuatiliaji cha matukio na kichochezi cha tukio kwa wakati mmoja. Ukitaka kuendesha vyote viwili, unaweza kutumia vikundi vingine vya watumiaji kwa programu zako zote za Functions, na uache `$Default` kwa ajili ya kifuatiliaji cha matukio.
 
-### Kazi - unda trigger mpya ya IoT Hub
+### Kazi - unda kichochezi kipya cha IoT Hub
 
-1. Ongeza trigger mpya ya tukio la IoT Hub kwenye programu yako ya `gps-trigger` ya function uliyounda katika somo la awali. Ita function hii `geofence-trigger`.
+1. Ongeza kichochezi kipya cha tukio la IoT Hub kwenye programu yako ya `gps-trigger` Functions uliyounda katika somo lililotangulia. Kiite kitendakazi hiki `geofence-trigger`.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda trigger ya tukio la IoT Hub kutoka mradi wa 2, somo la 5 ikiwa inahitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda kichochezi cha tukio la IoT Hub kutoka mradi wa 2, somo la 5 ikihitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
 
-1. Sanidi string ya muunganisho wa IoT Hub katika faili ya `function.json`. Faili ya `local.settings.json` inashirikiwa kati ya triggers zote katika programu ya Function.
+1. Sanidi mfuatano wa muunganisho wa IoT Hub katika faili ya `function.json` . `local.settings.json` hushirikiwa na vichochezi vyote katika Function App.
 
-1. Sasisha thamani ya `consumerGroup` katika faili ya `function.json` ili kurejelea kikundi kipya cha watumiaji cha `geofence`:
+1. Sasisha thamani ya `consumerGroup` katika faili ya `function.json` ili irejelee kikundi kipya cha `geofence` watumiaji:
 
     ```json
     "consumerGroup": "geofence"
     ```
 
-1. Utahitaji kutumia ufunguo wa usajili wa akaunti yako ya Azure Maps katika trigger hii, kwa hivyo ongeza kipengele kipya kwenye faili ya `local.settings.json` kinachoitwa `MAPS_KEY`.
+1. Utahitaji kutumia ufunguo wa usajili wa akaunti yako ya Azure Maps katika kichochezi hiki, kwa hiyo ongeza ingizo jipya kwenye faili ya `local.settings.json` linaloitwa `MAPS_KEY`.
 
-1. Endesha programu ya Functions ili kuhakikisha inaunganishwa na kuchakata ujumbe. Trigger ya `iot-hub-trigger` kutoka somo la awali pia itaendesha na kupakia blobs kwenye hifadhi.
+1. Endesha Functions App ili kuhakikisha kuwa inaunganishwa na kuchakata ujumbe. Pia `iot-hub-trigger` ya somo lililotangulia itaendeshwa na kupakia blob kwenye hifadhi.
 
-    > Ili kuepuka vipimo vya GPS maradufu katika hifadhi ya blob, unaweza kusimamisha programu ya Functions unayoendesha kwenye wingu. Ili kufanya hivyo, tumia amri ifuatayo:
+    > Ili kuepuka vipimo vya GPS kurudiwa kwenye hifadhi ya blob, unaweza kusimamisha Functions App unayoendesha kwenye wingu. Ili kufanya hivyo, tumia amri ifuatayo:
     >
     > ```sh
     > az functionapp stop --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Badilisha `<functions_app_name>` na jina ulilotumia kwa programu yako ya Functions.
+    > Badilisha `<functions_app_name>` kwa jina ulilotumia kwa Functions App yako.
     >
-    > Unaweza kuianzisha tena baadaye kwa amri ifuatayo:
+    > Unaweza kuiwasha tena baadaye kwa amri ifuatayo:
     >
     > ```sh
     > az functionapp start --resource-group gps-sensor \
     >                     --name <functions_app_name>
     > ```
     >
-    > Badilisha `<functions_app_name>` na jina ulilotumia kwa programu yako ya Functions.
+    > Badilisha `<functions_app_name>` kwa jina ulilotumia kwa Functions App yako.
 
-### Kazi - jaribu geofence kutoka trigger
+### Kazi - jaribu geofence kutoka kwenye kichochezi
 
-Mapema katika somo hili ulitumia curl kuuliza geofence ili kuona kama pointi iko ndani au nje. Unaweza kufanya ombi la wavuti kama hilo kutoka ndani ya trigger yako.
+Mapema katika somo hili ulitumia curl kutuma swali kwa geofence ili kuona kama pointi ilikuwa ndani au nje. Unaweza kutuma ombi sawa la wavuti kutoka ndani ya kichochezi chako.
 
-1. Ili kuuliza geofence, unahitaji UDID yake. Ongeza kipengele kipya kwenye faili ya `local.settings.json` kinachoitwa `GEOFENCE_UDID` na thamani hii.
+1. Ili kutuma swali kwa geofence, unahitaji UDID yake. Ongeza ingizo jipya kwenye faili ya `local.settings.json` linaloitwa `GEOFENCE_UDID` lenye thamani hii.
 
-1. Fungua faili ya `__init__.py` kutoka trigger mpya ya `geofence-trigger`.
+1. Fungua faili ya `__init__.py` kutoka kwenye kichochezi kipya cha `geofence-trigger` .
 
 1. Ongeza import ifuatayo juu ya faili:
 
@@ -379,16 +380,16 @@ Mapema katika somo hili ulitumia curl kuuliza geofence ili kuona kama pointi iko
     import requests
     ```
 
-    Kipengele cha `requests` kinakuruhusu kufanya maombi ya API ya wavuti. Azure Maps haina SDK ya Python, unahitaji kufanya maombi ya API ya wavuti kuitumia kutoka kwa msimbo wa Python.
+    Kifurushi cha `requests` hukuwezesha kutuma maombi ya web API. Azure Maps haina Python SDK, kwa hiyo unahitaji kutuma maombi ya web API ili kuitumia kwenye msimbo wa Python.
 
-1. Ongeza mistari 2 ifuatayo mwanzoni mwa njia ya `main` ili kupata ufunguo wa usajili wa Maps:
+1. Ongeza mistari 2 ifuatayo mwanzoni mwa mbinu ya `main` ili kupata ufunguo wa usajili wa Maps:
 
     ```python
     maps_key = os.environ['MAPS_KEY']
     geofence_udid = os.environ['GEOFENCE_UDID']    
     ```
 
-1. Ndani ya kitanzi cha `for event in events`, ongeza ifuatayo ili kupata latitudo na longitudo kutoka kila tukio:
+1. Ndani ya kitanzi cha `for event in events` , ongeza yafuatayo ili kupata latitudo na longitudo kutoka kwenye kila tukio:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -396,9 +397,9 @@ Mapema katika somo hili ulitumia curl kuuliza geofence ili kuona kama pointi iko
     lon = event_body['gps']['lon']
     ```
 
-    Msimbo huu hubadilisha JSON kutoka mwili wa tukio kuwa kamusi, kisha hutoa `lat` na `lon` kutoka sehemu ya `gps`.
+    Msimbo huu hubadilisha JSON kutoka kwenye sehemu ya mwili wa tukio kuwa kamusi, kisha kutoa `lat` na `lon` kutoka kwenye sehemu ya `gps` .
 
-1. Unapotumia `requests`, badala ya kujenga URL ndefu kama ulivyofanya na curl, unaweza kutumia sehemu ya URL tu na kupitisha vipengele kama kamusi. Ongeza msimbo ufuatao ili kufafanua URL ya kupiga na kusanidi vipengele:
+1. Unapotumia `requests`, badala ya kutengeneza URL ndefu kama ulivyofanya kwa curl, unaweza kutumia sehemu ya URL pekee na kupitisha vigezo kama kamusi. Ongeza msimbo ufuatao ili kufafanua URL ya kuitisha na kusanidi vigezo:
 
     ```python
     url = 'https://atlas.microsoft.com/spatial/geofence/json'
@@ -413,18 +414,18 @@ Mapema katika somo hili ulitumia curl kuuliza geofence ili kuona kama pointi iko
     }
     ```
 
-    Vipengele katika kamusi ya `params` vitafanana na jozi za funguo na thamani ulizotumia ulipoita API ya wavuti kupitia curl.
+    Vipengee vilivyo kwenye kamusi ya `params` vitalingana na jozi za thamani za funguo ulizotumia ulipotuma ombi la web API kwa curl.
 
-1. Ongeza mistari ifuatayo ya msimbo ili kupiga API ya wavuti:
+1. Ongeza mistari ifuatayo ya msimbo ili kutuma ombi kwa web API:
 
     ```python
     response = requests.get(url, params=params)
     response_body = json.loads(response.text)
     ```
 
-    Hii inaita URL na vipengele, na kurudisha kitu cha majibu.
+    Hii hutuma ombi kwenye URL pamoja na vigezo, na kurejesha kipengee cha jibu.
 
-1. Ongeza msimbo ufuatao chini ya hii:
+1. Ongeza msimbo ufuatao chini ya hapa:
 
     ```python
     distance = response_body['geometries'][0]['distance']
@@ -439,41 +440,43 @@ Mapema katika somo hili ulitumia curl kuuliza geofence ili kuona kama pointi iko
         logging.info(f'Point is just inside geofence by a distance of {distance}m')
     ```
 
-    Msimbo huu unadhani geometry moja, na hutoa umbali kutoka geometry hiyo moja. Kisha huandika ujumbe tofauti kulingana na umbali.
+    Msimbo huu unadhania kuna jiometri 1, na kutoa umbali kutoka kwenye jiometri hiyo moja. Kisha huandika ujumbe tofauti kulingana na umbali.
 
-1. Endesha msimbo huu. Utaona katika matokeo ya kuandika ikiwa vipimo vya GPS viko ndani au nje ya geofence, na umbali ikiwa pointi iko ndani ya 50m. Jaribu msimbo huu na geofences tofauti kulingana na eneo la sensor yako ya GPS, jaribu kuhamisha sensor (kwa mfano kwa kuunganisha kwenye WiFi kutoka simu ya mkononi, au kwa kutumia latitudo na longitudo tofauti kwenye kifaa cha IoT cha virtual) ili kuona mabadiliko haya.
+1. Endesha msimbo huu. Kwenye matokeo ya kumbukumbu utaona kama viwianishi vya GPS viko ndani au nje ya geofence, pamoja na umbali ikiwa pointi iko ndani ya mita 50. Jaribu msimbo huu kwa geofence tofauti kulingana na eneo la kihisi chako cha GPS, jaribu kusogeza kihisi (kwa mfano, kukiunganisha kupitia WiFi ya simu ya mkononi, au kutumia viwianishi tofauti kwenye kifaa pepe cha IoT) ili kuona mabadiliko haya.
 
-1. Unapokuwa tayari, pakia msimbo huu kwenye programu yako ya Functions kwenye wingu. Usisahau kupakia mipangilio mpya ya programu.
+1. Ukiwa tayari, peleka msimbo huu kwenye programu yako ya Functions iliyo kwenye wingu. Usisahau kupeleka Application Settings mpya.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kupakia mipangilio ya programu kutoka mradi wa 2, somo la 5 ikiwa inahitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kupakia Application Settings kutoka mradi wa 2, somo la 5 ikihitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kupakia programu yako ya Functions kutoka mradi wa 2, somo la 5 ikiwa inahitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
+    > ⚠️ Unaweza kurejelea [maelekezo ya kupeleka programu yako ya Functions kutoka mradi wa 2, somo la 5 ikihitajika](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud).
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code/functions](../../../../../3-transport/lessons/4-geofences/code/functions) .
 
 ---
 
 ## 🚀 Changamoto
 
-Katika somo hili umeongeza geofence moja kwa kutumia faili ya GeoJSON yenye poligoni moja. Unaweza kupakia poligoni nyingi kwa wakati mmoja, mradi tu zina `geometryId` tofauti katika sehemu ya `properties`.
+Katika somo hili umeongeza geofence moja kwa kutumia faili ya GeoJSON yenye poligoni moja. Unaweza kupakia poligoni nyingi kwa wakati mmoja, mradi tu ziwe na thamani tofauti za `geometryId` katika sehemu ya `properties` .
 
-Jaribu kupakia faili ya GeoJSON yenye poligoni nyingi na rekebisha msimbo wako ili kupata ni poligoni gani vipimo vya GPS viko karibu nayo au ndani yake.
+Jaribu kupakia faili ya GeoJSON yenye poligoni nyingi na kurekebisha msimbo wako ili kubaini poligoni ambayo viwianishi vya GPS viko karibu nayo zaidi au vilimo.
 
-## Maswali ya baada ya somo
+## Jaribio la baada ya somo
 
-[Maswali ya baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
+[Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/28)
 
-## Mapitio na Kujisomea
+## Mapitio na kujisomea
 
-* Soma zaidi kuhusu geofences na baadhi ya matumizi yake kwenye [ukurasa wa Geofencing kwenye Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
-* Soma zaidi kuhusu API ya geofencing ya Azure Maps kwenye [Microsoft Azure Maps Spatial - Get Geofence documentation](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
-* Soma zaidi kuhusu vikundi vya watumiaji katika [Features and terminology in Azure Event Hubs - Event consumers documentation on Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
+* Soma zaidi kuhusu geofence na baadhi ya matumizi yake kwenye [ukurasa wa Geofencing kwenye Wikipedia](https://en.wikipedia.org/wiki/Geo-fence).
+* Soma zaidi kuhusu API ya geofencing ya Azure Maps kwenye [nyaraka za Microsoft Azure Maps Spatial - Get Geofence](https://docs.microsoft.com/rest/api/maps/spatial/getgeofence?WT.mc_id=academic-17441-jabenn).
+* Soma zaidi kuhusu vikundi vya watumiaji kwenye [nyaraka za Features and terminology in Azure Event Hubs - Event consumers kwenye Microsoft docs](https://docs.microsoft.com/azure/event-hubs/event-hubs-features?WT.mc_id=academic-17441-jabenn#event-consumers)
 
-## Kazi
+## Kazi ya nyumbani
 
 [Tuma arifa kwa kutumia Twilio](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

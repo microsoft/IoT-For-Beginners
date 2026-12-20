@@ -10,84 +10,84 @@
 
 ## Introduction
 
-In the previous lesson, you learned how to use a GPS sensor to capture location data. To visualize the location of a food-laden truck and its journey, this data needs to be sent to a cloud-based IoT service and stored appropriately.
+In the last lesson, you learned how to use a GPS sensor to capture location data. To use this data to visualize the location of a truck laden with food, and it's journey, it needs to be sent to an IoT service in the cloud, and then stored somewhere.
 
-In this lesson, you'll explore different methods for storing IoT data and learn how to store data from your IoT service using serverless code.
+In this lesson you will learn about the different ways to store IoT data, and learn how to store data from your IoT service using serverless code.
 
-This lesson will cover:
+In this lesson we'll cover:
 
-* [Structured and unstructured data](../../../../../3-transport/lessons/2-store-location-data)
-* [Send GPS data to an IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Hot, warm, and cold paths](../../../../../3-transport/lessons/2-store-location-data)
-* [Handle GPS events using serverless code](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage Accounts](../../../../../3-transport/lessons/2-store-location-data)
-* [Connect your serverless code to storage](../../../../../3-transport/lessons/2-store-location-data)
+* [Structured and unstructured data](#structured-and-unstructured-data)
+* [Send GPS data to an IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Hot, warm, and cold paths](#hot-warm-and-cold-paths)
+* [Handle GPS events using serverless code](#handle-gps-events-using-serverless-code)
+* [Azure Storage Accounts](#azure-storage-accounts)
+* [Connect your serverless code to storage](#connect-your-serverless-code-to-storage)
 
 ## Structured and unstructured data
 
-Computer systems process data, which comes in various forms and sizes. This data can range from single numbers to large text files, videos, images, and IoT data. Generally, data falls into one of two categories: *structured* data and *unstructured* data.
+Computer systems deal with data, and this data comes in all manner of different shapes and sizes. It can vary from single numbers, to large amounts of text, to videos and images, and to IoT data. Data can usually be divided into one of two categories - *structured* data and *unstructured* data.
 
-* **Structured data** has a well-defined, rigid structure that doesn't change and often maps to tables with relationships. For example, a person's details, including their name, date of birth, and address.
+* **Structured data** is data with a well-defined, rigid structure that doesn't change and usually maps to tables of data with relationships. One example is a persons details including their name, date of birth and address.
 
-* **Unstructured data** lacks a fixed structure and can change frequently. Examples include documents like written reports or spreadsheets.
+* **Unstructured data** is data without a well-defined, rigid structure, including data that can change structure frequently. One example is documents such as written documents or spreadsheets.
 
-✅ Research task: Can you think of other examples of structured and unstructured data?
+✅ Do some research: Can you think of some other examples of structured and unstructured data?
 
-> 💁 There is also semi-structured data, which has some structure but doesn't fit neatly into fixed tables.
+> 💁 There is also semi-structured data that is structured but doesn't fit into fixed tables of data
 
-IoT data is typically considered unstructured.
+IoT data is usually considered to be unstructured data.
 
-Imagine equipping a fleet of vehicles on a large commercial farm with IoT devices. You might use different devices for different types of vehicles. For example:
+Imagine you were adding IoT devices to a fleet of vehicles for a large commercial farm. You might want to use different devices for different types of vehicle. For example:
 
-* For farm vehicles like tractors, you might want GPS data to ensure they are working in the correct fields.
-* For delivery trucks transporting food to warehouses, you might want GPS data, speed, and acceleration data to ensure safe driving, as well as driver identity and start/stop data to ensure compliance with local working hour laws.
-* For refrigerated trucks, you might want temperature data to ensure food remains at the correct temperature during transit.
+* For farm vehicles like tractors you want GPS data to ensure they are working on the correct fields
+* For delivery trucks transporting food to warehouses you want GPS data as well as speed and acceleration data to ensure the driver is driving safely, and drive identity and start/stop data to ensure drive compliance with local laws on working hours
+* For refrigerated trucks you also want temperature data to ensure the food doesn't get too hot or cold and spoil in transit
 
-This data can change dynamically. For instance, if the IoT device is in a truck cab, the data it sends might vary depending on the trailer, such as sending temperature data only when a refrigerated trailer is attached.
+This data can change constantly. For example, if the IoT device is in a truck cab, then the data it sends may change as the trailer changes, for example only sending temperature data when a refrigerated trailer is used.
 
-✅ What other IoT data might be captured? Consider the types of loads trucks carry and maintenance data.
+✅ What other IoT data might be captured? Think about the kinds of loads trucks can carry, as well as maintenance data.
 
-This data varies across vehicles but is sent to the same IoT service for processing. The IoT service must handle this unstructured data, storing it in a way that allows for searching and analysis while accommodating different data structures.
+This data varies from vehicle to vehicle, but it all gets sent to the same IoT service for processing. The IoT service needs to be able to process this unstructured data, storing it in a way that allows it to be searched or analyzed, but works with different structures to this data.
 
 ### SQL vs NoSQL storage
 
-Databases are services that store and query data. They come in two types: SQL and NoSQL.
+Databases are services that allow you to store and query data. Database come in two types - SQL and NoSQL
 
 #### SQL databases
 
-The first databases were Relational Database Management Systems (RDBMS), also known as relational databases or SQL databases. They use Structured Query Language (SQL) to add, remove, update, or query data. These databases consist of a schema—a predefined set of tables, similar to a spreadsheet. Each table has multiple named columns. When inserting data, you add a row to the table, filling in values for each column. This creates a rigid structure. While you can leave columns empty, adding a new column requires modifying the database and populating values for existing rows. These databases are relational, meaning one table can relate to another.
+The first databases were Relational Database Management Systems (RDBMS), or relational database. These are also known as SQL databases after the Structured Query Language (SQL) used to interact with them to add, remove, update or query data. These database consist of a schema - a well-defined set of tables of data, similar to a spreadsheet. Each table has multiple named columns. When you insert data, you add a row to the table, putting values into each of the columns. This keeps the data in a very rigid structure - although you can leave columns empty, if you want to add a new column you have to do this on the database, populating values for the existing rows. These databases are relational - in that one table can have a relationship to another.
 
 ![A relational database with the ID of the User table relating to the user ID column of the purchases table, and the ID of the products table relating to the product ID of the purchases table](../../../../../translated_images/en/sql-database.be160f12bfccefd3.webp)
 
-For example, if you store a user's personal details in a table, you might assign a unique internal ID to each user. This ID can be used in another table to store details like their purchases. When looking up a user, you can use their ID to retrieve their personal details from one table and their purchases from another.
+For example, if you stored a users personal details in a table, you would have some kind of internal unique ID per user that is used in a row in a table that contains the users name and address. If you then wanted to store other details about that user, such as their purchases, in another table, you would have one column in the new table for that users ID. When you look up a user, you can use their ID to get their personal details from one table, and their purchases from another.
 
-SQL databases are ideal for storing structured data and ensuring it adheres to a schema.
+SQL databases are ideal for storing structured data, and for when you want to ensure the data matches your schema.
 
-✅ If you're unfamiliar with SQL, take a moment to read about it on the [SQL page on Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ If you haven't used SQL before, take a moment to read up on it on the [SQL page on Wikipedia](https://wikipedia.org/wiki/SQL).
 
-Popular SQL databases include Microsoft SQL Server, MySQL, and PostgreSQL.
+Some well known SQL databases are Microsoft SQL Server, MySQL, and PostgreSQL.
 
-✅ Research task: Learn more about these SQL databases and their features.
+✅ Do some research: Read up on some of these SQL databases and their capabilities.
 
-#### NoSQL databases
+#### NoSQL database
 
-NoSQL databases are named for their lack of rigid structure compared to SQL databases. They are also known as document databases because they can store unstructured data like documents.
+NoSQL databases are called NoSQL because they don't have the same rigid structure of SQL databases. They are also known as document databases as they can store unstructured data such as documents.
 
-> 💁 Despite their name, some NoSQL databases allow SQL queries.
+> 💁 Despite their name, some NoSQL databases allow you to use SQL to query the data.
 
 ![Documents in folders in a NoSQL database](../../../../../translated_images/en/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL databases don't have a predefined schema, allowing you to insert unstructured data, often in JSON format. These documents can be organized into folders, similar to files on a computer. Each document can have different fields. For instance, if you store IoT data from farm vehicles, some documents might include accelerometer and speed data, while others might include trailer temperature data. Adding a new truck type with built-in scales to track produce weight would allow the IoT device to add this new field without requiring database changes.
+NoSQL database do not have a pre-defined schema that limits how data is stored, instead you can insert any unstructured data, usually using JSON documents. These documents can be organized into folders, similar to files on your computer. Each document can have different fields from other documents - for example if you were storing IoT data from your farm vehicles, some may have fields for accelerometer and speed data, others may have fields for the temperature in the trailer. If you were to add a new truck type, such as one with built in scales to track the weight of produce carried, then your IoT device could add this new field and it could be stored without any changes to the database.
 
-Popular NoSQL databases include Azure CosmosDB, MongoDB, and CouchDB.
+Some well known NoSQL databases include Azure CosmosDB, MongoDB, and CouchDB.
 
-✅ Research task: Learn more about these NoSQL databases and their features.
+✅ Do some research: Read up on some of these NoSQL databases and their capabilities.
 
-In this lesson, you'll use NoSQL storage to store IoT data.
+In this lesson, you will be using NoSQL storage to store IoT data.
 
 ## Send GPS data to an IoT Hub
 
-In the previous lesson, you captured GPS data from a sensor connected to your IoT device. To store this data in the cloud, you need to send it to an IoT service. You'll use Azure IoT Hub, the same IoT cloud service from the previous project.
+In the last lesson you captured GPS data from a GPS sensor connected to your IoT device. To store this IoT data in the cloud, you need to send it to an IoT service. Once again, you will be using Azure IoT Hub, the same IoT cloud service you used in the previous project.
 
 ![Sending GPS telemetry from an IoT device to IoT Hub](../../../../../translated_images/en/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
@@ -95,19 +95,19 @@ In the previous lesson, you captured GPS data from a sensor connected to your Io
 
 1. Create a new IoT Hub using the free tier.
 
-    > ⚠️ Refer to the [instructions for creating an IoT Hub from project 2, lesson 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) if needed.
+    > ⚠️ You can refer to the [instructions for creating an IoT Hub from project 2, lesson 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) if needed.
 
-    Create a new Resource Group named `gps-sensor` and give the IoT Hub a unique name based on `gps-sensor`, such as `gps-sensor-<your name>`.
+    Remember to create a new Resource Group. Name the new Resource Group `gps-sensor`, and the new IoT Hub a unique name based on `gps-sensor`, such as `gps-sensor-<your name>`.
 
-    > 💁 If you still have your IoT Hub from the previous project, you can reuse it. Use the name of this IoT Hub and its Resource Group when creating other services.
+    > 💁 If you still have your IoT Hub from the previous project, you can re-use it. Remember to use the name of this IoT Hub and the Resource Group it is in when creating other services.
 
-1. Add a new device to the IoT Hub named `gps-sensor`. Retrieve the connection string for the device.
+1. Add a new device to the IoT Hub. Call this device `gps-sensor`. Grab the connection string for the device.
 
-1. Update your device code to send GPS data to the new IoT Hub using the device connection string.
+1. Update your device code to send the GPS data to the new IoT Hub using the device connection string from the previous step.
 
-    > ⚠️ Refer to the [instructions for connecting your device to an IoT Hub from project 2, lesson 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) if needed.
+    > ⚠️ You can refer to the [instructions for connecting your device to an IoT from project 2, lesson 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) if needed.
 
-1. Send GPS data as JSON in the following format:
+1. When you send the GPS data, do it as JSON in the following format:
 
     ```json
     {
@@ -119,9 +119,9 @@ In the previous lesson, you captured GPS data from a sensor connected to your Io
     }
     ```
 
-1. Send GPS data every minute to avoid exceeding your daily message limit.
+1. Send GPS data every minute so you don't use up your daily message allocation.
 
-If you're using the Wio Terminal, ensure all necessary libraries are added, and set the time using an NTP server. Your code should read all data from the serial port before sending the GPS location, using the existing code from the previous lesson. Use the following code to construct the JSON document:
+If you are using the Wio Terminal, remember to add all the necessary libraries, and set the time using an NTP server. Your code will also need to ensure that it has read all the data from the serial port before sending the GPS location, using the existing code from the last lesson. Use the following code to construct the JSON document:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-If you're using a Virtual IoT device, install all required libraries using a virtual environment.
+If you are using a Virtual IoT device, remember to install all the needed libraries using a virtual environment.
 
-For both the Raspberry Pi and Virtual IoT device, use the existing code from the previous lesson to retrieve latitude and longitude values, then send them in the correct JSON format using the following code:
+For both the Raspberry Pi and Virtual IoT device, use the existing code from the last lesson to get the latitude and longitude values, then send them in the correct JSON format with the following code:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,51 +139,53 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 You can find this code in the [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi), or [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) folder.
+> 💁 You can find this code in the [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) or [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) folder.
 
-Run your device code and verify that messages are flowing into IoT Hub using the `az iot hub monitor-events` CLI command.
+Run your device code and ensure messages are flowing into IoT Hub using the `az iot hub monitor-events` CLI command.
 
 ## Hot, warm, and cold paths
 
-IoT data sent to the cloud isn't always processed in real time. Some data requires immediate processing, while other data can be processed later. The flow of data to services that process it at different times is categorized into hot, warm, and cold paths.
+Data that flows from an IoT device to the cloud is not always processed in real time. Some data needs real time processing, other data can be processed a short time later, and other data can be processed much later. The flow of data to different services that process the data at different times is referred to hot, warm and cold paths.
 
 ### Hot path
 
-The hot path processes data in real time or near real time. This is used for alerts, such as notifying you when a vehicle approaches a depot or when the temperature in a refrigerated truck is too high.
+The hot path refers to data that needs to be processed in real time or near real time. You would use hot path data for alerts, such as getting alerts that a vehicle is approaching a depot, or that the temperature in a refrigerated truck is too high.
 
-Hot path data is handled as soon as events are received by cloud services.
+To use hot path data, your code would respond to events as soon as they are received by your cloud services.
 
 ### Warm path
 
-The warm path processes data shortly after it's received, often for reporting or short-term analytics. For example, you might use warm path data for daily mileage reports based on data collected the previous day.
+The warm path refers to data that can be processed a short while after being received, for example for reporting or short term analytics. You would use warm path data for daily reports on vehicle mileage, using data gathered the previous day.
 
-Warm path data is stored in quickly accessible storage.
+Warm path data is stored once it is received by the cloud service inside some kind of storage that can be quickly accessed.
 
 ### Cold path
 
-The cold path stores historical data for long-term use, allowing processing whenever needed. For instance, you might use cold path data for annual mileage reports or analytics to optimize routes and reduce fuel costs.
+THe cold path refers to historic data, storing data for the long term to be processed whenever needed. For example, you could use the cold path to get annual mileage reports for vehicles, or run analytics on routes to find the most optimal route to reduce fuel costs.
 
-Cold path data is stored in data warehouses—databases designed for large, unchanging datasets that can be queried efficiently. Cloud applications typically run regular jobs to move data from warm path storage to the data warehouse.
+Cold path data is stored in data warehouses - databases designed for storing large amounts of data that will never change and can be queried quickly and easily. You would normally have a regular job in your cloud application that would run at a regular time each day, week, or month to move data from warm path storage into the data warehouse.
 
-✅ Consider the data you've captured so far in these lessons. Is it hot, warm, or cold path data?
+✅ Think about the data you have captured so far in these lessons. Is it hot, warm or cold path data?
 
 ## Handle GPS events using serverless code
 
-Once data is flowing into your IoT Hub, you can write serverless code to listen for events published to the Event-Hub-compatible endpoint. This represents the warm path, where data will be stored and used in the next lesson for journey reporting.
+Once data is flowing into your IoT Hub, you can write some serverless code to listen for events published to the Event-Hub compatible endpoint. This is the warm path - this data will be stored and used in the next lesson for reporting on the journey.
 
 ![Sending GPS telemetry from an IoT device to IoT Hub, then to Azure Functions via an event hub trigger](../../../../../translated_images/en/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
 ### Task - handle GPS events using serverless code
 
-1. Create an Azure Functions app using the Azure Functions CLI. Use the Python runtime, create it in a folder named `gps-trigger`, and use the same name for the Functions App project. Ensure you set up a virtual environment for this.
-> ⚠️ You can refer to the [instructions for creating an Azure Functions Project from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) if needed.
-1. Add an IoT Hub event trigger that uses the Event Hub-compatible endpoint of the IoT Hub.
+1. Create an Azure Functions app using the Azure Functions CLI. Use the Python runtime, and create it in a folder called `gps-trigger`, and use the same name for the Functions App project name. Make sure you create a virtual environment to use for this.
+
+    > ⚠️ You can refer to the [instructions for creating an Azure Functions Project from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) if needed.
+
+1. Add an IoT Hub event trigger that uses the IoT Hub's Event Hub compatible endpoint.
 
     > ⚠️ You can refer to the [instructions for creating an IoT Hub event trigger from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) if needed.
 
-1. Set the Event Hub-compatible endpoint connection string in the `local.settings.json` file, and use the key for that entry in the `function.json` file.
+1. Set the Event Hub compatible endpoint connection string in the `local.settings.json` file, and use the key for that entry in the `function.json` file.
 
-1. Use the Azurite app as a local storage emulator.
+1. Use the Azurite app as a local storage emulator
 
 1. Run your functions app to ensure it is receiving events from your GPS device. Make sure your IoT device is also running and sending GPS data.
 
@@ -195,42 +197,42 @@ Once data is flowing into your IoT Hub, you can write serverless code to listen 
 
 ![The Azure Storage logo](../../../../../translated_images/en/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure Storage Accounts is a general-purpose storage service that can store data in various ways. You can store data as blobs, in queues, in tables, or as files, all at the same time.
+Azure Storage Accounts is a general purpose storage service that can store data in a variety of different ways. You can store data as blobs, in queues, in tables, or as files, and all at the same time.
 
 ### Blob storage
 
-The term *Blob* stands for binary large objects, but it has become synonymous with any unstructured data. You can store any type of data in blob storage, from JSON documents containing IoT data to image and video files. Blob storage uses *containers*, which are named buckets where you can store data, similar to tables in a relational database. These containers can have one or more folders to store blobs, and each folder can contain additional folders, similar to how files are organized on your computer's hard drive.
+The word *Blob* means binary large objects, but has become the term for any unstructured data. You can store any data in blob storage, from JSON documents containing IoT data, to image and movie files. Blob storage has the concept of *containers*, named buckets that you can store data in, similar to tables in a relational database. These containers can have one or more folders to store blobs, and each folder can contain other folders, similar to how files are stored on your computer hard disk.
 
-In this lesson, you will use blob storage to store IoT data.
+You will use blob storage in this lesson to store IoT data.
 
 ✅ Do some research: Read up on [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Table storage
 
-Table storage allows you to store semi-structured data. It is essentially a NoSQL database, so it doesn't require a predefined schema, but it is designed to store data in one or more tables, with unique keys to identify each row.
+Table storage allows you to store semi-structured data. Table storage is actually a NoSQL database, so doesn't require a defined set of tables up front, but it is designed to store data in one or more tables, with unique keys to define each row.
 
 ✅ Do some research: Read up on [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
 ### Queue storage
 
-Queue storage allows you to store messages of up to 64KB in size in a queue. You can add messages to the back of the queue and read them from the front. Messages are stored indefinitely as long as there is available storage space, making it possible to store messages long-term and process them later. For example, you could add GPS data to a queue daily and process all the messages at the end of the month.
+Queue storage allows you to store messages of up to 64KB in size in a queue. You can add messages to the back of the queue, and read them off the front. Queues store messages indefinitely as long as there is still storage space, so it allows messages to be stored long term. then read off when needed. For example, if you wanted to run a monthly job to process GPS data you could add it to a queue every day for a month, then at the end of the month process all the messages off the queue.
 
 ✅ Do some research: Read up on [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
 ### File storage
 
-File storage allows you to store files in the cloud, which can be accessed by apps or devices using standard protocols. You can write files to file storage and mount it as a drive on your PC or Mac.
+File storage is storage of files in the cloud, and any apps or devices can connect using industry standard protocols. You can write files to file storage, then mount it as a drive on your PC or Mac.
 
 ✅ Do some research: Read up on [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
 ## Connect your serverless code to storage
 
-Your function app now needs to connect to blob storage to store messages from the IoT Hub. There are two ways to do this:
+Your function app now needs to connect to blob storage to store the messages from the IoT Hub. There's 2 ways to do this:
 
-* Use the blob storage Python SDK within the function code to write data as blobs.
-* Use an output function binding to automatically save the function's return value to blob storage.
+* Inside the function code, connect to blob storage using the blob storage Python SDK and write the data as blobs
+* Use an output function binding to bind the return value of the function to blob storage and have the blob saved automatically
 
-In this lesson, you will use the Python SDK to learn how to interact with blob storage.
+In this lesson, you will use the Python SDK to see how to interact with blob storage.
 
 ![Sending GPS telemetry from an IoT device to IoT Hub, then to Azure Functions via an event hub trigger, then saving it to blob storage](../../../../../translated_images/en/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
@@ -252,9 +254,9 @@ The data will be saved as a JSON blob with the following format:
 
 1. Create an Azure Storage account. Name it something like `gps<your name>`.
 
-    > ⚠️ You can refer to the [instructions for creating a storage account from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) if needed.
+    > ⚠️ You can refer to the [instructions for creating a storage account from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  if needed.
 
-    If you still have a storage account from the previous project, you can reuse it.
+    If you still have a storage account from the previous project, you can re-use this.
 
     > 💁 You will be able to use the same storage account to deploy your Azure Functions app later in this lesson.
 
@@ -267,7 +269,7 @@ The data will be saved as a JSON blob with the following format:
 
     Replace `<storage_name>` with the name of the storage account you created in the previous step.
 
-1. Add a new entry to the `local.settings.json` file for your storage account connection string, using the value from the previous step. Name it `STORAGE_CONNECTION_STRING`.
+1. Add a new entry to the `local.settings.json` file for your storage account connection string, using the value from the previous step. Name it `STORAGE_CONNECTION_STRING`
 
 1. Add the following to the `requirements.txt` file to install the Azure storage Pip packages:
 
@@ -277,7 +279,7 @@ The data will be saved as a JSON blob with the following format:
 
     Install the packages from this file in your virtual environment.
 
-    > If you get an error, upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
@@ -292,9 +294,9 @@ The data will be saved as a JSON blob with the following format:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    The `json` module will be used to read and write JSON, the `os` module will be used to read the connection string, and the `uuid` module will be used to generate unique IDs for GPS readings.
+    The `json` system module will be used to read and write JSON, the `os` system module will be used to read the connection string, the `uuid` system module will be used to generate a unique ID for the GPS reading.
 
-    The `azure.storage.blob` package contains the Python SDK for working with blob storage.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
 1. Before the `main` method, add the following helper function:
 
@@ -310,18 +312,18 @@ The data will be saved as a JSON blob with the following format:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    The Python blob SDK doesn't have a built-in method to create a container if it doesn't exist. This code loads the connection string from the `local.settings.json` file (or the Application Settings once deployed to the cloud), creates a `BlobServiceClient` class to interact with the blob storage account, and checks for the existence of the specified container. If the container doesn't exist, it creates one and returns a `ContainerClient` class to interact with it.
+    The Python blob SDK doesn't have a helper method to create a container if it doesn't exist. This code will load the connection string from the `local.settings.json` file (or the Application Settings once deployed to the cloud), then create a `BlobServiceClient` class from this to interact with the blob storage account. It then loops through all the containers for the blob storage account, looking for one with the provided name - if it finds one it will return a `ContainerClient` class that can interact with the container to create blobs. If it doesn't find one, then the container is created and the client for the new container is returned.
 
-    When a new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize GPS data on a map.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Unlike the soil moisture example, this code will store every event. Add the following code inside the `for event in events:` loop in the `main` function, below the `logging` statement:
+1. Unlike with soil moisture, with this code we want to store every event, so add the following code inside the `for event in events:` loop in the `main` function, below the `logging` statement:
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    This code retrieves the device ID from the event metadata and uses it to create a blob name. Blobs can be stored in folders, and the device ID will be used as the folder name, so each device will have its GPS events stored in one folder. The blob name consists of the folder name and a unique document name, separated by forward slashes (similar to Linux/macOS paths).
+    This code gets the device ID from the event metadata, then uses it to create a blob name. Blobs can be stored in folders, and device ID will be used for the folder name, so each device will have all its GPS events in one folder. The blob name is this folder, followed by a document name, separated with forward slashes, similar to Linux and macOS paths (similar to Windows as well, but Windows uses back slashes). The document name is a unique ID generated using the Python `uuid` module, with the file type of `json`.
 
     For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
@@ -332,7 +334,7 @@ The data will be saved as a JSON blob with the following format:
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    This code retrieves the container client using the `get_or_create_container` helper function and then gets a blob client object using the blob name. Blob clients can refer to existing blobs or, as in this case, to new blobs.
+    This code gets the container client using the `get_or_create_container` helper class, and then gets a blob client object using the blob name. These blob clients can refer to existing blobs, or as in this case, to new blob.
 
 1. Add the following code after this:
 
@@ -345,18 +347,18 @@ The data will be saved as a JSON blob with the following format:
     }
     ```
 
-    This builds the content of the blob to be written to blob storage. It is a JSON document containing the device ID, the time the telemetry was sent to IoT Hub, and the GPS coordinates from the telemetry.
+    This builds the body of the blob that will be written to blob storage. It is a JSON document containing the device ID, the time the telemetry was sent to IoT Hub, and the GPS coordinates from the telemetry.
 
-    > 💁 It's important to use the enqueued time of the message rather than the current time to capture when the message was sent. The message might sit in the hub for a while before being picked up if the Functions App isn't running.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Add the following code below this:
+1. Add the following below this code:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    This code logs the details of the blob about to be written and uploads the blob content to blob storage.
+    This code logs that a blob is about to be written with it's details, then uploads the blob body as the content of the new blob.
 
 1. Run the Functions app. You will see blobs being written for all the GPS events in the output:
 
@@ -372,9 +374,9 @@ The data will be saved as a JSON blob with the following format:
 
 ### Task - verify the uploaded blobs
 
-1. To view the blobs created, you can use either the [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), a free tool for managing storage accounts, or the CLI.
+1. To view the blobs created, you can either use the [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), a free tool that allows you to view and manage your storage accounts, or from the CLI.
 
-    1. To use the CLI, first retrieve an account key. Run the following command:
+    1. To use the CLI, first you will need an account key. Run the following command to get this key:
 
         ```sh
         az storage account keys list --output table \
@@ -394,9 +396,9 @@ The data will be saved as a JSON blob with the following format:
                              --account-key <key1>
         ```
 
-        Replace `<storage_name>` with the name of the storage account, and `<key1>` with the value of `key1` you copied earlier.
+        Replace `<storage_name>` with the name of the storage account, and `<key1>` with the value of `key1` you copied in the last step.
 
-        This will list all the blobs in the container:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -417,9 +419,11 @@ The data will be saved as a JSON blob with the following format:
                                  --file <file_name>
         ```
 
-        Replace `<storage_name>` with the name of the storage account, `<key1>` with the value of `key1`, `<blob_name>` with the full name of the blob (including the folder name), and `<file_name>` with the name of the local file to save the blob to.
+        Replace `<storage_name>` with the name of the storage account, and `<key1>` with the value of `key1` you copied in the earlier step.
 
-    Once downloaded, you can open the JSON file in VS Code to view the GPS location details:
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
+
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -429,23 +433,25 @@ The data will be saved as a JSON blob with the following format:
 
 Now that your Function app is working, you can deploy it to the cloud.
 
-1. Create a new Azure Functions app, using the storage account you created earlier. Name it something like `gps-sensor-` followed by a unique identifier, such as random words or your name.
+1. Create a new Azure Functions app, using the storage account you created earlier. Name this something like `gps-sensor-` and add a unique identifier on the end, like some random words or your name.
 
     > ⚠️ You can refer to the [instructions for creating a Functions app from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) if needed.
 
-1. Upload the `IOT_HUB_CONNECTION_STRING` and `STORAGE_CONNECTION_STRING` values to the Application Settings.
+1. Upload the `IOT_HUB_CONNECTION_STRING` and `STORAGE_CONNECTION_STRING` values to the Application Settings
 
     > ⚠️ You can refer to the [instructions for uploading Application Settings from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) if needed.
 
 1. Deploy your local Functions app to the cloud.
-> ⚠️ You can refer to the [instructions for deploying your Functions app from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) if needed.
+
+    > ⚠️ You can refer to the [instructions for deploying your Functions app from project 2, lesson 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) if needed.
+
 ---
 
 ## 🚀 Challenge
 
-GPS data isn't perfectly accurate, and detected locations can be off by several meters, especially in tunnels or areas with tall buildings.
+GPS data is not perfectly accurate, and the locations being detected can be out by a few meters, if not more especially in tunnels and areas of tall buildings.
 
-How could satellite navigation systems address this issue? What information does your sat-nav have that could help it make better predictions about your location?
+Think about how satellite navigation could overcome this? What data does your sat-nav have that would allow it to make better predictions on your location?
 
 ## Post-lecture quiz
 
@@ -453,16 +459,11 @@ How could satellite navigation systems address this issue? What information does
 
 ## Review & Self Study
 
-* Learn about structured data on the [Data model page on Wikipedia](https://wikipedia.org/wiki/Data_model)
-* Explore semi-structured data on the [Semi-structured data page on Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
-* Understand unstructured data on the [Unstructured data page on Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Dive deeper into Azure Storage and its various storage types in the [Azure Storage documentation](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Read about structured data on the [Data model page on Wikipedia](https://wikipedia.org/wiki/Data_model)
+* Read about semi-structured data on the [Semi-structured data page on Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
+* Read about unstructured data on the [Unstructured data page on Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
+* Read more on Azure Storage and the different storage types in the [Azure Storage documentation](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Assignment
 
 [Investigate function bindings](assignment.md)
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.

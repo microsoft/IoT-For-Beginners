@@ -2,19 +2,21 @@
 
 ## Útmutató
 
-Az NMEA mondatok, amelyek a GPS-érzékelődből származnak, a helyadatokon kívül más információkat is tartalmaznak. Vizsgáld meg ezeket a további adatokat, és használd fel őket az IoT-eszközödben.
+A GPS-érzékelőből érkező NMEA-mondatok a helyadatokon kívül más adatokat is tartalmaznak. Vizsgáld meg ezeket a további adatokat, és használd fel őket az IoT-eszközödben.
 
-Például - meg tudod szerezni az aktuális dátumot és időt? Ha mikrokontrollert használsz, be tudod állítani az órát a GPS-adatok alapján, ugyanúgy, ahogy az előző projektben NTP jelek segítségével tetted? Meg tudod szerezni a tengerszint feletti magasságot vagy az aktuális sebességedet?
+Például le tudod kérni az aktuális dátumot és időt? Ha mikrokontrollert használsz, be tudod állítani az órát GPS-adatokkal, ugyanúgy, ahogy az előző projektben NTP-jelekkel állítottad be? Le tudod kérni a magasságot (a tengerszint feletti magasságodat), vagy az aktuális sebességedet?
 
-Ha virtuális IoT-eszközt használsz, akkor néhány ilyen adatot megszerezhetsz NMEA mondatok generálásával olyan eszközök segítségével, mint például [nmeagen.org](https://www.nmeagen.org).
+Ha virtuális IoT-eszközt használsz, akkor ezek közül néhány adatot az eszközökkel generált NMEA-mondatok elküldésével kérhetsz le [nmeagen.org](https://www.nmeagen.org).
 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló | Megfelelő | Fejlesztésre szorul |
-| --------- | ------- | --------- | ------------------- |
-| További GPS-adatok megszerzése | Képes további GPS-adatokat megszerezni és felhasználni, akár telemetriaként, akár az IoT-eszköz beállításához | Képes további GPS-adatokat megszerezni, de nem tudja azokat felhasználni | Nem képes további GPS-adatokat megszerezni |
+| Kritériumok | Kiváló | Megfelelő | Fejlesztendő |
+| -------- | --------- | -------- | ----------------- |
+| További GPS-adatok lekérése | További GPS-adatokat tud lekérni és felhasználni telemetriai adatként vagy az IoT-eszköz beállításához | További GPS-adatokat tud lekérni, de nem tudja felhasználni őket | Nem tud további GPS-adatokat lekérni |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

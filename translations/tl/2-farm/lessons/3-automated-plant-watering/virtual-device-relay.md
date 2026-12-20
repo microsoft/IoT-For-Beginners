@@ -1,66 +1,66 @@
-# Kontrolin ang isang relay - Virtual na IoT Hardware
+# Kontrolin ang relay - Virtual na IoT Hardware
 
-Sa bahaging ito ng aralin, magdadagdag ka ng relay sa iyong virtual na IoT device bukod sa soil moisture sensor, at kokontrolin ito batay sa antas ng soil moisture.
+Sa bahaging ito ng aralin, magdaragdag ka ng relay sa iyong virtual na IoT device bukod pa sa sensor ng halumigmig ng lupa, at kokontrolin ito batay sa antas ng halumigmig ng lupa.
 
 ## Virtual na Hardware
 
-Ang virtual na IoT device ay gagamit ng simulated Grove relay. Pinapanatili nitong pareho ang lab na ito sa paggamit ng Raspberry Pi na may pisikal na Grove relay.
+Gagamit ang virtual na IoT device ng isang ginayang Grove relay. Dahil dito, magiging kapareho ng lab na ito ang paggamit ng Raspberry Pi na may pisikal na Grove relay.
 
-Sa isang pisikal na IoT device, ang relay ay karaniwang-open relay (ibig sabihin, ang output circuit ay bukas o hindi konektado kapag walang signal na ipinadala sa relay). Ang ganitong relay ay maaaring mag-handle ng output circuits hanggang 250V at 10A.
+Sa isang pisikal na IoT device, normally-open na relay ang gagamitin (ibig sabihin, bukas o hindi nakakonekta ang output circuit kapag walang ipinapadalang signal sa relay). Kayang humawak ng ganitong relay ng mga output circuit na hanggang 250V at 10A.
 
 ### Idagdag ang relay sa CounterFit
 
-Upang gumamit ng virtual na relay, kailangan mo itong idagdag sa CounterFit app.
+Para gumamit ng virtual na relay, kailangan mo itong idagdag sa CounterFit app
 
 #### Gawain
 
 Idagdag ang relay sa CounterFit app.
 
-1. Buksan ang proyekto na `soil-moisture-sensor` mula sa nakaraang aralin sa VS Code kung hindi pa ito bukas. Magdadagdag ka sa proyektong ito.
+1. Buksan ang `soil-moisture-sensor` proyekto mula sa nakaraang aralin sa VS Code kung hindi pa ito nakabukas. Magdaragdag ka sa proyektong ito.
 
-1. Siguraduhing tumatakbo ang CounterFit web app.
+1. Tiyaking tumatakbo ang CounterFit web app
 
 1. Gumawa ng relay:
 
-    1. Sa *Create actuator* box sa *Actuators* pane, i-drop down ang *Actuator type* box at piliin ang *Relay*.
+    1. Sa *Create actuator* kahon sa *panel na* , buksan ang drop-down ng *kahon na* at piliin ang *Relay*.
 
-    1. Itakda ang *Pin* sa *5*.
+    1. Itakda ang *Pin* sa *5*
 
-    1. Piliin ang **Add** button upang gumawa ng relay sa Pin 5.
+    1. Piliin ang **Add** button para gawin ang relay sa Pin 5
 
-    ![Ang mga setting ng relay](../../../../../translated_images/tl/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
+    ![Mga setting ng relay](../../../../../translated_images/tl/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    Ang relay ay malilikha at lilitaw sa listahan ng actuators.
+    Gagawin ang relay at lalabas ito sa listahan ng mga actuator.
 
-    ![Ang relay na nalikha](../../../../../translated_images/tl/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![Ang ginawang relay](../../../../../translated_images/tl/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
 ## I-program ang relay
 
-Ang soil moisture sensor app ay maaari nang i-program upang gamitin ang virtual na relay.
+Maaari nang i-program ang app ng sensor ng halumigmig ng lupa upang gamitin ang virtual na relay.
 
 ### Gawain
 
 I-program ang virtual na device.
 
-1. Buksan ang proyekto na `soil-moisture-sensor` mula sa nakaraang aralin sa VS Code kung hindi pa ito bukas. Magdadagdag ka sa proyektong ito.
+1. Buksan ang `soil-moisture-sensor` proyekto mula sa nakaraang aralin sa VS Code kung hindi pa ito nakabukas. Magdaragdag ka sa proyektong ito.
 
-1. Idagdag ang sumusunod na code sa file na `app.py` sa ibaba ng mga umiiral na imports:
+1. Idagdag ang sumusunod na code sa `app.py` file sa ilalim ng mga kasalukuyang import:
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    Ang pahayag na ito ay nag-i-import ng `GroveRelay` mula sa Grove Python shim libraries upang makipag-ugnayan sa virtual na Grove relay.
+    Ini-import ng pahayag na ito ang `GroveRelay` mula sa mga library ng Grove Python shim upang makipag-ugnayan sa virtual na Grove relay.
 
-1. Idagdag ang sumusunod na code sa ibaba ng deklarasyon ng klase na `ADC` upang gumawa ng instance ng `GroveRelay`:
+1. Idagdag ang sumusunod na code sa ilalim ng deklarasyon ng `ADC` class upang gumawa ng isang `GroveRelay` instance:
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Gumagawa ito ng relay gamit ang pin **5**, ang pin na konektado mo sa relay.
+    Gumagawa ito ng relay gamit ang pin na **5**, ang pin na pinagkonektahan mo ng relay.
 
-1. Upang subukan kung gumagana ang relay, idagdag ang sumusunod sa `while True:` loop:
+1. Para subukan kung gumagana ang relay, idagdag ang sumusunod sa `while True:` loop:
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@ I-program ang virtual na device.
     relay.off()
     ```
 
-    Ang code ay i-o-on ang relay, maghihintay ng 0.5 segundo, pagkatapos ay i-o-off ang relay.
+    Binubuksan ng code ang relay, naghihintay nang 0.5 segundo, at pagkatapos ay isinasara ito.
 
-1. Patakbuhin ang Python app. Ang relay ay mag-o-on at mag-o-off tuwing 10 segundo, na may kalahating segundo na delay sa pagitan ng pag-on at pag-off. Makikita mo ang virtual na relay sa CounterFit app na mag-close at mag-open habang ang relay ay nag-o-on at nag-o-off.
+1. Patakbuhin ang Python app. Bubukas at magsasara ang relay kada 10 segundo, na may kalahating segundong pagitan sa pagbukas at pagsasara nito. Makikita mong nagsasara at bumubukas ang virtual na relay sa CounterFit app habang binubuksan at isinasara ito ng programa.
 
-    ![Ang virtual na relay na nag-o-on at nag-o-off](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![Pagbukas at pagsasara ng virtual na relay](../../../../../images/virtual-relay-turn-on-off.gif)
 
-## Kontrolin ang relay mula sa soil moisture
+## Kontrolin ang relay batay sa halumigmig ng lupa
 
-Ngayon na gumagana ang relay, maaari na itong kontrolin batay sa mga readings ng soil moisture.
+Ngayong gumagana na ang relay, maaari itong kontrolin batay sa mga sukat ng halumigmig ng lupa.
 
 ### Gawain
 
 Kontrolin ang relay.
 
-1. Tanggalin ang 3 linya ng code na idinagdag mo upang subukan ang relay. Palitan ang mga ito ng sumusunod na code sa parehong lugar:
+1. Burahin ang 3 linya ng code na idinagdag mo para subukan ang relay. Palitan ang mga ito ng sumusunod na code:
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@ Kontrolin ang relay.
         relay.off()
     ```
 
-    Ang code na ito ay sinusuri ang antas ng soil moisture mula sa soil moisture sensor. Kapag ito ay higit sa 450, i-o-on nito ang relay, at i-o-off ito kapag bumaba sa 450.
+    Sinusuri ng code na ito ang antas ng halumigmig ng lupa mula sa sensor nito. Kung lampas ito sa 450, bubuksan nito ang relay; isasara naman ito kapag bumaba sa 450 ang antas.
 
-    > 💁 Tandaan na ang capacitive soil moisture sensor ay nagbabasa ng mas mababang antas ng soil moisture kapag mas maraming moisture ang nasa lupa, at kabaliktaran.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Patakbuhin ang Python app. Makikita mo ang relay na mag-o-on o mag-o-off depende sa antas ng soil moisture. Baguhin ang *Value* o ang *Random* settings para sa soil moisture sensor upang makita ang pagbabago ng halaga.
+1. Patakbuhin ang Python app. Makikita mong bubukas o magsasara ang relay depende sa antas ng halumigmig ng lupa. Baguhin ang *Value* o ang *Random* mga setting ng sensor ng halumigmig ng lupa upang makita ang pagbabago ng halaga.
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@ Kontrolin ang relay.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Makikita mo ang code na ito sa [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) folder.
+> 💁 Makikita mo ang code na ito sa [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) na folder.
 
-😀 Tagumpay ang iyong virtual na soil moisture sensor na kumokontrol sa relay program!
+😀 Matagumpay mong nagawa ang programang gumagamit ng virtual na sensor ng halumigmig ng lupa para kontrolin ang relay!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

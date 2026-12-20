@@ -1,10 +1,10 @@
-# Imajes
+# Pikshas
 
-Some diagrams dey use icons from di [Noun Project](https://thenounproject.com). Dem list di creators and credits for [image credits](../attributions.md). No get separate `icons` folder for dis repo; use di one wey dey already [Diagrams.sketch](../../../images/Diagrams.sketch) document as starting point to make di images consistent, and keep di required credits when you use an icon again.
+Some diagrams dey use icons from [Noun Project](https://thenounproject.com). Dem list di creators and credits for [Credits for di images](../attributions.md). No separate `icons` folder dey for dis repository; use di one wey dey already [Diagrams.sketch](../../../images/Diagrams.sketch) document as starting point make di images match, and keep di credits wey dem require wen you use icon again.
 
-Di [Diagrams.sketch](../../../images/Diagrams.sketch) file na one [Sketch](https://www.sketch.com) document wey get all di diagrams wey dem use for di lessons and projects. If you dey help with translation, abeg translate dem too by copying and updating di document, or by providing a list of di words wey you need translated as a GitHub issue.
+Di [Diagrams.sketch](../../../images/Diagrams.sketch) file na [Sketch](https://www.sketch.com) document wey get all di diagrams dem use for di lessons and projects. If you dey help with translation, abeg translate dem too by copying and updating di document, or by providing list of di words wey you need make dem translate as GitHub issue.
 
-Dem use di rest of di images throughout di lessons and projects.
+Dem dey use di other images throughout di lessons and projects.
 
 ---
 

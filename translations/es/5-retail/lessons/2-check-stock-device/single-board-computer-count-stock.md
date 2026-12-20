@@ -1,22 +1,22 @@
-# Contar inventario desde tu dispositivo IoT - Hardware IoT Virtual y Raspberry Pi
+# Cuenta las existencias desde tu dispositivo IoT - Hardware IoT virtual y Raspberry Pi
 
-Una combinación de las predicciones y sus cuadros delimitadores puede ser utilizada para contar inventario en una imagen.
+Se puede usar una combinación de las predicciones y sus cuadros delimitadores para contar las existencias en una imagen
 
 ## Mostrar cuadros delimitadores
 
-Como un paso útil de depuración, no solo puedes imprimir los cuadros delimitadores, sino también dibujarlos en la imagen que se guardó en el disco cuando se capturó una imagen.
+Como paso útil de depuración, no solo puedes imprimir los cuadros delimitadores, sino también dibujarlos en la imagen que se guardó en el disco al capturarla.
 
-### Tarea - imprimir los cuadros delimitadores
+### Tarea: imprimir los cuadros delimitadores
 
-1. Asegúrate de que el proyecto `stock-counter` esté abierto en VS Code y que el entorno virtual esté activado si estás utilizando un dispositivo IoT virtual.
+1. Asegúrate de que el `stock-counter` proyecto esté abierto en VS Code y de que el entorno virtual esté activado si estás usando un dispositivo IoT virtual.
 
-1. Cambia la declaración `print` en el bucle `for` por la siguiente para imprimir los cuadros delimitadores en la consola:
+1. Cambia la `print` instrucción `for` del bucle por la siguiente para imprimir los cuadros delimitadores en la consola:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Ejecuta la aplicación con la cámara apuntando a algún inventario en un estante. Los cuadros delimitadores se imprimirán en la consola, con valores de izquierda, arriba, ancho y alto entre 0 y 1.
+1. Ejecuta la aplicación con la cámara apuntando a algunas existencias en un estante. Los cuadros delimitadores se imprimirán en la consola, con valores de izquierda, arriba, ancho y alto entre 0 y 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,17 +26,17 @@ Como un paso útil de depuración, no solo puedes imprimir los cuadros delimitad
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Tarea - dibujar cuadros delimitadores en la imagen
+### Tarea: dibujar cuadros delimitadores en la imagen
 
-1. El paquete Pip [Pillow](https://pypi.org/project/Pillow/) puede ser utilizado para dibujar en imágenes. Instálalo con el siguiente comando:
+1. El paquete Pip [Pillow](https://pypi.org/project/Pillow/) se puede usar para dibujar en imágenes. Instálalo con el siguiente comando:
 
     ```sh
     pip3 install pillow
     ```
 
-    Si estás utilizando un dispositivo IoT virtual, asegúrate de ejecutar esto desde dentro del entorno virtual activado.
+    Si estás usando un dispositivo IoT virtual, asegúrate de ejecutar esto desde dentro del entorno virtual activado.
 
-1. Agrega la siguiente declaración de importación al inicio del archivo `app.py`:
+1. Añade la siguiente instrucción de importación al principio del `app.py` archivo:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Como un paso útil de depuración, no solo puedes imprimir los cuadros delimitad
 
     Esto importa el código necesario para editar la imagen.
 
-1. Agrega el siguiente código al final del archivo `app.py`:
+1. Añade el siguiente código al final del `app.py` archivo:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Como un paso útil de depuración, no solo puedes imprimir los cuadros delimitad
         im.save('image.jpg')
     ```
 
-    Este código abre la imagen que se guardó anteriormente para editarla. Luego, recorre las predicciones obteniendo los cuadros delimitadores y calcula la coordenada inferior derecha utilizando los valores del cuadro delimitador entre 0 y 1. Estos valores se convierten en coordenadas de la imagen multiplicándolos por la dimensión correspondiente de la imagen. Por ejemplo, si el valor izquierdo es 0.5 en una imagen de 600 píxeles de ancho, esto se convertiría en 300 (0.5 x 600 = 300).
+    Este código abre la imagen que se guardó anteriormente para editarla. A continuación, recorre las predicciones, obtiene los cuadros delimitadores y calcula la coordenada inferior derecha usando los valores del cuadro delimitador entre 0 y 1. Luego, estos valores se convierten en coordenadas de la imagen multiplicándolos por la dimensión correspondiente de la imagen. Por ejemplo, si el valor de la izquierda fuera 0,5 en una imagen de 600 píxeles de ancho, se convertiría en 300 (0,5 x 600 = 300).
 
-    Cada cuadro delimitador se dibuja en la imagen utilizando una línea roja. Finalmente, la imagen editada se guarda, sobrescribiendo la imagen original.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Ejecuta la aplicación con la cámara apuntando a algún inventario en un estante. Verás el archivo `image.jpg` en el explorador de VS Code y podrás seleccionarlo para ver los cuadros delimitadores.
+1. Ejecuta la aplicación con la cámara apuntando a algunas existencias en un estante. Verás el archivo `image.jpg` en el explorador de VS Code y podrás seleccionarlo para ver los cuadros delimitadores.
 
-    ![4 latas de pasta de tomate con cuadros delimitadores alrededor de cada lata](../../../../../translated_images/es/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 latas de concentrado de tomate con cuadros delimitadores alrededor de cada lata](../../../../../translated_images/es/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Contar inventario
+## Contar las existencias
 
-En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solapamiento. Si este solapamiento fuera mucho mayor, entonces los cuadros delimitadores podrían indicar el mismo objeto. Para contar los objetos correctamente, necesitas ignorar los cuadros con un solapamiento significativo.
+En la imagen de arriba, los cuadros delimitadores se superponen ligeramente. Si esta superposición fuera mucho mayor, los cuadros delimitadores podrían indicar el mismo objeto. Para contar los objetos correctamente, debes ignorar los cuadros que tengan una superposición considerable.
 
-### Tarea - contar inventario ignorando solapamientos
+### Tarea: contar las existencias ignorando las superposiciones
 
-1. El paquete Pip [Shapely](https://pypi.org/project/Shapely/) puede ser utilizado para calcular la intersección. Si estás utilizando un Raspberry Pi, primero necesitarás instalar una dependencia de biblioteca:
+1. El paquete Pip [Shapely](https://pypi.org/project/Shapely/) se puede usar para calcular la intersección. Si usas una Raspberry Pi, primero tendrás que instalar una dependencia de biblioteca:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     pip3 install shapely
     ```
 
-    Si estás utilizando un dispositivo IoT virtual, asegúrate de ejecutar esto desde dentro del entorno virtual activado.
+    Si estás usando un dispositivo IoT virtual, asegúrate de ejecutar esto desde dentro del entorno virtual activado.
 
-1. Agrega la siguiente declaración de importación al inicio del archivo `app.py`:
+1. Añade la siguiente instrucción de importación al principio del `app.py` archivo:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Esto importa el código necesario para crear polígonos y calcular solapamientos.
+    Esto importa el código necesario para crear polígonos y calcular la superposición.
 
-1. Por encima del código que dibuja los cuadros delimitadores, agrega el siguiente código:
+1. Añade el siguiente código antes del código que dibuja los cuadros delimitadores:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Esto define el porcentaje de solapamiento permitido antes de que los cuadros delimitadores sean considerados como el mismo objeto. 0.20 define un solapamiento del 20%.
+    Esto define el porcentaje de superposición permitido antes de que los cuadros delimitadores se consideren el mismo objeto. 0.20 define una superposición del 20 %.
 
-1. Para calcular el solapamiento utilizando Shapely, los cuadros delimitadores necesitan ser convertidos en polígonos de Shapely. Agrega la siguiente función para hacerlo:
+1. Para calcular la superposición con Shapely, es necesario convertir los cuadros delimitadores en polígonos Shapely. Añade la siguiente función para hacerlo:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Esto crea un polígono utilizando el cuadro delimitador de una predicción.
+    Esto crea un polígono usando el cuadro delimitador de una predicción.
 
-1. La lógica para eliminar objetos solapados implica comparar todos los cuadros delimitadores y, si algún par de predicciones tiene cuadros delimitadores que se solapan más allá del umbral, eliminar una de las predicciones. Para comparar todas las predicciones, comparas la predicción 1 con la 2, 3, 4, etc., luego la 2 con la 3, 4, etc. El siguiente código hace esto:
+1. La lógica para eliminar objetos superpuestos consiste en comparar todos los cuadros delimitadores y, si algún par de predicciones tiene cuadros delimitadores que se superponen por encima del umbral, eliminar una de las predicciones. Para comparar todas las predicciones, se compara la predicción 1 con la 2, la 3, la 4, etc.; luego la 2 con la 3, la 4, etc. El siguiente código hace esto:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ En la imagen mostrada arriba, los cuadros delimitadores tienen un pequeño solap
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    El solapamiento se calcula utilizando el método `Polygon.intersection` de Shapely, que devuelve un polígono que tiene el solapamiento. El área se calcula a partir de este polígono. Este umbral de solapamiento no es un valor absoluto, sino que necesita ser un porcentaje del cuadro delimitador, por lo que se encuentra el cuadro delimitador más pequeño y se utiliza el umbral de solapamiento para calcular qué área puede tener el solapamiento sin exceder el porcentaje de solapamiento del cuadro delimitador más pequeño. Si el solapamiento excede esto, la predicción se marca para eliminación.
+    La superposición se calcula usando el método de Shapely `Polygon.intersection` que devuelve un polígono con la superposición. Luego se calcula el área de este polígono. Este umbral de superposición no es un valor absoluto: debe ser un porcentaje del cuadro delimitador, así que se busca el cuadro delimitador más pequeño y se usa el umbral de superposición para calcular el área que puede tener la superposición sin superar el porcentaje establecido para el cuadro delimitador más pequeño. Si la superposición supera este valor, la predicción se marca para eliminarla.
 
-    Una vez que una predicción ha sido marcada para eliminación, no necesita ser revisada nuevamente, por lo que el bucle interno se rompe para revisar la siguiente predicción. No puedes eliminar elementos de una lista mientras iteras sobre ella, por lo que los cuadros delimitadores que se solapan más allá del umbral se agregan a la lista `to_delete` y luego se eliminan al final.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Finalmente, el conteo de inventario se imprime en la consola. Esto podría ser enviado a un servicio IoT para alertar si los niveles de inventario son bajos. Todo este código está antes de que se dibujen los cuadros delimitadores, por lo que verás las predicciones de inventario sin solapamientos en las imágenes generadas.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Esta es una forma muy simplista de eliminar solapamientos, simplemente eliminando el primero en un par solapado. Para código de producción, querrías agregar más lógica aquí, como considerar los solapamientos entre múltiples objetos o si un cuadro delimitador está contenido dentro de otro.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Ejecuta la aplicación con la cámara apuntando a algún inventario en un estante. La salida indicará el número de cuadros delimitadores sin solapamientos que excedan el umbral. Prueba ajustando el valor de `overlap_threshold` para ver cómo se ignoran las predicciones.
+1. Ejecuta la aplicación con la cámara apuntando a algunas existencias en un estante. El resultado indicará el número de cuadros delimitadores sin superposiciones que superen el umbral. Prueba a ajustar el valor `overlap_threshold` para ver qué predicciones se ignoran.
 
-> 💁 Puedes encontrar este código en la carpeta [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) o [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Puedes encontrar este código en la carpeta [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) o [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 ¡Tu programa contador de inventario fue un éxito!
+😀 El programa para contar tus existencias funcionó correctamente!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

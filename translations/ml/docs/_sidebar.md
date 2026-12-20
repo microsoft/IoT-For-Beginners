@@ -1,4 +1,4 @@
-- പരിചയം
+- ആമുഖം
   - [1](../1-getting-started/lessons/1-introduction-to-iot/README.md)
   - [2](../1-getting-started/lessons/2-deeper-dive/README.md)
   - [3](../1-getting-started/lessons/3-sensors-and-actuators/README.md)
@@ -26,11 +26,11 @@
   - [18](../4-manufacturing/lessons/4-trigger-fruit-detector/README.md)
 
   
-- റീเทയിൽ
+- ചില്ലറവ്യാപാരം
   - [19](../5-retail/lessons/1-train-stock-detector/README.md)
   - [20](../5-retail/lessons/2-check-stock-device/README.md)
   
-- ഉപഭോക্তা
+- ഉപഭോക്താവ്
   - [21](../6-consumer/lessons/1-speech-recognition/README.md)
   - [22](../6-consumer/lessons/2-language-understanding/README.md)
   - [23](../6-consumer/lessons/3-spoken-feedback/README.md)
@@ -39,6 +39,6 @@
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**റദ്ദാക്കല്‍ നിര്‍ദേശം**:
-ഈ രേഖ [Co-op Translator](https://github.com/Azure/co-op-translator) എന്ന എ.ഐ. വിവര്‍ത്തന സേവനം ഉപയോഗിച്ച് വിവര്‍ത്തനം ചെയ്യപ്പെട്ടിരിക്കുന്നു. ഞങ്ങൾ കൃത്യതയ്ക്ക് ശ്രമിക്കുന്നുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവര്‍ത്തനങ്ങളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അസൽ ഭാഷയിലുള്ള പ്രമാണം അതിനുദ്ധവമായ ഉറപ്പുള്ള ഉറവിടമായി പരിഗണിക്കാവുന്നതാണ്. അതീവ പ്രാധാന്യമുള്ള വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവര്‍ത്തനം നിർദേശിക്കുന്നു. ഈ വിവര്‍ത്തനം ഉപയോഗിച്ചതിൽ നിന്നും ഉണ്ടായ任何误解കള്‍ക്കും ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

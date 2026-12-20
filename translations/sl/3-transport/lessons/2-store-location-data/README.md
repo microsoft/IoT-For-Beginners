@@ -1,113 +1,113 @@
-# Podatki o lokaciji trgovine
+# Shranjevanje lokacijskih podatkov
 
-![Sketchnote pregled te lekcije](../../../../../translated_images/sl/lesson-12.ca7f53039712a3ec.webp)
+![Pregledna sketchnote ilustracija te lekcije](../../../../../translated_images/sl/lesson-12.ca7f53039712a3ec.webp)
 
-> Sketchnote avtorja [Nitya Narasimhan](https://github.com/nitya). Kliknite na sliko za večjo različico.
+> Sketchnote je ustvarila [Nitya Narasimhan](https://github.com/nitya). Kliknite sliko za večjo različico.
 
-## Kviz pred predavanjem
+## Kviz pred lekcijo
 
-[Kviz pred predavanjem](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Kviz pred lekcijo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Uvod
 
-V prejšnji lekciji ste se naučili, kako uporabiti GPS senzor za zajem podatkov o lokaciji. Da bi te podatke uporabili za vizualizacijo lokacije tovornjaka, naloženega s hrano, in njegove poti, jih je treba poslati v IoT storitev v oblaku in jih nato nekje shraniti.
+V prejšnji lekciji ste se naučili uporabljati senzor GPS za zajemanje lokacijskih podatkov. Če želimo te podatke uporabiti za prikaz lokacije tovornjaka, naloženega s hrano, in njegove poti, jih je treba poslati storitvi IoT v oblaku in nato nekam shraniti.
 
-V tej lekciji se boste naučili o različnih načinih shranjevanja IoT podatkov ter kako shraniti podatke iz vaše IoT storitve z uporabo strežniške kode.
+V tej lekciji boste spoznali različne načine shranjevanja podatkov IoT in se naučili shranjevati podatke iz storitve IoT s pomočjo brezstrežniške kode.
 
 V tej lekciji bomo obravnavali:
 
-* [Strukturirani in nestrukturirani podatki](../../../../../3-transport/lessons/2-store-location-data)
-* [Pošiljanje GPS podatkov v IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Vroče, tople in hladne poti](../../../../../3-transport/lessons/2-store-location-data)
-* [Obravnavanje GPS dogodkov z uporabo strežniške kode](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage Accounts](../../../../../3-transport/lessons/2-store-location-data)
-* [Povezava strežniške kode s shrambo](../../../../../3-transport/lessons/2-store-location-data)
+* [strukturirane in nestrukturirane podatke](#structured-and-unstructured-data)
+* [pošiljanje podatkov GPS v IoT Hub](#send-gps-data-to-an-iot-hub)
+* [vroče, tople in hladne poti](#hot-warm-and-cold-paths)
+* [obravnavo dogodkov GPS z brezstrežniško kodo](#handle-gps-events-using-serverless-code)
+* [račune za shranjevanje Azure](#azure-storage-accounts)
+* [povezovanje brezstrežniške kode s shrambo](#connect-your-serverless-code-to-storage)
 
 ## Strukturirani in nestrukturirani podatki
 
-Računalniški sistemi obdelujejo podatke, ki so lahko zelo raznoliki. Ti podatki lahko segajo od posameznih številk do velikih količin besedila, videov in slik ter IoT podatkov. Podatke običajno razdelimo v dve kategoriji - *strukturirani* podatki in *nestrukturirani* podatki.
+Računalniški sistemi obdelujejo podatke, ki so lahko najrazličnejših oblik in velikosti. Segajo od posameznih števil do velikih količin besedila, videoposnetkov in slik ter podatkov IoT. Podatke lahko običajno razdelimo v dve kategoriji – *strukturirane* podatke in *nestrukturirane* podatke.
 
-* **Strukturirani podatki** so podatki z dobro definirano, togo strukturo, ki se ne spreminja, in običajno ustrezajo tabelam podatkov z odnosi. Primer so osebni podatki, kot so ime, datum rojstva in naslov.
+* **Strukturirani podatki** so podatki z dobro določeno, togo strukturo, ki se ne spreminja in običajno ustreza podatkovnim tabelam z relacijami. Primer so osebni podatki, kot so ime, datum rojstva in naslov.
 
-* **Nestrukturirani podatki** so podatki brez dobro definirane, toge strukture, vključno s podatki, ki lahko pogosto spreminjajo strukturo. Primer so dokumenti, kot so pisni dokumenti ali preglednice.
+* **Nestrukturirani podatki** so podatki brez dobro določene, toge strukture, vključno s podatki, katerih struktura se lahko pogosto spreminja. Primer so dokumenti, kot so besedilni dokumenti ali preglednice.
 
-✅ Raziskujte: Ali lahko pomislite na druge primere strukturiranih in nestrukturiranih podatkov?
+✅ Malo raziščite: Se lahko spomnite še kakšnih primerov strukturiranih in nestrukturiranih podatkov?
 
-> 💁 Obstajajo tudi polstrukturirani podatki, ki so strukturirani, vendar ne ustrezajo fiksnim tabelam podatkov.
+> 💁 Obstajajo tudi polstrukturirani podatki, ki so strukturirani, vendar ne ustrezajo fiksnim podatkovnim tabelam
 
-IoT podatki se običajno štejejo za nestrukturirane podatke.
+Podatki IoT običajno veljajo za nestrukturirane podatke.
 
-Predstavljajte si, da dodajate IoT naprave voznemu parku vozil velikega komercialnega kmetijskega podjetja. Morda boste želeli uporabiti različne naprave za različne vrste vozil. Na primer:
+Predstavljajte si, da bi vozni park velike komercialne kmetije opremili z napravami IoT. Za različne vrste vozil bi morda želeli uporabiti različne naprave. Na primer:
 
-* Za kmetijska vozila, kot so traktorji, želite GPS podatke, da zagotovite, da delajo na pravih poljih.
-* Za dostavne tovornjake, ki prevažajo hrano v skladišča, želite GPS podatke ter podatke o hitrosti in pospešku, da zagotovite varno vožnjo, identiteto voznika in podatke o začetku/koncu vožnje, da zagotovite skladnost z lokalnimi zakoni o delovnih urah.
-* Za hladilne tovornjake želite tudi podatke o temperaturi, da zagotovite, da hrana med prevozom ne postane pretopla ali prehladna in se pokvari.
+* Za kmetijska vozila, kot so traktorji, bi želeli podatke GPS, da bi zagotovili, da delajo na ustreznih poljih
+* Za dostavne tovornjake, ki prevažajo hrano v skladišča, bi poleg podatkov GPS želeli tudi podatke o hitrosti in pospešku, da bi zagotovili varno vožnjo, ter podatke o identiteti voznika in začetku/ter koncu vožnje, da bi zagotovili skladnost z lokalnimi predpisi o delovnem času
+* Za hladilne tovornjake bi želeli tudi podatke o temperaturi, da se hrana med prevozom ne bi preveč segrela ali ohladila in pokvarila
 
-Ti podatki se lahko nenehno spreminjajo. Na primer, če je IoT naprava v kabini tovornjaka, se lahko podatki, ki jih pošilja, spremenijo, ko se priklopnik zamenja, na primer pošiljanje podatkov o temperaturi le, ko se uporablja hladilni priklopnik.
+Ti podatki se lahko nenehno spreminjajo. Če je na primer naprava IoT v kabini tovornjaka, se lahko podatki, ki jih pošilja, spreminjajo ob menjavi prikolice. Temperaturne podatke bi na primer pošiljala le ob uporabi hladilne prikolice.
 
-✅ Kakšne druge IoT podatke bi lahko zajeli? Razmislite o vrstah tovora, ki ga lahko tovornjaki prevažajo, ter o podatkih o vzdrževanju.
+✅ Katere druge podatke IoT bi lahko zajemali? Razmislite o vrstah tovora, ki ga lahko prevažajo tovornjaki, pa tudi o podatkih o vzdrževanju.
 
-Ti podatki se razlikujejo od vozila do vozila, vendar se vsi pošiljajo isti IoT storitvi za obdelavo. IoT storitev mora biti sposobna obdelati te nestrukturirane podatke, jih shraniti na način, ki omogoča iskanje ali analizo, vendar deluje z različnimi strukturami teh podatkov.
+Ti podatki se razlikujejo od vozila do vozila, vendar se vsi pošiljajo isti storitvi IoT v obdelavo. Storitev IoT mora znati obdelovati te nestrukturirane podatke in jih shraniti tako, da jih je mogoče iskati ali analizirati, hkrati pa podpirati različne strukture podatkov.
 
-### SQL vs NoSQL shranjevanje
+### Shramba SQL in NoSQL
 
-Podatkovne baze so storitve, ki omogočajo shranjevanje in poizvedovanje podatkov. Podatkovne baze so dveh vrst - SQL in NoSQL.
+Podatkovne zbirke so storitve, ki omogočajo shranjevanje in poizvedovanje po podatkih. Poznamo dve vrsti podatkovnih zbirk – SQL in NoSQL.
 
-#### SQL podatkovne baze
+#### Podatkovne zbirke SQL
 
-Prve podatkovne baze so bile Relacijski Sistemi za Upravljanje Podatkovnih Baz (RDBMS), ali relacijske podatkovne baze. Te so znane tudi kot SQL podatkovne baze po jeziku Structured Query Language (SQL), ki se uporablja za interakcijo z njimi za dodajanje, odstranjevanje, posodabljanje ali poizvedovanje podatkov. Te podatkovne baze sestavljajo shema - dobro definirana zbirka tabel podatkov, podobna preglednici. Vsaka tabela ima več poimenovanih stolpcev. Ko vstavite podatke, dodate vrstico v tabelo, pri čemer vnesete vrednosti v vsak stolpec. To ohranja podatke v zelo togi strukturi - čeprav lahko stolpce pustite prazne, morate ob dodajanju novega stolpca to storiti v podatkovni bazi, pri čemer morate vnesti vrednosti za obstoječe vrstice. Te podatkovne baze so relacijske - ena tabela lahko ima odnos do druge.
+Prve podatkovne zbirke so bile relacijski sistemi za upravljanje podatkovnih zbirk (RDBMS), oziroma relacijske podatkovne zbirke. Znane so tudi kot podatkovne zbirke SQL, po jeziku Structured Query Language (SQL) ki se uporablja za njihovo upravljanje ter dodajanje, odstranjevanje, posodabljanje ali poizvedovanje po podatkih. Te podatkovne zbirke imajo shemo – dobro določen nabor podatkovnih tabel, podobno kot preglednica. Vsaka tabela ima več poimenovanih stolpcev. Ko vstavite podatke, v tabelo dodate vrstico in vrednosti vnesete v posamezne stolpce. Tako so podatki shranjeni v zelo togi strukturi – stolpce sicer lahko pustite prazne, če pa želite dodati nov stolpec, morate to storiti v podatkovni zbirki in določiti vrednosti za obstoječe vrstice. Te podatkovne zbirke so relacijske, saj je lahko ena tabela povezana z drugo.
 
-![Relacijska podatkovna baza, kjer ID tabele uporabnikov ustreza stolpcu ID uporabnika v tabeli nakupov, ID tabele izdelkov pa ustreza stolpcu ID izdelka v tabeli nakupov](../../../../../translated_images/sl/sql-database.be160f12bfccefd3.webp)
+![Relacijska podatkovna zbirka, v kateri je ID v tabeli User povezan s stolpcem ID-ja uporabnika v tabeli purchases, ID v tabeli products pa z ID-jem izdelka v tabeli purchases](../../../../../translated_images/sl/sql-database.be160f12bfccefd3.webp)
 
-Na primer, če shranite osebne podatke uporabnika v tabelo, bi imeli nekakšen notranji edinstven ID za vsakega uporabnika, ki se uporablja v vrstici v tabeli, ki vsebuje ime in naslov uporabnika. Če bi nato želeli shraniti druge podrobnosti o tem uporabniku, kot so njegovi nakupi, v drugo tabelo, bi imeli en stolpec v novi tabeli za ID tega uporabnika. Ko poiščete uporabnika, lahko uporabite njegov ID za pridobitev njegovih osebnih podatkov iz ene tabele in njegovih nakupov iz druge.
+Če bi na primer osebne podatke uporabnikov shranili v tabelo, bi imel vsak uporabnik neko enolično interno ID-številko, ki bi bila v vrstici tabele z njegovim imenom in naslovom. Če bi nato želeli shraniti še druge podatke o tem uporabniku, na primer njegove nakupe, bi v novi tabeli dodali stolpec z ID-jem uporabnika. Ko poiščete uporabnika, lahko njegov ID uporabite za pridobitev osebnih podatkov iz ene tabele in podatkov o nakupih iz druge.
 
-SQL podatkovne baze so idealne za shranjevanje strukturiranih podatkov in za zagotavljanje, da podatki ustrezajo vaši shemi.
+Podatkovne zbirke SQL so idealne za shranjevanje strukturiranih podatkov in za primere, ko želite zagotoviti, da se podatki ujemajo z vašo shemo.
 
-✅ Če še niste uporabljali SQL, si vzemite trenutek in preberite o njem na [SQL strani na Wikipediji](https://wikipedia.org/wiki/SQL).
+✅ Če še niste uporabljali SQL, si vzemite trenutek in preberite več o njem na strani [SQL v Wikipediji](https://wikipedia.org/wiki/SQL).
 
-Nekatere znane SQL podatkovne baze so Microsoft SQL Server, MySQL in PostgreSQL.
+Nekatere znane podatkovne zbirke SQL so Microsoft SQL Server, MySQL in PostgreSQL.
 
-✅ Raziskujte: Preberite o nekaterih teh SQL podatkovnih bazah in njihovih zmožnostih.
+✅ Malo raziščite: Preberite več o nekaterih od teh podatkovnih zbirk SQL in njihovih zmogljivostih.
 
-#### NoSQL podatkovne baze
+#### Podatkovne zbirke NoSQL
 
-NoSQL podatkovne baze se imenujejo NoSQL, ker nimajo enake toge strukture kot SQL podatkovne baze. Znane so tudi kot dokumentne podatkovne baze, saj lahko shranjujejo nestrukturirane podatke, kot so dokumenti.
+Podatkovne zbirke NoSQL se tako imenujejo, ker nimajo enako toge strukture kot podatkovne zbirke SQL. Znane so tudi kot dokumentne podatkovne zbirke, saj lahko shranjujejo nestrukturirane podatke, na primer dokumente.
 
-> 💁 Kljub svojemu imenu nekatere NoSQL podatkovne baze omogočajo uporabo SQL za poizvedovanje podatkov.
+> 💁 Kljub imenu nekatere podatkovne zbirke NoSQL omogočajo uporabo SQL za poizvedovanje po podatkih.
 
-![Dokumenti v mapah v NoSQL podatkovni bazi](../../../../../translated_images/sl/noqsl-database.62d24ccf5b73f60d.webp)
+![Dokumenti v mapah v podatkovni zbirki NoSQL](../../../../../translated_images/sl/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL podatkovne baze nimajo vnaprej določene sheme, ki omejuje način shranjevanja podatkov, namesto tega lahko vstavite kakršne koli nestrukturirane podatke, običajno z uporabo JSON dokumentov. Ti dokumenti se lahko organizirajo v mape, podobno kot datoteke na vašem računalniku. Vsak dokument lahko ima različna polja od drugih dokumentov - na primer, če shranjujete IoT podatke iz vaših kmetijskih vozil, nekateri lahko imajo polja za podatke o pospešku in hitrosti, drugi pa polja za temperaturo v priklopniku. Če bi dodali novo vrsto tovornjaka, na primer takšnega z vgrajenimi tehtnicami za spremljanje teže prevoženega pridelka, bi vaša IoT naprava lahko dodala to novo polje, ki bi se shranilo brez kakršnih koli sprememb v podatkovni bazi.
+Podatkovne zbirke NoSQL nimajo vnaprej določene sheme, ki bi omejevala način shranjevanja podatkov. Namesto tega lahko vanje vstavite poljubne nestrukturirane podatke, običajno v obliki dokumentov JSON. Te dokumente je mogoče urediti v mape, podobno kot datoteke v računalniku. Dokumenti imajo lahko različna polja – če bi na primer shranjevali podatke IoT s kmetijskih vozil, bi nekateri lahko vsebovali polja s podatki merilnika pospeška in hitrosti, drugi pa podatke o temperaturi v prikolici. Če bi dodali nov tip tovornjaka, na primer tovornjak z vgrajenimi tehtnicami za spremljanje teže prepeljanih pridelkov, bi lahko naprava IoT dodala to novo polje, podatke pa bi lahko shranili brez kakršnih koli sprememb podatkovne zbirke.
 
-Nekatere znane NoSQL podatkovne baze vključujejo Azure CosmosDB, MongoDB in CouchDB.
+Nekatere znane podatkovne zbirke NoSQL so Azure CosmosDB, MongoDB in CouchDB.
 
-✅ Raziskujte: Preberite o nekaterih teh NoSQL podatkovnih bazah in njihovih zmožnostih.
+✅ Malo raziščite: Preberite več o nekaterih od teh podatkovnih zbirk NoSQL in njihovih zmogljivostih.
 
-V tej lekciji boste uporabljali NoSQL shranjevanje za shranjevanje IoT podatkov.
+V tej lekciji boste za shranjevanje podatkov IoT uporabljali shrambo NoSQL.
 
-## Pošiljanje GPS podatkov v IoT Hub
+## Pošiljanje podatkov GPS v IoT Hub
 
-V prejšnji lekciji ste zajeli GPS podatke iz GPS senzorja, povezanega z vašo IoT napravo. Da bi te IoT podatke shranili v oblaku, jih morate poslati v IoT storitev. Ponovno boste uporabljali Azure IoT Hub, isto IoT storitev v oblaku, ki ste jo uporabljali v prejšnjem projektu.
+V prejšnji lekciji ste zajeli podatke GPS s senzorjem GPS, povezanim z napravo IoT. Če želite te podatke IoT shraniti v oblaku, jih morate poslati storitvi IoT. Tudi tokrat boste uporabljali Azure IoT Hub, isto storitev IoT v oblaku, kot ste jo uporabljali v prejšnjem projektu.
 
-![Pošiljanje GPS telemetrije iz IoT naprave v IoT Hub](../../../../../translated_images/sl/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
+![Pošiljanje telemetrije GPS iz naprave IoT v IoT Hub](../../../../../translated_images/sl/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Naloga - pošiljanje GPS podatkov v IoT Hub
+### Naloga – pošljite podatke GPS v IoT Hub
 
-1. Ustvarite nov IoT Hub z uporabo brezplačne stopnje.
+1. Ustvarite nov IoT Hub z uporabo brezplačne ravni.
 
-    > ⚠️ Lahko se sklicujete na [navodila za ustvarjanje IoT Hub iz projekta 2, lekcija 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud), če je potrebno.
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje IoT Hub v 4. lekciji 2. projekta](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) .
 
-    Ne pozabite ustvariti nove skupine virov. Poimenujte novo skupino virov `gps-sensor`, nov IoT Hub pa z edinstvenim imenom, ki temelji na `gps-sensor`, na primer `gps-sensor-<vaše ime>`.
+    Ustvarite novo skupino virov. Novo skupino virov poimenujte `gps-sensor`, novi IoT Hub pa dajte enolično ime na podlagi `gps-sensor`, na primer `gps-sensor-<your name>`.
 
-    > 💁 Če še imate svoj IoT Hub iz prejšnjega projekta, ga lahko ponovno uporabite. Ne pozabite uporabiti imena tega IoT Hub in skupine virov, v kateri je, pri ustvarjanju drugih storitev.
+    > 💁 Če še vedno imate IoT Hub iz prejšnjega projekta, ga lahko znova uporabite. Pri ustvarjanju drugih storitev uporabite ime tega IoT Hub in skupine virov, v kateri je.
 
-1. Dodajte novo napravo v IoT Hub. Poimenujte to napravo `gps-sensor`. Pridobite povezovalni niz za napravo.
+1. V IoT Hub dodajte novo napravo. Poimenujte jo `gps-sensor`. Pridobite povezovalni niz naprave.
 
-1. Posodobite kodo naprave, da pošlje GPS podatke v nov IoT Hub z uporabo povezovalnega niza naprave iz prejšnjega koraka.
+1. Posodobite kodo naprave tako, da bo podatke GPS pošiljala v novi IoT Hub z uporabo povezovalnega niza naprave iz prejšnjega koraka.
 
-    > ⚠️ Lahko se sklicujete na [navodila za povezovanje vaše naprave z IoT iz projekta 2, lekcija 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service), če je potrebno.
+    > ⚠️ Po potrebi si lahko ogledate [navodila za povezavo naprave z IoT v 4. lekciji 2. projekta](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) .
 
-1. Ko pošiljate GPS podatke, to storite kot JSON v naslednjem formatu:
+1. Podatke GPS pošljite v obliki JSON po naslednjem formatu:
 
     ```json
     {
@@ -119,9 +119,9 @@ V prejšnji lekciji ste zajeli GPS podatke iz GPS senzorja, povezanega z vašo I
     }
     ```
 
-1. Pošiljajte GPS podatke vsako minuto, da ne presežete dnevne omejitve sporočil.
+1. Podatke GPS pošiljajte vsako minuto, da ne porabite dnevne kvote sporočil.
 
-Če uporabljate Wio Terminal, ne pozabite dodati vseh potrebnih knjižnic in nastaviti časa z uporabo NTP strežnika. Vaša koda mora tudi zagotoviti, da je prebrala vse podatke iz serijskega porta, preden pošlje GPS lokacijo, z uporabo obstoječe kode iz prejšnje lekcije. Uporabite naslednjo kodo za sestavljanje JSON dokumenta:
+Če uporabljate Wio Terminal, ne pozabite dodati vseh potrebnih knjižnic in nastaviti časa s strežnikom NTP. Pred pošiljanjem lokacije GPS mora koda prebrati tudi vse podatke iz zaporednih vrat; uporabite obstoječo kodo iz prejšnje lekcije. Za sestavo dokumenta JSON uporabite naslednjo kodo:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Če uporabljate virtualno IoT napravo, ne pozabite namestiti vseh potrebnih knjižnic z uporabo virtualnega okolja.
+Če uporabljate navidezno napravo IoT, ne pozabite namestiti vseh potrebnih knjižnic z uporabo navideznega okolja.
 
-Za Raspberry Pi in virtualno IoT napravo uporabite obstoječo kodo iz prejšnje lekcije za pridobitev vrednosti zemljepisne širine in dolžine, nato jih pošljite v pravilnem JSON formatu z naslednjo kodo:
+Za Raspberry Pi in navidezno napravo IoT uporabite obstoječo kodo iz prejšnje lekcije za pridobitev vrednosti zemljepisne širine in dolžine, nato pa jih pošljite v pravilni obliki JSON z naslednjo kodo:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 To kodo lahko najdete v mapi [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) ali [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 To kodo najdete v mapi [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) ali [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Zaženite kodo naprave in zagotovite, da sporočila tečejo v IoT Hub z uporabo ukaza CLI `az iot hub monitor-events`.
+Zaženite kodo naprave in preverite, ali sporočila prihajajo v IoT Hub, tako da uporabite ukaz `az iot hub monitor-events` CLI.
 
 ## Vroče, tople in hladne poti
 
-Podatki, ki tečejo iz IoT naprave v oblak, niso vedno obdelani v realnem času. Nekateri podatki potrebujejo obdelavo v realnem času, drugi podatki se lahko obdelajo malo kasneje, tretji pa veliko kasneje. Tok podatkov v različne storitve, ki obdelujejo podatke ob različnih časih, se imenuje vroče, tople in hladne poti.
+Podatki, ki se pretakajo iz naprave IoT v oblak, niso vedno obdelani sproti. Nekatere podatke je treba obdelati v realnem času, druge je mogoče obdelati nekoliko pozneje, tretje pa precej pozneje. Pretakanje podatkov do različnih storitev, ki jih obdelujejo ob različnih časih, imenujemo vroča, topla in hladna pot.
 
 ### Vroča pot
 
-Vroča pot se nanaša na podatke, ki jih je treba obdelati v realnem času ali skoraj v realnem času. Vroče poti bi uporabili za opozorila, na primer za prejemanje opozoril, da se vozilo približuje skladišču ali da je temperatura v hladilnem tovornjaku previsoka.
+Vroča pot se nanaša na podatke, ki jih je treba obdelati v realnem času ali skoraj v realnem času. Podatke vroče poti bi uporabili za opozorila, na primer za obvestilo, da se vozilo približuje skladišču ali da je temperatura v hladilnem tovornjaku previsoka.
 
-Za uporabo podatkov vroče poti bi vaša koda reagirala na dogodke takoj, ko jih prejmejo vaše storitve v oblaku.
+Za uporabo podatkov vroče poti bi se vaša koda odzvala na dogodke takoj, ko jih prejmejo storitve v oblaku.
 
 ### Topla pot
 
-Topla pot se nanaša na podatke, ki jih je mogoče obdelati kmalu po prejemu, na primer za poročanje ali kratkoročno analitiko. Toplo pot bi uporabili za dnevna poročila o prevoženih kilometrih vozil, z uporabo podatkov, zbranih prejšnji dan.
+Topla pot se nanaša na podatke, ki jih je mogoče obdelati kmalu po prejemu, na primer za poročanje ali kratkoročno analitiko. Podatke tople poti bi uporabili za dnevna poročila o prevoženi razdalji vozil na podlagi podatkov, zbranih prejšnji dan.
 
-Podatki tople poti se shranijo takoj, ko jih prejme storitev v oblaku, v nekakšno shrambo, ki je hitro dostopna.
+Podatki tople poti se po prejemu shranijo v storitvi v oblaku, in sicer v neki vrsti shrambe, do katere je mogoče hitro dostopati.
 
 ### Hladna pot
 
-Hladna pot se nanaša na zgodovinske podatke, ki se shranjujejo dolgoročno in jih je mogoče obdelati kadar koli. Na primer, hladno pot bi lahko uporabili za pridobitev letnih poročil o prevoženih kilometrih vozil ali za analitiko poti, da bi našli najbolj optimalno pot za zmanjšanje stroškov goriva.
+Hladna pot se nanaša na zgodovinske podatke, ki se dolgoročno shranjujejo za obdelavo po potrebi. Hladno pot bi lahko na primer uporabili za pripravo letnih poročil o prevoženi razdalji vozil ali za analizo poti z namenom iskanja najprimernejše poti in zmanjšanja stroškov goriva.
 
-Podatki hladne poti se shranjujejo v podatkovnih skladiščih - podatkovnih bazah, zasnovanih za shranjevanje velikih količin podatkov, ki se nikoli ne spreminjajo in jih je mogoče hitro in enostavno poizvedovati. Običajno bi imeli redno nalogo v vaši aplikaciji v oblaku, ki bi se izvajala ob rednem času vsak dan, teden ali mesec, da bi premaknila podatke iz shrambe tople poti v podatkovno skladišče.
+Podatki hladne poti se shranjujejo v podatkovnih skladiščih – podatkovnih zbirkah, zasnovanih za shranjevanje velikih količin podatkov, ki se nikoli ne spremenijo in jih je mogoče hitro ter preprosto poizvedovati. V aplikaciji v oblaku bi običajno imeli redno opravilo, ki bi se izvajalo ob določenem času vsak dan, teden ali mesec ter podatke iz shrambe tople poti prenašalo v podatkovno skladišče.
 
-✅ Razmislite o podatkih, ki ste jih zajeli doslej v teh lekcijah. Ali so to vroči, topli ali hladni podatki?
+✅ Razmislite o podatkih, ki ste jih do zdaj zajeli v teh lekcijah. Ali gre za podatke vroče, tople ali hladne poti?
 
-## Obravnava GPS dogodkov z uporabo strežniške kode
+## Obravnava dogodkov GPS z brezstrežniško kodo
 
-Ko podatki tečejo v vaš IoT Hub, lahko napišete strežniško kodo, ki posluša dogodke, objavljene na Event-Hub združljivem končnem mestu. To je topla pot - ti podatki bodo shranjeni in uporabljeni v naslednji lekciji za poročanje o poti.
+Ko podatki začnejo pritekati v vaš IoT Hub, lahko napišete brezstrežniško kodo, ki posluša dogodke, objavljene na končni točki, združljivi z Event Hub. To je topla pot – ti podatki bodo shranjeni in uporabljeni v naslednji lekciji za poročanje o poti.
 
-![Pošiljanje GPS telemetrije iz IoT naprave v IoT Hub, nato v Azure Functions prek sprožilca Event Hub](../../../../../translated_images/sl/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Pošiljanje telemetrije GPS iz naprave IoT v IoT Hub in nato prek sprožilca Event Hub v Azure Functions](../../../../../translated_images/sl/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Naloga - obravnava GPS dogodkov z uporabo strežniške kode
+### Naloga – obravnava dogodkov GPS z brezstrežniško kodo
 
-1. Ustvarite aplikacijo Azure Functions z uporabo CLI za Azure Functions. Uporabite Python runtime in jo ustvarite v mapi `gps-trigger`, pri čemer uporabite isto ime za ime projekta aplikacije Functions. Poskrbite, da ustvarite virtualno okolje za uporabo tega.
-> ⚠️ Lahko se sklicujete na [navodila za ustvarjanje projekta Azure Functions iz projekta 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application), če je potrebno.
-1. Dodajte sprožilec dogodka IoT Hub, ki uporablja združljivo končno točko Event Hub.
+1. S pomočjo Azure Functions CLI ustvarite aplikacijo Azure Functions. Uporabite izvajalno okolje Python in jo ustvarite v mapi z imenom `gps-trigger`, za ime projekta aplikacije Functions pa uporabite isto ime. Ustvarite tudi navidezno okolje za njeno uporabo.
 
-    > ⚠️ Če potrebujete pomoč, si lahko ogledate [navodila za ustvarjanje sprožilca dogodka IoT Hub iz projekta 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje projekta Azure Functions v 5. lekciji 2. projekta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) .
 
-1. Nastavite niz povezave združljive končne točke Event Hub v datoteki `local.settings.json` in uporabite ključ za ta vnos v datoteki `function.json`.
+1. Dodajte sprožilec dogodkov IoT Hub, ki uporablja končno točko IoT Hub, združljivo z Event Hub.
 
-1. Uporabite aplikacijo Azurite kot lokalni emulator za shranjevanje.
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje sprožilca dogodkov IoT Hub v 5. lekciji 2. projekta](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) .
 
-1. Zaženite aplikacijo funkcij, da preverite, ali prejema dogodke iz vaše GPS naprave. Prepričajte se, da vaša IoT naprava deluje in pošilja GPS podatke.
+1. Nastavite povezovalni niz končne točke Event Hub, združljive z IoT Hub, v datoteki `local.settings.json` in uporabite ključ za ta vnos v datoteki `function.json` .
+
+1. Kot lokalni emulator shrambe uporabite aplikacijo Azurite.
+
+1. Zaženite aplikacijo Functions in preverite, ali prejema dogodke iz naprave GPS. Prepričajte se, da naprava IoT prav tako deluje in pošilja podatke GPS.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure Storage Accounts
+## Računi za shrambo Azure
 
 ![Logotip Azure Storage](../../../../../translated_images/sl/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure Storage Accounts je vsestranska storitev za shranjevanje podatkov, ki omogoča shranjevanje podatkov na različne načine. Podatke lahko shranjujete kot blob, v vrstah, tabelah ali datotekah, in to vse hkrati.
+Azure Storage Accounts je večnamenska storitev za shranjevanje, v kateri lahko podatke shranjujete na različne načine. Hkrati lahko podatke shranjujete kot blob-e, v čakalne vrste, tabele ali datoteke.
 
-### Blob shranjevanje
+### Shramba blobov
 
-Beseda *Blob* pomeni velike binarne objekte, vendar se uporablja za označevanje kakršnih koli nestrukturiranih podatkov. V blob shranjevanje lahko shranjujete kakršne koli podatke, od JSON dokumentov z IoT podatki do slik in filmskih datotek. Blob shranjevanje ima koncept *kontejnerjev*, imenovanih vedra, v katerih lahko shranjujete podatke, podobno kot tabele v relacijski bazi podatkov. Ti kontejnerji lahko vsebujejo eno ali več map za shranjevanje blobov, vsaka mapa pa lahko vsebuje druge mape, podobno kot datoteke na trdem disku vašega računalnika.
+Beseda *Blob* pomeni velike binarne objekte, vendar se je uveljavila kot izraz za vse nestrukturirane podatke. V shrambi blobov lahko shranite poljubne podatke, od dokumentov JSON s podatki IoT do slikovnih in filmskih datotek. Shramba blobov uporablja koncept *vsebnikov*, z imenom vsebniki, v katere lahko shranjujete podatke, podobno kot v tabele v relacijski zbirki podatkov. Ti vsebniki lahko vsebujejo eno ali več map za shranjevanje blobov, vsaka mapa pa lahko vsebuje druge mape, podobno kot so datoteke shranjene na trdem disku računalnika.
 
-V tej lekciji boste uporabili blob shranjevanje za shranjevanje IoT podatkov.
+V tej lekciji boste za shranjevanje podatkov IoT uporabili shrambo blobov.
 
-✅ Raziskujte: Preberite več o [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Raziščite: Preberite več o [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Tabelno shranjevanje
+### Shramba tabel
 
-Tabelno shranjevanje omogoča shranjevanje polstrukturiranih podatkov. Tabelno shranjevanje je pravzaprav NoSQL baza podatkov, zato ne zahteva vnaprej določenega nabora tabel, vendar je zasnovano za shranjevanje podatkov v eni ali več tabelah z edinstvenimi ključi za določanje vsake vrstice.
+Shramba tabel omogoča shranjevanje delno strukturiranih podatkov. Shramba tabel je pravzaprav zbirka podatkov NoSQL, zato vnaprej ne zahteva določene množice tabel, vendar je zasnovana za shranjevanje podatkov v eni ali več tabelah, pri čemer so za določanje posameznih vrstic uporabljeni enolični ključi.
 
-✅ Raziskujte: Preberite več o [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Raziščite: Preberite več o [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Vrstno shranjevanje
+### Shramba čakalnih vrst
 
-Vrstno shranjevanje omogoča shranjevanje sporočil velikosti do 64 KB v vrsti. Sporočila lahko dodate na konec vrste in jih preberete z začetka. Vrste shranjujejo sporočila neomejeno dolgo, dokler je na voljo prostor za shranjevanje, kar omogoča dolgoročno shranjevanje sporočil, ki jih lahko preberete, ko jih potrebujete. Na primer, če želite mesečno obdelati GPS podatke, jih lahko vsak dan dodate v vrsto, nato pa na koncu meseca obdelate vsa sporočila iz vrste.
+Shramba čakalnih vrst omogoča shranjevanje sporočil velikosti do 64 KB v čakalni vrsti. Sporočila lahko dodajate na konec čakalne vrste in jih berete z začetka. Čakalne vrste shranjujejo sporočila za nedoločen čas, dokler je na voljo prostor za shranjevanje, zato omogočajo dolgotrajno hrambo sporočil, ki jih lahko preberete, ko jih potrebujete. Če bi na primer želeli enkrat mesečno zagnati opravilo za obdelavo podatkov GPS, bi lahko vsak dan en mesec dodajali sporočila v čakalno vrsto, nato pa ob koncu meseca obdelali vsa sporočila iz nje.
 
-✅ Raziskujte: Preberite več o [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Raziščite: Preberite več o [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Datotečno shranjevanje
+### Shramba datotek
 
-Datotečno shranjevanje omogoča shranjevanje datotek v oblaku, do katerih lahko dostopajo aplikacije ali naprave prek standardnih industrijskih protokolov. Datoteke lahko zapišete v datotečno shranjevanje in ga nato priključite kot disk na vašem računalniku.
+Shramba datotek omogoča shranjevanje datotek v oblaku, z njo pa se lahko povežejo poljubne aplikacije ali naprave prek industrijskih standardnih protokolov. Datoteke lahko zapišete v shrambo datotek in jo nato priklopite kot pogon v računalniku PC ali Mac.
 
-✅ Raziskujte: Preberite več o [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Raziščite: Preberite več o [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Povežite svojo strežniško kodo s shranjevanjem
+## Povežite kodo brez strežnika s shrambo
 
-Vaša aplikacija funkcij mora zdaj vzpostaviti povezavo z blob shranjevanjem za shranjevanje sporočil iz IoT Hub. Obstajata dva načina za to:
+Aplikacija funkcij se mora zdaj povezati s shrambo blobov, da vanjo shrani sporočila iz središča IoT Hub. To lahko naredite na dva načina:
 
-* Znotraj kode funkcije se povežite z blob shranjevanjem z uporabo Python SDK za blob shranjevanje in zapišite podatke kot blob.
-* Uporabite izhodno vezavo funkcije, da povežete vrnjeno vrednost funkcije z blob shranjevanjem in samodejno shranite blob.
+* V kodi funkcije se povežite s shrambo blobov s pomočjo kompleta SDK za Python za shrambo blobov in podatke zapišite kot blobe
+* Uporabite izhodno vezavo funkcije, da povežete vrnjeno vrednost funkcije s shrambo blobov in samodejno shranite blob
 
-V tej lekciji boste uporabili Python SDK, da se naučite, kako delati z blob shranjevanjem.
+V tej lekciji boste s kompletom SDK za Python spoznali delo s shrambo blobov.
 
-![Pošiljanje GPS telemetrije iz IoT naprave v IoT Hub, nato v Azure Functions prek sprožilca dogodka Event Hub, nato pa shranjevanje v blob shranjevanje](../../../../../translated_images/sl/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Pošiljanje telemetrijskih podatkov GPS iz naprave IoT v središče IoT Hub, nato v Azure Functions prek sprožilca event hub, nato pa shranjevanje v shrambo blobov](../../../../../translated_images/sl/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Podatki bodo shranjeni kot JSON blob v naslednji obliki:
+Podatki bodo shranjeni kot blob JSON v tej obliki:
 
 ```json
 {
@@ -248,42 +250,42 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
 }
 ```
 
-### Naloga - povežite svojo strežniško kodo s shranjevanjem
+### Naloga – povežite kodo brez strežnika s shrambo
 
-1. Ustvarite Azure Storage račun. Poimenujte ga nekaj takega kot `gps<vaše ime>`.
+1. Ustvarite račun Azure Storage. Poimenujte ga na primer `gps<your name>`.
 
-    > ⚠️ Če potrebujete pomoč, si lahko ogledate [navodila za ustvarjanje računa za shranjevanje iz projekta 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje računa za shrambo iz projekta 2, lekcije 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  če jih potrebujete.
 
-    Če imate še vedno račun za shranjevanje iz prejšnjega projekta, ga lahko ponovno uporabite.
+    Če imate še vedno račun za shrambo iz prejšnjega projekta, ga lahko znova uporabite.
 
-    > 💁 Ta račun za shranjevanje boste lahko uporabili za namestitev aplikacije Azure Functions pozneje v tej lekciji.
+    > 💁 Isti račun za shrambo boste lahko pozneje v tej lekciji uporabili tudi za uvedbo aplikacije Azure Functions.
 
-1. Zaženite naslednji ukaz, da pridobite niz povezave za račun za shranjevanje:
+1. Zaženite ta ukaz, da pridobite povezovalni niz za račun za shrambo:
 
     ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-    Zamenjajte `<storage_name>` z imenom računa za shranjevanje, ki ste ga ustvarili v prejšnjem koraku.
+    Zamenjajte `<storage_name>` z imenom računa za shrambo, ki ste ga ustvarili v prejšnjem koraku.
 
-1. Dodajte nov vnos v datoteko `local.settings.json` za niz povezave vašega računa za shranjevanje, z uporabo vrednosti iz prejšnjega koraka. Poimenujte ga `STORAGE_CONNECTION_STRING`.
+1. Dodajte nov vnos v datoteko `local.settings.json` za povezovalni niz računa za shrambo in uporabite vrednost iz prejšnjega koraka. Poimenujte ga `STORAGE_CONNECTION_STRING`
 
-1. Dodajte naslednje v datoteko `requirements.txt`, da namestite Azure storage Pip pakete:
+1. V datoteko `requirements.txt` dodajte naslednje za namestitev paketov Azure Storage za Pip:
 
     ```sh
     azure-storage-blob
     ```
 
-    Namestite pakete iz te datoteke v vašem virtualnem okolju.
+    Namestite pakete iz te datoteke v svoje navidezno okolje.
 
-    > Če dobite napako, posodobite svojo različico Pip v virtualnem okolju na najnovejšo različico z naslednjim ukazom, nato poskusite znova:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. V datoteki `__init__.py` za `iot-hub-trigger` dodajte naslednje uvozne izjave:
+1. V datoteko `__init__.py` za `iot-hub-trigger`dodajte naslednje stavke za uvoz:
 
     ```python
     import json
@@ -292,9 +294,9 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    Sistem modul `json` bo uporabljen za branje in pisanje JSON, sistem modul `os` bo uporabljen za branje niza povezave, sistem modul `uuid` bo uporabljen za generiranje edinstvenega ID-ja za GPS odčitke.
+    Modul `json` system bo uporabljen za branje in zapisovanje JSON, modul `os` system bo uporabljen za branje povezovalnega niza, modul `uuid` system pa bo uporabljen za ustvarjanje enoličnega ID-ja za odčitek GPS.
 
-    Paket `azure.storage.blob` vsebuje Python SDK za delo z blob shranjevanjem.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
 1. Pred metodo `main` dodajte naslednjo pomožno funkcijo:
 
@@ -310,31 +312,31 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python blob SDK nima pomožne metode za ustvarjanje kontejnerja, če ta ne obstaja. Ta koda bo naložila niz povezave iz datoteke `local.settings.json` (ali iz nastavitev aplikacije, ko bo nameščena v oblaku), nato pa ustvarila razred `BlobServiceClient`, da bo lahko delovala z računom za blob shranjevanje. Nato bo preiskala vse kontejnerje računa za blob shranjevanje in poiskala tistega z danim imenom - če ga najde, bo vrnila razred `ContainerClient`, ki lahko deluje s kontejnerjem za ustvarjanje blobov. Če ga ne najde, bo kontejner ustvarjen in vrnjen bo odjemalec za nov kontejner.
+    SDK za blob-e v Pythonu nima pomožne metode za ustvarjanje vsebnika, če ta še ne obstaja. Ta koda bo naložila povezovalni niz iz datoteke `local.settings.json` , (ali iz nastavitev aplikacije po uvedbi v oblak), nato pa bo iz njega ustvarila razred `BlobServiceClient` za interakcijo z računom za shrambo blobov. Nato pregleda vse vsebnike v računu za shrambo blobov in poišče tistega z navedenim imenom. Če ga najde, vrne razred `ContainerClient` za interakcijo z vsebnikom in ustvarjanje blobov. Če ga ne najde, ustvari vsebnik in vrne odjemalca za novi vsebnik.
 
-    Ko je nov kontejner ustvarjen, je omogočen javni dostop za poizvedovanje blobov v kontejnerju. To bo uporabljeno v naslednji lekciji za vizualizacijo GPS podatkov na zemljevidu.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Za razliko od podatkov o vlažnosti tal želimo s to kodo shraniti vsak dogodek, zato dodajte naslednjo kodo znotraj zanke `for event in events:` v funkciji `main`, pod izjavo `logging`:
+1. Za razliko od podatkov o vlažnosti tal želimo s to kodo shraniti vsak dogodek, zato dodajte naslednjo kodo znotraj zanke `for event in events:` v funkciji `main` , pod stavkom `logging` :
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Ta koda pridobi ID naprave iz metapodatkov dogodka in ga uporabi za ustvarjanje imena bloba. Blobi se lahko shranjujejo v mapah, ID naprave pa bo uporabljen za ime mape, tako da bo vsaka naprava imela vse svoje GPS dogodke v eni mapi. Ime bloba je ta mapa, ki ji sledi ime dokumenta, ločeno s poševnicami, podobno kot poti v Linuxu in macOS (podobno tudi v Windows, vendar Windows uporablja obrnjene poševnice). Ime dokumenta je edinstven ID, ustvarjen z modulom Python `uuid`, z datotečno končnico `json`.
+    Ta koda pridobi ID naprave iz metapodatkov dogodka in ga uporabi za ustvarjanje imena bloba. Blobe je mogoče shranjevati v mape; ID naprave bo uporabljen kot ime mape, tako da bodo vsi dogodki GPS posamezne naprave v isti mapi. Ime bloba je sestavljeno iz te mape in imena dokumenta, ločenih s poševnicami naprej, podobno kot poti v sistemih Linux in macOS (pa tudi v sistemu Windows, le da ta uporablja poševnice nazaj). Ime dokumenta je enolični ID, ustvarjen z uporabo modula za Python `uuid` , vrsta datoteke pa je `json`.
 
-    Na primer, za ID naprave `gps-sensor` bi lahko ime bloba bilo `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Dodajte naslednjo kodo pod to:
+1. Spodaj dodajte to kodo:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Ta koda pridobi odjemalca kontejnerja z uporabo pomožnega razreda `get_or_create_container`, nato pa pridobi objekt odjemalca bloba z uporabo imena bloba. Ti odjemalci blobov lahko se nanašajo na obstoječe blobe ali, kot v tem primeru, na nove blobe.
+    Ta koda pridobi odjemalca vsebnika s pomočjo pomožnega razreda `get_or_create_container` in nato z uporabo imena bloba pridobi objekt odjemalca bloba. Ti odjemalci blobov se lahko nanašajo na obstoječe blobe ali, kot v tem primeru, na nov blob.
 
-1. Dodajte naslednjo kodo za tem:
+1. Za tem dodajte naslednjo kodo:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -345,20 +347,20 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
     }
     ```
 
-    To ustvari telo bloba, ki bo zapisano v blob shranjevanje. To je JSON dokument, ki vsebuje ID naprave, čas, ko je bila telemetrija poslana v IoT Hub, in GPS koordinate iz telemetrije.
+    S tem sestavite telo bloba, ki bo zapisan v shrambo blobov. Gre za dokument JSON, ki vsebuje ID naprave, čas pošiljanja telemetrije v središče IoT Hub in koordinate GPS iz telemetrije.
 
-    > 💁 Pomembno je uporabiti čas, ko je bilo sporočilo postavljeno v vrsto (enqueued time), namesto trenutnega časa, da dobimo čas, ko je bilo sporočilo poslano. Sporočilo bi lahko nekaj časa čakalo na hubu, preden ga prevzame aplikacija Functions.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Dodajte naslednje pod to kodo:
+1. Pod to kodo dodajte naslednje:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Ta koda zabeleži, da bo blob zapisan z njegovimi podrobnostmi, nato pa naloži telo bloba kot vsebino novega bloba.
+    Ta koda zabeleži, da bo blob zapisan, skupaj z njegovimi podrobnostmi, nato pa naloži telo bloba kot vsebino novega bloba.
 
-1. Zaženite aplikacijo Functions. Videli boste, da se blobi zapisujejo za vse GPS dogodke v izhodu:
+1. Zaženite aplikacijo Functions. V izpisu boste videli, da se zapisujejo blobi za vse dogodke GPS:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,26 +368,26 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Prepričajte se, da ne izvajate monitorja dogodkov IoT Hub hkrati.
+    > 💁 Pazite, da hkrati ne izvajate nadzornika dogodkov središča IoT Hub.
 
-> 💁 To kodo lahko najdete v mapi [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions).
+> 💁 To kodo najdete v mapi [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Naloga - preverite naložene blobe
+### Naloga – preverite naložene blobe
 
-1. Za ogled ustvarjenih blobov lahko uporabite [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), brezplačno orodje, ki omogoča ogled in upravljanje vaših računov za shranjevanje, ali CLI.
+1. Ustvarjene blobe si lahko ogledate z orodjem [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), brezplačnim orodjem za ogled in upravljanje računov za shrambo, ali pa prek vmesnika ukazne vrstice.
 
-    1. Za uporabo CLI najprej potrebujete ključ računa. Zaženite naslednji ukaz, da pridobite ta ključ:
+    1. Če želite uporabiti vmesnik ukazne vrstice, boste najprej potrebovali ključ računa. Zaženite naslednji ukaz, da ga pridobite:
 
         ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-        Zamenjajte `<storage_name>` z imenom računa za shranjevanje.
+        Zamenjajte `<storage_name>` z imenom računa za shrambo.
 
-        Kopirajte vrednost `key1`.
+        Copy the value of `key1`.
 
-    1. Zaženite naslednji ukaz, da prikažete blobe v kontejnerju:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
                              --account-key <key1>
         ```
 
-        Zamenjajte `<storage_name>` z imenom računa za shranjevanje in `<key1>` z vrednostjo `key1`, ki ste jo kopirali v prejšnjem koraku.
+        Zamenjajte `<storage_name>` z imenom računa za shrambo, `<key1>` z vrednostjo `key1` , ki ste jo kopirali v zadnjem koraku.
 
-        To bo prikazalo vse blobe v kontejnerju:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -417,54 +419,58 @@ Podatki bodo shranjeni kot JSON blob v naslednji obliki:
                                  --file <file_name>
         ```
 
-        Zamenjajte `<storage_name>` z imenom računa za shranjevanje in `<key1>` z vrednostjo `key1`, ki ste jo kopirali v prejšnjem koraku.
+        Zamenjajte `<storage_name>` z imenom računa za shrambo, `<key1>` z vrednostjo `key1` , ki ste jo kopirali v prejšnjem koraku.
 
-        Zamenjajte `<blob_name>` z polnim imenom iz stolpca `Name` v izhodu prejšnjega koraka, vključno z imenom mape. Zamenjajte `<file_name>` z imenom lokalne datoteke, kamor želite shraniti blob.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Ko je prenesen, lahko odprete JSON datoteko v VS Code in videli boste blob, ki vsebuje podrobnosti GPS lokacije:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Naloga - namestite svojo aplikacijo Functions v oblak
+### Naloga – uvedite aplikacijo Functions v oblak
 
-Ko vaša aplikacija Functions deluje, jo lahko namestite v oblak.
+Zdaj, ko aplikacija Functions deluje, jo lahko uvedete v oblak.
 
-1. Ustvarite novo aplikacijo Azure Functions, z uporabo računa za shranjevanje, ki ste ga ustvarili prej. Poimenujte jo nekaj takega kot `gps-sensor-` in dodajte edinstven identifikator na koncu, kot so naključne besede ali vaše ime.
+1. Ustvarite novo aplikacijo Azure Functions z računom za shrambo, ki ste ga ustvarili prej. Poimenujte jo na primer `gps-sensor-` in na koncu dodajte enolični identifikator, na primer nekaj naključnih besed ali svoje ime.
 
-    > ⚠️ Če potrebujete pomoč, si lahko ogledate [navodila za ustvarjanje aplikacije Functions iz projekta 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje aplikacije Functions iz projekta 2, lekcije 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) če jih potrebujete.
 
 1. Naložite vrednosti `IOT_HUB_CONNECTION_STRING` in `STORAGE_CONNECTION_STRING` v nastavitve aplikacije.
 
-    > ⚠️ Če potrebujete pomoč, si lahko ogledate [navodila za nalaganje nastavitev aplikacije iz projekta 2, lekcija 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings).
+    > ⚠️ Po potrebi si lahko ogledate [navodila za nalaganje nastavitev aplikacije iz projekta 2, lekcije 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) če jih potrebujete.
 
-1. Namestite svojo lokalno aplikacijo Functions v oblak.
-> ⚠️ Navodila za namestitev vaše aplikacije Functions iz projekta 2, lekcija 5, lahko najdete [tukaj](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud), če jih potrebujete.
+1. Uvedite lokalno aplikacijo Functions v oblak.
+
+    > ⚠️ Po potrebi si lahko ogledate [navodila za uvedbo aplikacije Functions iz projekta 2, lekcije 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) če jih potrebujete.
+
 ---
 
 ## 🚀 Izziv
 
-GPS podatki niso popolnoma natančni, zaznane lokacije pa so lahko oddaljene za nekaj metrov ali več, še posebej v predorih in območjih z visokimi stavbami.
+Podatki GPS niso povsem natančni, zaznane lokacije pa lahko odstopajo za nekaj metrov ali še več, zlasti v predorih in na območjih z visokimi stavbami.
 
-Razmislite, kako bi satelitska navigacija lahko premagala to težavo? Katere podatke ima vaš sat-nav, ki bi mu omogočili boljše napovedi vaše lokacije?
+Razmislite, kako bi lahko satelitska navigacija to težavo odpravila. Katere podatke ima vaš satelitski navigacijski sistem, ki bi mu omogočili natančnejše napovedi vaše lokacije?
 
-## Kviz po predavanju
+## Preverjanje znanja po predavanju
 
-[Kviz po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+[Preverjanje znanja po predavanju](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-* Preberite o strukturiranih podatkih na [strani o podatkovnih modelih na Wikipediji](https://wikipedia.org/wiki/Data_model)
-* Preberite o polstrukturiranih podatkih na [strani o polstrukturiranih podatkih na Wikipediji](https://wikipedia.org/wiki/Semi-structured_data)
-* Preberite o nestrukturiranih podatkih na [strani o nestrukturiranih podatkih na Wikipediji](https://wikipedia.org/wiki/Unstructured_data)
-* Preberite več o Azure Storage in različnih vrstah shranjevanja v [dokumentaciji Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Preberite o strukturiranih podatkih na strani [Podatkovni model na Wikipediji](https://wikipedia.org/wiki/Data_model)
+* Preberite o delno strukturiranih podatkih na strani [Delno strukturirani podatki na Wikipediji](https://wikipedia.org/wiki/Semi-structured_data)
+* Preberite o nestrukturiranih podatkih na strani [Nestrukturirani podatki na Wikipediji](https://wikipedia.org/wiki/Unstructured_data)
+* Več o shrambi Azure Storage in različnih vrstah shrambe preberite v dokumentaciji [Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Naloga
 
-[Raziskovanje funkcijskih vezav](assignment.md)
+[Raziščite vezave funkcij](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

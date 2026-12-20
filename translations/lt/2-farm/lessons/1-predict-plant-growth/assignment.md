@@ -2,21 +2,21 @@
 
 ## Instrukcijos
 
-Šioje pamokoje jūs surinkote GDD duomenis naudodami IoT jutiklį. Norint gauti gerus GDD duomenis, reikia rinkti duomenis kelias dienas. Kad galėtumėte vizualizuoti temperatūros duomenis ir apskaičiuoti GDD, galite naudoti tokias priemones kaip [Jupyter Notebooks](https://jupyter.org), kad analizuotumėte duomenis.
+Šioje pamokoje rinkote GDD duomenis naudodami IoT jutiklį. Norint gauti gerus GDD duomenis, reikia rinkti duomenis kelias dienas. Temperatūros duomenims vizualizuoti ir GDD apskaičiuoti galite naudoti tokius įrankius kaip [Jupyter Notebooks](https://jupyter.org) duomenims analizuoti.
 
-Pradėkite rinkdami duomenis kelias dienas. Turite užtikrinti, kad jūsų serverio kodas veiktų visą laiką, kol veikia jūsų IoT įrenginys, arba koreguodami energijos valdymo nustatymus, arba paleisdami kažką panašaus į [šį Python skriptą, kuris palaiko sistemą aktyvią](https://github.com/jaqsparow/keep-system-active).
+Pirmiausia rinkite duomenis kelias dienas. Turėsite užtikrinti, kad serverio kodas veiktų visą laiką, kol veikia jūsų IoT įrenginys: pakoreguokite energijos valdymo nustatymus arba paleiskite ką nors panašaus į [šį Python scenarijų, kuris neleidžia sistemai užmigti](https://github.com/jaqsparow/keep-system-active).
 
-Kai turėsite temperatūros duomenis, galite naudoti Jupyter Notebook iš šio repo, kad juos vizualizuotumėte ir apskaičiuotumėte GDD. Jupyter Notebook sujungia kodą ir instrukcijas blokais, vadinamais *celėmis*, dažniausiai Python kodu. Galite perskaityti instrukcijas, tada vykdyti kiekvieną kodo bloką po vieną. Taip pat galite redaguoti kodą. Pavyzdžiui, šiame užrašų knygelėje galite redaguoti bazinę temperatūrą, naudojamą GDD skaičiavimui jūsų augalui.
+Kai turėsite temperatūros duomenų, galėsite naudoti šioje saugykloje esantį Jupyter Notebook, kad juos vizualizuotumėte ir apskaičiuotumėte GDD. Jupyter užrašinėse kodas ir instrukcijos pateikiami blokuose, vadinamuose *langeliais*, dažnai juose pateikiamas Python kodas. Galite perskaityti instrukcijas ir vykdyti kiekvieną kodo bloką paeiliui. Taip pat galite redaguoti kodą. Pavyzdžiui, šioje užrašinėje galite pakeisti bazinę temperatūrą, naudojamą jūsų augalo GDD apskaičiuoti.
 
 1. Sukurkite aplanką pavadinimu `gdd-calculation`
 
-1. Atsisiųskite [gdd.ipynb](./code-notebook/gdd.ipynb) failą ir nukopijuokite jį į aplanką `gdd-calculation`.
+1. Atsisiųskite [gdd.ipynb](./code-notebook/gdd.ipynb) failą ir nukopijuokite jį į `gdd-calculation` aplanką.
 
-1. Nukopijuokite `temperature.csv` failą, sukurtą MQTT serverio.
+1. Nukopijuokite `temperature.csv` MQTT serverio sukurtą failą
 
-1. Sukurkite naują Python virtualią aplinką aplanke `gdd-calculation`.
+1. Sukurkite naują Python virtualiąją aplinką `gdd-calculation` aplanke.
 
-1. Įdiekite keletą pip paketų, skirtų Jupyter Notebook, kartu su bibliotekomis, reikalingomis duomenų valdymui ir vizualizavimui:
+1. Įdiekite kelis pip paketus, skirtus Jupyter užrašinėms, ir bibliotekas, kurių reikia duomenims tvarkyti bei braižyti:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Kai turėsite temperatūros duomenis, galite naudoti Jupyter Notebook iš šio r
     pip install jupyter
     ```
 
-1. Paleiskite užrašų knygelę Jupyter:
+1. Paleiskite užrašinę Jupyter aplinkoje:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter paleis ir atidarys užrašų knygelę jūsų naršyklėje. Vykdykite užrašų knygelės instrukcijas, kad vizualizuotumėte išmatuotas temperatūras ir apskaičiuotumėte augimo laipsnių dienas.
+    Jupyter pasileis ir atidarys užrašinę jūsų naršyklėje. Vykdykite užrašinėje pateiktas instrukcijas, kad vizualizuotumėte išmatuotas temperatūras ir apskaičiuotumėte augimo laipsniadienius.
 
-    ![Jupyter užrašų knygelė](../../../../../translated_images/lt/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/lt/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
-| ---------- | ------- | ---------- | ------------------- |
-| Duomenų rinkimas | Surinkti bent 2 pilnų dienų duomenys | Surinkti bent 1 pilnos dienos duomenys | Surinkti kai kurie duomenys |
-| GDD skaičiavimas | Sėkmingai paleisti užrašų knygelę ir apskaičiuoti GDD | Sėkmingai paleisti užrašų knygelę | Nepavyko paleisti užrašų knygelės |
+| Kriterijai | Puikiai | Pakankamai | Reikia patobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Duomenų rinkimas | Surinkti duomenis bent už 2 visas dienas | Surinkti duomenis bent už 1 visą dieną | Surinkti šiek tiek duomenų |
+| GDD apskaičiavimas | Sėkmingai paleista užrašinė ir apskaičiuotas GDD | Sėkmingai paleista užrašinė | Nepavyko paleisti užrašinės |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

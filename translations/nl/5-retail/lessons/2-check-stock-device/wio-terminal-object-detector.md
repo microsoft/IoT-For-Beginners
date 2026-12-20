@@ -1,46 +1,46 @@
-# Roep je objectdetector aan vanaf je IoT-apparaat - Wio Terminal
+# Je objectdetector aanroepen vanaf je IoT-apparaat - Wio Terminal
 
-Zodra je objectdetector is gepubliceerd, kan deze worden gebruikt vanaf je IoT-apparaat.
+Zodra je objectdetector is gepubliceerd, kun je deze gebruiken vanaf je IoT-apparaat.
 
-## Kopieer het project van de beeldclassifier
+## Het afbeeldingsclassificatieproject kopiëren
 
-Het grootste deel van je voorraaddetector is hetzelfde als de beeldclassifier die je in een eerdere les hebt gemaakt.
+Het grootste deel van je voorraadendetector is hetzelfde als de afbeeldingsclassificatie die je in een eerdere les hebt gemaakt.
 
-### Taak - kopieer het project van de beeldclassifier
+### Taak - het afbeeldingsclassificatieproject kopiëren
 
-1. Verbind je ArduCam met je Wio Terminal, volgens de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Sluit je ArduCam aan op je Wio Terminal volgens de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Je kunt er ook voor kiezen om de camera in een vaste positie te plaatsen, bijvoorbeeld door de kabel over een doos of blik te hangen, of de camera met dubbelzijdige tape aan een doos te bevestigen.
+    Je kunt de camera ook op een vaste plek bevestigen, bijvoorbeeld door de kabel over een doos of blikje te hangen, of de camera met dubbelzijdige tape aan een doos vast te maken.
 
-1. Maak een gloednieuw Wio Terminal-project met PlatformIO. Noem dit project `stock-counter`.
+1. Maak een volledig nieuw Wio Terminal-project met PlatformIO. Noem dit project `stock-counter`.
 
-1. Herhaal de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) om beelden van de camera vast te leggen.
+1. Herhaal de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) om afbeeldingen met de camera vast te leggen.
 
-1. Herhaal de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) om de beeldclassifier aan te roepen. Het grootste deel van deze code zal opnieuw worden gebruikt om objecten te detecteren.
+1. Herhaal de stappen uit [les 2 van het productieproject](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) om de afbeeldingsclassifier aan te roepen. Het grootste deel van deze code kan opnieuw worden gebruikt om objecten te detecteren.
 
-## Wijzig de code van een classifier naar een objectdetector
+## De code aanpassen van een classifier naar een beelddetector
 
-De code die je gebruikte om beelden te classificeren lijkt erg op de code om objecten te detecteren. Het belangrijkste verschil is de URL die wordt aangeroepen, die je hebt verkregen van Custom Vision, en de resultaten van de oproep.
+De code die je hebt gebruikt om afbeeldingen te classificeren, lijkt sterk op de code voor objectdetectie. Het belangrijkste verschil is de URL die wordt aangeroepen en die je van Custom Vision hebt gekregen, en de resultaten van die aanroep.
 
-### Taak - wijzig de code van een classifier naar een objectdetector
+### Taak - de code aanpassen van een classifier naar een beelddetector
 
-1. Voeg de volgende include-richtlijn toe aan de bovenkant van het bestand `main.cpp`:
+1. Voeg de volgende include-richtlijn toe bovenaan het `main.cpp` bestand:
 
     ```cpp
     #include <vector>
     ```
 
-1. Hernoem de functie `classifyImage` naar `detectStock`, zowel de naam van de functie als de oproep in de functie `buttonPressed`.
+1. Hernoem de `classifyImage` functie naar `detectStock`, zowel de naam van de functie als de aanroep in de `buttonPressed` functie.
 
-1. Verklaar boven de functie `detectStock` een drempelwaarde om detecties met een lage waarschijnlijkheid eruit te filteren:
+1. Boven de `detectStock` functie declareer je een drempelwaarde om detecties met een lage waarschijnlijkheid eruit te filteren:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    In tegenstelling tot een beeldclassifier die slechts één resultaat per tag retourneert, zal de objectdetector meerdere resultaten retourneren, dus alle met een lage waarschijnlijkheid moeten worden gefilterd.
+    In tegenstelling tot een afbeeldingsclassifier die slechts één resultaat per tag retourneert, retourneert de objectdetector meerdere resultaten. Resultaten met een lage waarschijnlijkheid moeten dus worden gefilterd.
 
-1. Verklaar boven de functie `detectStock` een functie om de voorspellingen te verwerken:
+1. Boven de `detectStock` functie declareer je een functie om de voorspellingen te verwerken:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ De code die je gebruikte om beelden te classificeren lijkt erg op de code om obj
     }
     ```
 
-    Deze functie neemt een lijst met voorspellingen en print ze naar de seriële monitor.
+    Deze functie neemt een lijst met voorspellingen en drukt deze af op de seriële monitor.
 
-1. Vervang in de functie `detectStock` de inhoud van de `for`-lus die door de voorspellingen loopt met het volgende:
+1. Vervang in de `detectStock` functie de inhoud van de `for` lus die de voorspellingen doorloopt door het volgende:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ De code die je gebruikte om beelden te classificeren lijkt erg op de code om obj
     processPredictions(passed_predictions);
     ```
 
-    Deze lus doorloopt de voorspellingen en vergelijkt de waarschijnlijkheid met de drempelwaarde. Alle voorspellingen met een waarschijnlijkheid hoger dan de drempelwaarde worden toegevoegd aan een `list` en doorgegeven aan de functie `processPredictions`.
+    Deze code doorloopt de voorspellingen en vergelijkt de waarschijnlijkheid met de drempelwaarde. Alle voorspellingen met een waarschijnlijkheid boven de drempelwaarde worden toegevoegd aan een `list` en doorgegeven aan de `processPredictions` functie.
 
-1. Upload en voer je code uit. Richt de camera op objecten op een plank en druk op de C-knop. Je zult de uitvoer zien in de seriële monitor:
+1. Upload en voer je code uit. Richt de camera op objecten op een plank en druk op de knop C. Je ziet de uitvoer op de seriële monitor:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ De code die je gebruikte om beelden te classificeren lijkt erg op de code om obj
     tomato paste:   35.16%
     ```
 
-    > 💁 Mogelijk moet je de `threshold` aanpassen naar een geschikte waarde voor jouw beelden.
+    > 💁 Mogelijk moet je de `threshold` aanpassen aan een geschikte waarde voor je afbeeldingen.
 
-    Je zult het beeld dat is genomen kunnen zien, en deze waarden in het tabblad **Predictions** in Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 blikken tomatenpuree op een plank met voorspellingen voor de 4 detecties van 35,8%, 33,5%, 25,7% en 16,6%](../../../../../translated_images/nl/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/nl/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Je kunt deze code vinden in de map [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal).
+> 💁 Je vindt deze code in de [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) map.
 
-😀 Je voorraadtelprogramma was een succes!
+😀 Je voorraadentellerprogramma is geslaagd!
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,24 @@
-# Pananaliksik sa mga sensor at actuator
+# Magsaliksik tungkol sa mga sensor at actuator
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Tinalakay sa araling ito ang mga sensor at actuator. Magsaliksik at ilarawan ang isang sensor at isang actuator na maaaring gamitin sa isang IoT dev kit, kabilang ang:
+Tinalakay sa araling ito ang mga sensor at actuator. Magsaliksik at maglarawan ng isang sensor at isang actuator na maaaring gamitin sa isang IoT dev kit, kabilang ang:
 
-* Ano ang ginagawa nito
-* Ang mga electronics/hardware na ginagamit sa loob
-* Kung ito ba ay analog o digital
-* Ano ang mga unit at saklaw ng mga input o sukat
+* Ang ginagawa nito
+* Ang/electronics hardware na ginagamit sa loob
+* Analog o digital ba ito
+* Ano ang mga yunit at saklaw ng mga input o sukat
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ----------------- | ------------------------ |
-| Maglarawan ng sensor | Nailarawan ang sensor na may detalyeng sumasaklaw sa lahat ng 4 na seksyon na nakalista sa itaas. | Nailarawan ang sensor, ngunit nakapagbigay lamang ng 2-3 sa mga seksyon sa itaas. | Nailarawan ang sensor, ngunit nakapagbigay lamang ng 1 sa mga seksyon sa itaas. |
-| Maglarawan ng actuator | Nailarawan ang actuator na may detalyeng sumasaklaw sa lahat ng 4 na seksyon na nakalista sa itaas. | Nailarawan ang actuator, ngunit nakapagbigay lamang ng 2-3 sa mga seksyon sa itaas. | Nailarawan ang actuator, ngunit nakapagbigay lamang ng 1 sa mga seksyon sa itaas. |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng Pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| Ilarawan ang isang sensor | Inilarawan ang isang sensor at nagbigay ng mga detalye para sa lahat ng 4 na seksyong nakalista sa itaas. | Inilarawan ang isang sensor, ngunit 2–3 lamang sa mga seksyong nasa itaas ang nailahad. | Inilarawan ang isang sensor, ngunit 1 lamang sa mga seksyong nasa itaas ang nailahad. |
+| Ilarawan ang isang actuator | Inilarawan ang isang actuator at nagbigay ng mga detalye para sa lahat ng 4 na seksyong nakalista sa itaas. | Inilarawan ang isang actuator, ngunit 2–3 lamang sa mga seksyong nasa itaas ang nailahad. | Inilarawan ang isang actuator, ngunit 1 lamang sa mga seksyong nasa itaas ang nailahad. |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

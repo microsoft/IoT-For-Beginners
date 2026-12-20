@@ -1,22 +1,22 @@
-# Vizualizacija GDD podataka pomoću Jupyter Notebooka
+# Vizualizacija podataka GDD-a pomoću Jupyter Notebooka
 
 ## Upute
 
-U ovoj lekciji prikupili ste GDD podatke pomoću IoT senzora. Da biste dobili kvalitetne GDD podatke, potrebno je prikupljati podatke tijekom više dana. Za vizualizaciju temperaturnih podataka i izračunavanje GDD-a možete koristiti alate poput [Jupyter Notebooks](https://jupyter.org) za analizu podataka.
+U ovoj ste lekciji prikupili podatke o GDD-u pomoću IoT senzora. Da biste dobili kvalitetne podatke o GDD-u, trebate prikupljati podatke tijekom više dana. Za lakšu vizualizaciju temperaturnih podataka i izračun GDD-a možete upotrijebiti alate kao što su [Jupyter Notebooks](https://jupyter.org) za analizu podataka.
 
-Započnite prikupljanjem podataka za nekoliko dana. Morate osigurati da vaš poslužiteljski kod radi cijelo vrijeme dok vaš IoT uređaj radi, bilo prilagodbom postavki upravljanja energijom ili pokretanjem nečega poput [ovog Python skripta za održavanje sustava aktivnim](https://github.com/jaqsparow/keep-system-active).
+Započnite prikupljanjem podataka tijekom nekoliko dana. Morat ćete osigurati da se kod vašeg poslužitelja neprekidno izvršava dok je vaš IoT uređaj uključen, tako da prilagodite postavke upravljanja napajanjem ili pokrenete nešto poput [ove Python skripte koja održava sustav aktivnim](https://github.com/jaqsparow/keep-system-active).
 
-Kada imate temperaturne podatke, možete koristiti Jupyter Notebook u ovom repozitoriju za njihovu vizualizaciju i izračunavanje GDD-a. Jupyter notebook kombinira kod i upute u blokovima koji se nazivaju *ćelije*, često kod u Pythonu. Možete čitati upute, a zatim pokretati svaki blok koda, blok po blok. Također možete uređivati kod. Na primjer, u ovom notebooku možete urediti osnovnu temperaturu koja se koristi za izračunavanje GDD-a za vašu biljku.
+Kad prikupite temperaturne podatke, možete upotrijebiti Jupyter Notebook iz ovog repozitorija da biste ih vizualizirali i izračunali GDD. Jupyterove bilježnice kombiniraju kod i upute u blokovima koji se nazivaju *ćelije*, u kojima se često nalazi Python kod. Možete pročitati upute, a zatim pokretati svaki blok koda, jedan po jedan. Možete i uređivati kod. Primjerice, u ovoj bilježnici možete urediti osnovnu temperaturu koja se koristi za izračun GDD-a za vašu biljku.
 
-1. Kreirajte mapu pod nazivom `gdd-calculation`
+1. Stvorite mapu pod nazivom `gdd-calculation`
 
-1. Preuzmite datoteku [gdd.ipynb](./code-notebook/gdd.ipynb) i kopirajte je u mapu `gdd-calculation`.
+1. Preuzmite datoteku [gdd.ipynb](./code-notebook/gdd.ipynb) i kopirajte je u mapu `gdd-calculation` .
 
-1. Kopirajte datoteku `temperature.csv` koju je kreirao MQTT poslužitelj.
+1. Kopirajte datoteku `temperature.csv` koju je izradio MQTT poslužitelj
 
-1. Kreirajte novi Python virtualni okoliš u mapi `gdd-calculation`.
+1. Stvorite novo virtualno okruženje za Python u mapi `gdd-calculation` .
 
-1. Instalirajte nekoliko pip paketa za Jupyter notebooke, zajedno s bibliotekama potrebnim za upravljanje i prikaz podataka:
+1. Instalirajte nekoliko paketa pip za Jupyterove bilježnice, kao i biblioteke potrebne za upravljanje podacima i njihovo prikazivanje:
 
     ```sh
     pip install --upgrade pip
@@ -25,24 +25,26 @@ Kada imate temperaturne podatke, možete koristiti Jupyter Notebook u ovom repoz
     pip install jupyter
     ```
 
-1. Pokrenite notebook u Jupyteru:
+1. Pokrenite bilježnicu u Jupyteru:
 
     ```sh
     jupyter notebook gdd.ipynb
     ```
 
-    Jupyter će se pokrenuti i otvoriti notebook u vašem pregledniku. Prođite kroz upute u notebooku kako biste vizualizirali izmjerene temperature i izračunali dane rasta (GDD).
+    Jupyter će se pokrenuti i otvoriti bilježnicu u vašem pregledniku. Slijedite upute u bilježnici da biste vizualizirali izmjerene temperature i izračunali stupanj-dane rasta.
 
-    ![Jupyter notebook](../../../../../translated_images/hr/gdd-jupyter-notebook.c5b52cf21094f158.webp)
+    ![The jupyter notebook](../../../../../translated_images/hr/gdd-jupyter-notebook.c5b52cf21094f158.webp)
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | -------- | --------------- | -------------------- |
-| Prikupljanje podataka | Prikupljeno najmanje 2 kompletna dana podataka | Prikupljen najmanje 1 kompletan dan podataka | Prikupljeno nešto podataka |
-| Izračunavanje GDD-a | Uspješno pokrenut notebook i izračunat GDD | Uspješno pokrenut notebook | Nije moguće pokrenuti notebook |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšati |
+| -------- | --------- | -------- | ----------------- |
+| Prikupljanje podataka | Prikupljena su najmanje 2 puna dana podataka | Prikupljen je najmanje 1 puni dan podataka | Prikupljeno je nešto podataka |
+| Izračun GDD-a | Bilježnica je uspješno pokrenuta i GDD je izračunat | Bilježnica je uspješno pokrenuta | Bilježnicu nije moguće pokrenuti |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakva nesporazuma ili pogrešna tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

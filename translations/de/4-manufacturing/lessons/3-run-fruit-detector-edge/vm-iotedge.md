@@ -1,10 +1,10 @@
-# Erstellen Sie eine virtuelle Maschine mit IoT Edge
+# Erstellen einer virtuellen Maschine mit IoT Edge
 
-In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der Cloud, den Sie nach Belieben konfigurieren und auf dem Sie Ihre eigene Software ausführen können.
+In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der Cloud, den Sie beliebig konfigurieren und auf dem Sie Ihre eigene Software ausführen können.
 
 > 💁 Weitere Informationen zu virtuellen Maschinen finden Sie auf der [Wikipedia-Seite zu virtuellen Maschinen](https://wikipedia.org/wiki/Virtual_machine).
 
-## Aufgabe – Einrichten einer IoT Edge-VM
+## Aufgabe – Eine IoT-Edge-VM einrichten
 
 1. Führen Sie den folgenden Befehl aus, um eine VM zu erstellen, auf der Azure IoT Edge bereits vorinstalliert ist:
 
@@ -19,19 +19,19 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Ersetzen Sie `<vm_name>` durch einen Namen für diese virtuelle Maschine. Dieser muss weltweit eindeutig sein, daher sollten Sie etwas wie `fruit-quality-detector-vm-` mit Ihrem Namen oder einem anderen Wert am Ende verwenden.
+    Ersetzen Sie `<vm_name>` durch einen Namen für diese virtuelle Maschine. Dieser muss global eindeutig sein. Verwenden Sie also etwas wie `fruit-quality-detector-vm-` mit Ihrem Namen oder einem anderen Wert am Ende.
 
-    Ersetzen Sie `<username>` und `<password>` durch einen Benutzernamen und ein Passwort, mit denen Sie sich bei der VM anmelden können. Diese müssen relativ sicher sein, daher können Sie nicht admin/password verwenden.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Ersetzen Sie `<connection_string>` durch die Verbindungszeichenfolge Ihres `fruit-quality-detector-edge` IoT Edge-Geräts.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Dadurch wird eine VM erstellt, die als `DS1 v2` virtuelle Maschine konfiguriert ist. Diese Kategorien geben an, wie leistungsstark die Maschine ist und wie viel sie daher kostet. Diese VM verfügt über 1 CPU und 3,5 GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Die aktuellen Preise für diese VMs finden Sie im [Azure Virtual Machine-Preishandbuch](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Sobald die VM erstellt wurde, wird die IoT Edge-Laufzeit automatisch installiert und so konfiguriert, dass sie sich mit Ihrem IoT Hub als Ihr `fruit-quality-detector-edge` Gerät verbindet.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Sie benötigen entweder die IP-Adresse oder den DNS-Namen der VM, um den Bildklassifikator von dort aus aufzurufen. Führen Sie den folgenden Befehl aus, um diese zu erhalten:
+1. Sie benötigen entweder die IP-Adresse oder den DNS-Namen der VM, um den Bildklassifizierer von dort aus aufzurufen. Führen Sie den folgenden Befehl aus, um diese Information abzurufen:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
                --show-details
     ```
 
-    Kopieren Sie entweder das Feld `PublicIps` oder das Feld `Fqdns`.
+    Kopieren Sie entweder den Wert des `PublicIps` Felds oder des `Fqdns` Felds.
 
-1. VMs kosten Geld. Zum Zeitpunkt der Erstellung dieses Dokuments kostet eine DS1-VM etwa 0,06 $ pro Stunde. Um die Kosten niedrig zu halten, sollten Sie die VM herunterfahren, wenn Sie sie nicht verwenden, und sie löschen, wenn Sie mit diesem Projekt fertig sind.
+1. VMs sind kostenpflichtig. Zum Zeitpunkt der Erstellung dieses Textes kostet eine DS1-VM etwa $0,06 pro Stunde. Um die Kosten niedrig zu halten, sollten Sie die VM herunterfahren, wenn Sie sie nicht verwenden, und sie löschen, sobald Sie dieses Projekt abgeschlossen haben.
 
-    Sie können Ihre VM so konfigurieren, dass sie zu einer bestimmten Zeit jeden Tag automatisch heruntergefahren wird. Das bedeutet, dass Sie, falls Sie vergessen, sie herunterzufahren, nicht für mehr Zeit als bis zum automatischen Herunterfahren abgerechnet werden. Verwenden Sie den folgenden Befehl, um dies einzustellen:
+    Sie können Ihre VM so konfigurieren, dass sie jeden Tag zu einer bestimmten Uhrzeit automatisch heruntergefahren wird. Wenn Sie also vergessen, sie herunterzufahren, werden Ihnen höchstens die Kosten bis zum automatischen Herunterfahren berechnet. Verwenden Sie den folgenden Befehl, um dies einzurichten:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -53,18 +53,18 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
 
     Ersetzen Sie `<vm_name>` durch den Namen Ihrer virtuellen Maschine.
 
-    Ersetzen Sie `<shutdown_time_utc>` durch die UTC-Zeit, zu der die VM heruntergefahren werden soll, und verwenden Sie dabei 4 Ziffern im Format HHMM. Wenn Sie beispielsweise möchten, dass die VM um Mitternacht UTC heruntergefahren wird, setzen Sie dies auf `0000`. Für 19:30 Uhr an der Westküste der USA würden Sie `0230` verwenden (19:30 Uhr an der US-Westküste entspricht 2:30 Uhr UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Ihr Bildklassifikator wird auf diesem Edge-Gerät ausgeführt und auf Port 80 (dem Standard-HTTP-Port) lauschen. Standardmäßig sind bei virtuellen Maschinen eingehende Ports blockiert, daher müssen Sie Port 80 aktivieren. Ports werden in Netzwerksicherheitsgruppen aktiviert, daher müssen Sie zuerst den Namen der Netzwerksicherheitsgruppe Ihrer VM kennen, den Sie mit dem folgenden Befehl herausfinden können:
+1. Ihr Bildklassifizierer wird auf diesem Edge-Gerät ausgeführt und lauscht auf Port 80 (der standardmäßige HTTP-Port). Eingehende Ports sind bei virtuellen Maschinen standardmäßig gesperrt. Daher müssen Sie Port 80 freigeben. Ports werden in Netzwerksicherheitsgruppen freigegeben. Zuerst müssen Sie also den Namen der Netzwerksicherheitsgruppe Ihrer VM herausfinden. Mit dem folgenden Befehl können Sie ihn abrufen:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Kopieren Sie den Wert des Feldes `Name`.
+    Kopieren Sie den Wert des `Name` Felds.
 
-1. Führen Sie den folgenden Befehl aus, um eine Regel hinzuzufügen, die Port 80 in der Netzwerksicherheitsgruppe öffnet:
+1. Führen Sie den folgenden Befehl aus, um der Netzwerksicherheitsgruppe eine Regel hinzuzufügen, die Port 80 freigibt:
 
     ```sh
     az network nsg rule create \
@@ -78,9 +78,9 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
 
     Ersetzen Sie `<nsg name>` durch den Namen der Netzwerksicherheitsgruppe aus dem vorherigen Schritt.
 
-### Aufgabe – Verwalten Sie Ihre VM, um Kosten zu reduzieren
+### Aufgabe – Ihre VM verwalten, um Kosten zu senken
 
-1. Wenn Sie Ihre VM nicht verwenden, sollten Sie sie herunterfahren. Verwenden Sie den folgenden Befehl, um die VM herunterzufahren:
+1. Wenn Sie Ihre VM nicht verwenden, sollten Sie sie herunterfahren. Verwenden Sie zum Herunterfahren der VM den folgenden Befehl:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
@@ -89,9 +89,9 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
 
     Ersetzen Sie `<vm_name>` durch den Namen Ihrer virtuellen Maschine.
 
-    > 💁 Es gibt einen Befehl `az vm stop`, der die VM stoppt, aber der Computer bleibt Ihnen zugewiesen, sodass Sie weiterhin zahlen, als ob sie noch laufen würde.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Um die VM neu zu starten, verwenden Sie den folgenden Befehl:
+1. Verwenden Sie zum Neustarten der VM den folgenden Befehl:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
@@ -100,5 +100,9 @@ In Azure können Sie eine virtuelle Maschine erstellen – einen Computer in der
 
     Ersetzen Sie `<vm_name>` durch den Namen Ihrer virtuellen Maschine.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -2,18 +2,20 @@
 
 ## Pokyny
 
-Při vytváření svého detektoru objektů jste měli na výběr z několika domén. Porovnejte, jak dobře fungují pro váš detektor zásob, a popište, která z nich přináší lepší výsledky.
+Při vytváření detektoru objektů jste si mohli vybrat z několika domén. Porovnejte, jak dobře fungují pro váš detektor skladových zásob, a popište, která poskytuje lepší výsledky.
 
-Chcete-li změnit doménu, vyberte tlačítko **Nastavení** v horním menu, zvolte novou doménu, klikněte na tlačítko **Uložit změny** a poté znovu natrénujte model. Ujistěte se, že testujete s novou iterací modelu, který byl natrénován s novou doménou.
+Chcete-li změnit doménu, vyberte tlačítko **Nastavení** v horní nabídce, vyberte novou doménu, klikněte na tlačítko **Uložit změny** a poté model znovu natrénujte. Nezapomeňte testovat novou verzi modelu natrénovanou s novou doménou.
 
-## Kritéria hodnocení
+## Hodnoticí kritéria
 
-| Kritérium | Vynikající | Přiměřené | Vyžaduje zlepšení |
-| --------- | ---------- | --------- | ----------------- |
-| Natrénování modelu s jinou doménou | Byl schopen změnit doménu a znovu natrénovat model | Byl schopen změnit doménu a znovu natrénovat model | Nebyl schopen změnit doménu nebo znovu natrénovat model |
-| Testování modelu a porovnání výsledků | Byl schopen otestovat model s různými doménami, porovnat výsledky a popsat, která je lepší | Byl schopen otestovat model s různými doménami, ale nebyl schopen porovnat výsledky a popsat, která je lepší | Nebyl schopen otestovat model s různými doménami |
+| Kritéria | Vynikající | Dostatečné | Vyžaduje zlepšení |
+| -------- | --------- | -------- | ----------------- |
+| Natrénujte model s jinou doménou | Podařilo se změnit doménu a model znovu natrénovat | Podařilo se změnit doménu a model znovu natrénovat | Nepodařilo se změnit doménu ani model znovu natrénovat |
+| Otestujte model a porovnejte výsledky | Podařilo se otestovat model s různými doménami, porovnat výsledky a popsat, která doména je lepší | Podařilo se otestovat model s různými doménami, ale nepodařilo se porovnat výsledky a popsat, která doména je lepší | Nepodařilo se otestovat model s různými doménami |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

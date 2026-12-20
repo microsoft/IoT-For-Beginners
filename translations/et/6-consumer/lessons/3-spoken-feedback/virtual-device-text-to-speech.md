@@ -1,24 +1,24 @@
-# Teksti kõneks - Virtuaalne IoT-seade
+# Kõneks teisendamine – virtuaalne IoT-seade
 
-Selles õppetunni osas kirjutad koodi, et muuta tekst kõneks, kasutades kõneteenust.
+Selles õppetunni osas kirjutad koodi, mis teisendab teksti kõneteenuse abil kõneks.
 
-## Teksti muutmine kõneks
+## Teksti kõneks teisendamine
 
-Kõneteenuste SDK, mida kasutasid eelmises õppetunnis kõne tekstiks muutmiseks, saab kasutada ka teksti tagasi kõneks muutmiseks. Kõne taotlemisel tuleb määrata hääl, mida kasutada, kuna kõnet saab genereerida mitmesuguste erinevate häältega.
+Eelmises õppetunnis kasutatud kõneteenuste SDK-d, millega teisendasid kõne tekstiks, saab kasutada ka teksti kõneks teisendamiseks. Kõne taotlemisel tuleb määrata kasutatav hääl, sest kõnet saab genereerida mitme erineva häälega.
 
-Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saad nimekirja iga keele toetatud häältest.
+Iga keel toetab mitut erinevat häält ning iga keele toetatud häälte loendi leiad kõneteenuste SDK-st.
 
-### Ülesanne - teksti muutmine kõneks
+### Ülesanne – teksti kõneks teisendamine
 
-1. Ava projekt `smart-timer` VS Code'is ja veendu, et virtuaalne keskkond on terminalis laaditud.
+1. Ava `smart-timer` projekt VS Codes ning veendu, et terminalis on virtuaalkeskkond aktiveeritud.
 
-1. Impordi `SpeechSynthesizer` paketist `azure.cognitiveservices.speech`, lisades selle olemasolevatele importidele:
+1. Impordi `SpeechSynthesizer` paketist `azure.cognitiveservices.speech` lisades selle olemasolevate importide juurde:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Loo `say` funktsiooni kohal kõnekonfiguratsioon, mida kasutada kõnesüntesaatoriga:
+1. Loo `say` funktsiooni kohale kõnesüntesaatoriga kasutamiseks mõeldud kõne konfiguratsioon:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saad nimekirja iga ke
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    See kasutab sama API-võtit, asukohta ja keelt, mida kasutas äratundja.
+    See kasutab sama API-võtit, asukohta ja keelt, mida kasutati kõnetuvastajas.
 
-1. Lisa sellele alla järgmine kood, et saada hääl ja määrata see kõnekonfiguratsioonile:
+1. Lisa selle alla järgmine kood, et hankida hääl ja määrata see kõne konfiguratsioonis:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saad nimekirja iga ke
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    See hangib nimekirja kõigist saadaolevatest häältest ja leiab esimese hääle, mis vastab kasutatavale keelele.
+    See hangib kõigi saadaolevate häälte loendi ja leiab seejärel esimese hääle, mis vastab kasutatavale keelele.
 
-    > 💁 Saad täieliku nimekirja toetatud häältest [Microsoft Docs'i keele ja hääle toe dokumentatsioonist](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Kui soovid kasutada konkreetset häält, siis võid selle funktsiooni eemaldada ja määrata hääle nime dokumentatsioonist. Näiteks:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Uuenda `say` funktsiooni sisu, et genereerida SSML vastuse jaoks:
+1. Uuenda `say` funktsiooni sisu, et genereerida vastuse jaoks SSML:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saad nimekirja iga ke
     ssml += '</speak>'
     ```
 
-1. Selle alla peata kõnetuvastus, räägi SSML, ja seejärel käivita tuvastus uuesti:
+1. Peata seejärel kõnetuvastus, esita SSML ja käivita tuvastus uuesti:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Iga keel toetab erinevaid hääli, ja kõneteenuste SDK-st saad nimekirja iga ke
     recognizer.start_continuous_recognition()
     ```
 
-    Tuvastus peatatakse, kui tekst räägitakse, et vältida taimeri käivitamise teate tuvastamist, LUIS-i saatmist ja võimaliku uue taimeri seadistamise tõlgendamist.
+    Tuvastus peatatakse teksti esitamise ajaks, et taimeri käivitumisest teatamist ei tuvastataks, LUIS-ile ei saadetaks ega tõlgendataks uue taimeri seadmise taotlusena.
 
-    > 💁 Saad seda testida, kommenteerides välja read, mis peatavad ja taaskäivitavad tuvastuse. Sea üks taimer ja võid avastada, et teade seab uue taimeri, mis põhjustab uue teate, mis seab uue taimeri, ja nii edasi lõputult!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Käivita rakendus ja veendu, et funktsioonirakendus töötab samuti. Sea mõned taimerid ja kuuled kõne vastust, mis ütleb, et sinu taimer on seadistatud, ning teist kõne vastust, kui taimer on lõppenud.
+1. Käivita rakendus ja veendu, et funktsioonirakendus samuti töötab. Sea mõned taimerid: kuuled suulist teadet, et taimer on seatud, ja teist teadet, kui taimer saab täis.
 
-> 💁 Selle koodi leiad kaustast [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Selle koodi leiad [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) kaustast.
 
-😀 Sinu taimeriprogramm oli edukas!
+😀 Sinu taimeriprogramm töötas edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

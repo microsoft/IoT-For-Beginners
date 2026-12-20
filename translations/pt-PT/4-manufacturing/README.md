@@ -1,27 +1,31 @@
-# Fabrico e processamento - usar IoT para melhorar o processamento de alimentos
+# Fabrico e processamento — utilizar a IoT para melhorar o processamento dos alimentos
 
-Quando os alimentos chegam a um centro de distribuição ou unidade de processamento, nem sempre são enviados diretamente para os supermercados. Muitas vezes, os alimentos passam por várias etapas de processamento, como a classificação por qualidade. Este era um processo que costumava ser manual - começava no campo, quando os trabalhadores colhiam apenas os frutos maduros, e depois, na fábrica, os frutos passavam por uma esteira transportadora, onde os funcionários removiam manualmente os frutos machucados ou podres. Tendo eu próprio colhido e classificado morangos como trabalho de verão durante a escola, posso confirmar que não é uma tarefa agradável.
+Quando os alimentos chegam a um centro logístico ou a uma unidade de processamento, nem sempre são enviados diretamente para os supermercados. Muitas vezes, os alimentos passam por várias etapas de processamento, como a triagem por qualidade. Antigamente, este processo era manual: começava no campo, onde os trabalhadores só colhiam os frutos maduros; depois, na fábrica, os frutos eram transportados num tapete rolante e os funcionários retiravam manualmente os que estavam pisados ou podres. Tendo eu próprio colhido e selecionado morangos num emprego de verão durante a época escolar, posso garantir que não é um trabalho agradável.
 
-Configurações mais modernas dependem de IoT para a classificação. Alguns dos primeiros dispositivos, como os classificadores da [Weco](https://wecotek.com), utilizam sensores óticos para detetar a qualidade dos produtos, rejeitando, por exemplo, tomates verdes. Estes dispositivos podem ser utilizados em colhedoras na própria quinta ou em unidades de processamento.
+As instalações mais modernas recorrem à IoT para fazer a triagem. Alguns dos primeiros dispositivos, como os selecionadores da [Weco](https://wecotek.com) utilizam sensores óticos para detetar a qualidade dos produtos agrícolas, rejeitando, por exemplo, os tomates verdes. Estes dispositivos podem ser instalados nas próprias máquinas de colheita, na exploração agrícola, ou em unidades de processamento.
 
-À medida que se fazem avanços na Inteligência Artificial (IA) e no Machine Learning (ML), estas máquinas podem tornar-se mais sofisticadas, utilizando modelos de ML treinados para distinguir entre frutos e objetos estranhos, como pedras, terra ou insetos. Estes modelos também podem ser treinados para detetar a qualidade dos frutos, não apenas frutos machucados, mas também sinais precoces de doenças ou outros problemas nas colheitas.
+À medida que a Inteligência Artificial (IA) e a Aprendizagem Automática (AA)evoluem, estas máquinas podem tornar-se mais avançadas, utilizando modelos de AA treinados para distinguir frutos de objetos estranhos, como pedras, terra ou insetos. Estes modelos também podem ser treinados para detetar a qualidade dos frutos, não só frutos pisados, mas também sinais precoces de doenças ou de outros problemas nas culturas.
 
-> 🎓 O termo *modelo de ML* refere-se ao resultado do treino de software de machine learning com um conjunto de dados. Por exemplo, pode treinar um modelo de ML para distinguir entre tomates maduros e verdes, e depois usar o modelo em novas imagens para verificar se os tomates estão maduros ou não.
+> 🎓 O termo *modelo de AA* refere-se ao resultado do treino de software de aprendizagem automática com um conjunto de dados. Por exemplo, pode treinar um modelo de AA para distinguir tomates maduros de tomates verdes e, em seguida, utilizar o modelo em novas imagens para verificar se os tomates estão maduros.
 
-Nestes 4 módulos, aprenderá como treinar modelos de IA baseados em imagens para detetar a qualidade dos frutos, como utilizá-los a partir de um dispositivo IoT e como executá-los na edge - ou seja, diretamente num dispositivo IoT em vez de na cloud.
+Nestas 4 aulas, vai aprender a treinar modelos de IA baseados em imagens para detetar a qualidade dos frutos, a utilizá-los a partir de um dispositivo IoT e a executá-los na periferia — ou seja, num dispositivo IoT, em vez de na nuvem.
 
-> 💁 Estes módulos utilizarão alguns recursos na cloud. Se não concluir todos os módulos deste projeto, certifique-se de que [limpa o seu projeto](../clean-up.md).
+> 💁 Estas aulas utilizarão alguns recursos na nuvem. Se não concluir todas as aulas deste projeto, certifique-se de [limpar o seu projeto](../clean-up.md).
 
 ## Tópicos
 
-1. [Treinar um detetor de qualidade de frutos](./lessons/1-train-fruit-detector/README.md)
+1. [Treinar um detetor da qualidade dos frutos](./lessons/1-train-fruit-detector/README.md)
 1. [Verificar a qualidade dos frutos a partir de um dispositivo IoT](./lessons/2-check-fruit-from-device/README.md)
-1. [Executar o seu detetor de frutos na edge](./lessons/3-run-fruit-detector-edge/README.md)
-1. [Acionar a deteção de qualidade de frutos a partir de um sensor](./lessons/4-trigger-fruit-detector/README.md)
+1. [Executar o seu detetor de frutos na periferia](./lessons/3-run-fruit-detector-edge/README.md)
+1. [Acionar a deteção da qualidade dos frutos a partir de um sensor](./lessons/4-trigger-fruit-detector/README.md)
 
 ## Créditos
 
-Todos os módulos foram escritos com ♥️ por [Jen Fox](https://github.com/jenfoxbot) e [Jim Bennett](https://GitHub.com/JimBobBennett)
+Todas as aulas foram escritas com ♥️ por [Jen Fox](https://github.com/jenfoxbot) e [Jim Bennett](https://GitHub.com/JimBobBennett)
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

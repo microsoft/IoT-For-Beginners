@@ -2,59 +2,59 @@
 
 ![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-22.6148ea28500d9e00.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-## Quiz før forelesning
+## Quiz før leksjonen
 
-[Quiz før forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
+[Quiz før leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/43)
 
 ## Introduksjon
 
-I forrige leksjon konverterte du tale til tekst. For at dette skal kunne brukes til å programmere en smart timer, må koden din forstå hva som ble sagt. Du kunne anta at brukeren vil si en fast frase, som "Sett en 3-minutters timer", og analysere den uttrykket for å finne ut hvor lenge timeren skal være, men dette er ikke veldig brukervennlig. Hvis en bruker sier "Sett en timer for 3 minutter", ville du eller jeg forstå hva de mener, men koden din ville ikke, da den forventer en fast frase.
+I forrige leksjon konverterte du tale til tekst. For at dette skal kunne brukes til å programmere en smart tidsur, må koden din forstå hva som ble sagt. Du kan anta at brukeren sier en fast frase, for eksempel «Still inn en tidsur på 3 minutter», og analysere uttrykket for å finne ut hvor lenge tidsuret skal gå, men dette er ikke særlig brukervennlig. Hvis en bruker sier «Still inn en tidsur på 3 minutter», ville du eller jeg forstått hva de mener, men ikke koden din. Den ville forventet en fast frase.
 
-Dette er hvor språkforståelse kommer inn, ved å bruke AI-modeller til å tolke tekst og returnere de nødvendige detaljene, for eksempel å kunne ta både "Sett en 3-minutters timer" og "Sett en timer for 3 minutter", og forstå at en timer er nødvendig for 3 minutter.
+Det er her språkforståelse kommer inn, ved å bruke KI-modeller til å tolke tekst og returnere nødvendige detaljer. Den kan for eksempel forstå både «Still inn en tidsur på 3 minutter» og «Still inn en tidsur i 3 minutter», og forstå at det skal stilles inn en tidsur på 3 minutter.
 
-I denne leksjonen vil du lære om språkforståelsesmodeller, hvordan du lager dem, trener dem og bruker dem i koden din.
+I denne leksjonen lærer du om språkforståelsesmodeller, hvordan du oppretter og trener dem, og hvordan du bruker dem fra koden din.
 
-I denne leksjonen dekker vi:
+I denne leksjonen går vi gjennom:
 
-* [Språkforståelse](../../../../../6-consumer/lessons/2-language-understanding)
-* [Opprett en språkforståelsesmodell](../../../../../6-consumer/lessons/2-language-understanding)
-* [Intensjoner og enheter](../../../../../6-consumer/lessons/2-language-understanding)
-* [Bruk språkforståelsesmodellen](../../../../../6-consumer/lessons/2-language-understanding)
+* [Språkforståelse](#language-understanding)
+* [Opprette en språkforståelsesmodell](#create-a-language-understanding-model)
+* [Intensjoner og entiteter](#intents-and-entities)
+* [Bruke språkforståelsesmodellen](#use-the-language-understanding-model)
 
 ## Språkforståelse
 
-Mennesker har brukt språk til å kommunisere i hundretusenvis av år. Vi kommuniserer med ord, lyder eller handlinger og forstår hva som blir sagt, både betydningen av ordene, lydene eller handlingene, men også deres kontekst. Vi forstår oppriktighet og sarkasme, som gjør at de samme ordene kan bety forskjellige ting avhengig av tonen i stemmen vår.
+Mennesker har brukt språk til å kommunisere i hundretusenvis av år. Vi kommuniserer med ord, lyder eller handlinger og forstår det som blir sagt – både betydningen av ordene, lydene eller handlingene, og konteksten. Vi forstår oppriktighet og sarkasme, slik at de samme ordene kan bety forskjellige ting avhengig av tonefallet.
 
-✅ Tenk på noen av samtalene du har hatt nylig. Hvor mye av samtalen ville være vanskelig for en datamaskin å forstå fordi den trenger kontekst?
+✅ Tenk på noen samtaler du nylig har hatt. Hvor mye av samtalen ville vært vanskelig for en datamaskin å forstå fordi den trenger kontekst?
 
-Språkforståelse, også kalt naturlig språkforståelse, er en del av et felt innen kunstig intelligens kalt naturlig språkbehandling (eller NLP), og handler om leseforståelse, å prøve å forstå detaljene i ord eller setninger. Hvis du bruker en stemmeassistent som Alexa eller Siri, har du brukt språkforståelsestjenester. Dette er AI-tjenestene bak kulissene som konverterer "Alexa, spill det nyeste albumet til Taylor Swift" til at datteren min danser rundt i stuen til favorittlåtene sine.
+Språkforståelse, også kalt naturlig språkforståelse, er en del av et felt innen kunstig intelligens som kalles naturlig språkbehandling (eller NLP), og handler om leseforståelse og om å prøve å forstå betydningen av ord eller setninger. Hvis du bruker en taleassistent som Alexa eller Siri, har du brukt språkforståelsestjenester. Dette er KI-tjenestene som jobber i bakgrunnen og gjør «Alexa, spill det nyeste albumet til Taylor Swift» om til at datteren min danser rundt i stua til favorittlåtene sine.
 
-> 💁 Datamaskiner, til tross for alle sine fremskritt, har fortsatt en lang vei å gå for virkelig å forstå tekst. Når vi refererer til språkforståelse med datamaskiner, mener vi ikke noe i nærheten av så avansert som menneskelig kommunikasjon, men heller å ta noen ord og trekke ut nøkkeldetaljer.
+> 💁 Til tross for alle fremskrittene har datamaskiner fortsatt en lang vei å gå før de virkelig kan forstå tekst. Når vi snakker om språkforståelse med datamaskiner, mener vi ikke noe i nærheten av så avansert som menneskelig kommunikasjon. Vi mener å ta noen ord og hente ut viktige detaljer.
 
-Som mennesker forstår vi språk uten egentlig å tenke over det. Hvis jeg ba en annen person om å "spille det nyeste albumet til Taylor Swift", ville de instinktivt vite hva jeg mente. For en datamaskin er dette vanskeligere. Den må ta ordene, konvertert fra tale til tekst, og finne ut følgende informasjon:
+Som mennesker forstår vi språk uten å tenke særlig over det. Hvis jeg ba et annet menneske om å «spille det nyeste albumet til Taylor Swift», ville det intuitivt forstå hva jeg mente. For en datamaskin er dette vanskeligere. Den må ta ordene, som er konvertert fra tale til tekst, og finne ut følgende informasjon:
 
-* Musikk må spilles
+* Musikk skal spilles av
 * Musikken er av artisten Taylor Swift
-* Den spesifikke musikken er et helt album med flere spor i rekkefølge
-* Taylor Swift har mange album, så de må sorteres kronologisk, og det nyeste er det som kreves
+* Det er snakk om et helt album med flere låter i rekkefølge
+* Taylor Swift har mange album, så de må sorteres kronologisk, og det nyeste albumet er det som ønskes
 
-✅ Tenk på noen andre setninger du har sagt når du har kommet med forespørsler, som å bestille kaffe eller be et familiemedlem om å gi deg noe. Prøv å bryte dem ned i de detaljene en datamaskin ville trenge å trekke ut for å forstå setningen.
+✅ Tenk på andre setninger du har brukt når du har bedt om noe, for eksempel når du bestiller kaffe eller ber et familiemedlem om å sende deg noe. Prøv å dele dem opp i den informasjonen en datamaskin må hente ut for å forstå setningen.
 
-Språkforståelsesmodeller er AI-modeller som er trent til å trekke ut visse detaljer fra språk, og deretter trenes for spesifikke oppgaver ved hjelp av overføringslæring, på samme måte som du trente en Custom Vision-modell ved hjelp av et lite sett med bilder. Du kan ta en modell og deretter trene den med teksten du vil at den skal forstå.
+Språkforståelsesmodeller er KI-modeller som trenes til å hente ut bestemte detaljer fra språk, og deretter trenes for bestemte oppgaver ved hjelp av overføringslæring, på samme måte som du trente en Custom Vision-modell med et lite sett bilder. Du kan ta en modell og trene den med teksten du vil at den skal forstå.
 
-## Opprett en språkforståelsesmodell
+## Opprette en språkforståelsesmodell
 
 ![LUIS-logoen](../../../../../translated_images/no/luis-logo.5cb4f3e88c020ee6.webp)
 
 Du kan opprette språkforståelsesmodeller ved hjelp av LUIS, en språkforståelsestjeneste fra Microsoft som er en del av Cognitive Services.
 
-### Oppgave - opprett en forfatterressurs
+### Oppgave – opprett en redigeringsressurs
 
-For å bruke LUIS, må du opprette en forfatterressurs.
+For å bruke LUIS må du opprette en redigeringsressurs.
 
-1. Bruk følgende kommando for å opprette en forfatterressurs i ressursgruppen din `smart-timer`:
+1. Bruk følgende kommando til å opprette en redigeringsressurs i `smart-timer` ressursgruppen din:
 
     ```python
     az cognitiveservices account create --name smart-timer-luis-authoring \
@@ -67,7 +67,7 @@ For å bruke LUIS, må du opprette en forfatterressurs.
 
     Erstatt `<location>` med plasseringen du brukte da du opprettet ressursgruppen.
 
-    > ⚠️ LUIS er ikke tilgjengelig i alle regioner, så hvis du får følgende feil:
+    > ⚠️ LUIS isn't available in all regions, so if you get the following error:
     >
     > ```output
     > InvalidApiSetId: The account type 'LUIS.Authoring' is either invalid or unavailable in given region.
@@ -75,126 +75,127 @@ For å bruke LUIS, må du opprette en forfatterressurs.
     >
     > velg en annen region.
 
-    Dette vil opprette en gratis LUIS-forfatterressurs.
+    This will create a free-tier LUIS authoring resource.
 
-### Oppgave - opprett en språkforståelsesapp
+### Oppgave – opprett en språkforståelsesapp
 
-1. Åpne LUIS-portalen på [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) i nettleseren din, og logg inn med den samme kontoen du har brukt for Azure.
+1. Åpne LUIS-portalen på [luis.ai](https://luis.ai?WT.mc_id=academic-17441-jabenn) i nettleseren, og logg på med den samme kontoen som du har brukt for Azure.
 
-1. Følg instruksjonene i dialogen for å velge Azure-abonnementet ditt, og velg deretter ressursen `smart-timer-luis-authoring` som du nettopp har opprettet.
+1. Følg instruksjonene i dialogboksen for å velge Azure-abonnementet ditt, og velg deretter `smart-timer-luis-authoring` ressursen du nettopp opprettet.
 
-1. Fra listen *Conversation apps*, velg knappen **New app** for å opprette en ny applikasjon. Navngi den nye appen `smart-timer`, og sett *Culture* til språket ditt.
+1. Fra listen *Conversation apps* velger du **New app** -knappen for å opprette en ny app. Gi den nye appen navnet `smart-timer`, og angi *Culture* til språket ditt.
 
-    > 💁 Det er et felt for en prediksjonsressurs. Du kan opprette en annen ressurs bare for prediksjon, men den gratis forfatterressursen tillater 1 000 prediksjoner per måned, noe som bør være nok for utvikling, så du kan la dette stå tomt.
+    > 💁 Det finnes et felt for en prediksjonsressurs. Du kan opprette en egen ressurs for prediksjon, men den gratis redigeringsressursen tillater 1000 prediksjoner i måneden, noe som bør være nok under utviklingen. Du kan derfor la feltet stå tomt.
 
-1. Les gjennom veiledningen som vises når du oppretter appen for å få en forståelse av trinnene du må ta for å trene språkforståelsesmodellen. Lukk denne veiledningen når du er ferdig.
+1. Les gjennom veiledningen som vises når du har opprettet appen, for å få en forståelse av trinnene du må gjennomføre for å trene språkforståelsesmodellen. Lukk veiledningen når du er ferdig.
 
-## Intensjoner og enheter
+## Intensjoner og entiteter
 
-Språkforståelse er basert på *intensjoner* og *enheter*. Intensjoner er hva ordene har som hensikt, for eksempel å spille musikk, sette en timer eller bestille mat. Enheter er hva intensjonen refererer til, som albumet, lengden på timeren eller typen mat. Hver setning som modellen tolker, bør ha minst én intensjon, og eventuelt én eller flere enheter.
+Språkforståelse bygger på *intensjoner* og *entiteter*. Intensjoner beskriver hva ordene uttrykker, for eksempel å spille musikk, stille inn en tidsur eller bestille mat. Entiteter er det intensjonen viser til, for eksempel albumet, varigheten på tidsuret eller typen mat. Hver setning modellen tolker, bør ha minst én intensjon og kan eventuelt ha én eller flere entiteter.
 
 Noen eksempler:
 
-| Setning                                             | Intensjon        | Enheter                                    |
+| Setning                                            | Intensjon           | Entiteter                                   |
 | --------------------------------------------------- | ---------------- | ------------------------------------------ |
-| "Spill det nyeste albumet til Taylor Swift"         | *spill musikk*   | *det nyeste albumet til Taylor Swift*      |
-| "Sett en 3-minutters timer"                         | *sett en timer*  | *3 minutter*                               |
-| "Avbryt timeren min"                                | *avbryt en timer*| Ingen                                      |
-| "Bestill 3 store pizzaer med ananas og en cæsarsalat" | *bestill mat*    | *3 store pizzaer med ananas*, *cæsarsalat* |
+| «Spill det nyeste albumet til Taylor Swift»             | *spill musikk*     | *det nyeste albumet til Taylor Swift*         |
+| «Still inn en tidsur på 3 minutter»                              | *still inn en tidsur*    | *3 minutter*                                |
+| «Avbryt tidsuret mitt»                                   | *avbryt en tidsur* | Ingen                                       |
+| «Bestill 3 store pizzaer med ananas og en cæsarsalat» | *bestill mat*     | *3 store pizzaer med ananas*, *cæsarsalat* |
 
-✅ Med setningene du tenkte på tidligere, hva ville være intensjonen og eventuelle enheter i den setningen?
+✅ Med setningene du tenkte på tidligere, hva er intensjonen og eventuelle entiteter i setningen?
 
-For å trene LUIS, må du først sette enhetene. Disse kan være en fast liste med termer, eller læres fra teksten. For eksempel kan du gi en fast liste med mat tilgjengelig fra menyen din, med variasjoner (eller synonymer) av hvert ord, som *aubergine* og *eggplant* som variasjoner av *aubergine*. LUIS har også forhåndsbygde enheter som kan brukes, som tall og steder.
+For å trene LUIS angir du først entitetene. Disse kan være en fast liste med termer eller læres fra teksten. Du kan for eksempel oppgi en fast liste over matvarer som finnes på menyen, med varianter (eller synonymer) for hvert ord, for eksempel *eggplante* og *aubergine* som varianter av *aubergine*. LUIS har også forhåndsbygde entiteter som kan brukes, for eksempel tall og steder.
 
-For å sette en timer, kan du ha én enhet som bruker forhåndsbygde tall-enheter for tiden, og en annen for enhetene, som minutter og sekunder. Hver enhet vil ha flere variasjoner for å dekke entalls- og flertallsformer - som minutt og minutter.
+Når du skal stille inn en tidsur, kan du ha én entitet som bruker de forhåndsbygde tallentitetene for tiden, og en annen for enhetene, for eksempel minutter og sekunder. Hver enhet kan ha flere varianter for entalls- og flertallsformene – for eksempel minutt og minutter.
 
-Når enhetene er definert, oppretter du intensjoner. Disse læres av modellen basert på eksempels setninger som du gir (kjent som ytringer). For eksempel, for en *sett timer*-intensjon, kan du gi følgende setninger:
+Når entitetene er definert, oppretter du intensjoner. Modellen lærer disse ut fra eksempelsetninger du oppgir, (kjent som ytringer). For eksempel kan du for en *still inn tidsur* -intensjon oppgi følgende setninger:
 
-* `sett en 1-sekunds timer`
-* `sett en timer for 1 minutt og 12 sekunder`
-* `sett en timer for 3 minutter`
-* `sett en 9-minutters 30-sekunders timer`
+* `set a 1 second timer`
+* `set a timer for 1 minute and 12 seconds`
+* `set a timer for 3 minutes`
+* `set a 9 minute 30 second timer`
 
-Du forteller deretter LUIS hvilke deler av disse setningene som samsvarer med enhetene:
+Deretter forteller du LUIS hvilke deler av setningene som tilsvarer entitetene:
 
-![Setningen sett en timer for 1 minutt og 12 sekunder delt inn i enheter](../../../../../translated_images/no/sentence-as-intent-entities.301401696f992259.webp)
+![Setningen «still inn en tidsur på 1 minutt og 12 sekunder», delt opp i entiteter](../../../../../translated_images/no/sentence-as-intent-entities.301401696f992259.webp)
 
-Setningen `sett en timer for 1 minutt og 12 sekunder` har intensjonen `sett timer`. Den har også 2 enheter med 2 verdier hver:
+Setningen `set a timer for 1 minute and 12 seconds` har intensjonen `set timer`. Den har også to entiteter med to verdier hver:
 
-|            | tid  | enhet  |
+|            | tid | enhet   |
 | ---------- | ---: | ------ |
 | 1 minutt   | 1    | minutt |
-| 12 sekunder| 12   | sekund |
+| 12 sekunder | 12   | sekund |
 
-For å trene en god modell, trenger du et utvalg av forskjellige eksempels setninger for å dekke de mange forskjellige måtene noen kan be om det samme.
+For å trene en god modell trenger du et utvalg forskjellige eksempelsetninger som dekker de mange måtene folk kan be om det samme på.
 
-> 💁 Som med enhver AI-modell, jo mer data og jo mer nøyaktige data du bruker til å trene, desto bedre blir modellen.
+> 💁 Som med alle KI-modeller blir modellen bedre jo mer data du bruker til treningen, og jo mer nøyaktige dataene er.
 
-✅ Tenk på de forskjellige måtene du kan be om det samme og forvente at en person forstår.
+✅ Tenk på de forskjellige måtene du kan be om det samme på og forvente at et menneske skal forstå.
 
-### Oppgave - legg til enheter i språkforståelsesmodellen
+### Oppgave – legg til entiteter i språkforståelsesmodellene
 
-For timeren må du legge til 2 enheter - én for tidsenheten (minutter eller sekunder), og én for antall minutter eller sekunder.
+For tidsuret må du legge til to entiteter – én for tidsenheten, (minutter eller sekunder), og én for antall minutter eller sekunder.
 
-Du finner instruksjoner for bruk av LUIS-portalen i [Quickstart: Build your app in LUIS portal-dokumentasjonen på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
+Du finner instruksjoner for bruk av LUIS-portalen i [hurtigstartveiledningen «Build your app in LUIS portal» i dokumentasjonen på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/luis-get-started-create-app?WT.mc_id=academic-17441-jabenn).
 
-1. Fra LUIS-portalen, velg fanen *Entities* og legg til den forhåndsbygde enheten *number* ved å velge knappen **Add prebuilt entity**, og deretter velge *number* fra listen.
+1. Velg *Entities* -fanen i LUIS-portalen, og legg til den forhåndsbygde entiteten *number* ved å velge knappen **Add prebuilt entity** og deretter velge *number* fra listen.
 
-1. Opprett en ny enhet for tidsenheten ved å bruke knappen **Create**. Navngi enheten `time unit` og sett typen til *List*. Legg til verdier for `minute` og `second` i listen *Normalized values*, og legg til entalls- og flertallsformene i listen *synonyms*. Trykk `return` etter å ha lagt til hvert synonym for å legge det til i listen.
+1. Opprett en ny entitet for tidsenheten ved hjelp av knappen **Create** . Gi entiteten navnet `time unit` og angi typen *List*. Legg til verdiene `minute` og `second` i listen *Normalized values* , og legg til entalls- og flertallsformene i listen *synonyms* . Trykk `return` etter at du har lagt til hvert synonym, for å legge det til i listen.
 
-    | Normalisert verdi | Synonymer       |
-    | ----------------- | --------------- |
-    | minutt            | minutt, minutter|
-    | sekund            | sekund, sekunder|
+    | Normalisert verdi | Synonymer        |
+    | ---------------- | --------------- |
+    | minutt           | minutt, minutter |
+    | sekund           | sekund, sekunder |
 
-### Oppgave - legg til intensjoner i språkforståelsesmodellen
+### Oppgave – legg til intensjoner i språkforståelsesmodellene
 
-1. Fra fanen *Intents*, velg knappen **Create** for å opprette en ny intensjon. Navngi denne intensjonen `set timer`.
+1. Velg *Intents* -fanen, og velg knappen **Create** for å opprette en ny intensjon. Gi denne intensjonen navnet `set timer`.
 
-1. I eksemplene, skriv inn forskjellige måter å sette en timer på ved hjelp av både minutter, sekunder og kombinasjoner av minutter og sekunder. Eksempler kan være:
+1. Skriv inn ulike måter å stille inn en tidsur på i eksemplene. Bruk både minutter, sekunder og kombinasjoner av minutter og sekunder. Eksempler kan være:
 
-    * `sett en 1-sekunds timer`
-    * `sett en 4-minutters timer`
-    * `sett en fire-minutters seks-sekunders timer`
-    * `sett en 9-minutters 30-sekunders timer`
-    * `sett en timer for 1 minutt og 12 sekunder`
-    * `sett en timer for 3 minutter`
-    * `sett en timer for 3 minutter og 1 sekund`
-    * `sett en timer for tre minutter og ett sekund`
-    * `sett en timer for 1 minutt og 1 sekund`
-    * `sett en timer for 30 sekunder`
-    * `sett en timer for 1 sekund`
+    * `set a 1 second timer`
+    * `set a 4 minute timer`
+    * `set a four minute six second timer`
+    * `set a 9 minute 30 second timer`
+    * `set a timer for 1 minute and 12 seconds`
+    * `set a timer for 3 minutes`
+    * `set a timer for 3 minutes and 1 second`
+    * `set a timer for three minutes and one second`
+    * `set a timer for 1 minute and 1 second`
+    * `set a timer for 30 seconds`
+    * `set a timer for 1 second`
 
-    Bland tall som ord og numeriske verdier slik at modellen lærer å håndtere begge deler.
+    Varier mellom å skrive tall med bokstaver og sifre, slik at modellen lærer å håndtere begge deler.
 
-1. Når du skriver inn hvert eksempel, vil LUIS begynne å oppdage enheter og understreke og merke dem den finner.
+1. Når du skriver inn hvert eksempel, begynner LUIS å oppdage entiteter og understreker og merker dem den finner.
 
     ![Eksemplene med tallene og tidsenhetene understreket av LUIS](../../../../../translated_images/no/luis-intent-examples.25716580b2d2723c.webp)
 
-### Oppgave - tren og test modellen
+### Oppgave – tren og test modellen
 
-1. Når enhetene og intensjonene er konfigurert, kan du trene modellen ved å bruke knappen **Train** i toppmenyen. Velg denne knappen, og modellen skal trenes i løpet av noen sekunder. Knappen vil være grå mens treningen pågår, og bli aktivert igjen når den er ferdig.
+1. Når entitetene og intensjonene er konfigurert, kan du trene modellen ved hjelp av knappen **Train** øverst på menyen. Velg denne knappen, så skal modellen trenes i løpet av noen sekunder. Knappen blir nedtonet mens treningen pågår, og aktiveres på nytt når den er ferdig.
 
-1. Velg knappen **Test** fra toppmenyen for å teste språkforståelsesmodellen. Skriv inn tekst som `sett en timer for 5 minutter og 4 sekunder` og trykk return. Setningen vil vises i en boks under tekstboksen du skrev inn i, og under det vil være *top intent*, eller intensjonen som ble oppdaget med høyest sannsynlighet. Dette bør være `set timer`. Intensjonsnavnet vil bli etterfulgt av sannsynligheten for at den oppdagede intensjonen var riktig.
+1. Velg knappen **Test** øverst på menyen for å teste språkforståelsesmodellen. Skriv inn tekst som `set a timer for 5 minutes and 4 seconds` og trykk på Enter. Setningen vises i en rute under tekstfeltet der du skrev den inn, og under den vises *den øverste intensjonen*, eller intensjonen som ble oppdaget med høyest sannsynlighet. Dette skal være `set timer`. Etter intensjonsnavnet vises sannsynligheten for at den oppdagede intensjonen er riktig.
 
-1. Velg alternativet **Inspect** for å se en detaljert oversikt over resultatene. Du vil se den høyest scorende intensjonen med prosentvis sannsynlighet, sammen med lister over de oppdagede enhetene.
+1. Velg alternativet **Inspect** for å se en oversikt over resultatene. Du ser intensjonen med høyest poengsum, med sannsynligheten angitt i prosent, samt lister over de oppdagede entitetene.
 
-1. Lukk *Test*-panelet når du er ferdig med testing.
+1. Lukk ruten *Test* når du er ferdig med testingen.
 
-### Oppgave - publiser modellen
+### Oppgave – publiser modellen
 
-For å bruke denne modellen fra kode, må du publisere den. Når du publiserer fra LUIS, kan du publisere til enten et staging-miljø for testing eller et produksjonsmiljø for full utgivelse. I denne leksjonen er et staging-miljø tilstrekkelig.
+For å bruke denne modellen fra kode må du publisere den. Når du publiserer fra LUIS, kan du publisere til et testmiljø for testing eller et produksjonsmiljø for en fullstendig lansering. I denne leksjonen holder det med et testmiljø.
 
-1. Fra LUIS-portalen, velg knappen **Publish** fra toppmenyen.
+1. Velg **Publish** øverst på menyen i LUIS-portalen.
 
-1. Sørg for at *Staging slot* er valgt, og velg deretter **Done**. Du vil se en melding når appen er publisert.
+1. Kontroller at *Staging slot* er valgt, og velg deretter **Done**. Du får et varsel når appen er publisert.
 
-1. Du kan teste dette ved hjelp av curl. For å bygge curl-kommandoen trenger du tre verdier - endepunktet, applikasjons-ID (App ID) og en API-nøkkel. Disse kan nås fra fanen **MANAGE** som kan velges fra toppmenyen.
+1. Du kan teste dette med curl. For å lage curl-kommandoen trenger du tre verdier – endepunktet, program-ID-en (App ID) og en API-nøkkel. Disse finner du under fanen **MANAGE** som du kan velge øverst på menyen.
 
-    1. Fra seksjonen *Settings*, kopier App ID.
-1. Fra *Azure Resources*-seksjonen, velg *Authoring Resource*, og kopier *Primary Key* og *Endpoint URL*.
+    1. Kopier App ID fra delen *Settings* .
 
-1. Kjør følgende curl-kommando i kommandolinjen eller terminalen din:
+    1. Velg delen *Azure Resources* og velg *Authoring Resource*, . Kopier *Primary Key* og *Endpoint URL*
+
+1. Kjør følgende curl-kommando i ledeteksten eller terminalen:
 
     ```sh
     curl "<endpoint url>/luis/prediction/v3.0/apps/<app id>/slots/staging/predict" \
@@ -206,15 +207,15 @@ For å bruke denne modellen fra kode, må du publisere den. Når du publiserer f
           --data-urlencode "query=<sentence>"
     ```
 
-    Erstatt `<endpoint url>` med Endpoint URL fra *Azure Resources*-seksjonen.
+    Erstatt `<endpoint url>` med Endpoint URL fra delen *Azure Resources* .
 
-    Erstatt `<app id>` med App ID fra *Settings*-seksjonen.
+    Replace `<app id>` with the App ID from the *Settings* section.
 
-    Erstatt `<primary key>` med Primary Key fra *Azure Resources*-seksjonen.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section.
 
-    Erstatt `<sentence>` med setningen du vil teste.
+    Replace `<sentence>` with the sentence you want to test with.
 
-1. Resultatet av denne forespørselen vil være et JSON-dokument som beskriver spørringen, den mest sannsynlige intensjonen, og en liste over entiteter sortert etter type.
+1. Resultatet av dette kallet blir et JSON-dokument som beskriver spørringen, den øverste intensjonen og en liste over entiteter fordelt etter type.
 
     ```JSON
     {
@@ -249,33 +250,33 @@ For å bruke denne modellen fra kode, må du publisere den. Når du publiserer f
 
     JSON-dokumentet ovenfor kom fra en spørring med `set a timer for 45 minutes and 12 seconds`:
 
-    * `set timer` var den mest sannsynlige intensjonen med en sannsynlighet på 97 %.
-    * To *number*-entiteter ble oppdaget, `45` og `12`.
-    * To *time-unit*-entiteter ble oppdaget, `minute` og `second`.
+    * The `set timer` was the top intent with a probability of 97%.
+    * Two *number* entities were detected, `45` and `12`.
+    * Two *time-unit* entities were detected, `minute` and `second`.
 
 ## Bruk språkforståelsesmodellen
 
-Når LUIS-modellen er publisert, kan den kalles fra kode. I tidligere leksjoner har du brukt en IoT Hub for å håndtere kommunikasjon med skytjenester, sende telemetri og lytte etter kommandoer. Dette er veldig asynkront – når telemetri sendes, venter ikke koden din på et svar, og hvis skytjenesten er nede, vil du ikke vite det.
+Når LUIS-modellen er publisert, kan den kalles fra kode. I tidligere leksjoner har du brukt en IoT Hub til å håndtere kommunikasjon med skytjenester, sende telemetri og lytte etter kommandoer. Dette er svært asynkront – når telemetrien er sendt, venter ikke koden din på et svar, og hvis skytjenesten er nede, får du ikke vite det.
 
-For en smart timer ønsker vi et umiddelbart svar, slik at vi kan informere brukeren om at en timer er satt, eller varsle dem om at skytjenestene ikke er tilgjengelige. For å gjøre dette vil IoT-enheten din kalle en web-endepunkt direkte, i stedet for å stole på en IoT Hub.
+For en smart timer ønsker vi et svar med én gang, slik at vi kan fortelle brukeren at en timer er stilt inn, eller varsle om at skytjenestene ikke er tilgjengelige. For å gjøre dette vil IoT-enheten vår kalle et nettendepunkt direkte i stedet for å være avhengig av en IoT Hub.
 
-I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode med en annen type trigger – en HTTP-trigger. Dette lar funksjonsappen din lytte etter REST-forespørsler og svare på dem. Denne funksjonen vil være et REST-endepunkt som enheten din kan kalle.
+I stedet for å kalle LUIS fra IoT-enheten kan du bruke serverløs kode med en annen type utløser – en HTTP-utløser. Dette gjør at funksjonsappen kan lytte etter REST-forespørsler og svare på dem. Denne funksjonen blir et REST-endepunkt enheten din kan kalle.
 
-> 💁 Selv om du kan kalle LUIS direkte fra IoT-enheten din, er det bedre å bruke noe som serverløs kode. På denne måten, når du vil endre LUIS-appen du kaller, for eksempel når du trener en bedre modell eller trener en modell på et annet språk, trenger du bare å oppdatere sky-koden din, ikke distribuere kode på nytt til potensielt tusenvis eller millioner av IoT-enheter.
+> 💁 Selv om du kan kalle LUIS direkte fra IoT-enheten, er det bedre å bruke noe som serverløs kode. På den måten trenger du bare å oppdatere skykoden når du vil endre LUIS-appen du kaller, for eksempel når du trener en bedre modell eller trener en modell på et annet språk. Du slipper å distribuere kode på nytt til potensielt tusenvis eller millioner av IoT-enheter.
 
 ### Oppgave – opprett en serverløs funksjonsapp
 
-1. Opprett en Azure Functions-app kalt `smart-timer-trigger`, og åpne denne i VS Code.
+1. Opprett en Azure Functions-app med navnet `smart-timer-trigger`, og åpne den i VS Code
 
-1. Legg til en HTTP-trigger i denne appen kalt `speech-trigger` ved å bruke følgende kommando fra terminalen i VS Code:
+1. Legg til en HTTP-utløser i denne appen med navnet `speech-trigger` ved hjelp av følgende kommando fra VS Code-terminalen:
 
     ```sh
     func new --name text-to-timer --template "HTTP trigger"
     ```
 
-    Dette vil opprette en HTTP-trigger kalt `text-to-timer`.
+    Dette oppretter en HTTP-utløser med navnet `text-to-timer`.
 
-1. Test HTTP-triggeren ved å kjøre funksjonsappen. Når den kjører, vil du se endepunktet oppført i utdataene:
+1. Test HTTP-utløseren ved å kjøre funksjonsappen. Når den kjører, vises endepunktet i utdataene:
 
     ```output
     Functions:
@@ -283,7 +284,7 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
             text-to-timer: [GET,POST] http://localhost:7071/api/text-to-timer
     ```
 
-    Test dette ved å laste inn [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-en i nettleseren din.
+    Test dette ved å laste inn [http://localhost:7071/api/text-to-timer](http://localhost:7071/api/text-to-timer) URL-en i nettleseren.
 
     ```output
     This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response.
@@ -291,25 +292,25 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
 
 ### Oppgave – bruk språkforståelsesmodellen
 
-1. SDK for LUIS er tilgjengelig via en Pip-pakke. Legg til følgende linje i `requirements.txt`-filen for å legge til avhengigheten til denne pakken:
+1. SDK-en for LUIS er tilgjengelig via en Pip-pakke. Legg til følgende linje i `requirements.txt` filen for å legge til en avhengighet til denne pakken:
 
     ```sh
     azure-cognitiveservices-language-luis
     ```
 
-1. Sørg for at terminalen i VS Code har det virtuelle miljøet aktivert, og kjør følgende kommando for å installere Pip-pakkene:
+1. Kontroller at det virtuelle miljøet er aktivert i VS Code-terminalen, og kjør følgende kommando for å installere Pip-pakkene:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > 💁 Hvis du får feil, kan det hende du må oppgradere pip med følgende kommando:
+    > 💁 Hvis du får feil, må du kanskje oppgradere pip med følgende kommando:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Legg til nye oppføringer i `local.settings.json`-filen for LUIS API Key, Endpoint URL, og App ID fra **MANAGE**-fanen i LUIS-portalen:
+1. Legg til nye oppføringer i `local.settings.json` filen for LUIS API-nøkkelen, endepunkt-URL-en og App ID-en fra **MANAGE** -fanen i LUIS-portalen:
 
     ```JSON
     "LUIS_KEY": "<primary key>",
@@ -317,13 +318,13 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     "LUIS_APP_ID": "<app id>"
     ```
 
-    Erstatt `<endpoint url>` med Endpoint URL fra *Azure Resources*-seksjonen i **MANAGE**-fanen. Dette vil være `https://<location>.api.cognitive.microsoft.com/`.
+    Erstatt `<endpoint url>` med endepunkt-URL-en fra *Azure Resources* -delen i **MANAGE** -fanen. Dette blir `https://<location>.api.cognitive.microsoft.com/`.
 
-    Erstatt `<app id>` med App ID fra *Settings*-seksjonen i **MANAGE**-fanen.
+    Replace `<app id>` with the App ID from the *Settings* section of the **MANAGE** tab.
 
-    Erstatt `<primary key>` med Primary Key fra *Azure Resources*-seksjonen i **MANAGE**-fanen.
+    Replace `<primary key>` with the Primary Key from the *Azure Resources* section of the **MANAGE** tab.
 
-1. Legg til følgende imports i `__init__.py`-filen:
+1. Legg til følgende importer i `__init__.py` filen:
 
     ```python
     import json
@@ -332,9 +333,9 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     from msrest.authentication import CognitiveServicesCredentials
     ```
 
-    Dette importerer noen systembiblioteker, samt bibliotekene for å interagere med LUIS.
+    Dette importerer noen systembiblioteker, samt bibliotekene for samhandling med LUIS.
 
-1. Slett innholdet i `main`-metoden, og legg til følgende kode:
+1. Slett innholdet i `main` metoden, og legg til følgende kode:
 
     ```python
     luis_key = os.environ['LUIS_KEY']
@@ -345,9 +346,9 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     client = LUISRuntimeClient(endpoint=endpoint_url, credentials=credentials)
     ```
 
-    Dette laster inn verdiene du la til i `local.settings.json`-filen for LUIS-appen din, oppretter et credentials-objekt med API-nøkkelen din, og deretter oppretter en LUIS-klient for å interagere med LUIS-appen din.
+    Dette laster inn verdiene du la til i `local.settings.json` filen for LUIS-appen, oppretter et legitimasjonsobjekt med API-nøkkelen din og oppretter deretter et LUIS-klientobjekt for samhandling med LUIS-appen.
 
-1. Denne HTTP-triggeren vil bli kalt med teksten som skal forstås som JSON, med teksten i en egenskap kalt `text`. Følgende kode trekker ut verdien fra kroppen av HTTP-forespørselen og logger den til konsollen. Legg til denne koden i `main`-funksjonen:
+1. Denne HTTP-utløseren blir kalt med teksten som skal forstås, sendt som JSON med teksten i en egenskap som heter `text`. Følgende kode henter verdien fra HTTP-forespørselens brødtekst og logger den til konsollen. Legg til denne koden i `main` -funksjonen:
 
     ```python
     req_body = req.get_json()
@@ -355,19 +356,19 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     logging.info(f'Request - {text}')
     ```
 
-1. Prediksjoner blir forespurt fra LUIS ved å sende en prediksjonsforespørsel – et JSON-dokument som inneholder teksten som skal predikeres. Opprett dette med følgende kode:
+1. Prediksjoner forespørres fra LUIS ved å sende en prediksjonsforespørsel – et JSON-dokument som inneholder teksten det skal lages en prediksjon for. Opprett dette med følgende kode:
 
     ```python
     prediction_request = { 'query' : text }
     ```
 
-1. Denne forespørselen kan deretter sendes til LUIS, ved å bruke staging-slot som appen din ble publisert til:
+1. Denne forespørselen kan deretter sendes til LUIS ved hjelp av staging-sporet som appen ble publisert til:
 
     ```python
     prediction_response = client.prediction.get_slot_prediction(app_id, 'Staging', prediction_request)
     ```
 
-1. Prediksjonsresponsen inneholder den mest sannsynlige intensjonen – intensjonen med høyest prediksjonsscore, sammen med entitetene. Hvis den mest sannsynlige intensjonen er `set timer`, kan entitetene leses for å få tiden som trengs for timeren:
+1. Prediksjonssvaret inneholder den øverste intensjonen – intensjonen med høyest prediksjonsscore – sammen med entitetene. Hvis den øverste intensjonen er `set timer`, kan entitetene leses for å finne tiden som trengs for timeren:
 
     ```python
     if prediction_response.prediction.top_intent == 'set timer':
@@ -376,11 +377,11 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
         total_seconds = 0
     ```
 
-    `number`-entitetene vil være en liste med tall. For eksempel, hvis du sa *"Set a four minute 17 second timer."*, vil `number`-listen inneholde 2 heltall – 4 og 17.
+    Entitetene `number` vil være en liste med tall. Hvis du for eksempel sa *"Still inn en timer på fire minutter og 17 sekunder."*, vil `number` -listen inneholde 2 heltall – 4 og 17.
 
-    `time unit`-entitetene vil være en liste med lister med strenger, der hver tidsenhet er en liste med strenger inne i listen. For eksempel, hvis du sa *"Set a four minute 17 second timer."*, vil `time unit`-listen inneholde 2 lister med enkeltverdier – `['minute']` og `['second']`.
+    The `time unit` entities will be an array of arrays of strings, with each time unit as an array of strings inside the array. For example, if you said *"Set a four minute 17 second timer."*, then the `time unit` array will contain 2 arrays with single values each - `['minute']` and `['second']`.
 
-    JSON-versjonen av disse entitetene for *"Set a four minute 17 second timer."* er:
+    The JSON version of these entities for *"Set a four minute 17 second timer."* is:
 
     ```json
     {
@@ -392,14 +393,14 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     }
     ```
 
-    Denne koden definerer også en teller for total tid for timeren i sekunder. Denne vil bli fylt med verdiene fra entitetene.
+    Denne koden definerer også en teller for den totale tiden til timeren, i sekunder. Denne fylles ut med verdiene fra entitetene.
 
-1. Entitetene er ikke koblet sammen, men vi kan gjøre noen antakelser om dem. De vil være i den rekkefølgen de ble sagt, så posisjonen i listen kan brukes til å avgjøre hvilket tall som matcher hvilken tidsenhet. For eksempel:
+1. Entitetene er ikke koblet sammen, men vi kan gjøre noen antakelser om dem. De kommer i den rekkefølgen de ble sagt, så plasseringen i listen kan brukes til å avgjøre hvilket tall som samsvarer med hvilken tidsenhet. For eksempel:
 
-    * *"Set a 30 second timer"* – dette vil ha ett tall, `30`, og én tidsenhet, `second`, så det ene tallet vil matche den ene tidsenheten.
-    * *"Set a 2 minute and 30 second timer"* – dette vil ha to tall, `2` og `30`, og to tidsenheter, `minute` og `second`, så det første tallet vil være for den første tidsenheten (2 minutter), og det andre tallet for den andre tidsenheten (30 sekunder).
+    * *"Still inn en timer på 30 sekunder"* – dette vil ha ett tall, `30`, og én tidsenhet, `second` så det ene tallet vil samsvare med den ene tidsenheten.
+    * *"Still inn en timer på 2 minutter og 30 sekunder"* – dette vil ha to tall, `2` og `30`, og to tidsenheter, `minute` og `second` så det første tallet vil gjelde den første tidsenheten (2 minutter), og det andre tallet den andre tidsenheten (30 sekunder).
 
-    Følgende kode henter antall elementer i `number`-entitetene, og bruker dette til å trekke ut det første elementet fra hver liste, deretter det andre, og så videre. Legg dette inne i `if`-blokken.
+    Følgende kode henter antallet elementer i tallentitetene og bruker dette til å hente ut det første elementet fra hver liste, deretter det andre og så videre. Legg dette til inni `if` -blokken.
 
     ```python
     for i in range(0, len(numbers)):
@@ -407,14 +408,14 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
         time_unit = time_units[i][0]
     ```
 
-    For *"Set a four minute 17 second timer."*, vil dette loope to ganger, og gi følgende verdier:
+    For *"Still inn en timer på fire minutter og 17 sekunder."*, vil løkken kjøres to ganger og gi følgende verdier:
 
     | loop count | `number` | `time_unit` |
     | ---------: | -------: | ----------- |
     | 0          | 4        | minute      |
     | 1          | 17       | second      |
 
-1. Inne i denne loopen, bruk tallet og tidsenheten til å beregne total tid for timeren, og legg til 60 sekunder for hver minutt, og antall sekunder for eventuelle sekunder.
+1. Bruk tallet og tidsenheten inne i denne løkken til å beregne den totale tiden for timeren. Legg til 60 sekunder for hvert minutt og antallet sekunder for eventuelle sekunder.
 
     ```python
     if time_unit == 'minute':
@@ -423,13 +424,13 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
         total_seconds += number
     ```
 
-1. Utenfor denne loopen gjennom entitetene, logg total tid for timeren:
+1. Logg den totale tiden for timeren utenfor denne løkken gjennom entitetene:
 
     ```python
     logging.info(f'Timer required for {total_seconds} seconds')
     ```
 
-1. Antall sekunder må returneres fra funksjonen som en HTTP-respons. På slutten av `if`-blokken, legg til følgende:
+1. Antallet sekunder må returneres fra funksjonen som et HTTP-svar. På slutten av `if` -blokken legger du til følgende:
 
     ```python
     payload = {
@@ -438,9 +439,9 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     return func.HttpResponse(json.dumps(payload), status_code=200)
     ```
 
-    Denne koden oppretter en payload som inneholder det totale antallet sekunder for timeren, konverterer det til en JSON-streng og returnerer det som et HTTP-resultat med statuskode 200, som betyr at forespørselen var vellykket.
+    Denne koden oppretter en nyttelast som inneholder det totale antallet sekunder for timeren, konverterer den til en JSON-streng og returnerer den som et HTTP-resultat med statuskoden 200, som betyr at kallet var vellykket.
 
-1. Til slutt, utenfor `if`-blokken, håndter hvis intensjonen ikke ble gjenkjent ved å returnere en feilkode:
+1. Til slutt, utenfor `if` -blokken håndterer du tilfellet der intensjonen ikke ble gjenkjent, ved å returnere en feilkode:
 
     ```python
     return func.HttpResponse(status_code=404)
@@ -457,9 +458,9 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
          --data '{"text":"<text>"}'
     ```
 
-    Erstatt `<text>` med teksten for forespørselen din, for eksempel `set a 2 minutes 27 second timer`.
+    Erstatt `<text>` med teksten i forespørselen din, for eksempel `set a 2 minutes 27 second timer`.
 
-    Du vil se følgende utdata fra funksjonsappen:
+    You will see the following output from the functions app:
 
     ```output
     Functions:
@@ -474,7 +475,7 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     [2021-06-26T19:45:53.746Z] Executed 'Functions.text-to-timer' (Succeeded, Id=f68bfb90-30e4-47a5-99da-126b66218e81, Duration=1750ms)
     ```
 
-    Curl-kommandoen vil returnere følgende:
+    Kallet til curl returnerer følgende:
 
     ```output
     HTTP/1.1 200 OK
@@ -486,26 +487,26 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
     {"seconds": 147}
     ```
 
-    Antall sekunder for timeren er i `"seconds"`-verdien.
+    Antallet sekunder for timeren finnes i verdien `"seconds"` .
 
-> 💁 Du finner denne koden i [code/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions)-mappen.
+> 💁 Du finner denne koden i [kode/functions](../../../../../6-consumer/lessons/2-language-understanding/code/functions) -mappen.
 
-### Oppgave – gjør funksjonen din tilgjengelig for IoT-enheten din
+### Oppgave – gjør funksjonen tilgjengelig for IoT-enheten din
 
-1. For at IoT-enheten din skal kunne kalle REST-endepunktet ditt, må den vite URL-en. Når du fikk tilgang til det tidligere, brukte du `localhost`, som er en snarvei for å få tilgang til REST-endepunkter på din lokale maskin. For å gi IoT-enheten din tilgang, må du enten publisere til skyen, eller finne IP-adressen din for å få tilgang lokalt.
+1. For at IoT-enheten din skal kunne kalle REST-endepunktet, må den kjenne URL-en. Da du åpnet det tidligere, brukte du `localhost`, som er en snarvei for å få tilgang til REST-endepunkter på den lokale maskinen. For at IoT-enheten din skal få tilgang, må du enten publisere til skyen eller finne IP-adressen din for å få tilgang lokalt.
 
-    > ⚠️ Hvis du bruker en Wio Terminal, er det enklere å kjøre funksjonsappen lokalt, da det vil være en avhengighet til biblioteker som gjør at du ikke kan distribuere funksjonsappen på samme måte som du har gjort før. Kjør funksjonsappen lokalt og få tilgang via datamaskinens IP-adresse. Hvis du ønsker å distribuere til skyen, vil informasjon bli gitt i en senere leksjon om hvordan du gjør dette.
+    > ⚠️ Hvis du bruker en Wio Terminal, er det enklere å kjøre funksjonsappen lokalt, siden den er avhengig av biblioteker som gjør at du ikke kan distribuere funksjonsappen på samme måte som tidligere. Kjør funksjonsappen lokalt og få tilgang til den via IP-adressen til datamaskinen din. Hvis du vil distribuere til skyen, får du informasjon om hvordan du gjør dette i en senere leksjon.
 
-    * Publiser funksjonsappen – følg instruksjonene i tidligere leksjoner for å publisere funksjonsappen din til skyen. Når den er publisert, vil URL-en være `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, der `<APP_NAME>` vil være navnet på funksjonsappen din. Sørg også for å publisere dine lokale innstillinger.
+    * Publiser Functions-appen – følg instruksjonene fra tidligere leksjoner for å publisere funksjonsappen til skyen. Når den er publisert, vil URL-en være `https://<APP_NAME>.azurewebsites.net/api/text-to-timer`, der `<APP_NAME>` er navnet på funksjonsappen din. Sørg også for å publisere de lokale innstillingene.
 
-      Når du arbeider med HTTP-triggere, er de som standard sikret med en funksjonsappnøkkel. For å få denne nøkkelen, kjør følgende kommando:
+      HTTP-utløsere er sikret som standard med en funksjonsappnøkkel. Kjør følgende kommando for å hente denne nøkkelen:
 
       ```sh
       az functionapp keys list --resource-group smart-timer \
                                --name <APP_NAME>                               
       ```
 
-      Kopier verdien av `default`-oppføringen fra `functionKeys`-seksjonen.
+      Kopier verdien til `default` -oppføringen fra `functionKeys` -delen.
 
       ```output
       {
@@ -517,49 +518,49 @@ I stedet for å kalle LUIS direkte fra IoT-enheten, kan du bruke serverløs kode
       }
       ```
 
-      Denne nøkkelen må legges til som en spørringsparameter i URL-en, så den endelige URL-en vil være `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, der `<APP_NAME>` vil være navnet på funksjonsappen din, og `<FUNCTION_KEY>` vil være din standard funksjonsnøkkel.
+      Denne nøkkelen må legges til som en spørringsparameter i URL-en, så den endelige URL-en blir `https://<APP_NAME>.azurewebsites.net/api/text-to-timer?code=<FUNCTION_KEY>`, der `<APP_NAME>` er navnet på funksjonsappen din, og  `<FUNCTION_KEY>` er standardfunksjonsnøkkelen din.
 
-      > 💁 Du kan endre typen autorisasjon for HTTP-triggeren ved å bruke `authlevel`-innstillingen i `function.json`-filen. Du kan lese mer om dette i [konfigurasjonsseksjonen i dokumentasjonen for Azure Functions HTTP-trigger på Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
+      > 💁 You can change the type of authorization of the HTTP trigger using `authlevel` setting in the `function.json` file. You can read more about this in the [configuration section of the Azure Functions HTTP trigger documentation on Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python#configuration).
 
-    * Kjør funksjonsappen lokalt, og få tilgang ved hjelp av IP-adressen – du kan finne IP-adressen til datamaskinen din på det lokale nettverket, og bruke den til å bygge URL-en.
+    * Run the functions app locally, and access using the IP address - you can get the IP address of your computer on your local network, and use that to build the URL.
 
-      Finn IP-adressen din:
+      Find your IP address:
 
-      * På Windows 10, følg [veiledningen for å finne IP-adressen din](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn).
-      * På macOS, følg [veiledningen for hvordan du finner IP-adressen din på en Mac](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac).
-      * På Linux, følg delen om å finne din private IP-adresse i [veiledningen for hvordan du finner IP-adressen din i Linux](https://opensource.com/article/18/5/how-find-ip-address-linux).
+      * On Windows 10, follow the [find your IP address guide](https://support.microsoft.com/windows/find-your-ip-address-f21a9bbc-c582-55cd-35e0-73431160a1b9?WT.mc_id=academic-17441-jabenn)
+      * On macOS, follow the [how to find you IP address on a Mac guide](https://www.hellotech.com/guide/for/how-to-find-ip-address-on-mac)
+      * On linux, follow the section on finding your private IP address in the [how to find your IP address in Linux guide](https://opensource.com/article/18/5/how-find-ip-address-linux)
 
-      Når du har IP-adressen din, vil du kunne få tilgang til funksjonen på `http://`.
+      Once you have your IP address, you will able to access the function at `http://<IP_ADDRESS>:7071/api/text-to-timer`, where `<IP_ADDRESS>` will be your IP address, for example `http://192.168.1.10:7071/api/text-to-timer`.
 
-:7071/api/text-to-timer`, hvor `<IP_ADDRESS>` vil være din IP-adresse, for eksempel `http://192.168.1.10:7071/api/text-to-timer`.
+      > 💁 Not that this uses port 7071, so after the IP address you will need to have `:7071`.
 
-      > 💁 Merk at dette bruker port 7071, så etter IP-adressen må du ha `:7071`.
+      > 💁 This will only work if your IoT device is on the same network as your computer.
 
-      > 💁 Dette vil bare fungere hvis IoT-enheten din er på samme nettverk som datamaskinen din.
-
-1. Test endepunktet ved å bruke curl for å få tilgang til det.
+1. Test endepunktet ved å åpne det med curl.
 
 ---
 
 ## 🚀 Utfordring
 
-Det finnes mange måter å be om det samme, som å sette en timer. Tenk på ulike måter å gjøre dette på, og bruk dem som eksempler i LUIS-appen din. Test disse for å se hvor godt modellen din kan håndtere flere måter å be om en timer.
+Det finnes mange måter å be om det samme på, for eksempel å stille inn en tidtaker. Tenk ut forskjellige måter å gjøre dette på, og bruk dem som eksempler i LUIS-appen din. Test dem for å se hvor godt modellen din håndterer ulike måter å be om en tidtaker på.
 
-## Quiz etter forelesning
+## Quiz etter forelesningen
 
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
+[Quiz etter forelesningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/44)
 
-## Gjennomgang & Selvstudium
+## Repetisjon og selvstudium
 
-* Les mer om LUIS og dets funksjoner på [Language Understanding (LUIS) dokumentasjonssiden på Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
-* Les mer om språkforståelse på [natural-language understanding-siden på Wikipedia](https://wikipedia.org/wiki/Natural-language_understanding)
-* Les mer om HTTP-triggere i [Azure Functions HTTP trigger-dokumentasjonen på Microsoft docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
+* Les mer om LUIS og funksjonene det har på [Språkforståelse (LUIS) dokumentasjonssiden på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/luis/?WT.mc_id=academic-17441-jabenn)
+* Les mer om språkforståelse på [Wikipedia-siden om forståelse av naturlig språk](https://wikipedia.org/wiki/Natural-language_understanding)
+* Les mer om HTTP-utløsere i [dokumentasjonen for HTTP-utløsere i Azure Functions på Microsoft Docs](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Oppgave
 
-[Avbryt timeren](assignment.md)
+[Avbryt tidtakeren](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

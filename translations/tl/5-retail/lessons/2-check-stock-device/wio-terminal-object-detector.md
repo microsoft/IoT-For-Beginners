@@ -1,46 +1,46 @@
-# Tawagin ang iyong object detector mula sa iyong IoT device - Wio Terminal
+# Tawagin ang iyong object detector mula sa IoT device mo - Wio Terminal
 
-Kapag na-publish na ang iyong object detector, maaari na itong gamitin mula sa iyong IoT device.
+Kapag na-publish na ang iyong object detector, magagamit na ito mula sa IoT device mo.
 
 ## Kopyahin ang proyekto ng image classifier
 
-Ang karamihan sa iyong stock detector ay pareho sa image classifier na ginawa mo sa nakaraang aralin.
+Karamihan sa stock detector mo ay kapareho ng image classifier na ginawa mo sa nakaraang aralin.
 
 ### Gawain - kopyahin ang proyekto ng image classifier
 
-1. Ikonekta ang iyong ArduCam sa iyong Wio Terminal, sundan ang mga hakbang mula sa [aralin 2 ng manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
+1. Ikonekta ang iyong ArduCam sa Wio Terminal mo, ayon sa mga hakbang sa [aralin 2 ng proyekto sa pagmamanupaktura](../../../4-manufacturing/lessons/2-check-fruit-from-device/wio-terminal-camera.md#task---connect-the-camera).
 
-    Maaari mo ring ayusin ang camera sa isang posisyon, halimbawa, sa pamamagitan ng pagbitin ng cable sa ibabaw ng kahon o lata, o pagdikit ng camera sa kahon gamit ang double-sided tape.
+    Maaari mo ring ikabit ang camera sa isang nakapirming posisyon, halimbawa, isabit ang kable sa ibabaw ng kahon o lata, o ikabit ang camera sa kahon gamit ang double-sided tape.
 
-1. Gumawa ng bagong proyekto para sa Wio Terminal gamit ang PlatformIO. Tawagin ang proyektong ito na `stock-counter`.
+1. Gumawa ng bagong proyekto ng Wio Terminal gamit ang PlatformIO. Pangalanan ang proyektong ito na `stock-counter`.
 
-1. Ulitin ang mga hakbang mula sa [aralin 2 ng manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) upang kumuha ng mga larawan mula sa camera.
+1. Ulitin ang mga hakbang mula sa [aralin 2 ng proyekto sa pagmamanupaktura](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) para kumuha ng mga larawan mula sa camera.
 
-1. Ulitin ang mga hakbang mula sa [aralin 2 ng manufacturing project](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) upang tawagin ang image classifier. Ang karamihan sa code na ito ay muling gagamitin upang mag-detect ng mga object.
+1. Ulitin ang mga hakbang mula sa [aralin 2 ng proyekto sa pagmamanupaktura](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) para tawagin ang image classifier. Karamihan sa code na ito ay muling gagamitin sa pag-detect ng mga object.
 
-## Baguhin ang code mula sa classifier patungo sa image detector
+## Palitan ang code mula sa classifier tungo sa image detector
 
-Ang code na ginamit mo upang mag-classify ng mga larawan ay halos pareho sa code para mag-detect ng mga object. Ang pangunahing pagkakaiba ay ang URL na tinatawag na nakuha mo mula sa Custom Vision, at ang resulta ng tawag.
+Halos kapareho ng code para mag-detect ng mga object ang code na ginamit mo sa pag-classify ng mga larawan. Ang pangunahing pagkakaiba ay ang URL na tinatawag, na nakuha mo mula sa Custom Vision, at ang mga resulta ng pagtawag dito.
 
-### Gawain - baguhin ang code mula sa classifier patungo sa image detector
+### Gawain - palitan ang code mula sa classifier tungo sa image detector
 
-1. Idagdag ang sumusunod na include directive sa itaas ng file na `main.cpp`:
+1. Idagdag ang sumusunod na include directive sa itaas ng `main.cpp` file:
 
     ```cpp
     #include <vector>
     ```
 
-1. Palitan ang pangalan ng function na `classifyImage` sa `detectStock`, parehong pangalan ng function at ang tawag sa `buttonPressed` function.
+1. Palitan ang pangalan ng `classifyImage` function sa `detectStock`, kapwa ang pangalan ng function at ang pagtawag dito sa `buttonPressed` function.
 
-1. Sa itaas ng function na `detectStock`, magdeklara ng threshold upang i-filter ang anumang detections na may mababang probability:
+1. Sa itaas ng `detectStock` function, magdeklara ng threshold para salain ang mga detection na mababa ang posibilidad:
 
     ```cpp
     const float threshold = 0.3f;
     ```
 
-    Hindi tulad ng image classifier na nagbabalik lamang ng isang resulta bawat tag, ang object detector ay magbabalik ng maraming resulta, kaya ang anumang may mababang probability ay kailangang i-filter.
+    Hindi tulad ng image classifier na isang resulta lang ang ibinabalik para sa bawat tag, maraming resulta ang ibinabalik ng object detector, kaya kailangang salain ang mga mababa ang posibilidad.
 
-1. Sa itaas ng function na `detectStock`, magdeklara ng function upang iproseso ang mga predictions:
+1. Sa itaas ng `detectStock` function, magdeklara ng function para iproseso ang mga prediction:
 
     ```cpp
     void processPredictions(std::vector<JsonVariant> &predictions)
@@ -57,9 +57,9 @@ Ang code na ginamit mo upang mag-classify ng mga larawan ay halos pareho sa code
     }
     ```
 
-    Kinukuha nito ang listahan ng mga predictions at ipinapakita ang mga ito sa serial monitor.
+    Tumatanggap ito ng listahan ng mga prediction at ipinapakita ang mga ito sa serial monitor.
 
-1. Sa function na `detectStock`, palitan ang nilalaman ng `for` loop na nag-loop sa mga predictions gamit ang sumusunod:
+1. Sa `detectStock` function, palitan ang laman ng `for` loop na dumaraan sa mga prediction gamit ang sumusunod:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -76,9 +76,9 @@ Ang code na ginamit mo upang mag-classify ng mga larawan ay halos pareho sa code
     processPredictions(passed_predictions);
     ```
 
-    Ang loop na ito ay nagko-compare ng probability sa threshold. Lahat ng predictions na may probability na mas mataas sa threshold ay idinadagdag sa isang `list` at ipinapasa sa function na `processPredictions`.
+    Dumaraan ito sa mga prediction at inihahambing ang posibilidad sa threshold. Idinaragdag sa isang `list` ang lahat ng prediction na may posibilidad na mas mataas sa threshold at ipinapasa sa `processPredictions` function.
 
-1. I-upload at patakbuhin ang iyong code. Itutok ang camera sa mga object sa isang shelf at pindutin ang C button. Makikita mo ang output sa serial monitor:
+1. I-upload at patakbuhin ang iyong code. Itutok ang camera sa mga object sa istante at pindutin ang C button. Makikita mo ang output sa serial monitor:
 
     ```output
     Connecting to WiFi..
@@ -91,17 +91,19 @@ Ang code na ginamit mo upang mag-classify ng mga larawan ay halos pareho sa code
     tomato paste:   35.16%
     ```
 
-    > 💁 Maaaring kailanganin mong ayusin ang `threshold` sa naaangkop na halaga para sa iyong mga larawan.
+    > 💁 Maaaring kailanganin mong baguhin ang `threshold` sa angkop na value para sa mga larawan mo.
 
-    Makikita mo ang larawan na kinuha, at ang mga value na ito sa **Predictions** tab sa Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 na lata ng tomato paste sa isang shelf na may predictions para sa 4 na detections na 35.8%, 33.5%, 25.7% at 16.6%](../../../../../translated_images/tl/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/tl/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Makikita mo ang code na ito sa [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-detect/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-detect/wio-terminal) .
 
-😀 Tagumpay ang iyong stock counter program!
+😀 Matagumpay ang programa mo sa pagbibilang ng stock.!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,26 @@
-# Investigate function bindings
+# Check how function bindings dey work
 
 ## Instructions
 
-Function bindings dey allow your code save blobs for blob storage by returning dem from di `main` function. Di Azure Storage account, collection and other details dey configured for di `function.json` file.
+Function bindings dey allow your code make e save blobs for blob storage by returning dem from the `main` function. Dem configure the Azure Storage account, collection and other details inside the `function.json` file.
 
-When you dey work with Azure or other Microsoft technologies, di best place wey you fit find beta information na [di Microsoft documentation for docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). For dis assignment, you go need read di Azure Functions binding documentation to sabi how you go fit set up di output binding.
+When you dey work with Azure or other Microsoft technologies, the best place to get information na [the Microsoft documentation at docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). For this assignment, you go need read the Azure Functions binding documentation to find out how to set up the output binding.
 
-Some pages wey you fit check to start na:
+Some pages wey you fit check to get started na:
 
 * [Azure Functions triggers and bindings concepts](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Azure Blob storage bindings for Azure Functions overview](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Overview of Azure Blob storage bindings for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
 * [Azure Blob storage output binding for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Rubric
+## Marking guide
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Satisfactory | Needs improvement |
 | -------- | --------- | -------- | ----------------- |
-| Configure di blob storage output binding | Fit configure di output binding, return di blob and store am for blob storage successfully | Fit configure di output binding, or return di blob but no fit store am for blob storage successfully | No fit configure di output binding |
+| Set up the blob storage output binding | Fit set up the output binding, return the blob, and store am successfully for blob storage | Fit set up the output binding, or return the blob, but no fit store am successfully for blob storage |  No fit set up the output binding |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg make you sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

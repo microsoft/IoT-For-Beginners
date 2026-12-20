@@ -1,201 +1,203 @@
-# Sporing av lokasjon
+# Posisjonssporing
 
-![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-11.9fddbac4b664c6d5.webp)
+![En oversikt over denne leksjonen i sketchnote-format](../../../../../translated_images/no/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-## Quiz før forelesning
+## Quiz før leksjonen
 
-[Quiz før forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Quiz før leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Introduksjon
 
-Hovedprosessen for å få mat fra en bonde til en forbruker innebærer å laste kasser med produkter på lastebiler, skip, fly eller andre kommersielle transportmidler, og levere maten et sted – enten direkte til en kunde, eller til et sentralt knutepunkt eller lager for videre behandling. Hele prosessen fra gård til forbruker er en del av det som kalles *forsyningskjeden*. Videoen nedenfor fra W. P. Carey School of Business ved Arizona State University forklarer konseptet med forsyningskjeden og hvordan den administreres i mer detalj.
+Den viktigste prosessen for å få mat fra en bonde til en forbruker innebærer å laste kasser med råvarer på lastebiler, skip, fly eller andre kommersielle transportkjøretøy, og levere maten et sted – enten direkte til en kunde eller til et sentralt knutepunkt eller lager for videre behandling. Hele prosessen fra gård til forbruker er en del av en prosess som kalles *forsyningskjeden*. Videoen nedenfor fra W. P. Carey School of Business ved Arizona State University handler mer inngående om forsyningskjeden og hvordan den administreres.
 
-[![Hva er Supply Chain Management? En video fra W. P. Carey School of Business ved Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Hva er forsyningskjedeadministrasjon? En video fra W. P. Carey School of Business ved Arizona State University](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
-> 🎥 Klikk på bildet ovenfor for å se videoen
+> 🎥 Klikk på bildet ovenfor for å se en video
 
-Ved å legge til IoT-enheter kan du drastisk forbedre forsyningskjeden din, slik at du kan administrere hvor varer befinner seg, planlegge transport og varehåndtering bedre, og reagere raskere på problemer.
+Ved å legge til IoT-enheter kan du forbedre forsyningskjeden betraktelig, slik at du kan holde oversikt over hvor varene befinner seg, planlegge transport og håndtering av varer bedre og reagere raskere på problemer.
 
-Når du administrerer en flåte av kjøretøy som lastebiler, er det nyttig å vite hvor hvert kjøretøy befinner seg til enhver tid. Kjøretøy kan utstyres med GPS-sensorer som sender sin lokasjon til IoT-systemer, slik at eierne kan finne ut hvor de er, se ruten de har tatt, og vite når de vil ankomme destinasjonen. De fleste kjøretøy opererer utenfor WiFi-dekning, så de bruker mobilnettverk for å sende denne typen data. Noen ganger er GPS-sensoren innebygd i mer komplekse IoT-enheter som elektroniske loggbøker. Disse enhetene sporer hvor lenge en lastebil har vært i transitt for å sikre at sjåførene overholder lokale lover om arbeidstimer.
+Når du administrerer en flåte av kjøretøy, for eksempel lastebiler, er det nyttig å vite hvor hvert kjøretøy befinner seg til enhver tid. Kjøretøy kan utstyres med GPS-sensorer som sender posisjonen sin til IoT-systemer. Da kan eierne fastslå nøyaktig hvor kjøretøyene befinner seg, se hvilken rute de har kjørt, og vite når de ankommer bestemmelsesstedet. De fleste kjøretøy kjører utenfor Wi-Fi-dekning, så de bruker mobilnett til å sende denne typen data. Noen ganger er GPS-sensoren innebygd i mer avanserte IoT-enheter, for eksempel elektroniske kjørebøker. Disse enhetene registrerer hvor lenge en lastebil har vært på veien, for å sikre at sjåførene overholder lokale regler for arbeidstid.
 
-I denne leksjonen vil du lære hvordan du sporer et kjøretøys lokasjon ved hjelp av en Global Positioning System (GPS)-sensor.
+I denne leksjonen lærer du hvordan du sporer posisjonen til et kjøretøy ved hjelp av et Global Positioning System (GPS) -sensor.
 
-I denne leksjonen dekker vi:
+I denne leksjonen går vi gjennom:
 
-* [Tilkoblede kjøretøy](../../../../../3-transport/lessons/1-location-tracking)
-* [Geospatiale koordinater](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Positioning Systems (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [Les GPS-sensordata](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS-data](../../../../../3-transport/lessons/1-location-tracking)
-* [Dekode GPS-sensordata](../../../../../3-transport/lessons/1-location-tracking)
+* [Tilkoblede kjøretøy](#connected-vehicles)
+* [Geospatiale koordinater](#geospatial-coordinates)
+* [Globale posisjoneringssystemer (GPS)](#global-positioning-systems-gps)
+* [Lesing av data fra GPS-sensorer](#read-gps-sensor-data)
+* [NMEA-GPS-data](#nmea-gps-data)
+* [Dekoding av data fra GPS-sensorer](#decode-gps-sensor-data)
 
 ## Tilkoblede kjøretøy
 
-IoT transformerer måten varer transporteres på ved å skape flåter av *tilkoblede kjøretøy*. Disse kjøretøyene er koblet til sentrale IT-systemer som rapporterer informasjon om deres lokasjon og andre sensordata. Å ha en flåte av tilkoblede kjøretøy gir en rekke fordeler:
+IoT forandrer måten varer transporteres på ved å opprette flåter av *tilkoblede kjøretøy*. Disse kjøretøyene er koblet til sentrale IT-systemer som rapporterer informasjon om posisjonen deres og andre sensordata. En flåte av tilkoblede kjøretøy har mange fordeler:
 
-* Lokasjonssporing – du kan finne ut hvor et kjøretøy befinner seg til enhver tid, noe som lar deg:
+* Posisjonssporing – du kan fastslå hvor et kjøretøy befinner seg til enhver tid. Det gjør det mulig å:
 
-  * Få varsler når et kjøretøy er i ferd med å ankomme en destinasjon, slik at mannskapet kan forberede seg på lossing
-  * Lokalisere stjålne kjøretøy
-  * Kombinere lokasjons- og rutedata med trafikkproblemer for å omdirigere kjøretøy underveis
-  * Overholde skattelovgivning. Noen land belaster kjøretøy for antall kilometer kjørt på offentlige veier (som [New Zealands RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), så det å vite når et kjøretøy er på offentlige veier kontra private veier gjør det enklere å beregne skyldig skatt.
-  * Vite hvor man skal sende vedlikeholdsteam i tilfelle et sammenbrudd
+  * Få varsler når et kjøretøy snart ankommer bestemmelsesstedet, slik at du kan gjøre et mannskap klart til å losse
+  * Finne stjålne kjøretøy
+  * Kombinere posisjons- og rutedata med trafikkinformasjon for å kunne legge om ruten til kjøretøy underveis
+  * Overholde skatteregler. Noen land krever at kjøretøy betaler avgift basert på hvor mange kilometer de kjører på offentlige veier, (for eksempel [New Zealands RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)). Hvis man vet når et kjøretøy kjører på offentlige veier i stedet for private veier, blir det enklere å beregne avgiften som skal betales.
+  * Vite hvor vedlikeholdsmannskaper skal sendes hvis et kjøretøy bryter sammen
 
-* Sjåførtelemetri – sikre at sjåfører overholder fartsgrenser, tar svinger i passende hastigheter, bremser tidlig og effektivt, og kjører trygt. Tilkoblede kjøretøy kan også ha kameraer for å registrere hendelser. Dette kan kobles til forsikring, med reduserte priser for gode sjåfører.
+* Sjåførtelemetri – muligheten til å sikre at sjåførene overholder fartsgrensene, kjører gjennom svinger i passende hastigheter, bremser tidlig og effektivt og kjører trygt. Tilkoblede kjøretøy kan også ha kameraer som tar opp hendelser. Dette kan kobles til forsikringen, slik at flinke sjåfører får lavere forsikringspremier.
 
-* Overholdelse av sjåførens arbeidstimer – sikre at sjåfører kun kjører innenfor sine lovlige arbeidstimer basert på tidspunktene de starter og stopper motoren.
+* Overholdelse av reglene for sjåførenes arbeidstid – å sikre at sjåførene bare kjører innenfor det lovlige antallet timer, basert på når de starter og stanser motoren.
 
-Disse fordelene kan kombineres – for eksempel ved å kombinere overholdelse av sjåførens arbeidstimer med lokasjonssporing for å omdirigere sjåfører hvis de ikke kan nå destinasjonen innenfor sine tillatte arbeidstimer. Disse kan også kombineres med annen kjøretøyspesifikk telemetri, som temperaturdata fra temperaturkontrollerte lastebiler, slik at kjøretøy kan omdirigeres hvis deres nåværende rute vil føre til at varer ikke kan holdes ved riktig temperatur.
+Disse fordelene kan kombineres. For eksempel kan man kombinere kontroll av sjåførenes arbeidstid med posisjonssporing for å legge om ruten hvis sjåførene ikke rekker fram til bestemmelsesstedet innenfor den tillatte kjøretiden. Dette kan også kombineres med andre kjøretøyspesifikke telemetridata, for eksempel temperaturdata fra temperaturregulerte lastebiler. Da kan kjøretøyene få ny rute hvis den nåværende ruten gjør at varene ikke kan holdes ved riktig temperatur.
 
-> 🎓 Logistikk er prosessen med å transportere varer fra ett sted til et annet, for eksempel fra en gård til et supermarked via ett eller flere lagre. En bonde pakker kasser med tomater som lastes på en lastebil, leveres til et sentralt lager, og lastes på en annen lastebil som kan inneholde en blanding av forskjellige typer produkter som deretter leveres til et supermarked.
+> 🎓 Logistikk er prosessen med å transportere varer fra ett sted til et annet, for eksempel fra en gård til et supermarked via ett eller flere lagre. En bonde pakker kasser med tomater, som lastes på en lastebil og leveres til et sentrallager. Der lastes de over på en annen lastebil, som kan inneholde en blanding av ulike typer råvarer. Deretter leveres varene til et supermarked.
 
-Kjernekomponenten i kjøretøysporing er GPS – sensorer som kan finne sin lokasjon hvor som helst på jorden. I denne leksjonen vil du lære hvordan du bruker en GPS-sensor, og begynner med å lære hvordan man definerer en lokasjon på jorden.
+Kjernekomponenten i sporing av kjøretøy er GPS – sensorer som kan fastslå nøyaktig hvor de befinner seg, hvor som helst på jorden. I denne leksjonen lærer du hvordan du bruker en GPS-sensor, og begynner med å lære hvordan man angir en posisjon på jorden.
 
 ## Geospatiale koordinater
 
-Geospatiale koordinater brukes til å definere punkter på jordens overflate, på samme måte som koordinater kan brukes til å tegne en piksel på en dataskjerm eller plassere sting i korssting. For et enkelt punkt har du et par koordinater. For eksempel ligger Microsoft Campus i Redmond, Washington, USA på 47.6423109, -122.1390293.
+Geospatiale koordinater brukes til å angi punkter på jordoverflaten, omtrent som koordinater kan brukes til å tegne en piksel på en dataskjerm eller plassere sting i korssting. Et enkelt punkt angis med et koordinatpar. For eksempel ligger Microsoft Campus i Redmond, Washington, USA, på 47.6423109, -122.1390293.
 
 ### Breddegrad og lengdegrad
 
-Jorden er en kule – en tredimensjonal sirkel. På grunn av dette defineres punkter ved å dele den inn i 360 grader, det samme som geometrien til sirkler. Breddegrad måler antall grader nord til sør, lengdegrad måler antall grader øst til vest.
+Jorden er en kule – en tredimensjonal sirkel. Derfor angis punkter ved å dele den inn i 360 grader, slik som i sirkelgeometri. Breddegrad angir antall grader nord eller sør, mens lengdegrad angir antall grader øst eller vest.
 
-> 💁 Ingen vet egentlig den opprinnelige grunnen til at sirkler er delt inn i 360 grader. [Gradsiden på Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) dekker noen av de mulige årsakene.
+> 💁 Ingen vet egentlig hvorfor sirkler opprinnelig ble delt inn i 360 grader. Siden om [grad (vinkel) på Wikipedia](https://wikipedia.org/wiki/Degree_(angle)) omtaler noen av de mulige grunnene.
 
-![Breddegradslinjer fra 90° ved Nordpolen, 45° halvveis mellom Nordpolen og ekvator, 0° ved ekvator, -45° halvveis mellom ekvator og Sydpolen, og -90° ved Sydpolen](../../../../../translated_images/no/latitude-lines.11d8d91dfb2014a5.webp)
+![Breddegradslinjer fra 90° ved Nordpolen, 45° halvveis mellom Nordpolen og ekvator, 0° ved ekvator, -45° halvveis mellom ekvator og Sydpolen og -90° ved Sydpolen](../../../../../translated_images/no/latitude-lines.11d8d91dfb2014a5.webp)
 
-Breddegrad måles ved hjelp av linjer som sirkler jorden og går parallelt med ekvator, og deler den nordlige og sørlige halvkule inn i 90° hver. Ekvator er på 0°, Nordpolen er 90°, også kjent som 90° Nord, og Sydpolen er på -90°, eller 90° Sør.
+Breddegrad måles ved hjelp av linjer som går rundt jorden parallelt med ekvator, og som deler den nordlige og sørlige halvkule i 90° hver. Ekvator ligger på 0°, Nordpolen på 90°, også kalt 90° nord, og Sydpolen på -90°, eller 90° sør.
 
-Lengdegrad måles som antall grader målt øst og vest. 0°-opprinnelsen til lengdegrad kalles *Prime Meridian*, og ble definert i 1884 som en linje fra Nordpolen til Sydpolen som går gjennom [British Royal Observatory i Greenwich, England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
+Lengdegrad måles som antall grader øst og vest. Lengdegradens 0°-meridian kalles *nullmeridianen*, og ble definert i 1884 som en linje fra Nordpolen til Sydpolen som går gjennom [Det kongelige observatoriet i Greenwich i England](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Lengdegradslinjer som går fra -180° vest for Prime Meridian, til 0° på Prime Meridian, til 180° øst for Prime Meridian](../../../../../translated_images/no/longitude-meridians.ab4ef1c91c064586.webp)
+![Lengdegradslinjer som går fra -180° vest for nullmeridianen, til 0° på nullmeridianen, og videre til 180° øst for nullmeridianen](../../../../../translated_images/no/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 En meridian er en imaginær rett linje som går fra Nordpolen til Sydpolen og danner en halvsirkel.
+> 🎓 En meridian er en tenkt, rett linje som går fra Nordpolen til Sydpolen og danner en halvsirkel.
 
-For å måle lengdegraden til et punkt, måler du antall grader rundt ekvator fra Prime Meridian til en meridian som passerer gjennom det punktet. Lengdegrad går fra -180°, eller 180° Vest, gjennom 0° ved Prime Meridian, til 180°, eller 180° Øst. 180° og -180° refererer til samme punkt, antimeridianen eller den 180. meridianen. Dette er en meridian på motsatt side av jorden fra Prime Meridian.
+For å måle lengdegraden til et punkt måler du antall grader rundt ekvator fra nullmeridianen til en meridian som går gjennom punktet. Lengdegrad går fra -180°, eller 180° vest, via 0° på nullmeridianen til 180°, eller 180° øst. 180° og -180° viser til samme punkt, antimeridianen eller den 180. meridianen. Dette er en meridian på motsatt side av jorden fra nullmeridianen.
 
-> 💁 Antimeridianen må ikke forveksles med den internasjonale datolinjen, som ligger omtrent på samme sted, men som ikke er en rett linje og varierer for å passe rundt geopolitiske grenser.
+> 💁 Antimeridianen må ikke forveksles med den internasjonale datolinjen. De ligger omtrent på samme sted, men datolinjen er ikke rett og går i sikksakk for å følge geopolitiske grenser.
 
-✅ Gjør litt research: Prøv å finne breddegraden og lengdegraden til din nåværende lokasjon.
+✅ Gjør litt research: Prøv å finne breddegraden og lengdegraden der du befinner deg nå.
 
-### Grader, minutter og sekunder vs desimalgrader
+### Grader, minutter og sekunder kontra desimalgrader
 
-Tradisjonelt ble målinger av grader av breddegrad og lengdegrad gjort ved hjelp av sekstitalssystemet, eller base-60, et tallsystem brukt av de gamle babylonerne som gjorde de første målingene og registreringene av tid og avstand. Du bruker sekstitalsystemet hver dag uten å tenke over det – ved å dele timer inn i 60 minutter og minutter inn i 60 sekunder.
+Tradisjonelt ble breddegrad og lengdegrad målt ved hjelp av sekstallsystemet, eller base 60, et tallsystem brukt av oldtidens babylonere, som utførte de første målingene og registreringene av tid og avstand. Du bruker sannsynligvis sekstallsystemet hver dag uten å være klar over det – timer deles inn i 60 minutter og minutter i 60 sekunder.
 
-Lengdegrad og breddegrad måles i grader, minutter og sekunder, der ett minutt er 1/60 av en grad, og 1 sekund er 1/60 minutt.
+Lengdegrad og breddegrad måles i grader, minutter og sekunder. Ett minutt er/60 av en grad, og ett sekund er/60 av et minutt.
 
-For eksempel, ved ekvator:
+For eksempel ved ekvator:
 
 * 1° breddegrad er **111,3 kilometer**
-* 1 minutt breddegrad er 111,3/60 = **1,855 kilometer**
-* 1 sekund breddegrad er 1,855/60 = **0,031 kilometer**
+* 1 breddegradminutt er 111,3/60 = **1,855 kilometer**
+* 1 breddegradsekund er 1,855/60 = **0,031 kilometer**
 
-Symbolet for et minutt er en enkel apostrof, for et sekund er det en dobbel apostrof. 2 grader, 17 minutter og 43 sekunder, for eksempel, vil bli skrevet som 2°17'43". Deler av sekunder gis som desimaler, for eksempel en halv sekund er 0°0'0.5".
+Minutt angis med en apostrof, og sekund med doble anførselstegn. For eksempel skrives 2 grader, 17 minutter og 43 sekunder som 2°17'43". Deler av sekunder angis som desimaltall. Et halvt sekund skrives for eksempel som 0°0'0.5".
 
-Datamaskiner fungerer ikke i base-60, så disse koordinatene gis som desimalgrader når GPS-data brukes i de fleste datasystemer. For eksempel er 2°17'43" 2.295277. Gradsymbolet utelates vanligvis.
+Datamaskiner bruker ikke base 60, så når GPS-data brukes i de fleste datasystemer, angis koordinatene som desimalgrader. For eksempel er 2°17'43" lik 2.295277. Gradetegnet utelates vanligvis.
 
-Koordinater for et punkt gis alltid som `breddegrad, lengdegrad`, så eksempelet tidligere med Microsoft Campus på 47.6423109,-122.117198 har:
+Koordinater for et punkt oppgis alltid som `latitude, longitude`, så det tidligere eksempelet med Microsoft Campus, 47.6423109,-122.117198, har:
 
 * En breddegrad på 47.6423109 (47.6423109 grader nord for ekvator)
-* En lengdegrad på -122.1390293 (122.1390293 grader vest for Prime Meridian).
+* En lengdegrad på -122.1390293 (122.1390293 grader vest for nullmeridianen).
 
 ![Microsoft Campus på 47.6423109,-122.117198](../../../../../translated_images/no/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
-## Global Positioning Systems (GPS)
+## Globale posisjoneringssystemer (GPS)
 
-GPS-systemer bruker flere satellitter som går i bane rundt jorden for å finne din posisjon. Du har sannsynligvis brukt GPS-systemer uten å vite det – for å finne din lokasjon i en kartapp på telefonen din, som Apple Maps eller Google Maps, eller for å se hvor din transport er i en app som Uber eller Lyft, eller når du bruker satellittnavigasjon (sat-nav) i bilen din.
+GPS-systemer bruker flere satellitter som går i bane rundt jorden, til å finne posisjonen din. Du har sannsynligvis brukt GPS-systemer uten å være klar over det – for å finne posisjonen din i en kartapp på telefonen, for eksempel Apple Maps eller Google Maps, for å se hvor bilen din befinner seg i en samkjøringsapp som Uber eller Lyft, eller når du bruker satellittnavigasjon (satellittnavigasjon) i bilen.
 
-> 🎓 Satellittene i 'satellittnavigasjon' er GPS-satellitter!
+> 🎓 Satellittene i «satellittnavigasjon» er GPS-satellitter!
 
-GPS-systemer fungerer ved å ha et antall satellitter som sender et signal med hver satellitts nåværende posisjon og en nøyaktig tidsstempel. Disse signalene sendes over radiobølger og oppdages av en antenne i GPS-sensoren. En GPS-sensor vil oppdage disse signalene, og ved hjelp av den nåværende tiden måle hvor lang tid det tok for signalet å nå sensoren fra satellitten. Fordi hastigheten på radiobølger er konstant, kan GPS-sensoren bruke tidsstempelet som ble sendt for å finne ut hvor langt unna sensoren er fra satellitten. Ved å kombinere data fra minst 3 satellitter med posisjonene som ble sendt, kan GPS-sensoren finne sin lokasjon på jorden.
+GPS-systemer fungerer ved at en rekke satellitter sender ut et signal med hver satellitts nåværende posisjon og et nøyaktig tidsstempel. Signalene sendes via radiobølger og fanges opp av en antenne i GPS-sensoren. GPS-sensoren mottar signalene og bruker gjeldende klokkeslett til å måle hvor lang tid signalet brukte på å nå sensoren fra satellitten. Siden radiobølger har konstant hastighet, kan GPS-sensoren bruke tidsstempelet som ble sendt, til å beregne avstanden mellom sensoren og satellitten. Ved å kombinere posisjonsdata fra minst tre satellitter kan GPS-sensoren fastslå nøyaktig hvor den befinner seg på jorden.
 
-> 💁 GPS-sensorer trenger antenner for å oppdage radiobølger. Antennene som er innebygd i lastebiler og biler med innebygd GPS er plassert for å få et godt signal, vanligvis på frontruten eller taket. Hvis du bruker et separat GPS-system, som en smarttelefon eller en IoT-enhet, må du sørge for at antennen innebygd i GPS-systemet eller telefonen har fri sikt til himmelen, for eksempel ved å være montert på frontruten.
+> 💁 GPS-sensorer trenger antenner for å fange opp radiobølger. Antennene som er innebygd i lastebiler og biler med GPS om bord, er plassert slik at de får godt signal, vanligvis på frontruten eller taket. Hvis du bruker et separat GPS-system, for eksempel en smarttelefon eller en IoT-enhet, må du sørge for at antennen som er innebygd i GPS-systemet eller telefonen, har fri sikt mot himmelen. Du kan for eksempel montere den på frontruten.
 
-![Ved å vite avstanden fra sensoren til flere satellitter, kan lokasjonen beregnes](../../../../../translated_images/no/gps-satellites.04acf1148fe25fbf.webp)
+![Ved å kjenne avstanden fra sensoren til flere satellitter kan posisjonen beregnes](../../../../../translated_images/no/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS-satellitter sirkler jorden, ikke på et fast punkt over sensoren, så lokasjonsdata inkluderer høyde over havnivå i tillegg til breddegrad og lengdegrad.
+GPS-satellittene går i bane rundt jorden og befinner seg ikke på et fast punkt over sensoren. Derfor omfatter posisjonsdata høyde over havet i tillegg til breddegrad og lengdegrad.
 
-GPS hadde tidligere begrensninger på nøyaktighet som ble håndhevet av det amerikanske militæret, og begrenset nøyaktigheten til rundt 5 meter. Denne begrensningen ble fjernet i 2000, noe som tillot en nøyaktighet på 30 centimeter. Å oppnå denne nøyaktigheten er ikke alltid mulig på grunn av forstyrrelser i signalene.
+GPS-nøyaktigheten var tidligere begrenset av det amerikanske militæret til rundt 5 meter. Denne begrensningen ble fjernet i 2000, slik at nøyaktigheten kunne komme ned i 30 centimeter. Det er ikke alltid mulig å oppnå denne nøyaktigheten på grunn av forstyrrelser i signalene.
 
-✅ Hvis du har en smarttelefon, åpne kartappen og se hvor nøyaktig din lokasjon er. Det kan ta litt tid for telefonen din å oppdage flere satellitter for å få en mer nøyaktig lokasjon.
-💁 Satellittene inneholder atomklokker som er utrolig nøyaktige, men de avviker med 38 mikrosekunder (0,0000038 sekunder) per dag sammenlignet med atomklokker på jorden, på grunn av at tiden går saktere når hastigheten øker, slik Einstein forutså i sine teorier om spesiell og generell relativitet - satellittene beveger seg raskere enn jordens rotasjon. Denne avviket har blitt brukt til å bevise forutsigelsene om spesiell og generell relativitet, og må justeres i utformingen av GPS-systemer. Bokstavelig talt går tiden saktere på en GPS-satellitt.
-GPS-systemer har blitt utviklet og tatt i bruk av flere land og politiske unioner, inkludert USA, Russland, Japan, India, EU og Kina. Moderne GPS-sensorer kan koble seg til de fleste av disse systemene for å få raskere og mer nøyaktige posisjonsdata.
+✅ Hvis du har en smarttelefon, åpner du kartappen og ser hvor nøyaktig posisjonen din er. Det kan ta litt tid før telefonen finner flere satellitter og kan fastslå posisjonen mer nøyaktig.
 
-> 🎓 Satellittgruppene i hver implementering kalles konstellasjoner.
+> 💁 Satellittene har atomklokker som er utrolig nøyaktige, men de går 38 mikrosekunder (0,0000038 sekunder) foran atomklokker på jorden hver dag, fordi tiden går langsommere når hastigheten øker, slik Einstein forutsa i teoriene om spesiell og generell relativitet. Satellittene beveger seg raskere enn jordens rotasjon. Dette avviket er blitt brukt til å bekrefte forutsigelsene i teoriene om spesiell og generell relativitet, og det må tas høyde for når GPS-systemer utformes. Tiden går faktisk langsommere på en GPS-satellitt.
 
-## Les GPS-sensordata
+GPS-systemer er utviklet og tatt i bruk av en rekke land og politiske unioner, blant annet USA, Russland, Japan, India, EU og Kina. Moderne GPS-sensorer kan koble seg til de fleste av disse systemene for å finne posisjonen raskere og mer nøyaktig.
+
+> 🎓 Gruppene av satellitter i hvert system kalles konstellasjoner.
+
+## Lesing av data fra GPS-sensorer
 
 De fleste GPS-sensorer sender GPS-data via UART.
 
-> ⚠️ UART ble dekket i [prosjekt 2, leksjon 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Gå tilbake til den leksjonen om nødvendig.
+> ⚠️ UART ble gjennomgått i [prosjekt 2, leksjon 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart). Gå tilbake til den leksjonen hvis du trenger det.
 
-Du kan bruke en GPS-sensor på IoT-enheten din for å hente GPS-data.
+Du kan bruke en GPS-sensor på IoT-enheten din til å hente GPS-data.
 
-### Oppgave - koble til en GPS-sensor og les GPS-data
+### Oppgave – koble til en GPS-sensor og les GPS-data
 
-Følg den relevante veiledningen for å lese GPS-data med IoT-enheten din:
+Følg den aktuelle veiledningen for å lese GPS-data ved hjelp av IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
-* [Enkeltkortdatamaskin - Raspberry Pi](pi-gps-sensor.md)
-* [Enkeltkortdatamaskin - Virtuell enhet](virtual-device-gps-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-sensor.md)
+* [Enkortsdatamaskin – Raspberry Pi](pi-gps-sensor.md)
+* [Enkortsdatamaskin – virtuell enhet](virtual-device-gps-sensor.md)
 
-## NMEA GPS-data
+## NMEA-GPS-data
 
-Når du kjørte koden din, så du kanskje noe som kan virke som uforståelig tekst i utdataene. Dette er faktisk standard GPS-data, og alt har en betydning.
+Da du kjørte koden, så du kanskje noe som kunne se ut som uforståelig tekst i utdataene. Dette er faktisk standard GPS-data, og alt har en betydning.
 
-GPS-sensorer sender data ved hjelp av NMEA-meldinger, i henhold til NMEA 0183-standarden. NMEA er et akronym for [National Marine Electronics Association](https://www.nmea.org), en amerikansk handelsorganisasjon som setter standarder for kommunikasjon mellom marinelektronikk.
+GPS-sensorer sender ut data ved hjelp av NMEA-meldinger og standarden NMEA 0183. NMEA er et akronym for [National Marine Electronics Association](https://www.nmea.org), en USA-basert bransjeorganisasjon som fastsetter standarder for kommunikasjon mellom elektronisk utstyr til bruk på sjøen.
 
-> 💁 Denne standarden er proprietær og koster minst 2 000 USD, men nok informasjon om den er offentlig tilgjengelig til at mesteparten av standarden har blitt reversert og kan brukes i åpen kildekode og annen ikke-kommersiell programvare.
+> 💁 Denne standarden er proprietær og koster minst$2 000 amerikanske dollar, men så mye informasjon om den er offentlig tilgjengelig at det meste av standarden er blitt omvendt utviklet og kan brukes i åpen kildekode og annen ikke-kommersiell kode.
 
-Disse meldingene er tekstbaserte. Hver melding består av en *setning* som starter med et `$`-tegn, etterfulgt av 2 tegn som indikerer kilden til meldingen (f.eks. GP for det amerikanske GPS-systemet, GN for GLONASS, det russiske GPS-systemet), og 3 tegn som indikerer typen melding. Resten av meldingen er felt separert med komma, og avsluttes med et linjeskift-tegn.
+Disse meldingene er tekstbaserte. Hver melding består av en *setning* som begynner med et `$` tegn, etterfulgt av to tegn som angir kilden til meldingen (f.eks. GP for det amerikanske GPS-systemet, GN for GLONASS, det russiske GPS-systemet), og tre tegn som angir meldingstypen. Resten av meldingen består av felt adskilt med komma og avsluttes med et linjeskifttegn.
 
-Noen av meldingstypene som kan mottas er:
+Noen av meldingstypene du kan motta, er:
 
 | Type | Beskrivelse |
 | ---- | ----------- |
-| GGA | GPS Fix Data, inkludert breddegrad, lengdegrad og høyde for GPS-sensoren, sammen med antall satellitter i sikte for å beregne denne posisjonen. |
-| ZDA | Gjeldende dato og tid, inkludert lokal tidssone |
-| GSV | Detaljer om satellittene i sikte - definert som satellittene GPS-sensoren kan motta signaler fra |
+| GGA | GPS-posisjonsdata, inkludert GPS-sensorens breddegrad, lengdegrad og høyde, samt antallet satellitter som er synlige når posisjonen beregnes. |
+| ZDA | Gjeldende dato og klokkeslett, inkludert lokal tidssone |
+| GSV | Detaljer om satellittene som er synlige – definert som satellittene som GPS-sensoren kan registrere signaler fra |
 
-> 💁 GPS-data inkluderer tidsstempler, så IoT-enheten din kan hente tid fra en GPS-sensor om nødvendig, i stedet for å stole på en NTP-server eller en intern sanntidsklokke.
+> 💁 GPS-data inneholder tidsstempler, så om nødvendig kan IoT-enheten hente klokkeslettet fra en GPS-sensor i stedet for å være avhengig av en NTP-server eller en intern sanntidsklokke.
 
-GGA-meldingen inkluderer gjeldende posisjon i `(dd)dmm.mmmm`-formatet, sammen med et enkelt tegn for å indikere retning. `d` i formatet er grader, `m` er minutter, med sekunder som desimaler av minutter. For eksempel, 2°17'43" ville være 217.716666667 - 2 grader, 17.716666667 minutter.
+GGA-meldingen angir den gjeldende posisjonen i formatet `(dd)dmm.mmmm` , sammen med ett tegn som angir retningen. I `d` formatet er grader, mens `m` er minutter, med sekunder som desimaler av minutter. For eksempel blir 2°17'43" til 217.716666667 – 2 grader og 17.716666667 minutter.
 
-Retningstegnet kan være `N` eller `S` for breddegrad for å indikere nord eller sør, og `E` eller `W` for lengdegrad for å indikere øst eller vest. For eksempel, en breddegrad på 2°17'43" ville ha et retningstegn `N`, -2°17'43" ville ha et retningstegn `S`.
+Retningstegnet kan være `N` eller `S` for breddegrad, for å angi nord eller sør, og `E` eller `W` for lengdegrad, for å angi øst eller vest. For eksempel ville en breddegrad på 2°17'43" ha retningstegnet `N`, mens -2°17'43" ville ha retningstegnet `S`.
 
-For eksempel - NMEA-setningen `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+For eksempel – NMEA-setningen `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Breddegradsdelen er `4738.538654,N`, som konverteres til 47.6423109 i desimalgrader. `4738.538654` er 47.6423109, og retningen er `N` (nord), så det er en positiv breddegrad.
+* Breddegradsdelen er `4738.538654,N`, som tilsvarer 47.6423109 i desimalgrader. `4738.538654` er 47.6423109, og retningen er `N` (nord), så breddegraden er positiv.
 
-* Lengdegradsdelen er `12208.341758,W`, som konverteres til -122.1390293 i desimalgrader. `12208.341758` er 122.1390293°, og retningen er `W` (vest), så det er en negativ lengdegrad.
+* Lengdegradsdelen er `12208.341758,W`, som tilsvarer -122.1390293 i desimalgrader. `12208.341758` er 122.1390293°, og retningen er `W` (vest), så lengdegraden er negativ.
 
 ## Dekode GPS-sensordata
 
-I stedet for å bruke rå NMEA-data, er det bedre å dekode dem til et mer nyttig format. Det finnes flere åpne kildebiblioteker du kan bruke for å hjelpe til med å hente ut nyttige data fra de rå NMEA-meldingene.
+I stedet for å bruke rå NMEA-data er det bedre å dekode dem til et mer nyttig format. Det finnes flere biblioteker med åpen kildekode som kan hjelpe deg med å hente ut nyttige data fra rå NMEA-meldinger.
 
-### Oppgave - dekode GPS-sensordata
+### Oppgave – dekod GPS-sensordata
 
-Følg den relevante veiledningen for å dekode GPS-sensordata med IoT-enheten din:
+Følg den aktuelle veiledningen for å dekode GPS-sensordata ved hjelp av IoT-enheten din:
 
-* [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
-* [Enkeltkortdatamaskin - Raspberry Pi/Virtual IoT-enhet](single-board-computer-gps-decode.md)
+* [Arduino – Wio Terminal](wio-terminal-gps-decode.md)
+* [Enkortsdatamaskin – Raspberry Pi/Virtuell IoT-enhet](single-board-computer-gps-decode.md)
 
 ---
 
 ## 🚀 Utfordring
 
-Skriv din egen NMEA-dekoder! I stedet for å stole på tredjepartsbiblioteker for å dekode NMEA-setninger, kan du skrive din egen dekoder for å hente ut breddegrad og lengdegrad fra NMEA-setninger?
+Skriv din egen NMEA-dekoder! I stedet for å bruke tredjepartsbiblioteker til å dekode NMEA-setninger, kan du skrive din egen dekoder for å hente ut breddegrad og lengdegrad fra NMEA-setninger?
 
-## Quiz etter forelesning
+## Quiz etter forelesningen
 
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Quiz etter forelesningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-* Les mer om geospatiale koordinater på [Geografisk koordinatsystem-siden på Wikipedia](https://wikipedia.org/wiki/Geographic_coordinate_system).
-* Les om nullmeridianer på andre himmellegemer enn jorden på [Nullmeridian-siden på Wikipedia](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies).
-* Undersøk de ulike GPS-systemene fra forskjellige regjeringer og politiske unioner som EU, Japan, Russland, India og USA.
+* Les mer om geospatiale koordinater på [Wikipedia-siden om geografiske koordinatsystemer](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Les om nullmeridianer på andre himmellegemer enn jorden på [Wikipedia-siden om nullmeridianer](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* Undersøk de ulike GPS-systemene som brukes av forskjellige lands myndigheter og politiske unioner, for eksempel EU, Japan, Russland, India og USA.
 
 ## Oppgave
 
@@ -203,5 +205,7 @@ Skriv din egen NMEA-dekoder! I stedet for å stole på tredjepartsbiblioteker fo
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,19 @@
 # Mikrofonunuzu ve hoparlörlerinizi yapılandırın - Sanal IoT Donanımı
 
-Sanal IoT donanımı, bilgisayarınıza bağlı bir mikrofon ve hoparlör kullanacaktır.
+Sanal IoT donanımı, bilgisayarınıza bağlı bir mikrofon ve hoparlör kullanır.
 
-Eğer bilgisayarınızda dahili bir mikrofon ve hoparlör yoksa, bunları aşağıdaki gibi tercih ettiğiniz donanımlarla bağlamanız gerekecek:
+Bilgisayarınızda yerleşik bir mikrofon ve hoparlör yoksa, tercih ettiğiniz donanımları kullanarak bunları bağlamanız gerekir. Örneğin:
 
 * USB mikrofon
 * USB hoparlörler
-* HDMI üzerinden bağlanan ve monitörünüze entegre edilmiş hoparlörler
+* HDMI üzerinden bağlanan monitörünüzün yerleşik hoparlörleri
 * Bluetooth kulaklık
 
-Bu donanımı kurmak ve yapılandırmak için donanım üreticinizin talimatlarına başvurun.
+Bu donanımı kurmak ve yapılandırmak için donanım üreticinizin talimatlarına bakın.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

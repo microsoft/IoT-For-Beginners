@@ -1,26 +1,26 @@
-# Gumawa ng Mas Mabisang Sistema ng Pagdidilig
+# Bumuo ng mas episyenteng siklo ng pagdidilig
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Tinalakay sa araling ito kung paano kontrolin ang isang relay gamit ang datos mula sa sensor, at ang relay na ito ay maaaring magkontrol ng bomba para sa isang sistema ng irigasyon. Para sa isang tiyak na dami ng lupa, ang pagpapatakbo ng bomba sa loob ng nakatakdang oras ay dapat palaging may parehong epekto sa antas ng kahalumigmigan ng lupa. Nangangahulugan ito na maaari mong matantya kung ilang segundo ng irigasyon ang tumutugma sa isang partikular na pagbaba sa pagbasa ng kahalumigmigan ng lupa. Gamit ang datos na ito, maaari kang bumuo ng mas kontroladong sistema ng irigasyon.
+Sa araling ito, tinalakay kung paano kontrolin ang isang relay gamit ang datos mula sa sensor, at kung paano naman makokontrol ng relay na iyon ang isang bomba para sa sistema ng irigasyon. Para sa isang tiyak na dami ng lupa, dapat pareho palagi ang epekto sa halumigmig ng lupa kapag pinaandar ang bomba sa takdang tagal. Ibig sabihin, matutukoy mo kung ilang segundo ng pagdidilig ang katumbas ng isang partikular na pagbaba sa sukat ng halumigmig ng lupa. Gamit ang datos na ito, makabubuo ka ng mas kontroladong sistema ng irigasyon.
 
-Sa gawaing ito, kakalkulahin mo kung gaano katagal dapat tumakbo ang bomba para makamit ang nais na pagtaas sa kahalumigmigan ng lupa.
+Para sa gawaing ito, kakalkulahin mo kung gaano katagal dapat umandar ang bomba kapag tumaas nang partikular na halaga ang halumigmig ng lupa.
 
-> ⚠️ Kung gumagamit ka ng virtual na IoT hardware, maaari mong sundan ang prosesong ito, ngunit i-simulate ang mga resulta sa pamamagitan ng manu-manong pagtaas ng pagbasa ng kahalumigmigan ng lupa ng isang tiyak na halaga bawat segundo na naka-on ang relay.
+> ⚠️ Kung gumagamit ka ng virtual na IoT hardware, maaari mong gawin ang prosesong ito, pero gayahin ang mga resulta sa pamamagitan ng manu-manong pagtaas ng sukat ng halumigmig ng lupa nang pare-parehong halaga sa bawat segundong nakabukas ang relay.
 
-1. Magsimula sa tuyong lupa. Sukatin ang kahalumigmigan ng lupa.
+1. Magsimula sa tuyong lupa. Sukatin ang halumigmig ng lupa.
 
-1. Magdagdag ng tiyak na dami ng tubig, alinman sa pamamagitan ng pagpapatakbo ng bomba sa loob ng 1 segundo o sa pamamagitan ng pagbuhos ng tiyak na dami ng tubig.
+1. Magdagdag ng takdang dami ng tubig, alinman sa pamamagitan ng pagpapaandar ng bomba nang 1 segundo o pagbuhos ng takdang dami ng tubig.
 
-    > Ang bomba ay dapat palaging tumakbo sa pare-parehong bilis, kaya bawat segundo na tumatakbo ang bomba, dapat itong magbigay ng parehong dami ng tubig.
+    > Dapat palaging pare-pareho ang bilis ng pagpapatakbo ng bomba, kaya dapat itong magbigay ng parehong dami ng tubig sa bawat segundong umaandar ito.
 
-1. Maghintay hanggang maging stable ang antas ng kahalumigmigan ng lupa at kumuha ng pagbasa.
+1. Hintaying maging matatag ang antas ng halumigmig ng lupa, pagkatapos ay kumuha ng sukat.
 
-1. Ulitin ito nang maraming beses at gumawa ng talahanayan ng mga resulta. Ang halimbawa ng talahanayan ay nasa ibaba.
+1. Ulitin ito nang maraming beses at gumawa ng talahanayan ng mga resulta. Nasa ibaba ang isang halimbawa ng talahanayang ito.
 
-    | Kabuuang Oras ng Bomba | Kahalumigmigan ng Lupa | Pagbaba |
+    | Kabuuang Oras ng Pagpapatakbo ng Bomba | Halumigmig ng Lupa | Pagbaba |
     | --- | --: | -: |
-    | Tuyong Lupa | 643 |  0 |
+    | Tuyo | 643 |  0 |
     | 1s  | 621 | 22 |
     | 2s  | 601 | 20 |
     | 3s  | 579 | 22 |
@@ -28,18 +28,20 @@ Sa gawaing ito, kakalkulahin mo kung gaano katagal dapat tumakbo ang bomba para 
     | 5s  | 539 | 21 |
     | 6s  | 521 | 18 |
 
-1. Kalkulahin ang karaniwang pagtaas sa kahalumigmigan ng lupa bawat segundo ng tubig. Sa halimbawa sa itaas, bawat segundo ng tubig ay nagdudulot ng pagbaba sa pagbasa ng average na 20.3.
+1. Kuwentahin ang karaniwang pagtaas ng halumigmig ng lupa sa bawat segundong may pagdidilig. Sa halimbawa sa itaas, bumababa nang 20.3 sa karaniwan ang sukat sa bawat segundong may pagdidilig.
 
-1. Gamitin ang datos na ito upang mapabuti ang kahusayan ng iyong server code, sa pamamagitan ng pagpapatakbo ng bomba sa kinakailangang oras upang maabot ang nais na antas ng kahalumigmigan ng lupa.
+1. Gamitin ang datos na ito para pahusayin ang episyensiya ng code ng iyong server, sa pamamagitan ng pagpapaandar sa bomba sa kinakailangang tagal upang maabot ang ninanais na antas ng halumigmig ng lupa.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Napakahusay | Katanggap-tanggap | Kailangan ng Pagbuti |
+| Pamantayan | Napakahusay | Katanggap-tanggap | Nangangailangan ng Pagpapahusay |
 | -------- | --------- | -------- | ----------------- |
-| Pagkuha ng datos ng kahalumigmigan ng lupa | Kayang kumuha ng maraming pagbasa matapos magdagdag ng tiyak na dami ng tubig | Kayang kumuha ng ilang pagbasa gamit ang tiyak na dami ng tubig | Kayang kumuha lamang ng isa o dalawang pagbasa, o hindi kayang gumamit ng tiyak na dami ng tubig |
-| Pag-calibrate ng server code | Kayang kalkulahin ang karaniwang pagbaba sa pagbasa ng kahalumigmigan at i-update ang server code gamit ito | Kayang kalkulahin ang karaniwang pagbaba, ngunit hindi ma-update ang server code, o hindi tamang makalkula ang average ngunit nagagamit ang halagang ito upang ma-update nang tama ang server code | Hindi kayang kalkulahin ang average, o ma-update ang server code |
+| Kumuha ng datos ng halumigmig ng lupa | Nakakakuha ng maraming sukat pagkatapos magdagdag ng takdang dami ng tubig | Nakakakuha ng ilang sukat gamit ang takdang dami ng tubig | Isa o dalawang sukat lamang ang nakukuha, o hindi makagamit ng takdang dami ng tubig |
+| I-calibrate ang code ng server | Nakakakuwenta ng karaniwang pagbaba sa sukat ng halumigmig ng lupa at naa-update ang code ng server upang magamit ito | Nakakakuwenta ng karaniwang pagbaba pero hindi naa-update ang code ng server, o hindi nakakakuwenta nang tama ng karaniwang halaga pero nagagamit ito upang mai-update nang tama ang code ng server | Hindi nakakakuwenta ng karaniwang halaga o nakakapag-update ng code ng server |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

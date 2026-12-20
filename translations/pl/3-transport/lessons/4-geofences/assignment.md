@@ -2,20 +2,24 @@
 
 ## Instrukcje
 
-W swoim kodzie do tej pory logowałeś jedynie odległość od geofence. W tym zadaniu musisz dodać powiadomienie, na przykład wiadomość tekstową lub e-mail, gdy współrzędne GPS znajdują się wewnątrz geofence.
+Dotychczas kod jedynie rejestrował odległość od geofence. W tym zadaniu musisz dodać powiadomienie — wiadomość tekstową lub e-mail — wysyłane, gdy współrzędne GPS znajdują się wewnątrz geofence.
 
-Azure Functions oferuje wiele opcji powiązań, w tym z usługami zewnętrznymi, takimi jak Twilio, platforma komunikacyjna.
+Azure Functions oferuje wiele opcji powiązań, w tym z usługami innych firm, takimi jak Twilio — platforma komunikacyjna.
 
-* Zarejestruj się na darmowe konto na [Twilio.com](https://www.twilio.com)
-* Przeczytaj dokumentację na temat powiązania Azure Functions z Twilio SMS na stronie [Microsoft docs Twilio binding for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Przeczytaj dokumentację na temat powiązania Azure Functions z Twilio SendGrid w celu wysyłania e-maili na stronie [Microsoft docs Azure Functions SendGrid bindings](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Dodaj powiązanie do swojej aplikacji Functions, aby otrzymywać powiadomienia o współrzędnych GPS znajdujących się wewnątrz lub na zewnątrz geofence - ale nie w obu przypadkach.
+* Załóż bezpłatne konto na stronie [Twilio.com](https://www.twilio.com)
+* Przeczytaj dokumentację dotyczącą powiązania Azure Functions z Twilio SMS na stronie [Microsoft Docs — powiązanie Twilio z Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Przeczytaj dokumentację dotyczącą powiązania Azure Functions z Twilio SendGrid w celu wysyłania wiadomości e-mail na stronie [Microsoft Docs — powiązania SendGrid w Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Dodaj powiązanie do aplikacji Functions, aby otrzymywać powiadomienia, gdy współrzędne GPS znajdują się wewnątrz albo na zewnątrz geofence — nie w obu przypadkach.
 
 ## Kryteria oceny
 
-| Kryteria | Wzorowe | Zadowalające | Wymaga poprawy |
+| Kryteria | Wzorowo | Zadowalająco | Wymaga poprawy |
 | -------- | --------- | -------- | ----------------- |
-| Konfiguracja powiązań funkcji i odbieranie e-maila lub SMS-a | Udało się skonfigurować powiązania funkcji i odebrać e-mail lub SMS, gdy współrzędne znajdowały się wewnątrz lub na zewnątrz geofence, ale nie w obu przypadkach | Udało się skonfigurować powiązania, ale nie udało się wysłać e-maila lub SMS-a, albo udało się wysłać tylko wtedy, gdy współrzędne znajdowały się zarówno wewnątrz, jak i na zewnątrz | Nie udało się skonfigurować powiązań ani wysłać e-maila lub SMS-a |
+| Skonfiguruj powiązania funkcji i odbieraj wiadomości e-mail lub SMS | Udało się skonfigurować powiązania funkcji i odbierać wiadomości e-mail lub SMS, gdy współrzędne znajdowały się wewnątrz albo na zewnątrz geofence, ale nie w obu przypadkach | Udało się skonfigurować powiązania, ale nie udało się wysłać wiadomości e-mail ani SMS albo udało się je wysłać tylko wtedy, gdy współrzędne znajdowały się jednocześnie wewnątrz i na zewnątrz geofence | Nie udało się skonfigurować powiązań ani wysłać wiadomości e-mail lub SMS |
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Compter le stock depuis votre appareil IoT - Matériel IoT virtuel et Raspberry Pi
+# Compter le stock depuis votre appareil IoT – matériel IoT virtuel et Raspberry Pi
 
-Une combinaison des prédictions et de leurs boîtes englobantes peut être utilisée pour compter le stock dans une image.
+Une combinaison des prédictions et de leurs boîtes englobantes peut servir à compter le stock dans une image
 
 ## Afficher les boîtes englobantes
 
-Comme étape utile de débogage, vous pouvez non seulement imprimer les boîtes englobantes, mais aussi les dessiner sur l'image qui a été enregistrée sur le disque lorsqu'une image a été capturée.
+Pour faciliter le débogage, vous pouvez non seulement afficher les boîtes englobantes, mais aussi les dessiner sur l’image enregistrée sur le disque lors de la capture.
 
-### Tâche - imprimer les boîtes englobantes
+### Tâche – afficher les boîtes englobantes
 
-1. Assurez-vous que le projet `stock-counter` est ouvert dans VS Code et que l'environnement virtuel est activé si vous utilisez un appareil IoT virtuel.
+1. Vérifiez que le `stock-counter` projet est ouvert dans VS Code et que l’environnement virtuel est activé si vous utilisez un appareil IoT virtuel.
 
-1. Modifiez l'instruction `print` dans la boucle `for` comme suit pour imprimer les boîtes englobantes dans la console :
+1. Modifiez l’ `print` instruction dans la `for` boucle comme suit afin d’afficher les boîtes englobantes dans la console :
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Exécutez l'application avec la caméra pointée vers du stock sur une étagère. Les boîtes englobantes seront imprimées dans la console, avec des valeurs de gauche, haut, largeur et hauteur allant de 0 à 1.
+1. Exécutez l’application en pointant la caméra vers du stock sur une étagère. Les boîtes englobantes s’afficheront dans la console, avec les valeurs de gauche, du haut, de largeur et de hauteur comprises entre 0 et 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,23 +26,23 @@ Comme étape utile de débogage, vous pouvez non seulement imprimer les boîtes 
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Tâche - dessiner les boîtes englobantes sur l'image
+### Tâche – dessiner les boîtes englobantes sur l’image
 
-1. Le package Pip [Pillow](https://pypi.org/project/Pillow/) peut être utilisé pour dessiner sur des images. Installez-le avec la commande suivante :
+1. Le package Pip [Pillow](https://pypi.org/project/Pillow/) permet de dessiner sur des images. Installez-le à l’aide de la commande suivante :
 
     ```sh
     pip3 install pillow
     ```
 
-    Si vous utilisez un appareil IoT virtuel, assurez-vous d'exécuter cette commande depuis l'environnement virtuel activé.
+    Si vous utilisez un appareil IoT virtuel, veillez à exécuter cette commande depuis l’environnement virtuel activé.
 
-1. Ajoutez l'instruction d'import suivante en haut du fichier `app.py` :
+1. Ajoutez l’instruction d’importation suivante en haut du fichier `app.py` :
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Cela importe le code nécessaire pour modifier l'image.
+    Cela importe le code nécessaire pour modifier l’image.
 
 1. Ajoutez le code suivant à la fin du fichier `app.py` :
 
@@ -66,21 +66,21 @@ Comme étape utile de débogage, vous pouvez non seulement imprimer les boîtes 
         im.save('image.jpg')
     ```
 
-    Ce code ouvre l'image qui a été enregistrée précédemment pour la modifier. Il parcourt ensuite les prédictions, récupère les boîtes englobantes et calcule la coordonnée en bas à droite en utilisant les valeurs des boîtes englobantes allant de 0 à 1. Ces valeurs sont ensuite converties en coordonnées d'image en les multipliant par la dimension correspondante de l'image. Par exemple, si la valeur de gauche était 0.5 sur une image de 600 pixels de large, cela la convertirait en 300 (0.5 x 600 = 300).
+    Ce code ouvre l’image enregistrée précédemment afin de la modifier. Il parcourt ensuite les prédictions pour récupérer les boîtes englobantes et calcule la coordonnée en bas à droite à l’aide des valeurs des boîtes englobantes comprises entre 0 et 1. Ces valeurs sont ensuite converties en coordonnées de l’image en les multipliant par la dimension correspondante de l’image. Par exemple, si la valeur de gauche était de 0,5 dans une image de 600 pixels de largeur, elle serait convertie en 300 (0,5 x 600 = 300).
 
-    Chaque boîte englobante est dessinée sur l'image avec une ligne rouge. Enfin, l'image modifiée est enregistrée, remplaçant l'image originale.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Exécutez l'application avec la caméra pointée vers du stock sur une étagère. Vous verrez le fichier `image.jpg` dans l'explorateur de VS Code, et vous pourrez le sélectionner pour voir les boîtes englobantes.
+1. Exécutez l’application en pointant la caméra vers du stock sur une étagère. Vous verrez le fichier `image.jpg` dans l’explorateur de VS Code, et vous pourrez le sélectionner pour voir les boîtes englobantes.
 
-    ![4 boîtes de concentré de tomate avec des boîtes englobantes autour de chaque boîte](../../../../../translated_images/fr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 boîtes de concentré de tomate, chacune entourée d’une boîte englobante](../../../../../translated_images/fr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Compter le stock
 
-Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si ce chevauchement était beaucoup plus important, les boîtes englobantes pourraient indiquer le même objet. Pour compter correctement les objets, vous devez ignorer les boîtes avec un chevauchement significatif.
+Dans l’image ci-dessus, les boîtes englobantes se chevauchent légèrement. Si ce chevauchement était beaucoup plus important, les boîtes englobantes pourraient désigner le même objet. Pour compter correctement les objets, vous devez ignorer les boîtes qui présentent un chevauchement important.
 
-### Tâche - compter le stock en ignorant le chevauchement
+### Tâche – compter le stock en ignorant les chevauchements
 
-1. Le package Pip [Shapely](https://pypi.org/project/Shapely/) peut être utilisé pour calculer l'intersection. Si vous utilisez un Raspberry Pi, vous devrez d'abord installer une dépendance de bibliothèque :
+1. Le package Pip [Shapely](https://pypi.org/project/Shapely/) permet de calculer l’intersection. Si vous utilisez un Raspberry Pi, vous devrez d’abord installer une dépendance de bibliothèque :
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     pip3 install shapely
     ```
 
-    Si vous utilisez un appareil IoT virtuel, assurez-vous d'exécuter cette commande depuis l'environnement virtuel activé.
+    Si vous utilisez un appareil IoT virtuel, veillez à exécuter cette commande depuis l’environnement virtuel activé.
 
-1. Ajoutez l'instruction d'import suivante en haut du fichier `app.py` :
+1. Ajoutez l’instruction d’importation suivante en haut du fichier `app.py` :
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Cela importe le code nécessaire pour créer des polygones afin de calculer le chevauchement.
+    Cela importe le code nécessaire pour créer des polygones et calculer les chevauchements.
 
-1. Au-dessus du code qui dessine les boîtes englobantes, ajoutez le code suivant :
+1. Ajoutez le code suivant au-dessus du code qui dessine les boîtes englobantes :
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Cela définit le pourcentage de chevauchement autorisé avant que les boîtes englobantes ne soient considérées comme représentant le même objet. 0.20 définit un chevauchement de 20%.
+    Cela définit le pourcentage de chevauchement autorisé avant que les boîtes englobantes ne soient considérées comme désignant le même objet. 0.20 correspond à un chevauchement de 20 %.
 
-1. Pour calculer le chevauchement avec Shapely, les boîtes englobantes doivent être converties en polygones Shapely. Ajoutez la fonction suivante pour le faire :
+1. Pour calculer le chevauchement avec Shapely, les boîtes englobantes doivent être converties en polygones Shapely. Ajoutez la fonction suivante pour effectuer cette conversion :
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Cela crée un polygone en utilisant la boîte englobante d'une prédiction.
+    Cela crée un polygone à partir de la boîte englobante d’une prédiction.
 
-1. La logique pour supprimer les objets qui se chevauchent implique de comparer toutes les boîtes englobantes et, si une paire de prédictions a des boîtes englobantes qui se chevauchent au-delà du seuil, de supprimer l'une des prédictions. Pour comparer toutes les prédictions, vous comparez la prédiction 1 avec 2, 3, 4, etc., puis 2 avec 3, 4, etc. Le code suivant fait cela :
+1. La logique permettant de supprimer les objets qui se chevauchent consiste à comparer toutes les boîtes englobantes et à supprimer l’une des prédictions si une paire de prédictions comporte des boîtes englobantes dont le chevauchement dépasse le seuil. Pour comparer toutes les prédictions, vous comparez la prédiction 1 à la 2, à la 3, à la 4, etc., puis la 2 à la 3, à la 4, etc. Le code suivant effectue cette opération :
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@ Dans l'image ci-dessus, les boîtes englobantes ont un léger chevauchement. Si 
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Le chevauchement est calculé en utilisant la méthode `Polygon.intersection` de Shapely qui retourne un polygone représentant le chevauchement. La surface est ensuite calculée à partir de ce polygone. Ce seuil de chevauchement n'est pas une valeur absolue, mais doit être un pourcentage de la boîte englobante, donc la plus petite boîte englobante est trouvée, et le seuil de chevauchement est utilisé pour calculer quelle surface le chevauchement peut avoir pour ne pas dépasser le seuil de pourcentage de chevauchement de la plus petite boîte englobante. Si le chevauchement dépasse cela, la prédiction est marquée pour suppression.
+    Le chevauchement est calculé à l’aide de la méthode de Shapely `Polygon.intersection` qui renvoie un polygone correspondant au chevauchement. L’aire est ensuite calculée à partir de ce polygone. Ce seuil de chevauchement n’est pas une valeur absolue, mais doit être exprimé en pourcentage de la boîte englobante. On détermine donc la plus petite boîte englobante, puis on utilise le seuil de chevauchement pour calculer l’aire maximale du chevauchement afin de ne pas dépasser le pourcentage seuil de la plus petite boîte englobante. Si le chevauchement dépasse cette valeur, la prédiction est marquée pour suppression.
 
-    Une fois qu'une prédiction a été marquée pour suppression, elle n'a plus besoin d'être vérifiée, donc la boucle interne se termine pour vérifier la prédiction suivante. Vous ne pouvez pas supprimer des éléments d'une liste tout en la parcourant, donc les boîtes englobantes qui se chevauchent au-delà du seuil sont ajoutées à la liste `to_delete`, puis supprimées à la fin.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Enfin, le nombre d'objets est imprimé dans la console. Cela pourrait ensuite être envoyé à un service IoT pour alerter si les niveaux de stock sont bas. Tout ce code est exécuté avant que les boîtes englobantes ne soient dessinées, donc vous verrez les prédictions de stock sans chevauchements sur les images générées.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Ceci est une méthode très simpliste pour supprimer les chevauchements, en supprimant simplement le premier dans une paire qui se chevauche. Pour du code en production, vous voudriez ajouter plus de logique ici, comme prendre en compte les chevauchements entre plusieurs objets, ou si une boîte englobante est contenue dans une autre.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Exécutez l'application avec la caméra pointée vers du stock sur une étagère. La sortie indiquera le nombre de boîtes englobantes sans chevauchements qui dépassent le seuil. Essayez d'ajuster la valeur `overlap_threshold` pour voir des prédictions ignorées.
+1. Exécutez l’application en pointant la caméra vers du stock sur une étagère. Le résultat indiquera le nombre de boîtes englobantes sans chevauchement dépassant le seuil. Essayez de modifier la valeur `overlap_threshold` pour voir quelles prédictions sont ignorées.
 
-> 💁 Vous pouvez trouver ce code dans le dossier [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) ou [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Vous trouverez ce code dans le dossier [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) ou [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Votre programme de comptage de stock a été un succès !
+😀 Votre programme de comptage du stock a fonctionné!
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

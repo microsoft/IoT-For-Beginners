@@ -1,32 +1,32 @@
 # Controla tu luz nocturna a través de Internet - Wio Terminal
 
-En esta parte de la lección, te suscribirás a los comandos enviados desde un broker MQTT a tu Wio Terminal.
+En esta parte de la lección, te suscribirás a los comandos enviados desde un agente MQTT a tu Wio Terminal.
 
-## Suscribirse a comandos
+## Suscríbete a los comandos
 
-El siguiente paso es suscribirse a los comandos enviados desde el broker MQTT y responder a ellos.
+El siguiente paso es suscribirte a los comandos enviados desde el agente MQTT y responder a ellos.
 
 ### Tarea
 
 Suscríbete a los comandos.
 
-1. Abre el proyecto de luz nocturna en VS Code.
+1. Abre el proyecto de la luz nocturna en VS Code.
 
-1. Agrega el siguiente código al final del archivo `config.h` para definir el nombre del tema para los comandos:
+1. Añade el siguiente código al final del `config.h` archivo para definir el nombre del tema de los comandos:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    El `SERVER_COMMAND_TOPIC` es el tema al que el dispositivo se suscribirá para recibir comandos de LED.
+    El `SERVER_COMMAND_TOPIC` es el tema al que se suscribirá el dispositivo para recibir comandos del LED.
 
-1. Agrega la siguiente línea al final de la función `reconnectMQTTClient` para suscribirte al tema de comandos cuando el cliente MQTT se reconecte:
+1. Añade la siguiente línea al final de la `reconnectMQTTClient` función para suscribirte al tema de comandos cuando el cliente MQTT se vuelva a conectar:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Agrega el siguiente código debajo de la función `reconnectMQTTClient`.
+1. Añade el siguiente código debajo de la `reconnectMQTTClient` función.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Suscríbete a los comandos.
     }
     ```
 
-    Esta función será el callback que el cliente MQTT llamará cuando reciba un mensaje del servidor.
+    Esta función será la devolución de llamada que el cliente MQTT ejecutará cuando reciba un mensaje del servidor.
 
-    El mensaje se recibe como un array de enteros sin signo de 8 bits, por lo que necesita ser convertido a un array de caracteres para tratarlo como texto.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    El mensaje contiene un documento JSON, y se decodifica utilizando la biblioteca ArduinoJson. La propiedad `led_on` del documento JSON se lee, y dependiendo de su valor, el LED se enciende o se apaga.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Agrega el siguiente código a la función `createMQTTClient`:
+1. Añade el siguiente código a la función `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Este código establece el `clientCallback` como el callback que se llamará cuando se reciba un mensaje del broker MQTT.
+    Este código establece `clientCallback` como la función de devolución de llamada que se ejecutará cuando se reciba un mensaje del agente MQTT.
 
-    > 💁 El manejador `clientCallback` se llama para todos los temas suscritos. Si más adelante escribes código que escucha múltiples temas, puedes obtener el tema al que se envió el mensaje desde el parámetro `topic` que se pasa a la función callback.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Sube el código a tu Wio Terminal y utiliza el Monitor Serial para ver los niveles de luz que se envían al broker MQTT.
+1. Carga el código en tu Wio Terminal y usa el monitor serie para ver los niveles de luz que se envían al agente MQTT.
 
-1. Ajusta los niveles de luz detectados por tu dispositivo físico o virtual. Verás mensajes siendo recibidos y comandos siendo enviados en el terminal. También verás el LED encendiéndose y apagándose dependiendo del nivel de luz.
+1. Ajusta los niveles de luz que detecta tu dispositivo físico o virtual. Verás que se reciben mensajes y se envían comandos en el terminal. También verás cómo se enciende y se apaga el LED según el nivel de luz.
 
-> 💁 Puedes encontrar este código en la carpeta [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Puedes encontrar este código en la carpeta [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) .
 
-😀 Has codificado exitosamente tu dispositivo para responder a comandos de un broker MQTT.
+😀 Has programado correctamente tu dispositivo para que responda a los comandos de un agente MQTT.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

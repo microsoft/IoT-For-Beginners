@@ -1,16 +1,18 @@
 # Gamitin ang iyong object detector sa edge
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Sa huling proyekto, na-deploy mo ang iyong image classifier sa edge. Gawin ang parehong proseso gamit ang iyong object detector, i-export ito bilang isang compact na modelo at patakbuhin ito sa edge, at i-access ang edge version mula sa iyong IoT device.
+Sa nakaraang proyekto, inilagay mo sa edge ang iyong image classifier. Gawin din ito sa iyong object detector: i-export ito bilang compact na modelo at patakbuhin sa edge, at i-access ang bersyon nito sa edge mula sa iyong IoT device.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Natatangi | Katanggap-tanggap | Kailangan ng Pagpapabuti |
-| ---------- | --------- | ----------------- | ------------------------ |
-| I-deploy ang iyong object detector sa edge | Nagamit ang tamang compact domain, na-export ang object detector, at napatakbo ito sa edge | Nagamit ang tamang compact domain at na-export ang object detector, ngunit hindi ito napatakbo sa edge | Hindi nagamit ang tamang compact domain, hindi na-export ang object detector, at hindi ito napatakbo sa edge |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng Pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| I-deploy ang iyong object detector sa edge | Nagamit ang tamang compact domain, na-export ang object detector, at napagana ito sa edge | Nagamit ang tamang compact domain at na-export ang object detector, ngunit hindi ito napagana sa edge | Hindi nagawang gamitin ang tamang compact domain, i-export ang object detector, at patakbuhin ito sa edge  |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

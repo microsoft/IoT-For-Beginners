@@ -1,29 +1,29 @@
-# Paleiskite savo objektų detektorių iš IoT įrenginio - Virtuali IoT aparatinė įranga ir Raspberry Pi
+# Iškvieskite objektų detektorių iš savo IoT įrenginio – virtualioji IoT aparatinė įranga ir Raspberry Pi
 
-Kai jūsų objektų detektorius bus paskelbtas, jį bus galima naudoti iš jūsų IoT įrenginio.
+Paskelbus objektų detektorių, jį galima naudoti iš IoT įrenginio.
 
 ## Nukopijuokite vaizdų klasifikatoriaus projektą
 
-Didžioji dalis jūsų atsargų detektoriaus yra tokia pati kaip vaizdų klasifikatorius, kurį sukūrėte ankstesnėje pamokoje.
+Didžioji atsargų detektoriaus dalis yra tokia pati kaip vaizdų klasifikatoriaus, kurį sukūrėte ankstesnėje pamokoje.
 
-### Užduotis - nukopijuokite vaizdų klasifikatoriaus projektą
+### Užduotis – nukopijuokite vaizdų klasifikatoriaus projektą
 
-1. Sukurkite aplanką, pavadintą `stock-counter`, savo kompiuteryje, jei naudojate virtualų IoT įrenginį, arba savo Raspberry Pi. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad nustatėte virtualią aplinką.
+1. Sukurkite aplanką, pavadintą `stock-counter` kompiuteryje, jei naudojate virtualų IoT įrenginį, arba Raspberry Pi. Jei naudojate virtualų IoT įrenginį, nepamirškite sukurti virtualiosios aplinkos.
 
 1. Paruoškite kameros aparatinę įrangą.
 
-    * Jei naudojate Raspberry Pi, turėsite prijungti PiCamera. Taip pat galite norėti pritvirtinti kamerą vienoje padėtyje, pavyzdžiui, pakabindami kabelį virš dėžutės ar skardinės arba pritvirtindami kamerą prie dėžutės su dvipuse lipnia juosta.
-    * Jei naudojate virtualų IoT įrenginį, turėsite įdiegti CounterFit ir CounterFit PyCamera shim. Jei ketinate naudoti statinius vaizdus, užfiksuokite keletą vaizdų, kurių jūsų objektų detektorius dar nematė. Jei ketinate naudoti savo internetinę kamerą, įsitikinkite, kad ji yra tokioje padėtyje, kuri leidžia matyti aptinkamas atsargas.
+    * Jei naudojate Raspberry Pi, turėsite prijungti PiCamera. Taip pat galite pritvirtinti kamerą vienoje vietoje, pavyzdžiui, pakabinti kabelį ant dėžės ar skardinės arba dvipuse juosta pritvirtinti kamerą prie dėžės.
+    * Jei naudojate virtualų IoT įrenginį, turėsite įdiegti CounterFit ir CounterFit PyCamera suderinamumo modulį. Jei naudosite nejudančius vaizdus, užfiksuokite keletą vaizdų, kurių jūsų objektų detektorius dar nematė. Jei naudosite internetinę kamerą, įsitikinkite, kad ji nukreipta taip, jog matytų atsargas, kurias norite aptikti.
 
-1. Pakartokite veiksmus iš [gamybos projekto 2 pamokos](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), kad užfiksuotumėte vaizdus iš kameros.
+1. Atkartokite veiksmus iš [gamybos projekto 2 pamokos](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) norėdami užfiksuoti vaizdus iš kameros.
 
-1. Pakartokite veiksmus iš [gamybos projekto 2 pamokos](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), kad iškviestumėte vaizdų klasifikatorių. Didžioji dalis šio kodo bus panaudota objektų aptikimui.
+1. Atkartokite veiksmus iš [gamybos projekto 2 pamokos](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) norėdami iškviesti vaizdų klasifikatorių. Didžioji šio kodo dalis bus panaudota pakartotinai objektams aptikti.
 
-## Pakeiskite kodą iš klasifikatoriaus į vaizdų detektorių
+## Pakeiskite klasifikatoriaus kodą į vaizdų detektoriaus kodą
 
-Kodas, kurį naudojote vaizdų klasifikavimui, yra labai panašus į kodą, skirtą objektų aptikimui. Pagrindinis skirtumas yra metodas, naudojamas Custom Vision SDK, ir skambučio rezultatai.
+Vaizdams klasifikuoti naudotas kodas labai panašus į objektams aptikti skirtą kodą. Pagrindinis skirtumas – Custom Vision SDK iškviečiamas metodas ir iškvietimo rezultatai.
 
-### Užduotis - pakeiskite kodą iš klasifikatoriaus į vaizdų detektorių
+### Užduotis – pakeiskite klasifikatoriaus kodą į vaizdų detektoriaus kodą
 
 1. Ištrinkite tris kodo eilutes, kurios klasifikuoja vaizdą ir apdoroja prognozes:
 
@@ -36,7 +36,7 @@ Kodas, kurį naudojote vaizdų klasifikavimui, yra labai panašus į kodą, skir
 
     Pašalinkite šias tris eilutes.
 
-1. Pridėkite šį kodą, kad aptiktumėte objektus vaizde:
+1. Pridėkite toliau pateiktą kodą, kad aptiktumėte vaizde esančius objektus:
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Kodas, kurį naudojote vaizdų klasifikavimui, yra labai panašus į kodą, skir
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Šis kodas iškviečia `detect_image` metodą iš prognozuotojo, kad paleistų objektų detektorių. Tada jis surenka visas prognozes, kurių tikimybė viršija nustatytą ribą, ir išspausdina jas konsolėje.
+    Šis kodas iškviečia `detect_image` prognozuoklio metodą, kad paleistų objektų detektorių. Tada surenkamos visos prognozės, kurių tikimybė viršija slenkstinę reikšmę, ir jos išvedamos į konsolę.
 
-    Skirtingai nuo vaizdų klasifikatoriaus, kuris grąžina tik vieną rezultatą kiekvienai žymai, objektų detektorius grąžins kelis rezultatus, todėl reikia atmesti tuos, kurių tikimybė yra maža.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Paleiskite šį kodą, ir jis užfiksuos vaizdą, išsiųs jį objektų detektoriui ir išspausdins aptiktus objektus. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad CounterFit yra nustatytas tinkamas vaizdas arba pasirinkta internetinė kamera. Jei naudojate Raspberry Pi, įsitikinkite, kad jūsų kamera nukreipta į lentynoje esančius objektus.
+1. Paleiskite šį kodą: jis užfiksuos vaizdą, nusiųs jį objektų detektoriui ir išves aptiktus objektus. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad CounterFit nustatytas tinkamas vaizdas arba pasirinkta jūsų internetinė kamera. Jei naudojate Raspberry Pi, nukreipkite kamerą į lentynoje esančius objektus.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ Kodas, kurį naudojote vaizdų klasifikavimui, yra labai panašus į kodą, skir
     tomato paste:   32.80%
     ```
 
-    > 💁 Gali prireikti sureguliuoti `threshold` reikšmę, kad ji atitiktų jūsų vaizdus.
+    > 💁 Gali reikėti pakeisti `threshold` į jūsų vaizdams tinkamą reikšmę.
 
-    Galėsite matyti užfiksuotą vaizdą ir šias reikšmes **Predictions** skirtuke Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 pomidorų pastos skardinės lentynoje su prognozėmis apie 4 aptikimus: 35.8%, 33.5%, 25.7% ir 16.6%](../../../../../translated_images/lt/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/lt/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Šį kodą galite rasti [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) arba [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) aplankuose.
+> 💁 Šį kodą rasite aplanke [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) arba [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) .
 
-😀 Jūsų atsargų skaičiavimo programa buvo sėkminga!
+😀 Jūsų atsargų skaičiavimo programa sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Dėl svarbios informacijos rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

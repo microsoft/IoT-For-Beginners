@@ -1,20 +1,20 @@
-# ஒரு படத்தை வகைப்படுத்துதல் - Wio Terminal
+# படத்தை வகைப்படுத்துதல் - Wio Terminal
 
-இந்த பாடத்தின் இந்த பகுதியில், கேமரா மூலம் பிடிக்கப்பட்ட படத்தை Custom Vision சேவைக்கு அனுப்பி அதை வகைப்படுத்துவீர்கள்.
+இந்தப் பாடத்தின் இந்தப் பகுதியில், கேமரா எடுத்த படத்தை வகைப்படுத்த Custom Vision சேவைக்கு அனுப்புவீர்கள்.
 
-## ஒரு படத்தை வகைப்படுத்துதல்
+## படத்தை வகைப்படுத்துதல்
 
-Custom Vision சேவைக்கு REST API உள்ளது, இதன் மூலம் Wio Terminal பயன்படுத்தி படங்களை வகைப்படுத்தலாம். இந்த REST API HTTPS இணைப்பின் மூலம் அணுகப்படுகிறது - இது ஒரு பாதுகாப்பான HTTP இணைப்பு.
+Wio Terminal-இலிருந்து படங்களை வகைப்படுத்த நீங்கள் அழைக்கக்கூடிய REST API-ஐ Custom Vision சேவை வழங்குகிறது. இந்த REST API HTTPS இணைப்பு வழியாக அணுகப்படுகிறது - அதாவது பாதுகாப்பான HTTP இணைப்பு.
 
-HTTPS முடிவுகளுடன் தொடர்பு கொள்ளும்போது, கிளையண்ட் குறியீடு அணுகப்படும் சர்வரிலிருந்து பொது விசை சான்றிதழை கோர வேண்டும், மேலும் அது அனுப்பும் தகவல்களை குறியாக்கம் செய்ய பயன்படுத்த வேண்டும். உங்கள் வலை உலாவி இதை தானாகவே செய்கிறது, ஆனால் மைக்ரோகண்ட்ரோலர்கள் செய்யாது. நீங்கள் இந்த சான்றிதழை கையேடு மூலம் கோர வேண்டும் மற்றும் REST API க்கு ஒரு பாதுகாப்பான இணைப்பை உருவாக்க அதை பயன்படுத்த வேண்டும். இந்த சான்றிதழ்கள் மாறுவதில்லை, எனவே ஒரு முறை சான்றிதழை பெற்ற பிறகு, அதை உங்கள் பயன்பாட்டில் கடினமாக குறியீடு செய்யலாம்.
+HTTPS முனைப்புள்ளிகளுடன் தொடர்புகொள்ளும்போது, அணுகப்படும் சேவையகத்திடமிருந்து பொது விசைச் சான்றிதழைக் கோரவும், அது அனுப்பும் போக்குவரத்தை மறையாக்க அதைப் பயன்படுத்தவும் கிளையன்ட் குறியீடு தேவைப்படுகிறது. உங்கள் இணைய உலாவி இதைத் தானாகச் செய்கிறது, ஆனால் நுண்கட்டுப்படுத்திகள் அவ்வாறு செய்வதில்லை. இந்தச் சான்றிதழை நீங்கள் கைமுறையாகக் கோரி, REST API-க்கான பாதுகாப்பான இணைப்பை உருவாக்க அதைப் பயன்படுத்த வேண்டும். இந்தச் சான்றிதழ்கள் மாறுவதில்லை; எனவே, ஒரு சான்றிதழ் கிடைத்தவுடன், அதை உங்கள் பயன்பாட்டில் நேரடியாகக் குறியிடலாம்.
 
-இந்த சான்றிதழ்களில் பொது விசைகள் உள்ளன, அவற்றை பாதுகாப்பாக வைத்திருக்க தேவையில்லை. நீங்கள் அவற்றை உங்கள் மூலக் குறியீட்டில் பயன்படுத்தலாம் மற்றும் GitHub போன்ற பொது இடங்களில் பகிரலாம்.
+இந்தச் சான்றிதழ்களில் பொது விசைகள் உள்ளன; அவற்றைப் பாதுகாப்பாக வைத்திருக்க வேண்டியதில்லை. அவற்றை உங்கள் மூலக் குறியீட்டில் பயன்படுத்தி, GitHub போன்ற இடங்களில் பொதுவில் பகிரலாம்.
 
-### பணிகள் - SSL கிளையண்டை அமைக்கவும்
+### பணி - SSL கிளையன்டை அமைத்தல்
 
-1. `fruit-quality-detector` செயலி திட்டத்தை திறக்கவும், அது ஏற்கனவே திறக்கப்படவில்லை என்றால்.
+1. திறக்கவும் `fruit-quality-detector` app திட்டம் ஏற்கெனவே திறக்கப்படவில்லை என்றால்.
 
-1. `config.h` தலைப்பு கோப்பை திறந்து, பின்வரும் குறியீட்டை சேர்க்கவும்:
+1. திறக்கவும் `config.h` header கோப்பைத் திறந்து, பின்வருவனவற்றைச் சேர்க்கவும்:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ HTTPS முடிவுகளுடன் தொடர்பு கொள்ள
         "-----END CERTIFICATE-----\r\n";
     ```
 
-   இது *Microsoft Azure DigiCert Global Root G2 certificate* ஆகும் - இது உலகளாவிய அளவில் பல Azure சேவைகளால் பயன்படுத்தப்படும் சான்றிதழ்களில் ஒன்றாகும்.
+    இது *Microsoft Azure DigiCert Global Root G2 சான்றிதழ்* - உலகளவில் பல Azure சேவைகள் பயன்படுத்தும் சான்றிதழ்களில் இதுவும் ஒன்று.
 
-   > 💁 இது பயன்படுத்த வேண்டிய சான்றிதழ் என்பதைப் பார்க்க, macOS அல்லது Linux இல் பின்வரும் கட்டளையை இயக்கவும். நீங்கள் Windows பயன்படுத்தினால், இந்த கட்டளையை [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) பயன்படுத்தி இயக்கலாம்:
-   >
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-   > வெளியீட்டில் DigiCert Global Root G2 சான்றிதழ் பட்டியலிடப்படும்.
+    > வெளியீட்டில் DigiCert Global Root G2 சான்றிதழ் பட்டியலிடப்படும்.
 
-1. `main.cpp` ஐ திறந்து பின்வரும் include directive ஐ சேர்க்கவும்:
+1. திறக்கவும் `main.cpp` பின்வரும் include கட்டளையைச் சேர்க்கவும்:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Include directive களின் கீழ், `WifiClientSecure` இன் ஒரு எடுத்துக்காட்டை அறிவிக்கவும்:
+1. include கட்டளைகளுக்குக் கீழே, இதன் ஒரு நிகழ்வை அறிவிக்கவும் `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-   இந்த வகுப்பு HTTPS மூலம் வலை முடிவுகளுடன் தொடர்பு கொள்ள குறியீட்டை கொண்டுள்ளது.
+    இந்த வகுப்பில் HTTPS வழியாக இணைய முனைப்புள்ளிகளுடன் தொடர்புகொள்வதற்கான குறியீடு உள்ளது.
 
-1. `connectWiFi` முறைமையில், WiFiClientSecure ஐ DigiCert Global Root G2 சான்றிதழைப் பயன்படுத்த அமைக்கவும்:
+1. இல் `connectWiFi` முறையில், DigiCert Global Root G2 சான்றிதழைப் பயன்படுத்துமாறு WiFiClientSecure-ஐ அமைக்கவும்:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### பணிகள் - ஒரு படத்தை வகைப்படுத்தவும்
+### பணி - படத்தை வகைப்படுத்துதல்
 
-1. `platformio.ini` கோப்பில் உள்ள `lib_deps` பட்டியலில் பின்வரும் வரியை கூடுதலாக சேர்க்கவும்:
+1. பின்வருவதை கூடுதல் வரியாகச் சேர்க்கவும் `lib_deps` பட்டியலில் `platformio.ini` கோப்பில்:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-   இது [ArduinoJson](https://arduinojson.org) என்ற Arduino JSON நூலகத்தை இறக்குமதி செய்கிறது, இது REST API இன் JSON பதிலை டிகோடு செய்ய பயன்படுத்தப்படும்.
+    இது இறக்குமதி செய்கிறது [ArduinoJson](https://arduinojson.org), இது Arduino JSON நூலகமாகும்; REST API-இலிருந்து வரும் JSON பதிலைப் பகுக்கப் பயன்படும்.
 
-1. `config.h` இல், Custom Vision சேவியின் prediction URL மற்றும் Key க்கான மாறிலிகளை சேர்க்கவும்:
+1. இல் `config.h`Custom Vision சேவையிலிருந்து கிடைக்கும் கணிப்பு URL மற்றும் விசைக்கான மாறிலிகளைச் சேர்க்கவும்:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-   `<PREDICTION_URL>` ஐ Custom Vision இன் prediction URL உடன் மாற்றவும். `<PREDICTION_KEY>` ஐ prediction key உடன் மாற்றவும்.
+    மாற்றவும் `<PREDICTION_URL>` Custom Vision-இலிருந்து கிடைக்கும் கணிப்பு URL-ஐக் கொண்டு. மாற்றவும் `<PREDICTION_KEY>` கணிப்பு விசையைக் கொண்டு.
 
-1. `main.cpp` இல், ArduinoJson நூலகத்திற்கான include directive ஐ சேர்க்கவும்:
+1. இல் `main.cpp`ArduinoJson நூலகத்திற்கான include கட்டளையைச் சேர்க்கவும்:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. பின்வரும் செயல்பாட்டை `main.cpp` இல் சேர்க்கவும், `buttonPressed` செயல்பாட்டுக்கு மேல்:
+1. பின்வரும் செயல்பாட்டைச் சேர்க்கவும் `main.cpp`இதற்கு மேலே `buttonPressed` செயல்பாடு.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ HTTPS முடிவுகளுடன் தொடர்பு கொள்ள
     }
     ```
 
-   இந்த குறியீடு முதலில் ஒரு `HTTPClient` ஐ அறிவிக்கிறது - இது REST API களுடன் தொடர்பு கொள்ளும் முறைமைகளை கொண்ட ஒரு வகுப்பு. பின்னர், அது கிளையண்டை Azure பொது விசையுடன் அமைக்கப்பட்ட WiFiClientSecure எடுத்துக்காட்டைப் பயன்படுத்தி prediction URL க்கு இணைக்கிறது.
+    இந்தக் குறியீடு முதலில் ஒன்றை அறிவிப்பதன் மூலம் தொடங்குகிறது `HTTPClient` - இது REST API-களுடன் தொடர்புகொள்வதற்கான முறைகளைக் கொண்ட ஒரு வகுப்பு. பின்னர், கிளையன்டை கணிப்பு URL-உடன் இணைக்கிறது; இதற்கு `WiFiClientSecure` Azure பொது விசையுடன் அமைக்கப்பட்ட நிகழ்வைப் பயன்படுத்துகிறது.
 
-   இணைக்கப்பட்ட பிறகு, இது தலைப்புகளை அனுப்புகிறது - இது REST API க்கு எதிராக செய்யப்படும் கோரிக்கையைப் பற்றிய தகவல்களை கொண்டுள்ளது. `Content-Type` தலைப்பு API அழைப்பு கச்சா பைனரி தரவை அனுப்பும் என்பதை குறிக்கிறது, `Prediction-Key` தலைப்பு Custom Vision prediction key ஐ அனுப்புகிறது.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-   அடுத்ததாக, HTTP கிளையண்டில் ஒரு POST கோரிக்கை செய்யப்படுகிறது, இது பைட் வரிசையை பதிவேற்றுகிறது. இந்த பைட் வரிசை இந்த செயல்பாடு அழைக்கப்படும் போது கேமராவில் பிடிக்கப்பட்ட JPEG படத்தை கொண்டிருக்கும்.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-   > 💁 POST கோரிக்கைகள் தரவை அனுப்பவும், பதிலைப் பெறவும் பயன்படுத்தப்படுகின்றன. GET கோரிக்கைகள் போன்ற பிற கோரிக்கை வகைகள் தரவை மீட்டெடுக்கின்றன. உங்கள் வலை உலாவி வலைப்பக்கங்களை ஏற்ற GET கோரிக்கைகளை பயன்படுத்துகிறது.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-   POST கோரிக்கை ஒரு பதில் நிலை குறியீட்டை திருப்புகிறது. இவை நன்கு வரையறுக்கப்பட்ட மதிப்புகள், 200 என்றால் **OK** - POST கோரிக்கை வெற்றிகரமாக முடிந்தது.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-   > 💁 அனைத்து பதில் நிலை குறியீடுகளையும் [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) இல் காணலாம்.
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-   200 திரும்பினால், முடிவுகள் HTTP கிளையண்டிலிருந்து படிக்கப்படும். இது REST API யின் முன்னறிவிப்பு முடிவுகளுடன் ஒரு JSON ஆவணமாக ஒரு உரை பதிலாக இருக்கும். JSON பின்வரும் வடிவத்தில் இருக்கும்:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ HTTPS முடிவுகளுடன் தொடர்பு கொள்ள
     }
     ```
 
-   இங்கு முக்கியமான பகுதி `predictions` வரிசை ஆகும். இது முன்னறிவிப்புகளை கொண்டுள்ளது, ஒவ்வொரு குறிச்சொல்லுக்கும் ஒரு நுழைவு, அதில் குறிச்சொல் பெயரும் சாத்தியமான சதவீதமும் இருக்கும். திரும்பிய சாத்தியங்கள் 0-1 வரை மிதவை எண்களாக இருக்கும், 0 என்பது அந்த குறிச்சொல்லுடன் பொருந்தும் சாத்தியத்தின் 0% ஆகும், 1 என்பது 100% ஆகும்.
+    இங்குள்ள முக்கியமான பகுதி `predictions` வரிசை. இதில் கணிப்புகள் உள்ளன; ஒவ்வொரு குறிச்சொல்லுக்கும் அதன் பெயரும் நிகழ்தகவும் கொண்ட ஒரு பதிவு இருக்கும். திரும்பப் பெறப்படும் நிகழ்தகவுகள் 0-1 வரையிலான மிதவைப் புள்ளி எண்கள். 0 என்பது அந்தக் குறிச்சொல்லுடன் பொருந்துவதற்கான வாய்ப்பு 0% என்பதையும், 1 என்பது 100% என்பதையும் குறிக்கிறது.
 
-   > 💁 பட வகைப்பாளர்கள் பயன்படுத்திய அனைத்து குறிச்சொற்களுக்கும் சதவீதங்களை திருப்புவார்கள். ஒவ்வொரு குறிச்சொல்லுக்கும் அந்த படத்தை அந்த குறிச்சொல்லுடன் பொருந்தும் சாத்தியம் இருக்கும்.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-   இந்த JSON டிகோடு செய்யப்படுகிறது, மேலும் ஒவ்வொரு குறிச்சொல்லுக்கும் சாத்தியங்கள் சீரியல் மானிட்டருக்கு அனுப்பப்படுகின்றன.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` செயல்பாட்டில், SD கார்டில் சேமிக்கும் குறியீட்டை `classifyImage` அழைப்புடன் மாற்றவும் அல்லது படம் எழுதப்பட்ட பிறகு, ஆனால் **buffer நீக்கப்படுவதற்கு முன்** அதைச் சேர்க்கவும்:
+1. செயல்பாட்டில் `buttonPressed` SD கார்டில் சேமிக்கும் குறியீட்டை இதை அழைக்கும் வகையில் மாற்றவும் `classifyImage`, அல்லது படத்தை எழுதிய பிறகு அதைச் சேர்க்கவும்; ஆனால் **இதற்கு முன்** இடையகத்தை நீக்கவும்:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-   > 💁 நீங்கள் SD கார்டில் சேமிக்கும் குறியீட்டை மாற்றினால், உங்கள் குறியீட்டை சுத்தமாக்க `setupSDCard` மற்றும் `saveToSDCard` செயல்பாடுகளை நீக்கலாம்.
+    > 💁 SD கார்டில் சேமிக்கும் குறியீட்டை மாற்றினால், உங்கள் குறியீட்டிலிருந்து `setupSDCard` மற்றும் `saveToSDCard` செயல்பாடுகளை நீக்கி அதைச் சுருக்கலாம்.
 
-1. உங்கள் குறியீட்டை பதிவேற்றி இயக்கவும். கேமராவை சில பழங்களின் மீது திருப்பி, C பொத்தானை அழுத்தவும். நீங்கள் சீரியல் மானிட்டரில் வெளியீட்டை காணலாம்:
+1. உங்கள் குறியீட்டைப் பதிவேற்றி இயக்கவும். கேமராவைப் பழங்கள் சிலவற்றை நோக்கிச் சுட்டி, C பொத்தானை அழுத்தவும். தொடர் கண்காணிப்பியில் வெளியீட்டைக் காண்பீர்கள்:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ HTTPS முடிவுகளுடன் தொடர்பு கொள்ள
     unripe: 43.16%
     ```
 
-   நீங்கள் எடுத்த படத்தையும், இந்த மதிப்புகளையும் Custom Vision இன் **Predictions** தாவலில் காணலாம்.
+    எடுக்கப்பட்ட படத்தையும், இந்த மதிப்புகளையும் Custom Vision-இல் உள்ள **கணிப்புகள்** தாவலில் காண முடியும்.
 
-   ![Custom Vision இல் ஒரு வாழைப்பழம் 56.8% பழுத்தது மற்றும் 43.1% பழுத்தவில்லை என முன்னறிவிக்கப்பட்டது](../../../../../translated_images/ta/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ta/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 இந்த குறியீட்டை [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) கோப்புறையில் காணலாம்.
+> இந்தக் குறியீட்டை [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) கோப்புறையில் காணலாம்.
 
-😀 உங்கள் பழ தரம் வகைப்பாளர் செயலி வெற்றிகரமாக முடிந்தது!
+😀 உங்கள் பழத்தின் தரத்தை வகைப்படுத்தும் நிரல் வெற்றிகரமாகச் செயல்பட்டது!
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையை பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. எங்கள் நோக்கம் துல்லியமாக இருக்க வேண்டும் என்பதுதான், ஆனால் தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது துல்லியமின்மைகள் இருக்கக்கூடும் என்பதை தயவுசெய்து கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# Rakenna yövalo - Wio Terminal
+# Rakenna yövalo – Wio Terminal
 
-Tässä osassa oppituntia lisäät LED-valon Wio Terminal -laitteeseesi ja käytät sitä yövalon luomiseen.
+Tässä oppitunnin osassa lisäät Wio Terminaliin LEDin ja käytät sitä yövalon rakentamiseen.
 
 ## Laitteisto
 
 Yövalo tarvitsee nyt toimilaitteen.
 
-Toimilaitteena toimii **LED**, [valoa emittoiva diodi](https://wikipedia.org/wiki/Light-emitting_diode), joka tuottaa valoa, kun sen läpi kulkee virta. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen kytkee LED-valon päälle, ja arvo 0 sammuttaa sen. Tämä on ulkoinen Grove-toimilaite, joka täytyy liittää Wio Terminal -laitteeseen.
+Toimilaite on **LED**, eli [valodiodi](https://wikipedia.org/wiki/Light-emitting_diode) joka säteilee valoa, kun sen läpi kulkee sähkövirta. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen sytyttää LEDin, ja arvon 0 lähettäminen sammuttaa sen. Tämä on ulkoinen Grove-toimilaite, joka on kytkettävä Wio Terminaliin.
 
 Yövalon logiikka pseudokoodina:
 
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Liitä LED
+### LEDin kytkeminen
 
-Grove LED tulee moduulina, jossa on valikoima LED-valoja, joten voit valita haluamasi värin.
+Grove-LED toimitetaan moduulina, jossa on valikoima LED-valoja, joten voit valita värin.
 
-#### Tehtävä - liitä LED
+#### Tehtävä – LEDin kytkeminen
 
-Liitä LED.
+Kytke LED.
 
-![Grove LED](../../../../../translated_images/fi/grove-led.6c853be93f473cf2.webp)
+![Grove-LED](../../../../../translated_images/fi/grove-led.6c853be93f473cf2.webp)
 
-1. Valitse suosikkisi LED-valo ja aseta sen jalat LED-moduulin kahteen reikään.
+1. Valitse mieleisesi LED ja työnnä sen jalat LED-moduulin kahteen reikään.
 
-    LED-valot ovat valoa emittoivia diodeja, ja diodit ovat elektronisia komponentteja, jotka kuljettavat virtaa vain yhteen suuntaan. Tämä tarkoittaa, että LED-valo täytyy liittää oikein päin, muuten se ei toimi.
+    LEDit ovat valodiodeja, ja diodit ovat elektronisia komponentteja, jotka johtavat sähkövirtaa vain yhteen suuntaan. Siksi LED on kytkettävä oikein päin, muuten se ei toimi.
 
-    Yksi LED-valon jaloista on positiivinen pinni, toinen negatiivinen pinni. LED-valo ei ole täysin pyöreä, vaan sen toinen puoli on hieman litteämpi. Litteämpi puoli on negatiivinen pinni. Kun liität LED-valon moduuliin, varmista, että pyöreämmän puolen pinni on liitetty moduulin ulkopuolella olevaan **+**-merkinnällä varustettuun liittimeen, ja litteämpi puoli on liitetty moduulin keskiosaa lähempänä olevaan liittimeen.
+    LEDin toinen jalka on positiivinen napa ja toinen negatiivinen napa. LED ei ole täysin pyöreä, vaan on hieman litteämpi toiselta sivultaan. Litteämpi sivu on negatiivinen napa. Kun kytket LEDin moduuliin, varmista, että pyöreämmän sivun puoleinen jalka kytketään liitäntään, joka on merkitty **+** ja sijaitsee moduulin ulkoreunalla. Litteämpi puoli kytketään moduulin keskiosaa lähempänä olevaan liitäntään.
 
-1. LED-moduulissa on pyörivä säätönappi, jolla voit säätää kirkkautta. Käännä tämä aluksi täysin auki kiertämällä sitä vastapäivään niin pitkälle kuin se menee pienellä ristipääruuvimeisselillä.
+1. LED-moduulissa on kirkkaudensäätönuppi. Säädä kirkkaus aluksi täysille kiertämällä nuppia vastapäivään niin pitkälle kuin se menee pienellä ristipääruuvimeisselillä.
 
-1. Aseta Grove-kaapelin toinen pää LED-moduulin liittimeen. Se menee sisään vain yhdellä tavalla.
+1. Työnnä Grove-kaapelin toinen pää LED-moduulin liitäntään. Se sopii siihen vain yhdellä tavalla.
 
-1. Kun Wio Terminal ei ole liitetty tietokoneeseen tai muuhun virtalähteeseen, liitä Grove-kaapelin toinen pää Wio Terminal -laitteen oikeanpuoleiseen Grove-liittimeen, kun katsot näyttöä. Tämä liitin on kauimpana virtapainikkeesta.
+1. Kun Wio Terminalia ei ole kytketty tietokoneeseen tai muuhun virtalähteeseen, kytke Grove-kaapelin toinen pää Wio Terminalin oikeanpuoleiseen Grove-liitäntään, kun katsot näyttöä. Tämä on virtapainikkeesta kauimpana oleva liitäntä.
 
-    > 💁 Oikeanpuoleista Grove-liitintä voidaan käyttää analogisten tai digitaalisten antureiden ja toimilaitteiden kanssa. Vasemmanpuoleinen liitin on tarkoitettu vain digitaalisten antureiden ja toimilaitteiden käyttöön. C käsitellään myöhemmässä oppitunnissa.
+    > 💁 Oikeanpuoleista Grove-liitäntää voidaan käyttää analogisten tai digitaalisten antureiden ja toimilaitteiden kanssa. Vasemmanpuoleinen liitäntä on tarkoitettu vain I<sup>2</sup>C-antureille ja -toimilaitteille sekä digitaalisille antureille ja toimilaitteille. I<sup>2</sup>C:tä käsitellään myöhemmässä oppitunnissa.
 
-![Grove LED liitetty oikeanpuoleiseen liittimeen](../../../../../translated_images/fi/wio-led.265a1897e72d7f21.webp)
+![Grove-LED kytkettynä oikeanpuoleiseen liitäntään](../../../../../translated_images/fi/wio-led.265a1897e72d7f21.webp)
 
-## Ohjelmoi yövalo
+## Yövalon ohjelmointi
 
-Yövalo voidaan nyt ohjelmoida käyttämällä sisäänrakennettua valosensoria ja Grove LED-valoa.
+Yövalo voidaan nyt ohjelmoida sisäänrakennetun valoanturin ja Grove-LEDin avulla.
 
-### Tehtävä - ohjelmoi yövalo
+### Tehtävä – yövalon ohjelmointi
 
 Ohjelmoi yövalo.
 
-1. Avaa yövaloprojekti VS Code -ohjelmassa, jonka loit tämän tehtävän aiemmassa osassa.
+1. Avaa VS Codessa yövaloprojekti, jonka loit tämän tehtävän edellisessä osassa
 
-1. Lisää seuraava rivi `setup`-funktion loppuun:
+1. Lisää seuraava rivi `setup` funktion loppuun:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Tämä rivi määrittää pinnin, jota käytetään LED-valon kanssa kommunikointiin Grove-portin kautta.
+    Tällä rivillä määritetään nasta, jota käytetään LEDin kanssa viestimiseen Grove-portin kautta.
 
-    `D0`-pinni on digitaalinen pinni oikeanpuoleiselle Grove-liittimelle. Tämä pinni asetetaan `OUTPUT`-tilaan, mikä tarkoittaa, että se yhdistetään toimilaitteeseen ja dataa kirjoitetaan pinnille.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Lisää seuraava koodi heti `delay`-kohdan eteen loop-funktiossa:
+1. Lisää seuraava koodi välittömästi ennen `delay` loop-funktion kohtaa:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Ohjelmoi yövalo.
     }
     ```
 
-    Tämä koodi tarkistaa `light`-arvon. Jos arvo on alle 300, se lähettää `HIGH`-arvon `D0`-digitaalipinnille. Tämä `HIGH`-arvo on 1, joka kytkee LED-valon päälle. Jos valo on 300 tai enemmän, pinnille lähetetään `LOW`-arvo, joka on 0, ja LED-valo sammuu.
+    Tämä koodi tarkistaa `light` arvon. Jos se on alle 300, koodi lähettää arvon `HIGH` digitaaliseen nastaan. Tämä `D0` on arvo 1, joka sytyttää LEDin. Jos valoarvo on vähintään 300, nastaan lähetetään arvo `HIGH` 0, jolloin LED sammuu. `LOW` 0, joka lähetetään nastaan ja sammuttaa LEDin.
 
-    > 💁 Kun lähetetään digitaalisia arvoja toimilaitteille, LOW-arvo on 0v, ja HIGH-arvo on laitteen maksimijännite. Wio Terminal -laitteessa HIGH-jännite on 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Liitä Wio Terminal uudelleen tietokoneeseesi ja lataa uusi koodi kuten aiemmin.
+1. Kytke Wio Terminal uudelleen tietokoneeseen ja lataa uusi koodi kuten aiemmin.
 
-1. Liitä Serial Monitor. Valoarvot tulostuvat terminaaliin.
+1. Yhdistä sarjamonitori. Valoarvot tulostuvat päätteeseen.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Ohjelmoi yövalo.
     Light value: 344
     ```
 
-1. Peitä ja paljasta valosensori. Huomaa, kuinka LED-valo syttyy, jos valotaso on 300 tai vähemmän, ja sammuu, kun valotaso on yli 300.
+1. Peitä valoanturi ja poista peite. Huomaa, että LED syttyy, kun valotaso on enintään 300, ja sammuu, kun valotaso on yli 300.
 
-![LED liitettynä Wio Terminal -laitteeseen, syttyy ja sammuu valotason muuttuessa](../../../../../images/wio-running-assignment-1-1.gif)
+![Wio Terminaliin kytketty LED syttyy ja sammuu valotason muuttuessa](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Löydät tämän koodin [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) kansiosta.
 
-😀 Yövalon ohjelmointi onnistui!
+😀 Yövalo-ohjelmasi toimi!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

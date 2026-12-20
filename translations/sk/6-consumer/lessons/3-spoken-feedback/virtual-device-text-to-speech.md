@@ -1,24 +1,24 @@
-# Text na reč - Virtuálne IoT zariadenie
+# Prevod textu na reč – virtuálne zariadenie IoT
 
-V tejto časti lekcie napíšete kód na prevod textu na reč pomocou služby na spracovanie reči.
+V tejto časti lekcie napíšete kód na prevod textu na reč pomocou služby rozpoznávania reči.
 
 ## Prevod textu na reč
 
-SDK služby na spracovanie reči, ktoré ste použili v predchádzajúcej lekcii na prevod reči na text, môžete použiť aj na prevod textu späť na reč. Pri požiadavke na reč musíte zadať hlas, ktorý sa má použiť, pretože reč môže byť generovaná pomocou rôznych hlasov.
+Súpravu SDK služieb rozpoznávania reči, ktorú ste v predchádzajúcej lekcii použili na prevod reči na text, možno použiť aj na prevod textu späť na reč. Pri požiadavke na vytvorenie reči musíte zadať hlas, ktorý sa má použiť, pretože reč možno generovať rôznymi hlasmi.
 
-Každý jazyk podporuje rôzne hlasy a zoznam podporovaných hlasov pre každý jazyk môžete získať zo SDK služby na spracovanie reči.
+Každý jazyk podporuje rôzne hlasy a zoznam hlasov dostupných pre jednotlivé jazyky môžete získať zo súpravy SDK služieb rozpoznávania reči.
 
-### Úloha - prevod textu na reč
+### Úloha – prevod textu na reč
 
-1. Otvorte projekt `smart-timer` vo VS Code a uistite sa, že virtuálne prostredie je načítané v termináli.
+1. Otvorte `smart-timer` projekt vo VS Code a uistite sa, že je v termináli aktivované virtuálne prostredie.
 
-1. Importujte `SpeechSynthesizer` z balíka `azure.cognitiveservices.speech` pridaním do existujúcich importov:
+1. Importujte `SpeechSynthesizer` z balíka `azure.cognitiveservices.speech` tak, že ho pridáte k existujúcim importom:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Nad funkciou `say` vytvorte konfiguráciu reči, ktorá sa použije so syntetizátorom reči:
+1. Nad funkciou `say` vytvorte konfiguráciu reči, ktorú použije syntetizátor reči:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Každý jazyk podporuje rôzne hlasy a zoznam podporovaných hlasov pre každý 
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Táto konfigurácia používa rovnaký API kľúč, lokalitu a jazyk, aké používal rozpoznávač.
+    Používa sa tu rovnaký kľúč API, oblasť a jazyk ako pri rozpoznávači.
 
-1. Pod týmto kódom pridajte nasledujúci kód na získanie hlasu a jeho nastavenie v konfigurácii reči:
+1. Pod tento kód pridajte nasledujúci kód na získanie hlasu a jeho nastavenie v konfigurácii reči:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,9 +37,9 @@ Každý jazyk podporuje rôzne hlasy a zoznam podporovaných hlasov pre každý 
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Tento kód načíta zoznam všetkých dostupných hlasov a potom nájde prvý hlas, ktorý zodpovedá používanej reči.
+    Tým sa načíta zoznam všetkých dostupných hlasov a potom sa nájde prvý hlas, ktorý zodpovedá používanému jazyku.
 
-    > 💁 Kompletný zoznam podporovaných hlasov môžete nájsť v [dokumentácii o podpore jazykov a hlasov na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ak chcete použiť konkrétny hlas, môžete túto funkciu odstrániť a pevne nastaviť hlas na názov hlasu z tejto dokumentácie. Napríklad:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
@@ -55,7 +55,7 @@ Každý jazyk podporuje rôzne hlasy a zoznam podporovaných hlasov pre každý 
     ssml += '</speak>'
     ```
 
-1. Pod týmto kódom zastavte rozpoznávanie reči, prehrajte SSML a potom opäť spustite rozpoznávanie:
+1. Pod tento kód pridajte pokyny na zastavenie rozpoznávania reči, vyslovenie SSML a opätovné spustenie rozpoznávania:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Každý jazyk podporuje rôzne hlasy a zoznam podporovaných hlasov pre každý 
     recognizer.start_continuous_recognition()
     ```
 
-    Rozpoznávanie sa zastaví počas prehrávania textu, aby sa zabránilo tomu, že oznámenie o spustení časovača bude detegované, odoslané do LUIS a prípadne interpretované ako požiadavka na nastavenie nového časovača.
+    Rozpoznávanie sa počas hovorenia textu zastaví, aby sa predišlo zachyteniu oznámenia o spustení časovača, jeho odoslaniu do LUIS a prípadnému vyhodnoteniu ako požiadavky na nastavenie nového časovača.
 
-    > 💁 Môžete si to vyskúšať tak, že zakomentujete riadky na zastavenie a opätovné spustenie rozpoznávania. Nastavte jeden časovač a možno zistíte, že oznámenie nastaví nový časovač, čo spôsobí nové oznámenie, vedúce k novému časovaču, a tak ďalej donekonečna!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Spustite aplikáciu a uistite sa, že funkčná aplikácia tiež beží. Nastavte niekoľko časovačov a budete počuť hovorenú odpoveď, ktorá oznámi, že váš časovač bol nastavený, a ďalšiu hovorenú odpoveď, keď časovač skončí.
+1. Spustite aplikáciu a uistite sa, že je spustená aj funkčná aplikácia. Nastavte niekoľko časovačov. Ozve sa hovorená odpoveď s potvrdením nastavenia časovača a ďalšia hovorená odpoveď po jeho uplynutí.
 
-> 💁 Tento kód nájdete v priečinku [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Tento kód nájdete v [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) priečinku.
 
-😀 Váš program na časovače bol úspešný!
+😀 Váš program časovača funguje správne!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

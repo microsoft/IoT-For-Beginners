@@ -1,29 +1,29 @@
 # Raspberry Pi 疑難排解指南
 
 本指南提供在 Raspberry Pi 裝置上執行 IoT 專案時常見問題的解決方法。  
-本指南是為學習 IoT-For-Beginners 課程的初學者設計，也適用於一般的 Pi 開發。
+本指南適合依照 IoT-For-Beginners 課程學習的初學者，也適用於一般的 Pi 開發。
 
 ---
 
 ## 1. 安裝與相依性錯誤
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-這種情況會在必要的 Python 模組尚未安裝時發生。
+這種情況通常是因為未安裝必要的 Python 模組。
 
 **修正方法:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ 執行指令碼時遭拒絕存取
-通常是因為未提升權限就存取 GPIO、I2C 或系統硬體所造成。
+### ❗ 執行指令碼時出現權限遭拒
+通常是因為未提升權限，就存取 GPIO、I2C 或系統硬體。
 
 **快速修正方法:**
 ```bash
 sudo python3 script.py
 ```
 
-**建議的修正方法 (避免每次都使用 `sudo` 每次):**
+**建議的修正方法 (避免每次都使用 `sudo` 的方式):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / 未偵測到 SPI 裝置
+❗ I2C / 找不到 SPI 裝置
 
 1. 啟用介面：
    ```bash
@@ -50,7 +50,7 @@ sudo reboot
    → <strong>介面選項</strong>
    
    → **啟用 I2C** / **啟用 SPI**
-2. 檢查是否顯示 I2C 裝置：
+2. 檢查是否有顯示 I2C 裝置：
    ```bash
    i2cdetect -y 1
    ```
@@ -58,7 +58,7 @@ sudo reboot
 ---
 
 ## 3. 相機 / 影片問題
-❗ 未偵測到相機或無法啟動
+❗ 找不到相機或相機無法啟動
 
 1. 啟用相機介面：
    ```bash
@@ -79,9 +79,9 @@ sudo reboot
 | 問題                          | 修正方法                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH 連線遭拒           | `sudo raspi-config → Interface Options → SSH` |
-| 網路上未顯示裝置    | 使用以下指令檢查 IP： `hostname -I`                 |
+| 網路上找不到裝置    | 使用以下指令檢查 IP： `hostname -I`                 |
 | Wi-Fi 速度緩慢 / 連線不穩定 | 優先使用 2.4 GHz 頻段，並更新作業系統                |
-| 無法以無螢幕模式存取 Pi     | 加入 `ssh` 檔案至 boot 分割區              |
+| 無法在無螢幕模式下存取 Pi     | 新增 `ssh` 檔案至開機分割區              |
 
 ---
 
@@ -95,9 +95,9 @@ sudo reboot
 
 若不需要桌面環境，請使用 Lite OS
 
-確保電源供應充足 (5V/3A 或更高)
+確保供電充足 (5V/3A 或更高)
 
-* **檢查 CPU / 記憶體使用量:** 
+* **檢查 CPU / 記憶體負載:** 
   ```bash
   top
   htop

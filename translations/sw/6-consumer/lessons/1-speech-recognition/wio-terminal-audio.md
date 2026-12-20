@@ -1,26 +1,26 @@
-# Kurekodi Sauti - Wio Terminal
+# Nasa sauti - Wio Terminal
 
-Katika sehemu hii ya somo, utaandika msimbo wa kurekodi sauti kwenye Wio Terminal yako. Kurekodi sauti kutadhibitiwa na moja ya vitufe vilivyo juu ya Wio Terminal.
+Katika sehemu hii ya somo, utaandika msimbo wa kunasa sauti kwenye Wio Terminal yako. Unasaji wa sauti utadhibitiwa na mojawapo ya vitufe vilivyo juu ya Wio Terminal.
 
-## Programu kifaa kurekodi sauti
+## Panga kifaa kunasa sauti
 
-Unaweza kurekodi sauti kutoka kwa kipaza sauti kwa kutumia msimbo wa C++. Wio Terminal ina RAM ya 192KB pekee, ambayo haitoshi kurekodi zaidi ya sekunde chache za sauti. Pia ina kumbukumbu ya flash ya 4MB, ambayo inaweza kutumika badala yake, kuhifadhi sauti iliyorekodiwa kwenye kumbukumbu ya flash.
+Unaweza kunasa sauti kutoka kwenye maikrofoni kwa kutumia msimbo wa C++. Wio Terminal ina RAM ya 192KB pekee, ambayo haitoshi kunasa zaidi ya sekunde chache za sauti. Pia ina kumbukumbu ya flash ya 4MB, ambayo inaweza kutumika badala yake, kwa kuhifadhi sauti iliyonaswa kwenye kumbukumbu ya flash.
 
-Kipaza sauti kilichojengwa ndani hurekodi ishara ya analojia, ambayo hubadilishwa kuwa ishara ya kidijitali ambayo Wio Terminal inaweza kutumia. Wakati wa kurekodi sauti, data inahitaji kurekodiwa kwa wakati sahihi - kwa mfano, ili kurekodi sauti kwa 16KHz, sauti inahitaji kurekodiwa mara 16,000 kwa sekunde, kwa vipindi sawa kati ya kila sampuli. Badala ya kutumia msimbo wako kufanya hivi, unaweza kutumia kidhibiti cha ufikiaji wa kumbukumbu moja kwa moja (DMAC). Hii ni mzunguko wa umeme unaoweza kurekodi ishara kutoka mahali fulani na kuiandika kwenye kumbukumbu, bila kuingilia msimbo wako unaoendesha kwenye processor.
+Maikrofoni iliyojengewa ndani hunasa mawimbi ya analojia, ambayo hubadilishwa kuwa mawimbi ya dijitali ambayo Wio Terminal inaweza kutumia. Wakati wa kunasa sauti, data inahitaji kunaswa kwa wakati unaofaa - kwa mfano, ili kunasa sauti ya 16KHz, sauti inahitaji kunaswa mara 16,000 haswa kwa sekunde, kwa vipindi sawa kati ya kila sampuli. Badala ya kutumia msimbo wako kufanya hivi, unaweza kutumia kidhibiti cha ufikiaji wa moja kwa moja wa kumbukumbu (DMAC). Hiki ni kielektroniki kinachoweza kunasa mawimbi kutoka mahali fulani na kuyaandika kwenye kumbukumbu, bila kukatiza msimbo wako unaoendeshwa kwenye kichakataji.
 
-✅ Soma zaidi kuhusu DMA kwenye [ukurasa wa ufikiaji wa kumbukumbu moja kwa moja kwenye Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Soma zaidi kuhusu DMA kwenye [ukurasa wa ufikiaji wa moja kwa moja wa kumbukumbu kwenye Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Sauti kutoka kwa kipaza sauti huenda kwa ADC kisha kwa DMAC. Hii huandika kwenye buffer moja. Buffer hii inapojazwa, inachakatwa na DMAC huandika kwenye buffer ya pili](../../../../../translated_images/sw/dmac-adc-buffers.4509aee49145c90b.webp)
+![Sauti kutoka kwenye maikrofoni hupelekwa kwenye ADC kisha kwenye DMAC. Hii huandika kwenye bafa moja. Bafa hii ikijaa, huchakatwa na DMAC huandika kwenye bafa ya pili](../../../../../translated_images/sw/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC inaweza kurekodi sauti kutoka kwa ADC kwa vipindi vilivyowekwa, kama vile mara 16,000 kwa sekunde kwa sauti ya 16KHz. Inaweza kuandika data hii iliyorekodiwa kwenye buffer ya kumbukumbu iliyotengwa mapema, na buffer hii inapojazwa, inapatikana kwa msimbo wako kuchakata. Kutumia kumbukumbu hii kunaweza kuchelewesha kurekodi sauti, lakini unaweza kusanidi buffers nyingi. DMAC huandika kwenye buffer 1, kisha inapojazwa, inaarifu msimbo wako kuchakata buffer 1, wakati DMAC huandika kwenye buffer 2. Buffer 2 inapojazwa, inaarifu msimbo wako, na kurudi kuandika kwenye buffer 1. Kwa njia hii, mradi unachakata kila buffer kwa muda mfupi kuliko inavyohitajika kujaza moja, hutapoteza data yoyote.
+DMAC inaweza kunasa sauti kutoka kwenye ADC kwa vipindi maalum, kama vile mara 16,000 kwa sekunde kwa sauti ya 16KHz. Inaweza kuandika data hii iliyonaswa kwenye bafa ya kumbukumbu iliyotengwa mapema, na bafa hii ikijaa, kuifanya ipatikane kwa msimbo wako ili uichakate. Kutumia kumbukumbu hii kunaweza kuchelewesha kunasa sauti, lakini unaweza kuweka mabafa mengi. DMAC huandika kwenye bafa ya 1, kisha ikijaa, huarifu msimbo wako uchakate bafa ya 1, huku DMAC ikiandika kwenye bafa ya 2. Bafa ya 2 ikijaa, huarifu msimbo wako na kurejea kuandika kwenye bafa ya 1. Kwa njia hii, mradi tu uchakate kila bafa kwa muda mfupi kuliko muda unaochukua kuijaza, hutapoteza data yoyote.
 
-Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbukumbu ya flash inahitaji kuandikwa kwa kutumia anwani zilizobainishwa, ikieleza wapi kuandika na ukubwa wa kuandika, sawa na kusasisha safu ya byte kwenye kumbukumbu. Kumbukumbu ya flash ina granularity, ikimaanisha operesheni za kufuta na kuandika hutegemea sio tu kuwa na ukubwa maalum, bali pia kuendana na ukubwa huo. Kwa mfano, ikiwa granularity ni byte 4096 na unaomba kufuta kwenye anwani 4200, inaweza kufuta data yote kutoka anwani 4096 hadi 8192. Hii inamaanisha unapoweka data ya sauti kwenye kumbukumbu ya flash, inapaswa kuwa katika vipande vya ukubwa sahihi.
+Baada ya kila bafa kunaswa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbukumbu ya flash lazima iandikiwe kwa kutumia anwani zilizobainishwa, zikionyesha mahali pa kuandika na ukubwa wa data ya kuandika, sawa na kusasisha safu ya baiti kwenye kumbukumbu. Kumbukumbu ya flash ina ukubwa maalum wa vipande, kumaanisha kuwa shughuli za kufuta na kuandika hutegemea si tu kuwa na ukubwa maalum, bali pia kulingana na ukubwa huo. Kwa mfano, ikiwa ukubwa wa kipande ni baiti 4096 na ukiomba kufuta kwenye anwani 4200, data yote kuanzia anwani 4096 hadi 8192 inaweza kufutwa. Hii inamaanisha kuwa unapoandika data ya sauti kwenye kumbukumbu ya flash, lazima iwe katika vipande vya ukubwa unaofaa.
 
 ### Kazi - sanidi kumbukumbu ya flash
 
-1. Unda mradi mpya wa Wio Terminal ukitumia PlatformIO. Uite mradi huu `smart-timer`. Ongeza msimbo kwenye kazi ya `setup` ili kusanidi mlango wa serial.
+1. Unda mradi mpya kabisa wa Wio Terminal ukitumia PlatformIO. Upe mradi huu jina `smart-timer`. Ongeza msimbo kwenye `setup` kitendaji ili kusanidi mlango wa serial.
 
-1. Ongeza maktaba zifuatazo za utegemezi kwenye faili ya `platformio.ini` ili kupata kumbukumbu ya flash:
+1. Ongeza vitegemezi vifuatavyo vya maktaba kwenye `platformio.ini` faili ili kuwezesha ufikiaji wa kumbukumbu ya flash:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Fungua faili ya `main.cpp` na ongeza agizo la kujumuisha maktaba ya kumbukumbu ya flash juu ya faili:
+1. Fungua `main.cpp` faili na uongeze agizo lifuatalo la include kwa maktaba ya kumbukumbu ya flash juu ya faili:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD inasimama kwa Serial Flash Universal Driver, na ni maktaba iliyoundwa kufanya kazi na chips zote za kumbukumbu ya flash.
+    > 🎓 SFUD ni kifupi cha Serial Flash Universal Driver, na ni maktaba iliyoundwa kufanya kazi na chipu zote za kumbukumbu ya flash
 
-1. Katika kazi ya `setup`, ongeza msimbo ufuatao kusanidi maktaba ya hifadhi ya flash:
+1. Katika `setup` kitendaji, ongeza msimbo ufuatao ili kusanidi maktaba ya hifadhi ya flash:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Hii inazunguka hadi maktaba ya SFUD ianzishwe, kisha inawasha usomaji wa haraka. Kumbukumbu ya flash iliyojengwa ndani inaweza kufikiwa kwa kutumia Queued Serial Peripheral Interface (QSPI), aina ya kidhibiti cha SPI kinachoruhusu ufikiaji endelevu kupitia foleni kwa matumizi madogo ya processor. Hii inafanya iwe haraka kusoma na kuandika kwenye kumbukumbu ya flash.
+    Hii huzunguka hadi maktaba ya SFUD ianzishwe, kisha huwasha usomaji wa kasi. Kumbukumbu ya flash iliyojengewa ndani inaweza kufikiwa kwa kutumia Kiolesura cha Pembeni cha Serial Kilichopangwa kwa Foleni (QSPI), aina ya kidhibiti cha SPI kinachoruhusu ufikiaji endelevu kupitia foleni kwa matumizi madogo ya kichakataji. Hii hufanya usomaji na uandishi kwenye kumbukumbu ya flash kuwa wa haraka zaidi.
 
-1. Unda faili mpya kwenye folda ya `src` inayoitwa `flash_writer.h`.
+1. Unda faili mpya kwenye folda ya `src` iitwayo `flash_writer.h`.
 
 1. Ongeza yafuatayo juu ya faili hii:
 
@@ -59,9 +59,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     #include <sfud.h>
     ```
 
-    Hii inajumuisha baadhi ya faili za kichwa zinazohitajika, ikijumuisha faili ya kichwa ya maktaba ya SFUD ili kuingiliana na kumbukumbu ya flash.
+    Hii hujumuisha baadhi ya faili za kichwa zinazohitajika, pamoja na faili ya kichwa ya maktaba ya SFUD ili kuingiliana na kumbukumbu ya flash
 
-1. Fafanua darasa kwenye faili hii mpya inayoitwa `FlashWriter`:
+1. Bainisha darasa kwenye faili hii mpya ya kichwa linaloitwa `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     };
     ```
 
-1. Katika sehemu ya `private`, ongeza msimbo ufuatao:
+1. Katika sehemu ya `private` , ongeza msimbo ufuatao:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     const sfud_flash *_flash;
     ```
 
-    Hii inafafanua baadhi ya sehemu za buffer ya kutumia kuhifadhi data kabla ya kuiandika kwenye kumbukumbu ya flash. Kuna safu ya byte, `_sfudBuffer`, ya kuandika data, na buffer hii inapojazwa, data huandikwa kwenye kumbukumbu ya flash. Sehemu ya `_sfudBufferPos` huhifadhi eneo la sasa la kuandika kwenye buffer hii, na `_sfudBufferWritePos` huhifadhi eneo kwenye kumbukumbu ya flash la kuandika. `_flash` ni pointer ya kumbukumbu ya flash ya kuandika - baadhi ya microcontrollers zina chips nyingi za kumbukumbu ya flash.
+    Hii hufafanua baadhi ya sehemu za bafa itakayotumika kuhifadhi data kabla ya kuiandika kwenye kumbukumbu ya flash. Kuna safu ya baiti, `_sfudBuffer`, ya kuandikia data, na ikijaa, data huandikwa kwenye kumbukumbu ya flash. Sehemu ya `_sfudBufferPos` huhifadhi eneo la sasa la kuandikia kwenye bafa hii, na `_sfudBufferWritePos` huhifadhi eneo la kumbukumbu ya flash la kuandikia. `_flash` ni kielekezi cha kumbukumbu ya flash cha kuandikia - baadhi ya vidhibiti vidogo vina chipu nyingi za kumbukumbu ya flash.
 
-1. Ongeza njia ifuatayo kwenye sehemu ya `public` ili kuanzisha darasa hili:
+1. Ongeza mbinu ifuatayo kwenye sehemu ya `public` ili kuanzisha darasa hili:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Hii inasanidi kumbukumbu ya flash kwenye Wio Terminal ya kuandika, na kusanidi buffers kulingana na ukubwa wa granularity wa kumbukumbu ya flash. Hii iko kwenye njia ya `init`, badala ya constructor kwa kuwa hii inahitaji kuitwa baada ya kumbukumbu ya flash kusanidiwa kwenye kazi ya `setup`.
+    Hii husanidi kumbukumbu ya flash kwenye Wio Terminal ili iweze kuandikwa, na kusanidi mabafa kulingana na ukubwa wa kipande cha kumbukumbu ya flash. Hii imo kwenye mbinu ya `init` , badala ya kijenzi, kwa kuwa lazima iitwe baada ya kumbukumbu ya flash kusanidiwa kwenye kitendaji cha `setup` .
 
-1. Ongeza msimbo ufuatao kwenye sehemu ya `public`:
+1. Ongeza msimbo ufuatao kwenye sehemu ya `public` :
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Msimbo huu unafafanua njia za kuandika byte kwenye mfumo wa hifadhi ya flash. Inafanya kazi kwa kuandika kwenye buffer ya kumbukumbu ambayo ni ya ukubwa sahihi kwa kumbukumbu ya flash, na buffer hii inapojazwa, hii huandikwa kwenye kumbukumbu ya flash, ikifuta data yoyote iliyopo kwenye eneo hilo. Pia kuna `flushSfudBuffer` ya kuandika buffer isiyokamilika, kwa kuwa data inayorekodiwa haitakuwa sawia na ukubwa wa granularity, hivyo sehemu ya mwisho ya data inahitaji kuandikwa.
+    Msimbo huu hufafanua mbinu za kuandika baiti kwenye mfumo wa hifadhi ya flash. Hufanya kazi kwa kuandika kwenye bafa ya ndani ya kumbukumbu yenye ukubwa unaofaa kwa kumbukumbu ya flash; bafa hii ikijaa, huandikwa kwenye kumbukumbu ya flash na data yoyote iliyopo kwenye eneo hilo hufutwa. Pia kuna mbinu ya `flushSfudBuffer` kuandika bafa ambayo haijajaa, kwa kuwa data inayonaswa haitakuwa daima katika mafungu kamili ya ukubwa wa kipande, kwa hivyo sehemu ya mwisho ya data inahitaji kuandikwa.
 
-    > 💁 Sehemu ya mwisho ya data itaandika data ya ziada isiyohitajika, lakini hili ni sawa kwa kuwa data inayohitajika pekee ndiyo itasomwa.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Kazi - sanidi kurekodi sauti
+### Kazi - sanidi unasa wa sauti
 
-1. Unda faili mpya kwenye folda ya `src` inayoitwa `config.h`.
+1. Unda faili mpya kwenye folda ya `src` iitwayo `config.h`.
 
 1. Ongeza yafuatayo juu ya faili hii:
 
@@ -153,19 +153,19 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     #define ADC_BUF_LEN 1600
     ```
 
-    Msimbo huu unaseti baadhi ya constants kwa ajili ya kurekodi sauti.
+    Msimbo huu huweka baadhi ya thamani zisizobadilika za unasa wa sauti.
 
-    | Constant              | Thamani  | Maelezo |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Kiwango cha sampuli kwa sauti. 16,000 ni 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Urefu wa sauti ya kurekodi. Hii imewekwa kwa sekunde 4. Ili kurekodi sauti ndefu, ongeza thamani hii. |
-    | SAMPLES               | 64000  | Jumla ya idadi ya sampuli za sauti zitakazorekodiwa. Imewekwa kwa kiwango cha sampuli * idadi ya sekunde |
-    | BUFFER_SIZE           | 128044 | Ukubwa wa buffer ya sauti ya kurekodi. Sauti itarekodiwa kama faili ya WAV, ambayo ni byte 44 za kichwa, kisha byte 128,000 za data ya sauti (kila sampuli ni byte 2) |
-    | ADC_BUF_LEN           | 1600   | Ukubwa wa buffers za kutumia kurekodi sauti kutoka DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Ikiwa unahisi sekunde 4 ni fupi sana kuomba timer, unaweza kuongeza thamani ya `SAMPLE_LENGTH_SECONDS`, na thamani zingine zote zitahesabiwa upya.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Unda faili mpya kwenye folda ya `src` inayoitwa `mic.h`.
+1. Unda faili mpya kwenye folda ya `src` iitwayo `mic.h`.
 
 1. Ongeza yafuatayo juu ya faili hii:
 
@@ -178,9 +178,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     #include "flash_writer.h"
     ```
 
-    Hii inajumuisha baadhi ya faili za kichwa zinazohitajika, ikijumuisha faili za `config.h` na `FlashWriter`.
+    Hii hujumuisha baadhi ya faili za kichwa zinazohitajika, pamoja na faili za kichwa za `config.h` na `FlashWriter` .
 
-1. Ongeza yafuatayo kufafanua darasa la `Mic` ambalo linaweza kurekodi kutoka kwa kipaza sauti:
+1. Ongeza yafuatayo ili kufafanua darasa la `Mic` linaloweza kunasa sauti kutoka kwenye maikrofoni:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     Mic mic;
     ```
 
-    Darasa hili kwa sasa lina sehemu chache tu za kufuatilia ikiwa kurekodi kumeanza, na ikiwa kurekodi kumeandaliwa tayari kutumika. DMAC inaposanidiwa, inaendelea kuandika kwenye buffers za kumbukumbu, hivyo bendera ya `_isRecording` huamua ikiwa hizi zinapaswa kuchakatwa au kupuuzwa. Bendera ya `_isRecordingReady` itawekwa wakati sekunde 4 zinazohitajika za sauti zimekamilika kurekodiwa. Sehemu ya `_writer` inatumika kuhifadhi data ya sauti kwenye kumbukumbu ya flash.
+    Kwa sasa darasa hili lina sehemu chache tu za kufuatilia kama kurekodi kumeanza na kama rekodi iko tayari kutumiwa. DMAC inaposanidiwa, huendelea kuandika kwenye mabafa ya kumbukumbu, kwa hivyo alama ya `_isRecording` hubainisha kama mabafa haya yanapaswa kuchakatwa au kupuuzwa. Alama ya `_isRecordingReady` itawekwa baada ya sekunde 4 zinazohitajika za sauti kunaswa. Sehemu ya `_writer` hutumiwa kuhifadhi data ya sauti kwenye kumbukumbu ya flash.
 
-    Kisha, kutangazwa kwa variable ya kimataifa kwa mfano wa darasa la `Mic`.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Ongeza msimbo ufuatao kwenye sehemu ya `private` ya darasa la `Mic`:
+1. Ongeza msimbo ufuatao kwenye sehemu ya `private` ya darasa la `Mic` :
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Msimbo huu unafafanua njia ya `configureDmaAdc` ambayo inasanidi DMAC, ikiunganisha na ADC na kuiweka kujaza buffers mbili tofauti zinazobadilishana, `_adc_buf_0` na `_adc_buf_1`.
+    Msimbo huu hufafanua mbinu ya `configureDmaAdc` inayos sanidi DMAC, kuiunganisha kwenye ADC na kuiweka ijaze mabafa mawili tofauti kwa kupokezana, `_adc_buf_0` na `_adc_buf_0`.
 
-    > 💁 Moja ya changamoto za maendeleo ya microcontroller ni ugumu wa msimbo unaohitajika kuingiliana na vifaa, kwa kuwa msimbo wako unaendesha kwa kiwango cha chini sana ukishughulika moja kwa moja na vifaa. Msimbo huu ni mgumu zaidi kuliko kile unachoweza kuandika kwa kompyuta ya bodi moja au kompyuta ya mezani kwa kuwa hakuna mfumo wa uendeshaji wa kusaidia. Kuna baadhi ya maktaba zinazopatikana ambazo zinaweza kurahisisha hili, lakini bado kuna ugumu mwingi.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Chini ya hii, ongeza msimbo ufuatao:
+1. Chini ya hapa, ongeza msimbo ufuatao:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Msimbo huu unafafanua kichwa cha WAV kama struct inayochukua byte 44 za kumbukumbu. Inaandika maelezo kwenye kiwango cha faili ya sauti, ukubwa, na idadi ya njia. Kichwa hiki kisha kinaandikwa kwenye kumbukumbu ya flash.
+    Msimbo huu hufafanua kichwa cha WAV kama muundo unaochukua baiti 44 za kumbukumbu. Huandika ndani yake maelezo kuhusu kiwango cha faili ya sauti, ukubwa wake na idadi ya chaneli. Kichwa hiki kisha huandikwa kwenye kumbukumbu ya flash
 
-1. Chini ya msimbo huu, ongeza yafuatayo kutangaza njia ya kuitwa wakati buffers za sauti ziko tayari kuchakatwa:
+1. Chini ya msimbo huu, ongeza yafuatayo ili kutangaza mbinu itakayoitwa mabafa ya sauti yanapokuwa tayari kuchakatwa:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Buffers za sauti ni safu za namba za 16-bit zenye sauti kutoka kwa ADC. ADC inarudisha thamani zisizo na ishara za 12-bit (0-1023), hivyo hizi zinahitaji kubadilishwa kuwa thamani za 16-bit zenye ishara, kisha kubadilishwa kuwa byte 2 kuhifadhiwa kama data ghafi ya binary.
+    Mabafa ya sauti ni safu za nambari kamili za biti 16 zilizo na sauti kutoka kwenye ADC. ADC hurejesha thamani zisizo na alama za biti 12 (0-1023), kwa hivyo zinahitaji kubadilishwa kuwa thamani za biti 16 zenye alama, kisha zibadilishwe kuwa baiti 2 ili kuhifadhiwa kama data ghafi ya jozi.
 
-    Byte hizi zinaandikwa kwenye buffers za kumbukumbu ya flash. Uandishi huanza kwenye index 44 - hii ni offset kutoka byte 44 zilizoandikwa kama kichwa cha faili ya WAV. Mara byte zote zinazohitajika kwa urefu wa sauti uliowekwa zimekamilika kurekodiwa, data iliyobaki inaandikwa kwenye kumbukumbu ya flash.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Katika sehemu ya `public` ya darasa la `Mic`, ongeza msimbo ufuatao:
+1. Katika sehemu ya `public` ya darasa la `Mic` , ongeza msimbo ufuatao:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Msimbo huu utaitwa na DMAC kuarifu msimbo wako kuchakata buffers. Unakagua ikiwa kuna data ya kuchakata, na kuita njia ya `audioCallback` na buffer husika.
+    Msimbo huu utaitwa na DMAC ili kuambia msimbo wako uchakate mabafa. Hukagua kama kuna data ya kuchakata, na huita mbinu ya `audioCallback` kwa kutumia bafa husika.
 
-1. Nje ya darasa, baada ya tangazo la `Mic mic;`, ongeza msimbo ufuatao:
+1. Nje ya darasa, baada ya tamko la `Mic mic;` , ongeza msimbo ufuatao:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    `DMAC_1_Handler` itaitwa na DMAC wakati buffers ziko tayari kuchakatwa. Kazi hii inapatikana kwa jina, hivyo inahitaji tu kuwepo ili kuitwa.
+    Itaitwa na DMAC mabafa yanapokuwa tayari kuchakatwa. Kitendaji hiki hupatikana kwa jina lake, kwa hivyo kinachohitajika tu ni kiwepo ili kiitwe. `DMAC_1_Handler` Itaitwa na DMAC mabafa yanapokuwa tayari kuchakatwa. Kitendaji hiki hupatikana kwa jina lake, kwa hivyo kinachohitajika tu ni kiwepo ili kiitwe.
 
-1. Ongeza njia mbili zifuatazo kwenye sehemu ya `public` ya darasa la `Mic`:
+1. Ongeza mbinu hizi mbili kwenye sehemu ya `public` ya darasa la `Mic` :
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Njia ya `init` ina msimbo wa kuanzisha darasa la `Mic`. Njia hii inasanidi voltage sahihi kwa pini ya Mic, inasanidi mwandishi wa kumbukumbu ya flash, inaandika kichwa cha faili ya WAV, na inasanidi DMAC. Njia ya `reset` inafuta kumbukumbu ya flash na kuandika upya kichwa baada ya sauti kurekodiwa na kutumika.
+    Mbinu ya `init` ina msimbo wa kuanzisha darasa la `Mic` . Mbinu hii huweka volteji sahihi ya pini ya maikrofoni, husanidi kiandikaji cha kumbukumbu ya flash, huandika kichwa cha faili ya WAV, na husanidi DMAC. Mbinu ya `reset` huweka upya kumbukumbu ya flash na kuandika tena kichwa baada ya sauti kunaswa na kutumiwa.
 
-### Kazi - kurekodi sauti
+### Kazi - nasa sauti
 
-1. Katika faili ya `main.cpp`, ongeza agizo la kujumuisha faili ya kichwa ya `mic.h`:
+1. Kwenye faili ya `main.cpp` , ongeza agizo la include la faili ya kichwa ya `mic.h` :
 
     ```cpp
     #include "mic.h"
     ```
 
-1. Katika kazi ya `setup`, sanidi kitufe cha C. Kurekodi sauti kutaanza kitufe hiki kitakapobonyezwa, na kuendelea kwa sekunde 4:
+1. Kwenye kitendaji cha `setup` , anzisha kitufe cha C. Unasaji wa sauti utaanza kitufe hiki kinapobonyezwa, na utaendelea kwa sekunde 4:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Chini ya hii, anzisha kipaza sauti, kisha chapisha kwenye koni kwamba sauti iko tayari kurekodiwa:
+1. Chini ya hapa, anzisha maikrofoni, kisha uchapishe kwenye koni kuwa sauti iko tayari kunaswa:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     Serial.println("Ready.");
     ```
 
-1. Juu ya kazi ya `loop`, fafanua kazi ya kuchakata sauti iliyorekodiwa. Kwa sasa hii haifanyi chochote, lakini baadaye katika somo hili itatuma hotuba kubadilishwa kuwa maandishi:
+1. Juu ya kitendaji cha `loop` , fafanua kitendaji cha kuchakata sauti iliyonaswa. Kwa sasa hakifanyi chochote, lakini baadaye katika somo hili kitatuma usemi ili ubadilishwe kuwa maandishi:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-1. Ongeza yafuatayo kwenye kazi ya `loop`:
+1. Ongeza yafuatayo kwenye kitendaji cha `loop` :
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     }
     ```
 
-    Msimbo huu unakagua kitufe cha C, na ikiwa kitufe hiki kimebonyezwa na kurekodi hakujaanza, basi sehemu ya `_isRecording` ya darasa la `Mic` inakuwa `true`. Hii itasababisha njia ya `audioCallback` ya darasa la `Mic` kuhifadhi sauti hadi sekunde 4 zimekamilika kurekodiwa. Mara sekunde 4 za sauti zimekamilika kurekodiwa, sehemu ya `_isRecording` inakuwa `false`, na sehemu ya `_isRecordingReady` inakuwa `true`. Hii kisha inakaguliwa kwenye kazi ya `loop`, na inapokuwa `true` kazi ya `processAudio` inaitwa, kisha darasa la mic linaanzishwa upya.
+    Msimbo huu hukagua kitufe cha C, na kikibonyezwa huku kurekodi kukiwa bado hakuj aanza, basi sehemu ya `_isRecording` ya darasa la `Mic` huwekwa kuwa true. Hii husababisha mbinu ya `audioCallback` ya darasa la `Mic` kuhifadhi sauti hadi sekunde 4 zinapokuwa zimenasa. Baada ya sekunde 4 za sauti kunaswa, sehemu ya `_isRecording` huwekwa kuwa false, na sehemu ya `_isRecordingReady` huwekwa kuwa true. Kisha hali hii hukaguliwa kwenye kitendaji cha `loop` , na ikiwa ni true, kitendaji cha `processAudio` huitwa, kisha darasa la maikrofoni huwekwa upya.
 
-1. Jenga msimbo huu, upakie kwenye Wio Terminal yako na ujaribu kupitia monitor ya serial. Bonyeza kitufe cha C (kile kilicho upande wa kushoto, karibu na swichi ya nguvu), na zungumza. Sekunde 4 za sauti zitarekodiwa.
+1. Tengeneza msimbo huu, uipakie kwenye Wio Terminal yako na uijaribu kupitia kifuatiliaji cha serial. Bonyeza kitufe cha C (kile kilicho upande wa kushoto, kilicho karibu zaidi na swichi ya kuwasha), kisha uzungumze. Sauti itanaswa kwa sekunde 4.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Kila buffer inaporekodiwa, inaweza kuandikwa kwenye kumbukumbu ya flash. Kumbuku
     Starting recording...
     Finished recording
     ```
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
-😀 Programu yako ya kurekodi sauti imefanikiwa!
+
+> 💁 Unaweza kupata msimbo huu kwenye [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) folda.
+
+😀 Programu yako ya kurekodi sauti imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

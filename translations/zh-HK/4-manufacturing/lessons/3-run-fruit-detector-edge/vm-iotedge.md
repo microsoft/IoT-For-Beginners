@@ -1,12 +1,12 @@
-# 建立運行 IoT Edge 的虛擬機器
+# 建立執行 IoT Edge 的虛擬機器
 
-在 Azure 中，你可以建立一台虛擬機器——一台雲端中的電腦，你可以隨意配置並運行自己的軟件。
+在 Azure 中，你可以建立虛擬機器，也就是雲端中的電腦；你可以按自己的需要設定它，並在上面執行自己的軟件。
 
-> 💁 你可以在 [維基百科的虛擬機器頁面](https://wikipedia.org/wiki/Virtual_machine) 上了解更多關於虛擬機器的資訊。
+> 💁 你可以在 [維基百科的虛擬機器頁面](https://wikipedia.org/wiki/Virtual_machine).
 
-## 任務 - 設置 IoT Edge 虛擬機器
+## 工作 — 設定 IoT Edge 虛擬機器
 
-1. 執行以下指令來建立一台已預先安裝 Azure IoT Edge 的虛擬機器：
+1. 執行以下命令，建立已預先安裝 Azure IoT Edge 的虛擬機器：
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    將 `<vm_name>` 替換為這台虛擬機器的名稱。這個名稱需要是全域唯一的，因此可以使用類似 `fruit-quality-detector-vm-` 加上你的名字或其他值作為結尾。
+    請將 `<vm_name>` 替換為此虛擬機器的名稱。此名稱必須在全球唯一，因此可以使用類似 `fruit-quality-detector-vm-` 並在末尾加上你的姓名或其他值。
 
-    將 `<username>` 和 `<password>` 替換為用於登錄虛擬機器的用戶名和密碼。這些需要相對安全，因此不能使用 admin/password。
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    將 `<connection_string>` 替換為你的 `fruit-quality-detector-edge` IoT Edge 設備的連接字串。
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    這將建立一台配置為 `DS1 v2` 的虛擬機器。這些類別表示機器的性能，也因此影響其成本。這台虛擬機器有 1 個 CPU 和 3.5GB 的 RAM。
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 你可以在 [Azure 虛擬機器定價指南](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn) 上查看這些虛擬機器的最新定價。
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    一旦虛擬機器建立完成，IoT Edge 執行環境將自動安裝，並配置為連接到你的 IoT Hub 作為 `fruit-quality-detector-edge` 設備。
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. 你需要虛擬機器的 IP 地址或 DNS 名稱來從中調用圖像分類器。執行以下指令來獲取這些資訊：
+1. 你需要取得虛擬機器的 IP 位址或 DNS 名稱，才能從中呼叫圖像分類器。執行以下命令以取得這些資料：
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -41,9 +41,9 @@
 
     複製 `PublicIps` 欄位或 `Fqdns` 欄位的值。
 
-1. 虛擬機器是需要花費金錢的。截至撰寫本文時，一台 DS1 虛擬機器的費用約為每小時 $0.06。為了降低成本，你應該在不使用時關閉虛擬機器，並在完成此專案後刪除它。
+1. 虛擬機器需要付費。截至撰寫本文時，一部 DS1 虛擬機器每小時約需 $0.06 每小時。為了控制成本，在不使用虛擬機器時應將它關閉，並在完成此專案後將它刪除。
 
-    你可以配置虛擬機器每天在特定時間自動關機。這樣即使你忘記關機，也不會被收取超過自動關機時間的費用。使用以下指令來設置：
+    你可以設定虛擬機器在每天的指定時間自動關機。這樣一來，即使你忘記關機，收費時間也不會超過自動關機前的時間。使用以下命令進行設定：
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,11 +51,11 @@
                         --time <shutdown_time_utc>
     ```
 
-    將 `<vm_name>` 替換為你的虛擬機器名稱。
+    請將 `<vm_name>` 替換為你的虛擬機器名稱。
 
-    將 `<shutdown_time_utc>` 替換為你希望虛擬機器關機的 UTC 時間，使用 4 位數字表示 HHMM。例如，如果你希望在 UTC 午夜關機，則設置為 `0000`。如果是美國西岸晚上 7:30，則設置為 `0230`（美國西岸晚上 7:30 是 UTC 凌晨 2:30）。
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. 你的圖像分類器將在這台邊緣設備上運行，監聽 80 埠（標準 HTTP 埠）。默認情況下，虛擬機器的入站埠是被阻止的，因此你需要啟用 80 埠。埠是通過網路安全群組啟用的，因此首先你需要知道虛擬機器的網路安全群組名稱，可以通過以下指令找到：
+1. 你的圖像分類器會在這部邊緣裝置上執行，並在連接埠 80 上監聽 (標準 HTTP 連接埠)。虛擬機器預設會封鎖輸入連接埠，因此你需要啟用連接埠 80。連接埠是在網絡安全性群組中啟用的，所以你首先需要知道虛擬機器所屬網絡安全性群組的名稱；你可以使用以下命令尋找：
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
@@ -64,7 +64,7 @@
 
     複製 `Name` 欄位的值。
 
-1. 執行以下指令，為網路安全群組添加一條規則以開啟 80 埠：
+1. 執行以下命令，將規則新增至網絡安全性群組以開啟連接埠 80：
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@
                         --nsg-name <nsg name>
     ```
 
-    將 `<nsg name>` 替換為上一個步驟中獲取的網路安全群組名稱。
+    請將 `<nsg name>` 替換為上一步取得的網絡安全性群組名稱。
 
-### 任務 - 管理你的虛擬機器以降低成本
+### 工作 — 管理虛擬機器以降低成本
 
-1. 當你不使用虛擬機器時，應該將其關閉。使用以下指令關閉虛擬機器：
+1. 不使用虛擬機器時，應將它關閉。若要關閉虛擬機器，請使用以下命令：
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    將 `<vm_name>` 替換為你的虛擬機器名稱。
+    請將 `<vm_name>` 替換為你的虛擬機器名稱。
 
-    > 💁 有一個 `az vm stop` 指令可以停止虛擬機器，但它會保留電腦分配給你，因此你仍需支付與運行時相同的費用。
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. 要重新啟動虛擬機器，使用以下指令：
+1. 若要重新啟動虛擬機器，請使用以下命令：
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    將 `<vm_name>` 替換為你的虛擬機器名稱。
+    請將 `<vm_name>` 替換為你的虛擬機器名稱。
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

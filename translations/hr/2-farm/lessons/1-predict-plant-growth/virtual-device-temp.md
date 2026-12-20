@@ -1,104 +1,104 @@
-# Mjerenje temperature - Virtualni IoT uređaj
+# Mjerenje temperature – virtualni IoT hardver
 
-U ovom dijelu lekcije dodati ćete senzor temperature svom virtualnom IoT uređaju.
+U ovom ćete dijelu lekcije dodati senzor temperature na svoj virtualni IoT uređaj.
 
 ## Virtualni hardver
 
-Virtualni IoT uređaj koristit će simulirani Grove Digital Humidity and Temperature senzor. Ovo omogućuje da laboratorij ostane isti kao korištenje Raspberry Pi uređaja s fizičkim Grove DHT11 senzorom.
+Virtualni IoT uređaj upotrebljavat će simulirani Grove Digital Humidity and Temperature senzor. Tako je ovaj laboratorij jednak radu s Raspberry Pi računalom i fizičkim senzorom Grove DHT11.
 
-Senzor kombinira **senzor temperature** s **senzorom vlage**, ali u ovom laboratoriju zanima vas samo komponenta senzora temperature. Na fizičkom IoT uređaju, senzor temperature bio bi [termistor](https://wikipedia.org/wiki/Thermistor) koji mjeri temperaturu osjetivši promjenu otpora kako se temperatura mijenja. Senzori temperature obično su digitalni senzori koji interno pretvaraju izmjereni otpor u temperaturu u stupnjevima Celzija (ili Kelvina, ili Fahrenheita).
+Senzor objedinjuje **senzor temperature** i **senzor vlage**, no u ovom vas laboratoriju zanima samo komponenta senzora temperature. U fizičkom IoT uređaju senzor temperature bio bi [termistor](https://wikipedia.org/wiki/Thermistor) koji mjeri temperaturu detektiranjem promjene otpora dok se temperatura mijenja. Senzori temperature obično su digitalni senzori koji interno pretvaraju izmjereni otpor u temperaturu u stupnjevima Celzija (ili kelvinima, ili stupnjevima Fahrenheita).
 
 ### Dodavanje senzora u CounterFit
 
-Za korištenje virtualnog senzora vlage i temperature, potrebno je dodati dva senzora u CounterFit aplikaciju.
+Da biste upotrijebili virtualni senzor vlage i temperature, trebate dodati oba senzora u aplikaciju CounterFit
 
-#### Zadatak - dodavanje senzora u CounterFit
+#### Zadatak – dodavanje senzora u CounterFit
 
-Dodajte senzore vlage i temperature u CounterFit aplikaciju.
+Dodajte senzore vlage i temperature u aplikaciju CounterFit.
 
-1. Kreirajte novu Python aplikaciju na svom računalu u mapi nazvanoj `temperature-sensor` s jednim datotekama nazvanim `app.py` i Python virtualnim okruženjem, te dodajte CounterFit pip pakete.
+1. Stvorite novu Pythonovu aplikaciju na računalu u mapi pod nazivom `temperature-sensor` s jednom datotekom pod nazivom `app.py` i virtualnim okruženjem za Python te dodajte pip pakete za CounterFit.
 
-    > ⚠️ Možete se referirati na [upute za kreiranje i postavljanje CounterFit Python projekta u lekciji 1 ako je potrebno](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Ako je potrebno, pogledajte [upute za stvaranje i postavljanje Pythonova projekta za CounterFit u 1. lekciji](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Instalirajte dodatni Pip paket za instalaciju CounterFit shima za DHT11 senzor. Pobrinite se da ovo instalirate iz terminala s aktiviranim virtualnim okruženjem.
+1. Instalirajte dodatni Pip paket da biste instalirali shim za senzor DHT11 za CounterFit. Instalaciju pokrenite u terminalu s aktiviranim virtualnim okruženjem.
 
     ```sh
     pip install counterfit-shims-seeed-python-dht
     ```
 
-1. Pobrinite se da je CounterFit web aplikacija pokrenuta.
+1. Provjerite je li web-aplikacija CounterFit pokrenuta
 
-1. Kreirajte senzor vlage:
+1. Stvorite senzor vlage:
 
-    1. U okviru *Create sensor* u *Sensors* panelu, otvorite padajući izbornik *Sensor type* i odaberite *Humidity*.
+    1. U okviru *Stvori senzor* na ploči *Senzori* otvorite padajući izbornik *Vrsta senzora* i odaberite *Vlažnost*.
 
-    1. Ostavite *Units* postavljen na *Percentage*.
+    1. Ostavite *Jedinice* postavljeno na *Postotak*
 
-    1. Pobrinite se da je *Pin* postavljen na *5*.
+    1. Provjerite je li *priključak* postavljen na *5*
 
-    1. Odaberite gumb **Add** za kreiranje senzora vlage na pinu 5.
+    1. Odaberite **Dodaj** gumb da biste stvorili senzor vlage na priključku 5
 
     ![Postavke senzora vlage](../../../../../translated_images/hr/counterfit-create-humidity-sensor.2750e27b6f30e09c.webp)
 
-    Senzor vlage će biti kreiran i pojavit će se na popisu senzora.
+    Senzor vlage bit će stvoren i prikazan na popisu senzora.
 
-    ![Kreirani senzor vlage](../../../../../translated_images/hr/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
+    ![Stvoreni senzor vlage](../../../../../translated_images/hr/counterfit-humidity-sensor.7b12f7f339e430cb.webp)
 
-1. Kreirajte senzor temperature:
+1. Stvorite senzor temperature:
 
-    1. U okviru *Create sensor* u *Sensors* panelu, otvorite padajući izbornik *Sensor type* i odaberite *Temperature*.
+    1. U okviru *Stvori senzor* na ploči *Senzori* otvorite padajući izbornik *Vrsta senzora* i odaberite *Temperatura*.
 
-    1. Ostavite *Units* postavljen na *Celsius*.
+    1. Ostavite *Jedinice* postavljeno na *Celzijevi stupnjevi*
 
-    1. Pobrinite se da je *Pin* postavljen na *6*.
+    1. Provjerite je li *priključak* postavljen na *6*
 
-    1. Odaberite gumb **Add** za kreiranje senzora temperature na pinu 6.
+    1. Odaberite **Dodaj** gumb da biste stvorili senzor temperature na priključku 6
 
     ![Postavke senzora temperature](../../../../../translated_images/hr/counterfit-create-temperature-sensor.199350ed34f7343d.webp)
 
-    Senzor temperature će biti kreiran i pojavit će se na popisu senzora.
+    Senzor temperature bit će stvoren i prikazan na popisu senzora.
 
-    ![Kreirani senzor temperature](../../../../../translated_images/hr/counterfit-temperature-sensor.f0560236c96a9016.webp)
+    ![Stvoreni senzor temperature](../../../../../translated_images/hr/counterfit-temperature-sensor.f0560236c96a9016.webp)
 
-## Programiranje aplikacije za senzor temperature
+## Programiranje aplikacije senzora temperature
 
-Aplikacija za senzor temperature sada se može programirati koristeći CounterFit senzore.
+Sada se aplikacija senzora temperature može programirati pomoću senzora CounterFit.
 
-### Zadatak - programiranje aplikacije za senzor temperature
+### Zadatak – programiranje aplikacije senzora temperature
 
-Programirajte aplikaciju za senzor temperature.
+Programirajte aplikaciju senzora temperature.
 
-1. Pobrinite se da je aplikacija `temperature-sensor` otvorena u VS Code-u.
+1. Provjerite je li `temperature-sensor` aplikacija otvorena u VS Codeu
 
-1. Otvorite datoteku `app.py`.
+1. Otvorite `app.py` datoteku
 
-1. Dodajte sljedeći kod na vrh datoteke `app.py` za povezivanje aplikacije s CounterFit-om:
+1. Dodajte sljedeći kod na početak `app.py` da biste povezali aplikaciju s CounterFitom:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Dodajte sljedeći kod u datoteku `app.py` za uvoz potrebnih biblioteka:
+1. Dodajte sljedeći kod u `app.py` datoteku da biste uvezli potrebne biblioteke:
 
     ```python
     import time
     from counterfit_shims_seeed_python_dht import DHT
     ```
 
-    Izjava `from seeed_dht import DHT` uvozi klasu `DHT` senzora za interakciju s virtualnim Grove senzorom temperature koristeći shim iz modula `counterfit_shims_seeed_python_dht`.
+    Naredba `from seeed_dht import DHT` uvozi `DHT` klasu senzora za interakciju s virtualnim Grove senzorom temperature pomoću shima iz modula `counterfit_shims_seeed_python_dht` .
 
-1. Dodajte sljedeći kod nakon prethodnog za kreiranje instance klase koja upravlja virtualnim senzorom vlage i temperature:
+1. Dodajte sljedeći kod nakon gornjeg koda da biste stvorili instancu klase koja upravlja virtualnim senzorom vlage i temperature:
 
     ```python
     sensor = DHT("11", 5)
     ```
 
-    Ovo deklarira instancu klase `DHT` koja upravlja virtualnim **D**igitalnim **H**umidity i **T**emperature senzorom. Prvi parametar govori kodu da se koristi virtualni *DHT11* senzor. Drugi parametar govori kodu da je senzor povezan na port `5`.
+    Time se deklarira instanca klase `DHT` koja upravlja virtualnim **d**igitalnim senzorom **v**lage i **t**emperature. Prvi parametar govori kodu da je senzor koji se upotrebljava virtualni senzor *DHT11* . Drugi parametar govori kodu da je senzor povezan s priključkom `5`.
 
-    > 💁 CounterFit simulira ovaj kombinirani senzor vlage i temperature povezivanjem na 2 senzora, senzor vlage na pinu koji je naveden prilikom kreiranja klase `DHT`, i senzor temperature koji radi na sljedećem pinu. Ako je senzor vlage na pinu 5, shim očekuje da je senzor temperature na pinu 6.
+    > 💁 CounterFit simulates this combined humidity and temperature sensor by connecting to 2 sensors, a humidity sensor on the pin given when the `DHT` class is created, and a temperature sensor that runs on the next pin. If the humidity sensor is on pin 5, the shim expects the temperatures sensor to be on pin 6.
 
-1. Dodajte beskonačnu petlju nakon prethodnog koda za očitavanje vrijednosti senzora temperature i ispis na konzolu:
+1. Nakon gornjeg koda dodajte beskonačnu petlju koja dohvaća vrijednost senzora temperature i ispisuje je u konzolu:
 
     ```python
     while True:
@@ -106,27 +106,27 @@ Programirajte aplikaciju za senzor temperature.
         print(f'Temperature {temp}°C')
     ```
 
-    Poziv `sensor.read()` vraća tuple s vrijednostima vlage i temperature. Potrebna vam je samo vrijednost temperature, pa se vlaga ignorira. Vrijednost temperature se zatim ispisuje na konzolu.
+    Poziv funkcije `sensor.read()` vraća n-torku s vlagom i temperaturom. Potrebna vam je samo vrijednost temperature, pa se vrijednost vlage zanemaruje. Zatim se vrijednost temperature ispisuje u konzolu.
 
-1. Dodajte kratku pauzu od deset sekundi na kraju petlje jer razine temperature ne trebaju biti kontinuirano provjeravane. Pauza smanjuje potrošnju energije uređaja.
+1. Na kraju dodajte kratku pauzu od deset sekundi u `loop` jer ne treba stalno provjeravati razinu temperature. Pauza smanjuje potrošnju energije uređaja.
 
     ```python
     time.sleep(10)
     ```
 
-1. Iz terminala u VS Code-u s aktiviranim virtualnim okruženjem, pokrenite sljedeće za pokretanje vaše Python aplikacije:
+1. U terminalu VS Codea s aktiviranim virtualnim okruženjem pokrenite sljedeće da biste pokrenuli aplikaciju Python:
 
     ```sh
     python app.py
     ```
 
-1. U CounterFit aplikaciji promijenite vrijednost senzora temperature koju će aplikacija očitavati. To možete učiniti na dva načina:
+1. U aplikaciji CounterFit promijenite vrijednost senzora temperature koju će aplikacija očitavati. To možete učiniti na jedan od dva načina:
 
-    * Unesite broj u okvir *Value* za senzor temperature, zatim odaberite gumb **Set**. Broj koji unesete bit će vrijednost koju senzor vraća.
+    * Unesite broj u okvir *Vrijednost* za senzor temperature, a zatim odaberite gumb **Postavi** . Broj koji unesete bit će vrijednost koju senzor vraća.
 
-    * Označite *Random* checkbox i unesite *Min* i *Max* vrijednosti, zatim odaberite gumb **Set**. Svaki put kada senzor očita vrijednost, očitat će nasumičan broj između *Min* i *Max*.
+    * Označite potvrdni okvir *Nasumično* i unesite vrijednost za *Min* i *Maks.* , a zatim odaberite gumb **Postavi** . Svaki put kada senzor očita vrijednost, očitat će nasumičan broj između vrijednosti *Min* i *Maks.*.
 
-    Trebali biste vidjeti vrijednosti koje ste postavili kako se pojavljuju na konzoli. Promijenite *Value* ili postavke *Random* da biste vidjeli promjenu vrijednosti.
+    U konzoli biste trebali vidjeti vrijednosti koje ste postavili. Promijenite postavke *Vrijednost* ili *Nasumično* da biste vidjeli promjenu vrijednosti.
 
     ```output
     (.venv) ➜  temperature-sensor python app.py
@@ -135,11 +135,13 @@ Programirajte aplikaciju za senzor temperature.
     Temperature 25.17°C
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device).
+> Ovaj kod možete pronaći u [code-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/virtual-device) mapi.
 
-😀 Vaš program za senzor temperature bio je uspješan!
+😀 Uspješno ste izradili program za senzor temperature!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za nesporazume ili pogrešne interpretacije koje mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

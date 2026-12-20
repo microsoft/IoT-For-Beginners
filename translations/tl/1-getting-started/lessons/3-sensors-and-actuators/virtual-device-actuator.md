@@ -1,14 +1,14 @@
-# Gumawa ng nightlight - Virtual na IoT Hardware
+# Bumuo ng ilaw-panggabi - Virtual IoT Hardware
 
-Sa bahaging ito ng aralin, magdadagdag ka ng LED sa iyong virtual na IoT device at gagamitin ito upang lumikha ng isang nightlight.
+Sa bahaging ito ng aralin, magdaragdag ka ng LED sa iyong virtual na IoT device at gagamitin ito para gumawa ng ilaw-panggabi.
 
-## Virtual na Hardware
+## Virtual Hardware
 
-Ang nightlight ay nangangailangan ng isang actuator na gagawin gamit ang CounterFit app.
+Kailangan ng ilaw-panggabi ng isang actuator, na gagawin sa CounterFit app.
 
-Ang actuator ay isang **LED**. Sa isang pisikal na IoT device, ito ay isang [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy ang kuryente dito. Ito ay isang digital actuator na may dalawang estado: naka-on at naka-off. Ang pagpapadala ng halagang 1 ay magpapailaw sa LED, at ang 0 ay magpapapatay dito.
+Ang actuator ay isang **LED**. Sa isang pisikal na IoT device, isa itong [light-emitting diode](https://wikipedia.org/wiki/Light-emitting_diode) na naglalabas ng liwanag kapag dumadaloy dito ang kuryente. Isa itong digital actuator na may 2 estado: naka-on at naka-off. Kapag nagpadala ng value na 1, bubukas ang LED; kapag 0 naman, mamamatay ito.
 
-Ang lohika ng nightlight sa pseudo-code ay:
+Ganito ang lohika ng ilaw-panggabi sa pseudo-code:
 
 ```output
 Check the light level.
@@ -20,59 +20,59 @@ Otherwise
 
 ### Idagdag ang actuator sa CounterFit
 
-Upang gumamit ng virtual na LED, kailangan mo itong idagdag sa CounterFit app.
+Para gumamit ng virtual na LED, kailangan mo itong idagdag sa CounterFit app
 
 #### Gawain - idagdag ang actuator sa CounterFit
 
 Idagdag ang LED sa CounterFit app.
 
-1. Siguraduhing tumatakbo ang CounterFit web app mula sa nakaraang bahagi ng gawaing ito. Kung hindi, simulan ito at muling idagdag ang light sensor.
+1. Tiyaking tumatakbo ang CounterFit web app mula sa naunang bahagi ng takdang-araling ito. Kung hindi, simulan ito at idagdag muli ang light sensor.
 
 1. Gumawa ng LED:
 
-    1. Sa *Create actuator* na kahon sa *Actuator* pane, i-drop down ang *Actuator type* na kahon at piliin ang *LED*.
+    1. Sa *Create actuator* na kahon sa *Actuator* pane, buksan ang dropdown ng *Actuator type* na kahon at piliin ang *LED*.
 
-    1. Itakda ang *Pin* sa *5*.
+    1. Itakda ang *Pin* sa *5*
 
-    1. Piliin ang **Add** na button upang lumikha ng LED sa Pin 5.
+    1. Piliin ang button na **Add** para gawin ang LED sa Pin 5
 
-    ![Ang mga setting ng LED](../../../../../translated_images/tl/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![Mga setting ng LED](../../../../../translated_images/tl/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    Ang LED ay malilikha at lilitaw sa listahan ng mga actuator.
+    Gagawin ang LED at lalabas ito sa listahan ng mga actuator.
 
-    ![Ang nalikhang LED](../../../../../translated_images/tl/counterfit-led.c0ab02de6d256ad8.webp)
+    ![Ang nagawang LED](../../../../../translated_images/tl/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Kapag nalikha na ang LED, maaari mong baguhin ang kulay nito gamit ang *Color* picker. Piliin ang **Set** na button upang baguhin ang kulay pagkatapos mong pumili.
+    Kapag nagawa na ang LED, maaari mong baguhin ang kulay gamit ang *Color* picker. Piliin ang button na **Set** para baguhin ang kulay pagkatapos mo itong piliin.
 
-### Iprograma ang nightlight
+### I-program ang ilaw-panggabi
 
-Ngayon ay maaari nang iprograma ang nightlight gamit ang CounterFit light sensor at LED.
+Maaari nang i-program ang ilaw-panggabi gamit ang light sensor at LED ng CounterFit.
 
-#### Gawain - iprograma ang nightlight
+#### Gawain - i-program ang ilaw-panggabi
 
-Iprograma ang nightlight.
+I-program ang ilaw-panggabi.
 
-1. Buksan ang nightlight project sa VS Code na ginawa mo sa nakaraang bahagi ng gawaing ito. Patayin at muling likhain ang terminal upang masigurong tumatakbo ito gamit ang virtual environment kung kinakailangan.
+1. Buksan sa VS Code ang proyektong nightlight na ginawa mo sa naunang bahagi ng takdang-araling ito. Isara at likhain muli ang terminal para matiyak na tumatakbo ito gamit ang virtual environment, kung kinakailangan.
 
-1. Buksan ang `app.py` na file.
+1. Buksan ang `app.py` file
 
-1. Idagdag ang sumusunod na code sa `app.py` na file upang mag-import ng kinakailangang library. Dapat itong idagdag sa itaas, sa ibaba ng iba pang `import` na linya.
+1. Idagdag ang sumusunod na code sa `app.py` file para kumonekta at mag-import ng kinakailangang library. Idagdag ito sa itaas, sa ilalim ng iba pang `import` linya.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    Ang `from counterfit_shims_grove.grove_led import GroveLed` na pahayag ay nag-iimport ng `GroveLed` mula sa CounterFit Grove shim Python libraries. Ang library na ito ay may code upang makipag-ugnayan sa isang LED na nilikha sa CounterFit app.
+    Ang `from counterfit_shims_grove.grove_led import GroveLed` pahayag ay nag-i-import ng `GroveLed` mula sa mga Python library ng CounterFit Grove shim. May code ang library na ito para makipag-ugnayan sa LED na ginawa sa CounterFit app.
 
-1. Idagdag ang sumusunod na code pagkatapos ng deklarasyon ng `light_sensor` upang lumikha ng isang instance ng klase na namamahala sa LED:
+1. Idagdag ang sumusunod na code pagkatapos ng `light_sensor` deklarasyon para gumawa ng instance ng class na namamahala sa LED:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Ang linyang `led = GroveLed(5)` ay lumilikha ng isang instance ng `GroveLed` na klase na nakakonekta sa pin **5** - ang CounterFit Grove pin kung saan nakakonekta ang LED.
+    Ang linyang `led = GroveLed(5)` ay gumagawa ng instance ng `GroveLed` class na kumokonekta sa pin **5** - ang CounterFit Grove pin kung saan nakakonekta ang LED.
 
-1. Magdagdag ng tseke sa loob ng `while` loop, at bago ang `time.sleep` upang suriin ang antas ng liwanag at i-on o i-off ang LED:
+1. Magdagdag ng pagsusuri sa loob ng `while` loop, at bago ang `time.sleep` para suriin ang antas ng liwanag at buksan o patayin ang LED:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Iprograma ang nightlight.
         led.off()
     ```
 
-    Sinusuri ng code na ito ang halaga ng `light`. Kung ito ay mas mababa sa 300, tinatawag nito ang `on` na method ng `GroveLed` na klase na nagpapadala ng digital na halaga ng 1 sa LED, na nagpapailaw dito. Kung ang halaga ng liwanag ay mas mataas o katumbas ng 300, tinatawag nito ang `off` na method, na nagpapadala ng digital na halaga ng 0 sa LED, na nagpapapatay dito.
+    Sinusuri ng code na ito ang value ng `light` . Kung mas mababa ito sa 300, tatawagin nito ang `on` method ng `GroveLed` class na nagpapadala ng digital value na 1 sa LED at binubuksan ito. Kung ang value ng liwanag ay 300 o higit pa, tatawagin nito ang `off` method, na nagpapadala ng digital value na 0 sa LED at pinapatay ito.
 
-    > 💁 Ang code na ito ay dapat naka-indent sa parehong antas ng linyang `print('Light level:', light)` upang mapabilang sa loob ng while loop!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Mula sa VS Code Terminal, patakbuhin ang sumusunod upang patakbuhin ang iyong Python app:
+1. Mula sa VS Code Terminal, patakbuhin ang sumusunod para patakbuhin ang iyong Python app:
 
     ```sh
     python3 app.py
     ```
 
-    Ang mga halaga ng liwanag ay ipapakita sa console.
+    Ipapakita ang mga value ng liwanag sa console.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Iprograma ang nightlight.
     Light level: 253
     ```
 
-1. Baguhin ang *Value* o ang *Random* na mga setting upang baguhin ang antas ng liwanag sa itaas at ibaba ng 300. Ang LED ay mag-o-on at mag-o-off.
+1. Baguhin ang *Value* o ang *Random* na mga setting para mag-iba ang antas ng liwanag at maging mas mataas o mas mababa sa 300. Bubukas at mamamatay ang LED.
 
-![Ang LED sa CounterFit app na nag-o-on at nag-o-off habang nagbabago ang antas ng liwanag](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![Ang LED sa CounterFit app na bumubukas at namamatay habang nagbabago ang antas ng liwanag](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Maaari mong mahanap ang code na ito sa [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) na folder.
+> 💁 Makikita mo ang code na ito sa folder na [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) .
 
-😀 Tagumpay ang iyong nightlight program!
+😀 Matagumpay ang programa mo ng ilaw-panggabi!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

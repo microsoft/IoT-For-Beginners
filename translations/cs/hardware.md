@@ -1,112 +1,114 @@
 # Hardware
 
-**T** v IoT znamená **Things** (věci) a odkazuje na zařízení, která interagují s okolním světem. Každý projekt je založen na reálném hardwaru dostupném studentům a nadšencům. Máme dvě možnosti IoT hardwaru, které lze použít v závislosti na osobních preferencích, znalostech programovacích jazyků, cílech učení a dostupnosti. Pro ty, kteří nemají přístup k hardwaru nebo se chtějí nejprve více naučit, než se rozhodnou pro nákup, jsme také poskytli verzi „virtuálního hardwaru“.
+Písmeno **T** v IoT znamená **Things** a označuje zařízení, která interagují s okolním světem. Každý projekt je založen na skutečném hardwaru, který mají k dispozici studenti a nadšenci. V závislosti na osobních preferencích, znalosti či preferencích programovacích jazyků, vzdělávacích cílech a dostupnosti si můžeme vybrat ze dvou možností hardwaru pro IoT. Poskytli jsme také verzi s „virtuálním hardwarem“ pro ty, kteří nemají přístup k hardwaru nebo se chtějí dozvědět více, než se rozhodnou pro jeho nákup.
 
-> 💁 K dokončení úkolů není nutné kupovat žádný IoT hardware. Vše můžete provést pomocí virtuálního IoT hardwaru.
+> 💁 K dokončení úkolů nemusíte kupovat žádný hardware pro IoT. Všechno můžete dělat pomocí virtuálního hardwaru pro IoT.
 
-Fyzické hardwarové možnosti jsou Arduino nebo Raspberry Pi. Každá platforma má své výhody a nevýhody, které jsou podrobně popsány v jedné z úvodních lekcí. Pokud jste se ještě nerozhodli pro konkrétní hardwarovou platformu, můžete si projít [druhou lekci prvního projektu](./1-getting-started/lessons/2-deeper-dive/README.md), abyste zjistili, která platforma vás nejvíce zajímá.
+Fyzické možnosti hardwaru jsou Arduino nebo Raspberry Pi. Každá platforma má své výhody a nevýhody, které jsou podrobně probrány v jedné z úvodních lekcí. Pokud jste se ještě nerozhodli, kterou hardwarovou platformu zvolit, můžete si projít [druhou lekci prvního projektu](./1-getting-started/lessons/2-deeper-dive/README.md) a rozhodnout se, kterou hardwarovou platformu se chcete naučit používat.
 
-Konkrétní hardware byl vybrán tak, aby se snížila složitost lekcí a úkolů. Ačkoli jiný hardware může fungovat, nemůžeme zaručit, že všechny úkoly budou podporovány na vašem zařízení bez dodatečného hardwaru. Například mnoho zařízení Arduino nemá WiFi, což je potřeba pro připojení ke cloudu – Wio terminal byl vybrán, protože má WiFi integrované.
+Konkrétní hardware byl vybrán tak, aby se snížila složitost lekcí a úkolů. Ačkoli mohou fungovat i jiná zařízení, nemůžeme zaručit, že na nich půjde splnit všechny úkoly bez dalšího hardwaru. Mnoho zařízení Arduino například nemá Wi-Fi, které je potřeba pro připojení ke cloudu – proto byl vybrán terminál Wio, který má Wi-Fi vestavěnou.
 
-Budete také potřebovat několik netechnických položek, jako je půda nebo květináč, a ovoce nebo zeleninu.
+Budete také potřebovat několik dalších věcí, například zeminu nebo rostlinu v květináči a ovoce či zeleninu.
 
-## Koupit sady
+## Zakoupení sad
 
 ![Logo Seeed Studios](../../translated_images/cs/seeed-logo.74732b6b482b6e8e.webp)
 
-Seeed Studios velmi laskavě zpřístupnili veškerý hardware jako snadno zakoupitelné sady:
+Seeed Studios nám laskavě připravili veškerý hardware v sadách, které lze snadno zakoupit:
 
-### Arduino - Wio Terminal
+### Arduino – Wio Terminal
 
-**[IoT pro začátečníky se Seeed a Microsoft - Wio Terminal Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
+**[IoT pro začátečníky se společnostmi Seeed a Microsoft – startovací sada Wio Terminal](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
 
-[![Sada hardwaru Wio Terminal](../../translated_images/cs/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
+[![Hardwarová sada Wio Terminal](../../translated_images/cs/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
 
 ### Raspberry Pi
 
-**[IoT pro začátečníky se Seeed a Microsoft - Raspberry Pi 4 Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
+**[IoT pro začátečníky se společnostmi Seeed a Microsoft – startovací sada Raspberry Pi 4](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
 
-[![Sada hardwaru Raspberry Pi Terminal](../../translated_images/cs/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
+[![Hardwarová sada Raspberry Pi Terminal](../../translated_images/cs/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
 
 ## Arduino
 
-Veškerý kód zařízení pro Arduino je napsán v C++. K dokončení všech úkolů budete potřebovat následující:
+Veškerý kód zařízení pro Arduino je napsaný v jazyce C++. K dokončení všech úkolů budete potřebovat následující:
 
 ### Hardware Arduino
 
 * [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)
-* *Volitelné* - USB-C kabel nebo adaptér USB-A na USB-C. Wio terminal má USB-C port a je dodáván s USB-C na USB-A kabelem. Pokud váš PC nebo Mac má pouze USB-C porty, budete potřebovat USB-C kabel nebo adaptér USB-A na USB-C.
+* *Volitelné* – kabel USB-C nebo adaptér USB-A na USB-C. Wio Terminal má port USB-C a dodává se s kabelem USB-C na USB-A. Pokud má váš počítač PC nebo Mac pouze porty USB-C, budete potřebovat kabel USB-C nebo adaptér USB-A na USB-C.
 
-### Specifické senzory a akční členy pro Arduino
+### Senzory a akční členy specifické pro Arduino
 
-Tyto komponenty jsou specifické pro zařízení Arduino Wio terminal a nejsou relevantní pro použití Raspberry Pi.
+Tyto součásti jsou určeny pro použití se zařízením Arduino Wio Terminal a nejsou potřebné pro použití Raspberry Pi.
 
-* [ArduCam Mini 2MP Plus - OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
+* [ArduCam Mini 2MP Plus – OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
-* [Propojovací vodiče pro breadboard](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
-* Sluchátka nebo jiný reproduktor s 3,5mm jackem, nebo reproduktor JST, například:
-  * [Mono uzavřený reproduktor - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-* microSD karta 16GB nebo méně, spolu s konektorem pro použití SD karty s vaším počítačem, pokud nemáte vestavěný. **POZNÁMKA** - Wio Terminal podporuje pouze SD karty do 16GB, vyšší kapacity nejsou podporovány.
+* [Propojovací vodiče pro nepájivé kontaktní pole](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
+* Sluchátka nebo jiný reproduktor s konektorem 3,5 mm, případně reproduktor JST, například:
+  * [Uzavřený monofonní reproduktor – 2 W, 6 Ohmů](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+* Karta microSD s kapacitou maximálně 16 GB a čtečka pro připojení karty SD k počítači, pokud ji nemáte vestavěnou. **POZNÁMKA** – Wio Terminal podporuje pouze karty SD s kapacitou do 16 GB, vyšší kapacity nepodporuje.
 
 ## Raspberry Pi
 
-Veškerý kód zařízení pro Raspberry Pi je napsán v Pythonu. K dokončení všech úkolů budete potřebovat následující:
+Veškerý kód zařízení pro Raspberry Pi je napsaný v jazyce Python. K dokončení všech úkolů budete potřebovat následující:
 
 ### Hardware Raspberry Pi
 
 * [Raspberry Pi](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)
-  > 💁 Verze od Pi 2B a výše by měly fungovat s úkoly v těchto lekcích. Pokud plánujete spouštět VS Code přímo na Pi, pak je potřeba Pi 4 s 2GB nebo více RAM. Pokud budete k Pi přistupovat vzdáleně, pak bude fungovat jakékoli Pi 2B a výše.
-* microSD karta (Můžete získat sady Raspberry Pi, které obsahují microSD kartu), spolu s konektorem pro použití SD karty s vaším počítačem, pokud nemáte vestavěný.
-* USB napájecí zdroj (Můžete získat sady Raspberry Pi 4, které obsahují napájecí zdroj). Pokud používáte Raspberry Pi 4, potřebujete USB-C napájecí zdroj, starší zařízení potřebují micro-USB napájecí zdroj.
+  > 💁 Verze od Pi 2B výše by měly s úkoly v těchto lekcích fungovat. Pokud plánujete spouštět VS Code přímo na Pi, potřebujete Pi 4 s alespoň 2 GB RAM. Pokud budete k Pi přistupovat vzdáleně, bude fungovat jakékoli Pi 2B nebo novější.
+* Karta microSD (Můžete si koupit sady Raspberry Pi, které obsahují kartu microSD)a čtečku pro připojení karty SD k počítači, pokud ji nemáte vestavěnou.
+* Napájecí zdroj USB (Můžete si koupit sady Raspberry Pi 4, které obsahují napájecí zdroj). Pro Raspberry Pi 4 potřebujete napájecí zdroj USB-C, starší zařízení vyžadují napájecí zdroj micro-USB.
 
-### Specifické senzory a akční členy pro Raspberry Pi
+### Senzory a akční členy specifické pro Raspberry Pi
 
-Tyto komponenty jsou specifické pro použití Raspberry Pi a nejsou relevantní pro zařízení Arduino.
+Tyto součásti jsou určeny pro použití s Raspberry Pi a nejsou potřebné pro použití zařízení Arduino.
 
-* [Grove Pi základní HAT](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
-* [Kamera modul Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/)
+* [Základní deska Grove Pi](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
+* [Kamerový modul Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/)
 * Mikrofon a reproduktor:
 
-  Použijte jednu z následujících možností (nebo ekvivalent):
-  * Jakýkoli USB mikrofon s jakýmkoli USB reproduktorem, nebo reproduktor s 3,5mm jackem, nebo použití HDMI audio výstupu, pokud je vaše Raspberry Pi připojeno k monitoru nebo TV s reproduktory
-  * Jakákoli USB náhlavní souprava s vestavěným mikrofonem
-  * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) s
-    * Sluchátka nebo jiný reproduktor s 3,5mm jackem, nebo reproduktor JST, například:
-    * [Mono uzavřený reproduktor - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-  * [USB Speakerphone](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
-* [Grove světelný senzor](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
-* [Grove tlačítko](https://www.seeedstudio.com/Grove-Button.html)
+  Použijte jednu z následujících možností (nebo ekvivalentní zařízení):
+  * Libovolný mikrofon USB a libovolný reproduktor USB, reproduktor s kabelem s konektorem 3,5 mm nebo zvukový výstup HDMI, pokud je Raspberry Pi připojené k monitoru či televizoru s reproduktory
+  * Libovolná náhlavní souprava USB s vestavěným mikrofonem
+  * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) spolu s
+    * sluchátky nebo jiným reproduktorem s konektorem 3,5 mm, případně reproduktorem JST, například:
+    * [Uzavřený monofonní reproduktor – 2 W, 6 Ohmů](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+  * [USB konferenční reproduktor](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
+* [Světelný senzor Grove](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
+* [Tlačítko Grove](https://www.seeedstudio.com/Grove-Button.html)
 
 ## Senzory a akční členy
 
-Většina senzorů a akčních členů potřebných je používána jak v Arduino, tak v Raspberry Pi učebních cestách:
+Většina potřebných senzorů a akčních členů se používá v učebních lekcích pro Arduino i Raspberry Pi:
 
-* [Grove LED](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
-* [Grove senzor vlhkosti a teploty](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
-* [Grove kapacitní senzor vlhkosti půdy](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
-* [Grove relé](https://www.seeedstudio.com/Grove-Relay.html)
-* [Grove GPS (Air530)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
-* [Grove senzor vzdálenosti Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
+* [LED Grove](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) × 2
+* [Senzor vlhkosti a teploty Grove](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
+* [Kapacitní senzor vlhkosti půdy Grove](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
+* [Relé Grove](https://www.seeedstudio.com/Grove-Relay.html)
+* [GPS Grove (Air530)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
+* [Senzor vzdálenosti Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
 
 ## Volitelný hardware
 
-Lekce o automatickém zavlažování fungují pomocí relé. Jako volitelnou možnost můžete toto relé připojit k vodnímu čerpadlu napájenému přes USB pomocí níže uvedeného hardwaru.
+Lekce o automatickém zalévání využívají relé. Volitelně můžete toto relé připojit k vodnímu čerpadlu napájenému přes USB pomocí hardwaru uvedeného níže.
 
-* [6V vodní čerpadlo](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
-* [USB terminál](https://www.adafruit.com/product/3628)
-* Silikonové trubky
+* [Vodní čerpadlo 6 V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
+* [USB svorkovnice](https://www.adafruit.com/product/3628)
+* Silikonové hadičky
 * Červené a černé vodiče
 * Malý plochý šroubovák
 
 ## Virtuální hardware
 
-Virtuální hardwarová cesta poskytne simulátory pro senzory a akční členy, implementované v Pythonu. V závislosti na dostupnosti vašeho hardwaru můžete toto spustit na vašem běžném vývojovém zařízení, jako je Mac, PC, nebo na Raspberry Pi a simulovat pouze hardware, který nemáte. Například pokud máte kameru Raspberry Pi, ale nemáte Grove senzory, budete moci spustit virtuální kód zařízení na vašem Pi a simulovat Grove senzory, ale použít fyzickou kameru.
+Varianta s virtuálním hardwarem poskytuje simulátory senzorů a akčních členů implementované v jazyce Python. V závislosti na dostupnosti hardwaru je můžete spustit na běžném vývojovém zařízení, například Macu nebo PC, případně na Raspberry Pi a simulovat pouze hardware, který nemáte. Pokud máte například kameru Raspberry Pi, ale nemáte senzory Grove, můžete na svém Pi spustit kód virtuálního zařízení a simulovat senzory Grove, přičemž budete používat skutečnou kameru.
 
 Virtuální hardware bude používat projekt [CounterFit](https://github.com/CounterFit-IoT/CounterFit).
 
-K dokončení těchto lekcí budete potřebovat webovou kameru, mikrofon a audio výstup, jako jsou reproduktory nebo sluchátka. Tyto komponenty mohou být vestavěné nebo externí a musí být nakonfigurovány tak, aby fungovaly s vaším operačním systémem a byly dostupné pro použití ve všech aplikacích.
+K dokončení těchto lekcí budete potřebovat webovou kameru, mikrofon a zvukový výstup, například reproduktory nebo sluchátka. Mohou být vestavěné nebo externí a musí být nakonfigurované pro váš operační systém a dostupné všem aplikacím.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

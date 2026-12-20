@@ -1,20 +1,20 @@
-# Klasifikuokite vaizdą - Wio Terminal
+# Vaizdo klasifikavimas – Wio Terminal
 
-Šioje pamokos dalyje jūs siųsite kamerą užfiksuotą vaizdą į „Custom Vision“ paslaugą, kad jis būtų klasifikuotas.
+Šioje pamokos dalyje fotoaparatu užfiksuotą vaizdą siųsite į Custom Vision tarnybą, kad jis būtų klasifikuotas.
 
-## Klasifikuokite vaizdą
+## Vaizdo klasifikavimas
 
-„Custom Vision“ paslauga turi REST API, kurį galite iškviesti iš Wio Terminal, kad klasifikuotumėte vaizdus. Šis REST API pasiekiamas per HTTPS ryšį - saugų HTTP ryšį.
+Custom Vision tarnyba turi REST API, kurį galite iškviesti iš Wio Terminal ir naudoti vaizdams klasifikuoti. Šis REST API pasiekiamas per HTTPS ryšį – saugų HTTP ryšį.
 
-Naudojantis HTTPS galiniais taškais, kliento kodas turi paprašyti viešojo rakto sertifikato iš serverio, su kuriuo jungiamasi, ir naudoti jį siunčiamam srautui užšifruoti. Jūsų interneto naršyklė tai daro automatiškai, tačiau mikrovaldikliai to nedaro. Jums reikės rankiniu būdu paprašyti šio sertifikato ir naudoti jį kuriant saugų ryšį su REST API. Šie sertifikatai nesikeičia, todėl, kai turite sertifikatą, jį galima įrašyti tiesiogiai į jūsų programą.
+Jungiantis prie HTTPS galinių punktų, kliento kodas turi paprašyti pasiekiamo serverio viešojo rakto sertifikato ir naudoti jį siunčiamam srautui užšifruoti. Tai automatiškai atlieka žiniatinklio naršyklė, tačiau mikrovaldikliai – ne. Šį sertifikatą turėsite gauti patys ir naudoti saugiam ryšiui su REST API sukurti. Šie sertifikatai nesikeičia, todėl gavę sertifikatą galite jį tiesiogiai įrašyti į programos kodą.
 
-Šie sertifikatai turi viešuosius raktus ir jų nereikia laikyti saugiai. Juos galite naudoti savo šaltinio kode ir viešai dalintis tokiose vietose kaip „GitHub“.
+Šiuose sertifikatuose yra viešieji raktai, kurių nereikia saugoti paslaptyje. Juos galite naudoti savo išeities kode ir viešai bendrinti, pavyzdžiui, „GitHub“.
 
-### Užduotis - nustatyti SSL klientą
+### Užduotis – SSL kliento nustatymas
 
 1. Atidarykite `fruit-quality-detector` programos projektą, jei jis dar neatidarytas.
 
-1. Atidarykite `config.h` antraštės failą ir pridėkite šiuos duomenis:
+1. Atidarykite `config.h` antraštės failą ir pridėkite tai:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Naudojantis HTTPS galiniais taškais, kliento kodas turi paprašyti viešojo rak
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Tai yra *Microsoft Azure DigiCert Global Root G2 sertifikatas* - vienas iš sertifikatų, naudojamų daugelyje „Azure“ paslaugų visame pasaulyje.
+    Tai yra *„Microsoft Azure DigiCert Global Root G2“ sertifikatas* – tai vienas iš sertifikatų, kuriuos visame pasaulyje naudoja daugelis Azure paslaugų.
 
-    > 💁 Norėdami pamatyti, kad tai yra sertifikatas, kurį reikia naudoti, vykdykite šią komandą macOS arba Linux sistemoje. Jei naudojate „Windows“, galite vykdyti šią komandą naudodami [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > Rezultatas parodys DigiCert Global Root G2 sertifikatą.
+    > Išvestyje bus pateiktas DigiCert Global Root G2 sertifikatas.
 
-1. Atidarykite `main.cpp` ir pridėkite šią įtraukimo direktyvą:
+1. Atidarykite `main.cpp` ir pridėkite šią include direktyvą:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. Žemiau įtraukimo direktyvų deklaruokite `WifiClientSecure` egzempliorių:
+1. Po include direktyvomis deklaruokite klasės egzempliorių `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    Ši klasė turi kodą, skirtą bendrauti su interneto galiniais taškais per HTTPS.
+    Šioje klasėje yra kodas, skirtas ryšiui su žiniatinklio galiniais punktais per HTTPS palaikyti.
 
-1. `connectWiFi` metode nustatykite, kad `WiFiClientSecure` naudotų DigiCert Global Root G2 sertifikatą:
+1. metode nustatykite, kad WiFiClientSecure naudotų DigiCert Global Root G2 sertifikatą: `connectWiFi` metode nustatykite, kad WiFiClientSecure naudotų DigiCert Global Root G2 sertifikatą:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### Užduotis - klasifikuoti vaizdą
+### Užduotis – klasifikuoti vaizdą
 
-1. Pridėkite šią eilutę prie `lib_deps` sąrašo `platformio.ini` faile:
+1. Pridėkite toliau pateiktą eilutę prie `lib_deps` sąrašo `platformio.ini` faile:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Tai importuoja [ArduinoJson](https://arduinojson.org), „Arduino“ JSON biblioteką, kuri bus naudojama REST API atsakymui dekoduoti.
+    Taip importuojama [ArduinoJson](https://arduinojson.org), Arduino JSON biblioteka, kuri bus naudojama REST API JSON atsakymui iškoduoti.
 
-1. `config.h` faile pridėkite konstantas, skirtas „Custom Vision“ paslaugos prognozės URL ir raktui:
+1. Faile `config.h`pridėkite Custom Vision tarnybos prognozės URL ir rakto konstantas:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    Pakeiskite `<PREDICTION_URL>` į prognozės URL iš „Custom Vision“. Pakeiskite `<PREDICTION_KEY>` į prognozės raktą.
+    Pakeiskite `<PREDICTION_URL>` Custom Vision prognozės URL. Pakeiskite `<PREDICTION_KEY>` prognozės raktu.
 
-1. `main.cpp` faile pridėkite įtraukimo direktyvą „ArduinoJson“ bibliotekai:
+1. Faile `main.cpp`pridėkite ArduinoJson bibliotekos include direktyvą:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Pridėkite šią funkciją į `main.cpp`, virš `buttonPressed` funkcijos:
+1. Pridėkite šią funkciją į `main.cpp`virš `buttonPressed` funkcijos.
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Naudojantis HTTPS galiniais taškais, kliento kodas turi paprašyti viešojo rak
     }
     ```
 
-    Šis kodas pradeda deklaruodamas `HTTPClient` - klasę, turinčią metodus, skirtus bendrauti su REST API. Tada jis prijungia klientą prie prognozės URL naudodamas `WiFiClientSecure` egzempliorių, kuris buvo nustatytas su „Azure“ viešuoju raktu.
+    Šis kodas pradedamas deklaruojant `HTTPClient` – klasę, kurioje yra metodų darbui su REST API. Tada klientas prijungiamas prie prognozės URL naudojant `WiFiClientSecure` egzempliorių, kuris buvo nustatytas naudojant Azure viešąjį raktą.
 
-    Kai prisijungta, jis siunčia antraštes - informaciją apie būsimą užklausą, kuri bus pateikta REST API. Antraštė `Content-Type` nurodo, kad API užklausa siųs neapdorotus dvejetainius duomenis, o antraštė `Prediction-Key` perduoda „Custom Vision“ prognozės raktą.
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    Toliau atliekama POST užklausa HTTP klientui, įkeliant baitų masyvą. Tai bus JPEG vaizdas, užfiksuotas kamera, kai ši funkcija bus iškviesta.
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST užklausos skirtos duomenų siuntimui ir atsakymo gavimui. Yra ir kitų užklausų tipų, tokių kaip GET užklausos, kurios gauna duomenis. GET užklausos naudojamos jūsų interneto naršyklėje, kad būtų įkeltos interneto svetainės.
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST užklausa grąžina atsakymo būsenos kodą. Tai yra gerai apibrėžtos reikšmės, kur 200 reiškia **OK** - POST užklausa buvo sėkminga.
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 Visus atsakymo būsenos kodus galite pamatyti [HTTP būsenos kodų sąrašo puslapyje „Wikipedia“](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    Jei grąžinamas 200, rezultatas nuskaitomas iš HTTP kliento. Tai yra tekstinis atsakymas iš REST API su prognozės rezultatais JSON dokumento formatu. JSON yra tokio formato:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Naudojantis HTTPS galiniais taškais, kliento kodas turi paprašyti viešojo rak
     }
     ```
 
-    Svarbiausia dalis čia yra `predictions` masyvas. Jame yra prognozės, kur kiekvienas įrašas turi žymos pavadinimą ir tikimybę. Grąžinamos tikimybės yra slankiojo kablelio skaičiai nuo 0 iki 1, kur 0 reiškia 0% tikimybę atitikti žymą, o 1 reiškia 100% tikimybę.
+    Svarbi dalis čia yra `predictions` masyvas. Jame yra prognozės: kiekvienai žymai skirtas atskiras įrašas su žymos pavadinimu ir tikimybe. Grąžinamos tikimybės yra slankiojo kablelio skaičiai nuo 0 iki 1: 0 reiškia 0 % tikimybę, kad vaizdas atitinka žymą, o 1 – 100 %.
 
-    > 💁 Vaizdų klasifikatoriai grąžins procentus visoms naudotoms žymoms. Kiekviena žyma turės tikimybę, kad vaizdas atitinka tą žymą.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    Šis JSON yra dekoduojamas, o tikimybės kiekvienai žymai siunčiamos į serijinį monitorių.
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` funkcijoje pakeiskite kodą, kuris išsaugo į SD kortelę, į `classifyImage` iškvietimą, arba pridėkite jį po vaizdo įrašymo, bet **prieš** buferio ištrynimą:
+1. Funkcijoje `buttonPressed` arba pakeiskite kodą, kuris įrašo į SD kortelę, iškvietimu `classifyImage`arba pridėkite jį po vaizdo įrašymo, bet **prieš** ištrinant buferį:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 Jei pakeisite kodą, kuris išsaugo į SD kortelę, galite išvalyti savo kodą pašalindami `setupSDCard` ir `saveToSDCard` funkcijas.
+    > 💁 Jei pakeisite kodą, kuris įrašo į SD kortelę, galėsite supaprastinti kodą pašalindami `setupSDCard` ir `saveToSDCard` funkcijas.
 
-1. Įkelkite ir paleiskite savo kodą. Nukreipkite kamerą į vaisius ir paspauskite C mygtuką. Rezultatus pamatysite serijiniame monitoriuje:
+1. Įkelkite ir paleiskite kodą. Nukreipkite kamerą į vaisius ir paspauskite C mygtuką. Išvestį matysite nuosekliojo ryšio monitoriuje:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Naudojantis HTTPS galiniais taškais, kliento kodas turi paprašyti viešojo rak
     unripe: 43.16%
     ```
 
-    Galėsite matyti užfiksuotą vaizdą ir šias reikšmes **Predictions** skiltyje „Custom Vision“.
+    Matysite užfiksuotą vaizdą ir šias reikšmes **Prognozės** skirtuke Custom Vision.
 
-    ![Bananas „Custom Vision“ prognozuotas kaip prinokęs 56.8% ir neprinokęs 43.1%](../../../../../translated_images/lt/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/lt/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Šį kodą galite rasti [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) aplanke.
+> Šį kodą rasite [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) aplanke.
 
-😀 Jūsų vaisių kokybės klasifikavimo programa buvo sėkminga!
+😀 Jūsų vaisių kokybės klasifikavimo programa sėkmingai veikia!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

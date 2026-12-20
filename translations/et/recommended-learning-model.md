@@ -1,46 +1,48 @@
 # Soovitatav õpimudel
 
-Parimate õpitulemuste saavutamiseks **soovitame "pööratud mudeli" lähenemist**, mis sarnaneb teaduslaboritega: õpilased töötavad projektide kallal klassitunnis, kus on võimalus aruteluks, küsimuste esitamiseks ja projektide abistamiseks, ning loengumaterjalid loetakse iseseisvalt ette.
+Kõige tõhusamate õpitulemuste saavutamiseks **soovitame „ümberpööratud mudeli“ lähenemist** nagu loodusteaduste laboritundides: õpilased töötavad tunnis projektidega ning saavad arutleda, küsimusi esitada ja vastuseid saada ning projektide puhul abi, loengumaterjalidega tutvuvad nad aga iseseisvalt enne tundi.
 
-## Miks pööratud õpe?
+## Miks ümberpööratud õpe?
 
-1. See õpetamisviis kaasab mitmesuguseid õppemeetodeid – visuaalne, auditiivne, praktiline, probleemide lahendamine jne.[[1]](../..)
-2. Pööratud klassiruumid on näidanud, et need suurendavad keskendumist, kaasatust, motivatsiooni, iseseisvust, teadmiste säilitamist ja suhtlemist (nii õpetaja-õpilase kui ka õpilase-õpilase vahel).[[2,3]](../..)
-3. Õpetajana saate rohkem aega pühendada raskustes olevatele õpilastele, samal ajal kui edasijõudnud õppijad saavad vabalt edasi liikuda.[[4]](../..)
+1. See õpetamisviis kaasab mitmesuguseid õppimisviise – visuaalset, auditiivset, praktilist, probleemide lahendamist jne.[[1]](#references)
+2. On näidatud, et ümberpööratud klassiruumid suurendavad keskendumist, kaasatust, motivatsiooni, iseseisvust, teadmiste säilitamist ja suhtlust (nii õpetaja ja õpilase vahel kui ka õpilaste vahel).[[2,3]](#references)
+3. Õpetajana saate pühendada rohkem aega raskustes õpilastele, võimaldades samal ajal edasijõudnumatel õppijatel omas tempos edasi liikuda.[[4]](#references)
 
-Soovitame õpetajatel võtta endale **"kaasjuhendaja"** roll, kes õpib koos õpilastega ja toetab neid, kui nad tegelevad oma huvide ja arusaamadega juhitud küsimuste ja uurimistega.
+Soovitame juhendajatel võtta ka **“kaasjuhendaja"** rolli, kes õpib koos õpilastega ning toetab neid küsimuste ja uurimisülesannete lahendamisel, mis lähtuvad nende endi huvidest ja tähelepanekutest.
 
-Siin pole "õiget viisi" midagi teha. Mõnikord ei pruugi teil olla kõiki vastuseid. Mõned õpilased ei pruugi kõiki projekte lõpule viia. Teie eesmärk on aidata õpilastel orgaaniliselt jõuda probleemide lahendamise viisideni, mis võivad olla mängulisemad, koostööle orienteeritud või iseseisvamad, kui nad algselt ootasid.
+Siin pole millegi tegemiseks üht „õiget viisi“. Mõnikord ei tea te kõiki vastuseid. Mõni õpilane ei pruugi kõigi projektidega valmis saada. Teie eesmärk on aidata õpilastel loomulikul teel leida probleemide lahendamise viise, mis võivad olla mängulisemad, koostöisemad või iseseisvamalt juhitud, kui nad algselt ootasid.
 
-## Kasulikud juhendamisnõuanded:
+## Kasulikud juhendamisvõtted:
 
-* Mõtisklege selle üle, mida märkate, esitage küsimusi ja tehke tähelepanekuid.
-* Kasutage fraase nagu "Ma märkan..." ja "Ma mõtlen..."
-* Ühendage raskustes olevad õpilased nendega, kes on juba lahendused leidnud.
-* Osutage komponentidele ja osadele või tehke ettepanekuid erinevate asjade proovimiseks, kui õpilane on ummikus. Paluge õpilasel muuta korraga üks asi ja jälgida, mis juhtub.
-* Tunnustage frustratsiooni ja tunnustage pingutust.
-* Vältige õpilaste eest ehitamist või kodeerimist, välja arvatud juhul, kui õpilased vajavad füüsilist abi.
+* Mõelge sellele, mida märkate, esitage küsimusi ja tehke tähelepanekuid.
+* Kasutage väljendeid nagu „Märkan…“ ja „Huvitav, kas…“
+* Viige raskustes õpilased kokku nendega, kes on juba lahenduse leidnud.
+* Osutage komponentidele ja osadele või soovitage proovida midagi muud, kui õpilane on ummikusse sattunud. Paluge õpilasel muuta korraga üht asja ja jälgida, mis juhtub.
+* Tunnustage pettumust ja märgake pingutust.
+* Vältige õpilaste eest ehitamist või kodeerimist, välja arvatud juhul, kui nad vajavad füüsilist abi.
 
-## Näidiskeel juhendamiseks:
+## Näiteid juhendamisel kasutatavatest väljenditest:
 
-* "Küsi enne minult küsimist kahelt teiselt."
-* "Proovi veel kaks minutit..."
-* "Proovime sellest pausi teha. Äkki saaksid aidata teisi õpilasi nende elektriühendustega, kuna sa juba selle ära lahendasid?"
-* "Ma mõtlen, kas mõnel teisel õpilasel on olnud sama probleem. Uurime!"
-* "Sa tõesti pühendusid sellele ja lahendasid selle! Kas ma võiksin saata teisi sinu juurde, et nad saaksid sinult abi?"
-* "See on kummaline, see ei tundu mulle ka loogiline. Äkki võiksime küsida teiselt õpilaselt või kui sa selle lahendad, kas sa jagaksid seda klassiga?"
+* „Küsi enne minult küsimist kahelt teiselt.“
+* „Proovi veel kaks minutit…“
+* „Teeme sellest korraks pausi. Ehk saad aidata teisi õpilasi nende elektriühendustega, kuna sa juba lahendasid selle?“
+* „Huvitav, kas mõnel teisel õpilasel on sama probleem olnud. Vaatame!"
+* „Sa tõesti pühendusid sellele ja said selle lahendatud! Kas ma võiksin suunata teisi selle kohta sinult abi küsima?“
+* „See on kummaline, ka mina ei saa sellest aru. Ehk võiksime küsida mõnelt teiselt õpilaselt või kui sa selle lahendad, jagaksid seda klassiga?“
 
 ## Viited
 
-[1] [An empirical study on the effectiveness of College English Reading classroom teaching in the flipped classroom paradigm (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Juurdepääs 21.04.21.
+[1] [Empiiriline uuring kolledži inglise keele lugemistundide tõhususe kohta ümberpööratud klassiruumi paradigmas (researchgate.net)](https://www.researchgate.net/publication/322264495_An_empirical_study_on_the_effectiveness_of_College_English_Reading_classroom_teaching_in_the_flipped_classroom_paradigm). Vaadatud 4/21/21.
 
-[2] [Flipped Classroom adapted to the ARCS Model of Motivation and applied to a Physics Course (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Juurdepääs 21.04.21.
+[2] [Ümberpööratud klassiruum, mis on kohandatud ARCS-i motivatsioonimudeliga ja rakendatud füüsikakursusel (ejmste.com)](https://www.ejmste.com/article/flipped-classroom-adapted-to-the-arcs-model-of-motivation-and-applied-to-a-physics-course-4562). Vaadatud 4/21/21.
 
-[3] [How Does Flipping Classroom Foster the STEM Education: A Case Study of the FPD Model | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Juurdepääs 21.04.21.
+[3] [Kuidas soodustab ümberpööratud klassiruum STEM-haridust: FPD-mudeli juhtumiuuring | SpringerLink](https://link.springer.com/article/10.1007/s10758-020-09443-9). Vaadatud 4/21/21
 
-[4] [An Introduction to Flipped Learning | Lesley University](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Juurdepääs 21.04.21.
+[4] [Sissejuhatus ümberpööratud õppesse | Lesley Ülikool](https://lesley.edu/article/an-introduction-to-flipped-learning#:~:text=An%20Introduction%20to%20Flipped%20Learning.%20Flipped%20learning%20is,advancements%20in%20the%20modern%20classroom%20is%20flipped%20learning.). Vaadatud 4/21/21.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

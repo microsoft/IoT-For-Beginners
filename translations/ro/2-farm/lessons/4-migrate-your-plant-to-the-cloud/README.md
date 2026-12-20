@@ -1,12 +1,12 @@
-# Migrarea plantei tale în cloud
+# Migrați planta în cloud
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-8.3f21f3c11159e6a0.webp)
+![O prezentare generală a lecției sub formă de schiță vizuală](../../../../../translated_images/ro/lesson-8.3f21f3c11159e6a0.webp)
 
-> Prezentare grafică realizată de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Schiță vizuală realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru o versiune mai mare.
 
-Această lecție a fost predată ca parte a [Proiectului IoT pentru Începători 2 - Seria Agricultură Digitală](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Această lecție a fost predată în cadrul seriei [IoT pentru începători, proiectul 2 – Agricultura digitală](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) de la [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
-[![Conectează dispozitivul tău la cloud cu Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
+[![Conectați dispozitivul la cloud cu Azure IoT Hub](https://img.youtube.com/vi/bNxjopXkhvk/0.jpg)](https://youtu.be/bNxjopXkhvk)
 
 ## Chestionar înainte de lecție
 
@@ -14,155 +14,157 @@ Această lecție a fost predată ca parte a [Proiectului IoT pentru Începători
 
 ## Introducere
 
-În lecția anterioară, ai învățat cum să conectezi planta ta la un broker MQTT și să controlezi un releu folosind cod server care rulează local. Acesta reprezintă nucleul unui sistem automatizat de irigare conectat la internet, utilizat atât pentru plante individuale acasă, cât și pentru ferme comerciale.
+În lecția precedentă, ați învățat cum să vă conectați planta la un broker MQTT și să controlați un releu din cod de server care rulează local. Acestea constituie baza unui sistem automat de irigare conectat la internet, folosit atât pentru plante individuale de acasă, cât și în ferme comerciale.
 
-Dispozitivul IoT a comunicat cu un broker MQTT public pentru a demonstra principiile, dar aceasta nu este cea mai fiabilă sau sigură metodă. În această lecție vei învăța despre cloud și capacitățile IoT oferite de serviciile publice de cloud. De asemenea, vei învăța cum să migrezi planta ta către unul dintre aceste servicii cloud de la brokerul MQTT public.
+Dispozitivul IoT a comunicat cu un broker MQTT public pentru a demonstra principiile, dar aceasta nu este cea mai fiabilă sau sigură metodă. În această lecție veți afla despre cloud și despre capabilitățile IoT oferite de serviciile cloud publice. De asemenea, veți învăța cum să vă migrați planta de la brokerul MQTT public la unul dintre aceste servicii cloud.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Ce este cloud-ul?](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Crearea unui abonament cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Servicii IoT în cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Crearea unui serviciu IoT în cloud](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Comunicarea cu IoT Hub](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
-* [Conectarea dispozitivului tău la serviciul IoT](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud)
+* [Ce este cloudul?](#what-is-the-cloud)
+* [Creați un abonament cloud](#create-a-cloud-subscription)
+* [Servicii IoT în cloud](#cloud-iot-services)
+* [Creați un serviciu IoT în cloud](#create-an-iot-service-in-the-cloud)
+* [Comunicați cu IoT Hub](#communicate-with-iot-hub)
+* [Conectați dispozitivul la serviciul IoT](#connect-your-device-to-the-iot-service)
 
-## Ce este cloud-ul?
+## Ce este cloudul?
 
-Înainte de apariția cloud-ului, atunci când o companie dorea să ofere servicii angajaților săi (cum ar fi baze de date sau stocare de fișiere) sau publicului (cum ar fi site-uri web), trebuia să construiască și să gestioneze un centru de date. Acesta putea varia de la o cameră cu un număr mic de computere până la o clădire cu multe computere. Compania era responsabilă de tot, inclusiv:
+Înainte de apariția cloudului, când o companie dorea să ofere servicii angajaților săi (precum baze de date sau stocare de fișiere), ori publicului (precum site-uri web), construia și administra un centru de date. Acesta putea fi o încăpere cu puține computere sau o clădire cu multe computere. Compania gestiona totul, inclusiv:
 
-* Achiziționarea de computere
+* Achiziționarea computerelor
 * Întreținerea hardware-ului
-* Alimentare și răcire
-* Rețelistică
-* Securitate, inclusiv securizarea clădirii și a software-ului de pe computere
+* Alimentarea cu energie și răcirea
+* Rețelele
+* Securitatea, inclusiv securizarea clădirii și a software-ului de pe computere
 * Instalarea și actualizarea software-ului
 
-Acest lucru putea fi foarte costisitor, necesita o gamă largă de angajați calificați și era foarte lent de schimbat atunci când era necesar. De exemplu, dacă un magazin online trebuia să se pregătească pentru un sezon de sărbători aglomerat, trebuia să planifice cu luni înainte pentru a achiziționa mai mult hardware, să-l configureze, să instaleze software-ul necesar pentru procesul de vânzare. După ce sezonul de sărbători se încheia și vânzările scădeau, rămâneau cu computerele achiziționate care stăteau neutilizate până la următorul sezon aglomerat.
+Acest lucru putea fi foarte costisitor, necesita angajați cu o gamă largă de competențe și făcea ca schimbările necesare să fie foarte lente. De exemplu, dacă un magazin online trebuia să se pregătească pentru o perioadă aglomerată de sărbători, era necesar să planifice cu luni înainte achiziționarea mai multor echipamente, configurarea acestora, instalarea lor și instalarea software-ului pentru procesarea vânzărilor. După încheierea sărbătorilor și scăderea vânzărilor, rămâneau cu computerele plătite, nefolosite până la următoarea perioadă aglomerată.
 
-✅ Crezi că acest lucru ar permite companiilor să se miște rapid? Dacă un retailer de haine online devenea brusc popular datorită unui celebru care purta hainele lor, ar putea să își mărească rapid puterea de calcul pentru a susține influxul brusc de comenzi?
+✅ Credeți că acest lucru le-ar permite companiilor să se miște rapid? Dacă un comerciant online de îmbrăcăminte devenea brusc popular după ce o celebritate era văzută purtând hainele sale, ar fi putut să-și mărească suficient de repede puterea de calcul pentru a face față creșterii bruște a comenzilor?
 
 ### Computerul altcuiva
 
-Cloud-ul este adesea numit în glumă „computerul altcuiva”. Ideea inițială era simplă - în loc să cumperi computere, închiriezi computerele altcuiva. Altcineva, un furnizor de servicii cloud, ar gestiona centre de date uriașe. Ei ar fi responsabili de achiziționarea și instalarea hardware-ului, gestionarea alimentării și răcirii, rețelistică, securitatea clădirii, actualizările hardware și software, totul. Ca client, ai închiria computerele de care ai nevoie, închiriind mai multe pe măsură ce cererea crește, apoi reducând numărul închiriat dacă cererea scade. Aceste centre de date cloud sunt răspândite în întreaga lume.
+Cloudul este adesea numit în glumă „computerul altcuiva”. Ideea inițială era simplă: în loc să cumperi computere, închiriezi computerul altcuiva. Altcineva, un furnizor de servicii de cloud computing, administra centre de date uriașe. Acesta era responsabil de achiziționarea și instalarea hardware-ului, gestionarea alimentării cu energie și a răcirii, a rețelelor, a securității clădirii, a actualizărilor hardware și software — de tot. În calitate de client, închiriezi computerele de care ai nevoie, închiriind mai multe când cererea crește și reducând numărul celor închiriate când cererea scade. Aceste centre de date cloud se află în întreaga lume.
 
 ![Un centru de date cloud Microsoft](../../../../../translated_images/ro/azure-region-existing.73f704604f2aa6cb.webp)
-![O extindere planificată a unui centru de date cloud Microsoft](../../../../../translated_images/ro/azure-region-planned-expansion.a5074a1e8af74f15.webp)
+![Extinderea planificată a unui centru de date cloud Microsoft](../../../../../translated_images/ro/azure-region-planned-expansion.a5074a1e8af74f15.webp)
 
-Aceste centre de date pot avea dimensiuni de câțiva kilometri pătrați. Imaginile de mai sus au fost realizate acum câțiva ani la un centru de date cloud Microsoft și arată dimensiunea inițială, împreună cu o extindere planificată. Zona curățată pentru extindere are peste 5 kilometri pătrați.
+Aceste centre de date pot avea o suprafață de câțiva kilometri pătrați. Imaginile de mai sus au fost făcute în urmă cu câțiva ani la un centru de date cloud Microsoft și arată dimensiunea inițială, precum și o extindere planificată. Zona defrișată pentru extindere are peste 5 kilometri pătrați.
 
-> 💁 Aceste centre de date necesită cantități foarte mari de energie, astfel încât unele au propriile stații de alimentare. Datorită dimensiunii lor și nivelului de investiție din partea furnizorilor de cloud, ele sunt de obicei foarte prietenoase cu mediul. Sunt mai eficiente decât un număr mare de centre de date mici, funcționează în mare parte pe energie regenerabilă, iar furnizorii de cloud depun eforturi pentru a reduce deșeurile, a diminua consumul de apă și a replanta păduri pentru a compensa cele tăiate pentru a face loc centrelor de date. Poți citi mai multe despre cum un furnizor de cloud lucrează la sustenabilitate pe [site-ul de sustenabilitate Azure](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
+> 💁 Aceste centre de date consumă atât de multă energie, încât unele au propriile centrale electrice. Datorită dimensiunii lor și nivelului investițiilor furnizorilor cloud, acestea sunt de obicei foarte prietenoase cu mediul. Sunt mai eficiente decât un număr mare de centre de date mici, funcționează în principal cu energie regenerabilă, iar furnizorii cloud depun eforturi pentru a reduce deșeurile și consumul de apă și pentru a replanta păduri care să compenseze suprafețele defrișate pentru construirea centrelor de date. Puteți citi mai multe despre eforturile unui furnizor cloud în domeniul sustenabilității pe [site-ul Azure despre sustenabilitate](https://azure.microsoft.com/global-infrastructure/sustainability/?WT.mc_id=academic-17441-jabenn).
 
-✅ Fă niște cercetări: Citește despre principalele servicii cloud, cum ar fi [Azure de la Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) sau [GCP de la Google](https://cloud.google.com). Câte centre de date au și unde sunt localizate în lume?
+✅ Faceți câteva cercetări: citiți despre principalii furnizori cloud, precum [Azure de la Microsoft](https://azure.microsoft.com/?WT.mc_id=academic-17441-jabenn) sau [GCP de la Google](https://cloud.google.com). Câte centre de date au și unde sunt amplasate în lume?
 
-Utilizarea cloud-ului reduce costurile pentru companii și le permite să se concentreze pe ceea ce fac cel mai bine, lăsând expertiza în calcul cloud în mâinile furnizorului. Companiile nu mai trebuie să închirieze sau să cumpere spațiu pentru centre de date, să plătească diferiți furnizori pentru conectivitate și energie sau să angajeze experți. În schimb, pot plăti o singură factură lunară furnizorului de cloud pentru ca totul să fie gestionat.
+Folosirea cloudului reduce costurile companiilor și le permite să se concentreze pe ceea ce fac cel mai bine, lăsând expertiza în cloud computing în seama furnizorului. Companiile nu mai trebuie să închirieze sau să cumpere spațiu în centre de date, să plătească diferiți furnizori pentru conectivitate și energie sau să angajeze experți. În schimb, pot plăti o singură factură lunară furnizorului cloud, care se ocupă de toate.
 
-Furnizorul de cloud poate apoi să folosească economiile de scară pentru a reduce costurile, achiziționând computere în cantități mari la costuri mai mici, investind în instrumente pentru a reduce volumul de muncă pentru întreținere, chiar proiectând și construind propriul hardware pentru a îmbunătăți oferta cloud.
+Furnizorul cloud poate apoi să folosească economiile de scară pentru a reduce costurile: cumpără computere în cantități mari, la prețuri mai mici, investește în instrumente care reduc volumul de muncă pentru întreținere și chiar își proiectează și construiește propriul hardware pentru a-și îmbunătăți oferta cloud.
 
 ### Microsoft Azure
 
-Azure este cloud-ul pentru dezvoltatori de la Microsoft, și acesta este cloud-ul pe care îl vei folosi în aceste lecții. Videoclipul de mai jos oferă o scurtă prezentare a Azure:
+Azure este cloudul pentru dezvoltatori oferit de Microsoft și acesta este cloudul pe care îl veți folosi în aceste lecții. Videoclipul de mai jos oferă o scurtă prezentare generală a Azure:
 
-[![Videoclip de prezentare Azure](../../../../../translated_images/ro/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
+[![Videoclip de prezentare generală a Azure](../../../../../translated_images/ro/what-is-azure-video-thumbnail.20174db09e03bbb8.webp)](https://www.microsoft.com/videoplayer/embed/RE4Ibng?WT.mc_id=academic-17441-jabenn)
 
-## Crearea unui abonament cloud
+## Creați un abonament cloud
 
-Pentru a utiliza servicii în cloud, va trebui să te înscrii pentru un abonament la un furnizor de cloud. Pentru această lecție, te vei înscrie pentru un abonament Microsoft Azure. Dacă ai deja un abonament Azure, poți sări peste această sarcină. Detaliile abonamentului descrise aici sunt corecte la momentul redactării, dar pot fi modificate.
+Pentru a folosi serviciile cloud, va trebui să vă înregistrați pentru un abonament la un furnizor cloud. Pentru această lecție, vă veți înregistra pentru un abonament Microsoft Azure. Dacă aveți deja un abonament Azure, puteți sări peste această sarcină. Detaliile despre abonamente descrise aici sunt valabile la momentul redactării, dar se pot schimba.
 
-> 💁 Dacă accesezi aceste lecții prin intermediul școlii tale, este posibil să ai deja un abonament Azure disponibil. Verifică cu profesorul tău.
+> 💁 Dacă accesați aceste lecții prin intermediul școlii, este posibil să aveți deja la dispoziție un abonament Azure. Verificați cu profesorul.
 
-Există două tipuri diferite de abonamente gratuite Azure la care te poți înscrie:
+Există două tipuri diferite de abonamente Azure gratuite la care vă puteți înscrie:
 
-* **Azure pentru Studenți** - Acesta este un abonament conceput pentru studenți de 18+. Nu ai nevoie de un card de credit pentru a te înscrie și folosești adresa de e-mail a școlii pentru a valida că ești student. Când te înscrii, primești 100 USD pentru a cheltui pe resurse cloud, împreună cu servicii gratuite, inclusiv o versiune gratuită a unui serviciu IoT. Acesta durează 12 luni și poate fi reînnoit în fiecare an cât timp rămâi student.
+* **Azure pentru studenți** - Acesta este un abonament conceput pentru studenții cu vârsta de cel puțin 18 ani. Nu aveți nevoie de un card de credit pentru a vă înscrie, iar adresa de e-mail a școlii este folosită pentru a vă confirma statutul de student. La înscriere, primiți US$100 de cheltuit pentru resurse cloud, precum și acces la servicii gratuite, inclusiv o versiune gratuită a unui serviciu IoT. Abonamentul este valabil 12 luni și îl puteți reînnoi în fiecare an în care sunteți student.
 
-* **Abonament gratuit Azure** - Acesta este un abonament pentru oricine nu este student. Va trebui să folosești un card de credit pentru a te înscrie, dar cardul nu va fi taxat, acesta este utilizat doar pentru a verifica că ești o persoană reală, nu un bot. Primești 200 USD credit pentru a utiliza în primele 30 de zile pe orice serviciu, împreună cu niveluri gratuite ale serviciilor Azure. După ce creditul tău a fost utilizat, cardul nu va fi taxat decât dacă convertești la un abonament cu plată pe măsură ce folosești.
+* **Abonament Azure gratuit** - Acesta este un abonament pentru persoanele care nu sunt studenți. Veți avea nevoie de un card de credit pentru a vă înscrie, dar cardul nu va fi debitat; este folosit doar pentru a verifica faptul că sunteți o persoană reală, nu un bot. Primiți $200 de credit de folosit în primele 30 de zile pentru orice serviciu, precum și acces la nivelurile gratuite ale serviciilor Azure. După ce creditul este epuizat, cardul nu va fi debitat decât dacă treceți la un abonament cu plată în funcție de utilizare.
 
-> 💁 Microsoft oferă un abonament Azure pentru Studenți Starter pentru studenți sub 18 ani, dar la momentul redactării acestuia nu suportă servicii IoT.
+> 💁 Microsoft oferă și un abonament Azure pentru începători, destinat studenților cu vârsta sub 18 ani, dar la momentul redactării acesta nu acceptă servicii IoT.
 
-### Sarcină - înscrierea pentru un abonament cloud gratuit
+### Sarcină – înscrieți-vă pentru un abonament cloud gratuit
 
-Dacă ești student cu vârsta de 18+, atunci te poți înscrie pentru un abonament Azure pentru Studenți. Va trebui să validezi cu o adresă de e-mail a școlii. Poți face acest lucru în două moduri:
+Dacă sunteți student și aveți cel puțin 18 ani, vă puteți înscrie pentru un abonament Azure pentru studenți. Va trebui să vă confirmați statutul folosind adresa de e-mail a școlii. Puteți face acest lucru în unul dintre următoarele două moduri:
 
-* Înscrie-te pentru un pachet de dezvoltator GitHub pentru studenți la [education.github.com/pack](https://education.github.com/pack). Acesta îți oferă acces la o gamă de instrumente și oferte, inclusiv GitHub și Microsoft Azure. După ce te înscrii pentru pachetul de dezvoltator, poți activa oferta Azure pentru Studenți.
+* Înscrieți-vă pentru pachetul GitHub pentru studenți la adresa [education.github.com/pack](https://education.github.com/pack). Acesta vă oferă acces la o serie de instrumente și oferte, inclusiv GitHub și Microsoft Azure. După ce vă înscrieți pentru pachetul pentru dezvoltatori, puteți activa oferta Azure pentru studenți.
 
-* Înscrie-te direct pentru un cont Azure pentru Studenți la [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
+* Înscrieți-vă direct pentru un cont Azure pentru studenți la adresa [azure.microsoft.com/free/students](https://azure.microsoft.com/free/students/?WT.mc_id=academic-17441-jabenn).
 
-> ⚠️ Dacă adresa de e-mail a școlii tale nu este recunoscută, deschide o [problemă în acest repo](https://github.com/Microsoft/IoT-For-Beginners/issues) și vom vedea dacă poate fi adăugată la lista de permisiuni Azure pentru Studenți.
+> ⚠️ Dacă adresa de e-mail a școlii nu este recunoscută, deschideți o [problemă în acest depozit](https://github.com/Microsoft/IoT-For-Beginners/issues) și vom vedea dacă o putem adăuga pe lista de adrese acceptate pentru Azure pentru studenți.
 
-Dacă nu ești student sau nu ai o adresă de e-mail validă a școlii, atunci te poți înscrie pentru un abonament gratuit Azure.
+Dacă nu sunteți student sau nu aveți o adresă de e-mail validă a școlii, vă puteți înscrie pentru un abonament Azure gratuit.
 
-* Înscrie-te pentru un abonament gratuit Azure la [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
+* Înscrieți-vă pentru un abonament Azure gratuit la adresa [azure.microsoft.com/free](https://azure.microsoft.com/free/?WT.mc_id=academic-17441-jabenn)
 
 ## Servicii IoT în cloud
 
-Brokerul MQTT public pe care l-ai utilizat este un instrument excelent pentru învățare, dar are o serie de dezavantaje ca instrument utilizat într-un mediu comercial:
+Brokerul MQTT public de test pe care l-ați folosit este un instrument excelent pentru învățare, dar are o serie de dezavantaje pentru utilizarea într-un mediu comercial:
 
-* Fiabilitate - este un serviciu gratuit fără garanții și poate fi oprit în orice moment
-* Securitate - este public, astfel încât oricine ar putea asculta telemetria sau trimite comenzi pentru a controla hardware-ul tău
-* Performanță - este conceput pentru doar câteva mesaje de test, astfel încât nu ar face față unui volum mare de mesaje trimise
-* Descoperire - nu există nicio modalitate de a ști ce dispozitive sunt conectate
+* Fiabilitate – este un serviciu gratuit fără garanții și poate fi dezactivat oricând
+* Securitate – este public, așadar oricine vă poate asculta telemetria sau poate trimite comenzi pentru a vă controla hardware-ul
+* Performanță – este conceput pentru doar câteva mesaje de testare și nu ar face față unui volum mare de mesaje trimise
+* Identificare – nu există nicio modalitate de a afla ce dispozitive sunt conectate
 
-Serviciile IoT în cloud rezolvă aceste probleme. Ele sunt întreținute de furnizori mari de cloud care investesc masiv în fiabilitate și sunt disponibili pentru a rezolva orice probleme care ar putea apărea. Au securitate integrată pentru a împiedica hackerii să citească datele tale sau să trimită comenzi neautorizate. De asemenea, sunt foarte performante, fiind capabile să gestioneze milioane de mesaje în fiecare zi, profitând de cloud pentru a se scala după necesități.
+Serviciile IoT din cloud rezolvă aceste probleme. Sunt întreținute de furnizori cloud mari, care investesc masiv în fiabilitate și sunt pregătiți să remedieze orice probleme care pot apărea. Au funcții de securitate integrate pentru a împiedica hackerii să vă citească datele sau să trimită comenzi neautorizate. De asemenea, au performanțe ridicate, putând gestiona multe milioane de mesaje în fiecare zi și folosind cloudul pentru a se extinde după cum este necesar.
 
-> 💁 Deși plătești pentru aceste avantaje cu o taxă lunară, majoritatea furnizorilor de cloud oferă o versiune gratuită a serviciului lor IoT cu un număr limitat de mesaje pe zi sau dispozitive care pot fi conectate. Această versiune gratuită este de obicei mai mult decât suficientă pentru ca un dezvoltator să învețe despre serviciu. În această lecție vei folosi o versiune gratuită.
+> 💁 Deși aceste avantaje presupun plata unei taxe lunare, majoritatea furnizorilor cloud oferă o versiune gratuită a serviciului IoT, cu o limită a numărului de mesaje pe zi sau a numărului de dispozitive care se pot conecta. De obicei, această versiune gratuită este mai mult decât suficientă pentru ca un dezvoltator să învețe să folosească serviciul. În această lecție veți folosi o versiune gratuită.
 
-Dispozitivele IoT se conectează la un serviciu cloud fie utilizând un SDK pentru dispozitive (o bibliotecă care oferă cod pentru a lucra cu funcțiile serviciului), fie direct printr-un protocol de comunicare precum MQTT sau HTTP. SDK-ul pentru dispozitive este de obicei cea mai ușoară cale, deoarece gestionează totul pentru tine, cum ar fi cunoașterea subiectelor de publicare sau abonare și modul de gestionare a securității.
+Dispozitivele IoT se conectează la un serviciu cloud fie folosind un SDK pentru dispozitive (o bibliotecă ce oferă cod pentru folosirea funcțiilor serviciului), fie direct, printr-un protocol de comunicație precum MQTT sau HTTP. SDK-ul pentru dispozitive este, de obicei, cea mai simplă variantă, deoarece se ocupă de toate, de exemplu știe ce subiecte să publice sau la care să se aboneze și cum să gestioneze securitatea.
 
-![Dispozitivele se conectează la un serviciu folosind un SDK pentru dispozitive. Codul serverului se conectează de asemenea la serviciu printr-un SDK](../../../../../translated_images/ro/iot-service-connectivity.7e873847921a5d6f.webp)
+![Dispozitivele se conectează la un serviciu folosind un SDK pentru dispozitive. Codul de server se conectează și el la serviciu printr-un SDK](../../../../../translated_images/ro/iot-service-connectivity.7e873847921a5d6f.webp)
 
-Dispozitivul tău comunică apoi cu alte părți ale aplicației tale prin acest serviciu - similar cu modul în care ai trimis telemetria și ai primit comenzi prin MQTT. Acest lucru se face de obicei folosind un SDK pentru serviciu sau o bibliotecă similară. Mesajele vin de la dispozitivul tău către serviciu, unde alte componente ale aplicației tale le pot citi, iar mesajele pot fi trimise înapoi către dispozitivul tău.
+Dispozitivul comunică apoi cu alte componente ale aplicației prin intermediul acestui serviciu — similar modului în care ați trimis telemetrie și ați primit comenzi prin MQTT. De obicei, se folosește un SDK pentru servicii sau o bibliotecă similară. Mesajele sunt trimise de la dispozitiv către serviciu, unde alte componente ale aplicației le pot citi, iar apoi pot fi trimise mesaje înapoi către dispozitiv.
 
 ![Dispozitivele fără o cheie secretă validă nu se pot conecta la serviciul IoT](../../../../../translated_images/ro/iot-service-allowed-denied-connection.818b0063ac213fb8.webp)
 
-Aceste servicii implementează securitatea prin cunoașterea tuturor dispozitivelor care pot fi conectate și pot trimite date, fie prin înregistrarea prealabilă a dispozitivelor în serviciu, fie prin oferirea dispozitivelor de chei secrete sau certificate pe care le pot folosi pentru a se înregistra singure în serviciu prima dată când se conectează. Dispozitivele necunoscute nu pot să se conecteze; dacă încearcă, serviciul respinge conexiunea și ignoră mesajele trimise de acestea.
+Aceste servicii implementează securitatea cunoscând toate dispozitivele care se pot conecta și trimite date. Dispozitivele pot fi preînregistrate în serviciu sau pot primi chei secrete ori certificate pe care le folosesc pentru a se înregistra în serviciu la prima conectare. Dispozitivele necunoscute nu se pot conecta; dacă încearcă, serviciul respinge conexiunea și ignoră mesajele trimise de acestea.
 
-✅ Fă niște cercetări: Care este dezavantajul unui serviciu IoT deschis, unde orice dispozitiv sau cod poate să se conecteze? Poți găsi exemple specifice de hackeri care au profitat de acest lucru?
+✅ Faceți câteva cercetări: Care este dezavantajul unui serviciu IoT deschis, la care se poate conecta orice dispozitiv sau cod? Puteți găsi exemple concrete de hackeri care au profitat de acest lucru?
 
-Alte componente ale aplicației tale pot să se conecteze la serviciul IoT și să afle despre toate dispozitivele conectate sau înregistrate, comunicând cu ele direct, fie în masă, fie individual.
-💁 Serviciile IoT implementează, de asemenea, capabilități suplimentare, iar furnizorii de cloud oferă servicii și aplicații adiționale care pot fi conectate la serviciu. De exemplu, dacă dorești să stochezi toate mesajele de telemetrie trimise de toate dispozitivele într-o bază de date, de obicei este nevoie doar de câteva clicuri în instrumentul de configurare al furnizorului de cloud pentru a conecta serviciul la o bază de date și a transmite datele.
-## Creează un serviciu IoT în cloud
+Alte componente ale aplicației se pot conecta la serviciul IoT, pot afla despre toate dispozitivele conectate sau înregistrate și pot comunica direct cu acestea, individual sau în grup.
 
-Acum că ai un abonament Azure, te poți înscrie pentru un serviciu IoT. Serviciul IoT de la Microsoft se numește Azure IoT Hub.
+> 💁 Serviciile IoT oferă și capabilități suplimentare, iar furnizorii cloud oferă servicii și aplicații suplimentare care pot fi conectate la serviciu. De exemplu, dacă doriți să stocați într-o bază de date toate mesajele de telemetrie trimise de toate dispozitivele, de obicei este suficient să faceți câteva clicuri în instrumentul de configurare al furnizorului cloud pentru a conecta serviciul la o bază de date și a transmite datele.
 
-![Logo-ul Azure IoT Hub](../../../../../translated_images/ro/azure-iot-hub-logo.28a19de76d0a1932.webp)
+## Creați un serviciu IoT în cloud
+
+Acum că aveți un abonament Azure, vă puteți înscrie pentru un serviciu IoT. Serviciul IoT de la Microsoft se numește Azure IoT Hub.
+
+![Sigla Azure IoT Hub](../../../../../translated_images/ro/azure-iot-hub-logo.28a19de76d0a1932.webp)
 
 Videoclipul de mai jos oferă o scurtă prezentare generală a Azure IoT Hub:
 
-[![Videoclip de prezentare a Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
+[![Videoclip de prezentare generală a Azure IoT Hub](https://img.youtube.com/vi/smuZaZZXKsU/0.jpg)](https://www.youtube.com/watch?v=smuZaZZXKsU)
 
-> 🎥 Fă clic pe imaginea de mai sus pentru a urmări videoclipul
+> 🎥 Faceți clic pe imaginea de mai sus pentru a viziona un videoclip
 
-✅ Alocă-ți un moment pentru a face cercetări și a citi prezentarea generală a IoT Hub în [documentația Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
+✅ Acordați-vă un moment pentru a cerceta și a citi prezentarea generală a IoT Hub din [documentația Microsoft IoT Hub](https://docs.microsoft.com/azure/iot-hub/about-iot-hub?WT.mc_id=academic-17441-jabenn).
 
-Serviciile cloud disponibile în Azure pot fi configurate printr-un portal web sau printr-o interfață de linie de comandă (CLI). Pentru această sarcină, vei folosi CLI.
+Serviciile cloud disponibile în Azure pot fi configurate printr-un portal web sau printr-o interfață de linie de comandă (CLI). Pentru această sarcină, veți folosi CLI.
 
-### Sarcină - instalează Azure CLI
+### Sarcină – instalați Azure CLI
 
-Pentru a utiliza Azure CLI, trebuie mai întâi să fie instalat pe PC-ul sau Mac-ul tău.
+Pentru a folosi Azure CLI, trebuie mai întâi să o instalați pe PC sau Mac.
 
-1. Urmează instrucțiunile din [documentația Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) pentru a instala CLI.
+1. Urmați instrucțiunile din [documentația Azure CLI](https://docs.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-17441-jabenn) pentru a instala CLI.
 
-1. Azure CLI acceptă o serie de extensii care adaugă capabilități pentru a gestiona o gamă largă de servicii Azure. Instalează extensia IoT rulând următoarea comandă din linia ta de comandă sau terminal:
+1. Azure CLI acceptă o serie de extensii care adaugă capabilități pentru gestionarea unei game largi de servicii Azure. Instalați extensia IoT rulând următoarea comandă din linia de comandă sau din terminal:
 
     ```sh
     az extension add --name azure-iot
     ```
 
-1. Din linia ta de comandă sau terminal, rulează următoarea comandă pentru a te conecta la abonamentul tău Azure din Azure CLI.
+1. Din linia de comandă sau din terminal, rulați următoarea comandă pentru a vă conecta la abonamentul Azure din Azure CLI.
 
     ```sh
     az login
     ```
 
-    Se va deschide o pagină web în browserul tău implicit. Conectează-te folosind contul pe care l-ai utilizat pentru a te înscrie la abonamentul Azure. După ce te-ai conectat, poți închide fila browserului.
+    A web page will be launched in your default browser. Log in using the account you used to sign up for your Azure subscription. Once you are logged in, you can close the browser tab.
 
-1. Dacă ai mai multe abonamente Azure, cum ar fi unul oferit de școală și unul propriu pentru Azure for Students, va trebui să selectezi pe cel pe care dorești să-l utilizezi. Rulează următoarea comandă pentru a lista toate abonamentele la care ai acces:
+1. Dacă aveți mai multe abonamente Azure, de exemplu unul oferit de școală și propriul abonament Azure for Students, va trebui să îl selectați pe cel pe care doriți să îl utilizați. Executați următoarea comandă pentru a lista toate abonamentele la care aveți acces:
 
     ```sh
     az account list --output table
     ```
 
-    În rezultatul afișat, vei vedea numele fiecărui abonament împreună cu `SubscriptionId`.
+    În rezultat, veți vedea numele fiecărui abonament, împreună cu `SubscriptionId`.
 
     ```output
     ➜  ~ az account list --output table
@@ -172,29 +174,29 @@ Pentru a utiliza Azure CLI, trebuie mai întâi să fie instalat pe PC-ul sau Ma
     Azure for Students      AzureCloud   fa51c31b-162c-4599-add6-781def2e1fbf  Enabled  False
     ```
 
-    Pentru a selecta abonamentul pe care dorești să-l utilizezi, folosește următoarea comandă:
+    Pentru a selecta abonamentul pe care doriți să îl utilizați, folosiți următoarea comandă:
 
     ```sh
     az account set --subscription <SubscriptionId>
     ```
 
-    Înlocuiește `<SubscriptionId>` cu ID-ul abonamentului pe care dorești să-l utilizezi. După ce rulezi această comandă, rulează din nou comanda pentru a lista conturile tale. Vei vedea că coloana `IsDefault` va fi marcată ca `True` pentru abonamentul pe care tocmai l-ai setat.
+    Înlocuiți `<SubscriptionId>` cu ID-ul abonamentului pe care doriți să îl utilizați. După ce executați această comandă, executați din nou comanda pentru a lista conturile. Veți vedea că valoarea din coloana `IsDefault` va fi marcată ca `True` pentru abonamentul pe care tocmai l-ați setat.
 
-### Sarcină - creează un grup de resurse
+### Sarcină - creați un grup de resurse
 
-Serviciile Azure, cum ar fi instanțele IoT Hub, mașinile virtuale, bazele de date sau serviciile AI, sunt denumite **resurse**. Fiecare resursă trebuie să existe într-un **grup de resurse**, o grupare logică a uneia sau mai multor resurse.
+Serviciile Azure, precum instanțele IoT Hub, mașinile virtuale, bazele de date sau serviciile AI, sunt numite **resurse**. Fiecare resursă trebuie să se afle într-un **grup de resurse**, o grupare logică de una sau mai multe resurse.
 
-> 💁 Utilizarea grupurilor de resurse îți permite să gestionezi mai multe servicii simultan. De exemplu, odată ce ai terminat toate lecțiile pentru acest proiect, poți șterge grupul de resurse, iar toate resursele din el vor fi șterse automat.
+> 💁 Grupurile de resurse vă permit să gestionați mai multe servicii simultan. De exemplu, după ce terminați toate lecțiile acestui proiect, puteți șterge grupul de resurse, iar toate resursele din acesta vor fi șterse automat.
 
-1. Există mai multe centre de date Azure în întreaga lume, împărțite pe regiuni. Când creezi o resursă sau un grup de resurse Azure, trebuie să specifici unde dorești să fie creat. Rulează următoarea comandă pentru a obține lista locațiilor:
+1. Există mai multe centre de date Azure în întreaga lume, împărțite în regiuni. Atunci când creați o resursă sau un grup de resurse Azure, trebuie să specificați unde doriți să fie creat. Executați următoarea comandă pentru a obține lista locațiilor:
 
     ```sh
     az account list-locations --output table
     ```
 
-    Vei vedea o listă de locații. Această listă va fi lungă.
+    Veți vedea o listă de locații. Această listă va fi lungă.
 
-    > 💁 La momentul redactării, există 65 de locații în care poți implementa resurse.
+    > 💁 At the time of writing, there are 65 locations you can deploy to.
 
     ```output
         ➜  ~ az account list-locations --output table
@@ -206,22 +208,22 @@ Serviciile Azure, cum ar fi instanțele IoT Hub, mașinile virtuale, bazele de d
     ...
     ```
 
-    Notează valoarea din coloana `Name` a regiunii celei mai apropiate de tine. Poți găsi regiunile pe o hartă pe [pagina Azure geographies](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
+    Notați valoarea din coloana `Name` pentru regiunea cea mai apropiată de dvs. Puteți găsi regiunile pe o hartă pe pagina [Geografii Azure](https://azure.microsoft.com/global-infrastructure/geographies/?WT.mc_id=academic-17441-jabenn).
 
-1. Rulează următoarea comandă pentru a crea un grup de resurse numit `soil-moisture-sensor`. Numele grupurilor de resurse trebuie să fie unice în abonamentul tău.
+1. Executați următoarea comandă pentru a crea un grup de resurse numit `soil-moisture-sensor`. Numele grupurilor de resurse trebuie să fie unice în cadrul abonamentului dvs.
 
     ```sh
     az group create --name soil-moisture-sensor \
                     --location <location>
     ```
 
-    Înlocuiește `<location>` cu locația pe care ai selectat-o în pasul anterior.
+    Înlocuiți `<location>` cu locația selectată la pasul anterior.
 
-### Sarcină - creează un IoT Hub
+### Sarcină - creați un IoT Hub
 
-Acum poți crea o resursă IoT Hub în grupul tău de resurse.
+Acum puteți crea o resursă IoT Hub în grupul dvs. de resurse.
 
-1. Folosește următoarea comandă pentru a crea resursa IoT Hub:
+1. Folosiți următoarea comandă pentru a crea resursa IoT Hub:
 
     ```sh
     az iot hub create --resource-group soil-moisture-sensor \
@@ -230,64 +232,64 @@ Acum poți crea o resursă IoT Hub în grupul tău de resurse.
                       --name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu un nume pentru hub-ul tău. Acest nume trebuie să fie unic la nivel global - adică niciun alt IoT Hub creat de altcineva nu poate avea același nume. Acest nume este utilizat într-un URL care indică hub-ul, așa că trebuie să fie unic. Folosește ceva de genul `soil-moisture-sensor-` și adaugă un identificator unic la final, cum ar fi câteva cuvinte aleatorii sau numele tău.
+    Înlocuiți `<hub_name>` cu un nume pentru hub. Acest nume trebuie să fie unic la nivel global, adică niciun alt IoT Hub creat de altcineva nu poate avea același nume. Numele este folosit într-un URL care indică spre hub, deci trebuie să fie unic. Folosiți ceva de genul `soil-moisture-sensor-` și adăugați la sfârșit un identificator unic, cum ar fi câteva cuvinte aleatorii sau numele dvs.
 
-    Opțiunea `--sku F1` indică utilizarea unui nivel gratuit. Nivelul gratuit acceptă 8.000 de mesaje pe zi, împreună cu majoritatea funcțiilor nivelurilor cu preț complet.
+    The `--sku F1` option tells it to use a free tier. The free tier supports 8,000 messages a day along with most of the features of the full-price tiers.
 
-    > 🎓 Diferitele niveluri de preț ale serviciilor Azure sunt denumite niveluri. Fiecare nivel are un cost diferit și oferă funcții sau volume de date diferite.
+    > 🎓 Different pricing levels of Azure services are referred to as tiers. Each tier has a different cost and provides different features or data volumes.
 
-    > 💁 Dacă dorești să afli mai multe despre prețuri, poți consulta [ghidul de prețuri pentru Azure IoT Hub](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
+    > 💁 If you want to learn more about pricing, you can check out the [Azure IoT Hub pricing guide](https://azure.microsoft.com/pricing/details/iot-hub/?WT.mc_id=academic-17441-jabenn).
 
-    Opțiunea `--partition-count 2` definește câte fluxuri de date acceptă IoT Hub, mai multe partiții reduc blocajele de date atunci când mai multe dispozitive citesc și scriu în IoT Hub. Partițiile sunt în afara scopului acestor lecții, dar această valoare trebuie setată pentru a crea un IoT Hub de nivel gratuit.
+    The `--partition-count 2` option defines how many streams of data the IoT Hub supports, more partitions reduce data blocking when multiple things read and write from the IoT Hub. Partitions are outside the scope of these lessons, but this value needs to be set to create a free tier IoT Hub.
 
-    > 💁 Poți avea doar un singur IoT Hub de nivel gratuit per abonament.
+    > 💁 You can only have one free tier IoT Hub per subscription.
 
-IoT Hub va fi creat. Acest proces poate dura un minut sau două pentru a se finaliza.
+IoT Hub va fi creat. Finalizarea acestui proces poate dura aproximativ un minut.
 
-## Comunică cu IoT Hub
+## Comunicați cu IoT Hub
 
-În lecția anterioară, ai utilizat MQTT și ai trimis mesaje înainte și înapoi pe diferite subiecte, fiecare subiect având scopuri diferite. În loc să trimiți mesaje pe subiecte diferite, IoT Hub are mai multe moduri definite prin care dispozitivul poate comunica cu Hub-ul sau Hub-ul cu dispozitivul.
+În lecția anterioară, ați folosit MQTT și ați trimis mesaje în ambele sensuri pe subiecte diferite, fiecare cu un scop diferit. În loc să trimită mesaje pe subiecte diferite, IoT Hub oferă mai multe modalități definite prin care dispozitivul poate comunica cu Hub-ul sau Hub-ul poate comunica cu dispozitivul.
 
-> 💁 În culise, această comunicare între IoT Hub și dispozitivul tău poate utiliza MQTT, HTTPS sau AMQP.
+> 💁 În culise, această comunicare între IoT Hub și dispozitivul dvs. poate folosi MQTT, HTTPS sau AMQP.
 
-* Mesaje de la dispozitiv la cloud (D2C) - acestea sunt mesaje trimise de un dispozitiv către IoT Hub, cum ar fi telemetria. Acestea pot fi apoi citite din IoT Hub de codul aplicației tale.
+* De la dispozitiv la cloud (D2C) mesaje - acestea sunt mesaje trimise de la un dispozitiv la IoT Hub, de exemplu telemetrie. Apoi, codul aplicației dvs. le poate citi din IoT Hub.
 
-    > 🎓 În culise, IoT Hub utilizează un serviciu Azure numit [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Când scrii cod pentru a citi mesajele trimise către hub, acestea sunt adesea numite evenimente.
+    > 🎓 În culise, IoT Hub folosește un serviciu Azure numit [Event Hubs](https://docs.microsoft.com/azure/event-hubs/?WT.mc_id=academic-17441-jabenn). Atunci când scrieți cod pentru a citi mesajele trimise către hub, acestea sunt adesea numite evenimente.
 
-* Mesaje de la cloud la dispozitiv (C2D) - acestea sunt mesaje trimise de codul aplicației, printr-un IoT Hub, către un dispozitiv IoT.
+* De la cloud la dispozitiv (C2D) mesaje - acestea sunt mesaje trimise de codul aplicației printr-un IoT Hub către un dispozitiv IoT
 
-* Cereri de metode directe - acestea sunt mesaje trimise de codul aplicației printr-un IoT Hub către un dispozitiv IoT pentru a solicita ca dispozitivul să facă ceva, cum ar fi controlul unui actuator. Aceste mesaje necesită un răspuns, astfel încât codul aplicației tale să poată verifica dacă au fost procesate cu succes.
+* Cereri de metode directe - acestea sunt mesaje trimise de codul aplicației, printr-un IoT Hub, către un dispozitiv IoT, pentru a-i cere dispozitivului să efectueze o acțiune, cum ar fi controlarea unui actuator. Aceste mesaje necesită un răspuns, astfel încât codul aplicației dvs. să poată afla dacă au fost procesate cu succes.
 
-* Device twins - acestea sunt documente JSON păstrate sincronizate între dispozitiv și IoT Hub și sunt utilizate pentru a stoca setări sau alte proprietăți raportate de dispozitiv sau care ar trebui setate pe dispozitiv (cunoscute ca dorite) de IoT Hub.
+* Gemeni de dispozitiv - acestea sunt documente JSON sincronizate între dispozitiv și IoT Hub și sunt folosite pentru a stoca setări sau alte proprietăți raportate de dispozitiv ori care trebuie setate pe dispozitiv (cunoscute ca dorite) de către IoT Hub.
 
-IoT Hub poate stoca mesaje și cereri de metode directe pentru o perioadă configurabilă de timp (implicit o zi), astfel încât dacă un dispozitiv sau codul aplicației pierde conexiunea, poate totuși să recupereze mesajele trimise în timp ce era offline după ce se reconectează. Device twins sunt păstrate permanent în IoT Hub, astfel încât în orice moment un dispozitiv se poate reconecta și obține cel mai recent device twin.
+IoT Hub poate stoca mesaje și cereri de metode directe pentru o perioadă configurabilă (implicit, o zi), astfel încât, dacă dispozitivul sau codul aplicației pierde conexiunea, să poată prelua mesajele trimise în timp ce era offline după reconectare. Gemenii de dispozitiv sunt păstrați permanent în IoT Hub, astfel încât un dispozitiv se poate reconecta oricând și poate obține cel mai recent geamăn de dispozitiv.
 
-✅ Fă cercetări: Citește mai multe despre aceste tipuri de mesaje în [Ghidul de comunicare de la dispozitiv la cloud](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn) și [Ghidul de comunicare de la cloud la dispozitiv](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) din documentația IoT Hub.
+✅ Documentați-vă: citiți mai multe despre aceste tipuri de mesaje în ghidul [Comunicarea de la dispozitiv la cloud](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-d2c-guidance?WT.mc_id=academic-17441-jabenn), precum și în ghidul [Comunicarea de la cloud la dispozitiv](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-c2d-guidance?WT.mc_id=academic-17441-jabenn) din documentația IoT Hub.
 
-## Conectează dispozitivul tău la serviciul IoT
+## Conectați dispozitivul la serviciul IoT
 
-Odată ce hub-ul este creat, dispozitivul tău IoT se poate conecta la acesta. Doar dispozitivele înregistrate pot să se conecteze la un serviciu, așa că va trebui să îți înregistrezi dispozitivul mai întâi. Când te înregistrezi, vei primi un connection string pe care dispozitivul îl poate utiliza pentru a se conecta. Acest connection string este specific dispozitivului și conține informații despre IoT Hub, dispozitiv și o cheie secretă care va permite acestui dispozitiv să se conecteze.
+După crearea hub-ului, dispozitivul dvs. IoT se poate conecta la acesta. Numai dispozitivele înregistrate se pot conecta la un serviciu, așa că va trebui mai întâi să vă înregistrați dispozitivul. La înregistrare, veți primi un șir de conexiune pe care dispozitivul îl poate folosi pentru a se conecta. Acest șir de conexiune este specific dispozitivului și conține informații despre IoT Hub, dispozitiv și o cheie secretă care îi va permite acestui dispozitiv să se conecteze.
 
-> 🎓 Un connection string este un termen generic pentru un text care conține detalii de conexiune. Acestea sunt utilizate pentru conectarea la IoT Hub, baze de date și multe alte servicii. De obicei, constau într-un identificator pentru serviciu, cum ar fi un URL, și informații de securitate, cum ar fi o cheie secretă. Acestea sunt transmise SDK-urilor pentru a se conecta la serviciu.
+> 🎓 Șir de conexiune este un termen generic pentru un fragment de text care conține detaliile conexiunii. Acestea sunt folosite la conectarea la IoT Hub, baze de date și multe alte servicii. De obicei, conțin un identificator al serviciului, cum ar fi un URL, și informații de securitate, precum o cheie secretă. Acestea sunt transmise SDK-urilor pentru a se conecta la serviciu.
 
-> ⚠️ Connection strings trebuie păstrate în siguranță! Securitatea va fi acoperită în detaliu într-o lecție viitoare.
+> ⚠️ Șirurile de conexiune trebuie păstrate în siguranță! Securitatea va fi tratată mai detaliat într-o lecție viitoare.
 
-### Sarcină - înregistrează dispozitivul IoT
+### Sarcină - înregistrați dispozitivul IoT
 
-Dispozitivul IoT poate fi înregistrat cu IoT Hub utilizând Azure CLI.
+Dispozitivul IoT poate fi înregistrat în IoT Hub folosind Azure CLI.
 
-1. Rulează următoarea comandă pentru a înregistra un dispozitiv:
+1. Executați următoarea comandă pentru a înregistra un dispozitiv:
 
     ```sh
     az iot hub device-identity create --device-id soil-moisture-sensor \
                                       --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele pe care l-ai utilizat pentru IoT Hub.
+    Înlocuiți `<hub_name>` cu numele folosit pentru IoT Hub.
 
-    Aceasta va crea un dispozitiv cu un ID de `soil-moisture-sensor`.
+    This will create a device with an ID of `soil-moisture-sensor`.
 
-1. Când dispozitivul tău IoT se conectează la IoT Hub utilizând SDK-ul, trebuie să utilizeze un connection string care oferă URL-ul hub-ului, împreună cu o cheie secretă. Rulează următoarea comandă pentru a obține connection string-ul:
+1. Când dispozitivul dvs. IoT se conectează la IoT Hub folosind SDK-ul, trebuie să utilizeze un șir de conexiune care conține URL-ul hub-ului și o cheie secretă. Executați următoarea comandă pentru a obține șirul de conexiune:
 
     ```sh
     az iot hub device-identity connection-string show --device-id soil-moisture-sensor \
@@ -295,32 +297,32 @@ Dispozitivul IoT poate fi înregistrat cu IoT Hub utilizând Azure CLI.
                                                       --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele pe care l-ai utilizat pentru IoT Hub.
+    Înlocuiți `<hub_name>` cu numele folosit pentru IoT Hub.
 
-1. Stochează connection string-ul afișat în output, deoarece vei avea nevoie de el mai târziu.
+1. Păstrați șirul de conexiune afișat în rezultat, deoarece veți avea nevoie de el mai târziu.
 
-### Sarcină - conectează dispozitivul IoT la cloud
+### Sarcină - conectați dispozitivul IoT la cloud
 
-Parcurge ghidul relevant pentru a conecta dispozitivul IoT la cloud:
+Urmați ghidul corespunzător pentru a conecta dispozitivul IoT la cloud:
 
 * [Arduino - Wio Terminal](wio-terminal-connect-hub.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-connect-hub.md)
+* [Computer cu o singură placă - Raspberry Pi/Dispozitiv IoT virtual](single-board-computer-connect-hub.md)
 
-### Sarcină - monitorizează evenimentele
+### Sarcină - monitorizați evenimentele
 
-Deocamdată, nu vei actualiza codul serverului. În schimb, poți utiliza Azure CLI pentru a monitoriza evenimentele de la dispozitivul IoT.
+Deocamdată, nu veți actualiza codul serverului. În schimb, puteți folosi Azure CLI pentru a monitoriza evenimentele de la dispozitivul IoT.
 
-1. Asigură-te că dispozitivul IoT funcționează și trimite valori de telemetrie pentru umiditatea solului.
+1. Asigurați-vă că dispozitivul IoT funcționează și trimite valori de telemetrie privind umiditatea solului
 
-1. Rulează următoarea comandă în promptul de comandă sau terminal pentru a monitoriza mesajele trimise către IoT Hub:
+1. Executați următoarea comandă în linia de comandă sau în terminal pentru a monitoriza mesajele trimise către IoT Hub:
 
     ```sh
     az iot hub monitor-events --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele pe care l-ai utilizat pentru IoT Hub.
+    Înlocuiți `<hub_name>` cu numele folosit pentru IoT Hub.
 
-    Vei vedea mesaje apărând în output-ul consolei pe măsură ce sunt trimise de dispozitivul IoT.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -344,19 +346,19 @@ Deocamdată, nu vei actualiza codul serverului. În schimb, poți utiliza Azure 
     }
     ```
 
-    Conținutul `payload` va corespunde mesajului trimis de dispozitivul IoT.
+    Conținutul elementului `payload` va corespunde mesajului trimis de dispozitivul dvs. IoT.
 
-    > La momentul redactării, extensia `az iot` nu funcționează complet pe dispozitivele Apple Silicon. Dacă utilizezi un dispozitiv Apple Silicon, va trebui să monitorizezi mesajele într-un alt mod, cum ar fi utilizând [Azure IoT Tools pentru Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
+    > At the time of writing, the `az iot` extension is not fully working on Apple Silicon. If you are using an Apple Silicon device, you will need to monitor the messages a different way, such as using the [Azure IoT Tools for Visual Studio Code](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-vscode-iot-toolkit-cloud-device-messaging).
 
-1. Aceste mesaje au mai multe proprietăți atașate automat, cum ar fi timestamp-ul la care au fost trimise. Acestea sunt cunoscute sub numele de *anotări*. Pentru a vizualiza toate anotările mesajelor, utilizează următoarea comandă:
+1. Acestor mesaje li se atașează automat mai multe proprietăți, precum marcajul temporal al trimiterii. Acestea sunt cunoscute ca *adnotări*. Pentru a vizualiza toate adnotările mesajului, folosiți următoarea comandă:
 
     ```sh
     az iot hub monitor-events --properties anno --hub-name <hub_name>
     ```
 
-    Înlocuiește `<hub_name>` cu numele pe care l-ai utilizat pentru IoT Hub.
+    Înlocuiți `<hub_name>` cu numele folosit pentru IoT Hub.
 
-    Vei vedea mesaje apărând în output-ul consolei pe măsură ce sunt trimise de dispozitivul IoT.
+    You will see messages appear in the console output as they are sent by your IoT device.
 
     ```output
     Starting event monitor, use ctrl-c to stop...
@@ -382,15 +384,15 @@ Deocamdată, nu vei actualiza codul serverului. În schimb, poți utiliza Azure 
     }
     ```
 
-    Valorile de timp din anotări sunt în [timp UNIX](https://wikipedia.org/wiki/Unix_time), reprezentând numărul de secunde de la miezul nopții din 1<sup>ianuarie</sup> 1970.
+    Valorile orei din adnotări sunt exprimate în [timp UNIX](https://wikipedia.org/wiki/Unix_time), reprezentând numărul de secunde de la miezul nopții din 1<sup>ianuarie</sup> 1970.
 
-    Ieși din monitorul de evenimente când ai terminat.
+    Exit the event monitor when you are done.
 
-### Sarcină - controlează dispozitivul IoT
+### Sarcină - controlați dispozitivul IoT
 
-De asemenea, poți utiliza Azure CLI pentru a apela metode directe pe dispozitivul IoT.
+De asemenea, puteți folosi Azure CLI pentru a apela metode directe pe dispozitivul IoT.
 
-1. Rulează următoarea comandă în promptul de comandă sau terminal pentru a invoca metoda `relay_on` pe dispozitivul IoT:
+1. Executați următoarea comandă în linia de comandă sau în terminal pentru a invoca metoda `relay_on` pe dispozitivul IoT:
 
     ```sh
     az iot hub invoke-device-method --device-id soil-moisture-sensor \
@@ -399,44 +401,44 @@ De asemenea, poți utiliza Azure CLI pentru a apela metode directe pe dispozitiv
                                     --hub-name <hub_name>
     ```
 
-    Înlocuiește `
-<hub_name>
-` cu numele pe care l-ai folosit pentru IoT Hub.
+    Înlocuiți `<hub_name>` cu numele folosit pentru IoT Hub.
 
-    Aceasta trimite o cerere de metodă directă pentru metoda specificată prin `method-name`. Metodele directe pot primi o sarcină utilă care conține date pentru metodă, iar aceasta poate fi specificată în parametrul `method-payload` sub formă de JSON.
+    This sends a direct method request for the method specified by `method-name`. Direct methods can take a payload containing data for the method, and this can be specified in the `method-payload` parameter as JSON.
 
-    Vei vedea releul pornind și ieșirea corespunzătoare de la dispozitivul tău IoT:
+    You will see the relay turn on, and the corresponding output from your IoT device:
 
     ```output
     Direct method received -  relay_on
     ```
 
-1. Repetă pasul de mai sus, dar setează `--method-name` la `relay_off`. Vei vedea releul oprindu-se și ieșirea corespunzătoare de la dispozitivul IoT.
+1. Repetați pasul de mai sus, dar setați `--method-name` la `relay_off`. Veți vedea releul oprindu-se și rezultatul corespunzător de la dispozitivul IoT.
 
 ---
 
 ## 🚀 Provocare
 
-Nivelul gratuit al IoT Hub permite 8.000 de mesaje pe zi. Codul pe care l-ai scris trimite mesaje de telemetrie la fiecare 10 secunde. Câte mesaje pe zi înseamnă un mesaj la fiecare 10 secunde?
+Nivelul gratuit al IoT Hub permite 8.000 de mesaje pe zi. Codul pe care l-ați scris trimite mesaje de telemetrie la fiecare 10 secunde. Câte mesaje pe zi înseamnă un mesaj la fiecare 10 secunde?
 
-Gândește-te cât de des ar trebui trimise măsurătorile de umiditate a solului. Cum poți modifica codul pentru a rămâne în limita nivelului gratuit și pentru a verifica cât de des este necesar, dar nu prea des? Ce s-ar întâmpla dacă ai dori să adaugi un al doilea dispozitiv?
+Gândiți-vă cât de des ar trebui trimise măsurătorile umidității solului. Cum puteți modifica codul pentru a vă încadra în nivelul gratuit și a verifica atât de des cât este necesar, dar nu prea des? Ce s-ar întâmpla dacă ați dori să adăugați un al doilea dispozitiv?
 
-## Chestionar post-lectură
+## Test după lecție
 
-[Chestionar post-lectură](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
+[Test după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/16)
 
 ## Recapitulare și studiu individual
 
-SDK-ul IoT Hub este open source atât pentru Arduino, cât și pentru Python. În depozitele de cod de pe GitHub există o serie de exemple care arată cum să lucrezi cu diferite funcții ale IoT Hub.
+SDK-ul IoT Hub este open source atât pentru Arduino, cât și pentru Python. În depozitele de cod de pe GitHub există mai multe exemple care arată cum să lucrați cu diferite funcționalități IoT Hub.
 
-* Dacă folosești un Wio Terminal, verifică [exemplele Arduino pe GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
-* Dacă folosești un Raspberry Pi sau un dispozitiv virtual, verifică [exemplele Python pe GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
+* Dacă folosiți un Wio Terminal, consultați [exemplele Arduino de pe GitHub](https://github.com/Azure/azure-iot-pal-arduino/tree/master/pal/samples)
+* Dacă folosiți un Raspberry Pi sau un dispozitiv virtual, consultați [exemplele Python de pe GitHub](https://github.com/Azure/azure-iot-sdk-python/tree/master/azure-iot-hub/samples)
 
 ## Temă
 
-[Află despre serviciile cloud](assignment.md)
+[Aflați despre serviciile cloud](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

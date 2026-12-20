@@ -1,53 +1,53 @@
-# Baue ein Nachtlicht - Raspberry Pi
+# Ein Nachtlicht bauen – Raspberry Pi
 
 In diesem Teil der Lektion fügst du deinem Raspberry Pi einen Lichtsensor hinzu.
 
 ## Hardware
 
-Der Sensor für diese Lektion ist ein **Lichtsensor**, der eine [Photodiode](https://wikipedia.org/wiki/Photodiode) verwendet, um Licht in ein elektrisches Signal umzuwandeln. Es handelt sich um einen analogen Sensor, der einen ganzzahligen Wert von 0 bis 1.000 sendet, der eine relative Lichtmenge angibt. Dieser Wert entspricht keiner standardisierten Maßeinheit wie [Lux](https://wikipedia.org/wiki/Lux).
+Der Sensor für diese Lektion ist ein **Lichtsensor** der eine [Photodiode](https://wikipedia.org/wiki/Photodiode) verwendet, um Licht in ein elektrisches Signal umzuwandeln. Dieser analoge Sensor sendet einen ganzzahligen Wert von 0 bis 1.000, der die relative Lichtmenge angibt und keiner standardisierten Maßeinheit wie [Lux](https://wikipedia.org/wiki/Lux).
 
 Der Lichtsensor ist ein externer Grove-Sensor und muss mit dem Grove Base Hat auf dem Raspberry Pi verbunden werden.
 
-### Verbinde den Lichtsensor
+### Den Lichtsensor anschließen
 
-Der Grove-Lichtsensor, der die Lichtstärke misst, muss mit dem Raspberry Pi verbunden werden.
+Der Grove-Lichtsensor zur Erkennung der Lichtstärke muss mit dem Raspberry Pi verbunden werden.
 
-#### Aufgabe - Lichtsensor verbinden
+#### Aufgabe – Den Lichtsensor anschließen
 
-Verbinde den Lichtsensor.
+Schließe den Lichtsensor an
 
 ![Ein Grove-Lichtsensor](../../../../../translated_images/de/grove-light-sensor.b8127b7c434e632d.webp)
 
-1. Stecke ein Ende eines Grove-Kabels in die Buchse des Lichtsensormoduls. Es passt nur in einer Richtung.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse am Lichtsensormodul. Es passt nur in einer Ausrichtung hinein.
 
-1. Schalte den Raspberry Pi aus und verbinde das andere Ende des Grove-Kabels mit der analogen Buchse, die mit **A0** auf dem Grove Base Hat markiert ist. Diese Buchse ist die zweite von rechts in der Reihe der Buchsen neben den GPIO-Pins.
+1. Schließe bei ausgeschaltetem Raspberry Pi das andere Ende des Grove-Kabels an die analoge Buchse mit der Bezeichnung **A0** am Grove Base Hat an, der am Pi angebracht ist. Diese Buchse ist die zweite von rechts in der Buchsenreihe neben den GPIO-Pins.
 
-![Der Grove-Lichtsensor, verbunden mit Buchse A0](../../../../../translated_images/de/pi-light-sensor.66cc1e31fa48cd7d.webp)
+![Der Grove-Lichtsensor ist an Buchse A0 angeschlossen](../../../../../translated_images/de/pi-light-sensor.66cc1e31fa48cd7d.webp)
 
-## Programmiere den Lichtsensor
+## Den Lichtsensor programmieren
 
-Das Gerät kann jetzt mit dem Grove-Lichtsensor programmiert werden.
+Das Gerät kann jetzt mithilfe des Grove-Lichtsensors programmiert werden.
 
-### Aufgabe - Lichtsensor programmieren
+### Aufgabe – Den Lichtsensor programmieren
 
 Programmiere das Gerät.
 
-1. Schalte den Raspberry Pi ein und warte, bis er hochgefahren ist.
+1. Schalte den Pi ein und warte, bis er hochgefahren ist
 
-1. Öffne das Nachtlicht-Projekt in VS Code, das du im vorherigen Teil dieser Aufgabe erstellt hast, entweder direkt auf dem Pi oder über die Remote-SSH-Erweiterung.
+1. Öffne das Nachtlichtprojekt in VS Code, das du im vorherigen Teil dieser Aufgabe erstellt hast. Führe es entweder direkt auf dem Pi aus oder verbinde dich über die Remote-SSH-Erweiterung.
 
-1. Öffne die Datei `app.py` und entferne den gesamten vorhandenen Code.
+1. Öffne die `app.py` Datei und entferne den gesamten Code daraus
 
-1. Füge den folgenden Code in die Datei `app.py` ein, um einige benötigte Bibliotheken zu importieren:
+1. Füge den folgenden Code zur `app.py` Datei hinzu, um einige benötigte Bibliotheken zu importieren:
 
     ```python
     import time
     from grove.grove_light_sensor_v1_2 import GroveLightSensor
     ```
 
-    Die Anweisung `import time` importiert das `time`-Modul, das später in dieser Aufgabe verwendet wird.
+    Die `import time` Anweisung importiert das `time` Modul, das später in dieser Aufgabe verwendet wird.
 
-    Die Anweisung `from grove.grove_light_sensor_v1_2 import GroveLightSensor` importiert den `GroveLightSensor` aus den Grove-Python-Bibliotheken. Diese Bibliothek enthält Code zur Interaktion mit einem Grove-Lichtsensor und wurde während der Pi-Einrichtung global installiert.
+    The `from grove.grove_light_sensor_v1_2 import GroveLightSensor` statement imports the `GroveLightSensor` from the Grove Python libraries. This library has code to interact with a Grove light sensor, and was installed globally during the Pi setup.
 
 1. Füge den folgenden Code nach dem obigen Code ein, um eine Instanz der Klasse zu erstellen, die den Lichtsensor verwaltet:
 
@@ -55,9 +55,9 @@ Programmiere das Gerät.
     light_sensor = GroveLightSensor(0)
     ```
 
-    Die Zeile `light_sensor = GroveLightSensor(0)` erstellt eine Instanz der Klasse `GroveLightSensor`, die mit Pin **A0** verbunden ist – dem analogen Grove-Pin, an den der Lichtsensor angeschlossen ist.
+    Die Zeile `light_sensor = GroveLightSensor(0)` erstellt eine Instanz der `GroveLightSensor` Klasse und verbindet sie mit Pin **A0** – dem analogen Grove-Pin, an den der Lichtsensor angeschlossen ist.
 
-1. Füge eine Endlosschleife nach dem obigen Code ein, um den Wert des Lichtsensors abzufragen und in der Konsole auszugeben:
+1. Füge nach dem obigen Code eine Endlosschleife ein, die den Wert des Lichtsensors abfragt und in der Konsole ausgibt:
 
     ```python
     while True:
@@ -65,21 +65,21 @@ Programmiere das Gerät.
         print('Light level:', light)
     ```
 
-    Dies liest den aktuellen Lichtwert auf einer Skala von 0-1.023 mithilfe der Eigenschaft `light` der Klasse `GroveLightSensor`. Diese Eigenschaft liest den analogen Wert vom Pin. Dieser Wert wird dann in der Konsole ausgegeben.
+    Damit wird mithilfe der `light` Eigenschaft der `GroveLightSensor` Klasse die aktuelle Lichtstärke auf einer Skala von 0 bis 1.023 ausgelesen. Diese Eigenschaft liest den Analogwert des Pins aus. Dieser Wert wird dann in der Konsole ausgegeben.
 
-1. Füge am Ende der Schleife eine kurze Pause von einer Sekunde ein, da die Lichtwerte nicht kontinuierlich überprüft werden müssen. Eine Pause reduziert den Stromverbrauch des Geräts.
+1. Füge am Ende der `loop` eine kurze Pause von einer Sekunde ein, da die Lichtstärke nicht fortlaufend überprüft werden muss. Eine Pause verringert den Stromverbrauch des Geräts.
 
     ```python
     time.sleep(1)
     ```
 
-1. Führe im Terminal von VS Code den folgenden Befehl aus, um deine Python-App auszuführen:
+1. Führe im VS-Code-Terminal den folgenden Befehl aus, um deine Python-Anwendung zu starten:
 
     ```sh
     python3 app.py
     ```
 
-    Lichtwerte werden in der Konsole ausgegeben. Decke den Lichtsensor ab und lege ihn wieder frei, und die Werte werden sich ändern:
+    Die Lichtwerte werden in der Konsole ausgegeben. Bedecke den Lichtsensor und lege ihn wieder frei; die Werte ändern sich:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py 
@@ -91,9 +91,13 @@ Programmiere das Gerät.
     Light level: 290
     ```
 
-> 💁 Du findest diesen Code im Ordner [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi).
+> 💁 Diesen Code findest du im [code-sensor/pi](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/pi) Ordner.
 
-😀 Das Hinzufügen eines Sensors zu deinem Nachtlicht-Programm war ein Erfolg!
+😀 Das Hinzufügen eines Sensors zu deinem Nachtlichtprogramm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

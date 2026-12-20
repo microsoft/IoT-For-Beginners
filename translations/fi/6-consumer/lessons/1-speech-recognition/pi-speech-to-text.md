@@ -1,24 +1,24 @@
-# Puhe tekstiksi - Raspberry Pi
+# Puheesta tekstiksi – Raspberry Pi
 
-Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puheen tekstiksi käyttämällä puhepalvelua.
+Tässä oppitunnin osassa kirjoitat koodia, joka muuntaa tallennetun äänen puheen tekstiksi puhepalvelun avulla.
 
 ## Lähetä ääni puhepalveluun
 
-Ääni voidaan lähettää puhepalveluun REST-rajapinnan avulla. Käyttääksesi puhepalvelua, sinun täytyy ensin pyytää käyttöoikeustunnus ja käyttää sitä REST-rajapinnan käyttämiseen. Nämä käyttöoikeustunnukset vanhenevat 10 minuutin kuluttua, joten koodisi tulisi pyytää niitä säännöllisesti varmistaakseen, että ne ovat aina ajan tasalla.
+Ääni voidaan lähettää puhepalveluun REST API -rajapinnan avulla. Puhepalvelun käyttöä varten sinun on ensin pyydettävä käyttöoikeustunnus ja käytettävä sitten tätä tunnusta REST API -rajapinnan käyttämiseen. Käyttöoikeustunnukset vanhenevat 10 minuutin kuluttua, joten koodisi tulisi pyytää ne säännöllisesti, jotta ne pysyvät aina ajan tasalla.
 
-### Tehtävä - hanki käyttöoikeustunnus
+### Tehtävä – hanki käyttöoikeustunnus
 
-1. Avaa `smart-timer`-projekti Pi-laitteellasi.
+1. Avaa `smart-timer` projekti Pi-laitteessasi.
 
-1. Poista `play_audio`-funktio. Sitä ei enää tarvita, koska et halua älykkään ajastimen toistavan takaisin sitä, mitä sanoit.
+1. Poista `play_audio` funktio. Sitä ei enää tarvita, sillä et halua älyajastimen toistavan sanomaasi takaisin.
 
-1. Lisää seuraava tuonti `app.py`-tiedoston alkuun:
+1. Lisää seuraava tuontilauseke tiedoston `app.py` alkuun:
 
     ```python
     import requests
     ```
 
-1. Lisää seuraava koodi `while True`-silmukan yläpuolelle määrittääksesi puhepalvelun asetukset:
+1. Lisää seuraava koodi ennen `while True` silmukkaa määrittämään puhepalvelun asetuksia:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     language = '<language>'
     ```
 
-    Korvaa `<key>` puhepalveluresurssisi API-avaimella. Korvaa `<location>` sijainnilla, jonka käytit luodessasi puhepalveluresurssin.
+    Korvaa `<key>` puhepalveluresurssisi API-avaimella. Korvaa `<location>` sijainnilla, jota käytit luodessasi puhepalveluresurssin.
 
-    Korvaa `<language>` kielen paikallisella nimellä, jolla aiot puhua, esimerkiksi `en-GB` englannille tai `zn-HK` kantoninkiin. Löydät listan tuetuista kielistä ja niiden paikallisista nimistä [Microsoftin dokumentaatiosta](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Lisää tämän alle seuraava funktio käyttöoikeustunnuksen hankkimiseksi:
+1. Lisää tämän alle seuraava funktio käyttöoikeustunnuksen hakemista varten:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
         return str(response.text)
     ```
 
-    Tämä kutsuu tunnuksen myöntämispisteen, välittäen API-avaimen otsikkona. Tämä kutsu palauttaa käyttöoikeustunnuksen, jota voidaan käyttää puhepalvelujen kutsumiseen.
+    Tämä kutsuu tunnuksen myöntävää päätepistettä ja välittää API-avaimen otsakkeena. Kutsu palauttaa käyttöoikeustunnuksen, jolla voidaan kutsua puhepalveluja.
 
-1. Lisää tämän alle funktio, joka muuntaa tallennetun äänen puheen tekstiksi REST-rajapinnan avulla:
+1. Määritä tämän alle funktio, joka muuntaa tallennetun äänen puheen tekstiksi REST API -rajapinnan avulla:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Määritä tässä funktiossa REST-rajapinnan URL ja otsikot:
+1. Määritä tämän funktion sisällä REST API -URL-osoite ja otsakkeet:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     }
     ```
 
-    Tämä rakentaa URL:n käyttäen puhepalveluresurssin sijaintia. Se täyttää otsikot käyttöoikeustunnuksella `get_access_token`-funktiosta sekä näytteenottotaajuudella, jota käytettiin äänen tallentamiseen. Lopuksi se määrittää joitakin parametreja, jotka välitetään URL:n mukana sisältäen äänen kielen.
+    Tässä muodostetaan URL-osoite puhepalveluresurssin sijainnin perusteella. Sen jälkeen otsakkeisiin lisätään käyttöoikeustunnus `get_access_token` -funktiosta sekä äänen tallennuksessa käytetty näytteenottotaajuus. Lopuksi määritetään URL-osoitteen mukana välitettävät parametrit, joihin sisältyy äänen kieli.
 
-1. Lisää tämän alle seuraava koodi REST-rajapinnan kutsumiseksi ja tekstin palauttamiseksi:
+1. Lisää tämän alle seuraava koodi REST API -rajapinnan kutsumista ja tekstin hakemista varten:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
         return ''
     ```
 
-    Tämä kutsuu URL:n ja dekoodaa JSON-arvon, joka tulee vastauksessa. Vastauksen `RecognitionStatus`-arvo osoittaa, onnistuiko puheen muuntaminen tekstiksi, ja jos arvo on `Success`, teksti palautetaan funktiosta, muuten palautetaan tyhjä merkkijono.
+    Tässä URL-osoitetta kutsutaan ja vastauksessa saapuva JSON-arvo puretaan. Vastauksen `RecognitionStatus` arvo ilmaisee, onnistuiko puheen muuntaminen tekstiksi. Jos arvo on `Success` , funktio palauttaa tekstin. Muussa tapauksessa se palauttaa tyhjän merkkijonon.
 
-1. Määritä `while True:`-silmukan yläpuolelle funktio, joka käsittelee puheesta tekstiksi -palvelun palauttaman tekstin. Tämä funktio tulostaa tekstin konsoliin toistaiseksi.
+1. Määritä `while True:` silmukan yläpuolelle funktio, joka käsittelee puheesta tekstiksi -palvelun palauttamaa tekstiä. Toistaiseksi tämä funktio tulostaa tekstin vain konsoliin.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Korvaa lopuksi `while True`-silmukan `play_audio`-kutsu `convert_speech_to_text`-funktion kutsulla, välittäen tekstin `process_text`-funktiolle:
+1. Korvaa lopuksi kutsu funktioon `play_audio` silmukassa `while True` kutsulla funktioon `convert_speech_to_text` ja välitä teksti funktiolle `process_text` :
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Suorita koodi. Paina painiketta ja puhu mikrofoniin. Vapauta painike, kun olet valmis, ja ääni muunnetaan tekstiksi ja tulostetaan konsoliin.
+1. Suorita koodi. Paina painiketta ja puhu mikrofoniin. Vapauta painike, kun olet valmis, niin ääni muunnetaan tekstiksi ja tulostetaan konsoliin.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ Tässä osassa oppituntia kirjoitat koodia, joka muuntaa tallennetun äänen puh
     Welcome to IoT for beginners.
     ```
 
-    Kokeile erilaisia lauseita sekä lauseita, joissa sanat kuulostavat samalta mutta tarkoittavat eri asioita. Esimerkiksi, jos puhut englantia, sano 'I want to buy two bananas and an apple too', ja huomaa, kuinka se käyttää oikeaa to, two ja too sanan kontekstin perusteella, ei pelkästään sen äänen perusteella.
+    Kokeile erilaisia lauseita sekä lauseita, joissa sanat kuulostavat samoilta mutta tarkoittavat eri asioita. Jos esimerkiksi puhut englantia, sano ”I want to buy two bananas and an apple too” ja huomaa, miten järjestelmä valitsee asiayhteyden perusteella oikean kirjoitusasun sanoille to, two ja too pelkän ääntämyksen sijaan.
 
-> 💁 Löydät tämän koodin [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) .
 
-😀 Puhe tekstiksi -ohjelmasi onnistui!
+😀 Puheen muuntaminen tekstiksi onnistui!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,7 +1,7 @@
 # Raspberry Pi 문제 해결 가이드
 
 이 가이드는 Raspberry Pi 장치에서 IoT 프로젝트를 실행할 때 흔히 발생하는 문제에 대한 해결 방법을 제공합니다.  
-IoT-For-Beginners 교육 과정을 따라 하는 초보자를 위해 제작되었지만, 일반적인 Pi 개발에도 유용합니다.
+IoT-For-Beginners 교육 과정을 따르는 초보자를 위해 작성되었지만, 일반적인 Pi 개발에도 유용합니다.
 
 ---
 
@@ -15,15 +15,15 @@ IoT-For-Beginners 교육 과정을 따라 하는 초보자를 위해 제작되�
 pip3 install <module_name>
 ```
 
-### ❗ 스크립트 실행 시 권한이 거부됨
-권한 상승 없이 GPIO, I2C 또는 시스템 하드웨어에 접근할 때 주로 발생합니다.
+### ❗ 스크립트 실행 시 권한 거부
+권한이 필요한 GPIO, I2C 또는 시스템 하드웨어에 접근할 때 자주 발생합니다.
 
 **빠른 해결 방법:**
 ```bash
 sudo python3 script.py
 ```
 
-**권장 해결 방법 (사용을 피합니다 `sudo` 매번):**
+**권장 해결 방법 (사용하지 않습니다 `sudo` 매번):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -35,7 +35,7 @@ sudo reboot
 
 ### ❗ `RuntimeError: No access to GPIO`
 
-사용자를 GPIO 그룹에 추가:
+사용자를 GPIO 그룹에 추가합니다:
 ```bash
 sudo usermod -aG gpio \$USER
 sudo reboot
@@ -50,7 +50,7 @@ sudo reboot
    → **인터페이스 옵션**
    
    → **I2C 활성화** / **SPI 활성화**
-2. I2C 장치가 표시되는지 확인:
+2. I2C 장치가 표시되는지 확인합니다:
    ```bash
    i2cdetect -y 1
    ```
@@ -69,7 +69,7 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. 카메라가 표시되는지 확인:
+3. 카메라가 표시되는지 확인합니다:
    ```bash
    vcgencmd get_camera
    ```
@@ -79,17 +79,17 @@ sudo reboot
 | 문제                          | 해결 방법                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH 연결이 거부됨           | `sudo raspi-config → Interface Options → SSH` |
-| 네트워크에 장치가 표시되지 않음    | 다음 명령으로 IP 확인: `hostname -I`                 |
+| 네트워크에 장치가 표시되지 않음    | 다음을 사용하여 IP 확인: `hostname -I`                 |
 | 느린 Wi-Fi / 불안정한 연결 | 2.4 GHz 대역 사용, OS 업데이트                |
-| Pi에 헤드리스로 접근할 수 없음     | 추가 `ssh` 파일을 부팅 파티션에              |
+| 헤드리스 상태에서 Pi에 접근할 수 없음     | 추가 `ssh` 파일을 부팅 파티션에 추가              |
 
 ---
 
 ## 5. 성능 문제
 
-### ❗ Raspberry Pi 실행 속도가 느림 / 버벅거림
+### ❗ Raspberry Pi가 느리게 실행됨 / 버벅거림
 
-사용하지 않는 애플리케이션 종료
+사용하지 않는 애플리케이션 닫기
 
 백그라운드 서비스 줄이기
 

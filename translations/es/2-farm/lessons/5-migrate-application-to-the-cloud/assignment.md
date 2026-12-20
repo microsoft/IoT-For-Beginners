@@ -1,32 +1,32 @@
-# Agregar control manual del relé
+# Añadir control manual del relé
 
 ## Instrucciones
 
-El código sin servidor puede ser activado por muchas cosas diferentes, incluidas las solicitudes HTTP. Puedes usar disparadores HTTP para agregar un control manual a tu relé, permitiendo que alguien encienda o apague el relé desde una solicitud web.
+El código sin servidor puede activarse de muchas formas distintas, incluidas las solicitudes HTTP. Puedes usar activadores HTTP para añadir una anulación manual al control del relé, lo que permite que alguien lo encienda o apague mediante una solicitud web.
 
-Para esta tarea, necesitas agregar dos disparadores HTTP a tu Functions App para encender y apagar el relé, reutilizando lo que has aprendido en esta lección para enviar comandos al dispositivo.
+Para esta tarea, debes añadir dos activadores HTTP a tu aplicación de Functions para encender y apagar el relé, reutilizando lo que has aprendido en esta lección para enviar comandos al dispositivo.
 
-Algunas pistas:
+Algunas sugerencias:
 
-* Puedes agregar un disparador HTTP a tu Functions App existente con el siguiente comando:
+* Puedes añadir un activador HTTP a tu aplicación de Functions existente con el siguiente comando:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Reemplaza `<trigger name>` con el nombre de tu disparador HTTP. Usa algo como `relay_on` y `relay_off`.
+    Reemplaza `<trigger name>` por el nombre de tu activador HTTP. Usa algo como `relay_on` y `relay_off`
 
-* Los disparadores HTTP pueden tener control de acceso. Por defecto, requieren que se pase una clave API específica de la función con la URL para ejecutarse. Para esta tarea, puedes eliminar esta restricción para que cualquiera pueda ejecutar la función. Para hacerlo, actualiza la configuración `authLevel` en el archivo `function.json` de los disparadores HTTP a lo siguiente:
+* Los activadores HTTP pueden tener control de acceso. De forma predeterminada, requieren que se pase una clave de API específica de la función en la URL para ejecutarla. Para esta tarea, puedes quitar esta restricción para que cualquiera pueda ejecutar la función. Para ello, actualiza el `authLevel` ajuste en el archivo `function.json` para los activadores HTTP con lo siguiente:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Puedes leer más sobre este control de acceso en la [documentación de claves de acceso de funciones](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Puedes obtener más información sobre este control de acceso en la [documentación sobre las claves de acceso a Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* Los disparadores HTTP, por defecto, soportan solicitudes GET y POST. Esto significa que puedes llamarlos usando tu navegador web, ya que los navegadores web realizan solicitudes GET.
+* De forma predeterminada, los activadores HTTP admiten solicitudes GET y POST. Esto significa que puedes llamarlos desde tu navegador web; los navegadores web realizan solicitudes GET.
 
-    Cuando ejecutes tu Functions App localmente, verás la URL del disparador:
+    Cuando ejecutes tu aplicación de Functions localmente, verás la URL del activador:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Algunas pistas:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Pega la URL en tu navegador y presiona `return`, o `Ctrl+click` (`Cmd+click` en macOS) en el enlace en la ventana del terminal en VS Code para abrirlo en tu navegador predeterminado. Esto ejecutará el disparador.
+    Pega la URL en tu navegador y pulsa `return`, o `Ctrl+click` (`Cmd+click` en macOS) el enlace en la ventana del terminal de VS Code para abrirlo en tu navegador predeterminado. Esto ejecutará el activador.
 
-    > 💁 Nota que la URL tiene `/api` en ella: los disparadores HTTP están, por defecto, en el subdominio `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Cuando despliegues la Functions App, la URL del disparador HTTP será:
+* Cuando implementes la aplicación de Functions, la URL del activador HTTP será:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Donde `<functions app name>` es el nombre de tu Functions App, y `<trigger name>` es el nombre de tu disparador.
+    Donde `<functions app name>` es el nombre de tu aplicación de Functions, y `<trigger name>` es el nombre de tu activador.
 
 ## Rúbrica
 
-| Criterios | Ejemplar | Adecuado | Necesita Mejorar |
-| --------- | -------- | -------- | ---------------- |
-| Crear disparadores HTTP | Creó 2 disparadores para encender y apagar el relé, con nombres apropiados | Creó un disparador con un nombre apropiado | No pudo crear ningún disparador |
-| Controlar el relé desde los disparadores HTTP | Pudo conectar ambos disparadores al IoT Hub y controlar el relé adecuadamente | Pudo conectar un disparador al IoT Hub y controlar el relé adecuadamente | No pudo conectar los disparadores al IoT Hub |
+| Criterios | Sobresaliente | Adecuado | Necesita mejorar |
+| -------- | --------- | -------- | ----------------- |
+| Crear activadores HTTP | Se crearon 2 activadores con nombres apropiados para encender y apagar el relé | Se creó un activador con un nombre apropiado | No se pudo crear ningún activador |
+| Controlar el relé desde los activadores HTTP | Se pudieron conectar ambos activadores a IoT Hub y controlar el relé correctamente | Se pudo conectar un activador a IoT Hub y controlar el relé correctamente | No se pudieron conectar los activadores a IoT Hub |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

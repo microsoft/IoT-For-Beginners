@@ -1,80 +1,80 @@
 # Régler un minuteur et fournir un retour vocal
 
-![Un aperçu illustré de cette leçon](../../../../../translated_images/fr/lesson-23.f38483e1d4df4828.webp)
+![Vue d’ensemble de cette leçon sous forme de sketchnote](../../../../../translated_images/fr/lesson-23.f38483e1d4df4828.webp)
 
-> Illustration par [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l'image pour une version agrandie.
+> Sketchnote par [Nitya Narasimhan](https://github.com/nitya). Cliquez sur l’image pour l’agrandir.
 
-## Quiz avant le cours
+## Quiz avant la leçon
 
-[Quiz avant le cours](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
+[Quiz avant la leçon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
 ## Introduction
 
-Les assistants intelligents ne sont pas des dispositifs de communication à sens unique. Vous leur parlez, et ils répondent :
+Les assistants intelligents ne sont pas des appareils de communication à sens unique. Vous leur parlez et ils vous répondent :
 
-"Alexa, règle un minuteur de 3 minutes"
+« Alexa, règle un minuteur de 3 minutes »
 
-"Ok, votre minuteur est réglé pour 3 minutes"
+« D’accord, votre minuteur est réglé sur 3 minutes »
 
-Dans les deux dernières leçons, vous avez appris à transformer la parole en texte, puis à extraire une demande de minuteur à partir de ce texte. Dans cette leçon, vous apprendrez à régler le minuteur sur l'appareil IoT, à répondre à l'utilisateur avec des mots parlés confirmant son minuteur, et à l'alerter lorsque le minuteur est terminé.
+Dans les deux dernières leçons, vous avez appris à convertir la parole en texte, puis à extraire de ce texte une demande de réglage de minuteur. Dans cette leçon, vous allez apprendre à régler le minuteur sur l’appareil IoT, à répondre à l’utilisateur par une confirmation vocale et à l’avertir lorsque le minuteur est terminé.
 
-Dans cette leçon, nous aborderons :
+Dans cette leçon, nous allons aborder :
 
-* [La synthèse vocale](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Régler le minuteur](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Convertir du texte en parole](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Synthèse vocale](#text-to-speech)
+* [Régler le minuteur](#set-the-timer)
+* [Convertir du texte en parole](#convert-text-to-speech)
 
-## La synthèse vocale
+## Synthèse vocale
 
-La synthèse vocale, comme son nom l'indique, est le processus de conversion de texte en audio contenant les mots prononcés. Le principe de base consiste à décomposer les mots du texte en leurs sons constitutifs (appelés phonèmes) et à assembler des fichiers audio pour ces sons, soit en utilisant des enregistrements préexistants, soit en générant l'audio à l'aide de modèles d'IA.
+La synthèse vocale, comme son nom l’indique, consiste à convertir du texte en audio contenant ce texte sous forme de paroles. Le principe de base consiste à décomposer les mots du texte en leurs sons constitutifs, (appelés phonèmes), puis à assembler l’audio correspondant à ces sons, soit à partir d’enregistrements audio préenregistrés, soit à partir d’audio généré par des modèles d’IA.
 
-![Les trois étapes des systèmes typiques de synthèse vocale](../../../../../translated_images/fr/tts-overview.193843cf3f5ee09f.webp)
+![Les trois étapes des systèmes de synthèse vocale classiques](../../../../../translated_images/fr/tts-overview.193843cf3f5ee09f.webp)
 
 Les systèmes de synthèse vocale comportent généralement 3 étapes :
 
 * Analyse du texte
 * Analyse linguistique
-* Génération de forme d'onde
+* Génération de la forme d’onde
 
 ### Analyse du texte
 
-L'analyse du texte consiste à prendre le texte fourni et à le convertir en mots utilisables pour générer de la parole. Par exemple, si vous convertissez "Bonjour le monde", aucune analyse textuelle n'est nécessaire, les deux mots peuvent être directement transformés en parole. En revanche, pour "1234", il peut être nécessaire de le convertir en "Mille deux cent trente-quatre" ou "Un, deux, trois, quatre" selon le contexte. Pour "J'ai 1234 pommes", ce serait "Mille deux cent trente-quatre", mais pour "L'enfant a compté 1234", ce serait "Un, deux, trois, quatre".
+L’analyse du texte consiste à prendre le texte fourni et à le convertir en mots qui pourront servir à générer la parole. Par exemple, pour convertir « Hello world », aucune analyse du texte n’est nécessaire : les deux mots peuvent être convertis en parole. En revanche, « 1234 » devra peut-être être converti soit en « mille deux cent trente-quatre », soit en « un, deux, trois, quatre », selon le contexte. Dans « J’ai 1234 pommes », il faudra dire « mille deux cent trente-quatre », mais dans « L’enfant a compté 1234 », il faudra dire « un, deux, trois, quatre ».
 
-Les mots générés varient non seulement selon la langue, mais aussi selon la région où cette langue est parlée. Par exemple, en anglais américain, 120 se dit "One hundred twenty", tandis qu'en anglais britannique, ce serait "One hundred and twenty", avec l'utilisation de "and" après les centaines.
+Les mots obtenus varient non seulement selon la langue, mais aussi selon la variante régionale de cette langue. Par exemple, en anglais américain, 120 se dit « One hundred twenty », tandis qu’en anglais britannique, on dit « One hundred and twenty », en ajoutant « and » après les centaines.
 
-✅ D'autres exemples nécessitant une analyse textuelle incluent "in" comme abréviation de pouce (inch), et "st" comme abréviation de saint ou de rue (street). Pouvez-vous penser à d'autres exemples dans votre langue où des mots sont ambigus sans contexte ?
+✅ Parmi les autres exemples nécessitant une analyse du texte, on trouve « in », abréviation de inch, et « st », abréviation de saint ou de street. Pouvez-vous penser à d’autres exemples de mots ambigus hors contexte dans votre langue ?
 
-Une fois les mots définis, ils sont envoyés pour une analyse linguistique.
+Une fois les mots déterminés, ils sont envoyés à l’étape d’analyse linguistique.
 
 ### Analyse linguistique
 
-L'analyse linguistique décompose les mots en phonèmes. Les phonèmes dépendent non seulement des lettres utilisées, mais aussi des autres lettres dans le mot. Par exemple, en anglais, le son 'a' dans 'car' et 'care' est différent. La langue anglaise possède 44 phonèmes différents pour les 26 lettres de l'alphabet, certains étant partagés par différentes lettres, comme le même phonème utilisé au début de 'circle' et 'serpent'.
+L’analyse linguistique décompose les mots en phonèmes. Les phonèmes dépendent non seulement des lettres utilisées, mais aussi des autres lettres du mot. Par exemple, en anglais, le son « a » dans « car » et dans « care » est différent. L’anglais compte 44 phonèmes différents pour les 26 lettres de l’alphabet ; certains sont communs à plusieurs lettres, comme le même phonème au début de « circle » et de « serpent ».
 
-✅ Faites des recherches : Quels sont les phonèmes de votre langue ?
+✅ Faites quelques recherches : quels sont les phonèmes de votre langue ?
 
-Une fois les mots convertis en phonèmes, ces phonèmes nécessitent des données supplémentaires pour gérer l'intonation, en ajustant le ton ou la durée selon le contexte. Par exemple, en anglais, une augmentation de la hauteur du ton peut transformer une phrase en question, une hauteur plus élevée pour le dernier mot impliquant une question.
+Une fois les mots convertis en phonèmes, il faut ajouter des données pour gérer l’intonation et ajuster le ton ou la durée en fonction du contexte. Par exemple, en anglais, une hausse de la hauteur de la voix peut transformer une phrase en question : une intonation montante sur le dernier mot indique une question.
 
-Par exemple - la phrase "You have an apple" est une affirmation indiquant que vous avez une pomme. Si le ton monte à la fin, augmentant pour le mot "apple", cela devient la question "You have an apple?", demandant si vous avez une pomme. L'analyse linguistique doit utiliser le point d'interrogation à la fin pour décider d'augmenter la hauteur du ton.
+Par exemple, la phrase « You have an apple » est une affirmation qui signifie que vous avez une pomme. Si la voix monte à la fin, sur le mot « apple », la phrase devient la question « You have an apple? », qui demande si vous avez une pomme. L’analyse linguistique doit se servir du point d’interrogation final pour déterminer qu’il faut faire monter la voix.
 
-Une fois les phonèmes générés, ils peuvent être envoyés pour la génération de forme d'onde afin de produire la sortie audio.
+Une fois les phonèmes générés, ils peuvent être transmis à l’étape de génération de la forme d’onde afin de produire le signal audio.
 
-### Génération de forme d'onde
+### Génération de la forme d’onde
 
-Les premiers systèmes électroniques de synthèse vocale utilisaient des enregistrements audio uniques pour chaque phonème, ce qui donnait des voix très monotones et robotiques. L'analyse linguistique produisait des phonèmes, ceux-ci étaient chargés à partir d'une base de données de sons et assemblés pour créer l'audio.
+Les premiers systèmes électroniques de synthèse vocale utilisaient un seul enregistrement audio pour chaque phonème, ce qui produisait des voix très monotones et robotiques. L’analyse linguistique produisait les phonèmes, qui étaient ensuite extraits d’une base de données de sons et assemblés pour créer l’audio.
 
-✅ Faites des recherches : Trouvez des enregistrements audio des premiers systèmes de synthèse vocale. Comparez-les à la synthèse vocale moderne, comme celle utilisée dans les assistants intelligents.
+✅ Faites quelques recherches : trouvez des enregistrements audio de premiers systèmes de synthèse vocale. Comparez-les à la synthèse vocale moderne, comme celle utilisée par les assistants intelligents.
 
-Les systèmes modernes de génération de forme d'onde utilisent des modèles d'apprentissage automatique (ML) construits à l'aide de l'apprentissage profond (des réseaux neuronaux très larges qui fonctionnent de manière similaire aux neurones du cerveau) pour produire des voix plus naturelles, parfois indiscernables de celles des humains.
+Les systèmes modernes de génération de formes d’onde utilisent des modèles d’apprentissage automatique créés à l’aide de l’apprentissage profond, (de très grands réseaux neuronaux qui fonctionnent de manière similaire aux neurones du cerveau) afin de produire des voix plus naturelles, impossibles à distinguer de voix humaines.
 
-> 💁 Certains de ces modèles d'apprentissage automatique peuvent être re-entraînés à l'aide de l'apprentissage par transfert pour imiter des voix réelles. Cela signifie que l'utilisation de la voix comme système de sécurité, une méthode que les banques tentent de plus en plus d'adopter, n'est plus une bonne idée, car toute personne disposant d'un enregistrement de quelques minutes de votre voix peut vous imiter.
+> 💁 Certains de ces modèles d’apprentissage automatique peuvent être réentraînés par apprentissage par transfert pour imiter la voix de vraies personnes. Cela signifie qu’utiliser la voix comme système de sécurité, une pratique à laquelle les banques ont de plus en plus recours, n’est plus une bonne idée : toute personne disposant d’un enregistrement de quelques minutes de votre voix peut vous imiter.
 
-Ces grands modèles d'apprentissage automatique sont en cours de formation pour combiner les trois étapes en synthétiseurs vocaux de bout en bout.
+Ces grands modèles d’apprentissage automatique sont entraînés pour combiner les trois étapes en synthétiseurs vocaux de bout en bout.
 
 ## Régler le minuteur
 
-Pour régler le minuteur, votre appareil IoT doit appeler le point de terminaison REST que vous avez créé à l'aide de code sans serveur, puis utiliser le nombre de secondes obtenu pour régler un minuteur.
+Pour régler le minuteur, votre appareil IoT doit appeler le point de terminaison REST que vous avez créé à l’aide de code sans serveur, puis utiliser le nombre de secondes obtenu pour régler un minuteur.
 
-### Tâche - appeler la fonction sans serveur pour obtenir la durée du minuteur
+### Tâche : appeler la fonction sans serveur pour obtenir la durée du minuteur
 
 Suivez le guide correspondant pour appeler le point de terminaison REST depuis votre appareil IoT et régler un minuteur pour la durée requise :
 
@@ -83,11 +83,11 @@ Suivez le guide correspondant pour appeler le point de terminaison REST depuis v
 
 ## Convertir du texte en parole
 
-Le même service vocal que vous avez utilisé pour convertir la parole en texte peut être utilisé pour convertir du texte en parole, et cela peut être diffusé via un haut-parleur sur votre appareil IoT. Le texte à convertir est envoyé au service vocal, accompagné du type d'audio requis (comme la fréquence d'échantillonnage), et des données binaires contenant l'audio sont renvoyées.
+Le même service vocal que vous avez utilisé pour convertir la parole en texte peut servir à reconvertir du texte en parole, qui pourra être diffusée par un haut-parleur de votre appareil IoT. Le texte à convertir est envoyé au service vocal avec le type d’audio souhaité, (comme la fréquence d’échantillonnage,)qui renvoie des données binaires contenant l’audio.
 
-Lorsque vous envoyez cette requête, vous utilisez le *Speech Synthesis Markup Language* (SSML), un langage de balisage basé sur XML pour les applications de synthèse vocale. Cela définit non seulement le texte à convertir, mais aussi la langue du texte, la voix à utiliser, et peut même être utilisé pour définir la vitesse, le volume et la hauteur pour certains ou tous les mots du texte.
+Lorsque vous envoyez cette requête, vous utilisez *le langage de balisage de synthèse vocale* (SSML), un langage de balisage basé sur XML destiné aux applications de synthèse vocale. Il définit non seulement le texte à convertir, mais aussi sa langue et la voix à utiliser ; il peut même servir à définir la vitesse, le volume et la hauteur de la voix pour tout ou partie des mots du texte.
 
-Par exemple, ce SSML définit une requête pour convertir le texte "Votre minuteur de 3 minutes et 5 secondes a été réglé" en parole en utilisant une voix anglaise britannique appelée `en-GB-MiaNeural`.
+Par exemple, ce SSML définit une requête visant à convertir en parole le texte « Your 3 minute 5 second time has been set » avec une voix en anglais britannique appelée `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,35 +97,39 @@ Par exemple, ce SSML définit une requête pour convertir le texte "Votre minute
 </speak>
 ```
 
-> 💁 La plupart des systèmes de synthèse vocale disposent de plusieurs voix pour différentes langues, avec des accents pertinents tels qu'une voix anglaise britannique avec un accent anglais et une voix anglaise néo-zélandaise avec un accent néo-zélandais.
+> 💁 La plupart des systèmes de synthèse vocale proposent plusieurs voix dans différentes langues, avec des accents adaptés, comme une voix en anglais britannique avec un accent anglais ou une voix en anglais néo-zélandais avec un accent néo-zélandais.
 
-### Tâche - convertir du texte en parole
+### Tâche : convertir du texte en parole
 
-Suivez le guide correspondant pour convertir du texte en parole à l'aide de votre appareil IoT :
+Suivez le guide correspondant pour convertir du texte en parole à l’aide de votre appareil IoT :
 
 * [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
 * [Ordinateur monocarte - Raspberry Pi](pi-text-to-speech.md)
-* [Ordinateur monocarte - Appareil virtuel](virtual-device-text-to-speech.md)
+* [Ordinateur monocarte - appareil virtuel](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Défi
 
-Le SSML permet de modifier la manière dont les mots sont prononcés, comme ajouter de l'emphase sur certains mots, insérer des pauses ou changer la hauteur du ton. Essayez certaines de ces options en envoyant différents SSML depuis votre appareil IoT et comparez les résultats. Vous pouvez en apprendre davantage sur le SSML, y compris comment modifier la prononciation des mots, dans la [spécification Speech Synthesis Markup Language (SSML) Version 1.1 du World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
+SSML permet de modifier la façon dont les mots sont prononcés, par exemple en mettant certains mots en relief, en ajoutant des pauses ou en modifiant la hauteur de la voix. Essayez certaines de ces possibilités : envoyez différents SSML depuis votre appareil IoT et comparez le résultat. Pour en savoir plus sur SSML, notamment sur la manière de modifier la prononciation des mots, consultez la [spécification du langage de balisage de synthèse vocale (SSML) version 1.1 du World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
 
-## Quiz après le cours
+## Quiz après la leçon
 
-[Quiz après le cours](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Quiz après la leçon](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Révision et auto-apprentissage
+## Révision et étude autonome
 
-* Lisez-en davantage sur la synthèse vocale sur la [page Wikipédia dédiée à la synthèse vocale](https://wikipedia.org/wiki/Speech_synthesis)
-* Découvrez comment les criminels utilisent la synthèse vocale pour voler dans l'article [Des voix factices "aident les cybercriminels à voler de l'argent" sur BBC News](https://www.bbc.com/news/technology-48908736)
-* Apprenez-en plus sur les risques pour les acteurs de voix liés aux versions synthétisées de leurs voix dans l'article [Ce procès TikTok met en lumière comment l'IA nuit aux acteurs de voix sur Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Pour en savoir plus sur la synthèse vocale, consultez la [page Wikipédia consacrée à la synthèse vocale](https://wikipedia.org/wiki/Speech_synthesis)
+* Pour en savoir plus sur la façon dont les criminels utilisent la synthèse vocale pour voler, consultez l’article de la BBC sur les [« fausses voix qui aident les cybercriminels à voler de l’argent »](https://www.bbc.com/news/technology-48908736)
+* Découvrez les risques que les voix synthétiques font peser sur les comédiens de doublage dans l’article [« cette plainte sur TikTok met en lumière les ravages de l’IA pour les comédiens de doublage », publié sur Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Devoir
 
 [Annuler le minuteur](assignment.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

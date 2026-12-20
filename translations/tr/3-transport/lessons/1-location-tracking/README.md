@@ -1,140 +1,142 @@
-# Konum Takibi
+# Konum takibi
 
-![Bu dersin genel bir sketchnote görünümü](../../../../../translated_images/tr/lesson-11.9fddbac4b664c6d5.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-11.9fddbac4b664c6d5.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-## Ders Öncesi Testi
+## Ders öncesi kısa sınav
 
-[Ders öncesi testi](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/21)
 
 ## Giriş
 
-Bir çiftçiden tüketiciye yiyecek ulaştırmanın ana süreci, ürün kutularını kamyonlara, gemilere, uçaklara veya diğer ticari taşıma araçlarına yüklemek ve yiyecekleri bir yere teslim etmeyi içerir - ya doğrudan bir müşteriye ya da işleme için bir merkezi hub veya depoya. Çiftlikten tüketiciye kadar olan bu uçtan uca süreç, *tedarik zinciri* olarak adlandırılır. Arizona State Üniversitesi'nin W. P. Carey İşletme Fakültesi'nden aşağıdaki video, tedarik zinciri fikrini ve nasıl yönetildiğini daha ayrıntılı bir şekilde ele alıyor.
+Çiftçiden tüketiciye gıda ulaştırmanın temel süreci; ürün kasalarını kamyonlara, gemilere, uçaklara veya diğer ticari taşıma araçlarına yüklemeyi ve yiyecekleri doğrudan müşteriye ya da işlenmek üzere merkezi bir dağıtım merkezine veya depoya teslim etmeyi içerir. Çiftlikten tüketiciye kadar olan uçtan uca sürecin tamamı, *tedarik zinciri*. adı verilen sürecin bir parçasıdır. Arizona State Üniversitesi W. P. Carey İşletme Okulu'nun aşağıdaki videosunda tedarik zinciri kavramı ve nasıl yönetildiği daha ayrıntılı olarak ele alınıyor.
 
-[![Tedarik Zinciri Yönetimi Nedir? Arizona State Üniversitesi'nin W. P. Carey İşletme Fakültesi'nden bir video](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
+[![Tedarik Zinciri Yönetimi nedir? Arizona State Üniversitesi W. P. Carey İşletme Okulu'ndan bir video](https://img.youtube.com/vi/Mi1QBxVjZAw/0.jpg)](https://www.youtube.com/watch?v=Mi1QBxVjZAw)
 
 > 🎥 Videoyu izlemek için yukarıdaki görsele tıklayın
 
-IoT cihazları eklemek, tedarik zincirinizi büyük ölçüde iyileştirebilir, öğelerin nerede olduğunu yönetmenize, taşıma ve malzeme işleme planlamanızı daha iyi yapmanıza ve sorunlara daha hızlı yanıt vermenize olanak tanır.
+IoT cihazları eklemek tedarik zincirinizi önemli ölçüde iyileştirebilir; ürünlerin nerede olduğunu yönetmenizi, taşıma ve ürün elleçleme işlemlerini daha iyi planlamanızı ve sorunlara daha hızlı yanıt vermenizi sağlar.
 
-Bir kamyon filosu gibi araçları yönetirken, her bir aracın belirli bir zamanda nerede olduğunu bilmek faydalıdır. Araçlara GPS sensörleri takılarak konumlarının IoT sistemlerine gönderilmesi sağlanabilir, bu da sahiplerinin araçların konumunu belirlemesine, izledikleri rotayı görmesine ve varış noktalarına ne zaman ulaşacaklarını bilmesine olanak tanır. Çoğu araç WiFi kapsama alanı dışında çalıştığı için bu tür verileri göndermek için hücresel ağlar kullanır. Bazen GPS sensörü, elektronik seyir defterleri gibi daha karmaşık IoT cihazlarına entegre edilir. Bu cihazlar, sürücülerin çalışma saatleriyle ilgili yerel yasalara uyduğundan emin olmak için bir kamyonun ne kadar süredir yolda olduğunu takip eder.
+Kamyonlar gibi bir araç filosunu yönetirken her aracın belirli bir anda nerede olduğunu bilmek faydalıdır. Araçlara konumlarını IoT sistemlerine gönderen GPS sensörleri takılabilir; böylece sahipleri araçlarının konumunu belirleyebilir, izledikleri rotayı görebilir ve varış noktalarına ne zaman ulaşacaklarını öğrenebilir. Çoğu araç WiFi kapsama alanının dışında çalıştığından bu tür verileri göndermek için hücresel ağları kullanır. Bazen GPS sensörü, elektronik seyir defterleri gibi daha karmaşık IoT cihazlarının içine yerleştirilir. Bu cihazlar, sürücülerin çalışma saatleriyle ilgili yerel yasalara uymasını sağlamak için bir kamyonun ne kadar süredir yolda olduğunu takip eder.
 
-Bu derste, bir Global Konumlandırma Sistemi (GPS) sensörü kullanarak bir aracın konumunu nasıl takip edeceğinizi öğreneceksiniz.
+Bu derste, bir aracın konumunu Küresel Konumlandırma Sistemi (GPS) sensörünü kullanarak takip etmeyi öğreneceksiniz.
 
-Bu derste şunları ele alacağız:
+Bu derste ele alacaklarımız:
 
-* [Bağlı araçlar](../../../../../3-transport/lessons/1-location-tracking)
-* [Coğrafi koordinatlar](../../../../../3-transport/lessons/1-location-tracking)
-* [Global Konumlandırma Sistemleri (GPS)](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS sensör verilerini okuma](../../../../../3-transport/lessons/1-location-tracking)
-* [NMEA GPS verileri](../../../../../3-transport/lessons/1-location-tracking)
-* [GPS sensör verilerini çözme](../../../../../3-transport/lessons/1-location-tracking)
+* [Bağlantılı araçlar](#connected-vehicles)
+* [Coğrafi koordinatlar](#geospatial-coordinates)
+* [Küresel Konumlandırma Sistemleri (GPS)](#global-positioning-systems-gps)
+* [GPS sensör verilerini okuma](#read-gps-sensor-data)
+* [NMEA GPS verileri](#nmea-gps-data)
+* [GPS sensör verilerinin kodunu çözme](#decode-gps-sensor-data)
 
-## Bağlı Araçlar
+## Bağlantılı araçlar
 
-IoT, *bağlı araçlar* filoları oluşturarak mal taşımacılığını dönüştürüyor. Bu araçlar, konumları ve diğer sensör verileri hakkında bilgi raporlayan merkezi BT sistemlerine bağlıdır. Bağlı araçlardan oluşan bir filoya sahip olmanın birçok avantajı vardır:
+IoT, *bağlantılı araç*. filoları oluşturarak malların taşınma biçimini dönüştürüyor. Bu araçlar, konumları ve diğer sensör verileriyle ilgili bilgileri merkezi BT sistemlerine iletir. Bağlantılı araçlardan oluşan bir filonun birçok faydası vardır:
 
-* Konum takibi - bir aracın herhangi bir zamanda nerede olduğunu belirleyebilir, böylece:
+* Konum takibi - bir aracın herhangi bir anda nerede olduğunu belirleyebilir ve şunları yapabilirsiniz:
 
-  * Bir araç bir varış noktasına yaklaşırken uyarılar alarak boşaltma ekibini hazırlayabilirsiniz.
-  * Çalınan araçları bulabilirsiniz.
-  * Konum ve rota verilerini trafik sorunlarıyla birleştirerek araçları yolculuk sırasında yeniden yönlendirebilirsiniz.
-  * Vergi uyumluluğu sağlayabilirsiniz. Bazı ülkeler, kamu yollarında kat edilen mesafeye göre araçlardan vergi alır (örneğin [Yeni Zelanda'nın RUC](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)), bu nedenle bir aracın kamu yollarında mı yoksa özel yollarında mı olduğunu bilmek, ödenecek vergiyi hesaplamayı kolaylaştırır.
-  * Arıza durumunda bakım ekiplerini nereye göndereceğinizi bilirsiniz.
+  * Bir araç varış noktasına yaklaşırken boşaltma ekibini hazırlamak için uyarı almak
+  * Çalınan araçları bulmak
+  * Araçları yolculuk sırasında yeniden yönlendirmek için konum ve rota verilerini trafik sorunlarıyla birleştirmek
+  * Vergi kurallarına uymak. Bazı ülkeler, araçlardan kamuya açık yollarda katettikleri mesafeye göre ücret alır; (örneğin [Yeni Zelanda'nın RUC sistemi](https://www.nzta.govt.nz/vehicles/licensing-rego/road-user-charges/)). Bu nedenle bir aracın kamuya açık yollarda mı yoksa özel yollarda mı olduğunu bilmek, ödenecek vergiyi hesaplamayı kolaylaştırır.
+  * Arıza durumunda bakım ekiplerinin nereye gönderileceğini bilmek
 
-* Sürücü telemetrisi - sürücülerin hız sınırlarına uyduğundan, uygun hızlarda viraj aldığından, erken ve verimli fren yaptığından ve güvenli bir şekilde sürdüğünden emin olabilirsiniz. Bağlı araçlar ayrıca olayları kaydetmek için kameralarla donatılabilir. Bu, sigorta ile bağlantılı olabilir ve iyi sürücüler için indirimli oranlar sunabilir.
+* Sürücü telemetrisi - sürücülerin hız sınırlarına uyduğundan, uygun hızlarda viraj aldığından, erken ve etkili fren yaptığından ve güvenli araç kullandığından emin olabilmek. Bağlantılı araçlarda olayları kaydetmek için kameralar da bulunabilir. Bu veriler sigortayla ilişkilendirilebilir ve iyi sürücülere daha düşük ücretler sunulabilir.
 
-* Sürücü saatleri uyumluluğu - sürücülerin motoru açma ve kapama zamanlarına göre yasal olarak izin verilen saatlerde sürüş yaptığından emin olabilirsiniz.
+* Sürücü çalışma saatlerine uyum - sürücülerin motoru açıp kapattıkları saatlere göre yasal olarak izin verilen süre boyunca araç kullandıklarından emin olmak.
 
-Bu avantajlar birleştirilebilir - örneğin, sürücü saatleri uyumluluğunu konum takibi ile birleştirerek sürücüleri yasal sürüş saatleri içinde varış noktalarına ulaşamayacaklarsa yeniden yönlendirebilirsiniz. Bunlar ayrıca sıcaklık kontrollü kamyonlardan sıcaklık verileri gibi araçlara özgü diğer telemetri ile birleştirilebilir, böylece malların sıcaklıkta tutulamayacağı bir rota mevcutsa araçlar yeniden yönlendirilebilir.
+Bu faydalar birleştirilebilir; örneğin, sürücü izin verilen sürüş süresi içinde varış noktasına ulaşamayacaksa sürücü çalışma saatlerine uyumu konum takibiyle birleştirerek sürücüyü yeniden yönlendirebilirsiniz. Bunlar, sıcaklık kontrollü kamyonlardaki sıcaklık verileri gibi araca özgü diğer telemetri verileriyle de birleştirilebilir; böylece mevcut rota malların uygun sıcaklıkta tutulmasını engelleyecekse araçların rotası değiştirilebilir.
 
-> 🎓 Lojistik, malları bir yerden başka bir yere taşımak sürecidir, örneğin bir çiftlikten bir süpermarkete bir veya daha fazla depo aracılığıyla. Bir çiftçi, bir kamyona yüklenen domates kutularını paketler, merkezi bir depoya teslim edilir ve ardından farklı türde ürünler içerebilecek ikinci bir kamyona yüklenir ve süpermarkete teslim edilir.
+> 🎓 Lojistik, malların bir yerden başka bir yere taşınması sürecidir; örneğin bir çiftlikten bir veya daha fazla depoya uğrayarak bir süpermarkete taşınması. Bir çiftçi, kamyona yüklenen domates kasalarını hazırlar. Kasalar merkezi bir depoya teslim edilir ve farklı türde ürünlerden oluşan bir karışım içerebilecek ikinci bir kamyona yüklenerek bir süpermarkete götürülür.
 
-Araç takibinin temel bileşeni, konumlarını Dünya üzerinde herhangi bir yerde belirleyebilen GPS sensörleridir. Bu derste bir GPS sensörü kullanmayı öğreneceksiniz, önce Dünya üzerinde bir konumu nasıl tanımlayacağınızı öğrenerek başlayacağız.
+Araç takibinin temel bileşeni GPS'tir; bu sensörler Dünya'nın herhangi bir yerindeki konumlarını belirleyebilir. Bu derste, önce Dünya üzerindeki bir konumun nasıl tanımlanacağını öğrenerek bir GPS sensörünü nasıl kullanacağınızı öğreneceksiniz.
 
-## Coğrafi Koordinatlar
+## Coğrafi koordinatlar
 
-Coğrafi koordinatlar, Dünya yüzeyindeki noktaları tanımlamak için kullanılır, tıpkı bir bilgisayar ekranında bir piksel çizmek veya çapraz dikişte dikişleri konumlandırmak için koordinatların kullanılması gibi. Tek bir nokta için bir çift koordinatınız vardır. Örneğin, Microsoft Kampüsü, Redmond, Washington, ABD'de 47.6423109, -122.1390293 konumunda bulunur.
+Coğrafi koordinatlar, Dünya yüzeyindeki noktaları tanımlamak için kullanılır; tıpkı koordinatların bilgisayar ekranında bir piksele veya kanaviçe işlemede bir ilmeğe konum vermek için kullanılması gibi. Tek bir nokta bir çift koordinatla belirtilir. Örneğin, ABD'nin Washington eyaletindeki Redmond'da bulunan Microsoft Kampüsü 47.6423109, -122.1390293 konumundadır.
 
-### Enlem ve Boylam
+### Enlem ve boylam
 
-Dünya bir küredir - üç boyutlu bir daire. Bu nedenle, noktalar, dairelerin geometrisiyle aynı şekilde 360 dereceye bölünerek tanımlanır. Enlem, kuzeyden güneye olan derece sayısını ölçer, boylam ise doğudan batıya olan derece sayısını ölçer.
+Dünya bir küredir; yani üç boyutlu bir dairedir. Bu nedenle noktalar, daire geometrisinde olduğu gibi, Dünya'nın 360 dereceye bölünmesiyle tanımlanır. Enlem kuzeyden güneye olan derece sayısını, boylam ise doğudan batıya olan derece sayısını ölçer.
 
-> 💁 Kimse dairelerin neden 360 dereceye bölündüğünün orijinal nedenini tam olarak bilmiyor. [Wikipedia'daki derece (açı) sayfası](https://wikipedia.org/wiki/Degree_(angle)) bazı olası nedenleri ele alıyor.
+> 💁 Dairelerin neden 360 dereceye bölündüğünün asıl nedenini kimse gerçekten bilmiyor. Wikipedia'daki [derece (açı) sayfasında](https://wikipedia.org/wiki/Degree_(angle)) olası nedenlerden bazıları ele alınıyor.
 
-![Kuzey Kutbu'nda 90°, Kuzey Kutbu ile ekvator arasında yarı yolda 45°, ekvatorda 0°, ekvator ile Güney Kutbu arasında yarı yolda -45° ve Güney Kutbu'nda -90° enlem çizgileri](../../../../../translated_images/tr/latitude-lines.11d8d91dfb2014a5.webp)
+![Kuzey Kutbu'nda 90°, Kuzey Kutbu ile ekvatorun tam ortasında 45°, ekvatorda 0°, ekvator ile Güney Kutbu'nun tam ortasında -45° ve Güney Kutbu'nda -90° olan enlem çizgileri](../../../../../translated_images/tr/latitude-lines.11d8d91dfb2014a5.webp)
 
-Enlem, Dünya'yı çevreleyen ve ekvatora paralel olarak uzanan çizgiler kullanılarak ölçülür, Kuzey ve Güney Yarımküreleri her biri 90° olacak şekilde böler. Ekvator 0°'dedir, Kuzey Kutbu 90°'dedir, ayrıca 90° Kuzey olarak da bilinir ve Güney Kutbu -90°'dedir veya 90° Güney olarak bilinir.
+Enlem, Dünya'nın çevresini dolaşan ve ekvatora paralel uzanan çizgilerle ölçülür; bu çizgiler Kuzey ve Güney Yarımküreleri 90'ar dereceye böler. Ekvator 0°, Kuzey Kutbu 90° yani 90° Kuzey, Güney Kutbu ise -90° yani 90° Güney konumundadır.
 
-Boylam, doğu ve batı yönünde ölçülen derece sayısı olarak ölçülür. Boylamın 0° başlangıcı *Baş Meridyen* olarak adlandırılır ve 1884 yılında [İngiltere'deki Greenwich Kraliyet Gözlemevi](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich) üzerinden geçen Kuzey Kutbu'ndan Güney Kutbu'na uzanan bir çizgi olarak tanımlanmıştır.
+Boylam, doğu ve batı yönündeki derece sayısıyla ölçülür. Boylamın 0° başlangıç noktası *Başlangıç Meridyeni*, olarak adlandırılır ve 1884'te Kuzey Kutbu'ndan Güney Kutbu'na uzanan, [İngiltere'nin Greenwich kentindeki Kraliyet Gözlemevi'nden geçen](https://wikipedia.org/wiki/Royal_Observatory,_Greenwich).
 
-![Baş Meridyen'in batısında -180°'den, Baş Meridyen'de 0°'ye, Baş Meridyen'in doğusunda 180°'ye kadar uzanan boylam meridyenleri](../../../../../translated_images/tr/longitude-meridians.ab4ef1c91c064586.webp)
+![bir çizgi olarak tanımlanmıştır.](../../../../../translated_images/tr/longitude-meridians.ab4ef1c91c064586.webp)
 
-> 🎓 Meridyen, Kuzey Kutbu'ndan Güney Kutbu'na uzanan ve bir yarım daire oluşturan hayali bir düz çizgidir.
+> 🎓 Bir meridyen, Kuzey Kutbu'ndan Güney Kutbu'na uzanan ve bir yarım daire oluşturan hayalî düz bir çizgidir.
 
-Bir noktanın boylamını ölçmek için, Baş Meridyen'den o noktadan geçen bir meridyene kadar ekvator boyunca ölçülen derece sayısını ölçersiniz. Boylam -180°'den, yani 180° Batı'dan, Baş Meridyen'de 0°'ye, 180°'ye veya 180° Doğu'ya kadar uzanır. 180° ve -180° aynı noktayı ifade eder, antimeridyen veya 180. meridyen. Bu, Baş Meridyen'in tam karşısındaki Dünya üzerindeki bir meridyendir.
+Bir noktanın boylamını ölçmek için, Başlangıç Meridyeni'nden o noktadan geçen bir meridyene kadar ekvator boyunca olan derece sayısı ölçülür. Boylam -180° yani 180° Batı'dan başlar, Başlangıç Meridyeni'nde 0°'den geçer ve 180° yani 180° Doğu'ya kadar uzanır. 180° ve -180° aynı noktayı, yani karşı meridyeni veya 180. meridyeni ifade eder. Bu meridyen, Dünya'nın Başlangıç Meridyeni'nin karşı tarafında yer alır.
 
-> 💁 Antimeridyen, yaklaşık olarak aynı konumda olan ancak düz bir çizgi olmayan ve jeopolitik sınırların etrafında değişen Uluslararası Tarih Çizgisi ile karıştırılmamalıdır.
+> 💁 Karşı meridyen, yaklaşık olarak aynı konumda bulunan ancak düz bir çizgi olmayan ve jeopolitik sınırlara uyacak şekilde değişiklik gösteren Uluslararası Tarih Çizgisi ile karıştırılmamalıdır.
 
-✅ Araştırma yapın: Şu anki konumunuzun enlem ve boylamını bulmaya çalışın.
+✅ Biraz araştırma yapın: Bulunduğunuz yerin enlem ve boylamını bulmaya çalışın.
 
-### Derece, Dakika ve Saniye vs Ondalık Dereceler
+### Derece, dakika ve saniye ile ondalık derece
 
-Geleneksel olarak, enlem ve boylam derecelerinin ölçümleri, ilk zaman ve mesafe ölçümlerini ve kayıtlarını yapan Antik Babilliler tarafından kullanılan bir numaralandırma sistemi olan seksagesimal numaralandırma veya taban-60 kullanılarak yapılırdı. Muhtemelen farkında bile olmadan her gün seksagesimal kullanıyorsunuz - saatleri 60 dakikaya ve dakikaları 60 saniyeye bölerek.
+Geleneksel olarak enlem ve boylam ölçümleri, zamanı ve mesafeyi ilk ölçüp kaydeden Eski Babillilerin kullandığı altmışlık sayı sistemiyle, yani 60 tabanında yapılırdı. Farkında bile olmadan muhtemelen her gün altmışlık sistemi kullanıyorsunuz: saatleri 60 dakikaya, dakikaları da 60 saniyeye bölüyorsunuz.
 
-Boylam ve enlem, derece, dakika ve saniye cinsinden ölçülür, bir dakika bir derecenin 1/60'ı ve bir saniye bir dakikanın 1/60'ıdır.
+Boylam ve enlem derece, dakika ve saniye cinsinden ölçülür; bir dakika/derecenin 1'i eder, bir saniye ise/dakikanın 1'ine eşittir.
 
 Örneğin, ekvatorda:
 
-* 1° enlem **111.3 kilometre**dir.
-* 1 dakika enlem 111.3/60 = **1.855 kilometre**dir.
-* 1 saniye enlem 1.855/60 = **0.031 kilometre**dir.
+* 1° enlem **111,3 kilometredir**
+* 1 enlem dakikası 111,3/60 = **1,855 kilometredir**
+* 1 enlem saniyesi 1,855/60 = **0,031 kilometredir**
 
-Bir dakika için sembol tek bir tırnak işareti, bir saniye için ise çift tırnak işaretidir. Örneğin, 2 derece, 17 dakika ve 43 saniye, 2°17'43" olarak yazılır. Saniyenin kesirleri ondalık olarak verilir, örneğin yarım saniye 0°0'0.5" olarak yazılır.
+Dakika için tek tırnak, saniye için çift tırnak işareti kullanılır. Örneğin 2 derece, 17 dakika ve 43 saniye 2°17'43" şeklinde yazılır. Saniyenin kesirli bölümleri ondalık olarak gösterilir; örneğin yarım saniye 0°0'0.5" şeklinde yazılır.
 
-Bilgisayarlar taban-60 ile çalışmaz, bu nedenle bu koordinatlar çoğu bilgisayar sisteminde GPS verileri kullanılırken ondalık dereceler olarak verilir. Örneğin, 2°17'43", 2.295277 olarak ifade edilir. Derece sembolü genellikle çıkarılır.
+Bilgisayarlar 60 tabanında çalışmadığından, çoğu bilgisayar sisteminde GPS verileri kullanılırken bu koordinatlar ondalık derece olarak verilir. Örneğin 2°17'43", 2.295277 şeklindedir. Derece simgesi genellikle kullanılmaz.
 
-Bir noktanın koordinatları her zaman `enlem, boylam` olarak verilir, bu nedenle daha önceki Microsoft Kampüsü örneği olan 47.6423109,-122.117198 şu değerlere sahiptir:
+Bir noktanın koordinatları her zaman `latitude, longitude`şeklinde verilir; örneğin daha önceki Microsoft Kampüsü konumu olan 47.6423109,-122.117198 için:
 
-* Enlem: 47.6423109 (ekvatordan 47.6423109 derece kuzey)
-* Boylam: -122.1390293 (Baş Meridyen'den 122.1390293 derece batı).
+* Enlemi 47.6423109'dur (Ekvatorun 47.6423109 derece kuzeyindedir)
+* Boylamı -122.1390293'tür (Başlangıç Meridyeni'nin 122.1390293 derece batısındadır).
 
-![Microsoft Kampüsü, 47.6423109,-122.117198](../../../../../translated_images/tr/microsoft-gps-location-world.a321d481b010f6ad.webp)
+![47.6423109,-122.117198 konumundaki Microsoft Kampüsü](../../../../../translated_images/tr/microsoft-gps-location-world.a321d481b010f6ad.webp)
 
-## Global Konumlandırma Sistemleri (GPS)
+## Küresel Konumlandırma Sistemleri (GPS)
 
-GPS sistemleri, Dünya'nın etrafında dönen birden fazla uydu kullanarak konumunuzu bulur. Muhtemelen farkında bile olmadan GPS sistemlerini kullandınız - telefonunuzdaki Apple Haritalar veya Google Haritalar gibi bir harita uygulamasında konumunuzu bulmak için, bir yolculuk uygulamasında (Uber veya Lyft gibi) aracınızın nerede olduğunu görmek için veya aracınızdaki uydu navigasyonunu (sat-nav) kullanırken.
+GPS sistemleri, konumunuzu belirlemek için Dünya'nın yörüngesinde dönen birden fazla uyduyu kullanır. Muhtemelen farkında bile olmadan GPS sistemlerini kullandınız: telefonunuzdaki Apple Maps veya Google Maps gibi bir harita uygulamasında konumunuzu bulmak, Uber veya Lyft gibi bir yolculuk çağırma uygulamasında aracınızın nerede olduğunu görmek ya da uydu navigasyonunu kullanmak için (uydu navigasyonunu) aracınızda kullanmak gibi.
 
 > 🎓 'Uydu navigasyonu'ndaki uydular GPS uydularıdır!
 
-GPS sistemleri, her bir uydunun mevcut konumunu ve doğru bir zaman damgasını içeren bir sinyal göndererek çalışır. Bu sinyaller radyo dalgaları üzerinden gönderilir ve GPS sensöründeki bir anten tarafından algılanır. Bir GPS sensörü bu sinyalleri algılar ve mevcut zamanı kullanarak sinyalin uydu ile sensör arasındaki mesafeyi ölçer. Radyo dalgalarının hızı sabit olduğu için, GPS sensörü gönderilen zaman damgasını kullanarak sensörün uyduya olan uzaklığını hesaplayabilir. En az 3 uydudan gelen verileri ve gönderilen konumları birleştirerek, GPS sensörü Dünya üzerindeki konumunu belirleyebilir.
+GPS sistemleri, her uydunun o anki konumunu ve hassas bir zaman damgasını içeren bir sinyal gönderen birden fazla uydu kullanarak çalışır. Bu sinyaller radyo dalgalarıyla gönderilir ve GPS sensöründeki bir anten tarafından algılanır. GPS sensörü bu sinyalleri algılar ve geçerli zamanı kullanarak sinyalin uydudan sensöre ulaşmasının ne kadar sürdüğünü ölçer. Radyo dalgalarının hızı sabit olduğundan GPS sensörü, gönderilen zaman damgasını kullanarak sensörün uydudan ne kadar uzakta olduğunu hesaplayabilir. GPS sensörü, en az 3 uydudan alınan verileri ve bu uyduların gönderdiği konumları birleştirerek Dünya üzerindeki konumunu belirleyebilir.
 
-> 💁 GPS sensörlerinin radyo dalgalarını algılamak için antenlere ihtiyacı vardır. Yerleşik GPS'e sahip kamyonlar ve arabalarda antenler genellikle ön camda veya çatıda iyi bir sinyal almak için konumlandırılır. Ayrı bir GPS sistemi kullanıyorsanız, örneğin bir akıllı telefon veya bir IoT cihazı, GPS sistemine veya telefona entegre edilmiş antenin gökyüzünü net bir şekilde görebildiğinden emin olmanız gerekir, örneğin ön camınıza monte edilerek.
+> 💁 GPS sensörlerinin radyo dalgalarını algılamak için antenlere ihtiyacı vardır. Araçlara yerleşik GPS ile birlikte takılan antenler, genellikle ön cama veya tavana yerleştirilerek iyi sinyal alacak şekilde konumlandırılır. Akıllı telefon veya IoT cihazı gibi ayrı bir GPS sistemi kullanıyorsanız, GPS sistemine ya da telefona yerleşik antenin gökyüzünü net bir şekilde görebildiğinden emin olmanız gerekir; örneğin cihazı ön cama monte edebilirsiniz.
 
-![Sensörün birden fazla uyduya olan mesafesini bilerek konum hesaplanabilir](../../../../../translated_images/tr/gps-satellites.04acf1148fe25fbf.webp)
+![Sensörün birden fazla uyduya olan uzaklığı bilindiğinde konumu hesaplanabilir](../../../../../translated_images/tr/gps-satellites.04acf1148fe25fbf.webp)
 
-GPS uyduları Dünya'nın etrafında döner, sensörün üzerinde sabit bir noktada değildir, bu nedenle konum verileri enlem ve boylamın yanı sıra deniz seviyesinden yükseklik içerir.
+GPS uyduları sensörün üzerinde sabit bir noktada değil, Dünya'nın çevresinde döner. Bu nedenle konum verileri enlem ve boylamın yanı sıra deniz seviyesinden yüksekliği de içerir.
 
-GPS, ABD ordusu tarafından uygulanan doğruluk sınırlamalarına sahipti ve doğruluğu yaklaşık 5 metre ile sınırlıyordu. Bu sınırlama 2000 yılında kaldırıldı ve 30 santimetre doğruluğa izin verildi. Ancak, bu doğruluğu elde etmek her zaman mümkün değildir çünkü sinyallerdeki parazitler doğruluğu etkileyebilir.
+GPS'in doğruluğu daha önce ABD ordusu tarafından yaklaşık 5 metreyle sınırlandırılmıştı. Bu kısıtlama 2000 yılında kaldırılarak 30 santimetre doğruluğa olanak sağlandı. Ancak sinyal paraziti nedeniyle bu doğruluğa her zaman ulaşmak mümkün değildir.
 
-✅ Eğer bir akıllı telefonunuz varsa, harita uygulamasını açın ve konumunuzun ne kadar doğru olduğunu görün. Telefonunuzun daha doğru bir konum elde etmek için birden fazla uydu algılaması biraz zaman alabilir.
-💁 Uydular, son derece hassas atom saatleri içerir, ancak Einstein'ın özel ve genel görelilik teorilerinin öngördüğü gibi hız arttıkça zamanın yavaşlaması nedeniyle Dünya'daki atom saatlerine kıyasla günde 38 mikrosaniye (0.0000038 saniye) sapma gösterir - uydular Dünya'nın dönüşünden daha hızlı hareket eder. Bu sapma, özel ve genel görelilik teorilerinin öngörülerini kanıtlamak için kullanılmıştır ve GPS sistemlerinin tasarımında buna göre ayarlama yapılması gerekir. Kelimenin tam anlamıyla, bir GPS uydusunda zaman daha yavaş akar.
-GPS sistemleri, ABD, Rusya, Japonya, Hindistan, AB ve Çin gibi birçok ülke ve siyasi birlik tarafından geliştirilmiş ve kullanıma sunulmuştur. Modern GPS sensörleri, daha hızlı ve daha doğru konum belirlemek için bu sistemlerin çoğuna bağlanabilir.
+✅ Akıllı telefonunuz varsa harita uygulamasını açıp konumunuzun ne kadar doğru olduğunu görün. Daha doğru bir konum elde etmek için telefonunuzun birden fazla uyduyu algılaması kısa bir süre alabilir.
 
-> 🎓 Her bir sistemdeki uydu gruplarına "takımyıldızlar" denir.
+> 💁 Uydularda son derece hassas atom saatleri bulunur ancak bu saatler, (günde 0,0000038 saniye) sapma gösterir. Bunun nedeni, Einstein'ın özel ve genel görelilik kuramlarında öngördüğü üzere hız arttıkça zamanın yavaşlamasıdır; uydular Dünya'nın dönüşünden daha hızlı hareket eder. Bu sapma, özel ve genel görelilik kuramlarının öngörülerini kanıtlamak için kullanılmıştır ve GPS sistemlerinin tasarımında hesaba katılmalıdır. GPS uydusunda zaman gerçekten daha yavaş akar.
+
+GPS sistemleri ABD, Rusya, Japonya, Hindistan, AB ve Çin dahil olmak üzere çeşitli ülkeler ve siyasi birlikler tarafından geliştirilip kullanıma sunulmuştur. Modern GPS sensörleri daha hızlı ve doğru konum belirlemek için bu sistemlerin çoğuna bağlanabilir.
+
+> 🎓 Her bir sistemdeki uydu gruplarına takımyıldız adı verilir.
 
 ## GPS sensör verilerini okuma
 
-Çoğu GPS sensörü, GPS verilerini UART üzerinden gönderir.
+Çoğu GPS sensörü GPS verilerini UART üzerinden gönderir.
 
-> ⚠️ UART, [proje 2, ders 2](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart) kapsamında ele alınmıştır. Gerekirse bu derse geri dönün.
+> ⚠️ UART konusu [2. proje, 2. ders](../../../2-farm/lessons/2-detect-soil-moisture/README.md#universal-asynchronous-receiver-transmitter-uart)'te ele alınmıştı. Gerekirse o derse tekrar bakın.
 
-IoT cihazınızda bir GPS sensörü kullanarak GPS verilerini alabilirsiniz.
+IoT cihazınızda GPS verisi almak için bir GPS sensörü kullanabilirsiniz.
 
-### Görev - GPS sensörünü bağlayın ve GPS verilerini okuyun
+### Görev - GPS sensörü bağlama ve GPS verilerini okuma
 
-IoT cihazınızı kullanarak GPS verilerini okumak için ilgili kılavuzu takip edin:
+IoT cihazınızı kullanarak GPS verilerini okumak için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-sensor.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi-gps-sensor.md)
@@ -142,60 +144,60 @@ IoT cihazınızı kullanarak GPS verilerini okumak için ilgili kılavuzu takip 
 
 ## NMEA GPS verileri
 
-Kodunuzu çalıştırdığınızda, çıktıda anlamsız gibi görünen bir şeyler görmüş olabilirsiniz. Aslında bu, standart GPS verileridir ve hepsinin bir anlamı vardır.
+Kodunuzu çalıştırdığınızda çıktıda anlamsız gibi görünen veriler görmüş olabilirsiniz. Bunlar aslında standart GPS verileridir ve her birinin bir anlamı vardır.
 
-GPS sensörleri, NMEA mesajlarını kullanarak veri gönderir ve bu mesajlar NMEA 0183 standardına dayanır. NMEA, ABD merkezli bir ticaret organizasyonu olan [National Marine Electronics Association](https://www.nmea.org) (Ulusal Deniz Elektroniği Derneği) için kullanılan bir kısaltmadır ve deniz elektroniği arasındaki iletişim için standartlar belirler.
+GPS sensörleri, NMEA 0183 standardını kullanan NMEA mesajlarıyla veri çıktısı verir. NMEA, şu ifadenin kısaltmasıdır: [Ulusal Deniz Elektroniği Birliği](https://www.nmea.org), deniz elektroniği cihazları arasındaki iletişim standartlarını belirleyen ABD merkezli bir ticaret kuruluşudur.
 
-> 💁 Bu standart tescillidir ve en az 2.000 ABD doları karşılığında satılmaktadır, ancak standart hakkında yeterli bilgi kamuya açık olduğundan, çoğu kısmı tersine mühendislik ile çözülmüş ve açık kaynaklı veya ticari olmayan kodlarda kullanılabilir hale gelmiştir.
+> 💁 Bu standart tescillidir ve en az ABD$2.000 dolara satılır; ancak standart hakkında kamuya açık yeterli bilgi bulunduğundan standardın büyük bölümü tersine mühendislikle çözümlenmiş ve açık kaynaklı ya da diğer ticari olmayan kodlarda kullanılabilir hâle gelmiştir.
 
-Bu mesajlar metin tabanlıdır. Her mesaj, `$` karakteriyle başlayan bir *cümle*den oluşur, ardından mesajın kaynağını belirten 2 karakter (örneğin, ABD GPS sistemi için GP, Rus GPS sistemi GLONASS için GN) ve mesaj türünü belirten 3 karakter gelir. Mesajın geri kalanı, virgülle ayrılmış alanlardan oluşur ve bir yeni satır karakteriyle biter.
+Bu mesajlar metin tabanlıdır. Her mesaj bir *cümleden* oluşur ve bu cümle `$` karakteriyle başlar; ardından mesajın kaynağını belirten 2 karakter gelir (ör. ABD GPS sistemi için GP, Rus GPS sistemi GLONASS için GN)ve mesaj türünü belirten 3 karakter. Mesajın geri kalanı virgülle ayrılmış alanlardan oluşur ve yeni satır karakteriyle biter.
 
 Alınabilecek mesaj türlerinden bazıları şunlardır:
 
-| Tür  | Açıklama |
-| ---- | -------- |
-| GGA  | GPS Konum Verileri, GPS sensörünün enlem, boylam ve rakımı ile bu konumu hesaplamak için görülebilen uydu sayısını içerir. |
-| ZDA  | Mevcut tarih ve saat, yerel saat dilimi dahil |
-| GSV  | Görülebilen uyduların detayları - GPS sensörünün sinyal algılayabildiği uydular olarak tanımlanır |
+| Tür | Açıklama |
+| ---- | ----------- |
+| GGA | GPS konum sabitleme verileri; GPS sensörünün enlem, boylam ve rakım bilgileri ile bu konumu hesaplamak için görüş alanındaki uydu sayısını içerir. |
+| ZDA | Yerel saat dilimi de dâhil olmak üzere geçerli tarih ve saat |
+| GSV | Görüş alanındaki uyduların ayrıntıları — GPS sensörünün sinyal algılayabildiği uydular olarak tanımlanır |
 
-> 💁 GPS verileri zaman damgalarını içerir, bu nedenle IoT cihazınız bir GPS sensöründen zaman alabilir ve bir NTP sunucusuna veya dahili gerçek zamanlı saate bağımlı kalmaz.
+> 💁 GPS verileri zaman damgaları içerir; bu nedenle gerektiğinde IoT cihazınız, bir NTP sunucusuna veya dahili gerçek zamanlı saate güvenmek yerine GPS sensöründen saat bilgisini alabilir.
 
-GGA mesajı, `(dd)dmm.mmmm` formatında mevcut konumu ve yönü belirten tek bir karakter içerir. Formatta `d` dereceyi, `m` dakikayı ve saniyeler dakikanın ondalık kısmı olarak gösterir. Örneğin, 2°17'43" 217.716666667 olarak ifade edilir - 2 derece, 17.716666667 dakika.
+GGA mesajı, geçerli konumu şu biçimi kullanarak içerir: `(dd)dmm.mmmm` , ayrıca yönü belirtmek için tek bir karakter kullanılır. Biçimdeki `d` dereceyi, `m` ise dakikayı ifade eder; saniyeler, dakikanın ondalık kısmı olarak gösterilir. Örneğin 2°17'43", 217.716666667 olur; yani 2 derece, 17.716666667 dakika.
 
-Yön karakteri, kuzey veya güneyi belirtmek için enlemde `N` veya `S`, doğu veya batıyı belirtmek için boylamda `E` veya `W` olabilir. Örneğin, 2°17'43" enlemi için yön karakteri `N`, -2°17'43" için ise `S` olur.
+Yön karakteri enlem için kuzeyi veya güneyi belirtmek üzere `N` ya da `S` olabilir; boylam içinse doğuyu veya batıyı belirtmek üzere `E` ya da `W` olabilir. Örneğin, 2°17'43" enleminin yön karakteri `N`, -2°17'43" enleminin yön karakteri ise `S`.
 
-Örnek - NMEA cümlesi `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
+Örneğin, NMEA cümlesi `$GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67`
 
-* Enlem kısmı `4738.538654,N`, bu da ondalık derece olarak 47.6423109'a dönüşür. `4738.538654` 47.6423109'dur ve yön `N` (kuzey) olduğu için pozitif bir enlemdir.
+* Enlem kısmı `4738.538654,N`şeklindedir ve ondalık derece cinsinden 47.6423109 değerine dönüştürülür. `4738.538654` 47.6423109'dur ve yön `N` (kuzey)olduğundan pozitif bir enlemdir.
 
-* Boylam kısmı `12208.341758,W`, bu da ondalık derece olarak -122.1390293'e dönüşür. `12208.341758` 122.1390293°'dir ve yön `W` (batı) olduğu için negatif bir boylamdır.
+* Boylam kısmı `12208.341758,W`şeklindedir ve ondalık derece cinsinden -122.1390293 değerine dönüştürülür. `12208.341758` 122.1390293°'dir ve yön `W` (batı)olduğundan negatif bir boylamdır.
 
-## GPS sensör verilerini çözümleme
+## GPS sensörü verilerini çözümleme
 
-Ham NMEA verilerini kullanmak yerine, bunları daha kullanışlı bir formata dönüştürmek daha iyidir. Ham NMEA mesajlarından faydalı veriler çıkarmak için kullanabileceğiniz birçok açık kaynaklı kütüphane bulunmaktadır.
+Ham NMEA verilerini kullanmak yerine, bunları daha kullanışlı bir biçime dönüştürmek daha iyidir. Ham NMEA mesajlarından yararlı verileri çıkarmanıza yardımcı olacak birden fazla açık kaynaklı kitaplık kullanabilirsiniz.
 
-### Görev - GPS sensör verilerini çözümleme
+### Görev - GPS sensörü verilerini çözümleme
 
-IoT cihazınızı kullanarak GPS sensör verilerini çözümlemek için ilgili kılavuzu takip edin:
+IoT cihazınızı kullanarak GPS sensörü verilerini çözümlemek için ilgili kılavuzu izleyin:
 
 * [Arduino - Wio Terminal](wio-terminal-gps-decode.md)
 * [Tek kartlı bilgisayar - Raspberry Pi/Sanal IoT cihazı](single-board-computer-gps-decode.md)
 
 ---
 
-## 🚀 Meydan Okuma
+## 🚀 Meydan okuma
 
-Kendi NMEA çözümleyicinizi yazın! NMEA cümlelerini çözümlemek için üçüncü taraf kütüphanelere güvenmek yerine, NMEA cümlelerinden enlem ve boylamı çıkarmak için kendi çözümleyicinizi yazabilir misiniz?
+Kendi NMEA çözücünüzü yazın! NMEA cümlelerini çözümlemek için üçüncü taraf kitaplıklara güvenmek yerine, NMEA cümlelerinden enlem ve boylamı çıkarmak üzere kendi çözücünüzü yazabilir misiniz?
 
-## Ders sonrası test
+## Ders sonrası sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
+[Ders sonrası sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/22)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-* Wikipedia'daki [Coğrafi koordinat sistemi sayfasında](https://wikipedia.org/wiki/Geographic_coordinate_system) Coğrafi Koordinatlar hakkında daha fazla bilgi edinin.
-* Wikipedia'daki [Baş Meridyen sayfasında](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies) Dünya dışındaki diğer gök cisimlerindeki Baş Meridyenler hakkında bilgi edinin.
-* AB, Japonya, Rusya, Hindistan ve ABD gibi çeşitli dünya hükümetleri ve siyasi birlikler tarafından geliştirilen farklı GPS sistemlerini araştırın.
+* Şu kaynakta Coğrafi Koordinatlar hakkında daha fazla bilgi edinin: [Wikipedia'daki coğrafi koordinat sistemi sayfası](https://wikipedia.org/wiki/Geographic_coordinate_system).
+* Dünya dışındaki gök cisimlerinin başlangıç meridyenleri hakkında şu kaynakta bilgi edinin: [Wikipedia'daki Başlangıç Meridyeni sayfası](https://wikipedia.org/wiki/Prime_meridian#Prime_meridian_on_other_planetary_bodies)
+* AB, Japonya, Rusya, Hindistan ve ABD gibi çeşitli dünya hükûmetleri ve siyasi birliklerinin kullandığı farklı GPS sistemlerini araştırın.
 
 ## Ödev
 
@@ -203,5 +205,7 @@ Kendi NMEA çözümleyicinizi yazın! NMEA cümlelerini çözümlemek için üç
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

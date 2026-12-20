@@ -1,26 +1,26 @@
-# Számolja meg a készletet IoT eszközével - Wio Terminal
+# Készlet számlálása az IoT-eszközödről – Wio Terminal
 
-Az előrejelzések és a körülöttük lévő határoló dobozok kombinációja felhasználható a készlet megszámlálására egy képen.
+Az előrejelzések és a hozzájuk tartozó befoglaló dobozok együtt használhatók a képen látható készlet megszámlálására.
 
 ## Készlet számlálása
 
-![4 paradicsompüré konzerv határoló dobozokkal körülvéve](../../../../../translated_images/hu/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 doboz paradicsompüré, mindegyik körül befoglaló dobozzal](../../../../../translated_images/hu/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés sokkal nagyobb lenne, akkor a határoló dobozok ugyanarra az objektumra utalhatnának. Az objektumok helyes megszámlálásához figyelmen kívül kell hagyni azokat a dobozokat, amelyek jelentős átfedéssel rendelkeznek.
+A fenti képen a befoglaló dobozok kis mértékben átfedik egymást. Ha ez az átfedés sokkal nagyobb lenne, a dobozok akár ugyanazt az objektumot is jelezhetnék. Az objektumok helyes megszámlálásához figyelmen kívül kell hagyni a jelentős mértékben átfedő dobozokat.
 
-### Feladat - készlet számlálása az átfedés figyelmen kívül hagyásával
+### Feladat – készlet számlálása az átfedések figyelmen kívül hagyásával
 
-1. Nyissa meg a `stock-counter` projektjét, ha még nincs megnyitva.
+1. Nyisd meg a `stock-counter` projektedet, ha még nincs megnyitva.
 
-1. A `processPredictions` függvény fölé adja hozzá a következő kódot:
+1. A `processPredictions` függvény fölé illeszd be a következő kódot:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Ez meghatározza az átfedés százalékos mértékét, amelyet még megengedettnek tekintünk, mielőtt a határoló dobozokat ugyanannak az objektumnak tekintenénk. A 0.20 érték 20%-os átfedést jelent.
+    Ez határozza meg a megengedett átfedés százalékos mértékét, amely felett a befoglaló dobozokat ugyanannak az objektumnak tekintjük. A 0.20 érték 20%-os átfedést jelent.
 
-1. Ezután, a `processPredictions` függvény fölé adja hozzá a következő kódot, amely kiszámítja két téglalap átfedését:
+1. Ez alá, de a `processPredictions` függvény fölé illeszd be a következő kódot, amely kiszámítja két téglalap átfedését:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     }
     ```
 
-    Ez a kód egy `Point` struktúrát definiál, amely a képen lévő pontokat tárolja, valamint egy `Rect` struktúrát, amely egy téglalapot határoz meg a bal felső és jobb alsó koordináták alapján. Ezután egy `area` függvényt definiál, amely kiszámítja egy téglalap területét a bal felső és jobb alsó koordináták alapján.
+    Ez a kód egy `Point` struct típust határoz meg a képen lévő pontok tárolására, valamint egy `Rect` struct típust, amely egy téglalapot a bal felső és a jobb alsó koordinátájával határoz meg. Ezután definiál egy `area` függvényt, amely kiszámítja egy téglalap területét a bal felső és a jobb alsó koordinátája alapján.
 
-    Ezután egy `overlappingArea` függvényt definiál, amely kiszámítja két téglalap átfedési területét. Ha nincs átfedés, akkor 0-t ad vissza.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Az `overlappingArea` függvény alá deklaráljon egy függvényt, amely egy határoló dobozt `Rect`-té alakít:
+1. A `overlappingArea` függvény alatt deklarálj egy függvényt, amely a befoglaló dobozt `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     }
     ```
 
-    Ez a függvény az objektumdetektor egy előrejelzését veszi, kinyeri belőle a határoló dobozt, és a határoló doboz értékeit felhasználva meghatároz egy téglalapot. A jobb oldalt a bal oldal plusz a szélesség alapján számítja ki. Az alsó részt pedig a felső plusz a magasság alapján.
+    Ez az objektumdetektortól kapott előrejelzésből kinyeri a befoglaló dobozt, majd annak értékei alapján meghatároz egy téglalapot. A jobb oldalt a bal oldal és a szélesség összege adja. Az alsó oldalt a felső oldal és a magasság összege adja.
 
-1. Az előrejelzéseket össze kell hasonlítani egymással, és ha két előrejelzés átfedése meghaladja a küszöbértéket, az egyiket törölni kell. Az átfedési küszöb egy százalékos érték, ezért meg kell szorozni a legkisebb határoló doboz méretével, hogy ellenőrizze, az átfedés meghaladja-e a határoló doboz adott százalékát, nem pedig az egész kép adott százalékát. Kezdje azzal, hogy törli a `processPredictions` függvény tartalmát.
+1. Az előrejelzéseket össze kell hasonlítani egymással, és ha két előrejelzés átfedése meghaladja a küszöbértéket, az egyiket törölni kell. Az átfedési küszöb százalékos érték, ezért meg kell szorozni a kisebb befoglaló doboz méretével, hogy ellenőrizzük, az átfedés a befoglaló doboz megadott százalékát haladja-e meg, nem pedig a teljes kép megadott százalékát. Először töröld a `processPredictions` függvény tartalmát.
 
-1. Adja hozzá a következőt az üres `processPredictions` függvényhez:
+1. Az üres `processPredictions` függvényhez add hozzá a következőket:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     }
     ```
 
-    Ez a kód egy vektort deklarál, amely azokat az előrejelzéseket tárolja, amelyek nem fedik át egymást. Ezután végigmegy az összes előrejelzésen, és egy `Rect`-et hoz létre a határoló dobozból.
+    Ez a kód deklarál egy vektort az átfedés nélküli előrejelzések tárolására. Ezután végigmegy az összes előrejelzésen, és létrehoz egy `Rect` objektumot a befoglaló dobozból.
 
-    Ezután a kód végigmegy a fennmaradó előrejelzéseken, kezdve az aktuális előrejelzés utáni elemmel. Ez megakadályozza, hogy az előrejelzéseket többször hasonlítsák össze - ha az 1-est és a 2-est már összehasonlították, nincs szükség a 2-est az 1-essel összehasonlítani, csak a 3-assal, 4-essel stb.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Minden előrejelzés-pár esetében kiszámítja az átfedési területet. Ezt összehasonlítja a legkisebb határoló doboz területével - ha az átfedés meghaladja a legkisebb határoló doboz küszöbértékének százalékát, az előrejelzést nem teljesítettnek jelöli. Ha az összes átfedés összehasonlítása után az előrejelzés megfelel az ellenőrzéseknek, hozzáadja a `passed_predictions` gyűjteményhez.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Ez egy nagyon egyszerű módja az átfedések eltávolításának, egyszerűen eltávolítva az átfedő pár első elemét. A termelési kódhoz érdemes lenne több logikát hozzáadni, például figyelembe venni a több objektum közötti átfedéseket, vagy ha egy határoló doboz egy másikban található.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Ezután adja hozzá a következő kódot, hogy az elfogadott előrejelzések részleteit elküldje a soros monitorra:
+1. Ezután add hozzá a következő kódot, amely a megfelelt előrejelzések adatait elküldi a soros monitorra:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     }
     ```
 
-    Ez a kód végigmegy az elfogadott előrejelzéseken, és kiírja azok részleteit a soros monitorra.
+    Ez a kód végigmegy a megfelelt előrejelzéseken, és kiírja az adataikat a soros monitorra.
 
-1. Ezután adjon hozzá kódot, amely kiírja a megszámolt elemek számát a soros monitorra:
+1. Ez alá illeszd be a kódot, amely kiírja a megszámolt elemek számát a soros monitorra:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     Serial.println(" stock items.");
     ```
 
-    Ezután elküldhető egy IoT szolgáltatásnak, hogy figyelmeztessen, ha a készletszint alacsony.
+    Ezt ezután elküldheted egy IoT-szolgáltatásnak, amely riasztást küld, ha alacsony a készletszint.
 
-1. Töltse fel és futtassa a kódját. Irányítsa a kamerát a polcon lévő tárgyakra, és nyomja meg a C gombot. Próbálja meg módosítani az `overlap_threshold` értékét, hogy lássa, hogyan hagyja figyelmen kívül az előrejelzéseket.
+1. Töltsd fel és futtasd a kódot. Irányítsd a kamerát egy polcon lévő tárgyakra, majd nyomd meg a C gombot. Próbáld módosítani a `overlap_threshold` értéket, hogy lásd, mely előrejelzéseket hagyja figyelmen kívül a program.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ A fenti képen a határoló dobozok kissé átfedik egymást. Ha ez az átfedés
     Counted 4 stock items.
     ```
 
-> 💁 Ezt a kódot megtalálja a [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) mappában.
+> 💁 Ezt a kódot a [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) mappában találod.
 
-😀 A készletszámláló programja sikeres volt!
+😀 Sikerült elkészítened a készletszámláló programot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

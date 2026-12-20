@@ -1,20 +1,20 @@
-# [Subiectul Lecției]
+# [Lesson Topic]
 
-![Încorporează un videoclip aici](../../../lesson-template/video-url)
+![Încorporați un videoclip aici](../../../lesson-template/video-url)
 
-## [Chestionar înainte de lecție](../../../lesson-template/quiz-url)
+## [Test înainte de curs](../../../lesson-template/quiz-url)
 
-[Descrie ce vom învăța]
+[Describe what we will learn]
 
 ### Introducere
 
-Descrie ce va fi acoperit
+Descrieți ce va fi abordat
 
 > Note
 
 ### Cerințe preliminare
 
-Ce pași ar fi trebuit să fie parcurși înainte de această lecție?
+Ce pași ar fi trebuit parcurși înainte de această lecție?
 
 ### Pregătire
 
@@ -22,35 +22,37 @@ Pași pregătitori pentru a începe această lecție
 
 ---
 
-[Parcurge conținutul în blocuri]
+[Step through content in blocks]
 
-## [Subiectul 1]
+## [Topic 1]
 
 ### Sarcină:
 
-Lucrați împreună pentru a îmbunătăți progresiv baza de cod și pentru a construi proiectul cu cod partajat:
+Colaborați pentru a îmbunătăți treptat baza de cod și a construi proiectul folosind cod comun:
 
 ```html
 code blocks
 ```
 
-✅ Verificare cunoștințe - folosiți acest moment pentru a extinde cunoștințele studenților cu întrebări deschise
+✅ Verificarea cunoștințelor – profitați de acest moment pentru a aprofunda cunoștințele elevilor cu ajutorul unor întrebări deschise
 
-## [Subiectul 2]
+## [Topic 2]
 
-## [Subiectul 3]
+## [Topic 3]
 
-🚀 Provocare: Adăugați o provocare pentru ca studenții să lucreze colaborativ în clasă pentru a îmbunătăți proiectul
+🚀 Provocare: Adăugați o provocare la care elevii să lucreze colaborativ în clasă pentru a îmbunătăți proiectul
 
-Opțional: adăugați o captură de ecran a interfeței lecției finalizate, dacă este cazul
+Opțional: adăugați o captură de ecran a interfeței de utilizare a lecției finalizate, dacă este cazul
 
-## [Chestionar după lecție](../../../lesson-template/quiz-url)
+## [Test după curs](../../../lesson-template/quiz-url)
 
-## Recapitulare și Studiu Individual
+## Recapitulare și studiu individual
 
-**Temă de predat [MM/YY]**: [Numele Temei](assignment.md)
+**Temă de predat [MM/YY]**: [Numele temei](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

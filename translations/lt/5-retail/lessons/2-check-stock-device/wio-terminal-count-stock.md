@@ -1,14 +1,14 @@
-# Skaičiuokite atsargas iš savo IoT įrenginio - Wio Terminal
+# Apskaičiuokite atsargų kiekį naudodami IoT įrenginį – Wio Terminal
 
-Prognozių ir jų ribinių dėžių derinys gali būti naudojamas atsargoms skaičiuoti vaizde.
+Prognozes ir jų ribojimo langelius galima naudoti atsargoms vaizde suskaičiuoti.
 
 ## Atsargų skaičiavimas
 
-![4 pomidorų pastos skardinės su ribinėmis dėžėmis aplink kiekvieną skardinę](../../../../../translated_images/lt/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 pomidorų pastos skardinės, aplink kiekvieną nubrėžtas ribojimo langelis](../../../../../translated_images/lt/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis persidengimas būtų daug didesnis, ribinės dėžės galėtų nurodyti tą patį objektą. Norint teisingai suskaičiuoti objektus, reikia ignoruoti dėžes su reikšmingu persidengimu.
+Kaip matyti aukščiau pateiktame vaizde, ribojimo langeliai šiek tiek persidengia. Jei persidengimas būtų daug didesnis, langeliai galėtų žymėti tą patį objektą. Norint teisingai suskaičiuoti objektus, reikia nepaisyti langelių, kurie gerokai persidengia.
 
-### Užduotis - skaičiuoti atsargas ignoruojant persidengimą
+### Užduotis – suskaičiuoti atsargas nepaisant persidengimų
 
 1. Atidarykite savo `stock-counter` projektą, jei jis dar neatidarytas.
 
@@ -18,9 +18,9 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     const float overlap_threshold = 0.20f;
     ```
 
-    Tai apibrėžia leistiną persidengimo procentą, po kurio ribinės dėžės laikomos tuo pačiu objektu. 0.20 apibrėžia 20% persidengimą.
+    Čia nustatomas leistinas persidengimo procentas, kurį viršijus ribojimo langeliai laikomi žyminčiais tą patį objektą. 0.20 reiškia 20 % persidengimą.
 
-1. Po to, virš `processPredictions` funkcijos, pridėkite šį kodą, kad apskaičiuotumėte persidengimą tarp dviejų stačiakampių:
+1. Po šiuo kodu, o virš `processPredictions` funkcijos pridėkite šį kodą, kad apskaičiuotumėte dviejų stačiakampių persidengimą:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     }
     ```
 
-    Šis kodas apibrėžia `Point` struktūrą, skirtą taškams vaizde saugoti, ir `Rect` struktūrą, skirtą stačiakampiui apibrėžti naudojant viršutinį kairįjį ir apatinį dešinįjį koordinatą. Tada jis apibrėžia `area` funkciją, kuri apskaičiuoja stačiakampio plotą pagal viršutinį kairįjį ir apatinį dešinįjį koordinatą.
+    Šis kodas apibrėžia `Point` struktūrą, skirtą taškams vaizde saugoti, ir `Rect` struktūrą, apibrėžiančią stačiakampį pagal viršutinio kairiojo ir apatinio dešiniojo kampų koordinates. Tada jis apibrėžia `area` funkciją, kuri apskaičiuoja stačiakampio plotą pagal viršutinio kairiojo ir apatinio dešiniojo kampų koordinates.
 
-    Toliau apibrėžiama `overlappingArea` funkcija, kuri apskaičiuoja persidengimo plotą tarp 2 stačiakampių. Jei jie nesusikerta, grąžinama 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Po `overlappingArea` funkcijos deklaruokite funkciją, kuri konvertuoja ribinę dėžę į `Rect`:
+1. Po `overlappingArea` funkcija paskelbkite funkciją, kuri ribojimo langelį konvertuoja į `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     }
     ```
 
-    Ši funkcija paima prognozę iš objektų detektoriaus, ištraukia ribinę dėžę ir naudoja jos reikšmes stačiakampiui apibrėžti. Dešinė pusė apskaičiuojama kaip kairė plius plotis. Apačia apskaičiuojama kaip viršus plius aukštis.
+    Ji gauna objektų detektoriaus prognozę, iš jos ištraukia ribojimo langelį ir, naudodama jo reikšmes, apibrėžia stačiakampį. Dešinysis kraštas apskaičiuojamas prie kairiojo krašto pridėjus plotį. Apatinis kraštas apskaičiuojamas prie viršutinio krašto pridėjus aukštį.
 
-1. Prognozės turi būti lyginamos tarpusavyje, ir jei 2 prognozės turi persidengimą, viršijantį nustatytą ribą, viena iš jų turi būti pašalinta. Persidengimo riba yra procentas, todėl ji turi būti padauginta iš mažiausios ribinės dėžės dydžio, kad būtų patikrinta, ar persidengimas viršija nurodytą ribinės dėžės procentą, o ne viso vaizdo procentą. Pradėkite ištrindami `processPredictions` funkcijos turinį.
+1. Prognozes reikia palyginti tarpusavyje, o jei dvi prognozės persidengia daugiau, nei leidžia nustatyta riba, vieną iš jų reikia pašalinti. Persidengimo riba nurodoma procentais, todėl ją reikia padauginti iš mažesnio ribojimo langelio ploto ir patikrinti, ar persidengimas viršija nurodytą langelio ploto procentą, o ne viso vaizdo procentą. Pirmiausia ištrinkite `processPredictions` funkcijos turinį.
 
-1. Pridėkite šį kodą į tuščią `processPredictions` funkciją:
+1. Į tuščią `processPredictions` funkciją įtraukite šį kodą:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     }
     ```
 
-    Šis kodas deklaruoja vektorių, skirtą saugoti prognozes, kurios nesusikerta. Tada jis pereina per visas prognozes, sukuriant `Rect` iš ribinės dėžės.
+    Šis kodas paskelbia vektorių, kuriame saugomos nepersidengiančios prognozės. Tada jis pereina per visas prognozes ir pagal ribojimo langelį sukuria `Rect` objektą.
 
-    Toliau šis kodas pereina per likusias prognozes, pradedant nuo tos, kuri yra po dabartinės prognozės. Tai sustabdo prognozių lyginimą daugiau nei vieną kartą - kai 1 ir 2 buvo palygintos, nereikia lyginti 2 su 1, tik su 3, 4 ir t.t.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Kiekvienai prognozių porai apskaičiuojamas persidengimo plotas. Tada jis lyginamas su mažiausios ribinės dėžės plotu - jei persidengimas viršija nustatytą ribos procentą mažiausios ribinės dėžės, prognozė pažymima kaip nepriimta. Jei po visų persidengimų palyginimo prognozė praeina patikrinimus, ji pridedama prie `passed_predictions` kolekcijos.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Tai labai paprastas būdas pašalinti persidengimus, tiesiog pašalinant pirmąją iš persidengiančios poros. Produkcijos kode norėtumėte pridėti daugiau logikos, pavyzdžiui, atsižvelgti į persidengimus tarp kelių objektų arba jei viena ribinė dėžė yra kitos ribose.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Po to pridėkite šį kodą, kad išsiųstumėte priimtų prognozių detales į serijinį monitorių:
+1. Tada pridėkite šį kodą, kad į nuoseklųjį monitorių būtų siunčiama informacija apie patikrą praėjusias prognozes:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     }
     ```
 
-    Šis kodas pereina per priimtas prognozes ir spausdina jų detales į serijinį monitorių.
+    Šis kodas pereina per patikrą praėjusias prognozes ir išveda jų informaciją į nuoseklųjį monitorių.
 
-1. Po to pridėkite kodą, kad išspausdintumėte suskaičiuotų objektų skaičių į serijinį monitorių:
+1. Po šiuo kodu pridėkite kodą, kuris į nuoseklųjį monitorių išveda suskaičiuotų objektų skaičių:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     Serial.println(" stock items.");
     ```
 
-    Tai galėtų būti siunčiama į IoT paslaugą, kad būtų pranešta, jei atsargų lygis yra žemas.
+    Tada šią informaciją būtų galima siųsti IoT paslaugai, kad ji įspėtų, jei atsargų kiekis mažas.
 
-1. Įkelkite ir paleiskite savo kodą. Nukreipkite kamerą į objektus lentynoje ir paspauskite C mygtuką. Pabandykite koreguoti `overlap_threshold` reikšmę, kad pamatytumėte ignoruojamas prognozes.
+1. Įkelkite ir paleiskite savo kodą. Nukreipkite kamerą į lentynoje esančius objektus ir paspauskite mygtuką C. Pabandykite pakeisti `overlap_threshold` reikšmę ir pažiūrėkite, kurios prognozės bus ignoruojamos.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Pateiktame paveikslėlyje ribinės dėžės šiek tiek persidengia. Jei šis per
     Counted 4 stock items.
     ```
 
-> 💁 Šį kodą galite rasti [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Jūsų atsargų skaičiavimo programa buvo sėkminga!
+😀 Jūsų atsargų skaičiavimo programa veikia!!
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

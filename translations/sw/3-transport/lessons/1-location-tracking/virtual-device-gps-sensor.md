@@ -1,69 +1,69 @@
-# Soma Data za GPS - Vifaa vya IoT vya Kijumlisha
+# Soma data za GPS - Vifaa pepe vya IoT
 
-Katika sehemu hii ya somo, utaongeza kihisi cha GPS kwenye kifaa chako cha IoT cha kijumlisha, na kusoma thamani kutoka kwake.
+Katika sehemu hii ya somo, utaongeza kihisi cha GPS kwenye kifaa chako pepe cha IoT, na kusoma thamani kutoka humo.
 
-## Vifaa vya Kijumlisha
+## Vifaa pepe
 
-Kifaa cha IoT cha kijumlisha kitatumia kihisi cha GPS kilichosimuliwa ambacho kinapatikana kupitia UART kupitia bandari ya serial.
+Kifaa pepe cha IoT kitatumia kihisi cha GPS kilichoigizwa ambacho kinaweza kufikiwa kupitia UART kwa kutumia mlango wa mfululizo.
 
-Kihisi halisi cha GPS kitakuwa na antena ya kupokea mawimbi ya redio kutoka kwa satelaiti za GPS, na kubadilisha mawimbi ya GPS kuwa data ya GPS. Toleo la kijumlisha linasimulia hili kwa kukuruhusu kuweka latitudo na longitudo, kutuma sentensi za NMEA mbichi, au kupakia faili ya GPX yenye maeneo mengi ambayo yanaweza kurudishwa kwa mfululizo.
+Kihisi halisi cha GPS huwa na antena ya kupokea mawimbi ya redio kutoka kwa setilaiti za GPS, na kubadilisha mawimbi hayo kuwa data za GPS. Toleo pepe huiga hili kwa kukuruhusu kuweka latitudo na longitudo, kutuma sentensi ghafi za NMEA, au kupakia faili ya GPX yenye maeneo mengi yanayoweza kurejeshwa moja baada ya jingine.
 
 > 🎓 Sentensi za NMEA zitajadiliwa baadaye katika somo hili
 
 ### Ongeza kihisi kwenye CounterFit
 
-Ili kutumia kihisi cha GPS cha kijumlisha, unahitaji kuongeza moja kwenye programu ya CounterFit.
+Ili kutumia kihisi pepe cha GPS, unahitaji kuongeza kimoja kwenye programu ya CounterFit
 
 #### Kazi - ongeza kihisi kwenye CounterFit
 
 Ongeza kihisi cha GPS kwenye programu ya CounterFit.
 
-1. Unda programu mpya ya Python kwenye kompyuta yako ndani ya folda inayoitwa `gps-sensor` yenye faili moja inayoitwa `app.py` na mazingira ya kijumlisha ya Python, na ongeza vifurushi vya pip vya CounterFit.
+1. Unda programu mpya ya Python kwenye kompyuta yako katika folda inayoitwa `gps-sensor` yenye faili moja inayoitwa `app.py` na mazingira pepe ya Python, kisha ongeza vifurushi vya pip vya CounterFit.
 
-    > ⚠️ Unaweza kurejelea [maelekezo ya kuunda na kusanidi mradi wa Python wa CounterFit katika somo la 1 ikiwa inahitajika](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Unaweza kurejelea [maagizo ya kuunda na kusanidi mradi wa Python wa CounterFit katika somo la 1 ikihitajika](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Sakinisha kifurushi cha ziada cha Pip ili kusakinisha shim ya CounterFit inayoweza kuzungumza na vihisi vya UART kupitia muunganisho wa serial. Hakikisha unasanikisha hii kutoka kwa terminal yenye mazingira ya kijumlisha yamewashwa.
+1. Sakinisha kifurushi kingine cha Pip ili kusakinisha shim ya CounterFit inayoweza kuwasiliana na vihisi vinavyotumia UART kupitia muunganisho wa mfululizo. Hakikisha unakisakinisha kupitia terminal ambayo mazingira pepe yamewashwa.
 
     ```sh
     pip install counterfit-shims-serial
     ```
 
-1. Hakikisha programu ya wavuti ya CounterFit inaendelea kufanya kazi.
+1. Hakikisha programu ya wavuti ya CounterFit inaendeshwa
 
 1. Unda kihisi cha GPS:
 
-    1. Katika kisanduku cha *Create sensor* kwenye paneli ya *Sensors*, shusha kisanduku cha *Sensor type* na uchague *UART GPS*.
+    1. Katika *kisanduku cha Unda kihisi* kwenye kidirisha cha *Vihisi* kunjuzi ya kisanduku cha *Aina ya kihisi* na uchague *UART GPS*.
 
-    1. Acha *Port* iwe imewekwa kwa */dev/ttyAMA0*
+    1. Acha *Mlango* ukiwa umewekwa kuwa */dev/ttyAMA0*
 
-    1. Chagua kitufe cha **Add** ili kuunda kihisi cha GPS kwenye bandari `/dev/ttyAMA0`.
+    1. Chagua kitufe cha **Ongeza** ili kuunda kihisi cha GPS kwenye mlango `/dev/ttyAMA0`
 
     ![Mipangilio ya kihisi cha GPS](../../../../../translated_images/sw/counterfit-create-gps-sensor.6385dc9357d85ad1.webp)
 
-    Kihisi cha GPS kitaundwa na kitaonekana kwenye orodha ya vihisi.
+    Kihisi cha GPS kitaundwa na kuonekana kwenye orodha ya vihisi.
 
-    ![Kihisi cha GPS kimeundwa](../../../../../translated_images/sw/counterfit-gps-sensor.3fbb15af0a536756.webp)
+    ![Kihisi cha GPS kilichoundwa](../../../../../translated_images/sw/counterfit-gps-sensor.3fbb15af0a536756.webp)
 
-## Programu ya Kihisi cha GPS
+## Panga kihisi cha GPS
 
-Kifaa cha IoT cha kijumlisha sasa kinaweza kupangwa kutumia kihisi cha GPS cha kijumlisha.
+Kifaa pepe cha IoT sasa kinaweza kupangwa ili kitumie kihisi pepe cha GPS.
 
 ### Kazi - panga kihisi cha GPS
 
 Panga programu ya kihisi cha GPS.
 
-1. Hakikisha programu ya `gps-sensor` imefunguliwa kwenye VS Code.
+1. Hakikisha kwamba `gps-sensor` programu imefunguliwa katika VS Code
 
-1. Fungua faili ya `app.py`.
+1. Fungua `app.py` faili
 
-1. Ongeza msimbo ufuatao juu ya `app.py` ili kuunganisha programu na CounterFit:
+1. Ongeza msimbo ufuatao mwanzoni mwa `app.py` ili kuunganisha programu na CounterFit:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Ongeza msimbo ufuatao chini ya huu ili kuingiza maktaba zinazohitajika, ikijumuisha maktaba ya bandari ya serial ya CounterFit:
+1. Ongeza msimbo ufuatao hapa chini ili kuleta baadhi ya maktaba zinazohitajika, ikiwemo maktaba ya mlango wa mfululizo wa CounterFit:
 
     ```python
     import time
@@ -72,9 +72,9 @@ Panga programu ya kihisi cha GPS.
     serial = counterfit_shims_serial.Serial('/dev/ttyAMA0')
     ```
 
-    Msimbo huu unaingiza moduli ya `serial` kutoka kwenye kifurushi cha Pip cha `counterfit_shims_serial`. Kisha inaunganisha na bandari ya serial `/dev/ttyAMA0` - hii ni anwani ya bandari ya serial ambayo kihisi cha GPS cha kijumlisha hutumia kwa bandari yake ya UART.
+    Msimbo huu huleta moduli ya `serial` kutoka kwenye kifurushi cha `counterfit_shims_serial` Pip. Kisha huunganisha kwenye `/dev/ttyAMA0` mlango wa mfululizo - hii ndiyo anwani ya mlango wa mfululizo ambao kihisi pepe cha GPS hutumia kwa mlango wake wa UART.
 
-1. Ongeza msimbo ufuatao chini ya huu ili kusoma kutoka kwenye bandari ya serial na kuchapisha thamani kwenye console:
+1. Ongeza msimbo ufuatao hapa chini ili kusoma kutoka kwenye mlango wa mfululizo na kuchapisha thamani kwenye dashibodi:
 
     ```python
     def print_gps_data(line):
@@ -90,46 +90,48 @@ Panga programu ya kihisi cha GPS.
         time.sleep(1)
     ```
 
-    Kazi inayoitwa `print_gps_data` inafafanuliwa ambayo inachapisha mstari uliopitishwa kwake kwenye console.
+    Kazi inayoitwa `print_gps_data` imefafanuliwa; huchapisha kwenye dashibodi mstari unaopitishwa kwake.
 
-    Kisha msimbo unazunguka milele, ukisoma mistari mingi ya maandishi kadri inavyoweza kutoka kwenye bandari ya serial katika kila mzunguko. Inaita kazi ya `print_gps_data` kwa kila mstari.
+    Next the code loops forever, reading as many lines of text as it can from the serial port in each loop. It calls the `print_gps_data` function for each line.
 
-    Baada ya data yote kusomwa, mzunguko unalala kwa sekunde 1, kisha unajaribu tena.
+    After all the data has been read, the loop sleeps for 1 second, then tries again.
 
-1. Endesha msimbo huu, ukihakikisha unatumia terminal tofauti na ile ambayo programu ya CounterFit inaendelea kufanya kazi, ili programu ya CounterFit iendelee kufanya kazi.
+1. Endesha msimbo huu, ukihakikisha unatumia terminal tofauti na ile inayoendesha programu ya CounterFit, ili programu ya CounterFit iendelee kufanya kazi.
 
-1. Kutoka kwenye programu ya CounterFit, badilisha thamani ya kihisi cha GPS. Unaweza kufanya hivi kwa njia moja kati ya hizi:
+1. Katika programu ya CounterFit, badilisha thamani ya kihisi cha GPS. Unaweza kufanya hivi kwa mojawapo ya njia zifuatazo:
 
-    * Weka **Source** kuwa `Lat/Lon`, na weka latitudo, longitudo, na idadi ya satelaiti zinazotumika kupata GPS fix. Thamani hii itatumwa mara moja tu, kwa hivyo angalia kisanduku cha **Repeat** ili data irudiwe kila sekunde.
+    * Weka **Chanzo** kuwa `Lat/Lon`, kisha weka latitudo, longitudo na idadi ya setilaiti zinazotumika kupata kipimo sahihi cha GPS. Thamani hii itatumwa mara moja tu, kwa hivyo chagua kisanduku cha **Rudia** ili data ijirudie kila sekunde.
 
-      ![Kihisi cha GPS kikiwa na lat lon kimechaguliwa](../../../../../translated_images/sw/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
+      ![Kihisi cha GPS kikiwa na latitudo na longitudo vilivyochaguliwa](../../../../../translated_images/sw/counterfit-gps-sensor-latlon.008c867d75464fbe.webp)
 
-    * Weka **Source** kuwa `NMEA` na ongeza sentensi za NMEA kwenye kisanduku cha maandishi. Thamani hizi zote zitatumwa, na kuchelewa kwa sekunde 1 kabla ya kila sentensi mpya ya GGA (position fix) kusomwa.
+    * Weka **Chanzo** kuwa `NMEA` na uongeze baadhi ya sentensi za NMEA kwenye kisanduku cha maandishi. Thamani hizi zote zitatumwa, kukiwa na ucheleweshaji wa sekunde 1 kabla ya kila sentensi mpya ya GGA (kipimo sahihi cha nafasi) kusomwa.
 
-      ![Kihisi cha GPS kikiwa na sentensi za NMEA zimewekwa](../../../../../translated_images/sw/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
+      ![Kihisi cha GPS kikiwa na sentensi za NMEA zilizowekwa](../../../../../translated_images/sw/counterfit-gps-sensor-nmea.c62eea442171e17e.webp)
 
-      Unaweza kutumia zana kama [nmeagen.org](https://www.nmeagen.org) kuzalisha sentensi hizi kwa kuchora kwenye ramani. Thamani hizi zitatumwa mara moja tu, kwa hivyo angalia kisanduku cha **Repeat** ili data irudiwe sekunde moja baada ya yote kutumwa.
+      Unaweza kutumia zana kama vile [nmeagen.org](https://www.nmeagen.org) kutengeneza sentensi hizi kwa kuchora kwenye ramani. Thamani hizi zitatumwa mara moja tu, kwa hivyo chagua kisanduku cha **Rudia** ili data ijirudie sekunde moja baada ya yote kutumwa.
 
-    * Weka **Source** kuwa faili ya GPX, na pakia faili ya GPX yenye maeneo ya njia. Unaweza kupakua faili za GPX kutoka kwa tovuti maarufu za ramani na kupanda mlima, kama [AllTrails](https://www.alltrails.com/). Faili hizi zina maeneo mengi ya GPS kama njia, na kihisi cha GPS kitarudisha kila eneo jipya kwa vipindi vya sekunde 1.
+    * Weka **Chanzo** kuwa faili ya GPX, kisha upakie faili ya GPX yenye maeneo ya njia. Unaweza kupakua faili za GPX kutoka kwenye tovuti nyingi maarufu za ramani na matembezi, kama vile [AllTrails](https://www.alltrails.com/). Faili hizi huwa na maeneo mengi ya GPS yanayounda njia, na kihisi cha GPS kitarejesha kila eneo jipya kwa vipindi vya sekunde 1.
 
-      ![Kihisi cha GPS kikiwa na faili ya GPX imewekwa](../../../../../translated_images/sw/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
+      ![Kihisi cha GPS kikiwa na faili ya GPX iliyowekwa](../../../../../translated_images/sw/counterfit-gps-sensor-gpxfile.8310b063ce8a425c.webp)
 
-      Thamani hizi zitatumwa mara moja tu, kwa hivyo angalia kisanduku cha **Repeat** ili data irudiwe sekunde moja baada ya yote kutumwa.
+      Thamani hizi zitatumwa mara moja tu, kwa hivyo chagua kisanduku cha **Rudia** ili data ijirudie sekunde moja baada ya yote kutumwa.
 
-    Mara tu unapopanga mipangilio ya GPS, chagua kitufe cha **Set** ili kuhifadhi thamani hizi kwenye kihisi.
+    Baada ya kusanidi mipangilio ya GPS, chagua kitufe cha **Weka** ili kuthibitisha thamani hizi kwenye kihisi.
 
-1. Utaona matokeo ghafi kutoka kwa kihisi cha GPS, kitu kama hiki:
+1. Utaona matokeo ghafi kutoka kwa kihisi cha GPS, yanayofanana na yafuatayo:
 
     ```output
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     $GNGGA,020604.001,4738.538654,N,12208.341758,W,1,3,,164.7,M,-17.1,M,,*67
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-gps/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps/virtual-device) .
 
-😀 Programu yako ya kihisi cha GPS imefanikiwa!
+😀 Programu yako ya kihisi cha GPS imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

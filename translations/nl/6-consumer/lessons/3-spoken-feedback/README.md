@@ -1,6 +1,6 @@
 # Stel een timer in en geef gesproken feedback
 
-![Een schetsmatige samenvatting van deze les](../../../../../translated_images/nl/lesson-23.f38483e1d4df4828.webp)
+![Een sketchnote-overzicht van deze les](../../../../../translated_images/nl/lesson-23.f38483e1d4df4828.webp)
 
 > Sketchnote door [Nitya Narasimhan](https://github.com/nitya). Klik op de afbeelding voor een grotere versie.
 
@@ -8,29 +8,29 @@
 
 [Quiz voorafgaand aan de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/45)
 
-## Introductie
+## Inleiding
 
-Slimme assistenten zijn geen eenrichtingscommunicatieapparaten. Je spreekt tegen ze, en ze reageren:
+Slimme assistenten zijn geen apparaten voor eenrichtingscommunicatie. Je spreekt tegen ze en ze reageren:
 
-"Alexa, stel een timer in van 3 minuten"
+"Alexa, stel een timer van 3 minuten in"
 
 "Oké, je timer is ingesteld op 3 minuten"
 
-In de afgelopen 2 lessen heb je geleerd hoe je spraak kunt omzetten in tekst en vervolgens een verzoek om een timer in te stellen uit die tekst kunt halen. In deze les leer je hoe je de timer instelt op het IoT-apparaat, de gebruiker bevestigt met gesproken woorden dat de timer is ingesteld, en hen waarschuwt wanneer de timer is afgelopen.
+In de afgelopen 2 lessen heb je geleerd hoe je spraak omzet in tekst en vervolgens uit die tekst een verzoek haalt om een timer in te stellen. In deze les leer je hoe je de timer instelt op het IoT-apparaat, hoe je de gebruiker met gesproken woorden bevestigt dat de timer is ingesteld en hoe je diegene waarschuwt wanneer de timer is afgelopen.
 
 In deze les behandelen we:
 
-* [Tekst naar spraak](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [De timer instellen](../../../../../6-consumer/lessons/3-spoken-feedback)
-* [Tekst omzetten naar spraak](../../../../../6-consumer/lessons/3-spoken-feedback)
+* [Tekst-naar-spraak](#text-to-speech)
+* [De timer instellen](#set-the-timer)
+* [Tekst omzetten naar spraak](#convert-text-to-speech)
 
-## Tekst naar spraak
+## Tekst-naar-spraak
 
-Tekst naar spraak, zoals de naam al aangeeft, is het proces van het omzetten van tekst in audio die de tekst als gesproken woorden bevat. Het basisprincipe is om de woorden in de tekst op te splitsen in hun samenstellende klanken (bekend als fonemen) en audio voor die klanken samen te voegen, hetzij met vooraf opgenomen audio, hetzij met audio die door AI-modellen wordt gegenereerd.
+Tekst-naar-spraak is, zoals de naam al aangeeft, het proces waarbij tekst wordt omgezet in audio waarin de tekst als gesproken woorden te horen is. Het basisprincipe is om de woorden in de tekst op te splitsen in de afzonderlijke klanken (die fonemen worden genoemd), en audio voor die klanken aan elkaar te plakken, met behulp van vooraf opgenomen audio of audio die door AI-modellen is gegenereerd.
 
-![De drie fasen van typische tekst-naar-spraak-systemen](../../../../../translated_images/nl/tts-overview.193843cf3f5ee09f.webp)
+![De drie fasen van gebruikelijke tekst-naar-spraaksystemen](../../../../../translated_images/nl/tts-overview.193843cf3f5ee09f.webp)
 
-Tekst-naar-spraak-systemen hebben doorgaans 3 fasen:
+Tekst-naar-spraaksystemen bestaan doorgaans uit 3 fasen:
 
 * Tekstanalyse
 * Taalkundige analyse
@@ -38,56 +38,56 @@ Tekst-naar-spraak-systemen hebben doorgaans 3 fasen:
 
 ### Tekstanalyse
 
-Tekstanalyse houdt in dat de gegeven tekst wordt omgezet in woorden die kunnen worden gebruikt om spraak te genereren. Bijvoorbeeld, als je "Hallo wereld" omzet, is er geen tekstanalyse nodig; de twee woorden kunnen direct worden omgezet in spraak. Als je echter "1234" hebt, moet dit mogelijk worden omgezet in de woorden "Duizend tweehonderd vierendertig" of "Eén, twee, drie, vier", afhankelijk van de context. Voor "Ik heb 1234 appels" zou het "Duizend tweehonderd vierendertig" zijn, maar voor "Het kind telde 1234" zou het "Eén, twee, drie, vier" zijn.
+Bij tekstanalyse wordt de aangeleverde tekst omgezet in woorden die kunnen worden gebruikt om spraak te genereren. Als je bijvoorbeeld "Hello world" omzet, is er geen tekstanalyse nodig: de twee woorden kunnen direct worden omgezet in spraak. Als je echter "1234" hebt, moet dit mogelijk worden omgezet in de woorden "One thousand, two hundred thirty four" of "One, two, three, four", afhankelijk van de context. Bij "I have 1234 apples" wordt het "One thousand, two hundred thirty four", maar bij "The child counted 1234" wordt het "One, two, three, four".
 
-De woorden die worden gecreëerd variëren niet alleen per taal, maar ook per regio binnen die taal. Bijvoorbeeld, in Amerikaans Engels is 120 "One hundred twenty", terwijl het in Brits Engels "One hundred and twenty" is, met het gebruik van "and" na de honderden.
+De woorden die worden gevormd, verschillen niet alleen per taal, maar ook per regio waarin die taal wordt gesproken. In Amerikaans Engels is 120 bijvoorbeeld "One hundred twenty", terwijl het in Brits Engels "One hundred and twenty" is, met "and" na de honderdtallen.
 
-✅ Andere voorbeelden die tekstanalyse vereisen zijn "in" als afkorting van inch, en "st" als afkorting van saint en street. Kun je andere voorbeelden bedenken in jouw taal van woorden die dubbelzinnig zijn zonder context?
+✅ Enkele andere voorbeelden die tekstanalyse vereisen, zijn "in" als afkorting van inch en "st" als afkorting van saint en street. Kun je in jouw taal andere voorbeelden bedenken van woorden die zonder context dubbelzinnig zijn?
 
-Zodra de woorden zijn gedefinieerd, worden ze doorgestuurd voor taalkundige analyse.
+Zodra de woorden zijn bepaald, worden ze doorgestuurd voor taalkundige analyse.
 
 ### Taalkundige analyse
 
-Taalkundige analyse breekt de woorden op in fonemen. Fonemen zijn gebaseerd op niet alleen de letters die worden gebruikt, maar ook de andere letters in het woord. Bijvoorbeeld, in het Engels is de 'a'-klank in 'car' en 'care' verschillend. De Engelse taal heeft 44 verschillende fonemen voor de 26 letters in het alfabet, sommige gedeeld door verschillende letters, zoals hetzelfde foneem dat wordt gebruikt aan het begin van 'circle' en 'serpent'.
+Bij taalkundige analyse worden de woorden opgesplitst in fonemen. Fonemen zijn niet alleen gebaseerd op de gebruikte letters, maar ook op de andere letters in het woord. In het Engels klinkt de 'a' in 'car' bijvoorbeeld anders dan in 'care'. Het Engels heeft 44 verschillende fonemen voor de 26 letters van het alfabet; sommige letters delen een foneem, zoals het foneem aan het begin van 'circle' en 'serpent'.
 
-✅ Doe wat onderzoek: Wat zijn de fonemen voor jouw taal?
+✅ Doe wat onderzoek: wat zijn de fonemen in jouw taal?
 
-Zodra de woorden zijn omgezet in fonemen, hebben deze fonemen aanvullende gegevens nodig om intonatie te ondersteunen, waarbij de toon of duur wordt aangepast afhankelijk van de context. Een voorbeeld is dat in het Engels een verhoogde toonhoogte kan worden gebruikt om een zin om te zetten in een vraag, waarbij een verhoogde toonhoogte voor het laatste woord een vraag impliceert.
+Zodra de woorden zijn omgezet in fonemen, hebben deze fonemen aanvullende gegevens nodig om de intonatie te bepalen, waarbij toonhoogte of duur afhankelijk van de context wordt aangepast. In het Engels kan een stijgende toonhoogte bijvoorbeeld worden gebruikt om van een zin een vraag te maken; een hogere toonhoogte bij het laatste woord duidt op een vraag.
 
-Bijvoorbeeld - de zin "You have an apple" is een verklaring dat je een appel hebt. Als de toonhoogte aan het einde stijgt, toenemend voor het woord "apple", wordt het de vraag "You have an apple?", waarbij wordt gevraagd of je een appel hebt. De taalkundige analyse moet het vraagteken aan het einde gebruiken om te beslissen om de toonhoogte te verhogen.
+De zin "You have an apple" is bijvoorbeeld een mededeling dat je een appel hebt. Als de toonhoogte aan het einde stijgt en bij het woord apple hoger wordt, verandert de zin in de vraag "You have an apple?", waarmee wordt gevraagd of je een appel hebt. De taalkundige analyse moet het vraagteken aan het einde gebruiken om te bepalen dat de toonhoogte moet stijgen.
 
-Zodra de fonemen zijn gegenereerd, kunnen ze worden doorgestuurd voor golfvormgeneratie om de audio-output te produceren.
+Zodra de fonemen zijn gegenereerd, kunnen ze worden doorgestuurd voor golfvormgeneratie om de audio-uitvoer te produceren.
 
 ### Golfvormgeneratie
 
-De eerste elektronische tekst-naar-spraak-systemen gebruikten enkele audio-opnames voor elk foneem, wat leidde tot zeer monotone, robotachtige stemmen. De taalkundige analyse zou fonemen produceren, deze zouden worden geladen uit een database van geluiden en aan elkaar worden gekoppeld om de audio te maken.
+De eerste elektronische tekst-naar-spraaksystemen gebruikten afzonderlijke audio-opnamen voor elk foneem, wat leidde tot zeer monotone, robotachtig klinkende stemmen. De taalkundige analyse leverde fonemen op, die vervolgens uit een geluidsdatabase werden geladen en aan elkaar geplakt om audio te maken.
 
-✅ Doe wat onderzoek: Zoek enkele audio-opnames van vroege spraaksynthesesystemen. Vergelijk ze met moderne spraaksynthese, zoals die wordt gebruikt in slimme assistenten.
+✅ Doe wat onderzoek: zoek audio-opnamen van vroege spraaksynthesesystemen. Vergelijk die met moderne spraaksynthese, zoals die in slimme assistenten wordt gebruikt.
 
-Modernere golfvormgeneratie maakt gebruik van ML-modellen die zijn gebouwd met behulp van deep learning (zeer grote neurale netwerken die op een vergelijkbare manier werken als neuronen in de hersenen) om meer natuurlijk klinkende stemmen te produceren die niet te onderscheiden zijn van menselijke stemmen.
+Bij modernere golfvormgeneratie worden ML-modellen gebruikt die zijn gebouwd met deep learning (zeer grote neurale netwerken die op een vergelijkbare manier werken als neuronen in de hersenen) om natuurlijker klinkende stemmen te produceren die niet van menselijke stemmen te onderscheiden zijn.
 
-> 💁 Sommige van deze ML-modellen kunnen opnieuw worden getraind met behulp van transfer learning om te klinken als echte mensen. Dit betekent dat het gebruik van stem als een beveiligingssysteem, iets wat banken steeds vaker proberen, geen goed idee meer is, omdat iedereen met een opname van een paar minuten van jouw stem jou kan imiteren.
+> 💁 Sommige van deze ML-modellen kunnen met transfer learning opnieuw worden getraind om als echte mensen te klinken. Dat betekent dat stem als beveiligingssysteem geen goed idee meer is — iets wat banken steeds vaker proberen toe te passen — omdat iedereen met een opname van een paar minuten van je stem zich als jou kan voordoen.
 
-Deze grote ML-modellen worden getraind om alle drie de stappen te combineren tot end-to-end spraaksynthesizers.
+Deze grote ML-modellen worden getraind om alle drie de stappen te combineren in end-to-end spraaksynthesizers.
 
 ## De timer instellen
 
-Om de timer in te stellen, moet je IoT-apparaat de REST-eindpunt aanroepen die je hebt gemaakt met serverloze code, en vervolgens het resulterende aantal seconden gebruiken om een timer in te stellen.
+Om de timer in te stellen, moet je IoT-apparaat het REST-eindpunt aanroepen dat je met serverless code hebt gemaakt en vervolgens het verkregen aantal seconden gebruiken om een timer in te stellen.
 
-### Taak - roep de serverloze functie aan om de tijd van de timer te verkrijgen
+### Opdracht - de serverless functie aanroepen om de timerduur op te halen
 
-Volg de relevante gids om het REST-eindpunt aan te roepen vanaf je IoT-apparaat en stel een timer in voor de vereiste tijd:
+Volg de relevante handleiding om het REST-eindpunt vanaf je IoT-apparaat aan te roepen en een timer voor de benodigde tijd in te stellen:
 
 * [Arduino - Wio Terminal](wio-terminal-set-timer.md)
-* [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-set-timer.md)
+* [Computer met één printplaat - Raspberry Pi/Virtueel IoT-apparaat](single-board-computer-set-timer.md)
 
 ## Tekst omzetten naar spraak
 
-Dezelfde spraakservice die je gebruikte om spraak om te zetten naar tekst kan worden gebruikt om tekst terug om te zetten naar spraak, en dit kan worden afgespeeld via een luidspreker op je IoT-apparaat. De tekst die moet worden omgezet wordt naar de spraakservice gestuurd, samen met het type audio dat nodig is (zoals de samplefrequentie), en binaire gegevens die de audio bevatten worden geretourneerd.
+Dezelfde spraakservice die je hebt gebruikt om spraak naar tekst om te zetten, kan ook worden gebruikt om tekst weer naar spraak om te zetten. Die spraak kan vervolgens via een luidspreker op je IoT-apparaat worden afgespeeld. De om te zetten tekst wordt samen met het gewenste type audio naar de spraakservice gestuurd (zoals de samplefrequentie), waarna binaire gegevens met de audio worden teruggestuurd.
 
-Wanneer je dit verzoek verzendt, doe je dit met behulp van *Speech Synthesis Markup Language* (SSML), een XML-gebaseerde opmaaktaal voor spraaksynthesetoepassingen. Dit definieert niet alleen de tekst die moet worden omgezet, maar ook de taal van de tekst, de stem die moet worden gebruikt, en kan zelfs worden gebruikt om snelheid, volume en toonhoogte te definiëren voor sommige of alle woorden in de tekst.
+Wanneer je dit verzoek verstuurt, gebruik je *Speech Synthesis Markup Language* (SSML), een op XML gebaseerde opmaaktaal voor spraaksynthesetoepassingen. Hiermee bepaal je niet alleen de tekst die moet worden omgezet, maar ook de taal van de tekst en de te gebruiken stem. Je kunt er zelfs de snelheid, het volume en de toonhoogte van sommige of alle woorden in de tekst mee instellen.
 
-Bijvoorbeeld, deze SSML definieert een verzoek om de tekst "Je timer van 3 minuten en 5 seconden is ingesteld" om te zetten naar spraak met een Britse Engelse stem genaamd `en-GB-MiaNeural`.
+In dit voorbeeld definieert deze SSML een verzoek om de tekst "Your 3 minute 5 second time has been set" om te zetten naar spraak met een Brits-Engelse stem genaamd `en-GB-MiaNeural`
 
 ```xml
 <speak version='1.0' xml:lang='en-GB'>
@@ -97,37 +97,39 @@ Bijvoorbeeld, deze SSML definieert een verzoek om de tekst "Je timer van 3 minut
 </speak>
 ```
 
-> 💁 De meeste tekst-naar-spraak-systemen hebben meerdere stemmen voor verschillende talen, met relevante accenten zoals een Britse Engelse stem met een Engels accent en een Nieuw-Zeelandse Engelse stem met een Nieuw-Zeelands accent.
+> 💁 De meeste tekst-naar-spraaksystemen hebben meerdere stemmen voor verschillende talen, met bijbehorende accenten, zoals een Brits-Engelse stem met een Engels accent en een Nieuw-Zeelands-Engelse stem met een Nieuw-Zeelands accent.
 
-### Taak - tekst omzetten naar spraak
+### Opdracht - tekst omzetten naar spraak
 
-Werk door de relevante gids om tekst om te zetten naar spraak met je IoT-apparaat:
+Volg de relevante handleiding om met je IoT-apparaat tekst om te zetten naar spraak:
 
 * [Arduino - Wio Terminal](wio-terminal-text-to-speech.md)
-* [Single-board computer - Raspberry Pi](pi-text-to-speech.md)
-* [Single-board computer - Virtual device](virtual-device-text-to-speech.md)
+* [Computer met één printplaat - Raspberry Pi](pi-text-to-speech.md)
+* [Computer met één printplaat - virtueel apparaat](virtual-device-text-to-speech.md)
 
 ---
 
 ## 🚀 Uitdaging
 
-SSML heeft manieren om te veranderen hoe woorden worden uitgesproken, zoals het toevoegen van nadruk op bepaalde woorden, het toevoegen van pauzes, of het veranderen van toonhoogte. Probeer enkele van deze uit door verschillende SSML vanaf je IoT-apparaat te verzenden en de output te vergelijken. Je kunt meer lezen over SSML, inclusief hoe je kunt veranderen hoe woorden worden uitgesproken, in de [Speech Synthesis Markup Language (SSML) Version 1.1 specificatie van het World Wide Web consortium](https://www.w3.org/TR/speech-synthesis11/).
+Met SSML kun je veranderen hoe woorden worden uitgesproken, bijvoorbeeld door bepaalde woorden te benadrukken, pauzes toe te voegen of de toonhoogte te veranderen. Probeer dit eens uit door verschillende SSML-verzoeken vanaf je IoT-apparaat te versturen en de uitvoer te vergelijken. Meer over SSML en over hoe je de uitspraak van woorden kunt aanpassen, lees je in de [Speech Synthesis Markup Language (SSML) specificatie versie 1.1 van het World Wide Web Consortium](https://www.w3.org/TR/speech-synthesis11/).
 
-## Quiz na de les
+## Quiz na afloop van de les
 
-[Quiz na de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
+[Quiz na afloop van de les](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/46)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-* Lees meer over spraaksynthese op de [spraaksynthesepagina op Wikipedia](https://wikipedia.org/wiki/Speech_synthesis)
-* Lees meer over manieren waarop criminelen spraaksynthese gebruiken om te stelen in het [nepstemmen 'helpen cybercriminelen geld te stelen' verhaal op BBC nieuws](https://www.bbc.com/news/technology-48908736)
-* Leer meer over de risico's voor stemacteurs van gesynthetiseerde versies van hun stemmen in het [dit TikTok-rechtszaak benadrukt hoe AI stemacteurs benadeelt artikel op Vice](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
+* Lees meer over spraaksynthese op de [Wikipedia-pagina over spraaksynthese](https://wikipedia.org/wiki/Speech_synthesis)
+* Lees meer over manieren waarop criminelen spraaksynthese gebruiken om geld te stelen in het [BBC News-artikel 'fake voices help cyber crooks steal cash'](https://www.bbc.com/news/technology-48908736)
+* Lees meer over de risico's voor stemacteurs van gesynthetiseerde versies van hun stemmen in het [Vice-artikel 'this TikTok lawsuit is highlighting how AI is screwing over voice actors'](https://www.vice.com/en/article/z3xqwj/this-tiktok-lawsuit-is-highlighting-how-ai-is-screwing-over-voice-actors)
 
 ## Opdracht
 
-[Annuleer de timer](assignment.md)
+[De timer annuleren](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

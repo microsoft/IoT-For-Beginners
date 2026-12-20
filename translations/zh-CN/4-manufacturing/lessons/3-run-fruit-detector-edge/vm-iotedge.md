@@ -1,12 +1,12 @@
 # 创建运行 IoT Edge 的虚拟机
 
-在 Azure 中，你可以创建一台虚拟机——一台云端的计算机，你可以根据自己的需求进行配置并运行自己的软件。
+在 Azure 中，你可以创建虚拟机——也就是云中的一台计算机，你可以按照自己的意愿进行配置，并在上面运行自己的软件。
 
-> 💁 你可以在 [维基百科的虚拟机页面](https://wikipedia.org/wiki/Virtual_machine) 上了解更多关于虚拟机的信息。
+> 💁 你可以在以下页面阅读有关虚拟机的更多信息： [维基百科上的虚拟机页面](https://wikipedia.org/wiki/Virtual_machine).
 
 ## 任务 - 设置 IoT Edge 虚拟机
 
-1. 运行以下命令来创建一台已经预装了 Azure IoT Edge 的虚拟机：
+1. 运行以下命令，创建一台已预装 Azure IoT Edge 的 VM：
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    将 `<vm_name>` 替换为这台虚拟机的名称。这个名称需要在全球范围内唯一，因此可以使用类似 `fruit-quality-detector-vm-` 的名称，并在后面加上你的名字或其他值。
+    将 `<vm_name>` 替换为这台虚拟机的名称。名称必须全局唯一，因此可以使用类似 `fruit-quality-detector-vm-` 的名称，并在末尾加上你的名字或其他值。
 
-    将 `<username>` 和 `<password>` 替换为用于登录虚拟机的用户名和密码。这些需要相对安全，因此不能使用类似 admin/password 的简单组合。
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    将 `<connection_string>` 替换为 `fruit-quality-detector-edge` IoT Edge 设备的连接字符串。
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    这将创建一台配置为 `DS1 v2` 的虚拟机。这些类别表示机器的性能，也决定了其成本。这台虚拟机有 1 个 CPU 和 3.5GB 的内存。
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 你可以在 [Azure 虚拟机定价指南](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn) 上查看这些虚拟机的当前定价。
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    一旦虚拟机创建完成，IoT Edge 运行时将自动安装，并配置为连接到你的 IoT Hub，作为你的 `fruit-quality-detector-edge` 设备。
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. 你需要虚拟机的 IP 地址或 DNS 名称来从中调用图像分类器。运行以下命令获取这些信息：
+1. 你需要 VM 的 IP 地址或 DNS 名称，才能从该 VM 调用图像分类器。运行以下命令获取这些信息：
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -41,9 +41,9 @@
 
     复制 `PublicIps` 字段或 `Fqdns` 字段的值。
 
-1. 虚拟机是需要花费费用的。截至撰写本文时，一台 DS1 虚拟机的费用大约是每小时 $0.06。为了节省成本，你应该在不使用虚拟机时将其关闭，并在完成项目后删除它。
+1. VM 需要付费。截至本文撰写时，DS1 VM 的费用约为 $0.06 美元/小时。为降低成本，不使用 VM 时应将其关闭，完成此项目后则应将其删除。
 
-    你可以配置虚拟机在每天的某个时间自动关闭。如果你忘记手动关闭，它将确保你不会被计费超过自动关闭的时间。使用以下命令设置自动关闭：
+    你可以将 VM 配置为每天在特定时间自动关闭。这样，即使你忘记关闭它，计费时间也不会超过自动关闭前的时长。使用以下命令进行设置：
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -53,9 +53,9 @@
 
     将 `<vm_name>` 替换为你的虚拟机名称。
 
-    将 `<shutdown_time_utc>` 替换为你希望虚拟机关闭的 UTC 时间，使用 4 位数字表示为 HHMM。例如，如果你希望在 UTC 时间午夜关闭，可以设置为 `0000`。如果是美国西海岸的晚上 7:30，则使用 `0230`（美国西海岸的晚上 7:30 是 UTC 时间的凌晨 2:30）。
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. 你的图像分类器将在这个边缘设备上运行，监听 80 端口（标准 HTTP 端口）。默认情况下，虚拟机的入站端口是被阻止的，因此你需要启用 80 端口。端口是在网络安全组上启用的，因此首先需要知道虚拟机的网络安全组名称，可以通过以下命令找到：
+1. 你的图像分类器将在此边缘设备上运行，并在端口 80 上侦听 (标准 HTTP 端口)。默认情况下，虚拟机的入站端口处于阻止状态，因此你需要启用端口 80。端口是在网络安全组中启用的，所以你首先需要知道 VM 的网络安全组名称，可以使用以下命令查找：
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
@@ -64,7 +64,7 @@
 
     复制 `Name` 字段的值。
 
-1. 运行以下命令，为网络安全组添加一条规则以打开 80 端口：
+1. 运行以下命令，将一条规则添加到网络安全组，以开放端口 80：
 
     ```sh
     az network nsg rule create \
@@ -76,11 +76,11 @@
                         --nsg-name <nsg name>
     ```
 
-    将 `<nsg name>` 替换为上一步中获取的网络安全组名称。
+    将 `<nsg name>` 替换为上一步中的网络安全组名称。
 
-### 任务 - 管理虚拟机以降低成本
+### 任务 - 管理 VM 以降低成本
 
-1. 当你不使用虚拟机时，应该将其关闭。使用以下命令关闭虚拟机：
+1. 不使用 VM 时，应将其关闭。使用以下命令关闭 VM：
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
@@ -89,9 +89,9 @@
 
     将 `<vm_name>` 替换为你的虚拟机名称。
 
-    > 💁 还有一个 `az vm stop` 命令可以停止虚拟机，但它会保留计算资源分配给你，因此你仍然需要支付与运行状态相同的费用。
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. 要重新启动虚拟机，使用以下命令：
+1. 要重启 VM，请使用以下命令：
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
@@ -100,5 +100,9 @@
 
     将 `<vm_name>` 替换为你的虚拟机名称。
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。因使用本翻译而引起的任何误解或误读，我们概不负责。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

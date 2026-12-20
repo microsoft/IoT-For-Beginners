@@ -1,32 +1,32 @@
-# Zamanlayıcı Ayarla - Sanal IoT Donanımı ve Raspberry Pi
+# Zamanlayıcı ayarlama - Sanal IoT Donanımı ve Raspberry Pi
 
-Bu dersin bu bölümünde, konuşmayı anlamak için sunucusuz kodunuzu çağıracak ve sonuçlara göre sanal IoT cihazınızda veya Raspberry Pi'de bir zamanlayıcı ayarlayacaksınız.
+Dersin bu bölümünde, konuşmayı anlamak ve sonuçlara göre sanal IoT cihazınızda veya Raspberry Pi'nizde bir zamanlayıcı ayarlamak için sunucusuz kodunuzu çağıracaksınız.
 
-## Zamanlayıcı Ayarla
+## Zamanlayıcı ayarlama
 
-Konuşmadan metne dönüşüm çağrısından gelen metin, LUIS tarafından işlenmesi için sunucusuz kodunuza gönderilmelidir ve zamanlayıcı için saniye sayısı geri alınmalıdır. Bu saniye sayısı, bir zamanlayıcı ayarlamak için kullanılabilir.
+Konuşmayı metne dönüştürme çağrısından dönen metnin, LUIS tarafından işlenmesi ve zamanlayıcı için saniye sayısının alınması amacıyla sunucusuz kodunuza gönderilmesi gerekir. Bu saniye sayısı, bir zamanlayıcı ayarlamak için kullanılabilir.
 
-Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir. Bu sınıf, bir gecikme süresi ve bir işlev alır ve gecikme süresi sona erdiğinde işlev çalıştırılır.
+Zamanlayıcılar Python `threading.Timer` sınıfı kullanılarak ayarlanabilir. Bu sınıf bir gecikme süresi ve bir işlev alır; gecikme süresi dolduktan sonra işlev yürütülür.
 
-### Görev - metni sunucusuz işleve gönderin
+### Görev - metni sunucusuz işleve gönderme
 
-1. VS Code'da `smart-timer` projesini açın ve sanal IoT cihazı kullanıyorsanız terminalde sanal ortamın yüklü olduğundan emin olun.
+1. Sanal IoT cihazı kullanıyorsanız `smart-timer` projesini VS Code'da açın ve terminalde sanal ortamın yüklendiğinden emin olun.
 
-1. `process_text` işlevinin üstünde, oluşturduğunuz REST uç noktasını çağırmak için `get_timer_time` adlı bir işlev tanımlayın:
+1. İşlevin üstüne `process_text` REST uç noktasını çağırmak için `get_timer_time` adlı bir işlev tanımlayın:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Bu işlevin içine aşağıdaki kodu ekleyerek çağrılacak URL'yi tanımlayın:
+1. Çağrılacak URL'yi tanımlamak için bu işleve aşağıdaki kodu ekleyin:
 
     ```python
     url = '<URL>'
     ```
 
-    `<URL>` kısmını, önceki derste oluşturduğunuz REST uç noktasının URL'siyle değiştirin; bu URL bilgisayarınızda veya bulutta olabilir.
+    Yer tutucuyu `<URL>` geçen derste oluşturduğunuz REST uç noktasının URL'siyle değiştirin; bu uç nokta bilgisayarınızda veya bulutta olabilir.
 
-1. Çağrıya JSON olarak iletilen bir özellik olarak metni ayarlamak için aşağıdaki kodu ekleyin:
+1. Metni çağrıya JSON olarak aktarılan bir özellik şeklinde ayarlamak için aşağıdaki kodu ekleyin:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
     response = requests.post(url, json=body)
     ```
 
-1. Bunun altına, yanıt yükünden `seconds` değerini alın ve çağrı başarısız olursa 0 döndürün:
+1. Bunun altında, yanıt yükünden `seconds` değerini alın; çağrı başarısız olursa 0 döndürün:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
     return payload['seconds']
     ```
 
-    Başarılı HTTP çağrıları 200 aralığında bir durum kodu döndürür ve sunucusuz kodunuz, metin işlenip zamanlayıcı niyeti olarak tanındığında 200 döndürür.
+    Başarılı HTTP çağrıları 200 aralığında bir durum kodu döndürür; sunucusuz kodunuz da metin işlenip zamanlayıcı ayarla amacı olarak tanındığında 200 döndürür.
 
-### Görev - arka plan iş parçacığında bir zamanlayıcı ayarlayın
+### Görev - arka plan iş parçacığında zamanlayıcı ayarlama
 
-1. Dosyanın üst kısmına aşağıdaki import ifadesini ekleyerek threading Python kütüphanesini içe aktarın:
+1. Python iş parçacığı kitaplığını içe aktarmak için dosyanın en üstüne aşağıdaki içe aktarma ifadesini ekleyin:
 
     ```python
     import threading
     ```
 
-1. `process_text` işlevinin üstünde bir yanıtı seslendirmek için bir işlev ekleyin. Şimdilik bu işlev sadece konsola yazacak, ancak bu derste daha sonra metni seslendirecek.
+1. İşlevin üstüne `process_text` bir yanıtı seslendirmek için bir işlev ekleyin. Şimdilik bu yalnızca konsola yazdıracak; ancak dersin ilerleyen bölümlerinde metni seslendirecek.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Bunun altına, zamanlayıcının tamamlandığını duyurmak için bir zamanlayıcı tarafından çağrılacak bir işlev ekleyin:
+1. Bunun altına, zamanlayıcı tamamlandığında bunu bildirmek üzere zamanlayıcı tarafından çağrılacak bir işlev ekleyin:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
         say(announcement)
     ```
 
-    Bu işlev, zamanlayıcı için dakika ve saniye sayısını alır ve zamanlayıcının tamamlandığını belirten bir cümle oluşturur. Dakika ve saniye sayısını kontrol eder ve yalnızca bir zaman birimi varsa mesajda yer alır. Örneğin, dakika sayısı 0 ise yalnızca saniyeler mesajda yer alır. Bu cümle daha sonra `say` işlevine gönderilir.
+    Bu işlev zamanlayıcı için dakika ve saniye sayılarını alır ve zamanlayıcının tamamlandığını bildiren bir cümle oluşturur. Dakika ve saniye sayılarını kontrol eder ve yalnızca değeri olan zaman birimlerini ekler. Örneğin dakika sayısı 0 ise iletiye yalnızca saniyeler eklenir. Bu cümle daha sonra `say` işlevine gönderilir.
 
-1. Bunun altına, bir zamanlayıcı oluşturmak için aşağıdaki `create_timer` işlevini ekleyin:
+1. Bunun altına, zamanlayıcı oluşturmak için aşağıdaki `create_timer` işlevini ekleyin:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Bu işlev, komutta gönderilecek zamanlayıcı için toplam saniye sayısını alır ve bunu dakikalar ve saniyelere dönüştürür. Daha sonra toplam saniye sayısını kullanarak bir zamanlayıcı nesnesi oluşturur ve başlatır, `announce_timer` işlevini ve dakikalar ile saniyeleri içeren bir listeyi geçirir. Zamanlayıcı sona erdiğinde, `announce_timer` işlevini çağırır ve bu listenin içeriğini parametre olarak geçirir - listenin ilk öğesi `minutes` parametresi olarak, ikinci öğesi ise `seconds` parametresi olarak iletilir.
+    Bu işlev, komutta gönderilecek zamanlayıcının toplam saniye sayısını alır ve bunu dakika ve saniyeye dönüştürür. Ardından toplam saniye sayısını kullanarak bir zamanlayıcı nesnesi oluşturup başlatır; `announce_timer` işlevini ve dakika ile saniyeleri içeren bir listeyi aktarır. Zamanlayıcı süresi dolduğunda `announce_timer` işlevini çağırır ve bu listenin içeriğini parametre olarak aktarır; böylece listedeki ilk öğe `minutes` parametresi, ikinci öğe ise `seconds` parametresi olarak aktarılır.
 
-1. `create_timer` işlevinin sonuna, zamanlayıcının başladığını duyurmak için kullanıcıya seslendirilmesi gereken bir mesaj oluşturmak için kod ekleyin:
+1. İşlevin `create_timer` sonuna, zamanlayıcının başladığını bildirmek üzere kullanıcıya seslendirilecek bir ileti oluşturmak için biraz kod ekleyin:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
     say(announcement)
     ```
 
-    Yine, yalnızca bir zaman birimi varsa mesajda yer alır. Bu cümle daha sonra `say` işlevine gönderilir.
+    Burada da yalnızca değeri olan zaman birimi eklenir. Bu cümle daha sonra `say` işlevine gönderilir.
 
-1. `process_text` işlevinin sonuna, metinden zamanlayıcı için süreyi almak ve ardından zamanlayıcı oluşturmak için aşağıdaki kodu ekleyin:
+1. Zamanlayıcı için metinden süreyi almak ve ardından zamanlayıcıyı oluşturmak üzere `process_text` işlevinin sonuna aşağıdakileri ekleyin:
 
     ```python
     seconds = get_timer_time(text)
@@ -112,7 +112,7 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
 
     Zamanlayıcı yalnızca saniye sayısı 0'dan büyükse oluşturulur.
 
-1. Uygulamayı çalıştırın ve işlev uygulamasının da çalıştığından emin olun. Bazı zamanlayıcılar ayarlayın ve çıktı, zamanlayıcının ayarlandığını ve ardından sona erdiğini gösterecektir:
+1. Uygulamayı çalıştırın ve işlev uygulamasının da çalıştığından emin olun. Birkaç zamanlayıcı ayarlayın; çıktıda zamanlayıcının ayarlandığı ve süresi dolduğunda da bu durum gösterilir:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Zamanlayıcılar, Python `threading.Timer` sınıfı kullanılarak ayarlanabilir
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Bu kodu [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) veya [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) veya [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) klasörü.
 
-😀 Zamanlayıcı programınız başarılı oldu!
+😀 Zamanlayıcı programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

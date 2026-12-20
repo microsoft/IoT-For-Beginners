@@ -2,18 +2,20 @@
 
 ## Pokyny
 
-V této lekci jste dosud naučili model rozpoznávat nastavení časovače. Další užitečnou funkcí je zrušení časovače – například když je váš chléb hotový a může být vyndán z trouby dříve, než časovač doběhne.
+V této lekci jste zatím natrénovali model, aby rozuměl nastavení časovače. Další užitečnou funkcí je zrušení časovače – třeba je váš chléb už hotový a můžete ho vytáhnout z trouby ještě předtím, než časovač doběhne.
 
-Přidejte nový záměr do své LUIS aplikace pro zrušení časovače. Nebude potřebovat žádné entity, ale bude vyžadovat několik příkladových vět. Zpracujte tento záměr ve svém serverless kódu, pokud je to hlavní záměr, zaznamenejte, že byl rozpoznán, a vraťte odpovídající reakci.
+Přidejte do aplikace LUIS nový záměr pro zrušení časovače. Nebude potřebovat žádné entity, ale bude potřebovat několik ukázkových vět. Pokud bude tento záměr nejvýše hodnoceným záměrem, ošetřete ho v bezserverovém kódu: zaznamenejte, že byl záměr rozpoznán, a vraťte odpovídající odpověď.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritérium | Vynikající | Přiměřené | Vyžaduje zlepšení |
-| --------- | ---------- | --------- | ----------------- |
-| Přidání záměru pro zrušení časovače do LUIS aplikace | Záměr byl úspěšně přidán a model byl natrénován | Záměr byl přidán, ale model nebyl natrénován | Záměr nebyl přidán ani model nebyl natrénován |
-| Zpracování záměru v serverless aplikaci | Záměr byl rozpoznán jako hlavní záměr a byl zaznamenán | Záměr byl rozpoznán jako hlavní záměr | Záměr nebyl rozpoznán jako hlavní záměr |
+| Kritéria | Vynikající | Dostatečné | Je třeba zlepšit |
+| -------- | --------- | -------- | ----------------- |
+| Přidat do aplikace LUIS záměr pro zrušení časovače | Podařilo se přidat záměr a natrénovat model | Podařilo se přidat záměr, ale ne natrénovat model | Nepodařilo se přidat záměr a natrénovat model  |
+| Ošetřit záměr v bezserverové aplikaci | Podařilo se rozpoznat záměr jako nejvýše hodnocený a zaznamenat ho | Podařilo se rozpoznat záměr jako nejvýše hodnocený | Nepodařilo se rozpoznat záměr jako nejvýše hodnocený |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

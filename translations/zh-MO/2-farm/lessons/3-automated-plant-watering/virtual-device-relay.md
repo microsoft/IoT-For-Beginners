@@ -1,66 +1,66 @@
-# 控制繼電器 - 虛擬物聯網硬體
+# 控制繼電器 - 虛擬 IoT 硬件
 
-在本課程的這部分，您將在虛擬物聯網設備中添加繼電器，除了土壤濕度感測器外，還根據土壤濕度水平來控制它。
+在本課程的這部分，你會在虛擬 IoT 裝置中加入繼電器，並根據土壤濕度水平控制它，此外亦會使用土壤濕度感測器。
 
-## 虛擬硬體
+## 虛擬硬件
 
-虛擬物聯網設備將使用模擬的 Grove 繼電器。這使得本實驗室與使用 Raspberry Pi 和實體 Grove 繼電器的操作保持一致。
+虛擬 IoT 裝置會使用模擬的 Grove 繼電器。這樣一來，本實驗與使用 Raspberry Pi 及實體 Grove 繼電器的實驗相同。
 
-在實體物聯網設備中，繼電器通常是常開型繼電器（意味著當沒有信號傳送到繼電器時，輸出電路是開路或斷開的）。這類繼電器可以處理高達 250V 和 10A 的輸出電路。
+在實體 IoT 裝置中，繼電器會是常開繼電器 (即沒有訊號傳送至繼電器時，輸出電路會保持開路或斷開狀態)。這類繼電器可處理最高 250V、10A 的輸出電路。
 
-### 在 CounterFit 中添加繼電器
+### 將繼電器加入 CounterFit
 
-要使用虛擬繼電器，您需要將其添加到 CounterFit 應用程式中。
+要使用虛擬繼電器，你需要將它加入 CounterFit 應用程式
 
 #### 任務
 
-將繼電器添加到 CounterFit 應用程式。
+將繼電器加入 CounterFit 應用程式。
 
-1. 如果尚未打開，請在 VS Code 中打開上一課的 `soil-moisture-sensor` 專案。您將在此專案中進行添加。
+1. 開啟 `soil-moisture-sensor` 上一課的專案（如果尚未開啟），在 VS Code 中開啟。你會在此專案中新增內容。
 
-1. 確保 CounterFit 網頁應用程式正在運行。
+1. 確保 CounterFit 網頁應用程式正在執行
 
-1. 創建一個繼電器：
+1. 建立繼電器：
 
-    1. 在 *Actuators* 面板中的 *Create actuator* 框中，展開 *Actuator type* 下拉框並選擇 *Relay*。
+    1. 在 <em>建立致動器</em> 方框中，於 <em>致動器</em> 窗格內，展開 <em>致動器類型</em> 方框並選取 <em>繼電器</em>.
 
-    1. 將 *Pin* 設置為 *5*。
+    1. 將 <em>針腳</em> 設為 *5*
 
-    1. 選擇 **Add** 按鈕以在 Pin 5 上創建繼電器。
+    1. 選取 <strong>新增</strong> 按鈕，在針腳 5 上建立繼電器
 
-    ![繼電器設置](../../../../../translated_images/zh-MO/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
+    ![繼電器設定](../../../../../translated_images/zh-MO/counterfit-create-relay.fa7c40fd0f2f6afc.webp)
 
-    繼電器將被創建並顯示在致動器列表中。
+    繼電器將會建立，並顯示在致動器清單中。
 
-    ![已創建的繼電器](../../../../../translated_images/zh-MO/counterfit-relay.bbf74c1dbdc8b9ac.webp)
+    ![已建立的繼電器](../../../../../translated_images/zh-MO/counterfit-relay.bbf74c1dbdc8b9ac.webp)
 
-## 編程繼電器
+## 編寫繼電器程式
 
-現在可以編程土壤濕度感測器應用程式以使用虛擬繼電器。
+現在可以編寫土壤濕度感測器應用程式，讓它使用虛擬繼電器。
 
 ### 任務
 
-編程虛擬設備。
+編寫虛擬裝置的程式。
 
-1. 如果尚未打開，請在 VS Code 中打開上一課的 `soil-moisture-sensor` 專案。您將在此專案中進行添加。
+1. 開啟 `soil-moisture-sensor` 上一課的專案（如果尚未開啟），在 VS Code 中開啟。你會在此專案中新增內容。
 
-1. 在現有的匯入語句下方，將以下程式碼添加到 `app.py` 文件中：
+1. 在現有匯入語句下方，將以下程式碼加入 `app.py` 檔案：
 
     ```python
     from counterfit_shims_grove.grove_relay import GroveRelay
     ```
 
-    此語句從 Grove Python shim 庫中匯入 `GroveRelay`，以與虛擬 Grove 繼電器進行互動。
+    此陳述式會從 Grove Python shim 程式庫匯入 `GroveRelay` ，以便與虛擬 Grove 繼電器互動。
 
-1. 在 `ADC` 類的宣告下方添加以下程式碼，以創建一個 `GroveRelay` 實例：
+1. 在 `ADC` 類別宣告下方加入以下程式碼，以建立一個 `GroveRelay` 執行個體：
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    這會使用 Pin **5** 創建一個繼電器，該 Pin 是您連接繼電器的地方。
+    這會使用針腳 **5**, 建立繼電器，而這就是你連接繼電器的針腳。
 
-1. 為了測試繼電器是否正常工作，將以下程式碼添加到 `while True:` 迴圈中：
+1. 要測試繼電器是否正常運作，請在 `while True:` 迴圈中加入以下程式碼：
 
     ```python
     relay.on()
@@ -68,21 +68,21 @@
     relay.off()
     ```
 
-    此程式碼會打開繼電器，等待 0.5 秒，然後關閉繼電器。
+    程式碼會開啟繼電器，等待 0.5 秒，然後關閉繼電器。
 
-1. 運行 Python 應用程式。繼電器將每 10 秒打開和關閉一次，並在打開和關閉之間有半秒的延遲。您將看到 CounterFit 應用程式中的虛擬繼電器隨著繼電器的打開和關閉而閉合和斷開。
+1. 執行 Python 應用程式。繼電器會每隔 10 秒開啟和關閉一次，開啟與關閉之間會延遲半秒。繼電器開啟和關閉時，你會看到 CounterFit 應用程式中的虛擬繼電器相應地閉合和斷開。
 
-    ![虛擬繼電器打開和關閉](../../../../../images/virtual-relay-turn-on-off.gif)
+    ![虛擬繼電器正在開啟和關閉](../../../../../images/virtual-relay-turn-on-off.gif)
 
 ## 根據土壤濕度控制繼電器
 
-現在繼電器已正常工作，可以根據土壤濕度讀數進行控制。
+現在繼電器已正常運作，可以根據土壤濕度讀數控制它。
 
 ### 任務
 
 控制繼電器。
 
-1. 刪除您添加的用於測試繼電器的 3 行程式碼。用以下程式碼替換它們：
+1. 刪除你為測試繼電器而加入的 3 行程式碼，並以以下程式碼取代：
 
     ```python
     if soil_moisture > 450:
@@ -93,11 +93,11 @@
         relay.off()
     ```
 
-    此程式碼檢查來自土壤濕度感測器的土壤濕度水平。如果濕度值高於 450，則打開繼電器；如果低於 450，則關閉繼電器。
+    此程式碼會檢查土壤濕度感測器測得的土壤濕度水平。如果讀數高於 450，便會開啟繼電器；如果低於 450，則會關閉繼電器。
 
-    > 💁 請記住，電容式土壤濕度感測器的讀數越低，土壤中的濕度越高，反之亦然。
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. 運行 Python 應用程式。您將看到繼電器根據土壤濕度水平打開或關閉。更改土壤濕度感測器的 *Value* 或 *Random* 設置以查看值的變化。
+1. 執行 Python 應用程式。繼電器會根據土壤濕度水平開啟或關閉。調整土壤濕度感測器的 <em>數值</em> 或 <em>隨機</em> 設定，查看數值如何變化。
 
     ```output
     Soil Moisture: 638
@@ -108,11 +108,13 @@
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 您可以在 [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) 資料夾中找到此程式碼。
+> 💁 你可以在 [code-relay/virtual-device](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/virtual-device) 資料夾中找到此程式碼。
 
-😀 恭喜！您的虛擬土壤濕度感測器成功控制了繼電器！
+😀 成功完成以虛擬土壤濕度感測器控制繼電器的程式！!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

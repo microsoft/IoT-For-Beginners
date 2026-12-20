@@ -1,38 +1,38 @@
-# Dodajanje senzorja - Wio Terminal
+# Dodajanje senzorja – Wio Terminal
 
-V tem delu lekcije boste uporabili svetlobni senzor na vašem Wio Terminalu.
+V tem delu lekcije boste uporabili svetlobni senzor na napravi Wio Terminal.
 
 ## Strojna oprema
 
-Senzor za to lekcijo je **svetlobni senzor**, ki uporablja [fotodiodo](https://wikipedia.org/wiki/Photodiode) za pretvorbo svetlobe v električni signal. Gre za analogni senzor, ki pošilja celoštevilsko vrednost od 0 do 1.023, kar označuje relativno količino svetlobe, ki ni povezana z nobeno standardno mersko enoto, kot je [lux](https://wikipedia.org/wiki/Lux).
+Senzor v tej lekciji je **svetlobni senzor** ki uporablja [fotodiodo](https://wikipedia.org/wiki/Photodiode) za pretvorbo svetlobe v električni signal. To je analogni senzor, ki pošilja celoštevilsko vrednost od 0 do 1.023, ki označuje relativno količino svetlobe in ni povezana z nobeno standardno mersko enoto, kot je [lux](https://wikipedia.org/wiki/Lux).
 
-Svetlobni senzor je vgrajen v Wio Terminal in je viden skozi prozorno plastično okno na zadnji strani.
+Svetlobni senzor je vgrajen v napravo Wio Terminal in je viden skozi prozorno plastično okence na zadnji strani.
 
-![Svetlobni senzor na zadnji strani Wio Terminala](../../../../../translated_images/sl/wio-light-sensor.b1f529f3c95f5165.webp)
+![Svetlobni senzor na zadnji strani naprave Wio Terminal](../../../../../translated_images/sl/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## Programiranje svetlobnega senzorja
 
-Napravo je zdaj mogoče programirati za uporabo vgrajenega svetlobnega senzorja.
+Zdaj lahko napravo programirate za uporabo vgrajenega svetlobnega senzorja.
 
 ### Naloga
 
 Programirajte napravo.
 
-1. Odprite projekt nočne lučke v VS Code, ki ste ga ustvarili v prejšnjem delu naloge.
+1. V VS Code odprite projekt nočne lučke, ki ste ga ustvarili v prejšnjem delu te naloge
 
-1. Dodajte naslednjo vrstico na dno funkcije `setup`:
+1. Na dno dodajte naslednjo vrstico `setup` funkcije:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Ta vrstica konfigurira pine, ki se uporabljajo za komunikacijo s strojno opremo senzorja.
+    Ta vrstica konfigurira nožice, ki se uporabljajo za komunikacijo s strojno opremo senzorja.
 
-    Pin `WIO_LIGHT` je številka GPIO pina, povezanega z vgrajenim svetlobnim senzorjem. Ta pin je nastavljen na `INPUT`, kar pomeni, da je povezan s senzorjem in podatki bodo prebrani s pina.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Izbrišite vsebino funkcije `loop`.
+1. Izbrišite vsebino `loop` funkcije.
 
-1. Dodajte naslednjo kodo v zdaj prazno funkcijo `loop`.
+1. V zdaj prazno funkcijo dodajte naslednjo kodo `loop` funkcijo.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Programirajte napravo.
     Serial.println(light);
     ```
 
-    Ta koda prebere analogno vrednost s pina `WIO_LIGHT`. Prebere vrednost od 0 do 1.023 z vgrajenega svetlobnega senzorja. Ta vrednost se nato pošlje na serijski port, da jo lahko preberete v Serial Monitorju, ko ta koda teče. `Serial.print` zapiše besedilo brez nove vrstice na koncu, tako da se vsaka vrstica začne z `Light value:` in konča z dejansko vrednostjo svetlobe.
+    Ta koda prebere analogno vrednost z nožice `WIO_LIGHT` . S tem prebere vrednost od 0 do 1.023 z vgrajenega svetlobnega senzorja. Ta vrednost se nato pošlje na zaporedna vrata, da jo lahko preberete v zaporednem monitorju, ko se ta koda izvaja. `Serial.print` izpiše besedilo brez znaka za novo vrstico na koncu, zato se bo vsaka vrstica začela z `Light value:` in končala z dejansko vrednostjo svetlobe.
 
-1. Na konec funkcije `loop` dodajte majhno zakasnitev ene sekunde (1.000 ms), saj ni potrebno neprekinjeno preverjati ravni svetlobe. Zakasnitev zmanjša porabo energije naprave.
+1. Na koncu dodajte kratek enosekundni zamik (1.000 ms) na koncu `loop` saj ravni svetlobe ni treba neprekinjeno preverjati. Zamik zmanjša porabo energije naprave.
 
     ```cpp
     delay(1000);
     ```
 
-1. Ponovno povežite Wio Terminal z računalnikom in naložite novo kodo, kot ste to storili prej.
+1. Znova povežite napravo Wio Terminal z računalnikom in naložite novo kodo, kot ste to storili prej.
 
-1. Povežite Serial Monitor. Vrednosti svetlobe bodo prikazane v terminalu. Pokrijte in odkrijte svetlobni senzor na zadnji strani Wio Terminala, in vrednosti se bodo spreminjale.
+1. Povežite zaporedni monitor. Vrednosti svetlobe bodo prikazane v terminalu. Pokrijte in odkrijte svetlobni senzor na zadnji strani naprave Wio Terminal; vrednosti se bodo spreminjale.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,11 +68,13 @@ Programirajte napravo.
     Light value: 344
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> 💁 To kodo najdete v mapi [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) .
 
-😀 Dodajanje senzorja v vaš program nočne lučke je bilo uspešno!
+😀 Uspešno ste dodali senzor v program za nočno lučko!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

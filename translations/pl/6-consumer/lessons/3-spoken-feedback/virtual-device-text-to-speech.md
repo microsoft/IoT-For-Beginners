@@ -1,24 +1,24 @@
-# Przetwarzanie tekstu na mowę - Wirtualne urządzenie IoT
+# Tekst na mowę — wirtualne urządzenie IoT
 
-W tej części lekcji napiszesz kod, który przekształca tekst na mowę za pomocą usługi mowy.
+W tej części lekcji napiszesz kod, który będzie przekształcać tekst na mowę za pomocą usługi mowy.
 
 ## Przekształcanie tekstu na mowę
 
-SDK usług mowy, którego używałeś w poprzedniej lekcji do przekształcania mowy na tekst, może być również używane do przekształcania tekstu z powrotem na mowę. Podczas generowania mowy musisz określić głos, który ma być użyty, ponieważ mowę można generować za pomocą różnych głosów.
+Pakiet SDK usług mowy, którego użyto w poprzedniej lekcji do przekształcania mowy na tekst, może również przekształcać tekst z powrotem na mowę. Podczas żądania wygenerowania mowy trzeba podać głos, który ma zostać użyty, ponieważ mowę można generować przy użyciu różnych głosów.
 
-Każdy język obsługuje różne głosy, a listę obsługiwanych głosów dla każdego języka można uzyskać z SDK usług mowy.
+Każdy język obsługuje wiele różnych głosów. Listę głosów obsługiwanych w każdym języku można pobrać za pomocą pakietu SDK usług mowy.
 
-### Zadanie - przekształć tekst na mowę
+### Zadanie — przekształcanie tekstu na mowę
 
-1. Otwórz projekt `smart-timer` w VS Code i upewnij się, że w terminalu załadowane jest wirtualne środowisko.
+1. Otwórz `smart-timer` projekt w VS Code i upewnij się, że środowisko wirtualne jest aktywne w terminalu.
 
-1. Zaimportuj `SpeechSynthesizer` z pakietu `azure.cognitiveservices.speech`, dodając go do istniejących importów:
+1. Zaimportuj `SpeechSynthesizer` z pakietu `azure.cognitiveservices.speech` dodając go do istniejących instrukcji importu:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. Nad funkcją `say` utwórz konfigurację mowy do użycia z syntezatorem mowy:
+1. Nad `say` utwórz konfigurację mowy do użycia z syntezatorem mowy:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,7 +27,7 @@ Każdy język obsługuje różne głosy, a listę obsługiwanych głosów dla ka
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Wykorzystuje to ten sam klucz API, lokalizację i język, które były używane przez rozpoznawanie mowy.
+    W tym miejscu używane są ten sam klucz API, lokalizacja i język co w przypadku modułu rozpoznawania mowy.
 
 1. Poniżej dodaj następujący kod, aby pobrać głos i ustawić go w konfiguracji mowy:
 
@@ -37,15 +37,15 @@ Każdy język obsługuje różne głosy, a listę obsługiwanych głosów dla ka
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Kod ten pobiera listę wszystkich dostępnych głosów, a następnie znajduje pierwszy głos, który pasuje do używanego języka.
+    Pobiera on listę wszystkich dostępnych głosów, a następnie wybiera pierwszy głos odpowiadający używanemu językowi.
 
-    > 💁 Pełną listę obsługiwanych głosów możesz znaleźć w [dokumentacji wsparcia językowego i głosowego na Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Jeśli chcesz użyć konkretnego głosu, możesz usunąć tę funkcję i na stałe wpisać nazwę głosu z tej dokumentacji. Na przykład:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Zaktualizuj zawartość funkcji `say`, aby wygenerować SSML dla odpowiedzi:
+1. Zaktualizuj zawartość funkcji `say` tak, aby generowała SSML dla odpowiedzi:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Każdy język obsługuje różne głosy, a listę obsługiwanych głosów dla ka
     ssml += '</speak>'
     ```
 
-1. Poniżej zatrzymaj rozpoznawanie mowy, wygeneruj mowę z SSML, a następnie ponownie uruchom rozpoznawanie:
+1. Poniżej zatrzymaj rozpoznawanie mowy, wypowiedz tekst SSML, a następnie ponownie uruchom rozpoznawanie:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,15 +63,19 @@ Każdy język obsługuje różne głosy, a listę obsługiwanych głosów dla ka
     recognizer.start_continuous_recognition()
     ```
 
-    Rozpoznawanie jest zatrzymywane na czas odtwarzania mowy, aby uniknąć sytuacji, w której ogłoszenie rozpoczęcia timera zostanie wykryte, wysłane do LUIS i potencjalnie zinterpretowane jako prośba o ustawienie nowego timera.
+    Rozpoznawanie zostaje zatrzymane na czas wypowiadania tekstu, aby komunikat o uruchomieniu minutnika nie został wykryty, wysłany do LUIS i ewentualnie zinterpretowany jako żądanie ustawienia nowego minutnika.
 
-    > 💁 Możesz to przetestować, komentując linie zatrzymujące i ponownie uruchamiające rozpoznawanie. Ustaw jeden timer, a możesz zauważyć, że ogłoszenie ustawia nowy timer, co powoduje kolejne ogłoszenie, prowadzące do ustawienia nowego timera, i tak dalej w nieskończoność!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Uruchom aplikację i upewnij się, że aplikacja funkcji również działa. Ustaw kilka timerów, a usłyszysz odpowiedź głosową informującą, że timer został ustawiony, a następnie kolejną odpowiedź głosową, gdy timer się zakończy.
+1. Uruchom aplikację i upewnij się, że aplikacja funkcji również działa. Ustaw kilka minutników — usłyszysz wypowiedziany komunikat potwierdzający ustawienie minutnika, a po jego upływie kolejny komunikat głosowy.
 
-> 💁 Kod ten znajdziesz w folderze [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device).
+> 💁 Ten kod znajdziesz w folderze [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) .
 
-😀 Twój program do obsługi timerów zakończył się sukcesem!
+😀 Program minutnika działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

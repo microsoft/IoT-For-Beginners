@@ -1,42 +1,42 @@
-# Visualisoi sijaintitiedot
+# Sijaintitietojen visualisointi
 
-![Tämän oppitunnin yleiskuvaus sketchnotena](../../../../../translated_images/fi/lesson-13.a259db1485021be7.webp)
+![Yleiskatsaus tämän oppitunnin sisältöön sketchnote-kuvana](../../../../../translated_images/fi/lesson-13.a259db1485021be7.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Klikkaa kuvaa nähdäksesi suuremman version.
+> Sketchnoten tekijä [Nitya Narasimhan](https://github.com/nitya). Napsauta kuvaa nähdäksesi sen suurempana.
 
-Tämä video antaa yleiskatsauksen Azure Maps -palvelusta IoT:n kanssa, jota käsitellään tässä oppitunnissa.
+Tällä videolla esitellään Azure Maps ja IoT -palvelu, jota käsitellään tällä oppitunnilla.
 
-[![Azure Maps - Microsoft Azuren yritystason sijaintialusta](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
+[![Azure Maps – Microsoft Azuren yritystason sijaintialusta](https://img.youtube.com/vi/P5i2GFTtb2s/0.jpg)](https://www.youtube.com/watch?v=P5i2GFTtb2s)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa
 
-## Ennakkokysely
+## Ennakkotietovisa
 
-[Ennakkokysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
+[Ennakkotietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/25)
 
 ## Johdanto
 
-Edellisessä oppitunnissa opit, kuinka GPS-tiedot saadaan antureista ja tallennetaan pilveen säilöön palvelimettoman koodin avulla. Nyt opit, kuinka nämä pisteet voidaan visualisoida Azure-kartalla. Opit luomaan kartan verkkosivulle, tutustut GeoJSON-tiedostomuotoon ja opit käyttämään sitä kaikkien tallennettujen GPS-pisteiden piirtämiseen kartallesi.
+Edellisellä oppitunnilla opit hakemaan antureistasi GPS-tietoja ja tallentamaan ne pilveen tallennussäilöön palvelimettoman koodin avulla. Nyt opit visualisoimaan nämä sijainnit Azure-kartalla. Opit luomaan kartan verkkosivulle, tutustut GeoJSON-tietomuotoon ja siihen, miten sen avulla voit piirtää kaikki kerätyt GPS-pisteet kartallesi.
 
-Tässä oppitunnissa käsitellään:
+Tällä oppitunnilla käsittelemme seuraavia aiheita:
 
-* [Mitä on datan visualisointi](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Karttapalvelut](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Azure Maps -resurssin luominen](../../../../../3-transport/lessons/3-visualize-location-data)
-* [Kartta verkkosivulle](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GeoJSON-muoto](../../../../../3-transport/lessons/3-visualize-location-data)
-* [GPS-datan piirtäminen kartalle GeoJSONin avulla](../../../../../3-transport/lessons/3-visualize-location-data)
+* [Mitä datan visualisointi tarkoittaa](#what-is-data-visualization)
+* [Karttapalvelut](#map-services)
+* [Azure Maps -resurssin luominen](#create-an-azure-maps-resource)
+* [Kartan näyttäminen verkkosivulla](#show-a-map-on-a-web-page)
+* [GeoJSON-muoto](#the-geojson-format)
+* [GPS-tietojen piirtäminen kartalle GeoJSON-muodon avulla](#plot-gps-data-on-a-map-using-geojson)
 
-> 💁 Tämä oppitunti sisältää hieman HTML- ja JavaScript-koodia. Jos haluat oppia lisää verkkokehityksestä HTML:n ja JavaScriptin avulla, tutustu [Web development for beginners](https://github.com/microsoft/Web-Dev-For-Beginners).
+> 💁 Tällä oppitunnilla käytetään hieman HTML:ää ja JavaScriptiä. Jos haluat oppia lisää verkkokehityksestä HTML:n ja JavaScriptin avulla, tutustu seuraavaan: [Verkkokehitystä aloittelijoille](https://github.com/microsoft/Web-Dev-For-Beginners).
 
-## Mitä on datan visualisointi
+## Mitä datan visualisointi tarkoittaa
 
-Datan visualisointi tarkoittaa datan esittämistä visuaalisessa muodossa, joka helpottaa ihmisten ymmärrystä. Se liittyy usein kaavioihin ja graafeihin, mutta voi olla mikä tahansa tapa esittää dataa kuvallisesti, jotta ihmiset ymmärtävät sen paremmin ja voivat tehdä päätöksiä.
+Datan visualisoinnissa nimensä mukaisesti esitetään dataa tavoilla, jotka helpottavat ihmisten ymmärrystä. Siihen yhdistetään yleensä kaaviot ja diagrammit, mutta se voi olla mikä tahansa kuvallinen esitys, joka auttaa ihmisiä paitsi ymmärtämään dataa paremmin myös tekemään päätöksiä.
 
-Yksinkertainen esimerkki: maatilaprojektissa tallensit maaperän kosteustietoja. Taulukko, joka näyttää maaperän kosteustiedot tunnin välein 1. kesäkuuta 2021, voisi näyttää tältä:
+Yksinkertainen esimerkki: aiemmassa maatilaprojektissa tallensit maaperän kosteuslukemia. Taulukko 1. kesäkuuta 2021 tunnin välein kerätyistä maaperän kosteustiedoista voisi näyttää esimerkiksi tältä:
 
-| Päivämäärä        | Lukema |
-| ----------------- | ------: |
+| Päivämäärä             | Lukema |
+| ---------------- | ------: |
 | 01/06/2021 00:00 |     257 |
 | 01/06/2021 01:00 |     268 |
 | 01/06/2021 02:00 |     295 |
@@ -62,47 +62,47 @@ Yksinkertainen esimerkki: maatilaprojektissa tallensit maaperän kosteustietoja.
 | 01/06/2021 22:00 |     356 |
 | 01/06/2021 23:00 |     362 |
 
-Ihmisen on vaikea ymmärtää tällaista dataa. Se on pelkkä numeroseinä ilman merkitystä. Ensimmäinen askel datan visualisoinnissa voisi olla sen piirtäminen viivakaavioon:
+Ihmisen voi olla vaikea hahmottaa näitä tietoja. Numerot muodostavat merkityksettömältä vaikuttavan seinämän. Ensimmäiseksi tiedot voidaan visualisoida piirtämällä ne viivakaavioon:
 
-![Viivakaavio yllä olevasta datasta](../../../../../translated_images/fi/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
+![Viivakaavio yllä olevista tiedoista](../../../../../translated_images/fi/chart-soil-moisture.fd6d9d0cdc0b5f75.webp)
 
-Tätä voidaan parantaa lisäämällä viiva, joka osoittaa, milloin automaattinen kastelujärjestelmä käynnistyi kosteusarvolla 450:
+Kaaviota voidaan parantaa lisäämällä siihen viiva, joka osoittaa, milloin automaattinen kastelujärjestelmä käynnistyi maaperän kosteuslukeman ollessa 450:
 
-![Viivakaavio maaperän kosteudesta ja viiva arvolla 450](../../../../../translated_images/fi/chart-soil-moisture-relay.fbb391236d34a64d.webp)
+![Maaperän kosteuden viivakaavio, johon on lisätty viiva kohdalle 450](../../../../../translated_images/fi/chart-soil-moisture-relay.fbb391236d34a64d.webp)
 
-Tämä kaavio näyttää nopeasti paitsi maaperän kosteustasot myös kohdat, joissa kastelujärjestelmä käynnistyi.
+Tästä kaaviosta näkee nopeasti maaperän kosteustasojen lisäksi myös ne kohdat, joissa kastelujärjestelmä käynnistyi.
 
-Kaaviot eivät ole ainoa tapa visualisoida dataa. IoT-laitteet, jotka seuraavat säätä, voivat käyttää verkkosovelluksia tai mobiilisovelluksia, jotka visualisoivat sääolosuhteita symboleilla, kuten pilvisymbolilla pilvisille päiville tai sadepilvellä sateisille päiville. Datan visualisointitapoja on lukemattomia, osa vakavia, osa hauskoja.
+Kaaviot eivät ole ainoa tapa visualisoida tietoja. Säätä seuraavilla IoT-laitteilla voi olla verkko- tai mobiilisovelluksia, jotka visualisoivat sääolosuhteita symboleilla, kuten pilvellä pilvisinä päivinä ja sadepilvellä sateisina päivinä. Tietojen visualisointiin on valtavasti tapoja: monet niistä ovat vakavia, jotkin hauskoja.
 
-✅ Mieti tapoja, joilla olet nähnyt dataa visualisoitavan. Mitkä menetelmät ovat olleet selkeimpiä ja auttaneet sinua tekemään päätöksiä nopeimmin?
+✅ Mieti, millä tavoin olet nähnyt tietoja visualisoitavan. Mitkä menetelmät ovat olleet selkeimpiä ja auttaneet sinua tekemään päätöksiä nopeimmin?
 
-Parhaat visualisoinnit auttavat ihmisiä tekemään päätöksiä nopeasti. Esimerkiksi teollisuuskoneiden lukemien näyttäminen mittaritaululla voi olla vaikeaa käsitellä, mutta vilkkuva punainen valo, kun jokin menee pieleen, auttaa ihmistä tekemään päätöksen. Joskus paras visualisointi on vilkkuva valo!
+Parhaat visualisoinnit auttavat ihmisiä tekemään päätöksiä nopeasti. Esimerkiksi teollisuuskoneiden kaikenlaisia lukemia näyttävien mittarien seinämää on vaikea tulkita, mutta vilkkuva punainen valo vikatilanteessa auttaa ihmistä tekemään päätöksen. Joskus paras visualisointi on vilkkuva valo!
 
-Kun työskentelet GPS-datan kanssa, selkein tapa visualisoida dataa on piirtää se kartalle. Esimerkiksi kartta, joka näyttää jakeluautot, voi auttaa työntekijöitä käsittelylaitoksessa näkemään, milloin autot saapuvat. Jos kartta näyttää enemmän kuin vain kuvia autoista niiden nykyisissä sijainneissa, kuten tietoa auton sisällöstä, työntekijät voivat suunnitella toimintaansa sen mukaan – jos he näkevät lähistöllä olevan kylmäauton, he tietävät valmistautua jääkaappitilaan.
+GPS-tietojen kohdalla selkein visualisointitapa voi olla niiden piirtäminen kartalle. Esimerkiksi jakeluautot näyttävä kartta auttaa käsittelylaitoksen työntekijöitä näkemään, milloin autot saapuvat. Jos kartassa näkyy muutakin kuin autojen sijainti, esimerkiksi niiden kuormat, työntekijät voivat suunnitella toimintansa sen mukaan. Jos he näkevät lähellä kylmäkuljetusauton, he tietävät valmistella sille tilaa kylmähuoneessa.
 
 ## Karttapalvelut
 
-Karttojen kanssa työskentely on mielenkiintoista, ja valittavana on monia vaihtoehtoja, kuten Bing Maps, Leaflet, Open Street Maps ja Google Maps. Tässä oppitunnissa opit [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) -palvelusta ja siitä, kuinka se voi näyttää GPS-datasi.
+Karttojen parissa työskentely on kiinnostavaa, ja tarjolla on monia vaihtoehtoja, kuten Bing Maps, Leaflet, Open Street Maps ja Google Maps. Tällä oppitunnilla tutustut palveluun [Azure Maps](https://azure.microsoft.com/services/azure-maps/?WT.mc_id=academic-17441-jabenn) ja siihen, miten sen avulla voidaan näyttää GPS-tietoja.
 
 ![Azure Maps -logo](../../../../../translated_images/fi/azure-maps-logo.35d01dcfbd81fe61.webp)
 
-Azure Maps on "kokoelma paikkatietopalveluita ja SDK:ita, jotka käyttävät ajankohtaista karttatietoa tarjotakseen maantieteellistä kontekstia verkkosovelluksille ja mobiilisovelluksille." Kehittäjille tarjotaan työkaluja luoda kauniita, interaktiivisia karttoja, jotka voivat esimerkiksi tarjota suositeltuja liikennereittejä, tietoa liikenneonnettomuuksista, sisätilanavigointia, hakutoimintoja, korkeustietoja, säätietopalveluita ja paljon muuta.
+Azure Maps on ”kokoelma paikkatietopalveluja ja SDK-paketteja, jotka käyttävät ajantasaisia karttatietoja ja tarjoavat maantieteellistä kontekstia verkko- ja mobiilisovelluksille”. Kehittäjille tarjotaan työkaluja kauniiden ja vuorovaikutteisten karttojen luomiseen. Niillä voidaan esimerkiksi ehdottaa reittejä liikennetilanteen perusteella, antaa tietoja liikenneonnettomuuksista, tarjota sisätilanavigointia, hakutoimintoja, korkeustietoja ja sääpalveluja sekä paljon muuta.
 
 ✅ Kokeile joitakin [karttakoodiesimerkkejä](https://docs.microsoft.com/samples/browse?WT.mc_id=academic-17441-jabenn&products=azure-maps)
 
-Voit näyttää karttoja tyhjänä kankaana, laattoina, satelliittikuvina, satelliittikuvina teiden kanssa, erilaisina harmaasävyinä, korkeustietoja korostavina karttoina, yötilakarttoina ja korkean kontrastin karttoina. Voit saada reaaliaikaisia päivityksiä kartoillesi integroimalla ne [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn) -palveluun. Voit hallita karttojesi käyttäytymistä ja ulkoasua ottamalla käyttöön erilaisia ohjaimia, jotka mahdollistavat kartan reagoimisen tapahtumiin, kuten nipistämiseen, vetämiseen ja klikkaukseen. Kartan ulkoasua voit hallita lisäämällä kerroksia, jotka sisältävät kuplia, viivoja, monikulmioita, lämpökarttoja ja paljon muuta. Kartan tyyli riippuu valitsemastasi SDK:sta.
+Kartat voidaan näyttää tyhjänä pohjana, ruutukarttana, satelliittikuvina, satelliittikuvina, joiden päällä näkyvät tiet, erilaisina harmaasävytyylisinä karttoina, korkeuseroja korostavina varjostettuina karttoina, yökuvakarttoina tai erittäin kontrastisina karttoina. Voit saada karttoihisi reaaliaikaisia päivityksiä integroimalla ne seuraavaan palveluun: [Azure Event Grid](https://azure.microsoft.com/services/event-grid/?WT.mc_id=academic-17441-jabenn). Voit hallita karttojesi toimintaa ja ulkoasua ottamalla käyttöön erilaisia säätimiä, joiden avulla kartta reagoi esimerkiksi nipistys-, raahaus- ja napsautustapahtumiin. Voit muokata kartan ulkoasua lisäämällä tasoja, kuten kuplia, viivoja, monikulmioita ja lämpökarttoja. Käyttämäsi karttatyyli riippuu SDK-valinnastasi.
 
-Voit käyttää Azure Maps -rajapintoja hyödyntämällä sen [REST API](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest) -rajapintaa, [Web SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn) -ohjelmistokehityspakettia tai, jos rakennat mobiilisovellusta, sen [Android SDK](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android) -ohjelmistokehityspakettia.
+Voit käyttää Azure Mapsin ohjelmointirajapintoja hyödyntämällä sen [REST-rajapintaa](https://docs.microsoft.com/javascript/api/azure-maps-rest/?WT.mc_id=academic-17441-jabenn&view=azure-maps-typescript-latest), sen [Web SDK:ta](https://docs.microsoft.com/azure/azure-maps/how-to-use-map-control?WT.mc_id=academic-17441-jabenn), tai jos kehität mobiilisovellusta, sen [Android SDK:ta](https://docs.microsoft.com/azure/azure-maps/how-to-use-android-map-control-library?WT.mc_id=academic-17441-jabenn&pivots=programming-language-java-android).
 
-Tässä oppitunnissa käytät Web SDK:ta piirtääksesi kartan ja näyttääksesi anturisi GPS-sijaintien reitin.
+Tällä oppitunnilla piirrät kartan ja näytät anturisi GPS-sijainnin reitin verkko-SDK:n avulla.
 
 ## Azure Maps -resurssin luominen
 
-Ensimmäinen askel on luoda Azure Maps -tili.
+Ensimmäiseksi luodaan Azure Maps -tili.
 
-### Tehtävä - Azure Maps -resurssin luominen
+### Tehtävä – Azure Maps -resurssin luominen
 
-1. Suorita seuraava komento terminaalissasi tai komentokehotteessasi luodaksesi Azure Maps -resurssin `gps-sensor`-resurssiryhmään:
+1. Suorita seuraava komento päätteessäsi tai komentokehotteessa luodaksesi Azure Maps -resurssin `gps-sensor` resurssiryhmääsi:
 
     ```sh
     az maps account create --name gps-sensor \
@@ -111,11 +111,11 @@ Ensimmäinen askel on luoda Azure Maps -tili.
                            --sku S1
     ```
 
-    Tämä luo Azure Maps -resurssin nimeltä `gps-sensor`. Käytettävä taso on `S1`, joka on maksullinen taso, mutta sisältää runsaasti ilmaisia kutsuja.
+    Tämä luo Azure Maps -resurssin nimeltä `gps-sensor`. Käytössä oleva palvelutaso on `S1`, joka on maksullinen taso ja sisältää useita ominaisuuksia sekä runsaasti maksuttomia kutsuja.
 
-    > 💁 Katso Azure Maps -käytön kustannukset [Azure Maps -hinnoittelusivulta](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
+    > 💁 To see the cost of using Azure Maps, check out the [Azure Maps pricing page](https://azure.microsoft.com/pricing/details/azure-maps/?WT.mc_id=academic-17441-jabenn).
 
-1. Tarvitset API-avaimen karttaresurssille. Käytä seuraavaa komentoa saadaksesi tämän avaimen:
+1. Tarvitset karttaresurssin API-avaimen. Hae tämä avain seuraavalla komennolla:
 
     ```sh
     az maps account keys list --name gps-sensor \
@@ -123,15 +123,15 @@ Ensimmäinen askel on luoda Azure Maps -tili.
                               --output table
     ```
 
-    Kopioi `PrimaryKey`-arvo.
+    Kopioi talteen `PrimaryKey` arvo.
 
-## Kartta verkkosivulle
+## Kartan näyttäminen verkkosivulla
 
-Seuraava askel on näyttää kartta verkkosivulla. Käytämme vain yhtä `html`-tiedostoa pienelle verkkosovelluksellesi; pidä mielessä, että tuotanto- tai tiimiympäristössä verkkosovelluksesi sisältää todennäköisesti enemmän osia!
+Seuraavaksi voit näyttää kartan verkkosivulla. Käytämme vain yhtä `html` tiedostoa pientä verkkosovellustasi varten. Muista, että tuotantoympäristössä tai tiimityössä verkkosovelluksessasi on todennäköisesti enemmän osia.!
 
-### Tehtävä - kartan näyttäminen verkkosivulla
+### Tehtävä – kartan näyttäminen verkkosivulla
 
-1. Luo tiedosto nimeltä index.html johonkin kansioon paikallisella tietokoneellasi. Lisää HTML-rakenne kartan näyttämiseksi:
+1. Luo paikalliselle tietokoneellesi johonkin kansioon index.html-niminen tiedosto. Lisää siihen HTML-merkintä, joka sisältää kartan:
 
     ```html
     <html>
@@ -150,20 +150,20 @@ Seuraava askel on näyttää kartta verkkosivulla. Käytämme vain yhtä `html`-
     </html>
     ```
 
-    Kartta latautuu `myMap`-nimiseen `div`-elementtiin. Muutamat tyylit mahdollistavat sen venymisen sivun leveyteen ja korkeuteen.
+    Kartta ladataan kohteeseen `myMap` `div`. Muutamalla tyylimäärityksellä se saadaan kattamaan sivun leveys ja korkeus.
 
-    > 🎓 `div` on verkkosivun osa, joka voidaan nimetä ja tyylittää.
+    > 🎓 a `div` is a section of a web page that can be named and styled.
 
-1. Lisää `<head>`-tagin alle ulkoinen tyylitiedosto kartan ulkoasun hallitsemiseksi ja ulkoinen skripti Web SDK:sta sen toiminnan hallitsemiseksi:
+1. Avaavan `<head>` tunnisteen alle lisää ulkoinen tyylitiedosto kartan ulkoasun hallintaan ja Web SDK:n ulkoinen komentosarjatiedosto sen toiminnan ohjaamiseen:
 
     ```html
     <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
     <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
     ```
 
-    Tämä tyylitiedosto sisältää asetukset kartan ulkoasulle, ja skriptitiedosto sisältää koodin kartan lataamiseen. Tämän koodin lisääminen on samanlaista kuin C++-otsikkotiedostojen sisällyttäminen tai Python-moduulien tuominen.
+    Tämä tyylitiedosto sisältää kartan ulkoasuasetukset, ja komentosarjatiedosto sisältää kartan lataamiseen tarvittavan koodin. Tämän koodin lisääminen vastaa C++-otsikkotiedostojen sisällyttämistä tai Python-moduulien tuomista.
 
-1. Lisää tämän skriptin alle skriptiblokki kartan käynnistämiseksi.
+1. Lisää komentosarjan alle komentosarjalohko, joka käynnistää kartan.
 
     ```javascript
     <script type='text/javascript'>
@@ -183,21 +183,21 @@ Seuraava askel on näyttää kartta verkkosivulla. Käytämme vain yhtä `html`-
 
     Korvaa `<subscription_key>` Azure Maps -tilisi API-avaimella.
 
-    Jos avaat `index.html`-sivusi verkkoselaimessa, sinun pitäisi nähdä kartta, joka on keskitetty Seattlen alueelle.
+    If you open your `index.html` page in a web browser, you should see a map loaded, and focused on the Seattle area.
 
-    ![Kartta, joka näyttää Seattlen, kaupungin Washingtonin osavaltiossa, USA:ssa](../../../../../translated_images/fi/map-image.8fb2c53eb23ef39c.webp)
+    ![A map showing Seattle, a city in Washington State, USA](../../../../../translated_images/fi/map-image.8fb2c53eb23ef39c.webp)
 
-    ✅ Kokeile zoomaus- ja keskitysparametreja muuttaaksesi kartan näkymää. Voit lisätä eri koordinaatit, jotka vastaavat datasi leveys- ja pituusasteita, keskittääksesi kartan uudelleen.
+    ✅ Experiment with the zoom and center parameters to change your map display. You can add different coordinates corresponding to your data's latitude and longitude to re-center the map.
 
-> 💁 Parempi tapa työskennellä verkkosovellusten kanssa paikallisesti on asentaa [http-server](https://www.npmjs.com/package/http-server). Tarvitset [node.js](https://nodejs.org/) ja [npm](https://www.npmjs.com/) -työkalut ennen tämän työkalun käyttöä. Kun nämä työkalut on asennettu, voit siirtyä `index.html`-tiedostosi sijaintiin ja kirjoittaa `http-server`. Verkkosovellus avautuu paikallisessa verkkopalvelimessa [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
+> 💁 Verkkosovellusten paikalliseen kehittämiseen on kätevämpikin tapa: asenna [http-server](https://www.npmjs.com/package/http-server). Tarvitset [node.js](https://nodejs.org/) ja [npm](https://www.npmjs.com/) asennettuina ennen tämän työkalun käyttöä. Kun nämä työkalut on asennettu, voit siirtyä kansioon, jossa `index.html` tiedostosi sijaitsee, ja kirjoittaa komennon `http-server`. Verkkosovellus avautuu paikallisella verkkopalvelimella [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## GeoJSON-muoto
 
-Nyt kun verkkosovelluksesi on paikallaan ja kartta näkyy, sinun täytyy hakea GPS-data tallennustililtäsi ja näyttää se kartan päällä kerroksena merkkejä. Ennen kuin teemme tämän, tarkastellaan [GeoJSON](https://wikipedia.org/wiki/GeoJSON)-muotoa, jota Azure Maps vaatii.
+Nyt kun verkkosovelluksesi on valmis ja kartta näkyy, sinun on haettava GPS-tiedot tallennustilistäsi ja näytettävä ne kartan päällä merkkeinä. Ennen sitä tutustutaan seuraavaksi tarvittavaan [GeoJSON](https://wikipedia.org/wiki/GeoJSON) muotoon, jota Azure Maps edellyttää.
 
-[GeoJSON](https://geojson.org/) on avoin JSON-standardispesifikaatio, joka on suunniteltu käsittelemään maantieteellistä dataa. Voit oppia siitä testaamalla esimerkkidataa [geojson.io](https://geojson.io)-sivustolla, joka on myös hyödyllinen työkalu GeoJSON-tiedostojen virheenkorjaukseen.
+[GeoJSON](https://geojson.org/) on avoin JSON-standardi, jossa on erityinen muotoilu maantieteellisten tietojen käsittelyä varten. Voit tutustua siihen kokeilemalla esimerkkitietoja palvelussa [geojson.io](https://geojson.io), joka on myös kätevä työkalu GeoJSON-tiedostojen virheiden etsimiseen.
 
-Esimerkkidata GeoJSON-muodossa näyttää tältä:
+Esimerkkimuotoiset GeoJSON-tiedot näyttävät tältä:
 
 ```json
 {
@@ -217,24 +217,25 @@ Esimerkkidata GeoJSON-muodossa näyttää tältä:
 }
 ```
 
-Erityisen kiinnostavaa on tapa, jolla data on sisäkkäin `Feature`-objektina `FeatureCollection`-objektin sisällä. Tämän objektin sisällä on `geometry`, jossa `coordinates` osoittaa leveys- ja pituusasteet.
+Erityisen kiinnostavaa on tietojen sisäkkäinen rakenne: tiedot ovat `Feature` sisällä `FeatureCollection`. Tästä objektista löytyy `geometry` ja `coordinates` osoittavat leveys- ja pituusasteen.
 
-✅ Kun rakennat GeoJSON-tiedostoasi, kiinnitä huomiota `latitude`- ja `longitude`-järjestykseen objektissa, tai pisteesi eivät näy oikeassa paikassa! GeoJSON odottaa dataa järjestyksessä `lon,lat` pisteille, ei `lat,lon`.
+✅ Kun rakennat geoJSON-tietoja, kiinnitä huomiota objektissa käytettyyn järjestykseen `latitude` ja `longitude` , tai pisteet eivät näy oikeissa paikoissa! GeoJSON edellyttää, että pisteiden tiedot annetaan järjestyksessä `lon,lat` pisteissä, ei `lat,lon`.
 
-`Geometry` voi olla eri tyyppinen, kuten yksittäinen piste tai monikulmio. Tässä esimerkissä se on piste, jossa on kaksi koordinaattia, pituus- ja leveysaste.
-✅ Azure Maps tukee standardia GeoJSON-muotoa sekä joitakin [laajennettuja ominaisuuksia](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn), kuten mahdollisuutta piirtää ympyröitä ja muita geometrioita.
+`Geometry` voi olla eri tyyppejä, esimerkiksi yksittäinen piste tai monikulmio. Tässä esimerkissä kyseessä on piste, jonka kaksi koordinaattia ovat pituusaste ja leveysaste.
 
-## GPS-datan esittäminen kartalla GeoJSON-muodossa
+✅ Azure Maps tukee GeoJSON-standardia sekä joitakin [laajennettuja ominaisuuksia](https://docs.microsoft.com/azure/azure-maps/extend-geojson?WT.mc_id=academic-17441-jabenn) , kuten ympyröiden ja muiden geometristen muotojen piirtämistä.
 
-Nyt olet valmis käyttämään edellisessä osiossa luomasi tallennustilan dataa. Muistutuksena, data on tallennettu useisiin tiedostoihin blob-tallennustilassa, joten sinun täytyy hakea ja jäsentää tiedostot, jotta Azure Maps voi käyttää niitä.
+## GPS-tietojen piirtäminen kartalle GeoJSON-muodon avulla
 
-### Tehtävä - määritä tallennustila verkkosivulta käytettäväksi
+Nyt voit käyttää edellisellä oppitunnilla tallennustilaan tallentamiasi tietoja. Muistutuksena: tiedot on tallennettu blob-tallennustilaan useina tiedostoina, joten sinun on noudettava ja jäsennettävä tiedostot, jotta Azure Maps voi käyttää tietoja.
 
-Kun teet kutsun tallennustilaasi hakeaksesi dataa, saatat yllättyä, jos selaimesi konsolissa näkyy virheitä. Tämä johtuu siitä, että sinun täytyy asettaa [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS)-oikeudet tälle tallennustilalle, jotta ulkoiset verkkosovellukset voivat lukea sen dataa.
+### Tehtävä – tallennustilan määrittäminen verkkosivulta käytettäväksi
 
-> 🎓 CORS tarkoittaa "Cross-Origin Resource Sharing" ja se täytyy yleensä määrittää erikseen Azureen turvallisuussyistä. Se estää odottamattomia sivustoja pääsemästä käsiksi dataasi.
+Jos teet tallennustilaasi kutsun tietojen hakemiseksi, saatat yllättyä selaimen konsolissa näkyvistä virheistä. Tämä johtuu siitä, että sinun on määritettävä käyttöoikeudet [CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) tässä tallennustilassa, jotta ulkoiset verkkosovellukset voivat lukea sen tietoja.
 
-1. Suorita seuraava komento ottaaksesi CORS käyttöön:
+> 🎓 CORS on lyhenne sanoista ”Cross-Origin Resource Sharing”, ja se on yleensä määritettävä Azureen erikseen turvallisuussyistä. Se estää sivustoja, joiden ei ole tarkoitus päästä tietoihisi, käyttämästä niitä.
+
+1. Suorita seuraava komento ottaaksesi CORSin käyttöön:
 
     ```sh
     az storage cors add --methods GET \
@@ -244,13 +245,13 @@ Kun teet kutsun tallennustilaasi hakeaksesi dataa, saatat yllättyä, jos selaim
                         --account-key <key1>
     ```
 
-    Korvaa `<storage_name>` tallennustilisi nimellä. Korvaa `<key1>` tallennustilisi tilin avaimella.
+    Korvaa `<storage_name>` tallennustilisi nimellä. Korvaa `<key1>` tallennustilisi tiliavaimella.
 
-    Tämä komento sallii minkä tahansa verkkosivuston (tähtimerkki `*` tarkoittaa mitä tahansa) tehdä *GET*-pyynnön, eli hakea dataa tallennustilastasi. `--services b` tarkoittaa, että tämä asetus koskee vain blob-tallennustilaa.
+    This command allows any website (the wildcard `*` means any) to make a *GET* request, that is get data, from your storage account. The `--services b` means only apply this setting for blobs.
 
-### Tehtävä - lataa GPS-data tallennustilasta
+### Tehtävä – GPS-tietojen lataaminen tallennustilasta
 
-1. Korvaa `init`-funktion koko sisältö seuraavalla koodilla:
+1. Korvaa koko `init` funktion sisältö seuraavalla koodilla:
 
     ```javascript
     fetch("https://<storage_name>.blob.core.windows.net/gps-data/?restype=container&comp=list")
@@ -283,15 +284,15 @@ Kun teet kutsun tallennustilaasi hakeaksesi dataa, saatat yllättyä, jos selaim
 
     Korvaa `<storage_name>` tallennustilisi nimellä. Korvaa `<subscription_key>` Azure Maps -tilisi API-avaimella.
 
-    Tässä tapahtuu useita asioita. Ensinnäkin koodi hakee GPS-datasi blob-kontista URL-osoitteen avulla, joka on rakennettu tallennustilisi nimen perusteella. Tämä URL hakee `gps-data`-kontista, mikä osoittaa, että resurssityyppi on kontti (`restype=container`), ja listaa tietoja kaikista blob-tiedostoista. Tämä lista ei palauta itse blob-tiedostoja, mutta antaa URL-osoitteen jokaiselle blobille, jota voidaan käyttää blobin datan lataamiseen.
+    There are several things happening here. First, the code fetches your GPS data from your blob container using a URL endpoint built using your storage account name. This URL retrieves from `gps-data`, indicating the resource type is a container (`restype=container`), and lists information about all the blobs. This list won't return the blobs themselves, but will return a URL for each blob that can be used to load the blob data.
 
-    > 💁 Voit laittaa tämän URL-osoitteen selaimeesi nähdäksesi kaikki konttisi blobit. Jokaisella kohteella on `Url`-ominaisuus, jonka voit myös ladata selaimessasi nähdäksesi blobin sisällön.
+    > 💁 You can put this URL into your browser to see details of all the blobs in your container. Each item will have a `Url` property that you can also load in your browser to see the contents of the blob.
 
-    Tämä koodi lataa sitten jokaisen blobin kutsumalla `loadJSON`-funktiota, joka luodaan seuraavaksi. Se luo myös karttakomponentin ja lisää koodia `ready`-tapahtumaan. Tämä tapahtuma kutsutaan, kun kartta näytetään verkkosivulla.
+    This code then loads each blob, calling a `loadJSON` function, which will be created next. It then creates the map control, and adds code to the `ready` event. This event is called when the map is displayed on the web page.
 
-    Ready-tapahtuma luo Azure Maps -datalähteen - säiliön, joka sisältää GeoJSON-dataa, joka lisätään myöhemmin. Tämä datalähde käytetään sitten luomaan kuplakerros - joukko ympyröitä kartalle, jotka on keskitetty GeoJSON:n jokaisen pisteen kohdalle.
+    The ready event creates an Azure Maps data source - a container that contains GeoJSON data that will be populated later. This data source is then used to create a bubble layer - that is a set of circles on the map centered over each point in the GeoJSON.
 
-1. Lisää `loadJSON`-funktio skriptiblokkiisi `init`-funktion alapuolelle:
+1. Lisää `loadJSON` funktio komentosarjalohkoosi, `init` funktion alapuolelle:
 
     ```javascript
     var map, features;
@@ -314,30 +315,31 @@ Kun teet kutsun tallennustilaasi hakeaksesi dataa, saatat yllättyä, jos selaim
     }    
     ```
 
-    Tämä funktio kutsutaan hakurutiinista jäsentämään JSON-data ja muuntamaan se luettavaksi pituus- ja leveyskoordinaatteina GeoJSON-muodossa. Kun data on jäsennelty, se asetetaan osaksi GeoJSON `Feature`-ominaisuutta. Kartta alustetaan, ja pieniä ympyröitä ilmestyy reitille, jota datasi kuvaa:
+    Tämä funktio käsittelee JSON-tietoja fetch-rutiinin kutsumana ja muuntaa ne geoJSON-muotoon, jossa koordinaatit tulkitaan pituus- ja leveyspiireiksi.
+    Kun tiedot on jäsennetty, ne asetetaan osaksi geoJSON `Feature`. Kartta alustetaan, ja tietojen kuvaaman reitin ympärille ilmestyy pieniä kuplia:
 
-1. Lataa HTML-sivu selaimeesi. Se lataa kartan, hakee kaikki GPS-datat tallennustilasta ja piirtää ne kartalle.
+1. Lataa HTML-sivu selaimessasi. Se lataa kartan, hakee sitten kaikki GPS-tiedot tallennustilasta ja piirtää ne kartalle.
 
-    ![Kartta Saint Edward State Parkista Seattlen lähellä, jossa ympyrät näyttävät reitin puiston reunalla](../../../../../translated_images/fi/map-path.896832e72dc696ff.webp)
+    ![Kartta Saint Edward State Parkista lähellä Seattlea. Ympyrät näyttävät reitin puiston reunaa pitkin](../../../../../translated_images/fi/map-path.896832e72dc696ff.webp)
 
-> 💁 Löydät tämän koodin [code](../../../../../3-transport/lessons/3-visualize-location-data/code)-kansiosta.
+> 💁 Löydät tämän koodin [koodi](../../../../../3-transport/lessons/3-visualize-location-data/code) kansiosta.
 
 ---
 
 ## 🚀 Haaste
 
-On hienoa pystyä näyttämään staattista dataa kartalla merkkeinä. Voitko parantaa tätä verkkosovellusta lisäämällä animaation ja näyttämällä merkkien reitin ajan kuluessa, käyttäen aikaleimattuja json-tiedostoja? Tässä on [joitakin esimerkkejä](https://azuremapscodesamples.azurewebsites.net/) animaation käytöstä kartoilla.
+Staattisten tietojen näyttäminen kartalla merkkeinä on kätevää. Voitko kehittää tätä verkkosovellusta lisäämällä animaation, joka näyttää merkkien reitin ajan kuluessa aikaleimallisia json-tiedostoja käyttäen? Tässä on [muutamia esimerkkejä](https://azuremapscodesamples.azurewebsites.net/) animaation käyttämisestä kartoissa.
 
-## Luentojälkeinen kysely
+## Luennon jälkeinen tietovisa
 
-[Luentojälkeinen kysely](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
+[Luennon jälkeinen tietovisa](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/26)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Azure Maps on erityisen hyödyllinen IoT-laitteiden kanssa työskentelyyn.
+Azure Maps on erityisen hyödyllinen IoT-laitteiden kanssa työskenneltäessä.
 
-* Tutki joitakin käyttötapoja [Azure Maps -dokumentaatiosta Microsoft Docsissa](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
-* Syvennä tietämystäsi karttojen tekemisestä ja reittipisteistä [Luo ensimmäinen reitinhakusovelluksesi Azure Mapsilla -itseopiskelumoduulin avulla Microsoft Learnissa](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
+* Tutustu joihinkin käyttötapoihin [Microsoft Learnin Azure Maps -dokumentaatiossa](https://docs.microsoft.com/azure/azure-maps/tutorial-iot-hub-maps?WT.mc_id=academic-17441-jabenn).
+* Syvennä karttojen luomista ja reittipisteitä koskevaa osaamistasi [Microsoft Learnin itseopiskelumoduulissa, jossa luot ensimmäisen reitinhakusovelluksesi Azure Mapsilla](https://docs.microsoft.com/learn/modules/create-your-first-app-with-azure-maps/?WT.mc_id=academic-17441-jabenn).
 
 ## Tehtävä
 
@@ -345,5 +347,7 @@ Azure Maps on erityisen hyödyllinen IoT-laitteiden kanssa työskentelyyn.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

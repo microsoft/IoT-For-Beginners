@@ -1,56 +1,58 @@
-# [Pamokos tema]
+# [Lesson Topic]
 
 ![Įterpkite vaizdo įrašą čia](../../../lesson-template/video-url)
 
-## [Prieš paskaitos testas](../../../lesson-template/quiz-url)
+## [Testas prieš paskaitą](../../../lesson-template/quiz-url)
 
-[Aprašykite, ką išmoksime]
+[Describe what we will learn]
 
 ### Įvadas
 
-Aprašykite, kas bus aptarta
+Aprašykite, kas bus aptariama
 
 > Pastabos
 
-### Būtinos žinios
+### Būtinosios žinios
 
-Kokius žingsnius reikėjo atlikti prieš šią pamoką?
+Kokie žingsniai turėjo būti aptarti prieš šią pamoką?
 
 ### Pasiruošimas
 
-Pasiruošimo žingsniai, reikalingi pradėti šią pamoką
+Parengiamieji žingsniai šiai pamokai pradėti
 
 ---
 
-[Turinį pateikite blokais]
+[Step through content in blocks]
 
-## [Tema 1]
+## [Topic 1]
 
 ### Užduotis:
 
-Dirbkite kartu, kad palaipsniui patobulintumėte savo kodo bazę ir sukurtumėte projektą su bendru kodu:
+Dirbkite kartu ir palaipsniui tobulinkite savo kodo bazę, kad sukurtumėte projektą naudodami bendrinamą kodą:
 
 ```html
 code blocks
 ```
 
-✅ Žinių patikrinimas - pasinaudokite šia akimirka, kad praplėstumėte studentų žinias atvirais klausimais
+✅ Žinių patikrinimas – pasinaudokite šia akimirka, kad praplėstumėte mokinių žinias užduodami atvirus klausimus
 
-## [Tema 2]
+## [Topic 2]
 
-## [Tema 3]
+## [Topic 3]
 
-🚀 Iššūkis: Pasiūlykite studentams bendradarbiauti klasėje ir patobulinti projektą
+🚀 Iššūkis: pateikite mokiniams iššūkį, kurį jie galėtų kartu įveikti per pamoką ir taip patobulinti projektą
 
-Pasirinktinai: pridėkite baigtos pamokos vartotojo sąsajos ekrano kopiją, jei tai tinkama
+Pasirinktinai: jei tinka, pridėkite užbaigtos pamokos naudotojo sąsajos ekrano kopiją
 
-## [Po paskaitos testas](../../../lesson-template/quiz-url)
+## [Testas po paskaitos](../../../lesson-template/quiz-url)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-**Užduoties terminas [MM/MM]**: [Užduoties pavadinimas](assignment.md)
+**Užduoties terminas [MM/YY]**: [Užduoties pavadinimas](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# 建造夜燈 - 虛擬物聯網硬件
+# 製作夜燈 - 虛擬 IoT 硬件
 
-在本課程的這部分，你將為虛擬物聯網設備添加一個 LED，並用它來創建一個夜燈。
+在本課程的這個部分，你會在虛擬 IoT 裝置中加入 LED，並用它製作夜燈。
 
 ## 虛擬硬件
 
-夜燈需要一個執行器，通過 CounterFit 應用程序創建。
+夜燈需要一個致動器，並在 CounterFit 應用程式中建立。
 
-這個執行器是一個 **LED**。在實體物聯網設備中，它是一個[發光二極管](https://wikipedia.org/wiki/Light-emitting_diode)，當電流通過時會發光。這是一個數字執行器，具有兩種狀態：開和關。發送值 1 會打開 LED，發送值 0 會關閉 LED。
+這個致動器是 **LED**. 在實體 IoT 裝置中，它會是 [發光二極管](https://wikipedia.org/wiki/Light-emitting_diode) 電流流過時便會發光。這是一個有 2 種狀態（開和關）的數碼致動器。傳送數值 1 會令 LED 亮起，傳送 0 則會令它熄滅。
 
-夜燈邏輯的偽代碼如下：
+夜燈的虛擬碼邏輯如下：
 
 ```output
 Check the light level.
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### 在 CounterFit 中添加執行器
+### 將致動器加入 CounterFit
 
-要使用虛擬 LED，你需要將它添加到 CounterFit 應用程序中。
+如要使用虛擬 LED，你需要將它加入 CounterFit 應用程式
 
-#### 任務 - 在 CounterFit 中添加執行器
+#### 工作 - 將致動器加入 CounterFit
 
-將 LED 添加到 CounterFit 應用程序。
+將 LED 加入 CounterFit 應用程式。
 
-1. 確保 CounterFit 網頁應用程序正在運行（從本作業的上一部分開始）。如果未運行，請啟動它並重新添加光線感應器。
+1. 確保 CounterFit 網頁應用程式仍在執行，這是此作業上一部分的內容。如未執行，請啟動它並重新加入光線感應器。
 
-1. 創建一個 LED：
+1. 建立 LED：
 
-    1. 在 *Actuator* 面板的 *Create actuator* 框中，打開 *Actuator type* 下拉框並選擇 *LED*。
+    1. 在 <em>建立致動器</em> 方格中，於 <em>致動器</em> 窗格內，打開 <em>致動器類型</em> 方格並選擇 *LED*.
 
-    1. 將 *Pin* 設置為 *5*。
+    1. 將 <em>腳位</em> 設為 *5*
 
-    1. 選擇 **Add** 按鈕，在 Pin 5 上創建 LED。
+    1. 選擇 <strong>新增</strong> 按鈕，在腳位 5 建立 LED
 
-    ![LED 設置](../../../../../translated_images/zh-HK/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![LED 設定](../../../../../translated_images/zh-HK/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED 將被創建並顯示在執行器列表中。
+    LED 將會建立，並顯示在致動器清單中。
 
-    ![已創建的 LED](../../../../../translated_images/zh-HK/counterfit-led.c0ab02de6d256ad8.webp)
+    ![已建立的 LED](../../../../../translated_images/zh-HK/counterfit-led.c0ab02de6d256ad8.webp)
 
-    LED 創建後，你可以使用 *Color* 選擇器更改顏色。選擇顏色後，點擊 **Set** 按鈕即可更改顏色。
+    建立 LED 後，你可以使用 <em>顏色</em> 選擇器更改顏色。選擇 <strong>設定</strong> 按鈕即可套用所選的顏色。
 
-### 編程夜燈
+### 編寫夜燈程式
 
-現在可以使用 CounterFit 的光線感應器和 LED 來編程夜燈。
+現在可以使用 CounterFit 光線感應器和 LED 編寫夜燈程式。
 
-#### 任務 - 編程夜燈
+#### 工作 - 編寫夜燈程式
 
-編程夜燈。
+編寫夜燈程式。
 
-1. 在 VS Code 中打開你在本作業上一部分創建的夜燈項目。如果需要，終止並重新創建終端以確保它使用虛擬環境運行。
+1. 在 VS Code 中開啟你在此作業上一部分建立的夜燈專案。如有需要，請關閉並重新建立終端機，以確保它使用虛擬環境執行。
 
-1. 打開 `app.py` 文件。
+1. 開啟 `app.py` 檔案
 
-1. 在 `app.py` 文件的頂部，其他 `import` 行之下，添加以下代碼以導入所需的庫：
+1. 在 `app.py` 檔案中加入以下程式碼，以匯入所需的程式庫。這段程式碼應加入檔案頂部，放在其他 `import` 行之下。
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    `from counterfit_shims_grove.grove_led import GroveLed` 語句從 CounterFit Grove shim Python 庫中導入 `GroveLed`。此庫包含與 CounterFit 應用程序中創建的 LED 交互的代碼。
+    這個 `from counterfit_shims_grove.grove_led import GroveLed` 陳述式會從 CounterFit Grove shim Python 程式庫匯入 `GroveLed` 。此程式庫包含與在 CounterFit 應用程式中建立的 LED 互動所需的程式碼。
 
-1. 在 `light_sensor` 聲明之後添加以下代碼，以創建管理 LED 的類的實例：
+1. 在 `light_sensor` 宣告之後加入以下程式碼，以建立一個管理 LED 的類別實例：
 
     ```python
     led = GroveLed(5)
     ```
 
-    `led = GroveLed(5)` 行創建了一個 `GroveLed` 類的實例，連接到 Pin **5**——CounterFit Grove 的 LED 所連接的 Pin。
+    這一行 `led = GroveLed(5)` 會建立 `GroveLed` 類別的實例，並連接到腳位 **5** - LED 所連接的 CounterFit Grove 腳位。
 
-1. 在 `while` 循環內，`time.sleep` 之前添加檢查光線水平並打開或關閉 LED 的代碼：
+1. 在 `while` 迴圈中，並在 `time.sleep` 之前加入檢查，查看光線亮度並開啟或關閉 LED：
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Otherwise
         led.off()
     ```
 
-    此代碼檢查 `light` 值。如果該值小於 300，則調用 `GroveLed` 類的 `on` 方法，向 LED 發送數字值 1，打開 LED。如果光線值大於或等於 300，則調用 `off` 方法，向 LED 發送數字值 0，關閉 LED。
+    這段程式碼會檢查 `light` 數值。如果數值小於 300，便會呼叫 `on` 類別的 `GroveLed` 方法，向 LED 傳送數碼值 1，令它亮起。如果光線數值大於或等於 300，便會呼叫 `off` 方法，傳送數碼值 0，令 LED 熄滅。
 
-    > 💁 此代碼應與 `print('Light level:', light)` 行保持相同的縮進級別，以確保它在 while 循環內！
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. 從 VS Code 終端運行以下命令以運行你的 Python 應用程序：
+1. 在 VS Code 終端機中執行以下指令，以執行你的 Python 應用程式：
 
     ```sh
     python3 app.py
     ```
 
-    光線值將輸出到控制台。
+    光線數值會輸出到主控台。
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Otherwise
     Light level: 253
     ```
 
-1. 更改 *Value* 或 *Random* 設置，使光線水平在 300 以上和以下變化。LED 將會打開和關閉。
+1. 更改 <em>數值</em> 或 <em>隨機</em> 設定，令光線亮度在 300 以上和以下變化。LED 會隨之亮起和熄滅。
 
-![CounterFit 應用程序中的 LED 隨光線水平變化而打開和關閉](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![CounterFit 應用程式中的 LED 隨光線亮度變化而亮起和熄滅](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 你可以在 [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) 文件夾中找到此代碼。
+> 💁 你可以在 [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) 資料夾中找到這段程式碼。
 
-😀 你的夜燈程序成功了！
+😀 你的夜燈程式已成功運作!
 
 ---
 
-**免責聲明**：  
-此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤詮釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

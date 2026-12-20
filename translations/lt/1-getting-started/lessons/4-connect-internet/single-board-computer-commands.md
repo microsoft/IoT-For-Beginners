@@ -1,28 +1,28 @@
-# Valdykite savo naktinę lemputę internetu – virtuali IoT įranga ir Raspberry Pi
+# Valdykite savo naktinę lemputę internetu – virtuali IoT aparatinė įranga ir Raspberry Pi
 
-Šioje pamokos dalyje jūs prenumeruosite komandas, siunčiamas iš MQTT brokerio į jūsų Raspberry Pi arba virtualų IoT įrenginį.
+Šioje pamokos dalyje prenumeruosite komandas, siunčiamas iš MQTT tarpininko į Raspberry Pi arba virtualų IoT įrenginį.
 
 ## Prenumeruokite komandas
 
-Kitas žingsnis – prenumeruoti komandas, siunčiamas iš MQTT brokerio, ir į jas reaguoti.
+Kitas žingsnis – prenumeruoti iš MQTT tarpininko siunčiamas komandas ir į jas reaguoti.
 
 ### Užduotis
 
 Prenumeruokite komandas.
 
-1. Atidarykite naktinės lemputės projektą VS Code programoje.
+1. Atidarykite naktinės lemputės projektą programoje VS Code.
 
-1. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad terminale veikia virtuali aplinka. Jei naudojate Raspberry Pi, virtualios aplinkos naudoti nereikės.
+1. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad terminale veikia virtualioji aplinka. Jei naudojate Raspberry Pi, virtualiosios aplinkos nenaudosite.
 
-1. Pridėkite šį kodą po `client_telemetry_topic` apibrėžimų:
+1. Pridėkite šį kodą po apibrėžimais `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` yra MQTT tema, kurią įrenginys prenumeruos, kad gautų LED komandas.
+    Kintamasis `server_command_topic` yra MQTT tema, kurią įrenginys prenumeruos, kad gautų LED komandas.
 
-1. Pridėkite šį kodą tiesiai virš pagrindinio ciklo, po `mqtt_client.loop_start()` eilutės:
+1. Pridėkite šį kodą prieš pat pagrindinį ciklą, po eilutės `mqtt_client.loop_start()` eilutės:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Prenumeruokite komandas.
     mqtt_client.on_message = handle_command
     ```
 
-    Šis kodas apibrėžia funkciją `handle_command`, kuri nuskaito pranešimą kaip JSON dokumentą ir ieško `led_on` savybės reikšmės. Jei ji nustatyta į `True`, LED įjungiamas, kitu atveju – išjungiamas.
+    Šis kodas apibrėžia funkciją `handle_command`, kuri nuskaito pranešimą kaip JSON dokumentą ir ieško reikšmės `led_on` savybė. Jei ji nustatyta į `True` šviesos diodas įjungiamas, kitu atveju – išjungiamas.
 
-    MQTT klientas prenumeruoja temą, kuria serveris siųs pranešimus, ir nustato, kad funkcija `handle_command` būtų iškviečiama, kai gaunamas pranešimas.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 `on_message` apdorotojas yra iškviečiamas visoms prenumeruojamoms temoms. Jei vėliau rašysite kodą, kuris klausosi kelių temų, galite gauti temą, kuriai buvo išsiųstas pranešimas, iš `message` objekto, perduoto apdorotojo funkcijai.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Paleiskite kodą taip pat, kaip paleidote kodą iš ankstesnės užduoties dalies. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad veikia CounterFit programa ir šviesos jutiklis bei LED yra sukurti tinkamuose kaiščiuose.
+1. Paleiskite kodą taip pat, kaip paleidote kodą ankstesnėje užduoties dalyje. Jei naudojate virtualų IoT įrenginį, įsitikinkite, kad veikia CounterFit programa, o šviesos jutiklis ir LED yra sukurti tinkamuose kontaktuose.
 
-1. Reguliuokite šviesos lygį, kurį aptinka jūsų fizinis arba virtualus įrenginys. Terminale bus rašomi gaunami pranešimai ir siunčiamos komandos. LED taip pat bus įjungiamas ir išjungiamas priklausomai nuo šviesos lygio.
+1. Keiskite fizinio arba virtualaus įrenginio aptinkamą apšvietimo lygį. Terminale bus rodomi gaunami pranešimai ir siunčiamos komandos. LED taip pat bus įjungiamas ir išjungiamas atsižvelgiant į apšvietimo lygį.
 
-> 💁 Šį kodą galite rasti [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) aplanke arba [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) aplanke.
+> 💁 Šį kodą rasite aplanke [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) arba aplanke [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) aplanke.
 
-😀 Jūs sėkmingai užkodavote savo įrenginį, kad jis reaguotų į komandas iš MQTT brokerio.
+😀 Sėkmingai užprogramavote įrenginį reaguoti į MQTT tarpininko siunčiamas komandas.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar neteisingus aiškinimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

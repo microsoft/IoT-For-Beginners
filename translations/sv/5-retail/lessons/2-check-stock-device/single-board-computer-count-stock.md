@@ -1,22 +1,22 @@
-# Räkna lager från din IoT-enhet - Virtuell IoT-hårdvara och Raspberry Pi
+# Räkna lagret från din IoT-enhet – virtuell IoT-maskinvara och Raspberry Pi
 
-En kombination av förutsägelser och deras begränsningsramar kan användas för att räkna lager i en bild.
+En kombination av förutsägelserna och deras avgränsningsrutor kan användas för att räkna varor i en bild
 
-## Visa begränsningsramar
+## Visa avgränsningsrutor
 
-Som ett användbart felsökningssteg kan du inte bara skriva ut begränsningsramarna, utan också rita dem på bilden som sparades på disk när en bild togs.
+Som ett hjälpsamt felsökningssteg kan du inte bara skriva ut avgränsningsrutorna, utan också rita dem på bilden som sparades på disken när en bild togs.
 
-### Uppgift - skriv ut begränsningsramarna
+### Uppgift – skriv ut avgränsningsrutorna
 
-1. Se till att projektet `stock-counter` är öppet i VS Code och att den virtuella miljön är aktiverad om du använder en virtuell IoT-enhet.
+1. Kontrollera att `stock-counter` projektet är öppet i VS Code och att den virtuella miljön är aktiverad om du använder en virtuell IoT-enhet.
 
-1. Ändra `print`-satsen i `for`-loopen till följande för att skriva ut begränsningsramarna till konsolen:
+1. Ändra `print` satsen i `for` loopen till följande för att skriva ut avgränsningsrutorna i konsolen:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Kör appen med kameran riktad mot några varor på en hylla. Begränsningsramarna kommer att skrivas ut till konsolen, med värden för vänster, topp, bredd och höjd från 0-1.
+1. Kör appen med kameran riktad mot varor på en hylla. Avgränsningsrutorna skrivs ut i konsolen, med värden för vänster, överkant, bredd och höjd från 0 till 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,17 +26,17 @@ Som ett användbart felsökningssteg kan du inte bara skriva ut begränsningsram
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Uppgift - rita begränsningsramar på bilden
+### Uppgift – rita avgränsningsrutor på bilden
 
-1. Pip-paketet [Pillow](https://pypi.org/project/Pillow/) kan användas för att rita på bilder. Installera detta med följande kommando:
+1. Pip-paketet [Pillow](https://pypi.org/project/Pillow/) kan användas för att rita på bilder. Installera det med följande kommando:
 
     ```sh
     pip3 install pillow
     ```
 
-    Om du använder en virtuell IoT-enhet, se till att köra detta från den aktiverade virtuella miljön.
+    Om du använder en virtuell IoT-enhet ska du se till att köra detta inifrån den aktiverade virtuella miljön.
 
-1. Lägg till följande import-sats högst upp i filen `app.py`:
+1. Lägg till följande importsats högst upp i `app.py` filen:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Som ett användbart felsökningssteg kan du inte bara skriva ut begränsningsram
 
     Detta importerar kod som behövs för att redigera bilden.
 
-1. Lägg till följande kod i slutet av filen `app.py`:
+1. Lägg till följande kod i slutet av `app.py` filen:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,51 +66,51 @@ Som ett användbart felsökningssteg kan du inte bara skriva ut begränsningsram
         im.save('image.jpg')
     ```
 
-    Denna kod öppnar bilden som sparades tidigare för redigering. Den loopar sedan genom förutsägelserna och hämtar begränsningsramarna, och beräknar den nedre högra koordinaten med hjälp av begränsningsramvärdena från 0-1. Dessa konverteras sedan till bildkoordinater genom att multiplicera med bildens relevanta dimension. Till exempel, om vänstervärdet var 0.5 på en bild som var 600 pixlar bred, skulle detta konverteras till 300 (0.5 x 600 = 300).
+    Den här koden öppnar bilden som sparades tidigare för redigering. Sedan går den igenom förutsägelserna, hämtar avgränsningsrutorna och beräknar det nedre högra hörnets koordinater med hjälp av avgränsningsrutornas värden från 0 till 1. Dessa omvandlas sedan till bildkoordinater genom att multipliceras med bildens motsvarande dimension. Om till exempel värdet för vänsterkanten var 0,5 i en bild som var 600 pixlar bred skulle det omvandlas till 300 (0.5 x 600 = 300).
 
-    Varje begränsningsram ritas på bilden med en röd linje. Slutligen sparas den redigerade bilden och ersätter den ursprungliga bilden.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Kör appen med kameran riktad mot några varor på en hylla. Du kommer att se filen `image.jpg` i VS Code Explorer, och du kommer att kunna välja den för att se begränsningsramarna.
+1. Kör appen med kameran riktad mot varor på en hylla. Du kommer att se `image.jpg` filen i VS Code-utforskaren, och du kan markera den för att se avgränsningsrutorna.
 
-    ![4 burkar tomatpuré med begränsningsramar runt varje burk](../../../../../translated_images/sv/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 burkar tomatpuré med avgränsningsrutor runt varje burk](../../../../../translated_images/sv/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Räkna lager
+## Räkna lagret
 
-I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlappning var mycket större, kan begränsningsramarna indikera samma objekt. För att räkna objekten korrekt måste du ignorera ramar med en betydande överlappning.
+På bilden ovan överlappar avgränsningsrutorna varandra en aning. Om överlappningen var mycket större skulle avgränsningsrutorna kunna visa samma objekt. För att räkna objekten korrekt måste du ignorera rutor med en betydande överlappning.
 
-### Uppgift - räkna lager och ignorera överlappning
+### Uppgift – räkna lagret utan överlappningar
 
-1. Pip-paketet [Shapely](https://pypi.org/project/Shapely/) kan användas för att beräkna överlappning. Om du använder en Raspberry Pi måste du först installera ett biblioteksberoende:
+1. Pip-paketet [Shapely](https://pypi.org/project/Shapely/) kan användas för att beräkna skärningsområdet. Om du använder en Raspberry Pi måste du först installera ett biblioteksberoende:
 
     ```sh
     sudo apt install libgeos-dev
     ```
 
-1. Installera Shapely Pip-paketet:
+1. Installera Pip-paketet Shapely:
 
     ```sh
     pip3 install shapely
     ```
 
-    Om du använder en virtuell IoT-enhet, se till att köra detta från den aktiverade virtuella miljön.
+    Om du använder en virtuell IoT-enhet ska du se till att köra detta inifrån den aktiverade virtuella miljön.
 
-1. Lägg till följande import-sats högst upp i filen `app.py`:
+1. Lägg till följande importsats högst upp i `app.py` filen:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Detta importerar kod som behövs för att skapa polygoner för att beräkna överlappning.
+    Detta importerar kod som behövs för att skapa polygoner och beräkna överlappningar.
 
-1. Ovanför koden som ritar begränsningsramarna, lägg till följande kod:
+1. Lägg till följande kod ovanför koden som ritar avgränsningsrutorna:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Detta definierar den procentuella överlappning som tillåts innan begränsningsramarna anses vara samma objekt. 0.20 definierar en 20% överlappning.
+    Detta anger den procentuella överlappning som tillåts innan avgränsningsrutorna betraktas som samma objekt. 0.20 motsvarar en överlappning på 20 %.
 
-1. För att beräkna överlappning med Shapely måste begränsningsramarna konverteras till Shapely-polygoner. Lägg till följande funktion för att göra detta:
+1. För att beräkna överlappningar med Shapely måste avgränsningsrutorna omvandlas till Shapely-polygoner. Lägg till följande funktion för att göra detta:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Detta skapar en polygon med hjälp av begränsningsramen för en förutsägelse.
+    Detta skapar en polygon med hjälp av en förutsägelses avgränsningsruta.
 
-1. Logiken för att ta bort överlappande objekt innebär att jämföra alla begränsningsramar, och om några par av förutsägelser har begränsningsramar som överlappar mer än tröskelvärdet, ta bort en av förutsägelserna. För att jämföra alla förutsägelser jämför du förutsägelse 1 med 2, 3, 4, etc., sedan 2 med 3, 4, etc. Följande kod gör detta:
+1. Logiken för att ta bort överlappande objekt går ut på att jämföra alla avgränsningsrutor och ta bort en av förutsägelserna om något par av förutsägelser har avgränsningsrutor som överlappar mer än tröskelvärdet. För att jämföra alla förutsägelser jämför du förutsägelse 1 med 2, 3, 4 och så vidare, och sedan 2 med 3, 4 och så vidare. Följande kod gör detta:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ I bilden ovan har begränsningsramarna en liten överlappning. Om denna överlap
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Överlappningen beräknas med hjälp av Shapely-metoden `Polygon.intersection` som returnerar en polygon med överlappningen. Arean beräknas sedan från denna polygon. Denna överlappningströskel är inte ett absolut värde, utan måste vara en procentandel av begränsningsramen, så den minsta begränsningsramen hittas, och överlappningströskeln används för att beräkna vilken area överlappningen kan ha för att inte överskrida procentandelströskeln för den minsta begränsningsramen. Om överlappningen överskrider detta markeras förutsägelsen för borttagning.
+    Överlappningen beräknas med Shapelys `Polygon.intersection` metod som returnerar en polygon som motsvarar överlappningen. Därefter beräknas arean utifrån denna polygon. Tröskelvärdet för överlappningen är inte ett absolut värde, utan måste vara en procentandel av avgränsningsrutan. Därför hittar man den minsta avgränsningsrutan och använder tröskelvärdet för överlappningen för att beräkna hur stor area överlappningen kan ha utan att överskrida den procentuella överlappningströskeln för den minsta avgränsningsrutan. Om överlappningen överskrider detta markeras förutsägelsen för borttagning.
 
-    När en förutsägelse har markerats för borttagning behöver den inte kontrolleras igen, så den inre loopen bryts för att kontrollera nästa förutsägelse. Du kan inte ta bort objekt från en lista medan du itererar genom den, så begränsningsramarna som överlappar mer än tröskelvärdet läggs till i listan `to_delete`, och tas sedan bort i slutet.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Slutligen skrivs lagerantalet ut till konsolen. Detta kan sedan skickas till en IoT-tjänst för att varna om lagernivåerna är låga. All denna kod är innan begränsningsramarna ritas, så du kommer att se lagerförutsägelser utan överlappningar på de genererade bilderna.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Detta är ett mycket enkelt sätt att ta bort överlappningar, där endast den första i ett överlappande par tas bort. För produktionskod skulle du vilja lägga till mer logik här, såsom att överväga överlappningar mellan flera objekt, eller om en begränsningsram är helt innesluten av en annan.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Kör appen med kameran riktad mot några varor på en hylla. Utdata kommer att indikera antalet begränsningsramar utan överlappningar som överskrider tröskelvärdet. Prova att justera värdet `overlap_threshold` för att se förutsägelser som ignoreras.
+1. Kör appen med kameran riktad mot varor på en hylla. Utdata visar antalet avgränsningsrutor utan överlappningar som överskrider tröskelvärdet. Prova att justera `overlap_threshold` värdet för att se vilka förutsägelser som ignoreras.
 
-> 💁 Du kan hitta denna kod i mappen [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) eller [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Du hittar den här koden i mappen [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) eller [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Ditt lagerräknarprogram blev en framgång!
+😀 Ditt program för att räkna lagret fungerar!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

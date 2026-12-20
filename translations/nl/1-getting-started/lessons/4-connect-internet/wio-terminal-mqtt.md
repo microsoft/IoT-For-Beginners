@@ -1,26 +1,26 @@
-# Bedien je nachtlampje via het internet - Wio Terminal
+# Bedien je nachtlicht via internet - Wio Terminal
 
-Het IoT-apparaat moet worden geprogrammeerd om te communiceren met *test.mosquitto.org* via MQTT om telemetriegegevens te verzenden met de lichtsensorlezing en om opdrachten te ontvangen om de LED te bedienen.
+Het IoT-apparaat moet zo worden geprogrammeerd dat het communiceert met *test.mosquitto.org* via MQTT om telemetriegegevens met de meting van de lichtsensor te verzenden en opdrachten te ontvangen waarmee de led wordt aangestuurd.
 
 In dit deel van de les verbind je je Wio Terminal met een MQTT-broker.
 
-## Installeer de WiFi- en MQTT Arduino-bibliotheken
+## Installeer de Arduino-bibliotheken voor WiFi en MQTT
 
-Om te communiceren met de MQTT-broker, moet je enkele Arduino-bibliotheken installeren om de WiFi-chip in de Wio Terminal te gebruiken en te communiceren met MQTT. Bij het ontwikkelen voor Arduino-apparaten kun je gebruik maken van een breed scala aan bibliotheken die open-source code bevatten en een enorme reeks mogelijkheden implementeren. Seeed publiceert bibliotheken voor de Wio Terminal waarmee deze via WiFi kan communiceren. Andere ontwikkelaars hebben bibliotheken gepubliceerd om te communiceren met MQTT-brokers, en je zult deze gebruiken met je apparaat.
+Om met de MQTT-broker te communiceren, moet je Arduino-bibliotheken installeren waarmee je de WiFi-chip in de Wio Terminal kunt gebruiken en via MQTT kunt communiceren. Bij het ontwikkelen voor Arduino-apparaten kun je gebruikmaken van een groot aantal bibliotheken met opensourcecode die een breed scala aan mogelijkheden bieden. Seeed publiceert bibliotheken voor de Wio Terminal waarmee deze via WiFi kan communiceren. Andere ontwikkelaars hebben bibliotheken gepubliceerd voor communicatie met MQTT-brokers; deze ga je met je apparaat gebruiken.
 
-Deze bibliotheken worden geleverd als broncode die automatisch kan worden geïmporteerd in PlatformIO en gecompileerd voor je apparaat. Op deze manier werken Arduino-bibliotheken op elk apparaat dat het Arduino-framework ondersteunt, ervan uitgaande dat het apparaat beschikt over specifieke hardware die door die bibliotheek nodig is. Sommige bibliotheken, zoals de Seeed WiFi-bibliotheken, zijn specifiek voor bepaalde hardware.
+Deze bibliotheken worden aangeboden als broncode die automatisch in PlatformIO kan worden geïmporteerd en voor je apparaat kan worden gecompileerd. Zo werken Arduino-bibliotheken op elk apparaat dat het Arduino-framework ondersteunt, mits het apparaat beschikt over eventuele specifieke hardware die de bibliotheek nodig heeft. Sommige bibliotheken, zoals de Seeed WiFi-bibliotheken, zijn alleen geschikt voor bepaalde hardware.
 
-Bibliotheken kunnen globaal worden geïnstalleerd en gecompileerd indien nodig, of in een specifiek project. Voor deze opdracht worden de bibliotheken in het project geïnstalleerd.
+Bibliotheken kunnen globaal worden geïnstalleerd en indien nodig worden gecompileerd, of aan een specifiek project worden toegevoegd. Voor deze opdracht installeer je de bibliotheken in het project.
 
-✅ Je kunt meer leren over bibliotheekbeheer en hoe je bibliotheken kunt vinden en installeren in de [PlatformIO bibliotheekdocumentatie](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Je kunt meer lezen over bibliotheekbeheer en hoe je bibliotheken vindt en installeert in de [PlatformIO-bibliotheekdocumentatie](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Taak - installeer de WiFi- en MQTT Arduino-bibliotheken
+### Taak - installeer de Arduino-bibliotheken voor WiFi en MQTT
 
 Installeer de Arduino-bibliotheken.
 
-1. Open het nachtlampproject in VS Code.
+1. Open het nachtlichtproject in VS Code.
 
-1. Voeg het volgende toe aan het einde van het `platformio.ini`-bestand:
+1. Voeg het volgende toe aan het einde van het `platformio.ini` bestand:
 
     ```ini
     lib_deps =
@@ -31,11 +31,11 @@ Installeer de Arduino-bibliotheken.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Dit importeert de Seeed WiFi-bibliotheken. De `@ <nummer>`-syntax verwijst naar een specifieke versie van de bibliotheek.
+    Hiermee worden de Seeed WiFi-bibliotheken geïmporteerd. De `@ <number>` syntaxis verwijst naar een specifiek versienummer van de bibliotheek.
 
-    > 💁 Je kunt de `@ <nummer>` verwijderen om altijd de nieuwste versie van de bibliotheken te gebruiken, maar er is geen garantie dat latere versies werken met de onderstaande code. De code hier is getest met deze versie van de bibliotheken.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Dit is alles wat je hoeft te doen om de bibliotheken toe te voegen. De volgende keer dat PlatformIO het project bouwt, downloadt het de broncode van deze bibliotheken en compileert het deze in je project.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
 1. Voeg het volgende toe aan de `lib_deps`:
 
@@ -43,21 +43,21 @@ Installeer de Arduino-bibliotheken.
     knolleary/PubSubClient @ 2.8
     ```
 
-    Dit importeert [PubSubClient](https://github.com/knolleary/pubsubclient), een Arduino MQTT-client.
+    Hiermee wordt [PubSubClient](https://github.com/knolleary/pubsubclient), een Arduino MQTT-client, geïmporteerd
 
-## Verbinden met WiFi
+## Verbinding maken met WiFi
 
-De Wio Terminal kan nu worden verbonden met WiFi.
+De Wio Terminal kan nu met WiFi worden verbonden.
 
-### Taak - verbinden met WiFi
+### Taak - verbinding maken met WiFi
 
 Verbind de Wio Terminal met WiFi.
 
-1. Maak een nieuw bestand in de `src`-map genaamd `config.h`. Je kunt dit doen door de `src`-map of het `main.cpp`-bestand erin te selecteren en op de knop **Nieuw bestand** te klikken in de verkenner. Deze knop verschijnt alleen wanneer je cursor boven de verkenner zweeft.
+1. Maak een nieuw bestand in de `src` map met de naam `config.h`. Dit kun je doen door de `src` map of het `main.cpp` bestand daarin te selecteren en in de Verkenner op de knop **Nieuw bestand** te klikken. Deze knop verschijnt alleen wanneer je cursor zich boven de Verkenner bevindt.
 
-    ![De knop nieuw bestand](../../../../../translated_images/nl/vscode-new-file-button.182702340fe6723c.webp)
+    ![De knop Nieuw bestand](../../../../../translated_images/nl/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Voeg de volgende code toe aan dit bestand om constanten te definiëren voor je WiFi-inloggegevens:
+1. Voeg de volgende code toe aan dit bestand om constanten voor je WiFi-inloggegevens te definiëren:
 
     ```cpp
     #pragma once
@@ -73,9 +73,9 @@ Verbind de Wio Terminal met WiFi.
 
     Vervang `<SSID>` door de SSID van je WiFi. Vervang `<PASSWORD>` door je WiFi-wachtwoord.
 
-1. Open het `main.cpp`-bestand.
+1. Open het `main.cpp` bestand
 
-1. Voeg de volgende `#include`-directieven toe aan de bovenkant van het bestand:
+1. Voeg de volgende `#include` preprocessorrichtlijnen bovenaan het bestand toe:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Verbind de Wio Terminal met WiFi.
     #include "config.h"
     ```
 
-    Dit bevat headerbestanden voor de eerder toegevoegde bibliotheken, evenals het config-headerbestand. Deze headerbestanden zijn nodig om PlatformIO te vertellen de code uit de bibliotheken op te nemen. Zonder expliciet deze headerbestanden op te nemen, wordt sommige code niet gecompileerd en krijg je compilerfouten.
+    Hiermee worden de headerbestanden voor de bibliotheken die je eerder hebt toegevoegd en het configuratie-headerbestand opgenomen. Deze headerbestanden zijn nodig om PlatformIO te laten weten dat de code uit de bibliotheken moet worden toegevoegd. Als je deze headerbestanden niet expliciet opneemt, wordt bepaalde code niet meegecompileerd en krijg je compilerfouten.
 
-1. Voeg de volgende code toe boven de `setup`-functie:
+1. Voeg de volgende code toe boven de `setup` functie:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Verbind de Wio Terminal met WiFi.
     }
     ```
 
-    Deze code blijft in een lus terwijl het apparaat niet verbonden is met WiFi en probeert verbinding te maken met de SSID en het wachtwoord uit het config-headerbestand.
+    Deze code blijft herhalen zolang het apparaat niet met WiFi is verbonden en probeert verbinding te maken met de SSID en het wachtwoord uit het configuratie-headerbestand.
 
-1. Voeg een oproep aan deze functie toe onderaan de `setup`-functie, nadat de pinnen zijn geconfigureerd.
+1. Voeg onderaan de `setup` functie een aanroep van deze functie toe, nadat de pinnen zijn geconfigureerd.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Upload deze code naar je apparaat om te controleren of de WiFi-verbinding werkt. Je zou dit moeten zien in de seriële monitor.
+1. Upload deze code naar je apparaat om te controleren of de WiFi-verbinding werkt. Je zou dit in de seriële monitor moeten zien.
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,15 +124,15 @@ Verbind de Wio Terminal met WiFi.
     Connected!
     ```
 
-## Verbinden met MQTT
+## Verbinding maken met MQTT
 
-Zodra de Wio Terminal is verbonden met WiFi, kan deze verbinding maken met de MQTT-broker.
+Zodra de Wio Terminal met WiFi is verbonden, kan deze verbinding maken met de MQTT-broker.
 
-### Taak - verbinden met MQTT
+### Taak - verbinding maken met MQTT
 
-Verbind met de MQTT-broker.
+Maak verbinding met de MQTT-broker.
 
-1. Voeg de volgende code toe aan de onderkant van het `config.h`-bestand om de verbindingsdetails voor de MQTT-broker te definiëren:
+1. Voeg de volgende code toe onderaan het `config.h` bestand om de verbindingsgegevens voor de MQTT-broker te definiëren:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ Verbind met de MQTT-broker.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Vervang `<ID>` door een unieke ID die wordt gebruikt als de naam van deze apparaatclient en later voor de onderwerpen die dit apparaat publiceert en waarop het zich abonneert. De *test.mosquitto.org* broker is openbaar en wordt door veel mensen gebruikt, waaronder andere studenten die deze opdracht uitvoeren. Het hebben van een unieke MQTT-clientnaam en onderwerpnamen zorgt ervoor dat je code niet in conflict komt met die van anderen. Je hebt deze ID ook nodig wanneer je later in deze opdracht de servercode maakt.
+    Vervang `<ID>` door een unieke ID die wordt gebruikt als naam van deze apparaatclient en later voor de topics waarop dit apparaat publiceert en waarop het zich abonneert. De *test.mosquitto.org* broker is openbaar en wordt door veel mensen gebruikt, waaronder andere cursisten die deze opdracht uitvoeren. Met een unieke MQTT-clientnaam en topicnamen voorkom je dat je code conflicteert met die van anderen. Je hebt deze ID ook nodig wanneer je later in deze opdracht de servercode maakt.
 
-    > 💁 Je kunt een website zoals [GUIDGen](https://www.guidgen.com) gebruiken om een unieke ID te genereren.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    De `BROKER` is de URL van de MQTT-broker.
+    The `BROKER` is the URL of the MQTT broker.
 
-    De `CLIENT_NAME` is een unieke naam voor deze MQTT-client op de broker.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Open het `main.cpp`-bestand en voeg de volgende code toe onder de `connectWiFi`-functie en boven de `setup`-functie:
+1. Open het `main.cpp` bestand en voeg de volgende code toe onder de `connectWiFi` functie en boven de `setup` functie:
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Deze code maakt een WiFi-client met behulp van de Wio Terminal WiFi-bibliotheken en gebruikt deze om een MQTT-client te maken.
+    Deze code maakt met behulp van de Wio Terminal WiFi-bibliotheken een WiFi-client aan en gebruikt deze om een MQTT-client aan te maken.
 
-1. Voeg hieronder het volgende toe:
+1. Voeg onder deze code het volgende toe:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Verbind met de MQTT-broker.
     }
     ```
 
-    Deze functie test de verbinding met de MQTT-broker en maakt opnieuw verbinding als deze niet verbonden is. Het blijft in een lus zolang het niet verbonden is en probeert verbinding te maken met de unieke clientnaam die is gedefinieerd in het config-headerbestand.
+    Deze functie controleert de verbinding met de MQTT-broker en maakt opnieuw verbinding als dat nodig is. Zolang er geen verbinding is, blijft de functie herhalen en probeert deze verbinding te maken met de unieke clientnaam uit het configuratie-headerbestand.
 
-    Als de verbinding mislukt, probeert het opnieuw na 5 seconden.
+    If the connection fails, it retries after 5 seconds.
 
-1. Voeg de volgende code toe onder de `reconnectMQTTClient`-functie:
+1. Voeg de volgende code toe onder de `reconnectMQTTClient` functie:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Verbind met de MQTT-broker.
     }
     ```
 
-    Deze code stelt de MQTT-broker in voor de client en configureert de callback voor wanneer een bericht wordt ontvangen. Vervolgens probeert het verbinding te maken met de broker.
+    Deze code stelt de MQTT-broker voor de client in en stelt ook de callback in die wordt aangeroepen wanneer een bericht wordt ontvangen. Vervolgens probeert de code verbinding te maken met de broker.
 
-1. Roep de `createMQTTClient`-functie aan in de `setup`-functie nadat de WiFi is verbonden.
+1. Roep de `createMQTTClient` functie aan in de `setup` functie nadat de WiFi-verbinding tot stand is gebracht.
 
-1. Vervang de volledige `loop`-functie door het volgende:
+1. Vervang de volledige `loop` functie door het volgende:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Verbind met de MQTT-broker.
     }
     ```
 
-    Deze code begint met het opnieuw verbinden met de MQTT-broker. Deze verbindingen kunnen gemakkelijk worden verbroken, dus het is de moeite waard om regelmatig te controleren en opnieuw verbinding te maken indien nodig. Vervolgens roept het de `loop`-methode op de MQTT-client aan om eventuele berichten te verwerken die binnenkomen op het onderwerp waarop is geabonneerd. Deze app is single-threaded, dus berichten kunnen niet op een achtergrondthread worden ontvangen; daarom moet tijd op de hoofdthread worden toegewezen om eventuele berichten te verwerken die wachten op de netwerkverbinding.
+    Deze code begint met opnieuw verbinding maken met de MQTT-broker. Deze verbindingen kunnen gemakkelijk worden verbroken, dus het is verstandig regelmatig te controleren en zo nodig opnieuw verbinding te maken. Vervolgens roept de code de `loop` methode van de MQTT-client aan om binnenkomende berichten te verwerken op de topic waarop de client is geabonneerd. Deze app werkt met één thread, dus berichten kunnen niet op een achtergrondthread worden ontvangen. Daarom moet er op de hoofdthread tijd worden vrijgemaakt om eventuele berichten te verwerken die via de netwerkverbinding binnenkomen.
 
-    Ten slotte zorgt een vertraging van 2 seconden ervoor dat de lichtniveaus niet te vaak worden verzonden en vermindert het stroomverbruik van het apparaat.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Upload de code naar je Wio Terminal en gebruik de seriële monitor om te zien dat het apparaat verbinding maakt met WiFi en MQTT.
+1. Upload de code naar je Wio Terminal en gebruik de seriële monitor om te zien hoe het apparaat verbinding maakt met WiFi en MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Verbind met de MQTT-broker.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Je kunt deze code vinden in de [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) map.
+> 💁 Je vindt deze code in de [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) map.
 
 😀 Je hebt je apparaat succesvol verbonden met een MQTT-broker.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

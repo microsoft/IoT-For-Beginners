@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Seeed Studios မှ Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) သည် Arduino-compatible microcontroller တစ်ခုဖြစ်ပြီး WiFi နှင့် sensor များ၊ actuator များပါဝင်သည့်အပြင် [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) ဟုခေါ်သော hardware ecosystem ကို အသုံးပြု၍ sensor များနှင့် actuator များကို ထပ်မံထည့်သွင်းနိုင်သော port များပါရှိသည်။
+ဤ [Seeed Studios မှ Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) သည် Arduino နှင့် ကိုက်ညီသော မိုက်ခရိုကွန်ထရိုလာတစ်ခုဖြစ်ပြီး၊ WiFi၊ အာရုံခံကိရိယာများနှင့် လုပ်ဆောင်ကိရိယာအချို့ကို တပ်ဆင်ပြီးသား ပါဝင်သည့်အပြင်၊ [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![Seeed Studios Wio Terminal](../../../../../translated_images/my/wio-terminal.b8299ee16587db9a.webp)
+![Seeed Studios ၏ Wio Terminal](../../../../../translated_images/my/wio-terminal.b8299ee16587db9a.webp)
 
-## Setup
+## တပ်ဆင်ပြင်ဆင်ခြင်း
 
-Wio Terminal ကို အသုံးပြုရန်အတွက် သင့်ကွန်ပျူတာတွင် အခမဲ့ software များကို ထည့်သွင်းရန်လိုအပ်ပါသည်။ WiFi သို့ ချိတ်ဆက်နိုင်ရန်အတွက် Wio Terminal firmware ကို update လုပ်ရန်လည်း လိုအပ်ပါသည်။
+သင်၏ Wio Terminal ကို အသုံးပြုရန် ကွန်ပျူတာတွင် အခမဲ့ဆော့ဖ်ဝဲအချို့ကို ထည့်သွင်းရန် လိုအပ်ပါသည်။ WiFi နှင့် မချိတ်ဆက်မီ Wio Terminal ၏ firmware ကိုလည်း အပ်ဒိတ်လုပ်ရန် လိုအပ်ပါသည်။
 
-### Task - setup
+### လုပ်ငန်းတာဝန် - တပ်ဆင်ပြင်ဆင်ခြင်း
 
-လိုအပ်သော software များကို ထည့်သွင်းပြီး firmware ကို update လုပ်ပါ။
+လိုအပ်သောဆော့ဖ်ဝဲကို ထည့်သွင်းပြီး firmware ကို အပ်ဒိတ်လုပ်ပါ။
 
-1. Visual Studio Code (VS Code) ကို ထည့်သွင်းပါ။ သင့် device code ကို C/C++ ဖြင့် ရေးသားရန် အသုံးပြုမည့် editor ဖြစ်ပါသည်။ VS Code ကို ထည့်သွင်းရန်အတွက် [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ကို ရည်ညွှန်းပါ။
+1. Visual Studio Code ကို ထည့်သွင်းပါ (VS Code)။ ၎င်းသည် သင့်စက်၏ code ကို/C++ ဖြင့် ရေးသားရန် အသုံးပြုမည့် editor ဖြစ်သည်။ [VS Code စာရွက်စာတမ်းများ](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) တွင် VS Code ထည့်သွင်းနည်း လမ်းညွှန်ချက်များကို ကြည့်ပါ။
 
-    > 💁 Arduino development အတွက် နောက်ထပ် လူကြိုက်များသော IDE တစ်ခုမှာ [Arduino IDE](https://www.arduino.cc/en/software) ဖြစ်ပါသည်။ သင်ဤ tool ကို ရင်းနှီးပြီးသားဖြစ်ပါက VS Code နှင့် PlatformIO အစား အသုံးပြုနိုင်ပါသည်။ သို့သော် သင်ခန်းစာများတွင် VS Code ကို အသုံးပြုခြင်းအပေါ် အခြေခံထားသော လမ်းညွှန်ချက်များကို ပေးပါမည်။
+    > 💁 Arduino ဖွံ့ဖြိုးတိုးတက်ရေးအတွက် လူသုံးများသော အခြား IDE တစ်ခုမှာ [Arduino IDE](https://www.arduino.cc/en/software)ဖြစ်သည်။ ဤကိရိယာကို သင်နှင့်ရင်းနှီးပြီးသားဖြစ်ပါက VS Code နှင့် PlatformIO အစား ၎င်းကို အသုံးပြုနိုင်သည်။ သို့သော် သင်ခန်းစာများတွင် VS Code အသုံးပြုနည်းအပေါ် အခြေခံ၍ လမ်းညွှန်ချက်များ ပေးထားပါသည်။
 
-1. VS Code PlatformIO extension ကို ထည့်သွင်းပါ။ ဤ extension သည် VS Code အတွက် C/C++ ဖြင့် microcontroller များကို programming လုပ်ရန် အထောက်အကူပြုသော extension ဖြစ်ပါသည်။ VS Code တွင် ဤ extension ကို ထည့်သွင်းရန်အတွက် [PlatformIO extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) ကို ရည်ညွှန်းပါ။ ဤ extension သည် Microsoft C/C++ extension ကို အလိုအလျောက် ထည့်သွင်းပြီး C နှင့် C++ code များနှင့် အလုပ်လုပ်ရန်လိုအပ်ပါသည်။
+1. VS Code PlatformIO extension ကို ထည့်သွင်းပါ။ ၎င်းသည် မိုက်ခရိုကွန်ထရိုလာများကို/C++ ဖြင့် ပရိုဂရမ်ရေးသားနိုင်ရန် ပံ့ပိုးပေးသော VS Code အတွက် extension တစ်ခုဖြစ်သည်။ [PlatformIO extension စာရွက်စာတမ်းများ](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) တွင် ဤ extension ကို VS Code တွင် ထည့်သွင်းနည်း လမ်းညွှန်ချက်များကို ကြည့်ပါ။ ဤ extension သည် C နှင့် C++ code များအတွက် Microsoft C/C++ extension ကို အသုံးပြုရန် လိုအပ်ပြီး၊ C/C++ extension ကို PlatformIO ထည့်သွင်းသည့်အခါ အလိုအလျောက် ထည့်သွင်းပေးပါသည်။
 
-1. Wio Terminal ကို သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။ Wio Terminal တွင် အောက်ခြေတွင် USB-C port တစ်ခုရှိပြီး သင့်ကွန်ပျူတာ၏ USB port နှင့် ချိတ်ဆက်ရန်လိုအပ်ပါသည်။ Wio Terminal တွင် USB-C to USB-A cable ပါဝင်ပြီး သင့်ကွန်ပျူတာတွင် USB-C port များသာရှိပါက USB-C cable သို့မဟုတ် USB-A to USB-C adapter တစ်ခုလိုအပ်ပါသည်။
+1. သင်၏ Wio Terminal ကို ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။ Wio Terminal ၏ အောက်ဘက်တွင် USB-C ပေါက်ပါရှိပြီး ၎င်းကို ကွန်ပျူတာရှိ USB ပေါက်တစ်ခုနှင့် ချိတ်ဆက်ရပါမည်။ Wio Terminal တွင် USB-C မှ USB-A သို့ပြောင်းသည့်ကြိုး ပါဝင်သော်လည်း သင့်ကွန်ပျူတာတွင် USB-C ပေါက်များသာရှိပါက USB-C ကြိုးတစ်ချောင်း သို့မဟုတ် USB-A မှ USB-C သို့ပြောင်းသည့် adapter တစ်ခု လိုအပ်ပါမည်။
 
-1. [Wio Terminal Wiki WiFi Overview documentation](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) တွင် ရှိသော လမ်းညွှန်ချက်များကို လိုက်နာပြီး Wio Terminal ကို setup လုပ်ကာ firmware ကို update လုပ်ပါ။
+1. ပါရှိသော လမ်းညွှန်ချက်များကို လိုက်နာပါ [Wio Terminal Wiki WiFi Overview စာရွက်စာတမ်းများ](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) သင့် Wio Terminal ကို စတင်ပြင်ဆင်ပြီး firmware ကို အပ်ဒိတ်လုပ်ရန်။
 
-## Hello world
+## မင်္ဂလာပါ ကမ္ဘာကြီး
 
-Programming language သို့မဟုတ် နည်းပညာအသစ်တစ်ခုကို စတင်အသုံးပြုသောအခါ "Hello World" application တစ်ခုကို ဖန်တီးခြင်းသည် ရိုးရာဖြစ်ပါသည်။ ဤ application သည် `"Hello World"` စာသားကို output ပြုလုပ်ပြီး tool များအားလုံးကို မှန်ကန်စွာ configure လုပ်ထားကြောင်း ပြသပါသည်။
+ပရိုဂရမ်းမင်းဘာသာစကား သို့မဟုတ် နည်းပညာအသစ်တစ်ခုကို စတင်လေ့လာသည့်အခါ `"Hello World"` ကိရိယာအားလုံးကို မှန်ကန်စွာ စီစဉ်တပ်ဆင်ထားကြောင်း ပြသရန်ဖြစ်သည်။
 
-Wio Terminal အတွက် Hello World app သည် Visual Studio Code ကို PlatformIO ဖြင့် microcontroller development အတွက် မှန်ကန်စွာ ထည့်သွင်းထားကြောင်း သေချာစေပါသည်။
+Wio Terminal အတွက် Hello World အက်ပ်က Visual Studio Code ကို PlatformIO နှင့်အတူ မှန်ကန်စွာ ထည့်သွင်းပြီး မိုက်ခရိုကွန်ထရိုလာဖွံ့ဖြိုးရေးအတွက် ပြင်ဆင်ထားကြောင်း သေချာစေပါမည်။
 
-### Create a PlatformIO project
+### PlatformIO ပရောဂျက်တစ်ခု ဖန်တီးပါ
 
-ပထမဆုံးအဆင့်မှာ Wio Terminal အတွက် configure လုပ်ထားသော PlatformIO project တစ်ခုကို ဖန်တီးပါ။
+ပထမဆုံးအဆင့်မှာ Wio Terminal အတွက် ပြင်ဆင်သတ်မှတ်ထားသော PlatformIO ကို အသုံးပြုပြီး ပရောဂျက်အသစ်တစ်ခု ဖန်တီးခြင်းဖြစ်သည်။
 
-#### Task - create a PlatformIO project
+#### လုပ်ငန်းတာဝန် - PlatformIO ပရောဂျက်တစ်ခု ဖန်တီးခြင်း
 
-PlatformIO project ကို ဖန်တီးပါ။
+PlatformIO ပရောဂျက်ကို ဖန်တီးပါ။
 
-1. Wio Terminal ကို သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။
+1. Wio Terminal ကို ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ
 
-1. VS Code ကို ဖွင့်ပါ။
+1. VS Code ကို ဖွင့်ပါ
 
-1. PlatformIO icon သည် ဘေး menu bar တွင် ရှိပါမည်။
+1. PlatformIO အိုင်ကွန်ကို ဘေးဘက်မီနူးဘားတွင် တွေ့ရပါမည်-
 
-    ![Platform IO menu option](../../../../../translated_images/my/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![Platform IO မီနူးရွေးချယ်စရာ](../../../../../translated_images/my/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    ဤ menu item ကို ရွေးချယ်ပြီး *PIO Home -> Open* ကို ရွေးပါ။
+    ဤမီနူးကို ရွေးပြီးနောက် *PIO Home -> ဖွင့်ရန်*
 
-    ![Platform IO open option](../../../../../translated_images/my/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![Platform IO ဖွင့်ရန် ရွေးချယ်စရာ](../../../../../translated_images/my/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Welcome screen မှ **+ New Project** ခလုတ်ကို ရွေးချယ်ပါ။
+1. ကြိုဆိုရေးမျက်နှာပြင်မှ **+ ပရောဂျက်အသစ်** ခလုတ်ကို ရွေးပါ
 
-    ![New project button](../../../../../translated_images/my/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![ပရောဂျက်အသစ်ခလုတ်](../../../../../translated_images/my/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. *Project Wizard* တွင် project ကို configure လုပ်ပါ။
+1. ပရောဂျက်ကို *Project Wizard*:
 
-    1. သင့် project ကို `nightlight` ဟု အမည်ပေးပါ။
+    1. တွင် ပြင်ဆင်သတ်မှတ်ပါ- `nightlight`
 
-    1. *Board* dropdown မှ `WIO` ဟု ရိုက်ထည့်ကာ board များကို filter လုပ်ပြီး *Seeeduino Wio Terminal* ကို ရွေးပါ။
+    1. အမည်ပေးရန် *ဘုတ်* dropdown မှ `WIO` ဘုတ်များကို စစ်ထုတ်ရန် ရိုက်ထည့်ပြီး *Seeeduino Wio Terminal*
 
-    1. *Framework* ကို *Arduino* အဖြစ်ထားပါ။
+    1. ကို ရွေးပါ။ *Framework* ကို *Arduino*
 
-    1. *Use default location* checkbox ကို check လုပ်ထားပါ၊ သို့မဟုတ် uncheck လုပ်ပြီး သင့် project အတွက် location တစ်ခုကို ရွေးပါ။
+    1. အဖြစ် ထားပါ။ *ပုံမှန်တည်နေရာကို အသုံးပြုရန်* checkbox ကို အမှန်ခြစ်ထားပါ၊ သို့မဟုတ် အမှန်ခြစ်ဖြုတ်ပြီး ပရောဂျက်အတွက် တည်နေရာတစ်ခု ရွေးပါ။
 
-    1. **Finish** ခလုတ်ကို ရွေးပါ။
+    1. ပြီးဆုံးရန် **Finish** ခလုတ်ကို ရွေးပါ
 
-    ![Completed project wizard](../../../../../translated_images/my/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![ပြီးစီးသွားသော Project Wizard](../../../../../translated_images/my/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO သည် Wio Terminal အတွက် code ကို compile လုပ်ရန်လိုအပ်သော components များကို download လုပ်ပြီး သင့် project ကို ဖန်တီးပါမည်။ ဤလုပ်ငန်းစဉ်သည် မိနစ်အနည်းငယ်ကြာနိုင်ပါသည်။
+    PlatformIO သည် Wio Terminal အတွက် code ကို compile လုပ်ရန် လိုအပ်သော အစိတ်အပိုင်းများကို ဒေါင်းလုဒ်လုပ်ပြီး သင့်ပရောဂျက်ကို ဖန်တီးပါမည်။ ၎င်းသည် မိနစ်အနည်းငယ် ကြာနိုင်ပါသည်။
 
-### Investigate the PlatformIO project
+### PlatformIO ပရောဂျက်ကို လေ့လာပါ
 
-VS Code explorer တွင် PlatformIO wizard ဖန်တီးထားသော file များနှင့် folder များကို ပြသပါမည်။
+VS Code explorer တွင် PlatformIO wizard က ဖန်တီးထားသော ဖိုင်များနှင့် ဖိုင်တွဲများကို တွေ့ရပါမည်။
 
-#### Folders
+#### ဖိုင်တွဲများ
 
-* `.pio` - ဤ folder တွင် PlatformIO အတွက် libraries သို့မဟုတ် compiled code ကဲ့သို့သော ယာယီ data များပါရှိသည်။ ဖျက်လိုက်ပါက အလိုအလျောက် ပြန်ဖန်တီးမည်ဖြစ်ပြီး GitHub ကဲ့သို့သော site များတွင် project ကို share လုပ်သောအခါ source code control တွင် ထည့်သွင်းရန် မလိုအပ်ပါ။
-* `.vscode` - ဤ folder တွင် PlatformIO နှင့် VS Code အတွက် configuration များပါရှိသည်။ ဖျက်လိုက်ပါက အလိုအလျောက် ပြန်ဖန်တီးမည်ဖြစ်ပြီး GitHub ကဲ့သို့သော site များတွင် project ကို share လုပ်သောအခါ source code control တွင် ထည့်သွင်းရန် မလိုအပ်ပါ။
-* `include` - ဤ folder သည် သင့် code တွင် ထည့်သွင်းထားသော libraries များအတွက် external header file များအတွက် ဖြစ်သည်။ ဤသင်ခန်းစာများတွင် folder ကို အသုံးမပြုပါ။
-* `lib` - ဤ folder သည် သင့် code မှ ခေါ်ယူလိုသော external libraries များအတွက် ဖြစ်သည်။ ဤသင်ခန်းစာများတွင် folder ကို အသုံးမပြုပါ။
-* `src` - ဤ folder တွင် သင့် application အတွက် main source code ပါရှိသည်။ အစပိုင်းတွင် `main.cpp` file တစ်ခုသာ ပါရှိမည်။
-* `test` - ဤ folder သည် သင့် code အတွက် unit tests များကို ထည့်သွင်းရန်အတွက် ဖြစ်သည်။
+* `.pio` - ဤဖိုင်တွဲတွင် PlatformIO အတွက် လိုအပ်သော ယာယီဒေတာများ၊ ဥပမာ libraries သို့မဟုတ် compile လုပ်ထားသော code များ ပါဝင်သည်။ ဖျက်လိုက်ပါက အလိုအလျောက် ပြန်လည်ဖန်တီးပေးမည်ဖြစ်ပြီး၊ GitHub ကဲ့သို့သော ဝဘ်ဆိုက်များတွင် သင့်ပရောဂျက်ကို မျှဝေပါက source code control ထဲသို့ ထည့်ရန် မလိုအပ်ပါ။
+* `.vscode` - ဤဖိုင်တွဲတွင် PlatformIO နှင့် VS Code အသုံးပြုသော configuration ပါဝင်သည်။ ဖျက်လိုက်ပါက အလိုအလျောက် ပြန်လည်ဖန်တီးပေးမည်ဖြစ်ပြီး၊ GitHub ကဲ့သို့သော ဝဘ်ဆိုက်များတွင် သင့်ပရောဂျက်ကို မျှဝေပါက source code control ထဲသို့ ထည့်ရန် မလိုအပ်ပါ။
+* `include` - ဤဖိုင်တွဲသည် သင့် code ထဲသို့ ထပ်ဆောင်း libraries များ ထည့်သောအခါ လိုအပ်သည့် ပြင်ပ header ဖိုင်များအတွက် ဖြစ်သည်။ ဤသင်ခန်းစာများတွင် ဤဖိုင်တွဲကို အသုံးပြုမည်မဟုတ်ပါ။
+* `lib` - ဤဖိုင်တွဲသည် သင့် code မှ ခေါ်ယူအသုံးပြုလိုသော ပြင်ပ libraries များအတွက် ဖြစ်သည်။ ဤသင်ခန်းစာများတွင် ဤဖိုင်တွဲကို အသုံးပြုမည်မဟုတ်ပါ။
+* `src` - ဤဖိုင်တွဲတွင် သင့်အက်ပ်၏ အဓိက source code ပါဝင်သည်။ အစပိုင်းတွင် ဖိုင်တစ်ခုသာ ပါဝင်မည် - `main.cpp`.
+* `test` - ဤဖိုင်တွဲတွင် သင့် code အတွက် unit test များကို ထည့်ထားနိုင်သည်
 
-#### Files
+#### ဖိုင်များ
 
-* `main.cpp` - `src` folder တွင်ပါရှိသော ဤ file သည် သင့် application အတွက် entry point ဖြစ်သည်။ ဤ file ကို ဖွင့်ပါက အောက်ပါ code ပါရှိမည်။
+* `main.cpp` - ဤဖိုင်တွဲရှိ ဖိုင် `src` တွင် သင့်အက်ပ်၏ entry point ပါဝင်သည်။ ဤဖိုင်ကို ဖွင့်ပါက အောက်ပါ code ကို တွေ့ရပါမည်-
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ VS Code explorer တွင် PlatformIO wizard ဖန်တီးထားသ�
     }
     ```
 
-    Device စတင်လုပ်ဆောင်သောအခါ Arduino framework သည် `setup` function ကို တစ်ကြိမ် run လုပ်ပြီး `loop` function ကို device ပိတ်သွားသည်အထိ ထပ်တလဲလဲ run လုပ်ပါမည်။
+    စက်ကို စတင်ဖွင့်သည့်အခါ Arduino framework သည် `setup` function ကို တစ်ကြိမ် လုပ်ဆောင်ပြီးနောက် `loop` function ကို စက်ပိတ်သည်အထိ ထပ်ခါတလဲလဲ လုပ်ဆောင်ပါမည်။
 
-* `.gitignore` - ဤ file တွင် GitHub ကဲ့သို့သော repository တွင် code ကို upload လုပ်သောအခါ git source code control တွင် မထည့်သွင်းရန် files နှင့် directories များကို ဖော်ပြထားသည်။
+* `.gitignore` - ဤဖိုင်တွင် GitHub ရှိ repository တစ်ခုသို့ တင်ခြင်းကဲ့သို့ သင့် code ကို git source code control ထဲသို့ ထည့်သောအခါ လျစ်လျူရှုရမည့် ဖိုင်များနှင့် လမ်းညွှန်များကို စာရင်းပြုစုထားသည်။
 
-* `platformio.ini` - ဤ file တွင် သင့် device နှင့် app အတွက် configuration ပါရှိသည်။ ဤ file ကို ဖွင့်ပါက အောက်ပါ code ပါရှိမည်။
+* `platformio.ini` - ဤဖိုင်တွင် သင့်စက်နှင့်အက်ပ်အတွက် configuration ပါဝင်သည်။ ဤဖိုင်ကို ဖွင့်ပါက အောက်ပါ code ကို တွေ့ရပါမည်-
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ VS Code explorer တွင် PlatformIO wizard ဖန်တီးထားသ�
     framework = arduino
     ```
 
-    `[env:seeed_wio_terminal]` section တွင် Wio Terminal အတွက် configuration ပါရှိသည်။ သင့် code ကို multiple boards အတွက် compile လုပ်နိုင်ရန် multiple `env` section များကို ထည့်သွင်းနိုင်ပါသည်။
+    The `[env:seeed_wio_terminal]` အပိုင်းတွင် Wio Terminal အတွက် configuration ပါဝင်သည်။ သင့် code ကို ဘုတ်အမျိုးအစားများစွာအတွက် compile လုပ်နိုင်ရန် `env` အပိုင်းများစွာ ထည့်သွင်းနိုင်သည်။
 
-    အခြား value များသည် project wizard မှ configuration နှင့် ကိုက်ညီပါသည်။
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` သည် Wio Terminal အသုံးပြုသော hardware ကို သတ်မှတ်သည် (ATSAMD51-based microcontroller)
-  * `board = seeed_wio_terminal` သည် microcontroller board အမျိုးအစားကို သတ်မှတ်သည် (Wio Terminal)
-  * `framework = arduino` သည် project သည် Arduino framework ကို အသုံးပြုနေသည်ကို သတ်မှတ်သည်။
+  * `platform = atmelsam` Wio Terminal အသုံးပြုသည့် hardware ကို သတ်မှတ်ပေးသည် (ATSAMD51 ကို အခြေခံထားသော မိုက်ခရိုကွန်ထရိုလာတစ်ခု)
+  * `board = seeed_wio_terminal` မိုက်ခရိုကွန်ထရိုလာဘုတ် အမျိုးအစားကို သတ်မှတ်ပေးသည် (Wio Terminal ဖြစ်သည်)
+  * `framework = arduino` ဤပရောဂျက်တွင် Arduino framework ကို အသုံးပြုကြောင်း သတ်မှတ်ပေးသည်။
 
-### Write the Hello World app
+### Hello World အက်ပ်ကို ရေးသားပါ
 
-Hello World app ကို ရေးသားရန် အဆင်သင့်ဖြစ်ပါပြီ။
+ယခုအခါ Hello World အက်ပ်ကို ရေးသားရန် အသင့်ဖြစ်ပါပြီ။
 
-#### Task - write the Hello World app
+#### လုပ်ငန်းတာဝန် - Hello World အက်ပ်ကို ရေးသားခြင်း
 
-Hello World app ကို ရေးသားပါ။
+Hello World အက်ပ်ကို ရေးသားပါ။
 
-1. VS Code တွင် `main.cpp` file ကို ဖွင့်ပါ။
+1. ဖွင့်ပါ `main.cpp` ဖိုင်ကို VS Code တွင် ဖွင့်ပါ
 
-1. Code ကို အောက်ပါအတိုင်း ပြောင်းလဲပါ။
+1. code ကို အောက်ပါအတိုင်း ပြင်ဆင်ပါ-
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Hello World app ကို ရေးသားပါ။
     }
     ```
 
-    `setup` function သည် serial port (ဤကိစ္စတွင် USB port) နှင့် ချိတ်ဆက်မှုကို initialize လုပ်ပါသည်။ `9600` parameter သည် [baud rate](https://wikipedia.org/wiki/Symbol_rate) (Symbol rate ဟုလည်းခေါ်သည်) သို့မဟုတ် serial port မှတဆင့် data ပို့ပေးမည့်အမြန်နှုန်းကို သတ်မှတ်သည်။ ဤ setting သည် တစ်စက္ကန့်လျှင် 9,600 bits (0s နှင့် 1s) ပို့ပေးသည်ကို ဆိုလိုသည်။ ထို့နောက် serial port အဆင်သင့်ဖြစ်ရန် စောင့်ပါသည်။
+    The `setup` function သည် serial port နှင့် ချိတ်ဆက်မှုကို စတင်ပြင်ဆင်ပေးသည်။ ဤနေရာတွင် ၎င်းသည် Wio Terminal ကို ကွန်ပျူတာနှင့် ချိတ်ဆက်ရန် အသုံးပြုသော USB ပေါက်ဖြစ်သည်။ parameter `9600` သည် [baud rate](https://wikipedia.org/wiki/Symbol_rate) (ဟုလည်း ခေါ်ပြီး Symbol rate ဟုလည်း သိကြသည်)ဖြစ်ကာ serial port မှတစ်ဆင့် အချက်အလက်များကို တစ်စက္ကန့်လျှင် ဘစ်မည်မျှဖြင့် ပို့မည်ဆိုသည့် အမြန်နှုန်းကို သတ်မှတ်သည်။ ဤသတ်မှတ်ချက်အရ တစ်စက္ကန့်လျှင် အချက်အလက် ၉,၆၀၀ ဘစ် (0 များနှင့် 1 များ) ကို ပို့မည်ဖြစ်သည်။ ထို့နောက် serial port အသင့်ဖြစ်လာသည်အထိ စောင့်ဆိုင်းသည်။
 
-    `loop` function သည် `Hello World!` စာသားကို serial port သို့ ပို့ပေးပြီး newline character ကို ထည့်သွင်းပါသည်။ ထို့နောက် 5,000 milliseconds (5 seconds) အိပ်စက်ပါသည်။ `loop` function ပြီးဆုံးသောအခါ device ပိတ်သွားသည်အထိ ထပ်တလဲလဲ run လုပ်ပါမည်။
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Wio Terminal ကို upload mode သို့ ပြောင်းပါ။ Device သို့ code အသစ် upload လုပ်သောအခါတိုင်း ဤလုပ်ငန်းစဉ်ကို ပြုလုပ်ရန်လိုအပ်ပါသည်။
+1. သင်၏ Wio Terminal ကို upload mode သို့ ပြောင်းပါ။ စက်ထဲသို့ code အသစ်တင်တိုင်း ဤအဆင့်ကို လုပ်ဆောင်ရန် လိုအပ်ပါမည်-
 
-    1. Power switch ကို အလျင်အမြန် နှစ်ကြိမ် ဆွဲချပါ - switch သည် အစအနေအတိုင်း ပြန်တက်ပါမည်။
+    1. ပါဝါခလုတ်ကို အမြန်နှစ်ကြိမ် အောက်သို့ ဆွဲချပါ။ တစ်ကြိမ်စီတွင် ၎င်းသည် ဖွင့်ထားသည့် အနေအထားသို့ ပြန်တက်လာပါမည်။
 
-    1. USB port ၏ ညာဘက်တွင်ရှိသော blue status LED ကို စစ်ဆေးပါ။ LED သည် pulsing ဖြစ်ရမည်။
+    1. USB ပေါက်၏ ညာဘက်ရှိ အပြာရောင် status LED ကို စစ်ဆေးပါ။ ၎င်းသည် တဖျပ်ဖျပ်လင်းနေသင့်သည်။
     
-    [![Wio Terminal ကို upload mode သို့ ပြောင်းရန် ဗီဒီယို](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Wio Terminal ကို upload mode သို့ ပြောင်းနည်း ပြသထားသော ဗီဒီယို](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    ဤလုပ်ငန်းစဉ်ကို ပြုလုပ်ပုံကို ပြသထားသော ဗီဒီယိုကို ကြည့်ရန် အထက်ပါပုံကို click လုပ်ပါ။
+    ဤနည်းကို ပြသသည့် ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ။
 
-1. Code ကို build လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါ။
+1. Wio Terminal သို့ code ကို build လုပ်ပြီး upload တင်ပါ
 
-    1. VS Code command palette ကို ဖွင့်ပါ။
+    1. VS Code command palette ကို ဖွင့်ပါ
 
-    1. `PlatformIO Upload` ဟု ရိုက်ထည့်ကာ upload option ကို ရှာပြီး *PlatformIO: Upload* ကို ရွေးပါ။
+    1. ရိုက်ထည့်ပါ `PlatformIO Upload` upload ရွေးချယ်စရာကို ရှာဖွေရန်၊ ထို့နောက် ရွေးပါ *PlatformIO: Upload*
 
-        ![PlatformIO upload option in command palette](../../../../../translated_images/my/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![command palette ရှိ PlatformIO upload ရွေးချယ်စရာ](../../../../../translated_images/my/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO သည် upload လုပ်ရန်အလိုအလျောက် code ကို build လုပ်ပါမည်။
+        လိုအပ်ပါက PlatformIO သည် upload မတင်မီ code ကို အလိုအလျောက် build လုပ်ပါမည်။
 
-    1. Code ကို compile လုပ်ပြီး Wio Terminal သို့ upload လုပ်ပါမည်။
+    1. code ကို compile လုပ်ပြီး Wio Terminal သို့ upload တင်ပါမည်
 
-        > 💁 macOS အသုံးပြုပါက *DISK NOT EJECTED PROPERLY* ဟု notification တစ်ခု ပေါ်လာနိုင်ပါသည်။ ဤ notification သည် flashing လုပ်ငန်းစဉ်၏ အစိတ်အပိုင်းအဖြစ် drive အနေဖြင့် mount လုပ်ထားသော Wio Terminal ကို compiled code ရေးသားသောအခါ disconnect လုပ်သွားသောကြောင့် ဖြစ်သည်။ ဤ notification ကို လုံးဝလျစ်လျူရှုနိုင်ပါသည်။
+        > 💁 macOS ကို အသုံးပြုနေပါက *DISK NOT EJECTED PROPERLY* နှင့်ပတ်သက်သော အသိပေးချက်တစ်ခု ပေါ်လာပါမည်။ flashing လုပ်ငန်းစဉ်အတွင်း Wio Terminal ကို drive တစ်ခုအဖြစ် mount လုပ်ထားပြီး compile လုပ်ထားသော code ကို စက်ထဲသို့ ရေးသွင်းသောအခါ ချိတ်ဆက်မှု ဖြုတ်သွားသောကြောင့် ဖြစ်သည်။ ဤအသိပေးချက်ကို လျစ်လျူရှုနိုင်ပါသည်။
 
-    ⚠️ Upload port မရရှိနိုင်ကြောင်း error ပေါ်လာပါက Wio Terminal ကို သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ထားပြီး screen ၏ ဘယ်ဘက်တွင်ရှိသော switch ကို အသုံးပြု၍ ဖွင့်ထားကြောင်း သေချာပါစေ။ Upload mode သို့ ပြောင်းထားရန် လိုအပ်ပါသည်။ အောက်ခြေတွင်ရှိသော အစိမ်းရောင်အလင်းသည် ဖွင့်ထားရမည်၊ blue light သည် pulsing ဖြစ်ရမည်။ Error ရှိနေပါက power switch ကို အလျင်အမြန် နှစ်ကြိမ် ဆွဲချပြီး upload mode သို့ ပြောင်းကာ upload ကို ထပ်မံကြိုးစားပါ။
+    ⚠️ upload port မရနိုင်ကြောင်း အမှားများ ပေါ်လာပါက Wio Terminal ကို ကွန်ပျူတာနှင့် ချိတ်ဆက်ထားကြောင်း၊ မျက်နှာပြင်၏ ဘယ်ဘက်ရှိ ခလုတ်ကို အသုံးပြုပြီး ဖွင့်ထားကြောင်း၊ upload mode သို့ ပြောင်းထားကြောင်း ဦးစွာ သေချာစစ်ဆေးပါ။ အောက်ခြေရှိ အစိမ်းရောင်မီး လင်းနေပြီး အပြာရောင်မီး တဖျပ်ဖျပ်လင်းနေရပါမည်။ အမှား ဆက်လက်ပေါ်နေပါက ဖွင့်//ပိတ်ခလုတ်ကို အမြန်နှစ်ကြိမ် ဆက်တိုက် အောက်သို့ ထပ်ဆွဲချပြီး Wio Terminal ကို upload mode သို့ အတင်းပြောင်းကာ upload ကို ထပ်စမ်းပါ။
 
-PlatformIO တွင် Serial Monitor တစ်ခုရှိပြီး Wio Terminal မှ USB cable ဖြင့် ပို့ပေးသော data ကို စောင့်ကြည့်နိုင်သည်။ ဤသည်သည် `Serial.println("Hello World");` command မှ ပို့ပေးသော data ကို စောင့်ကြည့်ရန် အထောက်အကူပြုသည်။
+PlatformIO တွင် Serial Monitor ပါရှိပြီး Wio Terminal မှ USB ကြိုးမှတစ်ဆင့် ပို့သော ဒေတာများကို စောင့်ကြည့်နိုင်သည်။ ဤနည်းဖြင့် `Serial.println("Hello World");` command က ပို့သော ဒေတာများကို စောင့်ကြည့်နိုင်သည်။
 
-1. VS Code command palette ကို ဖွင့်ပါ။
+1. VS Code command palette ကို ဖွင့်ပါ
 
-1. `PlatformIO Serial` ဟု ရိုက်ထည့်ကာ Serial Monitor option ကို ရှာပြီး *PlatformIO: Serial Monitor* ကို ရွေးပါ။
+1. ရိုက်ထည့်ပါ `PlatformIO Serial` Serial Monitor ရွေးချယ်စရာကို ရှာဖွေရန်၊ ထို့နောက် ရွေးပါ *PlatformIO: Serial Monitor*
 
-    ![PlatformIO Serial Monitor option in command palette](../../../../../translated_images/my/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
+    ![command palette ရှိ PlatformIO Serial Monitor ရွေးချယ်စရာ](../../../../../translated_images/my/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Terminal အသစ်တစ်ခု ဖွင့်ပြီး serial port မှ ပို့ပေးသော data ကို ဤ terminal တွင် stream လုပ်ပါမည်။
+    terminal အသစ်တစ်ခု ပွင့်လာမည်ဖြစ်ပြီး serial port မှ ပို့သော ဒေတာများကို ဤ terminal တွင် ဆက်တိုက် ပြသပါမည်-
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO တွင် Serial Monitor တစ်ခုရှိပြီး Wio 
     Hello World
     ```
 
-    `Hello World` သည် serial monitor တွင် 5 စက္ကန့်တိုင်း print လုပ်ပါမည်။
+    `Hello World` သည် ၅ စက္ကန့်တိုင်း serial monitor တွင် စာသားထုတ်ပေးပါမည်။
 
-> 💁 ဤ code ကို [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) folder တွင် ရှာနိုင်ပါသည်။
+> 💁 ဤ code ကို [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) ဖိုင်တွဲတွင် ရှာတွေ့နိုင်ပါသည်။
 
-😀 သင့် 'Hello World' program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင်၏ 'Hello World' ပရိုဂရမ် အောင်မြင်သွားပါပြီ!
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မတိကျမှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်မှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွတ်များ သို့မဟုတ် အနားယူမှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

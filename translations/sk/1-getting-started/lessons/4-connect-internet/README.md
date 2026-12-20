@@ -1,16 +1,16 @@
-# Pripojte svoje zariadenie k internetu
+# Pripojte svoje zariadenie na internet
 
-![Prehľad tejto lekcie vo forme sketchnotu](../../../../../translated_images/sk/lesson-4.7344e074ea68fa54.webp)
+![Prehľad tejto lekcie vo forme sketchnote](../../../../../translated_images/sk/lesson-4.7344e074ea68fa54.webp)
 
 > Sketchnote od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
 
-Táto lekcia bola súčasťou [série Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) od [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcia pozostávala z 2 videí – hodinovej lekcie a hodinovej konzultačnej hodiny, ktorá sa podrobnejšie venovala častiam lekcie a odpovedala na otázky.
+Táto lekcia bola súčasťou série [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) od spoločnosti [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcia bola rozdelená na 2 videá – hodinovú lekciu a hodinové konzultačné stretnutie, ktoré sa podrobnejšie venovalo častiam lekcie a odpovedalo na otázky.
 
-[![Lekcia 4: Pripojte svoje zariadenie k internetu](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
+[![Lekcia 4: Pripojte svoje zariadenie na internet](https://img.youtube.com/vi/O4dd172mZhs/0.jpg)](https://youtu.be/O4dd172mZhs)
 
-[![Lekcia 4: Pripojte svoje zariadenie k internetu – konzultačná hodina](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
+[![Lekcia 4: Pripojte svoje zariadenie na internet – konzultačné hodiny](https://img.youtube.com/vi/j-cVCzRDE2Q/0.jpg)](https://youtu.be/j-cVCzRDE2Q)
 
-> 🎥 Kliknutím na obrázky vyššie si pozriete videá
+> 🎥 Kliknutím na obrázky vyššie si pozrite videá
 
 ## Kvíz pred lekciou
 
@@ -18,15 +18,15 @@ Táto lekcia bola súčasťou [série Hello IoT](https://youtube.com/playlist?li
 
 ## Úvod
 
-Písmeno **I** v IoT znamená **internet** – cloudové pripojenie a služby, ktoré umožňujú množstvo funkcií zariadení IoT, od zhromažďovania meraní zo snímačov pripojených k zariadeniu až po odosielanie správ na ovládanie akčných členov. Zariadenia IoT sa zvyčajne pripájajú k jedinej cloudovej službe IoT pomocou štandardného komunikačného protokolu. Táto služba je následne prepojená so zvyškom vašej aplikácie IoT – od služieb AI, ktoré na základe vašich údajov prijímajú inteligentné rozhodnutia, až po webové aplikácie na ovládanie alebo vytváranie prehľadov.
+Písmeno **I** v IoT znamená **Internet** – cloudové pripojenie a služby, ktoré umožňujú využívať mnohé funkcie zariadení IoT, od zhromažďovania meraní zo senzorov pripojených k zariadeniu až po odosielanie správ na ovládanie akčných členov. Zariadenia IoT sa zvyčajne pripájajú k jednej cloudovej službe IoT pomocou štandardného komunikačného protokolu. Táto služba je následne prepojená so zvyškom vašej aplikácie IoT, od služieb umelej inteligencie na inteligentné rozhodovanie na základe vašich údajov až po webové aplikácie na ovládanie alebo vytváranie prehľadov.
 
-> 🎓 Údaje zozbierané zo snímačov a odoslané do cloudu sa nazývajú telemetria.
+> 🎓 Údaje zhromaždené zo senzorov a odoslané do cloudu sa nazývajú telemetria.
 
-Zariadenia IoT môžu prijímať správy z cloudu. Tieto správy často obsahujú príkazy, teda pokyny na vykonanie určitej akcie, buď interne (napríklad reštartovanie alebo aktualizáciu firmvéru), alebo pomocou akčného člena (napríklad rozsvietenie svetla).
+Zariadenia IoT môžu prijímať správy z cloudu. Správy často obsahujú príkazy, teda pokyny na vykonanie určitej akcie, a to buď interne (napríklad reštartovanie alebo aktualizáciu firmvéru), alebo pomocou akčného člena (napríklad zapnutím svetla).
 
-V tejto lekcii sa oboznámite s niektorými komunikačnými protokolmi, ktoré môžu zariadenia IoT používať na pripojenie ku cloudu, a s typmi údajov, ktoré môžu odosielať alebo prijímať. Vyskúšate si oboje v praxi a pridáte do nočného svetla ovládanie cez internet, pričom logiku ovládania LED presuniete do kódu „servera“, ktorý sa spúšťa lokálne.
+V tejto lekcii sa oboznámite s niektorými komunikačnými protokolmi, pomocou ktorých sa zariadenia IoT môžu pripájať ku cloudu, a s typmi údajov, ktoré môžu odosielať alebo prijímať. Vyskúšate si oboje v praxi a pridáte internetové ovládanie nočnej lampy, pričom logiku ovládania LED diódy presuniete do „serverového“ kódu spúšťaného lokálne.
 
-V tejto lekcii sa budeme venovať týmto témam:
+V tejto lekcii sa budeme venovať:
 
 * [Komunikačné protokoly](#communication-protocols)
 * [Message Queueing Telemetry Transport (MQTT)](#message-queueing-telemetry-transport-mqtt)
@@ -35,154 +35,154 @@ V tejto lekcii sa budeme venovať týmto témam:
 
 ## Komunikačné protokoly
 
-Zariadenia IoT na komunikáciu s internetom používajú viacero obľúbených komunikačných protokolov. Najobľúbenejšie sú založené na správach typu publikovanie//odber cez nejaký druh sprostredkovateľa. Zariadenia IoT sa pripájajú k sprostredkovateľovi, publikujú telemetriu a prihlasujú sa na odber príkazov. Cloudové služby sa tiež pripájajú k sprostredkovateľovi, prihlasujú sa na odber všetkých telemetrických správ a publikujú príkazy určené konkrétnym zariadeniam alebo skupinám zariadení.
+Zariadenia IoT používajú na komunikáciu s internetom viacero obľúbených komunikačných protokolov. Najpopulárnejšie sú založené na posielaní správ typu publikovanie//odoberanie prostredníctvom určitého sprostredkovateľa. Zariadenia IoT sa pripájajú k sprostredkovateľovi, publikujú telemetriu a odoberajú príkazy. Ku sprostredkovateľovi sa pripájajú aj cloudové služby, ktoré odoberajú všetky telemetrické správy a publikujú príkazy pre konkrétne zariadenia alebo skupiny zariadení.
 
-![Zariadenia IoT sa pripájajú k sprostredkovateľovi, publikujú telemetriu a prihlasujú sa na odber príkazov. Cloudové služby sa pripájajú k sprostredkovateľovi, prihlasujú sa na odber všetkej telemetrie a odosielajú príkazy konkrétnym zariadeniam.](../../../../../translated_images/sk/pub-sub.7c7ed43fe9fd15d4.webp)
+![Zariadenia IoT sa pripájajú k sprostredkovateľovi, publikujú telemetriu a odoberajú príkazy. Cloudové služby sa pripájajú k sprostredkovateľovi, odoberajú všetku telemetriu a odosielajú príkazy konkrétnym zariadeniam.](../../../../../translated_images/sk/pub-sub.7c7ed43fe9fd15d4.webp)
 
-MQTT je najobľúbenejší komunikačný protokol pre zariadenia IoT a venujeme sa mu v tejto lekcii. Medzi ďalšie protokoly patria AMQP a HTTP/HTTPS.
+MQTT je najpopulárnejší komunikačný protokol pre zariadenia IoT a venujeme sa mu v tejto lekcii. Medzi ďalšie protokoly patria AMQP a HTTP/HTTPS.
 
 ## Message Queueing Telemetry Transport (MQTT)
 
-[MQTT](http://mqtt.org) je ľahký otvorený štandardný protokol na výmenu správ medzi zariadeniami. Bol navrhnutý v roku 1999 na monitorovanie ropovodov a o 15 rokov neskôr ho spoločnosť IBM sprístupnila ako otvorený štandard.
+[MQTT](http://mqtt.org) je odľahčený otvorený štandardný protokol na posielanie správ medzi zariadeniami. Bol navrhnutý v roku 1999 na monitorovanie ropovodov a o 15 rokov neskôr ho spoločnosť IBM zverejnila ako otvorený štandard.
 
-MQTT používa jedného sprostredkovateľa a viacerých klientov. Všetci klienti sa pripájajú k sprostredkovateľovi, ktorý smeruje správy príslušným klientom. Správy sa smerujú pomocou pomenovaných tém, nie priamo jednotlivým klientom. Klient môže publikovať do témy a správu dostanú všetci klienti, ktorí sa prihlásili na jej odber.
+MQTT využíva jedného sprostredkovateľa a viacerých klientov. Všetci klienti sa pripájajú k sprostredkovateľovi, ktorý smeruje správy príslušným klientom. Správy sa smerujú pomocou pomenovaných tém, nie priamo jednotlivým klientom. Klient môže publikovať do témy a správu dostanú všetci klienti, ktorí odoberajú túto tému.
 
-![Zariadenie IoT publikuje telemetriu do témy /telemetria a cloudová služba odoberá správy z tejto témy](../../../../../translated_images/sk/mqtt.cbf7f21d9adc3e17.webp)
+![Zariadenie IoT publikuje telemetriu do témy /telemetry a cloudová služba odoberá správy z tejto témy](../../../../../translated_images/sk/mqtt.cbf7f21d9adc3e17.webp)
 
-✅ Zistite viac. Ak máte veľa zariadení IoT, ako zabezpečíte, aby váš sprostredkovateľ MQTT zvládol všetky správy?
+✅ Urobte si prieskum. Ak máte veľa zariadení IoT, ako zabezpečíte, aby váš sprostredkovateľ MQTT zvládol všetky správy?
 
-### Pripojenie zariadenia IoT k MQTT
+### Pripojte zariadenie IoT k MQTT
 
-Prvým krokom pri pridávaní internetového ovládania nočného svetla je jeho pripojenie k sprostredkovateľovi MQTT.
+Prvým krokom pri pridávaní internetového ovládania nočnej lampy je jej pripojenie k sprostredkovateľovi MQTT.
 
 #### Úloha
 
-Pripojte svoje zariadenie k sprostredkovateľovi MQTT.
+Pripojte zariadenie k sprostredkovateľovi MQTT.
 
-V tejto časti lekcie pripojíte svoje nočné svetlo IoT k internetu, aby sa dalo ovládať na diaľku. Neskôr v tejto lekcii vaše zariadenie IoT odošle cez MQTT správu telemetrie s úrovňou osvetlenia do verejného sprostredkovateľa MQTT. Správu spracuje kód servera, ktorý napíšete. Tento kód skontroluje úroveň osvetlenia a odošle zariadeniu späť príkaz na zapnutie alebo vypnutie LED diódy.
+V tejto časti lekcie pripojíte nočnú lampu IoT na internet, aby ju bolo možné ovládať na diaľku. Neskôr v tejto lekcii vaše zariadenie IoT odošle cez MQTT správu s telemetriou úrovne osvetlenia do verejného sprostredkovateľa MQTT. Túto správu spracuje serverový kód, ktorý napíšete. Kód skontroluje úroveň osvetlenia a odošle zariadeniu späť príkazovú správu, ktorá mu povie, aby LED diódu zaplo alebo vyplo.
 
-Takéto riešenie by sa v praxi dalo použiť napríklad na zhromažďovanie údajov z viacerých svetelných snímačov pred rozsvietením svetiel na mieste s množstvom svetiel, napríklad na štadióne. Mohlo by zabrániť rozsvieteniu svetiel, ak by jeden snímač zakryl oblak alebo vták, zatiaľ čo ostatné snímače by zaznamenali dostatok svetla.
+Príkladom využitia takéhoto nastavenia v praxi môže byť zhromažďovanie údajov z viacerých svetelných senzorov pred rozhodnutím o zapnutí svetiel na mieste s veľkým počtom svetiel, napríklad na štadióne. Vďaka tomu by sa svetlá nezapli, ak by bol zakrytý iba jeden senzor, napríklad oblakom alebo vtákom, a ostatné senzory by zaznamenali dostatok svetla.
 
-✅ V akých ďalších situáciách by bolo potrebné vyhodnotiť údaje z viacerých snímačov pred odoslaním príkazov?
+✅ V akých ďalších situáciách by bolo potrebné vyhodnotiť údaje z viacerých senzorov pred odoslaním príkazov?
 
-Namiesto toho, aby ste v rámci tejto úlohy riešili zložité nastavovanie sprostredkovateľa MQTT, môžete použiť verejný testovací server so systémom [Eclipse Mosquitto](https://www.mosquitto.org), čo je sprostredkovateľ MQTT s otvoreným zdrojovým kódom. Tento testovací sprostredkovateľ je verejne dostupný na adrese [test.mosquitto.org](https://test.mosquitto.org)a nevyžaduje vytvorenie účtu, takže je skvelým nástrojom na testovanie klientov a serverov MQTT.
+Namiesto toho, aby ste v rámci tejto úlohy riešili zložité nastavovanie sprostredkovateľa MQTT, môžete použiť verejný testovací server, na ktorom beží [Eclipse Mosquitto](https://www.mosquitto.org), sprostredkovateľ MQTT s otvoreným zdrojovým kódom. Tento testovací sprostredkovateľ je verejne dostupný na adrese [test.mosquitto.org](https://test.mosquitto.org)a nevyžaduje vytvorenie účtu, takže je skvelým nástrojom na testovanie klientov a serverov MQTT.
 
-> 💁 Tento testovací sprostredkovateľ je verejný a nezabezpečený. Každý môže počúvať správy, ktoré publikujete, preto ho nepoužívajte na údaje, ktoré musia zostať súkromné
+> 💁 Tento testovací sprostredkovateľ je verejný a nezabezpečený. Ktokoľvek môže počúvať, čo publikujete, preto by ste ho nemali používať na žiadne údaje, ktoré majú zostať súkromné
 
-![Vývojový diagram úlohy znázorňujúci načítanie a kontrolu úrovne osvetlenia a ovládanie LED diódy](../../../../../translated_images/sk/assignment-1-internet-flow.3256feab5f052fd2.webp)
+![Vývojový diagram úlohy znázorňujúci odčítavanie a kontrolu úrovne osvetlenia a ovládanie LED diódy](../../../../../translated_images/sk/assignment-1-internet-flow.3256feab5f052fd2.webp)
 
-Ak chcete zariadenie pripojiť k sprostredkovateľovi MQTT, postupujte podľa príslušného návodu nižšie:
+Podľa príslušného postupu nižšie pripojte zariadenie k sprostredkovateľovi MQTT:
 
 * [Arduino – Wio Terminal](wio-terminal-mqtt.md)
 * [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-mqtt.md)
 
 ### Podrobnejšie o MQTT
 
-Témy môžu mať hierarchickú štruktúru a klienti sa môžu pomocou zástupných znakov prihlasovať na odber rôznych úrovní tejto hierarchie. Môžete napríklad odosielať správy s telemetrickými údajmi o teplote do témy `/telemetry/temperature` a správy o vlhkosti do témy `/telemetry/humidity` a potom sa vo svojej cloudovej aplikácii prihlásiť na odber témy `/telemetry/*` a prijímať tak správy s telemetrickými údajmi o teplote aj vlhkosti.
+Témy môžu mať hierarchickú štruktúru a klienti sa môžu prihlasovať na odber rôznych úrovní hierarchie pomocou zástupných znakov. Môžete napríklad odosielať telemetrické správy o teplote do témy `/telemetry/temperature` a správy o vlhkosti do témy `/telemetry/humidity` a potom sa vo svojej cloudovej aplikácii prihlásiť na odber témy `/telemetry/*` a prijímať tak telemetrické správy o teplote aj vlhkosti.
 
-Správy možno odosielať s úrovňou kvality služby (QoS), ktorá určuje, do akej miery je zaručené doručenie správy.
+Správy možno odosielať s úrovňou kvality služby (QoS), ktorá určuje záruku doručenia správy.
 
-* Najviac raz – správa sa odošle iba raz a klient ani sprostredkovateľ nepodniknú žiadne ďalšie kroky na potvrdenie doručenia (odoslanie bez potvrdenia).
-* Aspoň raz – odosielateľ opakovane odošle správu, kým nedostane potvrdenie (doručenie s potvrdením).
-* Presne raz – odosielateľ a prijímateľ vykonajú dvojúrovňovú výmenu správ, aby sa zabezpečilo prijatie iba jednej kópie správy (zaručené doručenie).
+* Najviac raz – správa sa odošle iba raz a klient ani sprostredkovateľ nepodniknú ďalšie kroky na potvrdenie jej doručenia (odoslanie bez potvrdenia).
+* Aspoň raz – odosielateľ opakovane posiela správu, kým nedostane potvrdenie (potvrdené doručenie).
+* Presne raz – odosielateľ a príjemca uskutočnia dvojúrovňový handshake, aby sa zaistilo prijatie iba jednej kópie správy (zaručené doručenie).
 
 ✅ V akých situáciách by mohlo byť potrebné zaručené doručenie namiesto odoslania bez potvrdenia?
 
-Hoci názov Message Queueing (znamená skratka MQTT), protokol v skutočnosti nepodporuje fronty správ. Ak sa teda klient odpojí a potom znova pripojí, nedostane správy odoslané počas jeho odpojenia. Výnimkou sú správy, ktoré už začal spracúvať pomocou procesu QoS. Správy možno označiť príznakom zachovania. Ak je tento príznak nastavený, sprostredkovateľ MQTT uloží poslednú správu odoslanú do danej témy s týmto príznakom a odošle ju všetkým klientom, ktorí sa na odber témy prihlásia neskôr. Klienti tak vždy dostanú najnovšiu správu.
+Hoci názov Message Queueing (v skratke MQTT), tento protokol v skutočnosti nepodporuje fronty správ. To znamená, že ak sa klient odpojí a potom znova pripojí, nedostane správy odoslané počas jeho odpojenia, s výnimkou správ, ktorých spracovanie už začal v rámci procesu QoS. Správam možno nastaviť príznak uchovávania. Ak je nastavený, sprostredkovateľ MQTT uloží poslednú správu odoslanú do témy s týmto príznakom a pošle ju každému klientovi, ktorý sa neskôr prihlási na odber tejto témy. Klienti tak vždy dostanú najnovšiu správu.
 
-MQTT podporuje aj funkciu keep alive, ktorá počas dlhších prestávok medzi správami kontroluje, či je pripojenie stále aktívne.
+MQTT podporuje aj funkciu udržiavania spojenia, ktorá počas dlhších prestávok medzi správami kontroluje, či je spojenie stále aktívne.
 
-> 🦟 [Mosquitto od Eclipse Foundation](https://mosquitto.org) ponúka bezplatného sprostredkovateľa MQTT, ktorého môžete spustiť sami a experimentovať s MQTT. K dispozícii je aj verejný sprostredkovateľ MQTT na testovanie vášho kódu, ktorý je hosťovaný na adrese [test.mosquitto.org](https://test.mosquitto.org).
+> 🦟 [Mosquitto od Eclipse Foundation](https://mosquitto.org) ponúka bezplatného sprostredkovateľa MQTT, ktorého môžete spustiť sami a experimentovať s MQTT, ako aj verejného sprostredkovateľa MQTT na testovanie kódu, ktorý je dostupný na adrese [test.mosquitto.org](https://test.mosquitto.org).
 
-Pripojenia MQTT môžu byť verejné a otvorené alebo šifrované a zabezpečené používateľskými menami a heslami či certifikátmi.
+Pripojenia MQTT môžu byť verejné a otvorené alebo šifrované a zabezpečené pomocou používateľských mien a hesiel či certifikátov.
 
-> 💁 MQTT komunikuje cez protokol TCP/IP, teda rovnaký základný sieťový protokol ako HTTP, ale na inom porte. Na komunikáciu s webovými aplikáciami spustenými v prehliadači alebo v situáciách, keď brány firewall či iné sieťové pravidlá blokujú štandardné pripojenia MQTT, môžete použiť aj MQTT cez websockets.
+> 💁 MQTT komunikuje cez TCP/IP, rovnaký základný sieťový protokol ako HTTP, ale na inom porte. MQTT môžete používať aj cez websockets na komunikáciu s webovými aplikáciami spustenými v prehliadači alebo v situáciách, keď brány firewall či iné sieťové pravidlá blokujú štandardné pripojenia MQTT.
 
 ## Telemetria
 
-Slovo telemetria pochádza z gréckych koreňov a znamená vzdialené meranie. Telemetria je zhromažďovanie údajov zo snímačov a ich odosielanie do cloudu.
+Slovo telemetria pochádza z gréckych koreňov a znamená vzdialené meranie. Telemetria je zhromažďovanie údajov zo senzorov a ich odosielanie do cloudu.
 
-> 💁 Jeden z prvých telemetrických prístrojov bol vynájdený vo Francúzsku v roku 1874 a odosielal aktuálne informácie o počasí a výške snehu z Mont Blancu do Paríža. Používal fyzické káble, pretože bezdrôtové technológie v tom čase ešte neboli k dispozícii.
+> 💁 Jeden z prvých telemetrických prístrojov bol vynájdený vo Francúzsku v roku 1874 a odosielal aktuálne údaje o počasí a výške snehu z Mont Blancu do Paríža. Využíval fyzické káble, keďže bezdrôtové technológie v tom čase neboli dostupné.
 
 Vráťme sa k príkladu inteligentného termostatu z 1. lekcie.
 
-![Termostat pripojený na internet, ktorý používa viacero izbových snímačov](../../../../../translated_images/sk/telemetry.21e5d8b97649d2eb.webp)
+![Termostat pripojený na internet, ktorý využíva viacero izbových senzorov](../../../../../translated_images/sk/telemetry.21e5d8b97649d2eb.webp)
 
-Termostat má teplotné snímače na zhromažďovanie telemetrie. S najväčšou pravdepodobnosťou bude mať jeden vstavaný teplotný snímač a môže sa bezdrôtovo pripojiť k viacerým externým teplotným snímačom pomocou protokolu, ako je [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
+Termostat má teplotné senzory na zhromažďovanie telemetrie. S najväčšou pravdepodobnosťou má jeden zabudovaný teplotný senzor a môže sa bezdrôtovo pripájať k viacerým externým teplotným senzorom pomocou protokolu, ako je napríklad [Bluetooth Low Energy](https://wikipedia.org/wiki/Bluetooth_Low_Energy) (BLE).
 
 Príklad telemetrických údajov, ktoré by odosielal:
 
-| Názov | Hodnota | Opis |
+| Názov | Hodnota | Popis |
 | ---- | ----- | ----------- |
-| `thermostat_temperature` | 18 °C | Teplota nameraná vstavaným teplotným snímačom termostatu |
-| `livingroom_temperature` | 19 °C | Teplota nameraná vzdialeným teplotným snímačom, ktorý dostal názov `livingroom` na označenie miestnosti, v ktorej sa nachádza |
-| `bedroom_temperature` | 21 °C | Teplota nameraná vzdialeným teplotným snímačom, ktorý dostal názov `bedroom` na označenie miestnosti, v ktorej sa nachádza |
+| `thermostat_temperature` | 18 °C | Teplota nameraná zabudovaným teplotným senzorom termostatu |
+| `livingroom_temperature` | 19 °C | Teplota nameraná vzdialeným teplotným senzorom s názvom `livingroom` označujúcim miestnosť, v ktorej sa nachádza |
+| `bedroom_temperature` | 21 °C | Teplota nameraná vzdialeným teplotným senzorom s názvom `bedroom` označujúcim miestnosť, v ktorej sa nachádza |
 
-Cloudová služba potom môže pomocou týchto telemetrických údajov rozhodovať o tom, aké príkazy odoslať na ovládanie vykurovania.
+Cloudová služba potom môže pomocou týchto telemetrických údajov rozhodnúť, aké príkazy odoslať na ovládanie kúrenia.
 
 ### Odosielanie telemetrie zo zariadenia IoT
 
-Ďalším krokom pri pridávaní internetového ovládania nočného svetla je odosielanie telemetrických údajov o úrovni osvetlenia do sprostredkovateľa MQTT, do témy určenej na telemetriu.
+Ďalším krokom pri pridávaní internetového ovládania nočnej lampy je odosielanie telemetrie úrovne osvetlenia do sprostredkovateľa MQTT v téme určenej pre telemetriu.
 
 #### Úloha – odosielanie telemetrie zo zariadenia IoT
 
-Odošlite telemetrické údaje o úrovni osvetlenia do sprostredkovateľa MQTT.
+Odošlite telemetriu úrovne osvetlenia do sprostredkovateľa MQTT.
 
-Údaje sa odosielajú zakódované vo formáte JSON, čo je skratka pre JavaScript Object Notation. Ide o štandard na kódovanie údajov v texte pomocou dvojíc/kľúč – hodnota.
+Údaje sa odosielajú zakódované vo formáte JSON, čo je skratka pre JavaScript Object Notation, štandard na kódovanie textových údajov pomocou dvojíc kľúč/– hodnota.
 
-✅ Ak ste sa s formátom JSON ešte nestretli, viac sa o ňom dozviete v dokumentácii na stránke [JSON.org](https://www.json.org/).
+✅ Ak ste sa s formátom JSON ešte nestretli, viac informácií nájdete v dokumentácii na stránke [JSON.org](https://www.json.org/).
 
-Ak chcete odoslať telemetriu zo zariadenia do sprostredkovateľa MQTT, postupujte podľa príslušného návodu nižšie:
+Podľa príslušného postupu nižšie odošlite telemetriu zo zariadenia do sprostredkovateľa MQTT:
 
 * [Arduino – Wio Terminal](wio-terminal-telemetry.md)
 * [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-telemetry.md)
 
 ### Prijímanie telemetrie zo sprostredkovateľa MQTT
 
-Odosielať telemetriu nemá zmysel, ak na druhej strane nikto nečaká, aby ju prijal. Na spracovanie telemetrických údajov o úrovni osvetlenia musí niečo počúvať. Takýto kód „servera“ by ste nasadili do cloudovej služby ako súčasť väčšej aplikácie IoT, no v tejto úlohe ho spustíte lokálne na počítači (alebo na zariadení Pi, ak programujete priamo na ňom). Kód servera tvorí aplikácia v Pythone, ktorá cez MQTT počúva telemetrické správy obsahujúce úrovne osvetlenia. Neskôr v tejto lekcii ju upravíte tak, aby odpovedala správou s príkazom na zapnutie alebo vypnutie LED diódy.
+Odosielanie telemetrie nemá zmysel, ak ju na druhej strane nikto nepočúva. Na spracovanie údajov musí telemetriu o úrovni osvetlenia niečo prijímať. Tento „serverový“ kód je podobný kódu, ktorý by ste nasadili do cloudovej služby ako súčasť väčšej aplikácie IoT, no v tomto prípade ho spustíte lokálne na počítači (alebo na zariadení Pi, ak na ňom programujete priamo). Serverový kód tvorí aplikácia v jazyku Python, ktorá cez MQTT počúva telemetrické správy s údajmi o úrovni osvetlenia. Neskôr v tejto lekcii ju upravíte tak, aby odosielala späť príkazovú správu s pokynmi na zapnutie alebo vypnutie LED diódy.
 
-✅ Zistite viac: Čo sa stane so správami MQTT, ak ich nikto nepočúva?
+✅ Urobte si prieskum: Čo sa stane so správami MQTT, ak ich nikto nepočúva?
 
 #### Inštalácia Pythonu a VS Code
 
-Ak nemáte lokálne nainštalované Python a VS Code, budete ich musieť nainštalovať, aby ste mohli vytvoriť kód servera. Ak používate virtuálne zariadenie IoT alebo pracujete na zariadení Raspberry Pi, môžete tento krok preskočiť, pretože tieto nástroje by už mali byť nainštalované a nakonfigurované.
+Ak nemáte lokálne nainštalovaný Python a VS Code, budete si ich musieť nainštalovať, aby ste mohli vytvoriť serverový kód. Ak používate virtuálne zariadenie IoT alebo pracujete na Raspberry Pi, tento krok môžete preskočiť, pretože by už mali byť nainštalované a nakonfigurované.
 
 ##### Úloha – inštalácia Pythonu a VS Code
 
 Nainštalujte Python a VS Code.
 
-1. Nainštalujte Python. Pokyny na inštaláciu najnovšej verzie Pythonu nájdete na stránke [Python downloads](https://www.python.org/downloads/) .
+1. Nainštalujte Python. Pokyny na inštaláciu najnovšej verzie Pythonu nájdete na stránke [na stiahnutie Pythonu](https://www.python.org/downloads/) .
 
-1. Nainštalujte Visual Studio Code (VS Code). Tento editor budete používať na písanie kódu virtuálneho zariadenia v Pythone. Pokyny na inštaláciu nájdete v dokumentácii [VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
+1. Nainštalujte Visual Studio Code (VS Code). Tento editor budete používať na písanie kódu virtuálneho zariadenia v jazyku Python. Pokyny na inštaláciu nájdete v [dokumentácii k VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) .
 
-    > 💁 V týchto lekciách môžete používať ľubovoľné IDE alebo editor pre Python, ak už máte obľúbený nástroj. Pokyny v lekciách však vychádzajú z používania VS Code.
+    > 💁 Ak máte obľúbený nástroj, na tieto lekcie môžete použiť ľubovoľné vývojové prostredie alebo editor pre Python. Pokyny v lekciách však vychádzajú z používania VS Code.
 
-1. Nainštalujte rozšírenie Pylance pre VS Code. Toto rozšírenie poskytuje podporu jazyka Python vo VS Code. Pokyny na inštaláciu nájdete v dokumentácii [rozšírenia Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
+1. Nainštalujte rozšírenie Pylance pre VS Code. Toto rozšírenie poskytuje podporu jazyka Python pre VS Code. Pokyny nájdete v [dokumentácii k rozšíreniu Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) .
 
 #### Konfigurácia virtuálneho prostredia Pythonu
 
-Jednou z výkonných funkcií Pythonu je možnosť inštalovať [balíky pip](https://pypi.org) – ide o balíky s kódom, ktorý vytvorili iní ľudia a zverejnili na internete. Balík pip môžete nainštalovať do počítača jediným príkazom a potom ho používať vo svojom kóde. Pomocou pip nainštalujete balík na komunikáciu cez MQTT.
+Jednou z výkonných funkcií Pythonu je možnosť inštalovať [balíky pip](https://pypi.org) – ide o balíky kódu, ktoré napísali iní ľudia a zverejnili na internete. Balík pip môžete nainštalovať do počítača jediným príkazom a potom ho použiť vo svojom kóde. Pomocou pip nainštalujete balík na komunikáciu cez MQTT.
 
-Štandardne je balík po nainštalovaní dostupný všade v počítači, čo môže viesť k problémom s verziami balíkov – napríklad keď aplikácia závisí od jednej verzie balíka, ktorá prestane fungovať po nainštalovaní novej verzie pre inú aplikáciu. Tento problém môžete obísť použitím [virtuálneho prostredia Pythonu](https://docs.python.org/3/library/venv.html), teda v podstate kópie Pythonu vo vyhradenom priečinku. Keď nainštalujete balíky pip, nainštalujú sa iba do tohto priečinka.
+Štandardne je balík po nainštalovaní dostupný v celom počítači, čo môže viesť k problémom s verziami balíkov – napríklad keď jedna aplikácia závisí od určitej verzie balíka, ktorá prestane fungovať po nainštalovaní novej verzie pre inú aplikáciu. Tomuto problému sa môžete vyhnúť pomocou [virtuálneho prostredia Pythonu](https://docs.python.org/3/library/venv.html), čo je v podstate kópia Pythonu vo vyhradenom priečinku. Po nainštalovaní balíkov pip sa nainštalujú iba do tohto priečinka.
 
-##### Úloha – nastavenie virtuálneho prostredia Pythonu
+##### Úloha – konfigurácia virtuálneho prostredia Pythonu
 
-Nastavte virtuálne prostredie Pythonu a nainštalujte balíky MQTT pomocou pip.
+Nakonfigurujte virtuálne prostredie Pythonu a nainštalujte balíky MQTT pomocou pip.
 
-1. V termináli alebo príkazovom riadku spustite na ľubovoľnom mieste podľa vlastného výberu nasledujúci príkaz, ktorým vytvoríte nový adresár a prejdete doň:
+1. V termináli alebo príkazovom riadku spustite na ľubovoľnom mieste nasledujúci príkaz, ktorým vytvoríte nový priečinok a prejdete doň:
 
     ```sh
     mkdir nightlight-server
     cd nightlight-server
     ```
 
-1. Teraz spustite nasledujúci príkaz, ktorým vytvoríte virtuálne prostredie v priečinku `.venv` priečinok
+1. Teraz spustite nasledujúci príkaz na vytvorenie virtuálneho prostredia v priečinku `.venv` priečinka
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Na vytvorenie virtuálneho prostredia musíte výslovne zavolať `python3` pre prípad, že máte okrem Pythonu 3 nainštalovaný aj Python 2 (najnovšia verzia). Ak máte nainštalovaný Python 2, zavolaním `python` sa namiesto Pythonu 3 použije Python 2
+    > 💁 Na vytvorenie virtuálneho prostredia musíte explicitne zavolať `python3` pre prípad, že máte okrem Pythonu 3 nainštalovaný aj Python 2, (najnovšiu verziu). Ak máte nainštalovaný Python 2 a zavoláte `python` , použije sa Python 2 namiesto Pythonu 3
 
 1. Aktivujte virtuálne prostredie:
 
@@ -205,9 +205,9 @@ Nastavte virtuálne prostredie Pythonu a nainštalujte balíky MQTT pomocou pip.
         source ./.venv/bin/activate
         ```
 
-    > 💁 Tieto príkazy spúšťajte z toho istého miesta, z ktorého ste spustili príkaz na vytvorenie virtuálneho prostredia. Nikdy nemusíte prechádzať do priečinka `.venv` , príkaz na aktiváciu aj všetky príkazy na inštaláciu balíkov alebo spúšťanie kódu by ste mali spúšťať z priečinka, v ktorom ste virtuálne prostredie vytvorili.
+    > 💁 Tieto príkazy by ste mali spúšťať z rovnakého umiestnenia, v ktorom ste spustili príkaz na vytvorenie virtuálneho prostredia. Nikdy nebudete musieť prejsť do priečinka `.venv` . Príkaz na aktiváciu, ako aj príkazy na inštaláciu balíkov alebo spustenie kódu, vždy spúšťajte z priečinka, v ktorom ste vytvorili virtuálne prostredie.
 
-1. Po aktivovaní virtuálneho prostredia sa predvoleným príkazom `python` spustí verzia Pythonu, pomocou ktorej bolo virtuálne prostredie vytvorené. Verziu zistíte spustením nasledujúceho príkazu:
+1. Po aktivovaní virtuálneho prostredia spustí predvolený príkaz `python` verziu Pythonu, pomocou ktorej bolo virtuálne prostredie vytvorené. Verziu zistíte spustením nasledujúceho príkazu:
 
     ```sh
     python --version
@@ -222,7 +222,7 @@ Nastavte virtuálne prostredie Pythonu a nainštalujte balíky MQTT pomocou pip.
 
     > 💁 Používajte aktuálne podporovanú verziu Pythonu. Paho-MQTT 2 vyžaduje Python 3.7 alebo novší. Ak je vaša verzia Pythonu príliš stará, nainštalujte podporovanú verziu a vytvorte toto virtuálne prostredie znova.
 
-1. Spustením nasledujúcich príkazov nainštalujte balík pip pre [Paho-MQTT](https://pypi.org/project/paho-mqtt/), obľúbenú knižnicu MQTT.
+1. Spustite nasledujúce príkazy na inštaláciu balíka pip pre [Paho-MQTT](https://pypi.org/project/paho-mqtt/), obľúbenú knižnicu MQTT.
 
     ```sh
     pip install "paho-mqtt>=2.1,<3"
@@ -230,15 +230,15 @@ Nastavte virtuálne prostredie Pythonu a nainštalujte balíky MQTT pomocou pip.
 
     Tento balík pip sa nainštaluje iba do virtuálneho prostredia a mimo neho nebude dostupný.
 
-#### Napísanie kódu servera
+#### Napíšte kód servera
 
-Teraz možno napísať kód servera v jazyku Python.
+Kód servera teraz môžete napísať v jazyku Python.
 
-##### Úloha – napíšte kód servera
+##### Úloha – napísanie kódu servera
 
 Napíšte kód servera.
 
-1. V termináli alebo príkazovom riadku spustite vo virtuálnom prostredí nasledujúci príkaz a vytvorte súbor Python s názvom `app.py`:
+1. V termináli alebo príkazovom riadku spustite v rámci virtuálneho prostredia nasledujúci príkaz, ktorým vytvoríte súbor Python s názvom `app.py`:
 
     * V systéme Windows spustite:
 
@@ -258,15 +258,15 @@ Napíšte kód servera.
     code .
     ```
 
-1. Po spustení VS Code sa aktivuje virtuálne prostredie Pythonu. Informácia o tom sa zobrazí v stavovom riadku v dolnej časti:
+1. Po spustení VS Code sa aktivuje virtuálne prostredie Pythonu. Informácia o tom sa zobrazí v dolnom stavovom riadku:
 
     ![VS Code so zobrazeným vybratým virtuálnym prostredím](../../../../../translated_images/sk/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Ak je terminál VS Code už spustený pri štarte VS Code, virtuálne prostredie v ňom nebude aktivované. Najjednoduchšie je ukončiť terminál pomocou tlačidla **Ukončiť aktívnu inštanciu terminálu** :
+1. Ak už bol terminál VS Code spustený pri štarte VS Code, virtuálne prostredie v ňom nebude aktivované. Najjednoduchšie je ukončiť terminál pomocou tlačidla **Ukončiť aktívnu inštanciu terminálu** :
 
-    ![Tlačidlo VS Code „Ukončiť aktívnu inštanciu terminálu“](../../../../../translated_images/sk/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Tlačidlo VS Code na ukončenie aktívnej inštancie terminálu](../../../../../translated_images/sk/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-1. Spustite nový terminál VS Code výberom možnosti *Terminál –> Nový terminál alebo stlačením `` CTRL+` ``. V novom termináli sa načíta virtuálne prostredie a príkaz na jeho aktiváciu sa zobrazí v termináli. Názov virtuálneho prostredia (`.venv`) sa zobrazí aj vo výzve príkazového riadka:
+1. Spustite nový terminál VS Code výberom možnosti *Terminál –> Nový terminál alebo stlačením `` CTRL+` ``. V novom termináli sa načíta virtuálne prostredie a zobrazí sa volanie na jeho aktiváciu. Názov virtuálneho prostredia (`.venv`) sa zobrazí aj v príkazovom riadku:
 
     ```output
     ➜  nightlight-server source .venv/bin/activate
@@ -320,7 +320,7 @@ Napíšte kód servera.
 
     Aplikácia začne počúvať správy zo zariadenia IoT.
 
-1. Skontrolujte, či je zariadenie spustené a odosiela telemetrické správy. Zmeňte úrovne osvetlenia snímané fyzickým alebo virtuálnym zariadením. Prijaté správy sa vypíšu v termináli.
+1. Uistite sa, že vaše zariadenie beží a odosiela telemetrické správy. Zmeňte úrovne osvetlenia zaznamenávané fyzickým alebo virtuálnym zariadením. Prijímané správy sa budú vypisovať v termináli.
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -332,51 +332,51 @@ Napíšte kód servera.
 
 > 💁 Tento kód nájdete v priečinku [code-server/server](../../../../../1-getting-started/lessons/4-connect-internet/code-server/server) .
 
-### Ako často sa má odosielať telemetria?
+### Ako často by sa mala odosielať telemetria?
 
-Pri telemetrii je dôležité zvážiť, ako často merať a odosielať údaje. Odpoveď znie: záleží na situácii. Ak meriate často, môžete rýchlejšie reagovať na zmeny meraní, spotrebujete však viac energie a šírky pásma, vytvoríte viac údajov a na ich spracovanie budete potrebovať viac cloudových zdrojov. Meranie musí byť dostatočne časté, ale nie príliš časté.
+Pri telemetrii je dôležité zvážiť, ako často merať a odosielať údaje. Odpoveď znie: záleží na okolnostiach. Častým meraním môžete rýchlejšie reagovať na zmeny nameraných hodnôt, spotrebujete však viac energie a šírky pásma, vytvoríte viac údajov a na ich spracovanie budete potrebovať viac cloudových zdrojov. Merajte dostatočne často, ale nie príliš často.
 
-Pri termostate pravdepodobne stačí merať každých pár minút, pretože teploty sa nemenia až tak často. Ak budete merať iba raz denne, môžete začať vykurovať dom na nočnú teplotu uprostred slnečného dňa. Ak však budete merať každú sekundu, získate tisíce zbytočne duplicitných meraní teploty, ktoré budú zvyšovať spotrebu internetového pripojenia a šírky pásma používateľov (čo môže byť problémom pre ľudí s dátovými tarifami s obmedzeným objemom), spotrebúvať viac energie, čo môže byť problém pri zariadeniach napájaných z batérie, ako sú vzdialené senzory, a zvyšovať náklady na cloudové výpočtové zdroje poskytovateľa potrebné na spracovanie a ukladanie údajov.
+V prípade termostatu pravdepodobne úplne stačí merať každých pár minút, pretože teploty sa tak často nemenia. Ak budete merať iba raz denne, môže sa stať, že budete uprostred slnečného dňa vykurovať dom podľa nočných teplôt. Ak budete merať každú sekundu, získate tisíce zbytočne duplicitných meraní teploty, ktoré budú spotrebúvať internetovú rýchlosť a šírku pásma používateľov (čo je problém pre ľudí s tarifami s obmedzeným objemom dát), spotrebúvať viac energie, čo môže byť problém pri zariadeniach napájaných z batérií, ako sú vzdialené snímače, a zvyšovať náklady poskytovateľa na cloudové výpočtové zdroje potrebné na spracovanie a ukladanie údajov.
 
-Ak monitorujete údaje o stroji vo výrobnom závode a jeho porucha by mohla spôsobiť katastrofálne škody a stratu miliónov dolárov na tržbách, možno bude potrebné merať niekoľkokrát za sekundu. Je lepšie plytvať šírkou pásma, než prehliadnuť telemetriu, ktorá signalizuje, že stroj treba zastaviť a opraviť skôr, než sa pokazí.
+Ak monitorujete údaje zo zariadenia v továrni, ktorého porucha by mohla spôsobiť katastrofálne škody a straty príjmov v miliónoch dolárov, môže byť potrebné merať niekoľkokrát za sekundu. Je lepšie plytvať šírkou pásma, ako prehliadnuť telemetriu signalizujúcu, že treba stroj zastaviť a opraviť skôr, než sa pokazí.
 
-> 💁 V takejto situácii môžete zvážiť použitie okrajového zariadenia, ktoré telemetriu najprv spracuje a zníži tak závislosť od internetu.
+> 💁 V takom prípade môžete zvážiť použitie okrajového zariadenia, ktoré telemetriu najprv spracuje a zníži tak závislosť od internetu.
 
 ### Strata pripojenia
 
-Internetové pripojenia môžu byť nespoľahlivé a výpadky sú bežné. Čo má za takýchto okolností robiť zariadenie IoT – zahodiť údaje alebo ich uložiť, kým sa pripojenie neobnoví? Aj tu záleží na situácii.
+Internetové pripojenia môžu byť nespoľahlivé a výpadky sú bežné. Čo má zariadenie IoT v takej situácii robiť – stratiť údaje alebo ich ukladať, kým sa pripojenie neobnoví? Aj tu záleží na okolnostiach.
 
-V prípade termostatu možno údaje zahodiť hneď po zaznamenaní novej teploty. Vykurovaciemu systému nezáleží na tom, že pred 20 minútami bolo 20,5 °C, ak je teraz 19 °C. Práve aktuálna teplota určuje, či má byť kúrenie zapnuté alebo vypnuté.
+V prípade termostatu možno údaje zahodiť hneď po zaznamenaní novej teploty. Vykurovací systém nezaujíma, že pred 20 minútami bolo 20,5 °C, ak je teraz 19 °C. O tom, či má byť kúrenie zapnuté alebo vypnuté, rozhoduje aktuálna teplota.
 
-Pri strojoch možno budete chcieť údaje uchovávať, najmä ak sa používajú na hľadanie trendov. Existujú modely strojového učenia, ktoré dokážu odhaliť anomálie v dátových tokoch tým, že analyzujú údaje z určeného časového obdobia (napríklad za poslednú hodinu) a hľadajú v nich nezvyčajné údaje. Často sa to používa pri prediktívnej údržbe, keď sa hľadajú náznaky, že sa niečo čoskoro pokazí, aby sa to dalo opraviť alebo vymeniť ešte pred poruchou. Možno budete chcieť odosielať všetku telemetriu zo stroja, aby sa dala spracovať na účely detekcie anomálií. Keď sa teda zariadenie IoT znova pripojí, odošle všetku telemetriu vytvorenú počas výpadku internetu.
+V prípade strojov možno budete chcieť údaje uchovávať, najmä ak sa používajú na vyhľadávanie trendov. Existujú modely strojového učenia, ktoré dokážu odhaliť anomálie v prúdoch údajov tak, že analyzujú údaje za vymedzené časové obdobie (napríklad za poslednú hodinu) a vyhľadávajú neobvyklé údaje. Často sa to používa na prediktívnu údržbu, pri ktorej sa hľadajú náznaky, že sa niečo čoskoro pokazí, aby sa to dalo opraviť alebo vymeniť skôr, než k tomu dôjde. Možno budete chcieť odosielať na spracovanie každý kúsok telemetrie zo stroja, aby sa dali odhaľovať anomálie. Keď sa teda zariadenie IoT znova pripojí, odošle všetku telemetriu vytvorenú počas výpadku internetu.
 
-Návrhári zariadení IoT by mali zvážiť aj to, či sa zariadenie IoT dá používať počas výpadku internetu alebo straty signálu spôsobenej jeho umiestnením. Inteligentný termostat by mal vedieť do istej miery regulovať kúrenie aj vtedy, keď pre výpadok nedokáže odosielať telemetriu do cloudu.
+Návrhári zariadení IoT by tiež mali zvážiť, či sa zariadenie dá používať počas výpadku internetu alebo straty signálu spôsobenej jeho umiestnením. Inteligentný termostat by mal byť schopný vykonať aspoň niekoľko základných rozhodnutí o ovládaní kúrenia, aj keď pre výpadok nemôže odosielať telemetriu do cloudu.
 
-[![Toto Ferrari prestalo fungovať, pretože sa ho niekto pokúsil aktualizovať v podzemí, kde nie je mobilný signál](../../../../../translated_images/sk/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
+[![Toto Ferrari sa znefunkčnilo, pretože sa ho niekto pokúsil aktualizovať v podzemí, kde nie je mobilný signál](../../../../../translated_images/sk/bricked-car.dc38f8efadc6c59d.webp)](https://twitter.com/internetofshit/status/1315736960082808832)
 
-Aby MQTT zvládlo stratu pripojenia, zariadenie a kód servera musia v prípade potreby zabezpečiť doručenie správ. Môžu napríklad vyžadovať, aby na každú odoslanú správu prišla odpoveď v podobe ďalšej správy na téme odpovedí. Ak odpoveď nepríde, správy sa môžu manuálne zaradiť do frontu a odoslať neskôr.
+Aby MQTT zvládlo stratu pripojenia, zariadenie a kód servera musia zabezpečiť doručenie správ, ak je to potrebné. Môžu napríklad vyžadovať, aby každá odoslaná správa dostala odpoveď v podobe ďalšej správy na téme odpovedí; ak odpoveď nepríde, správa sa manuálne zaradí do frontu na neskoršie opätovné odoslanie.
 
 ## Príkazy
 
-Príkazy sú správy, ktoré cloud odosiela zariadeniu, aby mu určil, čo má urobiť. Väčšinou ide o pokyn na vytvorenie nejakého výstupu pomocou akčného člena, ale môže ísť aj o pokyn určený samotnému zariadeniu, napríklad na reštartovanie alebo zhromaždenie ďalšej telemetrie a jej vrátenie ako odpovede na príkaz.
+Príkazy sú správy odosielané z cloudu do zariadenia, ktoré mu určujú, aby niečo vykonalo. Väčšinou ide o pokyn na určitý výstup prostredníctvom akčného člena, no môže ísť aj o pokyn určený samotnému zariadeniu, napríklad na reštartovanie alebo zhromaždenie ďalšej telemetrie a jej odoslanie ako odpovede na príkaz.
 
-![Termostat pripojený k internetu, ktorý prijíma príkaz na zapnutie kúrenia](../../../../../translated_images/sk/commands.d6c06bbbb3a02cce.webp)
+![Termostat pripojený na internet prijíma príkaz na zapnutie kúrenia](../../../../../translated_images/sk/commands.d6c06bbbb3a02cce.webp)
 
-Termostat môže prijať z cloudu príkaz na zapnutie kúrenia. Cloudová služba na základe telemetrických údajov zo všetkých senzorov rozhodne, že kúrenie sa má zapnúť, a odošle príslušný príkaz.
+Termostat môže z cloudu dostať príkaz na zapnutie kúrenia. Ak sa cloudová služba na základe telemetrických údajov zo všetkých snímačov rozhodne, že kúrenie má byť zapnuté, odošle príslušný príkaz.
 
-### Odosielanie príkazov sprostredkovateľovi MQTT
+### Odosielanie príkazov do sprostredkovateľa MQTT
 
-Ďalším krokom pri našom internetom ovládanom nočnom svetle je doplniť do kódu servera odosielanie príkazu zariadeniu IoT, aby ovládalo svetlo podľa nameranej úrovne osvetlenia.
+Ďalším krokom pri našom nočnom svetle ovládanom cez internet je doplniť do kódu servera odosielanie príkazov zariadeniu IoT, aby sa svetlo ovládalo podľa zaznamenanej úrovne osvetlenia.
 
 1. Otvorte kód servera vo VS Code
 
-1. Za deklaráciu `client_telemetry_topic` pridajte nasledujúci riadok, ktorým určíte tému, na ktorú sa majú odosielať príkazy:
+1. Pridajte nasledujúci riadok za deklaráciu `client_telemetry_topic` a určte tak tému, na ktorú sa budú odosielať príkazy:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-1. Na koniec funkcie `handle_telemetry` pridajte nasledujúci kód:
+1. Pridajte nasledujúci kód na koniec funkcie `handle_telemetry` :
 
     ```python
     command = { 'led_on' : payload['light'] < 300 }
@@ -385,11 +385,11 @@ Termostat môže prijať z cloudu príkaz na zapnutie kúrenia. Cloudová služb
     client.publish(server_command_topic, json.dumps(command))
     ```
 
-    Tým sa odošle správa JSON do témy príkazov s hodnotou `led_on` nastavenou na true alebo false podľa toho, či je úroveň osvetlenia nižšia ako 300. Ak je úroveň osvetlenia nižšia ako 300, odošle sa true, čím sa zariadeniu prikáže zapnúť LED.
+    Týmto sa na tému príkazov odošle správa JSON s hodnotou `led_on` nastavenou na true alebo false podľa toho, či je úroveň osvetlenia nižšia ako 300. Ak je nižšia ako 300, odošle sa true, čím sa zariadeniu prikáže zapnúť LED.
 
 1. Spustite kód ako predtým
 
-1. Zmeňte úrovne osvetlenia snímané fyzickým alebo virtuálnym zariadením. Prijaté správy a odosielané príkazy sa vypíšu v termináli:
+1. Zmeňte úrovne osvetlenia zaznamenávané fyzickým alebo virtuálnym zariadením. Prijímané správy a odosielané príkazy sa zobrazia v termináli:
 
     ```output
     (.venv) ➜  nightlight-server python app.py
@@ -399,60 +399,60 @@ Termostat môže prijať z cloudu príkaz na zapnutie kúrenia. Cloudová služb
     Sending message: {'led_on': False}
     ```
 
-> 💁 Telemetria aj príkazy sa odosielajú vždy na jednu spoločnú tému. To znamená, že telemetria z viacerých zariadení sa zobrazí na tej istej téme telemetrie a príkazy pre viacero zariadení sa zobrazia na tej istej téme príkazov. Ak chcete odoslať príkaz konkrétnemu zariadeniu, môžete použiť viacero tém pomenovaných jedinečným ID zariadenia, napríklad `/commands/device1`, `/commands/device2`. Zariadenie tak môže počúvať správy určené iba jemu.
+> 💁 Telemetria aj príkazy sa odosielajú vždy na jednu spoločnú tému. To znamená, že telemetria z viacerých zariadení sa zobrazí na rovnakej téme telemetrie a príkazy pre viaceré zariadenia sa zobrazia na rovnakej téme príkazov. Ak chcete odoslať príkaz konkrétnemu zariadeniu, môžete použiť viacero tém pomenovaných podľa jedinečného ID zariadenia, napríklad `/commands/device1`, `/commands/device2`. Zariadenie tak môže počúvať správy určené iba jemu.
 
 > 💁 Tento kód nájdete v priečinku [code-commands/server](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/server) .
 
-### Spracovanie príkazov na zariadení IoT
+### Spracovanie príkazov v zariadení IoT
 
-Teraz, keď sa príkazy odosielajú zo servera, môžete do zariadenia IoT pridať kód, ktorý ich bude spracúvať a ovládať LED.
+Keďže server teraz odosiela príkazy, môžete do zariadenia IoT pridať kód, ktorý ich bude spracúvať a ovládať LED.
 
-Postupujte podľa príslušného kroku nižšie a začnite počúvať príkazy zo sprostredkovateľa MQTT:
+Podľa toho, aké zariadenie používate, postupujte podľa príslušného kroku na počúvanie príkazov zo sprostredkovateľa MQTT:
 
 * [Arduino – Wio Terminal](wio-terminal-commands.md)
 * [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-commands.md)
 
-Po napísaní a spustení tohto kódu skúšajte meniť úrovne osvetlenia. Sledujte výstup zo servera aj zo zariadenia a pozorujte LED pri zmene úrovne osvetlenia.
+Po napísaní a spustení tohto kódu skúšajte meniť úrovne osvetlenia. Sledujte výstup servera a zariadenia aj LED pri zmene úrovne osvetlenia.
 
 ### Strata pripojenia
 
-Čo má cloudová služba robiť, ak potrebuje odoslať príkaz zariadeniu IoT, ktoré je offline? Aj tu záleží na situácii.
+Čo má cloudová služba robiť, ak potrebuje odoslať príkaz zariadeniu IoT, ktoré je offline? Aj tu záleží na okolnostiach.
 
-Ak najnovší príkaz nahrádza predchádzajúci, staršie príkazy možno ignorovať. Ak cloudová služba odošle príkaz na zapnutie kúrenia a potom príkaz na jeho vypnutie, príkaz na zapnutie možno ignorovať a neposielať ho znova.
+Ak novší príkaz nahrádza starší, staršie príkazy možno možno ignorovať. Ak cloudová služba odošle príkaz na zapnutie kúrenia a potom príkaz na jeho vypnutie, príkaz na zapnutie možno ignorovať a neposielať znova.
 
-Ak sa príkazy musia spracovať v poradí, napríklad zdvihnúť rameno robota a potom zatvoriť uchopovač, po obnovení pripojenia sa musia odoslať v správnom poradí.
+Ak je potrebné príkazy spracovať v poradí, napríklad najprv zdvihnúť rameno robota a potom zatvoriť chápadlo, po obnovení pripojenia ich treba odoslať v správnom poradí.
 
-✅ Ako by mohol kód zariadenia alebo servera v prípade potreby zabezpečiť, aby sa príkazy cez MQTT vždy odosielali a spracúvali v správnom poradí?
+✅ Ako by mohlo zariadenie alebo kód servera zabezpečiť, aby sa príkazy v prípade potreby vždy odosielali a spracúvali v správnom poradí cez MQTT?
 
 ---
 
 ## 🚀 Výzva
 
-Výzvou v posledných troch lekciách bolo vymenovať čo najviac zariadení IoT, ktoré máte doma, v škole alebo na pracovisku, a určiť, či sú postavené na mikrokontroléroch, jednodoskových počítačoch alebo na kombinácii oboch. Zamyslite sa aj nad tým, aké senzory a akčné členy používajú.
+Výzvou v predchádzajúcich troch lekciách bolo spísať čo najviac zariadení IoT vo vašej domácnosti, škole alebo na pracovisku, rozhodnúť, či sú založené na mikrokontroléroch alebo jednodoskových počítačoch, prípadne na ich kombinácii, a zamyslieť sa nad tým, aké snímače a akčné členy používajú.
 
-Pri týchto zariadeniach sa zamyslite, aké správy môžu odosielať alebo prijímať. Akú telemetriu odosielajú? Aké správy alebo príkazy môžu prijímať? Myslíte si, že sú zabezpečené?
+Pri týchto zariadeniach sa zamyslite nad tým, aké správy môžu odosielať alebo prijímať. Akú telemetriu odosielajú? Aké správy alebo príkazy môžu prijímať? Myslíte si, že sú zabezpečené?
 
 ## Kvíz po prednáške
 
 [Kvíz po prednáške](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/8)
 
-## Opakovanie a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Viac informácií o MQTT nájdete na stránke [MQTT na Wikipédii](https://wikipedia.org/wiki/MQTT).
+Prečítajte si viac o MQTT na stránke [Wikipedia o MQTT](https://wikipedia.org/wiki/MQTT).
 
-Skúste spustiť vlastný broker MQTT pomocou [Mosquitto](https://www.mosquitto.org) a pripojiť sa k nemu z kódu vášho zariadenia IoT a servera.
+Skúste spustiť vlastný broker MQTT pomocou [Mosquitto](https://www.mosquitto.org) a pripojte sa k nemu zo svojho IoT zariadenia a kódu servera.
 
-> 💁 Tip – Mosquitto predvolene nepovoľuje anonymné pripojenia (teda pripojenie bez používateľského mena a hesla), ani pripojenia z počítačov mimo toho, na ktorom je spustený.
-> Môžete to vyriešiť pomocou [`mosquitto.conf` konfiguračného súboru](https://www.mosquitto.org/man/mosquitto-conf-5.html) s nasledujúcim obsahom:
+> 💁 Tip – Mosquitto predvolene nepovoľuje anonymné pripojenia (teda pripojenie bez používateľského mena a hesla), ani pripojenia mimo počítača, na ktorom beží.
+> Môžete to napraviť pomocou [`mosquitto.conf` konfiguračného súboru](https://www.mosquitto.org/man/mosquitto-conf-5.html) s nasledujúcim obsahom:
 >
 > ```sh
 > listener 1883 0.0.0.0
 > allow_anonymous true
 > ```
 
-## Úloha
+## Zadanie
 
-[Porovnajte MQTT s ostatnými komunikačnými protokolmi a opíšte ich podobnosti a rozdiely](assignment.md)
+[Porovnajte MQTT s inými komunikačnými protokolmi a poukážte na rozdiely.](assignment.md)
 
 ---
 

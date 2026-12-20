@@ -1,28 +1,28 @@
-# Állíts be egy időzítőt - Wio Terminal
+# Időzítő beállítása – Wio Terminal
 
-Ebben a leckében a szerver nélküli kódodat fogod meghívni, hogy felismerje a beszédet, és az eredmények alapján beállítson egy időzítőt a Wio Terminal eszközön.
+A lecke ezen részében meghívod a kiszolgáló nélküli kódodat a beszéd felismeréséhez, majd az eredmény alapján időzítőt állítasz be a Wio Terminal eszközödön.
 
 ## Időzítő beállítása
 
-A beszédfelismerésből visszakapott szöveget el kell küldeni a szerver nélküli kódodnak, hogy a LUIS feldolgozza, és visszaadja az időzítőhöz szükséges másodpercek számát. Ez a másodpercek száma felhasználható az időzítő beállításához.
+A beszéd szöveggé alakítására szolgáló hívásból visszakapott szöveget el kell küldeni a kiszolgáló nélküli kódodnak, hogy a LUIS feldolgozza, és visszaküldje az időzítőhöz szükséges másodpercek számát. Ez a szám használható az időzítő beállítására.
 
-A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környezetben, így nincsenek standard időzítő osztályok, mint például Pythonban vagy más magas szintű nyelvekben. Ehelyett olyan időzítő könyvtárakat használhatsz, amelyek az `loop` függvényben eltelt időt mérik, és funkciókat hívnak meg, amikor az idő lejár.
+Az Arduino-alapú mikrokontrollerek natív módon nem támogatják a több szálat, ezért nincsenek szabványos időzítőosztályok, mint amilyeneket Pythonban vagy más magasabb szintű nyelvekben való programozáskor találhatsz. Ehelyett olyan időzítőkönyvtárakat használhatsz, amelyek az eltelt idő mérésével működnek a `loop` függvényben, és meghívják a függvényeket, amikor lejár az idő.
 
-### Feladat - küldd el a szöveget a szerver nélküli funkciónak
+### Feladat – a szöveg elküldése a kiszolgáló nélküli függvénynek
 
 1. Nyisd meg a `smart-timer` projektet a VS Code-ban, ha még nincs megnyitva.
 
-1. Nyisd meg a `config.h` fejlécfájlt, és add hozzá a funkció alkalmazás URL-jét:
+1. Nyisd meg a `config.h` fejlécfájlt, és add meg benne a függvényalkalmazás URL-címét:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Cseréld ki a `<URL>` helyére azt az URL-t, amelyet az előző lecke utolsó lépésében kaptál, és amely a helyi géped IP-címére mutat, ahol a funkció alkalmazás fut.
+    Cseréld le a `<URL>` szöveget a függvényalkalmazás URL-címére, amelyet az előző lecke utolsó lépésében szereztél meg, és amely a függvényalkalmazást futtató helyi géped IP-címére mutat.
 
-1. Hozz létre egy új fájlt a `src` mappában `language_understanding.h` néven. Ez a fájl egy osztályt fog definiálni, amely a felismert beszédet elküldi a funkció alkalmazásnak, hogy másodpercekké alakítsa át a LUIS segítségével.
+1. Hozz létre egy új fájlt a `src` mappában, ennek neve legyen `language_understanding.h`. Ezzel határozhatod meg azt az osztályt, amely a felismert beszédet elküldi a függvényalkalmazásnak, hogy a LUIS segítségével másodpercekké alakítsa.
 
-1. Add hozzá a következőket a fájl tetejéhez:
+1. Add hozzá a következőt a fájl elejéhez:
 
     ```cpp
     #pragma once
@@ -35,9 +35,9 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     #include "config.h"
     ```
 
-    Ez néhány szükséges fejlécfájlt tartalmaz.
+    Ez tartalmazza a szükséges fejlécfájlokat.
 
-1. Definiálj egy `LanguageUnderstanding` nevű osztályt, és deklarálj egy példányt ebből az osztályból:
+1. Definiálj egy `LanguageUnderstanding`nevű osztályt, és deklarálj egy példányt ebből az osztályból:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. A funkció alkalmazás meghívásához deklarálj egy WiFi klienst. Add hozzá a következőt az osztály `private` szekciójához:
+1. A függvényalkalmazás meghívásához deklarálnod kell egy WiFi-klienst. Add hozzá a következőt az osztály `private` részéhez:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. Az `public` szekcióban deklarálj egy `GetTimerDuration` nevű metódust, amely meghívja a funkció alkalmazást:
+1. A `public` részben deklarálj egy `GetTimerDuration` nevű metódust a függvényalkalmazás meghívásához:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     }
     ```
 
-1. Az `GetTimerDuration` metódusban add hozzá a következő kódot, amely létrehozza a JSON-t, amit elküldesz a funkció alkalmazásnak:
+1. A `GetTimerDuration` metódusban add hozzá a következő kódot a függvényalkalmazásnak küldendő JSON felépítéséhez:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     serializeJson(doc, body);
     ```
 
-    Ez a kód a metódusnak átadott szöveget a következő JSON formátumba alakítja:
+    Ez a kód a `GetTimerDuration` metódusnak átadott szöveget a következő JSON-ná alakítja:
 
     ```json
     {
@@ -81,9 +81,9 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     }
     ```
 
-    ahol `<text>` az átadott szöveg.
+    ahol a `<text>` a függvénynek átadott szöveg.
 
-1. Ez alatt add hozzá a következő kódot, amely meghívja a funkció alkalmazást:
+1. Ez alá add hozzá a következő kódot a függvényalkalmazás meghívásához:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Ez egy POST kérést küld a funkció alkalmazásnak, átadva a JSON törzset, és visszakapja a válaszkódot.
+    Ez POST-kérést küld a függvényalkalmazásnak, átadja a JSON-törzset, majd lekéri a válaszkódot.
 
-1. Add hozzá a következő kódot ez alatt:
+1. Ez alá add hozzá a következő kódot:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     }
     ```
 
-    Ez a kód ellenőrzi a válaszkódot. Ha az 200 (sikeres), akkor az időzítőhöz szükséges másodpercek száma kinyerésre kerül a válasz törzséből. Ellenkező esetben egy hibaüzenet kerül a soros monitorra, és a másodpercek száma 0-ra áll.
+    Ez a kód ellenőrzi a válaszkódot. Ha az 200 ((sikeres)), akkor a válasz törzséből kiolvassa az időzítéshez szükséges másodpercek számát. Ellenkező esetben hibaüzenetet küld a soros monitorra, és a másodpercek számát 0-ra állítja.
 
-1. Add hozzá a következő kódot a metódus végéhez, amely lezárja a HTTP kapcsolatot, és visszaadja a másodpercek számát:
+1. A metódus végére add hozzá a következő kódot a HTTP-kapcsolat lezárásához és a másodpercek számának visszaadásához:
 
     ```cpp
     httpClient.end();
@@ -126,45 +126,45 @@ A mikrokontrollerek nem támogatják natívan a több szálat az Arduino környe
     return seconds;
     ```
 
-1. A `main.cpp` fájlban illeszd be az új fejlécet:
+1. A `main.cpp` fájlban vedd fel ezt az új fejlécet:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. A `processAudio` függvény végén hívd meg a `GetTimerDuration` metódust, hogy megkapd az időzítő időtartamát:
+1. A `processAudio` függvény végén hívd meg a `GetTimerDuration` metódust az időzítő időtartamának lekéréséhez:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Ez a kód a `SpeechToText` osztályból származó szöveget másodpercekké alakítja az időzítő számára.
+    Ez a függvényhívásból származó szöveget a `SpeechToText` osztály segítségével az időzítőhöz szükséges másodpercek számává alakítja.
 
-### Feladat - időzítő beállítása
+### Feladat – időzítő beállítása
 
-A másodpercek száma felhasználható egy időzítő beállításához.
+A másodpercek száma felhasználható egy időzítő beállítására.
 
-1. Add hozzá a következő könyvtárfüggőséget a `platformio.ini` fájlhoz, hogy egy időzítő könyvtárat adj hozzá:
+1. Add hozzá a következő könyvtárfüggőséget a `platformio.ini` fájlhoz, hogy felvegyél egy időzítő beállítására szolgáló könyvtárat:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Add hozzá egy include direktívát ehhez a könyvtárhoz a `main.cpp` fájlban:
+1. Add hozzá a könyvtárhoz tartozó include direktívát a `main.cpp` fájlhoz:
 
     ```cpp
     #include <arduino-timer.h>
     ```
 
-1. A `processAudio` függvény felett add hozzá a következő kódot:
+1. A `processAudio` függvény elé add hozzá a következő kódot:
 
     ```cpp
     auto timer = timer_create_default();
     ```
 
-    Ez a kód egy `timer` nevű időzítőt deklarál.
+    Ez a kód deklarál egy `timer`.
 
-1. Ez alatt add hozzá a következő kódot:
+1. nevű időzítőt.
 
     ```cpp
     void say(String text)
@@ -174,9 +174,9 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     }
     ```
 
-    Ez a `say` függvény végül szöveget fog beszéddé alakítani, de egyelőre csak a soros monitorra írja ki az átadott szöveget.
+    Ez a `say` függvény később a szöveget beszéddé alakítja majd, egyelőre azonban csak kiírja az átadott szöveget a soros monitorra.
 
-1. A `say` függvény alatt add hozzá a következő kódot:
+1. A `say` függvény alá add hozzá a következő kódot:
 
     ```cpp
     bool timerExpired(void *announcement)
@@ -186,9 +186,9 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     }
     ```
 
-    Ez egy visszahívási függvény, amely akkor kerül meghívásra, amikor egy időzítő lejár. Egy üzenetet kap, amit lejáratkor ki kell mondani. Az időzítők ismételhetők, és ezt a visszatérési érték szabályozza - itt `false`-t ad vissza, hogy az időzítő ne fusson újra.
+    Ez egy visszahívási függvény, amelyet az időzítő lejártakor hívunk meg. A függvény egy üzenetet kap, amelyet az időzítő lejártakor kell közölni. Az időzítők ismétlődhetnek, ezt pedig a visszahívási függvény visszatérési értékével lehet szabályozni – ez a függvény `false`értéket ad vissza, jelezve, hogy az időzítő ne induljon el újra.
 
-1. Add hozzá a következő kódot a `processAudio` függvény végéhez:
+1. A `processAudio` függvény végére add hozzá a következő kódot:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     int seconds = total_seconds % 60;
     ```
 
-    Ez a kód ellenőrzi az összes másodpercet, és ha az 0, visszatér a függvényből, így nem állít be időzítőt. Ezután az összes másodpercet percekké és másodpercekké alakítja.
+    Ez a kód ellenőrzi az összes másodperc számát, és ha az 0, visszatér a függvényből, így nem állít be időzítőt. Ezután az összes másodpercet percekre és másodpercekre bontja.
 
-1. Ez alatt add hozzá a következőt, hogy létrehozz egy üzenetet, amit az időzítő indításakor kell kimondani:
+1. Ez alá a kód alá add hozzá a következőt az időzítő elindulását jelző üzenet létrehozásához:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     begin_message += "timer started.";
     ```
 
-1. Ez alatt add hozzá hasonló kódot, hogy létrehozz egy üzenetet, amit az időzítő lejáratakor kell kimondani:
+1. Ez alá hasonló kódot adj hozzá az időzítő lejártát jelző üzenet létrehozásához:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     end_message += "timer.";
     ```
 
-1. Ezután mondd ki az időzítő indítási üzenetét:
+1. Ezután írd ki az időzítő elindulását jelző üzenetet:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Ez elindítja az időzítőt. Az időzítőt milliszekundumokban kell beállítani, így az összes másodpercet 1,000-rel szorozzuk, hogy milliszekundumokká alakítsuk. A `timerExpired` függvény kerül átadásra visszahívásként, és az `end_message` kerül átadásra argumentumként a visszahívásnak. Ez a visszahívás csak `void *` típusú argumentumokat fogad, így a szöveg megfelelően kerül átalakításra.
+    Ez indítja el az időzítőt. Az időzítő ezredmásodpercben van beállítva, ezért az összes másodperc számát 1000-rel szorozzuk meg, hogy ezredmásodpercekre váltsuk át. A `timerExpired` függvényt visszahívásként adjuk meg, a `end_message` pedig a visszahívásnak átadandó argumentum. Ez a visszahívás csak `void *` argumentumot fogad, ezért a karakterlánc ennek megfelelően alakul át.
 
-1. Végül az időzítőnek *tickelnie* kell, és ezt a `loop` függvény végén kell megtenni. Add hozzá a következő kódot a `loop` függvény végéhez:
+1. Végül az időzítőnek *lépnie*, kell, ezt pedig a `loop` függvény végzi. Add hozzá a következő kódot a `loop` függvény végéhez:
 
     ```cpp
     timer.tick();
     ```
 
-1. Fordítsd le a kódot, töltsd fel a Wio Terminal eszközre, és teszteld a soros monitoron keresztül. Amint a soros monitorban megjelenik a `Ready`, nyomd meg a C gombot (a bal oldali gombot, amely a legközelebb van a bekapcsoló kapcsolóhoz), és beszélj. 4 másodpercnyi hangot rögzít, szöveggé alakít, majd elküldi a funkció alkalmazásnak, és beállít egy időzítőt. Győződj meg róla, hogy a funkció alkalmazás helyileg fut.
+1. Fordítsd le ezt a kódot, töltsd fel a Wio Terminal eszközödre, és teszteld a soros monitoron keresztül. Amikor megjelenik a `Ready` a soros monitoron, nyomd meg a C gombot (a bal oldali gombot, amelyik a legközelebb van a főkapcsolóhoz), majd beszélj. A rendszer 4 másodpercnyi hangot rögzít, szöveggé alakítja, majd elküldi a függvényalkalmazásnak, és beállít egy időzítőt. Győződj meg róla, hogy a függvényalkalmazás helyben fut.
 
-    Látni fogod, mikor indul el az időzítő, és mikor jár le.
+    Látni fogod, mikor indul el és mikor jár le az időzítő.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ A másodpercek száma felhasználható egy időzítő beállításához.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Ezt a kódot megtalálhatod a [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) mappában.
+> 💁 Ezt a kódot itt találod: [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) mappa.
 
-😀 Az időzítő programod sikeres volt!
+😀 Sikeresen elkészítetted az időzítőprogramot!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

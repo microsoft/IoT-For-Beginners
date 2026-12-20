@@ -1,17 +1,19 @@
-# Postavite svoju aplikaciju
+# Objavite svoju aplikaciju
 
 ## Upute
 
-Postoji nekoliko načina na koje možete postaviti svoju aplikaciju kako biste je podijelili sa svijetom, uključujući korištenje GitHub Pages ili jednog od mnogih pružatelja usluga. Izvrstan način za to je korištenje Azure Static Web Apps. U ovom zadatku izradite svoju web aplikaciju i postavite je u oblak slijedeći [ove upute](https://github.com/Azure/static-web-apps-cli) ili gledajući [ove videozapise](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).  
-Prednost korištenja Azure Static Web Apps je ta što možete sakriti API ključeve u portalu, pa iskoristite ovu priliku da refaktorirate svoj subscriptionKey kao varijablu i pohranite ga u oblaku.
+Postoji nekoliko načina na koje možete objaviti svoju aplikaciju i podijeliti je sa svijetom, primjerice pomoću GitHub Pagesa ili nekog od brojnih pružatelja usluga. Jedan od odličnih načina za to jest korištenje usluge Azure Static Web Apps. U ovom zadatku izradite svoju web-aplikaciju i objavite je u oblaku slijedeći [ove upute](https://github.com/Azure/static-web-apps-cli) ili gledajući [ove videozapise](https://www.youtube.com/watch?v=ADVGIXciYn8&list=PLlrxD0HtieHgMPeBaDQFx9yNuFxx6S1VG&index=3).
+Prednost korištenja usluge Azure Static Web Apps jest to što u portalu možete sakriti sve API ključeve. Iskoristite ovu priliku da refaktorirate svoj subscriptionKey u varijablu i pohranite je u oblak.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno                                                                                                                                | Zadovoljavajuće                                                                                                    | Potrebno poboljšanje                              |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-|          | Funkcionalna web aplikacija prikazana je u dokumentiranom GitHub repozitoriju s pohranjenim subscriptionKey u oblaku i pozvanim putem varijable | Funkcionalna web aplikacija prikazana je u dokumentiranom GitHub repozitoriju, ali subscriptionKey nije pohranjen u oblaku | Web aplikacija sadrži greške ili ne radi ispravno |
+| Kriteriji | Izvrsno                                                                                                                               | Zadovoljavajuće                                                                                                            | Potrebno poboljšanje                                   |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+|          | Funkcionalna web-aplikacija predstavljena je u dokumentiranom GitHub repozitoriju, a njezin subscriptionKey pohranjen je u oblaku i poziva se putem varijable | Funkcionalna web-aplikacija predstavljena je u dokumentiranom GitHub repozitoriju, ali njezin subscriptionKey nije pohranjen u oblaku | Web-aplikacija sadrži pogreške ili ne radi ispravno |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

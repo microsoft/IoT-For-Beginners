@@ -1,24 +1,26 @@
-# Istraživanje vezivanja funkcija
+# Istraživanje povezivanja funkcija
 
 ## Upute
 
-Vezivanje funkcija omogućuje vašem kodu spremanje blobova u blob pohranu vraćanjem iz funkcije `main`. Azure Storage račun, kolekcija i ostali detalji konfiguriraju se u datoteci `function.json`.
+Povezivanja funkcija omogućuju vašem kodu spremanje blobova u pohranu blobova tako da ih vraća iz `main` funkcije. Račun usluge Azure Storage, zbirka i ostale pojedinosti konfiguriraju se u `function.json` datoteci.
 
-Kada radite s Azureom ili drugim Microsoftovim tehnologijama, najbolji izvor informacija je [Microsoftova dokumentacija na docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). U ovom zadatku trebat ćete pročitati dokumentaciju o vezivanju za Azure Functions kako biste naučili kako postaviti izlazno vezivanje.
+Pri radu s Azureom ili drugim Microsoftovim tehnologijama, najbolji izvor informacija jest [Microsoftova dokumentacija na docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). U ovom zadatku morat ćete pročitati dokumentaciju o povezivanjima Azure Functions kako biste utvrdili kako postaviti izlazno povezivanje.
 
-Neke stranice koje možete pogledati za početak su:
+Za početak pogledajte neke od ovih stranica:
 
-* [Azure Functions: koncepti okidača i vezivanja](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Pregled vezivanja za Azure Blob pohranu u Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Izlazno vezivanje za Azure Blob pohranu u Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Koncepti okidača i povezivanja za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Pregled povezivanja s pohranom blobova Azure za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Izlazno povezivanje s pohranom blobova Azure za Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Primjerno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | --------------------- |
-| Konfiguracija izlaznog vezivanja za blob pohranu | Uspješno konfigurirano izlazno vezivanje, vraćen blob i pohranjen u blob pohranu | Uspješno konfigurirano izlazno vezivanje ili vraćen blob, ali nije uspješno pohranjen u blob pohranu | Nije uspjelo konfigurirati izlazno vezivanje |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
+| -------- | --------- | -------- | ----------------- |
+| Konfiguriranje izlaznog povezivanja s pohranom blobova | Uspješno je konfigurirano izlazno povezivanje, vraćen blob i pohranjen u pohranu blobova | Uspješno je konfigurirano izlazno povezivanje ili je vraćen blob, ali nije uspješno pohranjen u pohranu blobova |  Nije bilo moguće konfigurirati izlazno povezivanje |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

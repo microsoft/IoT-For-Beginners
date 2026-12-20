@@ -1,52 +1,52 @@
-# Steuerung eines Relais - Wio Terminal
+# Ein Relais steuern – Wio Terminal
 
-In diesem Teil der Lektion fügen Sie Ihrem Wio Terminal ein Relais zusätzlich zum Bodenfeuchtigkeitssensor hinzu und steuern es basierend auf dem Bodenfeuchtigkeitsniveau.
+In diesem Teil der Lektion fügst du deinem Wio Terminal zusätzlich zum Bodenfeuchtesensor ein Relais hinzu und steuerst es anhand des Bodenfeuchtewerts.
 
 ## Hardware
 
-Das Wio Terminal benötigt ein Relais.
+Für das Wio Terminal wird ein Relais benötigt.
 
-Das Relais, das Sie verwenden, ist ein [Grove-Relais](https://www.seeedstudio.com/Grove-Relay.html), ein normalerweise offenes Relais (das bedeutet, dass der Ausgangskreis offen oder getrennt ist, wenn kein Signal an das Relais gesendet wird), das Ausgangskreise bis zu 250V und 10A handhaben kann.
+Das Relais, das du verwenden wirst, ist ein [Grove-Relais](https://www.seeedstudio.com/Grove-Relay.html), ein Schließerrelais ((das heißt, der Ausgangsstromkreis ist offen oder getrennt, wenn kein Signal an das Relais gesendet wird)) das Ausgangsstromkreise bis zu 250 V und 10 A schalten kann.
 
-Dies ist ein digitaler Aktuator, der an die digitalen Pins des Wio Terminals angeschlossen wird. Der kombinierte Analog-/Digital-Port ist bereits mit dem Bodenfeuchtigkeitssensor belegt, daher wird das Relais an den anderen Port angeschlossen, der ein kombinierter I²C- und Digital-Port ist.
+Dies ist ein digitaler Aktor und wird daher an digitale Pins des Wio Terminal angeschlossen. Der kombinierte Analog/Digital-Port wird bereits mit dem Bodenfeuchtesensor verwendet, daher wird dieser an den anderen Port angeschlossen, einen kombinierten I<sub>2</sub>C- und Digital-Port.
 
-### Relais anschließen
+### Das Relais anschließen
 
-Das Grove-Relais kann an den digitalen Port des Wio Terminals angeschlossen werden.
+Das Grove-Relais kann an den digitalen Port des Wio Terminal angeschlossen werden.
 
 #### Aufgabe
 
-Schließen Sie das Relais an.
+Schließe das Relais an.
 
 ![Ein Grove-Relais](../../../../../translated_images/de/grove-relay.d426958ca210fbd0.webp)
 
-1. Stecken Sie ein Ende eines Grove-Kabels in die Buchse des Relais. Es passt nur in einer Richtung hinein.
+1. Stecke ein Ende eines Grove-Kabels in die Buchse am Relais. Es passt nur in einer Richtung hinein.
 
-1. Verbinden Sie, während das Wio Terminal von Ihrem Computer oder einer anderen Stromquelle getrennt ist, das andere Ende des Grove-Kabels mit der linken Grove-Buchse des Wio Terminals, wenn Sie auf den Bildschirm schauen. Lassen Sie den Bodenfeuchtigkeitssensor mit der rechten Buchse verbunden.
+1. Trenne das Wio Terminal von deinem Computer oder einer anderen Stromversorgung und verbinde dann das andere Ende des Grove-Kabels mit der linken Grove-Buchse am Wio Terminal, wenn du auf den Bildschirm schaust. Lass den Bodenfeuchtesensor an der rechten Buchse angeschlossen.
 
-![Das Grove-Relais ist mit der linken Buchse verbunden, und der Bodenfeuchtigkeitssensor ist mit der rechten Buchse verbunden](../../../../../translated_images/de/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
+![Das Grove-Relais ist an der linken Buchse angeschlossen, der Bodenfeuchtesensor an der rechten Buchse](../../../../../translated_images/de/wio-relay-and-soil-moisture-sensor.ed722202d42babe0.webp)
 
-1. Stecken Sie den Bodenfeuchtigkeitssensor in die Erde, falls er nicht bereits aus der vorherigen Lektion dort steckt.
+1. Stecke den Bodenfeuchtesensor in die Erde, falls du das nicht bereits in der vorherigen Lektion getan hast.
 
-## Relais programmieren
+## Das Relais programmieren
 
-Das Wio Terminal kann jetzt so programmiert werden, dass es das angeschlossene Relais verwendet.
+Das Wio Terminal kann nun so programmiert werden, dass es das angeschlossene Relais verwendet.
 
 ### Aufgabe
 
-Programmieren Sie das Gerät.
+Programmiere das Gerät.
 
-1. Öffnen Sie das Projekt `soil-moisture-sensor` aus der letzten Lektion in VS Code, falls es nicht bereits geöffnet ist. Sie werden dieses Projekt erweitern.
+1. Öffne das `soil-moisture-sensor` Projekt aus der letzten Lektion in VS Code, falls es nicht bereits geöffnet ist. Du wirst dieses Projekt erweitern.
 
-2. Es gibt keine Bibliothek für diesen Aktuator - es handelt sich um einen digitalen Aktuator, der durch ein hohes oder niedriges Signal gesteuert wird. Um ihn einzuschalten, senden Sie ein hohes Signal an den Pin (3,3V), um ihn auszuschalten, senden Sie ein niedriges Signal (0V). Sie können dies mit der eingebauten Arduino-Funktion [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) tun. Fügen Sie zunächst Folgendes am Ende der `setup`-Funktion hinzu, um den kombinierten I²C-/Digital-Port als Ausgangspin einzurichten, der eine Spannung an das Relais sendet:
+2. Für diesen Aktor gibt es keine Bibliothek – es handelt sich um einen digitalen Aktor, der mit einem HIGH- oder LOW-Signal gesteuert wird. Um ihn einzuschalten, sendest du ein HIGH-Signal an den Pin (3,3 V), zum Ausschalten sendest du ein LOW-Signal (0 V). Das kannst du mit der integrierten Arduino [`digitalWrite`](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalwrite/) Funktion tun. Füge zunächst Folgendes am Ende der `setup` Funktion hinzu, um den kombinierten I<sub>2</sub>C/Digital-Port als Ausgangspin zu konfigurieren, damit eine Spannung an das Relais gesendet wird:
 
     ```cpp
     pinMode(PIN_WIRE_SCL, OUTPUT);
     ```
 
-    `PIN_WIRE_SCL` ist die Portnummer für den kombinierten I²C-/Digital-Port.
+    `PIN_WIRE_SCL` ist die Portnummer des kombinierten I<sub>2</sub>C/Digital-Ports.
 
-1. Um zu testen, ob das Relais funktioniert, fügen Sie Folgendes in die `loop`-Funktion unterhalb des letzten `delay` hinzu:
+1. Um zu testen, ob das Relais funktioniert, füge Folgendes zur `loop` Funktion unterhalb der letzten `delay`:
 
     ```cpp
     digitalWrite(PIN_WIRE_SCL, HIGH);
@@ -54,23 +54,23 @@ Programmieren Sie das Gerät.
     digitalWrite(PIN_WIRE_SCL, LOW);
     ```
 
-    Der Code sendet ein hohes Signal an den Pin, an den das Relais angeschlossen ist, um es einzuschalten, wartet 500ms (eine halbe Sekunde) und sendet dann ein niedriges Signal, um das Relais auszuschalten.
+    Der Code schreibt ein HIGH-Signal an den Pin, mit dem das Relais verbunden ist, um es einzuschalten, und wartet 500 ms ((eine halbe Sekunde)), schreibt dann ein LOW-Signal, um das Relais auszuschalten.
 
-1. Bauen und laden Sie den Code auf das Wio Terminal hoch.
+1. Erstelle den Code und lade ihn auf das Wio Terminal hoch.
 
-1. Nach dem Hochladen schaltet sich das Relais alle 10 Sekunden ein und aus, mit einer halben Sekunde Verzögerung zwischen Ein- und Ausschalten. Sie werden hören, wie das Relais klickt, wenn es sich ein- und ausschaltet. Eine LED auf der Grove-Platine leuchtet, wenn das Relais eingeschaltet ist, und erlischt, wenn es ausgeschaltet ist.
+1. Nach dem Hochladen schaltet sich das Relais alle 10 Sekunden ein und aus, mit einer Verzögerung von einer halben Sekunde zwischen dem Ein- und Ausschalten. Du hörst, wie das Relais ein- und dann wieder ausschaltet. Eine LED auf der Grove-Platine leuchtet, wenn das Relais eingeschaltet ist, und erlischt, wenn es ausgeschaltet ist.
 
     ![Das Relais schaltet sich ein und aus](../../../../../images/relay-turn-on-off.gif)
 
-## Relais basierend auf Bodenfeuchtigkeit steuern
+## Das Relais anhand der Bodenfeuchte steuern
 
-Jetzt, da das Relais funktioniert, kann es basierend auf den Bodenfeuchtigkeitswerten gesteuert werden.
+Nachdem das Relais nun funktioniert, kann es anhand der Messwerte zur Bodenfeuchte gesteuert werden.
 
 ### Aufgabe
 
-Steuern Sie das Relais.
+Steuere das Relais.
 
-1. Löschen Sie die 3 Codezeilen, die Sie hinzugefügt haben, um das Relais zu testen. Ersetzen Sie sie durch den folgenden Code:
+1. Lösche die drei Codezeilen, die du zum Testen des Relais hinzugefügt hast. Ersetze sie durch den folgenden Code:
 
     ```cpp
     if (soil_moisture > 450)
@@ -85,13 +85,13 @@ Steuern Sie das Relais.
     }
     ```
 
-    Dieser Code überprüft den Bodenfeuchtigkeitswert vom Bodenfeuchtigkeitssensor. Wenn er über 450 liegt, wird das Relais eingeschaltet, und wenn er unter 450 fällt, wird es ausgeschaltet.
+    Dieser Code prüft den Bodenfeuchtewert des Bodenfeuchtesensors. Liegt er über 450, schaltet er das Relais ein und schaltet es wieder aus, wenn der Wert unter 450 fällt.
 
-    > 💁 Denken Sie daran, dass der kapazitive Bodenfeuchtigkeitssensor niedrigere Werte liest, je feuchter der Boden ist, und umgekehrt.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Bauen und laden Sie den Code auf das Wio Terminal hoch.
+1. Erstelle den Code und lade ihn auf das Wio Terminal hoch.
 
-1. Überwachen Sie das Gerät über den seriellen Monitor. Sie werden sehen, wie das Relais je nach Bodenfeuchtigkeitswert ein- oder ausgeschaltet wird. Testen Sie es in trockener Erde und fügen Sie dann Wasser hinzu.
+1. Überwache das Gerät mit dem seriellen Monitor. Je nach Bodenfeuchtewert siehst du, wie sich das Relais ein- oder ausschaltet. Probiere es mit trockener Erde aus und gib dann Wasser hinzu.
 
     ```output
     Soil Moisture: 638
@@ -102,9 +102,13 @@ Steuern Sie das Relais.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Sie finden diesen Code im Ordner [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal).
+> 💁 Diesen Code findest du im [code-relay/wio-terminal](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/wio-terminal) Ordner.
 
-😀 Ihr Programm zur Steuerung eines Relais basierend auf einem Bodenfeuchtigkeitssensor war ein Erfolg!
+😀 Dein Programm zur Steuerung eines Relais mit dem Bodenfeuchtesensor war ein Erfolg!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

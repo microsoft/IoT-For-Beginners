@@ -1,31 +1,31 @@
-# Wywołaj detektor obiektów z urządzenia IoT - Wirtualny sprzęt IoT i Raspberry Pi
+# Wywoływanie wykrywacza obiektów z urządzenia IoT — wirtualny sprzęt IoT i Raspberry Pi
 
-Gdy Twój detektor obiektów zostanie opublikowany, możesz go używać z urządzenia IoT.
+Po opublikowaniu wykrywacza obiektów można używać go z urządzenia IoT.
 
-## Skopiuj projekt klasyfikatora obrazów
+## Kopiowanie projektu klasyfikatora obrazów
 
-Większość Twojego detektora zapasów jest taka sama jak klasyfikator obrazów, który stworzyłeś w poprzedniej lekcji.
+Większość kodu wykrywacza obiektów jest taka sama jak w utworzonym we wcześniejszej lekcji klasyfikatorze obrazów.
 
-### Zadanie - skopiuj projekt klasyfikatora obrazów
+### Zadanie — skopiuj projekt klasyfikatora obrazów
 
-1. Utwórz folder o nazwie `stock-counter` na swoim komputerze, jeśli używasz wirtualnego urządzenia IoT, lub na Raspberry Pi. Jeśli korzystasz z wirtualnego urządzenia IoT, upewnij się, że skonfigurowałeś wirtualne środowisko.
+1. Utwórz folder o nazwie `stock-counter` na komputerze, jeśli używasz wirtualnego urządzenia IoT, lub na Raspberry Pi. Jeśli używasz wirtualnego urządzenia IoT, pamiętaj o skonfigurowaniu środowiska wirtualnego.
 
 1. Skonfiguruj sprzęt kamery.
 
-    * Jeśli używasz Raspberry Pi, będziesz musiał zamontować PiCamera. Możesz również ustawić kamerę w jednej pozycji, na przykład zawieszając kabel nad pudełkiem lub puszką, albo przymocowując kamerę do pudełka za pomocą taśmy dwustronnej.
-    * Jeśli używasz wirtualnego urządzenia IoT, musisz zainstalować CounterFit oraz CounterFit PyCamera shim. Jeśli zamierzasz używać zdjęć statycznych, zrób kilka zdjęć, których Twój detektor obiektów jeszcze nie widział. Jeśli zamierzasz używać kamery internetowej, upewnij się, że jest ustawiona w taki sposób, aby mogła widzieć zapasy, które wykrywasz.
+    * Jeśli używasz Raspberry Pi, musisz podłączyć kamerę PiCamera. Możesz też zamocować kamerę w jednym miejscu, na przykład przewieszając kabel przez pudełko lub puszkę albo przyklejając kamerę do pudełka dwustronną taśmą.
+    * Jeśli używasz wirtualnego urządzenia IoT, musisz zainstalować CounterFit i warstwę zgodności CounterFit PyCamera. Jeśli zamierzasz używać nieruchomych obrazów, przechwyć kilka obrazów, których wykrywacz obiektów jeszcze nie widział. Jeśli zamierzasz używać kamery internetowej, upewnij się, że jest ustawiona tak, aby widziała wykrywany zapas.
 
-1. Powtórz kroki z [lekcji 2 projektu produkcyjnego](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device), aby przechwycić obrazy z kamery.
+1. Powtórz kroki z [lekcji 2 projektu dotyczącego produkcji](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) , aby przechwytywać obrazy z kamery.
 
-1. Powtórz kroki z [lekcji 2 projektu produkcyjnego](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device), aby wywołać klasyfikator obrazów. Większość tego kodu zostanie ponownie użyta do wykrywania obiektów.
+1. Powtórz kroki z [lekcji 2 projektu dotyczącego produkcji](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) , aby wywołać klasyfikator obrazów. Większość tego kodu zostanie ponownie użyta do wykrywania obiektów.
 
-## Zmień kod z klasyfikatora na detektor obrazów
+## Zmiana kodu z klasyfikatora na wykrywacz obrazów
 
-Kod, którego używałeś do klasyfikacji obrazów, jest bardzo podobny do kodu do wykrywania obiektów. Główna różnica polega na metodzie wywoływanej w Custom Vision SDK oraz wynikach wywołania.
+Kod używany do klasyfikowania obrazów jest bardzo podobny do kodu służącego do wykrywania obiektów. Główna różnica dotyczy metody wywoływanej w zestawie SDK Custom Vision oraz wyników tego wywołania.
 
-### Zadanie - zmień kod z klasyfikatora na detektor obrazów
+### Zadanie — zmień kod z klasyfikatora na wykrywacz obrazów
 
-1. Usuń trzy linie kodu, które klasyfikują obraz i przetwarzają przewidywania:
+1. Usuń trzy wiersze kodu, które klasyfikują obraz i przetwarzają przewidywania:
 
     ```python
     results = predictor.classify_image(project_id, iteration_name, image)
@@ -34,7 +34,7 @@ Kod, którego używałeś do klasyfikacji obrazów, jest bardzo podobny do kodu 
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Usuń te trzy linie.
+    Usuń te trzy wiersze.
 
 1. Dodaj poniższy kod, aby wykrywać obiekty na obrazie:
 
@@ -49,11 +49,11 @@ Kod, którego używałeś do klasyfikacji obrazów, jest bardzo podobny do kodu 
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Ten kod wywołuje metodę `detect_image` na predyktorze, aby uruchomić detektor obiektów. Następnie zbiera wszystkie przewidywania z prawdopodobieństwem powyżej ustalonego progu i wypisuje je na konsolę.
+    Ten kod wywołuje `detect_image` metodę predyktora, aby uruchomić wykrywacz obiektów. Następnie zbiera wszystkie przewidywania o prawdopodobieństwie powyżej określonego progu i wyświetla je w konsoli.
 
-    W przeciwieństwie do klasyfikatora obrazów, który zwraca tylko jeden wynik na tag, detektor obiektów zwróci wiele wyników, więc te z niskim prawdopodobieństwem muszą zostać odfiltrowane.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Uruchom ten kod, a przechwyci on obraz, wyśle go do detektora obiektów i wypisze wykryte obiekty. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że masz odpowiedni obraz ustawiony w CounterFit lub wybrana jest kamera internetowa. Jeśli używasz Raspberry Pi, upewnij się, że Twoja kamera jest skierowana na obiekty na półce.
+1. Uruchom ten kod. Przechwyci on obraz, wyśle go do wykrywacza obiektów i wyświetli wykryte obiekty. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że w CounterFit ustawiono odpowiedni obraz lub wybrano naszą kamerę internetową. Jeśli używasz Raspberry Pi, skieruj kamerę na obiekty znajdujące się na półce.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,15 +63,19 @@ Kod, którego używałeś do klasyfikacji obrazów, jest bardzo podobny do kodu 
     tomato paste:   32.80%
     ```
 
-    > 💁 Może być konieczne dostosowanie wartości `threshold` do odpowiedniego poziomu dla Twoich obrazów.
+    > 💁 Może być konieczne dostosowanie wartości `threshold` do odpowiedniej wartości dla używanych obrazów.
 
-    Będziesz mógł zobaczyć obraz, który został zrobiony, oraz te wartości w zakładce **Predictions** w Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 puszki koncentratu pomidorowego na półce z przewidywaniami dla 4 wykryć: 35.8%, 33.5%, 25.7% i 16.6%](../../../../../translated_images/pl/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/pl/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Ten kod znajdziesz w folderze [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) lub [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device).
+> 💁 Ten kod znajdziesz w folderze [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) lub [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) .
 
-😀 Twój program liczący zapasy zakończył się sukcesem!
+😀 Program zliczający zapasy działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

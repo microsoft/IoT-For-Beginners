@@ -1,38 +1,38 @@
-# Kép rögzítése - Virtuális IoT Hardver
+# Kép rögzítése – virtuális IoT-hardver
 
-Ebben a leckében hozzáad egy kameraérzékelőt a virtuális IoT eszközéhez, és képeket olvas be róla.
+A lecke ezen részében egy kamerás érzékelőt adsz a virtuális IoT-eszközödhöz, és képeket olvasol be róla.
 
 ## Hardver
 
-A virtuális IoT eszköz egy szimulált kamerát fog használni, amely vagy fájlokból, vagy a webkamerájáról küld képeket.
+A virtuális IoT-eszköz egy szimulált kamerát fog használni, amely fájlokból vagy a webkamerádról küld képeket.
 
-### Kamera hozzáadása a CounterFit-hez
+### A kamera hozzáadása a CounterFithez
 
-Ahhoz, hogy virtuális kamerát használjon, hozzá kell adnia egyet a CounterFit alkalmazáshoz.
+Virtuális kamera használatához hozzá kell adnod egyet a CounterFit alkalmazáshoz.
 
-#### Feladat - kamera hozzáadása a CounterFit-hez
+#### Feladat – kamera hozzáadása a CounterFithez
 
-Adja hozzá a kamerát a CounterFit alkalmazáshoz.
+Add hozzá a kamerát a CounterFit alkalmazáshoz.
 
-1. Hozzon létre egy új Python alkalmazást a számítógépén egy `fruit-quality-detector` nevű mappában, amely egyetlen `app.py` fájlt és egy Python virtuális környezetet tartalmaz, majd adja hozzá a CounterFit pip csomagokat.
+1. Hozz létre egy új Python-alkalmazást a számítógépeden egy mappában, amelynek neve `fruit-quality-detector` és egyetlen fájlja, amelynek neve `app.py` legyen, hozz létre benne egy Python virtuális környezetet, és add hozzá a CounterFit pip-csomagokat.
 
-    > ⚠️ Ha szükséges, hivatkozhat [az 1. leckében található utasításokra a CounterFit Python projekt létrehozásához és beállításához](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Szükség esetén nézd meg [az 1. leckében található útmutatót CounterFit Python-projekt létrehozásáról és beállításáról](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Telepítsen egy további Pip csomagot, amely egy CounterFit shim-et telepít, amely képes kommunikálni a kameraérzékelőkkel, szimulálva a [Picamera Pip csomag](https://pypi.org/project/picamera/) egyes funkcióit. Győződjön meg róla, hogy ezt egy olyan terminálból telepíti, amelyben a virtuális környezet aktiválva van.
+1. Telepíts egy további Pip-csomagot, amely egy CounterFit shim telepítésével képes kommunikálni a kamerás érzékelőkkel, és szimulálja a [Picamera Pip-csomagot](https://pypi.org/project/picamera/). Ügyelj arra, hogy a telepítést olyan terminálból végezd, amelyben aktiválva van a virtuális környezet.
 
     ```sh
     pip install counterfit-shims-picamera
     ```
 
-1. Győződjön meg róla, hogy a CounterFit webalkalmazás fut.
+1. Győződj meg róla, hogy a CounterFit webalkalmazás fut.
 
-1. Hozzon létre egy kamerát:
+1. Hozz létre egy kamerát:
 
-    1. A *Create sensor* mezőben, a *Sensors* panelen, nyissa le a *Sensor type* mezőt, és válassza a *Camera* lehetőséget.
+    1. A *Érzékelő létrehozása* mezőben, az *Érzékelők* panelen nyisd le az *Érzékelő típusa* mezőt, és válaszd ki a *Kamera*.
 
-    1. Állítsa a *Name* mezőt `Picamera` értékre.
+    1. Állítsd be a *Név* értékét erre: `Picamera`
 
-    1. Válassza ki az **Add** gombot a kamera létrehozásához.
+    1. Válaszd ki a **Hozzáadás** gombot a kamera létrehozásához.
 
     ![A kamera beállításai](../../../../../translated_images/hu/counterfit-create-camera.a5de97f59c0bd3cb.webp)
 
@@ -40,35 +40,35 @@ Adja hozzá a kamerát a CounterFit alkalmazáshoz.
 
     ![A létrehozott kamera](../../../../../translated_images/hu/counterfit-camera.001ec52194c8ee5d.webp)
 
-## Kamera programozása
+## A kamera programozása
 
-A virtuális IoT eszköz most már programozható a virtuális kamera használatára.
+Most már beprogramozhatod a virtuális IoT-eszközt a virtuális kamera használatára.
 
-### Feladat - kamera programozása
+### Feladat – a kamera programozása
 
-Programozza az eszközt.
+Programozd be az eszközt.
 
-1. Győződjön meg róla, hogy a `fruit-quality-detector` alkalmazás meg van nyitva a VS Code-ban.
+1. Győződj meg róla, hogy a `fruit-quality-detector` alkalmazás meg van nyitva a VS Code-ban.
 
-1. Nyissa meg az `app.py` fájlt.
+1. Nyisd meg a `app.py` fájlt.
 
-1. Adja hozzá a következő kódot az `app.py` tetejére, hogy az alkalmazást csatlakoztassa a CounterFit-hez:
+1. Add hozzá a következő kódot a `app.py` elejéhez, hogy az alkalmazás csatlakozzon a CounterFithez:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Adja hozzá a következő kódot az `app.py` fájlhoz:
+1. Add hozzá a következő kódot a `app.py` fájlhoz:
 
     ```python
     import io
     from counterfit_shims_picamera import PiCamera
     ```
 
-    Ez a kód importál néhány szükséges könyvtárat, beleértve a `PiCamera` osztályt a counterfit_shims_picamera könyvtárból.
+    Ez a kód néhány szükséges könyvtárat importál, köztük a `PiCamera` osztályt a counterfit_shims_picamera könyvtárból.
 
-1. Adja hozzá az alábbi kódot, hogy inicializálja a kamerát:
+1. A kamera inicializálásához add hozzá alább a következő kódot:
 
     ```python
     camera = PiCamera()
@@ -76,11 +76,11 @@ Programozza az eszközt.
     camera.rotation = 0
     ```
 
-    Ez a kód létrehoz egy PiCamera objektumot, és beállítja a felbontást 640x480-ra. Bár magasabb felbontások is támogatottak, a képosztályozó sokkal kisebb képeken (227x227) működik, így nincs szükség nagyobb képek rögzítésére és küldésére.
+    Ez a kód létrehoz egy PiCamera objektumot, és 640x480-ra állítja a felbontást. Bár nagyobb felbontások is támogatottak, a képosztályozó sokkal kisebb képekkel dolgozik, például (227x227) méretűekkel, ezért nincs szükség nagyobb képek rögzítésére és elküldésére.
 
-    A `camera.rotation = 0` sor beállítja a kép forgatását fokokban. Ha forgatni kell a webkameráról vagy a fájlból származó képet, állítsa be ennek megfelelően. Például, ha egy banán képét egy fekvő módban lévő webkameráról álló módba szeretné forgatni, állítsa a `camera.rotation = 90` értékre.
+    The `camera.rotation = 0` line sets the rotation of the image in degrees. If you need to rotate the image from the webcam or the file, set this as appropriate. For example, if you want to change the image of a banana on a webcam in landscape mode to be portrait, set `camera.rotation = 90`.
 
-1. Adja hozzá az alábbi kódot, hogy a képet bináris adatként rögzítse:
+1. A kép bináris adatként való rögzítéséhez add hozzá alább a következő kódot:
 
     ```python
     image = io.BytesIO()
@@ -88,30 +88,32 @@ Programozza az eszközt.
     image.seek(0)
     ```
 
-    Ez a kód létrehoz egy `BytesIO` objektumot a bináris adatok tárolására. A képet a kamera JPEG fájlként olvassa be, és ebben az objektumban tárolja. Ez az objektum tartalmaz egy pozíciójelzőt, amely megmutatja, hol tart az adatokban, hogy további adatokat lehessen hozzáírni a végéhez, ha szükséges, így a `image.seek(0)` sor visszaállítja ezt a pozíciót az elejére, hogy később az összes adatot el lehessen olvasni.
+    Ez a kód létrehoz egy `BytesIO` objektumot a bináris adatok tárolására. A kamera JPEG-fájlként olvassa be a képet, és ebben az objektumban tárolja. Az objektum egy pozíciójelzővel tartja számon, hogy hol tart az adatokban, így szükség esetén további adatokat lehet a végéhez írni; ezért a `image.seek(0)` sor visszaállítja ezt a pozíciót az elejére, hogy később minden adat beolvasható legyen.
 
-1. Ezután adja hozzá az alábbi kódot, hogy a képet fájlba mentse:
+1. Alább add hozzá a következő kódot, amely fájlba menti a képet:
 
     ```python
     with open('image.jpg', 'wb') as image_file:
         image_file.write(image.read())
     ```
 
-    Ez a kód megnyit egy `image.jpg` nevű fájlt írásra, majd az összes adatot beolvassa a `BytesIO` objektumból, és azt a fájlba írja.
+    Ez a kód írásra megnyit egy fájlt, amelynek neve `image.jpg` majd beolvassa az összes adatot a `BytesIO` objektumból, és a fájlba írja.
 
-    > 💁 A képet közvetlenül egy fájlba is rögzítheti a `camera.capture` hívásnak átadott fájlnévvel. Azért használjuk a `BytesIO` objektumot, hogy a lecke későbbi részében elküldhessük a képet a képosztályozónak.
+    > 💁 You can capture the image directly to a file instead of a `BytesIO` object by passing the file name to the `camera.capture` call. The reason for using the `BytesIO` object is so that later in this lesson you can send the image to your image classifier.
 
-1. Állítsa be a képet, amelyet a CounterFit kamerája rögzíteni fog. Beállíthatja a *Source*-t *File*-ra, majd feltölthet egy képfájlt, vagy beállíthatja a *Source*-t *WebCam*-ra, és a képek a webkameráról lesznek rögzítve. Győződjön meg róla, hogy a **Set** gombot kiválasztja, miután kiválasztott egy képet vagy a webkamerát.
+1. Állítsd be, hogy a CounterFitben lévő kamera milyen képet rögzítsen. Beállíthatod a *Forrás* értékét *Fájl*, értékre, majd feltölthetsz egy képfájlt, vagy beállíthatod a *Forrás* értékét *WebCam*, értékre, hogy a képeket a webkameráddal rögzítse. Ügyelj arra, hogy a kép kiválasztása vagy a webkamera beállítása után kattints a **Beállítás** gombra.
 
-    ![CounterFit fájllal beállítva képforrásként, és webkamerával, amely egy banánt tartó személyt mutat a webkamera előnézetében](../../../../../translated_images/hu/counterfit-camera-options.eb3bd5150a8e7dff.webp)
+    ![A CounterFitben egy fájl van beállítva képforrásként, a webkamera pedig egy banánt tartó személyt mutat az előnézetben.](../../../../../translated_images/hu/counterfit-camera-options.eb3bd5150a8e7dff.webp)
 
-1. Egy kép rögzítésre kerül, és `image.jpg` néven mentésre kerül az aktuális mappába. Ezt a fájlt látni fogja a VS Code felfedezőjében. Válassza ki a fájlt a kép megtekintéséhez. Ha forgatásra van szükség, frissítse a `camera.rotation = 0` sort szükség szerint, és készítsen egy újabb képet.
+1. A kép rögzül, és az aktuális mappába menti a rendszer ezen a néven: `image.jpg` . Ezt a fájlt a VS Code Intézőben találod. Válaszd ki a fájlt a kép megtekintéséhez. Ha el kell forgatni, szükség szerint módosítsd a `camera.rotation = 0` sort, majd készíts egy újabb képet.
 
-> 💁 Ezt a kódot megtalálja a [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) mappában.
+> 💁 Ezt a kódot megtalálod a [code-camera/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/virtual-iot-device) mappában.
 
-😀 A kamera programja sikeres volt!
+😀 Sikeresen elkészítetted a kamerát vezérlő programot!!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

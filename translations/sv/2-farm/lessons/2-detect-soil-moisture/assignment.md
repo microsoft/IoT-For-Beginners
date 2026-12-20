@@ -1,52 +1,54 @@
-# Kalibrera din sensor
+# Kalibrera sensorn
 
 ## Instruktioner
 
-I denna lektion samlade du in avläsningar från jordfuktighetssensorn, mätta som värden från 0-1023. För att omvandla dessa till faktiska jordfuktighetsavläsningar behöver du kalibrera din sensor. Du kan göra detta genom att ta avläsningar från jordprover och sedan beräkna den gravimetriska jordfuktigheten från dessa prover.
+I den här lektionen samlade du in avläsningar från en jordfuktighetssensor, uttryckta som värden mellan 0 och 1023. För att omvandla dessa till faktiska värden för jordfuktighet behöver du kalibrera sensorn. Det gör du genom att ta avläsningar från jordprover och sedan beräkna den gravimetriska vattenhalten i jorden utifrån dessa prover.
 
-Du kommer behöva upprepa dessa steg flera gånger för att få de nödvändiga avläsningarna, med olika fuktighet i jorden varje gång.
+Du behöver upprepa stegen flera gånger för att få de avläsningar som behövs, med olika fuktighetsgrad i jorden varje gång.
 
-1. Ta en avläsning av jordfuktigheten med hjälp av jordfuktighetssensorn. Skriv ner denna avläsning.
+1. Ta en avläsning med jordfuktighetssensorn. Skriv ner avläsningen.
 
-1. Ta ett prov av jorden och väg det. Skriv ner vikten.
+1. Ta ett jordprov och väg det. Skriv ner vikten.
 
-1. Torka jorden – en varm ugn på 110°C (230°F) i några timmar är det bästa sättet. Du kan också göra detta i solljus eller placera jorden på en varm, torr plats tills den är helt torr. Den ska vara pulveraktig och lös.
+1. Torka jorden – en varm ugn vid 110 °C (230 °F) i några timmar är det bästa sättet. Du kan också göra detta i solljus eller placera jorden på en varm, torr plats tills den är helt torr. Den ska vara pulveraktig och lucker.
 
-    > 💁 I ett laboratorium, för de mest exakta resultaten, skulle du torka jorden i en ugn i 48-72 timmar. Om din skola har torkugnar, se om du kan använda dessa för att torka längre. Ju längre tid, desto torrare blir provet och desto mer exakta blir resultaten.
+    > 💁 I ett laboratorium skulle du torka jorden i en ugn i 48–72 timmar för att få så exakta resultat som möjligt. Om det finns torkugnar på din skola kan du se om du kan använda dem för att torka proverna längre. Ju längre de torkar, desto torrare blir provet och desto mer exakta blir resultaten.
 
 1. Väg jorden igen.
 
-    > 🔥 Om du torkade jorden i en ugn, se till att den har svalnat först!
+    > 🔥 Om du torkade den i en ugn ska du se till att den har svalnat först!
 
-Den gravimetriska jordfuktigheten beräknas som:
+Den gravimetriska vattenhalten i jorden beräknas så här:
 
-![jordfuktighet % är våtvikt minus torrvikt, dividerat med torrvikt, gånger 100](../../../../../translated_images/sv/gsm-calculation.6da38c6201eec14e.webp)
+![jordfuktighet i % är den våta vikten minus den torra vikten, dividerat med den torra vikten, gånger 100](../../../../../translated_images/sv/gsm-calculation.6da38c6201eec14e.webp)
 
-* W - vikten av den våta jorden  
-* W - vikten av den torra jorden  
+* W<sub>våt</sub> - den våta jordens vikt
+* W<sub>torr</sub> - den torra jordens vikt
 
-Till exempel, säg att du har ett jordprov som väger 212g vått och 197g torrt.
+Anta till exempel att du har ett jordprov som väger 212 g när det är vått och 197 g när det är torrt.
 
-![Beräkningen ifylld](../../../../../translated_images/sv/gsm-calculation-example.99f9803b4f29e976.webp)
+![Den ifyllda beräkningen](../../../../../translated_images/sv/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212g  
-* W = 197g  
-* 212 - 197 = 15  
-* 15 / 197 = 0.076  
+* W<sub>våt</sub> = 212 g
+* W<sub>torr</sub> = 197 g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
 * 0.076 * 100 = 7.6%
 
-I detta exempel har jorden en gravimetrisk jordfuktighet på 7.6%.
+I det här exemplet har jorden en gravimetrisk vattenhalt på 7,6 %.
 
-När du har avläsningar för minst 3 prover, rita en graf över jordfuktighet % mot jordfuktighetssensoravläsning och lägg till en linje som bäst passar punkterna. Du kan sedan använda denna för att beräkna den gravimetriska jordfuktigheten för en given sensoravläsning genom att läsa av värdet från linjen.
+När du har avläsningar från minst 3 prover ritar du upp jordfuktigheten i % mot jordfuktighetssensorns avläsning i ett diagram och lägger till en linje som bäst passar punkterna. Sedan kan du använda diagrammet för att beräkna den gravimetriska vattenhalten i jorden vid en given sensoravläsning genom att läsa av värdet på linjen.
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt | Tillräckligt | Behöver förbättras |
-| --------- | ------------ | ------------ | ------------------ |
-| Samla in kalibreringsdata | Samla in minst 3 kalibreringsprover | Samla in minst 2 kalibreringsprover | Samla in minst 1 kalibreringsprov |
-| Göra en kalibrerad avläsning | Rita framgångsrikt kalibreringsgrafen och gör en avläsning från sensorn, och omvandla den till gravimetrisk jordfuktighet | Rita framgångsrikt kalibreringsgrafen | Kan inte rita grafen |
+| Kriterier | Utmärkt | Godtagbar | Behöver förbättras |
+| -------- | --------- | -------- | ----------------- |
+| Samla in kalibreringsdata | Samla in minst 3 kalibreringsprover | Samla in minst 2 kalibreringsprover |Samla in minst 1 kalibreringsprov |
+| Göra en kalibrerad avläsning | Rita upp kalibreringsdiagrammet och göra en avläsning från sensorn samt omvandla den till gravimetrisk vattenhalt i jorden | Rita upp kalibreringsdiagrammet | Kan inte rita upp diagrammet |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

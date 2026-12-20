@@ -1,48 +1,48 @@
-# Odczyt danych GPS - Wio Terminal
+# Odczyt danych GPS — Wio Terminal
 
-W tej części lekcji dodasz czujnik GPS do swojego Wio Terminal i odczytasz z niego wartości.
+W tej części lekcji dodasz czujnik GPS do urządzenia Wio Terminal i odczytasz z niego wartości.
 
 ## Sprzęt
 
-Wio Terminal potrzebuje czujnika GPS.
+Wio Terminal wymaga czujnika GPS.
 
-Czujnik, którego użyjesz, to [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ten czujnik może łączyć się z wieloma systemami GPS, aby szybko i dokładnie ustalić pozycję. Czujnik składa się z dwóch części - głównej elektroniki czujnika oraz zewnętrznej anteny podłączonej cienkim przewodem, która odbiera fale radiowe z satelitów.
+Używanym czujnikiem będzie [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Ten czujnik może łączyć się z wieloma systemami GPS, aby szybko i dokładnie określać pozycję. Składa się z 2 części — podstawowego układu elektronicznego czujnika oraz zewnętrznej anteny połączonej cienkim przewodem, która odbiera fale radiowe z satelitów.
 
-Jest to czujnik UART, więc przesyła dane GPS za pomocą UART.
+Jest to czujnik UART, więc wysyła dane GPS przez UART.
 
 ### Podłącz czujnik GPS
 
-Czujnik Grove GPS można podłączyć do Wio Terminal.
+Czujnik GPS Grove można podłączyć do urządzenia Wio Terminal.
 
-#### Zadanie - podłącz czujnik GPS
+#### Zadanie — podłącz czujnik GPS
 
 Podłącz czujnik GPS.
 
-![Czujnik Grove GPS](../../../../../translated_images/pl/grove-gps-sensor.247943bf69b03f0d.webp)
+![Czujnik GPS Grove](../../../../../translated_images/pl/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Włóż jeden koniec kabla Grove do gniazda w czujniku GPS. Kabel wejdzie tylko w jednym kierunku.
+1. Podłącz jeden koniec przewodu Grove do gniazda czujnika GPS. Można go włożyć tylko w jednym kierunku.
 
-1. Gdy Wio Terminal jest odłączony od komputera lub innego źródła zasilania, podłącz drugi koniec kabla Grove do gniazda Grove po lewej stronie Wio Terminal, patrząc na ekran. Jest to gniazdo najbliżej przycisku zasilania.
+1. Gdy urządzenie Wio Terminal jest odłączone od komputera lub innego źródła zasilania, podłącz drugi koniec przewodu Grove do lewego gniazda Grove w urządzeniu Wio Terminal, patrząc na ekran. Jest to gniazdo położone najbliżej przycisku zasilania.
 
-    ![Czujnik Grove GPS podłączony do lewego gniazda](../../../../../translated_images/pl/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Czujnik GPS Grove podłączony do lewego gniazda](../../../../../translated_images/pl/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Umieść czujnik GPS tak, aby podłączona antena miała widoczność na niebo - najlepiej obok otwartego okna lub na zewnątrz. Łatwiej uzyskać wyraźny sygnał, gdy nic nie zasłania anteny.
+1. Umieść czujnik GPS tak, aby dołączona do niego antena miała dostęp do nieba — najlepiej przy otwartym oknie lub na zewnątrz. Łatwiej uzyskać wyraźniejszy sygnał, gdy nic nie zasłania anteny.
 
-1. Teraz możesz podłączyć Wio Terminal do komputera.
+1. Teraz możesz podłączyć urządzenie Wio Terminal do komputera.
 
-1. Czujnik GPS ma 2 diody LED - niebieską, która miga podczas przesyłania danych, oraz zieloną, która miga co sekundę podczas odbierania danych z satelitów. Upewnij się, że niebieska dioda LED miga po włączeniu Wio Terminal. Po kilku minutach zielona dioda LED zacznie migać - jeśli nie, może być konieczne przestawienie anteny.
+1. Czujnik GPS ma 2 diody LED — niebieska miga podczas transmisji danych, a zielona miga co sekundę podczas odbierania danych z satelitów. Po włączeniu urządzenia Wio Terminal upewnij się, że niebieska dioda miga. Po kilku minutach zacznie migać zielona dioda — jeśli tak się nie stanie, może być konieczne przestawienie anteny.
 
 ## Programowanie czujnika GPS
 
-Teraz możesz zaprogramować Wio Terminal, aby korzystał z podłączonego czujnika GPS.
+Możesz teraz zaprogramować urządzenie Wio Terminal tak, aby korzystało z podłączonego czujnika GPS.
 
-### Zadanie - zaprogramuj czujnik GPS
+### Zadanie — zaprogramuj czujnik GPS
 
 Zaprogramuj urządzenie.
 
-1. Utwórz nowy projekt dla Wio Terminal w PlatformIO. Nazwij ten projekt `gps-sensor`. Dodaj kod w funkcji `setup`, aby skonfigurować port szeregowy.
+1. Utwórz nowy projekt Wio Terminal w PlatformIO. Nazwij ten projekt `gps-sensor`. Dodaj kod w funkcji `setup` służącej do konfigurowania portu szeregowego.
 
-1. Dodaj następującą dyrektywę `include` na początku pliku `main.cpp`. Zawiera ona plik nagłówkowy z funkcjami do konfiguracji lewego gniazda Grove dla UART.
+1. Dodaj następującą dyrektywę include na początku pliku `main.cpp` . Dołącza ona plik nagłówkowy z funkcjami konfigurującymi lewy port Grove do pracy w trybie UART.
 
     ```cpp
     #include <wiring_private.h>
@@ -54,7 +54,7 @@ Zaprogramuj urządzenie.
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Musisz dodać kod, aby przekierować niektóre wewnętrzne obsługiwacze sygnałów do tego portu szeregowego. Dodaj następujący kod poniżej deklaracji `Serial3`:
+1. Musisz dodać kod przekierowujący niektóre wewnętrzne procedury obsługi sygnałów do tego portu szeregowego. Dodaj poniższy kod pod deklaracją `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Zaprogramuj urządzenie.
     }
     ```
 
-1. W funkcji `setup`, poniżej konfiguracji portu `Serial`, skonfiguruj port szeregowy UART za pomocą następującego kodu:
+1. W funkcji `setup` poniżej, w miejscu, w którym konfigurowany jest port `Serial` , skonfiguruj szeregowy port UART za pomocą następującego kodu:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Zaprogramuj urządzenie.
     delay(1000);
     ```
 
-1. Poniżej tego kodu w funkcji `setup` dodaj następujący kod, aby połączyć pin Grove z portem szeregowym:
+1. Poniżej tego kodu, w funkcji `setup` , dodaj następujący kod, aby połączyć pin Grove z portem szeregowym:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Dodaj następującą funkcję przed funkcją `loop`, aby wysyłać dane GPS do monitora szeregowego:
+1. Dodaj następującą funkcję przed funkcją `loop` , aby wysyłać dane GPS do monitora portu szeregowego:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Zaprogramuj urządzenie.
     }
     ```
 
-1. W funkcji `loop` dodaj następujący kod, aby odczytać dane z portu szeregowego UART i wyświetlić je w monitorze szeregowym:
+1. W funkcji `loop` dodaj następujący kod, aby odczytywać dane z szeregowego portu UART i wyświetlać je w monitorze portu szeregowego:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Zaprogramuj urządzenie.
     delay(1000);
     ```
 
-    Ten kod odczytuje dane z portu szeregowego UART. Funkcja `readStringUntil` odczytuje dane aż do znaku kończącego, w tym przypadku nowej linii. Odczytuje całe zdanie NMEA (zdania NMEA są zakończone znakiem nowej linii). Dopóki dane mogą być odczytane z portu szeregowego UART, są odczytywane i wysyłane do monitora szeregowego za pomocą funkcji `printGPSData`. Gdy nie można już odczytać więcej danych, funkcja `loop` wstrzymuje działanie na 1 sekundę (1,000ms).
+    Ten kod odczytuje dane z szeregowego portu UART. Funkcja `readStringUntil` odczytuje dane aż do znaku kończącego, w tym przypadku znaku nowej linii. Dzięki temu odczyta całe zdanie NMEA (Zdania NMEA są zakończone znakiem nowej linii). Gdy tylko można odczytać dane z szeregowego portu UART, są one odczytywane i wysyłane do monitora portu szeregowego za pomocą funkcji `printGPSData` . Gdy nie ma już więcej danych do odczytania, funkcja `loop` czeka 1 sekundę (1000 ms).
 
-1. Zbuduj i wgraj kod na Wio Terminal.
+1. Zbuduj kod i wgraj go do urządzenia Wio Terminal.
 
-1. Po wgraniu możesz monitorować dane GPS za pomocą monitora szeregowego.
+1. Po wgraniu możesz monitorować dane GPS za pomocą monitora portu szeregowego.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,9 +135,13 @@ Zaprogramuj urządzenie.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Ten kod znajdziesz w folderze [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Twój program czujnika GPS działa poprawnie!
+😀 Program czujnika GPS działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

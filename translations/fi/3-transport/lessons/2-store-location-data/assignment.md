@@ -2,23 +2,25 @@
 
 ## Ohjeet
 
-Funktiosidonnat mahdollistavat koodisi tallentaa blobit blob-tallennukseen palauttamalla ne `main`-funktiosta. Azure Storage -tili, kokoelma ja muut yksityiskohdat määritetään `function.json`-tiedostossa.
+Funktiosidontojen avulla koodisi voi tallentaa blob-objekteja blob-tallennustilaan palauttamalla ne `main` funktio. Azure-tallennustili, kokoelma ja muut tiedot määritetään `function.json` tiedostossa.
 
-Kun työskentelet Azuren tai muiden Microsoft-teknologioiden kanssa, paras tietolähde on [Microsoftin dokumentaatio osoitteessa docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Tässä tehtävässä sinun tulee lukea Azure Functions -sidontadokumentaatio selvittääksesi, miten ulostulosidonta asetetaan.
+Kun työskentelet Azuren tai muiden Microsoftin teknologioiden parissa, paras tietolähde on [Microsoftin dokumentaatio osoitteessa docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Tässä tehtävässä sinun on tutustuttava Azure Functions -sidontojen dokumentaatioon selvittääksesi, miten tulossidonta määritetään.
 
-Joistakin sivuista, joilla voit aloittaa, ovat:
+Aloita tutustumalla esimerkiksi seuraaviin sivuihin:
 
-* [Azure Functions -triggereiden ja sidontojen peruskäsitteet](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Azure Blob -tallennuksen sidonnat Azure Functionsille - yleiskatsaus](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure Blob -tallennuksen ulostulosidonta Azure Functionsille](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions -käynnistimien ja -sidontojen käsitteet](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions -palvelun Azure Blob -tallennussidontojen yleiskatsaus](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Azure Functions -palvelun Azure Blob -tallennuksen tulossidonta](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannusta tarvitaan |
-| -------- | ----------- | -------- | -------------------- |
-| Blob-tallennuksen ulostulosidonnan konfigurointi | Pystyi konfiguroimaan ulostulosidonnan, palauttamaan blobin ja tallentamaan sen onnistuneesti blob-tallennukseen | Pystyi konfiguroimaan ulostulosidonnan tai palauttamaan blobin, mutta ei onnistunut tallentamaan sitä blob-tallennukseen | Ei pystynyt konfiguroimaan ulostulosidontaa |
+| Kriteerit | Erinomainen | Riittävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+| Blob-tallennuksen tulossidonnan määrittäminen | Pystyi määrittämään tulossidonnan ja palauttamaan blob-objektin niin, että se tallentui onnistuneesti blob-tallennustilaan | Pystyi määrittämään tulossidonnan tai palauttamaan blob-objektin, mutta ei saanut sitä tallennettua onnistuneesti blob-tallennustilaan |  Ei pystynyt määrittämään tulossidontaa |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

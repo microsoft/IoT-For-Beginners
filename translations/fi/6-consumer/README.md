@@ -1,27 +1,29 @@
-# Kuluttaja-IoT - rakenna älykäs ääniavustaja
+# Kuluttajien IoT – rakenna älykäs ääniavustaja
 
-Ruoka on kasvatettu, kuljetettu jalostuslaitokseen, lajiteltu laadun mukaan, myyty kaupassa ja nyt on aika kokata! Yksi keittiön tärkeimmistä välineistä on ajastin. Aluksi nämä olivat tiimalaseja - ruoka oli valmis, kun kaikki hiekka oli valunut alas alaosaan. Sitten siirryttiin kellokoneistoihin ja lopulta sähköisiin ajastimiin.
+Ruoka on kasvatettu, kuljetettu jalostuslaitokseen, lajiteltu laadun mukaan ja myyty kaupassa – nyt on aika laittaa ruokaa! Yksi keittiön keskeisistä välineistä on ajastin. Aluksi käytössä olivat tiimalasit – ruoka oli valmista, kun kaikki hiekka oli valunut alaosaan. Sitten tulivat kellokoneistot ja sen jälkeen sähköajastimet.
 
-Viimeisimmät versiot ovat nyt osa älylaitteitamme. Keittiöissä ympäri maailmaa kuulee kokkien huutavan "Hei Siri - aseta 10 minuutin ajastin" tai "Alexa - peru leipäajastimeni". Enää ei tarvitse kävellä takaisin keittiöön tarkistamaan ajastinta, sen voi tehdä puhelimella tai huutamalla huoneen poikki.
+Uusimmat versiot ovat nykyään osa älylaitteitamme. Kodeissa ympäri maailmaa kuulee kokkien huutavan: ”Hei Siri – aseta 10 minuutin ajastin” tai ”Alexa – peru leipäajastimeni”. Enää ei tarvitse kävellä keittiöön tarkistamaan ajastinta, vaan sen voi tehdä puhelimella tai huikkaamalla huoneen toiselta puolelta.
 
-Näissä neljässä oppitunnissa opit rakentamaan älykkään ajastimen, joka käyttää tekoälyä tunnistamaan äänesi, ymmärtämään mitä pyydät ja vastaamaan ajastimeesi liittyvillä tiedoilla. Lisäksi lisäät tuen useille kielille.
+Näillä neljällä oppitunnilla opit rakentamaan älykkään ajastimen, joka tunnistaa puheesi tekoälyn avulla, ymmärtää mitä pyydät ja vastaa kertomalla ajastimesi tiedot. Opit myös lisäämään tuen useille kielille.
 
-> ⚠️ Puhe- ja mikrofonidatan käsittely käyttää paljon muistia, mikä tarkoittaa, että mikro-ohjaimien rajat voivat tulla nopeasti vastaan. Tämä projekti kiertää nämä ongelmat, mutta ole tietoinen siitä, että Wio Terminal -laboratoriot ovat monimutkaisia ja voivat viedä enemmän aikaa kuin muut tämän oppimateriaalin laboratoriot.
+> ⚠️ Puheen ja mikrofonin tietojen käsittely kuluttaa paljon muistia, joten mikrokontrollerien rajat tulevat helposti vastaan. Tämä projekti kiertää nämä ongelmat, mutta huomaa, että Wio Terminal -laboratoriotehtävät ovat monimutkaisia ja niiden tekemiseen voi kulua enemmän aikaa kuin opetussuunnitelman muihin tehtäviin.
 
-> 💁 Näissä oppitunneissa käytetään joitakin pilvipalveluja. Jos et suorita kaikkia projektin oppitunteja, muista [siivota projektisi](../clean-up.md).
+> 💁 Näillä oppitunneilla käytetään joitakin pilvipalveluita. Jos et suorita kaikkia tämän projektin oppitunteja, muista [siivota projektisi](../clean-up.md).
 
 ## Aiheet
 
-1. [Puheen tunnistaminen IoT-laitteella](./lessons/1-speech-recognition/README.md)
-1. [Kielen ymmärtäminen](./lessons/2-language-understanding/README.md)
-1. [Ajastimen asettaminen ja puhepalautteen antaminen](./lessons/3-spoken-feedback/README.md)
-1. [Useiden kielten tukeminen](./lessons/4-multiple-language-support/README.md)
+1. [Tunnista puhetta IoT-laitteella](./lessons/1-speech-recognition/README.md)
+1. [Ymmärrä kieltä](./lessons/2-language-understanding/README.md)
+1. [Aseta ajastin ja anna puhuttua palautetta](./lessons/3-spoken-feedback/README.md)
+1. [Tue useita kieliä](./lessons/4-multiple-language-support/README.md)
 
 ## Tekijät
 
-Kaikki oppitunnit on kirjoitettu ♥️:lla [Jim Bennett](https://GitHub.com/JimBobBennett)
+Kaikki oppitunnit on kirjoittanut ♥️:llä [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

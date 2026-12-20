@@ -1,14 +1,14 @@
-# Prevedi govor - Raspberry Pi
+# Prevođenje govora – Raspberry Pi
 
-U ovom dijelu lekcije napisat ćete kod za prevođenje teksta koristeći uslugu prevoditelja.
+U ovom dijelu lekcije napisat ćete kod za prevođenje teksta pomoću prevoditeljske usluge.
 
-## Pretvorite tekst u govor koristeći uslugu prevoditelja
+## Pretvaranje teksta u govor pomoću prevoditeljske usluge
 
-REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti uslugu Prevoditelja za prevođenje teksta generiranog uslugom govora u tekst, kao i teksta izgovorenog odgovora. Ova usluga ima REST API koji možete koristiti za prevođenje teksta.
+REST API govorne usluge ne podržava izravno prevođenje. Umjesto toga, možete upotrijebiti uslugu Translator za prevođenje teksta dobivenog pretvaranjem govora u tekst i teksta izgovorenog odgovora. Ta usluga ima REST API koji možete upotrijebiti za prevođenje teksta.
 
-### Zadatak - koristite resurs prevoditelja za prevođenje teksta
+### Zadatak – upotrijebite resurs Translator za prevođenje teksta
 
-1. Vaš pametni mjerač vremena imat će postavljena 2 jezika - jezik servera koji je korišten za treniranje LUIS-a (isti jezik se također koristi za izgradnju poruka koje se govore korisniku) i jezik koji govori korisnik. Ažurirajte varijablu `language` tako da bude jezik koji će korisnik govoriti, i dodajte novu varijablu nazvanu `server_language` za jezik korišten za treniranje LUIS-a:
+1. Vaš pametni mjerač vremena imat će postavljena 2 jezika – jezik poslužitelja koji je korišten za treniranje LUIS-a (isti se jezik koristi i za sastavljanje poruka koje će se izgovoriti korisniku), kao i jezik kojim govori korisnik. Ažurirajte `language` varijablu tako da bude jezik kojim će govoriti korisnik i dodajte novu varijablu pod nazivom `server_language` za jezik koji se koristi za treniranje LUIS-a:
 
     ```python
     language = '<user language>'
@@ -17,33 +17,33 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
 
     Zamijenite `<user language>` nazivom lokaliteta za jezik kojim ćete govoriti, na primjer `fr-FR` za francuski ili `zn-HK` za kantonski.
 
-    Zamijenite `<server language>` nazivom lokaliteta za jezik korišten za treniranje LUIS-a.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Popis podržanih jezika i njihovih naziva lokaliteta možete pronaći u [dokumentaciji o podršci za jezike i glasove na Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Ako ne govorite više jezika, možete koristiti uslugu poput [Bing Translate](https://www.bing.com/translator) ili [Google Translate](https://translate.google.com) za prevođenje s vašeg preferiranog jezika na jezik po izboru. Ove usluge mogu reproducirati audio prevedenog teksta.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Na primjer, ako trenirate LUIS na engleskom, ali želite koristiti francuski kao jezik korisnika, možete prevesti rečenice poput "postavi mjerač vremena na 2 minute i 27 sekundi" s engleskog na francuski koristeći Bing Translate, a zatim koristiti gumb **Listen translation** za izgovaranje prijevoda u mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Gumb za slušanje prijevoda na Bing Translate](../../../../../translated_images/hr/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/hr/bing-translate.348aa796d6efe2a9.webp)
 
-1. Dodajte API ključ prevoditelja ispod `speech_api_key`:
+1. Dodajte ključ API-ja Translator ispod `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    Zamijenite `<key>` API ključem za vaš resurs usluge prevoditelja.
+    Zamijenite `<key>` ključem API-ja za resurs usluge Translator.
 
-1. Iznad funkcije `say`, definirajte funkciju `translate_text` koja će prevoditi tekst s jezika servera na jezik korisnika:
+1. Iznad `say` funkcije definirajte `translate_text` funkciju koja će prevoditi tekst s jezika poslužitelja na jezik korisnika:
 
     ```python
     def translate_text(text, from_language, to_language):
     ```
 
-    Jezici "from" i "to" prosljeđuju se ovoj funkciji - vaša aplikacija treba pretvoriti s jezika korisnika na jezik servera prilikom prepoznavanja govora, i s jezika servera na jezik korisnika prilikom pružanja izgovorenih povratnih informacija.
+    Jezici iz kojih se prevodi i na koje se prevodi prosljeđuju se ovoj funkciji – vaša aplikacija mora pretvoriti jezik korisnika u jezik poslužitelja pri prepoznavanju govora, a jezik poslužitelja u jezik korisnika pri davanju govorne povratne informacije.
 
-1. Unutar ove funkcije definirajte URL i zaglavlja za REST API poziv:
+1. Unutar ove funkcije definirajte URL i zaglavlja za poziv REST API-ja:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -55,9 +55,9 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
     }
     ```
 
-    URL za ovaj API nije specifičan za lokaciju, već se lokacija prosljeđuje kao zaglavlje. API ključ se koristi direktno, tako da za razliku od usluge govora nije potrebno dobiti pristupni token od API-ja za izdavanje tokena.
+    URL ovog API-ja ne ovisi o lokaciji; umjesto toga, lokacija se prosljeđuje u zaglavlju. Ključ API-ja upotrebljava se izravno, pa za razliku od govorne usluge nije potrebno dohvatiti pristupni token putem API-ja za izdavanje tokena.
 
-1. Ispod ovoga definirajte parametre i tijelo za poziv:
+1. Ispod toga definirajte parametre i tijelo zahtjeva:
 
     ```python
     params = {
@@ -70,17 +70,17 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
     }]
     ```
 
-    `params` definira parametre za prosljeđivanje API pozivu, prosljeđujući jezike "from" i "to". Ovaj poziv će prevesti tekst s jezika "from" na jezik "to".
+    Objekt `params` definira parametre koje treba proslijediti pozivu API-ja, uključujući jezike s kojih se prevodi i na koje se prevodi. Ovaj poziv prevest će tekst s jezika `from` na jezik `to` .
 
-    `body` sadrži tekst za prevođenje. Ovo je niz, jer se više blokova teksta može prevesti u istom pozivu.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Napravite REST API poziv i dobijte odgovor:
+1. Uputite poziv REST API-ju i dohvatite odgovor:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Odgovor koji se vraća je JSON niz, s jednim stavkom koji sadrži prijevode. Ovaj stavak ima niz za prijevode svih stavki proslijeđenih u tijelu.
+    Odgovor koji se vraća JSON je polje s jednom stavkom koja sadrži prijevode. Ta stavka ima polje s prijevodima svih stavki proslijeđenih u tijelu zahtjeva.
 
     ```json
     [
@@ -95,13 +95,13 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
     ]
     ```
 
-1. Vratite svojstvo `test` iz prvog prijevoda iz prve stavke u nizu:
+1. Vratite `test` svojstvo iz prvog prijevoda prve stavke u polju:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Ažurirajte petlju `while True` kako biste preveli tekst iz poziva `convert_speech_to_text` s jezika korisnika na jezik servera:
+1. Ažurirajte `while True` petlju da biste preveli tekst iz poziva u `convert_speech_to_text` s jezika korisnika na jezik poslužitelja:
 
     ```python
     if len(text) > 0:
@@ -113,9 +113,9 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
         device_client.send_message(message)
     ```
 
-    Ovaj kod također ispisuje originalnu i prevedenu verziju teksta na konzolu.
+    Ovaj kod također ispisuje izvorne i prevedene verzije teksta u konzolu.
 
-1. Ažurirajte funkciju `say` kako biste preveli tekst za izgovaranje s jezika servera na jezik korisnika:
+1. Ažurirajte `say` funkciju tako da prevede tekst koji treba izgovoriti s jezika poslužitelja na jezik korisnika:
 
     ```python
     def say(text):
@@ -126,9 +126,9 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
         play_speech(speech)
     ```
 
-    Ovaj kod također ispisuje originalnu i prevedenu verziju teksta na konzolu.
+    Ovaj kod također ispisuje izvorne i prevedene verzije teksta u konzolu.
 
-1. Pokrenite svoj kod. Osigurajte da vaša funkcijska aplikacija radi i zatražite mjerač vremena na jeziku korisnika, bilo govoreći taj jezik sami ili koristeći aplikaciju za prevođenje.
+1. Pokrenite kod. Provjerite je li vaša aplikacija funkcije pokrenuta i zatražite mjerač vremena na jeziku korisnika – tako da sami govorite tim jezikom ili upotrijebite aplikaciju za prevođenje.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py
@@ -143,13 +143,15 @@ REST API za uslugu govora ne podržava direktne prijevode, ali možete koristiti
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 Zbog različitih načina izražavanja u različitim jezicima, možete dobiti prijevode koji se malo razlikuju od primjera koje ste dali LUIS-u. Ako je to slučaj, dodajte više primjera u LUIS, ponovno trenirajte i zatim ponovno objavite model.
+    > 💁 Budući da se nešto može izraziti na različite načine u različitim jezicima, prijevodi se mogu neznatno razlikovati od primjera koje ste dali sustavu LUIS. Ako je tako, dodajte još primjera u LUIS, ponovno istrenirajte model i zatim ga ponovno objavite.
 
-> 💁 Ovaj kod možete pronaći u [code/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) mapi.
+> 💁 Ovaj kod možete pronaći u mapi [koda/pi](../../../../../6-consumer/lessons/4-multiple-language-support/code/pi) .
 
-😀 Vaš program za višejezični mjerač vremena bio je uspješan!
+😀 Vaš višejezični program mjerača vremena uspješno je izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,42 @@
-# Luokittele kuva IoT Edge -pohjaisella kuvantunnistimella - Wio Terminal
+# Luokittele kuva IoT Edge -pohjaisella kuvaluokittimella – Wio Terminal
 
-Tässä osassa oppituntia käytät IoT Edge -laitteella toimivaa kuvantunnistinta.
+Tässä oppitunnin osassa käytät IoT Edge -laitteessa toimivaa kuvaluokitinta.
 
-## Käytä IoT Edge -luokittelijaa
+## Käytä IoT Edge -luokitinta
 
-IoT-laite voidaan ohjata käyttämään IoT Edge -kuvantunnistinta. Kuvantunnistimen URL-osoite on `http://<IP-osoite tai nimi>/image`, jossa `<IP-osoite tai nimi>` korvataan IoT Edge -laitetta isännöivän tietokoneen IP-osoitteella tai isäntänimellä.
+IoT-laitteen voi määrittää käyttämään IoT Edge -kuvaluokitinta. Kuvaluokittimen URL-osoite on `http://<IP address or name>/image`, ja korvaa `<IP address or name>` IP-osoitteella tai IoT Edgeä käyttävän tietokoneen isäntänimellä.
 
-### Tehtävä - käytä IoT Edge -luokittelijaa
+### Tehtävä – IoT Edge -luokittimen käyttäminen
 
-1. Avaa `fruit-quality-detector`-sovellusprojekti, jos se ei ole jo avoinna.
+1. Avaa `fruit-quality-detector` -sovellusprojekti, jos se ei ole jo avoinna.
 
-1. Kuvantunnistin toimii REST API:n kautta HTTP-protokollalla, ei HTTPS:llä, joten kutsu täytyy tehdä WiFi-asiakkaalla, joka tukee vain HTTP-kutsuja. Tämä tarkoittaa, että sertifikaattia ei tarvita. Poista `CERTIFICATE` tiedostosta `config.h`.
+1. Kuvaluokitin toimii REST-rajapintana HTTP:tä käyttäen, ei HTTPS:ää, joten kutsussa on käytettävä WiFi-asiakasohjelmaa, joka tukee vain HTTP-kutsuja. Tämä tarkoittaa, ettei varmennetta tarvita. Poista `CERTIFICATE` tiedostosta `config.h` tiedosto.
 
-1. Päivitä `config.h`-tiedostossa oleva ennusteen URL-osoite uuteen URL-osoitteeseen. Voit myös poistaa `PREDICTION_KEY`, koska sitä ei tarvita.
+1. Tiedostossa oleva ennustus-URL-osoite on päivitettävä uudeksi URL-osoitteeksi. Voit myös poistaa `config.h` tiedoston, sillä `PREDICTION_KEY` sitä ei tarvita.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    Korvaa `<URL>` luokittelijasi URL-osoitteella.
+    Korvaa `<URL>` luokittimesi URL-osoitteella.
 
-1. Muuta `main.cpp`-tiedostossa WiFi Client Secure -sisällytysdirektiivi tuomaan standardi HTTP-versio:
+1. Muuta tiedostossa `main.cpp`, WiFi Client Secure -kirjaston include-määritystä niin, että se tuo käyttöön tavallisen HTTP-version:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. Muuta `WiFiClient`-määrittely HTTP-versioksi:
+1. Muuta kohteen `WiFiClient` määritys HTTP-versioksi:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. Etsi rivi, joka asettaa sertifikaatin WiFi-asiakkaalle. Poista rivi `client.setCACert(CERTIFICATE);` `connectWiFi`-funktiosta.
+1. Valitse rivi, jolla varmenne asetetaan WiFi-asiakasohjelmaan. Poista rivi `client.setCACert(CERTIFICATE);` funktiosta `connectWiFi` .
 
-1. Poista `classifyImage`-funktiossa rivi `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);`, joka asettaa ennusteen avaimen otsikkoon.
+1. Poista `classifyImage` funktiosta `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` -rivi, joka asettaa ennustusavaimen otsakkeeseen.
 
-1. Lataa ja suorita koodisi. Suuntaa kamera hedelmään ja paina C-painiketta. Näet tuloksen sarjamonitorissa:
+1. Lataa koodisi laitteeseen ja suorita se. Suuntaa kamera hedelmää kohti ja paina C-painiketta. Näet tulosteen sarjamonitorissa:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@ IoT-laite voidaan ohjata käyttämään IoT Edge -kuvantunnistinta. Kuvantunnist
     unripe: 43.16%
     ```
 
-> 💁 Löydät tämän koodin [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) -kansiosta.
+> 💁 Löydät tämän koodin kansiosta [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) kansio.
 
-😀 Hedelmän laadun luokittelijaohjelmasi onnistui!
+😀 Hedelmän laadun luokitteluohjelmasi toimi onnistuneesti!!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Kira stok dari peranti IoT anda - Perkakasan IoT Maya dan Raspberry Pi
+# Kira stok daripada peranti IoT anda - Perkakasan IoT Maya dan Raspberry Pi
 
-Gabungan ramalan dan kotak sempadan mereka boleh digunakan untuk mengira stok dalam imej.
+Gabungan ramalan dan kotak pembatasnya boleh digunakan untuk mengira stok dalam imej
 
-## Paparkan kotak sempadan
+## Paparkan kotak pembatas
 
-Sebagai langkah penyahpepijatan yang berguna, anda bukan sahaja boleh mencetak kotak sempadan, tetapi juga melukisnya pada imej yang ditulis ke cakera apabila imej ditangkap.
+Sebagai langkah penyahpepijatan yang berguna, anda bukan sahaja boleh mencetak kotak pembatas, malah boleh melukisnya pada imej yang disimpan ke cakera semasa imej dirakam.
 
-### Tugasan - cetak kotak sempadan
+### Tugas - cetak kotak pembatas
 
-1. Pastikan projek `stock-counter` dibuka dalam VS Code, dan persekitaran maya diaktifkan jika anda menggunakan peranti IoT maya.
+1. Pastikan `stock-counter` projek dibuka dalam VS Code dan persekitaran maya diaktifkan jika anda menggunakan peranti IoT maya.
 
-1. Tukar pernyataan `print` dalam gelung `for` kepada yang berikut untuk mencetak kotak sempadan ke konsol:
+1. Tukar `print` pernyataan `for` dalam gelung kepada yang berikut untuk mencetak kotak pembatas ke konsol:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Jalankan aplikasi dengan kamera menghala ke beberapa stok di rak. Kotak sempadan akan dicetak ke konsol, dengan nilai kiri, atas, lebar dan tinggi dari 0-1.
+1. Jalankan aplikasi dengan kamera menghala ke stok di rak. Kotak pembatas akan dicetak ke konsol, dengan nilai kiri, atas, lebar dan tinggi daripada 0 hingga 1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,17 +26,17 @@ Sebagai langkah penyahpepijatan yang berguna, anda bukan sahaja boleh mencetak k
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Tugasan - lukis kotak sempadan pada imej
+### Tugas - lukis kotak pembatas pada imej
 
-1. Pakej Pip [Pillow](https://pypi.org/project/Pillow/) boleh digunakan untuk melukis pada imej. Pasang pakej ini dengan arahan berikut:
+1. Pakej Pip [Pillow](https://pypi.org/project/Pillow/) boleh digunakan untuk melukis pada imej. Pasangkannya dengan arahan berikut:
 
     ```sh
     pip3 install pillow
     ```
 
-    Jika anda menggunakan peranti IoT maya, pastikan untuk menjalankan ini dari dalam persekitaran maya yang diaktifkan.
+    Jika anda menggunakan peranti IoT maya, pastikan anda menjalankannya dari dalam persekitaran maya yang telah diaktifkan.
 
-1. Tambahkan pernyataan import berikut di bahagian atas fail `app.py`:
+1. Tambahkan pernyataan import berikut pada bahagian atas fail `app.py` fail:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Sebagai langkah penyahpepijatan yang berguna, anda bukan sahaja boleh mencetak k
 
     Ini mengimport kod yang diperlukan untuk mengedit imej.
 
-1. Tambahkan kod berikut di akhir fail `app.py`:
+1. Tambahkan kod berikut pada bahagian akhir `app.py` fail:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Sebagai langkah penyahpepijatan yang berguna, anda bukan sahaja boleh mencetak k
         im.save('image.jpg')
     ```
 
-    Kod ini membuka imej yang disimpan sebelum ini untuk diedit. Ia kemudian mengulangi ramalan untuk mendapatkan kotak sempadan, dan mengira koordinat kanan bawah menggunakan nilai kotak sempadan dari 0-1. Nilai-nilai ini kemudian ditukar kepada koordinat imej dengan mendarabkan dengan dimensi imej yang berkaitan. Sebagai contoh, jika nilai kiri adalah 0.5 pada imej yang lebarnya 600 piksel, ini akan menukarnya kepada 300 (0.5 x 600 = 300).
+    Kod ini membuka imej yang disimpan sebelum ini untuk diedit. Kemudian kod ini menggelung melalui ramalan untuk mendapatkan kotak pembatas, lalu mengira koordinat kanan bawah menggunakan nilai kotak pembatas daripada 0 hingga 1. Nilai ini kemudian ditukar kepada koordinat imej dengan mendarabkannya dengan dimensi imej yang berkenaan. Contohnya, jika nilai kiri ialah 0.5 pada imej yang lebarnya 600 piksel, nilainya akan ditukar kepada 300 (0.5 x 600 = 300).
 
-    Setiap kotak sempadan dilukis pada imej menggunakan garis merah. Akhirnya, imej yang telah diedit disimpan, menimpa imej asal.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Jalankan aplikasi dengan kamera menghala ke beberapa stok di rak. Anda akan melihat fail `image.jpg` dalam penjelajah VS Code, dan anda boleh memilihnya untuk melihat kotak sempadan.
+1. Jalankan aplikasi dengan kamera menghala ke stok di rak. Anda akan melihat fail `image.jpg` dalam penjelajah VS Code, dan anda boleh memilihnya untuk melihat kotak pembatas.
 
-    ![4 tin pes tomato dengan kotak sempadan di sekeliling setiap tin](../../../../../translated_images/ms/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 tin pes tomato dengan kotak pembatas di sekeliling setiap tin](../../../../../translated_images/ms/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Kira stok
 
-Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindihan. Jika pertindihan ini jauh lebih besar, maka kotak sempadan mungkin menunjukkan objek yang sama. Untuk mengira objek dengan betul, anda perlu mengabaikan kotak dengan pertindihan yang ketara.
+Dalam imej yang ditunjukkan di atas, kotak pembatas bertindih sedikit. Jika pertindihan ini jauh lebih besar, kotak pembatas itu mungkin menunjukkan objek yang sama. Untuk mengira objek dengan betul, anda perlu mengabaikan kotak yang mempunyai pertindihan ketara.
 
-### Tugasan - kira stok dengan mengabaikan pertindihan
+### Tugas - kira stok dengan mengabaikan pertindihan
 
-1. Pakej Pip [Shapely](https://pypi.org/project/Shapely/) boleh digunakan untuk mengira persilangan. Jika anda menggunakan Raspberry Pi, anda perlu memasang kebergantungan perpustakaan terlebih dahulu:
+1. Pakej Pip [Shapely](https://pypi.org/project/Shapely/) boleh digunakan untuk mengira persilangan. Jika anda menggunakan Raspberry Pi, anda perlu memasang kebergantungan pustaka terlebih dahulu:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,9 +92,9 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     pip3 install shapely
     ```
 
-    Jika anda menggunakan peranti IoT maya, pastikan untuk menjalankan ini dari dalam persekitaran maya yang diaktifkan.
+    Jika anda menggunakan peranti IoT maya, pastikan anda menjalankannya dari dalam persekitaran maya yang telah diaktifkan.
 
-1. Tambahkan pernyataan import berikut di bahagian atas fail `app.py`:
+1. Tambahkan pernyataan import berikut pada bahagian atas fail `app.py` fail:
 
     ```python
     from shapely.geometry import Polygon
@@ -102,15 +102,15 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
 
     Ini mengimport kod yang diperlukan untuk mencipta poligon bagi mengira pertindihan.
 
-1. Di atas kod yang melukis kotak sempadan, tambahkan kod berikut:
+1. Tambahkan kod berikut di atas kod yang melukis kotak pembatas:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Ini mentakrifkan peratusan pertindihan yang dibenarkan sebelum kotak sempadan dianggap sebagai objek yang sama. 0.20 mentakrifkan pertindihan 20%.
+    Ini mentakrifkan peratusan pertindihan yang dibenarkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 mentakrifkan pertindihan sebanyak 20%.
 
-1. Untuk mengira pertindihan menggunakan Shapely, kotak sempadan perlu ditukar menjadi poligon Shapely. Tambahkan fungsi berikut untuk melakukannya:
+1. Untuk mengira pertindihan menggunakan Shapely, kotak pembatas perlu ditukar menjadi poligon Shapely. Tambahkan fungsi berikut untuk melakukannya:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Ini mencipta poligon menggunakan kotak sempadan daripada ramalan.
+    Ini mencipta poligon menggunakan kotak pembatas bagi sesuatu ramalan.
 
-1. Logik untuk menghapuskan objek yang bertindih melibatkan membandingkan semua kotak sempadan, dan jika mana-mana pasangan ramalan mempunyai kotak sempadan yang bertindih lebih daripada ambang, salah satu ramalan akan dipadamkan. Untuk membandingkan semua ramalan, anda membandingkan ramalan 1 dengan 2, 3, 4, dan seterusnya, kemudian 2 dengan 3, 4, dan seterusnya. Kod berikut melakukannya:
+1. Logik untuk mengalih keluar objek yang bertindih melibatkan perbandingan semua kotak pembatas. Jika mana-mana pasangan ramalan mempunyai kotak pembatas yang bertindih melebihi ambang, salah satu ramalan itu akan dipadamkan. Untuk membandingkan semua ramalan, bandingkan ramalan 1 dengan 2, 3, 4 dan seterusnya, kemudian 2 dengan 3, 4 dan seterusnya. Kod berikut melakukannya:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Dalam imej yang ditunjukkan di atas, kotak sempadan mempunyai sedikit pertindiha
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Pertindihan dikira menggunakan kaedah `Polygon.intersection` Shapely yang mengembalikan poligon yang mempunyai pertindihan. Kawasan kemudian dikira daripada poligon ini. Ambang pertindihan ini bukan nilai mutlak, tetapi perlu menjadi peratusan daripada kotak sempadan, jadi kotak sempadan terkecil dicari, dan ambang pertindihan digunakan untuk mengira kawasan yang boleh bertindih tanpa melebihi ambang peratusan pertindihan kotak sempadan terkecil. Jika pertindihan melebihi ini, ramalan ditandakan untuk dipadamkan.
+    Pertindihan dikira menggunakan kaedah `Polygon.intersection` Shapely yang mengembalikan poligon yang mempunyai kawasan bertindih. Luasnya kemudian dikira daripada poligon ini. Ambang pertindihan ini bukan nilai mutlak, tetapi perlu berupa peratusan kotak pembatas. Oleh itu, kotak pembatas yang paling kecil dikenal pasti, lalu ambang pertindihan digunakan untuk mengira keluasan pertindihan yang dibenarkan supaya peratusan pertindihan tidak melebihi ambang bagi kotak pembatas terkecil. Jika pertindihan melebihinya, ramalan itu ditandakan untuk dipadamkan.
 
-    Setelah ramalan ditandakan untuk dipadamkan, ia tidak perlu diperiksa lagi, jadi gelung dalaman keluar untuk memeriksa ramalan seterusnya. Anda tidak boleh memadamkan item daripada senarai semasa mengulanginya, jadi kotak sempadan yang bertindih lebih daripada ambang ditambahkan ke senarai `to_delete`, kemudian dipadamkan pada akhir.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Akhirnya, kiraan stok dicetak ke konsol. Ini kemudian boleh dihantar ke perkhidmatan IoT untuk memberi amaran jika tahap stok rendah. Semua kod ini berada sebelum kotak sempadan dilukis, jadi anda akan melihat ramalan stok tanpa pertindihan pada imej yang dihasilkan.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Ini adalah cara yang sangat ringkas untuk menghapuskan pertindihan, hanya menghapuskan yang pertama dalam pasangan yang bertindih. Untuk kod pengeluaran, anda mungkin ingin menambah lebih banyak logik di sini, seperti mempertimbangkan pertindihan antara pelbagai objek, atau jika satu kotak sempadan terkandung dalam kotak sempadan lain.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Jalankan aplikasi dengan kamera menghala ke beberapa stok di rak. Output akan menunjukkan bilangan kotak sempadan tanpa pertindihan yang melebihi ambang. Cuba laraskan nilai `overlap_threshold` untuk melihat ramalan yang diabaikan.
+1. Jalankan aplikasi dengan kamera menghala ke stok di rak. Output akan menunjukkan bilangan kotak pembatas tanpa pertindihan yang melebihi ambang. Cuba laraskan nilai `overlap_threshold` untuk melihat ramalan yang diabaikan.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) atau [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) atau [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) folder.
 
 😀 Program pengira stok anda berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

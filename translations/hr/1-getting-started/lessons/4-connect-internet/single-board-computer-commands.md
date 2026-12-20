@@ -1,18 +1,18 @@
-# Kontrolirajte svoju noćnu lampu putem Interneta - Virtualni IoT hardver i Raspberry Pi
+# Upravljajte noćnom svjetiljkom putem interneta – virtualni IoT hardver i Raspberry Pi
 
-U ovom dijelu lekcije pretplatit ćete se na naredbe poslane s MQTT brokera na vaš Raspberry Pi ili virtualni IoT uređaj.
+U ovom ćete dijelu lekcije pretplatiti svoj Raspberry Pi ili virtualni IoT uređaj na naredbe koje šalje MQTT broker.
 
 ## Pretplata na naredbe
 
-Sljedeći korak je pretplata na naredbe poslane s MQTT brokera i odgovaranje na njih.
+Sljedeći je korak pretplatiti se na naredbe koje šalje MQTT broker i reagirati na njih.
 
 ### Zadatak
 
 Pretplatite se na naredbe.
 
-1. Otvorite projekt noćne lampe u VS Code-u.
+1. Otvorite projekt noćne svjetiljke u VS Codeu.
 
-1. Ako koristite virtualni IoT uređaj, provjerite je li terminal pokrenut u virtualnom okruženju. Ako koristite Raspberry Pi, nećete koristiti virtualno okruženje.
+1. Ako koristite virtualni IoT uređaj, provjerite je li virtualno okruženje pokrenuto u terminalu. Ako koristite Raspberry Pi, nećete koristiti virtualno okruženje.
 
 1. Dodajte sljedeći kod nakon definicija `client_telemetry_topic`:
 
@@ -20,9 +20,9 @@ Pretplatite se na naredbe.
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` je MQTT tema na koju će se uređaj pretplatiti kako bi primao naredbe za LED.
+    Vrijednost `server_command_topic` je MQTT tema na koju će se uređaj pretplatiti kako bi primao naredbe za LED diodu.
 
-1. Dodajte sljedeći kod neposredno iznad glavne petlje, nakon linije `mqtt_client.loop_start()`:
+1. Dodajte sljedeći kod neposredno iznad glavne petlje, nakon `mqtt_client.loop_start()` retka:
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Pretplatite se na naredbe.
     mqtt_client.on_message = handle_command
     ```
 
-    Ovaj kod definira funkciju `handle_command` koja čita poruku kao JSON dokument i traži vrijednost svojstva `led_on`. Ako je postavljeno na `True`, LED se uključuje, inače se isključuje.
+    Ovaj kod definira funkciju `handle_command`, koja čita poruku kao JSON dokument i traži vrijednost svojstva `led_on` Ako je postavljeno na `True` LED dioda se uključuje, a u suprotnom se isključuje.
 
-    MQTT klijent se pretplaćuje na temu na koju će poslužitelj slati poruke i postavlja funkciju `handle_command` da se pozove kada se primi poruka.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Obradnik `on_message` poziva se za sve teme na koje ste pretplaćeni. Ako kasnije napišete kod koji sluša više tema, možete dobiti temu na koju je poruka poslana iz objekta `message` proslijeđenog funkciji obrade.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Pokrenite kod na isti način kao što ste pokrenuli kod iz prethodnog dijela zadatka. Ako koristite virtualni IoT uređaj, provjerite je li CounterFit aplikacija pokrenuta i jesu li senzor svjetla i LED stvoreni na ispravnim pinovima.
+1. Pokrenite kod na isti način kao kod iz prethodnog dijela zadatka. Ako koristite virtualni IoT uređaj, provjerite je li aplikacija CounterFit pokrenuta te jesu li svjetlosni senzor i LED dioda stvoreni na ispravnim pinovima.
 
-1. Prilagodite razine svjetla koje detektira vaš fizički ili virtualni uređaj. Poruke koje se primaju i naredbe koje se šalju bit će ispisane u terminalu. LED će se također uključivati i isključivati ovisno o razini svjetla.
+1. Prilagodite razine osvjetljenja koje detektira vaš fizički ili virtualni uređaj. Primljene poruke i poslane naredbe prikazat će se u terminalu. LED dioda također će se uključivati i isključivati ovisno o razini osvjetljenja.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) ili mapi [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Ovaj kod možete pronaći u [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) mapi ili u [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) mapi.
 
-😀 Uspješno ste programirali svoj uređaj da odgovara na naredbe s MQTT brokera.
+😀 Uspješno ste programirali uređaj da reagira na naredbe MQTT brokera.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

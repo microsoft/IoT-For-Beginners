@@ -1,18 +1,18 @@
 # סיווג תמונה באמצעות מסווג תמונות מבוסס IoT Edge - Wio Terminal
 
-בחלק זה של השיעור, תשתמשו במסווג התמונות שפועל על מכשיר ה-IoT Edge.
+בחלק זה של השיעור תשתמשו במסווג התמונות שפועל במכשיר IoT Edge.
 
 ## שימוש במסווג IoT Edge
 
-ניתן להפנות את מכשיר ה-IoT לשימוש במסווג התמונות של IoT Edge. כתובת ה-URL של מסווג התמונות היא `http://<IP address or name>/image`, כאשר מחליפים את `<IP address or name>` בכתובת ה-IP או בשם המארח של המחשב שמריץ את IoT Edge.
+אפשר להפנות את מכשיר ה-IoT לשימוש במסווג התמונות של IoT Edge. כתובת ה-URL של מסווג התמונות היא `http://<IP address or name>/image`, ולהחליף את `<IP address or name>` בכתובת ה-IP או בשם המארח של המחשב שמפעיל את IoT Edge.
 
 ### משימה - שימוש במסווג IoT Edge
 
-1. פתחו את פרויקט האפליקציה `fruit-quality-detector` אם הוא עדיין לא פתוח.
+1. פתחו את `fruit-quality-detector` של הפרויקט, אם הוא עדיין לא פתוח.
 
-1. מסווג התמונות פועל כ-API מסוג REST באמצעות HTTP, ולא HTTPS, ולכן הקריאה צריכה להשתמש בלקוח WiFi שעובד רק עם קריאות HTTP. המשמעות היא שאין צורך בתעודה. מחקו את `CERTIFICATE` מקובץ `config.h`.
+1. מסווג התמונות פועל כ-REST API באמצעות HTTP, ולא HTTPS, ולכן הקריאה צריכה להשתמש בלקוח WiFi שתומך בקריאות HTTP בלבד. פירוש הדבר שאין צורך באישור. מחקו את `CERTIFICATE` מתוך `config.h` הקובץ.
 
-1. כתובת ה-URL של התחזית בקובץ `config.h` צריכה להתעדכן לכתובת החדשה. ניתן גם למחוק את `PREDICTION_KEY` מכיוון שאין בו צורך.
+1. יש לעדכן את כתובת ה-URL של התחזית בקובץ `config.h` לכתובת ה-URL החדשה. אפשר גם למחוק את `PREDICTION_KEY` מכיוון שאין בו צורך.
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
@@ -20,23 +20,23 @@
 
     החליפו את `<URL>` בכתובת ה-URL של המסווג שלכם.
 
-1. בקובץ `main.cpp`, שנו את ההוראה שמייבאת את WiFi Client Secure כך שתייבא את גרסת ה-HTTP הרגילה:
+1. בקובץ `main.cpp`, שנו את הוראת ה-include של WiFi Client Secure כך שתייבא את גרסת HTTP הרגילה:
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. שנו את ההצהרה של `WiFiClient` לגרסת ה-HTTP:
+1. שנו את ההצהרה של `WiFiClient` כך שתהיה הגרסה של HTTP:
 
     ```cpp
     WiFiClient client;
     ```
 
-1. בחרו את השורה שמגדירה את התעודה בלקוח ה-WiFi. מחקו את השורה `client.setCACert(CERTIFICATE);` מפונקציית `connectWiFi`.
+1. בחרו את השורה שמגדירה את האישור בלקוח ה-WiFi. הסירו את השורה `client.setCACert(CERTIFICATE);` מהפונקציה `connectWiFi` .
 
-1. בפונקציה `classifyImage`, מחקו את השורה `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` שמגדירה את מפתח התחזית בכותרת.
+1. בפונקציה `classifyImage` , הסירו את השורה `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` שמגדירה את מפתח התחזית בכותרת.
 
-1. העלו והריצו את הקוד שלכם. כוונו את המצלמה לעבר פרי ולחצו על כפתור C. תוכלו לראות את הפלט בצג הסדרתי:
+1. העלו והפעילו את הקוד. כוונו את המצלמה לעבר פירות ולחצו על הלחצן C. הפלט יופיע בצג הטורי:
 
     ```output
     Connecting to WiFi..
@@ -47,11 +47,13 @@
     unripe: 43.16%
     ```
 
-> 💁 ניתן למצוא את הקוד הזה בתיקיית [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal).
+> 💁 אפשר למצוא את הקוד הזה בתיקייה [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) .
 
-😀 תוכנית מסווג איכות הפירות שלכם הצליחה!
+😀 תוכנית סיווג איכות הפירות שלכם פעלה בהצלחה!
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# Sukurkite virtualią mašiną, veikiančią su IoT Edge
+# Sukurkite virtualiąją mašiną, kurioje veikia IoT Edge
 
-Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, kurį galite konfigūruoti pagal savo poreikius ir paleisti savo programinę įrangą.
+Azure galite sukurti virtualiąją mašiną – kompiuterį debesyje, kurį galite konfigūruoti kaip norite ir kuriame galite paleisti savo programinę įrangą.
 
-> 💁 Daugiau apie virtualias mašinas galite perskaityti [Virtualių mašinų puslapyje Vikipedijoje](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Daugiau apie virtualiąsias mašinas galite perskaityti [Vikipedijos virtualiosios mašinos puslapyje](https://wikipedia.org/wiki/Virtual_machine).
 
-## Užduotis - Nustatykite IoT Edge virtualią mašiną
+## Užduotis – nustatykite IoT Edge virtualiąją mašiną
 
-1. Paleiskite šią komandą, kad sukurtumėte virtualią mašiną, kurioje jau įdiegta Azure IoT Edge:
+1. Paleiskite šią komandą, kad sukurtumėte virtualiąją mašiną, kurioje Azure IoT Edge jau įdiegta:
 
     ```sh
     az deployment group create \
@@ -19,19 +19,19 @@ Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, k
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Pakeiskite `<vm_name>` į norimą virtualios mašinos pavadinimą. Jis turi būti unikalus visame pasaulyje, todėl naudokite, pavyzdžiui, `fruit-quality-detector-vm-` su savo vardu ar kitu reikšmingu priedu.
+    Pakeiskite `<vm_name>` virtualiosios mašinos pavadinimu. Jis turi būti unikalus visame pasaulyje, todėl naudokite ką nors panašaus į `fruit-quality-detector-vm-` ir pabaigoje pridėkite savo vardą arba kitą reikšmę.
 
-    Pakeiskite `<username>` ir `<password>` į vartotojo vardą ir slaptažodį, kuriuos naudosite prisijungdami prie virtualios mašinos. Jie turi būti pakankamai saugūs, todėl negalite naudoti, pavyzdžiui, admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Pakeiskite `<connection_string>` į savo `fruit-quality-detector-edge` IoT Edge įrenginio prisijungimo eilutę.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Ši komanda sukurs virtualią mašiną, sukonfigūruotą kaip `DS1 v2`. Šios kategorijos nurodo mašinos galingumą ir atitinkamai jos kainą. Ši virtuali mašina turi 1 procesorių ir 3,5 GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Dabartines šių virtualių mašinų kainas galite peržiūrėti [Azure Virtualių mašinų kainų vadove](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn).
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Kai virtuali mašina bus sukurta, IoT Edge vykdymo aplinka bus automatiškai įdiegta ir sukonfigūruota prisijungti prie jūsų IoT Hub kaip `fruit-quality-detector-edge` įrenginys.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Jums reikės arba IP adreso, arba DNS pavadinimo, kad galėtumėte iškviesti vaizdų klasifikatorių iš šios mašinos. Paleiskite šią komandą, kad gautumėte šią informaciją:
+1. Norint iš jos iškviesti vaizdų klasifikatorių, reikės virtualiosios mašinos IP adreso arba DNS vardo. Vykdykite šią komandą, kad jį gautumėte:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, k
                --show-details
     ```
 
-    Nukopijuokite `PublicIps` arba `Fqdns` lauką.
+    Nukopijuokite arba `PublicIps` lauko reikšmę, arba `Fqdns` lauko reikšmę.
 
-1. Virtualios mašinos kainuoja pinigus. Šiuo metu DS1 virtuali mašina kainuoja apie $0.06 per valandą. Kad sumažintumėte išlaidas, turėtumėte išjungti virtualią mašiną, kai jos nenaudojate, ir ištrinti ją, kai baigsite projektą.
+1. Virtualiosios mašinos kainuoja. Rašymo metu DS1 virtualioji mašina kainuoja apie $0,06 per valandą. Norėdami sumažinti išlaidas, išjunkite virtualiąją mašiną, kai jos nenaudojate, ir ištrinkite ją, kai baigsite šį projektą.
 
-    Galite sukonfigūruoti savo virtualią mašiną, kad ji automatiškai išsijungtų tam tikru laiku kiekvieną dieną. Tai reiškia, kad jei pamiršite ją išjungti, jums nebus skaičiuojama daugiau nei iki automatinio išjungimo laiko. Naudokite šią komandą, kad nustatytumėte automatinį išjungimą:
+    Galite sukonfigūruoti virtualiąją mašiną, kad ji kiekvieną dieną automatiškai išsijungtų nurodytu laiku. Tai reiškia, kad jei pamiršite ją išjungti, už naudojimąsi ja nebūsite apmokestinti ilgiau nei iki automatinio išjungimo. Norėdami tai nustatyti, naudokite šią komandą:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,11 +51,11 @@ Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, k
                         --time <shutdown_time_utc>
     ```
 
-    Pakeiskite `<vm_name>` į savo virtualios mašinos pavadinimą.
+    Pakeiskite `<vm_name>` savo virtualiosios mašinos pavadinimu.
 
-    Pakeiskite `<shutdown_time_utc>` į UTC laiką, kada norite, kad virtuali mašina išsijungtų, naudodami 4 skaitmenis kaip HHMM. Pavyzdžiui, jei norite išjungti vidurnaktį UTC, nustatykite `0000`. Jei norite išjungti 19:30 vakare JAV vakarų pakrantėje, naudokite 0230 (19:30 vakare JAV vakarų pakrantėje yra 2:30 ryto UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Jūsų vaizdų klasifikatorius veiks šioje Edge įrenginyje, klausydamas 80 prievado (standartinio HTTP prievado). Pagal numatymą, virtualios mašinos turi užblokuotus įeinančius prievadus, todėl jums reikės įjungti 80 prievadą. Prievadai įjungiami tinklo saugumo grupėse, todėl pirmiausia turite sužinoti savo virtualios mašinos tinklo saugumo grupės pavadinimą, kurį galite rasti naudodami šią komandą:
+1. Vaizdų klasifikatorius veiks šiame tinklo paribyje esančiame įrenginyje ir klausysis 80 prievado (standartinio HTTP prievado). Pagal numatytuosius nustatymus į virtualiąsias mašinas nukreiptas įeinantis srautas blokuojamas, todėl turėsite įjungti 80 prievadą. Prievadai įjungiami tinklo saugos grupėse, todėl pirmiausia turite sužinoti savo virtualiosios mašinos tinklo saugos grupės pavadinimą. Jį rasite vykdydami šią komandą:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
@@ -64,7 +64,7 @@ Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, k
 
     Nukopijuokite `Name` lauko reikšmę.
 
-1. Paleiskite šią komandą, kad pridėtumėte taisyklę, atveriančią 80 prievadą tinklo saugumo grupei:
+1. Vykdykite šią komandą, kad tinklo saugos grupėje pridėtumėte taisyklę, atveriančią 80 prievadą:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@ Azure platformoje galite sukurti virtualią mašiną – kompiuterį debesyje, k
                         --nsg-name <nsg name>
     ```
 
-    Pakeiskite `<nsg name>` į tinklo saugumo grupės pavadinimą iš ankstesnio žingsnio.
+    Pakeiskite `<nsg name>` ankstesniame veiksme gautos tinklo saugos grupės pavadinimu.
 
-### Užduotis - valdykite savo virtualią mašiną, kad sumažintumėte išlaidas
+### Užduotis – tvarkykite virtualiąją mašiną, kad sumažintumėte išlaidas
 
-1. Kai nenaudojate savo virtualios mašinos, turėtumėte ją išjungti. Norėdami išjungti virtualią mašiną, naudokite šią komandą:
+1. Kai nenaudojate virtualiosios mašinos, turėtumėte ją išjungti. Norėdami ją išjungti, naudokite šią komandą:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Pakeiskite `<vm_name>` į savo virtualios mašinos pavadinimą.
+    Pakeiskite `<vm_name>` savo virtualiosios mašinos pavadinimu.
 
-    > 💁 Yra komanda `az vm stop`, kuri sustabdys virtualią mašiną, tačiau ji vis tiek išlaiko kompiuterį priskirtą jums, todėl mokėsite taip, lyg ji vis dar veiktų.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Norėdami paleisti virtualią mašiną iš naujo, naudokite šią komandą:
+1. Norėdami iš naujo paleisti virtualiąją mašiną, naudokite šią komandą:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Pakeiskite `<vm_name>` į savo virtualios mašinos pavadinimą.
+    Pakeiskite `<vm_name>` savo virtualiosios mašinos pavadinimu.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

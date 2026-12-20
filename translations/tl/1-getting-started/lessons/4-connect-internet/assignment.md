@@ -1,19 +1,21 @@
-# Ihambing at ikumpara ang MQTT sa iba pang mga communication protocol
+# Ihambing at itambis ang MQTT sa iba pang protocol ng komunikasyon
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Tinalakay sa araling ito ang MQTT bilang isang communication protocol. Mayroon pang iba, kabilang ang AMQP at HTTP/HTTPS.
+Tinalakay sa araling ito ang MQTT bilang protocol ng komunikasyon. May iba pa, kabilang ang AMQP at HTTP/HTTPS.
 
-Magsaliksik tungkol sa mga ito at ihambing/ikumpara ang mga ito sa MQTT. Isaalang-alang ang paggamit ng enerhiya, seguridad, at pagpapanatili ng mensahe kung mawawala ang koneksyon.
+Saliksikin ang dalawang ito at ihambing/ang mga ito sa MQTT. Isaalang-alang ang paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe kapag naputol ang koneksyon.
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Natatangi | Katamtaman | Kailangan ng Pagpapabuti |
-| ---------- | --------- | ---------- | ------------------------ |
-| Ihambing ang AMQP sa MQTT | Kayang ihambing at ikumpara ang AMQP sa MQTT at saklaw ang enerhiya, seguridad, at pagpapanatili ng mensahe. | Bahagyang kayang ihambing at ikumpara ang AMQP sa MQTT at saklaw ang dalawa sa enerhiya, seguridad, at pagpapanatili ng mensahe. | Bahagyang kayang ihambing at ikumpara ang AMQP sa MQTT at saklaw ang isa sa enerhiya, seguridad, at pagpapanatili ng mensahe. |
-| Ihambing ang HTTP/HTTPS sa MQTT | Kayang ihambing at ikumpara ang HTTP/HTTPS sa MQTT at saklaw ang enerhiya, seguridad, at pagpapanatili ng mensahe. | Bahagyang kayang ihambing at ikumpara ang HTTP/HTTPS sa MQTT at saklaw ang dalawa sa enerhiya, seguridad, at pagpapanatili ng mensahe. | Bahagyang kayang ihambing at ikumpara ang HTTP/HTTPS sa MQTT at saklaw ang isa sa enerhiya, seguridad, at pagpapanatili ng mensahe. |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+| Ihambing ang AMQP sa MQTT | Nakapaghahambing at nakapagtatambis ng AMQP at MQTT, at tinatalakay ang paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. | Bahagyang nakapaghahambing at nakapagtatambis ng AMQP at MQTT, at tinatalakay ang dalawa sa mga sumusunod: paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. | Bahagyang nakapaghahambing at nakapagtatambis ng AMQP at MQTT, at tinatalakay ang isa sa mga sumusunod: paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. |
+| Ihambing ang HTTP/HTTPS sa MQTT | Nakapaghahambing at nakapagtatambis ng HTTP/HTTPS sa MQTT, at tinatalakay ang paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. | Bahagyang nakapaghahambing at nakapagtatambis ng HTTP/HTTPS sa MQTT, at tinatalakay ang dalawa sa mga sumusunod: paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. | Bahagyang nakapaghahambing at nakapagtatambis ng HTTP/HTTPS sa MQTT, at tinatalakay ang isa sa mga sumusunod: paggamit ng kuryente, seguridad, at pagpapanatili ng mga mensahe. |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

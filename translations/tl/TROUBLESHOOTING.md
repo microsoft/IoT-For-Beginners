@@ -1,115 +1,115 @@
-# Gabay sa Pag-aayos ng Problema
+# Gabay sa Pag-troubleshoot
 
-Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag nagtatrabaho sa kurikulum ng IoT para sa mga Nagsisimula. Ang mga isyu ay inorganisa ayon sa kategorya para sa madaling pag-navigate.
+Tinutulungan ka ng gabay na ito na lutasin ang mga karaniwang problema habang ginagamit ang kurikulum na IoT for Beginners. Nakaayos ayon sa kategorya ang mga isyu para madali mong mahanap ang kailangan mo.
 
 ## Talaan ng mga Nilalaman
 
-- [Mga Isyu sa Instalasyon](../..)
-  - [Instalasyon ng Python](../..)
-  - [VS Code at mga Extension](../..)
-  - [PlatformIO (Wio Terminal)](../..)
-  - [Mga Grove na Library](../..)
-- [Mga Isyu sa Hardware](../..)
-  - [Raspberry Pi](../..)
-  - [Wio Terminal](../..)
-  - [Virtual na Device (CounterFit)](../..)
-- [Mga Isyu sa Connectivity](../..)
-  - [Koneksyon sa WiFi](../..)
-  - [Mga Cloud Service](../..)
-  - [MQTT](../..)
-- [Mga Isyu sa Sensor at Actuator](../..)
-  - [Mga Grove Sensor](../..)
-  - [Kamera](../..)
-  - [Mikropono at Speaker](../..)
-- [Mga Isyu sa Development Environment](../..)
-  - [VS Code](../..)
-  - [Python Virtual Environments](../..)
-  - [Mga Depedensiya](../..)
-- [Mga Isyu sa Performance](../..)
-- [Mga Karaniwang Mensahe ng Error](../..)
-- [Paano Humingi ng Tulong](../..)
+- [Mga Isyu sa Pag-install](#installation-issues)
+  - [Pag-install ng Python](#python-installation)
+  - [VS Code at mga Extension](#vs-code-and-extensions)
+  - [PlatformIO (Wio Terminal)](#platformio-wio-terminal)
+  - [Mga Grove Library](#grove-libraries)
+- [Mga Isyu sa Hardware](#hardware-issues)
+  - [Raspberry Pi](#raspberry-pi)
+  - [Wio Terminal](#wio-terminal)
+  - [Virtual na Device (CounterFit)](#virtual-device-counterfit)
+- [Mga Isyu sa Connectivity](#connectivity-issues)
+  - [Koneksyon sa WiFi](#wifi-connection)
+  - [Mga Serbisyo sa Cloud](#cloud-services)
+  - [MQTT](#mqtt)
+- [Mga Isyu sa Sensor at Actuator](#sensor-and-actuator-issues)
+  - [Mga Grove Sensor](#grove-sensors)
+  - [Camera](#camera)
+  - [Mikropono at Speaker](#microphone-and-speaker)
+- [Mga Isyu sa Kapaligiran ng Development](#development-environment-issues)
+  - [VS Code](#vs-code)
+  - [Mga Python Virtual Environment](#python-virtual-environments)
+  - [Mga Dependency](#dependencies)
+- [Mga Isyu sa Performance](#performance-issues)
+- [Mga Karaniwang Mensahe ng Error](#common-error-messages)
+- [Humingi ng Tulong](#getting-help)
 
 ---
 
-## Mga Isyu sa Instalasyon
+## Mga Isyu sa Pag-install
 
-### Instalasyon ng Python
+### Pag-install ng Python
 
-#### Problema: Ang bersyon ng Python ay masyadong luma
-**Error:** `Kinakailangan ang Python 3.6 o mas mataas`
+#### Problema: Masyadong luma ang bersyon ng Python
+**Error:** `Python 3.6 or higher is required`
 
 **Solusyon:**
 1. I-download ang pinakabagong Python 3 mula sa [python.org](https://www.python.org/downloads/)
-2. Sa panahon ng instalasyon sa Windows, tiyakin na naka-check ang "Add Python to PATH"
-3. Beripikahin ang instalasyon:
+2. Sa pag-install sa Windows, lagyan ng tsek ang “Add Python to PATH”
+3. Tiyakin ang pag-install:
    ```bash
    python3 --version
    ```
 
-#### Problema: Maramihang bersyon ng Python ang nagdudulot ng salungatan
-**Sintomas:** Mali ang bersyon ng Python na tumatakbo, ang mga package ay naiinstall sa maling lokasyon
+#### Problema: Nagkakasalungatan ang maraming bersyon ng Python
+**Mga Sintomas:** Gumagana ang maling bersyon ng Python, o sa maling lokasyon nai-install ang mga package
 
 **Solusyon:**
-- **Windows:** Gamitin ang `py -3` sa halip na `python` upang ipatawag nang eksakto ang Python 3
-- **macOS/Linux:** Gamitin ang `python3` sa halip ng `python`
-- Palaging gumawa at gamitin ang mga virtual environment para sa mga proyekto
+- **Windows:** Gamitin ang `py -3` sa halip na `python` para tahasang tawagin ang Python 3
+- **macOS/Linux:** Gamitin ang `python3` sa halip na `python`
+- Palaging gumawa at gumamit ng mga virtual environment para sa mga proyekto
 
-#### Problema: Hindi mahanap ang utos na pip
-**Error:** `'pip' ay hindi kinikilala bilang internal o external na utos`
+#### Problema: Hindi makita ang command na pip
+**Error:** `'pip' is not recognized as an internal or external command`
 
 **Solusyon:**
 1. Subukan ang `pip3` sa halip na `pip`
 2. O gamitin ang `python -m pip` o `python3 -m pip`
-3. Siguraduhing ang Python ay nadagdag sa PATH (i-reinstall ang Python at tiyaking naka-check ang opsyon)
+3. Tiyaking naidagdag ang Python sa PATH (muling i-install ang Python at piliin ang opsyong ito)
 
 ### VS Code at mga Extension
 
 #### Problema: Hindi gumagana ang Pylance extension
-**Sintomas:** Walang Python IntelliSense, code completion, o type checking
+**Mga Sintomas:** Walang Python IntelliSense, pagkumpleto ng code, o pagsusuri ng uri
 
 **Solusyon:**
-1. Buksan ang VS Code Command Palette (`Ctrl+Shift+P` o `Cmd+Shift+P`)
-2. Patakbuhin ang "Python: Select Interpreter"
-3. Piliin ang tamang Python interpreter (virtual environment kung gumagamit)
+1. Buksan ang Command Palette ng VS Code (`Ctrl+Shift+P` o `Cmd+Shift+P`)
+2. Patakbuhin ang “Python: Select Interpreter”
+3. Piliin ang tamang Python interpreter (virtual environment kung gumagamit nito)
 4. I-reload ang window ng VS Code
 
-#### Problema: Hindi nadedetect ng VS Code ang virtual environment
-**Sintomas:** Mali ang napiling Python interpreter
+#### Problema: Hindi makita ng VS Code ang virtual environment
+**Mga Sintomas:** Maling Python interpreter ang napili
 
 **Solusyon:**
-1. Siguraduhing na-activate ang virtual environment sa terminal
-2. Buksan ang Command Palette at patakbuhin ang "Python: Select Interpreter"
-3. Piliin ang interpreter mula sa `.venv` na folder
-4. Tingnan ang status bar (ibaba kaliwa) kung nagpapakita ng tamang bersyon ng Python
+1. Tiyaking na-activate mo ang virtual environment sa terminal
+2. Buksan ang Command Palette at patakbuhin ang “Python: Select Interpreter”
+3. Piliin ang interpreter mula sa `.venv` folder
+4. Tingnan ang status bar (sa ibabang kaliwa) at tiyaking ipinapakita nito ang tamang bersyon ng Python
 
 ### PlatformIO (Wio Terminal)
 
-#### Problema: Nabibigo ang instalasyon ng PlatformIO
-**Error:** Iba't ibang error sa panahon ng instalasyon ng PlatformIO
+#### Problema: Nabibigo ang pag-install ng PlatformIO
+**Error:** Iba't ibang error habang ini-install ang PlatformIO
 
 **Solusyon:**
-1. Siguraduhing up to date ang VS Code
-2. I-install muna ang C/C++ extension
-3. I-restart ang VS Code pagkatapos ma-install ang PlatformIO
-4. Suriin ang iyong koneksyon sa internet (nagda-download ang PlatformIO ng malalaking file)
+1. Tiyaking napapanahon ang VS Code
+2. I-install muna ang extension na C/C++
+3. I-restart ang VS Code pagkatapos i-install ang PlatformIO
+4. Suriin ang iyong koneksyon sa internet (Nagda-download ang PlatformIO ng malalaking file)
 
-#### Problema: Hindi nadedetect ng PlatformIO ang board
-**Sintomas:** Hindi ma-upload ang code sa Wio Terminal
+#### Problema: Hindi makita ng PlatformIO ang board
+**Mga Sintomas:** Hindi makapag-upload ng code sa Wio Terminal
 
 **Solusyon:**
-1. Subukan ang ibang USB cable (may mga kable na charging lang)
+1. Sumubok ng ibang USB cable (pang-charge lang ang ilang cable)
 2. Tingnan ang Device Manager (Windows) o `ls /dev/tty*` (macOS/Linux)
-3. I-install o i-update ang USB driver
-4. Subukan ang ibang USB port
-5. I-slide nang mabilis nang dalawang beses ang power switch sa Wio Terminal para pumasok sa bootloader mode
+3. I-install o i-update ang mga USB driver
+4. Sumubok ng ibang USB port
+5. Mabilis na i-slide nang dalawang beses ang power switch sa Wio Terminal para pumasok sa bootloader mode
 
-#### Problema: Mga error sa compilation sa PlatformIO
+#### Problema: Mga error sa pag-compile sa PlatformIO
 **Error:** `fatal error: Arduino.h: No such file or directory`
 
 **Solusyon:**
-1. Tanggalin ang `.pio` na folder sa iyong proyekto
-2. Patakbuhin ang "PlatformIO: Rebuild" mula sa Command Palette
-3. Siguraduhing tama ang konfigurasyon ng board sa `platformio.ini`:
+1. Tanggalin ang `.pio` folder sa iyong proyekto
+2. Patakbuhin ang “PlatformIO: Rebuild” mula sa Command Palette
+3. Tiyaking `platformio.ini` may tamang configuration ng board:
    ```ini
    [env:seeed_wio_terminal]
    platform = atmelsam
@@ -117,31 +117,31 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
    framework = arduino
    ```
 
-### Grove Libraries
+### Mga Grove Library
 
 #### Problema: Nabibigo ang pag-import ng Grove library sa Raspberry Pi
 **Error:** `ModuleNotFoundError: No module named 'grove'`
 
 **Solusyon:**
-1. I-reinstall ang Grove libraries:
+1. Muling i-install ang mga Grove library:
    ```bash
    cd ~
    git clone https://github.com/Seeed-Studio/grove.py
    cd grove.py
    sudo pip3 install .
    ```
-2. Kung gumagamit ng virtual environment, maaaring kailanganin mong i-install nang global o kopyahin ang mga library
+2. Kung gumagamit ng virtual environment, maaaring kailanganing i-install ang mga ito sa buong system o kopyahin ang mga library
 3. Tiyaking naka-enable ang I2C: `sudo raspi-config nonint do_i2c 0`
 
-#### Problema: Hindi nadedetect ang Grove sensor
+#### Problema: Hindi makita ang Grove sensor
 **Error:** `IOError: [Errno 121] Remote I/O error`
 
 **Solusyon:**
-1. Suriin ang pisikal na koneksyon (siguraduhing tuluyang nakasaksak ang Grove cable)
+1. Suriin ang mga pisikal na koneksyon (tiyaking nakasaksak nang buo ang Grove cable)
 2. Tiyaking nakakonekta ang sensor sa tamang port (analog, digital, I2C, UART)
-3. Patakbuhin ang `i2cdetect -y 1` upang makita kung lumalabas ang device sa I2C bus
-4. Subukan ang ibang Grove cable
-5. Siguraduhin na maayos ang pagkakaupo ng Grove Base Hat sa Raspberry Pi GPIO pins
+3. Patakbuhin ang `i2cdetect -y 1` para makita kung lumalabas ang device sa I2C bus
+4. Sumubok ng ibang Grove cable
+5. Tiyaking nakalapat nang maayos ang Grove Base Hat sa mga GPIO pin ng Raspberry Pi
 
 ---
 
@@ -150,62 +150,62 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
 ### Raspberry Pi
 
 #### Problema: Hindi nagbo-boot ang Raspberry Pi
-**Sintomas:** Walang display, walang aktibidad ng LED, o rainbow screen
+**Mga Sintomas:** Walang display, walang aktibidad ng LED, o rainbow screen
 
 **Solusyon:**
-1. **Suriin ang power supply:** Gamitin ang opisyal na 5V 3A USB-C power supply para sa Pi 4
-2. **Mga isyu sa SD card:** 
-   - I-reformat ang SD card at i-install muli ang Raspberry Pi OS
-   - Subukan ang ibang SD card (gamitin ang mga rekomendadong brand)
-   - Siguraduhing maayos ang pagkasaksak ng SD card
-3. **Suriin ang HDMI connection:** Subukan ang parehong HDMI ports sa Pi 4, gamitin ang HDMI port na pinakamalapit sa power
+1. **Suriin ang power supply:** Gumamit ng opisyal na 5V 3A USB-C power supply para sa Pi 4
+2. **Mga problema sa SD card:** 
+   - I-format muli ang SD card at muling i-install ang Raspberry Pi OS
+   - Sumubok ng ibang SD card (gumamit ng mga inirerekomendang brand)
+   - Tiyaking naipasok nang maayos ang SD card
+3. **Suriin ang koneksyon ng HDMI:** Subukan ang dalawang HDMI port sa Pi 4; gamitin ang HDMI port na pinakamalapit sa power
 
 #### Problema: Hindi makapag-SSH sa Raspberry Pi
-**Sintomas:** Connection refused o timeout
+**Mga Sintomas:** Tinanggihan ang koneksyon o nag-time out
 
 **Solusyon:**
 1. I-enable ang SSH:
-   - Kapag nag-flash ng SD card gamit ang Raspberry Pi Imager, i-configure ang SSH sa advanced options
-   - O gumawa ng walang lamang file na pinangalanang `ssh` (walang extension) sa boot partition
+   - Kapag nag-flash ng SD card gamit ang Raspberry Pi Imager, i-configure ang SSH sa mga advanced na opsyon
+   - O gumawa ng walang lamang file na pinangalanang `ssh` (na walang extension) sa boot partition
 2. Hanapin ang IP address ng Pi:
    - Tingnan ang mga nakakonektang device sa iyong router
    - Gamitin ang `ping raspberrypi.local` (kung gumagana ang mDNS)
-   - Gamitin ang network scanning tools tulad ng `nmap` o Angry IP Scanner
+   - Gumamit ng mga tool sa pag-scan ng network gaya ng `nmap` o Angry IP Scanner
 3. Suriin ang network:
-   - Siguraduhing nasa parehong network ang Pi at ang iyong computer
-   - Subukang gumamit ng ethernet connection sa halip na WiFi
-4. Beripikahin ang username/password (default: username `pi`, password `raspberry`)
+   - Tiyaking nasa parehong network ng iyong computer ang Pi
+   - Subukan ang ethernet sa halip na WiFi
+4. Tiyakin ang username/at password (default: username `pi`, password `raspberry`)
 
-#### Problema: Hindi nare-recognize ang Grove Base Hat
-**Sintomas:** Hindi gumagana ang sensors, mga error sa I2C
+#### Problema: Hindi nakikilala ang Grove Base Hat
+**Mga Sintomas:** Hindi gumagana ang mga sensor, may mga error sa I2C
 
 **Solusyon:**
-1. Siguraduhing nakaupo nang maayos ang Base Hat sa lahat ng GPIO pins
-2. Suriin kung may mga baluktot na pin sa Pi o Base Hat
-3. I-enable ang I2C interface:
+1. Tiyaking nakalapat nang maayos ang Base Hat sa lahat ng GPIO pin
+2. Suriin kung may baluktot na pin sa Pi o Base Hat
+3. I-enable ang interface ng I2C:
    ```bash
    sudo raspi-config nonint do_i2c 0
    sudo reboot
    ```
-4. Beripikahin kung gumagana ang I2C: `i2cdetect -y 1`
+4. Tiyaking gumagana ang I2C: `i2cdetect -y 1`
 
-#### Problema: Mabagal ang pagtakbo ng Raspberry Pi
-**Sintomas:** Mabagal ang UI, matagal mag-responde
+#### Problema: Mabagal tumakbo ang Raspberry Pi
+**Mga Sintomas:** Mabagal na UI at tugon
 
 **Solusyon:**
-1. Suriin ang bilis ng SD card (gamitin ang Class 10 o mas mataas, o SSD sa pamamagitan ng USB)
-2. Magbakante ng espasyo sa disk: `df -h` para suriin, tanggalin ang mga hindi kailangan na file
-3. Bawasan ang GPU memory sa `raspi-config` kung hindi mabigat gamitin ang camera/display
+1. Suriin ang bilis ng SD card (gumamit ng Class 10 o mas mataas, o SSD sa pamamagitan ng USB)
+2. Magbakante ng espasyo sa disk: `df -h` para tingnan, magtanggal ng mga hindi kailangang file
+3. Bawasan ang GPU memory sa `raspi-config` kung hindi ginagamit ang camera/nang husto para sa display
 4. Isara ang mga hindi kailangang application
-5. Isaalang-alang ang pag-upgrade sa Pi 4 na may mas maraming RAM kung gamit ang Pi 3 o mas luma pa
+5. Pag-isipang mag-upgrade sa Pi 4 na may mas maraming RAM kung Pi 3 o mas luma ang gamit
 
 ### Wio Terminal
 
-#### Problema: Nanatiling blangko ang screen ng Wio Terminal
-**Sintomas:** Walang display output pagkatapos mag-upload ng code
+#### Problema: Blangkong-blangko ang screen ng Wio Terminal
+**Mga Sintomas:** Walang ipinapakita matapos mag-upload ng code
 
 **Solusyon:**
-1. Suriin kung ini-initialize ng code ang display (TFT_eSPI library)
+1. Tingnan kung ini-initialize ng code ang display (TFT_eSPI library)
 2. I-update ang firmware ng Wio Terminal mula sa [Seeed Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/)
 3. Idagdag ang code para sa pag-initialize ng display:
    ```cpp
@@ -214,74 +214,74 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
    tft.begin();
    tft.fillScreen(TFT_BLACK);
    ```
-4. Subukang i-upload ang example sketch mula sa PlatformIO para subukan ang hardware
+4. Subukang mag-upload ng halimbawang sketch mula sa PlatformIO para subukan ang hardware
 
 #### Problema: Hindi gumagana ang WiFi sa Wio Terminal
-**Sintomas:** Hindi makakonekta sa WiFi, mga error sa network
+**Mga Sintomas:** Hindi makakonekta sa WiFi, may mga error sa network
 
 **Solusyon:**
-1. **I-update ang WiFi firmware:** Sundin ang [Wio Terminal WiFi firmware update guide](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
-2. **Suriin ang WiFi credentials:** Siguraduhing tama ang SSID at password
-3. **WiFi band:** Suportado lamang ng Wio Terminal ang 2.4GHz WiFi (hindi 5GHz)
+1. **I-update ang firmware ng WiFi:** Sundin ang [gabay sa pag-update ng firmware ng WiFi ng Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/)
+2. **Suriin ang mga kredensyal ng WiFi:** Tiyaking tama ang SSID at password
+3. **WiFi band:** 2.4GHz WiFi lang ang sinusuportahan ng Wio Terminal (hindi ang 5GHz)
 4. **Lakas ng signal:** Lumapit sa router
-5. **Mga setting ng router:** Posibleng hindi gumana ang ilang enterprise/WPA-Enterprise networks
+5. **Mga setting ng router:** Maaaring hindi gumana ang ilang enterprise/WPA-Enterprise network
 
-#### Problema: Hindi nare-recognize ng computer ang Wio Terminal
-**Sintomas:** Hindi nade-detect ang USB device
+#### Problema: Hindi nakikilala ng computer ang Wio Terminal
+**Mga Sintomas:** Hindi makita ang USB device
 
 **Solusyon:**
-1. **Subukan ang ibang USB cable:** Gamitin ang data cable, hindi charging-only cable
-2. **Pumasok sa bootloader mode:** I-slide pababa ang power switch nang dalawang beses nang mabilis
-   - Dapat pulsing blue LED, lalabas ang device bilang "Arduino" sa Device Manager
-3. **I-install ang drivers (Windows):**
+1. **Sumubok ng ibang USB cable:** Gumamit ng data cable, hindi cable na pang-charge lang
+2. **Pumasok sa bootloader mode:** Mabilis na i-slide nang dalawang beses pababa ang power switch
+   - Dapat pumintig ang asul na LED at lumabas ang device bilang “Arduino” sa Device Manager
+3. **I-install ang mga driver (Windows):**
    - I-download at i-install ang [Seeed USB driver](https://wiki.seeedstudio.com/Driver_for_Seeeduino/)
-4. **Subukan ang ibang USB port:** Iwasan ang USB hubs, direktang koneksyon ang gamitin
-5. **I-update ang system USB drivers**
+4. **Sumubok ng ibang USB port:** Iwasan ang USB hub at direktang ikonekta
+5. **I-update ang mga USB driver ng system**
 
-#### Problema: Hindi gumagana ang mga sensors sa Wio Terminal
-**Sintomas:** Hindi nagbabasa ng data ang mga Grove sensors
+#### Problema: Hindi gumagana ang mga sensor sa Wio Terminal
+**Mga Sintomas:** Hindi nakakabasa ng data ang mga Grove sensor
 
 **Solusyon:**
-1. Suriin ang koneksyon ng Grove cable
-2. Tiyaking tama ang ginagamit na Grove port (kaliwa o kanan)
-3. Isama ang tamang mga library para sa sensor
-4. Suriin ang mga pangangailangan sa kuryente ng sensor
-5. Subukan ang sensor gamit ang example code mula sa library
+1. Suriin ang mga koneksyon ng Grove cable
+2. Tiyaking ginagamit mo ang tamang Grove port (kaliwa o kanan)
+3. Isama ang mga tamang library para sa sensor
+4. Suriin ang mga kinakailangan sa power ng sensor
+5. Subukan ang sensor gamit ang halimbawang code mula sa library
 
-### Virtual Device (CounterFit)
+### Virtual na Device (CounterFit)
 
 #### Problema: Hindi nagsisimula ang CounterFit app
-**Error:** Iba't ibang Python error kapag sinimulan ang CounterFit
+**Error:** Iba't ibang Python error kapag sinisimulan ang CounterFit
 
 **Solusyon:**
-1. Siguraduhing activated ang virtual environment
-2. I-install o i-reinstall ang CounterFit:
+1. Tiyaking naka-activate ang virtual environment
+2. I-install ang/muling i-install ang CounterFit:
    ```bash
    pip install CounterFit
    ```
-3. Suriin kung hindi pa nagagamit ang port 5000:
+3. Tiyaking hindi ginagamit ang port 5000:
    - Windows: `netstat -ano | findstr :5000`
    - macOS/Linux: `lsof -i :5000`
-4. Patayin ang proseso na gumagamit ng port 5000 o gumamit ng ibang port:
+4. Itigil ang prosesong gumagamit ng port 5000 o gumamit ng ibang port:
    ```bash
    counterfit --port 5001
    ```
 
-#### Problema: Hindi makakonekta sa CounterFit mula sa code
-**Error:** Connection refused o timeout
+#### Problema: Hindi makakonekta ang code sa CounterFit
+**Error:** Tinanggihan ang koneksyon o nag-time out
 
 **Solusyon:**
-1. Beripikahin na tumatakbo ang CounterFit: Buksan ang browser sa `http://127.0.0.1:5000`
-2. Suriin ang connection URL sa code kung tugma sa address ng CounterFit
-3. Siguraduhing hindi hinaharang ng firewall ang koneksyon
-4. Subukang i-restart ang parehong CounterFit app at ang iyong code
+1. Tiyaking tumatakbo ang CounterFit: Buksan sa browser ang `http://127.0.0.1:5000`
+2. Tiyaking tugma ang URL ng koneksyon sa code sa address ng CounterFit
+3. Tiyaking hindi hinaharangan ng firewall ang koneksyon
+4. Subukang i-restart ang CounterFit app at ang iyong code
 
 #### Problema: Hindi lumalabas ang mga sensor sa CounterFit
-**Sintomas:** Hindi lumalabas sa CounterFit UI ang mga sensor na ginawa
+**Mga Sintomas:** Hindi lumalabas sa UI ng CounterFit ang mga ginawang sensor
 
 **Solusyon:**
-1. Gumawa ng mga sensor sa CounterFit UI bago patakbuhin ang code
-2. I-refresh ang pahina ng browser
+1. Gumawa ng mga sensor sa UI ng CounterFit bago patakbuhin ang code
+2. I-refresh ang pahina sa browser
 3. Tiyaking tugma ang uri ng sensor sa inaasahan ng code
 4. I-clear ang cache ng browser
 
@@ -291,136 +291,137 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
 
 ### Koneksyon sa WiFi
 
-#### Problema: Hindi makakonekta ang device sa WiFi
-**Sintomas:** Connection timeout, nabigong authentication
+#### Problema: Hindi makakonekta sa WiFi ang device
+**Mga Sintomas:** Nag-time out ang koneksyon, nabigo ang pagpapatotoo
 
 **Solusyon:**
 1. **Suriin ang SSID at password:** Tiyaking tama ang mga kredensyal
-2. **WiFi band:** Karamihan sa mga IoT device ay sumusuporta lamang sa 2.4GHz (hindi 5GHz)
+2. **WiFi band:** 2.4GHz lang ang sinusuportahan ng karamihan sa mga IoT device (hindi ang 5GHz)
 3. **Mga setting ng router:**
-   - I-disable ang AP isolation kung naka-enable
-   - Gumamit ng WPA2-PSK na seguridad (iwasan ang WPA3, WEP, o open networks)
+   - I-disable ang AP isolation kung naka-enable ito
+   - Gumamit ng seguridad na WPA2-PSK (iwasan ang WPA3, WEP, o mga bukas na network)
    - Tiyaking naka-enable ang DHCP
-4. **Mga nakatagong network:** Kung naka-hide ang SSID, maaaring kailanganin itong i-configure nang hayagan
+4. **Mga nakatagong network:** Kung nakatago ang SSID, maaaring kailangan mo itong i-configure nang tahasan
 5. **Lakas ng signal:** Ilapit ang device sa router
-6. **Interference:** Ang iba pang mga device, microwave, o mga pader ay maaaring magdulot ng interference
+6. **Interference:** Maaaring magdulot ng interference ang ibang device, microwave, o mga dingding
 
-#### Problema: Madalas nawawala ang koneksyon sa WiFi
-**Sintomas:** Paminsan-minsang pagkakakonekta
+#### Problema: Madalas na napuputol ang koneksyon sa WiFi
+**Mga Sintomas:** Pabagu-bagong connectivity
 
 **Solusyon:**
-1. Suriin ang katatagan ng router at isaalang-alang ang pag-reboot
+1. Suriin ang katatagan ng router at pag-isipang i-reboot ito
 2. I-update ang firmware ng device
 3. Gumamit ng static IP sa halip na DHCP
-4. Bawasan ang layo sa router o magdagdag ng WiFi extender
-5. Suriin ang interference mula sa ibang mga device
-6. Siguraduhin na sapat ang power supply (lalo na para sa Raspberry Pi)
+4. Ilapit ang device sa router o magdagdag ng WiFi extender
+5. Suriin kung may interference mula sa ibang device
+6. Tiyaking sapat ang power supply (lalo na para sa Raspberry Pi)
 
-### Mga Cloud Service
+### Mga Serbisyo sa Cloud
 
 #### Problema: Hindi makakonekta sa Azure IoT Hub
-**Error:** Nabigong authentication, connection refused
+**Error:** Nabigo ang pagpapatotoo, tinanggihan ang koneksyon
 
 **Solusyon:**
-1. **Beripikahin ang mga kredensyal:**
-   - Suriin kung tama ang connection string
-   - Tiyaking walang mga dagdag na espasyo o line breaks sa connection string
-2. **Suriin ang pagrerehistro ng device:** Kailangang nakarehistro ang device sa IoT Hub
-3. **Firewall/proxy:** Tiyaking pinapayagan ng outbound MQTT (port 8883) o HTTPS (port 443)
-4. **Rehiyon ng IoT Hub:** Siguraduhing tumatakbo ang IoT Hub at hindi nasa ibang rehiyon na nagdudulot ng latency
-5. **Quota limits:** Suriin kung naabot na ang mga limitasyon ng free tier
+1. **Tiyakin ang mga kredensyal:**
+   - Tiyaking tama ang connection string
+   - Tiyaking walang sobrang espasyo o line break sa connection string
+2. **Suriin ang pagpaparehistro ng device:** Dapat nakarehistro ang device sa IoT Hub
+3. **Firewall/proxy:** Tiyaking pinapayagan ang papalabas na MQTT sa (port 8883) o HTTPS sa (port 443) koneksyon
+4. **Rehiyon ng IoT Hub:** Tiyaking tumatakbo ang IoT Hub at wala ito sa ibang rehiyong nagdudulot ng latency
+5. **Mga limitasyon ng quota:** Tingnan kung nalampasan na ang mga limitasyon ng libreng tier
 6. **Subukan ang koneksyon:**
    ```bash
    az iot hub device-identity show-connection-string --hub-name YourIoTHub --device-id YourDevice
    ```
 
 #### Problema: Hindi nagti-trigger ang Azure Functions
-**Sintomas:** Naipapadala ang mga mensahe ngunit hindi tumatakbo ang function
+**Mga Sintomas:** Naipadala ang mga mensahe pero hindi tumatakbo ang function
 
 **Solusyon:**
-1. Suriin kung tumatakbo ang Function App (hindi naka-stop)
-2. Beripikahin ang connection string sa Function App settings
+1. Tiyaking tumatakbo ang Function App (hindi ito nakahinto)
+2. Tiyakin ang connection string sa mga setting ng Function App
 3. Tingnan ang mga log ng function sa Azure Portal
-4. Siguraduhing tama ang konfigurasyon ng Event Hub compatible endpoint
-5. Tiyaking tugma ang format ng mensahe sa inaasahan ng function
-6. Suriin ang Function App service plan (consumption vs. dedicated)
+4. Tiyaking na-configure nang tama ang endpoint na tugma sa Event Hub
+5. Tiyaking tumutugma ang format ng mensahe sa inaasahan ng function
+6. Suriin ang service plan ng Function App (consumption kumpara sa dedicated)
 
 ### MQTT
-#### Problem: Nabibigo ang MQTT connection
-**Error:** Connection refused, authentication failed
 
-**Solution:**
-1. **Broker address:** Tiyaking tama ang URL/IP ng broker
-2. **Port:** Suriin ang numero ng port (1883 para sa unencrypted, 8883 para sa TLS)
-3. **Authentication:** Tiyaking tama ang username/password kung kinakailangan
-4. **TLS/SSL:** Siguraduhing valid at pinagkakatiwalaan ang mga sertipiko
-5. **Firewall:** Suriing hindi na-block ang port
-6. **Test gamit ang MQTT client:** Gamitin ang MQTT Explorer o mosquitto_pub/sub para subukan
+#### Problema: Nabibigo ang koneksyon sa MQTT
+**Error:** Tinanggihan ang koneksyon, nabigo ang pagpapatotoo
 
-#### Problem: Hindi natatanggap ang MQTT messages
-**Symptoms:** Nai-publish ang mga mensahe ngunit hindi natatanggap ng mga subscriber
+**Solusyon:**
+1. **Address ng broker:** Tiyaking tama ang URL ng broker/at IP
+2. **Port:** Suriin ang numero ng port (1883 para sa hindi naka-encrypt, 8883 para sa TLS)
+3. **Pagpapatotoo:** Tiyaking tama ang username/at password kung kailangan
+4. **TLS/SSL:** Tiyaking wasto at pinagkakatiwalaan ang mga certificate
+5. **Firewall:** Tiyaking hindi naka-block ang port
+6. **Subukan gamit ang MQTT client:** Gamitin ang MQTT Explorer o mosquitto_pub/sub para subukan
 
-**Solution:**
-1. **Topic names:** Tiyakin na tumutugma ang subscriber topic sa publisher topic ng eksakto
-2. **QoS level:** Subukan ang QoS 1 o 2 imbes na 0
-3. **Wildcards:** Suriin na tama ang paggamit ng topic wildcards (`+` para sa single level, `#` para sa multi-level)
-4. **Retained messages:** Maaaring i-set ng publisher ang retain flag upang mapanatili ang huling mensahe
-5. **Connection timing:** Siguraduhing nakakonekta ang subscriber bago i-publish ang mga mensahe
+#### Problema: Hindi natatanggap ang mga mensahe ng MQTT
+**Mga sintomas:** Nai-publish ang mga mensahe pero hindi natatanggap ng mga subscriber
+
+**Solusyon:**
+1. **Mga pangalan ng topic:** Tiyaking eksaktong tumutugma ang topic ng subscriber sa topic ng publisher
+2. **Antas ng QoS:** Subukan ang QoS 1 o 2 sa halip na 0
+3. **Mga wildcard:** Tiyaking tama ang paggamit ng mga wildcard sa topic (`+` para sa iisang antas, `#` para sa maraming antas)
+4. **Mga retained na mensahe:** Maaaring itakda ng publisher ang retain flag para panatilihin ang pinakahuling mensahe
+5. **Oras ng koneksyon:** Tiyaking kumonekta ang subscriber bago i-publish ang mga mensahe
 
 ---
 
 ## Mga Isyu sa Sensor at Actuator
 
-### Grove Sensors
+### Mga Grove Sensor
 
-#### Problem: Mali ang binabalik na values ng sensor
-**Symptoms:** Mga basang 0, -1, o mga walang katuturang values
+#### Problema: Nagbabalik ng maling mga value ang sensor
+**Mga sintomas:** Ang mga pagbasa ay 0, -1, o walang katuturan
 
-**Solution:**
-1. **Suriin ang mga koneksyon:** Siguraduhing maayos na nakakabit ang sensor
+**Solusyon:**
+1. **Suriin ang mga koneksyon:** Tiyaking nakakonekta nang tama ang sensor
 2. **Tamang port:** Tiyaking nasa tamang uri ng port ang sensor:
-   - Analog sensors → Analog ports (A0, A2, A4)
-   - Digital sensors → Digital ports (D5, D16, D18, atbp.)
-   - I2C sensors → I2C ports
-3. **Calibration:** May ilang sensor na nangangailangan ng kalibrasyon (soil moisture, light)
-4. **Power cycle:** Idiskonekta at ikonekta muli ang sensor
-5. **Sensor datasheet:** Suriin ang mga detalye at pangangailangan ng sensor
+   - Mga analog sensor → Mga analog port (A0, A2, A4)
+   - Mga digital sensor → Mga digital port (D5, D16, D18, atbp.)
+   - Mga I2C sensor → Mga I2C port
+3. **Pagkakalibrate:** Kailangang i-calibrate ang ilang sensor (halumigmig ng lupa, liwanag)
+4. **I-power cycle:** Idiskonekta at muling ikonekta ang sensor
+5. **Datasheet ng sensor:** Suriin ang mga espesipikasyon at kinakailangan ng sensor
 
-#### Problem: Laging basa ang capacitive soil moisture sensor
-**Symptoms:** Mataas ang basang value ng sensor kahit tuyo
+#### Problema: Palaging basa ang nababasa ng capacitive soil moisture sensor
+**Mga sintomas:** Mataas na halumigmig ang nababasa ng sensor kahit tuyo
 
-**Solution:**
-1. **Kailangang kalibrasyon:** Nangangailangan ng kalibrasyon ang mga soil sensor:
-   - Basahin ang value sa hangin (dry baseline)
-   - Basahin ang value sa tubig (wet baseline)
-   - I-map ang mga reading sa pagitan ng mga ito
-2. **Suriin ang coating ng sensor:** Maaaring masira ang coating ng moisture sensor
-3. **Pagkakalagay:** Siguraduhing nakausli nang husto ang sensor sa lupa
+**Solusyon:**
+1. **Kailangan ng pagkakalibrate:** Kailangang i-calibrate ang mga soil sensor:
+   - Basahin ang value sa hangin (batayang sukat kapag tuyo)
+   - Basahin ang value sa tubig (batayang sukat kapag basa)
+   - Itapat ang mga pagbasa sa pagitan ng mga value na ito
+2. **Suriin ang patong ng sensor:** Maaaring masira ang mga moisture sensor kapag napinsala ang patong
+3. **Pagkakalagay:** Tiyaking lubusang nakabaon sa lupa ang sensor
 
-#### Problem: Mali ang reading ng temperature/humidity sensor
-**Symptoms:** Mali ang ipinapakitang temperatura o humidity ng DHT11/DHT22
+#### Problema: Temperatura/mali ang mga pagbasa ng humidity sensor
+**Mga sintomas:** DHT11/mali ang ipinapakitang temperatura o humidity ng DHT22
 
-**Solution:**
-1. **Pagkakapalagay ng sensor:** Iwasan ang direktang sikat ng araw, pinagmumulan ng init, o hangin
-2. **Warm-up time:** Bigyan ng 2 segundo ang sensor pagkatapos ng power-on bago magbasa
-3. **Frequency ng pagbabasa:** Kailangan ng DHT sensors ng pagitan ng huling pagbabasa (hindi bababa sa 2 segundo)
-4. **Suriin ang condensation:** Maaaring makaapekto sa mga reading
-5. **Kalidad ng sensor:** Mas mababa ang accuracy ng DHT11 kumpara sa DHT22
+**Solusyon:**
+1. **Pagkakalagay ng sensor:** Iwasan ang direktang sikat ng araw, mga pinagmumulan ng init, o daloy ng hangin
+2. **Oras ng pag-init:** Maghintay nang 2 segundo pagkatapos buksan ang kuryente bago bumasa
+3. **Dalas ng pagbasa:** Kailangan ng mga DHT sensor ng pagitan ng bawat pagbasa (hindi bababa sa 2 segundo)
+4. **Suriin kung may namuong kondensasyon:** Maaari itong makaapekto sa mga pagbasa
+5. **Kalidad ng sensor:** Hindi kasing-tumpak ng DHT22 ang DHT11
 
-### Camera
+### Kamera
 
-#### Problem: Hindi nade-detect ang kamera sa Raspberry Pi
+#### Problema: Hindi natutukoy ang kamera sa Raspberry Pi
 **Error:** `mmal: mmal_vc_component_create: failed to create component 'vc.ril.camera'`
 
-**Solution:**
-1. **I-enable ang camera interface:**
+**Solusyon:**
+1. **Paganahin ang interface ng kamera:**
    ```bash
    sudo raspi-config
    ```
    Pumunta sa Interface Options → Camera → Enable
-2. **Suriin ang ribbon cable:** Siguraduhing maayos na naipasok ang camera cable
-   - Nakaharap sa USB ports ng Pi Zero ang asul na bahagi
-   - Nakaharap palayo sa USB ports ng Pi 4 ang asul na bahagi
+2. **Suriin ang ribbon cable:** Tiyaking naipasok nang tama ang cable ng kamera
+   - Nakaharap ang asul na bahagi sa mga USB port sa Pi Zero
+   - Nakaharap palayo sa mga USB port ang asul na bahagi sa Pi 4
 3. **I-update ang firmware:**
    ```bash
    sudo apt update
@@ -432,37 +433,37 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
    raspistill -o test.jpg
    ```
 
-#### Problem: Mababa ang kalidad ng camera images
-**Symptoms:** Malabo, madilim, o mapurol ang mga larawan
+#### Problema: Mahina ang kalidad ng mga larawan ng kamera
+**Mga sintomas:** Malabo, madilim, o mapusyaw ang mga larawan
 
-**Solution:**
-1. **Focus:** Alisin ang protective film sa lens, ayusin ang focus kung maaaring i-adjust
-2. **Ilaw:** Siguraduhing sapat ang ilaw
-3. **Camera settings:** Ayusin ang exposure, ISO, white balance sa code
-4. **Katatagan:** Panatilihing matatag ang camera, gumamit ng tripod kung kailangan
-5. **Resolution:** Huwag lumabis sa maximum na resolution ng kamera
+**Solusyon:**
+1. **Pokus:** Alisin ang proteksiyon na pelikula sa lente at ayusin ang pokus kung maaari
+2. **Ilaw:** Tiyaking sapat ang liwanag
+3. **Mga setting ng kamera:** Isaayos sa code ang exposure, ISO, at white balance
+4. **Katatagan:** Panatilihing hindi gumagalaw ang kamera; gumamit ng tripod kung kailangan
+5. **Resolusyon:** Huwag lumampas sa pinakamataas na resolusyon ng kamera
 
-### Microphone at Speaker
+### Mikropono at Speaker
 
-#### Problem: Walang audio input/output
-**Symptoms:** Hindi nakakarecord ang mikropono, hindi tumutugtog ang speaker
+#### Problema: Walang audio input/output
+**Mga sintomas:** Hindi nagre-record ang mikropono, hindi nagpapatugtog ang speaker
 
-**Solution:**
-1. **Suriin ang mga koneksyon:** Tiyaking maayos nakakabit ang mga audio device
+**Solusyon:**
+1. **Suriin ang mga koneksyon:** Tiyaking nakakonekta nang tama ang mga audio device
 2. **Subukan ang hardware:**
    - Speaker: `speaker-test -t wav -c 2`
-   - Mikropono: `arecord -l` para makita, `arecord test.wav` para mag-record
-3. **Volume settings:** Suriin at ayusin ang volume:
+   - Mikropono: `arecord -l` para ilista, `arecord test.wav` para mag-record
+3. **Mga setting ng volume:** Suriin at isaayos ang volume:
    ```bash
    alsamixer
    ```
-4. **Piliin ang audio device:** Itakda ang tamang audio device sa code
-5. **Driver issues:** I-update ang ALSA o i-reinstall ang audio drivers
+4. **Pumili ng audio device:** Tukuyin sa code ang tamang audio device
+5. **Mga isyu sa driver:** I-update ang ALSA o muling i-install ang mga audio driver
 
-#### Problem: Hindi gumagana ang ReSpeaker hat
-**Symptoms:** Hindi nade-detect ang audio device
+#### Problema: Hindi gumagana ang ReSpeaker hat
+**Mga sintomas:** Hindi natutukoy ang audio device
 
-**Solution:**
+**Solusyon:**
 1. **I-install ang mga driver:**
    ```bash
    git clone https://github.com/HinTak/seeed-voicecard
@@ -470,283 +471,283 @@ Ang gabay na ito ay tutulong sa iyo na lutasin ang mga karaniwang problema kapag
    sudo ./install.sh
    sudo reboot
    ```
-2. **Suriin ang installation:** Dapat makita ang ReSpeaker gamit ang `arecord -l`
-3. **I-update ang firmware:** Kailangan ng ilang bersyon ng Pi OS ng pag-update ng driver
-4. **Suriin ang pagkakakabit:** Siguraduhing maayos ang pagkakabit ng hat sa mga GPIO pins
+2. **Suriin ang instalasyon:** `arecord -l` dapat nakalista ang ReSpeaker
+3. **I-update ang firmware:** Kailangan ng mga update sa driver ng ilang bersyon ng Pi OS
+4. **Suriin kung maayos ang pagkakakabit:** Tiyaking maayos na nakakonekta ang hat sa mga GPIO pin
 
 ---
 
-## Mga Isyu sa Development Environment
+## Mga Isyu sa Kapaligiran ng Pag-develop
 
 ### VS Code
 
-#### Problem: Hindi awtomatikong naga-activate ang virtual environment sa terminal
-**Symptoms:** Nagbubukas ang terminal pero hindi naka-activate ang venv
+#### Problema: Hindi awtomatikong naa-activate ang virtual environment sa terminal
+**Mga sintomas:** Bumubukas ang terminal pero hindi naa-activate ang venv
 
-**Solution:**
+**Solusyon:**
 1. **Itakda ang Python interpreter:** Command Palette → "Python: Select Interpreter" → Piliin ang venv
 2. **I-restart ang VS Code** pagkatapos pumili ng interpreter
-3. **Suriin ang mga setting:** Sa `settings.json`, idagdag:
+3. **Suriin ang mga setting:** Sa `settings.json`, idagdag ang:
    ```json
    "python.terminal.activateEnvironment": true
    ```
 
-#### Problem: Hindi tumatakbo ang code sa device
-**Symptoms:** Tumatakbo ang code pero walang nangyayari sa device
+#### Problema: Hindi tumatakbo ang code sa device
+**Mga sintomas:** Tumatakbo ang code pero walang nangyayari sa device
 
-**Solution:**
-1. **Tiyaking naka-save ang code** (tingnan ang tuldok sa tab ng file)
-2. **Suriin kung anong Python ang tumatakbo:** `which python` o `where python`
-3. **Para sa Wio Terminal:** Siguraduhing na-upload ang code gamit ang PlatformIO (pindutin ang upload button)
-4. **Para sa Raspberry Pi:** SSH sa Pi at patakbuhin dito ang code
-5. **Tingnan ang output window** para sa mga error
+**Solusyon:**
+1. **Tiyaking nai-save ang code** (tingnan kung may tuldok sa tab ng file)
+2. **Suriin kung aling Python ang tumatakbo:** `which python` o `where python`
+3. **Para sa Wio Terminal:** Tiyaking na-upload ang code sa pamamagitan ng PlatformIO (i-click ang upload button)
+4. **Para sa Raspberry Pi:** Mag-SSH sa Pi at patakbuhin doon ang code
+5. **Suriin ang output window** kung may mga error
 
-#### Problem: Hindi nagpapakita ng library functions ang IntelliSense
-**Symptoms:** Walang autocomplete para sa mga imported modules
+#### Problema: Hindi ipinapakita ng IntelliSense ang mga function ng library
+**Mga sintomas:** Walang awtomatikong pagkumpleto para sa mga na-import na module
 
-**Solution:**
-1. Siguraduhing naka-install ang library sa kasalukuyang environment
-2. I-reload ang VS Code window
+**Solusyon:**
+1. Tiyaking naka-install ang library sa kasalukuyang environment
+2. I-reload ang window ng VS Code
 3. Tiyaking tama ang Python interpreter
-4. Mag-install ng type stubs kung mayroon: `pip install types-<library-name>`
+4. I-install ang mga type stub kung mayroon: `pip install types-<library-name>`
 
-### Python Virtual Environments
+### Mga Python Virtual Environment
 
-#### Problem: Hindi makagawa ng virtual environment
+#### Problema: Hindi makagawa ng virtual environment
 **Error:** `The virtual environment was not created successfully`
 
-**Solution:**
+**Solusyon:**
 1. **I-install ang venv module:**
    - Ubuntu/Debian: `sudo apt install python3-venv`
-   - macOS: Kasama na dapat ito sa Python
-   - Windows: I-reinstall ang Python kasama lahat ng components
-2. **Suriin ang Python installation:** Tiyaking maayos ang pagkaka-install ng Python
-3. **Gamitin ang buong path:** Subukang `python3 -m venv .venv` gamit ang eksaktong tawag sa python3
+   - macOS: Dapat kasama ito sa Python
+   - Windows: I-install muli ang Python kasama ang lahat ng bahagi
+2. **Suriin ang instalasyon ng Python:** Tiyaking naka-install nang tama ang Python
+3. **Gamitin ang buong path:** Subukan ang `python3 -m venv .venv` na may tahasang pagtawag sa python3
 
-#### Problem: Mga packages na-install sa maling lokasyon
-**Symptoms:** Import error pagkatapos mag-install ng package
+#### Problema: Na-install ang mga package sa maling lokasyon
+**Mga sintomas:** May import error pagkatapos mag-install ng package
 
-**Solution:**
-1. **Tiyaking naka-activate ang venv:** Dapat nagpapakita sa prompt ang `(.venv)`
-2. **Suriin ang lokasyon ng pip:** `which pip` ay dapat tumuro sa `.venv/bin/pip`
-3. **I-reinstall sa venv:** I-activate ang venv, pagkatapos ay `pip install <package>`
-4. **Huwag gumamit ng sudo sa pip** sa loob ng virtual environment
+**Solusyon:**
+1. **Tiyaking naka-activate ang venv:** Dapat ipakita ng command prompt ang `(.venv)`
+2. **Suriin ang lokasyon ng pip:** `which pip` dapat tumuro sa `.venv/bin/pip`
+3. **Muling i-install sa venv:** I-activate ang venv, saka `pip install <package>`
+4. **Huwag gumamit ng sudo sa pip** sa virtual environment
 
-#### Problem: Hindi portable ang virtual environment
-**Symptoms:** Hindi gumagana ang venv matapos ilipat o sa ibang computer
+#### Problema: Hindi portable ang virtual environment
+**Mga sintomas:** Hindi gumagana ang venv pagkatapos ilipat o gamitin sa ibang computer
 
-**Solution:**
-1. **Huwag ilipat ang venv:** Burahin at gumawa muli sa bagong lokasyon
+**Solusyon:**
+1. **Huwag ilipat ang mga venv:** Burahin at muling likhain sa bagong lokasyon
 2. **Gamitin ang requirements.txt:**
    ```bash
    pip freeze > requirements.txt
    pip install -r requirements.txt
    ```
-3. **Gumawa muli ng venv:**
+3. **Muling likhain ang venv:**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate  # o activate.bat sa Windows
+   source .venv/bin/activate  # or activate.bat on Windows
    pip install -r requirements.txt
    ```
 
-### Dependencies
+### Mga Dependency
 
-#### Problem: Nabibigo ang pag-install ng package
-**Error:** Iba't ibang pip errors habang nag-iinstall
+#### Problema: Nabibigo ang pag-install ng package
+**Error:** Iba't ibang error ng pip habang nag-i-install
 
-**Solution:**
+**Solusyon:**
 1. **I-update ang pip:**
    ```bash
    pip install --upgrade pip
    ```
-2. **I-install ang build tools:**
+2. **I-install ang mga build tool:**
    - Ubuntu/Debian: `sudo apt install build-essential python3-dev`
    - macOS: `xcode-select --install`
    - Windows: I-install ang Visual Studio Build Tools
 3. **Suriin ang koneksyon sa internet**
 4. **Subukan ang ibang package index:** `pip install --index-url https://pypi.org/simple/ <package>`
-5. **Mag-install ng specific na bersyon:** `pip install <package>==<version>`
+5. **Mag-install ng partikular na bersyon:** `pip install <package>==<version>`
 
-#### Problem: Conflict sa dependency
+#### Problema: Nagkakasalungatan ang mga dependency
 **Error:** `ERROR: pip's dependency resolver does not currently take into account all the packages that are installed`
 
-**Solution:**
+**Solusyon:**
 1. **Gumamit ng bagong virtual environment** para sa bawat proyekto
-2. **I-update ang mga packages:** `pip install --upgrade <package>`
-3. **Suriin ang requirements:** Gumamit ng `pip check` para makita ang mga conflict
-4. **Mag-install ng compatible na bersyon:** Magtakda ng version ranges sa requirements.txt
+2. **I-update ang mga package:** `pip install --upgrade <package>`
+3. **Suriin ang mga kinakailangan:** Gamitin ang `pip check` para matukoy ang mga salungatan
+4. **Mag-install ng mga katugmang bersyon:** Tumukoy ng mga hanay ng bersyon sa requirements.txt
 
 ---
 
-## Mga Isyu sa Performance
+## Mga Isyu sa Pagganap
 
-### Problem: Mabagal tumakbo ang code
-**Symptoms:** Mga delay, timeout, hindi tumutugon
+### Problema: Mabagal tumakbo ang code
+**Mga sintomas:** Mga pagkaantala, timeout, hindi tumutugon na kilos
 
-**Solution:**
-1. **Bawasan ang frequency ng pagbabasa sa sensor:** Huwag basahin nang masyadong madalas
-2. **I-optimize ang loops:** Iwasan ang busy-waiting, gumamit ng sleep() o delay
-3. **Mga isyu sa memorya:**
+**Solusyon:**
+1. **Bawasan ang dalas ng pagbasa ng sensor:** Huwag masyadong madalas magbasa ng mga sensor
+2. **I-optimize ang mga loop:** Iwasan ang busy-waiting, gumamit ng sleep() o mga pagkaantala
+3. **Mga isyu sa memory:**
    - Isara ang mga hindi kailangang application
-   - Palayain ang espasyo sa storage
-   - Monitor gamit ang `top` o `htop` sa Pi
+   - Magbakante ng espasyo sa storage
+   - Subaybayan gamit ang `top` o `htop` sa Pi
 4. **Bilis ng SD card:** Gumamit ng mas mabilis na SD card o SSD para sa Raspberry Pi
-5. **Delay sa network:** Gumamit ng async operations para sa network calls
+5. **Mga pagkaantala sa network:** Gumamit ng mga async operation para sa mga network call
 
-### Problem: Mga error na out of memory
-**Error:** `MemoryError` o pag-hang ng system
+### Problema: Mga error na ubos na ang memory
+**Error:** `MemoryError` o nagyeyelo ang system
 
-**Solution:**
+**Solusyon:**
 1. **Para sa Raspberry Pi:**
    - Isara ang mga hindi kailangang application
-   - Palakihin ang swap space
-   - Gumamit ng mas magaan na OS (Lite version)
-   - Mag-upgrade ng RAM (meron ang Pi 4 ng 2/4/8GB options)
+   - Dagdagan ang swap space
+   - Gumamit ng mas magaang OS (Lite na bersyon)
+   - Dagdagan ang RAM (May 2/4/at 8GB na opsyon ang Pi 4)
 2. **Para sa Wio Terminal:**
-   - Bawasan ang buffer sizes
-   - Gumamit ng mas maliit na mga imahe
-   - I-optimize ang paggamit ng strings
-   - Suriin ang memory leaks (mga hindi nailalabas na memorya)
+   - Bawasan ang laki ng buffer
+   - Gumamit ng mas maliliit na larawan
+   - I-optimize ang paggamit ng string
+   - Suriin kung may memory leak (memory na hindi nailalabas)
 
-### Problem: Pagkawala o pagkasira ng data
-**Symptoms:** Nawawalang mga mensahe, nasisirang mga files
+### Problema: Nawawala o nasisira ang data
+**Mga sintomas:** Nawawalang mga mensahe, sirang mga file
 
-**Solution:**
+**Solusyon:**
 1. **Mga isyu sa SD card:**
-   - Gumamit ng kalidad na SD cards (iwasan ang mura/peke)
-   - Regular na backups
-   - Malinis na shutdown (huwag basta tanggalin ang power)
-2. **Buffer overflow:** Palakihin ang mga buffer sizes sa code
-3. **Kalidad ng network:** Mag-implement ng retry logic at error handling
-4. **Quality of Service:** Gumamit ng MQTT QoS 1 o 2 para sa mahahalagang mensahe
+   - Gumamit ng de-kalidad na mga SD card (iwasan ang mumurang/peke)
+   - Regular na mag-backup
+   - Maayos na pag-shutdown (huwag bunutin ang power)
+2. **Pag-apaw ng buffer:** Dagdagan ang laki ng buffer sa code
+3. **Pagiging maaasahan ng network:** Magpatupad ng retry logic at paghawak ng error
+4. **Kalidad ng Serbisyo:** Gamitin ang MQTT QoS 1 o 2 para sa mahahalagang mensahe
 
 ---
 
-## Mga Karaniwang Error Messages
+## Mga Karaniwang Mensahe ng Error
 
 ### `ModuleNotFoundError: No module named 'X'`
-**Cause:** Hindi naka-install ang package o hindi naka-activate ang virtual environment
+**Sanhi:** Hindi naka-install ang package o hindi naka-activate ang virtual environment
 
-**Solution:**
+**Solusyon:**
 ```bash
 pip install X
 ```
-Siguraduhing naka-activate muna ang virtual environment.
+Tiyaking naka-activate muna ang virtual environment.
 
 ### `Permission denied` sa Linux/macOS
-**Cause:** Kailangan ng mataas na pahintulot o isyu sa mga permission ng file
+**Sanhi:** Kailangan ng mas mataas na pahintulot o may isyu sa pahintulot ng file
 
-**Solution:**
-- Para sa system operations: Gumamit ng `sudo`
-- Para sa pip: HUWAG gumamit ng sudo sa venv, i-activate muna ang venv
-- Para sa serial port: Idagdag ang user sa dialout group: `sudo usermod -a -G dialout $USER`, pagkatapos ay logout/login
+**Solusyon:**
+- Para sa mga operasyon ng system: Gamitin ang `sudo`
+- Para sa pip: HUWAG gumamit ng sudo sa venv; i-activate muna ang venv
+- Para sa serial port: Idagdag ang user sa dialout group: `sudo usermod -a -G dialout $USER`, pagkatapos ay mag-logout/at mag-login
 
 ### `OSError: [Errno 98] Address already in use`
-**Cause:** Ginagamit na ang port ng ibang proseso
+**Sanhi:** Ginagamit na ng ibang proseso ang port
 
-**Solution:**
+**Solusyon:**
 1. Hanapin ang prosesong gumagamit ng port: `lsof -i :<port>` o `netstat -ano | findstr :<port>`
-2. Patayin ang proseso o gumamit ng ibang port sa iyong code
+2. Patayin ang proseso o gumamit ng ibang port sa code mo
 
 ### `SSL: CERTIFICATE_VERIFY_FAILED`
-**Cause:** Nabibigo ang pag-validate ng SSL certificate
+**Sanhi:** Nabibigo ang pagpapatunay ng SSL certificate
 
-**Solution:**
-1. I-update ang mga sertipiko: `pip install --upgrade certifi`
-2. Suriin ang tamang oras ng system: `date`
-3. Para lang sa development (hindi sa production): I-disable ang verification sa code
+**Solusyon:**
+1. I-update ang mga certificate: `pip install --upgrade certifi`
+2. Tiyaking tama ang oras ng system: `date`
+3. Para lamang sa development (hindi para sa production): I-disable ang pag-verify sa code
 
 ### `IndentationError: unexpected indent`
-**Cause:** Problema sa indentation ng Python (halo ng tabs/spaces)
+**Sanhi:** Mga isyu sa indentation ng Python (paghahalo ng tab/at mga space)
 
-**Solution:**
-1. Gumamit ng pantay-pantay na indentation (4 spaces ay standard sa Python)
-2. I-configure ang editor na gumamit ng spaces imbes tabs
+**Solusyon:**
+1. Gumamit ng pare-parehong indentation (Pamantayan sa Python ang 4 na space)
+2. I-configure ang editor na gumamit ng mga space sa halip na tab
 3. Sa VS Code: Itakda ang `"editor.insertSpaces": true` at `"editor.tabSize": 4`
 
 ### `UnicodeDecodeError` o `UnicodeEncodeError`
-**Cause:** Problema sa character encoding
+**Sanhi:** Mga isyu sa character encoding
 
-**Solution:**
+**Solusyon:**
 ```python
-# Kapag nagbabasa ng mga file
+# When reading files
 with open('file.txt', 'r', encoding='utf-8') as f:
     content = f.read()
 
-# Kapag nagsusulat ng mga file
+# When writing files
 with open('file.txt', 'w', encoding='utf-8') as f:
     f.write(content)
 ```
 
 ---
 
-## Paghahanap ng Tulong
+## Humingi ng Tulong
 
-Kung sinubukan mo na ang mga troubleshooting steps na ito at may problema pa rin:
+Kung sinubukan mo na ang mga hakbang na ito sa pag-troubleshoot pero may mga isyu pa rin:
 
-### 1. Suriin ang Umiiral na Mga Resources
-- **Documentation:** Balikan ang [README](README.md) at mga instruksyon ng aralin
-- **Hardware guides:** Tingnan ang [hardware.md](hardware.md) para sa impormasyon tungkol sa hardware
-- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) para sa mga Grove components
+### 1. Suriin ang mga Umiiral na Mapagkukunan
+- **Dokumentasyon:** Suriin ang [README](README.md) at mga tagubilin sa aralin
+- **Mga gabay sa hardware:** Tingnan ang [hardware.md](hardware.md) para sa impormasyong partikular sa hardware
+- **Seeed Studio Wiki:** [Seeed Studio Wiki](https://wiki.seeedstudio.com/) para sa mga Grove component
 
-### 2. Maghanap ng Katulad na Mga Isyu
-- **GitHub Issues:** Maghanap sa [existing issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-- **Stack Overflow:** Maghanap ng mga error message
+### 2. Maghanap ng mga Katulad na Isyu
+- **Mga Isyu sa GitHub:** Maghanap sa [mga umiiral na isyu](https://github.com/microsoft/IoT-For-Beginners/issues)
+- **Stack Overflow:** Maghanap ng mga mensahe ng error
 - **Mga forum ng device:** Tingnan ang mga forum ng Raspberry Pi o Arduino
 
-### 3. Gumawa ng Isyu sa GitHub
-Kung hindi mo makita ang solusyon:
-1. Pumunta sa [GitHub Issues](https://github.com/microsoft/IoT-For-Beginners/issues)
-2. Pindutin ang "New Issue"
-3. Magbigay ng:
+### 3. Gumawa ng GitHub Issue
+Kung hindi ka makahanap ng solusyon:
+1. Pumunta sa [Mga Isyu sa GitHub](https://github.com/microsoft/IoT-For-Beginners/issues)
+2. I-click ang "New Issue"
+3. Ibigay ang:
    - Malinaw na paglalarawan ng problema
-   - Mga hakbang para maulit ang problema
-   - Mga error message (buong teksto)
-   - Mga bersyon ng hardware/software
-   - Ano ang mga nasubukan mo na
-   - Mga screenshot kung kinakailangan
+   - Mga hakbang para muling magawa ang isyu
+   - Mga mensahe ng error (buong teksto)
+   - Mga bersyon ng hardware/at software
+   - Mga bagay na nasubukan mo na
+   - Mga screenshot kung may kaugnayan
 
 ### 4. Sumali sa Komunidad
 - **Discord:** [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG)
 - **Microsoft Learn:** [Microsoft Learn IoT](https://docs.microsoft.com/learn/browse/?products=azure-iot)
 
-### 5. Magbigay ng Magandang Bug Reports
-Ang magandang bug report ay naglalaman ng:
-- **Kapaligiran:** OS, bersyon ng Python, hardware na ginamit
-- **Mga hakbang upang makopya:** Eksaktong mga hakbang na nagdudulot ng isyu
-- **Inaasahang pag-uugali:** Ano ang dapat mangyari
-- **Aktwal na pag-uugali:** Ano talaga ang nangyayari
-- **Mga mensahe ng error:** Kumpletong teksto ng error, hindi mga screenshot
-- **Code:** Pinakamaliit na halimbawa ng code na nagpapakita ng isyu
+### 5. Magbigay ng Mahusay na Ulat ng Bug
+Kabilang sa mahusay na ulat ng bug ang:
+- **Kapaligiran:** OS, bersyon ng Python, ginamit na hardware
+- **Mga hakbang para muling magawa ang isyu:** Eksaktong mga hakbang na nagdudulot ng isyu
+- **Inaasahang kilos:** Ano ang dapat mangyari
+- **Aktuwal na kilos:** Ano talaga ang nangyayari
+- **Mga mensahe ng error:** Buong teksto ng error, hindi mga screenshot
+- **Code:** Kaunting code na halimbawa na muling lumilikha sa isyu
 
 ---
 
-## Mga Tip para sa Pag-iwas
+## Mga Tip para Maiwasan ang mga Problema
 
-### Pangkalahatang Pinakamahusay na Praktis
-1. **Magpanatili ng backup:** Regular na backup ng gumaganang SD cards/code
-2. **Idokumento ang mga pagbabago:** Itala kung ano ang gumagana sa mga komento
-3. **Gamitin ang version control:** Gamitin ang git para subaybayan ang mga pagbabago sa code
-4. **Subukan ng paunti-unti:** Subukan ang maliliit na pagbabago bago pagsamahin
-5. **Basahin ang mga mensahe ng error:** Madalas itong nagsasabi nang eksakto kung ano ang mali
-6. **Mag-update nang regular:** Panatilihing napapanahon ang software/firmware
-7. **Gumamit ng kalidad na mga bahagi:** Iwasan ang mura at mahihinang mga kable/power supply
-8. **Matatag na kuryente:** Gumamit ng angkop na power supply (lalong lalo na sa Pi)
+### Pangkalahatang Mabubuting Gawi
+1. **Magpanatili ng mga backup:** Regular na mag-backup ng mga SD card na ginagamit sa code/code
+2. **Idokumento ang mga pagbabago:** Itala sa mga komento kung ano ang gumagana
+3. **Kontrol sa bersyon:** Gamitin ang git upang subaybayan ang mga pagbabago sa code
+4. **Subukan nang paunti-unti:** Subukan ang maliliit na pagbabago bago pagsamahin ang mga ito
+5. **Basahin ang mga mensahe ng error:** Madalas na eksaktong sinasabi ng mga ito kung ano ang mali
+6. **Regular na mag-update:** Panatilihing napapanahon ang/software/firmware
+7. **Gumamit ng mga de-kalidad na piyesa:** Iwasan ang murang mga kable/suplay ng kuryente
+8. **Matatag na suplay ng kuryente:** Gumamit ng angkop na suplay ng kuryente (lalo na para sa Pi)
 
-### Daloy ng Pag-unlad
-1. **Magsimula sa simple:** Magsimula sa halimbawa ng code na gumagana
-2. **Isang pagbabago sa isang pagkakataon:** Mas madaling makita kung ano ang nasira
-3. **Madalas na pagsusuri:** Agad makita ang mga isyu
-4. **Panatilihing malinis:** Ayusin nang maayos ang mga file at code
-5. **Magkomento sa code:** Magpapasalamat ang hinaharap na ikaw
+### Daloy ng Trabaho sa Pagbuo
+1. **Magsimula sa simple:** Magsimula sa gumaganang halimbawang code
+2. **Isang pagbabago sa bawat pagkakataon:** Mas madaling matukoy kung ano ang nagiging sanhi ng problema
+3. **Madalas na subukan:** Maagang matukoy ang mga isyu
+4. **Panatilihing maayos:** Ayusin nang lohikal ang mga file at code
+5. **Lagyan ng komento ang code:** Magpapasalamat dito ang sarili mo sa hinaharap
 
 ---
 
-*Ang gabay sa pagsasaayos na ito ay pinangangasiwaan ng komunidad. Kung makahanap ka ng solusyon sa isang problemang hindi nakalista dito, mangyaring isaalang-alang ang [pagsusumite](CONTRIBUTING.md) upang matulungan ang iba!*
+*Pinananatili ng komunidad ang gabay na ito sa pag-troubleshoot. Kung makakita ka ng solusyon sa problemang hindi nakalista rito, pakikonsiderang [mag-ambag](CONTRIBUTING.md) upang makatulong sa iba!*
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Paunawa**:
-Ang dokumentong ito ay naisalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagamat nagsusumikap kami para sa katumpakan, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring magkaroon ng mga pagkakamali o hindi tumpak na bahagi. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pinakapinagkakatiwalaang sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasaling-tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng salin na ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

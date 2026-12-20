@@ -1,26 +1,26 @@
-# Nastavenie časovača - Wio Terminal
+# Nastavenie časovača – Wio Terminal
 
-V tejto časti lekcie zavoláte svoj serverless kód na rozpoznanie reči a nastavíte časovač na vašom Wio Terminal na základe výsledkov.
+V tejto časti lekcie zavoláte svoj bezserverový kód, aby ste rozpoznali reč a na základe výsledkov nastavili časovač na zariadení Wio Terminal.
 
 ## Nastavenie časovača
 
-Text, ktorý sa vráti z volania prevodu reči na text, je potrebné poslať do vášho serverless kódu, aby ho spracoval LUIS a vrátil počet sekúnd pre časovač. Tento počet sekúnd sa potom použije na nastavenie časovača.
+Text vrátený volaním prevodu reči na text treba odoslať do bezserverového kódu, aby ho spracoval LUIS a vrátil počet sekúnd pre časovač. Tento počet sekúnd možno použiť na nastavenie časovača.
 
-Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Arduino, takže neexistujú štandardné triedy časovačov, ako by ste mohli nájsť pri programovaní v Pythone alebo iných vyšších programovacích jazykoch. Namiesto toho môžete použiť knižnice časovačov, ktoré fungujú na základe merania uplynutého času vo funkcii `loop` a volania funkcií, keď čas vyprší.
+Mikrokontroléry nemajú v Arduino natívnu podporu viacerých vlákien, takže neexistujú štandardné triedy časovačov, aké by ste mohli poznať z programovania v Pythone alebo iných vyšších programovacích jazykoch. Namiesto toho môžete použiť knižnice časovačov, ktoré fungujú tak, že merajú uplynutý čas vo funkcii `loop` a volajú funkcie po uplynutí času.
 
-### Úloha - odoslanie textu do serverless funkcie
+### Úloha – odoslanie textu do bezserverovej funkcie
 
-1. Otvorte projekt `smart-timer` vo VS Code, ak ešte nie je otvorený.
+1. Otvorte `smart-timer` projekt vo VS Code, ak ešte nie je otvorený.
 
-1. Otvorte hlavičkový súbor `config.h` a pridajte URL adresu pre vašu funkciu:
+1. Otvorte `config.h` súbor hlavičky a pridajte URL adresu aplikácie funkcií:
 
     ```cpp
     const char *TEXT_TO_TIMER_FUNCTION_URL = "<URL>";
     ```
 
-    Nahraďte `<URL>` URL adresou vašej funkcie, ktorú ste získali v poslednom kroku predchádzajúcej lekcie, ukazujúcou na IP adresu vášho lokálneho počítača, na ktorom beží funkcia.
+    Nahraďte `<URL>` adresou URL aplikácie funkcií, ktorú ste získali v predchádzajúcom kroku predchádzajúcej lekcie, a nasmerujte ju na IP adresu miestneho počítača, na ktorom je spustená aplikácia funkcií.
 
-1. Vytvorte nový súbor v priečinku `src` s názvom `language_understanding.h`. Tento súbor bude použitý na definovanie triedy, ktorá odošle rozpoznanú reč do vašej funkcie na konverziu na sekundy pomocou LUIS.
+1. Vytvorte nový súbor v priečinku `src` s názvom `language_understanding.h`. Použije sa na definovanie triedy, ktorá odošle rozpoznanú reč do aplikácie funkcií, kde sa pomocou LUIS prevedie na počet sekúnd.
 
 1. Pridajte na začiatok tohto súboru nasledujúci kód:
 
@@ -35,9 +35,9 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     #include "config.h"
     ```
 
-    Tento kód obsahuje potrebné hlavičkové súbory.
+    Zahŕňa niektoré potrebné súbory hlavičiek.
 
-1. Definujte triedu s názvom `LanguageUnderstanding` a deklarujte inštanciu tejto triedy:
+1. Definujte triedu s názvom `LanguageUnderstanding`a deklarujte inštanciu tejto triedy:
 
     ```cpp
     class LanguageUnderstanding
@@ -49,13 +49,13 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     LanguageUnderstanding languageUnderstanding;
     ```
 
-1. Na volanie vašej funkcie je potrebné deklarovať WiFi klienta. Pridajte nasledujúci kód do sekcie `private` triedy:
+1. Ak chcete zavolať aplikáciu funkcií, musíte deklarovať klienta WiFi. Do `private` sekcie triedy pridajte nasledujúci kód:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. V sekcii `public` deklarujte metódu s názvom `GetTimerDuration` na volanie funkcie:
+1. V `public` sekcii deklarujte metódu s názvom `GetTimerDuration` na zavolanie aplikácie funkcií:
 
     ```cpp
     int GetTimerDuration(String text)
@@ -63,7 +63,7 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     }
     ```
 
-1. V metóde `GetTimerDuration` pridajte nasledujúci kód na vytvorenie JSON, ktorý sa odošle do funkcie:
+1. V `GetTimerDuration` metóde pridajte nasledujúci kód na zostavenie JSON-u, ktorý sa odošle aplikácii funkcií:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -73,7 +73,7 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     serializeJson(doc, body);
     ```
 
-    Tento kód konvertuje text odovzdaný do metódy `GetTimerDuration` na nasledujúci JSON:
+    Tým sa text odovzdaný metóde `GetTimerDuration` skonvertuje na nasledujúci JSON:
 
     ```json
     {
@@ -81,9 +81,9 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     }
     ```
 
-    kde `<text>` je text odovzdaný do funkcie.
+    kde `<text>` je text odovzdaný funkcii.
 
-1. Pod týmto kódom pridajte nasledujúci kód na volanie funkcie:
+1. Nižšie pridajte nasledujúci kód na vykonanie volania aplikácie funkcií:
 
     ```cpp
     HTTPClient httpClient;
@@ -92,9 +92,9 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Tento kód vykoná POST požiadavku na funkciu, odosiela JSON telo a získava kód odpovede.
+    Tým sa odošle požiadavka POST do aplikácie funkcií spolu s telom JSON a získa sa kód odpovede.
 
-1. Pridajte nasledujúci kód pod tento:
+1. Nižšie pridajte nasledujúci kód:
 
     ```cpp
     int seconds = 0;
@@ -116,9 +116,9 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     }
     ```
 
-    Tento kód kontroluje kód odpovede. Ak je 200 (úspech), počet sekúnd pre časovač sa získa z tela odpovede. V opačnom prípade sa do sériového monitora odošle chyba a počet sekúnd sa nastaví na 0.
+    Tento kód kontroluje kód odpovede. Ak je 200 ((úspech)), počet sekúnd časovača sa načíta z tela odpovede. V opačnom prípade sa na sériový monitor odošle chyba a počet sekúnd sa nastaví na 0.
 
-1. Pridajte nasledujúci kód na koniec tejto metódy na uzavretie HTTP pripojenia a vrátenie počtu sekúnd:
+1. Na koniec tejto metódy pridajte nasledujúci kód, aby ste ukončili pripojenie HTTP a vrátili počet sekúnd:
 
     ```cpp
     httpClient.end();
@@ -126,31 +126,31 @@ Mikrokontroléry nemajú natívnu podporu pre viacvláknové spracovanie v Ardui
     return seconds;
     ```
 
-1. V súbore `main.cpp` zahrňte tento nový hlavičkový súbor:
+1. V súbore `main.cpp` zahrňte túto novú hlavičku:
 
     ```cpp
     #include "speech_to_text.h"
     ```
 
-1. Na konci funkcie `processAudio` zavolajte metódu `GetTimerDuration` na získanie trvania časovača:
+1. Na konci funkcie `processAudio` zavolajte metódu `GetTimerDuration` na získanie dĺžky trvania časovača:
 
     ```cpp
     int total_seconds = languageUnderstanding.GetTimerDuration(text);
     ```
 
-    Tento kód konvertuje text z volania triedy `SpeechToText` na počet sekúnd pre časovač.
+    Tým sa text z volania triedy `SpeechToText` skonvertuje na počet sekúnd časovača.
 
-### Úloha - nastavenie časovača
+### Úloha – nastavenie časovača
 
-Počet sekúnd sa môže použiť na nastavenie časovača.
+Počet sekúnd možno použiť na nastavenie časovača.
 
-1. Pridajte nasledujúcu závislosť knižnice do súboru `platformio.ini`, aby ste pridali knižnicu na nastavenie časovača:
+1. Pridajte do súboru `platformio.ini` nasledujúcu závislosť knižnice, čím pridáte knižnicu na nastavenie časovača:
 
     ```ini
     contrem/arduino-timer @ 2.3.0
     ```
 
-1. Pridajte direktívu `include` pre túto knižnicu do súboru `main.cpp`:
+1. Do súboru `main.cpp` pridajte direktívu include pre túto knižnicu:
 
     ```cpp
     #include <arduino-timer.h>
@@ -164,7 +164,7 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
 
     Tento kód deklaruje časovač s názvom `timer`.
 
-1. Pod tento kód pridajte nasledujúci kód:
+1. Nižšie pridajte nasledujúci kód:
 
     ```cpp
     void say(String text)
@@ -174,7 +174,7 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     }
     ```
 
-    Táto funkcia `say` nakoniec prevedie text na reč, ale zatiaľ len zapíše odovzdaný text do sériového monitora.
+    Táto `say` funkcia nakoniec prevedie text na reč, ale zatiaľ iba vypíše odovzdaný text na sériový monitor.
 
 1. Pod funkciu `say` pridajte nasledujúci kód:
 
@@ -186,9 +186,9 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     }
     ```
 
-    Toto je spätná volacia funkcia, ktorá sa zavolá, keď časovač vyprší. Funkcia dostane správu, ktorú má oznámiť, keď časovač vyprší. Časovače môžu byť opakované, čo sa riadi návratovou hodnotou tejto funkcie - táto funkcia vráti `false`, aby časovač nebežal znova.
+    Ide o funkciu spätného volania, ktorá sa zavolá po uplynutí časovača. Dostane správu, ktorá sa má vysloviť po uplynutí časovača. Časovače sa môžu opakovať a možno to riadiť návratovou hodnotou tejto funkcie spätného volania – táto funkcia vracia `false`, aby oznámila časovaču, že sa už nemá znovu spustiť.
 
-1. Pridajte nasledujúci kód na koniec funkcie `processAudio`:
+1. Na koniec funkcie `processAudio` pridajte nasledujúci kód:
 
     ```cpp
     if (total_seconds == 0)
@@ -200,9 +200,9 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     int seconds = total_seconds % 60;
     ```
 
-    Tento kód kontroluje celkový počet sekúnd a ak je 0, vráti sa z funkcie, aby sa žiadne časovače nenastavili. Potom konvertuje celkový počet sekúnd na minúty a sekundy.
+    Tento kód kontroluje celkový počet sekúnd a ak je 0, ukončí vykonávanie funkcie, takže sa nenastaví žiadny časovač. Potom prevedie celkový počet sekúnd na minúty a sekundy.
 
-1. Pod tento kód pridajte nasledujúci kód na vytvorenie správy, ktorá sa oznámi, keď sa časovač spustí:
+1. Pod tento kód pridajte nasledujúci kód na vytvorenie správy oznamujúcej spustenie časovača:
 
     ```cpp
     String begin_message;
@@ -220,7 +220,7 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     begin_message += "timer started.";
     ```
 
-1. Pod tento kód pridajte podobný kód na vytvorenie správy, ktorá sa oznámi, keď časovač vyprší:
+1. Pod to pridajte podobný kód na vytvorenie správy oznamujúcej uplynutie časovača:
 
     ```cpp
     String end_message("Times up on your ");
@@ -238,7 +238,7 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     end_message += "timer.";
     ```
 
-1. Po tomto kóde oznámte správu o spustení časovača:
+1. Potom vyslovte správu o spustení časovača:
 
     ```cpp
     say(begin_message);
@@ -250,17 +250,17 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     timer.in(total_seconds * 1000, timerExpired, (void *)(end_message.c_str()));
     ```
 
-    Tento kód spustí časovač. Časovač je nastavený v milisekundách, takže celkový počet sekúnd sa vynásobí 1 000 na konverziu na milisekundy. Funkcia `timerExpired` je odovzdaná ako spätná volacia funkcia a `end_message` je odovzdaná ako argument pre spätnú volaciu funkciu. Táto funkcia prijíma iba argumenty typu `void *`, takže reťazec je vhodne konvertovaný.
+    Tým sa aktivuje časovač. Časovač sa nastavuje v milisekundách, takže celkový počet sekúnd sa vynásobí číslom 1 000, aby sa previedol na milisekundy. Funkcii `timerExpired` sa odovzdáva funkcia ako spätné volanie a `end_message` sa odovzdáva ako argument, ktorý sa má odovzdať funkcii spätného volania. Táto funkcia spätného volania prijíma iba `void *` argumenty, takže reťazec sa príslušne skonvertuje.
 
-1. Nakoniec je potrebné, aby časovač *tikotal*, a to sa vykonáva vo funkcii `loop`. Pridajte nasledujúci kód na koniec funkcie `loop`:
+1. Nakoniec musí časovač *pravidelne tikať*, a to sa vykonáva vo funkcii `loop` Na koniec funkcie `loop` pridajte nasledujúci kód:
 
     ```cpp
     timer.tick();
     ```
 
-1. Zostavte tento kód, nahrajte ho do vášho Wio Terminal a otestujte ho cez sériový monitor. Keď uvidíte `Ready` v sériovom monitore, stlačte tlačidlo C (to na ľavej strane, najbližšie k vypínaču) a hovorte. 4 sekundy zvuku sa zachytia, prevedú na text, potom sa odošlú do vašej funkcie a nastaví sa časovač. Uistite sa, že vaša funkcia beží lokálne.
+1. Zostavte tento kód, nahrajte ho do zariadenia Wio Terminal a otestujte ho cez sériový monitor. Keď sa na sériovom monitore zobrazí `Ready` stlačte tlačidlo C ((to vľavo, najbližšie k vypínaču napájania)), a hovorte. Zachytia sa 4 sekundy zvuku, prevedú sa na text a potom sa odošlú do aplikácie funkcií, čím sa nastaví časovač. Uistite sa, že aplikácia funkcií je spustená lokálne.
 
-    Uvidíte, kedy sa časovač spustí a kedy skončí.
+    Uvidíte, kedy sa časovač spustí a kedy sa skončí.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -282,11 +282,13 @@ Počet sekúnd sa môže použiť na nastavenie časovača.
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-timer/wio-terminal](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/wio-terminal) priečinku.
 
-😀 Váš program časovača bol úspešný!
+😀 Program časovača úspešne funguje!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby na automatický preklad [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, upozorňujeme, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre dôležité informácie odporúčame profesionálny ľudský preklad. Nezodpovedáme za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

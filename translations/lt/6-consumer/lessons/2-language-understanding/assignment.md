@@ -2,18 +2,20 @@
 
 ## Instrukcijos
 
-Iki šiol šiame pamokoje jūs apmokėte modelį suprasti, kaip nustatyti laikmatį. Kita naudinga funkcija yra laikmačio atšaukimas – galbūt jūsų duona jau iškepė ir ją galima išimti iš orkaitės prieš pasibaigiant laikui.
+Iki šiol šioje pamokoje išmokėte modelį suprasti, kaip nustatyti laikmatį. Kita naudinga funkcija – laikmačio atšaukimas: galbūt duona jau iškepė ir ją galima išimti iš orkaitės, kol dar nesibaigė laikmačio laikas.
 
-Pridėkite naują ketinimą (intent) savo LUIS programoje, skirtą laikmačio atšaukimui. Jam nereikės jokių entitetų, tačiau reikės kelių pavyzdinių sakinių. Apdorokite tai savo serverless kode, jei tai yra pagrindinis ketinimas, užregistruokite, kad ketinimas buvo atpažintas, ir grąžinkite tinkamą atsakymą.
+Įtraukite į savo LUIS programą naują intenciją laikmačiui atšaukti. Jai nereikės jokių esybių, tačiau reikės kelių pavyzdinių sakinių. Apdorokite ją savo serverless kode, jei tai yra pagrindinė intencija: užregistruokite, kad intencija buvo atpažinta, ir pateikite tinkamą atsakymą.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
-| ---------- | ------- | ---------- | ------------------- |
-| Pridėti laikmačio atšaukimo ketinimą į LUIS programą | Gebėjo pridėti ketinimą ir apmokyti modelį | Gebėjo pridėti ketinimą, bet neapmokė modelio | Nepavyko pridėti ketinimo ir apmokyti modelio |
-| Apdoroti ketinimą serverless programoje | Gebėjo aptikti ketinimą kaip pagrindinį ir jį užregistruoti | Gebėjo aptikti ketinimą kaip pagrindinį | Nepavyko aptikti ketinimo kaip pagrindinio |
+| Kriterijai | Puikiai | Patenkinamai | Reikia tobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Įtraukite intenciją „Atšaukti laikmatį“ į LUIS programą | Pavyko įtraukti intenciją ir apmokyti modelį | Pavyko įtraukti intenciją, bet nepavyko apmokyti modelio | Nepavyko įtraukti intencijos ir apmokyti modelio  |
+| Apdorokite intenciją serverless programoje | Pavyko aptikti intenciją kaip pagrindinę ir ją užregistruoti | Pavyko aptikti intenciją kaip pagrindinę | Nepavyko aptikti intencijos kaip pagrindinės |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

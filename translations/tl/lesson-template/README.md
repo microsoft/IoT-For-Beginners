@@ -1,56 +1,58 @@
-# [Paksa ng Aralin]
+# [Lesson Topic]
 
 ![Mag-embed ng video dito](../../../lesson-template/video-url)
 
-## [Pre-lecture quiz](../../../lesson-template/quiz-url)
+## [Pagsusulit bago ang leksiyon](../../../lesson-template/quiz-url)
 
-[Ilahad kung ano ang matututuhan natin]
+[Describe what we will learn]
 
 ### Panimula
 
-Ipaliwanag kung ano ang tatalakayin
+Ilarawan kung ano ang tatalakayin
 
 > Mga Tala
 
-### Mga Kinakailangan
+### Mga Paunang Kailangan
 
-Anong mga hakbang ang dapat natapos na bago ang araling ito?
+Anong mga hakbang ang dapat nang natapos bago ang araling ito?
 
 ### Paghahanda
 
-Mga hakbang na kailangang gawin bilang paghahanda para sa araling ito
+Mga hakbang sa paghahanda para simulan ang araling ito
 
 ---
 
-[Hakbang-hakbang na talakayan ng nilalaman]
+[Step through content in blocks]
 
-## [Paksa 1]
+## [Topic 1]
 
 ### Gawain:
 
-Magtulungan upang unti-unting pagandahin ang inyong codebase para mabuo ang proyekto gamit ang pinagsamang code:
+Magtulungan upang unti-unting pagandahin ang inyong codebase at buuin ang proyekto gamit ang pinagsasaluhang code:
 
 ```html
 code blocks
 ```
 
-✅ Suriin ang Kaalaman - gamitin ang pagkakataong ito upang palawakin ang kaalaman ng mga mag-aaral sa pamamagitan ng mga bukas na tanong
+✅ Pagsusuri ng Kaalaman - gamitin ang pagkakataong ito upang palawakin ang kaalaman ng mga mag-aaral sa pamamagitan ng mga bukas na tanong
 
-## [Paksa 2]
+## [Topic 2]
 
-## [Paksa 3]
+## [Topic 3]
 
-🚀 Hamon: Magdagdag ng hamon para sa mga mag-aaral na magtulungan sa klase upang mapahusay ang proyekto
+🚀 Hamon: Magdagdag ng hamon na pagtutulungan ng mga mag-aaral sa klase upang pagandahin ang proyekto
 
 Opsyonal: magdagdag ng screenshot ng UI ng natapos na aralin kung naaangkop
 
-## [Post-lecture quiz](../../../lesson-template/quiz-url)
+## [Pagsusulit pagkatapos ng leksiyon](../../../lesson-template/quiz-url)
 
-## Pagsusuri at Pag-aaral sa Sarili
+## Pagbabalik-aral at Sariling Pag-aaral
 
-**Takdang Aralin na Dapat Ipasá [MM/YY]**: [Pangalan ng Takdang Aralin](assignment.md)
+**Takdang Petsa ng Pagsusumite [MM/YY]**: [Pangalan ng Takdang-Aralin](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

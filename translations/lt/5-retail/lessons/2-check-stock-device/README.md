@@ -1,178 +1,184 @@
-# Patikrinkite atsargas naudodami IoT įrenginį
+# Atsargų tikrinimas naudojant IoT įrenginį
 
-![Pamokos apžvalga piešiniu](../../../../../translated_images/lt/lesson-20.0211df9551a8abb3.webp)
+![Šios pamokos apžvalga, pateikta eskizu](../../../../../translated_images/lt/lesson-20.0211df9551a8abb3.webp)
 
-> Piešinys sukurtas [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Eskizą sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite vaizdą, kad jį pamatytumėte didesnį.
 
-## Klausimai prieš paskaitą
+## Testas prieš pamoką
 
-[Klausimai prieš paskaitą](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Įvadas
 
-Ankstesnėje pamokoje sužinojote apie skirtingus objektų atpažinimo panaudojimo būdus mažmeninėje prekyboje. Taip pat išmokote apmokyti objektų atpažinimo modelį, kad jis galėtų identifikuoti atsargas. Šioje pamokoje sužinosite, kaip naudoti savo objektų atpažinimo modelį iš IoT įrenginio, kad galėtumėte skaičiuoti atsargas.
+Ankstesnėje pamokoje sužinojote apie įvairius objektų aptikimo naudojimo mažmeninėje prekyboje būdus. Taip pat išmokote išmokyti objektų aptikimo modelį atpažinti atsargas. Šioje pamokoje sužinosite, kaip naudoti objektų aptikimo modelį iš IoT įrenginio atsargoms skaičiuoti.
 
 Šioje pamokoje aptarsime:
 
-* [Atsargų skaičiavimas](../../../../../5-retail/lessons/2-check-stock-device)
-* [Objektų atpažinimo modelio naudojimas iš IoT įrenginio](../../../../../5-retail/lessons/2-check-stock-device)
-* [Ribojimo dėžutės](../../../../../5-retail/lessons/2-check-stock-device)
-* [Modelio pertreniravimas](../../../../../5-retail/lessons/2-check-stock-device)
-* [Atsargų skaičiavimas](../../../../../5-retail/lessons/2-check-stock-device)
+* [Atsargų skaičiavimą](#stock-counting)
+* [Objektų aptikimo modelio iškvietimą iš IoT įrenginio](#call-your-object-detector-from-your-iot-device)
+* [Apribojimo langelius](#bounding-boxes)
+* [Modelio išmokymą iš naujo](#retrain-the-model)
+* [Atsargų skaičiavimą](#count-stock)
 
-> 🗑 Tai paskutinė pamoka šiame projekte, todėl baigę pamoką ir užduotį nepamirškite išvalyti savo debesų paslaugų. Jums reikės paslaugų, kad užbaigtumėte užduotį, todėl pirmiausia įsitikinkite, kad ją atlikote.
+> 🗑 Tai paskutinė šio projekto pamoka, todėl baigę pamoką ir užduotį nepamirškite išvalyti debesijos paslaugų. Šių paslaugų prireiks užduočiai atlikti, tad pirmiausia būtinai ją atlikite.
 >
-> Jei reikia instrukcijų, kaip tai padaryti, kreipkitės į [projekto valymo vadovą](../../../clean-up.md).
+> Jei reikia instrukcijų, kaip tai padaryti, žr. [projekto išvalymo vadovą](../../../clean-up.md) .
 
 ## Atsargų skaičiavimas
 
-Objektų atpažinimo modeliai gali būti naudojami atsargų tikrinimui – tiek skaičiuojant atsargas, tiek užtikrinant, kad jos yra ten, kur turėtų būti. IoT įrenginiai su kameromis gali būti išdėstyti visoje parduotuvėje, kad stebėtų atsargas, pradedant nuo svarbiausių vietų, kur būtina užtikrinti prekių papildymą, pavyzdžiui, vietų, kur laikomos nedidelės vertingų prekių atsargos.
+Objektų aptikimo modeliai gali būti naudojami atsargoms tikrinti – skaičiuoti jas arba įsitikinti, kad jos yra ten, kur turėtų būti. IoT įrenginius su kameromis galima įrengti visoje parduotuvėje atsargoms stebėti, pradedant nuo didelio aktyvumo vietų, kuriose svarbu papildyti prekes, pavyzdžiui, vietų, kuriose laikomi nedideli didelės vertės prekių kiekiai.
 
-Pavyzdžiui, jei kamera nukreipta į lentyną, kurioje telpa 8 pomidorų pastos skardinės, o objektų atpažinimo modelis aptinka tik 7 skardines, viena skardinė trūksta ir ją reikia papildyti.
+Pavyzdžiui, jei kamera nukreipta į lentynų skyrių, kuriame telpa 8 pomidorų pastos skardinės, o objektų aptikimo modelis aptinka tik 7 skardines, vadinasi, vienos trūksta ir atsargas reikia papildyti.
 
-![7 pomidorų pastos skardinės lentynoje, 4 viršutinėje eilėje, 3 apatinėje](../../../../../translated_images/lt/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 pomidorų pastos skardinės lentynoje, 4 viršutinėje eilėje, 3 viršuje](../../../../../translated_images/lt/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-Aukščiau pateiktame paveikslėlyje objektų atpažinimo modelis aptiko 7 pomidorų pastos skardines lentynoje, kurioje telpa 8 skardinės. IoT įrenginys ne tik gali siųsti pranešimą apie poreikį papildyti atsargas, bet ir nurodyti trūkstamos prekės vietą, kas yra svarbi informacija, jei naudojate robotus lentynoms papildyti.
+Aukščiau pateiktame vaizde objektų aptikimo modelis aptiko 7 pomidorų pastos skardines lentynoje, kurioje telpa 8 skardinės. IoT įrenginys gali ne tik pranešti, kad reikia papildyti atsargas, bet ir nurodyti trūkstamos prekės vietą. Tai svarbi informacija, jei lentynoms papildyti naudojate robotus.
 
-> 💁 Atsižvelgiant į parduotuvę ir prekės populiarumą, papildymas greičiausiai nebūtų atliekamas, jei trūksta tik 1 skardinės. Jums reikėtų sukurti algoritmą, kuris nustatytų, kada papildyti atsargas, remiantis jūsų produktais, klientais ir kitais kriterijais.
+> 💁 Atsižvelgiant į parduotuvę ir prekės populiarumą, atsargos tikriausiai nebūtų papildomos, jei trūktų tik 1 skardinės. Reikėtų sukurti algoritmą, kuris, atsižvelgdamas į prekes, klientus ir kitus kriterijus, nustatytų, kada papildyti atsargas.
 
-✅ Kokiose kitose situacijose galėtumėte derinti objektų atpažinimą ir robotus?
+✅ Kokiais kitais atvejais galėtumėte derinti objektų aptikimą ir robotus?
 
-Kartais lentynose gali būti netinkamos atsargos. Tai gali būti žmogaus klaida papildant lentynas arba klientai, pakeitę savo sprendimą dėl pirkimo ir padėję prekę į pirmą pasitaikiusią vietą. Kai tai yra negreitai gendantis produktas, pavyzdžiui, konservai, tai yra nepatogumas. Jei tai yra greitai gendantis produktas, pavyzdžiui, šaldyti ar atvėsinti produktai, tai gali reikšti, kad prekės nebegalima parduoti, nes gali būti neįmanoma nustatyti, kiek laiko ji buvo išimta iš šaldiklio.
+Kartais lentynose gali atsidurti netinkamos prekės. Taip gali nutikti dėl žmogaus klaidos pildant atsargas arba klientui persigalvojus ir padėjus prekę į pirmą pasitaikiusią laisvą vietą. Jei tai negendantis produktas, pavyzdžiui, konservai, tai tik nepatogumas. Tačiau jei tai greitai gendantis produktas, pavyzdžiui, šaldytas ar atšaldytas maistas, jo gali nebebūti galima parduoti, nes gali būti neįmanoma nustatyti, kiek laiko prekė buvo ne šaldiklyje.
 
-Objektų atpažinimo modeliai gali būti naudojami netikėtų prekių aptikimui, vėlgi įspėjant žmogų ar robotą, kad prekė būtų grąžinta, kai tik ji aptinkama.
+Objektų aptikimą galima naudoti netikėtoms prekėms aptikti ir vėlgi įspėti žmogų arba robotą, kad aptikta prekė būtų kuo greičiau grąžinta į vietą.
 
-![Netinkama kūdikių kukurūzų skardinė pomidorų pastos lentynoje](../../../../../translated_images/lt/stock-rogue-corn.be1f3ada8c457854.webp)
+![Netikėtai į pomidorų pastos lentyną padėta kukurūzų skardinė](../../../../../translated_images/lt/stock-rogue-corn.be1f3ada8c457854.webp)
 
-Aukščiau pateiktame paveikslėlyje kūdikių kukurūzų skardinė buvo padėta lentynoje šalia pomidorų pastos. Objektų atpažinimo modelis tai aptiko, leidžiant IoT įrenginiui pranešti žmogui ar robotui, kad skardinė būtų grąžinta į tinkamą vietą.
+Aukščiau pateiktame vaizde kukurūzų skardinė padėta lentynoje šalia pomidorų pastos. Objektų aptikimo modelis ją aptiko, todėl IoT įrenginys gali pranešti žmogui arba robotui, kad skardinę reikia grąžinti į tinkamą vietą.
 
-## Objektų atpažinimo modelio naudojimas iš IoT įrenginio
+## Objektų aptikimo modelio iškvietimas iš IoT įrenginio
 
-Objektų atpažinimo modelį, kurį apmokėte paskutinėje pamokoje, galima naudoti iš IoT įrenginio.
+Paskutinėje pamokoje išmokytą objektų aptikimo modelį galima iškviesti iš IoT įrenginio.
 
-### Užduotis – paskelbti modelio iteraciją
+### Užduotis – publikuoti objektų aptikimo modelio iteraciją
 
-Iteracijos skelbiamos iš „Custom Vision“ portalo.
+Iteracijos publikuojamos „Custom Vision“ portale.
 
-1. Atidarykite „Custom Vision“ portalą [CustomVision.ai](https://customvision.ai) ir prisijunkite, jei dar neatidarėte. Tada atidarykite savo `stock-detector` projektą.
+1. Atidarykite „Custom Vision“ portalą adresu [CustomVision.ai](https://customvision.ai) ir prisijunkite, jei dar nesate prisijungę. Tada atidarykite savo `stock-detector` projektą.
 
-1. Pasirinkite **Performance** skirtuką iš viršuje esančių parinkčių.
+1. Pasirinkite **Našumas** skirtuką iš viršuje esančių parinkčių
 
-1. Pasirinkite naujausią iteraciją iš *Iterations* sąrašo šone.
+1. Šone esančiame sąraše pasirinkite naujausią *iteraciją* sąraše
 
-1. Pasirinkite **Publish** mygtuką šiai iteracijai.
+1. Pasirinkite iteracijos **Publikuoti** mygtuką
 
-    ![Skelbimo mygtukas](../../../../../translated_images/lt/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
+    ![Mygtukas „Publikuoti“](../../../../../translated_images/lt/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. *Publish Model* dialoge nustatykite *Prediction resource* į `stock-detector-prediction` resursą, kurį sukūrėte paskutinėje pamokoje. Palikite pavadinimą kaip `Iteration2` ir pasirinkite **Publish** mygtuką.
+1. Dialogo lange *Modelio publikavimas* nustatykite *prognozavimo išteklių* į `stock-detector-prediction` išteklių, kurį sukūrėte ankstesnėje pamokoje. Pavadinimą palikite nepakeistą `Iteration2`, tada pasirinkite **Publikuoti** mygtuką.
 
-1. Kai iteracija bus paskelbta, pasirinkite **Prediction URL** mygtuką. Čia bus pateikta informacija apie prognozavimo API, kurią reikės naudoti modelio kvietimui iš IoT įrenginio. Apatinė dalis pažymėta *If you have an image file*, ir tai yra reikalinga informacija. Nukopijuokite pateiktą URL, kuris bus panašus į:
+1. Publikavę pasirinkite mygtuką **Prognozavimo URL** . Bus pateikta išsami informacija apie prognozavimo API, kurios prireiks iš IoT įrenginio iškviečiant modelį. Apatinė skiltis pavadinta *Jei turite vaizdo failą*, – tai yra jums reikalinga informacija. Nukopijuokite rodomą URL, kuris atrodys maždaug taip:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Kur `<location>` bus vieta, kurią naudojote kurdami „Custom Vision“ resursą, o `<id>` bus ilgas ID, sudarytas iš raidžių ir skaičių.
+    Kur `<location>` bus vieta, kurią nurodėte kurdami pasirinktinės regos išteklių, o `<id>` bus ilgas raidžių ir skaičių ID.
 
-    Taip pat nukopijuokite *Prediction-Key* reikšmę. Tai yra saugus raktas, kurį reikia perduoti kviečiant modelį. Tik programos, kurios perduoda šį raktą, gali naudoti modelį, o kitos programos yra atmetamos.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Prognozavimo API dialogas, rodantis URL ir raktą](../../../../../translated_images/lt/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/lt/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Kai paskelbiama nauja iteracija, ji turės kitokį pavadinimą. Kaip manote, kaip pakeistumėte iteraciją, kurią naudoja IoT įrenginys?
+✅ Publikavus naują iteraciją, jos pavadinimas bus kitoks. Kaip, jūsų manymu, galėtumėte pakeisti IoT įrenginio naudojamą iteraciją?
 
-### Užduotis – naudoti objektų atpažinimo modelį iš IoT įrenginio
+### Užduotis – iškviesti objektų aptikimo modelį iš IoT įrenginio
 
-Sekite atitinkamą vadovą, kad naudotumėte objektų atpažinimo modelį iš savo IoT įrenginio:
+Vadovaudamiesi toliau pateiktu atitinkamu vadovu, naudokite objektų aptikimo modelį iš IoT įrenginio:
 
-* [Arduino - Wio Terminal](wio-terminal-object-detector.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi/Virtualus įrenginys](single-board-computer-object-detector.md)
+* [Arduino – Wio Terminal](wio-terminal-object-detector.md)
+* [Vienos plokštės kompiuteris – Raspberry Pi/Virtualusis įrenginys](single-board-computer-object-detector.md)
 
-## Ribojimo dėžutės
+## Apribojimo langeliai
 
-Naudojant objektų atpažinimo modelį, gaunate ne tik aptiktus objektus su jų žymomis ir tikimybėmis, bet ir ribojimo dėžutes. Jos apibrėžia, kur objektų atpažinimo modelis aptiko objektą su tam tikra tikimybe.
+Naudodami objektų aptikimo modelį gaunate ne tik aptiktus objektus, jų žymas ir tikimybes, bet ir objektų apribojimo langelius. Jie nurodo vietą, kurioje objektų aptikimo modelis aptiko objektą su nurodyta tikimybe.
 
-> 💁 Ribojimo dėžutė yra dėžutė, apibrėžianti sritį, kurioje aptiktas objektas, tai yra objektą ribojanti dėžutė.
+> 💁 Apribojimo langelis – tai langelis, apibrėžiantis sritį, kurioje yra aptiktas objektas, t. y. jo ribas nurodantis langelis.
 
-Prognozavimo rezultatai **Predictions** skirtuke „Custom Vision“ turi ribojimo dėžutes, kurios yra uždėtos ant vaizdo, kuris buvo pateiktas prognozavimui.
+Prognozavimo rezultatuose, esančiuose „Custom Vision“ skirtuke **Prognozės** vaizde, kuriam buvo atlikta prognozė, rodomi apribojimo langeliai.
 
-![4 pomidorų pastos skardinės lentynoje su prognozėmis apie 4 aptikimus: 35.8%, 33.5%, 25.7% ir 16.6%](../../../../../translated_images/lt/custom-vision-stock-prediction.942266ab1bcca341.webp)
+![4 pomidorų pastos skardinės lentynoje ir 4 aptikimų prognozės: 35,8 %, 33,5 %, 25,7 % ir 16,6 %](../../../../../translated_images/lt/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-Aukščiau pateiktame paveikslėlyje aptiktos 4 pomidorų pastos skardinės. Rezultatuose kiekvienam aptiktam objektui vaizde uždėta raudona kvadratinė ribojimo dėžutė, nurodanti aptikimo ribas.
+Aukščiau esančiame vaizde aptiktos 4 pomidorų pastos skardinės. Rezultatuose aplink kiekvieną aptiktą objektą uždėtas raudonas kvadratas, nurodantis jo apribojimo langelį.
 
-✅ Atidarykite prognozes „Custom Vision“ ir peržiūrėkite ribojimo dėžutes.
+✅ Atidarykite prognozes „Custom Vision“ portale ir peržiūrėkite apribojimo langelius.
 
-Ribojimo dėžutės apibrėžiamos 4 reikšmėmis – viršus, kairė, aukštis ir plotis. Šios reikšmės yra skalėje nuo 0 iki 1, nurodančios pozicijas kaip vaizdo dydžio procentą. Pradžia (0,0 pozicija) yra vaizdo viršutinis kairysis kampas, todėl viršutinė reikšmė yra atstumas nuo viršaus, o ribojimo dėžutės apačia yra viršus plius aukštis.
+Apribojimo langeliai apibrėžiami 4 reikšmėmis – viršaus ir kairės padėtimi, aukščiu ir pločiu. Šios reikšmės pateikiamos skalėje nuo 0 iki 1 ir nusako padėtį procentais nuo vaizdo dydžio. Koordinačių pradžia ((0,0 padėtis)) yra vaizdo viršutiniame kairiajame kampe, todėl viršaus reikšmė yra atstumas nuo viršaus, o apribojimo langelio apačia apskaičiuojama prie viršaus reikšmės pridėjus aukštį.
 
-![Ribojimo dėžutė aplink pomidorų pastos skardinę](../../../../../translated_images/lt/bounding-box.1420a7ea0d3d15f7.webp)
+![Pomidorų pastos skardinę apibrėžiantis apribojimo langelis](../../../../../translated_images/lt/bounding-box.1420a7ea0d3d15f7.webp)
 
-Aukščiau pateiktas vaizdas yra 600 pikselių pločio ir 800 pikselių aukščio. Ribojimo dėžutė prasideda 320 pikselių žemyn, suteikiant viršutinę koordinatę 0.4 (800 x 0.4 = 320). Nuo kairės ribojimo dėžutė prasideda 240 pikselių į šoną, suteikiant kairę koordinatę 0.4 (600 x 0.4 = 240). Ribojimo dėžutės aukštis yra 240 pikselių, suteikiant aukščio reikšmę 0.3 (800 x 0.3 = 240). Ribojimo dėžutės plotis yra 120 pikselių, suteikiant pločio reikšmę 0.2 (600 x 0.2 = 120).
+Aukščiau esančio vaizdo plotis yra 600 pikselių, o aukštis – 800 pikselių. Apribojimo langelio viršus yra 320 pikselių nuo viršaus, todėl viršaus koordinatė yra 0,4 (800 x 0,4 = 320). Nuo kairiojo krašto apribojimo langelis prasideda už 240 pikselių, todėl kairės koordinatė yra 0,4 (600 x 0,4 = 240). Apribojimo langelio aukštis yra 240 pikselių, todėl aukščio reikšmė yra 0,3 (800 x 0,3 = 240). Apribojimo langelio plotis yra 120 pikselių, todėl pločio reikšmė yra 0,2 (600 x 0,2 = 120).
 
 | Koordinatė | Reikšmė |
 | ---------- | ----: |
-| Viršus     | 0.4   |
-| Kairė      | 0.4   |
-| Aukštis    | 0.3   |
-| Plotis     | 0.2   |
+| Viršus        | 0.4   |
+| Kairė       | 0.4   |
+| Aukštis     | 0.3   |
+| Plotis      | 0.2   |
 
-Naudojant procentines reikšmes nuo 0 iki 1, nesvarbu, kokio dydžio vaizdas yra keičiamas, ribojimo dėžutė prasideda 0.4 nuo viršaus ir šono, o jos aukštis yra 0.3, o plotis – 0.2.
+Naudojant procentines reikšmes nuo 0 iki 1, nesvarbu, kokio dydžio yra vaizdas – apribojimo langelio pradžia bus ties 0,4 vaizdo pločio ir aukščio, o jo aukštis sudarys 0,3, plotis – 0,2 vaizdo matmenų.
 
-Ribojimo dėžutes galima naudoti kartu su tikimybėmis, kad įvertintumėte aptikimo tikslumą. Pavyzdžiui, objektų atpažinimo modelis gali aptikti kelis objektus, kurie persidengia, pavyzdžiui, aptikti vieną skardinę kitoje. Jūsų kodas galėtų peržiūrėti ribojimo dėžutes, suprasti, kad tai neįmanoma, ir ignoruoti bet kokius objektus, kurie reikšmingai persidengia su kitais objektais.
+Apribojimo langelius galima naudoti kartu su tikimybėmis, kad būtų įvertintas aptikimo tikslumas. Pavyzdžiui, objektų aptikimo modelis gali aptikti kelis persidengiančius objektus, pavyzdžiui, vieną skardinę kitos viduje. Jūsų kodas gali patikrinti apribojimo langelius, nustatyti, kad tai neįmanoma, ir ignoruoti objektus, kurie reikšmingai persidengia su kitais.
 
-![Dvi ribojimo dėžutės persidengia pomidorų pastos skardinę](../../../../../translated_images/lt/overlap-object-detection.d431e03cae75072a.webp)
+![Du persidengiantys apribojimo langeliai aplink pomidorų pastos skardinę](../../../../../translated_images/lt/overlap-object-detection.d431e03cae75072a.webp)
 
-Pavyzdyje aukščiau viena ribojimo dėžutė nurodo prognozuotą pomidorų pastos skardinę su 78.3% tikimybe. Antra ribojimo dėžutė yra šiek tiek mažesnė ir yra pirmosios ribojimo dėžutės viduje su 64.3% tikimybe. Jūsų kodas gali patikrinti ribojimo dėžutes, pamatyti, kad jos visiškai persidengia, ir ignoruoti mažesnę tikimybę, nes nėra galimybės, kad viena skardinė būtų kitos viduje.
+Aukščiau pateiktame pavyzdyje vienas apribojimo langelis nurodė prognozuojamą pomidorų pastos skardinę (78,3 % tikimybė). Antrasis apribojimo langelis yra šiek tiek mažesnis ir telpa pirmojo viduje; jo tikimybė – 64,3 %. Jūsų kodas gali patikrinti apribojimo langelius, nustatyti, kad jie visiškai persidengia, ir ignoruoti mažesnę tikimybę, nes viena skardinė negali būti kitos viduje.
 
-✅ Ar galite sugalvoti situaciją, kurioje būtų galiojantis aptikimas vieno objekto kito viduje?
+✅ Ar galite sugalvoti atvejį, kai vieną objektą aptikti kito viduje yra pagrįsta?
 
-## Modelio pertreniravimas
+## Modelio išmokymas iš naujo
 
-Kaip ir su vaizdų klasifikatoriumi, galite pertreniruoti savo modelį naudodami duomenis, surinktus jūsų IoT įrenginiu. Naudojant šiuos realaus pasaulio duomenis užtikrinsite, kad jūsų modelis gerai veiktų, kai bus naudojamas iš IoT įrenginio.
+Kaip ir vaizdų klasifikatorių, modelį galima išmokyti iš naujo naudojant IoT įrenginiu užfiksuotus duomenis. Naudojant šiuos realaus pasaulio duomenis užtikrinama, kad modelis gerai veiks IoT įrenginyje.
 
-Skirtingai nei su vaizdų klasifikatoriumi, negalite tiesiog pažymėti vaizdo. Vietoj to turite peržiūrėti kiekvieną ribojimo dėžutę, kurią aptiko modelis. Jei dėžutė yra aplink netinkamą objektą, ją reikia ištrinti, jei ji yra netinkamoje vietoje, ją reikia koreguoti.
+Kitaip nei vaizdų klasifikatoriaus atveju, čia negalite tiesiog pažymėti vaizdo. Vietoj to turite peržiūrėti kiekvieną modelio aptiktą apribojimo langelį. Jei langelis apima netinkamą objektą, jį reikia ištrinti; jei jis yra netinkamoje vietoje, jį reikia pakoreguoti.
 
-### Užduotis – pertreniruoti modelį
+### Užduotis – išmokyti modelį iš naujo
 
-1. Įsitikinkite, kad surinkote įvairius vaizdus naudodami savo IoT įrenginį.
+1. Būtinai užfiksuokite įvairių vaizdų naudodami IoT įrenginį.
 
-1. Iš **Predictions** skirtuko pasirinkite vaizdą. Pamatysite raudonas dėžutes, nurodančias aptiktų objektų ribojimo dėžutes.
+1. Skirtuke **Prognozės** pasirinkite vaizdą. Pamatysite raudonus aptiktų objektų apribojimo langelius.
 
-1. Peržiūrėkite kiekvieną ribojimo dėžutę. Pirmiausia pasirinkite ją ir pamatysite iššokantį langą su žyma. Naudokite rankenas ant ribojimo dėžutės kampų, kad prireikus koreguotumėte dydį. Jei žyma yra neteisinga, pašalinkite ją naudodami **X** mygtuką ir pridėkite tinkamą žymą. Jei ribojimo dėžutė neapima objekto, ištrinkite ją naudodami šiukšliadėžės mygtuką.
+1. Peržiūrėkite kiekvieną apribojimo langelį. Pirmiausia jį pasirinkite – pamatysite iššokantįjį langą su žyma. Jei reikia, koreguokite dydį naudodami apribojimo langelio kampuose esančias rankenėles. Jei žyma neteisinga, pašalinkite ją naudodami mygtuką **X** ir pridėkite tinkamą žymą. Jei apribojimo langelyje nėra objekto, ištrinkite jį naudodami šiukšliadėžės mygtuką.
 
-1. Baigę redagavimą uždarykite redaktorių, ir vaizdas bus perkeltas iš **Predictions** skirtuko į **Training Images** skirtuką. Pakartokite procesą visoms prognozėms.
+1. Baigę uždarykite rengyklę – vaizdas bus perkeltas iš skirtuko **Prognozės** į skirtuką **Mokymo vaizdai** . Pakartokite šį procesą su visomis prognozėmis.
 
-1. Naudokite **Train** mygtuką, kad pertreniruotumėte savo modelį. Kai jis bus pertreniruotas, paskelbkite iteraciją ir atnaujinkite savo IoT įrenginį, kad naudotų naujos iteracijos URL.
+1. Naudokite mygtuką **Mokyti** modeliui išmokyti iš naujo. Kai modelis bus išmokytas, publikuokite iteraciją ir atnaujinkite IoT įrenginį, kad jis naudotų naujos iteracijos URL.
 
-1. Iš naujo įdiekite savo kodą ir išbandykite savo IoT įrenginį.
+1. Iš naujo įdiekite kodą ir išbandykite IoT įrenginį.
 
 ## Atsargų skaičiavimas
 
-Naudodami aptiktų objektų skaičių ir ribojimo dėžutes, galite skaičiuoti atsargas lentynoje.
+Derindami aptiktų objektų skaičių ir apribojimo langelius galite skaičiuoti prekes lentynoje.
 
-### Užduotis – skaičiuoti atsargas
+### Užduotis – suskaičiuoti atsargas
 
-Sekite atitinkamą vadovą, kad skaičiuotumėte atsargas naudodami objektų atpažinimo modelio rezultatus iš savo IoT įrenginio:
+Vadovaudamiesi toliau pateiktu atitinkamu vadovu, suskaičiuokite atsargas naudodami IoT įrenginio objektų aptikimo modelio rezultatus:
 
-* [Arduino - Wio Terminal](wio-terminal-count-stock.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi/Virtualus įrenginys](single-board-computer-count-stock.md)
+* [Arduino – Wio Terminal](wio-terminal-count-stock.md)
+* [Vienos plokštės kompiuteris – Raspberry Pi/Virtualusis įrenginys](single-board-computer-count-stock.md)
 
 ---
 
 ## 🚀 Iššūkis
 
-Ar galite aptikti netinkamas atsargas? Apmokykite savo modelį keliems objektams, tada atnaujinkite savo programą, kad ji įspėtų jus, jei aptinkamos netinkamos atsargos.
+Ar galite aptikti netinkamas prekes? Išmokykite modelį atpažinti kelis objektus, tada atnaujinkite programą, kad ji įspėtų, kai aptinkamos netinkamos prekės.
 
-Galbūt netgi išplėskite tai ir aptikite atsargas, esančias greta lentynoje, ir patikrinkite, ar kažkas buvo padėta netinkamoje vietoje, apibrėždami ribojimo dėžučių ribas.
+Galite žengti dar toliau: aptikti greta esančias prekes toje pačioje lentynoje ir, nustatę apribojimus apribojimo langeliams, patikrinti, ar kuri nors prekė padėta ne į savo vietą.
 
-## Klausimai po paskaitos
+## Testas po pamokos
 
-[Klausimai po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Testas po pamokos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-* Sužinokite daugiau apie tai, kaip sukurti pilną atsargų aptikimo sistemą, naudodami [„Out of stock detection at the edge“ modelio vadovą Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Sužinokite kitus būdus, kaip kurti pilnus mažmeninės prekybos sprendimus, derinant įvairias IoT ir debesų paslaugas, žiūrėdami
+* Sužinokite daugiau apie visapusiškos atsargų aptikimo sistemos architektūrą vadove [„Out of stock detection at the edge“ („Microsoft Docs“), kuriame aprašomas atsargų nebuvimo aptikimas tinklo paribyje](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
+* Sužinokite apie kitus būdus kurti visapusiškus mažmeninės prekybos sprendimus, derinant įvairias IoT ir debesijos paslaugas, peržiūrėję šį vaizdo įrašą: [„Behind the scenes of a retail solution – Hands On“! „YouTube“ vaizdo įrašą](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+
+## Užduotis
+
+[Naudokite tinklo paribyje veikiantį objektų aptikimo modelį](assignment.md)
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius naudojant šį vertimą.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

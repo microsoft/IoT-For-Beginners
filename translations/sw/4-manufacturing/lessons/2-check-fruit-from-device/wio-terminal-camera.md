@@ -1,68 +1,68 @@
-# Kupiga Picha - Wio Terminal
+# Piga picha - Wio Terminal
 
-Katika sehemu hii ya somo, utaongeza kamera kwenye Wio Terminal yako, na kupiga picha kutoka kwayo.
+Katika sehemu hii ya somo, utaongeza kamera kwenye Wio Terminal yako na kupiga picha ukitumia kamera hiyo.
 
 ## Vifaa
 
 Wio Terminal inahitaji kamera.
 
-Kamera utakayotumia ni [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Hii ni kamera ya megapikseli 2 inayotumia sensa ya picha ya OV2640. Inawasiliana kupitia kiolesura cha SPI ili kupiga picha, na hutumia I2C kusanidi sensa.
+Kamera utakayotumia ni [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Hii ni kamera ya megapikseli 2 inayotumia kitambuzi cha picha cha OV2640. Huwasiliana kupitia kiolesura cha SPI ili kupiga picha, na hutumia I<sup>2</sup>C kusanidi kitambuzi.
 
-## Unganisha Kamera
+## Unganisha kamera
 
-ArduCam haina soketi ya Grove, badala yake inaunganishwa kwenye mabasi ya SPI na I2C kupitia pini za GPIO kwenye Wio Terminal.
+ArduCam haina soketi ya Grove; badala yake huunganishwa kwenye mabasi ya SPI na I<sup>2</sup>C kupitia pini za GPIO za Wio Terminal.
 
 ### Kazi - unganisha kamera
 
 Unganisha kamera.
 
-![Kihisi cha ArduCam](../../../../../translated_images/sw/arducam.20e4e4cbb2682965.webp)
+![Kitambuzi cha ArduCam](../../../../../translated_images/sw/arducam.20e4e4cbb2682965.webp)
 
-1. Pini kwenye msingi wa ArduCam zinahitaji kuunganishwa kwenye pini za GPIO za Wio Terminal. Ili iwe rahisi kupata pini sahihi, weka stika ya pini ya GPIO inayokuja na Wio Terminal kuzunguka pini:
+1. Pini zilizo chini ya ArduCam zinahitaji kuunganishwa na pini za GPIO za Wio Terminal. Ili iwe rahisi kupata pini sahihi, bandika kibandiko cha pini za GPIO kilichokuja na Wio Terminal kuzunguka pini hizo:
 
-    ![Wio Terminal ikiwa na stika ya pini ya GPIO](../../../../../translated_images/sw/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Wio Terminal ikiwa na kibandiko cha pini za GPIO](../../../../../translated_images/sw/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Kwa kutumia nyaya za kuruka, fanya miunganisho ifuatayo:
+1. Kwa kutumia waya za jumper, unganisha kama ifuatavyo:
 
-    | Pini ya ArduCAM | Pini ya Wio Terminal | Maelezo                                |
-    | --------------- | -------------------- | -------------------------------------- |
-    | CS              | 24 (SPI_CS)         | SPI Chip Select                        |
-    | MOSI            | 19 (SPI_MOSI)       | SPI Controller Output, Peripheral Input |
-    | MISO            | 21 (SPI_MISO)       | SPI Controller Input, Peripheral Output |
-    | SCK             | 23 (SPI_SCLK)       | SPI Serial Clock                       |
-    | GND             | 6 (GND)             | Ardhi - 0V                             |
-    | VCC             | 4 (5V)              | Ugavi wa umeme wa 5V                   |
-    | SDA             | 3 (I2C1_SDA)        | I2C Data ya Serial                     |
-    | SCL             | 5 (I2C1_SCL)        | I2C Saa ya Serial                      |
+    | Pini ya ArduCAM | Pini ya Wio Terminal | Maelezo                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | Uteuzi wa Chip ya SPI                         |
+    | MOSI        | 19 (SPI_MOSI)    | Matokeo ya Kidhibiti cha SPI, Ingizo la Kifaa Pembeni |
+    | MISO        | 21 (SPI_MISO)    | Ingizo la Kidhibiti cha SPI, Matokeo ya Kifaa Pembeni |
+    | SCK         | 23 (SPI_SCLK)    | Saa ya Mfululizo ya SPI                        |
+    | GND         | 6 (GND)          | Ardhi - 0V                             |
+    | VCC         | 4 (5V)           | Ugavi wa umeme wa 5V                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>C Data ya Mfululizo              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>C Saa ya Mfululizo             |
 
-    ![Wio Terminal ikiwa imeunganishwa na ArduCam kwa nyaya za kuruka](../../../../../translated_images/sw/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
+    ![Wio Terminal imeunganishwa na ArduCam kwa kutumia waya za jumper](../../../../../translated_images/sw/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    Muunganisho wa GND na VCC hutoa umeme wa 5V kwa ArduCam. Inafanya kazi kwa 5V, tofauti na vihisi vya Grove vinavyofanya kazi kwa 3V. Umeme huu unatoka moja kwa moja kwenye muunganisho wa USB-C unaotoa nguvu kwa kifaa.
+    Miunganisho ya GND na VCC hutoa ugavi wa umeme wa 5V kwa ArduCam. Hufanya kazi kwa 5V, tofauti na vitambuzi vya Grove vinavyofanya kazi kwa 3V. Umeme huu hutoka moja kwa moja kwenye muunganisho wa USB-C unaowasha kifaa.
 
-    > 💁 Kwa muunganisho wa SPI, lebo za pini kwenye ArduCam na majina ya pini za Wio Terminal yanayotumika kwenye msimbo bado yanatumia mkataba wa zamani wa majina. Maelekezo katika somo hili yatatumia mkataba mpya wa majina, isipokuwa pale majina ya pini yanapotumika kwenye msimbo.
+    > 💁 Kwa muunganisho wa SPI, lebo za pini kwenye ArduCam na majina ya pini za Wio Terminal yanayotumika kwenye msimbo bado hutumia mfumo wa zamani wa majina. Maelekezo katika somo hili yatatumia mfumo mpya wa majina, isipokuwa pale majina ya pini yanapotumika kwenye msimbo.
 
 1. Sasa unaweza kuunganisha Wio Terminal kwenye kompyuta yako.
 
-## Programu kifaa kuunganishwa na kamera
+## Panga kifaa ili kiunganishwe na kamera
 
-Wio Terminal sasa inaweza kupangwa kutumia kamera ya ArduCAM iliyounganishwa.
+Sasa Wio Terminal inaweza kupangiwa kutumia kamera ya ArduCAM iliyounganishwa.
 
-### Kazi - panga kifaa kuunganishwa na kamera
+### Kazi - panga kifaa ili kiunganishwe na kamera
 
-1. Unda mradi mpya wa Wio Terminal ukitumia PlatformIO. Uite mradi huu `fruit-quality-detector`. Ongeza msimbo kwenye kazi ya `setup` ili kusanidi bandari ya serial.
+1. Unda mradi mpya kabisa wa Wio Terminal kwa kutumia PlatformIO. Upe mradi huu jina `fruit-quality-detector`. Ongeza msimbo kwenye `setup` kazi ili kusanidi mlango wa mfululizo.
 
-1. Ongeza msimbo wa kuunganisha kwenye WiFi, ukiweka maelezo ya WiFi yako kwenye faili inayoitwa `config.h`. Usisahau kuongeza maktaba zinazohitajika kwenye faili ya `platformio.ini`.
+1. Ongeza msimbo wa kuunganisha kwenye WiFi, ukiweka taarifa zako za kuingia kwenye WiFi katika faili inayoitwa `config.h`. Usisahau kuongeza maktaba zinazohitajika kwenye faili ya `platformio.ini` .
 
-1. Maktaba ya ArduCam haipatikani kama maktaba ya Arduino inayoweza kusakinishwa kutoka faili ya `platformio.ini`. Badala yake, itahitaji kusakinishwa kutoka chanzo kwenye ukurasa wao wa GitHub. Unaweza kuipata kwa:
+1. Maktaba ya ArduCam haipatikani kama maktaba ya Arduino inayoweza kusakinishwa kutoka kwenye faili ya `platformio.ini` . Badala yake, inahitaji kusakinishwa kutoka kwenye msimbo wake wa chanzo kwenye ukurasa wao wa GitHub. Unaweza kuipata kwa njia mojawapo kati ya hizi:
 
-    * Kuiga repo kutoka [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Kwenda kwenye repo kwenye GitHub kwa [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) na kupakua msimbo kama zip kutoka kitufe cha **Code**
+    * Klonisha hazina kutoka [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Nenda kwenye hazina kwenye GitHub kupitia [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) na upakue msimbo kama faili ya zip kwa kubofya kitufe cha **Code** .
 
-1. Unahitaji tu folda ya `ArduCAM` kutoka kwenye msimbo huu. Nakili folda nzima kwenye folda ya `lib` kwenye mradi wako.
+1. Unahitaji tu folda ya `ArduCAM` kutoka kwenye msimbo huu. Nakili folda nzima ndani ya folda ya `lib` ya mradi wako.
 
-    > ⚠️ Lazima unakili folda nzima, ili msimbo uwe kwenye `lib/ArduCam`. Usinakili tu yaliyomo kwenye folda ya `ArduCam` kwenye folda ya `lib`, nakili folda nzima.
+    > ⚠️ Lazima unakili folda nzima, ili msimbo uwe ndani ya `lib/ArduCam`. Usinakili tu yaliyomo kwenye folda ya `ArduCam` ndani ya folda ya `lib` ; nakili folda nzima.
 
-1. Msimbo wa maktaba ya ArduCam unafanya kazi kwa aina nyingi za kamera. Aina ya kamera unayotaka kutumia inasanidiwa kwa kutumia bendera za mkusanyaji - hii hufanya maktaba iliyojengwa kuwa ndogo iwezekanavyo kwa kuondoa msimbo wa kamera ambazo hutumii. Ili kusanidi maktaba kwa kamera ya OV2640, ongeza yafuatayo mwishoni mwa faili ya `platformio.ini`:
+1. Msimbo wa maktaba ya ArduCam hufanya kazi na aina nyingi za kamera. Aina ya kamera unayotaka kutumia husanidiwa kwa kutumia alama za mkusanyaji - hii huifanya maktaba iliyojengwa iwe ndogo kadiri iwezekanavyo kwa kuondoa msimbo wa kamera ambazo hutumii. Ili kusanidi maktaba kwa kamera ya OV2640, ongeza yafuatayo mwishoni mwa faili ya `platformio.ini` :
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal sasa inaweza kupangwa kutumia kamera ya ArduCAM iliyounganishwa.
         -DOV2640_CAM
     ```
 
-    Hii inaweka bendera 2 za mkusanyaji:
+    Hii huweka alama 2 za mkusanyaji:
 
-      * `ARDUCAM_SHIELD_V2` kuambia maktaba kwamba kamera iko kwenye bodi ya Arduino, inayojulikana kama shield.
-      * `OV2640_CAM` kuambia maktaba kujumuisha tu msimbo wa kamera ya OV2640.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Ongeza faili ya kichwa kwenye folda ya `src` inayoitwa `camera.h`. Hii itakuwa na msimbo wa kuwasiliana na kamera. Ongeza msimbo ufuatao kwenye faili hii:
+1. Ongeza faili ya kichwa kwenye folda ya `src` inayoitwa `camera.h`. Faili hii itakuwa na msimbo wa kuwasiliana na kamera. Ongeza msimbo ufuatao kwenye faili hii:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal sasa inaweza kupangwa kutumia kamera ya ArduCAM iliyounganishwa.
     };
     ```
 
-    Huu ni msimbo wa kiwango cha chini unaosanidi kamera kwa kutumia maktaba za ArduCam, na kutoa picha inapohitajika kwa kutumia basi la SPI. Msimbo huu ni maalum sana kwa ArduCam, kwa hivyo huhitaji kuwa na wasiwasi kuhusu jinsi unavyofanya kazi kwa sasa.
+    Huu ni msimbo wa kiwango cha chini unaosanidi kamera kwa kutumia maktaba za ArduCam, na kutoa picha inapohitajika kwa kutumia basi la SPI. Msimbo huu ni mahususi sana kwa ArduCam, kwa hiyo huhitaji kuwa na wasiwasi kuhusu jinsi unavyofanya kazi kwa sasa.
 
-1. Katika `main.cpp`, ongeza msimbo ufuatao chini ya taarifa zingine za `include` ili kujumuisha faili hii mpya na kuunda mfano wa darasa la kamera:
+1. Katika `main.cpp`, ongeza msimbo ufuatao chini ya kauli nyingine za `include` ili kujumuisha faili hii mpya na kuunda mfano wa darasa la kamera:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal sasa inaweza kupangwa kutumia kamera ya ArduCAM iliyounganishwa.
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Hii inaunda `Camera` inayohifadhi picha kama JPEGs kwa azimio la 640 kwa 480. Ingawa azimio la juu zaidi linaungwa mkono (hadi 3280x2464), kigeuzi cha picha hufanya kazi kwenye picha ndogo zaidi (227x227) kwa hivyo hakuna haja ya kupiga na kutuma picha kubwa zaidi.
+    Hii huunda `Camera` inayohifadhi picha kama JPEG zenye ubora wa pikseli 640 kwa 480. Ingawa ubora wa juu zaidi unaauniwa (hadi 3280x2464), kitenganishi cha picha hufanya kazi kwa picha ndogo zaidi (227x227) kwa hiyo hakuna haja ya kupiga na kutuma picha kubwa zaidi.
 
-1. Ongeza msimbo ufuatao chini ya hii ili kufafanua kazi ya kusanidi kamera:
+1. Ongeza msimbo ufuatao chini ya huu ili kufafanua kazi ya kusanidi kamera:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal sasa inaweza kupangwa kutumia kamera ya ArduCAM iliyounganishwa.
     }
     ```
 
-    Kazi hii ya `setupCamera` huanza kwa kusanidi pini ya SPI chip select (`PIN_SPI_SS`) kama ya juu, na kufanya Wio Terminal kuwa mdhibiti wa SPI. Kisha huanzisha mabasi ya I2C na SPI. Hatimaye, inasanidi darasa la kamera ambalo husanidi mipangilio ya sensa ya kamera na kuhakikisha kila kitu kimeunganishwa kwa usahihi.
+    Kazi hii ya `setupCamera` huanza kwa kusanidi pini ya uteuzi wa chip ya SPI (`PIN_SPI_SS`) iwe ya juu, na kuifanya Wio Terminal kuwa kidhibiti cha SPI. Kisha huanzisha mabasi ya I<sup>2</sup>C na SPI. Hatimaye, huanzisha darasa la kamera linalosanidi mipangilio ya kitambuzi cha kamera na kuhakikisha kuwa kila kitu kimeunganishwa ipasavyo.
 
-1. Ita kazi hii mwishoni mwa kazi ya `setup`:
+1. Iite kazi hii mwishoni mwa kazi ya `setup` :
 
     ```cpp
     setupCamera();
     ```
 
-1. Jenga na pakia msimbo huu, na angalia matokeo kutoka kwa mfuatiliaji wa serial. Ikiwa utaona `Error setting up the camera!` basi angalia wiring kuhakikisha nyaya zote zinaunganisha pini sahihi kwenye ArduCam na pini sahihi za GPIO kwenye Wio Terminal, na nyaya zote za kuruka zimekaa vizuri.
+1. Jenga na pakia msimbo huu, kisha uangalie matokeo kwenye kifuatiliaji cha mfululizo. Ukiona `Error setting up the camera!` basi kagua nyaya ili kuhakikisha kuwa kila kebo imeunganisha pini sahihi kwenye ArduCam na pini sahihi za GPIO kwenye Wio Terminal, na kwamba nyaya zote za jumper zimechomekwa vizuri.
 
 ## Piga picha
 
-Wio Terminal sasa inaweza kupangwa kupiga picha wakati kitufe kinapobonyezwa.
+Sasa Wio Terminal inaweza kupangiwa kupiga picha kitufe kinapobonyezwa.
 
 ### Kazi - piga picha
 
-1. Microcontrollers huendesha msimbo wako mfululizo, kwa hivyo si rahisi kuanzisha kitu kama kupiga picha bila kujibu kihisi. Wio Terminal ina vitufe, kwa hivyo kamera inaweza kusanidiwa kuanzishwa na moja ya vitufe. Ongeza msimbo ufuatao mwishoni mwa kazi ya `setup` ili kusanidi kitufe cha C (kimoja kati ya vitufe vitatu juu, kilicho karibu zaidi na swichi ya nguvu).
+1. Vidhibiti vidogo huendesha msimbo wako mfululizo, kwa hiyo si rahisi kuanzisha jambo kama kupiga picha bila kuitikia kitambuzi. Wio Terminal ina vitufe, kwa hiyo kamera inaweza kusanidiwa ianzishwe na mojawapo ya vitufe. Ongeza msimbo ufuatao mwishoni mwa kazi ya `setup` ili kusanidi kitufe cha C (mojawapo ya vitufe vitatu vilivyo juu, kilicho karibu zaidi na swichi ya umeme).
 
-    ![Kitufe cha C juu karibu na swichi ya nguvu](../../../../../translated_images/sw/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Kitufe cha C kilicho juu, karibu zaidi na swichi ya umeme](../../../../../translated_images/sw/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Hali ya `INPUT_PULLUP` kimsingi inageuza pembejeo. Kwa mfano, kawaida kitufe kingetuma ishara ya chini wakati hakijabonyezwa, na ishara ya juu wakati kimebonyezwa. Kikiwa kimewekwa kwenye `INPUT_PULLUP`, hutuma ishara ya juu wakati hakijabonyezwa, na ishara ya chini wakati kimebonyezwa.
+    Hali ya `INPUT_PULLUP` hubadilisha kinyume cha ingizo. Kwa mfano, kwa kawaida kitufe hutuma ishara ya chini kisipobonyezwa na ishara ya juu kinapobonyezwa. Hali ikiwa `INPUT_PULLUP`, hutuma ishara ya juu kisipobonyezwa na ishara ya chini kinapobonyezwa.
 
-1. Ongeza kazi tupu ya kujibu bonyeza kitufe kabla ya kazi ya `loop`:
+1. Ongeza kazi tupu ya kuitikia kubonyezwa kwa kitufe kabla ya kazi ya `loop` :
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal sasa inaweza kupangwa kupiga picha wakati kitufe kinapobonyezwa.
     }
     ```
 
-1. Ita kazi hii kwenye njia ya `loop` wakati kitufe kinapobonyezwa:
+1. Iite kazi hii katika mbinu ya `loop` kitufe kinapobonyezwa:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal sasa inaweza kupangwa kupiga picha wakati kitufe kinapobonyezwa.
     }
     ```
 
-    Hii inakagua kuona ikiwa kitufe kimebonyezwa. Ikiwa kimebonyezwa, kazi ya `buttonPressed` inaitwa, na mzunguko unasubiri kwa sekunde 2. Hii ni kuruhusu muda wa kitufe kuachiliwa ili bonyeza kwa muda mrefu usihesabiwe mara mbili.
+    Kibonyezo hiki hukagua kama kitufe kimebonyezwa. Ikiwa kimebonyezwa, kazi ya `buttonPressed` huitwa, na kitanzi husitishwa kwa sekunde 2. Hii hutoa muda wa kuachia kitufe ili kubonyeza kwa muda mrefu kusihesabiwe mara mbili.
 
-    > 💁 Kitufe kwenye Wio Terminal kimewekwa kwenye `INPUT_PULLUP`, kwa hivyo hutuma ishara ya juu wakati hakijabonyezwa, na ishara ya chini wakati kimebonyezwa.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Ongeza msimbo ufuatao kwenye kazi ya `buttonPressed`:
+1. Ongeza msimbo ufuatao kwenye kazi ya `buttonPressed` :
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal sasa inaweza kupangwa kupiga picha wakati kitufe kinapobonyezwa.
     }
     ```
 
-    Msimbo huu huanza upigaji picha kwa kuita `startCapture`. Vifaa vya kamera havifanyi kazi kwa kurudisha data unapoiomba, badala yake unatuma maagizo ya kuanza kupiga, na kamera itafanya kazi kwa nyuma kupiga picha, kuibadilisha kuwa JPEG, na kuihifadhi kwenye buffer ya ndani kwenye kamera yenyewe. Simu ya `captureReady` kisha hukagua kuona ikiwa upigaji picha umekamilika.
+    Msimbo huu huanza kunasa picha kwa kuita `startCapture`. Vifaa vya kamera havifanyi kazi kwa kurudisha data unapoiomba; badala yake, unatuma agizo la kuanza kunasa, kisha kamera hufanya kazi chinichini ili kunasa picha, kuigeuza kuwa JPEG na kuihifadhi kwenye bafa ya ndani ya kamera yenyewe. Kisha wito wa `captureReady` hukagua kama kunasa picha kumekamilika.
 
-    Mara upigaji picha unapokamilika, data ya picha inanakiliwa kutoka kwenye buffer kwenye kamera hadi kwenye buffer ya ndani (array ya baiti) kwa simu ya `readImageToBuffer`. Urefu wa buffer kisha hutumwa kwa mfuatiliaji wa serial.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Jenga na pakia msimbo huu, na angalia matokeo kwenye mfuatiliaji wa serial. Kila wakati unapobonyeza kitufe cha C, picha itapigwa na utaona ukubwa wa picha ukitumwa kwa mfuatiliaji wa serial.
+1. Jenga na pakia msimbo huu, kisha uangalie matokeo kwenye kifuatiliaji cha mfululizo. Kila unapobonyeza kitufe cha C, picha itanaswa na utaona ukubwa wa picha ukitumwa kwenye kifuatiliaji cha mfululizo.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal sasa inaweza kupangwa kupiga picha wakati kitufe kinapobonyezwa.
     Image read to buffer with length 11272
     ```
 
-    Picha tofauti zitakuwa na ukubwa tofauti. Zimebanwa kama JPEGs na ukubwa wa faili ya JPEG kwa azimio fulani hutegemea kile kilicho kwenye picha.
+    Picha tofauti zitakuwa na ukubwa tofauti. Huhifadhiwa zikiwa zimebanwa kama JPEG, na ukubwa wa faili ya JPEG kwa ubora fulani hutegemea kilichomo kwenye picha.
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
 😀 Umefanikiwa kupiga picha kwa kutumia Wio Terminal yako.
 
-## Hiari - thibitisha picha za kamera kwa kutumia kadi ya SD
+## Hiari - thibitisha picha za kamera ukitumia kadi ya SD
 
-Njia rahisi ya kuona picha zilizopigwa na kamera ni kuziandika kwenye kadi ya SD kwenye Wio Terminal na kisha kuziona kwenye kompyuta yako. Fanya hatua hii ikiwa una kadi ndogo ya SD na soketi ya kadi ya SD kwenye kompyuta yako, au adapta.
+Njia rahisi zaidi ya kuona picha zilizonaswa na kamera ni kuziandika kwenye kadi ya SD iliyo kwenye Wio Terminal, kisha kuzitazama kwenye kompyuta yako. Fanya hatua hii ikiwa una kadi ya ziada ya microSD na kompyuta yako ina soketi ya kadi ya microSD au adapta.
 
-Wio Terminal inasaidia tu kadi ndogo za SD zenye ukubwa wa hadi 16GB. Ikiwa una kadi ya SD kubwa zaidi basi haitafanya kazi.
+Wio Terminal inaunga mkono kadi za microSD zenye ukubwa wa hadi 16GB pekee. Ikiwa una kadi kubwa zaidi ya SD, haitafanya kazi.
 
-### Kazi - thibitisha picha za kamera kwa kutumia kadi ya SD
+### Kazi - thibitisha picha za kamera ukitumia kadi ya SD
 
-1. Fomati kadi ndogo ya SD kama FAT32 au exFAT kwa kutumia programu husika kwenye kompyuta yako (Disk Utility kwenye macOS, File Explorer kwenye Windows, au kwa kutumia zana za mstari wa amri kwenye Linux).
+1. Fomati kadi ya microSD kuwa FAT32 au exFAT ukitumia programu husika kwenye kompyuta yako (Disk Utility kwenye macOS, File Explorer kwenye Windows, au zana za mstari wa amri kwenye Linux)
 
-1. Ingiza kadi ndogo ya SD kwenye soketi iliyo chini ya swichi ya nguvu. Hakikisha imeingia kabisa hadi igonge na ibaki mahali pake, unaweza kuhitaji kuisukuma kwa kutumia kucha au chombo chembamba.
+1. Ingiza kadi ya microSD kwenye soketi iliyo chini kidogo ya swichi ya umeme. Hakikisha imeingia kabisa hadi ibonye na ibaki mahali pake; huenda ukahitaji kuisukuma kwa kucha au kifaa chembamba.
 
-1. Ongeza taarifa zifuatazo za kujumuisha juu ya faili ya `main.cpp`:
+1. Ongeza kauli zifuatazo za include juu ya faili ya `main.cpp` :
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Ongeza kazi ifuatayo kabla ya kazi ya `setup`:
+1. Ongeza kazi ifuatayo kabla ya kazi ya `setup` :
 
     ```cpp
     void setupSDCard()
@@ -398,15 +398,15 @@ Wio Terminal inasaidia tu kadi ndogo za SD zenye ukubwa wa hadi 16GB. Ikiwa una 
     }
     ```
 
-    Hii inasanidi kadi ya SD kwa kutumia basi la SPI.
+    Hii husanidi kadi ya SD kwa kutumia basi la SPI.
 
-1. Ita hii kutoka kwenye kazi ya `setup`:
+1. Iite kazi hii kutoka kwenye kazi ya `setup` :
 
     ```cpp
     setupSDCard();
     ```
 
-1. Ongeza msimbo ufuatao juu ya kazi ya `buttonPressed`:
+1. Ongeza msimbo ufuatao juu ya kazi ya `buttonPressed` :
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal inasaidia tu kadi ndogo za SD zenye ukubwa wa hadi 16GB. Ikiwa una 
     }
     ```
 
-    Hii inafafanua kigezo cha kimataifa kwa hesabu ya faili. Hii inatumika kwa majina ya faili ya picha ili picha nyingi ziweze kupigwa na majina ya faili yanayoongezeka - `1.jpg`, `2.jpg` na kadhalika.
+    Hii hufafanua kigeu cha kimataifa cha kuhesabu faili. Kigeu hiki hutumika kwa majina ya faili za picha ili picha nyingi ziweze kunaswa kwa majina ya faili yanayoongezeka - `1.jpg`, `2.jpg` na kuendelea.
 
-    Kisha inafafanua `saveToSDCard` inayochukua buffer ya data ya baiti, na urefu wa buffer. Jina la faili linaundwa kwa kutumia hesabu ya faili, na hesabu ya faili inaongezeka tayari kwa faili inayofuata. Data ya binary kutoka kwenye buffer kisha inaandikwa kwenye faili.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Ita kazi ya `saveToSDCard` kutoka kwenye kazi ya `buttonPressed`. Simu inapaswa kuwa **kabla** ya buffer kufutwa:
+1. Ite kazi ya `saveToSDCard` kutoka kwenye kazi ya `buttonPressed` . Wito huo unapaswa kuwa **kabla** ya kufuta bafa:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal inasaidia tu kadi ndogo za SD zenye ukubwa wa hadi 16GB. Ikiwa una 
     delete(buffer);
     ```
 
-1. Jenga na pakia msimbo huu, na angalia matokeo kwenye mfuatiliaji wa serial. Kila wakati unapobonyeza kitufe cha C, picha itapigwa na kuhifadhiwa kwenye kadi ya SD.
+1. Jenga na pakia msimbo huu, kisha uangalie matokeo kwenye kifuatiliaji cha mfululizo. Kila unapobonyeza kitufe cha C, picha itanasa na kuhifadhiwa kwenye kadi ya SD.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal inasaidia tu kadi ndogo za SD zenye ukubwa wa hadi 16GB. Ikiwa una 
     Image written to file 2.jpg
     ```
 
-1. Zima kadi ndogo ya SD na uitoe kwa kuisukuma kidogo na kuachilia, na itatoka. Unaweza kuhitaji kutumia chombo chembamba kufanya hivyo. Unganisha kadi ndogo ya SD kwenye kompyuta yako ili kuona picha.
+1. Zima umeme wa kadi ya microSD na uitoe kwa kuisukuma ndani kidogo kisha kuiachilia; itatokeza nje. Huenda ukahitaji kutumia kifaa chembamba kufanya hivyo. Chomeka kadi ya microSD kwenye kompyuta yako ili kutazama picha.
 
-    ![Picha ya ndizi iliyopigwa kwa kutumia ArduCam](../../../../../translated_images/sw/banana-arducam.be1b32d4267a8194.webp)
-💁 Inaweza kuchukua picha chache kwa kamera kurekebisha usawa wa rangi yake. Utatambua hili kulingana na rangi ya picha zilizopigwa, picha za kwanza chache zinaweza kuonekana kuwa na rangi isiyo sahihi. Daima unaweza kulitatua hili kwa kubadilisha msimbo ili kupiga picha chache ambazo hazizingatiwi katika kazi ya `setup`.
+    ![Picha ya ndizi iliyonaswa kwa kutumia ArduCam](../../../../../translated_images/sw/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Huenda kamera ikahitaji kupiga picha kadhaa ili kurekebisha usawazishaji mweupe. Utatambua hili kutokana na rangi ya picha zilizonaswa; picha chache za kwanza zinaweza kuwa na rangi isiyo sahihi. Unaweza kurekebisha hili kila wakati kwa kubadilisha msimbo ili kupiga picha chache ambazo hazitatumika katika kazi ya `setup` .
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

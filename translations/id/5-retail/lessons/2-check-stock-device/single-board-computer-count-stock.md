@@ -1,22 +1,22 @@
 # Hitung stok dari perangkat IoT Anda - Perangkat Keras IoT Virtual dan Raspberry Pi
 
-Kombinasi prediksi dan kotak pembatas dapat digunakan untuk menghitung stok dalam sebuah gambar.
+Kombinasi prediksi dan kotak pembatasnya dapat digunakan untuk menghitung stok dalam gambar
 
 ## Tampilkan kotak pembatas
 
-Sebagai langkah debugging yang berguna, Anda tidak hanya dapat mencetak kotak pembatas, tetapi juga menggambarnya pada gambar yang disimpan ke disk saat gambar diambil.
+Sebagai langkah debugging yang membantu, Anda tidak hanya dapat mencetak kotak pembatas, tetapi juga menggambarnya pada gambar yang disimpan ke disk saat gambar diambil.
 
 ### Tugas - cetak kotak pembatas
 
-1. Pastikan proyek `stock-counter` terbuka di VS Code, dan lingkungan virtual diaktifkan jika Anda menggunakan perangkat IoT virtual.
+1. Pastikan `stock-counter` proyek terbuka di VS Code, dan lingkungan virtual telah diaktifkan jika Anda menggunakan perangkat IoT virtual.
 
-1. Ubah pernyataan `print` dalam `for` loop menjadi berikut ini untuk mencetak kotak pembatas ke konsol:
+1. Ubah `print` pernyataan dalam `for` loop menjadi seperti berikut untuk mencetak kotak pembatas ke konsol:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Jalankan aplikasi dengan kamera mengarah ke beberapa stok di rak. Kotak pembatas akan dicetak ke konsol, dengan nilai kiri, atas, lebar, dan tinggi dari 0-1.
+1. Jalankan aplikasi dengan kamera mengarah ke stok di rak. Kotak pembatas akan dicetak ke konsol, dengan nilai left, top, width, dan height dari 0-1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -34,9 +34,9 @@ Sebagai langkah debugging yang berguna, Anda tidak hanya dapat mencetak kotak pe
     pip3 install pillow
     ```
 
-    Jika Anda menggunakan perangkat IoT virtual, pastikan untuk menjalankan ini dari dalam lingkungan virtual yang diaktifkan.
+    Jika Anda menggunakan perangkat IoT virtual, pastikan untuk menjalankannya dari dalam lingkungan virtual yang telah diaktifkan.
 
-1. Tambahkan pernyataan impor berikut ke bagian atas file `app.py`:
+1. Tambahkan pernyataan import berikut di bagian atas `app.py` file:
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
@@ -44,7 +44,7 @@ Sebagai langkah debugging yang berguna, Anda tidak hanya dapat mencetak kotak pe
 
     Ini mengimpor kode yang diperlukan untuk mengedit gambar.
 
-1. Tambahkan kode berikut ke akhir file `app.py`:
+1. Tambahkan kode berikut di akhir `app.py` file:
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Sebagai langkah debugging yang berguna, Anda tidak hanya dapat mencetak kotak pe
         im.save('image.jpg')
     ```
 
-    Kode ini membuka gambar yang disimpan sebelumnya untuk diedit. Kemudian, kode ini melakukan loop melalui prediksi untuk mendapatkan kotak pembatas, dan menghitung koordinat kanan bawah menggunakan nilai kotak pembatas dari 0-1. Nilai-nilai ini kemudian dikonversi ke koordinat gambar dengan mengalikan dengan dimensi gambar yang relevan. Sebagai contoh, jika nilai kiri adalah 0.5 pada gambar yang lebarnya 600 piksel, ini akan dikonversi menjadi 300 (0.5 x 600 = 300).
+    Kode ini membuka gambar yang sebelumnya disimpan untuk diedit. Kode kemudian mengulang prediksi untuk mendapatkan kotak pembatas, lalu menghitung koordinat kanan bawah menggunakan nilai kotak pembatas dari 0-1. Nilai-nilai ini kemudian dikonversi menjadi koordinat gambar dengan mengalikannya dengan dimensi gambar yang sesuai. Misalnya, jika nilai left adalah 0.5 pada gambar dengan lebar 600 piksel, nilainya akan dikonversi menjadi 300 (0.5 x 600 = 300).
 
-    Setiap kotak pembatas digambar pada gambar menggunakan garis merah. Akhirnya, gambar yang telah diedit disimpan, menggantikan gambar asli.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Jalankan aplikasi dengan kamera mengarah ke beberapa stok di rak. Anda akan melihat file `image.jpg` di penjelajah VS Code, dan Anda dapat memilihnya untuk melihat kotak pembatas.
+1. Jalankan aplikasi dengan kamera mengarah ke stok di rak. Anda akan melihat `image.jpg` file di penjelajah VS Code, dan Anda dapat memilihnya untuk melihat kotak pembatas.
 
-    ![4 kaleng pasta tomat dengan kotak pembatas di sekitar setiap kaleng](../../../../../translated_images/id/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 kaleng pasta tomat dengan kotak pembatas di sekeliling tiap kaleng](../../../../../translated_images/id/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
 ## Hitung stok
 
-Dalam gambar yang ditampilkan di atas, kotak pembatas memiliki sedikit tumpang tindih. Jika tumpang tindih ini jauh lebih besar, maka kotak pembatas mungkin menunjukkan objek yang sama. Untuk menghitung objek dengan benar, Anda perlu mengabaikan kotak dengan tumpang tindih yang signifikan.
+Pada gambar di atas, kotak pembatas sedikit bertumpang tindih. Jika tumpang tindih ini jauh lebih besar, kotak pembatas mungkin menunjukkan objek yang sama. Untuk menghitung objek dengan benar, Anda perlu mengabaikan kotak yang memiliki tumpang tindih signifikan.
 
 ### Tugas - hitung stok dengan mengabaikan tumpang tindih
 
-1. Paket Pip [Shapely](https://pypi.org/project/Shapely/) dapat digunakan untuk menghitung interseksi. Jika Anda menggunakan Raspberry Pi, Anda perlu menginstal dependensi pustaka terlebih dahulu:
+1. Paket Pip [Shapely](https://pypi.org/project/Shapely/) dapat digunakan untuk menghitung irisan. Jika Anda menggunakan Raspberry Pi, Anda perlu menginstal dependensi pustaka terlebih dahulu:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,23 +92,23 @@ Dalam gambar yang ditampilkan di atas, kotak pembatas memiliki sedikit tumpang t
     pip3 install shapely
     ```
 
-    Jika Anda menggunakan perangkat IoT virtual, pastikan untuk menjalankan ini dari dalam lingkungan virtual yang diaktifkan.
+    Jika Anda menggunakan perangkat IoT virtual, pastikan untuk menjalankannya dari dalam lingkungan virtual yang telah diaktifkan.
 
-1. Tambahkan pernyataan impor berikut ke bagian atas file `app.py`:
+1. Tambahkan pernyataan import berikut di bagian atas `app.py` file:
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Ini mengimpor kode yang diperlukan untuk membuat poligon untuk menghitung tumpang tindih.
+    Ini mengimpor kode yang diperlukan untuk membuat poligon guna menghitung tumpang tindih.
 
-1. Di atas kode yang menggambar kotak pembatas, tambahkan kode berikut:
+1. Tambahkan kode berikut di atas kode yang menggambar kotak pembatas:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Ini mendefinisikan persentase tumpang tindih yang diizinkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 mendefinisikan tumpang tindih 20%.
+    Ini menetapkan persentase tumpang tindih yang diizinkan sebelum kotak pembatas dianggap sebagai objek yang sama. 0.20 menetapkan tumpang tindih sebesar 20%.
 
 1. Untuk menghitung tumpang tindih menggunakan Shapely, kotak pembatas perlu dikonversi menjadi poligon Shapely. Tambahkan fungsi berikut untuk melakukannya:
 
@@ -122,9 +122,9 @@ Dalam gambar yang ditampilkan di atas, kotak pembatas memiliki sedikit tumpang t
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Fungsi ini membuat poligon menggunakan kotak pembatas dari sebuah prediksi.
+    Ini membuat poligon menggunakan kotak pembatas suatu prediksi.
 
-1. Logika untuk menghapus objek yang tumpang tindih melibatkan membandingkan semua kotak pembatas, dan jika ada pasangan prediksi yang memiliki kotak pembatas yang tumpang tindih lebih dari ambang batas, salah satu prediksi dihapus. Untuk membandingkan semua prediksi, Anda membandingkan prediksi 1 dengan 2, 3, 4, dll., lalu 2 dengan 3, 4, dll. Kode berikut melakukan ini:
+1. Logika untuk menghapus objek yang tumpang tindih melibatkan perbandingan semua kotak pembatas. Jika ada pasangan prediksi yang kotak pembatasnya bertumpang tindih melebihi ambang batas, hapus salah satu prediksi. Untuk membandingkan semua prediksi, bandingkan prediksi 1 dengan 2, 3, 4, dan seterusnya, lalu 2 dengan 3, 4, dan seterusnya. Kode berikut melakukannya:
 
     ```python
     to_delete = []
@@ -148,21 +148,23 @@ Dalam gambar yang ditampilkan di atas, kotak pembatas memiliki sedikit tumpang t
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Tumpang tindih dihitung menggunakan metode Shapely `Polygon.intersection` yang mengembalikan poligon yang memiliki tumpang tindih. Luas kemudian dihitung dari poligon ini. Ambang batas tumpang tindih ini bukan nilai absolut, tetapi perlu menjadi persentase dari kotak pembatas, sehingga kotak pembatas terkecil ditemukan, dan ambang batas tumpang tindih digunakan untuk menghitung luas yang dapat dimiliki tumpang tindih agar tidak melebihi persentase ambang batas tumpang tindih dari kotak pembatas terkecil. Jika tumpang tindih melebihi ini, prediksi ditandai untuk dihapus.
+    Tumpang tindih dihitung menggunakan metode `Polygon.intersection` Shapely yang mengembalikan poligon yang menunjukkan area tumpang tindih. Luasnya kemudian dihitung dari poligon ini. Ambang batas tumpang tindih ini bukan nilai mutlak, tetapi harus berupa persentase dari kotak pembatas. Karena itu, kotak pembatas terkecil dicari, lalu ambang batas tumpang tindih digunakan untuk menghitung luas tumpang tindih yang diizinkan agar tidak melebihi persentase ambang batas tumpang tindih dari kotak pembatas terkecil. Jika tumpang tindih melebihi nilai ini, prediksi ditandai untuk dihapus.
 
-    Setelah prediksi ditandai untuk dihapus, prediksi tersebut tidak perlu diperiksa lagi, sehingga loop bagian dalam berhenti untuk memeriksa prediksi berikutnya. Anda tidak dapat menghapus item dari daftar saat sedang melakukan iterasi, sehingga kotak pembatas yang tumpang tindih lebih dari ambang batas ditambahkan ke daftar `to_delete`, lalu dihapus di akhir.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Akhirnya, jumlah stok dicetak ke konsol. Ini kemudian dapat dikirim ke layanan IoT untuk memberi peringatan jika tingkat stok rendah. Semua kode ini berada sebelum kotak pembatas digambar, sehingga Anda akan melihat prediksi stok tanpa tumpang tindih pada gambar yang dihasilkan.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Ini adalah cara yang sangat sederhana untuk menghapus tumpang tindih, hanya menghapus yang pertama dalam pasangan yang tumpang tindih. Untuk kode produksi, Anda mungkin ingin menambahkan lebih banyak logika di sini, seperti mempertimbangkan tumpang tindih antara beberapa objek, atau jika satu kotak pembatas berada di dalam kotak pembatas lainnya.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Jalankan aplikasi dengan kamera mengarah ke beberapa stok di rak. Output akan menunjukkan jumlah kotak pembatas tanpa tumpang tindih yang melebihi ambang batas. Cobalah menyesuaikan nilai `overlap_threshold` untuk melihat prediksi yang diabaikan.
+1. Jalankan aplikasi dengan kamera mengarah ke stok di rak. Output akan menunjukkan jumlah kotak pembatas tanpa tumpang tindih yang melebihi ambang batas. Coba sesuaikan nilai `overlap_threshold` untuk melihat prediksi yang diabaikan.
 
-> 💁 Anda dapat menemukan kode ini di folder [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) atau [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Anda dapat menemukan kode ini di folder [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) atau [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
 😀 Program penghitung stok Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

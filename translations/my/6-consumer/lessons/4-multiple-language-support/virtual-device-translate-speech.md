@@ -1,16 +1,16 @@
-# စကားပြောဘာသာပြန်ခြင်း - အွန်လိုင်း IoT စက်ပစ္စည်း
+# စကားပြောကို ဘာသာပြန်ခြင်း - Virtual IoT Device
 
-ဒီသင်ခန်းစာအပိုင်းမှာ သင် speech service ကို အသုံးပြုပြီး စကားပြောကို စာသားအဖြစ်ပြောင်းလဲပြီးနောက် ဘာသာပြန်ခြင်းလုပ်ဆောင်ရန် ကုဒ်ရေးသားပါမည်။ ထို့နောက် Translator service ကို အသုံးပြုပြီး စာသားကို ဘာသာပြန်ပြီး အသံဖြင့် ပြန်လည်ထုတ်ပေးပါမည်။
+ဤသင်ခန်းစာ၏ ဤအပိုင်းတွင်၊ speech service ကို အသုံးပြု၍ စကားပြောကို စာသားအဖြစ် ပြောင်းလဲရာ၌ ဘာသာပြန်ရန်၊ ထို့နောက် စကားပြောဖြင့် တုံ့ပြန်ချက်ထုတ်ပေးမီ Translator service ကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ရန် ကုဒ်ရေးသားပါမည်။
 
-## Speech Service ကို အသုံးပြုပြီး စကားပြောကို ဘာသာပြန်ခြင်း
+## စကားပြောကို ဘာသာပြန်ရန် speech service ကို အသုံးပြုခြင်း
 
-Speech service သည် စကားပြောကို မူလဘာသာစကားအတိုင်း စာသားအဖြစ်ပြောင်းလဲနိုင်သလို၊ အခြားဘာသာစကားများသို့လည်း ဘာသာပြန်နိုင်သည်။
+speech service သည် စကားပြောကို လက်ခံပြီး တူညီသောဘာသာစကားဖြင့် စာသားအဖြစ် ပြောင်းလဲပေးနိုင်ရုံသာမက၊ ရလဒ်ကို အခြားဘာသာစကားများသို့လည်း ဘာသာပြန်ပေးနိုင်သည်။
 
-### လုပ်ဆောင်ရန် - Speech Service ကို အသုံးပြုပြီး စကားပြောကို ဘာသာပြန်ခြင်း
+### လုပ်ဆောင်ရန် - စကားပြောကို ဘာသာပြန်ရန် speech service ကို အသုံးပြုခြင်း
 
-1. `smart-timer` project ကို VS Code မှာ ဖွင့်ပြီး terminal မှာ virtual environment ကို load လုပ်ထားပါ။
+1. ဖွင့်ပါ `smart-timer` ပရောဂျက်ကို VS Code တွင်ဖွင့်ပြီး terminal တွင် virtual environment ကို ဖွင့်ထားကြောင်း သေချာပါစေ။
 
-1. ရှိပြီးသား import statements အောက်တွင် အောက်ပါ import statements ကို ထည့်ပါ။
+1. ရှိပြီးသား import များ၏အောက်တွင် အောက်ပါ import ကြေညာချက်များကို ထည့်ပါ-
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Speech service သည် စကားပြောကို မူလဘာသာ
     import requests
     ```
 
-    ဒီမှာ speech ဘာသာပြန်ခြင်းနှင့် ပတ်သက်သော classes များနှင့် `requests` library ကို import လုပ်ထားသည်။ ဒီ library ကို သင်ခန်းစာနောက်ပိုင်းတွင် Translator service ကို ခေါ်ရန် အသုံးပြုမည်။
+    ဤအရာက စကားပြောကို ဘာသာပြန်ရန် အသုံးပြုသည့် class များနှင့် `requests` ဤသင်ခန်းစာနောက်ပိုင်းတွင် Translator service ကို ခေါ်ဆိုရန် အသုံးပြုမည့် library ကို import လုပ်သည်။
 
-1. သင့် smart timer တွင် ဘာသာစကား ၂ မျိုး သတ်မှတ်ထားမည် - LUIS ကို သင်ကြားရန် အသုံးပြုသော server ဘာသာစကား (user နှင့် ဆက်သွယ်ရန် အသုံးပြုသော စာသားများကို ဖန်တီးရန်လည်း အသုံးပြုသည်) နှင့် user ပြောသော ဘာသာစကား။ `language` variable ကို user ပြောမည့် ဘာသာစကားအဖြစ် update လုပ်ပြီး `server_language` variable ကို LUIS ကို သင်ကြားရန် အသုံးပြုသော ဘာသာစကားအဖြစ် ထည့်ပါ။
+1. သင့် smart timer တွင် ဘာသာစကား ၂ မျိုး သတ်မှတ်ထားမည်ဖြစ်သည် - LUIS ကို လေ့ကျင့်ရန် အသုံးပြုခဲ့သော ဆာဗာ၏ ဘာသာစကား (အသုံးပြုသူအား ပြောမည့် မက်ဆေ့ချ်များကို ဖန်တီးရာတွင်လည်း ထိုဘာသာစကားကို အသုံးပြုသည်)နှင့် အသုံးပြုသူ ပြောဆိုသည့် ဘာသာစကားတို့ ဖြစ်သည်။ `language` ပြောင်းလဲမှုကို အသုံးပြုသူ ပြောဆိုမည့် ဘာသာစကားအဖြစ် သတ်မှတ်ပြီး၊ LUIS ကို လေ့ကျင့်ရန် အသုံးပြုသည့် ဘာသာစကားအတွက် `server_language` အမည်ရှိသော variable အသစ်တစ်ခု ထည့်ပါ-
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    `<user language>` ကို သင့်ပြောမည့် ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ။ ဥပမာ `fr-FR` သည် ပြင်သစ်ဘာသာစကား၊ `zn-HK` သည် Cantonese ဖြစ်သည်။
+    အစားထိုးပါ `<user language>` သင်ပြောဆိုမည့် ဘာသာစကား၏ locale အမည်ဖြင့် အစားထိုးပါ။ ဥပမာ `fr-FR` ပြင်သစ်ဘာသာအတွက်၊ သို့မဟုတ် `zn-HK` ကန်တုံဘာသာအတွက် ဖြစ်သည်။
 
-    `<server language>` ကို LUIS ကို သင်ကြားရန် အသုံးပြုသော ဘာသာစကား၏ locale name ဖြင့် အစားထိုးပါ။
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Microsoft docs တွင် [Language and voice support documentation](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text) တွင် locale names များကို ရှာနိုင်ပါသည်။
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 သင် ဘာသာစကားများ မပြောတတ်ပါက [Bing Translate](https://www.bing.com/translator) သို့မဟုတ် [Google Translate](https://translate.google.com) ကဲ့သို့သော ဝန်ဆောင်မှုများကို အသုံးပြုနိုင်ပါသည်။ ဒီဝန်ဆောင်မှုများသည် ဘာသာပြန်ထားသော စာသားကို အသံဖြင့် ထုတ်ပေးနိုင်ပါသည်။ သို့သော် speech recognizer သည် သင့်စက်၏ အသံ output အချို့ကို မသိရှိနိုင်ပါက အပိုစက်တစ်လုံးကို အသုံးပြုရန် လိုအပ်နိုင်ပါသည်။
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > ဥပမာအားဖြင့် LUIS ကို အင်္ဂလိပ်ဘာသာစကားဖြင့် သင်ကြားပြီး user ဘာသာစကားအဖြစ် ပြင်သစ်ကို အသုံးပြုလိုပါက "set a 2 minute and 27 second timer" ကဲ့သို့သော စာကြောင်းများကို Bing Translate ဖြင့် ပြင်သစ်ဘာသာစကားသို့ ဘာသာပြန်ပြီး **Listen translation** ခလုတ်ကို အသုံးပြု၍ သင့်မိုက်ခရိုဖုန်းထဲသို့ ပြောနိုင်ပါသည်။
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Bing Translate တွင် Listen translation ခလုတ်](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/my/bing-translate.348aa796d6efe2a9.webp)
 
-1. `recognizer_config` နှင့် `recognizer` ကို အောက်ပါအတိုင်း အစားထိုးပါ။
+1. အစားထိုးပါ `recognizer_config` နှင့် `recognizer` ကြေညာချက်များကို အောက်ပါတို့ဖြင့် အစားထိုးပါ-
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Speech service သည် စကားပြောကို မူလဘာသာ
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    ဒီမှာ user ဘာသာစကားကို အသိအမှတ်ပြုရန် translation config တစ်ခု ဖန်တီးပြီး user နှင့် server ဘာသာစကားများသို့ ဘာသာပြန်ရန် ဖန်တီးထားသည်။ ထို့နောက် ဒီ config ကို အသုံးပြုပြီး translation recognizer တစ်ခု ဖန်တီးထားသည်။
+    ဤအရာက အသုံးပြုသူ၏ ဘာသာစကားဖြင့် စကားပြောကို မှတ်သားရန်နှင့် အသုံးပြုသူ၏ ဘာသာစကားနှင့် ဆာဗာ၏ ဘာသာစကားတို့ဖြင့် ဘာသာပြန်ချက်များ ဖန်တီးရန် translation config တစ်ခုကို ဖန်တီးသည်။ ထို့နောက် ဤ config ကို အသုံးပြု၍ translation recognizer တစ်ခုကို ဖန်တီးသည်။ ၎င်းသည် စကားပြောမှတ်သားမှု၏ ရလဒ်ကို ဘာသာစကားအများအပြားသို့ ဘာသာပြန်ပေးနိုင်သည့် speech recognizer တစ်ခုဖြစ်သည်။
 
-    > 💁 `target_languages` တွင် မူလဘာသာစကားကို သတ်မှတ်ရန် လိုအပ်သည်။ မဟုတ်ပါက ဘာသာပြန်မှု မရနိုင်ပါ။
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. `recognized` function ကို အောက်ပါအတိုင်း အစားထိုးပါ။
+1. ကို အပ်ဒိတ်လုပ်ပြီး `recognized` function ၏ အကြောင်းအရာတစ်ခုလုံးကို အောက်ပါတို့ဖြင့် အစားထိုးပါ-
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Speech service သည် စကားပြောကို မူလဘာသာ
             device_client.send_message(message)
     ```
 
-    ဒီကုဒ်သည် recognized event သည် speech ဘာသာပြန်မှုကြောင့် ဖြစ်ပေါ်ခဲ့သည်ကို စစ်ဆေးသည်။ speech ဘာသာပြန်မှုဖြစ်ပါက `args.result.translations` dictionary ထဲမှ server ဘာသာစကားနှင့် ကိုက်ညီသော ဘာသာပြန်မှုကို ရှာဖွေသည်။
+    ဤကုဒ်သည် မှတ်သားထားသော event သည် စကားပြောကို ဘာသာပြန်ထားခြင်းကြောင့် ဖြစ်ပေါ်လာသည် ဟုတ်မဟုတ် စစ်ဆေးသည် (စကားပြောကို မှတ်သားထားသော်လည်း ဘာသာမပြန်သည့်အချိန်များကဲ့သို့ အခြားအချိန်များတွင်လည်း ဤ event ဖြစ်ပေါ်နိုင်သည်). စကားပြောကို ဘာသာပြန်ထားပါက၊ `args.result.translations` ဆာဗာ၏ ဘာသာစကားနှင့် ကိုက်ညီသည့် dictionary ထဲမှ ဘာသာပြန်ချက်ကို ရှာဖွေသည်။
 
-    `args.result.translations` dictionary သည် locale setting ၏ language အပိုင်းကိုသာ key အဖြစ် အသုံးပြုသည်။ ဥပမာအားဖြင့် `fr-FR` ကို ပြင်သစ်ဘာသာစကားအဖြစ် သတ်မှတ်ပါက dictionary တွင် `fr` entry ကိုသာ ပါမည်။
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    ဘာသာပြန်ထားသော စာသားကို IoT Hub သို့ ပို့သည်။
+    The translated text is then sent to the IoT Hub.
 
-1. ဒီကုဒ်ကို run လုပ်ပြီး ဘာသာပြန်မှုကို စမ်းသပ်ပါ။ သင့် function app ကို run လုပ်ထားပြီး user ဘာသာစကားဖြင့် timer တစ်ခုကို တောင်းဆိုပါ။ သင်ကိုယ်တိုင် ပြောခြင်းဖြစ်စေ၊ translation app ကို အသုံးပြုခြင်းဖြစ်စေ။
+1. ဘာသာပြန်ချက်များကို စမ်းသပ်ရန် ဤကုဒ်ကို လုပ်ဆောင်ပါ။ သင့် function app အလုပ်လုပ်နေကြောင်း သေချာစေပြီး အသုံးပြုသူ၏ ဘာသာစကားဖြင့် timer တစ်ခုတောင်းဆိုပါ။ ထိုဘာသာစကားကို ကိုယ်တိုင်ပြောနိုင်သလို ဘာသာပြန်အက်ပ်တစ်ခုကိုလည်း အသုံးပြုနိုင်သည်။
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -82,27 +82,27 @@ Speech service သည် စကားပြောကို မူလဘာသာ
     Translated text: Set a timer of 2 minutes and 27 seconds.
     ```
 
-## Translator Service ကို အသုံးပြုပြီး စာသားကို ဘာသာပြန်ခြင်း
+## Translator service ကို အသုံးပြု၍ စာသားကို ဘာသာပြန်ခြင်း
 
-Speech service သည် စာသားကို ပြန်လည် အသံထုတ်ပေးရန် မပံ့ပိုးပါ။ ထို့အစား Translator service ကို အသုံးပြုနိုင်သည်။ ဒီ service တွင် REST API တစ်ခု ပါရှိသည်။
+speech service သည် စာသားကို စကားပြောအဖြစ် ပြန်လည်ဘာသာပြန်ခြင်းကို မပံ့ပိုးပါ။ ထို့ကြောင့် စာသားကို ဘာသာပြန်ရန် Translator service ကို အသုံးပြုနိုင်သည်။ ဤ service တွင် စာသားကို ဘာသာပြန်ရန် အသုံးပြုနိုင်သော REST API တစ်ခုရှိသည်။
 
-### လုပ်ဆောင်ရန် - Translator Resource ကို အသုံးပြုပြီး စာသားကို ဘာသာပြန်ခြင်း
+### လုပ်ဆောင်ရန် - စာသားကို ဘာသာပြန်ရန် Translator resource ကို အသုံးပြုခြင်း
 
-1. `speech_api_key` အောက်တွင် translator API key ကို ထည့်ပါ။
+1. အောက်တွင် Translator API key ကို ထည့်ပါ `speech_api_key`:
 
     ```python
     translator_api_key = '<key>'
     ```
 
-    `<key>` ကို သင့် translator service resource ၏ API key ဖြင့် အစားထိုးပါ။
+    အစားထိုးပါ `<key>` သင့် Translator service resource အတွက် API key ဖြင့် အစားထိုးပါ။
 
-1. `say` function အထက်တွင် `translate_text` function ကို သတ်မှတ်ပါ။ ဒီ function သည် server ဘာသာစကားမှ user ဘာသာစကားသို့ စာသားကို ဘာသာပြန်မည်။
+1. အပေါ်တွင် `say` function ကို `translate_text` ဆာဗာဘာသာစကားမှ အသုံးပြုသူဘာသာစကားသို့ စာသားကို ဘာသာပြန်ပေးမည့် function တစ်ခုအဖြစ် သတ်မှတ်ပါ-
 
     ```python
     def translate_text(text):
     ```
 
-1. ဒီ function အတွင်း REST API call အတွက် URL နှင့် headers ကို သတ်မှတ်ပါ။
+1. ဤ function အတွင်းတွင် REST API ခေါ်ဆိုမှုအတွက် URL နှင့် headers များကို သတ်မှတ်ပါ-
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Speech service သည် စာသားကို ပြန်လည် အသ�
     }
     ```
 
-    ဒီ API ၏ URL သည် တည်နေရာပေါ်မူတည်ခြင်းမရှိပါ။ တည်နေရာကို header အဖြစ် ပေးပို့သည်။ API key ကို တိုက်ရိုက် အသုံးပြုသည်။
+    ဤ API အတွက် URL သည် တည်နေရာအလိုက် ကွဲပြားခြင်းမရှိပါ။ ၎င်းအစား တည်နေရာကို header အဖြစ် ပေးပို့သည်။ API key ကို တိုက်ရိုက်အသုံးပြုသောကြောင့် speech service နှင့်မတူဘဲ token issuer API မှ access token ရယူရန် မလိုအပ်ပါ။
 
-1. အောက်တွင် call အတွက် parameters နှင့် body ကို သတ်မှတ်ပါ။
+1. ဤအောက်တွင် ခေါ်ဆိုမှုအတွက် parameters နှင့် body ကို သတ်မှတ်ပါ-
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Speech service သည် စာသားကို ပြန်လည် အသ�
     }]
     ```
 
-    `params` သည် API call အတွက် parameters များကို သတ်မှတ်သည်။ `from` ဘာသာစကားမှ `to` ဘာသာစကားသို့ ဘာသာပြန်မည်။
+    သည် `params` API ခေါ်ဆိုမှုသို့ ပေးပို့မည့် parameters များကို သတ်မှတ်ပြီး၊ ဘာသာစကားမှနှင့် ဘာသာစကားသို့ကို ပေးပို့သည်။ ဤခေါ်ဆိုမှုသည် `from` ဘာသာစကားမှ စာသားကို `to` ဘာသာစကားသို့ ဘာသာပြန်ပေးမည်။
 
-    `body` သည် ဘာသာပြန်ရန် စာသားကို ပါဝင်သည်။ ဒါသည် array ဖြစ်ပြီး စာသားအပိုင်းများစွာကို တစ်ခါတည်း ဘာသာပြန်နိုင်သည်။
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. REST API ကို call လုပ်ပြီး response ကို ရယူပါ။
+1. REST API ကို ခေါ်ဆိုပြီး တုံ့ပြန်ချက်ကို ရယူပါ-
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    ပြန်လာသော response သည် JSON array ဖြစ်ပြီး ဘာသာပြန်မှုများပါဝင်သည်။
+    ပြန်လာသော တုံ့ပြန်ချက်သည် JSON array ဖြစ်ပြီး ဘာသာပြန်ချက်များပါဝင်သော item တစ်ခု ပါရှိသည်။ ဤ item တွင် body ထဲသို့ ပေးပို့ထားသော item အားလုံး၏ ဘာသာပြန်ချက်များအတွက် array တစ်ခု ပါရှိသည်။
 
     ```json
     [
@@ -154,13 +154,13 @@ Speech service သည် စာသားကို ပြန်လည် အသ�
     ]
     ```
 
-1. array ၏ ပထမ item မှ ပထမ ဘာသာပြန်မှု၏ `text` property ကို return ပြန်ပါ။
+1. ပြန်ပေးပါ `test` array ထဲရှိ ပထမ item ၏ ပထမဘာသာပြန်ချက်မှ property ကို-
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. `say` function ကို update လုပ်ပြီး SSML ဖန်တီးမီ ပြောရန် စာသားကို ဘာသာပြန်ပါ။
+1. ကို အပ်ဒိတ်လုပ်ပြီး `say` SSML ကို မဖန်တီးမီ ပြောမည့်စာသားကို ဘာသာပြန်ပါ-
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Speech service သည် စာသားကို ပြန်လည် အသ�
     print('Translated:', text)
     ```
 
-    ဒီကုဒ်သည် မူလစာသားနှင့် ဘာသာပြန်ထားသော စာသားကို console တွင် print ပြပါမည်။
+    ဤကုဒ်သည် မူရင်းစာသားနှင့် ဘာသာပြန်ထားသောစာသားကိုလည်း console တွင် ပုံနှိပ်ဖော်ပြသည်။
 
-1. သင့်ကုဒ်ကို run လုပ်ပါ။ သင့် function app ကို run လုပ်ထားပြီး user ဘာသာစကားဖြင့် timer တစ်ခုကို တောင်းဆိုပါ။ သင်ကိုယ်တိုင် ပြောခြင်းဖြစ်စေ၊ translation app ကို အသုံးပြုခြင်းဖြစ်စေ။
+1. သင့်ကုဒ်ကို လုပ်ဆောင်ပါ။ သင့် function app အလုပ်လုပ်နေကြောင်း သေချာစေပြီး အသုံးပြုသူ၏ ဘာသာစကားဖြင့် timer တစ်ခုတောင်းဆိုပါ။ ထိုဘာသာစကားကို ကိုယ်တိုင်ပြောနိုင်သလို ဘာသာပြန်အက်ပ်တစ်ခုကိုလည်း အသုံးပြုနိုင်သည်။
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Speech service သည် စာသားကို ပြန်လည် အသ�
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 ဘာသာစကားအလိုက် ပြောဆိုပုံကွဲခြားမှုများကြောင့် LUIS သို့ ပေးထားသော ဥပမာများနှင့် မတူညီသော ဘာသာပြန်မှုများ ရနိုင်ပါသည်။ ဒီလိုဖြစ်ပါက LUIS တွင် ဥပမာများ ထပ်ထည့်ပြီး ပြန်လည်သင်ကြားပြီး model ကို ပြန်လည်ထုတ်ဝေပါ။
+    > 💁 ဘာသာစကားအလိုက် တစ်စုံတစ်ရာကို ပြောဆိုပုံ ကွဲပြားသောကြောင့် LUIS အတွက် သင်ပေးခဲ့သော ဥပမာများနှင့် အနည်းငယ်ကွဲပြားသည့် ဘာသာပြန်ချက်များကို ရရှိနိုင်သည်။ ထိုသို့ဖြစ်ပါက LUIS ထဲသို့ ဥပမာများ ထပ်ထည့်ပြီး၊ မော်ဒယ်ကို ပြန်လည်လေ့ကျင့်ကာ ပြန်လည်ထုတ်ဝေပါ။
 
-> 💁 ဒီကုဒ်ကို [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) folder တွင် ရှာနိုင်ပါသည်။
+> 💁 ဤကုဒ်ကို [ကုဒ်/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) ဖိုလ်ဒါတွင် ရှာတွေ့နိုင်သည်။
 
-😀 သင့် multilingual timer program အောင်မြင်ခဲ့ပါပြီ!
+😀 သင်၏ ဘာသာစကားမျိုးစုံသုံး timer ပရိုဂရမ် အောင်မြင်ပါပြီ!
 
 ---
 
-**ဝက်ဘ်ဆိုက်မှတ်ချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးစားနေပါသော်လည်း၊ အလိုအလျောက်ဘာသာပြန်ဆိုမှုများတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို ကျေးဇူးပြု၍ သတိပြုပါ။ မူရင်းစာရွက်စာတမ်းကို ၎င်း၏ မူလဘာသာစကားဖြင့် အာဏာတည်သောရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူက ဘာသာပြန်ဆိုမှုကို အသုံးပြုရန် အကြံပြုပါသည်။ ဤဘာသာပြန်ဆိုမှုကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုမှားမှုများ သို့မဟုတ် အဓိပ္ပါယ်မှားမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

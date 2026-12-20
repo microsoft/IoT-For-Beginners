@@ -1,35 +1,35 @@
-# Pretvaranje govora u tekst - Virtualni IoT uređaj
+# Pretvaranje govora u tekst – virtualni IoT uređaj
 
-U ovom dijelu lekcije napisat ćete kod za pretvaranje govora snimljenog putem vašeg mikrofona u tekst koristeći uslugu za govor.
+U ovom ćete dijelu lekcije napisati kod za pretvaranje govora snimljenog mikrofonom u tekst pomoću govorne usluge.
 
 ## Pretvaranje govora u tekst
 
-Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za slušanje vašeg mikrofona i pretvaranje govora koji se detektira u tekst. SDK kontinuirano sluša, detektira razine zvuka i šalje govor na pretvaranje u tekst kada razina zvuka opadne, primjerice na kraju bloka govora.
+U sustavima Windows, Linux i macOS, Python SDK za govorne usluge može slušati vaš mikrofon i pretvarati svaki prepoznati govor u tekst. Neprekidno će slušati, prepoznavati razine zvuka i slati govor na pretvaranje u tekst kada razina zvuka padne, primjerice na kraju govornog iskaza.
 
-### Zadatak - pretvaranje govora u tekst
+### Zadatak – pretvaranje govora u tekst
 
-1. Kreirajte novu Python aplikaciju na svom računalu u mapi nazvanoj `smart-timer` s jednim datotekama nazvanim `app.py` i Python virtualnim okruženjem.
+1. Stvorite novu Python aplikaciju na računalu u mapi nazvanoj `smart-timer` s jednom datotekom naziva `app.py` i Python virtualnim okruženjem.
 
-1. Instalirajte Pip paket za usluge govora. Pobrinite se da ovo instalirate iz terminala s aktiviranim virtualnim okruženjem.
+1. Instalirajte Pip paket za govorne usluge. Instalaciju pokrenite u terminalu s aktiviranim virtualnim okruženjem.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Ako dobijete sljedeću grešku:
+    > ⚠️ Ako dobijete sljedeću pogrešku:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > Morat ćete ažurirati Pip. Učinite to sljedećom naredbom, a zatim pokušajte ponovno instalirati paket.
+    > Morat ćete ažurirati Pip. Učinite to sljedećom naredbom, a zatim ponovno pokušajte instalirati paket
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Dodajte sljedeće uvoze u datoteku `app.py`:
+1. Dodajte sljedeće naredbe za uvoz u `app.py` datoteku:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Ovo uvozi neke klase koje se koriste za prepoznavanje govora.
+    Time se uvozi nekoliko klasa koje se upotrebljavaju za prepoznavanje govora.
 
-1. Dodajte sljedeći kod za deklariranje konfiguracije:
+1. Dodajte sljedeći kod za definiranje konfiguracije:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za
                                      speech_recognition_language=language)
     ```
 
-    Zamijenite `<key>` API ključem za vašu uslugu govora. Zamijenite `<location>` lokacijom koju ste koristili prilikom kreiranja resursa za uslugu govora.
+    Zamijenite `<key>` API ključem za svoju govornu uslugu. Zamijenite `<location>` lokacijom koju ste odabrali prilikom stvaranja resursa govorne usluge.
 
-    Zamijenite `<language>` nazivom lokaliteta jezika kojim ćete govoriti, na primjer `en-GB` za engleski ili `zn-HK` za kantonski. Popis podržanih jezika i njihovih naziva lokaliteta možete pronaći u [dokumentaciji o podršci za jezike i glasove na Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Ova konfiguracija se zatim koristi za kreiranje objekta `SpeechConfig` koji će se koristiti za konfiguriranje usluga govora.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Dodajte sljedeći kod za kreiranje prepoznavača govora:
+1. Dodajte sljedeći kod za stvaranje prepoznavača govora:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Prepoznavač govora radi na pozadinskoj niti, sluša zvuk i pretvara svaki govor u tekst. Tekst možete dobiti pomoću funkcije povratnog poziva - funkcije koju definirate i prosljeđujete prepoznavaču. Svaki put kad se detektira govor, poziva se povratni poziv. Dodajte sljedeći kod za definiranje povratnog poziva i proslijedite ovaj povratni poziv prepoznavaču, kao i definiranje funkcije za obradu teksta, koja ga ispisuje na konzolu:
+1. Prepoznavač govora radi u pozadinskoj niti, sluša zvuk i pretvara svaki govor u njemu u tekst. Tekst možete dohvatiti pomoću funkcije povratnog poziva – funkcije koju definirate i proslijedite prepoznavaču. Svaki put kada se prepozna govor, poziva se funkcija povratnog poziva. Dodajte sljedeći kod za definiranje funkcije povratnog poziva i njezino prosljeđivanje prepoznavaču, kao i za definiranje funkcije koja obrađuje tekst i zapisuje ga u konzolu:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za
     recognizer.recognized.connect(recognized)
     ```
 
-1. Prepoznavač počinje slušati samo kada ga eksplicitno pokrenete. Dodajte sljedeći kod za pokretanje prepoznavanja. Ovo se izvodi u pozadini, pa vaša aplikacija također treba beskonačnu petlju koja spava kako bi aplikacija ostala aktivna.
+1. Prepoznavač počinje slušati tek kada ga izričito pokrenete. Dodajte sljedeći kod za pokretanje prepoznavanja. Ono se izvodi u pozadini, pa aplikacija treba i beskonačnu petlju sa stankama kako bi nastavila raditi.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za
         time.sleep(1)
     ```
 
-1. Pokrenite ovu aplikaciju. Govorite u mikrofon, a audio pretvoren u tekst bit će ispisan na konzolu.
+1. Pokrenite ovu aplikaciju. Govorite u mikrofon, a zvuk pretvoren u tekst prikazat će se u konzoli.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,13 +92,15 @@ Na Windowsu, Linuxu i macOS-u, Python SDK za usluge govora može se koristiti za
     Welcome to IoT for beginners.
     ```
 
-    Isprobajte različite vrste rečenica, zajedno s rečenicama u kojima riječi zvuče isto, ali imaju različita značenja. Na primjer, ako govorite na engleskom, recite 'I want to buy two bananas and an apple too' i primijetite kako će koristiti ispravne to, two i too na temelju konteksta riječi, a ne samo njenog zvuka.
+    Isprobajte različite vrste rečenica, uključujući i one u kojima riječi zvuče jednako, ali imaju različita značenja. Primjerice, ako govorite engleski, izgovorite „I want to buy two bananas and an apple too” i primijetite kako će se na temelju konteksta riječi, a ne samo njezina zvuka, odabrati ispravna riječ: to, two ili too.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Ovaj kod možete pronaći u mapi [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) folder.
 
-😀 Vaš program za pretvaranje govora u tekst bio je uspješan!
+😀 Vaš je program za pretvaranje govora u tekst uspješno izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

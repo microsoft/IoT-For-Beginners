@@ -1,18 +1,18 @@
-# Tambua picha ukitumia kifaa cha IoT Edge kinachotegemea kionyeshi picha - Vifaa vya Kawaida vya IoT na Raspberry Pi
+# Ainisha picha kwa kutumia kiainishaji cha picha kinachotegemea IoT Edge - Vifaa pepe vya IoT na Raspberry Pi
 
-Katika sehemu hii ya somo, utatumia Kionyeshi Picha kinachoendesha kwenye kifaa cha IoT Edge.
+Katika sehemu hii ya somo, utatumia Kiainishaji cha Picha kinachoendeshwa kwenye kifaa cha IoT Edge.
 
-## Tumia kionyeshi cha IoT Edge
+## Tumia kiainishaji cha IoT Edge
 
-Kifaa cha IoT kinaweza kuelekezwa kutumia kionyeshi cha picha cha IoT Edge. URL ya Kionyeshi Picha ni `http://<IP address or name>/image`, ukibadilisha `<IP address or name>` na anwani ya IP au jina la mwenyeji wa kompyuta inayoendesha IoT Edge.
+Kifaa cha IoT kinaweza kuelekezwa upya ili kitumie kiainishaji cha picha cha IoT Edge. URL ya Kiainishaji cha Picha ni `http://<IP address or name>/image`, ukibadilisha `<IP address or name>` kwa anwani ya IP au jina la mpangishi la kompyuta inayoendesha IoT Edge.
 
-Maktaba ya Python ya Custom Vision inafanya kazi tu na mifano inayohifadhiwa kwenye wingu, si mifano inayohifadhiwa kwenye IoT Edge. Hii inamaanisha utahitaji kutumia REST API kuita kionyeshi.
+Maktaba ya Python ya Custom Vision hufanya kazi tu na miundo inayopangishwa kwenye wingu, si miundo inayopangishwa kwenye IoT Edge. Hii inamaanisha utahitaji kutumia REST API ili kuita kiainishaji.
 
-### Kazi - tumia kionyeshi cha IoT Edge
+### Kazi - tumia kiainishaji cha IoT Edge
 
-1. Fungua mradi wa `fruit-quality-detector` kwenye VS Code ikiwa haujafunguliwa tayari. Ikiwa unatumia kifaa cha kawaida cha IoT, hakikisha mazingira ya kawaida yamewezeshwa.
+1. Fungua `fruit-quality-detector` mradi katika VS Code ikiwa bado haujaufungua. Ikiwa unatumia kifaa pepe cha IoT, hakikisha mazingira pepe yamewashwa.
 
-1. Fungua faili ya `app.py`, na uondoe kauli za kuingiza kutoka `azure.cognitiveservices.vision.customvision.prediction` na `msrest.authentication`.
+1. Fungua `app.py` faili, na uondoe kauli za uingizaji kutoka `azure.cognitiveservices.vision.customvision.prediction` na `msrest.authentication`.
 
 1. Ongeza uingizaji ufuatao juu ya faili:
 
@@ -37,11 +37,11 @@ Maktaba ya Python ya Custom Vision inafanya kazi tu na mifano inayohifadhiwa kwe
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Badilisha `<URL>` na URL ya kionyeshi chako.
+    Badilisha `<URL>` na URL ya kiainishaji chako.
 
-    Msimbo huu unafanya ombi la REST POST kwa kionyeshi, ukituma picha kama mwili wa ombi. Matokeo yanarudi kama JSON, na haya yanatolewa ili kuonyesha uwezekano.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Endesha msimbo wako, ukiwa na kamera yako ikielekea kwenye matunda fulani, au seti sahihi ya picha, au matunda yanayoonekana kwenye kamera ya wavuti ikiwa unatumia vifaa vya kawaida vya IoT. Utaona matokeo kwenye koni:
+1. Endesha msimbo wako huku kamera yako ikielekezwa kwenye matunda, seti inayofaa ya picha, au matunda yanayoonekana kwenye kamera yako ya wavuti ikiwa unatumia maunzi pepe ya IoT. Utaona matokeo kwenye koni:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Maktaba ya Python ya Custom Vision inafanya kazi tu na mifano inayohifadhiwa kwe
     unripe: 43.16%
     ```
 
-> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) au [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device).
+> 💁 Unaweza kupata msimbo huu kwenye folda ya [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) au [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) folda.
 
-😀 Programu yako ya kutambua ubora wa matunda imefanikiwa!
+😀 Programu yako ya kiainishaji cha ubora wa matunda imefaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

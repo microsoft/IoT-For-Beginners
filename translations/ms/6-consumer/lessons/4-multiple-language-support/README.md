@@ -1,100 +1,100 @@
-# Sokongan Pelbagai Bahasa
+# Menyokong berbilang bahasa
 
-![Gambaran sketchnote untuk pelajaran ini](../../../../../translated_images/ms/lesson-24.4246968ed058510a.webp)
+![Gambaran keseluruhan pelajaran ini dalam bentuk sketchnote](../../../../../translated_images/ms/lesson-24.4246968ed058510a.webp)
 
 > Sketchnote oleh [Nitya Narasimhan](https://github.com/nitya). Klik imej untuk versi yang lebih besar.
 
-Video ini memberikan gambaran keseluruhan tentang perkhidmatan ucapan Azure, meliputi ucapan ke teks dan teks ke ucapan dari pelajaran sebelumnya, serta menterjemah ucapan, topik yang dibincangkan dalam pelajaran ini:
+Video ini memberikan gambaran keseluruhan tentang perkhidmatan pertuturan Azure, merangkumi pertuturan kepada teks dan teks kepada pertuturan daripada pelajaran terdahulu, serta penterjemahan pertuturan, topik yang dibincangkan dalam pelajaran ini:
 
-[![Mengenali ucapan dengan beberapa baris Python dari Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
+[![Mengecam pertuturan dengan beberapa baris Python daripada Microsoft Build 2020](https://img.youtube.com/vi/h6xbpMPSGEA/0.jpg)](https://www.youtube.com/watch?v=h6xbpMPSGEA)
 
 > 🎥 Klik imej di atas untuk menonton video
 
-## Kuiz Pra-Pelajaran
+## Kuiz sebelum kuliah
 
-[Kuiz Pra-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
+[Kuiz sebelum kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/47)
 
 ## Pengenalan
 
-Dalam 3 pelajaran terakhir, anda telah mempelajari tentang menukar ucapan ke teks, memahami bahasa, dan menukar teks ke ucapan, semuanya dikuasakan oleh AI. Satu lagi aspek komunikasi manusia yang boleh dibantu oleh AI ialah terjemahan bahasa - menukar dari satu bahasa ke bahasa lain, seperti dari Bahasa Inggeris ke Bahasa Perancis.
+Dalam 3 pelajaran yang lalu, anda telah mempelajari cara menukar pertuturan kepada teks, memahami bahasa dan menukar teks kepada pertuturan, semuanya dikuasakan oleh AI. Satu lagi bidang komunikasi manusia yang boleh dibantu oleh AI ialah penterjemahan bahasa — menukar daripada satu bahasa kepada bahasa lain, seperti daripada bahasa Inggeris kepada bahasa Perancis.
 
-Dalam pelajaran ini, anda akan mempelajari cara menggunakan AI untuk menterjemah teks, membolehkan pemasa pintar anda berinteraksi dengan pengguna dalam pelbagai bahasa.
+Dalam pelajaran ini, anda akan mempelajari cara menggunakan AI untuk menterjemah teks, supaya pemasa pintar anda dapat berinteraksi dengan pengguna dalam berbilang bahasa.
 
 Dalam pelajaran ini, kita akan membincangkan:
 
-* [Menterjemah teks](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Perkhidmatan terjemahan](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Mencipta sumber penterjemah](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Menyokong pelbagai bahasa dalam aplikasi dengan terjemahan](../../../../../6-consumer/lessons/4-multiple-language-support)
-* [Menterjemah teks menggunakan perkhidmatan AI](../../../../../6-consumer/lessons/4-multiple-language-support)
+* [Menterjemah teks](#translate-text)
+* [Perkhidmatan penterjemahan](#translation-services)
+* [Mencipta sumber penterjemah](#create-a-translator-resource)
+* [Menyokong berbilang bahasa dalam aplikasi dengan penterjemahan](#support-multiple-languages-in-applications-with-translations)
+* [Menterjemah teks menggunakan perkhidmatan AI](#translate-text-using-an-ai-service)
 
-> 🗑 Ini adalah pelajaran terakhir dalam projek ini, jadi selepas menyelesaikan pelajaran ini dan tugasan, jangan lupa untuk membersihkan perkhidmatan awan anda. Anda akan memerlukan perkhidmatan tersebut untuk menyelesaikan tugasan, jadi pastikan untuk menyelesaikannya terlebih dahulu.
+> 🗑 Ini ialah pelajaran terakhir dalam projek ini, jadi selepas menyiapkan pelajaran dan tugasan ini, jangan lupa untuk membersihkan perkhidmatan awan anda. Anda memerlukan perkhidmatan tersebut untuk menyiapkan tugasan, jadi pastikan anda menyelesaikannya terlebih dahulu.
 >
-> Rujuk [panduan membersihkan projek anda](../../../clean-up.md) jika perlu untuk arahan tentang cara melakukannya.
+> Rujuk [panduan untuk membersihkan projek anda](../../../clean-up.md) jika perlu, bagi mendapatkan arahan tentang cara melakukannya.
 
 ## Menterjemah teks
 
-Terjemahan teks telah menjadi masalah sains komputer yang telah dikaji selama lebih 70 tahun, dan hanya sekarang, berkat kemajuan dalam AI dan kuasa komputer, hampir dapat diselesaikan sehingga hampir setanding dengan penterjemah manusia.
+Penterjemahan teks telah menjadi masalah sains komputer yang dikaji selama lebih 70 tahun, dan hanya kini, hasil kemajuan dalam AI dan kuasa pengkomputeran, hampir dapat diselesaikan sehingga hasilnya hampir setanding dengan penterjemah manusia.
 
-> 💁 Asal-usulnya boleh dikesan lebih jauh lagi, kepada [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), seorang kriptografer Arab abad ke-9 yang membangunkan teknik untuk terjemahan bahasa.
+> 💁 Asal-usulnya boleh dijejaki lebih jauh lagi, kepada [Al-Kindi](https://wikipedia.org/wiki/Al-Kindi), ahli kriptografi Arab abad ke-9 yang membangunkan teknik untuk penterjemahan bahasa
 
-### Terjemahan Mesin
+### Terjemahan mesin
 
-Terjemahan teks bermula sebagai teknologi yang dikenali sebagai Terjemahan Mesin (MT), yang boleh menterjemah antara pasangan bahasa yang berbeza. MT berfungsi dengan menggantikan perkataan dalam satu bahasa dengan bahasa lain, menambah teknik untuk memilih cara yang betul untuk menterjemah frasa atau bahagian ayat apabila terjemahan perkataan demi perkataan tidak masuk akal.
+Penterjemahan teks bermula sebagai teknologi yang dikenali sebagai Terjemahan Mesin (MT), yang boleh menterjemah antara pasangan bahasa yang berbeza. MT berfungsi dengan menggantikan perkataan dalam satu bahasa dengan perkataan dalam bahasa lain, serta menambahkan teknik untuk memilih cara yang betul bagi menterjemah frasa atau bahagian ayat apabila terjemahan perkataan demi perkataan yang mudah tidak membawa maksud yang betul.
 
-> 🎓 Apabila penterjemah menyokong terjemahan antara satu bahasa dan bahasa lain, ini dikenali sebagai *pasangan bahasa*. Alat yang berbeza menyokong pasangan bahasa yang berbeza, dan ini mungkin tidak lengkap. Sebagai contoh, penterjemah mungkin menyokong Bahasa Inggeris ke Bahasa Sepanyol sebagai pasangan bahasa, dan Bahasa Sepanyol ke Bahasa Itali sebagai pasangan bahasa, tetapi tidak Bahasa Inggeris ke Bahasa Itali.
+> 🎓 Apabila penterjemah menyokong penterjemahan antara satu bahasa dengan bahasa lain, bahasa tersebut dikenali sebagai *pasangan bahasa*. Alat yang berbeza menyokong pasangan bahasa yang berbeza, dan sokongan ini mungkin tidak lengkap. Contohnya, penterjemah mungkin menyokong bahasa Inggeris kepada bahasa Sepanyol sebagai satu pasangan bahasa, dan bahasa Sepanyol kepada bahasa Itali sebagai pasangan bahasa lain, tetapi tidak bahasa Inggeris kepada bahasa Itali.
 
-Sebagai contoh, menterjemah "Hello world" dari Bahasa Inggeris ke Bahasa Perancis boleh dilakukan dengan penggantian - "Bonjour" untuk "Hello", dan "le monde" untuk "world", menghasilkan terjemahan yang betul "Bonjour le monde".
+Contohnya, menterjemah "Hello world" daripada bahasa Inggeris kepada bahasa Perancis boleh dilakukan dengan penggantian — "Bonjour" untuk "Hello" dan "le monde" untuk "world" — lalu menghasilkan terjemahan yang betul, iaitu "Bonjour le monde".
 
-Penggantian tidak berfungsi apabila bahasa yang berbeza menggunakan cara yang berbeza untuk mengatakan perkara yang sama. Sebagai contoh, ayat Bahasa Inggeris "My name is Jim", diterjemahkan ke dalam Bahasa Perancis menjadi "Je m'appelle Jim" - secara literal "Saya memanggil diri saya Jim". "Je" adalah Bahasa Perancis untuk "Saya", "moi" adalah saya, tetapi digabungkan dengan kata kerja kerana ia bermula dengan vokal, jadi menjadi "m'", "appelle" adalah memanggil, dan "Jim" tidak diterjemahkan kerana ia adalah nama, dan bukan perkataan yang boleh diterjemahkan. Susunan perkataan juga menjadi isu - penggantian mudah "Je m'appelle Jim" menjadi "I myself call Jim", dengan susunan perkataan yang berbeza daripada Bahasa Inggeris.
+Penggantian tidak berkesan apabila bahasa yang berbeza menggunakan cara yang berlainan untuk menyatakan perkara yang sama. Contohnya, ayat bahasa Inggeris "My name is Jim" diterjemahkan menjadi "Je m'appelle Jim" dalam bahasa Perancis — secara harfiah, "Saya memanggil diri saya Jim". "Je" ialah bahasa Perancis untuk "I", "moi" bermaksud saya, tetapi digabungkan dengan kata kerja kerana kata kerja itu bermula dengan huruf vokal, lalu menjadi "m'"; "appelle" bermaksud memanggil, dan "Jim" tidak diterjemahkan kerana ia nama, bukannya perkataan yang boleh diterjemahkan. Susunan perkataan juga menjadi masalah — penggantian mudah bagi "Je m'appelle Jim" menjadi "Saya diri saya memanggil Jim", dengan susunan perkataan yang berbeza daripada bahasa Inggeris.
 
-> 💁 Sesetengah perkataan tidak pernah diterjemahkan - nama saya tetap Jim tidak kira bahasa mana yang digunakan untuk memperkenalkan saya. Apabila menterjemah ke bahasa yang menggunakan abjad yang berbeza, atau menggunakan huruf yang berbeza untuk bunyi yang berbeza, maka perkataan boleh *ditransliterasi*, iaitu memilih huruf atau aksara yang memberikan bunyi yang sesuai untuk berbunyi sama seperti perkataan yang diberikan.
+> 💁 Sesetengah perkataan tidak pernah diterjemahkan — nama saya tetap Jim tanpa mengira bahasa yang digunakan untuk memperkenalkan saya. Apabila menterjemah kepada bahasa yang menggunakan abjad berbeza, atau huruf yang berbeza untuk bunyi yang berbeza, perkataan boleh *ditransliterasikan*, iaitu dengan memilih huruf atau aksara yang menghasilkan bunyi yang sesuai agar bunyinya sama seperti perkataan asal.
 
-Idiom juga menjadi masalah untuk terjemahan. Ini adalah frasa yang mempunyai makna yang difahami yang berbeza daripada tafsiran langsung perkataan. Sebagai contoh, dalam Bahasa Inggeris idiom "I've got ants in my pants" tidak merujuk secara literal kepada semut dalam pakaian anda, tetapi kepada rasa gelisah. Jika anda menterjemahkannya ke Bahasa Jerman, anda akan mengelirukan pendengar, kerana versi Bahasa Jerman ialah "I have bumble bees in the bottom".
+Idiom juga menjadi masalah dalam penterjemahan. Idiom ialah frasa yang mempunyai maksud yang difahami, tetapi berbeza daripada tafsiran langsung perkataannya. Contohnya, idiom bahasa Inggeris "I've got ants in my pants" tidak merujuk secara harfiah kepada semut di dalam pakaian, tetapi bermaksud gelisah. Jika anda menterjemahkannya ke dalam bahasa Jerman, pendengar akan keliru kerana versi bahasa Jermannya ialah "Saya ada lebah di bahagian bawah badan saya".
 
-> 💁 Tempat yang berbeza menambah kerumitan yang berbeza. Dengan idiom "ants in your pants", dalam Bahasa Inggeris Amerika "pants" merujuk kepada pakaian luar, dalam Bahasa Inggeris British, "pants" adalah pakaian dalam.
+> 💁 Perbezaan tempat menambahkan kerumitan yang berlainan. Bagi idiom "ants in your pants", dalam bahasa Inggeris Amerika, "pants" merujuk kepada pakaian luar, manakala dalam bahasa Inggeris British, "pants" ialah pakaian dalam.
 
-✅ Jika anda bercakap pelbagai bahasa, fikirkan beberapa frasa yang tidak diterjemahkan secara langsung.
+✅ Jika anda bertutur dalam berbilang bahasa, fikirkan beberapa frasa yang tidak dapat diterjemahkan secara langsung
 
-Sistem terjemahan mesin bergantung pada pangkalan data besar peraturan yang menerangkan cara menterjemah frasa dan idiom tertentu, bersama dengan kaedah statistik untuk memilih terjemahan yang sesuai daripada pilihan yang mungkin. Kaedah statistik ini menggunakan pangkalan data besar karya yang diterjemahkan oleh manusia ke dalam pelbagai bahasa untuk memilih terjemahan yang paling mungkin, teknik yang dipanggil *terjemahan mesin statistik*. Sebilangan besar daripada ini menggunakan perwakilan bahasa perantaraan, membolehkan satu bahasa diterjemahkan ke perantaraan, kemudian dari perantaraan ke bahasa lain. Dengan cara ini menambah lebih banyak bahasa melibatkan terjemahan ke dan dari perantaraan, bukan ke dan dari semua bahasa lain.
+Sistem terjemahan mesin bergantung pada pangkalan data peraturan yang besar, yang menerangkan cara menterjemah frasa dan idiom tertentu, bersama kaedah statistik untuk memilih terjemahan yang sesuai daripada beberapa pilihan. Kaedah statistik ini menggunakan pangkalan data yang sangat besar bagi karya yang diterjemahkan oleh manusia ke dalam berbilang bahasa untuk memilih terjemahan yang paling berkemungkinan tepat, suatu teknik yang dipanggil *terjemahan mesin statistik*. Sebahagian daripadanya menggunakan perwakilan perantaraan bagi bahasa, yang membolehkan sesuatu bahasa diterjemahkan kepada bahasa perantaraan, kemudian daripada bahasa perantaraan kepada bahasa lain. Dengan cara ini, penambahan bahasa baharu hanya memerlukan penterjemahan kepada dan daripada bahasa perantaraan, bukan kepada dan daripada semua bahasa lain.
 
-### Terjemahan Neural
+### Penterjemahan neural
 
-Terjemahan neural melibatkan penggunaan kuasa AI untuk menterjemah, biasanya menterjemah keseluruhan ayat menggunakan satu model. Model ini dilatih pada set data besar yang telah diterjemahkan oleh manusia, seperti laman web, buku dan dokumentasi Pertubuhan Bangsa-Bangsa Bersatu.
+Penterjemahan neural menggunakan kuasa AI untuk menterjemah, biasanya dengan menterjemah seluruh ayat menggunakan satu model. Model ini dilatih menggunakan set data besar yang telah diterjemahkan oleh manusia, seperti halaman web, buku dan dokumentasi Pertubuhan Bangsa-Bangsa Bersatu.
 
-Model terjemahan neural biasanya lebih kecil daripada model terjemahan mesin kerana tidak memerlukan pangkalan data besar frasa dan idiom. Perkhidmatan AI moden yang menyediakan terjemahan sering mencampurkan pelbagai teknik, mencampurkan terjemahan mesin statistik dan terjemahan neural.
+Model penterjemahan neural biasanya lebih kecil daripada model terjemahan mesin kerana tidak memerlukan pangkalan data frasa dan idiom yang besar. Perkhidmatan AI moden yang menyediakan penterjemahan sering menggabungkan pelbagai teknik, termasuk terjemahan mesin statistik dan penterjemahan neural
 
-Tiada terjemahan 1:1 untuk mana-mana pasangan bahasa. Model terjemahan yang berbeza akan menghasilkan hasil yang sedikit berbeza bergantung pada data yang digunakan untuk melatih model. Terjemahan tidak selalu simetri - iaitu jika anda menterjemah ayat dari satu bahasa ke bahasa lain, kemudian kembali ke bahasa pertama, anda mungkin melihat ayat yang sedikit berbeza sebagai hasilnya.
+Tiada terjemahan yang sepadan sepenuhnya bagi mana-mana pasangan bahasa. Model penterjemahan yang berbeza akan menghasilkan keputusan yang sedikit berbeza bergantung pada data yang digunakan untuk melatih model tersebut. Terjemahan juga tidak selalunya simetri — jika anda menterjemah ayat daripada satu bahasa kepada bahasa lain, kemudian menterjemahkannya kembali kepada bahasa asal, hasilnya mungkin berupa ayat yang sedikit berbeza.
 
-✅ Cuba penterjemah dalam talian yang berbeza seperti [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com), atau aplikasi terjemahan Apple. Bandingkan versi terjemahan beberapa ayat. Juga cuba menterjemah dalam satu, kemudian menterjemah kembali dalam yang lain.
+✅ Cuba gunakan penterjemah dalam talian yang berbeza seperti [Bing Translate](https://www.bing.com/translator), [Google Translate](https://translate.google.com), atau aplikasi terjemahan Apple. Bandingkan terjemahan beberapa ayat. Cuba juga menterjemahkannya menggunakan satu aplikasi, kemudian menterjemahkannya kembali menggunakan aplikasi lain.
 
-## Perkhidmatan Terjemahan
+## Perkhidmatan penterjemahan
 
-Terdapat beberapa perkhidmatan AI yang boleh digunakan dari aplikasi anda untuk menterjemah ucapan dan teks.
+Terdapat beberapa perkhidmatan AI yang boleh digunakan dalam aplikasi anda untuk menterjemah pertuturan dan teks.
 
-### Perkhidmatan Ucapan Cognitive Services
+### Perkhidmatan Speech Cognitive Services
 
-![Logo perkhidmatan ucapan](../../../../../translated_images/ms/azure-speech-logo.a1f08c4befb0159f.webp)
+![Logo perkhidmatan Speech](../../../../../translated_images/ms/azure-speech-logo.a1f08c4befb0159f.webp)
 
-Perkhidmatan ucapan yang telah anda gunakan dalam beberapa pelajaran lepas mempunyai keupayaan terjemahan untuk pengenalan ucapan. Apabila anda mengenali ucapan, anda boleh meminta bukan sahaja teks ucapan dalam bahasa yang sama, tetapi juga dalam bahasa lain.
+Perkhidmatan Speech yang telah anda gunakan dalam beberapa pelajaran yang lalu mempunyai keupayaan penterjemahan untuk pengecaman pertuturan. Apabila mengecam pertuturan, anda boleh meminta bukan sahaja teks pertuturan dalam bahasa yang sama, tetapi juga dalam bahasa lain.
 
-> 💁 Ini hanya tersedia dari SDK ucapan, API REST tidak mempunyai terjemahan terbina dalam.
+> 💁 Ciri ini hanya tersedia melalui Speech SDK; REST API tidak mempunyai fungsi penterjemahan terbina dalam.
 
-### Perkhidmatan Penterjemah Cognitive Services
+### Perkhidmatan Translator Cognitive Services
 
-![Logo perkhidmatan penterjemah](../../../../../translated_images/ms/azure-translator-logo.c6ed3a4a433edfd2.webp)
+![Logo perkhidmatan Translator](../../../../../translated_images/ms/azure-translator-logo.c6ed3a4a433edfd2.webp)
 
-Perkhidmatan Penterjemah ialah perkhidmatan terjemahan khusus yang boleh menterjemah teks dari satu bahasa, ke satu atau lebih bahasa sasaran. Selain menterjemah, ia menyokong pelbagai ciri tambahan termasuk menyembunyikan kata-kata kesat. Ia juga membolehkan anda memberikan terjemahan tertentu untuk perkataan atau ayat tertentu, untuk bekerja dengan istilah yang anda tidak mahu diterjemahkan, atau mempunyai terjemahan yang terkenal.
+Perkhidmatan Translator ialah perkhidmatan penterjemahan khusus yang boleh menterjemah teks daripada satu bahasa kepada satu atau lebih bahasa sasaran. Selain menterjemah, perkhidmatan ini menyokong pelbagai ciri tambahan, termasuk menapis kata-kata kesat. Anda juga boleh memberikan terjemahan khusus untuk perkataan atau ayat tertentu, mengendalikan istilah yang tidak mahu diterjemahkan, atau menggunakan terjemahan tertentu yang telah diketahui umum.
 
-Sebagai contoh, apabila menterjemah ayat "I have a Raspberry Pi", merujuk kepada komputer papan tunggal, ke bahasa lain seperti Bahasa Perancis, anda ingin mengekalkan nama "Raspberry Pi" seperti sedia ada, dan tidak menterjemahkannya, memberikan "J’ai un Raspberry Pi" dan bukannya "J’ai une pi aux framboises".
+Contohnya, apabila menterjemah ayat "I have a Raspberry Pi", yang merujuk kepada komputer papan tunggal, ke dalam bahasa lain seperti bahasa Perancis, anda tentu mahu mengekalkan nama "Raspberry Pi" tanpa menterjemahkannya, lalu menghasilkan "J’ai un Raspberry Pi" dan bukannya "J’ai une pi aux framboises".
 
-## Mencipta Sumber Penterjemah
+## Mencipta sumber penterjemah
 
-Untuk pelajaran ini, anda memerlukan sumber Penterjemah. Anda akan menggunakan API REST untuk menterjemah teks.
+Untuk pelajaran ini, anda memerlukan sumber Translator. Anda akan menggunakan REST API untuk menterjemah teks.
 
-### Tugas - mencipta sumber penterjemah
+### Tugasan - cipta sumber penterjemah
 
-1. Dari terminal atau command prompt anda, jalankan arahan berikut untuk mencipta sumber penterjemah dalam kumpulan sumber `smart-timer` anda.
+1. Daripada terminal atau gesaan arahan anda, jalankan arahan berikut untuk mencipta sumber Translator dalam `smart-timer` kumpulan sumber anda.
 
     ```sh
     az cognitiveservices account create --name smart-timer-translator \
@@ -107,7 +107,7 @@ Untuk pelajaran ini, anda memerlukan sumber Penterjemah. Anda akan menggunakan A
 
     Gantikan `<location>` dengan lokasi yang anda gunakan semasa mencipta Kumpulan Sumber.
 
-1. Dapatkan kunci untuk perkhidmatan penterjemah:
+1. Dapatkan kunci untuk perkhidmatan Translator:
 
     ```sh
     az cognitiveservices account keys list --name smart-timer-translator \
@@ -115,65 +115,67 @@ Untuk pelajaran ini, anda memerlukan sumber Penterjemah. Anda akan menggunakan A
                                            --output table
     ```
 
-    Ambil salinan salah satu kunci.
+    Salin salah satu kunci.
 
-## Menyokong Pelbagai Bahasa dalam Aplikasi dengan Terjemahan
+## Menyokong berbilang bahasa dalam aplikasi dengan penterjemahan
 
-Dalam dunia yang ideal, keseluruhan aplikasi anda sepatutnya memahami sebanyak mungkin bahasa yang berbeza, dari mendengar ucapan, kepada memahami bahasa, kepada memberi respons dengan ucapan. Ini adalah banyak kerja, jadi perkhidmatan terjemahan boleh mempercepatkan masa penghantaran aplikasi anda.
+Dalam dunia yang ideal, keseluruhan aplikasi anda sepatutnya memahami sebanyak mungkin bahasa yang berbeza, daripada mendengar pertuturan, memahami bahasa, hinggalah memberikan respons dalam bentuk pertuturan. Usaha ini besar, jadi perkhidmatan penterjemahan boleh mempercepatkan masa yang diperlukan untuk menyediakan aplikasi anda.
 
-![Seni bina pemasa pintar menterjemah Bahasa Jepun ke Bahasa Inggeris, memproses dalam Bahasa Inggeris kemudian menterjemah kembali ke Bahasa Jepun](../../../../../translated_images/ms/translated-smart-timer.08ac20057fdc5c37.webp)
+![Seni bina pemasa pintar yang menterjemah bahasa Jepun kepada bahasa Inggeris, memprosesnya dalam bahasa Inggeris, kemudian menterjemahkannya kembali kepada bahasa Jepun](../../../../../translated_images/ms/translated-smart-timer.08ac20057fdc5c37.webp)
 
-Bayangkan anda sedang membina pemasa pintar yang menggunakan Bahasa Inggeris sepenuhnya, memahami ucapan Bahasa Inggeris dan menukarnya kepada teks, menjalankan pemahaman bahasa dalam Bahasa Inggeris, membina respons dalam Bahasa Inggeris dan membalas dengan ucapan Bahasa Inggeris. Jika anda ingin menambah sokongan untuk Bahasa Jepun, anda boleh bermula dengan menterjemah ucapan Bahasa Jepun kepada teks Bahasa Inggeris, kemudian mengekalkan teras aplikasi yang sama, kemudian menterjemah teks respons kepada Bahasa Jepun sebelum menyampaikan respons. Ini akan membolehkan anda menambah sokongan Bahasa Jepun dengan cepat, dan anda boleh berkembang untuk menyediakan sokongan penuh Bahasa Jepun sepenuhnya kemudian.
+Bayangkan anda membina pemasa pintar yang menggunakan bahasa Inggeris dari awal hingga akhir, memahami pertuturan bahasa Inggeris dan menukarkannya kepada teks, menjalankan pemahaman bahasa dalam bahasa Inggeris, menyediakan respons dalam bahasa Inggeris dan membalas dengan pertuturan bahasa Inggeris. Jika anda mahu menambahkan sokongan bahasa Jepun, anda boleh bermula dengan menterjemah pertuturan bahasa Jepun kepada teks bahasa Inggeris, kemudian mengekalkan bahagian teras aplikasi yang sama, dan seterusnya menterjemah teks respons kepada bahasa Jepun sebelum menyebut respons itu. Ini membolehkan anda menambahkan sokongan bahasa Jepun dengan cepat, dan anda boleh mengembangkan aplikasi itu kemudian supaya menyokong bahasa Jepun sepenuhnya dari awal hingga akhir.
 
-> 💁 Kelemahan bergantung pada terjemahan mesin ialah bahasa dan budaya yang berbeza mempunyai cara yang berbeza untuk mengatakan perkara yang sama, jadi terjemahan mungkin tidak sepadan dengan ekspresi yang anda harapkan.
+> 💁 Kelemahan bergantung pada terjemahan mesin ialah bahasa dan budaya yang berbeza mempunyai cara tersendiri untuk menyatakan perkara yang sama, jadi terjemahannya mungkin tidak sepadan dengan ungkapan yang anda jangkakan.
 
-Terjemahan mesin juga membuka kemungkinan untuk aplikasi dan peranti yang boleh menterjemah kandungan yang dicipta pengguna semasa ia dicipta. Fiksyen sains sering menampilkan 'penterjemah sejagat', peranti yang boleh menterjemah dari bahasa asing ke (biasanya) Bahasa Inggeris Amerika. Peranti ini kurang fiksyen sains, lebih fakta sains, jika anda mengabaikan bahagian asing. Sudah ada aplikasi dan peranti yang menyediakan terjemahan masa nyata untuk ucapan dan teks bertulis, menggunakan gabungan perkhidmatan ucapan dan terjemahan.
+Terjemahan mesin juga membuka peluang untuk aplikasi dan peranti yang boleh menterjemah kandungan ciptaan pengguna semasa kandungan itu dihasilkan. Karya fiksyen sains sering menampilkan 'penterjemah universal', iaitu peranti yang boleh menterjemah bahasa asing kepada bahasa yang (biasanya) digunakan di Amerika. Jika anda tidak mengambil kira bahagian bahasa asing, peranti ini lebih merupakan fakta sains berbanding fiksyen sains. Aplikasi dan peranti yang menyediakan penterjemahan pertuturan dan teks bertulis secara masa nyata, menggunakan gabungan perkhidmatan pertuturan dan penterjemahan, sudah pun tersedia.
 
-Satu contoh ialah aplikasi telefon bimbit [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn), yang ditunjukkan dalam video ini:
+Salah satu contohnya ialah aplikasi telefon mudah alih [Microsoft Translator](https://www.microsoft.com/translator/apps/?WT.mc_id=academic-17441-jabenn) , yang ditunjukkan dalam video ini:
 
-[![Ciri langsung Microsoft Translator dalam tindakan](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
+[![Ciri langsung Microsoft Translator beraksi](https://img.youtube.com/vi/16yAGeP2FuM/0.jpg)](https://www.youtube.com/watch?v=16yAGeP2FuM)
 
 > 🎥 Klik imej di atas untuk menonton video
 
-Bayangkan mempunyai peranti seperti itu tersedia untuk anda, terutamanya semasa melancong atau berinteraksi dengan orang yang bahasanya anda tidak tahu. Mempunyai peranti terjemahan automatik di lapangan terbang atau hospital akan memberikan peningkatan kebolehcapaian yang sangat diperlukan.
+Bayangkan anda mempunyai peranti seperti ini, terutamanya ketika melancong atau berinteraksi dengan orang yang bahasanya tidak anda ketahui. Peranti penterjemahan automatik di lapangan terbang atau hospital akan meningkatkan kebolehcapaian dengan ketara, yang amat diperlukan.
 
-✅ Lakukan sedikit penyelidikan: Adakah terdapat sebarang peranti IoT terjemahan yang tersedia secara komersial? Bagaimana pula dengan keupayaan terjemahan yang dibina dalam peranti pintar?
+✅ Buat sedikit kajian: Adakah terdapat peranti IoT penterjemahan yang boleh didapati secara komersial? Bagaimana pula dengan keupayaan penterjemahan terbina dalam peranti pintar?
 
-> 👽 Walaupun tiada penterjemah sejagat sebenar yang membolehkan kita bercakap dengan makhluk asing, [Microsoft Translator menyokong Klingon](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
+> 👽 Walaupun tiada penterjemah universal sebenar yang membolehkan kita bercakap dengan makhluk asing, [Microsoft Translator memang menyokong bahasa Klingon](https://www.microsoft.com/translator/blog/2013/05/14/announcing-klingon-for-bing-translator/?WT.mc_id=academic-17441-jabenn). Qapla’!
 
-## Menterjemah Teks Menggunakan Perkhidmatan AI
+## Menterjemah teks menggunakan perkhidmatan AI
 
-Anda boleh menggunakan perkhidmatan AI untuk menambah keupayaan terjemahan ini kepada pemasa pintar anda.
+Anda boleh menggunakan perkhidmatan AI untuk menambahkan keupayaan penterjemahan ini pada pemasa pintar anda.
 
-### Tugas - menterjemah teks menggunakan perkhidmatan AI
+### Tugasan - menterjemah teks menggunakan perkhidmatan AI
 
-Ikuti panduan yang berkaitan untuk menukar teks terjemahan pada peranti IoT anda:
+Ikuti panduan yang berkaitan untuk menterjemah teks pada peranti IoT anda:
 
 * [Arduino - Wio Terminal](wio-terminal-translate-speech.md)
 * [Komputer papan tunggal - Raspberry Pi](pi-translate-speech.md)
-* [Komputer papan tunggal - Peranti maya](virtual-device-translate-speech.md)
+* [Komputer papan tunggal - peranti maya](virtual-device-translate-speech.md)
 
 ---
 
 ## 🚀 Cabaran
 
-Bagaimana terjemahan mesin boleh memberi manfaat kepada aplikasi IoT lain selain peranti pintar? Fikirkan pelbagai cara terjemahan boleh membantu, bukan sahaja dengan kata-kata yang diucapkan tetapi juga dengan teks.
+Bagaimanakah terjemahan mesin boleh memberi manfaat kepada aplikasi IoT lain selain peranti pintar? Fikirkan pelbagai cara penterjemahan boleh membantu, bukan sahaja dengan pertuturan tetapi juga dengan teks.
 
-## Kuiz Pasca-Pelajaran
+## Kuiz selepas kuliah
 
-[Kuiz Pasca-Pelajaran](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
+[Kuiz selepas kuliah](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/48)
 
-## Kajian Semula & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
 * Baca lebih lanjut tentang terjemahan mesin di [halaman terjemahan mesin di Wikipedia](https://wikipedia.org/wiki/Machine_translation)
 * Baca lebih lanjut tentang terjemahan mesin neural di [halaman terjemahan mesin neural di Wikipedia](https://wikipedia.org/wiki/Neural_machine_translation)
-* Semak senarai bahasa yang disokong untuk perkhidmatan ucapan Microsoft dalam [dokumentasi sokongan bahasa dan suara untuk perkhidmatan Ucapan di Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
+* Lihat senarai bahasa yang disokong oleh perkhidmatan pertuturan Microsoft dalam dokumentasi [sokongan bahasa dan suara untuk perkhidmatan Speech di Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn)
 
 ## Tugasan
 
-[Bina penterjemah sejagat](assignment.md)
+[Bina penterjemah universal](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

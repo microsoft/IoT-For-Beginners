@@ -1,32 +1,34 @@
 # Untuk Pendidik
 
-Apakah Anda ingin menggunakan kurikulum ini di kelas Anda? Silakan saja!
+Apakah Anda ingin menggunakan kurikulum ini di kelas Anda? Silakan!
 
-Faktanya, Anda dapat menggunakannya langsung di GitHub dengan menggunakan GitHub Classroom.
+Bahkan, Anda dapat menggunakannya langsung di GitHub dengan GitHub Classroom.
 
-Untuk melakukannya, fork repositori ini. Anda akan perlu membuat repositori untuk setiap pelajaran, jadi Anda harus memisahkan setiap folder ke dalam repositori terpisah. Dengan cara itu, [GitHub Classroom](https://classroom.github.com/classrooms) dapat mengambil setiap pelajaran secara terpisah.
+Untuk melakukannya, fork repo ini. Anda perlu membuat repo untuk setiap pelajaran, jadi Anda perlu mengekstrak setiap folder ke repo terpisah. Dengan begitu, [GitHub Classroom](https://classroom.github.com/classrooms) dapat mengambil setiap pelajaran secara terpisah.
 
-Instruksi lengkap ini [instruksi lengkap](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberikan gambaran tentang cara mengatur kelas Anda.
+Petunjuk [lengkap ini](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberi gambaran tentang cara menyiapkan kelas Anda.
 
 ## Model pembelajaran yang direkomendasikan
 
-Anda dapat membaca lebih lanjut tentang model pembelajaran yang direkomendasikan saat mengajarkan kurikulum ini di panduan kami [Panduan model pembelajaran yang direkomendasikan](recommended-learning-model.md).
+Anda dapat membaca lebih lanjut tentang model pembelajaran yang direkomendasikan saat mengajarkan kurikulum ini di [Panduan model pembelajaran yang direkomendasikan](recommended-learning-model.md).
 
-## Menggunakan repositori seperti apa adanya
+## Menggunakan repo apa adanya
 
-Jika Anda ingin menggunakan repositori ini seperti yang ada saat ini, tanpa menggunakan GitHub Classroom, itu juga bisa dilakukan. Anda perlu berkomunikasi dengan siswa Anda tentang pelajaran mana yang akan dipelajari bersama.
+Jika Anda ingin menggunakan repo ini sebagaimana adanya, tanpa GitHub Classroom, itu juga bisa dilakukan. Anda perlu memberi tahu siswa pelajaran mana yang akan dipelajari bersama.
 
-Dalam format online (Zoom, Teams, atau lainnya), Anda dapat membentuk breakout room untuk kuis, dan membimbing siswa agar siap belajar. Kemudian undang siswa untuk mengikuti kuis dan mengirimkan jawaban mereka sebagai 'issues' pada waktu tertentu. Anda juga dapat melakukan hal yang sama dengan tugas, jika Anda ingin siswa bekerja secara kolaboratif secara terbuka.
+Dalam format daring (Zoom, Teams, atau platform lainnya) Anda mungkin dapat membentuk ruang kelompok untuk kuis dan membimbing siswa agar siap belajar. Kemudian, ajak siswa mengerjakan kuis dan mengirimkan jawaban mereka sebagai 'issues' pada waktu tertentu. Anda dapat melakukan hal yang sama dengan tugas, jika ingin siswa bekerja sama secara terbuka.
 
-Jika Anda lebih suka format yang lebih privat, minta siswa Anda untuk fork kurikulum ini, pelajaran demi pelajaran, ke repositori GitHub mereka sendiri sebagai repositori privat, dan berikan Anda akses. Kemudian mereka dapat menyelesaikan kuis dan tugas secara privat dan mengirimkannya kepada Anda melalui issues di repositori kelas Anda.
+Jika Anda lebih memilih format yang lebih privat, minta siswa mem-fork kurikulum ini, pelajaran demi pelajaran, ke repo GitHub pribadi mereka, lalu berikan Anda akses. Dengan begitu, mereka dapat mengerjakan kuis dan tugas secara privat, lalu mengirimkannya kepada Anda melalui issues di repo kelas Anda.
 
-Ada banyak cara untuk membuat ini berhasil dalam format kelas online. Beri tahu kami apa yang paling cocok untuk Anda!
+Ada banyak cara untuk menerapkannya dalam format kelas daring. Beri tahu kami cara yang paling cocok untuk Anda!
 
-## Berikan pendapat Anda kepada kami!
+## Sampaikan pendapat Anda kepada kami!!
 
-Kami ingin membuat kurikulum ini bekerja untuk Anda dan siswa Anda. Berikan kami [masukan](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+Kami ingin kurikulum ini bermanfaat bagi Anda dan siswa Anda. Silakan berikan [masukan](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

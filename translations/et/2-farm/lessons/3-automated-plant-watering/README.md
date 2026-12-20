@@ -1,222 +1,223 @@
 # Automaatne taimede kastmine
 
-![Selle õppetunni visuaalne ülevaade](../../../../../translated_images/et/lesson-7.30b5f577d3cb8e03.webp)
+![Selle õppetunni visandlik ülevaade](../../../../../translated_images/et/lesson-7.30b5f577d3cb8e03.webp)
 
-> Visuaalne ülevaade: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visandi autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pildil.
 
-See õppetund oli osa [IoT algajatele: Projekt 2 - Digitaalne põllumajandus](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) sarjast, mida korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
+Seda õppetundi õpetati osana sarjast [IoT for Beginnersi projekti 2 „Digitaalne põllumajandus“](https://youtube.com/playlist?list=PLmsFUfdnGr3yCutmcVg6eAUEfsGiFXgcx) kanalis [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn).
 
 [![IoT-põhine automaatne taimede kastmine](https://img.youtube.com/vi/g9FfZwv9R58/0.jpg)](https://youtu.be/g9FfZwv9R58)
 
-## Eel-loengu viktoriin
+## Õppetunni-eelne viktoriin
 
-[Eel-loengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
+[Õppetunni-eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/13)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite, kuidas jälgida mulla niiskust. Selles õppetunnis õpite, kuidas ehitada automaatse kastmissüsteemi põhikomponente, mis reageerivad mulla niiskusele. Samuti saate teada ajastuse kohta – kuidas sensorid vajavad aega muutustele reageerimiseks ja kuidas aktuaatorid vajavad aega, et muuta sensori poolt mõõdetavaid omadusi.
+Eelmises õppetunnis õppisite mulla niiskust jälgima. Selles õppetunnis saate teada, kuidas ehitada automaatse kastmissüsteemi põhikomponendid, mis reageerivad mulla niiskusele. Samuti saate teada ajastuse kohta – sellest, et sensorid võivad muutustele reageerimiseks vajada aega ja täiturid võivad vajada aega, et muuta omadusi, mida sensorid mõõdavad.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Kuidas juhtida suure võimsusega seadmeid madala võimsusega IoT-seadmest](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kuidas juhtida releed](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Kuidas juhtida oma taime MQTT kaudu](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Sensori ja aktuaatori ajastus](../../../../../2-farm/lessons/3-automated-plant-watering)
-* [Ajastuse lisamine taime juhtimiserverisse](../../../../../2-farm/lessons/3-automated-plant-watering)
+* [Suure võimsusega seadmete juhtimine väikese võimsusega IoT-seadmest](#control-high-power-devices-from-a-low-power-iot-device)
+* [Relee juhtimine](#control-a-relay)
+* [Taime juhtimine MQTT kaudu](#control-a-relay)
+* [Sensorite ja täiturite ajastus](#sensor-and-actuator-timing)
+* [Ajastuse lisamine taime juhtserverisse](#add-timing-to-your-plant-control-server)
 
-## Kuidas juhtida suure võimsusega seadmeid madala võimsusega IoT-seadmest
+## Suure võimsusega seadmete juhtimine väikese võimsusega IoT-seadmest
 
-IoT-seadmed kasutavad madalat pinget. Kuigi see on piisav sensorite ja madala võimsusega aktuaatorite, nagu LED-id, jaoks, on see liiga madal suuremate seadmete, näiteks kastmispumba, juhtimiseks. Isegi väikesed pumbad, mida saaksite kasutada toataimede jaoks, tarbivad liiga palju voolu IoT arenduskomplekti jaoks ja võivad plaadi läbi põletada.
+IoT-seadmed kasutavad madalat pinget. Sellest piisab sensorite ja väikese võimsusega täiturite (nt LED-ide) jaoks, kuid sellest ei piisa suuremate seadmete, näiteks kastmiseks kasutatava veepumba juhtimiseks. Isegi väikesed pumbad, mida võiksite toataimede kastmiseks kasutada, tarbivad IoT arenduskomplekti jaoks liiga palju voolu ja põletaksid plaadi läbi.
 
-> 🎓 Vool, mida mõõdetakse amprites (A), näitab elektri hulka, mis liigub läbi vooluringi. Pinge annab tõuke, vool näitab, kui palju tõugatakse. Lisateavet voolu kohta leiate [Wikipedia elektrivoolu lehelt](https://wikipedia.org/wiki/Electric_current).
+> 🎓 Voolutugevus, mida mõõdetakse amprites (A), näitab elektrilaengu hulka, mis liigub läbi vooluahela. Pinge annab tõuke, voolutugevus näitab, kui suur see tõuge on. Voolutugevuse kohta saate lähemalt lugeda Vikipeedia lehelt [elektrivoolu kohta](https://wikipedia.org/wiki/Electric_current).
 
-Lahendus sellele probleemile on ühendada pump välise toiteallikaga ja kasutada aktuaatorit pumba sisse lülitamiseks, sarnaselt sellele, kuidas lülitate valguse sisse. Väike kogus energiat (näiteks teie keha energia) on piisav, et sõrm lülitaks lüliti sisse, mis ühendab valguse koduse elektrivõrguga, mis töötab 110v/240v pingel.
+Lahendus on ühendada pump välise toiteallikaga ja kasutada täiturit pumba sisselülitamiseks, samamoodi nagu lülitaksite sisse valgusti. Selleks kulub vaid imeväike kogus energiat (teie kehas oleva energia kujul) et sõrm lülitit liigutaks, ühendades valgusti 110 V võrguelektriga/240 V.
 
-![Valguselüliti lülitab valguse sisse](../../../../../translated_images/et/light-switch.760317ad6ab8bd6d.webp)
+![Valgusti lüliti lülitab valgusti sisse](../../../../../translated_images/et/light-switch.760317ad6ab8bd6d.webp)
 
-> 🎓 [Kodune elektrivõrk](https://wikipedia.org/wiki/Mains_electricity) viitab elektrile, mida tarnitakse kodudesse ja ettevõtetesse riikliku infrastruktuuri kaudu paljudes maailma osades.
+> 🎓 [Võrguelektri](https://wikipedia.org/wiki/Mains_electricity) all mõeldakse elektrit, mida tarnitakse paljudes maailma paikades kodudesse ja ettevõtetesse riikliku taristu kaudu.
 
-✅ IoT-seadmed suudavad tavaliselt pakkuda 3.3V või 5V pinget, vähem kui 1 amprit (1A) voolu. Võrdluseks, kodune elektrivõrk töötab enamasti 230V pingel (120V Põhja-Ameerikas ja 100V Jaapanis) ning suudab toita seadmeid, mis tarbivad kuni 30A voolu.
+✅ IoT-seadmed suudavad tavaliselt anda 3,3 V või 5 V ja vähem kui 1 A (1 A) voolutugevust. Võrdluseks: võrguelektri pinge on enamasti 230 V (Põhja-Ameerikas 120 V ja Jaapanis 100 V)ning see suudab toita seadmeid, mis tarbivad 30 A.
 
-Selleks on mitmeid aktuaatoreid, sealhulgas mehaanilised seadmed, mida saab kinnitada olemasolevatele lülititele, et jäljendada sõrme nende sisse lülitamisel. Kõige populaarsem neist on relee.
+Selleks saab kasutada mitmesuguseid täitureid, sealhulgas mehaanilisi seadmeid, mille saab kinnitada olemasolevate lülitite külge ja mis lülitavad neid sisse, jäljendades sõrme liigutust. Kõige levinum neist on relee.
 
 ### Releed
 
-Relee on elektromehhaaniline lüliti, mis muudab elektrilise signaali mehaaniliseks liikumiseks, mis lülitab lüliti sisse. Relee tuumaks on elektromagnet.
+Relee on elektromehaaniline lüliti, mis muudab elektrisignaali mehaaniliseks liikumiseks, mis lülitab lüliti sisse. Relee põhiosa on elektromagnet.
 
-> 🎓 [Elektromagnetid](https://wikipedia.org/wiki/Electromagnet) on magnetid, mis luuakse elektri juhtimisega läbi traadi mähise. Kui elekter on sisse lülitatud, muutub mähis magnetiliseks. Kui elekter on välja lülitatud, kaotab mähis oma magnetismi.
+> 🎓 [Elektromagnetid](https://wikipedia.org/wiki/Electromagnet) on magnetid, mis tekivad elektrivoolu juhtimisel läbi traadipooli. Kui vool sisse lülitatakse, muutub pool magnetiliseks. Kui vool välja lülitatakse, kaotab pool oma magnetilisuse.
 
-![Kui relee on sisse lülitatud, loob elektromagnet magnetvälja, mis lülitab väljundvooluringi sisse](../../../../../translated_images/et/relay-on.4db16a0fd6b66926.webp)
+![Sisselülitatuna tekitab elektromagnet magnetvälja, mis lülitab väljundahela lüliti sisse](../../../../../translated_images/et/relay-on.4db16a0fd6b66926.webp)
 
-Relees juhib juhtimisahel elektromagneti. Kui elektromagnet on sisse lülitatud, tõmbab see kangi, mis liigutab lülitit, sulgedes kontaktid ja lõpetades väljundvooluringi.
+Relees toidab juhtahel elektromagnetit. Kui elektromagnet on sisse lülitatud, tõmbab see hooba, mis liigutab lülitit, sulgeb kontaktipaari ja sulgeb väljundahela.
 
-![Kui relee on välja lülitatud, ei loo elektromagnet magnetvälja, mis lülitab väljundvooluringi välja](../../../../../translated_images/et/relay-off.c34a178a2960fecd.webp)
+![Väljalülitatuna ei tekita elektromagnet magnetvälja ning väljundahela lüliti lülitatakse välja](../../../../../translated_images/et/relay-off.c34a178a2960fecd.webp)
 
-Kui juhtimisahel on välja lülitatud, lülitub elektromagnet välja, vabastades kangi ja avades kontaktid, lülitades väljundvooluringi välja. Releed on digitaalsed aktuaatorid – kõrge signaal lülitab relee sisse, madal signaal lülitab selle välja.
+Kui juhtahel on välja lülitatud, lülitub elektromagnet välja, vabastab hoova ja avab kontaktid, lülitades väljundahela välja. Releed on digitaalsed täiturid – kõrge signaal lülitab relee sisse ja madal signaal välja.
 
-Väljundvooluringi saab kasutada täiendava riistvara, näiteks kastmissüsteemi, toiteks. IoT-seade saab relee sisse lülitada, lõpetades väljundvooluringi, mis toidab kastmissüsteemi, ja taimed saavad vett. IoT-seade saab seejärel relee välja lülitada, katkestades kastmissüsteemi toite ja lülitades vee välja.
+Väljundahelat saab kasutada täiendavate seadmete, näiteks kastmissüsteemi, toiteks. IoT-seade saab relee sisse lülitada, sulgedes väljundahela, mis annab kastmissüsteemile toite ja kastab taimi. Seejärel saab IoT-seade relee välja lülitada, katkestades kastmissüsteemi toite ja peatades vee pealevoolu.
 
-![Relee lülitub sisse, lülitades sisse pumba, mis saadab vett taimele](../../../../../images/strawberry-pump.gif)
+![Relee lülitub sisse, pannes tööle pumba, mis saadab taime juurde vett](../../../../../images/strawberry-pump.gif)
 
-Ülaltoodud videos lülitatakse relee sisse. Relee LED süttib, et näidata, et see on sisse lülitatud (mõnel releeplaadil on LED-id, mis näitavad, kas relee on sisse või välja lülitatud), ja vool suunatakse pumbale, mis lülitub sisse ja pumpab vett taimele.
+Ülalolevas videos lülitatakse relee sisse. Releel süttib LED, mis näitab, et see on sisse lülitatud (mõnel releemoodulil on LED-id, mis näitavad, kas relee on sisse või välja lülitatud)ning pump saab toite, lülitub sisse ja pumpab taimele vett.
 
-> 💁 Releed saab kasutada ka kahe väljundvooluringi vahel vahetamiseks, mitte ühe sisse ja välja lülitamiseks. Kui kang liigub, liigutab see lülitit ühe väljundvooluringi lõpetamisest teise lõpetamiseni, jagades tavaliselt ühise toiteühenduse või ühise maandusühenduse.
+> 💁 Releesid saab kasutada ka kahe väljundahela vahel lülitamiseks, mitte ainult ühe ahela sisse- ja väljalülitamiseks. Hoova liikumisel liigub lüliti ühe väljundahela sulgemiselt teise sulgemisele; tavaliselt on neil ühine toiteühendus või maandusühendus.
 
-✅ Uurige: Releesid on mitut tüüpi, erinevustega, näiteks kas juhtimisahel lülitab relee sisse või välja, kui vool on rakendatud, või mitme väljundvooluringiga. Uurige nende erinevate tüüpide kohta.
+✅ Uurige lähemalt: Releesid on mitut tüüpi ning need erinevad näiteks selle poolest, kas juhtimisahel lülitab toite rakendamisel relee sisse või välja, või selle poolest, kas neil on mitu väljundahelat. Uurige nende eri tüüpide kohta.
 
-Kui kang liigub, kuulete tavaliselt, kuidas see elektromagnetiga kontakti teeb, tehes selge klõpsu.
+Hoova liikumisel kuulete tavaliselt selget klõpsatust, kui see elektromagnetiga kokku puutub.
 
-> 💁 Relee saab juhtida nii, et ühenduse loomine katkestab tegelikult relee toite, lülitades relee välja, mis seejärel saadab releele toite, lülitades selle uuesti sisse ja nii edasi. See tähendab, et relee klõpsab väga kiiresti, tekitades sumisevat heli. Nii töötasid mõned esimesed elektrilised uksekellad.
+> 💁 Relee võib ühendada nii, et ühenduse loomine katkestab tegelikult relee toite ja lülitab selle välja; seejärel saab relee uuesti toite ja lülitub sisse ning nii edasi. Seetõttu klõpsub relee väga kiiresti ja teeb sumisevat häält. Nii töötasid mõned esimesed elektriliste uksekellade summerid.
 
 ### Relee toide
 
-Elektromagnet ei vaja palju energiat, et aktiveeruda ja kangi tõmmata, seda saab juhtida 3.3V või 5V väljundiga IoT arenduskomplektist. Väljundvooluring suudab kanda palju rohkem energiat, sõltuvalt releest, sealhulgas koduvõrgu pinget või isegi kõrgemaid energiatasemeid tööstuslikuks kasutamiseks. Nii saab IoT arenduskomplekt juhtida kastmissüsteemi, alates väikesest pumbast ühe taime jaoks kuni massiivse tööstusliku süsteemini terve kommertsfarmi jaoks.
+Elektromagnet ei vaja aktiveerumiseks ja hoova tõmbamiseks palju energiat; seda saab juhtida IoT arenduskomplekti 3,3 V või 5 V väljundiga. Sõltuvalt releest suudab väljundahel edastada palju rohkem võimsust, sealhulgas võrgupinget või isegi tööstuslikuks kasutamiseks vajalikku suuremat võimsust. Nii saab IoT arenduskomplekt juhtida kastmissüsteemi, alates ühe taime väikesest pumbast kuni terve suure kaubandusliku farmi tööstussüsteemini.
 
-![Grove relee, millel on märgitud juhtimisahel, väljundvooluring ja relee](../../../../../translated_images/et/grove-relay-labelled.293e068f5c3c2a19.webp)
+![Grove'i relee, millel on märgistatud juhtahel, väljundahel ja relee](../../../../../translated_images/et/grove-relay-labelled.293e068f5c3c2a19.webp)
 
-Ülaltoodud pildil on Grove relee. Juhtimisahel ühendub IoT-seadmega ja lülitab relee sisse või välja, kasutades 3.3V või 5V. Väljundvooluringil on kaks terminali, millest kumbki võib olla toide või maandus. Väljundvooluring suudab käsitleda kuni 250V pinget ja 10A voolu, mis on piisav mitmesuguste koduvõrgu seadmete jaoks. Saadaval on releed, mis suudavad käsitleda veelgi kõrgemaid energiatasemeid.
+Ülaloleval pildil on Grove'i relee. Juhtahel ühendatakse IoT-seadmega ning relee lülitatakse sisse või välja 3,3 V või 5 V abil. Väljundahelal on kaks klemmi, millest kumbki võib olla toide või maandus. Väljundahel talub kuni 250 V pinget ja 10 A voolutugevust, millest piisab mitmesugustele võrgutoitel seadmetele. Saadaval on ka veel suurema võimsusega releesid.
 
-![Pump ühendatud relee kaudu](../../../../../translated_images/et/pump-wired-to-relay.66c5cfc0d8918990.webp)
+![Relee kaudu ühendatud pump](../../../../../translated_images/et/pump-wired-to-relay.66c5cfc0d8918990.webp)
 
-Ülaltoodud pildil tarnitakse pumpa relee kaudu. Punane juhe ühendab USB toiteallika +5V terminali relee väljundvooluringi ühe terminaliga ja teine punane juhe ühendab väljundvooluringi teise terminali pumbaga. Must juhe ühendab pumba USB toiteallika maandusega. Kui relee lülitub sisse, lõpetab see vooluringi, saates pumbale 5V ja lülitades pumba sisse.
+Ülaloleval pildil saab pump toite relee kaudu. Punane juhe ühendab USB-toiteallika +5 V klemmi relee väljundahela ühe klemmiga ja teine punane juhe ühendab väljundahela teise klemmi pumbaga. Must juhe ühendab pumba USB-toiteallika maandusega. Kui relee sisse lülitub, sulgeb see vooluahela, edastades pumbale 5 V, mis paneb pumba tööle.
 
-## Kuidas juhtida releed
+## Relee juhtimine
 
-Releed saab juhtida oma IoT arenduskomplektist.
+Releed saate juhtida oma IoT arenduskomplektist.
 
-### Ülesanne - relee juhtimine
+### Ülesanne – relee juhtimine
 
-Töötage läbi vastav juhend, et juhtida releed oma IoT-seadme abil:
+Järgige sobivat juhendit, et juhtida releed oma IoT-seadme abil:
 
-* [Arduino - Wio Terminal](wio-terminal-relay.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-relay.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-relay.md)
+* [Arduino – Wio Terminal](wio-terminal-relay.md)
+* [Ühe pardaarvutiga arvuti – Raspberry Pi](pi-relay.md)
+* [Ühe pardaarvutiga arvuti – virtuaalseade](virtual-device-relay.md)
 
-## Kuidas juhtida oma taime MQTT kaudu
+## Taime juhtimine MQTT kaudu
 
-Praegu juhib releed IoT-seade otse ühe mulla niiskuse mõõtmise põhjal. Kommertskastmissüsteemis on juhtimisloogika tsentraliseeritud, võimaldades teha kastmisotsuseid mitme sensori andmete põhjal ja võimaldades konfiguratsiooni muuta ühes kohas. Selle simuleerimiseks saate releed juhtida MQTT kaudu.
+Siiani juhib releed otse IoT-seade, lähtudes ühest mulla niiskuse näidust. Kaubanduslikus kastmissüsteemis on juhtimisloogika tsentraliseeritud, et kastmisotsuseid saaks teha mitme sensori andmete põhjal ja kõiki seadistusi saaks muuta ühes kohas. Selle simuleerimiseks saate releed MQTT kaudu juhtida.
 
-### Ülesanne - relee juhtimine MQTT kaudu
+### Ülesanne – relee juhtimine MQTT kaudu
 
-1. Lisage vastavad MQTT teegid/pip-paketid ja kood oma `soil-moisture-sensor` projekti, et ühenduda MQTT-ga. Nimetage kliendi ID `soilmoisturesensor_client`, lisades sellele oma ID.
+1. Lisage vajalikud MQTT teegid,/pip-paketid ja kood oma `soil-moisture-sensor` projekti, et luua ühendus MQTT-ga. Pange kliendi ID-ks `soilmoisturesensor_client` mille ette lisage oma ID.
 
-    > ⚠️ Vajadusel saate viidata [ühenduse loomise juhistele MQTT-ga projektis 1, õppetund 4](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
+    > ⚠️ Vajaduse korral vaadake [juhiseid MQTT-ga ühenduse loomiseks projekti 1 õppetunnis 4](../../../1-getting-started/lessons/4-connect-internet/README.md#connect-your-iot-device-to-mqtt).
 
-1. Lisage vastav seadmekood, et saata telemeetriat mulla niiskuse seadistustega. Telemeetria sõnumi jaoks nimetage omadus `soil_moisture`.
+1. Lisage seadme kood, mis saadab mulla niiskuse näitudega telemeetriat. Määrake telemeetriasõnumi atribuudiks `soil_moisture`.
 
-    > ⚠️ Vajadusel saate viidata [telemeetria saatmise juhistele MQTT-sse projektis 1, õppetund 4](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
+    > ⚠️ Vajaduse korral vaadake [juhiseid telemeetria MQTT-sse saatmiseks projekti 1 õppetunnis 4](../../../1-getting-started/lessons/4-connect-internet/README.md#send-telemetry-from-your-iot-device).
 
-1. Looge kohalik serverikood, mis tellib telemeetriat ja saadab käsu relee juhtimiseks kaustas `soil-moisture-sensor-server`. Nimetage käsusõnumi omadus `relay_on` ja seadke kliendi ID `soilmoisturesensor_server`, lisades sellele oma ID. Hoidke sama struktuuri, mis serverikoodil, mille kirjutasite projektis 1, õppetund 4, kuna lisate sellele koodile hiljem selles õppetunnis.
+1. Looge kohalik serverikood, mis tellib telemeetriat ja saadab relee juhtimise käsu, ning salvestage see kausta nimega `soil-moisture-sensor-server`. Määrake käsusõnumi atribuudiks `relay_on`ja kliendi ID-ks `soilmoisturesensor_server` mille ette lisage oma ID. Kasutage sama struktuuri nagu projekti 1 õppetunnis 4 kirjutatud serverikoodis, sest lisate sellele koodile hiljem selles õppetunnis juurde.
 
-    > ⚠️ Vajadusel saate viidata [telemeetria saatmise juhistele MQTT-sse](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ja [käskude saatmise juhistele MQTT kaudu](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) projektis 1, õppetund 4.
+    > ⚠️ Vajaduse korral vaadake [juhiseid telemeetria MQTT-sse saatmiseks](../../../1-getting-started/lessons/4-connect-internet/README.md#write-the-server-code) ja [käskude MQTT kaudu saatmiseks](../../../1-getting-started/lessons/4-connect-internet/README.md#send-commands-to-the-mqtt-broker) projekti 1 õppetunnis 4.
 
-1. Lisage vastav seadmekood, et juhtida releed saadud käskude põhjal, kasutades sõnumi omadust `relay_on`. Saatke `relay_on` jaoks true, kui `soil_moisture` on suurem kui 450, vastasel juhul saatke false, sama loogika, mille lisasite IoT-seadmele varem.
+1. Lisage seadme kood, mis juhib releed vastuvõetud käskude põhjal, kasutades sõnumi `relay_on` atribuuti. Saatke väärtus true, kui `relay_on` on `soil_moisture` suurem kui 450; muul juhul saatke false, nagu tegite varem IoT-seadme jaoks lisatud loogikas.
 
-    > ⚠️ Vajadusel saate viidata [käskudele MQTT-st reageerimise juhistele projektis 1, õppetund 4](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
+    > ⚠️ Vajaduse korral vaadake [juhiseid MQTT kaudu saabunud käskudele reageerimiseks projekti 1 õppetunnis 4](../../../1-getting-started/lessons/4-connect-internet/README.md#handle-commands-on-the-iot-device).
 
-> 💁 Selle koodi leiate kaustast [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt).
+> 💁 Selle koodi leiate kaustast [code-mqtt](../../../../../2-farm/lessons/3-automated-plant-watering/code-mqtt) .
 
-Veenduge, et kood töötab teie seadmes ja kohalikus serveris, ning testige seda, muutes mulla niiskuse taset, kas virtuaalse sensori saadetud väärtusi muutes või mulla niiskustaset muutes, lisades vett või eemaldades sensori mullast.
+Veenduge, et kood töötab teie seadmes ja kohalikus serveris, ning katsetage seda, muutes mulla niiskustaset. Selleks muutke virtuaalsensori saadetavaid väärtusi või muutke mulla niiskustaset vett lisades või sensorit mullast eemaldades.
 
-## Sensori ja aktuaatori ajastus
+## Sensorite ja täiturite ajastus
 
-Tagasi õppetunnis 3 ehitasite öölambi – LED-i, mis lülitub sisse kohe, kui valguse tase langeb madalale, mida tuvastab valgussensor. Valgussensor tuvastas valguse taseme muutuse koheselt ja seade suutis kiiresti reageerida, piiratud ainult `loop` funktsiooni või `while True:` tsükli viivituse pikkusega. IoT arendajana ei saa te alati sellisele kiirele tagasiside tsüklile loota.
+Õppetunni 3 ajal ehitasite öölambi – LED-i, mis süttib kohe, kui valgussensor tuvastab vähese valguse. Valgussensor tuvastas valgustaseme muutuse kohe ja seade suutis kiiresti reageerida; seda piiras ainult viivitus `loop` funktsioonis või `while True:` tsüklis. IoT-arendajana ei saa te alati nii kiirele tagasisideahelale loota.
 
 ### Mulla niiskuse ajastus
 
-Kui tegite eelmise õppetunni mulla niiskuse kohta füüsilise sensoriga, märkasite, et mulla niiskuse näit langes alles mõne sekundi pärast, kui kastsite oma taime. See ei ole tingitud sensori aeglusest, vaid sellest, et vesi vajab aega, et imbuda läbi mulla.
+Kui tegite eelmise õppetunni mulla niiskuse kohta füüsilise sensoriga, märkasite ilmselt, et pärast taime kastmist kulus mulla niiskuse näidu langemiseks mõni sekund. Põhjus ei ole sensori aeglus, vaid see, et vee läbi mulla imbumine võtab aega.
 
-> 💁 Kui kastsite sensori lähedal, võisite näha, et näit langes kiiresti ja siis tõusis tagasi – see on põhjustatud vee levimisest sensori lähedalt ülejäänud mulda, vähendades sensori juures mulla niiskust.
+> 💁 Kui kastsite sensorile liiga lähedal, võisite näha näidu kiiret langust, millele järgnes tõus – selle põhjustab sensori läheduses oleva vee levimine ülejäänud mulda, vähendades sensori juures mulla niiskust.
 
-![Mulla niiskuse mõõtmine 658 ei muutu kastmise ajal, langeb alles pärast kastmist, kui vesi on imbunud läbi mulla](../../../../../translated_images/et/soil-moisture-travel.a0e31af222cf1438.webp)
+![Mulla niiskuse näit 658 kastmise ajal ei muutu; see langeb 320-ni alles siis, kui vesi on läbi mulla imbunud](../../../../../translated_images/et/soil-moisture-travel.a0e31af222cf1438.webp)
 
-Ülaltoodud diagrammil näitab mulla niiskuse näit 658. Taim kastetakse, kuid see näit ei muutu kohe, kuna vesi pole veel sensorini jõudnud. Kastmine võib isegi lõppeda enne, kui vesi jõuab sensorini ja väärtus langeb, kajastades uut niiskustaset.
+Ülaloleval joonisel on mulla niiskuse näit 658. Taime kastetakse, kuid näit ei muutu kohe, sest vesi pole veel sensorini jõudnud. Kastmine võib isegi lõppeda enne, kui vesi sensorini jõuab ja väärtus langeb, näidates uut niiskustaset.
 
-Kui kirjutaksite koodi kastmissüsteemi juhtimiseks relee kaudu mulla niiskuse taseme põhjal, peaksite seda viivitust arvesse võtma ja ehitama oma IoT-seadmesse targema ajastuse.
+Kui kirjutaksite mulla niiskuse näidu põhjal relee kaudu kastmissüsteemi juhtimiseks koodi, peaksite seda viivitust arvesse võtma ja lisama IoT-seadmesse nutikama ajastuse.
 
-✅ Mõelge hetkeks, kuidas te seda teeksite.
+✅ Mõelge korraks, kuidas saaksite seda teha.
 
-### Sensori ja aktuaatori ajastuse juhtimine
-Kujutle, et sul on ülesanne ehitada niisutussüsteem farmi jaoks. Pinnase tüübi põhjal on leitud, et taimede ideaalne pinnase niiskustase vastab analoogpingele 400–450.
+### Sensorite ja täiturite ajastuse juhtimine
 
-Seadme võiks programmeerida samamoodi nagu öölambi – kogu aeg, kui sensor loeb üle 450, lülitatakse relee sisse, et pump tööle panna. Probleem on aga selles, et vesi vajab aega, et pumbast pinnasesse ja sensorini jõuda. Sensor peatab vee, kui tuvastab taseme 450, kuid veetase jätkab langemist, kuna pumbatud vesi imbub edasi pinnasesse. Lõpptulemuseks on vee raiskamine ja juurte kahjustamise oht.
+Kujutage ette, et teil paluti ehitada farmi jaoks kastmissüsteem. Mulla tüübi põhjal on kindlaks tehtud, et kasvatatavate taimede ideaalne mulla niiskustase vastab analoogpingele 400–450.
 
-✅ Pea meeles – liiga palju vett võib olla taimedele sama kahjulik kui liiga vähe ning raiskab väärtuslikku ressurssi.
+Võiksite seadme programmeerida samamoodi nagu öölambi: kui sensori näit on üle 450, lülitage relee sisse, et käivitada pump. Probleem on selles, et veel kulub aega, et jõuda pumbast läbi mulla sensorini. Sensor peatab vee juurdevoolu, kui tuvastab taseme 450, kuid näit jätkab langemist, sest pumbatud vesi imbub endiselt läbi mulla. Tulemuseks on veeraiskamine ja juurte kahjustamise oht.
 
-Parem lahendus on mõista, et aktuaatori sisselülitamise ja sensori loetava omaduse muutumise vahel on viivitus. See tähendab, et sensor peaks mitte ainult ootama enne väärtuse uuesti mõõtmist, vaid ka aktuaator peaks olema mõnda aega välja lülitatud enne järgmist sensori mõõtmist.
+✅ Pidage meeles – liigne vesi võib taimedele olla sama kahjulik kui veepuudus ning see raiskab väärtuslikku ressurssi.
 
-Kui kaua peaks relee iga kord sees olema? Parem on olla ettevaatlik ja lülitada relee sisse ainult lühikeseks ajaks, seejärel oodata, kuni vesi imbub pinnasesse, ja siis uuesti niiskustaset kontrollida. Lõppude lõpuks saab alati pumpa uuesti sisse lülitada, et vett lisada, kuid pinnasest vett eemaldada ei saa.
+Parem lahendus on mõista, et täituri sisselülitamise ja anduri loetava omaduse muutumise vahel on viivitus. See tähendab, et andur ei peaks mitte ainult enne väärtuse uuesti mõõtmist veidi ootama, vaid ka täitur tuleks mõneks ajaks välja lülitada, enne kui tehakse järgmine andurimõõtmine.
 
-> 💁 Selline ajastuse kontroll on väga spetsiifiline IoT-seadme, mõõdetava omaduse ning kasutatavate sensorite ja aktuaatorite jaoks.
+Kui kaua peaks relee korraga sees olema? Parem on olla ettevaatlik ja lülitada relee sisse vaid lühikeseks ajaks, seejärel oodata, kuni vesi imbub läbi pinnase, ning siis niiskustaset uuesti kontrollida. Vett saab alati juurde lisada, aga mullast seda eemaldada ei saa.
 
-![Maasikataim, mis on ühendatud veepumbaga, pump on ühendatud releega. Relee ja pinnase niiskuse sensor on mõlemad ühendatud Raspberry Pi-ga](../../../../../translated_images/et/strawberry-with-pump.b410fc72ac6aabad.webp)
+> 💁 Selline ajastuse juhtimine sõltub väga konkreetsest asjade interneti seadmest, mida ehitad, mõõdetavast omadusest ning kasutatavatest anduritest ja täituritest.
 
-Näiteks mul on maasikataim, millel on pinnase niiskuse sensor ja pump, mida juhib relee. Olen täheldanud, et kui vett lisada, kulub umbes 20 sekundit, enne kui pinnase niiskuse näit stabiliseerub. See tähendab, et pean relee välja lülitama ja ootama 20 sekundit enne niiskustaseme kontrollimist. Pigem liiga vähe vett kui liiga palju – pumpa saab alati uuesti sisse lülitada, kuid taimest vett välja võtta ei saa.
+![Veepumba kaudu kastetav maasikataim, kus pump on ühendatud releega. Nii relee kui ka taime mulla niiskuse andur on ühendatud Raspberry Pi-ga](../../../../../translated_images/et/strawberry-with-pump.b410fc72ac6aabad.webp)
 
-![1. samm: mõõda väärtus. 2. samm: lisa vett. 3. samm: oota, kuni vesi imbub pinnasesse. 4. samm: mõõda uuesti](../../../../../translated_images/et/soil-moisture-delay.865f3fae206db01d.webp)
+Näiteks on mul maasikataim, mille mulla niiskuse andur ja pump on juhitud relee abil. Olen täheldanud, et pärast vee lisamist kulub mulla niiskuse näidu stabiliseerumiseks umbes 20 sekundit. See tähendab, et pean relee välja lülitama ja ootama 20 sekundit, enne kui niiskustaset kontrollin. Eelistan, et vett oleks pigem liiga vähe kui liiga palju – saan pumba alati uuesti sisse lülitada, aga taimest vett välja võtta ei saa.
 
-See tähendab, et parim protsess oleks niisutustsükkel, mis näeb välja umbes selline:
+![1. samm: mõõda. 2. samm: lisa vett. 3. samm: oota, kuni vesi imbub läbi pinnase. 4. samm: mõõda uuesti](../../../../../translated_images/et/soil-moisture-delay.865f3fae206db01d.webp)
 
-* Lülita pump sisse 5 sekundiks
+See tähendab, et kõige parem oleks kasutada kastmistsüklit, mis näeb välja umbes nii:
+
+* Lülita pump 5 sekundiks sisse
 * Oota 20 sekundit
-* Kontrolli pinnase niiskust
-* Kui tase on endiselt üle vajaliku, korda ülaltoodud samme
+* Kontrolli mulla niiskust
+* Kui niiskustase on endiselt vajalikust suurem, korda eelnevaid samme
 
-5 sekundit võib pumba jaoks olla liiga pikk aeg, eriti kui niiskustase on vaid veidi üle vajaliku taseme. Parim viis ajastuse määramiseks on proovida ja seejärel kohandada, kui sensori andmed on saadaval, pideva tagasiside tsükliga. See võib viia isegi täpsema ajastamiseni, näiteks pumba sisselülitamine 1 sekundiks iga 100 üle vajaliku pinnase niiskuse taseme asemel, mitte fikseeritud 5 sekundiks.
+5 sekundit võib pumba jaoks olla liiga pikk aeg, eriti kui niiskustase ületab vajalikku vaid veidi. Sobiva ajastuse leidmiseks tasub seda katsetada ja seejärel andurilt saadud andmete põhjal kohandada, kasutades pidevat tagasisideahelat. Nii võib jõuda ka täpsema ajastuseni, näiteks lülitada pump sisse 1 sekundiks iga 100 ühiku kohta, mille võrra mulla niiskus vajalikku taset ületab, selle asemel et kasutada kindlat 5 sekundit.
 
-✅ Tee veidi uurimistööd: Kas on veel muid ajastuse kaalutlusi? Kas taimi saab kasta igal ajal, kui pinnase niiskus on liiga madal, või on olemas kindlad kellaajad, mis on kastmiseks head ja halvad?
+✅ Uuri lähemalt: kas on veel muid ajastusega seotud asjaolusid? Kas taime võib kasta alati, kui mulla niiskus on liiga väike, või on taimede kastmiseks teatud kellaajad sobivamad ja teised ebasobivamad?
 
-> 💁 Ilmaennustusi saab samuti arvesse võtta, kui kontrollida automaatseid niisutussüsteeme välitingimustes kasvatamiseks. Kui on oodata vihma, siis kastmist saab edasi lükata, kuni vihm on lõppenud. Sel hetkel võib pinnas olla piisavalt niiske, et kastmist pole vaja, mis on palju tõhusam kui vee raiskamine vahetult enne vihma.
+> 💁 Välistingimustes kasvavate taimede automaatse kastmissüsteemi juhtimisel saab arvestada ka ilmaprognoosidega. Kui oodata on vihma, võib kastmise kuni vihma lõppemiseni edasi lükata. Selleks ajaks võib muld olla piisavalt niiske ja kastmist polegi vaja – nii on see palju tõhusam kui vee raiskamine vahetult enne vihma kastmisele.
 
-## Lisa ajastus oma taimekontrolliserverisse
+## Lisa taime juhtserverile ajastus
 
-Serveri koodi saab muuta, et lisada kontroll niisutustsükli ajastuse ja pinnase niiskustaseme muutumise ootamise üle. Serveri loogika relee ajastuse kontrollimiseks on järgmine:
+Serveri koodi saab muuta nii, et lisada kastmistsükli ajastuse juhtimine ja oodata mulla niiskustaseme muutumist. Relee ajastuse juhtimiseks peab server kasutama järgmist loogikat:
 
-1. Telemeetria sõnum vastu võetud
-1. Kontrolli pinnase niiskustaset
-1. Kui tase on korras, ära tee midagi. Kui näit on liiga kõrge (mis tähendab, et pinnase niiskus on liiga madal), siis:
+1. Saabub telemeetriasõnum
+1. Kontrolli mulla niiskustaset
+1. Kui see on sobiv, ära tee midagi. Kui näit on liiga kõrge (ehk mulla niiskus on liiga väike) siis:
     1. Saada käsk relee sisselülitamiseks
     1. Oota 5 sekundit
     1. Saada käsk relee väljalülitamiseks
-    1. Oota 20 sekundit, et pinnase niiskustase stabiliseeruks
+    1. Oota 20 sekundit, kuni mulla niiskustase stabiliseerub
 
-Niisutustsükkel, protsess telemeetria sõnumi vastuvõtmisest kuni pinnase niiskustaseme uuesti töötlemiseks valmisolekuni, võtab umbes 25 sekundit. Me saadame pinnase niiskustaseme andmeid iga 10 sekundi järel, seega on kattuvus, kus sõnum saadetakse, samal ajal kui server ootab pinnase niiskustaseme stabiliseerumist, mis võib käivitada uue niisutustsükli.
+Kastmistsükkel ehk aeg telemeetriasõnumi saabumisest kuni mulla niiskustaseme andmete töötlemisvalmiduseni kestab umbes 25 sekundit. Saadame mulla niiskustaseme andmeid iga 10 sekundi järel, seega saabub sõnum ajal, mil server ootab niiskustaseme stabiliseerumist, ning see võib käivitada uue kastmistsükli.
 
-Selle lahendamiseks on kaks võimalust:
+Selle vältimiseks on kaks võimalust:
 
-* Muuda IoT-seadme koodi nii, et telemeetria saadetakse ainult iga minut, sel viisil niisutustsükkel lõppeb enne järgmise sõnumi saatmist
-* Tühista telemeetria tellimus niisutustsükli ajal
+* Muuda asjade interneti seadme koodi nii, et see saadaks telemeetriat ainult kord minutis. Nii jõuab kastmistsükkel enne järgmise sõnumi saatmist lõppeda.
+* Lõpeta kastmistsükli ajaks telemeetria tellimine
 
-Esimene võimalus ei ole alati hea lahendus suurte farmide jaoks. Põllumees võib soovida salvestada pinnase niiskustaseme andmeid kastmise ajal hilisemaks analüüsiks, näiteks et olla teadlik vee voolust farmi erinevates piirkondades, et suunata sihipärasemat kastmist. Teine võimalus on parem – kood lihtsalt ignoreerib telemeetriat, kui seda ei saa kasutada, kuid telemeetria on endiselt olemas teiste teenuste jaoks, mis võivad seda tellida.
+Esimene võimalus pole suurte farmide puhul alati hea lahendus. Põllumees võib soovida koguda mulla niiskustaseme andmeid ka kastmise ajal, et neid hiljem analüüsida – näiteks saada ülevaade veevoolust farmi eri piirkondades ja suunata kastmist täpsemalt. Teine võimalus on parem: kood lihtsalt eirab telemeetriat, kui seda kasutada ei saa, kuid telemeetria on endiselt saadaval teistele teenustele, mis võivad seda tellida.
 
-> 💁 IoT-andmeid ei saadeta ainult ühest seadmest ühele teenusele, vaid paljud seadmed võivad saata andmeid vahendajale ja paljud teenused võivad neid andmeid vahendajalt kuulata. Näiteks üks teenus võib kuulata pinnase niiskuse andmeid ja salvestada need andmebaasi hilisemaks analüüsiks. Teine teenus võib kuulata sama telemeetriat, et juhtida niisutussüsteemi.
+> 💁 Asjade interneti andmeid ei saadeta ainult ühest seadmest ühele teenusele. Selle asemel saavad paljud seadmed saata andmeid vahendajale ning paljud teenused saavad neid vahendajalt kuulata. Näiteks võib üks teenus kuulata mulla niiskuse andmeid ja salvestada need andmebaasi, et neid hiljem analüüsida. Teine teenus võib sama telemeetriat kuulata ja kasutada seda niisutussüsteemi juhtimiseks.
 
-### Ülesanne - lisa ajastus oma taimekontrolliserverisse
+### Ülesanne – lisa taime juhtserverile ajastus
 
-Uuenda oma serveri koodi, et relee töötaks 5 sekundit ja ootaks seejärel 20 sekundit.
+Uuenda serveri koodi nii, et relee töötaks 5 sekundit ja seejärel oodataks 20 sekundit.
 
-1. Ava `soil-moisture-sensor-server` kaust VS Code'is, kui see pole juba avatud. Veendu, et virtuaalne keskkond on aktiveeritud.
+1. Ava `soil-moisture-sensor-server` kaust VS Code'is, kui see pole juba avatud. Veendu, et virtuaalkeskkond oleks aktiveeritud.
 
 1. Ava `app.py` fail
 
-1. Lisa järgmine kood `app.py` faili olemasolevate importide alla:
+1. Lisa järgmine kood `app.py` faili olemasolevate importlausete järele:
 
     ```python
     import threading
     ```
 
-    See lause impordib Python'i teegist `threading`, mis võimaldab Python'il täita muud koodi ootamise ajal.
+    See lause impordib `threading` Pythoni teekidest; threading võimaldab Pythonil ootamise ajal muud koodi käivitada.
 
-1. Lisa järgmine kood enne `handle_telemetry` funktsiooni, mis töötleb serveri koodis vastu võetud telemeetria sõnumeid:
+1. Lisa järgmine kood enne `handle_telemetry` funktsiooni, mis töötleb serveri koodi vastu võetud telemeetriasõnumeid:
 
     ```python
     water_time = 5
     wait_time = 20
     ```
 
-    See määratleb, kui kaua relee töötab (`water_time`) ja kui kaua pärast seda oodatakse, et pinnase niiskust kontrollida (`wait_time`).
+    See määrab, kui kaua releed sees hoida (`water_time`), ning kui kaua pärast seda oodata, enne kui mulla niiskust kontrollida (`wait_time`).
 
-1. Lisa selle koodi alla järgmine:
+1. Lisa selle koodi järele järgmine:
 
     ```python
     def send_relay_command(client, state):
@@ -225,9 +226,9 @@ Uuenda oma serveri koodi, et relee töötaks 5 sekundit ja ootaks seejärel 20 s
         client.publish(server_command_topic, json.dumps(command))
     ```
 
-    See kood määratleb funktsiooni nimega `send_relay_command`, mis saadab MQTT kaudu käsu relee juhtimiseks. Telemeetria luuakse sõnastikuna ja seejärel muudetakse JSON-stringiks. `state` väärtus määrab, kas relee peaks olema sisse või välja lülitatud.
+    See kood määratleb funktsiooni nimega `send_relay_command` , mis saadab relee juhtimiseks MQTT kaudu käsu. Telemeetria luuakse sõnastikuna ja teisendatakse seejärel JSON-stringiks. Parameetrile `state` edastatav väärtus määrab, kas relee peaks olema sisse või välja lülitatud.
 
-1. Lisa pärast `send_relay_code` funktsiooni järgmine kood:
+1. Pärast funktsiooni `send_relay_code` lisa järgmine kood:
 
     ```python
     def control_relay(client):
@@ -244,9 +245,9 @@ Uuenda oma serveri koodi, et relee töötaks 5 sekundit ja ootaks seejärel 20 s
         mqtt_client.subscribe(client_telemetry_topic)
     ```
 
-    See määratleb funktsiooni relee juhtimiseks vastavalt vajalikele ajastustele. See algab telemeetria tellimuse tühistamisega, et pinnase niiskuse sõnumeid ei töödeldaks kastmise ajal. Järgmisena saadab see käsu relee sisselülitamiseks. Seejärel ootab `water_time` enne relee väljalülitamise käsu saatmist. Lõpuks ootab see `wait_time` sekundeid, et pinnase niiskustase stabiliseeruks. Seejärel tellib telemeetria uuesti.
+    See määratleb funktsiooni relee juhtimiseks määratud ajastuse alusel. Kõigepealt lõpetab see telemeetria tellimise, et mulla niiskuse sõnumeid kastmise ajal ei töödeldaks. Seejärel saadab see käsu relee sisselülitamiseks. Seejärel ootab see `water_time` enne käsu saatmist relee väljalülitamiseks. Lõpuks ootab see mulla niiskustaseme stabiliseerumist `wait_time` sekundit. Seejärel tellib see telemeetria uuesti.
 
-1. Muuda `handle_telemetry` funktsioon järgnevaks:
+1. Muuda funktsioon `handle_telemetry` järgmiseks:
 
     ```python
     def handle_telemetry(client, userdata, message):
@@ -257,9 +258,9 @@ Uuenda oma serveri koodi, et relee töötaks 5 sekundit ja ootaks seejärel 20 s
             threading.Thread(target=control_relay, args=(client,)).start()
     ```
 
-    See kood kontrollib pinnase niiskustaset. Kui see on üle 450, vajab pinnas kastmist, seega kutsub see `control_relay` funktsiooni. See funktsioon töötab eraldi lõimes, taustal.
+    See kood kontrollib mulla niiskustaset. Kui see on suurem kui 450, vajab muld kastmist ja kood kutsub välja funktsiooni `control_relay` . See funktsioon käivitatakse eraldi lõimes ja töötab taustal.
 
-1. Veendu, et sinu IoT-seade töötab, ja käivita see kood. Muuda pinnase niiskustaset ja jälgi, mis releega juhtub – see peaks töötama 5 sekundit ja jääma vähemalt 20 sekundiks välja, lülitudes sisse ainult siis, kui pinnase niiskustase pole piisav.
+1. Veendu, et asjade interneti seade töötab, ja käivita seejärel see kood. Muuda mulla niiskustaset ja jälgi, mis releega juhtub – see peaks 5 sekundiks sisse lülituma ja seejärel vähemalt 20 sekundiks välja jääma. Relee lülitub uuesti sisse ainult siis, kui mulla niiskustase pole piisav.
 
     ```output
     (.venv) ➜  soil-moisture-sensor-server ✗ python app.py
@@ -271,36 +272,38 @@ Uuenda oma serveri koodi, et relee töötaks 5 sekundit ja ootaks seejärel 20 s
     Message received: {'soil_moisture': 302}
     ```
 
-    Hea viis seda simuleeritud niisutussüsteemis testida on kasutada kuiva pinnast ja valada vett käsitsi, kui relee on sees, peatades valamise, kui relee välja lülitub.
+    Hea viis seda simuleeritud niisutussüsteemis katsetada on kasutada kuiva mulda ja valada vett käsitsi juurde, kuni relee on sisse lülitatud. Lõpeta vee valamine, kui relee välja lülitub.
 
-> 💁 Selle koodi leiad [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) kaustast.
+> 💁 Selle koodi leiad kaustast [code-timing](../../../../../2-farm/lessons/3-automated-plant-watering/code-timing) .
 
-> 💁 Kui soovid kasutada pumpa, et ehitada päris niisutussüsteem, siis saad kasutada [6V veepumpa](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) koos [USB terminali toiteallikaga](https://www.adafruit.com/product/3628). Veendu, et pumba toide oleks relee kaudu ühendatud.
+> 💁 Kui soovid päris niisutussüsteemi ehitamiseks kasutada pumpa, võid kasutada [6 V veepumpa](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) koos [USB-toiteallikaga, millel on klemmid](https://www.adafruit.com/product/3628). Veendu, et pumba toiteühendus kulgeks läbi relee.
 
 ---
 
 ## 🚀 Väljakutse
 
-Kas oskad mõelda mõnele teisele IoT- või elektriseadmele, millel on sarnane probleem, kus aktuaatori tulemuste jõudmine sensorini võtab aega? Tõenäoliselt on sul kodus või koolis paar sellist seadet.
+Kas oskad nimetada mõnda muud asjade interneti või elektriseadet, millel on sarnane probleem ja mille puhul kulub aega, enne kui täituri mõju andurini jõuab? Tõenäoliselt on sul mõni selline seade kodus või koolis.
 
 * Milliseid omadusi need mõõdavad?
-* Kui kaua võtab aega, et omadus muutuks pärast aktuaatori kasutamist?
-* Kas on okei, kui omadus muutub üle vajaliku väärtuse?
-* Kuidas saab vajadusel tagasi viia vajaliku väärtuse juurde?
+* Kui kaua läheb pärast täituri kasutamist aega, enne kui omadus muutub?
+* Kas on lubatav, et omadus muutub vajalikust väärtusest kaugemale?
+* Kuidas saab selle vajaduse korral vajalikule väärtusele tagasi viia?
 
-## Loengu järgne viktoriin
+## Loengujärgne viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/14)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-* Loe rohkem releede kohta, sealhulgas nende ajaloolisest kasutusest telefonikeskjaamades, [relee Wikipedia lehelt](https://wikipedia.org/wiki/Relay).
+* Loe lisaks releede kohta, sealhulgas nende ajaloolise kasutamise kohta telefonijaamades, lehelt [Wikipedia relee lehelt](https://wikipedia.org/wiki/Relay).
 
 ## Ülesanne
 
-[Ehita tõhusam kastmistsükkel](assignment.md)
+[Loo tõhusam kastmistsükkel](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

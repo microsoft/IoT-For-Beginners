@@ -1,60 +1,60 @@
-# Loe GPS-andmeid - Wio Terminal
+# GPS-andmete lugemine – Wio Terminal
 
-Selles õppetunni osas lisate Wio Terminalile GPS-sensori ja loete sellelt väärtusi.
+Selles tunni osas lisad Wio Terminalile GPS-anduri ja loed sellelt väärtusi.
 
 ## Riistvara
 
-Wio Terminal vajab GPS-sensorit.
+Wio Terminal vajab GPS-andurit.
 
-Sensor, mida kasutate, on [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). See sensor suudab ühenduda mitme GPS-süsteemiga, et saada kiire ja täpne asukoha määramine. Sensor koosneb kahest osast - sensori elektroonikast ja välisest antennist, mis on ühendatud õhukese juhtmega, et satelliitidelt raadiolaineid vastu võtta.
+Kasutatav andur on [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). See andur saab kiire ja täpse asukohamäärangu saamiseks ühenduse luua mitme GPS-süsteemiga. Andur koosneb kahest osast: anduri põhielektroonikast ja välisantennist, mis on ühendatud peenikese juhtmega, et püüda satelliitidelt tulevaid raadiolaineid.
 
-See on UART-sensor, mis edastab GPS-andmeid UART-i kaudu.
+See on UART-andur, seega saadab see GPS-andmeid UART-i kaudu.
 
-### Ühendage GPS-sensor
+### GPS-anduri ühendamine
 
-Grove GPS-sensorit saab ühendada Wio Terminaliga.
+Grove GPS-anduri saab ühendada Wio Terminaliga.
 
-#### Ülesanne - ühendage GPS-sensor
+#### Ülesanne – GPS-anduri ühendamine
 
-Ühendage GPS-sensor.
+Ühenda GPS-andur.
 
-![Grove GPS-sensor](../../../../../translated_images/et/grove-gps-sensor.247943bf69b03f0d.webp)
+![Grove GPS-andur](../../../../../translated_images/et/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Sisestage Grove-kaabli üks ots GPS-sensori pistikusse. Kaabel läheb sisse ainult ühes suunas.
+1. Sisesta Grove'i kaabli üks ots GPS-anduri pesasse. Kaabli saab sisestada ainult ühtpidi.
 
-1. Kui Wio Terminal on arvutist või muust toiteallikast lahti ühendatud, ühendage Grove-kaabli teine ots Wio Terminali vasakpoolse Grove-pistikuga, vaadates ekraani. See pistik asub toitenupu lähedal.
+1. Kui Wio Terminal pole arvuti ega muu toiteallikaga ühendatud, ühenda Grove'i kaabli teine ots Wio Terminali vasakpoolse Grove'i pesaga, kui vaatad ekraani. See on toitenupule kõige lähemal asuv pesa.
 
-    ![Grove GPS-sensor ühendatud vasakpoolse pistikuga](../../../../../translated_images/et/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![Grove GPS-andur vasakpoolse pesaga ühendatuna](../../../../../translated_images/et/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Asetage GPS-sensor nii, et kinnitatud antennil oleks nähtavus taeva suunas - ideaalis avatud akna lähedal või väljas. Selgem signaal on kergemini saadav, kui antenni ees pole takistusi.
+1. Paiguta GPS-andur nii, et selle külge ühendatud antennil oleks takistamatu vaade taevasse – eelistatavalt avatud akna lähedale või õue. Selgema signaali saamine on lihtsam, kui antenni ees pole takistusi.
 
-1. Nüüd saate Wio Terminali arvutiga ühendada.
+1. Nüüd saad Wio Terminali arvutiga ühendada.
 
-1. GPS-sensoril on 2 LED-i - sinine LED, mis vilgub andmete edastamisel, ja roheline LED, mis vilgub iga sekund, kui satelliitidelt andmeid vastu võetakse. Veenduge, et sinine LED vilgub, kui Wio Terminal sisse lülitate. Mõne minuti pärast hakkab vilkuma roheline LED - kui ei, peate võib-olla antenni asukohta muutma.
+1. GPS-anduril on kaks LED-i: sinine LED vilgub andmete edastamisel ja roheline LED vilgub kord sekundis, kui satelliitidelt andmeid vastu võetakse. Veendu, et Wio Terminali sisselülitamisel sinine LED vilgub. Mõne minuti pärast hakkab vilkuma roheline LED; kui seda ei juhtu, võib olla vaja antenni asukohta muuta.
 
-## Programmeerige GPS-sensor
+## GPS-anduri programmeerimine
 
-Nüüd saab Wio Terminali programmeerida kasutama ühendatud GPS-sensorit.
+Nüüd saab Wio Terminali programmeerida ühendatud GPS-andurit kasutama.
 
-### Ülesanne - programmeerige GPS-sensor
+### Ülesanne – GPS-anduri programmeerimine
 
-Programmeerige seade.
+Programmi seade.
 
-1. Looge uus Wio Terminali projekt, kasutades PlatformIO-d. Nimetage see projektiks `gps-sensor`. Lisage kood `setup` funktsiooni, et konfigureerida serial port.
+1. Loo PlatformIO abil täiesti uus Wio Terminali projekt nimega `gps-sensor`. Lisa kood `setup` funktsiooni, et konfigureerida jadaport.
 
-1. Lisage järgmine include-direktiiv `main.cpp` faili ülaossa. See sisaldab päisefaili, mis sisaldab funktsioone vasakpoolse Grove-pordi UART-i jaoks konfigureerimiseks.
+1. Lisa faili `main.cpp` algusesse järgmine include-direktiiv. See lisab päisefaili funktsioonidega, millega konfigureerida vasakpoolne Grove'i port UART-i jaoks.
 
     ```cpp
     #include <wiring_private.h>
     ```
 
-1. Lisage selle alla järgmine koodirida, et deklareerida serial port ühendus UART-pordiga:
+1. Lisa selle alla järgmine koodirida, et deklareerida jadapordi ühendus UART-pordiga:
 
     ```cpp
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Peate lisama koodi, et suunata mõned sisemised signaalikäsitlejad sellele serial portile. Lisage järgmine kood `Serial3` deklaratsiooni alla:
+1. Peate lisama koodi, mis suunab mõned sisemised signaalitöötlejad sellesse jadaporti. Lisa järgmine kood pärast `Serial3` deklaratsiooni:
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programmeerige seade.
     }
     ```
 
-1. `setup` funktsioonis, kus `Serial` port on konfigureeritud, konfigureerige UART serial port järgmise koodiga:
+1. Allpool olevas `setup` funktsioonis, kus `Serial` port on konfigureeritud, seadista UART-jadaport järgmise koodiga:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programmeerige seade.
     delay(1000);
     ```
 
-1. Lisage selle koodi alla `setup` funktsioonis järgmine kood, et ühendada Grove pin serial portiga:
+1. Lisa see kood allpool `setup` funktsioonis, et ühendada Grove'i viik jadapordiga:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Lisage järgmine funktsioon enne `loop` funktsiooni, et saata GPS-andmeid serial monitorile:
+1. Lisa GPS-andmete jadamonitorile saatmiseks järgmine funktsioon enne `loop` funktsiooni:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programmeerige seade.
     }
     ```
 
-1. Lisage `loop` funktsiooni järgmine kood, et lugeda UART serial portist ja printida väljund serial monitorile:
+1. Lisa `loop` funktsiooni järgmine kood, et lugeda UART-jadapordist ja printida väljund jadamonitorile:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programmeerige seade.
     delay(1000);
     ```
 
-    See kood loeb UART serial portist. Funktsioon `readStringUntil` loeb kuni lõpetaja märgini, antud juhul uue reani. See loeb terve NMEA lause (NMEA laused lõppevad uue rea märgiga). Kuni UART serial portist saab andmeid lugeda, loetakse need ja saadetakse serial monitorile funktsiooni `printGPSData` kaudu. Kui enam andmeid lugeda ei saa, viivitab `loop` 1 sekundi (1,000ms).
+    See kood loeb UART-jadapordist. Funktsioon `readStringUntil` loeb kuni lõpetava märgini, antud juhul reavahetuseni. Nii loetakse terve NMEA-lause ((NMEA-laused lõpetatakse reavahetusmärgiga)). Kogu selle aja, mil UART-jadapordist saab andmeid lugeda, loetakse need sisse ja saadetakse jadamonitorile funktsiooni `printGPSData` abil. Kui rohkem andmeid lugeda ei saa, siis `loop` viivitab 1 sekundi ((1 000 ms).).
 
-1. Koostage ja laadige kood Wio Terminali.
+1. Koosta kood ja laadi see Wio Terminali üles.
 
-1. Kui kood on üles laaditud, saate GPS-andmeid jälgida serial monitori kaudu.
+1. Pärast üleslaadimist saad GPS-andmeid jadamonitori abil jälgida.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programmeerige seade.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Selle koodi leiate kaustast [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Selle koodi leiad kaustast [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Teie GPS-sensori programm õnnestus!
+😀 Sinu GPS-anduri programm töötab edukalt!
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

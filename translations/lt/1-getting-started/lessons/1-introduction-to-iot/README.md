@@ -1,233 +1,237 @@
-# Įvadas į IoT
+# Įvadas į daiktų internetą
 
-![Pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-1.2606670fa61ee904.webp)
+![Šios pamokos apžvalga sketchnote formatu](../../../../../translated_images/lt/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote sukūrė [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
+> Sketchnote autorė: [Nitya Narasimhan](https://github.com/nitya). Spustelėkite paveikslėlį, kad pamatytumėte didesnę versiją.
 
-Ši pamoka buvo dėstoma kaip dalis [Hello IoT serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iš [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoka buvo pateikta per 2 vaizdo įrašus – 1 valandos pamoka ir 1 valandos konsultacija, kurioje gilinamasi į pamokos dalis ir atsakoma į klausimus.
+Ši pamoka buvo dėstoma kaip dalis [„Hello IoT“ serijos](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) iš [„Microsoft Reactor“](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Pamoką sudarė 2 vaizdo įrašai: 1 valandos trukmės pamoka ir 1 valandos konsultacija, kurioje išsamiau nagrinėtos kai kurios pamokos dalys ir atsakyta į klausimus.
 
-[![Pamoka 1: Įvadas į IoT](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
+[![1 pamoka. Įvadas į daiktų internetą](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Pamoka 1: Įvadas į IoT – Konsultacijos](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![1 pamoka. Įvadas į daiktų internetą – konsultacija](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Spustelėkite aukščiau esančius paveikslėlius, kad peržiūrėtumėte vaizdo įrašus
 
-## Klausimynas prieš pamoką
+## Testas prieš pamoką
 
-[Klausimynas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Testas prieš pamoką](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Įvadas
 
-Šioje pamokoje aptariamos pagrindinės temos apie daiktų internetą (IoT) ir pateikiami pirmieji žingsniai, kaip paruošti savo įrangą.
+Šioje pamokoje aptariamos kelios įvadinės daiktų interneto temos ir parodoma, kaip pradėti konfigūruoti aparatinę įrangą.
 
 Šioje pamokoje aptarsime:
 
-* [Kas yra „Daiktų internetas“?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT įrenginiai](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Įrenginio paruošimas](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT pritaikymo sritys](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT įrenginių pavyzdžiai aplink jus](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* [Kas yra „daiktų internetas“?](#what-is-the-internet-of-things)
+* [IoT įrenginiai](#iot-devices)
+* [Įrenginio paruošimas](#set-up-your-device)
+* [IoT taikymo sritys](#applications-of-iot)
+* [Aplink jus esančių IoT įrenginių pavyzdžiai](#examples-of-iot-devices-you-may-have-around-you)
 
-## Kas yra „Daiktų internetas“?
+## Kas yra „daiktų internetas“?
 
-Terminą „Daiktų internetas“ 1999 m. sugalvojo [Kevinas Ashtonas](https://wikipedia.org/wiki/Kevin_Ashton), norėdamas apibūdinti interneto sujungimą su fiziniu pasauliu per jutiklius. Nuo tada šis terminas buvo naudojamas apibūdinti bet kokį įrenginį, kuris sąveikauja su aplinkiniu fiziniu pasauliu, arba rinkdamas duomenis iš jutiklių, arba atlikdamas realaus pasaulio veiksmus per aktuatorius (įrenginius, kurie atlieka veiksmus, pvz., įjungia jungiklį ar uždega LED lemputę), paprastai sujungtus su kitais įrenginiais ar internetu.
+Terminą „daiktų internetas“ sugalvojo [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) 1999 m., norėdamas apibūdinti interneto susiejimą su fiziniu pasauliu naudojant jutiklius. Nuo tada šis terminas vartojamas apibūdinti bet kuriam įrenginiui, sąveikaujančiam su jį supančiu fiziniu pasauliu: renkančiam duomenis jutikliais arba sukuriančiam sąveiką realiame pasaulyje vykdikliais (įrenginiais, kurie ką nors atlieka, pavyzdžiui, įjungia jungiklį ar šviesos diodą), paprastai prijungtais prie kitų įrenginių arba interneto.
 
-> **Jutikliai** renka informaciją iš pasaulio, pvz., matuoja greitį, temperatūrą ar vietą.
+> **Jutikliai** renka informaciją apie aplinką, pavyzdžiui, matuoja greitį, temperatūrą ar vietą.
 >
-> **Aktuatoriai** paverčia elektrinius signalus į realaus pasaulio veiksmus, pvz., įjungia jungiklį, uždega šviesas, skleidžia garsus arba siunčia valdymo signalus kitiems įrenginiams, pvz., įjungia elektros lizdą.
+> **Vykdikliai** elektrinius signalus paverčia realaus pasaulio veiksmais, pavyzdžiui, suaktyvina jungiklį, įjungia šviesas, skleidžia garsus arba siunčia valdymo signalus kitai aparatinei įrangai, kad, pavyzdžiui, būtų įjungtas elektros lizdas.
 
-IoT kaip technologijų sritis apima ne tik įrenginius – ji apima debesų paslaugas, kurios gali apdoroti jutiklių duomenis arba siųsti užklausas aktuatoriams, prijungtiems prie IoT įrenginių. Ji taip pat apima įrenginius, kurie neturi arba nereikalauja interneto ryšio, dažnai vadinamus „kraštiniais įrenginiais“. Tai yra įrenginiai, kurie gali patys apdoroti ir reaguoti į jutiklių duomenis, paprastai naudodami debesyje apmokytus AI modelius.
+IoT technologijų sritis apima ne vien įrenginius – jai priklauso ir debesijos paslaugos, galinčios apdoroti jutiklių duomenis arba siųsti užklausas prie IoT įrenginių prijungtiems vykdikliams. Jai priklauso ir įrenginiai, neturintys interneto ryšio arba jo nereikalaujantys; jie dažnai vadinami krašto įrenginiais. Tokie įrenginiai gali patys apdoroti jutiklių duomenis ir į juos reaguoti, paprastai naudodami debesijoje parengtus DI modelius.
 
-IoT yra sparčiai auganti technologijų sritis. Apskaičiuota, kad iki 2020 m. pabaigos buvo įdiegta ir prijungta prie interneto 30 milijardų IoT įrenginių. Žvelgiant į ateitį, prognozuojama, kad iki 2025 m. IoT įrenginiai surinks beveik 80 zettabaitų duomenų arba 80 trilijonų gigabaitų. Tai labai daug duomenų!
+IoT yra sparčiai auganti technologijų sritis. Apskaičiuota, kad 2020 m. pabaigoje buvo įdiegta ir prie interneto prijungta 30 milijardų IoT įrenginių. Prognozuojama, kad iki 2025 m. IoT įrenginiai surinks beveik 80 zettabaitų duomenų, arba 80 trilijonų gigabaitų. Tai tikrai daug duomenų!
 
-![Grafikas, rodantis aktyvių IoT įrenginių skaičių laikui bėgant, su augimo tendencija nuo mažiau nei 5 milijardų 2015 m. iki daugiau nei 30 milijardų 2025 m.](../../../../../images/connected-iot-devices.svg)
+![Diagrama, kurioje pavaizduotas aktyvių IoT įrenginių skaičius laikui bėgant: nuo mažiau nei 5 milijardų 2015 m. iki daugiau nei 30 milijardų 2025 m.; skaičius nuolat auga](../../../../../images/connected-iot-devices.svg)
 
-✅ Atlikite nedidelį tyrimą: Kiek duomenų, surinktų IoT įrenginių, iš tikrųjų yra naudojama, o kiek yra iššvaistoma? Kodėl tiek daug duomenų yra ignoruojama?
+✅ Šiek tiek pasidomėkite: kokia IoT įrenginių sugeneruotų duomenų dalis iš tikrųjų panaudojama, o kokia – iššvaistoma? Kodėl tiek daug duomenų ignoruojama?
 
-Šie duomenys yra IoT sėkmės pagrindas. Norėdami tapti sėkmingu IoT kūrėju, turite suprasti, kokius duomenis reikia rinkti, kaip juos rinkti, kaip priimti sprendimus remiantis jais ir, jei reikia, kaip naudoti tuos sprendimus sąveikai su fiziniu pasauliu.
+Šie duomenys yra IoT sėkmės pagrindas. Norėdami sėkmingai kurti IoT sprendimus, turite suprasti, kokius duomenis reikia rinkti, kaip juos rinkti, kaip pagal juos priimti sprendimus ir, jei reikia, kaip tuos sprendimus panaudoti sąveikai su fiziniu pasauliu.
 
 ## IoT įrenginiai
 
-**T** IoT reiškia **Daiktus** – įrenginius, kurie sąveikauja su aplinkiniu fiziniu pasauliu, arba rinkdami duomenis iš jutiklių, arba atlikdami realaus pasaulio veiksmus per aktuatorius.
+Raidė **T** santrumpoje IoT reiškia **Things (daiktai)** – tai įrenginiai, sąveikaujantys su juos supančiu fiziniu pasauliu: renkantys jutiklių duomenis arba sukuriantys realaus pasaulio sąveiką vykdikliais.
 
-Įrenginiai, skirti gamybai ar komerciniam naudojimui, pvz., vartotojų fitneso sekimo įrenginiai ar pramoniniai mašinų valdikliai, paprastai yra specialiai sukurti. Jie naudoja specialias grandines, galbūt net specialius procesorius, sukurtus tam tikram užduočių poreikiui, nesvarbu, ar tai būtų pakankamai mažas dydis, kad tilptų ant riešo, ar pakankamai tvirtas, kad veiktų aukštos temperatūros, didelės apkrovos ar didelės vibracijos gamyklos aplinkoje.
+Gamybai ar komerciniam naudojimui skirti įrenginiai, pavyzdžiui, vartotojų aktyvumo stebėjimo apyrankės ar pramoninių įrenginių valdikliai, paprastai gaminami pagal užsakymą. Juose naudojamos specialiai sukurtos plokštės, o kartais net ir procesoriai, pritaikyti konkrečiai užduočiai: pavyzdžiui, kad įrenginys būtų pakankamai mažas ir tilptų ant riešo arba pakankamai patvarus, kad veiktų aukštos temperatūros, didelės apkrovos ar stiprios vibracijos sąlygomis gamykloje.
 
-Kaip kūrėjas, kuris mokosi apie IoT arba kuria įrenginio prototipą, turėsite pradėti nuo kūrėjų rinkinio. Tai yra bendros paskirties IoT įrenginiai, skirti kūrėjams naudoti, dažnai su funkcijomis, kurių nebūtų gamybos įrenginyje, pvz., išoriniais kaiščiais, skirtais prijungti jutiklius ar aktuatorius, aparatinę įrangą, palaikančią derinimą, arba papildomus išteklius, kurie pridėtų nereikalingų išlaidų didelės gamybos metu.
+Jei mokotės apie IoT arba kuriate įrenginio prototipą, pradėti reikės nuo kūrėjų rinkinio. Tai universalūs IoT įrenginiai, skirti kūrėjams; juose dažnai būna funkcijų, kurių nebūtų gamybiniame įrenginyje, pavyzdžiui, išoriniai kontaktai jutikliams ar vykdikliams prijungti, derinimo įranga arba papildomi ištekliai, kurie didelės apimties gamyboje be reikalo padidintų kainą.
 
-Šie kūrėjų rinkiniai paprastai skirstomi į dvi kategorijas – mikrovaldiklius ir vieno plokštės kompiuterius. Jie bus pristatyti čia, o kitame pamokoje bus aptarti išsamiau.
+Šie kūrėjų rinkiniai paprastai skirstomi į dvi kategorijas: mikrovaldiklius ir vienos plokštės kompiuterius. Čia juos trumpai pristatysime, o kitoje pamokoje aptarsime išsamiau.
 
-> 💁 Jūsų telefonas taip pat gali būti laikomas bendros paskirties IoT įrenginiu, turinčiu įmontuotus jutiklius ir aktuatorius, su skirtingomis programomis, naudojančiomis jutiklius ir aktuatorius skirtingais būdais su skirtingomis debesų paslaugomis. Kai kurie IoT mokymai netgi naudoja telefono programėlę kaip IoT įrenginį.
+> 💁 Jūsų telefoną taip pat galima laikyti universaliu IoT įrenginiu su įtaisytais jutikliais ir vykdikliais. Įvairios programėlės skirtingai naudoja jutiklius ir vykdiklius, sąveikaudamos su skirtingomis debesijos paslaugomis. Galite rasti net IoT vadovėlių, kuriuose IoT įrenginiu naudojama telefono programėlė.
 
 ### Mikrovaldikliai
 
-Mikrovaldiklis (taip pat vadinamas MCU, trumpinys nuo mikrovaldiklio vieneto) yra mažas kompiuteris, sudarytas iš:
+Mikrovaldiklis (dar vadinamas MCU (angl. microcontroller unit – mikrovaldiklio įrenginys),) yra mažas kompiuteris, kurį sudaro:
 
-🧠 Vieno ar daugiau centrinio procesoriaus (CPU) – mikrovaldiklio „smegenys“, kurios vykdo jūsų programą
+🧠 vienas arba keli centriniai procesoriai (CPU) – mikrovaldiklio „smegenys“, vykdančios jūsų programą
 
-💾 Atminties (RAM ir programos atminties) – kur saugoma jūsų programa, duomenys ir kintamieji
+💾 atmintis (RAM ir programos atmintis) – joje saugoma programa, duomenys ir kintamieji
 
-🔌 Programuojamų įvesties/išvesties (I/O) jungčių – skirtų bendrauti su išoriniais periferiniais įrenginiais (prijungtais įrenginiais), pvz., jutikliais ir aktuatoriais
+🔌 programuojamos įvesties/išvesties (I/O) jungtys, skirtos ryšiui su išoriniais periferiniais įrenginiais (prijungtais įrenginiais,) pavyzdžiui, jutikliais ir vykdikliais
 
-Mikrovaldikliai paprastai yra nebrangūs kompiuteriniai įrenginiai, kurių vidutinė kaina, naudojama specialiai sukurtoje aparatinėje įrangoje, sumažėja iki maždaug 0,50 USD, o kai kurie įrenginiai kainuoja vos 0,03 USD. Kūrėjų rinkiniai gali prasidėti nuo 4 USD, o kaina kyla, kai pridedama daugiau funkcijų. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), mikrovaldiklio kūrėjų rinkinys iš [Seeed studios](https://www.seeedstudio.com), turintis jutiklius, aktuatorius, WiFi ir ekraną, kainuoja apie 30 USD.
+Mikrovaldikliai paprastai yra nebrangūs skaičiavimo įrenginiai; specialioje aparatinėje įrangoje naudojamų modelių vidutinė kaina sumažėjo iki maždaug JAV$0,50, o kai kurie įrenginiai kainuoja vos 0,03 JAV dolerio. Kūrėjų rinkiniai gali kainuoti vos$0,03 JAV dolerio. Kūrėjų rinkiniai gali kainuoti vos 4 JAV dolerius, o kaina auga pridedant daugiau funkcijų. „$4 JAV dolerius, o kaina auga pridedant daugiau funkcijų. „ [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)“ – mikrovaldiklių kūrėjų rinkinys iš [„Seeed studios“,](https://www.seeedstudio.com) turintis jutiklius, vykdiklius, Wi-Fi ir ekraną, kainuoja apie JAV$30.
 
 ![Wio Terminal](../../../../../translated_images/lt/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 Ieškodami mikrovaldiklių internete, būkite atsargūs ieškodami termino **MCU**, nes tai gali grąžinti daug rezultatų apie „Marvel Cinematic Universe“, o ne mikrovaldiklius.
+> 💁 Ieškodami informacijos apie mikrovaldiklius internete, būkite atsargūs: paieškoje įvedę terminą **MCU** rasite daug informacijos apie „Marvel“ kino visatą, o ne apie mikrovaldiklius.
 
-Mikrovaldikliai yra sukurti vykdyti ribotą skaičių labai specifinių užduočių, o ne būti bendros paskirties kompiuteriais, tokiais kaip PC ar Mac. Išskyrus labai specifinius scenarijus, negalite prijungti monitoriaus, klaviatūros ir pelės ir naudoti jų bendros paskirties užduotims.
+Mikrovaldikliai programuojami atlikti nedaug labai konkrečių užduočių, o ne veikti kaip universalūs kompiuteriai, tokie kaip asmeniniai ar „Mac“ kompiuteriai. Išskyrus labai specifinius atvejus, prie jų negalima prijungti monitoriaus, klaviatūros ir pelės ir naudoti bendrosios paskirties užduotims.
 
-Mikrovaldiklių kūrėjų rinkiniai paprastai turi papildomus įmontuotus jutiklius ir aktuatorius. Dauguma plokščių turės vieną ar daugiau programuojamų LED, kartu su kitais įrenginiais, pvz., standartiniais kištukais, skirtais pridėti daugiau jutiklių ar aktuatorių naudojant įvairių gamintojų ekosistemas arba įmontuotus jutiklius (paprastai populiariausius, pvz., temperatūros jutiklius). Kai kurie mikrovaldikliai turi įmontuotą belaidį ryšį, pvz., „Bluetooth“ ar „WiFi“, arba papildomus mikrovaldiklius plokštėje, kad pridėtų šį ryšį.
+Mikrovaldiklių kūrėjų rinkiniuose paprastai būna papildomų jutiklių ir vykdiklių. Daugumoje plokščių yra vienas ar keli programuojami šviesos diodai ir kiti įrenginiai, pavyzdžiui, standartinės jungtys papildomiems jutikliams ar vykdikliams prijungti, naudojant įvairių gamintojų ekosistemas, arba įtaisyti jutikliai (paprastai populiariausi, pavyzdžiui, temperatūros jutikliai). Kai kuriuose mikrovaldikliuose įtaisytas belaidis ryšys, pavyzdžiui, „Bluetooth“ arba „Wi-Fi“, arba plokštėje yra papildomų mikrovaldiklių, suteikiančių šią galimybę.
 
-> 💁 Mikrovaldikliai paprastai programuojami naudojant C/C++.
+> 💁 Mikrovaldikliai paprastai programuojami C/C++ kalba.
 
-### Vieno plokštės kompiuteriai
+### Vienos plokštės kompiuteriai
 
-Vieno plokštės kompiuteris yra mažas kompiuterinis įrenginys, turintis visus pilno kompiuterio elementus vienoje mažoje plokštėje. Tai yra įrenginiai, kurių specifikacijos yra artimos staliniams ar nešiojamiesiems kompiuteriams, veikia pilna operacinė sistema, tačiau yra mažesni, naudoja mažiau energijos ir yra žymiai pigesni.
+Vienos plokštės kompiuteris – mažas skaičiavimo įrenginys, kurio visi pilnaverčio kompiuterio komponentai yra vienoje mažoje plokštėje. Jo techninės savybės panašios į stalinio ar nešiojamojo PC arba „Mac“ kompiuterio, jis veikia su visa operacine sistema, tačiau yra mažesnis, naudoja mažiau energijos ir kainuoja gerokai pigiau.
 
-![Raspberry Pi 4](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
+![„Raspberry Pi 4“](../../../../../translated_images/lt/raspberry-pi-4.fd4590d308c3d456.webp)
 
-„Raspberry Pi“ yra vienas populiariausių vieno plokštės kompiuterių.
+„Raspberry Pi“ yra vienas populiariausių vienos plokštės kompiuterių.
 
-Kaip ir mikrovaldiklis, vieno plokštės kompiuteriai turi CPU, atmintį ir įvesties/išvesties kaiščius, tačiau jie turi papildomų funkcijų, pvz., grafikos lustą, leidžiantį prijungti monitorius, garso išvestis ir USB prievadus, skirtus prijungti klaviatūras, peles ir kitus standartinius USB įrenginius, pvz., internetines kameras ar išorinę atmintį. Programos saugomos SD kortelėse arba kietuosiuose diskuose kartu su operacine sistema, o ne atminties lustu, įmontuotu į plokštę.
+Kaip ir mikrovaldikliai, vienos plokštės kompiuteriai turi CPU, atmintį ir įvesties/išvesties kontaktus, tačiau turi ir papildomų funkcijų, pavyzdžiui, grafikos lustą monitoriui prijungti, garso išvestis ir USB prievadus klaviatūrai, pelei bei kitiems įprastiems USB įrenginiams, tokiems kaip internetinės kameros ar išoriniai kaupikliai, prijungti. Programos kartu su operacine sistema saugomos SD kortelėse arba standžiuosiuose diskuose, o ne į plokštę įmontuotame atminties luste.
 
-> 🎓 Vieno plokštės kompiuterį galite laikyti mažesne, pigesne PC ar Mac versija, kurią skaitote dabar, su papildomais GPIO (bendros paskirties įvesties/išvesties) kaiščiais, skirtais sąveikai su jutikliais ir aktuatoriais.
+> 🎓 Vienos plokštės kompiuterį galite įsivaizduoti kaip mažesnę ir pigesnę PC ar „Mac“ kompiuterio, kuriuo skaitote šį tekstą, versiją su papildomais GPIO (bendrosios paskirties įvesties/išvesties) kontaktais, skirtais sąveikai su jutikliais ir vykdikliais.
 
-Vieno plokštės kompiuteriai yra pilnai funkcionalūs kompiuteriai, todėl juos galima programuoti bet kuria kalba. IoT įrenginiai paprastai programuojami naudojant Python.
+Vienos plokštės kompiuteriai yra pilnaverčiai kompiuteriai, todėl juos galima programuoti bet kuria kalba. IoT įrenginiai paprastai programuojami „Python“ kalba.
 
 ### Aparatinės įrangos pasirinkimas likusioms pamokoms
 
-Visos vėlesnės pamokos apima užduotis, naudojant IoT įrenginį sąveikai su fiziniu pasauliu ir komunikacijai su debesimi. Kiekviena pamoka palaiko 3 įrenginių pasirinkimus – Arduino (naudojant Seeed Studios Wio Terminal), arba vieno plokštės kompiuterį, fizinį įrenginį (Raspberry Pi 4) arba virtualų vieno plokštės kompiuterį, veikiantį jūsų PC ar Mac.
+Visose tolesnėse pamokose yra užduočių, kuriose IoT įrenginys naudojamas sąveikai su fiziniu pasauliu ir ryšiui su debesija užmegzti. Kiekvienoje pamokoje galima rinktis iš 3 įrenginių: „Arduino“ (su „Seeed Studios Wio Terminal“), vienos plokštės kompiuterį – arba fizinį įrenginį („Raspberry Pi 4“) – arba virtualų vienos plokštės kompiuterį, veikiantį jūsų PC ar „Mac“ kompiuteryje.
 
-Apie aparatinę įrangą, reikalingą visoms užduotims atlikti, galite perskaityti [aparatinės įrangos vadove](../../../hardware.md).
+Apie aparatinę įrangą, kurios reikės visoms užduotims atlikti, galite perskaityti [aparatinės įrangos vadove](../../../hardware.md).
 
-> 💁 Jums nereikia pirkti jokios IoT aparatinės įrangos, kad atliktumėte užduotis, viską galite atlikti naudodami virtualų vieno plokštės kompiuterį.
+> 💁 Užduotims atlikti nereikia pirkti jokios IoT aparatinės įrangos – viską galite atlikti naudodami virtualų vienos plokštės kompiuterį.
 
-Kokį aparatinės įrangos variantą pasirinkti, priklauso nuo to, ką turite namuose ar mokykloje, ir kokią programavimo kalbą žinote arba planuojate išmokti. Abu aparatinės įrangos variantai naudos tą pačią jutiklių ekosistemą, todėl, jei pradėsite vieną kelią, galėsite pereiti prie kito, nepakeisdami daugumos rinkinio. Virtualus vieno plokštės kompiuteris bus lygiavertis mokymuisi su Raspberry Pi, o dauguma kodo bus perkeliamas į Pi, jei galiausiai įsigysite įrenginį ir jutiklius.
+Aparatinę įrangą rinkitės patys – tai priklauso nuo to, ką turite namuose ar mokykloje ir kokią programavimo kalbą mokate arba ketinate išmokti. Abiejų tipų aparatinė įranga naudoja tą pačią jutiklių ekosistemą, todėl pradėję vienu būdu galėsite pereiti prie kito ir nepakeisti daugumos rinkinio dalių. Virtualus vienos plokštės kompiuteris prilygs mokymuisi su „Raspberry Pi“; jei vėliau įsigysite įrenginį ir jutiklius, didžiąją dalį kodo galėsite perkelti į „Pi“.
 
-### Arduino kūrėjų rinkinys
+### „Arduino“ kūrėjų rinkinys
 
-Jei jus domina mikrovaldiklių kūrimas, užduotis galite atlikti naudodami Arduino įrenginį. Jums reikės pagrindinių C/C++ programavimo žinių, nes pamokose bus mokoma tik kodo, susijusio su Arduino sistema, naudojamais jutikliais ir aktuatoriais bei bibliotekomis, kurios sąveikauja su debesimi.
+Jei norite išmokti kurti mikrovaldikliams, užduotis galite atlikti naudodami „Arduino“ įrenginį. Jums reikės pagrindinių C/C++ programavimo žinių, nes pamokose bus mokoma tik kodo, susijusio su „Arduino“ sistema, naudojamais jutikliais ir vykdikliais bei su debesija sąveikaujančiomis bibliotekomis.
 
-Užduotims atlikti bus naudojama [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) su [PlatformIO plėtiniu mikrovaldiklių kūrimui](https://platformio.org). Taip pat galite naudoti Arduino IDE, jei turite patirties su šiuo įrankiu, nes instrukcijos nebus pateiktos.
+Užduotims atlikti naudosite [„Visual Studio Code“](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) su [„PlatformIO“ plėtiniu, skirtu mikrovaldiklių kūrimui](https://platformio.org). Jei šį įrankį jau gerai išmanote, galite naudoti ir „Arduino IDE“; instrukcijų jai nepateiksime.
 
-### Vieno plokštės kompiuterio kūrėjų rinkinys
+### Vienos plokštės kompiuterio kūrėjų rinkinys
 
-Jei jus domina IoT kūrimas naudojant vieno plokštės kompiuterius, užduotis galite atlikti naudodami Raspberry Pi arba virtualų įrenginį, veikiantį jūsų PC ar Mac.
+Jei norite mokytis kurti IoT sprendimus naudojant vienos plokštės kompiuterius, užduotis galite atlikti su „Raspberry Pi“ arba virtualiu įrenginiu, veikiančiu jūsų PC ar „Mac“ kompiuteryje.
 
-Jums reikės pagrindinių Python programavimo žinių, nes pamokose bus mokoma tik kodo, susijusio su naudojamais jutikliais ir aktuatoriais bei bibliotekomis, kurios sąveikauja su debesimi.
+Jums reikės pagrindinių „Python“ programavimo žinių, nes pamokose bus mokoma tik kodo, susijusio su naudojamais jutikliais ir vykdikliais bei su debesija sąveikaujančiomis bibliotekomis.
 
-> 💁 Jei norite išmokti programuoti Python, peržiūrėkite šias dvi vaizdo serijas:
+> 💁 Jei norite išmokti programuoti „Python“ kalba, peržiūrėkite šias dvi vaizdo įrašų serijas:
 >
-> * [Python pradedantiesiems](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Daugiau Python pradedantiesiems](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [„Python“ pradedantiesiems](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
+> * [Daugiau „Python“ pradedantiesiems](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Užduotims atlikti bus naudojama [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
+Užduotims atlikti naudosite [„Visual Studio Code“.](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Jei naudojate Raspberry Pi, galite arba paleisti Pi naudodami pilną Raspberry Pi OS darbalaukio versiją ir visą kodavimą atlikti tiesiogiai Pi, naudodami [Raspberry Pi OS versiją VS Code](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), arba paleisti Pi kaip „be galvos“ įrenginį ir koduoti iš savo PC ar Mac, naudodami VS Code su [Remote SSH plėtiniu](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn), kuris leidžia prisijungti prie Pi ir redaguoti, derinti bei vykdyti kodą taip, tarsi koduotumėte tiesiogiai jame.
+Jei naudojate „Raspberry Pi“, galite paleisti „Pi“ su pilnąja „Raspberry Pi OS“ darbalaukio versija ir programuoti tiesiai jame naudodami [„Raspberry Pi OS“ skirtą „VS Code“ versiją](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn), arba paleisti „Pi“ kaip įrenginį be ekrano ir programuoti iš savo PC ar „Mac“ kompiuterio, naudodami „VS Code“ su plėtiniu [„Remote SSH“](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) , kuris leidžia prisijungti prie „Pi“ ir redaguoti, derinti bei vykdyti kodą taip, tarsi programuotumėte tiesiai jame.
 
-Jei naudojate virtualų įrenginį, koduosite tiesiogiai savo kompiuteryje. Vietoj jutiklių ir aktuatorių naudosite įrankį, kuris simuliuos šią aparatinę įrangą, pateikdamas jutiklių reikšmes, kurias galite apibrėžti, ir ekrane rodydamas aktuatorių rezultatus.
+Jei pasirinksite virtualų įrenginį, programuosite tiesiai savo kompiuteryje. Užuot naudoję jutiklius ir vykdiklius, naudosite įrankį šiai aparatinei įrangai imituoti: galėsite nustatyti jutiklių reikšmes, o vykdiklių rezultatai bus rodomi ekrane.
 
 ## Įrenginio paruošimas
 
-Prieš pradėdami programuoti savo IoT įrenginį,
-💁 Jei dar neturite įrenginio, peržiūrėkite [aparatinės įrangos vadovą](../../../hardware.md), kuris padės nuspręsti, kokį įrenginį naudoti ir kokią papildomą aparatinę įrangą reikia įsigyti. Jums nereikia pirkti aparatinės įrangos, nes visi projektai gali būti vykdomi virtualioje aplinkoje.
-Šios instrukcijos apima nuorodas į trečiųjų šalių svetaines, susijusias su įranga ar įrankiais, kuriuos naudosite. Tai užtikrina, kad visada turėsite naujausias instrukcijas įvairiems įrankiams ir įrangai.
+Prieš pradėdami programuoti IoT įrenginį, turėsite šiek tiek jį paruošti. Vadovaukitės toliau pateiktomis instrukcijomis, atitinkančiomis naudojamą įrenginį.
 
-Peržiūrėkite atitinkamą vadovą, kad nustatytumėte savo įrenginį ir užbaigtumėte „Hello World“ projektą. Tai bus pirmasis žingsnis kuriant IoT naktinę lemputę per 4 pamokas šioje pradedančiųjų dalyje.
+> 💁 Jei dar neturite įrenginio, skaitykite [aparatinės įrangos vadovą](../../../hardware.md) , kuris padės nuspręsti, kokį įrenginį naudosite ir kokios papildomos aparatinės įrangos reikės įsigyti. Aparatinės įrangos pirkti nebūtina, nes visus projektus galima vykdyti virtualioje aparatinėje įrangoje.
 
-* [Arduino - Wio Terminal](wio-terminal.md)
-* [Vieno plokštės kompiuteris - Raspberry Pi](pi.md)
-* [Vieno plokštės kompiuteris - Virtualus įrenginys](virtual-device.md)
+Šiose instrukcijose pateikiamos nuorodos į trečiųjų šalių svetaines, priklausančias naudojamos aparatinės įrangos ar įrankių kūrėjams. Taip užtikrinama, kad visada vadovausitės naujausiomis įvairių įrankių ir aparatinės įrangos instrukcijomis.
 
-✅ Naudosite VS Code tiek Arduino, tiek vieno plokštės kompiuteriams. Jei dar nesate jo naudoję, daugiau informacijos rasite [VS Code svetainėje](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+Vadovaudamiesi atitinkamu vadovu paruoškite įrenginį ir atlikite projektą „Hello World“. Tai bus pirmasis žingsnis kuriant IoT naktinę lemputę per 4 šios įvadinės dalies pamokas.
+
+* [„Arduino“ – „Wio Terminal“](wio-terminal.md)
+* [Vienos plokštės kompiuteris – „Raspberry Pi“](pi.md)
+* [Vienos plokštės kompiuteris – virtualus įrenginys](virtual-device.md)
+
+✅ Tiek „Arduino“, tiek vienos plokštės kompiuteriams naudosite VS Code. Jei dar nesate jo naudoję, daugiau apie jį skaitykite [VS Code svetainėje](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
 ## IoT taikymo sritys
 
-IoT apima daugybę naudojimo atvejų, suskirstytų į kelias plačias grupes:
+IoT apima daugybę naudojimo atvejų, kuriuos galima suskirstyti į kelias plačias grupes:
 
 * Vartotojų IoT
 * Komercinis IoT
 * Pramoninis IoT
-* Infrastruktūrinis IoT
+* Infrastruktūros IoT
 
-✅ Šiek tiek pasidomėkite: Kiekvienai iš žemiau aprašytų sričių raskite vieną konkretų pavyzdį, kuris nėra pateiktas tekste.
+✅ Šiek tiek pasidomėkite: kiekvienai iš toliau aprašytų sričių raskite po konkretų pavyzdį, kuris nepateiktas tekste.
 
-### Vartotojų IoT
+### Vartotojų daiktų internetas
 
-Vartotojų IoT apima IoT įrenginius, kuriuos vartotojai perka ir naudoja namuose. Kai kurie iš šių įrenginių yra labai naudingi, pavyzdžiui, išmanieji garsiakalbiai, išmaniosios šildymo sistemos ir robotai dulkių siurbliai. Kiti yra abejotini dėl savo naudingumo, pavyzdžiui, balsu valdomi čiaupai, kurių negalite išjungti, nes balsų kontrolė negirdi jūsų per tekančio vandens garsą.
+Vartotojų daiktų internetas – tai daiktų interneto įrenginiai, kuriuos vartotojai perka ir naudoja namuose. Kai kurie iš šių įrenginių yra nepaprastai naudingi, pavyzdžiui, išmanieji garsiakalbiai, išmaniosios šildymo sistemos ir robotai dulkių siurbliai. Kitų nauda kelia abejonių, pavyzdžiui, balsu valdomi čiaupai, kurių paskui negalite išjungti, nes valdymas balsu negirdi jūsų per bėgančio vandens garsą.
 
-Vartotojų IoT įrenginiai suteikia žmonėms galimybę pasiekti daugiau savo aplinkoje, ypač 1 milijardui žmonių, turinčių negalią. Robotai dulkių siurbliai gali užtikrinti švarius grindis žmonėms, turintiems judėjimo problemų, kurie negali patys siurbti, balsu valdomos orkaitės leidžia žmonėms su ribotu regėjimu ar motorine kontrole šildyti orkaites tik balsu, sveikatos stebėjimo įrenginiai leidžia pacientams stebėti lėtines ligas su dažnesniais ir detalesniais atnaujinimais apie jų būklę. Šie įrenginiai tampa tokie įprasti, kad net maži vaikai juos naudoja kasdien, pavyzdžiui, mokiniai, besimokantys nuotoliniu būdu COVID pandemijos metu, nustato laikmačius išmaniuosiuose namų įrenginiuose, kad stebėtų savo mokymosi laiką ar priminimus apie artėjančius pamokų susitikimus.
+Vartotojų daiktų interneto įrenginiai padeda žmonėms daugiau nuveikti savo aplinkoje, ypač milijardui žmonių, turinčių negalią. Robotai dulkių siurbliai gali pasirūpinti švariomis grindimis žmonėms, turintiems judėjimo sunkumų ir negalintiems patiems siurbti, balsu valdomos orkaitės leidžia žmonėms, kurių regėjimas ar motorika riboti, įjungti orkaitę vien balsu, o sveikatos būklės stebėjimo įrenginiai leidžia pacientams patiems stebėti lėtines ligas ir reguliariau gauti išsamesnę informaciją apie savo būklę. Šie įrenginiai tampa tokie įprasti, kad jais kasdien naudojasi net maži vaikai. Pavyzdžiui, per COVID pandemiją nuotoliniu būdu besimokantys mokiniai išmaniųjų namų įrenginiuose nustatydavo laikmačius, padedančius sekti mokyklines užduotis, arba žadintuvus, primenančius apie artėjančias pamokas.
 
-✅ Kokius vartotojų IoT įrenginius turite savo namuose ar su savimi?
+✅ Kokius vartotojų daiktų interneto įrenginius turite su savimi arba namuose?
 
-### Komercinis IoT
+### Komercinis daiktų internetas
 
-Komercinis IoT apima IoT naudojimą darbo vietoje. Biuro aplinkoje gali būti užimtumo jutikliai ir judesio detektoriai, kurie valdo apšvietimą ir šildymą, kad šviesos ir šiluma būtų išjungtos, kai jų nereikia, taip sumažinant išlaidas ir anglies dvideginio emisijas. Gamyklos aplinkoje IoT įrenginiai gali stebėti saugumo pavojus, pavyzdžiui, darbuotojus, nedėvinčius apsauginių šalmų, arba triukšmą, kuris pasiekė pavojingą lygį. Mažmeninėje prekyboje IoT įrenginiai gali matuoti šaldymo įrangos temperatūrą, perspėdami parduotuvės savininką, jei šaldytuvas ar šaldiklis yra už reikiamos temperatūros ribų, arba jie gali stebėti prekes lentynose, nukreipdami darbuotojus papildyti parduotus produktus. Transporto pramonė vis daugiau pasikliauja IoT, kad stebėtų transporto priemonių vietas, sekant kelių naudojimo kilometrus, vairuotojų darbo valandas ir pertraukų laikymąsi arba pranešant darbuotojams, kai transporto priemonė artėja prie depo, kad pasiruoštų pakrovimui ar iškrovimui.
+Komercinis daiktų internetas apima daiktų interneto naudojimą darbo vietoje. Biure gali būti įrengti užimtumo jutikliai ir judesio detektoriai, kurie valdo apšvietimą ir šildymą, kad šviesa ir šildymas būtų išjungti, kai jų nereikia, taip sumažinant išlaidas ir išmetamą anglies dioksido kiekį. Gamykloje daiktų interneto įrenginiai gali stebėti pavojus saugai, pavyzdžiui, ar darbuotojai dėvi apsauginius šalmus arba ar triukšmas nepasiekė pavojingo lygio. Mažmeninėje prekyboje daiktų interneto įrenginiai gali matuoti šaldymo patalpų temperatūrą ir įspėti parduotuvės savininką, jei šaldytuvo ar šaldiklio temperatūra neatitinka reikalavimų, arba stebėti prekes lentynose ir nurodyti darbuotojams papildyti išparduotas atsargas. Transporto sektorius vis dažniau naudojasi daiktų internetu, kad stebėtų transporto priemonių buvimo vietą, fiksuotų nuvažiuotą ridą kelių naudotojo mokesčiams apskaičiuoti, sektų vairuotojų darbo valandas ir pertraukas arba praneštų darbuotojams, kai transporto priemonė artėja prie depo, kad jie galėtų pasiruošti ją pakrauti arba iškrauti.
 
-✅ Kokius komercinius IoT įrenginius turite savo mokykloje ar darbo vietoje?
+✅ Kokius komercinio daiktų interneto įrenginius turite savo mokykloje arba darbo vietoje?
 
-### Pramoninis IoT (IIoT)
+### Pramoninis daiktų internetas (IIoT)
 
-Pramoninis IoT, arba IIoT, apima IoT įrenginių naudojimą mašinų valdymui ir valdymui dideliu mastu. Tai apima daugybę naudojimo atvejų, nuo gamyklų iki skaitmeninės žemdirbystės.
+Pramoninis daiktų internetas, arba IIoT, – tai daiktų interneto įrenginių naudojimas didelio masto įrenginiams valdyti ir prižiūrėti. Jis taikomas įvairiausiose srityse – nuo gamyklų iki skaitmeninio žemės ūkio.
 
-Gamyklos naudoja IoT įrenginius įvairiais būdais. Mašinos gali būti stebimos naudojant kelis jutiklius, kad būtų sekami tokie dalykai kaip temperatūra, vibracija ir sukimosi greitis. Šiuos duomenis galima stebėti, kad mašina būtų sustabdyta, jei ji išeina už tam tikrų tolerancijos ribų - pavyzdžiui, perkaista ir yra išjungta. Šiuos duomenis taip pat galima rinkti ir analizuoti laikui bėgant, kad būtų atliekama numatomoji priežiūra, kur AI modeliai analizuoja duomenis, vedančius į gedimą, ir naudoja juos kitų gedimų prognozavimui prieš jiems įvykstant.
+Gamyklos daiktų interneto įrenginius naudoja įvairiais būdais. Įrenginius galima stebėti keliais jutikliais, fiksuojančiais tokius parametrus kaip temperatūra, vibracija ir sukimosi greitis. Šiuos duomenis galima stebėti, kad įrenginį būtų galima sustabdyti, jei jo veikimo parametrai viršija nustatytas ribas – pavyzdžiui, jei jis perkaista, jis išjungiamas. Duomenis taip pat galima kaupti ir analizuoti laikui bėgant, kad būtų galima atlikti prognozuojamąją techninę priežiūrą: DI modeliai analizuoja iki gedimo surinktus duomenis ir pagal juos numato kitus gedimus dar prieš jiems įvykstant.
 
-Skaitmeninė žemdirbystė yra svarbi, jei planeta nori pamaitinti augančią populiaciją, ypač 2 milijardus žmonių 500 milijonų namų ūkių, kurie išgyvena iš [pragyvenimo žemdirbystės](https://wikipedia.org/wiki/Subsistence_agriculture). Skaitmeninė žemdirbystė gali apimti nuo kelių dolerių vertės jutiklių iki didžiulių komercinių sistemų. Ūkininkas gali pradėti stebėdamas temperatūrą ir naudodamas [auginimo laipsnių dienas](https://wikipedia.org/wiki/Growing_degree-day), kad numatytų, kada derlius bus paruoštas nuimti. Jie gali prijungti dirvožemio drėgmės stebėjimą prie automatizuotų laistymo sistemų, kad augalai gautų tiek vandens, kiek reikia, bet ne daugiau, užtikrinant, kad jų derlius neišdžiūtų, nešvaistant vandens. Ūkininkai netgi žengia dar toliau, naudodami dronus, palydovinius duomenis ir AI, kad stebėtų augalų augimą, ligas ir dirvožemio kokybę didžiulėse žemės ūkio teritorijose.
+Skaitmeninis žemės ūkis svarbus, jei planeta turi išmaitinti augančią populiaciją, ypač 2 milijardus žmonių 500 milijonų namų ūkių, kurie pragyvena iš [natūrinio ūkininkavimo](https://wikipedia.org/wiki/Subsistence_agriculture). Skaitmeninis žemės ūkis gali apimti vos kelis jutiklius, kainuojančius po kelis dolerius, arba didžiules komercines sistemas. Ūkininkas gali pradėti nuo temperatūros stebėjimo ir naudoti [augalų augimo laipsniadienius](https://wikipedia.org/wiki/Growing_degree-day) derliaus nuėmimo laikui prognozuoti. Jis gali susieti dirvožemio drėgmės stebėjimo sistemą su automatizuotu laistymu, kad augalai gautų tiek vandens, kiek reikia, bet ne daugiau – taip jie neišdžius, o vanduo nebus švaistomas. Ūkininkai žengia dar toliau ir naudoja dronus, palydovinius duomenis bei DI, kad stebėtų pasėlių augimą, ligas ir dirvožemio kokybę didžiuliuose dirbamos žemės plotuose.
 
-✅ Kokie kiti IoT įrenginiai galėtų padėti ūkininkams?
+✅ Kokie dar daiktų interneto įrenginiai galėtų padėti ūkininkams?
 
-### Infrastruktūrinis IoT
+### Infrastruktūros daiktų internetas
 
-Infrastruktūrinis IoT apima vietinės ir pasaulinės infrastruktūros, kurią žmonės naudoja kasdien, stebėjimą ir valdymą.
+Infrastruktūros daiktų internetas – tai vietinės ir pasaulinės infrastruktūros, kuria žmonės naudojasi kasdien, stebėjimas ir valdymas.
 
-[Išmanieji miestai](https://wikipedia.org/wiki/Smart_city) yra urbanizuotos teritorijos, kurios naudoja IoT įrenginius, kad rinktų duomenis apie miestą ir naudotų juos miesto veikimui gerinti. Šie miestai paprastai valdomi bendradarbiaujant vietos valdžiai, akademinei bendruomenei ir vietos verslui, stebint ir valdant įvairius dalykus, nuo transporto iki parkavimo ir taršos. Pavyzdžiui, Kopenhagoje, Danijoje, oro tarša yra svarbi vietos gyventojams, todėl ji matuojama, o duomenys naudojami informacijai apie švariausius dviračių ir bėgimo maršrutus teikti.
+[Išmanieji miestai](https://wikipedia.org/wiki/Smart_city) yra miestai, kuriuose daiktų interneto įrenginiais renkami duomenys apie miestą ir naudojami jo veiklai gerinti. Tokie miestai paprastai valdomi bendradarbiaujant vietos valdžios institucijoms, akademinei bendruomenei ir vietos įmonėms; stebimos ir valdomos įvairios sritys – nuo transporto iki automobilių statymo ir taršos. Pavyzdžiui, Kopenhagos (Danija) gyventojams svarbi oro tarša, todėl ji matuojama, o duomenys naudojami informacijai apie švariausius dviračių ir bėgiojimo maršrutus pateikti.
 
-[Išmanieji elektros tinklai](https://wikipedia.org/wiki/Smart_grid) leidžia geriau analizuoti elektros poreikį, rinkdami naudojimo duomenis individualių namų lygiu. Šie duomenys gali padėti priimti sprendimus šalies lygiu, įskaitant tai, kur statyti naujas elektrines, ir asmeniniu lygiu, suteikiant vartotojams įžvalgų apie tai, kiek elektros jie naudoja, kada ją naudoja, ir netgi pasiūlymus, kaip sumažinti išlaidas, pavyzdžiui, įkraunant elektrinius automobilius naktį.
+[Išmanieji elektros tinklai](https://wikipedia.org/wiki/Smart_grid) leidžia geriau analizuoti elektros energijos paklausą, nes renkami duomenys apie suvartojimą atskiruose namuose. Šie duomenys gali padėti priimti sprendimus valstybės mastu, pavyzdžiui, kur statyti naujas elektrines, o asmeniniu lygmeniu suteikti vartotojams įžvalgų apie tai, kiek elektros jie suvartoja, kada ją naudoja, ir net pasiūlymų, kaip sumažinti išlaidas, pavyzdžiui, elektromobilius įkrauti naktį.
 
-✅ Jei galėtumėte pridėti IoT įrenginius, kad matuotų ką nors jūsų gyvenamojoje vietoje, ką tai būtų?
+✅ Jei galėtumėte savo gyvenamojoje vietovėje įrengti daiktų interneto įrenginius bet kam matuoti, ką pasirinktumėte?
 
-## IoT įrenginių pavyzdžiai, kuriuos galite turėti aplink save
+## Daiktų interneto įrenginių, kuriuos galite turėti aplink save, pavyzdžiai
 
-Būtumėte nustebinti, kiek IoT įrenginių turite aplink save. Rašau tai iš namų ir turiu šiuos įrenginius, prijungtus prie interneto su išmaniosiomis funkcijomis, tokiomis kaip programėlių valdymas, balsų kontrolė arba galimybė siųsti duomenis į mano telefoną:
+Nustebtumėte sužinoję, kiek daug daiktų interneto įrenginių yra aplink jus. Rašau iš namų, o šie įrenginiai prijungti prie interneto ir turi išmaniųjų funkcijų, pavyzdžiui, juos galima valdyti programėle ar balsu arba jie gali siųsti duomenis į mano telefoną:
 
 * Keli išmanieji garsiakalbiai
 * Šaldytuvas, indaplovė, orkaitė ir mikrobangų krosnelė
-* Elektros monitorius saulės baterijoms
-* Išmanieji kištukai
-* Vaizdo durų skambutis ir apsaugos kameros
-* Išmanusis termostatas su keliais išmaniais kambario jutikliais
+* Saulės baterijų elektros energijos stebėjimo įrenginys
+* Išmanieji kištukiniai lizdai
+* Vaizdo skambutis prie durų ir apsaugos kameros
+* Išmanusis termostatas su keliais išmaniaisiais kambario jutikliais
 * Garažo durų atidarytuvas
 * Namų pramogų sistemos ir balsu valdomi televizoriai
 * Šviestuvai
-* Fitneso ir sveikatos stebėjimo įrenginiai
+* Fizinio aktyvumo ir sveikatos stebėjimo įrenginiai
 
-Visi šie įrenginiai turi jutiklius ir/arba aktuatorius ir yra prijungti prie interneto. Galiu iš savo telefono sužinoti, ar mano garažo durys yra atidarytos, ir paprašyti išmaniojo garsiakalbio jas uždaryti. Galiu netgi nustatyti laikmatį, kad jei jos vis dar atidarytos naktį, jos užsidarytų automatiškai. Kai skamba mano durų skambutis, galiu iš savo telefono matyti, kas yra prie durų, kad ir kur būčiau pasaulyje, ir kalbėtis su jais per garsiakalbį ir mikrofoną, įmontuotą į durų skambutį. Galiu stebėti savo gliukozės kiekį kraujyje, širdies ritmą ir miego modelius, ieškodamas duomenų modelių, kad pagerinčiau savo sveikatą. Galiu valdyti savo šviestuvus per debesiją ir sėdėti tamsoje, kai nutrūksta interneto ryšys.
+Visų šių tipų įrenginiai turi jutiklius ir/arba vykdiklius bei palaiko ryšį su internetu. Telefonu galiu patikrinti, ar garažo durys atidarytos, ir paprašyti išmaniojo garsiakalbio jas uždaryti. Galiu net nustatyti laikmatį, kad durys automatiškai užsidarytų, jei naktį vis dar būtų atidarytos. Kai suskamba durų skambutis, galiu telefonu pamatyti, kas atėjo, kad ir kurioje pasaulio vietoje būčiau, ir pasikalbėti su atėjusiuoju per skambutyje įmontuotą garsiakalbį bei mikrofoną. Galiu stebėti gliukozės kiekį kraujyje, širdies ritmą ir miego ypatumus, ieškodamas duomenų dėsningumų, kurie padėtų pagerinti sveikatą. Galiu valdyti šviesas per debesiją ir sėdėti tamsoje, kai nutrūksta interneto ryšys.
 
 ---
 
 ## 🚀 Iššūkis
 
-Išvardinkite kuo daugiau IoT įrenginių, kuriuos turite savo namuose, mokykloje ar darbo vietoje – jų gali būti daugiau, nei manote!
+Išvardykite kuo daugiau daiktų interneto įrenginių, esančių jūsų namuose, mokykloje arba darbo vietoje – jų gali būti daugiau, nei manote!
 
-## Po paskaitos testas
+## Testas po paskaitos
 
-[Po paskaitos testas](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Testas po paskaitos](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
 ## Apžvalga ir savarankiškas mokymasis
 
-Pasidomėkite vartotojų IoT projektų privalumais ir nesėkmėmis. Peržiūrėkite naujienų svetaines, ieškodami straipsnių apie tai, kada projektai nepavyko, pavyzdžiui, privatumo problemos, techninės įrangos gedimai ar problemos, susijusios su ryšio trūkumu.
+Pasidomėkite vartotojų daiktų interneto projektų nauda ir nesėkmėmis. Naujienų svetainėse paieškokite straipsnių apie atvejus, kai kažkas nepavyko, pavyzdžiui, dėl privatumo pažeidimų, aparatinės įrangos problemų ar ryšio trūkumo.
 
 Keletas pavyzdžių:
 
-* Peržiūrėkite Twitter paskyrą **[Internet of Sh*t](https://twitter.com/internetofshit)** *(įspėjimas dėl keiksmažodžių)*, kur rasite gerų vartotojų IoT nesėkmių pavyzdžių.
-* [c|net - Mano Apple Watch išgelbėjo mano gyvybę: 5 žmonės dalijasi savo istorijomis](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT technikas prisipažino šnipinėjęs klientų kamerų vaizdus metų metus](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(įspėjimas dėl nepageidaujamo vojerizmo)*
+* Peržiūrėkite „Twitter“ paskyrą **[Internet of Sh*t](https://twitter.com/internetofshit)** *(įspėjimas dėl keiksmažodžių)* joje rasite gerų vartotojų daiktų interneto nesėkmių pavyzdžių.
+* [c|net – „Mano Apple Watch išgelbėjo man gyvybę“: 5 žmonės pasakoja savo istorijas](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net – ADT technikas prisipažino daugelį metų šnipinėjęs klientų kamerų transliacijas](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(įspėjimas – nesuderintas vojerizmas)*
 
 ## Užduotis
 
-[Tyrinėkite IoT projektą](assignment.md)
+[Išnagrinėkite daiktų interneto projektą](assignment.md)
 
 ---
 
-**Atsakomybės atsisakymas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

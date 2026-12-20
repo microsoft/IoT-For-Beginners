@@ -1,68 +1,68 @@
-# Capturează o imagine - Wio Terminal
+# Capturați o imagine - Wio Terminal
 
-În această parte a lecției, vei adăuga o cameră la Wio Terminal și vei captura imagini cu aceasta.
+În această parte a lecției, veți adăuga o cameră la Wio Terminal și veți captura imagini cu aceasta.
 
 ## Hardware
 
 Wio Terminal are nevoie de o cameră.
 
-Camera pe care o vei folosi este un [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Aceasta este o cameră de 2 megapixeli bazată pe senzorul de imagine OV2640. Comunică printr-o interfață SPI pentru a captura imagini și folosește I2C pentru a configura senzorul.
+Camera pe care o veți folosi este o [ArduCam Mini 2MP Plus](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/). Este o cameră de 2 megapixeli bazată pe senzorul de imagine OV2640. Comunică printr-o interfață SPI pentru a captura imagini și folosește I<sup>2</sup>C pentru a configura senzorul.
 
-## Conectează camera
+## Conectați camera
 
-ArduCam nu are un socket Grove, ci se conectează la magistralele SPI și I2C prin intermediul pinilor GPIO de pe Wio Terminal.
+ArduCam nu are o mufă Grove; în schimb, se conectează atât la magistrala SPI, cât și la magistrala I<sup>2</sup>C prin pinii GPIO de pe Wio Terminal.
 
-### Sarcină - conectează camera
+### Sarcină - conectați camera
 
-Conectează camera.
+Conectați camera.
 
 ![Un senzor ArduCam](../../../../../translated_images/ro/arducam.20e4e4cbb2682965.webp)
 
-1. Pinii de la baza ArduCam trebuie conectați la pinii GPIO de pe Wio Terminal. Pentru a găsi mai ușor pinii corecți, atașează autocolantul pentru pini GPIO care vine cu Wio Terminal în jurul pinilor:
+1. Pinii de la baza ArduCam trebuie conectați la pinii GPIO de pe Wio Terminal. Pentru a găsi mai ușor pinii potriviți, atașați în jurul pinilor autocolantul cu pinii GPIO livrat împreună cu Wio Terminal:
 
-    ![Wio Terminal cu autocolantul pentru pini GPIO](../../../../../translated_images/ro/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
+    ![Wio Terminal cu autocolantul pentru pinii GPIO aplicat](../../../../../translated_images/ro/wio-terminal-pin-sticker.b90b1535937b84bd.webp)
 
-1. Folosind fire jumper, realizează următoarele conexiuni:
+1. Folosiți fire jumper pentru a realiza următoarele conexiuni:
 
-    | Pin ArduCAM | Pin Wio Terminal | Descriere                                |
-    | ----------- | ---------------- | ---------------------------------------- |
-    | CS          | 24 (SPI_CS)      | Selectare cip SPI                        |
-    | MOSI        | 19 (SPI_MOSI)    | Ieșire controler SPI, Intrare periferică |
-    | MISO        | 21 (SPI_MISO)    | Intrare controler SPI, Ieșire periferică |
-    | SCK         | 23 (SPI_SCLK)    | Ceas serial SPI                          |
-    | GND         | 6 (GND)          | Masă - 0V                                |
-    | VCC         | 4 (5V)           | Alimentare 5V                            |
-    | SDA         | 3 (I2C1_SDA)     | Date serial I2C                          |
-    | SCL         | 5 (I2C1_SCL)     | Ceas serial I2C                          |
+    | Pin ArduCAM | Pin Wio Terminal | Descriere                             |
+    | ----------- | ---------------- | --------------------------------------- |
+    | CS          | 24 (SPI_CS)      | Selectare cip SPI                         |
+    | MOSI        | 19 (SPI_MOSI)    | Ieșire controler SPI, intrare periferic |
+    | MISO        | 21 (SPI_MISO)    | Intrare controler SPI, ieșire periferic |
+    | SCK         | 23 (SPI_SCLK)    | Ceas serial SPI                        |
+    | GND         | 6 (GND)          | Masă - 0 V                             |
+    | VCC         | 4 (5V)           | Alimentare de 5V                         |
+    | SDA         | 3 (I2C1_SDA)     | I<sup>2</sup>Date seriale C              |
+    | SCL         | 5 (I2C1_SCL)     | I<sup>2</sup>Ceas serial C             |
 
     ![Wio Terminal conectat la ArduCam cu fire jumper](../../../../../translated_images/ro/arducam-wio-terminal-connections.a4d5a4049bdb5ab8.webp)
 
-    Conexiunile GND și VCC furnizează o alimentare de 5V pentru ArduCam. Aceasta funcționează la 5V, spre deosebire de senzorii Grove care funcționează la 3V. Această alimentare provine direct de la conexiunea USB-C care alimentează dispozitivul.
+    Conexiunile GND și VCC asigură alimentarea ArduCam la 5V. Aceasta funcționează la 5V, spre deosebire de senzorii Grove, care funcționează la 3V. Alimentarea provine direct de la conexiunea USB-C care alimentează dispozitivul.
 
-    > 💁 Pentru conexiunea SPI, etichetele pinilor de pe ArduCam și numele pinilor Wio Terminal folosiți în cod încă utilizează convenția veche de denumire. Instrucțiunile din această lecție vor folosi noua convenție de denumire, cu excepția cazurilor în care numele pinilor sunt utilizate în cod.
+    > 💁 Pentru conexiunea SPI, etichetele pinilor de pe ArduCam și numele pinilor Wio Terminal folosite în cod utilizează în continuare convenția de denumire veche. Instrucțiunile din această lecție vor folosi convenția de denumire nouă, cu excepția cazurilor în care numele pinilor sunt folosite în cod.
 
-1. Acum poți conecta Wio Terminal la computerul tău.
+1. Acum puteți conecta Wio Terminal la computer.
 
-## Programează dispozitivul pentru a se conecta la cameră
+## Programați dispozitivul pentru a se conecta la cameră
 
-Wio Terminal poate fi acum programat pentru a utiliza camera ArduCAM atașată.
+Acum se poate programa Wio Terminal pentru a utiliza camera ArduCAM conectată.
 
-### Sarcină - programează dispozitivul pentru a se conecta la cameră
+### Sarcină - programați dispozitivul pentru a se conecta la cameră
 
-1. Creează un proiect nou pentru Wio Terminal folosind PlatformIO. Denumește acest proiect `fruit-quality-detector`. Adaugă cod în funcția `setup` pentru a configura portul serial.
+1. Creați un proiect Wio Terminal complet nou folosind PlatformIO. Denumiți acest proiect `fruit-quality-detector`. Adăugați cod în funcția `setup` pentru a configura portul serial.
 
-1. Adaugă cod pentru a te conecta la WiFi, cu datele tale de autentificare WiFi într-un fișier numit `config.h`. Nu uita să adaugi bibliotecile necesare în fișierul `platformio.ini`.
+1. Adăugați codul pentru a vă conecta la WiFi, folosind datele de conectare WiFi dintr-un fișier numit `config.h`. Nu uitați să adăugați bibliotecile necesare în fișierul `platformio.ini` .
 
-1. Biblioteca ArduCam nu este disponibilă ca bibliotecă Arduino care poate fi instalată din fișierul `platformio.ini`. În schimb, va trebui să fie instalată din sursă de pe pagina lor GitHub. Poți obține aceasta fie:
+1. Biblioteca ArduCam nu este disponibilă ca bibliotecă Arduino care poate fi instalată din fișierul `platformio.ini` . În schimb, trebuie instalată din sursă, de pe pagina lor GitHub. O puteți obține în oricare dintre următoarele moduri:
 
-    * Clonând repo-ul de la [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
-    * Accesând repo-ul pe GitHub la [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) și descărcând codul ca zip din butonul **Code**
+    * Clonând depozitul de la [https://github.com/ArduCAM/Arduino.git](https://github.com/ArduCAM/Arduino.git)
+    * Accesând depozitul de pe GitHub la [github.com/ArduCAM/Arduino](https://github.com/ArduCAM/Arduino) și descărcând codul ca fișier zip din butonul **Cod** .
 
-1. Ai nevoie doar de folderul `ArduCAM` din acest cod. Copiază întregul folder în folderul `lib` din proiectul tău.
+1. Aveți nevoie doar de folderul `ArduCAM` din acest cod. Copiați întregul folder în folderul `lib` din proiectul dvs.
 
-    > ⚠️ Întregul folder trebuie copiat, astfel încât codul să fie în `lib/ArduCam`. Nu copia doar conținutul folderului `ArduCam` în folderul `lib`, ci copiază întregul folder.
+    > ⚠️ Trebuie copiat întregul folder, astfel încât codul să se afle în `lib/ArduCam`. Nu copiați doar conținutul folderului `ArduCam` în folderul `lib` , ci copiați întregul folder.
 
-1. Codul bibliotecii ArduCam funcționează pentru mai multe tipuri de camere. Tipul de cameră pe care dorești să-l folosești este configurat folosind flag-uri de compilator - acest lucru menține biblioteca construită cât mai mică posibil prin eliminarea codului pentru camerele pe care nu le folosești. Pentru a configura biblioteca pentru camera OV2640, adaugă următoarele la sfârșitul fișierului `platformio.ini`:
+1. Codul bibliotecii ArduCam funcționează cu mai multe tipuri de camere. Tipul camerei pe care doriți să o folosiți se configurează cu ajutorul indicatorilor de compilare - astfel biblioteca compilată rămâne cât mai mică, eliminând codul pentru camerele pe care nu le folosiți. Pentru a configura biblioteca pentru camera OV2640, adăugați următoarele la sfârșitul fișierului `platformio.ini` :
 
     ```ini
     build_flags =
@@ -70,12 +70,12 @@ Wio Terminal poate fi acum programat pentru a utiliza camera ArduCAM atașată.
         -DOV2640_CAM
     ```
 
-    Acest lucru setează 2 flag-uri de compilator:
+    Aceasta setează 2 indicatori de compilare:
 
-      * `ARDUCAM_SHIELD_V2` pentru a informa biblioteca că camera este pe o placă Arduino, cunoscută ca shield.
-      * `OV2640_CAM` pentru a informa biblioteca să includă doar cod pentru camera OV2640.
+      * `ARDUCAM_SHIELD_V2` to tell the library the camera is on an Arduino board, known as a shield.
+      * `OV2640_CAM` to tell the library to only include code for the OV2640 camera
 
-1. Adaugă un fișier header în folderul `src` numit `camera.h`. Acesta va conține cod pentru a comunica cu camera. Adaugă următorul cod în acest fișier:
+1. Adăugați un fișier antet în folderul `src` numit `camera.h`. Acesta va conține codul de comunicare cu camera. Adăugați următorul cod în acest fișier:
 
     ```cpp
     #pragma once
@@ -240,9 +240,9 @@ Wio Terminal poate fi acum programat pentru a utiliza camera ArduCAM atașată.
     };
     ```
 
-    Acesta este un cod de nivel scăzut care configurează camera folosind bibliotecile ArduCam și extrage imaginile atunci când este necesar folosind magistrala SPI. Acest cod este foarte specific pentru ArduCam, așa că nu trebuie să te îngrijorezi de cum funcționează în acest moment.
+    Acesta este un cod de nivel scăzut care configurează camera folosind bibliotecile ArduCam și extrage imaginile atunci când este necesar, folosind magistrala SPI. Codul este specific modelului ArduCam, așa că nu trebuie să vă faceți griji deocamdată în privința modului în care funcționează.
 
-1. În `main.cpp`, adaugă următorul cod sub celelalte declarații `include` pentru a include acest fișier nou și pentru a crea o instanță a clasei camera:
+1. În `main.cpp`, adăugați următorul cod sub celelalte instrucțiuni `include` pentru a include acest fișier nou și a crea o instanță a clasei camerei:
 
     ```cpp
     #include "camera.h"
@@ -250,9 +250,9 @@ Wio Terminal poate fi acum programat pentru a utiliza camera ArduCAM atașată.
     Camera camera = Camera(JPEG, OV2640_640x480);
     ```
 
-    Acest lucru creează o `Camera` care salvează imaginile ca JPEG-uri la o rezoluție de 640x480. Deși sunt suportate rezoluții mai mari (până la 3280x2464), clasificatorul de imagini funcționează pe imagini mult mai mici (227x227), așa că nu este nevoie să capturezi și să trimiți imagini mai mari.
+    Acesta creează o `Camera` care salvează imaginile ca JPEG la o rezoluție de 640 pe 480. Deși sunt acceptate și rezoluții mai mari (până la 3280x2464), clasificatorul de imagini funcționează cu imagini mult mai mici (227x227) așadar nu este nevoie să capturați și să trimiteți imagini mai mari.
 
-1. Adaugă următorul cod sub acesta pentru a defini o funcție care configurează camera:
+1. Adăugați codul următor dedesubt pentru a defini o funcție care configurează camera:
 
     ```cpp
     void setupCamera()
@@ -270,33 +270,33 @@ Wio Terminal poate fi acum programat pentru a utiliza camera ArduCAM atașată.
     }
     ```
 
-    Această funcție `setupCamera` începe prin a configura pinul de selectare a cipului SPI (`PIN_SPI_SS`) ca fiind ridicat, făcând din Wio Terminal controlerul SPI. Apoi pornește magistralele I2C și SPI. În final, inițializează clasa camerei, care configurează setările senzorului camerei și se asigură că totul este conectat corect.
+    Această funcție `setupCamera` începe prin a configura pinul de selectare a cipului SPI (`PIN_SPI_SS`) la nivel ridicat, desemnând Wio Terminal drept controler SPI. Apoi pornește magistralele I<sup>2</sup>C și SPI. În cele din urmă, inițializează clasa camerei, care configurează setările senzorului camerei și verifică dacă totul este conectat corect.
 
-1. Apelează această funcție la sfârșitul funcției `setup`:
+1. Apelați această funcție la sfârșitul funcției `setup` :
 
     ```cpp
     setupCamera();
     ```
 
-1. Construiește și încarcă acest cod și verifică ieșirea din monitorul serial. Dacă vezi `Error setting up the camera!`, verifică cablajul pentru a te asigura că toate cablurile conectează pinii corecți de pe ArduCam la pinii GPIO corecți de pe Wio Terminal și că toate firele jumper sunt bine fixate.
+1. Compilați și încărcați acest cod, apoi verificați rezultatul în monitorul serial. Dacă vedeți `Error setting up the camera!` verificați cablajul pentru a vă asigura că toate cablurile conectează pinii corecți de pe ArduCam la pinii GPIO corecți de pe Wio Terminal și că toate firele jumper sunt bine fixate.
 
-## Capturează o imagine
+## Capturați o imagine
 
-Wio Terminal poate fi acum programat pentru a captura o imagine atunci când un buton este apăsat.
+Acum se poate programa Wio Terminal pentru a captura o imagine la apăsarea unui buton.
 
-### Sarcină - capturează o imagine
+### Sarcină - capturați o imagine
 
-1. Microcontrolerele rulează codul tău continuu, așa că nu este ușor să declanșezi ceva precum realizarea unei fotografii fără a reacționa la un senzor. Wio Terminal are butoane, așa că camera poate fi configurată să fie declanșată de unul dintre butoane. Adaugă următorul cod la sfârșitul funcției `setup` pentru a configura butonul C (unul dintre cele trei butoane de sus, cel mai apropiat de comutatorul de alimentare).
+1. Microcontrolerele execută codul încontinuu, așa că nu este ușor să declanșați o acțiune precum fotografierea fără a reacționa la un senzor. Wio Terminal are butoane, astfel încât camera poate fi configurată să fie declanșată de unul dintre ele. Adăugați următorul cod la sfârșitul funcției `setup` pentru a configura butonul C (unul dintre cele trei butoane din partea de sus, cel mai apropiat de comutatorul de alimentare).
 
-    ![Butonul C de sus, cel mai apropiat de comutatorul de alimentare](../../../../../translated_images/ro/wio-terminal-c-button.73df3cb1c1445ea0.webp)
+    ![Butonul C din partea de sus, cel mai apropiat de comutatorul de alimentare](../../../../../translated_images/ro/wio-terminal-c-button.73df3cb1c1445ea0.webp)
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-    Modul `INPUT_PULLUP` inversează practic un semnal de intrare. De exemplu, în mod normal, un buton ar trimite un semnal scăzut când nu este apăsat și un semnal ridicat când este apăsat. Când este setat la `INPUT_PULLUP`, trimite un semnal ridicat când nu este apăsat și un semnal scăzut când este apăsat.
+    Modul `INPUT_PULLUP` inversează, în esență, o intrare. De exemplu, în mod normal, un buton trimite un semnal de nivel scăzut când nu este apăsat și un semnal de nivel ridicat când este apăsat. Când este setat la `INPUT_PULLUP`, acesta trimite un semnal de nivel ridicat când nu este apăsat și un semnal de nivel scăzut când este apăsat.
 
-1. Adaugă o funcție goală pentru a răspunde la apăsarea butonului înainte de funcția `loop`:
+1. Adăugați o funcție goală care să răspundă la apăsarea butonului, înaintea funcției `loop` :
 
     ```cpp
     void buttonPressed()
@@ -305,7 +305,7 @@ Wio Terminal poate fi acum programat pentru a captura o imagine atunci când un 
     }
     ```
 
-1. Apelează această funcție în metoda `loop` când butonul este apăsat:
+1. Apelați această funcție în metoda `loop` atunci când este apăsat butonul:
 
     ```cpp
     void loop()
@@ -320,11 +320,11 @@ Wio Terminal poate fi acum programat pentru a captura o imagine atunci când un 
     }
     ```
 
-    Acest cod verifică dacă butonul este apăsat. Dacă este apăsat, funcția `buttonPressed` este apelată, iar bucla întârzie 2 secunde. Acest lucru permite timp pentru ca butonul să fie eliberat, astfel încât o apăsare lungă să nu fie înregistrată de două ori.
+    Această cheie verifică dacă butonul este apăsat. Dacă este apăsat, se apelează funcția `buttonPressed` , iar bucla așteaptă 2 secunde. Astfel se acordă timp pentru eliberarea butonului, ca o apăsare prelungită să nu fie înregistrată de două ori.
 
-    > 💁 Butonul de pe Wio Terminal este setat la `INPUT_PULLUP`, așa că trimite un semnal ridicat când nu este apăsat și un semnal scăzut când este apăsat.
+    > 💁 The button on the Wio Terminal is set to `INPUT_PULLUP`, so send a high signal when not pressed, and a low signal when pressed.
 
-1. Adaugă următorul cod în funcția `buttonPressed`:
+1. Adăugați următorul cod în funcția `buttonPressed` :
 
     ```cpp
     camera.startCapture();
@@ -346,11 +346,11 @@ Wio Terminal poate fi acum programat pentru a captura o imagine atunci când un 
     }
     ```
 
-    Acest cod începe capturarea camerei apelând `startCapture`. Hardware-ul camerei nu funcționează returnând datele atunci când le soliciți, ci trimiți o instrucțiune pentru a începe capturarea, iar camera va lucra în fundal pentru a captura imaginea, a o converti într-un JPEG și a o stoca într-un buffer local pe camera însăși. Apelul `captureReady` verifică apoi dacă capturarea imaginii s-a terminat.
+    Acest cod începe capturarea imaginii cu ajutorul apelului `startCapture`. Hardware-ul camerei nu funcționează returnând datele atunci când le solicitați; în schimb, trimiteți o instrucțiune pentru a începe capturarea, iar camera lucrează în fundal pentru a captura imaginea, a o converti în JPEG și a o stoca într-un buffer local din camera însăși. Apelul `captureReady` verifică apoi dacă s-a încheiat capturarea imaginii.
 
-    Odată ce capturarea s-a terminat, datele imaginii sunt copiate din buffer-ul de pe cameră într-un buffer local (un array de octeți) cu apelul `readImageToBuffer`. Lungimea buffer-ului este apoi trimisă la monitorul serial.
+    Once the capture has finished, the image data is copied from the buffer on the camera into a local buffer (array of bytes) with the `readImageToBuffer` call. The length of the buffer is then sent to the serial monitor.
 
-1. Construiește și încarcă acest cod și verifică ieșirea pe monitorul serial. De fiecare dată când apeși butonul C, o imagine va fi capturată și vei vedea dimensiunea imaginii trimisă la monitorul serial.
+1. Compilați și încărcați acest cod, apoi verificați rezultatul în monitorul serial. De fiecare dată când apăsați butonul C, se va captura o imagine și veți vedea dimensiunea imaginii trimisă către monitorul serial.
 
     ```output
     Connecting to WiFi..
@@ -361,32 +361,32 @@ Wio Terminal poate fi acum programat pentru a captura o imagine atunci când un 
     Image read to buffer with length 11272
     ```
 
-    Imaginile diferite vor avea dimensiuni diferite. Acestea sunt comprimate ca JPEG-uri, iar dimensiunea unui fișier JPEG pentru o rezoluție dată depinde de ceea ce este în imagine.
+    Imaginile diferite vor avea dimensiuni diferite. Acestea sunt comprimate ca JPEG, iar dimensiunea unui fișier JPEG pentru o anumită rezoluție depinde de conținutul imaginii.
 
-> 💁 Poți găsi acest cod în folderul [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal).
+> 💁 Puteți găsi acest cod în folderul [code-camera/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-camera/wio-terminal) .
 
-😀 Ai capturat cu succes imagini cu Wio Terminal.
+😀 Ați capturat cu succes imagini cu Wio Terminal.
 
-## Opțional - verifică imaginile camerei folosind un card SD
+## Opțional - verificați imaginile camerei folosind un card SD
 
-Cel mai simplu mod de a vedea imaginile capturate de cameră este să le scrii pe un card SD în Wio Terminal și apoi să le vizualizezi pe computerul tău. Realizează acest pas dacă ai un card microSD de rezervă și un slot pentru card microSD pe computerul tău sau un adaptor.
+Cel mai simplu mod de a vedea imaginile capturate de cameră este să le scrieți pe un card SD în Wio Terminal și apoi să le vizualizați pe computer. Efectuați acest pas dacă aveți un card microSD de rezervă și computerul dvs. are un slot pentru card microSD sau dacă aveți un adaptor.
 
-Wio Terminal suportă doar carduri microSD de până la 16GB. Dacă ai un card SD mai mare, acesta nu va funcționa.
+Wio Terminal acceptă doar carduri microSD cu o capacitate de până la 16GB. Dacă aveți un card SD mai mare, acesta nu va funcționa.
 
-### Sarcină - verifică imaginile camerei folosind un card SD
+### Sarcină - verificați imaginile camerei folosind un card SD
 
-1. Formatează un card microSD ca FAT32 sau exFAT folosind aplicațiile relevante de pe computerul tău (Disk Utility pe macOS, File Explorer pe Windows sau folosind instrumente de linie de comandă pe Linux).
+1. Formatați un card microSD ca FAT32 sau exFAT folosind aplicația corespunzătoare de pe computer (Disk Utility pe macOS, File Explorer pe Windows sau instrumente de linie de comandă pe Linux)
 
-1. Introdu cardul microSD în slotul de sub comutatorul de alimentare. Asigură-te că este complet introdus până când face clic și rămâne în poziție; poate fi necesar să-l împingi folosind o unghie sau un instrument subțire.
+1. Introduceți cardul microSD în slotul aflat imediat sub comutatorul de alimentare. Împingeți-l până la capăt, până când se fixează cu un clic și rămâne în poziție; poate fi nevoie să îl împingeți cu unghia sau cu o unealtă subțire.
 
-1. Adaugă următoarele declarații `include` în partea de sus a fișierului `main.cpp`:
+1. Adăugați următoarele instrucțiuni include la începutul fișierului `main.cpp` :
 
     ```cpp
     #include "SD/Seeed_SD.h"
     #include <Seeed_FS.h>
     ```
 
-1. Adaugă următoarea funcție înainte de funcția `setup`:
+1. Adăugați următoarea funcție înaintea funcției `setup` :
 
     ```cpp
     void setupSDCard()
@@ -400,13 +400,13 @@ Wio Terminal suportă doar carduri microSD de până la 16GB. Dacă ai un card S
 
     Aceasta configurează cardul SD folosind magistrala SPI.
 
-1. Apelează această funcție din funcția `setup`:
+1. Apelați această funcție din funcția `setup` :
 
     ```cpp
     setupSDCard();
     ```
 
-1. Adaugă următorul cod deasupra funcției `buttonPressed`:
+1. Adăugați următorul cod deasupra funcției `buttonPressed` :
 
     ```cpp
     int fileNum = 1;
@@ -426,11 +426,11 @@ Wio Terminal suportă doar carduri microSD de până la 16GB. Dacă ai un card S
     }
     ```
 
-    Aceasta definește o variabilă globală pentru numărul fișierului. Aceasta este utilizată pentru numele fișierelor de imagine, astfel încât să poată fi capturate mai multe imagini cu nume de fișiere incrementate - `1.jpg`, `2.jpg` și așa mai departe.
+    Aceasta definește o variabilă globală pentru numărul de fișiere. Este folosită pentru numele fișierelor imagine, astfel încât să poată fi capturate mai multe imagini cu nume de fișiere care se incrementează - `1.jpg`, `2.jpg` și așa mai departe.
 
-    Apoi definește funcția `saveToSDCard`, care primește un buffer de date de tip octet și lungimea buffer-ului. Se creează un nume de fișier folosind numărul fișierului, iar numărul fișierului este incrementat pentru următorul fișier. Datele binare din buffer sunt apoi scrise în fișier.
+    It then defines the `saveToSDCard` that takes a buffer of byte data, and the length of the buffer. A file name is created using the file count, and the file count is incremented ready for the next file. The binary data from the buffer is then written to the file.
 
-1. Apelează funcția `saveToSDCard` din funcția `buttonPressed`. Apelul ar trebui să fie **înainte** ca buffer-ul să fie șters:
+1. Apelați funcția `saveToSDCard` din funcția `buttonPressed` . Apelul trebuie să fie **înainte ca** bufferul să fie șters:
 
     ```cpp
     Serial.print("Image read to buffer with length ");
@@ -441,7 +441,7 @@ Wio Terminal suportă doar carduri microSD de până la 16GB. Dacă ai un card S
     delete(buffer);
     ```
 
-1. Construiește și încarcă acest cod și verifică ieșirea pe monitorul serial. De fiecare dată când apeși butonul C, o imagine va fi capturată și salvată pe cardul SD.
+1. Compilați și încărcați acest cod, apoi verificați rezultatul în monitorul serial. De fiecare dată când apăsați butonul C, se va captura o imagine și se va salva pe cardul SD.
 
     ```output
     Connecting to WiFi..
@@ -454,13 +454,15 @@ Wio Terminal suportă doar carduri microSD de până la 16GB. Dacă ai un card S
     Image written to file 2.jpg
     ```
 
-1. Oprește alimentarea cardului microSD și scoate-l împingându-l ușor și eliberându-l, iar acesta va ieși. Poate fi necesar să folosești un instrument subțire pentru a face acest lucru. Conectează cardul microSD la computerul tău pentru a vizualiza imaginile.
+1. Opriți alimentarea cardului microSD și scoateți-l împingându-l ușor înăuntru și eliberându-l; acesta va ieși. Poate fi nevoie să folosiți o unealtă subțire. Introduceți cardul microSD în computer pentru a vizualiza imaginile.
 
-    ![O imagine a unei banane capturată folosind ArduCam](../../../../../translated_images/ro/banana-arducam.be1b32d4267a8194.webp)
-💁 Poate fi nevoie de câteva imagini pentru ca balansul de alb al camerei să se ajusteze. Vei observa acest lucru pe baza culorii imaginilor capturate, primele câteva pot părea cu o culoare nepotrivită. Poți rezolva întotdeauna acest lucru modificând codul pentru a captura câteva imagini care sunt ignorate în funcția `setup`.
+    ![O fotografie cu o banană, capturată cu ArduCam](../../../../../translated_images/ro/banana-arducam.be1b32d4267a8194.webp)
 
+    > 💁 Este posibil să fie nevoie de câteva imagini pentru ca balansul de alb al camerei să se ajusteze. Veți observa acest lucru după culoarea imaginilor capturate; primele câteva pot avea culori incorecte. Puteți oricând să rezolvați această problemă modificând codul pentru a captura câteva imagini care sunt ignorate în funcția `setup` .
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

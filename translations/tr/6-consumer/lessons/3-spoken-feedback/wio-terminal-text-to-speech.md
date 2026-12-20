@@ -1,14 +1,14 @@
-# Metinden Sese - Wio Terminal
+# Metni konuşmaya dönüştürme - Wio Terminal
 
-Bu dersin bu bölümünde, metni sese dönüştürerek sesli geri bildirim sağlayacaksınız.
+Dersin bu bölümünde, sesli geri bildirim sağlamak için metni konuşmaya dönüştüreceksiniz.
 
-## Metinden Sese
+## Metni konuşmaya dönüştürme
 
-Bir önceki derste konuşmayı metne dönüştürmek için kullandığınız konuşma hizmetleri SDK'sı, metni tekrar sese dönüştürmek için de kullanılabilir.
+Son derste konuşmayı metne dönüştürmek için kullandığınız konuşma hizmetleri SDK'sı, metni yeniden konuşmaya dönüştürmek için de kullanılabilir.
 
-## Ses Listesi Almak
+## Seslerin listesini alma
 
-Konuşma talep ederken, kullanılacak sesi belirtmeniz gerekir çünkü konuşma, çeşitli farklı sesler kullanılarak oluşturulabilir. Her dil, farklı seslerden oluşan bir yelpazeyi destekler ve her dil için desteklenen seslerin listesini konuşma hizmetleri SDK'sından alabilirsiniz. Ancak, mikrodenetleyicilerin sınırlamaları burada devreye giriyor - metinden sese hizmetleri tarafından desteklenen seslerin listesini almak için yapılan çağrı, 77KB'den büyük bir JSON belgesidir ve bu, Wio Terminal tarafından işlenemeyecek kadar büyüktür. Yazım sırasında, tam liste 215 ses içeriyor ve her biri aşağıdaki gibi bir JSON belgesiyle tanımlanıyor:
+Konuşma isteğinde bulunurken kullanılacak sesi belirtmeniz gerekir; çünkü konuşma çeşitli farklı sesler kullanılarak üretilebilir. Her dil bir dizi farklı sesi destekler ve her dil için desteklenen seslerin listesini konuşma hizmetleri SDK'sından alabilirsiniz. Mikrodenetleyicilerin sınırlamaları burada devreye giriyor: Metni konuşmaya dönüştürme hizmetlerinin desteklediği seslerin listesini alma çağrısı, Wio Terminal'in işleyemeyeceği kadar büyük, 77 KB'tan fazla boyutta bir JSON belgesidir. Yazım sırasında tam liste, her biri aşağıdakine benzer bir JSON belgesiyle tanımlanan 215 ses içeriyor:
 
 ```json
 {
@@ -33,32 +33,32 @@ Konuşma talep ederken, kullanılacak sesi belirtmeniz gerekir çünkü konuşma
 }
 ```
 
-Bu JSON, birden fazla ses stiline sahip olan **Aria** sesi içindir. Metni sese dönüştürürken gereken tek şey, `en-US-AriaNeural` gibi kısa isimdir.
+Bu JSON, **Aria** sesi içindir; bu sesin birden çok ses stili vardır. Metni konuşmaya dönüştürürken gereken tek şey kısa addır, `en-US-AriaNeural`.
 
-Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullandığınız dil için ses listesini almak ve bunu Wio Terminal'den çağırmak için biraz daha sunucusuz kod yazmanız gerekecek. Kodunuz daha sonra listedeki uygun bir sesi, örneğin bulduğu ilk sesi seçebilir.
+Mikrodenetleyicinizde bu listenin tamamını indirip çözümlemek yerine, kullandığınız dilin ses listesini almak için sunucusuz kod yazmanız ve bu kodu Wio Terminal'inizden çağırmanız gerekir. Kodunuz daha sonra listeden uygun bir ses seçebilir; örneğin bulduğu ilk sesi kullanabilir.
 
-### Görev - Ses Listesi Almak için Sunucusuz Bir Fonksiyon Oluşturun
+### Görev - ses listesi almak için sunucusuz bir işlev oluşturma
 
-1. VS Code'da `smart-timer-trigger` projenizi açın ve sanal ortamın etkinleştirildiğinden emin olarak terminali açın. Değilse, terminali kapatıp yeniden oluşturun.
+1. Şunu açın: `smart-timer-trigger` VS Code'daki projenizi açın ve sanal ortamın etkin olduğundan emin olarak terminali açın. Etkin değilse terminali kapatıp yeniden oluşturun.
 
-1. `local.settings.json` dosyasını açın ve konuşma API anahtarı ve konumu için ayarları ekleyin:
+1. Şunu açın: `local.settings.json` dosyasına konuşma API anahtarı ve konum için ayarları ekleyin:
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    `<key>` kısmını konuşma hizmeti kaynağınızın API anahtarıyla değiştirin. `<location>` kısmını ise konuşma hizmeti kaynağını oluşturduğunuz konumla değiştirin.
+    Şunun yerine: `<key>` konuşma hizmeti kaynağınızın API anahtarını yazın. Şunun yerine: `<location>` konuşma hizmeti kaynağını oluştururken kullandığınız konumu yazın.
 
-1. Bu uygulamaya `get-voices` adında yeni bir HTTP tetikleyici eklemek için, VS Code terminalinde fonksiyon uygulaması projesinin kök klasöründen aşağıdaki komutu çalıştırın:
+1. Bu uygulamaya şu adlı yeni bir HTTP tetikleyicisi ekleyin: `get-voices` VS Code terminalinde, işlev uygulaması projesinin kök klasöründeyken aşağıdaki komutu kullanın:
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    Bu, `get-voices` adında bir HTTP tetikleyici oluşturacaktır.
+    Bu işlem, şu adlı bir HTTP tetikleyicisi oluşturur: `get-voices`.
 
-1. `get-voices` klasöründeki `__init__.py` dosyasının içeriğini aşağıdakiyle değiştirin:
+1. Şunun içeriğini değiştirin: `__init__.py` dosyasını `get-voices` klasöründe aşağıdakiyle değiştirin:
 
     ```python
     import json
@@ -89,13 +89,13 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    Bu kod, sesleri almak için bir HTTP isteği yapar. Bu ses listesi, tüm diller için sesleri içeren büyük bir JSON bloğudur, bu nedenle istek gövdesinde iletilen dil için sesler filtrelenir, ardından kısa isim çıkarılır ve bir JSON listesi olarak döndürülür. Metni sese dönüştürmek için gereken değer kısa isimdir, bu nedenle yalnızca bu değer döndürülür.
+    Bu kod, sesleri almak için uç noktaya bir HTTP isteği gönderir. Ses listesi, tüm dillerin seslerini içeren büyük bir JSON bloğudur. Bu nedenle, istek gövdesinde iletilen dilin sesleri filtrelenir ve ardından kısa adları ayıklanıp JSON listesi olarak döndürülür. Metni konuşmaya dönüştürmek için gereken değer kısa ad olduğundan yalnızca bu değer döndürülür.
 
-    > 💁 Gerekirse, yalnızca istediğiniz sesleri seçmek için filtreyi değiştirebilirsiniz.
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    Bu, verilerin boyutunu yazım sırasında 77KB'den, çok daha küçük bir JSON belgesine indirir. Örneğin, ABD sesleri için bu 408 bayttır.
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. Fonksiyon uygulamanızı yerel olarak çalıştırın. Daha sonra bunu, `text-to-timer` HTTP tetikleyicinizi test ettiğiniz gibi bir araç (örneğin curl) kullanarak çağırabilirsiniz. Dilinizi bir JSON gövdesi olarak ilettiğinizden emin olun:
+1. İşlev uygulamanızı yerel olarak çalıştırın. Ardından, `text-to-timer` HTTP tetikleyicinizi test ettiğiniz şekilde curl gibi bir araç kullanarak çağırabilirsiniz. Dilinizi JSON gövdesi olarak ilettiğinizden emin olun:
 
     ```json
     {
@@ -103,25 +103,25 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     }
     ```
 
-    `<language>` kısmını dilinizle değiştirin, örneğin `en-GB` veya `zh-CN`.
+    Şunun yerine: `<language>` dilinizi yazın; örneğin `en-GB`veya `zh-CN`.
 
-> 💁 Bu kodu [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) klasöründe bulabilirsiniz.
+> Bu kodu şu klasörde bulabilirsiniz: [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) klasörü.
 
-### Görev - Wio Terminal'inizden Sesi Alın
+### Görev - sesi Wio Terminal'inizden alma
 
-1. `smart-timer` projenizi VS Code'da açın (henüz açık değilse).
+1. Şunu açın: `smart-timer` VS Code'daki projeyi, zaten açık değilse açın.
 
-1. `config.h` başlık dosyasını açın ve fonksiyon uygulamanızın URL'sini ekleyin:
+1. Şunu açın: `config.h` başlık dosyasına işlev uygulamanızın URL'sini ekleyin:
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` kısmını, fonksiyon uygulamanızdaki `get-voices` HTTP tetikleyicisinin URL'siyle değiştirin. Bu, `TEXT_TO_TIMER_FUNCTION_URL` değeriyle aynı olacaktır, ancak `text-to-timer` yerine `get-voices` fonksiyon adını içerecektir.
+    Şunun yerine: `<URL>` şunun URL'sini yazın: `get-voices` işlev uygulamanızdaki HTTP tetikleyicisi. Bu URL, şu değerle aynı olacaktır: `TEXT_TO_TIMER_FUNCTION_URL`, ancak işlev adı `get-voices` yerine `text-to-timer`.
 
-1. `src` klasöründe `text_to_speech.h` adında yeni bir dosya oluşturun. Bu, metni sese dönüştürmek için bir sınıf tanımlamak için kullanılacaktır.
+1. klasöründe yeni bir dosya oluşturun ve dosyaya şu adı verin: `src` klasöründe şu adlı `text_to_speech.h`dosya. Bu dosya, metni konuşmaya dönüştürecek bir sınıf tanımlamak için kullanılacaktır.
 
-1. Yeni `text_to_speech.h` dosyasının en üstüne aşağıdaki include yönergelerini ekleyin:
+1. Yeni dosyanın en üstüne aşağıdaki include yönergelerini ekleyin: `text_to_speech.h` dosyası:
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     #include "speech_to_text.h"
     ```
 
-1. Bu yönergelerin altına, uygulamanın geri kalanında kullanılabilecek bir örnekle birlikte `TextToSpeech` sınıfını bildiren aşağıdaki kodu ekleyin:
+1. Bunun altına, aşağıdaki kodu ekleyerek `TextToSpeech` sınıfını ve uygulamanın geri kalanında kullanılabilecek bir örneğini tanımlayın:
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     TextToSpeech textToSpeech;
     ```
 
-1. Fonksiyon uygulamanızı çağırmak için bir WiFi istemcisi bildirmeniz gerekir. Sınıfın `private` bölümüne aşağıdakileri ekleyin:
+1. İşlev uygulamanızı çağırmak için bir WiFi istemcisi tanımlamanız gerekir. Aşağıdakileri `private` bölümüne ekleyin:
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `private` bölümüne, seçilen ses için bir alan ekleyin:
+1. bölümünde `private` seçilen ses için bir alan ekleyin:
 
     ```cpp
     String _voice;
     ```
 
-1. `public` bölümüne, ilk sesi alacak bir `init` fonksiyonu ekleyin:
+1. bölümüne `public` ekleyin: `init` ilk sesi alacak bir işlev
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     }
     ```
 
-1. Sesleri almak için, dile sahip bir JSON belgesinin fonksiyon uygulamasına gönderilmesi gerekir. Bu JSON belgesini oluşturmak için `init` fonksiyonuna aşağıdaki kodu ekleyin:
+1. Sesleri almak için dil bilgisini içeren bir JSON belgesinin işlev uygulamasına gönderilmesi gerekir. Bu JSON belgesini oluşturmak için aşağıdaki kodu `init` işlevine ekleyin:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     serializeJson(doc, body);
     ```
 
-1. Ardından bir `HTTPClient` oluşturun ve JSON belgesini göndererek fonksiyon uygulamasını çağırın:
+1. Ardından bir `HTTPClient`oluşturun; sonra JSON belgesini göndererek işlev uygulamasından sesleri almak için bunu kullanın:
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Bunun altına, yanıt kodunu kontrol eden ve eğer 200 (başarılı) ise ses listesini çıkaran, listeden ilk sesi alan kodu ekleyin:
+1. Bunun altına, yanıt kodunu kontrol eden ve 200 ise (başarılı)ses listesini ayıklayıp listedeki ilk sesi alan kodu ekleyin:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     }
     ```
 
-1. Bunun ardından, HTTP istemci bağlantısını sonlandırın:
+1. Bundan sonra HTTP istemci bağlantısını kapatın:
 
     ```cpp
     httpClient.end();
     ```
 
-1. `main.cpp` dosyasını açın ve bu yeni başlık dosyasını dahil etmek için en üste aşağıdaki include yönergesini ekleyin:
+1. Şunu açın: `main.cpp` dosyasına gidin ve bu yeni başlık dosyasını eklemek için en üste aşağıdaki include yönergesini ekleyin:
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. `setup` fonksiyonunda, `speechToText.init();` çağrısının altına, `TextToSpeech` sınıfını başlatmak için aşağıdakileri ekleyin:
+1. işlevinde, `setup` çağrısının altına `speechToText.init();`başlatmak için aşağıdakileri ekleyin: `TextToSpeech` sınıfını:
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden test edin. Fonksiyon uygulamanızın çalıştığından emin olun.
+1. Bu kodu derleyin, Wio Terminal'inize yükleyin ve seri monitör üzerinden test edin. İşlev uygulamanızın çalıştığından emin olun.
 
-    Fonksiyon uygulamasından döndürülen mevcut seslerin listesini ve seçilen sesi göreceksiniz.
+    İşlev uygulamasından döndürülen kullanılabilir seslerin listesini ve seçilen sesi göreceksiniz.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@ Bu listenin tamamını mikrodenetleyicinize indirip çözümlemek yerine, kullan
     Ready.
     ```
 
-## Metni Sese Dönüştürmek
+## Metni konuşmaya dönüştürme
 
-Kullanılacak bir ses elde ettikten sonra, bu ses metni sese dönüştürmek için kullanılabilir. Sesleri dönüştürürken aynı bellek sınırlamaları geçerlidir, bu nedenle ses, ReSpeaker üzerinden çalınmak üzere SD karta yazılmalıdır.
+Kullanılacak bir sesiniz olduğunda, bu sesi metni konuşmaya dönüştürmek için kullanabilirsiniz. Seslerdeki bellek sınırlamaları, konuşmayı metne dönüştürürken de geçerlidir. Bu nedenle, ReSpeaker üzerinden çalınmaya hazır olması için konuşmayı bir SD karta yazmanız gerekir.
 
-> 💁 Bu projedeki önceki derslerde, mikrofondan alınan konuşmayı depolamak için flash bellek kullandınız. Bu ders, Seeed ses kütüphanelerini kullanarak SD karttan ses çalmanın daha kolay olması nedeniyle bir SD kart kullanır.
+> 💁 Bu projedeki önceki derslerde, mikrofondan alınan konuşmayı depolamak için flash bellek kullanmıştınız. Bu derste SD kart kullanılıyor; çünkü Seeed ses kitaplıklarıyla karttan ses çalmak daha kolaydır.
 
-Dikkate alınması gereken başka bir sınırlama daha vardır: konuşma hizmetinden alınan mevcut ses verileri ve Wio Terminal'in desteklediği formatlar. Tam bilgisayarların aksine, mikrodenetleyiciler için ses kütüphaneleri destekledikleri ses formatlarında çok sınırlı olabilir. Örneğin, ReSpeaker üzerinden ses çalabilen Seeed Arduino Audio kütüphanesi yalnızca 44.1KHz örnekleme hızında sesi destekler. Azure konuşma hizmetleri bir dizi formatta ses sağlayabilir, ancak bunların hiçbiri bu örnekleme hızını kullanmaz; yalnızca 8KHz, 16KHz, 24KHz ve 48KHz sağlar. Bu, sesin 44.1KHz'ye yeniden örneklenmesi gerektiği anlamına gelir; bu, özellikle bellek açısından Wio Terminal'in sahip olduğundan daha fazla kaynağa ihtiyaç duyar.
+Dikkate alınması gereken başka bir sınırlama da konuşma hizmetindeki kullanılabilir ses verileri ve Wio Terminal'in desteklediği biçimlerdir. Tam boyutlu bilgisayarların aksine, mikrodenetleyiciler için ses kitaplıkları destekledikleri ses biçimleri bakımından çok sınırlı olabilir. Örneğin, ReSpeaker üzerinden ses çalabilen Seeed Arduino Audio kitaplığı yalnızca 44,1 KHz örnekleme hızındaki sesi destekler. Azure konuşma hizmetleri çeşitli biçimlerde ses sağlayabilir, ancak bunların hiçbiri bu örnekleme hızını kullanmaz; yalnızca 8 KHz, 16 KHz, 24 KHz ve 48 KHz sağlarlar. Bu, sesin 44,1 KHz'e yeniden örneklenmesi gerektiği anlamına gelir. Bu işlem, özellikle bellek açısından, Wio Terminal'in sahip olduğundan daha fazla kaynak gerektirir.
 
-Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağrısı yoluyla alınıyorsa, sunucusuz kod kullanmak genellikle daha iyidir. Wio Terminal, dönüştürülecek metni ileten bir sunucusuz fonksiyonu çağırabilir ve sunucusuz fonksiyon hem konuşma hizmetini çağırarak metni sese dönüştürebilir hem de sesi gerekli örnekleme hızına yeniden örnekleyebilir. Daha sonra sesi, Wio Terminal'in SD karta kaydetmesi ve ReSpeaker üzerinden çalması için gereken formatta döndürebilir.
+Bunun gibi verileri işlemek gerektiğinde, özellikle veriler bir web çağrısıyla alınıyorsa, genellikle sunucusuz kod kullanmak daha iyidir. Wio Terminal, dönüştürülecek metni ileterek sunucusuz bir işlevi çağırabilir; sunucusuz işlev de hem metni konuşmaya dönüştürmek için konuşma hizmetini çağırabilir hem de sesi gereken örnekleme hızına yeniden örnekleyebilir. Ardından sesi Wio Terminal'in SD karta kaydedip ReSpeaker üzerinden çalmak için ihtiyaç duyduğu biçimde geri gönderebilir.
 
-### Görev - Metni Sese Dönüştürmek için Sunucusuz Bir Fonksiyon Oluşturun
+### Görev - metni konuşmaya dönüştürmek için sunucusuz bir işlev oluşturma
 
-1. VS Code'da `smart-timer-trigger` projenizi açın ve sanal ortamın etkinleştirildiğinden emin olarak terminali açın. Değilse, terminali kapatıp yeniden oluşturun.
+1. Şunu açın: `smart-timer-trigger` VS Code'daki projenizi açın ve sanal ortamın etkin olduğundan emin olarak terminali açın. Etkin değilse terminali kapatıp yeniden oluşturun.
 
-1. Bu uygulamaya `text-to-speech` adında yeni bir HTTP tetikleyici eklemek için, VS Code terminalinde fonksiyon uygulaması projesinin kök klasöründen aşağıdaki komutu çalıştırın:
+1. Bu uygulamaya şu adlı yeni bir HTTP tetikleyicisi ekleyin: `text-to-speech` VS Code terminalinde, işlev uygulaması projesinin kök klasöründeyken aşağıdaki komutu kullanın:
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    Bu, `text-to-speech` adında bir HTTP tetikleyici oluşturacaktır.
+    Bu işlem, şu adlı bir HTTP tetikleyicisi oluşturur: `text-to-speech`.
 
-1. [librosa](https://librosa.org) Pip paketi, sesi yeniden örneklemek için işlevlere sahiptir, bu nedenle bunu `requirements.txt` dosyasına ekleyin:
+1. Pip [librosa](https://librosa.org) paketinde sesi yeniden örneklemeye yönelik işlevler bulunur; bu nedenle aşağıdakini `requirements.txt` dosyasına ekleyin:
 
     ```sh
     librosa
     ```
 
-    Eklendikten sonra, VS Code terminalinden aşağıdaki komutu kullanarak Pip paketlerini yükleyin:
+    Bunu ekledikten sonra, VS Code terminalinde aşağıdaki komutu kullanarak Pip paketlerini yükleyin:
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Linux, Raspberry Pi OS dahil, kullanıyorsanız, aşağıdaki komutla `libsndfile` yüklemeniz gerekebilir:
+    > ⚠️ Raspberry Pi OS dahil Linux kullanıyorsanız, `libsndfile` paketini aşağıdaki komutla yüklemeniz gerekebilir:
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. Metni sese dönüştürmek için, konuşma API anahtarını doğrudan kullanamazsınız; bunun yerine, bir erişim jetonu talep etmeniz gerekir. Bu talep, API anahtarını kullanarak kimlik doğrulaması yapar. `text-to-speech` klasöründeki `__init__.py` dosyasını açın ve içindeki tüm kodu aşağıdakiyle değiştirin:
+1. Metni konuşmaya dönüştürmek için konuşma API anahtarını doğrudan kullanamazsınız. Bunun yerine, erişim belirteci isteğini doğrulamak için API anahtarını kullanarak bir erişim belirteci istemeniz gerekir. Şunu açın: `__init__.py` dosyasını `text-to-speech` klasöründen alın ve içindeki tüm kodu aşağıdakilerle değiştirin:
 
     ```python
     import io
@@ -313,7 +313,7 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
         return str(response.text)
     ```
 
-    Bu, ayarlardan okunacak konum ve konuşma anahtarı için sabitler tanımlar. Daha sonra, konuşma hizmeti için bir erişim jetonu alacak `get_access_token` fonksiyonunu tanımlar.
+    Bu kod, ayarlardan okunacak konum ve konuşma anahtarı için sabitleri tanımlar. Ardından, konuşma hizmeti için bir erişim belirteci alacak `get_access_token` işlevini tanımlar.
 
 1. Bu kodun altına aşağıdakileri ekleyin:
 
@@ -352,11 +352,11 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    Bu, metni sese dönüştüren HTTP tetikleyiciyi tanımlar. Dönüştürülecek metni, dili ve sesi istekle gönderilen JSON gövdesinden çıkarır, konuşmayı talep etmek için biraz SSML oluşturur ve ardından erişim jetonunu kullanarak ilgili REST API'yi çağırır. Bu REST API çağrısı, 16-bit, 48KHz mono WAV dosyası olarak kodlanmış sesi döndürür; bu, `playback_format` değerine göre REST API çağrısına gönderilir.
+    Bu kod, metni konuşmaya dönüştüren HTTP tetikleyicisini tanımlar. İstek için ayarlanan JSON gövdesinden dönüştürülecek metni, dili ve sesi ayıklar; konuşma isteğinde bulunmak için SSML oluşturur ve ardından erişim belirtecini kullanarak kimlik doğrulaması yapıp ilgili REST API'yi çağırır. Bu REST API çağrısı, 16 bit, 48 KHz, mono WAV dosyası olarak kodlanmış sesi döndürür. Bu biçim, REST API çağrısına gönderilen `playback_format`değeriyle belirtilir.
 
-    Daha sonra bu ses, `librosa` tarafından 48KHz örnekleme hızından 44.1KHz örnekleme hızına yeniden örneklenir ve ardından bu ses, döndürülen bir ikili tamponda saklanır.
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. Fonksiyon uygulamanızı yerel olarak çalıştırın veya buluta dağıtın. Daha sonra bunu, `text-to-timer` HTTP tetikleyicinizi test ettiğiniz gibi bir araç (örneğin curl) kullanarak çağırabilirsiniz. Dil, ses ve metni JSON gövdesi olarak ilettiğinizden emin olun:
+1. İşlev uygulamanızı yerel olarak çalıştırın veya buluta dağıtın. Ardından, `text-to-timer` HTTP tetikleyicinizi test ettiğiniz şekilde curl gibi bir araç kullanarak çağırabilirsiniz. Dil, ses ve metni JSON gövdesi olarak ilettiğinizden emin olun:
 
     ```json
     {
@@ -366,9 +366,9 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
     }
     ```
 
-    `<language>` kısmını dilinizle değiştirin, örneğin `en-GB` veya `zh-CN`. `<voice>` kısmını kullanmak istediğiniz sesle değiştirin. `<text>` kısmını ise sese dönüştürmek istediğiniz metinle değiştirin. Çıktıyı bir dosyaya kaydedebilir ve WAV dosyalarını çalabilen herhangi bir ses oynatıcıyla çalabilirsiniz.
+    Şunun yerine: `<language>` dilinizi yazın; örneğin `en-GB`veya `zh-CN`. Şunun yerine: `<voice>` kullanmak istediğiniz sesi yazın. Şunun yerine: `<text>` konuşmaya dönüştürmek istediğiniz metni yazın. Çıktıyı bir dosyaya kaydedebilir ve WAV dosyalarını çalabilen herhangi bir ses oynatıcıyla dinleyebilirsiniz.
 
-    Örneğin, "Hello" kelimesini ABD İngilizcesi ile Jenny Neural sesi kullanarak sese dönüştürmek için, fonksiyon uygulaması yerel olarak çalışırken aşağıdaki curl komutunu kullanabilirsiniz:
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
          }'
     ```
 
-    Bu, sesi `hello.wav` olarak geçerli dizine kaydedecektir.
+    Bu işlem sesi şu konuma kaydeder: `hello.wav` geçerli dizinde.
 
-> 💁 Bu kodu [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) klasöründe bulabilirsiniz.
+> Bu kodu şu klasörde bulabilirsiniz: [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) klasörü.
 
-### Görev - Wio Terminal'inizden Konuşmayı Alın
+### Görev - konuşmayı Wio Terminal'inizden alma
 
-1. `smart-timer` projenizi VS Code'da açın (henüz açık değilse).
+1. Şunu açın: `smart-timer` VS Code'daki projeyi, zaten açık değilse açın.
 
-1. `config.h` başlık dosyasını açın ve fonksiyon uygulamanızın URL'sini ekleyin:
+1. Şunu açın: `config.h` başlık dosyasına işlev uygulamanızın URL'sini ekleyin:
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>` kısmını, fonksiyon uygulamanızdaki `text-to-speech` HTTP tetikleyicisinin URL'siyle değiştirin. Bu, `TEXT_TO_TIMER_FUNCTION_URL` değeriyle aynı olacaktır, ancak `text-to-timer` yerine `text-to-speech` fonksiyon adını içerecektir.
+    Şunun yerine: `<URL>` şunun URL'sini yazın: `text-to-speech` işlev uygulamanızdaki HTTP tetikleyicisi. Bu URL, şu değerle aynı olacaktır: `TEXT_TO_TIMER_FUNCTION_URL`, ancak işlev adı `text-to-speech` yerine `text-to-timer`.
 
-1. `text_to_speech.h` başlık dosyasını açın ve `TextToSpeech` sınıfının `public` bölümüne aşağıdaki yöntemi ekleyin:
+1. Şunu açın: `text_to_speech.h` başlık dosyasına gidin ve `public` bölümüne aşağıdaki yöntemi ekleyin: `TextToSpeech` sınıfının:
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
     }
     ```
 
-1. `convertTextToSpeech` yöntemine, fonksiyon uygulamasına gönderilecek JSON'u oluşturmak için aşağıdaki kodu ekleyin:
+1. yöntemine `convertTextToSpeech` işlev uygulamasına gönderilecek JSON'u oluşturmak için aşağıdaki kodu ekleyin:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
     serializeJson(doc, body);
     ```
 
-    Bu, dili, sesi ve metni JSON belgesine yazar, ardından bunu bir dizeye serileştirir.
+    Bu kod, dili, sesi ve metni JSON belgesine yazar ve ardından bunu bir dizeye serileştirir.
 
-1. Bunun altına, fonksiyon uygulamasını çağırmak için aşağıdaki kodu ekleyin:
+1. Bunun altına, işlev uygulamasını çağırmak için aşağıdaki kodu ekleyin:
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    Bu, bir HTTPClient oluşturur ve JSON belgesini kullanarak metni sese dönüştürmek için POST isteği yapar.
+    Bu kod bir HTTPClient oluşturur ve ardından JSON belgesini kullanarak metni konuşmaya dönüştüren HTTP tetikleyicisine POST isteği gönderir.
 
-1. Çağrı başarılı olursa, fonksiyon uygulamasından döndürülen ham ikili veri, SD kartta bir dosyaya aktarılabilir. Bunu yapmak için aşağıdaki kodu ekleyin:
+1. Çağrı başarılı olursa, işlev uygulaması çağrısından döndürülen ham ikili veriler SD karttaki bir dosyaya akış olarak yazılabilir. Bunu yapmak için aşağıdaki kodu ekleyin:
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@ Bu tür verileri manipüle etmeniz gerektiğinde, özellikle veri bir web çağr
     }
     ```
 
-    Bu kod, yanıtı kontrol eder ve eğer 200 (başarılı) ise, ikili veriyi SD Kartın kökünde `SPEECH.WAV` adlı bir dosyaya aktarır.
+    Bu kod yanıtı kontrol eder ve yanıt 200 ise (başarılı)ikili veriler SD kartın kök dizininde şu adlı bir dosyaya akış olarak yazılır: `SPEECH.WAV`.
 
-1. Bu yöntemin sonunda, HTTP bağlantısını kapatın:
+1. Bu yöntemin sonunda HTTP bağlantısını kapatın:
 
     ```cpp
     httpClient.end();
     ```
 
-1. Artık konuşulacak metin sese dönüştürülebilir. `main.cpp` dosyasında, `say` fonksiyonunun sonuna aşağıdaki satırı ekleyerek söylenecek metni sese dönüştürün:
-```cpp
+1. Artık söylenecek metin sese dönüştürülebilir. `main.cpp` dosyasına, aşağıdaki satırı `say` işlevinin sonuna, söylenecek metni sese dönüştürmek için ekleyin:
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### Görev - Wio Terminal cihazınızdan ses çalın
+### Görev - Wio Terminal'inizden ses çalma
 
-**Yakında geliyor**
+**Yakında**
 
-## Fonksiyon uygulamanızı buluta dağıtma
+## Functions uygulamanızı buluta dağıtma
 
-Fonksiyon uygulamasını yerel olarak çalıştırmanın sebebi, Linux'taki `librosa` Pip paketinin varsayılan olarak yüklü olmayan bir kütüphaneye bağımlı olmasıdır ve bu kütüphane, fonksiyon uygulaması çalışmadan önce yüklenmelidir. Fonksiyon uygulamaları sunucusuzdur - yönetebileceğiniz sunucular yoktur, dolayısıyla bu kütüphaneyi önceden yüklemenin bir yolu yoktur.
+Functions uygulamasını yerel olarak çalıştırmamızın nedeni, `librosa` Linux'taki Pip paketinin varsayılan olarak yüklenmeyen bir kitaplığa bağımlı olması ve uygulama çalıştırılmadan önce bu kitaplığın yüklenmesinin gerekmesidir. Functions uygulamaları sunucusuzdur; yönetebileceğiniz sunucular yoktur, dolayısıyla bu kitaplığı önceden yüklemenin bir yolu da yoktur.
 
-Bunun yerine, fonksiyon uygulamanızı bir Docker konteyneri kullanarak dağıtmanız gerekir. Bu konteyner, bulut tarafından, fonksiyon uygulamanızın yeni bir örneğini başlatması gerektiğinde (örneğin, talep mevcut kaynakları aştığında veya fonksiyon uygulaması bir süredir kullanılmadığı için kapatıldığında) dağıtılır.
+Bunun yerine, Functions uygulamanızı bir Docker kapsayıcısı kullanarak dağıtabilirsiniz. Bu kapsayıcı, yeni bir Functions uygulaması örneği başlatılması gerektiğinde bulut tarafından dağıtılır (örneğin talep kullanılabilir kaynakları aştığında veya Functions uygulaması bir süredir kullanılmadığı için kapatıldığında).
 
-Bir fonksiyon uygulaması oluşturma ve Docker üzerinden dağıtma talimatlarını [Microsoft Docs'taki özel bir konteyner kullanarak Linux'ta bir fonksiyon oluşturma dokümanında](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python) bulabilirsiniz.
+Functions uygulaması oluşturma ve Docker aracılığıyla dağıtma yönergelerini şu belgede bulabilirsiniz: [Microsoft Docs'ta Linux üzerinde özel bir kapsayıcı kullanarak işlev oluşturma belgeleri](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-Bu işlem tamamlandıktan sonra, Wio Terminal kodunuzu bu fonksiyona erişecek şekilde uyarlayabilirsiniz:
+Dağıtım tamamlandıktan sonra, bu işleve erişmek için Wio Terminal kodunuzu şu şekilde uyarlayabilirsiniz:
 
-1. Azure Functions sertifikasını `config.h` dosyasına ekleyin:
+1. Azure Functions sertifikasını `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,11 +511,11 @@ Bu işlem tamamlandıktan sonra, Wio Terminal kodunuzu bu fonksiyona erişecek �
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Tüm `<WiFiClient.h>` dahil etmelerini `<WiFiClientSecure.h>` ile değiştirin.
+1. Tüm `<WiFiClient.h>` eklemelerini `<WiFiClientSecure.h>`.
 
-1. Tüm `WiFiClient` alanlarını `WiFiClientSecure` ile değiştirin.
+1. Tüm `WiFiClient` alanlarını `WiFiClientSecure`.
 
-1. `WiFiClientSecure` alanına sahip her sınıfta bir kurucu (constructor) ekleyin ve bu kurucuda sertifikayı ayarlayın:
+1. Bir `WiFiClientSecure` alanına sahip her sınıfta bir kurucu ekleyin ve sertifikayı bu kurucuda ayarlayın:
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
@@ -522,5 +523,7 @@ Bu işlem tamamlandıktan sonra, Wio Terminal kodunuzu bu fonksiyona erişecek �
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

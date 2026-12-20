@@ -1,22 +1,22 @@
-# 從您的 IoT 裝置計算庫存 - 虛擬 IoT 硬體與 Raspberry Pi
+# 從 IoT 裝置計算庫存 - 虛擬 IoT 硬體與 Raspberry Pi
 
-結合預測結果及其邊界框可以用來計算影像中的庫存數量。
+結合預測結果與其邊界框，即可計算影像中的庫存數量
 
 ## 顯示邊界框
 
-作為一個有用的除錯步驟，您不僅可以將邊界框列印出來，還可以將它們繪製在捕捉影像時寫入磁碟的影像上。
+作為有用的偵錯步驟，除了列印邊界框之外，您也可以將它們繪製在拍攝影像時寫入磁碟的影像上。
 
-### 任務 - 列印邊界框
+### 工作 - 列印邊界框
 
-1. 確保 `stock-counter` 專案已在 VS Code 中開啟，並且如果您使用的是虛擬 IoT 裝置，虛擬環境已啟動。
+1. 確認 `stock-counter` 專案已在 VS Code 中開啟，並且若您使用虛擬 IoT 裝置，虛擬環境已啟用。
 
-1. 將 `for` 迴圈中的 `print` 語句更改為以下內容，以便在主控台中列印邊界框：
+1. 將 `print` 陳述式 `for` 迴圈中的內容變更如下，以便將邊界框列印到主控台：
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. 將相機對準架子上的一些庫存並運行應用程式。邊界框將列印到主控台，並顯示左、上、寬度和高度的值，範圍為 0-1。
+1. 將相機對準架上的一些庫存商品來執行應用程式。邊界框會列印到主控台，並提供介於 0 到 1 的 left、top、width 和 height 值。
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### 任務 - 在影像上繪製邊界框
+### 工作 - 在影像上繪製邊界框
 
-1. Pip 套件 [Pillow](https://pypi.org/project/Pillow/) 可用於在影像上繪製。使用以下命令安裝：
+1. Pip 套件 [Pillow](https://pypi.org/project/Pillow/) 可用來在影像上繪圖。使用以下命令安裝：
 
     ```sh
     pip3 install pillow
     ```
 
-    如果您使用的是虛擬 IoT 裝置，請確保在啟動的虛擬環境中執行此命令。
+    若您使用虛擬 IoT 裝置，請務必在已啟用的虛擬環境中執行此命令。
 
-1. 在 `app.py` 文件的頂部添加以下導入語句：
+1. 在 `app.py` 檔案的最上方加入以下 import 陳述式：
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    這將導入編輯影像所需的程式碼。
+    這會匯入編輯影像所需的程式碼。
 
-1. 在 `app.py` 文件的末尾添加以下程式碼：
+1. 在 `app.py` 檔案的結尾加入以下程式碼：
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@
         im.save('image.jpg')
     ```
 
-    此程式碼打開之前保存的影像進行編輯。然後迴圈遍歷預測結果，獲取邊界框，並使用 0-1 的邊界框值計算右下角座標。這些值通過乘以影像的相關維度轉換為影像座標。例如，如果左值為 0.5，影像寬度為 600 像素，則轉換為 300 (0.5 x 600 = 300)。
+    這段程式碼會開啟先前儲存的影像以進行編輯。接著，它會逐一處理預測結果並取得邊界框，然後使用介於 0 到 1 的邊界框值計算右下角座標。接著，將這些值乘上影像的相應尺寸，轉換為影像座標。例如，若影像寬度為 600 像素，而 left 值為 0.5，轉換後的值會是 300 (0.5 x 600 = 300).
 
-    每個邊界框都使用紅線繪製在影像上。最後，編輯後的影像被保存，覆蓋原始影像。
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. 將相機對準架子上的一些庫存並運行應用程式。您將在 VS Code 的檔案瀏覽器中看到 `image.jpg` 文件，並可以選擇它來查看邊界框。
+1. 將相機對準架上的一些庫存商品來執行應用程式。您會看到 `image.jpg` 檔案出現在 VS Code 檔案總管中，您可以選取它來查看邊界框。
 
-    ![4 罐番茄醬，每罐周圍都有邊界框](../../../../../translated_images/zh-TW/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 罐番茄糊，每罐周圍都有邊界框](../../../../../translated_images/zh-TW/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## 計算庫存
+## 計算庫存數量
 
-在上圖中，邊界框有些許重疊。如果這種重疊更大，邊界框可能表示同一個物件。為了正確計算物件數量，您需要忽略具有顯著重疊的框。
+在上方顯示的影像中，邊界框有些微重疊。如果重疊程度大得多，邊界框可能就代表同一個物件。若要正確計算物件數量，您需要忽略有明顯重疊的框。
 
-### 任務 - 忽略重疊計算庫存
+### 工作 - 忽略重疊來計算庫存數量
 
-1. Pip 套件 [Shapely](https://pypi.org/project/Shapely/) 可用於計算交集。如果您使用的是 Raspberry Pi，您需要先安裝一個庫依賴：
+1. Pip 套件 [Shapely](https://pypi.org/project/Shapely/) 可用來計算交集。若您使用 Raspberry Pi，必須先安裝一個程式庫相依套件：
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@
     pip3 install shapely
     ```
 
-    如果您使用的是虛擬 IoT 裝置，請確保在啟動的虛擬環境中執行此命令。
+    若您使用虛擬 IoT 裝置，請務必在已啟用的虛擬環境中執行此命令。
 
-1. 在 `app.py` 文件的頂部添加以下導入語句：
+1. 在 `app.py` 檔案的最上方加入以下 import 陳述式：
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    這將導入創建多邊形以計算重疊所需的程式碼。
+    這會匯入建立多邊形以計算重疊所需的程式碼。
 
-1. 在繪製邊界框的程式碼上方添加以下程式碼：
+1. 在繪製邊界框的程式碼上方，加入以下程式碼：
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    這定義了邊界框被視為同一物件之前允許的重疊百分比。0.20 定義了 20% 的重疊。
+    這會定義邊界框被視為同一個物件前所允許的重疊百分比。0.20 表示 20% 的重疊。
 
-1. 為了使用 Shapely 計算重疊，邊界框需要轉換為 Shapely 多邊形。添加以下函數來完成此操作：
+1. 若要使用 Shapely 計算重疊，必須將邊界框轉換為 Shapely 多邊形。加入以下函式來進行轉換：
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    此函數使用預測的邊界框創建一個多邊形。
+    這會使用預測結果的邊界框建立多邊形。
 
-1. 移除重疊物件的邏輯涉及比較所有邊界框，如果任何一對預測的邊界框重疊超過閾值，則刪除其中一個預測。為了比較所有預測，您需要將預測 1 與 2、3、4 等進行比較，然後將 2 與 3、4 等進行比較。以下程式碼完成此操作：
+1. 移除重疊物件的邏輯會比較所有邊界框；如果任一組預測結果的邊界框重疊程度超過門檻，就刪除其中一個預測結果。若要比較所有預測結果，請將預測結果 1 分別與 2、3、4 等比較，接著將 2 與 3、4 等比較。以下程式碼會執行這項操作：
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    使用 Shapely 的 `Polygon.intersection` 方法計算重疊，該方法返回具有重疊的多邊形。然後從該多邊形計算面積。此重疊閾值不是絕對值，而是需要作為邊界框的百分比，因此找到最小的邊界框，並使用重疊閾值計算重疊面積不能超過最小邊界框的百分比重疊閾值。如果重疊超過此值，則該預測被標記為刪除。
+    重疊部分會使用 Shapely 的 `Polygon.intersection` 方法計算，該方法會回傳一個表示重疊部分的多邊形。接著會計算這個多邊形的面積。重疊門檻不是絕對值，而必須以邊界框的百分比表示，因此會先找出最小的邊界框，再使用重疊門檻計算重疊面積上限，使其不超過最小邊界框的重疊百分比門檻。若重疊超過此值，就會將該預測結果標記為待刪除。
 
-    一旦預測被標記為刪除，就不需要再次檢查，因此內部迴圈跳出以檢查下一個預測。您不能在迴圈中刪除列表中的項目，因此重疊超過閾值的邊界框被添加到 `to_delete` 列表中，然後在最後刪除。
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    最後，庫存數量被列印到主控台。這可以發送到 IoT 服務以在庫存水平低時發出警報。所有這些程式碼都在繪製邊界框之前，因此您將在生成的影像上看到沒有重疊的庫存預測。
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 這是一種非常簡單的移除重疊方式，只移除重疊對中的第一個。在生產程式碼中，您可能需要在此處添加更多邏輯，例如考慮多個物件之間的重疊，或者如果一個邊界框被另一個邊界框包含。
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. 將相機對準架子上的一些庫存並運行應用程式。輸出將顯示超過閾值的無重疊邊界框的數量。嘗試調整 `overlap_threshold` 值以查看被忽略的預測。
+1. 將相機對準架上的一些庫存商品來執行應用程式。輸出會顯示未超過門檻的重疊邊界框數量。試著調整 `overlap_threshold` 值，看看哪些預測結果會被忽略。
 
-> 💁 您可以在 [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) 或 [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) 文件夾中找到此程式碼。
+> 💁 您可以在 [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) 或 [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) 資料夾中找到這段程式碼。
 
-😀 您的庫存計數程式成功了！
+😀 您的庫存計數程式已成功完成!
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤讀概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

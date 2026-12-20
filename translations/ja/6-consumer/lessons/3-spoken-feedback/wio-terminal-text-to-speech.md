@@ -1,14 +1,14 @@
 # テキスト読み上げ - Wio Terminal
 
-このレッスンでは、テキストを音声に変換して音声フィードバックを提供します。
+このレッスンでは、テキストを音声に変換して、音声によるフィードバックを提供します。
 
 ## テキスト読み上げ
 
-前回のレッスンで使用した音声サービスSDKは、音声をテキストに変換するだけでなく、テキストを音声に戻すこともできます。
+前のレッスンで音声をテキストに変換するために使用した Speech サービス SDK は、テキストを音声に変換するためにも使用できます。
 
-## 音声のリストを取得する
+## 音声の一覧を取得する
 
-音声をリクエストする際には、使用する音声を指定する必要があります。さまざまな音声を使用して音声を生成できるためです。各言語には複数の音声がサポートされており、音声サービスSDKから各言語でサポートされている音声のリストを取得できます。ただし、マイクロコントローラーの制約がここで問題になります。テキスト読み上げサービスでサポートされている音声のリストを取得するための呼び出しは、77KB以上のJSONドキュメントであり、Wio Terminalでは処理するには大きすぎます。執筆時点では、リスト全体には215の音声が含まれており、それぞれ以下のようなJSONドキュメントで定義されています。
+音声を要求するときは、使用する音声を指定する必要があります。さまざまな音声を使って音声を生成できるためです。各言語では複数の音声がサポートされており、Speech サービス SDK から各言語でサポートされている音声の一覧を取得できます。ここでマイクロコントローラーの制約が問題になります。テキスト読み上げサービスでサポートされている音声の一覧を取得する呼び出しでは、サイズが 77 KB を超える JSON ドキュメントが返されるため、Wio Terminal で処理するには大きすぎます。執筆時点では、完全な一覧には 215 個の音声が含まれており、それぞれ次のような JSON ドキュメントで定義されています。
 
 ```json
 {
@@ -33,32 +33,32 @@
 }
 ```
 
-このJSONは**Aria**音声用で、複数の音声スタイルがあります。テキストを音声に変換する際に必要なのは、`en-US-AriaNeural`のようなshortnameだけです。
+この JSON は **Aria** 音声のもので、複数の音声スタイルがあります。テキストを音声に変換するときに必要なのは短縮名 `en-US-AriaNeural`.
 
-マイクロコントローラーでこのリスト全体をダウンロードしてデコードする代わりに、使用する言語の音声リストを取得するためのサーバーレスコードを作成し、Wio Terminalからこれを呼び出す必要があります。その後、コードでリストから適切な音声を選択できます（例えば、最初に見つかったものを選ぶなど）。
+この一覧全体をマイクロコントローラーにダウンロードしてデコードするのではなく、使用する言語の音声一覧を取得するサーバーレスコードを追加で記述し、Wio Terminal からこれを呼び出す必要があります。その後、コードで一覧から適切な音声を選択できます。たとえば、最初に見つかった音声を選択できます。
 
-### タスク - 音声リストを取得するサーバーレス関数を作成する
+### タスク - 音声一覧を取得するサーバーレス関数を作成する
 
-1. VS Codeで`smart-timer-trigger`プロジェクトを開き、仮想環境が有効になっていることを確認してターミナルを開きます。有効でない場合は、ターミナルを終了して再作成してください。
+1. VS Code で `smart-timer-trigger` プロジェクトを開き、仮想環境が有効になっていることを確認してターミナルを開きます。有効になっていない場合は、ターミナルを終了して作り直します。
 
-1. `local.settings.json`ファイルを開き、音声APIキーとロケーションの設定を追加します：
+1. 「 `local.settings.json` ファイルを開き、Speech API キーとリージョンの設定を追加します。
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    `<key>`を音声サービスリソースのAPIキーに置き換えます。`<location>`を音声サービスリソースを作成した際に使用したロケーションに置き換えます。
+    「 `<key>` を Speech サービス リソースの API キーに置き換えます。「 `<location>` を、Speech サービス リソースの作成時に使用したリージョンに置き換えます。
 
-1. このアプリに`get-voices`という新しいHTTPトリガーを追加します。VS Codeターミナルで関数アプリプロジェクトのルートフォルダー内から以下のコマンドを使用します：
+1. このアプリに `get-voices` という名前の新しい HTTP トリガーを追加します。VS Code のターミナルで、Functions アプリ プロジェクトのルートフォルダーから次のコマンドを実行します。
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    これにより、`get-voices`というHTTPトリガーが作成されます。
+    これにより、 `get-voices`.
 
-1. `get-voices`フォルダー内の`__init__.py`ファイルの内容を以下のコードに置き換えます：
+1. ファイルの内容を置き換えます。 `__init__.py` フォルダーにある `get-voices` ファイルを次の内容で置き換えます。
 
     ```python
     import json
@@ -89,13 +89,13 @@
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    このコードは、音声リストを取得するためのエンドポイントにHTTPリクエストを送信します。この音声リストは、すべての言語の音声を含む大きなJSONブロックであるため、リクエストボディで渡された言語の音声だけをフィルタリングし、shortnameを抽出してJSONリストとして返します。shortnameはテキストを音声に変換するために必要な値なので、この値だけが返されます。
+    このコードはエンドポイントに HTTP 要求を送信して音声一覧を取得します。この音声一覧は全言語の音声を含む大きな JSON データなので、要求本文で渡された言語の音声だけを抽出し、短縮名を取り出して JSON リストとして返します。短縮名はテキストを音声に変換するために必要な値なので、この値だけを返します。
 
-    > 💁 必要に応じてフィルタを変更して、必要な音声だけを選択できます。
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    これにより、データサイズは執筆時点で77KBから、はるかに小さいJSONドキュメントに削減されます。例えば、US音声の場合は408バイトです。
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. 関数アプリをローカルで実行します。その後、curlのようなツールを使用して、`text-to-timer` HTTPトリガーをテストしたのと同じ方法でこれを呼び出すことができます。リクエストボディとしてJSON形式で言語を渡すことを忘れないでください：
+1. 関数アプリをローカルで実行します。その後、 `text-to-timer` HTTP トリガーをテストしたときと同様に、curl などのツールを使って呼び出せます。JSON 本文として言語を渡してください。
 
     ```json
     {
@@ -103,25 +103,25 @@
     }
     ```
 
-    `<language>`を`en-GB`や`zh-CN`などの言語に置き換えます。
+    「 `<language>` を、たとえば `en-GB`などの言語に置き換えます。または `zh-CN`.
 
-> 💁 このコードは[code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions)フォルダーにあります。
+> 💁 このコードは [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) フォルダーにあります。
 
-### タスク - Wio Terminalから音声を取得する
+### タスク - Wio Terminal から音声を取得する
 
-1. `smart-timer`プロジェクトをVS Codeで開きます（まだ開いていない場合）。
+1. まだ開いていない場合は、VS Code で `smart-timer` プロジェクトを開きます。
 
-1. `config.h`ヘッダーファイルを開き、関数アプリのURLを追加します：
+1. 「 `config.h` ヘッダー ファイルを開き、関数アプリの URL を追加します。
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>`を関数アプリの`get-voices` HTTPトリガーのURLに置き換えます。このURLは`TEXT_TO_TIMER_FUNCTION_URL`の値と同じですが、関数名が`text-to-timer`ではなく`get-voices`になります。
+    「 `<URL>` を、関数アプリの `get-voices` HTTP トリガーの URL に置き換えます。これは `TEXT_TO_TIMER_FUNCTION_URL`の値と同じですが、関数名が `get-voices` ではなく `text-to-timer`.
 
-1. `src`フォルダーに`text_to_speech.h`という新しいファイルを作成します。このファイルは、テキストを音声に変換するクラスを定義するために使用されます。
+1. フォルダーに新しいファイルを作成し、 `src` という名前を付けます。 `text_to_speech.h`このファイルで、テキストを音声に変換するクラスを定義します。
 
-1. 新しい`text_to_speech.h`ファイルの先頭に以下のインクルードディレクティブを追加します：
+1. 新しい `text_to_speech.h` ファイルの先頭に、次の include ディレクティブを追加します。
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@
     #include "speech_to_text.h"
     ```
 
-1. 以下のコードを追加して、`TextToSpeech`クラスを宣言し、アプリケーションの他の部分で使用できるインスタンスを作成します：
+1. その下に次のコードを追加して、 `TextToSpeech` クラスと、アプリケーションのほかの部分で使用できるインスタンスを宣言します。
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@
     TextToSpeech textToSpeech;
     ```
 
-1. 関数アプリを呼び出すためにWiFiクライアントを宣言します。クラスの`private`セクションに以下を追加します：
+1. Functions アプリを呼び出すには、WiFi クライアントを宣言する必要があります。 `private` クラスのセクションに次のコードを追加します。
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. `private`セクションに、選択された音声のフィールドを追加します：
+1. 「 `private` セクションに、選択した音声のフィールドを追加します。
 
     ```cpp
     String _voice;
     ```
 
-1. `public`セクションに、最初の音声を取得する`init`関数を追加します：
+1. 「 `public` セクションに `init` 関数を追加して、最初の音声を取得します。
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@
     }
     ```
 
-1. 音声を取得するために、リクエストボディとして言語を含むJSONドキュメントを作成します。`init`関数に以下のコードを追加します：
+1. 音声を取得するには、言語を含む JSON ドキュメントを Functions アプリに送信する必要があります。 `init` 関数に次のコードを追加して、この JSON ドキュメントを作成します。
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@
     serializeJson(doc, body);
     ```
 
-1. 次に、`HTTPClient`を作成し、これを使用して関数アプリを呼び出し、JSONドキュメントをポストします：
+1. 次に、 `HTTPClient`を作成し、それを使って JSON ドキュメントを POST し、Functions アプリを呼び出して音声を取得します。
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. この下に、レスポンスコードを確認し、200（成功）であれば音声リストを抽出し、リストから最初の音声を取得するコードを追加します：
+1. その次に、応答コードを確認するコードを追加し、200 の場合は (成功)、音声の一覧を取り出して、その中から最初の音声を取得します。
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@
     }
     ```
 
-1. この後、HTTPクライアント接続を終了します：
+1. その後、HTTP クライアント接続を終了します。
 
     ```cpp
     httpClient.end();
     ```
 
-1. `main.cpp`ファイルを開き、この新しいヘッダーファイルをインクルードするためのディレクティブを追加します：
+1. 「 `main.cpp` ファイルを開き、この新しいヘッダー ファイルをインクルードするために、先頭に次の include ディレクティブを追加します。
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. `setup`関数内で、`speechToText.init();`の呼び出しの下に以下を追加して、`TextToSpeech`クラスを初期化します：
+1. 「 `setup` 関数内で、 `speechToText.init();`の呼び出しの下に次のコードを追加して、 `TextToSpeech` クラスを初期化します。
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. このコードをビルドし、Wio Terminalにアップロードして、シリアルモニターを通じてテストします。関数アプリが実行中であることを確認してください。
+1. このコードをビルドして Wio Terminal にアップロードし、シリアルモニターで動作をテストします。関数アプリが実行されていることを確認してください。
 
-    関数アプリから返された利用可能な音声のリストと、選択された音声が表示されます。
+    関数アプリから返された利用可能な音声の一覧と、選択された音声が表示されます。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -250,46 +250,46 @@
 
 ## テキストを音声に変換する
 
-使用する音声が決まったら、それを使用してテキストを音声に変換できます。音声をテキストに変換する場合と同様に、音声を変換する際にもメモリの制約があります。そのため、音声をSDカードに書き込み、ReSpeakerを介して再生する準備をする必要があります。
+使用する音声を決めたら、それを使ってテキストを音声に変換できます。音声をテキストに変換する場合と同様、音声データにもメモリの制約があるため、ReSpeaker で再生できるように、音声を SD カードに書き込む必要があります。
 
-> 💁 このプロジェクトの以前のレッスンでは、マイクからキャプチャした音声をフラッシュメモリに保存しました。このレッスンでは、Seeedオーディオライブラリを使用してSDカードから音声を再生する方が簡単であるため、SDカードを使用します。
+> 💁 このプロジェクトの前のレッスンでは、マイクで録音した音声を保存するためにフラッシュメモリを使用しました。このレッスンでは、Seeed のオーディオライブラリを使って音声を再生しやすいため、SD カードを使用します。
 
-また、考慮すべきもう1つの制約として、音声サービスから提供されるオーディオデータと、Wio Terminalがサポートするフォーマットがあります。通常のコンピューターとは異なり、マイクロコントローラー用のオーディオライブラリはサポートするオーディオフォーマットが非常に限られています。例えば、ReSpeakerを介して音声を再生できるSeeed Arduino Audioライブラリは、44.1KHzのサンプルレートの音声しかサポートしていません。Azure音声サービスは複数のフォーマットで音声を提供できますが、44.1KHzのサンプルレートを使用するものはありません。提供されるのは8KHz、16KHz、24KHz、48KHzのみです。このため、音声を44.1KHzに再サンプリングする必要がありますが、これはWio Terminalのリソース、特にメモリでは対応できません。
+さらに、Speech サービスから利用できる音声データと、Wio Terminal がサポートする形式についても制約があります。一般的なコンピューターとは異なり、マイクロコントローラー用のオーディオライブラリでサポートされる音声形式は非常に限られています。たとえば、ReSpeaker で音声を再生できる Seeed Arduino Audio ライブラリは、サンプルレート 44.1 KHz の音声のみをサポートしています。Azure Speech サービスでは複数の形式の音声を提供できますが、いずれもこのサンプルレートではなく、8 KHz、16 KHz、24 KHz、48 KHz のみです。そのため、音声を 44.1 KHz にリサンプリングする必要がありますが、これには Wio Terminal が備えている以上のリソース、特にメモリが必要です。
 
-このようなデータ操作が必要な場合、特にデータがWeb呼び出しを介して取得される場合は、サーバーレスコードを使用する方が適しています。Wio Terminalはサーバーレス関数を呼び出し、変換するテキストを渡し、サーバーレス関数がテキストを音声に変換するだけでなく、必要なサンプルレートに再サンプリングすることができます。その後、Wio TerminalがSDカードに保存し、ReSpeakerを介して再生するために必要な形式で音声を返すことができます。
+このようなデータを操作する必要がある場合、特にデータを Web 呼び出しで取得する場合は、サーバーレスコードを使う方が適していることがよくあります。Wio Terminal からサーバーレス関数を呼び出して変換するテキストを渡し、サーバーレス関数で Speech サービスを呼び出してテキストを音声に変換するとともに、音声を必要なサンプルレートにリサンプリングできます。その後、Wio Terminal が SD カードに保存し、ReSpeaker で再生するために必要な形式で音声を返すことができます。
 
 ### タスク - テキストを音声に変換するサーバーレス関数を作成する
 
-1. VS Codeで`smart-timer-trigger`プロジェクトを開き、仮想環境が有効になっていることを確認してターミナルを開きます。有効でない場合は、ターミナルを終了して再作成してください。
+1. VS Code で `smart-timer-trigger` プロジェクトを開き、仮想環境が有効になっていることを確認してターミナルを開きます。有効になっていない場合は、ターミナルを終了して作り直します。
 
-1. このアプリに`text-to-speech`という新しいHTTPトリガーを追加します。VS Codeターミナルで関数アプリプロジェクトのルートフォルダー内から以下のコマンドを使用します：
+1. このアプリに `text-to-speech` という名前の新しい HTTP トリガーを追加します。VS Code のターミナルで、Functions アプリ プロジェクトのルートフォルダーから次のコマンドを実行します。
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    これにより、`text-to-speech`というHTTPトリガーが作成されます。
+    これにより、 `text-to-speech`.
 
-1. [librosa](https://librosa.org) Pipパッケージには音声を再サンプリングする関数が含まれているため、これを`requirements.txt`ファイルに追加します：
+1. 「 [librosa](https://librosa.org) Pip パッケージには音声をリサンプリングする関数があるため、これを `requirements.txt` ファイルに追加します。
 
     ```sh
     librosa
     ```
 
-    追加後、VS Codeターミナルで以下のコマンドを使用してPipパッケージをインストールします：
+    追加したら、VS Code のターミナルで次のコマンドを実行して Pip パッケージをインストールします。
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ Linux（Raspberry Pi OSを含む）を使用している場合、以下のコマンドで`libsndfile`をインストールする必要がある場合があります：
+    > ⚠️ Raspberry Pi OS を含む Linux を使用している場合は、 `libsndfile` を次のコマンドでインストールする必要がある場合があります。
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. テキストを音声に変換するには、音声APIキーを直接使用するのではなく、アクセスキーをリクエストする必要があります。このリクエストにはAPIキーを使用して認証します。`text-to-speech`フォルダー内の`__init__.py`ファイルを開き、すべてのコードを以下のコードに置き換えます：
+1. テキストを音声に変換するには、Speech API キーを直接使用できません。代わりに、API キーを使ってアクセス トークンの要求を認証し、アクセス トークンを取得する必要があります。 `__init__.py` フォルダーにある `text-to-speech` ファイルを開き、コード全体を次の内容で置き換えます。
 
     ```python
     import io
@@ -313,9 +313,9 @@
         return str(response.text)
     ```
 
-    これにより、設定から読み取られるロケーションと音声キーの定数が定義されます。その後、音声サービスのアクセスキーを取得する`get_access_token`関数が定義されます。
+    これにより、設定から読み込まれるリージョンと Speech キーの定数が定義されます。次に、Speech サービスのアクセス トークンを取得する `get_access_token` 関数を定義します。
 
-1. このコードの下に以下を追加します：
+1. このコードの下に次のコードを追加します。
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    これにより、テキストを音声に変換するHTTPトリガーが定義されます。リクエストで送信されたJSONボディから変換するテキスト、言語、音声を抽出し、音声をリクエストするためのSSMLを構築して、アクセスキーを使用してREST APIを呼び出します。このREST API呼び出しは、16ビット、48KHzモノラルWAVファイルとしてエンコードされた音声を返します。この形式は`playback_format`の値で定義され、REST API呼び出しに送信されます。
+    これにより、テキストを音声に変換する HTTP トリガーが定義されます。要求に設定された JSON 本文から変換するテキスト、言語、音声を取り出し、音声を要求する SSML を作成してから、アクセス トークンを使って認証し、該当する REST API を呼び出します。この REST API 呼び出しは、16 ビット、48 KHz、モノラルの WAV ファイルとしてエンコードされた音声を返します。これは `playback_format`の値で定義され、REST API 呼び出しに送信されます。
 
-    その後、`librosa`によって48KHzのサンプルレートから44.1KHzに再サンプリングされ、この音声がバイナリバッファに保存されて返されます。
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. 関数アプリをローカルで実行するか、クラウドにデプロイします。その後、curlのようなツールを使用して、`text-to-timer` HTTPトリガーをテストしたのと同じ方法でこれを呼び出すことができます。JSONボディとして言語、音声、テキストを渡すことを忘れないでください：
+1. 関数アプリをローカルで実行するか、クラウドにデプロイします。その後、 `text-to-timer` HTTP トリガーをテストしたときと同様に、curl などのツールを使って呼び出せます。JSON 本文として言語、音声、テキストを渡してください。
 
     ```json
     {
@@ -366,9 +366,9 @@
     }
     ```
 
-    `<language>`を`en-GB`や`zh-CN`などの言語に置き換えます。`<voice>`を使用したい音声に置き換えます。`<text>`を音声に変換したいテキストに置き換えます。出力をファイルに保存し、WAVファイルを再生できる任意のオーディオプレーヤーで再生できます。
+    「 `<language>` を、たとえば `en-GB`などの言語に置き換えます。 `zh-CN`を `<voice>` に置き換えます。使用する音声を指定してください。「 `<text>` を、音声に変換するテキストに置き換えます。出力をファイルに保存し、WAV ファイルを再生できる任意のオーディオプレーヤーで再生できます。
 
-    例えば、"Hello"をUS英語のJenny Neural音声で音声に変換する場合、関数アプリがローカルで実行されているときに以下のcurlコマンドを使用します：
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@
          }'
     ```
 
-    これにより、現在のディレクトリに`hello.wav`という名前で音声が保存されます。
+    これにより、音声が `hello.wav` 現在のディレクトリに保存されます。
 
-> 💁 このコードは[code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions)フォルダーにあります。
+> 💁 このコードは [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) フォルダーにあります。
 
-### タスク - Wio Terminalから音声を取得する
+### タスク - Wio Terminal から音声を取得する
 
-1. `smart-timer`プロジェクトをVS Codeで開きます（まだ開いていない場合）。
+1. まだ開いていない場合は、VS Code で `smart-timer` プロジェクトを開きます。
 
-1. `config.h`ヘッダーファイルを開き、関数アプリのURLを追加します：
+1. 「 `config.h` ヘッダー ファイルを開き、関数アプリの URL を追加します。
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    `<URL>`を関数アプリの`text-to-speech` HTTPトリガーのURLに置き換えます。このURLは`TEXT_TO_TIMER_FUNCTION_URL`の値と同じですが、関数名が`text-to-timer`ではなく`text-to-speech`になります。
+    「 `<URL>` を、関数アプリの `text-to-speech` HTTP トリガーの URL に置き換えます。これは `TEXT_TO_TIMER_FUNCTION_URL`の値と同じですが、関数名が `text-to-speech` ではなく `text-to-timer`.
 
-1. `text_to_speech.h`ヘッダーファイルを開き、`TextToSpeech`クラスの`public`セクションに以下のメソッドを追加します：
+1. 「 `text_to_speech.h` ヘッダー ファイルを開き、 `public` のセクションに次のメソッドを追加します。 `TextToSpeech` クラスの
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@
     }
     ```
 
-1. `convertTextToSpeech`メソッドに、関数アプリに送信するJSONを作成する以下のコードを追加します：
+1. 「 `convertTextToSpeech` メソッドに、関数アプリに送信する JSON を作成する次のコードを追加します。
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@
     serializeJson(doc, body);
     ```
 
-    これにより、言語、音声、テキストがJSONドキュメントに書き込まれ、文字列としてシリアライズされます。
+    これにより、言語、音声、テキストが JSON ドキュメントに書き込まれ、文字列にシリアライズされます。
 
-1. この下に、関数アプリを呼び出す以下のコードを追加します：
+1. その下に、関数アプリを呼び出す次のコードを追加します。
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    これにより、HTTPClientが作成され、JSONドキュメントを使用してテキスト読み上げHTTPトリガーにPOSTリクエストが行われます。
+    これにより HTTPClient が作成され、JSON ドキュメントを使ってテキスト読み上げ HTTP トリガーに POST 要求が送信されます。
 
-1. 呼び出しが成功した場合、関数アプリ呼び出しから返された生のバイナリデータをSDカード上のファイルにストリームできます。これを行う以下のコードを追加します：
+1. 呼び出しが成功した場合、関数アプリから返された生のバイナリデータを SD カード上のファイルにストリーミングできます。そのために次のコードを追加します。
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@
     }
     ```
 
-    このコードはレスポンスを確認し、200（成功）であれば、バイナリデータをSDカードのルートにある`SPEECH.WAV`という名前のファイルにストリームします。
+    このコードは応答を確認し、200 の場合は (成功)、バイナリデータを SD カードのルートにある「 `SPEECH.WAV`.
 
-1. このメソッドの最後に、HTTP接続を閉じます：
+1. 」という名前のファイルにストリーミングします。このメソッドの最後に、HTTP 接続を閉じます。
 
     ```cpp
     httpClient.end();
     ```
 
-1. 話すべきテキストを音声に変換できるようになりました。`main.cpp`ファイルの`say`関数の最後に以下の行を追加して、話すテキストを音声に変換します：
-```cpp
+1. 読み上げるテキストを音声に変換できるようになりました。 `main.cpp` ファイルで、次の行を `say` 関数の末尾に追加して、読み上げるテキストを音声に変換します：
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### タスク - Wio Terminalでオーディオを再生する
+### タスク - Wio Terminalで音声を再生する
 
-**近日公開**
+<strong>近日公開</strong>
 
 ## 関数アプリをクラウドにデプロイする
 
-関数アプリをローカルで実行する理由は、Linux上の`librosa` Pipパッケージがデフォルトでインストールされていないライブラリに依存しているためです。このライブラリをインストールしないと関数アプリは実行できません。関数アプリはサーバーレスであり、自分で管理できるサーバーが存在しないため、事前にこのライブラリをインストールする方法はありません。
+関数アプリをローカルで実行する理由は、 `librosa` Linux上のPipパッケージが、デフォルトではインストールされていないライブラリに依存しており、関数アプリを実行する前にそのライブラリをインストールする必要があるためです。関数アプリはサーバーレスです。自分で管理できるサーバーがないため、このライブラリを事前にインストールする方法がありません。
 
-これを解決する方法は、Dockerコンテナを使用して関数アプリをデプロイすることです。このコンテナは、クラウドが関数アプリの新しいインスタンスを起動する必要がある場合（例えば、需要が利用可能なリソースを超えた場合や、関数アプリがしばらく使用されておらずシャットダウンされた場合）にデプロイされます。
+その代わりに、Dockerコンテナーを使って関数アプリをデプロイします。このコンテナーは、関数アプリの新しいインスタンスを起動する必要が生じるたびに、クラウドによってデプロイされます (（たとえば、需要が利用可能なリソースを超えた場合や、関数アプリがしばらく使用されずに終了された場合など）。).
 
-Linux上でカスタムコンテナを使用して関数を作成し、Dockerを介してデプロイする手順については、[Microsoft Docsのドキュメント](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python)をご覧ください。
+関数アプリを設定し、Docker経由でデプロイする手順は、 [Microsoft Docsの「カスタムコンテナーを使用してLinux上に関数を作成する」ドキュメントで確認できます](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-デプロイが完了したら、Wio Terminalのコードを移植してこの関数にアクセスできるようにします：
+デプロイが完了したら、Wio Terminalのコードを変更して、この関数にアクセスできます。
 
-1. Azure Functionsの証明書を`config.h`に追加します：
+1. Azure Functionsの証明書を `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,15 +511,19 @@ Linux上でカスタムコンテナを使用して関数を作成し、Dockerを
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. `<WiFiClient.h>`のすべてのインクルードを`<WiFiClientSecure.h>`に変更します。
+1. すべての `<WiFiClient.h>` を `<WiFiClientSecure.h>`.
 
-1. すべての`WiFiClient`フィールドを`WiFiClientSecure`に変更します。
+1. すべての `WiFiClient` フィールドを `WiFiClientSecure`.
 
-1. `WiFiClientSecure`フィールドを持つすべてのクラスにコンストラクタを追加し、そのコンストラクタ内で証明書を設定します：
+1. 次の `WiFiClientSecure` フィールドを持つ各クラスで、コンストラクターを追加し、そのコンストラクター内で証明書を設定します：
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
     ```
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確さが含まれる可能性があります。元の言語で記載された原文が正式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤訳について、当社は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

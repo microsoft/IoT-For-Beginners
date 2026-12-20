@@ -1,33 +1,33 @@
-# Išversti kalbą - Wio Terminal
+# Kalbos vertimas – Wio Terminal
 
-Šioje pamokos dalyje rašysite kodą, skirtą teksto vertimui naudojant vertimo paslaugą.
+Šioje pamokos dalyje parašysite kodą tekstui versti naudojant vertimo paslaugą.
 
-## Konvertuoti tekstą į kalbą naudojant vertimo paslaugą
+## Teksto vertimas į kalbą naudojant vertimo paslaugą
 
-Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti Vertimo paslaugą, kad išverstumėte tekstą, sugeneruotą kalbos į tekstą paslauga, ir tekstą, kuris bus pasakytas atsakant. Ši paslauga turi REST API, kurį galite naudoti tekstui versti, tačiau, kad būtų lengviau naudoti, ji bus apgaubta kitu HTTP trigeriu jūsų funkcijų programoje.
+Kalbos paslaugos REST API nepalaiko tiesioginio vertimo, todėl vietoj jos galite naudoti vertimo paslaugą tekstui, gautam iš kalbos į tekstą paslaugos, ir sakytinio atsakymo tekstui versti. Ši paslauga turi REST API, kurį galite naudoti tekstui versti, tačiau, kad naudotis ja būtų paprasčiau, ji bus apgaubta kitu HTTP trigeriu jūsų funkcijų programoje.
 
-### Užduotis - sukurti serverless funkciją tekstui versti
+### Užduotis – sukurti bepserverę funkciją tekstui versti
 
-1. Atidarykite savo projektą `smart-timer-trigger` VS Code programoje ir atidarykite terminalą, įsitikindami, kad virtuali aplinka yra aktyvuota. Jei ne, uždarykite ir iš naujo sukurkite terminalą.
+1. Atidarykite savo `smart-timer-trigger` projektą naudodami VS Code ir atidarykite terminalą įsitikinę, kad aktyvinta virtualioji aplinka. Jei ne, uždarykite terminalą ir sukurkite jį iš naujo.
 
-1. Atidarykite failą `local.settings.json` ir pridėkite nustatymus vertimo API raktui ir vietai:
+1. Atidarykite `local.settings.json` failą ir pridėkite vertimo API rakto bei vietos nustatymus:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Pakeiskite `<key>` API raktu, skirtu jūsų vertimo paslaugos resursui. Pakeiskite `<location>` vieta, kurią naudojote kurdami vertimo paslaugos resursą.
+    Pakeiskite `<key>` savo vertimo paslaugos ištekliaus API raktu. Pakeiskite `<location>` vieta, kurią naudojote kurdami vertimo paslaugos išteklių.
 
-1. Pridėkite naują HTTP trigerį šiai programai, pavadintą `translate-text`, naudodami šią komandą iš VS Code terminalo, esančio funkcijų programos projekto šakniniame aplanke:
+1. Pridėkite prie šios programos naują HTTP trigerį, pavadintą `translate-text` naudodami šią komandą funkcijų programos projekto šakniniame aplanke atidarytame VS Code terminale:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Tai sukurs HTTP trigerį, pavadintą `translate-text`.
+    Taip bus sukurtas HTTP trigeris, pavadintas `translate-text`.
 
-1. Pakeiskite `__init__.py` failo turinį aplanke `translate-text` šiuo:
+1. Pakeiskite failo `__init__.py` turinį aplanke `translate-text` toliau pateiktu turiniu:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Šis kodas ištraukia tekstą ir kalbas iš HTTP užklausos. Tada jis pateikia užklausą vertimo REST API, perduodamas kalbas kaip URL parametrus ir tekstą, kurį reikia išversti, kaip užklausos turinį. Galiausiai grąžinamas vertimas.
+    Šis kodas iš HTTP užklausos ištraukia tekstą ir kalbas. Tada jis siunčia užklausą vertimo REST API, perduoda kalbas kaip URL parametrus, o verčiamą tekstą – užklausos turinyje. Galiausiai grąžinamas vertimas.
 
-1. Vietoje paleiskite savo funkcijų programą. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat kaip testavote savo `text-to-timer` HTTP trigerį. Įsitikinkite, kad perduodate tekstą, kurį reikia išversti, ir kalbas kaip JSON turinį:
+1. Paleiskite funkcijų programą savo kompiuteryje. Tada galite ją iškviesti naudodami tokį įrankį kaip curl, taip pat, kaip bandėte savo `text-to-timer` HTTP trigerį. Nepamirškite JSON užklausos turinyje perduoti verčiamo teksto ir kalbų:
 
     ```json
     {
@@ -80,53 +80,53 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     }
     ```
 
-    Šis pavyzdys verčia *Définir une minuterie de 30 secondes* iš prancūzų į JAV anglų kalbą. Jis grąžins *Set a 30-second timer*.
+    Šiame pavyzdyje verčiama *Définir une minuterie de 30 secondes* iš prancūzų kalbos į JAV anglų kalbą. Bus grąžintas tekstas *Set a 30-second timer*.
 
-> 💁 Šį kodą galite rasti aplanke [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Šį kodą rasite aplanke [kodo/funkcijų](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Užduotis - naudoti vertimo funkciją tekstui versti
+### Užduotis – naudoti vertimo funkciją tekstui versti
 
-1. Atidarykite projektą `smart-timer` VS Code programoje, jei jis dar neatidarytas.
+1. Atidarykite `smart-timer` projektą naudodami VS Code, jei jis dar neatidarytas.
 
-1. Jūsų išmanusis laikmatis turės nustatytas 2 kalbas - serverio kalbą, kuri buvo naudojama LUIS mokymui (ta pati kalba taip pat naudojama kuriant pranešimus, skirtus vartotojui), ir vartotojo kalbą. Atnaujinkite konstantą `LANGUAGE` faile `config.h`, kad ji būtų kalba, kuria kalbės vartotojas, ir pridėkite naują konstantą, pavadintą `SERVER_LANGUAGE`, skirtą kalbai, kuri buvo naudojama LUIS mokymui:
+1. Jūsų išmaniajame laikmatyje bus nustatytos 2 kalbos – serverio kalba, naudota LUIS mokymui, (ta pati kalba taip pat naudojama kuriant naudotojui skirtus pranešimus,)ir naudotojo kalba. Atnaujinkite `LANGUAGE` konstantą faile `config.h` antraštės, kad joje būtų nurodyta naudotojo kalba, ir pridėkite naują konstantą, pavadintą `SERVER_LANGUAGE` LUIS mokymui naudota kalba:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Pakeiskite `<user language>` kalbos lokalės pavadinimu, kuria kalbėsite, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
+    Pakeiskite `<user language>` kalbos, kuria kalbėsite, lokalės pavadinimu, pavyzdžiui, `fr-FR` prancūzų kalbai arba `zn-HK` kantoniečių kalbai.
 
-    Pakeiskite `<server language>` kalbos lokalės pavadinimu, kuris buvo naudojamas LUIS mokymui.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Palaikomų kalbų ir jų lokalės pavadinimų sąrašą galite rasti [Microsoft dokumentacijoje apie kalbos ir balso palaikymą](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Jei nekalbate keliomis kalbomis, galite naudoti tokią paslaugą kaip [Bing Translate](https://www.bing.com/translator) arba [Google Translate](https://translate.google.com), kad išverstumėte iš savo pageidaujamos kalbos į pasirinktą kalbą. Šios paslaugos gali atkurti išversto teksto garsą.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Pavyzdžiui, jei mokote LUIS anglų kalba, bet norite naudoti prancūzų kalbą kaip vartotojo kalbą, galite išversti sakinius, tokius kaip "set a 2 minute and 27 second timer" iš anglų į prancūzų kalbą naudodami Bing Translate, tada naudoti mygtuką **Listen translation**, kad pasakytumėte vertimą į mikrofoną.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Mygtukas "Listen translation" Bing Translate](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/lt/bing-translate.348aa796d6efe2a9.webp)
 
-1. Pridėkite vertimo API raktą ir vietą po `SPEECH_LOCATION`:
+1. Po `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Pakeiskite `<KEY>` API raktu, skirtu jūsų vertimo paslaugos resursui. Pakeiskite `<LOCATION>` vieta, kurią naudojote kurdami vertimo paslaugos resursą.
+    pridėkite vertimo API raktą ir vietą. `<KEY>` Pakeiskite `<LOCATION>` savo vertimo paslaugos ištekliaus API raktu. Pakeiskite vieta, kurią naudojote kurdami vertimo paslaugos išteklių.
 
-1. Pridėkite vertimo trigerio URL po `VOICE_URL`:
+1. Po `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Pakeiskite `<URL>` URL adresu, skirtu `translate-text` HTTP trigeriui jūsų funkcijų programoje. Tai bus tas pats kaip `TEXT_TO_TIMER_FUNCTION_URL` reikšmė, išskyrus funkcijos pavadinimą `translate-text` vietoj `text-to-timer`.
+    pridėkite vertimo trigerio URL. `<URL>` Pakeiskite `translate-text` savo funkcijų programos HTTP trigerio URL. Jis bus toks pat kaip reikšmė `TEXT_TO_TIMER_FUNCTION_URL`, tik funkcijos pavadinimas bus `translate-text` vietoj `text-to-timer`.
 
-1. Pridėkite naują failą aplanke `src`, pavadintą `text_translator.h`.
+1. Aplanke `src` sukurkite naują failą, pavadintą `text_translator.h`.
 
-1. Šis naujas antraštės failas `text_translator.h` turės klasę, skirtą tekstui versti. Pridėkite šį kodą į failą, kad deklaruotumėte šią klasę:
+1. Šiame naujame `text_translator.h` antraštės faile bus klasė tekstui versti. Įtraukite į šį failą toliau pateiktą kodą, kad deklaruotumėte šią klasę:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     TextTranslator textTranslator;
     ```
 
-    Tai deklaruoja klasę `TextTranslator` kartu su šios klasės egzemplioriumi. Klasė turi vieną lauką, skirtą WiFi klientui.
+    Taip deklaruojama `TextTranslator` klasė ir sukuriamas šios klasės egzempliorius. Klasėje yra vienas laukas WiFi klientui.
 
-1. Prie klasės `public` sekcijos pridėkite metodą tekstui versti:
+1. Šios klasės `public` skiltyje pridėkite teksto vertimo metodą:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     }
     ```
 
-    Šis metodas priima kalbą, iš kurios reikia versti, ir kalbą, į kurią reikia versti. Apdorojant kalbą, ji bus verčiama iš vartotojo kalbos į LUIS serverio kalbą, o atsakant ji bus verčiama iš LUIS serverio kalbos į vartotojo kalbą.
+    Šis metodas priima kalbą, iš kurios verčiama, ir kalbą, į kurią verčiama. Apdorojant kalbą, ji bus verčiama iš naudotojo kalbos į LUIS serverio kalbą, o teikiant atsakymus – iš LUIS serverio kalbos į naudotojo kalbą.
 
-1. Šiame metode pridėkite kodą, kad sukurtumėte JSON turinį, kuriame būtų tekstas, kurį reikia išversti, ir kalbos:
+1. Šiame metode pridėkite kodą, kuris sukurs JSON turinį su verčiamu tekstu ir kalbomis:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     Serial.print(to_language);
     ```
 
-1. Po to pridėkite šį kodą, kad išsiųstumėte turinį į serverless funkcijų programą:
+1. Po šiuo kodu pridėkite toliau pateiktą kodą, kuris nusiųs turinį į bepserverę funkcijų programą:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Toliau pridėkite kodą, kad gautumėte atsakymą:
+1. Tada pridėkite kodą atsakymui gauti:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     }
     ```
 
-1. Galiausiai pridėkite kodą, kad uždarytumėte ryšį ir grąžintumėte išverstą tekstą:
+1. Galiausiai pridėkite kodą ryšiui uždaryti ir išverstam tekstui grąžinti:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     return translated_text;
     ```
 
-### Užduotis - išversti atpažintą kalbą ir atsakymus
+### Užduotis – išversti atpažintą kalbą ir atsakymus
 
-1. Atidarykite failą `main.cpp`.
+1. Atidarykite `main.cpp` failą.
 
-1. Pridėkite įtraukimo direktyvą failo viršuje, skirtą `TextTranslator` klasės antraštės failui:
+1. Failo pradžioje pridėkite įtraukimo direktyvą, skirtą `TextTranslator` klasės antraštės failui:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Tekstas, kuris sakomas, kai laikmatis nustatomas arba baigiasi, turi būti išverstas. Norėdami tai padaryti, pridėkite šį kodą kaip pirmą eilutę funkcijoje `say`:
+1. Tekstą, pasakomą nustačius arba pasibaigus laikmačiui, reikia išversti. Tam pridėkite toliau pateiktą kodą kaip pirmąją `say` funkcijos eilutę:
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Tai išvers tekstą į vartotojo kalbą.
+    Taip tekstas bus išverstas į naudotojo kalbą.
 
-1. Funkcijoje `processAudio` tekstas gaunamas iš užfiksuoto garso naudojant `String text = speechToText.convertSpeechToText();`. Po šio iškvietimo išverskite tekstą:
+1. Funkcijoje `processAudio` tekstas gaunamas iš įrašyto garso naudojant `String text = speechToText.convertSpeechToText();` iškvietimą. Po šio iškvietimo išverskite tekstą:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Tai išvers tekstą iš vartotojo kalbos į serverio naudojamą kalbą.
+    Taip tekstas bus išverstas iš naudotojo kalbos į serveryje naudojamą kalbą.
 
-1. Sukurkite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite per serijinį monitorių. Kai serijiniame monitoriuje pamatysite `Ready`, paspauskite C mygtuką (kairėje pusėje, arčiausiai maitinimo jungiklio) ir kalbėkite. Įsitikinkite, kad jūsų funkcijų programa veikia, ir paprašykite laikmačio vartotojo kalba, arba kalbėdami ta kalba patys, arba naudodami vertimo programą.
+1. Sukompiliuokite šį kodą, įkelkite jį į Wio Terminal ir išbandykite naudodami nuosekliojo prievado monitorių. Kai nuosekliojo prievado monitoriuje pamatysite `Ready` , paspauskite C mygtuką (esantį kairėje pusėje, arčiausiai maitinimo jungiklio,)ir kalbėkite. Įsitikinkite, kad funkcijų programa veikia, ir paprašykite nustatyti laikmatį naudotojo kalba – kalbėkite patys ta kalba arba naudokite vertimo programą.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ Kalbos paslaugos REST API tiesiogiai nepalaiko vertimų, tačiau galite naudoti 
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Šį kodą galite rasti aplanke [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Šį kodą rasite aplanke [kodo/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Jūsų daugiakalbė laikmačio programa buvo sėkminga!
+😀 Jūsų daugiakalbė laikmačio programa veikia sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,62 +1,62 @@
-# Controlați un releu - Raspberry Pi
+# Controlul unui releu - Raspberry Pi
 
-În această parte a lecției, veți adăuga un releu la Raspberry Pi, pe lângă senzorul de umiditate a solului, și îl veți controla în funcție de nivelul de umiditate a solului.
+În această parte a lecției, vei adăuga un releu la Raspberry Pi, pe lângă senzorul de umiditate a solului, și îl vei controla în funcție de nivelul de umiditate a solului.
 
 ## Hardware
 
 Raspberry Pi are nevoie de un releu.
 
-Releul pe care îl veți folosi este un [Grove relay](https://www.seeedstudio.com/Grove-Relay.html), un releu normal-deschis (ceea ce înseamnă că circuitul de ieșire este deschis sau deconectat atunci când nu se trimite niciun semnal către releu) care poate gestiona circuite de ieșire de până la 250V și 10A.
+Releul pe care îl vei folosi este un [releu Grove](https://www.seeedstudio.com/Grove-Relay.html), un releu normal deschis (ceea ce înseamnă că circuitul de ieșire este deschis sau deconectat atunci când nu este trimis niciun semnal către releu) care poate gestiona circuite de ieșire de până la 250 V și 10 A.
 
-Acesta este un actuator digital, deci se conectează la un pin digital pe Grove Base Hat.
+Acesta este un actuator digital, deci se conectează la un pin digital de pe Grove Base Hat.
 
-### Conectați releul
+### Conectează releul
 
 Releul Grove poate fi conectat la Raspberry Pi.
 
 #### Sarcină
 
-Conectați releul.
+Conectează releul.
 
 ![Un releu Grove](../../../../../translated_images/ro/grove-relay.d426958ca210fbd0.webp)
 
-1. Introduceți un capăt al unui cablu Grove în soclul releului. Acesta va intra doar într-un singur mod.
+1. Introdu un capăt al unui cablu Grove în mufa releului. Poate fi introdus într-un singur sens.
 
-1. Cu Raspberry Pi oprit, conectați celălalt capăt al cablului Grove la soclul digital marcat **D5** pe Grove Base Hat atașat la Pi. Acest soclu este al doilea de la stânga, pe rândul de socluri de lângă pinii GPIO. Lăsați senzorul de umiditate a solului conectat la soclul **A0**.
+1. Cu Raspberry Pi oprit, conectează celălalt capăt al cablului Grove la mufa digitală marcată cu **D5** de pe Grove Base Hat atașat la Pi. Această mufă este a doua din stânga, pe rândul de mufe de lângă pinii GPIO. Lasă senzorul de umiditate a solului conectat la mufa **A0** .
 
-![Releul Grove conectat la soclul D5 și senzorul de umiditate a solului conectat la soclul A0](../../../../../translated_images/ro/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
+![Releul Grove conectat la mufa D5, iar senzorul de umiditate a solului conectat la mufa A0](../../../../../translated_images/ro/pi-relay-and-soil-moisture-sensor.02f3198975b8c53e.webp)
 
-1. Introduceți senzorul de umiditate a solului în pământ, dacă nu este deja introdus din lecția anterioară.
+1. Introdu senzorul de umiditate a solului în sol, dacă nu ai făcut deja acest lucru în lecția anterioară.
 
-## Programați releul
+## Programează releul
 
-Raspberry Pi poate fi acum programat pentru a utiliza releul atașat.
+Acum, Raspberry Pi poate fi programat să folosească releul conectat.
 
 ### Sarcină
 
-Programați dispozitivul.
+Programează dispozitivul.
 
-1. Porniți Pi-ul și așteptați să se încarce.
+1. Pornește Pi și așteaptă să se inițializeze
 
-1. Deschideți proiectul `soil-moisture-sensor` din lecția anterioară în VS Code, dacă nu este deja deschis. Veți adăuga la acest proiect.
+1. Deschide `soil-moisture-sensor` proiectul din lecția anterioară în VS Code, dacă nu este deja deschis. Vei adăuga cod la acest proiect.
 
-1. Adăugați următorul cod în fișierul `app.py` sub importurile existente:
+1. Adaugă următorul cod în fișierul `app.py` de mai jos de importurile existente:
 
     ```python
     from grove.grove_relay import GroveRelay
     ```
 
-    Această instrucțiune importă `GroveRelay` din bibliotecile Grove Python pentru a interacționa cu releul Grove.
+    Această instrucțiune importă `GroveRelay` din bibliotecile Python Grove, pentru a interacționa cu releul Grove.
 
-1. Adăugați următorul cod sub declarația clasei `ADC` pentru a crea o instanță `GroveRelay`:
+1. Adaugă următorul cod sub declarația clasei `ADC` pentru a crea o instanță de `GroveRelay` :
 
     ```python
     relay = GroveRelay(5)
     ```
 
-    Acesta creează un releu utilizând pinul **D5**, pinul digital la care ați conectat releul.
+    Acest lucru creează un releu folosind pinul **D5**, pinul digital la care ai conectat releul.
 
-1. Pentru a testa dacă releul funcționează, adăugați următorul cod în bucla `while True:`:
+1. Pentru a verifica dacă releul funcționează, adaugă următoarele în bucla `while True:` :
 
     ```python
     relay.on()
@@ -64,21 +64,21 @@ Programați dispozitivul.
     relay.off()
     ```
 
-    Codul pornește releul, așteaptă 0,5 secunde, apoi oprește releul.
+    Codul pornește releul, așteaptă 0,5 secunde, apoi îl oprește.
 
-1. Rulați aplicația Python. Releul se va porni și opri la fiecare 10 secunde, cu o întârziere de jumătate de secundă între pornire și oprire. Veți auzi clicul releului când se pornește și când se oprește. Un LED de pe placa Grove se va aprinde când releul este pornit, apoi se va stinge când releul este oprit.
+1. Rulează aplicația Python. Releul se va porni și se va opri la fiecare 10 secunde, cu o pauză de o jumătate de secundă între pornire și oprire. Vei auzi releul făcând clic când se pornește și apoi când se oprește. Un LED de pe placa Grove se va aprinde când releul este pornit, apoi se va stinge când releul este oprit.
 
     ![Releul se pornește și se oprește](../../../../../images/relay-turn-on-off.gif)
 
-## Controlați releul în funcție de umiditatea solului
+## Controlează releul în funcție de umiditatea solului
 
-Acum că releul funcționează, acesta poate fi controlat în funcție de citirile senzorului de umiditate a solului.
+Acum că releul funcționează, acesta poate fi controlat ca răspuns la valorile măsurate ale umidității solului.
 
 ### Sarcină
 
-Controlați releul.
+Controlează releul.
 
-1. Ștergeți cele 3 linii de cod pe care le-ați adăugat pentru a testa releul. Înlocuiți-le cu următorul cod:
+1. Șterge cele 3 linii de cod pe care le-ai adăugat pentru a testa releul. Înlocuiește-le cu următorul cod:
 
     ```python
     if soil_moisture > 450:
@@ -89,11 +89,11 @@ Controlați releul.
         relay.off()
     ```
 
-    Acest cod verifică nivelul de umiditate a solului de la senzorul de umiditate a solului. Dacă este peste 450, pornește releul și îl oprește când scade sub 450.
+    Acest cod verifică nivelul de umiditate a solului măsurat de senzor. Dacă valoarea depășește 450, pornește releul, iar când scade sub 450, îl oprește.
 
-    > 💁 Rețineți că senzorul capacitiv de umiditate a solului citește: cu cât nivelul de umiditate a solului este mai mic, cu atât solul este mai umed și viceversa.
+    > 💁 Remember the capacitive soil moisture sensor reads the lower the soil moisture level, the more moisture there is in the soil and vice versa.
 
-1. Rulați aplicația Python. Veți vedea releul pornindu-se sau oprindu-se în funcție de nivelul de umiditate a solului. Încercați în sol uscat, apoi adăugați apă.
+1. Rulează aplicația Python. Vei vedea că releul se pornește sau se oprește în funcție de nivelul de umiditate a solului. Încearcă în sol uscat, apoi adaugă apă.
 
     ```output
     Soil Moisture: 638
@@ -104,11 +104,13 @@ Controlați releul.
     Soil Moisture is ok, turning relay off.
     ```
 
-> 💁 Puteți găsi acest cod în folderul [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi).
+> 💁 Poți găsi acest cod în folderul [code-relay/pi](../../../../../2-farm/lessons/3-automated-plant-watering/code-relay/pi) .
 
-😀 Programul dvs. de control al releului în funcție de senzorul de umiditate a solului a fost un succes!
+😀 Programul în care senzorul de umiditate a solului controlează un releu a funcționat cu succes!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

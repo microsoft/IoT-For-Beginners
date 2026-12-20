@@ -1,45 +1,47 @@
-# ပုံများအတွက် အကျိုးခံစားခွင့်များ
+# ပုံများအတွက် ရင်းမြစ်ဖော်ပြချက်များ
 
-* Bananas - abderraouf omara မှ [Noun Project](https://thenounproject.com) မှ
-* Brain - Icon Market မှ [Noun Project](https://thenounproject.com) မှ
-* Broadcast - RomStu မှ [Noun Project](https://thenounproject.com) မှ
-* Button - Dan Hetteix မှ [Noun Project](https://thenounproject.com) မှ
-* C451B small-diaphragm condenser microphone - AKG Acoustics မှ။ [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy) at [en.wikipedia](https://en.wikipedia.org/) / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* Calendar - Alice-vector မှ [Noun Project](https://thenounproject.com) မှ
-* Certificate - alimasykurm မှ [Noun Project](https://thenounproject.com) မှ
-* chip - Astatine Lab မှ [Noun Project](https://thenounproject.com) မှ
-* Cloud - Debi Alpa Nugraha မှ [Noun Project](https://thenounproject.com) မှ
-* container - ProSymbols မှ [Noun Project](https://thenounproject.com) မှ
-* CPU - Icon Lauk မှ [Noun Project](https://thenounproject.com) မှ
-* database - Icons Bazaar မှ [Noun Project](https://thenounproject.com) မှ
-* dial - Jamie Dickinson မှ [Noun Project](https://thenounproject.com) မှ
-* GPS - mim studio မှ [Noun Project](https://thenounproject.com) မှ
-* heater - Pascal Heß မှ [Noun Project](https://thenounproject.com) မှ
-* Idea - Pause08 မှ [Noun Project](https://thenounproject.com) မှ
-* IoT - Adrien Coquet မှ [Noun Project](https://thenounproject.com) မှ
-* LED - abderraouf omara မှ [Noun Project](https://thenounproject.com) မှ
-* ldr - Eucalyp မှ [Noun Project](https://thenounproject.com) မှ
-* lightbulb - Maxim Kulikov မှ [Noun Project](https://thenounproject.com) မှ
-* Microcontroller - Template မှ [Noun Project](https://thenounproject.com) မှ
-* mobile phone - Alice-vector မှ [Noun Project](https://thenounproject.com) မှ
-* motor - Bakunetsu Kaito မှ [Noun Project](https://thenounproject.com) မှ
-* Patti Smith - Shure SM58 (dynamic cardioid type) microphone ဖြင့် သီဆိုနေသည်။ Beni Köhler / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* Plant - Alex Muravev မှ [Noun Project](https://thenounproject.com) မှ
-* Plant Cell - Léa Lortal မှ [Noun Project](https://thenounproject.com) မှ
-* probe - Adnen Kadri မှ [Noun Project](https://thenounproject.com) မှ
-* ram - Atif Arshad မှ [Noun Project](https://thenounproject.com) မှ
-* Raspberry Pi 4 - Michael Henzler / [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* recording - Aybige Speaker မှ [Noun Project](https://thenounproject.com) မှ
-* Satellite - Noura Mbarki မှ [Noun Project](https://thenounproject.com) မှ
-* smart sensor - Andrei Yushchenko မှ [Noun Project](https://thenounproject.com) မှ
-* Speaker - Gregor Cresnar မှ [Noun Project](https://thenounproject.com) မှ
-* switch - Chattapat မှ [Noun Project](https://thenounproject.com) မှ
-* Temperature - Vectors Market မှ [Noun Project](https://thenounproject.com) မှ
-* tomato - parkjisun မှ [Noun Project](https://thenounproject.com) မှ
-* Watering Can - Daria Moskvina မှ [Noun Project](https://thenounproject.com) မှ
-* weather - Adrien Coquet မှ [Noun Project](https://thenounproject.com) မှ
+* abderraouf omara ဖန်တီးထားသော ငှက်ပျောသီးပုံ၊ [Noun Project](https://thenounproject.com)
+* Icon Market ဖန်တီးထားသော ဦးနှောက်ပုံ၊ [Noun Project](https://thenounproject.com)
+* RomStu ဖန်တီးထားသော ထုတ်လွှင့်မှုပုံ၊ [Noun Project](https://thenounproject.com)
+* Dan Hetteix ဖန်တီးထားသော ခလုတ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* C451B အသေးစား diaphragm condenser မိုက်ခရိုဖုန်း၊ AKG Acoustics မှ။ [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy) တွင် [en.wikipedia](https://en.wikipedia.org/) / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Alice-vector ဖန်တီးထားသော ပြက္ခဒိန်ပုံ၊ [Noun Project](https://thenounproject.com)
+* alimasykurm ဖန်တီးထားသော လက်မှတ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Astatine Lab ဖန်တီးထားသော ချစ်ပ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Debi Alpa Nugraha ဖန်တီးထားသော တိမ်တိုက်ပုံ၊ [Noun Project](https://thenounproject.com)
+* ProSymbols ဖန်တီးထားသော ကွန်တိန်နာပုံ၊ [Noun Project](https://thenounproject.com)
+* Icon Lauk ဖန်တီးထားသော CPU ပုံ၊ [Noun Project](https://thenounproject.com)
+* Icons Bazaar ဖန်တီးထားသော ဒေတာဘေ့စ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Jamie Dickinson ဖန်တီးထားသော ဒိုင်ခွက်ပုံ၊ [Noun Project](https://thenounproject.com)
+* mim studio ဖန်တီးထားသော GPS ပုံ၊ [Noun Project](https://thenounproject.com)
+* Pascal Heß ဖန်တီးထားသော အပူပေးစက်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Pause08 ဖန်တီးထားသော အကြံဉာဏ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Adrien Coquet ဖန်တီးထားသော IoT ပုံ၊ [Noun Project](https://thenounproject.com)
+* abderraouf omara ဖန်တီးထားသော LED ပုံ၊ [Noun Project](https://thenounproject.com)
+* Eucalyp ဖန်တီးထားသော LDR ပုံ၊ [Noun Project](https://thenounproject.com)
+* Maxim Kulikov ဖန်တီးထားသော မီးလုံးပုံ၊ [Noun Project](https://thenounproject.com)
+* Template ဖန်တီးထားသော မိုက်ခရိုကွန်ထရိုလာပုံ၊ [Noun Project](https://thenounproject.com)
+* Alice-vector ဖန်တီးထားသော မိုဘိုင်းဖုန်းပုံ၊ [Noun Project](https://thenounproject.com)
+* Bakunetsu Kaito ဖန်တီးထားသော မော်တာပုံ၊ [Noun Project](https://thenounproject.com)
+* Patti Smith သည် Shure SM58 (dynamic cardioid အမျိုးအစား) မိုက်ခရိုဖုန်းထဲသို့ သီဆိုနေသည်။ Beni Köhler / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Alex Muravev ဖန်တီးထားသော အပင်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Léa Lortal ဖန်တီးထားသော အပင်ဆဲလ်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Adnen Kadri ဖန်တီးထားသော တိုင်းတာကိရိယာပုံ၊ [Noun Project](https://thenounproject.com)
+* Atif Arshad ဖန်တီးထားသော RAM ပုံ၊ [Noun Project](https://thenounproject.com)
+* Raspberry Pi 4။ Michael Henzler / [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* Aybige Speaker ဖန်တီးထားသော အသံဖမ်းယူမှုပုံ၊ [Noun Project](https://thenounproject.com)
+* Noura Mbarki ဖန်တီးထားသော ဂြိုဟ်တုပုံ၊ [Noun Project](https://thenounproject.com)
+* Andrei Yushchenko ဖန်တီးထားသော စမတ်အာရုံခံကိရိယာပုံ၊ [Noun Project](https://thenounproject.com)
+* Gregor Cresnar ဖန်တီးထားသော စပီကာပုံ၊ [Noun Project](https://thenounproject.com)
+* Chattapat ဖန်တီးထားသော ခလုတ်ပုံ၊ [Noun Project](https://thenounproject.com)*
+* Vectors Market ဖန်တီးထားသော အပူချိန်ပုံ၊ [Noun Project](https://thenounproject.com)
+* parkjisun ဖန်တီးထားသော ခရမ်းချဉ်သီးပုံ၊ Noun Project မှ [Noun Project](https://thenounproject.com)
+* Daria Moskvina ဖန်တီးထားသော ရေလောင်းခွက်ပုံ၊ [Noun Project](https://thenounproject.com)
+* Adrien Coquet ဖန်တီးထားသော ရာသီဥတုပုံ၊ [Noun Project](https://thenounproject.com)
 
 ---
 
-**အကြောင်းကြားချက်**:  
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) ကို အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှုအတွက် ကြိုးစားနေသော်လည်း၊ အလိုအလျောက် ဘာသာပြန်ခြင်းတွင် အမှားများ သို့မဟုတ် မမှန်ကန်မှုများ ပါဝင်နိုင်သည်ကို သတိပြုပါ။ မူရင်းဘာသာစကားဖြင့် ရေးသားထားသော စာရွက်စာတမ်းကို အာဏာရှိသော ရင်းမြစ်အဖြစ် သတ်မှတ်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် လူ့ဘာသာပြန်ပညာရှင်များမှ ပရော်ဖက်ရှင်နယ် ဘာသာပြန်ခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော အလွဲအလွဲအချော်များ သို့မဟုတ် အနားလွဲမှုများအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

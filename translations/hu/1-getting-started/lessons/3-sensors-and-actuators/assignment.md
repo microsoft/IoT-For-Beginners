@@ -1,22 +1,24 @@
-# Kutatás: érzékelők és működtetők
+# Érzékelők és aktuátorok kutatása
 
-## Utasítások
+## Útmutató
 
-Ez a lecke az érzékelőkről és működtetőkről szólt. Kutass fel és írj le egy érzékelőt és egy működtetőt, amelyet egy IoT fejlesztői készlettel lehet használni, beleértve:
+Ez a lecke az érzékelőkről és aktuátorokról szólt. Kutass fel és mutass be egy érzékelőt és egy aktuátort, amelyek IoT-fejlesztőkészlettel használhatók. Térj ki a következőkre:
 
-* Mit csinál
-* Az elektronika/hardver, amelyet belül használnak
-* Analóg vagy digitális
-* Milyen egységekben és tartományban mér vagy fogad bemeneteket
+* Mire való
+* A benne használt elektronika/hardver
+* Analóg vagy digitális-e
+* Mik a bemenetek vagy mérések mértékegységei és tartományai
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő | Megfelelő | Fejlesztésre szorul |
-| --------- | ---------- | --------- | ------------------- |
-| Érzékelő leírása | Az érzékelőt részletesen leírta, beleértve a fenti 4 szakasz mindegyikét. | Az érzékelőt leírta, de csak 2-3 szakaszt tudott megadni a fentiek közül. | Az érzékelőt leírta, de csak 1 szakaszt tudott megadni a fentiek közül. |
-| Működtető leírása | A működtetőt részletesen leírta, beleértve a fenti 4 szakasz mindegyikét. | A működtetőt leírta, de csak 2-3 szakaszt tudott megadni a fentiek közül. | A működtetőt leírta, de csak 1 szakaszt tudott megadni a fentiek közül. |
+| Szempontok | Kiváló | Megfelelő | Fejlesztésre szorul |
+| -------- | --------- | -------- | ----------------- |
+| Mutass be egy érzékelőt | Bemutatott egy érzékelőt, és a fent felsorolt mind a 4 szempontról részletesen írt. | Bemutatott egy érzékelőt, de a fenti szempontok közül csak 2–3-ról tudott írni. | Bemutatott egy érzékelőt, de a fenti szempontok közül csak 1-ről tudott írni. |
+| Mutass be egy aktuátort | Bemutatott egy aktuátort, és a fent felsorolt mind a 4 szempontról részletesen írt. | Bemutatott egy aktuátort, de a fenti szempontok közül csak 2–3-ról tudott írni. | Bemutatott egy aktuátort, de a fenti szempontok közül csak 1-ről tudott írni. |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

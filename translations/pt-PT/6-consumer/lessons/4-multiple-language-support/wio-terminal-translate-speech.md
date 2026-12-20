@@ -1,33 +1,33 @@
-# Traduzir discurso - Wio Terminal
+# Traduzir voz - Wio Terminal
 
-Nesta parte da lição, vais escrever código para traduzir texto utilizando o serviço de tradução.
+Nesta parte da lição, vai escrever código para traduzir texto utilizando o serviço de tradução.
 
-## Converter texto em discurso utilizando o serviço de tradução
+## Converter texto em voz utilizando o serviço de tradução
 
-A API REST do serviço de discurso não suporta traduções diretas. Em vez disso, podes usar o serviço Translator para traduzir o texto gerado pelo serviço de discurso para texto, bem como o texto da resposta falada. Este serviço tem uma API REST que podes usar para traduzir o texto, mas para facilitar o uso, será encapsulado num outro trigger HTTP na tua aplicação de funções.
+A API REST do serviço de voz não suporta traduções diretas. Em vez disso, pode utilizar o serviço Translator para traduzir o texto gerado pelo serviço de conversão de voz em texto e o texto da resposta falada. Este serviço tem uma API REST que pode utilizar para traduzir o texto, mas, para facilitar a utilização, esta será encapsulada noutro acionador HTTP na aplicação de funções.
 
-### Tarefa - criar uma função serverless para traduzir texto
+### Tarefa - criar uma função sem servidor para traduzir texto
 
-1. Abre o teu projeto `smart-timer-trigger` no VS Code e abre o terminal, garantindo que o ambiente virtual está ativado. Caso contrário, termina e recria o terminal.
+1. Abra o seu `smart-timer-trigger` projeto no VS Code e abra o terminal, certificando-se de que o ambiente virtual está ativado. Caso contrário, feche e volte a criar o terminal.
 
-1. Abre o ficheiro `local.settings.json` e adiciona as definições para a chave da API do Translator e a localização:
+1. Abra o ficheiro `local.settings.json` e adicione as definições da chave e da localização da API do Translator:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Substitui `<key>` pela chave da API do recurso do serviço Translator. Substitui `<location>` pela localização que utilizaste ao criar o recurso do serviço Translator.
+    Substitua `<key>` pela chave da API do recurso do serviço Translator. Substitua `<location>` pela localização que utilizou quando criou o recurso do serviço Translator.
 
-1. Adiciona um novo trigger HTTP a esta aplicação chamado `translate-text` utilizando o seguinte comando no terminal do VS Code, na pasta raiz do projeto da aplicação de funções:
+1. Adicione a esta aplicação um novo acionador HTTP chamado `translate-text` utilizando o seguinte comando no terminal do VS Code, dentro da pasta raiz do projeto da aplicação de funções:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Isto criará um trigger HTTP chamado `translate-text`.
+    Isto irá criar um acionador HTTP chamado `translate-text`.
 
-1. Substitui o conteúdo do ficheiro `__init__.py` na pasta `translate-text` pelo seguinte:
+1. Substitua o conteúdo do ficheiro `__init__.py` na pasta `translate-text` pelo seguinte:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Este código extrai o texto e os idiomas do pedido HTTP. Em seguida, faz um pedido à API REST do Translator, passando os idiomas como parâmetros para o URL e o texto a traduzir como corpo. Finalmente, a tradução é devolvida.
+    Este código extrai o texto e os idiomas do pedido HTTP. Em seguida, faz um pedido à API REST do Translator, passando os idiomas como parâmetros do URL e o texto a traduzir no corpo do pedido. Por fim, a tradução é devolvida.
 
-1. Executa a tua aplicação de funções localmente. Podes então chamá-la utilizando uma ferramenta como o curl, da mesma forma que testaste o trigger HTTP `text-to-timer`. Certifica-te de passar o texto a traduzir e os idiomas como um corpo JSON:
+1. Execute a aplicação de funções localmente. Pode então chamar esta aplicação utilizando uma ferramenta como o curl, da mesma forma que testou o acionador HTTP `text-to-timer` . Certifique-se de que passa o texto a traduzir e os idiomas num corpo JSON:
 
     ```json
     {
@@ -80,53 +80,53 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     }
     ```
 
-    Este exemplo traduz *Définir une minuterie de 30 secondes* de francês para inglês dos EUA. Ele retornará *Set a 30-second timer*.
+    Este exemplo traduz *Définir une minuterie de 30 secondes* do francês para inglês dos EUA. O resultado será *Set a 30-second timer*.
 
-> 💁 Podes encontrar este código na pasta [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Pode encontrar este código na pasta [de código/de funções](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Tarefa - usar a função Translator para traduzir texto
+### Tarefa - utilizar a função Translator para traduzir texto
 
-1. Abre o projeto `smart-timer` no VS Code, caso ainda não esteja aberto.
+1. Abra o `smart-timer` projeto no VS Code, caso ainda não esteja aberto.
 
-1. O teu temporizador inteligente terá 2 idiomas definidos - o idioma do servidor que foi usado para treinar o LUIS (o mesmo idioma também é usado para construir as mensagens para falar com o utilizador) e o idioma falado pelo utilizador. Atualiza a constante `LANGUAGE` no ficheiro de cabeçalho `config.h` para ser o idioma que será falado pelo utilizador e adiciona uma nova constante chamada `SERVER_LANGUAGE` para o idioma usado para treinar o LUIS:
+1. O seu temporizador inteligente terá 2 idiomas definidos: o idioma do servidor que foi utilizado para treinar o LUIS (o mesmo idioma também é utilizado para criar as mensagens a dizer ao utilizador), e o idioma falado pelo utilizador. Atualize a `LANGUAGE` constante no ficheiro de cabeçalho `config.h` para corresponder ao idioma que será falado pelo utilizador e adicione uma nova constante chamada `SERVER_LANGUAGE` para o idioma utilizado para treinar o LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Substitui `<user language>` pelo nome do locale do idioma que vais falar, por exemplo, `fr-FR` para francês ou `zn-HK` para cantonês.
+    Substitua `<user language>` pelo nome da região do idioma em que vai falar, por exemplo `fr-FR` para francês ou `zn-HK` para cantonês.
 
-    Substitui `<server language>` pelo nome do locale do idioma usado para treinar o LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Podes encontrar uma lista dos idiomas suportados e os seus nomes de locale na [documentação de suporte a idiomas e vozes nos Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Se não falas vários idiomas, podes usar um serviço como o [Bing Translate](https://www.bing.com/translator) ou o [Google Translate](https://translate.google.com) para traduzir do teu idioma preferido para um idioma à tua escolha. Estes serviços podem reproduzir áudio do texto traduzido.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Por exemplo, se treinares o LUIS em inglês, mas quiseres usar francês como idioma do utilizador, podes traduzir frases como "set a 2 minute and 27 second timer" de inglês para francês usando o Bing Translate e, em seguida, usar o botão **Ouvir tradução** para falar a tradução no teu microfone.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![O botão ouvir tradução no Bing Translate](../../../../../translated_images/pt-PT/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/pt-PT/bing-translate.348aa796d6efe2a9.webp)
 
-1. Adiciona a chave da API do Translator e a localização abaixo de `SPEECH_LOCATION`:
+1. Adicione a chave e a localização da API do Translator abaixo de `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Substitui `<KEY>` pela chave da API do recurso do serviço Translator. Substitui `<LOCATION>` pela localização que utilizaste ao criar o recurso do serviço Translator.
+    Substitua `<KEY>` pela chave da API do recurso do serviço Translator. Substitua `<LOCATION>` pela localização que utilizou quando criou o recurso do serviço Translator.
 
-1. Adiciona o URL do trigger do Translator abaixo de `VOICE_URL`:
+1. Adicione o URL do acionador do Translator abaixo de `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Substitui `<URL>` pelo URL do trigger HTTP `translate-text` na tua aplicação de funções. Este será o mesmo valor de `TEXT_TO_TIMER_FUNCTION_URL`, exceto com o nome da função `translate-text` em vez de `text-to-timer`.
+    Substitua `<URL>` pelo URL do acionador `translate-text` HTTP na sua aplicação de funções. Será igual ao valor de `TEXT_TO_TIMER_FUNCTION_URL`, mas com o nome da função `translate-text` em vez de `text-to-timer`.
 
-1. Adiciona um novo ficheiro à pasta `src` chamado `text_translator.h`.
+1. Adicione um novo ficheiro à pasta `src` chamado `text_translator.h`.
 
-1. Este novo ficheiro de cabeçalho `text_translator.h` conterá uma classe para traduzir texto. Adiciona o seguinte a este ficheiro para declarar esta classe:
+1. Este novo ficheiro `text_translator.h` de cabeçalho conterá uma classe para traduzir texto. Adicione o seguinte a este ficheiro para declarar esta classe:
 
     ```cpp
     #pragma once
@@ -148,9 +148,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     TextTranslator textTranslator;
     ```
 
-    Isto declara a classe `TextTranslator`, juntamente com uma instância desta classe. A classe tem um único campo para o cliente WiFi.
+    Isto declara a classe `TextTranslator` , juntamente com uma instância desta classe. A classe tem um único campo para o cliente Wi-Fi.
 
-1. Na secção `public` desta classe, adiciona um método para traduzir texto:
+1. À secção `public` desta classe, adicione um método para traduzir texto:
 
     ```cpp
     String translateText(String text, String from_language, String to_language)
@@ -158,9 +158,9 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     }
     ```
 
-    Este método recebe o idioma de origem e o idioma de destino. Ao lidar com discurso, o discurso será traduzido do idioma do utilizador para o idioma do servidor LUIS, e ao dar respostas, será traduzido do idioma do servidor LUIS para o idioma do utilizador.
+    Este método recebe o idioma de origem e o idioma de destino. Ao processar voz, a voz será traduzida do idioma do utilizador para o idioma do servidor LUIS e, ao dar respostas, será traduzida do idioma do servidor LUIS para o idioma do utilizador.
 
-1. Neste método, adiciona código para construir um corpo JSON contendo o texto a traduzir e os idiomas:
+1. Neste método, adicione código para construir um corpo JSON que contenha o texto a traduzir e os idiomas:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     Serial.print(to_language);
     ```
 
-1. Abaixo disso, adiciona o seguinte código para enviar o corpo para a aplicação de funções serverless:
+1. Abaixo deste código, adicione o seguinte para enviar o corpo à aplicação de funções sem servidor:
 
     ```cpp
     HTTPClient httpClient;
@@ -188,7 +188,7 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. Em seguida, adiciona código para obter a resposta:
+1. Em seguida, adicione código para obter a resposta:
 
     ```cpp
     String translated_text = "";
@@ -206,7 +206,7 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     }
     ```
 
-1. Finalmente, adiciona código para fechar a conexão e devolver o texto traduzido:
+1. Por fim, adicione código para fechar a ligação e devolver o texto traduzido:
 
     ```cpp
     httpClient.end();
@@ -214,34 +214,34 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     return translated_text;
     ```
 
-### Tarefa - traduzir o discurso reconhecido e as respostas
+### Tarefa - traduzir a voz reconhecida e as respostas
 
-1. Abre o ficheiro `main.cpp`.
+1. Abra o ficheiro `main.cpp` .
 
-1. Adiciona uma diretiva de inclusão no topo do ficheiro para o ficheiro de cabeçalho da classe `TextTranslator`:
+1. Adicione uma diretiva include no início do ficheiro para o ficheiro de cabeçalho da classe `TextTranslator` :
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. O texto que é dito quando um temporizador é definido ou expira precisa de ser traduzido. Para isso, adiciona o seguinte como a primeira linha da função `say`:
+1. O texto dito quando um temporizador é definido ou expira tem de ser traduzido. Para isso, adicione o seguinte como primeira linha da função `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Isto traduzirá o texto para o idioma do utilizador.
+    Isto irá traduzir o texto para o idioma do utilizador.
 
-1. Na função `processAudio`, o texto é recuperado do áudio capturado com a chamada `String text = speechToText.convertSpeechToText();`. Após esta chamada, traduz o texto:
+1. Na função `processAudio` , o texto é obtido a partir do áudio capturado com a chamada `String text = speechToText.convertSpeechToText();` . Após esta chamada, traduza o texto:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Isto traduzirá o texto do idioma do utilizador para o idioma usado no servidor.
+    Isto irá traduzir o texto do idioma do utilizador para o idioma utilizado no servidor.
 
-1. Compila este código, carrega-o no teu Wio Terminal e testa-o através do monitor serial. Assim que vires `Ready` no monitor serial, pressiona o botão C (o do lado esquerdo, mais próximo do interruptor de energia) e fala. Certifica-te de que a tua aplicação de funções está em execução e pede um temporizador no idioma do utilizador, seja falando esse idioma ou usando uma aplicação de tradução.
+1. Compile este código, carregue-o para o seu Wio Terminal e teste-o através do monitor de série. Quando vir `Ready` no monitor de série, prima o botão C (o que está do lado esquerdo, mais próximo do interruptor de alimentação), e fale. Certifique-se de que a aplicação de funções está em execução e peça um temporizador no idioma do utilizador, falando nesse idioma ou utilizando uma aplicação de tradução.
 
     ```output
     Connecting to WiFi..
@@ -265,9 +265,13 @@ A API REST do serviço de discurso não suporta traduções diretas. Em vez diss
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Podes encontrar este código na pasta [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Pode encontrar este código na pasta [de código/do Wio Terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 O teu programa de temporizador multilingue foi um sucesso!
+😀 O seu programa de temporizador multilingue foi um sucesso!
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, tenha em atenção que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

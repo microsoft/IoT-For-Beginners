@@ -1,18 +1,18 @@
 # 測量溫度 - Wio Terminal
 
-在本課程中，你將為 Wio Terminal 添加一個溫度感應器，並從中讀取溫度值。
+在本課程的這部分，你會為 Wio Terminal 加入溫度感應器，並讀取溫度值。
 
 ## 硬件
 
 Wio Terminal 需要一個溫度感應器。
 
-你將使用的感應器是 [DHT11 濕度和溫度感應器](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)，它將兩個感應器結合在一個封裝中。這是一款相當流行的感應器，市面上有許多商業化的感應器結合了溫度、濕度，有時還包括大氣壓力。溫度感應器部分是一個負溫度係數（NTC）熱敏電阻，這是一種電阻隨溫度升高而減少的熱敏電阻。
+你會使用的感應器是 [DHT11 濕度及溫度感應器](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)，它將兩個感應器結合在同一個封裝內。這類感應器相當普遍，市面上有不少產品會結合溫度、濕度，有時還包括大氣壓力感應器。溫度感應器部分是一種負溫度係數 (NTC) 熱敏電阻，即電阻值會隨溫度上升而下降的熱敏電阻。
 
-這是一個數字感應器，因此內置了 ADC（模數轉換器），可以生成包含溫度和濕度數據的數字信號，供微控制器讀取。
+這是一個數碼感應器，因此內置 ADC，可產生包含溫度和濕度數據的數碼訊號，供微控制器讀取。
 
 ### 連接溫度感應器
 
-Grove 溫度感應器可以連接到 Wio Terminal 的數字端口。
+Grove 溫度感應器可連接到 Wio Terminal 的數碼連接埠。
 
 #### 任務 - 連接溫度感應器
 
@@ -20,51 +20,51 @@ Grove 溫度感應器可以連接到 Wio Terminal 的數字端口。
 
 ![Grove 溫度感應器](../../../../../translated_images/zh-HK/grove-dht11.07f8eafceee17004.webp)
 
-1. 將 Grove 電纜的一端插入濕度和溫度感應器上的插座。它只能以一種方式插入。
+1. 將 Grove 線的一端插入濕度及溫度感應器的插座。插頭只有一個方向可以插入。
 
-1. 在 Wio Terminal 未連接到電腦或其他電源的情況下，將 Grove 電纜的另一端連接到 Wio Terminal 屏幕右側的 Grove 插座。這是距離電源按鈕最遠的插座。
+1. 先將 Wio Terminal 與電腦或其他電源斷開，再將 Grove 線的另一端連接到 Wio Terminal 右側的 Grove 插座（面向屏幕時）。這是距離電源按鈕最遠的插座。
 
-![Grove 溫度感應器連接到右側插座](../../../../../translated_images/zh-HK/wio-temperature-sensor.2934928f38c7f79a.webp)
+![連接到右側插座的 Grove 溫度感應器](../../../../../translated_images/zh-HK/wio-temperature-sensor.2934928f38c7f79a.webp)
 
-## 編程溫度感應器
+## 編寫溫度感應器程式
 
-現在可以為 Wio Terminal 編程以使用已連接的溫度感應器。
+現在可以為 Wio Terminal 編寫程式，使用已連接的溫度感應器。
 
-### 任務 - 編程溫度感應器
+### 任務：編寫溫度感應器程式
 
-編程設備。
+為裝置編寫程式。
 
-1. 使用 PlatformIO 創建一個全新的 Wio Terminal 項目。將此項目命名為 `temperature-sensor`。在 `setup` 函數中添加代碼以配置串口。
+1. 使用 PlatformIO 建立一個全新的 Wio Terminal 專案。將此專案命名為 `temperature-sensor`。 `setup` 函數中加入程式碼以設定序列埠。
 
-    > ⚠️ 如果需要，可以參考 [項目 1，課程 1 中創建 PlatformIO 項目的指導](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project)。
+    > ⚠️ 如有需要，可參閱 [專案 1 第 1 課中建立 PlatformIO 專案的指示](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. 在項目的 `platformio.ini` 文件中添加 Seeed Grove 濕度和溫度感應器庫的依賴：
+1. 在專案的 `platformio.ini` 檔案中加入 Seeed Grove 濕度及溫度感應器程式庫的程式庫相依項目：
 
     ```ini
     lib_deps =
         seeed-studio/Grove Temperature And Humidity Sensor @ 1.0.1
     ```
 
-    > ⚠️ 如果需要，可以參考 [項目 1，課程 4 中向 PlatformIO 項目添加庫的指導](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries)。
+    > ⚠️ 如有需要，可參閱 [專案 1 第 4 課中將程式庫加入 PlatformIO 專案的指示](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md#install-the-wifi-and-mqtt-arduino-libraries).
 
-1. 在文件頂部的現有 `#include <Arduino.h>` 下添加以下 `#include` 指令：
+1. 在檔案頂部，現有項目下方加入以下 `#include` 指示： `#include <Arduino.h>`:
 
     ```cpp
     #include <DHT.h>
     #include <SPI.h>
     ```
 
-    這些指令導入了與感應器交互所需的文件。`DHT.h` 標頭文件包含感應器本身的代碼，而添加 `SPI.h` 標頭確保在應用程序編譯時鏈接到與感應器通信所需的代碼。
+    這會匯入與感應器互動所需的檔案。 `DHT.h` 標頭檔包含感應器本身的程式碼，而加入 `SPI.h` 標頭檔可確保編譯應用程式時，連結與感應器通訊所需的程式碼。
 
-1. 在 `setup` 函數之前，聲明 DHT 感應器：
+1. 函數之前，`setup` 宣告 DHT 感應器：
 
     ```cpp
     DHT dht(D0, DHT11);
     ```
 
-    這聲明了一個 `DHT` 類的實例，用於管理**數字濕度和溫度感應器**。它連接到 Wio Terminal 的 `D0` 端口，即右側的 Grove 插座。第二個參數告訴代碼使用的是 *DHT11* 感應器——你使用的庫支持此感應器的其他變體。
+    這會宣告一個 `DHT` 類別的實例，該類別負責管理 <strong>數</strong>碼 <strong>濕</strong>度及 <strong>溫</strong>度感應器。它連接到連接埠 `D0`，即 Wio Terminal 右側的 Grove 插座。第二個參數會告知程式所使用的感應器是 *DHT11* 感應器；你使用的程式庫亦支援這款感應器的其他型號。
 
-1. 在 `setup` 函數中添加代碼以設置串行連接：
+1. 函數中，加入設定序列連線的程式碼： `setup` ：
 
     ```cpp
     void setup()
@@ -78,13 +78,13 @@ Grove 溫度感應器可以連接到 Wio Terminal 的數字端口。
     }
     ```
 
-1. 在 `setup` 函數的最後一個 `delay` 之後，添加啟動 DHT 感應器的調用：
+1. 函數結尾處，在最後一個 `setup` 之後，加入呼叫以啟動 DHT 感應器： `delay`。
 
     ```cpp
     dht.begin();
     ```
 
-1. 在 `loop` 函數中添加代碼以調用感應器並將溫度打印到串口：
+1. 函數中，加入呼叫感應器並將溫度輸出到序列埠的程式碼： `loop` ：
 
     ```cpp
     void loop()
@@ -99,17 +99,17 @@ Grove 溫度感應器可以連接到 Wio Terminal 的數字端口。
     }
     ```
 
-    此代碼聲明了一個包含 2 個浮點數的空數組，並將其傳遞給 `DHT` 實例上的 `readTempAndHumidity` 調用。此調用將數組填充為 2 個值——濕度存儲在數組的第 0 個項目中（請記住，在 C++ 中，數組是從 0 開始的，因此第 0 個項目是數組的“第一”項目），溫度存儲在第 1 個項目中。
+    這段程式碼會宣告一個包含 2 個浮點數的空陣列，並將它傳入對 `readTempAndHumidity` 的呼叫，對象是 `DHT` 實例。這個呼叫會將 2 個值填入陣列：濕度會存入陣列的第 0 個項目 (請記住，在 C++ 中陣列以 0 為起始索引，所以第 0 個項目就是陣列的「第一個」項目)，而溫度則會存入第 1 個項目。
 
-    溫度從數組的第 1 個項目中讀取，並打印到串口。
+    The temperature is read from the 1st item in the array, and printed to the serial port.
 
-    > 🇺🇸 溫度以攝氏度讀取。對於美國人，若要將攝氏度轉換為華氏度，請將讀取的攝氏值除以 5，然後乘以 9，再加上 32。例如，20°C 的溫度讀數轉換為 ((20/5)*9) + 32 = 68°F。
+    > 🇺🇸 The temperature is read in Celsius. For Americans, to convert this to Fahrenheit, divide the Celsius value read by 5, then multiply by 9, then add 32. For example, a temperature reading of 20°C becomes ((20/5)*9) + 32 = 68°F.
 
-1. 編譯並上傳代碼到 Wio Terminal。
+1. 將程式碼建置並上載到 Wio Terminal。
 
-    > ⚠️ 如果需要，可以參考 [項目 1，課程 1 中創建 PlatformIO 項目的指導](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app)。
+    > ⚠️ 如有需要，可參閱 [專案 1 第 1 課中建立 PlatformIO 專案的指示](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. 上傳完成後，可以使用串口監視器監控溫度：
+1. 上載後，你可以使用序列監視器監察溫度：
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,11 +124,13 @@ Grove 溫度感應器可以連接到 Wio Terminal 的數字端口。
     Temperature: 24.00°C
     ```
 
-> 💁 你可以在 [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) 文件夾中找到此代碼。
+> 💁 你可以在 [code-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-temperature/wio-terminal) 資料夾中找到這段程式碼。
 
-😀 你的溫度感應器程式成功了！
+😀 你的溫度感應器程式成功運作了!
 
 ---
 
-**免責聲明**：  
-本文件已使用人工智能翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要信息，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

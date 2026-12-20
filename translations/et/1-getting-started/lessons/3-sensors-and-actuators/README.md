@@ -1,221 +1,224 @@
-# Suhtle füüsilise maailmaga sensorite ja täiturmehhanismide abil
+# Füüsilise maailmaga suhtlemine andurite ja täiturite abil
 
-![Selle õppetunni visand](../../../../../translated_images/et/lesson-3.cc3b7b4cd646de59.webp)
+![Selle õppetunni visuaalne kokkuvõte](../../../../../translated_images/et/lesson-3.cc3b7b4cd646de59.webp)
 
-> Visandi autor [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Visuaalse kokkuvõtte autor: [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pildil.
 
-See õppetund oli osa [Hello IoT sarjast](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) programmis. Õppetund jagunes kaheks videoks - 1-tunnine loeng ja 1-tunnine küsimuste-vastuste tund, kus käsitleti loengu teemasid süvitsi ja vastati küsimustele.
+Seda õppetundi õpetati sarja [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) raames, mille korraldas [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Õppetund koosnes kahest videost: ühetunnisest õppetunnist ja ühetunnisest konsultatsioonist, kus käsitleti õppetunni teemasid põhjalikumalt ning vastati küsimustele.
 
-[![Õppetund 3: Suhtle füüsilise maailmaga sensorite ja täiturmehhanismide abil](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Õppetund 3: füüsilise maailmaga suhtlemine andurite ja täiturite abil](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Õppetund 3: Suhtle füüsilise maailmaga sensorite ja täiturmehhanismide abil - Küsimuste-vastuste tund](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Õppetund 3: füüsilise maailmaga suhtlemine andurite ja täiturite abil – konsultatsioon](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
-> 🎥 Klõpsa ülalolevatel piltidel, et vaadata videoid
+> 🎥 Videote vaatamiseks klõpsake ülalolevatel piltidel
 
-## Eelloengu viktoriin
+## Eeltest
 
-[Eelloengu viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
+[Eeltest](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/5)
 
 ## Sissejuhatus
 
-Selles õppetunnis tutvustatakse kahte olulist IoT-seadme komponenti - sensoreid ja täiturmehhanisme. Sa saad praktiliselt nendega töötada, lisades oma IoT-projektile valgussensori ja LED-i, mida juhitakse valguse taseme järgi, luues sisuliselt öölambi.
+Selles õppetunnis tutvustatakse kaht olulist mõistet, mis puudutavad teie asjade interneti seadet: andureid ja täitureid. Saate mõlemat ka ise proovida: lisate oma asjade interneti projektile valgusanduri ja seejärel lisate valguse taseme järgi juhitava LED-i, et ehitada öölamp.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Mis on sensorid?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Sensori kasutamine](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Sensori tüübid](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Mis on täiturmehhanismid?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Täiturmehhanismi kasutamine](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Täiturmehhanismide tüübid](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Mis on andurid?](#what-are-sensors)
+* [Anduri kasutamine](#use-a-sensor)
+* [Andurite tüübid](#sensor-types)
+* [Mis on täiturid?](#what-are-actuators)
+* [Täiturseadme kasutamine](#use-an-actuator)
+* [Täiturite tüübid](#actuator-types)
 
-## Mis on sensorid?
+## Mis on andurid?
 
-Sensorid on riistvaraseadmed, mis tajuvad füüsilist maailma - nad mõõdavad enda ümber ühte või mitut omadust ja edastavad teabe IoT-seadmele. Sensoreid on väga palju erinevaid, kuna mõõdetavaid omadusi on palju, alates looduslikest omadustest nagu õhutemperatuur kuni füüsiliste interaktsioonideni nagu liikumine.
+Andurid on riistvaraseadmed, mis tajuvad füüsilist maailma ehk mõõdavad üht või mitut ümbritsevat omadust ja saadavad teabe asjade interneti seadmesse. Andurite valik on väga lai, sest mõõta saab väga paljusid asju – looduslikest omadustest, näiteks õhutemperatuurist, kuni füüsiliste toiminguteni, näiteks liikumiseni.
 
-Mõned levinumad sensorid on:
+Levinud andurite hulka kuuluvad:
 
-* Temperatuuriandurid - need mõõdavad õhutemperatuuri või temperatuuri, milles nad asuvad. Huvilistele ja arendajatele on need sageli kombineeritud õhurõhu ja niiskuse mõõtmisega ühes sensoris.
-* Nupud - need tuvastavad, kui neid on vajutatud.
-* Valgussensorid - need tuvastavad valguse tasemeid ja võivad olla mõeldud konkreetsete värvide, UV-valguse, IR-valguse või üldise nähtava valguse jaoks.
-* Kaamerad - need tajuvad visuaalset kujutist maailmast, tehes foto või voogesitades videot.
-* Kiirendusmõõturid - need tuvastavad liikumist mitmes suunas.
-* Mikrofonid - need tajuvad heli, kas üldist helitaset või suunatud heli.
+* Temperatuuriandurid – mõõdavad õhutemperatuuri või keskkonna temperatuuri, millesse need on asetatud. Harrastajatele ja arendajatele mõeldud andurid ühendavad sageli ühte seadmesse temperatuuri, õhurõhu ja niiskuse mõõtmise.
+* Nupud – tuvastavad, kui neid vajutatakse.
+* Valgusandurid – tuvastavad valguse tugevuse ning võivad mõõta kindlaid värve, UV-valgust, IR-valgust või üldist nähtavat valgust.
+* Kaamerad – tajuvad maailma visuaalset kujutist, tehes fotosid või voogedastades videot.
+* Kiirendusmõõturid – tuvastavad liikumist mitmes suunas.
+* Mikrofonid – tuvastavad heli, olgu selleks siis üldine helitugevus või kindlast suunast tulev heli.
 
-✅ Tee veidi uurimistööd. Millised sensorid on sinu telefonis?
+✅ Uurige veidi. Millised andurid on teie telefonil?
 
-Kõigil sensoritel on üks ühine joon - nad muudavad tajutava elektriliseks signaaliks, mida IoT-seade saab tõlgendada. Kuidas seda elektrilist signaali tõlgendatakse, sõltub sensorist ja kommunikatsiooniprotokollist, mida kasutatakse IoT-seadmega suhtlemiseks.
+Kõigil anduritel on üks ühine omadus: need teisendavad tajutava elektrisignaaliks, mida asjade interneti seade saab tõlgendada. Elektrisignaali tõlgendamine sõltub nii andurist kui ka asjade interneti seadmega suhtlemiseks kasutatavast sideprotokollist.
 
-## Sensori kasutamine
+## Anduri kasutamine
 
-Järgi allolevaid juhiseid, et lisada sensor oma IoT-seadmele:
+Lisage oma asjade interneti seadmele andur, järgides sobivat allolevat juhendit:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-sensor.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-sensor.md)
+* [Arduino – Wio Terminal](wio-terminal-sensor.md)
+* [Üheplaadiarvuti – Raspberry Pi](pi-sensor.md)
+* [Üheplaadiarvuti – virtuaalseade](virtual-device-sensor.md)
 
-## Sensori tüübid
+## Andurite tüübid
 
-Sensorid võivad olla kas analoog- või digitaalsed.
+Andurid on kas analoog- või digitaalandurid.
 
-### Analoogsensorid
+### Analoogandurid
 
-Mõned kõige lihtsamad sensorid on analoogsensorid. Need sensorid saavad IoT-seadmelt pinget, sensori komponendid kohandavad seda pinget ja sensorist tagastatud pinge mõõdetakse, et saada sensori väärtus.
+Ühed kõige lihtsamad andurid on analoogandurid. Asjade interneti seade saadab andurile pinge, anduri komponendid muudavad seda pinget ning anduri tagastatavat pinget mõõdetakse anduri väärtuse leidmiseks.
 
-> 🎓 Pinge mõõdab, kui suur jõud on elektri liikumiseks ühest kohast teise, näiteks aku positiivsest klemmist negatiivse klemmini. Näiteks standardne AA patarei on 1,5V (V tähistab volti) ja suudab suruda elektrit 1,5V jõuga oma positiivsest klemmist negatiivsesse klemmisse. Erinevad elektrilised seadmed vajavad töötamiseks erinevaid pingeid, näiteks LED võib süttida 2-3V juures, kuid 100W hõõglamp vajaks 240V. Lisateavet pinge kohta leiad [Wikipedia pinge lehelt](https://wikipedia.org/wiki/Voltage).
+> 🎓 Pinge näitab, kui suur jõud paneb elektri ühest kohast teise liikuma, näiteks aku positiivsest klemmist negatiivsesse klemmi. Näiteks tavalise AA-patarei pinge on 1,5 V (V on voltide tähis) ning see suudab juhtida elektrit jõuga 1,5 V oma positiivsest klemmist negatiivsesse klemmi. Erinevad elektriseadmed vajavad töötamiseks erinevat pinget. Näiteks LED süttib pingel 2–3 V, kuid 100 W hõõglamp vajab 240 V. Pinge kohta saab rohkem lugeda [Vikipeedia pinget käsitlevalt lehelt](https://wikipedia.org/wiki/Voltage).
 
-Üks näide on potentsiomeeter. See on nupp, mida saab pöörata kahe positsiooni vahel ja sensor mõõdab pööramist.
+Üks näide on potentsiomeeter. See on ketas, mida saab kahe asendi vahel keerata, ning andur mõõdab pöördenurka.
 
-![Potentsiomeeter, mis on seatud keskmisele punktile, saades 5 volti ja tagastades 3,8 volti](../../../../../translated_images/et/potentiometer.35a348b9ce22f6ec.webp)
+![Potentsiomeeter on seatud keskasendisse: sellele antakse 5 volti ja see tagastab 3,8 volti](../../../../../translated_images/et/potentiometer.35a348b9ce22f6ec.webp)
 
-IoT-seade saadab potentsiomeetrile elektrisignaali teatud pingega, näiteks 5 volti (5V). Kui potentsiomeetrit reguleeritakse, muutub pinge, mis teiselt poolt välja tuleb. Kujutage ette, et teil on potentsiomeeter, millel on skaala 0-st [11-ni](https://wikipedia.org/wiki/Up_to_eleven), näiteks helitugevuse nupp võimendil. Kui potentsiomeeter on täielikult välja lülitatud asendis (0), siis tuleb välja 0V (0 volti). Kui see on täielikult sisse lülitatud asendis (11), siis tuleb välja 5V (5 volti).
+Asjade interneti seade saadab potentsiomeetrile elektrisignaali kindla pingega, näiteks (5 V). Potentsiomeetri reguleerimisel muutub selle teisest otsast väljuv pinge. Kujutage ette, et potentsiomeeter on märgistatud kettana, mille väärtused ulatuvad nullist kuni [11](https://wikipedia.org/wiki/Up_to_eleven), näiteks võimendi helitugevuse nupp. Kui potentsiomeeter on keeratud täielikult välja (0) siis väljub sellest 0 V (0 volti) . Kui see on keeratud täielikult sisse (11), 5 V (5 volti) väljub sellest.
 
-> 🎓 See on lihtsustatud selgitus ja potentsiomeetrite ning muutuva takistuse kohta saad rohkem lugeda [Wikipedia potentsiomeetri lehelt](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 See on lihtsustus. Potentsiomeetrite ja muutuvtakistite kohta saab rohkem lugeda [Vikipeedia potentsiomeetrit käsitlevalt lehelt](https://wikipedia.org/wiki/Potentiometer).
 
-Sensorist väljuv pinge loetakse IoT-seadme poolt ja seade saab sellele reageerida. Sõltuvalt sensorist võib see pinge olla suvaline väärtus või vastata standardühikule. Näiteks analoogtemperatuuri sensor, mis põhineb [termistoril](https://wikipedia.org/wiki/Thermistor), muudab oma takistust sõltuvalt temperatuurist. Väljundpinge saab seejärel koodis arvutuste abil teisendada temperatuuriks Kelvinites ja vastavalt °C või °F-ks.
+Andurist väljuvat pinget loeb asjade interneti seade ning seade saab sellele reageerida. Olenevalt andurist võib see pinge olla suvaline väärtus või vastata kindlale mõõtühikule. Näiteks [termistoril](https://wikipedia.org/wiki/Thermistor) muutub takistus sõltuvalt temperatuurist. Väljundpinge saab koodis tehtavate arvutuste abil teisendada Kelvini temperatuuriks ning vastavalt ka °C- või °F-temperatuuriks.
 
-✅ Mis sa arvad, mis juhtub, kui sensor tagastab kõrgema pinge, kui talle saadeti (näiteks välisest toiteallikast)? ⛔️ ÄRA proovi seda ise järele.
+✅ Mis teie arvates juhtub, kui andur tagastab saadetust suurema pinge (näiteks välisest toiteallikast tuleva pinge tõttu)? ⛔️ ÄRGE seda katsetage.
 
-#### Analoog-digitaalmuundamine
+#### Analoog-digitaalmuundur
 
-IoT-seadmed on digitaalsed - nad ei saa töötada analoogväärtustega, vaid ainult 0-de ja 1-dega. See tähendab, et analoogsensori väärtused tuleb enne töötlemist digitaalseks signaaliks teisendada. Paljudel IoT-seadmetel on analoog-digitaalmuundurid (ADC-d), mis teisendavad analoogsisendid nende väärtuse digitaalseks esitusviisiks. Sensorid võivad töötada ka ADC-dega ühendusplaadi kaudu. Näiteks Seeed Grove ökosüsteemis Raspberry Pi-ga ühendatakse analoogsensorid konkreetsetesse portidesse 'hat'-il, mis on ühendatud Pi GPIO-pinkidega, ja see hat sisaldab ADC-d, mis teisendab pinge digitaalseks signaaliks, mida saab Pi GPIO-pinkidest saata.
+Asjade interneti seadmed on digitaalsed: need ei saa analoogväärtustega töötada, vaid kasutavad ainult nulle ja ühtesid. Seetõttu tuleb analooganduri väärtused enne töötlemist digitaalsignaaliks teisendada. Paljudel asjade interneti seadmetel on analoog-digitaalmuundurid (ADC-d) analoogsisendite teisendamiseks nende väärtuste digitaalseteks esitusteks. Andurid saavad ADC-dega töötada ka ühendusplaadi kaudu. Näiteks Seeed Grove'i ökosüsteemis ühendatakse Raspberry Pi-ga kasutatavad analoogandurid kindlatesse portidesse Pi külge kinnitataval laiendusplaadil, mis ühendatakse Pi GPIO-viikudega. Sellel laiendusplaadil on ADC, mis teisendab pinge digitaalsignaaliks, mille saab Pi GPIO-viikude kaudu edasi saata.
 
-Kujutage ette, et teil on analoogvalgussensor, mis on ühendatud IoT-seadmega, mis töötab 3,3V ja tagastab väärtuse 1V. See 1V ei tähenda digitaalses maailmas midagi, seega tuleb see teisendada. Pinge teisendatakse analoogväärtuseks skaalal, mis sõltub seadmest ja sensorist. Näiteks Seeed Grove valgussensor annab väärtusi vahemikus 0 kuni 1023. Selle sensori puhul, mis töötab 3,3V juures, oleks 1V väljund väärtus 300. IoT-seade ei saa käsitleda 300 analoogväärtusena, seega teisendatakse väärtus `0000000100101100`, binaarseks esitusviisiks 300 Grove hat-i poolt. Seejärel töötleb IoT-seade seda.
+Kujutage ette, et asjade interneti seadmega, mis kasutab pinget 3,3 V, on ühendatud analoogne valgusandur, mis tagastab väärtuse 1 V. See 1 V ei tähenda digitaalses maailmas midagi, seega tuleb see teisendada. Pinge teisendatakse analoogväärtuseks seadme ja anduri põhjal määratud skaalat kasutades. Näiteks Seeed Grove'i valgusandur väljastab väärtusi vahemikus 0 kuni 1023. Kui selle anduri tööpinge on 3,3 V, vastab 1 V väljund väärtusele 300. Asjade interneti seade ei saa käsitleda väärtust 300 analoogväärtusena, seega teisendaks Grove'i laiendusplaat selle väärtuseks `0000000100101100`, mis on arvu 300 kahendkuju. Seejärel töötleks asjade interneti seade seda väärtust.
 
-✅ Kui sa ei tea binaarsüsteemi, siis tee veidi uurimistööd, et õppida, kuidas numbreid esitatakse 0-de ja 1-de abil. [BBC Bitesize sissejuhatus binaarsüsteemi](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) on suurepärane koht alustamiseks.
+✅ Kui te ei tunne kahendsüsteemi, uurige veidi, kuidas arve nullide ja ühtede abil esitatakse. Hea koht alustamiseks on [BBC Bitesize'i sissejuhatav õppetund kahendsüsteemi kohta](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Koodimise seisukohalt käsitletakse seda tavaliselt sensoritega kaasas olevate teekide abil, seega ei pea sa ise selle teisendamise pärast muretsema. Näiteks Grove valgussensori puhul kasutaksid sa Python teeki ja kutsuksid välja `light` omaduse või kasutaksid Arduino teeki ja kutsuksid välja `analogRead`, et saada väärtus 300.
+Programmeerimise seisukohast teevad seda kõike tavaliselt anduritega kaasas olevad teegid, seega ei pea te ise selle teisenduse pärast muretsema. Grove'i valgusanduri kasutamiseks kasutaksite Pythoni teeki ja kutsuksite `light` atribuuti või kasutaksite Arduino teeki ja kutsuksite `analogRead` väärtuse 300 saamiseks.
 
-### Digitaalsed sensorid
+### Digitaalandurid
 
-Digitaalsed sensorid, nagu analoogsensorid, tuvastavad ümbritsevat maailma elektripinge muutuste abil. Erinevus seisneb selles, et nad väljastavad digitaalse signaali, kas ainult kahe oleku mõõtmise teel või sisseehitatud ADC-d kasutades. Digitaalsed sensorid muutuvad üha tavalisemaks, et vältida vajadust kasutada ADC-d kas ühendusplaadil või IoT-seadmes endas.
+Digitaalandurid, nagu ka analoogandurid, tajuvad ümbritsevat maailma elektripinge muutuste abil. Erinevus seisneb selles, et digitaalandurid väljastavad digitaalsignaali, mõõtes kas ainult kahte olekut või kasutades sisseehitatud ADC-d. Digitaalandurid muutuvad üha tavalisemaks, sest nii ei ole vaja ADC-d ei ühendusplaadil ega asjade interneti seadmes endas.
 
-Lihtsaim digitaalne sensor on nupp või lüliti. See on sensor, millel on kaks olekut, sisse või välja.
+Lihtsaim digitaalne andur on nupp või lüliti. Sellel anduril on kaks olekut: sees või väljas.
 
-![Nuppu saadetakse 5 volti. Kui seda ei vajutata, tagastab see 0 volti, kui vajutatakse, tagastab see 5 volti](../../../../../translated_images/et/button.eadb560b77ac45e5.webp)
+![Nupule antakse 5 volti. Kui seda ei vajutata, tagastab see 0 volti; vajutamisel tagastab see 5 volti](../../../../../translated_images/et/button.eadb560b77ac45e5.webp)
 
-IoT-seadme GPIO-pinnid võivad seda signaali otse mõõta kui 0 või 1. Kui saadetud pinge on sama, mis tagastatud pinge, loetakse väärtuseks 1, vastasel juhul loetakse väärtuseks 0. Signaali ei ole vaja teisendada, see võib olla ainult 1 või 0.
+Asjade interneti seadme viigud, näiteks GPIO-viigud, saavad seda signaali otse nulli või ühena mõõta. Kui saadetud pinge võrdub tagastatud pingega, on loetud väärtus 1; vastasel juhul on loetud väärtus 0. Signaali pole vaja teisendada, sest see saab olla ainult 1 või 0.
 
-> 💁 Pinged ei ole kunagi täpsed, eriti kuna sensori komponendid omavad teatud takistust, seega on tavaliselt olemas tolerants. Näiteks Raspberry Pi GPIO-pinnid töötavad 3,3V juures ja loevad tagastatud signaali üle 1,8V kui 1, alla 1,8V kui 0.
+> 💁 Pinged pole kunagi täpsed, eriti kuna anduri komponentidel on teatav takistus, seega on neis tavaliselt lubatud hälve. Näiteks Raspberry Pi GPIO-viigud töötavad pingel 3,3 V ja loevad üle 1,8 V tagastussignaali väärtusena 1 ning alla 1,8 V signaali väärtusena 0.
 
-* 3,3V läheb nupule. Nupp on välja lülitatud, seega tuleb välja 0V, mis annab väärtuseks 0.
-* 3,3V läheb nupule. Nupp on sisse lülitatud, seega tuleb välja 3,3V, mis annab väärtuseks 1.
+* Nupule antakse 3,3 V. Nupp on väljas, seega väljub sellest 0 V ja saadakse väärtus 0
+* Nupule antakse 3,3 V. Nupp on sees, seega väljub sellest 3,3 V ja saadakse väärtus 1
 
-Rohkem arenenud digitaalsed sensorid loevad analoogväärtusi ja seejärel teisendavad need sisseehitatud ADC-de abil digitaalseks signaaliks. Näiteks digitaalne temperatuuriandur kasutab endiselt termopaari samamoodi nagu analoogsensor ja mõõdab endiselt pingemuutust, mis on põhjustatud termopaari takistusest praegusel temperatuuril. Selle asemel, et tagastada analoogväärtus ja tugineda seadmele või ühendusplaadile, et see digitaalseks signaaliks teisendada, teisendab sensorisse sisseehitatud ADC väärtuse ja saadab selle IoT-seadmele 0-de ja 1-de jadana. Need 0-d ja 1-d saadetakse samamoodi nagu nupu digitaalne signaal, kus 1 on täispinge ja 0 on 0V.
+Keerukamad digitaalandurid loevad analoogväärtusi ja teisendavad need seejärel pardasiseste ADC-de abil digitaalsignaalideks. Näiteks kasutab digitaalne temperatuuriandur endiselt termopaari nagu analoogandur ning mõõdab ka pinge muutust, mille põhjustab termopaari takistus hetketemperatuuril. Selle asemel et tagastada analoogväärtus ja jätta digitaalsignaaliks teisendamine seadme või ühendusplaadi hooleks, teisendab andurisse ehitatud ADC väärtuse ning saadab selle asjade interneti seadmesse nullide ja ühtede jadana. Need nullid ja ühed saadetakse samamoodi nagu nupu digitaalsignaal: 1 tähistab täispinget ja 0 pinget 0 V.
 
-![Digitaalne temperatuuriandur, mis teisendab analooglugemise binaarandmeteks, kus 0 on 0 volti ja 1 on 5 volti, enne kui see IoT-seadmele saadetakse](../../../../../translated_images/et/temperature-as-digital.85004491b977bae1.webp)
+![Digitaalne temperatuuriandur teisendab analoogmõõtmise kahendandmeteks, kus 0 vastab pingele 0 volti ja 1 pingele 5 volti, ning saadab andmed seejärel asjade interneti seadmesse](../../../../../translated_images/et/temperature-as-digital.85004491b977bae1.webp)
 
-Digitaalandmete saatmine võimaldab sensoritel muutuda keerukamaks ja edastada üksikasjalikumaid andmeid, isegi krüpteeritud andmeid turvaliste sensorite jaoks. Üks näide on kaamera. See on sensor, mis jäädvustab pildi ja saadab selle digitaalandmetena, mis sisaldavad seda pilti, tavaliselt tihendatud vormingus nagu JPEG, et IoT-seade saaks seda lugeda. Kaamera võib isegi videot voogesitada, jäädvustades pilte ja saates kas täieliku pildiraami kaadri kaupa või tihendatud videovoogu.
+Digitaalandmete saatmine võimaldab anduritel olla keerukamad ja saata üksikasjalikumat teavet, sealhulgas turvaliste andurite puhul krüptitud andmeid. Üks näide on kaamera. See andur jäädvustab pildi ja saadab selle asjade interneti seadmesse digitaalandmetena, mis sisaldavad tavaliselt tihendatud vormingus, näiteks JPEG-vormingus pilti. Kaamera võib ka videot voogedastada, jäädvustades pilte ja saates kas iga kaadri eraldi või tihendatud videovoona.
 
-## Mis on täiturmehhanismid?
+## Mis on täiturid?
 
-Täiturmehhanismid on sensorite vastandid - nad muudavad IoT-seadmest tuleva elektrilise signaali füüsiliseks interaktsiooniks, näiteks valguse või heli kiirgamiseks või mootori liigutamiseks.
+Täiturid on anduritele vastupidised: need teisendavad asjade interneti seadmest tuleva elektrisignaali füüsiliseks toiminguks, näiteks valguse või heli tekitamiseks või mootori liigutamiseks.
 
-Mõned levinumad täiturmehhanismid on:
+Levinud täiturite hulka kuuluvad:
 
-* LED - kiirgab valgust, kui see sisse lülitatakse
-* Kõlar - kiirgab heli vastavalt saadetud signaalile, alates lihtsast piiksust kuni muusikat mängiva helikõlarini
-* Samm-mootor - muudab signaali kindlaks pöördenurgaks, näiteks pöörab nupu 90°
-* Relee - lülitid, mida saab elektrilise signaaliga sisse või välja lülitada. Need võimaldavad IoT-seadmest tuleval väikesel pingel sisse lülitada suuremaid pingeid.
-* Ekraanid - keerukamad täiturmehhanismid, mis kuvavad teavet mitme segmendiga ekraanil. Ekraanid varieeruvad lihtsatest LED-ekraanidest kuni kõrge eraldusvõimega videomonitorideni.
+* LED-id – tekitavad sisselülitatuna valgust
+* Kõlarid – tekitavad neile saadetud signaali põhjal heli, alates lihtsast helisignaalist kuni muusikat esitava kõlarini
+* Samm-mootorid – teisendavad signaali kindlaks pöördenurgaks, näiteks keeravad ketast 90°
+* Releed – lülitid, mida saab elektrisignaali abil sisse või välja lülitada. Need võimaldavad asjade interneti seadme väikesel pingel lülitada sisse suurema pinge.
+* Ekraanid – keerukamad täiturid, mis kuvavad teavet mitme segmendiga ekraanil. Ekraanid varieeruvad lihtsatest LED-kuvaritest kuni kõrge eraldusvõimega videomonitorideni.
 
-✅ Tee veidi uurimistööd. Millised täiturmehhanismid on sinu telefonis?
+✅ Uurige veidi. Millised täiturid on teie telefonil?
 
-## Täiturmehhanismi kasutamine
+## Täiturseadme kasutamine
 
-Järgi allolevaid juhiseid, et lisada täiturmehhanism oma IoT-seadmele, mida juhib sensor, et ehitada IoT öölamp. See kogub valguse tasemeid valgussensorilt ja kasutab täiturmehhanismina LED-i, et kiirata valgust, kui tuvastatud valguse tase on liiga madal.
+Lisage allolevat sobivat juhendit järgides oma asjade interneti seadmele anduri juhitav täitur, et ehitada asjade interneti öölamp. Seade kogub valgusanduri abil teavet valguse taseme kohta ja kasutab LED-i valguse tekitamiseks, kui tuvastatud valguse tase on liiga madal.
 
-![Ülesande vooskeem, mis näitab valguse taseme lugemist ja kontrollimist ning LED-i juhtimist](../../../../../translated_images/et/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Töövooskeem ülesande kohta: loetakse ja kontrollitakse valgustaset ning juhitakse LED-i](../../../../../translated_images/et/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-actuator.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-actuator.md)
+* [Arduino – Wio Terminal](wio-terminal-actuator.md)
+* [Üheplaadiarvuti – Raspberry Pi](pi-actuator.md)
+* [Üheplaadiarvuti – virtuaalseade](virtual-device-actuator.md)
 
-## Täiturmehhanismide tüübid
+## Täiturite tüübid
 
-Nagu sensorid, võivad täiturmehhanismid olla kas analoog- või digitaalsed.
+Nagu anduridki, on täiturid kas analoog- või digitaalseadmed.
 
-### Analoogtäiturmehhanismid
+### Analoogtäiturid
 
-Analoogtäiturmehhanismid võtavad vastu analoogsignaali ja muudavad selle mingiks interaktsiooniks, kus interaktsioon muutub vastavalt saadud pingele.
-Üks näide on reguleeritava heledusega lamp, nagu need, mis võivad olla teie kodus. Lambi heledust määrab sellele antava pinge suurus.
+Analoogtäiturid võtavad vastu analoogsignaali ja teisendavad selle mingiks toiminguks, mille ulatus muutub vastavalt rakendatud pingele.
 
-![Lamp madala pingega hämaras ja kõrge pingega eredam](../../../../../translated_images/et/dimmable-light.9ceffeb195dec1a8.webp)
+Üks näide on hämardatav valgusti, näiteks selline, mis võib olla teie kodus. Valgustile antav pinge määrab selle heleduse.
 
-Nagu sensorite puhul, töötavad tegelikud IoT-seadmed digitaalsete signaalidega, mitte analoogsignaalidega. See tähendab, et analoogsignaali saatmiseks vajab IoT-seade digitaal-analoogmuundurit (DAC), kas otse IoT-seadmel või ühendusplaadil. See muundab IoT-seadme 0-d ja 1-d analoogpingeks, mida aktuaator saab kasutada.
+![Valgus on väiksema pinge korral tuhmim ja suurema pinge korral eredam](../../../../../translated_images/et/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Mis teie arvates juhtub, kui IoT-seade saadab aktuaatorile kõrgema pinge, kui see suudab taluda?  
-⛔️ ÄRGE proovige seda ise järele.
+Nagu andurite puhul, töötab ka tegelik asjade interneti seade digitaalsignaalidega, mitte analoogsignaalidega. See tähendab, et analoogsignaali saatmiseks vajab asjade interneti seade digitaalanaloogmuundurit (DAC), kas otse seadmel või ühendusplaadil. See muudab seadme 0-d ja 1-d analoogpingeks, mida täiturseade saab kasutada.
+
+✅ Mis sa arvad, mis juhtub, kui asjade interneti seade saadab täiturseadme jaoks liiga kõrge pinge?
+⛔️ ÄRA seda järele proovi.
 
 #### Impulsi laiuse modulatsioon
 
-Teine võimalus IoT-seadme digitaalsete signaalide analoogsignaaliks muundamiseks on impulsi laiuse modulatsioon (PWM). See hõlmab paljude lühikeste digitaalsete impulsside saatmist, mis toimivad analoogsignaalina.
+Teine võimalus asjade interneti seadme digitaalsignaalide analoogsignaaliks muutmiseks on impulsi laiuse modulatsioon. Selle puhul saadetakse palju lühikesi digitaalseid impulsse, mis toimivad nii, nagu oleks tegemist analoogsignaaliga.
 
-Näiteks saab PWM-i kasutada mootori kiiruse reguleerimiseks.
+Näiteks saad PWM-i abil mootori kiirust juhtida.
 
-Kujutage ette, et juhite mootorit 5V toiteallikaga. Saadate mootorile lühikese impulsi, lülitades pinge kõrgeks (5V) kahe sajandiku sekundi (0,02s) jooksul. Selle aja jooksul suudab mootor pöörata ühe kümnendiku pöördest ehk 36°. Seejärel signaal peatub kahe sajandiku sekundi (0,02s) jooksul, saates madala signaali (0V). Iga tsükkel sisse ja välja kestab 0,04s. Tsükkel kordub.
+Kujuta ette, et juhid mootorit 5 V toitepingega. Saadad mootorile lühikese impulsi, lülitades pinge kõrgeks (5 V) kaheks sajandikuks sekundiks (0,02 s). Selle aja jooksul saab mootor pöörduda kümnendiku pöörde ehk 36°. Seejärel signaal peatub kaheks sajandikuks sekundiks (0,02 s), saates madala signaali (0 V). Iga sisse- ja väljalülitustsükkel kestab 0,04 s. Seejärel tsükkel kordub.
 
-![Impulsi laiuse modulatsioon mootori pöörlemine kiirusel 150 RPM](../../../../../translated_images/et/pwm-motor-150rpm.83347ac04ca38482.webp)
+![Impulsi laiuse modulatsiooniga juhitav mootori pöörlemine kiirusel 150 p/min](../../../../../translated_images/et/pwm-motor-150rpm.83347ac04ca38482.webp)
 
-See tähendab, et ühe sekundi jooksul saadate 25 5V impulssi, mis kestavad 0,02s ja pööravad mootorit, millele järgneb 0,02s paus 0V-ga, kus mootor ei pöörle. Iga impulss pöörab mootorit ühe kümnendiku pöördest, mis tähendab, et mootor teeb 2,5 pöördet sekundis. Olete kasutanud digitaalset signaali, et pöörata mootorit kiirusel 2,5 pöördet sekundis ehk 150 [pööret minutis](https://wikipedia.org/wiki/Revolutions_per_minute) (mittestandardne pöörlemiskiiruse mõõtühik).
+See tähendab, et ühe sekundi jooksul saadad 25 5 V impulssi, millest igaüks kestab 0,02 s ja paneb mootori pöörlema; iga impulsile järgneb 0,02-sekundiline 0 V paus, mille ajal mootor ei pöörle. Iga impulss pöörab mootorit kümnendiku pöörde võrra, seega teeb mootor 2,5 pööret sekundis. Digitaalsignaali abil panid mootori pöörlema kiirusega 2,5 pööret sekundis ehk 150 [pööret minutis](https://wikipedia.org/wiki/Revolutions_per_minute) (ebastandardne pöörlemiskiiruse mõõtühik).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
-  
-> 🎓 Kui PWM-signaal on poole ajast sees ja poole ajast väljas, nimetatakse seda [50% töötsükliks](https://wikipedia.org/wiki/Duty_cycle). Töötsüklit mõõdetakse protsendina ajast, mil signaal on seesolekus võrreldes väljasolekuga.
 
-![Impulsi laiuse modulatsioon mootori pöörlemine kiirusel 75 RPM](../../../../../translated_images/et/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+> 🎓 Kui PWM-signaal on pool ajast sisse lülitatud ja pool ajast välja lülitatud, nimetatakse seda [50% täiteteguriks](https://wikipedia.org/wiki/Duty_cycle). Täitetegurit mõõdetakse protsendina sellest ajast, mil signaal on sisse lülitatud, võrreldes kogu tsükli kestusega.
 
-Mootori kiirust saab muuta impulsside suurust muutes. Näiteks sama mootori puhul saate hoida tsükli aja samana (0,04s), kuid vähendada sisse lülitatud impulssi poole võrra (0,01s) ja suurendada väljalülitatud impulssi (0,03s). Teil on sama arv impulsse sekundis (25), kuid iga sisse lülitatud impulss on poole lühem. Pool pikkusega impulss pöörab mootorit ühe kahekümnendiku pöördest ja 25 impulsi sekundis teeb mootor 1,25 pöördet sekundis ehk 75 pööret minutis. Muutes digitaalse signaali impulsi kiirust, olete analoogmootori kiiruse poole võrra vähendanud.
+![Impulsi laiuse modulatsiooniga juhitav mootori pöörlemine kiirusel 75 p/min](../../../../../translated_images/et/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+
+Mootori kiirust saab muuta impulsside pikkust muutes. Näiteks saad sama mootori puhul jätta tsükli kestuseks endiselt 0,04 s, lühendada sisselülitusimpulsi poole võrra ehk 0,01 s-ni ja pikendada väljalülitusimpulsi 0,03 s-ni. Impulsse on sekundis sama palju (25), kuid iga sisselülitusimpulss on poole lühem. Poole lühem impulss pöörab mootorit vaid ühe kahekümnendiku pöörde võrra ning 25 impulsiga sekundis teeb mootor 1,25 pööret sekundis ehk 75 p/min. Digitaalsignaali impulsside kiirust muutes vähendasid analoogmootori kiirust poole võrra.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
-  
-✅ Kuidas hoida mootori pöörlemine sujuvana, eriti madalatel kiirustel? Kas kasutaksite väikest arvu pikki impulsse pikkade pausidega või palju väga lühikesi impulsse lühikeste pausidega?
 
-> 💁 Mõned sensorid kasutavad PWM-i ka analoogsignaalide digitaalsignaalideks muundamiseks.
+✅ Kuidas hoiaksid mootori pöörlemise sujuvana, eriti väikestel kiirustel? Kas kasutaksid väikest arvu pikki impulsse pikkade pausidega või palju väga lühikesi impulsse väga lühikeste pausidega?
 
-> 🎓 Lisateavet impulsi laiuse modulatsiooni kohta leiate [Wikipedia PWM-lehelt](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 💁 Mõned andurid kasutavad samuti PWM-i analoogsignaalide digitaalsignaalideks muutmiseks.
 
-### Digitaalsed aktuaatorid
+> 🎓 Impulsi laiuse modulatsiooni kohta saad lähemalt lugeda [Vikipeedia impulsi laiuse modulatsiooni lehelt](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-Digitaalsed aktuaatorid, nagu digitaalsed sensorid, on kas kahes olekus, mida juhitakse kõrge või madala pingega, või neil on sisseehitatud DAC, mis suudab digitaalse signaali analoogsignaaliks muundada.
+### Digitaalsed täiturseadmed
 
-Üks lihtne digitaalne aktuaator on LED. Kui seade saadab digitaalse signaali 1, saadetakse kõrge pinge, mis süütab LED-i. Kui saadetakse digitaalse signaali 0, langeb pinge 0V-ni ja LED kustub.
+Digitaalsetel täiturseadmetel, nagu ka digitaalsetel anduritel, on kas kaks olekut, mida juhitakse kõrge või madala pingega, või on neisse ehitatud DAC, mis võimaldab digitaalsignaali analoogsignaaliks muuta.
 
-![LED on 0 voldi juures kustunud ja 5V juures süttinud](../../../../../translated_images/et/led.ec6d94f66676a174.webp)
+Üks lihtne digitaalne täiturseade on LED. Kui seade saadab digitaalsignaali 1, rakendatakse kõrge pinge ja LED süttib. Kui saadetakse digitaalsignaal 0, langeb pinge 0 voldini ja LED kustub.
 
-✅ Milliseid teisi lihtsaid kahe olekuga aktuaatoreid oskate välja mõelda? Üks näide on solenoid, mis on elektromagnet, mida saab aktiveerida, et teha asju nagu uksepolti liigutamine ukse lukustamiseks/avamiseks.
+![LED on 0 voldi juures kustunud ja 5 V juures põleb](../../../../../translated_images/et/led.ec6d94f66676a174.webp)
 
-Täpsemad digitaalsed aktuaatorid, nagu ekraanid, nõuavad digitaalsete andmete saatmist kindlates formaatides. Tavaliselt on nendega kaasas teegid, mis muudavad õige andmete saatmise nende juhtimiseks lihtsamaks.
+✅ Milliseid teisi lihtsaid kahe olekuga täiturseadmeid oskad nimetada? Üks näide on solenoid ehk elektromagnet, mida saab aktiveerida näiteks ukse riivi liigutamiseks, et ust lukustada/või lukust avada.
+
+Keerukamad digitaalsed täiturseadmed, näiteks ekraanid, vajavad kindlas vormingus digitaalandmeid. Nendega on tavaliselt kaasas teegid, mis hõlbustavad nende juhtimiseks vajalike andmete saatmist.
 
 ---
 
 ## 🚀 Väljakutse
 
-Eelmise kahe tunni väljakutse oli loetleda nii palju IoT-seadmeid kui võimalik, mis on teie kodus, koolis või töökohas, ja otsustada, kas need on ehitatud mikrokontrollerite või üheplaadiarvutite ümber või isegi mõlema kombinatsioonina.
+Kahe eelmise tunni ülesanne oli loetleda võimalikult palju sinu kodus, koolis või töökohas olevaid asjade interneti seadmeid ning otsustada, kas need põhinevad mikrokontrolleritel, üheplaadiarvutitel või mõlema kombinatsioonil.
 
-Iga loetletud seadme puhul, milliste sensorite ja aktuaatoritega need on ühendatud? Mis on nende seadmetega ühendatud iga sensori ja aktuaatori eesmärk?
+Milliste andurite ja täiturseadmetega on iga sinu loetletud seade ühendatud? Mis on iga nende seadmetega ühendatud anduri ja täiturseadme otstarve?
 
-## Loengu järgne viktoriin
+## Loengu järel tehtav viktoriin
 
-[Loengu järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
+[Loengu järel tehtav viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-* Lugege elektri ja vooluringide kohta [ThingLearnis](http://thinglearn.jenlooper.com/curriculum/).  
-* Lugege erinevat tüüpi temperatuuriandurite kohta [Seeed Studios temperatuuriandurite juhendis](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)  
-* Lugege LED-ide kohta [Wikipedia LED-lehel](https://wikipedia.org/wiki/Light-emitting_diode)  
+* Loe elektri ja elektriahelate kohta lehel [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Loe eri tüüpi temperatuuriandurite kohta juhendist [Seeed Studios Temperature Sensors](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Loe LED-ide kohta lehel [Vikipeedia LED-i leht](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Ülesanne
 
-[Uurige sensoreid ja aktuaatoreid](assignment.md)
+[Uuri andureid ja täiturseadmeid](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

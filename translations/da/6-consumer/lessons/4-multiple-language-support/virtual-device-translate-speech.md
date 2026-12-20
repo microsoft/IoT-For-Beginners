@@ -1,16 +1,16 @@
-# Oversæt tale - Virtuel IoT-enhed
+# Oversæt tale – virtuel IoT-enhed
 
-I denne del af lektionen skal du skrive kode til at oversætte tale, når den konverteres til tekst ved hjælp af tale-tjenesten, og derefter oversætte teksten ved hjælp af Translator-tjenesten, før der genereres et talt svar.
+I denne del af lektionen skriver du kode til at oversætte tale, når du konverterer den til tekst ved hjælp af taletjenesten. Derefter oversætter du tekst ved hjælp af Translator-tjenesten, inden du genererer et talt svar.
 
-## Brug tale-tjenesten til at oversætte tale
+## Brug taletjenesten til at oversætte tale
 
-Tale-tjenesten kan tage tale og ikke kun konvertere den til tekst på samme sprog, men også oversætte outputtet til andre sprog.
+Taletjenesten kan modtage tale og ikke kun konvertere den til tekst på samme sprog, men også oversætte resultatet til andre sprog.
 
-### Opgave - brug tale-tjenesten til at oversætte tale
+### Opgave – brug taletjenesten til at oversætte tale
 
-1. Åbn projektet `smart-timer` i VS Code, og sørg for, at det virtuelle miljø er indlæst i terminalen.
+1. Åbn `smart-timer` projektet i VS Code, og sørg for, at det virtuelle miljø er indlæst i terminalen.
 
-1. Tilføj følgende import-sætninger under de eksisterende imports:
+1. Tilføj følgende import-sætninger under de eksisterende importer:
 
     ```python
     from azure.cognitiveservices import speech
@@ -18,28 +18,28 @@ Tale-tjenesten kan tage tale og ikke kun konvertere den til tekst på samme spro
     import requests
     ```
 
-    Dette importerer klasser, der bruges til at oversætte tale, samt et `requests`-bibliotek, der senere i denne lektion vil blive brugt til at foretage et kald til Translator-tjenesten.
+    Dette importerer klasser, der bruges til at oversætte tale, og et `requests` bibliotek, der senere i denne lektion skal bruges til at foretage et kald til Translator-tjenesten.
 
-1. Din smarte timer vil have 2 sprog indstillet - sproget for serveren, der blev brugt til at træne LUIS (det samme sprog bruges også til at opbygge beskeder til brugeren), og sproget, som brugeren taler. Opdater variablen `language` til at være det sprog, brugeren vil tale, og tilføj en ny variabel kaldet `server_language` for sproget, der blev brugt til at træne LUIS:
+1. Din smarte timer bruger 2 sprog – sproget på den server, der blev brugt til at træne LUIS (det samme sprog bruges også til at opbygge de meddelelser, der skal siges til brugeren), og det sprog, som brugeren taler. Opdater `language` variablen, så den angiver det sprog, brugeren taler, og tilføj en ny variabel kaldet `server_language` for det sprog, der blev brugt til at træne LUIS:
 
     ```python
     language = '<user language>'
     server_language = '<server language>'
     ```
 
-    Erstat `<user language>` med lokalitetsnavnet for det sprog, du vil tale, for eksempel `fr-FR` for fransk eller `zn-HK` for kantonesisk.
+    Erstat `<user language>` med landestandardnavnet for det sprog, du skal tale, for eksempel `fr-FR` for fransk eller `zn-HK` for kantonesisk.
 
-    Erstat `<server language>` med lokalitetsnavnet for sproget, der blev brugt til at træne LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Du kan finde en liste over de understøttede sprog og deres lokalitetsnavne i [dokumentationen om sprog- og stemmeunderstøttelse på Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Hvis du ikke taler flere sprog, kan du bruge en tjeneste som [Bing Translate](https://www.bing.com/translator) eller [Google Translate](https://translate.google.com) til at oversætte fra dit foretrukne sprog til et sprog efter eget valg. Disse tjenester kan derefter afspille lyd af den oversatte tekst. Vær opmærksom på, at talegenkendelsen kan ignorere noget lydoutput fra din enhed, så du kan have brug for en ekstra enhed til at afspille den oversatte tekst.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text. Be aware that the speech recognizer will ignore some audio output from your device, so you may need to use an additional device to play the translated text.
     >
-    > For eksempel, hvis du træner LUIS på engelsk, men ønsker at bruge fransk som brugersprog, kan du oversætte sætninger som "set a 2 minute and 27 second timer" fra engelsk til fransk ved hjælp af Bing Translate og derefter bruge knappen **Lyt til oversættelse** til at tale oversættelsen ind i din mikrofon.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Knappen Lyt til oversættelse på Bing Translate](../../../../../translated_images/da/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/da/bing-translate.348aa796d6efe2a9.webp)
 
-1. Erstat deklarationerne `recognizer_config` og `recognizer` med følgende:
+1. Erstat erklæringerne for `recognizer_config` og `recognizer` med følgende:
 
     ```python
     translation_config = SpeechTranslationConfig(subscription=speech_api_key,
@@ -50,11 +50,11 @@ Tale-tjenesten kan tage tale og ikke kun konvertere den til tekst på samme spro
     recognizer = TranslationRecognizer(translation_config=translation_config)
     ```
 
-    Dette opretter en oversættelseskonfiguration til at genkende tale på brugersproget og oprette oversættelser på bruger- og serversproget. Derefter bruges denne konfiguration til at oprette en oversættelsesgenkender - en talegenkender, der kan oversætte outputtet af talegenkendelsen til flere sprog.
+    Dette opretter en oversættelseskonfiguration, der genkender tale på brugerens sprog og opretter oversættelser på brugerens og serverens sprog. Derefter bruges konfigurationen til at oprette en oversættelsesgenkender – en talegenkender, der kan oversætte resultatet af talegenkendelsen til flere sprog.
 
-    > 💁 Det oprindelige sprog skal specificeres i `target_languages`, ellers får du ingen oversættelser.
+    > 💁 The original language needs to be specified in the `target_languages`, otherwise you won't get any translations.
 
-1. Opdater funktionen `recognized`, og erstat hele indholdet af funktionen med følgende:
+1. Opdater `recognized` funktionen ved at erstatte hele funktionens indhold med følgende:
 
     ```python
     if args.result.reason == speech.ResultReason.TranslatedSpeech:
@@ -67,13 +67,13 @@ Tale-tjenesten kan tage tale og ikke kun konvertere den til tekst på samme spro
             device_client.send_message(message)
     ```
 
-    Denne kode tjekker, om den genkendte hændelse blev udløst, fordi tale blev oversat (denne hændelse kan udløses på andre tidspunkter, f.eks. når talen genkendes, men ikke oversættes). Hvis talen blev oversat, finder den oversættelsen i ordbogen `args.result.translations`, der matcher serversproget.
+    Denne kode kontrollerer, om hændelsen for genkendelse blev udløst, fordi talen blev oversat (denne hændelse kan udløses på andre tidspunkter, f.eks. når talen genkendes, men ikke oversættes). Hvis talen blev oversat, finder den oversættelsen i `args.result.translations` ordbogen, der svarer til serverens sprog.
 
-    Ordbogen `args.result.translations` er nøglebaseret på sprogdelen af lokalitetsindstillingen, ikke hele indstillingen. For eksempel, hvis du anmoder om en oversættelse til `fr-FR` for fransk, vil ordbogen indeholde en post for `fr`, ikke `fr-FR`.
+    The `args.result.translations` dictionary is keyed off the language part of the locale setting, not the whole setting. For example, if you request a translation into `fr-FR` for French, the dictionary will contain an entry for `fr`, not `fr-FR`.
 
-    Den oversatte tekst sendes derefter til IoT Hub.
+    The translated text is then sent to the IoT Hub.
 
-1. Kør denne kode for at teste oversættelserne. Sørg for, at din funktionsapp kører, og anmod om en timer på brugersproget, enten ved selv at tale det sprog eller ved at bruge en oversættelsesapp.
+1. Kør denne kode for at teste oversættelserne. Sørg for, at din funktionsapp kører, og anmod om en timer på brugerens sprog, enten ved selv at tale sproget eller ved at bruge en oversættelsesapp.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -84,9 +84,9 @@ Tale-tjenesten kan tage tale og ikke kun konvertere den til tekst på samme spro
 
 ## Oversæt tekst ved hjælp af Translator-tjenesten
 
-Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I stedet kan du bruge Translator-tjenesten til at oversætte teksten. Denne tjeneste har et REST API, som du kan bruge til at oversætte teksten.
+Taletjenesten understøtter ikke oversættelse af tekst tilbage til tale. I stedet kan du bruge Translator-tjenesten til at oversætte teksten. Denne tjeneste har en REST API, som du kan bruge til at oversætte teksten.
 
-### Opgave - brug Translator-ressourcen til at oversætte tekst
+### Opgave – brug Translator-ressourcen til at oversætte tekst
 
 1. Tilføj Translator API-nøglen under `speech_api_key`:
 
@@ -96,13 +96,13 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
 
     Erstat `<key>` med API-nøglen til din Translator-tjenesteressource.
 
-1. Over funktionen `say`, definer en funktion `translate_text`, der oversætter tekst fra serversproget til brugersproget:
+1. Over `say` funktionen skal du definere en `translate_text` funktion, der oversætter tekst fra serverens sprog til brugerens sprog:
 
     ```python
     def translate_text(text):
     ```
 
-1. Inde i denne funktion, definer URL'en og overskrifterne til REST API-kaldet:
+1. Inde i denne funktion skal du definere URL'en og headers for REST API-kaldet:
 
     ```python
     url = f'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0'
@@ -114,9 +114,9 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
     }
     ```
 
-    URL'en for dette API er ikke lokalitetsspecifik, i stedet sendes lokaliteten som en overskrift. API-nøglen bruges direkte, så i modsætning til tale-tjenesten er der ikke behov for at hente en adgangstoken fra token-udsteder-API'et.
+    URL'en til denne API er ikke specifik for en placering. I stedet angives placeringen i en header. API-nøglen bruges direkte, så i modsætning til taletjenesten er der ikke behov for at hente et adgangstoken fra tokenudsteder-API'en.
 
-1. Definer parametrene og kroppen til kaldet nedenfor:
+1. Definér parametrene og body'en til kaldet nedenunder:
 
     ```python
     params = {
@@ -129,17 +129,17 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
     }]
     ```
 
-    `params` definerer parametrene, der skal sendes til API-kaldet, og angiver fra- og til-sprog. Dette kald vil oversætte tekst fra `from`-sproget til `to`-sproget.
+    Den `params` definerer de parametre, der skal sendes til API-kaldet, herunder fra- og til-sprogene. Dette kald oversætter tekst på `from` sproget til `to` sproget.
 
-    `body` indeholder teksten, der skal oversættes. Dette er et array, da flere tekstblokke kan oversættes i samme kald.
+    The `body` contains the text to translate. This is an array, as multiple blocks of text can be translated in the same call.
 
-1. Foretag kaldet til REST API'et, og hent svaret:
+1. Foretag kaldet til REST API'en, og hent svaret:
 
     ```python
     response = requests.post(url, headers=headers, params=params, json=body)
     ```
 
-    Svaret, der kommer tilbage, er et JSON-array med et element, der indeholder oversættelserne. Dette element har et array for oversættelser af alle de elementer, der blev sendt i kroppen.
+    Svaret er et JSON-array med ét element, der indeholder oversættelserne. Dette element har et array med oversættelser af alle de elementer, der blev sendt i body'en.
 
     ```json
     [
@@ -154,13 +154,13 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
     ]
     ```
 
-1. Returner egenskaben `text` fra den første oversættelse fra det første element i arrayet:
+1. Returnér `test` egenskaben fra den første oversættelse i det første element i arrayet:
 
     ```python
     return response.json()[0]['translations'][0]['text']
     ```
 
-1. Opdater funktionen `say` til at oversætte teksten, der skal siges, før SSML genereres:
+1. Opdater `say` funktionen, så den oversætter teksten, der skal siges, inden SSML genereres:
 
     ```python
     print('Original:', text)
@@ -168,9 +168,9 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
     print('Translated:', text)
     ```
 
-    Denne kode udskriver også den originale og oversatte version af teksten til konsollen.
+    Denne kode udskriver også de oprindelige og oversatte versioner af teksten i konsollen.
 
-1. Kør din kode. Sørg for, at din funktionsapp kører, og anmod om en timer på brugersproget, enten ved selv at tale det sprog eller ved at bruge en oversættelsesapp.
+1. Kør din kode. Sørg for, at din funktionsapp kører, og anmod om en timer på brugerens sprog, enten ved selv at tale sproget eller ved at bruge en oversættelsesapp.
 
     ```output
     (.venv) ➜  smart-timer python app.py
@@ -183,13 +183,15 @@ Tale-tjenesten understøtter ikke oversættelse af tekst tilbage til tale. I ste
     Translated: Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-    > 💁 På grund af de forskellige måder at sige noget på på forskellige sprog, kan du få oversættelser, der er lidt anderledes end de eksempler, du gav LUIS. Hvis dette er tilfældet, tilføj flere eksempler til LUIS, træn modellen igen, og udgiv den på ny.
+    > 💁 Fordi man udtrykker sig på forskellige måder på forskellige sprog, kan oversættelserne afvige en smule fra de eksempler, du gav LUIS. Hvis det er tilfældet, skal du føje flere eksempler til LUIS, træne modellen igen og derefter udgive den igen.
 
-> 💁 Du kan finde denne kode i mappen [code/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device).
+> 💁 Du kan finde denne kode i mappen [kode/virtual-iot-device](../../../../../6-consumer/lessons/4-multiple-language-support/code/virtual-iot-device) .
 
-😀 Dit flersprogede timerprogram var en succes!
+😀 Dit flersprogede timerprogram fungerer!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

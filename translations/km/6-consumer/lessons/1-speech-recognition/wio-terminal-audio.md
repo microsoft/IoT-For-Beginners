@@ -1,26 +1,26 @@
-# យកសំឡេង - Wio Terminal
+# ចាប់យកសំឡេង - Wio Terminal
 
-នៅផ្នែកនេះនៃមេរៀន អ្នកនឹងសរសេរកូដដើម្បីយកសំឡេងលើ Wio Terminal របស់អ្នក។ ការយកសំឡេងនឹងត្រូវគ្នា តាមប៊ូតុងមួយនៅលើ Wio Terminal ។
+នៅក្នុងផ្នែកនេះនៃមេរៀន អ្នកនឹងសរសេរកូដដើម្បីចាប់យកសំឡេងនៅលើ Wio Terminal របស់អ្នក។ ការចាប់យកសំឡេងនឹងត្រូវបានគ្រប់គ្រងដោយប៊ូតុងមួយនៅផ្នែកខាងលើនៃ Wio Terminal។
 
-## កម្មវិធីឧបករណ៍ដើម្បីយកសំឡេង
+## កំណត់រចនាសម្ព័ន្ធឧបករណ៍ឱ្យចាប់យកសំឡេង
 
-អ្នកអាចយកសំឡេងពីម៉ីក្រូហ្វូនដោយប្រើកូដ C++។ Wio Terminal មាន RAM 192KB មិនគ្រប់គ្រាន់ដើម្បីយកសំឡេងលើសពីពីរកាលវិនាទីនៃសំឡេង។ វាមានអង្គចងចាំ flash 4MB ដូច្នេះអាចប្រើជំនួសដោយការសន្សំសំឡេងដែលយកបានទៅក្នុង flash memory។
+អ្នកអាចចាប់យកសំឡេងពីមីក្រូហ្វូនដោយប្រើកូដ C++។ Wio Terminal មាន RAM ត្រឹមតែ 192KB ប៉ុណ្ណោះ ដែលមិនគ្រប់គ្រាន់សម្រាប់ចាប់យកសំឡេងលើសពីពីរបីវិនាទីទេ។ វាក៏មានអង្គចងចាំ flash ទំហំ 4MB ផងដែរ ដូច្នេះអាចប្រើវាជំនួសបាន ដោយរក្សាទុកសំឡេងដែលបានចាប់យកទៅក្នុងអង្គចងចាំ flash។
 
-ម៉ីក្រូហ្វូនដែលមានក្នុងស៊ុមយកសញ្ញាអានាឡោះ ដែលត្រូវបានបម្លែងទៅជាសញ្ញាឌីជីថលដែល Wio Terminal អាចប្រើបាន។ ពេលយកសំឡេង ត្រូវការយកទិន្នន័យនៅពេលពិតប្រាកដ - ដូចជា ដើម្បីយកសំឡេងនៅ 16KHz ត្រូវការយកសំឡេងចំនួន 16,000 ដងក្នុងមួយវិនាទី ជាមួយចន្លោះស្មើគ្នារវាងគំរូនីមួយៗ។ បង្អស់មិនបានប្រើកូដរបស់អ្នកសម្រាប់ធ្វើការនេះទេ អ្នកអាចប្រើឧបករណ៍គ្រប់គ្រងការចូលប្រើចងចាំត្រង់ (DMAC) ដែលជាសាស្ត្រអេឡិចត្រូនិចដែលអាចយកសញ្ញាពីកន្លែងណាមួយហើយសរសេរទៅចងចាំ ដោយមិនរំខានលើកូដដែលកំពុងរត់លើកម្រិតដំណើរការ។
+មីក្រូហ្វូនដែលភ្ជាប់មកជាមួយចាប់យកសញ្ញាអាណាឡូក ដែលត្រូវបានបម្លែងទៅជាសញ្ញាឌីជីថលដែល Wio Terminal អាចប្រើបាន។ ពេលចាប់យកសំឡេង ទិន្នន័យត្រូវចាប់យកនៅពេលវេលាត្រឹមត្រូវ ឧទាហរណ៍ ដើម្បីចាប់យកសំឡេងនៅ 16KHz ត្រូវចាប់យកសំឡេងឱ្យបានច្បាស់លាស់ 16,000 ដងក្នុងមួយវិនាទី ដោយមានចន្លោះពេលស្មើគ្នារវាងសំណាកនីមួយៗ។ ជំនួសឱ្យការប្រើកូដរបស់អ្នកដើម្បីធ្វើដូច្នេះ អ្នកអាចប្រើឧបករណ៍បញ្ជាចូលប្រើអង្គចងចាំដោយផ្ទាល់ (DMAC)។ នេះជាសៀគ្វីដែលអាចចាប់យកសញ្ញាពីទីតាំងណាមួយ ហើយសរសេរវាទៅក្នុងអង្គចងចាំ ដោយមិនរំខានដល់កូដដែលកំពុងដំណើរការលើ processor។
 
-✅ អានបន្ថែមអំពី DMA នៅលើ [ទំព័រទាក់ទងមិនប្រើ CPU នៅលើ Wikipedia](https://wikipedia.org/wiki/Direct_memory_access)។
+✅ ស្វែងយល់បន្ថែមអំពី DMA នៅលើ [ទំព័រ direct memory access នៅ Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
 
-![សំឡេងពីម៉ីក្រូហ្វូនចូលទៅ ADC បន្ទាប់មកទៅ DMAC ដែលសរសេរទៅ buffer មួយ។ ពេល buffer នេះពេញវាត្រូវបានដំណើរការ ហើយ DMAC សរសេរទៅ buffer ទីពីរ](../../../../../translated_images/km/dmac-adc-buffers.4509aee49145c90b.webp)
+![សំឡេងពីមីក្រូហ្វូនទៅកាន់ ADC រួចបន្តទៅ DMAC។ វាសរសេរទៅក្នុងប៊ូហ្វ័រមួយ។ នៅពេលប៊ូហ្វ័រនេះពេញ វាត្រូវបានដំណើរការ ហើយ DMAC សរសេរទៅក្នុងប៊ូហ្វ័រទីពីរ](../../../../../translated_images/km/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេលថេរដូចជា 16,000 ដងក្នុងមួយវិនាទីសម្រាប់សំឡេង 16KHz។ វាអាចសរសេរទិន្នន័យនេះទៅក្នុង buffer ដែលបានរៀបចំជាមុនម្ដង ហើយពេល buffer ពេញ វាធ្វើអោយមាននៅសម្រាប់កូដរបស់អ្នកដំណើរការ។ ការប្រើប្រាស់ចងចាំនេះអាចធ្វើឲ្យការយកសំឡេងមានការពន្យារពេល ប៉ុន្តែអ្នកអាចរៀបចំផ្ទាំងចងចាំច្រើនផ្ទាំងបាន។ DMAC សរសេរទៅ buffer ១ ផ្ទាល់ខ្លួន ហើយពេលវាពេញ វា​ជូនដំណឹងកូដរបស់អ្នកដើម្បីដំណើរការ buffer ១ ខណៈដែល DMAC សរសេរទៅ buffer ២។ ពេល buffer ២ ពេញ វាជូនដំណឹងកូដរបស់អ្នក ហើយត្រឡប់ទៅសរសេរទៅ buffer ១ ជាដើម។ ដូចនេះ ប្រសិនបើអ្នកដំណើរការ buffer ទាំងនេះឲ្យបាននៅតែឆាប់ជាងពេលបំពេញមួយ អ្នកមិនគួរបាត់បង់ទិន្នន័យទេ។
+DMAC អាចចាប់យកសំឡេងពី ADC នៅចន្លោះពេលថេរ ដូចជា 16,000 ដងក្នុងមួយវិនាទី សម្រាប់សំឡេង 16KHz។ វាអាចសរសេរទិន្នន័យដែលបានចាប់យកនេះទៅក្នុងប៊ូហ្វ័រអង្គចងចាំដែលបានបម្រុងទុកជាមុន ហើយនៅពេលប៊ូហ្វ័រនេះពេញ វាធ្វើឱ្យកូដរបស់អ្នកអាចដំណើរការទិន្នន័យបាន។ ការប្រើអង្គចងចាំនេះអាចពន្យារពេលការចាប់យកសំឡេង ប៉ុន្តែអ្នកអាចកំណត់រចនាសម្ព័ន្ធប៊ូហ្វ័រច្រើន។ DMAC សរសេរទៅប៊ូហ្វ័រ 1 បន្ទាប់មកនៅពេលវាពេញ វាជូនដំណឹងទៅកូដរបស់អ្នកឱ្យដំណើរការប៊ូហ្វ័រ 1 ខណៈពេលដែល DMAC សរសេរទៅប៊ូហ្វ័រ 2។ នៅពេលប៊ូហ្វ័រ 2 ពេញ វាជូនដំណឹងទៅកូដរបស់អ្នក ហើយត្រឡប់ទៅសរសេរទៅប៊ូហ្វ័រ 1 វិញ។ ដូច្នេះ ដរាបណាអ្នកដំណើរការប៊ូហ្វ័រនីមួយៗលឿនជាងពេលដែលត្រូវការដើម្បីបំពេញប៊ូហ្វ័រមួយ អ្នកនឹងមិនបាត់បង់ទិន្នន័យណាមួយឡើយ។
 
-ពេល buffer នីមួយៗត្រូវបានយក រួចវាអាចត្រូវបានសរសេរទៅជា flash memory។ Flash memory ត្រូវបានសរសេរតាមអាសយដ្ឋានដែលបានកំណត់ បញ្ជាក់កន្លែងដែលត្រូវសរសេរ និងទំហំដែលត្រូវសរសេរ ដូចជាការអាប់ដេតអារេរបស់ Byte នៅក្នុងចងចាំ។ Flash memory មានភាពចំរូងទំហំ ហៅថា granularity មានន័យថា ការលុប និងសរសេរតម្រូវឲ្យមានទំហំថេរនិងតម្រូវឲ្យគ្នាទៅតាមទំហំនេះ។ ឧ. ប្រសិនបើ granularity គឺ 4096 bytes ហើយអ្នកស្នើឲ្យលុបនៅអាសយដ្ឋាន 4200 វាអាចលុបទិន្នន័យទាំងអស់ពីអាសយដ្ឋាន 4096 ដល់ 8192។ នេះមានន័យថា នៅពេលសរសេរទិន្នន័យសំឡេងទៅ flash memory វាត្រូវតែមានទំហំឆបគ្នា។
+បន្ទាប់ពីចាប់យកទិន្នន័យរបស់ប៊ូហ្វ័រនីមួយៗរួច វាអាចត្រូវបានសរសេរទៅក្នុងអង្គចងចាំ flash។ ការសរសេរទៅក្នុងអង្គចងចាំ flash ត្រូវប្រើអាសយដ្ឋានដែលបានកំណត់ ដោយបញ្ជាក់ទីតាំងដែលត្រូវសរសេរ និងទំហំដែលត្រូវសរសេរ ស្រដៀងនឹងការធ្វើបច្ចុប្បន្នភាពអារេនៃបៃក្នុងអង្គចងចាំ។ អង្គចងចាំ flash មានភាពជាកំណាត់ មានន័យថា ប្រតិបត្តិការលុប និងសរសេរមិនត្រឹមតែត្រូវមានទំហំថេរប៉ុណ្ណោះទេ ប៉ុន្តែត្រូវតម្រឹមទៅនឹងទំហំនោះផងដែរ។ ឧទាហរណ៍ ប្រសិនបើទំហំកំណាត់គឺ 4096 បៃ ហើយអ្នកស្នើសុំលុបនៅអាសយដ្ឋាន 4200 វាអាចលុបទិន្នន័យទាំងអស់ពីអាសយដ្ឋាន 4096 ដល់ 8192។ នេះមានន័យថា នៅពេលអ្នកសរសេរទិន្នន័យសំឡេងទៅក្នុងអង្គចងចាំ flash វាត្រូវតែសរសេរជាកំណាត់ដែលមានទំហំត្រឹមត្រូវ។
 
-### ការងារ - កំណត់ការកំណត់ flash memory
+### កិច្ចការ - កំណត់រចនាសម្ព័ន្ធអង្គចងចាំ flash
 
-1. បង្កើតគម្រោងWio Terminal ថ្មីមួយក្នុង PlatformIO។ ឈ្មោះគម្រោងនេះ `smart-timer`។ បន្ថែមកូដក្នុងមុខងារ `setup` ដើម្បីកំណត់ជំពូកស៊េរៀល។
+1. បង្កើតគម្រោង Wio Terminal ថ្មីស្រឡាងដោយប្រើ PlatformIO។ ហៅគម្រោងនេះថា `smart-timer`. បន្ថែមកូដនៅក្នុង `setup` មុខងារ ដើម្បីកំណត់រចនាសម្ព័ន្ធច្រកសៀរៀល។
 
-1. បន្ថែមការ dependency នៃបណ្ណាល័យដែលក្រោមនៅឯកសារ `platformio.ini` ដូចខាងក្រោម ដើម្បីអោយអាចចូលដំណើរការទៅ flash memory:
+1. បន្ថែមភាពអាស្រ័យរបស់បណ្ណាល័យខាងក្រោមទៅក្នុង `platformio.ini` ឯកសារ ដើម្បីផ្តល់សិទ្ធិចូលប្រើអង្គចងចាំ flash៖
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. បើកឯកសារ `main.cpp` ហើយបន្ថែម include directive សំរាប់បណ្ណាល័យ flash memory នៅផ្នែកជើងសៀវភៅ៖
+1. បើកឯកសារ `main.cpp` ហើយបន្ថែមសេចក្ដីណែនាំ include ខាងក្រោមសម្រាប់បណ្ណាល័យអង្គចងចាំ flash នៅផ្នែកខាងលើនៃឯកសារ៖
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD មានន័យថា Serial Flash Universal Driver ហើយវាជាបណ្ណាល័យដែលរចនាឡើងសម្រាប់ប្រើប្រាស់ជាមួយខ្សែឡើង flash memory ទាំងអស់
+    > 🎓 SFUD ជាអក្សរកាត់របស់ Serial Flash Universal Driver ហើយជាបណ្ណាល័យដែលត្រូវបានរចនាឡើងដើម្បីដំណើរការជាមួយបន្ទះឈីបអង្គចងចាំ flash គ្រប់ប្រភេទ
 
-1. ក្នុងមុខងារ `setup` បន្ថែមកូដខាងក្រោមដើម្បីកំណត់បណ្ណាល័យ flash storage៖
+1. នៅក្នុង `setup` មុខងារ បន្ថែមកូដខាងក្រោមដើម្បីរៀបចំបណ្ណាល័យផ្ទុកទិន្នន័យ flash៖
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    នេះវីដល់រហូតដល់បណ្ណាល័យ SFUD ត្រូវបានផ្តល់កំណត់ ហើយបើកការអានលឿន។ Flash memory ដែលមានស្រាប់អាចចូលប្រើបានតាមរយៈ Queued Serial Peripheral Interface (QSPI) ដែលជាប្រភេទ SPI controller ដែលអាចអនុញ្ញាតឲ្យចូលប្រើដោយបន្តទាំងអស់តាមរយៈកิวដោយប្រើកម្រិត processor អប្បបរមា។ ដែលធ្វើឲ្យការអាន និងសរសេរទៅ flash memory លឿនឡើង។
+    វាធ្វើរង្វិលជុំរហូតដល់បណ្ណាល័យ SFUD ត្រូវបានចាប់ផ្ដើមរួច បន្ទាប់មកបើកការអានល្បឿនលឿន។ អង្គចងចាំ flash ដែលភ្ជាប់មកជាមួយអាចចូលប្រើបានតាមរយៈ Queued Serial Peripheral Interface (QSPI)ដែលជាប្រភេទឧបករណ៍បញ្ជា SPI ដែលអនុញ្ញាតឱ្យចូលប្រើជាបន្តបន្ទាប់តាមរយៈជួររង់ចាំ ដោយប្រើប្រាស់ processor តិចបំផុត។ វាធ្វើឱ្យការអាន និងសរសេរទៅអង្គចងចាំ flash កាន់តែលឿន។
 
-1. បង្កើតឯកសារថ្មីនៅក្នុងថត `src` ហៅថា `flash_writer.h`។
+1. បង្កើតឯកសារថ្មីមួយនៅក្នុងថត `src` ដែលមានឈ្មោះថា `flash_writer.h`.
 
-1. បន្ថែមខាងលើឯកសារនេះ:
+1. បន្ថែមអ្វីខាងក្រោមនៅផ្នែកខាងលើនៃឯកសារនេះ៖
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     #include <sfud.h>
     ```
 
-    វារួមបញ្ចូលឯកសារដែលត្រូវការ ដូចជា header file សំរាប់បណ្ណាល័យ SFUD ដែលបំពេញការប្រាស្រ័យទាក់ទងនឹង flash memory
+    វារួមបញ្ចូលឯកសារបឋមកថាមួយចំនួនដែលត្រូវការ រួមទាំងឯកសារបឋមកថារបស់បណ្ណាល័យ SFUD សម្រាប់ធ្វើអន្តរកម្មជាមួយអង្គចងចាំ flash
 
-1. និយមថ្នាក់មួយក្នុង header file ថ្មីនេះ ហៅថា `FlashWriter`:
+1. កំណត់ថ្នាក់មួយនៅក្នុងឯកសារបឋមកថាថ្មីនេះ ដែលមានឈ្មោះថា `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     };
     ```
 
-1. នៅផ្នែក `private` បន្ថែមកូដដូចខាងក្រោម៖
+1. នៅក្នុងផ្នែក `private` បន្ថែមកូដខាងក្រោម៖
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     const sfud_flash *_flash;
     ```
 
-    នេះកំណត់វាលមួយចំនួនសម្រាប់ buffer ដើម្បីផ្ទុកទិន្នន័យ មុនពេលសរសេរទៅ flash memory។ មានអារេ bytes ឈ្មោះ `_sfudBuffer` សម្រាប់សរសេរទិន្នន័យ និងពេលវាពេញ ទិន្នន័យនឹងត្រូវបានសរសេរទៅ flash memory។ វាល `_sfudBufferPos` រក្សាទីតាំងបច្ចុប្បន្នដែលត្រូវសរសេរទៅ buffer នេះ និង `_sfudBufferWritePos` រក្សាទីតាំងនៅ flash memory សម្រាប់សរសេរ។ `_flash` ជាគន្លងទៅ flash memory សម្រាប់សរសេរ - មួយចំនួន microcontroller មានខ្សែ flash memory ច្រើន។
+    វាកំណត់វាលមួយចំនួនសម្រាប់ប៊ូហ្វ័រដែលប្រើសម្រាប់រក្សាទុកទិន្នន័យ មុនពេលសរសេរទៅអង្គចងចាំ flash។ មានអារេបៃមួយ `_sfudBuffer`សម្រាប់សរសេរទិន្នន័យ ហើយនៅពេលវាពេញ ទិន្នន័យនឹងត្រូវសរសេរទៅអង្គចងចាំ flash។ វាល `_sfudBufferPos` រក្សាទុកទីតាំងបច្ចុប្បន្នដែលត្រូវសរសេរទៅក្នុងប៊ូហ្វ័រនេះ ហើយ `_sfudBufferWritePos` រក្សាទុកទីតាំងក្នុងអង្គចងចាំ flash ដែលត្រូវសរសេរទៅ។ `_flash` គឺជាទ្រនិចទៅកាន់អង្គចងចាំ flash ដែលត្រូវសរសេរទៅ — microcontroller ខ្លះមានបន្ទះឈីបអង្គចងចាំ flash ច្រើន។
 
-1. បន្ថែមវិធីសាស្រ្តខាងក្រោមនៅក្នុងផ្នែក `public` ដើម្បីដើមថ្នាក់នេះ៖
+1. បន្ថែម method ខាងក្រោមទៅក្នុងផ្នែក `public` ដើម្បីចាប់ផ្ដើមថ្នាក់នេះ៖
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    វាកំណត់ flash memory នៅលើ Wio Terminal សម្រាប់សរសេរ ហើយកំណត់ buffer ដែលផ្អែកលើទំហំ grain size របស់ flash memory។ វាត្រូវបានទទួលនៅមុខងារ `init` មិនមែនជា constructor ទេ ព្រោះវាត្រូវបានហៅបន្ទាប់ពី flash memory ត្រូវបានកំណត់នៅក្នុងមុខងារ `setup`។
+    វាកំណត់រចនាសម្ព័ន្ធអង្គចងចាំ flash នៅលើ Wio Terminal សម្រាប់សរសេរទៅ ហើយរៀបចំប៊ូហ្វ័រដោយផ្អែកលើទំហំគ្រាប់ចងចាំរបស់ flash។ វាស្ថិតនៅក្នុង method `init` ជំនួសឱ្យ constructor ព្រោះវាត្រូវហៅបន្ទាប់ពីរៀបចំអង្គចងចាំ flash រួចហើយនៅក្នុង `setup` មុខងារ។
 
-1. បន្ថែមកូដខាងក្រោមទៅផ្នែក `public`៖
+1. បន្ថែមកូដខាងក្រោមទៅក្នុងផ្នែក `public` ៖
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    កូដនេះកំណត់វិធីសាស្រ្ត ក្នុងការសរសេរប៊ាយទៅប្រព័ន្ធ flash storage។ វាធ្វើការសរសេរទៅ buffer នៅក្នុងចងចាំដែលមានទំហំត្រឹមត្រូវសម្រាប់ flash memory និងពេល buffer ពេញ វាត្រូវបានសរសេរទៅ flash memory ដោយលុបទិន្នន័យដែលមានស្រាប់ជាមុន។ មានវិធីសាស្រ្ត `flushSfudBuffer` ដើម្បីសរសេរប៊ុពិបក buffer ដែលមិនបំពេញអ្នក។ ពីព្រោះទិន្នន័យដែលត្រូវបានយកមកនឹងមិនមែនជាចំនួនគុណនៃ grain size ទេ ដូច្នេះចំណុចចុងនៃទិន្នន័យត្រូវបានសរសេរ។
+    កូដនេះកំណត់ methods សម្រាប់សរសេរបៃទៅប្រព័ន្ធផ្ទុកទិន្នន័យ flash។ វាដំណើរការដោយសរសេរទៅក្នុងប៊ូហ្វ័រនៅក្នុងអង្គចងចាំ ដែលមានទំហំសមស្របសម្រាប់អង្គចងចាំ flash ហើយនៅពេលប៊ូហ្វ័រនេះពេញ វាត្រូវបានសរសេរទៅអង្គចងចាំ flash ដោយលុបទិន្នន័យដែលមានស្រាប់នៅទីតាំងនោះ។ ក៏មាន method មួយផងដែរ `flushSfudBuffer` សម្រាប់សរសេរប៊ូហ្វ័រដែលមិនទាន់ពេញ ព្រោះទិន្នន័យដែលកំពុងចាប់យកនឹងមិនមានប្រវែងជាពហុគុណពិតប្រាកដនៃទំហំគ្រាប់ចងចាំទេ ដូច្នេះផ្នែកចុងក្រោយនៃទិន្នន័យត្រូវសរសេរផងដែរ។
 
-    > 💁 ចំណុចចុងនៃទិន្នន័យនឹងសរសេរទិន្នន័យចូរ ប៉ុន្តែវាអ្នកឲ្យចូលចិត្ត ពីព្រោះគ្រាន់តែទិន្នន័យដែលត្រូវការនឹងត្រូវបានអាន។
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### ការងារ - កំណត់ការយកសំឡេង
+### កិច្ចការ - រៀបចំការចាប់យកសំឡេង
 
-1. បង្កើតឯកសារថ្មីក្នុងថត `src` ហៅថា `config.h`។
+1. បង្កើតឯកសារថ្មីមួយនៅក្នុងថត `src` ដែលមានឈ្មោះថា `config.h`.
 
-1. បន្ថែមខាងលើឯកសារនេះ៖
+1. បន្ថែមអ្វីខាងក្រោមនៅផ្នែកខាងលើនៃឯកសារនេះ៖
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     #define ADC_BUF_LEN 1600
     ```
 
-    កូដនេះកំណត់អថេរជាច្រើនសម្រាប់ការយកសំឡេង។
+    កូដនេះកំណត់ថេរមួយចំនួនសម្រាប់ការចាប់យកសំឡេង។
 
-    | អថេរ                | តម្លៃ   | ពណ៌នា |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | អត្រាគំរូសំឡេង ១៦,០០០ គឺ 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | រយៈពេលសំឡេងដែលត្រូវយក។ កំណត់ជា ៤ វិនាទី។ ដើម្បីថតបានយូរជាងនេះ ត្រូវបង្កើនតម្លៃនេះ។ |
-    | SAMPLES               | 64000  | ចំនួនគំរូសំឡេងសរុបដែលនឹងត្រូវបានយក។ កំណត់ជា អត្រាគំរូ * បរិមាណវិនាទី |
-    | BUFFER_SIZE           | 128044 | ទំហំ buffer សំឡេងដែលត្រូវយក។ សំឡេងត្រូវបានយកជាឯកសារ WAV ដែលមាន ៤៤ បៃ់ header ហើយបន្ទាប់មក 128,000 បៃ់ សំឡេង (គំរូមួយស្មើ ២ បៃ) |
-    | ADC_BUF_LEN           | 1600   | ទំហំ buffer ដែលប្រើសម្រាប់យកសំឡេងពី DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 ប្រសិនបើអ្នកឃើញថា ៤ វិនាទីខ្លីពេកសម្រាប់ស្នើសុំ timer អ្នកអាចបង្កើនតម្លៃ `SAMPLE_LENGTH_SECONDS` ហើយតម្លៃផ្សេងទៀតទាំងអស់នឹងត្រូវគណនា ខុសគ្នាវិញ។
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. បង្កើតឯកសារថ្មីក្នុងថត `src` ហៅថា `mic.h`។
+1. បង្កើតឯកសារថ្មីមួយនៅក្នុងថត `src` ដែលមានឈ្មោះថា `mic.h`.
 
-1. បន្ថែមខាងលើឯកសារនេះ៖
+1. បន្ថែមអ្វីខាងក្រោមនៅផ្នែកខាងលើនៃឯកសារនេះ៖
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     #include "flash_writer.h"
     ```
 
-    វារួមបញ្ចូលឯកសារដែលត្រូវការ រួមមាន `config.h` និង header file `FlashWriter`។
+    វារួមបញ្ចូលឯកសារបឋមកថាមួយចំនួនដែលត្រូវការ រួមទាំង `config.h` និង `FlashWriter` ឯកសារបឋមកថា។
 
-1. បន្ថែមសំរាប់កំណត់ថ្នាក់ `Mic` ដែលអាចយកពីម៉ីក្រូហ្វូន៖
+1. បន្ថែមអ្វីខាងក្រោម ដើម្បីកំណត់ `Mic` ថ្នាក់ដែលអាចចាប់យកសំឡេងពីមីក្រូហ្វូន៖
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     Mic mic;
     ```
 
-    ថ្នាក់នេះពេលនេះមានវាលមួយចំនួនត្រឹមត្រូវ សម្រាប់តាមដានថាតើការថតចាប់ផ្តើមហើយ ក៏ដូចជាតើស្រេចជាការថតរួចទៅហើយ ឬអត់។ នៅពេល DMAC ត្រូវបានកំណត់ វាពីព្រោះគឺសរសេរទៅ buffer ចងចាំជាបន្ត ប៉ុន្តែដូច្នេះព្រោះតួអក្សរ `_isRecording` បញ្ជាក់ថាតើត្រូវដំណើរការឬមិនដំណើរការ។ ទស្សន៍ `_isRecordingReady` ត្រូវបានកំណត់ពេលដែលបានយកសំឡេង ៤ វិនាទីត្រឹមត្រូវ។ វាល `_writer` ត្រូវបានប្រើសម្រាប់រក្សាទុកសំឡេងទៅ flash memory។
+    បច្ចុប្បន្នថ្នាក់នេះមានតែវាលពីរបីប៉ុណ្ណោះ សម្រាប់តាមដានថាតើការថតបានចាប់ផ្ដើមឬនៅ និងថាតើការថតរួចរាល់សម្រាប់ប្រើឬនៅ។ នៅពេលរៀបចំ DMAC រួច វានឹងសរសេរទៅក្នុងប៊ូហ្វ័រអង្គចងចាំជាបន្តបន្ទាប់ ដូច្នេះទង់ `_isRecording` កំណត់ថាតើប៊ូហ្វ័រទាំងនេះគួរត្រូវបានដំណើរការ ឬមិនអើពើ។ ទង់ `_isRecordingReady` នឹងត្រូវបានកំណត់នៅពេលចាប់យកសំឡេង 4 វិនាទីដែលត្រូវការរួច។ វាល `_writer` ត្រូវបានប្រើដើម្បីរក្សាទុកទិន្នន័យសំឡេងទៅក្នុងអង្គចងចាំ flash។
 
-    មានអថេរជាផ្សាយសកលបន្ទាប់ពីនេះសម្រាប់អង្គភាព `Mic`។
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. បន្ថែមកូដខាងក្រោមទៅផ្នែក `private` របស់ថ្នាក់ `Mic`៖
+1. បន្ថែមកូដខាងក្រោមទៅក្នុងផ្នែក `private` របស់ថ្នាក់ `Mic` ៖
 
     ```cpp
     typedef struct
@@ -233,96 +233,96 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
         uint32_t descaddr;
     } dmacdescriptor;
 
-    // ពិភពលោក - DMA និង ADC
+    // Globals - DMA and ADC
     volatile dmacdescriptor _wrb[DMAC_CH_NUM] __attribute__((aligned(16)));
     dmacdescriptor _descriptor_section[DMAC_CH_NUM] __attribute__((aligned(16)));
     dmacdescriptor _descriptor __attribute__((aligned(16)));
 
     void configureDmaAdc()
     {
-        // កំណត់រចនាសម្ព័ន្ធ DMA ដើម្បីសម្លឹងពី ADC នៅចន្លោះពេលទៀងទាត់ (បញ្ចេញចលនា​ដោយម៉ោង/រាប់ភាគ)
-        DMAC->BASEADDR.reg = (uint32_t)_descriptor_section;                    // បញ្ជាក់ទីតាំងនៃអ្នកពិពណ៌នា
-        DMAC->WRBADDR.reg = (uint32_t)_wrb;                                    // បញ្ជាក់ទីតាំងនៃអ្នកពិពណ៌នាថែមត្រឡប់
-        DMAC->CTRL.reg = DMAC_CTRL_DMAENABLE | DMAC_CTRL_LVLEN(0xf);           // ចាប់ផ្តើមឧបករណ៍ DMAC
-        DMAC->Channel[1].CHCTRLA.reg = DMAC_CHCTRLA_TRIGSRC(TC5_DMAC_ID_OVF) | // កំណត់ DMAC នូវការបញ្ចេញចលនាដើម្បីកើតឡើងនៅពេល TC5 ម៉ោងរំកិល
-                                        DMAC_CHCTRLA_TRIGACT_BURST;             // ការបញ្ជូនប្លុក DMAC
+        // Configure DMA to sample from ADC at a regular interval (triggered by timer/counter)
+        DMAC->BASEADDR.reg = (uint32_t)_descriptor_section;                    // Specify the location of the descriptors
+        DMAC->WRBADDR.reg = (uint32_t)_wrb;                                    // Specify the location of the write back descriptors
+        DMAC->CTRL.reg = DMAC_CTRL_DMAENABLE | DMAC_CTRL_LVLEN(0xf);           // Enable the DMAC peripheral
+        DMAC->Channel[1].CHCTRLA.reg = DMAC_CHCTRLA_TRIGSRC(TC5_DMAC_ID_OVF) | // Set DMAC to trigger on TC5 timer overflow
+                                        DMAC_CHCTRLA_TRIGACT_BURST;             // DMAC burst transfer
 
-        _descriptor.descaddr = (uint32_t)&_descriptor_section[1];                    // រៀបចំអ្នកពិពណ៌នាដោយរបៀបវង់
-        _descriptor.srcaddr = (uint32_t)&ADC1->RESULT.reg;                           // យកលទ្ធផលពីកំណត់ត្រា ADC0 RESULT
-        _descriptor.dstaddr = (uint32_t)_adc_buf_0 + sizeof(uint16_t) * ADC_BUF_LEN; // ដាក់វាលើអារេ adc_buf_0
-        _descriptor.btcnt = ADC_BUF_LEN;                                             // ចំនួនបទចំរៀង
-        _descriptor.btctrl = DMAC_BTCTRL_BEATSIZE_HWORD |                            // ទំហំបទចំរៀងគឺ HWORD (16-ប៊ីត)
-                                DMAC_BTCTRL_DSTINC |                                    // បន្ថែមអាសយដ្ឋានគោលដៅ
-                                DMAC_BTCTRL_VALID |                                     // អ្នកពិពណ៌នាដំណើរការត្រឹមត្រូវ
-                                DMAC_BTCTRL_BLOCKACT_SUSPEND;                           // ប្រឈមមុខជាមួយការផ្អាកបន្ទាន់សម្រាប់ប្លុកកន្លែង DMAC ជា channel 0 បន្ទាប់ពីបញ្ជូន
-        memcpy(&_descriptor_section[0], &_descriptor, sizeof(_descriptor));          // ចម្លងអ្នកពិពណ៌នាទៅស្នូលអ្នកពិពណ៌នា
+        _descriptor.descaddr = (uint32_t)&_descriptor_section[1];                    // Set up a circular descriptor
+        _descriptor.srcaddr = (uint32_t)&ADC1->RESULT.reg;                           // Take the result from the ADC0 RESULT register
+        _descriptor.dstaddr = (uint32_t)_adc_buf_0 + sizeof(uint16_t) * ADC_BUF_LEN; // Place it in the adc_buf_0 array
+        _descriptor.btcnt = ADC_BUF_LEN;                                             // Beat count
+        _descriptor.btctrl = DMAC_BTCTRL_BEATSIZE_HWORD |                            // Beat size is HWORD (16-bits)
+                                DMAC_BTCTRL_DSTINC |                                    // Increment the destination address
+                                DMAC_BTCTRL_VALID |                                     // Descriptor is valid
+                                DMAC_BTCTRL_BLOCKACT_SUSPEND;                           // Suspend DMAC channel 0 after block transfer
+        memcpy(&_descriptor_section[0], &_descriptor, sizeof(_descriptor));          // Copy the descriptor to the descriptor section
 
-        _descriptor.descaddr = (uint32_t)&_descriptor_section[0];                    // រៀបចំអ្នកពិពណ៌នាដោយរបៀបវង់
-        _descriptor.srcaddr = (uint32_t)&ADC1->RESULT.reg;                           // យកលទ្ធផលពីកំណត់ត្រា ADC0 RESULT
-        _descriptor.dstaddr = (uint32_t)_adc_buf_1 + sizeof(uint16_t) * ADC_BUF_LEN; // ដាក់វាលើអារេ adc_buf_1
-        _descriptor.btcnt = ADC_BUF_LEN;                                             // ចំនួនបទចំរៀង
-        _descriptor.btctrl = DMAC_BTCTRL_BEATSIZE_HWORD |                            // ទំហំបទចំរៀងគឺ HWORD (16-ប៊ីត)
-                                DMAC_BTCTRL_DSTINC |                                    // បន្ថែមអាសយដ្ឋានគោលដៅ
-                                DMAC_BTCTRL_VALID |                                     // អ្នកពិពណ៌នាដំណើរការត្រឹមត្រូវ
-                                DMAC_BTCTRL_BLOCKACT_SUSPEND;                           // ប្រឈមមុខជាមួយការផ្អាកបន្ទាន់សម្រាប់ប្លុកកន្លែង DMAC ជា channel 0 បន្ទាប់ពីបញ្ជូន
-        memcpy(&_descriptor_section[1], &_descriptor, sizeof(_descriptor));          // ចម្លងអ្នកពិពណ៌នាទៅស្នូលអ្នកពិពណ៌នា
+        _descriptor.descaddr = (uint32_t)&_descriptor_section[0];                    // Set up a circular descriptor
+        _descriptor.srcaddr = (uint32_t)&ADC1->RESULT.reg;                           // Take the result from the ADC0 RESULT register
+        _descriptor.dstaddr = (uint32_t)_adc_buf_1 + sizeof(uint16_t) * ADC_BUF_LEN; // Place it in the adc_buf_1 array
+        _descriptor.btcnt = ADC_BUF_LEN;                                             // Beat count
+        _descriptor.btctrl = DMAC_BTCTRL_BEATSIZE_HWORD |                            // Beat size is HWORD (16-bits)
+                                DMAC_BTCTRL_DSTINC |                                    // Increment the destination address
+                                DMAC_BTCTRL_VALID |                                     // Descriptor is valid
+                                DMAC_BTCTRL_BLOCKACT_SUSPEND;                           // Suspend DMAC channel 0 after block transfer
+        memcpy(&_descriptor_section[1], &_descriptor, sizeof(_descriptor));          // Copy the descriptor to the descriptor section
 
-        // កំណត់រចនាសម្ព័ន្ធ NVIC
-        NVIC_SetPriority(DMAC_1_IRQn, 0); // កំណត់អាទិភាព Nested Vector Interrupt Controller (NVIC) សម្រាប់ DMAC1 ទៅ 0 (ខ្ពស់បំផុត)
-        NVIC_EnableIRQ(DMAC_1_IRQn);      // ភ្ជាប់ DMAC1 ទៅ Nested Vector Interrupt Controller (NVIC)
+        // Configure NVIC
+        NVIC_SetPriority(DMAC_1_IRQn, 0); // Set the Nested Vector Interrupt Controller (NVIC) priority for DMAC1 to 0 (highest)
+        NVIC_EnableIRQ(DMAC_1_IRQn);      // Connect DMAC1 to Nested Vector Interrupt Controller (NVIC)
 
-        // បើកកាត់ធ្នូចការផ្អាក (SUSP) នៅលើ DMAC channel 1
+        // Activate the suspend (SUSP) interrupt on DMAC channel 1
         DMAC->Channel[1].CHINTENSET.reg = DMAC_CHINTENSET_SUSP;
 
-        // រៀបចំ ADC
-        ADC1->INPUTCTRL.bit.MUXPOS = ADC_INPUTCTRL_MUXPOS_AIN12_Val; // កំណត់ប្រភេទចូលអាណាឡូកទៅ ADC0/AIN2 (PB08 - A4 លើ Metro M4)
+        // Configure ADC
+        ADC1->INPUTCTRL.bit.MUXPOS = ADC_INPUTCTRL_MUXPOS_AIN12_Val; // Set the analog input to ADC0/AIN2 (PB08 - A4 on Metro M4)
         while (ADC1->SYNCBUSY.bit.INPUTCTRL)
-            ;                              // សូមរង់ចាំការសំរួល
-        ADC1->SAMPCTRL.bit.SAMPLEN = 0x00; // កំណត់រយៈពេលសម្លឹង (Sampling Time Length)អតិបរមា ដល់ពាក់កណ្តាលនៃចលនាគន្លងម៉ោង ADC (2.66us)
+            ;                              // Wait for synchronization
+        ADC1->SAMPCTRL.bit.SAMPLEN = 0x00; // Set max Sampling Time Length to half divided ADC clock pulse (2.66us)
         while (ADC1->SYNCBUSY.bit.SAMPCTRL)
-            ;                                         // សូមរង់ចាំការសំរួល
-        ADC1->CTRLA.reg = ADC_CTRLA_PRESCALER_DIV128; // បំបែកម៉ោង ADC GCLK ដោយ 128 (48MHz/128 = 375kHz)
-        ADC1->CTRLB.reg = ADC_CTRLB_RESSEL_12BIT |    // កំណត់ទំរង់ភាគរយ ADC ទៅ 12 ប៊ីត
-                            ADC_CTRLB_FREERUN;          // កំណត់ ADC ទៅរបៀបរត់ដោយស្វ័យប្រវត្តិ
+            ;                                         // Wait for synchronization
+        ADC1->CTRLA.reg = ADC_CTRLA_PRESCALER_DIV128; // Divide Clock ADC GCLK by 128 (48MHz/128 = 375kHz)
+        ADC1->CTRLB.reg = ADC_CTRLB_RESSEL_12BIT |    // Set ADC resolution to 12 bits
+                            ADC_CTRLB_FREERUN;          // Set ADC to free run mode
         while (ADC1->SYNCBUSY.bit.CTRLB)
-            ;                       // សូមរង់ចាំការសំរួល
-        ADC1->CTRLA.bit.ENABLE = 1; // បើកការប្រើប្រាស់ ADC
+            ;                       // Wait for synchronization
+        ADC1->CTRLA.bit.ENABLE = 1; // Enable the ADC
         while (ADC1->SYNCBUSY.bit.ENABLE)
-            ;                       // សូមរង់ចាំការសំរួល
-        ADC1->SWTRIG.bit.START = 1; // ចាប់ផ្តើមការបញ្ចេញចលនាសម្រាប់បំលែង ADC តាមរយៈកម្មវិធីសូហ្វវែរ
+            ;                       // Wait for synchronization
+        ADC1->SWTRIG.bit.START = 1; // Initiate a software trigger to start an ADC conversion
         while (ADC1->SYNCBUSY.bit.SWTRIG)
-            ; // សូមរង់ចាំការសំរួល
+            ; // Wait for synchronization
 
-        // បើកបច្ចេកវិទ្យា DMA channel 1
+        // Enable DMA channel 1
         DMAC->Channel[1].CHCTRLA.bit.ENABLE = 1;
 
-        // រៀបចំម៉ោងរាប់ (Timer/Counter) 5
-        GCLK->PCHCTRL[TC5_GCLK_ID].reg = GCLK_PCHCTRL_CHEN |     // បើកឧបករណ៍ផ្នែកក្រោម TC5
-                                            GCLK_PCHCTRL_GEN_GCLK1; // ភ្ជាប់ម៉ោងទូទៅ 0 នៅ 48MHz
+        // Configure Timer/Counter 5
+        GCLK->PCHCTRL[TC5_GCLK_ID].reg = GCLK_PCHCTRL_CHEN |     // Enable peripheral channel for TC5
+                                            GCLK_PCHCTRL_GEN_GCLK1; // Connect generic clock 0 at 48MHz
 
-        TC5->COUNT16.WAVE.reg = TC_WAVE_WAVEGEN_MFRQ; // កំណត់ TC5 ទៅរបៀបទំហំត្រូវគ្នា (Match Frequency - MFRQ)
-        TC5->COUNT16.CC[0].reg = 3000 - 1;            // កំណត់បញ្ចេញចលនាឲ្យមានចំនួន 16 kHz: (4Mhz / 16000) - 1
+        TC5->COUNT16.WAVE.reg = TC_WAVE_WAVEGEN_MFRQ; // Set TC5 to Match Frequency (MFRQ) mode
+        TC5->COUNT16.CC[0].reg = 3000 - 1;            // Set the trigger to 16 kHz: (4Mhz / 16000) - 1
         while (TC5->COUNT16.SYNCBUSY.bit.CC0)
-            ; // សូមរង់ចាំការសំរួល
+            ; // Wait for synchronization
 
-        // ចាប់ផ្តើមម៉ោងរាប់ 5
-        TC5->COUNT16.CTRLA.bit.ENABLE = 1; // បើកម៉ោង TC5
+        // Start Timer/Counter 5
+        TC5->COUNT16.CTRLA.bit.ENABLE = 1; // Enable the TC5 timer
         while (TC5->COUNT16.SYNCBUSY.bit.ENABLE)
-            ; // សូមរង់ចាំការសំរួល
+            ; // Wait for synchronization
     }
 
     uint16_t _adc_buf_0[ADC_BUF_LEN];
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    កូដនេះកំណត់វិធីសាស្ត្រ `configureDmaAdc` ដែលកំណត់ DMAC ចូលទៅ ADC ហើយកំណត់វាឲ្យបញ្ចូល buffer ជាពីរពីម្ដង ទៅបន្ទាប់គ្នា `_adc_buf_0` និង `_adc_buf_1`។
+    កូដនេះកំណត់ method មួយឈ្មោះ `configureDmaAdc` ដែលកំណត់រចនាសម្ព័ន្ធ DMAC ដោយភ្ជាប់វាទៅនឹង ADC និងកំណត់ឱ្យវាបំពេញប៊ូហ្វ័រពីរផ្សេងគ្នាឆ្លាស់គ្នា គឺ `_adc_buf_0` និង `_adc_buf_0`.
 
-    > 💁 មួយក្នុងចំណោមចំនុចខាតខាតនៃការអភិវឌ្ឍន៍ microcontroller គឺភាពចំរូងស្មុគស្មាញនៃកូដដែលត្រូវការ សម្រាប់ធ្វើការប្រាស្រ័យទាក់ទងជាមួយ hardware ពីព្រោះកូដរបស់អ្នកដំណើរការលើកម្រិតទាប ដោយផ្ទាល់ជាមួយ hardware។ កូដនេះមានភាពស្មុគស្មាញជាងការសរសេរសម្រាប់កុំព្យូទ័រតែមួយក្រុមហ៊ុន ឬកុំព្យូទ័រ desktop ពីព្រោះគ្មានប្រព័ន្ធប្រតិបត្តិការដើម្បីជួយ។ មានបណ្ណាល័យខ្លះដែលអាចធ្វើឲ្យងាយស្រួល ក៏ប៉ុន្តែភាពស្មុគស្មាញនៅតែមានយ៉ាងច្រើន។
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. ខាងក្រោមនេះ បន្ថែមកូដខាងក្រោម៖
+1. នៅខាងក្រោមនេះ បន្ថែមកូដខាងក្រោម៖
 
     ```cpp
-    // ឯកសារ WAV មានចំណងជើង។ រចនាសម្ព័ន្ធនេះកំណត់ចំណងជើងនោះ
+    // WAV files have a header. This struct defines that header
     struct wavFileHeader
     {
         char riff[4];         /* "RIFF"                                  */
@@ -351,7 +351,7 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
 
         wavh.chunk_size = 16;
         wavh.format_tag = 1; // PCM
-        wavh.num_chans = 1;  // ម៉ូណូ
+        wavh.num_chans = 1;  // mono
         wavh.srate = RATE;
         wavh.bytes_per_sec = (RATE * 1 * 16 * 1) / 8;
         wavh.bytes_per_samp = 2;
@@ -363,9 +363,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    កូដនេះកំណត់ header WAV ជា struct ដែលមានទំហំ ៤៤ បៃ។ វាសរសេរព័ត៌មានអំពីអត្រា សំឡេង ទំហំ និងចំនួនឆានែល។ header នេះបន្ទាប់មកត្រូវបានសរសេរទៅ flash memory
+    កូដនេះកំណត់បឋមកថា WAV ជា struct ដែលប្រើទំហំអង្គចងចាំ 44 បៃ។ វាសរសេរព័ត៌មានអំពីអត្រា ទំហំ និងចំនួនឆានែលរបស់ឯកសារសំឡេង។ បន្ទាប់មកបឋមកថានេះត្រូវបានសរសេរទៅក្នុងអង្គចងចាំ flash
 
-1. ខាងក្រោមកូដនេះ បន្ថែមសម្រាប់ប្រកាសមុខងារដែលត្រូវហៅពេល buffer សំឡេងរួចរាល់សម្រាប់ដំណើរការ៖
+1. នៅខាងក្រោមកូដនេះ បន្ថែមអ្វីខាងក្រោម ដើម្បីប្រកាស method ដែលត្រូវហៅនៅពេលប៊ូហ្វ័រសំឡេងរួចរាល់សម្រាប់ដំណើរការ៖
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    buffer សំឡេងគឺជារបារប្រាំ៩មួយ (arrays) ទ្រង់ទ្រាយ 16-bit រួមបញ្ចូលសំឡេងពី ADC។ ADC បង្វិលតម្លៃ 12-bit unsigned (0-1023) ដូចនេះត្រូវបម្លែងទៅ 16-bit signed ជាមុន ហើយបម្លែងទៅជា 2 byte ដើម្បីរក្សាទុកជាទិន្នន័យប៊ីណារី raw។
+    ប៊ូហ្វ័រសំឡេងជាអារេនៃចំនួនគត់ 16-bit ដែលផ្ទុកសំឡេងពី ADC។ ADC បញ្ជូនតម្លៃគ្មានសញ្ញា 12-bit (0-1023)ដូច្នេះ តម្លៃទាំងនេះត្រូវបម្លែងទៅជាតម្លៃមានសញ្ញា 16-bit ហើយបន្ទាប់មកបម្លែងទៅជាបៃ 2 ដើម្បីរក្សាទុកជាទិន្នន័យគោលពីរដើម។
 
-    ប៊ាយទាំងនេះត្រូវបានសរសេរទៅ buffer flash memory។ ការសរសេរចាប់ផ្តើមពីលំដាប់ 44 ដែលជាចន្លោះ offset ពី header WAV 4 bytes។ ពេលទាំងអស់ ត្រូវបានយកសំឡេងគ្រប់គ្រាន់ សំឡេងនៅសល់ត្រូវបានសរសេរទៅ flash memory។
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. នៅផ្នែក `public` របស់ថ្នាក់ `Mic` បន្ថែមកូដខាងក្រោម៖
+1. នៅក្នុងផ្នែក `public` របស់ថ្នាក់ `Mic` បន្ថែមកូដខាងក្រោម៖
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    កូដនេះនឹងត្រូវបានហៅដោយ DMAC ដើម្បីប្រាប់កូដរបស់អ្នកដើម្បីដំណើរការ buffer។ វាស្ទង់រកថាតើមានទិន្នន័យសម្រាប់ដំណើរការឬអត់ ហើយហៅមុខងារ `audioCallback` ជាមួយ buffer ដែលពាក់ព័ន្ធ។
+    DMAC នឹងហៅកូដនេះ ដើម្បីប្រាប់កូដរបស់អ្នកឱ្យដំណើរការប៊ូហ្វ័រ។ វាពិនិត្យថាតើមានទិន្នន័យសម្រាប់ដំណើរការឬអត់ ហើយហៅ method `audioCallback` ដោយប្រើប៊ូហ្វ័រដែលត្រូវគ្នា។
 
-1. ខាងក្រៅថ្នាក់ បន្ទាប់ពីពិពណ៌នាអថេរ `Mic mic;` បន្ថែមកូដខាងក្រោម៖
+1. នៅខាងក្រៅថ្នាក់ បន្ទាប់ពីការប្រកាស `Mic mic;` បន្ថែមកូដខាងក្រោម៖
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    `DMAC_1_Handler` នឹងត្រូវបានហៅដោយ DMAC ពេល buffer ចាំបាច់ដើម្បីដំណើរការ។ មុខងារនេះត្រូវបានស្វែងរកតាមឈ្មោះ ដូច្នេះគ្រាន់តែត្រូវមានវានៅទីនេះសម្រាប់ហៅ។
+    នឹងត្រូវបានហៅដោយ DMAC នៅពេលប៊ូហ្វ័ររួចរាល់សម្រាប់ដំណើរការ។ មុខងារនេះត្រូវបានស្វែងរកតាមឈ្មោះ ដូច្នេះគ្រាន់តែមានវត្តមានដើម្បីឱ្យអាចហៅបាន។ `DMAC_1_Handler` នឹងត្រូវបានហៅដោយ DMAC នៅពេលប៊ូហ្វ័ររួចរាល់សម្រាប់ដំណើរការ។ មុខងារនេះត្រូវបានស្វែងរកតាមឈ្មោះ ដូច្នេះគ្រាន់តែមានវត្តមានដើម្បីឱ្យអាចហៅបាន។
 
-1. បន្ថែមវិធីសាស្ត្រពីរខាងក្រោមទៅផ្នែក `public` របស់ថ្នាក់ `Mic`៖
+1. បន្ថែម methods ពីរខាងក្រោមទៅក្នុងផ្នែក `public` របស់ថ្នាក់ `Mic` ៖
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    មុខងារ `init` មានកូដសំរាប់ចាប់ផ្តើមថ្នាក់ `Mic`។ ម៉ethode នេះកំណត់វ៉ុលត្រឹមត្រូវសំរាប់ pin Mic កំណត់ flash memory writer សរសេរ header WAV ហើយកំណត់ DMAC។ មុខងារ `reset` ប្រើសំរាប់កំណត់ flash memory ម្តងទៀត ហើយសរសេរ header ជាថ្មីបន្ទាប់ពីសំឡេងត្រូវបានយក និងប្រើប្រាស់។
+    method `init` មានកូដសម្រាប់ចាប់ផ្ដើមថ្នាក់ `Mic` ។ method នេះកំណត់តង់ស្យុងត្រឹមត្រូវសម្រាប់ pin Mic រៀបចំកម្មវិធីសរសេរទៅអង្គចងចាំ flash សរសេរបឋមកថាឯកសារ WAV និងកំណត់រចនាសម្ព័ន្ធ DMAC។ method `reset` កំណត់អង្គចងចាំ flash ឡើងវិញ ហើយសរសេរបឋមកថាឡើងវិញ បន្ទាប់ពីចាប់យក និងប្រើសំឡេងរួច។
 
-### ការងារ - យកសំឡេង
+### កិច្ចការ - ចាប់យកសំឡេង
 
-1. នៅឯកសារ `main.cpp` បន្ថែម include directive សំរាប់ header file `mic.h`៖
+1. នៅក្នុងឯកសារ `main.cpp` បន្ថែមសេចក្ដីណែនាំ include សម្រាប់ `mic.h` ឯកសារបឋមកថា៖
 
     ```cpp
     #include "mic.h"
     ```
 
-1. ក្នុងមុខងារ `setup` ចាប់ផ្តើមប៊ូតុង C។ ការយកសំឡេងនឹងចាប់ផ្តើមពេលប៊ូតុងនេះត្រូវបានចុច ហើយបន្តរយៈពេល 4 វិនាទី៖
+1. នៅក្នុងមុខងារ `setup` ចាប់ផ្ដើមប៊ូតុង C។ ការចាប់យកសំឡេងនឹងចាប់ផ្ដើមនៅពេលចុចប៊ូតុងនេះ ហើយបន្តរយៈពេល 4 វិនាទី៖
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. ខាងក្រោមនេះ ចាប់ផ្តើមម៉ីក្រូហ្វូន ហើយបោះពុម្ភទៅលើកុងសូលថាសំឡេងរួចរាល់សម្រាប់យក៖
+1. នៅខាងក្រោមនេះ ចាប់ផ្ដើមមីក្រូហ្វូន បន្ទាប់មកបោះពុម្ពសារទៅកុងសូលថាសំឡេងរួចរាល់សម្រាប់ចាប់យក៖
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     Serial.println("Ready.");
     ```
 
-1. ខាងលើមុខងារ `loop` កំណត់មុខងារមួយសម្រាប់ដំណើរការសំឡេងដែលបានយក។ សព្វថ្ងៃ វាមិនធ្វើអ្វីទេ ប៉ុន្តែបន្ទាប់មកវានឹងផ្ញើសំឡេងទៅបំលែងជា អត្ថបទ៖
+1. នៅខាងលើមុខងារ `loop` កំណត់មុខងារមួយដើម្បីដំណើរការសំឡេងដែលបានចាប់យក។ សម្រាប់ពេលនេះ វាមិនធ្វើអ្វីទេ ប៉ុន្តែនៅពេលក្រោយក្នុងមេរៀននេះ វានឹងផ្ញើសំឡេងនិយាយទៅបម្លែងជាអត្ថបទ៖
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-1. បន្ថែមខាងក្រោមមុខងារ `loop`៖
+1. បន្ថែមអ្វីខាងក្រោមទៅក្នុងមុខងារ `loop` ៖
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     }
     ```
 
-    កូដនេះគ្រប់គ្រងប៊ូតុង C ហើយបើប៊ូតុងនេះត្រូវបានចុច ហើយការថតមិនបានចាប់ផ្តើម នោះវាល `_isRecording` នៃថ្នាក់ `Mic` ត្រូវបានកំណត់ជាពីជាមួយ។ វានឹងធ្វើឲ្យមុខងារ `audioCallback` នៃថ្នាក់ `Mic` រក្សាទុកសំឡេងរហូតដល់បាន ៤ វីណាទី។ ពេលបាន ៤ វីណាទីរួច វាល `_isRecording` ត្រូវបានកំណត់ជាពីទេ និង `_isRecordingReady` ត្រូវបានកំណត់ជាពីជាមួយ។ នេះត្រូវបានពិនិត្យក្នុងមុខងារ `loop` ហើយពេលពិតមុខងារ `processAudio` ត្រូវបានហៅ អនុវត្ត `reset` ថ្នាក់ mic ។
+    កូដនេះពិនិត្យប៊ូតុង C ហើយប្រសិនបើបានចុច និងការថតមិនទាន់ចាប់ផ្ដើមទេ នោះវាល `_isRecording` របស់ថ្នាក់ `Mic` ត្រូវបានកំណត់ជា true។ វានឹងធ្វើឱ្យ method `audioCallback` របស់ថ្នាក់ `Mic` រក្សាទុកសំឡេងរហូតដល់ចាប់យកបាន 4 វិនាទី។ នៅពេលចាប់យកសំឡេង 4 វិនាទីរួច វាល `_isRecording` ត្រូវបានកំណត់ជា false ហើយវាល `_isRecordingReady` ត្រូវបានកំណត់ជា true។ បន្ទាប់មកវាត្រូវបានពិនិត្យនៅក្នុងមុខងារ `loop` ហើយនៅពេលមានតម្លៃ true មុខងារ `processAudio` ត្រូវបានហៅ បន្ទាប់មកថ្នាក់មីក្រូហ្វូនត្រូវបានកំណត់ឡើងវិញ។
 
-1. បង្កើតគំរូបណ្តាញនេះ, ផ្ទុកឡើងទៅ Wio Terminal របស់អ្នក ហើយសាកល្បងតាមកម្មវិធី serial monitor។ ចុចប៊ូតុង C (ផ្ទាល់ខាងឆ្វេង ស្ថិតនៅជិតស្វ៊ីចបិទไฟ) ហើយនិយាយ។ នឹងមានការយកសំឡេងរយៈពេល ៤ វិនាទី។
+1. បង្កើតកូដនេះ បញ្ចូលវាទៅក្នុង Wio Terminal របស់អ្នក ហើយសាកល្បងតាមរយៈ serial monitor។ ចុចប៊ូតុង C (ប៊ូតុងដែលនៅខាងឆ្វេងបំផុត និងនៅជិតកុងតាក់បើកបិទភ្លើងបំផុត)ហើយនិយាយ។ សំឡេងរយៈពេល 4 វិនាទីនឹងត្រូវបានចាប់យក។
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -531,13 +531,13 @@ DMAC អាចយកសំឡេងពី ADC នៅចន្លោះពេល�
     Finished recording
     ```
 
-> 💁 អ្នកអាចរកឃើញកូដនេះនៅក្នុងថត [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal)។
+> 💁 អ្នកអាចរកឃើញកូដនេះនៅក្នុង [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) ថតឯកសារ។
 
 😀 កម្មវិធីថតសំឡេងរបស់អ្នកបានជោគជ័យ!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងព្យាយាមរកភាពត្រឹមត្រូវ សូមយកចិត្តទុកដាក់ថាការបកប្រែដោយ자동 វាអាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីទំនើបគួរត្រូវបានគេចាត់ទុកជាប្រភពពិតប្រាកដ។ សម្រាប់ព័ត៌មានសំខាន់ៗ ការបកប្រែដោយមនុស្សដែលមានជំនាញត្រូវបានណែនាំ។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសផ្សេងៗដែលកើតឡើងពីការប្រើប្រាស់ការបកប្រែនេះនោះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

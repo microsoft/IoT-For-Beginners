@@ -1,18 +1,18 @@
-# Kontroller nattlampen din over Internett - Wio Terminal
+# Styr nattlyset via Internett – Wio Terminal
 
-I denne delen av leksjonen vil du sende telemetri med lysnivåer fra din Wio Terminal til MQTT-broker.
+I denne delen av leksjonen sender du telemetri med lysnivåer fra Wio Terminal til MQTT-megleren.
 
-## Installer JSON Arduino-biblioteker
+## Installer Arduino JSON-bibliotekene
 
-En populær måte å sende meldinger over MQTT er ved å bruke JSON. Det finnes et Arduino-bibliotek for JSON som gjør det enklere å lese og skrive JSON-dokumenter.
+En populær måte å sende meldinger via MQTT på er å bruke JSON. Det finnes et Arduino-bibliotek for JSON som gjør det enklere å lese og skrive JSON-dokumenter.
 
 ### Oppgave
 
 Installer Arduino JSON-biblioteket.
 
-1. Åpne nattlampe-prosjektet i VS Code.
+1. Åpne nattlysprosjektet i VS Code.
 
-1. Legg til følgende som en ekstra linje i `lib_deps`-listen i `platformio.ini`-filen:
+1. Legg til følgende som en ekstra linje i `lib_deps` listen i `platformio.ini` filen:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
@@ -22,29 +22,29 @@ Installer Arduino JSON-biblioteket.
 
 ## Publiser telemetri
 
-Neste steg er å lage et JSON-dokument med telemetri og sende det til MQTT-broker.
+Neste trinn er å opprette et JSON-dokument med telemetri og sende det til MQTT-megleren.
 
-### Oppgave - publiser telemetri
+### Oppgave – publiser telemetri
 
-Publiser telemetri til MQTT-broker.
+Publiser telemetri til MQTT-megleren.
 
-1. Legg til følgende kode nederst i `config.h`-filen for å definere telemetri-emnenavnet for MQTT-broker:
+1. Legg til følgende kode nederst i `config.h` filen for å definere navnet på telemetriemnet for MQTT-megleren:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` er emnet enheten vil publisere lysnivåer til.
+    er `CLIENT_TELEMETRY_TOPIC` emnet enheten publiserer lysnivåer til.
 
-1. Åpne `main.cpp`-filen.
+1. Åpne `main.cpp` filen
 
-1. Legg til følgende `#include`-direktiv øverst i filen:
+1. Legg til følgende `#include` direktiv øverst i filen:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Legg til følgende kode inne i `loop`-funksjonen, rett før `delay`:
+1. Legg til følgende kode i `loop` funksjonen, rett før `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Publiser telemetri til MQTT-broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Denne koden leser lysnivået og lager et JSON-dokument ved hjelp av ArduinoJson som inneholder dette nivået. Dette blir deretter serialisert til en streng og publisert på telemetri-MQTT-emnet av MQTT-klienten.
+    Denne koden leser lysnivået og oppretter et JSON-dokument som inneholder dette nivået, ved hjelp av ArduinoJson. Deretter serialiseres det til en streng og publiseres på MQTT-telemetriemnet av MQTT-klienten.
 
-1. Last opp koden til din Wio Terminal, og bruk Serial Monitor for å se lysnivåene som blir sendt til MQTT-broker.
+1. Last opp koden til Wio Terminal, og bruk Serial Monitor for å se lysnivåene som sendes til MQTT-megleren.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Publiser telemetri til MQTT-broker.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Du finner denne koden i [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal)-mappen.
+> 💁 Du finner denne koden i [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) -mappen.
 
-😀 Du har sendt telemetri fra enheten din med suksess.
+😀 Du har sendt telemetri fra enheten din.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

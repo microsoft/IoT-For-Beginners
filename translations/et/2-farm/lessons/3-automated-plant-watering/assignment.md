@@ -1,45 +1,47 @@
-# Ehita tõhusam kastmistsükkel
+# Tõhusama kastmistsükli koostamine
 
 ## Juhised
 
-Selles õppetükis käsitleti, kuidas juhtida releed sensori andmete abil, kus relee omakorda juhib pumpa niisutussüsteemis. Kindla pinnasekoguse puhul peaks pumba käivitamine kindla aja jooksul alati avaldama sama mõju pinnase niiskusele. See tähendab, et saate aimu, kui palju sekundeid niisutamist vastab teatud pinnase niiskuse näidu langusele. Kasutades neid andmeid, saate luua paremini kontrollitud niisutussüsteemi.
+Selles õppetunnis käsitleti relee juhtimist anduriandmete abil ning seda, kuidas relee saab omakorda juhtida niisutussüsteemi pumpa. Kindla mullakoguse puhul peaks pumba kindla aja jooksul töötamine mullaniiskusele alati sama mõju avaldama. See tähendab, et saate hinnata, mitu sekundit kastmist vastab mullaniiskuse näidu teatud langusele. Nende andmete abil saate luua paremini juhitud kastmissüsteemi.
 
-Selles ülesandes arvutate, kui kaua pump peaks töötama, et saavutada konkreetne pinnase niiskuse tõus.
+Selle ülesande puhul arvutate, kui kaua peaks pump töötama, et mullaniiskus tõuseks kindla võrra.
 
-> ⚠️ Kui kasutate virtuaalset IoT-riistvara, saate selle protsessi läbi teha, kuid simuleerige tulemusi, suurendades pinnase niiskuse näitu käsitsi kindla koguse võrra iga sekundi kohta, mil relee on sisse lülitatud.
+> ⚠️ Kui kasutate virtuaalset IoT-riistvara, saate selle protsessi läbi teha, kuid tulemuste simuleerimiseks suurendage mullaniiskuse näitu käsitsi kindla väärtuse võrra iga sekundi kohta, mil relee on sisse lülitatud.
 
-1. Alustage kuiva pinnasega. Mõõtke pinnase niiskust.
+1. Alustage kuivast mullast. Mõõtke mullaniiskust.
 
-1. Lisage kindel kogus vett, kas pumba käivitamisega 1 sekundiks või valades kindla koguse vett.
+1. Lisage kindel kogus vett, käitades pumpa 1 sekundi või valades sisse kindla koguse vett.
 
-    > Pump peaks alati töötama ühtlase kiirusega, nii et iga sekund, mil pump töötab, peaks see tarnima sama koguse vett.
+    > Pump peaks alati töötama ühtlase kiirusega, nii et iga sekundi jooksul peaks see andma sama koguse vett.
 
-1. Oodake, kuni pinnase niiskuse tase stabiliseerub, ja tehke mõõtmine.
+1. Oodake, kuni mullaniiskuse tase stabiliseerub, ja tehke näit.
 
-1. Korrake seda mitu korda ja looge tulemuste tabel. Näide tabelist on toodud allpool.
+1. Korrake seda mitu korda ja koostage tulemustest tabel. Selle tabeli näide on toodud allpool.
 
-    | Pumba koguaeg | Pinnase niiskus | Langus |
+    | Pumba kogu tööaeg | Mullaniiskus | Langus |
     | --- | --: | -: |
     | Kuiv | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | 1 s  | 621 | 22 |
+    | 2 s  | 601 | 20 |
+    | 3 s  | 579 | 22 |
+    | 4 s  | 560 | 19 |
+    | 5 s  | 539 | 21 |
+    | 6 s  | 521 | 18 |
 
-1. Arvutage keskmine pinnase niiskuse tõus iga sekundi kohta, mil vett lisatakse. Ülaltoodud näites vähendab iga sekundi jooksul lisatud vesi näitu keskmiselt 20,3 võrra.
+1. Arvutage mullaniiskuse keskmine suurenemine iga kastmise sekundi kohta. Ülaltoodud näites väheneb näit iga kastmisvee sekundi kohta keskmiselt 20,3 võrra.
 
-1. Kasutage neid andmeid, et parandada oma serverikoodi efektiivsust, käivitades pumpa vajaliku aja, et viia pinnase niiskus soovitud tasemele.
+1. Kasutage neid andmeid serverikoodi tõhusamaks muutmiseks, käitades pumpa vajaliku aja, et mullaniiskus saavutaks soovitud taseme.
 
-## Hindamiskriteeriumid
+## Hindamisrubriik
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
 | -------- | --------- | -------- | ----------------- |
-| Pinnase niiskuse andmete kogumine | Suudab koguda mitu mõõtmist pärast kindlate veekoguste lisamist | Suudab koguda mõningaid mõõtmisi kindlate veekoguste lisamisega | Suudab koguda ainult ühe või kaks mõõtmist või ei suuda kasutada kindlaid veekoguseid |
-| Serverikoodi kalibreerimine | Suudab arvutada keskmise pinnase niiskuse näidu languse ja uuendada serverikoodi selle kasutamiseks | Suudab arvutada keskmise languse, kuid ei suuda serverikoodi uuendada, või ei suuda õigesti arvutada keskmist, kuid kasutab seda väärtust serverikoodi õigeks uuendamiseks | Ei suuda arvutada keskmist ega uuendada serverikoodi |
+| Mullaniiskuse andmete kogumine | Suudab pärast kindla koguse vee lisamist koguda mitu näitu | Suudab kindlate veekoguste lisamisel koguda mõningaid näite | Suudab koguda ainult ühe või kaks näitu või ei suuda kasutada kindlaid veekoguseid |
+| Serverikoodi kalibreerimine | Suudab arvutada mullaniiskuse näidu keskmise languse ja ajakohastada serverikoodi selle kasutamiseks | Suudab arvutada keskmise languse, kuid ei suuda serverikoodi ajakohastada, või ei suuda keskmist õigesti arvutada, kuid kasutab seda väärtust serverikoodi õigeks ajakohastamiseks | Ei suuda keskmist arvutada ega serverikoodi ajakohastada |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

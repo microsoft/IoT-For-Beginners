@@ -1,8 +1,10 @@
-# Hangrögzítés - Virtuális IoT eszköz
+# Hang rögzítése – virtuális IoT-eszköz
 
-A Python könyvtárak, amelyeket később ebben a leckében fogsz használni a beszéd szöveggé alakításához, beépített hangrögzítési funkcióval rendelkeznek Windows, macOS és Linux rendszereken. Itt nincs szükség semmilyen további teendőre.
+A Python-könyvtárak, amelyeket a lecke későbbi részében a beszéd szöveggé alakítására fogsz használni, beépített hangrögzítési funkcióval rendelkeznek Windowson, macOS-en és Linuxon. Itt nincs semmi teendőd.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

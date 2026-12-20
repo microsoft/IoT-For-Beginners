@@ -2,20 +2,15 @@
 
 ## Instructions
 
-In this lesson, you trained an image classifier to distinguish between ripe and unripe fruits, but only for one type of fruit. A classifier can also be trained to recognize multiple fruits, though its success may vary depending on the type of fruit and the differences between ripe and unripe stages.
+In this lesson you trained an image classifier to be able to distinguish between ripe and unripe fruits, but only using one type of fruit. A classifier can be trained to recognize multiple fruits, with varying rates of success depending on the type of fruit and the difference between ripe and unripe.
 
-For instance, for fruits that change color as they ripen, image classifiers might be less effective than a color sensor, as they typically work with grayscale images rather than full-color ones.
+For example, with fruits that change color when they ripen, image classifiers might be less effective than a color sensor as they usually work on grey scale images instead of full color.
 
-Try training your classifier with other fruits to evaluate its performance, especially when the fruits look similar. For example, apples and tomatoes.
+Train your classifier with other fruits to see how well it works, especially when fruits look similar. For example, apples and tomatoes.
 
 ## Rubric
 
 | Criteria | Exemplary | Adequate | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-| Train the classifier for multiple fruits | Successfully trained the classifier for multiple fruits | Successfully trained the classifier for one additional fruit | Unable to train the classifier for more fruits |
-| Determine how well the classifier works | Correctly commented on how well the classifier performed with different fruits | Observed and provided suggestions on how well it worked | Unable to comment on the classifier's performance |
-
----
-
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+| Train the classifier for multiple fruits | Was able to train the classifier for multiple fruits | Was able to train the classifier for one additional fruit | Was unable to train the classifier for more fruits |
+| Determine how well the classifier works | Was able to comment correctly on how well the classifier worked with different fruits | Was able to observe and offer suggestions as to how well it was working | Was unable to comment on how well the classifier worked |

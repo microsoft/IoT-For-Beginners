@@ -1,14 +1,14 @@
-# Podłącz swoje urządzenie IoT do chmury - Wirtualny sprzęt IoT i Raspberry Pi
+# Połącz urządzenie IoT z chmurą — wirtualny sprzęt IoT i Raspberry Pi
 
-W tej części lekcji podłączysz swoje wirtualne urządzenie IoT lub Raspberry Pi do IoT Hub, aby wysyłać dane telemetryczne i odbierać polecenia.
+W tej części lekcji połączysz swoje wirtualne urządzenie IoT lub Raspberry Pi z usługą IoT Hub, aby wysyłać dane telemetryczne i odbierać polecenia.
 
-## Podłącz swoje urządzenie do IoT Hub
+## Połącz urządzenie z usługą IoT Hub
 
-Kolejnym krokiem jest podłączenie urządzenia do IoT Hub.
+Następnym krokiem jest połączenie urządzenia z usługą IoT Hub.
 
-### Zadanie - podłączenie do IoT Hub
+### Zadanie — połącz się z usługą IoT Hub
 
-1. Otwórz folder `soil-moisture-sensor` w VS Code. Upewnij się, że środowisko wirtualne działa w terminalu, jeśli używasz wirtualnego urządzenia IoT.
+1. Otwórz `soil-moisture-sensor` folder w VS Code. Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że środowisko wirtualne jest uruchomione w terminalu.
 
 1. Zainstaluj dodatkowe pakiety Pip:
 
@@ -16,29 +16,29 @@ Kolejnym krokiem jest podłączenie urządzenia do IoT Hub.
     pip3 install azure-iot-device
     ```
 
-    `azure-iot-device` to biblioteka umożliwiająca komunikację z IoT Hub.
+    `azure-iot-device` to biblioteka służąca do komunikacji z usługą IoT Hub.
 
-1. Dodaj następujące importy na początku pliku `app.py`, poniżej istniejących importów:
+1. Dodaj następujące instrukcje importu na początku `app.py` pliku, poniżej istniejących instrukcji importu:
 
     ```python
     from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
     ```
 
-    Ten kod importuje SDK do komunikacji z IoT Hub.
+    Ten kod importuje zestaw SDK do komunikacji z usługą IoT Hub.
 
-1. Usuń linię `import paho.mqtt.client as mqtt`, ponieważ ta biblioteka nie jest już potrzebna. Usuń cały kod MQTT, w tym nazwy tematów, cały kod używający `mqtt_client` oraz `handle_command`. Zachowaj pętlę `while True:`, ale usuń linię `mqtt_client.publish` z tej pętli.
+1. Usuń `import paho.mqtt.client as mqtt` — ta biblioteka nie jest już potrzebna. Usuń cały kod MQTT, w tym nazwy tematów oraz cały kod używający `mqtt_client` i `handle_command`. Pozostaw pętlę `while True:` ; usuń tylko wiersz `mqtt_client.publish` z tej pętli.
 
-1. Dodaj następujący kod poniżej sekcji importów:
+1. Dodaj poniższy kod po instrukcjach importu:
 
     ```python
     connection_string = "<connection string>"
     ```
 
-    Zamień `<connection string>` na ciąg połączenia, który pobrałeś dla urządzenia wcześniej w tej lekcji.
+    Zastąp `<connection string>` ciągiem połączenia pobranym wcześniej w tej lekcji dla urządzenia.
 
-    > 💁 To nie jest najlepsza praktyka. Ciągi połączenia nigdy nie powinny być przechowywane w kodzie źródłowym, ponieważ mogą zostać zapisane w systemie kontroli wersji i znalezione przez innych. Robimy to tutaj dla uproszczenia. Idealnie powinno się używać czegoś takiego jak zmienne środowiskowe i narzędzia takie jak [`python-dotenv`](https://pypi.org/project/python-dotenv/). Dowiesz się więcej na ten temat w kolejnej lekcji.
+    > 💁 This is not best practice. Connection strings should never be stored in source code, as this can be checked into source code control and found by anyone. We are doing this here for the sake of simplicity. Ideally you should use something like an environment variable and a tool like [`python-dotenv`](https://pypi.org/project/python-dotenv/). You will learn more about this in an upcoming lesson.
 
-1. Poniżej tego kodu dodaj następujący fragment, aby utworzyć obiekt klienta urządzenia, który może komunikować się z IoT Hub, i połącz go:
+1. Poniżej tego kodu dodaj poniższy fragment, aby utworzyć obiekt klienta urządzenia, który może komunikować się z usługą IoT Hub, i nawiązać połączenie:
 
     ```python
     device_client = IoTHubDeviceClient.create_from_connection_string(connection_string)
@@ -48,7 +48,7 @@ Kolejnym krokiem jest podłączenie urządzenia do IoT Hub.
     print('Connected')
     ```
 
-1. Uruchom ten kod. Zobaczysz, że Twoje urządzenie się połączy.
+1. Uruchom ten kod. Zobaczysz, że urządzenie się łączy.
 
     ```output
     pi@raspberrypi:~/soil-moisture-sensor $ python3 app.py 
@@ -59,26 +59,26 @@ Kolejnym krokiem jest podłączenie urządzenia do IoT Hub.
 
 ## Wysyłanie danych telemetrycznych
 
-Teraz, gdy Twoje urządzenie jest podłączone, możesz wysyłać dane telemetryczne do IoT Hub zamiast do brokera MQTT.
+Teraz, gdy urządzenie jest połączone, możesz wysyłać dane telemetryczne do usługi IoT Hub zamiast do brokera MQTT.
 
-### Zadanie - wysyłanie danych telemetrycznych
+### Zadanie — wysyłanie danych telemetrycznych
 
-1. Dodaj następujący kod wewnątrz pętli `while True`, tuż przed funkcją sleep:
+1. Dodaj poniższy kod wewnątrz pętli `while True` , tuż przed wywołaniem sleep:
 
     ```python
     message = Message(json.dumps({ 'soil_moisture': soil_moisture }))
     device_client.send_message(message)
     ```
 
-    Ten kod tworzy `Message` IoT Hub zawierający odczyt wilgotności gleby jako ciąg JSON, a następnie wysyła go do IoT Hub jako wiadomość od urządzenia do chmury.
+    Ten kod tworzy komunikat IoT Hub `Message` zawierający odczyt wilgotności gleby w postaci ciągu JSON, a następnie wysyła go do usługi IoT Hub jako wiadomość z urządzenia do chmury.
 
 ## Obsługa poleceń
 
-Twoje urządzenie musi obsługiwać polecenie z kodu serwera, aby sterować przekaźnikiem. Polecenie to jest wysyłane jako żądanie metody bezpośredniej.
+Urządzenie musi obsługiwać polecenie z kodu serwera, które steruje przekaźnikiem. Jest ono wysyłane jako żądanie metody bezpośredniej.
 
-## Zadanie - obsługa żądania metody bezpośredniej
+## Zadanie — obsługa żądania metody bezpośredniej
 
-1. Dodaj następujący kod przed pętlą `while True`:
+1. Dodaj poniższy kod przed `while True` pętlą:
 
     ```python
     def handle_method_request(request):
@@ -90,30 +90,34 @@ Twoje urządzenie musi obsługiwać polecenie z kodu serwera, aby sterować prze
             relay.off()    
     ```
 
-    Ten kod definiuje metodę `handle_method_request`, która zostanie wywołana, gdy IoT Hub wyśle żądanie metody bezpośredniej. Każda metoda bezpośrednia ma nazwę, a ten kod oczekuje metody o nazwie `relay_on`, aby włączyć przekaźnik, oraz `relay_off`, aby go wyłączyć.
+    Ten kod definiuje metodę, `handle_method_request`, która zostanie wywołana, gdy usługa IoT Hub wywoła metodę bezpośrednią. Każda metoda bezpośrednia ma nazwę, a ten kod oczekuje metody o nazwie `relay_on` włączającej przekaźnik, oraz `relay_off` wyłączającej przekaźnik.
 
-    > 💁 Można to również zaimplementować w jednej metodzie bezpośredniej, przekazując pożądany stan przekaźnika w ładunku, który można przesłać z żądaniem metody i który będzie dostępny z obiektu `request`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `request` object.
 
-1. Metody bezpośrednie wymagają odpowiedzi, aby poinformować kod wywołujący, że zostały obsłużone. Dodaj następujący kod na końcu funkcji `handle_method_request`, aby utworzyć odpowiedź na żądanie:
+1. Metody bezpośrednie wymagają odpowiedzi, która poinformuje wywołujący kod o ich obsłużeniu. Dodaj poniższy kod na końcu funkcji `handle_method_request` , aby utworzyć odpowiedź na żądanie:
 
     ```python
     method_response = MethodResponse.create_from_method_request(request, 200)
     device_client.send_method_response(method_response)
     ```
 
-    Ten kod wysyła odpowiedź na żądanie metody bezpośredniej z kodem statusu HTTP 200 i przesyła ją z powrotem do IoT Hub.
+    Ten kod wysyła odpowiedź na żądanie metody bezpośredniej z kodem stanu HTTP 200, a następnie przekazuje ją z powrotem do usługi IoT Hub.
 
-1. Dodaj następujący kod poniżej definicji tej funkcji:
+1. Dodaj poniższy kod po definicji tej funkcji:
 
     ```python
     device_client.on_method_request_received = handle_method_request
     ```
 
-    Ten kod informuje klienta IoT Hub, aby wywołał funkcję `handle_method_request`, gdy zostanie wywołana metoda bezpośrednia.
+    Ten kod informuje klienta IoT Hub, aby wywołał funkcję `handle_method_request` po wywołaniu metody bezpośredniej.
 
-> 💁 Ten kod znajdziesz w folderze [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) lub [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device).
+> 💁 Ten kod znajdziesz w [code/pi](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/pi) lub [code/virtual-device](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/virtual-device) folderze.
 
-😀 Twój program czujnika wilgotności gleby jest podłączony do IoT Hub!
+😀 Program czujnika wilgotności gleby jest połączony z usługą IoT Hub!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

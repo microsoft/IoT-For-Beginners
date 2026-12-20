@@ -1,37 +1,37 @@
-# Avkoda GPS-data - Wio Terminal
+# Avkoda GPS-data – Wio Terminal
 
-I den här delen av lektionen kommer du att avkoda NMEA-meddelanden som lästs från GPS-sensorn med Wio Terminal och extrahera latitud och longitud.
+I den här delen av lektionen avkodar du NMEA-meddelandena som Wio Terminal läser från GPS-sensorn och hämtar latitud och longitud.
 
 ## Avkoda GPS-data
 
-När de råa NMEA-data har lästs från seriella porten kan de avkodas med hjälp av ett open source NMEA-bibliotek.
+När råa NMEA-data har lästs från serieporten kan de avkodas med hjälp av ett NMEA-bibliotek med öppen källkod.
 
-### Uppgift - avkoda GPS-data
+### Uppgift – avkoda GPS-data
 
-Programmera enheten för att avkoda GPS-data.
+Programmera enheten så att den avkodar GPS-data.
 
-1. Öppna projektet `gps-sensor` om det inte redan är öppet.
+1. Öppna `gps-sensor` app-projektet om det inte redan är öppet
 
-1. Lägg till ett biblioteksberoende för [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)-biblioteket i projektets `platformio.ini`-fil. Detta bibliotek innehåller kod för att avkoda NMEA-data.
+1. Lägg till ett biblioteksberoende för biblioteket [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) i projektets `platformio.ini` fil. Det här biblioteket innehåller kod för att avkoda NMEA-data.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. I `main.cpp`, lägg till en include-direktiv för TinyGPSPlus-biblioteket:
+1. I `main.cpp`, lägg till ett include-direktiv för TinyGPSPlus-biblioteket:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Nedanför deklarationen av `Serial3`, deklarera ett TinyGPSPlus-objekt för att bearbeta NMEA-meningarna:
+1. Under deklarationen av `Serial3`, deklarera ett TinyGPSPlus-objekt som bearbetar NMEA-meningarna:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Ändra innehållet i funktionen `printGPSData` till följande:
+1. Ändra innehållet i `printGPSData` funktionen till följande:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programmera enheten för att avkoda GPS-data.
     }
     ```
 
-    Den här koden läser nästa tecken från UART-serieporten in i `gps` NMEA-avkodaren. Efter varje tecken kontrollerar den om avkodaren har läst en giltig mening och sedan om den har läst en giltig plats. Om platsen är giltig skickar den den till seriemonitorn tillsammans med antalet satelliter som bidrog till denna fix.
+    Den här koden läser nästa tecken från UART-serieporten in i `gps` NMEA-avkodaren. Efter varje tecken kontrollerar den om avkodaren har läst en giltig mening och kontrollerar sedan om den har läst en giltig position. Om positionen är giltig skickar den den till seriemonitorn, tillsammans med antalet satelliter som bidrog till positionsbestämningen.
 
 1. Bygg och ladda upp koden till Wio Terminal.
 
-1. När koden har laddats upp kan du övervaka GPS-platsdata med hjälp av seriemonitorn.
+1. När koden har laddats upp kan du övervaka GPS-positionsdata med hjälp av seriemonitorn.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programmera enheten för att avkoda GPS-data.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Du hittar den här koden i [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) mappen.
 
-😀 Ditt GPS-sensorprogram med datatolkning blev en framgång!
+😀 Programmet för GPS-sensorn med dataavkodning fungerade som det skulle!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

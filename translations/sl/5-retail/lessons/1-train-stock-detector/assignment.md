@@ -1,19 +1,21 @@
-# Primerjaj domene
+# Primerjajte domene
 
 ## Navodila
 
-Ko ste ustvarili svoj detektor objektov, ste imeli možnost izbire med več domenami. Primerjajte, kako dobro delujejo za vaš detektor zalog, in opišite, katera daje boljše rezultate.
+Ko ste ustvarili detektor predmetov, ste lahko izbirali med več domenami. Primerjajte, kako dobro delujejo z vašim detektorjem zalog, in opišite, katera daje boljše rezultate.
 
-Za spremembo domene izberite gumb **Nastavitve** v zgornjem meniju, izberite novo domeno, kliknite gumb **Shrani spremembe**, nato ponovno usposobite model. Prepričajte se, da testirate z novo iteracijo modela, usposobljenega z novo domeno.
+Če želite spremeniti domeno, izberite **Nastavitve** gumb v zgornjem meniju, izberite novo domeno in izberite **Shrani spremembe** gumb, nato pa model znova naučite. Preizkusite novo različico modela, naučeno z novo domeno.
 
-## Merila
+## Ocenjevalna rubrika
 
-| Merilo | Odlično | Zadostno | Potrebna izboljšava |
-| ------- | -------- | -------- | ------------------- |
-| Usposobite model z drugo domeno | Uspešno spremenjena domena in ponovno usposobljen model | Uspešno spremenjena domena in ponovno usposobljen model | Neuspešno spremenjena domena ali ponovno usposobljen model |
-| Testirajte model in primerjajte rezultate | Uspešno testiran model z različnimi domenami, primerjani rezultati in opisana boljša domena | Uspešno testiran model z različnimi domenami, vendar brez primerjave rezultatov ali opisa boljše domene | Neuspešno testiran model z različnimi domenami |
+| Merila | Odlično | Zadovoljivo | Potrebne so izboljšave |
+| -------- | --------- | -------- | ----------------- |
+| Naučite model z drugo domeno | Uspelo vam je spremeniti domeno in model znova naučiti | Uspelo vam je spremeniti domeno in model znova naučiti | Domene vam ni uspelo spremeniti ali modela znova naučiti |
+| Preizkusite model in primerjajte rezultate | Model vam je uspelo preizkusiti z različnimi domenami, primerjati rezultate in opisati, katera je boljša | Model vam je uspelo preizkusiti z različnimi domenami, vendar rezultatov niste mogli primerjati in opisati, katera je boljša | Modela vam ni uspelo preizkusiti z različnimi domenami |
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna napačna razumevanja ali napačne interpretacije, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

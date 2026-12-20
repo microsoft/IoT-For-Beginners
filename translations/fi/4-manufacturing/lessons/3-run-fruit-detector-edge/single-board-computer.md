@@ -1,26 +1,26 @@
-# Luokittele kuva IoT Edge -pohjaisella kuvantunnistimella - Virtuaalinen IoT-laitteisto ja Raspberry Pi
+# Luokittele kuva IoT Edge -pohjaisella kuvien luokittimella – virtuaalinen IoT-laitteisto ja Raspberry Pi
 
-Tässä osassa oppituntia käytät IoT Edge -laitteella toimivaa kuvantunnistinta.
+Tässä oppitunnin osassa käytät IoT Edge -laitteessa toimivaa kuvien luokitinta.
 
-## Käytä IoT Edge -luokittelijaa
+## IoT Edge -luokittimen käyttäminen
 
-IoT-laite voidaan ohjata käyttämään IoT Edge -kuvantunnistinta. Kuvantunnistimen URL-osoite on `http://<IP-osoite tai nimi>/image`, jossa `<IP-osoite tai nimi>` korvataan IoT Edge -laitetta ajavan tietokoneen IP-osoitteella tai isäntänimellä.
+IoT-laitteen voi määrittää käyttämään IoT Edge -kuvien luokitinta. Kuvien luokittimen URL-osoite on `http://<IP address or name>/image`, ja korvaa `<IP address or name>` IoT Edgeä käyttävän tietokoneen IP-osoitteella tai isäntänimellä.
 
-Python-kirjasto Custom Visionille toimii vain pilvessä isännöityjen mallien kanssa, ei IoT Edge -laitteella isännöityjen mallien kanssa. Tämä tarkoittaa, että sinun täytyy käyttää REST API:a kutsuaksesi luokittelijaa.
+Custom Visionin Python-kirjasto toimii vain pilvipalvelussa isännöityjen mallien kanssa, ei IoT Edgessä isännöityjen mallien kanssa. Siksi luokitinta on kutsuttava REST-rajapinnan kautta.
 
-### Tehtävä - käytä IoT Edge -luokittelijaa
+### Tehtävä – IoT Edge -luokittimen käyttäminen
 
-1. Avaa `fruit-quality-detector`-projekti VS Codessa, jos se ei ole jo auki. Jos käytät virtuaalista IoT-laitetta, varmista, että virtuaalinen ympäristö on aktivoitu.
+1. Avaa `fruit-quality-detector` projekti VS Codessa, jos se ei ole jo avoinna. Jos käytät virtuaalista IoT-laitetta, varmista, että virtuaaliympäristö on aktivoitu.
 
-1. Avaa `app.py`-tiedosto ja poista import-lauseet `azure.cognitiveservices.vision.customvision.prediction` ja `msrest.authentication`.
+1. Avaa `app.py` tiedosto ja poista import-lauseet tiedostoista `azure.cognitiveservices.vision.customvision.prediction` ja `msrest.authentication`.
 
-1. Lisää seuraava import-toteutus tiedoston alkuun:
+1. Lisää tiedoston alkuun seuraava import-lause:
 
     ```python
     import requests
     ```
 
-1. Poista kaikki koodi sen jälkeen, kun kuva on tallennettu tiedostoon, alkaen kohdasta `image_file.write(image.read())` tiedoston loppuun asti.
+1. Poista kaikki koodi kuvan tallentamisen jälkeen alkaen kohdasta `image_file.write(image.read())` tiedoston loppuun asti.
 
 1. Lisää seuraava koodi tiedoston loppuun:
 
@@ -37,11 +37,11 @@ Python-kirjasto Custom Visionille toimii vain pilvessä isännöityjen mallien k
         print(f'{prediction["tagName"]}:\t{prediction["probability"] * 100:.2f}%')
     ```
 
-    Korvaa `<URL>` luokittelijasi URL-osoitteella.
+    Korvaa `<URL>` luokittimesi URL-osoitteella.
 
-    Tämä koodi tekee REST POST -pyynnön luokittelijalle, lähettäen kuvan pyynnön runkona. Tulokset palautetaan JSON-muodossa, ja ne dekoodataan tulostamaan todennäköisyydet.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Suorita koodisi, osoittaen kamerasi hedelmiin, sopivaan kuvasarjaan tai hedelmiin, jotka näkyvät verkkokamerassasi, jos käytät virtuaalista IoT-laitteistoa. Näet tulosteen konsolissa:
+1. Suorita koodisi kameran osoittaessa hedelmiin tai sopivaan kuvaan. Jos käytät virtuaalista IoT-laitteistoa, voit myös näyttää hedelmän verkkokameralle. Näet tulosteen konsolissa:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Python-kirjasto Custom Visionille toimii vain pilvessä isännöityjen mallien k
     unripe: 43.16%
     ```
 
-> 💁 Löydät tämän koodin [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) tai [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) -kansiosta.
+> 💁 Löydät tämän koodin [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) tai [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) kansiosta.
 
-😀 Hedelmälaadun luokittelijaohjelmasi onnistui!
+😀 Hedelmän laadun luokitteluohjelmasi toimi onnistuneesti!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

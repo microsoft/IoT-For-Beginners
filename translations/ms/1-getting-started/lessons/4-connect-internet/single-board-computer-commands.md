@@ -1,10 +1,10 @@
 # Kawal lampu malam anda melalui Internet - Perkakasan IoT Maya dan Raspberry Pi
 
-Dalam bahagian pelajaran ini, anda akan melanggan arahan yang dihantar dari broker MQTT ke Raspberry Pi atau peranti IoT maya anda.
+Dalam bahagian pelajaran ini, anda akan melanggan arahan yang dihantar daripada broker MQTT ke Raspberry Pi atau peranti IoT maya anda.
 
 ## Langgan arahan
 
-Langkah seterusnya adalah melanggan arahan yang dihantar dari broker MQTT dan bertindak balas terhadapnya.
+Langkah seterusnya ialah melanggan arahan yang dihantar daripada broker MQTT dan memberikan respons kepadanya.
 
 ### Tugasan
 
@@ -12,17 +12,17 @@ Langgan arahan.
 
 1. Buka projek lampu malam dalam VS Code.
 
-1. Jika anda menggunakan peranti IoT maya, pastikan terminal menjalankan persekitaran maya. Jika anda menggunakan Raspberry Pi, anda tidak akan menggunakan persekitaran maya.
+1. Jika anda menggunakan peranti IoT maya, pastikan terminal sedang menjalankan persekitaran maya. Jika anda menggunakan Raspberry Pi, anda tidak akan menggunakan persekitaran maya.
 
-1. Tambahkan kod berikut selepas definisi `client_telemetry_topic`:
+1. Tambahkan kod berikut selepas takrif `client_telemetry_topic`:
 
     ```python
     server_command_topic = id + '/commands'
     ```
 
-    `server_command_topic` adalah topik MQTT yang akan dilanggan oleh peranti untuk menerima arahan LED.
+    Topik `server_command_topic` ialah topik MQTT yang akan dilanggan oleh peranti untuk menerima arahan LED.
 
-1. Tambahkan kod berikut tepat di atas gelung utama, selepas baris `mqtt_client.loop_start()`:
+1. Tambahkan kod berikut tepat di atas gelung utama, selepas baris `mqtt_client.loop_start()` :
 
     ```python
     def handle_command(client, userdata, message):
@@ -38,21 +38,23 @@ Langgan arahan.
     mqtt_client.on_message = handle_command
     ```
 
-    Kod ini mentakrifkan fungsi, `handle_command`, yang membaca mesej sebagai dokumen JSON dan mencari nilai sifat `led_on`. Jika ia ditetapkan kepada `True`, LED akan dihidupkan, jika tidak, ia akan dimatikan.
+    Kod ini mentakrifkan fungsi, `handle_command`, yang membaca mesej sebagai dokumen JSON dan mencari nilai bagi sifat `led_on` . Jika sifat itu ditetapkan kepada `True` , LED akan dihidupkan; jika tidak, LED akan dimatikan.
 
-    Pelanggan MQTT melanggan topik yang akan dihantar oleh pelayan mesej dan menetapkan fungsi `handle_command` untuk dipanggil apabila mesej diterima.
+    The MQTT client subscribes on the topic that the server will send messages on and sets the `handle_command` function to be called when a message is received.
 
-    > 💁 Pengendali `on_message` dipanggil untuk semua topik yang dilanggan. Jika anda kemudian menulis kod yang mendengar pelbagai topik, anda boleh mendapatkan topik yang mesej dihantar daripada objek `message` yang dihantar ke fungsi pengendali.
+    > 💁 The `on_message` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `message` object passed to the handler function.
 
-1. Jalankan kod dengan cara yang sama seperti anda menjalankan kod dari bahagian tugasan sebelumnya. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan sensor cahaya serta LED telah dicipta pada pin yang betul.
+1. Jalankan kod dengan cara yang sama seperti anda menjalankan kod daripada bahagian tugasan sebelumnya. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan penderia cahaya serta LED telah dicipta pada pin yang betul.
 
-1. Laraskan tahap cahaya yang dikesan oleh peranti fizikal atau maya anda. Mesej yang diterima dan arahan yang dihantar akan ditulis ke terminal. LED juga akan dihidupkan dan dimatikan bergantung pada tahap cahaya.
+1. Laraskan aras cahaya yang dikesan oleh peranti fizikal atau maya anda. Mesej yang diterima dan arahan yang dihantar akan dipaparkan dalam terminal. LED juga akan dihidupkan dan dimatikan bergantung pada aras cahaya.
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) atau folder [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi).
+> 💁 Anda boleh mendapatkan kod ini dalam folder [code-commands/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/virtual-device) atau folder [code-commands/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/pi) .
 
-😀 Anda telah berjaya menulis kod untuk peranti anda supaya ia dapat bertindak balas terhadap arahan dari broker MQTT.
+😀 Anda telah berjaya menulis kod untuk peranti anda supaya memberikan respons kepada arahan daripada broker MQTT.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

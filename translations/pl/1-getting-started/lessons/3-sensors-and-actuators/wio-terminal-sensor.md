@@ -1,38 +1,38 @@
-# Dodaj czujnik - Wio Terminal
+# Dodawanie czujnika — Wio Terminal
 
-W tej części lekcji użyjesz czujnika światła w swoim Wio Terminal.
+W tej części lekcji użyjesz czujnika światła w urządzeniu Wio Terminal.
 
 ## Sprzęt
 
-Czujnik używany w tej lekcji to **czujnik światła**, który wykorzystuje [fotodiodę](https://wikipedia.org/wiki/Fotodioda) do przekształcania światła w sygnał elektryczny. Jest to czujnik analogowy, który wysyła wartość całkowitą od 0 do 1 023, wskazując względną ilość światła, która nie jest powiązana z żadną standardową jednostką miary, taką jak [lux](https://wikipedia.org/wiki/Lux).
+Czujnikiem używanym w tej lekcji jest **czujnik światła** wykorzystujący [fotodiodę](https://wikipedia.org/wiki/Photodiode) do przekształcania światła w sygnał elektryczny. Jest to czujnik analogowy, który wysyła wartość całkowitą z zakresu od 0 do 1023, wskazującą względne natężenie światła, niemające odniesienia do żadnej standardowej jednostki miary, takiej jak [luks](https://wikipedia.org/wiki/Lux).
 
-Czujnik światła jest wbudowany w Wio Terminal i widoczny przez przezroczyste plastikowe okienko z tyłu urządzenia.
+Czujnik światła jest wbudowany w urządzenie Wio Terminal i można go zobaczyć przez przezroczyste plastikowe okienko z tyłu urządzenia.
 
-![Czujnik światła z tyłu Wio Terminal](../../../../../translated_images/pl/wio-light-sensor.b1f529f3c95f5165.webp)
+![Czujnik światła z tyłu urządzenia Wio Terminal](../../../../../translated_images/pl/wio-light-sensor.b1f529f3c95f5165.webp)
 
 ## Programowanie czujnika światła
 
-Urządzenie można teraz zaprogramować do korzystania z wbudowanego czujnika światła.
+Urządzenie można teraz zaprogramować tak, aby korzystało z wbudowanego czujnika światła.
 
 ### Zadanie
 
 Zaprogramuj urządzenie.
 
-1. Otwórz projekt nightlight w VS Code, który utworzyłeś w poprzedniej części tego zadania.
+1. Otwórz w VS Code projekt lampki nocnej utworzony w poprzedniej części tego zadania
 
-1. Dodaj następującą linię na końcu funkcji `setup`:
+1. Dodaj poniższy wiersz na końcu `setup` funkcji:
 
     ```cpp
     pinMode(WIO_LIGHT, INPUT);
     ```
 
-    Ta linia konfiguruje piny używane do komunikacji ze sprzętem czujnika.
+    Ten wiersz konfiguruje piny używane do komunikacji ze sprzętem czujnika.
 
-    Pin `WIO_LIGHT` to numer pinu GPIO połączonego z wbudowanym czujnikiem światła. Ten pin jest ustawiony na `INPUT`, co oznacza, że łączy się z czujnikiem i dane będą odczytywane z tego pinu.
+    The `WIO_LIGHT` pin is the number of the GPIO pin connected to the on-board light sensor. This pin is set to `INPUT`, meaning it connects to a sensor and data will be read from the pin.
 
-1. Usuń zawartość funkcji `loop`.
+1. Usuń zawartość `loop` funkcji.
 
-1. Dodaj następujący kod do teraz pustej funkcji `loop`.
+1. Dodaj poniższy kod do pustej teraz `loop` funkcji.
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -40,17 +40,17 @@ Zaprogramuj urządzenie.
     Serial.println(light);
     ```
 
-    Ten kod odczytuje wartość analogową z pinu `WIO_LIGHT`. Odczytuje wartość od 0 do 1 023 z wbudowanego czujnika światła. Ta wartość jest następnie wysyłana do portu szeregowego, dzięki czemu możesz ją odczytać w Serial Monitor, gdy ten kod działa. `Serial.print` zapisuje tekst bez nowej linii na końcu, więc każda linia zacznie się od `Light value:` i zakończy rzeczywistą wartością światła.
+    Ten kod odczytuje wartość analogową z `WIO_LIGHT` pinu. Odczytuje wartość z zakresu od 0 do 1023 z wbudowanego czujnika światła. Ta wartość jest następnie wysyłana do portu szeregowego, dzięki czemu możesz ją odczytać w monitorze portu szeregowego podczas działania tego kodu. `Serial.print` zapisuje tekst bez znaku nowej linii na końcu, dlatego każdy wiersz będzie zaczynać się od `Light value:` i kończyć rzeczywistą wartością natężenia światła.
 
-1. Dodaj małe opóźnienie jednej sekundy (1 000 ms) na końcu `loop`, ponieważ poziomy światła nie muszą być sprawdzane ciągle. Opóźnienie zmniejsza zużycie energii przez urządzenie.
+1. Dodaj krótkie, jednosekundowe opóźnienie ((1000 ms)) na końcu `loop` ponieważ nie trzeba stale sprawdzać poziomu światła. Opóźnienie zmniejsza zużycie energii przez urządzenie.
 
     ```cpp
     delay(1000);
     ```
 
-1. Podłącz ponownie Wio Terminal do komputera i wgraj nowy kod, tak jak wcześniej.
+1. Podłącz ponownie Wio Terminal do komputera i wgraj nowy kod tak jak poprzednio.
 
-1. Połącz się z Serial Monitor. Wartości światła będą wyświetlane w terminalu. Zakrywaj i odkrywaj czujnik światła z tyłu Wio Terminal, a wartości będą się zmieniać.
+1. Uruchom Monitor portu szeregowego. Wartości natężenia światła będą wyświetlane w terminalu. Zasłoń i odsłoń czujnik światła z tyłu urządzenia Wio Terminal, a wartości będą się zmieniać.
 
     ```output
     > Executing task: platformio device monitor <
@@ -68,9 +68,13 @@ Zaprogramuj urządzenie.
     Light value: 344
     ```
 
-> 💁 Ten kod znajdziesz w folderze [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal).
+> Ten kod znajdziesz w folderze [code-sensor/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-sensor/wio-terminal) folderze.
 
-😀 Dodanie czujnika do programu nightlight zakończyło się sukcesem!
+😀 Dodanie czujnika do programu lampki nocnej powiodło się!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić precyzję, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

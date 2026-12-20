@@ -1,37 +1,37 @@
-# Dekodér GPS-data - Wio Terminal
+# Afkod GPS-data – Wio Terminal
 
-I denne del af lektionen vil du dekodere NMEA-beskeder, der er læst fra GPS-sensoren af Wio Terminal, og udtrække bredde- og længdegrad.
+I denne del af lektionen afkoder du NMEA-meddelelserne, som Wio Terminal læser fra GPS-sensoren, og udtrækker breddegrad og længdegrad.
 
-## Dekodér GPS-data
+## Afkod GPS-data
 
-Når de rå NMEA-data er blevet læst fra den serielle port, kan de dekodes ved hjælp af et open source NMEA-bibliotek.
+Når de rå NMEA-data er blevet læst fra den serielle port, kan de afkodes ved hjælp af et open source-NMEA-bibliotek.
 
-### Opgave - dekodér GPS-data
+### Opgave – afkod GPS-data
 
-Programmer enheden til at dekodere GPS-data.
+Programmér enheden til at afkode GPS-dataene.
 
-1. Åbn `gps-sensor` app-projektet, hvis det ikke allerede er åbent.
+1. Åbn `gps-sensor` app-projektet, hvis det ikke allerede er åbent
 
-1. Tilføj en biblioteksafhængighed for [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)-biblioteket til projektets `platformio.ini`-fil. Dette bibliotek indeholder kode til dekodering af NMEA-data.
+1. Tilføj en biblioteksafhængighed for [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) -biblioteket til projekternes `platformio.ini` fil. Dette bibliotek indeholder kode til afkodning af NMEA-data.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. I `main.cpp` skal du tilføje en include-direktiv for TinyGPSPlus-biblioteket:
+1. I `main.cpp`, tilføj et include-direktiv for TinyGPSPlus-biblioteket:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Under deklarationen af `Serial3` skal du deklarere et TinyGPSPlus-objekt til at behandle NMEA-sætningerne:
+1. Under deklarationen af `Serial3`, deklarér et TinyGPSPlus-objekt til at behandle NMEA-sætningerne:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Ændr indholdet af funktionen `printGPSData` til følgende:
+1. Ændr indholdet af `printGPSData` -funktionen til følgende:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programmer enheden til at dekodere GPS-data.
     }
     ```
 
-    Denne kode læser det næste tegn fra UART-serielporten ind i `gps` NMEA-dekoderen. Efter hvert tegn vil den kontrollere, om dekoderen har læst en gyldig sætning, og derefter kontrollere, om den har læst en gyldig position. Hvis positionen er gyldig, sender den den til den serielle monitor sammen med antallet af satellitter, der bidrog til denne fix.
+    Denne kode læser det næste tegn fra UART-serielporten ind i `gps` NMEA-dekoderen. Efter hvert tegn kontrollerer den, om dekoderen har læst en gyldig sætning, og derefter om den har læst en gyldig position. Hvis positionen er gyldig, sender den den til den serielle monitor sammen med antallet af satellitter, der bidrog til denne positionsbestemmelse.
 
 1. Byg og upload koden til Wio Terminal.
 
-1. Når koden er uploadet, kan du overvåge GPS-positioneringsdataene ved hjælp af den serielle monitor.
+1. Når koden er uploadet, kan du overvåge GPS-positionsdataene ved hjælp af den serielle monitor.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programmer enheden til at dekodere GPS-data.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Du kan finde denne kode i [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal)-mappen.
+> 💁 Du kan finde denne kode i mappen [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) .
 
-😀 Dit GPS-sensorprogram med datadekodering var en succes!
+Dit GPS-sensorprogram med dataafkodning fungerer!!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

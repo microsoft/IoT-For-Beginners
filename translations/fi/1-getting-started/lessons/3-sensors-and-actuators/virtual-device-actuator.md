@@ -1,12 +1,12 @@
-# Rakenna yövalo - Virtuaalinen IoT-laitteisto
+# Yövalon rakentaminen – virtuaalinen IoT-laitteisto
 
-Tässä oppitunnin osassa lisäät LED-valon virtuaaliseen IoT-laitteeseesi ja käytät sitä yövalon luomiseen.
+Tässä oppitunnin osassa lisäät virtuaaliseen IoT-laitteeseesi LEDin ja käytät sitä yövalon rakentamiseen.
 
 ## Virtuaalinen laitteisto
 
 Yövalo tarvitsee yhden toimilaitteen, joka luodaan CounterFit-sovelluksessa.
 
-Toimilaite on **LED**. Fyysisessä IoT-laitteessa se olisi [valoa emittoiva diodi](https://wikipedia.org/wiki/Light-emitting_diode), joka tuottaa valoa, kun sen läpi kulkee sähkövirta. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen kytkee LED-valon päälle, ja arvo 0 kytkee sen pois päältä.
+Toimilaite on **LED**. Fyysisessä IoT-laitteessa se olisi [valodiodi](https://wikipedia.org/wiki/Light-emitting_diode) , joka säteilee valoa, kun sen läpi kulkee sähkövirta. Tämä on digitaalinen toimilaite, jolla on kaksi tilaa: päällä ja pois päältä. Arvon 1 lähettäminen sytyttää LEDin ja arvon 0 lähettäminen sammuttaa sen.
 
 Yövalon logiikka pseudokoodina:
 
@@ -18,61 +18,61 @@ Otherwise
     Turn the LED off
 ```
 
-### Lisää toimilaite CounterFit-sovellukseen
+### Toimilaitteen lisääminen CounterFitiin
 
-Virtuaalisen LED-valon käyttämiseksi sinun täytyy lisätä se CounterFit-sovellukseen.
+Virtuaalisen LEDin käyttämiseksi se täytyy lisätä CounterFit-sovellukseen.
 
-#### Tehtävä - lisää toimilaite CounterFit-sovellukseen
+#### Tehtävä – toimilaitteen lisääminen CounterFitiin
 
 Lisää LED CounterFit-sovellukseen.
 
-1. Varmista, että CounterFit-verkkosovellus on käynnissä edellisen tehtävän osan jäljiltä. Jos ei, käynnistä se uudelleen ja lisää valosensori uudelleen.
+1. Varmista, että tämän tehtävän edellisen osan CounterFit-verkkosovellus on käynnissä. Jos se ei ole, käynnistä se ja lisää valoanturi uudelleen.
 
 1. Luo LED:
 
-    1. *Create actuator* -laatikossa *Actuator* -paneelissa, avaa *Actuator type* -valikko ja valitse *LED*.
+    1. Valitse *Luo toimilaite* -ruudussa avattava *Toimilaite* -paneelin *Toimilaitteen tyyppi* -valikko ja valitse *LED*.
 
-    1. Aseta *Pin* arvoksi *5*.
+    1. Aseta *Nasta* arvoksi *5*
 
-    1. Valitse **Add**-painike luodaksesi LED Pin 5:lle.
+    1. Valitse **Lisää** -painike, niin LED luodaan nastaan 5
 
-    ![LED-asetukset](../../../../../translated_images/fi/counterfit-create-led.ba9db1c9b8c622a6.webp)
+    ![LEDin asetukset](../../../../../translated_images/fi/counterfit-create-led.ba9db1c9b8c622a6.webp)
 
-    LED luodaan ja se ilmestyy toimilaitteiden listaan.
+    LED luodaan, ja se näkyy toimilaitteiden luettelossa.
 
     ![Luotu LED](../../../../../translated_images/fi/counterfit-led.c0ab02de6d256ad8.webp)
 
-    Kun LED on luotu, voit muuttaa sen väriä *Color*-valitsimella. Valitse **Set**-painike muuttaaksesi väriä valinnan jälkeen.
+    Kun LED on luotu, voit vaihtaa sen väriä *Väri* -valitsimella. Valitse **Aseta** -painike vaihtaaksesi värin sen valittuasi.
 
-### Ohjelmoi yövalo
+### Yövalon ohjelmointi
 
-Yövalo voidaan nyt ohjelmoida käyttämällä CounterFit-valosensoria ja LED-valoa.
+Yövalo voidaan nyt ohjelmoida käyttämällä CounterFitin valoanturia ja LEDiä.
 
-#### Tehtävä - ohjelmoi yövalo
+#### Tehtävä – yövalon ohjelmointi
 
 Ohjelmoi yövalo.
 
-1. Avaa yövaloprojekti VS Code -editorissa, jonka loit edellisen tehtävän osassa. Sulje ja luo terminaali uudelleen varmistaaksesi, että se käyttää virtuaalista ympäristöä tarvittaessa.
+1. Avaa VS Codessa yövaloprojekti, jonka loit tämän tehtävän edellisessä osassa. Sulje pääte ja avaa se uudelleen varmistaaksesi tarvittaessa, että se käyttää virtuaaliympäristöä.
 
-1. Avaa `app.py`-tiedosto.
+1. Avaa `app.py` tiedosto
 
-1. Lisää seuraava koodi `app.py`-tiedoston alkuun muiden `import`-rivien alle tuodaksesi tarvittavan kirjaston:
+1. Lisää seuraava koodi `app.py` tiedostoon tarvittavan kirjaston tuomiseksi. Lisää se tiedoston alkuun, muiden `import` rivien alapuolelle.
 
     ```python
     from counterfit_shims_grove.grove_led import GroveLed
     ```
 
-    `from counterfit_shims_grove.grove_led import GroveLed` -rivi tuo `GroveLed`-luokan CounterFit Grove -shim Python-kirjastoista. Tämä kirjasto sisältää koodin LED-valon hallintaan, joka on luotu CounterFit-sovelluksessa.
+    Lause `from counterfit_shims_grove.grove_led import GroveLed` tuo `GroveLed` CounterFitin Grove-yhteensopivuuskirjastoista. Tämä kirjasto sisältää koodin CounterFit-sovelluksessa luodun LEDin käyttämiseen.
 
-1. Lisää seuraava koodi `light_sensor`-määrittelyn jälkeen luodaksesi instanssin luokasta, joka hallitsee LED-valoa:
+1. Lisää seuraava koodi `light_sensor` määrityksen jälkeen luodaksesi LEDiä hallitsevan luokan ilmentymän:
 
     ```python
     led = GroveLed(5)
     ```
 
-    Rivi `led = GroveLed(5)` luo instanssin `GroveLed`-luokasta, joka yhdistetään pinniin **5** - CounterFit Grove -pinniin, johon LED on kytketty.
+    Rivi `led = GroveLed(5)` luo ilmentymän `GroveLed` luokasta ja yhdistää sen nastaan **5** – CounterFit Groven nastaan, johon LED on kytketty.
 
-1. Lisää tarkistus `while`-silmukan sisään, ennen `time.sleep`-riviä, tarkistaaksesi valotasot ja kytkeäksesi LED-valon päälle tai pois päältä:
+1. Lisää tarkistus `while` silmukan sisään ja ennen `time.sleep` -kohtaa, jotta voit tarkistaa valon tason ja sytyttää tai sammuttaa LEDin:
 
     ```python
     if light < 300:
@@ -81,17 +81,17 @@ Ohjelmoi yövalo.
         led.off()
     ```
 
-    Tämä koodi tarkistaa `light`-arvon. Jos arvo on alle 300, se kutsuu `GroveLed`-luokan `on`-metodia, joka lähettää digitaalisen arvon 1 LED-valolle, kytkien sen päälle. Jos valon arvo on 300 tai suurempi, se kutsuu `off`-metodia, joka lähettää digitaalisen arvon 0 LED-valolle, kytkien sen pois päältä.
+    Tämä koodi tarkistaa `light` arvon. Jos se on alle 300, kutsutaan `on` -metodia luokasta `GroveLed` -luokka, joka lähettää LEDille digitaalisen arvon 1 ja sytyttää sen. Jos valon arvo on vähintään 300, kutsutaan `off` -metodia, joka lähettää LEDille digitaalisen arvon 0 ja sammuttaa sen.
 
-    > 💁 Tämä koodi tulee sisentää samalle tasolle kuin `print('Light level:', light)`-rivi, jotta se on `while`-silmukan sisällä!
+    > 💁 This code should be indented to the same level as the `print('Light level:', light)` line to be inside the while loop!
 
-1. Suorita seuraava komento VS Code -terminaalista ajaaksesi Python-sovelluksesi:
+1. Suorita Python-sovellus VS Coden päätteessä seuraavalla komennolla:
 
     ```sh
     python3 app.py
     ```
 
-    Valoarvot tulostuvat konsoliin.
+    Valon arvot tulostetaan konsoliin.
 
     ```output
     (.venv) ➜  GroveTest python3 app.py 
@@ -101,15 +101,17 @@ Ohjelmoi yövalo.
     Light level: 253
     ```
 
-1. Muuta *Value*- tai *Random*-asetuksia vaihdellaksesi valotasoa yli ja alle 300. LED-valo kytkeytyy päälle ja pois päältä.
+1. Muuta *Arvo-* tai *Satunnainen-* asetuksia vaihdellaksesi valon tasoa 300:n ylä- ja alapuolella. LED syttyy ja sammuu.
 
-![LED CounterFit-sovelluksessa kytkeytymässä päälle ja pois päältä valotason muuttuessa](../../../../../images/virtual-device-running-assignment-1-1.gif)
+![LED syttyy ja sammuu CounterFit-sovelluksessa valon tason muuttuessa](../../../../../images/virtual-device-running-assignment-1-1.gif)
 
-> 💁 Löydät tämän koodin [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) -kansiosta.
+> 💁 Tämä koodi löytyy kansiosta [code-actuator/virtual-device](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/virtual-device) -kansio.
 
-😀 Yövalon ohjelmointi onnistui!
+😀 Yövalo-ohjelmasi toimi onnistuneesti!!
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

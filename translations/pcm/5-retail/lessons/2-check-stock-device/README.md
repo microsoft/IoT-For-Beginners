@@ -1,111 +1,111 @@
-# Check stock from an IoT device
+# Check stock with IoT device
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-20.0211df9551a8abb300fc8fcf7dc2789468dea2eabe9202273ac077b0ba37f15e.pcm.jpg)
+![Sketchnote wey show wetin this lesson go cover](../../../../../translated_images/pcm/lesson-20.0211df9551a8abb3.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click the image for a larger version.
+> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Click di image make e big pass.
 
-## Pre-lecture quiz
+## Quiz before lecture
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
+[Quiz before lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/39)
 
 ## Introduction
 
-For di last lesson, you don learn how object detection fit dey useful for retail. You also learn how to train object detector wey go sabi identify stock. For dis lesson, you go learn how to use di object detector wey you train from your IoT device to count stock.
+For di lesson before, you learn about di different ways dem dey use object detection for retail. You still learn how to train object detector to identify stock. For this lesson, you go learn how to use your object detector from your IoT device to count stock.
 
-For dis lesson, we go talk about:
+For this lesson, we go cover:
 
-* [Stock counting](../../../../../5-retail/lessons/2-check-stock-device)
-* [Call your object detector from your IoT device](../../../../../5-retail/lessons/2-check-stock-device)
-* [Bounding boxes](../../../../../5-retail/lessons/2-check-stock-device)
-* [Retrain the model](../../../../../5-retail/lessons/2-check-stock-device)
-* [Count stock](../../../../../5-retail/lessons/2-check-stock-device)
+* [Counting stock](#stock-counting)
+* [Call your object detector from your IoT device](#call-your-object-detector-from-your-iot-device)
+* [Bounding boxes](#bounding-boxes)
+* [Train di model again](#retrain-the-model)
+* [Count stock](#count-stock)
 
-> 🗑 Dis na di last lesson for dis project, so after you don finish di lesson and di assignment, no forget to clean up your cloud services. You go need di services to complete di assignment, so make sure say you finish am first.
+> 🗑 Na dis di last lesson for this project, so after you finish this lesson and di assignment, no forget to clean up your cloud services. You go need di services to finish di assignment, so make sure say you finish am first.
 >
-> Check [di clean up your project guide](../../../clean-up.md) if you need instructions on how to do am.
+> Check [di guide to clean up your project](../../../clean-up.md) if you need instructions on how to do am.
 
-## Stock counting
+## Counting stock
 
-Object detectors fit dey useful for stock checking, whether na to count stock or to make sure say stock dey where e suppose dey. IoT devices wey get cameras fit dey put for different places for di store to monitor stock, especially for areas wey dey important to restock items, like places wey dey carry small numbers of high-value items.
+Dem fit use object detectors to check stock, either to count am or make sure say e dey where e suppose dey. Dem fit put IoT devices wey get cameras all around di store to monitor stock, starting from important areas where dem need restock items, like places wey dem keep small number of expensive items.
 
-For example, if camera dey look one shelf wey fit carry 8 cans of tomato paste, and di object detector only detect 7 cans, e mean say one don miss and dem need to restock am.
+For example, if camera dey face shelves wey fit hold 8 tins of tomato paste, and object detector only detect 7 tins, one tin dey miss and dem need restock am.
 
-![7 cans of tomato paste on a shelf, 4 on the top row, 3 on top](../../../../../translated_images/pcm/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
+![7 tins of tomato paste for shelf, 4 for top row, 3 for bottom](../../../../../translated_images/pcm/stock-7-cans-tomato-paste.f86059cc573d7bec.webp)
 
-For di image wey dey up, di object detector don detect 7 cans of tomato paste for shelf wey fit carry 8 cans. Di IoT device fit send notification say dem need to restock, and e fit even show di location of di missing item, wey go be important data if you dey use robots to restock shelves.
+For di image above, object detector don detect 7 tins of tomato paste for shelf wey fit hold 8 tins. Di IoT device no only fit send notification say dem need restock, e fit even show where di missing item dey. This na important information if you dey use robots to restock shelves.
 
-> 💁 Depending on di store and how popular di item be, dem fit no restock if na only 1 can dey miss. You go need to build algorithm wey go decide when to restock based on your product, customers, and other criteria.
+> 💁 Depending on di store and how popular di item be, dem probably no go restock if na only 1 tin dey miss. You go need build algorithm wey go decide when to restock based on your products, customers and other things.
 
-✅ Which other ways you fit combine object detection and robots?
+✅ Wetin be other situations wey you fit join object detection and robots together?
 
-Sometimes, wrong stock fit dey for di shelves. E fit be human error when dem dey restock, or customers fit change their mind about wetin dem wan buy and put di item for di first available space. If na non-perishable item like canned goods, e go just dey annoying. But if na perishable item like frozen or chilled goods, e fit mean say di product no fit sell again because e go hard to know how long di item don dey outside freezer.
+Sometimes, dem fit put wrong stock for shelves. This fit happen because person make mistake while restocking, or customers change dem mind about wetin dem wan buy and put item back for di first space wey dem see. If na item wey no dey spoil, like canned food, this one na small wahala. But if na item wey dey spoil, like frozen or chilled food, dem fit no fit sell di product again because e fit hard to know how long di item don stay outside freezer.
 
-Object detection fit help detect items wey no suppose dey there, and e go alert human or robot to return di item as dem detect am.
+Dem fit use object detection to detect items wey no suppose dey there, then alert person or robot to return di item as soon as dem detect am.
 
-![A rogue can of baby corn on the tomato paste shelf](../../../../../translated_images/pcm/stock-rogue-corn.be1f3ada8c457854.webp)
+![One tin of baby corn wey dey for tomato paste shelf by mistake](../../../../../translated_images/pcm/stock-rogue-corn.be1f3ada8c457854.webp)
 
-For di image wey dey up, one can of baby corn don dey put for di shelf wey tomato paste suppose dey. Di object detector don detect am, so di IoT device fit notify human or robot to return di can go di correct place.
+For di image above, person don put one tin of baby corn for shelf beside di tomato paste. Di object detector don detect am, so di IoT device fit tell person or robot to return di tin to di correct place.
 
 ## Call your object detector from your IoT device
 
-Di object detector wey you train for di last lesson fit dey call from your IoT device.
+Your IoT device fit call di object detector wey you train for di last lesson.
 
-### Task - publish an iteration of your object detector
+### Task - publish one iteration of your object detector
 
-Iterations dey publish from di Custom Vision portal.
+Dem dey publish iterations from di Custom Vision portal.
 
-1. Open di Custom Vision portal for [CustomVision.ai](https://customvision.ai) and sign in if you never open am before. Then open your `stock-detector` project.
+1. Open di Custom Vision portal for [CustomVision.ai](https://customvision.ai) and sign in if e never open already. Then open your `stock-detector` project.
 
-1. Select di **Performance** tab from di options wey dey top.
+1. Choose di **Performance** tab from di options for di top
 
-1. Select di latest iteration from di *Iterations* list wey dey side.
+1. Choose di latest iteration from di *Iterations* list for di side
 
-1. Select di **Publish** button for di iteration.
+1. Choose di **Publish** button for di iteration
 
-    ![The publish button](../../../../../translated_images/custom-vision-object-detector-publish-button.34ee379fc650ccb9856c3868d0003f413b9529f102fc73c37168c98d721cc293.pcm.png)
+    ![Di publish button](../../../../../translated_images/pcm/custom-vision-object-detector-publish-button.34ee379fc650ccb9.webp)
 
-1. For di *Publish Model* dialog, set di *Prediction resource* to di `stock-detector-prediction` resource wey you create for di last lesson. Leave di name as `Iteration2`, and select di **Publish** button.
+1. For di *Publish Model* dialog box, set di *Prediction resource* to di `stock-detector-prediction` resource wey you create for di last lesson. Leave di name as `Iteration2`, then choose di **Publish** button.
 
-1. Once you don publish am, select di **Prediction URL** button. Dis one go show di details of di prediction API, and you go need am to call di model from your IoT device. Di lower section dey label *If you have an image file*, and na di details you go need. Copy di URL wey dem show wey go look like:
+1. After you publish am, choose di **Prediction URL** button. E go show details about di prediction API, and you go need dem to call di model from your IoT device. Di lower section get di label *If you have an image file*, and na dis details you want. Copy di URL wey e show; e go look something like dis:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/detect/iterations/Iteration2/image
     ```
 
-    Where `<location>` go be di location wey you use when you dey create your custom vision resource, and `<id>` go be long ID wey get letters and numbers.
+    Di place wey `<location>` na di location wey you use when you create your custom vision resource, and `<id>` na long ID wey get letters and numbers.
 
-    Also copy di *Prediction-Key* value. Dis na secure key wey you go pass when you dey call di model. Only apps wey pass dis key fit use di model, any other apps go dey reject.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![The prediction API dialog showing the URL and key](../../../../../translated_images/custom-vision-prediction-key-endpoint.30c569ffd0338864f319911f052d5e9b8c5066cb0800a26dd6f7ff5713130ad8.pcm.png)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/pcm/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ When new iteration don publish, e go get different name. How you think say you go fit change di iteration wey IoT device dey use?
+✅ When dem publish new iteration, e go get different name. How you think say you fit change di iteration wey IoT device dey use?
 
 ### Task - call your object detector from your IoT device
 
-Follow di guide wey dey relevant below to use di object detector from your IoT device:
+Follow di guide wey fit your device below to use di object detector from your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-object-detector.md)
 * [Single-board computer - Raspberry Pi/Virtual device](single-board-computer-object-detector.md)
 
 ## Bounding boxes
 
-When you dey use di object detector, e no go only give you di detected objects with their tags and probabilities, e go also give you di bounding boxes of di objects. Dis bounding boxes dey show where di object detector detect di object with di given probability.
+When you use di object detector, e no only return di objects e detect with their tags and probabilities, e still return di bounding boxes for di objects. Dem show where di object detector detect di object with di probability wey e give.
 
-> 💁 Bounding box na box wey dey define di area wey contain di object wey dem detect, na box wey dey show di boundary for di object.
+> 💁 Bounding box na box wey show di area wey get di object wey dem detect; e dey show di boundary of di object.
 
-Di results of prediction for di **Predictions** tab for Custom Vision dey get di bounding boxes wey dem draw for di image wey dem send for prediction.
+Di results of prediction for di **Predictions** tab for Custom Vision get bounding boxes wey dem draw on di image wey dem send for prediction.
 
-![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/custom-vision-stock-prediction.942266ab1bcca3410ecdf23643b9f5f570cfab2345235074e24c51f285777613.pcm.png)
+![4 tins of tomato paste for shelf, with predictions for di 4 objects wey dem detect: 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/pcm/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-For di image wey dey up, dem detect 4 cans of tomato paste. For di results, red square dey show for each object wey dem detect for di image, wey dey show di bounding box for di image.
+For di image above, dem detect 4 tins of tomato paste. For di results, dem put red square around each object wey dem detect for di image, to show di bounding box for di image.
 
 ✅ Open di predictions for Custom Vision and check di bounding boxes.
 
-Bounding boxes dey define with 4 values - top, left, height, and width. Dis values dey use scale of 0-1, wey dey represent di positions as percentage of di size of di image. Di origin (di 0,0 position) na di top left of di image, so di top value na di distance from di top, and di bottom of di bounding box na di top plus di height.
+Bounding boxes get 4 values - top, left, height and width. Di values dey between 0 and 1, and dem show di positions as percentage of di image size. Di starting point (di 0,0 position) na di top-left corner of di image, so di top value na how far from di top e dey, and di bottom of di bounding box na di top plus di height.
 
-![A bounding box around a can of tomato paste](../../../../../translated_images/bounding-box.1420a7ea0d3d15f71e1ffb5cf4b2271d184fac051f990abc541975168d163684.pcm.png)
+![Bounding box around one tin of tomato paste](../../../../../translated_images/pcm/bounding-box.1420a7ea0d3d15f7.webp)
 
-Di image wey dey up na 600 pixels wide and 800 pixels tall. Di bounding box dey start for 320 pixels down, wey give top coordinate of 0.4 (800 x 0.4 = 320). From di left, di bounding box dey start for 240 pixels across, wey give left coordinate of 0.4 (600 x 0.4 = 240). Di height of di bounding box na 240 pixels, wey give height value of 0.3 (800 x 0.3 = 240). Di width of di bounding box na 120 pixels, wey give width value of 0.2 (600 x 0.2 = 120).
+Di image above get 600 pixels for width and 800 pixels for height. Di bounding box start 320 pixels down, so di top coordinate na 0.4 (800 x 0.4 = 320). From di left, di bounding box start 240 pixels across, so di left coordinate na 0.4 (600 x 0.4 = 240). Di bounding box height na 240 pixels, so di height value na 0.3 (800 x 0.3 = 240). Di bounding box width na 120 pixels, so di width value na 0.2 (600 x 0.2 = 120).
 
 | Coordinate | Value |
 | ---------- | ----: |
@@ -114,43 +114,43 @@ Di image wey dey up na 600 pixels wide and 800 pixels tall. Di bounding box dey 
 | Height     | 0.3   |
 | Width      | 0.2   |
 
-Using percentage values from 0-1 mean say no matter di size wey dem scale di image to, di bounding box go start 0.4 of di way along and down, and e go be 0.3 of di height and 0.2 of di width.
+If you use percentage values from 0-1, e no matter di size wey dem resize di image to, di bounding box go start 0.4 of di way across and down, and e go get 0.3 of di height and 0.2 of di width.
 
-You fit use bounding boxes join with probabilities to check how accurate di detection be. For example, object detector fit detect multiple objects wey dey overlap, like detecting one can inside another. Your code fit check di bounding boxes, understand say e no possible, and ignore any objects wey dey overlap well well with other objects.
+You fit use bounding boxes together with probabilities to check how accurate detection be. For example, object detector fit detect plenty objects wey overlap, like when e detect one tin inside another one. Your code fit check di bounding boxes, understand say this one no possible, then ignore any objects wey overlap plenty with other objects.
 
-![Two bonding boxes overlapping a can of tomato paste](../../../../../translated_images/overlap-object-detection.d431e03cae75072a2760430eca7f2c5fdd43045bfd72dadcbf12711f7cd6c2ae.pcm.png)
+![Two bounding boxes wey overlap one tin of tomato paste](../../../../../translated_images/pcm/overlap-object-detection.d431e03cae75072a.webp)
 
-For di example wey dey up, one bounding box dey show predicted can of tomato paste at 78.3%. Another bounding box dey small, and e dey inside di first bounding box with probability of 64.3%. Your code fit check di bounding boxes, see say dem dey overlap completely, and ignore di lower probability because e no possible say one can go dey inside another.
+For di example above, one bounding box show say e predict one tin of tomato paste with 78.3%. Another bounding box small pass am, and e dey inside di first box with probability of 64.3%. Your code fit check di bounding boxes, see say dem overlap completely, then ignore di one wey get lower probability because one tin no fit dey inside another one.
 
-✅ You fit think of situation wey e go valid to detect one object inside another?
+✅ You fit think of any situation wey e make sense to detect one object inside another?
 
-## Retrain the model
+## Train di model again
 
-Like di image classifier, you fit retrain your model using data wey your IoT device capture. Using dis real-world data go make sure say your model dey work well when you dey use am from your IoT device.
+Just like image classifier, you fit train your model again with data wey your IoT device collect. If you use real-world data like this, e go make sure say your model work well when you use am from your IoT device.
 
-Unlike di image classifier, you no fit just tag image. You go need to check every bounding box wey di model detect. If di box dey around wrong thing, you go need delete am. If e dey wrong location, you go need adjust am.
+Unlike image classifier, you no fit just tag image. Instead, you need check every bounding box wey di model detect. If di box dey around wrong thing, delete am; if e dey wrong place, adjust am.
 
-### Task - retrain the model
+### Task - train di model again
 
-1. Make sure say you don capture plenty images using your IoT device.
+1. Make sure say you don use your IoT device capture different kinds of images.
 
-1. From di **Predictions** tab, select one image. You go see red boxes wey dey show di bounding boxes of di detected objects.
+1. From di **Predictions** tab, choose one image. You go see red boxes wey show di bounding boxes of di objects wey dem detect.
 
-1. Work through each bounding box. Select am first and you go see pop-up wey dey show di tag. Use di handles for di corners of di bounding box to adjust di size if e dey necessary. If di tag dey wrong, remove am with di **X** button and add di correct tag. If di bounding box no contain object, delete am with di trashcan button.
+1. Check each bounding box one by one. Choose am first and you go see pop-up wey show di tag. Use di handles for di corners of di bounding box to adjust di size if you need. If di tag wrong, remove am with di **X** button and add di correct tag. If di bounding box no contain any object, delete am with di trashcan button.
 
-1. Close di editor when you don finish and di image go move from di **Predictions** tab go di **Training Images** tab. Repeat di process for all di predictions.
+1. Close di editor when you finish and di image go move from di **Predictions** tab go di **Training Images** tab. Do di same thing for all di predictions.
 
-1. Use di **Train** button to re-train your model. Once e don train, publish di iteration and update your IoT device to use di URL of di new iteration.
+1. Use di **Train** button to train your model again. After e train finish, publish di iteration and update your IoT device to use di URL for di new iteration.
 
-1. Re-deploy your code and test your IoT device.
+1. Deploy your code again and test your IoT device.
 
 ## Count stock
 
-Using di number of objects wey dem detect and di bounding boxes, you fit count di stock wey dey shelf.
+If you combine di number of objects wey dem detect with di bounding boxes, you fit count di stock for shelf.
 
 ### Task - count stock
 
-Follow di guide wey dey relevant below to count stock using di results from di object detector from your IoT device:
+Follow di guide wey fit your device below to count stock with results from di object detector on your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Single-board computer - Raspberry Pi/Virtual device](single-board-computer-count-stock.md)
@@ -159,26 +159,26 @@ Follow di guide wey dey relevant below to count stock using di results from di o
 
 ## 🚀 Challenge
 
-You fit detect wrong stock? Train your model on plenty objects, then update your app to alert you if wrong stock dey detected.
+You fit detect stock wey no correct? Train your model with different objects, then update your app to alert you if e detect wrong stock.
 
-You fit even carry am go further and detect stock wey dey side by side for di same shelf, and see if something don dey put for wrong place by setting limits for di bounding boxes.
+You fit even take am further and detect stock wey dey side by side for same shelf, then use limits for di bounding boxes to check if person put something for wrong place.
 
-## Post-lecture quiz
+## Quiz after lecture
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
+[Quiz after lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/40)
 
-## Review & Self Study
+## Review and study by yourself
 
 * Learn more about how to design end-to-end stock detection system from di [Out of stock detection at the edge pattern guide on Microsoft Docs](https://docs.microsoft.com/hybrid/app-solutions/pattern-out-of-stock-at-edge?WT.mc_id=academic-17441-jabenn)
-* Learn other ways to build end-to-end retail solutions wey dey combine different IoT and cloud services by watching dis [Behind the scenes of a retail solution - Hands On! video on YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
+* Learn other ways to build end-to-end retail solutions wey join different IoT and cloud services by watching dis [Behind the scenes of a retail solution - Hands On! video for YouTube](https://www.youtube.com/watch?v=m3Pc300x2Mw).
 
 ## Assignment
 
-[Use your object detector on the edge](assignment.md)
+[Use your object detector for di edge](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make e accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original document for di native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take responsibility for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

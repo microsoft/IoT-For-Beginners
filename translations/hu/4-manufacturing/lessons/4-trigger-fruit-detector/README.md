@@ -1,141 +1,142 @@
-# Gyümölcsminőség-ellenőrzés indítása egy érzékelő segítségével
+# Gyümölcsminőség-észlelés indítása érzékelővel
 
-![A leckéről készült vázlatos áttekintés](../../../../../translated_images/hu/lesson-18.92c32ed1d354caa5.webp)
+![Az óra áttekintése sketchnote formájában](../../../../../translated_images/hu/lesson-18.92c32ed1d354caa5.webp)
 
-> Vázlat készítette: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb verzióért.
+> Sketchnote készítője: [Nitya Narasimhan](https://github.com/nitya). Kattints a képre a nagyobb változat megtekintéséhez.
 
-## Előadás előtti kvíz
+## Óra előtti kvíz
 
-[Előadás előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Óra előtti kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Bevezetés
 
-Egy IoT-alkalmazás nem csupán egyetlen eszköz, amely adatokat gyűjt és küld a felhőbe, hanem gyakran több eszköz együttműködése, amelyek érzékelők segítségével adatokat gyűjtenek a fizikai világból, döntéseket hoznak az adatok alapján, és visszahatnak a fizikai világra aktuátorok vagy vizualizációk révén.
+Egy IoT-alkalmazás nem csupán egyetlen eszközből áll, amely adatokat rögzít és elküldi őket a felhőbe. Leggyakrabban több eszköz működik együtt: érzékelők segítségével adatokat gyűjtenek a fizikai világból, ezek alapján döntéseket hoznak, majd beavatkozókkal vagy vizualizációkkal hatnak vissza a fizikai világra.
 
-Ebben a leckében többet fogsz megtudni a komplex IoT-alkalmazások tervezéséről, több érzékelő és felhőszolgáltatás integrálásáról az adatok elemzéséhez és tárolásához, valamint az aktuátorokon keresztüli válaszok megjelenítéséről. Megtanulod, hogyan tervezz meg egy gyümölcsminőség-ellenőrző rendszer prototípusát, beleértve a közelségérzékelők használatát az IoT-alkalmazás indításához, és megismered a prototípus architektúráját.
+Ebben az órában többet tudhatsz meg az összetett IoT-alkalmazások megtervezéséről, több érzékelő és több felhőszolgáltatás használatáról az adatok elemzésére és tárolására, valamint arról, hogyan lehet beavatkozóval válaszreakciót megjeleníteni. Megtanulod egy gyümölcsminőség-ellenőrző rendszer prototípusának megtervezését, többek között azt, hogyan indíthatja el az IoT-alkalmazást egy közelségérzékelő, és hogyan épülhet fel ennek a prototípusnak az architektúrája.
 
-Ebben a leckében az alábbiakat fogjuk áttekinteni:
+Ebben az órában a következőket vesszük át:
 
-* [Komplex IoT-alkalmazások tervezése](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Gyümölcsminőség-ellenőrző rendszer tervezése](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Gyümölcsminőség-ellenőrzés indítása egy érzékelő segítségével](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Adatok a gyümölcsminőség-ellenőrzőhöz](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Fejlesztői eszközök használata több IoT-eszköz szimulálásához](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Áttérés a gyártásra](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Összetett IoT-alkalmazások megtervezése](#architect-complex-iot-applications)
+* [Gyümölcsminőség-ellenőrző rendszer tervezése](#design-a-fruit-quality-control-system)
+* [Gyümölcsminőség-ellenőrzés indítása érzékelővel](#trigger-fruit-quality-checking-from-a-sensor)
+* [A gyümölcsminőség-érzékelő által használt adatok](#data-used-for-a-fruit-quality-detector)
+* [Fejlesztői eszközök használata több IoT-eszköz szimulálására](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Áttérés az éles üzemre](#moving-to-production)
 
-> 🗑 Ez a projekt utolsó leckéje, így a lecke és a feladat befejezése után ne felejtsd el törölni a felhőszolgáltatásokat. A feladat elvégzéséhez szükséged lesz ezekre a szolgáltatásokra, ezért győződj meg róla, hogy először befejezed azt.
+> 🗑 Ez a projekt utolsó leckéje, ezért az óra és a feladat elvégzése után ne felejtsd el törölni a felhőszolgáltatásaidat. A feladat teljesítéséhez szükséged lesz ezekre a szolgáltatásokra, ezért előbb mindenképpen végezd el a feladatot.
 >
-> Szükség esetén tekintsd meg [a projekt törlésének útmutatóját](../../../clean-up.md) az utasításokért.
+> Szükség esetén olvasd el a következőt: [a projekt törléséről szóló útmutató](../../../clean-up.md) az ehhez szükséges útmutatásért.
 
-## Komplex IoT-alkalmazások tervezése
+## Összetett IoT-alkalmazások megtervezése
 
-Az IoT-alkalmazások számos komponensből állnak. Ezek különféle eszközöket és internetes szolgáltatásokat foglalnak magukban.
+Az IoT-alkalmazások számos összetevőből állnak. Ezek között sokféle eszköz és számos internetes szolgáltatás található.
 
-Az IoT-alkalmazások leírhatók úgy, mint *eszközök* (dolgok), amelyek adatokat küldenek, hogy *információkat* generáljanak. Ezek az *információk* *cselekvéseket* váltanak ki, amelyek javítják az üzleti folyamatokat. Például egy motor (a dolog) hőmérsékleti adatokat küld. Ezeket az adatokat arra használják, hogy értékeljék, megfelelően működik-e a motor (az információ). Az információ alapján proaktívan prioritást adnak a motor karbantartási ütemezésének (a cselekvés).
+Az IoT-alkalmazások leírhatók úgy, mint *dolgok* (eszközök) adatokat küldenek, amelyek *betekintést*. Ezek a *betekintések* hoznak létre *műveleteket* egy vállalkozás vagy folyamat fejlesztése érdekében. Például egy motor (a dolog) hőmérsékleti adatokat küld. Ezekből az adatokból megállapítható, hogy a motor az elvárások szerint működik-e (a betekintés). A betekintés alapján proaktívan előtérbe lehet helyezni a motor karbantartását (a művelet).
 
-* Különböző dolgok különböző adatokat gyűjtenek.
-* Az IoT-szolgáltatások információkat nyújtanak az adatok alapján, néha további forrásokból származó adatokkal kiegészítve.
-* Ezek az információk cselekvéseket váltanak ki, például aktuátorok vezérlését az eszközökben, vagy adatok vizualizálását.
+* A különböző dolgok különféle adatokat gyűjtenek.
+* Az IoT-szolgáltatások betekintést nyújtanak ezekbe az adatokba, olykor kiegészítve őket más forrásokból származó adatokkal.
+* Ezek a betekintések műveleteket tesznek lehetővé, például az eszközök beavatkozóinak vezérlését vagy az adatok megjelenítését.
 
 ### Referencia IoT-architektúra
 
-![Egy referencia IoT-architektúra](../../../../../translated_images/hu/iot-reference-architecture.2278b98b55c6d4e8.webp)
+![Referencia IoT-architektúra](../../../../../translated_images/hu/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-A fenti diagram egy referencia IoT-architektúrát mutat.
+A fenti ábra egy referencia IoT-architektúrát mutat be.
 
-> 🎓 A *referencia architektúra* egy példa architektúra, amelyet referenciaként használhatsz új rendszerek tervezésekor. Ebben az esetben, ha új IoT-rendszert építesz, követheted a referencia architektúrát, és helyettesítheted a saját eszközeidet és szolgáltatásaidat, ahol szükséges.
+> 🎓 A *referencia-architektúra* egy példaként szolgáló architektúra, amely referenciaként használható új rendszerek tervezésekor. Ebben az esetben, ha új IoT-rendszert építenél, követheted a referencia-architektúrát, és ahol szükséges, behelyettesítheted a saját eszközeidet és szolgáltatásaidat.
 
-* **Dolgok**: Eszközök, amelyek adatokat gyűjtenek érzékelőkből, esetleg edge-szolgáltatásokkal együttműködve értelmezik az adatokat, például képosztályozókkal. Az eszközök adatai egy IoT-szolgáltatásba kerülnek.
-* **Információk**: Szerver nélküli alkalmazásokból vagy tárolt adatok elemzéséből származnak.
-* **Cselekvések**: Parancsok küldése eszközöknek, vagy adatok vizualizálása, amely lehetővé teszi az emberek számára a döntéshozatalt.
+* **Dolgok** azok az eszközök, amelyek érzékelőkkel adatokat gyűjtenek, és esetleg peremhálózati szolgáltatásokkal működnek együtt az adatok értelmezésében, például képosztályozókkal a képadatok értelmezéséhez. Az eszközökről származó adatokat egy IoT-szolgáltatásnak küldik el.
+* **Betekintések** szerver nélküli alkalmazásokból vagy a tárolt adatokon végzett elemzésekből származnak.
+* **Műveletek** lehetnek eszközöknek küldött parancsok vagy az adatok vizualizációi, amelyek segítik az embereket a döntéshozatalban.
 
-![Egy referencia IoT-architektúra](../../../../../translated_images/hu/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
+![Referencia IoT-architektúra](../../../../../translated_images/hu/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-A fenti diagram az eddig tárgyalt komponenseket és szolgáltatásokat mutatja, valamint azt, hogyan kapcsolódnak össze egy referencia IoT-architektúrában.
+A fenti ábra bemutatja az eddigi leckékben tárgyalt összetevőket és szolgáltatásokat, valamint azt, hogyan kapcsolódnak össze egy referencia IoT-architektúrában.
 
-* **Dolgok**: Eszközkódot írtál érzékelőkből származó adatok gyűjtésére, és képeket elemeztél Custom Vision segítségével, mind a felhőben, mind edge-eszközön. Ezeket az adatokat IoT Hubba küldték.
-* **Információk**: Azure Functions-t használtál az IoT Hubba küldött üzenetekre való reagáláshoz, és adatokat tároltál későbbi elemzésre Azure Storage-ban.
-* **Cselekvések**: Aktuátorokat vezéreltél a felhőben hozott döntések alapján, és parancsokat küldtél az eszközöknek, valamint vizualizáltad az adatokat Azure Maps segítségével.
+* **Dolgok** – írtál eszközkódot érzékelőkből származó adatok rögzítésére, valamint képek elemzésére a felhőben és egy peremeszközön is futó Custom Vision használatával. Ezeket az adatokat az IoT Hubnak küldted el.
+* **Betekintések** – Azure Functions használatával reagáltál az IoT Hubnak küldött üzenetekre, és az adatokat későbbi elemzés céljából az Azure Storage-ban tároltad.
+* **Műveletek** – a felhőben hozott döntések és az eszközöknek küldött parancsok alapján vezérelted a beavatkozókat, az adatokat pedig az Azure Maps segítségével jelenítetted meg.
 
-✅ Gondolj más IoT-eszközökre, amelyeket használtál, például okosotthoni készülékekre. Melyek a dolgok, információk és cselekvések az adott eszköz és szoftver esetében?
 
-Ez a minta tetszőlegesen nagyra vagy kicsire skálázható, több eszközt és szolgáltatást hozzáadva.
+✅ Gondolj más IoT-eszközökre, amelyeket használtál, például okosotthoni készülékekre. Milyen dolgok, betekintések és műveletek kapcsolódnak az adott eszközhöz és annak szoftveréhez?
+
+Ez a minta szükség szerint nagyra vagy kicsire méretezhető, további eszközök és szolgáltatások hozzáadásával.
 
 ### Adatok és biztonság
 
-Amikor a rendszered architektúráját definiálod, folyamatosan figyelembe kell venned az adatokat és a biztonságot.
+A rendszer architektúrájának meghatározásakor folyamatosan figyelembe kell venned az adatokat és a biztonságot.
 
 * Milyen adatokat küld és fogad az eszközöd?
-* Hogyan kell ezeket az adatokat védeni és biztosítani?
-* Hogyan kell az eszköz és a felhőszolgáltatás hozzáférését szabályozni?
+* Hogyan kell védeni és biztonságossá tenni ezeket az adatokat?
+* Hogyan kell szabályozni az eszközhöz és a felhőszolgáltatáshoz való hozzáférést?
 
-✅ Gondolj az általad birtokolt IoT-eszközök adatbiztonságára. Mennyire személyesek ezek az adatok, és hogyan kell őket privát módon kezelni, mind az átvitel során, mind a tároláskor? Milyen adatokat nem szabad tárolni?
+✅ Gondolj a saját IoT-eszközeid adatainak biztonságára. Mennyire személyesek ezek az adatok, és melyeket kell bizalmasan kezelni, akár továbbítás közben, akár tároláskor? Milyen adatokat nem szabad tárolni?
 
 ## Gyümölcsminőség-ellenőrző rendszer tervezése
 
-Most alkalmazzuk a dolgok, információk és cselekvések ötletét a gyümölcsminőség-ellenőrző rendszerünkre, hogy megtervezzünk egy nagyobb, teljes körű alkalmazást.
+Most alkalmazzuk a dolgok, betekintések és műveletek ötletét a gyümölcsminőség-érzékelőnkre, és tervezzünk meg egy nagyobb, teljes folyamatot lefedő alkalmazást.
 
-Képzeld el, hogy az a feladatod, hogy építs egy gyümölcsminőség-ellenőrzőt, amelyet egy feldolgozóüzemben használnak. A gyümölcs egy szállítószalag rendszeren halad, ahol jelenleg alkalmazottak kézzel ellenőrzik a gyümölcsöt, és eltávolítják az éretlen darabokat. Az üzem tulajdonosa költségcsökkentés érdekében automatizált rendszert szeretne.
+Képzeld el, hogy azzal bíztak meg, hogy egy feldolgozóüzemben használható gyümölcsminőség-érzékelőt építs. A gyümölcs szállítószalagon halad, és jelenleg az alkalmazottak kézzel ellenőrzik, majd érkezéskor eltávolítják az éretlen gyümölcsöt. A költségek csökkentése érdekében az üzem tulajdonosa automatizált rendszert szeretne.
 
-✅ Az IoT (és általában a technológia) térnyerésével egyre több manuális munkahelyet váltanak ki gépek. Kutass utána: Hány munkahelyet becsülnek elveszni az IoT miatt? Hány új munkahely jön létre IoT-eszközök építésével?
+✅ Az IoT és a technológia térnyerésével kapcsolatos egyik tendencia (és általában a technológia területén) az, hogy a gépek átveszik a kézi munkát. Nézz utána: Hány munkahely megszűnését becsülik az IoT miatt? Hány új munkahely jön létre IoT-eszközök építésével?
 
-Olyan rendszert kell építened, amely érzékeli a gyümölcs érkezését a szállítószalagon, lefotózza és ellenőrzi egy AI-modell segítségével, amely az edge-en fut. Az eredményeket elküldik a felhőbe tárolás céljából, és ha a gyümölcs éretlen, értesítést küldenek, hogy az éretlen gyümölcs eltávolítható legyen.
+Olyan rendszert kell építened, amely észleli a gyümölcsöt, amikor az megérkezik a szállítószalagon, majd lefényképezi, és egy peremeszközön futó MI-modell segítségével ellenőrzi. Az eredményeket ezután elküldi a felhőbe tárolásra, és ha a gyümölcs éretlen, értesítést küld, hogy el lehessen távolítani.
 
 |   |   |
 | - | - |
-| **Dolgok** | Érzékelő a gyümölcs érkezésének észlelésére<br>Kamera a gyümölcs lefotózására és osztályozására<br>Edge-eszköz az osztályozó futtatására<br>Eszköz az éretlen gyümölcs jelzésére |
-| **Információk** | Döntés a gyümölcs érettségének ellenőrzéséről<br>Az osztályozás eredményeinek tárolása<br>Az éretlen gyümölcs jelzésének szükségességének meghatározása |
-| **Cselekvések** | Parancs küldése az eszköznek a gyümölcs lefotózására és képosztályozóval való ellenőrzésére<br>Parancs küldése az eszköznek az éretlen gyümölcs jelzésére |
+| **Dolgok** | Érzékelő a szállítószalagon érkező gyümölcs észlelésére<br>Kamera a gyümölcs lefényképezésére és osztályozására<br>Az osztályozót futtató peremeszköz<br>Eszköz az éretlen gyümölcs jelzésére |
+| **Betekintések** | Döntés arról, hogy ellenőrizzük-e a gyümölcs érettségét<br>Az érettségi osztályozás eredményeinek tárolása<br>Annak meghatározása, hogy kell-e figyelmeztetést küldeni az éretlen gyümölcsről |
+| **Műveletek** | Parancs küldése egy eszköznek a gyümölcs lefényképezésére és képosztályozóval való ellenőrzésére<br>Parancs küldése egy eszköznek az éretlen gyümölcs jelzésére |
 
 ### Az alkalmazás prototípusának elkészítése
 
-![Egy referencia IoT-architektúra a gyümölcsminőség-ellenőrzéshez](../../../../../translated_images/hu/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
+![Referencia IoT-architektúra a gyümölcsminőség ellenőrzéséhez](../../../../../translated_images/hu/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-A fenti diagram egy referencia architektúrát mutat be ehhez a prototípus alkalmazáshoz.
+A fenti ábra egy referencia-architektúrát mutat be ehhez a prototípus-alkalmazáshoz.
 
-* Egy IoT-eszköz közelségérzékelővel érzékeli a gyümölcs érkezését. Ez üzenetet küld a felhőbe, hogy gyümölcs érkezett.
-* Egy szerver nélküli alkalmazás a felhőben parancsot küld egy másik eszköznek, hogy készítsen fényképet és osztályozza a képet.
-* Egy IoT-eszköz kamerával készít egy képet, és elküldi egy edge-en futó képosztályozónak. Az eredményeket elküldi a felhőbe.
-* Egy szerver nélküli alkalmazás a felhőben tárolja ezeket az információkat későbbi elemzés céljából, hogy megállapítsa, hány százalékban éretlen a gyümölcs. Ha a gyümölcs éretlen, parancsot küld egy másik IoT-eszköznek, hogy LED-en keresztül értesítse a gyár dolgozóit.
+* Egy közelségérzékelővel felszerelt IoT-eszköz észleli a gyümölcs érkezését. Üzenetet küld a felhőbe, hogy jelezze: gyümölcsöt észlelt.
+* Egy felhőben futó szerver nélküli alkalmazás parancsot küld egy másik eszköznek, hogy készítsen fényképet, és osztályozza a képet.
+* Egy kamerával felszerelt IoT-eszköz képet készít, majd elküldi a peremeszközön futó képosztályozónak. Az eredményeket ezután elküldi a felhőbe.
+* Egy felhőben futó szerver nélküli alkalmazás eltárolja ezeket az adatokat, hogy később elemezni lehessen, a gyümölcs mekkora hányada éretlen. Ha a gyümölcs éretlen, parancsot küld egy másik IoT-eszköznek, hogy LED-del figyelmeztesse az üzemi dolgozókat az éretlen gyümölcsre.
 
-> 💁 Ez az egész IoT-alkalmazás megvalósítható lenne egyetlen eszközként, amely tartalmazza az összes logikát a képosztályozás indításához és a LED vezérléséhez. IoT Hubot csak az éretlen gyümölcsök számának nyomon követésére és az eszköz konfigurálására használhatnánk. Ebben a leckében kibővítjük, hogy bemutassuk a nagy léptékű IoT-alkalmazások koncepcióit.
+> 💁 Ezt a teljes IoT-alkalmazást egyetlen eszközön is meg lehetne valósítani, beépítve a képosztályozás elindításához és a LED vezérléséhez szükséges összes logikát. Az IoT Hubot csak az észlelt éretlen gyümölcsök számának követésére és az eszköz konfigurálására lehetne használni. Ebben az órában az alkalmazást kibővítjük, hogy bemutassuk a nagy léptékű IoT-alkalmazások fogalmait.
 
-A prototípushoz mindezt egyetlen eszközön fogod megvalósítani. Ha mikrokontrollert használsz, akkor külön edge-eszközt fogsz használni a képosztályozó futtatásához. Már megtanultad a szükséges dolgok nagy részét, hogy ezt megépítsd.
+A prototípusban mindezt egyetlen eszközön valósítod meg. Ha mikrokontrollert használsz, egy külön peremeszközön futtatod majd a képosztályozót. Már megtanultad a legtöbb dolgot, amelyre ennek megépítéséhez szükséged lesz.
 
-## Gyümölcsminőség-ellenőrzés indítása egy érzékelő segítségével
+## Gyümölcsminőség-ellenőrzés indítása érzékelővel
 
-Az IoT-eszköznek szüksége van valamilyen indítóra, amely jelzi, hogy a gyümölcs készen áll az osztályozásra. Egy ilyen indító lehet például a gyümölcs helyzetének mérése a szállítószalagon egy érzékelő távolságának mérésével.
+Az IoT-eszköznek szüksége van valamilyen indítójelre, amely jelzi, hogy a gyümölcs készen áll az osztályozásra. Ennek egyik módja annak megmérése, hogy a gyümölcs a megfelelő helyre ért-e a szállítószalagon, a szenzortól mért távolság alapján.
 
-![A közelségérzékelők lézersugarakat küldenek tárgyakra, például banánokra, és mérik, mennyi idő alatt verődik vissza a sugár](../../../../../translated_images/hu/proximity-sensor.f5cd752c77fb62fe.webp)
+![A közelségérzékelők lézersugarat bocsátanak ki olyan tárgyakra, mint a banán, és mérik, mennyi idő alatt verődik vissza a sugár](../../../../../translated_images/hu/proximity-sensor.f5cd752c77fb62fe.webp)
 
-A közelségérzékelők használhatók az érzékelő és egy tárgy közötti távolság mérésére. Általában elektromágneses sugárzást, például lézersugarat vagy infravörös fényt bocsátanak ki, majd érzékelik a tárgyról visszaverődő sugárzást. A lézersugár kibocsátása és a jel visszaverődése közötti idő alapján kiszámítható az érzékelő távolsága.
+A közelségérzékelők segítségével megmérhető az érzékelő és egy tárgy közötti távolság. Általában elektromágneses sugárnyalábot, például lézersugarat vagy infravörös fényt bocsátanak ki, majd érzékelik a tárgyról visszaverődő sugárzást. A lézersugár kibocsátása és a visszaverődő jel érzékelése között eltelt időből kiszámítható az érzékelőig mért távolság.
 
-> 💁 Valószínűleg már használtál közelségérzékelőket anélkül, hogy tudtál volna róla. A legtöbb okostelefon kikapcsolja a képernyőt, amikor a füledhez tartod, hogy megakadályozza, hogy véletlenül megszakítsd a hívást a fülcimpáddal. Ez közelségérzékelővel működik, amely érzékeli a képernyő közelében lévő tárgyat a hívás során, és letiltja az érintési funkciókat, amíg a telefon egy bizonyos távolságra nem kerül.
+> 💁 Valószínűleg már használtál közelségérzékelőt anélkül, hogy tudtál volna róla. A legtöbb okostelefon kikapcsolja a képernyőt, amikor a füledhez tartod, nehogy véletlenül a fülcimpáddal bontsd a hívást. Ez közelségérzékelővel működik: hívás közben érzékeli a képernyőhöz közeli tárgyat, és letiltja az érintéses vezérlést, amíg a telefon bizonyos távolságra nem kerül.
 
-### Feladat - gyümölcsminőség-ellenőrzés indítása távolságérzékelővel
+### Feladat – gyümölcsminőség-észlelés indítása távolságérzékelővel
 
-Dolgozd végig a megfelelő útmutatót, hogy közelségérzékelőt használj tárgyak érzékelésére az IoT-eszközöd segítségével:
+A megfelelő útmutató lépéseit követve használd a közelségérzékelőt egy tárgy észlelésére az IoT-eszközöddel:
 
-* [Arduino - Wio Terminal](wio-terminal-proximity.md)
-* [Egylapos számítógép - Raspberry Pi](pi-proximity.md)
-* [Egylapos számítógép - Virtuális eszköz](virtual-device-proximity.md)
+* [Arduino – Wio Terminal](wio-terminal-proximity.md)
+* [Egykártyás számítógép – Raspberry Pi](pi-proximity.md)
+* [Egykártyás számítógép – virtuális eszköz](virtual-device-proximity.md)
 
-## Adatok a gyümölcsminőség-ellenőrzőhöz
+## A gyümölcsminőség-érzékelő által használt adatok
 
-A prototípus gyümölcsérzékelő több komponensből áll, amelyek egymással kommunikálnak.
+A gyümölcsérzékelő prototípusának több, egymással kommunikáló összetevője van.
 
-![A komponensek kommunikációja egymással](../../../../../translated_images/hu/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
+![Az egymással kommunikáló összetevők](../../../../../translated_images/hu/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Egy közelségérzékelő, amely méri a gyümölcs távolságát, és elküldi ezt az IoT Hubnak
-* A kamera vezérlésére szolgáló parancs az IoT Hubból érkezik a kamera eszközéhez
-* Az osztályozás eredményei az IoT Hubba kerülnek
-* Az éretlen gyümölcs jelzésére szolgáló LED vezérlésére szolgáló parancs az IoT Hubból érkezik az eszközhöz
+* Közelségérzékelő, amely megméri egy gyümölcsdarab távolságát, és elküldi az adatot az IoT Hubnak
+* Az IoT Hubtól a kamerás eszköznek érkező, kameravezérlő parancs
+* A képosztályozás eredményeinek elküldése az IoT Hubnak
+* Az IoT Hubtól a LED-es eszköznek érkező, a LED vezérlésére szolgáló parancs, amely az éretlen gyümölcsöt jelzi
 
-Jó, ha előre meghatározod ezeknek az üzeneteknek a struktúráját, mielőtt megépíted az alkalmazást.
+Érdemes előre meghatározni ezeknek az üzeneteknek a szerkezetét, még mielőtt megépíted az alkalmazást.
 
-> 💁 Szinte minden tapasztalt fejlesztő karrierje során töltött már órákat, napokat vagy akár heteket olyan hibák keresésével, amelyeket az okozott, hogy az elküldött adatok eltértek a vártaktól.
+> 💁 Szinte minden tapasztalt fejlesztő töltött már órákat, napokat vagy akár heteket olyan hibák felkutatásával, amelyeket az elküldött és az elvárt adatok közötti eltérések okoztak.
 
-Például - ha hőmérsékleti információkat küldesz, hogyan definiálnád a JSON-t? Lehetne egy mező, amelyet `temperature`-nek nevezel, vagy használhatnád a gyakori rövidítést, `temp`.
+Például ha hőmérsékleti adatokat küldesz, hogyan határoznád meg a JSON-formátumot? Lehetne egy `temperature`, vagy használhatnád a közismert rövidítést `temp`.
 
 ```json
 {
@@ -143,7 +144,7 @@ Például - ha hőmérsékleti információkat küldesz, hogyan definiálnád a 
 }
 ```
 
-szemben:
+ehhez képest:
 
 ```json
 {
@@ -151,60 +152,78 @@ szemben:
 }
 ```
 
-Figyelembe kell venned az egységeket is - a hőmérséklet °C-ban vagy °F-ban van? Ha fogyasztói eszközt használsz, és megváltoztatják a kijelző egységeit, biztosítanod kell, hogy a felhőbe küldött egységek következetesek maradjanak.
+A mértékegységeket is figyelembe kell venned – a hőmérséklet °C-ban vagy °F-ban van megadva? Ha egy fogyasztói eszközzel méred a hőmérsékletet, és a kijelzési mértékegység megváltozik, gondoskodnod kell arról, hogy a felhőbe küldött mértékegység változatlan maradjon.
 
-✅ Kutass utána: Hogyan okozott egységprobléma a 125 millió dolláros Mars Climate Orbiter összeomlását?
+✅ Nézz utána: Hogyan okozták a mértékegységekkel kapcsolatos problémák a $125 millió dolláros Mars Climate Orbiter lezuhanását?
 
-Gondolj a gyümölcsminőség-ellenőrző által küldött adatokra. Hogyan definiálnád az egyes üzeneteket? Hol elemeznéd az adatokat, és hoznál döntéseket arról, hogy milyen adatokat küldj?
+Gondold át, milyen adatokat küld a gyümölcsminőség-érzékelő. Hogyan határoznád meg az egyes üzeneteket? Hol elemeznéd az adatokat, és hol döntenéd el, milyen adatokat küldj el?
 
-Például - a közelségérzékelővel történő képosztályozás indítása. Az IoT-eszköz méri a távolságot, de hol történik a döntés?
-💁 Legyen tisztában azzal, hogy bizonyos hardverek nem működnek, ha egyszerre több alkalmazás próbál hozzáférni.
-### Több eszköz szimulálása egy mikrokontrolleren
+Például: a közelségérzékelővel indított képosztályozás. Az IoT-eszköz megméri a távolságot, de hol születik meg a döntés? Az eszköz dönti el, hogy a gyümölcs elég közel van-e, és üzenetet küld az IoT Hubnak az osztályozás elindításáról? Vagy elküldi a távolságméréseket, és az IoT Hubra bízza a döntést?
 
-Mikrokontrollereken nehezebb több eszközt szimulálni. Ellentétben az egykártyás számítógépekkel, nem lehet egyszerre több alkalmazást futtatni, minden különálló IoT eszköz logikáját egyetlen alkalmazásba kell integrálni.
+Az ilyen kérdésekre a válasz az, hogy „attól függ”. Minden felhasználási eset más, ezért IoT-fejlesztőként meg kell értened az épülő rendszert, annak használatát és az észlelt adatokat.
 
-Néhány javaslat, hogy megkönnyítsd ezt a folyamatot:
+* Ha a döntést az IoT Hub hozza meg, több távolságmérést kell elküldened.
+* Ha túl sok üzenetet küldesz, az növeli az IoT Hub költségét és az IoT-eszközök által igényelt sávszélességet (különösen egy több millió eszközzel működő üzemben). Ez az eszközöd működését is lelassíthatja.
+* Ha az eszközön hozod meg a döntést, lehetővé kell tenned az eszköz konfigurálását, hogy finomhangolhasd a gépet.
 
-* Hozz létre egy vagy több osztályt IoT eszközönként – például `DistanceSensor`, `ClassifierCamera`, `LEDController` nevű osztályokat. Mindegyiknek lehet saját `setup` és `loop` metódusa, amelyeket a fő `setup` és `loop` függvények hívnak meg.
-* Kezeld a parancsokat egy központi helyen, és irányítsd őket a megfelelő eszközosztályhoz, ahogy szükséges.
-* A fő `loop` függvényben figyelembe kell venned az egyes eszközök időzítését. Például, ha van egy eszközosztály, amelynek 10 másodpercenként kell feldolgoznia, és egy másik, amelynek 1 másodpercenként, akkor a fő `loop` függvényben használj 1 másodperces késleltetést. Minden `loop` hívás elindítja a releváns kódot az eszközhöz, amelynek másodpercenként kell feldolgoznia, és használj egy számlálót, amely minden ciklust számol, majd a másik eszközt akkor dolgozza fel, amikor a számláló eléri a 10-et (utána nullázd a számlálót).
+## Fejlesztői eszközök használata több IoT-eszköz szimulálására
 
-## Átállás a gyártásra
+A prototípus megépítéséhez az IoT-fejlesztőkészletednek több eszközként kell működnie: telemetriai adatokat kell küldenie, és parancsokra kell reagálnia.
 
-A prototípus képezi a végleges gyártási rendszer alapját. Néhány különbség, amikor a gyártásra váltasz:
+### Több IoT-eszköz szimulálása Raspberry Pi vagy virtuális IoT-hardver használatával
 
-* Strapabíró alkatrészek – olyan hardverek használata, amelyek ellenállnak a zajnak, hőnek, rezgésnek és stressznek egy gyárban.
-* Belső kommunikáció használata – néhány alkatrész közvetlenül kommunikál, elkerülve a felhőbe való ugrást, csak adatokat küldve a felhőbe tárolás céljából. Ennek módja a gyár beállításától függ, lehet közvetlen kommunikációval vagy az IoT szolgáltatás egy részének futtatásával az edge-en egy gateway eszköz segítségével.
-* Konfigurációs lehetőségek – minden gyár és felhasználási eset különböző, így a hardvernek konfigurálhatónak kell lennie. Például a közelségérzékelőnek különböző gyümölcsöket kell érzékelnie különböző távolságokon. Ahelyett, hogy a távolságot kódolnád a klasszifikáció aktiválásához, szeretnéd, ha ez konfigurálható lenne a felhőn keresztül, például egy eszköz iker segítségével.
-* Automatikus gyümölcseltávolítás – ahelyett, hogy egy LED jelezné, hogy a gyümölcs éretlen, automatikus eszközök eltávolítanák azt.
+Ha olyan egykártyás számítógépet használsz, mint a Raspberry Pi, egyszerre több alkalmazást is futtathatsz. Ez lehetővé teszi több IoT-eszköz szimulálását több alkalmazás létrehozásával, eszközönként egyet. Például minden eszközt külön Python-fájlként valósíthatsz meg, és külön terminál-munkamenetekben futtathatod őket.
 
-✅ Kutass egy kicsit: Milyen más módokon különböznek a gyártási eszközök a fejlesztői készletektől?
+> 💁 Ne feledd, hogy egyes hardverek nem működnek, ha egyszerre több alkalmazás használja őket.
+
+### Több eszköz szimulálása mikrokontrolleren
+
+Mikrokontrolleren bonyolultabb több eszközt szimulálni. Az egykártyás számítógépekkel ellentétben egyszerre nem futtathatsz több alkalmazást: az egyetlen alkalmazásba kell belefoglalnod az összes különálló IoT-eszköz összes logikáját.
+
+Az alábbi javaslatok megkönnyíthetik ezt a folyamatot:
+
+* Hozz létre egy vagy több osztályt minden IoT-eszközhöz – például ilyen nevű osztályokat `DistanceSensor`, `ClassifierCamera`, `LEDController`. Mindegyiknek lehet saját `setup` és `loop` metódusa, amelyeket a fő `setup` és `loop` függvényei hívnak meg.
+* Kezeld a parancsokat egyetlen helyen, és szükség szerint irányítsd őket a megfelelő eszközosztályhoz.
+* A fő `loop` függvényben figyelembe kell venned az egyes eszközök eltérő időzítését. Ha például van egy eszközosztályod, amelynek 10 másodpercenként kell feldolgoznia, és egy másik, amelynek másodpercenként, akkor a fő `loop` függvényben használj 1 másodperces késleltetést. Minden `loop` hívás elindítja a megfelelő kódot annál az eszköznél, amelynek másodpercenként kell feldolgoznia az adatokat. Számold a ciklusokat egy számlálóval, és a másik eszközt akkor dolgozd fel, amikor a számláló eléri a 10-et (majd ezután állítsd vissza a számlálót).
+
+## Áttérés az éles rendszerre
+
+A prototípus lesz a végleges éles rendszer alapja. Az éles rendszerre való áttéréskor többek között az alábbiak változhatnak:
+
+* Robusztus alkatrészek használata – olyan hardver alkalmazása, amelyet úgy terveztek, hogy ellenálljon a gyári zajnak, hőnek, rezgésnek és terhelésnek.
+* Belső kommunikáció használata – egyes komponensek közvetlenül kommunikálnának, így elkerülhető lenne a felhőn keresztüli továbbítás; csak a tárolandó adatokat küldenék a felhőbe. Ennek módja a gyár kialakításától függ: történhet közvetlen kommunikációval, vagy az IoT-szolgáltatás egy részének a peremhálózaton, egy átjáróeszközön való futtatásával.
+* Konfigurációs lehetőségek – minden gyár és felhasználási eset más, ezért a hardvernek konfigurálhatónak kell lennie. A közelségérzékelőnek például különböző távolságokban kellhet érzékelnie a különféle gyümölcsöket. Ahelyett, hogy kódba rögzítenéd azt a távolságot, amelynél elindul az osztályozás, konfigurálhatóvá tehetnéd azt a felhőn keresztül, például egy eszközikerpár használatával.
+* Automatizált gyümölcseltávolítás – az éretlen gyümölcsöt jelző LED helyett automatizált eszközök távolítanák el azt.
+
+✅ Nézz utána: Milyen más szempontokban különböznek az éles rendszer eszközei a fejlesztői készletektől?
 
 ---
 
 ## 🚀 Kihívás
 
-Ebben a leckében megtanultál néhány alapfogalmat arról, hogyan kell megtervezni egy IoT rendszert. Gondolj vissza az előző projektekre. Hogyan illeszkednek a fent bemutatott referenciaarchitektúrába?
+Ebben a leckében megismerkedtél néhány fogalommal, amelyekre szükséged van egy IoT-rendszer architektúrájának megtervezéséhez. Gondolj vissza az előző projektekre. Hogyan illeszkednek a fent bemutatott referencia-architektúrába?
 
-Válassz ki egyet az eddigi projektek közül, és gondold át egy bonyolultabb megoldás tervezését, amely több képességet hoz össze, mint amit a projektekben lefedtünk. Rajzold le az architektúrát, és gondold át az összes szükséges eszközt és szolgáltatást.
+Válassz ki egyet az eddigi projektek közül, és gondold át egy összetettebb megoldás megtervezését, amely a projektekben tárgyaltakon túl több képességet is egyesít. Rajzold meg az architektúrát, és gondold végig, milyen eszközökre és szolgáltatásokra lenne szükséged.
 
-Például – egy járműkövető eszköz, amely GPS-t kombinál szenzorokkal, hogy monitorozza például a hűtött teherautó hőmérsékletét, a motor be- és kikapcsolási idejét, valamint a sofőr személyazonosságát. Milyen eszközök és szolgáltatások szükségesek, milyen adatokat továbbítanak, és milyen biztonsági és adatvédelmi szempontokat kell figyelembe venni?
+Például egy járműkövető eszközre, amely a GPS-t olyan érzékelőkkel kombinálja, amelyek például egy hűtőkamion hőmérsékletét, a motor be- és kikapcsolásának időpontját, valamint a sofőr személyazonosságát figyelik. Milyen eszközök és szolgáltatások vesznek részt benne, milyen adatokat továbbítanak, és milyen biztonsági, illetve adatvédelmi szempontokat kell figyelembe venni?
 
-## Utólagos kvíz
+## Lecke utáni teszt
 
-[Utólagos kvíz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Lecke utáni teszt](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
 ## Áttekintés és önálló tanulás
 
-* Olvass többet az IoT architektúráról az [Azure IoT referenciaarchitektúra dokumentációjában a Microsoft Docs-on](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Olvass többet az eszköz ikrekről az [IoT Hub dokumentációjában a Microsoft Docs-on](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Olvass az OPC-UA-ról, egy gép-gép kommunikációs protokollról, amelyet az ipari automatizálásban használnak, az [OPC-UA Wikipedia oldalán](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Tudj meg többet az IoT-architektúráról a [Microsoft Docs Azure IoT referencia-architektúrájának dokumentációjában](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Tudj meg többet az eszközikerekről a következőben: [Az eszközikerekek megértése és használata az IoT Hubban – dokumentáció a Microsoft Docs webhelyén](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Olvass az OPC-UA-ról, az ipari automatizálásban használt gépek közötti kommunikációs protokollról a következő oldalon: [OPC-UA-oldal a Wikipédián](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Feladat
 
-[Építs egy gyümölcsminőség-érzékelőt](assignment.md)
+[Készíts gyümölcsminőség-érzékelőt](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

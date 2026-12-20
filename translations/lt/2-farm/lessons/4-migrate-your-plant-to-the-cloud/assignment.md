@@ -1,24 +1,26 @@
-# Sužinokite apie debesų paslaugas
+# Sužinokite apie debesijos paslaugas
 
 ## Instrukcijos
 
-Debesys, tokie kaip „Microsoft Azure“, siūlo daugiau nei tik nuomojamus skaičiavimo išteklius. Pagrindiniai debesų paslaugų tipai yra:
+Debesijos paslaugų teikėjai, pavyzdžiui, „Microsoft Azure“, siūlo ne tik nuomojamus skaičiavimo išteklius. Pagrindiniai debesijos paslaugų tipai:
 
 * Infrastruktūra kaip paslauga (IaaS)
 * Platforma kaip paslauga (PaaS)
-* Be serverio (Serverless)
+* Serverless
 * Programinė įranga kaip paslauga (SaaS)
 
-Sužinokite apie šiuos skirtingus paslaugų tipus, paaiškinkite, kas jie yra ir kuo jie skiriasi. Paaiškinkite, kurios paslaugos yra svarbios IoT kūrėjams.
+Sužinokite apie šiuos skirtingus paslaugų tipus ir paaiškinkite, kas jie yra ir kuo skiriasi. Paaiškinkite, kurie paslaugų tipai aktualūs daiktų interneto (IoT) kūrėjams.
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
-| ---------- | ------- | ---------- | ---------------- |
-| Paaiškinti skirtingas debesų paslaugas | Aiškiai paaiškino visus 4 paslaugų tipus | Sugebėjo paaiškinti 3 paslaugų tipus | Sugebėjo paaiškinti tik 1 arba 2 paslaugų tipus |
-| Paaiškinti, kuri paslauga svarbi IoT | Pateikė paaiškinimą, kurios paslaugos yra svarbios IoT kūrėjams ir kodėl | Pateikė paaiškinimą, kurios paslaugos yra svarbios IoT kūrėjams, bet nepaaiškino kodėl | Nepavyko paaiškinti, kurios paslaugos yra svarbios IoT kūrėjams |
+| Kriterijai | Puikiai | Patenkinamai | Reikia tobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Paaiškinti skirtingus debesijos paslaugų tipus | Aiškiai paaiškino visus 4 paslaugų tipus | Gebėjo paaiškinti 3 paslaugų tipus | Gebėjo paaiškinti tik 1 arba 2 paslaugų tipus |
+| Paaiškinti, kurie paslaugų tipai aktualūs IoT | Paaiškino, kurie paslaugų tipai aktualūs IoT kūrėjams ir kodėl | Paaiškino, kurie paslaugų tipai aktualūs IoT kūrėjams, bet nepaaiškino kodėl | Nesugebėjo paaiškinti, kurie paslaugų tipai aktualūs IoT kūrėjams |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

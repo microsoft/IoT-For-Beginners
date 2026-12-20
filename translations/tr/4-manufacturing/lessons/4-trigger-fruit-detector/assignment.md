@@ -1,23 +1,25 @@
-# Meyve Kalitesi Dedektörü Oluşturma
+# Meyve kalitesi algılayıcısı oluşturun
 
 ## Talimatlar
 
-Meyve kalitesi dedektörünü oluşturun!
+Meyve kalitesi algılayıcısını oluşturun!
 
-Şimdiye kadar öğrendiğiniz her şeyi kullanarak prototip bir meyve kalitesi dedektörü oluşturun. Yakınlık temelinde görüntü sınıflandırmayı tetiklemek için kenarda çalışan bir AI modeli kullanın, sınıflandırma sonuçlarını depolamada saklayın ve meyvenin olgunluğuna göre bir LED'i kontrol edin.
+Şimdiye kadar öğrendiğiniz her şeyi kullanarak prototip meyve kalitesi algılayıcısını oluşturun. Uçta çalışan bir yapay zeka modeliyle, yakınlığa bağlı olarak görüntü sınıflandırmasını tetikleyin; sınıflandırma sonuçlarını depolama alanına kaydedin ve meyvenin olgunluğuna bağlı olarak bir LED'i kontrol edin.
 
-Şimdiye kadar tüm derslerde yazdığınız kodları kullanarak bunu bir araya getirebilmelisiniz.
+Bunu, şimdiye kadarki derslerde daha önce yazdığınız kodları kullanarak bir araya getirebilmelisiniz.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriter | Örnek Düzey | Yeterli | Geliştirme Gerekiyor |
-| ------- | ----------- | ------- | -------------------- |
-| Tüm hizmetleri yapılandırma | IoT Hub, Azure işlevleri uygulaması ve Azure depolamasını kurmayı başardı | IoT Hub'ı kurmayı başardı, ancak Azure işlevleri uygulamasını veya Azure depolamasını kuramadı | Hiçbir internet IoT hizmetini kurmayı başaramadı |
-| Yakınlığı izleme ve bir nesne önceden tanımlanmış bir mesafeden daha yakın olduğunda IoT Hub'a veri gönderme ve bir komutla kamerayı tetikleme | Mesafeyi ölçmeyi, nesne yeterince yakın olduğunda IoT Hub'a bir mesaj göndermeyi ve kamerayı tetiklemek için bir komut göndermeyi başardı | Yakınlığı ölçmeyi ve IoT Hub'a veri göndermeyi başardı, ancak kameraya bir komut gönderemedi | Mesafeyi ölçmeyi ve IoT Hub'a mesaj göndermeyi veya bir komut tetiklemeyi başaramadı |
-| Bir görüntü yakalama, sınıflandırma ve sonuçları IoT Hub'a gönderme | Bir görüntü yakalamayı, kenar cihazı kullanarak sınıflandırmayı ve sonuçları IoT Hub'a göndermeyi başardı | Görüntüyü sınıflandırmayı başardı ancak kenar cihazı kullanmadı veya sonuçları IoT Hub'a gönderemedi | Bir görüntüyü sınıflandıramadı |
-| Sınıflandırma sonuçlarına bağlı olarak bir cihaza gönderilen bir komutla LED'i açma veya kapatma | Meyve olgunlaşmamışsa bir komutla LED'i açmayı başardı | Cihaza komut göndermeyi başardı ancak LED'i kontrol edemedi | LED'i kontrol etmek için bir komut göndermeyi başaramadı |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Tüm hizmetleri yapılandırın | IoT Hub, Azure Functions uygulaması ve Azure Storage'ı kurabildi | IoT Hub'ı kurabildi ancak Azure Functions uygulamasını veya Azure Storage'ı kuramadı | İnternet üzerinden hiçbir IoT hizmetini kuramadı |
+| Yakınlığı izleyin ve bir nesne önceden tanımlanmış bir mesafeden daha yakınsa verileri IoT Hub'a gönderip kamerayı bir komutla tetikleyin | Mesafeyi ölçebildi ve bir nesne yeterince yakındayken IoT Hub'a mesaj gönderebildi; ayrıca kamerayı tetiklemek için bir komut gönderebildi | Yakınlığı ölçüp IoT Hub'a gönderebildi ancak kameraya komut gönderemedi | Mesafeyi ölçüp IoT Hub'a mesaj gönderemedi veya bir komut tetikleyemedi  |
+| Bir görüntü yakalayın, sınıflandırın ve sonuçları IoT Hub'a gönderin | Bir görüntü yakalayabildi, uç cihaz kullanarak sınıflandırdı ve sonuçları IoT Hub'a gönderdi | Görüntüyü sınıflandırabildi ancak uç cihaz kullanmadı veya sonuçları IoT Hub'a gönderemedi | Bir görüntüyü sınıflandıramadı |
+| Bir cihaza gönderilen komutu kullanarak sınıflandırma sonuçlarına göre LED'i açın veya kapatın | Meyve olgunlaşmamışsa bir komutla LED'i açabildi | Komutu cihaza gönderebildi ancak LED'i kontrol edemedi | LED'i kontrol etmek için komut gönderemedi |
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belgenin kendi dilindeki hali, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

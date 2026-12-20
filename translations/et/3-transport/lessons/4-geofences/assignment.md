@@ -1,23 +1,25 @@
-# Teavituste saatmine Twilio abil
+# Saada teavitusi Twilio abil
 
 ## Juhised
 
-Seni olete oma koodis lihtsalt loginud kaugust geopiirist. Selles ülesandes peate lisama teavituse, kas tekstisõnumi või e-kirja, kui GPS-koordinaadid asuvad geopiiri sees.
+Seni oled oma koodis ainult geopiirini jääva kauguse logi kirja pannud. Selles ülesandes tuleb lisada teavitus — kas tekstsõnum või e-kiri — mis saadetakse siis, kui GPS-koordinaadid asuvad geotara sees.
 
-Azure Functions pakub mitmeid sidumisvõimalusi, sealhulgas kolmandate osapoolte teenustega nagu Twilio, mis on suhtlusplatvorm.
+Azure Functions pakub sidumisteks palju võimalusi, sealhulgas kolmandate osapoolte teenuseid, nagu suhtlusplatvorm Twilio.
 
-* Registreeruge tasuta kontole aadressil [Twilio.com](https://www.twilio.com)
-* Lugege dokumentatsiooni Azure Functions'i sidumise kohta Twilio SMS-iga [Microsofti dokumentatsiooni lehelt Twilio binding for Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lugege dokumentatsiooni Azure Functions'i sidumise kohta Twilio SendGridiga e-kirjade saatmiseks [Microsofti dokumentatsiooni lehelt Azure Functions SendGrid bindings](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
-* Lisage sidumine oma Functions rakendusele, et saada teavitus GPS-koordinaatide kohta, mis asuvad kas geopiiri sees või väljas - mitte mõlemal juhul.
+* Registreeru tasuta kontole aadressil [Twilio.com](https://www.twilio.com)
+* Loe dokumentatsiooni Azure Functionsi sidumise kohta Twilio SMS-iga lehelt [Microsofti dokumentatsiooni Azure Functionsi Twilio sidumise leht](https://docs.microsoft.com/azure/azure-functions/functions-bindings-twilio?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Loe dokumentatsiooni Azure Functionsi sidumise kohta Twilio SendGridiga e-kirjade saatmiseks lehelt [Microsofti dokumentatsiooni Azure Functionsi SendGridi sidumiste leht](https://docs.microsoft.com/azure/azure-functions/functions-bindings-sendgrid?WT.mc_id=academic-17441-jabenn&tabs=python).
+* Lisa sidumine oma Functionsi rakendusse, et saada teavitus GPS-koordinaatide paiknemisest geotara sees või sellest väljaspool — mitte mõlema kohta.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev | Piisav | Vajab parandamist |
-| ---------- | ------------ | ------ | ----------------- |
-| Funktsioonide sidumiste konfigureerimine ja e-kirja või SMS-i saamine | Oli võimeline konfigureerima funktsioonide sidumised ja saama e-kirja või SMS-i, kui koordinaadid olid geopiiri sees või väljas, kuid mitte mõlemal juhul | Oli võimeline sidumised konfigureerima, kuid ei suutnud e-kirja või SMS-i saata, või suutis saata ainult siis, kui koordinaadid olid nii sees kui ka väljas | Ei suutnud sidumisi konfigureerida ega e-kirja või SMS-i saata |
+| Kriteeriumid | Väga hea | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+| Functionsi sidumiste konfigureerimine ning e-kirja või SMS-i vastuvõtmine | Functionsi sidumisi õnnestus konfigureerida ning geotara sees või väljaspool asudes e-kiri või SMS vastu võtta, kuid mitte mõlemal juhul | Sidumisi õnnestus konfigureerida, kuid e-kirja või SMS-i ei õnnestunud saata või sai sõnumi saata ainult siis, kui koordinaadid olid nii geotara sees kui ka sellest väljaspool | Sidumisi ei õnnestunud konfigureerida ega e-kirja või SMS-i saata |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

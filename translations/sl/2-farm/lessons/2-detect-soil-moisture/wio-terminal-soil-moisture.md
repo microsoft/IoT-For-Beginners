@@ -1,81 +1,81 @@
-# Merjenje vlažnosti zemlje - Wio Terminal
+# Merjenje vlažnosti tal – Wio Terminal
 
-V tem delu lekcije boste na Wio Terminal dodali kapacitivni senzor za merjenje vlažnosti zemlje in odčitali vrednosti z njega.
+V tem delu lekcije boste na Wio Terminal priključili kapacitivni senzor vlažnosti tal in odčitali njegove vrednosti.
 
 ## Strojna oprema
 
-Wio Terminal potrebuje kapacitivni senzor za merjenje vlažnosti zemlje.
+Wio Terminal potrebuje kapacitivni senzor vlažnosti tal.
 
-Senzor, ki ga boste uporabili, je [Kapacitivni senzor za merjenje vlažnosti zemlje](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), ki meri vlažnost zemlje z zaznavanjem kapacitivnosti zemlje, lastnosti, ki se spreminja glede na vlažnost zemlje. Ko se vlažnost zemlje poveča, se napetost zmanjša.
+Uporabili boste [kapacitivni senzor vlažnosti tal](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), ki meri vlažnost tal z zaznavanjem kapacitivnosti tal, lastnosti, ki se spreminja z vlažnostjo tal. Ko se vlažnost tal povečuje, se napetost zmanjšuje.
 
-To je analogni senzor, zato se poveže na analogne pine na Wio Terminalu, pri čemer uporablja vgrajeni ADC za ustvarjanje vrednosti od 0 do 1.023.
+To je analogni senzor, zato ga priključite na analogne pine na Wio Terminalu. Vgrajeni ADC pretvori signal v vrednost od 0 do 1.023.
 
-### Povežite senzor za merjenje vlažnosti zemlje
+### Priključite senzor vlažnosti tal
 
-Grove senzor za merjenje vlažnosti zemlje se lahko poveže na konfigurabilni analogno/digitalni priključek Wio Terminala.
+Senzor vlažnosti tal Grove je mogoče priključiti na nastavljiva analogna/digitalna vrata Wio Terminala.
 
-#### Naloga - povežite senzor za merjenje vlažnosti zemlje
+#### Naloga – priključite senzor vlažnosti tal
 
-Povežite senzor za merjenje vlažnosti zemlje.
+Priključite senzor vlažnosti tal.
 
-![Grove senzor za merjenje vlažnosti zemlje](../../../../../translated_images/sl/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
+![Senzor vlažnosti tal Grove](../../../../../translated_images/sl/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. En konec Grove kabla vstavite v vtičnico na senzorju za merjenje vlažnosti zemlje. Kabel gre v vtičnico samo v eni smeri.
+1. En konec kabla Grove vstavite v vtičnico na senzorju vlažnosti tal. Vstaviti ga je mogoče samo v eni smeri.
 
-1. Ko je Wio Terminal odklopljen od računalnika ali drugega vira napajanja, povežite drugi konec Grove kabla z desno Grove vtičnico na Wio Terminalu, gledano s sprednje strani zaslona. To je vtičnica, ki je najbolj oddaljena od gumba za vklop.
+1. Ko je Wio Terminal odklopljen od računalnika ali drugega vira napajanja, drugi konec kabla Grove priključite v vtičnico Grove na desni strani Wio Terminala, če gledate zaslon. To je vtičnica, ki je najbolj oddaljena od gumba za vklop.
 
-![Grove senzor za merjenje vlažnosti zemlje povezan z desno vtičnico](../../../../../translated_images/sl/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Senzor vlažnosti tal Grove, priključen v desno vtičnico](../../../../../translated_images/sl/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Vstavite senzor za merjenje vlažnosti zemlje v zemljo. Na senzorju je označena 'najvišja linija pozicije' - bela črta čez senzor. Senzor vstavite do te črte, vendar ne čez njo.
+1. Senzor vlažnosti tal vstavite v zemljo. Na njem je »črta najvišje ravni« – bela črta, ki poteka čez senzor. Vstavite ga do te črte, vendar ne čeznjo.
 
-![Grove senzor za merjenje vlažnosti zemlje v zemlji](../../../../../translated_images/sl/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Senzor vlažnosti tal Grove v zemlji](../../../../../translated_images/sl/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Zdaj lahko Wio Terminal povežete z računalnikom.
+1. Zdaj lahko Wio Terminal priključite na računalnik.
 
-## Programiranje senzorja za merjenje vlažnosti zemlje
+## Programirajte senzor vlažnosti tal
 
-Wio Terminal je zdaj pripravljen za programiranje, da uporablja priključeni senzor za merjenje vlažnosti zemlje.
+Zdaj lahko Wio Terminal programirate za uporabo priključenega senzorja vlažnosti tal.
 
-### Naloga - programirajte senzor za merjenje vlažnosti zemlje
+### Naloga – programirajte senzor vlažnosti tal
 
 Programirajte napravo.
 
-1. Ustvarite povsem nov projekt za Wio Terminal z uporabo PlatformIO. Projekt poimenujte `soil-moisture-sensor`. Dodajte kodo v funkcijo `setup`, da konfigurirate serijski priključek.
+1. V PlatformIO ustvarite povsem nov projekt za Wio Terminal. Poimenujte ta projekt `soil-moisture-sensor`. Dodajte kodo v funkcijo `setup` za konfiguracijo serijskih vrat.
 
-    > ⚠️ Navodila za ustvarjanje projekta PlatformIO najdete v [projektu 1, lekcija 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project), če jih potrebujete.
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje projekta PlatformIO v projektu 1, lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Za ta senzor ni knjižnice, zato lahko berete z analognega pina z uporabo vgrajene Arduino funkcije [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/). Začnite tako, da konfigurirate analogni pin za vhod, da lahko berete vrednosti z njega, tako da v funkcijo `setup` dodate naslednje:
+1. Za ta senzor ni knjižnice, namesto tega lahko vrednosti odčitate z analognega pina z vgrajeno funkcijo Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) funkcijo. Najprej nastavite analogni pin kot vhod, da boste lahko odčitavali njegove vrednosti, tako da naslednjo kodo dodate v `setup` funkcijo.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    To nastavi pin `A0`, kombinirani analogno/digitalni pin, kot vhodni pin, s katerega lahko berete napetost.
+    S tem nastavite `A0` pin, kombinirani analogni/digitalni pin, kot vhodni pin, s katerega je mogoče odčitavati napetost.
 
-1. V funkcijo `loop` dodajte naslednjo kodo za branje napetosti s tega pina:
+1. V funkcijo dodajte naslednjo kodo `loop` za odčitavanje napetosti s tega pina:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Pod to kodo dodajte naslednjo kodo za izpis vrednosti na serijski priključek:
+1. Pod to kodo dodajte naslednjo kodo, da izpišete vrednost v serijska vrata:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Na koncu dodajte zakasnitev 10 sekund:
+1. Na koncu dodajte še 10-sekundni premor:
 
     ```cpp
     delay(10000);
     ```
 
-1. Sestavite in naložite kodo na Wio Terminal.
+1. Sestavite kodo in jo naložite v Wio Terminal.
 
-    > ⚠️ Navodila za ustvarjanje projekta PlatformIO najdete v [projektu 1, lekcija 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app), če jih potrebujete.
+    > ⚠️ Po potrebi si lahko ogledate [navodila za ustvarjanje projekta PlatformIO v projektu 1, lekciji 1](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Ko je koda naložena, lahko spremljate vlažnost zemlje z uporabo serijskega monitorja. Dodajte nekaj vode v zemljo ali odstranite senzor iz zemlje in opazujte spremembo vrednosti.
+1. Po nalaganju lahko vlažnost tal spremljate z nadzornikom serijskih vrat. Dodajte zemlji vodo ali odstranite senzor iz nje in opazujte spremembo vrednosti.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Programirajte napravo.
     Soil Moisture: 391
     ```
 
-    V zgornjem primeru izpisa lahko vidite, kako napetost pade, ko dodate vodo.
+    V zgornjem primeru izpisa lahko vidite, da napetost pade, ko dodajate vodo.
 
-> 💁 To kodo najdete v mapi [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal).
+> 💁 To kodo najdete v mapi [koda/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) .
 
-😀 Vaš program za senzor vlažnosti zemlje je bil uspešen!
+😀 Program za senzor vlažnosti tal je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

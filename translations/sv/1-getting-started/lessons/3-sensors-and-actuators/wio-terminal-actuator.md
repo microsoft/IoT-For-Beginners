@@ -1,12 +1,12 @@
-# Bygg en nattlampa - Wio Terminal
+# Bygg en nattlampa – Wio Terminal
 
-I den här delen av lektionen kommer du att lägga till en LED till din Wio Terminal och använda den för att skapa en nattlampa.
+I den här delen av lektionen lägger du till en lysdiod till din Wio Terminal och använder den för att skapa en nattlampa.
 
-## Hårdvara
+## Maskinvara
 
-Nattlampan behöver nu en aktuator.
+Nattlampan behöver nu ett ställdon.
 
-Aktuatoren är en **LED**, en [ljusemitterande diod](https://wikipedia.org/wiki/Light-emitting_diode) som avger ljus när ström flyter genom den. Detta är en digital aktuator som har två lägen: på och av. Att skicka ett värde på 1 tänder LED-lampan, och 0 släcker den. Detta är en extern Grove-aktuator som måste anslutas till Wio Terminal.
+Ställdonet är en **lysdiod**, en [lysdiod](https://wikipedia.org/wiki/Light-emitting_diode) som avger ljus när ström går igenom den. Det här är ett digitalt ställdon med två lägen: på och av. Om du skickar värdet 1 tänds lysdioden, och om du skickar 0 släcks den. Det här är ett externt Grove-ställdon som måste anslutas till Wio Terminal.
 
 Logiken för nattlampan i pseudokod är:
 
@@ -18,53 +18,53 @@ Otherwise
     Turn the LED off
 ```
 
-### Anslut LED-lampan
+### Anslut lysdioden
 
-Grove LED kommer som en modul med ett urval av LED-lampor, vilket gör att du kan välja färg.
+Grove-lysdioden levereras som en modul med flera lysdioder att välja mellan, så att du kan välja färg.
 
-#### Uppgift - anslut LED-lampan
+#### Uppgift – anslut lysdioden
 
-Anslut LED-lampan.
+Anslut lysdioden.
 
-![En Grove LED](../../../../../translated_images/sv/grove-led.6c853be93f473cf2.webp)
+![En Grove-lysdiod](../../../../../translated_images/sv/grove-led.6c853be93f473cf2.webp)
 
-1. Välj din favorit-LED och sätt in benen i de två hålen på LED-modulen.
+1. Välj din favoritlysdiod och sätt in dess ben i de två hålen på lysdiodmodulen.
 
-    LED-lampor är ljusemitterande dioder, och dioder är elektroniska komponenter som bara kan leda ström i en riktning. Detta innebär att LED-lampan måste anslutas åt rätt håll, annars fungerar den inte.
+    Lysdioder är dioder som avger ljus, och dioder är elektroniska komponenter som bara kan leda ström åt ett håll. Det betyder att lysdioden måste anslutas åt rätt håll, annars fungerar den inte.
 
-    Ett av benen på LED-lampan är den positiva pinnen, det andra är den negativa pinnen. LED-lampan är inte helt rund och är något plattare på ena sidan. Den något plattare sidan är den negativa pinnen. När du ansluter LED-lampan till modulen, se till att pinnen vid den rundade sidan är ansluten till sockeln märkt **+** på utsidan av modulen, och den plattare sidan är ansluten till sockeln närmare mitten av modulen.
+    Ett av lysdiodens ben är den positiva polen och det andra är den negativa polen. Lysdioden är inte helt rund, utan är något plattare på ena sidan. Den något plattare sidan är den negativa polen. När du ansluter lysdioden till modulen ska du se till att benet vid den rundade sidan ansluts till uttaget märkt **+** på modulens utsida, och att den plattare sidan ansluts till uttaget närmare mitten av modulen.
 
-1. LED-modulen har en vridknapp som gör att du kan justera ljusstyrkan. Vrid denna helt uppåt till att börja med genom att rotera den moturs så långt det går med en liten stjärnskruvmejsel.
+1. Lysdiodmodulen har en vridknapp som låter dig reglera ljusstyrkan. Vrid den helt upp till att börja med genom att vrida den så långt det går moturs med en liten stjärnskruvmejsel.
 
-1. Sätt in ena änden av en Grove-kabel i sockeln på LED-modulen. Den går bara in på ett sätt.
+1. Sätt in ena änden av en Grove-kabel i uttaget på lysdiodmodulen. Den går bara att sätta in åt ett håll.
 
-1. Med Wio Terminal frånkopplad från din dator eller annan strömkälla, anslut den andra änden av Grove-kabeln till den högra Grove-sockeln på Wio Terminal när du tittar på skärmen. Detta är sockeln längst bort från strömknappen.
+1. Koppla bort Wio Terminal från datorn eller någon annan strömkälla och anslut den andra änden av Grove-kabeln till Grove-uttaget på höger sida av Wio Terminal när du tittar på skärmen. Det är uttaget längst bort från strömknappen.
 
-    > 💁 Den högra Grove-sockeln kan användas med analoga eller digitala sensorer och aktuatorer. Den vänstra sockeln är för I2C och digitala sensorer och aktuatorer endast. C kommer att behandlas i en senare lektion.
+    > 💁 Grove-uttaget till höger kan användas med analoga eller digitala sensorer och ställdon. Uttaget till vänster är endast avsett för I<sup>2</sup>C- och digitala sensorer och ställdon. I<sup>2</sup>C behandlas i en senare lektion.
 
-![Grove LED ansluten till den högra sockeln](../../../../../translated_images/sv/wio-led.265a1897e72d7f21.webp)
+![Grove-lysdioden ansluten till uttaget på höger sida](../../../../../translated_images/sv/wio-led.265a1897e72d7f21.webp)
 
 ## Programmera nattlampan
 
-Nattlampan kan nu programmeras med hjälp av den inbyggda ljussensorn och Grove LED.
+Nu kan nattlampan programmeras med den inbyggda ljussensorn och Grove-lysdioden.
 
-### Uppgift - programmera nattlampan
+### Uppgift – programmera nattlampan
 
 Programmera nattlampan.
 
-1. Öppna nattlampsprojektet i VS Code som du skapade i den föregående delen av denna uppgift.
+1. Öppna nattlampsprojektet i VS Code som du skapade i föregående del av uppgiften
 
-1. Lägg till följande rad längst ner i `setup`-funktionen:
+1. Lägg till följande rad längst ned i `setup` funktionen:
 
     ```cpp
     pinMode(D0, OUTPUT);
     ```
 
-    Denna rad konfigurerar pinnen som används för att kommunicera med LED-lampan via Grove-porten.
+    Den här raden konfigurerar den pinne som används för att kommunicera med lysdioden via Grove-porten.
 
-    `D0`-pinnen är den digitala pinnen för den högra Grove-sockeln. Denna pinne är inställd på `OUTPUT`, vilket innebär att den är ansluten till en aktuator och data kommer att skrivas till pinnen.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Lägg till följande kod omedelbart före `delay` i loop-funktionen:
+1. Lägg till följande kod direkt före `delay` i loop-funktionen:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Programmera nattlampan.
     }
     ```
 
-    Denna kod kontrollerar `light`-värdet. Om detta är mindre än 300 skickas ett `HIGH`-värde till den digitala pinnen `D0`. Detta `HIGH` är ett värde på 1, vilket tänder LED-lampan. Om ljuset är större än eller lika med 300 skickas ett `LOW`-värde på 0 till pinnen, vilket släcker LED-lampan.
+    Den här koden kontrollerar `light` värdet. Om det är mindre än 300 skickar den ett `HIGH` värde till den `D0` digitala pinnen. Detta `HIGH` är värdet 1, vilket tänder lysdioden. Om ljusnivån är större än eller lika med 300 skickas värdet `LOW` 0 till pinnen, vilket släcker lysdioden.
 
-    > 💁 När digitala värden skickas till aktuatorer är ett LOW-värde 0V, och ett HIGH-värde är den maximala spänningen för enheten. För Wio Terminal är den höga spänningen 3,3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Anslut Wio Terminal till din dator igen och ladda upp den nya koden som du gjorde tidigare.
+1. Anslut Wio Terminal till datorn igen och ladda upp den nya koden på samma sätt som tidigare.
 
-1. Anslut Serial Monitor. Ljusstyrkevärden kommer att visas i terminalen.
+1. Anslut Serial Monitor. Ljusvärden visas i terminalen.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Programmera nattlampan.
     Light value: 344
     ```
 
-1. Täck över och avtäcka ljussensorn. Notera hur LED-lampan tänds om ljusnivån är 300 eller mindre, och släcks när ljusnivån är större än 300.
+1. Täck över och frilägg ljussensorn. Lägg märke till att lysdioden tänds när ljusnivån är 300 eller lägre och släcks när ljusnivån är högre än 300.
 
-![LED-lampan ansluten till Wio tänds och släcks när ljusnivån ändras](../../../../../images/wio-running-assignment-1-1.gif)
+![Lysdioden ansluten till Wio Terminal tänds och släcks när ljusnivån ändras](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Du kan hitta denna kod i [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal)-mappen.
+> 💁 Du hittar den här koden i mappen [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) mappen.
 
-😀 Ditt nattlampsprogram blev en framgång!
+😀 Programmet för nattlampan fungerade!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

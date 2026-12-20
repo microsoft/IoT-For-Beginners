@@ -1,27 +1,29 @@
-# Potrošniška IoT - izdelajte pametnega glasovnega asistenta
+# Potrošniški IoT – izdelava pametnega glasovnega pomočnika
 
-Hrana je bila pridelana, odpeljana v predelovalni obrat, razvrščena glede na kakovost, prodana v trgovini in zdaj je čas za kuhanje! Eden ključnih pripomočkov v vsaki kuhinji je časovnik. Sprva so bili to peščene ure - vaša hrana je bila pripravljena, ko je ves pesek stekel v spodnjo bučko. Nato so postali mehanski, nato električni.
+Hrana je bila pridelana, prepeljana v predelovalni obrat, razvrščena po kakovosti in prodana v trgovini, zdaj pa je čas za kuhanje! Eden od ključnih pripomočkov v vsaki kuhinji je časovnik. Sprva so za to uporabljali peščene ure – hrana je bila kuhana, ko se je ves pesek presul v spodnjo bučko. Nato so prišli urni mehanizmi, za njimi pa električni časovniki.
 
-Najbolj sodobne različice so zdaj del naših pametnih naprav. V kuhinjah po vsem svetu boste slišali kuharje, ki kričijo "Hej Siri - nastavi časovnik za 10 minut" ali "Alexa - prekliči moj časovnik za kruh". Ni vam več treba hoditi nazaj v kuhinjo, da preverite časovnik, to lahko storite s telefonom ali z glasovnim ukazom iz drugega konca sobe.
+Najnovejše različice so zdaj del naših pametnih naprav. V kuhinjah domov po vsem svetu lahko slišite kuharje, ki kličejo: »Hej, Siri – nastavi časovnik na 10 minut« ali »Alexa – prekliči časovnik za kruh«. Ni se vam več treba vrniti v kuhinjo in preveriti časovnika; to lahko storite s telefonom ali pa zakličete čez sobo.
 
-V teh 4 lekcijah se boste naučili, kako izdelati pametni časovnik, ki uporablja umetno inteligenco za prepoznavanje vašega glasu, razumevanje vaših zahtev in podajanje informacij o vašem časovniku. Dodali boste tudi podporo za več jezikov.
+V teh štirih lekcijah se boste naučili izdelati pametni časovnik, ki z umetno inteligenco prepoznava vaš glas, razume, kaj želite, in vam odgovori z informacijami o časovniku. Dodali boste tudi podporo za več jezikov.
 
-> ⚠️ Delo z govorom in podatki iz mikrofona porabi veliko pomnilnika, kar pomeni, da je enostavno doseči omejitve na mikrokrmilnikih. Projekt tukaj se izogne tem težavam, vendar bodite pozorni, da so laboratoriji z Wio Terminalom kompleksni in lahko zahtevajo več časa kot drugi laboratoriji v tem učnem načrtu.
+> ⚠️ Delo z govorom in podatki iz mikrofona zahteva veliko pomnilnika, zato lahko hitro dosežete omejitve mikrokrmilnikov. Ta projekt se tem težavam izogne, vendar upoštevajte, da so vaje z napravo Wio Terminal zapletene in lahko vzamejo več časa kot druge vaje v tem učnem načrtu.
 
-> 💁 Te lekcije bodo uporabljale nekatere oblačne vire. Če ne dokončate vseh lekcij v tem projektu, poskrbite, da [počistite svoj projekt](../clean-up.md).
+> 💁 Pri teh lekcijah boste uporabljali nekatere vire v oblaku. Če ne boste opravili vseh lekcij v tem projektu, poskrbite, da boste [počistili svoj projekt](../clean-up.md).
 
 ## Teme
 
-1. [Prepoznajte govor z IoT napravo](./lessons/1-speech-recognition/README.md)
+1. [Prepoznavanje govora z napravo IoT](./lessons/1-speech-recognition/README.md)
 1. [Razumevanje jezika](./lessons/2-language-understanding/README.md)
-1. [Nastavite časovnik in podajte glasovne povratne informacije](./lessons/3-spoken-feedback/README.md)
+1. [Nastavitev časovnika in glasovni odziv](./lessons/3-spoken-feedback/README.md)
 1. [Podpora za več jezikov](./lessons/4-multiple-language-support/README.md)
 
 ## Zasluge
 
-Vse lekcije so bile napisane z ♥️ avtorja [Jim Bennett](https://GitHub.com/JimBobBennett)
+Vse lekcije je z ♥️ napisal [Jim Bennett](https://GitHub.com/JimBobBennett)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za strojno prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo strokovno človeško prevajanje. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

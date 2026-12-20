@@ -1,64 +1,64 @@
-# Virtualus vieno plokštės kompiuteris
+# Virtualus vienos plokštės kompiuteris
 
-Užuot pirkę IoT įrenginį kartu su jutikliais ir aktuatoriais, galite naudoti savo kompiuterį, kad simuliuotumėte IoT techninę įrangą. [CounterFit projektas](https://github.com/CounterFit-IoT/CounterFit) leidžia paleisti programą lokaliai, kuri simuliuoja IoT techninę įrangą, tokią kaip jutikliai ir aktuatoriai, ir pasiekti juos iš vietinio Python kodo, parašyto taip pat, kaip rašytumėte kodą Raspberry Pi naudojant fizinę techninę įrangą.
+Užuot pirkę daiktų interneto įrenginį kartu su jutikliais ir vykdikliais, galite naudoti kompiuterį daiktų interneto aparatinei įrangai imituoti. Projektas [CounterFit](https://github.com/CounterFit-IoT/CounterFit) leidžia vietoje paleisti programą, kuri imituoja daiktų interneto aparatinę įrangą, pavyzdžiui, jutiklius ir vykdiklius, ir pasiekti jutiklius bei vykdiklius iš vietinio Python kodo, parašyto taip pat, kaip kodas, kurį rašytumėte naudodami fizinę aparatinę įrangą su Raspberry Pi.
 
-## Paruošimas
+## Parengimas
 
-Norėdami naudoti CounterFit, turėsite įdiegti nemokamą programinę įrangą savo kompiuteryje.
+Norėdami naudoti CounterFit, turėsite kompiuteryje įdiegti nemokamą programinę įrangą.
 
 ### Užduotis
 
 Įdiekite reikiamą programinę įrangą.
 
-1. Įdiekite Python. Instrukcijas, kaip įdiegti naujausią Python versiją, rasite [Python atsisiuntimų puslapyje](https://www.python.org/downloads/).
+1. Įdiekite Python. Instrukcijas rasite [Python atsisiuntimų puslapyje](https://www.python.org/downloads/) kaip įdiegti naujausią Python versiją.
 
-1. Įdiekite Visual Studio Code (VS Code). Tai redaktorius, kurį naudosite rašydami virtualaus įrenginio kodą Python kalba. Instrukcijas, kaip įdiegti VS Code, rasite [VS Code dokumentacijoje](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn).
+1. Įdiekite Visual Studio Code (VS Code). Tai redaktorius, kurį naudosite virtualaus įrenginio kodui Python kalba rašyti. Instrukcijas rasite [VS Code dokumentacijoje](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) kaip įdiegti VS Code.
 
-    > 💁 Galite naudoti bet kurį Python IDE ar redaktorių, jei turite mėgstamą įrankį, tačiau pamokose bus pateiktos instrukcijos, pagrįstos VS Code naudojimu.
+    > 💁 Jei turite mėgstamą įrankį, šioms pamokoms galite naudoti bet kurią Python IDE arba redaktorių, tačiau instrukcijos bus pateikiamos darant prielaidą, kad naudojate VS Code.
 
-1. Įdiekite VS Code Pylance plėtinį. Tai VS Code plėtinys, kuris suteikia Python kalbos palaikymą. Instrukcijas, kaip įdiegti šį plėtinį VS Code, rasite [Pylance plėtinio dokumentacijoje](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance).
+1. Įdiekite VS Code skirtą Pylance plėtinį. Šis VS Code plėtinys suteikia Python kalbos palaikymą. Instrukcijas rasite [Pylance plėtinio dokumentacijoje](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) kaip įdiegti šį plėtinį VS Code.
 
-Instrukcijos, kaip įdiegti ir sukonfigūruoti CounterFit programą, bus pateiktos atitinkamu metu užduočių instrukcijose, nes ji įdiegiama kiekvienam projektui atskirai.
+CounterFit programos diegimo ir konfigūravimo instrukcijos bus pateiktos reikiamu metu užduotyje, nes ji diegiama kiekvienam projektui atskirai.
 
-## Sveikas pasauli!
+## Sveikas, pasauli
 
-Pradėjus naudoti naują programavimo kalbą ar technologiją, tradiciškai sukuriama „Sveikas pasauli!“ programa – nedidelė programa, kuri išveda tekstą, pvz., `"Sveikas pasauli!"`, kad parodytų, jog visi įrankiai yra tinkamai sukonfigūruoti.
+Pradedant naudoti naują programavimo kalbą ar technologiją įprasta sukurti programą „Hello World“ – nedidelę programą, kuri pateikia, pavyzdžiui, tekstą `"Hello World"` ir taip parodo, kad visi įrankiai tinkamai sukonfigūruoti.
 
-„Sveikas pasauli!“ programa virtualiai IoT techninei įrangai užtikrins, kad Python ir Visual Studio Code būtų tinkamai įdiegti. Ji taip pat prisijungs prie CounterFit, kad galėtų naudoti virtualius IoT jutiklius ir aktuatorius. Ji nenaudos jokios techninės įrangos, tiesiog prisijungs, kad įrodytų, jog viskas veikia.
+Virtualios daiktų interneto aparatinės įrangos programa „Hello World“ padės įsitikinti, kad Python ir Visual Studio Code įdiegti tinkamai. Ji taip pat prisijungs prie CounterFit virtualių daiktų interneto jutiklių ir vykdiklių. Ji nenaudos jokios aparatinės įrangos – tik prisijungs ir patikrins, ar viskas veikia.
 
-Ši programa bus aplanke, pavadintame `nightlight`, ir ji bus naudojama su skirtingu kodu vėlesnėse šios užduoties dalyse, kad būtų sukurta naktinė lemputė.
+Ši programa bus aplanke, pavadintame `nightlight`, o vėlesnėse šios užduoties dalyse tas pats aplankas bus naudojamas su kitu kodu naktinės lemputės programai kurti.
 
-### Konfigūruokite Python virtualią aplinką
+### Sukonfigūruokite Python virtualiąją aplinką
 
-Viena iš galingų Python funkcijų yra galimybė įdiegti [Pip paketus](https://pypi.org) – tai kitų žmonių parašyti ir internete publikuoti kodų paketai. Galite įdiegti Pip paketą savo kompiuteryje vienu komandu ir naudoti tą paketą savo kode. Naudosite Pip, kad įdiegtumėte paketą, skirtą bendrauti su CounterFit.
+Viena iš galingų Python funkcijų – galimybė įdiegti [Pip paketus](https://pypi.org) – tai kitų žmonių parašyti ir internete paskelbti kodo paketai. Pip paketą kompiuteryje galite įdiegti viena komanda, o tada naudoti jį savo kode. Naudosite Pip, kad įdiegtumėte paketą, skirtą ryšiui su CounterFit užmegzti.
 
-Pagal numatymą, kai įdiegiate paketą, jis tampa prieinamas visur jūsų kompiuteryje, ir tai gali sukelti problemų su paketų versijomis – pavyzdžiui, viena programa priklauso nuo vienos paketo versijos, kuri sugenda, kai įdiegiate naują versiją kitai programai. Norėdami išspręsti šią problemą, galite naudoti [Python virtualią aplinką](https://docs.python.org/3/library/venv.html), iš esmės Python kopiją dedikuotame aplanke, ir kai įdiegiate Pip paketus, jie įdiegiami tik tame aplanke.
+Pagal numatytuosius nustatymus įdiegtas paketas pasiekiamas visame kompiuteryje, todėl gali kilti problemų dėl paketų versijų – pavyzdžiui, viena programa gali priklausyti nuo tam tikros paketo versijos, kuri nustoja veikti įdiegus naujesnę versiją kitai programai. Norėdami išvengti šios problemos, galite naudoti [Python virtualiąją aplinką](https://docs.python.org/3/library/venv.html), t. y. atskirame aplanke esančią Python kopiją. Įdiegti Pip paketai bus įrašomi tik į tą aplanką.
 
-> 💁 Jei naudojate Raspberry Pi, tuomet nesukūrėte virtualios aplinkos tam įrenginiui valdyti Pip paketus, vietoj to naudojate globalius paketus, nes Grove paketai yra įdiegti globaliai per diegimo scenarijų.
+> 💁 Jei naudojate Raspberry Pi, šiame įrenginyje nesukūrėte virtualiosios aplinkos Pip paketams tvarkyti. Vietoj to naudojate visuotinius paketus, nes Grove paketus diegimo scenarijus įdiegia visuotinai.
 
-#### Užduotis – konfigūruokite Python virtualią aplinką
+#### Užduotis – sukonfigūruokite Python virtualiąją aplinką
 
-Konfigūruokite Python virtualią aplinką ir įdiekite Pip paketus, skirtus CounterFit.
+Sukonfigūruokite Python virtualiąją aplinką ir įdiekite CounterFit skirtus Pip paketus.
 
-1. Terminale arba komandų eilutėje paleiskite šiuos veiksmus pasirinktoje vietoje, kad sukurtumėte ir pereitumėte į naują katalogą:
+1. Terminale arba komandinėje eilutėje pasirinktoje vietoje paleiskite šią komandą, kad sukurtumėte naują aplanką ir pereitumėte į jį:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Dabar paleiskite šiuos veiksmus, kad sukurtumėte virtualią aplinką `.venv` aplanke:
+1. Tada paleiskite šią komandą, kad aplanke `.venv` sukurtumėte virtualiąją aplinką
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Turite aiškiai nurodyti `python3`, kad sukurtumėte virtualią aplinką, jei turite įdiegtą Python 2 be Python 3 (naujausia versija). Jei turite įdiegtą Python 2, tada paleidus `python` bus naudojamas Python 2 vietoj Python 3.
+    > 💁 Būtinai iškvieskite `python3` ir taip sukurkite virtualiąją aplinką, net jei kartu su Python 3 esate įdiegę Python 2 (naujausią versiją). Jei esate įdiegę Python2, iškvietus `python` bus naudojamas Python 2, o ne Python 3
 
-1. Aktyvuokite virtualią aplinką:
+1. Suaktyvinkite virtualiąją aplinką:
 
     * Windows sistemoje:
-        * Jei naudojate Command Prompt arba Command Prompt per Windows Terminal, paleiskite:
+        * Jei naudojate komandų eilutę arba komandų eilutę per Windows Terminal, paleiskite:
 
             ```cmd
             .venv\Scripts\activate.bat
@@ -70,40 +70,40 @@ Konfigūruokite Python virtualią aplinką ir įdiekite Pip paketus, skirtus Cou
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Jei gaunate klaidą apie tai, kad scenarijų paleidimas yra išjungtas šioje sistemoje, turėsite įjungti scenarijų paleidimą nustatydami tinkamą vykdymo politiką. Tai galite padaryti paleisdami PowerShell kaip administratorius, tada paleisdami šią komandą:
+            > Jei gaunate klaidą, kad šioje sistemoje scenarijų vykdymas išjungtas, turėsite leisti vykdyti scenarijus nustatydami tinkamą vykdymo strategiją. Tai galite padaryti paleidę PowerShell administratoriaus teisėmis ir įvykdę šią komandą:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Patvirtinimui įveskite `Y`. Tada iš naujo paleiskite PowerShell ir bandykite dar kartą.
+            Įveskite `Y` kai būsite paprašyti patvirtinti. Tada iš naujo paleiskite PowerShell ir bandykite dar kartą.
 
-            Jei reikia, vėliau galite atstatyti šią vykdymo politiką. Daugiau apie tai galite perskaityti [Microsoft Docs puslapyje apie vykdymo politiką](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * macOS arba Linux sistemoje paleiskite:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Šios komandos turėtų būti paleistos iš tos pačios vietos, kur paleidote komandą, kad sukurtumėte virtualią aplinką. Jums niekada nereikės pereiti į `.venv` aplanką, visada turėtumėte paleisti aktyvavimo komandą ir bet kokias komandas, skirtas paketų įdiegimui ar kodo paleidimui, iš aplanko, kuriame buvote, kai sukūrėte virtualią aplinką.
+    > 💁 Šias komandas reikia paleisti toje pačioje vietoje, kurioje vykdėte virtualiosios aplinkos kūrimo komandą. Niekada nereikės pereiti į aplanką `.venv` , komandos aktyvinimui ir bet kurioms paketų diegimo ar kodo vykdymo komandoms visada naudokite aplanką, kuriame sukūrėte virtualiąją aplinką.
 
-1. Kai virtuali aplinka bus aktyvuota, numatytoji `python` komanda paleis Python versiją, kuri buvo naudojama kuriant virtualią aplinką. Paleiskite šią komandą, kad gautumėte versiją:
+1. Suaktyvinus virtualiąją aplinką, numatytoji komanda `python` paleis Python versiją, kuri buvo naudojama virtualiajai aplinkai sukurti. Norėdami sužinoti versiją, paleiskite:
 
     ```sh
     python --version
     ```
 
-    Rezultate turėtų būti:
+    Išvestyje turėtų būti:
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 Jūsų Python versija gali būti kitokia – jei ji yra 3.6 ar naujesnė, viskas gerai. Jei ne, ištrinkite šį aplanką, įdiekite naujesnę Python versiją ir bandykite dar kartą.
+    > 💁 Jūsų Python versija gali skirtis – svarbu, kad ji būtų 3.6 arba naujesnė. Jei taip nėra, panaikinkite šį aplanką, įdiekite naujesnę Python versiją ir bandykite dar kartą.
 
-1. Paleiskite šias komandas, kad įdiegtumėte Pip paketus, skirtus CounterFit. Šie paketai apima pagrindinę CounterFit programą, taip pat Grove techninės įrangos šimus. Šimai leidžia rašyti kodą taip, tarsi programuotumėte naudodami fizinius jutiklius ir aktuatorius iš Grove ekosistemos, bet prijungtus prie virtualių IoT įrenginių.
+1. Paleiskite šias komandas, kad įdiegtumėte CounterFit skirtus Pip paketus. Šiuose paketuose yra pagrindinė CounterFit programa ir Grove aparatinės įrangos tarpiniai sluoksniai. Jie leidžia rašyti kodą taip, tarsi programuotumėte naudodami fizinius Grove ekosistemos jutiklius ir vykdiklius, tačiau prijungtus prie virtualių daiktų interneto įrenginių.
 
     ```sh
     pip install CounterFit
@@ -111,17 +111,17 @@ Konfigūruokite Python virtualią aplinką ir įdiekite Pip paketus, skirtus Cou
     pip install counterfit-shims-grove
     ```
 
-    Šie Pip paketai bus įdiegti tik virtualioje aplinkoje ir nebus prieinami už jos ribų.
+    Šie Pip paketai bus įdiegti tik virtualiojoje aplinkoje ir už jos ribų nebus pasiekiami.
 
-### Parašykite kodą
+### Rašykite kodą
 
-Kai Python virtuali aplinka bus paruošta, galite parašyti kodą „Sveikas pasauli!“ programai.
+Parengę Python virtualiąją aplinką galite parašyti programos „Hello World“ kodą
 
 #### Užduotis – parašykite kodą
 
-Sukurkite Python programą, kuri išveda `"Sveikas pasauli!"` į konsolę.
+Sukurkite Python programą, kuri konsolėje išvestų `"Hello World"` .
 
-1. Terminale arba komandų eilutėje paleiskite šiuos veiksmus virtualioje aplinkoje, kad sukurtumėte Python failą, pavadintą `app.py`:
+1. Terminale arba komandinėje eilutėje virtualiosios aplinkos viduje paleiskite šią komandą, kad sukurtumėte Python failą, pavadintą `app.py`:
 
     * Windows sistemoje paleiskite:
 
@@ -141,96 +141,98 @@ Sukurkite Python programą, kuri išveda `"Sveikas pasauli!"` į konsolę.
     code .
     ```
 
-    > 💁 Jei jūsų terminalas macOS sistemoje grąžina `command not found`, tai reiškia, kad VS Code nebuvo pridėtas prie jūsų PATH. Galite pridėti VS Code prie PATH, vadovaudamiesi instrukcijomis [VS Code dokumentacijos skyriuje apie paleidimą iš komandų eilutės](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) ir paleisti komandą vėliau. VS Code pagal numatymą pridedamas prie PATH Windows ir Linux sistemose.
+    > 💁 Jei terminale rodoma `command not found` macOS sistemoje, tai reiškia, kad VS Code neįtrauktas į PATH. Galite įtraukti VS Code į PATH vadovaudamiesi instrukcijomis, pateiktomis [VS Code dokumentacijos skiltyje „Paleidimas iš komandinės eilutės“](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) ir po to paleisdami komandą. Windows ir Linux sistemoje VS Code pagal numatytuosius nustatymus įtraukiamas į PATH.
 
-1. Kai VS Code paleidžiamas, jis aktyvuoja Python virtualią aplinką. Pasirinkta virtuali aplinka bus rodoma apatiniame būsenos juostoje:
+1. Paleidus VS Code, bus suaktyvinta Python virtualioji aplinka. Pasirinkta virtualioji aplinka rodoma apatinėje būsenos juostoje:
 
-    ![VS Code rodoma pasirinkta virtuali aplinka](../../../../../translated_images/lt/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code su pasirinkta virtualiąja aplinka](../../../../../translated_images/lt/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Jei VS Code terminalas jau veikia, kai VS Code paleidžiamas, jis neturės aktyvuotos virtualios aplinkos. Lengviausias būdas yra uždaryti terminalą naudojant **Kill the active terminal instance** mygtuką:
+1. Jei paleidžiant VS Code jo terminalas jau veikia, virtualioji aplinka jame nebus suaktyvinta. Paprasčiausia uždaryti terminalą paspaudus mygtuką **Uždaryti aktyvų terminalo egzempliorių** :
 
-    ![VS Code Kill the active terminal instance mygtukas](../../../../../translated_images/lt/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Code mygtukas „Uždaryti aktyvų terminalo egzempliorių“](../../../../../translated_images/lt/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Galite pasakyti, ar terminalas turi aktyvuotą virtualią aplinką, nes terminalo raginime bus virtualios aplinkos pavadinimas kaip prefiksas. Pavyzdžiui, tai gali būti:
+    Ar virtualioji aplinka suaktyvinta terminale, galite spręsti iš virtualiosios aplinkos pavadinimo, kuris pateikiamas terminalo eilutės pradžioje. Pavyzdžiui, jis gali atrodyti taip:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Jei neturite `.venv` kaip prefikso raginime, virtuali aplinka nėra aktyvuota terminale.
+    Jei terminalo eilutės pradžioje nėra `.venv` , virtualioji aplinka terminale neaktyvi.
 
-1. Paleiskite naują VS Code terminalą pasirinkdami *Terminal -> New Terminal* arba paspausdami `` CTRL+` ``. Naujas terminalas įkels virtualią aplinką, o aktyvavimo komanda pasirodys terminale. Raginime taip pat bus virtualios aplinkos pavadinimas (`.venv`):
+1. Atidarykite naują VS Code terminalą pasirinkdami *Terminalas –> Naujas terminalas arba paspausdami `` CTRL+` ``. Naujame terminale bus įkelta virtualioji aplinka, o jos aktyvinimo komanda bus rodoma terminale. Komandinės eilutės pradžioje taip pat bus virtualiosios aplinkos pavadinimas (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Atidarykite `app.py` failą iš VS Code naršyklės ir pridėkite šį kodą:
+1. Atidarykite failą `app.py` VS Code naršyklėje ir įrašykite šį kodą:
 
     ```python
     print('Hello World!')
     ```
 
-    `print` funkcija išveda tai, kas perduodama jai, į konsolę.
+    Funkcija `print` spausdina konsolėje viską, kas jai perduodama.
 
-1. Iš VS Code terminalo paleiskite šią komandą, kad paleistumėte savo Python programą:
+1. VS Code terminale paleiskite šią komandą, kad paleistumėte Python programą:
 
     ```sh
     python app.py
     ```
 
-    Rezultate bus:
+    Išvestyje bus rodoma:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Jūsų „Sveikas pasauli!“ programa buvo sėkminga!
+😀 Jūsų programa „Hello World“ sėkmingai įvykdyta!
 
-### Prijunkite „techninę įrangą“
+### Prijunkite „aparatinę įrangą“
 
-Kaip antrą „Sveikas pasauli!“ žingsnį, paleisite CounterFit programą ir prijungsite savo kodą prie jos. Tai yra virtualus ekvivalentas prijungti IoT techninę įrangą prie kūrimo rinkinio.
+Atlikdami antrąjį „Hello World“ žingsnį paleisite CounterFit programą ir prijungsite prie jos savo kodą. Tai virtualus atitikmuo daiktų interneto aparatinės įrangos prijungimui prie kūrimo rinkinio.
 
-#### Užduotis – prijunkite „techninę įrangą“
+#### Užduotis – prijunkite „aparatinę įrangą“
 
-1. Iš VS Code terminalo paleiskite CounterFit programą naudodami šią komandą:
+1. VS Code terminale paleiskite CounterFit programą šia komanda:
 
     ```sh
     counterfit
     ```
 
-    Programa pradės veikti ir atsidarys jūsų interneto naršyklėje:
+    Programa bus paleista ir atidaryta žiniatinklio naršyklėje:
 
-    ![Counter Fit programa veikia naršyklėje](../../../../../translated_images/lt/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/lt/counterfit-first-run.433326358b669b31.webp)
 
-    Ji bus pažymėta kaip *Disconnected*, o LED viršutiniame dešiniajame kampe bus išjungtas.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Pridėkite šį kodą į `app.py` failo viršų:
+1. Failo pradžioje pridėkite šį kodą `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Šis kodas importuoja `CounterFitConnection` klasę iš `counterfit_connection` modulio, kuris yra iš `counterfit-connection` pip paketo, kurį įdiegėte anksčiau. Tada jis inicializuoja ryšį su CounterFit programa, veikiančia `127.0.0.1`, tai yra IP adresas, kurį visada galite naudoti norėdami pasiekti savo vietinį kompiuterį (dažnai vadinamą *localhost*), per 5000 prievadą.
+    Šis kodas importuoja `CounterFitConnection` klasę iš `counterfit_connection` modulio, kuris yra pakete `counterfit-connection` anksčiau įdiegto Pip paketo. Tada užmezgamas ryšys su CounterFit programa, veikiančia adresu `127.0.0.1`, tai IP adresas, kurį visada galite naudoti vietiniam kompiuteriui pasiekti (dažnai vadinamam *localhost*), 5000 prievade.
 
-    > 💁 Jei turite kitų programų, veikiančių per 5000 prievadą, galite tai pakeisti atnaujindami prievadą kode ir paleisdami CounterFit naudodami `CounterFit --port <port_number>`, pakeisdami `<port_number>` į norimą prievadą.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Turėsite paleisti naują VS Code terminalą pasirinkdami **Create a new integrated terminal** mygtuką. Taip yra todėl, kad CounterFit programa veikia dabartiniame terminale.
+1. Turėsite atidaryti naują VS Code terminalą pasirinkdami mygtuką **Sukurti naują integruotąjį terminalą** . Taip yra todėl, kad CounterFit programa veikia dabartiniame terminale.
 
-    ![VS Code Create a new integrated terminal mygtukas](../../../../../translated_images/lt/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![VS Code mygtukas „Sukurti naują integruotąjį terminalą“](../../../../../translated_images/lt/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. Šiame naujame terminale paleiskite `app.py` failą kaip anksčiau. CounterFit būsena pasikeis į **Connected**, o LED užsidegs.
+1. Šiame naujame terminale paleiskite `app.py` failą kaip anksčiau. CounterFit būsena pasikeis į **Prisijungta** , o šviesos diodas užsidegs.
 
-    ![Counter Fit rodo kaip prijungtą](../../../../../translated_images/lt/counterfit-connected.ed30b46d8f79b092.webp)
+    ![Counter Fit rodomas kaip prisijungęs](../../../../../translated_images/lt/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Šį kodą galite rasti [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) aplanke.
+> 💁 Šį kodą rasite aplanke [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Jūsų ryšys su technine įranga buvo sėkmingas!
+😀 Ryšys su aparatine įranga užmegztas sėkmingai!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

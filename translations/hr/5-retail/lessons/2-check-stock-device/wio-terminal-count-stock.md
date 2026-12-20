@@ -1,26 +1,26 @@
-# Brojanje zaliha s vašeg IoT uređaja - Wio Terminal
+# Prebrojite zalihe pomoću IoT uređaja – Wio Terminal
 
-Kombinacija predikcija i njihovih okvira može se koristiti za brojanje zaliha na slici.
+Kombinacija predviđanja i njihovih graničnih okvira može se upotrijebiti za prebrojavanje zaliha na slici.
 
-## Brojanje zaliha
+## Prebrojavanje zaliha
 
-![4 limenke paste od rajčice s okvirima oko svake limenke](../../../../../translated_images/hr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+![4 limenke koncentrata rajčice, svaka okružena graničnim okvirom](../../../../../translated_images/hr/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo znatno veće, okviri bi mogli označavati isti objekt. Da biste ispravno izbrojali objekte, trebate ignorirati okvire s velikim preklapanjem.
+Na slici iznad granični se okviri malo preklapaju. Ako bi to preklapanje bilo znatno veće, granični bi okviri mogli označavati isti objekt. Da biste točno prebrojili objekte, morate zanemariti okvire koji se znatno preklapaju.
 
-### Zadatak - brojanje zaliha ignorirajući preklapanje
+### Zadatak – prebrojite zalihe zanemarujući preklapanja
 
-1. Otvorite svoj projekt `stock-counter` ako već nije otvoren.
+1. Otvorite svoj `stock-counter` projekt ako već nije otvoren.
 
-1. Iznad funkcije `processPredictions`, dodajte sljedeći kod:
+1. Iznad `processPredictions` funkcije dodajte sljedeći kod:
 
     ```cpp
     const float overlap_threshold = 0.20f;
     ```
 
-    Ovo definira postotak preklapanja koji je dopušten prije nego što se okviri smatraju istim objektom. 0.20 definira 20% preklapanja.
+    Ovim se definira dopušteni postotak preklapanja prije nego što se granični okviri smatraju istim objektom. Vrijednost 0.20 označava preklapanje od 20 %.
 
-1. Ispod toga, a iznad funkcije `processPredictions`, dodajte sljedeći kod za izračun preklapanja između dva pravokutnika:
+1. Ispod toga, a iznad `processPredictions` funkcije dodajte sljedeći kod za izračun preklapanja između dvaju pravokutnika:
 
     ```cpp
     struct Point {
@@ -53,11 +53,11 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     }
     ```
 
-    Ovaj kod definira strukturu `Point` za pohranu točaka na slici i strukturu `Rect` za definiranje pravokutnika pomoću gornje lijeve i donje desne koordinate. Zatim definira funkciju `area` koja izračunava površinu pravokutnika iz gornje lijeve i donje desne koordinate.
+    Ovaj kod definira `Point` struct za pohranu točaka na slici i `Rect` struct za definiranje pravokutnika pomoću koordinata gornjeg lijevog i donjeg desnog kuta. Zatim definira `area` funkciju koja izračunava površinu pravokutnika na temelju koordinata gornjeg lijevog i donjeg desnog kuta.
 
-    Nadalje, definira funkciju `overlappingArea` koja izračunava preklapajuću površinu dvaju pravokutnika. Ako se ne preklapaju, vraća 0.
+    Next it defines a `overlappingArea` function that calculates the overlapping area of 2 rectangles. If they don't overlap, it returns 0.
 
-1. Ispod funkcije `overlappingArea`, deklarirajte funkciju za pretvaranje okvira u `Rect`:
+1. Ispod `overlappingArea` funkcije deklarirajte funkciju za pretvaranje graničnog okvira u `Rect`:
 
     ```cpp
     Rect rectFromBoundingBox(JsonVariant prediction)
@@ -76,11 +76,11 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     }
     ```
 
-    Ovo uzima predikciju iz detektora objekata, izvlači okvir i koristi vrijednosti iz okvira za definiranje pravokutnika. Desna strana se izračunava kao lijeva plus širina. Donja strana se izračunava kao gornja plus visina.
+    Ona uzima predviđanje iz detektora objekata, izdvaja granični okvir i pomoću njegovih vrijednosti definira pravokutnik. Desna se strana izračunava zbrajanjem lijeve strane i širine. Donja se strana izračunava zbrajanjem gornje strane i visine.
 
-1. Predikcije treba usporediti međusobno, a ako dvije predikcije imaju preklapanje veće od praga, jednu od njih treba izbrisati. Prag preklapanja je postotak, pa ga treba pomnožiti s veličinom najmanjeg okvira kako bi se provjerilo prelazi li preklapanje zadani postotak okvira, a ne zadani postotak cijele slike. Počnite brisanjem sadržaja funkcije `processPredictions`.
+1. Predviđanja treba usporediti međusobno, a ako se dva predviđanja preklapaju više od zadanog praga, jedno od njih treba izbrisati. Prag preklapanja izražen je u postocima, pa ga treba pomnožiti s površinom najmanjeg graničnog okvira kako bi se provjerilo premašuje li preklapanje zadani postotak graničnog okvira, a ne zadani postotak cijele slike. Započnite brisanjem sadržaja `processPredictions` funkcije.
 
-1. Dodajte sljedeće u praznu funkciju `processPredictions`:
+1. U praznu `processPredictions` funkciju dodajte sljedeće:
 
     ```cpp
     std::vector<JsonVariant> passed_predictions;
@@ -113,15 +113,15 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     }
     ```
 
-    Ovaj kod deklarira vektor za pohranu predikcija koje se ne preklapaju. Zatim prolazi kroz sve predikcije, stvarajući `Rect` iz okvira.
+    Ovaj kod deklarira vektor za pohranu predviđanja koja se ne preklapaju. Zatim prolazi kroz sva predviđanja i stvara `Rect` na temelju graničnog okvira.
 
-    Zatim ovaj kod prolazi kroz preostale predikcije, počevši od one nakon trenutne predikcije. Ovo sprječava da se predikcije uspoređuju više puta - nakon što su 1 i 2 uspoređene, nema potrebe uspoređivati 2 s 1, već samo s 3, 4, itd.
+    Next this code loops through the remaining predictions, starting at the one after the current prediction. This stops predictions being compared more than once - once 1 and 2 have been compared, there's no need to compare 2 with 1, only with 3, 4, etc.
 
-    Za svaki par predikcija izračunava se preklapajuća površina. Ovo se zatim uspoređuje s površinom najmanjeg okvira - ako preklapanje prelazi prag postotka najmanjeg okvira, predikcija se označava kao neuspješna. Ako nakon usporedbe svih preklapanja predikcija prođe provjere, dodaje se u kolekciju `passed_predictions`.
+    For each pair of predictions the overlapping area is calculated. This is then compared to the area of the smallest bounding box - if the overlap exceeds the threshold percentage of the smallest bounding box, the prediction is marked as not passed. If after comparing all the overlap, the prediction passes the checks it is added to the `passed_predictions` collection.
 
-    > 💁 Ovo je vrlo jednostavan način uklanjanja preklapanja, jednostavno uklanjajući prvu u paru koji se preklapa. Za produkcijski kod, ovdje biste trebali dodati više logike, poput razmatranja preklapanja između više objekata ili ako je jedan okvir unutar drugog.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Nakon toga, dodajte sljedeći kod za slanje detalja o prošlim predikcijama na serijski monitor:
+1. Nakon toga dodajte sljedeći kod za slanje pojedinosti o predviđanjima koja su prošla provjeru na serijski monitor:
 
     ```cpp
     for(JsonVariant prediction : passed_predictions)
@@ -136,9 +136,9 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     }
     ```
 
-    Ovaj kod prolazi kroz prošle predikcije i ispisuje njihove detalje na serijski monitor.
+    Ovaj kod prolazi kroz predviđanja koja su prošla provjeru i ispisuje njihove pojedinosti na serijski monitor.
 
-1. Ispod toga, dodajte kod za ispis broja izbrojanih stavki na serijski monitor:
+1. Ispod toga dodajte kod za ispis broja prebrojanih stavki na serijski monitor:
 
     ```cpp
     Serial.print("Counted ");
@@ -146,9 +146,9 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     Serial.println(" stock items.");
     ```
 
-    Ovo bi se zatim moglo poslati IoT usluzi kako bi se upozorilo ako su razine zaliha niske.
+    Te bi se informacije zatim mogle poslati IoT usluzi kako bi vas upozorila ako je razina zaliha niska.
 
-1. Prenesite i pokrenite svoj kod. Usmjerite kameru prema objektima na polici i pritisnite gumb C. Pokušajte prilagoditi vrijednost `overlap_threshold` kako biste vidjeli kako se predikcije ignoriraju.
+1. Prenesite i pokrenite kod. Usmjerite kameru prema predmetima na polici i pritisnite gumb C. Pokušajte prilagoditi vrijednost `overlap_threshold` da biste vidjeli koja se predviđanja zanemaruju.
 
     ```output
     Connecting to WiFi..
@@ -162,11 +162,13 @@ Na slici prikazanoj iznad, okviri se malo preklapaju. Ako bi to preklapanje bilo
     Counted 4 stock items.
     ```
 
-> 💁 Ovaj kod možete pronaći u mapi [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal).
+> 💁 Ovaj kod možete pronaći u mapi [code-count/wio-terminal](../../../../../5-retail/lessons/2-check-stock-device/code-count/wio-terminal) .
 
-😀 Vaš program za brojanje zaliha bio je uspješan!
+😀 Vaš program za prebrojavanje zaliha uspješno je izrađen!
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

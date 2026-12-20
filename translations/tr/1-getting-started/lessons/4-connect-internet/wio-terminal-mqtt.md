@@ -1,18 +1,18 @@
-# Wio Terminal ile Gece Lambanızı İnternet Üzerinden Kontrol Edin
+# Gece lambanızı İnternet üzerinden kontrol edin - Wio Terminal
 
-IoT cihazı, ışık sensörü okumasıyla telemetri değerlerini göndermek ve LED'i kontrol etmek için komutlar almak üzere MQTT kullanarak *test.mosquitto.org* ile iletişim kuracak şekilde kodlanmalıdır.
+IoT cihazının iletişim kuracak şekilde kodlanması gerekir: *test.mosquitto.org* ışık sensörünün ölçtüğü değerleri MQTT kullanarak telemetri olarak göndermek ve LED'i kontrol etmek için komutlar almak üzere.
 
-Bu dersin bu bölümünde, Wio Terminal'inizi bir MQTT brokerine bağlayacaksınız.
+Dersin bu bölümünde Wio Terminal'inizi bir MQTT aracısına bağlayacaksınız.
 
-## WiFi ve MQTT Arduino Kütüphanelerini Kurun
+## WiFi ve MQTT Arduino kütüphanelerini yükleyin
 
-MQTT brokeri ile iletişim kurmak için, Wio Terminal'deki WiFi çipini kullanmak ve MQTT ile iletişim kurmak için bazı Arduino kütüphanelerini yüklemeniz gerekiyor. Arduino cihazları için geliştirme yaparken, açık kaynak kodu içeren ve çok çeşitli yetenekleri uygulayan geniş bir kütüphane yelpazesi kullanabilirsiniz. Seeed, Wio Terminal'in WiFi üzerinden iletişim kurmasını sağlayan kütüphaneler yayınlar. Diğer geliştiriciler ise MQTT brokerleriyle iletişim kurmak için kütüphaneler yayınlamışlardır ve bu kütüphaneleri cihazınızla kullanacaksınız.
+MQTT aracısıyla iletişim kurmak için Wio Terminal'deki WiFi yongasını kullanacak ve MQTT ile iletişim kuracak bazı Arduino kütüphanelerini yüklemeniz gerekir. Arduino cihazları için geliştirme yaparken, açık kaynak kodu içeren ve çok çeşitli işlevler sunan birçok kütüphaneden yararlanabilirsiniz. Seeed, Wio Terminal'in WiFi üzerinden iletişim kurmasını sağlayan kütüphaneler yayımlar. Diğer geliştiriciler de MQTT aracılarıyla iletişim kurmak için kütüphaneler yayımlamıştır; siz de cihazınızda bu kütüphaneleri kullanacaksınız.
 
-Bu kütüphaneler, PlatformIO'ya otomatik olarak aktarılabilen ve cihazınız için derlenebilen kaynak kod olarak sağlanır. Bu şekilde Arduino kütüphaneleri, Arduino çerçevesini destekleyen herhangi bir cihazda çalışır, tabii ki kütüphanenin gerektirdiği özel donanım cihazda mevcutsa. Bazı kütüphaneler, örneğin Seeed WiFi kütüphaneleri, belirli donanımlara özeldir.
+Bu kütüphaneler, PlatformIO'ya otomatik olarak aktarılabilen ve cihazınız için derlenebilen kaynak kodu olarak sağlanır. Böylece, kütüphane için gereken özel donanıma sahip olduğu varsayımıyla, Arduino çerçevesini destekleyen tüm cihazlarda Arduino kütüphaneleri çalışır. Seeed WiFi kütüphaneleri gibi bazı kütüphaneler belirli donanımlara özeldir.
 
-Kütüphaneler global olarak yüklenebilir ve gerekirse derlenebilir veya belirli bir projeye dahil edilebilir. Bu ödevde, kütüphaneler projeye yüklenecektir.
+Kütüphaneler genel olarak yüklenip gerektiğinde derlenebilir ya da belirli bir projeye yüklenebilir. Bu görevde kütüphaneler projeye yüklenecektir.
 
-✅ Kütüphane yönetimi hakkında daha fazla bilgi edinmek ve kütüphaneleri nasıl bulup yükleyeceğinizi öğrenmek için [PlatformIO kütüphane dokümantasyonu](https://docs.platformio.org/en/latest/librarymanager/index.html) adresine göz atabilirsiniz.
+✅ Kütüphane yönetimi, kütüphaneleri bulma ve yükleme hakkında daha fazla bilgiyi şu belgelerde bulabilirsiniz: [PlatformIO kütüphane belgeleri](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
 ### Görev - WiFi ve MQTT Arduino kütüphanelerini yükleyin
 
@@ -20,7 +20,7 @@ Arduino kütüphanelerini yükleyin.
 
 1. VS Code'da gece lambası projesini açın.
 
-1. `platformio.ini` dosyasının sonuna aşağıdakileri ekleyin:
+1. Aşağıdakini dosyanın sonuna ekleyin `platformio.ini` dosyasına:
 
     ```ini
     lib_deps =
@@ -31,21 +31,21 @@ Arduino kütüphanelerini yükleyin.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Bu, Seeed WiFi kütüphanelerini içe aktarır. `@ <number>` sözdizimi, kütüphanenin belirli bir sürüm numarasına atıfta bulunur.
+    Bu, Seeed WiFi kütüphanelerini içe aktarır. Şu `@ <number>` sözdizimi, kütüphanenin belirli bir sürüm numarasını belirtir.
 
-    > 💁 `@ <number>` kısmını kaldırarak her zaman kütüphanelerin en son sürümünü kullanabilirsiniz, ancak daha sonraki sürümlerin aşağıdaki kodla çalışacağına dair bir garanti yoktur. Buradaki kod, kütüphanelerin bu sürümüyle test edilmiştir.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Kütüphaneleri eklemek için yapmanız gereken tek şey budur. PlatformIO projeyi bir sonraki derlediğinde, bu kütüphanelerin kaynak kodunu indirir ve projenize dahil eder.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
-1. `lib_deps` kısmına aşağıdakileri ekleyin:
+1. Aşağıdakini şuraya ekleyin: `lib_deps`:
 
     ```ini
     knolleary/PubSubClient @ 2.8
     ```
 
-    Bu, [PubSubClient](https://github.com/knolleary/pubsubclient) adlı bir Arduino MQTT istemcisini içe aktarır.
+    Bu, [PubSubClient](https://github.com/knolleary/pubsubclient), bir Arduino MQTT istemcisini içe aktarır
 
-## WiFi'ye Bağlanın
+## WiFi'ye bağlanın
 
 Artık Wio Terminal WiFi'ye bağlanabilir.
 
@@ -53,11 +53,11 @@ Artık Wio Terminal WiFi'ye bağlanabilir.
 
 Wio Terminal'i WiFi'ye bağlayın.
 
-1. `src` klasöründe `config.h` adlı yeni bir dosya oluşturun. Bunu, `src` klasörünü veya içindeki `main.cpp` dosyasını seçerek ve gezgin üzerinde beliren **Yeni dosya** düğmesini seçerek yapabilirsiniz. Bu düğme yalnızca imleciniz gezgin üzerindeyken görünür.
+1. Şu klasörde yeni bir dosya oluşturun: `src` adlı `config.h`. Bunu, `src` klasörünü ya da `main.cpp` içindeki dosyayı seçip **Yeni dosya** düğmesine tıklayarak yapabilirsiniz. Bu düğme yalnızca imleciniz gezginin üzerindeyken görünür.
 
     ![Yeni dosya düğmesi](../../../../../translated_images/tr/vscode-new-file-button.182702340fe6723c.webp)
 
-1. WiFi kimlik bilgilerinizi tanımlamak için bu dosyaya aşağıdaki kodu ekleyin:
+1. WiFi kimlik bilgileriniz için sabitleri tanımlamak üzere bu dosyaya aşağıdaki kodu ekleyin:
 
     ```cpp
     #pragma once
@@ -71,11 +71,11 @@ Wio Terminal'i WiFi'ye bağlayın.
     const char *PASSWORD = "<PASSWORD>";
     ```
 
-    `<SSID>` kısmını WiFi'nizin SSID'si ile değiştirin. `<PASSWORD>` kısmını WiFi şifrenizle değiştirin.
+    Şunu değiştirin: `<SSID>` WiFi ağınızın SSID'siyle. Şunu değiştirin: `<PASSWORD>` WiFi parolanızla.
 
-1. `main.cpp` dosyasını açın.
+1. Şu dosyayı açın: `main.cpp` dosyasını
 
-1. Dosyanın en üstüne aşağıdaki `#include` yönergelerini ekleyin:
+1. Aşağıdaki `#include` yönergeleri dosyanın en üstüne ekleyin:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Wio Terminal'i WiFi'ye bağlayın.
     #include "config.h"
     ```
 
-    Bu, daha önce eklediğiniz kütüphanelerin başlık dosyalarını ve yapılandırma başlık dosyasını içerir. Bu başlık dosyaları, PlatformIO'ya kütüphanelerden kod getirmesi gerektiğini söylemek için gereklidir. Bu başlık dosyalarını açıkça dahil etmezseniz, bazı kodlar derlenmez ve derleyici hataları alırsınız.
+    Bu, daha önce eklediğiniz kütüphanelerin yanı sıra yapılandırma başlık dosyası için de başlık dosyalarını içerir. PlatformIO'ya kütüphanelerdeki kodu dahil etmesini bildirmek için bu başlık dosyaları gereklidir. Bu başlık dosyalarını açıkça eklemezseniz bazı kodlar derlemeye dahil edilmez ve derleyici hataları alırsınız.
 
-1. `setup` fonksiyonunun üstüne aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu şu işlevin üstüne ekleyin: `setup` işlevinin:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Wio Terminal'i WiFi'ye bağlayın.
     }
     ```
 
-    Bu kod, cihaz WiFi'ye bağlı değilken döngüye girer ve yapılandırma başlık dosyasındaki SSID ve şifreyi kullanarak bağlanmayı dener.
+    Bu kod, cihaz WiFi'ye bağlanana kadar döngüye girer ve yapılandırma başlık dosyasındaki SSID ile parolayı kullanarak bağlanmayı dener.
 
-1. Bu fonksiyonu `setup` fonksiyonunun altına, pinler yapılandırıldıktan sonra çağırın.
+1. Bu işlevi şu işlevin sonuna, `setup` işlevinin, pinler yapılandırıldıktan sonra en altına çağıran bir satır ekleyin.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Bu kodu cihazınıza yükleyin ve WiFi bağlantısının çalıştığını kontrol edin. Seri monitörde bunu görmelisiniz.
+1. WiFi bağlantısının çalıştığını kontrol etmek için bu kodu cihazınıza yükleyin. Seri Monitör'de aşağıdakini görmeniz gerekir.
 
     ```output
     > Executing task: platformio device monitor <
@@ -124,15 +124,15 @@ Wio Terminal'i WiFi'ye bağlayın.
     Connected!
     ```
 
-## MQTT'ye Bağlanın
+## MQTT'ye bağlanın
 
-Wio Terminal WiFi'ye bağlandıktan sonra MQTT brokerine bağlanabilir.
+Wio Terminal WiFi'ye bağlandıktan sonra MQTT aracısına bağlanabilir.
 
 ### Görev - MQTT'ye bağlanın
 
-MQTT brokerine bağlanın.
+MQTT aracısına bağlanın.
 
-1. MQTT brokeri için bağlantı ayrıntılarını tanımlamak üzere `config.h` dosyasının sonuna aşağıdaki kodu ekleyin:
+1. MQTT aracısının bağlantı ayrıntılarını tanımlamak için aşağıdaki kodu dosyanın sonuna ekleyin: `config.h` dosyasının sonuna ekleyerek MQTT aracısının bağlantı ayrıntılarını tanımlayın:
 
     ```cpp
     // MQTT settings
@@ -142,24 +142,24 @@ MQTT brokerine bağlanın.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    `<ID>` kısmını bu cihaz istemcisi için kullanılacak benzersiz bir kimlik ile değiştirin ve bu kimlik daha sonra bu cihazın yayınladığı ve abone olduğu konular için kullanılacaktır. *test.mosquitto.org* brokeri herkese açık ve birçok kişi tarafından, bu ödevi yapan diğer öğrenciler dahil, kullanılmaktadır. Benzersiz bir MQTT istemci adı ve konu adlarına sahip olmak, kodunuzun başkalarınınkiyle çakışmamasını sağlar. Bu kimliği, bu ödevin ilerleyen bölümlerinde sunucu kodunu oluştururken de kullanmanız gerekecek.
+    Şunu değiştirin: `<ID>` bu cihaz istemcisinin adı olarak ve daha sonra cihazın yayımladığı ve abone olduğu konular için kullanılacak benzersiz bir kimlikle. *test.mosquitto.org* aracısı herkese açıktır ve bu görevi yapan diğer öğrenciler de dahil olmak üzere birçok kişi tarafından kullanılır. Benzersiz bir MQTT istemci adı ve konu adları kullanmak, kodunuzun başkalarının kodlarıyla çakışmamasını sağlar. Bu görevin ilerleyen bölümlerinde sunucu kodunu oluştururken de bu kimliğe ihtiyacınız olacak.
 
-    > 💁 Benzersiz bir kimlik oluşturmak için [GUIDGen](https://www.guidgen.com) gibi bir web sitesi kullanabilirsiniz.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER`, MQTT brokerinin URL'sidir.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME`, bu MQTT istemcisi için brokerdeki benzersiz bir isimdir.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. `main.cpp` dosyasını açın ve `connectWiFi` fonksiyonunun altına, `setup` fonksiyonunun üstüne aşağıdaki kodu ekleyin:
+1. Şu dosyayı açın: `main.cpp` dosyasını açın ve aşağıdaki kodu şu işlevin altına `connectWiFi` işlevinin ve şu işlevin üstüne ekleyin: `setup` işlevinin:
 
     ```cpp
     WiFiClient wioClient;
     PubSubClient client(wioClient);
     ```
 
-    Bu kod, Wio Terminal WiFi kütüphanelerini kullanarak bir WiFi istemcisi oluşturur ve bunu kullanarak bir MQTT istemcisi oluşturur.
+    Bu kod, Wio Terminal WiFi kütüphanelerini kullanarak bir WiFi istemcisi oluşturur ve bunu bir MQTT istemcisi oluşturmak için kullanır.
 
-1. Bu kodun altına aşağıdakileri ekleyin:
+1. Bu kodun altına aşağıdakini ekleyin:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ MQTT brokerine bağlanın.
     }
     ```
 
-    Bu fonksiyon, MQTT brokerine bağlantıyı test eder ve bağlantı yoksa yeniden bağlanır. Bağlı olmadığı sürece döngüye girer ve yapılandırma başlık dosyasındaki benzersiz istemci adını kullanarak bağlanmayı dener.
+    Bu işlev, MQTT aracısına olan bağlantıyı sınar ve bağlantı yoksa yeniden bağlanır. Bağlantı yokken sürekli döngüye girer ve yapılandırma başlık dosyasında tanımlanan benzersiz istemci adını kullanarak bağlanmayı dener.
 
-    Bağlantı başarısız olursa, 5 saniye sonra yeniden dener.
+    If the connection fails, it retries after 5 seconds.
 
-1. `reconnectMQTTClient` fonksiyonunun altına aşağıdaki kodu ekleyin:
+1. Aşağıdaki kodu şu işlevin altına ekleyin: `reconnectMQTTClient` işlevinin:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ MQTT brokerine bağlanın.
     }
     ```
 
-    Bu kod, istemci için MQTT brokerini ayarlar ve bir mesaj alındığında geri çağırmayı yapılandırır. Daha sonra broker ile bağlantı kurmayı dener.
+    Bu kod, istemci için MQTT aracısını ayarlar ve mesaj alındığında çağrılacak geri çağırma işlevini de tanımlar. Ardından aracıya bağlanmayı dener.
 
-1. `setup` fonksiyonunda WiFi bağlandıktan sonra `createMQTTClient` fonksiyonunu çağırın.
+1. Şu işlevi çağırın: `createMQTTClient` işlevini şu işlevin içinde `setup` WiFi bağlandıktan sonra.
 
-1. Tüm `loop` fonksiyonunu aşağıdaki kodla değiştirin:
+1. Şu işlevin tamamını `loop` aşağıdakilerle değiştirin:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ MQTT brokerine bağlanın.
     }
     ```
 
-    Bu kod, MQTT brokerine yeniden bağlanarak başlar. Bu bağlantılar kolayca kesilebilir, bu yüzden düzenli olarak kontrol etmek ve gerekirse yeniden bağlanmak önemlidir. Daha sonra, abone olunan konudaki gelen mesajları işlemek için MQTT istemcisinin `loop` metodunu çağırır. Bu uygulama tek iş parçacıklı olduğundan, mesajlar arka planda bir iş parçacığında alınamaz, bu nedenle ağ bağlantısında bekleyen mesajları işlemek için ana iş parçacığında zaman ayrılması gerekir.
+    Bu kod önce MQTT aracısına yeniden bağlanır. Bu bağlantılar kolayca kesilebilir; bu nedenle bağlantıyı düzenli olarak kontrol edip gerekirse yeniden kurmakta fayda vardır. Ardından MQTT istemcisindeki `loop` yöntemini çağırarak abone olunan konuya gelen mesajları işler. Bu uygulama tek iş parçacıklıdır; dolayısıyla mesajlar arka plan iş parçacığında alınamaz. Bu nedenle ana iş parçacığında, ağ bağlantısında bekleyen mesajları işlemek için zaman ayrılmalıdır.
 
-    Son olarak, 2 saniyelik bir gecikme, ışık seviyelerinin çok sık gönderilmesini önler ve cihazın güç tüketimini azaltır.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Kodunuzu Wio Terminal'e yükleyin ve cihazın WiFi ve MQTT'ye bağlandığını görmek için Seri Monitör'ü kullanın.
+1. Kodu Wio Terminal'inize yükleyin ve cihazın WiFi'ye ve MQTT'ye bağlandığını görmek için Seri Monitör'ü kullanın.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ MQTT brokerine bağlanın.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Bu kodu [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) klasöründe bulabilirsiniz.
+> Bu kodu şu klasörde bulabilirsiniz: [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) klasöründe.
 
-😀 Cihazınızı başarıyla bir MQTT brokerine bağladınız.
+😀 Cihazınızı bir MQTT aracısına başarıyla bağladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

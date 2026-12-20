@@ -1,94 +1,94 @@
-# Computer virtual cu o singură placă
+# Calculator virtual cu o singură placă
 
-În loc să achiziționați un dispozitiv IoT, împreună cu senzori și actuatori, puteți utiliza computerul pentru a simula hardware-ul IoT. Proiectul [CounterFit](https://github.com/CounterFit-IoT/CounterFit) vă permite să rulați o aplicație locală care simulează hardware-ul IoT, cum ar fi senzori și actuatori, și să accesați acești senzori și actuatori din cod Python local, scris în același mod în care ați scrie cod pe un Raspberry Pi folosind hardware fizic.
+În loc să cumperi un dispozitiv IoT, împreună cu senzori și actuatoare, poți folosi computerul pentru a simula hardware IoT. Proiectul [CounterFit](https://github.com/CounterFit-IoT/CounterFit) îți permite să rulezi local o aplicație care simulează hardware IoT, precum senzori și actuatoare, și să accesezi senzorii și actuatoarele din cod Python local, scris în același mod ca și codul pe care l-ai scrie pentru un Raspberry Pi cu hardware fizic.
 
 ## Configurare
 
-Pentru a utiliza CounterFit, va trebui să instalați câteva programe gratuite pe computerul dvs.
+Pentru a folosi CounterFit, va trebui să instalezi pe computer câteva programe gratuite.
 
 ### Sarcină
 
-Instalați software-ul necesar.
+Instalează software-ul necesar.
 
-1. Instalați Python. Consultați [pagina de descărcări Python](https://www.python.org/downloads/) pentru instrucțiuni despre instalarea celei mai recente versiuni de Python.
+1. Instalează Python. Consultă [pagina de descărcări Python](https://www.python.org/downloads/) pentru instrucțiuni despre instalarea celei mai recente versiuni de Python.
 
-1. Instalați Visual Studio Code (VS Code). Acesta este editorul pe care îl veți folosi pentru a scrie codul dispozitivului virtual în Python. Consultați [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) pentru instrucțiuni despre instalarea VS Code.
+1. Instalează Visual Studio Code (VS Code). Acesta este editorul pe care îl vei folosi pentru a scrie în Python codul dispozitivului virtual. Consultă [documentația VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) pentru instrucțiuni despre instalarea VS Code.
 
-    > 💁 Sunteți liber să utilizați orice IDE sau editor Python pentru aceste lecții dacă aveți un instrument preferat, dar lecțiile vor oferi instrucțiuni bazate pe utilizarea VS Code.
+    > 💁 Poți folosi orice IDE sau editor Python preferi pentru aceste lecții, dar instrucțiunile lecțiilor se bazează pe utilizarea VS Code.
 
-1. Instalați extensia VS Code Pylance. Aceasta este o extensie pentru VS Code care oferă suport pentru limbajul Python. Consultați [documentația extensiei Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) pentru instrucțiuni despre instalarea acestei extensii în VS Code.
+1. Instalează extensia Pylance pentru VS Code. Aceasta este o extensie pentru VS Code care oferă suport pentru limbajul Python. Consultă [documentația extensiei Pylance](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) pentru instrucțiuni despre instalarea acestei extensii în VS Code.
 
-Instrucțiunile pentru instalarea și configurarea aplicației CounterFit vor fi oferite la momentul relevant în instrucțiunile de sarcină, deoarece aceasta este instalată pe baza fiecărui proiect.
+Instrucțiunile pentru instalarea și configurarea aplicației CounterFit vor fi prezentate la momentul potrivit în instrucțiunile temei, deoarece aceasta se instalează separat pentru fiecare proiect.
 
 ## Hello world
 
-Este tradițional ca atunci când începeți să lucrați cu un nou limbaj de programare sau tehnologie să creați o aplicație 'Hello World' - o mică aplicație care afișează textul `"Hello World"` pentru a demonstra că toate instrumentele sunt configurate corect.
+În mod tradițional, când începi să folosești un nou limbaj de programare sau o nouă tehnologie, creezi o aplicație „Hello World” - o aplicație mică ce afișează un text precum `"Hello World"` pentru a arăta că toate instrumentele sunt configurate corect.
 
-Aplicația Hello World pentru hardware-ul IoT virtual va asigura că aveți Python și Visual Studio Code instalate corect. De asemenea, se va conecta la CounterFit pentru senzorii și actuatorii IoT virtuali. Nu va folosi niciun hardware, ci doar se va conecta pentru a demonstra că totul funcționează.
+Aplicația Hello World pentru hardware-ul IoT virtual se va asigura că ai instalat corect Python și Visual Studio Code. De asemenea, se va conecta la CounterFit pentru senzorii și actuatoarele IoT virtuale. Nu va folosi niciun hardware, ci doar se va conecta pentru a confirma că totul funcționează.
 
-Această aplicație va fi într-un folder numit `nightlight`, și va fi reutilizată cu cod diferit în părțile ulterioare ale acestei sarcini pentru a construi aplicația nightlight.
+Această aplicație va fi într-un folder numit `nightlight`, iar acesta va fi reutilizat cu cod diferit în părțile următoare ale acestei teme pentru a crea aplicația de lumină de veghe.
 
-### Configurarea unui mediu virtual Python
+### Configurează un mediu virtual Python
 
-Una dintre caracteristicile puternice ale Python este abilitatea de a instala [pachete Pip](https://pypi.org) - acestea sunt pachete de cod scrise de alte persoane și publicate pe Internet. Puteți instala un pachet Pip pe computerul dvs. cu o singură comandă, apoi utilizați acel pachet în codul dvs. Veți folosi Pip pentru a instala un pachet care să comunice cu CounterFit.
+Una dintre caracteristicile puternice ale Python este posibilitatea de a instala [pachete Pip](https://pypi.org) - acestea sunt pachete de cod scrise de alte persoane și publicate pe internet. Poți instala un pachet Pip pe computer cu o singură comandă, apoi poți folosi acel pachet în codul tău. Vei folosi Pip pentru a instala un pachet cu care să comunici cu CounterFit.
 
-În mod implicit, atunci când instalați un pachet, acesta este disponibil peste tot pe computerul dvs., iar acest lucru poate duce la probleme cu versiunile pachetelor - cum ar fi o aplicație care depinde de o versiune a unui pachet care se strică atunci când instalați o versiune nouă pentru o altă aplicație. Pentru a evita această problemă, puteți utiliza un [mediu virtual Python](https://docs.python.org/3/library/venv.html), practic o copie a Python într-un folder dedicat, iar când instalați pachete Pip, acestea sunt instalate doar în acel folder.
+În mod implicit, când instalezi un pachet, acesta este disponibil peste tot pe computer, ceea ce poate cauza probleme legate de versiunile pachetelor - de exemplu, o aplicație poate depinde de o versiune a unui pachet care nu mai funcționează după ce instalezi o versiune nouă pentru o altă aplicație. Pentru a evita această problemă, poți folosi un [mediu virtual Python](https://docs.python.org/3/library/venv.html), adică, în esență, o copie a Python într-un folder dedicat; când instalezi pachete Pip, acestea sunt instalate doar în acel folder.
 
-> 💁 Dacă utilizați un Raspberry Pi, atunci nu ați configurat un mediu virtual pe acel dispozitiv pentru a gestiona pachetele Pip, ci utilizați pachete globale, deoarece pachetele Grove sunt instalate global de scriptul de instalare.
+> 💁 Dacă folosești un Raspberry Pi, nu ai configurat un mediu virtual pe acel dispozitiv pentru a gestiona pachetele Pip; în schimb, folosești pachete globale, deoarece pachetele Grove sunt instalate global de scriptul de instalare.
 
-#### Sarcină - configurarea unui mediu virtual Python
+#### Sarcină - configurează un mediu virtual Python
 
-Configurați un mediu virtual Python și instalați pachetele Pip pentru CounterFit.
+Configurează un mediu virtual Python și instalează pachetele Pip pentru CounterFit.
 
-1. Din terminalul sau linia de comandă, rulați următoarele într-o locație la alegerea dvs. pentru a crea și naviga într-un nou director:
+1. Din terminal sau din linia de comandă, rulează următoarea comandă într-o locație la alegere pentru a crea un director nou și a naviga în el:
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. Acum rulați următoarele pentru a crea un mediu virtual în folderul `.venv`:
+1. Acum rulează următoarea comandă pentru a crea un mediu virtual în folderul `.venv` folder
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 Trebuie să apelați explicit `python3` pentru a crea mediul virtual, în cazul în care aveți instalat Python 2 pe lângă Python 3 (cea mai recentă versiune). Dacă aveți instalat Python 2, atunci apelarea `python` va folosi Python 2 în loc de Python 3.
+    > 💁 Trebuie să apelezi explicit `python3` pentru a crea mediul virtual, în cazul în care ai instalat Python 2 pe lângă Python 3 (cea mai recentă versiune). Dacă ai instalat Python2, apelarea comenzii `python` va folosi Python 2 în loc de Python 3
 
-1. Activați mediul virtual:
+1. Activează mediul virtual:
 
     * Pe Windows:
-        * Dacă utilizați Command Prompt sau Command Prompt prin Windows Terminal, rulați:
+        * Dacă folosești Command Prompt sau Command Prompt prin Windows Terminal, rulează:
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * Dacă utilizați PowerShell, rulați:
+        * Dacă folosești PowerShell, rulează:
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > Dacă primiți o eroare despre faptul că rularea scripturilor este dezactivată pe acest sistem, va trebui să activați rularea scripturilor prin setarea unei politici de execuție adecvate. Puteți face acest lucru lansând PowerShell ca administrator, apoi rulând următoarea comandă:
+            > Dacă primești o eroare care spune că rularea scripturilor este dezactivată pe acest sistem, va trebui să activezi rularea scripturilor setând o politică de execuție adecvată. Poți face acest lucru lansând PowerShell ca administrator, apoi rulând următoarea comandă:
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            Introduceți `Y` când vi se cere să confirmați. Apoi relansați PowerShell și încercați din nou.
+            Introdu `Y` când ți se cere confirmarea. Apoi repornește PowerShell și încearcă din nou.
 
-            Puteți reseta această politică de execuție la o dată ulterioară, dacă este necesar. Puteți citi mai multe despre acest lucru în [pagina despre politici de execuție pe Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * Pe macOS sau Linux, rulați:
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 Aceste comenzi ar trebui să fie rulate din aceeași locație în care ați rulat comanda pentru a crea mediul virtual. Nu va trebui niciodată să navigați în folderul `.venv`, ar trebui să rulați întotdeauna comanda de activare și orice comenzi pentru instalarea pachetelor sau rularea codului din folderul în care ați fost când ați creat mediul virtual.
+    > 💁 Aceste comenzi trebuie rulate din aceeași locație în care ai rulat comanda pentru crearea mediului virtual. Nu va trebui niciodată să navighezi în folderul `.venv` ; ar trebui să rulezi întotdeauna comanda de activare și orice comandă pentru instalarea pachetelor sau rularea codului din folderul în care te aflai când ai creat mediul virtual.
 
-1. Odată ce mediul virtual a fost activat, comanda implicită `python` va rula versiunea de Python care a fost utilizată pentru a crea mediul virtual. Rulați următoarea comandă pentru a obține versiunea:
+1. După activarea mediului virtual, comanda implicită `python` va rula versiunea de Python folosită pentru crearea mediului virtual. Rulează următoarea comandă pentru a afla versiunea:
 
     ```sh
     python --version
@@ -101,9 +101,9 @@ Configurați un mediu virtual Python și instalați pachetele Pip pentru Counter
     Python 3.9.1
     ```
 
-    > 💁 Versiunea dvs. de Python poate fi diferită - atâta timp cât este versiunea 3.6 sau mai mare, este în regulă. Dacă nu, ștergeți acest folder, instalați o versiune mai nouă de Python și încercați din nou.
+    > 💁 Versiunea ta de Python poate fi diferită - dacă este versiunea 3.6 sau una mai nouă, este în regulă. Dacă nu, șterge acest folder, instalează o versiune mai nouă de Python și încearcă din nou.
 
-1. Rulați următoarele comenzi pentru a instala pachetele Pip pentru CounterFit. Aceste pachete includ aplicația principală CounterFit, precum și shims pentru hardware-ul Grove. Aceste shims vă permit să scrieți cod ca și cum ați programa folosind senzori și actuatori fizici din ecosistemul Grove, dar conectați la dispozitive IoT virtuale.
+1. Rulează următoarele comenzi pentru a instala pachetele Pip pentru CounterFit. Aceste pachete includ aplicația principală CounterFit, precum și module adaptoare pentru hardware-ul Grove. Aceste module adaptoare îți permit să scrii cod ca și cum ai programa senzori și actuatoare fizice din ecosistemul Grove, dar conectate la dispozitive IoT virtuale.
 
     ```sh
     pip install CounterFit
@@ -111,126 +111,128 @@ Configurați un mediu virtual Python și instalați pachetele Pip pentru Counter
     pip install counterfit-shims-grove
     ```
 
-    Aceste pachete Pip vor fi instalate doar în mediul virtual și nu vor fi disponibile în afara acestuia.
+    Aceste pachete pip vor fi instalate doar în mediul virtual și nu vor fi disponibile în afara acestuia.
 
-### Scrieți codul
+### Scrie codul
 
-Odată ce mediul virtual Python este pregătit, puteți scrie codul pentru aplicația 'Hello World'.
+După ce mediul virtual Python este gata, poți scrie codul aplicației „Hello World”.
 
-#### Sarcină - scrieți codul
+#### Sarcină - scrie codul
 
-Creați o aplicație Python pentru a afișa `"Hello World"` în consolă.
+Creează o aplicație Python care afișează `"Hello World"` în consolă.
 
-1. Din terminalul sau linia de comandă, rulați următoarele în mediul virtual pentru a crea un fișier Python numit `app.py`:
+1. Din terminal sau din linia de comandă, rulează următoarea comandă în mediul virtual pentru a crea un fișier Python numit `app.py`:
 
-    * Pe Windows, rulați:
+    * În Windows, rulează:
 
         ```cmd
         type nul > app.py
         ```
 
-    * Pe macOS sau Linux, rulați:
+    * Pe macOS sau Linux, rulează:
 
         ```cmd
         touch app.py
         ```
 
-1. Deschideți folderul curent în VS Code:
+1. Deschide folderul curent în VS Code:
 
     ```sh
     code .
     ```
 
-    > 💁 Dacă terminalul dvs. returnează `command not found` pe macOS, înseamnă că VS Code nu a fost adăugat la PATH-ul dvs. Puteți adăuga VS Code la PATH urmând instrucțiunile din [secțiunea despre lansarea din linia de comandă din documentația VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) și rulați comanda ulterior. VS Code este instalat în mod implicit în PATH pe Windows și Linux.
+    > 💁 Dacă terminalul afișează `command not found` pe macOS, înseamnă că VS Code nu a fost adăugat la PATH. Poți adăuga VS Code la PATH urmând instrucțiunile din secțiunea [Lansarea din linia de comandă din documentația VS Code](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) și apoi rulând comanda. În Windows și Linux, VS Code este adăugat implicit la PATH.
 
-1. Când VS Code se lansează, va activa mediul virtual Python. Mediul virtual selectat va apărea în bara de stare de jos:
+1. Când se lansează VS Code, acesta va activa mediul virtual Python. Mediul virtual selectat va apărea în bara de stare de jos:
 
-    ![VS Code arătând mediul virtual selectat](../../../../../translated_images/ro/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![VS Code afișând mediul virtual selectat](../../../../../translated_images/ro/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. Dacă terminalul VS Code este deja activ când VS Code pornește, acesta nu va avea mediul virtual activat. Cel mai simplu lucru de făcut este să închideți terminalul folosind butonul **Kill the active terminal instance**:
+1. Dacă terminalul VS Code era deja deschis la pornirea VS Code, mediul virtual nu va fi activat în el. Cel mai simplu este să închizi terminalul folosind butonul **Închide instanța activă a terminalului** :
 
-    ![Butonul VS Code Kill the active terminal instance](../../../../../translated_images/ro/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![Butonul VS Code „Închide instanța activă a terminalului”](../../../../../translated_images/ro/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    Puteți spune dacă terminalul are mediul virtual activat, deoarece numele mediului virtual va fi un prefix pe promptul terminalului. De exemplu, ar putea fi:
+    Îți poți da seama dacă mediul virtual este activ în terminal deoarece numele acestuia va apărea ca prefix în promptul terminalului. De exemplu, ar putea fi:
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    Dacă nu aveți `.venv` ca prefix pe prompt, mediul virtual nu este activ în terminal.
+    Dacă nu ai `.venv` ca prefix în prompt, mediul virtual nu este activ în terminal.
 
-1. Lansați un nou terminal VS Code selectând *Terminal -> New Terminal*, sau apăsând `` CTRL+` ``. Noul terminal va încărca mediul virtual, iar apelul pentru activarea acestuia va apărea în terminal. Promptul va avea, de asemenea, numele mediului virtual (`.venv`):
+1. Deschide un terminal VS Code nou selectând *Terminal -> Terminal nou sau apăsând `` CTRL+` ``. Noul terminal va încărca mediul virtual, iar comanda de activare va apărea în terminal. Numele mediului virtual va apărea și în prompt (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. Deschideți fișierul `app.py` din exploratorul VS Code și adăugați următorul cod:
+1. Deschide fișierul `app.py` din exploratorul VS Code și adaugă următorul cod:
 
     ```python
     print('Hello World!')
     ```
 
-    Funcția `print` afișează în consolă ceea ce este transmis către ea.
+    Funcția `print` afișează în consolă orice valoare transmisă acesteia.
 
-1. Din terminalul VS Code, rulați următoarea comandă pentru a rula aplicația Python:
+1. Din terminalul VS Code, rulează următoarea comandă pentru a rula aplicația Python:
 
     ```sh
     python app.py
     ```
 
-    Următorul text va fi în output:
+    În rezultat va apărea următoarele:
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 Programul dvs. 'Hello World' a fost un succes!
+😀 Programul tău „Hello World” a funcționat cu succes!
 
-### Conectați 'hardware-ul'
+### Conectează „hardware-ul”
 
-Ca un al doilea pas 'Hello World', veți rula aplicația CounterFit și veți conecta codul dvs. la aceasta. Acesta este echivalentul virtual al conectării unui hardware IoT la un kit de dezvoltare.
+Ca al doilea pas al aplicației „Hello World”, vei rula aplicația CounterFit și îți vei conecta codul la aceasta. Acesta este echivalentul virtual al conectării unui hardware IoT la un kit de dezvoltare.
 
-#### Sarcină - conectați 'hardware-ul'
+#### Sarcină - conectează „hardware-ul”
 
-1. Din terminalul VS Code, lansați aplicația CounterFit cu următoarea comandă:
+1. Din terminalul VS Code, lansează aplicația CounterFit cu următoarea comandă:
 
     ```sh
     counterfit
     ```
 
-    Aplicația va începe să ruleze și se va deschide în browserul dvs. web:
+    Aplicația va porni și se va deschide în browserul web:
 
-    ![Aplicația Counter Fit rulând într-un browser](../../../../../translated_images/ro/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/ro/counterfit-first-run.433326358b669b31.webp)
 
-    Va fi marcată ca *Disconnected*, cu LED-ul din colțul din dreapta sus stins.
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. Adăugați următorul cod în partea de sus a fișierului `app.py`:
+1. Adaugă următorul cod la începutul fișierului `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    Acest cod importă clasa `CounterFitConnection` din modulul `counterfit_connection`, care provine din pachetul pip `counterfit-connection` pe care l-ați instalat anterior. Apoi inițializează o conexiune la aplicația CounterFit care rulează pe `127.0.0.1`, care este o adresă IP pe care o puteți folosi întotdeauna pentru a accesa computerul local (adesea denumit *localhost*), pe portul 5000.
+    Acest cod importă clasa `CounterFitConnection` din modulul `counterfit_connection` , care provine din pachetul `counterfit-connection` pip instalat anterior. Apoi inițializează o conexiune la aplicația CounterFit care rulează la adresa `127.0.0.1`, o adresă IP pe care o poți folosi oricând pentru a accesa computerul local (denumită adesea *localhost*), pe portul 5000.
 
-    > 💁 Dacă aveți alte aplicații care rulează pe portul 5000, puteți schimba acest lucru actualizând portul în cod și rulând CounterFit folosind `CounterFit --port <port_number>`, înlocuind `<port_number>` cu portul pe care doriți să îl utilizați.
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. Va trebui să lansați un nou terminal VS Code selectând butonul **Create a new integrated terminal**. Acest lucru se datorează faptului că aplicația CounterFit rulează în terminalul curent.
+1. Va trebui să deschizi un terminal VS Code nou selectând butonul **Creează un terminal integrat nou** . Acest lucru este necesar deoarece aplicația CounterFit rulează în terminalul curent.
 
-    ![Butonul VS Code Create a new integrated terminal](../../../../../translated_images/ro/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![Butonul VS Code „Creează un terminal integrat nou”](../../../../../translated_images/ro/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. În acest nou terminal, rulați fișierul `app.py` ca înainte. Statusul CounterFit se va schimba la **Connected**, iar LED-ul se va aprinde.
+1. În acest terminal nou, rulează fișierul `app.py` ca mai înainte. Starea CounterFit se va schimba în **Conectat** iar LED-ul se va aprinde.
 
-    ![Counter Fit arătând ca fiind conectat](../../../../../translated_images/ro/counterfit-connected.ed30b46d8f79b092.webp)
+    ![CounterFit indică starea de conectare](../../../../../translated_images/ro/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 Puteți găsi acest cod în folderul [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device).
+> 💁 Poți găsi acest cod în folderul [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) .
 
-😀 Conexiunea dvs. la hardware a fost un succes!
+😀 Conectarea la hardware a reușit!
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

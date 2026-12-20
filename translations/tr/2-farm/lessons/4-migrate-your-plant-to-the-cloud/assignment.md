@@ -1,24 +1,26 @@
-# Bulut Hizmetleri Hakkında Bilgi Edinin
+# Bulut hizmetleri hakkında bilgi edinin
 
-## Talimatlar
+## Yönergeler
 
-Microsoft'un Azure gibi bulutları, yalnızca kiralanabilir işlem gücü sunmaktan daha fazlasını sağlar. Bulut hizmetlerinin ana türleri şunlardır:
+Microsoft Azure gibi bulut hizmetleri, kiralanabilecek hesaplama kaynaklarından daha fazlasını sunar. Başlıca bulut hizmeti türleri şunlardır:
 
 * Hizmet olarak altyapı (IaaS)
 * Hizmet olarak platform (PaaS)
 * Sunucusuz
 * Hizmet olarak yazılım (SaaS)
 
-Bu farklı hizmet türlerini öğrenin ve ne olduklarını, nasıl farklılık gösterdiklerini açıklayın. IoT geliştiricileri için hangi hizmetlerin önemli olduğunu açıklayın.
+Bu farklı hizmet türleri hakkında bilgi edinin; ne olduklarını ve aralarındaki farkları açıklayın. IoT geliştiricileri için hangi hizmet türlerinin uygun olduğunu açıklayın.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriter | Örnek Niteliğinde | Yeterli | Geliştirme Gerekiyor |
-| ------- | ----------------- | ------- | -------------------- |
-| Farklı bulut hizmetlerini açıklayın | 4 tür hizmetin tamamını açık bir şekilde açıkladı | 3 tür hizmeti açıklayabildi | Sadece 1 veya 2 tür hizmeti açıklayabildi |
-| IoT için hangi hizmetin önemli olduğunu açıklayın | IoT geliştiricileri için hangi hizmetlerin önemli olduğunu ve nedenini açıkladı | IoT geliştiricileri için hangi hizmetlerin önemli olduğunu açıkladı ancak nedenini açıklamadı | IoT geliştiricileri için hangi hizmetlerin önemli olduğunu açıklayamadı |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+| Farklı bulut hizmetlerini açıklama | Dört hizmet türünün tümünü açıkça açıkladı | Üç hizmet türünü açıklayabildi | Hizmet türlerinden yalnızca birini veya ikisini açıklayabildi |
+| IoT için hangi hizmet türünün uygun olduğunu açıklama | IoT geliştiricileri için hangi hizmet türlerinin uygun olduğunu ve nedenini açıkladı | IoT geliştiricileri için hangi hizmet türlerinin uygun olduğunu açıkladı ancak nedenini belirtmedi | IoT geliştiricileri için hangi hizmet türlerinin uygun olduğunu açıklayamadı |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,268 +1,273 @@
-# IoT'ye Daha Derin Bir Bakış
+# IoT'ye daha yakından bakış
 
-![Bu dersin genel bir sketchnote görünümü](../../../../../translated_images/tr/lesson-2.324b0580d620c25e.webp)
+![Bu dersin görsel notlarla özeti](../../../../../translated_images/tr/lesson-2.324b0580d620c25e.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için resme tıklayın.
+> Görsel notlar: [Nitya Narasimhan](https://github.com/nitya). Daha büyük sürümünü görmek için görsele tıklayın.
 
-Bu ders, [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından sunulan [Hello IoT serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) kapsamında öğretilmiştir. Ders, 1 saatlik bir ders ve ardından dersin bazı bölümlerine daha derinlemesine bakış ve soruların yanıtlandığı 1 saatlik bir ofis saati olmak üzere iki video olarak sunulmuştur.
+Bu ders, [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak [Microsoft Reactor'da](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)verildi. Ders, 1 saatlik bir ders ve dersin bazı bölümlerini daha ayrıntılı inceleyip soruları yanıtlayan 1 saatlik bir soru-cevap oturumu olmak üzere 2 video halinde sunuldu.
 
-[![Ders 2: IoT'ye Daha Derin Bir Bakış](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
+[![Ders 2: IoT'ye daha yakından bakış](https://img.youtube.com/vi/t0SySWw3z9M/0.jpg)](https://youtu.be/t0SySWw3z9M)
 
-[![Ders 2: IoT'ye Daha Derin Bir Bakış - Ofis Saatleri](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
+[![Ders 2: IoT'ye daha yakından bakış - Soru-cevap oturumu](https://img.youtube.com/vi/tTZYf9EST1E/0.jpg)](https://youtu.be/tTZYf9EST1E)
 
-> 🎥 Videoları izlemek için yukarıdaki resimlere tıklayın
+> 🎥 Videoları izlemek için yukarıdaki görsellere tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/3)
 
 ## Giriş
 
-Bu ders, önceki derste ele alınan bazı kavramlara daha derinlemesine bir bakış sunar.
+Bu derste, önceki derste ele alınan bazı kavramlara daha yakından bakacağız.
 
-Bu derste ele alacağımız konular:
+Bu derste şunları ele alacağız:
 
-* [Bir IoT uygulamasının bileşenleri](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Mikrokontrolcülere daha derinlemesine bakış](../../../../../1-getting-started/lessons/2-deeper-dive)
-* [Tek kartlı bilgisayarlara daha derinlemesine bakış](../../../../../1-getting-started/lessons/2-deeper-dive)
+* [Bir IoT uygulamasının bileşenleri](#components-of-an-iot-application)
+* [Mikrodenetleyicilere daha yakından bakış](#deeper-dive-into-microcontrollers)
+* [Tek kartlı bilgisayarlara daha yakından bakış](#deeper-dive-into-single-board-computers)
 
-## Bir IoT Uygulamasının Bileşenleri
+## Bir IoT uygulamasının bileşenleri
 
-Bir IoT uygulamasının iki bileşeni vardır: *İnternet* ve *şey*. Şimdi bu iki bileşene biraz daha detaylı bakalım.
+Bir IoT uygulamasının iki bileşeni *İnternet* ve *nesnedir*. Bu iki bileşene biraz daha ayrıntılı bakalım.
 
-### Şey
+### Nesne
 
-![Bir Raspberry Pi 4](../../../../../translated_images/tr/raspberry-pi-4.fd4590d308c3d456.webp)
+![Raspberry Pi 4](../../../../../translated_images/tr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-IoT'nin **Şey** kısmı, fiziksel dünyayla etkileşim kurabilen bir cihazı ifade eder. Bu cihazlar genellikle küçük, düşük fiyatlı bilgisayarlardır, düşük hızlarda çalışır ve düşük güç kullanır - örneğin, yalnızca birkaç yüz megahertz hızında çalışan ve bazen o kadar az güç tüketen basit mikrokontrolcüler (PC'deki gigabaytlar yerine kilobaytlar RAM ile) ki pillerle haftalar, aylar veya hatta yıllarca çalışabilirler.
+IoT uygulamasındaki **Nesne** bölümü, fiziksel dünyayla etkileşim kurabilen bir cihazı ifade eder. Bu cihazlar genellikle düşük hızlarda çalışan ve az güç tüketen, küçük ve ucuz bilgisayarlardır; örneğin RAM'i kilobaytlarla ifade edilen basit mikrodenetleyiciler (bir bilgisayardaki gigabaytlarla karşılaştırıldığında) yalnızca birkaç yüz megahertz hızında çalışırlar (bir bilgisayardaki gigahertzlerle karşılaştırıldığında), ancak bazen o kadar az güç tüketirler ki pillerle haftalarca, aylarca, hatta yıllarca çalışabilirler.
 
-Bu cihazlar fiziksel dünyayla etkileşim kurar; ya sensörler kullanarak çevrelerinden veri toplar ya da çıkışlar veya aktüatörler aracılığıyla fiziksel değişiklikler yapar. Bunun tipik bir örneği akıllı bir termostattır - bir sıcaklık sensörüne, bir dokunmatik ekran veya bir düğme gibi istenen sıcaklığı ayarlama yöntemine ve algılanan sıcaklık istenen aralığın dışındaysa açılabilen bir ısıtma veya soğutma sistemine bağlanma yeteneğine sahip bir cihaz. Sıcaklık sensörü odanın çok soğuk olduğunu algılar ve bir aktüatör ısıtmayı açar.
+Bu cihazlar, çevrelerinden veri toplamak için sensörler kullanarak veya fiziksel değişiklikler yapmak için çıkışları ya da aktüatörleri kontrol ederek fiziksel dünyayla etkileşime girer. Bunun tipik bir örneği akıllı termostattır: sıcaklık sensörü, kadran veya dokunmatik ekran gibi istenen sıcaklığı ayarlamaya yarayan bir araç ve algılanan sıcaklık istenen aralığın dışındayken çalıştırılabilen bir ısıtma ya da soğutma sistemine bağlantı içeren bir cihaz. Sıcaklık sensörü odanın çok soğuk olduğunu algılar ve bir aktüatör ısıtmayı açar.
 
-![Bir IoT cihazına giriş olarak sıcaklık ve bir düğme, çıkış olarak bir ısıtıcı kontrolünü gösteren bir diyagram](../../../../../translated_images/tr/basic-thermostat.a923217fd1f37e5a.webp)
+![IoT cihazına giriş olarak sıcaklığı ve kadranı, çıkış olarak da ısıtıcının kontrolünü gösteren bir şema](../../../../../translated_images/tr/basic-thermostat.a923217fd1f37e5a.webp)
 
-IoT cihazı olarak hareket edebilecek çok çeşitli şeyler vardır; bir şeyi algılayan özel donanımdan genel amaçlı cihazlara kadar, hatta akıllı telefonunuz bile! Bir akıllı telefon, çevresindeki dünyayı algılamak için sensörler ve dünyayla etkileşim kurmak için aktüatörler kullanabilir - örneğin, bir GPS sensörü kullanarak konumunuzu algılayabilir ve bir hoparlör kullanarak bir hedefe navigasyon talimatları verebilir.
+IoT cihazı olarak işlev görebilecek çok çeşitli nesneler vardır: yalnızca tek bir şeyi algılayan özel donanımlardan genel amaçlı cihazlara, hatta akıllı telefonunuza kadar! Akıllı telefon, etrafındaki dünyayı algılamak için sensörlerden, dünyayla etkileşim kurmak içinse aktüatörlerden yararlanabilir. Örneğin, konumunuzu belirlemek için bir GPS sensörü, gideceğiniz yere yönelik yol tarifi vermek için de bir hoparlör kullanabilir.
 
-✅ Çevrenizdeki sensörlerden veri okuyan ve bu verileri kullanarak kararlar alan diğer sistemleri düşünün. Bir örnek, bir fırının termostatı olabilir. Daha fazla örnek bulabilir misiniz?
+✅ Çevrenizde bir sensörden veri okuyup bu verileri karar vermek için kullanan başka sistemler düşünün. Fırındaki termostat buna bir örnektir. Başka örnekler bulabilir misiniz?
 
 ### İnternet
 
-IoT uygulamasının **İnternet** tarafı, IoT cihazının veri göndermek ve almak için bağlanabileceği uygulamaları, ayrıca IoT cihazından gelen verileri işleyebilecek ve IoT cihazının aktüatörlerine hangi taleplerin gönderileceğine karar vermeye yardımcı olabilecek diğer uygulamaları içerir.
+IoT uygulamasının **İnternet** tarafı, IoT cihazının veri gönderip almak için bağlanabileceği uygulamalardan ve IoT cihazından gelen verileri işleyerek cihazın aktüatörlerine gönderilecek komutların belirlenmesine yardımcı olabilecek diğer uygulamalardan oluşur.
 
-Tipik bir kurulum, IoT cihazının bağlandığı bir tür bulut hizmetine sahip olmak ve bu bulut hizmetinin güvenlik gibi şeyleri, IoT cihazından gelen mesajları almayı ve cihaza mesajlar göndermeyi yönetmesidir. Bu bulut hizmeti daha sonra sensör verilerini işleyebilecek veya depolayabilecek diğer uygulamalara bağlanır ya da diğer sistemlerden gelen verilerle sensör verilerini kullanarak kararlar alır.
+Yaygın kurulumlardan biri, IoT cihazının bir tür bulut hizmetine bağlanmasıdır. Bu bulut hizmeti güvenlik gibi konuları ele alır, IoT cihazından gelen iletileri alır ve cihaza geri iletiler gönderir. Ardından bu bulut hizmeti; sensör verilerini işleyebilen veya depolayabilen ya da karar vermek için sensör verilerini diğer sistemlerden gelen verilerle birlikte kullanabilen başka uygulamalara bağlanır.
 
-Cihazlar her zaman WiFi veya kablolu bağlantılar üzerinden doğrudan İnternet'e bağlanmaz. Bazı cihazlar, Bluetooth gibi teknolojiler üzerinden birbirleriyle konuşmak için ağ oluşturmayı kullanır ve bir İnternet bağlantısına sahip bir hub cihazı üzerinden bağlanır.
+Cihazlar her zaman doğrudan kendileri WiFi veya kablolu bağlantılar aracılığıyla İnternet'e bağlanmaz. Bazı cihazlar, birbirleriyle Bluetooth gibi teknolojiler üzerinden iletişim kurmak için ağ örgüsü kullanır ve İnternet bağlantısı olan bir merkez cihaz üzerinden bağlanır.
 
-Akıllı termostat örneğinde, termostat ev WiFi'sini kullanarak bulutta çalışan bir bulut hizmetine bağlanır. Bu bulut hizmetine sıcaklık verilerini gönderir ve buradan bir tür veritabanına yazılır, böylece ev sahibi bir telefon uygulaması kullanarak mevcut ve geçmiş sıcaklıkları kontrol edebilir. Buluttaki başka bir hizmet, ev sahibinin istediği sıcaklığı bilir ve bulut hizmeti aracılığıyla IoT cihazına mesajlar göndererek ısıtma sistemini açıp kapatmasını söyler.
+Akıllı termostat örneğinde termostat, evin WiFi ağı üzerinden bulutta çalışan bir bulut hizmetine bağlanır. Sıcaklık verilerini bu bulut hizmetine gönderir; buradan da veriler bir tür veritabanına yazılır ve ev sahibi telefon uygulamasını kullanarak mevcut ve geçmiş sıcaklıkları kontrol edebilir. Buluttaki başka bir hizmet, ev sahibinin istediği sıcaklığı bilir ve bulut hizmeti üzerinden IoT cihazına iletiler göndererek ısıtma sistemine açılmasını veya kapanmasını söyler.
 
-![Bir IoT cihazına giriş olarak sıcaklık ve bir düğme, IoT cihazının bulutla iki yönlü iletişimi, bulutun telefonla iki yönlü iletişimi ve IoT cihazından bir ısıtıcı kontrolü çıkışı gösteren bir diyagram](../../../../../translated_images/tr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
+![IoT cihazına giriş olarak sıcaklığı ve kadranı, IoT cihazı ile bulut arasında çift yönlü iletişimi, bulut ile telefon arasında çift yönlü iletişimi ve IoT cihazından çıkış olarak ısıtıcının kontrolünü gösteren bir şema](../../../../../translated_images/tr/mobile-controlled-thermostat.4a994010473d8d6a.webp)
 
-Daha akıllı bir versiyon, buluttaki AI'yi diğer IoT cihazlarına bağlı diğer sensörlerden gelen verilerle, örneğin hangi odaların kullanıldığını algılayan doluluk sensörleriyle, hava durumu ve hatta takviminiz gibi verilerle birleştirerek sıcaklığı akıllı bir şekilde ayarlamak için kararlar alabilir. Örneğin, takviminizden tatilde olduğunuzu okursa ısıtmanızı kapatabilir veya hangi odaları kullandığınıza bağlı olarak oda bazında ısıtmayı kapatabilir, zamanla daha doğru olmak için verilerden öğrenebilir.
+Daha da akıllı bir sürüm, sıcaklığı akıllıca ayarlamak için karar verirken buluttaki yapay zekâyı; kullanımda olan odaları algılayan doluluk sensörleri gibi diğer IoT cihazlarına bağlı sensörlerden gelen verilerle, hava durumu ve hatta takviminiz gibi verilerle birlikte kullanabilir. Örneğin, takviminizde tatilde olduğunuzu görürse ısıtmayı kapatabilir veya hangi odaları kullandığınıza bağlı olarak odaları ayrı ayrı kontrol edebilir; zaman içinde verilerden öğrenerek giderek daha isabetli kararlar verebilir.
 
-![Bir IoT cihazına giriş olarak birden fazla sıcaklık sensörü ve bir düğme, IoT cihazının bulutla iki yönlü iletişimi, bulutun telefon, takvim ve hava durumu hizmetiyle iki yönlü iletişimi ve IoT cihazından bir ısıtıcı kontrolü çıkışı gösteren bir diyagram](../../../../../translated_images/tr/smarter-thermostat.a75855f15d2d9e63.webp)
+![IoT cihazına giriş olarak birden fazla sıcaklık sensörünü ve kadranı, IoT cihazı ile bulut arasında çift yönlü iletişimi, bulut ile telefon, takvim ve hava durumu hizmeti arasında çift yönlü iletişimi ve IoT cihazından çıkış olarak ısıtıcının kontrolünü gösteren bir şema](../../../../../translated_images/tr/smarter-thermostat.a75855f15d2d9e63.webp)
 
-✅ İnternet bağlantılı bir termostatı daha akıllı hale getirebilecek başka hangi veriler olabilir?
+✅ İnternete bağlı bir termostatı daha akıllı hâle getirmeye başka hangi veriler yardımcı olabilir?
 
-### Edge'de IoT
+### Uçta IoT
 
-IoT'deki "I" harfi İnternet'i temsil etse de, bu cihazların İnternet'e bağlanması gerekmez. Bazı durumlarda, cihazlar yerel ağınızda çalışan ve verileri İnternet üzerinden bir çağrı yapmadan işleyebilen 'edge' cihazlara bağlanabilir. Bu, çok fazla veri olduğunda veya İnternet bağlantısı yavaş olduğunda daha hızlı olabilir, İnternet bağlantısının mümkün olmadığı durumlarda (örneğin bir gemide veya insani bir kriz sırasında bir afet bölgesinde) çevrimdışı çalışmanıza olanak tanır ve verilerinizi özel tutmanızı sağlar. Bazı cihazlar, bulut araçları kullanılarak oluşturulan işleme kodunu içerir ve bir karar vermek için İnternet bağlantısı kullanmadan verileri toplamak ve yanıt vermek için bunu yerel olarak çalıştırır.
+IoT'deki I, İnternet anlamına gelse de bu cihazların İnternet'e bağlanması gerekmez. Bazı durumlarda cihazlar, yerel ağınızda çalışan ve İnternet üzerinden bağlantı kurmadan veri işlemenizi sağlayan 'uç' cihazlara, yani ağ geçidi cihazlarına bağlanabilir. Çok fazla veriniz veya yavaş bir İnternet bağlantınız olduğunda bu yöntem daha hızlı olabilir; bir gemide veya insani kriz sırasında afet bölgesinde olduğu gibi İnternet bağlantısının mümkün olmadığı yerlerde çevrimdışı çalışmanıza ve verileri gizli tutmanıza olanak tanır. Bazı cihazlar, bulut araçları kullanılarak oluşturulmuş işlem kodlarını içerir ve karar vermek için İnternet bağlantısı kullanmadan verileri toplamak ve bunlara yanıt vermek üzere bu kodları yerel olarak çalıştırır.
 
-Bunun bir örneği, Apple HomePod, Amazon Alexa veya Google Home gibi bir akıllı ev cihazıdır. Bu cihazlar, bulutta eğitilmiş AI modellerini kullanarak sesinizi dinler, ancak yerel olarak cihazda çalışır. Bu cihazlar, belirli bir kelime veya ifade söylendiğinde 'uyanır' ve yalnızca o zaman konuşmanızı işlemek için İnternet üzerinden gönderir. Cihaz, konuşmanızdaki bir duraklamayı algıladığında uygun bir noktada konuşmayı göndermeyi durdurur. Cihazı uyandıran kelimeyi söylemeden önce söyledikleriniz ve cihaz dinlemeyi durdurduktan sonra söyledikleriniz, cihaz sağlayıcısına İnternet üzerinden gönderilmez ve bu nedenle özel kalır.
+Bunun bir örneği, Apple HomePod, Amazon Alexa veya Google Home gibi akıllı ev cihazlarıdır. Bu cihazlar, bulutta eğitilmiş yapay zekâ modellerini kullanır ancak bunları cihaz üzerinde yerel olarak çalıştırarak sesinizi dinler. Belirli bir sözcük veya ifade söylendiğinde 'uyanırlar' ve ancak o zaman konuşmanızı işlenmek üzere İnternet üzerinden gönderirler. Konuşmanızda bir duraklama algıladıklarında olduğu gibi uygun bir noktada konuşmayı göndermeyi durdururlar. Cihazı uyandırma sözcüğüyle etkinleştirmeden önce söyledikleriniz ve cihaz dinlemeyi bıraktıktan sonra söyledikleriniz İnternet üzerinden cihaz sağlayıcısına gönderilmez ve bu nedenle gizli kalır.
 
-✅ Gizliliğin önemli olduğu ve verilerin işlenmesinin bulutta değil edge'de yapılmasının daha iyi olacağı diğer senaryoları düşünün. Bir ipucu: Kameralar veya diğer görüntüleme cihazları olan IoT cihazlarını düşünün.
+✅ Verilerin bulut yerine uçta işlenmesinin daha iyi olacağı, gizliliğin önemli olduğu başka durumlar düşünün. İpucu: Üzerinde kamera veya başka görüntüleme cihazları bulunan IoT cihazlarını düşünün.
 
 ### IoT Güvenliği
 
-Herhangi bir İnternet bağlantısında, güvenlik önemli bir husustur. Eski bir şaka, 'IoT'deki S harfi Güvenlik için' der - IoT'de 'S' harfi yoktur, bu da güvenli olmadığını ima eder.
+İnternet bağlantısı söz konusu olduğunda güvenlik önemli bir konudur. Eski bir şakaya göre IoT'deki S, Güvenlik anlamına gelir; oysa IoT'de 'S' yoktur ve bu da güvenli olmadığını ima eder.
 
-IoT cihazları bir bulut hizmetine bağlanır ve bu nedenle yalnızca o bulut hizmeti kadar güvenlidir - eğer bulut hizmetiniz herhangi bir cihazın bağlanmasına izin veriyorsa, kötü niyetli veriler gönderilebilir veya virüs saldırıları gerçekleşebilir. Bu, IoT cihazlarının diğer cihazlarla etkileşim kurması ve kontrol etmesi nedeniyle çok gerçek dünya sonuçlarına yol açabilir. Örneğin, [Stuxnet solucanı](https://wikipedia.org/wiki/Stuxnet) santrifüjlerdeki vanaları manipüle ederek zarar vermiştir. Hackerlar ayrıca [zayıf güvenlikten yararlanarak bebek monitörlerine](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ve diğer ev gözetim cihazlarına erişim sağlamıştır.
+IoT cihazları bir bulut hizmetine bağlanır ve bu nedenle ancak o bulut hizmeti kadar güvenlidir. Bulut hizmetiniz herhangi bir cihazın bağlanmasına izin veriyorsa kötü amaçlı veriler gönderilebilir veya virüs saldırıları gerçekleşebilir. IoT cihazları diğer cihazlarla etkileşime girip onları kontrol ettiğinden bunun gerçek dünyada çok ciddi sonuçları olabilir. Örneğin, [Stuxnet solucanı](https://wikipedia.org/wiki/Stuxnet) santrifüjlerdeki vanaları manipüle ederek onlara zarar verdi. Bilgisayar korsanları ayrıca [bebek monitörlerine erişmek için zayıf güvenlikten yararlandı](https://www.npr.org/sections/thetwo-way/2018/06/05/617196788/s-c-mom-says-baby-monitor-was-hacked-experts-say-many-devices-are-vulnerable) ve diğer ev gözetim cihazlarına da erişti.
 
-> 💁 Bazen IoT cihazları ve edge cihazları, verileri özel ve güvenli tutmak için tamamen İnternet'ten izole edilmiş bir ağda çalışır. Bu, [air-gapping](https://wikipedia.org/wiki/Air_gap_(networking)) olarak bilinir.
+> 💁 Bazen IoT cihazları ve uç cihazlar, verileri gizli ve güvende tutmak için İnternet'ten tamamen yalıtılmış bir ağda çalışır. Bu yönteme [fiziksel ağ izolasyonu](https://wikipedia.org/wiki/Air_gap_(networking)).
 
-## Mikrokontrolcülere Daha Derinlemesine Bakış
+## Mikrodenetleyicilere daha yakından bakış
 
-Son derste mikrokontrolcülerden bahsetmiştik. Şimdi onlara daha derinlemesine bakalım.
+Önceki derste mikrodenetleyicileri tanıtmıştık. Şimdi onları daha yakından inceleyelim.
 
 ### CPU
 
-CPU, mikrokontrolcünün 'beyni'dir. Kodunuzu çalıştıran ve bağlı cihazlardan veri alıp gönderebilen işlemcidir. CPU'lar bir veya daha fazla çekirdek içerebilir - temelde kodunuzu çalıştırmak için birlikte çalışabilen bir veya daha fazla CPU.
+CPU, mikrodenetleyicinin 'beynidir'. Kodunuzu çalıştıran, bağlı cihazlara veri gönderebilen ve onlardan veri alabilen işlemcidir. CPU'lar bir veya daha fazla çekirdek içerebilir; bunlar, kodunuzu çalıştırmak için birlikte çalışabilen bir veya daha fazla CPU'dur.
 
-CPU'lar, saniyede milyonlarca veya milyarlarca kez tikleyen bir saate dayanır. Her tik veya döngü, CPU'nun gerçekleştirebileceği eylemleri senkronize eder. Her tikte, CPU bir programdan bir talimatı çalıştırabilir, örneğin bir harici cihazdan veri almak veya matematiksel bir hesaplama yapmak. Bu düzenli döngü, bir sonraki talimat işlenmeden önce tüm eylemlerin tamamlanmasını sağlar.
+CPU'lar, saniyede milyonlarca veya milyarlarca kez ilerleyen bir saat sinyaline dayanır. Her sinyal vuruşu veya döngü, CPU'nun gerçekleştirebileceği eylemleri eşzamanlar. Her vuruşta CPU, harici bir cihazdan veri alma veya matematiksel bir hesaplama yapma gibi bir program talimatını yürütebilir. Bu düzenli döngü, bir sonraki talimat işlenmeden önce tüm eylemlerin tamamlanmasını sağlar.
 
-Saat döngüsü ne kadar hızlı olursa, saniyede o kadar fazla talimat işlenebilir ve dolayısıyla CPU o kadar hızlı olur. CPU hızları, saniyede bir döngü veya saat tikini ifade eden standart bir birim olan [Hertz (Hz)](https://wikipedia.org/wiki/Hertz) cinsinden ölçülür.
+Saat döngüsü ne kadar hızlıysa her saniye o kadar çok talimat işlenebilir ve dolayısıyla CPU da o kadar hızlı çalışır. CPU hızları [Hertz (Hz)](https://wikipedia.org/wiki/Hertz)cinsinden ölçülür. Bu standart birimde 1 Hz, saniyede bir döngü veya saat vuruşu anlamına gelir.
 
-> 🎓 CPU hızları genellikle MHz veya GHz olarak verilir. 1MHz, 1 milyon Hz, 1GHz, 1 milyar Hz'dir.
+> 🎓 CPU hızları genellikle MHz veya GHz cinsinden belirtilir. 1MHz, 1 milyon Hz; 1GHz ise 1 milyar Hz'dir.
 
-> 💁 CPU'lar programları [fetch-decode-execute döngüsü](https://wikipedia.org/wiki/Instruction_cycle) kullanarak çalıştırır. Her saat tikinde, CPU bellekteki bir sonraki talimatı alır, kodunu çözer ve ardından iki sayıyı toplamak gibi bir aritmetik mantık birimi (ALU) kullanarak çalıştırır. Bazı işlemler birden fazla tik gerektirir, bu nedenle bir sonraki döngü, talimat tamamlandıktan sonraki tikte çalışır.
+> 💁 CPU'lar programları [getir-kodunu çöz-yürüt döngüsünü](https://wikipedia.org/wiki/Instruction_cycle)kullanarak çalıştırır. CPU her saat vuruşunda sonraki talimatı bellekten alır, kodunu çözer ve ardından örneğin bir aritmetik mantık birimi kullanarak yürütür (ALU) iki sayıyı toplamak için. Bazı talimatların yürütülmesi birden fazla vuruş sürer; bu nedenle sonraki döngü, talimat tamamlandıktan sonraki vuruşta başlar.
 
-![Fetch decode execute döngüleri, RAM'de depolanan programdan bir talimat almayı, ardından bunu CPU'da kod çözmeyi ve çalıştırmayı gösterir](../../../../../translated_images/tr/fetch-decode-execute.2fd6f150f6280392.webp)
+![Getir-kodunu çöz-yürüt döngülerini gösteren; RAM'de saklanan programdan bir talimatın alınmasını, ardından CPU'da kodunun çözülüp yürütülmesini gösteren şema](../../../../../translated_images/tr/fetch-decode-execute.2fd6f150f6280392.webp)
 
-Mikrokontrolcüler, masaüstü veya dizüstü bilgisayarlar ya da çoğu akıllı telefonlardan çok daha düşük saat hızlarına sahiptir. Örneğin, Wio Terminal'in CPU'su 120MHz veya saniyede 120.000.000 döngü hızında çalışır.
+Mikrodenetleyicilerin saat hızları masaüstü veya dizüstü bilgisayarlardan, hatta çoğu akıllı telefondan çok daha düşüktür. Örneğin Wio Terminal, saniyede 120MHz veya 120.000.000 döngüde çalışan bir CPU'ya sahiptir.
 
-✅ Ortalama bir PC veya Mac, birden fazla çekirdeğe sahip ve birden fazla Gigahertz hızında çalışan bir CPU'ya sahiptir, yani saat tikleri saniyede milyarlarca kez gerçekleşir. Bilgisayarınızın saat hızını araştırın ve Wio Terminal'den kaç kat daha hızlı olduğunu karşılaştırın.
+✅ Ortalama bir PC veya Mac'te, birden fazla gigahertz hızında çalışan ve saniyede milyarlarca kez saat vuruşu gerçekleştiren birden fazla çekirdekli CPU bulunur. Bilgisayarınızın saat hızını araştırın ve Wio Terminal'den kaç kat daha hızlı olduğunu karşılaştırın.
 
-Her saat döngüsü güç çeker ve ısı üretir. Tikler ne kadar hızlı olursa, o kadar fazla güç tüketilir ve o kadar fazla ısı üretilir. PC'ler, ısıyı uzaklaştırmak için ısı alıcıları ve fanlara sahiptir, aksi takdirde birkaç saniye içinde aşırı ısınır ve kapanır. Mikrokontrolcüler genellikle bunlara sahip değildir çünkü çok daha soğuk çalışır ve dolayısıyla çok daha yavaş çalışır. PC'ler ana güç veya birkaç saatlik büyük pillerle çalışır, mikrokontrolcüler küçük pillerle günler, aylar veya hatta yıllarca çalışabilir. Mikrokontrolcüler ayrıca farklı hızlarda çalışan çekirdeklere sahip olabilir, CPU üzerindeki talep düşük olduğunda daha düşük hızlı düşük güç çekirdeklerine geçerek güç tüketimini azaltabilir.
+Her saat döngüsü güç tüketir ve ısı üretir. Vuruşlar hızlandıkça daha fazla güç tüketilir ve daha fazla ısı üretilir. PC'lerde ısıyı uzaklaştırmak için soğutucular ve fanlar bulunur; bunlar olmadan bilgisayarlar saniyeler içinde aşırı ısınır ve kapanır. Mikrodenetleyiciler genellikle bunlara sahip değildir; çünkü çok daha az ısınarak ve dolayısıyla çok daha düşük hızlarda çalışırlar. PC'ler şebeke elektriğiyle veya büyük pillerle birkaç saat çalışırken mikrodenetleyiciler küçük pillerle günlerce, aylarca, hatta yıllarca çalışabilir. Mikrodenetleyicilerde farklı hızlarda çalışan çekirdekler de bulunabilir; CPU üzerindeki yük azaldığında güç tüketimini düşürmek için daha yavaş ve az güç tüketen çekirdeklere geçilebilir.
 
-> 💁 Bazı PC'ler ve Mac'ler, hızlı yüksek güçlü çekirdekler ve daha yavaş düşük güçlü çekirdeklerin aynı karışımını benimseyerek pil tasarrufu sağlamak için geçiş yapıyor. Örneğin, en son Apple dizüstü bilgisayarlardaki M1 çipi, pil ömrünü veya hızı optimize etmek için çalıştırılan göreve bağlı olarak 4 performans çekirdeği ve 4 verimlilik çekirdeği arasında geçiş yapabilir.
+> 💁 Bazı PC ve Mac'lerde de pil tasarrufu için hızlı ve yüksek güç tüketen çekirdeklerle daha yavaş ve az güç tüketen çekirdeklerin birlikte kullanıldığı benzer bir yapı benimseniyor. Örneğin, en yeni Apple dizüstü bilgisayarlardaki M1 yongası, çalıştırılan göreve bağlı olarak pil ömrünü veya hızı optimize etmek için 4 performans çekirdeği ile 4 verimlilik çekirdeği arasında geçiş yapabilir.
 
-✅ Küçük bir araştırma yapın: CPU'lar hakkında [Wikipedia CPU makalesini](https://wikipedia.org/wiki/Central_processing_unit) okuyun.
+✅ Biraz araştırma yapın: CPU'lar hakkında şu kaynaktan bilgi edinin: [Wikipedia'daki CPU makalesi](https://wikipedia.org/wiki/Central_processing_unit)
 
 #### Görev
 
 Wio Terminal'i inceleyin.
 
-Bu derslerde Wio Terminal kullanıyorsanız, CPU'yu bulmaya çalışın. [Wio Terminal ürün sayfasındaki](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) *Donanım Genel Bakış* bölümünü bulun, iç kısımların bir resmini görün ve CPU'yu arka taraftaki şeffaf plastik pencereden bulmaya çalışın.
+Bu derslerde Wio Terminal kullanıyorsanız CPU'sunu bulmaya çalışın. Ürünün *Donanıma Genel Bakış* bölümünde yer alan [Wio Terminal ürün sayfasındaki](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) iç parçaların fotoğrafını inceleyin ve arka taraftaki şeffaf pencereden CPU'yu bulmaya çalışın.
 
 ### Bellek
 
-Mikrokontrolcüler genellikle iki tür belleğe sahiptir - program belleği ve rastgele erişim belleği (RAM).
+Mikrodenetleyicilerde genellikle iki tür bellek bulunur: program belleği ve rastgele erişimli bellek (RAM).
 
-Program belleği kalıcıdır, yani yazılan her şey cihazda güç olmadığında bile kalır. Bu bellek, program kodunuzu depolar.
+Program belleği kalıcıdır; yani cihaza güç verilmediğinde de belleğe yazılanlar korunur. Program kodunuz bu bellekte saklanır.
 
-RAM, programın çalışması için kullanılan bellektir ve programınız tarafından tahsis edilen değişkenleri ve çevre birimlerinden toplanan verileri içerir. RAM geçicidir, güç kesildiğinde içerik kaybolur ve programınız etkili bir şekilde sıfırlanır.
-🎓 Program hafızası kodunuzu saklar ve güç olmadığında bile kalır.
-🎓 RAM, programınızı çalıştırmak için kullanılır ve güç olmadığında sıfırlanır.
+RAM, programın çalışması için kullanılan bellektir; programınızın ayırdığı değişkenleri ve çevre birimlerinden toplanan verileri içerir. RAM geçicidir; güç kesildiğinde içeriği kaybolur ve programınız fiilen sıfırlanır.
 
-CPU gibi, bir mikrodenetleyicideki bellek, bir PC veya Mac'ten kat kat daha küçüktür. Tipik bir PC'de 8 Gigabayt (GB) RAM bulunabilir, yani 8.000.000.000 bayt, her bayt bir harf veya 0-255 arasında bir sayı depolayacak kadar alan sağlar. Bir mikrodenetleyicide ise yalnızca Kilobayt (KB) RAM bulunur; bir kilobayt 1.000 bayttır. Yukarıda bahsedilen Wio terminali 192KB RAM'e, yani 192.000 bayta sahiptir - bu, ortalama bir PC'den 40.000 kat daha azdır!
+> 🎓 Program belleği kodunuzu saklar ve güç kesildiğinde de korunur.
 
-Aşağıdaki diyagram, 192KB ile 8GB arasındaki boyut farkını göstermektedir - merkezdeki küçük nokta 192KB'yi temsil eder.
+> 🎓 RAM, programınızı çalıştırmak için kullanılır ve güç kesildiğinde sıfırlanır.
 
-![192KB ile 8GB karşılaştırması - 40.000 kat daha büyük](../../../../../translated_images/tr/ram-comparison.6beb73541b42ac6f.webp)
+CPU'da olduğu gibi, bir mikrodenetleyicideki bellek de bir PC veya Mac'tekinden kat kat küçüktür. Tipik bir PC'de 8 Gigabayt (GB) RAM ya da 8.000.000.000 bayt bulunabilir; her bayt tek bir harfi veya 0-255 arasında bir sayıyı depolayacak kadar yer kaplar. Bir mikrodenetleyicide ise yalnızca Kilobayt (KB) RAM bulunur; bir kilobayt 1.000 bayttır. Yukarıda bahsedilen Wio terminalinde 192KB RAM, yani 192.000 bayt bulunur; bu, ortalama bir PC'dekinden 40.000 kattan daha azdır!
 
-Program depolama alanı da bir PC'den daha küçüktür. Tipik bir PC'de program depolama için 500GB'lık bir sabit disk bulunabilirken, bir mikrodenetleyicide yalnızca kilobayt veya birkaç megabayt (MB) depolama alanı bulunabilir (1MB, 1.000KB veya 1.000.000 bayttır). Wio terminali 4MB program depolama alanına sahiptir.
+Aşağıdaki diyagram, 192KB ile 8GB arasındaki göreli boyut farkını gösteriyor; ortadaki küçük nokta 192KB'yi temsil ediyor.
 
-✅ Küçük bir araştırma yapın: Bu yazıyı okumak için kullandığınız bilgisayarın ne kadar RAM ve depolama alanı var? Bu, bir mikrodenetleyiciyle nasıl karşılaştırılır?
+![192KB ile 8GB'nin karşılaştırması; 8GB 40.000 kattan daha büyüktür](../../../../../translated_images/tr/ram-comparison.6beb73541b42ac6f.webp)
+
+Program depolama alanı da bir PC'dekinden küçüktür. Tipik bir PC'de program depolama için 500GB'lık bir sabit disk bulunabilirken, bir mikrodenetleyicide yalnızca kilobaytlar veya belki birkaç megabayt (MB) depolama alanı bulunabilir (1MB, 1.000KB ya da 1.000.000 bayttır). Wio terminalinde 4MB program depolama alanı bulunur.
+
+✅ Biraz araştırma yapın: Bunu okumak için kullandığınız bilgisayarda ne kadar RAM ve depolama alanı var? Bu, bir mikrodenetleyiciyle karşılaştırıldığında nasıl?
 
 ### Giriş/Çıkış
 
-Mikrodenetleyiciler, sensörlerden veri okumak ve aktüatörlere kontrol sinyalleri göndermek için giriş ve çıkış (I/O) bağlantılarına ihtiyaç duyar. Genellikle bir dizi genel amaçlı giriş/çıkış (GPIO) pinleri içerirler. Bu pinler, yazılımda giriş (yani bir sinyal alırlar) veya çıkış (bir sinyal gönderirler) olarak yapılandırılabilir.
+Mikrodenetleyiciler, sensörlerden veri okumak ve aktüatörlere kontrol sinyalleri göndermek için giriş (G/Ç) bağlantılarına ihtiyaç duyar. Bunlar genellikle genel amaçlı birkaç giriş/çıkış (GPIO) pini içerir. Bu pinler yazılımda giriş (yani sinyal alacak)veya çıkış (yani sinyal gönderecek).
 
-🧠⬅️ Giriş pinleri, sensörlerden değer okumak için kullanılır.
+🧠⬅️ Giriş pinleri, sensörlerden değer okumak için kullanılır
 
-🧠➡️ Çıkış pinleri, aktüatörlere talimat göndermek için kullanılır.
+🧠➡️ Çıkış pinleri, aktüatörlere talimat gönderir
 
-✅ Bunu bir sonraki derste daha ayrıntılı öğreneceksiniz.
+✅ Bu konu hakkında daha fazlasını sonraki bir derste öğreneceksiniz.
 
 #### Görev
 
-Wio Terminali araştırın.
+Wio Terminal'i inceleyin.
 
-Bu derslerde Wio Terminali kullanıyorsanız, GPIO pinlerini bulun. [Wio Terminal ürün sayfasının](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) *Pinout diyagramı* bölümünü bulun ve hangi pinlerin ne olduğunu öğrenin. Wio Terminali, arkasına monte edebileceğiniz ve pin numaralarını gösteren bir çıkartma ile birlikte gelir, bunu henüz yapmadıysanız şimdi ekleyin.
+Bu derslerde Wio Terminal kullanıyorsanız GPIO pinlerini bulun. Hangi pinin ne olduğunu öğrenmek için *Pin Dizilimi şeması* bölümünü [Wio Terminal ürün sayfasında](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) bulun. Wio Terminal, arkasına takabileceğiniz pin numaralarını gösteren bir etiketle birlikte gelir; henüz yapmadıysanız şimdi etiketi takın.
 
 ### Fiziksel boyut
 
-Mikrodenetleyiciler genellikle küçük boyutludur. En küçüklerinden biri olan [Freescale Kinetis KL03 MCU, bir golf topunun çukuruna sığacak kadar küçüktür](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Bir PC'deki CPU, 40mm x 40mm ölçülerinde olabilir ve bu, CPU'nun aşırı ısınmadan birkaç saniyeden fazla çalışabilmesini sağlamak için gereken soğutucular ve fanlar dahil değildir; bu, bir mikrodenetleyiciden çok daha büyüktür. Mikrodenetleyici, kasa, ekran ve bir dizi bağlantı ve bileşen içeren Wio terminali, çıplak bir Intel i9 CPU'dan çok daha büyük değildir ve soğutucu ve fan içeren CPU'dan çok daha küçüktür!
+Mikrodenetleyiciler genellikle küçüktür; en küçüğü olan [Freescale Kinetis KL03 MCU, bir golf topunun çukuruna sığacak kadar küçüktür](https://www.edn.com/tiny-arm-cortex-m0-based-mcu-shrinks-package/). Bir PC'deki yalnızca CPU bile 40mm x 40mm boyutlarında olabilir; buna, CPU'nun aşırı ısınmadan birkaç saniyeden uzun süre çalışabilmesini sağlayan soğutucular ve fanlar dahil değildir. Bu parçalar, bütün bir mikrodenetleyiciden çok daha büyüktür. Mikrodenetleyici, kasa, ekran ve çeşitli bağlantı noktaları ile bileşenleri içeren Wio terminali geliştirme kiti, çıplak bir Intel i9 CPU'dan pek büyük değildir ve soğutucu ile fan takılmış CPU'dan çok daha küçüktür!
 
-| Cihaz                           | Boyut                 |
+| Cihaz                          | Boyut                  |
 | ------------------------------- | --------------------- |
-| Freescale Kinetis KL03          | 1.6mm x 2mm x 1mm     |
-| Wio terminali                   | 72mm x 57mm x 12mm    |
-| Intel i9 CPU, Soğutucu ve fan   | 136mm x 145mm x 103mm |
+| Freescale Kinetis KL03          | 1,6mm x 2mm x 1mm     |
+| Wio terminali                    | 72mm x 57mm x 12mm    |
+| Intel i9 CPU, soğutucu ve fan | 136mm x 145mm x 103mm |
 
-### Çerçeveler ve işletim sistemleri
+### Çatılar ve işletim sistemleri
 
-Düşük hız ve bellek boyutları nedeniyle mikrodenetleyiciler, masaüstü anlamında bir işletim sistemi (OS) çalıştırmazlar. Bilgisayarınızı çalıştıran işletim sistemi (Windows, Linux veya macOS), mikrodenetleyici için tamamen gereksiz olan görevleri çalıştırmak için çok fazla bellek ve işlem gücüne ihtiyaç duyar. Mikrodenetleyicilerin genellikle bir veya daha fazla çok spesifik görevi yerine getirmek üzere programlandığını unutmayın; genel amaçlı bir bilgisayar olan PC veya Mac ise bir kullanıcı arayüzünü desteklemek, müzik veya film oynatmak, belgeler veya kod yazmak, oyun oynamak veya İnternet'te gezinmek gibi görevleri yerine getirmek zorundadır.
+Düşük hızları ve bellek kapasiteleri nedeniyle mikrodenetleyiciler, masaüstü bilgisayarlardaki anlamıyla bir işletim sistemi (OS) çalıştırmaz. Bilgisayarınızı çalıştıran işletim sistemi (Windows, Linux veya macOS) mikrodenetleyiciler için tamamen gereksiz olan görevleri yürütmek için çok fazla bellek ve işlem gücü gerektirir. Mikrodenetleyicilerin genellikle bir veya birkaç çok belirli görevi yerine getirmek üzere programlandığını unutmayın. Bu, kullanıcı arayüzünü desteklemesi, müzik veya film oynatması, belge ya da kod yazma araçları sunması, oyun çalıştırması veya internette gezinmesi gereken PC ya da Mac gibi genel amaçlı bilgisayarlardan farklıdır.
 
-Bir mikrodenetleyiciyi bir işletim sistemi olmadan programlamak için, mikrodenetleyicinin çalıştırabileceği şekilde kodunuzu oluşturmanıza olanak tanıyan ve çevre birimleriyle konuşabilen API'ler kullanan bazı araçlara ihtiyacınız vardır. Her mikrodenetleyici farklıdır, bu nedenle üreticiler genellikle standart çerçeveleri destekler, böylece kodunuzu oluşturmak ve bu çerçeveyi destekleyen herhangi bir mikrodenetleyicide çalıştırmak için standart bir 'tarif' izleyebilirsiniz.
+Bir mikrodenetleyiciyi işletim sistemi olmadan programlamak için, kodunuzu mikrodenetleyicinin çalıştırabileceği şekilde derlemenizi ve çevre birimleriyle iletişim kurabilen API'leri kullanmanızı sağlayan bazı araçlara ihtiyacınız vardır. Her mikrodenetleyici farklı olduğundan üreticiler genellikle standart çatıları destekler; böylece bu çatıyı destekleyen herhangi bir mikrodenetleyicide kodunuzu oluşturup çalıştırmak için standart bir 'tarifi' izleyebilirsiniz.
 
-Mikrodenetleyicileri bir işletim sistemi kullanarak programlayabilirsiniz - genellikle gerçek zamanlı işletim sistemi (RTOS) olarak adlandırılır, çünkü bunlar çevre birimlerine veri gönderip almayı gerçek zamanlı olarak yönetmek için tasarlanmıştır. Bu işletim sistemleri çok hafiftir ve aşağıdaki gibi özellikler sunar:
+Mikrodenetleyicileri, çoğunlukla gerçek zamanlı işletim sistemi (RTOS)olarak adlandırılan bir işletim sistemi kullanarak da programlayabilirsiniz; çünkü bunlar çevre birimlerine gerçek zamanlı olarak veri gönderip almayı yönetmek üzere tasarlanmıştır. Bu işletim sistemleri çok hafiftir ve şu özellikleri sağlar:
 
-* Çoklu iş parçacığı, kodunuzun aynı anda birden fazla kod bloğunu çalıştırmasına olanak tanır; bu, birden fazla çekirdekte veya bir çekirdekte sırayla çalıştırılarak yapılabilir.
-* İnternet üzerinden güvenli bir şekilde iletişim kurmak için ağ oluşturma.
-* Ekranlı cihazlarda kullanıcı arayüzleri (UI) oluşturmak için grafiksel kullanıcı arayüzü (GUI) bileşenleri.
+* Kodunuzun aynı anda birden fazla kod bloğu çalıştırmasına olanak tanıyan çoklu iş parçacığı; bu, birden fazla çekirdekte veya tek çekirdekte sırayla yürütülebilir
+* İnternet üzerinden güvenli iletişim kurmayı sağlayan ağ iletişimi
+* Grafik kullanıcı arayüzü (GUI) kullanıcı arayüzleri oluşturmaya yönelik bileşenler (UI) ekranı olan cihazlarda.
 
-✅ Farklı RTOS'lar hakkında bilgi edinin: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
+✅ Farklı RTOS'ler hakkında bilgi edinin: [Azure RTOS](https://azure.microsoft.com/services/rtos/?WT.mc_id=academic-17441-jabenn), [FreeRTOS](https://www.freertos.org), [Zephyr](https://www.zephyrproject.org)
 
 #### Arduino
 
 ![Arduino logosu](../../../../../images/arduino-logo.svg)
 
-[Arduino](https://www.arduino.cc), özellikle öğrenciler, hobi meraklıları ve üreticiler arasında en popüler mikrodenetleyici çerçevesidir. Arduino, yazılım ve donanımı birleştiren açık kaynaklı bir elektronik platformdur. Arduino uyumlu kartları Arduino'nun kendisinden veya diğer üreticilerden satın alabilir, ardından Arduino çerçevesini kullanarak kod yazabilirsiniz.
+[Arduino](https://www.arduino.cc) özellikle öğrenciler, hobi sahipleri ve üreticiler arasında muhtemelen en popüler mikrodenetleyici çatısıdır. Arduino, yazılım ve donanımı bir araya getiren açık kaynaklı bir elektronik platformudur. Arduino uyumlu kartları Arduino'nun kendisinden veya başka üreticilerden satın alabilir, ardından Arduino çatısını kullanarak kod yazabilirsiniz.
 
-Arduino kartları C veya C++ ile kodlanır. C/C++ kullanmak, kodunuzun çok küçük derlenmesini ve hızlı çalışmasını sağlar; bu, mikrodenetleyici gibi kısıtlı bir cihazda gereklidir. Bir Arduino uygulamasının çekirdeği, `setup` ve `loop` olmak üzere 2 işlev içeren bir taslak olarak adlandırılır. Kart başlatıldığında, Arduino çerçeve kodu önce `setup` işlevini bir kez çalıştırır, ardından `loop` işlevini tekrar tekrar çalıştırır ve güç kapatılana kadar sürekli olarak çalıştırır.
+Arduino kartları C veya C++ ile kodlanır. C/C++ sayesinde kodunuz çok küçük boyutlarda derlenebilir ve hızlı çalışabilir; mikrodenetleyici gibi kaynakları kısıtlı bir cihazda bu gereklidir. Arduino uygulamasının temel bileşenine taslak denir; bu, iki işlevi olan C/C++ kodudur: `setup` ve `loop`. Kart başladığında Arduino çatı kodu önce `setup` işlevini bir kez, ardından `loop` işlevini tekrar tekrar çalıştırır; güç kapatılana kadar sürekli çalışmaya devam eder.
 
-`setup` işlevine WiFi ve bulut hizmetlerine bağlanma veya giriş ve çıkış için pinleri başlatma gibi kurulum kodunuzu yazarsınız. Ardından `loop` işlevine sensörden veri okuma ve bu değeri buluta gönderme gibi işlem kodunuzu yazarsınız. Genellikle her döngüye bir gecikme eklersiniz; örneğin, sensör verilerinin yalnızca her 10 saniyede bir gönderilmesini istiyorsanız, döngünün sonunda 10 saniyelik bir gecikme ekleyerek mikrodenetleyicinin uyumasını, güç tasarrufu yapmasını ve ardından 10 saniye sonra döngüyü yeniden çalıştırmasını sağlarsınız.
+Kurulum kodunuzu `setup` işlevinde yazarsınız; örneğin WiFi ve bulut hizmetlerine bağlanabilir veya giriş ve çıkış için pinleri başlatabilirsiniz. Döngü kodunuzda ise sensörden değer okuma ve bu değeri buluta gönderme gibi işlemler yer alır. Genellikle her döngüye bir gecikme eklersiniz. Örneğin sensör verilerinin yalnızca 10 saniyede bir gönderilmesini istiyorsanız döngünün sonuna 10 saniyelik bir gecikme eklersiniz; böylece mikrodenetleyici güç tasarrufu için uykuya geçer ve 10 saniye sonra gerektiğinde döngüyü yeniden çalıştırır.
 
-![Bir Arduino taslağı önce setup'ı çalıştırır, ardından loop'u tekrar tekrar çalıştırır](../../../../../translated_images/tr/arduino-sketch.79590cb837ff7a7c.webp)
+![Önce setup'ı çalıştıran, ardından loop'u tekrar tekrar çalıştıran bir Arduino taslağı](../../../../../translated_images/tr/arduino-sketch.79590cb837ff7a7c.webp)
 
-✅ Bu program mimarisi *olay döngüsü* veya *mesaj döngüsü* olarak bilinir. Birçok uygulama bunu temel alır ve Windows, macOS veya Linux gibi işletim sistemlerinde çalışan çoğu masaüstü uygulaması için standarttır. `loop`, düğmeler gibi kullanıcı arayüzü bileşenlerinden veya klavye gibi cihazlardan gelen mesajları dinler ve bunlara yanıt verir. [Olay döngüsü hakkında bu makalede](https://wikipedia.org/wiki/Event_loop) daha fazla bilgi edinebilirsiniz.
+✅ Bu program mimarisi *olay döngüsü* veya *ileti döngüsü*. olarak bilinir. Birçok uygulama bunu perde arkasında kullanır ve Windows, macOS veya Linux gibi işletim sistemlerinde çalışan masaüstü uygulamalarının çoğunda standarttır. `loop` kullanıcı arayüzü bileşenlerinden (örneğin düğmelerden) veya klavye gibi cihazlardan gelen iletileri dinler ve bunlara yanıt verir. Bu konuda daha fazlasını şu [olay döngüsü makalesinde](https://wikipedia.org/wiki/Event_loop).
 
-Arduino, mikrodenetleyiciler ve I/O pinleriyle etkileşim için standart kütüphaneler sağlar ve farklı mikrodenetleyicilerde çalışmak için farklı uygulamalar sunar. Örneğin, [`delay` işlevi](https://www.arduino.cc/reference/en/language/functions/time/delay/) programı belirli bir süre duraklatır, [`digitalRead` işlevi](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) verilen pinden `HIGH` veya `LOW` değerini okur; bu, kodun çalıştırıldığı karttan bağımsızdır. Bu standart kütüphaneler, bir kart için yazılmış Arduino kodunun başka bir Arduino kartı için yeniden derlenip çalıştırılmasını sağlar; pinlerin aynı olması ve kartların aynı özellikleri desteklemesi koşuluyla.
+okuyabilirsiniz. Arduino, mikrodenetleyicilerle ve G/Ç pinleriyle etkileşim kurmak için standart kütüphaneler sunar; bu kütüphanelerin farklı mikrodenetleyicilerde çalışabilmesi için perde arkasında farklı uygulamaları vardır. Örneğin, [`delay` işlevi](https://www.arduino.cc/reference/en/language/functions/time/delay/) programı belirli bir süre duraklatır; [`digitalRead` işlevi](https://www.arduino.cc/reference/en/language/functions/digital-io/digitalread/) verilen pindeki değeri okur; bu değer `HIGH` veya `LOW` olabilir ve kodun hangi kartta çalıştırıldığından bağımsızdır. Bu standart kütüphaneler sayesinde, bir kart için yazılan Arduino kodu başka herhangi bir Arduino kartı için yeniden derlenip çalıştırılabilir; bunun için pinlerin aynı olması ve kartların aynı özellikleri desteklemesi gerekir.
 
-Arduino projelerinize sensörler ve aktüatörler kullanmak veya bulut IoT hizmetlerine bağlanmak gibi ekstra özellikler eklemenizi sağlayan geniş bir üçüncü taraf Arduino kütüphane ekosistemi bulunmaktadır.
+Arduino projelerinize sensör ve aktüatör kullanma veya bulut IoT hizmetlerine bağlanma gibi ek özellikler eklemenizi sağlayan geniş bir üçüncü taraf Arduino kütüphaneleri ekosistemi vardır.
 
 ##### Görev
 
-Wio Terminali araştırın.
+Wio Terminal'i inceleyin.
 
-Bu derslerde Wio Terminali kullanıyorsanız, önceki derste yazdığınız kodu yeniden okuyun. `setup` ve `loop` işlevlerini bulun. `loop` işlevinin tekrar tekrar çağrıldığını gözlemlemek için seri çıkışı izleyin. Seri porta yazmak için `setup` işlevine kod eklemeyi deneyin ve bu kodun her yeniden başlatıldığında yalnızca bir kez çağrıldığını gözlemleyin. Yan taraftaki güç anahtarıyla cihazınızı yeniden başlatmayı deneyin ve bu işlevin cihaz her yeniden başlatıldığında çağrıldığını gösterin.
+Bu derslerde Wio Terminal kullanıyorsanız son derste yazdığınız kodu yeniden okuyun. `setup` ve `loop` işlevlerini bulun. loop işlevinin tekrar tekrar çağrıldığını görmek için seri çıkışı izleyin. `setup` işlevine seri porta yazdırma kodu eklemeyi deneyin ve bu kodun her yeniden başlatmada yalnızca bir kez çağrıldığını gözlemleyin. Cihazı her yeniden başlatıldığında bu işlevin çağrıldığını görmek için yan taraftaki güç anahtarını kullanarak cihazınızı yeniden başlatmayı deneyin.
 
-## Tek kartlı bilgisayarlara daha derin bir bakış
+## Tek kartlı bilgisayarlara daha yakından bakış
 
-Son derste tek kartlı bilgisayarları tanıttık. Şimdi bunlara daha derinlemesine bakalım.
+Önceki derste tek kartlı bilgisayarları tanıtmıştık. Şimdi onları daha ayrıntılı inceleyelim.
 
 ### Raspberry Pi
 
 ![Raspberry Pi logosu](../../../../../translated_images/tr/raspberry-pi-logo.4efaa16605cee054.webp)
 
-[Raspberry Pi Vakfı](https://www.raspberrypi.org), özellikle okul düzeyinde bilgisayar bilimi eğitimini teşvik etmek amacıyla 2009 yılında Birleşik Krallık'ta kurulan bir hayır kurumudur. Bu misyonun bir parçası olarak Raspberry Pi adlı bir tek kartlı bilgisayar geliştirdiler. Raspberry Pi'ler şu anda 3 varyantta mevcuttur - tam boyutlu bir versiyon, daha küçük Pi Zero ve nihai IoT cihazınıza entegre edilebilecek bir hesaplama modülü.
+Birleşik Krallık'ta 2009 yılında özellikle okul düzeyinde bilgisayar bilimi eğitimini teşvik etmek amacıyla kurulan bir yardım kuruluşu olan [Raspberry Pi Vakfı](https://www.raspberrypi.org) bu misyonunun bir parçası olarak Raspberry Pi adlı tek kartlı bir bilgisayar geliştirdi. Raspberry Pi'ler şu anda üç çeşitte sunuluyor: tam boyutlu bir sürüm, daha küçük Pi Zero ve son IoT cihazınıza yerleştirilebilen bir bilgisayar modülü.
 
 ![Bir Raspberry Pi 4](../../../../../translated_images/tr/raspberry-pi-4.fd4590d308c3d456.webp)
 
-Tam boyutlu Raspberry Pi'nin en son versiyonu Raspberry Pi 4B'dir. Bu cihazda 1.5GHz hızında çalışan dört çekirdekli (quad-core) bir CPU, 2, 4 veya 8GB RAM, gigabit ethernet, WiFi, 4k ekranları destekleyen 2 HDMI portu, bir ses ve kompozit video çıkış portu, USB portları (2 USB 2.0, 2 USB 3.0), 40 GPIO pini, bir Raspberry Pi kamera modülü için bir kamera konektörü ve bir SD kart yuvası bulunur. Tüm bunlar 88mm x 58mm x 19.5mm boyutlarında bir kart üzerinde ve 3A USB-C güç kaynağı ile çalışır. Bunlar, bir PC veya Mac'ten çok daha ucuz olan 35 ABD dolarından başlar.
+Tam boyutlu Raspberry Pi'nin en yeni sürümü Raspberry Pi 4B'dir. Bu modelde dört çekirdekli (4 çekirdekli) 1,5GHz hızında çalışan bir CPU, 2, 4 veya 8GB RAM, gigabit Ethernet, WiFi, 4k ekranları destekleyen 2 HDMI bağlantı noktası, ses ve kompozit video çıkış bağlantı noktası ile USB bağlantı noktaları bulunur (2 USB 2.0, 2 USB 3.0), 40 GPIO pini, Raspberry Pi kamera modülü için bir kamera bağlantı noktası ve bir SD kart yuvası. Tüm bunlar 88mm x 58mm x 19,5mm boyutlarında ve 3A USB-C güç kaynağıyla çalışan bir kartta bulunur. Fiyatları ABD$dolarından başlar; bu, bir PC veya Mac'ten çok daha ucuzdur.
 
-> 💁 Ayrıca bir Pi400, klavyeye entegre edilmiş bir Pi4 içeren hepsi bir arada bir bilgisayar bulunmaktadır.
+> 💁 Ayrıca klavyeye Pi4 yerleştirilmiş, hepsi bir arada bir Pi400 bilgisayar da vardır.
 
 ![Bir Raspberry Pi Zero](../../../../../translated_images/tr/raspberry-pi-zero.f7a4133e1e7d54bb.webp)
 
-Pi Zero çok daha küçüktür ve daha az güç tüketir. Tek çekirdekli 1GHz CPU, 512MB RAM, WiFi (Zero W modelinde), tek bir HDMI portu, bir mikro-USB portu, 40 GPIO pini, bir Raspberry Pi kamera modülü için bir kamera konektörü ve bir SD kart yuvası bulunur. 65mm x 30mm x 5mm ölçülerindedir ve çok az güç tüketir. Zero 5 ABD dolarıdır, WiFi'li W versiyonu ise 10 ABD dolarıdır.
+Pi Zero çok daha küçüktür ve daha az güç tüketir. Tek çekirdekli 1GHz CPU, 512MB RAM ve WiFi (Zero W modelinde)bulunur; ayrıca tek bir HDMI bağlantı noktası, bir micro-USB bağlantı noktası, 40 GPIO pini, Raspberry Pi kamera modülü için bir kamera bağlantı noktası ve bir SD kart yuvası vardır. Boyutları 65mm x 30mm x 5mm'dir ve çok az güç tüketir. Zero'nun fiyatı ABD$dolarıdır; WiFi özellikli W sürümünün fiyatı ise ABD$10.
 
-> 🎓 Her iki cihazdaki CPU'lar ARM işlemcilerdir; bunlar, çoğu PC ve Mac'te bulunan Intel/AMD x86 veya x64 işlemcilerden farklıdır. Bu işlemciler, bazı mikrodenetleyicilerde, neredeyse tüm cep telefonlarında, Microsoft Surface X'te ve yeni Apple Silicon tabanlı Apple Mac'lerde bulunan işlemcilere benzerdir.
+> 🎓 Bu iki modeldeki CPU'lar, Intel/ve çoğu PC ile Mac'te bulunan AMD x86 veya x64 işlemcilerin aksine ARM işlemcileridir. Bunlar bazı mikrodenetleyicilerdeki CPU'lara; ayrıca neredeyse tüm cep telefonlarında, Microsoft Surface X'te ve Apple Silicon tabanlı yeni Apple Mac'lerde bulunan CPU'lara benzer.
 
-Raspberry Pi'nin tüm varyantları, Raspberry Pi OS adlı Debian Linux'un bir versiyonunu çalıştırır. Bu, ekran gerektirmeyen 'headless' projeler için mükemmel olan bir masaüstü içermeyen lite versiyon veya web tarayıcı, ofis uygulamaları, kodlama araçları ve oyunlar içeren tam bir masaüstü ortamı içeren tam bir versiyon olarak mevcuttur. OS, Debian Linux'un bir versiyonu olduğundan, Debian'da çalışan ve Pi'nin içindeki ARM işlemci için oluşturulmuş herhangi bir uygulama veya aracı yükleyebilirsiniz.
+Raspberry Pi'nin tüm çeşitlerinde Raspberry Pi OS adı verilen Debian Linux sürümü çalışır. Bu işletim sistemi, masaüstü içermeyen ve ekran gerektirmeyen 'başsız' projeler için ideal olan lite sürümün yanı sıra web tarayıcısı, ofis uygulamaları, kodlama araçları ve oyunlar içeren tam masaüstü ortamlı bir sürüm olarak sunulur. İşletim sistemi Debian Linux'un bir sürümü olduğundan, Debian'da çalışan ve Pi'nin içindeki ARM işlemci için oluşturulmuş tüm uygulamaları veya araçları yükleyebilirsiniz.
 
 #### Görev
 
-Raspberry Pi'yi araştırın.
+Raspberry Pi'yi inceleyin.
 
-Bu derslerde Raspberry Pi kullanıyorsanız, kart üzerindeki farklı donanım bileşenleri hakkında bilgi edinin.
+Bu derslerde Raspberry Pi kullanıyorsanız karttaki farklı donanım bileşenleri hakkında bilgi edinin.
 
-* Kullandığınız Pi'deki işlemci hakkında bilgi edinmek için [Raspberry Pi donanım belgeleri sayfasında](https://www.raspberrypi.org/documentation/hardware/raspberrypi/) işlemcilerle ilgili ayrıntıları bulabilirsiniz.
-* GPIO pinlerini bulun. [Raspberry Pi GPIO belgelerinde](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md) bunlar hakkında daha fazla bilgi edinin. Pi'nizdeki farklı pinleri tanımlamak için [GPIO Pin Kullanım kılavuzunu](https://www.raspberrypi.org/documentation/usage/gpio/README.md) kullanın.
+* Kullanılan işlemcilerle ilgili ayrıntıları [Raspberry Pi donanım belgeleri sayfasında](https://www.raspberrypi.org/documentation/hardware/raspberrypi/)bulabilirsiniz. Kullandığınız Pi'de kullanılan işlemci hakkında bilgi edinin.
+* GPIO pinlerini bulun. Bunlar hakkında daha fazlasını [Raspberry Pi GPIO belgelerinde](https://www.raspberrypi.org/documentation/hardware/raspberrypi/gpio/README.md)okuyun. Pi'nizdeki farklı pinleri belirlemek için [GPIO Pin Kullanım kılavuzunu](https://www.raspberrypi.org/documentation/usage/gpio/README.md) kullanın.
 
 ### Tek kartlı bilgisayarları programlama
 
-Tek kartlı bilgisayarlar, tam bir işletim sistemi çalıştıran tam bilgisayarlardır. Bu, mikrodenetleyicilerin Arduino gibi çerçevelerde kart desteğine bağlı olmasının aksine, bunları kodlamak için çok çeşitli programlama dilleri, çerçeveler ve araçlar kullanabileceğiniz anlamına gelir. Çoğu programlama dili, sensörlerden ve aktüatörlerden veri göndermek ve almak için GPIO pinlerine erişim sağlayan kütüphanelere sahiptir.
+Tek kartlı bilgisayarlar, tam bir işletim sistemi çalıştıran eksiksiz bilgisayarlardır. Bu, Arduino gibi çatılarda karta yönelik desteğe dayanan mikrodenetleyicilerin aksine, bunları kodlamak için çok çeşitli programlama dilleri, çatılar ve araçlar kullanabileceğiniz anlamına gelir. Çoğu programlama dilinde, sensör ve aktüatörlerden veri gönderip almak için GPIO pinlerine erişebilen kütüphaneler bulunur.
 
-✅ Hangi programlama dillerini biliyorsunuz? Linux'ta destekleniyorlar mı?
+✅ Hangi programlama dillerine aşinasınız? Bunlar Linux'ta destekleniyor mu?
 
-Raspberry Pi'de IoT uygulamaları oluşturmak için en yaygın programlama dili Python'dur. Pi için tasarlanmış geniş bir donanım ekosistemi vardır ve bunların neredeyse tamamı, Python kütüphaneleri olarak kullanılabilecek ilgili kodu içerir. Bu ekosistemlerin bazıları 'şapka' olarak adlandırılır - çünkü Pi'nin üzerine bir şapka gibi oturur ve 40 GPIO pinine büyük bir soketle bağlanır. Bu şapkalar, ekranlar, sensörler, uzaktan kumandalı arabalar veya standartlaştırılmış kablolarla sensörleri bağlamanıza olanak tanıyan adaptörler gibi ek özellikler sağlar.
-### Profesyonel IoT Dağıtımlarında Tek Kartlı Bilgisayarların Kullanımı
+Raspberry Pi'de IoT uygulamaları geliştirmek için en yaygın kullanılan programlama dili Python'dır. Pi için tasarlanmış çok geniş bir donanım ekosistemi vardır ve bu donanımların neredeyse hepsinde, bunları Python kütüphaneleri olarak kullanmak için gereken ilgili kod bulunur. Bu ekosistemlerin bazıları 'şapka' adı verilen bileşenleri temel alır; Pi'nin üzerine şapka gibi oturdukları ve 40 GPIO pinine geniş bir soketle bağlandıkları için bu adla anılırlar. Bu şapkalar ekranlar, sensörler, uzaktan kumandalı arabalar veya standart kablolarla sensör bağlamanızı sağlayan adaptörler gibi ek özellikler sunar
 
-Tek kartlı bilgisayarlar, yalnızca geliştirici kitleri olarak değil, profesyonel IoT dağıtımları için de kullanılır. Donanımı kontrol etmek ve makine öğrenimi modellerini çalıştırmak gibi karmaşık görevleri yerine getirmek için güçlü bir yol sunabilirler. Örneğin, [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/), bir Raspberry Pi 4'ün tüm gücünü daha kompakt ve daha ucuz bir form faktöründe, çoğu port olmadan sunar ve özel donanımlara entegre edilmek üzere tasarlanmıştır.
+### Profesyonel IoT kurulumlarında tek kartlı bilgisayarların kullanımı
+
+Örneğin, bir [Raspberry Pi 4 compute module](https://www.raspberrypi.org/blog/raspberry-pi-compute-module-4/) Raspberry Pi 4'ün tüm gücünü kompakt ve daha ucuz bir formda sunan, bağlantı noktalarının çoğunu içermeyen ve özel donanımlara takılmak üzere tasarlanmış bir modüldür.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan Okuma
 
-Son dersteki zorluk, evinizde, okulunuzda veya iş yerinizde bulunan olabildiğince çok IoT cihazını listelemekti. Bu listedeki her cihaz için, bunların mikrodenetleyiciler, tek kartlı bilgisayarlar veya her ikisinin bir karışımı etrafında mı inşa edildiğini düşünüyor musunuz?
+Bir önceki dersteki meydan okuma, evinizde, okulunuzda veya iş yerinizde bulunan mümkün olduğunca çok IoT cihazını listelemekti. Bu listedeki her cihazın mikrodenetleyiciler, tek kartlı bilgisayarlar ya da ikisinin bir karışımı etrafında kurulduğunu düşünüyor musunuz?
 
-## Ders Sonrası Test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/4)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
 * Arduino platformu hakkında daha fazla bilgi edinmek için [Arduino başlangıç kılavuzunu](https://www.arduino.cc/en/Guide/Introduction) okuyun.
-* Raspberry Pi'ler hakkında daha fazla bilgi edinmek için [Raspberry Pi 4'e giriş](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) yazısını okuyun.
-* [Elektrik Mühendisliği Dergisi'ndeki "CPU'lar, MPU'lar, MCU'lar ve GPU'lar nedir?" makalesinde](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/) bazı kavramlar ve kısaltmalar hakkında daha fazla bilgi edinin.
+* Raspberry Pi'ler hakkında daha fazla bilgi edinmek için [Raspberry Pi 4'e giriş yazısını](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) okuyun.
+* Şu yazıda yer alan bazı kavramlar ve kısaltmalar hakkında daha fazla bilgi edinin: [Electrical Engineering Journal'daki “CPU'lar, MPU'lar, MCU'lar ve GPU'lar da neyin nesi?” yazısı](https://www.eejournal.com/article/what-the-faq-are-cpus-mpus-mcus-and-gpus/).
 
-✅ Bu kılavuzları, [donanım kılavuzundaki](../../../hardware.md) bağlantıları takip ederek gösterilen maliyetlerle birlikte kullanarak hangi donanım platformunu kullanmak istediğinize veya sanal bir cihaz kullanmayı tercih edip etmeyeceğinize karar verin.
+✅ Bu kılavuzları, [donanım kılavuzu](../../../hardware.md) içindeki bağlantıları izleyerek görebileceğiniz maliyetlerle birlikte kullanarak hangi donanım platformunu kullanacağınıza ya da sanal bir cihaz kullanmayı tercih edip etmeyeceğinize karar verin.
 
 ## Ödev
 
-[Mikrodenetleyiciler ve tek kartlı bilgisayarları karşılaştırın](assignment.md)
+[Mikrodenetleyiciler ile tek kartlı bilgisayarları karşılaştırın ve aralarındaki farkları açıklayın](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

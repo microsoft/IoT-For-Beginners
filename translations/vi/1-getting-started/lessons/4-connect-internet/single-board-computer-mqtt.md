@@ -1,12 +1,12 @@
 # Điều khiển đèn ngủ qua Internet - Phần cứng IoT ảo và Raspberry Pi
 
-Thiết bị IoT cần được lập trình để giao tiếp với *test.mosquitto.org* bằng MQTT để gửi các giá trị đo từ xa có số đo của cảm biến ánh sáng và nhận lệnh điều khiển đèn LED.
+Thiết bị IoT cần được lập trình để giao tiếp với *test.mosquitto.org* bằng MQTT để gửi các giá trị đo từ xa với số đọc của cảm biến ánh sáng và nhận lệnh điều khiển đèn LED.
 
-Trong phần này của bài học, bạn sẽ kết nối Raspberry Pi hoặc thiết bị IoT ảo của mình với một máy chủ MQTT.
+Trong phần này của bài học, bạn sẽ kết nối Raspberry Pi hoặc thiết bị IoT ảo của mình với một MQTT broker.
 
-## Cài đặt gói ứng dụng khách MQTT
+## Cài đặt gói MQTT client
 
-Để giao tiếp với máy chủ MQTT, bạn cần cài đặt một gói thư viện MQTT pip trên Pi hoặc trong môi trường ảo nếu bạn đang sử dụng thiết bị ảo.
+Để giao tiếp với MQTT broker, bạn cần cài đặt một gói thư viện MQTT bằng pip trên Pi hoặc trong môi trường ảo nếu bạn đang sử dụng thiết bị ảo.
 
 ### Nhiệm vụ
 
@@ -14,9 +14,9 @@ Cài đặt gói pip
 
 1. Mở dự án đèn ngủ trong VS Code.
 
-1. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo thiết bị đầu cuối đang chạy môi trường ảo. Nếu bạn đang sử dụng Raspberry Pi thì bạn sẽ không dùng môi trường ảo.
+1. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo terminal đang chạy môi trường ảo. Nếu bạn đang sử dụng Raspberry Pi thì bạn sẽ không dùng môi trường ảo.
 
-1. Chạy lệnh sau để cài đặt gói MQTT pip:
+1. Chạy lệnh sau để cài đặt gói MQTT bằng pip:
 
     ```sh
     pip3 install "paho-mqtt>=2.1,<3"
@@ -30,7 +30,7 @@ Thiết bị đã sẵn sàng để lập trình.
 
 Viết mã cho thiết bị.
 
-1. Thêm dòng nhập sau vào đầu `app.py` tệp:
+1. Thêm câu lệnh import sau vào đầu `app.py` tệp:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -38,7 +38,7 @@ Viết mã cho thiết bị.
 
     Thư viện `paho.mqtt.client` cho phép ứng dụng của bạn giao tiếp qua MQTT.
 
-1. Thêm đoạn mã sau vào sau phần định nghĩa cảm biến ánh sáng và đèn LED:
+1. Thêm đoạn mã sau vào sau phần khai báo cảm biến ánh sáng và đèn LED:
 
     ```python
     id = '<ID>'
@@ -46,13 +46,13 @@ Viết mã cho thiết bị.
     client_name = id + 'nightlight_client'
     ```
 
-    Thay thế `<ID>` bằng một ID duy nhất sẽ được dùng làm tên ứng dụng khách của thiết bị này, và sau đó dùng cho các chủ đề mà thiết bị này xuất bản và đăng ký. Máy chủ *test.mosquitto.org* là máy chủ công khai được nhiều người sử dụng, bao gồm cả những học viên khác đang thực hiện bài tập này. Việc dùng tên ứng dụng khách MQTT và tên chủ đề duy nhất sẽ đảm bảo mã của bạn không xung đột với mã của người khác. Bạn cũng sẽ cần ID này khi tạo mã máy chủ ở phần sau của bài tập.
+    Thay `<ID>` bằng một ID duy nhất sẽ được dùng làm tên cho client của thiết bị này, cũng như dùng sau này cho các chủ đề mà thiết bị này xuất bản và đăng ký. Broker *test.mosquitto.org* là broker công khai được nhiều người sử dụng, bao gồm cả những học viên khác đang thực hiện bài tập này. Việc sử dụng tên MQTT client và tên chủ đề duy nhất đảm bảo mã của bạn không xung đột với mã của người khác. Bạn cũng sẽ cần ID này khi tạo mã máy chủ ở phần sau của bài tập.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
     The `client_name` is a unique name for this MQTT client on the broker.
 
-1. Thêm đoạn mã sau bên dưới đoạn mã mới này để tạo đối tượng ứng dụng khách MQTT và kết nối với máy chủ MQTT:
+1. Thêm đoạn mã sau bên dưới đoạn mã mới này để tạo đối tượng MQTT client và kết nối với MQTT broker:
 
     ```python
     mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_name)
@@ -63,9 +63,9 @@ Viết mã cho thiết bị.
     print("MQTT connected!")
     ```
 
-    Mã này tạo đối tượng ứng dụng khách bằng API callback phiên bản 2 của Paho, với `client_id` được đặt thành tên ứng dụng khách duy nhất của bạn. Mã này kết nối với máy chủ MQTT công khai và khởi chạy một vòng lặp xử lý chạy trên luồng nền, lắng nghe tin nhắn trên mọi chủ đề đã đăng ký. Paho 2 yêu cầu Python 3.7 trở lên; hãy dùng phiên bản Python hiện vẫn được hỗ trợ.
+    Đoạn mã này tạo đối tượng client bằng API callback phiên bản 2 của Paho, với `client_id` được đặt thành tên client duy nhất của bạn. Đoạn mã kết nối với MQTT broker công khai và khởi chạy một vòng lặp xử lý chạy trong luồng nền, lắng nghe tin nhắn trên mọi chủ đề đã đăng ký. Paho 2 yêu cầu Python 3.7 trở lên; hãy sử dụng phiên bản Python hiện vẫn được hỗ trợ.
 
-1. Chạy mã theo cách giống như khi bạn chạy mã ở phần trước của bài tập. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo ứng dụng CounterFit đang chạy và cảm biến ánh sáng cùng đèn LED đã được tạo trên đúng chân.
+1. Chạy mã theo cách giống như khi bạn chạy mã ở phần trước của bài tập. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo ứng dụng CounterFit đang chạy và cảm biến ánh sáng cùng đèn LED đã được tạo trên đúng các chân.
 
     ```output
     (.venv) ➜  nightlight python app.py 
@@ -76,7 +76,7 @@ Viết mã cho thiết bị.
 
 > 💁 Bạn có thể tìm thấy mã này trong thư mục [code-mqtt/virtual-device](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/virtual-device) hoặc trong thư mục [code-mqtt/pi](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/pi) .
 
-😀 Bạn đã kết nối thành công thiết bị của mình với một máy chủ MQTT.
+😀 Bạn đã kết nối thành công thiết bị của mình với một MQTT broker.
 
 ---
 

@@ -1,10 +1,10 @@
 # Imagens
 
-Alguns diagramas usam ícones do [Noun Project](https://thenounproject.com). Seus criadores e créditos estão listados em [Atribuições das imagens](../attributions.md). Não há uma pasta separada `icons` neste repositório; use o arquivo existente [Diagrams.sketch](../../../images/Diagrams.sketch) como ponto de partida para imagens consistentes e preserve os créditos exigidos ao reutilizar um ícone.
+Alguns diagramas usam ícones do [Noun Project](https://thenounproject.com). Seus criadores e créditos estão listados em [Atribuições das imagens](../attributions.md). Não há uma pasta separada `icons` pasta neste repositório; use o documento existente [Diagrams.sketch](../../../images/Diagrams.sketch) como ponto de partida para manter a consistência das imagens e preserve os créditos exigidos ao reutilizar um ícone.
 
-O [Diagrams.sketch](../../../images/Diagrams.sketch) é um [Sketch](https://www.sketch.com) documento que contém todos os diagramas usados nas lições e nos projetos. Se você estiver envolvido em uma tradução, traduza também esses diagramas copiando e atualizando o documento ou fornecendo uma lista das palavras que precisam ser traduzidas como uma issue do GitHub.
+O [Diagrams.sketch](../../../images/Diagrams.sketch) arquivo é um [Sketch](https://www.sketch.com) documento que contém todos os diagramas usados nas aulas e nos projetos. Se você estiver envolvido em uma tradução, traduza-os também, copiando e atualizando o documento ou fornecendo uma lista das palavras que precisam ser traduzidas em uma issue do GitHub.
 
-As demais imagens são usadas ao longo das lições e dos projetos.
+As demais imagens são usadas ao longo das aulas e dos projetos.
 
 ---
 

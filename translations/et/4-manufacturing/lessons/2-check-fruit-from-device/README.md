@@ -1,135 +1,135 @@
-# Kontrolli puuviljade kvaliteeti IoT-seadmest
+# Kontrolli puuviljade kvaliteeti asjade interneti seadmega
 
 ![Selle õppetunni ülevaade sketšina](../../../../../translated_images/et/lesson-16.215daf18b00631fb.webp)
 
-> Sketš: [Nitya Narasimhan](https://github.com/nitya). Klõpsa pildil, et näha suuremat versiooni.
+> Sketši autor [Nitya Narasimhan](https://github.com/nitya). Suurema versiooni nägemiseks klõpsake pilti.
 
-## Loengu-eelne viktoriin
+## Loengueelne viktoriin
 
-[Loengu-eelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
+[Loengueelne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/31)
 
 ## Sissejuhatus
 
-Eelmises õppetunnis õppisite pildiklassifikaatoreid ja kuidas neid treenida, et tuvastada häid ja halbu puuvilju. Selleks, et kasutada seda pildiklassifikaatorit IoT-rakenduses, peate olema võimeline jäädvustama pilti kaamera abil ja saatma selle pilve klassifitseerimiseks.
+Eelmises õppetunnis õppisite pildiklassifikaatorite kohta ja selle kohta, kuidas neid treenida head ja riknenud puuvilju tuvastama. Selle pildiklassifikaatori kasutamiseks asjade interneti rakenduses peate saama kaameraga pildi jäädvustada ja saatma selle pilve klassifitseerimiseks.
 
-Selles õppetunnis õpite kaamerasensoreid tundma ja kuidas neid kasutada IoT-seadmega pildi jäädvustamiseks. Samuti õpite, kuidas kutsuda pildiklassifikaatorit oma IoT-seadmest.
+Selles õppetunnis saate teada kaamerasensoritest ja sellest, kuidas neid asjade interneti seadmega pildi jäädvustamiseks kasutada. Samuti saate teada, kuidas asjade interneti seadmest pildiklassifikaatorit käivitada.
 
-Selles õppetunnis käsitleme:
+Selles õppetunnis käsitleme järgmist:
 
-* [Kaamerasensorid](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Pildi jäädvustamine IoT-seadmega](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Pildiklassifikaatori avaldamine](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Piltide klassifitseerimine IoT-seadmest](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
-* [Mudeli täiustamine](../../../../../4-manufacturing/lessons/2-check-fruit-from-device)
+* [Kaamerasensorid](#camera-sensors)
+* [Pildi jäädvustamine asjade interneti seadmega](#capture-an-image-using-an-iot-device)
+* [Pildiklassifikaatori avaldamine](#publish-your-image-classifier)
+* [Piltide klassifitseerimine asjade interneti seadmest](#classify-images-from-your-iot-device)
+* [Mudeli täiustamine](#Improve-the-model)
 
 ## Kaamerasensorid
 
-Kaamerasensorid, nagu nimigi ütleb, on kaamerad, mida saab ühendada IoT-seadmega. Need võivad teha nii üksikuid pilte kui ka salvestada voogedastusega videot. Mõned tagastavad toorpildi andmeid, teised aga tihendavad pildiandmed pildifailiks, näiteks JPEG või PNG. Tavaliselt on IoT-seadmetega töötavad kaamerad palju väiksemad ja madalama resolutsiooniga, kui te olete harjunud, kuid on olemas ka kõrge resolutsiooniga kaameraid, mis võivad konkureerida tippklassi telefonidega. Saadaval on erinevaid vahetatavaid läätsi, mitme kaamera seadistusi, infrapuna termokaameraid või UV-kaameraid.
+Nagu nimigi ütleb, on kaamerasensorid kaamerad, mille saab asjade interneti seadmega ühendada. Need saavad teha üksikuid pilte või jäädvustada voogedastatavat videot. Mõned väljastavad töötlemata pildiandmeid, teised tihendavad pildiandmed pildifailiks, näiteks JPEG- või PNG-failiks. Tavaliselt on asjade interneti seadmetega töötavad kaamerad palju väiksemad ja väiksema eraldusvõimega, kui olete harjunud, kuid saadaval on ka suure eraldusvõimega kaameraid, mis konkureerivad tippklassi telefonidega. Saadaval on kõikvõimalikke vahetatavaid objektiive, mitme kaameraga lahendusi, infrapuna-termokaameraid ja ultraviolettkaameraid.
 
-![Valgus stseenist läbib läätse ja fokuseeritakse CMOS-sensorile](../../../../../translated_images/et/cmos-sensor.75f9cd74decb1371.webp)
+![Stseenist tulev valgus läbib objektiivi ja fokuseeritakse CMOS-andurile](../../../../../translated_images/et/cmos-sensor.75f9cd74decb1371.webp)
 
-Enamik kaamerasensoreid kasutab pildisensoreid, kus iga piksel on fotodiood. Lääts fokuseerib pildi pildisensorile ja tuhanded või miljonid fotodioodid tuvastavad igaühele langeva valguse ning salvestavad selle pikslite andmetena.
+Enamik kaamerasensoreid kasutab pildiandureid, milles iga piksel on fotodiood. Objektiiv fokuseerib pildi pildiandurile ning tuhanded või miljonid fotodioodid tuvastavad igaühele langeva valguse ja salvestavad selle piksliandmetena.
 
-> 💁 Läätsed pööravad pildid tagurpidi, kaamerasensor pöörab pildi seejärel õigeks. Sama toimub ka teie silmades - see, mida näete, tuvastatakse tagurpidi teie silma tagaosas ja teie aju korrigeerib selle.
+> 💁 Objektiivid pööravad pildi ümber ja kaamerasensor pöörab selle seejärel uuesti õigeks. Nii toimib ka teie silm: nähtu tuvastatakse silma tagaosas tagurpidi ning aju pöörab selle õigeks.
 
-> 🎓 Pildisensorit tuntakse kui aktiivse piksli sensorit (APS) ja kõige populaarsem APS-tüüp on täiendava metallioksiid-pooljuhtide sensor ehk CMOS. Võib-olla olete kuulnud terminit CMOS-sensor, mida kasutatakse kaamerasensorite kohta.
+> 🎓 Pildiandurit nimetatakse aktiivpikslisensoriks (APS), ning kõige populaarsem APS-i tüüp on komplementaarne metallioksiid-pooljuhtsensor ehk CMOS. Võib-olla olete kuulnud terminit CMOS-sensor, mida kasutatakse kaamerasensorite kohta.
 
-Kaamerasensorid on digitaalsed sensorid, mis saadavad pildiandmeid digitaalselt, tavaliselt raamatukogu abil, mis pakub suhtlust. Kaamerad ühenduvad protokollide, nagu SPI, abil, et võimaldada neil saata suuri andmemahtusid - pildid on oluliselt suuremad kui üksikud numbrid, näiteks temperatuurisensorist.
+Kaamerasensorid on digitaalsensorid, mis edastavad pildiandmeid digitaalsete andmetena, tavaliselt teeki kasutades; see teek pakub suhtlusvõimalusi. Kaamerad ühendatakse selliste protokollide abil nagu SPI, mis võimaldab neil edastada suuri andmekoguseid – pildid on palju suuremad kui üksikud arvväärtused, mida saadab näiteks temperatuuriandur.
 
-✅ Millised on pildi suuruse piirangud IoT-seadmetes? Mõelge eriti mikrokontrolleri riistvara piirangutele.
+✅ Millised piirangud kehtivad piltide suurusele asjade interneti seadmetes? Mõelge eelkõige mikrokontrolleri riistvara piirangutele.
 
-## Pildi jäädvustamine IoT-seadmega
+## Pildi jäädvustamine asjade interneti seadmega
 
-Te saate kasutada oma IoT-seadet pildi jäädvustamiseks ja selle klassifitseerimiseks.
+Saate kasutada asjade interneti seadet klassifitseeritava pildi jäädvustamiseks.
 
-### Ülesanne - pildi jäädvustamine IoT-seadmega
+### Ülesanne – jäädvusta pilt asjade interneti seadmega
 
-Järgige vastavat juhendit, et jäädvustada pilt oma IoT-seadmega:
+Järgige sobivat juhendit, et jäädvustada pilt asjade interneti seadmega:
 
-* [Arduino - Wio Terminal](wio-terminal-camera.md)
-* [Üheplaadiarvuti - Raspberry Pi](pi-camera.md)
-* [Üheplaadiarvuti - Virtuaalne seade](virtual-device-camera.md)
+* [Arduino – Wio Terminal](wio-terminal-camera.md)
+* [Üheplaadiarvuti – Raspberry Pi](pi-camera.md)
+* [Üheplaadiarvuti – virtuaalne seade](virtual-device-camera.md)
 
 ## Pildiklassifikaatori avaldamine
 
-Eelmises õppetunnis treenisite oma pildiklassifikaatorit. Enne kui saate seda oma IoT-seadmest kasutada, peate mudeli avaldama.
+Treenisite pildiklassifikaatori eelmises õppetunnis. Enne kui saate seda asjade interneti seadmest kasutada, peate mudeli avaldama.
 
 ### Mudeli iteratsioonid
 
-Kui teie mudel eelmises õppetunnis treenis, võisite märgata, et **Performance** vahekaart näitab külje peal iteratsioone. Kui treenisite mudelit esimest korda, nägite *Iteration 1*. Kui täiustasite mudelit ennustuspiltide abil, nägite *Iteration 2*.
+Eelmises õppetunnis mudelit treenides võisite märgata, et **Jõudluse** vahekaardil kuvatakse küljel iteratsioone. Mudelit esimest korda treenides oleksite näinud *1. iteratsioon* treenimisel. Kui täiustasite mudelit ennustuspiltide abil, oleksite näinud *2. iteratsioon* treenimisel.
 
-Iga kord, kui treenite mudelit, saate uue iteratsiooni. See on viis jälgida erinevaid mudeli versioone, mis on treenitud erinevate andmekogumite põhjal. Kui teete **Quick Test**, on olemas rippmenüü, mille abil saate valida iteratsiooni ja võrrelda tulemusi mitme iteratsiooni vahel.
+Iga kord, kui mudelit treenite, luuakse uus iteratsioon. Nii saate jälgida mudeli eri versioone, mis on treenitud erinevate andmekogumitega. Kui teete **kiirtesti**, , saate rippmenüüst iteratsiooni valida, et võrrelda mitme iteratsiooni tulemusi.
 
-Kui olete iteratsiooniga rahul, saate selle avaldada, et see oleks kättesaadav välistele rakendustele. Nii saate avaldatud versiooni, mida teie seadmed kasutavad, ja samal ajal töötada uue versiooni kallal mitme iteratsiooni jooksul, avaldades selle alles siis, kui olete sellega rahul.
+Kui olete iteratsiooniga rahul, saate selle avaldada, et see oleks välistes rakendustes kasutatav. Nii saate jätta avaldatud versiooni oma seadmetes kasutusele ning samal ajal töötada mitme iteratsiooni jooksul uue versiooniga ja selle avaldada, kui olete tulemusega rahul.
 
-### Ülesanne - iteratsiooni avaldamine
+### Ülesanne – iteratsiooni avaldamine
 
-Iteratsioone avaldatakse Custom Vision portaalist.
+Iteratsioone avaldatakse Custom Visioni portaalis.
 
-1. Avage Custom Vision portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse, kui te pole seda juba avanud. Seejärel avage oma `fruit-quality-detector` projekt.
+1. Avage Custom Visioni portaal aadressil [CustomVision.ai](https://customvision.ai) ja logige sisse, kui te pole seda veel teinud. Seejärel avage oma `fruit-quality-detector` projekt.
 
-1. Valige ülemistest valikutest **Performance** vahekaart.
+1. Valige ülaosas olevate valikute seast vahekaart **Jõudlus** .
 
-1. Valige külje pealt *Iterations* loendist viimane iteratsioon.
+1. Valige küljel olevast loendist *Iteratsioonid* uusim iteratsioon
 
-1. Valige iteratsiooni jaoks **Publish** nupp.
+1. Valige iteratsiooni **Avalda** nupp
 
-    ![Avaldamise nupp](../../../../../translated_images/et/custom-vision-publish-button.b7174e1977b0c33b.webp)
+    ![Avaldamisnupp](../../../../../translated_images/et/custom-vision-publish-button.b7174e1977b0c33b.webp)
 
-1. *Publish Model* dialoogis määrake *Prediction resource* väärtuseks `fruit-quality-detector-prediction` ressurss, mille lõite eelmises õppetunnis. Jätke nimi `Iteration2` ja valige **Publish** nupp.
+1. Avage dialoogis *Mudeli avaldamine* seade *Ennustusressurss* suvandile `fruit-quality-detector-prediction` eelmises õppetunnis loodud ressurss. Jätke nimi väärtuseks `Iteration2`ja klõpsake nuppu **Avalda** .
 
-1. Kui avaldamine on lõpule viidud, valige **Prediction URL** nupp. See näitab ennustuse API üksikasju, mida vajate mudeli kutsumiseks oma IoT-seadmest. Alumine sektsioon on märgistatud *If you have an image file* ja see on vajalik teave. Kopeerige kuvatav URL, mis näeb välja umbes selline:
+1. Pärast avaldamist valige nupp **Ennustuse URL** . Kuvatakse ennustus-API üksikasjad, mida vajate mudeli käivitamiseks asjade interneti seadmest. Alumise jaotise pealkiri on *Kui teil on pildifail*, ning just selle jaotise üksikasju vajate. Kopeerige kuvatav URL, mis näeb välja umbes selline:
 
     ```output
     https://<location>.api.cognitive.microsoft.com/customvision/v3.0/Prediction/<id>/classify/iterations/Iteration2/image
     ```
 
-    Kus `<location>` on asukoht, mida kasutasite oma Custom Vision ressursi loomisel, ja `<id>` on pikk ID, mis koosneb tähtedest ja numbritest.
+    Kus `<location>` on asukoht, mille valisite kohandatud nägemisressursi loomisel, ja `<id>` on pikk tähtedest ja numbritest koosnev ID.
 
-    Samuti kopeerige *Prediction-Key* väärtus. See on turvaline võti, mida peate mudeli kutsumisel edastama. Ainult rakendused, mis edastavad selle võtme, saavad mudelit kasutada, kõik teised rakendused lükatakse tagasi.
+    Also take a copy of the *Prediction-Key* value. This is a secure key that you have to pass when you call the model. Only applications that pass this key are allowed to use the model, any other applications are rejected.
 
-    ![Ennustuse API dialoog, mis näitab URL-i ja võtit](../../../../../translated_images/et/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
+    ![The prediction API dialog showing the URL and key](../../../../../translated_images/et/custom-vision-prediction-key-endpoint.30c569ffd0338864.webp)
 
-✅ Kui uus iteratsioon avaldatakse, on sellel erinev nimi. Kuidas arvate, et muudaksite iteratsiooni, mida IoT-seade kasutab?
+✅ Uue iteratsiooni avaldamisel on sellel teistsugune nimi. Kuidas saaksite muuta iteratsiooni, mida asjade interneti seade kasutab?
 
-## Piltide klassifitseerimine IoT-seadmest
+## Piltide klassifitseerimine asjade interneti seadmest
 
-Nüüd saate kasutada neid ühenduse üksikasju, et kutsuda pildiklassifikaatorit oma IoT-seadmest.
+Nüüd saate nende ühenduseandmete abil käivitada pildiklassifikaatori asjade interneti seadmest.
 
-### Ülesanne - piltide klassifitseerimine IoT-seadmest
+### Ülesanne – klassifitseeri pilte asjade interneti seadmest
 
-Järgige vastavat juhendit, et klassifitseerida pilte oma IoT-seadme abil:
+Järgige sobivat juhendit, et klassifitseerida pilte asjade interneti seadmega:
 
-* [Arduino - Wio Terminal](wio-terminal-classify-image.md)
-* [Üheplaadiarvuti - Raspberry Pi/Virtuaalne IoT-seade](single-board-computer-classify-image.md)
+* [Arduino – Wio Terminal](wio-terminal-classify-image.md)
+* [Üheplaadiarvuti – Raspberry Pi/Virtuaalne asjade interneti seade](single-board-computer-classify-image.md)
 
 ## Mudeli täiustamine
 
-Võite avastada, et tulemused, mida saate kaameraga ühendatud IoT-seadmest, ei vasta ootustele. Ennustused ei pruugi alati olla nii täpsed kui arvutist üles laaditud piltide puhul. See on tingitud sellest, et mudel treeniti erinevate andmete põhjal kui need, mida kasutatakse ennustamiseks.
+Võite märgata, et asjade interneti seadmega ühendatud kaamerat kasutades saadud tulemused ei vasta ootustele. Ennustused pole alati nii täpsed kui arvutist üles laaditud piltide puhul. Põhjus on selles, et mudelit treeniti teistsuguste andmetega kui need, mida ennustamiseks kasutatakse.
 
-Parimate tulemuste saavutamiseks pildiklassifikaatoriga soovite treenida mudelit piltidega, mis on võimalikult sarnased ennustamiseks kasutatavate piltidega. Kui kasutasite oma telefoni kaamerat piltide jäädvustamiseks treenimiseks, on näiteks pildikvaliteet, teravus ja värvid erinevad IoT-seadmega ühendatud kaamerast.
+Pildiklassifikaatorist parimate tulemuste saamiseks tuleks mudel treenida piltidega, mis on ennustamiseks kasutatavate piltidega võimalikult sarnased. Kui kasutasite treeningpiltide jäädvustamiseks näiteks telefoni kaamerat, erinevad pildikvaliteet, teravus ja värvid asjade interneti seadmega ühendatud kaamera omadest.
 
-![2 banaanipilti, üks madala resolutsiooniga ja halva valgustusega IoT-seadmest ning teine kõrge resolutsiooniga ja hea valgustusega telefonist](../../../../../translated_images/et/banana-picture-compare.174df164dc326a42.webp)
+![Kaks banaanipilti: üks asjade interneti seadmega tehtud väikese eraldusvõimega ja halva valgustusega pilt ning teine telefoniga tehtud suure eraldusvõimega ja hea valgustusega pilt](../../../../../translated_images/et/banana-picture-compare.174df164dc326a42.webp)
 
-Ülaltoodud pildil on vasakpoolne banaanipilt tehtud Raspberry Pi kaameraga, parempoolne aga sama banaani pilt samas kohas iPhone'iga. Kvaliteedis on märgatav erinevus - iPhone'i pilt on teravam, heledamate värvide ja suurema kontrastsusega.
+Ülaltoodud pildil on vasakpoolne banaanifoto tehtud Raspberry Pi kaameraga ja parempoolne foto samast banaanist samas kohas iPhone'iga. Kvaliteedierinevus on märgatav – iPhone'i pilt on teravam, erksamate värvide ja suurema kontrastsusega.
 
-✅ Mis veel võiks põhjustada, et IoT-seadme jäädvustatud pildid annavad valesid ennustusi? Mõelge keskkonnale, kus IoT-seadet võidakse kasutada, millised tegurid võivad mõjutada jäädvustatud pilti?
+✅ Mis veel võib põhjustada asjade interneti seadmega jäädvustatud piltide valesid ennustusi? Mõelge keskkonnale, kus asjade interneti seadet võidakse kasutada, ja teguritele, mis võivad jäädvustatavat pilti mõjutada.
 
-Mudeli täiustamiseks saate selle uuesti treenida, kasutades IoT-seadmest jäädvustatud pilte.
+Mudeli täiustamiseks saate selle uuesti treenida asjade interneti seadmega jäädvustatud piltide abil.
 
-### Ülesanne - mudeli täiustamine
+### Ülesanne – täiusta mudelit
 
-1. Klassifitseerige mitu küpse ja toore puuvilja pilti oma IoT-seadme abil.
+1. Klassifitseerige asjade interneti seadmega mitu pilti nii küpsetest kui ka toorestest puuviljadest.
 
-1. Custom Vision portaalis treenige mudel uuesti, kasutades *Predictions* vahekaardil olevaid pilte.
+1. Treenige mudelit Custom Visioni portaalis uuesti, kasutades vahekaardil *Ennustused* olevaid pilte.
 
-    > ⚠️ Vajadusel saate viidata [juhistele oma klassifikaatori uuesti treenimiseks 1. õppetunnis](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
+    > ⚠️ Vajaduse korral vaadake [1. õppetunni juhiseid klassifikaatori uuesti treenimise kohta](../1-train-fruit-detector/README.md#retrain-your-image-classifier).
 
-1. Kui teie pildid erinevad oluliselt algselt treenimiseks kasutatud piltidest, saate kõik algsed pildid kustutada, valides need *Training Images* vahekaardil ja vajutades **Delete** nuppu. Pildi valimiseks liigutage kursor selle kohale ja ilmub linnuke, valige see, et pilt valida või tühistada.
+1. Kui teie pildid erinevad algsetest treeningpiltidest väga palju, saate kõik algsed pildid kustutada, valides need vahekaardil *Treeningpildid* ja klõpsates nuppu **Kustuta** . Pildi valimiseks viige kursor selle kohale; ilmub linnuke. Pildi valimiseks või valiku tühistamiseks klõpsake linnukest.
 
-1. Treenige mudeli uus iteratsioon ja avaldage see ülaltoodud sammude abil.
+1. Treenige ülaltoodud juhiste järgi mudelist uus iteratsioon ja avaldage see.
 
-1. Uuendage oma koodis lõpp-punkti URL ja käivitage rakendus uuesti.
+1. Uuendage koodis lõpp-punkti URL-i ja käivitage rakendus uuesti.
 
 1. Korrake neid samme, kuni olete ennustuste tulemustega rahul.
 
@@ -137,27 +137,29 @@ Mudeli täiustamiseks saate selle uuesti treenida, kasutades IoT-seadmest jääd
 
 ## 🚀 Väljakutse
 
-Kui palju mõjutab pildi resolutsioon või valgustus ennustust?
+Kui palju mõjutavad ennustust pildi eraldusvõime ja valgustus?
 
-Proovige muuta oma seadme koodis piltide resolutsiooni ja vaadake, kas see mõjutab piltide kvaliteeti. Proovige ka valgustust muuta.
+Proovige muuta seadme koodis piltide eraldusvõimet ja vaadake, kas see mõjutab piltide kvaliteeti. Proovige muuta ka valgustust.
 
-Kui loote tooteseadme, mida müüa farmidele või tehastele, kuidas tagaksite, et see annaks alati järjepidevaid tulemusi?
+Kui looksiksite tootmisseadme, mida müüa taludele või tehastele, kuidas tagaksite, et see annaks alati ühtlaseid tulemusi?
 
-## Loengu-järgne viktoriin
+## Loengujärgne viktoriin
 
-[Loengu-järgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
+[Loengujärgne viktoriin](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/32)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Treenasite oma Custom Vision mudelit portaali abil. See eeldab, et pildid on saadaval - ja reaalses maailmas ei pruugi teil olla treeningandmeid, mis vastavad sellele, mida teie seadme kaamera jäädvustab. Sellest saab mööda minna, treenides otse oma seadmest, kasutades treeningu API-d, et treenida mudelit IoT-seadmest jäädvustatud piltide abil.
+Treenisite kohandatud nägemismudeli portaalis. See eeldab, et pildid on juba olemas – päriselus ei pruugi teil olla võimalik hankida treeningandmeid, mis vastavad seadme kaameraga jäädvustatule. Sellest saab mööda, kui treenite otse seadmest treening-API abil ja kasutate asjade interneti seadmega jäädvustatud pilte.
 
-* Lugege treeningu API kohta [Custom Vision SDK kiirkäivituse juhendist](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
+* Lugege treening-API kohta juhendist [Custom Visioni SDK kiirjuhendi kasutamine](https://docs.microsoft.com/azure/cognitive-services/custom-vision-service/quickstarts/image-classification?WT.mc_id=academic-17441-jabenn&tabs=visual-studio&pivots=programming-language-python)
 
-## Ülesanne
+## Kodutöö
 
-[Reageeri klassifitseerimise tulemustele](assignment.md)
+[Vasta klassifitseerimistulemustele](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

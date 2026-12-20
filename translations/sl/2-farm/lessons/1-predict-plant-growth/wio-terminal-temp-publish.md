@@ -1,37 +1,37 @@
-# Objavi temperaturo - Wio Terminal
+# Objava temperature – Wio Terminal
 
-V tem delu lekcije boste objavili vrednosti temperature, ki jih zazna Wio Terminal, prek MQTT, da jih boste lahko kasneje uporabili za izračun GDD.
+V tem delu lekcije boste prek MQTT objavili vrednosti temperature, ki jih zazna Wio Terminal, da jih boste lahko pozneje uporabili za izračun GDD.
 
-## Objavi temperaturo
+## Objava temperature
 
-Ko je temperatura prebrana, jo lahko objavite prek MQTT na neko 'strežniško' kodo, ki bo prebrala vrednosti in jih shranila za kasnejši izračun GDD. Mikrokontrolerji ne berejo časa iz interneta in ne sledijo času z realnočasovno uro privzeto, napravo je treba programirati, da to omogoči, če ima ustrezno strojno opremo.
+Ko je temperatura odčitana, jo je mogoče objaviti prek MQTT v neki »strežniški« kodi, ki bo odčitane vrednosti prebrala in shranila, da bodo pripravljene za izračun GDD. Mikrokrmilniki privzeto ne odčitavajo časa iz interneta in ga ne spremljajo z uro realnega časa; napravo je treba za to ustrezno programirati, če ima potrebno strojno opremo.
 
-Da poenostavimo stvari za to lekcijo, čas ne bo poslan skupaj s podatki senzorja, ampak ga lahko strežniška koda doda kasneje, ko prejme sporočila.
+Za poenostavitev te lekcije čas ne bo poslan skupaj s podatki tipala, ampak ga lahko strežniška koda doda pozneje, ko prejme sporočila.
 
 ### Naloga
 
-Programirajte napravo, da objavi podatke o temperaturi.
+Programirajte napravo, da bo objavljala podatke o temperaturi.
 
-1. Odprite projekt `temperature-sensor` za Wio Terminal.
+1. Odprite `temperature-sensor` projekt Wio Terminal
 
-1. Ponovite korake, ki ste jih izvedli v lekciji 4, da se povežete z MQTT in pošljete telemetrijo. Uporabili boste isti javni Mosquitto strežnik.
+1. Ponovite korake iz 4. lekcije za povezavo z MQTT in pošiljanje telemetrije. Uporabili boste isti javni posrednik Mosquitto.
 
-    Koraki za to so:
+    Koraki so naslednji:
 
-    - Dodajte knjižnice Seeed WiFi in MQTT v datoteko `.ini`.
-    - Dodajte konfiguracijsko datoteko in kodo za povezavo z WiFi.
-    - Dodajte kodo za povezavo z MQTT strežnikom.
-    - Dodajte kodo za objavo telemetrije.
+    - V datoteko dodajte knjižnici Seeed WiFi in MQTT `.ini` datoteko
+    - Dodajte konfiguracijsko datoteko in kodo za povezavo z WiFi
+    - Dodajte kodo za povezavo s posrednikom MQTT
+    - Dodajte kodo za objavo telemetrije
 
-    > ⚠️ Oglejte si [navodila za povezavo z MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) in [navodila za pošiljanje telemetrije](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) iz lekcije 4, če je potrebno.
+    > ⚠️ Po potrebi si oglejte [navodila za povezavo z MQTT](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-mqtt.md) in [navodila za pošiljanje telemetrije](../../../1-getting-started/lessons/4-connect-internet/wio-terminal-telemetry.md) iz 4. lekcije.
 
-1. Prepričajte se, da `CLIENT_NAME` v glavni datoteki `config.h` odraža ta projekt:
+1. Prepričajte se, da `CLIENT_NAME` v `config.h` datoteki glave odraža ta projekt:
 
     ```cpp
     const string CLIENT_NAME = ID + "temperature_sensor_client";
     ```
 
-1. Za telemetrijo namesto pošiljanja vrednosti svetlobe pošljite vrednost temperature, prebrano s senzorja DHT, v lastnosti JSON dokumenta, imenovani `temperature`, tako da spremenite funkcijo `loop` v datoteki `main.cpp`:
+1. Pri telemetriji namesto vrednosti svetlobe pošljite temperaturno vrednost, odčitano s tipala DHT, v lastnosti dokumenta JSON z imenom `temperature` tako, da spremenite `loop` funkcijo v `main.cpp`:
 
     ```cpp
     float temp_hum_val[2] = {0};
@@ -41,15 +41,15 @@ Programirajte napravo, da objavi podatke o temperaturi.
     doc["temperature"] = temp_hum_val[1];
     ```
 
-1. Vrednosti temperature ni treba brati zelo pogosto - v kratkem času se ne bo veliko spremenila, zato nastavite `delay` v funkciji `loop` na 10 minut:
+1. Vrednosti temperature ni treba odčitavati pogosto – v kratkem času se ne bo veliko spremenila, zato nastavite `delay` v `loop` funkciji na 10 minut:
 
     ```cpp
     delay(10 * 60 * 1000);
     ```
 
-    > 💁 Funkcija `delay` sprejme čas v milisekundah, zato je za lažje branje vrednost podana kot rezultat izračuna. 1.000 ms v sekundi, 60 s v minuti, torej 10 x (60 s v minuti) x (1.000 ms v sekundi) daje zamik 10 minut.
+    > 💁 Funkcija `delay` sprejme čas v milisekundah, zato je zaradi lažje berljivosti vrednost podana kot rezultat izračuna. V sekundi je 1.000 ms, v minuti 60 s, zato 10 × (60 s v minuti) × (1.000 ms v sekundi) pomeni 10-minutni zamik.
 
-1. Naložite to na vaš Wio Terminal in uporabite serijski monitor, da vidite, kako se temperatura pošilja na MQTT strežnik.
+1. Naložite to v svoj Wio Terminal in v serijskem monitorju preverite, ali se temperatura pošilja posredniku MQTT.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -63,11 +63,13 @@ Programirajte napravo, da objavi podatke o temperaturi.
     Sending telemetry {"temperature":25}
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal).
+> 💁 To kodo najdete v mapi [code-publish-temperature/wio-terminal](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/wio-terminal) .
 
-😀 Uspešno ste objavili temperaturo kot telemetrijo iz vaše naprave.
+😀 Uspešno ste objavili temperaturo kot telemetrijo iz svoje naprave.
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne odgovarjamo za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

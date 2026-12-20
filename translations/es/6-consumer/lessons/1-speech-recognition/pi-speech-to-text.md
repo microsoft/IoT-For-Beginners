@@ -1,24 +1,24 @@
-# De voz a texto - Raspberry Pi
+# Voz a texto - Raspberry Pi
 
-En esta parte de la lección, escribirás código para convertir el habla del audio capturado en texto utilizando el servicio de voz.
+En esta parte de la lección, escribirás código para convertir en texto el habla del audio capturado mediante el servicio de voz.
 
-## Envía el audio al servicio de voz
+## Enviar el audio al servicio de voz
 
-El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el servicio de voz, primero necesitas solicitar un token de acceso y luego usar ese token para acceder a la API REST. Estos tokens de acceso expiran después de 10 minutos, por lo que tu código debe solicitarlos regularmente para asegurarse de que siempre estén actualizados.
+El audio se puede enviar al servicio de voz mediante la API REST. Para usar el servicio de voz, primero debes solicitar un token de acceso y, después, usarlo para acceder a la API REST. Estos tokens de acceso caducan al cabo de 10 minutos, por lo que tu código debe solicitarlos periódicamente para asegurarse de que estén siempre actualizados.
 
-### Tarea - obtener un token de acceso
+### Tarea: obtener un token de acceso
 
-1. Abre el proyecto `smart-timer` en tu Raspberry Pi.
+1. Abre el `smart-timer` proyecto en tu Pi.
 
-1. Elimina la función `play_audio`. Ya no es necesaria, ya que no quieres que el temporizador inteligente repita lo que dijiste.
+1. Elimina la `play_audio` función. Ya no es necesaria, porque no quieres que un temporizador inteligente te repita lo que has dicho.
 
-1. Agrega la siguiente importación al inicio del archivo `app.py`:
+1. Añade la siguiente importación al principio del `app.py` archivo:
 
     ```python
     import requests
     ```
 
-1. Añade el siguiente código encima del bucle `while True` para declarar algunas configuraciones para el servicio de voz:
+1. Añade el siguiente código antes del `while True` bucle para declarar algunos ajustes del servicio de voz:
 
     ```python
     speech_api_key = '<key>'
@@ -26,11 +26,11 @@ El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el 
     language = '<language>'
     ```
 
-    Sustituye `<key>` con la clave API de tu recurso del servicio de voz. Sustituye `<location>` con la ubicación que usaste al crear el recurso del servicio de voz.
+    Sustituye `<key>` por la clave de API del recurso del servicio de voz. Sustituye `<location>` por la ubicación que usaste al crear el recurso del servicio de voz.
 
-    Sustituye `<language>` con el nombre de la configuración regional del idioma en el que hablarás, por ejemplo, `en-GB` para inglés o `zn-HK` para cantonés. Puedes encontrar una lista de los idiomas admitidos y sus nombres de configuración regional en la [documentación de soporte de idiomas y voces en Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-1. Debajo de esto, agrega la siguiente función para obtener un token de acceso:
+1. Debajo, añade la siguiente función para obtener un token de acceso:
 
     ```python
     def get_access_token():
@@ -43,15 +43,15 @@ El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el 
         return str(response.text)
     ```
 
-    Esto llama a un endpoint de emisión de tokens, pasando la clave API como un encabezado. Esta llamada devuelve un token de acceso que puede usarse para llamar a los servicios de voz.
+    Esta función llama a un punto de conexión que emite tokens y pasa la clave de API como encabezado. La llamada devuelve un token de acceso que se puede usar para llamar a los servicios de voz.
 
-1. Debajo de esto, declara una función para convertir el habla del audio capturado en texto utilizando la API REST:
+1. Debajo, declara una función para convertir en texto el habla del audio capturado mediante la API REST:
 
     ```python
     def convert_speech_to_text(buffer):
     ```
 
-1. Dentro de esta función, configura la URL de la API REST y los encabezados:
+1. Dentro de esta función, configura la URL y los encabezados de la API REST:
 
     ```python
     url = f'https://{location}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1'
@@ -67,9 +67,9 @@ El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el 
     }
     ```
 
-    Esto construye una URL utilizando la ubicación del recurso del servicio de voz. Luego, llena los encabezados con el token de acceso de la función `get_access_token`, así como la frecuencia de muestreo utilizada para capturar el audio. Finalmente, define algunos parámetros que se pasarán con la URL, incluyendo el idioma del audio.
+    Esto construye una URL usando la ubicación del recurso de los servicios de voz. Después, completa los encabezados con el token de acceso de la `get_access_token` función, así como con la frecuencia de muestreo usada para capturar el audio. Por último, define algunos parámetros que se pasarán con la URL y que contienen el idioma del audio.
 
-1. Debajo de esto, agrega el siguiente código para llamar a la API REST y obtener el texto:
+1. Debajo, añade el siguiente código para llamar a la API REST y obtener el texto:
 
     ```python
     response = requests.post(url, headers=headers, params=params, data=buffer)
@@ -81,23 +81,23 @@ El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el 
         return ''
     ```
 
-    Esto llama a la URL y decodifica el valor JSON que viene en la respuesta. El valor `RecognitionStatus` en la respuesta indica si la llamada pudo extraer con éxito el habla en texto, y si este es `Success`, entonces el texto se devuelve desde la función; de lo contrario, se devuelve una cadena vacía.
+    Esto llama a la URL y decodifica el valor JSON que se recibe en la respuesta. El valor `RecognitionStatus` de la respuesta indica si la llamada pudo extraer correctamente el habla y convertirla en texto; si este valor es `Success` entonces la función devuelve el texto; de lo contrario, devuelve una cadena vacía.
 
-1. Encima del bucle `while True:`, define una función para procesar el texto devuelto por el servicio de voz a texto. Por ahora, esta función solo imprimirá el texto en la consola.
+1. Encima del `while True:` bucle, define una función para procesar el texto devuelto por el servicio de voz a texto. Por ahora, esta función simplemente imprimirá el texto en la consola.
 
     ```python
     def process_text(text):
         print(text)
     ```
 
-1. Finalmente, reemplaza la llamada a `play_audio` en el bucle `while True` con una llamada a la función `convert_speech_to_text`, pasando el texto a la función `process_text`:
+1. Por último, sustituye la llamada a `play_audio` en el `while True` bucle por una llamada a la `convert_speech_to_text` función, pasando el texto a la `process_text` función:
 
     ```python
     text = convert_speech_to_text(buffer)
     process_text(text)
     ```
 
-1. Ejecuta el código. Presiona el botón y habla al micrófono. Suelta el botón cuando termines, y el audio se convertirá en texto y se imprimirá en la consola.
+1. Ejecuta el código. Pulsa el botón y habla por el micrófono. Suelta el botón cuando hayas terminado; el audio se convertirá en texto y se imprimirá en la consola.
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -105,13 +105,15 @@ El audio puede enviarse al servicio de voz utilizando la API REST. Para usar el 
     Welcome to IoT for beginners.
     ```
 
-    Prueba diferentes tipos de oraciones, junto con oraciones donde las palabras suenen igual pero tengan significados diferentes. Por ejemplo, si estás hablando en inglés, di "I want to buy two bananas and an apple too" y observa cómo utiliza correctamente "to", "two" y "too" según el contexto de la palabra, no solo por su sonido.
+    Prueba distintos tipos de frases, incluidas frases con palabras que suenan igual pero tienen significados diferentes. Por ejemplo, si hablas en inglés, di «I want to buy two bananas and an apple too» y observa cómo, según el contexto de las palabras y no solo su sonido, usará correctamente «to», «two» y «too».
 
-> 💁 Puedes encontrar este código en la carpeta [code-speech-to-text/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi).
+> 💁 Puedes encontrar este código en la [código-voz-a-texto/pi](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/pi) carpeta.
 
-😀 ¡Tu programa de voz a texto fue un éxito!
+😀 Tu programa de voz a texto funcionó correctamente!
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

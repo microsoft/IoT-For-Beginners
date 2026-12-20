@@ -1,36 +1,36 @@
 # Ler dados de GPS - Wio Terminal
 
-Nesta parte da lição, você adicionará um sensor GPS ao seu Wio Terminal e lerá os valores dele.
+Nesta parte da lição, você adicionará um sensor GPS ao Wio Terminal e lerá os valores dele.
 
 ## Hardware
 
 O Wio Terminal precisa de um sensor GPS.
 
-O sensor que você usará é o [Grove GPS Air530 sensor](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Este sensor pode se conectar a vários sistemas GPS para obter uma localização rápida e precisa. O sensor é composto por 2 partes - a eletrônica principal do sensor e uma antena externa conectada por um fio fino para captar as ondas de rádio dos satélites.
+O sensor que você usará é um [sensor Grove GPS Air530](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html). Esse sensor pode se conectar a vários sistemas GPS para obter uma localização rápida e precisa. O sensor é composto por 2 partes: os componentes eletrônicos principais do sensor e uma antena externa conectada por um fio fino para captar as ondas de rádio dos satélites.
 
-Este é um sensor UART, então ele envia dados GPS via UART.
+Este é um sensor UART, então envia dados de GPS por UART.
 
 ### Conectar o sensor GPS
 
-O sensor Grove GPS pode ser conectado ao Wio Terminal.
+O sensor GPS Grove pode ser conectado ao Wio Terminal.
 
 #### Tarefa - conectar o sensor GPS
 
 Conecte o sensor GPS.
 
-![Um sensor Grove GPS](../../../../../translated_images/pt-BR/grove-gps-sensor.247943bf69b03f0d.webp)
+![Um sensor GPS Grove](../../../../../translated_images/pt-BR/grove-gps-sensor.247943bf69b03f0d.webp)
 
-1. Insira uma extremidade de um cabo Grove no conector do sensor GPS. Ele só encaixará de uma maneira.
+1. Insira uma das extremidades de um cabo Grove no conector do sensor GPS. Ele só encaixa em uma posição.
 
-1. Com o Wio Terminal desconectado do seu computador ou de outra fonte de energia, conecte a outra extremidade do cabo Grove ao conector Grove do lado esquerdo do Wio Terminal, olhando para a tela. Este é o conector mais próximo do botão de energia.
+1. Com o Wio Terminal desconectado do computador ou de outra fonte de alimentação, conecte a outra extremidade do cabo Grove ao conector Grove do lado esquerdo do Wio Terminal, olhando para a tela. Esse é o conector mais próximo do botão liga/desliga.
 
-    ![O sensor Grove GPS conectado ao conector do lado esquerdo](../../../../../translated_images/pt-BR/wio-gps-sensor.19fd52b81ce58095.webp)
+    ![O sensor GPS Grove conectado ao conector do lado esquerdo](../../../../../translated_images/pt-BR/wio-gps-sensor.19fd52b81ce58095.webp)
 
-1. Posicione o sensor GPS de forma que a antena conectada tenha visibilidade para o céu - de preferência próximo a uma janela aberta ou ao ar livre. É mais fácil obter um sinal claro sem nada obstruindo a antena.
+1. Posicione o sensor GPS de modo que a antena acoplada tenha visibilidade do céu, de preferência perto de uma janela aberta ou ao ar livre. É mais fácil obter um sinal nítido quando não há nada obstruindo a antena.
 
-1. Agora você pode conectar o Wio Terminal ao seu computador.
+1. Agora você pode conectar o Wio Terminal ao computador.
 
-1. O sensor GPS possui 2 LEDs - um LED azul que pisca quando os dados são transmitidos e um LED verde que pisca a cada segundo ao receber dados dos satélites. Certifique-se de que o LED azul esteja piscando ao ligar o Wio Terminal. Após alguns minutos, o LED verde começará a piscar - se não, pode ser necessário reposicionar a antena.
+1. O sensor GPS tem 2 LEDs: um LED azul que pisca quando os dados são transmitidos e um LED verde que pisca a cada segundo ao receber dados dos satélites. Certifique-se de que o LED azul esteja piscando ao ligar o Wio Terminal. Após alguns minutos, o LED verde piscará; caso contrário, talvez seja necessário reposicionar a antena.
 
 ## Programar o sensor GPS
 
@@ -40,9 +40,9 @@ Agora o Wio Terminal pode ser programado para usar o sensor GPS conectado.
 
 Programe o dispositivo.
 
-1. Crie um novo projeto para o Wio Terminal usando o PlatformIO. Chame este projeto de `gps-sensor`. Adicione o código na função `setup` para configurar a porta serial.
+1. Crie um novo projeto para Wio Terminal usando o PlatformIO. Dê a este projeto o nome `gps-sensor`. Adicione código à função `setup` para configurar a porta serial.
 
-1. Adicione a seguinte diretiva `include` no topo do arquivo `main.cpp`. Isso inclui um arquivo de cabeçalho com funções para configurar a porta Grove do lado esquerdo para UART.
+1. Adicione a seguinte diretiva include no início do arquivo `main.cpp` . Ela inclui um arquivo de cabeçalho com funções para configurar a porta Grove do lado esquerdo para UART.
 
     ```cpp
     #include <wiring_private.h>
@@ -54,7 +54,7 @@ Programe o dispositivo.
     static Uart Serial3(&sercom3, PIN_WIRE_SCL, PIN_WIRE_SDA, SERCOM_RX_PAD_1, UART_TX_PAD_0);
     ```
 
-1. Você precisa adicionar algum código para redirecionar alguns manipuladores de sinal internos para esta porta serial. Adicione o seguinte código abaixo da declaração `Serial3`:
+1. Você precisa adicionar um código para redirecionar alguns manipuladores de sinais internos para essa porta serial. Adicione o seguinte código abaixo da declaração `Serial3` :
 
     ```cpp
     void SERCOM3_0_Handler()
@@ -78,7 +78,7 @@ Programe o dispositivo.
     }
     ```
 
-1. Na função `setup`, abaixo de onde a porta `Serial` é configurada, configure a porta serial UART com o seguinte código:
+1. Na função `setup` abaixo, onde a porta `Serial` é configurada, configure a porta serial UART com o seguinte código:
 
     ```cpp
     Serial3.begin(9600);
@@ -89,13 +89,13 @@ Programe o dispositivo.
     delay(1000);
     ```
 
-1. Abaixo deste código na função `setup`, adicione o seguinte código para conectar o pino Grove à porta serial:
+1. Abaixo deste código, na função `setup` , adicione o seguinte código para conectar o pino Grove à porta serial:
 
     ```cpp
     pinPeripheral(PIN_WIRE_SCL, PIO_SERCOM_ALT);
     ```
 
-1. Adicione a seguinte função antes da função `loop` para enviar os dados do GPS ao monitor serial:
+1. Adicione a seguinte função antes da função `loop` para enviar os dados de GPS ao monitor serial:
 
     ```cpp
     void printGPSData()
@@ -104,7 +104,7 @@ Programe o dispositivo.
     }
     ```
 
-1. Na função `loop`, adicione o seguinte código para ler da porta serial UART e imprimir a saída no monitor serial:
+1. Na função `loop` , adicione o seguinte código para ler da porta serial UART e imprimir a saída no monitor serial:
 
     ```cpp
     while (Serial3.available() > 0)
@@ -115,11 +115,11 @@ Programe o dispositivo.
     delay(1000);
     ```
 
-    Este código lê da porta serial UART. A função `readStringUntil` lê até encontrar um caractere terminador, neste caso, uma nova linha. Isso permitirá ler uma sentença NMEA inteira (sentenças NMEA são terminadas com um caractere de nova linha). Enquanto houver dados para serem lidos da porta serial UART, eles serão lidos e enviados ao monitor serial através da função `printGPSData`. Quando não houver mais dados para ler, o `loop` aguarda 1 segundo (1.000ms).
+    Este código lê da porta serial UART. A função `readStringUntil` lê até encontrar um caractere terminador, neste caso, uma quebra de linha. Isso lerá uma sentença NMEA inteira (As sentenças NMEA terminam com um caractere de quebra de linha). Enquanto houver dados disponíveis para leitura na porta serial UART, eles serão lidos e enviados ao monitor serial por meio da função `printGPSData` . Quando não houver mais dados disponíveis para leitura, a função `loop` aguarda 1 segundo (1.000 ms).
 
 1. Compile e carregue o código no Wio Terminal.
 
-1. Após carregar, você pode monitorar os dados do GPS usando o monitor serial.
+1. Depois de carregado, você pode monitorar os dados de GPS usando o monitor serial.
 
     ```output
     > Executing task: platformio device monitor <
@@ -135,11 +135,13 @@ Programe o dispositivo.
     $BDGSV,1,1,00*68
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal).
+> 💁 Você pode encontrar este código na pasta [code-gps/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps/wio-terminal) .
 
-😀 Seu programa para o sensor GPS foi um sucesso!
+😀 O programa do sensor GPS funcionou corretamente!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,30 +1,30 @@
-# Nyahkod Data GPS - Perkakasan IoT Maya dan Raspberry Pi
+# Nyahkod data GPS - Perkakasan IoT Maya dan Raspberry Pi
 
-Dalam bahagian pelajaran ini, anda akan nyahkod mesej NMEA yang dibaca daripada sensor GPS oleh Raspberry Pi atau Peranti IoT Maya, dan mengekstrak nilai latitud dan longitud.
+Dalam bahagian pelajaran ini, anda akan menyahkod mesej NMEA yang dibaca daripada sensor GPS oleh Raspberry Pi atau Peranti IoT Maya, serta mengekstrak latitud dan longitud.
 
-## Nyahkod Data GPS
+## Nyahkod data GPS
 
-Setelah data mentah NMEA dibaca daripada port serial, ia boleh dinyahkod menggunakan pustaka NMEA sumber terbuka.
+Setelah data NMEA mentah dibaca daripada port bersiri, data tersebut boleh dinyahkod menggunakan pustaka NMEA sumber terbuka.
 
-### Tugasan - nyahkod data GPS
+### Tugas - nyahkod data GPS
 
-Programkan peranti untuk nyahkod data GPS.
+Programkan peranti untuk menyahkod data GPS.
 
-1. Buka projek aplikasi `gps-sensor` jika ia belum dibuka.
+1. Buka `gps-sensor` projek aplikasi jika belum dibuka
 
-1. Pasang pakej Pip `pynmea2`. Pakej ini mempunyai kod untuk nyahkod mesej NMEA.
+1. Pasang pakej `pynmea2` Pip. Pakej ini mengandungi kod untuk menyahkod mesej NMEA.
 
     ```sh
     pip3 install pynmea2
     ```
 
-1. Tambahkan kod berikut ke bahagian import dalam fail `app.py` untuk mengimport modul `pynmea2`:
+1. Tambahkan kod berikut pada bahagian import dalam fail `app.py` untuk mengimport modul `pynmea2` :
 
     ```python
     import pynmea2
     ```
 
-1. Gantikan kandungan fungsi `print_gps_data` dengan yang berikut:
+1. Gantikan kandungan fungsi dalam `print_gps_data` dengan yang berikut:
 
     ```python
     msg = pynmea2.parse(line)
@@ -41,26 +41,28 @@ Programkan peranti untuk nyahkod data GPS.
         print(f'{lat},{lon} - from {msg.num_sats} satellites')
     ```
 
-    Kod ini akan menggunakan pustaka `pynmea2` untuk menganalisis baris yang dibaca daripada port serial UART.
+    Kod ini akan menggunakan pustaka `pynmea2` untuk menghurai baris yang dibaca daripada port bersiri UART.
 
-    Jika jenis ayat mesej adalah `GGA`, maka ini adalah mesej penetapan lokasi, dan ia akan diproses. Nilai latitud dan longitud dibaca daripada mesej dan ditukar kepada darjah perpuluhan daripada format NMEA `(d)ddmm.mmmm`. Fungsi `dm_to_sd` melakukan penukaran ini.
+    If the sentence type of the message is `GGA`, then this is a position fix message, and is processed. The latitude and longitude values are read from the message and converted to decimal degrees from the NMEA `(d)ddmm.mmmm` format.  The `dm_to_sd` function does this conversion.
 
-    Arah latitud kemudian diperiksa, dan jika latitud adalah selatan, maka nilainya ditukar kepada nombor negatif. Begitu juga dengan longitud, jika ia adalah barat maka ia ditukar kepada nombor negatif.
+    The direction of the latitude is then checked, and if the latitude is south, then the value is converted to a negative number. Same with the longitude, if it is west then it is converted to a negative number.
 
-    Akhirnya, koordinat dicetak ke konsol, bersama dengan bilangan satelit yang digunakan untuk mendapatkan lokasi.
+    Finally the coordinates are printed to the console, along with the number of satellites used to get the location.
 
-1. Jalankan kod. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan data GPS sedang dihantar.
+1. Jalankan kod tersebut. Jika anda menggunakan peranti IoT maya, pastikan aplikasi CounterFit sedang berjalan dan data GPS sedang dihantar.
 
     ```output
     pi@raspberrypi:~/gps-sensor $ python3 app.py 
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Anda boleh menemui kod ini dalam folder [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device), atau folder [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi).
+> 💁 Anda boleh menemukan kod ini dalam folder [code-gps-decode/virtual-device](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/virtual-device) atau dalam folder [code-gps-decode/pi](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/pi) .
 
-😀 Program sensor GPS anda dengan nyahkod data telah berjaya!
+😀 Program sensor GPS anda dengan penyahkodan data telah berjaya!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

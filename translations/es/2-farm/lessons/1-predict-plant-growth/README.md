@@ -1,171 +1,177 @@
-## Pre-lecture quiz
+# Predecir el crecimiento de las plantas con IoT
+
+![Resumen visual de esta lección](../../../../../translated_images/es/lesson-5.42b234299279d263.webp)
+
+> Resumen visual de [Nitya Narasimhan](https://github.com/nitya). Haz clic en la imagen para verla en tamaño más grande.
+
+## Cuestionario previo a la lección
 
 [Cuestionario previo a la lección](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Introducción
 
-Las plantas necesitan ciertos elementos para crecer: agua, dióxido de carbono, nutrientes, luz y calor. En esta lección, aprenderás cómo calcular las tasas de crecimiento y madurez de las plantas midiendo la temperatura del aire.
+Las plantas necesitan ciertas cosas para crecer: agua, dióxido de carbono, nutrientes, luz y calor. En esta lección aprenderás a calcular las tasas de crecimiento y maduración de las plantas midiendo la temperatura del aire.
 
-En esta lección cubriremos:
+En esta lección veremos:
 
-* [Agricultura digital](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [¿Por qué es importante la temperatura en la agricultura?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Medir la temperatura ambiente](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Días grado de crecimiento (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Calcular GDD usando datos de sensores de temperatura](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Agricultura digital](#digital-agriculture)
+* [¿Por qué es importante la temperatura en la agricultura?](#why-is-temperature-important-when-farming)
+* [Medir la temperatura ambiente](#measure-ambient-temperature)
+* [Días-grado de crecimiento (DGC)](#growing-degree-days)
+* [Calcular los DGC usando datos de sensores de temperatura](#calculate-gdd-using-temperature-sensor-data)
 
 ## Agricultura digital
 
-La agricultura digital está transformando la forma en que cultivamos, utilizando herramientas para recopilar, almacenar y analizar datos agrícolas. Actualmente estamos en un período descrito como la 'Cuarta Revolución Industrial' por el Foro Económico Mundial, y el auge de la agricultura digital ha sido denominado la 'Cuarta Revolución Agrícola' o 'Agricultura 4.0'.
+La agricultura digital está transformando la forma en que cultivamos, mediante herramientas para recopilar, almacenar y analizar datos agrícolas. Actualmente estamos en un período que el Foro Económico Mundial describe como la «Cuarta Revolución Industrial», y el auge de la agricultura digital se ha denominado la «Cuarta Revolución Agrícola» o «Agricultura 4.0».
 
-> 🎓 El término Agricultura Digital también incluye toda la 'cadena de valor agrícola', es decir, todo el recorrido desde la granja hasta la mesa. Incluye el seguimiento de la calidad de los productos mientras se transportan y procesan, sistemas de almacén y comercio electrónico, e incluso aplicaciones para alquilar tractores.
+> 🎓 El término agricultura digital también incluye toda la «cadena de valor agrícola», es decir, todo el recorrido del campo a la mesa. Incluye el seguimiento de la calidad de los productos durante su transporte y procesamiento, los sistemas de almacén y comercio electrónico, e incluso las aplicaciones para alquilar tractores!
 
-Estos cambios permiten a los agricultores aumentar los rendimientos, usar menos fertilizantes y pesticidas, y optimizar el uso del agua. Aunque principalmente se utiliza en países más ricos, los sensores y otros dispositivos están reduciendo lentamente su precio, haciéndolos más accesibles en países en desarrollo.
+Estos cambios permiten a los agricultores aumentar el rendimiento, usar menos fertilizantes y pesticidas, y aprovechar el agua de manera más eficiente. Aunque se utilizan principalmente en países más ricos, los sensores y otros dispositivos son cada vez más baratos, por lo que están más al alcance de los países en desarrollo.
 
-Algunas técnicas habilitadas por la agricultura digital son:
+Algunas técnicas que permite la agricultura digital son:
 
-* Medición de temperatura: medir la temperatura permite a los agricultores predecir el crecimiento y la madurez de las plantas.
-* Riego automatizado: medir la humedad del suelo y activar los sistemas de riego cuando el suelo está demasiado seco, en lugar de regar según un horario. El riego programado puede llevar a que los cultivos reciban poca agua durante una ola de calor y sequía, o demasiada agua durante la lluvia. Al regar solo cuando el suelo lo necesita, los agricultores pueden optimizar el uso del agua.
-* Control de plagas: los agricultores pueden usar cámaras en robots automatizados o drones para buscar plagas y luego aplicar pesticidas solo donde sea necesario, reduciendo la cantidad de pesticidas utilizados y minimizando el impacto en los suministros de agua locales.
+* Medición de la temperatura: medir la temperatura permite a los agricultores predecir el crecimiento y la maduración de las plantas.
+* Riego automatizado: medir la humedad del suelo y activar los sistemas de riego cuando está demasiado seco, en lugar de regar según un horario. El riego programado puede hacer que los cultivos reciban poca agua durante un período caluroso y seco, o demasiada agua cuando llueve. Al regar solo cuando el suelo lo necesita, los agricultores pueden optimizar el uso del agua.
+* Control de plagas: los agricultores pueden usar cámaras instaladas en robots automatizados o drones para detectar plagas y luego aplicar pesticidas solo donde sea necesario, reduciendo la cantidad utilizada y la escorrentía de pesticidas hacia los suministros de agua locales.
 
-✅ Investiga. ¿Qué otras técnicas se utilizan para mejorar los rendimientos agrícolas?
+✅ Investiga un poco. ¿Qué otras técnicas se utilizan para mejorar el rendimiento agrícola?
 
-> 🎓 El término 'Agricultura de Precisión' se utiliza para definir la observación, medición y respuesta a los cultivos en función de cada campo, o incluso de partes de un campo. Esto incluye medir niveles de agua, nutrientes y plagas y responder con precisión, como regar solo una pequeña parte de un campo.
+> 🎓 El término «agricultura de precisión» se utiliza para definir la observación, medición y respuesta a los cultivos por parcela, o incluso en partes de una parcela. Esto incluye medir los niveles de agua, nutrientes y plagas, y responder con precisión, por ejemplo, regando solo una pequeña parte de una parcela.
 
 ## ¿Por qué es importante la temperatura en la agricultura?
 
-Cuando aprendemos sobre las plantas, la mayoría de los estudiantes son enseñados sobre la necesidad de agua, luz, dióxido de carbono y nutrientes. Las plantas también necesitan calor para crecer; por eso florecen en primavera cuando la temperatura aumenta, por qué los narcisos o campanillas pueden brotar temprano debido a un breve período cálido, y por qué los invernaderos son tan efectivos para hacer crecer las plantas.
+Al aprender sobre las plantas, a la mayoría de los estudiantes se les enseña que necesitan agua, luz, dióxido de carbono (CO<sub>2</sub>) y nutrientes. Las plantas también necesitan calor para crecer: por eso florecen en primavera, cuando sube la temperatura; por eso las campanillas de invierno o los narcisos pueden brotar temprano tras un breve período cálido; y por eso los viveros y los invernaderos son tan eficaces para hacer crecer las plantas.
 
-> 🎓 Los invernaderos y los hothouses hacen un trabajo similar, pero con una diferencia importante. Los hothouses se calientan artificialmente y permiten a los agricultores controlar las temperaturas con mayor precisión, mientras que los invernaderos dependen del sol para el calor y generalmente solo tienen ventanas u otras aperturas para dejar salir el calor.
+> 🎓 Los viveros y los invernaderos cumplen una función similar, pero tienen una diferencia importante. Los viveros se calientan artificialmente y permiten a los agricultores controlar la temperatura con más precisión; los invernaderos dependen del sol para calentarse y, por lo general, el único control consiste en abrir ventanas u otras aberturas para dejar salir el calor.
 
-Las plantas tienen una temperatura base o mínima, una temperatura óptima y una temperatura máxima, todas basadas en temperaturas promedio diarias.
+Las plantas tienen una temperatura base o mínima, una temperatura óptima y una temperatura máxima, todas basadas en las temperaturas medias diarias.
 
-* Temperatura base: es la temperatura promedio diaria mínima necesaria para que una planta crezca.
-* Temperatura óptima: es la mejor temperatura promedio diaria para obtener el mayor crecimiento.
-* Temperatura máxima: es la temperatura máxima que una planta puede soportar. Por encima de esta, la planta detendrá su crecimiento para conservar agua y sobrevivir.
+* Temperatura base: es la temperatura media diaria mínima necesaria para que una planta crezca.
+* Temperatura óptima: es la mejor temperatura media diaria para obtener el mayor crecimiento.
+* Temperatura máxima: es la temperatura máxima que una planta puede soportar. Por encima de esta, la planta detiene su crecimiento en un intento de conservar agua y seguir viva.
 
-> 💁 Estas son temperaturas promedio, calculadas a partir de las temperaturas diurnas y nocturnas. Las plantas también necesitan diferentes temperaturas durante el día y la noche para fotosintetizar de manera más eficiente y ahorrar energía por la noche.
+> 💁 Son temperaturas medias, calculadas a partir de las temperaturas diurnas y nocturnas. Las plantas también necesitan distintas temperaturas de día y de noche para realizar la fotosíntesis con más eficiencia y ahorrar energía por la noche.
 
-Cada especie de planta tiene valores diferentes para su temperatura base, óptima y máxima. Por eso algunas plantas prosperan en países cálidos y otras en países fríos.
+Cada especie de planta tiene valores distintos de temperatura base, óptima y máxima. Por eso algunas plantas prosperan en países cálidos y otras en países más fríos.
 
-✅ Investiga. Para las plantas que tengas en tu jardín, escuela o parque local, ¿puedes encontrar la temperatura base?
+✅ Investiga un poco. Averigua si puedes encontrar la temperatura base de las plantas que tengas en tu jardín, escuela o parque local.
 
-![Un gráfico que muestra la tasa de crecimiento aumentando a medida que la temperatura sube, y luego disminuyendo cuando la temperatura es demasiado alta](../../../../../translated_images/es/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Gráfica que muestra cómo aumenta la tasa de crecimiento a medida que sube la temperatura y luego disminuye cuando la temperatura se vuelve demasiado alta](../../../../../translated_images/es/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-El gráfico anterior muestra un ejemplo de la relación entre la tasa de crecimiento y la temperatura. Hasta la temperatura base no hay crecimiento. La tasa de crecimiento aumenta hasta la temperatura óptima y luego disminuye después de alcanzar este pico. A la temperatura máxima, el crecimiento se detiene.
+La gráfica anterior muestra un ejemplo de la relación entre la tasa de crecimiento y la temperatura. Por debajo de la temperatura base no hay crecimiento. La tasa de crecimiento aumenta hasta alcanzar la temperatura óptima y luego disminuye. Al llegar a la temperatura máxima, el crecimiento se detiene.
 
-La forma de este gráfico varía según la especie de planta. Algunas tienen caídas más pronunciadas por encima de la temperatura óptima, otras tienen aumentos más lentos desde la base hasta la óptima.
+La forma de esta gráfica varía según la especie de planta. En algunas, la caída por encima de la temperatura óptima es más pronunciada; en otras, el aumento desde la temperatura base hasta la óptima es más lento.
 
-> 💁 Para que un agricultor obtenga el mejor crecimiento, necesitará conocer los tres valores de temperatura y entender la forma de los gráficos para las plantas que está cultivando.
+> 💁 Para que los cultivos crezcan lo mejor posible, los agricultores deben conocer los tres valores de temperatura y entender la forma de las gráficas correspondientes a las plantas que cultivan.
 
-Si un agricultor tiene control de la temperatura, por ejemplo, en un hothouse comercial, entonces puede optimizar para sus plantas. Un hothouse comercial que cultiva tomates, por ejemplo, tendrá la temperatura configurada alrededor de 25°C durante el día y 20°C por la noche para obtener el crecimiento más rápido.
+Si un agricultor puede controlar la temperatura, por ejemplo, en un vivero comercial, puede optimizarla para sus plantas. Por ejemplo, un vivero comercial que cultive tomates mantendrá la temperatura en torno a los 25 °C durante el día y a los 20 °C por la noche para lograr el crecimiento más rápido.
 
-> 🍅 Combinando estas temperaturas con luces artificiales, fertilizantes y niveles controlados de dióxido de carbono, los productores comerciales pueden cultivar y cosechar durante todo el año.
+> 🍅 Al combinar estas temperaturas con iluminación artificial, fertilizantes y niveles controlados de CO<sub>2</sub> ₂, los productores comerciales pueden cultivar y cosechar durante todo el año.
 
 ## Medir la temperatura ambiente
 
-Los sensores de temperatura pueden usarse con dispositivos IoT para medir la temperatura ambiente.
+Los sensores de temperatura se pueden usar con dispositivos IoT para medir la temperatura ambiente.
 
-### Tarea - medir la temperatura
+### Tarea: medir la temperatura
 
-Sigue la guía correspondiente para monitorear temperaturas usando tu dispositivo IoT:
+Sigue la guía correspondiente para medir la temperatura con tu dispositivo IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-temp.md)
 * [Computadora de placa única - Raspberry Pi](pi-temp.md)
-* [Computadora de placa única - Dispositivo virtual](virtual-device-temp.md)
+* [Computadora de placa única - dispositivo virtual](virtual-device-temp.md)
 
-## Días grado de crecimiento
+## Días-grado de crecimiento
 
-Los días grado de crecimiento (también conocidos como unidades grado de crecimiento) son una forma de medir el crecimiento de las plantas en función de la temperatura. Suponiendo que una planta tiene suficiente agua, nutrientes y dióxido de carbono, la temperatura determina la tasa de crecimiento.
+Los días-grado de crecimiento (también conocidos como unidades de crecimiento) son una forma de medir el crecimiento de las plantas en función de la temperatura. Si suponemos que una planta tiene suficiente agua, nutrientes y CO<sub>2</sub>₂, la temperatura determina la tasa de crecimiento.
 
-Los días grado de crecimiento, o GDD, se calculan por día como la temperatura promedio en Celsius de un día por encima de la temperatura base de la planta. Cada planta necesita un cierto número de GDD para crecer, florecer o producir y madurar un cultivo. Cuantos más GDD por día, más rápido crecerá la planta.
+Los días-grado de crecimiento, o DGC, se calculan para cada día como la temperatura media en grados Celsius que supera la temperatura base de la planta. Cada planta necesita una cantidad determinada de DGC para crecer, florecer o producir y madurar un cultivo. Cuantos más DGC acumule cada día, más rápido crecerá la planta.
 
-> 🇺🇸 Para los estadounidenses, los días grado de crecimiento también pueden calcularse usando Fahrenheit. 5 GDD (en Celsius) equivalen a 9 GDD (en Fahrenheit).
+> 🇺🇸 En Estados Unidos, los días-grado de crecimiento también se pueden calcular en grados Fahrenheit. 5 DGC<sup>C</sup> (días-grado de crecimiento en grados Celsius) equivalen a 9 DGC<sup>F</sup> (días-grado de crecimiento en grados Fahrenheit).
 
-La fórmula completa para calcular GDD es un poco complicada, pero hay una ecuación simplificada que a menudo se utiliza como una buena aproximación:
+La fórmula completa de los DGC es algo complicada, pero a menudo se utiliza una ecuación simplificada como buena aproximación:
 
-![GDD = T max + T min dividido por 2, todo menos T base](../../../../../translated_images/es/gdd-calculation.79b3660f9c5757aa.webp)
+![DGC = T máx. + T mín. dividido entre 2, menos T base](../../../../../translated_images/es/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - este es el número de días grado de crecimiento
-* **T max** - esta es la temperatura máxima diaria en grados Celsius
-* **T min** - esta es la temperatura mínima diaria en grados Celsius
-* **T base** - esta es la temperatura base de la planta en grados Celsius
+* **DGC** : es la cantidad de días-grado de crecimiento
+* **T<sub>máx.</sub>** : es la temperatura máxima diaria en grados Celsius
+* **T<sub>mín.</sub>** : es la temperatura mínima diaria en grados Celsius
+* **T<sub>base</sub>** : es la temperatura base de la planta en grados Celsius
 
-> 💁 Hay variaciones que consideran T max por encima de 30°C o T min por debajo de T base, pero las ignoraremos por ahora.
+> 💁 Hay variantes que tienen en cuenta valores de T<sub>máx.</sub> por encima de 30 °C o valores de T<sub>mín.</sub> por debajo de T<sub>base</sub>, pero por ahora no las tendremos en cuenta.
 
-### Ejemplo - Maíz 🌽
+### Ejemplo: maíz/Maíz 🌽
 
-Dependiendo de la variedad, el maíz necesita entre 800 y 2,700 GDD para madurar, con una temperatura base de 10°C.
+Según la variedad, el maíz (o maíz) necesita entre 800 y 2700 DGC para madurar, con una temperatura base de 10 °C.
 
-En el primer día por encima de la temperatura base, se midieron las siguientes temperaturas:
+El primer día en que se superó la temperatura base, se midieron las siguientes temperaturas:
 
-| Medición    | Temp °C |
+| Medición | Temperatura °C |
 | :---------- | :-----: |
-| Máxima      | 16      |
-| Mínima      | 12      |
+| Máxima     | 16      |
+| Mínima     | 12      |
 
-Usando estos números en nuestra fórmula:
+Al introducir estos valores en nuestro cálculo:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>máx.</sub> = 16
+* T<sub>mín.</sub> = 12
+* T<sub>base</sub> = 10
 
-Esto da un cálculo de:
+El cálculo da como resultado:
 
-![GDD = 16 + 12 dividido por 2, todo menos 10, dando un resultado de 4](../../../../../translated_images/es/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![DGC = 16 + 12 dividido entre 2, menos 10, lo que da un resultado de 4](../../../../../translated_images/es/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-El maíz recibió 4 GDD ese día. Suponiendo una variedad de maíz que necesita 800 GDD para madurar, necesitará otros 796 GDD para alcanzar la madurez.
+Ese día, el maíz acumuló 4 DGC. Si suponemos que se trata de una variedad de maíz que necesita 800 DGC para madurar, le faltarán otros 796 DGC para alcanzar la madurez.
 
-✅ Investiga. Para las plantas que tengas en tu jardín, escuela o parque local, ¿puedes encontrar el número de GDD necesarios para alcanzar la madurez o producir cultivos?
+✅ Investiga un poco. Averigua si puedes encontrar la cantidad de DGC que necesitan las plantas de tu jardín, escuela o parque local para madurar o producir cultivos.
 
-## Calcular GDD usando datos de sensores de temperatura
+## Calcular los DGC usando datos de sensores de temperatura
 
-Las plantas no crecen en fechas fijas; por ejemplo, no puedes plantar una semilla y saber que la planta dará frutos exactamente 100 días después. En cambio, como agricultor puedes tener una idea aproximada de cuánto tiempo tarda una planta en crecer y luego verificar diariamente para ver cuándo los cultivos están listos.
+Las plantas no crecen siguiendo fechas fijas; por ejemplo, no se puede plantar una semilla y saber que dará frutos exactamente 100 días después. En cambio, como agricultor, puedes hacerte una idea aproximada de cuánto tarda en crecer una planta y luego comprobar cada día cuándo están listos los cultivos.
 
-Esto tiene un gran impacto en la mano de obra en una granja y corre el riesgo de que el agricultor pase por alto cultivos que estén listos inesperadamente temprano. Al medir las temperaturas, el agricultor puede calcular los GDD que una planta ha recibido, permitiéndole verificar solo cerca de la madurez esperada.
+Esto tiene un gran impacto en la mano de obra de una explotación agrícola grande y existe el riesgo de que el agricultor pase por alto cultivos que estén listos antes de lo previsto. Al medir las temperaturas, puede calcular los DGC que ha acumulado una planta y comprobarla solo cuando se acerque la fecha prevista de maduración.
 
-Al recopilar datos de temperatura usando un dispositivo IoT, un agricultor puede ser notificado automáticamente cuando las plantas están cerca de la madurez. Una arquitectura típica para esto es que los dispositivos IoT midan la temperatura y luego publiquen estos datos de telemetría a través de Internet usando algo como MQTT. El código del servidor escucha estos datos y los guarda en algún lugar, como en una base de datos. Esto significa que los datos pueden analizarse más tarde, como un trabajo nocturno para calcular los GDD del día, sumar los GDD totales para cada cultivo hasta ahora y alertar si una planta está cerca de la madurez.
+Al recopilar datos de temperatura mediante un dispositivo IoT, los agricultores pueden recibir automáticamente una notificación cuando las plantas estén cerca de madurar. Una arquitectura habitual consiste en que los dispositivos IoT midan la temperatura y luego publiquen estos datos de telemetría por Internet mediante algo como MQTT. Después, el código del servidor escucha estos datos y los guarda en algún lugar, como una base de datos. Así, los datos se pueden analizar más adelante, por ejemplo, mediante una tarea nocturna que calcule los DGC del día, sume los DGC acumulados hasta entonces para cada cultivo y envíe una alerta si una planta está cerca de madurar.
 
 ![Los datos de telemetría se envían a un servidor y luego se guardan en una base de datos](../../../../../translated_images/es/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-El código del servidor también puede complementar los datos agregando información adicional. Por ejemplo, el dispositivo IoT puede publicar un identificador para indicar qué dispositivo es, y el código del servidor puede usar esto para buscar la ubicación del dispositivo y qué cultivos está monitoreando. También puede agregar datos básicos como la hora actual, ya que algunos dispositivos IoT no tienen el hardware necesario para llevar un registro preciso del tiempo o requieren código adicional para leer la hora actual a través de Internet.
+El código del servidor también puede ampliar los datos agregando información adicional. Por ejemplo, el dispositivo IoT puede publicar un identificador para indicar de qué dispositivo se trata, y el código del servidor puede usarlo para consultar la ubicación del dispositivo y los cultivos que supervisa. También puede agregar datos básicos, como la hora actual, ya que algunos dispositivos IoT no tienen el hardware necesario para llevar un registro preciso del tiempo o necesitan código adicional para consultar la hora actual por Internet.
 
-✅ ¿Por qué crees que diferentes campos pueden tener diferentes temperaturas?
+✅ ¿Por qué crees que la temperatura puede variar entre distintas parcelas?
 
-### Tarea - publicar información de temperatura
+### Tarea: publicar información sobre la temperatura
 
-Sigue la guía correspondiente para publicar datos de temperatura a través de MQTT usando tu dispositivo IoT para que puedan analizarse más tarde:
+Sigue la guía correspondiente para publicar datos de temperatura mediante MQTT con tu dispositivo IoT, de modo que se puedan analizar más adelante:
 
 * [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
 * [Computadora de placa única - Raspberry Pi/Dispositivo IoT virtual](single-board-computer-temp-publish.md)
 
-### Tarea - capturar y almacenar la información de temperatura
+### Tarea: capturar y almacenar la información sobre la temperatura
 
-Una vez que el dispositivo IoT esté publicando telemetría, se puede escribir el código del servidor para suscribirse a estos datos y almacenarlos. En lugar de guardarlos en una base de datos, el código del servidor los guardará en un archivo de valores separados por comas (CSV). Los archivos CSV almacenan datos como filas de valores en texto, con cada valor separado por una coma y cada registro en una nueva línea. Son una forma conveniente, legible y ampliamente compatible de guardar datos como archivo.
+Una vez que el dispositivo IoT publique telemetría, se puede escribir el código del servidor para suscribirse a estos datos y almacenarlos. En lugar de guardarlos en una base de datos, el código del servidor los guardará en un archivo de valores separados por comas (CSV) . Los archivos CSV almacenan datos en filas de valores de texto, con cada valor separado por una coma y cada registro en una línea nueva. Son una forma práctica, legible para las personas y ampliamente compatible de guardar datos en un archivo.
 
-El archivo CSV tendrá dos columnas: *fecha* y *temperatura*. La columna *fecha* se establece como la fecha y hora actuales en que el mensaje fue recibido por el servidor, y la *temperatura* proviene del mensaje de telemetría.
+El archivo CSV tendrá dos columnas: *fecha* y *temperatura*. La columna de *fecha* se establece con la fecha y hora en que el servidor recibió el mensaje; la columna de *temperatura* se obtiene del mensaje de telemetría.
 
-1. Repite los pasos de la lección 4 para crear el código del servidor que se suscriba a la telemetría. No necesitas agregar código para publicar comandos.
+1. Repite los pasos de la lección 4 para crear el código del servidor que se suscribirá a la telemetría. No necesitas agregar código para publicar comandos.
 
-    Los pasos para esto son:
+    Los pasos son los siguientes:
 
-    * Configurar y activar un entorno virtual de Python
+    * Configura y activa un entorno virtual de Python
 
-    * Instalar el paquete pip paho-mqtt
+    * Instala el paquete pip paho-mqtt
 
-    * Escribir el código para escuchar mensajes MQTT publicados en el tema de telemetría
+    * Escribe el código para escuchar los mensajes MQTT publicados en el tema de telemetría
 
-      > ⚠️ Puedes consultar [las instrucciones en la lección 4 para crear una aplicación Python que reciba telemetría si es necesario](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ Si lo necesitas, puedes consultar [las instrucciones de la lección 4 para crear una aplicación Python que reciba telemetría](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Nombra la carpeta para este proyecto `temperature-sensor-server`.
+    Asigna un nombre a la carpeta de este proyecto `temperature-sensor-server`.
 
-1. Asegúrate de que el `client_name` refleje este proyecto:
+1. Asegúrate de que `client_name` refleje este proyecto:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Agrega las siguientes importaciones al inicio del archivo, debajo de las importaciones existentes:
+1. Agrega las siguientes importaciones al principio del archivo, debajo de las importaciones existentes:
 
     ```python
     from os import path
@@ -175,7 +181,7 @@ El archivo CSV tendrá dos columnas: *fecha* y *temperatura*. La columna *fecha*
 
     Esto importa una biblioteca para leer archivos, una biblioteca para interactuar con archivos CSV y una biblioteca para trabajar con fechas y horas.
 
-1. Agrega el siguiente código antes de la función `handle_telemetry`:
+1. Agrega el siguiente código antes de la `handle_telemetry` función:
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -187,20 +193,21 @@ El archivo CSV tendrá dos columnas: *fecha* y *temperatura*. La columna *fecha*
             writer.writeheader()
     ```
 
-    Este código declara algunas constantes para el nombre del archivo donde se escribirá y los nombres de las columnas del archivo CSV. La primera fila de un archivo CSV tradicionalmente contiene encabezados de columna separados por comas.
+    Este código declara algunas constantes para el nombre del archivo en el que se escribirá y los nombres de los encabezados de las columnas del archivo CSV. Tradicionalmente, la primera fila de un archivo CSV contiene los encabezados de las columnas separados por comas.
 
-    Luego, el código verifica si el archivo CSV ya existe. Si no existe, se crea con los encabezados de columna en la primera fila.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Agrega el siguiente código al final de la función `handle_telemetry`:
+1. Añade el siguiente código al final de la `handle_telemetry` función:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Este código abre el archivo CSV y luego agrega una nueva fila al final. La fila contiene la fecha y hora actual formateadas en un formato legible para humanos, seguido de la temperatura recibida del dispositivo IoT. Los datos se almacenan en [formato ISO 8601](https://wikipedia.org/wiki/ISO_8601) con la zona horaria, pero sin microsegundos.
 
-1. Ejecuta este código de la misma manera que antes, asegurándote de que tu dispositivo IoT esté enviando datos. Se creará un archivo CSV llamado `temperature.csv` en la misma carpeta. Si lo abres, verás fechas/horas y mediciones de temperatura:
+    Este código abre el archivo CSV y luego añade una nueva fila al final. La fila contiene la fecha y hora actuales en un formato legible, seguidas de la temperatura recibida del dispositivo IoT. Los datos se almacenan en [formato ISO 8601](https://wikipedia.org/wiki/ISO_8601) con la zona horaria, pero sin microsegundos.
+
+1. Ejecuta este código del mismo modo que antes, asegurándote de que tu dispositivo IoT esté enviando datos. Se creará un archivo CSV llamado `temperature.csv` en la misma carpeta. Si lo consultas, verás fechas/y horas, y mediciones de temperatura:
 
     ```output
     date,temperature
@@ -209,61 +216,62 @@ Este código abre el archivo CSV y luego agrega una nueva fila al final. La fila
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Ejecuta este código durante un tiempo para capturar datos. Idealmente, deberías ejecutarlo durante todo un día para recopilar suficientes datos para los cálculos de GDD.
+1. Ejecuta este código durante un tiempo para capturar datos. Lo ideal es ejecutarlo durante un día entero para recopilar suficientes datos para calcular los GDD.
 
+    > 💁 Si usas el dispositivo IoT virtual, selecciona la casilla aleatorio y establece un intervalo para evitar obtener siempre la misma temperatura cada vez que se devuelve el valor de temperatura.
+    ![Selecciona la casilla aleatorio y establece un intervalo](../../../../../translated_images/es/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Si quieres ejecutar esto durante un día entero, debes asegurarte de que el equipo en el que se ejecuta el código del servidor no entre en suspensión; para ello, cambia la configuración de energía o ejecuta algo como [este script de Python para mantener el sistema activo](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Si estás utilizando un dispositivo IoT virtual, selecciona la casilla de aleatoriedad y establece un rango para evitar obtener la misma temperatura cada vez que se devuelva el valor de temperatura.
-    ![Selecciona la casilla de aleatoriedad y establece un rango](../../../../../translated_images/es/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Puedes encontrar este código en la carpeta [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Si deseas ejecutarlo durante todo un día, debes asegurarte de que la computadora donde se ejecuta tu código de servidor no entre en modo de suspensión, ya sea cambiando la configuración de energía o ejecutando algo como [este script de Python para mantener el sistema activo](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Puedes encontrar este código en la carpeta [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Tarea: calcular los GDD usando los datos almacenados
 
-### Tarea - calcular GDD usando los datos almacenados
-
-Una vez que el servidor haya capturado los datos de temperatura, se puede calcular el GDD para una planta.
+Una vez que el servidor haya capturado los datos de temperatura, se pueden calcular los GDD de una planta.
 
 Los pasos para hacerlo manualmente son:
 
-1. Encuentra la temperatura base para la planta. Por ejemplo, para las fresas la temperatura base es de 10°C.
+1. Busca la temperatura base de la planta. Por ejemplo, para las fresas, la temperatura base es de 10 °C.
 
-1. En el archivo `temperature.csv`, encuentra las temperaturas más altas y más bajas del día.
+1. En el archivo `temperature.csv`, busca las temperaturas máximas y mínimas del día
 
-1. Usa el cálculo de GDD dado anteriormente para calcular el GDD.
+1. Usa el cálculo de GDD explicado anteriormente para calcular los GDD
 
-Por ejemplo, si la temperatura más alta del día es 25°C y la más baja es 12°C:
+Por ejemplo, si la temperatura máxima del día es de 25 °C y la mínima es de 12 °C:
 
-![GDD = 25 + 12 dividido por 2, luego resta 10 del resultado dando 8.5](../../../../../translated_images/es/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 más 12 dividido entre 2; luego se resta 10 al resultado, lo que da 8,5](../../../../../translated_images/es/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Por lo tanto, las fresas han recibido **8.5** GDD. Las fresas necesitan alrededor de 250 GDD para dar fruto, así que aún falta un tiempo.
+Por lo tanto, las fresas han acumulado **8.5** GDD. Las fresas necesitan unos 250 GDD para dar fruto, así que todavía falta bastante.
 
 ---
 
 ## 🚀 Desafío
 
-Las plantas necesitan más que calor para crecer. ¿Qué otras cosas son necesarias?
+Las plantas necesitan algo más que calor para crecer. ¿Qué otras cosas necesitan?
 
-Para estas, investiga si hay sensores que puedan medirlas. ¿Qué hay de los actuadores para controlar estos niveles? ¿Cómo podrías ensamblar uno o más dispositivos IoT para optimizar el crecimiento de las plantas?
+Averigua si hay sensores que puedan medir estos factores. ¿Y actuadores que puedan controlar sus niveles? ¿Cómo combinarías uno o más dispositivos IoT para optimizar el crecimiento de las plantas?
 
 ## Cuestionario posterior a la clase
 
 [Cuestionario posterior a la clase](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-* Lee más sobre agricultura digital en la [página de Wikipedia sobre Agricultura Digital](https://wikipedia.org/wiki/Digital_agriculture). También lee más sobre agricultura de precisión en la [página de Wikipedia sobre Agricultura de Precisión](https://wikipedia.org/wiki/Precision_agriculture).
-* El cálculo completo de los grados día de crecimiento es más complicado que el simplificado dado aquí. Lee más sobre la ecuación más compleja y cómo manejar temperaturas por debajo del umbral en la [página de Wikipedia sobre Grados Día de Crecimiento](https://wikipedia.org/wiki/Growing_degree-day).
-* Los alimentos podrían escasear en el futuro si seguimos utilizando los mismos métodos de cultivo. Aprende más sobre técnicas de agricultura de alta tecnología en este [video sobre Granjas de Alta Tecnología del Futuro en YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Lee más sobre agricultura digital en la [página de Agricultura digital de Wikipedia](https://wikipedia.org/wiki/Digital_agriculture). Lee también más sobre agricultura de precisión en la [página de Agricultura de precisión de Wikipedia](https://wikipedia.org/wiki/Precision_agriculture).
+* El cálculo completo de los grados-día de crecimiento es más complejo que el simplificado que se presenta aquí. Lee más sobre la ecuación más compleja y cómo tratar las temperaturas por debajo de la línea de base en la [página de Grados-día de crecimiento de Wikipedia](https://wikipedia.org/wiki/Growing_degree-day).
+* Es posible que los alimentos escaseen en el futuro aunque sigamos usando los mismos métodos agrícolas. Aprende más sobre técnicas agrícolas de alta tecnología en este [video de YouTube sobre las granjas de alta tecnología del futuro](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
-## Asignación
+## Tarea
 
-[Visualiza los datos de GDD usando un Jupyter Notebook](assignment.md)
+[Visualizar los datos de GDD con un Jupyter Notebook](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,26 @@
-# Optag lyd - Wio Terminal
+# Optag lyd – Wio Terminal
 
-I denne del af lektionen skal du skrive kode til at optage lyd på din Wio Terminal. Lydoptagelsen vil blive styret af en af knapperne på toppen af Wio Terminal.
+I denne del af lektionen skriver du kode til at optage lyd på din Wio Terminal. Lydoptagelsen styres af en af knapperne øverst på Wio Terminal.
 
 ## Programmer enheden til at optage lyd
 
-Du kan optage lyd fra mikrofonen ved hjælp af C++-kode. Wio Terminal har kun 192KB RAM, hvilket ikke er nok til at optage mere end et par sekunders lyd. Den har dog 4MB flash-hukommelse, som i stedet kan bruges til at gemme den optagede lyd.
+Du kan optage lyd fra mikrofonen ved hjælp af C++-kode. Wio Terminal har kun 192 KB RAM, hvilket ikke er nok til at optage mere end et par sekunders lyd. Den har også 4 MB flashhukommelse, så du kan bruge den i stedet og gemme den optagede lyd i flashhukommelsen.
 
-Den indbyggede mikrofon opfanger et analogt signal, som bliver konverteret til et digitalt signal, som Wio Terminal kan bruge. Når lyd optages, skal dataene fanges på det rigtige tidspunkt - for eksempel for at optage lyd ved 16KHz, skal lyden optages præcis 16.000 gange i sekundet med lige store intervaller mellem hver prøve. I stedet for at bruge din kode til dette, kan du bruge den direkte hukommelsesadgangskontroller (DMAC). Dette er kredsløb, der kan fange et signal fra et sted og skrive det til hukommelsen uden at afbryde din kode, der kører på processoren.
+Den indbyggede mikrofon optager et analogt signal, som konverteres til et digitalt signal, Wio Terminal kan bruge. Når du optager lyd, skal dataene optages på det rigtige tidspunkt – hvis du for eksempel vil optage lyd ved 16 kHz, skal lyden optages præcis 16.000 gange i sekundet med lige store intervaller mellem hver prøve. I stedet for at bruge din kode til dette kan du bruge DMA-controlleren (DMAC). Det er et kredsløb, der kan optage et signal fra et sted og skrive det til hukommelsen uden at afbryde den kode, der kører på processoren.
 
-✅ Læs mere om DMA på [siden om direkte hukommelsesadgang på Wikipedia](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Læs mere om DMA på [Wikipedias side om direkte hukommelsesadgang](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Lyd fra mikrofonen går til en ADC og derefter til DMAC. Dette skriver til en buffer. Når denne buffer er fuld, behandles den, og DMAC skriver til en anden buffer](../../../../../translated_images/da/dmac-adc-buffers.4509aee49145c90b.webp)
+![Lyden fra mikrofonen går til en ADC og derefter til DMAC. Den skriver til én buffer. Når denne buffer er fuld, behandles den, og DMAC skriver til en anden buffer](../../../../../translated_images/da/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC kan optage lyd fra ADC'en med faste intervaller, for eksempel 16.000 gange i sekundet for 16KHz lyd. Den kan skrive disse optagede data til en forudallokeret hukommelsesbuffer, og når denne er fuld, gøre den tilgængelig for din kode til behandling. Brug af denne hukommelse kan forsinke lydoptagelsen, men du kan opsætte flere buffere. DMAC skriver til buffer 1, og når den er fuld, giver den besked til din kode om at behandle buffer 1, mens DMAC skriver til buffer 2. Når buffer 2 er fuld, giver den besked til din kode og går tilbage til at skrive til buffer 1. På den måde mister du ingen data, så længe du behandler hver buffer hurtigere, end det tager at fylde en.
+DMAC kan optage lyd fra ADC'en med faste intervaller, for eksempel 16.000 gange i sekundet ved 16 kHz lyd. Den kan skrive de optagede data til en forudallokeret hukommelsesbuffer, og når denne er fuld, gøre den tilgængelig for din kode til behandling. Brug af denne hukommelse kan forsinke lydoptagelsen, men du kan konfigurere flere buffere. DMAC skriver til buffer 1, og når den er fuld, giver den din kode besked om at behandle buffer 1, mens DMAC skriver til buffer 2. Når buffer 2 er fuld, giver den din kode besked og begynder igen at skrive til buffer 1. Så længe du behandler hver buffer på kortere tid, end det tager at fylde en buffer, mister du derfor ikke data.
 
-Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash-hukommelse skal skrives til ved hjælp af definerede adresser, der angiver, hvor der skal skrives, og hvor meget der skal skrives, svarende til at opdatere et array af bytes i hukommelsen. Flash-hukommelse har granularitet, hvilket betyder, at slette- og skriveoperationer ikke kun afhænger af at være af en fast størrelse, men også af at være justeret til den størrelse. For eksempel, hvis granulariteten er 4096 bytes, og du anmoder om en sletning på adresse 4200, kan det slette alle data fra adresse 4096 til 8192. Dette betyder, at når du skriver lyddata til flash-hukommelsen, skal det være i stykker af den korrekte størrelse.
+Når hver buffer er blevet fyldt, kan den skrives til flashhukommelsen. Flashhukommelse skal skrives til ved hjælp af definerede adresser, hvor du angiver, hvor der skal skrives, og hvor meget der skal skrives, ligesom når du opdaterer et array med bytes i hukommelsen. Flashhukommelse har en granularitet, hvilket betyder, at slette- og skrivehandlinger ikke kun skal have en fast størrelse, men også være justeret efter denne størrelse. Hvis granulariteten for eksempel er 4096 bytes, og du anmoder om en sletning ved adresse 4200, kan alle data fra adresse 4096 til 8192 blive slettet. Det betyder, at når du skriver lyddataene til flashhukommelsen, skal de opdeles i blokke af den korrekte størrelse.
 
-### Opgave - konfigurer flash-hukommelse
+### Opgave – konfigurer flashhukommelsen
 
-1. Opret et helt nyt Wio Terminal-projekt ved hjælp af PlatformIO. Kald dette projekt `smart-timer`. Tilføj kode i `setup`-funktionen for at konfigurere den serielle port.
+1. Opret et helt nyt Wio Terminal-projekt med PlatformIO. Kald projektet `smart-timer`. Tilføj kode i `setup` funktionen for at konfigurere den serielle port.
 
-1. Tilføj følgende biblioteksafhængigheder til `platformio.ini`-filen for at give adgang til flash-hukommelsen:
+1. Tilføj følgende biblioteksafhængigheder til `platformio.ini` filen for at få adgang til flashhukommelsen:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Åbn `main.cpp`-filen, og tilføj følgende include-direktiv for flash-hukommelsesbiblioteket øverst i filen:
+1. Åbn `main.cpp` filen, og tilføj følgende include-direktiv for flashhukommelsesbiblioteket øverst i filen:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD står for Serial Flash Universal Driver og er et bibliotek designet til at arbejde med alle flash-hukommelseschips.
+    > 🎓 SFUD står for Serial Flash Universal Driver og er et bibliotek, der er designet til at fungere med alle flashhukommelseschips
 
-1. I `setup`-funktionen skal du tilføje følgende kode for at opsætte flash-lagringsbiblioteket:
+1. I `setup` funktionen skal du tilføje følgende kode for at konfigurere flashlagringsbiblioteket:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,9 +46,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Dette gentages, indtil SFUD-biblioteket er initialiseret, og derefter aktiveres hurtige læsninger. Den indbyggede flash-hukommelse kan tilgås ved hjælp af en Queued Serial Peripheral Interface (QSPI), en type SPI-controller, der tillader kontinuerlig adgang via en kø med minimal processorbrug. Dette gør det hurtigere at læse og skrive til flash-hukommelsen.
+    Dette fortsætter i en løkke, indtil SFUD-biblioteket er initialiseret, og aktiverer derefter hurtige læsninger. Den indbyggede flashhukommelse kan tilgås via et Queued Serial Peripheral Interface (QSPI), en type SPI-controller, der muliggør kontinuerlig adgang via en kø med minimal brug af processoren. Det gør læsning og skrivning til flashhukommelsen hurtigere.
 
-1. Opret en ny fil i `src`-mappen kaldet `flash_writer.h`.
+1. Opret en ny fil i mappen `src` med navnet `flash_writer.h`.
 
 1. Tilføj følgende øverst i denne fil:
 
@@ -59,9 +59,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     #include <sfud.h>
     ```
 
-    Dette inkluderer nogle nødvendige headerfiler, herunder headerfilen for SFUD-biblioteket til at interagere med flash-hukommelsen.
+    Dette inkluderer nogle nødvendige headerfiler, herunder headerfilen til SFUD-biblioteket, som bruges til at kommunikere med flashhukommelsen
 
-1. Definer en klasse i denne nye headerfil kaldet `FlashWriter`:
+1. Definer en klasse i denne nye headerfil med navnet `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     };
     ```
 
-1. I sektionen `private` skal du tilføje følgende kode:
+1. I `private` sektionen skal du tilføje følgende kode:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     const sfud_flash *_flash;
     ```
 
-    Dette definerer nogle felter for bufferen, der skal bruges til at gemme data, før de skrives til flash-hukommelsen. Der er et byte-array, `_sfudBuffer`, til at skrive data til, og når dette er fuldt, skrives dataene til flash-hukommelsen. Feltet `_sfudBufferPos` gemmer den aktuelle placering, der skal skrives til i denne buffer, og `_sfudBufferWritePos` gemmer placeringen i flash-hukommelsen, der skal skrives til. `_flash` er en pointer til flash-hukommelsen, der skal skrives til - nogle mikrocontrollere har flere flash-hukommelseschips.
+    Dette definerer nogle felter til den buffer, der bruges til at gemme data, før de skrives til flashhukommelsen. Der er et byte-array, `_sfudBuffer`, som data skrives til. Når det er fuldt, skrives dataene til flashhukommelsen. Feltet `_sfudBufferPos` gemmer den aktuelle placering, der skal skrives til i denne buffer, og feltet `_sfudBufferWritePos` gemmer den placering i flashhukommelsen, der skal skrives til. `_flash` er en pointer til den flashhukommelse, der skal skrives til – nogle mikrokontrollere har flere flashhukommelseschips.
 
-1. Tilføj følgende metode til sektionen `public` for at initialisere denne klasse:
+1. Tilføj følgende metode i `public` sektionen for at initialisere denne klasse:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Dette konfigurerer flash-hukommelsen på Wio Terminal til at skrive til og opsætter buffere baseret på flash-hukommelsens granularitet. Dette er i en `init`-metode i stedet for en konstruktør, da dette skal kaldes, efter at flash-hukommelsen er blevet opsat i `setup`-funktionen.
+    Dette konfigurerer flashhukommelsen på Wio Terminal til skrivning og opsætter bufferne ud fra flashhukommelsens granularitetsstørrelse. Det er en `init` metode i stedet for en konstruktør, fordi den skal kaldes, efter flashhukommelsen er blevet konfigureret i `setup` funktionen.
 
-1. Tilføj følgende kode til sektionen `public`:
+1. Tilføj følgende kode i `public` sektionen:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,13 +133,13 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Denne kode definerer metoder til at skrive bytes til flash-lagringssystemet. Det fungerer ved at skrive til en buffer i hukommelsen, der har den rigtige størrelse til flash-hukommelsen, og når denne er fuld, skrives den til flash-hukommelsen, hvorved eksisterende data på det sted slettes. Der er også en `flushSfudBuffer` til at skrive en ufuldstændig buffer, da de data, der optages, ikke vil være præcise multipla af granulariteten, så den sidste del af dataene skal skrives.
+    Denne kode definerer metoder til at skrive bytes til flashlagringssystemet. Den fungerer ved at skrive til en buffer i hukommelsen, der har den korrekte størrelse til flashhukommelsen. Når bufferen er fuld, skrives den til flashhukommelsen, og eventuelle eksisterende data på den placering slettes. Der er også en `flushSfudBuffer` til at skrive en ufuldstændig buffer, fordi de optagede data ikke vil være et nøjagtigt multiplum af granularitetsstørrelsen, så den sidste del af dataene skal skrives.
 
-    > 💁 Den sidste del af dataene vil skrive yderligere uønskede data, men det er ok, da kun de nødvendige data vil blive læst.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Opgave - opsæt lydoptagelse
+### Opgave – konfigurer lydoptagelse
 
-1. Opret en ny fil i `src`-mappen kaldet `config.h`.
+1. Opret en ny fil i mappen `src` med navnet `config.h`.
 
 1. Tilføj følgende øverst i denne fil:
 
@@ -153,19 +153,19 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     #define ADC_BUF_LEN 1600
     ```
 
-    Denne kode opsætter nogle konstanter til lydoptagelsen.
+    Denne kode definerer nogle konstanter til lydoptagelsen.
 
-    | Konstant              | Værdi  | Beskrivelse |
+    | Constant              | Value  | Description |
     | --------------------- | -----: | - |
-    | RATE                  | 16000  | Samplingsfrekvensen for lyden. 16.000 er 16KHz |
-    | SAMPLE_LENGTH_SECONDS | 4      | Længden af lyden, der skal optages. Dette er sat til 4 sekunder. For at optage længere lyd skal du øge denne værdi. |
-    | SAMPLES               | 64000  | Det samlede antal lydprøver, der vil blive optaget. Sat til samplingsfrekvensen * antallet af sekunder |
-    | BUFFER_SIZE           | 128044 | Størrelsen af lydbufferen, der skal optages. Lyden vil blive optaget som en WAV-fil, som er 44 bytes header og derefter 128.000 bytes lyddata (hver prøve er 2 bytes) |
-    | ADC_BUF_LEN           | 1600   | Størrelsen af buffere, der skal bruges til at optage lyd fra DMAC |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Hvis du synes, at 4 sekunder er for kort til at anmode om en timer, kan du øge værdien `SAMPLE_LENGTH_SECONDS`, og alle de andre værdier vil blive genberegnet.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Opret en ny fil i `src`-mappen kaldet `mic.h`.
+1. Opret en ny fil i mappen `src` med navnet `mic.h`.
 
 1. Tilføj følgende øverst i denne fil:
 
@@ -178,9 +178,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     #include "flash_writer.h"
     ```
 
-    Dette inkluderer nogle nødvendige headerfiler, herunder `config.h` og `FlashWriter`-headerfilerne.
+    Dette inkluderer nogle nødvendige headerfiler, herunder `config.h` og `FlashWriter` headerfilerne.
 
-1. Tilføj følgende for at definere en `Mic`-klasse, der kan optage fra mikrofonen:
+1. Tilføj følgende for at definere en `Mic` klasse, der kan optage fra mikrofonen:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     Mic mic;
     ```
 
-    Denne klasse har i øjeblikket kun et par felter til at spore, om optagelsen er startet, og om en optagelse er klar til brug. Når DMAC er opsat, skriver den kontinuerligt til hukommelsesbuffere, så flaget `_isRecording` bestemmer, om disse skal behandles eller ignoreres. Flaget `_isRecordingReady` vil blive sat, når de nødvendige 4 sekunders lyd er blevet optaget. Feltet `_writer` bruges til at gemme lyddataene i flash-hukommelsen.
+    Denne klasse har indtil videre kun et par felter til at holde styr på, om optagelsen er startet, og om en optagelse er klar til brug. Når DMAC er konfigureret, skriver den kontinuerligt til hukommelsesbuffere, så `_isRecording` flaget afgør, om disse skal behandles eller ignoreres. Flaget `_isRecordingReady` sættes, når de krævede 4 sekunders lyd er optaget. Feltet `_writer` bruges til at gemme lyddataene i flashhukommelsen.
 
-    En global variabel erklæres derefter for en instans af `Mic`-klassen.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Tilføj følgende kode til sektionen `private` i `Mic`-klassen:
+1. Tilføj følgende kode i `private` sektionen i `Mic` klassen:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Denne kode definerer en `configureDmaAdc`-metode, der konfigurerer DMAC, forbinder den til ADC'en og sætter den til at udfylde to forskellige skiftende buffere, `_adc_buf_0` og `_adc_buf_1`.
+    Denne kode definerer en `configureDmaAdc` metode, der konfigurerer DMAC, forbinder den til ADC'en og indstiller den til at udfylde to forskellige buffere på skift, `_adc_buf_0` og `_adc_buf_0`.
 
-    > 💁 En af ulemperne ved udvikling til mikrocontrollere er kompleksiteten af koden, der kræves for at interagere med hardware, da din kode kører på et meget lavt niveau og interagerer direkte med hardwaren. Denne kode er mere kompleks end det, du ville skrive til en enkeltkortcomputer eller en desktopcomputer, da der ikke er noget operativsystem til at hjælpe. Der findes nogle biblioteker, der kan forenkle dette, men der er stadig en del kompleksitet.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Tilføj nedenfor følgende kode:
+1. Tilføj følgende kode nedenunder:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Denne kode definerer WAV-headeren som en struktur, der optager 44 bytes hukommelse. Den skriver detaljer til den om lydfilens hastighed, størrelse og antal kanaler. Denne header skrives derefter til flash-hukommelsen.
+    Denne kode definerer WAV-headeren som en struct, der fylder 44 bytes i hukommelsen. Den indeholder oplysninger om lydfilens frekvens, størrelse og antal kanaler. Headeren skrives derefter til flashhukommelsen
 
-1. Tilføj nedenfor denne kode følgende for at erklære en metode, der skal kaldes, når lydbuffere er klar til behandling:
+1. Tilføj nedenstående kode for at erklære en metode, der skal kaldes, når lydbufferne er klar til behandling:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Lydbuffere er arrays af 16-bit heltal, der indeholder lyden fra ADC'en. ADC'en returnerer 12-bit usignerede værdier (0-1023), så disse skal konverteres til 16-bit signerede værdier og derefter konverteres til 2 bytes for at blive gemt som rå binære data.
+    Lydbufferne er arrays med 16-bit-heltal, der indeholder lyden fra ADC'en. ADC'en returnerer 12-bit-usignerede værdier (0-1023), så disse skal konverteres til 16-bit-signerede værdier og derefter konverteres til 2 bytes, der gemmes som rå binære data.
 
-    Disse bytes skrives til flash-hukommelsesbuffere. Skrivningen starter ved indeks 44 - dette er forskydningen fra de 44 bytes, der er skrevet som WAV-filheader. Når alle de bytes, der er nødvendige for den krævede lydlængde, er blevet optaget, skrives de resterende data til flash-hukommelsen.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Tilføj følgende to metoder til sektionen `public` i `Mic`-klassen:
+1. I `public` sektionen i `Mic` klassen skal du tilføje følgende kode:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Denne kode vil blive kaldt af DMAC for at fortælle din kode at behandle buffere. Den kontrollerer, at der er data at behandle, og kalder metoden `audioCallback` med den relevante buffer.
+    Denne kode kaldes af DMAC for at få din kode til at behandle bufferne. Den kontrollerer, at der er data, som skal behandles, og kalder metoden `audioCallback` med den relevante buffer.
 
-1. Uden for klassen, efter erklæringen `Mic mic;`, tilføj følgende kode:
+1. Uden for klassen, efter `Mic mic;` deklarationen, skal du tilføje følgende kode:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    `DMAC_1_Handler` vil blive kaldt af DMAC, når buffere er klar til behandling. Denne funktion findes ved navn, så den skal bare eksistere for at blive kaldt.
+    kaldes af DMAC, når bufferne er klar til behandling. Funktionen findes ved navn, så den skal blot eksistere for at kunne kaldes. `DMAC_1_Handler` Tilføj følgende to metoder i
 
-1. Tilføj følgende to metoder til sektionen `public` i `Mic`-klassen:
+1. sektionen i `public` klassen: `Mic` Metoden
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Metoden `init` indeholder kode til at initialisere `Mic`-klassen. Denne metode indstiller den korrekte spænding for Mic-pinnen, opsætter flash-hukommelsesskriveren, skriver WAV-filheaderen og konfigurerer DMAC. Metoden `reset` nulstiller flash-hukommelsen og gen-skriver headeren, efter at lyden er blevet optaget og brugt.
+    indeholder kode til at initialisere klassen `init` . Denne metode indstiller den korrekte spænding for Mic-ben, konfigurerer flashhukommelsesskriveren, skriver WAV-filens header og konfigurerer DMAC. Metoden `Mic` nulstiller flashhukommelsen og skriver headeren igen, når lyden er blevet optaget og brugt. `reset` Opgave – optag lyd
 
-### Opgave - optag lyd
+### I
 
-1. I `main.cpp`-filen skal du tilføje et include-direktiv for `mic.h`-headerfilen:
+1. filen skal du tilføje et include-direktiv for `main.cpp` headerfilen: `mic.h` I
 
     ```cpp
     #include "mic.h"
     ```
 
-1. I `setup`-funktionen skal du initialisere C-knappen. Lydoptagelsen starter, når denne knap trykkes, og fortsætter i 4 sekunder:
+1. funktionen skal du initialisere C-knappen. Lydoptagelsen starter, når der trykkes på denne knap, og fortsætter i 4 sekunder: `setup` Initialiser mikrofonen nedenunder, og udskriv derefter i konsollen, at lyd er klar til at blive optaget:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Tilføj nedenfor dette, initialiser mikrofonen, og udskriv til konsollen, at lyden er klar til at blive optaget:
+1. Over
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     Serial.println("Ready.");
     ```
 
-1. Over `loop`-funktionen skal du definere en funktion til at behandle den optagede lyd. For nu gør denne funktion ikke noget, men senere i denne lektion vil den sende talen til at blive konverteret til tekst:
+1. funktionen skal du definere en funktion til at behandle den optagede lyd. Indtil videre gør den ikke noget, men senere i denne lektion sender den tale til konvertering til tekst: `loop` Tilføj følgende i
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-1. Tilføj følgende til `loop`-funktionen:
+1. funktionen: `loop` Denne kode kontrollerer C-knappen, og hvis der trykkes på den, og optagelsen ikke er startet, sættes feltet
 
     ```cpp
     void loop()
@@ -517,9 +517,9 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     }
     ```
 
-    Denne kode kontrollerer C-knappen, og hvis denne trykkes, og optagelsen ikke er startet, sættes feltet `_isRecording` i `Mic`-klassen til sandt. Dette vil få metoden `audioCallback` i `Mic`-klassen til at gemme lyd, indtil 4 sekunder er blevet optaget. Når 4 sekunder af lyd er blevet optaget, sættes feltet `_isRecording` til falsk, og feltet `_isRecordingReady` sættes til sandt. Dette kontrolleres derefter i `loop`-funktionen, og når det er sandt, kaldes funktionen `processAudio`, og derefter nulstilles `Mic`-klassen.
+    i klassen `_isRecording` til true. Dette får metoden `Mic` i klassen `audioCallback` til at gemme lyd, indtil der er optaget 4 sekunder. Når der er optaget 4 sekunders lyd, sættes feltet `Mic` til false, og feltet `_isRecording` sættes til true. Dette kontrolleres derefter i `_isRecordingReady` funktionen, og når værdien er true, kaldes funktionen `loop` , hvorefter mikrofonklassen nulstilles. `processAudio` Byg denne kode, upload den til din Wio Terminal, og afprøv den via den serielle monitor. Tryk på C-knappen
 
-1. Byg denne kode, upload den til din Wio Terminal, og test den gennem den serielle monitor. Tryk på C-knappen (den på venstre side, tættest på tænd/sluk-knappen), og tal. 4 sekunders lyd vil blive optaget.
+1. (den på venstre side, tættest på afbryderen) (og tal. Der optages 4 sekunders lyd.).
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -530,10 +530,14 @@ Når hver buffer er blevet optaget, kan den skrives til flash-hukommelsen. Flash
     Starting recording...
     Finished recording
     ```
-> 💁 Du kan finde denne kode i mappen [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal).
-😀 Dit lydoptagelsesprogram var en succes!
+
+> 💁 Du kan finde denne kode i [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) mappen.
+
+😀 Dit program til lydoptagelse var en succes!
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

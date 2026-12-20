@@ -1,8 +1,8 @@
-# Quizer
+# Quizzer
 
-Dette er quizene før og etter forelesningene for [IoT for nybegynnere](https://aka.ms/iot-beginners). Appen bruker Vue 3, Vue Router 4 og Vue I18n 11, med Vite til utviklings- og produksjonsbygg.
+Dette er quizene før og etter forelesningene for [IoT for Beginners](https://aka.ms/iot-beginners). Appen bruker Vue 3, Vue Router 4 og Vue I18n 11, med Vite til utvikling og produksjonsbygg.
 
-Quizspørsmålene er samlet fra `src/assets/translations`. Behold det eksisterende JSON-formatet når du redigerer spørsmålene; spørsmålsteksten vises som ren tekst, ikke HTML eller uttrykk for oversettelsesmeldinger.
+Quizspørsmålene er samlet fra `src/assets/translations`. Behold det eksisterende JSON-formatet når du redigerer spørsmål; spørsmålsteksten vises som ren tekst, ikke HTML eller uttrykk for oversettelsesmeldinger.
 
 ## Prosjektoppsett
 
@@ -18,7 +18,7 @@ Start utviklingsserveren, og åpne deretter localhost-URL-en som vises i termina
 npm run serve
 ```
 
-Utviklingsserveren lytter på `127.0.0.1`. Hold den lokal: Den er ikke en produksjonsserver og bør ikke eksponeres mot Internett.
+Utviklingsserveren lytter på `127.0.0.1`. Hold den lokal: Den er ikke en produksjonsserver og skal ikke eksponeres mot Internett.
 
 ## Bygg og kontroller
 
@@ -29,9 +29,9 @@ npm run build
 npm run lint
 ```
 
-Hvis du vil prøve produksjonsbygget lokalt, kjører du `npm run preview`. Både utviklings- og forhåndsvisningskommandoene er kun for lokal bruk.
+For å prøve produksjonsbygget lokalt kjører du `npm run preview`. Både utviklings- og forhåndsvisningskommandoene er bare for lokal bruk.
 
-Nettleserregresjonstestene dekker alle fire støttede språkvariantene, quizsvar og fullføring, navigasjon og inndata for språkvarianter som ikke støttes. Etter at du har bygget quizappen ovenfor, kjører du disse kommandoene fra rotmappen til repositoriet for å installere testavhengighetene og nettleseren, og deretter kjøre testene:
+Regresjonstestene for nettleseren dekker alle de fire støttede språkvariantene, quizsvar og fullføring, navigering og ugyldige språkvariantinndata. Når du har bygget quizappen ovenfor, kjører du disse kommandoene fra roten av repositoriet for å installere testavhengighetene og nettleseren, og deretter kjøre testene:
 
 ```sh
 npm ci
@@ -41,7 +41,7 @@ npm run test:quiz
 
 ## Distribusjon til Azure
 
-Distribuer innholdet i `quiz-app/dist`, ikke kildetreet eller utviklingsserveren. I [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started), kobler du til forken din og bruker disse bygginnstillingene:
+Distribuer innholdet i `quiz-app/dist`, ikke kildekodetreet eller utviklingsserveren. I [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)kobler du til forken din og bruker disse byggeinnstillingene:
 
 | Innstilling | Verdi |
 | --- | --- |
@@ -52,7 +52,7 @@ Distribuer innholdet i `quiz-app/dist`, ikke kildetreet eller utviklingsserveren
 
 La Azure generere distribusjonsarbeidsflyten, og lagre distribusjonstokenet som en GitHub Actions-hemmelighet. Legg aldri tokenet i kildekoden.
 
-Den medfølgende `public/staticwebapp.config.json` skriver om klientsideruter som `/quiz/1` til `index.html`, slik at det fungerer å oppdatere en quiz-URL. Andre statiske verter trenger samme reservevisning for historikk. Hvis du vil distribuere under en undermappe, angir du Vites `base` alternativ i `vite.config.mjs`; ruteren bruker automatisk denne basisbanen.
+Den medfølgende `public/staticwebapp.config.json` omskriver klientruter som `/quiz/1` til `index.html`, slik at det fungerer å oppdatere en quiz-URL. Andre statiske vertstjenester trenger samme reserve for historikkbasert ruting. Hvis du skal distribuere under en undermappe, angir du Vites `base` alternativ i `vite.config.mjs`; ruteren bruker denne basisbanen automatisk.
 
 Kreditering: Basert på [simple-quiz-vue](https://github.com/arpan45/simple-quiz-vue).
 

@@ -2,7 +2,7 @@
 
 ![Prehľad tejto lekcie vo forme sketchnotu](../../../../../translated_images/sk/lesson-5.42b234299279d263.webp)
 
-> Sketchnot vytvorila [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte väčšiu verziu.
+> Sketchnot od [Nitya Narasimhan](https://github.com/nitya). Kliknutím na obrázok zobrazíte jeho väčšiu verziu.
 
 ## Kvíz pred lekciou
 
@@ -10,67 +10,67 @@
 
 ## Úvod
 
-Rastliny potrebujú na svoj rast určité podmienky – vodu, oxid uhličitý, živiny, svetlo a teplo. V tejto lekcii sa naučíte vypočítať rýchlosť rastu a dozrievania rastlín meraním teploty vzduchu.
+Rastliny potrebujú na rast určité podmienky – vodu, oxid uhličitý, živiny, svetlo a teplo. V tejto lekcii sa naučíte vypočítať rýchlosť rastu a dozrievania rastlín meraním teploty vzduchu.
 
 V tejto lekcii sa budeme venovať týmto témam:
 
 * [Digitálne poľnohospodárstvo](#digital-agriculture)
-* [Prečo je teplota dôležitá pri poľnohospodárstve?](#why-is-temperature-important-when-farming)
+* [Prečo je teplota pri poľnohospodárstve dôležitá?](#why-is-temperature-important-when-farming)
 * [Meranie teploty okolia](#measure-ambient-temperature)
-* [Súčet efektívnych teplôt (GDD)](#growing-degree-days)
-* [Výpočet GDD pomocou údajov z teplotného snímača](#calculate-gdd-using-temperature-sensor-data)
+* [Stupňodni rastu (GDD)](#growing-degree-days)
+* [Výpočet GDD pomocou údajov z teplotného senzora](#calculate-gdd-using-temperature-sensor-data)
 
 ## Digitálne poľnohospodárstvo
 
-Digitálne poľnohospodárstvo mení spôsob, akým hospodárime. Na zhromažďovanie, ukladanie a analýzu údajov z poľnohospodárstva využíva nástroje. V súčasnosti prežívame obdobie, ktoré Svetové ekonomické fórum označuje ako „štvrtú priemyselnú revolúciu“. Nástup digitálneho poľnohospodárstva sa nazýva „štvrtá poľnohospodárska revolúcia“ alebo „Poľnohospodárstvo 4.0“.
+Digitálne poľnohospodárstvo mení spôsob, akým hospodárime, a to pomocou nástrojov na zber, ukladanie a analýzu údajov z poľnohospodárstva. Práve prežívame obdobie, ktoré Svetové ekonomické fórum označuje ako „štvrtú priemyselnú revolúciu“. Nástup digitálneho poľnohospodárstva sa označuje ako „štvrtá poľnohospodárska revolúcia“ alebo „Poľnohospodárstvo 4.0“.
 
-> 🎓 Pojem digitálne poľnohospodárstvo zahŕňa aj celý „hodnotový reťazec poľnohospodárstva“, teda celú cestu od farmy až na stôl. Patrí sem sledovanie kvality potravín počas prepravy a spracovania, skladové a elektronické obchodné systémy, ba aj aplikácie na prenájom traktorov!
+> 🎓 Pojem digitálne poľnohospodárstvo zahŕňa aj celý „poľnohospodársky hodnotový reťazec“, teda celú cestu od farmy až na stôl. Patrí sem sledovanie kvality plodín počas prepravy a spracovania, skladové a elektronické obchodné systémy, dokonca aj aplikácie na prenájom traktorov!
 
-Tieto zmeny umožňujú poľnohospodárom zvyšovať výnosy, používať menej hnojív a pesticídov a efektívnejšie hospodáriť s vodou. Hoci sa tieto technológie používajú predovšetkým v bohatších krajinách, snímače a ďalšie zariadenia postupne zlacňujú, vďaka čomu sú dostupnejšie aj v rozvojových krajinách.
+Tieto zmeny umožňujú poľnohospodárom zvýšiť výnosy, používať menej hnojív a pesticídov a efektívnejšie hospodáriť s vodou. Hoci sa tieto technológie používajú najmä v bohatších krajinách, senzory a ďalšie zariadenia postupne zlacňujú, vďaka čomu sú dostupnejšie aj v rozvojových krajinách.
 
-Medzi techniky umožnené digitálnym poľnohospodárstvom patria:
+Medzi techniky, ktoré umožňuje digitálne poľnohospodárstvo, patria:
 
 * Meranie teploty – meranie teploty umožňuje poľnohospodárom predpovedať rast a dozrievanie rastlín.
-* Automatické zavlažovanie – meranie vlhkosti pôdy a zapínanie zavlažovacích systémov, keď je pôda príliš suchá, namiesto zavlažovania podľa časového plánu. Pri časovanom zavlažovaní môžu plodiny počas horúceho a suchého obdobia dostať príliš málo vody alebo počas dažďa príliš veľa. Zavlažovaním iba vtedy, keď to pôda potrebuje, môžu poľnohospodári optimalizovať spotrebu vody.
-* Ochrana pred škodcami – poľnohospodári môžu pomocou kamier na automatických robotoch alebo dronoch hľadať škodcov a potom aplikovať pesticídy iba tam, kde sú potrebné. Tým sa znižuje množstvo použitých pesticídov aj ich odtok do miestnych vodných zdrojov.
+* Automatické zavlažovanie – meranie vlhkosti pôdy a zapínanie zavlažovacieho systému, keď je pôda príliš suchá, namiesto zavlažovania podľa časového plánu. Zavlažovanie podľa časového plánu môže viesť k nedostatočnému zavlažovaniu plodín počas horúceho a suchého obdobia alebo k nadmernému zavlažovaniu počas dažďa. Zavlažovaním iba vtedy, keď to pôda potrebuje, môžu poľnohospodári optimalizovať spotrebu vody.
+* Hubenie škodcov – poľnohospodári môžu pomocou kamier na automatizovaných robotoch alebo dronoch vyhľadávať škodcov a potom aplikovať pesticídy iba tam, kde sú potrebné. Tým znížia spotrebu pesticídov aj ich splavovanie do miestnych vodných zdrojov.
 
-✅ Urobte si prieskum. Aké ďalšie techniky sa používajú na zvýšenie poľnohospodárskych výnosov?
+✅ Urobte si prieskum. Aké ďalšie techniky sa používajú na zvýšenie výnosov v poľnohospodárstve?
 
-> 🎓 Pojem „precízne poľnohospodárstvo“ označuje pozorovanie, meranie a starostlivosť o plodiny na úrovni jednotlivých polí alebo dokonca ich častí. Patrí sem meranie množstva vody, živín a škodcov a primeraná reakcia, napríklad zavlažovanie iba malej časti poľa.
+> 🎓 Pojem „presné poľnohospodárstvo“ označuje pozorovanie, meranie a ošetrovanie plodín na úrovni jednotlivých polí alebo dokonca ich častí. Zahŕňa meranie množstva vody, živín a škodcov a primeranú reakciu, napríklad zavlažovanie iba malej časti poľa.
 
-## Prečo je teplota dôležitá pri poľnohospodárstve?
+## Prečo je teplota pri poľnohospodárstve dôležitá?
 
-Pri učení o rastlinách sa väčšina žiakov dozvie o nevyhnutnosti vody, svetla, oxidu uhličitého (CO<sub>2</sub>) a živín. Rastliny na rast potrebujú aj teplo – preto kvitnú na jar, keď stúpa teplota, snežienky a narcisy môžu vyrašiť po krátkom období teplého počasia a rastlinám sa tak dobre darí v teplých a skleníkoch.
+Pri učení o rastlinách sa väčšina študentov dozvie o tom, že potrebujú vodu, svetlo, oxid uhličitý (CO<sub>2</sub>) a živiny. Rastliny potrebujú na rast aj teplo – preto na jar, keď teplota stúpa, kvitnú, preto môžu snežienky alebo narcisy vyklíčiť po krátkom teplom období a preto sa rastlinám tak dobre darí v teplých záhonoch a skleníkoch.
 
-> 🎓 Teplé skleníky a skleníky plnia podobnú úlohu, ale je medzi nimi dôležitý rozdiel. Teplé skleníky sa umelo vykurujú, takže poľnohospodári môžu presnejšie regulovať teplotu. Bežné skleníky sa spoliehajú na slnečné teplo a zvyčajne sa v nich dá teplota regulovať iba oknami alebo inými otvormi, ktorými uniká teplo.
+> 🎓 Teplé záhony a skleníky plnia podobnú funkciu, ale líšia sa v jednej dôležitej veci. Teplé záhony sa umelo vyhrievajú, takže poľnohospodári môžu teplotu presnejšie regulovať. Skleníky využívajú teplo zo slnka a zvyčajne sa v nich teplota reguluje iba oknami alebo inými otvormi, ktorými uniká teplo.
 
 Rastliny majú základnú alebo minimálnu teplotu, optimálnu teplotu a maximálnu teplotu, ktoré sa určujú na základe priemerných denných teplôt.
 
-* Základná teplota – najnižšia priemerná denná teplota potrebná na rast rastliny.
-* Optimálna teplota – najvhodnejšia priemerná denná teplota na dosiahnutie najväčšieho rastu.
-* Maximálna teplota – najvyššia teplota, ktorú rastlina znesie. Pri vyššej teplote rastlina zastaví svoj rast, aby sa pokúsila šetriť vodou a prežiť.
+* Základná teplota – minimálna priemerná denná teplota potrebná na rast rastliny.
+* Optimálna teplota – najvhodnejšia priemerná denná teplota na dosiahnutie čo najväčšieho rastu.
+* Maximálna teplota – najvyššia teplota, ktorú rastlina dokáže zniesť. Pri vyššej teplote rastlina zastaví svoj rast, aby šetrila vodu a prežila.
 
 > 💁 Ide o priemerné teploty vypočítané z denných a nočných teplôt. Rastliny potrebujú cez deň a v noci aj rôzne teploty, aby mohli účinnejšie fotosyntetizovať a v noci šetriť energiu.
 
 Každý druh rastliny má inú základnú, optimálnu a maximálnu teplotu. Preto sa niektorým rastlinám darí v horúcich krajinách a iným v chladnejších.
 
-✅ Urobte si prieskum. Skúste zistiť základnú teplotu niektorej z rastlín, ktoré máte v záhrade, v škole alebo v miestnom parku.
+✅ Urobte si prieskum. Zistite, či dokážete nájsť základnú teplotu niektorej rastliny vo svojej záhrade, škole alebo miestnom parku.
 
-![Graf znázorňujúci, ako sa rýchlosť rastu zvyšuje so stúpajúcou teplotou a potom klesá, keď je teplota príliš vysoká](../../../../../translated_images/sk/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Graf znázorňujúci nárast rýchlosti rastu so zvyšujúcou sa teplotou a následný pokles, keď je teplota príliš vysoká](../../../../../translated_images/sk/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Graf vyššie znázorňuje príklad závislosti rýchlosti rastu od teploty. Do dosiahnutia základnej teploty rast nenastáva. Rýchlosť rastu sa zvyšuje až po optimálnu teplotu a potom po dosiahnutí maxima klesá. Pri maximálnej teplote sa rast zastaví.
+Vyššie uvedený graf znázorňuje príklad závislosti rýchlosti rastu od teploty. Pod základnou teplotou rastlina nerastie. Rýchlosť rastu sa zvyšuje až po optimálnu teplotu a po dosiahnutí tohto maxima klesá. Pri maximálnej teplote sa rast zastaví.
 
-Tvar grafu sa pri jednotlivých druhoch rastlín líši. Pri niektorých rast po prekročení optimálnej teploty prudko klesá, pri iných sa rast od základnej po optimálnu teplotu zvyšuje pomalšie.
+Tvar grafu sa líši podľa druhu rastliny. Pri niektorých druhoch rýchlosť rastu po prekročení optimálnej teploty prudko klesá, pri iných sa od základnej po optimálnu teplotu zvyšuje pomalšie.
 
-> 💁 Aby poľnohospodár dosiahol čo najlepší rast, musí poznať tieto tri teplotné hodnoty a rozumieť tvaru grafov pre pestované rastliny.
+> 💁 Aby poľnohospodár dosiahol čo najlepší rast, musí poznať tieto tri teploty a rozumieť tvaru grafov pre rastliny, ktoré pestuje.
 
-Ak môže poľnohospodár regulovať teplotu, napríklad v komerčnom vyhrievanom skleníku, môže ju optimalizovať podľa pestovaných rastlín. V komerčnom skleníku, kde sa pestujú paradajky, sa napríklad cez deň nastaví teplota približne na 25 °C a v noci na 20 °C, aby sa dosiahol čo najrýchlejší rast.
+Ak má poľnohospodár teplotu pod kontrolou, napríklad v komerčnom skleníku, môže ju prispôsobiť pestovaným rastlinám. V komerčnom skleníku, kde sa pestujú paradajky, sa napríklad teplota cez deň nastaví približne na 25 °C a v noci na 20 °C, aby rastli čo najrýchlejšie.
 
-> 🍅 Vďaka kombinácii týchto teplôt s umelým osvetlením, hnojivami a regulovaným množstvom CO<sub>2</sub> môžu komerční pestovatelia pestovať a zberať úrodu počas celého roka.
+> 🍅 Kombináciou týchto teplôt s umelým osvetlením, hnojivami a regulovaným množstvom CO<sub>2</sub> môžu komerční pestovatelia pestovať a zbierať úrodu po celý rok.
 
 ## Meranie teploty okolia
 
-Teplotné snímače možno použiť so zariadeniami IoT na meranie teploty okolia.
+Teplotné senzory možno používať so zariadeniami IoT na meranie teploty okolia.
 
 ### Úloha – meranie teploty
 
@@ -80,90 +80,90 @@ Podľa príslušného návodu nastavte monitorovanie teploty pomocou svojho zari
 * [Jednodoskový počítač – Raspberry Pi](pi-temp.md)
 * [Jednodoskový počítač – virtuálne zariadenie](virtual-device-temp.md)
 
-## Súčet efektívnych teplôt
+## Stupňodni rastu
 
-Súčet efektívnych teplôt (známy aj ako súčet efektívnych teplôt) je spôsob merania rastu rastlín na základe teploty. Ak má rastlina dostatok vody, živín a CO<sub>2</sub>, rýchlosť jej rastu určuje teplota.
+Stupňodni rastu (známe aj ako rastové jednotky stupňodní) sú spôsobom merania rastu rastlín na základe teploty. Ak má rastlina dostatok vody, živín a CO<sub>2</sub>, teplota určuje rýchlosť rastu.
 
-Súčet efektívnych teplôt, skrátene GDD, sa počíta za každý deň ako priemerná denná teplota v stupňoch Celzia nad základnou teplotou rastliny. Každá rastlina potrebuje určitý počet GDD, aby vyrástla, rozkvitla alebo vytvorila a dozrela úroda. Čím vyššie je denné GDD, tým rýchlejšie rastlina rastie.
+Stupňodni rastu, teda GDD, sa vypočítavajú za každý deň ako priemerná denná teplota v stupňoch Celzia mínus základná teplota rastliny. Každá rastlina potrebuje určitý počet GDD, aby vyrástla, rozkvitla alebo vytvorila a dozrela úroda. Čím viac GDD za deň, tým rýchlejšie rastlina porastie.
 
-> 🇺🇸 Američania môžu súčet efektívnych teplôt počítať aj vo Fahrenheitovej stupnici. 5 GDD<sup>C</sup> (súčet efektívnych teplôt v stupňoch Celzia) zodpovedá 9 GDD<sup>F</sup> (súčtu efektívnych teplôt vo Fahrenheitovej stupnici).
+> 🇺🇸 V USA sa stupňodni rastu môžu vypočítavať aj pomocou stupňov Fahrenheita. 5 GDD<sup>C</sup> (stupňodní rastu v stupňoch Celzia) zodpovedá 9 GDD<sup>F</sup> (stupňodniam rastu v stupňoch Fahrenheita).
 
-Úplný vzorec na výpočet GDD je trochu zložitý, ale často sa používa zjednodušená rovnica, ktorá poskytuje dobrý približný výsledok:
+Úplný vzorec na výpočet GDD je trochu zložitý, ale často sa používa zjednodušená rovnica, ktorá poskytuje dobrý odhad:
 
-![GDD = (T max + T min) delené 2, od výsledku odčítame T base](../../../../../translated_images/sk/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min delené 2, potom mínus T base](../../../../../translated_images/sk/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** – počet efektívnych teplotných jednotiek
+* **GDD** – počet stupňodní rastu
 * **T<sub>max</sub>** – maximálna denná teplota v stupňoch Celzia
 * **T<sub>min</sub>** – minimálna denná teplota v stupňoch Celzia
 * **T<sub>base</sub>** – základná teplota rastliny v stupňoch Celzia
 
-> 💁 Existujú aj varianty, ktoré zohľadňujú hodnoty T<sub>max</sub> vyššie ako 30 °C alebo T<sub>min</sub> nižšie ako T<sub>base</sub>, ale zatiaľ ich nebudeme riešiť.
+> 💁 Existujú aj upravené vzorce, ktoré zohľadňujú hodnoty T<sub>max</sub> nad 30 °C alebo T<sub>min</sub> nižšie ako T<sub>base</sub>, ale zatiaľ ich nebudeme riešiť.
 
 ### Príklad – kukurica/Kukurica 🌽
 
-V závislosti od odrody potrebuje kukurica (alebo kukurica siata) na dozretie 800 až 2 700 GDD a jej základná teplota je 10 °C.
+Podľa odrody potrebuje kukurica (alebo maize) na dozretie 800 až 2 700 GDD a jej základná teplota je 10 °C.
 
-V prvý deň, keď teplota prekročila základnú hodnotu, boli namerané tieto teploty:
+V prvý deň, keď teplota prekročila základnú teplotu, boli namerané tieto hodnoty:
 
 | Meranie | Teplota °C |
 | :---------- | :-----: |
 | Maximum     | 16      |
 | Minimum     | 12      |
 
-Dosadením týchto čísel do výpočtu získame:
+Dosadením týchto čísel do výpočtu:
 
 * T<sub>max</sub> = 16
 * T<sub>min</sub> = 12
 * T<sub>base</sub> = 10
 
-Výpočet vyzerá takto:
+Dostaneme tento výpočet:
 
-![GDD = (16 + 12) delené 2, od výsledku odčítame 10; výsledok je 4](../../../../../translated_images/sk/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 delené 2, potom mínus 10, výsledok je 4](../../../../../translated_images/sk/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Kukurica v tento deň získala 4 GDD. Ak predpokladáme odrodu kukurice, ktorá potrebuje na dozretie 800 GDD, na dosiahnutie zrelosti bude potrebovať ešte 796 GDD.
+V tento deň kukurica dosiahla 4 GDD. Ak predpokladáme, že daná odroda kukurice potrebuje na dozretie 800 GDD, na dosiahnutie zrelosti jej bude treba ešte 796 GDD.
 
-✅ Urobte si prieskum. Skúste zistiť, koľko GDD potrebujú na dozretie alebo vytvorenie úrody rastliny, ktoré máte v záhrade, v škole alebo v miestnom parku.
+✅ Urobte si prieskum. Zistite, či dokážete nájsť počet GDD potrebný na dozretie alebo vytvorenie úrody niektorej rastliny vo svojej záhrade, škole alebo miestnom parku.
 
-## Výpočet GDD pomocou údajov z teplotného snímača
+## Výpočet GDD pomocou údajov z teplotného senzora
 
-Rastliny nerastú podľa pevne stanovených dátumov – nemôžete napríklad zasadiť semienko a vedieť, že rastlina prinesie plody presne o 100 dní. Poľnohospodár však môže približne odhadnúť, ako dlho rastline potrvá, kým vyrastie, a potom každý deň kontrolovať, či je úroda pripravená.
+Rastliny nerastú podľa pevne stanoveného počtu dní – napríklad nemôžete zasadiť semienko a vedieť, že rastlina prinesie plody presne o 100 dní. Ako poľnohospodár však môžete približne odhadnúť, ako dlho rastlina rastie, a potom denne kontrolovať, kedy je úroda pripravená.
 
-Na veľkej farme to znamená obrovské množstvo práce a hrozí, že poľnohospodár prehliadne úrodu, ktorá dozrie nečakane skoro. Meraním teploty môže poľnohospodár vypočítať, koľko GDD rastlina nazbierala, a kontrolovať úrodu až v čase, keď sa blíži očakávaná zrelosť.
+Na veľkej farme to znamená veľa práce a hrozí, že poľnohospodár prehliadne úrodu, ktorá dozrie skôr, než sa očakávalo. Meraním teploty môže poľnohospodár vypočítať, koľko GDD rastlina dosiahla, a kontrolovať úrodu až v čase, keď sa blíži očakávané dozretie.
 
-Zhromažďovaním údajov o teplote pomocou zariadenia IoT môže poľnohospodár automaticky dostávať upozornenia, keď sa rastliny blížia k zrelosti. Typická architektúra takéhoto systému spočíva v tom, že zariadenia IoT merajú teplotu a potom tieto telemetrické údaje zverejňujú cez internet pomocou niečoho, ako je MQTT. Kód na serveri tieto údaje prijíma a ukladá ich napríklad do databázy. Neskôr ich možno analyzovať, napríklad v rámci nočnej úlohy vypočítať denné GDD, sčítať doterajšie GDD pre každú plodinu a upozorniť, ak sa rastlina blíži k zrelosti.
+Zberom údajov o teplote pomocou zariadenia IoT možno poľnohospodára automaticky upozorniť, keď sa rastliny blížia k dozretiu. Typická architektúra takéhoto systému spočíva v tom, že zariadenia IoT merajú teplotu a potom tieto telemetrické údaje zverejňujú na internete pomocou niečoho, ako je MQTT. Kód na serveri tieto údaje prijíma a niekam ich ukladá, napríklad do databázy. Neskôr ich možno analyzovať, napríklad pomocou nočnej úlohy, ktorá vypočíta GDD za daný deň, spočíta celkový počet GDD pre každú plodinu a upozorní, ak sa rastlina blíži k dozretiu.
 
-![Telemetrické údaje sa odošlú na server a potom sa uložia do databázy](../../../../../translated_images/sk/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Telemetrické údaje sa odošlú na server a potom uložia do databázy](../../../../../translated_images/sk/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Kód na serveri môže údaje aj doplniť o ďalšie informácie. Zariadenie IoT môže napríklad zverejniť identifikátor zariadenia a kód na serveri ho môže použiť na zistenie jeho polohy a plodín, ktoré monitoruje. Môže tiež pridať základné údaje, napríklad aktuálny čas, pretože niektoré zariadenia IoT nemajú potrebný hardvér na sledovanie presného času alebo potrebujú ďalší kód na získanie aktuálneho času cez internet.
+Kód na serveri môže údaje doplniť aj o ďalšie informácie. Zariadenie IoT môže napríklad zverejniť identifikátor, ktorý určuje, o ktoré zariadenie ide, a kód servera ho môže použiť na vyhľadanie polohy zariadenia a plodín, ktoré monitoruje. Môže pridať aj základné údaje, napríklad aktuálny čas, pretože niektoré zariadenia IoT nemajú potrebný hardvér na presné meranie času alebo potrebujú dodatočný kód na získanie aktuálneho času z internetu.
 
-✅ Prečo si myslíte, že na rôznych poliach môžu byť rôzne teploty?
+✅ Prečo si myslíte, že sa teploty na rôznych poliach môžu líšiť?
 
-### Úloha – zverejnenie informácií o teplote
+### Úloha – odoslanie informácií o teplote
 
-Podľa príslušného návodu zverejnite pomocou svojho zariadenia IoT údaje o teplote cez MQTT, aby ich bolo možné neskôr analyzovať:
+Podľa príslušného návodu odošlite pomocou svojho zariadenia IoT údaje o teplote cez MQTT, aby ich bolo možné neskôr analyzovať:
 
 * [Arduino – Wio Terminal](wio-terminal-temp-publish.md)
 * [Jednodoskový počítač – Raspberry Pi/Virtuálne zariadenie IoT](single-board-computer-temp-publish.md)
 
-### Úloha – zachytenie a uloženie informácií o teplote
+### Úloha – zachytávanie a ukladanie údajov o teplote
 
-Keď zariadenie IoT začne zverejňovať telemetrické údaje, možno napísať kód na serveri, ktorý sa prihlási na odber týchto údajov a uloží ich. Namiesto uloženia do databázy ich kód na serveri uloží do súboru s hodnotami oddelenými čiarkami (CSV) Súbory CSV ukladajú údaje v textovej podobe do riadkov hodnôt, pričom jednotlivé hodnoty sú oddelené čiarkami a každý záznam je na novom riadku. Je to pohodlný, ľahko čitateľný a široko podporovaný spôsob ukladania údajov do súboru.
+Keď zariadenie IoT začne zverejňovať telemetrické údaje, možno napísať kód servera, ktorý sa k týmto údajom prihlási na odber a uloží ich. Namiesto ukladania do databázy server uloží údaje do súboru s hodnotami oddelenými čiarkami (CSV) Súbory CSV ukladajú údaje ako textové riadky hodnôt, pričom jednotlivé hodnoty oddeľujú čiarky a každý záznam je na novom riadku. Je to praktický, ľahko čitateľný a dobre podporovaný spôsob ukladania údajov do súboru.
 
-Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsahuje aktuálny dátum a čas prijatia správy serverom a stĺpec *teplota* obsahuje údaj z telemetrickej správy.
+Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsahuje aktuálny dátum a čas, keď server prijal správu, a stĺpec *teplota* získava údaje z telemetrickej správy.
 
-1. Zopakujte kroky z lekcie 4 a vytvorte kód na serveri, ktorý sa prihlási na odber telemetrických údajov. Nemusíte pridávať kód na zverejňovanie príkazov.
+1. Zopakujte postup z lekcie 4 a vytvorte kód servera na odber telemetrických údajov. Kód na zverejňovanie príkazov pridávať nemusíte.
 
     Postupujte takto:
 
-    * Nastavte a aktivujte virtuálne prostredie Pythonu
+    * Nastavte a aktivujte virtuálne prostredie Python
 
     * Nainštalujte balík paho-mqtt pomocou pip
 
-    * Napíšte kód na počúvanie správ MQTT zverejnených v telemetrickej téme
+    * Napíšte kód, ktorý bude prijímať správy MQTT zverejnené v téme telemetrie
 
-      > ⚠️ V prípade potreby si môžete pozrieť [pokyny v lekcii 4 na vytvorenie aplikácie Python na prijímanie telemetrických údajov](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
+      > ⚠️ V prípade potreby si pozrite [pokyny v lekcii 4 na vytvorenie aplikácie Python, ktorá prijíma telemetrické údaje](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Priečinok tohto projektu pomenujte `temperature-sensor-server`.
+    Tento projekt pomenujte ako priečinok `temperature-sensor-server`.
 
 1. Uistite sa, že `client_name` zodpovedá tomuto projektu:
 
@@ -171,7 +171,7 @@ Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsa
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Pridajte na začiatok súboru nasledujúce importy, pod existujúce importy:
+1. Pridajte nasledujúce importy na začiatok súboru pod existujúce importy:
 
     ```python
     from os import path
@@ -181,7 +181,7 @@ Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsa
 
     Týmto sa importuje knižnica na čítanie súborov, knižnica na prácu so súbormi CSV a knižnica na prácu s dátumami a časmi.
 
-1. Pridajte nasledujúci kód pred funkciu `handle_telemetry` :
+1. Pred funkciu pridajte nasledujúci kód `handle_telemetry` :
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,7 +193,7 @@ Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsa
             writer.writeheader()
     ```
 
-    Tento kód definuje niekoľko konštánt: názov súboru, do ktorého sa budú zapisovať údaje, a názvy hlavičiek stĺpcov v súbore CSV. Prvý riadok súboru CSV zvyčajne obsahuje názvy stĺpcov oddelené čiarkami.
+    Tento kód definuje niekoľko konštánt s názvom súboru, do ktorého sa budú zapisovať údaje, a názvami hlavičiek stĺpcov v súbore CSV. Prvý riadok súboru CSV zvyčajne obsahuje názvy stĺpcov oddelené čiarkami.
 
     The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
@@ -205,9 +205,9 @@ Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsa
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
 
-    Tento kód otvorí súbor CSV a potom na jeho koniec pridá nový riadok. Riadok obsahuje aktuálny dátum a čas vo formáte čitateľnom pre ľudí a za nimi teplotu prijatú zo zariadenia IoT. Údaje sa ukladajú vo [formáte ISO 8601](https://wikipedia.org/wiki/ISO_8601) s časovým pásmom, ale bez mikrosekúnd.
+    Tento kód otvorí súbor CSV a potom na jeho koniec pridá nový riadok. Riadok obsahuje aktuálny dátum a čas vo formáte čitateľnom pre ľudí, za ktorým nasleduje teplota nameraná zariadením IoT. Údaje sa ukladajú vo formáte [ISO 8601](https://wikipedia.org/wiki/ISO_8601) s časovým pásmom, ale bez mikrosekúnd.
 
-1. Spustite tento kód rovnako ako predtým a uistite sa, že vaše zariadenie IoT odosiela údaje. Súbor CSV s názvom `temperature.csv` sa vytvorí v tom istom priečinku. Ak si ho zobrazíte, uvidíte dátumy/a časy, ako aj namerané teploty:
+1. Spustite tento kód rovnakým spôsobom ako predtým a uistite sa, že vaše zariadenie IoT odosiela údaje. Súbor CSV s názvom `temperature.csv` sa vytvorí v rovnakom priečinku. Ak si ho zobrazíte, uvidíte dátum/a časy a merania teploty:
 
     ```output
     date,temperature
@@ -216,54 +216,54 @@ Súbor CSV bude mať dva stĺpce – *dátum* a *teplota*. Stĺpec *dátum* obsa
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Spustite tento kód na chvíľu, aby ste zachytili údaje. Ideálne by ste ho mali spustiť na celý deň, aby ste získali dostatok údajov na výpočet GDD.
+1. Spustite tento kód na chvíľu, aby ste zachytili údaje. V ideálnom prípade by ste ho mali spustiť na celý deň, aby ste získali dostatok údajov na výpočty GDD.
 
-    > 💁 Ak používate virtuálne zariadenie IoT, začiarknite políčko náhodných hodnôt a nastavte rozsah, aby sa pri každom načítaní hodnoty teploty nezobrazovala stále tá istá teplota.
+    > 💁 Ak používate virtuálne zariadenie IoT, začiarknite políčko náhodných hodnôt a nastavte rozsah, aby sa pri každom vrátení hodnoty teploty nezobrazovala stále rovnaká teplota.
     ![Začiarknite políčko náhodných hodnôt a nastavte rozsah](../../../../../translated_images/sk/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
 
-    > 💁 Ak chcete kód spustiť na celý deň, musíte zabezpečiť, aby počítač, na ktorom beží kód servera, neprešiel do režimu spánku. Môžete zmeniť nastavenia napájania alebo spustiť niečo ako [tento skript Pythonu na udržanie systému v aktívnom stave](https://github.com/jaqsparow/keep-system-active).
+    > 💁 Ak chcete tento kód spustiť na celý deň, musíte zabezpečiť, aby počítač, na ktorom beží kód servera, neprešiel do režimu spánku. Môžete to dosiahnuť zmenou nastavení napájania alebo spustením niečoho, ako je [tento skript Pythonu, ktorý udržiava systém aktívny](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Tento kód nájdete v priečinku [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
+> Tento kód nájdete v priečinku [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) priečinok.
 
 ### Úloha – výpočet GDD pomocou uložených údajov
 
-Keď server zaznamená údaje o teplote, možno vypočítať GDD pre rastlinu.
+Po tom, čo server zaznamená údaje o teplote, možno vypočítať GDD pre rastlinu.
 
 Postup manuálneho výpočtu:
 
-1. Zistite základnú teplotu pre danú rastlinu. Napríklad základná teplota jahôd je 10 °C.
+1. Zistite základnú teplotu rastliny. Napríklad základná teplota jahôd je 10 °C.
 
-1. V súbore `temperature.csv`nájdite najvyššiu a najnižšiu teplotu daného dňa
+1. Zo súboru `temperature.csv`, zistite najvyššiu a najnižšiu teplotu za daný deň
 
-1. Pomocou vyššie uvedeného výpočtu vypočítajte GDD
+1. Na výpočet GDD použite uvedený vzorec
 
-Napríklad, ak je najvyššia teplota dňa 25 °C a najnižšia 12 °C:
+Ak je napríklad najvyššia teplota za deň 25 °C a najnižšia 12 °C:
 
-![GDD = súčet 25 a 12 delený dvoma, od ktorého sa potom odpočíta 10; výsledok je 8,5](../../../../../translated_images/sk/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = (25 + 12) vydelené 2, potom od výsledku odčítajte 10; získate 8,5](../../../../../translated_images/sk/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Jahody teda získali **8.5** GDD. Jahodám treba približne 250 GDD, aby priniesli plody, takže si na ne ešte chvíľu počkáme.
+Jahody teda získali **8.5** GDD. Jahody potrebujú na vytvorenie plodov približne 250 GDD, takže ich ešte čaká dlhá cesta.
 
 ---
 
 ## 🚀 Výzva
 
-Rastliny potrebujú na rast viac než len teplo. Čo ešte potrebujú?
+Rastliny potrebujú na rast viac než len teplo. Čo ďalšie potrebujú?
 
-Zistite, či existujú senzory, ktoré dokážu tieto veličiny merať. A čo akčné členy, ktoré by ich dokázali regulovať? Ako by ste zostavili jedno alebo viac zariadení IoT na optimalizáciu rastu rastlín?
+Zistite, či existujú senzory, ktoré dokážu tieto veličiny merať. A čo akčné členy na riadenie ich úrovní? Ako by ste zostavili jedno alebo viac zariadení IoT na optimalizáciu rastu rastlín?
 
 ## Kvíz po lekcii
 
 [Kvíz po lekcii](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Opakovanie a samostatné štúdium
+## Opakovanie a samoštúdium
 
-* Viac o digitálnom poľnohospodárstve si prečítajte na stránke [Wikipédie o digitálnom poľnohospodárstve](https://wikipedia.org/wiki/Digital_agriculture). Viac o precíznom poľnohospodárstve si prečítajte na stránke [Wikipédie o precíznom poľnohospodárstve](https://wikipedia.org/wiki/Precision_agriculture).
-* Úplný výpočet sumy efektívnych teplôt je zložitejší než jeho zjednodušená verzia uvedená tu. Viac o zložitejšej rovnici a o tom, ako pracovať s teplotami pod základnou hodnotou, sa dočítate na stránke [Wikipédie o sume efektívnych teplôt](https://wikipedia.org/wiki/Growing_degree-day).
-* V budúcnosti môže byť nedostatok potravín, aj keď budeme naďalej používať rovnaké poľnohospodárske metódy. Viac o moderných poľnohospodárskych technikách sa dozviete v tomto [videu o farmách budúcnosti na YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Viac informácií o digitálnom poľnohospodárstve nájdete na stránke [Stránka Wikipédie o digitálnom poľnohospodárstve](https://wikipedia.org/wiki/Digital_agriculture). Prečítajte si tiež viac o precíznom poľnohospodárstve na stránke [Stránka Wikipédie o precíznom poľnohospodárstve](https://wikipedia.org/wiki/Precision_agriculture).
+* Úplný výpočet sumy efektívnych teplôt je zložitejší než zjednodušený výpočet uvedený tu. Viac informácií o zložitejšom vzorci a o tom, ako pracovať s teplotami pod základnou hodnotou, nájdete na stránke [Stránka Wikipédie o sume efektívnych teplôt](https://wikipedia.org/wiki/Growing_degree-day).
+* V budúcnosti môže byť nedostatok potravín, aj keď budeme naďalej používať rovnaké metódy poľnohospodárstva. Viac informácií o moderných poľnohospodárskych technikách nájdete v tomto [videu o farmách budúcnosti založených na moderných technológiách na YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
 ## Zadanie
 

@@ -1,32 +1,32 @@
-# Kontrolin ang iyong nightlight gamit ang Internet - Wio Terminal
+# Kontrolin ang ilaw-panggabi mo sa Internet - Wio Terminal
 
-Sa bahaging ito ng aralin, mag-subscribe ka sa mga utos na ipinapadala mula sa isang MQTT broker papunta sa iyong Wio Terminal.
+Sa bahaging ito ng aralin, magsu-subscribe ka sa mga command na ipinapadala mula sa isang MQTT broker papunta sa Wio Terminal mo.
 
-## Mag-subscribe sa mga utos
+## Mag-subscribe sa mga command
 
-Ang susunod na hakbang ay mag-subscribe sa mga utos na ipinapadala mula sa MQTT broker, at tumugon sa mga ito.
+Ang susunod na hakbang ay mag-subscribe sa mga command na ipinapadala mula sa MQTT broker at tumugon sa mga ito.
 
 ### Gawain
 
-Mag-subscribe sa mga utos.
+Mag-subscribe sa mga command.
 
-1. Buksan ang nightlight project sa VS Code.
+1. Buksan ang proyekto ng ilaw-panggabi sa VS Code.
 
-1. Idagdag ang sumusunod na code sa ilalim ng file na `config.h` upang tukuyin ang pangalan ng topic para sa mga utos:
+1. Idagdag ang sumusunod na code sa dulo ng `config.h` file upang tukuyin ang pangalan ng topic para sa mga command:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    Ang `SERVER_COMMAND_TOPIC` ay ang topic na susubscribe ng device upang makatanggap ng mga utos para sa LED.
+    Ang `SERVER_COMMAND_TOPIC` ang topic kung saan mag-su-subscribe ang device para makatanggap ng mga LED command.
 
-1. Idagdag ang sumusunod na linya sa dulo ng function na `reconnectMQTTClient` upang mag-subscribe sa command topic kapag muling nakakonekta ang MQTT client:
+1. Idagdag ang sumusunod na linya sa dulo ng `reconnectMQTTClient` function upang mag-subscribe sa topic ng command kapag muling kumonekta ang MQTT client:
 
     ```cpp
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Idagdag ang sumusunod na code sa ibaba ng function na `reconnectMQTTClient`.
+1. Idagdag ang sumusunod na code sa ibaba ng `reconnectMQTTClient` function.
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -56,29 +56,31 @@ Mag-subscribe sa mga utos.
 
     Ang function na ito ang magiging callback na tatawagin ng MQTT client kapag nakatanggap ito ng mensahe mula sa server.
 
-    Ang mensahe ay natatanggap bilang isang array ng unsigned 8-bit integers, kaya kailangang i-convert ito sa isang character array upang ma-trato bilang text.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Ang mensahe ay naglalaman ng isang JSON document, at ito ay dine-decode gamit ang ArduinoJson library. Ang property na `led_on` ng JSON document ay binabasa, at depende sa halaga nito, ang LED ay binubuksan o pinapatay.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Idagdag ang sumusunod na code sa function na `createMQTTClient`:
+1. Idagdag ang sumusunod na code sa `createMQTTClient` function:
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Ang code na ito ay nagse-set sa `clientCallback` bilang callback na tatawagin kapag may natanggap na mensahe mula sa MQTT broker.
+    Itinatakda ng code na ito ang `clientCallback` bilang callback na tatawagin kapag may natanggap na mensahe mula sa MQTT broker.
 
-    > 💁 Ang handler na `clientCallback` ay tinatawag para sa lahat ng topics na naka-subscribe. Kung sa hinaharap ay magsusulat ka ng code na nakikinig sa maraming topics, maaari mong makuha ang topic kung saan ipinadala ang mensahe mula sa parameter na `topic` na ipinapasa sa callback function.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. I-upload ang code sa iyong Wio Terminal, at gamitin ang Serial Monitor upang makita ang mga light levels na ipinapadala sa MQTT broker.
+1. I-upload ang code sa Wio Terminal mo, at gamitin ang Serial Monitor para makita ang mga antas ng liwanag na ipinapadala sa MQTT broker.
 
-1. I-adjust ang light levels na nadedetect ng iyong physical o virtual device. Makikita mo ang mga mensaheng natatanggap at mga utos na ipinapadala sa terminal. Makikita mo rin ang LED na binubuksan at pinapatay depende sa light level.
+1. Baguhin ang mga antas ng liwanag na natutukoy ng pisikal o virtual mong device. Makakakita ka ng mga mensaheng natatanggap at mga command na ipinapadala sa terminal. Makikita mo rin ang LED na bumubukas at namamatay depende sa antas ng liwanag.
 
-> 💁 Makikita mo ang code na ito sa [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) na folder.
 
-😀 Matagumpay mong na-code ang iyong device upang tumugon sa mga utos mula sa isang MQTT broker.
+😀 Matagumpay mong na-program ang device mo para tumugon sa mga command mula sa isang MQTT broker.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

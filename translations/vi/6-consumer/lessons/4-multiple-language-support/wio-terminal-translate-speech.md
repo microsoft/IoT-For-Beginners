@@ -1,33 +1,33 @@
-# Dịch giọng nói - Wio Terminal
+# Dịch lời nói - Wio Terminal
 
-Trong phần này của bài học, bạn sẽ viết mã để dịch văn bản bằng dịch vụ dịch thuật.
+Trong phần này của bài học, bạn sẽ viết mã để dịch văn bản bằng dịch vụ Translator.
 
-## Chuyển đổi văn bản thành giọng nói bằng dịch vụ dịch thuật
+## Chuyển văn bản thành lời nói bằng dịch vụ Translator
 
-API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, thay vào đó bạn có thể sử dụng dịch vụ Translator để dịch văn bản được tạo bởi dịch vụ chuyển giọng nói thành văn bản, và văn bản của phản hồi được nói. Dịch vụ này có một API REST mà bạn có thể sử dụng để dịch văn bản, nhưng để dễ sử dụng hơn, nó sẽ được bao bọc trong một HTTP trigger khác trong ứng dụng functions của bạn.
+REST API của dịch vụ speech không hỗ trợ dịch trực tiếp; thay vào đó, bạn có thể dùng dịch vụ Translator để dịch văn bản do dịch vụ speech to text tạo ra và văn bản của phản hồi được đọc thành tiếng. Dịch vụ này có REST API mà bạn có thể dùng để dịch văn bản, nhưng để dễ sử dụng hơn, chức năng này sẽ được bọc trong một HTTP trigger khác trong ứng dụng functions của bạn.
 
-### Nhiệm vụ - tạo một function serverless để dịch văn bản
+### Tác vụ - tạo một hàm không máy chủ để dịch văn bản
 
-1. Mở dự án `smart-timer-trigger` của bạn trong VS Code, và mở terminal đảm bảo rằng môi trường ảo đã được kích hoạt. Nếu không, hãy tắt và tạo lại terminal.
+1. Mở `smart-timer-trigger` dự án trong VS Code và mở terminal, đảm bảo môi trường ảo đã được kích hoạt. Nếu chưa, hãy đóng rồi tạo lại terminal.
 
-1. Mở tệp `local.settings.json` và thêm các thiết lập cho khóa API và vị trí của dịch vụ dịch thuật:
+1. Mở tệp `local.settings.json` và thêm các cài đặt cho khóa API và vị trí của Translator:
 
     ```json
     "TRANSLATOR_KEY": "<key>",
     "TRANSLATOR_LOCATION": "<location>"
     ```
 
-    Thay thế `<key>` bằng khóa API cho tài nguyên dịch vụ dịch thuật của bạn. Thay thế `<location>` bằng vị trí bạn đã sử dụng khi tạo tài nguyên dịch vụ dịch thuật.
+    Thay `<key>` bằng khóa API của tài nguyên dịch vụ Translator. Thay `<location>` bằng vị trí bạn đã dùng khi tạo tài nguyên dịch vụ Translator.
 
-1. Thêm một HTTP trigger mới vào ứng dụng này có tên là `translate-text` bằng lệnh sau từ bên trong terminal của VS Code trong thư mục gốc của dự án ứng dụng functions:
+1. Thêm một HTTP trigger mới vào ứng dụng này, đặt tên là `translate-text` bằng cách chạy lệnh sau trong terminal của VS Code tại thư mục gốc của dự án ứng dụng functions:
 
     ```sh
     func new --name translate-text --template "HTTP trigger"
     ```
 
-    Lệnh này sẽ tạo một HTTP trigger có tên là `translate-text`.
+    Lệnh này sẽ tạo một HTTP trigger có tên `translate-text`.
 
-1. Thay thế nội dung của tệp `__init__.py` trong thư mục `translate-text` bằng nội dung sau:
+1. Thay nội dung của tệp `__init__.py` trong thư mục `translate-text` bằng nội dung sau:
 
     ```python
     import logging
@@ -68,9 +68,9 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
         return func.HttpResponse(response.json()[0]['translations'][0]['text'])
     ```
 
-    Mã này trích xuất văn bản và ngôn ngữ từ yêu cầu HTTP. Sau đó, nó gửi một yêu cầu đến API REST của dịch vụ dịch thuật, truyền các ngôn ngữ làm tham số cho URL và văn bản cần dịch làm nội dung. Cuối cùng, bản dịch sẽ được trả về.
+    Mã này trích xuất văn bản và các ngôn ngữ từ yêu cầu HTTP. Sau đó, mã gửi yêu cầu đến REST API của Translator, truyền các ngôn ngữ dưới dạng tham số URL và văn bản cần dịch trong phần thân yêu cầu. Cuối cùng, bản dịch được trả về.
 
-1. Chạy ứng dụng functions của bạn cục bộ. Sau đó, bạn có thể gọi nó bằng một công cụ như curl theo cách tương tự như khi bạn kiểm tra HTTP trigger `text-to-timer`. Đảm bảo truyền văn bản cần dịch và ngôn ngữ dưới dạng JSON body:
+1. Chạy ứng dụng functions cục bộ. Sau đó, bạn có thể gọi ứng dụng bằng một công cụ như curl, tương tự như cách bạn đã kiểm tra HTTP trigger `text-to-timer` . Đảm bảo truyền văn bản cần dịch và các ngôn ngữ trong phần thân JSON:
 
     ```json
     {
@@ -80,53 +80,53 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     }
     ```
 
-    Ví dụ này dịch *Définir une minuterie de 30 secondes* từ tiếng Pháp sang tiếng Anh Mỹ. Nó sẽ trả về *Set a 30-second timer*.
+    Ví dụ này dịch *Définir une minuterie de 30 secondes* từ tiếng Pháp sang tiếng Anh-Mỹ. Kết quả trả về sẽ là *Set a 30-second timer*.
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [mã/functions](../../../../../6-consumer/lessons/4-multiple-language-support/code/functions) .
 
-### Nhiệm vụ - sử dụng function dịch thuật để dịch văn bản
+### Tác vụ - dùng hàm Translator để dịch văn bản
 
-1. Mở dự án `smart-timer` trong VS Code nếu nó chưa được mở.
+1. Mở dự án `smart-timer` trong VS Code nếu dự án chưa được mở.
 
-1. Bộ đếm thời gian thông minh của bạn sẽ có 2 ngôn ngữ được thiết lập - ngôn ngữ của máy chủ được sử dụng để huấn luyện LUIS (ngôn ngữ này cũng được sử dụng để tạo các thông báo nói với người dùng), và ngôn ngữ được người dùng nói. Cập nhật hằng số `LANGUAGE` trong tệp tiêu đề `config.h` thành ngôn ngữ mà người dùng sẽ nói, và thêm một hằng số mới có tên là `SERVER_LANGUAGE` cho ngôn ngữ được sử dụng để huấn luyện LUIS:
+1. Bộ hẹn giờ thông minh của bạn sẽ được thiết lập với 2 ngôn ngữ - ngôn ngữ của máy chủ đã được dùng để huấn luyện LUIS ((ngôn ngữ này cũng được dùng để tạo các thông báo đọc cho người dùng)), và ngôn ngữ người dùng nói. Cập nhật hằng số `LANGUAGE` trong tệp tiêu đề `config.h` thành ngôn ngữ người dùng sẽ nói, rồi thêm một hằng số mới có tên `SERVER_LANGUAGE` cho ngôn ngữ dùng để huấn luyện LUIS:
 
     ```cpp
     const char *LANGUAGE = "<user language>";
     const char *SERVER_LANGUAGE = "<server language>";
     ```
 
-    Thay thế `<user language>` bằng tên locale của ngôn ngữ bạn sẽ nói, ví dụ `fr-FR` cho tiếng Pháp, hoặc `zn-HK` cho tiếng Quảng Đông.
+    Thay `<user language>` bằng tên locale của ngôn ngữ bạn sẽ nói, chẳng hạn như `fr-FR` cho tiếng Pháp hoặc `zn-HK` cho tiếng Quảng Đông.
 
-    Thay thế `<server language>` bằng tên locale của ngôn ngữ được sử dụng để huấn luyện LUIS.
+    Replace `<server language>` with the locale name for language used to train LUIS.
 
-    Bạn có thể tìm thấy danh sách các ngôn ngữ được hỗ trợ và tên locale của chúng trong [tài liệu hỗ trợ ngôn ngữ và giọng nói trên Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    > 💁 Nếu bạn không nói được nhiều ngôn ngữ, bạn có thể sử dụng một dịch vụ như [Bing Translate](https://www.bing.com/translator) hoặc [Google Translate](https://translate.google.com) để dịch từ ngôn ngữ ưa thích của bạn sang một ngôn ngữ khác. Các dịch vụ này sau đó có thể phát âm thanh của văn bản đã dịch.
+    > 💁 If you don't speak multiple languages you can use a service like [Bing Translate](https://www.bing.com/translator) or [Google Translate](https://translate.google.com) to translate from your preferred language to a language of your choice. These services can then play audio of the translated text.
     >
-    > Ví dụ, nếu bạn huấn luyện LUIS bằng tiếng Anh, nhưng muốn sử dụng tiếng Pháp làm ngôn ngữ người dùng, bạn có thể dịch các câu như "set a 2 minute and 27 second timer" từ tiếng Anh sang tiếng Pháp bằng Bing Translate, sau đó sử dụng nút **Nghe bản dịch** để nói bản dịch vào micro của bạn.
+    > For example, if you train LUIS in English, but want to use French as the user language, you can translate sentences like "set a 2 minute and 27 second timer" from English into French using Bing Translate, then use the **Listen translation** button to speak the translation into your microphone.
     >
-    > ![Nút nghe bản dịch trên Bing Translate](../../../../../translated_images/vi/bing-translate.348aa796d6efe2a9.webp)
+    > ![The listen translation button on Bing translate](../../../../../translated_images/vi/bing-translate.348aa796d6efe2a9.webp)
 
-1. Thêm khóa API và vị trí của dịch vụ dịch thuật bên dưới `SPEECH_LOCATION`:
+1. Thêm khóa API và vị trí của Translator bên dưới `SPEECH_LOCATION`:
 
     ```cpp
     const char *TRANSLATOR_API_KEY = "<KEY>";
     const char *TRANSLATOR_LOCATION = "<LOCATION>";
     ```
 
-    Thay thế `<KEY>` bằng khóa API cho tài nguyên dịch vụ dịch thuật của bạn. Thay thế `<LOCATION>` bằng vị trí bạn đã sử dụng khi tạo tài nguyên dịch vụ dịch thuật.
+    Thay `<KEY>` bằng khóa API của tài nguyên dịch vụ Translator. Thay `<LOCATION>` bằng vị trí bạn đã dùng khi tạo tài nguyên dịch vụ Translator.
 
-1. Thêm URL trigger của dịch vụ dịch thuật bên dưới `VOICE_URL`:
+1. Thêm URL của trigger Translator bên dưới `VOICE_URL`:
 
     ```cpp
     const char *TRANSLATE_FUNCTION_URL = "<URL>";
     ```
 
-    Thay thế `<URL>` bằng URL cho HTTP trigger `translate-text` trên ứng dụng functions của bạn. URL này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên function là `translate-text` thay vì `text-to-timer`.
+    Thay `<URL>` bằng URL của HTTP trigger `translate-text` trong ứng dụng functions của bạn. Giá trị này sẽ giống với giá trị của `TEXT_TO_TIMER_FUNCTION_URL`, ngoại trừ tên hàm là `translate-text` thay vì `text-to-timer`.
 
 1. Thêm một tệp mới vào thư mục `src` có tên là `text_translator.h`.
 
-1. Tệp tiêu đề `text_translator.h` mới này sẽ chứa một lớp để dịch văn bản. Thêm nội dung sau vào tệp này để khai báo lớp:
+1. Tệp `text_translator.h` tiêu đề mới này sẽ chứa một lớp để dịch văn bản. Thêm nội dung sau vào tệp này để khai báo lớp:
 
     ```cpp
     #pragma once
@@ -148,7 +148,7 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     TextTranslator textTranslator;
     ```
 
-    Điều này khai báo lớp `TextTranslator`, cùng với một instance của lớp này. Lớp có một trường duy nhất cho WiFi client.
+    Đoạn mã này khai báo lớp `TextTranslator` cùng với một thể hiện của lớp này. Lớp có một trường duy nhất dành cho WiFi client.
 
 1. Trong phần `public` của lớp này, thêm một phương thức để dịch văn bản:
 
@@ -158,9 +158,9 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     }
     ```
 
-    Phương thức này nhận ngôn ngữ cần dịch từ, và ngôn ngữ cần dịch sang. Khi xử lý giọng nói, giọng nói sẽ được dịch từ ngôn ngữ người dùng sang ngôn ngữ máy chủ LUIS, và khi đưa ra phản hồi, nó sẽ dịch từ ngôn ngữ máy chủ LUIS sang ngôn ngữ người dùng.
+    Phương thức này nhận ngôn ngữ cần dịch từ và ngôn ngữ cần dịch sang. Khi xử lý lời nói, lời nói sẽ được dịch từ ngôn ngữ của người dùng sang ngôn ngữ của máy chủ LUIS; khi đưa ra phản hồi, văn bản sẽ được dịch từ ngôn ngữ của máy chủ LUIS sang ngôn ngữ của người dùng.
 
-1. Trong phương thức này, thêm mã để tạo một JSON body chứa văn bản cần dịch và các ngôn ngữ:
+1. Trong phương thức này, thêm mã để tạo phần thân JSON chứa văn bản cần dịch và các ngôn ngữ:
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -179,7 +179,7 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     Serial.print(to_language);
     ```
 
-1. Bên dưới đoạn mã này, thêm mã sau để gửi body đến ứng dụng functions serverless:
+1. Bên dưới đoạn này, thêm mã sau để gửi phần thân đến ứng dụng hàm không máy chủ:
 
     ```cpp
     HTTPClient httpClient;
@@ -214,34 +214,34 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     return translated_text;
     ```
 
-### Nhiệm vụ - dịch giọng nói nhận diện và các phản hồi
+### Tác vụ - dịch lời nói được nhận dạng và các phản hồi
 
-1. Mở tệp `main.cpp`.
+1. Mở tệp `main.cpp` .
 
-1. Thêm một chỉ thị include ở đầu tệp cho tệp tiêu đề của lớp `TextTranslator`:
+1. Thêm chỉ thị include ở đầu tệp cho `TextTranslator` tệp tiêu đề của lớp:
 
     ```cpp
     #include "text_translator.h"
     ```
 
-1. Văn bản được nói khi một bộ đếm thời gian được thiết lập hoặc hết hạn cần được dịch. Để làm điều này, thêm dòng sau làm dòng đầu tiên của hàm `say`:
+1. Câu được nói khi đặt hoặc hết thời gian hẹn giờ cần được dịch. Để thực hiện việc này, thêm dòng sau làm dòng đầu tiên của hàm `say` :
 
     ```cpp
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Điều này sẽ dịch văn bản sang ngôn ngữ của người dùng.
+    Thao tác này sẽ dịch văn bản sang ngôn ngữ của người dùng.
 
-1. Trong hàm `processAudio`, văn bản được lấy từ âm thanh đã ghi lại bằng lệnh `String text = speechToText.convertSpeechToText();`. Sau lệnh này, dịch văn bản:
+1. Trong hàm `processAudio` , văn bản được lấy từ âm thanh đã ghi bằng lệnh gọi `String text = speechToText.convertSpeechToText();` . Sau lệnh gọi này, hãy dịch văn bản:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     text = textTranslator.translateText(text, LANGUAGE, SERVER_LANGUAGE);
     ```
 
-    Điều này sẽ dịch văn bản từ ngôn ngữ của người dùng sang ngôn ngữ được sử dụng trên máy chủ.
+    Thao tác này sẽ dịch văn bản từ ngôn ngữ của người dùng sang ngôn ngữ được dùng trên máy chủ.
 
-1. Biên dịch mã này, tải nó lên Wio Terminal của bạn và kiểm tra qua serial monitor. Khi bạn thấy `Ready` trong serial monitor, nhấn nút C (nút ở bên trái, gần công tắc nguồn nhất), và nói. Đảm bảo ứng dụng functions của bạn đang chạy, và yêu cầu một bộ đếm thời gian bằng ngôn ngữ người dùng, bằng cách tự nói ngôn ngữ đó hoặc sử dụng một ứng dụng dịch thuật.
+1. Biên dịch mã này, tải mã lên Wio Terminal và kiểm tra bằng serial monitor. Khi thấy `Ready` trong serial monitor, nhấn nút C (nút ở bên trái, gần công tắc nguồn nhất), rồi nói. Đảm bảo ứng dụng functions của bạn đang chạy và yêu cầu đặt hẹn giờ bằng ngôn ngữ của người dùng, bằng cách tự nói ngôn ngữ đó hoặc dùng ứng dụng dịch.
 
     ```output
     Connecting to WiFi..
@@ -265,11 +265,13 @@ API REST của dịch vụ giọng nói không hỗ trợ dịch trực tiếp, 
     Chronométrant votre minuterie de 2 minutes 27 secondes.
     ```
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal).
+> 💁 Bạn có thể tìm thấy mã này trong thư mục [mã/wio-terminal](../../../../../6-consumer/lessons/4-multiple-language-support/code/wio-terminal) .
 
-😀 Chương trình bộ đếm thời gian đa ngôn ngữ của bạn đã thành công!
+😀 Chương trình hẹn giờ đa ngôn ngữ của bạn đã thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

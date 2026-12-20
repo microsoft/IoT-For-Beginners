@@ -1,112 +1,114 @@
 # ฮาร์ดแวร์
 
-**T** ใน IoT หมายถึง **Things** หรืออุปกรณ์ที่มีปฏิสัมพันธ์กับโลกภายนอก โครงการแต่ละโครงการจะใช้ฮาร์ดแวร์จริงที่นักเรียนและผู้ที่สนใจสามารถเข้าถึงได้ เรามีตัวเลือกฮาร์ดแวร์ IoT สองแบบให้เลือกตามความชอบส่วนตัว ความรู้หรือความถนัดในภาษาโปรแกรม เป้าหมายการเรียนรู้ และความพร้อมใช้งาน นอกจากนี้ เรายังมีตัวเลือก 'ฮาร์ดแวร์เสมือน' สำหรับผู้ที่ไม่มีฮาร์ดแวร์ หรืออยากเรียนรู้เพิ่มเติมก่อนตัดสินใจซื้อ
+ตัว **T** ใน IoT หมายถึง **Things** และหมายถึงอุปกรณ์ที่โต้ตอบกับโลกรอบตัวเรา แต่ละโปรเจกต์อิงตามฮาร์ดแวร์จริงที่นักเรียนและผู้ชื่นชอบงานอดิเรกสามารถหาได้ เรามีฮาร์ดแวร์ IoT ให้เลือกใช้สองแบบ ขึ้นอยู่กับความชอบส่วนตัว ความรู้หรือความชอบด้านภาษาโปรแกรม เป้าหมายการเรียนรู้ และความพร้อมในการจัดหา นอกจากนี้ เรายังมีฮาร์ดแวร์เสมือนสำหรับผู้ที่ไม่มีฮาร์ดแวร์ หรืออยากเรียนรู้เพิ่มเติมก่อนตัดสินใจซื้อ
 
-> 💁 คุณไม่จำเป็นต้องซื้อฮาร์ดแวร์ IoT เพื่อทำแบบฝึกหัด คุณสามารถทำทุกอย่างได้โดยใช้ฮาร์ดแวร์เสมือน
+> 💁 คุณไม่จำเป็นต้องซื้อฮาร์ดแวร์ IoT เพื่อทำแบบฝึกหัดให้เสร็จ คุณทำทุกอย่างได้โดยใช้ฮาร์ดแวร์ IoT เสมือน
 
-ตัวเลือกฮาร์ดแวร์จริงคือ Arduino หรือ Raspberry Pi แต่ละแพลตฟอร์มมีข้อดีและข้อเสียของตัวเอง ซึ่งจะถูกอธิบายในบทเรียนแรก ๆ หากคุณยังไม่ได้ตัดสินใจเลือกแพลตฟอร์มฮาร์ดแวร์ คุณสามารถดู [บทเรียนที่สองของโครงการแรก](./1-getting-started/lessons/2-deeper-dive/README.md) เพื่อช่วยตัดสินใจว่าคุณสนใจเรียนรู้แพลตฟอร์มใดมากที่สุด
+ตัวเลือกฮาร์ดแวร์จริงคือ Arduino หรือ Raspberry Pi แต่ละแพลตฟอร์มมีข้อดีและข้อเสีย ซึ่งจะกล่าวถึงทั้งหมดในบทเรียนแรก ๆ บทหนึ่ง หากคุณยังไม่ได้ตัดสินใจเลือกแพลตฟอร์มฮาร์ดแวร์ คุณสามารถดู [บทเรียนที่สองของโปรเจกต์แรก](./1-getting-started/lessons/2-deeper-dive/README.md) เพื่อเลือกแพลตฟอร์มฮาร์ดแวร์ที่คุณสนใจเรียนรู้มากที่สุด
 
-ฮาร์ดแวร์ที่เลือกใช้ถูกคัดสรรมาเพื่อลดความซับซ้อนของบทเรียนและแบบฝึกหัด แม้ว่าฮาร์ดแวร์อื่นอาจใช้งานได้ แต่เราไม่สามารถรับประกันได้ว่าแบบฝึกหัดทั้งหมดจะรองรับอุปกรณ์ของคุณโดยไม่ต้องมีฮาร์ดแวร์เพิ่มเติม ตัวอย่างเช่น อุปกรณ์ Arduino หลายตัวไม่มี WiFi ซึ่งจำเป็นสำหรับการเชื่อมต่อกับคลาวด์ - Wio terminal ถูกเลือกเพราะมี WiFi ในตัว
+เราเลือกฮาร์ดแวร์เฉพาะรุ่นเพื่อช่วยลดความซับซ้อนของบทเรียนและแบบฝึกหัด แม้ว่าฮาร์ดแวร์รุ่นอื่นอาจใช้งานได้ แต่เราไม่สามารถรับประกันได้ว่าอุปกรณ์ของคุณจะรองรับแบบฝึกหัดทั้งหมดโดยไม่ต้องใช้ฮาร์ดแวร์เพิ่มเติม ตัวอย่างเช่น อุปกรณ์ Arduino จำนวนมากไม่มี WiFi ซึ่งจำเป็นต่อการเชื่อมต่อกับคลาวด์ เราจึงเลือก Wio terminal เพราะมี WiFi ในตัว
 
-คุณจะต้องมีอุปกรณ์ที่ไม่ใช่เทคนิคบางอย่าง เช่น ดินหรือกระถางต้นไม้ และผลไม้หรือผัก
+คุณจะต้องใช้สิ่งของทั่วไปที่ไม่ใช่อุปกรณ์เทคนิคอีกสองสามอย่าง เช่น ดินหรือต้นไม้ในกระถาง รวมถึงผลไม้หรือผัก
 
 ## ซื้อชุดอุปกรณ์
 
-![โลโก้ Seeed Studios](../../translated_images/th/seeed-logo.74732b6b482b6e8e.webp)
+![โลโก้ Seeed studios](../../translated_images/th/seeed-logo.74732b6b482b6e8e.webp)
 
-Seeed Studios ได้จัดเตรียมฮาร์ดแวร์ทั้งหมดไว้ในรูปแบบชุดอุปกรณ์ที่ซื้อได้ง่าย:
+Seeed Studios กรุณาจัดเตรียมฮาร์ดแวร์ทั้งหมดในรูปแบบชุดอุปกรณ์ที่ซื้อได้สะดวก:
 
 ### Arduino - Wio Terminal
 
-**[IoT สำหรับผู้เริ่มต้นกับ Seeed และ Microsoft - Wio Terminal Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
+**[IoT สำหรับผู้เริ่มต้นกับ Seeed และ Microsoft - ชุดเริ่มต้น Wio Terminal](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)**
 
 [![ชุดฮาร์ดแวร์ Wio Terminal](../../translated_images/th/wio-hardware-kit.4c70c48b85e4283a.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Wio-Terminal-Starter-Kit-p-5006.html)
 
 ### Raspberry Pi
 
-**[IoT สำหรับผู้เริ่มต้นกับ Seeed และ Microsoft - Raspberry Pi 4 Starter Kit](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
+**[IoT สำหรับผู้เริ่มต้นกับ Seeed และ Microsoft - ชุดเริ่มต้น Raspberry Pi 4](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)**
 
 [![ชุดฮาร์ดแวร์ Raspberry Pi Terminal](../../translated_images/th/pi-hardware-kit.26dbadaedb7dd44c.webp)](https://www.seeedstudio.com/IoT-for-beginners-with-Seeed-and-Microsoft-Raspberry-Pi-Starter-Kit-p-5004.html)
 
 ## Arduino
 
-โค้ดสำหรับอุปกรณ์ Arduino เขียนด้วยภาษา C++ ในการทำแบบฝึกหัดทั้งหมด คุณจะต้องมีสิ่งต่อไปนี้:
+โค้ดอุปกรณ์ทั้งหมดสำหรับ Arduino เขียนด้วย C++ หากต้องการทำแบบฝึกหัดทั้งหมดให้เสร็จ คุณจะต้องมีสิ่งต่อไปนี้:
 
 ### ฮาร์ดแวร์ Arduino
 
 * [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html)
-* *ตัวเลือกเพิ่มเติม* - สาย USB-C หรืออะแดปเตอร์ USB-A เป็น USB-C Wio terminal มีพอร์ต USB-C และมาพร้อมสาย USB-C เป็น USB-A หากคอมพิวเตอร์หรือ Mac ของคุณมีพอร์ต USB-C เท่านั้น คุณจะต้องมีสาย USB-C หรืออะแดปเตอร์ USB-A เป็น USB-C
+* *ไม่บังคับ* - สาย USB-C หรืออะแดปเตอร์ USB-A เป็น USB-C Wio terminal มีพอร์ต USB-C และมาพร้อมสาย USB-C เป็น USB-A หากพีซีหรือ Mac ของคุณมีเฉพาะพอร์ต USB-C คุณจะต้องใช้สาย USB-C หรืออะแดปเตอร์ USB-A เป็น USB-C
 
-### เซ็นเซอร์และแอคทูเอเตอร์เฉพาะของ Arduino
+### เซนเซอร์และแอคชูเอเตอร์เฉพาะสำหรับ Arduino
 
-สิ่งเหล่านี้เป็นอุปกรณ์เฉพาะสำหรับการใช้งาน Wio terminal Arduino และไม่เกี่ยวข้องกับ Raspberry Pi
+อุปกรณ์เหล่านี้ใช้กับอุปกรณ์ Arduino Wio terminal โดยเฉพาะ และไม่เกี่ยวข้องกับการใช้ Raspberry Pi
 
 * [ArduCam Mini 2MP Plus - OV2640](https://www.arducam.com/product/arducam-2mp-spi-camera-b0067-arduino/)
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
-* [สายจัมเปอร์สำหรับ Breadboard](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
-* หูฟังหรือลำโพงอื่นที่มีแจ็ค 3.5 มม. หรือลำโพง JST เช่น:
-  * [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-* microSD Card ขนาด 16GB หรือน้อยกว่า พร้อมตัวเชื่อมต่อเพื่อใช้ SD card กับคอมพิวเตอร์ของคุณหากไม่มีในตัว **หมายเหตุ** - Wio Terminal รองรับ SD card สูงสุด 16GB เท่านั้น ไม่รองรับความจุที่สูงกว่า
+* [สายจัมเปอร์สำหรับเบรดบอร์ด](https://www.seeedstudio.com/Breadboard-Jumper-Wire-Pack-241mm-200mm-160mm-117m-p-234.html)
+* หูฟังหรือลำโพงอื่นที่มีช่องเสียบ 3.5 มม. หรือลำโพง JST เช่น:
+  * [ลำโพงแบบปิดโมโน - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+* การ์ด microSD ขนาด 16GB หรือน้อยกว่า พร้อมตัวอ่านการ์ด SD สำหรับเชื่อมต่อกับคอมพิวเตอร์ หากไม่มีตัวอ่านในตัว **หมายเหตุ** - Wio Terminal รองรับการ์ด SD สูงสุดเพียง 16GB และไม่รองรับความจุที่สูงกว่านี้
 
 ## Raspberry Pi
 
-โค้ดสำหรับอุปกรณ์ Raspberry Pi เขียนด้วยภาษา Python ในการทำแบบฝึกหัดทั้งหมด คุณจะต้องมีสิ่งต่อไปนี้:
+โค้ดอุปกรณ์ทั้งหมดสำหรับ Raspberry Pi เขียนด้วย Python หากต้องการทำแบบฝึกหัดทั้งหมดให้เสร็จ คุณจะต้องมีสิ่งต่อไปนี้:
 
 ### ฮาร์ดแวร์ Raspberry Pi
 
 * [Raspberry Pi](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/)
-  > 💁 รุ่นตั้งแต่ Pi 2B ขึ้นไปควรใช้งานได้กับแบบฝึกหัดในบทเรียนเหล่านี้ หากคุณวางแผนที่จะใช้งาน VS Code โดยตรงบน Pi คุณจะต้องใช้ Pi 4 ที่มี RAM 2GB หรือมากกว่า หากคุณจะเข้าถึง Pi จากระยะไกล Pi 2B ขึ้นไปจะใช้งานได้
-* microSD Card (คุณสามารถซื้อชุด Raspberry Pi ที่มาพร้อม microSD Card) พร้อมตัวเชื่อมต่อเพื่อใช้ SD card กับคอมพิวเตอร์ของคุณหากไม่มีในตัว
-* อุปกรณ์จ่ายไฟ USB (คุณสามารถซื้อชุด Raspberry Pi 4 ที่มาพร้อมอุปกรณ์จ่ายไฟ) หากคุณใช้ Raspberry Pi 4 คุณจะต้องใช้อุปกรณ์จ่ายไฟ USB-C อุปกรณ์รุ่นก่อนหน้าต้องใช้อุปกรณ์จ่ายไฟ micro-USB
+  > 💁 Raspberry Pi รุ่น 2B ขึ้นไปน่าจะใช้กับแบบฝึกหัดในบทเรียนเหล่านี้ได้ หากคุณวางแผนจะเรียกใช้ VS Code บน Pi โดยตรง จะต้องใช้ Pi 4 ที่มี RAM อย่างน้อย 2GB หากจะเข้าถึง Pi จากระยะไกล Pi รุ่น 2B ขึ้นไปก็ใช้ได้
+* การ์ด microSD (คุณสามารถซื้อชุด Raspberry Pi ที่มาพร้อมการ์ด microSD)พร้อมตัวอ่านการ์ด SD สำหรับเชื่อมต่อกับคอมพิวเตอร์ หากไม่มีตัวอ่านในตัว
+* แหล่งจ่ายไฟ USB (คุณสามารถซื้อชุด Raspberry Pi 4 ที่มาพร้อมแหล่งจ่ายไฟ)หากใช้ Raspberry Pi 4 คุณต้องใช้แหล่งจ่ายไฟ USB-C ส่วนอุปกรณ์รุ่นก่อนหน้าต้องใช้แหล่งจ่ายไฟ micro-USB
 
-### เซ็นเซอร์และแอคทูเอเตอร์เฉพาะของ Raspberry Pi
+### เซนเซอร์และแอคชูเอเตอร์เฉพาะสำหรับ Raspberry Pi
 
-สิ่งเหล่านี้เป็นอุปกรณ์เฉพาะสำหรับการใช้งาน Raspberry Pi และไม่เกี่ยวข้องกับอุปกรณ์ Arduino
+อุปกรณ์เหล่านี้ใช้กับ Raspberry Pi โดยเฉพาะ และไม่เกี่ยวข้องกับการใช้อุปกรณ์ Arduino
 
 * [Grove Pi base hat](https://www.seeedstudio.com/Grove-Base-Hat-for-Raspberry-Pi.html)
 * [โมดูลกล้อง Raspberry Pi](https://www.raspberrypi.org/products/camera-module-v2/)
 * ไมโครโฟนและลำโพง:
 
-  ใช้หนึ่งในตัวเลือกต่อไปนี้ (หรือเทียบเท่า):
-  * ไมโครโฟน USB และลำโพง USB หรือ ลำโพงที่มีสายแจ็ค 3.5 มม. หรือใช้ HDMI audio output หาก Raspberry Pi ของคุณเชื่อมต่อกับจอภาพหรือทีวีที่มีลำโพง
-  * ชุดหูฟัง USB ที่มีไมโครโฟนในตัว
-  * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) พร้อม
-    * หูฟังหรือลำโพงอื่นที่มีแจ็ค 3.5 มม. หรือ ลำโพง JST เช่น:
-    * [Mono Enclosed Speaker - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
-  * [USB Speakerphone](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
-* [เซ็นเซอร์แสง Grove](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
+  ใช้หนึ่งในรายการต่อไปนี้ (หรืออุปกรณ์เทียบเท่า):
+  * ไมโครโฟน USB ใดก็ได้ร่วมกับลำโพง USB หรือลำโพงที่ใช้สายแจ็ก 3.5 มม. หรือใช้เอาต์พุตเสียง HDMI หาก Raspberry Pi ของคุณเชื่อมต่อกับจอภาพหรือทีวีที่มีลำโพง
+  * ชุดหูฟัง USB ที่มีไมโครโฟนในตัวรุ่นใดก็ได้
+  * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) ร่วมกับ
+    * หูฟังหรือลำโพงอื่นที่มีช่องเสียบ 3.5 มม. หรือลำโพง JST เช่น:
+    * [ลำโพงแบบปิดโมโน - 2W 6 Ohm](https://www.seeedstudio.com/Mono-Enclosed-Speaker-2W-6-Ohm-p-2832.html)
+  * [สปีกเกอร์โฟน USB](https://www.amazon.com/USB-Speakerphone-Conference-Business-Microphones/dp/B07Q3D7F8S/ref=sr_1_1?dchild=1&keywords=m0&qid=1614647389&sr=8-1)
+* [เซนเซอร์วัดแสง Grove](https://www.seeedstudio.com/Grove-Light-Sensor-v1-2-LS06-S-phototransistor.html)
 * [ปุ่ม Grove](https://www.seeedstudio.com/Grove-Button.html)
 
-## เซ็นเซอร์และแอคทูเอเตอร์
+## เซนเซอร์และแอคชูเอเตอร์
 
-เซ็นเซอร์และแอคทูเอเตอร์ส่วนใหญ่ที่จำเป็นใช้ร่วมกันระหว่างเส้นทางการเรียนรู้ Arduino และ Raspberry Pi:
+เซนเซอร์และแอคชูเอเตอร์ส่วนใหญ่ที่ต้องใช้สามารถใช้ได้กับเส้นทางการเรียนรู้ทั้ง Arduino และ Raspberry Pi:
 
-* [Grove LED](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
-* [เซ็นเซอร์ความชื้นและอุณหภูมิ Grove](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
-* [เซ็นเซอร์ความชื้นในดินแบบ capacitive Grove](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
+* [LED Grove](https://www.seeedstudio.com/Grove-LED-Pack-p-4364.html) x 2
+* [เซนเซอร์วัดความชื้นและอุณหภูมิ Grove](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-DHT11.html)
+* [เซนเซอร์วัดความชื้นในดินแบบคาปาซิทีฟ Grove](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html)
 * [รีเลย์ Grove](https://www.seeedstudio.com/Grove-Relay.html)
 * [GPS Grove (Air530)](https://www.seeedstudio.com/Grove-GPS-Air530-p-4584.html)
-* [เซ็นเซอร์วัดระยะทาง Grove Time of Flight](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
+* [เซนเซอร์วัดระยะ Time of flight Grove](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html)
 
-## ฮาร์ดแวร์เพิ่มเติม
+## ฮาร์ดแวร์เสริม
 
-บทเรียนเกี่ยวกับการรดน้ำอัตโนมัติใช้รีเลย์เป็นหลัก หากต้องการ คุณสามารถเชื่อมต่อรีเลย์นี้กับปั๊มน้ำที่ใช้พลังงาน USB โดยใช้ฮาร์ดแวร์ที่ระบุด้านล่าง
+บทเรียนเรื่องการรดน้ำอัตโนมัติใช้รีเลย์ คุณสามารถเลือกต่อรีเลย์นี้เข้ากับปั๊มน้ำที่ใช้ไฟจาก USB โดยใช้ฮาร์ดแวร์ที่ระบุด้านล่าง
 
 * [ปั๊มน้ำ 6V](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html)
-* [USB terminal](https://www.adafruit.com/product/3628)
+* [ขั้วต่อ USB](https://www.adafruit.com/product/3628)
 * ท่อซิลิโคน
-* สายไฟสีแดงและดำ
-* ไขควงหัวแบนขนาดเล็ก
+* สายไฟสีแดงและสีดำ
+* ไขควงปากแบนขนาดเล็ก
 
 ## ฮาร์ดแวร์เสมือน
 
-เส้นทางฮาร์ดแวร์เสมือนจะมีตัวจำลองสำหรับเซ็นเซอร์และแอคทูเอเตอร์ ซึ่งถูกพัฒนาใน Python ขึ้นอยู่กับความพร้อมใช้งานของฮาร์ดแวร์ คุณสามารถใช้งานบนอุปกรณ์พัฒนาปกติ เช่น Mac, PC หรือใช้งานบน Raspberry Pi และจำลองเฉพาะฮาร์ดแวร์ที่คุณไม่มี ตัวอย่างเช่น หากคุณมีกล้อง Raspberry Pi แต่ไม่มีเซ็นเซอร์ Grove คุณจะสามารถรันโค้ดอุปกรณ์เสมือนบน Pi และจำลองเซ็นเซอร์ Grove แต่ใช้กล้องจริง
+เส้นทางการใช้ฮาร์ดแวร์เสมือนจะมีตัวจำลองสำหรับเซนเซอร์และแอคชูเอเตอร์ ซึ่งพัฒนาด้วย Python คุณสามารถเรียกใช้บนอุปกรณ์พัฒนาทั่วไป เช่น Mac หรือ PC หรือเรียกใช้บน Raspberry Pi และจำลองเฉพาะฮาร์ดแวร์ที่คุณไม่มี ทั้งนี้ขึ้นอยู่กับฮาร์ดแวร์ที่คุณมี ตัวอย่างเช่น หากคุณมีกล้อง Raspberry Pi แต่ไม่มีเซนเซอร์ Grove คุณจะเรียกใช้โค้ดอุปกรณ์เสมือนบน Pi เพื่อจำลองเซนเซอร์ Grove และใช้กล้องจริงได้
 
-ฮาร์ดแวร์เสมือนจะใช้ [โครงการ CounterFit](https://github.com/CounterFit-IoT/CounterFit)
+ฮาร์ดแวร์เสมือนจะใช้ [โปรเจกต์ CounterFit](https://github.com/CounterFit-IoT/CounterFit).
 
-ในการทำบทเรียนเหล่านี้ คุณจะต้องมีเว็บแคม ไมโครโฟน และอุปกรณ์เสียง เช่น ลำโพงหรือหูฟัง อุปกรณ์เหล่านี้สามารถเป็นแบบในตัวหรือแบบภายนอก และต้องตั้งค่าให้ใช้งานได้กับระบบปฏิบัติการของคุณและพร้อมใช้งานจากทุกแอปพลิเคชัน
+หากต้องการทำบทเรียนเหล่านี้ให้เสร็จ คุณจะต้องมีกล้องเว็บแคม ไมโครโฟน และอุปกรณ์ส่งสัญญาณเสียงออก เช่น ลำโพงหรือหูฟัง อุปกรณ์เหล่านี้อาจเป็นอุปกรณ์ในตัวหรืออุปกรณ์ภายนอกก็ได้ และต้องกำหนดค่าให้ใช้งานร่วมกับระบบปฏิบัติการของคุณและพร้อมให้ทุกแอปพลิเคชันใช้งาน
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

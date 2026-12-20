@@ -1,37 +1,37 @@
-# Kufasiri Data za GPS - Wio Terminal
+# Kusimbua data ya GPS - Wio Terminal
 
-Katika sehemu hii ya somo, utatafsiri ujumbe wa NMEA uliosomwa kutoka kwa kihisi cha GPS na Wio Terminal, na kutoa latitudo na longitudo.
+Katika sehemu hii ya somo, utasimbua ujumbe wa NMEA uliosomwa kutoka kwenye kihisi cha GPS na Wio Terminal, na kutoa latitudo na longitudo.
 
-## Kufasiri Data za GPS
+## Kusimbua data ya GPS
 
-Baada ya data ghafi ya NMEA kusomwa kutoka kwa serial port, inaweza kufasiriwa kwa kutumia maktaba ya NMEA ya chanzo huria.
+Baada ya data ghafi ya NMEA kusomwa kutoka kwenye mlango wa seriali, inaweza kusimbuliwa kwa kutumia maktaba huria ya NMEA.
 
-### Kazi - kufasiri data za GPS
+### Kazi - kusimbua data ya GPS
 
-Programu kifaa ili kufasiri data za GPS.
+Panga kifaa kisimbue data ya GPS.
 
-1. Fungua mradi wa programu ya `gps-sensor` ikiwa haujafunguliwa tayari.
+1. Fungua mradi wa `gps-sensor` wa programu ikiwa bado haujaufungua
 
-1. Ongeza utegemezi wa maktaba ya [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) kwenye faili ya `platformio.ini` ya mradi. Maktaba hii ina msimbo wa kufasiri data ya NMEA.
+1. Ongeza utegemezi wa maktaba ya [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) kwenye `platformio.ini` faili la mradi. Maktaba hii ina msimbo wa kusimbua data ya NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. Katika `main.cpp`, ongeza agizo la kujumuisha maktaba ya TinyGPSPlus:
+1. Katika `main.cpp`, ongeza agizo la include kwa maktaba ya TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Chini ya tamko la `Serial3`, tamka kitu cha TinyGPSPlus ili kushughulikia sentensi za NMEA:
+1. Chini ya tamko la `Serial3`, tangaza kitu cha TinyGPSPlus ili kuchakata sentensi za NMEA:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Badilisha yaliyomo ya kazi ya `printGPSData` na yafuatayo:
+1. Badilisha yaliyomo kwenye `printGPSData` kazi kuwa yafuatayo:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programu kifaa ili kufasiri data za GPS.
     }
     ```
 
-    Msimbo huu unasoma herufi inayofuata kutoka kwa serial port ya UART kwenye kifasiri cha NMEA cha `gps`. Baada ya kila herufi, itakagua kuona kama kifasiri kimesoma sentensi halali, kisha kagua kuona kama kimesoma eneo halali. Ikiwa eneo ni halali, itaituma kwenye serial monitor, pamoja na idadi ya satelaiti zilizochangia katika kurekebisha hii.
+    Msimbo huu husoma herufi inayofuata kutoka kwenye mlango wa seriali wa UART hadi kwenye `gps` kisimbuaji cha NMEA. Baada ya kila herufi, hukagua ikiwa kisimbuaji kimesoma sentensi halali, kisha hukagua ikiwa kimesoma eneo halali. Ikiwa eneo ni halali, hulituma kwenye kifuatiliaji cha seriali, pamoja na idadi ya satelaiti zilizochangia kupata eneo hili.
 
-1. Jenga na pakia msimbo kwenye Wio Terminal.
+1. Jenga msimbo na uupakie kwenye Wio Terminal.
 
-1. Baada ya kupakiwa, unaweza kufuatilia data ya eneo la GPS kwa kutumia serial monitor.
+1. Baada ya kuupakia, unaweza kufuatilia data ya eneo la GPS ukitumia kifuatiliaji cha seriali.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programu kifaa ili kufasiri data za GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) folda.
 
-😀 Programu yako ya kihisi cha GPS na kufasiri data imefanikiwa!
+😀 Programu yako ya kihisi cha GPS yenye usimbuaji wa data imefanikiwa!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

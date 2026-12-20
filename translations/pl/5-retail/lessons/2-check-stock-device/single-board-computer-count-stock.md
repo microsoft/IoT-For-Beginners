@@ -1,22 +1,22 @@
-# Liczenie zapasów za pomocą urządzenia IoT - Wirtualny sprzęt IoT i Raspberry Pi
+# Zliczanie zapasów za pomocą urządzenia IoT — wirtualny sprzęt IoT i Raspberry Pi
 
-Kombinacja przewidywań i ich ramki ograniczającej może być użyta do liczenia zapasów na obrazie.
+Połączenie predykcji i odpowiadających im ramek ograniczających można wykorzystać do zliczania zapasów na obrazie
 
 ## Wyświetlanie ramek ograniczających
 
-Jako pomocny krok debugowania możesz nie tylko wypisać ramki ograniczające, ale także narysować je na obrazie zapisanym na dysku w momencie przechwycenia obrazu.
+Jako pomocny krok w debugowaniu możesz nie tylko wypisać ramki ograniczające, ale także narysować je na obrazie zapisanym na dysku podczas jego przechwytywania.
 
-### Zadanie - wypisz ramki ograniczające
+### Zadanie — wyświetl ramki ograniczające
 
-1. Upewnij się, że projekt `stock-counter` jest otwarty w VS Code, a środowisko wirtualne jest aktywowane, jeśli używasz wirtualnego urządzenia IoT.
+1. Upewnij się, że `stock-counter` projekt jest otwarty w VS Code, a środowisko wirtualne jest aktywowane, jeśli używasz wirtualnego urządzenia IoT.
 
-1. Zmień instrukcję `print` w pętli `for` na następującą, aby wypisać ramki ograniczające w konsoli:
+1. Zmień `print` instrukcję w `for` pętli na następującą, aby wyświetlić ramki ograniczające w konsoli:
 
     ```python
     print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%\t{prediction.bounding_box}')
     ```
 
-1. Uruchom aplikację, kierując kamerę na zapasy na półce. Ramki ograniczające zostaną wypisane w konsoli, z wartościami left, top, width i height w zakresie od 0 do 1.
+1. Uruchom aplikację, kierując kamerę na zapasy na półce. Ramki ograniczające zostaną wyświetlone w konsoli wraz z wartościami left, top, width i height z zakresu 0–1.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -26,25 +26,25 @@ Jako pomocny krok debugowania możesz nie tylko wypisać ramki ograniczające, a
     tomato paste:   31.05%  {'additional_properties': {}, 'left': 0.36416405, 'top': 0.37494493, 'width': 0.14024884, 'height': 0.26880276}
     ```
 
-### Zadanie - narysuj ramki ograniczające na obrazie
+### Zadanie — narysuj ramki ograniczające na obrazie
 
-1. Pakiet Pip [Pillow](https://pypi.org/project/Pillow/) może być użyty do rysowania na obrazach. Zainstaluj go za pomocą następującego polecenia:
+1. Pakiet Pip [Pillow](https://pypi.org/project/Pillow/) można wykorzystać do rysowania na obrazach. Zainstaluj go za pomocą następującego polecenia:
 
     ```sh
     pip3 install pillow
     ```
 
-    Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że uruchamiasz to polecenie w aktywowanym środowisku wirtualnym.
+    Jeśli używasz wirtualnego urządzenia IoT, pamiętaj, aby uruchomić to polecenie w aktywowanym środowisku wirtualnym.
 
-1. Dodaj następujący import na początku pliku `app.py`:
+1. Dodaj następującą instrukcję import na początku pliku `app.py` :
 
     ```python
     from PIL import Image, ImageDraw, ImageColor
     ```
 
-    Importuje to kod potrzebny do edycji obrazu.
+    Importuje ona kod potrzebny do edycji obrazu.
 
-1. Dodaj następujący kod na końcu pliku `app.py`:
+1. Dodaj następujący kod na końcu pliku `app.py` :
 
     ```python
     with Image.open('image.jpg') as im:
@@ -66,21 +66,21 @@ Jako pomocny krok debugowania możesz nie tylko wypisać ramki ograniczające, a
         im.save('image.jpg')
     ```
 
-    Kod ten otwiera wcześniej zapisany obraz do edycji. Następnie przechodzi przez przewidywania, pobierając ramki ograniczające, i oblicza współrzędne dolnego prawego rogu, używając wartości ramki ograniczającej w zakresie od 0 do 1. Wartości te są następnie przekształcane na współrzędne obrazu przez pomnożenie przez odpowiedni wymiar obrazu. Na przykład, jeśli wartość left wynosiła 0.5 na obrazie o szerokości 600 pikseli, zostanie przekształcona na 300 (0.5 x 600 = 300).
+    Ten kod otwiera do edycji wcześniej zapisany obraz. Następnie przechodzi przez predykcje, pobiera ramki ograniczające i oblicza współrzędne prawego dolnego rogu na podstawie wartości ramki z zakresu 0–1. Wartości te są następnie przeliczane na współrzędne obrazu przez pomnożenie ich przez odpowiedni wymiar obrazu. Na przykład, jeśli wartość left wynosiła 0,5, a obraz miał 600 pikseli szerokości, otrzymalibyśmy 300 (0,5 × 600 = 300).
 
-    Każda ramka ograniczająca jest rysowana na obrazie za pomocą czerwonej linii. Na koniec edytowany obraz jest zapisywany, zastępując oryginalny obraz.
+    Each bounding box is drawn on the image using a red line. Finally the edited image is saved, overwriting the original image.
 
-1. Uruchom aplikację, kierując kamerę na zapasy na półce. W eksploratorze VS Code zobaczysz plik `image.jpg` i będziesz mógł go wybrać, aby zobaczyć ramki ograniczające.
+1. Uruchom aplikację, kierując kamerę na zapasy na półce. Zobaczysz plik `image.jpg` w eksploratorze VS Code. Możesz go wybrać, aby zobaczyć ramki ograniczające.
 
-    ![4 puszki koncentratu pomidorowego z ramkami ograniczającymi wokół każdej puszki](../../../../../translated_images/pl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
+    ![4 puszki koncentratu pomidorowego, każda otoczona ramką ograniczającą](../../../../../translated_images/pl/rpi-stock-with-bounding-boxes.b5540e2ecb7cd49f.webp)
 
-## Liczenie zapasów
+## Zliczanie zapasów
 
-Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Jeśli to nakładanie byłoby znacznie większe, ramki ograniczające mogłyby wskazywać ten sam obiekt. Aby poprawnie policzyć obiekty, musisz ignorować ramki z istotnym nakładaniem się.
+Na pokazanym powyżej obrazie ramki ograniczające nieznacznie na siebie nachodzą. Gdyby to nakładanie było znacznie większe, ramki mogłyby wskazywać ten sam obiekt. Aby poprawnie zliczyć obiekty, należy pominąć ramki, które w znacznym stopniu na siebie nachodzą.
 
-### Zadanie - liczenie zapasów ignorując nakładanie się
+### Zadanie — zlicz zapasy, pomijając nakładające się ramki
 
-1. Pakiet Pip [Shapely](https://pypi.org/project/Shapely/) może być użyty do obliczania przecięcia. Jeśli używasz Raspberry Pi, najpierw musisz zainstalować zależność biblioteki:
+1. Pakiet Pip [Shapely](https://pypi.org/project/Shapely/) można wykorzystać do obliczania części wspólnej. Jeśli używasz Raspberry Pi, musisz najpierw zainstalować zależność biblioteki:
 
     ```sh
     sudo apt install libgeos-dev
@@ -92,25 +92,25 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     pip3 install shapely
     ```
 
-    Jeśli używasz wirtualnego urządzenia IoT, upewnij się, że uruchamiasz to polecenie w aktywowanym środowisku wirtualnym.
+    Jeśli używasz wirtualnego urządzenia IoT, pamiętaj, aby uruchomić to polecenie w aktywowanym środowisku wirtualnym.
 
-1. Dodaj następujący import na początku pliku `app.py`:
+1. Dodaj następującą instrukcję import na początku pliku `app.py` :
 
     ```python
     from shapely.geometry import Polygon
     ```
 
-    Importuje to kod potrzebny do tworzenia wielokątów w celu obliczania nakładania się.
+    Importuje ona kod potrzebny do tworzenia wielokątów i obliczania nakładania.
 
-1. Powyżej kodu rysującego ramki ograniczające dodaj następujący kod:
+1. Dodaj następujący kod nad kodem rysującym ramki ograniczające:
 
     ```python
     overlap_threshold = 0.20
     ```
 
-    Definiuje to procent nakładania się, który jest akceptowalny, zanim ramki ograniczające zostaną uznane za ten sam obiekt. 0.20 oznacza 20% nakładania się.
+    Definiuje on dopuszczalny procent nakładania, po przekroczeniu którego ramki ograniczające są uznawane za ten sam obiekt. Wartość 0,20 oznacza nakładanie wynoszące 20%.
 
-1. Aby obliczyć nakładanie się za pomocą Shapely, ramki ograniczające muszą zostać przekształcone w wielokąty Shapely. Dodaj następującą funkcję, aby to zrobić:
+1. Aby obliczyć nakładanie za pomocą Shapely, ramki ograniczające trzeba przekształcić w wielokąty Shapely. Dodaj następującą funkcję:
 
     ```python
     def create_polygon(prediction):
@@ -122,9 +122,9 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
         return Polygon([(scale_left, scale_top), (scale_right, scale_top), (scale_right, scale_bottom), (scale_left, scale_bottom)])
     ```
 
-    Funkcja ta tworzy wielokąt, używając ramki ograniczającej przewidywania.
+    Tworzy ona wielokąt na podstawie ramki ograniczającej predykcji.
 
-1. Logika usuwania nakładających się obiektów polega na porównywaniu wszystkich ramek ograniczających i, jeśli jakiekolwiek pary przewidywań mają ramki ograniczające, które nakładają się bardziej niż próg, jedno z przewidywań jest usuwane. Aby porównać wszystkie przewidywania, porównujesz przewidywanie 1 z 2, 3, 4 itd., następnie 2 z 3, 4 itd. Następujący kod to realizuje:
+1. Logika usuwania nakładających się obiektów polega na porównaniu wszystkich ramek ograniczających i usunięciu jednej z predykcji w każdej parze, której ramki nachodzą na siebie w stopniu przekraczającym próg. Aby porównać wszystkie predykcje, porównujesz predykcję 1 z 2, 3, 4 itd., a następnie 2 z 3, 4 itd. Poniższy kod to robi:
 
     ```python
     to_delete = []
@@ -148,19 +148,23 @@ Na powyższym obrazie ramki ograniczające mają niewielkie nakładanie się. Je
     print(f'Counted {len(predictions)} stock items')
     ```
 
-    Nakładanie się jest obliczane za pomocą metody Shapely `Polygon.intersection`, która zwraca wielokąt reprezentujący nakładanie się. Obliczana jest następnie powierzchnia tego wielokąta. Próg nakładania się nie jest wartością absolutną, ale musi być procentem ramki ograniczającej, więc najmniejsza ramka ograniczająca jest znajdowana, a próg nakładania się jest używany do obliczenia, jaka powierzchnia nakładania się może być, aby nie przekroczyć procentowego progu najmniejszej ramki ograniczającej. Jeśli nakładanie się przekracza ten próg, przewidywanie jest oznaczane do usunięcia.
+    Nakładanie oblicza się za pomocą metody Shapely `Polygon.intersection` , która zwraca wielokąt reprezentujący część wspólną. Następnie obliczane jest pole tego wielokąta. Próg nakładania nie jest wartością bezwzględną — musi być wyrażony jako procent ramki ograniczającej. W tym celu znajduje się najmniejszą ramkę, a następnie na podstawie progu nakładania oblicza się maksymalne pole części wspólnej, które nie przekracza określonego procentu najmniejszej ramki. Jeśli nakładanie przekracza tę wartość, predykcja jest oznaczana do usunięcia.
 
-    Gdy przewidywanie zostanie oznaczone do usunięcia, nie musi być ponownie sprawdzane, więc wewnętrzna pętla przerywa, aby sprawdzić kolejne przewidywanie. Nie można usuwać elementów z listy podczas iteracji przez nią, więc ramki ograniczające, które nakładają się bardziej niż próg, są dodawane do listy `to_delete`, a następnie usuwane na końcu.
+    Once a prediction has been marked for deletion it doesn't need to be checked again, so the inner loop breaks out to check the next prediction. You can't delete items from a list whilst iterating through it, so the bounding boxes that overlap more than the threshold are added to the `to_delete` list, then deleted at the end.
 
-    Na koniec liczba zapasów jest wypisywana w konsoli. Można ją następnie wysłać do usługi IoT, aby ostrzec o niskim poziomie zapasów. Cały ten kod znajduje się przed rysowaniem ramek ograniczających, więc na wygenerowanych obrazach zobaczysz przewidywania zapasów bez nakładań.
+    Finally the stock count is printed to the console. This could then be sent to an IoT service to alert if the stock levels are low. All of this code is before the bounding boxes are drawn, so you will see the stock predictions without overlaps on the generated images.
 
-    > 💁 Jest to bardzo uproszczony sposób usuwania nakładań, po prostu usuwając pierwszy element w parze nakładających się ramek. W kodzie produkcyjnym warto byłoby dodać więcej logiki, na przykład uwzględniając nakładania się między wieloma obiektami lub sytuacje, gdy jedna ramka ograniczająca jest zawarta w innej.
+    > 💁 This is very simplistic way to remove overlaps, just removing the first one in an overlapping pair. For production code, you would want to put more logic in here, such as considering the overlaps between multiple objects, or if one bounding box is contained by another.
 
-1. Uruchom aplikację, kierując kamerę na zapasy na półce. Wynik wskaże liczbę ramek ograniczających bez nakładań przekraczających próg. Spróbuj dostosować wartość `overlap_threshold`, aby zobaczyć ignorowane przewidywania.
+1. Uruchom aplikację, kierując kamerę na zapasy na półce. Wynik pokaże liczbę ramek ograniczających, które nie nakładają się na siebie w stopniu przekraczającym próg. Spróbuj zmienić `overlap_threshold` wartość, aby zobaczyć, które predykcje są pomijane.
 
-> 💁 Kod ten znajdziesz w folderze [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) lub [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device).
+> 💁 Ten kod znajdziesz w folderze [code-count/pi](../../../../../5-retail/lessons/2-check-stock-device/code-count/pi) lub [code-count/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-count/virtual-iot-device) .
 
-😀 Twój program do liczenia zapasów zakończył się sukcesem!
+😀 Program do zliczania zapasów działa poprawnie!
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić precyzję, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

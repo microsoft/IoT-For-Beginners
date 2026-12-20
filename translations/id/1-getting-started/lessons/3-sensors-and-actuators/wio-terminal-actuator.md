@@ -1,14 +1,14 @@
-# Membuat Lampu Malam - Wio Terminal
+# Membuat lampu malam - Wio Terminal
 
-Dalam bagian pelajaran ini, Anda akan menambahkan LED ke Wio Terminal Anda dan menggunakannya untuk membuat lampu malam.
+Pada bagian pelajaran ini, Anda akan menambahkan LED ke Wio Terminal dan menggunakannya untuk membuat lampu malam.
 
-## Perangkat Keras
+## Perangkat keras
 
-Lampu malam sekarang membutuhkan aktuator.
+Lampu malam kini memerlukan aktuator.
 
-Aktuatornya adalah **LED**, sebuah [dioda pemancar cahaya](https://wikipedia.org/wiki/Light-emitting_diode) yang memancarkan cahaya ketika arus mengalir melaluinya. Ini adalah aktuator digital yang memiliki 2 keadaan, menyala dan mati. Mengirimkan nilai 1 akan menyalakan LED, dan nilai 0 akan mematikannya. Ini adalah aktuator Grove eksternal yang perlu dihubungkan ke Wio Terminal.
+Aktuator tersebut adalah sebuah **LED**, atau [dioda pemancar cahaya](https://wikipedia.org/wiki/Light-emitting_diode) yang memancarkan cahaya saat arus mengalir melaluinya. Ini adalah aktuator digital dengan 2 keadaan, menyala dan mati. Mengirim nilai 1 akan menyalakan LED, sedangkan nilai 0 akan mematikannya. Ini adalah aktuator Grove eksternal dan perlu dihubungkan ke Wio Terminal.
 
-Logika lampu malam dalam pseudo-code adalah:
+Logika lampu malam dalam pseudokode adalah:
 
 ```output
 Check the light level.
@@ -20,41 +20,41 @@ Otherwise
 
 ### Hubungkan LED
 
-Grove LED hadir sebagai modul dengan beberapa pilihan LED, memungkinkan Anda memilih warna.
+LED Grove tersedia sebagai modul dengan beberapa pilihan LED, sehingga Anda dapat memilih warnanya.
 
-#### Tugas - hubungkan LED
+#### Tugas - menghubungkan LED
 
 Hubungkan LED.
 
-![Sebuah Grove LED](../../../../../translated_images/id/grove-led.6c853be93f473cf2.webp)
+![Sebuah LED Grove](../../../../../translated_images/id/grove-led.6c853be93f473cf2.webp)
 
-1. Pilih LED favorit Anda dan masukkan kaki-kakinya ke dalam dua lubang pada modul LED.
+1. Pilih LED favorit Anda, lalu masukkan kakinya ke dalam dua lubang pada modul LED.
 
-    LED adalah dioda pemancar cahaya, dan dioda adalah perangkat elektronik yang hanya dapat menghantarkan arus dalam satu arah. Ini berarti LED harus dihubungkan dengan arah yang benar, jika tidak, LED tidak akan berfungsi.
+    LED adalah dioda pemancar cahaya, dan dioda merupakan perangkat elektronik yang hanya dapat mengalirkan arus ke satu arah. Artinya, LED harus dipasang dengan orientasi yang benar; jika tidak, LED tidak akan berfungsi.
 
-    Salah satu kaki LED adalah pin positif, dan yang lainnya adalah pin negatif. LED tidak sepenuhnya bulat, dan sedikit lebih datar di satu sisi. Sisi yang sedikit lebih datar adalah pin negatif. Saat Anda menghubungkan LED ke modul, pastikan pin di sisi yang lebih bulat terhubung ke soket yang ditandai **+** di bagian luar modul, dan sisi yang lebih datar terhubung ke soket yang lebih dekat ke tengah modul.
+    Salah satu kaki LED adalah pin positif, sedangkan yang lain adalah pin negatif. LED tidak sepenuhnya bulat dan sedikit lebih pipih di salah satu sisinya. Sisi yang sedikit lebih pipih adalah pin negatif. Saat menghubungkan LED ke modul, pastikan pin di sisi yang membulat terhubung ke soket bertanda **+** + di bagian luar modul, dan sisi yang lebih pipih terhubung ke soket yang lebih dekat ke tengah modul.
 
-1. Modul LED memiliki tombol putar yang memungkinkan Anda mengontrol kecerahan. Putar tombol ini sepenuhnya ke atas dengan memutarnya berlawanan arah jarum jam sejauh mungkin menggunakan obeng kepala Phillips kecil.
+1. Modul LED memiliki tombol putar untuk mengontrol kecerahan. Untuk memulainya, putar tombol sepenuhnya ke atas dengan memutarnya berlawanan arah jarum jam sejauh mungkin menggunakan obeng Phillips kecil.
 
-1. Masukkan salah satu ujung kabel Grove ke soket pada modul LED. Kabel ini hanya dapat dimasukkan dengan satu arah.
+1. Masukkan salah satu ujung kabel Grove ke soket pada modul LED. Kabel hanya dapat dimasukkan dengan satu orientasi.
 
-1. Dengan Wio Terminal terputus dari komputer atau sumber daya lainnya, hubungkan ujung lain kabel Grove ke soket Grove di sisi kanan Wio Terminal saat Anda melihat layar. Ini adalah soket yang paling jauh dari tombol daya.
+1. Saat Wio Terminal tidak terhubung ke komputer atau sumber daya lain, hubungkan ujung kabel Grove yang lain ke soket Grove sebelah kanan pada Wio Terminal saat Anda melihat layarnya. Soket ini adalah soket yang paling jauh dari tombol daya.
 
-    > 💁 Soket Grove di sisi kanan dapat digunakan dengan sensor dan aktuator analog atau digital. Soket di sisi kiri hanya untuk sensor dan aktuator digital. C akan dibahas dalam pelajaran berikutnya.
+    > 💁 Soket Grove sebelah kanan dapat digunakan dengan sensor dan aktuator analog atau digital. Soket sebelah kiri digunakan untuk I<sup>2</sup>C dan hanya sensor serta aktuator digital. I<sup>2</sup>C akan dibahas dalam pelajaran berikutnya.
 
-![Grove LED terhubung ke soket kanan](../../../../../translated_images/id/wio-led.265a1897e72d7f21.webp)
+![LED Grove terhubung ke soket sebelah kanan](../../../../../translated_images/id/wio-led.265a1897e72d7f21.webp)
 
-## Memprogram Lampu Malam
+## Memprogram lampu malam
 
-Lampu malam sekarang dapat diprogram menggunakan sensor cahaya bawaan dan Grove LED.
+Lampu malam kini dapat diprogram menggunakan sensor cahaya bawaan dan LED Grove.
 
 ### Tugas - memprogram lampu malam
 
 Program lampu malam.
 
-1. Buka proyek lampu malam di VS Code yang telah Anda buat pada bagian sebelumnya dari tugas ini.
+1. Buka proyek lampu malam di VS Code yang Anda buat pada bagian sebelumnya dari tugas ini
 
-1. Tambahkan baris berikut ke bagian bawah fungsi `setup`:
+1. Tambahkan baris berikut di bagian bawah `setup` fungsi:
 
     ```cpp
     pinMode(D0, OUTPUT);
@@ -62,9 +62,9 @@ Program lampu malam.
 
     Baris ini mengonfigurasi pin yang digunakan untuk berkomunikasi dengan LED melalui port Grove.
 
-    Pin `D0` adalah pin digital untuk soket Grove di sisi kanan. Pin ini diatur ke `OUTPUT`, yang berarti pin ini terhubung ke aktuator dan data akan ditulis ke pin tersebut.
+    The `D0` pin is the digital pin for the right-hand Grove socket. This pin is set to `OUTPUT`, meaning it connects to an actuator and data will be written to the pin.
 
-1. Tambahkan kode berikut segera sebelum `delay` di fungsi loop:
+1. Tambahkan kode berikut tepat sebelum `delay` dalam fungsi loop:
 
     ```cpp
     if (light < 300)
@@ -77,13 +77,13 @@ Program lampu malam.
     }
     ```
 
-    Kode ini memeriksa nilai `light`. Jika nilainya kurang dari 300, kode ini mengirimkan nilai `HIGH` ke pin digital `D0`. Nilai `HIGH` adalah nilai 1, yang menyalakan LED. Jika nilai cahaya lebih besar atau sama dengan 300, nilai `LOW` sebesar 0 dikirimkan ke pin, yang mematikan LED.
+    Kode ini memeriksa nilai `light` . Jika nilainya kurang dari 300, kode ini mengirim nilai `HIGH` ke `D0` pin digital. Nilai `HIGH` ini adalah 1, sehingga LED menyala. Jika tingkat cahaya lebih besar dari atau sama dengan 300, nilai `LOW` 0 dikirim ke pin, sehingga LED mati.
 
-    > 💁 Saat mengirimkan nilai digital ke aktuator, nilai LOW adalah 0v, dan nilai HIGH adalah tegangan maksimum untuk perangkat. Untuk Wio Terminal, tegangan HIGH adalah 3.3V.
+    > 💁 When sending digital values to actuators, a LOW value is 0v, and a HIGH value is the max voltage for the device. For the Wio Terminal, the HIGH voltage is 3.3V.
 
-1. Sambungkan kembali Wio Terminal ke komputer Anda, dan unggah kode baru seperti yang telah Anda lakukan sebelumnya.
+1. Hubungkan kembali Wio Terminal ke komputer, lalu unggah kode baru seperti yang Anda lakukan sebelumnya.
 
-1. Sambungkan Serial Monitor. Nilai cahaya akan ditampilkan di terminal.
+1. Hubungkan Serial Monitor. Nilai cahaya akan ditampilkan di terminal.
 
     ```output
     > Executing task: platformio device monitor <
@@ -101,15 +101,17 @@ Program lampu malam.
     Light value: 344
     ```
 
-1. Tutup dan buka sensor cahaya. Perhatikan bagaimana LED akan menyala jika tingkat cahaya 300 atau kurang, dan mati ketika tingkat cahaya lebih besar dari 300.
+1. Tutup dan buka kembali sensor cahaya. Perhatikan bahwa LED akan menyala jika tingkat cahaya 300 atau kurang, dan mati jika tingkat cahaya lebih besar dari 300.
 
-![LED yang terhubung ke WIO menyala dan mati saat tingkat cahaya berubah](../../../../../images/wio-running-assignment-1-1.gif)
+![LED yang terhubung ke WIO menyala dan mati seiring perubahan tingkat cahaya](../../../../../images/wio-running-assignment-1-1.gif)
 
-> 💁 Anda dapat menemukan kode ini di folder [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [code-actuator/wio-terminal](../../../../../1-getting-started/lessons/3-sensors-and-actuators/code-actuator/wio-terminal) .
 
-😀 Program lampu malam Anda berhasil!
+😀 Program lampu malam Anda berhasil dijalankan!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

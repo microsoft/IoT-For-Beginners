@@ -1,8 +1,8 @@
-# Stocarea datelor de locație
+# Stocarea datelor de localizare
 
-![O prezentare grafică a lecției](../../../../../translated_images/ro/lesson-12.ca7f53039712a3ec.webp)
+![O schiță de ansamblu a acestei lecții](../../../../../translated_images/ro/lesson-12.ca7f53039712a3ec.webp)
 
-> Prezentare grafică realizată de [Nitya Narasimhan](https://github.com/nitya). Click pe imagine pentru o versiune mai mare.
+> Schiță realizată de [Nitya Narasimhan](https://github.com/nitya). Faceți clic pe imagine pentru a vedea o versiune mai mare.
 
 ## Chestionar înainte de lecție
 
@@ -10,104 +10,104 @@
 
 ## Introducere
 
-În lecția anterioară, ai învățat cum să folosești un senzor GPS pentru a captura date de locație. Pentru a utiliza aceste date pentru a vizualiza locația unui camion încărcat cu alimente și traseul său, acestea trebuie trimise către un serviciu IoT în cloud și apoi stocate undeva.
+În lecția precedentă, ați învățat cum să folosiți un senzor GPS pentru a colecta date de localizare. Pentru a folosi aceste date ca să vizualizați locația unui camion încărcat cu alimente și traseul acestuia, trebuie să le trimiteți către un serviciu IoT din cloud, apoi să le stocați undeva.
 
-În această lecție vei învăța despre diferitele moduri de a stoca date IoT și cum să stochezi datele din serviciul tău IoT folosind cod serverless.
+În această lecție, veți afla despre diferitele modalități de stocare a datelor IoT și veți învăța cum să stocați date de la serviciul IoT folosind cod fără server.
 
-În această lecție vom acoperi:
+În această lecție vom aborda:
 
-* [Date structurate și nestructurate](../../../../../3-transport/lessons/2-store-location-data)
-* [Trimiterea datelor GPS către un IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Căi fierbinți, calde și reci](../../../../../3-transport/lessons/2-store-location-data)
-* [Gestionarea evenimentelor GPS folosind cod serverless](../../../../../3-transport/lessons/2-store-location-data)
-* [Conturi de stocare Azure](../../../../../3-transport/lessons/2-store-location-data)
-* [Conectarea codului serverless la stocare](../../../../../3-transport/lessons/2-store-location-data)
+* [Date structurate și nestructurate](#structured-and-unstructured-data)
+* [Trimiterea datelor GPS către un IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Fluxuri fierbinți, calde și reci](#hot-warm-and-cold-paths)
+* [Gestionarea evenimentelor GPS folosind cod fără server](#handle-gps-events-using-serverless-code)
+* [Conturi Azure Storage](#azure-storage-accounts)
+* [Conectarea codului fără server la spațiul de stocare](#connect-your-serverless-code-to-storage)
 
 ## Date structurate și nestructurate
 
-Sistemele informatice lucrează cu date, iar aceste date vin în diverse forme și dimensiuni. Ele pot varia de la numere simple, la cantități mari de text, la videoclipuri și imagini, și la date IoT. Datele pot fi de obicei împărțite în una dintre cele două categorii - *date structurate* și *date nestructurate*.
+Sistemele informatice lucrează cu date, iar acestea pot avea tot felul de forme și dimensiuni diferite. Pot varia de la numere individuale la cantități mari de text, videoclipuri și imagini, precum și date IoT. De obicei, datele pot fi împărțite în două categorii: *structurate* date și *nestructurate* date.
 
-* **Date structurate** sunt date cu o structură bine definită, rigidă, care nu se schimbă și de obicei se potrivesc cu tabele de date cu relații. Un exemplu este detaliile unei persoane, inclusiv numele, data nașterii și adresa.
+* **Datele structurate** sunt date cu o structură bine definită și rigidă, care nu se schimbă și se organizează de obicei în tabele de date cu relații între ele. Un exemplu îl reprezintă datele personale ale unei persoane, inclusiv numele, data nașterii și adresa.
 
-* **Date nestructurate** sunt date fără o structură bine definită, rigidă, inclusiv date care pot schimba structura frecvent. Un exemplu este documentele, cum ar fi documentele scrise sau foile de calcul.
+* **Datele nestructurate** sunt date fără o structură bine definită și rigidă, inclusiv date a căror structură se poate schimba frecvent. Un exemplu îl reprezintă documentele, cum ar fi documentele scrise sau foile de calcul.
 
-✅ Fă un pic de cercetare: Poți să te gândești la alte exemple de date structurate și nestructurate?
+✅ Faceți câteva cercetări: vă puteți gândi la alte exemple de date structurate și nestructurate?
 
-> 💁 Există și date semi-structurate care sunt structurate, dar nu se potrivesc în tabele fixe de date.
+> 💁 Există și date semistructurate, care sunt structurate, dar nu se încadrează în tabele de date fixe
 
-Datele IoT sunt de obicei considerate date nestructurate.
+Datele IoT sunt de obicei considerate nestructurate.
 
-Imaginează-ți că adaugi dispozitive IoT la o flotă de vehicule pentru o fermă comercială mare. Ai putea dori să folosești dispozitive diferite pentru diferite tipuri de vehicule. De exemplu:
+Imaginați-vă că adăugați dispozitive IoT la o flotă de vehicule pentru o fermă comercială mare. Poate doriți să folosiți dispozitive diferite pentru tipuri diferite de vehicule. De exemplu:
 
-* Pentru vehiculele agricole, cum ar fi tractoarele, vrei date GPS pentru a te asigura că lucrează pe câmpurile corecte.
-* Pentru camioanele de livrare care transportă alimente către depozite, vrei date GPS, precum și date despre viteză și accelerație pentru a te asigura că șoferul conduce în siguranță, și date despre identitatea șoferului și pornire/oprire pentru a te asigura că respectă legile locale privind orele de lucru.
-* Pentru camioanele frigorifice, vrei și date despre temperatură pentru a te asigura că alimentele nu se încălzesc sau răcesc prea mult și nu se strică în timpul transportului.
+* Pentru vehicule agricole precum tractoarele, doriți date GPS pentru a vă asigura că acestea lucrează pe terenurile potrivite
+* Pentru camioanele de livrare care transportă alimente la depozite, doriți date GPS, precum și date despre viteză și accelerație, pentru a vă asigura că șoferul conduce în siguranță, precum și date despre identitatea șoferului și începerea/și oprirea activității, pentru a asigura respectarea de către șofer a legislației locale privind programul de lucru
+* Pentru camioanele frigorifice, doriți și date despre temperatură, pentru a vă asigura că alimentele nu se încălzesc sau răcesc prea mult și nu se alterează în timpul transportului
 
-Aceste date pot varia constant. De exemplu, dacă dispozitivul IoT se află în cabina unui camion, datele pe care le trimite pot varia pe măsură ce remorca se schimbă, de exemplu trimițând date despre temperatură doar atunci când este utilizată o remorcă frigorifică.
+Aceste date se pot schimba constant. De exemplu, dacă dispozitivul IoT se află în cabina unui camion, datele pe care le trimite se pot schimba odată cu schimbarea remorcii; de pildă, poate trimite date despre temperatură doar când este folosită o remorcă frigorifică.
 
-✅ Ce alte date IoT ar putea fi capturate? Gândește-te la tipurile de încărcături pe care le pot transporta camioanele, precum și la datele de întreținere.
+✅ Ce alte date IoT ar putea fi colectate? Gândiți-vă la tipurile de încărcături pe care le pot transporta camioanele, precum și la datele de întreținere.
 
-Aceste date variază de la vehicul la vehicul, dar toate sunt trimise către același serviciu IoT pentru procesare. Serviciul IoT trebuie să fie capabil să proceseze aceste date nestructurate, stocându-le într-un mod care permite căutarea sau analiza, dar funcționează cu structuri diferite ale acestor date.
+Aceste date diferă de la un vehicul la altul, dar toate sunt trimise către același serviciu IoT pentru procesare. Serviciul IoT trebuie să poată procesa aceste date nestructurate și să le stocheze într-un mod care permite căutarea sau analiza lor, dar care funcționează cu structuri de date diferite.
 
-### Stocare SQL vs NoSQL
+### Stocare SQL vs. NoSQL
 
-Bazele de date sunt servicii care îți permit să stochezi și să interoghezi date. Bazele de date vin în două tipuri - SQL și NoSQL.
+Bazele de date sunt servicii care vă permit să stocați și să interogați date. Bazele de date sunt de două tipuri: SQL și NoSQL
 
 #### Baze de date SQL
 
-Primele baze de date au fost Sisteme de Management al Bazelor de Date Relaționale (RDBMS), sau baze de date relaționale. Acestea sunt cunoscute și sub numele de baze de date SQL datorită limbajului Structured Query Language (SQL) utilizat pentru a interacționa cu ele pentru a adăuga, elimina, actualiza sau interoga date. Aceste baze de date constau într-un schemă - un set bine definit de tabele de date, similar cu o foaie de calcul. Fiecare tabel are mai multe coloane denumite. Când inserezi date, adaugi un rând în tabel, punând valori în fiecare dintre coloane. Acest lucru păstrează datele într-o structură foarte rigidă - deși poți lăsa coloanele goale, dacă vrei să adaugi o nouă coloană trebuie să faci acest lucru în baza de date, populând valori pentru rândurile existente. Aceste baze de date sunt relaționale - în sensul că un tabel poate avea o relație cu altul.
+Primele baze de date au fost sistemele de gestionare a bazelor de date relaționale (RDBMS), sau baze de date relaționale. Acestea sunt cunoscute și ca baze de date SQL, după limbajul de interogare structurat (SQL) folosit pentru a interacționa cu ele, pentru a adăuga, elimina, actualiza sau interoga date. Aceste baze de date au o schemă, adică un set bine definit de tabele de date, asemănător unei foi de calcul. Fiecare tabel are mai multe coloane denumite. Când inserați date, adăugați un rând în tabel și introduceți valori în fiecare coloană. Astfel, datele sunt păstrate într-o structură foarte rigidă, deși puteți lăsa coloane necompletate. Dacă doriți să adăugați o coloană nouă, trebuie să faceți acest lucru în baza de date și să completați valori pentru rândurile existente. Aceste baze de date sunt relaționale, în sensul că un tabel poate avea o relație cu altul.
 
-![O bază de date relațională cu ID-ul tabelului User care se referă la coloana user ID din tabelul purchases, și ID-ul tabelului products care se referă la coloana product ID din tabelul purchases](../../../../../translated_images/ro/sql-database.be160f12bfccefd3.webp)
+![O bază de date relațională în care ID-ul tabelului User este asociat cu coloana ID utilizator din tabelul purchases, iar ID-ul tabelului products este asociat cu ID-ul produsului din tabelul purchases](../../../../../translated_images/ro/sql-database.be160f12bfccefd3.webp)
 
-De exemplu, dacă stochezi detaliile personale ale unui utilizator într-un tabel, ai avea un fel de ID unic intern pentru fiecare utilizator care este utilizat într-un rând dintr-un tabel care conține numele și adresa utilizatorului. Dacă apoi vrei să stochezi alte detalii despre acel utilizator, cum ar fi achizițiile sale, într-un alt tabel, ai avea o coloană în noul tabel pentru ID-ul utilizatorului. Când cauți un utilizator, poți folosi ID-ul său pentru a obține detaliile personale dintr-un tabel și achizițiile sale din altul.
+De exemplu, dacă stocați datele personale ale utilizatorilor într-un tabel, veți avea un fel de ID unic intern pentru fiecare utilizator, folosit într-un rând dintr-un tabel care conține numele și adresa acestuia. Dacă apoi doriți să stocați alte detalii despre utilizator, cum ar fi achizițiile sale, într-un alt tabel, veți avea o coloană în tabelul nou pentru ID-ul utilizatorului. Când căutați un utilizator, puteți folosi ID-ul său pentru a obține datele personale dintr-un tabel și achizițiile din altul.
 
-Baze de date SQL sunt ideale pentru stocarea datelor structurate și pentru atunci când vrei să te asiguri că datele se potrivesc cu schema ta.
+Bazele de date SQL sunt ideale pentru stocarea datelor structurate și atunci când doriți să vă asigurați că datele respectă schema.
 
-✅ Dacă nu ai folosit SQL înainte, ia un moment să citești despre el pe [pagina SQL de pe Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ Dacă nu ați mai folosit SQL, acordați-vă un moment pentru a citi despre acest subiect pe [pagina SQL de pe Wikipedia](https://wikipedia.org/wiki/SQL).
 
-Unele baze de date SQL cunoscute sunt Microsoft SQL Server, MySQL și PostgreSQL.
+Printre bazele de date SQL cunoscute se numără Microsoft SQL Server, MySQL și PostgreSQL.
 
-✅ Fă un pic de cercetare: Citește despre unele dintre aceste baze de date SQL și capacitățile lor.
+✅ Faceți câteva cercetări: citiți despre unele dintre aceste baze de date SQL și despre capabilitățile lor.
 
 #### Baze de date NoSQL
 
-Baze de date NoSQL sunt numite NoSQL deoarece nu au aceeași structură rigidă ca bazele de date SQL. Ele sunt cunoscute și sub numele de baze de date de documente, deoarece pot stoca date nestructurate, cum ar fi documente.
+Bazele de date NoSQL se numesc astfel deoarece nu au aceeași structură rigidă ca bazele de date SQL. Sunt cunoscute și ca baze de date de documente, deoarece pot stoca date nestructurate, precum documentele.
 
-> 💁 În ciuda numelui lor, unele baze de date NoSQL îți permit să folosești SQL pentru a interoga datele.
+> 💁 În ciuda numelui, unele baze de date NoSQL vă permit să folosiți SQL pentru a interoga datele.
 
 ![Documente în foldere într-o bază de date NoSQL](../../../../../translated_images/ro/noqsl-database.62d24ccf5b73f60d.webp)
 
-Baze de date NoSQL nu au o schemă predefinită care limitează modul în care sunt stocate datele, în schimb poți insera orice date nestructurate, de obicei folosind documente JSON. Aceste documente pot fi organizate în foldere, similar cu fișierele de pe computerul tău. Fiecare document poate avea câmpuri diferite față de alte documente - de exemplu, dacă stocai date IoT de la vehiculele tale agricole, unele ar putea avea câmpuri pentru datele accelerometrului și vitezei, altele ar putea avea câmpuri pentru temperatura din remorcă. Dacă ai adăuga un nou tip de camion, cum ar fi unul cu cântare integrate pentru a urmări greutatea produselor transportate, atunci dispozitivul tău IoT ar putea adăuga acest nou câmp și ar putea fi stocat fără modificări ale bazei de date.
+Bazele de date NoSQL nu au o schemă predefinită care să limiteze modul de stocare a datelor; în schimb, puteți insera orice date nestructurate, de obicei folosind documente JSON. Aceste documente pot fi organizate în foldere, la fel ca fișierele de pe computer. Fiecare document poate avea câmpuri diferite față de celelalte documente. De exemplu, dacă stocați date IoT de la vehiculele fermei, unele documente pot avea câmpuri pentru datele accelerometrului și vitezei, iar altele pot avea câmpuri pentru temperatura din remorcă. Dacă adăugați un nou tip de camion, de exemplu unul cu cântare încorporate pentru a urmări greutatea produselor transportate, dispozitivul IoT poate adăuga acest câmp nou, care poate fi stocat fără nicio modificare a bazei de date.
 
-Unele baze de date NoSQL cunoscute includ Azure CosmosDB, MongoDB și CouchDB.
+Printre bazele de date NoSQL cunoscute se numără Azure CosmosDB, MongoDB și CouchDB.
 
-✅ Fă un pic de cercetare: Citește despre unele dintre aceste baze de date NoSQL și capacitățile lor.
+✅ Faceți câteva cercetări: citiți despre unele dintre aceste baze de date NoSQL și despre capabilitățile lor.
 
-În această lecție, vei folosi stocarea NoSQL pentru a stoca date IoT.
+În această lecție, veți folosi stocarea NoSQL pentru a stoca date IoT.
 
 ## Trimiterea datelor GPS către un IoT Hub
 
-În lecția anterioară, ai capturat date GPS de la un senzor GPS conectat la dispozitivul tău IoT. Pentru a stoca aceste date IoT în cloud, trebuie să le trimiți către un serviciu IoT. Din nou, vei folosi Azure IoT Hub, același serviciu IoT în cloud pe care l-ai utilizat în proiectul anterior.
+În lecția precedentă, ați colectat date GPS de la un senzor GPS conectat la dispozitivul IoT. Pentru a stoca aceste date IoT în cloud, trebuie să le trimiteți către un serviciu IoT. Din nou, veți folosi Azure IoT Hub, același serviciu IoT din cloud pe care l-ați folosit în proiectul anterior.
 
 ![Trimiterea telemetriei GPS de la un dispozitiv IoT către IoT Hub](../../../../../translated_images/ro/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Sarcină - trimite date GPS către un IoT Hub
+### Sarcină - trimiterea datelor GPS către un IoT Hub
 
-1. Creează un nou IoT Hub folosind nivelul gratuit.
+1. Creați un IoT Hub nou folosind nivelul gratuit.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru crearea unui IoT Hub din proiectul 2, lecția 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) dacă este necesar.
+    > ⚠️ Puteți consulta [instrucțiunile pentru crearea unui IoT Hub din proiectul 2, lecția 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) dacă este necesar.
 
-    Amintește-ți să creezi un nou Grup de Resurse. Denumește noul Grup de Resurse `gps-sensor`, iar noul IoT Hub un nume unic bazat pe `gps-sensor`, cum ar fi `gps-sensor-<numele tău>`.
+    Nu uitați să creați un nou grup de resurse. Denumiți noul grup de resurse `gps-sensor`și dați noului IoT Hub un nume unic bazat pe `gps-sensor`cum ar fi `gps-sensor-<your name>`.
 
-    > 💁 Dacă încă ai IoT Hub-ul din proiectul anterior, îl poți reutiliza. Amintește-ți să folosești numele acestui IoT Hub și Grupul de Resurse în care se află atunci când creezi alte servicii.
+    > 💁 Dacă mai aveți IoT Hub-ul din proiectul anterior, îl puteți reutiliza. Nu uitați să folosiți numele acestui IoT Hub și al grupului de resurse în care se află atunci când creați alte servicii.
 
-1. Adaugă un nou dispozitiv la IoT Hub. Denumește acest dispozitiv `gps-sensor`. Obține șirul de conexiune pentru dispozitiv.
+1. Adăugați un dispozitiv nou la IoT Hub. Denumiți acest dispozitiv `gps-sensor`. Copiați șirul de conexiune al dispozitivului.
 
-1. Actualizează codul dispozitivului tău pentru a trimite datele GPS către noul IoT Hub folosind șirul de conexiune al dispozitivului din pasul anterior.
+1. Actualizați codul dispozitivului pentru a trimite datele GPS către noul IoT Hub folosind șirul de conexiune al dispozitivului din pasul anterior.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru conectarea dispozitivului tău la un IoT din proiectul 2, lecția 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) dacă este necesar.
+    > ⚠️ Puteți consulta [instrucțiunile pentru conectarea dispozitivului la un IoT din proiectul 2, lecția 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) dacă este necesar.
 
-1. Când trimiți datele GPS, fă-o sub formă de JSON în următorul format:
+1. Când trimiteți datele GPS, transmiteți-le ca JSON în următorul format:
 
     ```json
     {
@@ -119,9 +119,9 @@ Unele baze de date NoSQL cunoscute includ Azure CosmosDB, MongoDB și CouchDB.
     }
     ```
 
-1. Trimite date GPS la fiecare minut pentru a nu depăși alocarea zilnică de mesaje.
+1. Trimiteți datele GPS în fiecare minut, pentru a nu vă consuma alocarea zilnică de mesaje.
 
-Dacă folosești Wio Terminal, amintește-ți să adaugi toate bibliotecile necesare și să setezi ora folosind un server NTP. Codul tău va trebui, de asemenea, să se asigure că a citit toate datele de pe portul serial înainte de a trimite locația GPS, folosind codul existent din lecția anterioară. Folosește următorul cod pentru a construi documentul JSON:
+Dacă folosiți Wio Terminal, nu uitați să adăugați toate bibliotecile necesare și să setați ora folosind un server NTP. Codul va trebui, de asemenea, să se asigure că a citit toate datele de la portul serial înainte de a trimite locația GPS, folosind codul existent din lecția precedentă. Folosiți următorul cod pentru a construi documentul JSON:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Dacă folosești un dispozitiv IoT virtual, amintește-ți să instalezi toate bibliotecile necesare folosind un mediu virtual.
+Dacă folosiți un dispozitiv IoT virtual, nu uitați să instalați toate bibliotecile necesare folosind un mediu virtual.
 
-Pentru Raspberry Pi și dispozitivul IoT virtual, folosește codul existent din lecția anterioară pentru a obține valorile de latitudine și longitudine, apoi trimite-le în formatul JSON corect cu următorul cod:
+Atât pentru Raspberry Pi, cât și pentru dispozitivul IoT virtual, folosiți codul existent din lecția precedentă pentru a obține valorile latitudinii și longitudinii, apoi trimiteți-le în formatul JSON corect cu următorul cod:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Poți găsi acest cod în folderul [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) sau [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device).
+> 💁 Puteți găsi acest cod în folderul [cod/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [cod/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) sau [cod/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Rulează codul dispozitivului tău și asigură-te că mesajele ajung în IoT Hub folosind comanda CLI `az iot hub monitor-events`.
+Rulați codul dispozitivului și asigurați-vă că mesajele ajung în IoT Hub folosind comanda `az iot hub monitor-events` CLI.
 
-## Căi fierbinți, calde și reci
+## Fluxuri fierbinți, calde și reci
 
-Datele care curg de la un dispozitiv IoT către cloud nu sunt întotdeauna procesate în timp real. Unele date necesită procesare în timp real, altele pot fi procesate puțin mai târziu, iar altele pot fi procesate mult mai târziu. Fluxul de date către diferite servicii care procesează datele la momente diferite este denumit căi fierbinți, calde și reci.
+Datele care circulă de la un dispozitiv IoT către cloud nu sunt întotdeauna procesate în timp real. Unele date trebuie procesate în timp real, altele pot fi procesate puțin mai târziu, iar altele pot fi procesate mult mai târziu. Fluxul de date către diferite servicii care le procesează la momente diferite este denumit flux fierbinte, cald și rece.
 
-### Calea fierbinte
+### Flux fierbinte
 
-Calea fierbinte se referă la datele care trebuie procesate în timp real sau aproape de timp real. Ai folosi datele din calea fierbinte pentru alerte, cum ar fi primirea de notificări că un vehicul se apropie de un depozit sau că temperatura dintr-un camion frigorific este prea mare.
+Fluxul fierbinte se referă la datele care trebuie procesate în timp real sau aproape în timp real. Ați folosi datele din fluxul fierbinte pentru alerte, de exemplu pentru a primi alerte când un vehicul se apropie de un depozit sau când temperatura dintr-un camion frigorific este prea ridicată.
 
-Pentru a utiliza datele din calea fierbinte, codul tău ar răspunde la evenimente imediat ce sunt primite de serviciile tale cloud.
+Pentru a folosi datele din fluxul fierbinte, codul răspunde la evenimente imediat ce sunt primite de serviciile cloud.
 
-### Calea caldă
+### Flux cald
 
-Calea caldă se referă la datele care pot fi procesate la scurt timp după ce au fost primite, de exemplu pentru rapoarte sau analize pe termen scurt. Ai folosi datele din calea caldă pentru rapoarte zilnice despre kilometrajul vehiculelor, folosind datele colectate în ziua precedentă.
+Fluxul cald se referă la datele care pot fi procesate la scurt timp după primire, de exemplu pentru raportare sau analize pe termen scurt. Ați folosi datele din fluxul cald pentru rapoarte zilnice privind kilometrajul vehiculelor, pe baza datelor colectate în ziua precedentă.
 
-Datele din calea caldă sunt stocate imediat ce sunt primite de serviciul cloud într-un tip de stocare care poate fi accesat rapid.
+Datele din fluxul cald sunt stocate după ce sunt primite de serviciul cloud, într-un fel de spațiu de stocare care poate fi accesat rapid.
 
-### Calea rece
+### Flux rece
 
-Calea rece se referă la datele istorice, stocând datele pe termen lung pentru a fi procesate ori de câte ori este nevoie. De exemplu, ai putea folosi calea rece pentru a obține rapoarte anuale despre kilometrajul vehiculelor sau pentru a rula analize pe trasee pentru a găsi ruta cea mai optimă pentru reducerea costurilor de combustibil.
+Fluxul rece se referă la date istorice, stocate pe termen lung pentru a fi procesate ori de câte ori este nevoie. De exemplu, puteți folosi fluxul rece pentru a obține rapoarte anuale privind kilometrajul vehiculelor sau pentru a analiza trasee și a găsi ruta optimă care reduce costurile cu combustibilul.
 
-Datele din calea rece sunt stocate în depozite de date - baze de date concepute pentru stocarea unor cantități mari de date care nu se vor schimba și pot fi interogate rapid și ușor. De obicei, ai avea un job regulat în aplicația ta cloud care ar rula la un moment regulat în fiecare zi, săptămână sau lună pentru a muta datele din stocarea căii calde în depozitul de date.
+Datele din fluxul rece sunt stocate în depozite de date, baze de date concepute pentru stocarea unor cantități mari de date care nu se vor schimba niciodată și care pot fi interogate rapid și ușor. În mod normal, ați avea o sarcină periodică în aplicația cloud, care rulează la o oră stabilită în fiecare zi, săptămână sau lună pentru a muta datele din spațiul de stocare al fluxului cald în depozitul de date.
 
-✅ Gândește-te la datele pe care le-ai capturat până acum în aceste lecții. Sunt date din calea fierbinte, caldă sau rece?
+✅ Gândiți-vă la datele pe care le-ați colectat până acum în aceste lecții. Sunt date dintr-un flux fierbinte, cald sau rece?
 
-## Gestionarea evenimentelor GPS folosind cod serverless
+## Gestionarea evenimentelor GPS folosind cod fără server
 
-Odată ce datele ajung în IoT Hub, poți scrie cod serverless pentru a asculta evenimentele publicate pe endpoint-ul compatibil Event-Hub. Aceasta este calea caldă - aceste date vor fi stocate și utilizate în lecția următoare pentru raportarea traseului.
+După ce datele ajung în IoT Hub, puteți scrie cod fără server pentru a asculta evenimentele publicate la punctul final compatibil cu Event Hub. Acesta este fluxul cald: datele vor fi stocate și folosite în lecția următoare pentru raportarea traseului.
 
-![Trimiterea telemetriei GPS de la un dispozitiv IoT către IoT Hub, apoi către Azure Functions printr-un trigger Event Hub](../../../../../translated_images/ro/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Trimiterea telemetriei GPS de la un dispozitiv IoT către IoT Hub, apoi către Azure Functions printr-un declanșator Event Hub](../../../../../translated_images/ro/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Sarcină - gestionează evenimentele GPS folosind cod serverless
+### Sarcină - gestionarea evenimentelor GPS folosind cod fără server
 
-1. Creează o aplicație Azure Functions folosind CLI-ul Azure Functions. Folosește runtime-ul Python și creează-o într-un folder numit `gps-trigger`, folosind același nume pentru proiectul aplicației Functions. Asigură-te că creezi un mediu virtual pentru aceasta.
-> ⚠️ Poți consulta [instrucțiunile pentru crearea unui proiect Azure Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) dacă este necesar.
-1. Adaugă un declanșator de eveniment IoT Hub care utilizează punctul final compatibil Event Hub al IoT Hub.
+1. Creați o aplicație Azure Functions folosind Azure Functions CLI. Folosiți mediul de execuție Python și creați-o într-un folder numit `gps-trigger`, apoi folosiți același nume pentru numele proiectului Functions App. Asigurați-vă că creați un mediu virtual pentru acesta.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru crearea unui declanșator de eveniment IoT Hub din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) dacă este necesar.
+    > ⚠️ Puteți consulta [instrucțiunile pentru crearea unui proiect Azure Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) dacă este necesar.
 
-1. Setează șirul de conexiune al punctului final compatibil Event Hub în fișierul `local.settings.json` și folosește cheia pentru acea intrare în fișierul `function.json`.
+1. Adăugați un declanșator de evenimente IoT Hub care folosește punctul final compatibil cu Event Hub al IoT Hub-ului.
 
-1. Folosește aplicația Azurite ca emulator de stocare locală.
+    > ⚠️ Puteți consulta [instrucțiunile pentru crearea unui declanșator de evenimente IoT Hub din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) dacă este necesar.
 
-1. Rulează aplicația de funcții pentru a te asigura că primește evenimente de la dispozitivul tău GPS. Asigură-te că dispozitivul IoT este de asemenea activ și trimite date GPS.
+1. Setați șirul de conexiune al punctului final compatibil cu Event Hub în fișierul `local.settings.json` și folosiți cheia pentru acea intrare în fișierul `function.json` .
+
+1. Folosiți aplicația Azurite ca emulator local de stocare
+
+1. Rulați aplicația functions pentru a vă asigura că primește evenimente de la dispozitivul GPS. Asigurați-vă că dispozitivul IoT este și el pornit și trimite date GPS.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Conturi de stocare Azure
+## Conturi Azure Storage
 
-![Logo-ul Azure Storage](../../../../../translated_images/ro/azure-storage-logo.605c0f602c640d48.webp)
+![Sigla Azure Storage](../../../../../translated_images/ro/azure-storage-logo.605c0f602c640d48.webp)
 
-Conturile de stocare Azure reprezintă un serviciu de stocare generală care poate stoca date în diverse moduri. Poți stoca date sub formă de blob-uri, în cozi, în tabele sau ca fișiere, toate în același timp.
+Azure Storage Accounts este un serviciu de stocare de uz general, care poate stoca date în mai multe moduri diferite. Puteți stoca date ca bloburi, în cozi, în tabele sau ca fișiere, toate în același timp.
 
-### Stocare de tip Blob
+### Stocare de bloburi
 
-Cuvântul *Blob* înseamnă obiecte binare mari, dar a devenit termenul pentru orice date nestructurate. Poți stoca orice date în stocarea de tip blob, de la documente JSON care conțin date IoT, la fișiere de imagini și filme. Stocarea de tip blob are conceptul de *containere*, niște "buckets" denumite în care poți stoca date, similar cu tabelele dintr-o bază de date relațională. Aceste containere pot avea unul sau mai multe foldere pentru a stoca blob-uri, iar fiecare folder poate conține alte foldere, similar cu modul în care fișierele sunt stocate pe hard disk-ul computerului tău.
+Cuvântul *blob* înseamnă obiecte binare mari, dar a devenit termenul folosit pentru orice date nestructurate. Puteți stoca orice fel de date în stocarea de bloburi, de la documente JSON care conțin date IoT până la fișiere imagine și video. Stocarea de bloburi folosește *containere*, numite compartimente, în care puteți stoca date, similar tabelelor dintr-o bază de date relațională. Aceste containere pot avea unul sau mai multe dosare în care să stocheze bloburi, iar fiecare dosar poate conține alte dosare, la fel ca fișierele stocate pe hard diskul computerului.
 
-Vei folosi stocarea de tip blob în această lecție pentru a stoca date IoT.
+În această lecție, veți folosi stocarea de bloburi pentru a stoca date IoT.
 
-✅ Fă niște cercetări: Citește despre [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
+✅ Cercetați: citiți despre [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Stocare de tip Tabel
+### Stocare de tabele
 
-Stocarea de tip tabel îți permite să stochezi date semi-structurate. Stocarea de tip tabel este de fapt o bază de date NoSQL, deci nu necesită un set definit de tabele în prealabil, dar este concepută pentru a stoca date în unul sau mai multe tabele, cu chei unice pentru a defini fiecare rând.
+Stocarea de tabele vă permite să stocați date semistructurate. Stocarea de tabele este, de fapt, o bază de date NoSQL, așa că nu necesită definirea prealabilă a unui set de tabele, dar este concepută pentru a stoca date în unul sau mai multe tabele, cu chei unice care identifică fiecare rând.
 
-✅ Fă niște cercetări: Citește despre [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
+✅ Cercetați: citiți despre [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Stocare de tip Cozi
+### Stocare de cozi
 
-Stocarea de tip cozi îți permite să stochezi mesaje de până la 64KB în dimensiune într-o coadă. Poți adăuga mesaje la sfârșitul cozii și să le citești de la început. Cozile stochează mesaje pe termen nelimitat, atâta timp cât există spațiu de stocare, permițând astfel stocarea mesajelor pe termen lung, apoi citirea lor atunci când este necesar. De exemplu, dacă dorești să rulezi o sarcină lunară pentru procesarea datelor GPS, poți adăuga mesaje în coadă în fiecare zi timp de o lună, apoi, la sfârșitul lunii, să procesezi toate mesajele din coadă.
+Stocarea de cozi vă permite să stocați într-o coadă mesaje cu o dimensiune de până la 64 KB. Puteți adăuga mesaje la capătul cozii și le puteți citi de la începutul acesteia. Cozile stochează mesajele pe termen nelimitat, atât timp cât mai există spațiu de stocare, permițând păstrarea mesajelor pe termen lung, apoi citirea lor atunci când este nevoie. De exemplu, dacă ați dori să rulați o activitate lunară de procesare a datelor GPS, ați putea adăuga datele într-o coadă în fiecare zi, timp de o lună, apoi, la sfârșitul lunii, ați putea procesa toate mesajele din coadă.
 
-✅ Fă niște cercetări: Citește despre [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Cercetați: citiți despre [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Stocare de tip Fișiere
+### Stocare de fișiere
 
-Stocarea de tip fișiere reprezintă stocarea fișierelor în cloud, iar orice aplicații sau dispozitive se pot conecta folosind protocoale standard din industrie. Poți scrie fișiere în stocarea de tip fișiere, apoi să o montezi ca un drive pe PC-ul sau Mac-ul tău.
+Stocarea de fișiere înseamnă păstrarea fișierelor în cloud, iar orice aplicație sau dispozitiv se poate conecta folosind protocoale standard din industrie. Puteți scrie fișiere în stocarea de fișiere, apoi o puteți monta ca unitate pe PC sau Mac.
 
-✅ Fă niște cercetări: Citește despre [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
+✅ Cercetați: citiți despre [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Conectează codul serverless la stocare
+## Conectați codul fără server la stocare
 
-Aplicația ta de funcții trebuie acum să se conecteze la stocarea de tip blob pentru a stoca mesajele de la IoT Hub. Există 2 moduri de a face acest lucru:
+Aplicația dvs. de funcții trebuie acum să se conecteze la stocarea de bloburi pentru a stoca mesajele din IoT Hub. Există 2 moduri de a face acest lucru:
 
-* În interiorul codului funcției, conectează-te la stocarea de tip blob folosind SDK-ul Python pentru blob-uri și scrie datele ca blob-uri.
-* Folosește o legătură de ieșire a funcției pentru a lega valoarea returnată a funcției la stocarea de tip blob și pentru a salva automat blob-ul.
+* În codul funcției, conectați-vă la stocarea de bloburi folosind SDK-ul Python pentru stocarea de bloburi și scrieți datele ca bloburi
+* Folosiți o legare de ieșire a funcției pentru a lega valoarea returnată de funcție la stocarea de bloburi și pentru a salva automat blobul
 
-În această lecție, vei folosi SDK-ul Python pentru a vedea cum să interacționezi cu stocarea de tip blob.
+În această lecție, veți folosi SDK-ul Python pentru a vedea cum se interacționează cu stocarea de bloburi.
 
-![Trimiterea telemetriei GPS de la un dispozitiv IoT la IoT Hub, apoi la Azure Functions printr-un declanșator Event Hub, apoi salvarea acesteia în stocarea de tip blob](../../../../../translated_images/ro/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Trimiterea datelor GPS de telemetrie de la un dispozitiv IoT la IoT Hub, apoi la Azure Functions printr-un declanșator de hub de evenimente, iar apoi salvarea lor în stocarea de bloburi](../../../../../translated_images/ro/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Datele vor fi salvate ca un blob JSON cu următorul format:
+Datele vor fi salvate ca blob JSON în următorul format:
 
 ```json
 {
@@ -248,42 +250,42 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
 }
 ```
 
-### Sarcină - conectează codul serverless la stocare
+### Sarcină - conectați codul fără server la stocare
 
-1. Creează un cont de stocare Azure. Denumește-l ceva de genul `gps<numele tău>`.
+1. Creați un cont Azure Storage. Dați-i un nume precum `gps<your name>`.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru crearea unui cont de stocare din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) dacă este necesar.
+    > ⚠️ Dacă este necesar, puteți consulta [instrucțiunile pentru crearea unui cont de stocare din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  .
 
-    Dacă ai deja un cont de stocare din proiectul anterior, îl poți reutiliza.
+    Dacă mai aveți contul de stocare din proiectul anterior, îl puteți reutiliza.
 
-    > 💁 Vei putea folosi același cont de stocare pentru a implementa aplicația Azure Functions mai târziu în această lecție.
+    > 💁 Veți putea folosi același cont de stocare pentru a vă implementa aplicația Azure Functions mai târziu în această lecție.
 
-1. Rulează următoarea comandă pentru a obține șirul de conexiune pentru contul de stocare:
+1. Rulați următoarea comandă pentru a obține șirul de conexiune pentru contul de stocare:
 
     ```sh
     az storage account show-connection-string --output table \
                                               --name <storage_name>
     ```
 
-    Înlocuiește `<storage_name>` cu numele contului de stocare pe care l-ai creat în pasul anterior.
+    Înlocuiți `<storage_name>` cu numele contului de stocare creat la pasul anterior.
 
-1. Adaugă o nouă intrare în fișierul `local.settings.json` pentru șirul de conexiune al contului de stocare, folosind valoarea din pasul anterior. Denumește-o `STORAGE_CONNECTION_STRING`.
+1. Adăugați o intrare nouă în fișierul `local.settings.json` pentru șirul de conexiune al contului de stocare, folosind valoarea de la pasul anterior. Denumiți-o `STORAGE_CONNECTION_STRING`
 
-1. Adaugă următoarele în fișierul `requirements.txt` pentru a instala pachetele Pip pentru stocarea Azure:
+1. Adăugați următoarele în fișierul `requirements.txt` pentru a instala pachetele Pip Azure Storage:
 
     ```sh
     azure-storage-blob
     ```
 
-    Instalează pachetele din acest fișier în mediul tău virtual.
+    Instalați pachetele din acest fișier în mediul virtual.
 
-    > Dacă primești o eroare, atunci actualizează versiunea Pip din mediul tău virtual la cea mai recentă versiune cu următoarea comandă, apoi încearcă din nou:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. În fișierul `__init__.py` pentru `iot-hub-trigger`, adaugă următoarele declarații de import:
+1. În fișierul `__init__.py` pentru `iot-hub-trigger`, adăugați următoarele instrucțiuni de import:
 
     ```python
     import json
@@ -292,11 +294,11 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    Modulul de sistem `json` va fi folosit pentru a citi și scrie JSON, modulul de sistem `os` va fi folosit pentru a citi șirul de conexiune, modulul de sistem `uuid` va fi folosit pentru a genera un ID unic pentru citirea GPS.
+    Modulul `json` va fi folosit pentru a citi și scrie JSON, modulul `os` va fi folosit pentru a citi șirul de conexiune, iar modulul `uuid` va fi folosit pentru a genera un ID unic pentru citirea GPS.
 
-    Pachetul `azure.storage.blob` conține SDK-ul Python pentru a lucra cu stocarea de tip blob.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Înainte de metoda `main`, adaugă următoarea funcție auxiliară:
+1. Înaintea metodei `main` , adăugați următoarea funcție auxiliară:
 
     ```python
     def get_or_create_container(name):
@@ -310,31 +312,31 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    SDK-ul Python pentru blob-uri nu are o metodă auxiliară pentru a crea un container dacă acesta nu există. Acest cod va încărca șirul de conexiune din fișierul `local.settings.json` (sau din Setările Aplicației odată implementat în cloud), apoi va crea o clasă `BlobServiceClient` din aceasta pentru a interacționa cu contul de stocare de tip blob. Apoi, buclează prin toate containerele contului de stocare de tip blob, căutând unul cu numele furnizat - dacă găsește unul, va returna o clasă `ContainerClient` care poate interacționa cu containerul pentru a crea blob-uri. Dacă nu găsește unul, atunci containerul este creat și clientul pentru noul container este returnat.
+    SDK-ul Python pentru bloburi nu are o metodă auxiliară pentru a crea un container dacă acesta nu există. Acest cod va încărca șirul de conexiune din fișierul `local.settings.json` fișier (sau din Application Settings, după implementarea în cloud), apoi va crea un obiect de tip `BlobServiceClient` din această clasă pentru a interacționa cu contul de stocare a bloburilor. Apoi parcurge toate containerele contului de stocare a bloburilor, căutând unul cu numele furnizat. Dacă găsește unul, va returna o instanță a clasei `ContainerClient` care poate interacționa cu containerul pentru a crea bloburi. Dacă nu găsește unul, containerul este creat, iar clientul pentru noul container este returnat.
 
-    Când noul container este creat, se acordă acces public pentru a interoga blob-urile din container. Acest lucru va fi folosit în lecția următoare pentru a vizualiza datele GPS pe o hartă.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. Spre deosebire de umiditatea solului, cu acest cod dorim să stocăm fiecare eveniment, așa că adaugă următorul cod în interiorul buclei `for event in events:` din funcția `main`, sub declarația `logging`:
+1. Spre deosebire de cazul umidității solului, cu acest cod vrem să stocăm fiecare eveniment, așa că adăugați următorul cod în interiorul buclei `for event in events:` din funcția `main` , sub instrucțiunea `logging` :
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Acest cod obține ID-ul dispozitivului din metadatele evenimentului, apoi îl folosește pentru a crea un nume de blob. Blob-urile pot fi stocate în foldere, iar ID-ul dispozitivului va fi folosit pentru numele folderului, astfel încât fiecare dispozitiv să aibă toate evenimentele GPS într-un singur folder. Numele blob-ului este acest folder, urmat de un nume de document, separat prin slash-uri, similar cu căile Linux și macOS (similar și cu Windows, dar Windows folosește backslash-uri). Numele documentului este un ID unic generat folosind modulul Python `uuid`, cu tipul de fișier `json`.
+    Acest cod obține ID-ul dispozitivului din metadatele evenimentului, apoi îl folosește pentru a crea un nume de blob. Bloburile pot fi stocate în dosare, iar ID-ul dispozitivului va fi folosit ca nume al dosarului, astfel încât fiecare dispozitiv să aibă toate evenimentele GPS într-un singur dosar. Numele blobului este format din acest dosar, urmat de numele unui document, separate prin bare oblice, la fel ca în căile Linux și macOS (și Windows, deși Windows folosește bare oblice inversate). Numele documentului este un ID unic generat folosind modulul Python `uuid` , cu tipul de fișier `json`.
 
-    De exemplu, pentru ID-ul dispozitivului `gps-sensor`, numele blob-ului ar putea fi `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Adaugă următorul cod sub acesta:
+1. Adăugați codul următor mai jos:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Acest cod obține clientul containerului folosind clasa auxiliară `get_or_create_container`, și apoi obține un obiect client blob folosind numele blob-ului. Acești clienți blob pot face referire la blob-uri existente sau, ca în acest caz, la blob-uri noi.
+    Acest cod obține clientul containerului folosind clasa auxiliară `get_or_create_container` , apoi obține un obiect client blob folosind numele blobului. Acești clienți blob pot face referire la bloburi existente sau, ca în acest caz, la un blob nou.
 
-1. Adaugă următorul cod după acesta:
+1. Adăugați codul următor după acesta:
 
     ```python
     event_body = json.loads(event.get_body().decode('utf-8'))
@@ -345,20 +347,20 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
     }
     ```
 
-    Acesta construiește corpul blob-ului care va fi scris în stocarea de tip blob. Este un document JSON care conține ID-ul dispozitivului, timpul când telemetria a fost trimisă la IoT Hub și coordonatele GPS din telemetrie.
+    Acest cod construiește corpul blobului care va fi scris în stocarea de bloburi. Este un document JSON care conține ID-ul dispozitivului, ora la care telemetria a fost trimisă la IoT Hub și coordonatele GPS din telemetrie.
 
-    > 💁 Este important să folosești timpul de coadă al mesajului în loc de timpul curent pentru a obține timpul când mesajul a fost trimis. Acesta ar putea sta pe hub o perioadă înainte de a fi preluat dacă aplicația Functions nu este activă.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
-1. Adaugă următorul cod sub acest cod:
+1. Adăugați următorul cod sub acesta:
 
     ```python
     logging.info(f'Writing blob to {blob_name} - {blob_body}')
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Acest cod loghează faptul că un blob urmează să fie scris cu detaliile sale, apoi încarcă corpul blob-ului ca conținut al noului blob.
+    Acest cod înregistrează faptul că un blob urmează să fie scris, împreună cu detaliile acestuia, apoi încarcă corpul blobului ca și conținut al noului blob.
 
-1. Rulează aplicația Functions. Vei vedea blob-uri fiind scrise pentru toate evenimentele GPS în output:
+1. Rulați aplicația Functions. În rezultat, veți vedea că se scriu bloburi pentru toate evenimentele GPS:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,26 +368,26 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Asigură-te că nu rulezi monitorul de evenimente IoT Hub în același timp.
+    > 💁 Asigurați-vă că nu rulați în același timp monitorul de evenimente IoT Hub.
 
-> 💁 Poți găsi acest cod în folderul [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions).
+> 💁 Puteți găsi acest cod în dosarul [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Sarcină - verifică blob-urile încărcate
+### Sarcină - verificați bloburile încărcate
 
-1. Pentru a vizualiza blob-urile create, poți folosi fie [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), un instrument gratuit care îți permite să vizualizezi și să gestionezi conturile de stocare, fie CLI-ul.
+1. Pentru a vedea bloburile create, puteți folosi fie [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), un instrument gratuit care vă permite să vizualizați și să gestionați conturile de stocare, fie CLI-ul.
 
-    1. Pentru a folosi CLI-ul, mai întâi vei avea nevoie de o cheie de cont. Rulează următoarea comandă pentru a obține această cheie:
+    1. Pentru a folosi CLI-ul, mai întâi aveți nevoie de o cheie de cont. Rulați următoarea comandă pentru a obține această cheie:
 
         ```sh
         az storage account keys list --output table \
                                      --account-name <storage_name>
         ```
 
-        Înlocuiește `<storage_name>` cu numele contului de stocare.
+        Înlocuiți `<storage_name>` cu numele contului de stocare.
 
-        Copiază valoarea `key1`.
+        Copy the value of `key1`.
 
-    1. Rulează următoarea comandă pentru a lista blob-urile din container:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
                              --account-key <key1>
         ```
 
-        Înlocuiește `<storage_name>` cu numele contului de stocare și `<key1>` cu valoarea `key1` pe care ai copiat-o în pasul anterior.
+        Înlocuiți `<storage_name>` cu numele contului de stocare, iar `<key1>` cu valoarea lui `key1` pe care ați copiat-o la pasul anterior.
 
-        Aceasta va lista toate blob-urile din container:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -407,7 +409,7 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Descarcă unul dintre blob-uri folosind următoarea comandă:
+    1. Descărcați unul dintre bloburi folosind următoarea comandă:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -417,54 +419,58 @@ Datele vor fi salvate ca un blob JSON cu următorul format:
                                  --file <file_name>
         ```
 
-        Înlocuiește `<storage_name>` cu numele contului de stocare și `<key1>` cu valoarea `key1` pe care ai copiat-o în pasul anterior.
+        Înlocuiți `<storage_name>` cu numele contului de stocare, iar `<key1>` cu valoarea lui `key1` pe care ați copiat-o la pasul anterior.
 
-        Înlocuiește `<blob_name>` cu numele complet din coloana `Name` a output-ului din pasul anterior, inclusiv numele folderului. Înlocuiește `<file_name>` cu numele unui fișier local pentru a salva blob-ul.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Odată descărcat, poți deschide fișierul JSON în VS Code și vei vedea blob-ul conținând detaliile locației GPS:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Sarcină - implementează aplicația Functions în cloud
+### Sarcină - implementați aplicația Functions în cloud
 
-Acum că aplicația ta Functions funcționează, o poți implementa în cloud.
+Acum că aplicația Function funcționează, o puteți implementa în cloud.
 
-1. Creează o nouă aplicație Azure Functions, folosind contul de stocare pe care l-ai creat mai devreme. Denumește-o ceva de genul `gps-sensor-` și adaugă un identificator unic la final, cum ar fi câteva cuvinte aleatorii sau numele tău.
+1. Creați o aplicație Azure Functions nouă, folosind contul de stocare creat anterior. Dați-i un nume precum `gps-sensor-` și adăugați la sfârșit un identificator unic, cum ar fi câteva cuvinte alese la întâmplare sau numele dvs.
 
-    > ⚠️ Poți consulta [instrucțiunile pentru crearea unei aplicații Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) dacă este necesar.
+    > ⚠️ Dacă este necesar, puteți consulta [instrucțiunile pentru crearea unei aplicații Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) .
 
-1. Încarcă valorile `IOT_HUB_CONNECTION_STRING` și `STORAGE_CONNECTION_STRING` în Setările Aplicației.
+1. Încărcați valorile `IOT_HUB_CONNECTION_STRING` și `STORAGE_CONNECTION_STRING` în Application Settings
 
-    > ⚠️ Poți consulta [instrucțiunile pentru încărcarea Setărilor Aplicației din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) dacă este necesar.
+    > ⚠️ Dacă este necesar, puteți consulta [instrucțiunile pentru încărcarea Application Settings din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) .
 
-1. Implementează aplicația Functions locală în cloud.
-> ⚠️ Puteți consulta [instrucțiunile pentru a implementa aplicația Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) dacă este necesar.
+1. Implementați aplicația Functions locală în cloud.
+
+    > ⚠️ Dacă este necesar, puteți consulta [instrucțiunile pentru implementarea aplicației Functions din proiectul 2, lecția 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) .
+
 ---
 
 ## 🚀 Provocare
 
-Datele GPS nu sunt perfect precise, iar locațiile detectate pot fi deplasate cu câțiva metri, dacă nu mai mult, mai ales în tuneluri și zone cu clădiri înalte.
+Datele GPS nu sunt perfect precise, iar locațiile detectate pot avea o abatere de câțiva metri sau chiar mai mult, în special în tuneluri și în zonele cu clădiri înalte.
 
-Gândește-te cum ar putea navigația prin satelit să depășească această problemă? Ce date are sistemul tău de navigație prin satelit care i-ar permite să facă predicții mai bune despre locația ta?
+Gândiți-vă cum ar putea navigația prin satelit să depășească această problemă. Ce date are sistemul dvs. de navigație prin satelit care i-ar permite să facă predicții mai bune despre locația dvs.?
 
-## Test de verificare după curs
+## Chestionar de după lecție
 
-[Test de verificare după curs](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+[Chestionar de după lecție](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Recapitulare & Studiu individual
+## Recapitulare și studiu individual
 
-* Citește despre date structurate pe [pagina despre modelul de date de pe Wikipedia](https://wikipedia.org/wiki/Data_model)
-* Citește despre date semi-structurate pe [pagina despre date semi-structurate de pe Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
-* Citește despre date nestructurate pe [pagina despre date nestructurate de pe Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Află mai multe despre Azure Storage și diferitele tipuri de stocare în [documentația Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Citiți despre datele structurate pe pagina [Model de date de pe Wikipedia](https://wikipedia.org/wiki/Data_model)
+* Citiți despre datele semistructurate pe pagina [Date semistructurate de pe Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
+* Citiți despre datele nestructurate pe pagina [Date nestructurate de pe Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
+* Citiți mai multe despre Azure Storage și diferitele tipuri de stocare în [documentația Azure Storage](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Temă
 
-[Investighează legăturile funcțiilor](assignment.md)
+[Investigați legările funcțiilor](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

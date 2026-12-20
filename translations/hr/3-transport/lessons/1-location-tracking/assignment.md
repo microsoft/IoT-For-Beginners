@@ -2,19 +2,21 @@
 
 ## Upute
 
-NMEA rečenice koje dolaze s vašeg GPS senzora sadrže i druge podatke osim lokacije. Istražite dodatne podatke i iskoristite ih u svom IoT uređaju.
+NMEA rečenice koje dolaze s vašeg GPS senzora sadrže i druge podatke, osim lokacije. Istražite dodatne podatke i upotrijebite ih u svojem IoT uređaju.
 
-Na primjer - možete li dobiti trenutni datum i vrijeme? Ako koristite mikrokontroler, možete li postaviti sat koristeći GPS podatke na isti način kao što ste ga postavili koristeći NTP signale u prethodnom projektu? Možete li dobiti nadmorsku visinu (vašu visinu iznad razine mora) ili trenutnu brzinu?
+Na primjer – možete li dohvatiti trenutačni datum i vrijeme? Ako upotrebljavate mikrokontroler, možete li postaviti sat pomoću GPS podataka na isti način na koji ste ga postavili pomoću NTP signala u prethodnom projektu? Možete li dohvatiti nadmorsku visinu (svoju visinu iznad razine mora), ili svoju trenutačnu brzinu?
 
-Ako koristite virtualni IoT uređaj, neke od ovih podataka možete dobiti slanjem NMEA rečenica generiranih pomoću alata [nmeagen.org](https://www.nmeagen.org).
+Ako upotrebljavate virtualni IoT uređaj, neke od tih podataka možete dobiti slanjem NMEA rečenica generiranih pomoću alata [nmeagen.org](https://www.nmeagen.org).
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | --------- | --------------- | -------------------- |
-| Dobivanje više GPS podataka | Uspijeva dobiti i koristiti više GPS podataka, bilo kao telemetriju ili za postavljanje IoT uređaja | Uspijeva dobiti više GPS podataka, ali ih ne može koristiti | Ne uspijeva dobiti više GPS podataka |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebna poboljšanja |
+| -------- | --------- | -------- | ----------------- |
+| Dohvatiti više GPS podataka | Može dohvatiti i upotrebljavati više GPS podataka, bilo kao telemetriju ili za konfiguriranje IoT uređaja | Može dohvatiti više GPS podataka, ali ih ne može upotrijebiti | Ne može dohvatiti više GPS podataka |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakve nesporazume ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

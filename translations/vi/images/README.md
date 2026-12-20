@@ -1,10 +1,10 @@
 # Hình ảnh
 
-Một số sơ đồ sử dụng biểu tượng từ [Noun Project](https://thenounproject.com). Tên người tạo và thông tin ghi công được liệt kê trong [Ghi nhận nguồn ảnh](../attributions.md). Không có thư mục riêng `icons` trong kho lưu trữ này; hãy dùng tài liệu hiện có [Diagrams.sketch](../../../images/Diagrams.sketch) làm điểm khởi đầu để hình ảnh nhất quán, đồng thời giữ nguyên thông tin ghi công bắt buộc khi sử dụng lại biểu tượng.
+Một số sơ đồ sử dụng biểu tượng từ [Noun Project](https://thenounproject.com). Tên tác giả và thông tin ghi công được liệt kê trong [Thông tin ghi công hình ảnh](../attributions.md). Không có thư mục `icons` riêng trong kho lưu trữ này; hãy dùng tài liệu hiện có [Diagrams.sketch](../../../images/Diagrams.sketch) làm điểm khởi đầu để tạo hình ảnh nhất quán và giữ nguyên thông tin ghi công bắt buộc khi sử dụng lại biểu tượng.
 
-Tệp [Diagrams.sketch](../../../images/Diagrams.sketch) là một tài liệu [Sketch](https://www.sketch.com) chứa tất cả sơ đồ được sử dụng trong các bài học và dự án. Nếu bạn tham gia dịch thuật, vui lòng dịch cả những sơ đồ này bằng cách sao chép và cập nhật tài liệu, hoặc gửi danh sách các từ cần dịch trong một issue trên GitHub.
+Tệp [Diagrams.sketch](../../../images/Diagrams.sketch) là một tài liệu [Sketch](https://www.sketch.com) chứa tất cả sơ đồ được sử dụng trong các bài học và dự án. Nếu tham gia dịch thuật, vui lòng dịch cả các sơ đồ này bằng cách sao chép và cập nhật tài liệu, hoặc gửi danh sách các từ cần dịch dưới dạng một issue trên GitHub.
 
-Các hình ảnh còn lại được sử dụng xuyên suốt các bài học và dự án.
+Các hình ảnh còn lại được sử dụng trong các bài học và dự án.
 
 ---
 

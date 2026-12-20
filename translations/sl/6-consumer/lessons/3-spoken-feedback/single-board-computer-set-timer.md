@@ -1,32 +1,32 @@
-# Nastavite časovnik - Virtualna IoT strojna oprema in Raspberry Pi
+# Nastavitev časovnika – navidezna strojna oprema IoT in Raspberry Pi
 
-V tem delu lekcije boste poklicali svojo strežniško kodo, da razumete govor, in nastavili časovnik na svoji virtualni IoT napravi ali Raspberry Pi glede na rezultate.
+V tem delu lekcije boste poklicali svojo brezstrežniško kodo, da bo prepoznala govor, in na podlagi rezultatov nastavili časovnik v navidezni napravi IoT ali na Raspberry Pi.
 
-## Nastavite časovnik
+## Nastavitev časovnika
 
-Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati vaši strežniški kodi, da ga obdela LUIS, ki vrne število sekund za časovnik. To število sekund lahko uporabite za nastavitev časovnika.
+Besedilo, ki ga vrne pretvorba govora v besedilo, je treba poslati vaši brezstrežniški kodi, da ga obdela LUIS in vrne število sekund za časovnik. To število sekund lahko uporabite za nastavitev časovnika.
 
-Časovnike lahko nastavite z uporabo razreda Python `threading.Timer`. Ta razred sprejme čas zakasnitve in funkcijo, ki se izvede po preteku zakasnitve.
+Časovnike lahko nastavite z uporabo Pythonovega `threading.Timer` razreda. Ta razred sprejme časovni zamik in funkcijo, ki se izvede po preteku tega časa.
 
-### Naloga - pošljite besedilo strežniški funkciji
+### Naloga – pošiljanje besedila brezstrežniški funkciji
 
-1. Odprite projekt `smart-timer` v VS Code in se prepričajte, da je virtualno okolje naloženo v terminalu, če uporabljate virtualno IoT napravo.
+1. Odprite `smart-timer` projekt v VS Code in se prepričajte, da je v terminalu naloženo navidezno okolje, če uporabljate navidezno napravo IoT.
 
-1. Nad funkcijo `process_text` deklarirajte funkcijo z imenom `get_timer_time`, ki bo poklicala REST končno točko, ki ste jo ustvarili:
+1. Nad `process_text` funkcijo deklarirajte funkcijo z imenom `get_timer_time` za klic končne točke REST, ki ste jo ustvarili:
 
     ```python
     def get_timer_time(text):
     ```
 
-1. Dodajte naslednjo kodo tej funkciji, da definirate URL, ki ga je treba poklicati:
+1. Tej funkciji dodajte naslednjo kodo, da določite URL, ki ga želite poklicati:
 
     ```python
     url = '<URL>'
     ```
 
-    Zamenjajte `<URL>` z URL-jem vaše REST končne točke, ki ste jo zgradili v prejšnji lekciji, bodisi na svojem računalniku bodisi v oblaku.
+    Zamenjajte `<URL>` z URL-jem končne točke REST, ki ste jo ustvarili v prejšnji lekciji, bodisi v računalniku bodisi v oblaku.
 
-1. Dodajte naslednjo kodo, da nastavite besedilo kot lastnost, ki se pošlje kot JSON v klic:
+1. Dodajte naslednjo kodo, da nastavite besedilo kot lastnost, posredovano klicu v obliki JSON:
 
     ```python
     body = {
@@ -36,7 +36,7 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
     response = requests.post(url, json=body)
     ```
 
-1. Pod tem pridobite `seconds` iz odzivnega paketa, pri čemer vrnite 0, če je klic spodletel:
+1. Pod tem pridobite `seconds` iz koristnega tovora odgovora in vrnite 0, če klic ni uspel:
 
     ```python
     if response.status_code != 200:
@@ -46,24 +46,24 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
     return payload['seconds']
     ```
 
-    Uspešni HTTP klici vrnejo statusno kodo v območju 200, vaša strežniška koda pa vrne 200, če je bilo besedilo obdelano in prepoznano kot namen za nastavitev časovnika.
+    Uspešni klici HTTP vrnejo statusno kodo iz območja 200, vaša brezstrežniška koda pa vrne 200, če je bilo besedilo obdelano in prepoznano kot namen nastavitve časovnika.
 
-### Naloga - nastavite časovnik v ozadju
+### Naloga – nastavitev časovnika v niti v ozadju
 
-1. Na vrhu datoteke dodajte naslednjo uvozno izjavo, da uvozite knjižnico Python `threading`:
+1. Na vrh datoteke dodajte naslednji stavek za uvoz knjižnice Python threading:
 
     ```python
     import threading
     ```
 
-1. Nad funkcijo `process_text` dodajte funkcijo za izgovor odgovora. Za zdaj bo ta funkcija samo pisala v konzolo, kasneje v tej lekciji pa bo izgovarjala besedilo.
+1. Nad `process_text` funkcijo dodajte funkcijo, ki izgovori odgovor. Za zdaj bo ta samo zapisala besedilo v konzolo, pozneje v tej lekciji pa ga bo izgovorila.
 
     ```python
     def say(text):
         print(text)
     ```
 
-1. Pod to funkcijo dodajte funkcijo, ki jo bo poklical časovnik, da naznani, da je časovnik končan:
+1. Pod tem dodajte funkcijo, ki jo bo časovnik poklical, da sporoči, da se je čas iztekel:
 
     ```python
     def announce_timer(minutes, seconds):
@@ -76,9 +76,9 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
         say(announcement)
     ```
 
-    Ta funkcija sprejme število minut in sekund za časovnik ter sestavi stavek, ki pove, da je časovnik končan. Preveri število minut in sekund ter vključi vsako časovno enoto le, če ima vrednost. Na primer, če je število minut 0, so v sporočilu vključene samo sekunde. Ta stavek se nato pošlje funkciji `say`.
+    Ta funkcija sprejme število minut in sekund za časovnik ter sestavi stavek, ki sporoča, da se je čas iztekel. Preveri število minut in sekund ter vključi samo časovne enote, ki imajo vrednost. Če je na primer število minut 0, sporočilo vsebuje samo sekunde. Ta stavek se nato pošlje funkciji `say` .
 
-1. Pod to funkcijo dodajte naslednjo funkcijo `create_timer`, da ustvarite časovnik:
+1. Pod tem dodajte naslednjo `create_timer` funkcijo za ustvarjanje časovnika:
 
     ```python
     def create_timer(total_seconds):
@@ -86,9 +86,9 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
         threading.Timer(total_seconds, announce_timer, args=[minutes, seconds]).start()
     ```
 
-    Ta funkcija sprejme skupno število sekund za časovnik, ki bo poslano v ukazu, in ga pretvori v minute in sekunde. Nato ustvari in zažene objekt časovnika z uporabo skupnega števila sekund, pri čemer posreduje funkcijo `announce_timer` in seznam, ki vsebuje minute in sekunde. Ko časovnik poteče, bo poklical funkcijo `announce_timer` in posredoval vsebino tega seznama kot parametre - tako bo prvi element na seznamu posredovan kot parameter `minutes`, drugi element pa kot parameter `seconds`.
+    Ta funkcija sprejme skupno število sekund za časovnik, ki bo poslano v ukazu, in ga pretvori v minute in sekunde. Nato ustvari in zažene objekt časovnika, pri čemer uporabi skupno število sekund in posreduje `announce_timer` funkcijo ter seznam z minutami in sekundami. Ko se čas izteče, pokliče funkcijo `announce_timer` in vsebino tega seznama posreduje kot parametre – tako se prvi element seznama posreduje kot parameter `minutes` , drugi element pa kot parameter `seconds` .
 
-1. Na konec funkcije `create_timer` dodajte nekaj kode za sestavo sporočila, ki ga bo uporabnik slišal, da naznani začetek časovnika:
+1. Na konec funkcije `create_timer` dodajte kodo za sestavljanje sporočila, ki ga boste izgovorili uporabniku in ga obvestili, da se časovnik začenja:
 
     ```python
     announcement = ''
@@ -100,9 +100,9 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
     say(announcement)
     ```
 
-    Tudi tukaj je vključena le časovna enota, ki ima vrednost. Ta stavek se nato pošlje funkciji `say`.
+    Tudi tukaj je vključena samo časovna enota, ki ima vrednost. Ta stavek se nato pošlje funkciji `say` .
 
-1. Na konec funkcije `process_text` dodajte naslednje, da pridobite čas za časovnik iz besedila in nato ustvarite časovnik:
+1. Na konec funkcije `process_text` dodajte naslednjo kodo, da iz besedila pridobite čas za časovnik in ga nato ustvarite:
 
     ```python
     seconds = get_timer_time(text)
@@ -110,9 +110,9 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
         create_timer(seconds)
     ```
 
-    Časovnik se ustvari le, če je število sekund večje od 0.
+    Časovnik se ustvari samo, če je število sekund večje od 0.
 
-1. Zaženite aplikacijo in se prepričajte, da aplikacija funkcij prav tako deluje. Nastavite nekaj časovnikov, in izpis bo pokazal, da je časovnik nastavljen, nato pa bo pokazal, kdaj poteče:
+1. Zaženite aplikacijo in se prepričajte, da deluje tudi aplikacija funkcije. Nastavite nekaj časovnikov; izpis bo prikazal, da so nastavljeni, nato pa še, kdaj se njihov čas izteče:
 
     ```output
     pi@raspberrypi:~/smart-timer $ python3 app.py 
@@ -121,11 +121,13 @@ Besedilo, ki ga dobite iz klica za pretvorbo govora v besedilo, je treba poslati
     Times up on your 2 minute 27 second timer.
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) ali [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device).
+> 💁 To kodo najdete v mapi [code-timer/pi](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/pi) ali [code-timer/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-timer/virtual-iot-device) .
 
-😀 Vaš program za časovnik je bil uspešen!
+😀 Vaš program za časovnik je uspešno deloval!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem maternem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitne nesporazume ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,10 +1,10 @@
 # Tạo máy ảo chạy IoT Edge
 
-Trong Azure, bạn có thể tạo một máy ảo - một máy tính trên đám mây mà bạn có thể cấu hình theo ý muốn và chạy phần mềm của riêng mình trên đó.
+Trong Azure, bạn có thể tạo một máy ảo — một máy tính trên đám mây mà bạn có thể cấu hình theo bất kỳ cách nào mình muốn và chạy phần mềm của riêng mình trên đó.
 
-> 💁 Bạn có thể đọc thêm về máy ảo trên [trang Wikipedia về Máy ảo](https://wikipedia.org/wiki/Virtual_machine).
+> 💁 Bạn có thể đọc thêm về máy ảo trên [trang Máy ảo trên Wikipedia](https://wikipedia.org/wiki/Virtual_machine).
 
-## Nhiệm vụ - Thiết lập máy ảo IoT Edge
+## Bài tập - Thiết lập máy ảo IoT Edge
 
 1. Chạy lệnh sau để tạo một máy ảo đã được cài đặt sẵn Azure IoT Edge:
 
@@ -19,19 +19,19 @@ Trong Azure, bạn có thể tạo một máy ảo - một máy tính trên đá
                 --parameters adminPasswordOrKey="<password>"
     ```
 
-    Thay thế `<vm_name>` bằng tên cho máy ảo này. Tên này cần phải là duy nhất trên toàn cầu, vì vậy hãy sử dụng một cái gì đó như `fruit-quality-detector-vm-` kèm theo tên của bạn hoặc một giá trị khác ở cuối.
+    Thay `<vm_name>` bằng tên cho máy ảo này. Tên này phải là duy nhất trên toàn cầu, vì vậy hãy dùng một tên như `fruit-quality-detector-vm-` và thêm tên của bạn hoặc một giá trị khác vào cuối.
 
-    Thay thế `<username>` và `<password>` bằng tên người dùng và mật khẩu để đăng nhập vào máy ảo. Những thông tin này cần phải tương đối an toàn, vì vậy bạn không thể sử dụng admin/password.
+    Replace `<username>` and `<password>` with a username and password to use to log in to the VM. These need to be relatively secure, so you can't use admin/password.
 
-    Thay thế `<connection_string>` bằng chuỗi kết nối của thiết bị IoT Edge `fruit-quality-detector-edge` của bạn.
+    Replace `<connection_string>` with the connection string of your `fruit-quality-detector-edge` IoT Edge device.
 
-    Lệnh này sẽ tạo một máy ảo được cấu hình là máy ảo loại `DS1 v2`. Các loại này cho biết mức độ mạnh mẽ của máy, và do đó chi phí của nó. Máy ảo này có 1 CPU và 3.5GB RAM.
+    This will create a VM configured as a `DS1 v2` virtual machine. These categories indicate how powerful the machine is, and therefor how much it costs. This VM has 1 CPU and 3.5GB of RAM.
 
-    > 💰 Bạn có thể xem giá hiện tại của các máy ảo này trên [hướng dẫn giá máy ảo Azure](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
+    > 💰 You can see the current pricing of these VMs on the [Azure Virtual Machine pricing guide](https://azure.microsoft.com/pricing/details/virtual-machines/linux/?WT.mc_id=academic-17441-jabenn)
 
-    Sau khi máy ảo được tạo, runtime IoT Edge sẽ được cài đặt tự động và cấu hình để kết nối với IoT Hub của bạn dưới dạng thiết bị `fruit-quality-detector-edge`.
+    Once the VM has been created, the IoT Edge runtime will be installed automatically, and configured you connect to your IoT Hub as your `fruit-quality-detector-edge` device.
 
-1. Bạn sẽ cần địa chỉ IP hoặc tên DNS của máy ảo để gọi trình phân loại hình ảnh từ đó. Chạy lệnh sau để lấy thông tin này:
+1. Bạn cần địa chỉ IP hoặc tên DNS của máy ảo để gọi bộ phân loại hình ảnh từ máy đó. Chạy lệnh sau để lấy thông tin này:
 
     ```sh
     az vm list --resource-group fruit-quality-detector \
@@ -39,11 +39,11 @@ Trong Azure, bạn có thể tạo một máy ảo - một máy tính trên đá
                --show-details
     ```
 
-    Sao chép giá trị của trường `PublicIps` hoặc trường `Fqdns`.
+    Sao chép một trong hai giá trị sau: `PublicIps` trường `Fqdns` hoặc trường
 
-1. Máy ảo tốn tiền. Tại thời điểm viết bài, một máy DS1 VM có giá khoảng $0.06 mỗi giờ. Để giảm chi phí, bạn nên tắt máy ảo khi không sử dụng và xóa nó khi hoàn thành dự án này.
+1. Máy ảo có tính phí. Tại thời điểm viết tài liệu này, một máy ảo DS1 có giá khoảng $0,06 mỗi giờ. Để giảm chi phí, bạn nên tắt máy ảo khi không sử dụng và xóa máy khi hoàn thành dự án này.
 
-    Bạn có thể cấu hình máy ảo của mình để tự động tắt vào một thời điểm nhất định mỗi ngày. Điều này có nghĩa là nếu bạn quên tắt máy, bạn sẽ không bị tính phí nhiều hơn thời gian cho đến khi máy tự động tắt. Sử dụng lệnh sau để thiết lập:
+    Bạn có thể cấu hình máy ảo tự động tắt vào một thời điểm nhất định mỗi ngày. Như vậy, nếu quên tắt máy, bạn sẽ không bị tính phí quá thời gian cho đến lúc tự động tắt. Dùng lệnh sau để thiết lập:
 
     ```sh
     az vm auto-shutdown --resource-group fruit-quality-detector \
@@ -51,20 +51,20 @@ Trong Azure, bạn có thể tạo một máy ảo - một máy tính trên đá
                         --time <shutdown_time_utc>
     ```
 
-    Thay thế `<vm_name>` bằng tên của máy ảo của bạn.
+    Thay `<vm_name>` bằng tên máy ảo của bạn.
 
-    Thay thế `<shutdown_time_utc>` bằng thời gian UTC mà bạn muốn máy ảo tắt, sử dụng 4 chữ số dưới dạng HHMM. Ví dụ, nếu bạn muốn tắt vào nửa đêm UTC, bạn sẽ đặt giá trị này là `0000`. Đối với 7:30PM ở bờ Tây Hoa Kỳ, bạn sẽ sử dụng 0230 (7:30PM ở bờ Tây Hoa Kỳ là 2:30AM UTC).
+    Replace `<shutdown_time_utc>` with the UTC time that you want the VM to shut down using 4 digits as HHMM. For example, if you want to shutdown at midnight UTC, you would set this to `0000`. For 7:30PM on the west coast of the USA, you would use 0230 (7:30PM on the US west coast is 2:30AM UTC).
 
-1. Trình phân loại hình ảnh của bạn sẽ chạy trên thiết bị edge này, lắng nghe trên cổng 80 (cổng HTTP tiêu chuẩn). Theo mặc định, các máy ảo có các cổng inbound bị chặn, vì vậy bạn sẽ cần mở cổng 80. Các cổng được mở trên các nhóm bảo mật mạng, vì vậy trước tiên bạn cần biết tên của nhóm bảo mật mạng cho máy ảo của mình, mà bạn có thể tìm thấy bằng lệnh sau:
+1. Bộ phân loại hình ảnh sẽ chạy trên thiết bị biên này và lắng nghe trên cổng 80 (là cổng HTTP tiêu chuẩn). Theo mặc định, các cổng đến của máy ảo đều bị chặn, vì vậy bạn cần bật cổng 80. Các cổng được bật trong nhóm bảo mật mạng, do đó trước tiên bạn cần biết tên nhóm bảo mật mạng của máy ảo. Bạn có thể tìm tên này bằng lệnh sau:
 
     ```sh
     az network nsg list --resource-group fruit-quality-detector \
                         --output table
     ```
 
-    Sao chép giá trị của trường `Name`.
+    Sao chép giá trị của trường `Name` .
 
-1. Chạy lệnh sau để thêm một quy tắc mở cổng 80 cho nhóm bảo mật mạng:
+1. Chạy lệnh sau để thêm quy tắc mở cổng 80 trong nhóm bảo mật mạng:
 
     ```sh
     az network nsg rule create \
@@ -76,31 +76,33 @@ Trong Azure, bạn có thể tạo một máy ảo - một máy tính trên đá
                         --nsg-name <nsg name>
     ```
 
-    Thay thế `<nsg name>` bằng tên nhóm bảo mật mạng từ bước trước.
+    Thay `<nsg name>` bằng tên nhóm bảo mật mạng từ bước trước.
 
-### Nhiệm vụ - quản lý máy ảo để giảm chi phí
+### Bài tập - Quản lý máy ảo để giảm chi phí
 
-1. Khi bạn không sử dụng máy ảo của mình, bạn nên tắt nó. Để tắt máy ảo, sử dụng lệnh sau:
+1. Khi không sử dụng máy ảo, bạn nên tắt máy. Để tắt máy ảo, hãy dùng lệnh sau:
 
     ```sh
     az vm deallocate --resource-group fruit-quality-detector \
                      --name <vm_name>
     ```
 
-    Thay thế `<vm_name>` bằng tên của máy ảo của bạn.
+    Thay `<vm_name>` bằng tên máy ảo của bạn.
 
-    > 💁 Có một lệnh `az vm stop` sẽ dừng máy ảo, nhưng nó vẫn giữ máy tính được phân bổ cho bạn, vì vậy bạn vẫn phải trả phí như thể nó vẫn đang chạy.
+    > 💁 There is an `az vm stop` command which will stop the VM, but it keeps the computer allocated to you, so you still pay as if it was still running.
 
-1. Để khởi động lại máy ảo, sử dụng lệnh sau:
+1. Để khởi động lại máy ảo, hãy dùng lệnh sau:
 
     ```sh
     az vm start --resource-group fruit-quality-detector \
                 --name <vm_name>
     ```
 
-    Thay thế `<vm_name>` bằng tên của máy ảo của bạn.
+    Thay `<vm_name>` bằng tên máy ảo của bạn.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Dodavanje ručne kontrole releja
+# Dodajte ručno upravljanje relejem
 
 ## Upute
 
-Serverless kod može se pokrenuti na različite načine, uključujući HTTP zahtjeve. Možete koristiti HTTP okidače kako biste dodali ručno upravljanje relejem, omogućujući nekome da uključi ili isključi relej putem web zahtjeva.
+Kod bez poslužitelja mogu pokrenuti mnoge različite stvari, uključujući HTTP zahtjeve. Okidače HTTP-a možete upotrijebiti za dodavanje ručnog premošćivanja upravljanja relejem, čime se nekome omogućuje uključivanje ili isključivanje releja putem web-zahtjeva.
 
-Za ovaj zadatak trebate dodati dva HTTP okidača u svoju Functions App aplikaciju kako biste uključili i isključili relej, koristeći ono što ste naučili u ovoj lekciji za slanje naredbi uređaju.
+Za ovaj zadatak trebate dodati dva okidača HTTP-a u svoju aplikaciju Functions kako biste uključivali i isključivali relej. Ponovno upotrijebite ono što ste naučili u ovoj lekciji za slanje naredbi uređaju.
 
-Neki savjeti:
+Nekoliko natuknica:
 
-* Možete dodati HTTP okidač u svoju postojeću Functions App aplikaciju pomoću sljedeće naredbe:
+* U postojeću aplikaciju Functions možete dodati okidač HTTP-a sljedećom naredbom:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Zamijenite `<trigger name>` imenom za vaš HTTP okidač. Koristite nešto poput `relay_on` i `relay_off`.
+    Zamijenite `<trigger name>` nazivom okidača HTTP-a. Upotrijebite nešto poput `relay_on` i `relay_off`
 
-* HTTP okidači mogu imati kontrolu pristupa. Prema zadanim postavkama, zahtijevaju API ključ specifičan za funkciju koji se mora proslijediti s URL-om kako bi se pokrenuli. Za ovaj zadatak možete ukloniti ovo ograničenje kako bi svatko mogao pokrenuti funkciju. Da biste to učinili, ažurirajte postavku `authLevel` u datoteci `function.json` za HTTP okidače na sljedeće:
+* Okidači HTTP-a mogu imati kontrolu pristupa. Prema zadanim postavkama zahtijevaju API ključ specifičan za funkciju koji se prosljeđuje uz URL radi pokretanja. Za ovaj zadatak možete ukloniti ovo ograničenje kako bi bilo tko mogao pokrenuti funkciju. Da biste to učinili, ažurirajte `authLevel` postavku u `function.json` datoteci za okidače HTTP-a na sljedeću vrijednost:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Više o ovoj kontroli pristupa možete pročitati u [dokumentaciji o pristupnim ključevima funkcija](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Više o ovoj kontroli pristupa možete pročitati u dokumentaciji [o pristupnim ključevima funkcije](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* HTTP okidači prema zadanim postavkama podržavaju GET i POST zahtjeve. To znači da ih možete pozvati pomoću svog web preglednika - web preglednici šalju GET zahtjeve.
+* Okidači HTTP-a prema zadanim postavkama podržavaju GET i POST zahtjeve. To znači da ih možete pozivati pomoću web-preglednika – web-preglednici šalju GET zahtjeve.
 
-    Kada pokrenete svoju Functions App aplikaciju lokalno, vidjet ćete URL okidača:
+    Kada lokalno pokrenete aplikaciju Functions, vidjet ćete URL okidača:
 
     ```output
     Functions:
@@ -38,24 +38,26 @@ Neki savjeti:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Zalijepite URL u svoj preglednik i pritisnite `return`, ili `Ctrl+kliknite` (`Cmd+kliknite` na macOS-u) na poveznicu u terminalskom prozoru u VS Code-u kako biste je otvorili u svom zadanom pregledniku. Ovo će pokrenuti okidač.
+    Zalijepite URL u preglednik i pritisnite `return`ili `Ctrl+click` (`Cmd+click` na macOS-u) vezu u prozoru terminala u VS Codeu da biste je otvorili u zadanom pregledniku. Time ćete pokrenuti okidač.
 
-    > 💁 Primijetite da URL sadrži `/api` - HTTP okidači su prema zadanim postavkama u `api` poddomeni.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Kada implementirate Functions App aplikaciju, URL HTTP okidača bit će:
+* Kada implementirate aplikaciju Functions, URL okidača HTTP-a bit će:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Gdje je `<functions app name>` naziv vaše Functions App aplikacije, a `<trigger name>` naziv vašeg okidača.
+    Gdje `<functions app name>` je naziv vaše aplikacije Functions, a `<trigger name>` je naziv vašeg okidača.
 
-## Rubrika
+## Kriteriji ocjenjivanja
 
-| Kriterij | Izvrsno | Zadovoljavajuće | Potrebno poboljšanje |
-| -------- | -------- | --------------- | -------------------- |
-| Kreiranje HTTP okidača | Kreirana su 2 okidača za uključivanje i isključivanje releja s odgovarajućim imenima | Kreiran je jedan okidač s odgovarajućim imenom | Nije bilo moguće kreirati nijedan okidač |
-| Upravljanje relejem putem HTTP okidača | Uspješno povezani oba okidača s IoT Hub-om i pravilno upravljanje relejem | Uspješno povezan jedan okidač s IoT Hub-om i pravilno upravljanje relejem | Nije bilo moguće povezati okidače s IoT Hub-om |
+| Kriteriji | Izvrsno | Zadovoljavajuće | Potrebna poboljšanja |
+| -------- | --------- | -------- | ----------------- |
+| Stvoriti okidače HTTP-a | Stvorena su 2 okidača za uključivanje i isključivanje releja, s odgovarajućim nazivima | Stvoren je jedan okidač s odgovarajućim nazivom | Nije uspio stvoriti nijedan okidač |
+| Upravljati relejem putem okidača HTTP-a | Uspio je povezati oba okidača s IoT Hubom i pravilno upravljati relejem | Uspio je povezati jedan okidač s IoT Hubom i pravilno upravljati relejem | Nije uspio povezati okidače s IoT Hubom |
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za ključne informacije preporučuje se profesionalni prijevod od strane čovjeka. Ne preuzimamo odgovornost za nesporazume ili pogrešna tumačenja koja mogu proizaći iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

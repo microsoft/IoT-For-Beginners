@@ -1,58 +1,58 @@
-# Mikrofonunuzu ve Hoparlörlerinizi Yapılandırma - Raspberry Pi
+# Mikrofonunuzu ve hoparlörlerinizi yapılandırın - Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi'nize bir mikrofon ve hoparlör ekleyeceksiniz.
+Dersin bu bölümünde Raspberry Pi'nize bir mikrofon ve hoparlör ekleyeceksiniz.
 
 ## Donanım
 
-Raspberry Pi bir mikrofona ihtiyaç duyar.
+Raspberry Pi'nin bir mikrofona ihtiyacı vardır.
 
-Pi'nin dahili bir mikrofonu yoktur, bu yüzden harici bir mikrofon eklemeniz gerekecek. Bunu yapmanın birkaç yolu vardır:
+Pi'de yerleşik bir mikrofon yoktur; harici bir mikrofon eklemeniz gerekir. Bunu yapmanın birkaç yolu vardır:
 
 * USB mikrofon
 * USB kulaklık
-* USB hepsi bir arada hoparlörlü telefon
-* USB ses adaptörü ve 3.5mm jaklı mikrofon
+* Hepsi bir arada USB hoparlörlü telefon
+* 3,5 mm jaklı USB ses adaptörü ve mikrofon
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth mikrofonlar Raspberry Pi'de tamamen desteklenmez, bu yüzden bir Bluetooth mikrofon veya kulaklık kullanıyorsanız, eşleştirme veya ses kaydı konusunda sorun yaşayabilirsiniz.
+> 💁 Bluetooth mikrofonların tümü Raspberry Pi'de desteklenmez. Bu nedenle Bluetooth mikrofonunuz veya kulaklığınız varsa eşleştirme ya da ses yakalama konusunda sorun yaşayabilirsiniz.
 
-Raspberry Pi'ler 3.5mm kulaklık jakı ile gelir. Bunu kulaklık, kulaklık seti veya hoparlör bağlamak için kullanabilirsiniz. Ayrıca hoparlörleri şu yöntemlerle ekleyebilirsiniz:
+Raspberry Pi'lerde 3,5 mm kulaklık jakı bulunur. Kulaklık, mikrofonlu kulaklık veya hoparlör bağlamak için bunu kullanabilirsiniz. Ayrıca şu yollarla hoparlör ekleyebilirsiniz:
 
-* HDMI ses çıkışı ile bir monitör veya TV
+* Monitör veya TV üzerinden HDMI sesi
 * USB hoparlörler
 * USB kulaklık
-* USB hepsi bir arada hoparlörlü telefon
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) ile bir hoparlör bağlayarak, ya 3.5mm jak üzerinden ya da JST portu üzerinden
+* Hepsi bir arada USB hoparlörlü telefon
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) 3,5 mm jaka veya JST bağlantı noktasına bağlanmış bir hoparlörle
 
-## Mikrofon ve Hoparlörleri Bağlama ve Yapılandırma
+## Mikrofonu ve hoparlörleri bağlayıp yapılandırın
 
-Mikrofon ve hoparlörlerin bağlanması ve yapılandırılması gerekmektedir.
+Mikrofonun ve hoparlörlerin bağlanması ve yapılandırılması gerekir.
 
-### Görev - Mikrofonu bağlama ve yapılandırma
+### Görev - mikrofonu bağlama ve yapılandırma
 
-1. Mikrofonu uygun yöntemle bağlayın. Örneğin, USB portlarından biri üzerinden bağlayabilirsiniz.
+1. Uygun yöntemi kullanarak mikrofonu bağlayın. Örneğin, USB bağlantı noktalarından birine takın.
 
-1. Eğer ReSpeaker 2-Mics Pi HAT kullanıyorsanız, Grove tabanlı hattı çıkarabilir ve yerine ReSpeaker hattını takabilirsiniz.
+1. ReSpeaker 2-Mics Pi HAT kullanıyorsanız Grove base hat'i çıkarıp yerine ReSpeaker hat'i takabilirsiniz.
 
-    ![ReSpeaker hattı takılı bir Raspberry Pi](../../../../../translated_images/tr/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![ReSpeaker hat takılı bir Raspberry Pi](../../../../../translated_images/tr/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Bu dersin ilerleyen bölümlerinde bir Grove düğmesine ihtiyacınız olacak, ancak bu hattın içine bir düğme yerleştirilmiştir, bu yüzden Grove tabanlı hattı gerekli değildir.
+    Bu dersin ilerleyen bölümlerinde bir Grove düğmesine ihtiyacınız olacak; ancak bu hat'in üzerinde yerleşik bir düğme bulunduğundan Grove base hat'e gerek yoktur.
 
-    Hattı taktıktan sonra bazı sürücüleri yüklemeniz gerekecek. Sürücü yükleme talimatları için [Seeed başlangıç talimatlarına](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) başvurun.
+    Hat takıldıktan sonra bazı sürücüleri yüklemeniz gerekir. Şu adresteki [Seeed başlangıç talimatlarına](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) sürücü yükleme talimatları için bakın.
 
-    > ⚠️ Talimatlar bir depoyu klonlamak için `git` kullanır. Eğer Pi'nizde `git` yüklü değilse, aşağıdaki komutu çalıştırarak yükleyebilirsiniz:
+    > ⚠️ Talimatlarda bir depoyu klonlamak için `git` kullanılıyor. Pi'nizde `git` yüklü değilse aşağıdaki komutu çalıştırarak yükleyebilirsiniz:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Mikrofon hakkında bilgi görmek için Pi'de veya VS Code üzerinden uzaktan SSH oturumu ile bağlı Terminal'de aşağıdaki komutu çalıştırın:
+1. Bağlı mikrofonla ilgili bilgileri görmek için Pi'de Terminal'de veya VS Code ve uzak SSH oturumu kullanarak bağlandıysanız Terminal'de aşağıdaki komutu çalıştırın:
 
     ```sh
     arecord -l
     ```
 
-    Bağlı mikrofonların bir listesini göreceksiniz. Bu liste aşağıdaki gibi görünebilir:
+    Bağlı mikrofonların bir listesini göreceksiniz. Şuna benzer bir çıktı alırsınız:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Mikrofon ve hoparlörlerin bağlanması ve yapılandırılması gerekmektedir.
       Subdevice #0: subdevice #0
     ```
 
-    Sadece bir mikrofonunuz olduğunu varsayarsak, yalnızca bir giriş görmelisiniz. Linux'ta mikrofon yapılandırması karmaşık olabilir, bu yüzden en kolayı yalnızca bir mikrofon kullanmak ve diğerlerini çıkarmaktır.
+    Yalnızca bir mikrofonunuz olduğunu varsayarsak, tek bir giriş görmeniz gerekir. Linux'ta mikrofonları yapılandırmak zor olabilir; bu nedenle yalnızca bir mikrofon kullanıp diğerlerini çıkarmak en kolay yoldur.
 
-    Kart numarasını not alın, çünkü bunu daha sonra kullanacaksınız. Yukarıdaki çıktıda kart numarası 1'dir.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Görev - Hoparlörü bağlama ve yapılandırma
+### Görev - hoparlörü bağlama ve yapılandırma
 
-1. Hoparlörleri uygun yöntemle bağlayın.
+1. Uygun yöntemi kullanarak hoparlörleri bağlayın.
 
-1. Hoparlörler hakkında bilgi görmek için Pi'de veya VS Code üzerinden uzaktan SSH oturumu ile bağlı Terminal'de aşağıdaki komutu çalıştırın:
+1. Bağlı hoparlörlerle ilgili bilgileri görmek için Pi'de Terminal'de veya VS Code ve uzak SSH oturumu kullanarak bağlandıysanız Terminal'de aşağıdaki komutu çalıştırın:
 
     ```sh
     aplay -l
     ```
 
-    Bağlı hoparlörlerin bir listesini göreceksiniz. Bu liste aşağıdaki gibi görünebilir:
+    Bağlı hoparlörlerin bir listesini göreceksiniz. Şuna benzer bir çıktı alırsınız:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,53 +96,55 @@ Mikrofon ve hoparlörlerin bağlanması ve yapılandırılması gerekmektedir.
       Subdevice #0: subdevice #0
     ```
 
-    Her zaman `card 0: Headphones` göreceksiniz çünkü bu dahili kulaklık jakıdır. Eğer ek hoparlörler eklediyseniz, örneğin bir USB hoparlör, bu da listede görünecektir.
+    Her zaman `card 0: Headphones` görürsünüz; bu, yerleşik kulaklık jakıdır. USB hoparlör gibi ek hoparlörler bağladıysanız bunlar da listelenir.
 
-1. Eğer dahili kulaklık jakına bağlı bir hoparlör veya kulaklık yerine ek bir hoparlör kullanıyorsanız, bunu varsayılan olarak yapılandırmanız gerekir. Bunu yapmak için aşağıdaki komutu çalıştırın:
+1. Yerleşik kulaklık jakına bağlı bir hoparlör veya kulaklık yerine ek bir hoparlör kullanıyorsanız, onu varsayılan olarak yapılandırmanız gerekir. Bunu yapmak için aşağıdaki komutu çalıştırın:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Bu, `nano` adlı terminal tabanlı bir metin düzenleyicide bir yapılandırma dosyasını açacaktır. Klavyenizdeki ok tuşlarını kullanarak aşağı kaydırın ve şu satırı bulun:
+    Bu komut, şu konumda bir yapılandırma dosyası açar: `nano`, terminal tabanlı bir metin düzenleyici. Aşağıdaki satırı bulana kadar klavyenizdeki ok tuşlarıyla aşağı kaydırın:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Değeri, `aplay -l` çağrısından gelen listeden kullanmak istediğiniz kart numarasına değiştirin. Örneğin, yukarıdaki çıktıda `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]` adlı ikinci bir ses kartı var, kart 1'i kullanıyor. Bunu kullanmak için satırı şu şekilde güncellerdim:
+    Değeri `0` olarak değiştirip, `aplay -l`komutunun çıktısındaki listeden kullanmak istediğiniz kartın numarasını girin. Örneğin, yukarıdaki çıktıda `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`adlı ikinci bir ses kartı vardır ve kart numarası 1'dir. Bunu kullanmak için satırı şöyle güncellerdim:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Bu değeri uygun kart numarasına ayarlayın. Klavyenizdeki ok tuşlarını kullanarak numaraya gidin, ardından metin dosyalarını düzenlerken normal şekilde silip yeni numarayı yazabilirsiniz.
+    Bu değeri uygun kart numarasına ayarlayın. Klavyenizdeki ok tuşlarıyla sayıya gidip, metin dosyalarını düzenlerken yaptığınız gibi eski numarayı silerek yenisini yazabilirsiniz.
 
-1. Değişiklikleri kaydedin ve dosyayı kapatmak için `Ctrl+x` tuşlarına basın. Dosyayı kaydetmek için `y` tuşuna basın, ardından dosya adını seçmek için `return` tuşuna basın.
+1. Değişiklikleri kaydedip dosyayı kapatmak için `Ctrl+x`tuşuna basın. Dosyayı kaydetmek için `y` tuşuna, ardından `return` dosya adını seçmek için basın.
 
-### Görev - Mikrofon ve hoparlörü test etme
+### Görev - mikrofonu ve hoparlörü test etme
 
-1. Mikrofon üzerinden 5 saniyelik ses kaydetmek için aşağıdaki komutu çalıştırın:
+1. Mikrofon aracılığıyla 5 saniyelik ses kaydetmek için aşağıdaki komutu çalıştırın:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Bu komut çalışırken, mikrofonunuza ses yapın; konuşarak, şarkı söyleyerek, beatbox yaparak, bir enstrüman çalarak veya istediğiniz şekilde.
+    Bu komut çalışırken mikrofona konuşarak, şarkı söyleyerek, beatbox yaparak, enstrüman çalarak veya istediğiniz başka bir şekilde ses verin.
 
-1. 5 saniye sonra kayıt duracak. Kaydedilen sesi oynatmak için aşağıdaki komutu çalıştırın:
+1. 5 saniye sonra kayıt durur. Sesi çalmak için aşağıdaki komutu çalıştırın:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Sesi hoparlörlerden oynatıldığını duyacaksınız. Hoparlörünüzdeki çıkış sesini gerektiği gibi ayarlayın.
+    Sesin hoparlörlerden çalındığını duyacaksınız. Hoparlörünüzün çıkış ses düzeyini gerektiği gibi ayarlayın.
 
-1. Dahili mikrofon portunun ses seviyesini ayarlamanız veya mikrofonun kazancını ayarlamanız gerekiyorsa, `alsamixer` yardımcı programını kullanabilirsiniz. Bu yardımcı program hakkında daha fazla bilgi için [Linux alsamixer man sayfasını](https://linux.die.net/man/1/alsamixer) okuyabilirsiniz.
+1. Yerleşik mikrofon bağlantı noktasının ses düzeyini ayarlamanız veya mikrofonun kazancını değiştirmeniz gerekirse `alsamixer` yardımcı programını kullanabilirsiniz. Bu yardımcı program hakkında daha fazla bilgiyi şu sayfada bulabilirsiniz: [Linux alsamixer man sayfası](https://linux.die.net/man/1/alsamixer)
 
-1. Eğer sesi oynatırken hata alıyorsanız, `alsa.conf` dosyasındaki `defaults.pcm.card` olarak ayarladığınız kartı kontrol edin.
+1. Ses çalarken hata alırsanız, `defaults.pcm.card` olarak belirlediğiniz kartı `alsa.conf` dosyasında kontrol edin.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dilindeki hali, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

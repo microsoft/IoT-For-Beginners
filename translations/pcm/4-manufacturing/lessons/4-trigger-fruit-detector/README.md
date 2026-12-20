@@ -1,139 +1,140 @@
-# Trigger fruit quality detection from sensor
+# Make sensor start fruit quality detection
 
-![A sketchnote overview of this lesson](../../../../../translated_images/lesson-18.92c32ed1d354caa5a54baa4032cf0b172d4655e8e326ad5d46c558a0def15365.pcm.jpg)
+![Sketchnote wey show overview of dis lesson](../../../../../translated_images/pcm/lesson-18.92c32ed1d354caa5.webp)
 
-> Sketchnote by [Nitya Narasimhan](https://github.com/nitya). Click di image for bigger version.
+> Sketchnote na by [Nitya Narasimhan](https://github.com/nitya). Click di image make e big pass.
 
-## Pre-lecture quiz
+## Quiz before lecture
 
-[Pre-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
+[Quiz before lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/35)
 
 ## Introduction
 
-IoT application no be just one device wey dey capture data and send am go cloud, e dey involve plenty devices wey dey work together to capture data from di physical world using sensors, make decisions based on di data, and interact back wit di physical world through actuators or visualizations.
+IoT application no be just one device wey dey collect data send am go cloud. Most times, na plenty devices dey work together to collect data from di physical world with sensors, make decisions based on di data, and interact back wit di physical world through actuators or visualizations.
 
-For dis lesson, you go learn how to design complex IoT applications, add multiple sensors, use cloud services to analyze and store data, and show response through actuator. You go learn how to design fruit quality control system prototype, including how to use proximity sensors to trigger di IoT application, and wetin di architecture of dis prototype go be.
+For dis lesson, you go learn more about how to design complex IoT applications, join plenty sensors and cloud services together to analyze and store data, and show response through an actuator. You go learn how to design prototype system to control fruit quality, including how to use proximity sensors to start di IoT application, and wetin di architecture of dis prototype go look like.
 
 For dis lesson we go cover:
 
-* [Design complex IoT applications](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Plan fruit quality control system](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Trigger fruit quality check from sensor](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Data wey fruit quality detector dey use](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Use developer devices to simulate plenty IoT devices](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
-* [Move to production](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector)
+* [Design complex IoT applications](#architect-complex-iot-applications)
+* [Design system to control fruit quality](#design-a-fruit-quality-control-system)
+* [Start fruit quality checking from sensor](#trigger-fruit-quality-checking-from-a-sensor)
+* [Data wey fruit quality detector dey use](#data-used-for-a-fruit-quality-detector)
+* [Use developer devices to simulate plenty IoT devices](#using-developer-devices-to-simulate-multiple-iot-devices)
+* [Move go production](#moving-to-production)
 
-> 🗑 Dis na di last lesson for dis project, so after you finish di lesson and assignment, no forget to clean up your cloud services. You go need di services to complete di assignment, so make sure say you finish am first.
+> 🗑 Dis na di last lesson for dis project, so after you don finish dis lesson and di assignment, no forget to clean up your cloud services. You go need di services to finish di assignment, so make sure say you finish am first.
 >
-> Check [di clean up your project guide](../../../clean-up.md) if you need instructions on how to do am.
+> Check [di guide to clean up your project](../../../clean-up.md) if you need instructions on how to do am.
 
-## Architect complex IoT applications
+## Design complex IoT applications
 
-IoT applications get plenty parts. E include different things and internet services.
+IoT applications get plenty components. Dis include different kinds of things and different kinds of internet services.
 
-IoT applications fit be described as *things* (devices) wey dey send data wey dey generate *insights*. Dis *insights* dey generate *actions* to improve business or process. Example na engine (di thing) wey dey send temperature data. Dis data dey used to check if di engine dey work well (di insight). Di insight go help plan di maintenance schedule for di engine (di action).
+We fit describe IoT applications as *things* (devices) wey dey send data wey dey create *better understanding*. Dis *better understanding* dey create *actions* to improve business or process. One example na engine (di thing) wey dey send temperature data. Dem dey use dis data check whether di engine dey work as dem expect (di better understanding). Dem dey use di better understanding to arrange di engine maintenance schedule ahead of time (di action).
 
-* Different things dey gather different data.
-* IoT services dey give insights from di data, sometimes dey add data from other sources.
-* Di insights dey drive actions, like controlling actuators for devices, or showing data.
+* Different things dey collect different kinds of data.
+* IoT services dey give better understanding from di data, sometimes adding data from other sources join am.
+* Dis better understanding dey lead to actions, including controlling actuators for devices or showing data.
 
-### Reference IoT architecture
+### Example IoT architecture
 
-![A reference iot architecture](../../../../../translated_images/iot-reference-architecture.2278b98b55c6d4e89bde18eada3688d893861d43507641804dd2f9d3079cfaa0.pcm.png)
+![Example IoT architecture](../../../../../translated_images/pcm/iot-reference-architecture.2278b98b55c6d4e8.webp)
 
-Di diagram above show reference IoT architecture.
+Di diagram wey dey above show one example IoT architecture.
 
-> 🎓 A *reference architecture* na example architecture wey you fit use as guide when you dey design new systems. For dis case, if you wan build new IoT system, you fit follow di reference architecture, replace am wit your own devices and services where e dey necessary.
+> 🎓 One *example architecture* na architecture example wey you fit use as reference when you dey design new systems. For dis case, if you dey build new IoT system, you fit follow di example architecture and replace di devices and services with your own where e make sense.
 
-* **Things** na devices wey dey gather data from sensors, maybe dey interact wit edge services to interpret di data, like image classifiers to interpret image data. Di data from di devices dey sent to IoT service.
-* **Insights** dey come from serverless applications, or from analytics wey dey run on stored data.
-* **Actions** fit be commands wey dem send to devices, or visualization of data wey go help humans make decisions.
+* **Things** na devices wey dey collect data from sensors, maybe dem dey work with edge services to understand di data, like image classifiers wey dey understand image data. Di devices dey send di data go IoT service.
+* **Insights** fit come from serverless applications, or from analytics wey dem run on stored data.
+* **Actions** fit be commands wey dem send go devices, or showing data wey go help people make decisions.
 
-![A reference iot architecture](../../../../../translated_images/iot-reference-architecture-azure.0b8d2161af924cb18ae48a8558a19541cca47f27264851b5b7e56d7b8bb372ac.pcm.png)
+![Example IoT architecture](../../../../../translated_images/pcm/iot-reference-architecture-azure.0b8d2161af924cb1.webp)
 
-Di diagram above show some of di components and services wey we don cover so far for dis lessons and how dem dey connect for reference IoT architecture.
+Di diagram wey dey above show some of di components and services we don cover for dese lessons, and how dem dey connect for one example IoT architecture.
 
-* **Things** - you don write device code to capture data from sensors, and analyze images using Custom Vision wey dey run for di cloud and edge device. Dis data dey sent to IoT Hub.
-* **Insights** - you don use Azure Functions to respond to messages wey dem send to IoT Hub, and store data for later analysis for Azure Storage.
-* **Actions** - you don control actuators based on decisions wey dem make for di cloud and commands wey dem send to di devices, and you don visualize data using Azure Maps.
+* **Things** - you don write device code to collect data from sensors and analyze images with Custom Vision wey dey run both for cloud and edge device. Dem send dis data go IoT Hub.
+* **Insights** - you don use Azure Functions to respond to messages wey dem send go IoT Hub, and store data for Azure Storage make dem analyze am later.
+* **Actions** - you don control actuators based on decisions wey dem make for cloud and commands wey dem send go devices, and you don show data with Azure Maps.
 
-✅ Think about other IoT devices wey you don use, like smart home appliances. Wetin be di things, insights and actions wey dey involved for di device and di software?
 
-Dis pattern fit scale big or small as you need, add more devices and services.
+✅ Think about other IoT devices wey you don use, like smart home appliances. Which things, insights and actions dey involved for di device and im software?
+
+You fit scale up or down dis pattern as you need, by adding more devices and services.
 
 ### Data and security
 
-As you dey define di architecture of your system, you need to dey think about data and security.
+As you dey define di architecture of your system, you need to always think about data and security.
 
-* Wetin be di data wey your device dey send and receive?
-* How you go secure and protect di data?
-* How you go control access to di device and cloud service?
+* Wetin data your device dey send and receive?
+* How you suppose secure and protect di data?
+* How you suppose control who fit access di device and cloud service?
 
-✅ Think about di data security of any IoT devices wey you get. How much of di data na personal and suppose dey private, both when e dey transit or when e dey stored? Wetin be di data wey no suppose dey stored?
+✅ Think about data security for any IoT devices wey you get. How much of di data na personal and suppose remain private, both as dem dey send am and when dem store am? Which data dem no suppose store?
 
-## Design a fruit quality control system
+## Design system to control fruit quality
 
-Make we use dis idea of things, insights, and actions to design di fruit quality detector for bigger end-to-end application.
+Make we now use dis idea of things, insights and actions for our fruit quality detector to design bigger application from beginning to end.
 
-Imagine say dem give you task to build fruit quality detector wey dem go use for processing plant. Fruit dey move for conveyor belt system where workers dey check di fruit by hand and dey remove unripe fruit as e dey arrive. To reduce cost, di plant owner wan automated system.
+Imagine say dem give you work to build fruit quality detector wey dem go use for processing plant. Fruit dey move for conveyor belt, where workers dey spend time check am by hand and remove any unripe fruit as e arrive. To reduce cost, di plant owner want automated system.
 
-✅ One trend wey dey rise wit IoT (and technology in general) na say manual jobs dey replaced by machines. Do small research: How many jobs dem estimate go lost to IoT? How many new jobs dem go create to build IoT devices?
+✅ One trend wey dey happen as IoT dey grow (and technology in general) na say machines dey replace manual jobs. Do some research: How many jobs dem estimate say IoT go make people lose? How many new jobs people go create by building IoT devices?
 
-You need to build system wey go detect fruit as e dey arrive for conveyor belt, e go take photo and check am using AI model wey dey run for edge. Di results go dey sent to di cloud to store, and if di fruit no ripe, notification go dey given so dem fit remove di unripe fruit.
+You need build system wey go detect fruit as e reach di conveyor belt, take photo of am, and check am with AI model wey dey run for edge. Dem go send di results go cloud to store am, and if di fruit never ripe, dem go send notification so dem fit remove am.
 
 |   |   |
 | - | - |
-| **Things** | Detector for fruit wey dey arrive for conveyor belt<br>Camera to take photo and classify di fruit<br>Edge device wey dey run di classifier<br>Device wey dey notify about unripe fruit |
-| **Insights** | Decide to check di ripeness of di fruit<br>Store di results of di ripeness classification<br>Check if e dey necessary to alert about unripe fruit |
-| **Actions** | Send command to device to take photo of di fruit and check am wit image classifier<br>Send command to device to alert say di fruit no ripe |
+| **Things** | Detector wey dey find fruit as e reach di conveyor belt<br>Camera wey go take photo and classify di fruit<br>Edge device wey dey run di classifier<br>Device wey go notify people about unripe fruit |
+| **Insights** | Decide to check whether di fruit don ripe<br>Store di results of di ripeness classification<br>Find out whether dem need alert people about unripe fruit |
+| **Actions** | Send command to device to take photo of di fruit and check am with image classifier<br>Send command to device to alert people say di fruit never ripe |
 
-### Prototyping your application
+### Make prototype of your application
 
-![A reference iot architecture for fruit quality checking](../../../../../translated_images/iot-reference-architecture-fruit-quality.cc705f121c3b6fa71c800d9630935ac34bc08223a04601e35f41d5e9b5dd5207.pcm.png)
+![Example IoT architecture for checking fruit quality](../../../../../translated_images/pcm/iot-reference-architecture-fruit-quality.cc705f121c3b6fa7.webp)
 
-Di diagram above show reference architecture for dis prototype application.
+Di diagram wey dey above show example architecture for dis prototype application.
 
-* IoT device wit proximity sensor dey detect di arrival of fruit. E go send message to di cloud to talk say fruit don dey detected.
-* Serverless application for di cloud go send command to another device to take photo and classify di image.
-* IoT device wit camera go take picture and send am to image classifier wey dey run for edge. Di results go dey sent to di cloud.
-* Serverless application for di cloud go store dis information to analyze later to see di percentage of fruit wey no ripe. If di fruit no ripe, e go send command to another IoT device to alert factory workers say unripe fruit dey via LED.
+* IoT device wey get proximity sensor dey detect when fruit arrive. E send message go cloud to report say e don detect fruit.
+* Serverless application for cloud dey send command go another device to take photo and classify di image.
+* IoT device wey get camera dey take picture and send am go image classifier wey dey run for edge. Dem go then send di results go cloud.
+* Serverless application for cloud dey store dis information make dem analyze am later to find out wetin percentage of di fruit never ripe. If di fruit never ripe, e send command go another IoT device to alert factory workers with LED.
 
-> 💁 Dis whole IoT application fit dey implemented as one device, wit all di logic to start di image classification and control di LED inside. E fit use IoT Hub just to track di number of unripe fruits wey dem detect and configure di device. For dis lesson, e dey expanded to show di concepts for large scale IoT applications.
+> 💁 Dem fit build dis whole IoT application as one device, with all di logic to start image classification and control di LED built inside. E fit use IoT Hub only to track how many unripe fruits dem detect and configure di device. For dis lesson, dem don expand am to show di ideas behind large-scale IoT applications.
 
-For di prototype, you go implement all dis for one device. If you dey use microcontroller, you go use separate edge device to run di image classifier. You don already learn most of di things wey you need to fit build dis.
+For di prototype, you go build all dis on one device. If you dey use microcontroller, you go use separate edge device to run di image classifier. You don already learn most of di things wey you go need to build dis.
 
-## Trigger fruit quality checking from sensor
+## Start fruit quality checking from sensor
 
-Di IoT device need trigger to show when fruit don ready to classify. One trigger fit be to measure when di fruit dey di correct location for conveyor belt by measuring di distance to sensor.
+Di IoT device need some kind of trigger to show when fruit ready for classification. One way to trigger am na to measure when di fruit don reach di correct place for conveyor belt, by measuring di distance to a sensor.
 
-![Proximity sensors send laser beams to objects like bananas and time how long till the beam is bounced back](../../../../../translated_images/pcm/proximity-sensor.f5cd752c77fb62fe.webp)
+![Proximity sensors dey send laser beams go objects like bananas and measure how long e take before di beam bounce back](../../../../../translated_images/pcm/proximity-sensor.f5cd752c77fb62fe.webp)
 
-Proximity sensors fit dey used to measure di distance from sensor to object. Dem dey usually send beam of electromagnetic radiation like laser beam or infra-red light, then detect di radiation wey bounce off object. Di time wey e take for di laser beam to send and di signal to bounce back fit dey used to calculate di distance to di sensor.
+You fit use proximity sensors to measure distance between di sensor and object. Dem dey usually send beam of electromagnetic radiation, like laser beam or infra-red light, then detect di radiation as e bounce off object. You fit use di time between when di laser beam go out and when di signal bounce back to calculate di distance to di sensor.
 
-> 💁 You don probably use proximity sensors before without even knowing. Most smartphones dey turn di screen off when you hold dem for ear to stop you from mistakenly ending call wit your earlobe, and dis dey work using proximity sensor, wey dey detect object close to di screen during call and dey disable di touch capabilities until di phone dey certain distance away.
+> 💁 You don probably use proximity sensors without knowing. Most smartphones go turn off di screen when you hold dem near your ear, so your earlobe no go end di call by mistake. E dey work with proximity sensor, wey dey detect object close to di screen during call and disable touch until di phone don move far enough.
 
-### Task - trigger fruit quality detection from distance sensor
+### Task - start fruit quality detection with distance sensor
 
-Follow di guide wey dey relevant to use proximity sensor to detect object using your IoT device:
+Follow di correct guide to use proximity sensor to detect object with your IoT device:
 
 * [Arduino - Wio Terminal](wio-terminal-proximity.md)
 * [Single-board computer - Raspberry Pi](pi-proximity.md)
 * [Single-board computer - Virtual device](virtual-device-proximity.md)
 
-## Data used for fruit quality detector
+## Data wey fruit quality detector dey use
 
-Di prototype fruit detector get plenty components wey dey communicate wit each other.
+Di prototype fruit detector get plenty components wey dey communicate with each other.
 
-![The components communicating with each other](../../../../../translated_images/fruit-quality-detector-message-flow.adf2a65da8fd8741ac7af11361574de89adc126785d67606bb4d2ec00467e380.pcm.png)
+![Di components wey dey communicate with each other](../../../../../translated_images/pcm/fruit-quality-detector-message-flow.adf2a65da8fd8741.webp)
 
-* Proximity sensor dey measure di distance to fruit and dey send am to IoT Hub
-* Di command to control di camera dey come from IoT Hub to di camera device
-* Di results of di image classification dey sent to IoT Hub
-* Di command to control LED to alert when di fruit no ripe dey sent from IoT Hub to di device wit di LED
+* Proximity sensor wey dey measure distance to fruit and send am go IoT Hub
+* Command wey dey come from IoT Hub go camera device to control di camera
+* Results of image classification wey dem dey send go IoT Hub
+* Command wey dey come from IoT Hub go di device with LED to control LED and alert people when di fruit never ripe
 
-E good to define di structure of dis messages before you build di application.
+E good to define di structure of dese messages before you start building di application.
 
-> 💁 Almost every experienced developer don spend hours, days or even weeks dey chase bugs wey dey caused by differences for di data wey dem dey send compared to wetin dem dey expect.
+> 💁 Almost every developer wey get plenty experience don spend hours, days, or even weeks during their career trying to find bugs wey differences between di data wey dem send and di data wey dem expect cause.
 
 For example - if you dey send temperature information, how you go define di JSON? You fit get field wey dem call `temperature`, or you fit use di common abbreviation `temp`.
 
@@ -143,7 +144,7 @@ For example - if you dey send temperature information, how you go define di JSON
 }
 ```
 
-compared to:
+compare am with:
 
 ```json
 {
@@ -151,77 +152,78 @@ compared to:
 }
 ```
 
-You go also need to think about units - di temperature na °C or °F? If you dey measure temperature using consumer device and dem change di display units, you need to make sure say di units wey dem dey send to di cloud dey consistent.
+You still need think about units - temperature dey use °C or °F? If you dey measure temperature with consumer device and dem change di display units, you need make sure say di units wey dem send go cloud remain di same.
 
-✅ Do small research: How unit problems take cause di $125 million Mars Climate Orbiter to crash?
+✅ Do some research: How unit problems cause $125 million Mars Climate Orbiter to crash?
 
-Think about di data wey dem dey send for di fruit quality detector. How you go define each message? Where you go analyze di data and make decisions about wetin data to send?
+Think about di data wey dem dey send for fruit quality detector. How you go define each message? Where you go analyze di data and make decisions about which data to send?
 
-For example - to trigger di image classification using proximity sensor. Di IoT device dey measure di distance, but where dem dey make di decision? Di device fit decide say di fruit don close enough and send message to IoT Hub to trigger di classification? Or e fit dey send proximity measurements and make IoT Hub decide?
+For example - start image classification with proximity sensor. Di IoT device dey measure distance, but where dem dey make di decision? Na di device dey decide say di fruit don near enough and send message to tell IoT Hub to start classification? Or e dey send distance measurements and allow IoT Hub to decide?
 
-Di answer to dis kind question na - e depend. Each use case dey different, na why as IoT developer you need to understand di system wey you dey build, how dem dey use am, and di data wey dem dey detect.
+Di answer to questions like dis na - e depend. Every use case dey different, na why as IoT developer you need understand di system wey you dey build, how people dey use am, and di data wey dem dey detect.
 
-* If di decision dey made by IoT Hub, you go need to send plenty distance measurements.
-* If you dey send too many messages, e go increase di cost of IoT Hub, and di amount of bandwidth wey your IoT devices dey need (especially for factory wey get millions of devices). E fit also slow down your device.
-* If you dey make di decision for di device, you go need to provide way to configure di device to fine tune di machine.
+* If dem make di decision for IoT Hub, you need send plenty distance measurements.
+* If you send too many messages, e go increase di cost of IoT Hub and di bandwidth wey your IoT devices need (especially for factory wey get millions of devices). E fit also make your device slow.
+* If you make di decision on di device, you go need give people way to configure di device and fine-tune di machine.
 
-## Using developer devices to simulate plenty IoT devices
+## Use developer devices to simulate plenty IoT devices
 
-To build your prototype, you go need your IoT dev kit to act like plenty devices, dey send telemetry and dey respond to commands.
+To build your prototype, you go need your IoT dev kit to act like plenty devices, send telemetry and respond to commands.
 
-### Simulating plenty IoT devices on Raspberry Pi or virtual IoT hardware
+### Simulate plenty IoT devices on Raspberry Pi or virtual IoT hardware
 
-If you dey use single board computer like Raspberry Pi, you fit run plenty applications at once. Dis mean say you fit simulate plenty IoT devices by creating plenty applications, one per 'IoT device'. For example, you fit implement each device as separate Python file and run dem for different terminal sessions.
+When you dey use single-board computer like Raspberry Pi, you fit run plenty applications at di same time. Dis mean say you fit simulate plenty IoT devices by creating plenty applications, one for each 'IoT device'. For example, you fit make each device one separate Python file and run dem for different terminal sessions.
 
-> 💁 Make sure say you know say some hardware no go work if plenty applications dey run simultaneously dey access am.
+> 💁 Remember say some hardware no go work if plenty applications dey access am at di same time.
 
-### Simulating plenty devices on microcontroller
+### Simulate plenty devices on microcontroller
 
-Microcontrollers dey more complicated to simulate plenty devices. Unlike single board computers, you no fit run plenty applications at once, you go need to include all di logic for all di separate IoT devices inside one application.
+E more complicated to simulate plenty devices with microcontrollers. Unlike single-board computers, you no fit run plenty applications at di same time. You must put all di logic for all di separate IoT devices inside one application.
 
 Some suggestions to make dis process easier na:
-* Create one or more class for each IoT device - like class wey dem fit call `DistanceSensor`, `ClassifierCamera`, `LEDController`. Each one go get dia own `setup` and `loop` method wey main `setup` and `loop` function go dey call.
-* Make sure say command dey handle for one place, and direct am go the correct device class as e dey needed.
-* For the main `loop` function, you go need think about timing for each different device. For example, if one device class need process every 10 seconds, and another one need process every 1 second, then for your main `loop` function, use 1 second delay. Every `loop` call go trigger the correct code for the device wey need process every second, and use counter to count each loop, process the other device when counter reach 10 (then reset the counter after).
 
-## Moving to production
+* Create one or more classes for each IoT device — for example, classes wey dem call `DistanceSensor`, `ClassifierCamera`, `LEDController`. Each one fit get im own `setup` and `loop` methods wey di main `setup` and `loop` functions go call.
+* Handle commands for one place, then direct dem go di correct device class as e dey need.
+* For di main `loop` function, you go need think about di timing for each different device. For example, if you get one device class wey need to process every 10 seconds, and another one wey need to process every 1 second, then for your main `loop` function use 1-second delay. Every `loop` call go trigger di correct code for di device wey need to process every second, and use counter to count each loop, process di other device when di counter reach 10 (then reset di counter afterwards).
 
-The prototype go be the foundation for the final production system. Some of the difference wey go dey when you dey move to production na:
+## Move go production
 
-* Ruggedized components - use hardware wey dem design to fit handle noise, heat, vibration, and stress wey dey for factory.
-* Use internal communication - some components go dey communicate directly instead of jumping go cloud, only send data go cloud to store am. How dem go do am go depend on the factory setup, whether na direct communication or by running part of the IoT service for edge using gateway device.
-* Configuration options - every factory and use case dey different, so the hardware go need dey configurable. For example, proximity sensor fit need detect different fruit for different distance. Instead of hard code the distance wey go trigger the classification, you go want make this one dey configurable through the cloud, like using device twin.
-* Automated fruit removal - instead of LED wey go alert say fruit no ripe, automated device go dey remove am.
+Di prototype go form di foundation for di final production system. Some of di differences when you move go production fit be:
 
-✅ Do some research: Wetin be other way wey production devices go different from developer kits?
+* Ruggedized components — use hardware wey dem design to withstand noise, heat, vibration and stress for factory.
+* Use internal communications — some components go communicate directly, so dem no need pass through di cloud, and dem go only send data go di cloud to store am. How dem go do am depend on di factory setup, either with direct communications or by running part of di IoT service for di edge with gateway device.
+* Configuration options — every factory and use case dey different, so dem go need make di hardware configurable. For example, di proximity sensor fit need detect different fruit from different distances. Instead of hard coding di distance wey go trigger di classification, you go want make person fit configure am through di cloud, for example, by using device twin
+* Automated fruit removal — instead of LED to alert say fruit never ripe, automated devices go remove am.
+
+✅ Do small research: For which other ways production devices go different from developer kits?
 
 ---
 
 ## 🚀 Challenge
 
-For this lesson, you don learn some concept wey you need sabi on how to design IoT system. Think about the projects wey you don do before. How dem go fit into the reference architecture wey dem show above?
+For dis lesson, you don learn some concepts wey you need know about how to design an IoT system. Think about di projects wey you do before. How dem go fit into di reference architecture wey dey show above?
 
-Pick one of the projects wey you don do before and think about how you go design more complex solution wey go join plenty capability pass wetin dem cover for the projects. Draw the architecture and think about all the devices and services wey you go need.
+Choose one of di projects wey you don do so far, then think about how to design more complicated solution wey bring together multiple capabilities beyond wetin di projects cover. Draw di architecture and think about all di devices and services wey you go need.
 
-For example - vehicle tracking device wey go join GPS with sensor to monitor things like temperature for refrigerated truck, engine on and off time, and driver identity. Wetin be the devices wey dey involved, the services wey dey involved, the data wey dem dey transmit, and the security and privacy wey you go need consider?
+For example — vehicle tracking device wey combine GPS with sensors to monitor things like temperature inside refrigerated truck, when di engine dey on and off, and di driver identity. Which devices dey involved, which services dey involved, wetin be di data wey dem dey transmit, and wetin be di security and privacy things to consider?
 
-## Post-lecture quiz
+## Quiz after lecture
 
-[Post-lecture quiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
+[Quiz after lecture](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/36)
 
-## Review & Self Study
+## Review and study by yourself
 
-* Read more about IoT architecture for the [Azure IoT reference architecture documentation for Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
-* Read more about device twins for the [understand and use device twins in IoT Hub documentation for Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
-* Read about OPC-UA, machine to machine communication protocol wey dem dey use for industrial automation for the [OPC-UA page for Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
+* Read more about IoT architecture for di [Azure IoT reference architecture documentation for Microsoft docs](https://docs.microsoft.com/azure/architecture/reference-architectures/iot?WT.mc_id=academic-17441-jabenn)
+* Read more about device twins for di [understand and use device twins for IoT Hub documentation for Microsoft docs](https://docs.microsoft.com/azure/iot-hub/iot-hub-devguide-device-twins?WT.mc_id=academic-17441-jabenn)
+* Read about OPC-UA, machine-to-machine communication protocol wey dem dey use for industrial automation, for di [OPC-UA page for Wikipedia](https://wikipedia.org/wiki/OPC_Unified_Architecture)
 
 ## Assignment
 
-[Build a fruit quality detector](assignment.md)
+[Build fruit quality detector](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transle-shon dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

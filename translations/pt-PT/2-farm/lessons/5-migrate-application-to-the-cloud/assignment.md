@@ -1,32 +1,32 @@
-# Adicionar controlo manual ao relé
+# Adicionar controlo manual do relé
 
 ## Instruções
 
-Código serverless pode ser acionado por diversos eventos, incluindo pedidos HTTP. Pode usar triggers HTTP para adicionar um controlo manual ao relé, permitindo que alguém ligue ou desligue o relé através de um pedido web.
+O código sem servidor pode ser acionado por vários eventos, incluindo pedidos HTTP. Pode utilizar acionadores HTTP para adicionar uma substituição manual ao controlo do relé, permitindo que alguém ligue ou desligue o relé através de um pedido Web.
 
-Para esta tarefa, precisa de adicionar dois triggers HTTP à sua Functions App para ligar e desligar o relé, reutilizando o que aprendeu nesta lição para enviar comandos ao dispositivo.
+Para esta tarefa, tem de adicionar dois acionadores HTTP à sua aplicação do Functions para ligar e desligar o relé, reutilizando o que aprendeu nesta lição para enviar comandos ao dispositivo.
 
-Algumas dicas:
+Algumas sugestões:
 
-* Pode adicionar um trigger HTTP à sua Functions App existente com o seguinte comando:
+* Pode adicionar um acionador HTTP à sua aplicação do Functions existente com o seguinte comando:
 
     ```sh
     func new --name <trigger name> --template "HTTP trigger"
     ```
 
-    Substitua `<trigger name>` pelo nome do seu trigger HTTP. Use algo como `relay_on` e `relay_off`.
+    Substitua `<trigger name>` pelo nome do seu acionador HTTP. Utilize algo como `relay_on` e `relay_off`
 
-* Triggers HTTP podem ter controlo de acesso. Por padrão, requerem uma chave API específica da função que deve ser passada com o URL para serem executados. Para esta tarefa, pode remover esta restrição para que qualquer pessoa possa executar a função. Para fazer isso, atualize a configuração `authLevel` no ficheiro `function.json` para os triggers HTTP com o seguinte:
+* Os acionadores HTTP podem ter controlo de acesso. Por predefinição, requerem que seja fornecida uma chave de API específica da função no URL para a executar. Para esta tarefa, pode remover esta restrição para que qualquer pessoa possa executar a função. Para o fazer, atualize a `authLevel` definição no ficheiro `function.json` para os acionadores HTTP, da seguinte forma:
 
     ```json
     "authLevel": "anonymous"
     ```
 
-    > 💁 Pode ler mais sobre este controlo de acesso na [documentação sobre chaves de acesso de funções](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
+    > 💁 Pode saber mais sobre este controlo de acesso na [documentação sobre chaves de acesso a funções](https://docs.microsoft.com/azure/azure-functions/functions-bindings-http-webhook-trigger?WT.mc_id=academic-17441-jabenn#authorization-keys).
 
-* Triggers HTTP, por padrão, suportam pedidos GET e POST. Isto significa que pode chamá-los usando o seu navegador web - navegadores web fazem pedidos GET.
+* Por predefinição, os acionadores HTTP suportam pedidos GET e POST. Isto significa que pode chamá-los utilizando o seu navegador Web — os navegadores Web fazem pedidos GET.
 
-    Quando executar a sua Functions App localmente, verá o URL do trigger:
+    Quando executar localmente a sua aplicação do Functions, verá o URL do acionador:
 
     ```output
     Functions:
@@ -38,22 +38,26 @@ Algumas dicas:
         iot-hub-trigger: eventHubTrigger
     ```
 
-    Cole o URL no seu navegador e pressione `enter`, ou `Ctrl+click` (`Cmd+click` no macOS) no link na janela do terminal no VS Code para abri-lo no navegador padrão. Isto irá executar o trigger.
+    Cole o URL no navegador e prima `return`, ou `Ctrl+click` (`Cmd+click` no macOS) clique na ligação na janela do terminal do VS Code para a abrir no seu navegador predefinido. Isto executará o acionador.
 
-    > 💁 Note que o URL contém `/api` - triggers HTTP estão, por padrão, no subdomínio `api`.
+    > 💁 Notice that the URL has `/api` in it - HTTP triggers are by default in the `api` subdomain.
 
-* Quando publicar a Functions App, o URL do trigger HTTP será:
+* Quando implementar a aplicação do Functions, o URL do acionador HTTP será:
 
     `https://<functions app name>.azurewebsites.net/api/<trigger name>`
 
-    Onde `<functions app name>` é o nome da sua Functions App, e `<trigger name>` é o nome do seu trigger.
+    Em que `<functions app name>` é o nome da sua aplicação do Functions e `<trigger name>` é o nome do seu acionador.
 
-## Rubrica
+## Grelha de avaliação
 
-| Critério | Exemplar | Adequado | Necessita Melhorias |
-| -------- | --------- | -------- | ------------------- |
-| Criar triggers HTTP | Criou 2 triggers para ligar e desligar o relé, com nomes apropriados | Criou um trigger com um nome apropriado | Não conseguiu criar nenhum trigger |
-| Controlar o relé a partir dos triggers HTTP | Conseguiu ligar ambos os triggers ao IoT Hub e controlar o relé corretamente | Conseguiu ligar um trigger ao IoT Hub e controlar o relé corretamente | Não conseguiu ligar os triggers ao IoT Hub |
+| Critérios | Excelente | Adequado | A melhorar |
+| -------- | --------- | -------- | ----------------- |
+| Criar acionadores HTTP | Criou 2 acionadores para ligar e desligar o relé, com nomes adequados | Criou um acionador com um nome adequado | Não conseguiu criar nenhum acionador |
+| Controlar o relé a partir dos acionadores HTTP | Conseguiu ligar ambos os acionadores ao IoT Hub e controlar o relé de forma adequada | Conseguiu ligar um acionador ao IoT Hub e controlar o relé de forma adequada | Não conseguiu ligar os acionadores ao IoT Hub |
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

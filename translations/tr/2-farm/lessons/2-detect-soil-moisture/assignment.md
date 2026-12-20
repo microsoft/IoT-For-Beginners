@@ -1,52 +1,54 @@
-# Sensörünüzü Kalibre Edin
+# Sensörünüzü kalibre edin
 
 ## Talimatlar
 
-Bu derste, 0-1023 arasında değerler olarak ölçülen toprak nem sensörü okumalarını topladınız. Bu değerleri gerçek toprak nem ölçümlerine dönüştürmek için sensörünüzü kalibre etmeniz gerekiyor. Bunu, toprak örneklerinden okumalar alarak ve bu örneklerden gravimetrik toprak nem içeriğini hesaplayarak yapabilirsiniz.
+Bu derste, 0-1023 aralığındaki değerler olarak ölçülen toprak nem sensörü okumalarını topladınız. Bunları gerçek toprak nemi okumalarına dönüştürmek için sensörünüzü kalibre etmeniz gerekir. Toprak örneklerinden okumalar alıp bu örneklerin gravimetrik toprak nemi içeriğini hesaplayarak bunu yapabilirsiniz.
 
-Bu adımları, her seferinde farklı nem seviyelerine sahip toprakla, gerekli okumaları almak için birkaç kez tekrarlamanız gerekecek.
+Gerekli okumaları elde etmek için, her seferinde farklı nem düzeyindeki topraklarla bu adımları birkaç kez tekrarlamanız gerekir.
 
-1. Toprak nem sensörünü kullanarak bir toprak nem okuması alın. Bu okumayı not edin.
+1. Toprak nem sensörünü kullanarak bir toprak nemi okuması alın. Bu okumayı not edin.
 
-1. Toprak örneğini alın ve tartın. Bu ağırlığı not edin.
+1. Topraktan bir örnek alın ve tartın. Ağırlığını not edin.
 
-1. Toprağı kurutun - 110°C (230°F) sıcaklıkta birkaç saat boyunca sıcak bir fırın en iyi yöntemdir. Bunu güneş ışığında veya sıcak, kuru bir yerde toprağın tamamen kuruyana kadar yapabilirsiniz. Toprak toz gibi ve gevşek olmalıdır.
+1. Toprağı kurutun; 110°C'lik sıcak bir fırın (230°F) birkaç saat boyunca en iyi yöntemdir. Bunu güneş ışığında yapabilir veya toprak tamamen kuruyana kadar sıcak ve kuru bir yerde bekletebilirsiniz. Toprak toz gibi ve gevşek olmalıdır.
 
-    > 💁 En doğru sonuçlar için bir laboratuvarda toprağı 48-72 saat boyunca bir fırında kurutursunuz. Okulunuzda kurutma fırınları varsa, daha uzun süre kurutmak için bunları kullanıp kullanamayacağınızı kontrol edin. Ne kadar uzun süre kurutulursa, örnek o kadar kuru olur ve sonuçlar o kadar doğru olur.
+    > 💁 En doğru sonuçlar için laboratuvarda toprağı fırında 48-72 saat kurutursunuz. Okulunuzda kurutma fırınları varsa, daha uzun süre kurutmak için bunları kullanıp kullanamayacağınızı öğrenin. Örnek ne kadar uzun süre kurursa o kadar kuru olur ve sonuçlar da o kadar doğru olur.
 
 1. Toprağı tekrar tartın.
 
-    > 🔥 Eğer fırında kuruttuysanız, önce soğuduğundan emin olun!
+    > 🔥 Fırında kuruttuysanız, önce soğuduğundan emin olun!
 
 Gravimetrik toprak nemi şu şekilde hesaplanır:
 
-![Toprak nemi % = ıslak ağırlık eksi kuru ağırlık, bölü kuru ağırlık, çarpı 100](../../../../../translated_images/tr/gsm-calculation.6da38c6201eec14e.webp)
+![toprak nemi % değeri, ıslak ağırlıktan kuru ağırlığın çıkarılıp kuru ağırlığa bölünmesi ve 100 ile çarpılmasıyla bulunur](../../../../../translated_images/tr/gsm-calculation.6da38c6201eec14e.webp)
 
-* W - ıslak toprağın ağırlığı  
-* W - kuru toprağın ağırlığı  
+* W<sub>ıslak</sub> - ıslak toprağın ağırlığı
+* W<sub>kuru</sub> - kuru toprağın ağırlığı
 
-Örneğin, ıslak ağırlığı 212g ve kuru ağırlığı 197g olan bir toprak örneğiniz olduğunu varsayalım.
+Örneğin, ıslakken 212 g, kuruyken 197 g ağırlığında bir toprak örneğiniz olduğunu varsayalım.
 
-![Doldurulmuş hesaplama](../../../../../translated_images/tr/gsm-calculation-example.99f9803b4f29e976.webp)
+![Hesaplamanın doldurulmuş hâli](../../../../../translated_images/tr/gsm-calculation-example.99f9803b4f29e976.webp)
 
-* W = 212g  
-* W = 197g  
-* 212 - 197 = 15  
-* 15 / 197 = 0.076  
-* 0.076 * 100 = 7.6%  
+* W<sub>ıslak</sub> = 212 g
+* W<sub>kuru</sub> = 197 g
+* 212 - 197 = 15
+* 15 / 197 = 0.076
+* 0.076 * 100 = 7.6%
 
-Bu örnekte, toprağın gravimetrik toprak nemi %7.6'dır.
+Bu örnekte toprağın gravimetrik nemi %7,6'dır.
 
-En az 3 örnek için okumalar aldıktan sonra, toprak nemi % ile toprak nem sensörü okumasını gösteren bir grafik çizin ve noktalar için en iyi uyum çizgisini ekleyin. Daha sonra, bir sensör okuması için gravimetrik toprak nem içeriğini hesaplamak için bu çizgiden değeri okuyabilirsiniz.
+En az 3 örneğe ait okumaları aldıktan sonra, toprak nemi yüzdesini toprak nem sensörü okumasına karşı gösteren bir grafik çizin ve noktalara en iyi uyan doğruyu ekleyin. Ardından, doğrudan değeri okuyarak belirli bir sensör okumasına karşılık gelen gravimetrik toprak nemi içeriğini hesaplamak için bu grafiği kullanabilirsiniz.
 
-## Değerlendirme Ölçütleri
+## Değerlendirme ölçütleri
 
-| Kriter | Mükemmel | Yeterli | Geliştirme Gerekiyor |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
 | -------- | --------- | -------- | ----------------- |
-| Kalibrasyon verilerini toplama | En az 3 kalibrasyon örneği alın | En az 2 kalibrasyon örneği alın | En az 1 kalibrasyon örneği alın |
-| Kalibre edilmiş bir okuma yapma | Kalibrasyon grafiğini başarıyla çiz ve sensörden bir okuma yaparak bunu gravimetrik toprak nem içeriğine dönüştür | Kalibrasyon grafiğini başarıyla çiz | Grafiği çizemedi |
+| Kalibrasyon verilerini toplama | En az 3 kalibrasyon örneği alma | En az 2 kalibrasyon örneği alma |En az 1 kalibrasyon örneği alma |
+| Kalibre edilmiş bir okuma yapma | Kalibrasyon grafiğini başarıyla çizme, sensörden bir okuma alma ve bunu gravimetrik toprak nemi içeriğine dönüştürme | Kalibrasyon grafiğini başarıyla çizme | Grafiği çizememe |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

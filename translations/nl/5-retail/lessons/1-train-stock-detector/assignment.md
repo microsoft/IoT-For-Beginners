@@ -1,19 +1,21 @@
-# Vergelijk domeinen
+# Domeinen vergelijken
 
 ## Instructies
 
-Toen je je objectdetector maakte, had je de keuze uit meerdere domeinen. Vergelijk hoe goed ze werken voor je voorraad-detector en beschrijf welke betere resultaten oplevert.
+Toen u uw objectdetector maakte, kon u kiezen uit meerdere domeinen. Vergelijk hoe goed ze werken voor uw voorraadobjectdetector en beschrijf welk domein betere resultaten oplevert.
 
-Om het domein te wijzigen, selecteer je de **Instellingen**-knop in het bovenste menu, kies je een nieuw domein, selecteer je de knop **Wijzigingen opslaan** en train je het model opnieuw. Zorg ervoor dat je test met de nieuwe iteratie van het model dat is getraind met het nieuwe domein.
+Als u het domein wilt wijzigen, selecteert u de **Instellingen** knop in het bovenste menu, selecteert u een nieuw domein en selecteert u de **Wijzigingen opslaan** knop en traint u het model vervolgens opnieuw. Test met de nieuwe iteratie van het model dat met het nieuwe domein is getraind.
 
-## Rubriek
+## Beoordelingscriteria
 
-| Criteria | Uitmuntend | Voldoende | Verbetering Nodig |
-| -------- | ---------- | --------- | ----------------- |
-| Train het model met een ander domein | Was in staat om het domein te wijzigen en het model opnieuw te trainen | Was in staat om het domein te wijzigen en het model opnieuw te trainen | Was niet in staat om het domein te wijzigen of het model opnieuw te trainen |
-| Test het model en vergelijk de resultaten | Was in staat om het model met verschillende domeinen te testen, resultaten te vergelijken en te beschrijven welke beter is | Was in staat om het model met verschillende domeinen te testen, maar kon de resultaten niet vergelijken en beschrijven welke beter is | Was niet in staat om het model met verschillende domeinen te testen |
+| Criteria | Uitstekend | Voldoende | Verbetering nodig |
+| -------- | --------- | -------- | ----------------- |
+| Train het model met een ander domein | Kon het domein wijzigen en het model opnieuw trainen | Kon het domein wijzigen en het model opnieuw trainen | Kon het domein niet wijzigen of het model niet opnieuw trainen |
+| Test het model en vergelijk de resultaten | Kon het model met verschillende domeinen testen, de resultaten vergelijken en beschrijven welk domein beter is | Kon het model met verschillende domeinen testen, maar kon de resultaten niet vergelijken en niet beschrijven welk domein beter is | Kon het model niet met verschillende domeinen testen |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

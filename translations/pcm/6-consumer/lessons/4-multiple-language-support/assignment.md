@@ -1,24 +1,24 @@
-# Build universal translator
+# Make one universal translator
 
-## Instructions
+## Wetin to do
 
-Universal translator na device wey fit translate between plenty languages, so people wey dey speak different languages fit communicate. Use wetin you don learn for di past few lessons to build universal translator wey go use 2 IoT devices.
+Universal translator na device wey fit translate between plenty languages, so people wey dey speak different languages fit communicate. Use wetin you don learn for the last few lessons to build one universal translator with 2 IoT devices.
 
-> If you no get 2 devices, follow di steps for di previous lessons to set up virtual IoT device as one of di IoT devices.
+> If you no get 2 devices, follow the steps for the last few lessons to set up one virtual IoT device as one of the IoT devices.
 
-You go configure one device for one language, and di other one for another language. Each device go collect speech, change am to text, send am go di other device through IoT Hub and Functions app, then translate am and play di translated speech.
+You suppose configure one device for one language, and the other one for another language. Each device suppose accept speech, change am to text, send am to the other device through IoT Hub and one Functions app, then translate am and play the translated speech.
 
-> 💁 Tip: When you dey send di speech from one device go di other one, send di language wey e dey inside too, e go make di translation easier. You fit even make each device register with IoT Hub and Functions app first, pass di language wey dem support make e store for Azure Storage. You fit use Functions app to do di translations, send di translated text go di IoT device.
+> 💁 Tip: When you dey send speech from one device to another, send the language wey e dey too, so e go easy to translate. You fit even make each device register first with IoT Hub and one Functions app, and pass the language wey dem support so dem fit store am for Azure Storage. You fit then use one Functions app to do the translations, and send the translated text to the IoT device.
 
-## Rubric
+## Marking guide
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Okay | Needs improvement |
 | -------- | --------- | -------- | ----------------- |
-| Create universal translator | Fit build universal translator, change speech wey one device detect to speech wey di other device play for different language | Fit make some parts work, like capture speech or translate, but no fit build di full solution | No fit build any part of di universal translator |
+| Make one universal translator | Fit build one universal translator, change speech wey one device detect to speech wey another device play for another language | Fit make some parts work, like capturing speech or translating, but no fit build the complete solution from start reach finish | No fit build any part of one working universal translator |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main correct source. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

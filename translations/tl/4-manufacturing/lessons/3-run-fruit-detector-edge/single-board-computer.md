@@ -1,18 +1,18 @@
-# Mag-classify ng larawan gamit ang IoT Edge-based na image classifier - Virtual IoT Hardware at Raspberry Pi
+# Mag-classify ng larawan gamit ang image classifier na nakabatay sa IoT Edge - Virtual na IoT Hardware at Raspberry Pi
 
 Sa bahaging ito ng aralin, gagamitin mo ang Image Classifier na tumatakbo sa IoT Edge device.
 
 ## Gamitin ang IoT Edge classifier
 
-Ang IoT device ay maaaring i-redirect upang gamitin ang IoT Edge image classifier. Ang URL para sa Image Classifier ay `http://<IP address o pangalan>/image`, palitan ang `<IP address o pangalan>` ng IP address o host name ng computer na nagpapatakbo ng IoT Edge.
+Maaaring i-redirect ang IoT device para gamitin ang IoT Edge image classifier. Ang URL para sa Image Classifier ay `http://<IP address or name>/image`, palitan ang `<IP address or name>` ng IP address o hostname ng computer na nagpapatakbo ng IoT Edge.
 
-Ang Python library para sa Custom Vision ay gumagana lamang sa mga modelong naka-host sa cloud, hindi sa mga modelong naka-host sa IoT Edge. Ibig sabihin, kailangan mong gamitin ang REST API upang tawagin ang classifier.
+Gumagana lang ang Python library para sa Custom Vision sa mga modelong naka-host sa cloud, hindi sa mga modelong naka-host sa IoT Edge. Nangangahulugan ito na kakailanganin mong gamitin ang REST API para tawagin ang classifier.
 
 ### Gawain - gamitin ang IoT Edge classifier
 
-1. Buksan ang proyekto na `fruit-quality-detector` sa VS Code kung hindi pa ito nakabukas. Kung gumagamit ka ng virtual IoT device, siguraduhing naka-activate ang virtual environment.
+1. Buksan ang `fruit-quality-detector` project sa VS Code kung hindi pa ito nakabukas. Kung gumagamit ka ng virtual IoT device, tiyaking naka-activate ang virtual environment.
 
-1. Buksan ang file na `app.py`, at tanggalin ang mga import statement mula sa `azure.cognitiveservices.vision.customvision.prediction` at `msrest.authentication`.
+1. Buksan ang `app.py` file, at alisin ang mga import statement mula sa `azure.cognitiveservices.vision.customvision.prediction` at `msrest.authentication`.
 
 1. Idagdag ang sumusunod na import sa itaas ng file:
 
@@ -39,9 +39,9 @@ Ang Python library para sa Custom Vision ay gumagana lamang sa mga modelong naka
 
     Palitan ang `<URL>` ng URL para sa iyong classifier.
 
-    Ang code na ito ay gumagawa ng REST POST request sa classifier, ipinapadala ang larawan bilang body ng request. Ang mga resulta ay bumabalik bilang JSON, at ito ay dine-decode upang ipakita ang mga probabilities.
+    This code makes a REST POST request to the classifier, sending the image as the body of the request. The results come back as JSON, and this is decoded to print out the probabilities.
 
-1. Patakbuhin ang iyong code, gamit ang iyong camera na nakatutok sa ilang prutas, o isang angkop na set ng larawan, o prutas na nakikita sa iyong webcam kung gumagamit ng virtual IoT hardware. Makikita mo ang output sa console:
+1. Patakbuhin ang iyong code habang nakaturo ang camera mo sa ilang prutas, sa angkop na hanay ng mga larawan, o sa prutas na nakikita sa webcam mo kung gumagamit ka ng virtual na IoT hardware. Makikita mo ang output sa console:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -49,11 +49,13 @@ Ang Python library para sa Custom Vision ay gumagana lamang sa mga modelong naka
     unripe: 43.16%
     ```
 
-> 💁 Maaari mong mahanap ang code na ito sa [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) o [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) na folder.
+> 💁 Mahahanap mo ang code na ito sa [code-classify/pi](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/pi) o [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/virtual-iot-device) na folder.
 
-😀 Tagumpay ang iyong fruit quality classifier program!
+😀 Matagumpay ang programa mo para sa pag-classify ng kalidad ng prutas!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

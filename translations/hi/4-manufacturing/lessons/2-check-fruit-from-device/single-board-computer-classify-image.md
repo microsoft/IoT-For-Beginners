@@ -1,29 +1,29 @@
-# छवि को वर्गीकृत करें - वर्चुअल IoT हार्डवेयर और रास्पबेरी पाई
+# किसी छवि का वर्गीकरण करें - आभासी IoT हार्डवेयर और Raspberry Pi
 
-इस पाठ के इस भाग में, आप कैमरे द्वारा कैप्चर की गई छवि को कस्टम विजन सेवा में भेजेंगे ताकि इसे वर्गीकृत किया जा सके।
+इस पाठ के इस भाग में, आप कैमरे से ली गई छवि को वर्गीकृत करने के लिए Custom Vision सेवा को भेजेंगे।
 
-## कस्टम विजन को छवियां भेजें
+## Custom Vision को छवियाँ भेजें
 
-कस्टम विजन सेवा में एक Python SDK है जिसका उपयोग आप छवियों को वर्गीकृत करने के लिए कर सकते हैं।
+Custom Vision सेवा में एक Python SDK है, जिसका उपयोग आप छवियों का वर्गीकरण करने के लिए कर सकते हैं।
 
-### कार्य - कस्टम विजन को छवियां भेजें
+### कार्य - Custom Vision को छवियाँ भेजें
 
-1. `fruit-quality-detector` फ़ोल्डर को VS Code में खोलें। यदि आप वर्चुअल IoT डिवाइस का उपयोग कर रहे हैं, तो सुनिश्चित करें कि वर्चुअल वातावरण टर्मिनल में चल रहा है।
+1. खोलें `fruit-quality-detector` VS Code में फ़ोल्डर। यदि आप आभासी IoT डिवाइस का उपयोग कर रहे हैं, तो सुनिश्चित करें कि टर्मिनल में वर्चुअल एनवायरनमेंट चल रहा हो।
 
-1. कस्टम विजन को छवियां भेजने के लिए Python SDK एक Pip पैकेज के रूप में उपलब्ध है। इसे निम्नलिखित कमांड के साथ इंस्टॉल करें:
+1. Custom Vision को छवियाँ भेजने के लिए Python SDK, Pip पैकेज के रूप में उपलब्ध है। इसे इस कमांड से इंस्टॉल करें:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. `app.py` फ़ाइल के शीर्ष पर निम्नलिखित इम्पोर्ट स्टेटमेंट जोड़ें:
+1. फ़ाइल के सबसे ऊपर निम्नलिखित import कथन जोड़ें: `app.py` फ़ाइल:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    यह कस्टम विजन लाइब्रेरी से कुछ मॉड्यूल लाता है, एक प्रेडिक्शन कुंजी के साथ प्रमाणित करने के लिए, और एक प्रेडिक्शन क्लाइंट क्लास प्रदान करने के लिए जो कस्टम विजन को कॉल कर सकता है।
+    इससे Custom Vision लाइब्रेरी के कुछ मॉड्यूल आते हैं—एक, prediction key से प्रमाणित करने के लिए और दूसरा, ऐसा prediction client class उपलब्ध कराने के लिए जो Custom Vision को कॉल कर सके।
 
 1. फ़ाइल के अंत में निम्नलिखित कोड जोड़ें:
 
@@ -32,9 +32,9 @@
     prediction_key = '<prediction key>'
     ```
 
-    `<prediction_url>` को उस URL से बदलें जिसे आपने इस पाठ के पहले *Prediction URL* डायलॉग से कॉपी किया था। `<prediction key>` को उसी डायलॉग से कॉपी की गई प्रेडिक्शन कुंजी से बदलें।
+    इसे बदलें `<prediction_url>` उस URL से जिसे आपने *Prediction URL* डायलॉग से इस पाठ के पहले कॉपी किया था। इसे बदलें `<prediction key>` उसी डायलॉग से कॉपी की गई prediction key से।
 
-1. *Prediction URL* डायलॉग द्वारा प्रदान किया गया प्रेडिक्शन URL REST एंडपॉइंट को सीधे कॉल करने के लिए डिज़ाइन किया गया है। Python SDK URL के भागों का उपयोग विभिन्न स्थानों पर करता है। इस URL को आवश्यक भागों में विभाजित करने के लिए निम्नलिखित कोड जोड़ें:
+1. द्वारा दिया गया prediction URL *Prediction URL* डायलॉग को सीधे REST endpoint कॉल करते समय उपयोग के लिए बनाया गया है। Python SDK URL के हिस्सों को अलग-अलग जगहों पर उपयोग करता है। इस URL को आवश्यक हिस्सों में बाँटने के लिए निम्नलिखित कोड जोड़ें:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@
     iteration_name = parts[9]
     ```
 
-    यह URL को विभाजित करता है, `https://<location>.api.cognitive.microsoft.com` का एंडपॉइंट, प्रोजेक्ट ID, और प्रकाशित संस्करण का नाम निकालता है।
+    इससे URL के हिस्से अलग होते हैं और इसका endpoint निकाला जाता है `https://<location>.api.cognitive.microsoft.com`, project ID और प्रकाशित iteration का नाम।
 
-1. प्रेडिक्शन करने के लिए एक प्रेडिक्टर ऑब्जेक्ट बनाएं निम्नलिखित कोड के साथ:
+1. prediction करने के लिए निम्नलिखित कोड से predictor ऑब्जेक्ट बनाएँ:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` प्रेडिक्शन कुंजी को रैप करता है। इन्हें फिर एंडपॉइंट पर इंगित करने वाले प्रेडिक्शन क्लाइंट ऑब्जेक्ट बनाने के लिए उपयोग किया जाता है।
+    यह `prediction_credentials` prediction key को लपेटता है। फिर इनका उपयोग endpoint की ओर संकेत करने वाला prediction client ऑब्जेक्ट बनाने के लिए किया जाता है।
 
-1. कस्टम विजन को छवि भेजें निम्नलिखित कोड का उपयोग करके:
+1. निम्नलिखित कोड का उपयोग करके छवि को Custom Vision पर भेजें:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    यह छवि को शुरुआत में वापस ले जाता है, फिर इसे प्रेडिक्शन क्लाइंट को भेजता है।
+    इससे छवि वापस शुरुआत पर चली जाती है, फिर उसे prediction client को भेजा जाता है।
 
-1. अंत में, परिणाम दिखाएं निम्नलिखित कोड के साथ:
+1. अंत में, निम्नलिखित कोड से परिणाम दिखाएँ:
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    यह सभी प्रेडिक्शन के माध्यम से लूप करेगा जो वापस किए गए हैं और उन्हें टर्मिनल पर दिखाएगा। लौटाए गए संभावनाएं 0-1 के फ्लोटिंग पॉइंट नंबर हैं, जहां 0 का मतलब टैग से मेल खाने की 0% संभावना है, और 1 का मतलब 100% संभावना है।
+    यह लौटाए गए सभी predictions पर लूप चलाएगा और उन्हें टर्मिनल में दिखाएगा। लौटाई गई संभावनाएँ 0 से 1 तक की floating point संख्याएँ हैं; 0 का अर्थ है कि टैग से मेल खाने की संभावना 0% है और 1 का अर्थ है 100%।
 
-    > 💁 छवि वर्गीकरणकर्ता उन सभी टैग के लिए प्रतिशत लौटाएंगे जिनका उपयोग किया गया है। प्रत्येक टैग के लिए यह संभावना होगी कि छवि उस टैग से मेल खाती है।
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. अपना कोड चलाएं, अपने कैमरे को कुछ फल की ओर इंगित करें, या उपयुक्त छवि सेट का उपयोग करें, या यदि वर्चुअल IoT हार्डवेयर का उपयोग कर रहे हैं तो अपने वेबकैम पर फल दिखाएं। आप कंसोल में आउटपुट देखेंगे:
+1. कुछ फलों की ओर कैमरा करके, या फलों की उपयुक्त छवि दिखाकर, अपना कोड चलाएँ। यदि आप आभासी IoT हार्डवेयर का उपयोग कर रहे हैं, तो फल अपने वेबकैम पर दिखाएँ। आपको कंसोल में आउटपुट दिखाई देगा:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,13 +82,17 @@
     unripe: 43.16%
     ```
 
-    आप देख पाएंगे कि ली गई छवि और ये मान **Predictions** टैब में कस्टम विजन में दिखाई देंगे।
+    आप ली गई छवि और ये मान **Predictions** टैब में Custom Vision के अंदर देख पाएँगे।
 
-    ![कस्टम विजन में एक केला, 56.8% पर पका हुआ और 43.1% पर कच्चा भविष्यवाणी की गई](../../../../../translated_images/hi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/hi/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 आप इस कोड को [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) या [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) फ़ोल्डर में पा सकते हैं।
+> 💁 यह कोड आपको इस [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) या [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) फ़ोल्डर में मिलेगा।
 
-😀 आपका फल गुणवत्ता वर्गीकरण प्रोग्राम सफल रहा!
+😀 आपका फल गुणवत्ता वर्गीकारक प्रोग्राम सफल रहा!
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता सुनिश्चित करने का प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम जिम्मेदार नहीं हैं।
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

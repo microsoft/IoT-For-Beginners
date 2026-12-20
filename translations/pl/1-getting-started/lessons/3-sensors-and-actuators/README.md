@@ -1,14 +1,14 @@
-# Interakcja ze światem fizycznym za pomocą czujników i siłowników
+# Interakcja ze światem fizycznym za pomocą czujników i elementów wykonawczych
 
-![Szkicowy przegląd tej lekcji](../../../../../translated_images/pl/lesson-3.cc3b7b4cd646de59.webp)
+![Przegląd lekcji w formie sketchnotki](../../../../../translated_images/pl/lesson-3.cc3b7b4cd646de59.webp)
 
-> Szkic autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć większą wersję.
+> Sketchnotka autorstwa [Nitya Narasimhan](https://github.com/nitya). Kliknij obraz, aby zobaczyć go w większym rozmiarze.
 
-Ta lekcja była częścią serii [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) organizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja została przeprowadzona w formie dwóch filmów – godzinnej lekcji oraz godzinnej sesji pytań i odpowiedzi, podczas której omówiono szczegóły i odpowiadano na pytania.
+Ta lekcja odbyła się w ramach serii [Hello IoT](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) organizowanej przez [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn). Lekcja składała się z 2 filmów — godzinnej lekcji oraz godzinnej sesji pytań i odpowiedzi, podczas której dokładniej omówiono niektóre zagadnienia i udzielono odpowiedzi na pytania.
 
-[![Lekcja 3: Interakcja ze światem fizycznym za pomocą czujników i siłowników](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
+[![Lekcja 3: Interakcja ze światem fizycznym za pomocą czujników i elementów wykonawczych](https://img.youtube.com/vi/Lqalu1v6aF4/0.jpg)](https://youtu.be/Lqalu1v6aF4)
 
-[![Lekcja 3: Interakcja ze światem fizycznym za pomocą czujników i siłowników - Sesja pytań i odpowiedzi](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
+[![Lekcja 3: Interakcja ze światem fizycznym za pomocą czujników i elementów wykonawczych — sesja pytań i odpowiedzi](https://img.youtube.com/vi/qR3ekcMlLWA/0.jpg)](https://youtu.be/qR3ekcMlLWA)
 
 > 🎥 Kliknij powyższe obrazy, aby obejrzeć filmy
 
@@ -18,202 +18,207 @@ Ta lekcja była częścią serii [Hello IoT](https://youtube.com/playlist?list=P
 
 ## Wprowadzenie
 
-W tej lekcji wprowadzimy dwa kluczowe pojęcia dotyczące urządzeń IoT – czujniki i siłowniki. Będziesz mieć okazję praktycznie z nimi pracować, dodając czujnik światła do swojego projektu IoT, a następnie diodę LED sterowaną poziomem światła, tworząc w ten sposób lampkę nocną.
+Ta lekcja przedstawia dwa ważne pojęcia dotyczące urządzeń IoT — czujniki i elementy wykonawcze. W praktyce użyjesz obu: dodasz czujnik światła do projektu IoT, a następnie dodasz diodę LED sterowaną poziomem światła, tworząc w ten sposób lampkę nocną.
 
-W tej lekcji omówimy:
+Na tej lekcji omówimy:
 
-* [Czym są czujniki?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Jak używać czujnika](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Rodzaje czujników](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Czym są siłowniki?](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Jak używać siłownika](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
-* [Rodzaje siłowników](../../../../../1-getting-started/lessons/3-sensors-and-actuators)
+* [Czym są czujniki?](#what-are-sensors)
+* [Używanie czujnika](#use-a-sensor)
+* [Rodzaje czujników](#sensor-types)
+* [Czym są elementy wykonawcze?](#what-are-actuators)
+* [Używanie elementu wykonawczego](#use-an-actuator)
+* [Rodzaje elementów wykonawczych](#actuator-types)
 
 ## Czym są czujniki?
 
-Czujniki to urządzenia sprzętowe, które wykrywają świat fizyczny – mierzą jedną lub więcej właściwości otoczenia i przesyłają informacje do urządzenia IoT. Istnieje ogromna różnorodność czujników, ponieważ można mierzyć wiele różnych rzeczy, od właściwości naturalnych, takich jak temperatura powietrza, po interakcje fizyczne, takie jak ruch.
+Czujniki to urządzenia sprzętowe, które wykrywają zjawiska w świecie fizycznym — mierzą jedną lub więcej otaczających je właściwości i przesyłają informacje do urządzenia IoT. Czujniki obejmują ogromną gamę urządzeń, ponieważ można mierzyć wiele różnych rzeczy — od właściwości naturalnych, takich jak temperatura powietrza, po interakcje fizyczne, takie jak ruch.
 
-Niektóre popularne czujniki to:
+Do popularnych czujników należą:
 
-* Czujniki temperatury – mierzą temperaturę powietrza lub obiektu, w którym są zanurzone. Dla hobbystów i programistów często łączone są z czujnikami ciśnienia i wilgotności w jednym urządzeniu.
-* Przyciski – wykrywają, kiedy zostały naciśnięte.
-* Czujniki światła – wykrywają poziomy światła, w tym światło widzialne, UV, IR lub konkretne kolory.
-* Kamery – rejestrują wizualną reprezentację świata, robiąc zdjęcia lub przesyłając wideo.
-* Akcelerometry – wykrywają ruch w wielu kierunkach.
-* Mikrofony – wykrywają dźwięk, zarówno ogólny poziom hałasu, jak i dźwięk kierunkowy.
+* Czujniki temperatury — mierzą temperaturę powietrza lub temperaturę substancji, w której są zanurzone. W przypadku hobbystów i programistów często łączy się je w jednym czujniku z czujnikami ciśnienia powietrza i wilgotności.
+* Przyciski — wykrywają naciśnięcie.
+* Czujniki światła — wykrywają natężenie światła i mogą mierzyć określone kolory, światło UV, światło podczerwone lub ogólnie światło widzialne.
+* Kamery — rejestrują obraz świata, robiąc zdjęcia lub przesyłając strumieniowo wideo.
+* Akcelerometry — wykrywają ruch w wielu kierunkach.
+* Mikrofony — wykrywają dźwięk, mierząc jego ogólne natężenie lub kierunek.
 
-✅ Zrób małe badanie. Jakie czujniki ma Twój telefon?
+✅ Zrób rozeznanie. Jakie czujniki ma Twój telefon?
 
-Wszystkie czujniki mają jedną wspólną cechę – przekształcają to, co wykrywają, w sygnał elektryczny, który może być interpretowany przez urządzenie IoT. Interpretacja tego sygnału zależy od rodzaju czujnika oraz protokołu komunikacyjnego używanego do komunikacji z urządzeniem IoT.
+Wszystkie czujniki mają jedną wspólną cechę — przekształcają to, co wykrywają, w sygnał elektryczny, który może zinterpretować urządzenie IoT. Sposób interpretacji tego sygnału elektrycznego zależy od czujnika oraz protokołu komunikacyjnego używanego do komunikacji z urządzeniem IoT.
 
-## Jak używać czujnika
+## Używanie czujnika
 
-Skorzystaj z odpowiedniego przewodnika, aby dodać czujnik do swojego urządzenia IoT:
+Skorzystaj z odpowiedniego przewodnika poniżej, aby dodać czujnik do urządzenia IoT:
 
-* [Arduino - Wio Terminal](wio-terminal-sensor.md)
-* [Komputer jednopłytkowy - Raspberry Pi](pi-sensor.md)
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device-sensor.md)
+* [Arduino — Wio Terminal](wio-terminal-sensor.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi-sensor.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device-sensor.md)
 
 ## Rodzaje czujników
 
-Czujniki mogą być analogowe lub cyfrowe.
+Czujniki są analogowe lub cyfrowe.
 
 ### Czujniki analogowe
 
-Najprostsze czujniki to czujniki analogowe. Otrzymują napięcie z urządzenia IoT, komponenty czujnika dostosowują to napięcie, a napięcie zwracane przez czujnik jest mierzone, aby uzyskać wartość czujnika.
+Niektóre z najprostszych czujników to czujniki analogowe. Urządzenie IoT dostarcza do nich napięcie, elementy czujnika modyfikują to napięcie, a wartość napięcia zwracanego przez czujnik jest mierzona, aby określić jego odczyt.
 
-> 🎓 Napięcie to miara siły, z jaką prąd elektryczny jest przesuwany z jednego miejsca do drugiego, np. z dodatniego bieguna baterii do bieguna ujemnego. Na przykład standardowa bateria AA ma napięcie 1,5V (V to symbol woltów) i może przesuwać prąd z siłą 1,5V. Różne urządzenia elektryczne wymagają różnych napięć, np. dioda LED działa przy napięciu 2-3V, ale żarówka o mocy 100W potrzebuje 240V. Więcej o napięciu przeczytasz na [stronie Wikipedii o napięciu](https://wikipedia.org/wiki/Voltage).
+> 🎓 Napięcie to miara siły, która wprawia w ruch prąd elektryczny między dwoma punktami, na przykład między dodatnim i ujemnym biegunem baterii. Na przykład standardowa bateria AA ma napięcie 1,5 V (V to symbol wolta) i może przepychać prąd z siłą 1,5 V od bieguna dodatniego do ujemnego. Różne urządzenia elektryczne wymagają do działania różnych napięć. Na przykład dioda LED może świecić przy napięciu od 2 do 3 V, ale żarówka żarnikowa o mocy 100 W potrzebuje 240 V. Więcej informacji o napięciu znajdziesz na [stronie Wikipedii poświęconej napięciu](https://wikipedia.org/wiki/Voltage).
 
-Przykładem jest potencjometr – pokrętło, które można obracać między dwoma pozycjami, a czujnik mierzy obrót.
+Przykładem takiego czujnika jest potencjometr. To pokrętło, które można obracać między dwiema pozycjami, a czujnik mierzy jego obrót.
 
-![Potencjometr ustawiony w połowie, otrzymujący 5 woltów i zwracający 3,8 woltów](../../../../../translated_images/pl/potentiometer.35a348b9ce22f6ec.webp)
+![Potencjometr ustawiony w połowie zakresu: podano 5 V, a na wyjściu uzyskano 3,8 V](../../../../../translated_images/pl/potentiometer.35a348b9ce22f6ec.webp)
 
-Urządzenie IoT wysyła sygnał elektryczny do potencjometru o napięciu, np. 5 woltów (5V). W miarę regulacji potencjometru zmienia się napięcie wychodzące z drugiej strony. Wyobraź sobie potencjometr oznaczony jako pokrętło od 0 do [11](https://wikipedia.org/wiki/Up_to_eleven), np. pokrętło głośności w wzmacniaczu. Gdy potencjometr jest w pozycji wyłączonej (0), wychodzi 0V. Gdy jest w pozycji maksymalnej (11), wychodzi 5V.
+Urządzenie IoT podaje na potencjometr sygnał elektryczny o określonym napięciu, na przykład (5 V). Regulacja potencjometru zmienia napięcie na jego drugim wyjściu. Wyobraź sobie potencjometr z pokrętłem oznaczonym skalą od 0 do [11](https://wikipedia.org/wiki/Up_to_eleven), taki jak regulator głośności we wzmacniaczu. Gdy potencjometr jest ustawiony w pozycji całkowicie wyłączonej, (0) wtedy na wyjściu pojawi się 0 V (0 woltów) . Gdy jest ustawiony w pozycji maksymalnej, (11)na wyjściu pojawi się 5 V (5 woltów) .
 
-> 🎓 To uproszczenie. Więcej o potencjometrach i rezystorach zmiennych przeczytasz na [stronie Wikipedii o potencjometrach](https://wikipedia.org/wiki/Potentiometer).
+> 🎓 To uproszczony opis. Więcej informacji o potencjometrach i rezystorach zmiennych znajdziesz na [stronie Wikipedii poświęconej potencjometrom](https://wikipedia.org/wiki/Potentiometer).
 
-Napięcie wychodzące z czujnika jest następnie odczytywane przez urządzenie IoT, które może na nie odpowiedzieć. W zależności od czujnika napięcie to może być wartością arbitralną lub odpowiadać standardowej jednostce. Na przykład analogowy czujnik temperatury oparty na [termistorze](https://wikipedia.org/wiki/Thermistor) zmienia swoją rezystancję w zależności od temperatury. Napięcie wyjściowe można następnie przeliczyć na temperaturę w kelwinach, a następnie na °C lub °F za pomocą obliczeń w kodzie.
+Napięcie wychodzące z czujnika jest następnie odczytywane przez urządzenie IoT, które może na nie zareagować. W zależności od czujnika napięcie może być dowolną wartością albo odpowiadać standardowej jednostce. Na przykład analogowy czujnik temperatury oparty na [termistorze](https://wikipedia.org/wiki/Thermistor) zmienia swoją rezystancję w zależności od temperatury. Napięcie wyjściowe można następnie przeliczyć w kodzie na temperaturę w kelwinach, a odpowiednio także na °C lub °F.
 
-✅ Jak myślisz, co się stanie, jeśli czujnik zwróci wyższe napięcie niż to, które zostało wysłane (np. pochodzące z zewnętrznego źródła zasilania)? ⛔️ NIE testuj tego.
+✅ Jak myślisz, co się stanie, jeśli czujnik zwróci napięcie wyższe niż to, które zostało do niego doprowadzone (na przykład z zewnętrznego źródła zasilania)? ⛔️ NIE sprawdzaj tego.
 
 #### Konwersja analogowo-cyfrowa
 
-Urządzenia IoT są cyfrowe – nie mogą pracować z wartościami analogowymi, tylko z 0 i 1. Oznacza to, że wartości czujników analogowych muszą zostać przekształcone na sygnał cyfrowy, zanim będą mogły zostać przetworzone. Wiele urządzeń IoT ma przetworniki analogowo-cyfrowe (ADC), które konwertują wejścia analogowe na cyfrowe reprezentacje ich wartości. Czujniki mogą również współpracować z ADC za pośrednictwem płytki łączącej. Na przykład w ekosystemie Seeed Grove z Raspberry Pi czujniki analogowe podłącza się do określonych portów na „nakładce” (hat), która jest podłączona do pinów GPIO Pi i zawiera ADC do konwersji napięcia na sygnał cyfrowy.
+Urządzenia IoT są cyfrowe — nie potrafią działać z wartościami analogowymi, obsługują wyłącznie zera i jedynki. Oznacza to, że wartości z czujników analogowych trzeba przekształcić w sygnał cyfrowy, zanim będzie można je przetworzyć. Wiele urządzeń IoT ma przetworniki analogowo-cyfrowe (ADC) służące do przekształcania wejść analogowych w cyfrowe reprezentacje ich wartości. Czujniki mogą też współpracować z przetwornikami ADC za pośrednictwem płytki rozszerzeń. Na przykład w ekosystemie Seeed Grove z Raspberry Pi czujniki analogowe podłącza się do określonych portów na nakładce umieszczanej na Pi i podłączonej do jego pinów GPIO. Nakładka ta zawiera przetwornik ADC, który przekształca napięcie w sygnał cyfrowy przesyłany przez piny GPIO Pi.
 
-Wyobraź sobie, że masz analogowy czujnik światła podłączony do urządzenia IoT, które działa na 3,3V i zwraca wartość 1V. To 1V nie ma znaczenia w świecie cyfrowym, więc musi zostać przekształcone. Napięcie zostanie przekształcone na wartość analogową w skali zależnej od urządzenia i czujnika. Przykładem jest czujnik światła Seeed Grove, który zwraca wartości od 0 do 1023. Dla tego czujnika działającego na 3,3V wyjście 1V odpowiada wartości 300. Urządzenie IoT nie może obsługiwać 300 jako wartości analogowej, więc wartość zostanie przekształcona na `0000000100101100`, binarną reprezentację liczby 300 przez nakładkę Grove. Następnie zostanie przetworzona przez urządzenie IoT.
+Wyobraź sobie, że do urządzenia IoT działającego przy napięciu 3,3 V podłączono analogowy czujnik światła, który zwraca wartość 1 V. Ta wartość 1 V nic nie znaczy w świecie cyfrowym, dlatego trzeba ją przekształcić. Napięcie zostanie zamienione na wartość analogową przy użyciu skali zależnej od urządzenia i czujnika. Przykładowo czujnik światła Seeed Grove zwraca wartości od 0 do 1023. W przypadku tego czujnika działającego przy napięciu 3,3 V napięciu wyjściowemu 1 V odpowiadałaby wartość 300. Urządzenie IoT nie może obsługiwać wartości 300 jako wartości analogowej, więc nakładka Grove przekształciłaby ją na `0000000100101100`— binarną reprezentację liczby 300. Następnie urządzenie IoT przetworzyłoby tę wartość.
 
-✅ Jeśli nie znasz systemu binarnego, zrób małe badanie, aby dowiedzieć się, jak liczby są reprezentowane za pomocą 0 i 1. [Lekcja wprowadzająca do systemu binarnego na BBC Bitesize](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) to świetne miejsce na start.
+✅ Jeśli nie znasz systemu binarnego, poświęć chwilę na zapoznanie się ze sposobem zapisywania liczb za pomocą zer i jedynek. Dobrym miejscem na początek jest [lekcja BBC Bitesize wprowadzająca do systemu binarnego](https://www.bbc.co.uk/bitesize/guides/zwsbwmn/revision/1) .
 
-Z perspektywy programowania wszystko to jest zwykle obsługiwane przez biblioteki dostarczane z czujnikami, więc nie musisz martwić się o tę konwersję samodzielnie. Dla czujnika światła Grove użyjesz biblioteki Python i wywołasz właściwość `light`, lub użyjesz biblioteki Arduino i wywołasz `analogRead`, aby uzyskać wartość 300.
+Z perspektywy programowania wszystkim tym zwykle zajmują się biblioteki dołączone do czujników, więc nie musisz samodzielnie przeprowadzać konwersji. W przypadku czujnika światła Grove możesz użyć biblioteki Python i wywołać `light` właściwość albo użyć biblioteki Arduino i wywołać `analogRead` , aby uzyskać wartość 300.
 
-### Cyfrowe czujniki
+### Czujniki cyfrowe
 
-Cyfrowe czujniki, podobnie jak analogowe, wykrywają świat wokół siebie za pomocą zmian napięcia elektrycznego. Różnica polega na tym, że wysyłają sygnał cyfrowy, albo mierząc tylko dwa stany, albo używając wbudowanego ADC. Cyfrowe czujniki stają się coraz bardziej popularne, aby uniknąć konieczności używania ADC w płytce łączącej lub na samym urządzeniu IoT.
+Czujniki cyfrowe, podobnie jak analogowe, wykrywają otoczenie, wykorzystując zmiany napięcia elektrycznego. Różnica polega na tym, że generują sygnał cyfrowy — albo mierzą tylko dwa stany, albo korzystają z wbudowanego przetwornika ADC. Czujniki cyfrowe stają się coraz powszechniejsze, ponieważ pozwalają uniknąć konieczności używania przetwornika ADC na płytce rozszerzeń lub w samym urządzeniu IoT.
 
-Najprostszym cyfrowym czujnikiem jest przycisk lub przełącznik. Jest to czujnik z dwoma stanami: włączony lub wyłączony.
+Najprostszym czujnikiem cyfrowym jest przycisk lub przełącznik. Taki czujnik ma dwa stany: włączony i wyłączony.
 
-![Przycisk otrzymuje 5 woltów. Gdy nie jest wciśnięty, zwraca 0 woltów, gdy jest wciśnięty, zwraca 5 woltów](../../../../../translated_images/pl/button.eadb560b77ac45e5.webp)
+![Do przycisku doprowadzane jest napięcie 5 V. Gdy nie jest naciśnięty, zwraca 0 V, a po naciśnięciu — 5 V](../../../../../translated_images/pl/button.eadb560b77ac45e5.webp)
 
-Piny w urządzeniach IoT, takie jak piny GPIO, mogą bezpośrednio mierzyć ten sygnał jako 0 lub 1. Jeśli napięcie wysłane jest takie samo jak napięcie zwrócone, odczytana wartość to 1, w przeciwnym razie wartość to 0. Nie ma potrzeby konwersji sygnału, może on być tylko 1 lub 0.
+Piny urządzeń IoT, takie jak piny GPIO, mogą bezpośrednio odczytywać ten sygnał jako 0 lub 1. Jeśli wysłane napięcie jest takie samo jak napięcie zwrócone, odczytana wartość wynosi 1; w przeciwnym razie wynosi 0. Nie ma potrzeby przekształcania sygnału — może on przyjąć tylko wartość 1 lub 0.
 
-> 💁 Napięcia nigdy nie są dokładne, zwłaszcza że komponenty w czujniku mają pewną rezystancję, więc zwykle istnieje tolerancja. Na przykład piny GPIO w Raspberry Pi działają na 3,3V i odczytują sygnał powyżej 1,8V jako 1, a poniżej 1,8V jako 0.
+> 💁 Napięcia nigdy nie są dokładne, zwłaszcza że elementy czujnika stawiają pewien opór, dlatego zwykle dopuszcza się pewien margines tolerancji. Na przykład piny GPIO Raspberry Pi działają przy napięciu 3,3 V i odczytują sygnał zwrotny powyżej 1,8 V jako 1, a poniżej 1,8 V jako 0.
 
-* 3,3V wchodzi do przycisku. Przycisk jest wyłączony, więc wychodzi 0V, co daje wartość 0.
-* 3,3V wchodzi do przycisku. Przycisk jest włączony, więc wychodzi 3,3V, co daje wartość 1.
+* Do przycisku doprowadzane jest napięcie 3,3 V. Przycisk jest wyłączony, więc na wyjściu pojawia się 0 V, co daje wartość 0
+* Do przycisku doprowadzane jest napięcie 3,3 V. Przycisk jest włączony, więc na wyjściu pojawia się 3,3 V, co daje wartość 1
 
-Bardziej zaawansowane cyfrowe czujniki odczytują wartości analogowe, a następnie konwertują je za pomocą wbudowanych ADC na sygnały cyfrowe. Na przykład cyfrowy czujnik temperatury nadal używa termopary w taki sam sposób jak czujnik analogowy i nadal mierzy zmianę napięcia spowodowaną rezystancją termopary w danej temperaturze. Zamiast zwracać wartość analogową i polegać na urządzeniu lub płytce łączącej w celu konwersji na sygnał cyfrowy, wbudowany w czujnik ADC konwertuje wartość i wysyła ją jako serię 0 i 1 do urządzenia IoT. Te 0 i 1 są wysyłane w taki sam sposób jak sygnał cyfrowy dla przycisku, gdzie 1 oznacza pełne napięcie, a 0 oznacza 0V.
+Bardziej zaawansowane czujniki cyfrowe odczytują wartości analogowe, a następnie przekształcają je w sygnały cyfrowe za pomocą wbudowanych przetworników ADC. Na przykład cyfrowy czujnik temperatury nadal korzysta z termopary, podobnie jak czujnik analogowy, i mierzy zmianę napięcia spowodowaną rezystancją termopary przy danej temperaturze. Zamiast zwracać wartość analogową i polegać na urządzeniu lub płytce rozszerzeń, które przekształcą ją w sygnał cyfrowy, przetwornik ADC wbudowany w czujnik zamienia tę wartość i przesyła ją do urządzenia IoT jako ciąg zer i jedynek. Zera i jedynki są przesyłane tak samo jak sygnał cyfrowy z przycisku: 1 oznacza pełne napięcie, a 0 — napięcie 0 V.
 
-![Cyfrowy czujnik temperatury konwertujący odczyt analogowy na dane binarne z 0 jako 0 woltów i 1 jako 5 woltów przed wysłaniem do urządzenia IoT](../../../../../translated_images/pl/temperature-as-digital.85004491b977bae1.webp)
+![Cyfrowy czujnik temperatury przekształcający odczyt analogowy w dane binarne, gdzie 0 oznacza 0 V, a 1 — 5 V, przed przesłaniem danych do urządzenia IoT](../../../../../translated_images/pl/temperature-as-digital.85004491b977bae1.webp)
 
-Wysyłanie danych cyfrowych pozwala czujnikom stać się bardziej zaawansowanymi i przesyłać bardziej szczegółowe dane, a nawet zaszyfrowane dane dla bezpiecznych czujników. Przykładem jest kamera. Jest to czujnik, który rejestruje obraz i przesyła go jako dane cyfrowe zawierające ten obraz, zwykle w skompresowanym formacie, takim jak JPEG, do odczytu przez urządzenie IoT. Może nawet przesyłać strumieniowo wideo, rejestrując obrazy i przesyłając je klatka po klatce lub jako skompresowany strumień wideo.
+Przesyłanie danych cyfrowych pozwala czujnikom działać bardziej złożenie i wysyłać bardziej szczegółowe dane, a nawet dane zaszyfrowane w przypadku czujników wymagających bezpiecznej komunikacji. Przykładem jest kamera. To czujnik, który rejestruje obraz i przesyła go jako dane cyfrowe zawierające obraz — zwykle w skompresowanym formacie, takim jak JPEG — do odczytania przez urządzenie IoT. Kamera może nawet przesyłać strumieniowo wideo, rejestrując obrazy i wysyłając całe klatki jedna po drugiej albo skompresowany strumień wideo.
 
-## Czym są siłowniki?
+## Czym są elementy wykonawcze?
 
-Siłowniki to przeciwieństwo czujników – przekształcają sygnał elektryczny z urządzenia IoT w interakcję ze światem fizycznym, taką jak emitowanie światła lub dźwięku, czy poruszanie silnikiem.
+Elementy wykonawcze są przeciwieństwem czujników — przekształcają sygnał elektryczny z urządzenia IoT w oddziaływanie na świat fizyczny, na przykład emisję światła lub dźwięku albo poruszanie silnikiem.
 
-Niektóre popularne siłowniki to:
+Do popularnych elementów wykonawczych należą:
 
-* Dioda LED – emituje światło po włączeniu.
-* Głośnik – emituje dźwięk na podstawie przesłanego sygnału, od prostego brzęczyka po głośnik audio odtwarzający muzykę.
-* Silnik krokowy – przekształca sygnał w określoną ilość obrotu, np. obrót pokrętła o 90°.
-* Przekaźnik – przełącznik, który można włączyć lub wyłączyć za pomocą sygnału elektrycznego. Pozwala na włączenie większych napięć za pomocą małego napięcia z urządzenia IoT.
-* Ekrany – bardziej złożone siłowniki, które wyświetlają informacje na wielosegmentowym wyświetlaczu. Ekrany mogą być od prostych wyświetlaczy LED po wysokiej rozdzielczości monitory wideo.
+* Dioda LED — po włączeniu emituje światło
+* Głośnik — emituje dźwięk zależnie od przesłanego sygnału; może to być prosty brzęczyk lub głośnik odtwarzający muzykę
+* Silnik krokowy — przekształca sygnał w określony obrót, na przykład obrót pokrętła o 90°
+* Przekaźnik — przełącznik, który można włączyć lub wyłączyć za pomocą sygnału elektrycznego. Pozwala on użyć niskiego napięcia z urządzenia IoT do włączania urządzeń zasilanych wyższym napięciem.
+* Ekrany — bardziej złożone elementy wykonawcze, które wyświetlają informacje na wielosegmentowym wyświetlaczu. Mogą to być zarówno proste wyświetlacze LED, jak i monitory wideo o wysokiej rozdzielczości.
 
-✅ Zrób małe badanie. Jakie siłowniki ma Twój telefon?
+✅ Zrób rozeznanie. Jakie elementy wykonawcze ma Twój telefon?
 
-## Jak używać siłownika
+## Używanie elementu wykonawczego
 
-Skorzystaj z odpowiedniego przewodnika, aby dodać siłownik do swojego urządzenia IoT, sterowany przez czujnik, aby zbudować lampkę nocną IoT. Będzie ona zbierać poziomy światła z czujnika światła i używać siłownika w postaci diody LED do emitowania światła, gdy wykryty poziom światła będzie zbyt niski.
+Skorzystaj z odpowiedniego przewodnika poniżej, aby dodać do urządzenia IoT element wykonawczy sterowany przez czujnik i zbudować lampkę nocną IoT. Urządzenie będzie zbierać dane o natężeniu światła z czujnika światła i używać diody LED jako elementu wykonawczego, który emituje światło, gdy wykryty poziom światła jest zbyt niski.
 
-![Schemat przepływu zadania pokazujący odczyt i sprawdzanie poziomów światła oraz sterowanie diodą LED](../../../../../translated_images/pl/assignment-1-flow.7552a51acb1a5ec8.webp)
+![Schemat blokowy zadania pokazujący odczyt i sprawdzanie poziomu światła oraz włączanie diody LED](../../../../../translated_images/pl/assignment-1-flow.7552a51acb1a5ec8.webp)
 
-* [Arduino - Wio Terminal](wio-terminal-actuator.md)
-* [Komputer jednopłytkowy - Raspberry Pi](pi-actuator.md)
-* [Komputer jednopłytkowy - Wirtualne urządzenie](virtual-device-actuator.md)
+* [Arduino — Wio Terminal](wio-terminal-actuator.md)
+* [Komputer jednopłytkowy — Raspberry Pi](pi-actuator.md)
+* [Komputer jednopłytkowy — urządzenie wirtualne](virtual-device-actuator.md)
 
-## Rodzaje siłowników
+## Rodzaje elementów wykonawczych
 
-Podobnie jak czujniki, siłowniki mogą być analogowe lub cyfrowe.
+Podobnie jak czujniki, elementy wykonawcze są analogowe lub cyfrowe.
 
-### Analogowe siłowniki
+### Analogowe elementy wykonawcze
 
-Analogowe siłowniki przyjmują sygnał analogowy i przekształcają go w jakąś interakcję, gdzie interakcja zmienia się w zależności od dostarczonego napięcia.
+Analogowe elementy wykonawcze przyjmują sygnał analogowy i przekształcają go w pewien rodzaj oddziaływania, którego intensywność zależy od dostarczonego napięcia.
 
-Przykładem jest ściemnialne światło, takie jak te, które możesz mieć w domu. Ilość dostarczonego napięcia decyduje o jasności światła.
-![Światło przyciemnione przy niskim napięciu i jaśniejsze przy wyższym napięciu](../../../../../translated_images/pl/dimmable-light.9ceffeb195dec1a8.webp)
+Przykładem jest ściemniana lampa, taka jak te używane w domu. Ilość napięcia dostarczanego do lampy określa jej jasność.
 
-Podobnie jak w przypadku czujników, rzeczywiste urządzenie IoT działa na sygnałach cyfrowych, a nie analogowych. Oznacza to, że aby wysłać sygnał analogowy, urządzenie IoT potrzebuje przetwornika cyfrowo-analogowego (DAC), który może być wbudowany bezpośrednio w urządzenie IoT lub znajdować się na płytce połączeniowej. Przetwornik ten zamienia 0 i 1 z urządzenia IoT na napięcie analogowe, które może być używane przez siłownik.
+![Lampa przygaszona przy niższym napięciu i jaśniej świecąca przy wyższym napięciu](../../../../../translated_images/pl/dimmable-light.9ceffeb195dec1a8.webp)
 
-✅ Co Twoim zdaniem się stanie, jeśli urządzenie IoT wyśle napięcie wyższe niż to, które siłownik może obsłużyć?  
-⛔️ NIE testuj tego w praktyce.
+Podobnie jak w przypadku czujników, rzeczywiste urządzenie IoT działa na sygnałach cyfrowych, a nie analogowych. Oznacza to, że aby wysłać sygnał analogowy, urządzenie IoT potrzebuje przetwornika cyfrowo-analogowego (DAC), wbudowanego bezpośrednio w urządzenie IoT lub znajdującego się na płytce złączy. Przetworzy on zera i jedynki z urządzenia IoT na napięcie analogowe, którego może użyć element wykonawczy.
 
-#### Modulacja szerokości impulsu (PWM)
+✅ Jak myślisz, co się stanie, jeśli urządzenie IoT wyśle napięcie wyższe, niż może obsłużyć element wykonawczy?
+⛔️ NIE testuj tego.
 
-Inną opcją konwersji sygnałów cyfrowych z urządzenia IoT na sygnał analogowy jest modulacja szerokości impulsu (PWM). Polega to na wysyłaniu wielu krótkich impulsów cyfrowych, które działają jak sygnał analogowy.
+#### Modulacja szerokości impulsu
 
-Na przykład PWM można użyć do kontrolowania prędkości silnika.
+Inną metodą przekształcania sygnałów cyfrowych z urządzenia IoT w sygnał analogowy jest modulacja szerokości impulsu. Polega ona na wysyłaniu wielu krótkich impulsów cyfrowych, które działają tak, jakby były sygnałem analogowym.
 
-Wyobraź sobie, że sterujesz silnikiem zasilanym napięciem 5V. Wysyłasz krótki impuls do silnika, przełączając napięcie na wysokie (5V) na dwie setne sekundy (0,02s). W tym czasie silnik może wykonać jedną dziesiątą obrotu, czyli 36°. Następnie sygnał pauzuje na dwie setne sekundy (0,02s), wysyłając niski sygnał (0V). Każdy cykl włączania i wyłączania trwa 0,04s. Cykl ten powtarza się.
+Możesz na przykład użyć PWM do sterowania prędkością silnika.
 
-![Modulacja szerokości impulsu - obrót silnika z prędkością 150 RPM](../../../../../translated_images/pl/pwm-motor-150rpm.83347ac04ca38482.webp)
+Wyobraź sobie, że sterujesz silnikiem zasilanym napięciem 5 V. Wysyłasz do silnika krótki impuls, przełączając napięcie na wysokie (5 V) na dwie setne sekundy (0,02 s). W tym czasie silnik może obrócić się o jedną dziesiątą obrotu, czyli o 36°. Następnie sygnał jest wstrzymywany na dwie setne sekundy (0,02 s), a wysyłany jest sygnał niski (0 V). Każdy cykl włączenia i wyłączenia trwa 0,04 s. Następnie cykl się powtarza.
 
-Oznacza to, że w ciągu jednej sekundy wysyłasz 25 impulsów 5V trwających 0,02s, które obracają silnik, a każdy z nich jest poprzedzony 0,02s przerwy przy 0V, gdy silnik się nie obraca. Każdy impuls obraca silnik o jedną dziesiątą obrotu, co oznacza, że silnik wykonuje 2,5 obrotu na sekundę. Użyłeś sygnału cyfrowego, aby obrócić silnik z prędkością 2,5 obrotu na sekundę, czyli 150 [obrotów na minutę](https://wikipedia.org/wiki/Revolutions_per_minute) (niestandardowa jednostka prędkości obrotowej).
+![Obrót silnika z modulacją szerokości impulsu przy 150 obr./min](../../../../../translated_images/pl/pwm-motor-150rpm.83347ac04ca38482.webp)
+
+Oznacza to, że w ciągu jednej sekundy wysyłasz 25 impulsów 5 V o długości 0,02 s, które obracają silnik; po każdym z nich następuje trwająca 0,02 s przerwa z napięciem 0 V, podczas której silnik się nie obraca. Każdy impuls obraca silnik o jedną dziesiątą obrotu, co oznacza, że silnik wykonuje 2,5 obrotu na sekundę. Za pomocą sygnału cyfrowego udało Ci się obracać silnik z prędkością 2,5 obrotu na sekundę, czyli 150 [obrotów na minutę](https://wikipedia.org/wiki/Revolutions_per_minute) (niestandardowa jednostka prędkości obrotowej).
 
 ```output
 25 pulses per second x 0.1 rotations per pulse = 2.5 rotations per second
 2.5 rotations per second x 60 seconds in a minute = 150rpm
 ```
 
-> 🎓 Gdy sygnał PWM jest włączony przez połowę czasu, a wyłączony przez drugą połowę, nazywa się to [cyklem pracy 50%](https://wikipedia.org/wiki/Duty_cycle). Cykl pracy mierzy się jako procent czasu, w którym sygnał jest w stanie włączonym w porównaniu do stanu wyłączonego.
+> 🎓 Gdy sygnał PWM jest włączony przez połowę czasu, a przez drugą połowę wyłączony, mówimy o [wypełnieniu 50%](https://wikipedia.org/wiki/Duty_cycle). Wypełnienie określa się jako procent czasu, przez jaki sygnał jest w stanie wysokim, w stosunku do czasu, przez jaki jest w stanie niskim.
 
-![Modulacja szerokości impulsu - obrót silnika z prędkością 75 RPM](../../../../../translated_images/pl/pwm-motor-75rpm.a5e4c939934b6e14.webp)
+![Obrót silnika z modulacją szerokości impulsu przy 75 obr./min](../../../../../translated_images/pl/pwm-motor-75rpm.a5e4c939934b6e14.webp)
 
-Możesz zmienić prędkość silnika, zmieniając długość impulsów. Na przykład, przy tym samym silniku możesz zachować ten sam czas cyklu 0,04s, ale skrócić impuls włączony do 0,01s, a impuls wyłączony wydłużyć do 0,03s. Liczba impulsów na sekundę (25) pozostaje taka sama, ale każdy impuls włączony jest o połowę krótszy. Krótszy impuls obraca silnik o jedną dwudziestą obrotu, a przy 25 impulsach na sekundę silnik wykona 1,25 obrotu na sekundę, czyli 75 RPM. Zmieniając prędkość impulsów sygnału cyfrowego, zmniejszyłeś prędkość analogowego silnika o połowę.
+Możesz zmienić prędkość silnika, zmieniając długość impulsów. Na przykład w tym samym silniku możesz zachować czas cyklu 0,04 s, skrócić impuls włączający do 0,01 s, a wydłużyć impuls wyłączający do 0,03 s. Liczba impulsów na sekundę pozostaje taka sama (25), ale każdy impuls włączający jest o połowę krótszy. Impuls o połowę krótszy obraca silnik tylko o jedną dwudziestą obrotu, a przy 25 impulsach na sekundę silnik wykona 1,25 obrotu na sekundę, czyli 75 obr./min. Zmieniając prędkość impulsów sygnału cyfrowego, zmniejszysz o połowę prędkość silnika analogowego.
 
 ```output
 25 pulses per second x 0.05 rotations per pulse = 1.25 rotations per second
 1.25 rotations per second x 60 seconds in a minute = 75rpm
 ```
 
-✅ Jak utrzymać płynność obrotów silnika, szczególnie przy niskich prędkościach? Czy użyłbyś małej liczby długich impulsów z długimi przerwami, czy wielu bardzo krótkich impulsów z krótkimi przerwami?
+✅ Jak zapewnić płynny obrót silnika, zwłaszcza przy niskich prędkościach? Czy użyć niewielu długich impulsów z długimi przerwami, czy wielu bardzo krótkich impulsów z bardzo krótkimi przerwami?
 
-> 💁 Niektóre czujniki również używają PWM do konwersji sygnałów analogowych na cyfrowe.
+> 💁 Niektóre czujniki również używają PWM do przekształcania sygnałów analogowych w cyfrowe.
 
-> 🎓 Więcej o modulacji szerokości impulsu możesz przeczytać na [stronie Wikipedii o PWM](https://wikipedia.org/wiki/Pulse-width_modulation).
+> 🎓 Więcej o modulacji szerokości impulsu przeczytasz na stronie [Modulacja szerokości impulsu w Wikipedii](https://wikipedia.org/wiki/Pulse-width_modulation).
 
-### Siłowniki cyfrowe
+### Cyfrowe elementy wykonawcze
 
-Siłowniki cyfrowe, podobnie jak czujniki cyfrowe, mają dwa stany kontrolowane przez wysokie lub niskie napięcie albo mają wbudowany DAC, który pozwala na konwersję sygnału cyfrowego na analogowy.
+Cyfrowe elementy wykonawcze, podobnie jak cyfrowe czujniki, mają albo dwa stany sterowane wysokim lub niskim napięciem, albo wbudowany przetwornik DAC, który umożliwia przekształcenie sygnału cyfrowego w analogowy.
 
-Prostym siłownikiem cyfrowym jest dioda LED. Gdy urządzenie wysyła sygnał cyfrowy 1, wysyłane jest wysokie napięcie, które zapala diodę LED. Gdy wysyłany jest sygnał cyfrowy 0, napięcie spada do 0V i dioda LED gaśnie.
+Prostym cyfrowym elementem wykonawczym jest dioda LED. Gdy urządzenie wysyła sygnał cyfrowy 1, podawane jest wysokie napięcie i dioda LED się świeci. Gdy wysyłany jest sygnał cyfrowy 0, napięcie spada do 0 V i dioda LED gaśnie.
 
-![Dioda LED wyłączona przy 0V i włączona przy 5V](../../../../../translated_images/pl/led.ec6d94f66676a174.webp)
+![Dioda LED jest wyłączona przy napięciu 0 V, a włączona przy 5 V](../../../../../translated_images/pl/led.ec6d94f66676a174.webp)
 
-✅ Jakie inne proste siłowniki dwustanowe przychodzą Ci do głowy? Jednym z przykładów jest elektromagnes (solenoid), który można aktywować, aby np. przesunąć rygiel drzwi, blokując/odblokowując drzwi.
+✅ Jakie inne proste, dwustanowe elementy wykonawcze przychodzą Ci do głowy? Jednym z przykładów jest elektrozawór, czyli elektromagnes, który można uruchomić, aby na przykład przesunąć rygiel drzwi, blokując je/lub odblokowując.
 
-Bardziej zaawansowane siłowniki cyfrowe, takie jak ekrany, wymagają przesyłania danych cyfrowych w określonych formatach. Zazwyczaj są one dostarczane z bibliotekami, które ułatwiają wysyłanie odpowiednich danych do ich sterowania.
+Bardziej zaawansowane cyfrowe elementy wykonawcze, takie jak ekrany, wymagają przesyłania danych cyfrowych w określonych formatach. Zazwyczaj są dostarczane z bibliotekami ułatwiającymi wysyłanie odpowiednich danych do sterowania nimi.
 
 ---
 
 ## 🚀 Wyzwanie
 
-Wyzwanie z ostatnich dwóch lekcji polegało na wymienieniu jak największej liczby urządzeń IoT znajdujących się w Twoim domu, szkole lub miejscu pracy oraz określeniu, czy są one oparte na mikrokontrolerach, komputerach jednopłytkowych, czy może na mieszance obu.
+Wyzwanie z dwóch poprzednich lekcji polegało na wypisaniu jak największej liczby urządzeń IoT znajdujących się w domu, szkole lub miejscu pracy oraz ustaleniu, czy są oparte na mikrokontrolerach, komputerach jednopłytkowych, czy też na obu tych rozwiązaniach.
 
-Dla każdego wymienionego urządzenia zastanów się, z jakimi czujnikami i siłownikami są one połączone. Jaki jest cel każdego czujnika i siłownika podłączonego do tych urządzeń?
+Do jakich czujników i elementów wykonawczych podłączone jest każde z wymienionych przez Ciebie urządzeń? Jakie jest przeznaczenie każdego z podłączonych do tych urządzeń czujników i elementów wykonawczych?
 
 ## Quiz po wykładzie
 
 [Quiz po wykładzie](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/6)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-* Przeczytaj o elektryczności i obwodach na [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).  
-* Przeczytaj o różnych typach czujników temperatury w [przewodniku Seeed Studios o czujnikach temperatury](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/).  
-* Przeczytaj o diodach LED na [stronie Wikipedii o diodach LED](https://wikipedia.org/wiki/Light-emitting_diode).  
+* Poczytaj o elektryczności i obwodach na stronie [ThingLearn](http://thinglearn.jenlooper.com/curriculum/).
+* Poczytaj o różnych typach czujników temperatury w przewodniku [Seeed Studios dotyczącym czujników temperatury](https://www.seeedstudio.com/blog/2019/10/14/temperature-sensors-for-arduino-projects/)
+* Poczytaj o diodach LED na stronie [Wikipedia: dioda LED](https://wikipedia.org/wiki/Light-emitting_diode)
 
 ## Zadanie
 
-[Zbadaj czujniki i siłowniki](assignment.md)  
+[Poszukaj informacji o czujnikach i elementach wykonawczych](assignment.md)
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

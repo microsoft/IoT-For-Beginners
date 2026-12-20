@@ -1,20 +1,22 @@
-# Điều tra dữ liệu GPS khác
+# Khảo sát dữ liệu GPS khác
 
 ## Hướng dẫn
 
-Các câu NMEA từ cảm biến GPS của bạn chứa dữ liệu khác ngoài vị trí. Hãy điều tra dữ liệu bổ sung này và sử dụng nó trong thiết bị IoT của bạn.
+Các câu NMEA từ cảm biến GPS của bạn có những dữ liệu khác ngoài vị trí. Hãy khảo sát dữ liệu bổ sung và sử dụng chúng trong thiết bị IoT của bạn.
 
-Ví dụ - bạn có thể lấy ngày và giờ hiện tại không? Nếu bạn đang sử dụng vi điều khiển, bạn có thể đặt đồng hồ bằng dữ liệu GPS theo cách tương tự như bạn đã làm với tín hiệu NTP trong dự án trước không? Bạn có thể lấy độ cao (chiều cao của bạn so với mực nước biển) hoặc tốc độ hiện tại của bạn không?
+Ví dụ - bạn có thể lấy ngày và giờ hiện tại không? Nếu đang dùng vi điều khiển, bạn có thể cài đặt đồng hồ bằng dữ liệu GPS giống như cách bạn đã cài đặt bằng tín hiệu NTP trong dự án trước không? Bạn có thể lấy độ cao (độ cao của bạn so với mực nước biển), hoặc tốc độ hiện tại của bạn không?
 
-Nếu bạn đang sử dụng thiết bị IoT ảo, bạn có thể lấy một số dữ liệu này bằng cách gửi các câu NMEA được tạo bằng công cụ [nmeagen.org](https://www.nmeagen.org).
+Nếu đang sử dụng thiết bị IoT ảo, bạn có thể lấy một số dữ liệu này bằng cách gửi các câu NMEA được tạo bằng công cụ [nmeagen.org](https://www.nmeagen.org).
 
-## Tiêu chí đánh giá
+## Thang đánh giá
 
 | Tiêu chí | Xuất sắc | Đạt yêu cầu | Cần cải thiện |
-| -------- | --------- | ----------- | ------------- |
-| Lấy thêm dữ liệu GPS | Có thể lấy và sử dụng thêm dữ liệu GPS, hoặc làm dữ liệu telemetry hoặc để thiết lập thiết bị IoT | Có thể lấy thêm dữ liệu GPS, nhưng không thể sử dụng nó | Không thể lấy thêm dữ liệu GPS |
+| -------- | --------- | -------- | ----------------- |
+| Lấy thêm dữ liệu GPS | Có thể lấy và sử dụng thêm dữ liệu GPS, dưới dạng dữ liệu đo từ xa hoặc để thiết lập thiết bị IoT | Có thể lấy thêm dữ liệu GPS nhưng không thể sử dụng chúng | Không thể lấy thêm dữ liệu GPS |
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

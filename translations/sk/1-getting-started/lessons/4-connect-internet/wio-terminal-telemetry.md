@@ -1,50 +1,50 @@
-# Ovládajte svoje nočné svetlo cez internet - Wio Terminal
+# Ovládajte svoje nočné svetlo cez internet – Wio Terminal
 
-V tejto časti lekcie budete posielať telemetriu s úrovňami svetla z vášho Wio Terminal na MQTT broker.
+V tejto časti lekcie odošlete telemetrické údaje o úrovni osvetlenia zo zariadenia Wio Terminal do sprostredkovateľa MQTT.
 
-## Nainštalujte knižnice JSON pre Arduino
+## Nainštalujte knižnice Arduino pre JSON
 
-Populárnym spôsobom posielania správ cez MQTT je použitie JSON. Existuje knižnica pre Arduino, ktorá uľahčuje čítanie a zapisovanie JSON dokumentov.
+Obľúbeným spôsobom odosielania správ cez MQTT je použitie JSON. Knižnica Arduino pre JSON uľahčuje čítanie a zapisovanie dokumentov JSON.
 
 ### Úloha
 
-Nainštalujte knižnicu Arduino JSON.
+Nainštalujte knižnicu ArduinoJson.
 
 1. Otvorte projekt nočného svetla vo VS Code.
 
-1. Pridajte nasledujúci riadok do zoznamu `lib_deps` v súbore `platformio.ini`:
+1. Pridajte nasledujúci riadok navyše do zoznamu `lib_deps` v súbore `platformio.ini` :
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    Týmto sa importuje [ArduinoJson](https://arduinojson.org), knižnica JSON pre Arduino.
+    Týmto sa importuje [ArduinoJson](https://arduinojson.org), knižnica Arduino pre JSON.
 
 ## Publikovanie telemetrie
 
-Ďalším krokom je vytvorenie JSON dokumentu s telemetriou a jeho odoslanie na MQTT broker.
+Ďalším krokom je vytvorenie dokumentu JSON s telemetrickými údajmi a jeho odoslanie do sprostredkovateľa MQTT.
 
-### Úloha - publikovanie telemetrie
+### Úloha – publikovanie telemetrie
 
-Publikujte telemetriu na MQTT broker.
+Publikujte telemetriu do sprostredkovateľa MQTT.
 
-1. Pridajte nasledujúci kód na koniec súboru `config.h`, aby ste definovali názov témy telemetrie pre MQTT broker:
+1. Pridajte nasledujúci kód na koniec `config.h` súboru na definovanie názvu témy telemetrie pre sprostredkovateľa MQTT:
 
     ```cpp
     const string CLIENT_TELEMETRY_TOPIC = ID + "/telemetry";
     ```
 
-    `CLIENT_TELEMETRY_TOPIC` je téma, na ktorú zariadenie bude publikovať úrovne svetla.
+    Názov `CLIENT_TELEMETRY_TOPIC` je téma, na ktorú bude zariadenie odosielať údaje o úrovni osvetlenia.
 
-1. Otvorte súbor `main.cpp`.
+1. Otvorte `main.cpp` súbor
 
-1. Pridajte nasledujúci príkaz `#include` na začiatok súboru:
+1. Pridajte nasledujúcu `#include` direktívu na začiatok súboru:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. Pridajte nasledujúci kód do funkcie `loop`, tesne pred `delay`:
+1. Pridajte nasledujúci kód do funkcie `loop` tesne pred `delay`:
 
     ```cpp
     int light = analogRead(WIO_LIGHT);
@@ -61,9 +61,9 @@ Publikujte telemetriu na MQTT broker.
     client.publish(CLIENT_TELEMETRY_TOPIC.c_str(), telemetry.c_str());
     ```
 
-    Tento kód načíta úroveň svetla a vytvorí JSON dokument pomocou ArduinoJson, ktorý obsahuje túto úroveň. Následne sa tento dokument serializuje na reťazec a publikuje na telemetrickú MQTT tému pomocou MQTT klienta.
+    Tento kód načíta úroveň osvetlenia a pomocou knižnice ArduinoJson vytvorí dokument JSON, ktorý túto úroveň obsahuje. Potom sa dokument serializuje do reťazca a klient MQTT ho publikuje v téme MQTT pre telemetriu.
 
-1. Nahrajte kód do vášho Wio Terminal a použite Serial Monitor na sledovanie úrovní svetla, ktoré sa odosielajú na MQTT broker.
+1. Nahrajte kód do zariadenia Wio Terminal a pomocou sériového monitora sledujte, ako sa údaje o úrovni osvetlenia odosielajú do sprostredkovateľa MQTT.
 
     ```output
     Connecting to WiFi..
@@ -74,11 +74,13 @@ Publikujte telemetriu na MQTT broker.
     Sending telemetry {"light":583}
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-telemetry/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-telemetry/wio-terminal) .
 
 😀 Úspešne ste odoslali telemetriu zo svojho zariadenia.
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,37 @@
-# Dekódovanie GPS dát - Wio Terminal
+# Dekódovanie údajov GPS – Wio Terminal
 
-V tejto časti lekcie budete dekódovať NMEA správy prečítané zo senzora GPS pomocou Wio Terminal a extrahovať zemepisnú šírku a dĺžku.
+V tejto časti lekcie dekódujete správy NMEA načítané zo snímača GPS zariadením Wio Terminal a získate zemepisnú šírku a dĺžku.
 
-## Dekódovanie GPS dát
+## Dekódovanie údajov GPS
 
-Keď sú surové NMEA dáta prečítané zo sériového portu, môžu byť dekódované pomocou open source knižnice NMEA.
+Po načítaní nespracovaných údajov NMEA zo sériového portu ich možno dekódovať pomocou knižnice NMEA s otvoreným zdrojovým kódom.
 
-### Úloha - dekódovanie GPS dát
+### Úloha – dekódovanie údajov GPS
 
-Naprogramujte zariadenie na dekódovanie GPS dát.
+Naprogramujte zariadenie na dekódovanie údajov GPS.
 
-1. Otvorte projekt aplikácie `gps-sensor`, ak ešte nie je otvorený.
+1. Otvorte `gps-sensor` projekt aplikácie, ak ešte nie je otvorený
 
-1. Pridajte závislosť knižnice [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) do súboru `platformio.ini` projektu. Táto knižnica obsahuje kód na dekódovanie NMEA dát.
+1. Pridajte závislosť od knižnice [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) do súboru projektu `platformio.ini` súboru. Táto knižnica obsahuje kód na dekódovanie údajov NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. V súbore `main.cpp` pridajte direktívu pre zahrnutie knižnice TinyGPSPlus:
+1. V `main.cpp`, pridajte direktívu include pre knižnicu TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Pod deklaráciou `Serial3` deklarujte objekt TinyGPSPlus na spracovanie NMEA viet:
+1. Pod deklaráciou `Serial3`, deklarujte objekt TinyGPSPlus na spracovanie viet NMEA:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Zmeňte obsah funkcie `printGPSData` na nasledujúce:
+1. Zmeňte obsah `printGPSData` funkcie na nasledujúci:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Naprogramujte zariadenie na dekódovanie GPS dát.
     }
     ```
 
-    Tento kód číta ďalší znak zo sériového portu UART do dekodéra NMEA `gps`. Po každom znaku skontroluje, či dekodér prečítal platnú vetu, a potom skontroluje, či prečítal platnú polohu. Ak je poloha platná, odošle ju do sériového monitora spolu s počtom satelitov, ktoré prispeli k tomuto fixu.
+    Tento kód načíta ďalší znak zo sériového portu UART do `gps` dekodéra NMEA. Po každom znaku skontroluje, či dekodér načítal platnú vetu, a potom overí, či načítal platnú polohu. Ak je poloha platná, odošle ju do sériového monitora spolu s počtom satelitov, ktoré prispeli k určeniu tejto polohy.
 
-1. Zostavte a nahrajte kód do Wio Terminal.
+1. Zostavte a nahrajte kód do zariadenia Wio Terminal.
 
-1. Po nahraní môžete monitorovať údaje o polohe GPS pomocou sériového monitora.
+1. Po nahratí môžete údaje o polohe GPS sledovať pomocou sériového monitora.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Naprogramujte zariadenie na dekódovanie GPS dát.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Tento kód nájdete v priečinku [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Tento kód nájdete v priečinku [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) .
 
-😀 Váš program senzora GPS s dekódovaním dát bol úspešný!
+😀 Program snímača GPS s dekódovaním údajov úspešne fungoval.!
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,56 +1,56 @@
-# Mäta jordfuktighet - Virtuell IoT-hårdvara
+# Mät markfuktighet – virtuell IoT-maskinvara
 
-I denna del av lektionen kommer du att lägga till en kapacitiv jordfuktighetssensor till din virtuella IoT-enhet och läsa värden från den.
+I den här delen av lektionen lägger du till en kapacitiv markfuktighetssensor till din virtuella IoT-enhet och läser av värden från den.
 
-## Virtuell hårdvara
+## Virtuell maskinvara
 
-Den virtuella IoT-enheten kommer att använda en simulerad Grove kapacitiv jordfuktighetssensor. Detta gör att labbet förblir detsamma som att använda en Raspberry Pi med en fysisk Grove kapacitiv jordfuktighetssensor.
+Den virtuella IoT-enheten använder en simulerad kapacitiv Grove-markfuktighetssensor. Det gör att den här laborationen är densamma som om du använde en Raspberry Pi med en fysisk kapacitiv Grove-markfuktighetssensor.
 
-I en fysisk IoT-enhet skulle jordfuktighetssensorn vara en kapacitiv sensor som mäter jordfuktighet genom att detektera jordens kapacitans, en egenskap som förändras när jordfuktigheten ändras. När jordfuktigheten ökar, minskar spänningen.
+I en fysisk IoT-enhet skulle markfuktighetssensorn vara en kapacitiv sensor som mäter markfuktigheten genom att känna av jordens kapacitans, en egenskap som förändras när markfuktigheten ändras. När markfuktigheten ökar minskar spänningen.
 
-Detta är en analog sensor, så den använder en simulerad 10-bitars ADC för att rapportera ett värde mellan 1-1 023.
+Det här är en analog sensor och använder därför en simulerad 10-bitars ADC för att rapportera ett värde från 1 till 1 023.
 
-### Lägg till jordfuktighetssensorn i CounterFit
+### Lägg till markfuktighetssensorn i CounterFit
 
-För att använda en virtuell jordfuktighetssensor måste du lägga till den i CounterFit-appen.
+Om du vill använda en virtuell markfuktighetssensor måste du lägga till den i CounterFit-appen
 
-#### Uppgift - Lägg till jordfuktighetssensorn i CounterFit
+#### Uppgift – Lägg till markfuktighetssensorn i CounterFit
 
-Lägg till jordfuktighetssensorn i CounterFit-appen.
+Lägg till markfuktighetssensorn i CounterFit-appen.
 
-1. Skapa en ny Python-app på din dator i en mapp som heter `soil-moisture-sensor` med en enda fil som heter `app.py` och en Python-virtuell miljö, och lägg till CounterFit pip-paketen.
+1. Skapa en ny Python-app på datorn i en mapp som heter `soil-moisture-sensor` med en enda fil som heter `app.py` och en virtuell Python-miljö, och lägg till CounterFit-paketen från pip.
 
-    > ⚠️ Du kan hänvisa till [instruktionerna för att skapa och ställa in ett CounterFit Python-projekt i lektion 1 om det behövs](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
+    > ⚠️ Du kan läsa [instruktionerna för att skapa och konfigurera ett CounterFit Python-projekt i lektion 1 om det behövs](../../../1-getting-started/lessons/1-introduction-to-iot/virtual-device.md).
 
-1. Se till att CounterFit-webbappen körs.
+1. Se till att CounterFits webbapp körs
 
-1. Skapa en jordfuktighetssensor:
+1. Skapa en markfuktighetssensor:
 
-    1. I rutan *Create sensor* i panelen *Sensors*, öppna rullgardinsmenyn *Sensor type* och välj *Soil Moisture*.
+    1. I rutan *Skapa sensor* i panelen *Sensorer* öppnar du rutan *Sensortyp* och väljer *Markfuktighet*.
 
-    1. Låt *Units* vara inställd på *NoUnits*.
+    1. Låt *Enheter* vara inställt på *NoUnits*
 
-    1. Kontrollera att *Pin* är inställd på *0*.
+    1. Se till att *Stift* är inställt på *0*
 
-    1. Välj knappen **Add** för att skapa *Soil Moisture*-sensorn på Pin 0.
+    1. Välj knappen **Lägg till** för att skapa *markfuktighetssensorn* på stift 0
 
-    ![Inställningar för jordfuktighetssensorn](../../../../../translated_images/sv/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
+    ![Markfuktighetssensorns inställningar](../../../../../translated_images/sv/counterfit-create-soil-moisture-sensor.35266135a5e0ae68.webp)
 
-    Jordfuktighetssensorn kommer att skapas och visas i sensorlistan.
+    Markfuktighetssensorn skapas och visas i sensorlistan.
 
-    ![Den skapade jordfuktighetssensorn](../../../../../translated_images/sv/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
+    ![Den skapade markfuktighetssensorn](../../../../../translated_images/sv/counterfit-soil-moisture-sensor.81742b2de0e9de60.webp)
 
-## Programmera appen för jordfuktighetssensorn
+## Programmera appen för markfuktighetssensorn
 
-Appen för jordfuktighetssensorn kan nu programmeras med hjälp av CounterFit-sensorer.
+Appen för markfuktighetssensorn kan nu programmeras med CounterFit-sensorerna.
 
-### Uppgift - Programmera appen för jordfuktighetssensorn
+### Uppgift – Programmera appen för markfuktighetssensorn
 
-Programmera appen för jordfuktighetssensorn.
+Programmera appen för markfuktighetssensorn.
 
-1. Se till att appen `soil-moisture-sensor` är öppen i VS Code.
+1. Se till att `soil-moisture-sensor` appen är öppen i VS Code
 
-1. Öppna filen `app.py`.
+1. Öppna `app.py` filen
 
 1. Lägg till följande kod högst upp i `app.py` för att ansluta appen till CounterFit:
 
@@ -59,24 +59,24 @@ Programmera appen för jordfuktighetssensorn.
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-1. Lägg till följande kod i filen `app.py` för att importera några nödvändiga bibliotek:
+1. Lägg till följande kod i `app.py` filen för att importera några nödvändiga bibliotek:
 
     ```python
     import time
     from counterfit_shims_grove.adc import ADC
     ```
 
-    `import time`-satsen importerar modulen `time` som kommer att användas senare i denna uppgift.
+    Satsen `import time` importerar `time` modulen som ska användas senare i den här uppgiften.
 
-    `from counterfit_shims_grove.adc import ADC`-satsen importerar klassen `ADC` för att interagera med en virtuell analog-till-digital-omvandlare som kan anslutas till en CounterFit-sensor.
+    The `from counterfit_shims_grove.adc import ADC` statement imports the `ADC` class to interact with a virtual analog to digital converter that can connect to a CounterFit sensor.
 
-1. Lägg till följande kod under detta för att skapa en instans av klassen `ADC`:
+1. Lägg till följande kod nedanför för att skapa en instans av klassen `ADC` :
 
     ```python
     adc = ADC()
     ```
 
-1. Lägg till en oändlig loop som läser från denna ADC på pin 0 och skriver resultatet till konsolen. Denna loop kan sedan pausa i 10 sekunder mellan avläsningarna.
+1. Lägg till en oändlig loop som läser från den här ADC:n på stift 0 och skriver resultatet till konsolen. Loopen kan sedan pausa i 10 sekunder mellan avläsningarna.
 
     ```python
     while True:
@@ -86,13 +86,13 @@ Programmera appen för jordfuktighetssensorn.
         time.sleep(10)
     ```
 
-1. Från CounterFit-appen, ändra värdet på jordfuktighetssensorn som kommer att läsas av appen. Du kan göra detta på två sätt:
+1. Ändra värdet på markfuktighetssensorn som appen ska läsa av i CounterFit-appen. Du kan göra det på två sätt:
 
-    * Ange ett nummer i rutan *Value* för jordfuktighetssensorn och välj sedan knappen **Set**. Numret du anger kommer att vara det värde som sensorn returnerar.
+    * Ange ett tal i rutan *Värde* för markfuktighetssensorn och välj sedan knappen **Ange** . Talet du anger blir värdet som sensorn returnerar.
 
-    * Markera kryssrutan *Random* och ange ett *Min*- och *Max*-värde, och välj sedan knappen **Set**. Varje gång sensorn läser ett värde kommer den att läsa ett slumpmässigt nummer mellan *Min* och *Max*.
+    * Markera kryssrutan *Slumpmässig* och ange ett *minimi-* och ett *maximivärde* och välj sedan knappen **Ange** . Varje gång sensorn läser av ett värde hämtas ett slumpmässigt tal mellan *minimi-* och *maximivärdet.*.
 
-1. Kör Python-appen. Du kommer att se jordfuktighetsmätningarna skrivna till konsolen. Ändra *Value* eller inställningarna för *Random* för att se värdet ändras.
+1. Kör Python-appen. Du ser markfuktighetsmätningarna skrivas ut i konsolen. Ändra inställningen för *Värde* eller *Slumpmässig* för att se hur värdet ändras.
 
     ```output
     (.venv) ➜ soil-moisture-sensor $ python app.py 
@@ -104,11 +104,13 @@ Programmera appen för jordfuktighetssensorn.
     Soil Moisture: 388
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device).
+> 💁 Du hittar den här koden i mappen [code/virtual-device](../../../../../2-farm/lessons/2-detect-soil-moisture/code/virtual-device) .
 
-😀 Din jordfuktighetssensorprogram var en framgång!
+😀 Programmet för markfuktighetssensorn fungerade!!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

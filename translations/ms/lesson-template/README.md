@@ -1,20 +1,20 @@
-# [Topik Pelajaran]
+# [Lesson Topic]
 
-![Sisipkan video di sini](../../../lesson-template/video-url)
+![Benamkan video di sini](../../../lesson-template/video-url)
 
-## [Kuiz Pra-kuliah](../../../lesson-template/quiz-url)
+## [Kuiz sebelum kuliah](../../../lesson-template/quiz-url)
 
-[Terangkan apa yang akan kita pelajari]
+[Describe what we will learn]
 
 ### Pengenalan
 
-Terangkan apa yang akan dibincangkan
+Terangkan perkara yang akan dipelajari
 
 > Nota
 
 ### Prasyarat
 
-Langkah-langkah yang sepatutnya telah diselesaikan sebelum pelajaran ini?
+Apakah langkah yang sepatutnya telah diliputi sebelum pelajaran ini?
 
 ### Persediaan
 
@@ -22,35 +22,37 @@ Langkah persediaan untuk memulakan pelajaran ini
 
 ---
 
-[Langkah melalui kandungan dalam blok]
+[Step through content in blocks]
 
-## [Topik 1]
+## [Topic 1]
 
 ### Tugasan:
 
-Bekerjasama untuk meningkatkan kod anda secara progresif bagi membina projek dengan kod yang dikongsi:
+Bekerjasama untuk meningkatkan pangkalan kod anda secara berperingkat bagi membina projek dengan kod kongsi:
 
 ```html
 code blocks
 ```
 
-✅ Semakan Pengetahuan - gunakan masa ini untuk mengembangkan pengetahuan pelajar dengan soalan terbuka
+✅ Semakan Pengetahuan - gunakan peluang ini untuk menguji pengetahuan pelajar dengan soalan terbuka
 
-## [Topik 2]
+## [Topic 2]
 
-## [Topik 3]
+## [Topic 3]
 
-🚀 Cabaran: Tambahkan cabaran untuk pelajar bekerjasama dalam kelas bagi meningkatkan projek
+🚀 Cabaran: Berikan cabaran untuk diselesaikan oleh pelajar secara kolaboratif di dalam kelas bagi menambah baik projek
 
-Pilihan: tambahkan tangkapan skrin UI pelajaran yang telah siap jika sesuai
+Pilihan: tambahkan tangkapan skrin UI pelajaran yang telah selesai jika sesuai
 
-## [Kuiz Pasca-kuliah](../../../lesson-template/quiz-url)
+## [Kuiz selepas kuliah](../../../lesson-template/quiz-url)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-**Tugasan Perlu Diserahkan [MM/YY]**: [Nama Tugasan](assignment.md)
+**Tarikh Akhir Tugasan [MM/YY]**: [Nama Tugasan](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

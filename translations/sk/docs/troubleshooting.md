@@ -1,29 +1,29 @@
 # Sprievodca riešením problémov s Raspberry Pi
 
 Táto príručka ponúka riešenia bežných problémov, ktoré sa vyskytujú pri spúšťaní projektov IoT na zariadeniach Raspberry Pi.  
-Je určená začiatočníkom, ktorí postupujú podľa učebných osnov IoT-For-Beginners, no hodí sa aj na všeobecný vývoj pre Pi.
+Je určená začiatočníkom, ktorí postupujú podľa učebných materiálov IoT-For-Beginners, no hodí sa aj na všeobecný vývoj pre Pi.
 
 ---
 
 ## 1. Chyby pri inštalácii a závislostiach
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-K tomu dochádza, keď nie sú nainštalované požadované moduly Pythonu.
+Stáva sa to vtedy, keď nie sú nainštalované potrebné moduly Pythonu.
 
 **Riešenie:**
 ```bash
 pip3 install <module_name>
 ```
 
-### Nedostatočné oprávnenie pri spúšťaní skriptov
-Často je to spôsobené prístupom ku GPIO, I2C alebo systémovému hardvéru bez zvýšených oprávnení.
+### ❗ Pri spúšťaní skriptov sa zobrazí hlásenie „Permission denied“
+Často je to spôsobené prístupom ku GPIO, I2C alebo systémovému hardvéru bez oprávnení správcu.
 
 **Rýchle riešenie:**
 ```bash
 sudo python3 script.py
 ```
 
-**Odporúčané riešenie (vyhne sa používaniu `sudo` zakaždým):**
+**Odporúčané riešenie (nevyžaduje používanie `sudo` zakaždým):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,9 +41,9 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C / Zariadenia SPI sa nenašli
+❗ Zariadenia I2C / SPI sa nenašli
 
-1. Povoliť rozhrania:
+1. Povoľte rozhrania:
    ```bash
    sudo raspi-config
    ```
@@ -57,10 +57,10 @@ sudo reboot
 
 ---
 
-## 3. Kamera / Problémy s videom
-Kamera sa nerozpoznala alebo sa nepodarilo spustiť
+## 3. Kamera / problémy s videom
+❗ Kamera sa nenašla alebo sa nedá spustiť
 
-1. Povoliť rozhranie kamery:
+1. Povoľte rozhranie kamery:
    ```bash
    sudo raspi-config
    ```
@@ -79,30 +79,30 @@ Kamera sa nerozpoznala alebo sa nepodarilo spustiť
 | Problém                          | Riešenie                                           |
 | -------------------------------- | --------------------------------------------- |
 | Pripojenie SSH bolo odmietnuté           | `sudo raspi-config → Interface Options → SSH` |
-| Zariadenie sa nezobrazuje v sieti    | Skontrolujte IP adresu pomocou: `hostname -I`                 |
+| Zariadenie sa nezobrazuje v sieti    | Zistite IP adresu pomocou: `hostname -I`                 |
 | Pomalé Wi-Fi / nestabilné pripojenie | Uprednostnite pásmo 2,4 GHz, aktualizujte OS                |
-| Nemožno pristupovať k Pi bez monitora a klávesnice     | Pridajte `ssh` súbor do zavádzacej oblasti              |
+| Nedá sa pristupovať k Pi bez monitora a klávesnice     | Pridajte `ssh` súbor do zavádzacej oblasti              |
 
 ---
 
 ## 5. Problémy s výkonom
 
-### Raspberry Pi beží pomaly / má oneskorenú odozvu
+### ❗ Raspberry Pi beží pomaly / zasekáva sa
 
 Zatvorte nepoužívané aplikácie
 
 Obmedzte služby na pozadí
 
-Použite Lite OS, ak nepotrebujete grafické prostredie
+Ak nepotrebujete grafické prostredie, použite Lite OS
 
-Zabezpečte dostatočný napájací zdroj (5 V/3 A alebo viac)
+Zaistite dostatočný zdroj napájania (5 V/3 A alebo viac)
 
-* **Skontrolujte zaťaženie CPU / pamäte:** 
+* **Skontrolujte vyťaženie procesora / využitie pamäte:** 
   ```bash
   top
   htop
   ```
-* **Problémy s úložiskom:**
+* **problémy s úložiskom:**
   ```bash
   sudo apt autoremove
   sudo apt clean

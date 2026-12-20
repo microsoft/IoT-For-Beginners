@@ -1,25 +1,25 @@
 # Decodificar dados de GPS - Wio Terminal
 
-Nesta parte da lição, você irá decodificar as mensagens NMEA lidas do sensor GPS pelo Wio Terminal e extrair a latitude e a longitude.
+Nesta parte da aula, você decodificará as mensagens NMEA lidas pelo Wio Terminal do sensor GPS e extrairá a latitude e a longitude.
 
 ## Decodificar dados de GPS
 
-Uma vez que os dados brutos NMEA tenham sido lidos da porta serial, eles podem ser decodificados usando uma biblioteca NMEA de código aberto.
+Depois que os dados NMEA brutos forem lidos pela porta serial, eles poderão ser decodificados usando uma biblioteca NMEA de código aberto.
 
 ### Tarefa - decodificar dados de GPS
 
-Programe o dispositivo para decodificar os dados do GPS.
+Programe o dispositivo para decodificar os dados de GPS.
 
-1. Abra o projeto do aplicativo `gps-sensor`, caso ainda não esteja aberto.
+1. Abra o `gps-sensor` projeto do app, caso ainda não esteja aberto
 
-1. Adicione uma dependência de biblioteca para a biblioteca [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) no arquivo `platformio.ini` do projeto. Esta biblioteca contém o código necessário para decodificar os dados NMEA.
+1. Adicione uma dependência da biblioteca [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) ao `platformio.ini` arquivo do projeto. Esta biblioteca contém código para decodificar dados NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. No arquivo `main.cpp`, adicione uma diretiva de inclusão para a biblioteca TinyGPSPlus:
+1. Em `main.cpp`, adicione uma diretiva include para a biblioteca TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
@@ -31,7 +31,7 @@ Programe o dispositivo para decodificar os dados do GPS.
     TinyGPSPlus gps;
     ```
 
-1. Altere o conteúdo da função `printGPSData` para o seguinte:
+1. Altere o conteúdo da `printGPSData` função para o seguinte:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programe o dispositivo para decodificar os dados do GPS.
     }
     ```
 
-    Este código lê o próximo caractere da porta serial UART no decodificador NMEA `gps`. Após cada caractere, ele verifica se o decodificador leu uma sentença válida e, em seguida, verifica se leu uma localização válida. Se a localização for válida, ela será enviada para o monitor serial, junto com o número de satélites que contribuíram para essa fixação.
+    Este código lê o próximo caractere da porta serial UART e o envia ao `gps` decodificador NMEA. Após cada caractere, ele verifica se o decodificador leu uma sentença válida e, em seguida, verifica se leu uma localização válida. Se a localização for válida, ele a envia ao monitor serial, junto com o número de satélites que contribuíram para essa localização.
 
-1. Compile e envie o código para o Wio Terminal.
+1. Compile e carregue o código no Wio Terminal.
 
-1. Após o upload, você pode monitorar os dados de localização do GPS usando o monitor serial.
+1. Depois de carregado, você pode monitorar os dados de localização do GPS usando o monitor serial.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programe o dispositivo para decodificar os dados do GPS.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 Você pode encontrar este código no diretório [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) (pasta).
 
-😀 O programa do sensor GPS com decodificação de dados foi um sucesso!
+😀 Seu programa do sensor GPS com decodificação de dados foi um sucesso!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

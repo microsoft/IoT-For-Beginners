@@ -1,18 +1,18 @@
-# 將您的 IoT 裝置連接到雲端 - Wio Terminal
+# 將你的 IoT 裝置連接至雲端 - Wio Terminal
 
-在本課程的這部分，您將把 Wio Terminal 連接到 IoT Hub，以傳送遙測數據並接收指令。
+在本課程的這部分，你會將 Wio Terminal 連接至 IoT Hub，以傳送遙測資料及接收命令。
 
-## 將您的裝置連接到 IoT Hub
+## 將裝置連接至 IoT Hub
 
-下一步是將您的裝置連接到 IoT Hub。
+下一步是將裝置連接至 IoT Hub。
 
-### 任務 - 連接到 IoT Hub
+### 工作 - 連接至 IoT Hub
 
-1. 在 VS Code 中打開 `soil-moisture-sensor` 專案。
+1. 在 VS Code 中開啟 `soil-moisture-sensor` 專案
 
-1. 打開 `platformio.ini` 文件。移除 `knolleary/PubSubClient` 庫的依賴項。這個庫是用來連接到公共 MQTT broker 的，但連接到 IoT Hub 不需要它。
+1. 開啟 `platformio.ini` 檔案。移除 `knolleary/PubSubClient` 程式庫依賴項。這是用來連接至公開 MQTT 訊息代理程式的，但連接至 IoT Hub 時並不需要。
 
-1. 添加以下庫依賴項：
+1. 加入以下程式庫依賴項：
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    `Seeed Arduino RTC` 庫提供了與 Wio Terminal 的實時時鐘交互的代碼，用於追蹤時間。其餘的庫則允許您的 IoT 裝置連接到 IoT Hub。
+    此 `Seeed Arduino RTC` 程式庫提供程式碼，讓你可以與 Wio Terminal 中用來追蹤時間的即時時鐘互動。其餘程式庫則讓你的 IoT 裝置可以連接至 IoT Hub。
 
-1. 在 `platformio.ini` 文件的底部添加以下內容：
+1. 在 `platformio.ini` 檔案底部加入以下內容：
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    這設置了一個編譯器標誌，在編譯 Arduino IoT Hub 代碼時需要。
+    這會設定一個編譯器旗標，編譯 Arduino IoT Hub 程式碼時需要使用此旗標。
 
-1. 打開 `config.h` 標頭文件。移除所有 MQTT 設定，並添加以下裝置連接字串的常量：
+1. 開啟 `config.h` 標頭檔。移除所有 MQTT 設定，並加入以下常數以設定裝置連接字串：
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    將 `<connection string>` 替換為您之前複製的裝置連接字串。
+    將 `<connection string>` 替換為你先前複製的裝置連接字串。
 
-1. 連接到 IoT Hub 使用基於時間的令牌。這意味著 IoT 裝置需要知道當前時間。與 Windows、macOS 或 Linux 等操作系統不同，微控制器不會自動通過網路同步當前時間。因此，您需要添加代碼以從 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 伺服器獲取當前時間。一旦獲取了時間，它可以存儲在 Wio Terminal 的實時時鐘中，允許在稍後日期請求正確的時間，假設裝置未斷電。新增一個名為 `ntp.h` 的文件，並添加以下代碼：
+1. 連接至 IoT Hub 時會使用基於時間的權杖。這表示 IoT 裝置需要知道目前時間。與 Windows、macOS 或 Linux 等作業系統不同，微控制器不會自動透過互聯網同步目前時間。這表示你需要加入程式碼，從 [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) 伺服器取得目前時間。取得時間後，可以將其儲存在 Wio Terminal 的即時時鐘中，讓裝置日後能取得正確時間，前提是裝置沒有失去電源。新增一個名為 `ntp.h` 的檔案，並加入以下程式碼：
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@
     }
     ```
 
-    此代碼的細節超出了本課程的範圍。它定義了一個名為 `initTime` 的函數，用於從 NTP 伺服器獲取當前時間並用它設置 Wio Terminal 的時鐘。
+    此程式碼的詳細內容超出本課程的範圍。它定義了一個名為 `initTime` 的函式，從 NTP 伺服器取得目前時間，並用它設定 Wio Terminal 的時鐘。
 
-1. 打開 `main.cpp` 文件，移除所有 MQTT 代碼，包括 `PubSubClient.h` 標頭文件、`PubSubClient` 變數的聲明、`reconnectMQTTClient` 和 `createMQTTClient` 方法，以及對這些變數和方法的任何調用。此文件應僅包含連接 WiFi、獲取土壤濕度並創建 JSON 文檔的代碼。
+1. 開啟 `main.cpp` 檔案，並移除所有 MQTT 程式碼，包括 `PubSubClient.h` 標頭檔、 `PubSubClient` 變數的宣告、 `reconnectMQTTClient` 和 `createMQTTClient` 方法，以及對這些變數和方法的任何呼叫。此檔案應只包含連接 WiFi、取得土壤濕度，以及建立包含土壤濕度的 JSON 文件的程式碼。
 
-1. 在 `main.cpp` 文件的頂部添加以下 `#include` 指令，以包含 IoT Hub 庫和設置時間的標頭文件：
+1. 加入以下 `#include` 指示詞至 `main.cpp` 檔案的頂部，以匯入 IoT Hub 程式庫的標頭檔，以及設定時間所需的標頭檔：
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@
     #include "ntp.h"
     ```
 
-1. 在 `setup` 函數的末尾添加以下調用以設置當前時間：
+1. 在 `setup` 函式的末尾加入以下呼叫，以設定目前時間：
 
     ```cpp
     initTime();
     ```
 
-1. 在文件的頂部，包含指令下方添加以下變數聲明：
+1. 在檔案頂部的 include 指示詞下方加入以下變數宣告：
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    這聲明了一個 `IOTHUB_DEVICE_CLIENT_LL_HANDLE`，用於連接到 IoT Hub 的句柄。
+    這會宣告一個 `IOTHUB_DEVICE_CLIENT_LL_HANDLE`，即 IoT Hub 連線的控制代碼。
 
-1. 在此下方添加以下代碼：
+1. 在此下方加入以下程式碼：
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@
     }
     ```
 
-    這聲明了一個回調函數，當連接到 IoT Hub 的狀態改變（例如連接或斷開）時會被調用。狀態會被發送到串口。
+    這會宣告一個回呼函式，當連接至 IoT Hub 的狀態有所變更（例如連線或中斷連線）時便會呼叫此函式。狀態會傳送至序列埠。
 
-1. 在此下方添加一個函數以連接到 IoT Hub：
+1. 在此下方加入一個連接至 IoT Hub 的函式：
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@
     }
     ```
 
-    此代碼初始化 IoT Hub 庫代碼，然後使用 `config.h` 標頭文件中的連接字串創建連接。此連接基於 MQTT。如果連接失敗，會將此信息發送到串口——如果您在輸出中看到此信息，請檢查連接字串。最後，設置了連接狀態回調。
+    此程式碼會初始化 IoT Hub 程式庫程式碼，然後使用 `config.h` 標頭檔中的連接字串建立連線。此連線以 MQTT 為基礎。如果連線失敗，錯誤會傳送至序列埠；如果你在輸出中看到此訊息，請檢查連接字串。最後，程式碼會設定連線狀態回呼。
 
-1. 在 `setup` 函數中，將此函數調用添加到 `initTime` 調用的下方：
+1. 在 `setup` 函式中呼叫此函式，並放在呼叫 `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. 與 MQTT 客戶端一樣，此代碼在單一線程上運行，因此需要時間來處理由 Hub 發送和發送到 Hub 的消息。在 `loop` 函數的頂部添加以下內容以完成此操作：
+1. 之後。與 MQTT 用戶端一樣，此程式碼會在單一執行緒上執行，因此需要時間處理 Hub 傳送過來及傳送至 Hub 的訊息。在 `loop` 函式的頂部加入以下內容以進行處理：
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. 編譯並上傳此代碼。您將在串口監視器中看到連接：
+1. 建置並上載此程式碼。你會在序列監視器中看到連線情況：
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@
     The device client is connected to iothub
     ```
 
-    在輸出中，您可以看到 NTP 時間被獲取，接著是裝置客戶端連接。連接可能需要幾秒鐘，因此在裝置連接時，您可能會在輸出中看到土壤濕度。
+    在輸出中，你可以看到正在取得 NTP 時間，然後裝置用戶端會連線。連線可能需要數秒，因此裝置連線期間，你可能會在輸出中看到土壤濕度。
 
-    > 💁 您可以使用像 [unixtimestamp.com](https://www.unixtimestamp.com) 這樣的網站將 NTP 的 UNIX 時間轉換為更易讀的版本。
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## 傳送遙測數據
+## 傳送遙測資料
 
-現在您的裝置已連接，您可以將遙測數據傳送到 IoT Hub，而不是 MQTT broker。
+現在裝置已連線，你可以將遙測資料傳送至 IoT Hub，而非 MQTT 訊息代理程式。
 
-### 任務 - 傳送遙測數據
+### 工作 - 傳送遙測資料
 
-1. 在 `setup` 函數上方添加以下函數：
+1. 在 `setup` 函式上方加入以下函式：
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,21 +200,21 @@
     }
     ```
 
-    此代碼從作為參數傳遞的字串創建 IoT Hub 消息，將其發送到 Hub，然後清理消息對象。
+    此程式碼會從作為參數傳入的字串建立 IoT Hub 訊息，將訊息傳送至 Hub，然後清理訊息物件。
 
-1. 在 `loop` 函數中，將此代碼調用添加到遙測數據發送到串口的行之後：
+1. 在 `loop` 函式中呼叫此程式碼，並放在將遙測資料傳送至序列埠的那一行之後：
 
     ```cpp
     sendTelemetry(telemetry.c_str());
     ```
 
-## 處理指令
+## 處理命令
 
-您的裝置需要處理來自伺服器代碼的指令，以控制繼電器。這是通過直接方法請求發送的。
+你的裝置需要處理伺服器程式碼發出的命令，以控制繼電器。此命令會以直接方法要求的形式傳送。
 
-## 任務 - 處理直接方法請求
+## 工作 - 處理直接方法要求
 
-1. 在 `connectIoTHub` 函數之前添加以下代碼：
+1. 在 `connectIoTHub` 函式之前加入以下程式碼：
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@
     }
     ```
 
-    此代碼定義了一個回調方法，當 IoT Hub 庫接收到直接方法請求時可以調用。請求的方法通過 `method_name` 參數傳遞。此函數將調用的方法打印到串口，然後根據方法名稱打開或關閉繼電器。
+    此程式碼定義了一個回呼方法，當 IoT Hub 程式庫收到直接方法要求時便可呼叫此方法。要求的方法會傳入 `method_name` 參數。此函式會將所呼叫的方法輸出至序列埠，然後根據方法名稱開啟或關閉繼電器。
 
-    > 💁 這也可以通過單一直接方法請求實現，將繼電器的期望狀態作為有效負載傳遞，該有效負載可以通過 `payload` 參數獲得。
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. 在 `directMethodCallback` 函數的末尾添加以下代碼：
+1. 在 `directMethodCallback` 函式的末尾加入以下程式碼：
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@
     return IOTHUB_CLIENT_OK;
     ```
 
-    直接方法請求需要響應，響應分為兩部分——作為文本的響應和返回代碼。此代碼將創建以下 JSON 文檔作為結果：
+    直接方法要求需要回應，而回應分為兩部分：文字回應和回傳碼。此程式碼會建立如下方 JSON 文件所示的結果：
 
     ```JSON
     {
@@ -256,15 +256,15 @@
     }
     ```
 
-    然後將其複製到 `response` 參數中，並在 `response_size` 參數中設置此響應的大小。此代碼然後返回 `IOTHUB_CLIENT_OK`，表示方法已正確處理。
+    接著，此內容會複製到 `response` 參數，而此回應的大小則會在 `response_size` 參數中設定。此程式碼接著會回傳 `IOTHUB_CLIENT_OK` ，表示已正確處理此方法。
 
-1. 在 `connectIoTHub` 函數的末尾添加以下代碼以連接回調：
+1. 在 `connectIoTHub` 函式的末尾加入以下內容，以連接回呼：
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. `loop` 函數將調用 `IoTHubDeviceClient_LL_DoWork` 函數以處理 IoT Hub 發送的事件。由於 `delay` 的原因，此函數僅每 10 秒調用一次，這意味著直接方法僅每 10 秒處理一次。為了提高效率，10 秒的延遲可以分為多個較短的延遲，每次都調用 `IoTHubDeviceClient_LL_DoWork`。為此，在 `loop` 函數上方添加以下代碼：
+1. 此 `loop` 函式會呼叫 `IoTHubDeviceClient_LL_DoWork` 函式，以處理 IoT Hub 傳送的事件。由於 `delay`，此函式只會每 10 秒呼叫一次，這表示直接方法也只會每 10 秒處理一次。為提高效率，可以將 10 秒延遲分成多個較短的延遲，並在每次延遲時呼叫 `IoTHubDeviceClient_LL_DoWork` 。若要這樣做，請在 `loop` 函式上方加入以下程式碼：
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@
     }
     ```
 
-    此代碼將重複循環，調用 `IoTHubDeviceClient_LL_DoWork` 並每次延遲 100 毫秒。它將根據 `delay_time` 參數的值執行多次，這意味著裝置最多等待 100 毫秒來處理直接方法請求。
+    此程式碼會重複執行迴圈，每次呼叫 `IoTHubDeviceClient_LL_DoWork` 並延遲 100 毫秒。它會按需要重複執行，以達到  `delay_time` 參數中指定的延遲時間。這表示裝置最多只會等待 100 毫秒便會處理直接方法要求。
 
-1. 在 `loop` 函數中，移除對 `IoTHubDeviceClient_LL_DoWork` 的調用，並將 `delay(10000)` 替換為以下代碼以調用此新函數：
+1. 在 `loop` 函式中，移除對 `IoTHubDeviceClient_LL_DoWork`的呼叫，並將 `delay(10000)` 呼叫替換為以下內容，以呼叫這個新函式：
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 您可以在 [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) 文件夾中找到此代碼。
+> 💁 你可以在 [程式碼/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) 資料夾中找到此程式碼。
 
-😀 您的土壤濕度感測器程式已成功連接到 IoT Hub！
+😀 你的土壤濕度感應器程式已連接至 IoT Hub!
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

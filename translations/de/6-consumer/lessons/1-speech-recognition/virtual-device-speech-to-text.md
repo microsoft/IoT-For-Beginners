@@ -1,35 +1,35 @@
-# Sprache zu Text - Virtuelles IoT-Gerät
+# Sprache-zu-Text – virtuelles IoT-Gerät
 
-In diesem Teil der Lektion schreiben Sie Code, um Sprache, die über Ihr Mikrofon aufgenommen wird, mithilfe des Sprachdienstes in Text umzuwandeln.
+In diesem Teil der Lektion schreiben Sie Code, um mithilfe des Sprachdiensts Sprache, die über Ihr Mikrofon aufgenommen wurde, in Text umzuwandeln.
 
 ## Sprache in Text umwandeln
 
-Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet werden, um Ihr Mikrofon abzuhören und erkannte Sprache in Text umzuwandeln. Es hört kontinuierlich zu, erkennt die Audiopegel und sendet die Sprache zur Umwandlung in Text, wenn der Audiopegel abfällt, beispielsweise am Ende eines Sprachblocks.
+Unter Windows, Linux und macOS kann das Python-SDK für Sprachdienste Ihr Mikrofon abhören und erkannte Sprache in Text umwandeln. Es hört kontinuierlich zu, erkennt die Lautstärke und sendet die Sprache zur Umwandlung in Text, sobald die Lautstärke abnimmt, beispielsweise am Ende eines gesprochenen Satzabschnitts.
 
-### Aufgabe - Sprache in Text umwandeln
+### Aufgabe – Sprache in Text umwandeln
 
-1. Erstellen Sie eine neue Python-App auf Ihrem Computer in einem Ordner namens `smart-timer` mit einer einzigen Datei namens `app.py` und einer Python-virtuellen Umgebung.
+1. Erstellen Sie auf Ihrem Computer in einem Ordner namens `smart-timer` mit einer einzelnen Datei namens `app.py` und einer virtuellen Python-Umgebung eine neue Python-App.
 
-1. Installieren Sie das Pip-Paket für die Sprachdienste. Stellen Sie sicher, dass Sie dies in einem Terminal mit aktivierter virtueller Umgebung ausführen.
+1. Installieren Sie das Pip-Paket für die Sprachdienste. Achten Sie darauf, die Installation in einem Terminal mit aktivierter virtueller Umgebung auszuführen.
 
     ```sh
     pip install azure-cognitiveservices-speech
     ```
 
-    > ⚠️ Wenn Sie den folgenden Fehler erhalten:
+    > ⚠️ Wenn der folgende Fehler auftritt:
     >
     > ```output
     > ERROR: Could not find a version that satisfies the requirement azure-cognitiveservices-speech (from versions: none)
     > ERROR: No matching distribution found for azure-cognitiveservices-speech
     > ```
     >
-    > müssen Sie Pip aktualisieren. Führen Sie dazu den folgenden Befehl aus und versuchen Sie anschließend, das Paket erneut zu installieren:
+    > müssen Sie Pip aktualisieren. Führen Sie dazu den folgenden Befehl aus und versuchen Sie dann erneut, das Paket zu installieren.
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. Fügen Sie die folgenden Importe zur Datei `app.py` hinzu:
+1. Fügen Sie die folgenden Import-Anweisungen zur `app.py` Datei hinzu:
 
     ```python
     import requests
@@ -37,9 +37,9 @@ Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet w
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer
     ```
 
-    Dies importiert einige Klassen, die zur Spracherkennung verwendet werden.
+    Damit werden einige Klassen importiert, die zur Spracherkennung verwendet werden.
 
-1. Fügen Sie den folgenden Code hinzu, um einige Konfigurationen zu deklarieren:
+1. Fügen Sie den folgenden Code hinzu, um einige Konfigurationseinstellungen festzulegen:
 
     ```python
     speech_api_key = '<key>'
@@ -51,19 +51,19 @@ Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet w
                                      speech_recognition_language=language)
     ```
 
-    Ersetzen Sie `<key>` durch den API-Schlüssel für Ihren Sprachdienst. Ersetzen Sie `<location>` durch den Standort, den Sie bei der Erstellung der Ressource für den Sprachdienst verwendet haben.
+    Ersetzen Sie `<key>` durch den API-Schlüssel für Ihren Sprachdienst. Ersetzen Sie `<location>` durch den Standort, den Sie beim Erstellen der Sprachdienstressource verwendet haben.
 
-    Ersetzen Sie `<language>` durch den Gebietsschema-Namen der Sprache, in der Sie sprechen werden, z. B. `en-GB` für Englisch oder `zn-HK` für Kantonesisch. Eine Liste der unterstützten Sprachen und ihrer Gebietsschema-Namen finden Sie in der [Dokumentation zur Sprach- und Sprachunterstützung auf Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<language>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    Diese Konfiguration wird dann verwendet, um ein `SpeechConfig`-Objekt zu erstellen, das die Sprachdienste konfiguriert.
+    This configuration is then used to create a `SpeechConfig` object that will be used to configure the speech services.
 
-1. Fügen Sie den folgenden Code hinzu, um einen Sprachrekognizer zu erstellen:
+1. Fügen Sie den folgenden Code hinzu, um einen Spracherkenner zu erstellen:
 
     ```python
     recognizer = SpeechRecognizer(speech_config=recognizer_config)
     ```
 
-1. Der Sprachrekognizer läuft in einem Hintergrund-Thread, hört auf Audio und wandelt erkannte Sprache in Text um. Sie können den Text über eine Callback-Funktion abrufen – eine Funktion, die Sie definieren und an den Rekognizer übergeben. Jedes Mal, wenn Sprache erkannt wird, wird der Callback aufgerufen. Fügen Sie den folgenden Code hinzu, um einen Callback zu definieren, diesen an den Rekognizer zu übergeben und eine Funktion zu definieren, die den Text verarbeitet und in die Konsole schreibt:
+1. Der Spracherkenner läuft in einem Hintergrundthread, hört auf Audiodaten und wandelt darin enthaltene Sprache in Text um. Sie können den Text mithilfe einer Callback-Funktion abrufen – einer Funktion, die Sie definieren und an den Erkenner übergeben. Jedes Mal, wenn Sprache erkannt wird, wird der Callback aufgerufen. Fügen Sie den folgenden Code hinzu, um einen Callback zu definieren und ihn an den Erkenner zu übergeben. Definieren Sie außerdem eine Funktion, die den Text verarbeitet und in der Konsole ausgibt:
 
     ```python
     def process_text(text):
@@ -75,7 +75,7 @@ Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet w
     recognizer.recognized.connect(recognized)
     ```
 
-1. Der Rekognizer beginnt erst dann mit dem Zuhören, wenn Sie ihn explizit starten. Fügen Sie den folgenden Code hinzu, um die Erkennung zu starten. Dies läuft im Hintergrund, daher benötigt Ihre Anwendung auch eine Endlosschleife, die schläft, um die Anwendung am Laufen zu halten.
+1. Der Erkenner beginnt erst dann zuzuhören, wenn Sie ihn ausdrücklich starten. Fügen Sie den folgenden Code hinzu, um die Erkennung zu starten. Sie läuft im Hintergrund, daher benötigt Ihre Anwendung außerdem eine Endlosschleife, die wartet, damit die Anwendung weiterläuft.
 
     ```python
     recognizer.start_continuous_recognition()
@@ -84,7 +84,7 @@ Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet w
         time.sleep(1)
     ```
 
-1. Führen Sie diese App aus. Sprechen Sie in Ihr Mikrofon, und die in Text umgewandelte Sprache wird in der Konsole ausgegeben.
+1. Führen Sie diese App aus. Sprechen Sie in Ihr Mikrofon. Die in Text umgewandelte Sprache wird in der Konsole ausgegeben.
 
     ```output
     (.venv) ➜  smart-timer python3 app.py
@@ -92,11 +92,15 @@ Unter Windows, Linux und macOS kann das Python SDK der Sprachdienste verwendet w
     Welcome to IoT for beginners.
     ```
 
-    Probieren Sie verschiedene Arten von Sätzen aus, einschließlich solcher, bei denen Wörter gleich klingen, aber unterschiedliche Bedeutungen haben. Wenn Sie beispielsweise auf Englisch sprechen, sagen Sie: „I want to buy two bananas and an apple too“ und achten Sie darauf, wie der richtige Kontext für „to“, „two“ und „too“ verwendet wird, basierend auf der Bedeutung des Wortes und nicht nur auf seinem Klang.
+    Probieren Sie verschiedene Satzarten aus, auch Sätze mit Wörtern, die gleich klingen, aber unterschiedliche Bedeutungen haben. Wenn Sie beispielsweise Englisch sprechen, sagen Sie „I want to buy two bananas and an apple too“ und achten Sie darauf, dass je nach Kontext das richtige „to“, „two“ und „too“ verwendet wird – nicht nur aufgrund des Klangs.
 
-> 💁 Sie finden diesen Code im Ordner [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device).
+> 💁 Diesen Code finden Sie im Ordner [code-speech-to-text/virtual-iot-device](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/virtual-iot-device) .
 
-😀 Ihr Sprache-zu-Text-Programm war ein Erfolg!
+😀 Ihr Sprache-zu-Text-Programm war erfolgreich!
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

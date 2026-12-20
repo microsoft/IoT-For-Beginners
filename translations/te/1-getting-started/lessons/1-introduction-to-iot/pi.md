@@ -1,49 +1,49 @@
-# Raspberry Pi
+# రాస్ప్బెర్రీ పై
 
-[Raspberry Pi](https://raspberrypi.org) ఒక సింగిల్-బోర్డు కంప్యూటర్. మీరు విస్తృతమైన పరికరాలు మరియు ఎకోసిస్టమ్స్ ఉపయోగించి సెన్సార్లు మరియు యాక్చువేటర్లను జోడించవచ్చు, మరియు ఈ పాఠాలు కోసం [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) అనే హార్డ్‌వేర్ ఎకోసిస్టమ్ ఉపయోగిస్తారు. మీరు మీ Pi ని కోడ్ చేసి Grove సెన్సార్లను Python ఉపయోగించి ప్రాప్తి చేస్తారు.
+ఈ [రాస్ప్బెర్రీ పై](https://raspberrypi.org) ఒకే బోర్డుపై ఉండే కంప్యూటర్. అనేక రకాల పరికరాలు, ఎకోసిస్టమ్‌లను ఉపయోగించి మీరు సెన్సర్లు, యాక్చుయేటర్లను జోడించవచ్చు. ఈ పాఠాల కోసం [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)అనే హార్డ్‌వేర్ ఎకోసిస్టమ్‌ను ఉపయోగిస్తాం. మీరు మీ Piకి కోడ్ రాసి, Python ఉపయోగించి Grove సెన్సర్లను యాక్సెస్ చేస్తారు.
 
-![A Raspberry Pi 4](../../../../../translated_images/te/raspberry-pi-4.fd4590d308c3d456.webp)
+![రాస్ప్బెర్రీ పై 4](../../../../../translated_images/te/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## సెటప్
 
-మీరు మీ IoT హార్డ్‌వేర్‌గా Raspberry Pi ఉపయోగిస్తుంటే, మీకు రెండు ఎంపికలున్నాయి - మీరు ఈ పాఠాలను మొత్తం Pi పై నేరుగా చేయవచ్చు లేదా 'హెడ్లెస్' Pi కి రిమోట్ కనెక్ట్ అవ్వచ్చు మరియు మీ కంప్యూటర్ నుండి కోడ్ చేయవచ్చు.
+మీ IoT హార్డ్‌వేర్‌గా రాస్ప్బెర్రీ పైని ఉపయోగిస్తుంటే, మీకు రెండు ఎంపికలు ఉన్నాయి - ఈ పాఠాలన్నింటినీ అనుసరించి Piపైనే నేరుగా కోడ్ రాయవచ్చు, లేదా 'హెడ్‌లెస్' Piకి రిమోట్‌గా కనెక్ట్ అయి మీ కంప్యూటర్ నుంచి కోడ్ రాయవచ్చు.
 
-ముం‌దుగా, మీరు Grove బేస్ హ్యాట్ ను మీ Pi తో కనెక్ట్ చేయాలి.
+ప్రారంభించే ముందు, మీరు Grove Base Hatను కూడా మీ Piకి కనెక్ట్ చేయాలి.
 
-### టాస్క్ - సెటప్
+### పని - సెటప్
 
-మీ Pi పై Grove బేస్ హాట్ ను ఇన్‌స్టాల్ చేసి Pi ని కాన్ఫిగర్ చేయండి
+మీ Piపై Grove base hatను అమర్చి, Piని కాన్ఫిగర్ చేయండి
 
-1. Grove బేస్ హాట్ ను మీ Pi తో కనెక్ట్ చేయండి. హ్యాట్ పై సాకెట్ Pi పై ఉన్న అన్ని GPIO పిన్లపై సరిపోయి, పిన్‌లపై పూర్తిగానే స్లైడ్ అయి బేస్‌పై బలంగా కూర్చునేలా ఉంటుంది. ఇది Pi పై కూర్చుని అది ఆవరణం.
+1. Grove base hatను మీ Piకి కనెక్ట్ చేయండి. Hatలోని సాకెట్ Piలోని అన్ని GPIO పిన్‌లపై సరిపోతుంది. పిన్‌లపై పూర్తిగా కిందికి జార్చి బేస్‌పై గట్టిగా కూర్చునేలా చేయండి. ఇది Piపై కప్పినట్లుగా అమరుతుంది.
 
-    ![Fitting the grove hat](../../../../../images/pi-grove-hat-fitting.gif)
+    ![Grove hatను అమర్చడం](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. మీరు Pi ని ఎలా ప్రోగ్రామింగ్ చేయాలో నిర్ణయించుకోండి, మరియు క్రింది సంబంధిత సెక్షన్ కి వెళ్లండి:
+1. మీరు మీ Piని ఎలా ప్రోగ్రామ్ చేయాలనుకుంటున్నారో నిర్ణయించి, దిగువన ఉన్న సంబంధిత విభాగానికి వెళ్లండి:
 
-    * [మీ Pi పై నేరుగా పనిచేయండి](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [Pi ని రిమోట్‌గా కోడ్ చేయడానికి ప్రాప్తి](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [మీ Piపైనే నేరుగా పని చేయండి](#work-directly-on-your-pi)
+    * [Piకి కోడ్ రాయడానికి రిమోట్ యాక్సెస్](#remote-access-to-code-the-pi)
 
-### మీ Pi పై నేరుగా పని చేయడం
+### మీ Piపైనే నేరుగా పని చేయండి
 
-మీ Piపై నేరుగా పని చేయాలనుకుంటే, మీరు Raspberry Pi OS యొక్క డెస్క్‌టాప్ వెర్షన్ ఉపయోగించి మీకు కావలసిన అన్ని టూల్స్ ఇన్‌స్టాల్ చేయవచ్చు.
+మీ Piపైనే నేరుగా పని చేయాలనుకుంటే, Raspberry Pi OS యొక్క డెస్క్‌టాప్ వెర్షన్‌ను ఉపయోగించి మీకు అవసరమైన అన్ని సాధనాలను ఇన్‌స్టాల్ చేసుకోవచ్చు.
 
-#### టాస్క్ - మీ Pi పై నేరుగా పని చేయండి
+#### పని - మీ Piపైనే నేరుగా పని చేయండి
 
-మీ Pi ని డెవలప్‌మెంట్‌కు సెట్ చేయండి.
+అభివృద్ధి కోసం మీ Piని సెటప్ చేయండి.
 
-1. Pi ని సెటప్ చేయడానికి [Raspberry Pi సెటప్ గైడ్](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) లో ఉన్న సూచనలను అనుసరించి, Pi తో కీబోర్డు/మౌస్/మానిటర్ కనెక్ట్ చేయండి, మీ WiFi లేదా ఈథర్నెట్ నెట్‌వర్క్‌తో కనెక్ట్ చేసుకుని సాఫ్ట్‌వేర్ అప్‌డేట్ చేయండి.
+1. మీ Piని సెటప్ చేయడానికి [Raspberry Pi సెటప్ గైడ్](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) లోని సూచనలను అనుసరించండి. దాన్ని కీబోర్డ్‌కు కనెక్ట్ చేసి/మౌస్‌కు/మానిటర్‌కు కనెక్ట్ చేయండి, మీ WiFi లేదా ఈథర్నెట్ నెట్‌వర్క్‌కు అనుసంధానించి, సాఫ్ట్‌వేర్‌ను అప్‌డేట్ చేయండి.
 
-Grove సెన్సార్లు మరియు యాక్చువేటర్లు ఉపయోగించి Pi ని ప్రోగ్రామ్ చేయడానికి, మీరు పరికర కోడ్ రాయడానికి ఎడిటర్ మరియు Grove హార్డ్‌వేర్ తో ఇన్‌టరాక్ట్ అయ్యే వివిధ లైబ్రరీలు మరియు టూల్స్ ఇన్‌స్టాల్ చేయాలి.
+Grove సెన్సర్లు, యాక్చుయేటర్లను ఉపయోగించి Piని ప్రోగ్రామ్ చేయడానికి, పరికర కోడ్ రాయడానికి ఒక ఎడిటర్‌ను, Grove హార్డ్‌వేర్‌తో పరస్పర చర్య చేసే వివిధ లైబ్రరీలు, సాధనాలను ఇన్‌స్టాల్ చేయాలి.
 
-1. మీ Pi రీబూట్ అయిన తర్వాత, టాప్ మెనూ బార్ పై ఉన్న **Terminal** ఐకాన్ పై క్లిక్ చేసి లేదా *Menu -> Accessories -> Terminal* ఎంచుకుని టెర్మినల్ ను ప్రారంభించు.
+1. మీ Pi రీబూట్ అయిన తర్వాత, పై మెనూ బార్‌లోని **Terminal** చిహ్నాన్ని క్లిక్ చేసి Terminalను ప్రారంభించండి, లేదా *Menu -> Accessories -> Terminal*
 
-1. OS మరియు ఇన్‌స్టాల్ అయిన సాఫ్ట్‌వేర్ అప్డేట్ అయి ఉన్నదా అని నిర్ధారించుకోవడానికి క్రింది ఆదేశాన్ని అమలు చేయండి:
+1. OS, ఇన్‌స్టాల్ చేసిన సాఫ్ట్‌వేర్ తాజా వెర్షన్‌లో ఉన్నాయని నిర్ధారించడానికి కింది ఆదేశాన్ని అమలు చేయండి:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. Grove హార్డ్‌వేర్ కు కావలసిన అన్ని లైబ్రరీలను ఇన్‌స్టాల్ చేయడానికి క్రింద ఇచ్చిన ఆదేశాలను అమలు చేయండి:
+1. Grove హార్డ్‌వేర్‌కు అవసరమైన అన్ని లైబ్రరీలను ఇన్‌స్టాల్ చేయడానికి కింది ఆదేశాలను అమలు చేయండి:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@ Grove సెన్సార్లు మరియు యాక్చువేట
     sudo raspi-config nonint do_i2c 0
     ```
 
-    ఇది Git ను ఇన్‌స్టాల్ చేయడం మొదలుపెడుతుంది, అలాగే Python ప్యాకేజులను ఇన్‌స్టాల్ చేయడానికి Pip ను కూడా.
+    ఇది Python ప్యాకేజీలను ఇన్‌స్టాల్ చేయడానికి Gitతో పాటు Pipను ఇన్‌స్టాల్ చేయడంతో ప్రారంభమవుతుంది.
 
-    Python యొక్క శక్తివంతమైన లక్షణాలలో ఒకటి [Pip ప్యాకేజ్లు](https://pypi.org)ను ఇన్‌స్టాల్ చేయగల సామర్థ్యం - ఇవి ఇతరులు రాసిన కోడ్ ప్యాకేజ్లు మరియు ఇంటర్నెట్‌లో ప్రచురించబడ్డాయి. మీరు ఒక కమాండ్ ద్వారా ఒక Pip ప్యాకేజీని మీ కంప్యూటర్‌లో ఇన్‌స్టాల్ చేసి, ఆ ప్యాకేజీని మీ కోడ్‌లో ఉపయోగించవచ్చు.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python ప్యాకేజ్లు సోర్స్ నుండి ఇన్‌స్టాల్ చేయాలి. ఈ ఆదేశాలు ఈ ప్యాకేజీ సోర్స్ కోడ్ కలిగిన రిపోను క్లోన్ చేసి, స్థానికంగా ఇన్‌స్టాల్ చేస్తాయి.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 డిఫాల్ట్‌గా, మీరు ఒక ప్యాకేజీని ఇన్‌స్టాల్ చేస్తే అది మీ కంప్యూటర్‌లో ఎక్కడైనా అందుబాటులో ఉంటుంది, దీని వలన ప్యాకేజీ వెర్షన్ల సమస్యలు రావచ్చు - ఉదాహరణకు ఒక అప్లికేషన్ ఒక వెర్షన్ ప్యాకేజీపై ఆధారపడి ఉండగా మీరు కొత్త వెర్షన్ ఇన్‌స్టాల్ చేస్తే అది బ్రేక్ కావచ్చు. దీన్ని నివారించడానికి మీరు [Python వర్చువల్ ఎన్వైరన్మెంట్](https://docs.python.org/3/library/venv.html) ఉపయోగించవచ్చు, ఇది ఒక ప్రత్యేక ఫోల్డర్‌లో Python ప్రతిపథి. మీరు Pi ఉపయోగిస్తున్నప్పుడు వర్చువల్ ఎన్వైరన్మెంట్లు ఉపయోగించవు. Grove ఇన్‌స్టాల్ స్క్రిప్ట్ Grove Python ప్యాకేజిలను గ్లోబల్‌గా ఇన్‌స్టాల్ చేస్తుంది, కాబట్టి వర్చువల్ ఎన్వైరన్మెంట్ ఉపయోగించాలంటే మీరు వర్చువల్ ఎన్వైరన్మెంట్ సెట్ చేసిపోయి దానిలో మళ్లీ మాన్యువల్‌గా Grove ప్యాకేజిలను ఇన్‌స్టాల్ చేయాలి. గ్లోబల్ ప్యాకేజీలు ఉపయోగించడం సులభం, ముఖ్యంగా చాలా Pi డెవలపర్లు ప్రతి ప్రాజెక్ట్ కోసం స్వచ్ఛమైన SD కార్డుని రీఫ్లాష్ చేస్తారు.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    చివరగా, ఇది I<sup>2</sup>C ఇంటర్‌ఫేస్‌ ని ఎనేబుల్ చేస్తుంది.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. కింద ఇచ్చిన ఆదేశాన్ని అమలు చేసి Pi ని రీబూట్ చేయండి:
+1. మెనూను ఉపయోగించి లేదా Terminalలో కింది ఆదేశాన్ని అమలు చేసి Piని రీబూట్ చేయండి:
 
     ```sh
     sudo reboot
     ```
 
-1. Pi రీబూట్ అయిన తర్వాత, టెర్మినల్‌ను మళ్లీ ప్రారంభించి [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ను ఇన్‌స్టాల్ చేయడానికి క్రింది ఆదేశాన్ని అమలు చేయండి - ఇది మీరు Python లో మీ పరికర కోడ్ రాయడానికి ఉపయోగించే ఎడిటర్.
+1. Pi రీబూట్ అయిన తర్వాత, Terminalను మళ్లీ ప్రారంభించి, ఇన్‌స్టాల్ చేయడానికి కింది ఆదేశాన్ని అమలు చేయండి [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - Pythonలో మీ పరికర కోడ్ రాయడానికి మీరు ఉపయోగించే ఎడిటర్ ఇదే.
 
     ```sh
     sudo apt install code
     ```
 
-    ఒకసారి ఇది ఇన్‌స్టాల్ అయిన తర్వాత, VS Code టాప్ మెనూ నుండి అందుబాటులో ఉంటుంది.
+    ఇది ఇన్‌స్టాల్ అయిన తర్వాత, పై మెనూలో VS Code అందుబాటులో ఉంటుంది.
 
-    > 💁 మీరు మీకున్న ఇష్టమైన టూల్ ఉంటే ఏ Python IDE లేదా ఎడిటర్ ఉపయోగించవచ్చు, కానీ పాఠాలు VS Code పై ఆధారంగా సూచనలు ఇస్తాయి.
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. Pylance ఇన్‌స్టాల్ చేయండి. ఇది VS Code కోసం ఒక ఎక్స్‌టెన్షన్, Python భాషా మద్దతును అందిస్తుంది. ఈ ఎక్స్‌టెన్షన్ ని VS Code లో ఇన్‌స్టాల్ చేసుకోవడానికి [Pylance ఎక్స్‌టెన్షన్ డాక్యుమెంటేషన్](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ను చూడండి.
+1. Pylanceను ఇన్‌స్టాల్ చేయండి. ఇది Python భాషకు మద్దతు ఇచ్చే VS Code ఎక్స్‌టెన్షన్. ఈ ఎక్స్‌టెన్షన్‌ను VS Codeలో ఇన్‌స్టాల్ చేసే సూచనల కోసం [Pylance ఎక్స్‌టెన్షన్ డాక్యుమెంటేషన్](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ను చూడండి.
 
-### Pi పైన రిమోట్ ప్రాప్తి కోడ్ చేయడం
+### Piకి కోడ్ రాయడానికి రిమోట్ యాక్సెస్
 
-Pi పై నేరుగా కోడ్ చేయకుండా, అది ‘హెడ్లెస్’ గా (కీబోర్డు/మౌస్/మానిటర్ కనెక్ట్ కాకుండానే) నడపవచ్చు, మరియు Visual Studio Code ద్వారా మీ కంప్యూటర్ నుండి దానిపై కన్ఫిగర్ చేసి, కోడ్ చేయవచ్చు.
+Piపైనే నేరుగా కోడ్ రాయడానికి బదులుగా, దాన్ని కీబోర్డ్‌కు కనెక్ట్ చేయకుండా 'హెడ్‌లెస్'గా అమలు చేసి, మీ కంప్యూటర్ నుంచి Visual Studio Code ఉపయోగించి కాన్ఫిగర్ చేసి కోడ్ రాయవచ్చు/మౌస్‌కు/మానిటర్‌కు.
 
-#### Pi OS సెటప్ చేయండి
+#### Pi OSను సెటప్ చేయండి
 
-రిమోట్‌గా కోడ్ చేయడానికి Pi OS SD కార్డు పై ఇన్‌స్టాల్ చేయాలి.
+రిమోట్‌గా కోడ్ రాయడానికి, Pi OSను SD Cardలో ఇన్‌స్టాల్ చేయాలి.
 
-##### టాస్క్ - Pi OS సెటప్ చేయండి
+##### పని - Pi OSను సెటప్ చేయండి
 
-హెడ్లెస్ Pi OS సెటప్ చేయండి.
+హెడ్‌లెస్ Pi OSను సెటప్ చేయండి.
 
-1. [Raspberry Pi OS సాఫ్ట్‌వేర్ పేజీ](https://www.raspberrypi.org/software/) నుండి **Raspberry Pi Imager** ను డౌన్‌లోడ్ చేసి ఇన్‌స్టాల్ చేయండి
+1. దీని నుంచి **Raspberry Pi Imager** ను డౌన్‌లోడ్ చేసుకోండి [Raspberry Pi OS సాఫ్ట్‌వేర్ పేజీ](https://www.raspberrypi.org/software/) నుంచి, దాన్ని ఇన్‌స్టాల్ చేయండి
 
-1. మీ కంప్యూటర్ లో SD కార్డ్ ఇన్‌సర్ట్ చేయండి, అవసరమైతే అడాప్టర్ ఉపయోగించండి
+1. అవసరమైతే అడాప్టర్‌ను ఉపయోగించి, మీ కంప్యూటర్‌లోకి SD కార్డ్‌ను చొప్పించండి
 
-1. Raspberry Pi Imager ను ప్రారంభించండి
+1. Raspberry Pi Imagerను ప్రారంభించండి
 
-1. Raspberry Pi Imager లో **CHOOSE OS** బటన్ ఎంచుకుని, *Raspberry Pi OS (Other)* ను, ఆపై *Raspberry Pi OS Lite (32-bit)* ను ఎంచుకోండి
+1. Raspberry Pi Imagerలో **CHOOSE OS** బటన్‌ను ఎంచుకుని, ఆపై *Raspberry Pi OS (Other)*, ను ఎంచుకోండి. తర్వాత *Raspberry Pi OS Lite (32-bit)*
 
-    ![The Raspberry Pi Imager with Raspberry Pi OS Lite selected](../../../../../translated_images/te/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![Raspberry Pi OS Liteను ఎంచుకున్న Raspberry Pi Imager](../../../../../translated_images/te/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite అనేది Raspberry Pi OS యొక్క ఒక వెర్షన్, దీని వద్ద డెస్క్‌టాప్ UI లేదా UI ఆధారిత టూల్స్ ఉండరు. ఇవి హెడ్లెస్ Pi కోసం అవసరం ఉండదు మరియు ఇన్‌స్టలేషన్ క్రింది స్థాయి, బూట్ టైమ్ వేగవంతం చేస్తాయి.
+    > 💁 Raspberry Pi OS Lite అనేది డెస్క్‌టాప్ UI లేదా UI ఆధారిత సాధనాలు లేని Raspberry Pi OS వెర్షన్. హెడ్‌లెస్ Piకి అవి అవసరం లేదు. దీనివల్ల ఇన్‌స్టాలేషన్ పరిమాణం తగ్గి, బూట్ అయ్యే సమయం వేగవంతమవుతుంది.
 
-1. **CHOOSE STORAGE** బటన్ ఎంచుకుని, మీ SD కార్డ్ ను ఎంచుకోండి
+1. ఎంచుకోండి **CHOOSE STORAGE** బటన్‌ను, ఆపై మీ SD కార్డ్‌ను ఎంచుకోండి
 
-1. `Ctrl+Shift+X` ను నొక్కి **Advanced Options** ప్రారంభించండి. ఇవి Raspberry Pi OS ని SD కార్డుకు ఇమేజ్ చేసే ముందు కొంత ముందస్తు సెటప్ చేయడానికి అనుమతిస్తాయి.
+1. ప్రారంభించండి **Advanced Options** నొక్కడం ద్వారా `Ctrl+Shift+X`. ఈ ఎంపికలు SD కార్డ్‌కు ఇమేజ్ రాయడానికి ముందు Raspberry Pi OSను కొంతవరకు ముందుగానే కాన్ఫిగర్ చేయడానికి ఉపయోగపడతాయి.
 
-    1. **Enable SSH** చెక్ బాక్స్ ను గుర్తించి, `pi` యూజర్ కోసం పాస్వర్డ్ను సెట్ చేయండి. ఇది మీరు Pi లో లాగిన్ కావడానికి ఉపయోగించే పాస్వర్డ్.
+    1. ఎంచుకోండి **Enable SSH** చెక్‌బాక్స్‌ను, అలాగే `pi` వినియోగదారుకు పాస్‌వర్డ్‌ను సెట్ చేయండి. తర్వాత Piలోకి లాగిన్ కావడానికి మీరు ఈ పాస్‌వర్డ్‌ను ఉపయోగిస్తారు.
 
-    1. మీరు Pi ను WiFi ద్వారా కనెక్ట్ చేయాలనుకుంటే, **Configure WiFi** చెక్ బాక్స్ ను గుర్తించి మీ WiFi SSID మరియు పాస్వర్డ్ ను నమోదు చేయండి, మీ WiFi దేశాన్ని కూడా ఎంచుకోండి. మీరు ఈథర్నెట్ కేబుల్ ఉపయోగిస్తుంటే ఇది అవసరం లేదు. మీరు కనెక్ట్ అయ్యే నెట్‌వర్క్ మీ కంప్యూటర్ ఉన్న దేమో అదే అయ్యేలా చూడండి.
+    1. WiFi ద్వారా Piకి కనెక్ట్ కావాలనుకుంటే, **Configure WiFi** చెక్‌బాక్స్‌ను ఎంచుకుని, మీ WiFi SSID, పాస్‌వర్డ్‌ను నమోదు చేయడంతో పాటు మీ WiFi దేశాన్ని ఎంచుకోండి. ఈథర్నెట్ కేబుల్ ఉపయోగిస్తే ఇది చేయాల్సిన అవసరం లేదు. మీరు కనెక్ట్ చేసే నెట్‌వర్క్ మీ కంప్యూటర్ కనెక్ట్ అయిన నెట్‌వర్క్‌దే అని నిర్ధారించుకోండి.
 
-    1. **Set locale settings** చెక్ బాక్స్ గుర్తించి మీ దేశం మరియు టైమ్ జోన్ ను సెట్ చేయండి
+    1. ఎంచుకోండి **Set locale settings** చెక్‌బాక్స్‌ను ఎంచుకుని, మీ దేశం, టైమ్‌జోన్‌ను సెట్ చేయండి
 
-    1. **SAVE** బటన్ ఎంచుకోండి
+    1. ఎంచుకోండి **SAVE** బటన్
 
-1. OS ను SD కార్డుకు రాయడానికి **WRITE** బటన్ ఎంచుకోండి. మీరు macOS ఉపయోగిస్తుంటే, డిస్క్ ఇమేజ్‌లు రాయడానికి underlying టూల్ కి privileges కావడం వలన మీ పాస్వర్డ్ అడగబడుతుంది.
+1. ఎంచుకోండి **WRITE** OSను SD కార్డ్‌లో రాయడానికి బటన్‌ను క్లిక్ చేయండి. మీరు macOS ఉపయోగిస్తుంటే, డిస్క్ ఇమేజ్‌లను రాసే అంతర్గత సాధనానికి ప్రత్యేక అనుమతి అవసరం కనుక మీ పాస్‌వర్డ్‌ను నమోదు చేయమని అడుగుతారు.
 
-OS SD కార్డుకి రాయబడుతుంది, పూర్తయిన తర్వాత OS కార్డునుకి ఎజెక్ట్ చేస్తుంది, మీరు నోటిఫికేషన్ పొందుతారు. SD కార్డును మీ కంప్యూటర్ నుండి తీసి Pi లో వేసి పవర్ ఆన్ చేయండి, సక్రమంగా బూట్ అవ్వడానికి సుమారు 2 నిమిషాల పాటు వేచి చూడండి.
+OS SD కార్డ్‌లో రాయబడుతుంది. పూర్తయిన తర్వాత OS కార్డ్‌ను బయటకు తీసి, మీకు తెలియజేస్తుంది. మీ కంప్యూటర్ నుంచి SD కార్డ్‌ను తీసి Piలో చొప్పించండి, Piకి విద్యుత్ సరఫరా చేసి, అది సరిగ్గా బూట్ కావడానికి సుమారు 2 నిమిషాలు వేచి ఉండండి.
 
-#### Pi కు కనెక్ట్ అవ్వండి
+#### Piకి కనెక్ట్ అవ్వండి
 
-తదుపరి దశ Piకి రిమోట్‌గా ప్రాప్తి పొందటం. మీరు `ssh` ఉపయోగించి ఇది చేయవచ్చు, ఇది macOS, Linux మరియు ఆధునిక Windows వర్షన్లలో అందుబాటులో ఉంటుంది.
+తర్వాతి దశ Piని రిమోట్‌గా యాక్సెస్ చేయడం. దీనికి మీరు ఉపయోగించవచ్చు `ssh`, ఇది macOS, Linux, Windows యొక్క ఇటీవలి వెర్షన్‌లలో అందుబాటులో ఉంటుంది.
 
-##### టాస్క్ - Pi కు కనెక్ట్ అవ్వండి
+##### పని - Piకి కనెక్ట్ అవ్వండి
 
-Pi కి రిమోట్ ప్రాప్తి పొందండి.
+Piని రిమోట్‌గా యాక్సెస్ చేయండి.
 
-1. టెర్మినల్ లేదా కమాండ్ ప్రాంప్ట్ ప్రారంభించి, Pi కి కనెక్ట్ కావడానికి క్రింది ఆదేశం ఇవ్వండి:
+1. Terminal లేదా Command Promptను ప్రారంభించి, Piకి కనెక్ట్ కావడానికి కింది ఆదేశాన్ని నమోదు చేయండి:
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    మీరు Windows లో `ssh` ఆటోమాటిక్ ఇన్స్టాల్ కానివి వాడుతూ ఉంటే, OpenSSH ఉపయోగించవచ్చు. OpenSSH ఇన్‌స్టలేషన్ సూచనలను [OpenSSH ఇన్‌స్టలేషన్ డాక్యుమెంటేషన్](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn) లో కనుగొనవచ్చు.
+    SSH లేని పాత Windows వెర్షన్‌ను మీరు ఉపయోగిస్తుంటే `ssh` ఇన్‌స్టాల్ చేసి, OpenSSHను ఉపయోగించవచ్చు. ఇన్‌స్టాలేషన్ సూచనలను [OpenSSH ఇన్‌స్టాలేషన్ డాక్యుమెంటేషన్](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. ఇది మీ Pi కి కనెక్ట్ అవుతుంది మరియు పాస్వర్డ్ అడగుతుంది.
+1. లో చూడవచ్చు. ఇది మీ Piకి కనెక్ట్ అయి పాస్‌వర్డ్‌ను అడగాలి.
 
-    <hostname>.local ద్వారా మీ నెట్‌వర్క్‌లో కంప్యూటర్లు కనుగొనటం లినక్స్ మరియు Windows లో కొత్తగా చేర్చిన ఒక ఫీచర్. మీరు Linux లేదా Windows ఉపయోగించి hostname కనుగొనబడటం లేనట్టయితే, మీరు ZeroConf నెట్వర్కింగ్ (అని ఆపిల్ Bonjour అని కూడా పిలుస్తుంది) సపోర్టు కోసం అదనపు సాఫ్ట్‌వేర్ ఇన్‌స్టాల్ చేయాలి:
+    మీ నెట్‌వర్క్‌లోని కంప్యూటర్లను గుర్తించడానికి ఉపయోగించే `<hostname>.local` సౌకర్యం Linux, Windowsలో ఇటీవలే జోడించబడింది. మీరు Linux లేదా Windows ఉపయోగిస్తుంటే, హోస్ట్ పేరు కనుగొనలేదని ఏవైనా లోపాలు వస్తే, ZeroConf నెట్‌వర్కింగ్‌ను ప్రారంభించడానికి అదనపు సాఫ్ట్‌వేర్‌ను ఇన్‌స్టాల్ చేయాలి (దీనినే Apple, Bonjour అని కూడా పిలుస్తుంది):
 
-    1. మీరు Linux ఉపయోగిస్తుంటే, క్రింద ఇవ్వబడిన ఆదేశంతో Avahi ఇన్‌స్టాల్ చేయండి:
+    1. Linux ఉపయోగిస్తుంటే, కింది ఆదేశాన్ని ఉపయోగించి Avahiను ఇన్‌స్టాల్ చేయండి:
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. మీరు Windows ఉపయోగిస్తుంటే, ZeroConf ను సులభంగా సక్రియం చేయడానికి [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999) ను ఇన్‌స్టాల్ చేయండి. మీరు [Windows కోసం iTunes](https://www.apple.com/itunes/download/) కూడా ఇన్‌స్టాల్ చేయవచ్చు దీని ఆప్టిమైజ్డ్ నూతన వర్షన్ కోసం (ఇది సింగిల్‌గా అందుబాటులో లేదు).
+    1. Windows ఉపయోగిస్తుంటే, ZeroConfను ప్రారంభించడానికి సులభమైన మార్గం దీన్ని ఇన్‌స్టాల్ చేయడం [Windows కోసం Bonjour Print Services](http://support.apple.com/kb/DL999). మీరు [Windows కోసం iTunes](https://www.apple.com/itunes/download/) ను కూడా ఇన్‌స్టాల్ చేసి, యుటిలిటీ యొక్క మరింత కొత్త వెర్షన్‌ను పొందవచ్చు (ఇది విడిగా అందుబాటులో ఉండదు).
 
-    > 💁 మీరు `raspberrypi.local` ద్వారా కనెక్ట్ కాకపోతే, Pi యొక్క IP అడ్రస్ ఉపయోగించవచ్చు. Pi IP అడ్రస్ పొందేందుకు వివిధ పద్ధతుల సూచనల కోసం [Raspberry Pi IP address డాక్యుమెంటేషన్](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) చూడండి.
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. Raspberry Pi Imager Advanced Options లో మీరు సెట్ చేసిన పాస్వర్డ్ ను ఇవ్వండి
+1. Raspberry Pi Imager Advanced Optionsలో మీరు సెట్ చేసిన పాస్‌వర్డ్‌ను నమోదు చేయండి
 
-#### Pi పై సాఫ్ట్‌వేర్ ను కాన్ఫిగర్ చేయండి
+#### Piలో సాఫ్ట్‌వేర్‌ను కాన్ఫిగర్ చేయండి
 
-Piకి కనెక్ట్ అయిన తర్వాత మీరు OS తాజా స్థితిలో ఉందని నిర్ధారించుకోవాలి, మరియు Grove హార్డ్‌వేర్‌తో ఇంటరాక్ట్ అయ్యే వివిధ లైబ్రరీలు, టూల్స్ ఇన్‌స్టాల్ చేయాలి.
+Piకి కనెక్ట్ అయిన తర్వాత, OS తాజా వెర్షన్‌లో ఉందని నిర్ధారించి, Grove హార్డ్‌వేర్‌తో పరస్పర చర్య చేసే వివిధ లైబ్రరీలు, సాధనాలను ఇన్‌స్టాల్ చేయాలి.
 
-##### టాస్క్ - Pi పై సాఫ్ట్‌వేర్ కాన్ఫిగర్ చేయండి
+##### పని - Piలో సాఫ్ట్‌వేర్‌ను కాన్ఫిగర్ చేయండి
 
-ఇన్‌స్టాల్ అయిన Pi సాఫ్ట్‌వేర్‌ను కాన్ఫిగర్ చేసి Grove లైబ్రరీల‌ను ఇన్‌స్టాల్ చేయండి.
+ఇన్‌స్టాల్ చేసిన Pi సాఫ్ట్‌వేర్‌ను కాన్ఫిగర్ చేసి, Grove లైబ్రరీలను ఇన్‌స్టాల్ చేయండి.
 
-1. మీ `ssh` సెషన్ నుండి, Pi ను అప్డేట్ చేసి రీబూట్ చేయడానికి క్రింది ఆదేశాన్ని అమలు చేయండి:
+1. మీ `ssh` సెషన్ నుంచి, Piని అప్‌డేట్ చేసి రీబూట్ చేయడానికి కింది ఆదేశాన్ని అమలు చేయండి:
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    Pi అప్డేట్ అయి రీబూట్ అవుతుంది. Pi రీబూట్ అయినప్పుడు `ssh` సెషన్ ముగియవచ్చు, కనుక సుమారు 30 సెకన్లు వేచి మళ్లీ కనెక్ట్ అవ్వండి.
+    Pi అప్‌డేట్ అయి రీబూట్ అవుతుంది. Pi రీబూట్ అయినప్పుడు `ssh` సెషన్ ముగుస్తుంది. సుమారు 30 సెకన్లు వేచి ఉండి, మళ్లీ కనెక్ట్ అవ్వండి.
 
-1. మళ్లీ కనెక్ట్ అయిన `ssh` సెషన్ నుండి, Grove హార్డ్‌వేర్ కు కావలసిన అన్ని లైబ్రరీలను ఇన్‌స్టాల్ చేయడానికి క్రింది ఆదేశాలను అమలు చేయండి:
+1. మళ్లీ కనెక్ట్ అయిన `ssh` సెషన్ నుంచి, Grove హార్డ్‌వేర్‌కు అవసరమైన అన్ని లైబ్రరీలను ఇన్‌స్టాల్ చేయడానికి కింది ఆదేశాలను అమలు చేయండి:
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@ Piకి కనెక్ట్ అయిన తర్వాత మీరు OS �
     sudo raspi-config nonint do_i2c 0
     ```
 
-    ఇది Git ని ఇన్‌స్టాల్ చేస్తుంది, అలాగే Python ప్యాకేజులు ఇన్‌స్టాల్ చేయడానికి Pip కూడా.
+    ఇది Python ప్యాకేజీలను ఇన్‌స్టాల్ చేయడానికి Gitతో పాటు Pipను ఇన్‌స్టాల్ చేయడంతో ప్రారంభమవుతుంది.
 
-    Python యొక్క శక్తివంతమైన లక్షణాలలో ఒకటి [Pip ప్యాకేజ్లు](https://pypi.org) ను ఇన్‌స్టాల్ చేయగల సామర్థ్యం. ఇవి ఇతరులు రాసిన కోడ్ ప్యాకేజ్లు మరియు ఇంటర్నెట్‌లో ప్రచురించబడ్డాయి. మీరు ఒక కమాండ్ ద్వారా ఒక Pip ప్యాకేజీని మీ కంప్యూటర్‌లో ఇన్‌స్టాల్ చేసి, ఆ ప్యాకేజీని మీ కోడ్‌లో ఉపయోగించవచ్చు.
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove Python ప్యాకేజ్లు సోర్స్ నుండి ఇన్‌స్టాల్ చేయాలి. ఈ ఆదేశాలు ఈ ప్యాకేజీ సోర్స్ కోడ్ కలిగిన రిపోను క్లోన్ చేసి, స్థానికంగా ఇన్‌స్టాల్ చేస్తాయి.
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 డిఫాల్ట్‌గా, మీరు ఒక ప్యాకేజీని ఇన్‌స్టాల్ చేస్తే అది మీ కంప్యూటర్‌లో ఎక్కడైనా అందుబాటులో ఉంటుంది, దీనివల్ల ప్యాకేజీ వెర్షన్ల సమస్యలు రావచ్చును. దీనిని నివారించడానికి [Python వర్చువల్ ఎన్వైరన్మెంట్](https://docs.python.org/3/library/venv.html) ఉపయోగించవచ్చు. మీరు Pi ఉపయోగిస్తున్నప్పుడు వర్చువల్ ఎన్వైరన్మెంట్లు ఉపయోగించరు. Grove ఇన్‌స్టాల్ స్క్రిప్ట్ Grove Python ప్యాకేజిలను గ్లోబల్‌గా ఇన్‌స్టాల్ చేస్తుంది, కాబట్టి వర్చువల్ ఎన్వైరన్మెంట్ లో ఉపయోగించాలంటే మొత్తం వర్చువల్ ఎన్వైరన్మెంట్ సెటప్ చేసి మాన్యువల్‌గా దానిలో తిరిగి ఇన్‌స్టాల్ చేయాలి.
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    చివరగా, ఇది I<sup>2</sup>C ఇంటర్‌ఫేస్‌ను ఎనేబుల్ చేస్తుంది.
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. క్రింది ఆదేశం అమలుచేసి Pi ని రీబూట్ చేయండి:
+1. కింది ఆదేశాన్ని అమలు చేసి Piని రీబూట్ చేయండి:
 
     ```sh
     sudo reboot
     ```
 
-    Pi రీబూట్ అయినప్పుడు `ssh` సెషన్ ముగుస్తుంది. మళ్లీ కనెక్ట్ కావాల్సిన అవసరం లేదు.
+    మీ `ssh` సెషన్ Pi రీబూట్ అయినప్పుడు ముగుస్తుంది. మళ్లీ కనెక్ట్ కావాల్సిన అవసరం లేదు.
 
-#### రిమోట్ ప్రాప్తి కోసం VS Code ని కాన్ఫిగర్ చేయండి
+#### రిమోట్ యాక్సెస్ కోసం VS Codeను కాన్ఫిగర్ చేయండి
 
-Pi కాన్ఫిగర్ అయిన తర్వాత, మీరు Visual Studio Code (VS Code) ఉపయోగించి మీ కంప్యూటర్ నుండి దానికి కనెక్ట్ కావచ్చు - ఇది ఉచిత డెవలపర్ టెక్స్ట్ ఎడిటర్ మీరు Python లో మీ పరికర కోడ్ రాయడానికి ఉపయోగిస్తారు.
+Piని కాన్ఫిగర్ చేసిన తర్వాత, మీ కంప్యూటర్ నుంచి Visual Studio Codeను ఉపయోగించి దానికి కనెక్ట్ కావచ్చు (VS Code) - Pythonలో మీ పరికర కోడ్ రాయడానికి ఉపయోగించే ఉచిత డెవలపర్ టెక్స్ట్ ఎడిటర్ ఇది.
 
-##### టాస్క్ - రిమోట్ ప్రాప్తి కోసం VS Code ను సెటప్ చేయండి
+##### పని - రిమోట్ యాక్సెస్ కోసం VS Codeను కాన్ఫిగర్ చేయండి
 
-కావలసిన సాఫ్ట్‌వేర్ ని ఇన్‌స్టాల్ చేసి Pi కి రిమోట్ గా కనెక్ట్ అవ్వండి.
+అవసరమైన సాఫ్ట్‌వేర్‌ను ఇన్‌స్టాల్ చేసి, మీ Piకి రిమోట్‌గా కనెక్ట్ అవ్వండి.
 
-1. [VS Code డాక్యుమెంటేషన్](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) ను అనుసరించి మీ కంప్యూటర్లో VS Code ని ఇన్‌స్టాల్ చేయండి
+1. దీనిలోని సూచనలను అనుసరించి మీ కంప్యూటర్‌లో VS Codeను ఇన్‌స్టాల్ చేయండి [VS Code డాక్యుమెంటేషన్](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. [VS Code Remote Development using SSH డాక్యుమెంటేషన్](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) లోని సూచనల ప్రకారం అవసరమైన కాంపోనెంట్లు ఇన్‌స్టాల్ చేయండి
+1. లోని సూచనలను అనుసరించండి [SSH ఉపయోగించి VS Code Remote Development డాక్యుమెంటేషన్](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) అవసరమైన భాగాలను ఇన్‌స్టాల్ చేయడానికి
 
-1. అదే సూచనల ద్వారా VS Code ను Pi కి కనెక్ట్ చేయండి
-1. ఒకసారి కనెక్ట్ అయిన తర్వాత, [managing extensions](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) సూచనలను అనుసరించి [Pylance extension](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) ను తొమ్మిది పై రిమోట్‌గా ఇన్స్టాల్ చేయండి
+1. అదే సూచనలను అనుసరించి, VS Codeను Piకి కనెక్ట్ చేయండి
 
-## హెల్లో వరల్డ్
+1. కనెక్ట్ అయిన తర్వాత, సూచనలను అనుసరించండి [ఎక్స్‌టెన్షన్‌లను నిర్వహించడం](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) సూచనల ద్వారా [Pylance ఎక్స్‌టెన్షన్‌ను](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) Piలో రిమోట్‌గా ఇన్‌స్టాల్ చేయండి
 
-కొత్త ప్రోగ్రామింగ్ భాష లేదా సాంకేతికతను ప్రారంభించినప్పుడు, సాధారణంగా 'Hello World' అనువర్తనం సృష్టించడం జరుగుతుంది - అన్ని టూల్స్ సరిగా కాన్ఫిగర్ అయ్యాయని చూపించడానికి `"Hello World"` వంటి టెక్స్ట్ ను అవుట్పుట్ చేసే చిన్న అనువర్తనం.
+## హలో వరల్డ్
 
-పై కోసం హెల్లో వరల్డ్ యాప్ మీకు Python మరియు Visual Studio కోడ్ సరిగ్గా ఇన్స్టాల్ అయ్యిందనే నిర్ధారిస్తుంది.
+కొత్త ప్రోగ్రామింగ్ భాష లేదా సాంకేతికతతో ప్రారంభించేటప్పుడు, `"Hello World"` వంటి వచనాన్ని చూపించే చిన్న అప్లికేషన్ అయిన 'Hello World' అప్లికేషన్‌ను సృష్టించడం ఆనవాయితీ. దీని ద్వారా అన్ని సాధనాలు సరిగ్గా కాన్ఫిగర్ అయ్యాయని నిర్ధారించుకోవచ్చు.
 
-ఈ యాప్ `nightlight` అనే ఫోల్డర్‌లో ఉంటుంది, మరియు ఈ అసైన్మెంట్లోని తర్వాతి భాగాలలో నైట్‌లైట్ అనువర్తనం తయారు చేయడానికి వివిధ కోడ్‌తో మళ్లీ ఉపయోగించబడుతుంది.
+Pi కోసం Hello World యాప్, Python మరియు Visual Studio Code సరిగ్గా ఇన్‌స్టాల్ అయ్యాయని నిర్ధారిస్తుంది.
 
-### పని - హెల్లో వరల్డ్
+ఈ యాప్ `nightlight`అనే ఫోల్డర్‌లో ఉంటుంది. ఈ అసైన్‌మెంట్‌లోని తర్వాతి భాగాల్లో నైట్‌లైట్ అప్లికేషన్‌ను రూపొందించడానికి వేరే కోడ్‌తో దీన్ని మళ్లీ ఉపయోగిస్తారు.
 
-హెల్లో వరల్డ్ యాప్ సృష్టించండి.
+### పని - హలో వరల్డ్
 
-1. VS కోడ్‌ను ప్రారంభించండి, ఇది నేరుగా పై పై లేదా మీ కంప్యూటర్ నుండి Remote SSH పొడగింపుతో పైతో కనెక్ట్ అయి ఉండొచ్చు.
+Hello World యాప్‌ను సృష్టించండి.
 
-1. *Terminal -> New Terminal* ను ఎంచుకొని లేదా `` CTRL+` `` నొక్కి VS కోడ్ టర్మినల్ ను ప్రారంభించండి. ఇది `pi` యూజర్ హోం డైరెక్టరీలో తెరుస్తుంది.
+1. Piపైనే నేరుగా లేదా మీ కంప్యూటర్‌లో VS Codeను ప్రారంభించి, Remote SSH ఎక్స్‌టెన్షన్ ఉపయోగించి Piకి కనెక్ట్ అవ్వండి
 
-1. మీ కోడ్ కోసం డైరెక్టరీ సృష్టించడానికి, ఆ డైరెక్టరీలో `app.py` అనే Python ఫైల్ సృష్టించడానికి క్రింద ఇచ్చిన కమాండ్లు నడపండి:
+1. VS Code టెర్మినల్‌ను ఎంచుకోవడం ద్వారా ప్రారంభించండి *టెర్మినల్ -> కొత్త టెర్మినల్, లేదా నొక్కడం ద్వారా `` CTRL+` ``. ఇది తెరుచుకునేది `pi` వినియోగదారుల హోమ్ డైరెక్టరీలో.
+
+1. మీ కోడ్ కోసం ఒక డైరెక్టరీని సృష్టించి, ఆ డైరెక్టరీలో `app.py` అనే పేరుతో Python ఫైల్‌ను సృష్టించడానికి కింది ఆదేశాలను అమలు చేయండి:
 
     ```sh
     mkdir nightlight
@@ -240,40 +241,40 @@ Pi కాన్ఫిగర్ అయిన తర్వాత, మీరు Vis
     touch app.py
     ```
 
-1. VS కోడ్‌లో ఈ ఫోల్డర్‌ను *File -> Open...* ద్వారా ఎంచుకుని *nightlight* ఫోల్డర్‌ ను ఎంచుకుని **OK** ఎంచుకోండి
+1. ఎంచుకోవడం ద్వారా ఈ ఫోల్డర్‌ను VS Codeలో తెరవండి *ఫైల్ -> తెరువు...* ఎంచుకుని *nightlight* ఫోల్డర్‌ను, ఆపై ఎంచుకోండి **సరే**
 
-    ![nightlight ఫోల్డర్ చూపిస్తున్న VS కోడ్ ఓపెన్ డయాలాగ్](../../../../../translated_images/te/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![nightlight ఫోల్డర్‌ను చూపిస్తున్న VS Code తెరువు డైలాగ్](../../../../../translated_images/te/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. VS కోడ్ ఎక్స్‌ప్లోరర్ నుంచి `app.py` ఫైల్ తెరిచి క్రింది కోడ్ జత చేయండి:
+1. ఫైల్‌ను `app.py` VS Code ఎక్స్‌ప్లోరర్‌లో తెరిచి, కింది కోడ్‌ను జోడించండి:
 
     ```python
     print('Hello World!')
     ```
 
-    `print` ఫంక్షన్‌కు ఇచ్చినదాని అంతర్గత consoleకు ప్రింట్ అవుతుంది.
+    ఫంక్షన్ `print` దానికి పంపిన దేనినైనా కన్సోల్‌లో ముద్రిస్తుంది.
 
-1. VS కోడ్ టర్మినల్ నుండి, మీ Python యాప్‌ను నడపడానికి క్రింది విధంగా రన్ చేయండి:
+1. మీ Python యాప్‌ను అమలు చేయడానికి VS Code టెర్మినల్‌లో కింది ఆదేశాన్ని అమలు చేయండి:
 
     ```sh
     python app.py
     ```
 
-    > 💁 మీ వద్ద Python 2 కూడా ఉన్నట్లయితే ఈ కోడ్‌ను నడపడానికి `python3` ను స్పష్టంగా కాల్ చేయవలసి వస్తుంది (ఇది తాజా వర్షన్). Python2 వుంటే, `python` గాను పిలిస్తే Python 2 నడుస్తుంది Python 3 కంటే. డిఫాల్ట్‌గా, తాజా Raspberry Pi OS వెర్షన్లలో Python 3 మాత్రమే ఇన్స్టాల్ ఉంటుంది.
+    > 💁 మీరు Python 3తో పాటు Python 2ను కూడా ఇన్‌స్టాల్ చేసి ఉంటే, ఈ కోడ్‌ను అమలు చేయడానికి స్పష్టంగా `python3` ను పిలవాల్సి రావచ్చు (తాజా వెర్షన్). మీ వద్ద Python2 ఇన్‌స్టాల్ చేసి ఉంటే, `python` ను పిలవడం వల్ల Python 3కు బదులుగా Python 2 ఉపయోగించబడుతుంది. డిఫాల్ట్‌గా, తాజా Raspberry Pi OS వెర్షన్‌లలో Python 3 మాత్రమే ఇన్‌స్టాల్ చేసి ఉంటుంది.
 
-    తరువాత టర్మినల్ లో ఈ అవుట్పుట్ కనిపిస్తుంది:
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 మీరు ఈ కోడ్‌ను [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) ఫోల్డర్‌లో కూడా కనుగొనవచ్చు.
+> 💁 ఈ కోడ్‌ను మీరు ఇక్కడ కనుగొనవచ్చు: [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) ఫోల్డర్.
 
-😀 మీ 'హెల్లో వరల్డ్' ప్రోగ్రామ్ విజయవంతమైంది!
+😀 మీ 'Hello World' ప్రోగ్రామ్ విజయవంతమైంది!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**తప్పిడి**:
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము సరిగా అనువదించేందుకు ప్రయత్నించినప్పటికీ, స్వయంచాలక అనువాదాలలో పొరపాట్లు లేదా తప్పులు ఉండవచ్చు. అసలు పత్రం الأصلى భాషలోనే అధికారిక మూలం గా పరిగణించాలి. ముఖ్యమైన సమాచారానికి, నిపుణుల చేత انسانی అనువాదాన్ని పొందడం మంచిది. ఈ అనువాదం వలన ఏర్పడిన ఏవైనా అవగాహనలో తప్పులు లేదా తప్పుగా అర్థం చేసుకోవడం గూర్చి మేము బాధ్యులు కాదు.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -4,21 +4,21 @@ For dis part of di lesson, you go write code wey go change text to speech using 
 
 ## Change text to speech
 
-Di speech services SDK wey you use for di last lesson to change speech to text fit also change text back to speech. Wen you dey request speech, you go need provide di voice wey you wan use because speech fit dey generated with different voices.
+Di speech services SDK wey you use for di last lesson to change speech to text fit also change text back to speech. When you request speech, you need provide di voice wey dem go use, because dem fit generate speech with different voices.
 
-Each language get different voices wey e support, and you fit get di list of di voices wey each language support from di speech services SDK.
+Each language get different voices, and you fit get list of di voices wey each language support from di speech services SDK.
 
 ### Task - change text to speech
 
-1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment dey loaded for di terminal.
+1. Open di `smart-timer` project for VS Code, and make sure say di virtual environment don load for di terminal.
 
-1. Import di `SpeechSynthesizer` from di `azure.cognitiveservices.speech` package by adding am to di imports wey dey already:
+1. Import di `SpeechSynthesizer` from di `azure.cognitiveservices.speech` package by adding am to di imports wey don already dey:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. For di top of di `say` function, create one speech configuration wey go work with di speech synthesizer:
+1. Above di `say` function, create speech configuration wey di speech synthesizer go use:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Each language get different voices wey e support, and you fit get di list of di 
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Dis one dey use di same API key, location and language wey di recognizer dey use.
+    Dis one dey use di same API key, location and language wey di recognizer use.
 
-1. For di bottom of dis one, add di code wey dey below to get one voice and set am for di speech config:
+1. Under dis one, add dis code to get one voice and set am for di speech config:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Each language get different voices wey e support, and you fit get di list of di 
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Dis one dey collect list of all di available voices, then e go find di first voice wey match di language wey dem dey use.
+    Dis one dey collect list of all di voices wey dey available, then e find di first voice wey match di language wey dem dey use.
 
-    > 💁 You fit get di full list of di voices wey dem support from di [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you wan use one specific voice, you fit remove dis function and just put di voice name from di documentation. Example:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Update wetin dey inside di `say` function to generate SSML for di response:
+1. Update di contents of di `say` function to generate SSML for di response:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Each language get different voices wey e support, and you fit get di list of di 
     ssml += '</speak>'
     ```
 
-1. For di bottom of dis one, stop di speech recognition, talk di SSML, then start di recognition again:
+1. Under dis one, stop di speech recognition, speak di SSML, then start di recognition again:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,19 +63,19 @@ Each language get different voices wey e support, and you fit get di list of di 
     recognizer.start_continuous_recognition()
     ```
 
-    Di recognition dey stop while di text dey spoken so dat di announcement of di timer wey dey start no go dey detected, sent to LUIS and fit dey interpreted as request to set new timer.
+    Dem dey stop di recognition while dem dey speak di text so e no go detect di timer-start announcement, send am to LUIS and maybe understand am as request to set new timer.
 
-    > 💁 You fit test dis one by commenting out di lines wey dey stop and restart di recognition. Set one timer, and you fit notice say di announcement go set new timer, wey go cause new announcement, wey go lead to new timer, and e go continue like dat forever!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Run di app, and make sure say di function app dey run too. Set some timers, and you go hear spoken response wey go talk say your timer don set, then another spoken response wen di timer don complete.
+1. Run di app, and make sure say di function app dey run too. Set some timers, and you go hear spoken response wey talk say dem don set your timer, then another spoken response when di timer don finish.
 
 > 💁 You fit find dis code for di [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) folder.
 
-😀 Your timer program na success!
+😀 Your timer program don work well!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make di transle-shon correct, abeg make you sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For any important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

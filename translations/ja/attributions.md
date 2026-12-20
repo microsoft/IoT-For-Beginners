@@ -1,43 +1,47 @@
-# 画像の帰属
+# 画像クレジット
 
-* バナナ - abderraouf omara（[Noun Project](https://thenounproject.com)より）
-* 脳 - Icon Market（[Noun Project](https://thenounproject.com)より）
-* 放送 - RomStu（[Noun Project](https://thenounproject.com)より）
-* ボタン - Dan Hetteix（[Noun Project](https://thenounproject.com)より）
-* C451B 小型ダイアフラムコンデンサーマイク - AKG Acoustics。 [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy)（[en.wikipedia](https://en.wikipedia.org/)より） / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* カレンダー - Alice-vector（[Noun Project](https://thenounproject.com)より）
-* 証明書 - alimasykurm（[Noun Project](https://thenounproject.com)より）
-* チップ - Astatine Lab（[Noun Project](https://thenounproject.com)より）
-* クラウド - Debi Alpa Nugraha（[Noun Project](https://thenounproject.com)より）
-* コンテナ - ProSymbols（[Noun Project](https://thenounproject.com)より）
-* CPU - Icon Lauk（[Noun Project](https://thenounproject.com)より）
-* データベース - Icons Bazaar（[Noun Project](https://thenounproject.com)より）
-* ダイヤル - Jamie Dickinson（[Noun Project](https://thenounproject.com)より）
-* GPS - mim studio（[Noun Project](https://thenounproject.com)より）
-* ヒーター - Pascal Heß（[Noun Project](https://thenounproject.com)より）
-* アイデア - Pause08（[Noun Project](https://thenounproject.com)より）
-* IoT - Adrien Coquet（[Noun Project](https://thenounproject.com)より）
-* LED - abderraouf omara（[Noun Project](https://thenounproject.com)より）
-* LDR - Eucalyp（[Noun Project](https://thenounproject.com)より）
-* 電球 - Maxim Kulikov（[Noun Project](https://thenounproject.com)より）
-* マイクロコントローラー - Template（[Noun Project](https://thenounproject.com)より）
-* 携帯電話 - Alice-vector（[Noun Project](https://thenounproject.com)より）
-* モーター - Bakunetsu Kaito（[Noun Project](https://thenounproject.com)より）
-* パティ・スミスがShure SM58（ダイナミックカーディオイド型）マイクで歌う様子 - Beni Köhler / [Creative Commons Attribution-Share Alike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
-* 植物 - Alex Muravev（[Noun Project](https://thenounproject.com)より）
-* 植物細胞 - Léa Lortal（[Noun Project](https://thenounproject.com)より）
-* プローブ - Adnen Kadri（[Noun Project](https://thenounproject.com)より）
-* RAM - Atif Arshad（[Noun Project](https://thenounproject.com)より）
-* Raspberry Pi 4 - Michael Henzler / [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-* 録音 - Aybige Speaker（[Noun Project](https://thenounproject.com)より）
-* 衛星 - Noura Mbarki（[Noun Project](https://thenounproject.com)より）
-* スマートセンサー - Andrei Yushchenko（[Noun Project](https://thenounproject.com)より）
-* スピーカー - Gregor Cresnar（[Noun Project](https://thenounproject.com)より）
-* スイッチ - Chattapat（[Noun Project](https://thenounproject.com)より）
-* 温度 - Vectors Market（[Noun Project](https://thenounproject.com)より）
-* トマト - parkjisun（[Noun Project](https://thenounproject.com)より）
-* じょうろ - Daria Moskvina（[Noun Project](https://thenounproject.com)より）
-* 天気 - Adrien Coquet（[Noun Project](https://thenounproject.com)より）
+* abderraouf omaraによるバナナ（出典： [Noun Project](https://thenounproject.com)
+* Icon Marketによる脳（出典： [Noun Project](https://thenounproject.com)
+* RomStuによる放送（出典： [Noun Project](https://thenounproject.com)
+* Dan Hetteixによるボタン（出典： [Noun Project](https://thenounproject.com)
+* AKG AcousticsのC451B小型ダイアフラム・コンデンサーマイク。 [Harumphy](https://en.wikipedia.org/wiki/User:Harumphy) （掲載先： [en.wikipedia](https://en.wikipedia.org/) / [クリエイティブ・コモンズ 表示-継承 3.0 非移植](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Alice-vectorによるカレンダー（出典： [Noun Project](https://thenounproject.com)
+* alimasykurmによる証明書（出典： [Noun Project](https://thenounproject.com)
+* Astatine Labによるチップ（出典： [Noun Project](https://thenounproject.com)
+* Debi Alpa Nugrahaによるクラウド（出典： [Noun Project](https://thenounproject.com)
+* ProSymbolsによるコンテナ（出典： [Noun Project](https://thenounproject.com)
+* Icon LaukによるCPU（出典： [Noun Project](https://thenounproject.com)
+* Icons Bazaarによるデータベース（出典： [Noun Project](https://thenounproject.com)
+* Jamie Dickinsonによるダイヤル（出典： [Noun Project](https://thenounproject.com)
+* mim studioによるGPS（出典： [Noun Project](https://thenounproject.com)
+* Pascal Heßによるヒーター（出典： [Noun Project](https://thenounproject.com)
+* Pause08によるアイデア（出典： [Noun Project](https://thenounproject.com)
+* Adrien CoquetによるIoT（出典： [Noun Project](https://thenounproject.com)
+* abderraouf omaraによるLED（出典： [Noun Project](https://thenounproject.com)
+* Eucalypによるldr（出典： [Noun Project](https://thenounproject.com)
+* Maxim Kulikovによる電球（出典： [Noun Project](https://thenounproject.com)
+* Templateによるマイクロコントローラー（出典： [Noun Project](https://thenounproject.com)
+* Alice-vectorによる携帯電話（出典： [Noun Project](https://thenounproject.com)
+* Bakunetsu Kaitoによるモーター（出典： [Noun Project](https://thenounproject.com)
+* Shure SM58に向かって歌うPatti Smith (ダイナミック型カーディオイド) マイク。Beni Köhler / [クリエイティブ・コモンズ 表示-継承 3.0 非移植](https://creativecommons.org/licenses/by-sa/3.0/deed.en)
+* Alex Muravevによる植物（出典： [Noun Project](https://thenounproject.com)
+* Léa Lortalによる植物細胞（出典： [Noun Project](https://thenounproject.com)
+* Adnen Kadriによるプローブ（出典： [Noun Project](https://thenounproject.com)
+* Atif ArshadによるRAM（出典： [Noun Project](https://thenounproject.com)
+* Raspberry Pi 4。Michael Henzler / [Wikimedia Commons](https://commons.wikimedia.org/wiki/Main_Page) / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+* Aybige Speakerによる録音（出典： [Noun Project](https://thenounproject.com)
+* Noura Mbarkiによる衛星（出典： [Noun Project](https://thenounproject.com)
+* Andrei Yushchenkoによるスマートセンサー（出典： [Noun Project](https://thenounproject.com)
+* Gregor Cresnarによるスピーカー（出典： [Noun Project](https://thenounproject.com)
+* Chattapatによるスイッチ（出典： [Noun Project](https://thenounproject.com)*
+* Vectors Marketによる温度（出典： [Noun Project](https://thenounproject.com)
+* parkjisunによるトマト（Noun Project掲載、出典： [Noun Project](https://thenounproject.com)
+* Daria Moskvinaによるじょうろ（出典： [Noun Project](https://thenounproject.com)
+* Adrien Coquetによる天気（出典： [Noun Project](https://thenounproject.com)
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。元の言語で記載された原文が公式な情報源と見なされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

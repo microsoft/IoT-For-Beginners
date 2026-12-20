@@ -1,7 +1,7 @@
 # Fejlfindingsvejledning til Raspberry Pi
 
 Denne vejledning giver løsninger på almindelige problemer, der opstår, når IoT-projekter køres på Raspberry Pi-enheder.  
-Den er beregnet til begyndere, der følger IoT-For-Beginners-pensummet, men er også nyttig til generel udvikling på Pi.
+Den er beregnet til begyndere, der følger pensum for IoT-For-Beginners, men er også nyttig til generel udvikling på Pi.
 
 ---
 
@@ -15,7 +15,7 @@ Dette sker, når de nødvendige Python-moduler ikke er installeret.
 pip3 install <module_name>
 ```
 
-### ❗ Adgang nægtet, når scripts køres
+### ❗ Tilladelse nægtet ved kørsel af scripts
 Skyldes ofte adgang til GPIO, I2C eller systemhardware uden forhøjede rettigheder.
 
 **Hurtig løsning:**
@@ -79,30 +79,30 @@ sudo reboot
 | Problem                          | Løsning                                           |
 | -------------------------------- | --------------------------------------------- |
 | SSH-forbindelse afvist           | `sudo raspi-config → Interface Options → SSH` |
-| Enheden vises ikke på netværket    | Find IP-adressen med: `hostname -I`                 |
+| Enheden vises ikke på netværket    | Kontrollér IP-adressen med: `hostname -I`                 |
 | Langsomt Wi-Fi / ustabil forbindelse | Foretræk 2,4 GHz-båndet, og opdatér operativsystemet                |
-| Kan ikke få adgang til Pi uden skærm     | Tilføj `ssh` fil til boot-partitionen              |
+| Kan ikke få adgang til Pi uden skærm og tastatur     | Tilføj `ssh` fil til boot-partitionen              |
 
 ---
 
-## 5. Ydelsesproblemer
+## 5. Problemer med ydeevnen
 
 ### ❗ Raspberry Pi kører langsomt / træg
 
-Luk programmer, du ikke bruger
+Luk programmer, der ikke bruges
 
-Reducer baggrundstjenester
+Reducer antallet af baggrundstjenester
 
 Brug Lite OS, hvis du ikke har brug for et skrivebordsmiljø
 
-Sørg for tilstrækkelig strømforsyning (5 V/3 A eller mere)
+Sørg for tilstrækkelig strømforsyning (5 V/3 A eller bedre)
 
-* **Kontrollér CPU-belastningen / Hukommelsesbelastning:** 
+* **Kontrollér CPU- / og hukommelsesbelastningen:** 
   ```bash
   top
   htop
   ```
-* **Lagerproblemer:**
+* **Problemer med lagerplads:**
   ```bash
   sudo apt autoremove
   sudo apt clean

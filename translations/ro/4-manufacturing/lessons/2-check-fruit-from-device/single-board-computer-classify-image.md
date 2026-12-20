@@ -1,40 +1,40 @@
 # Clasificarea unei imagini - Hardware IoT virtual și Raspberry Pi
 
-În această parte a lecției, vei trimite imaginea capturată de cameră către serviciul Custom Vision pentru a o clasifica.
+În această parte a lecției, veți trimite imaginea capturată de cameră către serviciul Custom Vision pentru a o clasifica.
 
-## Trimiterea imaginilor către Custom Vision
+## Trimiteți imagini către Custom Vision
 
-Serviciul Custom Vision are un SDK Python pe care îl poți folosi pentru a clasifica imagini.
+Serviciul Custom Vision are un SDK Python pe care îl puteți folosi pentru a clasifica imagini.
 
 ### Sarcină - trimiterea imaginilor către Custom Vision
 
-1. Deschide folderul `fruit-quality-detector` în VS Code. Dacă folosești un dispozitiv IoT virtual, asigură-te că mediul virtual este activ în terminal.
+1. Deschideți `fruit-quality-detector` folderul în VS Code. Dacă folosiți un dispozitiv IoT virtual, asigurați-vă că mediul virtual rulează în terminal.
 
-1. SDK-ul Python pentru trimiterea imaginilor către Custom Vision este disponibil ca un pachet Pip. Instalează-l cu următoarea comandă:
+1. SDK-ul Python pentru trimiterea imaginilor către Custom Vision este disponibil ca pachet Pip. Instalați-l cu următoarea comandă:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Adaugă următoarele declarații de import în partea de sus a fișierului `app.py`:
+1. Adăugați următoarele instrucțiuni de import la începutul fișierului `app.py` fișier:
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Acestea aduc câteva module din bibliotecile Custom Vision, unul pentru autentificare cu cheia de predicție și altul pentru a furniza o clasă client de predicție care poate apela Custom Vision.
+    Acestea importă câteva module din bibliotecile Custom Vision: unul pentru autentificarea cu cheia de predicție și unul care oferă o clasă de client de predicție ce poate apela Custom Vision.
 
-1. Adaugă următorul cod la sfârșitul fișierului:
+1. Adăugați următorul cod la sfârșitul fișierului:
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    Înlocuiește `<prediction_url>` cu URL-ul pe care l-ai copiat din dialogul *Prediction URL* mai devreme în această lecție. Înlocuiește `<prediction key>` cu cheia de predicție pe care ai copiat-o din același dialog.
+    Înlocuiți `<prediction_url>` cu URL-ul copiat din caseta de dialog *Prediction URL* mai devreme în această lecție. Înlocuiți `<prediction key>` cu cheia de predicție copiată din aceeași casetă de dialog.
 
-1. URL-ul de predicție furnizat de dialogul *Prediction URL* este conceput pentru a fi utilizat atunci când se apelează direct endpoint-ul REST. SDK-ul Python folosește părți ale URL-ului în locuri diferite. Adaugă următorul cod pentru a descompune acest URL în părțile necesare:
+1. URL-ul de predicție furnizat de caseta de dialog *Prediction URL* este conceput pentru a fi folosit la apelarea directă a punctului final REST. SDK-ul Python folosește diferite părți ale URL-ului în locuri diferite. Adăugați următorul cod pentru a separa acest URL în componentele necesare:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,38 +43,38 @@ Serviciul Custom Vision are un SDK Python pe care îl poți folosi pentru a clas
     iteration_name = parts[9]
     ```
 
-    Acest cod împarte URL-ul, extrăgând endpoint-ul `https://<location>.api.cognitive.microsoft.com`, ID-ul proiectului și numele iterației publicate.
+    Acesta separă URL-ul, extrăgând punctul final `https://<location>.api.cognitive.microsoft.com`, ID-ul proiectului și numele iterației publicate.
 
-1. Creează un obiect predictor pentru a efectua predicția cu următorul cod:
+1. Creați un obiect predictor pentru a efectua predicția, folosind următorul cod:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` înfășoară cheia de predicție. Acestea sunt apoi utilizate pentru a crea un obiect client de predicție care indică endpoint-ul.
+    Obiectele `prediction_credentials` încapsulează cheia de predicție. Acestea sunt apoi folosite pentru a crea un obiect client de predicție care indică spre punctul final.
 
-1. Trimite imaginea către Custom Vision folosind următorul cod:
+1. Trimiteți imaginea către Custom Vision folosind următorul cod:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Acest cod derulează imaginea înapoi la început, apoi o trimite către clientul de predicție.
+    Acesta readuce imaginea la început, apoi o trimite către clientul de predicție.
 
-1. În cele din urmă, afișează rezultatele cu următorul cod:
+1. În cele din urmă, afișați rezultatele cu următorul cod:
 
     ```python
     for prediction in results.predictions:
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Acest cod va parcurge toate predicțiile care au fost returnate și le va afișa în terminal. Probabilitățile returnate sunt numere în virgulă mobilă între 0-1, unde 0 reprezintă o șansă de 0% de a se potrivi cu eticheta, iar 1 reprezintă o șansă de 100%.
+    Acesta va parcurge toate predicțiile returnate și le va afișa în terminal. Probabilitățile returnate sunt numere în virgulă mobilă cu valori între 0 și 1: 0 înseamnă o șansă de 0% ca imaginea să corespundă etichetei, iar 1 înseamnă o șansă de 100%.
 
-    > 💁 Clasificatorii de imagini vor returna procentele pentru toate etichetele care au fost utilizate. Fiecare etichetă va avea o probabilitate ca imaginea să se potrivească cu acea etichetă.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Rulează codul, cu camera îndreptată spre niște fructe, sau un set de imagini adecvat, sau fructe vizibile pe webcam-ul tău dacă folosești hardware IoT virtual. Vei vedea rezultatul în consolă:
+1. Rulați codul cu camera îndreptată spre niște fructe, spre un set de imagini adecvat sau spre fructe vizibile pe camera web dacă folosiți hardware IoT virtual. Veți vedea rezultatul în consolă:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Serviciul Custom Vision are un SDK Python pe care îl poți folosi pentru a clas
     unripe: 43.16%
     ```
 
-    Vei putea vedea imaginea capturată și aceste valori în fila **Predictions** din Custom Vision.
+    Veți putea vedea imaginea capturată și aceste valori în fila **Predictions** din Custom Vision.
 
-    ![O banană în Custom Vision prezisă ca fiind coaptă la 56.8% și necoaptă la 43.1%](../../../../../translated_images/ro/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ro/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Poți găsi acest cod în folderul [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) sau [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Puteți găsi acest cod în folderul [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) sau în folderul [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) .
 
-😀 Programul tău de clasificare a calității fructelor a fost un succes!
+😀 Programul de clasificare a calității fructelor a funcționat cu succes!
 
 ---
 
-**Declinarea responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

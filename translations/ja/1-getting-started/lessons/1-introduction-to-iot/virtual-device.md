@@ -1,109 +1,109 @@
-# 仮想シングルボードコンピュータ
+# 仮想シングルボードコンピューター
 
-IoTデバイスやセンサー、アクチュエータを購入する代わりに、自分のコンピュータを使ってIoTハードウェアをシミュレートすることができます。[CounterFitプロジェクト](https://github.com/CounterFit-IoT/CounterFit)を利用すると、センサーやアクチュエータのようなIoTハードウェアをシミュレートするアプリをローカルで実行し、Raspberry Piで物理ハードウェアを使う場合と同じ方法で書かれたローカルのPythonコードからセンサーやアクチュエータにアクセスできます。
+IoTデバイスとセンサーやアクチュエーターを購入する代わりに、コンピューターを使ってIoTハードウェアをシミュレートできます。 [CounterFitプロジェクト](https://github.com/CounterFit-IoT/CounterFit) を使うと、センサーやアクチュエーターなどのIoTハードウェアをシミュレートするアプリをローカルで実行し、Raspberry Piで実際のハードウェアを使う場合と同じ方法で記述したローカルのPythonコードから、センサーやアクチュエーターにアクセスできます。
 
 ## セットアップ
 
-CounterFitを使用するには、コンピュータにいくつかの無料ソフトウェアをインストールする必要があります。
+CounterFitを使うには、コンピューターにいくつかの無料ソフトウェアをインストールする必要があります。
 
 ### タスク
 
 必要なソフトウェアをインストールします。
 
-1. Pythonをインストールします。最新バージョンのPythonをインストールする手順については、[Pythonダウンロードページ](https://www.python.org/downloads/)を参照してください。
+1. Pythonをインストールします。手順については、 [Pythonダウンロードページ](https://www.python.org/downloads/) を参照して、最新バージョンのPythonをインストールしてください。
 
-1. Visual Studio Code (VS Code) をインストールします。これは、Pythonで仮想デバイスコードを書くために使用するエディタです。[VS Codeのドキュメント](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)を参照して、VS Codeのインストール手順を確認してください。
+1. Visual Studio Codeをインストールします (VS Code)。これは、仮想デバイスのコードをPythonで記述するために使用するエディターです。VS Codeのインストール手順については、 [VS Codeのドキュメント](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) を参照してください。
 
-    > 💁 好きなPython IDEやエディタを使用しても構いませんが、このレッスンではVS Codeを使用する前提で説明が進みます。
+    > 💁 このレッスンでは、使い慣れたPython IDEやエディターを自由に使用できますが、説明はVS Codeを使うことを前提としています。
 
-1. VS CodeのPylance拡張機能をインストールします。これは、Pythonの言語サポートを提供するVS Codeの拡張機能です。[Pylance拡張機能のドキュメント](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance)を参照して、この拡張機能のインストール手順を確認してください。
+1. VS CodeのPylance拡張機能をインストールします。これは、Python言語のサポートを提供するVS Code用の拡張機能です。VS Codeへのこの拡張機能のインストール手順については、 [Pylance拡張機能のドキュメント](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) を参照してください。
 
-CounterFitアプリのインストールと設定に関する手順は、プロジェクトごとにインストールされるため、課題の指示に従って進めてください。
+CounterFitアプリはプロジェクトごとにインストールするため、インストールと設定の手順は課題の説明にある適切なタイミングで示します。
 
-## Hello World
+## Hello world
 
-新しいプログラミング言語や技術を始める際には、通常「Hello World」アプリケーションを作成します。これは、すべてのツールが正しく設定されていることを確認するために、`"Hello World"`のようなテキストを出力する小さなアプリケーションです。
+新しいプログラミング言語や技術を始める際には、「Hello World」アプリケーションを作るのが慣例です。これは、次のようなテキストを出力する小さなアプリケーションです。 `"Hello World"` すべてのツールが正しく設定されていることを確認するためです。
 
-仮想IoTハードウェア用のHello Worldアプリでは、PythonとVisual Studio Codeが正しくインストールされていることを確認します。また、仮想IoTセンサーやアクチュエータ用のCounterFitに接続します。このアプリではハードウェアを使用せず、すべてが正常に動作していることを確認するための接続のみを行います。
+仮想IoTハードウェア用のHello Worldアプリを使って、PythonとVisual Studio Codeが正しくインストールされていることを確認します。また、仮想IoTセンサーやアクチュエーターのためにCounterFitにも接続します。ハードウェアは使わず、すべてが動作していることを確認するために接続するだけです。
 
-このアプリは`nightlight`というフォルダ内に作成され、課題の後半でナイトライトアプリケーションを構築する際に異なるコードで再利用されます。
+このアプリは、次の名前のフォルダーに保存します `nightlight`。この課題の後半で、夜間照明アプリケーションを作るために、別のコードで再利用します。
 
-### Python仮想環境の設定
+### Python仮想環境を設定する
 
-Pythonの強力な機能の1つに、[Pipパッケージ](https://pypi.org)をインストールできる点があります。これらは他の人が書いてインターネット上に公開したコードのパッケージです。1つのコマンドでPipパッケージをコンピュータにインストールし、そのパッケージをコード内で使用できます。CounterFitと通信するためのパッケージをインストールする際にPipを使用します。
+Pythonの強力な機能の1つは、 [Pipパッケージ](https://pypi.org) をインストールできることです。これは、他の人が作成してインターネット上に公開したコードのパッケージです。1つのコマンドでコンピューターにPipパッケージをインストールし、そのパッケージをコードで使えます。CounterFitと通信するパッケージのインストールにPipを使います。
 
-デフォルトでは、パッケージをインストールするとコンピュータ全体で利用可能になりますが、これによりパッケージのバージョンに関する問題が発生する可能性があります。例えば、あるアプリケーションが特定のバージョンのパッケージに依存している場合、新しいバージョンを別のアプリケーションのためにインストールすると問題が発生することがあります。この問題を回避するために、[Python仮想環境](https://docs.python.org/3/library/venv.html)を使用できます。これは専用フォルダ内のPythonのコピーであり、Pipパッケージをインストールするとそのフォルダ内だけにインストールされます。
+通常、パッケージをインストールするとコンピューター上のどこからでも利用できますが、これがパッケージのバージョンに関する問題につながることがあります。たとえば、あるアプリケーションが特定のバージョンのパッケージに依存しているとき、別のアプリケーションのために新しいバージョンをインストールすると、そのアプリケーションが動かなくなる場合があります。この問題を回避するには、 [Python仮想環境](https://docs.python.org/3/library/venv.html)を使います。これは、専用フォルダー内に作成するPythonのコピーのようなもので、Pipパッケージをインストールすると、そのフォルダーだけにインストールされます。
 
-> 💁 Raspberry Piを使用している場合、Pipパッケージを管理するために仮想環境を設定していません。その代わりに、Groveパッケージがインストーラースクリプトによってグローバルにインストールされているため、グローバルパッケージを使用しています。
+> 💁 Raspberry Piを使っている場合、Pipパッケージを管理するための仮想環境はそのデバイスに設定していません。代わりに、Groveパッケージがインストーラースクリプトによってグローバルにインストールされるため、グローバルパッケージを使っています。
 
-#### タスク - Python仮想環境の設定
+#### タスク - Python仮想環境を設定する
 
 Python仮想環境を設定し、CounterFit用のPipパッケージをインストールします。
 
-1. ターミナルまたはコマンドラインから、以下を実行して新しいディレクトリを作成し、そのディレクトリに移動します：
+1. ターミナルまたはコマンドラインで、好きな場所に新しいディレクトリを作成して移動するため、次のコマンドを実行します。
 
     ```sh
     mkdir nightlight
     cd nightlight
     ```
 
-1. 次に、以下を実行して`.venv`フォルダ内に仮想環境を作成します：
+1. 次に、次のコマンドを実行して、 `.venv` フォルダー内に仮想環境を作成します
 
     ```sh
     python3 -m venv .venv
     ```
 
-    > 💁 仮想環境を作成する際に`python3`を明示的に呼び出す必要があります。これは、Python 2がインストールされている場合に備えるためです。Python 2がインストールされている場合、`python`を呼び出すとPython 2が使用されるためです。
+    > 💁 仮想環境を作成するには、明示的に `python3` を呼び出す必要があります。Python 3に加えてPython 2もインストールされている場合に備えるためです (最新バージョン)。Python 2がインストールされている場合、 `python` を呼び出すと、Python 3ではなくPython 2が使われます
 
-1. 仮想環境を有効化します：
+1. 仮想環境を有効にします。
 
-    * Windowsの場合：
-        * コマンドプロンプト、またはWindows Terminalのコマンドプロンプトを使用している場合、以下を実行します：
+    * Windowsの場合:
+        * コマンドプロンプト、またはWindows Terminal内のコマンドプロンプトを使っている場合は、次を実行します。
 
             ```cmd
             .venv\Scripts\activate.bat
             ```
 
-        * PowerShellを使用している場合、以下を実行します：
+        * PowerShellを使っている場合は、次を実行します。
 
             ```powershell
             .\.venv\Scripts\Activate.ps1
             ```
 
-            > スクリプトの実行が無効になっているというエラーが表示された場合、適切な実行ポリシーを設定してスクリプトの実行を有効にする必要があります。これを行うには、管理者としてPowerShellを起動し、以下のコマンドを実行します：
+            > このシステムではスクリプトの実行が無効になっているというエラーが表示された場合は、適切な実行ポリシーを設定してスクリプトの実行を有効にする必要があります。PowerShellを管理者として起動し、次のコマンドを実行してください。
 
             ```powershell
             Set-ExecutionPolicy -ExecutionPolicy Unrestricted
             ```
 
-            確認を求められたら`Y`を入力してください。その後、PowerShellを再起動して再試行してください。
+            確認を求められたら `Y` と入力します。その後PowerShellを再起動して、もう一度試してください。
 
-            必要に応じて、後でこの実行ポリシーをリセットすることができます。詳細は[Microsoft Docsの実行ポリシーページ](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn)を参照してください。
+            You can reset this execution policy at a later date if needed. You can read more on this in the [Execution Policies page on Microsoft Docs](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_execution_policies?WT.mc_id=academic-17441-jabenn).
 
-    * macOSまたはLinuxの場合、以下を実行します：
+    * On macOS or Linux, run:
 
         ```cmd
         source ./.venv/bin/activate
         ```
 
-    > 💁 これらのコマンドは、仮想環境を作成した場所と同じ場所で実行する必要があります。`.venv`フォルダに移動する必要はなく、仮想環境を有効化するコマンドやパッケージをインストールするコマンドは、仮想環境を作成したフォルダで実行してください。
+    > 💁 これらのコマンドは、仮想環境を作成するコマンドを実行した場所と同じ場所から実行してください。 `.venv` フォルダー内に移動する必要はありません。仮想環境を作成したときにいたフォルダーから、有効化コマンドや、パッケージのインストール、コードの実行に使うコマンドを実行してください。
 
-1. 仮想環境が有効化されたら、デフォルトの`python`コマンドは仮想環境を作成するために使用されたPythonのバージョンを実行します。以下を実行してバージョンを確認してください：
+1. 仮想環境を有効にすると、標準の `python` コマンドで、仮想環境の作成に使用したバージョンのPythonが実行されます。バージョンを確認するには、次を実行します。
 
     ```sh
     python --version
     ```
 
-    出力には以下が含まれるはずです：
+    出力には次の内容が含まれます。
 
     ```output
     (.venv) ➜  nightlight python --version
     Python 3.9.1
     ```
 
-    > 💁 Pythonのバージョンは異なる場合がありますが、バージョン3.6以上であれば問題ありません。それ以下の場合、このフォルダを削除し、新しいバージョンのPythonをインストールして再試行してください。
+    > 💁 Pythonのバージョンは異なる場合がありますが、3.6以降であれば問題ありません。そうでない場合は、このフォルダーを削除し、新しいバージョンのPythonをインストールしてから、もう一度試してください。
 
-1. 以下のコマンドを実行して、CounterFit用のPipパッケージをインストールします。これらのパッケージには、CounterFitアプリのメイン部分とGroveハードウェア用のシムが含まれています。このシムを使用すると、Groveエコシステムの物理センサーやアクチュエータを使用しているかのようにコードを書くことができますが、仮想IoTデバイスに接続されます。
+1. 次のコマンドを実行して、CounterFit用のPipパッケージをインストールします。これらのパッケージには、CounterFitアプリ本体とGroveハードウェア用のシムが含まれています。これらのシムを使うと、Groveエコシステムの実際のセンサーやアクチュエーターをプログラミングするようにコードを記述しながら、仮想IoTデバイスに接続できます。
 
     ```sh
     pip install CounterFit
@@ -111,124 +111,128 @@ Python仮想環境を設定し、CounterFit用のPipパッケージをインス�
     pip install counterfit-shims-grove
     ```
 
-    これらのPipパッケージは仮想環境内にのみインストールされ、仮想環境外では利用できません。
+    これらのPipパッケージは仮想環境内にのみインストールされ、仮想環境の外では利用できません。
 
-### コードを書く
+### コードを記述する
 
-Python仮想環境が準備できたら、'Hello World'アプリケーションのコードを書きます。
+Python仮想環境の準備ができたら、「Hello World」アプリケーションのコードを記述できます。
 
-#### タスク - コードを書く
+#### タスク - コードを記述する
 
-コンソールに`"Hello World"`を出力するPythonアプリケーションを作成します。
+次の内容を出力するPythonアプリケーションを作成します `"Hello World"` コンソールに。
 
-1. 仮想環境内で以下を実行して、`app.py`というPythonファイルを作成します：
+1. ターミナルまたはコマンドラインで、仮想環境内から次のコマンドを実行して、という名前のPythonファイルを作成します `app.py`:
 
-    * Windowsの場合：
+    * Windowsでは次を実行します。
 
         ```cmd
         type nul > app.py
         ```
 
-    * macOSまたはLinuxの場合：
+    * macOSまたはLinuxでは次を実行します。
 
         ```cmd
         touch app.py
         ```
 
-1. 現在のフォルダをVS Codeで開きます：
+1. VS Codeで現在のフォルダーを開きます。
 
     ```sh
     code .
     ```
 
-    > 💁 macOSでターミナルが`command not found`を返す場合、VS CodeがPATHに追加されていないことを意味します。[VS Codeドキュメントのコマンドラインからの起動セクション](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line)の手順に従ってVS CodeをPATHに追加し、その後コマンドを実行してください。WindowsおよびLinuxでは、VS CodeはデフォルトでPATHに追加されています。
+    > 💁 ターミナルに `command not found` と表示される場合、macOSではVS CodeがPATHに追加されていません。 [VS Codeのドキュメントにある「コマンドラインから起動する」セクション](https://code.visualstudio.com/docs/setup/mac?WT.mc_id=academic-17441-jabenn#_launching-from-the-command-line) の手順に従ってVS CodeをPATHに追加し、その後コマンドを実行してください。WindowsとLinuxでは、VS Codeは既定でPATHにインストールされます。
 
-1. VS Codeが起動すると、Python仮想環境が有効化されます。選択された仮想環境は、下部のステータスバーに表示されます：
+1. VS Codeが起動すると、Python仮想環境が有効になります。選択された仮想環境は、下部のステータスバーに表示されます。
 
-    ![VS Codeに選択された仮想環境が表示されている](../../../../../translated_images/ja/vscode-virtual-env.8ba42e04c3d533cf.webp)
+    ![選択した仮想環境を表示するVS Code](../../../../../translated_images/ja/vscode-virtual-env.8ba42e04c3d533cf.webp)
 
-1. VS Codeターミナルが起動時にすでに実行中の場合、仮想環境がターミナル内で有効化されていない可能性があります。この場合、**Kill the active terminal instance**ボタンを使用してターミナルを終了するのが最も簡単です：
+1. VS Codeの起動時にVS Codeターミナルがすでに実行中だった場合、そのターミナルでは仮想環境が有効になっていません。最も簡単な方法は、次の <strong>アクティブなターミナルインスタンスを終了</strong> ボタンを使ってターミナルを終了することです。
 
-    ![VS CodeのKill the active terminal instanceボタン](../../../../../translated_images/ja/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
+    ![VS Codeの「アクティブなターミナルインスタンスを終了」ボタン](../../../../../translated_images/ja/vscode-kill-terminal.1cc4de7c6f25ee08.webp)
 
-    ターミナルに仮想環境が有効化されているかどうかは、ターミナルプロンプトに仮想環境の名前がプレフィックスとして表示されるかどうかで確認できます。例えば、以下のように表示される場合があります：
+    ターミナルで仮想環境が有効になっているかどうかは、ターミナルプロンプトの先頭に仮想環境名が表示されているかで確認できます。たとえば、次のように表示されます。
 
     ```sh
     (.venv) ➜  nightlight
     ```
 
-    プロンプトに`.venv`がプレフィックスとして表示されていない場合、ターミナル内で仮想環境が有効化されていません。
+    プロンプトの先頭に `.venv` が表示されていない場合、ターミナルで仮想環境は有効になっていません。
 
-1. **Terminal -> New Terminal**を選択するか、`` CTRL+` ``を押して、新しいVS Codeターミナルを起動します。新しいターミナルは仮想環境をロードし、その呼び出しがターミナルに表示されます。プロンプトにも仮想環境の名前（`.venv`）が表示されます：
+1. 次を選択して、新しいVS Codeターミナルを起動します。 *ターミナル -> 新しいターミナル、または `` CTRL+` ``を押します。新しいターミナルでは仮想環境が読み込まれ、有効化のコマンドがターミナルに表示されます。プロンプトにも仮想環境名が表示されます (`.venv`):
 
     ```output
     ➜  nightlight source .venv/bin/activate
     (.venv) ➜  nightlight 
     ```
 
-1. VS Codeエクスプローラーから`app.py`ファイルを開き、以下のコードを追加します：
+1. VS Codeエクスプローラーで `app.py` ファイルを開き、次のコードを追加します。
 
     ```python
     print('Hello World!')
     ```
 
-    `print`関数は、渡された内容をコンソールに出力します。
+    この `print` 関数は、渡された内容をコンソールに出力します。
 
-1. VS Codeターミナルから以下を実行してPythonアプリを実行します：
+1. VS Codeターミナルから、次を実行してPythonアプリを起動します。
 
     ```sh
     python app.py
     ```
 
-    出力には以下が表示されます：
+    次の内容が出力されます。
 
     ```output
     (.venv) ➜  nightlight python app.py 
     Hello World!
     ```
 
-😀 'Hello World'プログラムが成功しました！
+😀 「Hello World」プログラムが正常に動作しました!
 
-### 'ハードウェア'を接続する
+### 「ハードウェア」を接続する
 
-2つ目の'Hello World'ステップとして、CounterFitアプリを実行し、コードを接続します。これは、IoTハードウェアを開発キットに接続する仮想的な手順に相当します。
+「Hello World」の2つ目のステップとして、CounterFitアプリを実行し、コードを接続します。これは、IoTハードウェアを開発キットに接続することに相当する仮想的な作業です。
 
-#### タスク - 'ハードウェア'を接続する
+#### タスク - 「ハードウェア」を接続する
 
-1. VS Codeターミナルから以下のコマンドを実行してCounterFitアプリを起動します：
+1. VS Codeターミナルから、次のコマンドでCounterFitアプリを起動します。
 
     ```sh
     counterfit
     ```
 
-    アプリが実行され、ブラウザで開きます：
+    アプリが起動し、ウェブブラウザーで開きます。
 
-    ![ブラウザで実行中のCounterFitアプリ](../../../../../translated_images/ja/counterfit-first-run.433326358b669b31.webp)
+    ![The Counter Fit app running in a browser](../../../../../translated_images/ja/counterfit-first-run.433326358b669b31.webp)
 
-    アプリは*Disconnected*と表示され、右上のLEDがオフになっています。
+    It will be marked as *Disconnected*, with the LED in the top-right corner turned off.
 
-1. `app.py`の先頭に以下のコードを追加します：
+1. 次のコードを、の先頭に追加します `app.py`:
 
     ```python
     from counterfit_connection import CounterFitConnection
     CounterFitConnection.init('127.0.0.1', 5000)
     ```
 
-    このコードは、`counterfit_connection`モジュールから`CounterFitConnection`クラスをインポートします。その後、`127.0.0.1`（ローカルコンピュータに常にアクセスできるIPアドレス、*localhost*とも呼ばれる）上のポート5000で実行中のCounterFitアプリに接続を初期化します。
+    このコードは `CounterFitConnection` クラスを `counterfit_connection` モジュールからインポートします。このモジュールは `counterfit-connection` 先ほどインストールしたPipパッケージに含まれています。次に、 `127.0.0.1`で実行中のCounterFitアプリへの接続を初期化します。これはローカルコンピューターへのアクセスに常に使えるIPアドレスで、 (しばしば *localhost*)と呼ばれ、ポート5000で動作します。
 
-    > 💁 ポート5000で他のアプリが実行中の場合、このポートをコード内で更新し、`CounterFit --port <port_number>`を使用してCounterFitを起動することで変更できます。`<port_number>`には使用したいポート番号を指定してください。
+    > 💁 If you have other apps running on port 5000, you can change this by updating the port in the code, and running CounterFit using `CounterFit --port <port_number>`, replacing `<port_number>` with the port you want to use.
 
-1. CounterFitアプリが現在のターミナルで実行中のため、新しいVS Codeターミナルを起動する必要があります。**Create a new integrated terminal**ボタンを選択してください：
+1. 次を選択して、新しいVS Codeターミナルを起動する必要があります。 <strong>新しい統合ターミナルを作成</strong> ボタンを選択します。これは、CounterFitアプリが現在のターミナルで実行中のためです。
 
-    ![VS CodeのCreate a new integrated terminalボタン](../../../../../translated_images/ja/vscode-new-terminal.77db8fc0f9cd3182.webp)
+    ![VS Codeの「新しい統合ターミナルを作成」ボタン](../../../../../translated_images/ja/vscode-new-terminal.77db8fc0f9cd3182.webp)
 
-1. この新しいターミナルで、先ほどと同じように`app.py`ファイルを実行します。CounterFitのステータスが**Connected**に変わり、LEDが点灯します。
+1. 新しいターミナルで、前と同じように `app.py` ファイルを実行します。CounterFitのステータスが <strong>接続済み</strong> に変わり、LEDが点灯します。
 
-    ![接続された状態を示すCounterFit](../../../../../translated_images/ja/counterfit-connected.ed30b46d8f79b092.webp)
+    ![接続済みと表示されたCounter Fit](../../../../../translated_images/ja/counterfit-connected.ed30b46d8f79b092.webp)
 
-> 💁 このコードは[code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device)フォルダにあります。
+> 💁 このコードは、 [code/virtual-device](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/virtual-device) フォルダーにあります。
 
-😀 ハードウェアへの接続が成功しました！
+😀 ハードウェアへの接続に成功しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。原文（元の言語で記載された文書）が信頼できる情報源として優先されるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

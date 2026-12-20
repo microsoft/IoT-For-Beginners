@@ -1,22 +1,22 @@
-# Build new IoT device
+# Build wan niu IoT device
 
 ## Instructions
 
-For di last 6 lessons, you don learn about digital agriculture and how to use IoT devices to gather data wey go help predict how plant go grow, and how to automate watering based on soil moisture readings.
+For di last 6 lessons, you don learn about digital agriculture and how to use IoT devices to gather data to predict how plants go grow, and automate watering based on soil moisture readings.
 
-Use wetin you don learn to build new IoT device wey go use sensor and actuator of your choice. Send telemetry go IoT Hub, and use am to control actuator through serverless code. You fit use sensor and actuator wey you don already use for dis or di previous project, or if you get other hardware, try something new.
+Use wetin you don learn to build wan niu IoT device wit sensor and actuator wey you choose. Send telemetry go IoT Hub, and use am control actuator through serverless code. You fit use sensor and actuator wey you don already use for dis project or di one before am, or if you get oda hardware, try someting niu.
 
 ## Rubric
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Good enough | Need improvement |
 | -------- | --------- | -------- | ----------------- |
-| Code IoT device to use sensor and actuator | Code IoT device wey dey work with sensor and actuator | Code IoT device wey dey work with sensor or actuator | No fit code IoT device to use sensor or actuator |
-| Connect IoT device to IoT Hub | Fit deploy IoT Hub, send telemetry go am, and receive commands from am | Fit deploy IoT Hub and either send telemetry or receive commands | No fit deploy IoT Hub or communicate with am from IoT device |
-| Control actuator using serverless code | Fit deploy Azure Function to control di device wey telemetry events trigger | Fit deploy Azure Function wey telemetry events trigger but no fit control di actuator | No fit deploy Azure Function |
+| Write code for IoT device to use sensor and actuator | Write code for IoT device wey dey work wit sensor and actuator | Write code for IoT device wey dey work wit sensor or actuator | No fit write code for IoT device to use sensor or actuator |
+| Connect IoT device to IoT Hub | Fit set up IoT Hub and send telemetry go am, and receive commands from am | Fit set up IoT Hub and either send telemetry or receive commands | No fit set up IoT Hub and communicate wit am from IoT device |
+| Use serverless code to control actuator | Fit set up Azure Function to control device when telemetry events trigger am | Fit set up Azure Function wey telemetry events trigger, but no fit control actuator | No fit set up Azure Function |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am correct, abeg make you sabi say AI transle-shon fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

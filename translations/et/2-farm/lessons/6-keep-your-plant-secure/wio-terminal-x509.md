@@ -1,8 +1,10 @@
-# Kasuta X.509 sertifikaati oma seadme koodis - Wio Terminal
+# Kasuta seadme koodis X.509-sertifikaati – Wio Terminal
 
-Kirjutamise hetkel ei toeta Azure Arduino SDK X.509 sertifikaate. Kui soovite katsetada X.509 sertifikaatidega, võite viidata [Virtuaalse IoT seadme juhistele, kasutades Python SDK-d](single-board-computer-x509.md)
+Kirjutamise ajal ei toeta Azure Arduino SDK X.509-sertifikaate. Kui soovite X.509-sertifikaatidega katsetada, vaadake [virtuaalse IoT-seadme juhiseid Pythoni SDK abil](single-board-computer-x509.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,49 +1,49 @@
-# 树莓派
+# Raspberry Pi
 
-[树莓派](https://raspberrypi.org) 是一款单板计算机。你可以通过各种设备和生态系统添加传感器和执行器，在这些课程中，我们将使用一个名为 [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html) 的硬件生态系统。你将使用 Python 编写代码来控制树莓派并访问 Grove 传感器。
+这款 [Raspberry Pi](https://raspberrypi.org) 是一台单板计算机。你可以使用各种设备和生态系统添加传感器和执行器；在本系列课程中，我们将使用名为 [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html)的硬件生态系统。你将为 Pi 编写代码，并使用 Python 访问 Grove 传感器。
 
-![树莓派 4](../../../../../translated_images/zh-CN/raspberry-pi-4.fd4590d308c3d456.webp)
+![Raspberry Pi 4](../../../../../translated_images/zh-CN/raspberry-pi-4.fd4590d308c3d456.webp)
 
 ## 设置
 
-如果你使用树莓派作为物联网硬件，有两种选择——你可以直接在树莓派上完成所有课程并编写代码，或者通过远程连接到一个“无头”树莓派，从你的电脑上进行编程。
+如果你使用 Raspberry Pi 作为 IoT 硬件，有两种选择：你可以完成所有课程并直接在 Pi 上编写代码，也可以远程连接到一台“无头”Pi，并在电脑上编写代码。
 
-在开始之前，你还需要将 Grove 基座帽连接到树莓派。
+开始之前，你还需要将 Grove Base Hat 连接到 Pi。
 
 ### 任务 - 设置
 
-安装 Grove 基座帽并配置树莓派
+在 Pi 上安装 Grove Base Hat 并配置 Pi
 
-1. 将 Grove 基座帽连接到树莓派。基座帽上的插槽与树莓派的所有 GPIO 引脚对接，滑动到底部，牢固地固定在基座上。它覆盖在树莓派上。
+1. 将 Grove Base Hat 连接到 Pi。Hat 上的插座与 Pi 上的所有 GPIO 引脚相对应，将其沿引脚滑到底，使其牢固地安装在底座上。它安装在 Pi 上方，将 Pi 覆盖起来。
 
-    ![安装 Grove 基座帽](../../../../../images/pi-grove-hat-fitting.gif)
+    ![安装 Grove Hat](../../../../../images/pi-grove-hat-fitting.gif)
 
-1. 决定如何编程树莓派，然后进入以下相关部分：
+1. 决定要如何为 Pi 编写程序，然后前往下面相应的部分：
 
-    * [直接在树莓派上工作](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-    * [远程访问树莓派进行编程](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+    * [直接在 Pi 上操作](#work-directly-on-your-pi)
+    * [远程访问并为 Pi 编写代码](#remote-access-to-code-the-pi)
 
-### 直接在树莓派上工作
+### 直接在 Pi 上操作
 
-如果你想直接在树莓派上工作，可以使用树莓派 OS 的桌面版本并安装所需的所有工具。
+如果你想直接在 Pi 上操作，可以使用 Raspberry Pi OS 桌面版，并安装所需的所有工具。
 
-#### 任务 - 直接在树莓派上工作
+#### 任务 - 直接在 Pi 上操作
 
-为开发设置树莓派。
+将 Pi 设置为开发环境。
 
-1. 按照 [树莓派设置指南](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) 中的说明设置树莓派，连接键盘/鼠标/显示器，连接到 WiFi 或以太网网络，并更新软件。
+1. 按照 [Raspberry Pi 设置指南](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up) 中的说明设置 Pi，并将其连接到键盘、/鼠标/和显示器，再连接到 WiFi 或以太网网络，并更新软件。
 
-为了使用 Grove 传感器和执行器编程树莓派，你需要安装一个编辑器来编写设备代码，以及与 Grove 硬件交互的各种库和工具。
+要使用 Grove 传感器和执行器为 Pi 编写程序，你需要安装编辑器，以便编写设备代码，还需要安装与 Grove 硬件交互所需的各种库和工具。
 
-1. 树莓派重启后，点击顶部菜单栏的 **Terminal** 图标启动终端，或者选择 *Menu -> Accessories -> Terminal*
+1. Pi 重启后，点击顶部菜单栏中的 <strong>终端</strong> 图标启动终端，或者选择 *菜单 -> 附件 -> 终端*
 
-1. 运行以下命令以确保操作系统和已安装的软件是最新的：
+1. 运行以下命令，确保操作系统和已安装的软件均为最新版本：
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes
     ```
 
-1. 运行以下命令安装 Grove 硬件所需的所有库：
+1. 运行以下命令，安装 Grove 硬件所需的所有库：
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -55,123 +55,123 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    这首先安装了 Git 和用于安装 Python 包的 Pip。
+    首先安装 Git，并安装用于安装 Python 软件包的 Pip。
 
-    Python 的一个强大功能是可以安装 [Pip 包](https://pypi.org)——这些是其他人编写并发布到互联网的代码包。你可以通过一个命令将 Pip 包安装到你的电脑上，然后在代码中使用该包。
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove 的 Python 包需要从源码安装。这些命令将克隆包含该包源码的仓库，然后在本地安装。
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 默认情况下，当你安装一个包时，它会在你的电脑上全局可用，这可能会导致包版本问题——例如，一个应用程序依赖于某个版本的包，而另一个应用程序安装新版本时可能会导致问题。为了解决这个问题，你可以使用 [Python 虚拟环境](https://docs.python.org/3/library/venv.html)，它本质上是一个专用文件夹中的 Python 副本，当你安装 Pip 包时，它们只会安装到该文件夹中。在使用树莓派时，你不会使用虚拟环境。Grove 安装脚本会全局安装 Grove 的 Python 包，因此如果你想使用虚拟环境，需要先设置虚拟环境，然后手动重新安装 Grove 包到该环境中。使用全局包更简单，尤其是许多树莓派开发者会为每个项目重新刷写干净的 SD 卡。
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    最后，这启用了 I<sup>2</sup>C 接口。
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. 使用菜单或在终端中运行以下命令重启树莓派：
+1. 使用菜单重启 Pi，或在终端中运行以下命令：
 
     ```sh
     sudo reboot
     ```
 
-1. 树莓派重启后，重新启动终端并运行以下命令安装 [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)——这是你将用来用 Python 编写设备代码的编辑器。
+1. Pi 重启后，重新启动终端并运行以下命令，以安装 [Visual Studio Code (VS Code)](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) - 这是你将用于编写 Python 设备代码的编辑器。
 
     ```sh
     sudo apt install code
     ```
 
-    安装完成后，VS Code 可以从顶部菜单中访问。
+    安装完成后，可以从顶部菜单打开 VS Code。
 
-    > 💁 如果你有偏好的工具，可以自由使用任何 Python IDE 或编辑器完成这些课程，但课程中的说明将基于 VS Code。
+    > 💁 You are free to use any Python IDE or editor for these lessons if you have a preferred tool, but the lessons will give instructions based off using VS Code.
 
-1. 安装 Pylance。这是 VS Code 的一个扩展，提供 Python 语言支持。参考 [Pylance 扩展文档](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) 了解如何在 VS Code 中安装此扩展。
+1. 安装 Pylance。这是一个为 VS Code 提供 Python 语言支持的扩展。有关如何在 VS Code 中安装此扩展的说明，请参阅 [Pylance 扩展文档](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) 。
 
-### 远程访问树莓派进行编程
+### 远程访问并为 Pi 编写代码
 
-与直接在树莓派上编程不同，它可以运行“无头”模式，即不连接键盘/鼠标/显示器，并通过你的电脑进行配置和编程，使用 Visual Studio Code。
+你无需直接在 Pi 上编写代码，而是可以让它以“无头”模式运行，也就是说不连接键盘、/鼠标/和显示器，然后使用 Visual Studio Code 在电脑上配置 Pi 并为其编写代码。
 
-#### 设置树莓派操作系统
+#### 设置 Pi OS
 
-要远程编程，需要在 SD 卡上安装树莓派操作系统。
+要远程编写代码，需要将 Pi OS 安装到 SD 卡上。
 
-##### 任务 - 设置树莓派操作系统
+##### 任务 - 设置 Pi OS
 
-设置无头树莓派操作系统。
+设置无头 Pi OS。
 
-1. 从 [树莓派操作系统软件页面](https://www.raspberrypi.org/software/) 下载 **树莓派镜像工具** 并安装
+1. 从 **Raspberry Pi Imager** 下载该工具，网址位于 [Raspberry Pi OS 软件页面](https://www.raspberrypi.org/software/) ，然后安装它
 
-1. 将 SD 卡插入你的电脑，必要时使用适配器
+1. 将 SD 卡插入电脑；如有需要，请使用适配器
 
-1. 启动树莓派镜像工具
+1. 启动 Raspberry Pi Imager
 
-1. 在树莓派镜像工具中，选择 **CHOOSE OS** 按钮，然后选择 *Raspberry Pi OS (Other)*，接着选择 *Raspberry Pi OS Lite (32-bit)*
+1. 在 Raspberry Pi Imager 中，选择 **CHOOSE OS** 按钮，然后选择 *Raspberry Pi OS (其他)*, 然后选择 *Raspberry Pi OS Lite (32 位)*
 
-    ![树莓派镜像工具选择 Raspberry Pi OS Lite](../../../../../translated_images/zh-CN/raspberry-pi-imager.24aedeab9e233d84.webp)
+    ![已选择 Raspberry Pi OS Lite 的 Raspberry Pi Imager](../../../../../translated_images/zh-CN/raspberry-pi-imager.24aedeab9e233d84.webp)
 
-    > 💁 Raspberry Pi OS Lite 是树莓派操作系统的一个版本，没有桌面 UI 或基于 UI 的工具。这些对于无头树莓派来说是不需要的，并且使安装更小，启动时间更快。
+    > 💁 Raspberry Pi OS Lite 是不带桌面 UI 或基于 UI 的工具的 Raspberry Pi OS 版本。无头 Pi 不需要这些功能，因此安装包更小，启动速度也更快。
 
 1. 选择 **CHOOSE STORAGE** 按钮，然后选择你的 SD 卡
 
-1. 按下 `Ctrl+Shift+X` 启动 **高级选项**。这些选项允许在将操作系统写入 SD 卡之前进行一些预配置。
+1. 按 **Advanced Options** 打开高级选项 `Ctrl+Shift+X`。这些选项允许你在将 Raspberry Pi OS 写入 SD 卡之前进行一些预配置。
 
-    1. 勾选 **Enable SSH** 复选框，并为 `pi` 用户设置密码。这是你稍后登录树莓派时使用的密码。
+    1. 勾选 **Enable SSH** 复选框，并为 `pi` 用户设置密码。之后你将使用此密码登录 Pi。
 
-    1. 如果你计划通过 WiFi 连接到树莓派，勾选 **Configure WiFi** 复选框，并输入你的 WiFi SSID 和密码，同时选择你的 WiFi 国家。如果你将使用以太网线，则无需执行此操作。确保你连接的网络与你的电脑在同一个网络中。
+    1. 如果计划通过 WiFi 连接到 Pi，请勾选 **Configure WiFi** 复选框，输入 WiFi SSID 和密码，并选择 WiFi 所在国家/地区。如果要使用以太网线，则无需进行此操作。请确保连接的网络与电脑所连接的网络相同。
 
-    1. 勾选 **Set locale settings** 复选框，并设置你的国家和时区
+    1. 勾选 **Set locale settings** 复选框，并设置所在国家/地区和时区
 
     1. 选择 **SAVE** 按钮
 
-1. 选择 **WRITE** 按钮将操作系统写入 SD 卡。如果你使用 macOS，系统会要求你输入密码，因为写入磁盘镜像的底层工具需要特权访问。
+1. 选择 **WRITE** 按钮，将操作系统写入 SD 卡。如果使用 macOS，系统会要求你输入密码，因为用于写入磁盘映像的底层工具需要特权访问权限。
 
-操作系统将被写入 SD 卡，完成后操作系统会弹出 SD 卡，并通知你。将 SD 卡从电脑中取出，插入树莓派，启动树莓派并等待大约 2 分钟让其正常启动。
+操作系统将写入 SD 卡。完成后，操作系统会弹出 SD 卡并通知你。将 SD 卡从电脑中取出，插入 Pi，为 Pi 接通电源，然后等待约 2 分钟，让它完成启动。
 
-#### 连接到树莓派
+#### 连接到 Pi
 
-下一步是远程访问树莓派。你可以使用 `ssh` 来完成，这在 macOS、Linux 和最新版本的 Windows 上都可用。
+下一步是远程访问 Pi。你可以使用 `ssh`，它适用于 macOS、Linux 和近期版本的 Windows。
 
-##### 任务 - 连接到树莓派
+##### 任务 - 连接到 Pi
 
-远程访问树莓派。
+远程访问 Pi。
 
-1. 启动终端或命令提示符，输入以下命令连接到树莓派：
+1. 启动终端或命令提示符，然后输入以下命令以连接到 Pi：
 
     ```sh
     ssh pi@raspberrypi.local
     ```
 
-    如果你使用的是旧版本的 Windows，没有安装 `ssh`，可以使用 OpenSSH。安装说明可以在 [OpenSSH 安装文档](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn) 中找到。
+    如果你使用的是较旧版本的 Windows，且没有安装 `ssh` ，则可以使用 OpenSSH。你可以在 [OpenSSH 安装文档](https://docs.microsoft.com//windows-server/administration/openssh/openssh_install_firstuse?WT.mc_id=academic-17441-jabenn).
 
-1. 这将连接到你的树莓派并要求输入密码。
+1. 中找到安装说明。连接到 Pi 后，它会要求你输入密码。
 
-    通过 `<hostname>.local` 在网络中找到计算机是 Linux 和 Windows 最近添加的功能。如果你使用 Linux 或 Windows 并收到关于找不到主机名的错误，则需要安装额外的软件以启用 ZeroConf 网络（Apple 称为 Bonjour）：
+    通过 `<hostname>.local` 在网络上查找计算机是 Linux 和 Windows 最近才加入的功能。如果你使用 Linux 或 Windows，并遇到找不到主机名的错误，则需要安装其他软件来启用 ZeroConf 网络 (Apple 也将其称为 Bonjour):
 
-    1. 如果你使用 Linux，运行以下命令安装 Avahi：
+    1. 如果你使用 Linux，请运行以下命令安装 Avahi：
 
         ```sh
         sudo apt-get install avahi-daemon
         ```
 
-    1. 如果你使用 Windows，启用 ZeroConf 的最简单方法是安装 [Bonjour Print Services for Windows](http://support.apple.com/kb/DL999)。你也可以安装 [iTunes for Windows](https://www.apple.com/itunes/download/) 来获取更新版本的工具（独立版本不可用）。
+    1. 如果你使用 Windows，启用 ZeroConf 最简单的方法是安装 [适用于 Windows 的 Bonjour Print Services](http://support.apple.com/kb/DL999)。你也可以安装 [适用于 Windows 的 iTunes](https://www.apple.com/itunes/download/) 来获取较新版本的实用工具 (该工具没有独立版本).
 
-    > 💁 如果你无法使用 `raspberrypi.local` 连接，可以使用树莓派的 IP 地址。参考 [树莓派 IP 地址文档](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) 了解获取 IP 地址的多种方法。
+    > 💁 If you cannot connect using `raspberrypi.local`, then you can use the IP address of your Pi. Refer to the [Raspberry Pi IP address documentation](https://www.raspberrypi.org/documentation/remote-access/ip-address.md) for instructions on a number of ways to get the IP address.
 
-1. 输入你在树莓派镜像工具高级选项中设置的密码
+1. 输入你在 Raspberry Pi Imager 的 Advanced Options 中设置的密码
 
-#### 配置树莓派上的软件
+#### 在 Pi 上配置软件
 
-连接到树莓派后，需要确保操作系统是最新的，并安装与 Grove 硬件交互的各种库和工具。
+连接到 Pi 后，需要确保操作系统为最新版本，并安装与 Grove 硬件交互所需的各种库和工具。
 
-##### 任务 - 配置树莓派上的软件
+##### 任务 - 在 Pi 上配置软件
 
-配置已安装的树莓派软件并安装 Grove 库。
+配置已安装的 Pi 软件并安装 Grove 库。
 
-1. 在你的 `ssh` 会话中，运行以下命令更新并重启树莓派：
+1. 在你的 `ssh` 会话中，运行以下命令以更新并重启 Pi：
 
     ```sh
     sudo apt update && sudo apt full-upgrade --yes && sudo reboot
     ```
 
-    树莓派将被更新并重启。树莓派重启时，`ssh` 会话将结束，因此等待大约 30 秒后重新连接。
+    Pi 将进行更新并重启。Pi 重启后， `ssh` 会话将结束，因此等待约 30 秒后再重新连接。
 
-1. 在重新连接的 `ssh` 会话中，运行以下命令安装 Grove 硬件所需的所有库：
+1. 在重新连接的 `ssh` 会话中，运行以下命令以安装 Grove 硬件所需的所有库：
 
     ```sh
     sudo apt install git python3-dev python3-pip --yes
@@ -183,56 +183,57 @@
     sudo raspi-config nonint do_i2c 0
     ```
 
-    这首先安装了 Git 和用于安装 Python 包的 Pip。
+    首先安装 Git，并安装用于安装 Python 软件包的 Pip。
 
-    Python 的一个强大功能是可以安装 [Pip 包](https://pypi.org)——这些是其他人编写并发布到互联网的代码包。你可以通过一个命令将 Pip 包安装到你的电脑上，然后在代码中使用该包。
+    One of the powerful features of Python is the ability to install [Pip packages](https://pypi.org) - these are packages of code written by other people and published to the Internet. You can install a Pip package onto your computer with one command, then use that package in your code.
 
-    Seeed Grove 的 Python 包需要从源码安装。这些命令将克隆包含该包源码的仓库，然后在本地安装。
+    The Seeed Grove Python packages need to be installed from source. These commands will clone the repo containing the source code for this package, then install it locally.
 
-    > 💁 默认情况下，当你安装一个包时，它会在你的电脑上全局可用，这可能会导致包版本问题——例如，一个应用程序依赖于某个版本的包，而另一个应用程序安装新版本时可能会导致问题。为了解决这个问题，你可以使用 [Python 虚拟环境](https://docs.python.org/3/library/venv.html)，它本质上是一个专用文件夹中的 Python 副本，当你安装 Pip 包时，它们只会安装到该文件夹中。在使用树莓派时，你不会使用虚拟环境。Grove 安装脚本会全局安装 Grove 的 Python 包，因此如果你想使用虚拟环境，需要先设置虚拟环境，然后手动重新安装 Grove 包到该环境中。使用全局包更简单，尤其是许多树莓派开发者会为每个项目重新刷写干净的 SD 卡。
+    > 💁 By default when you install a package it is available everywhere on your computer, and this can lead to problems with package versions - such as one application depending on one version of a package that breaks when you install a new version for a different application. To work around this problem, you can use a [Python virtual environment](https://docs.python.org/3/library/venv.html), essentially a copy of Python in a dedicated folder, and when you install Pip packages they get installed just to that folder. You won't be using virtual environments when using your Pi. The Grove install script installs the Grove Python packages globally, so to use a virtual environment you would need to set up a virtual environment then manually re-install the Grove packages inside that environment. It's easier to just use global packages, especially as a lot of Pi developers will re-flash a clean SD card for each project.
 
-    最后，这启用了 I<sup>2</sup>C 接口。
+    Finally, this enables the I<sup>2</sup>C interface.
 
-1. 运行以下命令重启树莓派：
+1. 运行以下命令重启 Pi：
 
     ```sh
     sudo reboot
     ```
 
-    树莓派重启时，`ssh` 会话将结束。无需重新连接。
+    该 `ssh` 会话将在 Pi 重启时结束。无需重新连接。
 
-#### 配置 VS Code 进行远程访问
+#### 配置 VS Code 以进行远程访问
 
-树莓派配置完成后，你可以使用 Visual Studio Code (VS Code) 从你的电脑连接到它——这是一个免费的开发文本编辑器，你将用它用 Python 编写设备代码。
+配置好 Pi 后，你可以使用电脑上的 Visual Studio Code (VS Code) 连接到它。这是一款免费的开发文本编辑器，你将使用它编写 Python 设备代码。
 
-##### 任务 - 配置 VS Code 进行远程访问
+##### 任务 - 配置 VS Code 以进行远程访问
 
-安装所需软件并远程连接到树莓派。
+安装所需软件并远程连接到 Pi。
 
-1. 按照 [VS Code 文档](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) 的说明在你的电脑上安装 VS Code
+1. 按照 [VS Code 文档](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-1. 按照 [VS Code 使用 SSH 进行远程开发文档](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) 的说明安装所需组件
+1. 中的说明 [VS Code Remote Development using SSH 文档](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) 安装所需组件
 
-1. 按照相同的说明，将 VS Code 连接到树莓派
+1. 按照相同的说明，将 VS Code 连接到 Pi
 
-1. 连接后，按照 [管理扩展](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) 的说明，将 [Pylance 扩展](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) 远程安装到树莓派上
+1. 连接后，按照 [管理扩展](https://code.visualstudio.com/docs/remote/ssh#_managing-extensions?WT.mc_id=academic-17441-jabenn) 说明，将 [Pylance 扩展](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=ms-python.vscode-pylance) 远程安装到 Pi 上
 
 ## Hello world
-在学习一门新的编程语言或技术时，通常会从创建一个“Hello World”应用程序开始。这是一个小型应用程序，用于输出类似于 `"Hello World"` 的文本，以验证所有工具是否已正确配置。
 
-针对树莓派的 Hello World 应用程序将确保您正确安装了 Python 和 Visual Studio Code。
+开始学习一门新的编程语言或技术时，通常会创建一个“Hello World”应用——一个输出类似文本的小型应用 `"Hello World"` ，以表明所有工具均已正确配置。
 
-这个应用程序将存放在一个名为 `nightlight` 的文件夹中。在本任务的后续部分中，我们会在此基础上添加不同的代码，最终构建一个夜灯应用程序。
+Pi 上的 Hello World 应用将确保 Python 和 Visual Studio Code 已正确安装。
+
+此应用将放在名为 `nightlight`的文件夹中，之后本作业的其他部分会使用不同代码重复利用该文件夹来构建夜灯应用。
 
 ### 任务 - Hello World
 
-创建 Hello World 应用程序。
+创建 Hello World 应用。
 
-1. 启动 VS Code，可以直接在树莓派上运行，也可以通过 Remote SSH 扩展在您的电脑上连接到树莓派运行。
+1. 启动 VS Code，可以直接在 Pi 上启动，也可以在电脑上启动并使用 Remote SSH 扩展连接到 Pi
 
-1. 通过选择 *Terminal -> New Terminal* 或按下 `` CTRL+` `` 打开 VS Code 的终端。终端会默认打开到 `pi` 用户的主目录。
+1. 通过选择 *终端 -> 新建终端，或按下 `` CTRL+` ``。终端将在 `pi` 用户的主目录中打开。
 
-1. 运行以下命令，为您的代码创建一个目录，并在该目录中创建一个名为 `app.py` 的 Python 文件：
+1. 运行以下命令以创建代码目录，并在其中创建一个名为 `app.py` 的 Python 文件：
 
     ```sh
     mkdir nightlight
@@ -240,36 +241,40 @@
     touch app.py
     ```
 
-1. 在 VS Code 中打开这个文件夹，选择 *File -> Open...*，然后选择 *nightlight* 文件夹，最后点击 **OK**。
+1. 通过选择 *文件 -> 打开...* 并选择 *nightlight* 文件夹，然后选择 <strong>确定</strong>
 
-    ![VS Code 的打开对话框显示了 nightlight 文件夹](../../../../../translated_images/zh-CN/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
+    ![VS Code 打开对话框中显示 nightlight 文件夹](../../../../../translated_images/zh-CN/vscode-open-nightlight-remote.d3d2a4011e30d535.webp)
 
-1. 从 VS Code 的资源管理器中打开 `app.py` 文件，并添加以下代码：
+1. 在 VS Code 资源管理器中打开 `app.py` 文件，并添加以下代码：
 
     ```python
     print('Hello World!')
     ```
 
-    `print` 函数会将传递给它的内容打印到控制台。
+    该 `print` 函数会将传入的任何内容打印到控制台。
 
-1. 在 VS Code 的终端中运行以下命令来运行您的 Python 应用程序：
+1. 在 VS Code 终端中，运行以下命令来启动 Python 应用：
 
     ```sh
     python app.py
     ```
 
-    > 💁 如果您的设备同时安装了 Python 2 和 Python 3，可能需要显式调用 `python3` 来运行此代码。如果调用 `python`，系统可能会默认使用 Python 2 而不是 Python 3。默认情况下，最新版本的树莓派操作系统只安装了 Python 3。
+    > 💁 如果你除了 Python 3 还安装了 Python 2，可能需要显式调用 `python3` 来运行此代码 (最新版本)。如果你安装了 Python 2，那么调用 `python` 会使用 Python 2 而非 Python 3。默认情况下，最新版本的 Raspberry Pi OS 仅安装 Python 3。
 
-    终端中会显示以下输出：
+    The following output will appear in the terminal:
 
     ```output
     pi@raspberrypi:~/nightlight $ python3 app.py
     Hello World!
     ```
 
-> 💁 您可以在 [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) 文件夹中找到这段代码。
+> 💁 你可以在 [code/pi](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/pi) 文件夹中找到此代码。
 
-😀 恭喜！您的 'Hello World' 程序运行成功！
+😀 你的“Hello World”程序运行成功!
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

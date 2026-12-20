@@ -1,26 +1,26 @@
-# Garso įrašymas - Wio Terminal
+# Garso įrašymas – Wio Terminal
 
-Šioje pamokos dalyje rašysite kodą, skirtą įrašyti garsą naudojant Wio Terminal. Garso įrašymas bus valdomas vienu iš mygtukų, esančių Wio Terminal viršuje.
+Šioje pamokos dalyje parašysite kodą, skirtą garsui įrašyti naudojant Wio Terminal. Garso įrašymą valdys vienas iš Wio Terminal viršuje esančių mygtukų.
 
-## Įrenginio programavimas garso įrašymui
+## Suprogramuokite įrenginį garsui įrašyti
 
-Garsą galite įrašyti iš mikrofono naudodami C++ kodą. Wio Terminal turi tik 192KB RAM, todėl neužtenka vietos įrašyti daugiau nei kelias sekundes garso. Tačiau jis turi 4MB „flash“ atminties, kurią galima naudoti įrašytam garsui saugoti.
+Garsą iš mikrofono galite įrašyti naudodami C++ kodą. Wio Terminal turi tik 192 KB RAM, kurios nepakanka įrašyti daugiau nei kelioms sekundėms garso. Tačiau jis taip pat turi 4 MB „flash“ atminties, todėl ją galima naudoti įrašytam garsui išsaugoti.
 
-Integruotas mikrofonas fiksuoja analoginį signalą, kuris konvertuojamas į skaitmeninį signalą, kurį gali naudoti Wio Terminal. Įrašant garsą, duomenys turi būti fiksuojami tinkamu laiku – pavyzdžiui, norint įrašyti garsą 16 kHz dažniu, duomenys turi būti fiksuojami tiksliai 16 000 kartų per sekundę, su vienodais intervalais tarp kiekvieno mėginio. Vietoj to, kad jūsų kodas tai atliktų, galite naudoti tiesioginės atminties prieigos valdiklį (DMAC). Tai yra grandinė, kuri gali fiksuoti signalą iš tam tikros vietos ir rašyti į atmintį, netrukdydama procesoriuje veikiančiam kodui.
+Integruotasis mikrofonas fiksuoja analoginį signalą, kuris konvertuojamas į skaitmeninį signalą, tinkamą naudoti Wio Terminal. Įrašant garsą duomenis reikia fiksuoti tinkamu laiku – pavyzdžiui, norint įrašyti 16 kHz garsą, garsą reikia fiksuoti tiksliai 16 000 kartų per sekundę, tarp kiekvieno mėginio paliekant vienodus intervalus. Užuot tai darius kodu, galima naudoti tiesioginės prieigos prie atminties valdiklį (DMAC). Tai grandinė, galinti fiksuoti signalą iš tam tikro šaltinio ir įrašyti jį į atmintį, netrukdydama procesoriuje vykdomam kodui.
 
-✅ Daugiau apie DMA skaitykite [tiesioginės atminties prieigos puslapyje Vikipedijoje](https://wikipedia.org/wiki/Direct_memory_access).
+✅ Daugiau apie DMA skaitykite [tiesioginės prieigos prie atminties Vikipedijos puslapyje](https://wikipedia.org/wiki/Direct_memory_access).
 
-![Garsas iš mikrofono eina į ADC, tada į DMAC. DMAC rašo į vieną buferį. Kai šis buferis užpildomas, jis apdorojamas, o DMAC rašo į antrą buferį](../../../../../translated_images/lt/dmac-adc-buffers.4509aee49145c90b.webp)
+![Mikrofono garsas perduodamas į ADC, tada į DMAC. Duomenys įrašomi į vieną buferį. Kai šis buferis užsipildo, jo duomenys apdorojami, o DMAC pradeda rašyti į antrą buferį](../../../../../translated_images/lt/dmac-adc-buffers.4509aee49145c90b.webp)
 
-DMAC gali fiksuoti garsą iš ADC fiksuotais intervalais, pavyzdžiui, 16 000 kartų per sekundę 16 kHz garsui. Jis gali rašyti šiuos užfiksuotus duomenis į iš anksto paskirtą atminties buferį, o kai šis užpildomas, padaryti jį prieinamą jūsų kodui apdoroti. Naudojant šią atmintį gali būti vėluojama fiksuoti garsą, tačiau galite nustatyti kelis buferius. DMAC rašo į 1 buferį, tada, kai jis užpildomas, praneša jūsų kodui apdoroti 1 buferį, tuo tarpu DMAC rašo į 2 buferį. Kai 2 buferis užpildomas, jis praneša jūsų kodui ir grįžta rašyti į 1 buferį. Tokiu būdu, jei apdorojate kiekvieną buferį greičiau nei užtrunka užpildyti vieną, neprarasite jokių duomenų.
+DMAC gali fiksuoti garsą iš ADC nustatytais intervalais, pavyzdžiui, 16 000 kartų per sekundę, kai įrašomas 16 kHz garsas. Užfiksuotus duomenis jis gali įrašyti į iš anksto paskirtą atminties buferį, o kai šis užsipildo, pateikti juos jūsų kodui apdoroti. Naudojant šią atmintį gali būti uždelstas garso įrašymas, tačiau galite nustatyti kelis buferius. DMAC rašo į 1 buferį, o jam užsipildžius praneša jūsų kodui, kad apdorotų 1 buferį, tuo metu DMAC rašo į 2 buferį. Kai 2 buferis užsipildo, jis praneša jūsų kodui ir vėl pradeda rašyti į 1 buferį. Taigi, jei kiekvieną buferį apdorosite greičiau, nei užtrunka jį užpildyti, neprarasite jokių duomenų.
 
-Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash“ atmintį. „Flash“ atmintis turi būti rašoma naudojant apibrėžtus adresus, nurodant, kur rašyti ir kokio dydžio rašyti, panašiai kaip atnaujinant baitų masyvą atmintyje. „Flash“ atmintis turi grūdėtumą, tai reiškia, kad trynimo ir rašymo operacijos priklauso ne tik nuo fiksuoto dydžio, bet ir nuo suderinimo su tuo dydžiu. Pavyzdžiui, jei grūdėtumas yra 4096 baitai ir jūs prašote ištrinti adresu 4200, tai gali ištrinti visus duomenis nuo adreso 4096 iki 8192. Tai reiškia, kad rašant garso duomenis į „flash“ atmintį, tai turi būti daroma tinkamo dydžio dalimis.
+Užfiksavus kiekvieno buferio duomenis, juos galima įrašyti į „flash“ atmintį. Į „flash“ atmintį reikia rašyti nurodytais adresais, nurodant, kur ir kokio dydžio duomenis įrašyti, panašiai kaip atnaujinant baitų masyvą atmintyje. „Flash“ atmintis turi nustatytą ištrynimo ir įrašymo granuliaciją: šios operacijos priklauso ne tik nuo fiksuoto dydžio, bet ir nuo jo suderinimo. Pavyzdžiui, jei granuliacija yra 4096 baitai ir prašote ištrinti duomenis adresu 4200, gali būti ištrinti visi duomenys nuo 4096 iki 8192 adreso. Tai reiškia, kad garso duomenis į „flash“ atmintį reikia įrašyti tinkamo dydžio dalimis.
 
-### Užduotis - „flash“ atminties konfigūravimas
+### Užduotis – sukonfigūruokite „flash“ atmintį
 
-1. Sukurkite naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `smart-timer`. Pridėkite kodą `setup` funkcijoje, kad sukonfigūruotumėte nuoseklųjį prievadą.
+1. Sukurkite visiškai naują Wio Terminal projektą naudodami PlatformIO. Pavadinkite šį projektą `smart-timer`. Į kodą įtraukite `setup` funkciją, kad sukonfigūruotumėte nuoseklųjį prievadą.
 
-1. Pridėkite šias bibliotekų priklausomybes į `platformio.ini` failą, kad gautumėte prieigą prie „flash“ atminties:
+1. Įtraukite toliau nurodytas bibliotekų priklausomybes į `platformio.ini` failą, kad galėtumėte pasiekti „flash“ atmintį:
 
     ```ini
     lib_deps =
@@ -28,16 +28,16 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
         seeed-studio/Seeed Arduino SFUD @ 2.0.2
     ```
 
-1. Atidarykite `main.cpp` failą ir pridėkite šį įtraukimo direktyvą „flash“ atminties bibliotekai failo viršuje:
+1. Atidarykite `main.cpp` failą ir pačioje jo pradžioje įtraukite šią „flash“ atminties bibliotekos įtraukimo direktyvą:
 
     ```cpp
     #include <sfud.h>
     #include <SPI.h>
     ```
 
-    > 🎓 SFUD reiškia Serial Flash Universal Driver ir yra biblioteka, skirta dirbti su visais „flash“ atminties lustais.
+    > 🎓 SFUD reiškia „Serial Flash Universal Driver“ – tai biblioteka, skirta veikti su visais „flash“ atminties lustais
 
-1. `setup` funkcijoje pridėkite šį kodą, kad nustatytumėte „flash“ saugojimo biblioteką:
+1. Funkcijoje `setup` įtraukite šį kodą, kad nustatytumėte „flash“ atminties biblioteką:
 
     ```cpp
     while (!(sfud_init() == SFUD_SUCCESS))
@@ -46,11 +46,11 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     sfud_qspi_fast_read_enable(sfud_get_device(SFUD_W25Q32_DEVICE_INDEX), 2);
     ```
 
-    Šis kodas kartojasi, kol SFUD biblioteka yra inicializuota, tada įjungia greitą skaitymą. Integruota „flash“ atmintis gali būti pasiekiama naudojant eilės nuoseklųjį periferinį sąsają (QSPI), SPI valdiklio tipą, leidžiantį nuolatinę prieigą per eilę su minimaliu procesoriaus naudojimu. Tai leidžia greičiau skaityti ir rašyti į „flash“ atmintį.
+    Šis kodas kartojamas, kol inicijuojama SFUD biblioteka, o tada įjungiami spartieji skaitymai. Integruotąją „flash“ atmintį galima pasiekti naudojant „Queued Serial Peripheral Interface“ (QSPI)– tai SPI valdiklio tipas, leidžiantis per eilę nuolat pasiekti duomenis, procesoriui naudojant kuo mažiau išteklių. Dėl to duomenis iš „flash“ atminties galima skaityti ir į ją įrašyti greičiau.
 
-1. Sukurkite naują failą `src` aplanke, pavadintą `flash_writer.h`.
+1. Aplanke `src` sukurkite naują failą, pavadintą `flash_writer.h`.
 
-1. Pridėkite šį kodą failo viršuje:
+1. Šio failo pradžioje įtraukite:
 
     ```cpp
     #pragma once
@@ -59,9 +59,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     #include <sfud.h>
     ```
 
-    Tai apima kai kuriuos reikalingus antraštinius failus, įskaitant SFUD bibliotekos antraštinį failą, skirtą sąveikai su „flash“ atmintimi.
+    Čia įtraukiami keli reikalingi antraštės failai, įskaitant SFUD bibliotekos antraštės failą, skirtą sąveikai su „flash“ atmintimi
 
-1. Apibrėžkite klasę šiame naujame antraštiniame faile, pavadintą `FlashWriter`:
+1. Šiame naujame antraštės faile apibrėžkite klasę, pavadintą `FlashWriter`:
 
     ```cpp
     class FlashWriter
@@ -72,7 +72,7 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     };
     ```
 
-1. Privačioje sekcijoje pridėkite šį kodą:
+1. Skiltyje `private` įtraukite šį kodą:
 
     ```cpp
     byte *_sfudBuffer;
@@ -83,9 +83,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     const sfud_flash *_flash;
     ```
 
-    Tai apibrėžia kai kuriuos laukus, skirtus buferiui naudoti duomenims saugoti prieš juos įrašant į „flash“ atmintį. Yra baitų masyvas `_sfudBuffer`, skirtas duomenims rašyti, o kai jis užpildomas, duomenys įrašomi į „flash“ atmintį. Laukas `_sfudBufferPos` saugo dabartinę vietą, kurioje rašoma šiame buferyje, o `_sfudBufferWritePos` saugo vietą „flash“ atmintyje, kurioje rašoma. `_flash` yra rodyklė į „flash“ atmintį, į kurią rašoma – kai kurie mikrovaldikliai turi kelis „flash“ atminties lustus.
+    Čia apibrėžiami keli laukai, skirti buferiui, kuriame duomenys saugomi prieš įrašant juos į „flash“ atmintį. Tai baitų masyvas, `_sfudBuffer`, į kurį įrašomi duomenys. Jam užsipildžius, duomenys įrašomi į „flash“ atmintį. Lauke `_sfudBufferPos` saugoma dabartinė įrašymo į šį buferį vieta, o lauke `_sfudBufferWritePos` – įrašymo į „flash“ atmintį vieta. `_flash` yra rodyklė į „flash“ atmintį, į kurią bus rašoma; kai kurie mikrovaldikliai turi kelis „flash“ atminties lustus.
 
-1. Pridėkite šį metodą į viešąją sekciją, kad inicializuotumėte šią klasę:
+1. Pridėkite šį metodą prie `public` skilties, kad inicijuotumėte šią klasę:
 
     ```cpp
     void init()
@@ -98,9 +98,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Šis metodas konfigūruoja „flash“ atmintį Wio Terminal, į kurią rašoma, ir nustato buferius pagal „flash“ atminties grūdėtumą. Tai yra `init` metode, o ne konstruktoriuje, nes jis turi būti iškviestas po to, kai „flash“ atmintis buvo nustatyta `setup` funkcijoje.
+    Šis kodas sukonfigūruoja Wio Terminal „flash“ atmintį įrašymui ir nustato buferius pagal „flash“ atminties granuliacijos dydį. Tai yra `init` metodas, o ne konstruktorius, nes jį reikia iškviesti tik nustačius „flash“ atmintį `setup` funkcijoje.
 
-1. Pridėkite šį kodą į viešąją sekciją:
+1. Pridėkite šį kodą prie `public` skilties:
 
     ```cpp
     void writeSfudBuffer(byte b)
@@ -133,15 +133,15 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Šis kodas apibrėžia metodus baitams rašyti į „flash“ saugojimo sistemą. Jis veikia rašydamas į atminties buferį, kuris yra tinkamo dydžio „flash“ atminčiai, o kai jis užpildomas, jis įrašomas į „flash“ atmintį, ištrinant bet kokius esamus duomenis toje vietoje. Taip pat yra `flushSfudBuffer`, skirtas neišsamiam buferiui įrašyti, nes fiksuojami duomenys nebus tikslūs grūdėtumo dydžio kartotiniai, todėl paskutinė duomenų dalis turi būti įrašyta.
+    Šiame kode apibrėžiami baitų įrašymo į „flash“ atminties sistemą metodai. Duomenys įrašomi į atminties buferį, kurio dydis atitinka „flash“ atminties reikalavimus; jam užsipildžius, duomenys įrašomi į „flash“ atmintį, prieš tai ištrinant toje vietoje buvusius duomenis. Taip pat yra metodas `flushSfudBuffer` neužpildytam buferiui įrašyti, nes įrašomų duomenų kiekis nebus tikslus granuliacijos dydžio kartotinis, todėl likusią duomenų dalį taip pat reikia įrašyti.
 
-    > 💁 Paskutinė duomenų dalis įrašys papildomus nereikalingus duomenis, tačiau tai yra gerai, nes bus skaitomi tik reikalingi duomenys.
+    > 💁 The end part of the data will write additional unwanted data, but this is ok as only the data needed will be read.
 
-### Užduotis - garso fiksavimo nustatymas
+### Užduotis – nustatykite garso įrašymą
 
-1. Sukurkite naują failą `src` aplanke, pavadintą `config.h`.
+1. Aplanke `src` sukurkite naują failą, pavadintą `config.h`.
 
-1. Pridėkite šį kodą failo viršuje:
+1. Šio failo pradžioje įtraukite:
 
     ```cpp
     #pragma once
@@ -153,21 +153,21 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     #define ADC_BUF_LEN 1600
     ```
 
-    Šis kodas nustato kai kurias konstantas, skirtas garso fiksavimui.
+    Šis kodas nustato kelias garso įrašymo konstantas.
 
-    | Konstanta             | Reikšmė | Aprašymas |
-    | --------------------- | ------: | - |
-    | RATE                  | 16000   | Garso mėginių ėmimo dažnis. 16 000 yra 16 kHz |
-    | SAMPLE_LENGTH_SECONDS | 4       | Garso įrašymo trukmė. Nustatyta 4 sekundėms. Norėdami įrašyti ilgesnį garsą, padidinkite šią reikšmę. |
-    | SAMPLES               | 64000   | Bendras užfiksuotų garso mėginių skaičius. Nustatyta kaip mėginių ėmimo dažnis * sekundžių skaičius |
-    | BUFFER_SIZE           | 128044  | Garso buferio dydis fiksavimui. Garsas bus fiksuojamas kaip WAV failas, kurio antraštė yra 44 baitai, o 128 000 baitų yra garso duomenys (kiekvienas mėginys yra 2 baitai) |
-    | ADC_BUF_LEN           | 1600    | Buferių dydis, skirtas garso fiksavimui iš DMAC |
+    | Constant              | Value  | Description |
+    | --------------------- | -----: | - |
+    | RATE                  | 16000  | The sample rate for the audio. 16,000 is 16KHz |
+    | SAMPLE_LENGTH_SECONDS | 4      | The length of audio to capture. This is set to 4 seconds. To record longer audio, increase this. |
+    | SAMPLES               | 64000  | The total number of audio samples that will be captured. Set to the sample rate * the number of seconds |
+    | BUFFER_SIZE           | 128044 | The size of the audio buffer to capture. Audio will be captured as a WAV file, which is 44 bytes of header, then 128,000 bytes of audio date (each sample is 2 bytes) |
+    | ADC_BUF_LEN           | 1600   | The size of the buffers to use to capture audio from the DMAC |
 
-    > 💁 Jei manote, kad 4 sekundės yra per trumpas laikas laikmačiui nustatyti, galite padidinti `SAMPLE_LENGTH_SECONDS` reikšmę, ir visos kitos reikšmės bus perskaičiuotos.
+    > 💁 If you find 4 seconds is too short to request a timer, you can increase the `SAMPLE_LENGTH_SECONDS` value, and all the other values will recalculate.
 
-1. Sukurkite naują failą `src` aplanke, pavadintą `mic.h`.
+1. Aplanke `src` sukurkite naują failą, pavadintą `mic.h`.
 
-1. Pridėkite šį kodą failo viršuje:
+1. Šio failo pradžioje įtraukite:
 
     ```cpp
     #pragma once
@@ -178,9 +178,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     #include "flash_writer.h"
     ```
 
-    Tai apima kai kuriuos reikalingus antraštinius failus, įskaitant `config.h` ir `FlashWriter` antraštinius failus.
+    Čia įtraukiami keli reikalingi antraštės failai, įskaitant `config.h` ir `FlashWriter` antraštės failus.
 
-1. Pridėkite šį kodą, kad apibrėžtumėte `Mic` klasę, kuri gali fiksuoti garsą iš mikrofono:
+1. Pridėkite toliau pateiktą kodą, kad apibrėžtumėte `Mic` klasę, galinčią įrašyti garsą iš mikrofono:
 
     ```cpp
     class Mic
@@ -217,11 +217,11 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     Mic mic;
     ```
 
-    Ši klasė šiuo metu turi tik kelis laukus, skirtus stebėti, ar įrašymas pradėtas, ir ar įrašymas yra paruoštas naudoti. Kai DMAC yra nustatytas, jis nuolat rašo į atminties buferius, todėl `_isRecording` vėliavėlė nustato, ar šie buferiai turėtų būti apdorojami, ar ignoruojami. `_isRecordingReady` vėliavėlė bus nustatyta, kai bus užfiksuotos reikiamos 4 sekundės garso. Laukas `_writer` naudojamas garso duomenims saugoti „flash“ atmintyje.
+    Ši klasė šiuo metu turi tik kelis laukus, nurodančius, ar įrašymas pradėtas ir ar įrašą jau galima naudoti. Nustačius DMAC, jis nuolat rašo į atminties buferius, todėl `_isRecording` žyma nurodo, ar šiuos buferius reikia apdoroti, ar ignoruoti. Žyma `_isRecordingReady` nustatoma, kai įrašomos reikiamos 4 sekundės garso. Laukas `_writer` naudojamas garso duomenims išsaugoti „flash“ atmintyje.
 
-    Tada deklaruojamas globalus kintamasis, skirtas `Mic` klasės egzemplioriui.
+    A global variable is then declared for an instance of the `Mic` class.
 
-1. Pridėkite šį kodą į `Mic` klasės privačią sekciją:
+1. Įtraukite šį kodą į `private` skiltį `Mic` klasėje:
 
     ```cpp
     typedef struct
@@ -315,11 +315,11 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     uint16_t _adc_buf_1[ADC_BUF_LEN];
     ```
 
-    Šis kodas apibrėžia `configureDmaAdc` metodą, kuris konfigūruoja DMAC, prijungdamas jį prie ADC ir nustatydamas, kad jis užpildytų du skirtingus kintamuosius buferius, `_adc_buf_0` ir `_adc_buf_1`.
+    Šis kodas apibrėžia `configureDmaAdc` metodą, kuris sukonfigūruoja DMAC, prijungia jį prie ADC ir nustato taip, kad duomenys būtų įrašomi pakaitomis į du skirtingus buferius, `_adc_buf_0` ir `_adc_buf_0`.
 
-    > 💁 Vienas iš mikrovaldiklių kūrimo trūkumų yra sudėtingas kodas, reikalingas sąveikai su aparatine įranga, nes jūsų kodas veikia labai žemame lygyje, tiesiogiai sąveikaudamas su aparatine įranga. Šis kodas yra sudėtingesnis nei tas, kurį rašytumėte vienos plokštės kompiuteriui ar staliniam kompiuteriui, nes nėra operacinės sistemos, kuri padėtų. Yra keletas bibliotekų, kurios gali tai supaprastinti, tačiau vis tiek yra daug sudėtingumo.
+    > 💁 One of the downsides of microcontroller development is the complexity of the code needed to interact with hardware, as your code runs at a very low level interacting with hardware directly. This code is more complex than what you would write for a single-board computer or desktop computer as there is no operating system to help. There are some libraries available that can simplify this, but there is still a lot of complexity.
 
-1. Po šio kodo pridėkite šį kodą:
+1. Žemiau įtraukite šį kodą:
 
     ```cpp
     // WAV files have a header. This struct defines that header
@@ -363,9 +363,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Šis kodas apibrėžia WAV antraštę kaip struktūrą, kuri užima 44 baitus atminties. Ji įrašo informaciją apie garso failo dažnį, dydį ir kanalų skaičių. Ši antraštė tada įrašoma į „flash“ atmintį.
+    Šiame kode WAV antraštė apibrėžiama kaip 44 baitus atminties užimanti struktūra. Joje įrašoma informacija apie garso failo dažnį, dydį ir kanalų skaičių. Tada ši antraštė įrašoma į „flash“ atmintį
 
-1. Po šio kodo pridėkite šį metodą, kuris bus iškviečiamas, kai garso buferiai bus paruošti apdoroti:
+1. Po šio kodo įtraukite toliau pateiktą kodą ir deklaruokite metodą, kuris bus iškviestas, kai garso buferiai bus paruošti apdoroti:
 
     ```cpp
     void audioCallback(uint16_t *buf, uint32_t buf_len)
@@ -395,11 +395,11 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Garso buferiai yra 16 bitų sveikųjų skaičių masyvai, kuriuose yra ADC gautas garsas. ADC grąžina 12 bitų nesirašytas reikšmes (0–1023), todėl jas reikia konvertuoti į 16 bitų pasirašytas reikšmes, o tada konvertuoti į 2 baitus, kad būtų saugomos kaip neapdoroti dvejetainiai duomenys.
+    Garso buferiai yra 16 bitų sveikųjų skaičių masyvai, kuriuose saugomas iš ADC gautas garsas. ADC pateikia 12 bitų neneigiamas reikšmes (0-1023), todėl jas reikia konvertuoti į 16 bitų reikšmes su ženklu, o tada – į 2 baitus, kuriuose bus saugomi neapdoroti dvejetainiai duomenys.
 
-    Šie baitai yra rašomi į „flash“ atminties buferius. Rašymas prasideda nuo 44 indekso – tai yra poslinkis nuo 44 baitų, įrašytų kaip WAV failo antraštė. Kai visi reikalingi baitai reikiamam garso ilgiui yra užfiksuoti, likę duomenys yra įrašomi į „flash“ atmintį.
+    These bytes are written to the flash memory buffers. The write starts at index 44 - this is the offset from the 44 bytes written as the WAV file header. Once all the bytes needed for the required audio length have been captured, the remaining data is written to the flash memory.
 
-1. Viešojoje `Mic` klasės sekcijoje pridėkite šį kodą:
+1. Skiltyje `public` klasėje `Mic` įtraukite šį kodą:
 
     ```cpp
     void dmaHandler()
@@ -425,9 +425,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Šis kodas bus iškviečiamas DMAC, kad praneštų jūsų kodui apdoroti buferius. Jis patikrina, ar yra duomenų apdoroti, ir iškviečia `audioCallback` metodą su atitinkamu buferiu.
+    Šį kodą DMAC iškvies, kad jūsų kodui nurodytų apdoroti buferius. Jis patikrina, ar yra apdorotinų duomenų, ir iškviečia metodą `audioCallback` su atitinkamu buferiu.
 
-1. Už klasės, po `Mic mic;` deklaracijos, pridėkite šį kodą:
+1. Už klasės ribų, po `Mic mic;` deklaracijos, įtraukite šį kodą:
 
     ```cpp
     void DMAC_1_Handler()
@@ -436,9 +436,9 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    `DMAC_1_Handler` bus iškviečiamas DMAC, kai buferiai bus paruošti apdoroti. Ši funkcija randama pagal pavadinimą, todėl tiesiog turi egzistuoti, kad būtų iškviesta.
+    Funkciją `DMAC_1_Handler` DMAC iškvies, kai buferiai bus paruošti apdoroti. Ši funkcija surandama pagal pavadinimą, todėl pakanka ją apibrėžti, kad ją būtų galima iškviesti.
 
-1. Pridėkite šiuos du metodus į viešąją `Mic` klasės sekciją:
+1. Pridėkite toliau nurodytus du metodus prie `public` skilties `Mic` klasėje:
 
     ```cpp
     void init()
@@ -462,23 +462,23 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    `init` metodas turi kodą, skirtą inicializuoti `Mic` klasę. Šis metodas nustato tinkamą įtampą Mic pinui, nustato „flash“ atminties rašytuvą, įrašo WAV failo antraštę ir konfigūruoja DMAC. `reset` metodas iš naujo nustato „flash“ atmintį ir perrašo antraštę po to, kai garsas buvo užfiksuotas ir panaudotas.
+    Metode `init` yra kodas, skirtas inicijuoti `Mic` klasę. Šiuo metodu nustatoma tinkama „Mic“ kontakto įtampa, paruošiamas „flash“ atminties rašymo įrenginys, įrašoma WAV failo antraštė ir sukonfigūruojamas DMAC. Metodas `reset` atkuria „flash“ atmintį ir iš naujo įrašo antraštę po to, kai garsas įrašytas ir panaudotas.
 
-### Užduotis - garso įrašymas
+### Užduotis – įrašykite garsą
 
-1. `main.cpp` faile pridėkite įtraukimo direktyvą `mic.h` antraštiniam failui:
+1. Faile `main.cpp` pridėkite „include“ direktyvą, skirtą `mic.h` antraštės failui:
 
     ```cpp
     #include "mic.h"
     ```
 
-1. `setup` funkcijoje inicializuokite C mygtuką. Garso įrašymas prasidės, kai šis mygtukas bus paspaustas, ir tęsis 4 sekundes:
+1. Funkcijoje `setup` inicijuokite C mygtuką. Garso įrašymas prasidės paspaudus šį mygtuką ir tęsis 4 sekundes:
 
     ```cpp
     pinMode(WIO_KEY_C, INPUT_PULLUP);
     ```
 
-1. Po to inicializuokite mikrofoną, tada išspausdinkite konsolėje, kad garsas yra paruoštas įrašymui:
+1. Po šiuo kodu inicijuokite mikrofoną, tada konsolėje išveskite pranešimą, kad galima pradėti įrašyti garsą:
 
     ```cpp
     mic.init();
@@ -486,7 +486,7 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     Serial.println("Ready.");
     ```
 
-1. Virš `loop` funkcijos apibrėžkite funkciją, skirtą apdoroti užfiksuotą garsą. Šiuo metu ji nieko nedaro, tačiau vėliau šioje pamokoje ji bus naudojama kalbai konvertuoti į tekstą:
+1. Virš funkcijos `loop` apibrėžkite įrašyto garso apdorojimo funkciją. Kol kas ji nieko nedaro, bet vėliau šioje pamokoje joje bus atliekamas kalbos siuntimas konvertuoti į tekstą:
 
     ```cpp
     void processAudio()
@@ -495,7 +495,7 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-1. Pridėkite šį kodą į `loop` funkciją:
+1. Įtraukite šį kodą į `loop` funkciją:
 
     ```cpp
     void loop()
@@ -517,13 +517,27 @@ Kai kiekvienas buferis yra užfiksuotas, jis gali būti įrašytas į „flash�
     }
     ```
 
-    Šis kodas tikrina C mygtuką, ir jei jis yra paspaustas ir įrašymas dar neprasidėjo, tada `Mic` klasės `_isRecording` laukas nustatomas į true. Tai sukels `Mic` klasės `audioCallback` metodą saugoti garsą, kol bus užfiksuotos 4 sekundės. Kai 4 sekundės garso bus užfiksuotos, `_isRecording` laukas nustatomas į false, o `_isRecordingReady` laukas nustatomas į true. Tai tada tikrinama `loop` funkcijoje, ir kai true, iškviečiama `processAudio` funkcija, tada `mic` klasė yra iš naujo nustatoma.
+    Šis kodas patikrina C mygtuką ir, jei jis paspaustas, o įrašymas dar nepradėtas, tada `_isRecording` lauko `Mic` klasėje reikšmė nustatoma į true. Taip `audioCallback` metodas `Mic` klasėje įrašys garsą, kol bus įrašytos 4 sekundės. Įrašius 4 sekundes garso, lauko `_isRecording` reikšmė nustatoma į false, o lauko `_isRecordingReady` reikšmė nustatoma į true. Tada tai patikrinama `loop` funkcijoje, o kai reikšmė yra true, iškviečiama funkcija `processAudio` , tada mikrofono klasė nustatoma iš naujo.
 
-1. Sukurkite šį kodą, įkelkite jį į savo Wio Terminal ir išbandykite per nuoseklųjį monitorių. Paspauskite C mygtuką (esantį kairėje
-💁 Šį kodą galite rasti [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) aplanke.
+1. Sukurkite šį kodą, įkelkite jį į Wio Terminal ir išbandykite naudodami nuosekliojo prievado monitorių. Paspauskite C mygtuką (tą, kuris yra kairėje pusėje, arčiausiai maitinimo jungiklio), ir kalbėkite. Bus įrašytos 4 sekundės garso.
+
+    ```output
+    --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
+    --- More details at http://bit.ly/pio-monitor-filters
+    --- Miniterm on /dev/cu.usbmodem1101  9600,8,N,1 ---
+    --- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+    Ready.
+    Starting recording...
+    Finished recording
+    ```
+
+> 💁 Šį kodą galite rasti [code-record/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-record/wio-terminal) aplanke.
+
 😀 Jūsų garso įrašymo programa buvo sėkminga!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,29 @@
-# Gọi trình phát hiện đối tượng từ thiết bị IoT của bạn - Phần cứng IoT ảo và Raspberry Pi
+# Gọi bộ phát hiện đối tượng từ thiết bị IoT của bạn - Phần cứng IoT ảo và Raspberry Pi
 
-Khi trình phát hiện đối tượng của bạn đã được xuất bản, nó có thể được sử dụng từ thiết bị IoT của bạn.
+Sau khi bộ phát hiện đối tượng được phát hành, bạn có thể sử dụng nó từ thiết bị IoT của mình.
 
-## Sao chép dự án phân loại hình ảnh
+## Sao chép dự án bộ phân loại hình ảnh
 
-Phần lớn trình phát hiện hàng hóa của bạn giống với trình phân loại hình ảnh mà bạn đã tạo trong bài học trước.
+Phần lớn bộ phát hiện hàng tồn kho của bạn giống với bộ phân loại hình ảnh mà bạn đã tạo trong bài học trước.
 
-### Nhiệm vụ - sao chép dự án phân loại hình ảnh
+### Nhiệm vụ - sao chép dự án bộ phân loại hình ảnh
 
-1. Tạo một thư mục có tên `stock-counter` trên máy tính của bạn nếu bạn đang sử dụng thiết bị IoT ảo, hoặc trên Raspberry Pi của bạn. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo thiết lập môi trường ảo.
+1. Tạo một thư mục có tên `stock-counter` trên máy tính nếu bạn đang sử dụng thiết bị IoT ảo, hoặc trên Raspberry Pi. Nếu đang sử dụng thiết bị IoT ảo, hãy đảm bảo bạn thiết lập môi trường ảo.
 
 1. Thiết lập phần cứng camera.
 
-    * Nếu bạn đang sử dụng Raspberry Pi, bạn sẽ cần lắp PiCamera. Bạn cũng có thể muốn cố định camera ở một vị trí cố định, ví dụ, bằng cách treo cáp qua một hộp hoặc lon, hoặc cố định camera vào một hộp bằng băng keo hai mặt.
-    * Nếu bạn đang sử dụng thiết bị IoT ảo, bạn sẽ cần cài đặt CounterFit và CounterFit PyCamera shim. Nếu bạn định sử dụng hình ảnh tĩnh, hãy chụp một số hình ảnh mà trình phát hiện đối tượng của bạn chưa từng thấy. Nếu bạn định sử dụng webcam, hãy đảm bảo nó được đặt ở vị trí có thể nhìn thấy hàng hóa mà bạn đang phát hiện.
+    * Nếu đang sử dụng Raspberry Pi, bạn cần lắp PiCamera. Bạn cũng có thể cố định camera ở một vị trí, chẳng hạn như treo dây cáp qua một chiếc hộp hoặc lon, hoặc dùng băng dính hai mặt để gắn camera vào hộp.
+    * Nếu đang sử dụng thiết bị IoT ảo, bạn cần cài đặt CounterFit và CounterFit PyCamera shim. Nếu định sử dụng ảnh tĩnh, hãy chụp một số ảnh mà bộ phát hiện đối tượng của bạn chưa từng thấy. Nếu định sử dụng webcam, hãy đảm bảo camera được đặt ở vị trí có thể nhìn thấy hàng tồn kho mà bạn muốn phát hiện.
 
-1. Lặp lại các bước từ [bài học 2 của dự án sản xuất](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) để chụp hình ảnh từ camera.
+1. Thực hiện lại các bước trong [bài học 2 của dự án sản xuất](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---capture-an-image-using-an-iot-device) để chụp ảnh bằng camera.
 
-1. Lặp lại các bước từ [bài học 2 của dự án sản xuất](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) để gọi trình phân loại hình ảnh. Phần lớn mã này sẽ được tái sử dụng để phát hiện đối tượng.
+1. Thực hiện lại các bước trong [bài học 2 của dự án sản xuất](../../../4-manufacturing/lessons/2-check-fruit-from-device/README.md#task---classify-images-from-your-iot-device) để gọi bộ phân loại hình ảnh. Phần lớn đoạn mã này sẽ được sử dụng lại để phát hiện đối tượng.
 
-## Thay đổi mã từ trình phân loại sang trình phát hiện hình ảnh
+## Chuyển mã từ bộ phân loại sang bộ phát hiện hình ảnh
 
-Mã bạn sử dụng để phân loại hình ảnh rất giống với mã để phát hiện đối tượng. Sự khác biệt chính là phương thức được gọi trên Custom Vision SDK và kết quả của cuộc gọi.
+Mã bạn đã dùng để phân loại hình ảnh rất giống với mã dùng để phát hiện đối tượng. Điểm khác biệt chính là phương thức được gọi trong Custom Vision SDK và kết quả của lệnh gọi đó.
 
-### Nhiệm vụ - thay đổi mã từ trình phân loại sang trình phát hiện hình ảnh
+### Nhiệm vụ - chuyển mã từ bộ phân loại sang bộ phát hiện hình ảnh
 
 1. Xóa ba dòng mã phân loại hình ảnh và xử lý các dự đoán:
 
@@ -36,7 +36,7 @@ Mã bạn sử dụng để phân loại hình ảnh rất giống với mã đ�
 
     Xóa ba dòng này.
 
-1. Thêm mã sau để phát hiện đối tượng trong hình ảnh:
+1. Thêm đoạn mã sau để phát hiện đối tượng trong hình ảnh:
 
     ```python
     results = predictor.detect_image(project_id, iteration_name, image)
@@ -49,11 +49,11 @@ Mã bạn sử dụng để phân loại hình ảnh rất giống với mã đ�
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Mã này gọi phương thức `detect_image` trên predictor để chạy trình phát hiện đối tượng. Sau đó, nó thu thập tất cả các dự đoán có xác suất trên ngưỡng, in chúng ra console.
+    Đoạn mã này gọi `detect_image` phương thức trên bộ dự đoán để chạy bộ phát hiện đối tượng. Sau đó, mã thu thập tất cả dự đoán có xác suất cao hơn ngưỡng và in chúng ra bảng điều khiển.
 
-    Không giống như trình phân loại hình ảnh chỉ trả về một kết quả cho mỗi thẻ, trình phát hiện đối tượng sẽ trả về nhiều kết quả, vì vậy bất kỳ kết quả nào có xác suất thấp cần được lọc ra.
+    Unlike an image classifier that only returns one result per tag, the object detector will return multiple results, so any with a low probability need to be filtered out.
 
-1. Chạy mã này và nó sẽ chụp một hình ảnh, gửi nó đến trình phát hiện đối tượng, và in ra các đối tượng được phát hiện. Nếu bạn đang sử dụng thiết bị IoT ảo, hãy đảm bảo bạn có một hình ảnh phù hợp được đặt trong CounterFit, hoặc webcam của bạn được chọn. Nếu bạn đang sử dụng Raspberry Pi, hãy đảm bảo camera của bạn đang hướng vào các đối tượng trên kệ.
+1. Chạy đoạn mã này để chụp ảnh, gửi ảnh đến bộ phát hiện đối tượng và in ra các đối tượng được phát hiện. Nếu đang sử dụng thiết bị IoT ảo, hãy đảm bảo bạn đã đặt một hình ảnh phù hợp trong CounterFit hoặc đã chọn webcam. Nếu đang sử dụng Raspberry Pi, hãy đảm bảo camera hướng về phía các vật thể trên kệ.
 
     ```output
     pi@raspberrypi:~/stock-counter $ python3 app.py 
@@ -63,17 +63,19 @@ Mã bạn sử dụng để phân loại hình ảnh rất giống với mã đ�
     tomato paste:   32.80%
     ```
 
-    > 💁 Bạn có thể cần điều chỉnh `threshold` đến giá trị phù hợp với hình ảnh của bạn.
+    > 💁 Bạn có thể cần điều chỉnh `threshold` thành một giá trị phù hợp với hình ảnh của mình.
 
-    Bạn sẽ có thể xem hình ảnh đã được chụp và các giá trị này trong tab **Predictions** trong Custom Vision.
+    You will be able to see the image that was taken, and these values in the **Predictions** tab in Custom Vision.
 
-    ![4 lon sốt cà chua trên kệ với các dự đoán cho 4 lần phát hiện là 35.8%, 33.5%, 25.7% và 16.6%](../../../../../translated_images/vi/custom-vision-stock-prediction.942266ab1bcca341.webp)
+    ![4 cans of tomato paste on a shelf with predictions for the 4 detections of 35.8%, 33.5%, 25.7% and 16.6%](../../../../../translated_images/vi/custom-vision-stock-prediction.942266ab1bcca341.webp)
 
-> 💁 Bạn có thể tìm thấy mã này trong thư mục [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) hoặc [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device).
+> 💁 Bạn có thể tìm thấy đoạn mã này trong thư mục [code-detect/pi](../../../../../5-retail/lessons/2-check-stock-device/code-detect/pi) hoặc [code-detect/virtual-iot-device](../../../../../5-retail/lessons/2-check-stock-device/code-detect/virtual-iot-device) .
 
-😀 Chương trình đếm hàng hóa của bạn đã thành công!
+😀 Chương trình đếm hàng tồn kho của bạn đã hoạt động thành công!
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
 # Wio Terminal
 
-[Wio Terminal kutoka Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) ni microcontroller inayofanana na Arduino, yenye WiFi na sensa kadhaa pamoja na actuators zilizojengwa ndani, pamoja na sehemu za kuongezea sensa na actuators zaidi, kwa kutumia mfumo wa vifaa unaoitwa [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Kifaa cha [Wio Terminal kutoka Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) ni kidhibiti-micro kinachooana na Arduino, chenye WiFi na baadhi ya vitambuzi na viamilishi vilivyojengewa ndani, pamoja na milango ya kuongeza vitambuzi na viamilishi zaidi, kwa kutumia mfumo ikolojia wa maunzi unaoitwa [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
-![A Seeed studios Wio Terminal](../../../../../translated_images/sw/wio-terminal.b8299ee16587db9a.webp)
+![Wio Terminal ya Seeed Studios](../../../../../translated_images/sw/wio-terminal.b8299ee16587db9a.webp)
 
 ## Usanidi
 
-Ili kutumia Wio Terminal yako, utahitaji kusakinisha programu fulani ya bure kwenye kompyuta yako. Pia utahitaji kusasisha firmware ya Wio Terminal kabla ya kuweza kuunganisha kwenye WiFi.
+Ili kutumia Wio Terminal yako, utahitaji kusakinisha programu fulani za bure kwenye kompyuta yako. Pia utahitaji kusasisha programu dhibiti ya Wio Terminal kabla ya kuiunganisha kwenye WiFi.
 
-### Kazi - usanidi
+### Jukumu - usanidi
 
-Sakinisha programu inayohitajika na sasisha firmware.
+Sakinisha programu zinazohitajika na usasishe programu dhibiti.
 
-1. Sakinisha Visual Studio Code (VS Code). Hii ni mhariri utakaotumia kuandika msimbo wa kifaa chako kwa C/C++. Rejelea [VS Code documentation](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) kwa maelekezo ya kusakinisha VS Code.
+1. Sakinisha Visual Studio Code (VS Code)Hiki ndicho kihariri utakachotumia kuandika msimbo wa kifaa chako kwa C/C++. Rejelea [nyaraka za VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) kwa maelekezo ya kusakinisha VS Code.
 
-    > 💁 IDE nyingine maarufu kwa maendeleo ya Arduino ni [Arduino IDE](https://www.arduino.cc/en/software). Ikiwa tayari unafahamu zana hii, basi unaweza kuitumia badala ya VS Code na PlatformIO, lakini masomo yatatoa maelekezo kwa kutumia VS Code.
+    > 💁 IDE nyingine maarufu kwa ajili ya uendelezaji wa Arduino ni [Arduino IDE](https://www.arduino.cc/en/software). Ikiwa tayari unaifahamu zana hii, unaweza kuitumia badala ya VS Code na PlatformIO, lakini mafunzo yatatoa maelekezo yanayotegemea matumizi ya VS Code.
 
-1. Sakinisha kiendelezi cha VS Code PlatformIO. Hiki ni kiendelezi cha VS Code kinachosaidia programu za microcontroller kwa C/C++. Rejelea [PlatformIO extension documentation](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) kwa maelekezo ya kusakinisha kiendelezi hiki kwenye VS Code. Kiendelezi hiki kinategemea kiendelezi cha Microsoft C/C++ ili kufanya kazi na msimbo wa C na C++, na kiendelezi cha C/C++ kinasakinishwa kiotomatiki unapoweka PlatformIO.
+1. Sakinisha kiendelezi cha PlatformIO cha VS Code. Hiki ni kiendelezi cha VS Code kinachoauni upangaji programu wa vidhibiti-micro kwa C/C++. Rejelea [nyaraka za kiendelezi cha PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) kwa maelekezo ya kusakinisha kiendelezi hiki katika VS Code. Kiendelezi hiki kinategemea kiendelezi cha Microsoft C/C++ ili kufanya kazi na msimbo wa C na C++, na kiendelezi cha C/C++ husakinishwa kiotomatiki unaposakinisha PlatformIO.
 
-1. Unganisha Wio Terminal yako kwenye kompyuta. Wio Terminal ina bandari ya USB-C chini, na hii inahitaji kuunganishwa kwenye bandari ya USB kwenye kompyuta yako. Wio Terminal inakuja na kebo ya USB-C hadi USB-A, lakini ikiwa kompyuta yako ina bandari za USB-C pekee basi utahitaji kebo ya USB-C au adapta ya USB-A hadi USB-C.
+1. Unganisha Wio Terminal yako kwenye kompyuta yako. Wio Terminal ina mlango wa USB-C chini, na huu unapaswa kuunganishwa kwenye mlango wa USB kwenye kompyuta yako. Wio Terminal huja na kebo ya USB-C hadi USB-A, lakini ikiwa kompyuta yako ina milango ya USB-C pekee, utahitaji kebo ya USB-C au adapta ya USB-A hadi USB-C.
 
-1. Fuata maelekezo katika [Wio Terminal Wiki WiFi Overview documentation](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) ili kusanidi Wio Terminal yako na kusasisha firmware.
+1. Fuata maelekezo katika [nyaraka za Muhtasari wa WiFi wa Wio Terminal Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) ili kusanidi Wio Terminal yako na kusasisha programu dhibiti.
 
-## Hello World
+## Hujambo ulimwengu
 
-Ni jadi kuanza na lugha mpya ya programu au teknolojia kwa kuunda programu ya 'Hello World' - programu ndogo inayotoa matokeo kama maandishi `"Hello World"` ili kuonyesha kuwa zana zote zimesanidiwa vizuri.
+Ni desturi unapoanza kutumia lugha au teknolojia mpya ya upangaji programu kuunda programu ya 'Hello World' - programu ndogo inayotoa kitu kama maandishi `"Hello World"` ili kuonyesha kwamba zana zote zimesanidiwa ipasavyo.
 
-Programu ya Hello World kwa Wio Terminal itahakikisha kuwa Visual Studio Code imewekwa vizuri na PlatformIO na imesanidiwa kwa maendeleo ya microcontroller.
+Programu ya Hello World ya Wio Terminal itahakikisha kwamba umesakinisha Visual Studio Code ipasavyo pamoja na PlatformIO na umeisanidi kwa ajili ya uendelezaji wa vidhibiti-micro.
 
 ### Unda mradi wa PlatformIO
 
-Hatua ya kwanza ni kuunda mradi mpya kwa kutumia PlatformIO uliosanidiwa kwa Wio Terminal.
+Hatua ya kwanza ni kuunda mradi mpya kwa kutumia PlatformIO iliyosanidiwa kwa ajili ya Wio Terminal.
 
-#### Kazi - unda mradi wa PlatformIO
+#### Jukumu - unda mradi wa PlatformIO
 
 Unda mradi wa PlatformIO.
 
@@ -40,50 +40,50 @@ Unda mradi wa PlatformIO.
 
 1. Fungua VS Code
 
-1. Ikoni ya PlatformIO itakuwa kwenye menyu ya upande:
+1. Ikoni ya PlatformIO itakuwa kwenye upau wa menyu ya pembeni:
 
-    ![The Platform IO menu option](../../../../../translated_images/sw/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![Chaguo la menyu ya PlatformIO](../../../../../translated_images/sw/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Chagua kipengele hiki cha menyu, kisha chagua *PIO Home -> Open*
+    Chagua kipengee hiki cha menyu, kisha chagua *PIO Home -> Fungua*
 
-    ![The Platform IO open option](../../../../../translated_images/sw/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![Chaguo la kufungua PlatformIO](../../../../../translated_images/sw/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Kutoka skrini ya kukaribisha, chagua kitufe cha **+ New Project**
+1. Kutoka kwenye skrini ya kukaribisha, chagua kitufe cha **+ Mradi Mpya** kitufe
 
-    ![The new project button](../../../../../translated_images/sw/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
+    ![Kitufe cha mradi mpya](../../../../../translated_images/sw/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Sanidi mradi katika *Project Wizard*:
+1. Sanidi mradi katika *Mchawi wa Mradi*:
 
-    1. Peana jina la mradi wako `nightlight`
+    1. Ipe mradi wako jina `nightlight`
 
-    1. Kutoka kwenye menyu ya *Board*, andika `WIO` ili kuchuja bodi, na chagua *Seeeduino Wio Terminal*
+    1. Kutoka kwenye menyu kunjuzi ya *Bodi* , andika `WIO` ili kuchuja bodi, kisha uchague *Seeeduino Wio Terminal*
 
-    1. Acha *Framework* kama *Arduino*
+    1. Acha *Mfumo wa kazi* ukiwa *Arduino*
 
-    1. Ama acha kisanduku cha *Use default location* kikiwa kimechaguliwa, au kiondoe na uchague eneo la mradi wako
+    1. Acha kisanduku cha kuteua cha *Tumia eneo chaguomsingi* kikiwa kimeteuliwa, au kiondoe uteuzi kisha uchague eneo la mradi wako
 
-    1. Chagua kitufe cha **Finish**
+    1. Chagua kitufe cha **Maliza** kitufe
 
-    ![The completed project wizard](../../../../../translated_images/sw/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
+    ![Mchawi wa mradi uliokamilika](../../../../../translated_images/sw/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO itapakua vipengele vinavyohitajika kuunda msimbo kwa Wio Terminal na kuunda mradi wako. Hii inaweza kuchukua dakika chache.
+    PlatformIO itapakua vipengele vinavyohitajika ili kukompile msimbo wa Wio Terminal na kuunda mradi wako. Hili linaweza kuchukua dakika chache.
 
 ### Chunguza mradi wa PlatformIO
 
-Kichunguzi cha VS Code kitaonyesha faili na folda kadhaa zilizoundwa na PlatformIO wizard.
+Kichunguzi cha VS Code kitaonyesha idadi ya faili na folda zilizoundwa na mchawi wa PlatformIO.
 
 #### Folda
 
-* `.pio` - folda hii ina data ya muda inayohitajika na PlatformIO kama maktaba au msimbo uliotengenezwa. Inaundwa upya kiotomatiki ikiwa imefutwa, na huhitaji kuongeza hii kwenye udhibiti wa msimbo wa chanzo ikiwa unashiriki mradi wako kwenye tovuti kama GitHub.
-* `.vscode` - folda hii ina usanidi unaotumiwa na PlatformIO na VS Code. Inaundwa upya kiotomatiki ikiwa imefutwa, na huhitaji kuongeza hii kwenye udhibiti wa msimbo wa chanzo ikiwa unashiriki mradi wako kwenye tovuti kama GitHub.
-* `include` - folda hii ni kwa faili za kichwa za nje zinazohitajika unapoongeza maktaba za ziada kwenye msimbo wako. Hautatumia folda hii katika masomo haya.
-* `lib` - folda hii ni kwa maktaba za nje unazotaka kuita kutoka msimbo wako. Hautatumia folda hii katika masomo haya.
-* `src` - folda hii ina msimbo wa chanzo kuu wa programu yako. Awali, itakuwa na faili moja - `main.cpp`.
-* `test` - folda hii ni mahali ungeweka majaribio ya kitengo kwa msimbo wako.
+* `.pio` - folda hii ina data ya muda inayohitajika na PlatformIO, kama vile maktaba au msimbo uliokompilewa. Huundwa upya kiotomatiki ikifutwa, na huhitaji kuiongeza kwenye udhibiti wa msimbo chanzo ikiwa unashiriki mradi wako kwenye tovuti kama GitHub.
+* `.vscode` - folda hii ina usanidi unaotumiwa na PlatformIO na VS Code. Huundwa upya kiotomatiki ikifutwa, na huhitaji kuiongeza kwenye udhibiti wa msimbo chanzo ikiwa unashiriki mradi wako kwenye tovuti kama GitHub.
+* `include` - folda hii ni ya faili za kichwa za nje zinazohitajika unapoongeza maktaba za ziada kwenye msimbo wako. Hutatumia folda hii katika mafunzo haya.
+* `lib` - folda hii ni ya maktaba za nje unazotaka kuita kutoka kwenye msimbo wako. Hutatumia folda hii katika mafunzo haya.
+* `src` - folda hii ina msimbo chanzo mkuu wa programu yako. Mwanzoni, itakuwa na faili moja - `main.cpp`.
+* `test` - folda hii ndipo unapoweka majaribio ya vipande vya msimbo wako
 
 #### Faili
 
-* `main.cpp` - faili hii katika folda ya `src` ina sehemu ya kuingilia kwa programu yako. Fungua faili hii, na itakuwa na msimbo ufuatao:
+* `main.cpp` - faili hii katika folda ya `src` ina sehemu ya kuanzia ya programu yako. Fungua faili hii, nayo itakuwa na msimbo ufuatao:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ Kichunguzi cha VS Code kitaonyesha faili na folda kadhaa zilizoundwa na Platform
     }
     ```
 
-    Wakati kifaa kinawashwa, mfumo wa Arduino utaendesha kazi ya `setup` mara moja, kisha kuendesha kazi ya `loop` mara kwa mara hadi kifaa kizimwe.
+    Kifaa kinapowashwa, mfumo wa Arduino utaendesha kazi ya `setup` mara moja, kisha utaendesha kazi ya `loop` mara kwa mara hadi kifaa kitakapozimwa.
 
-* `.gitignore` - faili hii inaorodhesha faili na folda za kupuuzwa wakati wa kuongeza msimbo wako kwenye udhibiti wa chanzo cha git, kama vile kupakia kwenye hifadhi kwenye GitHub.
+* `.gitignore` - faili hii huorodhesha faili na saraka zinazopaswa kupuuzwa unapoongeza msimbo wako kwenye udhibiti wa msimbo chanzo wa git, kama vile unapopakia kwenye hazina ya GitHub.
 
-* `platformio.ini` - faili hii ina usanidi wa kifaa chako na programu. Fungua faili hii, na itakuwa na msimbo ufuatao:
+* `platformio.ini` - faili hii ina usanidi wa kifaa na programu yako. Fungua faili hii, nayo itakuwa na msimbo ufuatao:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ Kichunguzi cha VS Code kitaonyesha faili na folda kadhaa zilizoundwa na Platform
     framework = arduino
     ```
 
-    Sehemu ya `[env:seeed_wio_terminal]` ina usanidi wa Wio Terminal. Unaweza kuwa na sehemu nyingi za `env` ili msimbo wako uweze kutengenezwa kwa bodi nyingi.
+    Sehemu ya `[env:seeed_wio_terminal]` ina usanidi wa Wio Terminal. Unaweza kuwa na sehemu nyingi za `env` ili msimbo wako uweze kukompilewa kwa ajili ya bodi nyingi.
 
-    Thamani nyingine zinafanana na usanidi kutoka kwa wizard ya mradi:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` inaelezea vifaa ambavyo Wio Terminal inatumia (microcontroller ya ATSAMD51)
-  * `board = seeed_wio_terminal` inaelezea aina ya bodi ya microcontroller (Wio Terminal)
-  * `framework = arduino` inaelezea kuwa mradi huu unatumia mfumo wa Arduino.
+  * `platform = atmelsam` hufafanua maunzi yanayotumiwa na Wio Terminal (kidhibiti-micro kinachotegemea ATSAMD51)
+  * `board = seeed_wio_terminal` hufafanua aina ya bodi ya kidhibiti-micro (Wio Terminal)
+  * `framework = arduino` hufafanua kwamba mradi huu unatumia mfumo wa Arduino.
 
 ### Andika programu ya Hello World
 
 Sasa uko tayari kuandika programu ya Hello World.
 
-#### Kazi - andika programu ya Hello World
+#### Jukumu - andika programu ya Hello World
 
 Andika programu ya Hello World.
 
 1. Fungua faili ya `main.cpp` katika VS Code
 
-1. Badilisha msimbo ili ufanane na ufuatao:
+1. Badilisha msimbo ulingane na ufuatao:
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Andika programu ya Hello World.
     }
     ```
 
-    Kazi ya `setup` inaanzisha muunganisho kwenye bandari ya serial - katika kesi hii, bandari ya USB inayotumika kuunganisha Wio Terminal kwenye kompyuta yako. Kigezo `9600` ni [baud rate](https://wikipedia.org/wiki/Symbol_rate) (pia inajulikana kama Symbol rate), au kasi ambayo data itatumwa kupitia bandari ya serial kwa bits kwa sekunde. Mpangilio huu unamaanisha bits 9,600 (0s na 1s) za data zinatumwa kila sekunde. Kisha inasubiri bandari ya serial iwe tayari.
+    Kazi ya `setup` huanzisha muunganisho kwenye mlango wa seriali - katika hali hii, mlango wa USB unaotumiwa kuunganisha Wio Terminal kwenye kompyuta yako. Kigezo `9600` ni [kiwango cha baud](https://wikipedia.org/wiki/Symbol_rate) (kinachojulikana pia kama kiwango cha alama), au kasi ambayo data itatumwa kupitia mlango wa seriali kwa biti kwa sekunde. Mpangilio huu unamaanisha biti 9,600 (za 0 na 1) za data hutumwa kila sekunde. Kisha husubiri mlango wa seriali uwe tayari.
 
-    Kazi ya `loop` inatuma mstari `Hello World!` kwenye bandari ya serial, hivyo herufi za `Hello World!` pamoja na tabia mpya ya mstari. Kisha inalala kwa milisekunde 5,000 au sekunde 5. Baada ya `loop` kumalizika, inaendeshwa tena, tena, na tena wakati wote microcontroller imewashwa.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Weka Wio Terminal yako katika hali ya kupakia. Utahitaji kufanya hivi kila wakati unapopakia msimbo mpya kwenye kifaa:
+1. Weka Wio Terminal yako katika hali ya kupakia. Utahitaji kufanya hivi kila mara unapopakia msimbo mpya kwenye kifaa:
 
-    1. Vuta chini mara mbili haraka kwenye swichi ya nguvu - itarudi kwenye nafasi ya kuwasha kila wakati.
+    1. Vuta chini swichi ya kuwasha mara mbili haraka - itarudi kwenye nafasi ya kuwashwa kila mara.
 
-    1. Angalia LED ya hali ya bluu upande wa kulia wa bandari ya USB. Inapaswa kuwa inawaka.
-
+    1. Angalia LED ya hali ya bluu iliyo upande wa kulia wa mlango wa USB. Inapaswa kuwaka na kuzima kwa mipigo.
+    
     [![Video inayoonyesha jinsi ya kuweka Wio Terminal katika hali ya kupakia](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    
+    Bofya picha iliyo hapo juu ili kutazama video inayoonyesha jinsi ya kufanya hivi.
 
-    Bofya picha hapo juu kwa video inayoonyesha jinsi ya kufanya hivi.
+1. Jenga na upakie msimbo kwenye Wio Terminal
 
-1. Tengeneza na pakia msimbo kwenye Wio Terminal
+    1. Fungua ubao wa amri wa VS Code
 
-    1. Fungua paleti ya amri ya VS Code
+    1. Andika `PlatformIO Upload` ili kutafuta chaguo la kupakia, kisha uchague *PlatformIO: Upload*
 
-    1. Andika `PlatformIO Upload` kutafuta chaguo la kupakia, na uchague *PlatformIO: Upload*
+        ![Chaguo la kupakia la PlatformIO kwenye ubao wa amri](../../../../../translated_images/sw/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        ![The PlatformIO upload option in the command palette](../../../../../translated_images/sw/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        PlatformIO itajenga msimbo kiotomatiki ikiwa inahitajika kabla ya kuupakia.
 
-        PlatformIO itatengeneza msimbo kiotomatiki ikiwa inahitajika kabla ya kupakia.
+    1. Msimbo utakompilewa na kupakiwa kwenye Wio Terminal
 
-    1. Msimbo utatengenezwa na kupakiwa kwenye Wio Terminal
+        > 💁 Ikiwa unatumia macOS, utaona arifa kuhusu *DISK NOT EJECTED PROPERLY* . Hii ni kwa sababu Wio Terminal huunganishwa kama hifadhi wakati wa mchakato wa kuandika programu dhibiti, na hukatishwa muunganisho msimbo uliokompilewa unapoandikwa kwenye kifaa. Unaweza kupuuza arifa hii.
 
-        > 💁 Ikiwa unatumia macOS, arifa kuhusu *DISK NOT EJECTED PROPERLY* itaonekana. Hii ni kwa sababu Wio Terminal inakuwa imeunganishwa kama diski kama sehemu ya mchakato wa kuandika msimbo, na inatenganishwa wakati msimbo uliotengenezwa unaandikwa kwenye kifaa. Unaweza kupuuza arifa hii.
+    ⚠️ Ukipata hitilafu zinazosema mlango wa kupakia haupatikani, kwanza hakikisha kwamba Wio Terminal imeunganishwa kwenye kompyuta yako na imewashwa kwa kutumia swichi iliyo upande wa kushoto wa skrini, na kwamba iko katika hali ya kupakia. Taa ya kijani iliyo chini inapaswa kuwaka, na taa ya bluu inapaswa kuwaka na kuzima kwa mipigo. Ikiwa bado unapata hitilafu hiyo, vuta swichi ya kuwasha/na kuzima chini mara mbili mfululizo kwa haraka tena ili kulazimisha Wio Terminal iingie katika hali ya kupakia, kisha ujaribu kupakia tena.
 
-    ⚠️ Ikiwa unapata makosa kuhusu bandari ya kupakia kutopatikana, hakikisha kwanza kuwa umeunganisha Wio Terminal kwenye kompyuta yako, na kuwasha kwa kutumia swichi upande wa kushoto wa skrini, na kuweka katika hali ya kupakia. Taa ya kijani chini inapaswa kuwaka, na taa ya bluu inapaswa kuwa inawaka. Ikiwa bado unapata kosa, vuta swichi ya kuwasha/kuzima mara mbili haraka tena ili kulazimisha Wio Terminal katika hali ya kupakia na jaribu kupakia tena.
+PlatformIO ina Kifuatiliaji cha Seriali kinachoweza kufuatilia data inayotumwa kupitia kebo ya USB kutoka kwa Wio Terminal. Hii hukuwezesha kufuatilia data inayotumwa na amri ya `Serial.println("Hello World");` .
 
-PlatformIO ina Serial Monitor inayoweza kufuatilia data inayotumwa kupitia kebo ya USB kutoka Wio Terminal. Hii inakuwezesha kufuatilia data inayotumwa na amri ya `Serial.println("Hello World");`.
+1. Fungua ubao wa amri wa VS Code
 
-1. Fungua paleti ya amri ya VS Code
+1. Andika `PlatformIO Serial` ili kutafuta chaguo la Kifuatiliaji cha Seriali, kisha uchague *PlatformIO: Serial Monitor*
 
-1. Andika `PlatformIO Serial` kutafuta chaguo la Serial Monitor, na uchague *PlatformIO: Serial Monitor*
+    ![Chaguo la Kifuatiliaji cha Seriali cha PlatformIO kwenye ubao wa amri](../../../../../translated_images/sw/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    ![The PlatformIO Serial Monitor option in the command palette](../../../../../translated_images/sw/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
-
-    Terminal mpya itafunguka, na data inayotumwa kupitia bandari ya serial itatiririka kwenye terminal hii:
+    Kituo kipya kitafunguka, na data inayotumwa kupitia mlango wa seriali itatiririshwa kwenye kituo hiki:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO ina Serial Monitor inayoweza kufuatilia data inayotumwa kupitia kebo 
     Hello World
     ```
 
-    `Hello World` itachapishwa kwenye serial monitor kila sekunde 5.
+    `Hello World` itachapisha kwenye kifuatiliaji cha seriali kila baada ya sekunde 5.
 
-> 💁 Unaweza kupata msimbo huu katika folda ya [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 Unaweza kupata msimbo huu katika folda ya [msimbo/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
-😀 Programu yako ya 'Hello World' imefanikiwa!
+😀 Programu yako ya 'Hello World' ilifaulu!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

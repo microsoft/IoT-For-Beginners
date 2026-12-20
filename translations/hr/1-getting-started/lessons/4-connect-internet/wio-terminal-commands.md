@@ -1,24 +1,24 @@
-# Kontrolirajte svoju noćnu lampu putem Interneta - Wio Terminal
+# Upravljajte noćnom svjetiljkom putem interneta – Wio Terminal
 
-U ovom dijelu lekcije, pretplatit ćete se na naredbe poslane s MQTT brokera na vaš Wio Terminal.
+U ovom dijelu lekcije pretplatit ćete se na naredbe koje MQTT broker šalje vašem uređaju Wio Terminal.
 
 ## Pretplata na naredbe
 
-Sljedeći korak je pretplata na naredbe poslane s MQTT brokera i odgovaranje na njih.
+Sljedeći je korak pretplatiti se na naredbe koje šalje MQTT broker i reagirati na njih.
 
 ### Zadatak
 
 Pretplatite se na naredbe.
 
-1. Otvorite projekt noćne lampe u VS Code-u.
+1. Otvorite projekt noćne svjetiljke u VS Codeu.
 
-1. Dodajte sljedeći kod na dno datoteke `config.h` kako biste definirali naziv teme za naredbe:
+1. Dodajte sljedeći kôd na kraj datoteke `config.h` kako biste definirali naziv teme za naredbe:
 
     ```cpp
     const string SERVER_COMMAND_TOPIC = ID + "/commands";
     ```
 
-    `SERVER_COMMAND_TOPIC` je tema na koju će se uređaj pretplatiti kako bi primio naredbe za LED.
+    Varijabla `SERVER_COMMAND_TOPIC` tema je na koju će se uređaj pretplatiti kako bi primao naredbe za LED.
 
 1. Dodajte sljedeći redak na kraj funkcije `reconnectMQTTClient` kako biste se pretplatili na temu naredbi kada se MQTT klijent ponovno poveže:
 
@@ -26,7 +26,7 @@ Pretplatite se na naredbe.
     client.subscribe(SERVER_COMMAND_TOPIC.c_str());
     ```
 
-1. Dodajte sljedeći kod ispod funkcije `reconnectMQTTClient`.
+1. Dodajte sljedeći kôd ispod funkcije `reconnectMQTTClient` .
 
     ```cpp
     void clientCallback(char *topic, uint8_t *payload, unsigned int length)
@@ -54,31 +54,33 @@ Pretplatite se na naredbe.
     }
     ```
 
-    Ova funkcija bit će povratni poziv koji MQTT klijent poziva kada primi poruku s poslužitelja.
+    Ova će funkcija biti povratni poziv koji će MQTT klijent pozvati kada primi poruku od poslužitelja.
 
-    Poruka se prima kao niz neoznačenih 8-bitnih cijelih brojeva, pa je potrebno pretvoriti je u niz znakova kako bi se tretirala kao tekst.
+    The message is received as an array of unsigned 8-bit integers, so needs to be converted to a character array to be treated as text.
 
-    Poruka sadrži JSON dokument, koji se dekodira pomoću ArduinoJson biblioteke. Svojstvo `led_on` iz JSON dokumenta se čita, i ovisno o vrijednosti LED se uključuje ili isključuje.
+    The message contains a JSON document, and is decoded using the ArduinoJson library. The `led_on` property of the JSON document is read, and depending on the value the LED is turned on or off.
 
-1. Dodajte sljedeći kod u funkciju `createMQTTClient`:
+1. Dodajte sljedeći kôd u funkciju `createMQTTClient` :
 
     ```cpp
     client.setCallback(clientCallback);
     ```
 
-    Ovaj kod postavlja `clientCallback` kao povratni poziv koji će se pozvati kada se primi poruka s MQTT brokera.
+    Ovaj kôd postavlja `clientCallback` kao funkciju povratnog poziva koja će se pozvati kada se primi poruka od MQTT brokera.
 
-    > 💁 Povratni poziv `clientCallback` se poziva za sve teme na koje ste pretplaćeni. Ako kasnije napišete kod koji sluša više tema, možete dobiti temu na koju je poruka poslana iz parametra `topic` koji se prosljeđuje povratnom pozivu.
+    > 💁 The `clientCallback` handler is called for all topics subscribed to. If you later write code that listens to multiple topics, you can get the topic that the message was sent to from the `topic` parameter passed to the callback function.
 
-1. Prenesite kod na svoj Wio Terminal i koristite Serial Monitor za pregled razina svjetlosti koje se šalju MQTT brokeru.
+1. Prenesite kôd na svoj Wio Terminal i pomoću serijskog monitora pogledajte razine osvijetljenosti koje se šalju MQTT brokeru.
 
-1. Prilagodite razine svjetlosti koje detektira vaš fizički ili virtualni uređaj. Vidjet ćete poruke koje se primaju i naredbe koje se šalju u terminalu. Također ćete vidjeti kako se LED uključuje i isključuje ovisno o razini svjetlosti.
+1. Prilagodite razine osvijetljenosti koje otkriva vaš fizički ili virtualni uređaj. U terminalu ćete vidjeti primljene poruke i poslane naredbe. Vidjet ćete i kako se LED uključuje i isključuje ovisno o razini osvijetljenosti.
 
-> 💁 Ovaj kod možete pronaći u mapi [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal).
+> 💁 Ovaj kôd možete pronaći u [code-commands/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-commands/wio-terminal) mapi.
 
-😀 Uspješno ste programirali svoj uređaj da odgovara na naredbe s MQTT brokera.
+😀 Uspješno ste programirali uređaj da reagira na naredbe MQTT brokera.
 
 ---
 
-**Odricanje od odgovornosti**:  
-Ovaj dokument je preveden pomoću AI usluge za prevođenje [Co-op Translator](https://github.com/Azure/co-op-translator). Iako nastojimo osigurati točnost, imajte na umu da automatski prijevodi mogu sadržavati pogreške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za kritične informacije preporučuje se profesionalni prijevod od strane ljudskog prevoditelja. Ne preuzimamo odgovornost za bilo kakva pogrešna shvaćanja ili tumačenja koja proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Napomena**:
+Ovaj dokument je preveden korištenjem AI prevoditeljskog servisa [Co-op Translator](https://github.com/Azure/co-op-translator). Iako težimo točnosti, imajte na umu da automatski prijevodi mogu sadržavati greške ili netočnosti. Izvorni dokument na izvornom jeziku treba smatrati autoritativnim izvorom. Za važne informacije preporuča se profesionalni ljudski prijevod. Nismo odgovorni za bilo kakva nesporazumevanja ili pogrešne interpretacije koje proizlaze iz korištenja ovog prijevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

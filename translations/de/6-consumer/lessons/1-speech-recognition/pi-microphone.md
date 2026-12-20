@@ -1,58 +1,58 @@
-# Konfigurieren Sie Ihr Mikrofon und Ihre Lautsprecher - Raspberry Pi
+# Mikrofon und Lautsprecher konfigurieren – Raspberry Pi
 
-In diesem Teil der Lektion fügen Sie ein Mikrofon und Lautsprecher zu Ihrem Raspberry Pi hinzu.
+In diesem Teil der Lektion fügst du deinem Raspberry Pi ein Mikrofon und Lautsprecher hinzu.
 
 ## Hardware
 
 Der Raspberry Pi benötigt ein Mikrofon.
 
-Der Pi hat kein eingebautes Mikrofon, daher müssen Sie ein externes Mikrofon hinzufügen. Es gibt mehrere Möglichkeiten, dies zu tun:
+Der Pi hat kein eingebautes Mikrofon. Du musst ein externes Mikrofon anschließen. Dafür gibt es mehrere Möglichkeiten:
 
 * USB-Mikrofon
 * USB-Headset
-* USB-All-in-One-Freisprecheinrichtung
-* USB-Audioadapter und Mikrofon mit 3,5-mm-Klinkenanschluss
+* USB-Konferenzlautsprecher
+* USB-Audioadapter und Mikrofon mit 3,5-mm-Klinkenstecker
 * [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html)
 
-> 💁 Bluetooth-Mikrofone werden nicht alle vom Raspberry Pi unterstützt. Wenn Sie ein Bluetooth-Mikrofon oder -Headset haben, können Probleme beim Koppeln oder Erfassen von Audio auftreten.
+> 💁 Bluetooth-Mikrofone werden nicht alle vom Raspberry Pi unterstützt. Wenn du also ein Bluetooth-Mikrofon oder -Headset hast, kann es zu Problemen beim Koppeln oder Aufnehmen von Audio kommen.
 
-Raspberry Pis verfügen über einen 3,5-mm-Kopfhöreranschluss. Sie können diesen verwenden, um Kopfhörer, ein Headset oder einen Lautsprecher anzuschließen. Alternativ können Sie Lautsprecher hinzufügen über:
+Raspberry Pis haben eine 3,5-mm-Kopfhörerbuchse. Daran kannst du Kopfhörer, ein Headset oder einen Lautsprecher anschließen. Außerdem kannst du Lautsprecher auf folgende Weise anschließen:
 
 * HDMI-Audio über einen Monitor oder Fernseher
 * USB-Lautsprecher
 * USB-Headset
-* USB-All-in-One-Freisprecheinrichtung
-* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) mit einem angeschlossenen Lautsprecher, entweder über den 3,5-mm-Klinkenanschluss oder den JST-Port
+* USB-Konferenzlautsprecher
+* [ReSpeaker 2-Mics Pi HAT](https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html) mit einem angeschlossenen Lautsprecher, entweder an der 3,5-mm-Buchse oder am JST-Anschluss
 
 ## Mikrofon und Lautsprecher anschließen und konfigurieren
 
 Das Mikrofon und die Lautsprecher müssen angeschlossen und konfiguriert werden.
 
-### Aufgabe - Mikrofon anschließen und konfigurieren
+### Aufgabe – Mikrofon anschließen und konfigurieren
 
-1. Schließen Sie das Mikrofon mit der entsprechenden Methode an. Zum Beispiel über einen der USB-Anschlüsse.
+1. Schließe das Mikrofon mit der passenden Methode an. Verbinde es beispielsweise mit einem der USB-Anschlüsse.
 
-1. Wenn Sie das ReSpeaker 2-Mics Pi HAT verwenden, können Sie die Grove-Basisplatine entfernen und das ReSpeaker-HAT an deren Stelle einsetzen.
+1. Wenn du den ReSpeaker 2-Mics Pi HAT verwendest, kannst du den Grove Base Hat entfernen und stattdessen den ReSpeaker Hat einsetzen.
 
-    ![Ein Raspberry Pi mit einem ReSpeaker-HAT](../../../../../translated_images/de/pi-respeaker-hat.f00fabe7dd039a93.webp)
+    ![Ein Raspberry Pi mit einem ReSpeaker Hat](../../../../../translated_images/de/pi-respeaker-hat.f00fabe7dd039a93.webp)
 
-    Später in dieser Lektion benötigen Sie einen Grove-Button, aber einer ist bereits in diesem HAT integriert, sodass die Grove-Basisplatine nicht erforderlich ist.
+    Du benötigst später in dieser Lektion eine Grove-Taste. In diesem Hat ist jedoch bereits eine eingebaut, daher wird der Grove Base Hat nicht benötigt.
 
-    Sobald das HAT angebracht ist, müssen Sie einige Treiber installieren. Lesen Sie die [Seeed-Anleitung für den Einstieg](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) für Anweisungen zur Treiberinstallation.
+    Sobald der Hat eingesetzt ist, musst du einige Treiber installieren. Beachte die [Seeed-Einstiegsanleitung](https://wiki.seeedstudio.com/ReSpeaker_2_Mics_Pi_HAT_Raspberry/#getting-started) für Anweisungen zur Treiberinstallation.
 
-    > ⚠️ Die Anleitung verwendet `git`, um ein Repository zu klonen. Falls `git` nicht auf Ihrem Pi installiert ist, können Sie es mit folgendem Befehl installieren:
+    > ⚠️ In der Anleitung wird `git` verwendet, um ein Repository zu klonen. Wenn `git` nicht auf deinem Pi installiert ist, kannst du es mit folgendem Befehl installieren:
     >
     > ```sh
     > sudo apt install git --yes
     > ```
 
-1. Führen Sie den folgenden Befehl in Ihrem Terminal aus, entweder direkt auf dem Pi oder über eine Remote-SSH-Sitzung mit VS Code, um Informationen über das angeschlossene Mikrofon zu sehen:
+1. Führe den folgenden Befehl in deinem Terminal aus – entweder direkt auf dem Pi oder über VS Code mit einer Remote-SSH-Sitzung –, um Informationen zum angeschlossenen Mikrofon anzuzeigen:
 
     ```sh
     arecord -l
     ```
 
-    Sie sehen eine Liste der angeschlossenen Mikrofone. Diese könnte etwa so aussehen:
+    Es wird eine Liste der angeschlossenen Mikrofone angezeigt. Sie sieht etwa so aus:
 
     ```output
     pi@raspberrypi:~ $ arecord -l
@@ -62,21 +62,21 @@ Das Mikrofon und die Lautsprecher müssen angeschlossen und konfiguriert werden.
       Subdevice #0: subdevice #0
     ```
 
-    Wenn Sie nur ein Mikrofon haben, sollte nur ein Eintrag angezeigt werden. Die Konfiguration von Mikrofonen kann unter Linux kompliziert sein, daher ist es am einfachsten, nur ein Mikrofon zu verwenden und andere zu entfernen.
+    Wenn du nur ein Mikrofon angeschlossen hast, sollte nur ein Eintrag angezeigt werden. Die Konfiguration von Mikrofonen kann unter Linux knifflig sein. Daher ist es am einfachsten, nur ein Mikrofon zu verwenden und alle anderen abzuziehen.
 
-    Notieren Sie sich die Kartennummer, da Sie diese später benötigen. Im obigen Beispiel ist die Kartennummer 1.
+    Note down the card number, as you will need this later. In the output above the card number is 1.
 
-### Aufgabe - Lautsprecher anschließen und konfigurieren
+### Aufgabe – Lautsprecher anschließen und konfigurieren
 
-1. Schließen Sie die Lautsprecher mit der entsprechenden Methode an.
+1. Schließe die Lautsprecher mit der passenden Methode an.
 
-1. Führen Sie den folgenden Befehl in Ihrem Terminal aus, entweder direkt auf dem Pi oder über eine Remote-SSH-Sitzung mit VS Code, um Informationen über die angeschlossenen Lautsprecher zu sehen:
+1. Führe den folgenden Befehl in deinem Terminal aus – entweder direkt auf dem Pi oder über VS Code mit einer Remote-SSH-Sitzung –, um Informationen zu den angeschlossenen Lautsprechern anzuzeigen:
 
     ```sh
     aplay -l
     ```
 
-    Sie sehen eine Liste der angeschlossenen Lautsprecher. Diese könnte etwa so aussehen:
+    Es wird eine Liste der angeschlossenen Lautsprecher angezeigt. Sie sieht etwa so aus:
 
     ```output
     pi@raspberrypi:~ $ aplay -l
@@ -96,51 +96,55 @@ Das Mikrofon und die Lautsprecher müssen angeschlossen und konfiguriert werden.
       Subdevice #0: subdevice #0
     ```
 
-    Sie werden immer `card 0: Headphones` sehen, da dies der eingebaute Kopfhöreranschluss ist. Wenn Sie zusätzliche Lautsprecher, wie z. B. einen USB-Lautsprecher, hinzugefügt haben, wird dieser ebenfalls angezeigt.
+    Du wirst immer `card 0: Headphones` sehen, da dies die eingebaute Kopfhörerbuchse ist. Wenn du weitere Lautsprecher angeschlossen hast, beispielsweise einen USB-Lautsprecher, wird dieser ebenfalls aufgeführt.
 
-1. Wenn Sie einen zusätzlichen Lautsprecher verwenden und nicht einen Lautsprecher oder Kopfhörer, die mit dem eingebauten Kopfhöreranschluss verbunden sind, müssen Sie diesen als Standard konfigurieren. Führen Sie dazu den folgenden Befehl aus:
+1. Wenn du einen zusätzlichen Lautsprecher verwendest und keinen Lautsprecher oder Kopfhörer an der eingebauten Kopfhörerbuchse angeschlossen hast, musst du ihn als Standardgerät konfigurieren. Führe dazu folgenden Befehl aus:
 
     ```sh
     sudo nano /usr/share/alsa/alsa.conf
     ```
 
-    Dadurch wird eine Konfigurationsdatei in `nano`, einem terminalbasierten Texteditor, geöffnet. Scrollen Sie mit den Pfeiltasten Ihrer Tastatur nach unten, bis Sie die folgende Zeile finden:
+    Dadurch wird eine Konfigurationsdatei in `nano`geöffnet, einem textbasierten Terminal-Editor. Scrolle mit den Pfeiltasten auf deiner Tastatur nach unten, bis du die folgende Zeile findest:
 
     ```output
     defaults.pcm.card 0
     ```
 
-    Ändern Sie den Wert von `0` auf die Kartennummer der Karte, die Sie aus der Liste des Befehls `aplay -l` verwenden möchten. Im obigen Beispiel gibt es eine zweite Soundkarte namens `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`, die Karte 1 verwendet. Um diese zu verwenden, würde ich die Zeile wie folgt aktualisieren:
+    Ändere den Wert von `0` in die Kartennummer der Karte, die du aus der Liste der Ausgabe des Aufrufs von `aplay -l`verwenden möchtest. In der obigen Ausgabe gibt es beispielsweise eine zweite Soundkarte mit dem Namen `card 1: M0 [eMeet M0], device 0: USB Audio [USB Audio]`und der Kartennummer 1. Um diese zu verwenden, würde ich die Zeile wie folgt ändern:
 
     ```output
     defaults.pcm.card 1
     ```
 
-    Setzen Sie diesen Wert auf die entsprechende Kartennummer. Sie können mit den Pfeiltasten Ihrer Tastatur zur Nummer navigieren, dann die alte Nummer löschen und die neue wie gewohnt eingeben.
+    Setze diesen Wert auf die passende Kartennummer. Mit den Pfeiltasten kannst du zur Zahl navigieren. Lösche dann die vorhandene Zahl und gib wie gewohnt die neue ein, wenn du Textdateien bearbeitest.
 
-1. Speichern Sie die Änderungen und schließen Sie die Datei, indem Sie `Ctrl+x` drücken. Drücken Sie `y`, um die Datei zu speichern, und anschließend `Return`, um den Dateinamen auszuwählen.
+1. Speichere die Änderungen und schließe die Datei, indem du `Ctrl+x`drückst. Drücke `y` um die Datei zu speichern, und dann `return` um den Dateinamen auszuwählen.
 
-### Aufgabe - Mikrofon und Lautsprecher testen
+### Aufgabe – Mikrofon und Lautsprecher testen
 
-1. Führen Sie den folgenden Befehl aus, um 5 Sekunden Audio über das Mikrofon aufzunehmen:
+1. Führe den folgenden Befehl aus, um 5 Sekunden lang Audio über das Mikrofon aufzunehmen:
 
     ```sh
     arecord --format=S16_LE --duration=5 --rate=16000 --file-type=wav out.wav
     ```
 
-    Während dieser Befehl ausgeführt wird, machen Sie Geräusche in das Mikrofon, z. B. sprechen, singen, Beatboxen, ein Instrument spielen oder was Ihnen sonst einfällt.
+    Während der Befehl ausgeführt wird, mach Geräusche ins Mikrofon, zum Beispiel indem du sprichst, singst, Beatbox machst, ein Instrument spielst oder was dir sonst einfällt.
 
-1. Nach 5 Sekunden stoppt die Aufnahme. Führen Sie den folgenden Befehl aus, um die Audioaufnahme abzuspielen:
+1. Nach 5 Sekunden wird die Aufnahme beendet. Führe den folgenden Befehl aus, um die Aufnahme abzuspielen:
 
     ```sh
     aplay --format=S16_LE --rate=16000 out.wav
     ```
 
-    Sie hören die Audioaufnahme über die Lautsprecher. Passen Sie die Lautstärke der Lautsprecher nach Bedarf an.
+    Du hörst die Audioaufnahme über die Lautsprecher. Passe die Ausgabelautstärke der Lautsprecher bei Bedarf an.
 
-1. Wenn Sie die Lautstärke des eingebauten Mikrofonanschlusses oder die Verstärkung des Mikrofons anpassen müssen, können Sie das Dienstprogramm `alsamixer` verwenden. Weitere Informationen zu diesem Dienstprogramm finden Sie auf der [Linux alsamixer Man-Seite](https://linux.die.net/man/1/alsamixer).
+1. Wenn du die Lautstärke des eingebauten Mikrofonanschlusses anpassen oder die Verstärkung des Mikrofons ändern möchtest, kannst du das Dienstprogramm `alsamixer` verwenden. Weitere Informationen zu diesem Dienstprogramm findest du auf der [Linux-alsamixer-Manpage](https://linux.die.net/man/1/alsamixer)
 
-1. Wenn beim Abspielen der Audioaufnahme Fehler auftreten, überprüfen Sie die Karte, die Sie als `defaults.pcm.card` in der Datei `alsa.conf` festgelegt haben.
+1. Wenn beim Abspielen der Audioaufnahme Fehler auftreten, überprüfe die Karte, die du als `defaults.pcm.card` in der `alsa.conf` Datei festgelegt hast.
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

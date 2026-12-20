@@ -1,113 +1,113 @@
-# Lagre lokasjonsdata
+# Lagre posisjonsdata
 
-![En sketchnote-oversikt over denne leksjonen](../../../../../translated_images/no/lesson-12.ca7f53039712a3ec.webp)
+![En oversikt over denne leksjonen i skissenotatform](../../../../../translated_images/no/lesson-12.ca7f53039712a3ec.webp)
 
-> Sketchnote av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for en større versjon.
+> Skissenotat av [Nitya Narasimhan](https://github.com/nitya). Klikk på bildet for å se en større versjon.
 
-## Quiz før leksjonen
+## Førleksjonsquiz
 
-[Quiz før leksjonen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
+[Førleksjonsquiz](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/23)
 
 ## Introduksjon
 
-I forrige leksjon lærte du hvordan du bruker en GPS-sensor for å fange opp lokasjonsdata. For å bruke denne dataen til å visualisere lokasjonen til en lastebil med mat og dens reise, må dataen sendes til en IoT-tjeneste i skyen og deretter lagres et sted.
+I forrige leksjon lærte du hvordan du bruker en GPS-sensor til å samle inn posisjonsdata. For å bruke disse dataene til å visualisere hvor en lastebil lastet med mat befinner seg, og hvilken rute den kjører, må dataene sendes til en IoT-tjeneste i skyen og deretter lagres et sted.
 
-I denne leksjonen vil du lære om de forskjellige måtene å lagre IoT-data på, og hvordan du kan lagre data fra din IoT-tjeneste ved hjelp av serverløs kode.
+I denne leksjonen lærer du om de ulike måtene å lagre IoT-data på, og hvordan du lagrer data fra IoT-tjenesten ved hjelp av serverløs kode.
 
-I denne leksjonen dekker vi:
+I denne leksjonen skal vi gå gjennom:
 
-* [Strukturert og ustrukturert data](../../../../../3-transport/lessons/2-store-location-data)
-* [Send GPS-data til en IoT Hub](../../../../../3-transport/lessons/2-store-location-data)
-* [Hot, warm og cold paths](../../../../../3-transport/lessons/2-store-location-data)
-* [Håndtere GPS-hendelser med serverløs kode](../../../../../3-transport/lessons/2-store-location-data)
-* [Azure Storage Accounts](../../../../../3-transport/lessons/2-store-location-data)
-* [Koble serverløs kode til lagring](../../../../../3-transport/lessons/2-store-location-data)
+* [Strukturerte og ustrukturerte data](#structured-and-unstructured-data)
+* [Send GPS-data til en IoT Hub](#send-gps-data-to-an-iot-hub)
+* [Varme, lunkne og kalde datastrømmer](#hot-warm-and-cold-paths)
+* [Håndter GPS-hendelser ved hjelp av serverløs kode](#handle-gps-events-using-serverless-code)
+* [Azure Storage-kontoer](#azure-storage-accounts)
+* [Koble serverløs kode til lagring](#connect-your-serverless-code-to-storage)
 
-## Strukturert og ustrukturert data
+## Strukturerte og ustrukturerte data
 
-Datasystemer håndterer data, og denne dataen kommer i mange forskjellige former og størrelser. Den kan variere fra enkeltstående tall, til store mengder tekst, til videoer og bilder, og til IoT-data. Data kan vanligvis deles inn i to kategorier - *strukturert* data og *ustrukturert* data.
+Datasystemer håndterer data, og data finnes i mange ulike former og størrelser. Det kan dreie seg om alt fra enkelttall til store mengder tekst, videoer og bilder, og IoT-data. Data kan vanligvis deles inn i én av to kategorier – *strukturerte* data og *ustrukturerte* data.
 
-* **Strukturert data** er data med en veldefinert, rigid struktur som ikke endrer seg og vanligvis kan kartlegges til tabeller med relasjoner. Et eksempel er en persons detaljer, inkludert navn, fødselsdato og adresse.
+* **Strukturerte data** er data med en veldefinert, fast struktur som ikke endres, og som vanligvis tilsvarer datatabeller med relasjoner. Et eksempel er personopplysninger, som navn, fødselsdato og adresse.
 
-* **Ustrukturert data** er data uten en veldefinert, rigid struktur, inkludert data som kan endre struktur ofte. Et eksempel er dokumenter som skriftlige dokumenter eller regneark.
+* **Ustrukturerte data** er data uten en veldefinert, fast struktur, inkludert data som ofte kan endre struktur. Et eksempel er dokumenter, for eksempel tekstdokumenter eller regneark.
 
-✅ Gjør litt research: Kan du komme på noen andre eksempler på strukturert og ustrukturert data?
+✅ Gjør litt research: Kommer du på andre eksempler på strukturerte og ustrukturerte data?
 
-> 💁 Det finnes også semi-strukturert data som er strukturert, men som ikke passer inn i faste datatabeller.
+> 💁 Det finnes også semistrukturerte data, som har en struktur, men som ikke passer inn i faste datatabeller
 
-IoT-data regnes vanligvis som ustrukturert data.
+IoT-data regnes vanligvis som ustrukturerte data.
 
-Tenk deg at du legger til IoT-enheter i en flåte av kjøretøy for en stor kommersiell gård. Du kan ønske å bruke forskjellige enheter for forskjellige typer kjøretøy. For eksempel:
+Tenk deg at du installerer IoT-enheter i en flåte av kjøretøy på en stor kommersiell gård. Du vil kanskje bruke ulike enheter for ulike kjøretøytyper. For eksempel:
 
-* For gårdskjøretøy som traktorer vil du ha GPS-data for å sikre at de arbeider på de riktige jordene.
-* For lastebiler som transporterer mat til lager vil du ha GPS-data samt hastighets- og akselerasjonsdata for å sikre at sjåføren kjører trygt, og sjåføridentitet og start/stopp-data for å sikre samsvar med lokale lover om arbeidstider.
-* For kjølebiler vil du også ha temperaturdata for å sikre at maten ikke blir for varm eller kald og ødelegges under transport.
+* For gårdskjøretøy som traktorer vil du ha GPS-data for å sikre at de arbeider på de riktige jordene
+* For lastebiler som frakter mat til lagerbygninger vil du ha GPS-data samt data om hastighet og akselerasjon, slik at du kan forsikre deg om at sjåføren kjører trygt, i tillegg til identifikasjon av kjøring og start-/stoppdata for å sikre at kjøringen følger lokale lover om arbeidstid
+* For kjølebiler vil du også ha temperaturdata for å sikre at maten ikke blir for varm eller kald og blir ødelagt under transport
 
-Denne dataen kan endre seg konstant. For eksempel, hvis IoT-enheten er i førerhuset på en lastebil, kan dataen den sender endre seg når tilhengeren byttes, for eksempel ved kun å sende temperaturdata når en kjøletilhenger brukes.
+Disse dataene kan endres hele tiden. Hvis IoT-enheten for eksempel befinner seg i førerhuset på en lastebil, kan dataene den sender endres når tilhengeren byttes ut. Den kan for eksempel bare sende temperaturdata når en kjøletilhenger brukes.
 
-✅ Hvilken annen IoT-data kan fanges opp? Tenk på hvilke typer last lastebiler kan frakte, samt vedlikeholdsdata.
+✅ Hvilke andre IoT-data kan samles inn? Tenk på hva slags last lastebiler kan frakte, samt vedlikeholdsdata.
 
-Denne dataen varierer fra kjøretøy til kjøretøy, men alt sendes til den samme IoT-tjenesten for behandling. IoT-tjenesten må kunne behandle denne ustrukturerte dataen, lagre den på en måte som gjør det mulig å søke eller analysere, men som fungerer med forskjellige strukturer for denne dataen.
+Disse dataene varierer fra kjøretøy til kjøretøy, men alle sendes til den samme IoT-tjenesten for behandling. IoT-tjenesten må kunne behandle disse ustrukturerte dataene og lagre dem på en måte som gjør det mulig å søke i eller analysere dem, samtidig som den håndterer ulike datastrukturer.
 
-### SQL vs NoSQL lagring
+### SQL- kontra NoSQL-lagring
 
-Databaser er tjenester som lar deg lagre og søke i data. Databaser kommer i to typer - SQL og NoSQL.
+Databaser er tjenester som lar deg lagre og spørre etter data. Databaser finnes i to typer – SQL og NoSQL
 
 #### SQL-databaser
 
-De første databasene var Relational Database Management Systems (RDBMS), eller relasjonsdatabaser. Disse er også kjent som SQL-databaser etter Structured Query Language (SQL) som brukes til å legge til, fjerne, oppdatere eller søke i data. Disse databasene består av et skjema - et veldefinert sett med datatabeller, likt et regneark. Hver tabell har flere navngitte kolonner. Når du legger inn data, legger du til en rad i tabellen, og setter verdier inn i hver av kolonnene. Dette holder dataen i en veldig rigid struktur - selv om du kan la kolonner stå tomme, må du legge til en ny kolonne i databasen og fylle verdier for eksisterende rader hvis du vil legge til en ny kolonne. Disse databasene er relasjonelle - i den forstand at én tabell kan ha en relasjon til en annen.
+De første databasene var relasjonelle databaseadministrasjonssystemer (RDBMS), eller relasjonsdatabaser. Disse kalles også SQL-databaser, etter Structured Query Language (SQL) som brukes til å samhandle med dem for å legge til, fjerne, oppdatere eller spørre etter data. Disse databasene består av et skjema – et veldefinert sett med datatabeller, omtrent som et regneark. Hver tabell har flere navngitte kolonner. Når du setter inn data, legger du til en rad i tabellen og fyller inn verdier i kolonnene. Dette holder dataene i en svært fast struktur – selv om du kan la kolonner stå tomme, må du gjøre endringen i databasen hvis du vil legge til en ny kolonne, og fylle inn verdier for de eksisterende radene. Disse databasene er relasjonelle, ved at én tabell kan ha en relasjon til en annen.
 
-![En relasjonsdatabase med ID-en fra User-tabellen som relaterer til user ID-kolonnen i purchases-tabellen, og ID-en fra products-tabellen som relaterer til product ID i purchases-tabellen](../../../../../translated_images/no/sql-database.be160f12bfccefd3.webp)
+![En relasjonsdatabase der ID-en i tabellen Users er knyttet til kolonnen med bruker-ID i tabellen purchases, og ID-en i tabellen products er knyttet til produkt-ID-en i tabellen purchases](../../../../../translated_images/no/sql-database.be160f12bfccefd3.webp)
 
-For eksempel, hvis du lagrer en brukers personlige detaljer i en tabell, vil du ha en slags intern unik ID per bruker som brukes i en rad i en tabell som inneholder brukerens navn og adresse. Hvis du deretter vil lagre andre detaljer om den brukeren, som deres kjøp, i en annen tabell, vil du ha én kolonne i den nye tabellen for brukerens ID. Når du ser opp en bruker, kan du bruke deres ID for å hente deres personlige detaljer fra én tabell, og deres kjøp fra en annen.
+Hvis du for eksempel lagrer personopplysninger om brukere i en tabell, vil hver bruker ha en unik intern ID som brukes i en rad i en tabell med brukerens navn og adresse. Hvis du deretter vil lagre andre opplysninger om brukeren, for eksempel kjøpene deres, i en annen tabell, vil du ha én kolonne i den nye tabellen for brukerens ID. Når du slår opp en bruker, kan du bruke ID-en til å hente personopplysningene fra én tabell og kjøpene fra en annen.
 
-SQL-databaser er ideelle for å lagre strukturert data, og for når du vil sikre at dataen samsvarer med skjemaet ditt.
+SQL-databaser er ideelle for lagring av strukturerte data, og når du vil forsikre deg om at dataene samsvarer med skjemaet ditt.
 
-✅ Hvis du ikke har brukt SQL før, ta et øyeblikk til å lese om det på [SQL-siden på Wikipedia](https://wikipedia.org/wiki/SQL).
+✅ Hvis du ikke har brukt SQL før, kan du bruke litt tid på å lese om det på [Wikipedia-siden om SQL](https://wikipedia.org/wiki/SQL).
 
 Noen kjente SQL-databaser er Microsoft SQL Server, MySQL og PostgreSQL.
 
-✅ Gjør litt research: Les om noen av disse SQL-databasene og deres funksjoner.
+✅ Gjør litt research: Les om noen av disse SQL-databasene og hva de kan gjøre.
 
-#### NoSQL-databaser
+#### NoSQL-database
 
-NoSQL-databaser kalles NoSQL fordi de ikke har den samme rigide strukturen som SQL-databaser. De er også kjent som dokumentdatabaser fordi de kan lagre ustrukturert data som dokumenter.
+NoSQL-databaser kalles NoSQL fordi de ikke har den samme faste strukturen som SQL-databaser. De kalles også dokumentdatabaser, fordi de kan lagre ustrukturerte data, for eksempel dokumenter.
 
-> 💁 Til tross for navnet, lar noen NoSQL-databaser deg bruke SQL for å søke i dataen.
+> 💁 Til tross for navnet lar enkelte NoSQL-databaser deg bruke SQL til å spørre etter data.
 
 ![Dokumenter i mapper i en NoSQL-database](../../../../../translated_images/no/noqsl-database.62d24ccf5b73f60d.webp)
 
-NoSQL-databaser har ikke et forhåndsdefinert skjema som begrenser hvordan data lagres. I stedet kan du sette inn hvilken som helst ustrukturert data, vanligvis ved hjelp av JSON-dokumenter. Disse dokumentene kan organiseres i mapper, lik filer på datamaskinen din. Hvert dokument kan ha forskjellige felt fra andre dokumenter - for eksempel hvis du lagrer IoT-data fra gårdskjøretøyene dine, kan noen ha felt for akselerometer- og hastighetsdata, mens andre kan ha felt for temperaturen i tilhengeren. Hvis du skulle legge til en ny type lastebil, for eksempel en med innebygde vekter for å spore vekten av fraktet mat, kan IoT-enheten din legge til dette nye feltet, og det kan lagres uten endringer i databasen.
+NoSQL-databaser har ikke et forhåndsdefinert skjema som begrenser hvordan data lagres. I stedet kan du sette inn ustrukturerte data, vanligvis ved hjelp av JSON-dokumenter. Disse dokumentene kan organiseres i mapper, omtrent som filer på datamaskinen din. Hvert dokument kan ha andre felt enn de øvrige dokumentene. Hvis du for eksempel lagrer IoT-data fra gårdskjøretøyene dine, kan noen dokumenter ha felt for akselerometer- og hastighetsdata, mens andre kan ha felt for temperaturen i tilhengeren. Hvis du legger til en ny lastebiltype, for eksempel en med innebygde vekter for å følge med på vekten av produktene den frakter, kan IoT-enheten legge til dette nye feltet, og det kan lagres uten at databasen må endres.
 
-Noen kjente NoSQL-databaser inkluderer Azure CosmosDB, MongoDB og CouchDB.
+Noen kjente NoSQL-databaser er Azure CosmosDB, MongoDB og CouchDB.
 
-✅ Gjør litt research: Les om noen av disse NoSQL-databasene og deres funksjoner.
+✅ Gjør litt research: Les om noen av disse NoSQL-databasene og hva de kan gjøre.
 
-I denne leksjonen vil du bruke NoSQL-lagring for å lagre IoT-data.
+I denne leksjonen skal du bruke NoSQL-lagring til å lagre IoT-data.
 
 ## Send GPS-data til en IoT Hub
 
-I forrige leksjon fanget du GPS-data fra en GPS-sensor koblet til din IoT-enhet. For å lagre denne IoT-dataen i skyen, må du sende den til en IoT-tjeneste. Nok en gang vil du bruke Azure IoT Hub, den samme IoT-sky-tjenesten du brukte i det forrige prosjektet.
+I forrige leksjon samlet du inn GPS-data fra en GPS-sensor som var koblet til IoT-enheten din. For å lagre disse IoT-dataene i skyen må du sende dem til en IoT-tjeneste. Nok en gang skal du bruke Azure IoT Hub, den samme IoT-skytjenesten som du brukte i det forrige prosjektet.
 
 ![Sender GPS-telemetri fra en IoT-enhet til IoT Hub](../../../../../translated_images/no/gps-telemetry-iot-hub.8115335d51cd2c12.webp)
 
-### Oppgave - send GPS-data til en IoT Hub
+### Oppgave – send GPS-data til en IoT Hub
 
-1. Opprett en ny IoT Hub ved hjelp av gratisnivået.
+1. Opprett en ny IoT Hub med gratisnivået.
 
-    > ⚠️ Du kan referere til [instruksjonene for å opprette en IoT Hub fra prosjekt 2, leksjon 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) hvis nødvendig.
+    > ⚠️ Du kan se i [instruksjonene for å opprette en IoT Hub fra prosjekt 2, leksjon 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#create-an-iot-service-in-the-cloud) hvis du trenger det.
 
-    Husk å opprette en ny ressursgruppe. Navngi den nye ressursgruppen `gps-sensor`, og den nye IoT Hub et unikt navn basert på `gps-sensor`, for eksempel `gps-sensor-<ditt navn>`.
+    Husk å opprette en ny ressursgruppe. Gi den nye ressursgruppen navnet `gps-sensor`, og gi den nye IoT Hub et unikt navn basert på `gps-sensor`, for eksempel `gps-sensor-<your name>`.
 
-    > 💁 Hvis du fortsatt har din IoT Hub fra det forrige prosjektet, kan du gjenbruke den. Husk å bruke navnet på denne IoT Hub og ressursgruppen den er i når du oppretter andre tjenester.
+    > 💁 Hvis du fortsatt har IoT Hub-en fra det forrige prosjektet, kan du bruke den på nytt. Husk å bruke navnet på denne IoT Hub-en og ressursgruppen den tilhører når du oppretter andre tjenester.
 
-1. Legg til en ny enhet i IoT Hub. Kall denne enheten `gps-sensor`. Ta tak i tilkoblingsstrengen for enheten.
+1. Legg til en ny enhet i IoT Hub. Kall enheten `gps-sensor`. Hent tilkoblingsstrengen for enheten.
 
-1. Oppdater enhetskoden din for å sende GPS-data til den nye IoT Hub ved hjelp av tilkoblingsstrengen fra forrige steg.
+1. Oppdater enhetskoden slik at GPS-dataene sendes til den nye IoT Hub-en ved hjelp av enhetens tilkoblingsstreng fra forrige trinn.
 
-    > ⚠️ Du kan referere til [instruksjonene for å koble enheten din til IoT fra prosjekt 2, leksjon 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) hvis nødvendig.
+    > ⚠️ Du kan se i [instruksjonene for å koble enheten til en IoT fra prosjekt 2, leksjon 4](../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/README.md#connect-your-device-to-the-iot-service) hvis du trenger det.
 
-1. Når du sender GPS-data, gjør det som JSON i følgende format:
+1. Når du sender GPS-dataene, skal de være i JSON-format som følger:
 
     ```json
     {
@@ -119,9 +119,9 @@ I forrige leksjon fanget du GPS-data fra en GPS-sensor koblet til din IoT-enhet.
     }
     ```
 
-1. Send GPS-data hvert minutt slik at du ikke bruker opp din daglige meldingskvote.
+1. Send GPS-data hvert minutt, slik at du ikke bruker opp den daglige meldingskvoten.
 
-Hvis du bruker Wio Terminal, husk å legge til alle nødvendige biblioteker og sette tiden ved hjelp av en NTP-server. Koden din må også sikre at den har lest all data fra seriellporten før den sender GPS-lokasjonen, ved å bruke eksisterende kode fra forrige leksjon. Bruk følgende kode for å konstruere JSON-dokumentet:
+Hvis du bruker Wio Terminal, må du huske å legge til alle nødvendige biblioteker og stille klokken ved hjelp av en NTP-server. Koden må også sørge for at alle dataene fra den serielle porten er lest før GPS-posisjonen sendes, ved hjelp av den eksisterende koden fra forrige leksjon. Bruk følgende kode til å konstruere JSON-dokumentet:
 
 ```cpp
 DynamicJsonDocument doc(1024);
@@ -129,9 +129,9 @@ doc["gps"]["lat"] = gps.location.lat();
 doc["gps"]["lon"] = gps.location.lng();
 ```
 
-Hvis du bruker en virtuell IoT-enhet, husk å installere alle nødvendige biblioteker ved hjelp av et virtuelt miljø.
+Hvis du bruker en virtuell IoT-enhet, må du huske å installere alle nødvendige biblioteker ved hjelp av et virtuelt miljø.
 
-For både Raspberry Pi og virtuell IoT-enhet, bruk eksisterende kode fra forrige leksjon for å hente bredde- og lengdegradverdier, og send dem i riktig JSON-format med følgende kode:
+For både Raspberry Pi og den virtuelle IoT-enheten skal du bruke den eksisterende koden fra forrige leksjon til å hente bredde- og lengdegrad, og deretter sende dem i riktig JSON-format med følgende kode:
 
 ```python
 message_json = { "gps" : { "lat":lat, "lon":lon } }
@@ -139,102 +139,104 @@ print("Sending telemetry", message_json)
 message = Message(json.dumps(message_json))
 ```
 
-> 💁 Du finner denne koden i [code/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [code/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) eller [code/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device)-mappen.
+> 💁 Du finner denne koden i mappen [kode/wio-terminal](../../../../../3-transport/lessons/2-store-location-data/code/wio-terminal), [kode/pi](../../../../../3-transport/lessons/2-store-location-data/code/pi) eller [kode/virtual-device](../../../../../3-transport/lessons/2-store-location-data/code/virtual-device) .
 
-Kjør enhetskoden din og sørg for at meldinger flyter inn i IoT Hub ved hjelp av `az iot hub monitor-events` CLI-kommandoen.
+Kjør enhetskoden og kontroller at meldinger sendes til IoT Hub ved hjelp av `az iot hub monitor-events` CLI-kommandoen.
 
-## Hot, warm og cold paths
+## Varme, lunkne og kalde datastrømmer
 
-Data som flyter fra en IoT-enhet til skyen behandles ikke alltid i sanntid. Noen data trenger sanntidsbehandling, andre data kan behandles kort tid senere, og andre data kan behandles mye senere. Flyten av data til forskjellige tjenester som behandler dataen på forskjellige tidspunkter refereres til som hot, warm og cold paths.
+Data som sendes fra en IoT-enhet til skyen, behandles ikke alltid i sanntid. Noen data må behandles i sanntid, andre data kan behandles litt senere, og andre igjen kan behandles mye senere. Dataflyten til ulike tjenester som behandler dataene på ulike tidspunkter, omtales som varme, lunkne og kalde datastrømmer.
 
-### Hot path
+### Varm datastrøm
 
-Hot path refererer til data som må behandles i sanntid eller nesten sanntid. Du vil bruke hot path-data for varsler, som å få beskjed om at et kjøretøy nærmer seg et lager, eller at temperaturen i en kjølebil er for høy.
+Den varme datastrømmen viser til data som må behandles i sanntid eller nesten i sanntid. Du bruker data fra den varme datastrømmen til varsler, for eksempel varsler om at et kjøretøy nærmer seg et depot, eller om at temperaturen i en kjølebil er for høy.
 
-For å bruke hot path-data, vil koden din reagere på hendelser så snart de mottas av sky-tjenestene dine.
+For å bruke data fra den varme datastrømmen reagerer koden din på hendelser så snart de mottas av skytjenestene.
 
-### Warm path
+### Lunken datastrøm
 
-Warm path refererer til data som kan behandles kort tid etter at den er mottatt, for eksempel for rapportering eller kortsiktig analyse. Du vil bruke warm path-data for daglige rapporter om kjøretøymileage, ved å bruke data samlet inn dagen før.
+Den lunkne datastrømmen viser til data som kan behandles en stund etter at de er mottatt, for eksempel til rapportering eller kortsiktig analyse. Du bruker data fra den lunkne datastrømmen til daglige rapporter om kjøretøykilometer, basert på data som ble samlet inn dagen før.
 
-Warm path-data lagres når den mottas av sky-tjenesten i en form for lagring som kan nås raskt.
+Data fra den lunkne datastrømmen lagres i en eller annen form for lagring som kan åpnes raskt, etter at skytjenesten har mottatt dem.
 
-### Cold path
+### Kald datastrøm
 
-Cold path refererer til historisk data, som lagrer data for langtidsbruk som kan behandles når som helst. For eksempel kan du bruke cold path til å få årlige mileage-rapporter for kjøretøy, eller kjøre analyser på ruter for å finne den mest optimale ruten for å redusere drivstoffkostnader.
+Den kalde datastrømmen viser til historiske data, som lagres på lang sikt og behandles når det er behov for det. Du kan for eksempel bruke den kalde datastrømmen til å hente årlige rapporter over kjøretøykilometer eller analysere ruter for å finne den mest optimale ruten og redusere drivstoffkostnadene.
 
-Cold path-data lagres i datavarehus - databaser designet for å lagre store mengder data som aldri endres og kan søkes raskt og enkelt. Du vil normalt ha en regelmessig jobb i sky-applikasjonen din som kjører på et fast tidspunkt hver dag, uke eller måned for å flytte data fra warm path-lagring til datavarehuset.
+Data fra den kalde datastrømmen lagres i datavarehus – databaser som er laget for å lagre store mengder data som aldri endres, og som raskt og enkelt kan spørres. Vanligvis har du en regelmessig jobb i skyapplikasjonen som kjøres til et fast tidspunkt hver dag, uke eller måned for å flytte data fra lagring for den lunkne datastrømmen til datavarehuset.
 
-✅ Tenk på dataen du har fanget så langt i disse leksjonene. Er det hot, warm eller cold path-data?
+✅ Tenk på dataene du har samlet inn så langt i disse leksjonene. Er de data fra en varm, lunken eller kald datastrøm?
 
-## Håndtere GPS-hendelser med serverløs kode
+## Håndter GPS-hendelser ved hjelp av serverløs kode
 
-Når data flyter inn i din IoT Hub, kan du skrive serverløs kode for å lytte etter hendelser publisert til Event-Hub-kompatible endepunktet. Dette er warm path - denne dataen vil bli lagret og brukt i neste leksjon for rapportering om reisen.
+Når data sendes til IoT Hub, kan du skrive serverløs kode som lytter etter hendelser som publiseres til det Event Hub-kompatible endepunktet. Dette er den lunkne datastrømmen – dataene lagres og brukes i neste leksjon til rapportering om ruten.
 
-![Sender GPS-telemetri fra en IoT-enhet til IoT Hub, deretter til Azure Functions via en event hub trigger](../../../../../translated_images/no/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
+![Sender GPS-telemetri fra en IoT-enhet til IoT Hub og deretter til Azure Functions via en Event Hub-utløser](../../../../../translated_images/no/gps-telemetry-iot-hub-functions.24d3fa5592455e9f.webp)
 
-### Oppgave - håndtere GPS-hendelser med serverløs kode
+### Oppgave – håndter GPS-hendelser ved hjelp av serverløs kode
 
-1. Opprett en Azure Functions-app ved hjelp av Azure Functions CLI. Bruk Python-runtime, og opprett den i en mappe kalt `gps-trigger`, og bruk samme navn for Functions App-prosjektnavnet. Sørg for å opprette et virtuelt miljø for dette.
-> ⚠️ Du kan referere til [instruksjonene for å opprette et Azure Functions-prosjekt fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) hvis nødvendig.
+1. Opprett en Azure Functions-app ved hjelp av Azure Functions CLI. Bruk Python-kjøretidsmiljøet, og opprett appen i en mappe kalt `gps-trigger`, og bruk det samme navnet som prosjektnavn for Functions-appen. Sørg for å opprette et virtuelt miljø som skal brukes til dette.
+
+    > ⚠️ Du kan se i [instruksjonene for å opprette et Azure Functions-prosjekt fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-a-serverless-application) hvis du trenger det.
+
 1. Legg til en IoT Hub-hendelsesutløser som bruker IoT Hubs Event Hub-kompatible endepunkt.
 
-    > ⚠️ Du kan se [instruksjonene for å opprette en IoT Hub-hendelsesutløser fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) hvis nødvendig.
+    > ⚠️ Du kan se i [instruksjonene for å opprette en IoT Hub-hendelsesutløser fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#create-an-iot-hub-event-trigger) hvis du trenger det.
 
-1. Sett inn tilkoblingsstrengen for Event Hub-kompatible endepunkt i filen `local.settings.json`, og bruk nøkkelen for denne oppføringen i filen `function.json`.
+1. Angi tilkoblingsstrengen for det Event Hub-kompatible endepunktet i `local.settings.json` filen, og bruk nøkkelen for denne oppføringen i `function.json` filen.
 
-1. Bruk Azurite-appen som en lokal lagringsemulator.
+1. Bruk Azurite-appen som en lokal lagringsemulator
 
-1. Kjør funksjonsappen din for å sikre at den mottar hendelser fra GPS-enheten din. Sørg for at IoT-enheten din også kjører og sender GPS-data.
+1. Kjør Functions-appen for å kontrollere at den mottar hendelser fra GPS-enheten. Kontroller at IoT-enheten også kjører og sender GPS-data.
 
     ```output
     Python EventHub trigger processed an event: {"gps": {"lat": 47.73481, "lon": -122.25701}}
     ```
 
-## Azure Storage Accounts
+## Azure Storage-kontoer
 
 ![Azure Storage-logoen](../../../../../translated_images/no/azure-storage-logo.605c0f602c640d48.webp)
 
-Azure Storage Accounts er en allsidig lagringstjeneste som kan lagre data på ulike måter. Du kan lagre data som blobber, i køer, i tabeller eller som filer, og alt dette samtidig.
+Azure Storage-kontoer er en lagringstjeneste for generelle formål som kan lagre data på en rekke forskjellige måter. Du kan lagre data som blobber, i køer, i tabeller eller som filer, og alt samtidig.
 
-### Blob-lagring
+### Bloblagring
 
-Ordet *Blob* betyr binære store objekter, men har blitt et begrep for ustrukturert data. Du kan lagre hvilken som helst data i blob-lagring, fra JSON-dokumenter som inneholder IoT-data, til bilde- og filmfiler. Blob-lagring har konseptet *containere*, navngitte "bøtter" der du kan lagre data, lik tabeller i en relasjonsdatabase. Disse containerne kan ha én eller flere mapper for å lagre blobber, og hver mappe kan inneholde andre mapper, lik hvordan filer lagres på harddisken din.
+Ordet *Blob* betyr store binære objekter, men har blitt betegnelsen på alle typer ustrukturerte data. Du kan lagre alle slags data i bloblagring, fra JSON-dokumenter som inneholder IoT-data, til bilde- og filmfiler. Bloblagring bruker begrepet *beholdere*, om navngitte bøtter som du kan lagre data i, omtrent som tabeller i en relasjonsdatabase. Disse beholderne kan ha én eller flere mapper for lagring av blobber, og hver mappe kan inneholde andre mapper, på samme måte som filer lagres på harddisken på datamaskinen din.
 
-Du vil bruke blob-lagring i denne leksjonen for å lagre IoT-data.
+Du skal bruke bloblagring i denne leksjonen til å lagre IoT-data.
 
 ✅ Gjør litt research: Les om [Azure Blob Storage](https://docs.microsoft.com/azure/storage/blobs/storage-blobs-overview?WT.mc_id=academic-17441-jabenn)
 
-### Tabell-lagring
+### Tabellagring
 
-Tabell-lagring lar deg lagre semi-strukturert data. Tabell-lagring er faktisk en NoSQL-database, så den krever ikke et forhåndsdefinert sett med tabeller, men den er designet for å lagre data i én eller flere tabeller, med unike nøkler for å definere hver rad.
+Tabellagring lar deg lagre semistrukturerte data. Tabellagring er egentlig en NoSQL-database, så du trenger ikke å definere et sett med tabeller på forhånd. Den er imidlertid utformet for å lagre data i én eller flere tabeller, med unike nøkler som identifiserer hver rad.
 
 ✅ Gjør litt research: Les om [Azure Table Storage](https://docs.microsoft.com/azure/storage/tables/table-storage-overview?WT.mc_id=academic-17441-jabenn)
 
-### Kø-lagring
+### Kølagring
 
-Kø-lagring lar deg lagre meldinger på opptil 64KB i størrelse i en kø. Du kan legge til meldinger bakerst i køen og lese dem fra fronten. Køer lagrer meldinger på ubestemt tid så lenge det er lagringsplass tilgjengelig, noe som gjør det mulig å lagre meldinger over lang tid og lese dem når det trengs. For eksempel, hvis du ønsker å kjøre en månedlig jobb for å behandle GPS-data, kan du legge dem til i en kø hver dag i en måned, og deretter behandle alle meldingene på slutten av måneden.
+Kølagring lar deg lagre meldinger på opptil 64 KB i en kø. Du kan legge til meldinger bakerst i køen og lese dem fra fronten. Køer lagrer meldinger på ubestemt tid så lenge det fortsatt er lagringsplass, slik at meldinger kan lagres lenge og leses når det er behov for dem. Hvis du for eksempel vil kjøre en månedlig jobb for å behandle GPS-data, kan du legge dem til i en kø hver dag i en måned og deretter behandle alle meldingene i køen ved månedens slutt.
 
 ✅ Gjør litt research: Les om [Azure Queue Storage](https://docs.microsoft.com/azure/storage/queues/storage-queues-introduction?WT.mc_id=academic-17441-jabenn)
 
-### Fil-lagring
+### Fillagring
 
-Fil-lagring er lagring av filer i skyen, og alle apper eller enheter kan koble til ved hjelp av industristandardprotokoller. Du kan skrive filer til fil-lagring og deretter montere det som en disk på PC-en eller Mac-en din.
+Fillagring betyr lagring av filer i skyen, og alle apper eller enheter kan koble til ved hjelp av bransjestandardprotokoller. Du kan skrive filer til fillagring og deretter montere den som en stasjon på PC-en eller Mac-en din.
 
 ✅ Gjør litt research: Les om [Azure File Storage](https://docs.microsoft.com/azure/storage/files/storage-files-introduction?WT.mc_id=academic-17441-jabenn)
 
-## Koble serverløs kode til lagring
+## Koble den serverløse koden til lagring
 
-Funksjonsappen din må nå kobles til blob-lagring for å lagre meldingene fra IoT Hub. Det finnes to måter å gjøre dette på:
+Funksjonsappen må nå koble til bloblagring for å lagre meldingene fra IoT Hub. Det finnes to måter å gjøre dette på:
 
-* Inne i funksjonskoden, koble til blob-lagring ved hjelp av blob-lagringens Python SDK og skriv dataene som blobber.
-* Bruk en utdatafunksjonsbinding for å binde returverdien av funksjonen til blob-lagring og få blobben lagret automatisk.
+* Koble til bloblagring fra funksjonskoden ved hjelp av bloblagringens Python SDK, og skriv dataene som blobber
+* Bruk en utgående funksjonsbinding for å binde returverdien fra funksjonen til bloblagring, slik at blobben lagres automatisk
 
-I denne leksjonen vil du bruke Python SDK for å se hvordan du kan interagere med blob-lagring.
+I denne leksjonen skal du bruke Python SDK for å se hvordan du samhandler med bloblagring.
 
-![Sender GPS-telemetri fra en IoT-enhet til IoT Hub, deretter til Azure Functions via en Event Hub-utløser, og lagrer det deretter i blob-lagring](../../../../../translated_images/no/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
+![Sender GPS-telemetri fra en IoT-enhet til IoT Hub, deretter til Azure Functions via en event hub-utløser, og lagrer den så i bloblagring](../../../../../translated_images/no/save-telemetry-to-storage-from-functions.ed3b1820980097f1.webp)
 
-Dataene vil bli lagret som en JSON-blob med følgende format:
+Dataene lagres som en JSON-blob med følgende format:
 
 ```json
 {
@@ -248,15 +250,15 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
 }
 ```
 
-### Oppgave - koble serverløs kode til lagring
+### Oppgave – koble den serverløse koden til lagring
 
-1. Opprett en Azure Storage-konto. Gi den et navn som `gps<ditt navn>`.
+1. Opprett en Azure Storage-konto. Gi den et navn som `gps<your name>`.
 
-    > ⚠️ Du kan se [instruksjonene for å opprette en lagringskonto fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) hvis nødvendig.
+    > ⚠️ Du kan se på [instruksjonene for å opprette en lagringskonto fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources)  hvis nødvendig.
 
-    Hvis du fortsatt har en lagringskonto fra forrige prosjekt, kan du gjenbruke denne.
+    Hvis du fortsatt har en lagringskonto fra det forrige prosjektet, kan du bruke den på nytt.
 
-    > 💁 Du vil kunne bruke den samme lagringskontoen til å distribuere Azure Functions-appen din senere i denne leksjonen.
+    > 💁 Du kan bruke den samme lagringskontoen til å distribuere Azure Functions-appen senere i denne leksjonen.
 
 1. Kjør følgende kommando for å hente tilkoblingsstrengen for lagringskontoen:
 
@@ -265,25 +267,25 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
                                               --name <storage_name>
     ```
 
-    Erstatt `<storage_name>` med navnet på lagringskontoen du opprettet i forrige steg.
+    Erstatt `<storage_name>` med navnet på lagringskontoen du opprettet i forrige trinn.
 
-1. Legg til en ny oppføring i filen `local.settings.json` for tilkoblingsstrengen til lagringskontoen, ved å bruke verdien fra forrige steg. Gi den navnet `STORAGE_CONNECTION_STRING`.
+1. Legg til en ny oppføring i `local.settings.json` filen for tilkoblingsstrengen til lagringskontoen, ved å bruke verdien fra forrige trinn. Gi den navnet `STORAGE_CONNECTION_STRING`
 
-1. Legg til følgende i filen `requirements.txt` for å installere Azure Storage Pip-pakkene:
+1. Legg til følgende i `requirements.txt` filen for å installere Azure Storage Pip-pakkene:
 
     ```sh
     azure-storage-blob
     ```
 
-    Installer pakkene fra denne filen i ditt virtuelle miljø.
+    Installer pakkene fra denne filen i det virtuelle miljøet ditt.
 
-    > Hvis du får en feil, oppgrader Pip-versjonen i ditt virtuelle miljø til den nyeste versjonen med følgende kommando, og prøv igjen:
+    > If you get an error, then upgrade your Pip version in your virtual environment to the latest version with the following command, then try again:
     >
     > ```sh
     > pip install --upgrade pip
     > ```
 
-1. I filen `__init__.py` for `iot-hub-trigger`, legg til følgende importsetninger:
+1. I `__init__.py` filen for `iot-hub-trigger`legger du til følgende import-setninger:
 
     ```python
     import json
@@ -292,11 +294,11 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
     from azure.storage.blob import BlobServiceClient, PublicAccess
     ```
 
-    Modulen `json` fra systemet vil bli brukt til å lese og skrive JSON, modulen `os` fra systemet vil bli brukt til å lese tilkoblingsstrengen, og modulen `uuid` fra systemet vil bli brukt til å generere en unik ID for GPS-avlesningen.
+    Modulen `json` system brukes til å lese og skrive JSON, modulen `os` system brukes til å lese tilkoblingsstrengen, og modulen `uuid` system brukes til å generere en unik ID for GPS-avlesningen.
 
-    Pakken `azure.storage.blob` inneholder Python SDK for å jobbe med blob-lagring.
+    The `azure.storage.blob` package contains the Python SDK to work with blob storage.
 
-1. Før metoden `main`, legg til følgende hjelpefunksjon:
+1. Før metoden `main` legger du til følgende hjelpefunksjon:
 
     ```python
     def get_or_create_container(name):
@@ -310,29 +312,29 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
         return blob_service_client.create_container(name, public_access=PublicAccess.Container)
     ```
 
-    Python blob SDK har ikke en hjelpemetode for å opprette en container hvis den ikke eksisterer. Denne koden vil laste tilkoblingsstrengen fra filen `local.settings.json` (eller Application Settings når den er distribuert til skyen), deretter opprette en `BlobServiceClient`-klasse fra denne for å interagere med blob-lagringskontoen. Den går deretter gjennom alle containerne for blob-lagringskontoen, ser etter en med det angitte navnet - hvis den finner en, vil den returnere en `ContainerClient`-klasse som kan interagere med containeren for å opprette blobber. Hvis den ikke finner en, opprettes containeren, og klienten for den nye containeren returneres.
+    Python-blob-SDK-et har ikke en hjelpefunksjon for å opprette en beholder hvis den ikke finnes. Denne koden laster inn tilkoblingsstrengen fra `local.settings.json` filen (eller fra Application Settings når den er distribuert til skyen), og oppretter deretter en `BlobServiceClient` klasse for å samhandle med bloblagringskontoen. Deretter går den gjennom alle beholderne for bloblagringskontoen og leter etter en med det angitte navnet. Hvis den finner en, returnerer den en `ContainerClient` klasse som kan samhandle med beholderen for å opprette blobber. Hvis den ikke finner en, opprettes beholderen, og klienten for den nye beholderen returneres.
 
-    Når den nye containeren opprettes, gis offentlig tilgang for å kunne spørre etter blobber i containeren. Dette vil bli brukt i neste leksjon for å visualisere GPS-data på et kart.
+    When the new container is created, public access is granted to query the blobs in the container. This will be used in the next lesson to visualize the GPS data on a map.
 
-1. I motsetning til jordfuktighet, ønsker vi med denne koden å lagre hver hendelse, så legg til følgende kode inne i `for event in events:`-løkken i `main`-funksjonen, under `logging`-setningen:
+1. I motsetning til for jordfuktighet ønsker vi med denne koden å lagre hver hendelse. Legg derfor til følgende kode i `for event in events:` løkken i `main` funksjonen, under `logging` setningen:
 
     ```python
     device_id = event.iothub_metadata['connection-device-id']
     blob_name = f'{device_id}/{str(uuid.uuid1())}.json'
     ```
 
-    Denne koden henter enhets-ID-en fra hendelsesmetadataene og bruker den til å opprette et blob-navn. Blobber kan lagres i mapper, og enhets-ID-en vil bli brukt som mappenavn, slik at hver enhet vil ha alle sine GPS-hendelser i én mappe. Blob-navnet er denne mappen, etterfulgt av et dokumentnavn, separert med skråstreker, lik Linux- og macOS-stier (lik Windows også, men Windows bruker bakstreker). Dokumentnavnet er en unik ID generert ved hjelp av Python-modulen `uuid`, med filtypen `json`.
+    Denne koden henter enhets-ID-en fra hendelsesmetadataene og bruker den til å opprette et blobnavn. Blobber kan lagres i mapper, og enhets-ID-en brukes som mappenavn, slik at hver enhet får alle GPS-hendelsene sine i én mappe. Blobnavnet består av denne mappen etterfulgt av et dokumentnavn, atskilt med skråstreker, på samme måte som baner i Linux og macOS (og Windows, men Windows bruker omvendte skråstreker). Dokumentnavnet er en unik ID som genereres ved hjelp av Python-modulen `uuid` , med filtypen `json`.
 
-    For eksempel, for enhets-ID-en `gps-sensor`, kan blob-navnet være `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
+    For example, for the `gps-sensor` device ID, the blob name might be `gps-sensor/a9487ac2-b9cf-11eb-b5cd-1e00621e3648.json`.
 
-1. Legg til følgende kode under dette:
+1. Legg til følgende kode nedenfor:
 
     ```python
     container_client = get_or_create_container('gps-data')
     blob = container_client.get_blob_client(blob_name)
     ```
 
-    Denne koden henter containerklienten ved hjelp av hjelpeklassen `get_or_create_container`, og deretter henter en blob-klientobjekt ved hjelp av blob-navnet. Disse blob-klientene kan referere til eksisterende blobber, eller som i dette tilfellet, til nye blobber.
+    Denne koden henter beholderklienten ved hjelp av `get_or_create_container` hjelpeklassen, og henter deretter et blobklientobjekt ved hjelp av blobnavnet. Disse blobklientene kan vise til eksisterende blobber eller, som i dette tilfellet, en ny blob.
 
 1. Legg til følgende kode etter dette:
 
@@ -345,9 +347,9 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
     }
     ```
 
-    Dette bygger innholdet til blobben som skal skrives til blob-lagring. Det er et JSON-dokument som inneholder enhets-ID-en, tidspunktet telemetrien ble sendt til IoT Hub, og GPS-koordinatene fra telemetrien.
+    Dette bygger innholdet i blobben som skal skrives til bloblagring. Det er et JSON-dokument som inneholder enhets-ID-en, tidspunktet da telemetrien ble sendt til IoT Hub, og GPS-koordinatene fra telemetrien.
 
-    > 💁 Det er viktig å bruke tidspunktet meldingen ble lagt i kø (enqueued time) i stedet for nåværende tidspunkt for å få tidspunktet meldingen ble sendt. Den kan ha ligget på huben en stund før den ble hentet opp hvis Functions-appen ikke kjører.
+    > 💁 It is important to use the enqueued time of the message as opposed to the current time to get the time that the message was sent. It could be sitting on the hub for a while before being picked up if the Functions App is not running.
 
 1. Legg til følgende under denne koden:
 
@@ -356,9 +358,9 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
     blob.upload_blob(json.dumps(blob_body).encode('utf-8'))
     ```
 
-    Denne koden logger at en blob er i ferd med å bli skrevet med detaljene sine, og deretter laster opp blob-innholdet som innholdet til den nye blobben.
+    Denne koden logger at en blob snart skal skrives, sammen med detaljene om den, og laster deretter opp blobinnholdet som innholdet i den nye blobben.
 
-1. Kjør Functions-appen. Du vil se blobber bli skrevet for alle GPS-hendelsene i utdataene:
+1. Kjør Functions-appen. Du vil se at det skrives blobber for alle GPS-hendelsene i utdataene:
 
     ```output
     [2021-05-21T01:31:14.325Z] Python EventHub trigger processed an event: {"gps": {"lat": 47.73092, "lon": -122.26206}}
@@ -366,15 +368,15 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
     [2021-05-21T01:31:14.351Z] Writing blob to gps-sensor/4b6089fe-ba8d-11eb-bc7b-1e00621e3648.json - {'device_id': 'gps-sensor', 'timestamp': '2021-05-21T00:57:53.878Z', 'gps': {'lat': 47.73092, 'lon': -122.26206}}
     ```
 
-    > 💁 Sørg for at du ikke kjører IoT Hub-hendelsesmonitoren samtidig.
+    > 💁 Pass på at du ikke kjører IoT Hub-hendelsesovervåkeren samtidig.
 
-> 💁 Du finner denne koden i [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions)-mappen.
+> 💁 Du finner denne koden i mappen [code/functions](../../../../../3-transport/lessons/2-store-location-data/code/functions) .
 
-### Oppgave - verifiser de opplastede blobbene
+### Oppgave – bekreft de opplastede blobbene
 
-1. For å se de opprettede blobbene kan du enten bruke [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), et gratis verktøy som lar deg se og administrere lagringskontoene dine, eller fra CLI.
+1. Hvis du vil vise blobbene som er opprettet, kan du bruke enten [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/?WT.mc_id=academic-17441-jabenn), et gratis verktøy som lar deg vise og administrere lagringskontoene dine, eller CLI.
 
-    1. For å bruke CLI, må du først ha en kontonøkkel. Kjør følgende kommando for å hente denne nøkkelen:
+    1. Hvis du vil bruke CLI, trenger du først en kontonøkkel. Kjør følgende kommando for å hente nøkkelen:
 
         ```sh
         az storage account keys list --output table \
@@ -383,9 +385,9 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
 
         Erstatt `<storage_name>` med navnet på lagringskontoen.
 
-        Kopier verdien av `key1`.
+        Copy the value of `key1`.
 
-    1. Kjør følgende kommando for å liste opp blobbene i containeren:
+    1. Run the following command to list the blobs in the container:
 
         ```sh
         az storage blob list --container-name gps-data \
@@ -394,9 +396,9 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
                              --account-key <key1>
         ```
 
-        Erstatt `<storage_name>` med navnet på lagringskontoen, og `<key1>` med verdien av `key1` du kopierte i forrige steg.
+        Erstatt `<storage_name>` med navnet på lagringskontoen, og `<key1>` med verdien for `key1` som du kopierte i forrige trinn.
 
-        Dette vil liste opp alle blobbene i containeren:
+        This will list out all the blobs in the container:
 
         ```output
         Name                                                  Blob Type    Blob Tier    Length    Content Type              Last Modified              Snapshot
@@ -407,7 +409,7 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
         gps-sensor/1894d714-b9cf-11eb-9f5b-1e00621e3648.json  BlockBlob    Hot          45        application/octet-stream  2021-05-21T00:54:28+00:00
         ```
 
-    1. Last ned en av blobbene ved hjelp av følgende kommando:
+    1. Last ned én av blobbene med følgende kommando:
 
         ```sh
         az storage blob download --container-name gps-data \
@@ -417,48 +419,50 @@ Dataene vil bli lagret som en JSON-blob med følgende format:
                                  --file <file_name>
         ```
 
-        Erstatt `<storage_name>` med navnet på lagringskontoen, og `<key1>` med verdien av `key1` du kopierte i forrige steg.
+        Erstatt `<storage_name>` med navnet på lagringskontoen, og `<key1>` med verdien for `key1` som du kopierte i et tidligere trinn.
 
-        Erstatt `<blob_name>` med det fullstendige navnet fra `Name`-kolonnen i utdataene fra forrige steg, inkludert mappenavnet. Erstatt `<file_name>` med navnet på en lokal fil for å lagre blobben til.
+        Replace `<blob_name>` with the full name from the `Name` column of the output of the last step, including the folder name. Replace `<file_name>` with the name of a local file to save the blob to.
 
-    Når den er lastet ned, kan du åpne JSON-filen i VS Code, og du vil se blobben som inneholder GPS-plasseringens detaljer:
+    Once downloaded, you can open the JSON file in VS Code, and you will see the blob containing the GPS location details:
 
     ```json
     {"device_id": "gps-sensor", "timestamp": "2021-05-21T00:57:53.878Z", "gps": {"lat": 47.73092, "lon": -122.26206}}
     ```
 
-### Oppgave - distribuer Functions-appen din til skyen
+### Oppgave – distribuer Functions-appen til skyen
 
-Nå som Functions-appen din fungerer, kan du distribuere den til skyen.
+Nå som Functions-appen fungerer, kan du distribuere den til skyen.
 
-1. Opprett en ny Azure Functions-app, ved å bruke lagringskontoen du opprettet tidligere. Gi den et navn som `gps-sensor-` og legg til en unik identifikator på slutten, som noen tilfeldige ord eller navnet ditt.
+1. Opprett en ny Azure Functions-app med lagringskontoen du opprettet tidligere. Gi den et navn som `gps-sensor-` og legg til en unik identifikator til slutt, for eksempel noen tilfeldige ord eller navnet ditt.
 
-    > ⚠️ Du kan se [instruksjonene for å opprette en Functions-app fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) hvis nødvendig.
+    > ⚠️ Du kan se på [instruksjonene for å opprette en Functions-app fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---create-the-cloud-resources) hvis nødvendig.
 
-1. Last opp verdiene `IOT_HUB_CONNECTION_STRING` og `STORAGE_CONNECTION_STRING` til Application Settings.
+1. Last opp `IOT_HUB_CONNECTION_STRING` og `STORAGE_CONNECTION_STRING` verdiene til Application Settings
 
-    > ⚠️ Du kan se [instruksjonene for å laste opp Application Settings fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) hvis nødvendig.
+    > ⚠️ Du kan se på [instruksjonene for å laste opp Application Settings fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---upload-your-application-settings) hvis nødvendig.
 
-1. Distribuer din lokale Functions-app til skyen.
-> ⚠️ Du kan referere til [instruksjonene for å distribuere din Functions-app fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) hvis nødvendig.
+1. Distribuer den lokale Functions-appen til skyen.
+
+    > ⚠️ Du kan se på [instruksjonene for å distribuere Functions-appen fra prosjekt 2, leksjon 5](../../../2-farm/lessons/5-migrate-application-to-the-cloud/README.md#task---deploy-your-functions-app-to-the-cloud) hvis nødvendig.
+
 ---
 
 ## 🚀 Utfordring
 
-GPS-data er ikke helt nøyaktige, og de registrerte posisjonene kan være feil med noen få meter, eller mer, spesielt i tunneler og områder med høye bygninger.
+GPS-data er ikke helt nøyaktige, og de registrerte posisjonene kan avvike med flere meter, eller enda mer, særlig i tunneler og områder med høye bygninger.
 
-Tenk på hvordan satellittnavigasjon kan overvinne dette? Hvilke data har din satellittnavigasjon som kan hjelpe den med å gjøre bedre forutsigelser om din posisjon?
+Tenk over hvordan satellittnavigasjon kan løse dette. Hvilke data har navigasjonsenheten din som kan gjøre det mulig å forutsi posisjonen din mer nøyaktig?
 
-## Quiz etter forelesning
+## Quiz etter forelesningen
 
-[Quiz etter forelesning](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
+[Quiz etter forelesningen](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/24)
 
-## Gjennomgang & Selvstudie
+## Repetisjon og selvstudium
 
-* Les om strukturert data på [Data modell-siden på Wikipedia](https://wikipedia.org/wiki/Data_model)
-* Les om semi-strukturert data på [Semi-strukturert data-siden på Wikipedia](https://wikipedia.org/wiki/Semi-structured_data)
-* Les om ustrukturert data på [Ustrukturert data-siden på Wikipedia](https://wikipedia.org/wiki/Unstructured_data)
-* Les mer om Azure Storage og de forskjellige lagringstypene i [Azure Storage-dokumentasjonen](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
+* Les om strukturerte data på [Wikipedia-siden om datamodeller](https://wikipedia.org/wiki/Data_model)
+* Les om semistrukturerte data på [Wikipedia-siden om semistrukturerte data](https://wikipedia.org/wiki/Semi-structured_data)
+* Les om ustrukturerte data på [Wikipedia-siden om ustrukturerte data](https://wikipedia.org/wiki/Unstructured_data)
+* Les mer om Azure Storage og de ulike lagringstypene i [Azure Storage-dokumentasjonen](https://docs.microsoft.com/azure/storage/?WT.mc_id=academic-17441-jabenn)
 
 ## Oppgave
 
@@ -466,5 +470,7 @@ Tenk på hvordan satellittnavigasjon kan overvinne dette? Hvilke data har din sa
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

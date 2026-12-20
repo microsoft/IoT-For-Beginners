@@ -1,37 +1,37 @@
-# Dekodiranje GPS podatkov - Wio Terminal
+# Dekodiranje podatkov GPS – Wio Terminal
 
-V tem delu lekcije boste dekodirali NMEA sporočila, ki jih prebere GPS senzor na Wio Terminalu, in iz njih pridobili zemljepisno širino ter dolžino.
+V tem delu lekcije boste dekodirali sporočila NMEA, ki jih Wio Terminal prebere s senzorja GPS, ter iz njih pridobili zemljepisno širino in dolžino.
 
-## Dekodiranje GPS podatkov
+## Dekodiranje podatkov GPS
 
-Ko so surovi NMEA podatki prebrani iz serijskega porta, jih je mogoče dekodirati z uporabo odprtokodne NMEA knjižnice.
+Ko so neobdelani podatki NMEA prebrani iz serijskih vrat, jih lahko dekodirate z odprtokodno knjižnico NMEA.
 
-### Naloga - dekodiranje GPS podatkov
+### Naloga – dekodiranje podatkov GPS
 
-Programirajte napravo za dekodiranje GPS podatkov.
+Programirajte napravo za dekodiranje podatkov GPS.
 
-1. Odprite projekt aplikacije `gps-sensor`, če še ni odprt.
+1. Odprite `gps-sensor` projekt aplikacije, če še ni odprt
 
-1. Dodajte knjižnično odvisnost za knjižnico [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) v datoteko `platformio.ini` projekta. Ta knjižnica vsebuje kodo za dekodiranje NMEA podatkov.
+1. Dodajte odvisnost knjižnice [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus) v projektno `platformio.ini` datoteko. Ta knjižnica vsebuje kodo za dekodiranje podatkov NMEA.
 
     ```ini
     lib_deps =
         mikalhart/TinyGPSPlus @ 1.0.2
     ```
 
-1. V datoteki `main.cpp` dodajte direktivo za vključitev knjižnice TinyGPSPlus:
+1. V `main.cpp`, dodajte direktivo include za knjižnico TinyGPSPlus:
 
     ```cpp
     #include <TinyGPS++.h>
     ```
 
-1. Pod deklaracijo `Serial3` deklarirajte objekt TinyGPSPlus za obdelavo NMEA stavkov:
+1. Pod deklaracijo `Serial3`, deklarirajte objekt TinyGPSPlus za obdelavo stavkov NMEA:
 
     ```cpp
     TinyGPSPlus gps;
     ```
 
-1. Spremenite vsebino funkcije `printGPSData` v naslednje:
+1. Spremenite vsebino `printGPSData` funkcije, kot sledi:
 
     ```cpp
     if (gps.encode(Serial3.read()))
@@ -48,11 +48,11 @@ Programirajte napravo za dekodiranje GPS podatkov.
     }
     ```
 
-    Ta koda prebere naslednji znak iz serijskega porta UART v NMEA dekoder `gps`. Po vsakem znaku preveri, ali je dekoder prebral veljaven stavek, nato pa preveri, ali je prebral veljavno lokacijo. Če je lokacija veljavna, jo pošlje na serijski monitor skupaj s številom satelitov, ki so prispevali k tej rešitvi.
+    Ta koda prebere naslednji znak iz serijskih vrat UART v dekoder `gps` NMEA. Po vsakem znaku preveri, ali je dekoder prebral veljaven stavek, nato pa še, ali je prebral veljavno lokacijo. Če je lokacija veljavna, jo pošlje na serijski monitor skupaj s številom satelitov, ki so prispevali k tej meritvi.
 
-1. Sestavite in naložite kodo na Wio Terminal.
+1. Zgradite kodo in jo naložite v Wio Terminal.
 
-1. Ko je koda naložena, lahko spremljate podatke o GPS lokaciji z uporabo serijskega monitorja.
+1. Po nalaganju lahko podatke o lokaciji GPS spremljate s serijskim monitorjem.
 
     ```output
     > Executing task: platformio device monitor <
@@ -64,11 +64,13 @@ Programirajte napravo za dekodiranje GPS podatkov.
     47.6423109,-122.1390293 - from 3 satellites
     ```
 
-> 💁 To kodo lahko najdete v mapi [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal).
+> 💁 To kodo najdete v [code-gps-decode/wio-terminal](../../../../../3-transport/lessons/1-location-tracking/code-gps-decode/wio-terminal) mapi.
 
-😀 Vaš program za GPS senzor z dekodiranjem podatkov je bil uspešen!
+😀 Vaš program za senzor GPS z dekodiranjem podatkov je bil uspešen!
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za prevajanje z umetno inteligenco [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

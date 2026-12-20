@@ -1,177 +1,177 @@
-# Kutabiri Ukuaji wa Mimea kwa IoT
+# Tabiri ukuaji wa mimea kwa kutumia IoT
 
-![Muhtasari wa somo hili kwa sketchnote](../../../../../translated_images/sw/lesson-5.42b234299279d263.webp)
+![Muhtasari wa somo hili kwa michoro ya sketchnote](../../../../../translated_images/sw/lesson-5.42b234299279d263.webp)
 
-> Sketchnote na [Nitya Narasimhan](https://github.com/nitya). Bofya picha kwa toleo kubwa zaidi.
+> Sketchnote imechorwa na [Nitya Narasimhan](https://github.com/nitya). Bofya picha ili kuona toleo kubwa zaidi.
 
-## Maswali ya awali ya somo
+## Jaribio la kabla ya somo
 
-[Maswali ya awali ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
+[Jaribio la kabla ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/9)
 
 ## Utangulizi
 
-Mimea inahitaji vitu fulani ili kukua - maji, dioksidi ya kaboni, virutubisho, mwanga, na joto. Katika somo hili, utajifunza jinsi ya kuhesabu viwango vya ukuaji na ukomavu wa mimea kwa kupima joto la hewa.
+Mimea huhitaji vitu fulani ili ikue—maji, dioksidi ya kaboni, virutubisho, mwanga na joto. Katika somo hili, utajifunza jinsi ya kukokotoa viwango vya ukuaji na ukomavu wa mimea kwa kupima halijoto ya hewa.
 
-Katika somo hili tutashughulikia:
+Katika somo hili tutajadili:
 
-* [Kilimo cha kidijitali](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Kwa nini joto ni muhimu katika kilimo?](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Kupima joto la mazingira](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Siku za digrii za ukuaji (GDD)](../../../../../2-farm/lessons/1-predict-plant-growth)
-* [Hesabu GDD kwa kutumia data ya sensa ya joto](../../../../../2-farm/lessons/1-predict-plant-growth)
+* [Kilimo cha kidijitali](#digital-agriculture)
+* [Kwa nini halijoto ni muhimu katika kilimo?](#why-is-temperature-important-when-farming)
+* [Pima halijoto ya mazingira](#measure-ambient-temperature)
+* [Siku za ukuaji kwa nyuzi-joto (GDD)](#growing-degree-days)
+* [Kokotoa GDD kwa kutumia data ya kihisi cha halijoto](#calculate-gdd-using-temperature-sensor-data)
 
 ## Kilimo cha kidijitali
 
-Kilimo cha Kidijitali kinabadilisha jinsi tunavyolima, kwa kutumia zana za kukusanya, kuhifadhi na kuchambua data kutoka kwenye kilimo. Kwa sasa tuko katika kipindi kinachojulikana kama 'Mapinduzi ya Nne ya Viwanda' na Jukwaa la Uchumi wa Dunia, na kuongezeka kwa kilimo cha kidijitali kumetajwa kama 'Mapinduzi ya Nne ya Kilimo', au 'Kilimo 4.0'.
+Kilimo cha Kidijitali kinabadilisha jinsi tunavyolima, kwa kutumia zana za kukusanya, kuhifadhi na kuchanganua data ya kilimo. Kwa sasa tuko katika kipindi kinachoelezewa na Jukwaa la Kiuchumi la Dunia kama 'Mapinduzi ya Nne ya Viwanda', na kuibuka kwa kilimo cha kidijitali kumetajwa kuwa 'Mapinduzi ya Nne ya Kilimo', au 'Kilimo 4.0'.
 
-> 🎓 Neno Kilimo cha Kidijitali pia linajumuisha 'mnyororo wa thamani wa kilimo', yaani safari nzima kutoka shambani hadi mezani. Hii inajumuisha kufuatilia ubora wa mazao wakati chakula kinaposafirishwa na kusindikwa, mifumo ya maghala na biashara mtandaoni, hata programu za kukodisha matrekta!
+> 🎓 Neno Kilimo cha Kidijitali pia linajumuisha 'mnyororo mzima wa thamani ya kilimo', yaani safari nzima kutoka shambani hadi mezani. Linajumuisha kufuatilia ubora wa mazao yanaposafirishwa na kuchakatwa kuwa chakula, mifumo ya ghala na biashara ya mtandaoni, na hata programu za kukodisha trekta!
 
-Mabadiliko haya yanawaruhusu wakulima kuongeza mavuno, kutumia mbolea na dawa za kuua wadudu kwa kiasi kidogo, na kutumia maji kwa ufanisi zaidi. Ingawa kwa kiasi kikubwa hutumika katika mataifa tajiri, sensa na vifaa vingine vinapungua bei polepole, na kuifanya iweze kufikiwa zaidi katika mataifa yanayoendelea.
+Mabadiliko haya huwawezesha wakulima kuongeza mavuno, kutumia mbolea na viuatilifu kwa kiasi kidogo, na kutumia maji kwa ufanisi zaidi. Ingawa hutumika hasa katika nchi tajiri zaidi, vihisi na vifaa vingine vinazidi kuwa nafuu, na hivyo kupatikana kwa urahisi zaidi katika nchi zinazoendelea.
 
 Baadhi ya mbinu zinazowezeshwa na kilimo cha kidijitali ni:
 
-* Upimaji wa joto - kupima joto kunawaruhusu wakulima kutabiri ukuaji na ukomavu wa mimea.
-* Kumwagilia kiotomatiki - kupima unyevu wa udongo na kuwasha mifumo ya umwagiliaji wakati udongo ni mkavu sana, badala ya kumwagilia kwa wakati maalum. Kumwagilia kwa wakati maalum kunaweza kusababisha mazao kuwa na maji kidogo wakati wa joto kali, au maji mengi wakati wa mvua. Kwa kumwagilia tu wakati udongo unahitaji, wakulima wanaweza kuboresha matumizi yao ya maji.
-* Udhibiti wa wadudu - wakulima wanaweza kutumia kamera kwenye roboti za kiotomatiki au drones kuangalia wadudu, kisha kutumia dawa za kuua wadudu tu pale inapohitajika, kupunguza kiasi cha dawa zinazotumika na kupunguza uchafuzi wa maji ya karibu.
+* Upimaji wa halijoto - kupima halijoto huwawezesha wakulima kutabiri ukuaji na ukomavu wa mimea.
+* Umwagiliaji wa kiotomatiki - kupima unyevunyevu wa udongo na kuwasha mifumo ya umwagiliaji udongo unapokuwa mkavu sana, badala ya kumwagilia kwa ratiba. Umwagiliaji wa ratiba unaweza kusababisha mazao kupata maji kidogo wakati wa kipindi cha joto na ukame, au maji mengi kupita kiasi wakati wa mvua. Kwa kumwagilia tu udongo unapohitaji maji, wakulima wanaweza kutumia maji yao kwa ufanisi zaidi.
+* Udhibiti wa wadudu - wakulima wanaweza kutumia kamera kwenye roboti au ndege zisizo na rubani za kiotomatiki kutafuta wadudu, kisha kunyunyizia viuatilifu pale tu vinapohitajika. Hii hupunguza kiasi cha viuatilifu vinavyotumika na kupunguza mtiririko wa viuatilifu hadi kwenye vyanzo vya maji vya eneo husika.
 
 ✅ Fanya utafiti. Ni mbinu gani nyingine zinazotumika kuboresha mavuno ya kilimo?
 
-> 🎓 Neno 'Kilimo cha Usahihi' linatumika kufafanua uchunguzi, upimaji na kujibu mahitaji ya mazao kwa msingi wa shamba moja, au hata sehemu za shamba. Hii inajumuisha kupima viwango vya maji, virutubisho na wadudu na kujibu kwa usahihi, kama vile kumwagilia sehemu ndogo tu ya shamba.
+> 🎓 Neno 'Kilimo cha Usahihi' hutumika kufafanua kuchunguza, kupima na kuitikia hali ya mazao kwa kuzingatia kila shamba, au hata sehemu za shamba. Hii inajumuisha kupima viwango vya maji, virutubisho na wadudu, na kuitikia kwa usahihi, kama vile kumwagilia sehemu ndogo tu ya shamba.
 
-## Kwa nini joto ni muhimu katika kilimo?
+## Kwa nini halijoto ni muhimu katika kilimo?
 
-Wakati wa kujifunza kuhusu mimea, wanafunzi wengi hufundishwa kuhusu umuhimu wa maji, mwanga, dioksidi ya kaboni, na virutubisho. Mimea pia inahitaji joto ili kukua - ndiyo sababu mimea huchanua wakati wa masika joto linapoongezeka, kwa nini snowdrops au daffodils zinaweza kuchipua mapema kutokana na kipindi kifupi cha joto, na kwa nini nyumba za joto na greenhouses ni nzuri katika kufanya mimea kukua.
+Wanapojifunza kuhusu mimea, wanafunzi wengi hufundishwa kuhusu umuhimu wa maji, mwanga, dioksidi ya kaboni (CO<sub>2</sub>) na virutubisho. Mimea pia huhitaji joto ili ikue—ndiyo maana huchanua katika majira ya kuchipua halijoto inapoongezeka, kwa nini matone ya theluji au daffodili yanaweza kuchipua mapema baada ya kipindi kifupi cha joto, na kwa nini nyumba za mimea zenye joto na nyumba za kioo hufaa sana kukuza mimea.
 
-> 🎓 Nyumba za joto na greenhouses hufanya kazi sawa, lakini kuna tofauti muhimu. Nyumba za joto huwashwa kwa njia ya bandia na kuruhusu wakulima kudhibiti joto kwa usahihi zaidi, greenhouses hutegemea jua kwa joto na kawaida udhibiti pekee ni madirisha au sehemu nyingine za kufungua ili kuruhusu joto kutoka.
+> 🎓 Nyumba za mimea zenye joto na nyumba za kioo hufanya kazi zinazofanana, lakini zina tofauti muhimu. Nyumba za mimea zenye joto huwashwa kwa njia bandia na huwawezesha wakulima kudhibiti halijoto kwa usahihi zaidi; nyumba za kioo hutegemea jua kupata joto na kwa kawaida njia pekee ya kudhibiti halijoto ni madirisha au matundu mengine ya kutoa joto.
 
-Mimea ina joto la msingi au la chini, joto bora, na joto la juu, yote yanategemea wastani wa joto la kila siku.
+Mimea ina halijoto ya msingi au ya chini kabisa, halijoto bora zaidi, na halijoto ya juu kabisa; yote hutegemea wastani wa halijoto ya kila siku.
 
-* Joto la msingi - hili ndilo joto la wastani la kila siku la chini linalohitajika kwa mmea kukua.
-* Joto bora - hili ndilo joto bora la wastani la kila siku kupata ukuaji wa haraka zaidi.
-* Joto la juu - hili ndilo joto la juu zaidi ambalo mmea unaweza kuvumilia. Zaidi ya hili mmea utasimamisha ukuaji wake ili kuhifadhi maji na kuendelea kuishi.
+* Halijoto ya msingi - huu ndio wastani wa chini kabisa wa halijoto ya kila siku unaohitajika ili mmea ukue.
+* Halijoto bora - huu ndio wastani bora zaidi wa halijoto ya kila siku ili kupata ukuaji wa juu zaidi.
+* Halijoto ya juu kabisa - hii ndiyo halijoto ya juu kabisa ambayo mmea unaweza kustahimili. Halijoto ikizidi hapo, mmea utasitisha ukuaji wake ili kujaribu kuhifadhi maji na kuendelea kuishi.
 
-> 💁 Haya ni wastani wa joto, yaliyopatikana kwa kujumlisha joto la mchana na usiku. Mimea pia inahitaji joto tofauti mchana na usiku ili kusaidia mchakato wa fotosinthesisi kwa ufanisi zaidi na kuhifadhi nishati usiku.
+> 💁 Hizi ni halijoto za wastani, zinazokokotolewa kwa wastani wa halijoto za mchana na usiku. Pia mimea huhitaji halijoto tofauti mchana na usiku ili kusaidia usanisinuru kwa ufanisi zaidi na kuhifadhi nishati usiku.
 
-Kila aina ya mmea ina thamani tofauti kwa joto lake la msingi, bora, na la juu. Hii ndiyo sababu mimea mingine hustawi katika nchi za joto, na mingine katika nchi za baridi.
+Kila spishi ya mmea ina thamani tofauti za halijoto yake ya msingi, bora na ya juu kabisa. Ndiyo maana baadhi ya mimea hustawi katika nchi zenye joto, na mingine katika nchi zenye baridi zaidi.
 
-✅ Fanya utafiti. Kwa mimea yoyote uliyo nayo kwenye bustani yako, shule, au mbuga ya karibu, angalia kama unaweza kupata joto la msingi.
+✅ Fanya utafiti. Kwa mimea yoyote uliyo nayo kwenye bustani yako, shuleni au bustani ya umma iliyo karibu, angalia kama unaweza kupata halijoto yake ya msingi.
 
-![Grafu inayoonyesha kiwango cha ukuaji kinavyoongezeka joto linapoongezeka, kisha kushuka joto linapokuwa juu sana](../../../../../translated_images/sw/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
+![Grafu inayoonyesha kiwango cha ukuaji kikiongezeka kadiri halijoto inavyopanda, kisha kikishuka halijoto inapokuwa juu sana](../../../../../translated_images/sw/plant-growth-temp-graph.c6d69c9478e6ca83.webp)
 
-Grafu hapo juu inaonyesha mfano wa grafu ya ukuaji kulingana na joto. Hadi joto la msingi hakuna ukuaji. Kiwango cha ukuaji kinaongezeka hadi joto bora, kisha kushuka baada ya kufikia kilele hiki. Katika joto la juu ukuaji husimama.
+Grafu iliyo hapo juu inaonyesha mfano wa grafu ya kiwango cha ukuaji kulingana na halijoto. Hadi kufikia halijoto ya msingi, hakuna ukuaji. Kiwango cha ukuaji huongezeka hadi kufikia halijoto bora, kisha hushuka baada ya kufikia kilele hicho. Ukuaji husimama halijoto ya juu kabisa inapofikiwa.
 
-Umbo la grafu hii hutofautiana kutoka kwa aina moja ya mmea hadi nyingine. Baadhi zina mteremko mkali zaidi juu ya joto bora, nyingine zina ongezeko polepole kutoka joto la msingi hadi bora.
+Umbo la grafu hii hutofautiana kutoka spishi moja ya mmea hadi nyingine. Baadhi huwa na kushuka kwa kasi zaidi halijoto inapozidi kiwango bora, ilhali nyingine huongezeka polepole zaidi kutoka kiwango cha msingi hadi kiwango bora.
 
-> 💁 Ili mkulima apate ukuaji bora, atahitaji kujua thamani za joto tatu na kuelewa umbo la grafu kwa mimea anayolima.
+> 💁 Ili mkulima apate ukuaji bora zaidi, anahitaji kujua thamani hizo tatu za halijoto na kuelewa maumbo ya grafu za mimea anayolima.
 
-Ikiwa mkulima ana udhibiti wa joto, kwa mfano katika nyumba ya joto ya kibiashara, basi anaweza kuboresha ukuaji wa mimea yake. Nyumba ya joto ya kibiashara inayolima nyanya kwa mfano itakuwa na joto lililowekwa karibu na 25°C wakati wa mchana na 20°C usiku ili kupata ukuaji wa haraka zaidi.
+Ikiwa mkulima anaweza kudhibiti halijoto, kwa mfano katika nyumba ya kioo ya kibiashara, basi anaweza kuirekebisha kulingana na mimea yake. Kwa mfano, nyumba ya kioo ya kibiashara inayolima nyanya itaweka halijoto karibu 25°C mchana na 20°C usiku ili kupata ukuaji wa haraka zaidi.
 
-> 🍅 Kwa kuchanganya joto hili na taa za bandia, mbolea, na viwango vilivyodhibitiwa vya dioksidi ya kaboni, wakulima wa kibiashara wanaweza kulima na kuvuna mwaka mzima.
+> 🍅 Kwa kuchanganya halijoto hizi na mwanga bandia, mbolea na viwango vya CO<sub>2</sub> wakulima wa kibiashara wanaweza kulima na kuvuna mwaka mzima.
 
-## Kupima joto la mazingira
+## Pima halijoto ya mazingira
 
-Sensor za joto zinaweza kutumika na vifaa vya IoT kupima joto la mazingira.
+Vihisi vya halijoto vinaweza kutumika pamoja na vifaa vya IoT kupima halijoto ya mazingira.
 
-### Kazi - kupima joto
+### Kazi - pima halijoto
 
-Fanya kazi kupitia mwongozo husika ili kufuatilia joto kwa kutumia kifaa chako cha IoT:
+Fuata mwongozo husika ili kufuatilia halijoto kwa kutumia kifaa chako cha IoT:
 
 * [Arduino - Wio Terminal](wio-terminal-temp.md)
-* [Kompyuta ya bodi moja - Raspberry Pi](pi-temp.md)
-* [Kompyuta ya bodi moja - Kifaa cha mtandaoni](virtual-device-temp.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi](pi-temp.md)
+* [Kompyuta ya ubao mmoja - kifaa pepe](virtual-device-temp.md)
 
-## Siku za digrii za ukuaji
+## Siku za ukuaji kwa nyuzi-joto
 
-Siku za digrii za ukuaji (pia zinajulikana kama vitengo vya digrii za ukuaji) ni njia ya kupima ukuaji wa mimea kulingana na joto. Ikiwa mmea una maji ya kutosha, virutubisho, na dioksidi ya kaboni, joto linaamua kiwango cha ukuaji.
+Siku za ukuaji kwa nyuzi-joto (pia hujulikana kama vipimo vya ukuaji kwa nyuzi-joto) ni njia ya kupima ukuaji wa mimea kulingana na halijoto. Tukidhani kwamba mmea una maji ya kutosha, virutubisho na CO<sub>2</sub>, halijoto ndiyo huamua kiwango cha ukuaji.
 
-Siku za digrii za ukuaji, au GDD, zinahesabiwa kwa siku kama wastani wa joto kwa siku katika Celsius juu ya joto la msingi la mmea. Kila mmea unahitaji idadi fulani ya GDD ili kukua, kuchanua au kutoa mazao na kukomaa. Kadri GDD inavyokuwa nyingi kila siku, ndivyo mmea utakavyokua haraka.
+Siku za ukuaji kwa nyuzi-joto, au GDD, hukokotolewa kwa kila siku kama wastani wa halijoto kwa Selsiasi kwa siku moja, ikiwa juu ya halijoto ya msingi ya mmea. Kila mmea huhitaji kiasi fulani cha GDD ili ukue, utoe maua au uzae na kukomaza mazao. Kadiri GDD za kila siku zinavyokuwa nyingi, ndivyo mmea utakavyokua kwa kasi zaidi.
 
-> 🇺🇸 Kwa Wamarekani, siku za digrii za ukuaji zinaweza pia kuhesabiwa kwa kutumia Fahrenheit. 5 GDD (siku za digrii za ukuaji katika Celsius) ni sawa na 9 GDD (siku za digrii za ukuaji katika Fahrenheit).
+> 🇺🇸 Kwa Wamarekani, siku za ukuaji kwa nyuzi-joto pia zinaweza kukokotolewa kwa kutumia Fahrenheit. 5 GDD<sup>C</sup> (siku za ukuaji kwa nyuzi-joto kwa Selsiasi) ni sawa na 9 GDD<sup>F</sup> (siku za ukuaji kwa nyuzi-joto kwa Fahrenheit).
 
-Mchoro kamili wa GDD ni mgumu kidogo, lakini kuna mlinganyo rahisi ambao mara nyingi hutumika kama makadirio mazuri:
+Fomula kamili ya GDD ni changamano kidogo, lakini kuna mlinganyo rahisi unaotumika mara nyingi kama makadirio mazuri:
 
-![GDD = T max + T min kugawanywa kwa 2, yote ikipunguzwa na T base](../../../../../translated_images/sw/gdd-calculation.79b3660f9c5757aa.webp)
+![GDD = T max + T min gawanya kwa 2, kisha toa T base](../../../../../translated_images/sw/gdd-calculation.79b3660f9c5757aa.webp)
 
-* **GDD** - hii ni idadi ya siku za digrii za ukuaji
-* **T max** - hii ni joto la juu la kila siku katika digrii Celsius
-* **T min** - hii ni joto la chini la kila siku katika digrii Celsius
-* **T base** - hii ni joto la msingi la mmea katika digrii Celsius
+* **GDD** - hiki ndicho kiasi cha siku za ukuaji kwa nyuzi-joto
+* **T<sub>max</sub>** - hii ndiyo halijoto ya juu kabisa ya siku, kwa nyuzi-joto za Selsiasi
+* **T<sub>min</sub>** - hii ndiyo halijoto ya chini kabisa ya siku, kwa nyuzi-joto za Selsiasi
+* **T<sub>base</sub>** - hii ndiyo halijoto ya msingi ya mmea, kwa nyuzi-joto za Selsiasi
 
-> 💁 Kuna tofauti zinazoshughulikia T max juu ya 30°C au T min chini ya T base, lakini tutazipuuza kwa sasa.
+> 💁 Kuna matoleo yanayoshughulikia T<sub>max</sub> inapozidi 30°C au T<sub>min</sub> inapokuwa chini ya T<sub>base</sub>, lakini kwa sasa tutapuuza hali hizi.
 
-### Mfano - Mahindi 🌽
+### Mfano - Mahindi/Mahindi 🌽
 
-Kulingana na aina, mahindi yanahitaji kati ya 800 na 2,700 GDD ili kukomaa, na joto la msingi la 10°C.
+Kulingana na aina yake, mahindi (au mahindi) yanahitaji kati ya GDD 800 na 2,700 ili kukomaa, yakiwa na halijoto ya msingi ya 10°C.
 
-Katika siku ya kwanza juu ya joto la msingi, joto lifuatalo lilipimwa:
+Katika siku ya kwanza ambayo halijoto ilizidi halijoto ya msingi, halijoto zifuatazo zilipimwa:
 
-| Kipimo      | Joto °C |
+| Kipimo | Halijoto °C |
 | :---------- | :-----: |
-| Juu         | 16      |
-| Chini       | 12      |
+| Kiwango cha juu     | 16      |
+| Kiwango cha chini     | 12      |
 
-Tukijaza namba hizi kwenye hesabu yetu:
+Tukiweka nambari hizi kwenye hesabu yetu:
 
-* T max = 16
-* T min = 12
-* T base = 10
+* T<sub>max</sub> = 16
+* T<sub>min</sub> = 12
+* T<sub>base</sub> = 10
 
-Hii inatoa hesabu ya:
+Hii inatoa hesabu ifuatayo:
 
-![GDD = 16 + 12 kugawanywa kwa 2, yote ikipunguzwa na 10, ikitoa jibu la 4](../../../../../translated_images/sw/gdd-calculation-corn.64a58b7a7afcd0df.webp)
+![GDD = 16 + 12 gawanya kwa 2, kisha toa 10; jibu ni 4](../../../../../translated_images/sw/gdd-calculation-corn.64a58b7a7afcd0df.webp)
 
-Mahindi yalipata 4 GDD siku hiyo. Tukichukulia aina ya mahindi inayohitaji 800 GDD ili kukomaa, itahitaji GDD nyingine 796 kufikia ukomavu.
+Mahindi yalipata GDD 4 siku hiyo. Tukidhani ni aina ya mahindi inayohitaji GDD 800 ili kukomaa, itahitaji GDD nyingine 796 ili kukomaa.
 
-✅ Fanya utafiti. Kwa mimea yoyote uliyo nayo kwenye bustani yako, shule, au mbuga ya karibu, angalia kama unaweza kupata idadi ya GDD inayohitajika kufikia ukomavu au kutoa mazao.
+✅ Fanya utafiti. Kwa mimea yoyote uliyo nayo kwenye bustani yako, shuleni au bustani ya umma iliyo karibu, angalia kama unaweza kupata idadi ya GDD inayohitajika ili kukomaa au kutoa mazao.
 
-## Hesabu GDD kwa kutumia data ya sensa ya joto
+## Kokotoa GDD kwa kutumia data ya kihisi cha halijoto
 
-Mimea haikui kwa tarehe maalum - kwa mfano huwezi kupanda mbegu na kujua kwamba mmea utazaa matunda siku 100 baadaye. Badala yake, kama mkulima unaweza kuwa na wazo la takriban muda gani mmea unachukua kukua, kisha ungeangalia kila siku kuona mazao yako yameiva.
+Mimea haikui kwa kufuata tarehe maalum—kwa mfano, huwezi kupanda mbegu na kujua kwamba mmea utazaa matunda hasa baada ya siku 100. Badala yake, ukiwa mkulima unaweza kukadiria muda ambao mmea huchukua kukua, kisha ukakagua kila siku ili kuona wakati mazao yako tayari.
 
-Hii ina athari kubwa ya kazi kwenye shamba kubwa, na inahatarisha mkulima kukosa mazao ambayo yameiva mapema bila kutarajiwa. Kwa kupima joto, mkulima anaweza kuhesabu GDD ambayo mmea umepokea, na kumruhusu kuangalia tu karibu na ukomavu unaotarajiwa.
+Hili huongeza sana kazi katika shamba kubwa, na kuna hatari kwamba mkulima atakosa kuvuna mazao yanayokomaa mapema bila kutarajiwa. Kwa kupima halijoto, mkulima anaweza kukokotoa GDD ambazo mmea umepokea, na hivyo kukagua mazao karibu tu na wakati unaotarajiwa kukomaa.
 
-Kwa kukusanya data ya joto kwa kutumia kifaa cha IoT, mkulima anaweza kuarifiwa kiotomatiki wakati mimea iko karibu na ukomavu. Muundo wa kawaida wa hili ni kuwa na vifaa vya IoT kupima joto, kisha kuchapisha data hii ya telemetry kupitia mtandao kwa kutumia kitu kama MQTT. Nambari ya seva kisha husikiliza data hii na kuihifadhi mahali fulani, kama kwenye hifadhidata. Hii inamaanisha data inaweza kuchambuliwa baadaye, kama kazi ya usiku ya kuhesabu GDD kwa siku, kujumlisha GDD kwa kila zao hadi sasa na kutoa tahadhari ikiwa mmea uko karibu na ukomavu.
+Kwa kukusanya data ya halijoto kwa kutumia kifaa cha IoT, mkulima anaweza kuarifiwa kiotomatiki mimea inapokaribia kukomaa. Muundo wa kawaida wa mfumo huu ni kutumia vifaa vya IoT kupima halijoto, kisha kuchapisha data hii ya telemetry kupitia Intaneti kwa kutumia kitu kama MQTT. Kisha msimbo wa seva husikiliza data hii na kuihifadhi mahali fulani, kama vile kwenye hifadhidata. Hii inamaanisha kwamba data inaweza kuchanganuliwa baadaye, kwa mfano kwa kutumia kazi ya kila usiku kukokotoa GDD za siku hiyo, kujumlisha GDD za kila zao hadi sasa, na kutoa tahadhari mmea unapokaribia kukomaa.
 
-![Data ya telemetry inatumwa kwa seva na kisha kuhifadhiwa kwenye hifadhidata](../../../../../translated_images/sw/save-telemetry-database.ddc9c6bea0c5ba39.webp)
+![Data ya telemetry hutumwa kwenye seva kisha kuhifadhiwa kwenye hifadhidata](../../../../../translated_images/sw/save-telemetry-database.ddc9c6bea0c5ba39.webp)
 
-Nambari ya seva pia inaweza kuongeza data ya ziada. Kwa mfano, kifaa cha IoT kinaweza kuchapisha kitambulisho kuonyesha ni kifaa gani, na nambari ya seva inaweza kutumia hii kutafuta eneo la kifaa, na mazao gani kinachofuatilia. Pia inaweza kuongeza data ya msingi kama wakati wa sasa kwani baadhi ya vifaa vya IoT havina vifaa vinavyohitajika kufuatilia wakati sahihi, au vinahitaji nambari ya ziada kusoma wakati wa sasa kupitia mtandao.
+Msimbo wa seva pia unaweza kuongeza maelezo mengine kwenye data. Kwa mfano, kifaa cha IoT kinaweza kuchapisha kitambulisho kinachoonyesha ni kifaa gani, na msimbo wa seva unaweza kukitumia kutafuta mahali kifaa kilipo na mazao kinayofuatilia. Pia unaweza kuongeza data ya msingi kama vile muda wa sasa, kwa kuwa baadhi ya vifaa vya IoT havina maunzi yanayohitajika kufuatilia muda kwa usahihi, au vinahitaji msimbo wa ziada ili kusoma muda wa sasa kupitia Intaneti.
 
-✅ Kwa nini unadhani mashamba tofauti yanaweza kuwa na joto tofauti?
+✅ Kwa nini unafikiri mashamba tofauti yanaweza kuwa na halijoto tofauti?
 
-### Kazi - kuchapisha taarifa za joto
+### Kazi - chapisha taarifa za halijoto
 
-Fanya kazi kupitia mwongozo husika ili kuchapisha data ya joto kupitia MQTT kwa kutumia kifaa chako cha IoT ili iweze kuchambuliwa baadaye:
+Fuata mwongozo husika ili kuchapisha data ya halijoto kupitia MQTT ukitumia kifaa chako cha IoT, ili iweze kuchanganuliwa baadaye:
 
 * [Arduino - Wio Terminal](wio-terminal-temp-publish.md)
-* [Kompyuta ya bodi moja - Raspberry Pi/Kifaa cha IoT cha mtandaoni](single-board-computer-temp-publish.md)
+* [Kompyuta ya ubao mmoja - Raspberry Pi/Kifaa pepe cha IoT](single-board-computer-temp-publish.md)
 
-### Kazi - kukamata na kuhifadhi taarifa za joto
+### Kazi - nasa na uhifadhi taarifa za halijoto
 
-Baada ya kifaa cha IoT kuchapisha telemetry, nambari ya seva inaweza kuandikwa ili kujiunga na data hii na kuihifadhi. Badala ya kuihifadhi kwenye hifadhidata, nambari ya seva itaihifadhi kwenye faili ya Comma Separated Values (CSV). Faili za CSV huhifadhi data kama safu za thamani kama maandishi, na kila thamani ikitenganishwa na koma, na kila rekodi kwenye mstari mpya. Ni njia rahisi, inayosomeka na binadamu na inayoungwa mkono vizuri ya kuhifadhi data kama faili.
+Kifaa cha IoT kinapokuwa kinachapisha telemetry, msimbo wa seva unaweza kuandikwa ili kujiandikisha kupokea data hii na kuihifadhi. Badala ya kuihifadhi kwenye hifadhidata, msimbo wa seva utaihifadhi katika faili ya Thamani Zilizotenganishwa kwa Koma (CSV) faili. Faili za CSV huhifadhi data kama safu za thamani za maandishi, kila thamani ikitenganishwa na koma na kila rekodi ikiwa kwenye mstari mpya. Ni njia rahisi ya kuhifadhi data kwenye faili, inayosomeka na watu na inayoungwa mkono na mifumo mingi.
 
-Faili ya CSV itakuwa na safu mbili - *tarehe* na *joto*. Safu ya *tarehe* imewekwa kama tarehe na wakati wa sasa ambapo ujumbe ulipokelewa na seva, *joto* linatoka kwenye ujumbe wa telemetry.
+Faili ya CSV itakuwa na safu wima mbili - *tarehe* na *halijoto*. Safu wima ya *tarehe* itawekwa kuwa tarehe na saa ya sasa ambayo ujumbe ulipokelewa na seva; *halijoto* itatokana na ujumbe wa telemetry.
 
-1. Rudia hatua katika somo la 4 kuunda nambari ya seva ya kujiunga na telemetry. Huna haja ya kuongeza nambari ya kuchapisha amri.
+1. Rudia hatua katika somo la 4 ili kuunda msimbo wa seva unaojiandikisha kupokea telemetry. Huhitaji kuongeza msimbo wa kuchapisha amri.
 
-    Hatua za hili ni:
+    Hatua za kufanya hivi ni:
 
-    * Sanidi na wezesha Mazingira ya Virtual ya Python
+    * Sanidi na uwashe Mazingira Pepe ya Python
 
-    * Sakinisha kifurushi cha paho-mqtt kupitia pip
+    * Sakinisha kifurushi cha pip cha paho-mqtt
 
-    * Andika nambari ya kusikiliza ujumbe wa MQTT uliyochapishwa kwenye mada ya telemetry
+    * Andika msimbo wa kusikiliza ujumbe wa MQTT unaochapishwa kwenye mada ya telemetry
 
       > ⚠️ Unaweza kurejelea [maelekezo katika somo la 4 ya kuunda programu ya Python ya kupokea telemetry ikiwa inahitajika](../../../1-getting-started/lessons/4-connect-internet/README.md#receive-telemetry-from-the-mqtt-broker).
 
-    Peana jina la folda ya mradi huu `temperature-sensor-server`.
+    Taja folda ya mradi huu `temperature-sensor-server`.
 
-1. Hakikisha `client_name` inaakisi mradi huu:
+1. Hakikisha kwamba `client_name` inaonyesha mradi huu:
 
     ```cpp
     client_name = id + 'temperature_sensor_server'
     ```
 
-1. Ongeza uingizaji ufuatao juu ya faili, chini ya uingizaji uliopo:
+1. Ongeza imports zifuatazo juu ya faili, chini ya imports zilizopo:
 
     ```python
     from os import path
@@ -179,9 +179,9 @@ Faili ya CSV itakuwa na safu mbili - *tarehe* na *joto*. Safu ya *tarehe* imewek
     from datetime import datetime
     ```
 
-    Hii inaingiza maktaba ya kusoma faili, maktaba ya kuingiliana na faili za CSV, na maktaba ya kusaidia na tarehe na wakati.
+    Hii huleta maktaba ya kusoma faili, maktaba ya kuingiliana na faili za CSV, na maktaba ya kusaidia tarehe na saa.
 
-1. Ongeza nambari ifuatayo kabla ya kazi ya `handle_telemetry`:
+1. Ongeza msimbo ufuatao kabla ya `handle_telemetry` function:
 
     ```python
     temperature_file_name = 'temperature.csv'
@@ -193,20 +193,21 @@ Faili ya CSV itakuwa na safu mbili - *tarehe* na *joto*. Safu ya *tarehe* imewek
             writer.writeheader()
     ```
 
-    Nambari hii inatangaza baadhi ya constants kwa jina la faili la kuandika, na jina la vichwa vya safu kwa faili ya CSV. Safu ya kwanza ya faili ya CSV kwa kawaida ina vichwa vya safu vilivyotenganishwa na koma.
+    Msimbo huu hutangaza baadhi ya vigezo thabiti vya jina la faili litakaloandikiwa, na majina ya vichwa vya safu wima za faili ya CSV. Kwa kawaida, safu mlalo ya kwanza ya faili ya CSV huwa na vichwa vya safu wima vilivyotenganishwa kwa koma.
 
-    Nambari kisha inakagua kuona kama faili ya CSV tayari ipo. Ikiwa haipo, inaundwa na vichwa vya safu kwenye safu ya kwanza.
+    The code then checks to see if the CSV file already exists. If it doesn't exist, it is created with the column headers on the first row.
 
-1. Ongeza nambari ifuatayo mwishoni mwa kazi ya `handle_telemetry`:
+1. Ongeza msimbo ufuatao mwishoni mwa `handle_telemetry` kipengele cha kukokotoa:
 
     ```python
     with open(temperature_file_name, mode='a') as temperature_file:        
         temperature_writer = csv.DictWriter(temperature_file, fieldnames=fieldnames)
         temperature_writer.writerow({'date' : datetime.now().astimezone().replace(microsecond=0).isoformat(), 'temperature' : payload['temperature']})
     ```
-Faili hii inafungua faili la CSV, kisha inaongeza safu mpya mwishoni. Safu hiyo ina tarehe na muda wa sasa uliopangwa katika muundo unaosomeka kwa urahisi, ikifuatiwa na joto lililopokelewa kutoka kwa kifaa cha IoT. Data huhifadhiwa katika [muundo wa ISO 8601](https://wikipedia.org/wiki/ISO_8601) na eneo la saa, lakini bila microseconds.
 
-1. Endesha msimbo huu kama ulivyofanya awali, ukihakikisha kifaa chako cha IoT kinatuma data. Faili la CSV linaloitwa `temperature.csv` litaundwa katika folda hiyo hiyo. Ukilitazama utaona tarehe/muda na vipimo vya joto:
+    Msimbo huu hufungua faili la CSV, kisha huongeza safu mpya mwishoni. Safu hiyo ina tarehe na saa ya sasa katika umbizo linalosomeka na binadamu, ikifuatiwa na halijoto iliyopokelewa kutoka kwenye kifaa cha IoT. Data huhifadhiwa katika [umbizo la ISO 8601](https://wikipedia.org/wiki/ISO_8601) pamoja na saa za eneo, lakini bila mikrosekunde.
+
+1. Endesha msimbo huu kwa njia ileile kama hapo awali, ukihakikisha kwamba kifaa chako cha IoT kinatuma data. Faili la CSV linaloitwa `temperature.csv` litaundwa katika folda hiyo hiyo. Ukilitazama utaona tarehe/na nyakati pamoja na vipimo vya halijoto:
 
     ```output
     date,temperature
@@ -215,61 +216,62 @@ Faili hii inafungua faili la CSV, kisha inaongeza safu mpya mwishoni. Safu hiyo 
     2021-04-19T17:41:36-07:00,25
     ```
 
-1. Endesha msimbo huu kwa muda ili kukusanya data. Kwa hali bora, unapaswa kuendesha hii kwa siku nzima ili kukusanya data ya kutosha kwa mahesabu ya GDD.
+1. Endesha msimbo huu kwa muda ili kunasa data. Inafaa zaidi uendeshe msimbo huu kwa siku nzima ili kukusanya data ya kutosha kwa ajili ya hesabu za GDD.
 
+    > 💁 Ikiwa unatumia Kifaa Pepe cha IoT, chagua kisanduku cha kuteua cha nasibu na uweke masafa ili kuepuka kupata halijoto ileile kila mara thamani ya halijoto inaporejeshwa.
+    ![Chagua kisanduku cha kuteua cha nasibu na uweke masafa](../../../../../translated_images/sw/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+
+    > 💁 Ikiwa unataka kuendesha msimbo huu kwa siku nzima, unahitaji kuhakikisha kwamba kompyuta ambayo msimbo wa seva yako unaendeshwa haitalala, ama kwa kubadilisha mipangilio ya nishati au kwa kuendesha kitu kama [hati hii ya Python ya kuweka mfumo ukiwa amilifu](https://github.com/jaqsparow/keep-system-active).
     
-> 💁 Ikiwa unatumia Kifaa cha IoT cha Virtual, chagua kisanduku cha random na weka kiwango ili kuepuka kupata joto sawa kila wakati thamani ya joto inarudishwa.
-    ![Chagua kisanduku cha random na weka kiwango](../../../../../translated_images/sw/select-the-random-checkbox-and-set-a-range.32cf4bc7c12e797f.webp) 
+> 💁 Unaweza kupata msimbo huu katika folda ya [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server) .
 
-    > 💁 Ikiwa unataka kuendesha hii kwa siku nzima, basi unahitaji kuhakikisha kompyuta ambayo msimbo wa seva yako unaendesha haitalala, ama kwa kubadilisha mipangilio ya nguvu, au kuendesha kitu kama [msimbo huu wa Python wa kuweka mfumo ukiwa hai](https://github.com/jaqsparow/keep-system-active).
-    
-> 💁 Unaweza kupata msimbo huu katika folda ya [code-server/temperature-sensor-server](../../../../../2-farm/lessons/1-predict-plant-growth/code-server/temperature-sensor-server).
+### Kazi - kukokotoa GDD kwa kutumia data iliyohifadhiwa
 
-### Kazi - hesabu GDD ukitumia data iliyohifadhiwa
-
-Mara seva inapokusanya data ya joto, GDD ya mmea inaweza kuhesabiwa.
+Baada ya seva kunasa data ya halijoto, GDD ya mmea inaweza kukokotolewa.
 
 Hatua za kufanya hivi kwa mikono ni:
 
-1. Tafuta joto la msingi la mmea. Kwa mfano, kwa strawberry joto la msingi ni 10°C.
+1. Tafuta halijoto ya msingi ya mmea. Kwa mfano, kwa jordgubbar halijoto ya msingi ni 10°C.
 
-1. Kutoka kwa `temperature.csv`, tafuta joto la juu na la chini kwa siku hiyo.
+1. Kutoka kwenye `temperature.csv`, tafuta halijoto ya juu zaidi na ya chini zaidi kwa siku hiyo
 
-1. Tumia hesabu ya GDD iliyotolewa awali kuhesabu GDD.
+1. Tumia hesabu ya GDD iliyotolewa awali ili kukokotoa GDD
 
-Kwa mfano, ikiwa joto la juu kwa siku ni 25°C, na la chini ni 12°C:
+Kwa mfano, ikiwa halijoto ya juu zaidi kwa siku hiyo ni 25°C, na ya chini zaidi ni 12°C:
 
-![GDD = 25 + 12 gawanya kwa 2, kisha toa 10 kutoka kwa matokeo ukipata 8.5](../../../../../translated_images/sw/gdd-calculation-strawberries.59f57db94b22adb8.webp)
+![GDD = 25 pamoja na 12 gawanya kwa 2, kisha toa 10 kutoka kwenye jibu ili kupata 8.5](../../../../../translated_images/sw/gdd-calculation-strawberries.59f57db94b22adb8.webp)
 
 * 25 + 12 = 37
 * 37 / 2 = 18.5
 * 18.5 - 10 = 8.5
 
-Kwa hivyo strawberry zimepokea **8.5** GDD. Strawberry zinahitaji takriban 250 GDD ili kuzaa matunda, kwa hivyo bado kuna muda kidogo.
+Kwa hiyo jordgubbar zimepata **8.5** GDD. Jordgubbar zinahitaji takriban GDD 250 ili kuzaa matunda, kwa hiyo bado kuna muda kabla ya hapo.
 
 ---
 
 ## 🚀 Changamoto
 
-Mimea inahitaji zaidi ya joto ili kukua. Ni vitu gani vingine vinahitajika?
+Mimea inahitaji zaidi ya joto ili ikue. Inahitaji vitu gani vingine?
 
-Kwa hivi, tafuta kama kuna sensa zinazoweza kupima vitu hivyo. Je, kuna actuators za kudhibiti viwango hivi? Unawezaje kuweka pamoja kifaa kimoja au zaidi cha IoT ili kuboresha ukuaji wa mimea?
+Kwa vitu hivi, tafuta ikiwa kuna vitambuzi vinavyoweza kuvipima. Vipi kuhusu viamilishi vya kudhibiti viwango hivi? Ungeunganisha vipi kifaa kimoja au zaidi cha IoT ili kuboresha ukuaji wa mimea?
 
-## Maswali ya Baada ya Somo
+## Jaribio la baada ya somo
 
-[Maswali ya Baada ya Somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
+[Jaribio la baada ya somo](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/10)
 
-## Mapitio & Kujisomea
+## Marudio na Kujisomea
 
-* Soma zaidi kuhusu kilimo cha kidijitali kwenye [ukurasa wa Wikipedia wa Kilimo Kidijitali](https://wikipedia.org/wiki/Digital_agriculture). Pia soma zaidi kuhusu kilimo cha usahihi kwenye [ukurasa wa Wikipedia wa Kilimo cha Usahihi](https://wikipedia.org/wiki/Precision_agriculture).
-* Hesabu kamili ya growing degree days ni ngumu zaidi kuliko ile rahisi iliyotolewa hapa. Soma zaidi kuhusu equation ngumu na jinsi ya kushughulikia joto chini ya msingi kwenye [ukurasa wa Wikipedia wa Growing Degree Day](https://wikipedia.org/wiki/Growing_degree-day).
-* Chakula kinaweza kuwa adimu siku zijazo ikiwa bado tutatumia mbinu zile zile za kilimo. Jifunze zaidi kuhusu mbinu za kilimo za teknolojia ya juu katika [video ya Hi-Tech Farms of Future kwenye YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
+* Soma zaidi kuhusu kilimo cha kidijitali kwenye ukurasa wa [Kilimo cha Kidijitali wa Wikipedia](https://wikipedia.org/wiki/Digital_agriculture). Pia soma zaidi kuhusu kilimo cha usahihi kwenye ukurasa wa [Kilimo cha Usahihi wa Wikipedia](https://wikipedia.org/wiki/Precision_agriculture).
+* Hesabu kamili ya siku za ukuaji kulingana na halijoto ni changamano zaidi kuliko ile iliyorahisishwa iliyotolewa hapa. Soma zaidi kuhusu mlinganyo huo changamano na jinsi ya kushughulikia halijoto zilizo chini ya kiwango cha msingi kwenye ukurasa wa [Siku za Ukuaji wa Wikipedia](https://wikipedia.org/wiki/Growing_degree-day).
+* Huenda chakula kikawa haba siku zijazo hata kama bado tutatumia mbinu zilezile za kilimo. Jifunze zaidi kuhusu mbinu za kilimo za teknolojia ya juu katika video hii ya [Mashamba ya Teknolojia ya Juu ya Wakati Ujao kwenye YouTube](https://www.youtube.com/watch?v=KIEOuKD9KX8).
 
-## Kazi
+## Kazi ya Ziada
 
-[Onyesha data ya GDD ukitumia Jupyter Notebook](assignment.md)
+[Wasilisha data ya GDD kwa mchoro ukitumia Jupyter Notebook](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

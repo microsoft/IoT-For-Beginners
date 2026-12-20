@@ -1,40 +1,40 @@
-# Класификуј слику - Виртуелни IoT хардвер и Raspberry Pi
+# Класификација слике – виртуелни IoT хардвер и Raspberry Pi
 
-У овом делу лекције, послаћете слику снимљену камером на Custom Vision сервис ради класификације.
+У овом делу лекције послаћете слику коју је снимила камера услузи Custom Vision да бисте је класификовали.
 
-## Слање слика на Custom Vision
+## Слање слика у Custom Vision
 
-Custom Vision сервис има Python SDK који можете користити за класификацију слика.
+Услуга Custom Vision има Python SDK који можете да користите за класификацију слика.
 
-### Задатак - слање слика на Custom Vision
+### Задатак – слање слика у Custom Vision
 
-1. Отворите фасциклу `fruit-quality-detector` у VS Code. Ако користите виртуелни IoT уређај, уверите се да је виртуелно окружење покренуто у терминалу.
+1. Отворите фасциклу `fruit-quality-detector` у VS Code-у. Ако користите виртуелни IoT уређај, проверите да ли је виртуелно окружење покренуто у терминалу.
 
-1. Python SDK за слање слика на Custom Vision доступан је као Pip пакет. Инсталирајте га следећом командом:
+1. Python SDK за слање слика у Custom Vision доступан је као Pip пакет. Инсталирајте га следећом командом:
 
     ```sh
     pip3 install azure-cognitiveservices-vision-customvision
     ```
 
-1. Додајте следеће import изјаве на врх фајла `app.py`:
+1. Додајте следеће наредбе за увоз на почетак датотеке `app.py` :
 
     ```python
     from msrest.authentication import ApiKeyCredentials
     from azure.cognitiveservices.vision.customvision.prediction import CustomVisionPredictionClient
     ```
 
-    Ово укључује неке модуле из Custom Vision библиотека, један за аутентификацију са prediction key, и један за обезбеђивање prediction client класе која може позивати Custom Vision.
+    Овим се увозе неки модули из библиотека Custom Vision: један за аутентификацију помоћу кључа за предвиђање, а други за обезбеђивање класе клијента за предвиђање која може да позива Custom Vision.
 
-1. Додајте следећи код на крај фајла:
+1. Додајте следећи код на крај датотеке:
 
     ```python
     prediction_url = '<prediction_url>'
     prediction_key = '<prediction key>'
     ```
 
-    Замените `<prediction_url>` са URL-ом који сте копирали из дијалога *Prediction URL* раније у овој лекцији. Замените `<prediction key>` са prediction key који сте копирали из истог дијалога.
+    Замените `<prediction_url>` URL адресом коју сте копирали из дијалога *URL за предвиђање* раније у овој лекцији. Замените `<prediction key>` кључем за предвиђање који сте копирали из истог дијалога.
 
-1. Prediction URL који је обезбеђен у дијалогу *Prediction URL* дизајниран је за директно коришћење при позивању REST ендпоинта. Python SDK користи делове URL-а на различитим местима. Додајте следећи код да бисте раздвојили овај URL на потребне делове:
+1. URL за предвиђање који је приказан у дијалогу *URL за предвиђање* предвиђен је за директно позивање REST крајње тачке. Python SDK користи делове URL адресе на различитим местима. Додајте следећи код да бисте издвојили потребне делове ове URL адресе:
 
     ```python
     parts = prediction_url.split('/')
@@ -43,25 +43,25 @@ Custom Vision сервис има Python SDK који можете корист�
     iteration_name = parts[9]
     ```
 
-    Ово дели URL, извлачећи ендпоинт `https://<location>.api.cognitive.microsoft.com`, ID пројекта и име објављене итерације.
+    Овим се URL дели на делове и издваја крајња тачка за `https://<location>.api.cognitive.microsoft.com`, ID пројекта и назив објављене итерације.
 
-1. Направите predictor објекат за извршавање предвиђања помоћу следећег кода:
+1. Направите објекат за предвиђање помоћу следећег кода:
 
     ```python
     prediction_credentials = ApiKeyCredentials(in_headers={"Prediction-key": prediction_key})
     predictor = CustomVisionPredictionClient(endpoint, prediction_credentials)
     ```
 
-    `prediction_credentials` обухватају prediction key. Они се затим користе за креирање prediction client објекта који показује на ендпоинт.
+    Класа `prediction_credentials` обмотава кључ за предвиђање. Они се затим користе за креирање објекта клијента за предвиђање који показује на крајњу тачку.
 
-1. Пошаљите слику на Custom Vision користећи следећи код:
+1. Пошаљите слику у Custom Vision помоћу следећег кода:
 
     ```python
     image.seek(0)
     results = predictor.classify_image(project_id, iteration_name, image)
     ```
 
-    Ово враћа слику на почетак, а затим је шаље prediction client-у.
+    Ово враћа позицију слике на почетак, а затим је шаље клијенту за предвиђање.
 
 1. На крају, прикажите резултате помоћу следећег кода:
 
@@ -70,11 +70,11 @@ Custom Vision сервис има Python SDK који можете корист�
         print(f'{prediction.tag_name}:\t{prediction.probability * 100:.2f}%')
     ```
 
-    Ово ће проћи кроз сва предвиђања која су враћена и приказати их у терминалу. Вероватноће које се враћају су бројеви са покретним зарезом од 0-1, где је 0 шанса од 0% да се подудара са ознаком, а 1 шанса од 100%.
+    Овим ће се проћи кроз сва враћена предвиђања и приказати их у терминалу. Враћене вероватноће су децимални бројеви у опсегу 0–1, где 0 означава вероватноћу од 0% да се ознака подудара, а 1 вероватноћу од 100%.
 
-    > 💁 Класификатори слика ће вратити проценат за све ознаке које су коришћене. Свака ознака ће имати вероватноћу да слика одговара тој ознаци.
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-1. Покрените свој код, са камером усмереном на неко воће, одговарајући сет слика, или воће видљиво на вашој веб камери ако користите виртуелни IoT хардвер. Видећете излаз у конзоли:
+1. Покрените код тако да камера буде усмерена ка неком воћу, одговарајућем скупу слика или воћу видљивом на веб-камери ако користите виртуелни IoT хардвер. Излаз ће се приказати у конзоли:
 
     ```output
     (.venv) ➜  fruit-quality-detector python app.py
@@ -82,15 +82,17 @@ Custom Vision сервис има Python SDK који можете корист�
     unripe: 43.16%
     ```
 
-    Моћи ћете да видите слику која је снимљена, као и ове вредности у картици **Predictions** у Custom Vision.
+    Видећете снимљену слику и ове вредности на картици **Предвиђања** у услузи Custom Vision.
 
-    ![Банана у Custom Vision предвиђена као зрела са 56.8% и незрела са 43.1%](../../../../../translated_images/sr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/sr/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 Овај код можете пронаћи у фасцикли [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) или [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device).
+> 💁 Овај код можете пронаћи у фасцикли [code-classify/pi](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/pi) или [code-classify/virtual-iot-device](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/virtual-iot-device) .
 
-😀 Ваш програм за класификацију квалитета воћа је био успешан!
+😀 Програм за класификацију квалитета воћа успешно је направљен!
 
 ---
 
-**Одрицање од одговорности**:  
-Овај документ је преведен коришћењем услуге за превођење помоћу вештачке интелигенције [Co-op Translator](https://github.com/Azure/co-op-translator). Иако се трудимо да обезбедимо тачност, молимо вас да имате у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати меродавним извором. За критичне информације препоручује се професионални превод од стране људи. Не преузимамо одговорност за било каква погрешна тумачења или неспоразуме који могу настати услед коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Изјава о одрицању одговорности**:
+Овај документ је преведен коришћењем услуге за аутоматски превод [Co-op Translator](https://github.com/Azure/co-op-translator). Иако тежимо тачности, имајте у виду да аутоматски преводи могу садржати грешке или нетачности. Оригинални документ на његовом изворном језику треба сматрати ауторитативним извором. За критичне информације препоручује се професионални људски превод. Нисмо одговорни за било каква неспоразума или погрешна тумачења која произилазе из коришћења овог превода.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

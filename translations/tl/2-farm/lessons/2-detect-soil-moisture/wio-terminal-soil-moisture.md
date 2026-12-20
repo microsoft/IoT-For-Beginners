@@ -1,18 +1,18 @@
-# Sukatin ang Halumigmig ng Lupa - Wio Terminal
+# Sukatin ang halumigmig ng lupa - Wio Terminal
 
-Sa bahaging ito ng aralin, magdadagdag ka ng capacitive soil moisture sensor sa iyong Wio Terminal, at babasahin ang mga halaga mula dito.
+Sa bahaging ito ng aralin, magdaragdag ka ng capacitive soil moisture sensor sa iyong Wio Terminal at babasahin ang mga value mula rito.
 
-## Kagamitan
+## Hardware
 
 Kailangan ng Wio Terminal ng capacitive soil moisture sensor.
 
-Ang sensor na gagamitin mo ay isang [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), na sumusukat sa halumigmig ng lupa sa pamamagitan ng pag-detect ng capacitance ng lupa, isang katangian na nagbabago habang nagbabago ang halumigmig ng lupa. Kapag tumataas ang halumigmig ng lupa, bumababa ang boltahe.
+Ang sensor na gagamitin mo ay isang [Capacitive Soil Moisture Sensor](https://www.seeedstudio.com/Grove-Capacitive-Moisture-Sensor-Corrosion-Resistant.html), na sumusukat sa halumigmig ng lupa sa pamamagitan ng pagtukoy sa capacitance ng lupa, isang katangiang nagbabago kasabay ng pagbabago ng halumigmig ng lupa. Habang tumataas ang halumigmig ng lupa, bumababa ang boltahe.
 
-Ito ay isang analog sensor, kaya nakakonekta ito sa analog pins ng Wio Terminal, gamit ang onboard ADC upang lumikha ng halaga mula 0-1,023.
+Analog na sensor ito, kaya ikinokonekta ito sa mga analog pin ng Wio Terminal at gumagamit ng nakalaang ADC para makabuo ng value mula 0–1,023.
 
 ### Ikonekta ang soil moisture sensor
 
-Ang Grove soil moisture sensor ay maaaring ikonekta sa configurable analog/digital port ng Wio Terminal.
+Maaaring ikonekta ang Grove soil moisture sensor sa configurable analog/digital port ng Wio Terminal.
 
 #### Gawain - ikonekta ang soil moisture sensor
 
@@ -20,52 +20,52 @@ Ikonekta ang soil moisture sensor.
 
 ![Isang Grove soil moisture sensor](../../../../../translated_images/tl/grove-capacitive-soil-moisture-sensor.e7f0776cce30e78b.webp)
 
-1. Ipasok ang isang dulo ng Grove cable sa socket ng soil moisture sensor. Isa lang ang tamang paraan ng pagpasok nito.
+1. Isaksak ang isang dulo ng Grove cable sa socket ng soil moisture sensor. Iisa lang ang tamang direksiyon ng pagkakakabit nito.
 
-1. Kapag ang Wio Terminal ay hindi nakakonekta sa iyong computer o ibang power supply, ikonekta ang kabilang dulo ng Grove cable sa Grove socket sa kanang bahagi ng Wio Terminal habang nakatingin ka sa screen. Ito ang socket na pinakamalayo sa power button.
+1. Habang hindi nakakonekta ang Wio Terminal sa computer mo o sa ibang pinagmumulan ng kuryente, ikonekta ang kabilang dulo ng Grove cable sa kanang Grove socket ng Wio Terminal kapag nakaharap ka sa screen. Ito ang socket na pinakamalayo sa power button.
 
-![Ang Grove soil moisture sensor na nakakonekta sa kanang socket](../../../../../translated_images/tl/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
+![Nakakonekta ang Grove soil moisture sensor sa kanang socket](../../../../../translated_images/tl/wio-soil-moisture-sensor.46919b61c3f6cb74.webp)
 
-1. Ipasok ang soil moisture sensor sa lupa. Mayroon itong 'highest position line' - isang puting linya sa sensor. Ipasok ang sensor hanggang sa linya ngunit huwag lalampas dito.
+1. Ipasok ang soil moisture sensor sa lupa. Mayroon itong 'highest position line'—isang puting guhit sa sensor. Ipasok ang sensor hanggang sa guhit, ngunit huwag itong lumampas dito.
 
-![Ang Grove soil moisture sensor sa lupa](../../../../../translated_images/tl/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
+![Ang Grove soil moisture sensor na nakabaon sa lupa](../../../../../translated_images/tl/soil-moisture-sensor-in-soil.bfad91002bda5e96.webp)
 
-1. Maaari mo nang ikonekta ang Wio Terminal sa iyong computer.
+1. Maaari mo nang ikonekta ang Wio Terminal sa computer mo.
 
 ## Iprograma ang soil moisture sensor
 
-Ang Wio Terminal ay maaari nang iprograma upang magamit ang nakakabit na soil moisture sensor.
+Maaari nang iprograma ang Wio Terminal para gamitin ang nakakabit na soil moisture sensor.
 
 ### Gawain - iprograma ang soil moisture sensor
 
 Iprograma ang device.
 
-1. Gumawa ng bagong Wio Terminal project gamit ang PlatformIO. Tawagin ang proyektong ito na `soil-moisture-sensor`. Magdagdag ng code sa `setup` function upang i-configure ang serial port.
+1. Gumawa ng bagong Wio Terminal project gamit ang PlatformIO. Pangalanan ang proyektong ito `soil-moisture-sensor`. Magdagdag ng code sa `setup` function para i-configure ang serial port.
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#create-a-platformio-project).
 
-1. Walang library para sa sensor na ito, sa halip maaari kang magbasa mula sa analog pin gamit ang built-in na Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) function. Magsimula sa pag-configure ng analog pin para sa input upang mabasa ang mga halaga mula dito sa pamamagitan ng pagdaragdag ng sumusunod sa `setup` function.
+1. Walang library para sa sensor na ito. Sa halip, maaari kang bumasa mula sa analog pin gamit ang built-in na Arduino [`analogRead`](https://www.arduino.cc/reference/en/language/functions/analog-io/analogread/) function. Magsimula sa pag-configure sa analog pin para maging input ito, upang mabasa ang mga value mula rito, sa pamamagitan ng pagdaragdag ng sumusunod sa `setup` function.
 
     ```cpp
     pinMode(A0, INPUT);
     ```
 
-    Sinet nito ang `A0` pin, ang pinagsamang analog/digital pin, bilang input pin na maaaring basahin ang boltahe.
+    Itinatakda nito ang `A0` pin, ang pinagsamang analog/digital pin, bilang input pin kung saan mababasa ang boltahe.
 
-1. Magdagdag ng sumusunod sa `loop` function upang basahin ang boltahe mula sa pin na ito:
+1. Idagdag ang sumusunod sa `loop` function para basahin ang boltahe mula sa pin na ito:
 
     ```cpp
     int soil_moisture = analogRead(A0);
     ```
 
-1. Sa ibaba ng code na ito, magdagdag ng sumusunod na code upang i-print ang halaga sa serial port:
+1. Sa ibaba ng code na ito, idagdag ang sumusunod na code para i-print ang value sa serial port:
 
     ```cpp
     Serial.print("Soil Moisture: ");
     Serial.println(soil_moisture);
     ```
 
-1. Sa wakas, magdagdag ng delay sa dulo ng 10 segundo:
+1. Panghuli, magdagdag ng 10 segundong delay sa dulo:
 
     ```cpp
     delay(10000);
@@ -73,9 +73,9 @@ Iprograma ang device.
 
 1. I-build at i-upload ang code sa Wio Terminal.
 
-    > ⚠️ Maaari kang sumangguni sa [mga tagubilin para sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
+    > ⚠️ Maaari mong tingnan ang [mga tagubilin sa paggawa ng PlatformIO project sa project 1, lesson 1 kung kinakailangan](../../../1-getting-started/lessons/1-introduction-to-iot/wio-terminal.md#write-the-hello-world-app).
 
-1. Kapag na-upload na, maaari mong i-monitor ang halumigmig ng lupa gamit ang serial monitor. Magdagdag ng tubig sa lupa, o alisin ang sensor mula sa lupa, at tingnan ang pagbabago ng halaga.
+1. Pagkatapos mag-upload, masusubaybayan mo ang halumigmig ng lupa gamit ang serial monitor. Magdagdag ng tubig sa lupa o alisin ang sensor dito, at tingnan kung paano nagbabago ang value.
 
     ```output
     > Executing task: platformio device monitor <
@@ -96,13 +96,15 @@ Iprograma ang device.
     Soil Moisture: 391
     ```
 
-    Sa halimbawa ng output sa itaas, makikita mo ang pagbaba ng boltahe habang dinadagdagan ang tubig.
+    Sa halimbawang output sa itaas, makikita mong bumababa ang boltahe habang nagdaragdag ng tubig.
 
-> 💁 Maaari mong makita ang code na ito sa [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) folder.
+> 💁 Makikita mo ang code na ito sa folder na [code/wio-terminal](../../../../../2-farm/lessons/2-detect-soil-moisture/code/wio-terminal) .
 
-😀 Tagumpay ang iyong programa para sa soil moisture sensor!
+😀 Matagumpay ang programa mo para sa soil moisture sensor!
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

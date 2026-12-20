@@ -1,14 +1,23 @@
 # Katkıda Bulunma
 
-Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı, bir Katkıda Bulunma Lisans Sözleşmesi'ni (CLA) kabul etmenizi gerektirir. Bu sözleşme, katkınızı kullanma hakkını bize verdiğinizi ve bu hakkı gerçekten verdiğinizi beyan eder. Ayrıntılar için https://cla.microsoft.com adresini ziyaret edebilirsiniz.
+Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı,
+bir Katkıda Bulunan Lisans Sözleşmesi'ni kabul etmenizi (CLA) ve aşağıdaki beyanı vermenizi gerektirir:
+katkınızı kullanma haklarını bize verme hakkına sahip olduğunuzu ve bu hakları gerçekten verdiğinizi. Ayrıntılar için şu adresi ziyaret edin
+https://cla.microsoft.com.
 
-> Önemli: Bu depodaki metinleri çevirirken, lütfen makine çevirisi kullanmadığınızdan emin olun. Çeviriler topluluk tarafından doğrulanacaktır, bu yüzden yalnızca yetkin olduğunuz dillerde çeviri yapmayı gönüllü olarak üstlenin.
+> Önemli: Bu depodaki metinleri çevirirken lütfen makine çevirisi kullanmayın. Çevirileri topluluk aracılığıyla doğrulayacağız; bu nedenle lütfen yalnızca yeterli düzeyde bildiğiniz dillerdeki çeviriler için gönüllü olun.
 
-Bir pull request gönderdiğinizde, bir CLA-bot otomatik olarak bir CLA sağlamanız gerekip gerekmediğini belirleyecek ve PR'ı uygun şekilde işaretleyecektir (örneğin, etiket, yorum). Bot tarafından sağlanan talimatları takip etmeniz yeterlidir. Tüm CLA kullanan depolar için bunu yalnızca bir kez yapmanız gerekecek.
+Bir çekme isteği gönderdiğinizde, bir CLA botu otomatik olarak
+CLA sağlamanız gerekip gerekmediğini belirler ve çekme isteğini uygun şekilde işaretler (ör. etiket, yorum). Yalnızca şu
+botun sağladığı talimatları izlemeniz yeterlidir. CLA'mızı kullanan tüm depolarda bunu yalnızca bir kez yapmanız gerekir.
 
-Bu proje [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/) benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS](https://opensource.microsoft.com/codeofconduct/faq/) bölümünü okuyabilir veya ek sorularınız ya da yorumlarınız için [opencode@microsoft.com](mailto:opencode@microsoft.com) adresine e-posta gönderebilirsiniz.
+Bu proje, [Microsoft Açık Kaynak Davranış Kuralları'nı](https://opensource.microsoft.com/codeofconduct/).
+benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS'sini](https://opensource.microsoft.com/codeofconduct/faq/)
+okuyun veya [opencode@microsoft.com](mailto:opencode@microsoft.com) adresine başka sorularınız ya da yorumlarınız varsa ulaşın.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

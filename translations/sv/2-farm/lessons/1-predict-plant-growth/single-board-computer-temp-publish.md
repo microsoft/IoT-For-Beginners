@@ -1,49 +1,49 @@
-# Publicera temperatur - Virtuell IoT-hårdvara och Raspberry Pi
+# Publicera temperatur – virtuell IoT-maskinvara och Raspberry Pi
 
-I denna del av lektionen kommer du att publicera temperaturvärden som upptäcks av Raspberry Pi eller Virtuell IoT-enhet via MQTT så att de senare kan användas för att beräkna GDD.
+I den här delen av lektionen publicerar du temperaturvärdena som identifieras av Raspberry Pi eller den virtuella IoT-enheten via MQTT, så att de kan användas senare för att beräkna GDD.
 
 ## Publicera temperaturen
 
-När temperaturen har lästs kan den publiceras via MQTT till någon "server"-kod som kommer att läsa värdena och lagra dem redo att användas för en GDD-beräkning.
+När temperaturen har lästs av kan den publiceras via MQTT till viss ”serverkod” som läser av värdena och lagrar dem så att de kan användas för en GDD-beräkning.
 
-### Uppgift - publicera temperaturen
+### Uppgift – publicera temperaturen
 
-Programmera enheten att publicera temperaturdata.
+Programmera enheten så att den publicerar temperaturdata.
 
-1. Öppna projektet för appen `temperature-sensor` om det inte redan är öppet.
+1. Öppna `temperature-sensor` app-projektet om det inte redan är öppet
 
-1. Upprepa stegen du gjorde i lektion 4 för att ansluta till MQTT och skicka telemetri. Du kommer att använda samma offentliga Mosquitto-broker.
+1. Upprepa stegen från lektion 4 för att ansluta till MQTT och skicka telemetri. Du använder samma offentliga Mosquitto-broker.
 
-    Stegen för detta är:
+    Stegen är följande:
 
-    - Lägg till MQTT pip-paketet
+    - Lägg till pip-paketet för MQTT
     - Lägg till koden för att ansluta till MQTT-brokern
     - Lägg till koden för att publicera telemetri
 
-    > ⚠️ Se [instruktionerna för att ansluta till MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) och [instruktionerna för att skicka telemetri](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) från lektion 4 om det behövs.
+    > ⚠️ Se [anvisningarna för att ansluta till MQTT](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) och [anvisningarna för att skicka telemetri](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) från lektion 4 om det behövs.
 
-1. Se till att `client_name` återspeglar namnet på detta projekt:
+1. Se till att `client_name` återspeglar namnet på det här projektet:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. För telemetrin, istället för att skicka ett ljusvärde, skicka temperaturvärdet som lästs från DHT-sensorn i en egenskap i JSON-dokumentet kallad `temperature`:
+1. För telemetrin ska du i stället för att skicka ett ljusvärde skicka temperaturvärdet från DHT-sensorn i en egenskap i JSON-dokumentet med namnet `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Temperaturvärdet behöver inte läsas särskilt ofta - det kommer inte att ändras mycket på kort tid, så ställ in `time.sleep` till 10 minuter:
+1. Temperaturvärdet behöver inte läsas av särskilt ofta – det ändras inte mycket under en kort tidsperiod, så ställ in `time.sleep` på 10 minuter:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 Funktionen `sleep` tar tiden i sekunder, så för att göra det lättare att läsa skickas värdet som resultatet av en beräkning. 60 sekunder på en minut, så 10 x (60 sekunder på en minut) ger en fördröjning på 10 minuter.
+    > 💁 `sleep` funktionen tar tiden i sekunder, så för att göra värdet lättare att läsa skickas det som resultatet av en beräkning. Det går 60 s på en minut, så 10 × (60 s på en minut) ger en fördröjning på 10 minuter.
 
-1. Kör koden på samma sätt som du körde koden från den tidigare delen av uppgiften. Om du använder en virtuell IoT-enhet, se till att CounterFit-appen körs och att fukt- och temperatursensorerna har skapats på rätt pinnar.
+1. Kör koden på samma sätt som du körde koden från föregående del av uppgiften. Om du använder en virtuell IoT-enhet ska du se till att CounterFit-appen körs och att fuktighets- och temperatursensorerna har skapats på rätt stift.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Programmera enheten att publicera temperaturdata.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Du kan hitta denna kod i mappen [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) eller mappen [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi).
+> 💁 Du hittar den här koden i mappen [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) eller i mappen [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) .
 
-😀 Du har framgångsrikt publicerat temperaturen som telemetri från din enhet.
+😀 Du har publicerat temperaturen som telemetri från enheten.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

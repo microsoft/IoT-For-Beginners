@@ -1,18 +1,18 @@
-# Připojte své IoT zařízení ke cloudu - Wio Terminal
+# Připojení zařízení IoT ke cloudu – Wio Terminal
 
-V této části lekce připojíte svůj Wio Terminal k IoT Hubu, abyste mohli odesílat telemetrii a přijímat příkazy.
+V této části lekce připojíte zařízení Wio Terminal ke službě IoT Hub, abyste mohli odesílat telemetrii a přijímat příkazy.
 
-## Připojte své zařízení k IoT Hubu
+## Připojení zařízení ke službě IoT Hub
 
-Dalším krokem je připojení vašeho zařízení k IoT Hubu.
+Dalším krokem je připojit zařízení ke službě IoT Hub.
 
-### Úkol - připojení k IoT Hubu
+### Úkol – připojení ke službě IoT Hub
 
-1. Otevřete projekt `soil-moisture-sensor` ve VS Code.
+1. Otevřete `soil-moisture-sensor` projekt ve VS Code
 
-1. Otevřete soubor `platformio.ini`. Odstraňte závislost na knihovně `knolleary/PubSubClient`. Tato knihovna byla použita pro připojení k veřejnému MQTT brokeru, ale není potřeba pro připojení k IoT Hubu.
+1. Otevřete `platformio.ini` soubor. Odeberte `knolleary/PubSubClient` závislost na knihovně. Ta sloužila k připojení k veřejnému zprostředkovateli MQTT a pro připojení ke službě IoT Hub není potřeba.
 
-1. Přidejte následující závislosti knihoven:
+1. Přidejte následující závislosti na knihovny:
 
     ```ini
     seeed-studio/Seeed Arduino RTC @ 2.0.0
@@ -23,27 +23,27 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    Knihovna `Seeed Arduino RTC` poskytuje kód pro interakci s reálným časem na Wio Terminalu, který se používá ke sledování času. Zbývající knihovny umožňují vašemu IoT zařízení připojit se k IoT Hubu.
+    Knihovna `Seeed Arduino RTC` poskytuje kód pro práci s hodinami reálného času v zařízení Wio Terminal, které slouží ke sledování času. Zbývající knihovny umožňují zařízení IoT připojit se ke službě IoT Hub.
 
-1. Přidejte následující na konec souboru `platformio.ini`:
+1. Na konec souboru `platformio.ini` přidejte následující:
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Toto nastavuje příznak kompilátoru, který je potřeba při kompilaci kódu Arduino IoT Hub.
+    Tím se nastaví příznak kompilátoru, který je potřeba při kompilaci kódu Arduino IoT Hub.
 
-1. Otevřete hlavičkový soubor `config.h`. Odstraňte všechna nastavení MQTT a přidejte následující konstantu pro připojovací řetězec zařízení:
+1. Otevřete `config.h` soubor záhlaví. Odeberte všechna nastavení MQTT a přidejte následující konstantu pro připojovací řetězec zařízení:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Nahraďte `<connection string>` připojovacím řetězcem pro vaše zařízení, který jste zkopírovali dříve.
+    Nahraďte `<connection string>` připojovacím řetězcem zařízení, který jste předtím zkopírovali.
 
-1. Připojení k IoT Hubu používá token založený na čase. To znamená, že IoT zařízení musí znát aktuální čas. Na rozdíl od operačních systémů jako Windows, macOS nebo Linux, mikrokontroléry automaticky nesynchronizují aktuální čas přes internet. To znamená, že musíte přidat kód pro získání aktuálního času ze serveru [NTP](https://wikipedia.org/wiki/Network_Time_Protocol). Jakmile je čas získán, může být uložen v reálném časovém hodinách na Wio Terminalu, což umožňuje požadovat správný čas později, za předpokladu, že zařízení neztratí napájení. Přidejte nový soubor nazvaný `ntp.h` s následujícím kódem:
+1. Připojení ke službě IoT Hub používá token založený na čase. Zařízení IoT proto potřebuje znát aktuální čas. Na rozdíl od operačních systémů, jako jsou Windows, macOS nebo Linux, mikrokontroléry aktuální čas přes internet automaticky nesynchronizují. Budete tedy muset přidat kód, který získá aktuální čas ze serveru [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) . Po získání času jej lze uložit do hodin reálného času v zařízení Wio Terminal, což umožní později zjistit správný čas, pokud zařízení mezitím neztratí napájení. Přidejte nový soubor s názvem `ntp.h` s následujícím kódem:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     }
     ```
 
-    Podrobnosti tohoto kódu jsou mimo rozsah této lekce. Definuje funkci nazvanou `initTime`, která získává aktuální čas ze serveru NTP a používá jej k nastavení hodin na Wio Terminalu.
+    Podrobnosti tohoto kódu přesahují rámec této lekce. Definuje funkci s názvem `initTime` , která získá aktuální čas ze serveru NTP a použije jej k nastavení hodin v zařízení Wio Terminal.
 
-1. Otevřete soubor `main.cpp` a odstraňte veškerý kód MQTT, včetně hlavičkového souboru `PubSubClient.h`, deklarace proměnné `PubSubClient`, metod `reconnectMQTTClient` a `createMQTTClient` a všech volání těchto proměnných a metod. Tento soubor by měl obsahovat pouze kód pro připojení k WiFi, získání vlhkosti půdy a vytvoření JSON dokumentu s těmito daty.
+1. Otevřete `main.cpp` soubor a odeberte veškerý kód MQTT, včetně `PubSubClient.h` souboru záhlaví, deklarace proměnné `PubSubClient` , `reconnectMQTTClient` a `createMQTTClient` metod a všech volání těchto proměnných a metod. Tento soubor by měl obsahovat pouze kód pro připojení k Wi-Fi, získání vlhkosti půdy a vytvoření dokumentu JSON, který ji obsahuje.
 
-1. Přidejte následující direktivy `#include` na začátek souboru `main.cpp`, abyste zahrnuli hlavičkové soubory pro knihovny IoT Hubu a pro nastavení času:
+1. Přidejte následující `#include` direktivy na začátek souboru `main.cpp` a zahrňte tak soubory záhlaví pro knihovny IoT Hub a pro nastavení času:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     #include "ntp.h"
     ```
 
-1. Přidejte následující volání na konec funkce `setup`, abyste nastavili aktuální čas:
+1. Na konec funkce `setup` přidejte následující volání, které nastaví aktuální čas:
 
     ```cpp
     initTime();
     ```
 
-1. Přidejte následující deklaraci proměnné na začátek souboru, těsně pod direktivy `#include`:
+1. Na začátek souboru, hned za direktivy include, přidejte následující deklaraci proměnné:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Tím se deklaruje `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, což je handle pro připojení k IoT Hubu.
+    Tím se deklaruje `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, což je popisovač připojení ke službě IoT Hub.
 
-1. Pod tímto přidejte následující kód:
+1. Pod tuto část přidejte následující kód:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     }
     ```
 
-    Tím se deklaruje callback funkce, která bude volána, když se změní stav připojení k IoT Hubu, například při připojení nebo odpojení. Stav je odeslán na sériový port.
+    Tím se deklaruje funkce zpětného volání, která se zavolá při změně stavu připojení ke službě IoT Hub, například při připojení nebo odpojení. Stav se odešle na sériový port.
 
-1. Pod tímto přidejte funkci pro připojení k IoT Hubu:
+1. Pod tuto část přidejte funkci pro připojení ke službě IoT Hub:
 
     ```cpp
     void connectIoTHub()
@@ -155,15 +155,15 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     }
     ```
 
-    Tento kód inicializuje knihovnu IoT Hubu, poté vytvoří připojení pomocí připojovacího řetězce v hlavičkovém souboru `config.h`. Toto připojení je založeno na MQTT. Pokud připojení selže, je to odesláno na sériový port - pokud to vidíte ve výstupu, zkontrolujte připojovací řetězec. Nakonec je nastavena callback funkce pro stav připojení.
+    Tento kód inicializuje knihovnu IoT Hub a poté vytvoří připojení pomocí připojovacího řetězce v souboru záhlaví `config.h` . Toto připojení je založeno na MQTT. Pokud se připojení nezdaří, zobrazí se tato informace na sériovém portu – pokud ji uvidíte ve výstupu, zkontrolujte připojovací řetězec. Nakonec se nastaví zpětné volání stavu připojení.
 
-1. Zavolejte tuto funkci ve funkci `setup` pod voláním `initTime`:
+1. Tuto funkci zavolejte ve funkci `setup` pod voláním `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Stejně jako u MQTT klienta, tento kód běží na jednom vlákně, takže potřebuje čas na zpracování zpráv odesílaných hubem a zpráv odesílaných do hubu. Přidejte následující na začátek funkce `loop`, abyste to umožnili:
+1. Stejně jako u klienta MQTT běží tento kód v jediném vlákně, takže potřebuje čas na zpracování zpráv odesílaných ze služby Hub i jí samotné. Přidejte následující kód na začátek funkce `loop` , aby se o to postaral:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
@@ -179,17 +179,17 @@ Dalším krokem je připojení vašeho zařízení k IoT Hubu.
     The device client is connected to iothub
     ```
 
-    Ve výstupu můžete vidět, jak se načítá čas z NTP, následovaný připojením klienta zařízení. Připojení může trvat několik sekund, takže můžete vidět vlhkost půdy ve výstupu, zatímco se zařízení připojuje.
+    Ve výstupu uvidíte načtení času NTP a poté připojení klienta zařízení. Připojení může trvat několik sekund, takže během připojování zařízení se může ve výstupu zobrazovat vlhkost půdy.
 
-    > 💁 UNIX čas z NTP můžete převést na čitelnější verzi pomocí webové stránky jako [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
 ## Odesílání telemetrie
 
-Nyní, když je vaše zařízení připojeno, můžete odesílat telemetrii do IoT Hubu místo MQTT brokeru.
+Nyní, když je zařízení připojeno, můžete místo zprostředkovatele MQTT odesílat telemetrii do služby IoT Hub.
 
-### Úkol - odesílání telemetrie
+### Úkol – odesílání telemetrie
 
-1. Přidejte následující funkci nad funkci `setup`:
+1. Nad funkci `setup` přidejte následující funkci:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Nyní, když je vaše zařízení připojeno, můžete odesílat telemetrii do I
     }
     ```
 
-    Tento kód vytvoří zprávu IoT Hubu ze řetězce předaného jako parametr, odešle ji do hubu a poté vyčistí objekt zprávy.
+    Tento kód vytvoří zprávu IoT Hub z řetězce předaného jako parametr, odešle ji do služby Hub a poté uvolní objekt zprávy.
 
-1. Zavolejte tento kód ve funkci `loop`, těsně za řádkem, kde je telemetrie odesílána na sériový port:
+1. Tento kód zavolejte ve funkci `loop` , hned za řádkem, který odesílá telemetrii na sériový port:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Nyní, když je vaše zařízení připojeno, můžete odesílat telemetrii do I
 
 ## Zpracování příkazů
 
-Vaše zařízení musí zpracovat příkaz ze serverového kódu pro ovládání relé. Tento příkaz je odeslán jako požadavek na přímou metodu.
+Zařízení musí zpracovat příkaz z kódu serveru, který ovládá relé. Ten se odesílá jako požadavek na přímou metodu.
 
-## Úkol - zpracování požadavku na přímou metodu
+## Úkol – zpracování požadavku na přímou metodu
 
-1. Přidejte následující kód před funkci `connectIoTHub`:
+1. Před funkci `connectIoTHub` přidejte následující kód:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Vaše zařízení musí zpracovat příkaz ze serverového kódu pro ovládání
     }
     ```
 
-    Tento kód definuje callback metodu, kterou může knihovna IoT Hubu volat, když obdrží požadavek na přímou metodu. Metoda, která je požadována, je odeslána v parametru `method_name`. Tato funkce vypíše volanou metodu na sériový port a poté zapne nebo vypne relé v závislosti na názvu metody.
+    Tento kód definuje metodu zpětného volání, kterou může knihovna IoT Hub zavolat při přijetí požadavku na přímou metodu. Požadovaná metoda se předává v parametru `method_name` . Tato funkce vypíše volanou metodu na sériový port a poté relé zapne nebo vypne podle názvu metody.
 
-    > 💁 Toto by také mohlo být implementováno v jedné přímé metodě, která by předávala požadovaný stav relé v payloadu, který může být předán s požadavkem na metodu a dostupný z parametru `payload`.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Přidejte následující kód na konec funkce `directMethodCallback`:
+1. Na konec funkce `directMethodCallback` přidejte následující kód:
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Vaše zařízení musí zpracovat příkaz ze serverového kódu pro ovládání
     return IOTHUB_CLIENT_OK;
     ```
 
-    Požadavky na přímé metody potřebují odpověď, která je ve dvou částech - odpověď jako text a návratový kód. Tento kód vytvoří výsledek jako následující JSON dokument:
+    Požadavky na přímou metodu vyžadují odpověď, která má dvě části – textovou odpověď a návratový kód. Tento kód vytvoří výsledek v podobě následujícího dokumentu JSON:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Vaše zařízení musí zpracovat příkaz ze serverového kódu pro ovládání
     }
     ```
 
-    Tento dokument je poté zkopírován do parametru `response` a velikost této odpovědi je nastavena v parametru `response_size`. Tento kód poté vrátí `IOTHUB_CLIENT_OK`, aby ukázal, že metoda byla správně zpracována.
+    Ten se pak zkopíruje do parametru `response` a velikost této odpovědi se nastaví v parametru `response_size` . Tento kód pak vrátí hodnotu `IOTHUB_CLIENT_OK` , která značí, že metoda byla úspěšně zpracována.
 
-1. Připojte callback přidáním následujícího na konec funkce `connectIoTHub`:
+1. Propojte zpětné volání přidáním následujícího kódu na konec funkce `connectIoTHub` :
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. Funkce `loop` bude volat funkci `IoTHubDeviceClient_LL_DoWork`, aby zpracovala události odesílané IoT Hubem. Tato funkce je volána pouze každých 10 sekund kvůli `delay`, což znamená, že přímé metody jsou zpracovány pouze každých 10 sekund. Aby to bylo efektivnější, 10sekundové zpoždění může být implementováno jako mnoho kratších zpoždění, přičemž se funkce `IoTHubDeviceClient_LL_DoWork` volá pokaždé. Přidejte následující kód nad funkci `loop`:
+1. Funkce `loop` zavolá funkci `IoTHubDeviceClient_LL_DoWork` ke zpracování událostí odeslaných službou IoT Hub. Kvůli `delay`se tato funkce volá pouze každých 10 sekund, což znamená, že přímé metody se zpracovávají pouze každých 10 sekund. Aby bylo zpracování efektivnější, lze desetisekundovou prodlevu rozdělit na mnoho kratších prodlev a pokaždé zavolat `IoTHubDeviceClient_LL_DoWork` . Přidejte za tímto účelem následující kód nad funkci `loop` :
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Vaše zařízení musí zpracovat příkaz ze serverového kódu pro ovládání
     }
     ```
 
-    Tento kód bude opakovaně volat funkci `IoTHubDeviceClient_LL_DoWork` a zpožďovat o 100 ms pokaždé. Bude to dělat tolikrát, kolik je potřeba, aby zpoždění trvalo dobu uvedenou v parametru `delay_time`. To znamená, že zařízení čeká maximálně 100 ms na zpracování požadavků na přímé metody.
+    Tento kód bude opakovaně volat `IoTHubDeviceClient_LL_DoWork` a pokaždé čekat 100 ms. Opakování bude pokračovat tak dlouho, jak je potřeba k dosažení prodlevy určené v parametru  `delay_time` . Zařízení tak při zpracování požadavků na přímé metody čeká nejvýše 100 ms.
 
-1. Ve funkci `loop` odstraňte volání `IoTHubDeviceClient_LL_DoWork` a nahraďte volání `delay(10000)` následujícím, aby se volala nová funkce:
+1. Ve funkci `loop` odeberte volání funkce `IoTHubDeviceClient_LL_DoWork`a nahraďte volání funkce `delay(10000)` následujícím kódem, který zavolá tuto novou funkci:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Tento kód najdete ve složce [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal).
+> 💁 Tento kód najdete ve složce [kódu/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Váš program pro senzor vlhkosti půdy je připojen k vašemu IoT Hubu!
+😀 Program snímače vlhkosti půdy je připojen ke službě IoT Hub!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

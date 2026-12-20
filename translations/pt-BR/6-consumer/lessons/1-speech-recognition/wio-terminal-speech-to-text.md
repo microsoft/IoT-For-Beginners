@@ -1,16 +1,16 @@
-# Fala para texto - Wio Terminal
+# Voz para texto - Wio Terminal
 
-Nesta parte da lição, você escreverá código para converter fala em áudio capturado para texto usando o serviço de fala.
+Nesta parte da lição, você escreverá código para converter em texto a fala presente no áudio capturado usando o serviço de fala.
 
 ## Enviar o áudio para o serviço de fala
 
-O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o serviço de fala, primeiro você precisa solicitar um token de acesso e, em seguida, usar esse token para acessar a API REST. Esses tokens de acesso expiram após 10 minutos, então seu código deve solicitá-los regularmente para garantir que estejam sempre atualizados.
+O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o serviço de fala, primeiro você precisa solicitar um token de acesso e, em seguida, usar esse token para acessar a API REST. Esses tokens de acesso expiram após 10 minutos, portanto, seu código deve solicitá-los regularmente para garantir que estejam sempre atualizados.
 
 ### Tarefa - obter um token de acesso
 
-1. Abra o projeto `smart-timer` caso ainda não esteja aberto.
+1. Abra o `smart-timer` projeto, caso ainda não esteja aberto.
 
-1. Adicione as seguintes dependências de biblioteca ao arquivo `platformio.ini` para acessar WiFi e manipular JSON:
+1. Adicione as seguintes dependências de biblioteca ao arquivo `platformio.ini` para acessar o WiFi e manipular JSON:
 
     ```ini
     seeed-studio/Seeed Arduino rpcWiFi @ 1.0.5
@@ -20,7 +20,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-1. Adicione o seguinte código ao arquivo de cabeçalho `config.h`:
+1. Adicione o código a seguir ao arquivo de cabeçalho `config.h` :
 
     ```cpp
     const char *SSID = "<SSID>";
@@ -33,15 +33,15 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     const char *TOKEN_URL = "https://%s.api.cognitive.microsoft.com/sts/v1.0/issuetoken";
     ```
 
-    Substitua `<SSID>` e `<PASSWORD>` pelos valores relevantes para sua rede WiFi.
+    Substitua `<SSID>` e `<PASSWORD>` pelos valores correspondentes à sua rede WiFi.
 
-    Substitua `<API_KEY>` pela chave de API do recurso do serviço de fala. Substitua `<LOCATION>` pela localização que você usou ao criar o recurso do serviço de fala.
+    Replace `<API_KEY>` with the API key for your speech service resource. Replace `<LOCATION>` with the location you used when you created the speech service resource.
 
-    Substitua `<LANGUAGE>` pelo nome do local do idioma em que você falará, por exemplo, `en-GB` para inglês ou `zn-HK` para cantonês. Você pode encontrar uma lista dos idiomas suportados e seus nomes de local na [documentação de suporte de idioma e voz nos documentos da Microsoft](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
+    Replace `<LANGUAGE>` with the locale name for language you will be speaking in, for example `en-GB` for English, or `zn-HK` for Cantonese. You can find a list of the supported languages and their locale names in the [Language and voice support documentation on Microsoft docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#speech-to-text).
 
-    A constante `TOKEN_URL` é o URL do emissor de token sem a localização. Isso será combinado com a localização posteriormente para obter o URL completo.
+    The `TOKEN_URL` constant is the URL of the token issuer without the location. This will be combined with the location later to get the full URL.
 
-1. Assim como ao conectar ao Custom Vision, você precisará usar uma conexão HTTPS para conectar ao serviço emissor de token. No final de `config.h`, adicione o seguinte código:
+1. Assim como ao se conectar ao Custom Vision, você precisará usar uma conexão HTTPS para se conectar ao serviço emissor do token. No final de `config.h`, adicione o seguinte código:
 
     ```cpp
     const char *TOKEN_CERTIFICATE =
@@ -81,9 +81,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    Este é o mesmo certificado que você usou ao conectar ao Custom Vision.
+    Este é o mesmo certificado que você usou ao se conectar ao Custom Vision.
 
-1. Adicione um include para o arquivo de cabeçalho WiFi e o arquivo de cabeçalho de configuração no topo do arquivo `main.cpp`:
+1. Adicione uma inclusão do arquivo de cabeçalho do WiFi e do arquivo de cabeçalho de configuração no início do arquivo `main.cpp` :
 
     ```cpp
     #include <rpcWiFi.h>
@@ -91,7 +91,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     #include "config.h"
     ```
 
-1. Adicione código para conectar ao WiFi em `main.cpp` acima da função `setup`:
+1. Adicione o código para se conectar ao WiFi em `main.cpp` acima da função `setup` :
 
     ```cpp
     void connectWiFi()
@@ -107,13 +107,13 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Chame esta função na função `setup` após a conexão serial ter sido estabelecida:
+1. Chame essa função a partir da função `setup` depois que a conexão serial tiver sido estabelecida:
 
     ```cpp
     connectWiFi();
     ```
 
-1. Crie um novo arquivo de cabeçalho na pasta `src` chamado `speech_to_text.h`. Neste arquivo de cabeçalho, adicione o seguinte código:
+1. Crie um novo arquivo de cabeçalho na pasta `src` chamado `speech_to_text.h`. Nesse arquivo de cabeçalho, adicione o seguinte código:
 
     ```cpp
     #pragma once
@@ -137,18 +137,18 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     SpeechToText speechToText;
     ```
 
-    Isso inclui alguns arquivos de cabeçalho necessários para uma conexão HTTP, configuração e o arquivo de cabeçalho `mic.h`, e define uma classe chamada `SpeechToText`, antes de declarar uma instância dessa classe que pode ser usada posteriormente.
+    Isso inclui alguns arquivos de cabeçalho necessários para uma conexão HTTP, configuração e o arquivo de cabeçalho `mic.h` , e define uma classe chamada `SpeechToText`, antes de declarar uma instância dessa classe que poderá ser usada mais tarde.
 
-1. Adicione os seguintes 2 campos à seção `private` desta classe:
+1. Adicione os dois campos a seguir à seção `private` desta classe:
 
     ```cpp
     WiFiClientSecure _token_client;
     String _access_token;
     ```
 
-    O `_token_client` é um cliente WiFi que usa HTTPS e será usado para obter o token de acesso. Este token será então armazenado em `_access_token`.
+    O `_token_client` é um cliente WiFi que usa HTTPS e será usado para obter o token de acesso. Esse token será armazenado em `_access_token`.
 
-1. Adicione o seguinte método à seção `private`:
+1. Adicione o método a seguir à seção `private` :
 
     ```cpp
     String getAccessToken()
@@ -178,9 +178,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-    Este código constrói o URL para a API do emissor de token usando a localização do recurso de fala. Em seguida, cria um `HTTPClient` para fazer a solicitação web, configurando-o para usar o cliente WiFi configurado com o certificado dos endpoints de token. Ele define a chave de API como um cabeçalho para a chamada. Em seguida, faz uma solicitação POST para obter o certificado, tentando novamente se ocorrerem erros. Finalmente, o token de acesso é retornado.
+    Este código cria a URL da API emissora do token usando a localização do recurso de fala. Em seguida, cria um `HTTPClient` para fazer a solicitação web, configurando-o para usar o cliente WiFi com o certificado dos endpoints do token. Ele define a chave da API como um cabeçalho da chamada. Depois, faz uma solicitação POST para obter o certificado, tentando novamente em caso de erros. Por fim, o token de acesso é retornado.
 
-1. Na seção `public`, adicione um método para obter o token de acesso. Isso será necessário em lições posteriores para converter texto em fala.
+1. Na seção `public` , adicione um método para obter o token de acesso. Ele será necessário em lições posteriores para converter texto em fala.
 
     ```cpp
     String AccessToken()
@@ -189,7 +189,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Na seção `public`, adicione um método `init` que configura o cliente de token:
+1. Na seção `public` , adicione um método `init` que configura o cliente do token:
 
     ```cpp
     void init()
@@ -207,7 +207,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     #include "speech_to_text.h"
     ```
 
-1. Inicialize a classe `SpeechToText` no final da função `setup`, após a chamada `mic.init`, mas antes de `Ready` ser escrito no monitor serial:
+1. Inicialize a classe `SpeechToText` no final da função `setup` , depois da chamada `mic.init` e antes que `Ready` seja escrito no monitor serial:
 
     ```cpp
     speechToText.init();
@@ -215,7 +215,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
 
 ### Tarefa - ler áudio da memória flash
 
-1. Em uma parte anterior desta lição, o áudio foi gravado na memória flash. Este áudio precisará ser enviado para a API REST do Speech Services, então ele precisa ser lido da memória flash. Ele não pode ser carregado em um buffer na memória, pois seria muito grande. A classe `HTTPClient` que faz chamadas REST pode transmitir dados usando um Arduino Stream - uma classe que pode carregar dados em pequenos blocos, enviando os blocos um de cada vez como parte da solicitação. Toda vez que você chama `read` em um stream, ele retorna o próximo bloco de dados. Um stream Arduino pode ser criado para ler da memória flash. Crie um novo arquivo chamado `flash_stream.h` na pasta `src` e adicione o seguinte código a ele:
+1. Em uma parte anterior desta lição, o áudio foi gravado na memória flash. Esse áudio precisará ser enviado à API REST do Speech Services, portanto, ele deverá ser lido da memória flash. Ele não pode ser carregado em um buffer na memória, pois seria grande demais. A classe `HTTPClient` que faz chamadas REST pode transmitir dados usando um Arduino Stream — uma classe que pode carregar dados em pequenos blocos, enviando-os um de cada vez como parte da solicitação. Sempre que você chama `read` em um stream, ele retorna o próximo bloco de dados. É possível criar um Arduino Stream que leia da memória flash. Crie um novo arquivo chamado `flash_stream.h` na pasta `src` e adicione o código a seguir a ele:
 
     ```cpp
     #pragma once
@@ -249,11 +249,11 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     };
     ```
 
-    Isso declara a classe `FlashStream`, derivada da classe `Stream` do Arduino. Esta é uma classe abstrata - classes derivadas precisam implementar alguns métodos antes que a classe possa ser instanciada, e esses métodos são definidos nesta classe.
+    Isso declara a classe `FlashStream` , derivada da classe Arduino `Stream` . Esta é uma classe abstrata — as classes derivadas precisam implementar alguns métodos antes que a classe possa ser instanciada, e esses métodos são definidos nesta classe.
 
-    ✅ Leia mais sobre Streams do Arduino na [documentação de Stream do Arduino](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
+    ✅ Read more on Arduino Streams in the [Arduino Stream documentation](https://www.arduino.cc/reference/en/language/functions/communication/stream/)
 
-1. Adicione os seguintes campos à seção `private`:
+1. Adicione os campos a seguir à seção `private` :
 
     ```cpp
     size_t _pos;
@@ -263,9 +263,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     byte _buffer[HTTP_TCP_BUFFER_SIZE];
     ```
 
-    Isso define um buffer temporário para armazenar dados lidos da memória flash, junto com campos para armazenar a posição atual ao ler do buffer, o endereço atual para ler da memória flash e o dispositivo de memória flash.
+    Isso define um buffer temporário para armazenar os dados lidos da memória flash, além de campos para armazenar a posição atual durante a leitura do buffer, o endereço atual a ser lido na memória flash e o dispositivo de memória flash.
 
-1. Na seção `private`, adicione o seguinte método:
+1. Na seção `private` , adicione o método a seguir:
 
     ```cpp
     void populateBuffer()
@@ -276,9 +276,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-    Este código lê da memória flash no endereço atual e armazena os dados em um buffer. Em seguida, incrementa o endereço, para que a próxima chamada leia o próximo bloco de memória. O buffer é dimensionado com base no maior bloco que o `HTTPClient` enviará para a API REST de uma vez.
+    Este código lê da memória flash no endereço atual e armazena os dados em um buffer. Em seguida, incrementa o endereço, para que a próxima chamada leia o próximo bloco de memória. O tamanho do buffer é definido com base no maior bloco que o `HTTPClient` enviará à API REST de cada vez.
 
-    > 💁 Apagar a memória flash precisa ser feito usando o tamanho do grão, mas a leitura não.
+    > 💁 Erasing flash memory has to be done using the grain size, reading on the other hand does not.
 
 1. Na seção `public` desta classe, adicione um construtor:
 
@@ -293,9 +293,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-    Este construtor configura todos os campos para começar a ler do início do bloco de memória flash e carrega o primeiro bloco de dados no buffer.
+    Este construtor configura todos os campos para iniciar a leitura do início do bloco de memória flash e carrega o primeiro bloco de dados no buffer.
 
-1. Implemente o método `write`. Este stream apenas lerá dados, então este método pode não fazer nada e retornar 0:
+1. Implemente o método `write` . Este stream só lerá dados, portanto, esse método pode não fazer nada e retornar 0:
 
     ```cpp
     virtual size_t write(uint8_t val)
@@ -304,7 +304,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Implemente o método `peek`. Este retorna os dados na posição atual sem mover o stream. Chamar `peek` várias vezes sempre retornará os mesmos dados, desde que nenhum dado seja lido do stream.
+1. Implemente o método `peek` . Ele retorna os dados na posição atual sem avançar no stream. Chamar `peek` várias vezes sempre retornará os mesmos dados, desde que nenhum dado seja lido do stream.
 
     ```cpp
     virtual int peek()
@@ -313,7 +313,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Implemente a função `available`. Esta retorna quantos bytes podem ser lidos do stream ou -1 se o stream estiver completo. Para esta classe, o máximo disponível será no máximo o tamanho do bloco do HTTPClient. Quando este stream é usado no cliente HTTP, ele chama esta função para ver quantos dados estão disponíveis e, em seguida, solicita essa quantidade de dados para enviar para a API REST. Não queremos que cada bloco seja maior que o tamanho do bloco do cliente HTTP, então, se mais do que isso estiver disponível, o tamanho do bloco é retornado. Se menos, então o que está disponível é retornado. Uma vez que todos os dados foram transmitidos, -1 é retornado.
+1. Implemente a função `available` . Ela retorna quantos bytes podem ser lidos do stream ou -1 se o stream tiver sido concluído. Para esta classe, o máximo disponível não será maior que o tamanho do bloco do HTTPClient. Quando esse stream é usado no cliente HTTP, ele chama essa função para verificar a quantidade de dados disponível e, em seguida, solicita essa quantidade para enviar à API REST. Não queremos que cada bloco seja maior que o tamanho do bloco dos clientes HTTP; portanto, se houver mais dados disponíveis, o tamanho do bloco será retornado. Se houver menos, será retornada a quantidade disponível. Quando todos os dados tiverem sido transmitidos, será retornado -1.
 
     ```cpp
     virtual int available()
@@ -330,7 +330,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Implemente o método `read` para retornar o próximo byte do buffer, incrementando a posição. Se a posição exceder o tamanho do buffer, ele preenche o buffer com o próximo bloco da memória flash e redefine a posição.
+1. Implemente o método `read` para retornar o próximo byte do buffer, incrementando a posição. Se a posição ultrapassar o tamanho do buffer, ele preencherá o buffer com o próximo bloco da memória flash e redefinirá a posição.
 
     ```cpp
     virtual int read()
@@ -346,7 +346,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. No arquivo de cabeçalho `speech_to_text.h`, adicione uma diretiva de inclusão para este novo arquivo de cabeçalho:
+1. No arquivo de cabeçalho `speech_to_text.h` , adicione uma diretiva de inclusão para este novo arquivo de cabeçalho:
 
     ```cpp
     #include "flash_stream.h"
@@ -354,7 +354,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
 
 ### Tarefa - converter a fala em texto
 
-1. A fala pode ser convertida em texto enviando o áudio para o serviço de fala via uma API REST. Esta API REST tem um certificado diferente do emissor de token, então adicione o seguinte código ao arquivo de cabeçalho `config.h` para definir este certificado:
+1. A fala pode ser convertida em texto enviando o áudio ao Speech Service por meio de uma API REST. Essa API REST usa um certificado diferente daquele do emissor do token; portanto, adicione o código a seguir ao arquivo de cabeçalho `config.h` para definir este certificado:
 
     ```cpp
     const char *SPEECH_CERTIFICATE =
@@ -394,25 +394,25 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. Adicione uma constante a este arquivo para o URL de fala sem a localização. Isso será combinado com a localização e o idioma posteriormente para obter o URL completo.
+1. Adicione a este arquivo uma constante para a URL de fala sem a localização. Ela será combinada com a localização e o idioma posteriormente para obter a URL completa.
 
     ```cpp
     const char *SPEECH_URL = "https://%s.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=%s";
     ```
 
-1. No arquivo de cabeçalho `speech_to_text.h`, na seção `private` da classe `SpeechToText`, defina um campo para um cliente WiFi usando o certificado de fala:
+1. No arquivo de cabeçalho `speech_to_text.h` , na seção `private` da classe `SpeechToText` , defina um campo para um cliente WiFi usando o certificado de fala:
 
     ```cpp
     WiFiClientSecure _speech_client;
     ```
 
-1. No método `init`, defina o certificado neste cliente WiFi:
+1. No método `init` , defina o certificado neste cliente WiFi:
 
     ```cpp
     _speech_client.setCACert(SPEECH_CERTIFICATE);
     ```
 
-1. Adicione o seguinte código à seção `public` da classe `SpeechToText` para definir um método para converter fala em texto:
+1. Adicione o código a seguir à seção `public` da classe `SpeechToText` para definir um método que converta fala em texto:
 
     ```cpp
     String convertSpeechToText()
@@ -421,7 +421,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     }
     ```
 
-1. Adicione o seguinte código a este método para criar um cliente HTTP usando o cliente WiFi configurado com o certificado de fala e usando o URL de fala configurado com a localização e o idioma:
+1. Adicione o código a seguir a este método para criar um cliente HTTP usando o cliente WiFi configurado com o certificado de fala e a URL de fala definida com a localização e o idioma:
 
     ```cpp
     char url[128];
@@ -431,7 +431,7 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     httpClient.begin(_speech_client, url);
     ```
 
-1. Alguns cabeçalhos precisam ser definidos na conexão:
+1. É preciso definir alguns cabeçalhos na conexão:
 
     ```cpp
     httpClient.addHeader("Authorization", String("Bearer ") + _access_token);
@@ -439,9 +439,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     httpClient.addHeader("Accept", "application/json;text/xml");
     ```
 
-    Isso define cabeçalhos para a autorização usando o token de acesso, o formato de áudio usando a taxa de amostragem e define que o cliente espera o resultado como JSON.
+    Isso define os cabeçalhos para a autorização usando o token de acesso, o formato do áudio usando a taxa de amostragem e indica que o cliente espera receber o resultado como JSON.
 
-1. Após isso, adicione o seguinte código para fazer a chamada à API REST:
+1. Depois disso, adicione o código a seguir para fazer a chamada à API REST:
 
     ```cpp
     Serial.println("Sending speech...");
@@ -452,9 +452,9 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     Serial.println("Speech sent!");
     ```
 
-    Isso cria um `FlashStream` e o usa para transmitir dados para a API REST.
+    Isso cria um `FlashStream` e o usa para transmitir dados à API REST.
 
-1. Abaixo disso, adicione o seguinte código:
+1. Abaixo disso, adicione o código a seguir:
 
     ```cpp
     String text = "";
@@ -485,13 +485,13 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
 
     Este código verifica o código de resposta.
 
-    Se for 200, o código para sucesso, então o resultado é recuperado, decodificado de JSON, e a propriedade `DisplayText` é definida na variável `text`. Esta é a propriedade onde a versão em texto da fala é retornada.
+    If it is 200, the code for success, then the result is retrieved, decoded from JSON, and the `DisplayText` property is set into the `text` variable. This is the property that the text version of the speech is returned in.
 
-    Se o código de resposta for 401, então o token de acesso expirou (esses tokens duram apenas 10 minutos). Um novo token de acesso é solicitado e a chamada é feita novamente.
+    If the response code is 401, then the access token has expired (these tokens only last 10 minutes). A new access token is requested, and the call is made again.
 
-    Caso contrário, um erro é enviado ao monitor serial e o `text` permanece vazio.
+    Otherwise, an error is sent to the serial monitor, and the `text` is left blank.
 
-1. Adicione o seguinte código ao final deste método para fechar o cliente HTTP e retornar o texto:
+1. Adicione o código a seguir ao final deste método para fechar o cliente HTTP e retornar o texto:
 
     ```cpp
     httpClient.end();
@@ -499,14 +499,14 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     return text;
     ```
 
-1. Em `main.cpp`, chame este novo método `convertSpeechToText` na função `processAudio`, e então registre a fala no monitor serial:
+1. Em `main.cpp` , chame este novo método `convertSpeechToText` na função `processAudio` e, em seguida, registre a fala no monitor serial:
 
     ```cpp
     String text = speechToText.convertSpeechToText();
     Serial.println(text);
     ```
 
-1. Compile este código, carregue-o no seu Wio Terminal e teste-o através do monitor serial. Assim que você vir `Ready` no monitor serial, pressione o botão C (o botão do lado esquerdo, mais próximo do interruptor de energia) e fale. 4 segundos de áudio serão capturados e então convertidos em texto.
+1. Compile este código, carregue-o no Wio Terminal e teste-o usando o monitor serial. Quando vir `Ready` no monitor serial, pressione o botão C (o da esquerda, mais próximo do interruptor de alimentação)e fale. Serão capturados 4 segundos de áudio, que depois serão convertidos em texto.
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -525,11 +525,13 @@ O áudio pode ser enviado para o serviço de fala usando a API REST. Para usar o
     Set a 2 minute and 27 second timer.
     ```
 
-> 💁 Você pode encontrar este código na pasta [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal).
+> 💁 Você pode encontrar este código na pasta [code-speech-to-text/wio-terminal](../../../../../6-consumer/lessons/1-speech-recognition/code-speech-to-text/wio-terminal) .
 
-😀 Seu programa de fala para texto foi um sucesso!
+😀 Seu programa de conversão de fala em texto foi um sucesso!
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

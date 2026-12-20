@@ -1,20 +1,20 @@
-# تصویر کو درجہ بندی کریں - Wio Terminal
+# تصویر کی درجہ بندی کریں - Wio Terminal
 
-اس سبق کے اس حصے میں، آپ کیمرے سے لی گئی تصویر کو Custom Vision سروس پر بھیجیں گے تاکہ اسے درجہ بندی کیا جا سکے۔
+سبق کے اس حصے میں، آپ کیمرے سے لی گئی تصویر کو درجہ بندی کے لیے Custom Vision سروس کو بھیجیں گے۔
 
-## تصویر کو درجہ بندی کریں
+## تصویر کی درجہ بندی کریں
 
-Custom Vision سروس میں ایک REST API موجود ہے جسے آپ Wio Terminal سے تصاویر کی درجہ بندی کے لیے کال کر سکتے ہیں۔ یہ REST API ایک HTTPS کنکشن کے ذریعے قابل رسائی ہے - جو کہ ایک محفوظ HTTP کنکشن ہے۔
+Custom Vision سروس میں ایک REST API ہے جسے آپ Wio Terminal سے تصاویر کی درجہ بندی کے لیے استعمال کر سکتے ہیں۔ اس REST API تک HTTPS کنکشن کے ذریعے رسائی حاصل کی جاتی ہے—یہ ایک محفوظ HTTP کنکشن ہے۔
 
-جب HTTPS endpoints کے ساتھ تعامل کرتے ہیں، تو کلائنٹ کوڈ کو اس سرور سے عوامی کلید کا سرٹیفکیٹ طلب کرنا ہوتا ہے جس تک رسائی حاصل کی جا رہی ہے، اور اس کا استعمال کرتے ہوئے بھیجی گئی ٹریفک کو انکرپٹ کرنا ہوتا ہے۔ آپ کا ویب براؤزر یہ خود بخود کرتا ہے، لیکن مائیکرو کنٹرولرز ایسا نہیں کرتے۔ آپ کو یہ سرٹیفکیٹ دستی طور پر طلب کرنا ہوگا اور اسے REST API کے ساتھ محفوظ کنکشن بنانے کے لیے استعمال کرنا ہوگا۔ یہ سرٹیفکیٹس تبدیل نہیں ہوتے، لہذا ایک بار جب آپ کے پاس سرٹیفکیٹ ہو، تو اسے آپ کی ایپلیکیشن میں ہارڈ کوڈ کیا جا سکتا ہے۔
+HTTPS اینڈپوائنٹس کے ساتھ تعامل کرتے وقت، کلائنٹ کوڈ کو رسائی حاصل کیے جانے والے سرور سے عوامی کلید کا سرٹیفکیٹ مانگنا ہوتا ہے، اور بھیجے جانے والے ڈیٹا کو خفیہ کرنے کے لیے اسے استعمال کرنا ہوتا ہے۔ آپ کا ویب براؤزر یہ کام خودکار طور پر کرتا ہے، لیکن مائیکروکنٹرولرز ایسا نہیں کرتے۔ آپ کو یہ سرٹیفکیٹ دستی طور پر حاصل کرنا ہوگا اور REST API سے محفوظ کنکشن بنانے کے لیے اسے استعمال کرنا ہوگا۔ یہ سرٹیفکیٹس تبدیل نہیں ہوتے، اس لیے ایک بار سرٹیفکیٹ حاصل ہوجائے تو اسے آپ کی ایپلیکیشن میں براہِ راست کوڈ کیا جا سکتا ہے۔
 
-یہ سرٹیفکیٹس عوامی کلیدیں رکھتے ہیں اور انہیں محفوظ رکھنے کی ضرورت نہیں ہوتی۔ آپ انہیں اپنے سورس کوڈ میں استعمال کر سکتے ہیں اور انہیں عوامی جگہوں جیسے GitHub پر شیئر کر سکتے ہیں۔
+ان سرٹیفکیٹس میں عوامی کلیدیں ہوتی ہیں، جنہیں محفوظ رکھنے کی ضرورت نہیں ہوتی۔ آپ انہیں اپنے سورس کوڈ میں استعمال کر سکتے ہیں اور GitHub جیسی جگہوں پر عوامی طور پر شیئر کر سکتے ہیں۔
 
-### کام - SSL کلائنٹ سیٹ اپ کریں
+### کام - SSL کلائنٹ ترتیب دیں
 
-1. `fruit-quality-detector` ایپ پروجیکٹ کھولیں اگر یہ پہلے سے کھلا نہیں ہے۔
+1. کھولیں `fruit-quality-detector` ایپ پروجیکٹ، اگر یہ پہلے سے کھلا نہ ہو۔
 
-1. `config.h` ہیڈر فائل کھولیں، اور درج ذیل شامل کریں:
+1. کھولیں `config.h` ہیڈر فائل، اور درج ذیل شامل کریں:
 
     ```cpp
     const char *CERTIFICATE =
@@ -54,62 +54,62 @@ Custom Vision سروس میں ایک REST API موجود ہے جسے آپ Wio Te
         "-----END CERTIFICATE-----\r\n";
     ```
 
-    یہ *Microsoft Azure DigiCert Global Root G2 certificate* ہے - یہ ان سرٹیفکیٹس میں سے ایک ہے جو دنیا بھر میں بہت سے Azure سروسز استعمال کرتے ہیں۔
+    یہ ہے *Microsoft Azure DigiCert Global Root G2 سرٹیفکیٹ* - یہ دنیا بھر میں Azure کی بہت سی سروسز کے زیرِ استعمال سرٹیفکیٹس میں سے ایک ہے۔
 
-    > 💁 یہ دیکھنے کے لیے کہ یہ استعمال کرنے کے لیے صحیح سرٹیفکیٹ ہے، macOS یا Linux پر درج ذیل کمانڈ چلائیں۔ اگر آپ Windows استعمال کر رہے ہیں، تو آپ یہ کمانڈ [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn) استعمال کرتے ہوئے چلا سکتے ہیں:
+    > 💁 To see that this is the certificate to use, run the following command on macOS or Linux. If you are using Windows, you can run this command using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/windows/wsl/?WT.mc_id=academic-17441-jabenn):
     >
     > ```sh
     > openssl s_client -showcerts -verify 5 -connect api.cognitive.microsoft.com:443
     > ```
     >
-    > آؤٹ پٹ DigiCert Global Root G2 سرٹیفکیٹ کی فہرست دے گا۔
+    > آؤٹ پٹ میں DigiCert Global Root G2 سرٹیفکیٹ کی فہرست ہوگی۔
 
-1. `main.cpp` کھولیں اور درج ذیل include directive شامل کریں:
+1. کھولیں `main.cpp` اور درج ذیل include ہدایت شامل کریں:
 
     ```cpp
     #include <WiFiClientSecure.h>
     ```
 
-1. include directives کے نیچے، `WifiClientSecure` کا ایک instance ڈکلیئر کریں:
+1. include ہدایات کے نیچے، ایک `WifiClientSecure`:
 
     ```cpp
     WiFiClientSecure client;
     ```
 
-    یہ کلاس HTTPS کے ذریعے ویب endpoints کے ساتھ بات چیت کرنے کے لیے کوڈ پر مشتمل ہے۔
+    کی آبجیکٹ کا اعلان کریں۔
 
-1. `connectWiFi` میتھڈ میں، WiFiClientSecure کو DigiCert Global Root G2 سرٹیفکیٹ استعمال کرنے کے لیے سیٹ کریں:
+1. طریقے میں، WiFiClientSecure کو DigiCert Global Root G2 سرٹیفکیٹ استعمال کرنے کے لیے ترتیب دیں: `connectWiFi` طریقے میں، WiFiClientSecure کو DigiCert Global Root G2 سرٹیفکیٹ استعمال کرنے کے لیے ترتیب دیں:
 
     ```cpp
     client.setCACert(CERTIFICATE);
     ```
 
-### کام - تصویر کو درجہ بندی کریں
+### کام - تصویر کی درجہ بندی کریں
 
-1. `platformio.ini` فائل میں `lib_deps` لسٹ میں درج ذیل کو ایک اضافی لائن کے طور پر شامل کریں:
+1. درج ذیل کو `lib_deps` کی فہرست میں ایک اضافی سطر کے طور پر `platformio.ini` فائل میں شامل کریں:
 
     ```ini
     bblanchon/ArduinoJson @ 6.17.3
     ```
 
-    یہ [ArduinoJson](https://arduinojson.org)، ایک Arduino JSON لائبریری، کو درآمد کرتا ہے، اور REST API کے JSON جواب کو ڈی کوڈ کرنے کے لیے استعمال کیا جائے گا۔
+    یہ درآمد کرتا ہے [ArduinoJson](https://arduinojson.org), جو Arduino کی JSON لائبریری ہے، اور اسے REST API سے موصول ہونے والے JSON جواب کو ڈی کوڈ کرنے کے لیے استعمال کیا جائے گا۔
 
-1. `config.h` میں، Custom Vision سروس سے prediction URL اور Key کے لیے constants شامل کریں:
+1. میں `config.h`, Custom Vision سروس سے پیش گوئی کا URL اور کلید رکھنے والے مستقل متغیرات شامل کریں:
 
     ```cpp
     const char *PREDICTION_URL = "<PREDICTION_URL>";
     const char *PREDICTION_KEY = "<PREDICTION_KEY>";
     ```
 
-    `<PREDICTION_URL>` کو Custom Vision سے prediction URL کے ساتھ تبدیل کریں۔ `<PREDICTION_KEY>` کو prediction key کے ساتھ تبدیل کریں۔
+    کو تبدیل کریں `<PREDICTION_URL>` کو Custom Vision کے پیش گوئی والے URL سے تبدیل کریں۔ تبدیل کریں `<PREDICTION_KEY>` کو پیش گوئی کی کلید سے۔
 
-1. `main.cpp` میں، ArduinoJson لائبریری کے لیے ایک include directive شامل کریں:
+1. میں `main.cpp`, ArduinoJson لائبریری کے لیے include ہدایت شامل کریں:
 
     ```cpp
     #include <ArduinoJSON.h>
     ```
 
-1. `main.cpp` میں، `buttonPressed` فنکشن کے اوپر درج ذیل فنکشن شامل کریں:
+1. درج ذیل فنکشن شامل کریں `main.cpp`, اس سے پہلے `buttonPressed` فنکشن کے۔
 
     ```cpp
     void classifyImage(byte *buffer, uint32_t length)
@@ -146,19 +146,19 @@ Custom Vision سروس میں ایک REST API موجود ہے جسے آپ Wio Te
     }
     ```
 
-    یہ کوڈ ایک `HTTPClient` ڈکلیئر کرنے سے شروع ہوتا ہے - ایک کلاس جو REST APIs کے ساتھ تعامل کرنے کے لیے میتھڈز پر مشتمل ہے۔ پھر یہ کلائنٹ کو Azure عوامی کلید کے ساتھ سیٹ اپ کیے گئے `WiFiClientSecure` instance کا استعمال کرتے ہوئے prediction URL سے جوڑتا ہے۔
+    یہ کوڈ سب سے پہلے ایک `HTTPClient` کا اعلان کرتا ہے—یہ ایک ایسی کلاس ہے جس میں REST APIs کے ساتھ تعامل کے طریقے شامل ہیں۔ پھر یہ کلائنٹ کو پیش گوئی والے URL سے جوڑتا ہے، اور اس کے لیے `WiFiClientSecure` انسٹینس استعمال کرتا ہے جسے Azure کی عوامی کلید کے ساتھ ترتیب دیا گیا تھا۔
 
-    ایک بار جڑنے کے بعد، یہ headers بھیجتا ہے - REST API کے خلاف کیے جانے والے آنے والے درخواست کے بارے میں معلومات۔ `Content-Type` header اشارہ کرتا ہے کہ API کال خام بائنری ڈیٹا بھیجے گی، `Prediction-Key` header Custom Vision prediction key کو پاس کرتا ہے۔
+    Once connected, it sends headers - information about the upcoming request that will be made against the REST API. The `Content-Type` header indicates the API call will send raw binary data, the `Prediction-Key` header passes the Custom Vision prediction key.
 
-    اس کے بعد HTTP کلائنٹ پر ایک POST درخواست کی جاتی ہے، جس میں ایک byte array اپلوڈ کیا جاتا ہے۔ یہ اس وقت کیمرے سے لی گئی JPEG تصویر پر مشتمل ہوگا جب یہ فنکشن کال کیا جائے گا۔
+    Next a POST request is made to the HTTP client, uploading a byte array. This will contain the JPEG image captured from the camera when this function is called.
 
-    > 💁 POST درخواستیں ڈیٹا بھیجنے اور جواب حاصل کرنے کے لیے ہوتی ہیں۔ دیگر درخواست کی اقسام جیسے GET درخواستیں ڈیٹا حاصل کرتی ہیں۔ GET درخواستیں آپ کا ویب براؤزر ویب صفحات لوڈ کرنے کے لیے استعمال کرتا ہے۔
+    > 💁 POST request are meant for sending data, and getting a response. There are other request types such as GET requests that retrieve data. GET requests are used by your web browser to load web pages.
 
-    POST درخواست ایک response status code واپس کرتی ہے۔ یہ اچھی طرح سے متعین کردہ اقدار ہیں، جن میں 200 کا مطلب **OK** ہے - POST درخواست کامیاب رہی۔
+    The POST request returns a response status code. These are well-defined values, with 200 meaning **OK** - the POST request was successful.
 
-    > 💁 آپ تمام response status codes کو [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes) پر دیکھ سکتے ہیں۔
+    > 💁 You can see all the response status codes in the [List of HTTP status codes page on Wikipedia](https://wikipedia.org/wiki/List_of_HTTP_status_codes)
 
-    اگر 200 واپس کیا جاتا ہے، تو نتیجہ HTTP کلائنٹ سے پڑھا جاتا ہے۔ یہ REST API سے پیش گوئی کے نتائج کے ساتھ ایک JSON دستاویز کے طور پر ایک text response ہے۔ JSON درج ذیل فارمیٹ میں ہے:
+    If a 200 is returned, the result is read from the HTTP client. This is a text response from the REST API with the results of the prediction as a JSON document. The JSON is in the following format:
 
     ```jSON
     {
@@ -181,21 +181,21 @@ Custom Vision سروس میں ایک REST API موجود ہے جسے آپ Wio Te
     }
     ```
 
-    یہاں اہم حصہ `predictions` array ہے۔ اس میں پیش گوئیاں شامل ہیں، ہر tag کے لیے ایک entry کے ساتھ جس میں tag کا نام اور probability شامل ہے۔ واپس کی گئی probabilities 0-1 کے floating point numbers ہیں، جہاں 0 کا مطلب ہے کہ tag سے مطابقت کا 0% امکان ہے، اور 1 کا مطلب ہے کہ tag سے مطابقت کا 100% امکان ہے۔
+    یہاں اہم حصہ ہے `predictions` ارے۔ اس میں پیش گوئیاں شامل ہیں، جہاں ہر ٹیگ کے لیے ایک اندراج ہوتا ہے جس میں ٹیگ کا نام اور امکان درج ہوتا ہے۔ واپس کیے گئے امکانات 0 سے 1 تک اعشاری اعداد ہوتے ہیں؛ 0 کا مطلب ہے کہ ٹیگ سے مطابقت کا امکان 0% ہے، اور 1 کا مطلب ہے کہ امکان 100% ہے۔
 
-    > 💁 تصویر کے classifiers تمام tags کے لیے فیصد واپس کریں گے جو استعمال کیے گئے ہیں۔ ہر tag کے پاس اس بات کا امکان ہوگا کہ تصویر اس tag سے مطابقت رکھتی ہے۔
+    > 💁 Image classifiers will return the percentages for all tags that have been used. Each tag will have a probability that the image matches that tag.
 
-    یہ JSON ڈی کوڈ کیا جاتا ہے، اور ہر tag کے لیے probabilities کو serial monitor پر بھیجا جاتا ہے۔
+    This JSON is decoded, and the probabilities for each tag are sent to the serial monitor.
 
-1. `buttonPressed` فنکشن میں، SD کارڈ پر محفوظ کرنے والے کوڈ کو `classifyImage` کال کے ساتھ تبدیل کریں، یا اسے تصویر لکھنے کے بعد شامل کریں، لیکن **buffer کو حذف کرنے سے پہلے**:
+1. میں `buttonPressed` فنکشن، یا تو SD کارڈ پر محفوظ کرنے والے کوڈ کی جگہ ایک کال شامل کریں `classifyImage`, یا تصویر لکھے جانے کے بعد اسے شامل کریں، لیکن **اس سے پہلے کہ** بفر حذف کیا جائے:
 
     ```cpp
     classifyImage(buffer, length);
     ```
 
-    > 💁 اگر آپ SD کارڈ پر محفوظ کرنے والے کوڈ کو تبدیل کرتے ہیں تو آپ اپنے کوڈ کو صاف کر سکتے ہیں اور `setupSDCard` اور `saveToSDCard` فنکشنز کو ہٹا سکتے ہیں۔
+    > 💁 اگر آپ SD کارڈ پر محفوظ کرنے والا کوڈ تبدیل کرتے ہیں، تو آپ اپنا کوڈ صاف کرنے کے لیے `setupSDCard` اور `saveToSDCard` فنکشنز کو ہٹا سکتے ہیں۔
 
-1. اپنا کوڈ اپلوڈ کریں اور چلائیں۔ کیمرے کو کچھ پھلوں کی طرف اشارہ کریں اور C بٹن دبائیں۔ آپ serial monitor میں آؤٹ پٹ دیکھ سکیں گے:
+1. اپنا کوڈ اپ لوڈ کرکے چلائیں۔ کیمرے کا رخ کسی پھل کی طرف کریں اور C بٹن دبائیں۔ آپ کو سیریل مانیٹر میں آؤٹ پٹ نظر آئے گا:
 
     ```output
     Connecting to WiFi..
@@ -206,15 +206,17 @@ Custom Vision سروس میں ایک REST API موجود ہے جسے آپ Wio Te
     unripe: 43.16%
     ```
 
-    آپ Custom Vision کے **Predictions** tab میں لی گئی تصویر اور ان اقدار کو دیکھ سکیں گے۔
+    آپ لی گئی تصویر اور یہ قدریں **پیش گوئیاں** ٹیب میں، Custom Vision کے اندر، دیکھ سکیں گے۔
 
-    ![ایک کیلا Custom Vision میں 56.8% پکا ہوا اور 43.1% کچا ہونے کی پیش گوئی کے ساتھ](../../../../../translated_images/ur/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
+    ![A banana in custom vision predicted ripe at 56.8% and unripe at 43.1%](../../../../../translated_images/ur/custom-vision-banana-prediction.30cdff4e1d72db5d.webp)
 
-> 💁 آپ اس کوڈ کو [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) فولڈر میں تلاش کر سکتے ہیں۔
+> 💁 آپ یہ کوڈ یہاں تلاش کر سکتے ہیں: [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/2-check-fruit-from-device/code-classify/wio-terminal) فولڈر۔
 
-😀 آپ کا پھل معیار درجہ بندی کرنے والا پروگرام کامیاب رہا!
+😀 آپ کا پھل کے معیار کی درجہ بندی کرنے والا پروگرام کامیاب رہا۔!
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

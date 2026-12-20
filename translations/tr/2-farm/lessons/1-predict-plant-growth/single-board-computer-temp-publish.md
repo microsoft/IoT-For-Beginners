@@ -1,49 +1,49 @@
-# Sıcaklık Yayınlama - Sanal IoT Donanımı ve Raspberry Pi
+# Sıcaklığı yayımlama - Sanal IoT Donanımı ve Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi veya Sanal IoT Cihazı tarafından algılanan sıcaklık değerlerini MQTT üzerinden yayınlayacaksınız, böylece bu değerler daha sonra GDD hesaplaması için kullanılabilir.
+Dersin bu bölümünde, Raspberry Pi veya Sanal IoT Aygıtı tarafından algılanan sıcaklık değerlerini MQTT üzerinden yayımlayacaksınız. Böylece bu değerler daha sonra GDD hesaplamak için kullanılabilir.
 
-## Sıcaklığı Yayınlama
+## Sıcaklığı yayımlama
 
-Sıcaklık okunduktan sonra, MQTT üzerinden bir 'sunucu' koduna yayınlanabilir. Bu kod, değerleri okuyacak ve GDD hesaplaması için kullanılmaya hazır bir şekilde saklayacaktır.
+Sıcaklık okunduktan sonra, değerleri okuyacak ve GDD hesaplamasında kullanılmak üzere saklayacak bir miktar “sunucu” koduna MQTT üzerinden yayımlanabilir.
 
-### Görev - Sıcaklığı yayınlama
+### Görev - sıcaklığı yayımlama
 
-Cihazı, sıcaklık verilerini yayınlayacak şekilde programlayın.
+Aygıtı, sıcaklık verilerini yayımlayacak şekilde programlayın.
 
-1. `temperature-sensor` uygulama projesini henüz açmadıysanız açın.
+1. Açın `temperature-sensor` projesini, henüz açık değilse
 
-1. MQTT'ye bağlanmak ve telemetri göndermek için ders 4'te yaptığınız adımları tekrarlayın. Aynı genel Mosquitto broker'ını kullanacaksınız.
+1. MQTT’ye bağlanmak ve telemetri göndermek için 4. derste yaptığınız adımları tekrarlayın. Aynı genel kullanıma açık Mosquitto aracısını kullanacaksınız.
 
-    Bu adımlar şunlardır:
+    Bunun için gereken adımlar şunlardır:
 
     - MQTT pip paketini ekleyin
-    - MQTT broker'ına bağlanmak için kodu ekleyin
-    - Telemetri yayınlamak için kodu ekleyin
+    - MQTT aracısına bağlanacak kodu ekleyin
+    - Telemetri yayımlayacak kodu ekleyin
 
-    > ⚠️ Gerekirse [MQTT'ye bağlanma talimatlarına](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ve [telemetri gönderme talimatlarına](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) ders 4'ten başvurun.
+    > ⚠️ Gerekirse 4. dersteki [MQTT’ye bağlanma talimatlarına](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-mqtt.md) ve [telemetri gönderme talimatlarına](../../../1-getting-started/lessons/4-connect-internet/single-board-computer-telemetry.md) bakın.
 
-1. `client_name`in bu projenin adını yansıttığından emin olun:
+1. Şundan emin olun: `client_name` bu projenin adını yansıtsın:
 
     ```python
     client_name = id + 'temperature_sensor_client'
     ```
 
-1. Telemetri için, bir ışık değeri göndermek yerine, DHT sensöründen okunan sıcaklık değerini JSON belgesinde `temperature` adlı bir özellik olarak gönderin:
+1. Telemetri için, ışık değeri göndermek yerine DHT sensöründen okunan sıcaklık değerini JSON belgesinde şu adlı bir özellikte gönderin `temperature`:
 
     ```python
     _, temp = sensor.read()
     telemetry = json.dumps({'temperature' : temp})
     ```
 
-1. Sıcaklık değeri çok sık okunmak zorunda değil - kısa bir süre içinde çok fazla değişmeyecektir, bu yüzden `time.sleep`i 10 dakikaya ayarlayın:
+1. Sıcaklık değerinin çok sık okunması gerekmez; kısa sürede fazla değişmez, bu nedenle `time.sleep` değerini 10 dakikaya ayarlayın:
 
     ```cpp
     time.sleep(10 * 60);
     ```
 
-    > 💁 `sleep` fonksiyonu zamanı saniye cinsinden alır, bu yüzden okunabilirliği artırmak için değer bir hesaplama sonucu olarak geçirilir. Bir dakikada 60 saniye olduğundan, 10 x (bir dakikadaki 60 saniye) 10 dakikalık bir gecikme sağlar.
+    > 💁 `sleep` işlev zamanı saniye cinsinden alır. Bu nedenle değerin okunmasını kolaylaştırmak için bir hesaplamanın sonucu olarak aktarılır. Bir dakika 60 saniyedir; dolayısıyla 10 × (bir dakikadaki 60 saniye) 10 dakikalık bir gecikme sağlar.
 
-1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Eğer bir sanal IoT cihazı kullanıyorsanız, CounterFit uygulamasının çalıştığından ve nem ve sıcaklık sensörlerinin doğru pinlerde oluşturulduğundan emin olun.
+1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal bir IoT aygıtı kullanıyorsanız CounterFit uygulamasının çalıştığından ve nem ile sıcaklık sensörlerinin doğru pinlere oluşturulduğundan emin olun.
 
     ```output
     pi@raspberrypi:~/temperature-sensor $ python3 app.py
@@ -52,11 +52,13 @@ Cihazı, sıcaklık verilerini yayınlayacak şekilde programlayın.
     Sending telemetry  {"temperature": 25}
     ```
 
-> 💁 Bu kodu [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) klasöründe veya [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şurada bulabilirsiniz: [code-publish-temperature/virtual-device](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/virtual-device) klasöründe veya [code-publish-temperature/pi](../../../../../2-farm/lessons/1-predict-plant-growth/code-publish-temperature/pi) klasöründe.
 
-😀 Cihazınızdan sıcaklığı telemetri olarak başarıyla yayınladınız.
+😀 Aygıtınızdan sıcaklığı telemetri olarak başarıyla yayımladınız.
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

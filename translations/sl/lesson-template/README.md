@@ -1,20 +1,20 @@
-# [Tema lekcije]
+# [Lesson Topic]
 
-![Vstavi video tukaj](../../../lesson-template/video-url)
+![Tukaj vdelajte videoposnetek](../../../lesson-template/video-url)
 
-## [Pred-predavanje kviz](../../../lesson-template/quiz-url)
+## [Kviz pred predavanjem](../../../lesson-template/quiz-url)
 
-[Opis, kaj bomo spoznali]
+[Describe what we will learn]
 
 ### Uvod
 
-Opis, kaj bo zajeto v tej lekciji
+Opišite, kaj bo obravnavano
 
 > Opombe
 
 ### Predpogoji
 
-Kateri koraki bi morali biti zaključeni pred to lekcijo?
+Kateri koraki bi morali biti obravnavani pred to lekcijo?
 
 ### Priprava
 
@@ -22,35 +22,37 @@ Pripravljalni koraki za začetek te lekcije
 
 ---
 
-[Korak za korakom skozi vsebino]
+[Step through content in blocks]
 
-## [Tema 1]
+## [Topic 1]
 
 ### Naloga:
 
-Sodelujte pri postopnem izboljševanju svoje kode, da zgradite projekt s skupno kodo:
+Sodelujte pri postopnem izboljševanju svoje kodne zbirke, da zgradite projekt s skupno kodo:
 
 ```html
 code blocks
 ```
 
-✅ Preverjanje znanja - izkoristite ta trenutek za razširitev znanja študentov z odprtimi vprašanji
+✅ Preverjanje znanja – izkoristite ta trenutek, da z odprtimi vprašanji poglobite znanje učencev
 
-## [Tema 2]
+## [Topic 2]
 
-## [Tema 3]
+## [Topic 3]
 
-🚀 Izziv: Dodajte izziv, na katerem študenti sodelujejo v razredu, da izboljšajo projekt
+🚀 Izziv: Dodajte izziv, pri katerem bodo učenci lahko sodelovali pri pouku in izboljšali projekt
 
-Neobvezno: dodajte posnetek zaslona uporabniškega vmesnika dokončane lekcije, če je primerno
+Izbirno: po potrebi dodajte posnetek zaslona uporabniškega vmesnika dokončane lekcije
 
-## [Po-predavanje kviz](../../../lesson-template/quiz-url)
+## [Kviz po predavanju](../../../lesson-template/quiz-url)
 
-## Pregled in samostojno učenje
+## Ponovitev in samostojno učenje
 
-**Rok za oddajo [MM/LL]**: [Ime naloge](assignment.md)
+**Rok za oddajo naloge [MM/YY]**: [Ime naloge](assignment.md)
 
 ---
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve AI za prevajanje [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da lahko avtomatizirani prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za ključne informacije priporočamo profesionalni človeški prevod. Ne prevzemamo odgovornosti za morebitna nesporazumevanja ali napačne razlage, ki bi nastale zaradi uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

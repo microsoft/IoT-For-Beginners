@@ -1,24 +1,26 @@
-# Ištirkite funkcijų susiejimus
+# Ištirti funkcijų susiejimus
 
 ## Instrukcijos
 
-Funkcijų susiejimai leidžia jūsų kodui išsaugoti blob'us blob saugykloje, grąžinant juos iš `main` funkcijos. Azure saugyklos paskyra, kolekcija ir kitos detalės yra konfigūruojamos `function.json` faile.
+Funkcijų susiejimai leidžia jūsų kodui išsaugoti blob objektus blobų saugykloje, grąžinant juos iš `main` funkcijos. Azure Storage paskyra, kolekcija ir kita informacija konfigūruojami `function.json` faile.
 
-Dirbant su Azure ar kitomis Microsoft technologijomis, geriausias informacijos šaltinis yra [Microsoft dokumentacija docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Šioje užduotyje jums reikės perskaityti Azure Functions susiejimų dokumentaciją, kad suprastumėte, kaip nustatyti išvesties susiejimą.
+Dirbant su Azure ar kitomis Microsoft technologijomis, geriausias informacijos šaltinis yra [Microsoft dokumentacija adresu docs.com](https://docs.microsoft.com/?WT.mc_id=academic-17441-jabenn). Šioje užduotyje turėsite perskaityti Azure Functions susiejimų dokumentaciją ir išsiaiškinti, kaip nustatyti išvesties susiejimą.
 
-Kai kurie puslapiai, kuriuos verta peržiūrėti pradžiai:
+Pradžiai peržiūrėkite šiuos puslapius:
 
-* [Azure Functions trigeriai ir susiejimų koncepcijos](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
-* [Azure Blob saugyklos susiejimai Azure Functions apžvalga](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
-* [Azure Blob saugyklos išvesties susiejimas Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Functions aktyviklių ir susiejimų koncepcijos](https://docs.microsoft.com/azure/azure-functions/functions-triggers-bindings?WT.mc_id=academic-17441-jabenn&tabs=python)
+* [Azure Blob Storage susiejimų, skirtų Azure Functions, apžvalga](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob?WT.mc_id=academic-17441-jabenn)
+* [Azure Blob Storage išvesties susiejimas, skirtas Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-bindings-storage-blob-output?WT.mc_id=academic-17441-jabenn&tabs=python)
 
 ## Vertinimo kriterijai
 
-| Kriterijai | Puikiai | Pakankamai | Reikia patobulinimų |
-| ---------- | ------- | ---------- | ------------------- |
-| Blob saugyklos išvesties susiejimo konfigūravimas | Gebėjo sukonfigūruoti išvesties susiejimą, grąžinti blob'ą ir sėkmingai jį išsaugoti blob saugykloje | Gebėjo sukonfigūruoti išvesties susiejimą arba grąžinti blob'ą, bet nesugebėjo sėkmingai jį išsaugoti blob saugykloje | Nepavyko sukonfigūruoti išvesties susiejimo |
+| Kriterijai | Puikiai | Pakankamai | Reikia tobulinti |
+| -------- | --------- | -------- | ----------------- |
+| Sukonfigūruoti blobų saugyklos išvesties susiejimą | Pavyko sukonfigūruoti išvesties susiejimą, grąžinti blob objektą ir sėkmingai išsaugoti jį blobų saugykloje | Pavyko sukonfigūruoti išvesties susiejimą arba grąžinti blob objektą, tačiau nepavyko jo sėkmingai išsaugoti blobų saugykloje |  Nepavyko sukonfigūruoti išvesties susiejimo |
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama profesionali žmogaus vertimo paslauga. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

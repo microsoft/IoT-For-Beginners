@@ -1,16 +1,16 @@
-# Prijunkite savo IoT įrenginį prie debesies - Wio Terminal
+# Prijunkite savo IoT įrenginį prie debesijos – Wio Terminal
 
-Šioje pamokos dalyje prijungsite savo Wio Terminal prie IoT Hub, kad galėtumėte siųsti telemetriją ir gauti komandas.
+Šioje pamokos dalyje prijungsite Wio Terminal prie IoT Hub, kad galėtumėte siųsti telemetrijos duomenis ir gauti komandas.
 
-## Prijunkite savo įrenginį prie IoT Hub
+## Prijunkite įrenginį prie IoT Hub
 
-Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
+Kitas žingsnis – prijungti įrenginį prie IoT Hub.
 
-### Užduotis - prisijungti prie IoT Hub
+### Užduotis – prisijungti prie IoT Hub
 
-1. Atidarykite `soil-moisture-sensor` projektą VS Code.
+1. Atidarykite `soil-moisture-sensor` projektą VS Code
 
-1. Atidarykite `platformio.ini` failą. Pašalinkite `knolleary/PubSubClient` bibliotekos priklausomybę. Ji buvo naudojama prisijungti prie viešojo MQTT brokerio, tačiau nėra reikalinga jungiantis prie IoT Hub.
+1. Atidarykite `platformio.ini` failą. Pašalinkite `knolleary/PubSubClient` bibliotekos priklausomybę. Ji buvo naudojama prisijungti prie viešo MQTT brokerio, bet prisijungiant prie IoT Hub jos nereikia.
 
 1. Pridėkite šias bibliotekų priklausomybes:
 
@@ -23,27 +23,27 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     azure/AzureIoTSocket_WiFi @ 1.0.2
     ```
 
-    `Seeed Arduino RTC` biblioteka suteikia kodą, skirtą sąveikai su realaus laiko laikrodžiu Wio Terminal įrenginyje, kuris naudojamas laikui sekti. Likusios bibliotekos leidžia jūsų IoT įrenginiui prisijungti prie IoT Hub.
+    Biblioteka `Seeed Arduino RTC` pateikia kodą, skirtą sąveikauti su Wio Terminal realiojo laiko laikrodžiu, kuris naudojamas laikui sekti. Likusios bibliotekos leidžia IoT įrenginiui prisijungti prie IoT Hub.
 
-1. Pridėkite šį kodą į `platformio.ini` failo apačią:
+1. Failo apačioje pridėkite `platformio.ini` :
 
     ```ini
     build_flags =
         -DDONT_USE_UPLOADTOBLOB
     ```
 
-    Tai nustato kompiliatoriaus vėliavą, kuri reikalinga kompiliuojant Arduino IoT Hub kodą.
+    Taip nustatoma kompiliatoriaus vėliavėlė, reikalinga kompiliuojant Arduino IoT Hub kodą.
 
-1. Atidarykite `config.h` antraštės failą. Pašalinkite visus MQTT nustatymus ir pridėkite šią konstantą įrenginio prisijungimo eilutei:
+1. Atidarykite `config.h` antraštės failą. Pašalinkite visus MQTT nustatymus ir pridėkite šią įrenginio ryšio eilutės konstantą:
 
     ```cpp
     // IoT Hub settings
     const char *CONNECTION_STRING = "<connection string>";
     ```
 
-    Pakeiskite `<connection string>` į jūsų įrenginio prisijungimo eilutę, kurią nukopijavote anksčiau.
+    Pakeiskite `<connection string>` anksčiau nukopijuota jūsų įrenginio ryšio eilute.
 
-1. Prisijungimas prie IoT Hub naudoja laiko pagrindu sukurtą žetoną. Tai reiškia, kad IoT įrenginys turi žinoti dabartinį laiką. Skirtingai nuo operacinių sistemų, tokių kaip Windows, macOS ar Linux, mikrovaldikliai automatiškai nesinchronizuoja dabartinio laiko per internetą. Todėl turėsite pridėti kodą, kuris gautų dabartinį laiką iš [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverio. Kai laikas bus gautas, jis gali būti saugomas realaus laiko laikrodyje Wio Terminal įrenginyje, leidžiant vėliau gauti teisingą laiką, jei įrenginys nepraranda maitinimo. Sukurkite naują failą pavadinimu `ntp.h` su šiuo kodu:
+1. Jungiantis prie IoT Hub naudojamas laiko žyma pagrįstas prieigos raktas. Tai reiškia, kad IoT įrenginys turi žinoti dabartinį laiką. Skirtingai nei tokios operacinės sistemos kaip „Windows“, „macOS“ ar „Linux“, mikrovaldikliai automatiškai nesinchronizuoja dabartinio laiko internetu. Todėl turėsite pridėti kodą, kuris gautų dabartinį laiką iš [NTP](https://wikipedia.org/wiki/Network_Time_Protocol) serverio. Gavus laiką, jį galima išsaugoti Wio Terminal realiojo laiko laikrodyje, kad vėliau būtų galima gauti teisingą laiką, jei tik įrenginys nepraras maitinimo. Sukurkite naują failą pavadinimu `ntp.h` ir įrašykite šį kodą:
 
     ```cpp
     #pragma once
@@ -91,11 +91,11 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     }
     ```
 
-    Šio kodo detalės nėra šios pamokos dalis. Jis apibrėžia funkciją `initTime`, kuri gauna dabartinį laiką iš NTP serverio ir naudoja jį laikrodžio nustatymui Wio Terminal įrenginyje.
+    Šio kodo detalės nepatenka į šios pamokos temą. Jame apibrėžiama funkcija, pavadinta `initTime` kuri gauna dabartinį laiką iš NTP serverio ir pagal jį nustato Wio Terminal laikrodį.
 
-1. Atidarykite `main.cpp` failą ir pašalinkite visą MQTT kodą, įskaitant `PubSubClient.h` antraštės failą, `PubSubClient` kintamojo deklaraciją, `reconnectMQTTClient` ir `createMQTTClient` metodus bei visus šių kintamųjų ir metodų iškvietimus. Šiame faile turėtų likti tik kodas, skirtas prisijungti prie WiFi, gauti dirvožemio drėgmės duomenis ir sukurti JSON dokumentą su šiais duomenimis.
+1. Atidarykite `main.cpp` failą ir pašalinkite visą MQTT kodą, įskaitant `PubSubClient.h` antraštės failą, `PubSubClient` kintamojo deklaraciją, `reconnectMQTTClient` ir `createMQTTClient` metodus bei visus jų ir šių kintamųjų iškvietimus. Šiame faile turi likti tik kodas, skirtas prisijungti prie „Wi-Fi“, gauti dirvožemio drėgmės duomenis ir sukurti JSON dokumentą su šiais duomenimis.
 
-1. Pridėkite šias `#include` direktyvas į `main.cpp` failo viršų, kad įtrauktumėte antraštės failus, skirtus IoT Hub bibliotekoms ir laikui nustatyti:
+1. Pridėkite šias `#include` direktyvas failo `main.cpp` pradžioje, kad įtrauktumėte IoT Hub bibliotekų antraštės failus ir nustatytumėte laiką:
 
     ```cpp
     #include <AzureIoTHub.h>
@@ -104,21 +104,21 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     #include "ntp.h"
     ```
 
-1. Pridėkite šį iškvietimą į `setup` funkcijos pabaigą, kad nustatytumėte dabartinį laiką:
+1. Pridėkite šį iškvietimą funkcijos `setup` pabaigoje, kad nustatytumėte dabartinį laiką:
 
     ```cpp
     initTime();
     ```
 
-1. Pridėkite šią kintamojo deklaraciją failo viršuje, iškart po `include` direktyvų:
+1. Failo pradžioje, iškart po įtraukimo direktyvų, pridėkite šią kintamojo deklaraciją:
 
     ```cpp
     IOTHUB_DEVICE_CLIENT_LL_HANDLE _device_ll_handle;
     ```
 
-    Tai deklaruoja `IOTHUB_DEVICE_CLIENT_LL_HANDLE`, kuris yra ryšio su IoT Hub rankena.
+    Taip deklaruojamas `IOTHUB_DEVICE_CLIENT_LL_HANDLE`– IoT Hub ryšio deskriptorius.
 
-1. Po to pridėkite šį kodą:
+1. Po šios eilutės pridėkite šį kodą:
 
     ```cpp
     static void connectionStatusCallback(IOTHUB_CLIENT_CONNECTION_STATUS result, IOTHUB_CLIENT_CONNECTION_STATUS_REASON reason, void *user_context)
@@ -134,9 +134,9 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     }
     ```
 
-    Tai deklaruoja atgalinio iškvietimo funkciją, kuri bus iškviečiama, kai ryšio su IoT Hub būsena pasikeis, pvz., prisijungiant ar atsijungiant. Būsena bus išsiųsta į serijinį prievadą.
+    Taip deklaruojama atgalinio iškvietimo funkcija, kuri bus iškviesta pasikeitus ryšio su IoT Hub būsenai, pavyzdžiui, prisijungus arba atsijungus. Būsena išsiunčiama į nuoseklųjį prievadą.
 
-1. Po to pridėkite funkciją, skirtą prisijungti prie IoT Hub:
+1. Po šios eilutės pridėkite prisijungimo prie IoT Hub funkciją:
 
     ```cpp
     void connectIoTHub()
@@ -155,21 +155,21 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     }
     ```
 
-    Šis kodas inicializuoja IoT Hub bibliotekos kodą, tada sukuria ryšį, naudodamas prisijungimo eilutę iš `config.h` antraštės failo. Šis ryšys yra pagrįstas MQTT. Jei ryšys nepavyksta, tai bus išsiųsta į serijinį prievadą - jei tai matote išvestyje, patikrinkite prisijungimo eilutę. Galiausiai nustatomas ryšio būsenos atgalinis iškvietimas.
+    Šis kodas inicializuoja IoT Hub biblioteką, tada sukuria ryšį naudodamas ryšio eilutę iš `config.h` antraštės failo. Šis ryšys pagrįstas MQTT. Jei prisijungti nepavyksta, apie tai pranešama nuosekliajam prievadui – jei tai matote išvestyje, patikrinkite ryšio eilutę. Galiausiai nustatomas ryšio būsenos atgalinio iškvietimo funkcijos iškvietimas.
 
-1. Iškvieskite šią funkciją `setup` funkcijoje, po `initTime` iškvietimo:
+1. Iškvieskite šią funkciją funkcijoje `setup` po iškvietimo į `initTime`:
 
     ```cpp
     connectIoTHub();
     ```
 
-1. Kaip ir su MQTT klientu, šis kodas veikia viename siūle, todėl jam reikia laiko apdoroti žinutes, siunčiamas iš hub'o ir į hub'ą. Pridėkite šį kodą į `loop` funkcijos viršų, kad tai atliktumėte:
+1. Kaip ir MQTT klientui, šiam kodui vykdyti naudojama viena gija, todėl jam reikia laiko apdoroti pranešimus, kuriuos siunčia telkinys arba kurie siunčiami į telkinį. Pridėkite šį kodą funkcijos `loop` pradžioje:
 
     ```cpp
     IoTHubDeviceClient_LL_DoWork(_device_ll_handle);
     ```
 
-1. Sukompiliuokite ir įkelkite šį kodą. Serijiniame monitoriuje pamatysite ryšį:
+1. Sukompiliuokite ir įkelkite šį kodą. Nuosekliojo prievado monitoriuje matysite ryšio užmezgimą:
 
     ```output
     Connecting to WiFi..
@@ -179,17 +179,17 @@ Kitas žingsnis - prijungti savo įrenginį prie IoT Hub.
     The device client is connected to iothub
     ```
 
-    Išvestyje galite matyti, kaip gaunamas NTP laikas, po to įrenginio klientas prisijungia. Prisijungimas gali užtrukti kelias sekundes, todėl galite matyti dirvožemio drėgmės duomenis išvestyje, kol įrenginys jungiasi.
+    Išvestyje matysite, kaip gaunamas NTP laikas, o tada prisijungia įrenginio klientas. Prisijungimas gali užtrukti kelias sekundes, todėl kol įrenginys jungiasi, išvestyje galite matyti dirvožemio drėgmės duomenis.
 
-    > 💁 UNIX laiką iš NTP galite konvertuoti į labiau suprantamą formatą naudodami tokias svetaines kaip [unixtimestamp.com](https://www.unixtimestamp.com)
+    > 💁 You can convert the UNIX time for the NTP to a more readable version using a web site like [unixtimestamp.com](https://www.unixtimestamp.com)
 
-## Siųskite telemetriją
+## Siųskite telemetrijos duomenis
 
-Dabar, kai jūsų įrenginys prijungtas, galite siųsti telemetriją į IoT Hub vietoj MQTT brokerio.
+Dabar, kai įrenginys prijungtas, galite siųsti telemetrijos duomenis į IoT Hub, o ne į MQTT brokerį.
 
-### Užduotis - siųsti telemetriją
+### Užduotis – siųsti telemetrijos duomenis
 
-1. Pridėkite šią funkciją virš `setup` funkcijos:
+1. Virš funkcijos `setup` pridėkite šią funkciją:
 
     ```cpp
     void sendTelemetry(const char *telemetry)
@@ -200,9 +200,9 @@ Dabar, kai jūsų įrenginys prijungtas, galite siųsti telemetriją į IoT Hub 
     }
     ```
 
-    Šis kodas sukuria IoT Hub žinutę iš eilutės, perduotos kaip parametras, išsiunčia ją į hub'ą, tada išvalo žinutės objektą.
+    Šis kodas iš parametro perduotos eilutės sukuria IoT Hub pranešimą, išsiunčia jį į telkinį ir tada atlaisvina pranešimo objektą.
 
-1. Iškvieskite šį kodą `loop` funkcijoje, iškart po eilutės, kur telemetrija siunčiama į serijinį prievadą:
+1. Iškvieskite šį kodą funkcijoje `loop` iškart po eilutės, kuria telemetrijos duomenys siunčiami į nuoseklųjį prievadą:
 
     ```cpp
     sendTelemetry(telemetry.c_str());
@@ -210,11 +210,11 @@ Dabar, kai jūsų įrenginys prijungtas, galite siųsti telemetriją į IoT Hub 
 
 ## Apdorokite komandas
 
-Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. Tai siunčiama kaip tiesioginio metodo užklausa.
+Įrenginys turi apdoroti serverio kodo komandą, skirtą relei valdyti. Ji siunčiama kaip tiesioginio metodo užklausa.
 
-## Užduotis - apdoroti tiesioginio metodo užklausą
+## Užduotis – apdoroti tiesioginio metodo užklausą
 
-1. Pridėkite šį kodą prieš `connectIoTHub` funkciją:
+1. Prieš funkciją `connectIoTHub` pridėkite šį kodą:
 
     ```cpp
     int directMethodCallback(const char *method_name, const unsigned char *payload, size_t size, unsigned char **response, size_t *response_size, void *userContextCallback)
@@ -232,11 +232,11 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
     }
     ```
 
-    Šis kodas apibrėžia atgalinio iškvietimo metodą, kurį IoT Hub biblioteka gali iškviesti, kai gauna tiesioginio metodo užklausą. Metodas, kuris yra užklaustas, perduodamas `method_name` parametru. Ši funkcija išspausdina iškviestą metodą į serijinį prievadą, tada įjungia arba išjungia relę, priklausomai nuo metodo pavadinimo.
+    Šis kodas apibrėžia atgalinio iškvietimo metodą, kurį IoT Hub biblioteka gali iškviesti gavusi tiesioginio metodo užklausą. Prašomas metodas perduodamas parametre `method_name` . Ši funkcija išveda iškviesto metodo pavadinimą į nuoseklųjį prievadą, tada įjungia arba išjungia relę, atsižvelgdama į metodo pavadinimą.
 
-    > 💁 Tai taip pat galėtų būti įgyvendinta vienoje tiesioginio metodo užklausoje, perduodant norimą relės būseną kaip naudingąją apkrovą, kurią galima perduoti su metodo užklausa ir pasiekti iš `payload` parametro.
+    > 💁 This could also be implemented in a single direct method request, passing the desired state of the relay in a payload that can be passed with the method request and available from the `payload` parameter.
 
-1. Pridėkite šį kodą į `directMethodCallback` funkcijos pabaigą:
+1. Funkcijos `directMethodCallback` pabaigoje pridėkite šį kodą:
 
     ```cpp
     char resultBuff[16];
@@ -248,7 +248,7 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
     return IOTHUB_CLIENT_OK;
     ```
 
-    Tiesioginio metodo užklausoms reikia atsakymo, kuris susideda iš dviejų dalių - atsakymo kaip teksto ir grąžinimo kodo. Šis kodas sukurs rezultatą kaip šį JSON dokumentą:
+    Į tiesioginio metodo užklausas reikia atsakyti; atsakymą sudaro dvi dalys – tekstinis atsakymas ir grąžinimo kodas. Šis kodas sukurs tokį JSON dokumentą:
 
     ```JSON
     {
@@ -256,15 +256,15 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
     }
     ```
 
-    Tada jis bus nukopijuotas į `response` parametrą, o šio atsakymo dydis bus nustatytas `response_size` parametru. Šis kodas grąžins `IOTHUB_CLIENT_OK`, kad parodytų, jog metodas buvo tinkamai apdorotas.
+    Tada jis nukopijuojamas į parametrą `response` , o šio atsakymo dydis nustatomas parametre `response_size` . Tada šis kodas grąžina `IOTHUB_CLIENT_OK` , kad būtų parodyta, jog metodas sėkmingai apdorotas.
 
-1. Prijunkite atgalinį iškvietimą, pridėdami šį kodą į `connectIoTHub` funkcijos pabaigą:
+1. Prijunkite atgalinio iškvietimo funkciją – funkcijos `connectIoTHub` pabaigoje pridėkite šį kodą:
 
     ```cpp
     IoTHubClient_LL_SetDeviceMethodCallback(_device_ll_handle, directMethodCallback, NULL);
     ```
 
-1. `loop` funkcija iškvies `IoTHubDeviceClient_LL_DoWork` funkciją, kad apdorotų įvykius, siunčiamus IoT Hub. Tai iškviečiama tik kas 10 sekundžių dėl `delay`, todėl tiesioginiai metodai apdorojami tik kas 10 sekundžių. Kad tai būtų efektyviau, 10 sekundžių vėlavimą galima įgyvendinti kaip daug trumpesnių vėlavimų, kiekvieną kartą iškviečiant `IoTHubDeviceClient_LL_DoWork`. Norėdami tai padaryti, pridėkite šį kodą virš `loop` funkcijos:
+1. Funkcija `loop` iškvies funkciją `IoTHubDeviceClient_LL_DoWork` ir apdoros IoT Hub siunčiamus įvykius. Dėl `delay`ji iškviečiama tik kas 10 sekundžių, todėl tiesioginiai metodai apdorojami tik kas 10 sekundžių. Kad tai veiktų efektyviau, 10 sekundžių delsą galima suskaidyti į daug trumpesnių delsų, kaskart iškviečiant `IoTHubDeviceClient_LL_DoWork` . Norėdami tai padaryti, virš funkcijos `loop` pridėkite šį kodą:
 
     ```cpp
     void work_delay(int delay_time)
@@ -279,19 +279,21 @@ Jūsų įrenginys turi apdoroti komandą iš serverio kodo, kad valdytų relę. 
     }
     ```
 
-    Šis kodas kartosis, iškviesdamas `IoTHubDeviceClient_LL_DoWork` ir vėluodamas po 100 ms kiekvieną kartą. Tai darys tiek kartų, kiek reikia, kad vėluotų nurodytą laiką `delay_time` parametru. Tai reiškia, kad įrenginys laukia daugiausiai 100 ms, kad apdorotų tiesioginio metodo užklausas.
+    Šis kodas kartotinai vykdys ciklą, kiekvieną kartą iškviesdamas `IoTHubDeviceClient_LL_DoWork` ir darydamas 100 ms delsą. Tai bus kartojama tiek kartų, kiek reikia nurodytos trukmės delsai pasiekti, atsižvelgiant į parametro  `delay_time` reikšmę. Tai reiškia, kad įrenginys laukia ne ilgiau kaip 100 ms, kol apdoros tiesioginio metodo užklausas.
 
-1. `loop` funkcijoje pašalinkite `IoTHubDeviceClient_LL_DoWork` iškvietimą ir pakeiskite `delay(10000)` iškvietimu šiuo kodu:
+1. Funkcijoje `loop` pašalinkite iškvietimą į `IoTHubDeviceClient_LL_DoWork`, o iškvietimą į `delay(10000)` pakeiskite šiuo kodu, kad būtų iškviesta nauja funkcija:
 
     ```cpp
     work_delay(10000);
     ```
 
-> 💁 Šį kodą galite rasti [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) aplanke.
+> 💁 Šį kodą rasite aplanke [code/wio-terminal](../../../../../2-farm/lessons/4-migrate-your-plant-to-the-cloud/code/wio-terminal) .
 
-😀 Jūsų dirvožemio drėgmės jutiklio programa prijungta prie jūsų IoT Hub!
+😀 Jūsų dirvožemio drėgmės jutiklio programa prijungta prie IoT Hub!
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

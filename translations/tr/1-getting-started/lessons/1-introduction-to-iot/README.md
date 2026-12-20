@@ -1,233 +1,237 @@
-# IoT'ye Giriş
+# Nesnelerin İnterneti'ne Giriş
 
-![Bu dersin genel bir sketchnote özeti](../../../../../translated_images/tr/lesson-1.2606670fa61ee904.webp)
+![Bu dersin sketchnote özeti](../../../../../translated_images/tr/lesson-1.2606670fa61ee904.webp)
 
-> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir versiyon için görsele tıklayın.
+> Sketchnote: [Nitya Narasimhan](https://github.com/nitya). Daha büyük bir sürümünü görmek için görsele tıklayın.
 
-Bu ders, [Microsoft Reactor](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn) tarafından sunulan [Hello IoT serisi](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) kapsamında öğretilmiştir. Ders, 1 saatlik bir ders ve ardından dersin bazı bölümlerine daha derinlemesine dalan ve soruları yanıtlayan 1 saatlik bir ofis saati olmak üzere iki video olarak sunulmuştur.
+Bu ders, [Hello IoT serisinin](https://youtube.com/playlist?list=PLmsFUfdnGr3xRts0TIwyaHyQuHaNQcb6-) bir parçası olarak [Microsoft Reactor'da](https://developer.microsoft.com/reactor/?WT.mc_id=academic-17441-jabenn)verildi. Ders, 1 saatlik bir ders videosu ve dersin bazı bölümlerini daha derinlemesine ele alıp soruları yanıtlayan 1 saatlik bir ofis saati videosu olmak üzere 2 video olarak sunuldu.
 
-[![Ders 1: IoT'ye Giriş](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
+[![Ders 1: Nesnelerin İnterneti'ne Giriş](https://img.youtube.com/vi/bVFfcYh6UBw/0.jpg)](https://youtu.be/bVFfcYh6UBw)
 
-[![Ders 1: IoT'ye Giriş - Ofis Saatleri](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
+[![Ders 1: Nesnelerin İnterneti'ne Giriş - Ofis saati](https://img.youtube.com/vi/YI772q5v3yI/0.jpg)](https://youtu.be/YI772q5v3yI)
 
 > 🎥 Videoları izlemek için yukarıdaki görsellere tıklayın
 
-## Ders Öncesi Test
+## Ders öncesi kısa sınav
 
-[Ders öncesi test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
+[Ders öncesi kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/1)
 
 ## Giriş
 
-Bu ders, Nesnelerin İnterneti (IoT) ile ilgili bazı giriş konularını ele alır ve donanımınızı kurmaya başlamanızı sağlar.
+Bu ders, Nesnelerin İnterneti ile ilgili bazı giriş konularını ele alacak ve donanımınızı kurmaya başlamanıza yardımcı olacak.
 
 Bu derste şunları ele alacağız:
 
-* [Nesnelerin İnterneti nedir?](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT cihazları](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Cihazınızı kurun](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [IoT'nin uygulamaları](../../../../../1-getting-started/lessons/1-introduction-to-iot)
-* [Çevrenizde bulunabilecek IoT cihazlarına örnekler](../../../../../1-getting-started/lessons/1-introduction-to-iot)
+* ['Nesnelerin İnterneti' nedir?](#what-is-the-internet-of-things)
+* [IoT cihazları](#iot-devices)
+* [Cihazınızı kurma](#set-up-your-device)
+* [IoT uygulamaları](#applications-of-iot)
+* [Çevrenizde bulunabilecek IoT cihazı örnekleri](#examples-of-iot-devices-you-may-have-around-you)
 
-## Nesnelerin İnterneti nedir?
+## 'Nesnelerin İnterneti' nedir?
 
-'Nesnelerin İnterneti' terimi, 1999 yılında [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) tarafından, sensörler aracılığıyla fiziksel dünyayı internete bağlamayı ifade etmek için ortaya atılmıştır. O zamandan beri, bu terim, sensörlerden veri toplayarak veya aktüatörler (örneğin bir anahtarı açmak veya bir LED'i yakmak gibi bir şey yapan cihazlar) aracılığıyla gerçek dünya etkileşimleri sağlayarak çevresindeki fiziksel dünya ile etkileşime giren herhangi bir cihazı tanımlamak için kullanılmıştır.
+'Nesnelerin İnterneti' terimi, [Kevin Ashton](https://wikipedia.org/wiki/Kevin_Ashton) tarafından 1999'da, sensörler aracılığıyla İnternet'i fiziksel dünyaya bağlama anlamında ortaya atıldı. O zamandan beri bu terim; sensörlerden veri toplayarak ya da aktüatörler aracılığıyla gerçek dünyada etkileşim sağlayarak çevresindeki fiziksel dünyayla etkileşime giren herhangi bir cihazı tanımlamak için kullanılıyor (anahtar açmak veya LED yakmak gibi işler yapan cihazlar)genellikle başka cihazlara veya İnternet'e bağlıdır.
 
-> **Sensörler**, hız, sıcaklık veya konum gibi dünyadan bilgi toplar.
+> **Sensörler** hız, sıcaklık veya konum ölçmek gibi yollarla dünyadan bilgi toplar.
 >
-> **Aktüatörler**, elektrik sinyallerini bir anahtarı tetiklemek, ışıkları açmak, ses çıkarmak veya diğer donanımlara kontrol sinyalleri göndermek gibi gerçek dünya etkileşimlerine dönüştürür.
+> **Aktüatörler** elektrik sinyallerini; bir anahtarı tetiklemek, ışıkları yakmak, ses çıkarmak veya örneğin bir priz açmak üzere başka donanımlara kontrol sinyalleri göndermek gibi gerçek dünya etkileşimlerine dönüştürür.
 
-IoT, yalnızca cihazlardan daha fazlasını içeren bir teknoloji alanıdır - sensör verilerini işleyebilen veya IoT cihazlarına bağlı aktüatörlere istek gönderebilen bulut tabanlı hizmetleri de içerir. Ayrıca, genellikle kenar cihazları olarak adlandırılan, internet bağlantısına sahip olmayan veya buna ihtiyaç duymayan cihazları da içerir. Bu cihazlar, genellikle bulutta eğitilmiş yapay zeka modellerini kullanarak sensör verilerini kendileri işleyebilir ve yanıt verebilir.
+IoT, bir teknoloji alanı olarak cihazlardan çok daha fazlasını kapsar: sensör verilerini işleyebilen veya IoT cihazlarına bağlı aktüatörlere istek gönderebilen bulut tabanlı hizmetleri de içerir. Ayrıca İnternet bağlantısı olmayan veya buna ihtiyaç duymayan, genellikle uç cihazlar olarak adlandırılan cihazları da kapsar. Bunlar, genellikle bulutta eğitilmiş yapay zekâ modellerini kullanarak sensör verilerini kendileri işleyip bunlara yanıt verebilen cihazlardır.
 
-IoT, hızla büyüyen bir teknoloji alanıdır. 2020 yılı sonuna kadar 30 milyar IoT cihazının internete bağlı olduğu tahmin edilmektedir. Geleceğe baktığımızda, 2025 yılına kadar IoT cihazlarının neredeyse 80 zettabayt (80 trilyon gigabayt) veri toplayacağı tahmin edilmektedir. Bu, çok büyük bir veri miktarıdır!
+IoT, hızla büyüyen bir teknoloji alanıdır. 2020'nin sonuna kadar 30 milyar IoT cihazının kullanıma sunulup İnternet'e bağlanmış olduğu tahmin ediliyor. Geleceğe baktığımızda, 2025'e kadar IoT cihazlarının yaklaşık 80 zettabayt, yani 80 trilyon gigabayt veri toplayacağı tahmin ediliyor. Bu, çok büyük miktarda veri!
 
-![2015'te 5 milyarın altında başlayıp 2025'te 30 milyarın üzerine çıkan bir eğilimle zaman içinde aktif IoT cihazlarını gösteren bir grafik](../../../../../images/connected-iot-devices.svg)
+![2015'te 5 milyarın altından 2025'te 30 milyarın üzerine yükselen, zaman içindeki aktif IoT cihazlarını gösteren grafik](../../../../../images/connected-iot-devices.svg)
 
-✅ Biraz araştırma yapın: IoT cihazları tarafından üretilen verilerin ne kadarı gerçekten kullanılıyor ve ne kadarı boşa gidiyor? Neden bu kadar çok veri göz ardı ediliyor?
+✅ Biraz araştırma yapın: IoT cihazlarının ürettiği verilerin ne kadarı gerçekten kullanılıyor, ne kadarı boşa gidiyor? Bu kadar çok veri neden göz ardı ediliyor?
 
-Bu veri, IoT'nin başarısının anahtarıdır. Başarılı bir IoT geliştiricisi olmak için, toplamanız gereken verileri, bu verileri nasıl toplayacağınızı, bu verilere dayanarak nasıl kararlar alacağınızı ve gerekirse bu kararları fiziksel dünyayla nasıl etkileşimde bulunmak için kullanacağınızı anlamanız gerekir.
+Bu veriler, IoT'nin başarısının anahtarıdır. Başarılı bir IoT geliştiricisi olmak için hangi verileri toplamanız gerektiğini, bunları nasıl toplayacağınızı, bu verilere dayanarak nasıl karar vereceğinizi ve gerekirse bu kararları fiziksel dünyayla etkileşim kurmak için nasıl kullanacağınızı anlamanız gerekir.
 
 ## IoT cihazları
 
-IoT'deki **T**, çevresindeki fiziksel dünya ile sensörlerden veri toplayarak veya aktüatörler aracılığıyla gerçek dünya etkileşimleri sağlayarak etkileşimde bulunan cihazlar anlamına gelen **Things** (Şeyler) anlamına gelir.
+IoT'deki **T** harfi, **Nesneler** kelimesinin baş harfidir; bunlar, sensörlerden veri toplayarak veya aktüatörler aracılığıyla gerçek dünyada etkileşim sağlayarak çevresindeki fiziksel dünyayla etkileşime giren cihazlardır.
 
-Üretim veya ticari kullanım için tasarlanan cihazlar, örneğin tüketici fitness takipçileri veya endüstriyel makine kontrolörleri, genellikle özel olarak üretilir. Bu cihazlar, belirli bir görevin gereksinimlerini karşılamak için özel devre kartları, hatta belki de özel işlemciler kullanır; örneğin, bir bileğe sığacak kadar küçük veya yüksek sıcaklık, yüksek stres veya yüksek titreşimli bir fabrika ortamında çalışacak kadar dayanıklı olmak gibi.
+Tüketici fitness takip cihazları veya endüstriyel makine denetleyicileri gibi üretim ya da ticari amaçlı cihazlar genellikle özel olarak üretilir. Belirli bir görevin ihtiyaçlarını karşılamak üzere tasarlanmış özel devre kartları, hatta özel işlemciler kullanırlar. Bu görev, cihazın bileğe sığacak kadar küçük olmasını veya yüksek sıcaklık, yüksek basınç ya da yüksek titreşim bulunan bir fabrika ortamında çalışabilecek kadar dayanıklı olmasını gerektirebilir.
 
-IoT hakkında öğrenim gören veya bir cihaz prototipi oluşturan bir geliştirici olarak, bir geliştirici kitiyle başlamanız gerekecektir. Bunlar, geliştiricilerin kullanması için tasarlanmış, genellikle üretim cihazlarında bulunmayan özelliklere sahip genel amaçlı IoT cihazlarıdır; örneğin, sensörleri veya aktüatörleri bağlamak için bir dizi harici pin, hata ayıklamayı destekleyen donanım veya büyük bir üretim serisinde gereksiz maliyet ekleyecek ek kaynaklar.
+IoT'yi öğrenen veya bir cihaz prototipi oluşturan bir geliştirici olarak bir geliştirici kitiyle başlamanız gerekir. Bunlar, geliştiricilerin kullanması için tasarlanmış genel amaçlı IoT cihazlarıdır. Genellikle üretim cihazlarında bulunmayan, sensörleri veya aktüatörleri bağlamak için bir dizi harici pin, hata ayıklamayı destekleyen donanım ya da büyük ölçekli üretimde gereksiz maliyet yaratacak ek kaynaklar gibi özelliklere sahiptirler.
 
-Bu geliştirici kitleri genellikle iki kategoriye ayrılır - mikrodenetleyiciler ve tek kartlı bilgisayarlar. Bunlar burada tanıtılacak ve bir sonraki derste daha ayrıntılı olarak ele alınacaktır.
+Bu geliştirici kitleri genellikle iki kategoriye ayrılır: mikrodenetleyiciler ve tek kartlı bilgisayarlar. Bunları burada tanıtacağız ve bir sonraki derste daha ayrıntılı inceleyeceğiz.
 
-> 💁 Telefonunuz da sensörler ve aktüatörler ile donatılmış, farklı uygulamaların sensörleri ve aktüatörleri farklı şekillerde ve farklı bulut hizmetleriyle kullandığı genel amaçlı bir IoT cihazı olarak düşünülebilir. Hatta bir telefon uygulamasını IoT cihazı olarak kullanan bazı IoT eğitimleri bile bulabilirsiniz.
+> 💁 Telefonunuz da yerleşik sensörleri ve aktüatörleriyle genel amaçlı bir IoT cihazı sayılabilir. Farklı uygulamalar, sensörleri ve aktüatörleri çeşitli bulut hizmetleriyle farklı şekillerde kullanır. Telefon uygulamasını IoT cihazı olarak kullanan bazı IoT eğitimleri bile bulabilirsiniz.
 
 ### Mikrodenetleyiciler
 
-Bir mikrodenetleyici (kısaca MCU olarak da adlandırılır, mikrodenetleyici biriminin kısaltması), aşağıdakilerden oluşan küçük bir bilgisayardır:
+Bir mikrodenetleyici (MCU olarak da bilinir; bu kısaltma microcontroller unit (mikrodenetleyici birimi) anlamına gelir) şunlardan oluşan küçük bir bilgisayardır:
 
-🧠 Bir veya daha fazla merkezi işlem birimi (CPU) - mikrodenetleyicinin programınızı çalıştıran 'beyni'
+🧠 Bir veya daha fazla merkezi işlem birimi (CPU) - programınızı çalıştıran mikrodenetleyicinin 'beyni'
 
 💾 Bellek (RAM ve program belleği) - programınızın, verilerinizin ve değişkenlerinizin saklandığı yer
 
-🔌 Programlanabilir giriş/çıkış (I/O) bağlantıları - sensörler ve aktüatörler gibi harici çevre birimleriyle iletişim kurmak için
+🔌 Programlanabilir giriş/çıkış (I/O) bağlantıları - harici çevre birimleriyle iletişim kurmak için (bağlı cihazlar) sensörler ve aktüatörler gibi
 
-Mikrodenetleyiciler genellikle düşük maliyetli bilgi işlem cihazlarıdır ve özel donanımlarda kullanılanların ortalama fiyatları yaklaşık 0,50 ABD dolarına kadar düşmektedir ve bazı cihazlar 0,03 ABD doları kadar ucuzdur. Geliştirici kitleri 4 ABD dolarından başlayabilir ve daha fazla özellik ekledikçe maliyet artar. [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), sensörler, aktüatörler, WiFi ve bir ekrana sahip bir mikrodenetleyici geliştirici kiti, yaklaşık 30 ABD dolarıdır.
+Mikrodenetleyiciler genellikle düşük maliyetli bilgi işlem cihazlarıdır. Özel donanımlarda kullanılanların ortalama fiyatı yaklaşık ABD$0,50'ye kadar düşerken, bazı cihazlar 0,03 ABD doları kadar ucuzdur. Geliştirici kitlerinin fiyatı 4 ABD doları kadar düşük olabilir; daha fazla özellik ekledikçe maliyet artar. Sensörleri, aktüatörleri, WiFi'yi ve ekranı bulunan$Wio Terminal$mikrodenetleyici geliştirici kitinin fiyatı yaklaşık [Wio Terminal](https://www.seeedstudio.com/Wio-Terminal-p-4509.html), şu şirketin bir mikrodenetleyici geliştirici kiti: [Seeed studios](https://www.seeedstudio.com) ; sensörleri, aktüatörleri, WiFi'si ve ekranı olan bu kitin fiyatı yaklaşık$30.
 
 ![Bir Wio Terminal](../../../../../translated_images/tr/wio-terminal.b8299ee16587db9a.webp)
 
-> 💁 İnternette mikrodenetleyiciler ararken, **MCU** terimini aramaya dikkat edin, çünkü bu, mikrodenetleyiciler yerine Marvel Sinematik Evreni ile ilgili birçok sonuç getirebilir.
+> 💁 İnternette mikrodenetleyicileri ararken, **MCU** terimini ararken dikkatli olun; çünkü bu arama mikrodenetleyiciler yerine Marvel Sinematik Evreni hakkında birçok sonuç getirir.
 
-Mikrodenetleyiciler, PC'ler veya Mac'ler gibi genel amaçlı bilgisayarlar yerine, çok sınırlı sayıda çok özel görevi yerine getirmek üzere programlanmak üzere tasarlanmıştır. Çok özel senaryolar dışında, bir monitör, klavye ve fare bağlayıp bunları genel amaçlı görevler için kullanamazsınız.
+Mikrodenetleyiciler, PC veya Mac gibi genel amaçlı bilgisayarlar olmak yerine, çok sınırlı sayıdaki belirli görevleri yerine getirecek şekilde programlanmak üzere tasarlanmıştır. Çok özel durumlar dışında, bir monitör, klavye ve fare bağlayıp bunları genel amaçlı görevlerde kullanamazsınız.
 
-Mikrodenetleyici geliştirici kitleri genellikle yerleşik sensörler ve aktüatörlerle birlikte gelir. Çoğu kartta programlayabileceğiniz bir veya daha fazla LED bulunur ve diğer cihazlar, çeşitli üreticilerin ekosistemlerini kullanarak daha fazla sensör veya aktüatör eklemek için standart fişler veya yerleşik sensörler (genellikle sıcaklık sensörleri gibi en popüler olanlar) içerir. Bazı mikrodenetleyiciler, Bluetooth veya WiFi gibi yerleşik kablosuz bağlantıya sahiptir veya bu bağlantıyı eklemek için kart üzerinde ek mikrodenetleyicilere sahiptir.
+Mikrodenetleyici geliştirici kitlerinde genellikle ek sensörler ve aktüatörler kart üzerinde bulunur. Çoğu kartta programlayabileceğiniz bir veya daha fazla LED'in yanı sıra farklı üreticilerin ekosistemlerini kullanarak daha fazla sensör veya aktüatör eklemek için standart soketler ya da yerleşik sensörler gibi başka cihazlar da bulunur (genellikle sıcaklık sensörleri gibi en yaygın olanlar). Bazı mikrodenetleyicilerde Bluetooth veya WiFi gibi kablosuz bağlantı özellikleri yerleşik olarak bulunur ya da bu bağlantı özelliklerini eklemek için kart üzerinde ek mikrodenetleyiciler bulunur.
 
 > 💁 Mikrodenetleyiciler genellikle C/C++ ile programlanır.
 
-### Tek Kartlı Bilgisayarlar
+### Tek kartlı bilgisayarlar
 
-Tek kartlı bir bilgisayar, tüm bir bilgisayarın unsurlarını tek bir küçük kart üzerinde barındıran küçük bir bilgi işlem cihazıdır. Bunlar, bir masaüstü veya dizüstü bilgisayarın özelliklerine yakın, tam bir işletim sistemi çalıştıran, ancak daha küçük, daha az güç kullanan ve önemli ölçüde daha ucuz olan cihazlardır.
+Tek kartlı bilgisayar, eksiksiz bir bilgisayarın tüm bileşenlerini tek bir küçük kartta barındıran küçük bir bilgi işlem cihazıdır. Teknik özellikleri masaüstü veya dizüstü PC ya da Mac'e yakın olan bu cihazlar tam bir işletim sistemi çalıştırır; ancak küçüktür, daha az güç tüketir ve çok daha ucuzdur.
 
 ![Bir Raspberry Pi 4](../../../../../translated_images/tr/raspberry-pi-4.fd4590d308c3d456.webp)
 
 Raspberry Pi, en popüler tek kartlı bilgisayarlardan biridir.
 
-Bir mikrodenetleyici gibi, tek kartlı bilgisayarlar bir CPU, bellek ve giriş/çıkış pinlerine sahiptir, ancak monitör bağlamanıza olanak tanıyan bir grafik çipi, ses çıkışları ve klavyeler, fareler ve diğer standart USB cihazları gibi cihazları bağlamak için USB bağlantı noktaları gibi ek özelliklere sahiptir. Programlar, kartın içine yerleştirilmiş bir bellek çipi yerine, bir işletim sistemiyle birlikte SD kartlara veya sabit disklere kaydedilir.
+Mikrodenetleyiciler gibi, tek kartlı bilgisayarlarda da CPU, bellek ve giriş/çıkış pinleri bulunur; ancak monitör bağlamanızı sağlayan grafik yongası, ses çıkışları ve klavye, fare gibi standart USB aygıtlarını, web kameralarını veya harici depolama birimlerini bağlamak için USB bağlantı noktaları gibi ek özellikleri vardır. Programlar, karta yerleşik bir bellek yongası yerine işletim sistemiyle birlikte SD kartlarda veya sabit disklerde saklanır.
 
-> 🎓 Tek kartlı bir bilgisayarı, üzerinde okuduğunuz PC veya Mac'in daha küçük, daha ucuz bir versiyonu olarak düşünebilirsiniz, sensörler ve aktüatörlerle etkileşim kurmak için GPIO (genel amaçlı giriş/çıkış) pinleri eklenmiştir.
+> 🎓 Tek kartlı bilgisayarı, sensörler ve aktüatörlerle etkileşim kurmak için GPIO (genel amaçlı giriş/çıkış) pinleri eklenmiş, şu anda üzerinde okuma yaptığınız PC veya Mac'in daha küçük ve ucuz bir sürümü olarak düşünebilirsiniz.
 
-Tek kartlı bilgisayarlar tam özellikli bilgisayarlardır, bu nedenle herhangi bir dilde programlanabilirler. IoT cihazları genellikle Python ile programlanır.
+Tek kartlı bilgisayarlar tüm özelliklere sahip bilgisayarlardır; dolayısıyla herhangi bir programlama diliyle programlanabilirler. IoT cihazları genellikle Python ile programlanır.
 
-### Kalan Dersler İçin Donanım Seçenekleri
+### Derslerin geri kalanı için donanım seçenekleri
 
-Sonraki tüm dersler, fiziksel dünya ile etkileşim kuran ve bulutla iletişim kuran bir IoT cihazı kullanarak ödevler içerir. Her ders, 3 cihaz seçeneğini destekler - Arduino (Seeed Studios Wio Terminal kullanarak) veya bir tek kartlı bilgisayar, fiziksel bir cihaz (Raspberry Pi 4) veya PC veya Mac'inizde çalışan sanal bir tek kartlı bilgisayar.
+Sonraki tüm derslerde, fiziksel dünyayla etkileşim kurmak ve bulutla iletişim kurmak için bir IoT cihazı kullanacağınız ödevler bulunur. Her derste 3 cihaz seçeneği vardır: Arduino (Seeed Studios Wio Terminal kullanarak)veya tek kartlı bilgisayar; bu, fiziksel bir cihaz (Raspberry Pi 4) ya da PC veya Mac'inizde çalışan sanal bir tek kartlı bilgisayar olabilir.
 
-Tüm ödevleri tamamlamak için gereken donanım hakkında [donanım kılavuzunda](../../../hardware.md) bilgi edinebilirsiniz.
+Tüm ödevleri tamamlamak için gereken donanımla ilgili bilgileri [donanım kılavuzunda](../../../hardware.md).
 
-> 💁 Ödevleri tamamlamak için herhangi bir IoT donanımı satın almanıza gerek yoktur, her şeyi sanal bir tek kartlı bilgisayar kullanarak yapabilirsiniz.
+> bulabilirsiniz. Ödevleri tamamlamak için herhangi bir IoT donanımı satın almanız gerekmez; her şeyi sanal bir tek kartlı bilgisayar kullanarak yapabilirsiniz.
 
-Hangi donanımı seçeceğiniz, evde veya okulda mevcut olanlara ve hangi programlama dilini bildiğinize veya öğrenmeyi planladığınıza bağlıdır. Her iki donanım varyantı da aynı sensör ekosistemini kullanacaktır, bu nedenle bir yoldan başlarsanız, kitin çoğunu değiştirmek zorunda kalmadan diğerine geçebilirsiniz. Sanal tek kartlı bilgisayar, bir Raspberry Pi üzerinde öğrenmeye eşdeğer olacak ve kodun çoğu, sonunda bir cihaz ve sensörler alırsanız Pi'ye aktarılabilir.
+Hangi donanımı seçeceğiniz size kalmış; bu, evinizde veya okulunuzda nelerin bulunduğuna ve hangi programlama dilini bildiğinize ya da öğrenmeyi planladığınıza bağlıdır. Her iki donanım seçeneği de aynı sensör ekosistemini kullanır. Bu nedenle bir seçeneğe başladıktan sonra kitin büyük bölümünü değiştirmeden diğerine geçebilirsiniz. Sanal tek kartlı bilgisayar, Raspberry Pi üzerinde öğrenmeye eşdeğerdir; ileride bir cihaz ve sensör edinirseniz kodun büyük bölümü Pi'ye aktarılabilir.
 
-### Arduino Geliştirici Kiti
+### Arduino geliştirici kiti
 
-Mikrodenetleyici geliştirmeyi öğrenmekle ilgileniyorsanız, ödevleri bir Arduino cihazı kullanarak tamamlayabilirsiniz. Dersler yalnızca Arduino çerçevesi, kullanılan sensörler ve aktüatörler ve bulutla etkileşim kuran kütüphanelerle ilgili kodu öğreteceğinden, C/C++ programlama hakkında temel bir anlayışa sahip olmanız gerekecektir.
+Mikrodenetleyici geliştirmeyi öğrenmek istiyorsanız ödevleri bir Arduino cihazıyla tamamlayabilirsiniz. C/C++ programlama konusunda temel bilgiye ihtiyacınız olacak; çünkü derslerde yalnızca Arduino çerçevesi, kullanılan sensörler ve aktüatörler ile bulutla etkileşim kuran kütüphanelerle ilgili kodlar öğretilecektir.
 
-Ödevlerde [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) ve mikrodenetleyici geliştirme için [PlatformIO uzantısı](https://platformio.org) kullanılacaktır. Bu araçla deneyiminiz varsa Arduino IDE'yi de kullanabilirsiniz, ancak talimatlar sağlanmayacaktır.
+Ödevlerde [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) ve [mikrodenetleyici geliştirme için PlatformIO eklentisi](https://platformio.org)kullanılacak. Bu araca zaten aşinaysanız Arduino IDE'yi de kullanabilirsiniz; ancak bunun için yönergeler sağlanmayacaktır.
 
-### Tek Kartlı Bilgisayar Geliştirici Kiti
+### Tek kartlı bilgisayar geliştirici kiti
 
-Tek kartlı bilgisayarları kullanarak IoT geliştirmeyi öğrenmekle ilgileniyorsanız, ödevleri bir Raspberry Pi veya PC ya da Mac'inizde çalışan bir sanal cihaz kullanarak tamamlayabilirsiniz.
+Tek kartlı bilgisayarları kullanarak IoT geliştirmeyi öğrenmek istiyorsanız ödevleri bir Raspberry Pi veya PC ya da Mac'inizde çalışan sanal bir cihazla tamamlayabilirsiniz.
 
-Dersler yalnızca kullanılan sensörler ve aktüatörler ve bulutla etkileşim kuran kütüphanelerle ilgili kodu öğreteceğinden, Python programlama hakkında temel bir anlayışa sahip olmanız gerekecektir.
+Python programlama konusunda temel bilgiye ihtiyacınız olacak; çünkü derslerde yalnızca kullanılan sensörler ve aktüatörler ile bulutla etkileşim kuran kütüphanelerle ilgili kodlar öğretilecektir.
 
-> 💁 Python'da kod yazmayı öğrenmek istiyorsanız, aşağıdaki iki video serisine göz atın:
+> 💁 Python'da kod yazmayı öğrenmek istiyorsanız aşağıdaki iki video serisine göz atın:
 >
-> * [Yeni Başlayanlar İçin Python](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
-> * [Yeni Başlayanlar İçin Daha Fazla Python](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
+> * [Yeni başlayanlar için Python](https://channel9.msdn.com/Series/Intro-to-Python-Development?WT.mc_id=academic-17441-jabenn)
+> * [Yeni başlayanlar için daha fazla Python](https://channel9.msdn.com/Series/More-Python-for-Beginners?WT.mc_id=academic-7372-jabenn)
 
-Ödevlerde [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn) kullanılacaktır.
+Ödevlerde [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-17441-jabenn).
 
-Bir Raspberry Pi kullanıyorsanız, Pi'nizi Raspberry Pi OS'nin tam masaüstü sürümünü kullanarak çalıştırabilir ve tüm kodlamayı doğrudan Pi üzerinde [Raspberry Pi OS için VS Code sürümünü](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn) kullanarak yapabilirsiniz veya Pi'nizi başsız bir cihaz olarak çalıştırabilir ve PC veya Mac'inizden [Remote SSH uzantısını](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) kullanarak Pi'ye bağlanabilir ve doğrudan üzerinde kod yazıyormuş gibi düzenleme, hata ayıklama ve kod çalıştırabilirsiniz.
+kullanılacak. Raspberry Pi kullanıyorsanız Pi'nizi Raspberry Pi OS'nin tam masaüstü sürümüyle çalıştırabilir ve tüm kodlamayı doğrudan Pi üzerinde [Raspberry Pi OS sürümü için VS Code'u](https://code.visualstudio.com/docs/setup/raspberry-pi?WT.mc_id=academic-17441-jabenn)kullanarak yapabilir ya da Pi'nizi başsız bir cihaz olarak çalıştırıp PC veya Mac'inizden VS Code ve [Remote SSH eklentisiyle](https://code.visualstudio.com/docs/remote/ssh?WT.mc_id=academic-17441-jabenn) Pi'nize bağlanabilir, kodu doğrudan Pi üzerinde yazıyormuş gibi düzenleyebilir, hata ayıklayabilir ve çalıştırabilirsiniz.
 
-Sanal cihaz seçeneğini kullanırsanız, kodlamayı doğrudan bilgisayarınızda yaparsınız. Sensörlere ve aktüatörlere erişmek yerine, sensör değerlerini tanımlamanıza olanak tanıyan ve aktüatörlerin sonuçlarını ekranda gösteren bir araç kullanarak bu donanımı simüle edersiniz.
+Sanal cihaz seçeneğini kullanırsanız doğrudan bilgisayarınızda kod yazarsınız. Sensörlere ve aktüatörlere erişmek yerine, bu donanımı benzetmek için bir araç kullanırsınız. Bu araç, tanımlayabileceğiniz sensör değerleri sağlar ve aktüatörlerin sonuçlarını ekranda gösterir.
 
-## Cihazınızı Kurun
+## Cihazınızı kurma
 
-IoT cihazınızı programlamaya başlamadan önce, küçük bir kurulum yapmanız gerekecek. Kullanacağınız cihaza bağlı olarak aşağıdaki ilgili talimatları izleyin.
-💁 Henüz bir cihazınız yoksa, hangi cihazı kullanacağınıza ve satın almanız gereken ek donanımlara karar vermenize yardımcı olması için [donanım rehberine](../../../hardware.md) göz atabilirsiniz. Donanım satın almanıza gerek yok, çünkü tüm projeler sanal donanım üzerinde çalıştırılabilir.
-Bu talimatlar, kullanacağınız donanım veya araçların üreticilerinden gelen üçüncü taraf web sitelerine bağlantılar içermektedir. Bu, çeşitli araçlar ve donanımlar için her zaman en güncel talimatları kullanmanızı sağlamak içindir.
+IoT cihazınızı programlamaya başlamadan önce küçük bir kurulum işlemi yapmanız gerekir. Kullanacağınız cihaza göre aşağıdaki ilgili yönergeleri izleyin.
 
-Cihazınızı kurmak ve bir 'Hello World' projesini tamamlamak için ilgili kılavuzu takip edin. Bu, bu başlangıç bölümündeki 4 ders boyunca bir IoT gece lambası oluşturmanın ilk adımı olacaktır.
+> 💁 Henüz bir cihazınız yoksa, [donanım kılavuzuna](../../../hardware.md) başvurarak hangi cihazı kullanacağınıza ve hangi ek donanımı satın almanız gerektiğine karar verebilirsiniz. Donanım satın almanız gerekmez; tüm projeler sanal donanımda çalıştırılabilir.
+
+Bu yönergelerde, kullanacağınız donanımın veya araçların üreticilerinin üçüncü taraf web sitelerine bağlantılar da yer alır. Böylece çeşitli araçlar ve donanımlar için her zaman en güncel yönergeleri kullandığınızdan emin olabilirsiniz.
+
+Cihazınızı kurmak ve bir 'Hello World' projesini tamamlamak için ilgili kılavuzu izleyin. Bu, başlangıç bölümündeki 4 ders boyunca bir IoT gece lambası oluşturmanın ilk adımı olacak.
 
 * [Arduino - Wio Terminal](wio-terminal.md)
 * [Tek kartlı bilgisayar - Raspberry Pi](pi.md)
 * [Tek kartlı bilgisayar - Sanal cihaz](virtual-device.md)
 
-✅ Hem Arduino hem de tek kartlı bilgisayarlar için VS Code kullanacaksınız. Daha önce bunu kullanmadıysanız, [VS Code sitesi](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) üzerinden daha fazla bilgi edinebilirsiniz.
+✅ Hem Arduino hem de tek kartlı bilgisayarlar için VS Code kullanacaksınız. Daha önce kullanmadıysanız, [VS Code sitesinde](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn)
 
-## IoT'nin Uygulamaları
+## daha fazla bilgi edinebilirsiniz.
 
-IoT, birkaç geniş grup içinde çok çeşitli kullanım alanlarını kapsar:
+IoT, birkaç geniş kategoride çok çeşitli kullanım alanlarını kapsar:
 
-* Tüketici IoT
+* Tüketici IoT'si
 * Ticari IoT
 * Endüstriyel IoT
-* Altyapı IoT
+* Altyapı IoT'si
 
-✅ Küçük bir araştırma yapın: Aşağıda açıklanan alanların her biri için metinde verilmemiş somut bir örnek bulun.
+✅ Biraz araştırma yapın: Aşağıda açıklanan alanların her biri için metinde verilmeyen somut bir örnek bulun.
 
-### Tüketici IoT
+### Tüketici IoT'si
 
-Tüketici IoT, tüketicilerin evde satın alıp kullanacağı IoT cihazlarını ifade eder. Bu cihazlardan bazıları oldukça kullanışlıdır, örneğin akıllı hoparlörler, akıllı ısıtma sistemleri ve robotik süpürgeler. Diğerleri ise kullanışlılık açısından tartışmalıdır, örneğin sesle kontrol edilen musluklar, ki bu durumda akan suyun sesi nedeniyle ses kontrolü sizi duyamadığı için musluğu kapatamazsınız.
+Tüketici IoT'si, tüketicilerin satın alıp evlerinde kullanacağı IoT cihazlarını ifade eder. Bu cihazlardan bazıları akıllı hoparlörler, akıllı ısıtma sistemleri ve robot süpürgeler gibi son derece kullanışlıdır. Sesle kontrol edilen musluklar gibi bazılarıysa ne kadar kullanışlı oldukları konusunda şüphe uyandırır; çünkü akan suyun sesi yüzünden sesli komutları duyamadıkları için musluğu kapatamazsınız.
 
-Tüketici IoT cihazları, özellikle 1 milyar engelli birey için çevrelerinde daha fazlasını başarmalarını sağlıyor. Robotik süpürgeler, hareket kabiliyeti sınırlı olan ve kendileri süpüremeyen kişilere temiz zeminler sağlayabilir, sesle kontrol edilen fırınlar, görme veya motor kontrolü sınırlı olan kişilerin yalnızca sesleriyle fırınlarını ısıtmalarına olanak tanır, sağlık monitörleri ise hastaların kronik durumlarını daha düzenli ve daha ayrıntılı güncellemelerle kendilerinin takip etmelerine olanak tanır. Bu cihazlar o kadar yaygın hale geliyor ki, küçük çocuklar bile bunları günlük yaşamlarının bir parçası olarak kullanıyor, örneğin COVID pandemisi sırasında sanal eğitim alan öğrenciler, okul çalışmalarını takip etmek için akıllı ev cihazlarında zamanlayıcılar ayarlıyor veya yaklaşan ders toplantılarını hatırlatmak için alarmlar kuruyor.
+Tüketici IoT cihazları, insanların çevrelerinde daha fazlasını başarmasını sağlıyor; özellikle de engelli 1 milyar kişinin. Robot süpürgeler, kendi başına temizlik yapamayan hareket kısıtlılığı olan kişilerin zeminlerini temiz tutabilir; sesle kontrol edilen fırınlar, görme veya motor kontrolü kısıtlı kişilerin yalnızca seslerini kullanarak fırınlarını ısıtmasına olanak tanır; sağlık monitörleri ise hastaların kronik rahatsızlıklarını daha düzenli ve ayrıntılı güncellemelerle kendilerinin takip etmesini sağlayabilir. Bu cihazlar o kadar yaygınlaşıyor ki küçük çocuklar bile onları günlük yaşamlarının bir parçası olarak kullanıyor. Örneğin, COVID salgını sırasında uzaktan eğitim gören öğrenciler okul çalışmalarını takip etmek için akıllı ev cihazlarında zamanlayıcılar kuruyor veya yaklaşan ders toplantılarını hatırlatması için alarmlar ayarlıyordu.
 
 ✅ Üzerinizde veya evinizde hangi tüketici IoT cihazları var?
 
 ### Ticari IoT
 
-Ticari IoT, IoT'nin iş yerinde kullanımını kapsar. Bir ofis ortamında, aydınlatma ve ısıtmayı yalnızca gerektiğinde açık tutmak için işgal sensörleri ve hareket dedektörleri olabilir, bu da maliyetleri ve karbon emisyonlarını azaltır. Bir fabrikada, IoT cihazları işçilerin sert şapka takmaması veya tehlikeli seviyelere ulaşan gürültü gibi güvenlik tehlikelerini izleyebilir. Perakende sektöründe, IoT cihazları soğuk depoların sıcaklığını ölçebilir, bir buzdolabı veya dondurucu gereken sıcaklık aralığının dışındaysa mağaza sahibini uyarabilir veya raflardaki ürünleri izleyerek çalışanları satılan ürünleri yeniden doldurmaya yönlendirebilir. Ulaşım sektörü, araç konumlarını izlemek, yol kullanıcı ücretlendirmesi için yolda yapılan kilometreleri takip etmek, sürücü saatlerini ve mola uyumluluğunu izlemek veya bir araç bir depoya yaklaşırken personeli yükleme veya boşaltma için hazırlamak gibi konularda IoT'ye giderek daha fazla güveniyor.
+Ticari IoT, IoT'nin iş yerlerinde kullanımını kapsar. Bir ofis ortamında, aydınlatma ve ısıtmayı yönetmek üzere doluluk sensörleri ve hareket dedektörleri bulunabilir; bunlar ışıkların ve ısıtmanın yalnızca gerektiğinde çalışmasını sağlayarak maliyetleri ve karbon emisyonlarını azaltır. Bir fabrikada IoT cihazları, çalışanların baret takmaması veya gürültünün tehlikeli düzeylere ulaşması gibi güvenlik tehlikelerini izleyebilir. Perakende sektöründe IoT cihazları soğuk hava depolarının sıcaklığını ölçerek bir buzdolabı ya da dondurucu gerekli sıcaklık aralığının dışına çıktığında mağaza sahibini uyarabilir veya raflardaki ürünleri izleyerek çalışanları tükenen ürünleri yenilemeleri için yönlendirebilir. Ulaşım sektörü; araçların konumlarını izlemek, yol kullanım ücretleri için karayolunda yapılan kilometreleri takip etmek, sürücülerin çalışma ve mola kurallarına uyumunu denetlemek ya da bir araç yükleme veya boşaltma hazırlığı için depoya yaklaştığında personeli bilgilendirmek amacıyla IoT'ye giderek daha fazla güveniyor.
 
 ✅ Okulunuzda veya iş yerinizde hangi ticari IoT cihazları var?
 
 ### Endüstriyel IoT (IIoT)
 
-Endüstriyel IoT veya IIoT, IoT cihazlarının büyük ölçekli makineleri kontrol etmek ve yönetmek için kullanılmasını ifade eder. Bu, fabrikalardan dijital tarıma kadar çok çeşitli kullanım alanlarını kapsar.
+Endüstriyel IoT veya IIoT, makineleri geniş ölçekte kontrol etmek ve yönetmek için IoT cihazlarının kullanılmasıdır. Bu kullanım alanı, fabrikalardan dijital tarıma kadar pek çok farklı uygulamayı kapsar.
 
-Fabrikalar, IoT cihazlarını birçok farklı şekilde kullanır. Makineler, sıcaklık, titreşim ve dönüş hızı gibi şeyleri izlemek için birden fazla sensörle izlenebilir. Bu veriler, makinenin belirli toleransların dışına çıkması durumunda durdurulmasına olanak tanır - örneğin, çok ısınırsa kapatılır. Bu veriler ayrıca zaman içinde toplanabilir ve analiz edilebilir, böylece bir arıza öncesindeki verileri inceleyen ve bunu diğer arızaları önceden tahmin etmek için kullanan AI modelleri ile tahmine dayalı bakım yapılabilir.
+Fabrikalar IoT cihazlarını pek çok farklı şekilde kullanır. Makineler; sıcaklık, titreşim ve dönme hızı gibi değerleri izlemek için birden fazla sensörle takip edilebilir. Makinenin belirli toleransların dışına çıkması durumunda, örneğin fazla ısınıp kapanması için bu veriler izlenebilir. Bu veriler ayrıca kestirimci bakım yapmak amacıyla zaman içinde toplanıp analiz edilebilir. Bu yöntemde yapay zekâ modelleri, arızadan önceki verileri inceler ve bunları kullanarak arızalar meydana gelmeden önce tahmin eder.
 
-Dijital tarım, özellikle [geçimlik tarım](https://wikipedia.org/wiki/Subsistence_agriculture) ile geçinen 500 milyon hanedeki 2 milyar insan için, gezegeni büyüyen nüfusu beslemek için önemlidir. Dijital tarım, birkaç dolarlık sensörlerden büyük ticari kurulumlara kadar değişebilir. Bir çiftçi, sıcaklıkları izleyerek ve [büyüme derecesi günlerini](https://wikipedia.org/wiki/Growing_degree-day) kullanarak bir ürünün ne zaman hasat edileceğini tahmin etmeye başlayabilir. Toprak nemi izlemeyi otomatik sulama sistemlerine bağlayarak bitkilerine ihtiyaç duydukları kadar su verebilir, ancak daha fazlasını vermeyerek ürünlerinin kurumasını önlerken su israfını da önleyebilir. Çiftçiler, dronlar, uydu verileri ve AI kullanarak büyük tarım alanlarında ürün büyümesini, hastalıkları ve toprak kalitesini izleyerek bunu daha da ileriye taşıyor.
+Dijital tarım, büyüyen nüfusu besleyebilmek için önemlidir; özellikle de 500 milyon hanede yaşayan ve geçimini [geçimlik tarımdan](https://wikipedia.org/wiki/Subsistence_agriculture). Dijital tarım, birkaç dolarlık basit sensörlerden devasa ticari sistemlere kadar uzanabilir. Bir çiftçi, sıcaklıkları izleyerek ve bir ürünün hasada ne zaman hazır olacağını tahmin etmek için [büyüme derece-günlerini](https://wikipedia.org/wiki/Growing_degree-day) kullanarak işe başlayabilir. Toprak nemini izlemeyi otomatik sulama sistemlerine bağlayarak bitkilerine gerektiği kadar su verebilir, ancak ürünlerin kurumasını önlerken su israf etmemek için daha fazlasını vermeyebilir. Çiftçiler daha da ileri giderek geniş tarım arazilerinde ürün gelişimini, hastalıkları ve toprak kalitesini izlemek için dronlardan, uydu verilerinden ve yapay zekâdan yararlanıyor.
 
-✅ Çiftçilere hangi diğer IoT cihazları yardımcı olabilir?
+✅ Çiftçilere başka hangi IoT cihazları yardımcı olabilir?
 
-### Altyapı IoT
+### Altyapı IoT'si
 
-Altyapı IoT, insanların her gün kullandığı yerel ve küresel altyapıyı izlemek ve kontrol etmekle ilgilidir.
+Altyapı IoT'si, insanların her gün kullandığı yerel ve küresel altyapıyı izlemek ve kontrol etmek anlamına gelir.
 
-[Akıllı Şehirler](https://wikipedia.org/wiki/Smart_city), şehir hakkında veri toplamak ve bu verileri şehrin nasıl çalıştığını iyileştirmek için kullanan IoT cihazlarını kullanan kentsel alanlardır. Bu şehirler genellikle yerel hükümetler, akademi ve yerel işletmeler arasındaki işbirlikleriyle yönetilir ve ulaşım, park ve kirlilik gibi çeşitli şeyleri izler ve yönetir. Örneğin, Danimarka'nın Kopenhag şehrinde hava kirliliği yerel halk için önemlidir, bu nedenle ölçülür ve veriler en temiz bisiklet ve koşu yolları hakkında bilgi sağlamak için kullanılır.
+[Akıllı Şehirler](https://wikipedia.org/wiki/Smart_city) IoT cihazlarını kullanarak şehir hakkında veri toplayan ve şehrin işleyişini iyileştirmek için bu verilerden yararlanan kentsel alanlardır. Bu şehirler genellikle yerel yönetimler, akademi ve yerel işletmelerin iş birliğiyle yönetilir; ulaşımdan park etmeye ve kirliliğe kadar pek çok şey izlenir ve yönetilir. Örneğin Danimarka'nın Kopenhag kentinde hava kirliliği yerel halk için önemlidir; bu nedenle ölçülür ve veriler, bisiklet ve koşu için en temiz güzergâhlar hakkında bilgi sağlamak amacıyla kullanılır.
 
-[Akıllı enerji şebekeleri](https://wikipedia.org/wiki/Smart_grid), bireysel evler düzeyinde kullanım verileri toplayarak enerji talebi hakkında daha iyi analizler sağlar. Bu veriler, ülke düzeyinde yeni enerji santrallerinin nerede inşa edileceği gibi kararları yönlendirebilir ve bireysel düzeyde kullanıcıların ne kadar enerji kullandıkları, ne zaman kullandıkları ve hatta maliyetleri nasıl azaltacakları konusunda öneriler sunabilir, örneğin elektrikli arabaları gece şarj etmek gibi.
+[Akıllı elektrik şebekeleri](https://wikipedia.org/wiki/Smart_grid) tek tek evler düzeyinde kullanım verileri toplayarak elektrik talebinin daha iyi analiz edilmesini sağlar. Bu veriler, yeni elektrik santrallerinin nereye kurulacağı gibi ülke düzeyindeki kararlara yön verebilir. Kullanıcılara ne kadar elektriği ne zaman kullandıkları hakkında bilgi ve maliyetleri düşürmeye yönelik, örneğin elektrikli araçları gece şarj etmek gibi öneriler sunarak kişisel düzeyde de yardımcı olabilir.
 
-✅ Yaşadığınız yerde bir şeyleri ölçmek için IoT cihazları ekleyebilseydiniz, neyi ölçerdiniz?
+✅ Yaşadığınız yerde herhangi bir şeyi ölçmek için IoT cihazları ekleyebilseydiniz, neyi ölçerdiniz?
 
-## Çevrenizde Bulunan IoT Cihazlarına Örnekler
+## Çevrenizde bulunabilecek IoT cihazı örnekleri
 
-Çevrenizde ne kadar çok IoT cihazı olduğunu öğrenince şaşırabilirsiniz. Bu yazıyı evden yazıyorum ve aşağıdaki cihazlar internet bağlantılı ve uygulama kontrolü, ses kontrolü veya telefonum aracılığıyla bana veri gönderme gibi akıllı özelliklere sahip:
+Çevrenizde ne kadar çok IoT cihazı olduğuna şaşırabilirsiniz. Bunu evimden yazıyorum ve internete bağlı, uygulamayla veya sesle kontrol gibi akıllı özelliklere sahip ya da telefonuma veri gönderebilen şu cihazlarım var:
 
 * Birden fazla akıllı hoparlör
-* Buzdolabı, bulaşık makinesi, fırın ve mikrodalga
-* Güneş panelleri için elektrik monitörü
+* Buzdolabı, bulaşık makinesi, fırın ve mikrodalga fırın
+* Güneş panelleri için elektrik izleme cihazı
 * Akıllı prizler
-* Video kapı zili ve güvenlik kameraları
+* Görüntülü kapı zili ve güvenlik kameraları
 * Birden fazla akıllı oda sensörüne sahip akıllı termostat
-* Garaj kapısı açıcı
+* Garaj kapısı açıcısı
 * Ev eğlence sistemleri ve sesle kontrol edilen televizyonlar
 * Işıklar
 * Fitness ve sağlık takip cihazları
 
-Bu tür cihazların hepsi sensörlere ve/veya aktüatörlere sahiptir ve internete bağlanır. Telefonumdan garaj kapımın açık olup olmadığını görebilir ve akıllı hoparlörüme kapatmasını söyleyebilirim. Hatta gece açık kalırsa otomatik olarak kapanacak şekilde bir zamanlayıcı ayarlayabilirim. Kapı zili çaldığında, dünyanın neresinde olursam olayım telefonumdan kimin orada olduğunu görebilir ve kapı ziline yerleştirilmiş bir hoparlör ve mikrofon aracılığıyla onlarla konuşabilirim. Kan şekeri, kalp atış hızı ve uyku düzenimi izleyerek sağlığımı iyileştirmek için verilerdeki kalıpları arayabilirim. Işıklarımı bulut üzerinden kontrol edebilirim ve internet bağlantım kesildiğinde karanlıkta oturabilirim.
+Bu tür cihazların tümünde sensörler bulunur ve//veya aktüatörler bulunur ve internete bağlanırlar. Garaj kapımın açık olup olmadığını telefonumdan görebilir ve akıllı hoparlörümden kapatmasını isteyebilirim. Hatta gece hâlâ açıksa otomatik olarak kapanması için zamanlayıcı da ayarlayabilirim. Kapı zilim çaldığında, dünyanın neresinde olursam olayım telefonumdan kapıya kimin geldiğini görebilir ve kapı ziline yerleştirilmiş hoparlör ve mikrofon aracılığıyla onunla konuşabilirim. Sağlığımı iyileştirmek için verilerdeki örüntüleri inceleyerek kan şekerimi, kalp atış hızımı ve uyku düzenimi takip edebilirim. Işıklarımı bulut üzerinden kontrol edebilir, internet bağlantım kesildiğinde ise karanlıkta oturabilirim.
 
 ---
 
-## 🚀 Zorluk
+## 🚀 Meydan okuma
 
-Evde, okulda veya iş yerinde bulunan IoT cihazlarını olabildiğince listeleyin - düşündüğünüzden daha fazla olabilir!
+Evinizde, okulunuzda veya iş yerinizde bulunan olabildiğince çok IoT cihazını listeleyin; düşündüğünüzden daha fazlası olabilir!
 
-## Ders Sonrası Test
+## Ders sonrası kısa sınav
 
-[Ders sonrası test](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
+[Ders sonrası kısa sınav](https://black-meadow-040d15503.1.azurestaticapps.net/quiz/2)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Tüketici IoT projelerinin faydaları ve başarısızlıkları hakkında bilgi edinin. Gizlilik sorunları, donanım problemleri veya bağlantı eksikliğinden kaynaklanan sorunlar gibi konularda yanlış giden durumlarla ilgili haber sitelerinde makaleler arayın.
+Tüketici IoT projelerinin yararları ve başarısızlıkları hakkında okuyun. Gizlilik sorunları, donanım problemleri veya bağlantı eksikliğinden kaynaklanan sorunlar gibi işlerin ters gittiği durumlara ilişkin makaleleri haber sitelerinde arayın.
 
 Bazı örnekler:
 
-* **[Internet of Sh*t](https://twitter.com/internetofshit)** *(küfür uyarısı)* Twitter hesabına göz atarak tüketici IoT ile ilgili başarısızlık örneklerini inceleyin.
-* [c|net - Apple Watch hayatımı kurtardı: 5 kişi hikayelerini paylaşıyor](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
-* [c|net - ADT teknisyeni yıllarca müşteri kamera görüntülerini izlediği için suçunu kabul etti](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(tetikleyici uyarısı - rızasız gözetim)*
+* Twitter hesabına göz atın: **[Internet of Sh*t](https://twitter.com/internetofshit)** *(küfür uyarısı)* tüketici IoT'sindeki başarısızlıklara dair bazı iyi örnekler için.
+* [c|net - Apple Watch'ım hayatımı kurtardı: 5 kişi hikâyelerini paylaşıyor](https://www.cnet.com/news/apple-watch-lifesaving-health-features-read-5-peoples-stories/)
+* [c|net - ADT teknisyeni, yıllarca müşterilerin kamera görüntülerini izlediğini itiraf etti](https://www.cnet.com/news/adt-home-security-technician-pleads-guilty-to-spying-on-customer-camera-feeds-for-years/) *(tetikleyici içerik uyarısı - rıza dışı röntgencilik)*
 
 ## Ödev
 
-[Bir IoT projesini araştırın](assignment.md)
+[Bir IoT projesini inceleyin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluğu sağlamak için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

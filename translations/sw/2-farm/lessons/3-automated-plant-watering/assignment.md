@@ -1,45 +1,47 @@
-# Jenga Mzunguko wa Kumwagilia Maji Ulio Bora Zaidi
+# Jenga mzunguko wa umwagiliaji wenye ufanisi zaidi
 
 ## Maelekezo
 
-Somo hili lilifundisha jinsi ya kudhibiti relay kupitia data ya kihisi, ambapo relay hiyo inaweza kudhibiti pampu kwa mfumo wa umwagiliaji. Kwa eneo fulani la udongo, kuendesha pampu kwa muda maalum kunapaswa kuwa na athari sawa kwenye unyevu wa udongo. Hii inamaanisha unaweza kupata wazo la sekunde ngapi za umwagiliaji zinahusiana na upungufu fulani wa usomaji wa unyevu wa udongo. Kutumia data hii, unaweza kujenga mfumo wa umwagiliaji ulio na udhibiti zaidi.
+Katika somo hili umejifunza jinsi ya kudhibiti relay kupitia data ya kihisi, na relay hiyo inaweza kudhibiti pampu ya mfumo wa umwagiliaji. Kwa kiasi fulani cha udongo, kuendesha pampu kwa muda maalum kunapaswa kuwa na athari ileile kwa unyevu wa udongo kila mara. Hii inamaanisha kuwa unaweza kubaini ni sekunde ngapi za umwagiliaji zinazolingana na kiwango fulani cha kupungua kwa usomaji wa unyevu wa udongo. Kwa kutumia data hii, unaweza kujenga mfumo wa umwagiliaji unaodhibitiwa zaidi.
 
-Kwa kazi hii, utahesabu muda ambao pampu inapaswa kuendeshwa ili kuongeza unyevu wa udongo kwa kiwango fulani.
+Kwa kazi hii, utahesabu muda ambao pampu inapaswa kufanya kazi ili kuongeza unyevu wa udongo kwa kiasi fulani.
 
-> ⚠️ Ikiwa unatumia vifaa vya IoT vya kawaida, unaweza kufuata mchakato huu, lakini uigize matokeo kwa kuongeza usomaji wa unyevu wa udongo kwa mkono kwa kiwango maalum kwa sekunde kila relay inapowashwa.
+> ⚠️ Ikiwa unatumia vifaa pepe vya IoT, unaweza kufuata mchakato huu, lakini iga matokeo kwa kuongeza mwenyewe usomaji wa unyevu wa udongo kwa kiasi kisichobadilika kwa kila sekunde ambayo relay imewashwa.
 
 1. Anza na udongo mkavu. Pima unyevu wa udongo.
 
-1. Ongeza kiasi maalum cha maji, ama kwa kuendesha pampu kwa sekunde 1 au kwa kumimina kiasi maalum cha maji.
+1. Ongeza kiasi kisichobadilika cha maji, ama kwa kuendesha pampu kwa sekunde 1 au kwa kumimina kiasi kisichobadilika.
 
-    > Pampu inapaswa kila mara kuendeshwa kwa kiwango cha kasi kisichobadilika, hivyo kila sekunde pampu inapofanya kazi inapaswa kutoa kiasi sawa cha maji.
+    > Pampu inapaswa kufanya kazi kwa kasi isiyobadilika kila mara, kwa hiyo kila sekunde inapofanya kazi inapaswa kutoa kiasi kilekile cha maji.
 
-1. Subiri hadi kiwango cha unyevu wa udongo kitulie na uchukue usomaji.
+1. Subiri hadi kiwango cha unyevu wa udongo kitengemae, kisha pima.
 
-1. Rudia hatua hii mara kadhaa na tengeneza jedwali la matokeo. Mfano wa jedwali hili umeonyeshwa hapa chini.
+1. Rudia hili mara kadhaa na uunde jedwali la matokeo. Mfano wa jedwali hili umetolewa hapa chini.
 
-    | Muda wa Jumla wa Pampu | Unyevu wa Udongo | Upungufu |
+    | Muda wote wa pampu | Unyevu wa udongo | Kupungua |
     | --- | --: | -: |
-    | Kavu | 643 |  0 |
-    | 1s  | 621 | 22 |
-    | 2s  | 601 | 20 |
-    | 3s  | 579 | 22 |
-    | 4s  | 560 | 19 |
-    | 5s  | 539 | 21 |
-    | 6s  | 521 | 18 |
+    | Mkavu | 643 |  0 |
+    | Sekunde 1  | 621 | 22 |
+    | Sekunde 2  | 601 | 20 |
+    | Sekunde 3  | 579 | 22 |
+    | Sekunde 4  | 560 | 19 |
+    | Sekunde 5  | 539 | 21 |
+    | Sekunde 6  | 521 | 18 |
 
-1. Hesabu ongezeko la wastani la unyevu wa udongo kwa sekunde ya maji. Katika mfano hapo juu, kila sekunde ya maji inapunguza usomaji kwa wastani wa 20.3.
+1. Hesabu wastani wa ongezeko la unyevu wa udongo kwa kila sekunde ya kumwagilia. Katika mfano ulio hapo juu, kila sekunde ya kumwagilia hupunguza usomaji kwa wastani wa 20.3.
 
-1. Tumia data hii kuboresha ufanisi wa msimbo wa seva yako, kwa kuendesha pampu kwa muda unaohitajika ili kufikia kiwango kinachohitajika cha unyevu wa udongo.
+1. Tumia data hii kuboresha ufanisi wa msimbo wa seva yako, kwa kuendesha pampu kwa muda unaohitajika ili kufikisha unyevu wa udongo kwenye kiwango kinachohitajika.
 
-## Rubric
+## Vigezo vya tathmini
 
-| Vigezo | Bora Kabisa | Inaridhisha | Inahitaji Kuboresha |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
 | -------- | --------- | -------- | ----------------- |
-| Kukusanya data ya unyevu wa udongo | Inaweza kukusanya usomaji mwingi baada ya kuongeza kiasi maalum cha maji | Inaweza kukusanya baadhi ya usomaji kwa kiasi maalum cha maji | Inaweza tu kukusanya usomaji mmoja au miwili, au haiwezi kutumia kiasi maalum cha maji |
-| Kurekebisha msimbo wa seva | Inaweza kuhesabu wastani wa upungufu wa usomaji wa unyevu wa udongo na kusasisha msimbo wa seva kutumia hii | Inaweza kuhesabu wastani wa upungufu, lakini haiwezi kusasisha msimbo wa seva, au haiwezi kuhesabu wastani kwa usahihi, lakini inatumia thamani hii kusasisha msimbo wa seva kwa usahihi | Haiwezi kuhesabu wastani, au kusasisha msimbo wa seva |
+| Kurekodi data ya unyevu wa udongo | Anaweza kurekodi vipimo vingi baada ya kuongeza kiasi kisichobadilika cha maji | Anaweza kurekodi baadhi ya vipimo kwa kuongeza kiasi kisichobadilika cha maji | Anaweza kurekodi kipimo kimoja au viwili tu, au hawezi kutumia kiasi kisichobadilika cha maji |
+| Kurekebisha msimbo wa seva | Anaweza kuhesabu wastani wa kupungua kwa usomaji wa unyevu wa udongo na kusasisha msimbo wa seva ili utumie wastani huo | Anaweza kuhesabu wastani wa kupungua, lakini hawezi kusasisha msimbo wa seva; au hawezi kuhesabu wastani kwa usahihi, lakini anatumia thamani hiyo kusasisha msimbo wa seva kwa usahihi | Hawezi kuhesabu wastani au kusasisha msimbo wa seva |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

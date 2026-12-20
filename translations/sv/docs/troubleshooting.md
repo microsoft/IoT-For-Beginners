@@ -1,29 +1,29 @@
 # Felsökningsguide för Raspberry Pi
 
 Den här guiden innehåller lösningar på vanliga problem som kan uppstå när du kör IoT-projekt på Raspberry Pi-enheter.  
-Den är utformad för nybörjare som följer läroplanen IoT-For-Beginners, men är också användbar för allmän utveckling på Pi.
+Den är utformad för nybörjare som följer kursplanen IoT-For-Beginners, men är också användbar för allmän utveckling på Pi.
 
 ---
 
 ## 1. Installations- och beroendefel
 
 ### ❗ `ModuleNotFoundError: No module named 'xyz'`
-Det här händer när nödvändiga Python-moduler inte är installerade.
+Det här inträffar när nödvändiga Python-moduler inte är installerade.
 
-**Lösning:**
+**Åtgärd:**
 ```bash
 pip3 install <module_name>
 ```
 
-### ❗ Åtkomst nekad när skript körs
-Orsakas ofta av att du använder GPIO, I2C eller systemhårdvara utan förhöjda behörigheter.
+### ❗ Åtkomst nekas när skript körs
+Orsakas ofta av att du använder GPIO, I2C eller maskinvara på systemnivå utan förhöjda behörigheter.
 
 **Snabb lösning:**
 ```bash
 sudo python3 script.py
 ```
 
-**Rekommenderad lösning (slipper använda `sudo` varje gång):**
+**Rekommenderad lösning (undviker att använda `sudo` varje gång):**
 ```bash
 sudo usermod -aG gpio,i2c,spi \$USER
 sudo reboot
@@ -41,7 +41,7 @@ sudo usermod -aG gpio \$USER
 sudo reboot
 ```
 
-❗ I2C- / SPI-enheter hittas inte
+❗ I2C- / SPI-enheter identifieras inte
 
 1. Aktivera gränssnitten:
    ```bash
@@ -58,7 +58,7 @@ sudo reboot
 ---
 
 ## 3. Kamera- / videoproblem
-❗ Kameran hittas inte eller startar inte
+❗ Kameran identifieras inte eller startar inte
 
 1. Aktivera kameragränssnittet:
    ```bash
@@ -69,19 +69,19 @@ sudo reboot
    ```bash
    sudo reboot
    ```
-3. Kontrollera om kameran är synlig:
+3. Kontrollera om kameran visas:
    ```bash
    vcgencmd get_camera
    ```
 
-4. Wi-Fi / SSH / Anslutningsproblem
+4. Wi-Fi- / SSH- / anslutningsproblem
 
-| Problem                          | Lösning                                           |
+| Problem                          | Åtgärd                                           |
 | -------------------------------- | --------------------------------------------- |
-| SSH-anslutning nekad           | `sudo raspi-config → Interface Options → SSH` |
+| SSH-anslutningen nekas           | `sudo raspi-config → Interface Options → SSH` |
 | Enheten visas inte i nätverket    | Kontrollera IP-adressen med: `hostname -I`                 |
 | Långsamt Wi-Fi / instabil anslutning | Föredra 2,4 GHz-bandet, uppdatera operativsystemet                |
-| Kan inte komma åt Pi utan skärm     | Lägg till `ssh` filen i startpartitionen              |
+| Kan inte komma åt Pi utan bildskärm     | Lägg till `ssh` filen i startpartitionen              |
 
 ---
 
@@ -91,13 +91,13 @@ sudo reboot
 
 Stäng program som inte används
 
-Minska antalet bakgrundstjänster
+Minska antalet tjänster som körs i bakgrunden
 
-Använd Lite OS om du inte behöver något skrivbord
+Använd Lite OS om du inte behöver ett skrivbord
 
 Se till att strömförsörjningen är tillräcklig (5 V/3 A eller mer)
 
-* **Kontrollera CPU- / och minnesbelastning:** 
+* **Kontrollera CPU- / och minnesbelastningen:** 
   ```bash
   top
   htop

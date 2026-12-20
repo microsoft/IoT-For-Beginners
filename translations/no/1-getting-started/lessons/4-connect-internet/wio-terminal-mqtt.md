@@ -1,26 +1,26 @@
-# Kontroller nattlyset ditt over Internett - Wio Terminal
+# Styr nattlyset ditt over Internett – Wio Terminal
 
-IoT-enheten må kodes for å kommunisere med *test.mosquitto.org* ved hjelp av MQTT for å sende telemetridata med lysmålinger og motta kommandoer for å kontrollere LED-en.
+IoT-enheten må programmeres til å kommunisere med *test.mosquitto.org* ved hjelp av MQTT for å sende telemetriverdier med avlesningen fra lyssensoren og motta kommandoer for å styre LED-en.
 
-I denne delen av leksjonen skal du koble Wio Terminal til en MQTT-broker.
+I denne delen av leksjonen kobler du Wio Terminal til en MQTT-megler.
 
-## Installer WiFi- og MQTT Arduino-biblioteker
+## Installer WiFi- og MQTT-Arduino-bibliotekene
 
-For å kommunisere med MQTT-brokeren må du installere noen Arduino-biblioteker som gjør det mulig å bruke WiFi-brikken i Wio Terminal og kommunisere med MQTT. Når du utvikler for Arduino-enheter, kan du bruke et bredt spekter av biblioteker som inneholder åpen kildekode og implementerer mange ulike funksjoner. Seeed publiserer biblioteker for Wio Terminal som gjør det mulig å kommunisere over WiFi. Andre utviklere har publisert biblioteker for å kommunisere med MQTT-brokere, og du vil bruke disse med enheten din.
+For å kommunisere med MQTT-megleren må du installere noen Arduino-biblioteker som bruker WiFi-brikken i Wio Terminal og kommuniserer med MQTT. Når du utvikler for Arduino-enheter, kan du bruke et stort utvalg biblioteker som inneholder åpen kildekode og tilbyr en rekke funksjoner. Seeed publiserer biblioteker for Wio Terminal som gjør det mulig å kommunisere via WiFi. Andre utviklere har publisert biblioteker for kommunikasjon med MQTT-meglere, og du skal bruke disse med enheten din.
 
-Disse bibliotekene leveres som kildekode som kan importeres automatisk til PlatformIO og kompileres for enheten din. På denne måten vil Arduino-biblioteker fungere på alle enheter som støtter Arduino-rammeverket, forutsatt at enheten har nødvendig maskinvare som biblioteket krever. Noen biblioteker, som Seeed WiFi-bibliotekene, er spesifikke for visse maskinvaretyper.
+Disse bibliotekene leveres som kildekode som kan importeres automatisk til PlatformIO og kompileres for enheten din. Dermed fungerer Arduino-biblioteker på alle enheter som støtter Arduino-rammeverket, forutsatt at enheten har eventuell maskinvare som biblioteket krever. Noen biblioteker, for eksempel Seeed WiFi-bibliotekene, er spesifikke for bestemt maskinvare.
 
-Biblioteker kan installeres globalt og kompileres ved behov, eller installeres i et spesifikt prosjekt. For denne oppgaven vil bibliotekene bli installert i prosjektet.
+Biblioteker kan installeres globalt og kompileres ved behov, eller installeres i et bestemt prosjekt. For denne oppgaven installeres bibliotekene i prosjektet.
 
-✅ Du kan lære mer om bibliotekshåndtering og hvordan du finner og installerer biblioteker i [PlatformIOs bibliotekdokumentasjon](https://docs.platformio.org/en/latest/librarymanager/index.html).
+✅ Du kan lære mer om administrasjon av biblioteker og hvordan du finner og installerer biblioteker i [PlatformIO-dokumentasjonen for biblioteker](https://docs.platformio.org/en/latest/librarymanager/index.html).
 
-### Oppgave - installer WiFi- og MQTT Arduino-biblioteker
+### Oppgave – installer WiFi- og MQTT-Arduino-bibliotekene
 
 Installer Arduino-bibliotekene.
 
 1. Åpne nattlysprosjektet i VS Code.
 
-1. Legg til følgende på slutten av `platformio.ini`-filen:
+1. Legg til følgende nederst i `platformio.ini` filen:
 
     ```ini
     lib_deps =
@@ -31,11 +31,11 @@ Installer Arduino-bibliotekene.
         seeed-studio/Seeed_Arduino_mbedtls @ 3.0.1
     ```
 
-    Dette importerer Seeed WiFi-bibliotekene. `@ <number>`-syntaksen refererer til et spesifikt versjonsnummer av biblioteket.
+    Dette importerer Seeed WiFi-bibliotekene. Syntaksen `@ <number>` viser til et bestemt versjonsnummer for biblioteket.
 
-    > 💁 Du kan fjerne `@ <number>` for alltid å bruke den nyeste versjonen av bibliotekene, men det er ingen garantier for at senere versjoner vil fungere med koden nedenfor. Koden her er testet med denne versjonen av bibliotekene.
+    > 💁 You can remove the `@ <number>` to always use the latest version of the libraries, but there are no guarantees the later versions will work with the code below. The code here has been tested with this version of the libraries.
 
-    Dette er alt du trenger å gjøre for å legge til bibliotekene. Neste gang PlatformIO bygger prosjektet, vil det laste ned kildekoden for disse bibliotekene og kompilere dem inn i prosjektet ditt.
+    This is all you need to do to add the libraries. Next time PlatformIO builds the project it will download the source code for these libraries and compile it into your project.
 
 1. Legg til følgende i `lib_deps`:
 
@@ -43,21 +43,21 @@ Installer Arduino-bibliotekene.
     knolleary/PubSubClient @ 2.8
     ```
 
-    Dette importerer [PubSubClient](https://github.com/knolleary/pubsubclient), en Arduino MQTT-klient.
+    Dette importerer [PubSubClient](https://github.com/knolleary/pubsubclient), en MQTT-klient for Arduino
 
 ## Koble til WiFi
 
-Wio Terminal kan nå kobles til WiFi.
+Nå kan Wio Terminal kobles til WiFi.
 
-### Oppgave - koble til WiFi
+### Oppgave – koble til WiFi
 
 Koble Wio Terminal til WiFi.
 
-1. Opprett en ny fil i `src`-mappen kalt `config.h`. Du kan gjøre dette ved å velge `src`-mappen, eller `main.cpp`-filen inni, og velge **Ny fil**-knappen fra utforskeren. Denne knappen vises bare når markøren din er over utforskeren.
+1. Opprett en ny fil i `src` mappen som heter `config.h`. Dette kan du gjøre ved å velge `src` mappen eller `main.cpp` filen inni, og deretter velge **Ny fil** -knappen i utforskeren. Denne knappen vises bare når markøren er over utforskeren.
 
     ![Knappen for ny fil](../../../../../translated_images/no/vscode-new-file-button.182702340fe6723c.webp)
 
-1. Legg til følgende kode i denne filen for å definere konstanter for WiFi-legitimasjonen din:
+1. Legg til følgende kode i denne filen for å definere konstanter for WiFi-påloggingsinformasjonen din:
 
     ```cpp
     #pragma once
@@ -73,9 +73,9 @@ Koble Wio Terminal til WiFi.
 
     Erstatt `<SSID>` med SSID-en til WiFi-nettverket ditt. Erstatt `<PASSWORD>` med WiFi-passordet ditt.
 
-1. Åpne `main.cpp`-filen.
+1. Åpne `main.cpp` filen
 
-1. Legg til følgende `#include`-direktiver øverst i filen:
+1. Legg til følgende `#include` direktiver øverst i filen:
 
     ```cpp
     #include <PubSubClient.h>
@@ -85,9 +85,9 @@ Koble Wio Terminal til WiFi.
     #include "config.h"
     ```
 
-    Dette inkluderer headerfiler for bibliotekene du la til tidligere, samt config-headerfilen. Disse headerfilene er nødvendige for å fortelle PlatformIO å inkludere koden fra bibliotekene. Uten eksplisitt å inkludere disse headerfilene, vil ikke all kode bli kompilert inn, og du vil få kompilatorfeil.
+    Dette inkluderer headerfiler for bibliotekene du la til tidligere, samt konfigurasjonsheaderfilen. Disse headerfilene er nødvendige for å fortelle PlatformIO at koden fra bibliotekene skal inkluderes. Uten å inkludere disse headerfilene eksplisitt blir ikke all kode kompilert, og du får kompilatorfeil.
 
-1. Legg til følgende kode over `setup`-funksjonen:
+1. Legg til følgende kode over `setup` funksjonen:
 
     ```cpp
     void connectWiFi()
@@ -103,15 +103,15 @@ Koble Wio Terminal til WiFi.
     }
     ```
 
-    Denne koden kjører i en løkke mens enheten ikke er koblet til WiFi, og prøver å koble til ved hjelp av SSID og passord fra config-headerfilen.
+    Denne koden kjører i en løkke så lenge enheten ikke er koblet til WiFi, og prøver å koble til med SSID-en og passordet fra konfigurasjonsheaderfilen.
 
-1. Legg til et kall til denne funksjonen nederst i `setup`-funksjonen, etter at pinnene er konfigurert.
+1. Legg til et kall til denne funksjonen nederst i `setup` funksjonen, etter at pinnene er konfigurert.
 
     ```cpp
     connectWiFi();
     ```
 
-1. Last opp denne koden til enheten din for å sjekke at WiFi-tilkoblingen fungerer. Du bør se dette i seriemonitoren.
+1. Last opp denne koden til enheten for å kontrollere at WiFi-tilkoblingen fungerer. Du skal se dette i seriemonitoren.
 
     ```output
     > Executing task: platformio device monitor <
@@ -126,13 +126,13 @@ Koble Wio Terminal til WiFi.
 
 ## Koble til MQTT
 
-Når Wio Terminal er koblet til WiFi, kan den koble til MQTT-brokeren.
+Når Wio Terminal er koblet til WiFi, kan den koble seg til MQTT-megleren.
 
-### Oppgave - koble til MQTT
+### Oppgave – koble til MQTT
 
-Koble til MQTT-brokeren.
+Koble til MQTT-megleren.
 
-1. Legg til følgende kode nederst i `config.h`-filen for å definere tilkoblingsdetaljene for MQTT-brokeren:
+1. Legg til følgende kode nederst i `config.h` filen for å definere tilkoblingsdetaljene for MQTT-megleren:
 
     ```cpp
     // MQTT settings
@@ -142,15 +142,15 @@ Koble til MQTT-brokeren.
     const string CLIENT_NAME = ID + "nightlight_client";
     ```
 
-    Erstatt `<ID>` med en unik ID som vil bli brukt som navnet på denne enhetsklienten, og senere for emnene som denne enheten publiserer og abonnerer på. *test.mosquitto.org*-brokeren er offentlig og brukes av mange, inkludert andre studenter som jobber med denne oppgaven. Å ha et unikt MQTT-klientnavn og emnenavn sikrer at koden din ikke kolliderer med andres. Du vil også trenge denne ID-en når du lager serverkoden senere i oppgaven.
+    Erstatt `<ID>` med en unik ID som brukes som navn på denne klientenheten, og senere for emnene som denne enheten publiserer og abonnerer på. Megleren *test.mosquitto.org* er offentlig og brukes av mange, blant annet andre elever som jobber med denne oppgaven. Et unikt MQTT-klientnavn og unike emnenavn sørger for at koden din ikke kommer i konflikt med andres. Du trenger også denne ID-en når du senere i oppgaven lager serverkoden.
 
-    > 💁 Du kan bruke et nettsted som [GUIDGen](https://www.guidgen.com) for å generere en unik ID.
+    > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
-    `BROKER` er URL-en til MQTT-brokeren.
+    The `BROKER` is the URL of the MQTT broker.
 
-    `CLIENT_NAME` er et unikt navn for denne MQTT-klienten på brokeren.
+    The `CLIENT_NAME` is a unique name for this MQTT client on the broker.
 
-1. Åpne `main.cpp`-filen, og legg til følgende kode under `connectWiFi`-funksjonen og over `setup`-funksjonen:
+1. Åpne `main.cpp` filen, og legg til følgende kode under `connectWiFi` funksjonen og over `setup` funksjonen:
 
     ```cpp
     WiFiClient wioClient;
@@ -159,7 +159,7 @@ Koble til MQTT-brokeren.
 
     Denne koden oppretter en WiFi-klient ved hjelp av Wio Terminal WiFi-bibliotekene og bruker den til å opprette en MQTT-klient.
 
-1. Under denne koden, legg til følgende:
+1. Legg til følgende under denne koden:
 
     ```cpp
     void reconnectMQTTClient()
@@ -183,11 +183,11 @@ Koble til MQTT-brokeren.
     }
     ```
 
-    Denne funksjonen tester tilkoblingen til MQTT-brokeren og kobler til igjen hvis den ikke er tilkoblet. Den kjører i en løkke så lenge den ikke er tilkoblet og forsøker å koble til ved hjelp av det unike klientnavnet som er definert i config-headerfilen.
+    Denne funksjonen tester tilkoblingen til MQTT-megleren og kobler til på nytt hvis den ikke er tilkoblet. Den kjører kontinuerlig i en løkke så lenge enheten ikke er tilkoblet, og prøver å koble til med det unike klientnavnet som er definert i konfigurasjonsheaderfilen.
 
-    Hvis tilkoblingen mislykkes, prøver den igjen etter 5 sekunder.
+    If the connection fails, it retries after 5 seconds.
 
-1. Legg til følgende kode under `reconnectMQTTClient`-funksjonen:
+1. Legg til følgende kode under `reconnectMQTTClient` funksjonen:
 
     ```cpp
     void createMQTTClient()
@@ -197,11 +197,11 @@ Koble til MQTT-brokeren.
     }
     ```
 
-    Denne koden setter MQTT-brokeren for klienten, samt setter opp callback-funksjonen når en melding mottas. Den forsøker deretter å koble til brokeren.
+    Denne koden angir MQTT-megleren for klienten og setter opp tilbakekallingsfunksjonen som kjøres når en melding mottas. Deretter prøver den å koble til megleren.
 
-1. Kall `createMQTTClient`-funksjonen i `setup`-funksjonen etter at WiFi er tilkoblet.
+1. Kall `createMQTTClient` funksjonen i `setup` funksjonen etter at WiFi er tilkoblet.
 
-1. Erstatt hele `loop`-funksjonen med følgende:
+1. Erstatt hele `loop` funksjonen med følgende:
 
     ```cpp
     void loop()
@@ -213,11 +213,11 @@ Koble til MQTT-brokeren.
     }
     ```
 
-    Denne koden starter med å koble til MQTT-brokeren igjen. Disse tilkoblingene kan lett brytes, så det er verdt å regelmessig sjekke og koble til igjen hvis nødvendig. Den kaller deretter `loop`-metoden på MQTT-klienten for å behandle eventuelle meldinger som kommer inn på emnet det abonneres på. Denne appen er enkelttrådet, så meldinger kan ikke mottas på en bakgrunnstråd, derfor må det settes av tid på hovedtråden til å behandle eventuelle meldinger som venter på nettverkstilkoblingen.
+    Denne koden starter med å koble til MQTT-megleren på nytt. Disse tilkoblingene kan lett brytes, så det er lurt å kontrollere dem jevnlig og koble til på nytt ved behov. Deretter kaller den `loop` metoden på MQTT-klienten for å behandle eventuelle meldinger som kommer inn på emnet klienten abonnerer på. Denne appen kjører i én tråd, så meldinger kan ikke mottas i en bakgrunnstråd. Derfor må det settes av tid i hovedtråden til å behandle meldinger som venter på nettverkstilkoblingen.
 
-    Til slutt sørger en forsinkelse på 2 sekunder for at lysnivåene ikke sendes for ofte og reduserer strømforbruket til enheten.
+    Finally, a delay of 2 seconds ensures the light levels are not sent too often and reduces the power consumption of the device.
 
-1. Last opp koden til Wio Terminal, og bruk seriemonitoren for å se enheten koble til WiFi og MQTT.
+1. Last opp koden til Wio Terminal, og bruk seriemonitoren for å se at enheten kobler til WiFi og MQTT.
 
     ```output
     > Executing task: platformio device monitor <
@@ -232,11 +232,13 @@ Koble til MQTT-brokeren.
     Attempting MQTT connection...connected
     ```
 
-> 💁 Du finner denne koden i [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal)-mappen.
+> 💁 Du finner denne koden i mappen [code-mqtt/wio-terminal](../../../../../1-getting-started/lessons/4-connect-internet/code-mqtt/wio-terminal) .
 
-😀 Du har nå koblet enheten din til en MQTT-broker.
+😀 Du har koblet enheten din til en MQTT-megler.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

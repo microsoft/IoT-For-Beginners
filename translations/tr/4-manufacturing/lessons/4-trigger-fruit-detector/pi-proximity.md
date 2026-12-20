@@ -1,54 +1,54 @@
-# Yakınlık Algılama - Raspberry Pi
+# Yakınlığı algılama - Raspberry Pi
 
-Bu dersin bu bölümünde, Raspberry Pi'ye bir yakınlık sensörü ekleyecek ve ondan mesafe okuyacaksınız.
+Bu ders bölümünde Raspberry Pi'nize bir yakınlık sensörü ekleyecek ve sensörden mesafe okuyacaksınız.
 
 ## Donanım
 
 Raspberry Pi'nin bir yakınlık sensörüne ihtiyacı var.
 
-Kullanacağınız sensör, bir [Grove Time of Flight mesafe sensörü](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Bu sensör, mesafeyi algılamak için bir lazer ölçüm modülü kullanır. Sensör, 10mm ile 2000mm (1cm - 2m) arasında bir aralığa sahiptir ve bu aralıktaki değerleri oldukça doğru bir şekilde raporlar. 1000mm'nin üzerindeki mesafeler 8109mm olarak rapor edilir.
+Kullanacağınız sensör [Grove Uçuş Süresi mesafe sensörü](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html). Bu sensör, mesafeyi algılamak için lazerli bir mesafe ölçüm modülü kullanır. Sensörün ölçüm aralığı 10 mm ile 2000 mm arasındadır (1 cm - 2 m)ve bu aralıktaki değerleri oldukça doğru bildirir; 1000 mm'nin üzerindeki mesafeler 8109 mm olarak bildirilir.
 
-Lazer mesafe ölçer, sensörün arka tarafında, Grove soketinin karşı tarafında yer alır.
+Lazerli mesafe ölçer sensörün arka tarafındadır; Grove soketinin bulunduğu tarafın karşısındadır.
 
-Bu bir I²C sensörüdür.
+Bu, bir I<sup>2</sup>C sensörüdür.
 
-### Time of Flight Sensörünü Bağlama
+### Uçuş süresi sensörünü bağlama
 
-Grove time of flight sensörü Raspberry Pi'ye bağlanabilir.
+Grove uçuş süresi sensörü Raspberry Pi'ye bağlanabilir.
 
-#### Görev - Time of Flight Sensörünü Bağlayın
+#### Görev - uçuş süresi sensörünü bağlama
 
-Time of flight sensörünü bağlayın.
+Uçuş süresi sensörünü bağlayın.
 
-![Bir Grove time of flight sensörü](../../../../../translated_images/tr/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
+![Bir Grove uçuş süresi sensörü](../../../../../translated_images/tr/grove-time-of-flight-sensor.d82ff2165bfded9f.webp)
 
-1. Grove kablosunun bir ucunu time of flight sensöründeki sokete takın. Kablo yalnızca tek bir yönde takılabilir.
+1. Grove kablosunun bir ucunu uçuş süresi sensöründeki sokete takın. Yalnızca tek yönde takılabilir.
 
-1. Raspberry Pi kapalıyken, Grove kablosunun diğer ucunu, Pi'ye bağlı Grove Base şapkasındaki **I²C** olarak işaretlenmiş soketlerden birine bağlayın. Bu soketler, GPIO pinlerinin karşı ucunda, alt sırada ve kamera kablosu yuvasının yanındadır.
+1. Raspberry Pi kapalıyken Grove kablosunun diğer ucunu<sup>2</sup>ile işaretlenmiş I²C soketlerinden birine bağlayın **I<sup>2</sup>C** Pi'ye takılı Grove Base şapkasında. Bu soketler alt sıradadır; GPI pinlerinin karşı ucunda ve kamera kablosu yuvasının yanındadır.
 
-![Grove time of flight sensörünün I²C soketine bağlı hali](../../../../../translated_images/tr/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
+![I²C soketine bağlanmış Grove uçuş süresi sensörü](../../../../../translated_images/tr/pi-time-of-flight-sensor.58c8dc04eb3bfb57.webp)
 
-## Time of Flight Sensörünü Programlama
+## Uçuş süresi sensörünü programlama
 
-Artık Raspberry Pi, bağlı time of flight sensörünü kullanacak şekilde programlanabilir.
+Artık Raspberry Pi, bağlı uçuş süresi sensörünü kullanacak şekilde programlanabilir.
 
-### Görev - Time of Flight Sensörünü Programlayın
+### Görev - uçuş süresi sensörünü programlama
 
 Cihazı programlayın.
 
-1. Pi'yi açın ve başlatılmasını bekleyin.
+1. Pi'yi açın ve başlamasını bekleyin.
 
-1. `fruit-quality-detector` kodunu VS Code'da açın. Bunu doğrudan Pi üzerinde yapabilir veya Remote SSH uzantısı aracılığıyla bağlanabilirsiniz.
+1. Şunu açın `fruit-quality-detector` VS Code'da; doğrudan Pi üzerinde veya Remote SSH uzantısı aracılığıyla bağlanarak.
 
-1. VL53L0X time-of-flight mesafe sensörüyle etkileşim kuran bir Python paketi olan rpi-vl53l0x Pip paketini yükleyin. Aşağıdaki pip komutunu kullanarak yükleyin:
+1. VL53L0X uçuş süresi mesafe sensörüyle etkileşim kuran bir Python paketi olan rpi-vl53l0x Pip paketini yükleyin. Şu pip komutunu kullanarak yükleyin
 
     ```sh
     pip install rpi-vl53l0x
     ```
 
-1. Bu projede `distance-sensor.py` adında yeni bir dosya oluşturun.
+1. Bu projede yeni bir dosya oluşturun ve adını şöyle koyun: `distance-sensor.py`.
 
-    > 💁 Birden fazla IoT cihazını simüle etmenin kolay bir yolu, her birini farklı bir Python dosyasında yapmak ve ardından aynı anda çalıştırmaktır.
+    > 💁 Birden fazla IoT cihazını taklit etmenin kolay bir yolu, her biri için farklı bir Python dosyası oluşturup bunları aynı anda çalıştırmaktır.
 
 1. Bu dosyaya aşağıdaki kodu ekleyin:
 
@@ -59,7 +59,7 @@ Cihazı programlayın.
     from rpi_vl53l0x.vl53l0x import VL53L0X
     ```
 
-    Bu kod, Grove I²C bus kütüphanesini ve Grove time of flight sensöründe yerleşik olan temel sensör donanımı için bir sensör kütüphanesini içe aktarır.
+    Bu kod, Grove I<sup>2</sup>C veri yolu kitaplığını ve Grove uçuş süresi sensöründe bulunan temel sensör donanımı için bir sensör kitaplığını içe aktarır.
 
 1. Bunun altına, sensöre erişmek için aşağıdaki kodu ekleyin:
 
@@ -68,7 +68,7 @@ Cihazı programlayın.
     distance_sensor.begin()    
     ```
 
-    Bu kod, Grove I²C bus kullanarak bir mesafe sensörü tanımlar ve ardından sensörü başlatır.
+    Bu kod, Grove I<sup>2</sup>C veri yolunu kullanarak bir mesafe sensörü tanımlar ve ardından sensörü başlatır.
 
 1. Son olarak, mesafeleri okumak için sonsuz bir döngü ekleyin:
 
@@ -79,13 +79,13 @@ Cihazı programlayın.
         time.sleep(1)
     ```
 
-    Bu kod, sensörden bir değer okumaya hazır olmasını bekler ve ardından konsola yazdırır.
+    Bu kod, sensörden okunmaya hazır bir değer gelmesini bekler ve ardından bu değeri konsola yazdırır.
 
 1. Bu kodu çalıştırın.
 
-    > 💁 Bu dosyanın adı `distance-sensor.py`! `app.py` yerine Python ile çalıştırmayı unutmayın.
+    > 💁 Bu dosyanın adının `distance-sensor.py`! Bunu Python ile çalıştırdığınızdan, şu yöntemle değil `app.py`.
 
-1. Konsolda mesafe ölçümleri görünecektir. Sensöre yakın nesneler yerleştirin ve mesafe ölçümünü göreceksiniz:
+1. Konsolda mesafe ölçümlerinin belirdiğini göreceksiniz. Sensörün yakınına nesneler yerleştirirseniz mesafe ölçümünü görebilirsiniz:
 
     ```output
     pi@raspberrypi:~/fruit-quality-detector $ python3 distance_sensor.py 
@@ -95,15 +95,17 @@ Cihazı programlayın.
     Distance = 151 mm
     ```
 
-    Mesafe ölçer, sensörün arka tarafındadır, bu yüzden mesafeyi ölçerken doğru tarafı kullandığınızdan emin olun.
+    Mesafe ölçer sensörün arka tarafındadır; bu nedenle mesafeyi ölçerken doğru tarafı kullandığınızdan emin olun.
 
-    ![Time of flight sensörünün arka tarafındaki mesafe ölçer bir muza doğrultulmuş](../../../../../translated_images/tr/time-of-flight-banana.079921ad8b1496e4.webp)
+    ![The rangefinder on the back of the time of flight sensor pointing at a banana](../../../../../translated_images/tr/time-of-flight-banana.079921ad8b1496e4.webp)
 
-> 💁 Bu kodu [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) klasöründe bulabilirsiniz.
+> 💁 Bu kodu şu klasörde bulabilirsiniz: [code-proximity/pi](../../../../../4-manufacturing/lessons/4-trigger-fruit-detector/code-proximity/pi) klasörü.
 
 😀 Yakınlık sensörü programınız başarıyla çalıştı!
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

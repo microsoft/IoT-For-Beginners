@@ -1,6 +1,6 @@
 # Gece lambanızı İnternet üzerinden kontrol edin - Sanal IoT Donanımı ve Raspberry Pi
 
-IoT cihazının iletişim kuracak şekilde kodlanması gerekir *test.mosquitto.org* ışık sensörü okumasıyla telemetri değerleri göndermek ve LED'i kontrol etmek için komutlar almak üzere MQTT kullanarak.
+IoT cihazının şu cihazla iletişim kuracak şekilde kodlanması gerekir: *test.mosquitto.org* ışık sensörü okumasını içeren telemetri değerlerini göndermek ve LED'i kontrol etmek için komutlar almak üzere MQTT kullanarak.
 
 Dersin bu bölümünde Raspberry Pi'nizi veya sanal IoT cihazınızı bir MQTT aracısına bağlayacaksınız.
 
@@ -14,7 +14,7 @@ pip paketini yükleyin
 
 1. VS Code'da gece lambası projesini açın.
 
-1. Sanal bir IoT cihazı kullanıyorsanız terminalde sanal ortamın çalıştığından emin olun. Raspberry Pi kullanıyorsanız sanal ortam kullanmayacaksınız.
+1. Sanal IoT cihazı kullanıyorsanız terminalin sanal ortamda çalıştığından emin olun. Raspberry Pi kullanıyorsanız sanal ortam kullanmayacaksınız.
 
 1. MQTT pip paketini yüklemek için aşağıdaki komutu çalıştırın:
 
@@ -30,7 +30,7 @@ Cihaz kodlanmaya hazır.
 
 Cihaz kodunu yazın.
 
-1. Aşağıdaki içe aktarma satırını dosyanın en üstüne ekleyin `app.py` dosyasına:
+1. Aşağıdaki içe aktarma ifadesini `app.py` dosyasının en üstüne ekleyin:
 
     ```python
     import paho.mqtt.client as mqtt
@@ -46,7 +46,7 @@ Cihaz kodunu yazın.
     client_name = id + 'nightlight_client'
     ```
 
-    Aşağıdaki `<ID>` ifadesini, bu cihaz istemcisinin adı olarak kullanılacak benzersiz bir kimlikle ve daha sonra bu cihazın yayımladığı ve abone olduğu konularda kullanılacak benzersiz bir kimlikle değiştirin. *test.mosquitto.org* aracısı herkese açıktır ve bu ödev üzerinde çalışan diğer öğrenciler de dâhil olmak üzere pek çok kişi tarafından kullanılır. Benzersiz bir MQTT istemci adı ve konu adları kullanmak, kodunuzun başkalarınınkiyle çakışmasını önler. Ayrıca, ödevin ilerleyen bölümlerinde sunucu kodunu oluştururken de bu kimliğe ihtiyacınız olacak.
+    Şunu `<ID>` yerine, bu cihaz istemcisinin adı ve daha sonra bu cihazın yayımladığı ve abone olduğu konular için kullanılacak benzersiz bir kimlik yazın. *test.mosquitto.org* aracısı herkese açıktır ve bu ödev üzerinde çalışan diğer öğrenciler de dahil olmak üzere birçok kişi tarafından kullanılır. Benzersiz bir MQTT istemci adı ve konu adları kullanmanız, kodunuzun başkalarınınkiyle çakışmamasını sağlar. Bu ödevin ilerleyen bölümlerinde sunucu kodunu oluştururken de bu kimliğe ihtiyacınız olacak.
 
     > 💁 You can use a website like [GUIDGen](https://www.guidgen.com) to generate a unique ID.
 
@@ -63,9 +63,9 @@ Cihaz kodunu yazın.
     print("MQTT connected!")
     ```
 
-    Bu kod, Paho'nun 2. sürüm geri çağırma API'sini kullanarak istemci nesnesini oluşturur ve `client_id` benzersiz istemci adınıza ayarlanır. Herkese açık MQTT aracısına bağlanır ve abone olunan konulardaki iletileri dinleyen bir arka plan iş parçacığında çalışan bir işleme döngüsü başlatır. Paho 2, Python 3.7 veya daha yenisini gerektirir; hâlen desteklenen bir Python sürümü kullanın.
+    Bu kod, Paho'nun 2. sürüm geri çağırma API'sini kullanarak istemci nesnesini oluşturur; burada `client_id` benzersiz istemci adınız olarak ayarlanır. Herkese açık MQTT aracısına bağlanır ve abone olunan konulardaki iletileri dinlemek için arka plan iş parçacığında çalışan bir işleme döngüsü başlatır. Paho 2 için Python 3.7 veya daha yeni bir sürüm gerekir; şu anda desteklenen bir Python sürümü kullanın.
 
-1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal bir IoT cihazı kullanıyorsanız CounterFit uygulamasının çalıştığından ve ışık sensörü ile LED'in doğru pinlerde oluşturulduğundan emin olun.
+1. Kodu, ödevin önceki bölümündeki kodu çalıştırdığınız şekilde çalıştırın. Sanal IoT cihazı kullanıyorsanız CounterFit uygulamasının çalıştığından ve ışık sensörüyle LED'in doğru pinlerde oluşturulduğundan emin olun.
 
     ```output
     (.venv) ➜  nightlight python app.py 

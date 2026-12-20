@@ -1,89 +1,89 @@
 # Wio Terminal
 
-[Wio Terminal dari Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) adalah mikrokontroler yang kompatibel dengan Arduino, dilengkapi dengan WiFi serta beberapa sensor dan aktuator bawaan, serta port untuk menambahkan lebih banyak sensor dan aktuator menggunakan ekosistem perangkat keras yang disebut [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
+Wio Terminal [Wio Terminal dari Seeed Studios](https://www.seeedstudio.com/Wio-Terminal-p-4509.html) adalah mikrokontroler yang kompatibel dengan Arduino, dilengkapi WiFi serta beberapa sensor dan aktuator, juga port untuk menambahkan sensor dan aktuator lainnya menggunakan ekosistem perangkat keras bernama [Grove](https://www.seeedstudio.com/category/Grove-c-1003.html).
 
 ![Wio Terminal dari Seeed Studios](../../../../../translated_images/id/wio-terminal.b8299ee16587db9a.webp)
 
-## Persiapan
+## Penyiapan
 
-Untuk menggunakan Wio Terminal Anda, Anda perlu menginstal beberapa perangkat lunak gratis di komputer Anda. Anda juga perlu memperbarui firmware Wio Terminal sebelum dapat menghubungkannya ke WiFi.
+Untuk menggunakan Wio Terminal, Anda perlu menginstal beberapa perangkat lunak gratis di komputer. Anda juga perlu memperbarui firmware Wio Terminal sebelum dapat menghubungkannya ke WiFi.
 
-### Tugas - Persiapan
+### Tugas - penyiapan
 
 Instal perangkat lunak yang diperlukan dan perbarui firmware.
 
-1. Instal Visual Studio Code (VS Code). Ini adalah editor yang akan Anda gunakan untuk menulis kode perangkat Anda dalam C/C++. Lihat [dokumentasi VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) untuk petunjuk tentang cara menginstal VS Code.
+1. Instal Visual Studio Code (VS Code). Editor inilah yang akan Anda gunakan untuk menulis kode perangkat dalam C/C++. Lihat [dokumentasi VS Code](https://code.visualstudio.com?WT.mc_id=academic-17441-jabenn) untuk petunjuk menginstal VS Code.
 
-    > 💁 IDE populer lainnya untuk pengembangan Arduino adalah [Arduino IDE](https://www.arduino.cc/en/software). Jika Anda sudah terbiasa dengan alat ini, Anda dapat menggunakannya sebagai pengganti VS Code dan PlatformIO, tetapi pelajaran ini akan memberikan instruksi berdasarkan penggunaan VS Code.
+    > 💁 IDE populer lainnya untuk pengembangan Arduino adalah [Arduino IDE](https://www.arduino.cc/en/software). Jika Anda sudah terbiasa dengan alat ini, Anda dapat menggunakannya sebagai pengganti VS Code dan PlatformIO, tetapi pelajaran ini akan memberikan petunjuk berdasarkan penggunaan VS Code.
 
-1. Instal ekstensi PlatformIO untuk VS Code. Ini adalah ekstensi untuk VS Code yang mendukung pemrograman mikrokontroler dalam C/C++. Lihat [dokumentasi ekstensi PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) untuk petunjuk tentang cara menginstal ekstensi ini di VS Code. Ekstensi ini bergantung pada ekstensi Microsoft C/C++ untuk bekerja dengan kode C dan C++, dan ekstensi C/C++ akan diinstal secara otomatis saat Anda menginstal PlatformIO.
+1. Instal ekstensi PlatformIO untuk VS Code. Ekstensi ini mendukung pemrograman mikrokontroler dalam C/C++. Lihat [dokumentasi ekstensi PlatformIO](https://marketplace.visualstudio.com/items?WT.mc_id=academic-17441-jabenn&itemName=platformio.platformio-ide) untuk petunjuk menginstal ekstensi ini di VS Code. Ekstensi ini bergantung pada ekstensi Microsoft C/C++ agar dapat digunakan dengan kode C dan C++, dan ekstensi C/C++ diinstal secara otomatis saat Anda menginstal PlatformIO.
 
-1. Hubungkan Wio Terminal Anda ke komputer. Wio Terminal memiliki port USB-C di bagian bawah, yang perlu dihubungkan ke port USB di komputer Anda. Wio Terminal dilengkapi dengan kabel USB-C ke USB-A, tetapi jika komputer Anda hanya memiliki port USB-C, Anda akan memerlukan kabel USB-C atau adaptor USB-A ke USB-C.
+1. Hubungkan Wio Terminal ke komputer. Wio Terminal memiliki port USB-C di bagian bawah, yang perlu dihubungkan ke port USB di komputer. Wio Terminal disertai kabel USB-C ke USB-A, tetapi jika komputer Anda hanya memiliki port USB-C, Anda perlu menggunakan kabel USB-C atau adaptor USB-A ke USB-C.
 
-1. Ikuti petunjuk di [dokumentasi Wio Terminal Wiki WiFi Overview](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) untuk menyiapkan Wio Terminal Anda dan memperbarui firmware.
+1. Ikuti petunjuk dalam [dokumentasi Ringkasan WiFi Wio Terminal Wiki](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview/) untuk menyiapkan Wio Terminal dan memperbarui firmware.
 
-## Hello World
+## Halo dunia
 
-Tradisi saat memulai dengan bahasa pemrograman atau teknologi baru adalah membuat aplikasi 'Hello World' - aplikasi kecil yang menampilkan teks seperti `"Hello World"` untuk memastikan semua alat telah dikonfigurasi dengan benar.
+Secara tradisional, saat mulai mempelajari bahasa pemrograman atau teknologi baru, kita membuat aplikasi 'Hello World' — aplikasi kecil yang menampilkan sesuatu seperti teks `"Hello World"` untuk menunjukkan bahwa semua alat telah dikonfigurasi dengan benar.
 
-Aplikasi Hello World untuk Wio Terminal akan memastikan bahwa Anda telah menginstal Visual Studio Code dengan benar bersama PlatformIO dan siap untuk pengembangan mikrokontroler.
+Aplikasi Hello World untuk Wio Terminal akan memastikan bahwa Visual Studio Code telah diinstal dengan benar bersama PlatformIO dan disiapkan untuk pengembangan mikrokontroler.
 
-### Membuat Proyek PlatformIO
+### Buat proyek PlatformIO
 
 Langkah pertama adalah membuat proyek baru menggunakan PlatformIO yang dikonfigurasi untuk Wio Terminal.
 
-#### Tugas - Membuat Proyek PlatformIO
+#### Tugas - membuat proyek PlatformIO
 
 Buat proyek PlatformIO.
 
-1. Hubungkan Wio Terminal ke komputer Anda.
+1. Hubungkan Wio Terminal ke komputer
 
-1. Buka VS Code.
+1. Buka VS Code
 
-1. Ikon PlatformIO akan muncul di bilah menu samping:
+1. Ikon PlatformIO akan ada di bilah menu samping:
 
-    ![Opsi menu Platform IO](../../../../../translated_images/id/vscode-platformio-menu.297be26b9733e5c4.webp)
+    ![Opsi menu PlatformIO](../../../../../translated_images/id/vscode-platformio-menu.297be26b9733e5c4.webp)
 
-    Pilih item menu ini, lalu pilih *PIO Home -> Open*.
+    Pilih item menu ini, lalu pilih *PIO Home -> Buka*
 
-    ![Opsi buka Platform IO](../../../../../translated_images/id/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
+    ![Opsi buka PlatformIO](../../../../../translated_images/id/vscode-platformio-home-open.3f9a41bfd3f4da1c.webp)
 
-1. Dari layar selamat datang, pilih tombol **+ New Project**.
+1. Dari layar selamat datang, pilih tombol **+ Proyek Baru** button
 
     ![Tombol proyek baru](../../../../../translated_images/id/vscode-platformio-welcome-new-button.ba6fc8a4c7b78cc8.webp)
 
-1. Konfigurasikan proyek di *Project Wizard*:
+1. Konfigurasikan proyek di *Wizard Proyek*:
 
-    1. Beri nama proyek Anda `nightlight`.
+    1. Beri nama proyek Anda `nightlight`
 
-    1. Dari dropdown *Board*, ketik `WIO` untuk memfilter papan, lalu pilih *Seeeduino Wio Terminal*.
+    1. Dari menu tarik-turun *Papan* ketik `WIO` untuk memfilter papan, lalu pilih *Seeeduino Wio Terminal*
 
-    1. Biarkan *Framework* sebagai *Arduino*.
+    1. Biarkan *Framework* sebagai *Arduino*
 
-    1. Biarkan kotak centang *Use default location* tetap dicentang, atau hapus centang dan pilih lokasi untuk proyek Anda.
+    1. Biarkan kotak centang *Gunakan lokasi default* tercentang, atau hapus centangnya lalu pilih lokasi untuk proyek Anda
 
-    1. Pilih tombol **Finish**.
+    1. Pilih tombol **Selesai** button
 
     ![Wizard proyek yang telah selesai](../../../../../translated_images/id/vscode-platformio-nightlight-project-wizard.5c64db4da6037420.webp)
 
-    PlatformIO akan mengunduh komponen yang dibutuhkan untuk mengompilasi kode untuk Wio Terminal dan membuat proyek Anda. Proses ini mungkin memakan waktu beberapa menit.
+    PlatformIO akan mengunduh komponen yang diperlukan untuk mengompilasi kode bagi Wio Terminal dan membuat proyek Anda. Proses ini mungkin memerlukan waktu beberapa menit.
 
-### Menyelidiki Proyek PlatformIO
+### Pelajari proyek PlatformIO
 
 Penjelajah VS Code akan menampilkan sejumlah file dan folder yang dibuat oleh wizard PlatformIO.
 
 #### Folder
 
-* `.pio` - folder ini berisi data sementara yang dibutuhkan oleh PlatformIO seperti pustaka atau kode yang telah dikompilasi. Folder ini akan dibuat ulang secara otomatis jika dihapus, dan Anda tidak perlu menambahkannya ke kontrol kode sumber jika Anda membagikan proyek Anda di situs seperti GitHub.
-* `.vscode` - folder ini berisi konfigurasi yang digunakan oleh PlatformIO dan VS Code. Folder ini akan dibuat ulang secara otomatis jika dihapus, dan Anda tidak perlu menambahkannya ke kontrol kode sumber jika Anda membagikan proyek Anda di situs seperti GitHub.
-* `include` - folder ini untuk file header eksternal yang dibutuhkan saat menambahkan pustaka tambahan ke kode Anda. Anda tidak akan menggunakan folder ini dalam pelajaran ini.
-* `lib` - folder ini untuk pustaka eksternal yang ingin Anda panggil dari kode Anda. Anda tidak akan menggunakan folder ini dalam pelajaran ini.
-* `src` - folder ini berisi kode sumber utama untuk aplikasi Anda. Awalnya, folder ini hanya akan berisi satu file - `main.cpp`.
-* `test` - folder ini adalah tempat Anda akan meletakkan pengujian unit untuk kode Anda.
+* `.pio` - folder ini berisi data sementara yang diperlukan PlatformIO, seperti pustaka atau kode yang telah dikompilasi. Folder ini dibuat ulang secara otomatis jika dihapus, dan Anda tidak perlu menambahkannya ke kontrol kode sumber jika membagikan proyek di situs seperti GitHub.
+* `.vscode` - folder ini berisi konfigurasi yang digunakan PlatformIO dan VS Code. Folder ini dibuat ulang secara otomatis jika dihapus, dan Anda tidak perlu menambahkannya ke kontrol kode sumber jika membagikan proyek di situs seperti GitHub.
+* `include` - folder ini digunakan untuk file header eksternal yang diperlukan saat menambahkan pustaka tambahan ke kode Anda. Anda tidak akan menggunakan folder ini dalam pelajaran mana pun.
+* `lib` - folder ini digunakan untuk pustaka eksternal yang ingin Anda panggil dari kode. Anda tidak akan menggunakan folder ini dalam pelajaran mana pun.
+* `src` - folder ini berisi kode sumber utama untuk aplikasi Anda. Awalnya, folder ini akan berisi satu file - `main.cpp`.
+* `test` - folder ini adalah tempat untuk menyimpan pengujian unit bagi kode Anda
 
 #### File
 
-* `main.cpp` - file ini berada di folder `src` dan berisi titik masuk untuk aplikasi Anda. Buka file ini, dan akan berisi kode berikut:
+* `main.cpp` - file ini di dalam folder `src` berisi titik masuk untuk aplikasi Anda. Buka file ini, dan isinya akan berupa kode berikut:
 
     ```cpp
     #include <Arduino.h>
@@ -97,11 +97,11 @@ Penjelajah VS Code akan menampilkan sejumlah file dan folder yang dibuat oleh wi
     }
     ```
 
-    Ketika perangkat dinyalakan, kerangka kerja Arduino akan menjalankan fungsi `setup` sekali, lalu menjalankan fungsi `loop` berulang kali hingga perangkat dimatikan.
+    Saat perangkat mulai menyala, framework Arduino akan menjalankan fungsi `setup` sekali, lalu menjalankan fungsi `loop` berulang kali hingga perangkat dimatikan.
 
-* `.gitignore` - file ini mencantumkan file dan direktori yang diabaikan saat menambahkan kode Anda ke kontrol sumber git, seperti mengunggah ke repositori di GitHub.
+* `.gitignore` - file ini mencantumkan file dan direktori yang harus diabaikan saat menambahkan kode ke kontrol kode sumber git, misalnya saat mengunggah ke repositori di GitHub.
 
-* `platformio.ini` - file ini berisi konfigurasi untuk perangkat dan aplikasi Anda. Buka file ini, dan akan berisi kode berikut:
+* `platformio.ini` - file ini berisi konfigurasi untuk perangkat dan aplikasi Anda. Buka file ini, dan isinya akan berupa kode berikut:
 
     ```ini
     [env:seeed_wio_terminal]
@@ -110,25 +110,25 @@ Penjelajah VS Code akan menampilkan sejumlah file dan folder yang dibuat oleh wi
     framework = arduino
     ```
 
-    Bagian `[env:seeed_wio_terminal]` memiliki konfigurasi untuk Wio Terminal. Anda dapat memiliki beberapa bagian `env` sehingga kode Anda dapat dikompilasi untuk beberapa papan.
+    Bagian `[env:seeed_wio_terminal]` berisi konfigurasi untuk Wio Terminal. Anda dapat memiliki beberapa bagian `env` agar kode dapat dikompilasi untuk beberapa papan.
 
-    Nilai lainnya sesuai dengan konfigurasi dari wizard proyek:
+    The other values match the configuration from the project wizard:
 
-  * `platform = atmelsam` mendefinisikan perangkat keras yang digunakan oleh Wio Terminal (mikrokontroler berbasis ATSAMD51).
-  * `board = seeed_wio_terminal` mendefinisikan jenis papan mikrokontroler (Wio Terminal).
-  * `framework = arduino` mendefinisikan bahwa proyek ini menggunakan kerangka kerja Arduino.
+  * `platform = atmelsam` menentukan perangkat keras yang digunakan Wio Terminal (mikrokontroler berbasis ATSAMD51)
+  * `board = seeed_wio_terminal` menentukan jenis papan mikrokontroler (Wio Terminal)
+  * `framework = arduino` menentukan bahwa proyek ini menggunakan framework Arduino.
 
-### Menulis Aplikasi Hello World
+### Tulis aplikasi Hello World
 
-Sekarang Anda siap untuk menulis aplikasi Hello World.
+Kini Anda siap menulis aplikasi Hello World.
 
-#### Tugas - Menulis Aplikasi Hello World
+#### Tugas - menulis aplikasi Hello World
 
 Tulis aplikasi Hello World.
 
-1. Buka file `main.cpp` di VS Code.
+1. Buka file `main.cpp` di VS Code
 
-1. Ubah kode agar sesuai dengan berikut ini:
+1. Ubah kode agar sesuai dengan yang berikut:
 
     ```cpp
     #include <Arduino.h>
@@ -150,45 +150,45 @@ Tulis aplikasi Hello World.
     }
     ```
 
-    Fungsi `setup` menginisialisasi koneksi ke port serial - dalam hal ini, port USB yang digunakan untuk menghubungkan Wio Terminal ke komputer Anda. Parameter `9600` adalah [baud rate](https://wikipedia.org/wiki/Symbol_rate) (juga dikenal sebagai Symbol rate), atau kecepatan data yang akan dikirim melalui port serial dalam bit per detik. Pengaturan ini berarti 9.600 bit (0 dan 1) data dikirim setiap detik. Kemudian menunggu port serial siap.
+    Fungsi `setup` menginisialisasi koneksi ke port serial — dalam hal ini, port USB yang digunakan untuk menghubungkan Wio Terminal ke komputer. Parameternya `9600` adalah [laju baud](https://wikipedia.org/wiki/Symbol_rate) (yang juga dikenal sebagai laju simbol), atau kecepatan pengiriman data melalui port serial dalam bit per detik. Pengaturan ini berarti 9.600 bit (0 dan 1) data dikirim setiap detik. Setelah itu, fungsi menunggu hingga port serial siap.
 
-    Fungsi `loop` mengirimkan baris `Hello World!` ke port serial, sehingga karakter `Hello World!` bersama dengan karakter baris baru. Kemudian tidur selama 5.000 milidetik atau 5 detik. Setelah `loop` selesai, fungsi ini dijalankan lagi, dan lagi, dan seterusnya selama mikrokontroler menyala.
+    The `loop` function sends the line `Hello World!` to the serial port, so the characters of `Hello World!` along with a new line character. It then sleeps for 5,000 milliseconds or 5 seconds. After the `loop` ends, it is run again, and again, and so on all the time the microcontroller is powered on.
 
-1. Masukkan Wio Terminal Anda ke mode upload. Anda perlu melakukan ini setiap kali mengunggah kode baru ke perangkat:
+1. Masukkan Wio Terminal ke mode unggah. Anda perlu melakukan ini setiap kali mengunggah kode baru ke perangkat:
 
-    1. Tarik ke bawah dua kali dengan cepat pada sakelar daya - sakelar akan kembali ke posisi on setiap kali.
+    1. Tarik sakelar daya ke bawah dua kali dengan cepat — sakelar akan kembali ke posisi nyala setiap kali.
 
-    1. Periksa LED status biru di sisi kanan port USB. LED harus berkedip perlahan.
+    1. Periksa LED status biru di sebelah kanan port USB. LED tersebut seharusnya berkedip berdenyut.
     
-    [![Video cara memasukkan Wio Terminal ke mode upload](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
+    [![Video yang menunjukkan cara memasukkan Wio Terminal ke mode unggah](https://img.youtube.com/vi/LeKU_7zLRrQ/0.jpg)](https://youtu.be/LeKU_7zLRrQ)
     
-    Klik gambar di atas untuk melihat video cara melakukannya.
+    Klik gambar di atas untuk melihat video yang menunjukkan cara melakukannya.
 
-1. Bangun dan unggah kode ke Wio Terminal.
+1. Bangun dan unggah kode ke Wio Terminal
 
-    1. Buka palet perintah VS Code.
+    1. Buka palet perintah VS Code
 
-    1. Ketik `PlatformIO Upload` untuk mencari opsi upload, lalu pilih *PlatformIO: Upload*.
+    1. Ketik `PlatformIO Upload` untuk mencari opsi unggah, lalu pilih *PlatformIO: Upload*
 
-        ![Opsi upload PlatformIO di palet perintah](../../../../../translated_images/id/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
+        ![Opsi unggah PlatformIO di palet perintah](../../../../../translated_images/id/vscode-platformio-upload-command-palette.9e0f49cf80d1f1c3.webp)
 
-        PlatformIO akan secara otomatis membangun kode jika diperlukan sebelum mengunggah.
+        PlatformIO akan otomatis membangun kode jika diperlukan sebelum mengunggahnya.
 
-    1. Kode akan dikompilasi dan diunggah ke Wio Terminal.
+    1. Kode akan dikompilasi dan diunggah ke Wio Terminal
 
-        > 💁 Jika Anda menggunakan macOS, notifikasi tentang *DISK NOT EJECTED PROPERLY* akan muncul. Ini terjadi karena Wio Terminal dipasang sebagai drive selama proses flashing, dan terputus saat kode yang dikompilasi ditulis ke perangkat. Anda dapat mengabaikan notifikasi ini.
+        > 💁 Jika Anda menggunakan macOS, pemberitahuan tentang *DISK TIDAK DIKELUARKAN DENGAN BENAR* akan muncul. Ini karena Wio Terminal dipasang sebagai drive selama proses pemrograman, lalu terputus saat kode yang telah dikompilasi ditulis ke perangkat. Anda dapat mengabaikan pemberitahuan ini.
 
-    ⚠️ Jika Anda mendapatkan kesalahan tentang port upload yang tidak tersedia, pertama pastikan Wio Terminal Anda terhubung ke komputer, dinyalakan menggunakan sakelar di sisi kiri layar, dan diatur ke mode upload. Lampu hijau di bagian bawah harus menyala, dan lampu biru harus berkedip perlahan. Jika Anda masih mendapatkan kesalahan, tarik sakelar on/off ke bawah dua kali dengan cepat lagi untuk memaksa Wio Terminal ke mode upload dan coba unggah lagi.
+    ⚠️ Jika muncul kesalahan bahwa port unggah tidak tersedia, pastikan terlebih dahulu Wio Terminal terhubung ke komputer, dinyalakan menggunakan sakelar di sisi kiri layar, dan berada dalam mode unggah. Lampu hijau di bagian bawah harus menyala dan lampu biru harus berkedip berdenyut. Jika kesalahan masih muncul, tarik sakelar nyala//mati ke bawah dua kali dengan cepat untuk memaksa Wio Terminal masuk ke mode unggah, lalu coba unggah lagi.
 
-PlatformIO memiliki Serial Monitor yang dapat memantau data yang dikirim melalui kabel USB dari Wio Terminal. Ini memungkinkan Anda memantau data yang dikirim oleh perintah `Serial.println("Hello World");`.
+PlatformIO memiliki Serial Monitor yang dapat memantau data yang dikirim melalui kabel USB dari Wio Terminal. Fitur ini memungkinkan Anda memantau data yang dikirim oleh perintah `Serial.println("Hello World");` .
 
-1. Buka palet perintah VS Code.
+1. Buka palet perintah VS Code
 
-1. Ketik `PlatformIO Serial` untuk mencari opsi Serial Monitor, lalu pilih *PlatformIO: Serial Monitor*.
+1. Ketik `PlatformIO Serial` untuk mencari opsi Serial Monitor, lalu pilih *PlatformIO: Serial Monitor*
 
     ![Opsi Serial Monitor PlatformIO di palet perintah](../../../../../translated_images/id/vscode-platformio-serial-monitor-command-palette.b348ec841b8a1c14.webp)
 
-    Terminal baru akan terbuka, dan data yang dikirim melalui port serial akan ditampilkan di terminal ini:
+    Terminal baru akan terbuka, dan data yang dikirim melalui port serial akan dialirkan ke terminal ini:
 
     ```output
     > Executing task: platformio device monitor <
@@ -201,13 +201,15 @@ PlatformIO memiliki Serial Monitor yang dapat memantau data yang dikirim melalui
     Hello World
     ```
 
-    `Hello World` akan dicetak ke serial monitor setiap 5 detik.
+    `Hello World` akan mencetak ke serial monitor setiap 5 detik.
 
-> 💁 Anda dapat menemukan kode ini di folder [code/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal).
+> 💁 Anda dapat menemukan kode ini di folder [kode/wio-terminal](../../../../../1-getting-started/lessons/1-introduction-to-iot/code/wio-terminal) .
 
 😀 Program 'Hello World' Anda berhasil!
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
 # 文字轉語音 - Wio Terminal
 
-在本課程中，您將把文字轉換為語音，以提供語音回饋。
+在本課程中，您將把文字轉換成語音，提供語音回饋。
 
 ## 文字轉語音
 
-您在上一課中使用的語音服務 SDK，可以用來將語音轉換為文字，同樣也可以用來將文字轉換回語音。
+您在上一課中用來將語音轉換成文字的語音服務 SDK，也可以用來將文字轉換回語音。
 
-## 獲取語音列表
+## 取得語音清單
 
-在請求語音時，您需要提供要使用的語音，因為語音可以使用多種不同的聲音生成。每種語言都支持一系列不同的聲音，您可以從語音服務 SDK 獲取每種語言支持的語音列表。微控制器的限制在此處顯現——獲取文字轉語音服務支持的語音列表的調用是一個超過 77KB 的 JSON 文件，遠遠超出 Wio Terminal 的處理能力。在撰寫本文時，完整列表包含 215 種語音，每種語音由如下的 JSON 文件定義：
+要求產生語音時，您需要指定要使用的語音，因為語音可以使用多種不同的聲音產生。每種語言都支援多種不同的語音，您可以從語音服務 SDK 取得各語言支援的語音清單。這時就會遇到微控制器的限制——取得文字轉語音服務支援語音清單的呼叫會傳回一份超過 77KB 的 JSON 文件，對 Wio Terminal 來說太大，無法處理。撰寫本文時，完整清單包含 215 種語音，每種語音都以類似以下的 JSON 文件定義：
 
 ```json
 {
@@ -33,32 +33,32 @@
 }
 ```
 
-此 JSON 是 **Aria** 語音的定義，該語音具有多種語音風格。在進行文字轉語音時，只需要短名稱，例如 `en-US-AriaNeural`。
+這份 JSON 是 **Aria** 語音的資料，該語音有多種語音風格。將文字轉換成語音時，只需要使用簡稱， `en-US-AriaNeural`.
 
-與其在微控制器上下載並解碼整個列表，您需要編寫一些無伺服器代碼來檢索您使用的語言的語音列表，並從 Wio Terminal 調用此代碼。您的代碼可以從列表中選擇合適的語音，例如找到的第一個語音。
+您不必在微控制器上下載並解碼整份清單，而是需要撰寫更多無伺服器程式碼，以取得您所使用語言的語音清單，並從 Wio Terminal 呼叫這段程式碼。接著，您的程式碼就能從清單中選擇適當的語音，例如找到的第一種語音。
 
-### 任務 - 創建一個無伺服器函數以獲取語音列表
+### 工作 - 建立無伺服器函式以取得語音清單
 
-1. 在 VS Code 中打開您的 `smart-timer-trigger` 專案，並打開終端，確保虛擬環境已啟動。如果未啟動，請終止並重新創建終端。
+1. 開啟您的 `smart-timer-trigger` VS Code 中的專案，並開啟終端機，確認虛擬環境已啟用。如果尚未啟用，請關閉並重新建立終端機。
 
-1. 打開 `local.settings.json` 文件，並添加語音 API 金鑰和位置的設置：
+1. 開啟 `local.settings.json` 檔案，並新增語音 API 金鑰和位置的設定：
 
     ```json
     "SPEECH_KEY": "<key>",
     "SPEECH_LOCATION": "<location>"
     ```
 
-    將 `<key>` 替換為您的語音服務資源的 API 金鑰。將 `<location>` 替換為您創建語音服務資源時使用的位置。
+    將 `<key>` 替換成語音服務資源的 API 金鑰。將 `<location>` 替換成您建立語音服務資源時使用的位置。
 
-1. 使用以下命令在 VS Code 終端中函數應用專案的根文件夾內添加一個名為 `get-voices` 的 HTTP 觸發器：
+1. 在此應用程式中新增名為 `get-voices` 的 HTTP 觸發程序，請在 VS Code 終端機中，從函式應用程式專案的根資料夾執行以下命令：
 
     ```sh
     func new --name get-voices --template "HTTP trigger"
     ```
 
-    這將創建一個名為 `get-voices` 的 HTTP 觸發器。
+    這會建立名為 `get-voices`.
 
-1. 將 `get-voices` 文件夾中的 `__init__.py` 文件內容替換為以下內容：
+1. 的 `__init__.py` 資料夾中的 `get-voices` 檔案，並將其內容替換成以下內容：
 
     ```python
     import json
@@ -89,13 +89,13 @@
         return func.HttpResponse(json.dumps(list(voices)), status_code=200)
     ```
 
-    此代碼向端點發送 HTTP 請求以獲取語音列表。語音列表是一個包含所有語言語音的大型 JSON 文件，因此會篩選出請求正文中指定語言的語音，然後提取短名稱並以 JSON 列表形式返回。短名稱是進行文字轉語音所需的值，因此僅返回此值。
+    這段程式碼會向端點傳送 HTTP 要求以取得語音。語音清單是一大段包含所有語言語音的 JSON，因此會篩選出要求本文中所傳入語言的語音，再擷取簡稱並以 JSON 清單傳回。簡稱是將文字轉換成語音所需的值，因此只會傳回這個值。
 
-    > 💁 您可以根據需要更改篩選條件，以選擇您想要的語音。
+    > 💁 You can change the filter as necessary to select just the voices you want.
 
-    這將數據大小從 77KB（撰寫本文時）減少到更小的 JSON 文件。例如，對於美國語音，大小為 408 字節。
+    This reduces the size of the data from 77KB (at the time of writing), to a much smaller JSON document. For example, for US voices this is 408 bytes.
 
-1. 在本地運行您的函數應用。然後，您可以使用 curl 等工具調用此函數，就像測試 `text-to-timer` HTTP 觸發器一樣。確保以 JSON 正文的形式傳遞您的語言：
+1. 在本機執行函式應用程式。接著，您可以使用 curl 等工具，以測試 `text-to-timer` HTTP 觸發程序時相同的方式呼叫此函式。請務必以 JSON 本文傳入語言：
 
     ```json
     {
@@ -103,25 +103,25 @@
     }
     ```
 
-    將 `<language>` 替換為您的語言，例如 `en-GB` 或 `zh-CN`。
+    將 `<language>` 替換成您的語言，例如 `en-GB`，或 `zh-CN`.
 
-> 💁 您可以在 [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) 文件夾中找到此代碼。
+> 💁 您可以在 [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) 資料夾中找到這段程式碼。
 
-### 任務 - 從 Wio Terminal 獲取語音
+### 工作 - 從 Wio Terminal 取得語音
 
-1. 如果尚未打開，請在 VS Code 中打開 `smart-timer` 專案。
+1. 如果尚未開啟，請在 VS Code 中開啟 `smart-timer` 專案。
 
-1. 打開 `config.h` 標頭文件，並添加您的函數應用的 URL：
+1. 開啟 `config.h` 標頭檔，並新增函式應用程式的 URL：
 
     ```cpp
     const char *GET_VOICES_FUNCTION_URL = "<URL>";
     ```
 
-    將 `<URL>` 替換為函數應用中 `get-voices` HTTP 觸發器的 URL。此 URL 與 `TEXT_TO_TIMER_FUNCTION_URL` 的值相同，只是函數名稱從 `text-to-timer` 改為 `get-voices`。
+    將 `<URL>` 替換成您函式應用程式中 `get-voices` HTTP 觸發程序的 URL。這會與 `TEXT_TO_TIMER_FUNCTION_URL`的值相同，但函式名稱是 `get-voices` 而不是 `text-to-timer`.
 
-1. 在 `src` 文件夾中創建一個名為 `text_to_speech.h` 的新文件。此文件將用於定義一個將文字轉換為語音的類。
+1. 在 `src` 資料夾中建立名為 `text_to_speech.h`的新檔案。這個檔案將用來定義一個將文字轉換成語音的類別。
 
-1. 在新的 `text_to_speech.h` 文件頂部添加以下 include 指令：
+1. 在新 `text_to_speech.h` 檔案的頂端新增以下 include 指示詞：
 
     ```cpp
     #pragma once
@@ -138,7 +138,7 @@
     #include "speech_to_text.h"
     ```
 
-1. 在此之下添加以下代碼，聲明 `TextToSpeech` 類以及可以在應用程序的其他部分使用的實例：
+1. 在此下方新增以下程式碼，以宣告 `TextToSpeech` 類別，以及可在應用程式其他部分使用的執行個體：
 
     ```cpp
     class TextToSpeech
@@ -150,19 +150,19 @@
     TextToSpeech textToSpeech;
     ```
 
-1. 為了調用函數應用，您需要聲明一個 WiFi 客戶端。在類的 `private` 部分添加以下內容：
+1. 若要呼叫函式應用程式，您需要宣告 WiFi 用戶端。將以下內容新增至類別的 `private` 區段：
 
     ```cpp
     WiFiClient _client;
     ```
 
-1. 在 `private` 部分添加一個字段，用於存儲選擇的語音：
+1. 在 `private` 區段中，新增一個欄位來存放所選語音：
 
     ```cpp
     String _voice;
     ```
 
-1. 在 `public` 部分添加一個 `init` 函數，用於獲取第一個語音：
+1. 在 `public` 區段中，新增一個 `init` 函式，以取得第一種語音：
 
     ```cpp
     void init()
@@ -170,7 +170,7 @@
     }
     ```
 
-1. 為了獲取語音，需要向函數應用發送一個包含語言的 JSON 文件。向 `init` 函數添加以下代碼以創建此 JSON 文件：
+1. 若要取得語音，必須將包含語言的 JSON 文件傳送至函式應用程式。將以下程式碼新增至 `init` 函式，以建立此 JSON 文件：
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -180,7 +180,7 @@
     serializeJson(doc, body);
     ```
 
-1. 接下來創建一個 `HTTPClient`，然後使用它調用函數應用以獲取語音，並發送 JSON 文件：
+1. 接著建立一個 `HTTPClient`，然後使用它將 JSON 文件以 POST 方式傳送至函式應用程式，以取得語音：
 
     ```cpp
     HTTPClient httpClient;
@@ -189,7 +189,7 @@
     int httpResponseCode = httpClient.POST(body);
     ```
 
-1. 在此之下添加代碼以檢查響應代碼，如果是 200（成功），則提取語音列表，並從列表中檢索第一個語音：
+1. 在下方新增程式碼以檢查回應代碼；如果是 200 (（成功）)，就擷取語音清單，並取得清單中的第一種語音：
 
     ```cpp
     if (httpResponseCode == 200)
@@ -213,27 +213,27 @@
     }
     ```
 
-1. 在此之後，結束 HTTP 客戶端連接：
+1. 之後，結束 HTTP 用戶端連線：
 
     ```cpp
     httpClient.end();
     ```
 
-1. 打開 `main.cpp` 文件，並在頂部添加以下 include 指令以包含此新標頭文件：
+1. 開啟 `main.cpp` 檔案，並在頂端新增以下 include 指示詞，以包含這個新的標頭檔：
 
     ```cpp
     #include "text_to_speech.h"
     ```
 
-1. 在 `setup` 函數中，`speechToText.init();` 調用之下添加以下內容以初始化 `TextToSpeech` 類：
+1. 在 `setup` 函式中，位於呼叫 `speechToText.init();`之後，新增以下內容以初始化 `TextToSpeech` 類別：
 
     ```cpp
     textToSpeech.init();
     ```
 
-1. 編譯此代碼，將其上傳到您的 Wio Terminal，並通過串行監視器進行測試。確保您的函數應用正在運行。
+1. 建置這段程式碼，將其上傳至 Wio Terminal，並透過序列監控視窗進行測試。請確認函式應用程式正在執行。
 
-    您將看到函數應用返回的可用語音列表以及選擇的語音。
+    您會看到函式應用程式傳回的可用語音清單，以及所選的語音。
 
     ```output
     --- Available filters and text transformations: colorize, debug, default, direct, hexlify, log2file, nocontrol, printable, send_on_enter, time
@@ -248,48 +248,48 @@
     Ready.
     ```
 
-## 將文字轉換為語音
+## 將文字轉換成語音
 
-一旦有了要使用的語音，就可以用它將文字轉換為語音。與語音列表相同的內存限制也適用於將文字轉換為語音，因此您需要將語音寫入 SD 卡，以便通過 ReSpeaker 播放。
+選好要使用的語音後，就可以用它將文字轉換成語音。將語音轉換成文字時，也會遇到與語音相同的記憶體限制，因此您需要將語音寫入 SD 卡，準備透過 ReSpeaker 播放。
 
-> 💁 在本專案的早期課程中，您使用了閃存來存儲從麥克風捕獲的語音。本課程使用 SD 卡，因為使用 Seeed 音頻庫從 SD 卡播放音頻更為簡單。
+> 💁 在本專案較早的課程中，您曾使用快閃記憶體儲存從麥克風擷取的語音。本課程使用 SD 卡，因為透過 Seeed 音訊程式庫從 SD 卡播放音訊更容易。
 
-還有另一個需要考慮的限制，即語音服務提供的音頻數據以及 Wio Terminal 支持的格式。與完整的計算機不同，微控制器的音頻庫對支持的音頻格式可能非常有限。例如，Seeed Arduino Audio 庫僅支持 44.1KHz 的音頻。Azure 語音服務可以提供多種格式的音頻，但它們都不使用此採樣率，只提供 8KHz、16KHz、24KHz 和 48KHz。這意味著音頻需要重新採樣為 44.1KHz，而這需要比 Wio Terminal 擁有的資源更多，尤其是內存。
+還有另一項限制需要考量：語音服務提供的音訊資料，以及 Wio Terminal 支援的格式。與一般電腦不同，微控制器的音訊程式庫支援的音訊格式可能非常有限。例如，可透過 ReSpeaker 播放音效的 Seeed Arduino Audio 程式庫只支援 44.1KHz 取樣率的音訊。Azure 語音服務可提供多種格式的音訊，但其中沒有任何格式使用這種取樣率；它只提供 8KHz、16KHz、24KHz 和 48KHz。這表示音訊必須重新取樣為 44.1KHz，而這需要比 Wio Terminal 所具備更多的資源，尤其是記憶體。
 
-當需要操作此類數據時，通常使用無伺服器代碼更好，尤其是當數據通過網絡調用獲取時。Wio Terminal 可以調用無伺服器函數，傳遞要轉換的文字，無伺服器函數可以調用語音服務將文字轉換為語音，並將音頻重新採樣為所需的採樣率。然後它可以以 Wio Terminal 需要的形式返回音頻，存儲在 SD 卡上並通過 ReSpeaker 播放。
+需要進行這類資料處理時，通常最好使用無伺服器程式碼，尤其是資料是透過網路呼叫取得的情況。Wio Terminal 可以呼叫無伺服器函式，傳入要轉換的文字；無伺服器函式則可以呼叫語音服務將文字轉換成語音，並將音訊重新取樣為所需的取樣率。接著，它可以傳回 Wio Terminal 所需格式的音訊，讓音訊能儲存到 SD 卡並透過 ReSpeaker 播放。
 
-### 任務 - 創建一個無伺服器函數以將文字轉換為語音
+### 工作 - 建立無伺服器函式以將文字轉換成語音
 
-1. 在 VS Code 中打開您的 `smart-timer-trigger` 專案，並打開終端，確保虛擬環境已啟動。如果未啟動，請終止並重新創建終端。
+1. 開啟您的 `smart-timer-trigger` VS Code 中的專案，並開啟終端機，確認虛擬環境已啟用。如果尚未啟用，請關閉並重新建立終端機。
 
-1. 使用以下命令在 VS Code 終端中函數應用專案的根文件夾內添加一個名為 `text-to-speech` 的 HTTP 觸發器：
+1. 在此應用程式中新增名為 `text-to-speech` 的 HTTP 觸發程序，請在 VS Code 終端機中，從函式應用程式專案的根資料夾執行以下命令：
 
     ```sh
     func new --name text-to-speech --template "HTTP trigger"
     ```
 
-    這將創建一個名為 `text-to-speech` 的 HTTP 觸發器。
+    這會建立名為 `text-to-speech`.
 
-1. [librosa](https://librosa.org) Pip 套件具有重新採樣音頻的功能，因此將其添加到 `requirements.txt` 文件：
+1. 的 HTTP 觸發程序 [librosa](https://librosa.org) Pip 套件具有重新取樣音訊的函式，因此請將它新增至 `requirements.txt` 檔案：
 
     ```sh
     librosa
     ```
 
-    添加後，使用以下命令從 VS Code 終端安裝 Pip 套件：
+    新增完成後，請在 VS Code 終端機中使用以下命令安裝 Pip 套件：
 
     ```sh
     pip install -r requirements.txt
     ```
 
-    > ⚠️ 如果您使用的是 Linux，包括 Raspberry Pi OS，可能需要使用以下命令安裝 `libsndfile`：
+    > ⚠️ 如果您使用 Linux（包括 Raspberry Pi OS），可能需要安裝 `libsndfile` ，請使用以下命令：
     >
     > ```sh
     > sudo apt update
     > sudo apt install libsndfile1-dev
     > ```
 
-1. 為了將文字轉換為語音，您不能直接使用語音 API 金鑰，而需要請求訪問令牌，使用 API 金鑰來驗證訪問令牌請求。打開 `text-to-speech` 文件夾中的 `__init__.py` 文件，並將其中的所有代碼替換為以下內容：
+1. 若要將文字轉換成語音，您不能直接使用語音 API 金鑰，而是需要要求存取權杖，並使用 API 金鑰驗證存取權杖要求。開啟 `__init__.py` 資料夾中的 `text-to-speech` 檔案，並將其中所有程式碼替換成以下內容：
 
     ```python
     import io
@@ -313,9 +313,9 @@
         return str(response.text)
     ```
 
-    此代碼定義了從設置中讀取的位置和語音金鑰常量。然後定義了 `get_access_token` 函數，用於檢索語音服務的訪問令牌。
+    這段程式碼定義了從設定中讀取的位置和語音金鑰常數，接著定義 `get_access_token` 函式，用來取得語音服務的存取權杖。
 
-1. 在此代碼下方添加以下內容：
+1. 在這段程式碼下方新增以下內容：
 
     ```python
     playback_format = 'riff-48khz-16bit-mono-pcm'
@@ -352,11 +352,11 @@
         return func.HttpResponse(output_buffer.read(), status_code=200)
     ```
 
-    此代碼定義了將文字轉換為語音的 HTTP 觸發器。它從發送到請求的 JSON 正文中提取要轉換的文字、語言和語音，構建一些 SSML 以請求語音，然後調用相關的 REST API，使用訪問令牌進行身份驗證。此 REST API 調用返回音頻，編碼為 16 位、48KHz 單聲道 WAV 文件，由 `playback_format` 的值定義，該值發送到 REST API 調用。
+    這段程式碼定義了將文字轉換成語音的 HTTP 觸發程序。它會從要求所設定的 JSON 本文中擷取要轉換的文字、語言和語音，建立用來要求語音的 SSML，然後使用存取權杖進行驗證並呼叫相應的 REST API。這個 REST API 呼叫會傳回以 16 位元、48KHz 單聲道 WAV 檔案編碼的音訊，其格式由 `playback_format`的值定義，並傳送至 REST API 呼叫。
 
-    然後使用 `librosa` 將音頻從 48KHz 的採樣率重新採樣為 44.1KHz，然後將此音頻保存到二進制緩衝區，最後返回。
+    This is then re-sampled by `librosa` from a sample rate of 48KHz to a sample rate of 44.1KHz, then this audio is saved to a binary buffer that is then returned.
 
-1. 在本地運行您的函數應用，或將其部署到雲端。然後，您可以使用 curl 等工具調用此函數，就像測試 `text-to-timer` HTTP 觸發器一樣。確保以 JSON 正文的形式傳遞語言、語音和文字：
+1. 在本機執行函式應用程式，或將它部署至雲端。接著，您可以使用 curl 等工具，以測試 `text-to-timer` HTTP 觸發程序時相同的方式呼叫此函式。請務必以 JSON 本文傳入語言、語音和文字：
 
     ```json
     {
@@ -366,9 +366,9 @@
     }
     ```
 
-    將 `<language>` 替換為您的語言，例如 `en-GB` 或 `zh-CN`。將 `<voice>` 替換為您想要使用的語音。將 `<text>` 替換為您想要轉換為語音的文字。您可以將輸出保存到文件，並使用任何可以播放 WAV 文件的音頻播放器播放。
+    將 `<language>` 替換成您的語言，例如 `en-GB`，或 `zh-CN`。將 `<voice>` 替換成您要使用的語音。將 `<text>` 替換成您要轉換成語音的文字。您可以將輸出儲存至檔案，並使用任何能播放 WAV 檔案的音訊播放器播放。
 
-    例如，要使用美式英語的 Jenny Neural 語音將 "Hello" 轉換為語音，並且函數應用在本地運行，您可以使用以下 curl 命令：
+    For example, to convert "Hello" to speech using US English with the Jenny Neural voice, with the function app running locally, you can use the following curl command:
 
     ```sh
     curl -X GET 'http://localhost:7071/api/text-to-speech' \
@@ -381,23 +381,23 @@
          }'
     ```
 
-    這將音頻保存到當前目錄中的 `hello.wav` 文件。
+    這會將音訊儲存至 `hello.wav` 目前目錄中的檔案。
 
-> 💁 您可以在 [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) 文件夾中找到此代碼。
+> 💁 您可以在 [code-spoken-response/functions](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/functions) 資料夾中找到這段程式碼。
 
-### 任務 - 從 Wio Terminal 獲取語音
+### 工作 - 從 Wio Terminal 取得語音
 
-1. 如果尚未打開，請在 VS Code 中打開 `smart-timer` 專案。
+1. 如果尚未開啟，請在 VS Code 中開啟 `smart-timer` 專案。
 
-1. 打開 `config.h` 標頭文件，並添加您的函數應用的 URL：
+1. 開啟 `config.h` 標頭檔，並新增函式應用程式的 URL：
 
     ```cpp
     const char *TEXT_TO_SPEECH_FUNCTION_URL = "<URL>";
     ```
 
-    將 `<URL>` 替換為函數應用中 `text-to-speech` HTTP 觸發器的 URL。此 URL 與 `TEXT_TO_TIMER_FUNCTION_URL` 的值相同，只是函數名稱從 `text-to-timer` 改為 `text-to-speech`。
+    將 `<URL>` 替換成您函式應用程式中 `text-to-speech` HTTP 觸發程序的 URL。這會與 `TEXT_TO_TIMER_FUNCTION_URL`的值相同，但函式名稱是 `text-to-speech` 而不是 `text-to-timer`.
 
-1. 打開 `text_to_speech.h` 標頭文件，並在 `TextToSpeech` 類的 `public` 部分添加以下方法：
+1. 開啟 `text_to_speech.h` 標頭檔，並將以下方法新增至 `public` 區段中的 `TextToSpeech` 類別：
 
     ```cpp
     void convertTextToSpeech(String text)
@@ -405,7 +405,7 @@
     }
     ```
 
-1. 在 `convertTextToSpeech` 方法中，添加以下代碼以創建要發送到函數應用的 JSON：
+1. 在 `convertTextToSpeech` 方法中新增以下程式碼，以建立要傳送至函式應用程式的 JSON：
 
     ```cpp
     DynamicJsonDocument doc(1024);
@@ -417,9 +417,9 @@
     serializeJson(doc, body);
     ```
 
-    此代碼將語言、語音和文字寫入 JSON 文件，然後將其序列化為字符串。
+    這段程式碼會將語言、語音和文字寫入 JSON 文件，然後將其序列化為字串。
 
-1. 在此之下，添加以下代碼以調用函數應用：
+1. 在這段程式碼下方新增以下內容，以呼叫函式應用程式：
 
     ```cpp
     HTTPClient httpClient;
@@ -428,9 +428,9 @@
     int httpResponseCode = httpClient.POST(body);
     ```
 
-    此代碼創建一個 HTTPClient，然後使用 JSON 文件向文字轉語音 HTTP 觸發器發送 POST 請求。
+    這會建立一個 HTTPClient，然後使用 JSON 文件向文字轉語音 HTTP 觸發程序發出 POST 要求。
 
-1. 如果調用成功，函數應用返回的原始二進制數據可以流式傳輸到 SD 卡上的文件。添加以下代碼以完成此操作：
+1. 如果呼叫成功，就可以將函式應用程式呼叫所傳回的原始二進位資料串流至 SD 卡上的檔案。新增以下程式碼來完成此操作：
 
     ```cpp
     if (httpResponseCode == 200)
@@ -446,34 +446,35 @@
     }
     ```
 
-    此代碼檢查響應，如果是 200（成功），則將二進制數據流式傳輸到 SD 卡根目錄中的 `SPEECH.WAV` 文件。
+    這段程式碼會檢查回應；如果是 200 (（成功）)，就會將二進位資料串流至 SD 卡根目錄中名為 `SPEECH.WAV`.
 
-1. 在此方法的末尾，關閉 HTTP 連接：
+1. 的方法結尾處，請關閉 HTTP 連線：
 
     ```cpp
     httpClient.end();
     ```
 
-1. 現在可以將要說的文字轉換為音頻。在 `main.cpp` 文件中，將以下行添加到 `say` 函數的末尾，以將要說的文字轉換為音頻：
-```cpp
+1. 現在可以將要朗讀的文字轉換成音訊。在 `main.cpp` 檔案中，將以下程式碼行加到 `say` 函式的結尾，以將要朗讀的文字轉換成音訊：
+
+    ```cpp
     textToSpeech.convertTextToSpeech(text);
     ```
 
-### 任務 - 從你的 Wio Terminal 播放音頻
+### 任務 - 從 Wio Terminal 播放音訊
 
-**即將推出**
+<strong>即將推出</strong>
 
-## 將你的 Functions App 部署到雲端
+## 將函式應用程式部署至雲端
 
-在本地運行 Functions App 的原因是因為 Linux 上的 `librosa` Pip 套件依賴於一個預設未安裝的庫，必須先安裝該庫才能讓 Functions App 正常運行。Functions App 是無伺服器的——你無法自行管理伺服器，因此無法事先安裝該庫。
+在本機執行函式應用程式的原因是， `librosa` Linux 上的 Pip 套件依賴一個預設未安裝的程式庫，因此必須先安裝，函式應用程式才能執行。函式應用程式是無伺服器的，沒有可供您管理的伺服器，因此無法預先安裝這個程式庫。
 
-解決方法是使用 Docker 容器來部署你的 Functions App。每當需要啟動新的 Functions App 實例時（例如需求超過可用資源，或者 Functions App 長時間未使用而被關閉），雲端會部署該容器。
+因此，您應改用 Docker 容器部署函式應用程式。每當雲端需要啟動函式應用程式的新執行個體時，就會部署此容器 (例如，需求超出可用資源時，或是函式應用程式閒置一段時間而關閉時).
 
-你可以在 [Microsoft Docs 上的使用自定義容器在 Linux 上創建 Function 的文檔](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python) 中找到設置 Functions App 並通過 Docker 部署的指導。
+您可以在以下文件中找到設定函式應用程式並透過 Docker 部署的操作說明： [在 Linux 上使用自訂容器建立函式（Microsoft Docs 文件）](https://docs.microsoft.com/azure/azure-functions/functions-create-function-linux-custom-image?WT.mc_id=academic-17441-jabenn&tabs=bash%2Cazurecli&pivots=programming-language-python).
 
-部署完成後，你可以移植你的 Wio Terminal 代碼以訪問該功能：
+部署完成後，您可以修改 Wio Terminal 程式碼以存取此函式：
 
-1. 將 Azure Functions 證書添加到 `config.h`：
+1. 將 Azure Functions 憑證新增至 `config.h`:
 
     ```cpp
     const char *FUNCTIONS_CERTIFICATE =
@@ -510,15 +511,19 @@
         "-----END CERTIFICATE-----\r\n";
     ```
 
-1. 將所有包含 `<WiFiClient.h>` 的地方更改為 `<WiFiClientSecure.h>`。
+1. 將所有 `<WiFiClient.h>` 的 include 改為 `<WiFiClientSecure.h>`.
 
-1. 將所有 `WiFiClient` 字段更改為 `WiFiClientSecure`。
+1. 將所有 `WiFiClient` 欄位改為 `WiFiClientSecure`.
 
-1. 在每個包含 `WiFiClientSecure` 字段的類中，添加一個構造函數，並在該構造函數中設置證書：
+1. 在每個具有 `WiFiClientSecure` 欄位的類別中，新增建構函式，並在該建構函式中設定憑證：
 
     ```cpp
     _client.setCACert(FUNCTIONS_CERTIFICATE);
     ```
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原文文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋概不負責。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,42 +1,42 @@
-# IoT Edgeベースの画像分類器を使用して画像を分類する - Wio Terminal
+# IoT Edge ベースの画像分類器を使って画像を分類する - Wio Terminal
 
-このレッスンのこの部分では、IoT Edgeデバイス上で動作する画像分類器を使用します。
+このレッスンでは、IoT Edge デバイス上で実行される画像分類器を使用します。
 
-## IoT Edge分類器を使用する
+## IoT Edge 分類器を使用する
 
-IoTデバイスは、IoT Edge画像分類器を使用するようにリダイレクトできます。画像分類器のURLは `http://<IP address or name>/image` です。`<IP address or name>` を、IoT Edgeを実行しているコンピュータのIPアドレスまたはホスト名に置き換えてください。
+IoT デバイスを、IoT Edge の画像分類器を使用するように切り替えられます。画像分類器の URL は `http://<IP address or name>/image`で、 `<IP address or name>` を、IoT Edge を実行しているコンピューターの IP アドレスまたはホスト名に置き換えてください。
 
-### タスク - IoT Edge分類器を使用する
+### タスク - IoT Edge 分類器を使用する
 
-1. `fruit-quality-detector` アプリプロジェクトをまだ開いていない場合は開きます。
+1. まだ開いていない場合は、 `fruit-quality-detector` アプリプロジェクトを開いてください。
 
-1. 画像分類器はHTTPを使用するREST APIとして動作しており、HTTPSではありません。そのため、HTTP呼び出しのみをサポートするWiFiクライアントを使用する必要があります。これにより、証明書は不要です。`config.h` ファイルから `CERTIFICATE` を削除してください。
+1. 画像分類器は HTTPS ではなく HTTP を使用する REST API として実行されるため、HTTP 呼び出しのみで動作する WiFi クライアントを使用する必要があります。つまり、証明書は不要です。削除してください： `CERTIFICATE` を `config.h` ファイルから。
 
-1. `config.h` ファイル内の予測URLを新しいURLに更新する必要があります。また、`PREDICTION_KEY` は不要なので削除できます。
+1. 予測 URL は `config.h` ファイル内で新しい URL に更新する必要があります。また、不要な `PREDICTION_KEY` も削除できます。
 
     ```cpp
     const char *PREDICTION_URL = "<URL>";
     ```
 
-    `<URL>` を分類器のURLに置き換えてください。
+    次の値を `<URL>` 分類器の URL に置き換えてください。
 
-1. `main.cpp` 内で、WiFi Client Secureのインクルードディレクティブを標準のHTTPバージョンに変更します：
+1. では `main.cpp`、WiFi Client Secure の include ディレクティブを、標準の HTTP 版をインポートするように変更します：
 
     ```cpp
     #include <WiFiClient.h>
     ```
 
-1. `WiFiClient` の宣言をHTTPバージョンに変更します：
+1. の宣言を `WiFiClient` HTTP 版に変更します：
 
     ```cpp
     WiFiClient client;
     ```
 
-1. WiFiクライアントに証明書を設定する行を選択します。`connectWiFi` 関数内の `client.setCACert(CERTIFICATE);` 行を削除してください。
+1. WiFi クライアントに証明書を設定する行を選択します。次の行を削除してください： `client.setCACert(CERTIFICATE);` を `connectWiFi` 関数から。
 
-1. `classifyImage` 関数内で、ヘッダーに予測キーを設定する `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` 行を削除してください。
+1. の `classifyImage` 関数から `httpClient.addHeader("Prediction-Key", PREDICTION_KEY);` 行を削除してください。これはヘッダーに予測キーを設定する行です。
 
-1. コードをアップロードして実行します。カメラを果物に向けてCボタンを押してください。シリアルモニターに出力が表示されます：
+1. コードをアップロードして実行します。カメラを果物に向け、C ボタンを押してください。シリアルモニターに出力が表示されます：
 
     ```output
     Connecting to WiFi..
@@ -47,9 +47,13 @@ IoTデバイスは、IoT Edge画像分類器を使用するようにリダイレ
     unripe: 43.16%
     ```
 
-> 💁 このコードは [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) フォルダーにあります。
+> このコードは [code-classify/wio-terminal](../../../../../4-manufacturing/lessons/3-run-fruit-detector-edge/code-classify/wio-terminal) フォルダーにあります。
 
-😀 果物の品質分類プログラムが成功しました！
+😀 果物の品質分類プログラムは正常に動作しました!
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。元の言語で記載された文書が公式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤認について、当方は一切の責任を負いません。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

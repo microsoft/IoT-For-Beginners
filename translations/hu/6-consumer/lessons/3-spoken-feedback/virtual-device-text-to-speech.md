@@ -1,24 +1,24 @@
-# Szöveg beszéddé alakítása - Virtuális IoT eszköz
+# Szövegfelolvasás – virtuális IoT-eszköz
 
-Ebben a leckében kódot fogsz írni, amely a szöveget beszéddé alakítja a beszédszolgáltatás segítségével.
+A lecke ezen részében kódot fog írni, amellyel a beszédszolgáltatás segítségével szöveget alakíthat beszéddé.
 
-## Szöveg beszéddé alakítása
+## Szöveg átalakítása beszéddé
 
-Az előző leckében használt beszédszolgáltatások SDK, amely a beszédet szöveggé alakította, arra is használható, hogy a szöveget visszaalakítsa beszéddé. A beszéd kéréséhez meg kell adnod a hangot, amelyet használni szeretnél, mivel a beszéd különböző hangokkal generálható.
+A beszéd szöveggé alakítására az előző leckében használt beszédszolgáltatási SDK a szöveg beszéddé alakítására is használható. Beszéd kérésekor meg kell adnia a használni kívánt hangot, mivel a beszéd többféle hangon is előállítható.
 
-Minden nyelvhez különböző hangok állnak rendelkezésre, és a beszédszolgáltatások SDK segítségével lekérheted az adott nyelvhez támogatott hangok listáját.
+Minden nyelvhez többféle hang érhető el. Az egyes nyelvekhez támogatott hangok listáját a beszédszolgáltatási SDK-ból kérheti le.
 
-### Feladat - szöveg beszéddé alakítása
+### Feladat – szöveg átalakítása beszéddé
 
-1. Nyisd meg a `smart-timer` projektet a VS Code-ban, és győződj meg róla, hogy a virtuális környezet betöltődött a terminálban.
+1. Nyissa meg a `smart-timer` projektet a VS Code-ban, és győződjön meg arról, hogy a virtuális környezet be van töltve a terminálban.
 
-1. Importáld a `SpeechSynthesizer`-t az `azure.cognitiveservices.speech` csomagból az alábbi módon, hozzáadva a meglévő importokhoz:
+1. Importálja a `SpeechSynthesizer` modult a `azure.cognitiveservices.speech` csomagból úgy, hogy hozzáadja a meglévő importokhoz:
 
     ```python
     from azure.cognitiveservices.speech import SpeechConfig, SpeechRecognizer, SpeechSynthesizer
     ```
 
-1. A `say` függvény fölött hozz létre egy beszédkonfigurációt, amelyet a beszédszintetizátor használni fog:
+1. A `say` függvény fölött hozzon létre egy beszédkonfigurációt, amelyet a beszédszintetizátorral fog használni:
 
     ```python
     speech_config = SpeechConfig(subscription=speech_api_key,
@@ -27,9 +27,9 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és a beszédszolg�
     speech_synthesizer = SpeechSynthesizer(speech_config=speech_config)
     ```
 
-    Ez ugyanazt az API kulcsot, helyet és nyelvet használja, amelyet a felismerő is használt.
+    Ez ugyanazt az API-kulcsot, régiót és nyelvet használja, mint a felismerő.
 
-1. Ezután add hozzá az alábbi kódot, hogy lekérj egy hangot, és beállítsd azt a beszédkonfigurációban:
+1. Ez alatt adja hozzá a következő kódot a hang lekéréséhez és a beszédkonfigurációban történő beállításához:
 
     ```python
     voices = speech_synthesizer.get_voices_async().get().voices
@@ -37,15 +37,15 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és a beszédszolg�
     speech_config.speech_synthesis_voice_name = first_voice.short_name
     ```
 
-    Ez lekéri az összes elérhető hang listáját, majd megkeresi az első hangot, amely megfelel a használt nyelvnek.
+    Ez lekéri az összes elérhető hang listáját, majd megkeresi az első olyan hangot, amely megfelel a használt nyelvnek.
 
-    > 💁 A támogatott hangok teljes listáját megtalálhatod a [Microsoft Docs nyelv- és hangtámogatási dokumentációjában](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). Ha egy konkrét hangot szeretnél használni, akkor eltávolíthatod ezt a funkciót, és a dokumentációban található hangnévvel hardcode-olhatod a hangot. Például:
+    > 💁 You can get the full list of supported voices from the [Language and voice support documentation on Microsoft Docs](https://docs.microsoft.com/azure/cognitive-services/speech-service/language-support?WT.mc_id=academic-17441-jabenn#text-to-speech). If you want to use a specific voice, then you can remove this function and hard code the voice to the voice name from this documentation. For example:
     >
     > ```python
     > speech_config.speech_synthesis_voice_name = 'hi-IN-SwaraNeural'
     > ```
 
-1. Frissítsd a `say` függvény tartalmát, hogy SSML-t generáljon a válaszhoz:
+1. Frissítse a `say` függvény tartalmát úgy, hogy SSML-t hozzon létre a válaszhoz:
 
     ```python
     ssml =  f'<speak version=\'1.0\' xml:lang=\'{language}\'>'
@@ -55,7 +55,7 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és a beszédszolg�
     ssml += '</speak>'
     ```
 
-1. Ezután állítsd le a beszédfelismerést, mondasd el az SSML-t, majd indítsd újra a felismerést:
+1. Ez alatt állítsa le a beszédfelismerést, mondassa el az SSML-t, majd indítsa újra a felismerést:
 
     ```python
     recognizer.stop_continuous_recognition()
@@ -63,17 +63,19 @@ Minden nyelvhez különböző hangok állnak rendelkezésre, és a beszédszolg�
     recognizer.start_continuous_recognition()
     ```
 
-    A felismerés leállításra kerül, amíg a szöveg elhangzik, hogy elkerüljük, hogy a visszaszámláló indításának bejelentése felismerésre kerüljön, elküldésre kerüljön a LUIS-nek, és esetleg új visszaszámláló beállításaként értelmeződjön.
+    A felismerés szünetel, amíg a szöveg elhangzik, így elkerülhető, hogy az időzítő elindulásáról szóló bejelentést a rendszer észlelje, elküldje a LUIS-nak, és esetleg új időzítő beállítására irányuló kérésként értelmezze.
 
-    > 💁 Ezt kipróbálhatod úgy, hogy kikommentezed a felismerés leállítására és újraindítására vonatkozó sorokat. Állíts be egy visszaszámlálót, és lehet, hogy azt tapasztalod, hogy a bejelentés új visszaszámlálót állít be, ami új bejelentést okoz, ami új visszaszámlálót eredményez, és így tovább végtelenül!
+    > 💁 You can test this out by commenting out the lines to stop and restart the recognition. Set one timer, and you may find the announcement sets a new timer, which causes a new announcement, leading to a new timer, and so on for ever!
 
-1. Futtasd az alkalmazást, és győződj meg róla, hogy a funkcióalkalmazás is fut. Állíts be néhány visszaszámlálót, és hallani fogsz egy beszélt választ, amely közli, hogy a visszaszámláló beállításra került, majd egy másik beszélt választ, amikor a visszaszámláló lejár.
+1. Futtassa az alkalmazást, és győződjön meg arról, hogy a függvényalkalmazás is fut. Állítson be néhány időzítőt: egy hangüzenet fogja jelezni, hogy az időzítő be van állítva, majd egy másik, amikor lejár.
 
-> 💁 Ezt a kódot megtalálhatod a [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) mappában.
+> Ezt a kódot a [code-spoken-response/virtual-iot-device](../../../../../6-consumer/lessons/3-spoken-feedback/code-spoken-response/virtual-iot-device) mappában találja.
 
-😀 A visszaszámláló programod sikeres volt!
+😀 Sikeresen elkészítette az időzítőprogramot!!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
